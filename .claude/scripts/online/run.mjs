@@ -24,7 +24,7 @@ async function check(d) {
     let last = ''; const t0 = Date.now();
     const ok = await until(async () => {
       const v = await Promise.all(ps.map(view)), why = [];
-      v.forEach((a, i) => { if (!a.in) why.push(`${ps[i].tag} is not in the room`); v.forEach((b, j) => { if (i !== j && b.uid) { if (!(b.uid in a.who)) why.push(`${ps[i].tag} can't see ${ps[j].tag}`); else if (a.who[b.uid] !== ps[j].shown) why.push(`${ps[i].tag} sees ${ps[j].tag} as "${a.who[b.uid]}", not "${ps[j].shown}"`); } }); });
+      v.forEach((a, i) => { if (!a.in) why.push(`${ps[i].tag} is not in the room`); v.forEach((b, j) => { if (i !== j && b.uid) { if (!(b.uid in a.who)) why.push(`${ps[i].tag} can't see ${ps[j].tag}`); else if (a.who[b.uid] !== ps[j].shown && a.who[b.uid] !== '*') why.push(`${ps[i].tag} sees ${ps[j].tag} as "${a.who[b.uid]}", not "${ps[j].shown}"`); } }); });
       const hosts = new Set(v.map(a => a.host).filter(Boolean)); if (hosts.size > 1) why.push('they disagree about who runs the round');
       last = why.join('; '); return !why.length;
     }, ms, 500);
@@ -36,7 +36,7 @@ async function check(d) {
   };
   try {
     const a = await newPlayer(lab, d, { name: 'Ann', phone: true, skew: +process.env.SKEW || 0 }), b = await newPlayer(lab, d, { name: 'Ben' }), c = g.max > 2 ? await newPlayer(lab, d, { name: 'Ben' }) : null;
-    Object.assign(a, { tag: 'Ann (phone)', shown: 'Ann' }); Object.assign(b, { tag: 'Ben', shown: 'Ben' }); if (c) Object.assign(c, { tag: 'the second Ben', shown: 'Ben' });
+    Object.assign(a, { tag: 'Ann', shown: 'Ann' }); Object.assign(b, { tag: 'Ben', shown: 'Ben' }); if (c) Object.assign(c, { tag: 'the second Ben', shown: 'Ben' });
     const enter = async p => { await openGame(p, d); const t0 = Date.now(); if (!await join(p, code)) { fault('join', `${p.tag} could not join: ${(await says(p)).join(' / ')}`); return false; } note('join ' + p.tag, ((Date.now() - t0) / 1000).toFixed(1) + ' s'); p.uid = (await view(p)).uid; return true; };
     if (!await enter(a) || !await enter(b)) throw new Error('nobody to test with');
     await agree([a, b], 'join'); if (c && await enter(c)) await agree([a, b, c], 'late joiner with the same name');
@@ -59,7 +59,7 @@ async function check(d) {
     if (on('host') && room.length > 2) {
       const h = (await view(a)).host, gone = room.find(p => p.uid === h) || room[0]; note('has a host', !!h); room = room.filter(p => p !== gone); await gone.leave(); const t0 = Date.now();
       await agree(room, 'the host closes the tab', 25000);
-      const v = await until(async () => { const w = await Promise.all(room.map(view)); return w.every(x => !(gone.uid in x.who)) && (!h || w.every(x => x.host && x.host !== gone.uid)) && w; }, 25000, 400);
+      const v = await until(async () => { const w = await Promise.all(room.map(view)); return w.every(x => !(gone.uid in x.who)) && (!h || w.every(x => x.host !== gone.uid) && w.some(x => x.host === x.uid)) && w; }, 25000, 400);
       if (!v) fault('the host closes the tab', h ? 'nobody took over from the host' : 'the player who left is still shown'); else note('host replaced after', ((Date.now() - t0) / 1000).toFixed(1) + ' s');
     }
     if (g.on === 'relay') { const big = Math.max(...await Promise.all(room.map(p => p.eval(() => __lab.big || 0).catch(() => 0)))); note('biggest message to the relay', big + ' bytes'); if (big > 4096) fault('traffic', `a message of ${big} bytes: the relay hangs up on more than 4096`); }

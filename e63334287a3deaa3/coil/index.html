@@ -1129,7 +1129,7 @@ function decBody(str){const a=[];if(typeof str!=='string')return a;for(let i=0;i
 const safeTxt=s=>cleanName(s).replace(/[,;|:]/g,'')||'Snake';
 const Net={
   ready:false,uid:null,db:null,offset:0,room:null,refs:null,isPublic:false,joinT:0,j:0,seen:new Set(),pubTimer:0,
-  others:new Map(),amHost:false,hostT:0,q:{l:[],x:[],dr:[]},flushT:0,lastBots:0,
+  others:new Map(),evs:new Map(),amHost:false,hostT:0,q:{l:[],x:[],dr:[]},flushT:0,lastBots:0,
   now(){return Date.now()+this.offset},
   async init(){
     if(this.ready)return;
@@ -1150,7 +1150,17 @@ const Net={
     this.db.ref('.info/serverTimeOffset').on('value',s=>{this.offset=s.val()||0});
     this.ready=true;
   },
-  humans(){let n=0;const t=this.now();for(const v of this.others.values())if(t-v.ts<8000)n++;return n},
+  // ok: how far this page knows the room: the send time of its last write the server answered. When this page is the one
+  // that lost its signal (or slept with the phone locked), everybody else looks quiet to it, so they are judged as of
+  // then, not by the clock.
+  ok:0,backAt:0,
+  heard(t){
+    // back after a gap: wait until everyone's news has come in too
+    if(t-this.ok>3500){const n=performance.now();if(!this.backAt)this.backAt=n;if(n-this.backAt<1500)return}
+    this.backAt=0;if(t>this.ok)this.ok=t;
+  },
+  asOf(){return Math.min(this.now(),this.ok+2500)},
+  humans(){let n=0;const t=this.asOf();for(const v of this.others.values())if(t-v.ts<8000)n++;return n},
   stateOf(){
     const p=player,alive=!!(p&&p.alive);
     const o={n:myName||'Guest',c:SKINS[mySkin].c[0],x:p?Math.round(p.x):0,z:p?Math.round(p.y):0,h:p?Math.round(p.h*1000)/1000:0,ts:Math.round(this.now()),
@@ -1176,15 +1186,16 @@ const Net={
     const roomRef=this.db.ref('rooms/'+room);
     this.room=room;this.isPublic=!!isPublic;this.seen.clear();this.others.clear();this.amHost=false;this.hostT=1.5;
     this.refs={room:roomRef,players:roomRef.child('players'),events:roomRef.child('events'),me:roomRef.child('players/'+this.uid)};
-    this.j=this.now();online=true;mode='online';
+    this.j=this.now();this.ok=this.j;this.backAt=0;online=true;mode='online';
     try{await withTimeout(this.refs.me.set(this.stateOf()),10000,NET_BLOCKED)}
     catch(e){online=false;this.refs=null;throw new Error(e.message===NET_BLOCKED?NET_BLOCKED:'The database rules blocked the game. They need to allow rooms/cl-… the same way they allow Rumble Karts rooms.')}
     this.refs.me.onDisconnect().remove();
-    this.joinT=this.now();
+    this.joinT=this.now();this.fullT=-1e9;
     const r=this.refs;
     const up=s=>{if(s.key===this.uid)return;onPlayerNode(s.key,s.val())};
     r.players.on('child_added',up);r.players.on('child_changed',up);
     r.players.on('child_removed',s=>{dropOwner(s.key)});
+    this.evs.clear();r.events.on('child_added',s=>this.evs.set(s.key,performance.now()));r.events.on('child_removed',s=>this.evs.delete(s.key));
     r.events.on('child_added',s=>{const e=s.val();if(!e||typeof e.t!=='number'||e.t<this.joinT-1500||e.by===this.uid||this.seen.has(s.key))return;this.seen.add(s.key);if(this.seen.size>3000)this.seen.delete(this.seen.values().next().value);handleEvent(e)});
     clearInterval(this.pubTimer);
     this.pubTimer=setInterval(()=>this.publish(),SEND_MS);
@@ -1194,19 +1205,28 @@ const Net={
     if(!online||!this.refs)return;
     // 10 a second while anything changes (a live snake always does); when nothing has (dead, or in the menu with the
     // room open), a heartbeat a second keeps the node fresh. Others drop a snake they haven't heard from for 9 s.
+    // Cut off for so long that someone else runs the computer's snakes now: come back as the newest here, so it stays that way.
+    if(this.others.size&&this.now()-this.ok>8000&&this.j<=this.ok){this.j=this.now();this.elect()}
     const s=this.stateOf(),key=JSON.stringify(s,(k,v)=>k==='ts'?undefined:v),t=performance.now();
     if(!force&&key===this.lastKey&&t-this.lastSent<1000)return;
     this.lastKey=key;this.lastSent=t;
-    this.refs.me.set(s).catch(()=>{});
+    // The bodies are most of it, and only for somebody who hasn't watched the snake come past (everyone else draws it from
+    // the path its head took): twice a second, and whenever a snake is new, dies or changes. In between, only what moves.
+    const who=[s.n,s.sk,s.d,s.sp,s.lk,this.amHost,s.bh&&s.bh.split('|').map(b=>b.slice(0,b.indexOf(','))).join()].join('/');
+    let w;if(force||who!==this.fullWho||t-this.fullT>=500){this.fullWho=who;this.fullT=t;w=this.refs.me.set(s)}
+    else{const o=Object.assign({},s);delete o.s;delete o.bs;w=this.refs.me.update(o)}
+    w.then(()=>this.heard(s.ts)).catch(()=>{});
   },
   tick(dt){
     this.flushT-=dt;if(this.flushT<=0){this.flushT=.2;this.flush()}
     this.hostT-=dt;if(this.hostT<=0){this.hostT=1;this.elect();
-      const t=performance.now();for(const s of [...snakes.values()])if(s.remote&&t-s.seen>9000)snakes.delete(s.id)}
+      const t=performance.now();for(const s of [...snakes.values()])if(s.remote&&t-s.seen>9000)snakes.delete(s.id);
+      // whoever sends an event takes it away again after 5 s; the last ones of somebody who has left are still here
+      if(this.amHost){let n=0;for(const [k,at] of this.evs)if(t-at>20000&&n++<20){this.evs.delete(k);this.refs.events.child(k).remove().catch(()=>{})}}}
   },
   // The player who has been in the room longest runs the bots.
   elect(){
-    const t=this.now();let best=this.uid,bj=this.j;
+    const t=this.asOf();let best=this.uid,bj=this.j;
     for(const [k,v] of this.others){if(t-v.ts>8000)continue;if(v.j<bj||(v.j===bj&&k<best)){best=k;bj=v.j}}
     const was=this.amHost;this.amHost=best===this.uid;
     if(was&&!this.amHost){for(const b of bots.slice())removeBot(b)}
@@ -1241,7 +1261,8 @@ function remoteUpsert(id,o,owner){
   s.look=o.lk||null;
   if(o.d){if(s.alive&&s.n)dying.push({sx:s.sx.slice(0,s.n),sy:s.sy.slice(0,s.n),n:s.n,r:s.r,skin:s.skin,lk:s.look,t:0});s.alive=false;s.seen=performance.now();return}
   if(o.sp!==s.sp||!s.alive){
-    if(!s.alive&&o.sp<=s.deadSp)return;
+    // reported dead, but its own page still plays it 2.5 s later: the report was wrong
+    if(!s.alive&&o.sp<=s.deadSp&&!(o.ts>s.deadT+2500))return;
     s.sp=o.sp;s.alive=true;s.snaps.length=0;s.px.length=0;s.py.length=0;s.coarse=null;s.coarseStr='';s.x=o.x;s.y=o.y;s.born=clock;
   }
   if(s.lag.note(o.ts,Net.now())){s.snaps.push({t:o.ts,x:o.x,y:o.y,h:o.h});if(s.snaps.length>14)s.snaps.shift()}
@@ -1281,10 +1302,10 @@ function handleEvent(e){
     if(typeof e.x==='string')for(const k of e.x.split(';').slice(0,400))extra.delete(k);
     if(typeof e.dr==='string')for(const t of e.dr.split(';').slice(0,100)){const f=t.split(',');if(f.length===5)addExtra(f[0],+f[1],+f[2],clamp(+f[3]||1,.1,50),SKINS[clamp(f[4]|0,0,SKINS.length-1)].c[0],14000)}
   }else if(e.type==='die'){
-    const s=snakes.get(e.v);
+    const s=snakes.get(e.v);if(s&&!s.local&&s.owner&&e.by!==s.owner)return;   // only the page that plays a snake says it died
     if(s&&!s.local){
       if(s.alive){dying.push({sx:s.sx.slice(0,s.n),sy:s.sy.slice(0,s.n),n:s.n,r:s.r,skin:s.skin,lk:s.look,t:0});if(player&&player.alive&&Math.hypot(s.x-player.x,s.y-player.y)<900)sfx('crash')}
-      s.alive=false;s.deadSp=s.sp;
+      s.alive=false;s.deadSp=s.sp;s.deadT=Net.now();
     }
     const pat=SKINS[clamp(e.sk|0,0,SKINS.length-1)].c,v=clamp(+e.pv||1,.1,200);
     if(typeof e.p==='string'&&typeof e.pk==='string')e.p.split(';').slice(0,200).forEach((t,j)=>{const f=t.split(',');addExtra(e.pk+'.'+j,+f[0],+f[1],v,pat[j%pat.length],32000)});

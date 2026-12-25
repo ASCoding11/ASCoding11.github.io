@@ -9,7 +9,7 @@ export const GAMES = {
   'shell-crackers': { n: 'Shell Crackers', k: 'sc', max: 8, on: 'relay', hook: '__sc' },
   slipstream: { n: 'Slipstream', k: 'ss', max: 22, on: 'relay', hook: '__ss' },
   boostball: { n: 'Boostball', k: 'bb', max: 6, on: 'relay', hook: '__bb', who: `H.cars.filter(c => c.remote && !c.isBot).map(c => [c.id, { n: c.name }])` },
-  coil: { n: 'Slither Snake', k: 'cl', max: 10, on: 'relay', hook: '__coil', who: `[...H.Net.others].map(([u, o]) => [u, { ts: o.ts, n: ([...H.snakes.values()].find(s => s.owner === u && s.id === u) || {}).name || '' }])` },
+  coil: { n: 'Slither Snake', k: 'cl', max: 10, on: 'relay', hook: '__coil', who: `[...H.Net.others].map(([u, o]) => [u, { ts: o.ts, n: ([...H.snakes.values()].find(s => s.owner === u && s.id === u && s.alive) || { name: '*' }).name }])` /* '*': no snake right now, so no name to compare */ },
   'backrooms-1v1': { n: 'Backrooms 1v1–4v4', k: 'br', max: 8, on: 'relay', hook: '__br' },
   chromaflage: { n: 'Chromaflage', k: 'cf', max: 8, on: 'relay', hook: '__cf' },
   spire: { n: 'Spire', k: 'tw', max: 12, on: 'relay', hook: '__tw' },

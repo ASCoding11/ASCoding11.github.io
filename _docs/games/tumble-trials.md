@@ -89,10 +89,15 @@ vanishes a fixed delay after the earliest touch anyone reported. Guests treat th
 capped at 32, at most 24,000 characters) and drops it if anything doesn't fit, and names and colours from other
 players are escaped or validated before they reach the page. Guests also run the show on the host's clock (they
 measure the gap from the `ts` the host writes), and every browser rewrites its `ts` once a second even from a
-background tab, so a host who switches tabs isn't taken for gone. The host's browser runs the bots and decides
+background tab, so a host who switches tabs isn't taken for gone. Other players and the bots are carried on from
+their last update for up to a quarter of a second, counted from when that update was due (`dueAt`: its stamp plus the
+usual trip), so one that arrives late doesn't make them stall and jump. The host's browser runs the bots and decides
 qualification from the reports, so it isn't cheat-proof; if the host leaves, the next player carries on from the
 last show state and takes over the bots from where they were last seen (same traits, speed and checkpoint); a host
-that goes quiet without leaving is passed over after 4 s (`HOST_QUIET_MS`). `set.bots` is still sent (always 1)
+that goes quiet without leaving is passed over after 4 s (`HOST_QUIET_MS`). A page that is itself cut off (no signal, or the phone locked) can tell: `Net.ok` is
+the send time of its last write the server answered, and everyone else is judged as of then (`Net.asOf`), so it
+doesn't take the others for gone, doesn't knock them
+out and never makes itself the host: it comes back into the show the others are playing. `set.bots` is still sent (always 1)
 because pages from before the bots became permanent read it. A private room starts when everyone in it is ready (one
 player alone counts) or the host presses Start show; a public lobby starts 20 s after a second player arrives, or
 after 30 s with one. The physics is the game's own: a fixed 60 Hz step, a capsule of three spheres pushed out of

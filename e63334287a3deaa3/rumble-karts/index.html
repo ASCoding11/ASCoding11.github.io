@@ -2693,7 +2693,14 @@ let evSeq = 0;
 // lobby-2 … lobby-6, the way the other games' Quick match moves to the next public room.
 const MAX_ROOM = 12;
 const Net = {
-  online: false, offset: 0, uid: null, db: null, room: null, refs: null, pubT: 0, joinT: 0, roundT: 0,
+  online: false, offset: 0, uid: null, db: null, room: null, refs: null, pubT: 0, joinT: 0, roundT: 0, evs: new Map(),
+  // Whoever sends an event takes it away again after 5 s; the last ones of somebody who has left are still here. One
+  // player (the first by id) clears those, so they don't pile up in a room that is never empty.
+  sweep() {
+    if ([...karts.values()].some(k => !k.ai && k.id < this.uid)) return;
+    const t = performance.now(); let n = 0;
+    for (const [k, at] of this.evs) if (t - at > 20000 && n++ < 20) { this.evs.delete(k); this.refs.events.child(k).remove().catch(() => {}); }
+  },
   now() { return Date.now() + (this.online ? this.offset : 0); },
   send(e) {
     if (!this.online) { e.id = 'L' + (++evSeq); e.t = this.now(); handleEvent(e); return; }
@@ -2761,6 +2768,7 @@ const Net = {
     r.players.on('child_added', upsert);
     r.players.on('child_changed', upsert);
     r.players.on('child_removed', s => { const k = karts.get(s.key); if (k && !k.local) k.dispose(); });
+    this.evs.clear(); r.events.on('child_added', s => this.evs.set(s.key, performance.now())); r.events.on('child_removed', s => this.evs.delete(s.key));
     r.events.on('child_added', s => {
       const e = s.val(); if (!e || typeof e.t !== 'number' || e.t < this.joinT - 1500) return;
       e.id = s.key; handleEvent(e);
@@ -2770,7 +2778,7 @@ const Net = {
   bumpRound() {
     const now = this.now(), alone = ![...karts.values()].some(k => !k.local);
     this.refs.round.transaction(cur => {
-      if (cur && now <= cur.ends + INTER_MS) return;       // someone already started it — abort
+      if (!roundOver(cur, now)) return;                    // someone already started it: abort
       // a room keeps its mode while people are in it; an empty room takes the mode of whoever starts it
       const m = cur && MODES[cur.m] && !alone ? cur.m : S.selMode;
       return { id: ((cur && cur.id) || 0) + 1, ends: now + ROUND_MS, st: now, m };
@@ -3205,11 +3213,13 @@ function onNewRound() {
   showBanner(G.name, `${M.name} · ${S.gm === 'classic' ? M.tip : G.tip}`, 2800);
   $('#hint').textContent = S.gm === 'gun' ? 'Wreck someone with your weapon to level up' : S.gm === 'zone' ? 'Follow the arrow to the zone' : 'Drive through a ? box to grab a weapon';
 }
+// Time for the next round? Also when the record makes no sense (no end, or one no round could have).
+function roundOver(r, now) { return !r || !(now <= r.ends + INTER_MS) || r.ends > now + ROUND_MS + 600000; }
 function updateRound() {
   if (S.mode === 'attract') { S.phase = 'play'; return; }
   const now = Net.now();
   if (S.mode === 'offline') { if (!S.round || now > S.round.ends + INTER_MS) S.round = { id: (S.round ? S.round.id : 0) + 1, ends: now + ROUND_MS, st: now, m: S.selMode }; }
-  else if (Net.online && now - Net.roundT > 1000) { Net.roundT = now; if (!S.round || now > S.round.ends + INTER_MS) Net.bumpRound(); }
+  else if (Net.online && now - Net.roundT > 1000) { Net.roundT = now; Net.sweep(); if (roundOver(S.round, now)) Net.bumpRound(); }
   if (!S.round) { S.phase = 'wait'; return; }
   if (S.round.id !== S.lastRoundId) { S.lastRoundId = S.round.id; onNewRound(); }
   const ph = now < S.round.ends ? 'play' : 'results';
@@ -3594,7 +3604,7 @@ $('#bMute').addEventListener('click', toggleMute);
 addEventListener('pagehide', () => Net.disconnect());
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { for (const k of karts.values()) drawLabel(k.label); });
 
-window.__rumble = { get GARAGE() { return GARAGE; }, get garageOn() { return garageOn(); }, renderer, cosOf, cosStr, setCos, handleEvent, scene, camera, whips, rollItem, whipTarget, drops, zone, zoneInfo, GG_LADDER, MODES, creditKill, tornadoes, GB_R, ITEMS, poppers, buffaloes, karts, S, mines, projectiles, simulate, Kart, Net, Q, booms, gbombs, setMap, MAPS, OB_BOX, OB_CIR, PADS, BOX_POS, SPAWNS, ZONES, pointBlocked, zoneAt, lavaNear, world };   // handy for debugging in the console
+if (navigator.webdriver) window.__rumble = { get GARAGE() { return GARAGE; }, get garageOn() { return garageOn(); }, renderer, cosOf, cosStr, setCos, handleEvent, scene, camera, whips, rollItem, whipTarget, drops, zone, zoneInfo, GG_LADDER, MODES, creditKill, tornadoes, GB_R, ITEMS, poppers, buffaloes, karts, S, mines, projectiles, simulate, Kart, Net, Q, booms, gbombs, setMap, MAPS, OB_BOX, OB_CIR, PADS, BOX_POS, SPAWNS, ZONES, pointBlocked, zoneAt, lavaNear, world };   // for tests, in automated browsers only, as in the other games
 startAttract();
 requestAnimationFrame(frame);
 })();

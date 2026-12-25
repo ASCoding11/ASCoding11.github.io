@@ -2580,6 +2580,7 @@ const Net={
     this.room=room;this.isPublic=!!isPublic;this.others.clear();this.lastPos='';this.rsStr='';
     this.refs={players:roomRef.child('players'),me:roomRef.child('players/'+this.uid)};
     this.j=Math.round(this.now());
+    this.ok=this.j;this.backAt=0;
     try{await withTimeout(this.refs.me.set(this.base()),10000,NET_BLOCKED)}
     catch(e){this.refs=null;throw new Error(e.message===NET_BLOCKED?NET_BLOCKED:'The database rules blocked the game ('+(e.code||e.message||'permission denied')+'). They need to allow rooms/tw-… the same way they allow Rumble Karts rooms.')}
     this.refs.me.onDisconnect().remove();
@@ -2590,14 +2591,25 @@ const Net={
     const players=this.refs.players;players.once('value',()=>{if(this.refs&&this.refs.players===players)this.loaded=true});
     try{if(!isPublic)history.replaceState(null,'','#'+room)}catch(e){}
   },
-  upd(o){if(!this.refs)return;o.ts=Math.round(this.now());this.hbT=performance.now();this.refs.me.update(o).catch(()=>{})},
+  upd(o){if(!this.refs)return;const at=o.ts=Math.round(this.now());this.hbT=performance.now();this.refs.me.update(o).then(()=>this.heard(at)).catch(()=>{})},
   pubPos(){
     if(!this.refs||!me)return;
     const a=me.dead||G.respawnAt?5:animCode(me),s=[r2(me.x),r2(me.y),r2(me.z),r3(me.yaw),a].join(',');
     if(s!==this.lastPos||performance.now()-this.hbT>2000){this.lastPos=s;this.upd({x:r2(me.x),y:r2(me.y),z:r2(me.z),h:r3(me.yaw),a,r:G.rs?G.rs.id:0})}
   },
   pubRS(rs){const s=JSON.stringify(rs);if(s===this.rsStr)return;this.rsStr=s;this.upd({rs:s,he:G.he})},
-  live(uid){const o=this.others.get(uid);return !!o&&this.now()-o.ts<LIVE_MS},
+  // ok: how far this page knows the room: the send time of its last write the server answered. When this page is the one
+  // that lost its signal (or slept with the phone locked), everybody else looks quiet to it, so they are judged as of
+  // then. Otherwise it would take the round over by itself and come back with its own copy, for everyone.
+  ok:0,backAt:0,
+  heard(t){
+    // back after a gap: wait until everyone's news has come in too
+    if(t-this.ok>3500){const n=performance.now();if(!this.backAt)this.backAt=n;if(n-this.backAt<1500)return}
+    this.backAt=0;if(t>this.ok)this.ok=t;
+  },
+  asOf(){return Math.min(this.now(),this.ok+2500)},
+  linked(){return !this.others.size||this.now()-this.ok<LIVE_MS},
+  live(uid){const o=this.others.get(uid);return !!o&&this.asOf()-o.ts<LIVE_MS},
   elect(){
     let best=this.uid,bh=G.host?G.he:0,bj=this.j;
     for(const [k,v] of this.others){
@@ -2697,10 +2709,11 @@ function newRound(prev){
 }
 function setRS(rs){G.lastRS=rs;Net.pubRS(rs);applyRS(rs)}
 function applyRS(rs){
-  const fresh=!G.rs||rs.id!==G.rs.id;
+  // by number and start time: two pages that each started the next round while cut off gave it the same number
+  const rk=rs.id+':'+rs.t0;
   G.rs=rs;
-  if(fresh&&rs.id!==G.roundId){
-    G.roundId=rs.id;
+  if(rk!==G.roundId){
+    G.roundId=rk;
     const key=rs.seed+':'+rs.n+':'+rs.ez+':'+rs.v;
     if(G.worldKey!==key){loadWorld(buildTower(rs.seed,rs.n,!!rs.ez,null,rs.v));G.worldKey=key}
     else{for(const p of G.W.parts)p.touch=-1;untintCps();resetCoins()}
@@ -2744,6 +2757,7 @@ function becomeHost(){
 }
 function stopHost(){G.host=false;G.he=0;Net.rsStr='';Net.upd({rs:'',he:0})}
 function hostTick(){
+  if(!Net.linked())return;   // cut off from the others: whoever is still connected runs it
   const rs=G.rs,now=Net.now();
   if(!rs){setRS(newRound(null));return}
   if(rs.ph==='climb'){
@@ -2751,7 +2765,10 @@ function hostTick(){
     const claims=[];
     if(G.myFinMs!=null&&G.finRound===rs.id)claims.push([Net.uid,G.myFinMs]);
     for(const [k,o] of Net.others){if(!Net.live(k)||!o.f)continue;const f=o.f.split(':');if(+f[0]===rs.id)claims.push([k,+f[1]])}
-    for(const [u,ms] of claims){if(!fin.some(f=>f[0]===u)&&ms>=5000&&ms<=rs.dur+60000){fin.push([u,Math.round(ms),nameOf(u).slice(0,14)]);ch=true}}
+    // each climber's own page says when it finished: that can't be later than now or quicker than anyone can climb, and
+    // one that turns up late (they were cut off) counts from two minutes back at most
+    const ran=now-rs.t0,least=Math.max(5000,G.W&&G.W.top?G.W.top*50:0);
+    for(const [u,c] of claims){const ms=Math.max(c,ran-120000);if(!fin.some(f=>f[0]===u)&&ms>=least&&ms<=Math.min(rs.dur+60000,ran+3000)){fin.push([u,Math.round(ms),nameOf(u).slice(0,14)]);ch=true}}
     if(ch){fin.sort((a,b)=>a[1]-b[1]);const n=Object.assign({},rs,{fin});if(!rs.ff){n.ff=now;n.rf=remaining(rs,now)}setRS(n);return}
     const live=liveIds(),allDone=live.length>0&&live.every(u=>rs.fin.some(f=>f[0]===u));
     if(now>rs.t0&&(remaining(rs,now)<=0||allDone))setRS(Object.assign({},rs,{ph:'inter',ne:now+10000}));

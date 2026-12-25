@@ -2918,6 +2918,7 @@ function endMatch(){
 // ---------- touches, ball ownership ----------
 const _pre={pos:new V3(),vel:new V3()};
 function onLocalTouch(c,power,now){
+  if(online&&Net.out)return;
   if(SOLO&&mode==='free')SOLO.touch(c);
   const prev=touches[touches.length-1];
   const fresh=!prev||prev.id!==c.id||now-c.lastTouchEv>600;
@@ -3915,7 +3916,7 @@ const Net={
     this.refs={room:roomRef,players:roomRef.child('players'),events:roomRef.child('events'),round:roundRef,me:roomRef.child('players/'+this.uid)};
     me.team=cnt.t[0]<=cnt.t[1]?0:1;if(cnt.t[me.team]>=size)me.team=1-me.team;
     {const c=live?sanitizeRound(cur):null;lateDown=c&&(me.team===0?c.sb<c.so:c.so<c.sb)?{key:room+':'+c.id,team:me.team}:null}   // put on the losing side of a match under way: a loss there isn't rated
-    me.id=this.uid;online=true;this.j=Math.round(this.now());
+    me.id=this.uid;online=true;this.j=Math.round(this.now());this.ok=performance.now();this.backAt=0;this.out=false;
     try{await withTimeout(this.refs.me.set(this.stateOf()),10000,NET_BLOCKED)}
     catch(e){online=false;this.refs=null;me.id='me';throw new Error(e.message===NET_BLOCKED?NET_BLOCKED:'The database rules blocked the game. They need to allow rooms/bb-… the same way they allow Rumble Karts rooms.')}
     this.refs.me.onDisconnect().remove();
@@ -3926,25 +3927,40 @@ const Net={
     const up=s=>{if(s.key===this.uid)return;onRemoteState(s.key,s.val())};
     r.players.on('child_added',up);r.players.on('child_changed',up);
     r.players.on('child_removed',s=>onRemoteLeft(s.key));
+    this.evs.clear();r.events.on('child_added',s=>this.evs.set(s.key,performance.now()));r.events.on('child_removed',s=>this.evs.delete(s.key));
     r.events.on('child_added',s=>{const e=s.val();if(!e||typeof e.t!=='number'||e.t<this.joinT-1500||e.by===this.uid||this.seen.has(s.key))return;this.seen.add(s.key);if(this.seen.size>1500)this.seen.delete(this.seen.values().next().value);handleEvent(e)});
     r.round.on('value',s=>{const v=s.val();if(v&&typeof v.id==='number'&&typeof v.ko==='number')applyRound(sanitizeRound(v))});
     try{if(!isPublic)history.replaceState(null,'','#'+room)}catch(e){}
   },
   tick(now){
     if(!online||!this.refs)return;
-    rankSync();ffKeep(false);
+    rankSync();ffKeep(false);this.lapse();
     const t=performance.now();
     if(t-this.pubT>=(state==='playing'?55:300)){
       this.pubT=t;
       // skip the write when nothing has changed (a parked car, the lobby); a heartbeat every 300 ms keeps the node fresh
       const s=this.stateOf(),key=JSON.stringify(s,(k,v)=>k==='ts'?undefined:v);
-      if(key!==this.lastKey||t-(this.lastSent||0)>=300){this.lastKey=key;this.lastSent=t;this.refs.me.set(s).catch(()=>{})}
+      if(key!==this.lastKey||t-(this.lastSent||0)>=300){this.lastKey=key;this.lastSent=t;this.refs.me.set(s).then(()=>this.heard(t)).catch(()=>{})}
     }
     if(t-this.hostT>=700){this.hostT=t;hostDuties(now)}
   },
+  // ok: how far this page knows the room: the moment it sent its last write the server answered. When this page is the one
+  // that lost its signal (or slept with the phone locked), everybody else looks quiet to it, so they are judged as of
+  // then, not by the clock.
+  evs:new Map(),ok:0,backAt:0,
+  heard(t){
+    // back after a gap: wait until everyone's news has come in too
+    if(t-this.ok>3500){const n=performance.now();if(!this.backAt)this.backAt=n;if(n-this.backAt<1500)return}
+    this.backAt=0;if(t>this.ok)this.ok=t;this.out=false;
+  },
+  asOf(){return Math.min(performance.now(),this.ok+2500)},
+  // out: cut off for so long that someone else runs the ball and the computer's cars now. Come back as the newest here so
+  // it stays that way, and take their ball: goals and touches on this page's own copy of it don't count.
+  out:false,
+  lapse(){if(!this.out&&remoteSeen.size&&performance.now()-this.ok>8000){this.out=true;this.j=Math.round(this.now());lastTouchBt=0;if(owner===this.uid)owner=this.hostUid()}},
   hostUid(){
     let best=this.uid,bj=this.j;
-    for(const [uid,v] of remoteSeen){if(performance.now()-v.seen>8000)continue;if(v.j<bj||v.j===bj&&uid<best){best=uid;bj=v.j}}
+    for(const [uid,v] of remoteSeen){if(this.asOf()-v.seen>8000)continue;if(v.j<bj||v.j===bj&&uid<best){best=uid;bj=v.j}}
     return best;
   },
   isHost(){return online&&this.hostUid()===this.uid},
@@ -3958,7 +3974,7 @@ const Net={
   goal(nr){
     if(!online||!this.refs)return;
     const id=R.id,g=R.g|0;
-    this.refs.round.transaction(cur=>(cur&&cur.id===id&&(cur.g|0)===g&&!cur.fin)?nr:undefined).then(res=>{if(!res.committed)goalPending=false}).catch(()=>{goalPending=false});
+    this.refs.round.transaction(cur=>(!this.out&&cur&&cur.id===id&&(cur.g|0)===g&&!cur.fin)?nr:undefined).then(res=>{if(!res.committed)goalPending=false}).catch(()=>{goalPending=false});
   },
   // Time ran out with the ball in the air and it has now landed: mark the match finished (unless a goal got in first).
   finT:0,
@@ -3966,7 +3982,7 @@ const Net={
     if(!online||!this.refs||!R||performance.now()-this.finT<1000)return;
     this.finT=performance.now();
     const id=R.id,g=R.g|0,at=Math.round(this.now());
-    this.refs.round.transaction(cur=>(cur&&cur.id===id&&(cur.g|0)===g&&!cur.fin)?Object.assign({},cur,{fin:at}):undefined).catch(()=>{});
+    this.refs.round.transaction(cur=>(!this.out&&cur&&cur.id===id&&(cur.g|0)===g&&!cur.fin)?Object.assign({},cur,{fin:at}):undefined).catch(()=>{});
   },
   teamsT:0,
   setTeams(tc){
@@ -4175,7 +4191,7 @@ function handleEvent(ev){
 // Host: runs the bots, takes over the ball if its owner left, and starts the next public match.
 let wasHost=false;
 function hostDuties(now){
-  for(const [uid,v] of remoteSeen)if(performance.now()-v.seen>9000){remoteSeen.delete(uid);const c=carById(uid);if(c){ffTheyLeft(c,v);removeCar(c)}if(owner===uid)owner=Net.hostUid()}
+  for(const [uid,v] of remoteSeen)if(Net.asOf()-v.seen>9000){remoteSeen.delete(uid);const c=carById(uid);if(c){ffTheyLeft(c,v);removeCar(c)}if(owner===uid)owner=Net.hostUid()}
   const host=Net.isHost();
   if(owner!==Net.uid&&owner!=='local'&&!remoteSeen.has(owner))owner=Net.hostUid();
   if(host!==wasHost){
@@ -4186,6 +4202,8 @@ function hostDuties(now){
     }
   }
   if(!host||!R)return;
+  // whoever sends an event takes it away again after 6 s; the last ones of somebody who has left are still here
+  {let n=0;const t=performance.now();for(const [k,at] of Net.evs)if(t-at>20000&&n++<20){Net.evs.delete(k);Net.refs.events.child(k).remove().catch(()=>{})}}
   // the host's team colours: put them on a new match during its first countdown (or on a round without any)
   if(R.tc!==teamPref&&(R.tc<0||!(R.g|0)&&phaseOf(now)==='countdown'))Net.setTeams(teamPref);
   // a player who joins with a bot's name: that bot takes another one

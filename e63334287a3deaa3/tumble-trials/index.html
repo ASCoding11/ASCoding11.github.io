@@ -2898,6 +2898,7 @@ const Net={
     this.room=room;this.isPublic=!!isPublic;this.others.clear();this.lastPos='';this.rsStr='';this.last={};
     this.refs={players:roomRef.child('players'),me:roomRef.child('players/'+this.uid)};
     this.j=Math.round(this.now());
+    this.ok=performance.now();this.backAt=0;
     try{await withTimeout(this.refs.me.set(this.base()),10000,NET_BLOCKED)}
     catch(e){this.refs=null;throw new Error(e.message===NET_BLOCKED?NET_BLOCKED:'The database rules blocked the game ('+(e.code||e.message||'permission denied')+'). They need to allow rooms/ko-… the same way they allow Rumble Karts rooms.')}
     this.refs.me.onDisconnect().remove();
@@ -2907,7 +2908,7 @@ const Net={
     const players=this.refs.players;players.once('value',()=>{if(this.refs&&this.refs.players===players)this.loaded=true});
     try{if(!isPublic)history.replaceState(null,'','#'+room)}catch(e){}
   },
-  upd(o){if(!this.refs)return;o.ts=Math.round(this.now());this.hbT=performance.now();this.refs.me.update(o).catch(()=>{})},
+  upd(o){if(!this.refs)return;o.ts=Math.round(this.now());const at=this.hbT=performance.now();this.refs.me.update(o).then(()=>this.heard(at)).catch(()=>{})},
   // only the fields that changed since the last write
   updDiff(o){const d={};let any=false;for(const k in o)if(this.last[k]!==o[k]){d[k]=o[k];this.last[k]=o[k];any=true}if(any||performance.now()-this.hbT>2000)this.upd(d)},
   pubPos(){
@@ -2932,11 +2933,22 @@ const Net={
   flushRS(){if(this.rsPend&&this.refs&&G.host&&G.mode==='online'&&performance.now()-this.rsT>=250)this.pubRS(this.rsPend)},
   // live: heard from in the last few seconds by this browser's own clock (browsers' server-time estimates can disagree),
   // and not a leftover node from long ago
-  live(uid){const o=this.others.get(uid);return !!o&&o.fresh&&performance.now()-o.hr<LIVE_MS},
+  // ok: how far this page knows the room: the moment it sent the last write the server answered. When this page is the one
+  // that lost its signal (or slept with the phone locked), everybody else looks quiet to it, so they are judged as of
+  // then. Otherwise it would take the show over by itself and come back with its own copy, for everyone.
+  ok:0,backAt:0,
+  heard(t){
+    // back after a gap: wait until everyone's news has come in too
+    if(t-this.ok>3500){const n=performance.now();if(!this.backAt)this.backAt=n;if(n-this.backAt<1500)return}
+    this.backAt=0;if(t>this.ok)this.ok=t;
+  },
+  asOf(){return Math.min(performance.now(),this.ok+1500)},
+  linked(){return !this.others.size||performance.now()-this.ok<HOST_QUIET_MS},
+  live(uid){const o=this.others.get(uid);return !!o&&o.fresh&&this.asOf()-o.hr<LIVE_MS},
   elect(){
     let best=this.uid,bh=G.host?G.he:0,bj=this.j;
     // a host that has gone quiet is passed over after 4 s rather than 10: its bots stand still for everyone until someone takes them over
-    for(const [k,v] of this.others){if(!this.live(k)||(k===G.hostUid&&performance.now()-v.hr>HOST_QUIET_MS))continue;const he=v.rs?v.he:0;if(he>bh||(he===bh&&(v.j<bj||(v.j===bj&&k<best)))){best=k;bh=he;bj=v.j}}
+    for(const [k,v] of this.others){if(!this.live(k)||(k===G.hostUid&&this.asOf()-v.hr>HOST_QUIET_MS))continue;const he=v.rs?v.he:0;if(he>bh||(he===bh&&(v.j<bj||(v.j===bj&&k<best)))){best=k;bh=he;bj=v.j}}
     return best;
   },
   leave(){
@@ -2999,7 +3011,7 @@ function onNode(uid,v){
   // Every position update carries the whole node, so the strings below are parsed again only when they changed
   // (or the level changed since they were last merged)
   if(uid===G.hostUid&&!G.host){
-    if(o.bt){if(!prev||prev.bt!==o.bt||prev.btRS!==G.rs){G.lastBt=o.bt;applyBots(o.bt);o.btRS=G.rs}else o.btRS=prev.btRS}
+    if(o.bt){if(!prev||prev.bt!==o.bt||prev.btRS!==G.rs){G.lastBt=o.bt;applyBots(o.bt,o.ts);o.btRS=G.rs}else o.btRS=prev.btRS}
     if(o.sw&&G.L&&G.L.swSet&&(!prev||prev.sw!==o.sw))G.L.swSet(o.sw);
     if(o.hx){if(!prev||prev.hx!==o.hx||prev.hxL!==G.L){mergeHx(o.hx);o.hxL=G.L}else o.hxL=prev.hxL}
   }
@@ -3009,7 +3021,7 @@ function onNode(uid,v){
   const e=ensureRemote(uid);
   if(e&&isFinite(o.x)&&isFinite(o.z)){
     const mm=o.m.split(',').map(Number);e.tpos.set(o.x,o.y,o.z);e.tyaw=o.h;if(mm.length>=5&&mm.every(isFinite)){e.tvel.set(mm[0],mm[1],mm[2]);e.stc=ST_CODES[mm[3]]||'move';e.b.onGround=!!(mm[4]&1);e.netHidden=!!(mm[4]&2)}
-    e.seen=performance.now();e.rt=performance.now();
+    e.seen=performance.now();if(!prev||prev.x!==o.x||prev.y!==o.y||prev.z!==o.z||prev.m!==o.m||!e.rt)e.rt=dueAt(e,o.ts);
     if(e.name!==o.n){e.name=o.n;e.bean.setTag(o.n,o.c)}
     if(!prev||prev.lk!==o.lk||prev.c!==o.c){const lk=parseLook(o.c,o.lk);if(lookStr(lk)+lk.c!==lookStr(e.look)+e.look.c){e.look=lk;e.bean.setLook(lk)}}
     if(CL&&(!prev||prev.ck!==o.ck))dressEnt(e);
@@ -3039,18 +3051,21 @@ function onNodeGone(uid){
   const e=ents.get(uid);if(e)removeEnt(e);
   Net.others.delete(uid);if(uid===G.hostUid)G.hostUid=null;renderLobby();
 }
-function applyBots(bt){
+function applyBots(bt,ts){
   const rs=G.rs;if(!rs||G.host)return;const parts=bt.split('|');if(parts[0]!==rs.id+':'+rs.rn)return;
   for(const s of (parts[1]||'').split(';')){const f=s.split(',');if(f.length<9)continue;const e=ents.get(f[0]);if(!e||e.local)continue;const n=f.slice(1).map(Number);if(!n.every(isFinite))continue;
-    e.tpos.set(n[0],n[1],n[2]);e.tyaw=n[3];e.tvel.set(n[4],n[5],n[6]);e.stc=ST_CODES[n[7]&7]||'move';e.b.onGround=!!(n[7]&8);e.netHidden=!!(n[7]&16);e.seen=performance.now();e.rt=performance.now()}
+    e.tpos.set(n[0],n[1],n[2]);e.tyaw=n[3];e.tvel.set(n[4],n[5],n[6]);e.stc=ST_CODES[n[7]&7]||'move';e.b.onGround=!!(n[7]&8);e.netHidden=!!(n[7]&16);e.seen=performance.now();e.rt=dueAt(e,ts)}
 }
+// When this update was due: the sender's stamp plus the usual trip. People are carried on from then, not from when it
+// happened to arrive, so a late one doesn't make them stall and then jump.
+function dueAt(e,ts){const a=e.trips||(e.trips=[]);a.push(performance.now()-ts);if(a.length>40)a.shift();return ts+a.slice().sort((x,y)=>x-y)[a.length>>1]}
 function updateRemotes(dt){
   const k=1-Math.exp(-dt*14),pn=performance.now();
   for(const e of ents.values()){
     if(e.local)continue;
     if(G.mode==='online'&&!e.bot&&!e.podium&&!Net.live(e.id)){removeEnt(e);continue}
     if(e.podium)continue;
-    const age=Math.min(.25,(pn-(e.rt||pn))/1000);
+    const age=clamp((pn-(e.rt||pn))/1000,-.1,.25);
     _tg.copy(e.tpos).addScaledVector(e.tvel,age);if(e.tvel.y<0&&!e.b.onGround)_tg.y=Math.max(_tg.y,e.tpos.y-3);
     const b=e.b;if(b.pos.distanceTo(_tg)>6)b.pos.copy(_tg);else b.pos.lerp(_tg,k);
     b.yaw+=angDiff(e.tyaw,b.yaw)*k;b.vel.copy(e.tvel);
@@ -3582,14 +3597,16 @@ async function goOnline(room,isPublic){
   clearEnts(false);loadLevel('yard',3);me=makeEnt({id:Net.uid,name:myName||TRN('You'),look:myLook,local:true,isMe:true});placeAt(me,G.L.spawns[0],Math.PI);
   try{await Net.join(room,isPublic)}catch(err){showMenu();throw err}
   enterGame();collectBlockers();
-  G.rs=lobbyRS(null,defaultSet());G.lkey='lobby';$('lobby').hidden=false;renderLobby();
+  // the show as the room told it while we were joining (its settings, or a round under way); nothing yet: an empty lobby
+  if(G.lastRS){G.lkey='';applyRS(G.lastRS)}
+  else{G.rs=lobbyRS(null,defaultSet());G.lkey='lobby';$('lobby').hidden=false;renderLobby()}
 }
 function onlineTick(){
   if(!Net.refs)return;
   if(!Net.loaded||performance.now()-G.joinedAt<1800)return;
   const h=Net.elect();
   if(h!==G.hostUid){G.hostUid=h;G.skewS.length=0;G.skewSet=false;if(h===Net.uid){G.skew=0;becomeHost()}else if(G.host)stopHost();renderLobby()}
-  if(G.host)hostTick();
+  if(G.host&&Net.linked())hostTick();   // cut off from the others, whoever is still connected runs it
   if(G.pendingTT&&G.rs){G.pendingTT=false;Net.upd({tt:ttString()})}
 }
 function becomeHost(){

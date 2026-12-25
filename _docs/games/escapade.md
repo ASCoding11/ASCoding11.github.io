@@ -99,7 +99,10 @@ leader is the live player who joined first (`Net.leader`); everyone else follows
 level with a seed made from the round (so codes and recipes match for everyone) and running moving parts from `lt`,
 so all players see the same moving platforms. Late arrivals' own clocks start when they arrive. When everyone in the
 room is out (6 s later), or two minutes after the first escape, the leader starts the next level; the leader can
-also pick a level from the pause menu. If the leader leaves, the next one carries on with the same round. Other
+also pick a level from the pause menu. If the leader leaves, the next one carries on with the same round. A page that is itself cut off (no signal, or the phone locked) can tell: `Net.ok` is
+the send time of its last write the server answered, and everyone else is judged as of then (`Net.asOf`), so it
+doesn't take the others for gone, and if it was away longer than the others wait it comes back as the newest one
+in the room (a new `j`), so the leader they have now stays the leader. Other
 players are drawn with `../netsmooth.js` and only while they're in your round. Every value read from another node is
 checked (`onNode`). Each node also has `v`, its page's `CORE_VER`. The leader can pick any level in the worlds and
 levels it has opened itself (pause menu, Pick the room's level); everyone else loads that level's world file when

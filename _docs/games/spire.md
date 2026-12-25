@@ -59,8 +59,12 @@ loaded) publishes the round as JSON in its own `rs`: `{id, seed, ph, t0, dur, n,
 checkpoints, so a host on an older page still works), `t0` is the server time it starts, `ff`/`rf` mark the first
 finish (from then the clock runs at double speed) and `fin` is the finish order. Other players check the round
 before using it (`cleanRS`: finite times within a day of now, a finish list of `[uid, ms, name]`, names cleaned), so
-a broken host can't freeze their page. The host takes finish claims at their word, so it isn't cheat-proof. If the
-host leaves, the next player carries on from the last round it saw. A tab in the background gets no animation
+a broken host can't freeze their page. The host only takes a finish claim that is possible (not later than now, not
+quicker than anyone can climb), but it isn't cheat-proof. If the host leaves, the next player carries on from the
+last round it saw. A page that is itself cut off (no signal, or the phone locked) can tell: `Net.ok` is
+the send time of its last write the server answered, and everyone else is judged as of then (`Net.asOf`), so it
+doesn't take the others for gone, never makes itself the host and comes back into the round the others are playing; a round is told apart by its
+number and start time together (`G.roundId`). A tab in the background gets no animation
 frames, so a 1 s timer keeps its node's `ts` fresh and, for the host, keeps the round ticking. Nothing about a round
 is kept online after it ends. Saved only in the browser, under `spire:` keys: name, colour, hat (`spire:hat`),
 checkpoints on your own (`spire:cpOn`), settings, the host's round options (now with `cp`), and a profile

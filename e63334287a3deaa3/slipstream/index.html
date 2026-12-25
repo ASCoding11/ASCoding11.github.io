@@ -1789,10 +1789,22 @@ const Net={
     this.db.ref('.info/serverTimeOffset').on('value',s=>{this.offset=s.val()||0});
     this.ready=true;
   },
-  live(uid){if(uid===this.uid)return !!this.refs;const o=this.others.get(uid);return !!o&&this.now()-o.ts<8000},
+  // ok: how far this page knows the room: the send time of its last write the server answered. When this page is the one
+  // that lost its signal (or slept with the phone locked), everybody else looks quiet to it, so they are judged as of
+  // then, not by the clock.
+  ok:0,backAt:0,
+  heard(t){
+    // back after a gap: wait until everyone's news has come in too
+    if(t-this.ok>3500){const n=performance.now();if(!this.backAt)this.backAt=n;if(n-this.backAt<1500)return}
+    this.backAt=0;if(t>this.ok)this.ok=t;
+  },
+  asOf(){return Math.min(this.now(),this.ok+2500)},
+  // Cut off for so long that someone else runs the computer's cars now: come back as the newest here, so it stays that way.
+  lapse(){if(this.others.size&&this.now()-this.ok>8000&&this.j<=this.ok){this.j=this.now();this.elect()}},
+  live(uid){if(uid===this.uid)return !!this.refs;const o=this.others.get(uid);return !!o&&this.asOf()-o.ts<8000},
   liveHumans(){ // [{uid,n,sd,sdt,rd}], me included
     const out=[{uid:this.uid,n:myName||'Driver',sd:mySeat,sdt:mySeatT,rd:myReady?1:0,me:true}];
-    const t=this.now();
+    const t=this.asOf();
     for(const [k,o] of this.others)if(t-o.ts<8000)out.push({uid:k,n:cleanName(o.v.n)||'Driver',sd:typeof o.v.sd==='number'?o.v.sd|0:-1,sdt:+o.v.sdt||0,rd:o.v.rd?1:0});
     return out;
   },
@@ -1835,7 +1847,7 @@ const Net={
     const roomRef=this.db.ref('rooms/'+room);
     this.room=room;this.isPublic=!!isPublic;this.others.clear();this.amHost=false;this.hostAt=performance.now()+1200;this.round=null;this.lastRoundId=-1;
     this.refs={room:roomRef,players:roomRef.child('players'),round:roomRef.child('round'),me:roomRef.child('players/'+this.uid)};
-    this.j=this.now();myReady=false;mySeatT=this.now();
+    this.j=this.now();this.ok=this.j;this.backAt=0;myReady=false;mySeatT=this.now();
     mode='online';
     try{await withTimeout(this.refs.me.set(this.stateOf()),10000,NET_BLOCKED)}
     catch(e){this.refs=null;mode='attract';console.error('Slipstream join write rejected',e);throw new Error(e.message===NET_BLOCKED?NET_BLOCKED:'The database rules blocked the game ('+(e.code||e.message||'permission denied')+'). They need to allow rooms/ss-… the same way they allow Rumble Karts rooms.')}
@@ -1861,16 +1873,19 @@ const Net={
   },
   publish(force){
     if(!this.refs)return;
+    // Behind another tab for 2 s, this page can't start the race or drive: hand that to someone who is looking, at once.
+    if(document.hidden&&this.amHost&&!this.gave&&this.others.size&&performance.now()-this.hiddenAt>2000){this.gave=true;this.j=this.now();this.elect();if(!this.amHost)this.refs.me.set(this.stateOf()).catch(()=>{})}
     const racing=race&&race.online&&!race.attract&&!race.ended;
     if(racing&&document.hidden)return; // a hidden tab stops sending, so someone else takes over its cars
-    if(!force&&!racing&&++this.pubT%10)return;
+    if(!force&&!racing&&!document.hidden&&++this.pubT%10)return;   // (a hidden tab's timer runs once a second at best)
     // About 15 updates a second while racing (other cars are carried forward from their speed between updates, so
     // this is plenty); when nothing has changed (the grid before the start, the results) a heartbeat every half second
     // keeps the node fresh. Others count a driver as gone after 8 s without one.
+    this.lapse();
     const s=this.stateOf(),key=JSON.stringify(s,(k,v)=>k==='ts'?undefined:v),t=performance.now();
     if(!force&&key===this.lastKey&&t-this.lastSent<500)return;
     this.lastKey=key;this.lastSent=t;
-    this.refs.me.set(s).catch(()=>{});
+    this.refs.me.set(s).then(()=>this.heard(s.ts)).catch(()=>{});
   },
   tick(){
     if(!this.refs)return;
@@ -1878,7 +1893,7 @@ const Net={
     if(t>=this.hostAt){this.hostAt=t+500;this.elect();if(this.amHost)hostDuties()}
   },
   elect(){
-    const t=this.now();let best=this.uid,bj=this.j;
+    const t=this.asOf();let best=this.uid,bj=this.j;
     for(const [k,o] of this.others){if(t-o.ts>8000)continue;const j=+o.v.j||o.ts;if(j<bj||(j===bj&&k<best)){best=k;bj=j}}
     const was=this.amHost;this.amHost=best===this.uid;
     if(this.amHost&&!was)this.hostSince=performance.now();
@@ -2072,9 +2087,9 @@ function startOnlineRace(r){
 // Coming back to a tab that was hidden for a while: whoever stayed has taken over, so don't reclaim the bots.
 document.addEventListener('visibilitychange',()=>{
   if(!Net.refs)return;
-  if(document.hidden){Net.hiddenAt=performance.now();return}
+  if(document.hidden){Net.hiddenAt=performance.now();Net.gave=false;return}
   const away=Net.hiddenAt?performance.now()-Net.hiddenAt:0;Net.hiddenAt=0;
-  const t=Net.now(),othersHere=[...Net.others.values()].some(o=>t-o.ts<8000);
+  const t=Net.now(),othersHere=[...Net.others.values()].some(o=>Net.asOf()-o.ts<8000);
   if(away>5000&&othersHere){
     Net.j=t;Net.amHost=false;
     if(race&&race.online&&!race.attract)for(const c of race.cars)if(c.ctrl==='bot'){c.ctrl='remote';c.owner='';c.snap=null}

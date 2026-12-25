@@ -11,8 +11,9 @@ or an invite's) is the room. Rooms hold up to 12 karts (`MAX_ROOM`): a full code
 (`n, c, x, z, h, s, st, hp, sh, tb, sp, gv, fz, gh, tn, d, sc, sm, sr, ts`), 20 times a second while anything
 changes; other karts are drawn from a short history of those updates (`applySnapshot`/`updateRemote`, the same idea
 as `netsmooth.js`). There is no host: the round record `rooms/<code>/round` (`{id, ends, st, m, w}`) is written with
-transactions by whoever notices it has run out, and the round number picks the map, the special drops and the zone
-spots. Everything else goes through `rooms/<code>/events/<push>` (removed after 5 s): shots, throws and hits. The
+transactions by whoever notices it has run out (or that it could never end, `roundOver`), and the round number picks the map, the special drops and the zone
+spots. Everything else goes through `rooms/<code>/events/<push>` (removed after 5 s by whoever sent it, or after 20 s by the
+first player by id if the sender has gone, `Net.sweep`): shots, throws and hits. The
 shooter's computer decides what a rocket, blaster, boomerang, buffalo or tornado hit and sends a `hit` event, but
 only the victim's own computer applies damage to its kart and reports the wreck with a `kill` event (which is what
 credits the attacker), so no computer can hurt a kart it doesn't own. Practice vs bots runs the same code offline
@@ -33,8 +34,8 @@ has finished, it slams the kart down there and then) or `whm` (missed: the whip 
 with the same rules and will Warp or Ghost out of a wind-up if they happen to hold one. Kill-feed text for the two
 reads "got creamed by" and "got whipped by". Nothing is stored between sessions except the driver name, paint, last
 room, mode and sound setting in the browser; the Leaderboards get play time, wrecks and wins through `stats.js`. On
-touch screens it shows a stick and a Fire button; `window.__rumble` exposes the game's objects for debugging and
-tests.
+touch screens it shows a stick and a Fire button; in automated browsers `window.__rumble` exposes the game's objects
+for tests.
 
 **How it is drawn** (looks only; none of it is sent to the room): each map's `look` has a `dome` entry that
 `buildSky` turns into two unlit meshes, a sky dome (a painted fade from deep sky to haze with clouds and the sun,

@@ -103,7 +103,12 @@ one in leaderboard.js, with nothing to change in the game (see stats.js, "Record
 second after the car is back on the track; a car still off the track, or just back on, at the flag is judged there
 and then (`judgeEx`), so a cut just before the line still costs 2.5 s. Each driver writes its own `players/<uid>`
 node about 15 times a second while racing (the host's node also carries every bot in `bt`; other cars are carried
-forward from their speed between updates) and every half second when nothing has changed. Nothing else is saved:
+forward from their speed between updates) and every half second when nothing has changed. The host is whoever has been
+in the room longest (`j`). A page that is itself cut off (no signal, or the phone locked) can tell: `Net.ok` is
+the send time of its last write the server answered, and everyone else is judged as of then (`Net.asOf`), so it
+doesn't take the others for gone, and
+after more than 8 s away it comes back as the newest one (`lapse`, a new `j`), so the bots stay with whoever drives
+them now. A host whose tab is hidden for 2 s hands the bots over the same way. Nothing else is saved:
 settings (name, last room, seat, track, laps, difficulty, camera, mute, driving help, the Grand Prix setup) and the
 championship under way stay in the browser under `ss:` keys. Offline, the finishing order puts whoever did more laps
 first and only then compares race times (`order`, `finK`), and a lapped car's gap reads "+1 lap"; online it still

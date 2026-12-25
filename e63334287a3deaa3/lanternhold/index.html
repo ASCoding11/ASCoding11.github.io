@@ -1103,6 +1103,7 @@ const Net={
     this.room=room;this.others.clear();
     this.refs={players:roomRef.child('players'),me:roomRef.child('players/'+this.uid)};
     this.j=Math.round(this.now());
+    this.ok=this.j;this.backAt=0;
     try{await withTimeout(this.refs.me.set(this.base()),10000,NET_BLOCKED)}
     catch(e){this.refs=null;throw new Error(e.message===NET_BLOCKED?NET_BLOCKED:'The database refused the room ('+(e.code||e.message||'permission denied')+').')}
     this.refs.me.onDisconnect().remove();
@@ -1112,8 +1113,18 @@ const Net={
     const players=this.refs.players;players.once('value',()=>{if(this.refs&&this.refs.players===players)this.loaded=true});
     try{history.replaceState(null,'','#'+room)}catch(e){}
   },
-  upd(o){if(!this.refs)return;o.ts=Math.round(this.now());this.hbT=performance.now();this.refs.me.update(o).catch(()=>{})},
-  live(uid){const o=this.others.get(uid);return !!o&&this.now()-o.ts<LIVE_MS},
+  upd(o){if(!this.refs)return;const at=o.ts=Math.round(this.now());this.hbT=performance.now();this.refs.me.update(o).then(()=>this.heard(at)).catch(()=>{})},
+  // ok: how far this page knows the room: the send time of its last write the server answered. When this page is the one
+  // that lost its signal (or slept with the phone locked), everybody else looks quiet to it, so they are judged as of
+  // then. Otherwise it would take the game over by itself and come back with its own copy, for everyone.
+  ok:0,backAt:0,
+  heard(t){
+    // back after a gap: wait until everyone's news has come in too
+    if(t-this.ok>3500){const n=performance.now();if(!this.backAt)this.backAt=n;if(n-this.backAt<1500)return}
+    this.backAt=0;if(t>this.ok)this.ok=t;
+  },
+  asOf(){return Math.min(this.now(),this.ok+2500)},
+  live(uid){const o=this.others.get(uid);return !!o&&this.asOf()-o.ts<LIVE_MS},
   elect(){
     let best=this.uid,bh=G.host?G.he:0,bj=this.j;
     for(const [k,v] of this.others){if(!this.live(k))continue;const he=v.rs?v.he:0;if(he>bh||(he===bh&&(v.j<bj||(v.j===bj&&k<best)))){best=k;bh=he;bj=v.j}}
@@ -1126,7 +1137,7 @@ function onNode(uid,v){
   if(!v||typeof v!=='object')return;
   const o=Net.others.get(uid)||{};
   o.n=cleanName(v.n)||'Keeper';o.c=/^#[0-9a-f]{6}$/i.test(v.c)?v.c:'#c9c2b5';o.j=+v.j||+v.ts||0;o.ts=Math.min(+v.ts||0,Net.now()+5000);
-  o.rs=typeof v.rs==='string'&&v.rs.length<=RS_MAX?v.rs:'';o.he=Math.min(Math.max(+v.he||0,0),1e9);
+  o.rs=typeof v.rs==='string'&&v.rs.length<=RS_MAX?v.rs:'';o.rx=typeof v.rx==='string'&&v.rx.length<=RS_MAX?v.rx:'';o.he=Math.min(Math.max(+v.he||0,0),1e9);
   if(o.rs&&o.he>G.maxHe)G.maxHe=o.he;
   // the pointer, drawn from a short history (netsmooth.js) so it glides instead of jumping
   if(!o.lag){o.lag=NetSmooth.lag();o.snaps=[]}
@@ -1137,8 +1148,11 @@ function onNode(uid,v){
   Net.others.set(uid,o);
   if(G.host&&typeof v.ac==='string'&&v.ac!==o.acSeen){o.acSeen=v.ac;takeActs(uid,v.ac)}
   if(!G.host&&o.rs&&(uid===G.hostUid||!G.hostUid)&&o.rs!==G.rsSeen){
-    G.rsSeen=o.rs;let p=null;try{p=JSON.parse(o.rs)}catch(e){}
-    if(p&&typeof p==='object'){G.lastRS=p;applyRS(p)}
+    let p=null,q=null;try{p=JSON.parse(o.rs)}catch(e){}
+    // a big game's other half (packRS): the two can arrive one after the other, so wait for the pair
+    if(p&&p.x){try{q=JSON.parse(o.rx)}catch(e){}
+      if(!q||q.ts!==p.ts)return;for(const k of ['T','E'])if(Array.isArray(p[k])&&Array.isArray(q[k]))p[k]=p[k].concat(q[k])}
+    G.rsSeen=o.rs;if(p&&typeof p==='object'){G.lastRS=p;applyRS(p)}
   }
 }
 function onNodeGone(uid){Net.others.delete(uid);const c=cursors.get(uid);if(c){scene.remove(c.m);c.tag.remove();cursors.delete(uid)}}
@@ -1153,16 +1167,33 @@ function takeActs(uid,s){
     act(S,uid,a);
   }
 }
-// The host's state as one small JSON object (about 2-5 KB in a busy wave).
+// The host's state as one small JSON object (about 2-5 KB in a busy wave; packRS sends it).
 function encodeRS(S){
   const o={v:1,g:S.g,ph:S.ph,m:S.m,df:S.df,ts:Math.round(Net.now())};
   if(S.ph==='lobby')return o;
   const mo={};for(const [u,v] of S.money)mo[u]=Math.floor(v*10)/10;
   Object.assign(o,{w:S.w,cw:S.cw,lv:S.lives,bl:r2(S.bl),sp:S.sp,en:S.endless,bk:S.bk,ki:S.kills,nid:S.nid,sq:S.seq,af:S.af,ak:S.ack,pl:S.pl,mo,
     T:[...S.towers.values()].map(t=>[t.id,TK.indexOf(t.k),t.gx,t.gz,t.lv,t.own,t.mode,t.spent]),
-    E:[...S.en.values()].map(e=>[e.id,EK.indexOf(e.k),e.p,Math.round(e.d*100),Math.ceil(e.hp),e.slowT>0?Math.round(e.slowF*100):0,Math.round(e.slowT*10),e.mx]),
+    E:[...S.en.values()].map(e=>[e.id,EK.indexOf(e.k),e.p,Math.round(e.d*100),Math.ceil(e.hp),e.slowT>0?Math.round(e.slowF*100):0,Math.round(e.slowT*10)]),
     q:[S.si,r2(S.wt)],F:S.shots.slice(-24),P:S.pend.map(p=>[r2(p.t),r2(p.x),r2(p.z),Math.round(p.dm),r2(p.sp)])});
   return o;
+}
+// The relay takes 4 KB in one message, so no field may be longer than that. A small game goes out whole in rs, as it always
+// has. A big one puts every tower and the enemies nearest the lantern in rs, as far as they fit, and the rest in rx, which
+// belongs to the rs with the same ts (x: there is an rx). A page from before rx plays on without those last few.
+const RS_FIT=3400;
+function packRS(S){
+  const o=encodeRS(S);let s=JSON.stringify(o);if(s.length<=RS_FIT||!o.T)return{rs:s};
+  const T=o.T,E=o.E.sort((a,b)=>G.W.paths[a[2]].len-a[3]/100-(G.W.paths[b[2]].len-b[3]/100)),x={ts:o.ts,T:[],E:[]};
+  o.ow=[...new Set(T.map(t=>t[5]))];o.x=1;o.T=[];o.E=[];
+  let left=RS_FIT-JSON.stringify(o).length,more=RS_FIT-40;
+  for(const [k,list] of [['T',T],['E',E]])for(const a of list){
+    if(k==='T')a[5]=o.ow.indexOf(a[5]);
+    const n=JSON.stringify(a).length+1;
+    if(n<=left){o[k].push(a);left-=n}else if(n<=more){x[k].push(a);more-=n}
+  }
+  if(!x.T.length&&!x.E.length)delete o.x;
+  return{rs:JSON.stringify(o),rx:o.x?JSON.stringify(x):null};
 }
 const num=v=>typeof v==='number'&&isFinite(v);
 // A snapshot comes from another player's browser: take only sane values and rebuild S from it.
@@ -1181,7 +1212,7 @@ function decodeRS(p,keep){
   if(Array.isArray(p.T))for(const a of p.T.slice(0,240)){
     if(!Array.isArray(a)||!num(a[0])||!TK[a[1]])continue;const gx=a[2]|0,gz=a[3]|0;if(gx<0||gx>=GW||gz<0||gz>=GH)continue;
     let t=S.towers.get(a[0]);if(!t){t={id:a[0],cd:.5};S.towers.set(a[0],t)}
-    Object.assign(t,{k:TK[a[1]],gx,gz,lv:clamp(a[4]|0,1,3),own:typeof a[5]==='string'?a[5].slice(0,128):'',mode:clamp(a[6]|0,0,3),spent:num(a[7])?a[7]:TW[TK[a[1]]].c});seenT.add(t.id);
+    Object.assign(t,{k:TK[a[1]],gx,gz,lv:clamp(a[4]|0,1,3),own:String((typeof a[5]==='string'?a[5]:Array.isArray(p.ow)&&p.ow[a[5]])||'').slice(0,128),mode:clamp(a[6]|0,0,3),spent:num(a[7])?a[7]:TW[TK[a[1]]].c});seenT.add(t.id);
   }
   for(const id of [...S.towers.keys()])if(!seenT.has(id))S.towers.delete(id);
   const seenE=new Set(),W=G.W&&G.W.mi===m?G.W:compileMap(m);
@@ -1243,8 +1274,11 @@ function sendAct(a){
 let pubAt=0;const pubSoon=()=>{pubAt=0};
 function hostPublish(force){
   if(G.mode!=='online'||!G.host||!Net.refs||!G.S)return;
-  const now=performance.now();if(!force&&now-pubAt<200)return;pubAt=now;
-  const s=JSON.stringify(encodeRS(G.S));Net.upd({rs:s,he:G.he});
+  const now=performance.now(),S=G.S;if(!force&&now-pubAt<200)return;pubAt=now;
+  // between waves nothing moves (and everyone counts the clock down themselves), so the same state once a second will do
+  if(S.ph!=='wave'){const k=JSON.stringify(encodeRS(S),(k,v)=>k==='ts'||k==='bl'?undefined:v);if(!force&&k===G.pubKey&&now-G.pubT<1000)return;G.pubKey=k}
+  G.pubT=now;const o=packRS(S);if(o.rx)G.rxOn=true;else if(G.rxOn){G.rxOn=false;o.rx=null}
+  o.he=G.he;Net.upd(o);
 }
 // who is playing: the host keeps S.pl to the live players (at most four), giving newcomers a share to start with
 function hostRoster(S){
@@ -1264,11 +1298,11 @@ function onlineTick(){
       G.host=true;G.he=G.maxHe+1;
       const S=G.lastRS?decodeRS(G.lastRS,null):null;
       if(S&&S.ph!=='lobby'){S.shots=[];S.attract=false;S.af=Math.max(S.af||0,0);for(const t of S.towers.values())t.cd=.3;for(const e of S.en.values()){e.ht=Math.random();e.st=0}
-        G.S=S;if(!G.W||G.W.mi!==S.m)buildWorld(S.m);toast('You\'re running the game now')}
+        G.S=S;if(!G.W||G.W.mi!==S.m)buildWorld(S.m);takeActs(Net.uid,JSON.stringify(G.myActs));toast('You\'re running the game now')}
       else{const lm=G.lastRS&&G.lastRS.ph==='lobby'?clamp(G.lastRS.m|0,0,MAPS.length-1):menuMap,ld=G.lastRS&&G.lastRS.ph==='lobby'?clamp(G.lastRS.df|0,0,2):menuDiff;G.S={g:Math.floor(Math.random()*1e9)+1,ph:'lobby',m:lm,df:ld,towers:new Map(),en:new Map(),money:new Map(),pl:[Net.uid],ack:{},shots:[],pend:[]};if(!G.W||G.W.mi!==lm)buildWorld(lm)}
       for(const v of towerViews.values()){scene.remove(v.m.g)}towerViews.clear();
       hostPublish(true);
-    }else if(h!==Net.uid&&G.host){G.host=false;G.he=0;Net.upd({rs:null,he:0})}
+    }else if(h!==Net.uid&&G.host){G.host=false;G.he=0;Net.upd({rs:null,rx:null,he:0})}
   }
   if(G.host&&G.S)hostRoster(G.S);
   // the pointer
