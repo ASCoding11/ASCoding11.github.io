@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Tower Defense: see what a tower does before you buy": "Tower Defense: ve qué hace una torre antes de comprarla",
+    "Tower Defense": "Tower Defense",
+    "On a phone, tap a tower to see its name and what it hits before you spend any gold.": "En el móvil, toca una torre para ver su nombre y a qué ataca antes de gastar oro.",
+    "Bigger buttons on the pause and end screens.": "Botones más grandes en la pausa y al final.",
     "Hype Cycle Exchange: see why a trade was refused": "Hype Cycle Exchange: mira por qué se rechazó una operación",
     "Hype Cycle Exchange": "Hype Cycle Exchange",
     "On a phone, the reason now shows right under the Buy or Sell button you tapped": "En el móvil, el motivo aparece justo debajo del botón de comprar o vender que tocaste",

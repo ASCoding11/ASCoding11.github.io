@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.188.34', title: 'Tower Defense: see what a tower does before you buy', kind: 'fix',
+     tags: ['Tower Defense'], items: [
+      'On a phone, tap a tower to see its name and what it hits before you spend any gold.',
+      'Bigger buttons on the pause and end screens.']},
     {date: '2026-12-24', version: '2.188.33', title: 'Hype Cycle Exchange: see why a trade was refused', kind: 'fix',
      tags: ['Hype Cycle Exchange'], items: [
       'On a phone, the reason now shows right under the Buy or Sell button you tapped',
