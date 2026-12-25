@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Open Canvas Wrapped": "Abrir Canvas Wrapped",
+    "Canvas Wrapped tells you when a paste is wrong": "Canvas Wrapped te avisa si pegas algo equivocado",
+    "Drop or type the wrong text into the Canvas Wrapped box and it now says what's missing instead of doing nothing.": "Si sueltas o escribes un texto equivocado en el cuadro de Canvas Wrapped, ahora te dice qué falta en vez de no hacer nada.",
+    "Close your story and the keyboard goes back to the button you started from.": "Al cerrar tu historia, el teclado vuelve al botón con el que empezaste.",
     "Prompted reads a college's essay page better": "Prompted lee mejor la página de ensayos de una universidad",
     "Paste a whole page into Prompted: it finds word limits written in words, limits set for a whole group, and lists of short questions": "Pega una página completa en Prompted: encuentra límites de palabras escritos con letras, límites para todo un grupo y listas de preguntas cortas",
     "Menus and page text go to the end of the list, unchecked, so only the real prompts get added": "Los menús y el texto de la página van al final de la lista, sin marcar, para que solo se agreguen las preguntas reales",

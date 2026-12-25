@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.29', title: 'Canvas Wrapped tells you when a paste is wrong', kind: 'fix',
+     link: {text: 'Open Canvas Wrapped', href: '/canvas-wrapped/'}, items: [
+      'Drop or type the wrong text into the Canvas Wrapped box and it now says what\'s missing instead of doing nothing.',
+      'Close your story and the keyboard goes back to the button you started from.']},
     {date: '2026-12-25', version: '2.233.28', title: 'Prompted reads a college\'s essay page better', kind: 'fix',
      tags: ['Prompted'], items: [
       'Paste a whole page into Prompted: it finds word limits written in words, limits set for a whole group, and lists of short questions',
