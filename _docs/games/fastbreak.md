@@ -109,3 +109,9 @@ celebration (`ACT`, a pose, and `extras()`, what flies about) moves only the dra
 gives way when that player is jumping, down or in contact; after a win your five celebrate in front of the camera
 for about three seconds before the results card (a tap or key skips it). `window.__lockers.fastbreak` puts looks on
 in tests. A test hook (`window.__fb`) exists only when `navigator.webdriver` is set.
+
+**Spanish (December 2026):** `es.js` has the game's words for [lang.js](../site/lang.md), which changes them on the page by itself; the
+EN | ES switch is the last line of the setup. A new message, play or referee's call needs its line there. Lines the game puts together
+from pieces (the quarter names, the hint bar, the shot timing, the player of the game) go through `WORDS` in `index.html`, which looks the
+pieces up in `es.js`. Team names, player names, positions (PG, SG and so on) and the signs painted in the arena stay in English. The
+controller's button list has its own words in `es.js` too.

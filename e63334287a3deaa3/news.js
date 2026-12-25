@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.14', title: 'Fastbreak speaks Spanish', kind: 'fix',
+     tags: ['Fastbreak'], items: [
+      'Play a whole match in Spanish: the title, How to play, the plays you call, the fouls and the final box score.',
+      'It follows the language you chose for the site. To change it in the game, use the EN | ES switch in the setup.']},
     {date: '2026-12-25', version: '2.233.13', title: 'Stackfall: calmer with reduced motion', kind: 'fix',
      tags: ['Stackfall'], items: [
       'If your device is set to reduce motion, the board no longer shakes on hard drops.']},
