@@ -845,6 +845,19 @@
     if (o.id === 'train' || (o.id === 'staff' && core.has('staff'))) return document.querySelector('.mb[data-tab="staff"]');
     return o.ready && !$('found').hidden && $('found').offsetWidth ? $('found') : null;
   }
+  /* With nothing to buy, no job and no gift box the arrow used to point nowhere, which was most of a late visit. After a few seconds of
+     that it leads to what your own hands are worth something at (D.HAND, D.LUCKY): the golden car, a helper who dozed off with no foreman
+     about, or the nearest bay; with a little picture, because the box is about something else. Not while you work, drive or are far away. */
+  var bored = -1;
+  function workPlace() {
+    var now = S.time; if (core.mine || P.mode !== 'walk' || !core.settled()) { bored = now; return null; }
+    if (bored < 0 || bored > now) bored = now;
+    var bl = core.bayList(), far = function (b) { return Math.hypot(L.BAYS[b.i].x - P.x, L.BAYS[b.i].z - P.z); }, gold = bl.filter(function (b) { return b.cust && b.cust.lucky && !b.staffed; })[0];   // (a mechanic has it done before you are there)
+    if (gold) return { at: L.BAYS[gold.i], pic: '\u2B50 ' };
+    var sk = !(S.staff.foreman > 0) && core.slackers()[0], him = sk && life.helperAt(sk.key); if (him) return { at: him, pic: '\uD83D\uDCA4 ' };
+    if (now - bored < 8) return null;
+    var b = bl.sort(function (p, q) { return far(p) - far(q); })[0]; return b && far(b) < 70 ? { at: L.BAYS[b.i], pic: '\uD83D\uDD27 ' } : null;
+  }
   var lit = null;
   function light(el) { if (el === lit) return; if (lit) lit.classList.remove('here'); if (el) el.classList.add('here'); lit = el; }
   function guide() {
@@ -866,6 +879,7 @@
       if (o.id === 'custom' && core.has('custom')) t = L.STUDIO;
       if (o.id === 'sell1' && core.has('show')) t = sellPlace();
       if (o.id === 'restore1' && core.has('resto')) t = L.RESTO;
+      if (o.k === 'barn' && core.barn.crates() > 0) t = world.barnDoor;   // (it is about the barn, so the arrow is too)
     }
     // no place of its own: a pad, if the box names it (the goal's own pad, or the one on the second line)
     var pp = aim && aim.pad && aim.why !== 'rep' ? padPlace() : null;
@@ -874,7 +888,8 @@
     if (!t && !gb && !race.run && second === 'job') { t = jobPlace(); guideFor = 'job'; }
     if (!t && !gb) guideFor = 'goal';
     var gift = !t && !gb && !race.run && P.mode === 'walk' && !!(core.gift && world.giftAt); if (gift) t = world.giftAt;
-    guideTarget = t; guideGift = gift; nextAt = pp && pp.what === 'pay' && t !== pp.at ? pp.at : null;
+    var work = !t && !gb && !race.run ? workPlace() : null; if (work) t = work.at; else if (t) bored = S.time;
+    guideTarget = t; guidePic = gift ? '\uD83C\uDF81 ' : work ? work.pic : ''; nextAt = pp && pp.what === 'pay' && t !== pp.at ? pp.at : null;
     var gEl = $('guide');
     if (!t && gb) {   // up, down or across the screen to the button
       gEl.hidden = false; var r = gb.getBoundingClientRect(), g = gEl.getBoundingClientRect();
@@ -886,12 +901,12 @@
   }
   /* The way to the place, every frame: the search itself takes a few frames and is done again only when something changed (js/way.js).
      The arrow turns to the next corner and the trail on the ground goes round with it, for a car in the middle of the road. */
-  var guideGift = false, wayNow = null, finder = GH.Way(world); finder.warm();
+  var guidePic = '', wayNow = null, finder = GH.Way(world); finder.warm();
   function wayTo(dt) {
     var t = guideTarget && !anyOverlay() ? guideTarget : null, car = P.mode === 'drive';
     if (!t || (!car && t === (CARX && CARX.s) && near(t.x, t.z, 4))) { wayNow = null; world.trail([], 0); return; }
     wayNow = finder.go(P.x, P.z, t, car, dt);
-    var ang = Math.atan2(wayNow.next.x - P.x, wayNow.next.z - P.z) - (cam.yaw + Math.PI), tx = (guideGift ? '\uD83C\uDF81 ' : '') + Math.round(wayNow.len) + ' m';
+    var ang = Math.atan2(wayNow.next.x - P.x, wayNow.next.z - P.z) - (cam.yaw + Math.PI), tx = guidePic + Math.round(wayNow.len) + ' m';
     $('gArr').style.transform = 'rotate(' + (-ang * 180 / Math.PI) + 'deg)'; if ($('gTxt').textContent !== tx) $('gTxt').textContent = tx;
     world.trail(wayNow.done && !swoop ? wayNow.pts : [], performance.now() / 1000, car);
   }

@@ -171,13 +171,14 @@
     $('s-shake').value = S.shake || 'full'; $('s-shake').addEventListener('change', (e) => { S.shake = e.target.value; MO.applyFeel(); MO.store(); });
     $('s-hints').checked = S.hints !== false; $('s-hints').addEventListener('change', (e) => { S.hints = e.target.checked; if (S.hints) { MO.save.hintsSeen = {}; MO.hud.resetHints(); } MO.store(); });      // (back on: every hint again)
     $('s-flash').checked = !!S.flash; $('s-flash').addEventListener('change', (e) => { S.flash = e.target.checked; MO.applyFeel(); MO.store(); });
+    $('s-help-row').hidden = !MO.touch || !!MO.mp; $('s-help').checked = S.help !== false; $('s-help').addEventListener('change', (e) => { S.help = e.target.checked; MO.store(); });      // (player.js: only for a thumb, and not against people)
     $('s-vibe-row').hidden = !(MO.touch && navigator.vibrate); $('s-vibe').checked = S.vibe !== false; $('s-vibe').addEventListener('change', (e) => { S.vibe = e.target.checked; MO.store(); if (S.vibe) MO.buzz(40); });      // (only where a phone can buzz)
     $('s-keys').addEventListener('change', (e) => { S.keys = e.target.value; MO.store(); keyLists(); MO.input.reset(); });
     $('s-auto').addEventListener('change', (e) => { S.autoReload = e.target.checked; MO.store(); }); for (const id of ['s-blood', 'n-blood']) $(id).addEventListener('change', (e) => { S.blood = $('s-blood').checked = $('n-blood').checked = e.target.checked; if (MO.mp) MO.mp.setBlood(S.blood); MO.store(); });      // (in Settings, and on the note before a first visit)
     for (const id of ['s-sens', 's-fov', 's-vol', 's-mus', 's-inv', 's-bright']) $(id).addEventListener('change', MO.store);      // kept as soon as it is let go of, not only on Done
     document.querySelectorAll('.btn').forEach((b) => b.addEventListener('pointerenter', () => { if (MO.audio.ready) MO.audio.play('ui_hover', { vol: 0.4 }); }));
     document.addEventListener('visibilitychange', () => { if (document.hidden && (M.state === 'play' || M.state === 'intro')) pause(true); });      // (the sound stops and starts by itself, on every screen: audio.js)
-    MO.on('touch', () => { keyLists(); $('p-tip').hidden = canFull || !MO.touch; $('s-vibe-row').hidden = !(MO.touch && navigator.vibrate); });      // (input.js: from fingers to the mouse and keys, or back)
+    MO.on('touch', () => { keyLists(); $('p-tip').hidden = canFull || !MO.touch; $('s-help-row').hidden = !MO.touch || !!MO.mp; $('s-vibe-row').hidden = !(MO.touch && navigator.vibrate); });      // (input.js: from fingers to the mouse and keys, or back)
     if (MO.mp) MO.mp.ui({ show: show, pause: pause, toTitle: toTitle, mark: () => { last = performance.now(); } });
     if (window.BackRoomLang && BackRoomLang.apply) BackRoomLang.apply(document.body);
   }

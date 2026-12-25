@@ -225,6 +225,8 @@
     if (K()) return start();
     var s = document.createElement('script'); s.src = BASE + 'captains.js'; s.onload = start; document.head.appendChild(s);
   }
+  // Not the shop's, but this is the one file every game loads: sound that comes back after leaving the app.
+  var snd = document.createElement('script'); snd.src = BASE + 'soundback.js'; document.head.appendChild(snd);
   // captains.js is only fetched here once the game itself has loaded.
   if (K()) start(); else if (document.readyState === 'complete') boot(); else window.addEventListener('load', boot);
 })();

@@ -1,0 +1,46 @@
+// Say Squish!: the rules, played by bots in node. No page and no network. From the repo root, any of these can run side by side:
+//   node e63334287a3deaa3/say-squish/tests/rules.js shows|text|fair|words
+// shows: whole shows for 2 to 8 people. text: everything one phone sends another, there and back, and rubbish. fair: standing still or hopping about must not win.
+// words: captions, prizes, the solo jobs.
+const SQ = require('../core.js'), Sh = require('../show.js'), W = require('../words.js'), QR = require('../qr.js'), part = process.argv[2] || 'all'; let bad = 0;
+const ok = (v, name, x) => { console.log(v ? 'ok  ' : 'FAIL', name, v ? '' : JSON.stringify(x)); if (!v) bad++; return v; }, want = p => part === 'all' || part === p;
+const seats = (n, people = 0) => Array.from({ length: n }, (_, i) => ({ uid: i < people ? 'u' + i : '', name: 'P' + i, look: i, bot: i >= people }));
+function play(o, inputs, each) { const M = Sh.make(o); let t = 0; while (M.ph !== 'end') { Sh.step(M, M.ph === 'play' && inputs ? inputs(M.S) : null, true); if (each) each(M); if (++t > 60 * 60 * 12) throw new Error('never ends'); } M.secs = t / 60; return M; }
+
+if (want('shows')) {
+  for (let n = 2; n <= 8; n++) {
+    let worst = ''; const M = play({ seed: 40 + n, seats: seats(n), rounds: 5 }, null, M => { if (M.S) for (const p of M.S.ps) if (![p.x, p.y, p.z, p.vx, p.vz, p.smile, p.sum].every(isFinite) || Math.abs(p.x) > 9 || p.z < -0.01 || p.z > SQ.DEEP + 0.01 || p.y > 4) worst = worst || JSON.stringify([M.S.kind, p]); });
+    ok(!worst, n + ' play: nobody leaves the world', worst); ok(M.pics.length === M.plan.reduce((a, p) => a + SQ.KINDS[p.kind].shots, 0), n + ' play: every photo is in the album', M.pics.length); ok(M.sums.every((s, i) => s === M.pics.reduce((a, p) => a + p.rows[i].pts, 0)), n + ' play: the scores are the photos added up', M.sums);
+    ok(M.secs < 5 * 75 + 30, n + ' play: five rounds in about five minutes', M.secs);
+  }
+  const a = play({ seed: 9, seats: seats(6), rounds: 3 }), b = play({ seed: 9, seats: seats(6), rounds: 3 }); ok(a.sums.join() === b.sums.join() && Sh.packPic(a.pics[7]) === Sh.packPic(b.pics[7]), 'the same show twice is the same', [a.sums, b.sums]);
+  for (let s = 0; s < 40; s++) { const l = Sh.plan(s, 3), m = Sh.plan(s, 5); if (l[0].kind !== 'class' || !l[2].dbl || l[0].dbl || new Set(l.map(p => p.kind)).size !== 3 || m.length !== 5 || new Set(m.slice(0, 4).map(p => p.kind)).size !== 4 || !m[4].tw || !m[4].dbl) { ok(false, 'what a show is made of', [l, m]); break; } if (s === 39) ok(true, 'a show starts with a class photo, never repeats a kind until all four are done, and ends on double points'); }
+  // people drop out for a bot and come back
+  const M = Sh.make({ seed: 3, seats: seats(4, 4), rounds: 1 }); let k = 0; while (M.ph !== 'end') { if (k++ === 600) M.seats[2].bot = true; if (k === 1500) M.seats[2].bot = false; Sh.step(M, [null, null, null, null], true); } ok(M.sums.length === 4, 'a seat goes to a bot and back');
+}
+if (want('text')) {
+  let big = 0, bigS = 0, bigP = 0, wrong = '';
+  for (const kind of SQ.NAMES) for (const tw of SQ.TWISTS) { const M = play({ seed: 77, seats: seats(8, 8).map(s => ({ ...s, uid: 'x'.repeat(28), name: 'W'.repeat(12), bot: true })), plan: [{ kind, tw, dbl: true }] }, null, M => {
+    if (M.S && M.S.tick % 23 === 0) { const t = SQ.pack(M.S), U = SQ.unpack(t); big = Math.max(big, t.length); if (!U || SQ.pack(U) !== t) wrong = wrong || kind + ' round ' + t; } });
+    const s = Sh.packShow(M), u = Sh.unpackShow(s); bigS = Math.max(bigS, s.length); if (!u || Sh.packShow(u) !== s) wrong = wrong || 'show ' + s; for (const p of M.pics) { const t = Sh.packPic(p), q = Sh.unpackPic(t); bigP = Math.max(bigP, t.length); if (!q || Sh.packPic(q) !== t) wrong = wrong || 'photo ' + t; } }
+  ok(!wrong, 'a round, a show and a photo come back from text exactly as they went', wrong); ok(big + bigS + bigP + 400 < 3500, 'all of it in one update stays under the relay\'s 4 KB (round ' + big + ', show ' + bigS + ', photo ' + bigP + ')');
+  // carrying on from the text, as a phone that takes over does
+  const S = SQ.newRound({ kind: 'selfie', n: 6, seed: 5, bots: Array(6).fill(0.5) }); for (let i = 0; i < 900; i++) SQ.step(S); const T = SQ.unpack(SQ.pack(S)); T.bots = S.bots; while (T.ph !== 'over') SQ.step(T); ok(T.shot === T.shots && T.ps.every((p, i) => p.sum >= S.ps[i].sum), 'a round goes on from its text');
+  // rubbish from a stranger
+  const good = [SQ.pack(S), Sh.packShow(Sh.make({ seed: 1, seats: seats(5), rounds: 3 })), Sh.packPic(play({ seed: 2, seats: seats(5), rounds: 1 }).pics[0])], fns = [SQ.unpack, Sh.unpackShow, Sh.unpackPic], rnd = SQ.rng(8); let n = 0, err = '';
+  for (let i = 0; i < 6000; i++) { const w = i % 3; let t = good[w]; for (let j = 0; j < 1 + rnd() * 6; j++) { const a = Math.floor(rnd() * t.length), b = Math.floor(rnd() * 12); t = t.slice(0, a) + ['', 'zzzzzzzz', '-', ',', ';', '|', 'NaN', '9e99', '[', '"', '{}', 'null'][Math.floor(rnd() * 12)] + t.slice(a + b); } try { const q = fns[w](t); if (q) { n++; if (w === 0) { q.bots = Array(q.n).fill(0.5); for (let k = 0; k < 20; k++) SQ.step(q); SQ.solo(q, 0, { mx: 1, mz: 0, hop: true }); if (q.ps.some(p => !isFinite(p.x + p.z + p.y))) throw new Error('NaN'); } if (w === 1) { Sh.step(q, [], true); Sh.ranks(q); } if (w === 2) W.caption(q, 1, {}); } } catch (e) { err = err || e.message + ' from ' + t.slice(0, 200); } }
+  ok(!err, 'rubbish never breaks anything (' + n + ' of 6000 were still readable)', err); for (const t of [null, undefined, '', '||', 5, {}, '[]', 'null', '{"l":[null],"q":[null,null],"m":[]}']) for (const f of fns) try { f(t); } catch (e) { ok(false, 'rubbish: ' + String(t), e.message); }
+  ok(QR.grid('https://ascoding11.com/e63334287a3deaa3/say-squish/#sq-mop-123').length === 33 && !QR.grid('x'.repeat(400)), 'the QR code of an invite is version 4');
+}
+if (want('fair')) {
+  const R = 14, styles = { still: () => null, hops: (S, p) => ({ mx: Math.sin(S.tick / 40), mz: Math.cos(S.tick / 55), hop: true }), careful: (S, p) => { p.ai = S.br || null; const a = SQ.think(S, p, 0.95); S.br = p.ai; p.ai = null; return a; } };
+  for (const kind of SQ.NAMES) { const res = {}; for (const s in styles) { let win = 0, mine = 0, rest = 0; for (let r = 0; r < R; r++) { const S = SQ.newRound({ kind, n: 6, seed: 300 + r * 17, bots: [null, 0.4, 0.4, 0.4, 0.4, 0.4] }); while (S.ph !== 'over') SQ.step(S, [styles[s](S, S.ps[0])]); const l = S.ps.map(p => p.sum); if (l[0] === Math.max(...l)) win++; mine += l[0]; rest += (l.reduce((a, b) => a + b) - l[0]) / 5; } res[s] = [win, mine / rest]; }
+    ok(res.still[0] <= 1 && res.still[1] < 0.75, kind + ': standing still loses', res); ok(res.hops[0] <= 1 && res.hops[1] < 0.75, kind + ': hopping about all the time loses', res); ok(res.careful[1] > 1.02 && res.careful[1] > res.still[1] * 1.3, kind + ': playing it properly pays (' + res.careful[1].toFixed(2) + ' times the others)', res); }
+}
+if (want('words')) {
+  let left = '', repeats = 0, total = 0; for (let s = 0; s < 6; s++) { const M = play({ seed: 500 + s, seats: seats(7), rounds: 5 }), used = {}, all = []; for (const p of M.pics) { const c = W.caption(p, s, used); if (/\{[^ab]\}/.test(c.t) || c.t.includes('{a}') && !(c.a >= 0) || c.t.includes('{b}') && !(c.b >= 0 && c.b < 7)) left = left || c; all.push(c.t); for (let i = 0; i < 7; i++) if (!W.tag(p.at[i], p.rows[i], p)) left = left || 'no tag'; p.cap = { k: c.k, i: c.i, a: c.a, b: c.b, v: c.v }; const q = Sh.unpackPic(Sh.packPic(p)); if (W.line(q.cap) !== c.t || q.cap.a !== c.a || q.cap.b !== c.b) left = left || ['the caption does not travel', c, q.cap]; delete p.cap; if (W.caption(q, s, {}).t !== W.caption(Sh.unpackPic(Sh.packPic(q)), s, {}).t) left = left || 'two phones, two captions'; } total += all.length; repeats += all.length - new Set(all).size;
+    ok(M.aw.length >= 3 && new Set(M.aw.map(a => a[1])).size === M.aw.length && M.aw.every(a => Sh.AW[a[0]] && a[1] < 7), 'show ' + s + ': ' + M.aw.length + ' prizes, one each', M.aw); }
+  ok(!left, 'every caption names somebody who is there', left); ok(repeats / total < 0.1, 'the album hardly repeats itself (' + repeats + ' of ' + total + ')'); for (const k of SQ.ORDERS) if (!W.SAY[k]) ok(false, 'words for the order ' + k);
+  Sh.JOBS.forEach((j, i) => { let half = 0, own = 0; for (let r = 0; r < 8; r++) { const M = Sh.make({ seed: 60 + r, seats: seats(j.seats, 1), skill: j.skill, plan: [{ kind: j.kind, tw: j.tw || '', dbl: false }] }); let br = null, last = null; while (M.ph !== 'end') { let a = null; if (M.ph === 'play') { const p = M.S.ps[0]; if (last !== M.S) br = null; last = M.S; p.ai = br; a = SQ.think(M.S, p, 0.9); br = p.ai; p.ai = null; } Sh.step(M, [a], true); if (M.S) for (const e of M.S.ev) { if (e.k === 'board' && e.p === 0) M.boards = (M.boards | 0) + 1; if (e.k === 'flat' && e.by === 0) M.stomps = (M.stomps | 0) + 1; if (e.k === 'bonk' && e.by === 0) M.bonks = (M.bonks | 0) + 1; } } const t = Sh.ticks(M, j); half += t[0]; own += t[1]; } ok(half >= 2, 'job ' + (i + 1) + ' (' + j.n + '): a careful player gets through (' + half + ' of 8 in the top half, own goal ' + own + ' of 8)', half); });
+}
+console.log(bad ? bad + ' FAILED' : 'all passed'); process.exit(bad ? 1 : 0);
