@@ -410,7 +410,8 @@ at the top, so you always see your character.
   minutes, and after that whenever no job or order needs it (`campLine`, `secondLine`).
 - **Pictures and text size.** The little pictures in the HUD, bubbles, cards and pads are drawn (`../tycoon-icons.js`,
   notes in `_docs/site/tycoon-icons.md`); the texts hold emoji, and `pic()` in `game.js` swaps them on the way to the
-  screen. On a computer (a mouse, 1000 × 600 or more) nothing in the HUD is smaller than 16 px but the marks on the ad button.
+  screen. On a computer (a mouse, 1000 × 600 or more) nothing in the HUD is smaller than 16 px but the marks on the ad button,
+  and the cards are a fifth larger (`zoom`).
 - **HUD.** Top left: one cash box (cash, which rolls up to its new value, with income per second small under it, and
   a "+" for the shop), one boost chip with the total multiplier and the shortest time left, and the Legacy chip
   (`#lgChip`). A banner (`#banner`) drops in for a new area, a new wood, a new camp, a treehouse piece and the first

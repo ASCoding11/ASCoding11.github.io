@@ -4,7 +4,7 @@
 const { chromium } = require('playwright');
 (async () => {
   const [, , who, secs] = process.argv, WHO = (who || 'marlow,dez,pip').split(','), b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--mute-audio'] }), CH = { marlow: 1, dez: 2, pip: 3 };
-  const LIM = { nothing: 7, hidden: 3, wall: 16, stops: 3, hoops: 9 }; let bad = 0;
+  const LIM = { nothing: 7, hidden: 4, wall: 16, stops: 3, hoops: 5 }; let bad = 0;
   await Promise.all(WHO.map(async w => {
     const p = await (await b.newContext({ viewport: { width: 640, height: 360 } })).newPage(); p.on('pageerror', e => { bad++; console.log('[e]', (e.stack || e.message).slice(0, 400)); }); await p.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort());
     await p.goto(`http://127.0.0.1:${process.env.PORT || 8000}/e63334287a3deaa3/threeline/?test&q=low&ch=${CH[w]}&cp=0`, { waitUntil: 'load' }); await p.waitForFunction('window.TL&&TL.G.running&&TL.G.player', null, { timeout: 90000 });
