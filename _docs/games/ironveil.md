@@ -96,7 +96,8 @@ men are about: hanging back let it drive off, so a straight sprint to it on Regu
 of yours, and stayed for as long as he saw him. Where your squad hits a quarter as often on purpose (`lean`), two of them could shoot at each other
 for a minute and a half, and an officer behind them waited for that man to go in first. On The Crossroads the first attack so took 99 to 121 s, with
 nobody in sight for up to 84 s of it, and The Bridge's hold had gaps of up to 110 s. Now he stops for 4 to 7 s (`mate.stop`) and goes on for 5 to 8
-(`mate.go`) before he stops for another, and an officer does not wait for somebody who went in more than 20 s ago (`over`, `flank.js`). The first
+(`mate.go`) before he stops for another; the man whose turn it is to come in for you, or to go round, for 2 s at most
+(`mate.sent`; nobody else is sent while he stands there); and an officer does not wait for somebody who went in more than 20 s ago (`over`, `flank.js`). The first
 attack takes 34 to 49 s. A slow test player finished The Crossroads in 319 to 325 s (307 to 401) and The Bridge in 226 to 239 s (277 to 407), hurt no more than before.
 
 **When they have lost you (25 December 2026; test: `tests/search.js`).** Campaign only (`FL.lost` and `FL.look` in `js/flank.js`, numbers in
@@ -361,7 +362,8 @@ demolition charges on the parapets (hold E; these targets are `instant`: no fuse
 the east end is clear there is a checkpoint behind its sentry box, out of sight of the gun across the river; a
 machine gun in the north-west nest covers the length of the bridge and can't be flanked, so it is a job for the
 rifle or a grenade. Part two: hold the bridge through three counter-attacks from the west bank (each start is a
-checkpoint; soldiers can only cross by the bridge); ammunition is stacked at the east sandbags (walk up to it, every
+checkpoint; soldiers can only cross by the bridge); the pause between them is 17 s, or ends some 9 s in once you are set: loaded, restocked, healed and at the sandbags (`W.ready`, 25 December 2026,
+test: `tests/pauses.js`); ammunition is stacked at the east sandbags (walk up to it, every
 20 s); the last attack brings mortars (a thump, then a bomb where you stood 2.6 s before; see "Mortar bombs" below).
 When the third attack is
 beaten a tank of ours (plain olive, no markings) comes up the east road and the mission ends where you stand.
@@ -545,7 +547,7 @@ a charge on its engine deck from behind. That starts the fall-back: more armour 
 through the square to the farm, under mortar fire and with an attack following (Abbott's and Reyes's posts move to
 the farm's west and east gates). Once you are in the yard (a checkpoint) the farm's west side is attacked, and when
 that is beaten, or after 80 s, the second tank comes in by the east road, turns up the north road and stops in the
-lane mouth (a checkpoint), firing down the lane into the yard. It is forty seconds on the road, so two riflemen come ahead
+lane mouth (a checkpoint), firing down the lane into the yard. It is 35 s on the road (43 before `road: 5.4` on its target, the speed of its first stretch, 25 December 2026), so two riflemen come ahead
 of it over the fields to the west (`st.scouts`; not when you come back in at that checkpoint, where the tank has already
 stopped); until 25 December 2026 there was nothing to do but wait. You go out through the farmhouse's back door and
 round by the fields to the north road, and set a charge on that one too; then the relief column's two lorries are on

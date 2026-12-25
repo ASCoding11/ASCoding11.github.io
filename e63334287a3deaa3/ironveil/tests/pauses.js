@@ -1,0 +1,35 @@
+/* WWII: Frontline: waits that used to be longer than they need be (25 December 2026). The bridge (js/maps/bridge.js): between two counter-attacks you get the time
+   you need: set (loaded, restocked, healed, at the sandbags) they come after some 9 s, not set after 17 s as before. The Crossroads (js/tank.js, `road`): the
+   second tank comes down the east road at 5.4 m/s, takes the corner no faster than before and stops where it always did. And a man sent in for you does not
+   stand for one of your men for more than about 2 s (js/enemy.js, T.mate.sent).
+   Run: node tests/pauses.js   (the site served on BASE, http://localhost:8765 unless given) */
+const { chromium } = require('playwright'), BASE = process.env.BASE || 'http://localhost:8765'; let bad = 0;
+const check = (ok, what, got) => { if (!ok) bad++; console.log((ok ? '  ok   ' : '  FAIL ') + what + (ok ? '' : ': ' + JSON.stringify(got))); };
+(async () => { const browser = await chromium.launch({ executablePath: process.env.CHROME, args: ['--use-gl=angle', '--use-angle=swiftshader', '--no-sandbox'] }), errs = [];
+  const open = async (m) => { const p = await (await browser.newContext({ viewport: { width: 640, height: 360 } })).newPage(); p.on('pageerror', (e) => errs.push(e.message));
+    await p.addInitScript(() => { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); Element.prototype.requestPointerLock = () => {}; });
+    await p.goto(BASE + '/e63334287a3deaa3/ironveil/?q=low&unlock&nocine&m=' + m); await p.waitForFunction(() => window.__ready, null, { timeout: 300000 });
+    await p.evaluate(() => { window.requestAnimationFrame = () => 0; __mo.deploy(false); }); await p.waitForFunction(() => /intro|play/.test(MO.mission.state), null, { timeout: 60000, polling: 100 });
+    await p.evaluate(() => { for (let i = 0; i < 600 && MO.mission.state !== 'play'; i++) __mo.step(1); MO.input.poll = () => {}; }); return p; };
+  const [a, b] = await Promise.all([open('bridge'), open('crossroads')]);
+  const br = await a.evaluate(() => { const P = MO.player, W = MO.weapon, E = MO.enemies, st = MO.mission.state_(), out = {}; st.phase = 1; st.beaten = 1; let low = 100;      // (low: what you heal to; a wave begins with a checkpoint, which makes you whole)
+    const wait = (set) => { E.clear(); E.queue.length = 0; st.waveOn = false; st.lull = 17; st.beaten = 1; set(); let t = 0; for (; t < 25 && !st.waveOn; t += 1 / 30) { low = Math.min(low, P.cap); __mo.step(1); } return +t.toFixed(1); }, at = (x, z) => { P.pos.set(x, 0, z); P.vel.set(0, 0, 0); };
+    out.set = wait(() => { P.mend(); W.refill(); at(13, 0); }); out.worn = wait(() => { P.mend(); W.refill(); at(13, 0); __mo.step(60); P.god = false; P.damage(30, 0, 0); window.HP = P.hp; }); out.cap = Math.round(low); out.hp = Math.round(window.HP);
+    out.dry = wait(() => { P.mend(); W.refill(); W.reserve = 0; at(13, 0); }); out.empty = wait(() => { P.mend(); W.refill(); W.ammo = 1; at(13, 0); }); out.away = wait(() => { P.mend(); W.refill(); at(-24, 0); }); return out; });
+  check(br.set > 7 && br.set < 11, 'the bridge: set, they come after ' + br.set + ' s', br); check(br.worn > 7 && br.worn < 11 && br.cap < 100 && br.hp < 80, 'hurt and healed as far as you heal (' + br.cap + '): ' + br.worn + ' s', br);
+  check([br.dry, br.empty, br.away].every((q) => q > 16.5 && q < 18), 'out of rounds, not loaded or away from the sandbags: the whole 17 s (' + [br.dry, br.empty, br.away].join(', ') + ')', br);
+  const cr = await b.evaluate(() => { const L = MO.level, t = L.targets.find((q) => q.id === 'T2'), tk = t.tank, P = MO.player, E = MO.enemies, S = MO.mission; P.god = true; P.pos.set(-28, 0, -40); E.clear(); S.state_().phase = 'x'; const up = MO.missions.current.update; MO.missions.current.update = () => {};
+    const run = (road) => { t.road = road; tk.go(); let s = 0, top = 0, corner = 0; for (; s < 70 && tk.state === 'drive'; s += 1 / 30) { __mo.step(1); if (tk.x > 6) top = Math.max(top, tk.v); if (tk.x < 2 && tk.z < -1 && tk.z > -10) corner = Math.max(corner, tk.v); E.clear(); } return { s: +s.toFixed(1), top: +top.toFixed(1), corner: +corner.toFixed(1), at: [+tk.x.toFixed(1), +tk.z.toFixed(1)], state: tk.state }; };
+    const r = { now: run(t.road) }; r.was = run(0); MO.missions.current.update = up; return r; });
+  check(cr.now.state === 'park' && cr.now.at.join() === cr.was.at.join(), 'the second tank stops where it did: ' + cr.now.at, cr); check(cr.now.s < cr.was.s - 6 && cr.now.top > 5 && cr.now.top < 5.6, 'and gets there in ' + cr.now.s + ' s instead of ' + cr.was.s, cr); check(cr.now.corner <= 3.3, 'no faster round the corner: ' + cr.now.corner + ' m/s', cr);
+  // a real man on his way in: you behind the farmhouse, one of yours out on the square in his sight. How long he stands at a time, over a minute, neither able to hurt the other
+  const st = await b.evaluate(() => { const E = MO.enemies, T = MO.TUNE.enemy.mate, P = MO.player, f = MO.squad.list.find((q) => q.alive), los = MO.phys.los, up = MO.missions.current.update; MO.missions.current.update = () => {}; const out = {}, keep = T.sent;
+    // a place for each: you hidden from the way he comes for most of it, 24 m or less from him, and your man where he sees him
+    let at = null; for (let n = 0; n < 6000 && !at; n++) { const px = -30 + Math.random() * 60, pz = -40 + Math.random() * 60, a = Math.random() * 6.28, d = 20 + Math.random() * 6, sx = px + Math.sin(a) * d, sz = pz + Math.cos(a) * d, c = Math.random() * 6.28, fx = sx + Math.sin(c) * 12, fz = sz + Math.cos(c) * 12;
+      if (![[px, pz], [sx, sz], [fx, fz]].every((q) => MO.phys.walkable(q[0], q[1])) || los(sx, 1.5, sz, px, 1.2, pz) || !los(sx, 1.5, sz, fx, 1.2, fz) || los(fx, 1.5, fz, px, 1.2, pz)) continue; const w = MO.phys.path(sx, sz, px, pz); if (w && w.length > 2) at = { px, pz, sx, sz, fx, fz }; }
+    if (!at || !f) return { at, f: !!f };
+    for (const k of [keep, 1]) { T.sent = k; let most = 0, seen = 0; for (let r = 0; r < 6; r++) { E.clear(); E.queue.length = 0; P.pos.set(at.px, 0, at.pz); const s = E.spawn('r', at.sx, at.sz, { state: 'combat', plain: true }); s.hit = () => {}; f.hit = () => {}; s.seen.x = at.px; s.seen.z = at.pz; let still = 0;
+        for (let i = 0; i < 300; i++) { s.seen.t = MO.time; P.pos.set(at.px, 0, at.pz); f.x = at.fx; f.z = at.fz; __mo.step(1); if (s.role === 'in' && s.mk && !s.los && s.speed < 0.15) { still += 1 / 30; most = Math.max(most, still); seen++; } else still = 0; } } out[k === 1 ? 'was' : 'now'] = +most.toFixed(1); out['n' + k] = seen; }
+    T.sent = keep; E.clear(); MO.missions.current.update = up; return out; });
+  check(st.now > 0.3 && st.now < 2.8 && st.was > 3.9, 'sent in for you, he stops for one of yours for ' + st.now + ' s at most (before: ' + st.was + ' s)', st);
+  check(!errs.length, 'no errors', errs); await browser.close(); console.log(bad ? bad + ' failed' : 'all passed'); process.exit(bad ? 1 : 0); })().catch((e) => { console.log('FAIL', e); process.exit(1); });
