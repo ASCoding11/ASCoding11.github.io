@@ -1,0 +1,10 @@
+{
+  "kind": "fix",
+  "title": "Turbo Trail: your best full run, in Spanish too",
+  "tags": ["Turbo Trail"],
+  "items": ["With the game in Spanish, the best time under Full run on the start screen now reads in Spanish."],
+  "es": {
+    "Turbo Trail: your best full run, in Spanish too": "Turbo Trail: tu mejor carrera completa, también en español",
+    "With the game in Spanish, the best time under Full run on the start screen now reads in Spanish.": "Con el juego en español, el mejor tiempo de la carrera completa en la pantalla de inicio ahora se lee en español."
+  }
+}
