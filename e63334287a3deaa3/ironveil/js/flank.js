@@ -7,6 +7,7 @@
      watch   stays where he is, or a few steps off where he can see the place, kneels and keeps his weapon on it. Every few seconds the next of
              them goes in, so it is never a siege.
    Men further off run up as they always did. An officer watches as long as there are others to send. Men sent for you by the mission and men on a stair are left alone.
+   When none of them finds you they look for you round about for a while (FL.look), and then go back to their posts.
    And you can hear them come: MO.tread, at the foot of this file. */
 (function () {
   'use strict';
@@ -20,8 +21,8 @@
     late: 8,                           // seconds after which a man who went in no longer keeps the next one waiting
     react: [0.45, 0.35]                // you step out in front of one who has his weapon on the place: seconds before his first shot, at least, plus up to (and that shot is as poor as any first one)
   };
-  let next = 0, tried = 0;
-  FL.reset = () => { next = tried = 0; };
+  let next = 0, tried = 0, picked = 0; const looked = [];
+  FL.reset = () => { next = tried = picked = 0; looked.length = 0; };
   const ready = (s) => s.alive && s.state === 'combat' && !s.hold && s.perch === undefined && !s.climb && s.downT < 0 && !s.runTo && !(s.onto > MO.time) && !((s.rushT || 0) > MO.time) && !(s.focus && s.focus.live);
   const count = (role) => { let n = 0; for (const s of MO.enemies.list) if (s.role === role && ready(s) && !(role === 'in' && MO.time - s.inAt > N.late)) n++; return n; };
   /* an officer sends the others in and stays back, as long as there are others */
@@ -71,6 +72,29 @@
   };
   /* saw: because he sees you again */
   FL.drop = (s, saw) => { if (saw && s.role === 'watch') { s.first = true; s.fireT = Math.max(s.fireT, N.react[0] + Math.random() * N.react[1]); } s.role = ''; s.way = null; s.post2 = null; s.watchT = 0; };
+
+  /* you are gone: he came to the place and nobody has seen you for 14 s. Until 25 December 2026 they all stood there for 7 s and went back to their posts.
+     Now each goes from one place nearby to the next for some twenty seconds, weapon up, further out as he goes: round the corners he cannot see past first,
+     and never where one of them has just been. He knows no more than that: a noise or a glimpse of you takes him there. */
+  const W = FL.W = { time: [14, 7], start: [0.8, 2.2], from: 4, to: 15, gap: 4.5, old: 25, pause: [1.4, 1.2], pace: 1.5 };      // seconds he looks, at least, plus up to; seconds before he sets off; how far from the place (metres); how far apart the places are; seconds after which one may be looked at again; seconds he stands at each; how fast he goes (times a walk with his weapon up)
+  FL.lost = (s) => { const t = MO.time; s.seek = { x: s.seen.x, z: s.seen.z, t: s.seen.t, end: t + W.time[0] + Math.random() * W.time[1], g: null, wait: W.start[0] + Math.random() * W.start[1], h: s.h, n: 0 }; s.searchT = 1e3; };
+  FL.found = (s) => { s.seek = null; s.quick = 1; };      // (or something else has come up)
+  function where(s, K) {
+    const t = MO.time; picked = t; while (looked.length && t - looked[0].t > W.old) looked.shift(); const C = [], far = W.from + 3 + (W.to - W.from - 3) * Math.min(1, K.n / 4);
+    for (let n = 0; n < 16; n++) { const a = Math.random() * 6.283, r = W.from + Math.random() * (far - W.from), x = K.x + Math.sin(a) * r, z = K.z + Math.cos(a) * r, d = Math.hypot(x - s.x, z - s.z);
+      if (d < 2.5 || !MO.phys.walkable(x, z) || looked.some((q) => Math.hypot(q.x - x, q.z - z) < W.gap)) continue; C.push({ x: x, z: z, c: d + (MO.phys.los(s.x, s.y + 1.5, s.z, x, s.y + 1, z) ? 9 : 0) }); }
+    C.sort((a, b) => a.c - b.c); K.n++;
+    const g = C[0], p = g && MO.phys.path(s.x, s.z, g.x, g.z); if (!p || !p.length || leg(p, s.x, s.z, g.x, g.z)[0] > Math.hypot(g.x - s.x, g.z - s.z) * 2 + 8) return null;      // (one search at a time: another place in a moment)
+    looked.push({ x: g.x, z: g.z, t: t }); s.path = p; s.pi = 0; return g;
+  }
+  FL.look = (s, dt, o) => {
+    const K = s.seek, t = MO.time; if (t > K.end || s.perch !== undefined || s.downT >= 0) { FL.found(s); s.searchT = 0; return false; }
+    if (s.seen.t > K.t) { K.t = s.seen.t; K.end = Math.max(K.end, t + 8); if (!K.g || Math.hypot(K.g.x - s.seen.x, K.g.z - s.seen.z) > 2) { K.x = s.seen.x; K.z = s.seen.z; K.g = { x: K.x, z: K.z }; s.goTo(K.x, K.z); } }
+    o.aim = true; if (K.g && s.path && s.pi < s.path.length) { const w = s.path[s.pi]; K.h = Math.atan2(w.x - s.x, w.z - s.z); s.quick = W.pace; o.face = K.h + Math.sin(t * 1.7 + s.ph) * 0.3; return true; }
+    if (K.g) { K.g = null; K.wait = K.for = W.pause[0] + Math.random() * W.pause[1]; K.side = Math.random() < 0.5 ? 1 : -1; }      // (there: a look to one side and the other)
+    s.quick = 1; s.path = null; K.wait -= dt; o.face = K.h + (K.for ? K.side * Math.sin((1 - K.wait / K.for) * 6.283) * 1.1 : 0);
+    if (K.wait <= 0 && t !== picked) { K.g = where(s, K); if (!K.g) K.wait = 0.2; } return true;
+  };
 
   /* a foot of his comes down, at spd metres a second (feet(), enemy.js): theirs you hear to 24 m at a run, 14 at a walk, 7 bent low, a little louder when
      he is outside your view, since two speakers cannot say that something is behind you; the squad's softly, so the two are not mistaken for each other.

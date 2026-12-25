@@ -246,6 +246,7 @@
     'A grenade gets men out from behind cover.': 'Una granada saca a los hombres de detrás de su cobertura.',
     'Rounds close to a man make him duck, even if they miss.': 'Las balas que pasan cerca de un hombre lo hacen agacharse, aunque fallen.',
     'Listen: you can hear a man run before you see him.': 'Escucha: oyes correr a un hombre antes de verlo.',
+    'Hurt? Get out of sight and keep moving. They search round where they last saw you.': '¿Herido? Escóndete y no te quedes quieto. Buscan alrededor de donde te vieron por última vez.',
     'A charge needs a clear line: no wall between you and the target.': 'Una carga necesita la línea libre: ningún muro entre tú y el objetivo.',
     'Out of fire for a few seconds, your health starts to come back.': 'Unos segundos lejos del fuego y tu salud empieza a volver.',
     'From behind, the rifle butt kills without a sound.': 'Por la espalda, la culata mata sin hacer ruido.',

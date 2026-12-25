@@ -90,6 +90,14 @@ poor as any first one. An officer stays back while there is somebody to send. Me
 left alone. A mission file may have `press()`: while it says true they all run in as before. Rail Yard has one at the truck, which waits while
 men are about: hanging back let it drive off, so a straight sprint to it on Regular worked 12 times in 12 (`tests/yard.js`; 1 in 12 without the roles, 12 in 30 now).
 
+**When they have lost you (25 December 2026; test: `tests/search.js`).** Campaign only (`FL.lost` and `FL.look` in `js/flank.js`, numbers in
+`MO.flank.W`). A man who reached the place where he last saw you and has not seen you for 14 s used to stand there for 7 s with the others and
+then go back to his post. Now each looks round for 14 to 21 s: he walks with his weapon up from one place to another 4 to 15 m from there, nearest and out of his
+sight first, never within 4.5 m of where one of them has just been, and looks to both sides at each. Then he goes back. He does not know where you are; a
+noise or a glimpse of you takes him there. In the test, with you standing still 7 to 15 m from the place, four men find you in about 70% of the
+hiding places, some 8 s after they set off (up to 11% before), so it pays to move on while you heal. One path search at a time, as `goTo`. A man
+who aims without seeing you (searching, or watching a corner) now holds his weapon level: until then it pointed at your real height, even through a floor.
+
 **Hearing them come, and walls (25 December 2026; test: `tests/heard.js`).** Campaign only. Until then nobody but you made a footstep. Now each
 foot that comes down (`feet()` in `enemy.js`) calls `MO.tread` (`js/flank.js`, numbers in `MO.flank.S`): theirs are heard to 24 m at a run,
 14 at a walk and 7 bent low, a little louder from behind you, on whatever they tread on; the squad's are much softer. At 8 m a run is about as loud as the
