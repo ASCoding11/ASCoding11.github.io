@@ -46,6 +46,7 @@ h1,h2,h3{font-family:var(--f-d);font-weight:700;letter-spacing:.02em;margin:0;te
 .overlay,.gear,.load{touch-action:pan-y}
 .overlay{position:absolute;inset:0;overflow:auto;display:flex;align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));background:rgba(10,15,17,.58)}
 .overlay.solid{background:radial-gradient(120% 90% at 50% 100%,#5b4a2e 0%,#2b3a44 45%,#12191d 100%)}
+#cover p{font:600 20px var(--f-d);opacity:0;animation:cover .3s .5s forwards}@keyframes cover{to{opacity:.85}} /* up while a site gets ready: the words only come if it takes a while */
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;width:min(520px,100%);margin:auto;box-shadow:0 18px 50px rgba(0,0,0,.4)}
 .card.wide{width:min(720px,100%)}
 .card.bare{background:none;border:0;box-shadow:none;text-align:center;width:min(460px,100%)}
@@ -242,6 +243,8 @@ body.touch .card>.row.end{position:sticky;bottom:calc(-1*max(14px,env(safe-area-
       <button class="tb" id="tRot" data-no-ad-refresh hidden>Turn</button>
     </div>
   </div>
+
+  <div id="cover" class="overlay solid" hidden><p>Getting the site ready</p></div>
 
   <div id="menu" class="overlay solid">
     <div class="card bare">
