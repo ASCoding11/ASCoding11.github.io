@@ -1,17 +1,19 @@
 /*
  * Idle Mine Tycoon's old bones: the six creatures of the dig (dig.js), drawn in code like the rest of the game (art.js).
  *   MLBones.draw(c, k, have, o)   creature k in a box 300 wide and 160 high, its feet on y 160, looking right. have: how many of its
- *                                 bones are up, in the order they are found; the others show as a faint outline.
+ *                                 bones are up, in the order they are found; the others show as a faint outline. Or what each of the
+ *                                 seven is made of: 0 not up, 1 bone, 2 gold, 3 crystal (SKIN; one more than its round, D.DIG.rounds).
  *                                 o: { t: seconds, move: 0..1 (how lively it is: it breathes and looks about), hide: a bone to leave out }
- *   MLBones.part(c, k, i, size)   bone i alone, centred on (0, 0), fitted into size x size
- *   MLBones.chip(c, i, s)         one broken piece of a bone, as it lies in the rock
+ *   MLBones.part(c, k, i, size, r)  bone i alone, centred on (0, 0), fitted into size x size; r: its round, 0 when left out
+ *   MLBones.chip(c, i, s, r)      one broken piece of a bone, as it lies in the rock
  * Each creature is a list of layers from back to front: [which bone it belongs to, how it is drawn, how it moves].
  */
 (function () {
   'use strict';
   var A = window.MLArt, INK = A.INK, B = {}, W = 300, H = 160;
   var st = null;   // what a bone is painted with right now
-  var REAL = { fill: '#fff4d9', dark: '#dcc090', far: '#cdb48c', ink: INK, lw: 3 }, GHOST = { fill: 'rgba(255,255,255,.07)', dark: 'rgba(255,255,255,0)', far: 'rgba(255,255,255,.05)', ink: 'rgba(255,255,255,.34)', lw: 2, ghost: true };
+  var REAL = { fill: '#fff4d9', dark: '#dcc090', far: '#cdb48c', ink: INK, lw: 3 }, GOLD = { fill: '#ffcf33', dark: '#e39a12', far: '#cf8d1c', ink: INK, lw: 3, wing: '255,190,40' }, CRYSTAL = { fill: '#aef1ff', dark: '#6fc4ee', far: '#78a9e8', ink: INK, lw: 3, wing: '120,200,255' }, GHOST = { fill: 'rgba(255,255,255,.07)', dark: 'rgba(255,255,255,0)', far: 'rgba(255,255,255,.05)', ink: 'rgba(255,255,255,.34)', lw: 2, ghost: true };
+  var SKIN = [GHOST, REAL, GOLD, CRYSTAL], GLINT = ['', '', '#fffbe0', '#ffffff'];
 
   function paint(c, far, size) { c.lineJoin = c.lineCap = 'round'; c.fillStyle = far ? st.far : st.fill; c.fill(); c.lineWidth = size ? Math.min(st.lw, size * 0.3) : st.lw; c.strokeStyle = st.ink; c.stroke(); }
   function poly(c, p, far) { c.beginPath(); c.moveTo(p[0], p[1]); for (var i = 2; i < p.length; i += 2) c.lineTo(p[i], p[i + 1]); c.closePath(); paint(c, far); }
@@ -145,7 +147,7 @@
     var tips = [[-112, -14], [-88, 8], [-56, 20], [-24, 18]], e = [-42, -60];
     c.beginPath(); c.moveTo(0, 0); c.lineTo(e[0], e[1]); c.lineTo(tips[0][0], tips[0][1]);
     for (var i = 1; i < 4; i++) { var a = tips[i - 1], b = tips[i]; c.quadraticCurveTo((a[0] + b[0]) / 2 + 2, (a[1] + b[1]) / 2 - 14, b[0], b[1]); }
-    c.quadraticCurveTo(-10, 2, 0, 0); c.closePath(); c.fillStyle = st.ghost ? st.fill : far ? 'rgba(255,106,213,.28)' : 'rgba(255,140,220,.42)'; c.fill(); c.lineWidth = st.lw * 0.7; c.strokeStyle = st.ink; c.stroke();
+    c.quadraticCurveTo(-10, 2, 0, 0); c.closePath(); c.fillStyle = st.ghost ? st.fill : st.wing ? 'rgba(' + st.wing + (far ? ',.28)' : ',.45)') : far ? 'rgba(255,106,213,.28)' : 'rgba(255,140,220,.42)'; c.fill(); c.lineWidth = st.lw * 0.7; c.strokeStyle = st.ink; c.stroke();
     tips.forEach(function (t) { bone(c, e[0], e[1], t[0], t[1], 4.5, far); });
     bone(c, 0, 0, e[0], e[1], 8, far); c.restore();
   }
@@ -162,12 +164,16 @@
     c.save(); c.translate(mv[0], mv[1]); c.rotate(Math.sin(o.t * mv[3] + (l[2] === 'jaw' ? 1 : 0)) * mv[2] * o.move + (l[2] === 'jaw' ? 0.06 * o.move : 0)); c.translate(-mv[0], -mv[1]); l[1](c); c.restore();
   }
   B.draw = function (c, k, have, o) {
-    o = o || {}; o.t = o.t || 0; c.save();
-    if (have < 7) { st = GHOST; L[k].forEach(function (l) { if (l[0] >= have || l[0] === o.hide) l[1](c); }); }
-    st = REAL; st.glow = have >= 7 && o.move ? '#ffd21f' : null;
-    L[k].forEach(function (l) { if (l[0] < have && l[0] !== o.hide) layer(c, k, l, o); });
+    o = o || {}; o.t = o.t || 0; c.save(); var m = have, i;
+    if (typeof have === 'number') for (m = [], i = 0; i < 7; i++) m.push(i < have ? 1 : 0);
+    var full = m.every(Boolean), glow = full && o.move ? '#ffd21f' : null;
+    if (!full) { st = GHOST; L[k].forEach(function (l) { if (!m[l[0]] || l[0] === o.hide) l[1](c); }); }
+    L[k].forEach(function (l) { if (!m[l[0]] || l[0] === o.hide) return; st = SKIN[m[l[0]]]; st.glow = glow; layer(c, k, l, o); });
+    // gold and crystal glint: a small star on each such bone, one after the other
+    for (i = 0; i < 7; i++) if (m[i] > 1 && i !== o.hide) { var b = B.box(k, i), z = o.move ? Math.max(0, Math.sin(o.t * 1.7 + i * 2.2)) : 0.6; if (z > 0.05) star(c, b.x + b.w * 0.2, b.y - b.h * 0.24, 8 * z, GLINT[m[i]]); }
     c.restore();
   };
+  function star(c, x, y, r, col) { c.beginPath(); for (var i = 0; i < 8; i++) { var a = i * Math.PI / 4, q = i % 2 ? r * 0.28 : r; if (i) c.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); else c.moveTo(x + q, y); } c.closePath(); c.fillStyle = col; c.fill(); }
   // where bone i of creature k is: the middle and the size of everything it draws, measured once on a small canvas
   var BOX = {};
   B.box = function (k, i) {
@@ -178,12 +184,12 @@
     for (var y = 0; y < cv.height; y++) for (var x = 0; x < cv.width; x++) if (d[(y * cv.width + x) * 4 + 3] > 40) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
     return BOX[id] = { x: (x0 + x1 + 1) - P, y: (y0 + y1 + 1) - P, w: (x1 - x0 + 1) * 2, h: (y1 - y0 + 1) * 2 };
   };
-  B.part = function (c, k, i, size) {
+  B.part = function (c, k, i, size, r) {
     var b = B.box(k, i), s = size / Math.max(b.w, b.h, 40);
-    c.save(); c.scale(s, s); c.translate(-b.x, -b.y); st = REAL; st.glow = null; L[k].forEach(function (l) { if (l[0] === i) l[1](c); }); c.restore();
+    c.save(); c.scale(s, s); c.translate(-b.x, -b.y); st = SKIN[1 + (r || 0)]; st.glow = null; L[k].forEach(function (l) { if (l[0] === i) l[1](c); }); c.restore();
   };
-  B.chip = function (c, i, s) {
-    c.save(); c.rotate([-0.5, 0.7, 0.1, 2.4, -1.1, 1.6, 2.9][i % 7]); st = REAL;
+  B.chip = function (c, i, s, r) {
+    c.save(); c.rotate([-0.5, 0.7, 0.1, 2.4, -1.1, 1.6, 2.9][i % 7]); st = SKIN[1 + (r || 0)];
     var w = s * 0.34; c.beginPath(); c.moveTo(-s * 0.3, -w * 0.5); c.lineTo(s * 0.24, -w * 0.5); c.lineTo(s * 0.36, -w * 0.1); c.lineTo(s * 0.26, w * 0.14); c.lineTo(s * 0.34, w * 0.5); c.lineTo(-s * 0.3, w * 0.5); c.arc(-s * 0.34, w * 0.42, w * 0.44, 0, Math.PI * 1.4); c.arc(-s * 0.34, -w * 0.42, w * 0.44, Math.PI * 0.6, Math.PI * 2); c.closePath(); paint(c);
     c.restore();
   };
