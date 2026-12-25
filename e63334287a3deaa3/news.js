@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.188.19', title: 'Long Hunt: the scope settles after every shot', kind: 'fix',
+     tags: ['Long Hunt'], items: [
+      'On slower phones the scope could swing off into the sky after you fired. Now it settles.',
+      'Next hunt is in view as soon as you win with your phone held sideways.']},
     {date: '2026-12-24', version: '2.188.18', title: 'Deepword: look-alike names don\'t get mixed up', kind: 'fix',
      tags: ['Deepword'], items: [
       'Australia no longer counts as Austria, and Iceland no longer counts as Ireland.',

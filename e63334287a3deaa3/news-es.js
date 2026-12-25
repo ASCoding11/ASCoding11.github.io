@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Long Hunt: the scope settles after every shot": "Long Hunt: la mira se calma tras cada disparo",
+    "Long Hunt": "Long Hunt",
+    "On slower phones the scope could swing off into the sky after you fired. Now it settles.": "En móviles lentos la mira podía irse al cielo tras disparar. Ahora se estabiliza.",
+    "Next hunt is in view as soon as you win with your phone held sideways.": "Siguiente cacería queda a la vista al ganar con el móvil en horizontal.",
     "Deepword: look-alike names don't get mixed up": "Deepword: los nombres parecidos ya no se confunden",
     "Deepword": "Deepword",
     "Australia no longer counts as Austria, and Iceland no longer counts as Ireland.": "Australia ya no cuenta como Austria, ni Iceland (Islandia) como Ireland (Irlanda).",
