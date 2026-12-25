@@ -28,6 +28,11 @@ drop, and there is no shadow when it can't drop; letting go drops it on the shad
 Leaderboards hooks: `BackRoomStats.max('score', …)` (best score) and `add('lines', n)` (lines cleared). A test hook
 (`window.__gp`) exists only when `navigator.webdriver` is set.
 
+**The Leaderboard:** stats.js puts its button and the Ranked | Unranked switch at the end of the pause card
+(`data-board-in`, and `data-board-touch` on a phone). On a computer the trophy in the top bar presses it, and the end
+card has a Leaderboard button everywhere. They used to float in the bottom left corner on a computer, over the key
+hint and, in a narrow window, the tray, so don't put them back there.
+
 **Looks** (all outside the rules, in the `ART` table and `buildSprites` above `layout`): everything is lit from the
 top-left. Blocks are pressed tiles (`makeBlock`): their thickness shows along the bottom and right, and the centre
 is a plain shallow dish. Nothing is drawn on a block: for a day each colour had a stamped mark, and those were taken

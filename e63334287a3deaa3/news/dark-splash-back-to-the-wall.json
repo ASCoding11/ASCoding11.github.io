@@ -1,0 +1,13 @@
+{
+  "kind": "fix",
+  "title": "Dark Splash: keep your eyes on the hall",
+  "tags": ["Dark Splash"],
+  "items": [
+    "With your back to a wall or a pillar you now see what's coming, not a close-up of your own swimmer."
+  ],
+  "es": {
+    "Dark Splash: keep your eyes on the hall": "Dark Splash: no pierdas de vista la sala",
+    "Dark Splash": "Dark Splash",
+    "With your back to a wall or a pillar you now see what's coming, not a close-up of your own swimmer.": "De espaldas a una pared o una columna ahora ves lo que se acerca, no un primer plano de tu propio nadador."
+  }
+}
