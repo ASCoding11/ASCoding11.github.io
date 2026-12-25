@@ -37,7 +37,7 @@ export const GAMES = {
   'rimshot': { play: ['#botGo', '#selGo'], pause: '#pauseBtn', restart: ['#pRestart'], again: ['#againBtn'], wide: true },
   'glidepuck': { play: ['#botGo'], pause: '#pauseBtn', restart: ['#pRestart'], again: ['#againBtn'] },
   'sandspike': { play: ['#botGo', '#selGo'], pause: '#pauseBtn', restart: ['#pRestart'], again: ['#againBtn'], wide: true },
-  'blitzline': { play: ['#tPlay', '#sGo'], pause: '#pauseB', restart: ['#pQuit', '#tPlay', '#sGo'], again: ['#oAgain', '#sGo'], wide: true },
+  'blitzline': { play: ['#tPlay', '#sGo'], pause: '#pauseB', restart: ['#pQuit', '#tPlay', '#sGo'], again: ['#oAgain', '#sGo'], clock: '__bl.G.simT', wide: true },
   'pitchside': { play: ['#tPlay', '#sGo'], pause: '#pauseB', restart: ['#pQuit', '#tPlay', '#sGo'], again: ['#oAgain', '#sGo'], wide: true, clock: '__ps.G.simT' },
   'fastbreak': { play: ['#tPlay', '#sGo'], pause: '#pauseB', restart: ['#pQuit', '#tPlay', '#sGo'], again: ['#oAgain', '#sGo'], wide: true },
   'putterby': { play: ['#solo'], pause: '#bMenu', restart: ['js:__qg.toMenu()', '#solo'], clock: '__qg.clock' },
