@@ -112,6 +112,7 @@ Open only from the admin page.
 - [Wet Paint](_docs/games/wet-paint.md) `e63334287a3deaa3/wet-paint/`: a museum heist: paint fakes and swap them, or play the guard *(long: search it)*
 - [Road Rascals](_docs/games/roadhop.md) `e63334287a3deaa3/roadhop/`: a road-crossing hopper for one player, two on one keyboard, or up to 8 online
 - [Powder Flip](_docs/games/ski.md) `e63334287a3deaa3/ski/`: a single-player freestyle ski game
+- [Greenroom](_docs/games/surf.md) `e63334287a3deaa3/surf/`: a single-player surfing game, sister to Powder Flip
 - [Slide Squad](_docs/games/drift.md) `e63334287a3deaa3/drift/`: an original 3D drifting game
 - [Full Paddock](_docs/games/paddock.md) `e63334287a3deaa3/paddock/`: an original circuit racing game with 27 cars of every kind, from a town hatchback to a stock car and a Grand Prix single-seater, on eight circuits
 - [Curb Club](_docs/games/skate.md) `e63334287a3deaa3/skate/`: an original arcade skateboarding game

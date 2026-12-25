@@ -20,7 +20,7 @@
   'use strict';
   var T = THREE, M = TW.M, A = TW.Anim, D = Math.PI / 180;
   var C = TW.Chars = { info: { loaded: false, errors: [], bytes: 0 }, lod: [12, 30], casters: [] };
-  var ASSETS = 'assets/people/', VERSION = TW.ASSET_V, ANIM_VERSION = '2';
+  var ASSETS = 'assets/people/', VERSION = TW.ASSET_V, ANIM_VERSION = '3';
   var TEMPLATES = {};
 
   // ------------------------------------------------------------------ who is who (made by tools/people, one file each)
@@ -325,6 +325,8 @@
     roll: { dur: 0.62, clip: 'roll', c0: 0.05, c1: 1.2, mask: 'full', fit: true, in: 0.05, out: 0.1 },
     jump: { dur: 0.5, hold: true, proc: 'jump', clip: 'leap', keepWeapon: true, in: 0.06 },
     jumpUp: { dur: 0.5, hold: true, proc: 'jump', clip: 'hop', keepWeapon: true, in: 0.06 },
+    jumpBack: { dur: 0.5, hold: true, proc: 'jump', clip: 'hopB', mid: 'backHeavy', keepWeapon: true, in: 0.07 },      // away from what he is facing: with something heavy in the hand,
+    jumpBackFree: { dur: 0.5, hold: true, proc: 'jump', clip: 'leapB', mid: 'backFree', keepWeapon: true, in: 0.07 },  // and without
     land: { dur: 0.45, proc: 'land', keepWeapon: true, in: 0 },
     hardLand: { dur: 0.75, clip: 'hardLand', c1: 1.15, mask: 'full', keepWeapon: true, fit: true, in: 0.03 },
     climb: { dur: 0.95, clip: 'climb', mask: 'full', in: 0.08 },
@@ -885,7 +887,8 @@
       } else if (d.proc === 'jump') {
         // the capture runs from the last foot leaving the ground to the first one back on it: played by how far along its
         // arc the body is (airU: 0 leaving the ground, 0.5 at the top, 1 back down), so it always fits the jump
-        A.sample(m.c, M.clamp(this.airU == null ? m.t / 0.7 : this.airU, 0, 1) * m.c.dur, T1); A.mix(P, T1, w);
+        // (mid: a pose of js/poses.js that it goes through halfway)
+        A.sample(m.c, M.clamp(this.airU == null ? m.t / 0.7 : this.airU, 0, 1) * m.c.dur, T1); if (d.mid && TW.Poses.ready) A.mix(T1, TW.Poses.P[d.mid], 0.85 * M.smooth((this.airU || 0) / 0.3) * (1 - 0.65 * M.smooth(((this.airU || 0) - 0.6) / 0.4))); A.mix(P, T1, w);
       } else if (d.proc === 'swim') {
         var pt = M.clamp(m.pitch || 0, 0, 1);
         A.sample(A.clips.swimIdle, m.t * 2.5, T1); A.sample(A.clips.swim, m.t, T2); A.mix(T1, T2, pt);

@@ -1385,6 +1385,20 @@ a new line comes up or the screen changes size), and it drew the compass again e
 still; with the canvas drawing counted in, about 30% less turning and over 80% less standing still. Tried and dropped: copying
 the ticks from a strip drawn once, faded at the ends with `destination-in`; that costs twice what the blurred ticks do.
 
+**How the soldiers move (25 December 2026; test: `tests/moves.js`).** Everyone is posed in code, no recorded clips
+(`pose()` and `feet()` in `js/enemy.js`; the numbers are `MO.TUNE.walk`), the same for the campaign, the squad, the films
+and Warzone. A foot that is down belongs to the ground, not to the man: he moves and turns over it until it has to leave.
+The two take turns by a clock that runs with the ground he really covers, each step going to where he will be when it
+lands; the foot comes down on the heel and leaves off the toe. How long a stride is, how long a foot is down, how high it
+swings and when the hips are lowest go by his speed, as measured from people walking and running (a run has a moment with
+both feet off the ground). Standing, a foot steps only when it is out of place: he turned, raised his weapon, knelt, or
+was pushed by a hit (then the foot on that side goes first, to where the push will leave him). Going sideways his hips
+turn part of the way while his weapon stays on you; he leans into starts, stops and turns; crouched he walks bent over,
+his head as high as when he kneels. Until then the feet hung on the body: they slid 47 cm when he turned on the spot, 55
+when he stopped, and a crouched man glided along on one knee without a step. Nothing about where he goes, how fast or when
+he shoots changed. Rounds are matched to the head as drawn, so keep the heights that the test asks for. It costs about
+0.02 ms a man a picture on a computer, as before. `SHOTS=<folder> node .../tests/moves.js` saves film strips: look at them after any change.
+
 **Mortar bombs (25 December 2026; test: `tests/bombs.js`).** One rule in all four missions that drop them near you (Bridge
 at Dawn, The Radio Mast, The Crossroads, The Clocktower): a bomb whistles on its way down (`incoming`), hurts only with a clear
 line from the burst to you, and, from a second and a half before it lands, within 9 m and on your level, has the grenade's

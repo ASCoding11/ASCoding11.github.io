@@ -73,7 +73,7 @@ function makeRun(rng,len){
   }
   return steps;
 }
-let mode='daily',S=null,busy=false;
+let mode='daily',S=null,busy=false,settle=null;   // settle: what the last call still has to do, while its answer is on the screen
 const dayKeyS=()=>SLUG+':day:'+K.today();
 function load(){
   busy=false;
@@ -106,13 +106,14 @@ function call(hl){
   const ok=b===a||(hl==='h'?b>a:b<a);
   S.res.push(ok);
   render(ok);
-  setTimeout(()=>{
-    busy=false;
+  const wait=setTimeout(()=>{settle();render()},ok?1000:1300);
+  settle=()=>{
+    clearTimeout(wait);settle=null;busy=false;
     if(!ok){S.done=true}
     else if(mode==='daily'){S.at++;if(S.at>=RUN){S.at=RUN-1;S.done=true}}
     else{const last=S.steps[S.at];S.steps.push(makeNext(last.b));S.at++}
-    save();if(S.done)end();render();
-  },ok?1000:1300);
+    save();if(S.done)end();
+  };
 }
 function makeNext(fromId){
   const a=K.PL[fromId],used=new Set(S.steps.slice(-30).map(x=>x.a)),ss=Object.keys(STATS).filter(s=>has(a,s)),s=ss[Math.floor(Math.random()*ss.length)];
@@ -137,7 +138,8 @@ function showResult(){
   if(mode==='daily'){$('shareB').onclick=()=>K.share(shareText(),$('shareMsg'));$('statsB').onclick=K.openStats;$('unlB').onclick=()=>setMode('unl')}
   else{$('nextB').onclick=load;$('dailyB').onclick=()=>setMode('daily')}
 }
-function setMode(m){mode=m;Array.prototype.forEach.call($('modes').children,b=>b.classList.toggle('on',b.getAttribute('data-m')===m));load();scrollTo(0,0)}
+function setMode(m){if(settle)settle();   // the call belongs to the run it was made in
+  mode=m;Array.prototype.forEach.call($('modes').children,b=>b.classList.toggle('on',b.getAttribute('data-m')===m));load();scrollTo(0,0)}
 $('modes').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(b&&b.getAttribute('data-m')!==mode)setMode(b.getAttribute('data-m'))});
 load();
 if(navigator.webdriver)window.__game={POOL,STATS,makeRun,get S(){return S},call,setMode,load,shareText};

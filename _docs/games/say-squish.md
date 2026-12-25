@@ -16,18 +16,23 @@ Everybody can put a heart on one photo; the one with the most is the Photo of th
 
 ## Rounds
 
-A show is 1, 3 or 5 rounds of about a minute. It starts with a Class Photo, doesn't repeat a kind until all four are
-done, and the last round is double points.
+A show is 1, 3 or 5 rounds (5 unless you change it), each about 40 seconds (`LONG` in `show.js`). `plan()` never repeats a
+kind until all have been on, and puts the kinds this phone hasn't played for longest first (`saysquish:had`), so nobody
+needs more than two shows to see them all. A phone's very first show opens with a three-photo Class Photo, because that
+teaches the controls; later shows can start with anything. The last round is double points and is sometimes on ice or on
+the moon. Every card shows the whole show as a strip of small pictures, and "On your own" has every kind to pick from.
+The first version opened every show with a full minute of Class Photo, so people didn't find out that
+there were other rounds.
 
 - **Class Photo**: the frame moves and shrinks. Be seen, and be smiling. Whoever stands under the star counts double.
 - **Not Me!**: a police line-up. Points for *not* being seen. Hide behind people and three cardboard cutouts, which
   fall when you hop into them.
 - **Do As I Say**: the photographer shouts one of eleven orders and you have a moment to do it.
 - **Selfie Stick**: one phone. The photo follows whoever holds it, and hopping into them takes it.
-- **on Ice** and **on the Moon** are twists of the class photo (`TWISTS`), in five-round shows and solo jobs.
+- **on Ice** and **on the Moon** are twists (`TWISTS`), in the last round of a show and in solo jobs.
 
-Alone, there are twelve jobs with three ticks each (`JOBS` in `show.js`), or a quick show. A job opens once the one
-before it has any tick.
+Alone, there are twelve jobs with three ticks each (`JOBS` in `show.js`), a quick show, or any one round. Three jobs
+are open at a time: a job opens when fewer than three before it have no tick.
 
 ## Files
 
@@ -80,7 +85,7 @@ database rules allow it). When it opens to everyone, add `sq` to that list and t
 
 `saysquish:name`, `saysquish:look`, `saysquish:solo` (one number a job, joined with dots; bits 1, 2 and 4 are the three
 ticks), `saysquish:mute`, `saysquish:moved` (has moved once, so the "Drag to move" hint stays away), `saysquish:room` (the last
-code). Nothing is saved online.
+code), `saysquish:had` (the kinds of round played, the latest last). Nothing is saved online.
 
 ## Tests
 
@@ -88,4 +93,4 @@ code). Nothing is saved online.
   rules, the bots or the jobs. `fair` checks that standing still and hopping about both lose, in every kind. `moves` checks that feet don't slide and that a photo is the same on every phone.
 - With the repo served on port 8962 and `NODE_PATH=$(npm root -g)`: `tests/page.js gate|solo|jobs|sizes|computer` (the gate,
   real touches, saving, every screen at nine sizes, a round with only the keyboard) and `tests/online.js play|late|away|again|full|direct|down` (real
-  browsers in a real room, up to eight). Each part takes under a minute; run two at a time.
+  browsers in a real room, up to eight; `DESK=1` for computer windows). Each part takes under a minute; run two at a time.
