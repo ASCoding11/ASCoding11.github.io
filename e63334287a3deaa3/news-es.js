@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Hunch: the Enter key reads in full on small phones": "Hunch: la tecla Enter se lee entera en móviles pequeños",
+    "Hunch": "Hunch",
+    "Turn a small phone sideways and every key shows its whole label": "Pon un móvil pequeño en horizontal y cada tecla muestra su nombre completo",
     "Turbo Trail: play with a controller": "Turbo Trail: juega con un control",
     "Turbo Trail": "Turbo Trail",
     "Plug in an Xbox, PlayStation or Nintendo controller and play, menus included": "Conecta un control de Xbox, PlayStation o Nintendo y juega, también en los menús",

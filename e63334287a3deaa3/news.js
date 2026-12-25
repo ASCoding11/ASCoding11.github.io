@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.197.1', title: 'Hunch: the Enter key reads in full on small phones', kind: 'fix',
+     tags: ['Hunch'], items: [
+      'Turn a small phone sideways and every key shows its whole label']},
     {date: '2026-12-24', version: '2.197', title: 'Turbo Trail: play with a controller', kind: 'feature',
      tags: ['Turbo Trail'], items: [
       'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
