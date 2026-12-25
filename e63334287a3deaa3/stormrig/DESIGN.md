@@ -425,6 +425,9 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   other ropes. A man can be shot off his rope, and the fall counts. `tests/ropes.js` tries a thousand landings; run it after touching the cavern.
 * **The Hermit can always be finished.** Every second leg brings it down with its doors open, and so does a rock sent back or a wall. With no legs left
   the furnace boils over by itself: the doors rattle for three seconds and burst open for seven, over and over (`boils` in hermit.js).
+* **The Hermit goes round what stands in the stope** (`standing` and `keepOut` in hermit.js): the timbers along the walls, the containers and the
+  frame of the lift, whose four posts count as one block. With one of them right in front of it, it turns off and walks round (`round`, `side`)
+  instead of marching on the spot, so the lift is cover for a moment and no more. A charge into one ends like a charge into the wall.
 * **Its fire is hit from where it can be seen** (`faced` in hermit.js): fists have to be in front of the open doors, or they clank. So that nobody has to know that, the view leads round to it by itself
   while the machine lies there and nobody touches the view (`lead`), and it lies open for eleven and a half seconds, time enough to walk round.
 * **The winch hook trips it.** The hook flies at the living leg nearest to the middle of the view (`HP.hookAt`), past claws and bow, not at the middle of the machine.

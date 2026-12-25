@@ -307,7 +307,7 @@
 
     // ================================================================ every step
     function step(L_, dt) {
-      stepBottles(dt); if (h && !h.gone && h.alive) { P0.set(10, 0, 63.5); var dx = h.pos.x - 10, dz = h.pos.z - 63.5, d = Math.hypot(dx, dz), R = 2.2 + 2.15 * h.scale * .8; if (d < R && !(cage && cage.y < 4)) { h.pos.x += dx / d * (R - d); h.pos.z += dz / d * (R - d); } }
+      stepBottles(dt);
       if (cage && cage.v > 0) { cage.y = Math.min(47, cage.y + cage.v * M.sat(cage.y * .5 + .15) * 2.2 * dt); L.dyn.cage.position.y = cage.y; if (cage.p) cage.p.y = cage.y + 2; if (cage.y > 44) { cage.v = 0; L.dyn.cage.visible = false; riders.forEach(away); riders = []; if (cage.loop) cage.loop.stop && cage.loop.stop(); } } if (cage) riders.forEach(function (m) { m.pos.y = cage.y + .13; m.fall = 0; });
       if (shaft) rise(dt); if (sea) { sea.y = M.approach(sea.y, sea.to, .075, dt); }
     }
