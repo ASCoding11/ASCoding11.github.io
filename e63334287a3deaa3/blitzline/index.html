@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <script src="/namefilter.js"></script>
+<script src="/e63334287a3deaa3/lang.js"></script>
+<script src="es.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Blitzline</title>
 <meta name="robots" content="index,follow">
@@ -240,17 +242,17 @@ body.calling #touch{display:none!important}
   <div id="board">
     <div id="sb">
       <div class="tm"><span class="poss" id="pA"></span><span class="id"><span class="ab" id="abA">GUL</span><span class="to" id="toA"></span></span><span class="pts" id="ptA">0</span></div>
-      <div class="mid"><b><small id="qtr">1ST</small><span id="clk">5:00</span></b><span id="pcl">:40</span></div>
+      <div class="mid"><b><small id="qtr" data-noi18n>1ST</small><span id="clk">5:00</span></b><span id="pcl">:40</span></div>
       <div class="tm"><span class="pts" id="ptB">0</span><span class="id"><span class="ab" id="abB">FRG</span><span class="to" id="toB2"></span></span><span class="poss" id="pB"></span></div>
     </div>
-    <div id="ddr"><div id="dd">1ST &amp; 10 · OWN 25</div><div id="fl" hidden>FLAG</div></div>
+    <div id="ddr"><div id="dd" data-noi18n>1ST &amp; 10 · OWN 25</div><div id="fl" hidden>FLAG</div></div>
   </div>
   <div id="banner"><b id="bnT"></b><span id="bnS"></span></div>
   <div id="stam"><i id="stamI"></i></div>
-  <div id="hint"></div>
+  <div id="hint" data-noi18n></div>
   <div id="kick" hidden><b id="kickT">Field goal · 38 yds</b><div id="kbar"><div id="kzone"></div><div id="kneedle"></div></div></div>
   <div id="caller" class="pe" hidden>
-    <div id="callH"><h3 id="callT">Call a play<small id="callS"></small></h3><button id="toB">Timeout · 3</button></div>
+    <div id="callH"><h3 id="callT">Call a play<small id="callS" data-noi18n></small></h3><button id="toB">Timeout · 3</button></div>
     <div id="tabs" role="tablist"></div>
     <div id="cards"></div>
   </div>
@@ -286,6 +288,8 @@ body.calling #touch{display:none!important}
     <h4>Quarters</h4>
     <div class="seg" id="sLen"></div>
     <button class="tog" id="sPen"><span>Penalties<small>Offside, holding, pass interference and more</small></span><i></i></button>
+    <h4>Language</h4>
+    <div data-lang-toggle></div>
     <div class="prow"><button class="btn" id="sBack">Back</button><button class="btn pri" id="sGo">Kick off</button></div>
   </div>
 </div>
@@ -387,6 +391,8 @@ body.calling #touch{display:none!important}
  */
 'use strict';
 const $ = (id) => document.getElementById(id);
+// Text built from pieces goes through WORDS so all of it comes out in the player's language (es.js). Whole phrases are translated by lang.js on its own.
+const WORDS = window.BackRoomLang ? BackRoomLang.t : (s, v) => v ? s.replace(/\{(\w+)\}/g, (m, n) => v[n] == null ? m : v[n]) : s;
 const QS = new URLSearchParams(location.search);
 const TEST = !!navigator.webdriver;
 const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
@@ -1087,11 +1093,11 @@ const tone01 = (team) => team === 0 ? 'good' : 'bad';
 function yardText(team, z) {
   // where the ball is, said from the side of the team that has it
   const r = Math.round(team === 0 ? z : 100 - z);
-  if (r === 50) return 'MIDFIELD';
-  return (r < 50 ? 'OWN ' + r : TM(1 - team).ab + ' ' + (100 - r));
+  if (r === 50) return WORDS('MIDFIELD');
+  return (r < 50 ? WORDS('OWN {n}', { n: r }) : TM(1 - team).ab + ' ' + (100 - r));
 }
-function ordinal(n) { return ['1ST', '2ND', '3RD', '4TH'][n - 1] || n + 'TH'; }
-const qName = () => G.q <= 4 ? ordinal(G.q) : G.q === 5 ? 'OT' : 'OT ' + (G.q - 4);
+function ordinal(n) { return WORDS(['1ST', '2ND', '3RD', '4TH'][n - 1] || n + 'TH'); }
+const qName = () => G.q <= 4 ? ordinal(G.q) : G.q === 5 ? WORDS('OT') : WORDS('OT {n}', { n: G.q - 4 });
 const clkText = (s) => { const c = Math.ceil(s - 1e-6); return Math.floor(c / 60) + ':' + String(c % 60).padStart(2, '0'); };
 const lateHalf = () => (G.q === 2 || G.q >= 4);
 // the end of a half with nothing to protect: nobody lets the clock run down. Two minutes at most, less in a short quarter
@@ -1261,7 +1267,7 @@ function endQuarter() {
     else { banner('OVERTIME GOES ON', '', ''); updateHUD(); later(1, go); }
     return;
   }
-  banner('END OF THE ' + ordinal(G.q) + ' QUARTER', TM(0).ab + ' ' + G.score[0] + ' – ' + G.score[1] + ' ' + TM(1).ab, ''); SFX.whistle();
+  banner(WORDS('END OF THE {q} QUARTER', { q: ordinal(G.q) }), TM(0).ab + ' ' + G.score[0] + ' – ' + G.score[1] + ' ' + TM(1).ab, ''); SFX.whistle();
   G.q++; G.clk = G.qlen; updateHUD(); later(G.auto ? 0 : 1, go);
 }
 // the two clocks. The game clock runs through live play, and between plays if the last one ended in bounds.
@@ -2276,7 +2282,7 @@ function acceptFoul(pre) {
   if (!pre && !F.off && G.clk <= 0) G.untimed = true; // a half can't end on a foul by the defense
   if (f.k !== 'start' && f.k !== 'delay' && f.k !== 'offside') G.clkOn = false; else G.clkReady = G.clkReady || G.clkOn, G.clkOn = false;
   G.pc = 25;
-  banner(F.n, TM(f.team).n + ' · ' + yds + (yds === 1 ? ' yard' : ' yards') + (G.tryFor ? '' : first ? ' · first down' : ' · ' + (pre ? 'still ' : 'repeat ') + ordinal(G.down).toLowerCase() + ' down'), 'flag'); G.deadFor = Math.max(G.deadFor, 1.8);
+  banner(F.n, WORDS(yds === 1 ? '{team} · {n} yard' : '{team} · {n} yards', { team: TM(f.team).n, n: yds }) + (G.tryFor ? '' : ' · ' + (first ? WORDS('first down') : WORDS(pre ? 'still {down} down' : 'repeat {down} down', { down: ordinal(G.down).toLowerCase() }))), 'flag'); G.deadFor = Math.max(G.deadFor, 1.8);
 }
 
 // ---------- end of a play ----------
@@ -2304,7 +2310,7 @@ function deadBall(kind, c, txt) {
   const gain = Math.round((res.z - G.los) * dir), first = kind !== 'inc' && !change && (res.z - G.fd) * dir >= -0.01; res.gain = gain; res.first = first;
   if (scrim && !G.tryFor) G.undo = countPlay(kind, change ? 0 : (res.z - G.los) * dir, first);
   // what happened, in a few words
-  const next = ordinal(Math.min(4, G.down + 1)) + ' & ' + (Math.abs(G.fd - goalOf(o)) < 0.01 ? 'GOAL' : Math.max(1, Math.round(Math.abs(G.fd - res.z))));
+  const next = ordinal(Math.min(4, G.down + 1)) + ' ' + WORDS('&') + ' ' + (Math.abs(G.fd - goalOf(o)) < 0.01 ? WORDS('GOAL') : Math.max(1, Math.round(Math.abs(G.fd - res.z))));
   if (G.tryFor) { banner('NO GOOD', 'The two-point try fails', tone01(1 - o)); return; }
   if (res.safety) { banner('SAFETY', TM(1 - o).n + ' +2', tone01(1 - o)); SFX.bad(); return; }
   if (!scrim) {
@@ -2319,10 +2325,10 @@ function deadBall(kind, c, txt) {
   }
   if (kind === 'inc') { banner(txt || 'INCOMPLETE', G.down >= 4 ? 'Turnover on downs' : next, ''); return; }
   if (change) { banner('TURNOVER', TM(res.team).n + ' ball', tone01(res.team)); return; }
-  const yd = gain ? (gain > 0 ? '+' : '−') + Math.abs(gain) + (Math.abs(gain) === 1 ? ' YARD' : ' YARDS') : 'NO GAIN';
+  const yd = gain ? WORDS(Math.abs(gain) === 1 ? '{n} YARD' : '{n} YARDS', { n: (gain > 0 ? '+' : '−') + Math.abs(gain) }) : WORDS('NO GAIN');
   if (G.sack) banner('SACK', yd.toLowerCase() + ' · ' + next, tone01(1 - o));
   else if (first) { banner('FIRST DOWN', yd.toLowerCase(), tone01(o)); SFX.good(); roar(0.18, 1); }
-  else banner(txt || (kind === 'oob' ? 'OUT OF BOUNDS' : yd), (txt || kind === 'oob' ? yd.toLowerCase() + ' · ' : '') + (G.down >= 4 ? 'Turnover on downs' : next), G.down >= 4 ? tone01(1 - o) : '');
+  else banner(txt || (kind === 'oob' ? 'OUT OF BOUNDS' : yd), (txt || kind === 'oob' ? yd.toLowerCase() + ' · ' : '') + (G.down >= 4 ? WORDS('Turnover on downs') : next), G.down >= 4 ? tone01(1 - o) : '');
 }
 // add a play to the statistics; returns a function that takes it off again
 function countPlay(kind, y, first) {
@@ -2447,18 +2453,18 @@ const HINTS = {
   fairon: { kb: 'Fair catch', touch: 'Fair catch', pad: 'Fair catch' },
   kneel: { kb: 'Run it out, or stand still for the 35', touch: 'Run it out, or stand still for the 35', pad: 'Run it out, or stand still for the 35' }
 };
-function setHint(k) { hintKey = k || ''; const h = HINTS[hintKey], t = h ? h[device].replace(/\{(\w+)\}/g, (m, b) => GPAD.name(b)) : ''; $('hint').textContent = t; $('hint').hidden = !t; }
+function setHint(k) { hintKey = k || ''; const h = HINTS[hintKey], t = h ? WORDS(h[device]).replace(/\{(\w+)\}/g, (m, b) => GPAD.name(b)) : ''; $('hint').textContent = t; $('hint').hidden = !t; }
 function setDevice(d) {
   if (d !== 'pad') hand = d; if (d === device) return; device = d; setHint(hintKey); document.body.classList.toggle('touch', d === 'touch');
   icons.forEach((s, i) => { s.material.map = iconTex(i, d === 'pad'); s.material.needsUpdate = true; }); if (!$('caller').hidden) callHead();
 }
-function downDist() { return Math.abs(G.fd - goalOf(G.poss)) < 0.01 ? 'GOAL' : String(Math.max(1, Math.round(Math.abs(G.fd - G.los)))); }
+function downDist() { return Math.abs(G.fd - goalOf(G.poss)) < 0.01 ? WORDS('GOAL') : String(Math.max(1, Math.round(Math.abs(G.fd - G.los)))); }
 function ddText() {
-  if (G.mode === 'half') return 'HALFTIME';
-  if (G.mode === 'choice' && !G.tryFor) return 'KICKOFF';
-  if (G.tryFor) return G.kind === 'xp' ? 'EXTRA POINT' : G.mode === 'choice' || (G.res && G.res.kind === 'td' && !G.kick) ? 'TOUCHDOWN' : 'TWO-POINT TRY';
-  if (G.kind === 'kickoff' || G.kind === 'onside') return 'KICKOFF';
-  return ordinal(G.down) + ' & ' + downDist() + ' · ' + yardText(G.poss, G.los);
+  if (G.mode === 'half') return WORDS('HALFTIME');
+  if (G.mode === 'choice' && !G.tryFor) return WORDS('KICKOFF');
+  if (G.tryFor) return G.kind === 'xp' ? WORDS('EXTRA POINT') : G.mode === 'choice' || (G.res && G.res.kind === 'td' && !G.kick) ? WORDS('TOUCHDOWN') : WORDS('TWO-POINT TRY');
+  if (G.kind === 'kickoff' || G.kind === 'onside') return WORDS('KICKOFF');
+  return ordinal(G.down) + ' ' + WORDS('&') + ' ' + downDist() + ' · ' + yardText(G.poss, G.los);
 }
 function updateHUD() {
   drawJumbo(G.mode === 'dead' && G.res && G.res.kind === 'td' && G.res.who != null ? 'TOUCHDOWN' : '');
@@ -2474,6 +2480,8 @@ function updateHUDLight() {
   $('qtr').textContent = qName(); $('clk').textContent = clkText(G.clk);
   $('pcl').textContent = pc >= 0 ? ':' + String(pc).padStart(2, '0') : ''; $('pcl').className = pc >= 0 && pc <= 5 ? 'low' : '';
 }
+// the lines the game writes itself, again in the language just chosen
+document.addEventListener('backroom:lang', () => { hudKey = clkKey = ''; setHint(hintKey); if (G.mode === 'title') return; updateHUDLight(); if (!$('caller').hidden) callHead(); });
 function showIcons(on) { icons.forEach((s, i) => { const p = on ? byRole(0, recvRole(FORMS[G.play.f], i)) : null; s.visible = !!(p && p.route); s.userData.p = p; }); }
 
 // ---------- the play screen ----------
@@ -2506,8 +2514,8 @@ function callList() {
 }
 function special(k) { hideCaller(); G.coach = null; skipHuddle(); if (G.mode === 'call') startKick(k); }
 function callHead() {
-  const off = G.poss === 0; $('callT').firstChild.textContent = G.tryFor ? (off ? 'Go for two' : 'Stop the two') : off ? 'Call a play' : 'Call the defense';
-  $('callS').textContent = (G.tryFor ? 'One play from the 2' : ddText()) + (off ? '' : ' · they line up in ' + FORMS[G.play.f].n);
+  const off = G.poss === 0, callDown = () => G.tryFor ? WORDS('One play from the 2') : ddText(); $('callT').firstChild.textContent = G.tryFor ? (off ? 'Go for two' : 'Stop the two') : off ? 'Call a play' : 'Call the defense';
+  $('callS').textContent = off ? callDown() : WORDS('{down} · they line up in {form}', { down: callDown(), form: WORDS(FORMS[G.play.f].n) });
   const b = $('toB'); b.textContent = 'Timeout · ' + G.to[0]; b.disabled = !G.clkOn || !G.to[0]; b.title = 'Stops the clock' + (device === 'kb' ? ' (T)' : '');
 }
 function drawCaller() {
@@ -2596,8 +2604,8 @@ function kickBar(K) {
 // ---------- the box score ----------
 function boxScore() {
   const [a, b] = G.st, top = (s) => clkText(s.top), row = (n, x, y) => '<tr><td>' + x + '</td><td>' + n + '</td><td>' + y + '</td></tr>', R = Math.round, f = (n, g) => row(n, g(a), g(b));
-  return '<table class="box"><tr><th>' + TM(0).ab + '</th><th></th><th>' + TM(1).ab + '</th></tr>' + f('Total yards', (s) => R(s.pass + s.rush - s.sackYds)) + f('Passing', (s) => s.comp + '/' + s.att + ', ' + R(s.pass)) + f('Rushing', (s) => s.runs + ' for ' + R(s.rush)) + f('First downs', (s) => s.first) +
-    f('Third downs', (s) => s.thirdM + ' of ' + s.third) + f('Turnovers', (s) => s.ints + s.fum) + row('Sacks', b.sacked, a.sacked) + (SAVE.pen ? f('Penalties', (s) => s.pen + ' for ' + s.penYds) : '') + f('Time with the ball', top) + '</table>';
+  return '<table class="box"><tr><th>' + TM(0).ab + '</th><th></th><th>' + TM(1).ab + '</th></tr>' + f('Total yards', (s) => R(s.pass + s.rush - s.sackYds)) + f('Passing', (s) => s.comp + '/' + s.att + ', ' + R(s.pass)) + f('Rushing', (s) => s.runs + ' ' + WORDS('for') + ' ' + R(s.rush)) + f('First downs', (s) => s.first) +
+    f('Third downs', (s) => s.thirdM + ' ' + WORDS('of') + ' ' + s.third) + f('Turnovers', (s) => s.ints + s.fum) + row('Sacks', b.sacked, a.sacked) + (SAVE.pen ? f('Penalties', (s) => s.pen + ' ' + WORDS('for') + ' ' + s.penYds) : '') + f('Time with the ball', top) + '</table>';
 }
 const scoreHTML = () => G.score[0] + ' <small>' + TM(0).ab + ' – ' + TM(1).ab + '</small> ' + G.score[1];
 function halftime(go) {

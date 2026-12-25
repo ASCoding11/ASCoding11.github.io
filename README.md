@@ -161,6 +161,7 @@ What each part of the site is, in the order it was written.
 - `lib/engine/` [notes](_docs/site/engine-tools.md): physics, paths and crowds, lighter models, noise and effects for new high-end 3D games
 - `.claude/skills/` [notes](_docs/site/claude-skills.md): skills that Claude Code picks up by itself when working in this repo
 - `.claude/agents/` [notes](_docs/site/claude-agents.md): one Claude Code subagent per game, named after the game's current display name
+- `.claude/teams/` [notes](_docs/site/claude-agents.md): one team plan per game, for jobs that touch the whole game, and `/game-team`, the workflow that runs it
 - `e63334287a3deaa3/index.html` [notes](_docs/site/back-room-page.md): the Back Room page (with `games.css`)
 - `e63334287a3deaa3/kit.css` [notes](_docs/site/kit.md): the Back Room's shared look, for every page that lists the games
 - `e63334287a3deaa3/tabs.js` [notes](_docs/site/tabs.md): the bar of tabs' behaviour, shared by the Back Room page, the phone page and the Daily Puzzles page, like the home page's three tabs

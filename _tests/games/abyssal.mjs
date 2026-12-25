@@ -28,17 +28,15 @@ export default {
     [STREAK]: { spec: days({ '2026-12-17': 90, '2026-12-18': 200, '2026-12-19': 300 }), test: async t => { await t.press('#menuBtn'); t.same(await t.text('#navStreak'), 'Streak: 3 days', 'the streak in the menu after three days in a row, with today still to play'); } },
     [NIGHT]: { spec: { date: '2026-12-20T23:59:50-05:00' }, test: async t => { await t.press('#startBtn'); await dive(t, 7, 0); t.same(await t.eval(() => Object.keys(JSON.parse(localStorage['abyssal:v2']).days)), ['2026-12-20'], 'the day the dive was written down for'); } },
   },
-  known: [
-    { test: STREAK, has: 'the streak in the menu', bug: 'the streak shows 0 until today’s dive is done' },
-    { test: NIGHT, has: 'the day the dive was written down for', bug: 'a daily dive finished after midnight counts for the new day' },
-  ],
   breaks: [
+    { name: 'midnight takes the day away', find: 'store.days[S.date]={pts', put: 'store.days[todayStr()]={pts', test: NIGHT },
+    { name: 'the streak is over until you dive', find: 'if(!store.days[todayStr(d)]) d.setDate', put: 'if(false) d.setDate', test: STREAK },
     { name: 'every answer is worth the same', find: 'tier:rec.tier, pts:TIERS[rec.tier].pts', put: 'tier:rec.tier, pts:30', test: 'the rarer the answer, the deeper it takes you' },
     { name: 'the clock runs out and nothing happens', find: 'if(left<=0) timeUp();', put: '', test: 'the rarer the answer, the deeper it takes you' },
     { name: 'typing mistakes are not put right', find: 'if(best.bd<=best.lim && best.recs.length===1) return {rec:best.recs[0], corrected:true};', put: '', test: 'a small typing mistake still counts' },
     { name: 'an Unlimited dive counts for the day', find: 'else if(S.mode==="daily"){ store.days', put: 'else if(S.mode!=="archive"){ store.days', test: 'the day counts once, and other dives change nothing' },
     { name: 'every day has the same prompts', find: 'mulberry32(hashStr("abyssal-"+S.date))', put: 'mulberry32(7)', test: 'the day counts once, and other dives change nothing' },
-    { name: 'the day is not saved', find: 'store.days[todayStr()]={pts:S.pts,results:S.results}; saveStore(store);', put: '' },
+    { name: 'the day is not saved', find: 'store.days[S.date]={pts:S.pts,results:S.results}; saveStore(store);', put: '' },
     { name: 'the Dive button does nothing', find: '$("answerForm").addEventListener("submit",submitAnswer);', put: '$("answerForm").addEventListener("submit",e=>e.preventDefault());', size: 'phone' },
   ],
 };

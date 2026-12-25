@@ -18,6 +18,7 @@ Starhop: a one-tap space game. Slingshot from planet to planet, chain perfect la
 
 - Folder: `e63334287a3deaa3/starhop/`: `index.html`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`
 - Docs: there are no notes of its own; see `_docs/games/archived-games.md`, then the code itself.
+- Team: `.claude/teams/starhop.md` has who takes which part of this game when a job is big enough for a team (the `agent-team` skill).
 
 ## What it uses (detected from the code)
 

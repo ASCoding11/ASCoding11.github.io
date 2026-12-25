@@ -33,7 +33,8 @@ export default {
   rules: {
     'a man you bring down is a point for your side, and the last one wins the match and goes in your record': async t => {
       await duel(t); t.need(await stand(t), 'no open ground to fight on'); await t.page.mouse.move(683, 384); await t.run(4000); await t.key('2', 60); await t.run(1200); t.same(await score(t), ['You 0', '0 Them'], 'the score at the start');
-      const fell = async n => { for (let i = 0; i < 6 && await t.eval(n => MO.mp.me.k < n, n); i++) await shot(t); }; await fell(1); t.same(await score(t), ['You 1', '0 Them'], 'the score after the first man down'); t.check(await t.eval(() => /^You got /.test(document.querySelector('#h-msg').textContent)), 'nothing says whom you got');
+      // (at the chest: rounds stray a little, by chance)
+      const fell = async n => { for (let i = 0; i < 14 && await t.eval(n => MO.mp.me.k < n, n); i++) await shot(t, 1.3); }; await fell(1); t.same(await score(t), ['You 1', '0 Them'], 'the score after the first man down'); t.check(await t.eval(() => /^You got /.test(document.querySelector('#h-msg').textContent)), 'nothing says whom you got');
       await t.eval(() => { MO.mp._.sc()[MO.mp.me.tm] = MO.mp._.round().lim - 1; }); await t.needs(() => MO.enemies.list.some(s => s.net && s.alive), 6000, 'he never came back in'); await t.run(4000); await fell(2); await t.needs(() => MO.mp.state === 'over', 8000, 'the limit is reached and the match goes on'); await t.run(400);
       t.same([await t.text('#mp-oh'), await t.eval(() => { const r = JSON.parse(localStorage.getItem('ironveil:mprecord')); return [r.m, r.w, r.k, r.d]; })], ['Victory', [1, 1, 2, 0]], 'the last screen, and matches, wins, men down and falls in your record');
     },
@@ -43,7 +44,7 @@ export default {
       t.same(await t.eval(() => { const P = MO.player, V = MO.mp._, own = V.SP[V.endOf(MO.mp.me.tm)].concat(V.NEAR[V.endOf(MO.mp.me.tm)]); return [P.alive, P.hp, own.some(q => Math.hypot(q.x - P.pos.x, q.z - P.pos.z) < 3)]; }), [true, 100, true], 'back in, health, at your own end'); t.same(await hit(50), 100, 'your health after a hit in the first moment back');
     },
     'the higher side wins when the time is up': async t => {
-      await duel(t); await t.eval(() => { const V = MO.mp._; V.sc()[MO.mp.me.tm] = 2; V.sc()[1 - MO.mp.me.tm] = 5; V.round().t0 -= (V.TV.time - 3) * 1000; }); await t.run(1000); t.same(await t.text('#h-clock'), '0:02', 'the clock with two seconds left'); await t.needs(() => MO.mp.state === 'over', 9000, 'the time is up and the match goes on'); await t.run(400); t.same(await t.text('#mp-oh'), 'Defeat', 'the last screen');
+      await duel(t); await t.eval(() => { const V = MO.mp._; V.sc()[MO.mp.me.tm] = 2; V.sc()[1 - MO.mp.me.tm] = 5; V.round().t0 = Date.now() - (V.TV.time - 2.6) * 1000; }); await t.run(1000); t.same(await t.text('#h-clock'), '0:02', 'the clock with two seconds left'); await t.needs(() => MO.mp.state === 'over', 9000, 'the time is up and the match goes on'); await t.run(400); t.same(await t.text('#mp-oh'), 'Defeat', 'the last screen');
     },
     'in Strongpoints a place you stand in becomes yours and pays': async t => {
       await duel(t, () => t.press('#mp-mode')); t.same(await t.eval(() => MO.mp.hold.pts.map(p => p.o)), [-1, -1, -1], 'whose the three places are at the start');

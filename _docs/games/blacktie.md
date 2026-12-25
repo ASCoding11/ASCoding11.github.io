@@ -90,6 +90,8 @@ call), a layer of hair cards, and two far versions (36% and 12% of the triangles
 vertices. The mesh carries what each part is made of in `_mat` (skin, gloss, eyeball, tintable cloth), which `shade`
 turns into skin, cloth and leather; cloth's soft edge light fades out again at the very edge, because at full
 strength there it drew a pale outline round an arm in front of the chest. Phones take the textures at half size.
+The bodies come with the lips a little apart and nothing behind them, so the sky showed through a mouth: `closeLips`
+sews that slit shut when a body is loaded.
 Lettering, flags and badges are painted out: nobody may read as police or wear a real name. People are solid: the
 player stops against anyone standing (`bodyBlock` in `player.js`; bodies on the ground are stepped over), and guards
 and passers-by walk round someone in their way, starting about 2.5 m out and passing on the side they are not on
