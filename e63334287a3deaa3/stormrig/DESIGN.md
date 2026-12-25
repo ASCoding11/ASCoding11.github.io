@@ -150,6 +150,9 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   (`LIMB`: how far, how stiff) that are pushed by turning, speeding up, braking, a shot's kick and a blow. So the legs trail in a turn and swing on past the
   middle, the back gives when a shoulder fires, and somebody who only hovers still moves a little. It costs .04 ms a frame. Anything that should
   move the body pushes those springs (`FX`); it does not get another animation.
+- **Going straight up has a windup that costs nothing** (`climb()` in bird.js): a tenth of a second drawn in, then the push. The climb itself starts with the press;
+  never make it wait for the pose. Not again within half a second, so tapping is quiet. In every pose of the hover, the climb and the sink the toes stay
+  well short of straight down: the boot jets leave through the soles, so hanging toes make them blow backwards and he no longer looks carried by them.
 * **A blow comes from somewhere** (`react` in bird.js): eight points of damage and more bend the body away from it, by one of four poses, for about .4 s.
   Thrown at more than 15 m/s it goes head over heels once (twice above 38 m/s) until the jets catch it. In the claw it struggles (`P.grip`), and a dead suit drags its feet.
   On the ground a blow shoves it a step or two and it keeps facing its way (`S.shoveT`); the Kettle rocks on its feet (`shaken` in kettle.js).

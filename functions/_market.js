@@ -34,7 +34,7 @@
  * someone opens the Marketplace (sweep). A listing taken down this way is "banned": nobody can open it except its seller
  * and the admins, its photos are no longer served to anyone, and its open offers are closed.
  */
-import { DOCS, FS, googleToken, googleUser, stripe, json, cors, allowedOrigin, readBody, underLimit } from './_lib.js';
+import { DOCS, FS, googleToken, googleUser, stripe, payFailed, json, cors, allowedOrigin, readBody, underLimit } from './_lib.js';
 import { DISPUTE_FREE, mayPay, recordUnclaimed } from './_wallet.js';
 import { OWNERS } from './_captains.js';
 import { isExplicit, RULES } from './_explicit.js';
@@ -592,12 +592,6 @@ async function pay(env, user, body) {
     throw new Err(409, 'That just changed. Refresh and try again.');
   }
   return { url: session.url };
-}
-
-// A finished Stripe page whose payment didn't come through after all (from a bank account, that can take days to show).
-async function payFailed(env, s) {
-  if (s.payment_status !== 'unpaid' || !s.payment_intent) return false;
-  return ['requires_payment_method', 'canceled'].includes((await stripe(env, 'GET', 'payment_intents/' + s.payment_intent)).status);
 }
 
 // Called by the Stripe webhook (functions/api/stripe-webhook.js) when a marketplace payment has gone through. This is

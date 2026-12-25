@@ -476,6 +476,19 @@ body:not(:has(.hero)) .hm-film{display:none}
   :where(button,summary,[role="button"]){-webkit-user-select:none;user-select:none}
   :where(a,button,summary,[role="button"]):active{opacity:.65}
 }
+/* On paper: the Light look on white whatever the theme, without the bar or the moving wind */
+@media print{
+  :root:root:root:root:has(.hero){
+    color-scheme:light;
+    --ground:#FFFFFF; --panel:#FFFFFF; --panel-2:#F2F2EF; --ink:#101214; --ink-2:#43484E; --ink-3:#585E65; --line:#CFCFCA;
+    --red:#A3121B; --orange-hi:#A34A00; --accent:#A34A00; --accent-ink:#101214; --shape:#15171A;
+  }
+  html:root body{background:#FFFFFF !important; color:var(--ink)}
+  .topbar,.aero canvas,.toast,.skip{display:none !important}
+  .tabs button,.hm-btn.go,.hp-row b,.hp-row i,.browser .url{color:var(--ink) !important}
+  h1,h2,h3,h4{break-after:avoid}
+  img,svg,figure{break-inside:avoid}
+}
 </style>
 </head>
 <body>

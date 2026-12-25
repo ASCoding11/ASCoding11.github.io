@@ -371,7 +371,8 @@ preview. For anyone else the preview only locks their own tab and buying is refu
 **To turn it on,** after a real payment has worked with the live key: in one commit set `OPEN = true` in
 `deepword/pass.js` and `open: true` in `functions/_passes.js`, raise the `?v=` on pass.js's tag, add a What's new
 entry, and name unlimited play in the "Buying items" part of `terms/`. Tests: `node --test
-e63334287a3deaa3/shop/tests/pass.test.mjs` (it fails while the two switches or prices disagree). Browser storage:
+e63334287a3deaa3/shop/tests/pass.test.mjs` (it fails while the two switches or prices disagree), and
+`shop/tests/unlock.test.mjs` for the unlock screen bought start to finish in a browser. Browser storage:
 `deepword:pass` (the last yes and whose it is), `deepword:pass-paid` (when a payment was just made, so the pass
 isn't offered again while the webhook is on its way) and, for the tab, `deepword:pass-preview`.
 

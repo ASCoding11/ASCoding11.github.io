@@ -113,7 +113,7 @@ export default {
     { name: 'the blower does nothing near your feet', file: 'js/game.js', find: 'dx /= bl; by /= bl; dz /= bl;', put: '', test: FEET },
     { name: 'the bin pays nothing', file: 'js/game.js', find: 'var amt = pay(units, full ? 1.2 : 1);', put: 'var amt = 0;', test: 'one handful a click, and the bin pays for it' },
     { name: 'holding the button keeps grabbing', file: 'js/game.js', find: 'if (grabQ && grabT <= 0) {', put: 'if ((grabQ || mouseUse) && grabT <= 0) {', test: 'one handful a click, and the bin pays for it' },
-    { name: 'the sack is never full', file: 'js/game.js', find: 'room = Math.floor((cap - state.bagFill) / per + 1e-6);', put: 'room = 99;', test: 'a full sack takes no more, and pays a fifth extra' },
+    { name: 'the sack is never full', file: 'js/game.js', find: 'room = Math.floor((cap - state.bagFill - leaves.coming()) / per + 1e-6);', put: 'room = 99;', test: 'a full sack takes no more, and pays a fifth extra' },
     { name: 'the shed charges nothing', file: 'js/game.js', find: 'state.acorns -= c; state.up[id]++;', put: 'state.up[id]++;', test: 'the shed sells the rake for 50 acorns, for good' },
     { name: 'the next gate stays shut', file: 'js/game.js', find: 'var o2 = a.opens; state.unlocked[o2] = 1; WR.openGate(o2);', put: 'var o2 = a.opens;', test: 'the last leaf clears the yard, pays 30 and opens the next garden' },
     { name: 'a gate asks for nothing of the garden before it', file: 'js/game.js', find: 'a.need && leaves.share(a.need[0]) < a.need[1]', put: 'false', test: GATE },

@@ -23,7 +23,8 @@ money.
   names, and Settings says the names belong to their owners. Bodies are drawn by hand in `js/shapes.js`. The short
   ids are what saves use and don't match the names; never change them.
 - **Menu layout.** `room()` in `js/menus.js` measures the space the words leave free and `Studio.fit` in
-  `js/view.js` keeps the turning car inside it, so a new heading or a longer car never covers text.
+  `js/view.js` keeps the turning car inside it, so a new heading or a longer car never covers text. In a pop-up
+  taller than the window (`.sheet`) the row of buttons at the bottom stays in view while the rest scrolls.
 - **Brake helper** (`FP.helper` in `js/core.js`, on by default, numbers in `AID`): brakes for 85% of the ideal
   corner speed, sooner when off the line, and guides the wheel back when the car is about to leave the road. It lets
   go of a player who isn't steering, so it never drives for them. `tests/keys-check.js` plays a slow-reacting

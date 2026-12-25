@@ -123,6 +123,11 @@ export async function stripe(env, method, path, params, fetchFn, once) {
   if (!r.ok) throw Object.assign(new Error((data.error && data.error.message) || 'Stripe error ' + r.status), { status: r.status });
   return data;
 }
+// A finished Stripe page whose payment didn't come through after all (from a bank account, that can take days to show).
+export async function payFailed(env, s) {
+  if (s.payment_status !== 'unpaid' || !s.payment_intent) return false;
+  return ['requires_payment_method', 'canceled'].includes((await stripe(env, 'GET', 'payment_intents/' + s.payment_intent)).status);
+}
 // Checks the Stripe-Signature header against the raw body. Returns the parsed event, or null.
 export async function stripeEvent(request, raw, secret, nowSec) {
   const sig = request.headers.get('Stripe-Signature') || '';

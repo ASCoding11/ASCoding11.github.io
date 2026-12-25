@@ -1040,15 +1040,15 @@ async function ownedOf(uids, extra) {
 }
 test('public owned list: wallet items, gifts and item-shop skus; captains own everything; nothing private; negative = nothing', async () => {
   world(); CATALOG.PUBLIC = true;
-  seed(ALICE, { balance: 1000, owned: { [ITEM_RARE]: 1 } }); seed(BOB, {});
+  seed(ALICE, { balance: 1000, owned: { [ITEM_RARE]: 1, 'ty:heartwood:x2': 1 } }); seed(BOB, {});
   await call(gift, 'POST', 'wallet/gift', { as: ALICE, body: { what: DROP, to: BOB, note: 'secret note' } });
   const GOT = Object.keys(doc('wallets/' + BOB).owned)[0];
-  W.fs.docs.set('entitlements/' + BOB, { fields: encFields({ items: { boostball_flame: 5 } }), v: 1 });
+  W.fs.docs.set('entitlements/' + BOB, { fields: encFields({ items: { boostball_flame: 5, deepword_unlimited: 5 } }), v: 1 });
   const C = 'carolCCCCCCCCCCCCCCCCCCCCCC3';
   const r = await ownedOf([BOB, ALICE, CAP, C].join(','));
   assert.equal(r.status, 200);
-  assert.deepEqual(r.data.players[ALICE], [ITEM_RARE]);
-  assert.deepEqual(r.data.players[BOB], ['boostball_flame', GOT].sort(), 'a gift counts, and so does an item-shop purchase');
+  assert.deepEqual(r.data.players[ALICE], [ITEM_RARE], 'only what others can see: no tycoon perks');
+  assert.deepEqual(r.data.players[BOB], ['boostball_flame', GOT].sort(), 'a gift counts, and so does an item-shop purchase, but no pass');
   assert.equal(r.data.players[CAP], '*'); assert.deepEqual(r.data.players[C], []);
   assert.ok(r.data.give.length > 0 && r.data.give.every(id => CATALOG.ITEMS[id][3]));
   const text = JSON.stringify(r.data);

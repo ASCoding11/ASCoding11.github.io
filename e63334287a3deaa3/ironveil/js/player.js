@@ -34,6 +34,7 @@
   P.reset = (s) => { P.pos.set(s.x, s.y || 0, s.z); P.vel.set(0, 0, 0); P.yaw = s.yaw || 0; P.pitch = 0; P.hp = 100; P.alive = true; P.crouchK = 0; P.proneK = 0; P.slideT = 0; P.aimK = 0; P.fovT = P.fovK = 0; P.kickP = P.kickY = P.kickR = kp = ky = kr = 0; P.lungeT = 0; P.shots = P.hits = 0; lastHurt = -99; guardUntil = 0; saved = false; hurtK = 0; land = 0; lag = 0; MO.input.crouch = false; MO.input.prone = false;
     P.cap = P.hp = TP.hp; wound = healing = false; blood = wet = 0; SPL.forEach((q) => { q.w = 0; }); };
   P.mend = () => { if (!P.alive) return; P.cap = P.hp = TP.hp; wound = healing = saved = false; };      // a checkpoint: whole again, the worn-down cap too, as coming back in at it would be (mission.js)
+  P.chest = () => MO.lerp(1, 0.42, P.proneK);      // how high above his feet a blast has to reach to find him: lying down, no higher than his eyes, so what hides him covers him
   P.damage = (n, fx, fz, how) => {      // (how: who or what it was, for the line on the death screen: mission.js BY)
     if (!P.alive || P.god) return; const heavy = n >= TP.heavy;
     if (!heavy && MO.time < guardUntil) return;      // just hit: for a moment (Difficulty) the next bullet does not count, so a burst from two men is not a death in a blink

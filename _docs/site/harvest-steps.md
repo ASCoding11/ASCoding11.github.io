@@ -31,3 +31,5 @@ Engineering projects. Computers are unchanged.
 
 **Links in the header line** (`.crumb a`) are underlined all the time, because they sit next to plain text and colour alone
 does not tell them apart. Hover makes the line thicker.
+
+**Printing** leaves out the controls and prints the whole code block, however long, in dark ink on white.
