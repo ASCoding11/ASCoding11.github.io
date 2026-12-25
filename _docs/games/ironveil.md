@@ -434,6 +434,13 @@ kneels there; with none near, he walks on, hurrying once they know him. His heal
 takes 6.5 of his 100, a submachine-gun round 3.2, before the Difficulty setting, and it comes back after 7 s without
 a hit) is a bar under the objective, and if he dies the mission fails.
 
+The belfry is not out of reach (25 December 2026, test: `tests/stairs.js`): during the watch, whoever is after you comes
+up the stairs (`comeUp`, `WAY`, with `enemy.js`'s `climb`, as at The Battery), one man at a time, called out as he steps
+onto the first flight, about seven to twelve seconds before he fires; then he goes round the bell till he sees you. The next is sent
+nine seconds after he is down. Nobody is sent while Marcel is under fire or under 55 health, so they fill the gaps
+between the waves; leave the belfry, or let the shelling start, and he turns round. Until then they ran round the foot of
+the tower for as long as you stayed up there.
+
 **Getting out:** once he is out of the square, whoever is left comes for you, and five seconds later mortar bombs
 fall round the tower (a falling whistle, `incoming` in `audio.js`, then the burst); the roof is hit after about 8 s
 (the bell swings and rings, `bell`), and after 17 s the belfry takes a direct hit that fails the mission if you are
