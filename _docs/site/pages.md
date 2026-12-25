@@ -3,7 +3,7 @@
 `pages.css` · [All notes](../../README.md)
 
 the look of the public pages beyond the home page. Loaded straight after `site.css` (before the page's own
-`<style>`) by Web Development Projects, Productivity, Engineering Projects, Marketplace, About, Outreach, Contact,
+`<style>`) by Web Development Projects ("Web Apps" in the top bar since 25 Dec 2026, to keep the bar short on phones), Productivity, Engineering Projects, Marketplace, About, Outreach, Contact,
 Terms, the page-not-found page (`/pages.css`), Docket, Prompted, Project Daedalus and the Docket, Prompted, Boxed
 and Hype Cycle Exchange guides. It matches the home page: the same top bar with the logo (see `logo/`), Inter Tight
 headings in sentence case, mono labels with an orange dot, rounded cards, white main buttons and orange accents.

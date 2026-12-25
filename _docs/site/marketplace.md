@@ -3,7 +3,10 @@
 `marketplace/` · [All notes](../../README.md)
 
 `marketplace/` and `functions/_market.js` (with `functions/api/market/[action].js`): the Marketplace, a public page
-in the site's top bar where people sell second-hand things. Sellers post an item (title, asking price, category,
+where people sell second-hand things. It was in the site's top bar until 25 Dec 2026 (owner decision after a
+first-visit review: it comes out of the menu until it has real listings); now the home page's footer and the About
+page link to it, and its own page still shows it in the bar. To put it back, add the link after Engineering Projects
+in every page's `<nav class="nav">` and in `.claude/scripts/gen_play_pages.py`. Sellers post an item (title, asking price, category,
 condition, a rough area, up to three photos and private contact details); each buyer gets their own haggling thread
 with the seller (offer, counter, accept, decline, withdraw; offering the asking price is an instant deal), and the
 listing's card shows how many offers are open and the best one. When a price is agreed the listing is reserved
