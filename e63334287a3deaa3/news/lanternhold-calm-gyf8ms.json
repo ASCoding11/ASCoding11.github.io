@@ -1,0 +1,15 @@
+{
+  "kind": "fix",
+  "title": "Tower Defense: calmer with reduced motion",
+  "tags": [
+    "Tower Defense"
+  ],
+  "items": [
+    "If your device is set to reduce motion, the map no longer shakes, and the menu view stays still."
+  ],
+  "es": {
+    "Tower Defense: calmer with reduced motion": "Tower Defense: más calma con movimiento reducido",
+    "If your device is set to reduce motion, the map no longer shakes, and the menu view stays still.": "Si tu dispositivo está configurado para reducir el movimiento, el mapa ya no tiembla y la vista del menú se queda quieta.",
+    "Tower Defense": "Tower Defense"
+  }
+}
