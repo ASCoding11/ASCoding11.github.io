@@ -26,7 +26,8 @@ follow. Sizes, scores, physics and the saved best are unchanged. The game reads 
 Back Room page (see `events.js` below) once, when it loads (off means fruit); it has no button of its own.
 
 **Spanish:** `es.js` has its words (lang.js), fruit and dinner names included; the canvas HUD labels go through
-`T()`, and the brand stays English. **Styles** (captains only for now, like the other games' hidden cosmetics): 12
+`T()`, and the brand stays English. The first tip (`#hint`, how to aim and drop) takes two lines when one is too
+narrow, as in Spanish on a phone; never cut it off. **Styles** (captains only for now, like the other games' hidden cosmetics): 12
 looks in `melon-merge/styles.js`, listed in `cosmetics.js` under `GAMES['melon-merge']`: 5 fruit sets (Sports Balls,
 Robot Bolts, Treasure Gems, Dapper, Planets), 4 walls (Stadium, Pirate Cabin, Robot Workshop, Gold Pinstripe) and 3
 merge pops (Confetti Pop, Star Shower, Bubble Rings). The page fetches `styles.js` and `../cosmetics.js` only when
