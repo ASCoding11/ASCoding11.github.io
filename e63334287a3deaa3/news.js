@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.16', title: 'Boostball: the free play hint on touch screens is all in Spanish', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'With the site in Spanish, the free play hint about boost and the ball camera was half in English on touch screens. Now it\'s all in Spanish.']},
     {date: '2026-12-25', version: '2.233.15', title: 'Pitchside speaks Spanish', kind: 'fix',
      tags: ['Pitchside'], items: [
       'Play a whole match in Spanish: the title, How to play, the referee\'s calls, your team sheet and the shoot-out.',

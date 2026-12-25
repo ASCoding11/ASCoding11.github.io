@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Boostball: the free play hint on touch screens is all in Spanish": "Boostball: la pista del juego libre en pantallas táctiles, toda en español",
+    "Boostball": "Boostball",
+    "With the site in Spanish, the free play hint about boost and the ball camera was half in English on touch screens. Now it's all in Spanish.": "Con el sitio en español, la pista del juego libre sobre el turbo y la cámara de pelota salía mitad en inglés en pantallas táctiles. Ahora está toda en español.",
     "Pitchside speaks Spanish": "Pitchside habla español",
     "Pitchside": "Pitchside",
     "Play a whole match in Spanish: the title, How to play, the referee's calls, your team sheet and the shoot-out.": "Juega un partido entero en español: el título, cómo jugar, lo que cobra el árbitro, tu equipo y los penales.",
