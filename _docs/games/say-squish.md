@@ -18,8 +18,8 @@ Everybody can put a heart on one photo; the one with the most is the Photo of th
 
 A show is 1, 3 or 5 rounds (5 unless you change it), each about 40 seconds (`LONG` in `show.js`). `plan()` never repeats a
 kind until all have been on, and puts the kinds this phone hasn't played for longest first (`saysquish:had`), so two
-shows never repeat a kind: they bring ten of the fourteen, at least eight of the ten in `FAR` among them (there is only room for eight), and the third brings the last four. A phone's very first show opens with a three-photo Class Photo, because that
-teaches the controls, then one of the ten kinds that play least like it (`FAR`), then two more of those and one other in any order; later shows can start with anything. The last round is double points and is sometimes on ice or on
+shows never repeat a kind: they bring ten of the fifteen, at least eight of the eleven in `FAR` among them (there is only room for eight), and the third brings the last five. A phone's very first show opens with a three-photo Class Photo, because that
+teaches the controls, then one of the eleven kinds that play least like it (`FAR`), then two more of those and one other in any order; later shows can start with anything. The last round is double points and is sometimes on ice or on
 the moon. Every card shows the whole show as a strip of small pictures, and "On your own" has every kind to pick from.
 The first version opened every show with a full minute of Class Photo, so people didn't find out that
 there were other rounds.
@@ -87,6 +87,12 @@ there were other rounds.
   walking right, 2 for left. A player's `y` is how high they are above the plank, so jumping and standing on heads work as on any stage; `height` and `raised`
   give the real height, and `lift` in `game.js` uses it only while drawing. All the numbers are in `SEE`. Playing it well pays about 1.4 times the others
   in the test; standing still and hopping all the time both lose.
+- **Wedding Crush** (`wedding`): five photos of five seconds. Two families, Top Hats and Flower Hats, split as evenly as the seats allow, and one
+  small frame that jumps somewhere new for each photo. The family with the bigger share of its people in the photo wins it: 100 for everybody in it, even
+  those who missed the picture, and 50 more for each of them who is in it (`WED`, `turnout`, `won`). It counts shares, not heads, so three against two is
+  fair (measured: the bigger family wins 54 to 61%). Level goes to the family with somebody nearest the middle; without that, 30 to 80% of
+  photos were draws. A face counts only if the camera can see it, so landing on a head or barging somebody out is worth as much as getting in. The badge
+  over the frame shows who is ahead now; it sits above the frame because inside it covered faces. The hats are only drawn: they hide nobody.
 - **on Ice**, **on the Moon**, **in a Gale** and **in the Dark** are twists (`TWISTS`), in the last round of a show and in solo jobs. Ice and the Moon only
   go with the photo rounds (Class Photo, Hide, Selfie). The fan (`'wind'`) goes with every kind in `WINDY` in `show.js`: not Pile Up, where nobody
   could stay up, nor Do as You're Told, where too many went over the edge. From the second show on, one round in the middle has it too.
@@ -104,7 +110,7 @@ there were other rounds.
 You reach a stool or a head with your thumb still pushing, so pushing only counts as leaving once you have let go, or after
 0.7 s (`GRIP`). Without that people walked straight off again.
 
-**What the last four remember** goes in `S.hold`, a number the other phones already get: three bits a seat (`slot`, `BITS`). Cake: 1 for
+**What the newer rounds remember** goes in `S.hold`, a number the other phones already get: three bits a seat (`slot`, `BITS`). Wedding: 1 for the Flower Hats. Cake: 1 for
 a slice in hand, 2 for each one in a basket. Stools: 1 if you are sitting (which stool goes by where you are). Pile: the level. Pie: 1 for a pie in hand, 2 to 6 for how
 much cream is left (6 is fresh). Trolleys (`k` 4, `down` 1 when empty) and pies in the air (`k` 6, `down` is the way they fly) are props, like the
 cardboard cutouts. So they needed nothing new sent
@@ -136,7 +142,7 @@ Plain scripts and one canvas: no three.js, no downloads, about 90 KB as sent, so
 - `core.js` (`SQ`): the rules of one round, 60 steps a second, nothing drawn, no `Math.random`. The same seed and the
   same thumbs always give the same round. `look()` works out who is visible from the same outlines `draw.js` draws,
   so what you see is what is scored: **change an outline in both or neither**. Bots are here too (`think`).
-- `show.js` (`SQShow`): a whole show: cards, rounds, scores, prizes, jobs, and packing a show or a photo into text. Pie Fight, Beach Ball, One Scarf, Ducks in a Row, Biggest Fan, Ah-Choo! and See-Saw each have a prize of their own (`AW`), counted in `awards`; a new kind needs one there too.
+- `show.js` (`SQShow`): a whole show: cards, rounds, scores, prizes, jobs, and packing a show or a photo into text. Pie Fight, Beach Ball, One Scarf, Ducks in a Row, Biggest Fan, Ah-Choo!, See-Saw and Wedding Crush each have a prize of their own (`AW`), counted in `awards`; a new kind needs one there too.
 - `words.js` (`SQWords`): captions, tags, what the photographer says. A caption is picked by what is in the photo.
 - `draw.js` (`SQDraw`): everything drawn. A photo is only numbers, and each phone develops it itself with `photo()`.
 - `move.js` (`SQMove`): the loose parts: hands, feet and hats. Looks only, never read by the rules. Hands are weights on

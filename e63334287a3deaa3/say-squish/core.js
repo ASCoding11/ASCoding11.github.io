@@ -349,7 +349,7 @@
   // everybody is tied to somebody, somebody else every photo; the odd one out, and both of two, to a coat stand on wheels. Pulled tight it trips whoever runs into it, or whoever it is run into. Loose, it lies on the floor
   // ------------------------------------------------------------------ ducks in a row
   // a duckling is a prop with k 9, and down says whose line it is in (seat + 1, 0 = nobody's yet). It stays with whoever it met first, until they fall over
-  var POND = { more: 3, near: 0.7, first: 0.6, gap: 0.46, run: 4.6, up: 20, per: 35, wide: 0.4, late: 0.55, walk: 1.3, last: 2.6 };
+  var POND = { more: 3, near: 0.7, first: 0.6, gap: 0.46, run: 4.6, up: 20, per: 35, wide: 0.42, late: 0.55, walk: 1.3, last: 2.6 };
   function brood(S) {                         // a new photo: they are all over the pond again
     var n = S.n + POND.more, i; S.props = [];
     for (i = 0; i < n; i++) S.props.push({ x: ((i + 0.2 + S.rand() * 0.6) / n * 2 - 1) * S.half, z: 0.3 + S.rand() * (DEEP - 0.6), k: 9, down: 0, q: 0, vx: 0, vz: 0, safe: 0.4, a: S.rand() * 6.3 });
