@@ -107,7 +107,7 @@ least 1,000 pts).", or that it is unclaimed (each sentence its own text node, so
 game in `GAMES` gets a badge by these defaults with no other change. `BackRoomBoards` exports `topBoards`, `topName`
 and `gameTops`. `topsOf(nodes, now)` does the same from raw nodes for the admin page. It signs in through party.js
 (`window.Party`). Every node is untrusted and checked before it's shown: at most 20,000 players counted (`MAX_NODES`; past it, whoever
-sorts last by account ID drops off, even in first place) and 8,000
+sorts last by account ID drops off, even in first place) and 16,000
 characters a node; a node that can't be read is skipped by itself, so the rest still show (`take`; `aisles.js`,
 `school.js`, `climb.js` and `hot.js` do the same); nodes from the future, from before the boards started (`EPOCH`, 21 October 2026) or not updated
 for 180 days are skipped (the timestamp is checked first, so a stale node costs one comparison and doesn't count
@@ -141,7 +141,7 @@ checked and still count toward hours and miles, and its own page still shows its
 Board menu, of `topBoards()` (no mini badge) and of `wallet.js`'s `boardTops()` (no weekly title payout), and never
 counts toward the cap of 3 (a board remembered in `lb:view` from before falls back to Miles), and `rateOf: 'daily'`
 checks a count against the seconds of every Daily Puzzles game together (the hub's `done`, as the hub page is only
-open for seconds). A node with more than 80 games is skipped (stats.js keeps at most 80, `MAX_GAMES`; it was 40
+open for seconds). A node with more than 160 games is skipped (stats.js keeps at most 160, `MAX_GAMES`; it was 40
 before the daily puzzles). A test hook (`window.__lb`) exists only when `navigator.webdriver` is set. Loaded with
 `data-lib` (the admin page does this), it exposes its checks, `GAMES`, `TRACKS` and formatters as
 `window.BackRoomBoards` and stops before adding anything to the page.

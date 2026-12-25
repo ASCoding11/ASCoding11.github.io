@@ -3266,21 +3266,27 @@ function HUMAN_W(h){return h<=0?PRACTICE_W:Math.min(3,Math.pow(1.25,h-1))}
 function tierOf(r){let t=TIERS[0];for(const x of TIERS)if(r>=x[0])t=x;return t}
 function fmtMult(w){return '×'+(Math.round(w*100)/100)}
 let rank={uid:null,r:RATING_START,g:0,wn:0,pk:RATING_START};
-try{const v=JSON.parse(store.get('rank','null'));if(v&&isFinite(+v.r))rank={uid:v.uid||null,r:clamp(+v.r,100,3000),g:Math.max(0,v.g|0),wn:Math.max(0,v.wn|0),pk:clamp(+v.pk||+v.r,100,3000)}}catch(e){}
+try{const v=JSON.parse(store.get('rank','null'));if(v&&isFinite(+v.r))rank={uid:v.uid||null,an:v.an,r:clamp(+v.r,100,3000),g:Math.max(0,v.g|0),wn:Math.max(0,v.wn|0),pk:clamp(+v.pk||+v.r,100,3000)}}catch(e){}
+let rankRead='',rankTry=0;   // the account whose saved rating has been read: nothing is written over one that hasn't
 let matchJoinClock=0,ratedThis=false,lastRated=null,lbCache=null;
 function saveRank(){store.set('rank',JSON.stringify(rank));pushRank();renderRank()}
 // Ratings live next to the game rooms (rooms/sc-ratings/players/<uid>), which the existing database rules allow.
 function pushRank(){
   if(!Net.ready||!Net.db||!rank.g)return;
+  if(rankRead!==Net.uid){syncRank();return}
   Net.db.ref('rooms/sc-ratings/players/'+Net.uid).set({n:myName,c:myColor,x:0,z:0,h:0,ts:Math.round(Net.now()),r:Math.round(rank.r),g:rank.g,wn:rank.wn,pk:Math.round(rank.pk)}).catch(()=>{});
 }
 // Called once the database is reachable: the account's saved rating wins; a brand-new account keeps this browser's.
+// A match rated while the read hadn't worked yet is kept (more games on the same account is the newer one).
 async function syncRank(){
+  if(Date.now()-rankTry<8000)return;rankTry=Date.now();const u=Net.uid;
   try{
+    const me=firebase.auth().currentUser,an=me&&me.isAnonymous?1:0;
     const s=await withTimeout(Net.db.ref('rooms/sc-ratings/players/'+Net.uid).once('value'),8000,'timeout');const v=s.val();
-    if(v&&isFinite(+v.r)&&(+v.g||0)>0){rank={uid:Net.uid,r:clamp(+v.r,100,3000),g:v.g|0,wn:v.wn|0,pk:clamp(+v.pk||+v.r,100,3000)};store.set('rank',JSON.stringify(rank));renderRank()}
-    else{rank.uid=Net.uid;if(rank.g)saveRank()}
-  }catch(e){}
+    if(Net.uid!==u)return;rankRead=u;
+    if(v&&isFinite(+v.r)&&(+v.g||0)>0&&!((rank.uid===u||rank.an===1)&&rank.g>v.g)){rank={uid:u,an,r:clamp(+v.r,100,3000),g:v.g|0,wn:v.wn|0,pk:clamp(+v.pk||+v.r,100,3000)};store.set('rank',JSON.stringify(rank));renderRank()}
+    else{if(rank.uid&&rank.uid!==u&&rank.an===0)rank={r:RATING_START,g:0,wn:0,pk:RATING_START};rank.uid=u;rank.an=an;if(rank.g)saveRank()}   // a guest's rating comes along; another Google account's doesn't
+  }catch(e){rankTry=0;setTimeout(()=>{if(Net.ready&&rankRead!==Net.uid)syncRank()},15000)}
 }
 // Opponents this match: everyone else in the final standings, with a rating and whether they're a real player.
 function rankedField(list){
