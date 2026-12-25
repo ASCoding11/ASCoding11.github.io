@@ -909,7 +909,10 @@ parts, bare steel, oiled walnut, webbing and leather, on three texture families 
 `gunwood` and `gunweb`), worn bright on every edge that sticks out and dark with old oil and dirt in every recess,
 both worked out from the built shape by `finish()` (long triangles split to 12 mm, then the curvature along each
 edge and how much of the gun lies within 3 cm round each point, from a grid of 2.5 mm cells; the vertex colour
-carries brightness, wear and depth; about a second a gun at load), with slotted screws, domed pin heads, sling
+carries brightness, wear and depth; about a second a gun at load; corners at the same spot share their wear, up to
+the sharpest edge of their own triangle, or a bevel's bright line comes and goes like stitching, test: `sights.js`;
+a scratch is never drawn thinner than the texture's own dots, or it turns into a row of dashes: `sw` in `gunmetal`
+and `gunwood`, which are 1024 across on High, `px`), with slotted screws, domed pin heads, sling
 swivels and a sling on each gun hanging in a loose curve below the hands (webbing on the Thompson and the M1,
 leather with a brass hook on the M1903), the M1's clip latch, safety and handguard ferrule, and the M1903's grasping
 grooves and cross bolts: about 55,000 triangles a gun with the hands; the rifle is drawn round the Thompson's two
