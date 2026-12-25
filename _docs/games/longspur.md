@@ -36,7 +36,8 @@ taken up again.
 **Storage:** one localStorage key, `longspur:v1` (cash, health, where you and your horse stand, the hour and day,
 how far the story has gone, guns, rounds, the saddlebag, which hints were shown, and settings: look speed, invert,
 graphics, sound, music, camera shake, hold-to-aim); it is saved every 25 seconds when no fight is on, when a job
-ends, at a shop, on Save and leave and when the tab is hidden or closed. Language is the Back Room's shared
+ends, at a shop, on Save and leave and when the tab is hidden or closed. `mend` in `core.js` puts a part of a damaged save
+that isn't a number (or a part) back to a new player's and keeps the rest, so a new field that is neither needs a line there. Language is the Back Room's shared
 `backroom:lang`; every line is in `es.js` (`#app` has `data-noi18n`, the game translates itself with `LS.t`). No
 Firebase, nothing online, no ads, no files from outside the site except the two Google fonts (Rye, Zilla Slab). It
 opens with the shared loading screen (`../loadscreen.js`, set up at the top of `<body>`: its picture is `load.webp`,

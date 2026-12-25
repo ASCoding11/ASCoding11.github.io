@@ -386,7 +386,11 @@ Sniper worked between shots (0.2 to 1.1 s after the shot, two sounds and the cas
 players' too, from their shot events), a reload motion for each kind (`RELOAD_ST`: magazine out, magazine in, rack;
 the Pump Shotgun a shell at a time; the Heavy Pistol's cylinder; the Bolt Sniper's bolt) with a sound at each stage,
 and a swing up from below when an item is taken out (`userData.sw`). Reloads show for you and for bots only, since a
-reload is not sent. `FLASH[id]` is the size of the muzzle flash and the length of its tongue (shotguns wide and
+reload is not sent. The left hand does the work (`rlHands`, timed per gun in `RLH`): down to the belt and back with the
+magazine or a shell, then to the rack. While it is out the gun is drawn without its magazine (`userData.rlE`, cut out
+with the corner ranges in `GUN_MAG`) and the loose one is drawn in the hand (`rlK`, `rlM`; at most `RL_N` at once; a
+gun over that number just keeps its magazine). `RL_POLE` turns the elbow outward meanwhile, or the upper arm sinks into the chest. With reduced motion
+the hand stays on the gun and only the gun moves. `FLASH[id]` is the size of the muzzle flash and the length of its tongue (shotguns wide and
 short, rifles and snipers long, SMGs a flicker; the big ones add a dimmer glow), `TR_TL` how long each family's
 tracer is, `shell` the spent case (a bit from the shared pool, only within 30 m; shotgun shells are red, the Heavy
 Pistol keeps its cases), and `PUNCH[id]` widens your view by up to 1.7° for a moment with each of your own shots

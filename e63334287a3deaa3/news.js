@@ -117,6 +117,21 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.95', title: 'Battle Royale: practice bots play fair on fast screens', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'On screens that refresh 120 times a second, like newer phones, hurt practice bots threw up walls twice as readily. Now they build at the same pace on every screen.']},
+    {date: '2026-12-25', version: '2.233.94', title: 'Seven games now mend a damaged save', kind: 'fix',
+     tags: ['Fixes'], items: [
+      'Blitzline, Fastbreak, Pitchside, Blockstorm, Flood Crew, Long Hunt and Leaf Sweep now open even if part of your save is damaged.',
+      'Only the damaged part starts again. Your other records, coins and gear stay.']},
+    {date: '2026-12-25', version: '2.233.93', title: 'Battle Royale: reloads you can see', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Reload and your left hand takes the magazine out, grabs a new one from your belt and clicks it in.',
+      'The Pump Shotgun loads one shell at a time, by hand.']},
+    {date: '2026-12-25', version: '2.233.92', title: 'Geometry Run: holes catch you now', kind: 'fix',
+     tags: ['Geometry Run'], items: [
+      'Narrow holes used to let you roll right over them. Now you have to jump, starting with the eight in First Fold.',
+      'Every level can still be finished, and your best percents stay.']},
     {date: '2026-12-25', version: '2.233.91', title: 'Battle Royale: crawling, picking up and healing look right', kind: 'fix',
      tags: ['Battle Royale'], items: [
       'Knocked down in Duos or Trios, you now drop to your knees and crawl on your hands and knees.',

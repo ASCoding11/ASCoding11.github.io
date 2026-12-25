@@ -7,6 +7,21 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Battle Royale: practice bots play fair on fast screens": "Battle Royale: los bots de práctica juegan limpio en pantallas rápidas",
+    "Battle Royale": "Battle Royale",
+    "On screens that refresh 120 times a second, like newer phones, hurt practice bots threw up walls twice as readily. Now they build at the same pace on every screen.": "En pantallas que se actualizan 120 veces por segundo, como las de los teléfonos más nuevos, los bots de práctica heridos levantaban muros con el doble de facilidad. Ahora construyen al mismo ritmo en cualquier pantalla.",
+    "Seven games now mend a damaged save": "Siete juegos ya reparan una partida guardada dañada",
+    "Blitzline, Fastbreak, Pitchside, Blockstorm, Flood Crew, Long Hunt and Leaf Sweep now open even if part of your save is damaged.": "Blitzline, Fastbreak, Pitchside, Blockstorm, Flood Crew, Long Hunt y Leaf Sweep ahora se abren aunque una parte de tu partida guardada esté dañada.",
+    "Only the damaged part starts again. Your other records, coins and gear stay.": "Solo la parte dañada empieza de nuevo. Tus demás récords, monedas y equipo se quedan.",
+    "Fixes": "Arreglos",
+    "Battle Royale: reloads you can see": "Battle Royale: recargas que se ven",
+    "Battle Royale": "Battle Royale",
+    "Reload and your left hand takes the magazine out, grabs a new one from your belt and clicks it in.": "Al recargar, tu mano izquierda saca el cargador, coge uno nuevo del cinturón y lo encaja.",
+    "The Pump Shotgun loads one shell at a time, by hand.": "La Escopeta de bombeo se carga a mano, cartucho a cartucho.",
+    "Geometry Run: holes catch you now": "Geometry Run: los huecos ya no perdonan",
+    "Geometry Run": "Geometry Run",
+    "Narrow holes used to let you roll right over them. Now you have to jump, starting with the eight in First Fold.": "Antes podías pasar rodando sobre los huecos estrechos. Ahora hay que saltar, empezando por los ocho de First Fold.",
+    "Every level can still be finished, and your best percents stay.": "Todos los niveles se pueden terminar igual que antes, y tus mejores porcentajes se quedan.",
     "Battle Royale: crawling, picking up and healing look right": "Battle Royale: arrastrarse, levantar a alguien y curarse ya se ven bien",
     "Battle Royale": "Battle Royale",
     "Knocked down in Duos or Trios, you now drop to your knees and crawl on your hands and knees.": "Si te derriban en Dúos o Tríos, ahora caes de rodillas y te arrastras a gatas.",

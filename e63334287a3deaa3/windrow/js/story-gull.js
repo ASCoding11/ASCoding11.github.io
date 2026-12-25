@@ -952,8 +952,11 @@
       var s = ctx.state.story, st = ctx.state;
       GW = WR.GW; GH = WR.GH; NC = GW * GH; SOL = WR.solid; GT = WR.gtype;
       if (s.v !== 1) { s.v = 1; s.wk = 0; s.wt = 0; s.wc = null; s.lk = -1; s.rest = 0; s.still = 0; s.hs = []; s.lit = 0; s.said = {}; }
+      // a part of a damaged save that is missing or of the wrong kind starts again (saveHurdles' list is checked where it is read)
+      if (!(typeof s.wk === 'number' && s.wk >= 0)) s.wk = 0; if (!(typeof s.wt === 'number' && s.wt >= 0)) s.wt = 0; if (typeof s.lk !== 'number') s.lk = -1;
+      if (!s.said || typeof s.said !== 'object') s.said = {}; if (!Array.isArray(s.hs)) s.hs = [];
       if (st.unlocked[LOOKOUT] && !(s.lk >= 0)) s.lk = s.wk;
-      if (!s.wc || typeof s.wc.c !== 'number') s.wc = makeCycle(s.wk, regime(st), s.lk);
+      if (!s.wc || ['k', 'c', 'b', 'h', 'f', 'S', 'd'].some(function (part) { return typeof s.wc[part] !== 'number'; })) s.wc = makeCycle(s.wk, regime(st), s.lk);
       HT = buildHeights(); HH = new Uint8Array(NC);
       FX = new Float32Array(NC); FZ = new Float32Array(NC); LAG = new Uint8Array(NC); FX2 = new Float32Array(NC); FZ2 = new Float32Array(NC); LAG2 = new Uint8Array(NC);
       wind.th = s.wc.d * Math.PI / 180; buildField(wind.th);

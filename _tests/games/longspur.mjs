@@ -89,9 +89,17 @@ export default {
       await fresh(t); const speed = async dy => { await t.finger('touchStart', [[90, 560]]); await t.finger('touchMove', [[90, 560 - dy]]); await t.run(1200); const v = await t.eval(() => __ls.player.a.sp); await t.finger('touchEnd'); await t.run(900); return v; };
       const a = await speed(20), b = await speed(56); t.check(b > 2, `a full push goes ${b.toFixed(2)} m a second`); t.check(a < b * 0.8 && a > 0.2, `a third of the way out goes ${a.toFixed(2)} m a second, all the way ${b.toFixed(2)}`);
     } },
+    'a save with a bad part in it still opens, and keeps the rest': async t => {
+      const open = async o => { await t.eval(o => { __ls.state = 'menu'; localStorage['longspur:v1'] = JSON.stringify(Object.assign({ v: 1, cash: 77, hp: 80, story: 1, hour: 9, days: 2 }, o)); }, o); await t.load(true); await t.press('.menu .btn.go'); await t.needs(() => __ls.state === 'play', 5000, 'Continue did not start'); await t.run(300); return t.eval(() => { const s = __ls.save, a = __ls.player.a; return [s.cash, s.story, Number.isFinite(a.x + a.z), s.set.vol, s.set.music, s.set.shake, s.bag.tonic, s.ammo.rifle, s.horse && s.horse.coat]; }); };
+      t.same(await open({ set: { vol: 'x', music: null, shake: 0 }, bag: null, ammo: { rifle: 40, revolver: {} }, at: { x: 'x', z: 1, a: 0 }, horse: { coat: 'grey', x: null, z: 'x' } }), [77, 1, true, 0.8, 0.6, 0, 1, 40, 'grey'], 'cash, jobs, a place to stand, volume, music, shake, tonics, rifle rounds and horse');
+      t.same(await open({ set: [], bag: [1], at: [1, 2], horse: 7, best: 'x', told: null }), [77, 1, true, 0.8, 0.6, 1, 1, 0, null], 'the same with lists and numbers where there should be parts'); t.check(await t.eval(() => { __ls.save.bag.pelt = 3; __ls.store(); return JSON.parse(localStorage['longspur:v1']).bag.pelt === 3; }), 'what is in the bag after that is not saved');
+    },
   },
 
   breaks: [
+    { name: 'a bad volume in the save is kept', file: 'js/core.js', find: ": num(o[k][j])) S[k][j]", put: ": true) S[k][j]", test: 'a save with a bad part in it still opens, and keeps the rest' },
+    { name: 'a bad place in the save is kept', file: 'js/core.js', find: "if (!obj(S.at) || ![S.at.x, S.at.z, S.at.a].every(num)) S.at = null;", put: '', test: 'a save with a bad part in it still opens, and keeps the rest' },
+    { name: 'one bad part in the save wipes its good neighbours', file: 'js/core.js', find: "S[k] = f[k]; if (obj(o[k])) for", put: "S[k] = f[k]; if (obj(o[k]) && Object.values(o[k]).every(num)) for", test: 'a save with a bad part in it still opens, and keeps the rest' },
     { name: 'a small push runs', file: 'js/player.js', find: 'v *= mag < 0.5 && !sprint ? Math.max(0.47, mag * 1.6) : 1;', put: '', test: 'a small push of the stick walks, a full one runs', size: 'phone' },
     { name: 'the job pays nothing', file: 'js/story.js', find: 'if (j.reward) pay(j.reward);', put: '', test: 'the first job: a horse, six bottles and $20' },
     { name: 'a job done is not counted', file: 'js/story.js', find: 'JOBS[s.story].id === j.id) { s.story++;', put: 'JOBS[s.story].id === j.id) {', test: 'the first job: a horse, six bottles and $20' },

@@ -641,6 +641,7 @@ var BV = (function () {
     for (bi = b0; bi <= b1; bi++) { list = L.bS[bi]; for (j = 0; j < list.length; j++) { s = list[j];
       if (S.x + hs > s.x0 && S.x - hs < s.x1 && S.y + hs > s.y0 && S.y - hs < s.y1) {
         var pt = s.y1 - (S.y - hs), pb = (S.y + hs) - s.y0;
+        if (s.floor && pt > 0.25) continue;   // already down in a hole: its far side is a wall, not a step
         if (pt < pb) { S.y = s.y1 + hs; if (S.vy < 0) S.vy = 0; if (gs > 0) S.grounded = true; }
         else { S.y = s.y0 - hs; if (S.vy > 0) S.vy = 0; if (gs < 0) S.grounded = true; }
       } } }

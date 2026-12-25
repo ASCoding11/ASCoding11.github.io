@@ -24,6 +24,13 @@ export default {
   saves: ['ebbwork:v1'], saved: () => { const s = JSON.parse(localStorage['ebbwork:v1']); return [s.coins, s.jobs, s.gear, s.load]; },
 
   rules: {
+    'a save with a bad part in it still opens, and keeps the rest': async t => {
+      const set = async v => { await t.eval(v => localStorage.setItem('ebbwork:v1', JSON.stringify(v)), v); await t.load(true); await t.press('#bStart'); await t.run(300); t.check(await t.eval(() => [__ew.pl.yaw, __ew.pl.pitch].every(Number.isFinite)), 'the view is broken'); await t.eval(() => __ew.save.tut = 1); return t.eval(() => __ew.save); };
+      const jobs = { yard: { stars: 3, best: 80, n: 2, seen: 1 } };
+      let p = await set({ v: 1, coins: 'x', gear: { rake: 1, bucket: 1, wrench: 1, rack: 1 }, load: 5, jobs: { ...jobs, chapel: null, kiln: [], metro: { stars: 'x', best: 40, n: 1 } }, set: { sens: { x: 1 }, vol: 'x', q: 7, inv: 1 } });
+      t.same([p.coins, p.gear.rack, p.load, p.jobs.yard, 'chapel' in p.jobs, 'kiln' in p.jobs, p.jobs.metro.stars, p.jobs.metro.best], [0, 1, ['rake', 'bucket', 'wrench'], jobs.yard, false, false, 0, 40], 'the progress'); t.same([p.set.sens, p.set.vol, p.set.q, p.set.inv], [1, 0.8, 'auto', 1], 'the settings');
+      p = await set({ v: 1, coins: 345, gear: { rake: 1, bucket: 1 }, load: ['rake', 'bucket'], jobs, set: { sens: 1.4, vol: 0, q: 'low', inv: 0 } }); t.same([p.coins, p.load, p.jobs.yard.stars, p.set.sens, p.set.vol, p.set.q], [345, ['rake', 'bucket'], 3, 1.4, 0, 'low'], 'a good save');
+    },
     'Marlow Row: rake the drain, shut the tap, mend the joint, empty the puddle': { spec: { limit: 180 }, test: async t => {
       await t.press('#bStart'); t.same([await job(t), await t.eval(() => __ew.bar)], ['yard', ['rake']], 'a new player’s first job and tools'); t.check(/move/i.test(await say(t)), 'nobody says how to move: ' + await say(t)); await t.page.mouse.click(683, 384); await t.key('w', 1500); t.same(await say(t), 'Rake the leaves off the drain', 'after walking');
       await rake(t); await t.run(300); t.same(await say(t), 'Water is still coming in. Shut it off at the tap', 'after raking the drain');
@@ -81,6 +88,9 @@ export default {
     },
   },
   breaks: [
+    { file: 'game.js', name: 'a bad look speed in the save is kept', find: 'if(!ok(save.set.sens))save.set.sens=1;', put: '', test: 'a save with a bad part in it still opens, and keeps the rest' },
+    { file: 'game.js', name: 'a bad job in the save is kept', find: "if(!r||typeof r!=='object'||Array.isArray(r))delete save.jobs[id];else{", put: 'if(r){', test: 'a save with a bad part in it still opens, and keeps the rest' },
+    { file: 'game.js', name: 'a list for a job in the save is kept', find: '||Array.isArray(r))delete', put: ')delete', test: 'a save with a bad part in it still opens, and keeps the rest' },
     { name: 'the rake moves nothing', file: 'game.js', find: 'var n=world.rake(px,pz,dx,dz,false);', put: 'var n=0;', test: 'Marlow Row: rake the drain, shut the tap, mend the joint, empty the puddle' },
     { name: 'the bucket never fills', file: 'game.js', find: 'var got=world.scoop(aim.x,aim.z,BUCKET-bucketVol);', put: 'var got=0;', test: 'Marlow Row: rake the drain, shut the tap, mend the joint, empty the puddle' },
     { name: 'a repeat pays in full', file: 'game.js', find: '*(again?0.5:1))', put: '*1)', test: 'a job pays once in full, then half, and opens the next' },
