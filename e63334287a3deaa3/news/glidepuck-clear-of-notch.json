@@ -1,0 +1,15 @@
+{
+  "kind": "fix",
+  "title": "Glidepuck: clear of the notch",
+  "tags": [
+    "Glidepuck"
+  ],
+  "items": [
+    "The menu cards keep clear of the notch when you hold your phone sideways."
+  ],
+  "es": {
+    "Glidepuck: clear of the notch": "Glidepuck: lejos de la muesca",
+    "Glidepuck": "Glidepuck",
+    "The menu cards keep clear of the notch when you hold your phone sideways.": "Las tarjetas del menú quedan lejos de la muesca cuando giras el móvil."
+  }
+}
