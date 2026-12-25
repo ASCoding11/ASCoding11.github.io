@@ -65,7 +65,7 @@ are toned down once at load (a little greyer and warmer) so they read as real gr
 
 **Plants:** every plant is built in code from a few helpers (`limb`, `column` for ribbed cactus stems, `crown` = a
 small leafy heart wrapped in `leafCards`, `skirt` for conifer boughs, `blades`, `stone`) and drawn with one shared
-material, `plantMat`, whose texture is a leaf atlas painted on a canvas at load (`leafAtlas`, ten cells: broad
+material, `plantMat`, whose texture is a leaf atlas painted on a canvas at load (`paintLeaves`, ten cells: broad
 leaves, pine needle tufts, twigs, cypress sprays, a fir bough, blossom, lobed oak leaves, a fern frond, a pampas
 plume, an open flower head). A second small tiling texture (`BARK`: furrowed bark, pine plates, smooth aspen bark
 with eyes, leaf mass) gives trunks, cactus ribs and rock their surface and bump, picked per vertex by the `bk`
@@ -274,6 +274,23 @@ XP. Local rounds set no best score and are never online.
 **Speed:** the shadow map is redrawn once per shot (`prepareShot`), never while aiming; on Automatic graphics a
 computer still slow (over 30 ms a frame for six seconds of play) after `autores.js` has dropped the resolution is
 moved to Low and stays there (`SET.slow`, cleared by picking Automatic again in Settings).
+
+**Starting quickly (December 2026):** the menu comes up before anything 3D exists, and nobody waits for a hole they
+aren't about to play. `layHole` is a generator that builds a whole hole in 400 to 700 small steps without touching the
+one on the screen. `layAhead` (first thing in every frame) does some milliseconds of it: `wanted()` says which hole comes
+next (the one picked in the menus, the saved round's, or the next one in the round), and in a round it works only while
+nothing moves, so never during a swing or a ball in the air. `soon(course, hole, fn)` runs `fn` once that hole is ready,
+behind the loading screen if it has to wait; `buildHole` puts it on the screen, and finishes whatever is missing on the
+spot (online matches start that way, so their timing is as it was). The title circles whatever hole is there. Rules for
+new work in a hole: put a `yield` after every few milliseconds, take what it needs from the `H` it is given and never
+from the global `H`, and add what it makes to `H.group`, or `disposeGroup` can't free it.
+- The five tiling pictures (`paintDetail`, `paintGrass`, `paintGrain`, `paintLeaves`, `paintBark`) are painted in three
+  workers while the page lays the hole, and in steps on the page where a browser can't. The workers get those functions as
+  text, so a painter may use only what is listed in `src()`: no THREE, nothing from the page.
+- `paintSurface` reads one dot back now and then (`ink`). A canvas only notes what is drawn and paints it all when it is
+  read, which used to be one freeze of up to three seconds.
+- The next hole's shaders are ready before the old hole lets go of the same ones, so they aren't made again.
+- Paused, the picture is drawn for half a second after a touch, a key or a turn of the screen, and then left alone.
 
 **Stats:** `BackRoomStats.add('birdies', 1)` for every hole under par and `add('rounds', 1)` for every finished
 round (leaderboard.js); the leaderboard button sits inside the title screen (`data-board-in`).

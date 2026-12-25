@@ -119,7 +119,7 @@
   let resetT = 0;
   function resetArm(on) { const b = $('b-yreset'); if (!b) return; clearTimeout(resetT); resetT = 0; b.classList.toggle('arm', on); b.textContent = MO.T(on ? 'Press again to erase all progress' : 'Reset the story'); if (on) resetT = setTimeout(() => resetArm(false), 4000); }
   function resetStory() { if (!$('b-yreset').classList.contains('arm')) { resetArm(true); return; }
-    const first = MO.missions.list.slice().sort((a, b) => a.num - b.num)[0]; MO.save.missions = {}; MO.save.seen = {}; delete MO.save.cp; go(first.id); }
+    const first = MO.missions.list.slice().sort((a, b) => a.num - b.num)[0]; MO.save.missions = {}; MO.save.seen = {}; delete MO.save.cp; MO.save.rst = Date.now(); MO.store(true); go(first.id); }
   function go(id) { MO.save.last = id; MO.store(); const u = new URL(location.href); u.searchParams.set('m', id); location.href = u.toString(); }
   /* the controls, written out for the chosen key layout: the Controls card in full, the title a short list */
   function keyRows() {
@@ -179,7 +179,7 @@
     $('s-vibe-row').hidden = !(MO.touch && navigator.vibrate); $('s-vibe').checked = S.vibe !== false; $('s-vibe').addEventListener('change', (e) => { S.vibe = e.target.checked; MO.store(); if (S.vibe) MO.buzz(40); });      // (only where a phone can buzz)
     $('s-keys').addEventListener('change', (e) => { S.keys = e.target.value; MO.store(); keyLists(); MO.input.reset(); });
     $('s-auto').addEventListener('change', (e) => { S.autoReload = e.target.checked; MO.store(); }); for (const id of ['s-blood', 'n-blood']) $(id).addEventListener('change', (e) => { S.blood = $('s-blood').checked = $('n-blood').checked = e.target.checked; if (MO.mp) MO.mp.setBlood(S.blood); MO.store(); });      // (in Settings, and on the note before a first visit)
-    for (const id of ['s-sens', 's-fov', 's-vol', 's-mus', 's-inv', 's-bright']) $(id).addEventListener('change', MO.store);      // kept as soon as it is let go of, not only on Done
+    for (const id of ['s-sens', 's-fov', 's-vol', 's-mus', 's-inv', 's-bright']) $(id).addEventListener('change', () => MO.store());      // kept as soon as it is let go of, not only on Done
     document.querySelectorAll('.btn').forEach((b) => b.addEventListener('pointerenter', () => { if (MO.audio.ready) MO.audio.play('ui_hover', { vol: 0.4 }); }));
     document.addEventListener('visibilitychange', () => { if (document.hidden && (M.state === 'play' || M.state === 'intro')) pause(true); });      // (the sound stops and starts by itself, on every screen: audio.js)
     MO.on('touch', () => { keyLists(); $('p-tip').hidden = canFull || !MO.touch; $('s-keys-row').hidden = !!MO.touch; $('s-help-row').hidden = !MO.touch || !!MO.mp; $('s-vibe-row').hidden = !(MO.touch && navigator.vibrate); });      // (input.js: from fingers to the mouse and keys, or back)

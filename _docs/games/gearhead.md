@@ -127,7 +127,23 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
     Both had washed the palette out to pastel.
   - Most surfaces use `MeshToonMaterial` with a 3-step gradient (`M.toon`/`M.std`). Metal, glass and car paint stay
     standard materials, with a little emissive so paint pops.
-  - Lighting is a warm sun plus a sky/grass hemisphere. The sky runs deep blue to cyan to a warm horizon.
+  - Lighting is a warm sun plus a sky/ground hemisphere. The ground half is a rose (`0xe6c2d2`), the light off sunlit
+    paving: with grass green there, shaded yellow walls and white ceilings went a muddy olive. The sky runs deep blue
+    to cyan to a warm horizon.
+  - Everything touches the ground (25 December 2026). `M.blob` is the soft plum shadow under people and cars (`long`: the
+    shape of a car). Lot paint, roads and floors lie over the height it is drawn at, so its depth counts as 25 cm nearer
+    (`nearer`); without that it is hidden and cars float. `M.skirt` is the same shade along the foot of walls, one mesh
+    per building and one for all the houses. `M.bake(root, true)` (buildings and scenery) uses `footShade`, which
+    darkens walls towards the ground in the shader. Your shadow stays on the ground when you jump.
+  - Paint and roads are worked out per screen dot, so they are sharp at any distance (`M.paint`, `M.road` in `models.js`).
+    The lot's sheet (`lotPaint` in `world.js`) is drawn as masks, not colours: red is white paint, green yellow paint, both
+    together the dark of a hazard stripe, blue the asphalt (a little less blue is an oil stain). Draw new paint with
+    `put('lighter', WHITE)` or `YELLOW`.
+  - Shadows: the sun's shadow map covers 48 m each way, 24 m ahead of the camera, and moves in whole dots (`sunOver`), or
+    shadow edges crawl as you walk. `M.toon` does not ask it about faces turned away from the sun: that made stripes.
+  - Floors: `slab(g, w, d, y, ...)` takes the height of its TOP and lists it in `W.floors`. `W.floorAt(x, z)` is the
+    height you stand at (0 outside), `W.stand(o, x, z, dt)` the same eased over a step. People, customers' cars, your
+    car and the cars on show all use it, so a new floor made with `slab` needs nothing else.
   - The lot is peach tiles with a plum asphalt forecourt and parking court painted over the garage's working area.
     Roads are plum with yellow dashes. Both use `polygonOffset`, so they never flicker into the grass beneath on a
     coarse depth buffer. Buildings, houses, trees (some pink blossom), signs and cars use a saturated candy palette.

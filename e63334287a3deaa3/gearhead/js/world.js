@@ -86,7 +86,7 @@
     // mown grass: two greens in wide stripes, a little speckle
     var grassTex = canvasTex(256, 256, function (x, w, h) { noise(x, w, h, '#4fc94a', 1400, 0.05); x.fillStyle = 'rgba(150,240,90,.22)'; x.fillRect(0, 0, w / 2, h); for (var i = 0; i < 30; i++) { x.fillStyle = 'rgba(30,140,60,.10)'; x.beginPath(); x.arc(Math.random() * w, Math.random() * h, 8 + Math.random() * 20, 0, 7); x.fill(); } }, [120, 120]);
     // the lot: warm peach paving in big tiles with terracotta joints
-    var concTex = canvasTex(256, 256, function (x, w, h) { noise(x, w, h, '#f6c592', 1600, 0.05); x.fillStyle = '#fbd3a6'; x.fillRect(8, 8, w - 16, h - 16); x.strokeStyle = 'rgba(236,150,96,.55)'; x.lineWidth = 5; x.strokeRect(0, 0, w, h); }, [36, 22]);
+    var concTex = canvasTex(512, 512, function (x, w, h) { noise(x, w, h, '#f6c592', 1600, 0.05); x.fillStyle = '#fbd3a6'; x.fillRect(16, 16, w - 32, h - 32); x.strokeStyle = 'rgba(236,150,96,.55)'; x.lineWidth = 10; x.strokeRect(0, 0, w, h); }, [36, 22]);
     function roadTex(len, wide, dashed) {
       return canvasTex(128, 128, function (x, w, h) {
         noise(x, w, h, '#5a5270', 700, 0.06);
@@ -104,50 +104,54 @@
       var m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), M.toon({ map: tx, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 }));
       m.rotation.x = -Math.PI / 2; m.position.set((l[0] + l[2]) / 2, 0.02, (l[1] + l[3]) / 2); m.receiveShadow = true; root.add(m);
     });
-    /* Paint on the garage lot: one see-through sheet over the paving with the asphalt forecourt, the driveway, the
-       parking court and every line, arrow and bay number on it (it was dozens of loose strips, and a bare plane). */
+    /* Paint on the garage lot: one see-through sheet over the paving with the asphalt forecourt, the driveway, the parking court
+       and every line, arrow and bay number on it. It is only as big as the painted part of the lot, and it is drawn as masks,
+       not colours (see M.paint): red for white paint, green for yellow, both for dark stripes, blue for asphalt. */
     (function lotPaint() {
-      var l = LOTS[0], LW = l[2] - l[0], LD = l[3] - l[1], CW = lo ? 1024 : 2048, CH = Math.round(CW * LD / LW), k = CW / LW;
+      var l = [-35.2, -24.8, 33.8, 38.6], LW = l[2] - l[0], LD = l[3] - l[1], CW = lo ? 1024 : 2048, CH = Math.round(CW * LD / LW), k = CW / LW;
+      var WHITE = '#ff0000', YELLOW = '#00ff00', ADD = 'lighter', CUT = 'multiply';
       var tx = canvasTex(CW, CH, function (x) {
         function X(v) { return (v - l[0]) * k; } function Z(v) { return (v - l[1]) * k; }
+        function put(how, col) { x.globalCompositeOperation = how; x.fillStyle = x.strokeStyle = col; }
         function area(x0, z0, x1, z1, r) { M.rr(x, X(x0), Z(z0), (x1 - x0) * k, (z1 - z0) * k, (r || 1.2) * k); }
-        function line(x0, z0, x1, z1, w, col, dash) { x.strokeStyle = col; x.lineWidth = w * k; x.setLineDash(dash ? [dash * k, dash * k] : []); x.beginPath(); x.moveTo(X(x0), Z(z0)); x.lineTo(X(x1), Z(z1)); x.stroke(); x.setLineDash([]); }
-        function arrow(ax, az, dir) { x.save(); x.translate(X(ax), Z(az)); x.rotate(dir); x.fillStyle = 'rgba(255,255,255,.92)'; x.beginPath(); x.moveTo(0, -1.5 * k); x.lineTo(1.0 * k, 0.1 * k); x.lineTo(0.35 * k, 0.1 * k); x.lineTo(0.35 * k, 1.5 * k); x.lineTo(-0.35 * k, 1.5 * k); x.lineTo(-0.35 * k, 0.1 * k); x.lineTo(-1.0 * k, 0.1 * k); x.closePath(); x.fill(); x.restore(); }
-        var asph = '#8f86ac', edge = 'rgba(255,255,255,.9)';
-        // asphalt: the forecourt along the bay doors, the driveway to the road, the parking court
-        [[-34.5, -24.3, 33, -13.4], [16, -14.5, 31.5, 38], [-30.4, -12.2, 17, 12.2]].forEach(function (a) { area(a[0] - 0.25, a[1] - 0.25, a[2] + 0.25, a[3] + 0.25, 1.6); x.fillStyle = edge; x.fill(); });
-        [[-34.5, -24.3, 33, -13.4], [16, -14.5, 31.5, 38], [-30.4, -12.2, 17, 12.2]].forEach(function (a) { area(a[0], a[1], a[2], a[3], 1.4); x.fillStyle = asph; x.fill(); });
-        // a little grain, only where there is asphalt
-        x.globalCompositeOperation = 'source-atop';
-        for (var i = 0; i < 2600; i++) { x.fillStyle = 'rgba(' + (i % 2 ? '255,255,255' : '40,30,80') + ',' + (0.03 + (i % 7) * 0.008) + ')'; x.fillRect((i * 7919) % CW, (i * 104729) % CH, 3, 3); }
-        x.globalCompositeOperation = 'source-over';
+        function line(x0, z0, x1, z1, w, col, dash) { put(ADD, col); x.lineWidth = w * k; x.setLineDash(dash ? [dash * k, dash * k] : []); x.beginPath(); x.moveTo(X(x0), Z(z0)); x.lineTo(X(x1), Z(z1)); x.stroke(); x.setLineDash([]); }
+        function arrow(ax, az, dir) { put(ADD, WHITE); x.save(); x.translate(X(ax), Z(az)); x.rotate(dir); x.beginPath(); x.moveTo(0, -1.5 * k); x.lineTo(1.0 * k, 0.1 * k); x.lineTo(0.35 * k, 0.1 * k); x.lineTo(0.35 * k, 1.5 * k); x.lineTo(-0.35 * k, 1.5 * k); x.lineTo(-0.35 * k, 0.1 * k); x.lineTo(-1.0 * k, 0.1 * k); x.closePath(); x.fill(); x.restore(); }
+        function stain(ax, az, r) { var g = x.createRadialGradient(X(ax), Z(az), 0, X(ax), Z(az), r * k); g.addColorStop(0, 'rgb(255,255,188)'); g.addColorStop(0.55, 'rgb(255,255,206)'); g.addColorStop(1, '#ffffff'); put(CUT, g); x.fillRect(X(ax - r), Z(az - r), 2 * r * k, 2 * r * k); }
+        x.fillStyle = '#000000'; x.fillRect(0, 0, CW, CH);
+        // asphalt: the forecourt along the bay doors, the driveway to the road, the parking court, with a white edge round all three
+        var A = [[-34.5, -24.3, 33, -13.4], [16, -14.5, 31.5, 38], [-30.4, -12.2, 17, 12.2]];
+        A.forEach(function (a) { area(a[0] - 0.25, a[1] - 0.25, a[2] + 0.25, a[3] + 0.25, 1.6); put('source-over', '#ff00ff'); x.fill(); });
+        A.forEach(function (a) { area(a[0], a[1], a[2], a[3], 1.4); put('source-over', '#0000ff'); x.fill(); });
+        // oil where cars stand: a drop or two in most of the parking bays, more in front of the doors
+        L.QUEUE.forEach(function (q, i) { if (i % 5 !== 3) stain(q.x + (i * 37 % 10 - 5) * 0.12, q.z + (i * 53 % 10 - 5) * 0.16, 0.55 + (i * 29 % 7) * 0.09); });
+        L.BAYS.forEach(function (b, i) { stain(b.x + (i % 3 - 1) * 0.7, -17.2 - (i % 2) * 2.1, 0.7 + (i % 3) * 0.2); });
         // the lane past the bay doors and the driveway's two lanes
-        line(-33, -18.6, 15, -18.6, 0.18, 'rgba(255,255,255,.85)', 1.6);
-        line(23.8, -12, 23.8, 37, 0.2, '#ffd21f', 1.8);
-        line(16.4, 37.2, 31.1, 37.2, 0.45, edge);
+        line(-33, -18.6, 15, -18.6, 0.18, WHITE, 1.6);
+        line(23.8, -12, 23.8, 37, 0.2, YELLOW, 1.8);
+        line(16.4, 37.2, 31.1, 37.2, 0.45, WHITE);
         arrow(27.6, 26, 0); arrow(27.6, 6, 0); arrow(20, 14, Math.PI); arrow(20, 30, Math.PI); arrow(6, -16, -Math.PI / 2); arrow(-14, -16, -Math.PI / 2);
         // a hatched box and a number at each bay door
         x.textAlign = 'center'; x.textBaseline = 'middle';
         L.BAYS.forEach(function (b, n) {
-          x.save(); area(b.x - 2.7, -24.2, b.x + 2.7, -21.2, 0.3); x.clip(); x.fillStyle = '#ffd21f'; x.fillRect(X(b.x - 2.7), Z(-24.2), 5.4 * k, 3 * k);
-          x.strokeStyle = '#3a3358'; x.lineWidth = 0.34 * k; for (var q = -6; q < 8; q++) { x.beginPath(); x.moveTo(X(b.x - 2.7 + q * 0.9), Z(-21.2)); x.lineTo(X(b.x - 2.7 + q * 0.9 + 3), Z(-24.2)); x.stroke(); }
+          x.save(); area(b.x - 2.7, -24.2, b.x + 2.7, -21.2, 0.3); x.clip(); put(ADD, YELLOW); x.fillRect(X(b.x - 2.7), Z(-24.2), 5.4 * k, 3 * k);
+          put(ADD, WHITE); x.lineWidth = 0.34 * k; for (var q = -6; q < 8; q++) { x.beginPath(); x.moveTo(X(b.x - 2.7 + q * 0.9), Z(-21.2)); x.lineTo(X(b.x - 2.7 + q * 0.9 + 3), Z(-24.2)); x.stroke(); }
           x.restore();
-          x.fillStyle = '#ffffff'; x.font = '900 ' + Math.round(1.7 * k) + 'px Nunito, system-ui, sans-serif'; x.fillText(String(n + 1), X(b.x), Z(-19.9));
+          put(ADD, WHITE); x.font = '900 ' + Math.round(1.7 * k) + 'px Nunito, system-ui, sans-serif'; x.fillText(String(n + 1), X(b.x), Z(-19.9));
         });
         // parking bays in two rows, nose to the kerb
-        L.QUEUE.forEach(function (q) {
-          var z0 = q.z - 2.5, z1 = q.z + 2.5;
-          line(q.x - 2.8, z0, q.x - 2.8, z1, 0.16, edge); line(q.x + 2.8, z0, q.x + 2.8, z1, 0.16, edge);
-          var kz = q.z < 0 ? z0 : z1; line(q.x - 2.8, kz, q.x + 2.8, kz, 0.16, edge);
+        L.QUEUE.forEach(function (q, i) {
+          var z0 = q.z - 2.5, z1 = q.z + 2.5, kz = q.z < 0 ? z0 : z1;
+          line(q.x - 2.8, z0, q.x - 2.8, z1, 0.16, WHITE); if (i % 9 === 8) line(q.x + 2.8, z0, q.x + 2.8, z1, 0.16, WHITE);
+          line(q.x - 2.8, kz, q.x + 2.8, kz, 0.16, WHITE);
         });
-        line(-29, 0, 16, 0, 0.16, 'rgba(255,255,255,.7)', 1.4);
+        line(-29, 0, 16, 0, 0.16, WHITE, 1.4);
       });
-      var m = new THREE.Mesh(new THREE.PlaneGeometry(LW, LD), M.toon({ map: tx, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -3 }));
+      var m = new THREE.Mesh(new THREE.PlaneGeometry(LW, LD), M.paint(tx));
       m.rotation.x = -Math.PI / 2; m.position.set((l[0] + l[2]) / 2, 0.03, (l[1] + l[3]) / 2); m.receiveShadow = true; m.renderOrder = 1; root.add(m);
     })();
     ROADS.forEach(function (r, i) {
       var w = r[2] - r[0], d = r[3] - r[1], along = w > d, len = Math.max(w, d), wide = Math.min(w, d);
-      var m = new THREE.Mesh(new THREE.PlaneGeometry(wide, len), M.toon({ map: roadTex(len, wide, i < 5), polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 }));
+      var m = new THREE.Mesh(new THREE.PlaneGeometry(wide, len), M.road(wide, i < 5));
       m.rotation.x = -Math.PI / 2; if (along) m.rotation.z = Math.PI / 2;
       m.position.set((r[0] + r[2]) / 2, 0.04 + i * 0.002, (r[1] + r[3]) / 2); m.receiveShadow = true; root.add(m);
     });
@@ -314,7 +318,16 @@
       for (var i = 0; i < n; i++) { [p(i, 0), p(i, 1), p(i + 1, 1), p(i, 0), p(i + 1, 1), p(i + 1, 0)].forEach(function (v) { pos.push(v[0], v[1], v[2]); }); if (i > 1) [p(0, 1), p(i, 1), p(i - 1, 1)].forEach(function (v) { pos.push(v[0], v[1], v[2]); }); }
       var geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.computeVertexNormals(); return geo;
     }
-    function slab(g, w, d, y, m, x, z) { var o = mesh(box(w, 0.25, d), m, x || 0, y, z || 0); o.receiveShadow = true; g.add(o); return o; }
+    // a floor whose top is y high. The ones you can walk on are listed: whoever stands there is that much higher (floorAt)
+    W.floors = [];
+    function slab(g, w, d, y, m, x, z) { var o = mesh(box(w, 0.25, d), m, x || 0, y - 0.125, z || 0); o.receiveShadow = y < 1; g.add(o); if (y < 1) floor(g, w, d, y, x, z); return o; }   // (an upper floor takes no shadow: its underside showed stripes)
+    function floor(g, w, d, y, x, z) { W.floors.push({ g: g, x: x || 0, z: z || 0, w: w / 2, d: d / 2, y: y }); }
+    W.floorAt = function (x, z) {
+      for (var i = 0, y = 0; i < W.floors.length; i++) { var f = W.floors[i], p = f.g.position; if (f.g.parent && f.y > y && Math.abs(x - p.x - f.x) < f.w && Math.abs(z - p.z - f.z) < f.d) y = f.y; }
+      return y;
+    };
+    // the height to draw o at (a person, a car): the floor under it, reached in a tenth of a second so a doorstep is a step and not a jump
+    W.stand = function (o, x, z, dt) { var y = W.floorAt(x, z); return (o.floor = o.floor == null || dt == null ? y : o.floor + (y - o.floor) * Math.min(1, dt * 16)); };
     function roofPlane(g, w, d, y, m, x, z) { var o = mesh(box(w, 0.35, d), m, x || 0, y, z || 0); g.add(o); W.roofs.push(o); return o; }
     var white = std(0xffffff, 0.6), cream = std(0xfff0cc, 0.8), red = std(0xff3d4e, 0.6), navy = std(0x2f5bff, 0.6), goldM = M.pbr(0xffc21f, 0.3, 0.8, { emissive: 0x7a5200 });
     var rust = std(0xf08a3e, 0.95), oldRoof = std(0xd2493a, 0.8), concrete = std(0xeee4d2, 0.9), steel = M.pbr(0xc8d2e0, 0.35, 0.7, { emissive: 0x1a2030 }), glassW = new THREE.MeshStandardMaterial({ color: 0x9fe8ff, emissive: 0x1a5a7a, roughness: 0.05, metalness: 0.3, transparent: true, opacity: 0.4, depthWrite: false });
@@ -352,7 +365,7 @@
       // the break room: a shaded bench, a coffee machine and a snack fridge. Slacking helpers come here instead of slacking on the job
       breakroom: function (g) {
         slab(g, 7, 4.6, 0.1, std(0xd08a4a, 0.7));
-        var b = M.bench(); b.position.set(-0.6, 0, 0.6); g.add(b);
+        var b = M.bench(); b.position.set(-0.6, 0.1, 0.6); g.add(b);
         g.add(mesh(cyl(0.07, 0.07, 3.2, 6), steel, 0.6, 1.6, 0.6)); var um = mesh(new THREE.ConeGeometry(2.4, 0.8, 8, 1, true), std(0xff5a1f, 0.7), 0.6, 3.3, 0.6); um.material.side = THREE.DoubleSide; g.add(um);
         var cm = mesh(box(0.9, 1.7, 0.7), std(0x2a2060, 0.4), -2.8, 0.85, -1.3); g.add(cm); g.add(mesh(box(0.5, 0.3, 0.05), new THREE.MeshBasicMaterial({ color: 0xffd21f }), -2.8, 1.3, -0.93, false));
         var fr = mesh(box(1, 1.9, 0.8), std(0x1fc8ff, 0.4), 2.9, 0.95, -1.3); g.add(fr); g.add(mesh(box(0.7, 1.2, 0.05), std(0xbfe4f2, 0.1), 2.9, 1.1, -0.88, false));
@@ -473,13 +486,13 @@
         g.add(mesh(box(4.4, 3.9, 0.3), goldM, 0, 1.95, 9.6)); [-0.95, 0.95].forEach(function (x) { g.add(mesh(box(1.75, 3.4, 0.3), gd, x, 1.75, 9.68, false)); g.add(mesh(box(0.1, 1.1, 0.12), goldM, x * 0.22, 1.6, 9.9, false)); });
         g.add(mesh(box(9, 0.4, 3.6), white, 0, 4.25, 11.2)); g.add(mesh(box(9.2, 0.2, 3.8), goldM, 0, 4.5, 11.2)); [-4, 4].forEach(function (x) { var rod = mesh(cyl(0.07, 0.07, 3.7, 6), goldM, x, 5.3, 11, false); rod.rotation.x = -1.05; g.add(rod); });
         var hs = sign('TYCOON HQ', '#2f5bff', '#ffffff', 7.6, 1.3, '900'); hs.position.set(0, 5.25, 13); g.add(hs); g.add(mesh(box(7.8, 1.5, 0.2), goldM, 0, 5.25, 12.88));
-        g.add(mesh(box(8, 0.12, 4.4), concrete, 0, 0.06, 11.7, false)); g.add(mesh(box(2.6, 0.06, 7), red, 0, 0.13, 13, false));
+        g.add(mesh(box(8, 0.12, 4.4), concrete, 0, 0.06, 11.7, false)); g.add(mesh(box(2.6, 0.06, 7), red, 0, 0.13, 13, false)); floor(g, 8, 4.4, 0.12, 0, 11.7); floor(g, 2.6, 7, 0.16, 0, 13);
         [-6.6, 6.6].forEach(function (x) { g.add(mesh(box(2, 0.8, 2), navy, x, 0.4, 11.4)); var tr = potted(0.55, 0); tr.position.set(x, 0.75, 11.4); g.add(tr); });
         return [{ x0: A.hq[0] - 9.7, z0: A.hq[1] - 9.7, x1: A.hq[0] + 9.7, z1: A.hq[1] + 9.7, h: 46 }];
       },
       hypershow: function (g) {
         // a white shell that rises from the back and curves over the cars; the side facing the plaza is open
-        slab(g, 42, 22, 0.02, std(0x1f2460, 0.1));
+        slab(g, 42, 22, 0.145, std(0x1f2460, 0.1));
         var arch = new THREE.Mesh(new THREE.CylinderGeometry(11, 11, 42, 32, 1, true, 0.7, Math.PI - 0.7), M.toon({ color: 0xffffff, side: THREE.DoubleSide }));
         arch.rotation.z = Math.PI / 2; arch.scale.set(1, 1, 0.75); arch.receiveShadow = true; g.add(arch);
         g.add(mesh(box(42.4, 0.5, 0.5), goldM, 0, 7.1, 6.3)); g.add(mesh(box(42, 0.12, 0.4), goldM, 0, 0.16, 10.9));
@@ -687,6 +700,7 @@
       if (!big && !painted) { rf.rotation.z = 0.02; for (var j = 0; j < 6; j++) g.add(mesh(box(0.9, 0.6, 0.05), std(j % 2 ? 0x1fb8a0 : 0xffd21f, 0.95), x0 + 1 + j * 2.1, 1 + (j % 3) * 0.9, z0 + 0.4, false)); }
       // floor and the bay doors: open for bays you have, shutters for the rest
       var fl = mesh(box(x1 - x0, 0.1, z1 - z0), concrete, cx, 0.05, cz, false); fl.receiveShadow = true; g.add(fl);
+      W.floors = W.floors.filter(function (f) { return f.g !== g; }); floor(g, x1 - x0, z1 - z0, 0.1, cx, cz); g.add(M.skirt([[x0, z0, x1, z1]]));
       for (i = 0; i < slots; i++) {
         var bx = L.BAYS[i].x;
         if (i >= n) { var sh = mesh(box(5.8, 3.8, 0.2), shutterM, bx, 1.95, z1 - 0.1); g.add(sh); dynBoxes.garage.push({ x0: bx - 3, z0: z1 - 0.3, x1: bx + 3, z1: z1 + 0.1, h: 3.9 }); }
@@ -699,7 +713,7 @@
         [-2.6, 2.6].forEach(function (sx) { var po = mesh(box(0.14, 0.8, 0.14), std(0x7a5a3a, 0.9), cx + sx, h + 0.6, z1 + 0.22, false); g.add(po); W.garageTop.parts.push(po); });
       }
       if (theme) dressGarage(g, x0, x1, z1, h, slots);
-      W.garageTop.parts.forEach(function (o) { o.userData.keep = true; }); M.bake(g); M.solid(g);
+      W.garageTop.parts.forEach(function (o) { o.userData.keep = true; }); M.bake(g, true); M.solid(g);
       return true;
     }
 
@@ -714,7 +728,7 @@
       g.add(mesh(cyl(0.06, 0.06, 2.4, 6), steel, 1.2, 1.2, 0));
       var s = sign('$', '#ffc21f', '#fff', 0.9, 0.9, '900'); s.position.set(1.2, 2.6, 0.02); g.add(s); var s2 = s.clone(); s2.rotation.y = Math.PI; s2.position.z = -0.02; g.add(s2);
       var pad = mesh(cyl(1.4, 1.5, 0.2, 28), new THREE.MeshStandardMaterial({ color: 0xffc21f, emissive: 0xff9a00, emissiveIntensity: 0.4, roughness: 0.4, metalness: 0.3 }), 0, 0.1, L.REGPAD.z - L.REG.z, false);   // (as thick as the pads: a thin one sank into the paint on the lot, which is drawn a little nearer than it is)
-      pad.userData.keep = true; g.add(pad); W.regPad = pad; M.bake(g);
+      pad.userData.keep = true; g.add(pad); W.regPad = pad; g.add(M.skirt([[-1.5, -0.6, 1.5, 0.6]], 0.6)); M.bake(g, true);
     }
     // the Kettle's spot, a dealer's desk is in the showroom, the start arches
     (function () {
@@ -808,19 +822,26 @@
     function ghostOf(g) {
       var gm = new THREE.MeshBasicMaterial({ color: 0x8fe0ff, transparent: true, opacity: 0.18, depthWrite: false });
       // (clone() copies userData through JSON, and a sign's holds its canvas: put it aside, nothing needs it here)
-      var ud = []; g.traverse(function (o) { ud.push([o, o.userData]); o.userData = {}; });
-      var c = g.clone(true); ud.forEach(function (x) { x[0].userData = x[1]; });
+      var ud = []; g.traverse(function (o) { ud.push([o, o.userData]); if (o.userData.blob) o.visible = false; o.userData = {}; });   // (no shade on the ground from a building that is not there)
+      var c = g.clone(true); ud.forEach(function (x) { x[0].userData = x[1]; if (x[1].blob) x[0].visible = true; });
       c.traverse(function (o) { if (o.isMesh || o.isSprite) { o.material = gm; o.renderOrder = 0; o.castShadow = false; o.receiveShadow = false; } });
       return c;
+    }
+    // where a building's walls meet the ground, for the shade along them: one rectangle round all its long walls, or each post and block on its own
+    function footOf(cl, a) {
+      var tall = cl.filter(function (c) { return !c.glass && c.h > 0.8; }), thin = cl.filter(function (c) { return Math.min(c.x1 - c.x0, c.z1 - c.z0) < 0.5 && Math.max(c.x1 - c.x0, c.z1 - c.z0) > 3; });
+      if (thin.length > 1) { tall = tall.filter(function (c) { return thin.indexOf(c) < 0; }); tall = [['x0', 'min'], ['z0', 'min'], ['x1', 'max'], ['z1', 'max']].reduce(function (r, k) { r[k[0]] = Math[k[1]].apply(Math, thin.map(function (c) { return c[k[0]]; })); return r; }, {}); tall = [tall]; }
+      return tall.map(function (c) { return [c.x0 - a[0], c.z0 - a[1], c.x1 - a[0], c.z1 - a[1]]; });
     }
     function buildStruct(id) {
       if (!STRUCT[id] || W.structs[id]) return W.structs[id];
       var g = new THREE.Group(), a = A[id] || [0, 0]; g.position.set(a[0], 0, a[1]);
       var cl = STRUCT[id](g) || [];
       g.traverse(function (o) { if (o.isMesh && !o.material.transparent) { o.castShadow = true; } });
+      var foot = footOf(cl, a); if (foot.length) g.add(M.skirt(foot));
       // fold the building into a few shapes; roofs that lift off and parts that move stay on their own
       var own = [W.turntable, W.jet, W.truck, W.washCar, W.fan, W.yacht].concat(W.brushes || [], W.flags || [], W.roofs, W.cupG || []).filter(function (o) { return o && o.parent === g; });
-      own.forEach(function (o) { g.remove(o); }); M.bake(g); own.forEach(function (o) { g.add(o); if (o === W.fan || o === W.yacht) M.bake(o); }); M.solid(g);
+      own.forEach(function (o) { g.remove(o); }); M.bake(g, true); own.forEach(function (o) { g.add(o); if (o === W.fan || o === W.yacht) M.bake(o); }); M.solid(g);
       W.structs[id] = { g: g, cl: cl };
       return W.structs[id];
     }
@@ -1213,7 +1234,8 @@
         if (!!n !== !!W.barnN) { dynBoxes.barn = n ? [{ x0: bx + 6.4, z0: bz + 3.8, x1: bx + 7.6, z1: bz + 7.3, h: 2 }] : []; rebuildColliders(); } W.barnN = n;
       };
     })();
-    M.bake(scen);
+    scen.add(M.skirt(boxes.filter(function (b) { return b.h > 1.6 && b.x1 - b.x0 < 40; }).map(function (b) { return [b.x0 + 0.3, b.z0 + 0.3, b.x1 - 0.3, b.z1 - 0.3]; }), 1.3));   // the houses, the barn, the stands
+    M.bake(scen, true);
     rebuildColliders();
     return W;
   };

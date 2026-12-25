@@ -63,6 +63,7 @@
   var House = root.HWHouse || (typeof require === 'function' ? require('./house.js') : null);
   var Boat = root.HWBoat || (typeof require === 'function' ? require('./boat.js') : null);
   var River = root.HWRiver || (typeof require === 'function' ? require('./river.js') : null);
+  var Badges = root.HWBadges || (typeof require === 'function' ? require('./badges.js') : null);
   var DT = 0.1, KIND_ORDER = ['log', 'plank', 'furn'];
   var EXTRA_KIND = { jack: 1, carry: 1, fork: 1, boss: 1 };   // hires an Extra Hands pass adds one more of
 
@@ -81,7 +82,7 @@
     var offlineMode = false, offTally = 0, offBase = 0, revBuckets = [], revAcc = 0, revT = 0, autoT = 0, woodRev = {}, kindRev = { furn: 0, plank: 0, you: 0, crew: 0, sec: 0 };
     core.ev = ev;
     // the jobs of the day hear every event the moment it happens (js/jobs.js)
-    Object.defineProperty(ev, 'push', { value: function (e) { if (core.jobs) core.jobs.hear(e); return Array.prototype.push.call(ev, e); } });
+    Object.defineProperty(ev, 'push', { value: function (e) { if (core.jobs) core.jobs.hear(e); if (core.badges) core.badges.hear(e); return Array.prototype.push.call(ev, e); } });
     core.spOf = spOf;
     core.H = H;
 
@@ -103,6 +104,7 @@
         th: null,     // the treehouse (house.js); null = not begun
         boat: null,   // the river boat and its presents (boat.js); null = not heard of yet
         far: null,    // the far bank: giant trees and the log run (river.js); null = not there yet
+        bdg: null,    // the camp badges (badges.js); null = nothing counted yet
         hall: [],     // who lives in the Makers' House (ids of D.MAKERS), in the order they moved in
         set: { q: '', sfx: 0.8, mus: 0.45, mute: false, sci: false }
       };
@@ -112,7 +114,7 @@
     core.reset = function (keepLegacy) {
       var old = S;
       S = fresh();
-      if (keepLegacy && old) ['life', 'legacy', 'legacyEver', 'prestiges', 'seeds', 'lup', 'lastT', 'set', 'redeemed', 'boosts', 'playTime', 'tut', 'tips', 'jobs', 'th', 'boat', 'far', 'shops'].forEach(function (k) { S[k] = old[k]; });
+      if (keepLegacy && old) ['life', 'legacy', 'legacyEver', 'prestiges', 'seeds', 'lup', 'lastT', 'set', 'redeemed', 'boosts', 'playTime', 'tut', 'tips', 'jobs', 'th', 'boat', 'far', 'shops', 'bdg'].forEach(function (k) { S[k] = old[k]; });
       if (keepLegacy && old) FOREVER.forEach(function (id) { if (old.pads[id]) S.pads[id] = { lv: old.pads[id].lv, paid: 0 }; });   // the Great Lodge and the far bank stand for good
       core.river.halt();
       core.S = S; woodRev = {}; kindRev = { furn: 0, plank: 0, you: 0, crew: 0, sec: 0 };
@@ -144,7 +146,7 @@
       if (o.ord && typeof o.ord === 'object' && num(o.ord.n, 0) >= 1) f.ord = { w: Math.floor(num(o.ord.w, 0)) % D.ORDER.who.length, n: Math.min(D.ORDER.max, Math.floor(o.ord.n)), got: Math.floor(num(o.ord.got, 0)), t: num(o.ord.t, 0), pay: num(o.ord.pay, 0) };
       if (f.ord) moreOrder(f.ord, o.ord);
       if (Array.isArray(o.shops) && o.shops.length) f.shops = D.ORDER.who.map(function (w, i) { return Math.floor(num(o.shops[i], 0)); });
-      f.jobs = Daily.clean(o.jobs); f.th = House.clean(o.th); f.boat = Boat.clean(o.boat); f.far = River.clean(o.far);
+      f.jobs = Daily.clean(o.jobs); f.th = House.clean(o.th); f.boat = Boat.clean(o.boat); f.far = River.clean(o.far); f.bdg = Badges.clean(o.bdg);
       if (Array.isArray(o.hall)) o.hall.forEach(function (id) { if (MAKER[id] && f.hall.indexOf(id) < 0) f.hall.push(id); });
       if (Array.isArray(o.redeemed)) f.redeemed = o.redeemed.filter(function (s) { return typeof s === 'string'; }).slice(-200);
       if (o.pads && typeof o.pads === 'object') D.PADS.forEach(function (p) {
@@ -213,7 +215,7 @@
     }
     core.save = function () {
       var o = {};
-      ['cash', 'counter', 'run', 'life', 'legacy', 'legacyEver', 'prestiges', 'seeds', 'lup', 'runT', 'lastT', 'tut', 'lastSeen', 'playTime', 'tips', 'stats', 'set', 'boosts', 'redeemed', 'bal', 'lg0', 'inc', 'incT', 'ord', 'shops', 'jobs', 'th', 'boat', 'far', 'hall'].forEach(function (k) { o[k] = S[k]; });
+      ['cash', 'counter', 'run', 'life', 'legacy', 'legacyEver', 'prestiges', 'seeds', 'lup', 'runT', 'lastT', 'tut', 'lastSeen', 'playTime', 'tips', 'stats', 'set', 'boosts', 'redeemed', 'bal', 'lg0', 'inc', 'incT', 'ord', 'shops', 'jobs', 'th', 'boat', 'far', 'hall', 'bdg'].forEach(function (k) { o[k] = S[k]; });
       o.p = { x: +S.p.x.toFixed(2), z: +S.p.z.toFixed(2), stack: S.p.stack.map(function (it) { return [it[0], it[1]]; }) };
       o.trees = S.trees.map(function (t) { var a = [t.st, +t.hp.toFixed(2), t.left, +t.t.toFixed(1)]; if (t.g) a.push(1); return a; });
       o.pads = {}; D.PADS.forEach(function (p) { var v = S.pads[p.id]; if (v) o.pads[p.id] = [v.lv, v.paid]; });
@@ -282,7 +284,7 @@
     core.opWorking = opWorking; core.slacking = slacking;
     function legacyMult() { return 1 + D.LEGACY.per * S.legacy; }
     function paidMult() { var m = 1; for (var k in S.boosts) m *= S.boosts[k].mult; return m; }
-    function priceMult() { return (1 + D.UPG.price * padLv('price')) * (1 + D.UPG.kiln * padLv('kiln')) * legacyMult() * lupMult('fortune') * lodgeMult() * core.house.mult() * core.boat.mult() * (perks.x2 ? 2 : 1) * (perks.mega ? 2 : 1) * (perks.auto ? D.PERK.tip : 1) * (perks.storage ? D.PERK.yards : 1) * Math.pow(D.PERK.hands, crewExtra()); }
+    function priceMult() { return (1 + D.UPG.price * padLv('price')) * (1 + D.UPG.kiln * padLv('kiln')) * legacyMult() * lupMult('fortune') * lodgeMult() * core.house.mult() * core.boat.mult() * core.badges.mult() * (perks.x2 ? 2 : 1) * (perks.mega ? 2 : 1) * (perks.auto ? D.PERK.tip : 1) * (perks.storage ? D.PERK.yards : 1) * Math.pow(D.PERK.hands, crewExtra()); }
     // THE GREAT LODGE: the building that is never finished. A floor at a time, each one +D.LODGE.per on every sale, and it
     // stays up when a new camp starts.
     function lodgeMult() { return 1 + D.LODGE.per * padLv('lodge'); }
@@ -579,6 +581,7 @@
     function bank(by) {
       if (offlineMode || !(S.counter > 0)) return 0;
       var v = S.counter; S.counter = 0; S.cash += v; S.stats.banked++;
+      if (S.tut === 4) S.tut = 5;                             // whoever takes it: Auto-Collect emptied the counter before you could, and 'Collect your money' stayed for good
       if (!offlineMode) ev.push({ e: 'bank', v: v, by: by });
       return v;
     }
@@ -774,7 +777,7 @@
     }
     function stepPlayer(dt, inp) {
       var P = S.p, cap = stackCap();
-      core.boat.step(dt); core.river.step(dt); P.giant = -1; if (core.house.step(dt)) return;   // on the zip line
+      core.boat.step(dt); core.river.step(dt); core.badges.step(dt); P.giant = -1; if (core.house.step(dt)) return;   // on the zip line
       // move: ease towards the wanted velocity, then slide along walls
       var mx = (inp && inp.mx) || 0, mz = (inp && inp.mz) || 0, m = Math.sqrt(mx * mx + mz * mz);
       if (m > 1) { mx /= m; mz /= m; m = 1; }
@@ -831,7 +834,6 @@
           if (C.length) busy = true;
         } else if (z.kind === 'cash' && S.counter > 0) {
           busy = true; bank('you');
-          if (S.tut === 4) S.tut = 5;
         } else if (z.kind === 'house') {
           var li = core.house.pick(P.stack);
           if (li >= 0) busy = true;
@@ -1501,6 +1503,7 @@
     core.house = House(core, Daily);   // the treehouse (js/house.js)
     core.boat = Boat(core, Daily);   // the river boat (js/boat.js)
     core.river = River(core);   // the far bank (js/river.js)
+    core.badges = Badges(core);   // the camp badges (js/badges.js)
     core.reset(false);
     core.jobs = Jobs(core, Daily);   // the three jobs a day (js/jobs.js)
     return core;

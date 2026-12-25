@@ -235,7 +235,7 @@ What each part of the site is, in the order it was written.
 - `canvas-wrapped/` [notes](_docs/site/canvas-wrapped.md): Canvas Wrapped, a year in review for Canvas students
 - `firsthand/` [notes](_docs/site/firsthand.md): two college applications, explained (preview, admin page only)
 - `e63334287a3deaa3/m/` [notes](_docs/site/phone-page.md): the phone version of the Back Room
-- `e63334287a3deaa3/keepsave.js` [notes](_docs/site/keepsave.md): a game left open in an old tab never saves over a newer one
+- `e63334287a3deaa3/keepsave.js` [notes](_docs/site/keepsave.md): a game left open in an old tab never saves over a newer one, and a game says so when it can't save
 - `e63334287a3deaa3/stats.js` [notes](_docs/site/stats.md): play time and personal bests for the Leaderboards
 - `e63334287a3deaa3/leaderboard.js` [notes](_docs/site/leaderboard.md): the Leaderboards
 - `e63334287a3deaa3/gamechat.js` [notes](_docs/site/gamechat.md): in-game party chat
