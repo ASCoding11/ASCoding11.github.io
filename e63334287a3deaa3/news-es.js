@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Slipstream: a clear view of your car on phones": "Slipstream: ve bien tu auto en el móvil",
+    "Slipstream": "Slipstream",
+    "The speed panel no longer sits on top of your car when you play upright.": "El panel de velocidad ya no tapa tu auto en vertical.",
+    "The start lights, ghost time and steering tip each have their own spot.": "El semáforo, el tiempo del fantasma y el consejo de manejo tienen cada uno su lugar.",
+    "Start race stays in reach, and the controls list shows your touch buttons.": "Empezar carrera siempre queda a mano y la lista de controles muestra tus botones táctiles.",
     "Lokop: tournaments you can always play on a phone": "Lokop: torneos que siempre puedes jugar en el teléfono",
     "Lokop": "Lokop",
     "A tournament on a phone is now you against the bots, so you never get stuck in a match nobody can control": "En el teléfono, el torneo ahora es tú contra los bots, así que nunca te quedas en una partida que nadie puede controlar",

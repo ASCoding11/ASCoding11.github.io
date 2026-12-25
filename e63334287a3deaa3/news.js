@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.188.46', title: 'Slipstream: a clear view of your car on phones', kind: 'fix',
+     tags: ['Slipstream'], items: [
+      'The speed panel no longer sits on top of your car when you play upright.',
+      'The start lights, ghost time and steering tip each have their own spot.',
+      'Start race stays in reach, and the controls list shows your touch buttons.']},
     {date: '2026-12-24', version: '2.188.45', title: 'Lokop: tournaments you can always play on a phone', kind: 'fix',
      tags: ['Lokop'], items: [
       'A tournament on a phone is now you against the bots, so you never get stuck in a match nobody can control',
