@@ -310,7 +310,7 @@ Mercedes-Benz X-Class X350d
 Mercedes-Benz G-Class pickup
 Mercedes-Benz 170V pickup
 Mercedes-Benz 300 GD pickup
-Land Rover Defender 110 pickup
+Land Rover Defender 110 pickup|land rover defender|land rover defender pickup
 Land Rover Defender 130 pickup
 Land Rover Defender 90 pickup
 Land Rover Series pickup
@@ -635,3 +635,6 @@ GWM Steed 5
 Toyota Hilux Bakkie
 Mahindra Scorpio Pik Up Adventure
 Tata Xenon Pick Up
+KGM Musso|musso
+Mitsubishi Triton|l200
+Nissan Navara|navara

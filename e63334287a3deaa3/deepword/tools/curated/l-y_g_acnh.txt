@@ -35,6 +35,10 @@ Brewster
 airplane
 peach
 --- 30
+Fruit
+Furniture
+Bugs
+Fish
 
 [gem]
 Pascal
@@ -735,3 +739,8 @@ Skinny mushroom
 Flat mushroom
 Mushroom lamp
 Gold nugget lamp
+Fruit
+Furniture
+Bugs|Bug
+Fish
+Tom Nook|Nook

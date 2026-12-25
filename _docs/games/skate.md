@@ -18,7 +18,9 @@ Nothing is for sale.
   in Node; its tuning is all in `CC.PH` and the trick tables under it. `levels.js` has the level builder
   (`CC.Builder`), the four levels and their goals (`CC.LEVELS`: After Hours, Block Party, Loading Bay, Overlook
   Park) and the lesson yard. `bots.js` has the bots (they press the same buttons as a player) and `CC.Duel`, the
-  trick duel's rules. The drawing is window.CG, in five files: `look.js` (light, surfaces, sky, picture), `gfx.js`
+  trick duel's rules. A duel turn runs on the computer's clock, so against bots `frame()` moves its end (`d.end`)
+  on by the time the game stood still (paused, or the app away); online the clock belongs to the room and isn't
+  touched. The drawing is window.CG, in five files: `look.js` (light, surfaces, sky, picture), `gfx.js`
   (the places and what stands in them, dust and sparks), `crew.js` (`CG.CREW`, `CG.DECKS` and `CG.FITS`, what can be
   earned, `need` = goals done; the board, the skaters' clothes; `body.js` shapes the people), `rider.js` (how a skater
   moves) and `art.js` (paint, wear, signs, people). `audio.js` (window.CA) makes the sounds and four tunes: hits are

@@ -2206,7 +2206,9 @@ function sfx(n){if(actx&&SFX[n])try{SFX[n]()}catch(e){}}
 // A bouncy loop: C – Am – F – G, arpeggio over a soft pad and bass.
 const Music={
   step:0,next:0,timer:0,
-  start(){if(this.timer||!actx)return;this.next=actx.currentTime+.1;this.timer=setInterval(()=>this.tick(),90)},
+  start(){if(this.timer||!actx)return;this.next=actx.currentTime+.1;this.run()},
+  run(){if(!document.hidden)this.timer=setInterval(()=>this.tick(),90)},
+  hide(hidden){if(!this.next)return;if(hidden){clearInterval(this.timer);this.timer=0}else if(!this.timer)this.run()},   // no timer on a hidden page
   tick(){
     if(!actx||actx.state!=='running')return;
     const spb=60/108/2,CH=[[60,64,67,72],[57,60,64,69],[53,57,60,65],[55,59,62,67]],mf=m=>440*Math.pow(2,(m-69)/12);
@@ -2231,6 +2233,32 @@ const Music={
 const canvas=$('view');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:!touchUI,powerPreference:'high-performance'});
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+// asking a shader for its error log makes the page wait for it, so only a local copy asks
+renderer.debug.checkShaderErrors=/^(localhost|127\.|\[::1\])/.test(location.hostname);
+// Soft shadows the quick way (as in Putterby): three.js looks up sixteen dots of the shadow picture for each dot on the screen and blends
+// them. A graphics card can look up four at once and blend them itself if it has how far things are as a depth picture, which gives the same
+// blend from four looks. Only with WebGL 2; anything else keeps three.js's own.
+if(renderer.capabilities.isWebGL2&&renderer.properties){
+  const X=THREE.ShaderChunk,was=X.shadowmap_pars_fragment,one='uniform sampler2D directionalShadowMap[ NUM_DIR_LIGHT_SHADOWS ];',end='float getShadow( sampler2D shadowMap,';
+  if(was.includes(one)&&was.includes(end)){
+    X.shadowmap_pars_fragment=was.replace(one,'uniform highp sampler2DShadow directionalShadowMap[ NUM_DIR_LIGHT_SHADOWS ];').replace(end,`float getShadow( highp sampler2DShadow shadowMap, vec2 shadowMapSize, float shadowBias, float shadowRadius, vec4 shadowCoord ) {
+      shadowCoord.xyz /= shadowCoord.w; shadowCoord.z += shadowBias; if ( any( lessThan( shadowCoord.xyz, vec3( 0. ) ) ) || any( greaterThan( shadowCoord.xyz, vec3( 1. ) ) ) ) return 1.;
+      vec2 px = 1. / shadowMapSize, f = fract( shadowCoord.xy * shadowMapSize + .5 ), uv = shadowCoord.xy - f * px, wa = 2. - f, wb = 1. + f, a = uv + px * ( 1. / wa - 1. ), b = uv + px * ( 1. + f / wb );
+      return ( wa.x * wa.y * texture( shadowMap, vec3( a, shadowCoord.z ) ) + wb.x * wa.y * texture( shadowMap, vec3( b.x, a.y, shadowCoord.z ) ) + wa.x * wb.y * texture( shadowMap, vec3( a.x, b.y, shadowCoord.z ) ) + wb.x * wb.y * texture( shadowMap, vec3( b, shadowCoord.z ) ) ) / 9.;
+    }
+    `+end);
+    const gl=renderer.getContext();let set=null;
+    // (the colour picture three.js makes with it is never looked at: taking it off gives its memory back)
+    const noColour=map=>{const to=renderer.getRenderTarget(),had=map.texture;map.texture=map.colour;renderer.setRenderTarget(map);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,null,0);renderer.setRenderTarget(to);gl.deleteTexture(renderer.properties.get(map.colour).__webglTexture);map.texture=had};
+    const depthToo=()=>{const sm=renderer.shadowMap,draw=sm.render;sm.render=(lights,sc,cam)=>{
+      const S=lights.length===1&&lights[0].isDirectionalLight&&sm.enabled?lights[0].shadow:null;if(!S)return draw.call(sm,lights,sc,cam);
+      if(!S.map){const{x,y}=S.mapSize;S.map=new THREE.WebGLRenderTarget(x,y,{minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter,format:THREE.RGBAFormat});S.camera.updateProjectionMatrix();S.map.depthTexture=new THREE.DepthTexture(x,y,THREE.UnsignedIntType,undefined,undefined,undefined,THREE.LinearFilter,THREE.LinearFilter);S.map.colour=S.map.texture}
+      S.map.texture=S.map.colour;draw.call(sm,lights,sc,cam);S.map.texture=S.map.depthTexture;
+      const t=renderer.properties.get(S.map.depthTexture).__webglTexture;if(t&&t!==set){set=t;renderer.state.bindTexture(gl.TEXTURE_2D,t);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_COMPARE_FUNC,gl.LEQUAL);renderer.state.unbindTexture();noColour(S.map)}
+    }};
+    depthToo();renderer.domElement.addEventListener('webglcontextrestored',depthToo);   // (three.js starts a new shadowMap when the browser gives the graphics card back)
+  }
+}
 const scene=new THREE.Scene();
 const camera=new THREE.PerspectiveCamera(68,1,.1,1600);
 const U={time:{value:0},cam:{value:new V3()}};
@@ -2247,7 +2275,10 @@ function resize(){
   renderer.setPixelRatio(Math.min(devicePixelRatio||1,hiQ()?1.75:1.1));
   renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<h?80:68;camera.updateProjectionMatrix();
   fxScale=h*renderer.getPixelRatio()/(2*Math.tan(camera.fov*Math.PI/360));
+  stillN=0;
 }
+let stillN=0;   // pictures drawn since a solo game was paused: after two the picture stays as it is (0 again draws it afresh)
+renderer.domElement.addEventListener('webglcontextrestored',()=>{stillN=0});
 addEventListener('resize',resize);resize();
 function cvs(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');
   if(esLang()){   // Spanish runs longer: a translated line that would spill off its canvas is squeezed to fit (fillText's maxWidth)
@@ -2928,7 +2959,8 @@ function w6Ending(online){
 const skyMat=new THREE.ShaderMaterial({
   uniforms:{top:{value:new THREE.Color('#57b8ff')},bot:{value:new THREE.Color('#e6f6ff')},sunD:{value:SUN_DIR},sunC:{value:new THREE.Color('#fff2cf')},cloudC:{value:new THREE.Color('#ffffff')},cl:{value:1},st:{value:0},uT:U.time,hq:{value:1},tex:{value:TEX.clouds}},
   side:THREE.BackSide,depthWrite:false,fog:false,
-  vertexShader:'varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  // drawn after everything solid, at the far end of the depth, so only the dots where nothing else is get worked out
+  vertexShader:'varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_Position.z=gl_Position.w*.999999;}',
   fragmentShader:['uniform vec3 top,bot,sunD,sunC,cloudC;uniform float cl,st,uT,hq;uniform sampler2D tex;varying vec3 vP;',
     'void main(){vec3 d=normalize(vP);float y=d.y;',
     ' vec3 c=mix(bot,top,pow(clamp(y*1.5+.12,0.,1.),.75));',
@@ -2939,7 +2971,8 @@ const skyMat=new THREE.ShaderMaterial({
     '  if(hq>.5)f=f*.72+texture2D(tex,uv*2.3+vec2(.37-uT*.001,.11)).r*.28;',
     '  float m=smoothstep(.5,.75,f)*smoothstep(0.,.22,y)*cl;vec3 cc=cloudC*(.84+.3*f)+sunC*pow(s,6.)*.25;c=mix(c,cc,m*.9);}',
     ' gl_FragColor=vec4(c,1.);}'].join('\n')});
-const sky=new THREE.Mesh(new THREE.SphereGeometry(1000,32,16),skyMat);sky.renderOrder=-1;scene.add(sky);
+const sky=new THREE.Mesh(new THREE.SphereGeometry(1000,32,16),skyMat);sky.renderOrder=1;scene.add(sky);
+const BEHIND=.5;   // the ground and scenery: after the level (which hides much of them), before the sky
 const lum=c=>.3*c.r+.59*c.g+.11*c.b;
 function setSky(top,bot,space){
   const u=skyMat.uniforms;u.top.value.set(top);u.bot.value.set(bot);scene.fog.color.set(bot);document.body.style.background=bot;
@@ -2976,7 +3009,7 @@ const land=new THREE.Group();scene.add(land);
 (function(){
   const r=rng(42),items=[];
   const ground=new THREE.Mesh(new THREE.CircleGeometry(1300,64),new THREE.MeshLambertMaterial({color:'#93cf97',map:TEX.grass}));
-  ground.rotation.x=-Math.PI/2;ground.position.y=-1.02;ground.receiveShadow=true;land.add(ground);
+  ground.rotation.x=-Math.PI/2;ground.position.y=-1.02;ground.receiveShadow=true;ground.renderOrder=BEHIND;land.add(ground);
   const hillCols=['#5fbf74','#4fae6a','#78c98a','#6cb87c'];
   for(let i=0;i<40;i++){const a=r()*TAU,d=150+r()*330,w=26+r()*60,h=5+r()*18,c=hillCols[i%4],yaw=r()*TAU,x=Math.cos(a)*d,z=Math.sin(a)*d,dd=w*(.6+r()*.7);
     items.push({geo:boxGeo(w,h,dd),x,y:h/2-1,z,yaw,colFn:t=>mix3(shade(c,-.2),shade(c,.08),t)})}
@@ -2989,37 +3022,37 @@ const land=new THREE.Group();scene.add(land);
   const peak=new THREE.ConeGeometry(1,1,7,1);
   for(let i=0;i<46;i++){const a=i/46*TAU+r()*.08,d=580+r()*280,h=55+r()*125,rad=60+r()*80,snow=.6+r()*.14,rock=pick(['#8aa5bf','#93abc4','#7f9bb6']);
     items.push({geo:peak,x:Math.cos(a)*d,y:h/2-6,z:Math.sin(a)*d,yaw:r()*TAU,sx:rad,sy:h,sz:rad*(.7+r()*.5),colFn:t=>t>snow?'#f4f7fb':mix3(shade(rock,-.12),shade(rock,.12),t/snow)})}
-  const m=new THREE.Mesh(mergeInto(items),new THREE.MeshLambertMaterial({vertexColors:true}));m.receiveShadow=true;land.add(m);
+  const m=new THREE.Mesh(mergeInto(items),new THREE.MeshLambertMaterial({vertexColors:true}));m.receiveShadow=true;m.renderOrder=BEHIND;land.add(m);
 })();
 // snow (the ice cave): white ground, icy hills and snowy pines instead of the lawn
 const snowSet=new THREE.Group();snowSet.visible=false;scene.add(snowSet);
-(function(){
+function makeSnow(){ // made the first time a level needs it, like space and the sea
   const r=rng(77),items=[];
-  const ground=new THREE.Mesh(new THREE.CircleGeometry(1300,64),new THREE.MeshLambertMaterial({color:'#eef6fb',map:TEX.grass}));ground.rotation.x=-Math.PI/2;ground.position.y=-1.02;ground.receiveShadow=true;snowSet.add(ground);
+  const ground=new THREE.Mesh(new THREE.CircleGeometry(1300,64),new THREE.MeshLambertMaterial({color:'#eef6fb',map:TEX.grass}));ground.rotation.x=-Math.PI/2;ground.position.y=-1.02;ground.receiveShadow=true;ground.renderOrder=BEHIND;snowSet.add(ground);
   for(let i=0;i<40;i++){const a=r()*TAU,d=150+r()*330,w=26+r()*60,h=5+r()*18,yaw=r()*TAU,dd=w*(.6+r()*.7);items.push({geo:boxGeo(w,h,dd),x:Math.cos(a)*d,y:h/2-1,z:Math.sin(a)*d,yaw,colFn:t=>mix3('#b9d3e6','#ffffff',t)})}
   const cone=new THREE.ConeGeometry(1,1,6,1);
   for(let i=0;i<60;i++){const a=r()*TAU,d=52+r()*150,w=5+r()*7,x=Math.cos(a)*d,z=Math.sin(a)*d*1.2,yaw=r()*TAU;
     items.push({geo:boxGeo(1.1,4,1.1),x,y:1,z,yaw,col:'#6b4f3a'});items.push({geo:cone,x,y:3+w*.45,z,yaw,sx:w*.42,sy:w*.9,sz:w*.42,colFn:t=>t>.55?'#ffffff':mix3('#2f6f5a','#4f8f74',t/.55)})}
   const peak=new THREE.ConeGeometry(1,1,7,1);
   for(let i=0;i<46;i++){const a=i/46*TAU+r()*.08,d=580+r()*280,h=55+r()*125,rad=60+r()*80;items.push({geo:peak,x:Math.cos(a)*d,y:h/2-6,z:Math.sin(a)*d,yaw:r()*TAU,sx:rad,sy:h,sz:rad*(.7+r()*.5),colFn:t=>t>.35?'#ffffff':mix3('#9db7cf','#cfe0ee',t/.35)})}
-  const m=new THREE.Mesh(mergeInto(items),new THREE.MeshLambertMaterial({vertexColors:true}));m.receiveShadow=true;snowSet.add(m);
-})();
+  const m=new THREE.Mesh(mergeInto(items),new THREE.MeshLambertMaterial({vertexColors:true}));m.receiveShadow=true;m.renderOrder=BEHIND;snowSet.add(m);
+}
 // space: a planet and a ring of floating rocks instead of the grounds
 const spaceSet=new THREE.Group();spaceSet.visible=false;scene.add(spaceSet);
-(function(){
+function makeSpace(){
   const pl=new THREE.Mesh(new THREE.SphereGeometry(140,32,20),new THREE.MeshLambertMaterial({color:'#5b7cfa',emissive:new THREE.Color('#1b2a6b')}));pl.position.set(-260,-120,-420);spaceSet.add(pl);
   const ring=new THREE.Mesh(new THREE.TorusGeometry(220,10,4,80),new THREE.MeshBasicMaterial({color:'#c4b5fd',transparent:true,opacity:.5}));ring.position.copy(pl.position);ring.rotation.set(1.2,.3,0);spaceSet.add(ring);
   const r=rng(9),items=[];for(let i=0;i<70;i++){const a=r()*TAU,d=70+r()*220,s=2+r()*7;items.push({geo:boxGeo(s,s*.7,s*.9),x:Math.cos(a)*d,y:-40+r()*60,z:Math.sin(a)*d-30,yaw:r()*TAU,colFn:t=>mix3('#4b4f6b','#8b90b0',t)})}
   spaceSet.add(new THREE.Mesh(mergeInto(items),new THREE.MeshLambertMaterial({vertexColors:true})));
-})();
+}
 // a molten sea to the horizon with dark sea stacks (level def sea: true; the level's own lava is what hurts)
 const seaSet=new THREE.Group();seaSet.visible=false;scene.add(seaSet);
-(function(){
-  const g=new THREE.Mesh(new THREE.CircleGeometry(1300,64),lavaMat({color:'#e8431a'},.035));g.rotation.x=-Math.PI/2;g.position.y=-.2;seaSet.add(g);
+function makeSea(){
+  const g=new THREE.Mesh(new THREE.CircleGeometry(1300,64),lavaMat({color:'#e8431a'},.035));g.rotation.x=-Math.PI/2;g.position.y=-.2;g.renderOrder=BEHIND;seaSet.add(g);
   const r=rng(7),items=[];for(let i=0;i<34;i++){const a=r()*TAU,d=90+r()*420,w=8+r()*26,h=6+r()*40;items.push({geo:boxGeo(w,h,w*(.6+r()*.6)),x:Math.cos(a)*d,y:h/2-1,z:Math.sin(a)*d,yaw:r()*TAU,colFn:k=>mix3('#3b3530','#6f6a5e',k)})}
   for(let i=0;i<24;i++){const a=i/24*TAU+r()*.1,d=620+r()*260,h=50+r()*110,rad=50+r()*70;items.push({geo:new THREE.ConeGeometry(1,1,7,1),x:Math.cos(a)*d,y:h/2-6,z:Math.sin(a)*d,yaw:r()*TAU,sx:rad,sy:h,sz:rad,colFn:k=>k>.82?'#ff7a3d':mix3('#2f2a27','#5a524a',k)})}
-  seaSet.add(new THREE.Mesh(mergeInto(items),new THREE.MeshLambertMaterial({vertexColors:true})));
-})();
+  const m=new THREE.Mesh(mergeInto(items),new THREE.MeshLambertMaterial({vertexColors:true}));m.renderOrder=BEHIND;seaSet.add(m);
+}
 
 // =====================================================================
 //  Signs, icons and pickups (drawn on canvases)
@@ -3163,7 +3196,7 @@ function disposeWorld(){
   for(const g of worldGeo.values())g.dispose();worldGeo.clear();
   worldGroup=null;
 }
-function loadWorld(W){disposeWorld();geoForWorld=true;try{buildWorldMeshes(W)}finally{geoForWorld=false}try{renderer.compile(scene,camera)}catch(e){}}
+function loadWorld(W){disposeWorld();geoForWorld=true;try{buildWorldMeshes(W)}finally{geoForWorld=false}if(!warm)try{renderer.compile(scene,camera)}catch(e){}stillN=0}
 const isDyn=p=>!!(p.move||p.timed||p.crumble||p.conv||p.cp>=0||p.finish||p.zone||p.door||p.onIf||p.offIf||p.item||p.btn||p.plate||p.push||p.tp||p.step||p.mat==='crystal');
 function itemMesh(p){
   if(p.item==='lamp')return w3lampMesh(p); // W3 hook
@@ -3307,7 +3340,9 @@ function buildWorldMeshes(W){
   for(const b of buckets.values()){const m=new THREE.Mesh(mergeInto(b.items),sharedMat(b.kind,'#ffffff',true));m.castShadow=b.kind!=='truss'&&b.kind!=='lava'&&b.kind!=='floor';m.receiveShadow=true;worldGroup.add(m)}
   if(glows.length)worldGroup.add(new THREE.Mesh(mergeInto(glows),glowStatic));
   {const sk=lavaSkirts(W);if(sk)worldGroup.add(sk)}
-  const sp=!!W.def.space,sn=!!W.def.snow,se=!!W.def.sea;land.visible=!sp&&!sn&&!se;spaceSet.visible=sp;snowSet.visible=sn;seaSet.visible=se;
+  const sp=!!W.def.space,sn=!!W.def.snow,se=!!W.def.sea;
+  if(sp&&!spaceSet.children.length)makeSpace();if(sn&&!snowSet.children.length)makeSnow();if(se&&!seaSet.children.length)makeSea();
+  land.visible=!sp&&!sn&&!se;spaceSet.visible=sp;snowSet.visible=sn;seaSet.visible=se;
   if(sp){land.position.set(0,0,0)}else land.position.set(0,0,(W.box[1]+W.box[3])/2);
   snowSet.position.copy(land.position);seaSet.position.copy(land.position);
   setSky(W.def.sky[0],W.def.sky[1],sp);
@@ -3520,12 +3555,15 @@ function loadLevel(i,seed){
 // =====================================================================
 let attractCamA=0;
 // Behind the menu the demo runner escapes a level on its own (computers only: phones save the battery).
-function setupAttract(lv){
+function attractWorld(lv){
   G.mode='menu';G.paused=false;G.finished=false;G.room=null;
   const i=lv!=null&&levelReady(lv)?lv:0;
   loadLevel(i,(Math.random()*1e9)|0);
   G.attract=touchUI?null:Object.assign(makeBot(G.W.route),{every:5});
   G.tBase=performance.now()/1000;G.t=0;
+}
+function setupAttract(lv){
+  attractWorld(lv);
   $('hud').hidden=true;showOverlay('menu');renderMenu();
 }
 function startLevel(i){
@@ -4324,6 +4362,7 @@ async function goOnline(room,isPublic){
   initAudio();
   await Net.init();
   if(Net.refs)Net.leave();clearRemotes();
+  needWorld();warm=null;
   G.mode='online';G.paused=false;G.finished=false;G.attract=null;G.room=null;G.isLead=false;G.adv=0;G.pickLv=firstOpen();G.follow='';G.loadingRoom=-1;
   G.joinedAt=performance.now();
   respawnMe(true);
@@ -4384,7 +4423,7 @@ function applyQuality(){
   resize();
 }
 document.addEventListener('pointerdown',()=>initAudio(),{once:true});
-document.addEventListener('visibilitychange',()=>{if(!actx)return;try{(document.hidden?actx.suspend():actx.resume()).catch(()=>{})}catch(e){}});
+document.addEventListener('visibilitychange',()=>{if(!actx)return;Music.hide(document.hidden);try{(document.hidden?actx.suspend():actx.resume()).catch(()=>{})}catch(e){}});
 addEventListener('pagehide',()=>{if(Net.refs)Net.leave()});
 function showAd(id){
   if(!AD_SLOT)return;
@@ -4397,9 +4436,32 @@ function showAd(id){
 // =====================================================================
 //  Main loop
 // =====================================================================
+// The menu first: the level behind it is built one frame later, then its shaders are asked for a few at a time (each makes the
+// page wait while it is made), and only then is it drawn. Play or a room pressed meanwhile doesn't wait for any of this.
+let warm=null,arHeld=false;
+function warming(){
+  const seen=new Set(),list=[];
+  scene.traverseVisible(o=>{if(!o.material)return;const k=[].concat(o.material).map(m=>m.uuid).join()+(o.isSprite?'s':'')+(o.receiveShadow?'r':'');if(!seen.has(k)){seen.add(k);list.push(o)}});
+  return list;
+}
+function warmStep(){
+  if(G.mode!=='menu'){warm=null;return}
+  const end=performance.now()+10;
+  do{const o=warm.pop();if(!o){warm=null;return}
+    try{renderer.compile({isScene:true,fog:scene.fog,environment:null,traverseVisible:f=>scene.traverseVisible(f),traverse:f=>f(o)},camera)}catch(e){warm=null;return}
+  }while(performance.now()<end);
+}
+function needWorld(){if(!G.W)attractWorld(0)}   // a room joined before the level behind the menu was built
+function firstWorld(){
+  if(G.W||G.mode!=='menu')return;
+  warm=[];attractWorld(0);if(warm)warm=warming().reverse();
+}
 function frame(now){
   const dt=Math.min(.1,Math.max(0,(now-last)/1000));last=now;
   PAD.poll();   // before the step, so a press counts in this very frame
+  if(warm)warmStep();
+  // while nothing is drawn, the automatic resolution mustn't judge the frames: decided afresh each frame, so every way out lets go
+  const hold=G.paused||!!warm;if(hold!==arHeld&&window.AutoRes){arHeld=hold;AutoRes.hold(hold)}
   if(!G.halt)try{update(dt)}catch(err){console.error(err)}
   requestAnimationFrame(frame);
 }
@@ -4441,7 +4503,9 @@ function update(dt){
   stepFx(FXS,dt,U.time.value);stepFx(FXG,dt,U.time.value);ambientFx(dt);
   updateHud();updateTags();
   if(G.decoys)for(const d of G.decoys){const v=new V3(d.q.x,d.q.y+2.55,d.q.z).project(camera);d.tag.style.display=v.z<1?'':'none';d.tag.style.transform='translate('+((v.x+1)/2*innerWidth).toFixed(1)+'px,'+((1-v.y)/2*innerHeight).toFixed(1)+'px) translate(-50%,-100%)'}
-  if(!G.noRender)renderer.render(scene,camera);
+  // a paused solo game is drawn twice and then left as it is (online never pauses); the first level's shaders are waited for
+  if(!G.paused)stillN=0;
+  if(!G.noRender&&!warm&&stillN<2){renderer.render(scene,camera);if(G.paused)stillN++}
 }
 
 // An invite opens this page with #er-<code>: fill in the room and point at the join button.
@@ -4507,7 +4571,9 @@ if(navigator.webdriver)window.__er={G,PHYS,LEVELS,fx:{FXS,FXG,FXB},updateParts,g
 setInterval(()=>{if(!document.hidden||!Net.refs)return;try{onlineTick();if(performance.now()-(Net.hbT||0)>2000)Net.upd({})}catch(err){console.error(err)}},1000);
 renderSwatches();renderGfx();applyQuality();
 try{document.fonts.ready.then(()=>{if(G.W)loadWorld(G.W)})}catch(e){}
-setupAttract(0);showAd('adMenu');wrSync();
+$('hud').hidden=true;showOverlay('menu');renderMenu();showAd('adMenu');wrSync();
+// the level behind the menu: once the menu has been painted, and with the signs' lettering there if it comes soon
+Promise.race([document.fonts?document.fonts.ready:null,new Promise(r=>setTimeout(r,600))]).then(()=>requestAnimationFrame(()=>setTimeout(firstWorld,0)),firstWorld);
 requestAnimationFrame(t=>{last=t;frame(t)});
 })();
 </script>

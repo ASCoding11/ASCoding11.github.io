@@ -28,7 +28,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Levels': 'Niveles', 'medals and best times': 'medallas y mejores tiempos',
   'Online race · up to 12 runners': 'Carrera en línea · hasta 12 corredores', 'Quick race': 'Carrera rápida',
   'room code': 'código de sala', 'Play in room': 'Jugar en la sala', 'Advertisement': 'Publicidad',
-  'of 75 stars': 'de 75 estrellas', 'gold medals': 'medallas de oro', 'best full run': 'mejor carrera completa', 'sum of bests': 'suma de récords',
+  'of 75 stars': 'de 75 estrellas', 'gold medals': 'medallas de oro', 'best full run': 'mejor carrera completa', 'best {t}': 'récord {t}', 'sum of bests': 'suma de récords',
   'Garage': 'Garaje', 'Speed': 'Velocidad', 'Sensitivity': 'Sensibilidad', 'Camera sensitivity': 'Sensibilidad de la cámara',
   'Invert Y': 'Invertir Y', 'Off': 'No', 'On': 'Sí', 'Camera': 'Cámara', 'Follows you': 'Te sigue', 'Free': 'Libre',
   'Best ghost': 'Fantasma del récord', 'Owner perks': 'Ventajas de dueño', 'Graphics': 'Gráficos', 'Fast': 'Rápidos', 'Pretty': 'Lindos', 'Language': 'Idioma',

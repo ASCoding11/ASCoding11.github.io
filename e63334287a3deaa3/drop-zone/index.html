@@ -243,6 +243,12 @@ details.ctrl[open] .keys{margin-top:10px}
   --kb-font:var(--f-hud);--kb-font-display:var(--f-big);--kb-font-key:var(--f-hud);--kb-font-group:var(--f-hud);--kb-key-size:15px;--kb-key-weight:700;--kb-label-size:16px;--kb-help-size:14px;
   --kb-title-size:34px;--kb-title-weight:400;--kb-title-track:.02em;--kb-title-case:uppercase;--kb-title:#fff;--kb-backdrop:rgba(5,16,26,.62);--kb-blur:2px;--kb-width:560px}
 .center{justify-content:center;background:rgba(8,24,37,.82)}
+#hud.cheer,#hud.cheer *{visibility:hidden!important} #hud.cheer #tPause{visibility:visible!important}   /* (the winner's celebration: only the banner over the picture, bigger and clear of their head, and the pause button) */
+#hud.cheer ~ #banner{top:calc(18px + env(safe-area-inset-top,0px))} #hud.cheer ~ #banner .big{font-size:clamp(34px,min(9vw,13vh),104px);color:#ffd84a}
+@media (orientation:landscape){#hud.out ~ #banner{top:calc(clamp(40px,9vh,84px) + env(safe-area-inset-top,0px))} #hud.out.rnd ~ #banner{top:calc(94px + env(safe-area-inset-top,0px))}}   /* (knocked out: clear of whoever got you, and of their name: killCam. Upright the map and the feed are up there, so it goes under their feet) */
+@media (orientation:portrait){#hud.out ~ #banner{top:62%}}
+/* the match is over and the winner is in the picture (cheerCamera moves them over to the right): the panel stands on the left */
+@media (min-width:900px) and (min-aspect-ratio:6/5){#end.hero{justify-content:flex-start;background:linear-gradient(90deg,rgba(8,24,37,.95) 0,rgba(8,24,37,.86) 420px,rgba(8,24,37,.5) 580px,transparent 760px)}}
 .plist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 12px;max-height:40vh;overflow-y:auto}
 .plist li{font-size:16px;font-weight:600;display:flex;gap:6px;align-items:baseline;min-width:0}
 .plist li .dot{width:10px;height:10px;border-radius:50%;flex:none;align-self:center}
@@ -729,6 +735,7 @@ body.touch.mbar #topc{top:calc(58px + env(safe-area-inset-top,0px))}
 <script src="/lib/three/r187/three.min.js"></script> <!-- three.js r187 with the site's r128 layer (see lib/three/README.md) -->
 <script src="../autores.js"></script>
 <script src="shapes.js"></script> <!-- the shapes people, trees, rocks and cars are made from -->
+<script src="cheer.js" defer></script> <!-- the winner's jump and dances, from motion capture (cheerPose) -->
 <script src="../keybinds.js"></script>
 <script src="../netsmooth.js"></script>
 <script src="../events.js"></script>
@@ -2405,7 +2412,7 @@ function mpStage(P){const f=P.hp/P.mhp,st=f>.66?0:f>.33?1:2;if(st!==P.stage){P.s
 function mpSetHp(P,hp,by){if(!P||P.broken||!(hp<P.hp)||arenaOn)return;P.hp=hp;if(hp<=0)mpBreak(P,true,by);else mpStage(P)}
 const _mc=new V3();
 function mpBreak(P,fx,by,whole){
-  if(P.broken)return;P.broken=true;P.hp=0;brokenN++;
+  if(P.broken)return;P.broken=true;P.hp=0;brokenN++;inTouch(P);
   for(const pt of P.parts){const a=pt.B.pos.array,s0=pt.start*3,e=(pt.start+pt.count)*3,x=a[s0],y=a[s0+1],z=a[s0+2];for(let i=s0;i<e;i+=3){a[i]=x;a[i+1]=y;a[i+2]=z}mpMark(pt.B,'pos',pt.start,pt.count)}
   for(const s of P.solids){hashOut(hash,s);s.gone=true}
   if(P.runs)for(const g of P.runs){g.dirty=true;runBuild(g)}
@@ -2431,6 +2438,7 @@ function resetMap(){
     for(const pt of P.parts){const a=pt.B.pos.array,o=pt.B.p0,c=pt.B.col.array,oc=pt.B.c0;for(let i=pt.start*3,e=(pt.start+pt.count)*3;i<e;i++){a[i]=o[i];c[i]=oc[i]}mpMark(pt.B,'pos',pt.start,pt.count);mpMark(pt.B,'col',pt.start,pt.count)}
     if(P.broken)for(const s of P.solids){hashIn(hash,s);s.gone=false}
     P.broken=false;P.hp=P.mhp;P.stage=0}
+  inN.clear();inD.length=0;inQ=null;
   for(const g of allRuns)if(g.dirty){g.dirty=false;runBuild(g)}
   brokenN=0;mpBits='';mpBitsN=-1;shardsClear();
   for(const c of chests){c.y=chestSpots[c.id].y;drawChest(c)}
@@ -2767,6 +2775,7 @@ function piecesTick(dt){
   if(partDirty)partFlush();
 }
 function dropShape(pc){
+  inTouch(pc);
   for(const b of pc.boxes)hashOut(hash,b);
   for(const r of pc.rps){hashOut(rhash,r);const i=ramps.indexOf(r);if(i>=0)ramps.splice(i,1)}
   pc.boxes=[];pc.rps=[];
@@ -2777,6 +2786,7 @@ function shapePiece(pc,ed){
   const sh=pieceShape(pc.spec,ed);pc.ed=ed;pc.boxes=sh.boxes;pc.rps=sh.rps;
   for(const b of sh.boxes){b.hv=0;b.piece=pc;hashIn(hash,b)}
   for(const r of sh.rps){r.piece=pc;hashIn(rhash,r);ramps.push(r)}
+  inTouch(pc);
   if(ed){instOut(pc);if(!pc.parts)partList.push(pc);pc.parts=partsOf(pc.spec,ed);partDirty=true}
   else{if(pc.parts){partList.splice(partList.indexOf(pc),1);pc.parts=null;partDirty=true}if(pc.ix<0)instIn(pc)}
 }
@@ -4533,6 +4543,7 @@ function puff(p,hex){const lo=gfxPref==='fast'||touchUI;koColumn(p,hex);flash(p,
   for(let i=0;i<6;i++)bit(p.clone().add(rv(.8)),rv(1.4,1.8),0xf2f2ee,.22+Math.random()*.1,.9,-1.5);
   if(!RM)for(let i=0;i<(lo?4:7);i++)bit(p.clone().add(rv(.6,0)),new V3((Math.random()-.5)*.4,1.2+Math.random()*1.4,(Math.random()-.5)*.4),0xffe27a,.07,1.1+Math.random()*.5,-.6)}
 function updateFx(dt){
+  if(confFor||MS&&MS.ph==='end')confetti(dt);
   for(let i=trs.length-1;i>=0;i--){trs[i].life-=dt;if(trs[i].life<=0)trs.splice(i,1)}
   if(trs.length||trIM.count){
     const c=camera.position;
@@ -4679,6 +4690,10 @@ function sfxHurt(){vKeep=true;tone('sine',90,40,.5,.25);burst('lowpass',500,.25,
 function sfxChest(v){tone('triangle',520,1040,.14*v,.25);tone('triangle',780,1560,.1*v,.3)}
 function sfxPick(){vKeep=true;tone('triangle',660,990,.08,.09);vKeep=false}
 function sfxKO(){vKeep=true;tone('triangle',660,660,.12,.09);tone('triangle',990,990,.12,.16,.075);tone('sine',120,50,.3,.2);vKeep=false}   // a knockout of yours: two bright notes up and a thump
+// you have won: a short fanfare (v: softer for those watching); and the confetti going up
+function sfxWin(v){const V=.13*v;vKeep=true;[[523,0,.13],[523,.14,.1],[659,.26,.13],[784,.4,.16],[659,.58,.12],[1047,.72,.75]].forEach(n=>{tone('triangle',n[0],n[0],V,n[2]+.12,n[1]);tone('square',n[0],n[0],V*.16,n[2]+.06,n[1])});
+  tone('triangle',392,392,V*.7,.8,.72);tone('triangle',659,659,V*.7,.8,.72);tone('sine',131,131,V*1.6,.3,0);tone('sine',131,131,V*1.8,.9,.72);vKeep=false}
+function sfxPop(v){burst('lowpass',1400,.4*v,.16);burst('highpass',3800,.1*v,.5,1,.03);tone('sine',170,60,.3*v,.14)}
 function sfxJoin(){tone('triangle',440,660,.12,.18)}
 // A crowbar hit sounds like what it hit (each a little different every time): wood a dry tok, stone a hard chink with
 // grit, metal a ringing clang (inharmonic partials), a crate a hollow bonk, hay and dirt a soft thud, a body a thump.
@@ -5262,8 +5277,10 @@ function selectSlot(e,i){
   e.sel=i;e.reloadT=0;e.useT=0;e.switchT=.25;setHeldModel(e.model,heldKey(e),heldItem(e)?heldItem(e).r:-1);e.model.userData.sw=1;
   if(e===player){mode='combat';lastHud='';sfxSwitch(!!heldW(e))}
 }
-function nearestChest(e,maxD,filter){let best=null,bd=maxD;for(const c of chests){if(!c.present||c.open||Math.abs(c.y-e.pos.y)>2.2||(filter&&!filter(c)))continue;const d=Math.hypot(c.x-e.pos.x,c.z-e.pos.z);if(d<bd){bd=d;best=c}}return best}
-function nearestItem(e,maxD,filter){let best=null,bd=maxD;for(const it of itemList){if(Math.abs(it.y-e.pos.y)>1.8)continue;const d=Math.hypot(it.x-e.pos.x,it.z-e.pos.z);if(d<bd&&(!filter||filter(it))){bd=d;best=it}}return best}
+// (stairs: for bots that know their way indoors, loot a floor up or down in a building, or down on the land, only counts as further away)
+const byStairs=o=>o.y<walkH(o.x,o.z)+.7||!!inBld(o.x,o.y,o.z);
+function nearestChest(e,maxD,filter,stairs){let best=null,bd=maxD;for(const c of chests){const h=Math.abs(c.y-e.pos.y);if(!c.present||c.open||(h>2.2&&!(stairs&&byStairs(c)))||(filter&&!filter(c)))continue;const d=Math.hypot(c.x-e.pos.x,c.z-e.pos.z)+(stairs?h*2:0);if(d<bd){bd=d;best=c}}return best}
+function nearestItem(e,maxD,filter,stairs){let best=null,bd=maxD;for(const it of itemList){const h=Math.abs(it.y-e.pos.y);if(h>1.8&&!(stairs&&byStairs(it)))continue;const d=Math.hypot(it.x-e.pos.x,it.z-e.pos.z)+(stairs?h*2:0);if(d<bd&&(!filter||filter(it))){bd=d;best=it}}return best}
 function doOpen(e,c){if(openChest(c)){if(e===player||(e.bot&&amHost()))Net.oc.push(c.id);sendEv({k:'o',c:c.id},e);return true}return false}
 // G (or the touch button): open the nearest chest, else pick up (or swap for) the nearest item
 function interact(e){
@@ -5321,7 +5338,7 @@ function deathDrops(e){
 // A death is decided where that health lives (your own browser, or the host for bots) and told to everyone.
 function die(e,killerId,wkey){
   if(!e.alive)return;
-  const place=SQ?sqTeamsAlive().size:aliveIds().length;   // (Duos and Trios: the team's place)
+  const place=SQ?sqTeamsAlive().size:aliveIds().length,wasDn=!!e.dn;   // (Duos and Trios: the team's place)
   e.alive=false;e.dn=false;e.revT=0;e.st='dead';e.dieT=0;e.place=Math.max(1,place);e.useT=0;e.reloadT=0;e.glide=false;
   const drops=GM==='br'?deathDrops(e):[];for(const d of drops)addItem(Object.assign({},d));   // (the modes drop nothing: everyone has the mode's loadout)
   e.inv=[null,null,null,null];e.ammo={L:0,M:0,S:0,H:0};e.mats=0;
@@ -5331,7 +5348,7 @@ function die(e,killerId,wkey){
   const k=entById(killerId);
   if(killerId&&killerId===myId()&&e!==player)gotKill(e);
   else if(k&&k.bot&&amHost())k.kills++;
-  if(e===player)onMyDeath(killerId);
+  if(e===player)onMyDeath(killerId,wkey,wasDn);
 }
 let myKills=0;
 function gotKill(victim){if(victim&&victim.dummy)return;myKills++;hitmark(false,true);sfxKO();player.kills=myKills;banner(T('{n} DOWN',{n:(victim.name||T('Someone')).toUpperCase()}),T(myKills===1?'{n} knockout':'{n} knockouts',{n:myKills}),1.8,true);Net.publishSoon()}
@@ -5751,7 +5768,7 @@ function updatePlayer(dt){
   const p=player;
   if(!p.alive||!inMatch){p.jb=p.jl=0;hideGhosts();return}
   tickWeapon(p,dt);
-  const input=!paused&&!lobbyShown&&!bigMap;
+  const input=!paused&&!lobbyShown&&!bigMap&&!cheering();   // (you have won: the camera is in front of you, and you celebrate)
   if(input&&fallback){if(held('lookLeft'))p.yaw+=dt*2.2;if(held('lookRight'))p.yaw-=dt*2.2;if(held('lookUp'))p.pitch=clamp(p.pitch+dt*1.6,-1.45,1.45);if(held('lookDown'))p.pitch=clamp(p.pitch-dt*1.6,-1.45,1.45)}
   const jumpNow=input&&held('jump'),jumpEdge=jumpNow&&!jumpWas;jumpWas=jumpNow;jumpClock(p,jumpEdge,dt);
   const t=matchT();
@@ -5786,16 +5803,24 @@ function stormDamage(e,dt,t){
   e.stormAcc=(e.stormAcc||0)+dt;
   if(e.stormAcc>=1){e.stormAcc-=1;damageEntity(e,S.dps,false,'',e.pos.clone().add(new V3(0,1.2,0)),'storm');if(e===player)sfxStorm()}
 }
-function onMyDeath(killerId){
-  lmb=false;tAct.fire=false;mode='combat';
+// Who got you, with what and from how far, and what they had left. All of it is already on every screen (the camera
+// watches whoever got you a moment later anyway), so nothing new is sent. by: the camera turns to them (killCam).
+let gotMe=null,outAt=0;
+const outT=()=>player.alive?0:Math.max(player.dieT,(performance.now()-outAt)/1000);   // how long you have been out (on the clock: a slow computer's pictures don't hold the view back)
+function onMyDeath(killerId,wkey,wasDn){
+  lmb=false;tAct.fire=false;mode='combat';outAt=performance.now();
+  const k=killerId&&killerId!==myId()?entById(killerId):null,d=k&&k.present?k.pos.distanceTo(player.pos):0;
+  gotMe=k?{by:k,on:k.present&&k.alive&&d<400&&!wasDn,w:WEAP[wkey]?WEAP[wkey].name:wkey==='cb'?'Crowbar':'',d:WEAP[wkey]&&!wasDn&&k.present?Math.max(1,Math.round(d)):0,hp:k.alive&&!wasDn?Math.max(1,Math.round(k.hp||0)):0,sh:Math.round(k.sh||0)}:null;
   if(GM!=='br'){modeMyDeath(killerId);return}
   myResult={place:player.place,kills:myKills,dmg:Math.round(player.dmg),time:Math.max(0,matchT()),win:false,by:killerId};
-  banner(T('KNOCKED OUT'),(killerId?T('{n} got you',{n:nameOf(killerId)}):T('The storm got you'))+' · #'+player.place,2.6);
+  const how=gotHow(gotMe);
+  banner(T('KNOCKED OUT'),(killerId?T('{n} got you',{n:nameOf(killerId)}):T('The storm got you'))+(how?' · '+how:'')+' · #'+player.place,2.6);
   recordStats(player.place,false);
   Net.publishSoon();
-  if(SQ&&sqTeamAlive(teamOf(myId()))){banner(T('KNOCKED OUT'),(killerId?T('{n} got you',{n:nameOf(killerId)}):T('The storm got you'))+T(' · watch your team'),2.6);return}   // (the end panel waits for your team: see sqTick)
-  setTimeout(()=>{if(state==='playing'&&inPlay()&&!player.alive&&!watchMode&&curMatch===MS.id)showEnd(false)},2600);
+  if(SQ&&sqTeamAlive(teamOf(myId()))){banner(T('KNOCKED OUT'),(killerId?T('{n} got you',{n:nameOf(killerId)}):T('The storm got you'))+(how?' · '+how:'')+T(' · watch your team'),2.6);return}   // (the end panel waits for your team: see sqTick)
+  setTimeout(()=>{if(state==='playing'&&inPlay()&&!player.alive&&!watchMode&&curMatch===MS.id&&!cheerTarget())showEnd(false)},2600);   // (the last knockout: you see the winner first, see onMatchEnd)
 }
+const gotHow=g=>!g||!g.w?'':T(g.w)+(g.d?', '+g.d+' m':'');
 function recordStats(place,win){
   if(GM!=='br'||SQ)return;   // the modes (Duos and Trios too) never touch the battle royale's Leaderboards (see "Stats" in the README's Modes)
   if(statsDone===curMatch||!window.BackRoomStats)return;statsDone=curMatch;
@@ -5900,7 +5925,99 @@ function routeTo(p,g){
   if(B&&B!==A&&B.doors.length){const d=nearDoor(B,g.x,g.z,'in');pts.push(d.out,d.in)}
   return pts;
 }
+// ---- Finding a way indoors. Upstairs a bot used to walk straight at things: at a chest behind an inner wall, or at a
+// door two floors below. inPath() looks for a way over a 2 m grid through one building (A*), and every step of it is tried
+// with the same rules a body moves by (inStep: walls, stairs, headroom, a jump over a low wall, a drop to the floor
+// below), so whatever it finds can be walked. The steps are remembered (inN) until a piece of the map breaks or comes back.
+// Only in practice for now (inOn): online, bots find their way as they did.
+const inN=new Map(),inD=[];let inStamp=0;   // (inD: pieces that broke since the last look)
+const inOn=()=>!online&&!arenaOn;
+function inTouch(P){if(!inN.size)return;if(P.min){inD.push(P);return}
+  for(const b of P.boxes)inD.push(b);for(const r of P.rps)inD.push({min:[r.ax0,0,r.az0],max:[r.ax1,0,r.az1]})}   // (a build put up or gone: the ways round it are looked at again)
+const inNode=(i,j,y)=>{const k=(Math.round(y*2)+64)*262144+j*512+i;let n=inN.get(k);if(!n)inN.set(k,n={i,j,y,to:null,g:0,f:0,from:null,st:0,done:false,jp:false});return n};
+// the building a spot belongs to: also its balconies, landings and porch roofs, which reach up to 5 m out from its walls
+function inBld(x,y,z){const A=bldAt(x,z);if(A||y<walkH(x,z)+1)return A;let best=null,bd=5;for(const B of buildings){const d=Math.max(B.x0-x,x-B.x1,B.z0-z,z-B.z1);if(d<bd){bd=d;best=B}}return best}
+let inY=0,inJ=false;   // where the last inWalk ended, and whether it took a jump
+function inWalk(x,y,z,tx,tz){
+  const L=Math.hypot(tx-x,tz-z),m=Math.max(1,Math.ceil(L/.4)),dx=(tx-x)/m,dz=(tz-z)/m;inJ=false;
+  for(let k=0;k<m;k++){const nx=x+dx,nz=z+dz,s=blockedAt(nx,y,nz,x,z);
+    if(s){const top=s.max[1]+.001;
+      if(top-y<=STEP&&!solidAt(nx,top,nz))y=top;
+      else if(top-y<1.4&&!inJ&&!solidAt(x,top,z)&&!solidAt(nx,top,nz)){inJ=true;y=top}
+      else return false}
+    if(rampBlocked(nx,y,nz,x,z))return false;
+    const g=groundAt(nx,nz,y+STEP);if(g>y+.001&&(solidAt(nx,g,nz)||rampAt(nx,g,nz)))return false;
+    y=g;x=nx;z=nz}
+  inY=y;return true}
+// the steps of every building are worked out a few at a time while the bots are still on the plane, so no look for a way costs a frame
+let inQ=null;
+function inWarm(){
+  if(!inQ){inQ=[];for(const B of buildings)for(const d of B.doors){const i=Math.round(d.out.x/2),j=Math.round(d.out.z/2);inQ.push([inNode(i,j,groundAt(i*2,j*2,walkH(i*2,j*2)+STEP)),B])}}
+  for(let k=0;k<24&&inQ.length;k++){const [n,B]=inQ.pop();if(n.to)continue;for(const q of inSteps(n)){const x=q.n.i*2,z=q.n.j*2;if(!q.n.to&&x>=B.x0-5&&x<=B.x1+5&&z>=B.z0-5&&z<=B.z1+5)inQ.push([q.n,B])}}}
+// a straight line with room to spare either side (a door frame caught bots that came a little off the line)
+function inWide(a,b){
+  const dx=b.x-a.x,dz=b.z-a.z,L=Math.hypot(dx,dz)||1,ox=-dz/L*.35,oz=dx/L*.35;
+  for(const k of [0,1,-1])if(!inWalk(a.x+ox*k,a.y,a.z+oz*k,b.x+ox*k,b.z+oz*k)||inJ||Math.abs(inY-b.y)>.3)return false;
+  return true}
+function inSteps(n){if(n.to)return n.to;n.to=[];
+  for(const [a,b] of DV){const i=n.i+a,j=n.j+b;if(i<2||j<2||i*2>MAP-4||j*2>MAP-4||!inWalk(n.i*2,n.y,n.j*2,i*2,j*2))continue;
+    n.to.push({n:inNode(i,j,inY),c:2+(inJ?3:0)+(n.y-inY>2.5?2:0),j:inJ})}
+  return n.to}
+// from p (x, y, z) to g through building B: the points to walk through, or null. out: only as far as the open land outside it.
+function inPath(B,p,g,gy,out){
+  if(inD.length>40)inN.clear();else if(inD.length)for(const n of inN.values())if(n.to)for(const P of inD)if(n.i*2>P.min[0]-2.5&&n.i*2<P.max[0]+2.5&&n.j*2>P.min[2]-2.5&&n.j*2<P.max[2]+2.5){n.to=null;break}
+  inD.length=0;
+  let s=null,sd=9;const bi=Math.round(p.x/2),bj=Math.round(p.z/2);
+  for(let dj=-1;dj<=1;dj++)for(let di=-1;di<=1;di++){const x=(bi+di)*2,z=(bj+dj)*2,d=Math.hypot(x-p.x,z-p.z);if(d<sd&&inWalk(p.x,p.y,p.z,x,z)&&Math.abs(inY-p.y)<1.5){sd=d;s=inNode(bi+di,bj+dj,inY)}}
+  if(!s)return null;
+  const st=++inStamp,open=[],h=n=>Math.hypot(n.i*2-g.x,n.j*2-g.z);
+  const push=n=>{let i=open.length;open.push(n);while(i>0){const q=(i-1)>>1;if(open[q].f<=n.f)break;open[i]=open[q];i=q}open[i]=n};
+  const pop=()=>{const top=open[0],n=open.pop(),l=open.length;if(l){let i=0;for(;;){let m=i*2+1;if(m>=l)break;if(m+1<l&&open[m+1].f<open[m].f)m++;if(open[m].f>=n.f)break;open[i]=open[m];i=m}open[i]=n}return top};
+  s.g=0;s.f=h(s);s.from=null;s.st=st;s.done=false;s.jp=false;push(s);let e=null,e2=null,left=6000;
+  while(open.length&&left-->0){const n=pop();if(n.done)continue;n.done=true;const x=n.i*2,z=n.j*2,o=x<B.x0-.5||x>B.x1+.5||z<B.z0-.5||z>B.z1+.5;
+    if(out?o&&Math.abs(n.y-walkH(x,z))<.7:h(n)<1.5&&Math.abs(n.y-gy)<1.2){e=n;break}
+    if(o&&!e2)e2=n;   // (outside, but still up on something: a wall's walk, a roof next door)
+    if(x<B.x0-5||x>B.x1+5||z<B.z0-5||z>B.z1+5)continue;
+    for(const q of inSteps(n)){const m=q.n,c=n.g+q.c;if(m.st===st&&(m.done||m.g<=c))continue;m.st=st;m.done=false;m.g=c;m.f=c+h(m);m.from=n;m.jp=q.j;push(m)}}
+  if(!e&&out)e=e2;if(!e)return null;
+  const pts=[];for(let n=e;n;n=n.from){const w={x:n.i*2,z:n.j*2,y:n.y,in:1,j:n.jp,d:!!n.from&&n.from.y-n.y>1.5};
+    if(w.d){const x=w.x+(n.i-n.from.i)*.6,z=w.z+(n.j-n.from.j)*.6;if(inWalk(w.x,w.y,w.z,x,z)&&!inJ&&Math.abs(inY-w.y)<.5){w.x=x;w.z=z}}   // (well clear of the edge, or it lands back on it)
+    pts.push(w)}pts.reverse();   // (j: jump here, d: drop down to here)
+  // only the corners: skip ahead to the furthest point that can be walked to in a straight line on the same floor
+  const r=[];let at={x:p.x,y:p.y,z:p.z},i=0;
+  while(i<pts.length){let k=i;for(let q=Math.min(pts.length-1,i+7);q>i;q--){let flat=true;for(let w=i;w<=q;w++)if(pts[w].j||pts[w].d||Math.abs(pts[w].y-at.y)>.3)flat=false;if(flat&&inWide(at,pts[q])){k=q;break}}
+    r.push(at=pts[k]);i=k+1}
+  return r}
+// where a bot stands; in the middle of a jump, the floor underneath
+const inFeet=b=>b.onGround?b.pos:{x:b.pos.x,y:groundAt(b.pos.x,b.pos.z,b.pos.y),z:b.pos.z};
+// the whole way for a goal in a building, or from inside one: true if there is one, false if there is none, null: not this one's business
+function inGoal(b,g){
+  const p=inFeet(b);
+  const gy=g.chest?g.chest.y:g.item?g.item.y:g.rev?g.y:walkH(g.x,g.z),A=inBld(p.x,p.y,p.z),B=inBld(g.x,gy,g.z);
+  if(!A&&!B)return null;
+  // close by with nothing in between: straight at it
+  const L=Math.hypot(g.x-p.x,g.z-p.z);
+  if(L<10&&Math.abs(p.y-gy)<3){const k=Math.max(0,1-1.3/(L||1));if(inWalk(p.x,p.y,p.z,p.x+(g.x-p.x)*k,p.z+(g.z-p.z)*k)&&!inJ&&Math.abs(inY-gy)<1){b.ai.path=[];return true}}
+  if(A===B){const q=inPath(A,p,g,gy,false);if(q)b.ai.path=q;return !!q}
+  let pre=[],post=[],from=p;
+  if(A){pre=inPath(A,p,g,0,true);if(!pre||!pre.length)return null;from=pre[pre.length-1]}
+  if(B){post=null;const ds=B.doors.slice().sort((a,c)=>Math.hypot(a.out.x-from.x,a.out.z-from.z)-Math.hypot(c.out.x-from.x,c.out.z-from.z));
+    for(const d of ds.slice(0,3)){const o={x:d.out.x,y:walkH(d.out.x,d.out.z),z:d.out.z,in:1},q=inPath(B,o,g,gy,false);if(q){post=[o].concat(q);break}}
+    // a boulder in front of the door: up to the door and in as ever (what is in the way gets broken), and the way from just inside
+    if(!post)for(const d of ds.slice(0,3)){const q=inPath(B,{x:d.in.x,y:groundAt(d.in.x,d.in.z,walkH(d.out.x,d.out.z)+STEP),z:d.in.z},g,gy,false);if(q){post=[d.out,d.in].concat(q);break}}
+    if(!post)return false}
+  const to=post.length?post[0]:g;let mid=[];
+  if(!landClear(from.x,from.z,to.x,to.z)){const lp=landPath(from.x,from.z,to.x,to.z);if(lp&&lp.length){if(!post.length&&!navShut[navCell(g.x,g.z)])lp.pop();mid=lp}}
+  b.ai.path=pre.concat(mid,post);return true}
+// caught on the way through a building: look for a way again from here; the fifth time for the same thing, leave it be
+function inAgain(b,land){
+  const p=inFeet(b);if(!land&&!inBld(p.x,p.y,p.z))return false;   // (out on the land it breaks through what is in the way first, see updateBot)
+  const ai=b.ai,k=goalKey(ai.goal);if(ai.reK!==k){ai.reK=k;ai.re=0}
+  if(++ai.re>4){if(!k)return ai.re>8?(ai.re=0,false):false;ai.re=0;ai.bad.set(k,performance.now()+25000);setGoal(b,null);ai.think=.1;return true}
+  ai.pT=0;ai.dodge=0;setGoal(b,ai.goal);return true}
 function setGoal(b,g){b.ai.goal=g;b.ai.goalT=0;if(!g){b.ai.path=[];return}
+  if(inOn()){const w=inGoal(b,g);if(w)return;
+    const k=goalKey(g);if(w===false&&k){b.ai.bad.set(k,performance.now()+25000);b.ai.goal=null;b.ai.path=[];return}}   // (no way to that loot: something else, then; anywhere else, set off as best it can)
   // out by the nearest door of the building the bot is in, round whatever the land and the buildings put in the way
   // (landPath's corners), in by the nearest door of the building the goal is in
   const A=bldAt(b.pos.x,b.pos.z),B=bldAt(g.x,g.z),pre=[],post=[];
@@ -5922,19 +6039,26 @@ function botThink(b,t){
     else ai.seenT=0}else ai.seenT=0;
   // the storm comes first
   const dS=Math.hypot(b.pos.x-S.x,b.pos.z-S.z),dN=Math.hypot(b.pos.x-S.nx,b.pos.z-S.nz);
-  if(dS>S.r-6||(S.showNext&&dN>S.nr-4&&S.left<35)){if(!ai.goal||!ai.goal.storm){const a=Math.atan2(S.nz-b.pos.z,S.nx-b.pos.x),rr=Math.max(2,S.nr*.4);setGoal(b,{x:S.nx-Math.cos(a)*rr*.5,z:S.nz-Math.sin(a)*rr*.5,storm:true})}return}
+  // (with the storm about to move: well into the next circle before anything else, and no loot outside it, or the bot walks to and fro over the line)
+  const late=S.showNext&&S.left<35,wary=inOn(),well=wary&&ai.goal&&ai.goal.storm?Math.max(4,Math.min(14,S.nr*.3)):4,safe=q=>!wary||!late||Math.hypot(q.x-S.nx,q.z-S.nz)<S.nr-5;
+  if(dS>S.r-6||(late&&dN>S.nr-well)){if(!ai.goal||!ai.goal.storm){const a=Math.atan2(S.nz-b.pos.z,S.nx-b.pos.x),rr=Math.max(2,S.nr*.4);setGoal(b,{x:S.nx-Math.cos(a)*rr*.5,z:S.nz-Math.sin(a)*rr*.5,storm:true})}return}
   if(hasGun&&!heldW(b))botPickWeapon(b,30);
   if(ai.target&&hasGun){setGoal(b,null);return}
   if(SQ){const g=sqBotGoal(b);if(g){const o=ai.goal;if(!o||(o.rev||'')!==(g.rev||'')||Math.hypot(o.x-g.x,o.z-g.z)>4)setGoal(b,g);return}}   // Duos and Trios: a downed team-mate, or keeping up with its person
   const now=performance.now(),bad=k=>(ai.bad.get(k)||0)>now;
   // loot nearby
-  const it=nearestItem(b,hasGun?40:90,it=>canTake(b,it)&&!bad('i'+it.id)&&(WEAP[it.t]||HEALS[it.t]||isAmmo(it.t)||it.t==='mt'));
-  const c=nearestChest(b,hasGun?50:120,c=>!bad('c'+c.id));
+  const it=nearestItem(b,hasGun?40:90,it=>canTake(b,it)&&safe(it)&&!bad('i'+it.id)&&(WEAP[it.t]||HEALS[it.t]||isAmmo(it.t)||it.t==='mt'),inOn());
+  const c=nearestChest(b,hasGun?50:120,c=>safe(c)&&!bad('c'+c.id),inOn());
   const pick=c&&(!it||Math.hypot(c.x-b.pos.x,c.z-b.pos.z)<Math.hypot(it.x-b.pos.x,it.z-b.pos.z))?{x:c.x,z:c.z,chest:c}:it?{x:it.x,z:it.z,item:it}:null;
-  if(pick){if(goalKey(pick)!==goalKey(ai.goal))setGoal(b,pick);return}
+  if(pick){const o=ai.goal,k=goalKey(o);if(goalKey(pick)===k)return;
+    // on its way to something already: only something a good deal nearer changes its mind (it used to turn round and round between two)
+    if(inOn()&&k&&!bad(k)&&safe(o)&&(o.chest?!o.chest.open:canTake(b,items.get(o.item.id)||{}))){const D=g=>Math.hypot(g.x-b.pos.x,g.z-b.pos.z)+Math.abs((g.chest||g.item).y-b.pos.y)*2;if(D(pick)>D(o)*.6)return}
+    setGoal(b,pick);return}
   if(!ai.goal||ai.goal.chest||ai.goal.item||Math.hypot(ai.goal.x-b.pos.x,ai.goal.z-b.pos.z)<3||(ai.wander-=.4)<0){const pick=()=>{const a=Math.random()*Math.PI*2,d=Math.random()*Math.max(8,S.nr*.7);return{x:clamp(S.nx+Math.cos(a)*d,10,MAP-10),z:clamp(S.nz+Math.sin(a)*d,10,MAP-10)}};let g1=pick();const g2=pick();
     if(terrainH(g2.x,g2.z)>terrainH(g1.x,g1.z)&&Math.random()<.7)g1=g2;if(terrainH(g1.x,g1.z)<0)g1=g2;setGoal(b,g1);ai.wander=8+Math.random()*8}   // (of two places to go, usually the higher: bots like a hill)
 }
+// no getting there: leave that goal alone for a while and go somewhere else first
+function botElse(b){const ai=b.ai,k=goalKey(ai.goal);if(k)ai.bad.set(k,performance.now()+25000);const a=Math.random()*Math.PI*2;setGoal(b,{x:clamp(b.pos.x+Math.cos(a)*14,10,MAP-10),z:clamp(b.pos.z+Math.sin(a)*14,10,MAP-10)});ai.wander=3}
 function updateBot(b,dt,t){
   if(b.dummy){dummyTick(b,dt);return}   // Creative's practice targets just stand there
   if(b.prac&&!b.alive){pracTick(b,dt);return}   // (and its sparring bots come back)
@@ -5969,11 +6093,15 @@ function updateBot(b,dt,t){
     // heal when it's quiet
     if(b.useT<=0&&ai.healCd<=0&&(b.hp<70||b.sh<50)){const i=b.inv.findIndex(s=>s&&HEALS[s.t]&&canHeal(b,HEALS[s.t]));if(i>=0){selectSlot(b,i);b.useT=HEALS[b.inv[i].t].use;b.useSlot=i;ai.healCd=1}}
     if(b.useT>0)spd*=.45;
-    if(ai.goal){while(ai.path.length&&Math.hypot(ai.path[0].x-b.pos.x,ai.path[0].z-b.pos.z)<1.3)ai.path.shift();
+    if(ai.goal){while(ai.path.length&&Math.hypot(ai.path[0].x-b.pos.x,ai.path[0].z-b.pos.z)<(ai.path[0].in?.35:1.3)&&!(ai.path[0].in&&b.pos.y-ai.path[0].y>1.2))ai.path.shift();
+      if(ai.path.length&&ai.path[0].in){const w=ai.path[0];if(w.j&&b.blocked&&b.onGround&&ai.jumpCd<=0){b.vel.y=JUMP;b.onGround=false;ai.jumpCd=.5}
+        if(b.onGround&&Math.abs(w.y-b.pos.y)>2.4){if((ai.lost=(ai.lost||0)+dt)>(w.d?2.5:.5)){ai.lost=0;setGoal(b,ai.goal)}}else ai.lost=0}   // (on another floor than it meant to be: look again)
+     if(ai.goal){
       const wp=ai.path.length?ai.path[0]:ai.goal,dx=wp.x-b.pos.x,dz=wp.z-b.pos.z,D_=Math.hypot(dx,dz),L=ai.path.length?99:D_;
       if(D_>1.2||ai.path.length){mx=dx/(D_||1);mz=dz/(D_||1);b.yaw=wrapAng(b.yaw+wrapAng(yawTo(dx,dz)-b.yaw)*Math.min(1,dt*6));b.pitch*=.9}
-      if(ai.goal.chest&&L<2.6){doOpen(b,ai.goal.chest);setGoal(b,null);ai.think=.2}
-      else if(ai.goal.item&&L<1.6){const it=items.get(ai.goal.item.id);if(it&&canTake(b,it))pickUp(b,it);setGoal(b,null);ai.think=.1}}
+      if(inOn()&&L<1.6&&(ai.goal.chest||ai.goal.item)&&Math.abs((ai.goal.chest||ai.goal.item).y-b.pos.y)>2.2){if(b.onGround)botElse(b)}   // (on the roof over it: somewhere else first, and that is down)
+      else if(ai.goal.chest&&L<2.6&&(!inOn()||Math.abs(ai.goal.chest.y-b.pos.y)<=2.2)){doOpen(b,ai.goal.chest);setGoal(b,null);ai.think=.2}
+      else if(ai.goal.item&&L<1.6){const it=items.get(ai.goal.item.id);if(it&&canTake(b,it))pickUp(b,it);setGoal(b,null);ai.think=.1}}}
     // reload while it's quiet
     const w=heldW(b),s=heldItem(b);if(w&&s.n<w.mag*.5&&b.ammo[w.am]>0)startReload(b);
   }
@@ -5989,13 +6117,14 @@ function updateBot(b,dt,t){
     if(ai.stuck>.5&&!(ai.dodge>0)){ai.dodgeDir=ai.dodgeDir>0?-1:1;ai.dodge=.55}
     // stuck against something breakable in the way: break through it (a few tries, then go another way as before)
     if(ai.stuck>.7&&(ai.brk|0)<10&&b.cd<=0&&b.useT<=0){const L=Math.hypot(mx,mz);if(botBreak(b,[mx/L,0,mz/L],1.6,false))ai.stuck=.4}
-    if(ai.stuck>2.2){ai.stuck=0;if(STUCK_LOG)STUCK_LOG.push([b.id,r1(b.pos.x),r1(b.pos.y),r1(b.pos.z),r1(b.pos.y-terrainH(b.pos.x,b.pos.z)),r2(terrainSlope(b.pos.x,b.pos.z)),footprints.some(f=>b.pos.x>f.x0-1.5&&b.pos.x<f.x1+1.5&&b.pos.z>f.z0-1.5&&b.pos.z<f.z1+1.5)?'bld':'open',ai.goal?r1(ai.goal.x)+','+r1(ai.goal.z)+(ai.goal.chest?' chest':ai.goal.item?' item':ai.goal.storm?' storm':''):'']);const k=goalKey(ai.goal);if(k)ai.bad.set(k,performance.now()+25000);const a=Math.random()*Math.PI*2;setGoal(b,{x:clamp(b.pos.x+Math.cos(a)*14,10,MAP-10),z:clamp(b.pos.z+Math.sin(a)*14,10,MAP-10)});ai.wander=3}}
+    if(ai.stuck>2.2){ai.stuck=0;if(STUCK_LOG)STUCK_LOG.push([b.id,r1(b.pos.x),r1(b.pos.y),r1(b.pos.z),r1(b.pos.y-terrainH(b.pos.x,b.pos.z)),r2(terrainSlope(b.pos.x,b.pos.z)),footprints.some(f=>b.pos.x>f.x0-1.5&&b.pos.x<f.x1+1.5&&b.pos.z>f.z0-1.5&&b.pos.z<f.z1+1.5)?'bld':'open',ai.goal?r1(ai.goal.x)+','+r1(ai.goal.z)+(ai.goal.chest?' chest':ai.goal.item?' item':ai.goal.storm?' storm':''):'']);botElse(b)}}
   else{ai.stuck=Math.max(0,ai.stuck-dt);if(moved>spd*dt*.6)ai.brk=0}
   // sliding to and fro along a line of builds without getting any nearer the goal (stepping aside never comes to a stop, so
   // the bot never counted as stuck): after two seconds of that, break through the build that is in the way
   if(!tg&&ai.goal&&(mx||mz)){const g=ai.path.length?ai.path[0]:ai.goal,dG=Math.hypot(g.x-b.pos.x,g.z-b.pos.z);
     if(g!==ai.pG||dG<ai.pD-.6){ai.pG=g;ai.pD=dG;ai.pT=0}
-    else if((ai.pT+=dt)>2&&b.cd<=0&&b.useT<=0&&dG>.1){if(botBreak(b,[(g.x-b.pos.x)/dG,0,(g.z-b.pos.z)/dG],2.4,true)){ai.dodge=0;ai.pT=1.3}else if(ai.pT>5)ai.pT=0}}
+    else if(ai.pT>1.1&&ai.path.length&&ai.path[0].in&&inAgain(b)){}   // (indoors: look again from here)
+    else if((ai.pT+=dt)>2&&b.cd<=0&&b.useT<=0&&dG>.1){if(botBreak(b,[(g.x-b.pos.x)/dG,0,(g.z-b.pos.z)/dG],2.4,true)){ai.dodge=0;ai.pT=1.3}else if(ai.path.length&&ai.path[0].in&&inAgain(b,true)){}else if(ai.pT>5){ai.pT=0;if(inOn())botElse(b)}}}
   stormDamage(b,dt,t);
 }
 // A bot hits or shoots the breakable thing in its way, dr (a build, or unless builds is set a wall, a tree...). An edited
@@ -6013,7 +6142,7 @@ function botShoot(b,w,s){
   const camF=fwdOf(b.yaw,b.pitch),cp=b.pos.clone().add(new V3(0,EYE,0));
   const saved=camDist;camDist=0;shootFrom(b,w||CROW,s?s.r:0,camF,cp,false,0xffb08a);camDist=saved;
 }
-function updateBots(dt){if(!inPlay()||!amHost())return;const t=matchT();for(const b of bots.values())if(b.local)updateBot(b,dt,t)}
+function updateBots(dt){if(!inPlay()||!amHost())return;const t=matchT();if(inOn()&&(!inQ||inQ.length))inWarm();for(const b of bots.values())if(b.local){if(MS.ph==='end'&&b.onGround&&b.st==='ground'&&cheerOn()&&won(b)){b.vel.set(0,0,0);continue}updateBot(b,dt,t)}}   // (a bot that has won stands where it is and celebrates)
 
 /* ---------- match setup ---------- */
 function resetEnt(e){
@@ -6272,11 +6401,11 @@ function onMatchEnd(ms){
   if(SQ){const wt=typeof ms.wt==='number'?ms.wt:-1,mt=teamOf(myId());
     if(inMatch&&wt>=0&&wt===mt){myResult={place:1,kills:myKills,dmg:Math.round(player.dmg),time:Math.max(0,matchT()),win:true};player.place=1;banner(T('VICTORY'),T('Last team standing'),4)}
     else banner(wt>=0?T('TEAM {n} WINS',{n:wt+1}):T('MATCH OVER'),wt>=0?sqNames(wt):T('Nobody made it'),3.2);
-    setTimeout(()=>{if(curMatch===ms.id&&state!=='menu')showEnd(true)},2800);return}
+    cheerStart();setTimeout(()=>{if(curMatch===ms.id&&state!=='menu')showEnd(true)},cheerWait());return}
   const wn=String(ms.wn||'');
   if(wn&&wn===myId()&&player.alive){myResult={place:1,kills:myKills,dmg:Math.round(player.dmg),time:Math.max(0,matchT()),win:true};player.place=1;recordStats(1,true);banner(T('VICTORY'),T('Last one standing'),4)}
   else banner(wn?T('{n} WINS',{n:nameOf(wn).toUpperCase()}):T('MATCH OVER'),T(wn?'Last one standing':'Nobody made it'),3.2);
-  setTimeout(()=>{if(curMatch===ms.id&&state!=='menu')showEnd(true)},2800);
+  cheerStart();setTimeout(()=>{if(curMatch===ms.id&&state!=='menu')showEnd(true)},cheerWait());
 }
 let practiceT=0;
 function practiceTick(dt){practiceT-=dt;if(practiceT>0)return;practiceT=.25;hostDuties();followMS()}
@@ -6628,7 +6757,7 @@ function modePlayer(dt,input,jumpNow,jumpEdge,t){
   stormDamage(p,dt,t);
 }
 function modeMyDeath(killerId){
-  const by=killerId?T('{n} got you',{n:nameOf(killerId)}):GM==='zw'?T('The storm got you'):'';
+  const how=gotHow(gotMe),by=killerId?T('{n} got you',{n:nameOf(killerId)})+(how?' · '+how:''):GM==='zw'?T('The storm got you'):'';
   if(GM==='cr'){crBackAt=performance.now()+3000;banner(T('KNOCKED OUT'),(by?by+' · ':'')+T('back in 3 s'),2.6)}
   else banner(T('KNOCKED OUT'),(by||T('Out'))+' · '+T(teams&&aliveIds().some(id=>id!==myId()&&teamOf(id)===teamOf(myId()))?'watch your team':'next round soon'),2.6);
   Net.publishSoon();
@@ -6737,7 +6866,7 @@ function modeEnd(ms){
     if(w)banner(w===me?T(fin?'VICTORY':'YOU TAKE IT'):T(fin?'{n} WINS':'{n} TAKES IT',{n:nameOf(w).toUpperCase()}),(fin?'':T('Round {n}',{n:ms.rn|0})+' · ')+T('You {a} · first to {n}',{a:m.get(me)||0,n:modeFn(ms)}),fin?4:3);
     else banner(T('NOBODY LEFT'),T('No round win · next round soon'),3);
     if(w&&inMatch)tone('triangle',w===me?660:330,w===me?990:220,.14,.4)}
-  if(fin)setTimeout(()=>{if(curMatch===ms.id&&state!=='menu')showEndMode(ms)},2800);
+  if(fin){cheerStart();setTimeout(()=>{if(curMatch===ms.id&&state!=='menu')showEndMode(ms)},cheerWait())}
 }
 function showEndMode(ms){
   if(state==='menu')return;
@@ -6749,7 +6878,7 @@ function showEndMode(ms){
     rows=roster.map(id=>({id,n:m.get(id)||0})).sort((a,b)=>b.n-a.n).slice(0,16).map(x=>`<li class="${x.id===me?'me':''}"><b>${x.n}</b><span class="nm" data-noi18n>${esc(x.id===me?myName:nameOf(x.id))}${isBotId(x.id)?' · BOT':''}</span><span class="k">${T(x.n===1?'round':'rounds')}</span></li>`).join('')}
   $('endKicker').textContent=(practice?T('Practice')+' · ':'')+T(MODES[md].name);$('endTitle').textContent=title;$('endMsg').textContent=msg;
   $('eKills').textContent=SER.k+myKills;$('eDmg').textContent=SER.d+Math.round(player.dmg);$('eTime').textContent=won;$('eTimeL').textContent='Rounds won';
-  $('eRank').innerHTML=rows;$('eWatch').hidden=true;$('again').textContent=practice?'Play again':'Back to the lobby';
+  $('eRank').innerHTML=rows;$('eWatch').hidden=true;$('again').textContent=practice?'Play again':'Back to the lobby';$('end').classList.toggle('hero',!!cheerTarget());
   $('end').hidden=false;watchMode=false;hud.banner.hidden=true;bannerTimer=0;if(document.pointerLockElement)document.exitPointerLock();
 }
 
@@ -6912,7 +7041,7 @@ function tlMsg(t){$('tlMsg').textContent=t}
    as it does every hit. The last team with anyone left wins (MS.wt). These matches never count for the battle royale's
    Leaderboards or rating (recordStats). */
 const DN_HP=100,DN_BLEED=3.4,DN_SPEED=.34,REV_T=4,REV_R=2.4,REV_HP=30,SQ_FILL=12;
-let sqEnd=0;
+let sqEnd=0,sqGone=0;
 const sqId=e=>e===player?myId():e.id;
 // the teams: people in the order they joined, bots to fill them (and bot teams up to SQ_FILL players) if the room wants
 function sqRoster(md,op){
@@ -6941,7 +7070,7 @@ function sqDuties(now){
   }else if(MS.ph==='end'){if(now>=MS.we&&!practice){MS={id:MS.id,ph:'lobby',ce:0,md,op:MS.op};Net.publishSoon()}}
 }
 // a team's bots keep with its first person (they jump from the Drifter just after them and land close by)
-function sqSetup(){sqEnd=0;player.dn=false;player.revT=0;
+function sqSetup(){sqEnd=sqGone=0;player.dn=false;player.revT=0;
   for(const b of bots.values()){b.dn=false;b.revT=0;if(!b.local||!b.ai)continue;const t=teamOf(b.id),h=roster.find(id=>!isBotId(id)&&teamOf(id)===t);b.ai.follow=h||null;b.ai.fo=null}}
 // is anyone else on e's team still up (not down, not out)?
 function mateUp(e){const me=sqId(e),t=teamOf(me);if(t==null)return false;
@@ -6983,7 +7112,7 @@ function botDown(b,dt,t){
 }
 // where a bot goes in Duos and Trios before its own looting: to a downed team-mate, or back to its person when far behind
 function sqBotGoal(b){
-  const ai=b.ai,m=sqDownMate(b,45);if(m)return{x:m.pos.x,z:m.pos.z,rev:sqId(m)};
+  const ai=b.ai,m=sqDownMate(b,45);if(m)return{x:m.pos.x,y:m.pos.y,z:m.pos.z,rev:sqId(m)};
   if(ai.follow){const h=entById(ai.follow);if(h&&h.alive&&(h===player||h.present)&&h.st==='ground'&&!h.dn&&Math.hypot(h.pos.x-b.pos.x,h.pos.z-b.pos.z)>24){if(!ai.fo)ai.fo=[(Math.random()-.5)*10,(Math.random()-.5)*10];return{x:clamp(h.pos.x+ai.fo[0],8,MAP-8),z:clamp(h.pos.z+ai.fo[1],8,MAP-8)}}}
   return null;
 }
@@ -7000,7 +7129,7 @@ function sqTick(dt){
       if(h.st==='bus'||h.st==='out')continue;
       if(b.st==='bus'&&ai.jumpAt>t+.8)ai.jumpAt=t+.3+Math.random()*.5;
       if(b.st==='bus'||b.st==='fall'||b.st==='glide'){if(!ai.fo)ai.fo=[(Math.random()-.5)*10,(Math.random()-.5)*10];ai.land={x:clamp(h.pos.x+ai.fo[0],8,MAP-8),z:clamp(h.pos.z+ai.fo[1],8,MAP-8)}}}}
-  if(inMatch&&!player.alive&&sqEnd!==curMatch&&player.dieT>2.6&&!watchMode&&$('end').hidden&&!sqTeamAlive(teamOf(myId()))){sqEnd=curMatch;showEnd(false)}
+  if(inMatch&&!player.alive&&!sqTeamAlive(teamOf(myId()))){sqGone+=dt;if(sqEnd!==curMatch&&player.dieT>2.6&&sqGone>1.8&&!watchMode&&$('end').hidden){sqEnd=curMatch;showEnd(false)}}else sqGone=0;   // (sqGone: when that was the last fight, the match is over by then and the winners have the picture: onMatchEnd)
 }
 
 /* ---------- networking (Firebase Realtime Database) ---------- */
@@ -7279,10 +7408,11 @@ function updateHud(dt){
   if(inPlay())for(const e of ents){
     if(e===player||e===tgt||!e.present||!e.alive||e.st==='bus')continue;
     const mate=SQ&&teams!=null&&teamOf(e.id)!=null&&teamOf(e.id)===teamOf(myId());   // Duos and Trios: team-mates' tags show through anything, from anywhere
-    const top=_tag.set(e.pos.x,e.pos.y+(e.glide?3.5:e.dn?1:2),e.pos.z);const dd=top.distanceTo(camera.position);if(dd>(mate?400:70))continue;
+    const kr=tgt===player&&!p.alive&&gotMe&&gotMe.on&&gotMe.by===e;   // whoever just got you (killCam)
+    const top=_tag.set(e.pos.x,e.pos.y+(e.glide?3.5:e.dn?1:2),e.pos.z);const dd=top.distanceTo(camera.position);if(dd>(mate||kr?400:70))continue;
     const sc=toScreen(top);if(!sc.front)continue;
     if(check&&!mate){const d=_tagD.copy(top).sub(camera.position);const L=d.length();d.divideScalar(L);e.tagVis=!raycast(arr(camera.position),arr(d),L-.4,null,false).hit}
-    if(!e.tagVis&&!mate)continue;
+    if(!e.tagVis&&!mate&&!kr)continue;
     const el=tagEl(ti++);el.hidden=false;const lab=(e.dn?'<em>'+T('DOWN')+'</em>':'')+(e.dummy?'':e.bot?'<em>BOT</em>':''),tc=SQ?(mate?0:null):teams?teamOf(e.id):null;
     if(el.dzN!==e.name||el.dzB!==lab||el.dzT!==tc){el.dzN=e.name;el.dzB=lab;el.dzT=tc;el.innerHTML=esc(e.dummy?T(e.name):e.name)+lab;el.style.color=tc==null?'':tc?'#ffb27a':'#8fd8ff'}   // (Box Fights: the team's colour; Duos and Trios: your team in blue)
     const tx=Math.round(sc.x),ty=Math.round(sc.y);if(el.dzX!==tx||el.dzY!==ty){el.dzX=tx;el.dzY=ty;el.style.transform=`translate(${tx}px,${ty}px) translate(-50%,-100%)`}
@@ -7388,7 +7518,8 @@ function spectateTarget(){const c=specCandidates();if(!c.length)return null;let 
 function cycleSpectate(){const c=specCandidates();if(!c.length)return;const i=c.findIndex(x=>x.id===specId);specId=c[(i+1)%c.length].id}
 function camTarget(){
   if(state==='menu'||!inPlay())return null;
-  if(inMatch&&(player.alive||player.dieT<2.2))return player;
+  const w=cheerTarget();if(w&&(w===player||!inMatch||player.alive||outT()>1.7))return w;   // (the match is over: the winner; you are down: your team-mate)
+  if(inMatch&&(player.alive||(gotMe&&gotMe.on?outT()<2.9:player.dieT<2.2)))return player;
   return spectateTarget();
 }
 const isSpectating=()=>state==='playing'&&inPlay()&&camTarget()!==player;
@@ -7406,11 +7537,12 @@ function showEnd(final){
   endRedo=()=>showEnd(final);   // (drawn again in the other language if it's switched while this is up)
   $('endKicker').textContent=(practice?T('Practice')+' · ':'')+(SQ?T(MODES[SQ===2?'du':'tr'].name)+' · ':'')+T(final?'Match over':'Knocked out');
   $('endTitle').textContent=!inMatch?T('MATCH OVER'):r.win?T('VICTORY'):'#'+(r.place||'?');
-  $('endMsg').textContent=!inMatch?(SQ&&MS&&typeof MS.wt==='number'&&MS.wt>=0?T('Team {t} ({names}) was the last team standing.',{t:MS.wt+1,names:sqNames(MS.wt)}):MS&&MS.wn?T('{n} was the last one standing.',{n:nameOf(MS.wn)}):''):r.win?T(SQ?'Last team standing out of {n}.':'Last one standing out of {n}.',{n}):T('{p}{s} of {n}',{p:r.place||'?',s:['th','st','nd','rd'][(r.place%100>10&&r.place%100<14)?0:Math.min(r.place%10,4)%4]||'th',n})+(r.by?T(' · {n} got you',{n:nameOf(r.by)}):r.place&&!r.win?T(' · the storm got you'):'');
+  $('endMsg').textContent=!inMatch?(SQ&&MS&&typeof MS.wt==='number'&&MS.wt>=0?T('Team {t} ({names}) was the last team standing.',{t:MS.wt+1,names:sqNames(MS.wt)}):MS&&MS.wn?T('{n} was the last one standing.',{n:nameOf(MS.wn)}):''):r.win?T(SQ?'Last team standing out of {n}.':'Last one standing out of {n}.',{n}):T('{p}{s} of {n}',{p:r.place||'?',s:['th','st','nd','rd'][(r.place%100>10&&r.place%100<14)?0:Math.min(r.place%10,4)%4]||'th',n})+(r.by?T(' · {n} got you',{n:nameOf(r.by)}):r.place&&!r.win?T(' · the storm got you'):'')+(r.by&&!r.win&&gotMe?(gotHow(gotMe)?' · '+gotHow(gotMe):'')+(gotMe.hp?' · '+T(gotMe.sh?'they had {h} health and {s} shield left':'they had {h} health left',{h:gotMe.hp,s:gotMe.sh}):''):'');
   $('eKills').textContent=r.kills;$('eDmg').textContent=r.dmg;$('eTime').textContent=fmtT(r.time);$('eTimeL').textContent='Survived';
   $('eRank').innerHTML=final?rankRows().slice(0,30).map(x=>`<li class="${x.me?'me':''}"><b>${x.place||'–'}</b><span class="nm" data-noi18n>${esc(x.name)}${x.bot?' · BOT':''}</span><span class="k">${x.kills} KO</span></li>`).join(''):'';
   $('eWatch').hidden=final||!specCandidates().length;
   $('again').textContent=practice?'Play again':'Next match';
+  $('end').classList.toggle('hero',!!(final&&cheerTarget()));
   $('end').hidden=false;watchMode=false;hud.banner.hidden=true;bannerTimer=0;
   if(document.pointerLockElement)document.exitPointerLock();
 }
@@ -7508,6 +7640,108 @@ function fallPose(e,u,t,sc){
   for(let i=0;i<2;i++){const l=u.legs[i],f=at(i?A.rf:A.lf)*F.way,h=hh-Math.max(0,h0-at(i?A.rh:A.lh));legTo(l,0,f*LEG_U,h*LEG_U,pit,0);if(b>0){l.quaternion.slerp(F.q[i],b);l.k+=(F.k[i]-l.k)*b}}
   const pf=u.pf;pf.fill(0);pf[2]=at(A.al)-1.57;pf[4]=-at(A.ol);pf[12]=at(A.el);pf[5]=at(A.ar)-1.57;pf[7]=at(A.or);pf[13]=at(A.er);u.hipT=0;
   posePut(u,pf);if(b>0)for(let i=0;i<6;i++)u.bones[i].quaternion.slerp(F.a[i],b)}
+// ---- The winner's celebration (December 2026). When the match is over, whoever has won (each of the winning team in Duos and
+// Trios) leaps with both arms up and then dances: MotionKit's `jumpHigh` and one of two of its dances, picked by the match's
+// own number so that everyone sees the same one (cheer.js). The camera comes round to the front of them, confetti comes down,
+// and the end panel waits until CHEER_END. Drawing only: nothing is sent, and each screen starts it when it hears of the end.
+// It waits until they stand on the ground, and stops if they walk off (someone on an older page). Reduced motion: they stand with
+// both arms up, the camera cuts and there is no confetti. Rounds of Box Fights and Zone Wars have it after the last one only.
+const CHEER_END=4600,CHEER_WAIT=.35,CHEER_LAND=1.2,CHEER_MIX=.32,_cR=new Float64Array(27),_cR2=new Float64Array(27);
+const cheerOn=()=>!!MS&&MS.ph==='end'&&curMatch===MS.id&&!!window.DZ_CHEER&&(GM==='br'||GM!=='cr'&&!!MS.fin);
+function won(e){const id=e===player?myId():e.id;if(GM==='bf')return String(MS.wn||'')!==''&&teamOf(id)===+MS.wn;return !!MS.wn&&id===MS.wn||!!SQ&&typeof MS.wt==='number'&&MS.wt>=0&&teamOf(id)===MS.wt}
+// the winner this screen shows: you, or the one it was watching, or the first of them
+function cheerTarget(){if(!cheerOn())return null;if(inMatch&&player.alive&&!player.dn)return won(player)&&player.st==='ground'?player:null;   // (still in the plane or the air: not until you land)
+  let w=null;for(const e of ents)if(e!==player&&e.alive&&e.present&&!e.dn&&e.st==='ground'&&won(e)&&(!w||e.id===MS.wn||e.id===specId))w=e;return w}
+// your hands are off the controls: you are celebrating, or you are down and watching the team-mate who is
+function cheering(){return !!MS&&MS.ph==='end'&&inMatch&&player.alive&&!!cheerTarget()}
+// how long the end panel waits (one that is already up covers the dance)
+const cheerWait=()=>cheerTarget()&&$('end').hidden?CHEER_END:2800;
+function cheerT(e){if(!cheerOn()||!e.alive||!e.present||e.dn||!won(e))return -1;
+  const v=Math.hypot(e.vel.x,e.vel.z),now=performance.now();
+  if(e.chX===MS.id)return -1;
+  if(e.chN!==MS.id){if(e.st!=='ground'||!e.onGround||v>1.2)return -1;e.chN=MS.id;e.chA=now;e.chP=[e.pos.x,e.pos.z];const u=e.model.userData;u.cP=Float32Array.from(u.pf||u.pb);u.cH=u.hipT||0}
+  else if(e.st!=='ground'){e.chN=null;return -1}
+  else if(e!==player&&Math.hypot(e.pos.x-e.chP[0],e.pos.z-e.chP[1])>1.5){e.chN=null;e.chX=MS.id;return -1}   // (they have walked off, for good: no starting and stopping)
+  return(now-e.chA)/1000}
+function cheerRow(M,q,loop,o){for(let i=0;i<27;i++)o[i]=tabCR(M.v[i],q,loop)/100;return o}
+function cheerPose(e,u,t0){   // (the gun goes away first, so that the camera is on its way round when they leap)
+  const t=Math.max(0,t0-CHEER_WAIT);
+  const C=DZ_CHEER,m=e.model,J=C.jump,D=(seed>>>4)%2?C.silly:C.chicken,jl=J.dt*(J.n-1),b=u.bones,L=LEG_U*BS;
+  let r=_cR;
+  if(RM){cheerRow(J,1,false,r);r.fill(0,0,15);r[1]=r[9]=r[13]=1;r[7]=-.04;r[11]=.04}
+  else if(t<CHEER_LAND)cheerRow(J,t/jl,false,r);
+  else{const d=t-CHEER_LAND;cheerRow(D,d/(D.dt*D.n)%1,true,r);if(d<CHEER_MIX){const k=d/CHEER_MIX,w=1-k*k*(3-2*k),a=cheerRow(J,Math.min(1,t/jl),false,_cR2);for(let i=0;i<27;i++)r[i]+=(a[i]-r[i])*w}}
+  const g=Math.min(1,t0/.25),in_=g*g*(3-2*g),ey=u.ey,sy=Math.sin(ey),cy=Math.cos(ey),x=r[0]*L*in_,z=r[2]*L*in_;
+  u.lk=7;u.pit=u.roll=0;m.rotation.set(0,ey,0);m.position.x+=x*cy+z*sy;m.position.z+=z*cy-x*sy;m.position.y+=(r[1]-1)*L;
+  u.legs[0].visible=u.legs[1].visible=true;u.gun.visible=u.glider.visible=false;u.gO=u.glk=0;u.pfar=false;
+  for(let k=0;k<2;k++){const i=7+k*4,a=r[i+3],c=Math.cos(a),s=Math.sin(a);legTo(u.legs[k],(r[i]*c-r[i+1]*s)*LEG_U,(r[i]*s+r[i+1]*c)*LEG_U,r[i+2]*LEG_U,0,a)}
+  const pf=u.pf||(u.pf=new Float32Array(POSE_N));pf.fill(0);const from=u.cP;for(let i=0;i<POSE_N;i++)pf[i]=(from?from[i]:0)*(1-in_);
+  pf[0]+=r[4]*in_;pf[1]+=r[5]*in_;pf[14]+=r[6]*in_;u.hipT=(u.cH||0)*(1-in_)+r[3]*in_;posePut(u,pf);
+  for(let k=0;k<2;k++){const i=15+k*6,l1=ARM_L1[k],l2=ARM_L2[k],q=1/(Math.hypot(r[i],r[i+1],r[i+2])||1),w=1/(Math.hypot(r[i+3],r[i+4],r[i+5])||1);
+    _cE.set(r[i],r[i+1],r[i+2]).multiplyScalar(q*l1);_cT.set(r[i+3],r[i+4],r[i+5]).multiplyScalar(w*l2).add(_cE);
+    b[0].updateMatrix();b[1].updateMatrix();_cS.copy(b[2+k].position).applyMatrix4(_cMx.multiplyMatrices(b[0].matrix,b[1].matrix));
+    _cE.y-=.02;_cE.z+=.02;armIK(u,k,_cT.add(_cS),_cE,in_)}   // (the elbow's own side; straight arms: down and back)
+}
+const _cE=new V3(),_cT=new V3(),_cS=new V3(),_cMx=new THREE.Matrix4();
+// the end of the match: your hands are taken off the controls, and a winner gets a fanfare (a softer one for those watching)
+function cheerStart(){if(!cheerOn())return;const me=inMatch&&player.alive&&won(player);if(cheering()){if(mode==='edit')closeEdit();mode='combat';clearInput()}
+  if(MS.wn||SQ&&MS.wt>=0)sfxWin(me?1:.45)}
+// Confetti, one instanced mesh of flat strips made the first time someone wins: shot up from both sides as they leap, then coming
+// down slowly round them for as long as they are in the picture. Each strip starts again above when it has lain on the ground
+// for a while. Fewer on Fast and on touch screens, none with reduced motion.
+const CONF_N=150,CONF_C=[0xffd84a,0xff5f6d,0x4fc3ff,0x7be07b,0xffffff,0xff9d3b];let confIM=null,confS=null,confFor=null;
+function confetti(dt){
+  const w=RM||state==='menu'?null:cheerTarget(),t=w&&w.chN===MS.id?(performance.now()-w.chA)/1000:-1;
+  if(t<CHEER_WAIT+.4){if(confIM&&confIM.visible){confIM.visible=false;confIM.count=0}confFor=null;return}
+  const n=touchUI||gfxPref==='fast'?70:CONF_N;
+  if(!confIM){confIM=new THREE.InstancedMesh(new THREE.BoxGeometry(1,.05,.62),bitMesh.material,CONF_N);confIM.instanceMatrix.setUsage(THREE.DynamicDrawUsage);confIM.frustumCulled=false;confIM.setColorAt(0,_col.setHex(0xffffff));scene.add(confIM)}
+  const x=w.pos.x,y=w.pos.y,z=w.pos.z,rt=rightOf(w.yaw),fw=fwdOf(w.yaw,0);
+  if(confFor!==w){confFor=w;const up=raycast([x,y+1.6,z],[0,1,0],4,null,false);confS={top:(up.hit?up.t:4)+1.5,p:[]};
+    for(let i=0;i<n;i++){const s=i%2?1:-1,near=i<n*.6;   // most of them from the two sides, the rest already on their way down
+      confS.p.push({p:near?new V3(x+rt.x*s*1.7+fw.x*-.5,y+.2,z+rt.z*s*1.7+fw.z*-.5):new V3(x+(Math.random()-.5)*5,y+confS.top+Math.random()*2.5,z+(Math.random()-.5)*5),
+        v:near?new V3(-rt.x*s*(.6+Math.random()*2.6)+(Math.random()-.5)*2.4,7+Math.random()*5.5,-rt.z*s*(.6+Math.random()*2.6)+(Math.random()-.5)*2.4):new V3(0,-1,0),
+        s:.075+Math.random()*.05,a:Math.random()*6.28,b:Math.random()*6.28,wa:3+Math.random()*6,wb:2+Math.random()*5,lie:0});
+      confIM.setColorAt(i,_col.setHex(i%7===3&&w.hex?w.hex:CONF_C[i%CONF_C.length]))}
+    confIM.instanceColor.needsUpdate=true;sndAt(w===player?null:w.pos);sfxPop(w===player?1:.5);sndAt()}
+  const dr=Math.exp(-dt*2.2);
+  for(let i=0;i<confS.p.length;i++){const c=confS.p[i],p=c.p;
+    if(c.lie>0){c.lie-=dt;if(c.lie<=0){p.set(x+(Math.random()-.5)*5,y+confS.top+Math.random(),z+(Math.random()-.5)*5);c.v.set(0,-1,0);c.lie=0}}
+    else{c.v.x*=dr;c.v.z*=dr;c.v.y=c.v.y>0?c.v.y*dr-9*dt:c.v.y+(-1.05-c.v.y)*(1-dr);c.a+=c.wa*dt;c.b+=c.wb*dt;p.addScaledVector(c.v,dt);p.x+=Math.sin(c.a*.7)*.5*dt;p.z+=Math.cos(c.b*.8)*.5*dt;
+      if(p.y<y+.02&&c.v.y<0){p.y=y+.015;c.a=0;c.b=Math.random()*6.28;c.lie=1.5+Math.random()*2}}
+    _o.position.copy(p);if(c.lie>0)_o.rotation.set(0,c.b,0);else _o.rotation.set(c.a,c.b,0);_o.scale.setScalar((c.lie>0?c.s*Math.min(1,c.lie*3):c.s)*clamp(p.distanceTo(camera.position)-.8,0,1));   // (none right in front of the lens)
+    _o.updateMatrix();confIM.setMatrixAt(i,_o.matrix)}
+  _o.scale.set(1,1,1);_o.rotation.set(0,0,0);confIM.count=confS.p.length;confIM.visible=true;confIM.instanceMatrix.needsUpdate=true}
+// The camera comes round from wherever it was to the front of them (whichever side has the most room; walled in, it stays behind),
+// then drifts a little from side to side. While the end panel is up on a wide screen it looks past them, so they stand to
+// the right of it. Someone far off, or reduced motion: it cuts.
+const cheerC={e:null,id:null,low:true,h1:1,t0:0,o0:0,o1:0,d0:0,d1:0,h0:0,ok:false,on:false,side:0,q:new THREE.Quaternion(),qk:0,d:0,f0:72};
+function cheerCamera(e,dt){
+  const C=cheerC,x=e.pos.x,y=e.pos.y+(e.sy||0),z=e.pos.z,now=performance.now(),tall=camera.aspect<.8?1.3:1;
+  const dirAt=o=>fwdOf(e.yaw+o,0),ray=(o,want,h)=>{const d=dirAt(o),r=raycast([x,y+h,z],[d.x,0,d.z],want+.35,null,false);return Math.min(want,r.hit?r.t-.35:want)};
+  const roomAt=(o,want)=>C.low?Math.min(ray(o,want,1.2),ray(o,want,.4)):ray(o,want,1.2);   // (low: clear down to their feet)
+  const inWay=(o,D)=>{const d=dirAt(o);for(const b of ents){if(b===e||!b.present||!b.alive)continue;const bx=b.pos.x-x,bz=b.pos.z-z,q=clamp(bx*d.x+bz*d.z,0,D+.6);if(Math.abs(b.pos.y-y)<2.5&&q>.1&&Math.hypot(bx-d.x*q,bz-d.z*q)<.95)return true}return false};   // (a team-mate between them, or at the camera's elbow)
+  if(C.e!==e||C.id!==MS.id){C.e=e;C.id=MS.id;C.t0=now;C.side=0;const D=4.1*tall,dx=camera.position.x-x,dz=camera.position.z-z,d=Math.hypot(dx,dz),a0=wrapAng(Math.atan2(-dx,-dz)-e.yaw);
+    C.cut=RM||d>9||d<.05;const from=o=>o-a0>Math.PI?a0+2*Math.PI:o-a0<-Math.PI?a0-2*Math.PI:a0;
+    const shut=o=>{if(C.cut)return false;const f=from(o);for(let j=1;j<8;j++)if(ray(f+(o-f)*j/8,2,1.2)<1.2)return true;return false};let blind=false;   // (a wall on the way round to there)
+    for(const low of [true,false]){C.low=low;let best=-9;for(const o of [.35,-.35,.75,-.75,1.2,-1.2,1.8,-1.8]){const r=roomAt(o,D),sh=shut(o),v=r-Math.abs(o)*.9-(inWay(o,r)?2.5:0)-(sh?2:0);if(v>best){best=v;C.o1=o;C.d1=r;blind=sh}}if(C.d1>2.2)break}
+    if(blind)C.cut=true;
+    C.ok=C.d1>1.5;C.h1=C.low?1.05:1.9;C.o0=from(C.o1);C.d0=d;C.h0=camera.position.y-y;C.q.copy(camera.quaternion);C.f0=camera.fov;
+    if(C.cut){C.o0=C.o1+(RM?0:.5*Math.sign(C.o1));C.d0=C.d1*(RM?1:1.25);C.h0=1.5}
+    C.d=C.d0}
+  if(!C.ok)return false;
+  const t=(now-C.t0)/1000,s=RM?1:clamp(t/1.25,0,1),k=s*s*s*(s*(s*6-15)+10),o=C.o0+(C.o1-C.o0)*k+(RM?0:.16*Math.sin(Math.max(0,t-1.25)*.45)),want=C.d0+(C.d1-C.d0)*k,d=dirAt(o),r1=ray(o,want,1.2),r=C.low&&k>0?r1+(Math.min(r1,ray(o,want,.4))-r1)*k:r1;
+  C.d=Math.min(C.cut&&t<.1?r:C.d+(r-C.d)*Math.min(1,dt*(r<C.d?22:6)),Math.max(.3,r1+.2));   // (never in the wall)
+  const h=C.h0+(C.h1-C.h0)*k;camera.position.set(x+d.x*C.d,y+h,z+d.z*C.d);{const gy=terrainH(camera.position.x,camera.position.z)+.3;if(camera.position.y<gy)camera.position.y=gy}
+  camera.lookAt(_cl.set(x,y+1.32,z));
+  if(!C.cut&&s<1){const a=clamp(t/.8,0,1),b=a*a*(3-2*a);if(b<1)camera.quaternion.slerpQuaternions(C.q,_cQ.copy(camera.quaternion),b)}
+  const wide=VW>=900&&VW>VH*1.2&&!$('end').hidden&&$('end').classList.contains('hero');C.side+=((wide?1:0)-C.side)*(RM?1:1-Math.exp(-dt*5));
+  const f1=clamp(2*Math.atan(1.8*tall/Math.max(1,C.d))*57.3,42,86),f=C.cut?f1:C.f0+(f1-C.f0)*k;if(Math.abs(camera.fov-f)>.02){camera.fov=f;camera.updateProjectionMatrix()}
+  if(C.side>.002)camera.rotateY(Math.atan(580/VW*C.side*Math.tan(camera.fov*Math.PI/360)*camera.aspect));   // (the middle of what the 580 px panel leaves free)
+  setNear(C.d<1.6?.08:.15);camDist=C.d;if(e===player)player.model.visible=true;return true}
+const _cQ=new THREE.Quaternion();
+// Knocked out: half a second on your own fall, then the view turns to whoever got you and closes in on them, as far as they are
+// from you (behind a wall it only turns, and their name shows where they are). Until the end panel or your team-mate's view.
+function killCam(){const g=gotMe;if(!g||!g.on||player.alive)return 0;const s=clamp((outT()-.5)/(RM?.01:.7),0,1);return s*s*(3-2*s)}
 function animModel(e,dt){
   const m=e.model,u=m.userData;
   if(!e.present||e.st==='bus'||e.st==='out'||!e.alive){u.z=null;poseModel(e,dt);return}
@@ -7545,6 +7779,7 @@ function poseModel(e,dt){
   if(e.ai){const k=1-Math.exp(-dt*10);u.ey=u.ey==null?e.yaw:u.ey+wrapAng(e.yaw-u.ey)*k;u.ep=u.ep==null?e.pitch||0:u.ep+((e.pitch||0)-u.ep)*k}else{u.ey=e.yaw;u.ep=e.pitch||0}
   const ey=u.ey;
   const dn=!!e.dn,air=e.st==='fall'||dn,far=camera.position.distanceTo(e.pos)>70,now=performance.now(),k8=1-Math.exp(-dt*8),fl=RM?0:1;
+  if(MS&&MS.ph==='end'){const c=cheerT(e);if(c>=0&&!(LX&&e.lxo&&e.lxo.v)){cheerPose(e,u,c);return}}   // the winner celebrates (a victory pose from the Locker comes first)
   const GS=LX&&e.lxo&&e.lxo.g?LX.gstyle(e.lxo.g):null;   // a Locker glider's own way of being held (locker-extra.js); null: the standard glider
   // just out of the Drifter: start from the jump (upright, arms up, knees tucked) and spread into the skydive (fT)
   if(air&&u.lst!==e.st){u.fT=u.lst==='bus'||u.lst==='out'||u.lst==null?0:.6;if(!u.fT){u.pb.set(POSES.jump);u.pit=-.25;u.roll=0}}
@@ -7790,7 +8025,7 @@ function armIK(u,k,T,pole,w){
 const HOLD=[.37,1.44,-.07],_gh=new V3(),_sw1=new V3(),_sw2=new V3(),_sw3=new V3(),_sw4=new V3(),_sw5=new V3();
 const RELOAD_ST={mag:[[.2,'out'],[.58,'in'],[.85,'rack']],hc:[[.12,'open'],[.3,'shell'],[.42,'shell'],[.54,'shell'],[.82,'shut']],
   sg:[[.14,'shell'],[.28,'shell'],[.42,'shell'],[.56,'shell'],[.7,'shell'],[.88,'rack']],sr:[[.14,'open'],[.5,'in'],[.86,'shut']]};
-let attractYaw=0,shakeAt=0;const _bp=new V3(),_ch=new V3(),_cp=new V3(),_cb=new V3(),_cl=new V3();
+const _kc=new V3();let attractYaw=0,shakeAt=0;const _bp=new V3(),_ch=new V3(),_cp=new V3(),_cb=new V3(),_cl=new V3();
 function updateCamera(dt){
   const tgt=camTarget();
   if(!tgt){
@@ -7798,10 +8033,17 @@ function updateCamera(dt){
     if(Face.open){Face.cam(dt);return}
     attractYaw+=dt*.05;if(camera.fov!==60){camera.fov=60;camera.updateProjectionMatrix()}setNear(1);
     const r=MAP*.47;camera.position.set(MAP/2+Math.sin(attractYaw)*r,64,MAP/2+Math.cos(attractYaw)*r);camera.lookAt(MAP/2,6,MAP/2);
-    return;
+    cheerC.on=false;return;
   }
-  const self=tgt===player,ads=self&&isADS(),w=self?heldW(player):null;
-  const tf=(ads&&w?w.fov:72)+(self&&player.st==='fall'&&!RM?7*(player.model.userData.dv||0):0);   // a dive widens the view a little
+  if(MS.ph==='end'&&tgt.chN===MS.id&&tgt===cheerTarget()&&cheerCamera(tgt,dt)){cheerC.on=true;return}   // the match is over: round to the front of the winner
+  cheerC.on=false;
+  const self=tgt===player,ads=self&&isADS(),w=self?heldW(player):null,kc=self?killCam():0;
+  let tf=(ads&&w?w.fov:72)+(self&&player.st==='fall'&&!RM?7*(player.model.userData.dv||0):0);   // a dive widens the view a little
+  let vy=tgt.yaw,vp=tgt.pitch;
+  if(kc){const g=gotMe,b=g.by;_kc.set(b.pos.x-player.pos.x,b.pos.y+(b.dn?.6:1.15)-player.pos.y-EYE,b.pos.z-player.pos.z);const D=Math.max(.5,_kc.length());
+    vy+=wrapAng(Math.atan2(-_kc.x,-_kc.z)-vy)*kc;vp+=(clamp(Math.asin(clamp(_kc.y/D,-1,1))-.04,-1.2,1.2)-vp)*kc;
+    if(!(g.at>performance.now())){g.at=performance.now()+150;g.see=!raycast([player.pos.x,player.pos.y+EYE,player.pos.z],arr(_kc.multiplyScalar(1/D)),D-.5,null,false).hit}
+    g.z=(g.z||0)+((g.see?1:0)-(g.z||0))*(RM?1:1-Math.exp(-dt*6));tf+=(clamp(2*Math.atan(1.9/(.34*(D+4)))*57.3,18,72)-tf)*kc*g.z}
   if(Math.abs(camera.fov-tf)>.05){camera.fov+=(tf-camera.fov)*Math.min(1,dt*14);camera.updateProjectionMatrix()}
   if(self&&player.st==='bus'){
     // riding the Drifter: look around it from a little above and to one side of its tail, so the open ramp, the tail and
@@ -7811,7 +8053,7 @@ function updateCamera(dt){
     setNear(1);const tall=camera.aspect<1,far=tall?58:26;camera.position.copy(_bp).addScaledVector(f,-far).addScaledVector(rightOf(player.yaw),far*(tall?.1:.55));camera.position.y+=far*.15;
     camera.lookAt(_cl.copy(_bp).addScaledVector(f,20).add(_ch.set(0,-4,0)));camDist=3.5;return;
   }
-  const f=fwdOf(tgt.yaw,tgt.pitch),r=rightOf(tgt.yaw);
+  const f=fwdOf(vy,vp),r=rightOf(vy);
   const head=_ch.set(tgt.pos.x,tgt.pos.y+(tgt.sy||0)+(tgt.dn?.75:EYE),tgt.pos.z);   // (down: near the ground)
   const airy=tgt.st==='fall'||tgt.st==='glide';
   // aiming: each weapon has its own distance and shoulder offset (the snipers go to the eye, behind the scope)
@@ -7898,7 +8140,7 @@ function windFx(dt){
     windIM.setMatrixAt(i,_m4.compose(_wp,_wq,_ws.set(w.w,w.l,w.w)));const f=Math.sin(Math.PI*w.t)*.42*windK*(1+.7*dv);windIM.setColorAt(i,_col.setRGB(f,f,f))}
   windIM.instanceMatrix.needsUpdate=true;windIM.instanceColor.needsUpdate=true}
 /* ---------- main loop ---------- */
-let last=performance.now(),cpuMs=0,frameN=0;
+let last=performance.now(),cpuMs=0,frameN=0,hudCheer=0;
 function frame(now){
   frameN++;
   const t0=performance.now();
@@ -7914,6 +8156,7 @@ function frame(now){
   if(running||state==='menu'){for(const e of ents)animModel(e,dt);updateFx(dt);drawItems(dt)}
   updateWorldFx();updateCamera(dt);windFx(dt);
   if(state!=='menu'){updateHud(dt);updateMap(dt)}
+  {const c=cheerC.on?1:gotMe&&gotMe.on&&state!=='menu'&&inPlay()&&!player.alive&&outT()<2.9?2:0;if(hudCheer!==c){hudCheer=c;hud.root.classList.toggle('cheer',c===1);hud.root.classList.toggle('out',c===2);hud.root.classList.toggle('rnd',c===2&&GM!=='br')}}
   if(touchUI)document.body.classList.toggle('inlobby',lobbyShown);
   updateDnums(running?dt:0);
   if(bannerTimer>0){bannerTimer-=dt;if(bannerTimer<=0)hud.banner.hidden=true}
@@ -7982,7 +8225,7 @@ function onLockError(){
 }
 document.addEventListener('pointerlockerror',onLockError);
 document.addEventListener('pointerlockchange',()=>{locked=document.pointerLockElement===view;if(locked)everLocked=true;else if(state==='playing'&&!lobbyShown&&$('end').hidden&&!bigMap&&!toolsOpen)pauseGame()});
-const canLook=()=>state==='playing'&&!paused&&!lobbyShown&&!toolsOpen&&inMatch&&player.alive&&inPlay();
+const canLook=()=>state==='playing'&&!paused&&!lobbyShown&&!toolsOpen&&inMatch&&player.alive&&inPlay()&&!cheering();
 document.addEventListener('mousemove',e=>{
   if(!canLook())return;
   if(!locked&&!(fallback&&(keys.has('Mouse0')||keys.has('Mouse2')||e.buttons)))return;
@@ -8009,7 +8252,7 @@ function pressCode(c,key,repeat){
   if(KB.is('fire',c))lmb=true;
   const si=SLOTS.findIndex(a=>KB.is(a,c)),bi=BUILDS.findIndex(a=>KB.is(a,c));
   if(KB.is('map',c)){setBigMap(!bigMap);return}
-  if(!canLook()){if(c==='Escape'||KB.is('pause',c)){if(bigMap)setBigMap(false);else if(!locked)pauseGame()}return}
+  if(!canLook()){if(c==='Escape'||KB.is('pause',c)){if(bigMap)setBigMap(false);else if(!locked||cheering())pauseGame()}return}
   if(player.dn&&(BUILDS.some(a=>KB.is(a,c))||KB.is('edit',c)||KB.is('use',c)))return;   // (down: no building, editing or opening)
   if(SQ&&KB.is('use',c)&&sqDownMate(player))return;   // (by a downed team-mate, Use is held to pick them up: see sqReviving)
   if(GM==='cr'&&modeKey(c,repeat))return;   // Creative's own keys (fly, tools, spawn; while flying the fly-down key isn't Aim)
@@ -8413,7 +8656,7 @@ setSens(sens);
 setTimeout(()=>{if(!mapBg)buildMapBg()},400);
 
 // Test hook for automated browser tests only (navigator.webdriver is set by Playwright and similar tools).
-if(navigator.webdriver)window.__dz={rampMeets,get state(){return state},get online(){return online},get MS(){return MS},set MS(v){MS=v},get curMatch(){return curMatch},get roster(){return roster},get inMatch(){return inMatch},
+if(navigator.webdriver)window.__dz={rampMeets,cheerTarget,cheerT,cheerC,get gotMe(){return gotMe},get confIM(){return confIM},get state(){return state},get online(){return online},get MS(){return MS},set MS(v){MS=v},get curMatch(){return curMatch},get roster(){return roster},get inMatch(){return inMatch},
   get mode(){return mode},set mode(v){mode=v},get buildType(){return buildType},set buildType(v){buildType=v},get myKills(){return myKills},get specId(){return specId},get lobbyShown(){return lobbyShown},get cpuMs(){return cpuMs},get busLine(){return busLine},get storm(){return storm},
   Net,player,remotes,bots,items,itemList,chests,pieces,places,statics,ramps,renderer,scene,camera,tAct,keys,STORM,WEAP,HEALS,
   matchT,stormAt,busPos,aliveIds,hostStart,hostDuties,startPractice,toMenu,goOnline,joinPrivate,quickMatch,interact,selectSlot,takeItem,playerShoot,useHeld,tryBuild,specValid,playerBuildSpec,
@@ -8426,7 +8669,7 @@ if(navigator.webdriver)window.__dz={rampMeets,get state(){return state},get onli
   draws(){return renderer.info.render.calls},
   setNoRender(v){window.__noRender=!!v},onNode,updateRemotes,renderOnce(){piecesTick(0);mpFlush();syncLimbs();drawScene()},get fxTier(){return fxTier},set fxTier(v){fxTier=v},get lookKey(){return lookKey},mpieces,mpBreak,mpSetHp,resetMap,mpAt,allRuns,brokenBits,applyBits,sendEv,get brokenN(){return brokenN},hash,setMapV(v){mapV=v},get mapV(){return mapV},mapSize:MAP,ICONS,paintControl,get mapBg(){if(!mapBg)buildMapBg();return mapBg},removePiece,wallSpec,pushOut,SPEED,AIR,BODY:{R,H},buildings,rampIn,updateBots,updatePlayer,
   GUN_GEO,GUN_TIP,GUN_OCT,RTAG,RET,SNIPER_RET,SCOPE,killFeed,MAT,gunIM,itemIM,flashes,trs,bits,animModel,gunTip,startReload,tickWeapon,sfxShot,sfxReload,sfxPump,sfxBolt,sfxSwitch,sfxBuild,initAudio,sndAt,setVol,stormHum,isADS,KICK,
-  STUCK_LOG,landPath,landClear,navShut,NAVN,updateBots,updatePlayer,step(dt){pClock+=dt*1000;practiceTick(dt);if(inPlay()){updatePlayer(dt);updateBots(dt)}},
+  STUCK_LOG,inPath,inN,bldAt,setGoal,walkH,landPath,landClear,navShut,NAVN,updateBots,updatePlayer,step(dt){pClock+=dt*1000;practiceTick(dt);if(inPlay()){updatePlayer(dt);updateBots(dt)}},
   landOk,landFit,landUnder,skirtOf,skirtList,pieceBox,buildList,applyBuilds,handleEvent,get bdDirty(){return bdDirty},bdGone,ED_N,edRects,edOk,pieceShape,partsOf,partList,partIM,pieceInst,editPiece,wouldTrap,openEdit,closeEdit,confirmEdit,editKey,editKeyUp,editTarget,editTile,edTileAt,edPoint,edName,screenRay,setEditRelease,get editRelease(){return editRelease},get editHold(){return editHold},get editLatch(){return editLatch},get editHelp(){return editHelp},set editHelp(v){editHelp=!!v},updateEdit,canEdit,pieceMatrix,pieceCentre,EDIT_TAP,EDIT_RANGE,pressCode,get edit(){return edit},get editAim(){return editAim},get buildCd(){return buildCd},rampH,rampAt,rampBlocked,solidAt,rayRamp,rhash,COST,JUMP,GRAV:G,STEP,RT,MAXL,terrainH,walkH,terrainSlope,rayTerrain,TH,TN,TS,TM,LVL,LAKE,PADS,SHED_Y,chestSpots,floorSpots,buildings,footprints,get groundMesh(){return groundMesh},
   Face,FACE_STARTS,FACE0,faceOf,faceBits,faceStr,faceRows,faceSpot,faceZ,bagFace,setShowFaces,NOOB,get myFace(){return myFace},get showFaces(){return showFaces},
   Locker,get LOCKER_ON(){return lockerOn()},lockerSync,get LX(){return LX},lxLoad,lxOf,lxSync,get myLx(){return myLx},syncLimbs,newEnt,OUTFITS,bodyGeo,LEG_GEO,legIM,fitLegIM,fitLegGeo,makeModel,setModelColor,legSpec,STD_LEGS,fitOf,hitboxes,POSES,SWING,posePut,heldFollow,GLIDER_GEO,bodyRig,ARM_H,ARM_E,ARM_P,armIK,GHOLD,GH_POLE,ARM_K,VIEWM,get windN(){return windIM.count},TKON,PCOLS,SKINS,get mySkin(){return mySkin},Plane,get droneV(){return droneV},

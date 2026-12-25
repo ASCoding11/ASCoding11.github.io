@@ -35,6 +35,8 @@ Notary
 Marshal
 Officer
 --- 30
+barrister
+solicitor
 
 [lure]
 Criminologist
@@ -45,7 +47,6 @@ Parole officer
 [gem]
 Magistrate
 Forensic scientist
-Barrister
 Arbitrator
 Jury consultant
 Process server
@@ -737,3 +738,7 @@ Holding cell officer
 Courthouse guard
 Metal detector screener
 Court security screener
+Defense attorney|defence
+Justice of the peace|jp
+Law clerk|judge's clerk|judges clerk
+Police community support officer|pcso

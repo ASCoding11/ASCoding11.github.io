@@ -82,7 +82,7 @@ pressed, the shared script does the menus, `HINTS` has `{a}` where the player's 
 How to play. **The look** (December 2026):
 colours are converted for the lights (`lin()`). Players are `MK.human` rigs from `../modelkit.js` (one skinned mesh
 each), with a kit texture per team (`kitTex()`: number, name and one of six patterns) and a fixed look per squad
-spot, so a player is the same person every game; `dress()` changes a rig over when someone subs in.
+spot, so a player is the same person every game; `dress()` changes a rig over when someone subs in (see **The start**).
 `animatePlayers()` poses them from the state the simulation already keeps, and the ball is drawn at `ballAt`, eased
 off the simulated ball so it meets the hand; neither changes where anyone is or whether a shot drops. The arena
 (stands, rails, LED boards, hoops) is built once and joined, and the fans are instanced (`MK.crowd`): full ones in
@@ -90,10 +90,32 @@ the rows by the court and two-triangle ones above, which pays for the ten player
 so are the backboards; the nets, the lamps' glow and the soft spots under the players and the ball are instanced.
 
 **The shadows** come from `shade`, one instanced mesh with a plain round shape inside each limb of every player
-(`shapes()`, `castShadows()`), so the ten figures are drawn once a frame, not twice; a new bone or prop needs its
-own shape there to cast a shadow. Phones and Low get simpler people, fewer rows and no reflections or real shadows.
-About 23 draw calls and 168,000 triangles on High in play, and about 14 to 21 calls and 42,000 to 65,000 triangles
-on a phone; three on three is lighter.
+(`shapes()`, `castShadows()`), so the ten figures are drawn once a frame, not twice; a new bone or prop needs its own
+shape there to cast a shadow. `shade` itself is sent to the graphics chip for the shadows only. Phones and Low get
+simpler people, fewer rows and no reflections or real shadows. About 22 draw calls and 158,000 triangles on High in
+play, and about 14 to 21 calls and 42,000 to 65,000 triangles on a phone; three on three is lighter.
+
+**The start** (December 2026). The menu is plain HTML and is there before the scripts are: a small script right under
+it fills in your record and remembers a button pressed too early (`soon`). Behind it `building()` makes the court and
+the ten starters in steps of about 10 ms (`run()`, `STAGE`), asks for the shaders without waiting for them, and draws
+everything once onto a picture of 4 dots nobody sees (`drawOnce()`, `unseen()`); only then does `arrive()` start the
+game behind the menu. The six on the bench follow, one small step a picture (`bench()`): behind the menu, while
+paused, during the tip-off and while the ball is dead. Tip off and Play again start at once if both teams and the
+floor are there; someone who presses before that, or picks other teams, waits behind the loading screen (`kickOff()`).
+Tests don't wait: a game started before that makes whatever is missing itself (`allNow()`, from `dress()`). What has to
+stay true:
+- **The men and the floor stay for the next game.** `newSquads()` makes new squads and `handOn()` gives them the last
+  ones' figures, put back as they were made; a new thing that changes a figure has to be put back there too. A figure
+  is thrown away when his team isn't playing, or changes sides (your side can wear a look), and `undress()` is still
+  how the Locker has everybody made again. `isLaid()` says whether the floor is right for these teams and this court.
+- **Pictures are held once.** `send()` gives a shirt or the floor to the graphics chip and empties its canvas, so
+  `repaint()` paints them again when the chip has lost them. The Locker has its own renderer: `figure()` without `ours`
+  gives it a copy that keeps its canvas, and `drawCourt()` gives it a floor of its own.
+- **Nothing is drawn while paused** after the first two pictures. Whatever changes what a paused game shows calls `stir()`.
+- **What is behind is drawn last**: the men and fans, then the arena, the floor and the ground (`renderOrder`), so no dot
+  is worked out just to be painted over. The soft spot under the ball has a fixed `boundingSphere`, because three.js
+  sorts see-through things by it and the spot has to lie over the ring.
+- `G.simT` counts the seconds played, for the speed check.
 
 **Looks** (`fastbreak/locker.js`, the shared Locker, fetched only for someone who may see it): 50 shoes, jerseys,
 balls, courts and celebrations, drawn with `lookfx.js` and `sportlooks.js` through the `LKF` hooks in `index.html`

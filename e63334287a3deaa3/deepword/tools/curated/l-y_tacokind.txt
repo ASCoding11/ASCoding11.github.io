@@ -35,6 +35,7 @@ double decker
 mini
 cheesy gordita crunch
 --- 30
+shredded chicken
 
 [gem]
 lengua
@@ -49,7 +50,7 @@ navajo taco
 # Third pass: more tacos, burritos and quesadillas, chain menu items and fusion kinds.
 Crunchy taco|crunchy
 Soft taco supreme
-Nacho cheese Doritos Locos taco
+Nacho cheese Doritos Locos taco|nacho cheese
 Cool Ranch Doritos Locos taco|cool ranch taco
 Fiery Doritos Locos taco
 Cheesy Roll Up|cheesy roll-up
@@ -167,7 +168,7 @@ Chicken teriyaki burrito
 Korean burrito|kimchi burrito
 Bulgogi taco
 Galbi taco|kalbi taco
-Spicy pork taco|jeyuk taco
+Spicy pork taco|jeyuk taco|pork taco
 Bánh mì taco|banh mi taco
 Thai taco|thai chicken taco
 Peanut chicken taco
@@ -256,7 +257,7 @@ Black bean quesadilla
 Corn quesadilla
 Spinach and mushroom quesadilla
 Sweet potato quesadilla
-Sweet potato taco
+Sweet potato taco|sweet potato
 Sweet potato burrito
 Butternut squash taco
 Zucchini taco
@@ -329,8 +330,8 @@ Taco de buche
 Taco de carnitas
 Taco de bistec
 Taco de pollo
-Taco de pescado
-Taco de camaron
+Taco de pescado|pescado
+Taco de camaron|camaron
 Taco dorado
 Tacos ahogados|taco ahogado
 Tacos de papa dorados
@@ -451,3 +452,8 @@ Burrito mojado|mojado
 Burrito bowl with steak
 Burrito salad
 Burrito pizza
+Halloumi
+beef|beef taco|mince
+shrimp|prawn taco
+soft|soft shell
+shredded chicken|pulled chicken

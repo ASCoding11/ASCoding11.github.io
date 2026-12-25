@@ -3,7 +3,7 @@ window.BackRoomLang && BackRoomLang.add({
   'Statistics': 'Estadísticas', 'Privacy': 'Privacidad', 'Daily': 'Diario', 'Daily #{n}': 'Diario #{n}',
   'Unlimited': 'Ilimitado', 'Mode': 'Modo', 'Level': 'Nivel', 'Easy': 'Fácil', 'Medium': 'Medio', 'Hard': 'Difícil', 'New puzzle': 'Otro sudoku',
   'Undo': 'Deshacer', 'Erase': 'Borrar', 'Notes': 'Notas', 'Hint': 'Pista', 'OFF': 'NO', 'ON': 'SÍ', 'finished': 'terminado', 'Number {n}': 'Número {n}',
-  'Sudoku board, 9 by 9': 'Tablero de sudoku, 9 por 9', 'Got it': 'Entendido', 'Share': 'Compartir',
+  'Sudoku board, 9 by 9': 'Tablero de sudoku, 9 por 9', 'Sudoku board': 'Tablero de sudoku', 'Puzzle': 'Sudoku', 'Got it': 'Entendido', 'Share': 'Compartir',
   "Making today's {l} puzzle…": 'Armando el sudoku {l} de hoy…', 'Making a new {l} puzzle…': 'Armando un sudoku {l} nuevo…', 'Play {l}': 'Jugar {l}',
   '(unlimited)': '(ilimitado)', 'Solved in {t}!': '¡Resuelto en {t}!', 'Next in {t}': 'El próximo en {t}',
   '<p>Fill the grid so every <b>row</b>, every <b>column</b> and every <b>3×3 box</b> has each number from 1 to 9 exactly once. Every puzzle has exactly one answer, and you never need to guess.</p>':

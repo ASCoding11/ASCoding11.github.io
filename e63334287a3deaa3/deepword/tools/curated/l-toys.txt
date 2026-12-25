@@ -182,6 +182,7 @@ sock monkey
 rag doll
 raggedy ann
 he-man
+Action Man
 
 [lure]
 # The "bet nobody says this" picks that lots of people say.

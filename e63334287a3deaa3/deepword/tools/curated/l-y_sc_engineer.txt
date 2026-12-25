@@ -62,7 +62,7 @@ Database engineer
 Solutions engineer
 Support engineer
 Customer engineer
-Field service engineer
+Field service engineer|service engineer
 Maintenance engineer
 Facilities engineer
 Building services engineer
@@ -739,3 +739,35 @@ Offshore structures engineer
 Sea wall engineer
 Ice engineer|arctic engineer
 Polar engineer
+civil engineer|civil
+electrical engineer|electrical
+electronics engineer|electronic
+software engineer|software
+chemical engineer|chemical
+aerospace engineer|aerospace
+airplane engineer|aeronautical
+structural engineer|structural
+biomedical engineer|biomedical
+environmental engineer|environmental
+mining engineer|mining
+petroleum engineer|petroleum
+nuclear engineer|nuclear
+marine engineer|marine
+car engineer|automotive
+plumbing engineer|plumbing
+telecommunications engineer|telecoms
+network engineer|network
+computer engineer|computer
+industrial engineer|industrial
+production engineer|manufacturing
+design engineer|design
+materials engineer|materials
+agricultural engineer|agricultural
+geotechnical engineer|geotechnical
+robotics engineer|robotics
+sound engineer|audio
+railway engineer|railway
+highway engineer|highways
+water engineer|water
+acoustic engineer|acoustic
+mechanic|car mechanic

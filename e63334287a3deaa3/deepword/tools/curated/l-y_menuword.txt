@@ -237,7 +237,7 @@ Clams
 Mussels
 Raw oysters
 Oysters on the half shell
-Shrimp cocktail
+Shrimp cocktail|prawn cocktail
 Calamari
 Ceviche
 Crudo
@@ -545,3 +545,11 @@ Loaded baked potato
 Sweet potato
 Fries
 Slider|sliders
+Aperitif|aperitifs
+Two for one|2 for 1
+Sunday roast|roast dinner|roast
+Light bites
+Jus|au jus
+Pound sign|pound signs
+sides|side orders
+french fries|chips

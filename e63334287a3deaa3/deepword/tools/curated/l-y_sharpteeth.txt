@@ -35,6 +35,8 @@ Walrus
 Komodo dragon
 Hippo
 --- 30
+Warthog
+Dinosaur
 
 [gem]
 Moray eel
@@ -4790,3 +4792,8 @@ long crested myna
 little dragonfish
 longtail seamoth
 swordfish
+
+[add]
+Warthog
+Boar|wild boar
+Dinosaur

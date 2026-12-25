@@ -93,7 +93,7 @@ Baffles
 Stringers
 Ribs
 Skin
-Fuselage
+Fuselage|body
 Body tube
 Airframe
 Truss
@@ -741,3 +741,6 @@ Hud|head up display
 Pressure suit hookups
 Comm cap|snoopy cap
 Headphones
+Stage
+robotic arm|robot arm
+landing legs|legs

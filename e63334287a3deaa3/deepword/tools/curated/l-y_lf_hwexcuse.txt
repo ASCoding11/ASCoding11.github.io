@@ -35,6 +35,8 @@ I had a game
 Vacation
 Forgot my book
 --- 30
+The cat was sick on it
+I was at my dad's
 
 [lure]
 My cat peed on it
@@ -354,7 +356,7 @@ The internet was out
 Our internet got cut off
 My mom forgot to pay the internet
 My computer froze
-My computer crashed
+My computer crashed|computer crashed
 My computer was updating
 My laptop got a virus
 I spilled water on my laptop
@@ -682,7 +684,7 @@ It smells like fish now
 It got moldy
 It got bugs on it
 It got eaten by mice
-It got burnt
+It got burnt|burnt
 I left it too close to the candle
 The toaster burned it
 It got stuck in the toaster
@@ -726,6 +728,18 @@ My pencil was tired
 My hand fell asleep
 My arm was too tired
 I couldn't find a pencil
-I couldn't find a pen
+I couldn't find a pen|no pen
 I couldn't find paper
 I had nothing to write with
+The cat was sick on it
+I was at my dad's
+I forgot|forgot it
+I was sick|ill|was ill
+Printer broke|no printer
+No internet|no wifi
+Power went out|power cut
+Didn't know we had homework|i didnt know we had any
+Soccer practice|football practice
+It rained on it|it rained
+Work|i had work
+I lost it|I did it but can't find it

@@ -3787,7 +3787,12 @@ function howHTML() {
     (document.body.classList.contains('touch') ? '<li><b>On a touch screen:</b> the arrows on the left move. On the right: ▲ and ▼ move your sword up and down (hold ▼ to crouch; it also rolls while running and picks up swords), the arrow jumps, and the blade attacks.</li>' : '') +
     '</ul>' + keysTable();
 }
-function closeHelp() { $('help').hidden = true; if (G.running && G.scene === 'game') { show('game'); } else show(G.scene || 'menu'); }
+function closeHelp() {
+  $('help').hidden = true;
+  if (G.running && !$('pause').hidden) return;                       // opened over the pause panel: back to it, still paused
+  if (G.running) { G.paused = false; G.last = performance.now(); }   // as "Got it" does
+  show(G.scene || 'menu');
+}
 
 // ---------------------------------------------------------------------
 // Menu wiring

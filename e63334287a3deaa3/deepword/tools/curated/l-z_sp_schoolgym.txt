@@ -137,6 +137,7 @@ Books
 Foam roller
 Boxing gloves
 Keys
+Crash mat
 
 [lure]
 Fire extinguisher
@@ -194,7 +195,7 @@ Frisbee|frisbees|flying disc|frisby
 Baseball bat|bat|bats|wiffle bat|plastic bat|softball bat
 Scooters|scooter boards|gym scooters|scooter board|scooter
 Tennis racket|racket|rackets|tennis racquet|racquet
-Trampoline|mini trampoline
+Trampoline|mini trampoline|trampette
 Chairs|chair|folding chairs|seats|chares
 Bathroom|restroom|toilets|toilet|washroom|bathrooms
 American flag|flag|flags|us flag|school flag

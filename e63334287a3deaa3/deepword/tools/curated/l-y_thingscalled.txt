@@ -35,6 +35,9 @@ Dandelion
 Chicken pox
 Turtleneck
 --- 30
+Caterpillar cake
+Kitten heels
+Spider diagram
 
 [gem]
 Dovetail
@@ -323,7 +326,7 @@ Anaheim Ducks
 Florida Panthers
 San Jose Sharks
 Penguin Books
-Puma brand
+Puma brand|puma trainers
 Red Bull drink
 Dove soap
 Greyhound bus
@@ -400,7 +403,7 @@ Chamaeleon constellation
 Musca
 Lynx constellation
 Dog Star|sirius
-Eagle golf score|eagle
+Eagle golf score|eagle|eagle in golf
 Albatross golf score|albatross
 Condor golf score
 Turkey bowling|turkey
@@ -641,3 +644,12 @@ Vulture villain
 Rhino villain
 Scorpion villain
 Lizard villain
+Caterpillar cake|colin the caterpillar
+Kitten heels|kitten heel
+Spider diagram|spidergram
+Worm gear|worm drive
+Frog|frog fastening
+Snakes and Ladders|snake and ladders
+Beehive|beehive hair|beehive hairstyle
+Bug|bug in computer
+Mule|mule shoes

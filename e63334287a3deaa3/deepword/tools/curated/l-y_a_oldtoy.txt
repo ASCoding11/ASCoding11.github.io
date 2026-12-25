@@ -35,6 +35,7 @@ paper dolls
 Mr. Potato Head
 tiddlywinks
 --- 30
+Skipping rope
 
 [gem]
 whirligig
@@ -127,7 +128,7 @@ Mulberry bush
 Follow the leader
 Hopscotch chalk
 Double dutch
-Elastics|chinese jump rope
+Elastics|chinese jump rope|french skipping
 Clapping games|pat a cake
 Patty cake
 Rock paper scissors
@@ -497,7 +498,7 @@ Pig bladder ball
 Wooden hoop
 Barrel hoop
 Iron hoop
-Skipping rope
+Skipping rope|skipping
 Whip and top
 Clay marbles game
 Shooters and aggies
@@ -668,3 +669,9 @@ Doll stroller
 Doll high chair
 Doll tea party set
 Teddy bear picnic
+wooden blocks|building blocks
+Jigsaw puzzle|jigsaw
+blind man's bluff|blind man's buff
+Paper airplane|paper plane
+tag|tig
+Slingshot|catapult

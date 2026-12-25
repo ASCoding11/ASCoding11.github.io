@@ -35,6 +35,11 @@ Kia Optima
 Hyundai Tucson
 Subaru WRX
 --- 30
+Toyota Yaris
+Nissan Micra
+Nissan Juke
+Honda Fit (Jazz)
+Kia Sportage
 
 [lure]
 Toyota Avalon
@@ -49,7 +54,6 @@ Mazda RX-7
 Honda Fit
 Honda Insight
 Nissan Leaf
-Toyota Yaris
 Honda Element
 Nissan Cube
 Acura NSX
@@ -301,3 +305,10 @@ Mitsuoka Buddy
 Prince Skyline
 Prince Gloria
 Eunos Roadster
+Nissan Qashqai|qashqai
+Toyota Auris|auris
+Mitsubishi Pajero (Montero)|shogun
+Toyota Previa|previa
+Suzuki Swift|swift
+Daewoo Kalos|kalos
+SsangYong Rexton|rexton

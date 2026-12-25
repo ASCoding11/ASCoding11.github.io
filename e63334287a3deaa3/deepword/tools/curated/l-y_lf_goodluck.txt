@@ -60,7 +60,7 @@ Fuzzy dice
 Five leaf clover
 Three leaf clover
 Heads up penny|penny heads up
-Finding a penny
+Finding a penny|find a penny
 Lucky coin in your pocket
 Coin in a fountain
 Throwing coins in a fountain
@@ -930,3 +930,12 @@ Dragon tattoo
 Clover tattoo
 Horseshoe tattoo
 Pig figurine
+Gonk
+Number seven|number 7
+Crossed fingers|crossing fingers
+Touching wood|touch wood
+Heather|Lucky heather
+Bird pooping on you|bird poo|bird pooing on you
+Salt over the shoulder|throwing salt|salt over shoulder
+Lucky underwear|Lucky pants
+St. Christopher medal|st christopher

@@ -30,6 +30,8 @@ chocolate cake
 mocha frappe
 coffee boba
 cinnamon dolce latte
+Coffee cream
+Coffee beans
 
 [gem]
 opera cake
@@ -111,3 +113,10 @@ yerba mate latte
 
 [add]
 dalgona coffee|dalgona
+Coffee cream|coffee creams
+Ristretto
+Coffee beans
+Chocolate coffee|coffee chocolate
+lungo espresso|lungo
+decaf coffee|decaf
+red eye coffee|red eye

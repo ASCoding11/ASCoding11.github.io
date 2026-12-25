@@ -30,6 +30,7 @@ peppers
 pico de gallo
 eggs
 potatoes
+Chili
 
 [gem]
 barbacoa
@@ -433,7 +434,7 @@ Gravy
 Brown gravy
 Country gravy
 Sausage gravy
-Chili
+Chili|chilli|chillies
 Chili beans
 Texas chili
 Beef chili
@@ -631,3 +632,6 @@ Pico de gallo fresco
 Cream
 Butter
 Lard
+Quorn
+Fajita seasoning
+cilantro|coriander

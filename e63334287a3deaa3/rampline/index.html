@@ -2495,10 +2495,19 @@ $('edCheck').addEventListener('click',()=>{const v=edCheck();const ul=document.c
   if(!v.errors.length&&!v.warns.length){const li=document.createElement('li');li.textContent='One start, one finish, everything joined. Go and test drive it!';ul.appendChild(li)}
   dialog('Track check',[ul,'A track needs exactly one Start and one Finish, joined by road. Ramps count as joined to road a few tiles ahead of them. Every checkpoint must be passed, in any order, before the finish counts.'],[{t:'OK'}]);
 });
-function edPush(){ED.undo.push(JSON.stringify(ED.track.pieces));if(ED.undo.length>200)ED.undo.shift();ED.redo=[]}
+// each step back holds the pieces and the look of the track
+function edSnap(){return JSON.stringify({look:ED.track.theme|0,pieces:ED.track.pieces})}
+function edPush(){ED.undo.push(edSnap());if(ED.undo.length>200)ED.undo.shift();ED.redo=[]}
 function edApply(){edRebuild();slotSave();ED.hover=null}
-function edUndo(){if(!ED.undo.length)return;ED.sel=new Set();ED.redo.push(JSON.stringify(ED.track.pieces));ED.track.pieces=JSON.parse(ED.undo.pop());edApply();sfx.click()}
-function edRedo(){if(!ED.redo.length)return;ED.sel=new Set();ED.undo.push(JSON.stringify(ED.track.pieces));ED.track.pieces=JSON.parse(ED.redo.pop());edApply();sfx.click()}
+function edLook(){$('edTheme').value=String(ED.track.theme|0);applyTheme(ED.track.theme|0);buildScenery({minX:ED.cam.x-200,maxX:ED.cam.x+200,minZ:ED.cam.z-200,maxZ:ED.cam.z+200},7)}
+function edStep(from,to){
+  if(!from.length)return;
+  ED.sel=new Set();to.push(edSnap());
+  const s=JSON.parse(from.pop()),look=s.look!==(ED.track.theme|0);
+  ED.track.pieces=s.pieces;ED.track.theme=s.look;edApply();if(look)edLook();sfx.click();
+}
+function edUndo(){edStep(ED.undo,ED.redo)}
+function edRedo(){edStep(ED.redo,ED.undo)}
 $('edUndo').addEventListener('click',edUndo);$('edRedo').addEventListener('click',edRedo);
 $('edName').addEventListener('input',()=>{ED.track.name=RL.cleanName($('edName').value)||'Untitled';slotSave()});
 $('edBack').addEventListener('click',()=>{slotSave();toMenu('mine')});
@@ -2599,7 +2608,7 @@ $('edMoveB').addEventListener('click',()=>{if(ED.paste)return;edMove()});
 $('edCopyB').addEventListener('click',()=>{if(edCopy(false))edPaste(false)});
 $('edDelB').addEventListener('click',()=>edDeleteSel());
 $('edDoneB').addEventListener('click',()=>{if(!edCancelPaste()){ED.sel=new Set();edSelChanged()}});
-$('edTheme').addEventListener('change',e=>{edPush();ED.track.theme=+e.target.value|0;edApply();applyTheme(ED.track.theme);buildScenery({minX:ED.cam.x-200,maxX:ED.cam.x+200,minZ:ED.cam.z-200,maxZ:ED.cam.z+200},7)});
+$('edTheme').addEventListener('change',e=>{edPush();ED.track.theme=+e.target.value|0;edApply();edLook()});
 // pointer: left click places (or selects), left-drag with the arrow tool draws a box, middle-drag looks round, right-drag
 // pans, right-click deletes, wheel zooms, Shift + wheel changes the build height; touch: tap places, one finger looks
 // round, two fingers pan and pinch

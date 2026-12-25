@@ -565,3 +565,19 @@ Lowestoft College
 Great Yarmouth College
 Paston College
 Colchester Sixth Form College
+Manchester Metropolitan|Manchester Met
+Liverpool John Moores|John Moores
+University of Sunderland|Sunderland
+Teesside University|Teesside
+University of Bradford|Bradford
+University of Lincoln|Lincoln
+Coventry University|Coventry
+University of Staffordshire|Staffordshire
+Falmouth University|Falmouth
+Southampton Solent University|Solent
+Queen Mary University of London|Queen Mary
+University of Chester|Chester
+University of Worcester|Worcester
+Queen's University Belfast|Queens Belfast
+Ulster University|Ulster
+University of East Anglia|East Anglia

@@ -217,7 +217,8 @@ matches can be decided instantly with the same simulation, up to 6 minutes of pl
 side of the line the fight is on), Quick match and rooms. Keys are rebindable in two sets in the Controls panel
 (`keybinds.js`, saved as `keybinds:lunge-line`): Player 1 WASD, F jump (or Space), G attack; Player 2 arrows, K jump
 (or Numpad 1), L attack (or Numpad 2); playing alone, both sets work at once (move with WASD or the arrows, jump
-with F, Space or K, attack with G or L: a key for each on either hand); P or Esc pauses, M mutes. Touch screens get
+with F, Space or K, attack with G or L: a key for each on either hand); P or Esc pauses, M mutes. Closing How to play ("Got it", P or Esc)
+starts the duel again, unless the pause panel is under it (`closeHelp`). Touch screens get
 left/right on one side and sword up, sword down (hold it to crouch), jump and attack on the other (under the picture
 upright, beside it sideways), hidden once the match is over; local 2P and the tournament's two-person matches need a
 keyboard or two gamepads. Controllers go through [controls.js](../site/controls.md) (`PAD`): `pollPads` turns each player's own (`PAD.seat`)

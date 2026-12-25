@@ -32,6 +32,11 @@ medicine
 scalpel
 beaker
 microscope
+white coat
+Syringe
+--- 30
+latex gloves
+Needle
 
 [gem]
 clogs
@@ -210,7 +215,7 @@ Head magnifier
 Beard cover|beard net
 Sleeve covers
 Nurse's dress|nurse dress
-Nurse uniform|nursing uniform
+Nurse uniform|nursing uniform|uniform
 Nursing pin|nurse pin
 Nurse's cape|nurse cape
 White stockings
@@ -731,3 +736,8 @@ Bandana
 Headscarf
 Kippah
 Hijab
+PPE
+pager|bleep
+name tag|name badge
+flashlight|torch
+bandages|plasters|sticking plaster

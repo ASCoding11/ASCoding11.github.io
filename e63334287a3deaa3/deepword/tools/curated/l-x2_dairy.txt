@@ -615,7 +615,7 @@ Milk tart|melktert
 Bread and butter pudding
 Bread pudding
 Tapioca pudding
-Semolina pudding
+Semolina pudding|semolina
 Sago pudding
 Chocolate pudding
 Butterscotch pudding
@@ -2331,3 +2331,5 @@ AB-mjólk
 Smjör
 Mysingur
 Mysa
+Angel Delight
+Whipped cream|squirty cream

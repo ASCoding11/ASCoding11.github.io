@@ -282,6 +282,7 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **One press skips a scene** (`scene(what happens, 'its slide')` in mine.js): a new press, half a second in at the earliest, because in the air Space is held to rise. The
   second word names its lines in `SR.GIST` (lines.js), and `SR.slide` (story.js) shows those on a dark page until the next press: at most two, only what the next part
   needs, and nothing the goal says anyway. A scene that is only something to look at has none. While the page is up `tick` in main.js takes no steps, so nothing goes on behind it.
+* **Every figure and word of the HUD has a dark plate under it** (`dark` and `plate` in hud.js), the list of keys at the bottom right too: white spray and lit cloud run right behind them in a chase.
 * **What is in the way is moved between two shots.** The Hermit falls wherever it was hit last, which could be right between the hero and the eye afterwards. While the view is on the wall, `tidy()`
   in boil.js sets the wreck down where it always lies after a save point (`h.layAt`), solid from then on, and nobody is left lying where the sea comes in.
 * **A press is never lost.** The fighting code does not ask "was this pressed in this step" but `SR.In.want(action)`: pressed within the last .3 s and not
@@ -344,6 +345,10 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **The Kettle in the air** (`up`, `hit`, `P.ride` in kettle.js, poses in poses.js): its own jump goes `hopA` (driven up), `hopB` (tucked), `hopC` (legs down for the ground) by its speed and by how near the ground is, then
   `thud`. `hopC` is lower in the hips (`p`) so that the soles are at the ground when the body is: with bent legs they were 20 cm above it. A drop off a kerb only takes the pose as it gathers speed. On the hook it is towed (`tow`),
   thrown by a blow it is `fall`, and where a chapter carries it the chapter says how: `P.ride` = `up` (the shaft, `rocket`), `hang`, `fall` (`plunge`). Without that it stood to attention at 180 m.
+* **A blow shows where it came from in the Kettle too** (`shaken` and `struck` in kettle.js). It takes the flier's poses `hitF`, `hitB`, `hitL`, `hitR` with the upper body (`S.reP`, `S.reT`, `S.reK`: there at once,
+  gone in half a second) and is pushed about half a metre. Which blows do that goes by what they are **before** the armour, the difficulty and the help after failures (`raw`: any fist, spanner or claw, and anything else from 12
+  up), or on Easy a spanner showed nothing. Standing still it is moved as somebody who stands (`S.brace`: the walk gets speed 0), so chars.js keeps one foot on the ground and steps with the other; with the walk's own
+  steps both feet slid the whole way. Not while it punches, charges, slams or boils (a blow never takes a move away), and not in a scene, where it has to stay on its mark. Nothing hits Kit on foot.
 * **The dark patch under somebody lies on the ground, not under the boots** (`ht` in kettle.js and foot.js, `P.height` in bird.js): it stays down, widens and loses the shape of the body as they go up, and is gone at 14 m. The ground is `S.gy`, which the hook's tow sets too.
 * **A hook thrown from inside a wall goes through it** (rays that start in a box do not see it): with an arm flung out in a jump the fist can be in the wall beside you, so `throwHook` starts from the chest then, as `rivet` does.
 * **A punch or a dive at something that moves goes along with it** (`recoil`, `under`, `board` in bird.js). A gunboat makes eleven metres a second. Whoever caught her up from astern
@@ -424,6 +429,9 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   other ropes. A man can be shot off his rope, and the fall counts. `tests/ropes.js` tries a thousand landings; run it after touching the cavern.
 * **The Hermit can always be finished.** Every second leg brings it down with its doors open, and so does a rock sent back or a wall. With no legs left
   the furnace boils over by itself: the doors rattle for three seconds and burst open for seven, over and over (`boils` in hermit.js).
+* **The Hermit goes round what stands in the stope** (`standing` and `keepOut` in hermit.js): the timbers along the walls, the containers and the
+  frame of the lift, whose four posts count as one block. With one of them right in front of it, it turns off and walks round (`round`, `side`)
+  instead of marching on the spot, so the lift is cover for a moment and no more. A charge into one ends like a charge into the wall.
 * **Its fire is hit from where it can be seen** (`faced` in hermit.js): fists have to be in front of the open doors, or they clank. So that nobody has to know that, the view leads round to it by itself
   while the machine lies there and nobody touches the view (`lead`), and it lies open for eleven and a half seconds, time enough to walk round.
 * **The winch hook trips it.** The hook flies at the living leg nearest to the middle of the view (`HP.hookAt`), past claws and bow, not at the middle of the machine.

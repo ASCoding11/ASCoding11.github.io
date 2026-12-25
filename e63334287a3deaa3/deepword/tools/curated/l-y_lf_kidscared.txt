@@ -35,6 +35,7 @@ Getting in trouble
 Water
 Being alone
 --- 30
+The vacuum cleaner
 
 [lure]
 Haunted houses
@@ -47,7 +48,6 @@ Bullies
 Vampires
 
 [gem]
-The vacuum cleaner
 An automatic toilet
 The bathtub drain
 Santa Claus
@@ -797,3 +797,12 @@ Killer clowns
 Clown makeup
 Jesters
 Mimes trapped in boxes
+The vacuum cleaner|hoover|the hoover
+Getting lost|losing mum|losing your mum
+The principal|head teacher|headteacher
+The closet|wardrobe|the wardrobe
+The bathtub drain|bath plughole|plughole
+Santa Claus|father christmas
+Flushing the toilet|toilet flush|the toilet flushing|toilet flushing|flushing toilet
+Shots|injections|injection
+Bugs|insects

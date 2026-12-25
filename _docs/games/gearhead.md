@@ -186,7 +186,9 @@ level 4 each kind comes in four of the ten colours (`pickColour`), so a long vis
     Roads are plum with yellow dashes. Both use `polygonOffset`, so they never flicker into the grass beneath on a
     coarse depth buffer. Buildings, houses, trees (some pink blossom), signs and cars use a saturated candy palette.
 - **Play.**
-  - You walk a blocky character (WASD, Shift run, Space jump, E use, drag to look).
+  - You walk a blocky character (WASD, Shift run, Space jump, E use, drag to look). A letter with Cmd or Ctrl is
+    left to the browser, and Cmd lets go of every held key (`T.combo`, `T.cmdKey`), here and in the barn.
+    WASD keep their places on other keyboards (`T.letter`); a new letter key goes in `LETTERS` in `game.js`.
   - Hold E at a bay with a customer car to do the job; the money goes straight to cash. Staff takings go to the cash
     register, which you walk onto to collect.
   - Pads glow on the lot with a price card and a beam: green with a bouncing arrow when you can afford them, orange
@@ -279,6 +281,8 @@ level 4 each kind comes in four of the ten colours (`pickColour`), so a long vis
   - **Lucky customer** (`D.LUCKY`): every 70–130 s of play the next customer is a golden car with a LUCKY tag and
     sparkles. It pays 4x plus a tip of 20 s of what the business earns now (`core.liveRate`, at least $50; the tip
     is its own income source, `tip`), and triples the reputation.
+    The LUCKY and VIP signs come from `M.sign`, which draws each once and shares it. Don't use `M.label` for
+    anything that comes and goes: every call makes a new picture on the graphics card that nothing frees.
   - **Gift box** (`D.GIFT`): after your 3rd car, a box drops on the lot every 45–90 s at one of 8 spots (`L.GIFTS`).
     It stays for 40 s and pays 25 s of what the business earns now (`core.liveRate`, at least $25) when you walk
     into it (`core.openGift`). Neither is sized by lifetime earnings any more, so a new company does not open on a
@@ -622,6 +626,8 @@ level 4 each kind comes in four of the ten colours (`pickColour`), so a long vis
     The start card has the EN / ES switch.
   - `letGo()` lets go of the stick, the look finger and every button when the page is left, hidden or shows an ad.
 - **Layout notes.**
+  - In a window 701 to 1000 px wide (half a Mac screen) the job line and its arrow chip may take two rows (`#jRow`
+    wraps), because beside each other the job was squeezed to a word a line. `_tests/games/gearhead.mjs` checks it.
   - The cash register and its pad sit just off the customer cars' lane (pad at z -21; cars drive in to the bays
     along z -19.2 and out along z -16.8).
   - "YOUR CAR" (`L.HOMECAR`) is clear of the exit lane, so customer cars no longer drive through it. A car called

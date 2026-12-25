@@ -638,3 +638,8 @@ csTimer
 Official SAT Practice
 Ozaria
 Kahoot Kids
+Numbots
+MyMaths
+PhonicsPlay|Phonics Play
+Open University|The Open University
+Times Tables Rock Stars|TT Rockstars|TT Rock Stars

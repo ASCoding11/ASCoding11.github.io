@@ -35,6 +35,7 @@ Olivia
 Ginger
 Laurel
 --- 30
+rose
 
 [lure]
 Forrest
@@ -649,3 +650,4 @@ Shokoufeh|shokufeh
 Ghoncheh|ghonche
 Maehwa|mae-hwa
 Lanhee|lan-hee
+Bryony|briony

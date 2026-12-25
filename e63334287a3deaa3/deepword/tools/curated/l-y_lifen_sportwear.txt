@@ -62,7 +62,7 @@ Neck guard
 Throat guard
 Mouth piece
 Jockstrap|athletic supporter
-Cup|protective cup
+Cup|protective cup|cricket box|box
 Compression leggings
 Compression sleeve
 Arm sleeve
@@ -496,7 +496,7 @@ Foot gear
 Kickboxing gloves
 Bag gloves
 Sparring gloves
-Headguard for boxing
+Headguard for boxing|headguard
 Boxing headgear
 Boxing boots
 Boxing shoes
@@ -614,3 +614,10 @@ Dri-fit shirt
 Under Armour shirt
 Nike shoes
 Jordans|air jordans
+Skis
+Cleats|boots
+Sneakers|trainers|shoes
+Jersey|shirt|top
+Gym uniform|kit
+Riding helmet|Riding hat
+Cricket whites|whites

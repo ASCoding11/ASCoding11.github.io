@@ -121,7 +121,7 @@ and axe, Shears, Ember (thrown; bursts, blasts people back and breaks felt and p
 lays up to 22 felt along its path), Honey bun (+8 HP), Bow + 8 arrows, Arrows ×8 and the Feather pillow (bow and
 pillow are lost when knocked out; `owned` in `SHOP` stops buying a second), and three team upgrades (Faster forge,
 Sharp blades +1, Healing glade). Respawn 5 s after a knockout while your bed stands; afterwards a knockout is final.
-Alone, the match clock (`nowMs`) stands still while paused. At 9:00 (`BELL_S`) the morning bell breaks every bed. Last team with anyone left wins; if more than one is still in
+Alone, the match clock (`nowMs`) stands still while paused. The stall doesn't open over the pause screen (`openShop`). At 9:00 (`BELL_S`) the morning bell breaks every bed. Last team with anyone left wins; if more than one is still in
 at sunrise, 12:00 (`SUN_S`, with a warning a minute before), the host ends the match with `sunriseWinner()`: most
 sleepers not out, then knockouts + finals × 2 + beds × 3, and a draw if that's tied too (the round record gets
 `why: 'sun'`). Bridging works the block-game way (sneak to the edge, look down at the side of the block you stand
@@ -212,3 +212,9 @@ island is worn.
 `pointercancel`, and the stick lets go after a fifth of a block.
 
 What the host says about a round (teams, bots, scores) is checked first: `onRound` and `cleanScores`.
+
+**Spanish:** the page's words are in `es.js` (loaded in the head after `lang.js`); text built in code goes through
+`LT(en, vars)`. Player and sleeper names, the bed row and the respawn countdown carry `data-noi18n`. The knockout messages are
+split by the name tags, so `es.js` holds each piece on its own (" knocked ", "into the clouds"), and a second one ending in
+" ·" for a final knockout: a new message needs both. Team names are written out per team, because the parts a `{name}` pattern
+catches aren't translated.

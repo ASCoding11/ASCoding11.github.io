@@ -43,3 +43,9 @@ Payne Stewart
 Lydia Ko
 Old Tom Morris
 Lexi Thompson
+
+[add]
+Sam Snead
+Seve Ballesteros|seve
+Colin Montgomerie|monty
+Robert MacIntyre|bob macintyre|bob mcintyre

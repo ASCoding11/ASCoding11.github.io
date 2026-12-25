@@ -1402,6 +1402,7 @@ Bandai Super Vision 8000|super vision 8000|supervision 8000
 Analogue 3D|analog 3d
 32X|sega 32
 C64 Mini|mini commodore 64
+zx spectrum|sinclair
 
 
 [drop]

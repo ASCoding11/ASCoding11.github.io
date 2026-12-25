@@ -75,3 +75,4 @@ Garden centre
 Beach|Seaside|the seaside
 Movie theater|Cinema
 Bowling alley|bowling
+Outdoor centre|outdoor center|outdoor education centre|activity centre

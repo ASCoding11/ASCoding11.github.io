@@ -43,3 +43,6 @@ Hideki Matsui
 Catfish Hunter
 Bucky Dent
 Goose Gossage
+
+[add]
+Goose Gossage|rich gossage

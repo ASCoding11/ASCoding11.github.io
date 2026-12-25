@@ -70,9 +70,12 @@ export default {
     'the duel goes on after you close How to play with Escape': async t => {
       await start(t, '#mBot'); await t.press('#helpBtn'); t.check(await t.seen('#help'), 'the ? button shows no help'); await t.key('Escape'); await t.run(300); t.check(!await t.seen('#help'), 'Escape does not close the help'); const at = () => t.eval(() => __ll.G.S.t), a = await at(); await t.run(1000);
       t.check(await at() > a + 30 || await t.seen('#pause'), 'the duel stands still after closing the help with Escape, and nothing says it is paused');
+      await t.press('#helpBtn'); await t.key('p'); await t.run(300); const b = await at(); await t.run(1000); t.check(await at() > b + 30, 'the duel stands still after closing the help with P');
+      await t.key('p'); t.check(await t.seen('#pause'), 'P does not pause'); await t.press('#helpBtn'); await t.key('Escape'); await t.run(300); const c = await at(); await t.run(600);
+      t.check(await t.seen('#pause') && await at() === c, 'closing the help over the pause screen loses the pause screen or starts the duel');
+      await t.key('p'); await t.run(1000); t.check(!await t.seen('#pause') && await at() > c + 30, 'P does not go on after the help was open over the pause screen');
     },
   },
-  known: [{ test: 'the duel goes on after you close How to play with Escape', has: 'nothing says it is paused', bug: 'closing How to play with Escape or P leaves the duel frozen' }],
   online: {
     join: async (t, room) => { await t.page.fill('#name', t.uid.slice(0, 8)); await t.page.fill('#room', room); await t.press('#joinRoom'); await t.needs(() => !document.querySelector('#lobby').hidden && __ll.Net.refs, 15000, 'could not get into the room: ' + await t.text('#netMsg')); },
     players: () => 1 + [...__ll.Net.others.keys()].filter(k => __ll.Net.live(k)).length,
