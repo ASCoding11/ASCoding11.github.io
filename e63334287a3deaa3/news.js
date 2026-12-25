@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.60', title: 'Map rotation in Spanish', kind: 'fix',
+     tags: ['Props vs Hunters'], items: [
+      'In Spanish, the "Rotate" map choice in Props vs Hunters\' match settings now says "Rotar", like the maps next to it.']},
     {date: '2026-12-25', version: '2.233.59', title: 'Key hints in Spanish', kind: 'fix',
      tags: ['Props vs Hunters', 'Sandspike', 'Gridpop', 'Melon Merge'], items: [
       'In Spanish, key hints that list more than one key now read all the way through: "CLIC IZQ. · E" in Props vs Hunters, "Espacio · E" in Sandspike, and the same in Gridpop, Melon Merge and Rimshot.']},

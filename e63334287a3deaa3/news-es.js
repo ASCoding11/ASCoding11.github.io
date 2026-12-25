@@ -7,6 +7,8 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Map rotation in Spanish": "Rotación de mapas en español",
+    "In Spanish, the \"Rotate\" map choice in Props vs Hunters' match settings now says \"Rotar\", like the maps next to it.": "En español, la opción de mapa \"Rotate\" de los ajustes de partida de Props vs Hunters ahora dice \"Rotar\", como los mapas de al lado.",
     "Key hints in Spanish": "Teclas en español",
     "In Spanish, key hints that list more than one key now read all the way through: \"CLIC IZQ. · E\" in Props vs Hunters, \"Espacio · E\" in Sandspike, and the same in Gridpop, Melon Merge and Rimshot.": "En español, las indicaciones con más de una tecla ya se leen enteras: \"CLIC IZQ. · E\" en Props vs Hunters, \"Espacio · E\" en Sandspike, y lo mismo en Gridpop, Melon Merge y Rimshot.",
     "Hotspot: screen readers name the globe in Spanish": "Hotspot: los lectores de pantalla nombran el globo en español",
