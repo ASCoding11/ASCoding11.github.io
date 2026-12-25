@@ -7,6 +7,19 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "3D games tell you when a browser can't draw 3D": "Los juegos 3D te avisan cuando un navegador no puede dibujar en 3D",
+    "If your browser can't draw 3D, a 3D game now says so and points you to games that work, where it used to show a menu with buttons that did nothing": "Si tu navegador no puede dibujar en 3D, un juego 3D ahora te lo dice y te lleva a juegos que sí funcionan; antes mostraba un menú con botones que no hacían nada",
+    "A shorter menu and a fuller About page": "Un menú más corto y una página Acerca de más completa",
+    "The top menu is shorter: Web Development Projects is now Web Apps, and the Marketplace moved to the home page's footer": "El menú de arriba es más corto: Web Development Projects ahora es Web Apps, y el Marketplace pasó al pie de la página de inicio",
+    "The About page now covers the games, Explore and Canvas Wrapped": "La página Acerca de ahora incluye los juegos, Explore y Canvas Wrapped",
+    "Hype Cycle Exchange: the daily round summary and the ticker now show the same change for each stock": "Hype Cycle Exchange: el resumen de cada ronda diaria y la cinta ahora muestran el mismo cambio para cada acción",
+    "A note by your name in Online reminds you that everyone can see it": "Una nota junto a tu nombre en En línea te recuerda que todos pueden verlo",
+    "Putt Putt: on the green sooner": "Putt Putt: antes en el green",
+    "Putt Putt": "Putt Putt",
+    "The menu is ready about twice as fast, and the garden is set out behind it while you pick a course.": "El menú está listo más o menos el doble de rápido, y el jardín se monta detrás mientras eliges un campo.",
+    "The next hole is made while your score is up, so it appears without a hitch.": "El siguiente hoyo se prepara mientras ves tu resultado, así que aparece sin tirones.",
+    "The garden is lighter to draw and looks the same.": "El jardín cuesta menos de dibujar y se ve igual.",
+    "On a slow computer the ball rolls at its normal speed instead of in slow motion.": "En un ordenador lento, la bola rueda a su velocidad normal en vez de ir a cámara lenta.",
     "The sign-in reminder waits until you've played": "El aviso para iniciar sesión espera hasta que hayas jugado",
     "The sign-in reminder no longer pops up when you arrive. It waits until you've played something.": "El aviso para iniciar sesión ya no aparece al llegar. Espera hasta que hayas jugado algo.",
     "A new Jump to the games button at the top of the games page skips straight down to the games.": "Un nuevo botón Ir a los juegos, arriba en la página de juegos, baja directo a los juegos.",

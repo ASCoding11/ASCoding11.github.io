@@ -117,6 +117,21 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.232.4', title: '3D games tell you when a browser can\'t draw 3D', kind: 'fix',
+     items: [
+      'If your browser can\'t draw 3D, a 3D game now says so and points you to games that work, where it used to show a menu with buttons that did nothing']},
+    {date: '2026-12-25', version: '2.232.3', title: 'A shorter menu and a fuller About page', kind: 'fix',
+     items: [
+      'The top menu is shorter: Web Development Projects is now Web Apps, and the Marketplace moved to the home page\'s footer',
+      'The About page now covers the games, Explore and Canvas Wrapped',
+      'Hype Cycle Exchange: the daily round summary and the ticker now show the same change for each stock',
+      'A note by your name in Online reminds you that everyone can see it']},
+    {date: '2026-12-25', version: '2.232.2', title: 'Putt Putt: on the green sooner', kind: 'fix',
+     tags: ['Putt Putt'], items: [
+      'The menu is ready about twice as fast, and the garden is set out behind it while you pick a course.',
+      'The next hole is made while your score is up, so it appears without a hitch.',
+      'The garden is lighter to draw and looks the same.',
+      'On a slow computer the ball rolls at its normal speed instead of in slow motion.']},
     {date: '2026-12-25', version: '2.232.1', title: 'The sign-in reminder waits until you\'ve played', kind: 'fix',
      items: [
       'The sign-in reminder no longer pops up when you arrive. It waits until you\'ve played something.',
