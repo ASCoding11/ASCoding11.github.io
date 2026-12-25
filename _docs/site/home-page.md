@@ -27,12 +27,22 @@ an inline SVG drawing, a plain silhouette in one colour (`--shape`): an F1 car, 
 stock-chart tile (its green and red lines are the only colour). The outline the air sees is the drawing itself:
 every path marked `data-air`, each filled onto the grid on its own, so overlapping pieces just join and parts
 thinner than a grid cell (the satellite's boom and dish) don't stop the air. `DEFS` holds each shape's viewBox size,
-its width on a big screen and its turn (keep the satellite's `rot` in step with its `<g>` rotate). The wind crosses
+its width on a big screen, its turn (keep the satellite's `rot` in step with its `<g>` rotate) and `ins`, how far the
+drawing sits inside its own box on each side (re-measure it when a drawing changes). The wind crosses
 the screen at 0.34 of its width a second (270 to 540 px a second; `U0`, the speed per step, is 0.12, and the steps
 per second make up the rest). The shapes can be dragged with a mouse or a finger, or moved with the arrow keys
 (Shift for bigger steps), and the air bends round them; a moving shape pushes the air. On wide screens the tunnel
-fills the hero behind the text, its lines dim behind the text, and a shape can't be dropped on the text (`keep`); on
-screens up to 860 px wide, or taller than they are wide, it is a band under the text. The two small buttons put the
+fills the hero behind the text, its lines dim behind the text, and a shape can't be dropped on the text; on
+screens up to 860 px wide, or taller than they are wide, it is a band under the text. **Where a shape may go**
+(`clamp()`; changed 25 December 2026): the text has one rectangle for each of its lines (`keeps`: the name, the line
+under it and the row of buttons, each as wide as what it shows, measured with a Range by `inked()`, because the
+paragraph's own box is as wide as the name), and a shape is held by its drawing (`ins`), not by its box. Until then
+there was a single box round the whole text block, as wide as the name, so the space to the right of the buttons and
+of the line under the name was closed to the shapes for no reason anyone could see, and the satellite stopped a
+fifth of its height short of everything. `keep`, that single box, is still what the starting layout goes by, so the
+shapes start where they did. A shape that lands on the text moves to the nearest free spot (`_tests` has no test
+for it; a quick check is to move the satellite with Shift and the arrow keys up the right-hand side: it should stop
+just under the name). The two small buttons put the
 shapes back and pause the wind. It starts once the hero text's fonts are in (or after 1.5 seconds with whatever font
 is showing; if a font arrives later and moves the text, the tunnel is laid out again), not when the whole page has
 loaded, so the pictures further down never hold it up on a slow connection. To stay smooth on slow computers the

@@ -729,10 +729,13 @@ body:not(:has(.hero)) .hm-film{display:none}
   /* ---------- shapes: each drawing's size (its viewBox), its width on a big screen, and its turn ---------- */
   // The outline the air sees is the drawing itself: every path marked data-air, each filled on its own (so pieces
   // that overlap simply join). Parts thinner than a grid cell, like the satellite's boom, don't stop the air.
+  // ins: how far the drawing itself sits inside that box (left, top, right, bottom, as shares of its width and
+  // height; the satellite, turned, leaves a fifth of its box empty above and below). clamp() goes by the drawing,
+  // so a shape stops where it is seen to touch, not where its empty box does.
   var DEFS={
-    car:{vw:240,vh:48,base:296,rot:0},
-    sat:{vw:220,vh:120,base:214,rot:-13},
-    box:{vw:110,vh:110,base:104,rot:0}
+    car:{vw:240,vh:48,base:296,rot:0,ins:[0.01,0.055,0.016,0.04]},
+    sat:{vw:220,vh:120,base:214,rot:-13,ins:[0.06,0.19,0.052,0.21]},
+    box:{vw:110,vh:110,base:104,rot:0,ins:[0.063,0.063,0.063,0.063]}
   };
   var shapes=[];
   [].forEach.call(root.querySelectorAll('[data-shape]'),function(el){
@@ -747,7 +750,8 @@ body:not(:has(.hero)) .hm-film{display:none}
   var tau0=0.56,SMAG=0,WA=6/9,WD=6/36;
   var E=new Float32Array(9),T9=new Float32Array(9);     // the undisturbed wind, and a scratch cell
   var mcv=document.createElement('canvas'),mctx=null;
-  var keep=null;                                         // the text's rectangle, in px inside the tunnel (lines dim behind it)
+  var keep=null;                                         // the whole text block's rectangle, in px inside the tunnel (the starting layout goes by it)
+  var keeps=[],KR=new Float32Array(0);                   // one rectangle for each line of it (the name, the line under it, the buttons): lines dim behind them and shapes stay out
 
   function eq(out,rho,u,v){
     var u2=1.5*(u*u+v*v),a=rho/9,b=rho/36,p=u+v,m=u-v;
@@ -948,10 +952,9 @@ body:not(:has(.hero)) .hm-film{display:none}
   }
   function bucket(sp){return sp<0.3?0:sp<0.55?1:sp<0.82?2:sp<1.13?3:sp<1.27?4:sp<1.42?5:6}
   function draw(){
-    var per=Math.floor(CAP/lines),j,k,c,o,x,y,px,py,bk,al,q,P,last,X=A.x,Y=A.y,AG=A.a,SP=A.s,BR=A.b,fade,kx0,ky0,kx1,ky1,d,e,ph,pj;
+    var per=Math.floor(CAP/lines),j,k,c,o,x,y,px,py,bk,al,q,P,last,X=A.x,Y=A.y,AG=A.a,SP=A.s,BR=A.b,fade,d,dd,ki,kn=KR.length,e,ph,pj;
     var fadeA=maxAge*0.78,fadeB=1/(maxAge*0.22),inL=1/46,inR=1/60,edge=1/26,itail=1/TAIL,pk=1-PBASE;
     for(q=0;q<NC*NA;q++)paths[q]=null;
-    if(keep){kx0=keep.x0;ky0=keep.y0;kx1=keep.x1;ky1=keep.y1}
     for(j=0;j<lines;j++){
       o=j*per;c=cnt[j];last=-1;pj=clock+phase[j];
       px=(X[o]-0.5)*s;py=(Y[o]-0.5)*s;
@@ -963,8 +966,9 @@ body:not(:has(.hero)) .hm-film{display:none}
         if(x<46)fade*=x*inL;if(x>W-60)fade*=(W-x)*inR;
         if(y<26)fade*=y*edge;else if(y>H-26)fade*=(H-y)*edge;
         e=AG[o+k];if(e>fadeA)fade*=1-(e-fadeA)*fadeB;
-        if(keep){
-          d=Math.max(kx0-x,x-kx1,ky0-y,y-ky1);                       // below 0 inside the text's box
+        if(kn){
+          d=1e9;
+          for(ki=0;ki<kn;ki+=4){dd=Math.max(KR[ki]-x,x-KR[ki+2],KR[ki+1]-y,y-KR[ki+3]);if(dd<d)d=dd}   // below 0 inside a line of the text
           if(d<0)fade*=KD;else if(d<70)fade*=KD+(1-KD)*(d/70);
         }
         ph=(pj-e)%PER;                                                 // the bright streaks ride along with the air
@@ -993,6 +997,13 @@ body:not(:has(.hero)) .hm-film{display:none}
   }
 
   /* ---------- layout ---------- */
+  // the rectangle round what an element shows (its words and buttons), not round the element: a paragraph is as wide
+  // as the whole text block however short its line is
+  function inked(el){
+    var b=null;
+    try{var rg=document.createRange();rg.selectNodeContents(el);b=rg.getBoundingClientRect()}catch(e){}
+    return b&&b.width>1&&b.height>1?b:el.getBoundingClientRect();
+  }
   var ready=false,gone=false,steps=0,warm=0,pre=0,RATE=60,rate0=60,info={};
   root._aero=info;     // the numbers, for a look in the browser's console
   function layout(){
@@ -1003,10 +1014,23 @@ body:not(:has(.hero)) .hm-film{display:none}
     nx=Math.ceil(W/s)+2;ny=Math.ceil(H/s)+2;
     alloc();
     tune();
-    // the text's box, when the wind runs behind it (wide screens): lines dim there and the shapes stay out of it
-    keep=null;
+    // the text, when the wind runs behind it (wide screens): lines dim behind it and the shapes stay out of it. Each
+    // line of the text has its own rectangle, as wide as its words: the name is far wider than the two lines under
+    // it, so one box round all three kept the shapes out of the empty space beside the buttons.
+    keep=null;keeps=[];
     var c=copy.getBoundingClientRect(),x0=c.left-r.left-22,y0=c.top-r.top-22,x1=c.right-r.left+26,y1=c.bottom-r.top+24;
-    if(x1>40&&y1>40&&x0<W-40&&y0<H-40)keep={x0:x0,y0:y0,x1:x1,y1:y1};
+    if(x1>40&&y1>40&&x0<W-40&&y0<H-40){
+      keep={x0:x0,y0:y0,x1:x1,y1:y1};
+      [].forEach.call(copy.children,function(el){
+        var b=inked(el),low=0;
+        if(!b||b.width<2||b.height<2)return;
+        if(el.classList.contains('hero-title'))low=(parseFloat(getComputedStyle(el).fontSize)||0)*0.1;   // the g hangs below the name's own box
+        keeps.push({x0:Math.max(x0,b.left-r.left-22),y0:Math.max(y0,b.top-r.top-22),x1:Math.min(x1,b.right-r.left+26),y1:Math.min(y1,b.bottom-r.top+low+(low?10:24))});
+      });
+      if(!keeps.length)keeps.push(keep);
+    }
+    KR=new Float32Array(keeps.length*4);
+    keeps.forEach(function(k,i){KR[i*4]=k.x0;KR[i*4+1]=k.y0;KR[i*4+2]=k.x1;KR[i*4+3]=k.y1});
     place();
     // viscosity from the Reynolds number on a typical shape height
     var L=0;shapes.forEach(function(sh){L+=Math.min(sh.w,sh.h)*0.8});L=L/Math.max(1,shapes.length)/s;
@@ -1052,20 +1076,28 @@ body:not(:has(.hero)) .hm-film{display:none}
       clamp(sh);sh.px=sh.x;sh.py=sh.y;sh.vx=sh.vy=0;sh.moved=true;show(sh);
     });
   }
+  // Keeps a shape in the tunnel and off the text. It goes by the drawing (DEFS ins), and by each line of the text
+  // (keeps): a shape on the text moves to the nearest free spot, which may be beside one line and under another.
   function clamp(sh){
-    var hw=sh.w/2,hh=sh.h/2,m=6;
-    sh.x=Math.max(hw+m,Math.min(W-hw-m,sh.x));sh.y=Math.max(hh+m,Math.min(H-hh-m,sh.y));
-    if(keep){       // out of the text's box, by the shortest way
-      var ox=Math.min(sh.x+hw-keep.x0,keep.x1-(sh.x-hw)),oy=Math.min(sh.y+hh-keep.y0,keep.y1-(sh.y-hh));
-      if(ox>0&&oy>0){
-        var right=keep.x1+hw,down=keep.y1+hh,left=keep.x0-hw,up=keep.y0-hh,best=Infinity,bx=sh.x,by=sh.y;
-        if(right<=W-hw-m&&right-sh.x<best){best=right-sh.x;bx=right;by=sh.y}
-        if(down<=H-hh-m&&down-sh.y<best){best=down-sh.y;bx=sh.x;by=down}
-        if(left>=hw+m&&sh.x-left<best){best=sh.x-left;bx=left;by=sh.y}
-        if(up>=hh+m&&sh.y-up<best){best=sh.y-up;bx=sh.x;by=up}
-        sh.x=bx;sh.y=by;
+    var hw=sh.w/2,hh=sh.h/2,m=6,g=sh.def.ins,L=hw-g[0]*sh.w,T=hh-g[1]*sh.h,R=hw-g[2]*sh.w,B=hh-g[3]*sh.h;
+    var xa=L+m,xb=W-R-m,ya=T+m,yb=H-B-m,i,j,k,e=0.01;
+    sh.x=Math.max(xa,Math.min(xb,sh.x));sh.y=Math.max(ya,Math.min(yb,sh.y));
+    function hit(x,y){
+      for(var q=0;q<keeps.length;q++){var t=keeps[q];if(x+R>t.x0+e&&x-L<t.x1-e&&y+B>t.y0+e&&y-T<t.y1-e)return true}
+      return false;
+    }
+    if(!keeps.length||!hit(sh.x,sh.y))return;
+    var xs=[sh.x],ys=[sh.y],best=Infinity,bx=sh.x,by=sh.y,dx,dy,dd;
+    for(i=0;i<keeps.length;i++){k=keeps[i];xs.push(k.x1+L,k.x0-R);ys.push(k.y1+T,k.y0-B)}
+    for(i=0;i<xs.length;i++){
+      if(xs[i]<xa-e||xs[i]>xb+e)continue;
+      for(j=0;j<ys.length;j++){
+        if(ys[j]<ya-e||ys[j]>yb+e||hit(xs[i],ys[j]))continue;
+        dx=xs[i]-sh.x;dy=ys[j]-sh.y;dd=dx*dx+dy*dy;
+        if(dd<best){best=dd;bx=xs[i];by=ys[j]}
       }
     }
+    sh.x=bx;sh.y=by;
   }
   function show(sh){
     sh.el.style.width=sh.w+'px';sh.el.style.height=sh.h+'px';
