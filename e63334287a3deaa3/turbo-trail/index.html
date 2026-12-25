@@ -110,6 +110,12 @@ h1 span{color:var(--hot);display:block}
 .swatches{display:flex;gap:6px;flex-wrap:wrap}
 .swatches button{width:28px;height:28px;border-radius:50%;border:3px solid var(--ink);padding:0;box-shadow:0 2px 0 var(--ink)}
 .swatches button[aria-pressed="true"]{outline:3px solid var(--violet);outline-offset:2px}
+@media (pointer:coarse){   /* one row, however narrow the phone; a tap just above or below a dot still counts */
+  .swatches{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,30px);gap:4px;justify-content:space-between;max-width:350px}
+  .swatches button{position:relative;width:auto;height:auto;min-height:0;aspect-ratio:1}
+  .swatches button::after{content:'';position:absolute;inset:-12px -5px}
+  .swatches button[aria-pressed="true"]{outline-offset:0}
+}
 .roomrow{display:flex;gap:10px;margin-top:10px}
 .roomrow .field{flex:1}
 .solo{display:grid;grid-template-columns:1fr 1fr;gap:10px}

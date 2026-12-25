@@ -156,3 +156,6 @@ escaper and the usual confetti. An outfit is five vertex-coloured meshes on the 
 calls than the plain escaper's eleven), so the hit box, speed and jump are unchanged, and what the page attaches to
 the escaper (the lantern's glow) is left as it is. Everyone else's page only adds `captains.js`, as every hidden
 wardrobe does.
+
+**Colour dots on a phone (December 2026):** the ten dots share one row at any width (a grid), and a tap up to 12 px above or
+below a dot counts.
