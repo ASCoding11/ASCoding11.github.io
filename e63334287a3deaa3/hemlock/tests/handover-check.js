@@ -144,8 +144,9 @@ function inPage() {
     H.timer = setInterval(() => { if (!H.took) return; H.log.push({ t: (Date.now() - H.took) / 1000, steps, tried, cost: H.cost ? Object.assign({}, cost) : undefined, phase: M.phase, b: H.look(), bad: bots().filter(c => ![c.pos.x, c.pos.y, c.pos.z, c.yaw, c.hp].concat(c.alive && c.ai ? [c.ai.gx, c.ai.gz, c.ai.skill] : []).every(N)).map(c => c.id) }); }, 100);
   };
   // is every bot's memory whole (nothing missing that a new one has, nothing undefined, no number that isn't one)?
+  // (watchHit and patchHit copy lastHitT, which a bot nobody has hit yet doesn't have; they are only ever compared with it)
   H.memory = () => { const keys = H.fresh(), out = []; const odd = (v, at, d) => { if (v === undefined || typeof v === 'number' && Number.isNaN(v)) out.push(at + '=' + v); else if (d < 2 && v && typeof v === 'object' && !v.isChar && !v.isAnimal && /^(Object|Array|Vector3)$/.test(v.constructor && v.constructor.name)) for (const k of Object.keys(v)) odd(v[k], at + '.' + k, d + 1); };
-    for (const c of bots()) { if (!c.owned) out.push(c.id + ' not owned'); if (!c.ai) { out.push(c.id + ' no ai'); continue; } for (const k of keys) if (!(k in c.ai)) out.push(c.id + ' lacks ' + k); for (const k of Object.keys(c.ai)) odd(c.ai[k], c.id + '.' + k, 0); if (c.belt.length !== 4 || c.belt.some(s => s === undefined || s && !(HK.ITEMS[s.type] && s.n > 0))) out.push(c.id + ' belt'); } return out.slice(0, 20); };
+    for (const c of bots()) { if (!c.owned) out.push(c.id + ' not owned'); if (!c.ai) { out.push(c.id + ' no ai'); continue; } for (const k of keys) if (!(k in c.ai)) out.push(c.id + ' lacks ' + k); for (const k of Object.keys(c.ai)) if (!(c.ai[k] === undefined && (k === 'watchHit' || k === 'patchHit'))) odd(c.ai[k], c.id + '.' + k, 0); if (c.belt.length !== 4 || c.belt.some(s => s === undefined || s && !(HK.ITEMS[s.type] && s.n > 0))) out.push(c.id + ' belt'); } return out.slice(0, 20); };
 }
 
 /* ---- two pages in one match ---- */

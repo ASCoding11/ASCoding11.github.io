@@ -147,9 +147,10 @@ every step. The order of the list matters more than anything in it.
   first (a few seconds). For as long as it needn't leave them be (`freed`) it doesn't sit and watch them either, and
   others already on them don't put it off, as they do any bot that wasn't called (`CROWD` in `Choose.T`): Normal sends
   two and Hard three on purpose.
-- **A fight over a crate:** a keeper that sees two or more others fighting within 14 m of a crate circles it at 24 m
-  instead of walking in between them, and goes in once it has seen no such fight for 2.5 seconds (`foughtOver`,
-  `ai.crowdT`, `MIND.CROWDED`). It only starts this from 18 to 40 m away (28 m by night). Not on Easy.
+- **A fight over a crate:** a keeper on its way to a crate that sees two or more others fighting within 14 m of it holds
+  back for a few seconds, circling at 24 m until it has seen no such fight for 2.5 seconds (`foughtOver`, `ai.crowdT`,
+  `MIND.CROWDED`). It only starts this from 18 to 40 m away (28 m by night), and not on Easy. Fighting comes first in
+  the tree, so a keeper that has gone a minute without a fight joins in instead: that is meant.
 - **Tests:** `node e63334287a3deaa3/hemlock/tests/choose-check.js` checks `choose.js` in plain node, in seconds. `node
   e63334287a3deaa3/hemlock/tests/brain-check.js scenes|matches|player|duels|cost [levels] [how many]` plays staged
   scenes and whole matches in a browser (`GAME=<folder>` for another copy, `ONLY=patchrush` for one scene). Run both
