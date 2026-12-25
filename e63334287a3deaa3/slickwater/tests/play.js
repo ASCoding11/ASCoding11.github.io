@@ -5,6 +5,7 @@
  *   OUT=/tmp/shots/a_ W=960 H=540 node tests/play.js my.js  pictures go to /tmp/shots/a_<name>.jpg
  *   TOUCH=1 W=844 H=390 …  a phone on its side · Q=low|medium|high · LIVE=1 the game's own loop runs too (slow here) · PORT=8972 · LANG=es
  *
+ *   WS=$(cat ws)  uses a browser that is already open (tests/browser.js), which keeps the shaders it has built: a second script is ready much sooner
  *   INIT=file.js  runs in the page before anything else does (a counter, a stand-in)
  *
  * The script is the inside of an async function with: p (the Playwright page), shot(name), ev(fn, arg) (runs fn in the page), log(...), ok(what, test).
@@ -14,7 +15,7 @@
  */
 const { chromium } = require('playwright'), fs = require('fs'), E = process.env, OUT = E.OUT || '/tmp/play_';
 (async () => {
-  const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--enable-angle-features=enableParallelCompileAndLink'] }), touch = !!E.TOUCH, bad = [], errs = [], t0 = Date.now();
+  const b = E.WS ? await chromium.connect(E.WS) : await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--enable-angle-features=enableParallelCompileAndLink'] }), touch = !!E.TOUCH, bad = [], errs = [], t0 = Date.now();
   const c = await b.newContext({ viewport: { width: +(E.W || 960), height: +(E.H || 540) }, hasTouch: touch, isMobile: touch }), p = await c.newPage();
   p.on('pageerror', e => errs.push('PAGE ' + e.stack)); p.on('requestfailed', r => errs.push('FAILED ' + r.url())); p.on('response', r => { if (r.status() >= 400) errs.push(r.status() + ' ' + r.url()); });
   p.on('console', m => { if (m.type() === 'error' || m.type() === 'warning' && !/GPU stall|GL Driver Message|swiftshader|deprecat/i.test(m.text())) errs.push(m.type() + ' ' + m.text().slice(0, 600)); });
