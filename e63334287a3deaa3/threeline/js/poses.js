@@ -23,6 +23,8 @@
     // OFF THE LINE. push: the last of the ground · rise: opened out, going up · float: the breath at the top, gathered · fall, fall2: the long way down · reach: feet out for the ground
     push: { back: [-8, 0, 0], head: [-10, 0, 0], armL: arm([.46, -.10, .88], [.20, .55, .81], [.2, .7, .68], [-.6, -.2, .5], 10), armR: arm([-.56, -.52, -.64], [-.34, -.86, -.36], [-.3, -.9, -.2], [.4, -.2, -.8], 0), l: leg([.08, -.62, .78], [.02, -.90, -.44], [.02, -.7, .7]), r: leg([-.07, -.95, -.30], [-.02, -.93, -.37], [-.02, -.97, -.2]) },
     rise: { back: [-18, 0, 0], head: [-14, 0, 0], armL: arm([.80, .44, -.40], [.74, .66, -.10], [.6, .78, .1], [.2, -.5, .8], 16), armR: arm([-.90, .16, -.40], [-.86, .46, -.10], [-.7, .7, .1], [-.2, -.5, .8], 10), l: leg([.10, -.90, .42], [.02, -.82, -.57], [.04, -.95, -.2]), r: leg([-.10, -.92, -.38], [-.03, -.80, -.60], [-.04, -.86, -.5]) },
+    // stride: rise when he jumps off a run: the leg he drove with still leads, the one he left the ground with trails, the arms go the other way about
+    stride: { back: [2, -12, 0], head: [-6, 8, 0], armL: arm([.52, -.56, -.64], [.30, -.86, .40], [.2, -.7, .68], [-.8, -.2, .2], 4), armR: arm([-.34, -.30, .89], [.04, .46, .89], [.1, .7, .7], [.9, .1, .1], 10), l: leg([.08, -.16, .98], [.02, -.93, -.36], [.02, -.8, .6]), r: leg([-.08, -.62, -.78], [-.03, -.36, -.93], [-.03, -.8, -.6]) },
     float: { back: [16, 6, 0], head: [-6, 0, 0], armL: arm([.74, -.34, .58], [.26, .30, .92], [.2, .5, .85], [-.5, -.6, .4], 8), armR: arm([-.80, -.42, -.42], [-.70, -.10, .70], [-.55, .1, .83], [-.1, -.9, .1], 6), l: leg([.18, -.36, .92], [.06, -.96, -.26], [.05, -.8, .5]), r: leg([-.18, -.70, .69], [-.05, -.80, -.60], [-.05, -.9, .2]) },
     fall: { back: [8, 8, 3], head: [-6, -6, 0], armL: arm([.70, -.30, .64], [.22, .62, .75], [.2, .8, .5], [-.5, -.6, .5], 8), armR: arm([-.78, .22, -.58], [-.66, .74, .10], [-.5, .84, .2], [-.1, -.6, .8], 14), l: leg([.18, -.86, -.48], [.06, -.42, -.90], [.04, -.7, -.7]), r: leg([-.18, -.46, .87], [-.07, -.93, -.36], [-.05, -.8, .5]) },
     fall2: { back: [14, -4, -2], head: [-10, 4, 0], armL: arm([.84, .14, -.10], [.56, .78, .28], [.4, .85, .35], [.0, -.6, .8], 14), armR: arm([-.84, -.12, .20], [-.52, .52, .68], [-.4, .7, .6], [.2, -.6, .7], 8), l: leg([.18, -.72, .66], [.06, -.86, -.50], [.05, -.8, .3]), r: leg([-.18, -.90, .38], [-.06, -.62, -.78], [-.04, -.86, -.4]) },
@@ -57,7 +59,7 @@
   };
   // the same shapes the other way round, for the other hand on the line: 'down_' is 'down' in a mirror
   function flipA(a) { var o = {}; for (var k in a) o[k] = Array.isArray(a[k]) ? [-a[k][0], a[k][1], a[k][2]] : a[k]; return o; }
-  S.TWO = ['down', 'low', 'up', 'push', 'rise', 'float', 'fall', 'fall2', 'sky', 'reach', 'kite', 'zip'];
+  S.TWO = ['down', 'low', 'up', 'push', 'rise', 'stride', 'float', 'fall', 'fall2', 'sky', 'reach', 'kite', 'zip'];
   S.TWO.forEach(function (n) { var d = DEF[n], o = DEF[n + '_'] = { p: d.p, arm: d.arm, l: flipA(d.r), r: flipA(d.l) }; ['back', 'head'].forEach(function (k) { if (d[k]) o[k] = [d[k][0], -d[k][1], -d[k][2]]; }); if (d.armL) { o.armL = flipA(d.armR); o.armR = flipA(d.armL); } });
   var FING = /^(thumb|index|middle|ring|pinky)_/, V = function (a) { return new T.Vector3(a[0], a[1], a[2]).normalize(); };
 
