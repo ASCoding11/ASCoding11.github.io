@@ -1093,17 +1093,18 @@
     if (adOpen()) return;                                                         // so does a rewarded ad
     if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
     if (T.combo(e)) return;                                                       // Cmd+C is the browser's, not the crew's
-    if (dv.isOpen()) { if (dv.key(e)) { e.preventDefault(); return; } if (e.key !== 'm' && e.key !== 'M') return; }
+    var k = T.letter(e, 'wscm');
+    if (dv.isOpen()) { if (dv.key(e)) { e.preventDefault(); return; } if (k !== 'm') return; }
     if (e.key === 'Escape') { if (!modalEl.hidden) closeModal(); else if (!panel.hidden) closePanel(); else openMenu(); e.preventDefault(); return; }
     if (!modalEl.hidden) return;
     var step = 60 / SC;
-    if (e.key === 'ArrowDown' || e.key === 's') { camGoal = null; camY += step; clampCam(); e.preventDefault(); }
-    else if (e.key === 'ArrowUp' || e.key === 'w') { camGoal = null; camY -= step; clampCam(); e.preventDefault(); }
+    if (e.key === 'ArrowDown' || k === 's') { camGoal = null; camY += step; clampCam(); e.preventDefault(); }
+    else if (e.key === 'ArrowUp' || k === 'w') { camGoal = null; camY -= step; clampCam(); e.preventDefault(); }
     else if (e.key === 'PageDown') { camGoal = null; camY += VH / SC * 0.8; clampCam(); }
     else if (e.key === 'PageUp') { camGoal = null; camY -= VH / SC * 0.8; clampCam(); }
     else if (e.key === 'Home') { camGoal = homeCam(); }
-    else if ((e.key === 'c' || e.key === 'C') && !e.repeat) { openCrew(); }
-    else if ((e.key === 'm' || e.key === 'M') && !e.repeat) { mute(!set.mute); toast(set.mute ? L('Sound is off') : L('Sound is on'), ''); }
+    else if (k === 'c' && !e.repeat) { openCrew(); }
+    else if (k === 'm' && !e.repeat) { mute(!set.mute); toast(set.mute ? L('Sound is off') : L('Sound is on'), ''); }
     else if (e.key === ' ' && core.crystal && onScreen(core.crystal.i * ROW + 86)) { if (!e.repeat) tapCrystal(); e.preventDefault(); }
     else if (e.key === ' ' && core.vein.now && core.vein.now.m === S().cur && onScreen(core.vein.now.i * ROW + 86)) { if (!e.repeat) tapVein(); e.preventDefault(); }
     else if (e.key === ' ') { var m = S().cur, M = S().mines[m]; for (var i = 0; i < M.shafts.length; i++) if (!core.isAuto(m, i)) { tapShaft(m, i); break; } e.preventDefault(); }
