@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Replays no longer cover Play again on phones": "Las repeticiones ya no tapan Jugar otra vez en el móvil",
+    "Phones": "Móviles",
+    "In Boostball, Battle Royale and Slipstream your replay now waits behind a small note at the top. Tap it to watch or share the clip.": "En Boostball, Battle Royale y Slipstream tu repetición ahora espera tras un pequeño aviso arriba. Tócalo para ver o compartir el clip.",
+    "The note goes away when your next match starts, and the clip stays in My replays.": "El aviso desaparece cuando empieza tu siguiente partida, y el clip se queda en Mis repeticiones.",
     "Battle Royale: the big map opens on phones": "Battle Royale: el mapa grande se abre en el móvil",
     "Battle Royale": "Battle Royale",
     "Tap the small map to see the whole island with every place name, then tap again to close it.": "Toca el mapa pequeño para ver toda la isla con el nombre de cada lugar y toca otra vez para cerrarlo.",

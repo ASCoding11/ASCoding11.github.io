@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.188.15', title: 'Replays no longer cover Play again on phones', kind: 'fix',
+     tags: ['Phones'], items: [
+      'In Boostball, Battle Royale and Slipstream your replay now waits behind a small note at the top. Tap it to watch or share the clip.',
+      'The note goes away when your next match starts, and the clip stays in My replays.']},
     {date: '2026-12-24', version: '2.188.14', title: 'Battle Royale: the big map opens on phones', kind: 'fix',
      tags: ['Battle Royale'], items: [
       'Tap the small map to see the whole island with every place name, then tap again to close it.',
