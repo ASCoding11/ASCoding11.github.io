@@ -2,13 +2,16 @@
 //   node .claude/scripts/phone-speed/measure.mjs spire coil            these games, everything except the ten minutes of play
 //   node .claude/scripts/phone-speed/measure.mjs --memory spire        ten minutes of play, then five restarts (the clock runs fast)
 //   node .claude/scripts/phone-speed/measure.mjs --all --out folder    every game; one JSON file each in the folder
+// On a computer (1440 x 900, mouse and keys, a processor at full speed, a home connection). ON=phone in front of any of these: on a slow phone
+// instead, which is not run for now (owner decision, December 2026: only the computer size, phones are all tested later).
 //   --shots folder   a picture of each game once it is being played     --runs 3   middle value of three runs
-// What the numbers mean and how they were taken: _docs/site/phone-speed.md. They come from a test browser, not a real phone.
+// What the numbers mean and how they were taken: _docs/site/computer-speed.md (and phone-speed.md for ON=phone). They come from a test browser, not a real phone.
 import { createRequire } from 'node:module'; import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os';
 import { GAMES } from './games.mjs'; import { serve, HOST } from './server.mjs';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const ROOT = process.env.SITE || path.resolve(import.meta.dirname, '../../..'), INPAGE = fs.readFileSync(path.join(import.meta.dirname, 'inpage.js'), 'utf8');
-export const PHONE = { cpu: 6, down: 1.6e6 / 8, up: 750e3 / 8, rtt: 150, tall: { width: 360, height: 740 }, dpr: 2 };
+export const COMPUTER = process.env.ON !== 'phone';
+export const PHONE = COMPUTER ? { cpu: 1, down: 10e6 / 8, up: 10e6 / 8, rtt: 40, wide: { width: 1440, height: 900 }, dpr: 1 } : { cpu: 6, down: 1.6e6 / 8, up: 750e3 / 8, rtt: 150, tall: { width: 360, height: 740 }, dpr: 2 };
 const sleep = ms => new Promise(r => setTimeout(r, ms)), r1 = x => Math.round(x * 10) / 10, avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
 const pct = (a, p) => { const s = [...a].sort((x, y) => x - y); return s.length ? s[Math.min(s.length - 1, Math.floor(p * s.length))] : 0; };
 
@@ -28,16 +31,17 @@ export async function open(g, port, { net = true, cpu = PHONE.cpu, seen = {} } =
   const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/proxy/i.test(k)));   // the browser only ever talks to the test's own server
   const browser = await chromium.launch({ env, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--mute-audio', '--autoplay-policy=no-user-gesture-required', '--enable-precise-memory-info',
     '--no-proxy-server', '--ignore-certificate-errors', `--host-resolver-rules=MAP * 127.0.0.1:${port}`, '--disable-renderer-backgrounding', '--disable-background-timer-throttling'] });
-  const v = PHONE.tall, ctx = await browser.newContext({ viewport: g.wide ? { width: v.height, height: v.width } : v, screen: g.wide ? { width: v.height, height: v.width } : v, isMobile: true, hasTouch: true, deviceScaleFactor: PHONE.dpr, serviceWorkers: 'block', ignoreHTTPSErrors: true,
+  const v = PHONE.tall, ctx = await browser.newContext(COMPUTER ? { viewport: PHONE.wide, screen: PHONE.wide, deviceScaleFactor: PHONE.dpr, serviceWorkers: 'block', ignoreHTTPSErrors: true,
+    userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36' } : { viewport: g.wide ? { width: v.height, height: v.width } : v, screen: g.wide ? { width: v.height, height: v.width } : v, isMobile: true, hasTouch: true, deviceScaleFactor: PHONE.dpr, serviceWorkers: 'block', ignoreHTTPSErrors: true,
     userAgent: 'Mozilla/5.0 (Linux; Android 13; SM-A047F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36' });
-  await ctx.addInitScript(INPAGE.replace('CPU = 1', 'CPU = ' + cpu));
+  await ctx.addInitScript(INPAGE.replace('CPU = 1', 'CPU = ' + cpu).replace('COMPUTER = false', 'COMPUTER = ' + COMPUTER));
   if (Object.keys(seen).length) await ctx.addInitScript(s => { for (const k in s) if (localStorage.getItem(k) === null) localStorage.setItem(k, s[k]); }, seen);
   const page = await ctx.newPage(), cdp = await ctx.newCDPSession(page), errors = [], net_ = { bytes: 0, n: 0, files: {} };
   page.on('pageerror', e => errors.push(String(e.message || e).split('\n')[0].slice(0, 200))); page.on('dialog', d => d.accept().catch(() => {}));
   await cdp.send('Network.enable'); await cdp.send('Performance.enable');
   const urls = {}; cdp.on('Network.requestWillBeSent', e => { urls[e.requestId] = e.request.url; }); cdp.on('Network.loadingFinished', e => { if (/^(data|blob):/.test(urls[e.requestId])) return; net_.bytes += e.encodedDataLength; net_.n++; const u = (urls[e.requestId] || '').replace(/^https:\/\/[^/]*github\.io/, ''); net_.files[u] = Math.round(e.encodedDataLength / 1024); });
   if (net) await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: PHONE.rtt, downloadThroughput: PHONE.down, uploadThroughput: PHONE.up });
-  if (cpu > 1) await cdp.send('Emulation.setCPUThrottlingRate', { rate: cpu });
+  if (cpu > 1 && !COMPUTER) await cdp.send('Emulation.setCPUThrottlingRate', { rate: cpu });
   return { browser, ctx, page, cdp, errors, net: net_ };
 }
 // Taps each selector as soon as it shows and the page has read its own scripts, and again every half second until it works (a button can show
@@ -84,6 +88,7 @@ export async function speed(g, port, opt = {}) {
     const pl = g.loadOnly ? { at: st.at[0] } : await playing(page, g);
     out.menuMs = st.at[0]; out.playMs = pl.at; out.kb = Math.round(net.bytes / 1024); out.requests = net.n; out.files = { ...net.files };
     out.loadFreeze = await page.evaluate(t => Math.max(0, ...__phone.long.filter(l => l[0] < t).map(l => l[1])), pl.at);
+    await page.evaluate(() => { __phone.noGL = false; });
     if (g.loadOnly) { out.loadOnly = true; if (opt.shots) await page.screenshot({ path: path.join(opt.shots, g.name + '.jpg'), type: 'jpeg', quality: 70, timeout: 60000 }).catch(() => {}); await browser.close(); return out; }
     // Play: the thumbs start; drawing for real for three seconds, then with the drawing itself skipped so the test machine's lack of a graphics card doesn't decide the frame rate
     await page.evaluate(([th, again]) => { Object.assign(__phone.thumbs, th || {}); __phone.each = again || null; __phone.bot = true; requestAnimationFrame(() => {}); }, [g.thumbs, g.again]);
@@ -108,7 +113,7 @@ export async function speed(g, port, opt = {}) {
     // Paused, then hidden: what carries on
     if (g.pause) {
       if (g.again) { const again = await page.evaluate(l => { for (const s of l) { const e = __phone.find(s); if (e) return __phone.tap(e); } return false; }, g.again); if (again) await sleep(1200); }
-      const ok = await page.evaluate(s => __phone.tap(s), g.pause); await sleep(1200);
+      const ok = await page.evaluate(s => __phone.pause(s), g.pause); await sleep(1200);
       if (opt.shots) await page.screenshot({ path: path.join(opt.shots, g.name + '-paused.jpg'), type: 'jpeg', quality: 60, timeout: 60000 }).catch(() => {});
       out.paused = !ok ? 'no pause button' : await idle(page, 1200);
     }
@@ -140,7 +145,7 @@ export async function endurance(g, port, opt = {}) {
       await begin(); out.before5 = (await memory(page, cdp)).total; let done = 0; out.restartPoints = [];
       for (let i = 0; i < 5; i++) {
         await page.evaluate(() => { __phone.bot = false; __phone.lift(); }); let ok = true;
-        for (const sel of [g.pause, ...g.restart].filter(Boolean)) { const e = await page.evaluate(([sel]) => { const e = __phone.find(sel); if (e) return __phone.tap(e); return false; }, [sel]); if (!e) { await runFast(8, sel); if (!await page.evaluate(sel => __phone.tap(sel), sel)) { ok = sel; if (sel !== g.pause) break; } } await runFast(.6); }
+        for (const sel of [g.pause, ...g.restart].filter(Boolean)) { const e = await page.evaluate(([sel, esc]) => { const e = __phone.find(sel); if (!e && esc) return __phone.pause(sel); if (e) return __phone.tap(e); return false; }, [sel, COMPUTER && sel === g.pause]); if (!e) { await runFast(8, sel); if (!await page.evaluate(sel => __phone.tap(sel), sel)) { ok = sel; if (sel !== g.pause) break; } } await runFast(.6); }
         await page.evaluate(() => { __phone.bot = true; requestAnimationFrame(() => {}); }); await runFast(20); if (ok === true) done++; else out.restartStuck = ok; out.restartPoints.push((await memory(page, cdp)).total);
       }
       out.restarts = done; out.after5 = await memory(page, cdp);
