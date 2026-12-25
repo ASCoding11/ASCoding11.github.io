@@ -8,7 +8,7 @@ const slide = async t => { const k = t.page.keyboard; await k.down('ArrowUp'); a
 
 export default {
   ready: () => window.DBG && !document.querySelector('#home').hidden && document.querySelector('#load').hidden,
-  start: async t => { await t.press('#mDrive'); await t.fits('the list of places'); await t.press('[data-p=lot]'); await t.needs(go, 9000, 'the drive never started'); },
+  start: async t => { await t.press('#mDrive'); await t.press('#modeSeg [data-v=run]'); await t.fits('the list of places'); await t.press('[data-p=lot]'); await t.needs(go, 9000, 'the drive never started'); },
   playing: go, now: () => [DBG.G.c.x.toFixed(2), DBG.G.c.z.toFixed(2), DBG.G.t],
   play: async t => { if (t.touch) { await t.run(1500); const [x, y] = await t.mid('#tSteer'); await t.drag(x, y, x + 50, y, 600); } else { await t.page.keyboard.down('ArrowUp'); await t.run(1500); await t.key('ArrowRight', 500); await t.page.keyboard.up('ArrowUp'); } t.check(await t.eval(() => DBG.G.c.v) > 5, 'the gas does not move the car'); },
   pause: t => (t.touch ? t.press('#pauseBtn') : t.key('Escape')), paused: () => !document.querySelector('#pause').hidden, resume: t => t.press('#pGo'),
@@ -26,7 +26,7 @@ export default {
     },
     'two minutes end a run, a medal pays once, and the best is kept': async t => {
       await drive(t); t.same(await t.eval(() => DBG.G.dur), 120, 'seconds in a run'); await end(t, 6000); t.same([await t.text('#resT'), await t.text('#resN'), await credits(t)], ['New best!', '6,000', 1400], 'a run of 6,000: title, points, and credits (a point in fifteen, and 1,000 for bronze)'); await t.press('#rAgain'); await t.needs(go, 9000, 'no second run'); await end(t, 6000); t.same(await credits(t), 1800, 'credits after the same run again');
-      await t.press('#rAgain'); await t.needs(go, 9000, 'no third run'); await end(t, 300); t.check(await t.text('#resT') !== 'New best!', 'a run of 300 is a new best'); await t.load(true); t.same(await credits(t), 1820, 'credits after opening the game again'); await t.press('#mDrive'); t.same(await t.text('[data-p=lot] span.b'), '6,000', 'the best on the place card');
+      await t.press('#rAgain'); await t.needs(go, 9000, 'no third run'); await end(t, 300); t.check(await t.text('#resT') !== 'New best!', 'a run of 300 is a new best'); await t.load(true); t.same(await credits(t), 1820, 'credits after opening the game again'); await t.press('#mDrive'); await t.press('#modeSeg [data-v=run]'); t.same(await t.text('[data-p=lot] span.b'), '6,000', 'the best on the place card');
     },
     'the most points beat the bots': async t => { await drive(t, 'battle'); t.same(await t.eval(() => [DBG.G.dur, DBG.G.cars.size]), [180, 5], 'seconds and bots in a battle'); await end(t, 900000); t.same([await t.text('#resT'), await credits(t)], ['You win!', 62000], 'a win: title and credits'); await t.press('#rAgain'); await t.needs(go, 9000, 'no second battle'); await end(t, 0); t.same([await t.text('#resT'), await credits(t)], ['You came 6 of 6', 62000], 'last place: title and credits'); },
     'a car costs its price, and stays yours': async t => {
@@ -35,6 +35,12 @@ export default {
       await t.eval(p => { DBG.save.cr = p + 5; }, price); await t.press('#garB .buy'); t.same([await t.eval(() => DBG.save.car), await credits(t)], [id, 5], 'the car you drive and the credits left'); await t.load(true); t.same([await t.eval(() => DBG.save.car), await credits(t)], [id, 5], 'the same after opening the game again');
     },
     'the Daily slide pays once a day': async t => { await t.press('#mDaily'); await t.needs(go, 9000, 'the Daily slide never started'); const [goal, place, car] = await t.eval(() => [DBG.G.o.goal, DBG.G.place, DBG.G.id]); await end(t, goal); const a = await credits(t); t.same(a, Math.floor(goal / 15) + 2500, 'credits for beating the target'); await t.press('#rMenu'); t.same(await t.text('#dailyT'), 'Done', 'the menu'); await t.press('#mDaily'); await t.needs(go, 9000, 'the Daily slide does not start twice'); t.same(await t.eval(() => [DBG.G.place, DBG.G.id]), [place, car], 'the place and car of the second go'); await end(t, goal); t.same(await credits(t) - a, Math.floor(goal / 15), 'credits for beating it again'); },
+    'a race road is clear, and the camera stays out of the buildings beside it': async t => {
+      await drive(t, 'race', 'lot'); t.same(await t.eval(() => { const E = DBG.G.race.env, ray = new THREE.Raycaster(), ms = [], O = {}, hit = new Set(); DBG.W.scene.updateMatrixWorld(true); DBG.W.scene.traverse(o => { if (o.isMesh && o.visible && !o.material.transparent && o.geometry.attributes.position) ms.push(o); });
+        for (let s = 45; s < E.len - 45; s += 3) for (const f of [-0.95, -0.6, -0.3, 0, 0.3, 0.6, 0.95]) { E.at(E.s0 + s, f * E.W[Math.floor(s / E.ds) % E.n], O); ray.set(new THREE.Vector3(O.x, O.y + 2.6, O.z), new THREE.Vector3(0, -1, 0)); ray.far = 2.2; if (ray.intersectObjects(ms, false).length) hit.add(Math.round(O.x) + ',' + Math.round(O.z)); } return [...hit]; }), [], 'places on the Overflow Lot race road with something standing on them');
+      await t.key('Escape'); await t.press('#pQuit'); await drive(t, 'race', 'city'); const far = await t.eval(() => { const c = DBG.G.c; Object.assign(c, { x: -85.3, z: -75.3, h: 3.57, vx: 0, vz: 0, v: 0, w: 0 }); c.px = c.x; c.pz = c.z; c.ph = c.h; DBG.G.snap = true; DBG.tick(1 / 60); const p = DBG.cam.position; return [p.x, p.z]; });
+      t.check(!(Math.abs(far[0] + 63) < 20 && Math.abs(far[1] + 63) < 20), 'the camera is inside the tower at ' + far.map(Math.round));
+    },
   },
   online: {
     join: async (t, room) => { await t.press('#mNet'); await t.page.fill('#name', t.uid.slice(0, 8)); await t.page.fill('#room', room); await t.press('#nRoomF'); await t.needs(() => DBG.G && DBG.G.net && document.querySelector('#load').hidden, 20000, 'could not get into the room'); },
@@ -54,6 +60,8 @@ export default {
     { name: 'the Daily pays every time', file: 'js/game.js', find: 'if (won && !D.done)', put: 'if (won)', test: 'the Daily slide pays once a day' },
     { name: 'the pause does not stop the car', file: 'js/game.js', find: 'const held = scr && !G.net;', put: 'const held = false;' },
     { name: 'nothing is saved', file: 'js/game.js', find: 'localStorage.setItem(KEY, JSON.stringify(save));', put: '' },
+    { name: 'parked cars stand on the race road', file: 'js/world.js', find: 'if (!onRoad(p[0], p[1])) ', put: '', test: 'a race road is clear, and the camera stays out of the buildings beside it' },
+    { name: 'the race camera goes through buildings', file: 'js/game.js', find: 'if (W.env.open)', put: 'if (ENV().open)', test: 'a race road is clear, and the camera stays out of the buildings beside it' },
     { name: 'points stay in one window', file: 'js/net.js', find: 'o.p = Math.round(num(v.p, 0, 1e8));', put: 'o.p = 0;', test: 'online' },
   ],
 };

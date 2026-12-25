@@ -74,11 +74,11 @@
   const again = () => { const c = cfgNow; if (c.mode === 'race' && c.reseed) c.rivals = c.reseed(); quick(c); };
   async function quick(c) { ready = false; $('load').classList.remove('off'); $('loadT').textContent = X('Back to the start'); try { const ok = await Game.load(c, (p) => { document.querySelector('#load .ldBar i').style.transform = `scaleX(${p})`; }); ready = ok; } catch (e) { console.error(e); } $('load').classList.add('off'); if (ready) begin(); else home(); }
 
-  /* ---------- first drive: three things, one at a time ---------- */
+  /* ---------- first drive: one thing at a time ---------- the braking one has to be up before 200 m, where the first braking is */
   const STEPS = [
     { t: { keys: 'Hold {gas} to go.', touch: 'Hold GAS to go.', pad: 'Hold the right trigger to go.' }, f: (G) => G.me.u / 14 },
-    { t: { keys: 'Steer with {left} {right}. Follow the arrows on the road.', touch: 'Slide your left thumb to steer. Follow the arrows on the road.', pad: 'Steer with the left stick. Follow the arrows on the road.' }, f: (G) => (G.me.dist + 30) / 320 },
-    { t: { keys: 'When the arrows turn amber, lift off. When they turn red, brake with {brake} before you turn.', touch: 'When the arrows turn amber, lift off. When they turn red, BRAKE before you turn.', pad: 'When the arrows turn amber, lift off. When they turn red, brake with the left trigger before you turn.' }, f: (G) => (G.me.dist - 260) / 620 },
+    { t: { keys: 'Steer with {left} {right}. Follow the arrows on the road.', touch: 'Slide your left thumb to steer. Follow the arrows on the road.', pad: 'Steer with the left stick. Follow the arrows on the road.' }, f: (G) => (G.me.dist + 30) / 150 },
+    { t: { keys: 'When the arrows turn amber, lift off. When they turn red, brake with {brake} before you turn.', touch: 'When the arrows turn amber, lift off. When they turn red, BRAKE before you turn.', pad: 'When the arrows turn amber, lift off. When they turn red, brake with the left trigger before you turn.' }, f: (G) => (G.me.dist - 90) / 790 },
     { t: { all: 'Slow in, fast out: brake in a straight line, touch the inside of the bend, then back on the gas.' }, f: (G) => (G.me.dist - 860) / 500 },
     { t: { all: 'Bring it home. Cross the line under the big sign.' }, f: (G) => (G.me.dist - 1300) / (G.t.L - 1300) }
   ];
