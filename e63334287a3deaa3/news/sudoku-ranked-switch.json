@@ -1,0 +1,17 @@
+{
+  "kind": "fix",
+  "title": "Sudoku: pick Ranked or Unranked",
+  "tags": [
+    "Sudoku"
+  ],
+  "items": [
+    "Open Statistics to choose whether your puzzles count on the Leaderboards. The switch was hidden before.",
+    "In Spanish, the Statistics card is fully translated and fits small phones."
+  ],
+  "es": {
+    "Sudoku: pick Ranked or Unranked": "Sudoku: elige Con ranking o Sin ranking",
+    "Sudoku": "Sudoku",
+    "Open Statistics to choose whether your puzzles count on the Leaderboards. The switch was hidden before.": "Abre Estadísticas para elegir si tus sudokus cuentan en las Tablas de posiciones. Antes el selector estaba oculto.",
+    "In Spanish, the Statistics card is fully translated and fits small phones.": "En español, la tarjeta de Estadísticas está traducida por completo y cabe en teléfonos pequeños."
+  }
+}
