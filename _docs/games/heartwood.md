@@ -328,9 +328,13 @@ at the top, so you always see your character.
   with a golden sprout and a turning gem, south-west of the meadow) and its star zone appear once a camp is a
   quarter of the way to $1M, or for good after the first Legacy. A chip under the cash box shows the way there
   ("Legacy 72%"), then "New camp: +N%" (pulsing once a new camp would at least double sales,
-  `core.legacyBoost() ≥ 1`), and opens the card; when the next key pad is more than eight minutes of income away
-  (`core.campTime`), a new camp would at least double sales and there is no pad you can pay for within 20 seconds
-  (`core.affords`), the goal box says "A new camp earns ×3.6 / You keep your treehouse and presents. Stand on the
+  `core.legacyBoost() ≥ 1`, or it is time for one), and opens the card. It is time (`core.campTime`) when a new camp
+  would at least double sales and the next key pad is more than eight minutes of income away, or when it is worth x1.5
+  and that pad is over an hour away (`worth`, `stall` in `D.LEGACY`). The second half is from 25 December 2026: a
+  scripted player who does the hand work and starts a camp when the game says so used to sit at x1.8 for days (two
+  things or fewer to buy in 25 to 30 of 72 visits, 12 to 16 of them in a row; now 10 to 13, at most 7 in a row), and
+  opened Ember Canyon on day 17 to 19 (now 14 to 15). If it is time and there is no pad you can pay for within 20
+  seconds (`core.affords`), the goal box says "A new camp earns ×3.6 / You keep your treehouse and presents. Stand on the
   star" instead (`campLine` in `game.js`), with a purple ⭐ arrow to the star. It is never a pop-up. After a "Not
   yet" in this camp (`core.stays`, `tips` 8) it is quiet for the rest of the visit, and shows for one minute once a
   visit from then on. The very first time in a game a banner says so too, once, at four minutes already

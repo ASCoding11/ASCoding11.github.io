@@ -74,7 +74,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset
 #aim::after{content:'';position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--acc)}
 #skip{position:absolute;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--plate);border-left:6px solid var(--gold);padding:8px 18px;font-size:14px;font-weight:700;color:var(--ink2);white-space:nowrap;min-height:44px}
 #skip b{font:26px/1 var(--f-d);letter-spacing:.06em;color:var(--ink);margin-right:12px;vertical-align:-4px}
-#hud.rep #touch,#hud.rep #hint,#hud.rep #note{display:none!important}#hud.menu #touch,#hud.menu #radar,#hud.menu #hint,#hud.menu #note,#hud.menu #me,#hud.menu #pens,#hud.menu #keys{display:none!important}
+#hud.rep #touch,#hud.rep #hint,#hud.rep #note{display:none!important}#hud.menu #touch,#hud.menu #radar,#hud.menu #hint,#hud.menu #note,#hud.menu #me,#hud.menu #pens,#hud.menu #keys{display:none!important}body.touch #hud.menu #banner{visibility:hidden}
 #me>u{position:absolute;left:-16px;top:-41px;width:32px;height:5px;padding:1px;border-radius:3px;background:rgba(9,20,14,.75);text-decoration:none}#me>u>u{display:block;height:3px;width:30px;border-radius:2px;background:var(--acc)}
 #power{position:absolute;left:0;top:0;width:96px;height:13px;border-radius:4px;background:rgba(9,20,14,.82);border:1px solid rgba(246,248,242,.6);overflow:hidden;display:none;box-shadow:0 2px 8px rgba(0,0,0,.4)}
 #power::after{content:'';position:absolute;left:66%;width:22%;top:0;bottom:0;background:rgba(255,255,255,.12);border-left:2px solid #fff;border-right:2px solid var(--bad)}
@@ -141,6 +141,8 @@ body.touch #radar{left:auto;right:calc(62px + env(safe-area-inset-right));top:ca
 .help p,.help li{font-size:15px;line-height:1.45;color:#e9f0ea}
 .help ul{padding-left:20px;margin:6px 0}
 .help kbd{font:700 13px var(--f-b);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 6px;background:var(--bg2)}
+body:not(.touch) .help .tc,.help span.tc,body.touch .help .nt{display:none}
+@media (pointer:coarse){body.touch .help .kb{display:none}body.touch .help span.tc{display:inline}} /* phones read the buttons, computers the keys */
 .final{font:84px/1 var(--f-d);font-variant-numeric:tabular-nums;margin:10px 0 6px}
 .final small{font-size:30px;color:var(--ink2);letter-spacing:.05em}
 #oSub{color:var(--gold);font-size:16px;font-weight:700;margin:0 0 8px}#oSub:empty{display:none}
@@ -225,7 +227,27 @@ body.touch #radar{left:auto;right:calc(62px + env(safe-area-inset-right));top:ca
 <div id="help" class="screen" hidden>
   <div class="panel help">
     <h2>How to play</h2>
-    <p>Eleven a side, two halves. You always attack the goal on the right, and you control the player with the green ring and number (when he's off screen, the number waits at the edge pointing to him). The rest of your team moves on its own, and control jumps to the teammate nearest the ball when play runs away from you. On a computer, the box bottom left shows the keys for what you're doing; <kbd>H</kbd> hides it, and <kbd>C</kbd> switches between the close TV camera and a wide view. A controller works too: just press a button on it.</p>
+    <p>Eleven a side, two halves. You always attack the goal on the right, and you control the player with the green ring and number (when he's off screen, the number waits at the edge pointing to him). The rest of your team moves on its own, and control jumps to the teammate nearest the ball when play runs away from you. <span class="kb">On a computer, the box bottom left shows the keys for what you're doing; <kbd>H</kbd> hides it, and <kbd>C</kbd> switches between the close TV camera and a wide view.</span> A controller works too: just press a button on it.</p>
+    <div class="tc">
+    <h4>With the ball</h4>
+    <ul>
+      <li>The <b>stick</b> moves. Hold <b>SPRINT</b> to run (the ball runs further ahead of you). The bar over your player is his wind: empty, he slows down.</li>
+      <li><b>PASS</b> goes to the teammate you're pointing at (the white ring shows who; it turns red if he's offside). <b>THRU</b> plays it into the space ahead of them. <b>LOB</b> goes over the top, or crosses from out wide.</li>
+      <li>Hold <b>SHOOT</b> to power up a shot and let go in the marked zone on the bar; past it the shot sails over. Point up or down as you let go to pick a corner. Near your own goal the same button clears the ball.</li>
+      <li>Before you let go of SHOOT, slide your thumb up to chip a keeper who has come out, or left to curl the shot round him.</li>
+      <li>Tap PASS or SHOOT while the ball is still on its way to play it first time, or to head it.</li>
+      <li><b>SKILL</b> is a step-over going forward, a ball roll if you push sideways, a drag-back turn if you push back. It works best with a defender a step or two away.</li>
+    </ul>
+    <h4>Without the ball</h4>
+    <ul>
+      <li><b>TACKLE</b> when you're close. Hold it to close the ball carrier down.</li>
+      <li><b>SLIDE</b> wins the ball too, but you're on the grass for a moment if you miss.</li>
+      <li><b>SWITCH</b> changes to the player nearest the ball. Hold <b>HELP</b> to send a second man in. Hold <b>JOCKEY</b> to square up, shuffle, and tackle cleaner.</li>
+    </ul>
+    <h4>Set pieces</h4>
+    <p>At a kick-off, throw-in or corner your player waits for you: PASS or LOB (on a corner, LOB or SHOOT whips in a cross). Near their goal a free kick opens the aiming view: move the ring with the stick, tap CURL to bend the ball, and hold SHOOT. For a penalty, aim and hold SHOOT; when it's against you, hold the stick left or right to pick the way your keeper dives. Otherwise keepers play on their own.</p>
+    </div>
+    <div class="kb">
     <h4>With the ball</h4>
     <ul>
       <li>Move with <kbd>W A S D</kbd> or the arrows. Hold <kbd>Shift</kbd> to sprint (the ball runs further ahead of you). The bar over your player is his wind: empty, he slows down.</li>
@@ -245,18 +267,19 @@ body.touch #radar{left:auto;right:calc(62px + env(safe-area-inset-right));top:ca
       <li><kbd>K</kbd> slide tackle: win the ball, but you're on the grass for a moment if you miss.</li>
       <li><kbd>Q</kbd> switches to the player nearest the ball. Hold <kbd>E</kbd> to send a second man in. Hold <kbd>F</kbd> to jockey: square up, shuffle, and tackle cleaner.</li>
     </ul>
+    </div>
     <h4>The rules</h4>
     <ul>
       <li><b>Offside:</b> a teammate past the ball and the second-last defender when you play it can't be the one to get it. Never from a throw-in, corner or goal kick, or in your own half.</li>
       <li><b>Fouls:</b> get the man before the ball, or go in from behind, and it's a free kick, or a penalty in the box. Reckless is a yellow card, dangerous or stopping a clear run at goal is a red, and so is a second yellow. The referee lets play go on when that's better for the side that was fouled.</li>
       <li><b>League</b> matches can end level. <b>Cup</b> matches go to extra time, then penalties. You can turn offside and fouls off under Rules and tactics.</li>
     </ul>
-    <h4>Set pieces</h4>
-    <p>At a kick-off, throw-in or corner your player waits for you: pass with <kbd>J</kbd> or <kbd>I</kbd> (on a corner, <kbd>I</kbd> or <kbd>K</kbd> whips in a cross). Near their goal a free kick opens the aiming view: move the ring, bend the ball with <kbd>Q</kbd> and <kbd>E</kbd>, and hold <kbd>K</kbd>. For a penalty, aim and shoot; when it's against you, hold <kbd>A</kbd> or <kbd>D</kbd> to pick the way your keeper dives. Otherwise keepers play on their own.</p>
+    <h4 class="kb">Set pieces</h4>
+    <p class="kb">At a kick-off, throw-in or corner your player waits for you: pass with <kbd>J</kbd> or <kbd>I</kbd> (on a corner, <kbd>I</kbd> or <kbd>K</kbd> whips in a cross). Near their goal a free kick opens the aiming view: move the ring, bend the ball with <kbd>Q</kbd> and <kbd>E</kbd>, and hold <kbd>K</kbd>. For a penalty, aim and shoot; when it's against you, hold <kbd>A</kbd> or <kbd>D</kbd> to pick the way your keeper dives. Otherwise keepers play on their own.</p>
     <h4>Your team</h4>
-    <p>Players tire, sprinters fastest. <kbd>T</kbd> (or Pause, then Team) opens the team sheet: five changes, five formations, and how bold to be. <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> switch between defensive, balanced and attacking as you play.</p>
-    <h4>On a phone</h4>
-    <p>The stick moves. With the ball: PASS, THRU, LOB, SKILL and SHOOT (hold and let go; slide your thumb up first to chip it, or left to curl it); without it: TACKLE (hold to close down), SLIDE, JOCKEY, HELP and SWITCH. SPRINT is held.</p>
+    <p>Players tire, sprinters fastest. <span class="kb"><kbd>T</kbd> (or Pause, then Team) opens the team sheet: five changes, five formations, and how bold to be. <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> switch between defensive, balanced and attacking as you play.</span><span class="tc">Pause, then Team, opens the team sheet: five changes, five formations, and how bold to be.</span></p>
+    <h4 class="nt">On a phone</h4>
+    <p class="nt">The stick moves. With the ball: PASS, THRU, LOB, SKILL and SHOOT (hold and let go; slide your thumb up first to chip it, or left to curl it); without it: TACKLE (hold to close down), SLIDE, JOCKEY, HELP and SWITCH. SPRINT is held.</p>
     <div class="prow"><button class="btn pri" id="hBack" data-back>Got it</button></div>
   </div>
 </div>

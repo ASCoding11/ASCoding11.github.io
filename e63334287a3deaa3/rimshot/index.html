@@ -316,7 +316,7 @@ body.touch .touchonly{display:revert!important}
 .final .d{color:var(--ink-3);margin:0 .2em}
 .note{display:inline-block;margin:2px 0 8px;padding:3px 12px;border-radius:99px;background:rgba(110,240,160,.15);color:var(--good);font:800 14px var(--f-u)}
 table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
-@media (min-width:700px){          /* the result and the buttons on the left, the box score on the right */
+@media (min-width:700px),(min-width:560px) and (max-height:420px){          /* the result and the buttons on the left, the box score on the right */
   #over:not(.so) .panel{width:min(800px,100%);display:grid;grid-template-columns:1fr 1.25fr;grid-template-rows:1fr auto auto auto 1fr;column-gap:22px;align-items:center}
   #over:not(.so) .win{align-self:end}
   #over:not(.so) .win,#over:not(.so) .final,#over:not(.so) .note,#over:not(.so) .btns{grid-column:1}
@@ -446,6 +446,15 @@ body.touch.playing #touch{display:block}
   .slot{min-height:50px;padding:5px 12px}
   .selhelp{margin-top:6px}
   .selfoot{margin-top:6px}
+}
+@media (max-width:699px) and (max-height:420px){          /* a small phone on its side: the whole result and its buttons fit without scrolling */
+  #over .panel{padding:8px 16px}
+  #over .box{margin:0}
+  #over .box th,#over .box td{padding:1px 6px;font-size:13px}
+  #over .btns{margin-top:6px}
+  #over.so .btns{flex-direction:row}
+  #over.so .cta{flex:1}
+  #over.so .row2{flex:1.6}
 }
 @media (max-height:560px){
   .ov{padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}

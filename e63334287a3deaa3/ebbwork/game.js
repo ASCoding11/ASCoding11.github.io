@@ -589,7 +589,7 @@ var GUIDES={
     {t:'Rake the leaves off the drain',ok:function(){return world.drains[0].clear>0.85}},
     {t:'Water is still coming in. Shut it off at the tap',ok:function(){return !world.leaks[0].on}},
     {give:'wrench',t:'Something is still dripping. Wrench: key 2',tt:'Something is still dripping. Use the wrench',ok:function(){return world.leaks[1].fixed}},
-    {give:'bucket',t:'One puddle has no way out. Bucket: key 3',tt:'One puddle has no way out. Use the bucket',ok:function(){return hollowLeft()<0.025}}
+    {give:'bucket',t:function(){return !touchUI?'One puddle has no way out. Bucket: key 3':bucketVol>=BUCKET*0.5?'The bucket is full. Tip it out by the drain':'One puddle has no way out. Use the bucket'},ok:function(){return hollowLeft()<0.025}}
   ]
 };
 var TUT=null,tutK=-1,depotSay='',stuck={t:0,f:1,said:0};
@@ -790,7 +790,8 @@ function readKeys(){if(touchUI)return;inp.mz=(keys.KeyW||keys.ArrowUp?1:0)-(keys
   canvas.addEventListener('touchend',end);canvas.addEventListener('touchcancel',end);
   function btn(id,down,up){var b=$(id);b.addEventListener('touchstart',function(e){e.preventDefault();b.classList.add('on');down()},{passive:false});
     function u(e){e.preventDefault();b.classList.remove('on');if(up)up()}b.addEventListener('touchend',u,{passive:false});b.addEventListener('touchcancel',u,{passive:false})}
-  btn('tUse',function(){useHeld=true;useTool(false)},function(){useHeld=false});
+  // with no tool in hand (the depot) Use does what Do does, or says where to go
+  btn('tUse',function(){useHeld=true;if(tool())useTool(false);else{inp.act=true;inp.tap=true;if(def.depot&&!focus)toast(T('Walk up to the job board, then tap Do'),3)}},function(){useHeld=false;if(!tool())inp.act=false});
   btn('tAlt',function(){altHeld=true;useTool(true)},function(){altHeld=false});
   btn('tJump',function(){inp.jump=true});
   btn('tAct',function(){inp.act=true;inp.tap=true},function(){inp.act=false});

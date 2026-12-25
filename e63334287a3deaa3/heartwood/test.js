@@ -1442,6 +1442,12 @@ test('helpers find their way round the buildings and never stand inside one', ()
     let bad = 0, close = 0, n = 0; for (let i = 0; i < 3000; i++) { put(c, 0, 11); c.step(0.1, null); c.ev.length = 0; if (i % 5) continue; n++; const h = c.H.filter(q => q.role === 'carry' || q.role === 'fork'); h.forEach((q, j) => { if (Math.hypot(q.x - D.MARKET.sell[0], q.z - D.MARKET.sell[1]) < 0.8 || Math.hypot(q.x - D.MARKET.cash[0], q.z - D.MARKET.cash[1]) < 1 || (Math.abs(q.z - 2.6) < 0.5 && q.x > -1 && q.x < 5.7)) bad++; if (!q.moving) h.slice(0, j).forEach(r => { if (!r.moving && r.role === q.role && Math.hypot(r.x - q.x, r.z - q.z) < 0.6 && Math.hypot(q.x - 11, q.z) < 5) close++; }); }); }
     assert.strictEqual(bad, 0, 'helpers in the way: ' + (bad / n).toFixed(2)); assert.ok(close / n < 0.05, 'on top of each other: ' + (close / n).toFixed(2));
   });
+  test('a new camp as the goal: already from half as much again when the next big thing is over an hour away, so nobody waits for days just short of double', () => {
+    const c = fresh(); c.S.stats.sold = 1; open(c, H4); c.S.prestiges = 1; c.S.cash = 0; c.S.run = 1e9; const key = c.padLeft(c.nextPad(false).id), g = c.legacyGain(), at = x => { c.S.legacy = Math.round(g / x - 10); assert.ok(Math.abs(c.legacyBoost() - x) < 0.02, c.legacyBoost()); }, mins = m => { c.income = () => key / m / 60; };
+    at(0.7); mins(70); assert.ok(c.campTime()); mins(50); assert.ok(!c.campTime(), 'under an hour: carry on'); at(0.4); mins(5000); assert.ok(!c.campTime(), 'too little to start again for');
+    at(1.2); mins(9); assert.ok(c.campTime(), 'at double, eight minutes are enough'); mins(7); assert.ok(!c.campTime());
+    const h = read('js/game.js'); assert.ok(/now = lb >= 1 \|\| core\.campTime\(\)/.test(h) && h.includes("toggle('ready', now)"), 'and the button under the cash pulses with it');
+  });
   test('the first new camp is announced once, at the lull; never again, and never to somebody who has already had one', () => {
     const c = fresh(); let at = 0, n = 0, first = 0; for (let t = 0; t < 3600 && !at; t++) { bot(c, 1); if (c.campTime()) { if (!first) first = t; assert.ok(c.legacyBoost() >= 1); } if (c.tellCamp()) { at = t; n++; } } console.log('     the banner: minute ' + (at / 60).toFixed(1)); assert.ok(at > 20 * 60 && at < 55 * 60, 'minute ' + (at / 60).toFixed(1));
     for (let t = 0; t < 120; t++) { bot(c, 1); if (c.tellCamp()) n++; } const d = fresh(); d.load(JSON.parse(JSON.stringify(c.save()))); d.S.run = Math.max(d.S.run, 1e9); if (d.tellCamp()) n++; assert.strictEqual(n, 1);

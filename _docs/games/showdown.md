@@ -50,3 +50,9 @@ at the showdown hands are turned over in order (whoever bet or raised last on th
 the first player after the button), and a hand that can't win or tie any pot it's in is mucked face down instead
 (its action `l` becomes `Muck`, the log says it mucks, and its cards are never published). Hands that end with
 everyone else folding are never shown.
+
+**Coach on phones (December 2026):** `layout()` adds `.cstrip` to `#app` on narrow upright screens (600 px and under) and
+when docked: the coach becomes a short strip, in its own space under the table upright (`coachH`) and in place of the
+room's name in the top bar sideways, so it never lies on your cards. The `.cs` dots only show there, where the line breaks
+are gone. Cards of the seats along the top (`.seat.down`) start just below the name plate, so their ranks can be read
+when hands are shown.

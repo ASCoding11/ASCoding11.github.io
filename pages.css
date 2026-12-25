@@ -93,7 +93,7 @@ body{background:var(--ground);-webkit-font-smoothing:antialiased;-moz-osx-font-s
 
 /* ---------- page heading ---------- */
 header{border-bottom:1px solid var(--line);padding-bottom:40px}
-.topbar + header{padding-top:clamp(36px,6vh,64px)}
+.topbar + header,.topbar + :where(main) > header{padding-top:clamp(36px,6vh,64px)}
 .kicker{display:flex;align-items:center;gap:10px;font:500 12px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin:0 0 16px}
 .kicker::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(245,128,37,.18)}
 h1{font:700 clamp(46px,7.2vw,96px)/.96 var(--head);letter-spacing:-.04em;text-transform:none;margin:0 0 0 -.03em;text-wrap:balance}
@@ -101,7 +101,11 @@ h1{font:700 clamp(46px,7.2vw,96px)/.96 var(--head);letter-spacing:-.04em;text-tr
 .crumbs{font:500 12px/1.4 var(--mono);letter-spacing:.03em;color:var(--ink-3);margin:0 0 14px}
 .crumbs a{color:var(--ink-2);text-decoration:none}
 .crumbs a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+/* Fingers: the trail above the title (the way back), a game page's type and a fold-out's title are small words, so each gets unseen room around it. */
+@media (pointer:coarse){.crumbs a,.kicker a{position:relative}.crumbs a::after,.kicker a::after{content:"";position:absolute;inset:-14px -7px}.rules summary{padding-block:11px;margin-block:-11px}}
 @media (max-width:480px){h1{font-size:clamp(36px,11vw,52px)}}
+@media (pointer:coarse){.guide p a,.guide li a,.guide td a{padding-block:7px}}   /* unseen room above and below a link: it doesn't move the lines */
+@media (max-width:340px){.guide p a,.guide li a{overflow-wrap:anywhere}}   /* a long address wraps rather than push the page wider than a very narrow phone */
 
 /* ---------- sections, project cards and steps ---------- */
 h2{font:600 clamp(26px,3vw,36px)/1.1 var(--head);letter-spacing:-.03em;text-transform:none;margin:0 0 18px;text-wrap:balance}

@@ -28,6 +28,7 @@
     // controls list
     'Move': 'Moverse', 'Jump': 'Saltar', 'Shoot': 'Disparar', 'Hold to aim / scope': 'Mantén para apuntar / mira',
     'Main gun · pistol': 'Arma principal · pistola', 'Throw a yolk bomb': 'Lanzar una bomba de yema', 'Melee whack': 'Golpe cuerpo a cuerpo',
+    'Look': 'Mirar', 'Left thumb': 'Pulgar izq.', 'Right thumb': 'Pulgar der.', 'Look speed': 'Velocidad de la cámara', 
     'Reload': 'Recargar', 'Use a streak reward': 'Usar un premio de racha', 'Scoreboard': 'Tabla', 'Pause, loadout, invite': 'Pausa, equipo, invitar',
     'Pick a weapon while cracked': 'Elegir arma mientras estás cascado', 'Change keys': 'Cambiar teclas',
     'SPACE': 'ESPACIO', 'LEFT CLICK': 'CLIC IZQ.', 'RIGHT CLICK': 'CLIC DER.', 'SHIFT · RIGHT CLICK': 'SHIFT · CLIC DER.', 'G OR E': 'G O E', 'L-CLICK': 'CLIC IZQ.', 'R-CLICK': 'CLIC DER.', 'SHIFT · R-CLICK': 'SHIFT · CLIC DER.', 'G or E': 'G o E', 'F or V': 'F o V',

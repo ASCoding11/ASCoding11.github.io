@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Prompted – Free Supplemental Essay Tracker for College Applications</title>
-<meta name="description" content="Prompted keeps every college's supplemental essay prompts, word limits, drafts and deadlines in one place, and shows you which prompts overlap so you can reuse your best writing. Free, and it runs entirely in your browser.">
+<title>Prompted – Free College Supplemental Essay Tracker</title>
+<meta name="description" content="Free essay tracker for college applications: every supplemental prompt, word limit, draft and deadline in one place, and which prompts you can reuse.">
 <link rel="canonical" href="https://ascoding11.github.io/prompted/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
@@ -263,6 +263,7 @@ dialog[open] .toast{bottom:84px}
     <a class="wordmark" href="../">ASCoding</a>
     <nav class="nav" aria-label="Site"><a href="../">Home</a><a href="../play/">Games</a><a href="../projects/">Web Development Projects</a><a href="../productivity/" aria-current="page">Productivity</a><a href="../engineering/">Engineering Projects</a><a href="../marketplace/">Marketplace</a></nav>
   </div>
+  <main>
   <header>
     <p class="kicker">Supplemental essay tracker</p>
     <h1>Prompted</h1>
@@ -313,6 +314,7 @@ dialog[open] .toast{bottom:84px}
       </div>
     </section>
   </div>
+  </main>
 
   <footer>© 2026 ASCoding · <a href="../contact/">Contact</a> · <a href="../privacy.html">Privacy policy</a> · <a href="../terms/">Terms</a></footer>
 </div>
@@ -643,7 +645,7 @@ function essayRow(e, opts = {}){
   const sc = schoolOf(e.schoolId);
   const over = e.limit && measure(e) > e.limit;
   const tag = e.group ? `<span class="chip ${COUNTED.has(e.id) ? 'acc' : ''}">${esc(e.pickLabel || 'Choose one')}</span>` : (e.required ? '' : '<span class="chip">Optional</span>');
-  return `<li><button class="erow" type="button" data-open="${e.id}">
+  return `<li><button class="erow" type="button" data-open="${esc(e.id)}">
     ${opts.school ? `<span class="dot" style="background:var(--c${sc.c % 8})" aria-hidden="true"></span>` : `<span class="st ${e.status}" title="${esc(STATUS[e.status])}" aria-label="${esc(STATUS[e.status])}"></span>`}
     <span class="p">${opts.school ? `<b>${esc(sc.name)}</b> · ` : ''}${esc(e.prompt || 'Untitled prompt')}</span>
     <span class="cnt">${countHTML(e)}</span>
@@ -732,19 +734,19 @@ function renderSchools(){
     if (s.url) { try { const u = new URL(s.url); if (/^https?:$/.test(u.protocol)) url = `<a href="${esc(u.href)}" target="_blank" rel="noopener noreferrer">${s.lib ? 'Admissions site' : 'Portal'} ↗</a>`; } catch (e) {} }
     const empty = s.lib ? '' : `<p class="notes">No prompts yet. Paste the school's supplement questions, or add them one at a time.</p>`;
     const shut = es.length > 0 && (s.shut != null ? s.shut : !!s.done);   // submitted schools start folded
-    const foldBtn = es.length ? `<button class="fold" type="button" data-act="fold" data-id="${s.id}" aria-expanded="${!shut}">${shut ? `Show ${es.length} prompt${es.length === 1 ? '' : 's'}` : 'Hide'}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>` : '';
+    const foldBtn = es.length ? `<button class="fold" type="button" data-act="fold" data-id="${esc(s.id)}" aria-expanded="${!shut}">${shut ? `Show ${es.length} prompt${es.length === 1 ? '' : 's'}` : 'Hide'}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>` : '';
     return `<article class="school ${s.done ? 'done' : ''} ${shut ? 'shut' : ''}" style="--sc:var(--c${s.c % 8})" aria-label="${esc(s.name)}">
       <div class="school-h">
         <div style="min-width:0"><h3>${esc(s.name)}</h3>
-          <div class="sub">${s.rank ? `<span class="chip" title="${esc(LIB ? LIB.ranking : '')}">#${s.rank}</span>` : ''}<span class="chip">${esc(s.plan)}</span>${s.deadline ? `<span>${esc(fmtDate(s.deadline, {month: 'long', day: 'numeric', year: 'numeric'}))}</span>` : ''}${s.done ? '<span class="chip acc">Submitted</span>' : `<span class="chip ${dueClass(n)}">${esc(dueText(n))}</span>`}${url}</div>
+          <div class="sub">${s.rank ? `<span class="chip" title="${esc(LIB ? LIB.ranking : '')}">#${+s.rank || 0}</span>` : ''}<span class="chip">${esc(s.plan)}</span>${s.deadline ? `<span>${esc(fmtDate(s.deadline, {month: 'long', day: 'numeric', year: 'numeric'}))}</span>` : ''}${s.done ? '<span class="chip acc">Submitted</span>' : `<span class="chip ${dueClass(n)}">${esc(dueText(n))}</span>`}${url}</div>
           ${s.college || s.app ? `<div class="sub">${[s.college, s.app].filter(Boolean).map(esc).join(' · ')}</div>` : ''}
         </div>
-        <div class="acts"><button class="btn sm ghost" type="button" data-act="edit-school" data-id="${s.id}">Edit</button>${s.done ? '' : `<button class="btn sm ghost" type="button" data-act="mark-done" data-id="${s.id}">Mark submitted</button>`}</div>
+        <div class="acts"><button class="btn sm ghost" type="button" data-act="edit-school" data-id="${esc(s.id)}">Edit</button>${s.done ? '' : `<button class="btn sm ghost" type="button" data-act="mark-done" data-id="${esc(s.id)}">Mark submitted</button>`}</div>
       </div>
       ${need.length || foldBtn ? `<div class="prog">${need.length ? `<span>${f} of ${need.length} final</span><span class="meter" aria-hidden="true"><i style="width:${(f / need.length * 100).toFixed(1)}%"></i></span>` : '<span style="flex:1">All optional</span>'}${foldBtn}</div>` : ''}
       ${s.notes && !shut ? `<p class="notes">${esc(s.notes)}</p>` : ''}
       ${shut ? '' : es.length ? `<ul class="ul">${es.map(e => essayRow(e)).join('')}</ul>` : empty}
-      ${shut ? '' : `<div class="school-f"><button class="btn sm ${s.lib ? '' : 'primary'}" type="button" data-act="paste" data-id="${s.id}">Paste prompts</button><button class="btn sm" type="button" data-act="add-essay" data-id="${s.id}">Add one prompt</button></div>`}
+      ${shut ? '' : `<div class="school-f"><button class="btn sm ${s.lib ? '' : 'primary'}" type="button" data-act="paste" data-id="${esc(s.id)}">Paste prompts</button><button class="btn sm" type="button" data-act="add-essay" data-id="${esc(s.id)}">Add one prompt</button></div>`}
     </article>`;
   }).join('');
 }
@@ -908,7 +910,7 @@ function updateCount(){
 function fillFrom(){
   const others = S.essays.filter(e => e !== cur && wordsIn(e.text) > 0).sort((a, b) => (a.type === cur.type ? 0 : 1) - (b.type === cur.type ? 0 : 1) || wordsIn(b.text) - wordsIn(a.text));
   const sel = $('#edFrom');
-  sel.innerHTML = `<option value="">Start from another draft…</option>` + others.map(e => `<option value="${e.id}">${esc(schoolOf(e.schoolId).name)} · ${esc(TYPE[e.type].label)} · ${fmtN(wordsIn(e.text))} words${e.type === cur.type ? ' (same kind)' : ''}</option>`).join('');
+  sel.innerHTML = `<option value="">Start from another draft…</option>` + others.map(e => `<option value="${esc(e.id)}">${esc(schoolOf(e.schoolId).name)} · ${esc(TYPE[e.type].label)} · ${fmtN(wordsIn(e.text))} words${e.type === cur.type ? ' (same kind)' : ''}</option>`).join('');
   sel.classList.toggle('hide', !others.length);
   const src = cur.reuseOf && S.essays.find(e => e.id === cur.reuseOf);
   sel.title = src ? `Adapted from your ${schoolOf(src.schoolId).name} draft` : '';
@@ -1248,6 +1250,7 @@ if (location.hash === '#sample') {
   if (!S.schools.length) loadSample();
 }
 </script>
+<script src="/offline.js" data-note="Offline · Prompted still works on this device" defer></script> <!-- opens with no internet once it has been visited (see _docs/site/offline.md) -->
 <script src="/analytics/tracker.js" data-site="prompted" defer></script>
 <script src="/account/account.js" defer></script>
 </body>

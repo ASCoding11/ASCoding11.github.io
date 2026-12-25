@@ -11,3 +11,13 @@ Rumble Karts, Starhop and Abyssal (secret), the admin-only previews (Midnight Op
 Black Tie, Hemlock, Road Rascals, Wet Paint, the tycoons), archived games without a card, the admin page, analytics,
 `offline.html`, `404.html` and the old redirect pages at the site root. When a preview opens to everyone, give it
 the same tag, canonical link and sitemap entry.
+
+**The public pages** name ascoding11.github.io in their files, and `functions/_middleware.js` turns that into
+ascoding11.com as they leave ascoding11.com, but only for the addresses listed in `_routes.json`. So **a new public page
+goes in `_routes.json` as well as `sitemap.xml`** (Contact, Terms and the Explore pages were missed until 25 Dec 2026, so
+Google was told their main address was the github.io copy). `node --test _tests/main-address.test.js` names any that are
+missing, and checks the list stays under Cloudflare's 100.
+
+**Descriptions:** Google cuts a page's description at about 155 characters and its title at about 60, so the public pages'
+fit in that, with "free" and what the page does first. The home page says "Over 40" games rather than a number that goes
+out of date. The games' folders, the Marketplace and `privacy.html` keep their own.

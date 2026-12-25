@@ -121,7 +121,9 @@ show's running order, and being knocked out says where you finished. On touch sc
 `body`: a stick, Jump, Dive and Grab buttons and drag-to-look, hidden while you watch or read a results card
 (`noctl`, `cardup`). Name, look, settings, best practice times and stats (shows, crowns, rounds qualified) are saved
 in the browser under `tumble-…`; nothing is stored online between shows. Parties can launch it (its row in `GAMES`
-in `party.js`). A test hook (`window.__ko`, with `advance(seconds)`) exists only when `navigator.webdriver` is set.
+in `party.js`). **Controllers** (`PAD`, through [controls.js](../site/controls.md)): sticks run and look, A jumps, X or RB
+dives, RT or LT grabs, left and right on the D-pad change who you watch. In the online lobby the bean can run about, so View hands
+the sticks to the lobby panel (`padLobby`) and B hands them back. The mouse is not caught while a controller is in use. A test hook (`window.__ko`, with `advance(seconds)`) exists only when `navigator.webdriver` is set.
 
 **Closet (November 2026, hidden: captains only for now):** extra looks worn on top of the look everyone already has:
 10 colours, 6 premium colours (gold, chrome, glow in the dark, see-through jelly, a slow rainbow shift, bubblegum
@@ -158,3 +160,6 @@ names stay English, the show's calls, round descriptions, lobby and results are 
 code uses `TRN()` (`TX` is the textures here); the results stamp shows `data-stamp-label` (the stamp's translation)
 while `data-stamp` keeps the English value the CSS keys on. Nothing translated is sent to the room. EN | ES switch
 in Settings and the pause card.
+
+**Start arch:** `arch(..., clear)` makes it a mesh of its own (the finish arch is baked in with the trim). On an upright
+phone it hides while the camera is within 6.5 of it, because from the back rows it covered the bean.

@@ -230,6 +230,13 @@ table.sc.stand td:nth-child(2),table.sc.stand th:nth-child(2){text-align:left}
 #loading{position:fixed;inset:0;display:grid;place-items:center;font-family:var(--f-d);font-weight:800;font-size:28px;background:var(--bg)}
 /* touch and small screens */
 body.touch #hint{display:none}
+body.touch #readout.step{color:var(--gold);font-size:17px}
+.tc{display:none}body.touch .tc{display:inline}body.touch li.tc{display:list-item}body.touch .kb,body.touch li.kb{display:none}
+/* a long screen keeps its buttons in sight at the bottom while the rest scrolls */
+body.touch #setup .card>.row,body.touch #prac .card>.row,body.touch #end .card>.row{position:sticky;bottom:-16px;z-index:1;margin:14px -16px -16px;padding:10px 16px 14px;background:#14291f;box-shadow:0 -10px 14px rgba(12,30,22,.7)}
+body.touch #setup .card,body.touch #prac .card,body.touch #end .card{padding:18px 16px 16px;scroll-padding-bottom:90px}
+body.touch #setup .card>.row>.btn,body.touch #prac .card>.row>.btn,body.touch #end .card>.row>.btn{flex:1 1 120px}
+@media (orientation:portrait){body.touch #banner{top:46%}}
 @media (max-width:760px){
   #hinfo{min-width:0;padding:7px 11px 8px}
   #hinfo .h1{font-size:18px}
@@ -288,6 +295,16 @@ body.touch #hint{display:none}
   #title{padding-bottom:14px}
   #title .tag{margin:4px 0 10px;font-size:15px}
   #logo{font-size:56px}
+  body.touch #banner{top:55%}
+  body.touch #readout.step{font-size:14px;white-space:nowrap}
+  /* the title fits a phone held sideways, and scrolls from its top if it ever can't */
+  body.touch #title{align-items:flex-start;padding-top:8px;padding-bottom:8px}
+  body.touch #title .tw{margin-top:auto;width:min(700px,100%)}
+  body.touch #logo{font-size:40px}
+  body.touch #title .tag{margin:2px 0 6px;font-size:14px}
+  body.touch #title .row{gap:8px;margin-top:8px}
+  body.touch #title .row>.btn{flex:1 1 108px;min-height:42px;padding:6px 8px;font-size:15px}
+  body.touch #title #resumeInfo{margin-top:4px}body.touch #title #xpInfo{margin-top:4px}
 }
 @media (prefers-reduced-motion:reduce){#banner,#toast,#shotinfo{transition:none}}
 </style>
@@ -521,19 +538,20 @@ body.touch #hint{display:none}
   <div class="card">
     <h2>How to play</h2>
     <ul class="help">
-      <li><b>Your caddie</b> works out the club, how hard to hit it and where to aim, with the wind and the slope in it. The gold mark on the meter is the power to stop at. Press <kbd>V</kbd> (or tap the caddie's line) to line up the way it says; on Amateur it does that for you. Settings has the switch.</li>
-      <li><b>Aim</b> with <kbd>A</kbd> <kbd>D</kbd> or the arrow keys (hold <kbd>Shift</kbd> to aim finely), by dragging the view, or by tapping the hole map. The ring shows where the ball would land with no wind.</li>
-      <li><b>Pick a club</b> with <kbd>Q</kbd> <kbd>E</kbd> or the mouse wheel. Every club has its own full distance, and a bad lie takes distance off it.</li>
-      <li><b>Swing</b> in three presses of <kbd>Space</kbd> (or clicks, or the Swing button): once to start, once to set the power as the marker runs left, and once as it comes back through the white line. Early pulls and hooks the ball left, late pushes and slices it right. The green band is your margin, and it gets smaller in the rough, in the sand and when you swing past 100%.</li>
-      <li><b>Spin:</b> click the ball (or <kbd>W</kbd> <kbd>S</kbd> <kbd>Z</kbd> <kbd>C</kbd>) to hit it high or low on the face: low for backspin that stops it on the green, high for a low, running shot, the sides to curve it.</li>
+      <li><b>Your caddie</b> works out the club, how hard to hit it and where to aim, with the wind and the slope in it. The gold mark on the meter is the power to stop at. <span class="kb">Press <kbd>V</kbd> (or tap the caddie's line) to line up the way it says;</span><span class="tc">Tap the caddie's line to line up the way it says;</span> on Amateur it does that for you. Settings has the switch.</li>
+      <li><b>Aim</b> <span class="kb">with <kbd>A</kbd> <kbd>D</kbd> or the arrow keys (hold <kbd>Shift</kbd> to aim finely), by dragging the view, or by tapping the hole map.</span><span class="tc">by dragging the view, with the ◀ ▶ buttons, or by tapping the hole map.</span> The ring shows where the ball would land with no wind.</li>
+      <li><b>Pick a club</b> <span class="kb">with <kbd>Q</kbd> <kbd>E</kbd> or the mouse wheel.</span><span class="tc">with the ‹ › beside its name.</span> Every club has its own full distance, and a bad lie takes distance off it.</li>
+      <li><b>Swing</b> <span class="kb">in three presses of <kbd>Space</kbd> (or clicks, or the Swing button): once to start,</span><span class="tc">in three taps of the big gold button: once to start,</span> once to set the power as the marker runs left, and once as it comes back through the white line. Early pulls and hooks the ball left, late pushes and slices it right. The green band is your margin, and it gets smaller in the rough, in the sand and when you swing past 100%.</li>
+      <li><b>Spin:</b> <span class="kb">click the ball (or <kbd>W</kbd> <kbd>S</kbd> <kbd>Z</kbd> <kbd>C</kbd>) to hit it high or low on the face:</span><span class="tc">tap or drag on the white Spin ball to hit it high or low on the face:</span> low for backspin that stops it on the green, high for a low, running shot, the sides to curve it.</li>
       <li><b>Wind</b> moves the ball more the higher it flies. The mountain course's thin air carries the ball farther.</li>
-      <li><b>Putting:</b> the grid on the green shows its slope (the dots flow downhill). Power sets how far the putt would roll on flat ground; <kbd>R</kbd> changes the putter's range and <kbd>G</kbd> hides the grid. The caddie reads the break and the pace; how much it tells you is in Settings (Putting read).</li>
-      <li><b>Penalties:</b> out of bounds (white stakes) costs a stroke and you play again from where you were. In the water costs a stroke, and you choose: drop beside where it crossed, drop farther back on the line to the pin, or play again from where you were. If a lie is hopeless, press <kbd>U</kbd> to call it unplayable: one stroke and the same three choices. A hole stops at par + 5.</li>
+      <li><b>Putting:</b> the grid on the green shows its slope (the dots flow downhill). Power sets how far the putt would roll on flat ground; <span class="kb"><kbd>R</kbd> changes the putter's range and <kbd>G</kbd> hides the grid.</span><span class="tc">the game sets the putter's range to suit the distance.</span> The caddie reads the break and the pace; how much it tells you is in Settings (Putting read).</li>
+      <li><b>Penalties:</b> out of bounds (white stakes) costs a stroke and you play again from where you were. In the water costs a stroke, and you choose: drop beside where it crossed, drop farther back on the line to the pin, or play again from where you were. If a lie is hopeless, <span class="kb">press <kbd>U</kbd> to call it unplayable:</span><span class="tc">tap Drop to call it unplayable:</span> one stroke and the same three choices. A hole stops at par + 5.</li>
       <li><b>Formats:</b> stroke play counts every shot. Stableford gives points for each hole (bogey 1, par 2, birdie 3, eagle 4), and you pick up when you can't score. Match play is hole by hole: win more holes than are left and it's over, so 3 &amp; 2 means three up with two to play. Dormie is as many up as there are holes left. Short putts are conceded.</li>
       <li><b>Tournaments:</b> 39 computer golfers play the same course on the same day, and the leaderboard moves as they do. Four-round events cut the field to the top 20 and ties after two rounds. A tie for first goes to sudden death.</li>
       <li><b>XP and upgrades:</b> every hole you finish earns XP (more for birdies, full rounds, harder difficulty and online matches). Spend it in Upgrades on power, accuracy, spin, recovery and better clubs. Each one you own makes the rest cost more.</li>
       <li><b>Online:</b> everyone in a room plays the same holes and wind at their own pace. The host chooses Own stats (upgrades count) or Even field (upgrades off for everyone).</li>
-      <li><kbd>T</kbd> looks at the target, <kbd>Tab</kbd> shows the scorecard, <kbd>Esc</kbd> pauses, hold <kbd>F</kbd> or press <kbd>Space</kbd> to speed up a shot.</li>
+      <li class="kb"><kbd>T</kbd> looks at the target, <kbd>Tab</kbd> shows the scorecard, <kbd>Esc</kbd> pauses, hold <kbd>F</kbd> or press <kbd>Space</kbd> to speed up a shot.</li>
+      <li class="tc">The eye button looks at the target, the card button shows the scorecard and the two bars pause. Tap FASTER to speed up a shot.</li>
       <li><b>Controller:</b> A swings, the left stick aims (hold LT to aim finely), LB and RB change club, the right stick sets the spin, X lines up with the caddie, Y looks at the target, B takes a drop, RT speeds the shot up, View shows the scorecard and Menu pauses.</li>
     </ul>
     <div class="row"><button class="btn pri" id="helpDone">Got it</button></div>
@@ -5545,6 +5563,7 @@ function addressCam() {
   const L = c.putter ? Math.min(9, distPin() + 1.5) : 45;
   const lx = b.x + d.x * L, lz = b.z + d.z * L;
   tLook.set(lx - d.z * rt * 0.5, (c.putter ? b.y : lerp(b.y, H.h(lx, lz), 0.5)) + (c.putter ? -0.1 : port ? -7 : -2.2), lz + d.x * rt * 0.5);
+  if (port && document.body.classList.contains('touch')) tLook.y -= Math.hypot(tLook.x - x, tLook.z - z) * (clamp((780 - innerHeight) / 1040, 0.03, 0.22) + (c.putter ? 0.09 : 0));   // an upright phone's bottom bar is about 300 px whatever the screen: tip the view down so the ball stands clear above it
 }
 function targetCam() {
   const d = aimDir(), p = ring.position;
@@ -5696,7 +5715,10 @@ function meterUI() {
     if (c.putter) ro = GS.ph ? `${Math.round(p * 100)}% · rolls ${fmtShort(p * PUTT_RANGES[GS.putt])} on flat` : `Putt: ${fmtShort(distPin())} to the hole`;
     else ro = GS.ph ? `${Math.round(p * 100)}% · carries about ${fmtD(effCarry(c, GS.lie) * (p <= 1 ? p : 1 + (p - 1) * 0.6))}` : `Full swing carries ${fmtD(effCarry(c, GS.lie))}`;
   }
-  $('readout').textContent = ro;
+  // the line under the meter names keys, so on a phone this one over it says what to tap at each step
+  const how = document.body.classList.contains('touch') && !PAD.seen && (GS.mode === 'aim' || GS.mode === 'swing'), step = how && GS.mode === 'swing' && GS.ph;
+  if (how) ro = GS.ph === 'back' ? `${Math.round(p * 100)}% · tap POWER${tp ? ' at the gold mark' : ' to set how hard'}` : GS.ph === 'down' ? `${Math.round(p * 100)}% · tap STRIKE on the white line` : `${c.putter ? 'Putt' : 'Swing'} in 3 taps: start, power, strike`;
+  $('readout').textContent = ro; $('readout').classList.toggle('step', !!step);
   $('hint').textContent = PAD.seen && GS.mode === 'aim' ? (c.putter ? 'A to putt · left stick aims · D-pad up: putter range · X line it up' : 'A to swing · left stick aims · LB / RB club · right stick spin · X line it up' + (canDrop() ? ' · B drop' : '')) : GS.mode === 'fly' ? '' : GS.ph === 'back' ? (tp ? 'Press again at the gold mark to set the power' : 'Press again to set the power') : GS.ph === 'down' ? 'Press as the marker crosses the white line' : GS.mode === 'aim' ? (c.putter ? 'Space or click to putt · A/D aim · R putter range · G grid' : 'Space or click to swing · A/D aim · Q/E club · W/S/Z/C spin · T target' + (canDrop() ? ' · U drop' : '')) : GS.mode === 'flight' ? 'Hold F or press Space to speed up' : '';
   const sl = GS.mode === 'fly' || GS.mode === 'done' ? 'SKIP' : GS.mode === 'flight' ? 'FASTER' : GS.ph === 'back' ? 'POWER' : GS.ph === 'down' ? 'STRIKE' : clubObj().putter ? 'PUTT' : 'SWING';
   if (sl !== meterUI.sl) { meterUI.sl = sl; $('swingBtn').textContent = sl; }
@@ -5872,7 +5894,7 @@ function updateSwing(dt) {
   } else if (GS.ph === 'down') {
     GS.m -= dt * downSpeed();
     golferPose(-Math.max(0, GS.m) / GS.power * Math.min(1.05, GS.power) * (c.putter ? 0.55 : 2.35), clubKind(c));
-    if (GS.m < -0.34) doStrike(0.34 / downSpeed() * 1000 + 40);
+    if (GS.m < -0.34) { if (document.body.classList.contains('touch') && !PAD.seen) toast('Too late: tap STRIKE on the white line'); doStrike(0.34 / downSpeed() * 1000 + 40); }
   }
 }
 

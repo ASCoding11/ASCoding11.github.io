@@ -487,7 +487,8 @@ function watchBoard(){
 }
 function drawBoard(){
   const v=boardVal||{},day=$('boardWhen').value==='day',t=now();
-  const rows=Object.keys(v).map(u=>Object.assign({u},v[u])).filter(r=>r&&((r.ok|0)+(r.no|0))>0&&(!day||t-(+r.ts||0)<16*3600e3));
+  const num=x=>typeof x==='number'&&isFinite(x)?x:0;
+  const rows=Object.keys(v).map(u=>{const r=v[u]||{};return{u,n:typeof r.n==='string'?r.n:'',ok:num(r.ok),no:num(r.no),ts:num(r.ts),lv:num(r.lv),rc:num(r.rc),bp:num(r.bp)}}).filter(r=>((r.ok|0)+(r.no|0))>0&&(!day||t-(+r.ts||0)<16*3600e3));
   rows.sort((a,b)=>(b.ok|0)-(a.ok|0)||(a.no|0)-(b.no|0)||String(a.n).localeCompare(String(b.n)));
   $('boardRows').innerHTML=rows.map((r,i)=>{
     const ok=r.ok|0,no=r.no|0,n=window.NameFilter?NameFilter.clean(tidy(r.n,14)):tidy(r.n,14);
@@ -515,7 +516,7 @@ function progress(o){
   const waitMs=2000-(Date.now()-lastPush);
   if(waitMs<=0)go();else pushT=setTimeout(go,waitMs);
 }
-const GAME_V=4;   // keep in step with QUIZ_V in ../slipstream/index.html
+const GAME_V=5;   // keep in step with QUIZ_V in ../slipstream/index.html
 function startRace(together){
   const n=readName($('name2'));
   if(!n){$('name2').focus();return say('setMsg','Type your name first, so the class board knows who you are.',true)}

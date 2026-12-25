@@ -149,9 +149,9 @@
   /* The Grand Cups: the goal that never runs out. Once the Grand Arena stands, its pad hosts a cup: per more on every job, sale
      and division for good, kept when you found a new company. The first cost what `first` says and lead up to `cost`, which
      each one after that is g times more than: about one a visit (until D.BAL 5 five or six fell in one visit and four in the
-     next). was: the prices until then, which a company begun under them keeps: `cost`, or in an older one still last or mid,
+     next; until 25 December 2026 a cup added 10% and cost 1.18 times the last, which made it one every other visit from the third week on). was: the prices until then, which a company begun under them keeps: `cost`, or in an older one still last or mid,
      and g (core.cupCost). The arena shows them (world.js), each in the colour of its name; after the twelfth the names come round again. */
-  D.CUP = { id: 'cup', name: 'Grand Cup', stage: 7, need: ['arena'], first: [11200e18, 30000e18, 80000e18, 200000e18], cost: 500000e18, g: 1.18, was: { cost: 11200e18, last: 5600e18, mid: 400e18, g: 1.4 }, per: 0.1, big: true, district: 'valley', desc: 'All income +10% for good, even after you found a new company.' };
+  D.CUP = { id: 'cup', name: 'Grand Cup', stage: 7, need: ['arena'], first: [11200e18, 30000e18, 80000e18, 200000e18], cost: 500000e18, g: 1.1, was: { cost: 11200e18, last: 5600e18, mid: 400e18, g: 1.4 }, per: 0.2, big: true, district: 'valley', desc: 'All income +20% for good, even after you found a new company.' };
   D.CUPS = [{ name: 'Copper Cup', c: 0xd9773a }, { name: 'Silver Cup', c: 0xc9d3e6 }, { name: 'Gold Cup', c: 0xffc21f }, { name: 'Emerald Cup', c: 0x1fc878 }, { name: 'Ruby Cup', c: 0xff3355 }, { name: 'Sapphire Cup', c: 0x2f6bff },
     { name: 'Amethyst Cup', c: 0xa04dff }, { name: 'Rose Cup', c: 0xff7ab8 }, { name: 'Ice Cup', c: 0x7fe4ff }, { name: 'Midnight Cup', c: 0x2a2f78 }, { name: 'Sunset Cup', c: 0xff8a1f }, { name: 'Diamond Cup', c: 0xf4fbff }];
 
@@ -182,6 +182,7 @@
   D.FLOW = 240;                 // seconds the steady income of core.steadyRate is averaged over
   D.FIRST = 180;                // a big building this many seconds away or less goes before a new company (core.foundFirst)
   D.WORTH = 2;                  // the income bonus has to grow this many times before the game calls a new company worth it (core.foundInfo)
+  D.STALL = { worth: 1.5, mins: 120 };   // or this many times, once the next building is more than `mins` minutes of income away: this company has stopped (core.stalled)
   D.BACK = [15, 25, 30, 30, 30, 35, 45];   // minutes of play until a new company earns as much a second as the last one did: your second company, your third... (measured with the test player founding at x2; the last figure goes for all later ones)
   D.PLANS = 0.5;                // a building you had in an earlier company costs this share of its price: you keep the plans (S.plans)
   D.FOUND_MIN = 10;             // fewest Founder Points a founding can give ($1M earned)

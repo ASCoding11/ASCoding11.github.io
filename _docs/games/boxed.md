@@ -40,3 +40,10 @@ three ways to play with their buttons; it is the picture on the card, in the hom
 share picture of the game and its guide, and `e63334287a3deaa3/m/thumbs/boxed.jpg` is the same picture at 560 × 350.
 Retake both if the look changes, and make its WebP copies (`preview-1280.webp`, `preview-1920.webp`, which the home
 page shows; see `index.html`) again.
+
+**On a phone** (`pointer:coarse`; a computer keeps its own behaviour): Next problem opens at the top of the new
+problem (`toProblem()`; Practice starts at the sheet, below its chips), and the browser may not shift the page when
+the problem text arrives late (`overflow-anchor:none` on `#solo`). The AIME typing box sits at the bottom of the
+bubble grid, right above the button, and `aboveKeys()` scrolls Check answer (or Lock in answer in a live game) above
+the number keyboard while someone types. Enter in the box checks the answer in the Daily five and Practice only; in
+a live game the button is still the one way to lock in.

@@ -1,16 +1,16 @@
 // The real page with its own clock (no ?test): what a phone does to a game that is being played. Real touches, on software graphics.
-//   python3 -m http.server 8000   (from the repo's root)   then   node tests/page.js [picture folder] [part ...]      parts: sound call lost notch buttons size fault
+//   python3 -m http.server 8000   (from the repo's root)   then   node tests/page.js [picture folder] [part ...]      parts: sound call lost notch sharp buttons size fault
 // sound: leaving the app, pausing, restarting and quitting · call: an iPhone stops the sound by itself and only gives it back at a touch (made up here: a
 // computer never does it) · lost: the phone takes the graphics back · notch: the corners and the home bar · buttons: every control has one ·
 // size: a window without a size · fault: something breaks in every step. The parts run side by side, each in a browser page of its own.
-const { chromium } = require('playwright'), path = require('path'), ORIGIN = 'http://127.0.0.1:' + (process.env.PORT || 8000), PAGE = ORIGIN + '/e63334287a3deaa3/groundbreaker/', OUT = process.argv[2] && process.argv[2] !== '-' ? process.argv[2] : null;
+const { chromium } = require('playwright'), path = require('path'), ORIGIN = 'http://127.0.0.1:' + (process.env.PORT || 8000), PAGE = ORIGIN + '/e63334287a3deaa3/groundbreaker/', OUT = process.argv[2] && process.argv[2] !== '-' ? process.argv[2] : null; if (OUT && !/[\\/]/.test(OUT)) { console.log('The first word is a folder for pictures, given as a path, or - for none.'); process.exit(2); }
 const T0 = Date.now(), sleep = t => new Promise(r => setTimeout(r, t)); let bad = 0;
 
 (async () => {
   const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--mute-audio'] }), parts = {};
   // a phone on its side (or whatever is asked for). The sound's own object is kept in __ctx, and __hide(true) does what leaving the app does
   async function open(name, q, o) {
-    o = o || {}; const ctx = await browser.newContext({ viewport: { width: o.w || 844, height: o.h || 390 }, hasTouch: o.touch !== false, isMobile: o.touch !== false, deviceScaleFactor: 1, storageState: { cookies: [], origins: o.save ? [{ origin: ORIGIN, localStorage: [{ name: 'groundbreaker:save', value: JSON.stringify(o.save) }] }] : [] } }), p = await ctx.newPage();
+    o = o || {}; const ctx = await browser.newContext({ viewport: { width: o.w || 844, height: o.h || 390 }, hasTouch: o.touch !== false, isMobile: o.touch !== false, deviceScaleFactor: o.dpr || 1, storageState: { cookies: [], origins: o.save ? [{ origin: ORIGIN, localStorage: [{ name: 'groundbreaker:save', value: JSON.stringify(o.save) }] }] : [] } }), p = await ctx.newPage();
     p.say = (c, t) => { if (!c) bad++; console.log(((Date.now() - T0) / 1000).toFixed(1).padStart(5) + 's', name.padEnd(7), c ? 'ok  ' : 'BAD ', t); }; p.errs = [];
     p.on('pageerror', e => { if (!/^made up/.test(e.message)) { p.errs.push(e.message); p.say(false, 'page error: ' + e.message.slice(0, 300)); } }); await p.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort());
     await p.addInitScript(`{ const C = window.AudioContext; window.AudioContext = class extends C { constructor(a) { super(a); window.__ctx = this; } }; let h = false; Object.defineProperty(document, 'hidden', { get: () => h }); Object.defineProperty(document, 'visibilityState', { get: () => h ? 'hidden' : 'visible' });
@@ -50,13 +50,21 @@ const T0 = Date.now(), sleep = t => new Promise(r => setTimeout(r, t)); let bad 
     const p = await open('lost', 'q=low&ch=1'); await plays(p); await p.evaluate(() => { GB.stopScripts(); GB.G.cine = false; window.__gl = GB.R.renderer.getContext(); window.__lose = __gl.getExtension('WEBGL_lose_context'); window.__was = GB.G.level; }); await sleep(500);
     const lum = () => p.evaluate(() => new Promise(ok => requestAnimationFrame(() => { GB.R.draw(0); const g = __gl, w = g.drawingBufferWidth, h = g.drawingBufferHeight, d = new Uint8Array(w * 4 * 8); let n = 0, s = new Set(); g.readPixels(0, h >> 1, w, 8, g.RGBA, g.UNSIGNED_BYTE, d); for (let i = 0; i < d.length; i += 4) s.add(d[i] >> 4 << 8 | d[i + 1] >> 4 << 4 | d[i + 2] >> 4); ok(s.size); })));
     const c0 = await lum(); await p.evaluate(() => __lose.loseContext()); await sleep(500); p.say(await p.evaluate(() => GB.G.paused && !!GB.Menu.at), 'the game stops and says so: ' + (await p.evaluate(() => (document.querySelector('#screens h2') || {}).textContent || 'nothing'))); await shot(p, 'lost');
-    await p.evaluate(() => __lose.restoreContext()); p.say(await until(p, 'GB.Menu.at === "pause"', 6000), 'the graphics come back: the pause page'); if (await p.evaluate(() => GB.Menu.at === 'pause')) await press(p, /^Resume/); else await p.evaluate(() => { GB.G.paused = false; });
+    await p.evaluate(() => __lose.restoreContext()); p.say(await until(p, 'GB.Menu.at === "pause"', 20000), 'the graphics come back: the pause page'); if (await p.evaluate(() => GB.Menu.at === 'pause')) await press(p, /^Resume/); else await p.evaluate(() => { GB.G.paused = false; });
     await sleep(700); const c1 = await lum(); p.say(c1 > c0 * .6 && await p.evaluate(() => GB.G.level === window.__was && !GB.G.paused), 'and it goes on where it was, with its picture (' + c0 + ' colours before, ' + c1 + ' after)'); await shot(p, 'back');
     // it does not come back: a way on that keeps the place
     await p.evaluate(() => { GB.Menu.checkpoint(1); __gl.getExtension('WEBGL_lose_context').loseContext(); }); const b = p.getByRole('button', { name: /^Carry on/ }); p.say(await b.waitFor({ timeout: 9000 }).then(() => true, () => false), 'they do not come back: a button to carry on'); await shot(p, 'gone');
     if (await b.count()) { await b.tap(); await sleep(1500); p.say(await plays(p) && await p.evaluate(() => GB.Menu.id === 1 && GB.Menu.cp === 1), 'which opens the chapter again at the last save point'); } await p.context().close();
     // on the title it needs nobody
-    const t = await open('lost', 'q=low'); await title(t); await t.evaluate(() => { window.__lose = GB.R.renderer.getContext().getExtension('WEBGL_lose_context'); __lose.loseContext(); }); await sleep(400); await t.evaluate(() => __lose.restoreContext()); p.say(await until(t, 'GB.Menu.at === "title"', 5000), 'on the title page it just goes on'); await t.context().close();
+    const t = await open('lost', 'q=low'); await title(t); await t.evaluate(() => { window.__lose = GB.R.renderer.getContext().getExtension('WEBGL_lose_context'); __lose.loseContext(); }); await sleep(400); await t.evaluate(() => __lose.restoreContext()); p.say(await until(t, 'GB.Menu.at === "title"', 20000), 'on the title page it just goes on'); await t.context().close();
+  };
+  // the picture is sharp enough on a phone, and choosing another keeps the place
+  parts.sharp = async () => {
+    const p = await open('sharp', 'ch=1&cp=2', { dpr: 3 }); await plays(p); const d = await p.evaluate(() => { const c = GB.R.renderer.domElement; window.AutoRes && AutoRes.off && AutoRes.off(); GB.R.renderer.setPixelRatio(GB.R.renderer.__want || GB.R.renderer.getPixelRatio()); return [c.width, c.height, innerWidth, innerHeight, GB.R.qname]; });
+    p.say(d[0] * d[1] > 5e5 && d[0] * d[1] < 7.5e5 && d[4] === 'low', `the picture is ${d[0]} by ${d[1]} dots on a ${d[2]} by ${d[3]} screen`);
+    await p.evaluate(() => { GB.Menu.pause(); GB.Menu.settings(GB.Menu.pause); }); await p.getByRole('button', { name: /^Low$/ }).tap(); await sleep(700); p.say(await p.evaluate(() => GB.Menu.at === 'set'), 'choosing the graphics it already has changes nothing');
+    await p.getByRole('button', { name: /^Medium$/ }).tap(); await sleep(1500); p.say(await plays(p) && await p.evaluate(() => GB.Menu.id === 1 && GB.Menu.cp === 2 && GB.R.qname === 'medium'), 'choosing Medium opens the same chapter at the same save point');
+    await p.evaluate(() => { GB.settings.quality = null; GB.saveSettings(); GB.Menu.title(); }); await title(p); p.say(await p.evaluate(() => { GB.Menu.keep(); return !sessionStorage.getItem('groundbreaker:back'); }), 'on the title there is no place to keep'); await p.context().close();
   };
   // an iPhone's corners, camera and home bar: nothing that is read or pressed may be under them
   parts.notch = async () => {

@@ -163,6 +163,7 @@
     R.scene.add(S.dome);
     S.pmrem = new T.PMREMGenerator(R.renderer);
   };
+  S.repaint = function () { S.pmrem = new T.PMREMGenerator(R.renderer); S.rt = null; };   // (R.repaint: R.setAtmos then paints the reflections again)
   // the ring of a time of day as it is seen: with the light across from the sun (uAfter), at the middle of its two heights
   function ringOf(p, a, i) {
     if (!a.after) return p.ring[i]; var f = 0.5 - 0.5 * Math.cos(((i / 3 | 0) % 16 - 8) / 8 * Math.PI);

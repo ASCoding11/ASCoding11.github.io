@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Harvest Steps · Footstep Power Workbench</title>
-<meta name="description" content="Harvest Steps: a kinetic floor mat for the Union Square Greenmarket that turns footsteps into electricity. Interactive 3D workbench with a step-by-step animation, an exploded blueprint, live energy physics, a market layout and a bench prototype you can build.">
+<meta name="description" content="A floor mat that turns footsteps into electricity, in an interactive 3D workbench: watch each step, pull the tile apart and see how much power it makes.">
 <link rel="canonical" href="https://ascoding11.github.io/harvest-steps/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ASCoding">
 <meta property="og:title" content="Harvest Steps · Footstep Power Workbench">
-<meta property="og:description" content="Harvest Steps: a kinetic floor mat for the Union Square Greenmarket that turns footsteps into electricity. Interactive 3D workbench with a step-by-step animation, an exploded blueprint, live energy physics, a market layout and a bench prototype you can build.">
+<meta property="og:description" content="A floor mat that turns footsteps into electricity, in an interactive 3D workbench: watch each step, pull the tile apart and see how much power it makes.">
 <meta property="og:url" content="https://ascoding11.github.io/harvest-steps/">
 <meta property="og:image" content="https://ascoding11.github.io/harvest-steps/preview.jpg">
 <meta property="og:image:width" content="1920">
@@ -213,7 +213,7 @@ pre{background:#030d11;border:1px solid var(--line);border-radius:8px;padding:14
 }
 @media (prefers-reduced-motion: reduce){ .tab,.seq button{transition:none} }
 /* 16px, so an iPhone doesn't zoom the page when you tap a menu */
-@media (pointer:coarse){select{font-size:16px!important}}
+@media (pointer:coarse){select{font-size:16px!important}.scrub{height:38px;margin-block:-4px}.crumb a{padding-block:11px}}  /* and room for a finger on the sliders and the way back */
 </style>
 <link rel="icon" href="/icons/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32">
@@ -1301,5 +1301,6 @@ document.querySelectorAll('#toc button').forEach(b => b.addEventListener('click'
 window.__hs = {seek(t) { seqT = t; seqPlaying = false; $('play').textContent = '▶ Play'; }, setTab, setMode, P, model, select: k => select(parts.find(p => p.key === k) || null), showStep};
 })();
 </script>
+<script src="/offline.js" data-note="Offline · this page still works" defer></script> <!-- opens with no internet once it has been visited (see _docs/site/offline.md) -->
 </body>
 </html>

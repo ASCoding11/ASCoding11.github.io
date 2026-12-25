@@ -162,6 +162,12 @@ body.touch #pauseBtn{width:58px;height:58px}
 #edSide{position:absolute;right:8px;top:62px;display:flex;flex-direction:column;gap:6px}
 #edSide button{width:44px;height:44px;border:0;border-radius:4px;background:rgba(12,10,23,.9);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);font-weight:900;font-size:18px}
 
+/* upright phones: the top buttons take four or five rows, so the view buttons sit in a row above the pieces instead of on them */
+@media (max-width:560px){body.touch #edSide{top:auto;bottom:calc(72px + env(safe-area-inset-bottom));flex-direction:row}body.touch #edMsg{top:auto;bottom:calc(126px + env(safe-area-inset-bottom))}}
+/* phones held sideways: a smaller logo, so the first levels and their Play buttons are on the first screen */
+@media (max-height:440px){body.touch #menu{gap:8px}body.touch .logo{width:min(250px,42vw);margin-top:0}body.touch .tag{display:none}}
+@media (max-height:330px){body.touch #edSide{gap:3px}body.touch #edSide button{height:38px}}   /* all four above the pieces */
+
 .kbonly{}
 body.touch .kbonly{display:none!important}
 .touchonly{display:none!important}
@@ -713,14 +719,23 @@ var BV = (function () {
     var body = JSON.stringify({ v: 1, name: String(d.name || 'Untitled').slice(0, 40), track: d.track, start: d.start, o: d.o, by: String(d.by || '').slice(0, 24), vf: d.vf || 0 });
     return 'BV1-' + b64e(body) + '-' + hash(body);
   }
+  // Sizes a pasted level may use, far past anything the editor or the built-in levels do (longest level under 2,000
+  // units, rotors with 3 arms of 2.3): work grows with these numbers, and a huge one would freeze the page.
+  var MAX_AT = 10000, MAX_ARM = 10, MAX_ARMS = 8;
+  function fits(a) {
+    if (a[0] === 'w') return !(Math.abs(a[3]) > MAX_ARM) && !(a[4] > MAX_ARMS);
+    if (a[0] === 'g' && a[2] === 's') return SPEEDS[a[3]] !== undefined;
+    return true;
+  }
   function decode(code) {
     code = String(code || '').replace(/\s+/g, '');
     var m = /^BV1-([A-Za-z0-9_-]+)-([0-9a-z]+)$/.exec(code);
     if (!m) throw new Error('bad');
     var body = b64d(m[1]); if (hash(body) !== m[2]) throw new Error('damaged');
     var d = JSON.parse(body);
-    if (!d || !Array.isArray(d.o) || !SONGS[d.track] || d.o.length > 6000) throw new Error('bad');
-    d.o = d.o.filter(function (a) { return Array.isArray(a) && typeof a[0] === 'string' && a.length < 10 && a.slice(1).every(function (v) { return typeof v === 'number' ? isFinite(v) : typeof v === 'string' && v.length < 8; }); });
+    if (!d || !Array.isArray(d.o) || !Object.prototype.hasOwnProperty.call(SONGS, d.track) || d.o.length > 6000) throw new Error('bad');
+    if (d.start && SPEEDS[d.start.sp] === undefined) d.start.sp = 1;
+    d.o = d.o.filter(function (a) { return Array.isArray(a) && typeof a[0] === 'string' && a.length < 10 && a.slice(1).every(function (v) { return typeof v === 'number' ? Math.abs(v) <= MAX_AT : typeof v === 'string' && v.length < 8; }) && fits(a); });
     return d;
   }
 
@@ -1314,7 +1329,9 @@ var BV = (function () {
   var SAVE = load('beatvault:save', { v: 1, lv: {} });
   var SET = load('beatvault:set', { v: 1, mv: 75, sv: 80, lat: 0, fx: 0, hb: 1 });
   var EDIT = load('beatvault:edit', { v: 1, lv: [] });
-  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches && localStorage.getItem('beatvault:set') == null) SET.fx = 1;
+  if (!SAVE.lv || typeof SAVE.lv !== 'object') SAVE.lv = {};
+  if (!Array.isArray(EDIT.lv)) EDIT.lv = [];
+  try { if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches && localStorage.getItem('beatvault:set') == null) SET.fx = 1; } catch (e) { SET.fx = 1; }   // storage can be blocked
   document.documentElement.classList.toggle('calm', SET.fx === 1); if (document.body) document.body.classList.toggle('calm', SET.fx === 1);
   function rec(id) { return SAVE.lv[id] || (SAVE.lv[id] = { b: 0, pb: 0, c: 0, k: 0, a: 0, t: 0 }); }
   function saveAll() { store('beatvault:save', SAVE); }

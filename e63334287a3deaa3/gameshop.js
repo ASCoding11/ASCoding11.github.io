@@ -227,6 +227,15 @@
   }
   // Not the shop's, but this is the one file every game loads: sound that comes back after leaving the app.
   var snd = document.createElement('script'); snd.src = BASE + 'soundback.js'; document.head.appendChild(snd);
+  // Also for every game: a thumb that starts on a slider and scrolls the page moves the slider first, so sensitivity or volume
+  // changed without the player knowing. When the browser takes the touch over to scroll, the slider goes back.
+  var held = null, heldAt = '';
+  function slider(e) { var r = e.target; return r && r.type === 'range' && e.pointerType === 'touch' ? r : null; }
+  window.addEventListener('pointerdown', function (e) { held = slider(e); if (held) heldAt = held.value; }, true);
+  window.addEventListener('pointercancel', function (e) {
+    var r = slider(e); if (!r || r !== held || r.value === heldAt) return;
+    r.value = heldAt; r.dispatchEvent(new Event('input', { bubbles: true }));
+  }, true);
   // captains.js is only fetched here once the game itself has loaded.
   if (K()) start(); else if (document.readyState === 'complete') boot(); else window.addEventListener('load', boot);
 })();

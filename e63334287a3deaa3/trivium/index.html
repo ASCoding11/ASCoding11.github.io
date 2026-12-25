@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/e63334287a3deaa3/earlytap.js"></script> <!-- a tap on the menu counts while the game is still loading -->
 <script src="/e63334287a3deaa3/lang.js"></script>
 <script src="/e63334287a3deaa3/trivium/es.js"></script>
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
@@ -15,9 +16,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 /* Same Firebase project and Firestore rules as Hype Cycle Exchange and Boxed.
    Trivium contests live in the same "games" collection, marked kind: "trivia". */
@@ -31,28 +29,6 @@ const FIREBASE_CONFIG = {
    Each file calls TRIVIA.cat(id, name, rows). */
 window.TRIVIA = { cats: [], cat(id, name, rows){ this.cats.push({id, name, rows}); } };
 </script>
-<script src="../events.js"></script>
-<script src="bank/geography.js"></script>
-<script src="bank/history.js"></script>
-<script src="bank/science.js"></script>
-<script src="bank/space.js"></script>
-<script src="bank/animals.js"></script>
-<script src="bank/body.js"></script>
-<script src="bank/literature.js"></script>
-<script src="bank/arts.js"></script>
-<script src="bank/screen.js"></script>
-<script src="bank/sports.js"></script>
-<script src="bank/food.js"></script>
-<script src="bank/math.js"></script>
-<script src="bank/tech.js"></script>
-<script src="bank/myth.js"></script>
-<script src="bank/money.js"></script>
-<script src="bank/words.js"></script>
-<script src="bank/usa.js"></script>
-<script src="bank/games.js"></script>
-<script src="bank/nyc.js"></script>
-<script src="bank/basketball.js"></script>
-<script src="bank/thanksgiving.js"></script> <!-- seasonal: adds nothing outside Turkey Week -->
 <style>
 :root{
   color-scheme:dark;
@@ -303,7 +279,23 @@ html.rails .rail.r{right:max(8px,calc(50% - 590px - 176px))}
   .after .btn{width:100%}
   .qtext{margin-bottom:16px}
   .qr{display:none}
+  .hud{gap:10px}
+  .hud .grow{display:none}
+  .hud .timer{margin-left:auto;min-width:2.4em}
 }
+/* a sideways phone: the question, all four answers and what comes after them on one screen */
+@media (max-height:480px){
+  .hud{padding:6px 0;gap:8px 12px}
+  .qcard{margin-top:8px}
+  .qmeta{margin-bottom:5px}
+  .qtext{font-size:20px;margin-bottom:9px}
+  .answers{gap:8px}
+  .ans{min-height:50px;padding:7px 12px;font-size:16px}
+  .after{margin-top:10px;gap:8px 14px;align-items:center}
+  .after .btn{padding-top:10px;padding-bottom:10px}
+}
+/* phones: a page long enough for each question to start at its own top (toQuestion) */
+@media (max-width:600px),(max-height:480px){#solo{min-height:100vh;min-height:100dvh}#soloAfter{scroll-margin-bottom:12px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="trivium" defer></script>
@@ -505,6 +497,32 @@ function showAd(id){
   });
 }
 </script>
+<!-- down here, not in the head, so a slow phone sees the menu before the questions (about 160 KB sent) and Firebase have arrived -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="../events.js"></script>
+<script src="bank/geography.js"></script>
+<script src="bank/history.js"></script>
+<script src="bank/science.js"></script>
+<script src="bank/space.js"></script>
+<script src="bank/animals.js"></script>
+<script src="bank/body.js"></script>
+<script src="bank/literature.js"></script>
+<script src="bank/arts.js"></script>
+<script src="bank/screen.js"></script>
+<script src="bank/sports.js"></script>
+<script src="bank/food.js"></script>
+<script src="bank/math.js"></script>
+<script src="bank/tech.js"></script>
+<script src="bank/myth.js"></script>
+<script src="bank/money.js"></script>
+<script src="bank/words.js"></script>
+<script src="bank/usa.js"></script>
+<script src="bank/games.js"></script>
+<script src="bank/nyc.js"></script>
+<script src="bank/basketball.js"></script>
+<script src="bank/thanksgiving.js"></script> <!-- seasonal: adds nothing outside Turkey Week -->
 <script>
 (() => {
 "use strict";
@@ -765,8 +783,14 @@ function nextSolo(){
   box.onclick = e => { const b = e.target.closest(".ans"); if (b && !b.disabled) answerSolo(+b.dataset.i); };
   $("soloAfter").hidden = true;
   renderSoloHud();
+  toQuestion();
   soloTimer = setInterval(soloTick, 100); soloTick();
 }
+// On a phone the page moves by itself: to the question when it starts, and to Next and the fact once it is answered.
+const phoneSize = () => matchMedia("(max-width:600px),(max-height:480px)").matches;
+const glide = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+function toQuestion(){ if (phoneSize()) $("solo").scrollIntoView({block: "start"}); }
+function toAfter(){ if (phoneSize()) $("soloAfter").scrollIntoView({behavior: glide, block: "nearest"}); }
 function renderSoloHud(){
   const m = solo.mode;
   $("soloProg").textContent = m === "daily" || m === "quick" ? "Question " + Math.min(solo.answered ? solo.i : solo.i + 1, solo.items.length) + " of " + solo.items.length : m === "survival" ? solo.right + " right" : solo.right + " right";
@@ -838,6 +862,7 @@ function answerSolo(v){
   $("soloNext").textContent = last ? "See results ›" : "Next ›";
   $("soloAfter").hidden = false;
   $("soloNext").focus({preventScroll: true});
+  toAfter();
 }
 $("soloNext").onclick = () => { if (solo && solo.answered) nextSolo(); };
 $("soloQuit").onclick = () => { clearInterval(soloTimer); if (solo && solo.mode !== "daily" && solo.results.length) finishSolo(); else { solo = null; show("landing"); } };

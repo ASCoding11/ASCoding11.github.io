@@ -99,6 +99,7 @@ summary::before{content:'＋ ';color:var(--yolk-2)}
 details[open] summary::before{content:'－ '}
 .keys{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin:10px 0 0;font-size:14px}
 .keys div{display:flex;gap:8px;align-items:baseline}
+.keys.tOnly,body.touch .keys.kOnly{display:none} body.touch .keys.tOnly{display:grid}
 .keys dt{font-weight:900;min-width:70px;font-size:12px;background:var(--ink);color:var(--cream);border-radius:6px;padding:1px 6px;text-align:center}
 .keys dd{margin:0;font-weight:700}
 .setting{display:flex;align-items:center;gap:12px;margin:10px 0 0;font-weight:800;font-size:14px}
@@ -258,6 +259,7 @@ details[open] summary::before{content:'－ '}
 body.touch #touch{display:block}
 #tLook{position:absolute;inset:0;pointer-events:auto;touch-action:none}
 #tStick{position:absolute;left:calc(26px + env(safe-area-inset-left,0px));bottom:calc(26px + env(safe-area-inset-bottom,0px));width:132px;height:132px;border-radius:50%;background:rgba(43,26,16,.28);border:3px solid rgba(255,253,248,.75);pointer-events:auto;touch-action:none}
+#tStick::before{content:'';position:absolute;inset:-26px;border-radius:50%}   /* a thumb that lands beside it still counts */
 #tStick i{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:var(--cream);border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink)}
 .tb{position:absolute;pointer-events:auto;touch-action:none;width:58px;height:58px;border-radius:50%;border:3px solid var(--ink);background:rgba(255,248,232,.88);color:var(--ink);font:400 14px var(--f-d);letter-spacing:.02em;box-shadow:0 4px 0 var(--ink);padding:0;-webkit-user-select:none;user-select:none}
 .tb.on{background:var(--yolk);transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
@@ -277,6 +279,12 @@ body.touch #ammo{right:calc(12px + env(safe-area-inset-right,0px));bottom:auto;t
 body.touch #hpbar{width:100px}
 body.touch #top{transform:translateX(-50%) scale(.72);transform-origin:center top}
 body.touch #feed{top:calc(96px + env(safe-area-inset-top,0px))}
+body.touch #board{z-index:1}   /* over the touch buttons while it's held up */
+body.touch #room::placeholder{font-size:.84em}
+@media (orientation:landscape){body.touch #feed{top:calc(66px + env(safe-area-inset-top,0px));right:calc(144px + env(safe-area-inset-right,0px))}body.touch #netline{top:calc(56px + env(safe-area-inset-top,0px))}}   /* left of Reload and Bomb */
+@media (orientation:landscape) and (max-width:700px){body.touch #hpbar{width:44px}body.touch #hpw{gap:6px}body.touch #top{margin-left:8px}body.touch #feed div:nth-child(n+4){display:none}}
+@media (max-height:480px){#board{padding:8px 16px}#board h3{font-size:16px;margin:0 0 2px}#board .standings th,#board .standings td{padding-top:3px;padding-bottom:3px}}
+@media (max-height:480px){#end{padding-bottom:0}#end .row{position:sticky;bottom:0;z-index:1;background:var(--cream);margin:10px -22px 0!important;padding:8px 22px 12px;border-radius:0 0 18px 18px}#end .msg:empty{display:none}}
 body.touch #dead{top:auto;bottom:calc(190px + env(safe-area-inset-bottom,0px));min-width:0}
 body.touch #lockHint{display:none}
 /* Rebinding keys is for keyboards: the touch layout leaves those buttons out. */
@@ -321,6 +329,7 @@ body.touch #hud.training #banner{top:calc(114px + env(safe-area-inset-top,0px))}
 .ksp{display:flex;gap:4px;margin-left:2px}
 .ksp i{font-style:normal;width:20px;height:24px;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--ink);background:rgba(255,248,232,.35);border:2px solid var(--ink);border-radius:50%/60% 60% 40% 40%}
 .ksp i.on{background:var(--yolk)}
+.kc,.ksp i{text-shadow:none}   /* dark letters: the HUD's dark outline made them a smudge */
 #ksH{display:flex;flex-wrap:wrap;gap:5px;max-width:260px}
 .kc{display:inline-flex;align-items:center;gap:6px;background:var(--cream);color:var(--ink);border:2.5px solid var(--ink);border-radius:999px;padding:2px 10px 2px 4px;font-size:13px;box-shadow:0 3px 0 var(--ink)}
 .kc kbd{font:inherit;font-size:11px;background:var(--ink);color:var(--cream);border-radius:999px;padding:1px 7px}
@@ -495,7 +504,14 @@ body.touch #ksH{max-width:210px}
         </div>
         <details>
           <summary>Controls</summary>
-          <dl class="keys">
+          <dl class="keys tOnly">
+            <div><dt>Left thumb</dt><dd>Move</dd></div><div><dt>Right thumb</dt><dd>Look</dd></div>
+            <div><dt>FIRE</dt><dd>Shoot</dd></div><div><dt>AIM</dt><dd>Aim / scope</dd></div>
+            <div><dt>SWAP</dt><dd>Main gun · pistol</dd></div><div><dt>BOMB</dt><dd>Throw a yolk bomb</dd></div>
+            <div><dt>BONK</dt><dd>Melee whack</dd></div><div><dt>RELOAD</dt><dd>Reload</dd></div>
+            <div><dt>TAB</dt><dd>Scoreboard</dd></div><div><dt>JUMP</dt><dd>Jump</dd></div>
+          </dl>
+          <dl class="keys kOnly">
             <div><dt data-kb="forward left back right" data-kb-short data-kb-join="" data-kb-case="upper">WASD</dt><dd>Move</dd></div>
             <div><dt data-kb="jump" data-kb-short data-kb-case="upper">SPACE</dt><dd>Jump</dd></div>
             <div><dt data-kb="fire" data-kb-short data-kb-case="upper">L-CLICK</dt><dd>Shoot</dd></div>
@@ -509,11 +525,12 @@ body.touch #ksH{max-width:210px}
             <div><dt>ESC</dt><dd>Pause, loadout, invite</dd></div>
             <div><dt>1–5</dt><dd>Pick a weapon while cracked</dd></div>
           </dl>
+          <div data-pad-list hidden></div>
           <button class="btn alt" id="keysMenu" type="button" style="margin-top:10px;font-size:18px">Change keys</button>
         </details>
         <details>
           <summary>Settings</summary>
-          <label class="setting"><span>Mouse speed</span><input type="range" id="sens" min="0.2" max="3" step="0.05"><output id="sensOut"></output></label>
+          <label class="setting"><span id="sensLbl">Mouse speed</span><input type="range" id="sens" min="0.2" max="3" step="0.05"><output id="sensOut"></output></label>
           <label class="setting"><span>Volume</span><input type="range" id="vol" min="0" max="1" step="0.05"><output id="volOut"></output></label>
           <div class="setting"><span>Language</span><div data-lang-toggle></div></div>
           <div class="setting"><span>Graphics</span><div class="seg" id="gfxSeg" role="group" aria-label="Graphics quality"><button type="button" data-q="high">Pretty</button><button type="button" data-q="fast">Fast</button></div></div>
@@ -554,6 +571,7 @@ body.touch #ksH{max-width:210px}
         <button class="btn red" id="leave" type="button">Leave match</button>
       </div>
       <p class="msg" id="inviteMsg"></p>
+      <div data-pad-list hidden></div>
       <div data-lang-toggle style="margin-top:10px"></div>
     </div>
   </section>
@@ -583,6 +601,7 @@ body.touch #ksH{max-width:210px}
 <script src="models.js"></script>
 <script src="props.js"></script>
 <script src="../keybinds.js"></script>
+<script src="../controls.js"></script>
 <script src="../netsmooth.js"></script>
 <script src="../events.js"></script>
 <script src="../colyseus.js"></script> <!-- the game relay: online rooms go through it (see README) -->
@@ -3336,7 +3355,7 @@ async function loadLeaderboard(){
   try{
     await withTimeout(Net.init(),28000,'timeout');
     const s=await withTimeout(Net.db.ref('rooms/sc-ratings/players').once('value'),10000,'timeout');
-    const rows=[];s.forEach(c=>{const v=c.val();if(v&&isFinite(+v.r)&&(+v.g||0)>=1)rows.push({uid:c.key,n:cleanName(v.n),r:Math.round(clamp(+v.r,100,3000)),g:v.g|0})});
+    const rows=[];s.forEach(c=>{const v=c.val();if(v&&typeof v.r==='number'&&isFinite(v.r)&&typeof v.g==='number'&&v.g>=1)rows.push({uid:c.key,n:cleanName(v.n),r:Math.round(clamp(+v.r,100,3000)),g:v.g|0})});
     rows.sort((a,b)=>b.r-a.r||b.g-a.g);lbCache=rows;
     ol.textContent='';
     const mine=rows.findIndex(x=>x.uid===Net.uid);
@@ -3473,7 +3492,7 @@ function updateHud(dt){
   if(online){const others=ents.filter(e=>e.remote&&e.active).length;if(Net.matchId==null&&Net.roundErr)nl=TX('The database wouldn\'t start this room\'s match ({e})',{e:Net.roundErr.code||Net.roundErr.message});else if(!others)nl=TX(Net.isPublic?'Waiting for other eggs to join this lobby…':'Waiting for friends · Esc for the invite link')}
   if(mapCtf&&!nl&&player.carry!=null)nl=TX(ctfS.f[player.team].st===0?'You have the flag: run it home':'You have the flag, but yours must be home to score');
   setT('netline',nl);
-  setHid('lockHint',!!document.pointerLockElement||paused);
+  setHid('lockHint',!!document.pointerLockElement||paused||PAD.on);
   if(touchUI)$('tAim').classList.toggle('on',!!tAct.aim);
   setHid('tNade',oneGun());setHid('tSwap',oneGun());   // one gun and no yolk bombs in the gun modes and Gun Game
   if(touchUI&&mode==='training'){
@@ -3489,7 +3508,7 @@ function updateHud(dt){
 //  Input
 // =====================================================================
 function requestLock(){
-  if(touchUI)return;
+  if(touchUI||PAD.on)return;
   try{const r=view.requestPointerLock();if(r&&r.catch)r.catch(()=>{})}catch(e){}
 }
 document.addEventListener('pointerlockchange',()=>{
@@ -3520,22 +3539,23 @@ document.addEventListener('mousemove',e=>{
   swayX=clamp(swayX-e.movementX*.00012,-.03,.03);swayY=clamp(swayY+e.movementY*.00012,-.03,.03);
 });
 // one-shot actions, from a key or a mouse button
-function pressAction(c){
+function pressAction(c){pressAct(id=>KB.is(id,c),c)}
+function pressAct(is,c){   // is(id): was that the button for this action?
   if(mode==='training'){
     // any gun at any time: 1-5 the main guns, 6 the pistol (fixed keys); Reset training stats is T by default
     const m=/^Digit([1-6])$/.exec(c);
     if(m){trainGun(+m[1]);return}
-    if(KB.is('trainReset',c)){resetTraining();return}
+    if(is('trainReset')){resetTraining();return}
   }
-  if(KB.is('fire',c))clickQueued=.15;
-  if(KB.is('reload',c))startReload(player);
-  else if(KB.is('main',c))switchSlot(player,0);
-  else if(KB.is('pistol',c))switchSlot(player,1);
-  else if(KB.is('swap',c))switchSlot(player,player.slot?0:1);
-  else if(KB.is('nade',c))throwNade(player);
-  else if(KB.is('melee',c))melee(player);
-  else if(KB.is('reward',c))useReward(player);
-  else if(KB.is('jump',c)&&player.onGround){player.vel.y=jumpV();player.onGround=false;sfx('jump')}
+  if(is('fire'))clickQueued=.15;
+  if(is('reload'))startReload(player);
+  else if(is('main'))switchSlot(player,0);
+  else if(is('pistol'))switchSlot(player,1);
+  else if(is('swap'))switchSlot(player,player.slot?0:1);
+  else if(is('nade'))throwNade(player);
+  else if(is('melee'))melee(player);
+  else if(is('reward'))useReward(player);
+  else if(is('jump')&&player.onGround){player.vel.y=jumpV();player.onGround=false;sfx('jump')}
 }
 document.addEventListener('mousedown',e=>{
   if(document.pointerLockElement!==view)return;
@@ -3567,7 +3587,7 @@ function trainKeysText(){
 }
 KB.onChange(()=>{setT('tKeys',trainKeysText());hudDirty=true});
 document.addEventListener('keyup',e=>{keys[e.code]=false});
-addEventListener('blur',()=>{for(const k in keys)keys[k]=false;for(const k in tAct)tAct[k]=false});
+Controls.letGo(()=>{for(const k in keys)keys[k]=false;for(const k in tAct)tAct[k]=false});
 $('keysMenu').addEventListener('click',()=>KB.open());
 $('keysPause').addEventListener('click',()=>KB.open());
 
@@ -3575,7 +3595,7 @@ $('keysPause').addEventListener('click',()=>KB.open());
 // (including while holding Fire), and each button does what its key does.
 let touchUI=matchMedia('(pointer: coarse)').matches&&!matchMedia('(any-pointer: fine)').matches;
 const tMove={on:false,x:0,y:0};
-function setTouchUI(on){touchUI=on;document.body.classList.toggle('touch',on);$('touchNote').hidden=!on;$('pickHow').textContent=TX(on?'pause to change':'press 1–5 to change')}
+function setTouchUI(on){touchUI=on;document.body.classList.toggle('touch',on);$('touchNote').hidden=!on;$('sensLbl').textContent=on?'Look speed':'Mouse speed';$('pickHow').textContent=TX(on?'pause to change':'press 1–5 to change')}
 addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&!touchUI)setTouchUI(true)},true);
 const canAct=()=>state==='playing'&&!paused&&player.alive;
 function touchLook(dx,dy){
@@ -3584,6 +3604,22 @@ function touchLook(dx,dy){
   player.yaw-=dx*s;player.pitch=clamp(player.pitch-dy*s,-1.48,1.48);
   swayX=clamp(swayX-dx*.0002,-.03,.03);swayY=clamp(swayY+dy*.0002,-.03,.03);
 }
+// Controllers (../controls.js): the sticks and buttons feed the same places as the touch controls.
+const PAD=Controls.pad({
+  playing:()=>state==='playing'&&!paused,
+  move:(x,y)=>{tMove.on=!!(x||y);tMove.x=x;tMove.y=y},
+  look:(x,y,dt)=>{
+    if(!canAct())return;
+    const z=player.ads?Math.pow(WEAPONS[player.wkey].zoom,.85):1,s=sens*dt/z;
+    player.yaw-=x*3.4*s;player.pitch=clamp(player.pitch-y*2.3*s,-1.48,1.48);
+  },
+  buttons:{rt:'fire',lt:'aim',a:'jump',x:'reload',y:'swap',b:'melee',rb:'nade',lb:'reward',view:'board'},
+  labels:{fire:'Shoot',aim:'Aim / scope',jump:'Jump',reload:'Reload',swap:'Swap weapons',melee:'Melee whack',nade:'Throw a yolk bomb',reward:'Use a streak reward',board:'Scoreboard'},
+  press:(a,on)=>{tAct[a]=on;if(on&&canAct()&&a!=='aim'&&a!=='board'){initAudio();pressAct(id=>id===a)}},
+  pause:()=>{if(document.pointerLockElement)document.exitPointerLock();else if(!paused)showPause()},
+  resume:()=>{if(state==='playing'&&paused&&!KB.busy())resumeGame()},
+  first:'#resume,#practice'
+});
 // Drags on the look layer and the Fire button turn the view; each finger is tracked on its own.
 function dragLook(el){
   const pts=new Map();
@@ -3641,7 +3677,7 @@ function playerControl(dt){
   const fx=-Math.sin(p.yaw),fz=-Math.cos(p.yaw),rx=Math.cos(p.yaw),rz=-Math.sin(p.yaw);
   let mag=1;if(tMove.on){f=-tMove.y;r=tMove.x;mag=Math.min(1,Math.hypot(f,r))}
   let wx=fx*f+rx*r,wz=fz*f+rz*r;const l=Math.hypot(wx,wz);if(l>0){wx/=l;wz/=l}
-  if(held('jump')&&p.onGround&&(document.pointerLockElement||touchUI)){p.vel.y=jumpV();p.onGround=false;sfx('jump')}
+  if(held('jump')&&p.onGround&&(document.pointerLockElement||touchUI||PAD.on)){p.vel.y=jumpV();p.onGround=false;sfx('jump')}
   p.ads=held('aim')&&p.reloadT<=0&&p.switchT<=0&&vmMelee<=0&&p.carry==null;   // no aiming or scoping with a flag
   steer(p,wx,wz,dt,speedOf(p)*mag);
   if(p.onGround&&l>0){stepT-=dt;if(stepT<=0){stepT=.34/WEAPONS[p.wkey].speed;sfx('step')}}
@@ -4002,7 +4038,8 @@ function drawClamp(e,how,bx,by,bz){
   // no clear spot nearby: where they were last drawn, or else their newest update (always clear in their own game)
   if(!entHits(bx,by,bz))p.set(bx,by,bz);else p.set(b.x,b.y,b.z);
 }
-function setMsg(t,err){const m=$('netMsg');m.textContent=t;m.classList.toggle('err',!!err)}
+function setMsg(t,err){const m=$('netMsg'),was=m.textContent;m.textContent=t;m.classList.toggle('err',!!err);
+  if(t&&(!was||err)&&document.body.classList.contains('touch')&&m.getBoundingClientRect().bottom>innerHeight-8)m.scrollIntoView({block:'center',behavior:'smooth'})}   // phones: it's below the practice buttons, off the screen
 function sanitizeRoom(s){return String(s||'').toLowerCase().replace(/^sc-/,'').replace(/[^a-z0-9-]/g,'').slice(0,17)}
 function randomRoom(){return pick(['yolk','shell','omelet','scramble','sunny','poach','coop','brunch'])+'-'+Math.floor(100+Math.random()*900)}
 function busy(on){for(const id of ['quick','joinRoom','practice','training'])$(id).disabled=on}
@@ -4065,6 +4102,7 @@ let last=performance.now(),orbit=0;
 function frame(t){
   watchFrames(t-last);
   const dt=Math.min(FRAME_CAP,Math.max(0,(t-last)/1000));last=t;
+  PAD.poll();   // (before the step, so a press counts in this very frame)
   try{step(dt)}catch(err){console.error(err)}
   requestAnimationFrame(frame);
 }

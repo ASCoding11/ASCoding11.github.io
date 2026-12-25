@@ -50,13 +50,22 @@
     patchFog(); if (R.q.shadow) patchShadowEdge();
     R.noise = noiseTex(R.q.small ? 256 : 512); clouds(1, new Uint8Array([90, 90, 90, 90]), new Uint8Array([90, 128])); buildVolume(); buildSky();
     // three.js filters what shiny things mirror at 256 pixels a side or more. 128 are plenty for worn metal, and a quarter of the work when the weather turns
-    R.pmrem = new T.PMREMGenerator(r); R.pmrem._setSize = function () { this._cubeSize = 128; };
+    pmrem();
     if (R.q.post) buildPost(); else lowToneMapping();
     R.resize();
     var later = function () { R.resize(); setTimeout(R.resize, 150); setTimeout(R.resize, 500); };
     window.addEventListener('resize', later); window.addEventListener('orientationchange', later); if (window.visualViewport) visualViewport.addEventListener('resize', later);
   };
-  R.setQuality = function (name) { SR.settings.quality = name; SR.saveSettings(); location.reload(); };
+  function pmrem() { R.pmrem = new T.PMREMGenerator(R.renderer); R.pmrem._setSize = function () { this._cubeSize = 128; }; }
+  // A phone takes the graphics away from a page left in the background, and mostly gives them back. three.js then sends up again what it has a copy of;
+  // what was painted on the card itself (what shiny things mirror) has to be painted anew. on(true) as they go, on(false) once they are back
+  R.watchLoss = function (canvas, on) {
+    canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); R.gone = true; on(true); });
+    canvas.addEventListener('webglcontextrestored', function () { R.gone = false; pmrem(); R.envRT = null; if (R.atmos) R.makeEnv(); var go = function () { if (!R.gone) on(false); }; SR.Mat.again().then(go, go); });
+  };
+  // a quality chosen in the middle of a chapter waits for the title: the page starts again with it there, and nothing played is lost
+  R.stale = function () { return R.pick() !== R.qname; };
+  R.setQuality = function (name) { SR.settings.quality = name; SR.saveSettings(); if (!SR.G.level) location.reload(); };
   R.resize = function () {
     var w = window.innerWidth, h = window.innerHeight; if (w < 2 || h < 2 || w === R.vw && h === R.vh) return;   // (a window that is put away can have no size at all: 0 divided by 0 would end up in everything)
     R.vw = w; R.vh = h; if (R.renderer.__want == null || R.renderer.__want !== dots()) R.renderer.setPixelRatio(dots()); R.renderer.setSize(w, h, false); R.camera.aspect = w / h; R.camera.updateProjectionMatrix(); SR.emit('resize', w, h);

@@ -356,6 +356,16 @@
     var sugg = h('div', { class: 'sugg', 'aria-live': 'polite' });
     var wrap = h('div', { class: 'entry' }, [sugg, h('div', { class: 'inrow' }, [input, go])]);
     var kb = null, sys = false, items = [], hi = -1;
+    // While the phone's own keyboard is up the page keeps to the part above it. Android shrinks the page itself; an iPhone
+    // only shrinks (and slides) what you see of it, so this follows visualViewport. body.low: little height left upright, body.tiny: sideways
+    function fitKeys() {
+      var v = window.visualViewport, d = document.documentElement.style, on = sys && !(v && v.scale > 1.05);
+      var h = v ? v.height : innerHeight, t = v ? Math.max(0, v.offsetTop) : 0;
+      d.setProperty('--vt', on ? t + 'px' : '0px'); d.setProperty('--vb', on ? Math.max(0, innerHeight - h - t) + 'px' : '0px');
+      document.body.classList.toggle('low', on && h <= 420 && innerWidth < 600); document.body.classList.toggle('tiny', on && h <= 240);
+    }
+    addEventListener('resize', fitKeys);
+    if (window.visualViewport) { visualViewport.addEventListener('resize', fitKeys); visualViewport.addEventListener('scroll', fitKeys); }
     if (touch) {
       input.setAttribute('inputmode', 'none');
       kb = h('div', { class: 'kb', 'aria-hidden': 'true' });
@@ -369,7 +379,10 @@
           b.addEventListener('click', function () {
             if (ch === '⌫') input.value = input.value.slice(0, -1);
             else if (ch === '␣') { if (input.value && !/ $/.test(input.value)) input.value += ' '; }
-            else if (ch === '⌨') { sys = !sys; input.setAttribute('inputmode', sys ? 'text' : 'none'); input.blur(); setTimeout(function () { input.focus(); }, 30); return; }
+            else if (ch === '⌨') {   // to the phone's own keyboard and back: only this key stays, so the box keeps its place above the phone's keys (body.sys in the CSS)
+              sys = !sys; input.setAttribute('inputmode', sys ? 'text' : 'none'); document.body.classList.toggle('sys', sys); b.textContent = sys ? '⌨ Game keys' : 'abc';
+              b.title = sys ? 'Back to the keys on the page' : 'Use your phone\'s keyboard'; fitKeys(); input.blur(); setTimeout(function () { input.focus(); }, 30); return;
+            }
             else input.value += ch;
             refresh();
           });

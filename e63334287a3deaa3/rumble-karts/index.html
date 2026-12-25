@@ -228,7 +228,9 @@ body.touch #hint,body.touch #itemTip{bottom:calc(210px + var(--sab))}
   #lb{min-width:0;width:140px;padding:6px 8px;top:calc(76px + var(--sat))}
   .lb-row{font-size:14px;gap:6px;grid-template-columns:18px minmax(0,1fr) auto}
   .lb-row:nth-child(n+5):not(.me){display:none}
-  #obj{left:calc(12px + var(--sal));transform:none;top:calc(244px + var(--sat));align-items:flex-start}
+  #obj{left:calc(12px + var(--sal));transform:none;top:calc(256px + var(--sat));align-items:flex-start}
+  body.touch #banner{top:max(44%,298px)}   /* below Leave and Sound */
+  body.touch #bSub{font-size:16px}
   #tRound .mp{display:none}
   .ladder{display:none} .ladmini{display:flex}
   .ptr{font-size:12px;padding:2px 9px 2px 5px} .ptr svg{width:18px;height:18px} .ptr b{font-size:15px} .ptr .lab{display:none}
@@ -245,18 +247,45 @@ body.touch #hint,body.touch #itemTip{bottom:calc(210px + var(--sab))}
   #slot{width:70px;height:70px}
   #slotIcon svg{width:36px;height:36px}
   body.touch #dock{left:auto;right:calc(10px + var(--sar));transform:none}   /* upright phone: sit beside the stick, not over it */
-  body.touch #hudBtns{right:auto;left:calc(12px + var(--sal));top:calc(206px + var(--sat))}
+  body.touch #hudBtns{right:auto;left:calc(12px + var(--sal));top:calc(218px + var(--sat))}   /* under four rows of standings */
   #hudBtns .chip{font-size:13px;padding:4px 10px}
   #alone{top:calc(150px + var(--sat));font-size:13px}
 }
-/* Phones held sideways are short: a shorter standings list so it clears the stick, and Leave/Sound tucked under the map so they clear the timer. */
+@media (max-width:640px) and (min-height:621px){body.touch #hint,body.touch #itemTip{bottom:calc(243px + var(--sab))}}   /* above your kart, not over it */
+/* One notice at a time: the weapon tip and the hint share a place, and both wait for the big message, as do the arrow to the zone and the next weapon. */
+body.touch #itemTip:not([hidden]) ~ #hint{display:none}
+body.touch #hud:has(#banner:not([hidden])) :is(#obj,#hint,#itemTip){visibility:hidden}
+/* Round over on a touch screen: the card covers the stick and Fire, scrolls if it has to, and Leave and Sound move below it. */
+body.touch #results{z-index:1;padding-bottom:calc(56px + var(--sab))}
+body.touch .res-card{max-height:100%;overflow-y:auto}
+body.touch #hud:has(~ #results:not([hidden])) #hudBtns{z-index:2;top:auto;bottom:calc(14px + var(--sab));left:calc(12px + var(--sal));right:auto}
+/* Phones held sideways are short: a shorter standings list so it clears the stick, the timer a little to the left so who-hit-who
+   fits between it and the map, Leave and Sound under a smaller map, and the round's results in two columns. */
 @media (max-height:500px){
   body.touch .lb-row:nth-child(n+5):not(.me){display:none}
+  body.touch #lb{top:calc(12px + var(--sat))}
+  body.touch #timer{left:40%}
+  body.touch #tRound .rn,body.touch #tRound .mp{display:none}
+  body.touch #mini{width:104px;height:104px}
   body.touch #joy{bottom:calc(30px + var(--sab))}
-  body.touch #hudBtns{top:calc(178px + var(--sat))}
+  body.touch #fire{bottom:calc(40px + var(--sab))}
+  body.touch #hudBtns{left:auto;right:calc(12px + var(--sar));top:calc(134px + var(--sat));justify-content:flex-end}
+  body.touch #hudBtns .chip{font-size:13px;padding:4px 10px}
   body.touch #side{flex-direction:row-reverse;align-items:flex-start}   /* who-hit-who beside the map: under it, it ran beneath Leave and Fire */
   body.touch #feed .kf:nth-child(n+4){display:none}
+  body.touch .kf{font-size:12px;padding:2px 8px}
+  body.touch .kf svg{width:14px;height:14px}
+  body.touch #obj{left:50%;top:calc(76px + var(--sat));transform:translateX(-50%);align-items:center}
+  body.touch #dock{left:50%;right:auto;transform:translateX(-50%)}
+  body.touch #banner{top:40%}
+  body.touch #results{padding:10px 16px calc(50px + var(--sab))}
+  body.touch .res-card{width:min(600px,100%);padding:10px 16px;transform:none}
+  body.touch .res-card h2{font-size:26px;margin-bottom:8px}
+  body.touch #rList:has(li:nth-child(5)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,auto);grid-auto-flow:column}
+  body.touch #rList li{font-size:16px;padding:3px 8px}
+  body.touch .res-next{margin-top:8px}
 }
+@media (max-height:330px){body.touch #hint,body.touch #itemTip{bottom:calc(168px + var(--sab))}body.touch .lb-h{display:none}}
 @media (prefers-reduced-motion:reduce){
   #slot.has,.kf{animation:none}
 }
@@ -3364,7 +3393,8 @@ function updateHud(dt) {
     }
   }
   objT -= dt; if (objT <= 0) { objT = 1 / 15; renderObjectives(); }
-  if (tipT > 0) { tipT -= dt; if (tipT <= 0) $('#itemTip').hidden = true; }
+  if (tipT > 0 && !(isTouch && bannerT > 0 && me && !me.dead)) { tipT -= dt;   // on a phone the tip waits for the round's name to go
+    if (tipT <= 0) $('#itemTip').hidden = true; }
   if (gooT > 0) { gooT -= dt; $('#goo').style.opacity = gooT > 0 ? (Math.min(1, gooT / .9) * .96).toFixed(3) : '0'; }   // cream on the screen edges
   if (me) {
     const hp = me.dead ? 0 : me.hp, f = $('#hpFill');

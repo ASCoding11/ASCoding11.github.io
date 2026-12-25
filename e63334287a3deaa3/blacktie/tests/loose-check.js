@@ -8,6 +8,9 @@
  *   phone    Reload and Throw at the wheel, on three screens; the weapon cards never lie over the results or the title
  *   second   with a thumb on the stick, another finger's tap works: the small map, Pause, a weapon card, a menu's buttons; each once
  *   laptop   a touch screen on a laptop with a mouse is a computer: keys, mouse look, no phone buttons
+ *   away     another app over the game: paused when you come back, in play and nowhere else; the graphics taken away and given back: the same picture
+ *            as before, not a dark town; never given back: a page that says so, with Reload
+ *   mercy    a mission's own aim (`acc`) counts for the marksman too; each fall in the same place makes their hits hurt less, not on Hard
  */
 const { ok, page, run } = require('./lib');
 const finger = async p => { const c = await p.context().newCDPSession(p); return (type, pts) => c.send('Input.dispatchTouchEvent', { type, touchPoints: pts.map(([x, y, id]) => ({ x, y, id })) }); };
@@ -115,5 +118,33 @@ run({
     ok(r.join() === '10,false,false,true,1', 'a computer: no phone buttons, and the mouse is asked for', r);
     const a = await p.evaluate(() => [RP.Cam.yaw, RP.G.player.pos.x, RP.G.player.pos.z]); await p.mouse.move(600, 400); await p.mouse.move(760, 400, { steps: 4 }); await p.keyboard.down('w'); await p.evaluate(() => __RP__.step(60)); await p.keyboard.up('w'); const c = await p.evaluate(() => [RP.Cam.yaw, RP.G.player.pos.x, RP.G.player.pos.z]); ok(Math.abs(c[0] - a[0]) > 0.05, 'the mouse looks', [a, c]); ok(Math.hypot(c[1] - a[1], c[2] - a[2]) > 1, 'W walks', [a, c]);
     const k = {}; for (const [key, what] of [['Tab', 'wheel'], ['r', 'reload'], ['c', 'stealth'], ['Space', 'jump'], ['e', 'interact'], ['f', 'enter'], ['q', 'cover'], ['g', 'throw'], ['t', 'melee'], ['v', 'camera'], ['x', 'prev'], ['1', 'slot1']]) { await p.keyboard.down(key); k[what] = await p.evaluate(w => { RP.In.update(1 / 60); return RP.In.down(w); }, what); await p.keyboard.up(key); await p.evaluate(() => { RP.In.update(1 / 60); RP.In.clearEdges(); }); } ok(Object.values(k).every(Boolean), 'every key answers', k);
+  },
+  async away(b) {
+    const p = await page(b, { w: 568, h: 320, touch: true }), hide = on => p.evaluate(on => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => on }); document.dispatchEvent(new Event('visibilitychange')); }, on);
+    ok(await screen(p) === 'title', 'the title is up'); await hide(true); await hide(false); ok(await screen(p) === 'title', 'and stays when you have been away');
+    await p.evaluate(() => { __RP__.start('piazza'); __RP__.step(60); }); await hide(true); ok(await p.evaluate(() => RP.G.paused), 'the game stops when you leave the page'); await hide(false); ok(await screen(p, 'pause') === 'pause', 'and is paused when you are back');
+    await p.evaluate(() => { document.getElementById('pResume').click(); __RP__.step(3); RP.Run.lose('Mission failed'); __RP__.step(300); }); await hide(true); await hide(false); ok(await screen(p, 'results') === 'results', 'the results stay up');
+    // how bright the picture is, in nine parts
+    const look = () => p.evaluate(() => { const R = RP.R, gl = R.renderer.getContext(); window.requestAnimationFrame = () => 0; RP.G.paused = false; __RP__.step(1); __RP__.sim(1); const w = gl.drawingBufferWidth, h = gl.drawingBufferHeight, px = new Uint8Array(w * h * 4); gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, px); const s = Array(9).fill(0); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = (y * w + x) * 4; s[Math.floor(y * 3 / h) * 3 + Math.floor(x * 3 / w)] += px[i] + px[i + 1] + px[i + 2]; } return s.map(v => Math.round(v / (w * h / 3))); });
+    await p.evaluate(() => { __RP__.start('piazza'); __RP__.step(30); RP.AI.step = RP.AI.stepCivs = () => {}; }); await look(); const a = await look();
+    await p.evaluate(() => { RP.G.paused = false; window.cut = RP.R.renderer.getContext().getExtension('WEBGL_lose_context'); cut.loseContext(); }); await p.waitForTimeout(400);
+    ok(await p.evaluate(() => RP.R.lost && RP.G.paused && !document.getElementById('glost').classList.contains('on')), 'the graphics go: the game waits, and says nothing yet');
+    await p.waitForFunction(() => document.getElementById('glost').classList.contains('on'), null, { timeout: 20000 }).catch(() => {}); ok(await p.evaluate(() => { const r = document.getElementById('glostGo').getBoundingClientRect(); return document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2).id === 'glostGo' && r.bottom < innerHeight; }), 'not back after some seconds: Reload, where a thumb can reach it');
+    await p.evaluate(() => cut.restoreContext()); await p.waitForFunction(() => !RP.R.lost && !document.getElementById('glost').classList.contains('on'), null, { timeout: 60000 }).catch(() => {}); ok(await p.evaluate(() => !document.getElementById('glost').classList.contains('on')), 'back after all: the page goes');
+    await look(); const c = await look(); ok(a.every((v, i) => v > 20 && Math.abs(v - c[i]) < 12 + v * 0.08), 'and the picture is as it was', { a, c });
+  },
+  async mercy(b) {
+    const p = await page(b), r = await p.evaluate(() => {
+      const t = __RP__, G = RP.G, out = {}; RP._noDraw = true; RP.settings.difficulty = 'normal';
+      const fall = () => { G.player.hp = 1; G.player.godT = 0; G.player.takeDamage(500, {}); t.step(200); document.getElementById('resRetry').click(); t.step(2); return +RP.Run.mercy().toFixed(2); };
+      t.start('piazza'); t.step(2); out.first = RP.Run.mercy(); out.falls = [fall(), fall(), fall(), fall()]; RP.settings.difficulty = 'hard'; out.hard = RP.Run.mercy(); RP.settings.difficulty = 'normal';
+      // the marksman of the second fight, at somebody standing still in the open: with the aim that fight asks for, and with his own
+      const shots = acc => { t.start('piazza'); RP.G.mission.def.shooters = 0; const m = G.mission, P = G.player; m.step = 1; m.waveGuards = []; P.pos.set(0, 5, -20); P.pos.y = RP.W.ground(0, -20, 6).y; for (const g of G.guards) g.alive = false; G.guards.length = 0; m.def = Object.assign({}, m.def, { steps: m.def.steps.map(s => Object.assign({}, s, { check: () => false })) });
+        const g = RP.AI.arrive('marksman', { x: 27.5, z: -36, y: 13 }, { post: true }); if (acc) g.ty = Object.assign({}, g.ty, { acc }); let n = 0, hit = 0; const f = RP.Combat.fire; RP.Combat.fire = function (who, o, d) { if (who === g) { n++; const c = P.pos.clone(); c.y += 1.2; const v = c.sub(o), k = v.dot(d); if (v.sub(d.clone().multiplyScalar(k)).length() < 0.5) hit++; } return f.apply(this, arguments); };
+        const x = P.pos.x, z = P.pos.z; for (let i = 0; i < 60 * 240 && n < 40; i++) { P.hp = 100; P.pos.x = x; P.pos.z = z; t.step(1); } RP.Combat.fire = f; return { n, hit: +(hit / n).toFixed(2) }; };
+      out.own = shots(0); out.eased = shots(0.35); return out;
+    });
+    ok(r.first === 1 && r.falls.join() === '0.8,0.6,0.4,0.4' && r.hard === 1, 'each fall in the same place helps, up to a point, and never on Hard', r);
+    ok(r.own.n >= 20 && r.eased.n >= 20 && r.eased.hit < r.own.hit - 0.2, 'a mission that asks for a poorer marksman gets one', r);
   }
 });

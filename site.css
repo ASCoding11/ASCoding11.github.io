@@ -73,7 +73,7 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-si
 .nav a{font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--ink-2);padding:8px 12px;border-radius:8px;border:1px solid transparent}
 .nav a:hover{color:var(--ink);border-color:var(--line)}
 .nav a[aria-current="page"]{color:var(--accent);border-color:var(--accent)}
-.topbar + header{padding-top:40px}
+.topbar + header,.topbar + :where(main) > header{padding-top:40px}
 
 /* ---------- home: category tiles ---------- */
 .cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}

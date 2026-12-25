@@ -11,7 +11,7 @@
   'use strict';
   var M = SR.M, T3 = THREE, A = SR.Audio = { ok: false, ready: false }, url = 'assets/audio/', V = '?v=' + SR.ASSET_V, ctx, master, comp, dip, bus = {}, rev = {}, idx = null, banks = {}, bufs = {}, loops = [], lp = new T3.Vector3(), lr = new T3.Vector3(), held = false, live = 0, last = {}, duck = 1, mus = null, heat = 0, want = null, sp = 'cave', MUS = 1.1;
   A.init = function () {
-    if (ctx) { if (ctx.state === 'suspended' && !held) ctx.resume(); return; } var C = window.AudioContext || window.webkitAudioContext; if (!C) return; try { ctx = new C({ latencyHint: 'interactive' }); } catch (e) { return; }
+    if (ctx) { if (ctx.state !== 'running' && ctx.state !== 'closed' && !held) ctx.resume(); return; } var C = window.AudioContext || window.webkitAudioContext; if (!C) return; try { ctx = new C({ latencyHint: 'interactive' }); } catch (e) { return; }
     comp = ctx.createDynamicsCompressor(); comp.threshold.value = -10; comp.knee.value = 10; comp.ratio.value = 3.5; comp.attack.value = .004; comp.release.value = .2; master = ctx.createGain(); master.connect(comp);
     // the last thing before the speakers: nothing changes below .8, and what would have gone over the top (several explosions at once) is rounded off instead of cut
     var half = ctx.createGain(), top = ctx.createWaveShaper(), cv = new Float32Array(4097); for (var q = 0; q < 4097; q++) { var u = q / 1024 - 2, a = Math.abs(u); cv[q] = a <= .8 ? u : (u < 0 ? -1 : 1) * (.8 + .19 * Math.tanh((a - .8) / .19)); } half.gain.value = .5; top.curve = cv; comp.connect(half); half.connect(top); top.connect(ctx.destination);

@@ -157,6 +157,10 @@ over-turned until the 2-second heartbeat). On touch screens: a stick, Jump (hold
 toggle), Slow (hold), an eye button for first person (hidden while watching), drag to look and pinch to zoom; the
 `body.touch` rules at the end of the stylesheet place the HUD for phones held upright or sideways.
 
+**Controllers** (`PAD`, through [controls.js](../site/controls.md)): sticks move and look, A jumps (hold for a full jump, and wherever a touch screen
+says to hold Jump), RT sprints while held, a click on the left stick turns sprinting on or off, LT slow motion, Y first or third person, LB and RB
+the camera. Watching someone, A goes to the next climber and B stops. The mouse is not caught while a controller is in use.
+
 **Secrets** (nothing in the game points to them or hints at them; this is the only place they're written down).
 There are three, and each is a ride: a short scripted path (`ride`, `ridePlan`) with the physics switched off, so
 there's nothing to fall off and no input, slow motion never starts (and lets go at once if it was on), it carries on
@@ -235,6 +239,9 @@ part the Space Helmet replaces). To keep the busy first 700 m light, each stretc
 (`farCopy`, made by `pieces.js`'s `coarse` in idle time) that's drawn once the stretch is more than `FAR_OFF` metres
 above or below the camera (80 on High, 55 otherwise). Triangles in view: about 160,000 on High and 110,000 on a
 phone, up from 64,000. The heat vents' columns of fire are a small shader (`ventFx`).
+
+**Big messages on an upright phone** (`#toast`) sit at 28% of the screen, so a second line ends above the climber's head
+and below the room's list of climbers.
 
 **Spanish:** it loads `../lang.js` and its own words (and Gear's) in `updraft/es.js`; zone names, signs and Gear are
 translated. Text drawn on canvases or built in code uses `TX()` (`T` is the textures here); signs in the world are

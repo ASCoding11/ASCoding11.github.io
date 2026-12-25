@@ -105,7 +105,7 @@
     if (this.pos.y <= l.y0) { this.pos.y = l.y0; this.offRope(); this.vel.set(0, 0, 0); a.move('land'); this.upT = .4; F.puff(this.pos.x, this.pos.y + .05, this.pos.z, 5, { s0: .2, s1: 1.1, speed: 1.6, a: .45 }); snd('landS', this.pos); if (this.gun) a.move('drawBack', { stack: true }); }
   };
   // his hands are off it, by choice or not
-  MP.offRope = function () { var l = this.line, a = this.a; if (!l) return; this.line = null; this.ghost = false; a.root.visible = true; a.airborne = false; a.layer('rope', { to: 0 }); a.fists = null; this.letGo = .22; if (this.cone) { this.cone.k = .5; this.halo.k = 1; } if (this.gun) a.hold(this.gun); if (l.r) { l.r.m = null; l.r.k = .34; l.r.t = 0; } };
+  MP.offRope = function () { var l = this.line, a = this.a; if (!l) return; this.line = null; this.ghost = false; a.root.visible = true; a.airborne = false; a.ease(.14); a.layer('rope', { to: 0 }); a.fists = null; this.letGo = .22; if (this.cone) { this.cone.k = .5; this.halo.k = 1; } if (this.gun) a.hold(this.gun); if (l.r) { l.r.m = null; l.r.k = .34; l.r.t = 0; } };
   // the ropes themselves: straight where they carry somebody, swinging where they do not, hauled up again afterwards
   SR.on('ribbons', function (dt) {
     for (var i = ropes.length - 1; i >= 0; i--) {

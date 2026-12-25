@@ -53,3 +53,8 @@ each piece its own ball); Sand's grains are never restyled; every board keeps th
 game's own (`MAX_INNER_L`); clear effects redraw the same particles in other shapes. What is picked is saved in this
 browser as `stackfall:look` (`{b, w, c}`, item numbers, 0 for the game's own); scores, saves and stats are
 untouched. The words are in `es.js`.
+
+**On a phone** (`pointer:coarse`): How to play opens at its top (the last button is focused without scrolling to it)
+and lists the on-screen buttons (`#tkeys`, the icons copied from `#touch`) instead of the keys. Controls, on the menu
+and the pause card, opens the same window at that list; the key settings stay behind its Change keys button for
+someone with a keyboard attached. A computer keeps the list of keys and the Controls panel.

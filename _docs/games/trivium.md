@@ -12,6 +12,10 @@ their text, so editing a question's wording makes it a new question. To add a ca
 tag for it in its `index.html` (and a color in `CAT_COLOR`). Keep every question and fact in your own words, and
 avoid facts that go out of date (current office-holders, records likely to be broken).
 
+**On phones** the solo game keeps the question in view by itself: `toQuestion()` scrolls to the question when it starts and
+`toAfter()` to the verdict, Next and the fact after an answer. Under 480 px tall (sideways) the top bar, clock, question
+and answers are slimmer so all four answers fit on one screen.
+
 **Turkey Week** (`../events.js`, November 15 to 26, 2026): `bank/thanksgiving.js` adds a seasonal Thanksgiving
 category (33 questions, id `tgv`) only while the event is running. It is kept out of the usual daily draw
 (`DAILY_IDS`), so no other day's Daily ten changes; on Thanksgiving Day (`TG_DAY`, 2026-11-26) all ten daily
@@ -39,3 +43,7 @@ travel as `lk` in their own player document (written by itself with merge, never
 live rules in December 2026), the host's screen plays the buzzers of players whose answers have just come in, and
 the winner's own win effect plays at the podium. Solo, the effect plays for seven in ten, a new best, or ten right
 in Survival or Blitz. Test hooks: `__tv` (a solo game, and a contest that never leaves the page).
+
+**Loading:** the question files and Firebase are at the end of the `<body>`, right before the game's script, so a slow phone
+shows the menu first (they were in the `<head>`, and the page stayed blank until all of them had arrived). A new category's
+file goes there too. `earlytap.js` keeps a tap made on the menu in the meantime.

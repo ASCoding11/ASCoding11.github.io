@@ -6,13 +6,13 @@
 <script>/* A game card's picture comes as a WebP copy of its preview.jpg (srcset: preview-640.webp, preview-1280.webp); if a copy is missing, the preview.jpg itself (src) shows instead */document.addEventListener('error',function(e){var i=e.target;if(i&&i.tagName==='IMG'&&i.hasAttribute('srcset')&&i.closest('.br-games')){i.removeAttribute('srcset');i.removeAttribute('sizes')}},true);</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ASCoding – Free Browser Games, Web Apps &amp; Engineering</title>
-<meta name="description" content="ASCoding: 40 free browser games (shooters, racing, obbies, sports, party and puzzle games), plus web applications, productivity tools and engineering projects like the Joukowsky Dynamics flying car.">
+<meta name="description" content="Over 40 free browser games to play solo or with friends: shooters, racing, obbies, sports, party and puzzles. Plus study tools and engineering projects.">
 <link rel="canonical" href="https://ascoding11.github.io/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ASCoding">
 <meta property="og:title" content="ASCoding – Free Browser Games, Web Apps &amp; Engineering">
-<meta property="og:description" content="ASCoding: 40 free browser games (shooters, racing, obbies, sports, party and puzzle games), plus web applications, productivity tools and engineering projects like the Joukowsky Dynamics flying car.">
+<meta property="og:description" content="Over 40 free browser games to play solo or with friends: shooters, racing, obbies, sports, party and puzzles. Plus study tools and engineering projects.">
 <meta property="og:url" content="https://ascoding11.github.io/">
 <meta property="og:image" content="https://ascoding11.github.io/logo/share-card.jpg">
 <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="ASCoding: shots from its egg shooter, racing, basketball, party and car soccer games beside the Docket study planner, above the tiger and phoenix logo">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ASCoding – Free Browser Games, Web Apps &amp; Engineering">
-<meta name="twitter:description" content="ASCoding: 40 free browser games (shooters, racing, obbies, sports, party and puzzle games), plus web applications, productivity tools and engineering projects like the Joukowsky Dynamics flying car.">
+<meta name="twitter:description" content="Over 40 free browser games to play solo or with friends: shooters, racing, obbies, sports, party and puzzles. Plus study tools and engineering projects.">
 <meta name="twitter:image" content="https://ascoding11.github.io/logo/share-card.jpg">
 <meta name="twitter:image:alt" content="ASCoding: shots from its egg shooter, racing, basketball, party and car soccer games beside the Docket study planner, above the tiger and phoenix logo">
 <script type="application/ld+json">
@@ -30,7 +30,7 @@
  "@type": "WebSite",
  "name": "ASCoding",
  "url": "https://ascoding11.github.io/",
- "description": "ASCoding: 40 free browser games (shooters, racing, obbies, sports, party and puzzle games), plus web applications, productivity tools and engineering projects like the Joukowsky Dynamics flying car.",
+ "description": "Over 40 free browser games to play solo or with friends: shooters, racing, obbies, sports, party and puzzles. Plus study tools and engineering projects.",
  "publisher": { "@type": "Organization", "name": "ASCoding", "url": "https://ascoding11.github.io/" },
  "hasPart": [
   { "@type": "CollectionPage", "name": "Web Development Projects", "url": "https://ascoding11.github.io/projects/" },
@@ -458,6 +458,7 @@ body:not(:has(.hero)) .hm-film{display:none}
   </div>
   <!-- The hero: the whole first screen. Opening the Back Room here swaps this <header> for the Back Room's own
        (reveal() in the last script below), so it must stay the page's first <header>. install.js wires up #getapp. -->
+  <main>
   <header class="hero">
     <div class="hero-copy">
       <h1 class="hero-title"><span class="hero-logo" aria-hidden="true"></span>ASCoding</h1>
@@ -627,6 +628,7 @@ body:not(:has(.hero)) .hm-film{display:none}
     <p><b>We will donate 10% of our profits</b> to causes like climate change and cancer research, and to infrastructure projects in Indian villages.</p>
     <a class="hm-link" href="outreach/">ASCoding Outreach <span aria-hidden="true">→</span></a>
   </div>
+  </main>
 
   <footer><span>©</span> 2026 ASCoding · <a href="about/">About</a> · <a href="outreach/">Outreach</a> · <a href="contact/">Contact</a> · <a href="privacy.html">Privacy policy</a> · <a href="terms/">Terms</a> · <a href="intro/">Watch the trailer</a></footer>
 </div>
@@ -1252,9 +1254,10 @@ body:not(:has(.hero)) .hm-film{display:none}
   requestAnimationFrame(function(){requestAnimationFrame(function(){bar.classList.add('ready')})});   // the first placing doesn't slide
   window.addEventListener('resize',bubble);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(bubble,function(){});
-  // The pictures in the tabs that aren't open load once the page has finished loading and the browser has a quiet
-  // moment, so switching is instant but nothing on the first screen waits for them on a slow connection. Pointing
-  // at the tabs (or touching or tabbing to them) loads them straight away; an opened tab's pictures load anyway.
+  // The pictures in the tabs that aren't open load once the page has finished loading, this part of it is on screen
+  // and the browser has a quiet moment, so switching is instant but nothing on the first screen waits for them, and
+  // someone who goes straight to another page never downloads them. Pointing at the tabs (or touching or tabbing to
+  // them) loads them straight away; an opened tab's pictures load anyway.
   var woke=false;
   function wake(){
     if(woke||!wrap.isConnected)return;woke=true;   // (not if the Back Room has already opened in its place)
@@ -1262,7 +1265,11 @@ body:not(:has(.hero)) .hm-film{display:none}
   }
   ['pointerenter','touchstart','focusin'].forEach(function(ev){bar.addEventListener(ev,wake,{once:true,passive:true})});
   var idle=function(){if(window.requestIdleCallback)requestIdleCallback(wake,{timeout:2500});else setTimeout(wake,600)};
-  if(document.readyState==='complete')idle();else window.addEventListener('load',idle);
+  function loaded(){
+    if(!window.IntersectionObserver){idle();return}
+    var io=new IntersectionObserver(function(es){if(es[es.length-1].isIntersecting){io.disconnect();idle()}});io.observe(wrap);
+  }
+  if(document.readyState==='complete')loaded();else window.addEventListener('load',loaded);
 })();
 
 // ---------- Web applications: the framed preview ----------
@@ -1273,7 +1280,8 @@ body:not(:has(.hero)) .hm-film{display:none}
   var rows=[].slice.call(list.querySelectorAll('a')),imgs=stage.querySelectorAll('.view img'),url=stage.querySelector('.url');
   var cur=0,timer=0,hold=false,vis=false,still=matchMedia('(prefers-reduced-motion: reduce)');
   // Only the first preview comes with the page. The others wait (their addresses in data-src, and their WebP copies'
-  // in data-srcset) until the page has finished loading, or until one is wanted, whichever is first.
+  // in data-srcset) until one is wanted: while the preview steps along on screen the next one loads ahead of its turn,
+  // and pointing at the list loads them all. Someone who goes straight to another page never downloads them.
   function wake(im){
     var s=im.previousElementSibling;   // the <source> in its <picture>
     if(s&&s.hasAttribute('data-srcset')){s.srcset=s.getAttribute('data-srcset');s.removeAttribute('data-srcset')}
@@ -1287,11 +1295,12 @@ body:not(:has(.hero)) .hm-film{display:none}
     if(im.complete&&im.naturalWidth)picture(i);
     else im.addEventListener('load',function(){if(cur===i)picture(i)},{once:true});   // the old one stays until it's in
     url.textContent=rows[i].getAttribute('data-url')||'';
-    if(ticking){rows[i].offsetWidth;rows[i].classList.add('tick')}
+    if(ticking){rows[i].offsetWidth;rows[i].classList.add('tick');ahead(imgs[(i+1)%rows.length])}
   }
-  var later=function(){if(stage.isConnected)[].forEach.call(imgs,wake)};
-  var idle=function(){if(window.requestIdleCallback)requestIdleCallback(later,{timeout:2500});else setTimeout(later,600)};
-  if(document.readyState==='complete')idle();else window.addEventListener('load',idle);
+  function ahead(im){   // once the page itself has loaded, so it never holds up the first screen
+    if(document.readyState==='complete')wake(im);else window.addEventListener('load',function(){wake(im)},{once:true});
+  }
+  list.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')[].forEach.call(imgs,wake)},{once:true});
   function arm(){
     clearTimeout(timer);timer=0;
     var auto=vis&&!hold&&!still.matches&&!document.hidden;
@@ -1553,7 +1562,7 @@ body:not(:has(.hero)) .hm-film{display:none}
     shown=true;base=dir;history.pushState({br:1},'',location.href);window.scrollTo(0,0);
     try{window.dispatchEvent(new Event('home:gone'))}catch(e){}   // the home page's own scripts stop (the wind tunnel, the globe)
     var door=document.querySelector('.br-door');if(door)door.style.display='none';
-    var lg=document.createElement('script');lg.src=dir+'lang.js';lg.onload=function(){function es(){if(window.__brEs)return;window.__brEs=1;var e=document.createElement('script');e.src=dir+'es.js';document.body.appendChild(e)}if(BackRoomLang.get()==='es')es();document.addEventListener('backroom:lang',function(e){if(e.detail&&e.detail.lang==='es')es()})};document.body.appendChild(lg);   /* English / Español (lang.js), then the Back Room page's Spanish words (es.js), only while Spanish is on */ var fv=document.createElement('script');fv.src=dir+'favorites.js';document.body.appendChild(fv);   /* the stars on the games and the Favorites tab (favorites.js) */ var nw=document.createElement('script');nw.src=dir+'newest.js';document.body.appendChild(nw);   /* the New tab: the ten newest games (newest.js) */ var ar=document.createElement('script');ar.src=dir+'archive.js';document.body.appendChild(ar);   /* the Archive tab: the archived games (archive.js) */ var ly=document.createElement('script');ly.src=dir+'layout.js?v=20261224b';document.body.appendChild(ly);var gq=document.createElement('script');gq.src=dir+'gamesearch.js?v=20261224a';document.body.appendChild(gq);   /* the game search box (gamesearch.js) */ try{var lw=localStorage.getItem('layout:v1')&&document.querySelector('.br-games');if(lw){lw=lw.parentNode;lw.style.visibility='hidden';setTimeout(function(){lw.style.visibility=''},2500)}}catch(e){} // Edit layout (layout.js): the player's own order of the Back Room's blocks; hidden until a saved order is applied
+    var lg=document.createElement('script');lg.src=dir+'lang.js';lg.onload=function(){function es(){if(window.__brEs)return;window.__brEs=1;var e=document.createElement('script');e.src=dir+'es.js';document.body.appendChild(e)}if(BackRoomLang.get()==='es')es();document.addEventListener('backroom:lang',function(e){if(e.detail&&e.detail.lang==='es')es()})};document.body.appendChild(lg);   /* English / Español (lang.js), then the Back Room page's Spanish words (es.js), only while Spanish is on */ var fv=document.createElement('script');fv.src=dir+'favorites.js';document.body.appendChild(fv);   /* the stars on the games and the Favorites tab (favorites.js) */ var nw=document.createElement('script');nw.src=dir+'newest.js';document.body.appendChild(nw);   /* the New tab: the ten newest games (newest.js) */ var ar=document.createElement('script');ar.src=dir+'archive.js';document.body.appendChild(ar);   /* the Archive tab: the archived games (archive.js) */ var ly=document.createElement('script');ly.src=dir+'layout.js?v=20261225b';document.body.appendChild(ly);var gq=document.createElement('script');gq.src=dir+'gamesearch.js?v=20261224a';document.body.appendChild(gq);   /* the game search box (gamesearch.js) */ try{var lw=localStorage.getItem('layout:v1')&&document.querySelector('.br-games');if(lw){lw=lw.parentNode;lw.style.visibility='hidden';setTimeout(function(){lw.style.visibility=''},2500)}}catch(e){} // Edit layout (layout.js): the player's own order of the Back Room's blocks; hidden until a saved order is applied
     var av=document.createElement('script');av.src=dir+'avatar.js';document.body.appendChild(av); // avatars and status tiers by names (avatar.js, miles.js)
     var mi=document.createElement('script');mi.src=dir+'miles.js';document.body.appendChild(mi);
     // The feedback box (a <script> in the Back Room page's <head>, which this page doesn't run) also lives in the Back Room folder.
@@ -1586,7 +1595,7 @@ body:not(:has(.hero)) .hm-film{display:none}
     var inv=room&&document.querySelector('a[data-invite="'+(/^tv-/.test(room)?'tv':/^br-/.test(room)?'br':/^sc-/.test(room)?'sc':/^hm-/.test(room)?'hm':/^cl-/.test(room)?'cl':/^ss-/.test(room)?'ss':/^bb-/.test(room)?'bb':/^qy-/.test(room)?'qy':/^kw-/.test(room)?'kw':/^sd-/.test(room)?'sd':/^cf-/.test(room)?'cf':/^tw-/.test(room)?'tw':/^up-/.test(room)?'up':/^ph-/.test(room)?'ph':/^ko-/.test(room)?'ko':/^dw-/.test(room)?'dw':/^sr-/.test(room)?'sr':/^er-/.test(room)?'er':/^pf-/.test(room)?'pf':/^dz-/.test(room)?'dz':/^gd-/.test(room)?'gd':/^bs-/.test(room)?'bs':/^lh-/.test(room)?'lh':/^bf-/.test(room)?'bf':/^hp-/.test(room)?'hp':/^vq-/.test(room)?'vq':/^qg-/.test(room)?'qg':/^gt-/.test(room)?'gt':/^gr-/.test(room)?'gr':/^qz-/.test(room)?'qz':/^sk-/.test(room)?'sk':/^kf-/.test(room)?'kf':/^rs-/.test(room)?'rs':/^vb-/.test(room)?'vb':/^rg-/.test(room)?'rg':/^gk-/.test(room)?'gk':/^td-/.test(room)?'td':/^pa-/.test(room)?'pa':'')+'"]');
     if(inv){var u=new URL(inv.href,location.href);openGame(u.pathname+'#'+room,'');room=''}
     // The What's new strip (news.js, a <script> in the Back Room page's <head>) sits under the header, above the Party panel.
-    var ns=document.createElement('script');ns.src=dir+'news.js?v=20261224b';document.body.appendChild(ns);
+    var ns=document.createElement('script');ns.src=dir+'news.js?v=20261225a';document.body.appendChild(ns);
     // The sign-in nudge and account save (account-nudge.js, a <script> in the Back Room page's <head>) sit under the What's new strip and need this page's sign-in.
     var an=document.createElement('script');an.src=dir+'account-nudge.js';document.body.appendChild(an);
   }

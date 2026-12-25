@@ -132,6 +132,11 @@
   #rate b{font-size:20px}
   #moves{padding:7px 12px}
 }
+@media (min-aspect-ratio:1/1) and (max-width:720px) and (pointer:coarse){ /* the smallest phones on their side: Leaderboard and the Ranked switch on one line */
+  #lbSlot #brlb-open{padding:7px 9px 7px 8px!important}
+  #lbSlot #brlb-ranked button{padding:5px 6px!important}
+}
+@media (min-aspect-ratio:1/1) and (pointer:coarse){ #lbSlot>div{max-width:100%} } /* longer words (Spanish) take a second line instead of being cut */
 @media (max-aspect-ratio:1/1) and (max-height:700px){ #moves{max-height:56px} #goal{font-size:25px} .card{padding:11px 14px} }
 @media (prefers-reduced-motion:reduce){ .pc,.sq::before,#board{transition:none!important} .pc.in,#result,#promo{animation:none!important} }
 </style>
@@ -639,7 +644,7 @@ document.addEventListener('keydown', e => {
 
 // ---------------------------------------------------------------- the shell: top bar, How to play, Stats, share
 const HOW = () => TR('<p>Each puzzle is a position from a real game. The other side has just moved; you play the <b>best move</b>, and keep going until the puzzle is over.</p>') +
-  TR('<ul><li>The goal is shown above the moves: <b>Mate in 1, 2 or 3</b> (checkmate in that many of your moves), or <b>Win material</b> (come out at least a piece or two ahead).</li><li>Tap or click a piece, then a square, or drag it. The dots show where it can go.</li><li>The other side\'s replies play themselves.</li><li>A wrong move is shown, then taken back: try again. Every wrong move or hint is a <b>slip</b>.</li><li><b>Hint</b> marks the piece to move; press it again to see where it goes.</li></ul>') +
+  TR('<ul><li>The goal is shown above the moves: <b>Mate in 1, 2, 3 or 4</b> (checkmate in that many of your moves), or <b>Win material</b> (come out at least a piece or two ahead).</li><li>Tap or click a piece, then a square, or drag it. The dots show where it can go.</li><li>The other side\'s replies play themselves.</li><li>A wrong move is shown, then taken back: try again. Every wrong move or hint is a <b>slip</b>.</li><li><b>Hint</b> marks the piece to move; press it again to see where it goes.</li></ul>') +
   TR('<p><b>Daily:</b> one puzzle a day, the same for everyone, easiest on Monday and hardest on Sunday. <b>Practice:</b> as many as you like. Your rating goes up when you solve one with no slips and down when you don\'t, and the puzzles get harder as it climbs.</p>');
 function openHow() {
   store.set(SLUG + ':seen', 1);

@@ -221,7 +221,7 @@ and to the side so that he isn't hidden behind you (`C.brawl`). Whoever joins la
 starts on a spot neither you nor the camera can see, never against a wall (they were pushed into view from there).
 In the villa the alarm spreads by ear, then by radio, the men at the main gate and the terrace keep their places, at
 most two shoot at once below Hard, and one team comes (two on Hard); in free roam the alert climbs more slowly and
-only men near you count against the next team. Saint's Square comes in three fights with five seconds between them,
+only men near you count against the next team. Saint's Square comes in three fights with nine seconds between them (five on Hard),
 the first and last in two halves. Testing a change: `mission-check.js stealth`, `quiet`, `sneak-check.js`,
 `jobs-check.js hold`. The pistol is drawn from a shoulder holster and an unused long gun hangs on the back. The
 slung gun (`AP.setBack`, `_placeBack`) is placed every frame in the torso's own frame (up from pelvis to `spine_03`,
@@ -584,7 +584,12 @@ when `more` is set). A wrecked car or launch ends a driving job with its own scr
 (`RP.Run.lose(title, why)`), a launch finished at sea ends any mission, a mission step marked `boat: true` ends when
 the launch waiting there is wrecked, and traffic nudged in a job drives on instead of being left in the lane.
 Clearing free roam is saved too, and its results, like the last mission's, lead to the jobs. `RP.Audio.hold`
-silences everything while paused, on the title and in a hidden tab.
+silences everything while paused, on the title and in a hidden tab, and leaving the page (a call, another app) pauses
+the game. A phone may take the graphics away from a page in the background: `R.watchLoss` (`render.js`) pauses, and
+when they come back `R.repaint` paints again what was only on the card: the sky's light, the shadows, the waves, and
+the shared pictures of walls, ground and leaves (`Scans.load`, `Flora.load`, which keep no copy). Whatever new is drawn
+once to a texture, or drops its copy after upload, has to be added there. Not back within six seconds: `#glost` offers
+Reload. `tests/loose-check.js`, part `away`.
 
 The title and the missions page show one total, goals and medals (`RP.Goals.total()`: every extra goal, and one to three
 for each job's medal). It is only read from the save, nothing new is kept.
@@ -602,7 +607,12 @@ gate (`gateman()` in `js/missions.js`) walks a short beat, turns his back on the
 turn round on somebody sneaking up behind him (14 s at most, not on Hard); the radio names him before you can reach
 him, and says why if he sees you. In Saint's Square you take cover beside the archway once before the first shot;
 whoever walks past it isn't held up. Off Hard its second and third fights have one easier man each, two men firing at
-a time and worse aim. In free roam nobody sees you from afar until you set off.
+a time and worse aim, the last fight's elite come one at a time, and between fights all of your health comes back and,
+with your armour shot away, a vest is laid near you (`nextWave`). A mission's own aim (`g.ty.acc`) counts for every
+shot, the marksman's and those from right beside you too; it used to be ignored there, which is what killed people.
+Each fall at the same checkpoint makes their hits hurt a fifth less, three fifths at most, not on Hard and not in jobs
+(`Run.mercy`). Measured with a clumsy player who never takes cover, 23 seeded runs: 2.4 falls on average and three or
+more in 48% before, 1.3 and 9% after. In free roam nobody sees you from afar until you set off.
 
 **The full map** (`js/map.js`, `RP.Map`): M, a tap on the small map on a phone (`#tMap` lies over it) or Map in the
 pause menu; `openMap` in `main.js` stops the game behind it. It is drawn from the small map's own shapes

@@ -55,6 +55,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 #holeBox b{display:block;font-family:var(--f-d);font-weight:400;font-size:20px;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #holeBox span{display:block;font-weight:800;font-size:13px;color:var(--ink-2);white-space:nowrap}
 #holeBox span em{font-style:normal;color:var(--ink)}
+#holeBox u{text-decoration:none}#holeBox i{font-style:normal}
 #clock{position:absolute;left:50%;top:calc(12px + env(safe-area-inset-top,0px));transform:translateX(-50%);font-family:var(--f-d);font-size:18px;padding:6px 14px}
 #clock.low{color:#c2331f}
 #players{position:absolute;left:calc(12px + env(safe-area-inset-left,0px));top:calc(80px + env(safe-area-inset-top,0px));display:flex;flex-direction:column;gap:4px;max-width:210px}
@@ -162,8 +163,9 @@ table.sc td.tot{font-family:var(--f-d);font-weight:400;font-size:16px}
 body.touch .ib{height:46px;min-width:46px}
 body.touch #hint{font-size:13px}
 @media (max-width:420px){
-  #holeBox{max-width:calc(100% - 198px);padding:7px 11px}
+  #holeBox{max-width:calc(100% - 188px);padding:7px 11px}
   #holeBox b{font-size:17px}
+  #holeBox.tot b{padding-right:32px}#holeBox u{display:none}#holeBox i{position:absolute;right:11px;top:10px;color:var(--ink)}   /* the score goes beside the name: at the end of the line it ran under Card */
   #tr{gap:6px}
   .ib{padding:0 10px;font-size:13px}
   #clock{top:calc(66px + env(safe-area-inset-top,0px))}
@@ -172,6 +174,7 @@ body.touch #hint{font-size:13px}
   table.sc th,table.sc td{padding:6px 3px;font-size:13px}
   .card{padding:18px 14px 14px}
 }
+@media (max-width:375px){#holeBox b{font-size:15px}}
 @media (orientation:landscape) and (max-height:480px){
   #holeBox{padding:6px 12px}
   #holeBox b{font-size:17px}
@@ -810,7 +813,8 @@ function teeUp(){const H=hole;ball=newBall(H);ball.piece=floorAt(H,ball)?floorAt
 function holeLabel(){return G.mode==='daily'?'Daily hole':'Hole '+(G.from+G.holeIdx+1)+(innerWidth<=480?(G.from+G.len>9?'':'/'+G.len):' of '+(G.from+G.len))}   // short on phones so the box stays two lines
 function updateHud(){
   $('hName').textContent=hole.n;
-  $('hInfo').innerHTML=(G.mode==='daily'?'':esc(holeLabel())+' · ')+'Par '+hole.par+' · Shot <em>'+Math.min(G.strokes+(G.state==='aim'||G.state==='wait'?1:0),limit()[1])+'</em>'+(G.mode!=='daily'?' · '+relTotal():'')+(G.mode==='solo'&&innerWidth>640&&holeBests()[G.from+G.holeIdx]?' · Best '+holeBests()[G.from+G.holeIdx]:'');
+  $('hInfo').innerHTML=(G.mode==='daily'?'':esc(holeLabel())+' · ')+'Par '+hole.par+' · Shot <em>'+Math.min(G.strokes+(G.state==='aim'||G.state==='wait'?1:0),limit()[1])+'</em>'+(G.mode!=='daily'?'<u> · </u><i>'+relTotal()+'</i>':'')+(G.mode==='solo'&&innerWidth>640&&holeBests()[G.from+G.holeIdx]?' · Best '+holeBests()[G.from+G.holeIdx]:'');
+  $('holeBox').classList.toggle('tot',G.mode!=='daily');
   if(G.mode==='local')renderPlayers();
 }
 function relTotal(){let s=0,p=0;G.card.forEach((v,i)=>{if(v!=null){s+=v;p+=courseHole(i).par}});const d=s-p;return p?(d===0?'E':d>0?'+'+d:''+d):'E'}
@@ -1139,7 +1143,7 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>{keys[e.code]=false;if(e.code==='Space')chargeEnd()});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false;if(drag&&drag.key)cancelAim()});
 function toggleView(){cam.over=!cam.over;$('bView').classList.toggle('on',cam.over);if(cam.over&&drag&&drag.aim)cancelAim()}
-function toggleMenuConfirm(){if(G.mode==='online'){if(confirm('Leave this room?'))toMenu()}else if(G.mode==='local'){if(confirm('Leave this round? The card won’t be kept.'))toMenu()}else toMenu()}
+function toggleMenuConfirm(){if(G.mode==='online'){if(confirm('Leave this room?'))toMenu()}else if(G.mode==='local'||G.mode==='solo'&&document.body.classList.contains('touch')&&G.state!=='over'&&(G.strokes||G.card.some(v=>v!=null))){if(confirm('Leave this round? The card won’t be kept.'))toMenu()}else toMenu()}
 $('bView').onclick=toggleView;$('bCard').onclick=()=>{if(G.cardOpen){if(G.state!=='over')hideCard()}else showCard(false,{user:1})};$('bMenu').onclick=toggleMenuConfirm;
 
 // ---- a controller (standard layout): the sticks turn, A held and let go putts; in menus the d-pad or left stick moves, A presses ----
@@ -1237,7 +1241,8 @@ const PREFIX='qg',MAX_ROOM=8,LIVE_MS=12000,HOLE_MS=180000,INTER_MS=5000,OVER_MS=
 const NET_BLOCKED='Couldn\'t reach the game database. If you\'re on a school or work network it may be blocking it; try another network, or play on your own.';
 function withTimeout(p,ms,msg){let t;return Promise.race([p,new Promise((_,rej)=>{t=setTimeout(()=>rej(new Error(msg)),ms)})]).finally(()=>clearTimeout(t))}
 function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('Could not load '+src));document.head.appendChild(s)})}
-function setMsg(t,err){$('netMsg').textContent=t||'';$('netMsg').classList.toggle('err',!!err)}
+function setMsg(t,err){const m=$('netMsg'),was=m.textContent;m.textContent=t||'';m.classList.toggle('err',!!err);
+  if(t&&t!==was&&document.body.classList.contains('touch')&&!$('menu').hidden&&m.getBoundingClientRect().bottom>innerHeight-20)m.scrollIntoView({block:'center',behavior:'smooth'})}   // phones: it can be below the screen, and the button looked dead
 const Net={
   ready:false,uid:null,db:null,offset:0,room:null,refs:null,isPublic:false,j:0,others:new Map(),hbT:0,lastPos:'',rsStr:'',loaded:false,pubT:0,
   now(){return Date.now()+this.offset},

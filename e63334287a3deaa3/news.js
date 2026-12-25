@@ -117,6 +117,313 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.199.3', title: 'Halfsky: How to play starts at the top', kind: 'fix',
+     tags: ['Halfsky'], items: [
+      'On a sideways phone, How to play opens at its first line instead of its last.',
+      'Level names on the Level complete card are no longer cut off at the bottom.']},
+    {date: '2026-12-24', version: '2.199.2', title: 'Stringwatch: see who\'s at the door on a phone', kind: 'fix',
+     tags: ['Stringwatch'], items: [
+      'On a phone, hold Light and you turn to the doorway. Before, you had to drag to see it.',
+      'The puppets move now: they step out of the dark, and lean in with their eyes lit when time is nearly up.',
+      'Sound captions say which side the footsteps and the dragging are on, even with the sound off.',
+      'Bigger camera buttons for thumbs, and the result shows the minute you were caught.']},
+    {date: '2026-12-24', version: '2.199.1', title: 'Sloped: the pause card fits a sideways phone', kind: 'fix',
+     tags: ['Sloped'], items: [
+      'With the phone sideways, Quit to title no longer hangs out past the edge of the pause card.']},
+    {date: '2026-12-24', version: '2.199', title: 'Props vs Hunters: play with a controller', kind: 'feature',
+     tags: ['Props vs Hunters'], items: [
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.198.2', title: 'Updraft: messages no longer land on your climber', kind: 'fix',
+     tags: ['Updraft'], items: [
+      'With the phone upright, big messages now sit higher, so you can see your climber while you read them.']},
+    {date: '2026-12-24', version: '2.198.1', title: 'Fastbreak: banners are readable on a sideways phone', kind: 'fix',
+     tags: ['Fastbreak'], items: [
+      'The turbo bar no longer cuts through TIP-OFF, OUT OF BOUNDS and the other big signs.']},
+    {date: '2026-12-24', version: '2.198', title: 'Spire: play with a controller', kind: 'feature',
+     tags: ['Spire'], items: [
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.197.2', title: 'Tank Duel: spot your tank at a glance on a phone', kind: 'fix',
+     tags: ['Tank Duel'], items: [
+      'YOU stands over your own tank as every round starts',
+      'Hold your phone upright and the score bar still says which side is yours',
+      'Rematch is always in sight after a match, even with your phone sideways']},
+    {date: '2026-12-24', version: '2.197.1', title: 'Hunch: the Enter key reads in full on small phones', kind: 'fix',
+     tags: ['Hunch'], items: [
+      'Turn a small phone sideways and every key shows its whole label']},
+    {date: '2026-12-24', version: '2.197', title: 'Turbo Trail: play with a controller', kind: 'feature',
+     tags: ['Turbo Trail'], items: [
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.196.2', title: 'Docket keeps up with a full plan', kind: 'fix',
+     items: [
+      'Ticking off a study session is quicker on phones when you have a lot of assignments.']},
+    {date: '2026-12-24', version: '2.196.1', title: 'Forkful: the Ranked switch fits sideways', kind: 'fix',
+     tags: ['Forkful'], items: [
+      'Pick Ranked or Unranked with your phone on its side',
+      'How to play now covers every goal, up to mate in 4']},
+    {date: '2026-12-24', version: '2.196', title: 'Updraft: play with a controller', kind: 'feature',
+     tags: ['Updraft'], items: [
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.195.4', title: 'Thereabouts: see why a guess was refused', kind: 'fix',
+     tags: ['Thereabouts'], items: [
+      'On a phone held sideways, the reason now moves into view under your guess']},
+    {date: '2026-12-24', version: '2.195.3', title: 'Asteroid Run: a level map you can read on phones', kind: 'fix',
+     tags: ['Asteroid Run'], items: [
+      'With the phone upright, zone names on the level map no longer cover each other or the levels.']},
+    {date: '2026-12-24', version: '2.195.2', title: 'Word puzzles: Enter does what it says', kind: 'fix',
+     tags: ['Quartets', 'Crosslet', 'Sleight'], items: [
+      'After you click Unlimited, How to play or Statistics, Enter submits your answer again instead of pressing that button a second time.',
+      'Crosslet on a phone: the grid no longer opens on top of the clue and the letter keys, and on its side nothing hides under the top bar.',
+      'Quartets on a phone: scroll down to the Leaderboard button when a puzzle is over.']},
+    {date: '2026-12-24', version: '2.195.1', title: 'Flip Rider: the menu fits small phones', kind: 'fix',
+     tags: ['Flip Rider'], items: [
+      'On small phones, Daily run, Challenges and Track editor no longer stick out past the edge of the screen.']},
+    {date: '2026-12-24', version: '2.195', title: 'Tumble Trials: play with a controller', kind: 'feature',
+     tags: ['Tumble Trials'], items: [
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.194.5', title: 'Rimshot: Rematch is right there on a sideways phone', kind: 'fix',
+     tags: ['Rimshot'], items: [
+      'On small phones held sideways, the results now show the score, the stats and every button without scrolling.']},
+    {date: '2026-12-24', version: '2.194.4', title: 'Spire: the first hints no longer cover your climber', kind: 'fix',
+     tags: ['Spire'], items: [
+      'With the phone upright, the opening hints now sit at the top, so you can see your feet and where to land.',
+      'Your dot on the height bar stays under the Pause card.']},
+    {date: '2026-12-24', version: '2.194.3', title: 'Geometry Run: the level editor\'s buttons are all reachable on phones', kind: 'fix',
+     tags: ['Geometry Run'], items: [
+      'With the phone upright, the zoom buttons no longer cover Share code: they moved above the pieces.',
+      'With the phone sideways, the first levels and their Play buttons show as soon as you open the game.']},
+    {date: '2026-12-24', version: '2.194.2', title: 'Rampline: words that match your phone\'s buttons', kind: 'fix',
+     tags: ['Rampline'], items: [
+      'On phones, the track builder and the results screen no longer tell you to press keyboard keys.',
+      'Track builder messages no longer cover the buttons at the top.']},
+    {date: '2026-12-24', version: '2.194.1', title: 'Small links are easier to tap on phones', kind: 'fix',
+     items: [
+      'Guide links, Project Daedalus\'s contents list and Canvas Wrapped\'s bottom links take a tap a little above or below the words.',
+      'The sliders in Harvest Steps are easier to grab with a finger.']},
+    {date: '2026-12-24', version: '2.194', title: 'Bed Battles: play with a controller', kind: 'feature',
+     tags: ['Bed Battles'], items: [
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.193', title: 'Docket and Prompted work with no internet', kind: 'feature',
+     items: [
+      'Open Docket or Prompted once, and they open again on that device with no signal. Tasks and essays you add there are kept.',
+      'Canvas Wrapped\'s sample, Harvest Steps and Project Daedalus open without internet too.']},
+    {date: '2026-12-24', version: '2.192', title: 'Sky Duel: play with a controller', kind: 'feature',
+     tags: ['Sky Duel'], items: [
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.191.4', title: 'Putt Putt: your score is easy to read on small phones', kind: 'fix',
+     tags: ['Putt Putt'], items: [
+      'Your score against par now sits beside the hole\'s name instead of hiding under the Card button.',
+      'On a phone, the menu button asks before it drops a round you have started.',
+      'Quick match and Play in room now show what they are doing on a sideways phone.']},
+    {date: '2026-12-24', version: '2.191.3', title: 'Stackfall: see what every button does on your phone', kind: 'fix',
+     tags: ['Stackfall'], items: [
+      'Controls now shows the buttons on your screen: move, turn, drop and hold',
+      'How to play opens at the start, ready to read']},
+    {date: '2026-12-24', version: '2.191.2', title: 'Sudoku: read the whole hint on your phone', kind: 'fix',
+     tags: ['Sudoku'], items: [
+      'Everyday hints now show the full reason at a glance',
+      'Solve one sideways and your time, the levels and the buttons all stay on the screen']},
+    {date: '2026-12-24', version: '2.191.1', title: 'Trivium opens faster on slow phones', kind: 'fix',
+     tags: ['Trivium'], items: [
+      'The menu shows right away on a slow connection instead of a blank screen',
+      'Tap Play today\'s ten while it loads and it starts as soon as it\'s ready']},
+    {date: '2026-12-24', version: '2.191', title: 'Backrooms 1v1–4v4: play with a controller', kind: 'feature',
+     tags: ['Backrooms 1v1–4v4'], items: [
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.190', title: 'Blockstorm: play with a controller', kind: 'feature',
+     tags: ['Blockstorm'], items: [
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.189.4', title: 'Pitchside: How to play now names the phone buttons', kind: 'fix',
+     tags: ['Pitchside'], items: [
+      'On a phone, How to play explains PASS, THRU, SHOOT and the rest instead of keyboard keys.',
+      'Pausing no longer leaves a FREE KICK or KICK OFF sign behind the menu.']},
+    {date: '2026-12-24', version: '2.189.3', title: 'Boostball: cleaner cars and boost in your team\'s colour', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'Boost flames and trails now show the team\'s colour instead of white, so you can tell who is coming.',
+      'Wheels look right from both sides of the car, and no parts flicker.',
+      'Other players\' front wheels turn when they steer.']},
+    {date: '2026-12-24', version: '2.189.2', title: 'Quizstream: the room screen fits on phones', kind: 'fix',
+     tags: ['Quizstream'], items: [
+      'On an upright phone you can see the whole room code, not just its first letter.',
+      'If the game can\'t connect, it no longer tells you to play a Practice that Quizstream doesn\'t have.']},
+    {date: '2026-12-24', version: '2.189.1', title: 'Boxed: easier to play on a phone', kind: 'fix',
+     tags: ['Boxed'], items: [
+      'Every new problem opens at the top, ready to read',
+      'Type an AIME answer and Check stays in view above the keyboard, or just press Enter']},
+    {date: '2026-12-24', version: '2.189', title: 'Shell Crackers: play with a controller', kind: 'feature',
+     tags: ['Shell Crackers'], items: [
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.188.63', title: 'See both languages on the switch', kind: 'fix',
+     tags: ['Phones'], items: [
+      'In Asteroid Run, Sloped and Updraft the ES button on the language switch was there but couldn\'t be seen. Now it can.']},
+    {date: '2026-12-24', version: '2.188.62', title: 'About and Contact fit very narrow phones', kind: 'fix',
+     items: [
+      'The two pages no longer slide sideways on a folding phone\'s outer screen, and two button labels are a little easier to read.']},
+    {date: '2026-12-24', version: '2.188.61', title: 'Shell Crackers: a clearer screen on phones', kind: 'fix',
+     tags: ['Shell Crackers'], items: [
+      'The Controls list now shows your touch buttons instead of keyboard keys.',
+      'Held sideways, the kill feed stays clear of Reload and Bomb, and Play again is in view after a match.']},
+    {date: '2026-12-24', version: '2.188.60', title: 'Rumble Karts: a tidier screen on phones', kind: 'fix',
+     tags: ['Rumble Karts'], items: [
+      'The round-over card now fits a phone held either way, with nothing on top of it, and you can leave from it.',
+      'Messages, weapon tips and wreck news no longer cover each other or the clock.']},
+    {date: '2026-12-24', version: '2.188.59', title: 'The games page opens smoother on phones', kind: 'fix',
+     items: [
+      'What\'s new and the rows of games do less work while the page opens, so it stops freezing sooner and your first taps get through.']},
+    {date: '2026-12-24', version: '2.188.58', title: 'Boostball: a clearer match screen on phones', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'The goal and save messages no longer cover the score or the clock.',
+      'Sideways, the Boost button no longer covers how much boost you have left.',
+      'The MVP tag in the results and longer room codes fit on upright phones.']},
+    {date: '2026-12-24', version: '2.188.57', title: 'Scrolling past a slider no longer changes it on phones', kind: 'fix',
+     tags: ['All games'], items: [
+      'Swipe a menu from the sensitivity or volume slider and your setting stays the same']},
+    {date: '2026-12-24', version: '2.188.56', title: 'Sky Duel: a clearer cockpit and scores on phones', kind: 'fix',
+     tags: ['Sky Duel'], items: [
+      'Upright cockpit view keeps your hull, boost and guns in sight',
+      'Sideways, the scores, status box and Fly again button are no longer hidden or covered',
+      'Tap Missile too early and the game tells you why it won\'t launch']},
+    {date: '2026-12-24', version: '2.188.55', title: 'Mainstream: quicker to appear, easier to type sideways', kind: 'fix',
+     tags: ['Mainstream'], items: [
+      'The game shows up right away while the prompts load',
+      'Turn your phone sideways and the prompt, the clock and your answer all fit above the keyboard']},
+    {date: '2026-12-24', version: '2.188.54', title: 'Backrooms Escape: read every message on your phone', kind: 'fix',
+     tags: ['Backrooms Escape'], items: [
+      'The tape\'s note no longer covers big messages like the exit unlocking',
+      'Listen points to the next tape without hiding your light bar',
+      'Hold your phone sideways and Enter is right there']},
+    {date: '2026-12-24', version: '2.188.53', title: 'Leaf Sweep: the bin and the shed work better on phones', kind: 'fix',
+     tags: ['Leaf Sweep'], items: [
+      'Empty your sack at any bin, even right beside a locked gate',
+      'The shed keeps its order while you buy, so a second tap buys the same thing',
+      'Close stays in reach and garden names on the map are easier to read']},
+    {date: '2026-12-24', version: '2.188.52', title: 'Deepword: “Did you mean” stays in view while you type', kind: 'fix',
+     tags: ['Deepword'], items: [
+      'Play sideways and the prompt, your answer and any suggestion all fit above the keyboard',
+      'Upright, your depth and points stay readable with the keyboard open']},
+    {date: '2026-12-24', version: '2.188.51', title: 'Tumble Trials: see your bean at the start', kind: 'fix',
+     tags: ['Tumble Trials'], items: [
+      'The start arch no longer blocks the view on upright phones when you start from the back rows.']},
+    {date: '2026-12-24', version: '2.188.50', title: 'Yardstick: see what to resize on small phones', kind: 'fix',
+     tags: ['Yardstick'], items: [
+      'The yellow card that names the shape stays above the slider with your phone sideways.']},
+    {date: '2026-12-24', version: '2.188.49', title: 'Glidepuck: pick Expert with your phone sideways', kind: 'fix',
+     tags: ['Glidepuck'], items: [
+      'All four bot levels fit on the button row now. Expert used to be cut off.']},
+    {date: '2026-12-24', version: '2.188.48', title: 'Blitzline: see your receivers on a sideways phone', kind: 'fix',
+     tags: ['Blitzline'], items: [
+      'The passing tip moved to the bottom edge, so you can see who is open.',
+      'Play again is in view as soon as the game ends.']},
+    {date: '2026-12-24', version: '2.188.47', title: 'The home page uses less data', kind: 'fix',
+     items: [
+      'Project pictures load when you scroll to them, so tapping straight through to the games no longer downloads all of them first.']},
+    {date: '2026-12-24', version: '2.188.46', title: 'Slipstream: a clear view of your car on phones', kind: 'fix',
+     tags: ['Slipstream'], items: [
+      'The speed panel no longer sits on top of your car when you play upright.',
+      'The start lights, ghost time and steering tip each have their own spot.',
+      'Start race stays in reach, and the controls list shows your touch buttons.']},
+    {date: '2026-12-24', version: '2.188.45', title: 'Lokop: tournaments you can always play on a phone', kind: 'fix',
+     tags: ['Lokop'], items: [
+      'A tournament on a phone is now you against the bots, so you never get stuck in a match nobody can control',
+      'Pause shows what each button on your screen does',
+      'Turn your phone sideways and every way to play is right there on the menu']},
+    {date: '2026-12-24', version: '2.188.44', title: 'Golf Tour: your phone now talks you through the swing', kind: 'fix',
+     tags: ['Golf Tour'], items: [
+      'Every swing and putt tells you when to tap: start, power at the gold mark, strike on the white line',
+      'Hold your phone upright and the ball stands clear above the caddie\'s advice',
+      'Tee off and Play this again stay in sight, and the title fits a sideways phone']},
+    {date: '2026-12-24', version: '2.188.43', title: 'The games page uses less data on phones', kind: 'fix',
+     items: [
+      'Opening it now loads less than half as much in pictures. The rest load as you get near the games, so switching tabs is still instant.']},
+    {date: '2026-12-24', version: '2.188.42', title: 'Flood Crew is clearer on phones', kind: 'fix',
+     tags: ['Flood Crew'], items: [
+      'Instructions no longer cover what the buttons do',
+      'Use now works at the depot, and tells you where to go',
+      'Go, Done and Leave the job stay on screen with your phone sideways']},
+    {date: '2026-12-24', version: '2.188.41', title: 'Puffer Party: see the category while you type', kind: 'fix',
+     tags: ['Puffer Party'], items: [
+      'Hold your phone sideways and the category, your air and the answer box all stay above the keyboard.',
+      'Rematch stays in view under a long result list.']},
+    {date: '2026-12-24', version: '2.188.40', title: 'Smash Dudes: no more fighting behind the buttons', kind: 'fix',
+     tags: ['Smash Dudes'], items: [
+      'Hold your phone sideways and the camera now keeps the fight between your thumbs, even at the edge of the stage',
+      'How to play on a phone now explains the buttons on your screen, not keyboard keys']},
+    {date: '2026-12-24', version: '2.188.39', title: 'The way back is easier to tap', kind: 'fix',
+     items: [
+      'On phones, the small Home and Productivity links above a page\'s title now react to a tap anywhere near them.']},
+    {date: '2026-12-24', version: '2.188.38', title: 'Chromaflage: the paint tools are up front on phones', kind: 'fix',
+     tags: ['Chromaflage'], items: [
+      'Brush, Pick, Fill all and Undo now sit at the top of the Paint studio, so you can match a wall before time runs out.',
+      'Play again stays in reach on a sideways phone, and Controls lists the touch buttons.',
+      'Connection messages scroll into view instead of hiding below the screen.']},
+    {date: '2026-12-24', version: '2.188.37', title: 'Props vs Hunters: you can read the scores again', kind: 'fix',
+     tags: ['Props vs Hunters'], items: [
+      'Names, finds and points on the Scores panel are dark on cream, on phones and computers.',
+      'Play again stays in reach on a sideways phone, and connection messages scroll into view.']},
+    {date: '2026-12-24', version: '2.188.36', title: 'Showdown: every card can be read at the showdown', kind: 'fix',
+     tags: ['Showdown'], items: [
+      'Cards at the top of the table no longer hide behind the name plates.',
+      'On phones the coach is a slim strip that stays off your cards.']},
+    {date: '2026-12-24', version: '2.188.35', title: 'Every game, one tap from the Games page', kind: 'fix',
+     items: [
+      'The Games page in the menu has a See every game button now, so the daily puzzles, word games and number games are one tap away. Searching there for a game it doesn\'t list no longer leaves you stuck.']},
+    {date: '2026-12-24', version: '2.188.34', title: 'Tower Defense: see what a tower does before you buy', kind: 'fix',
+     tags: ['Tower Defense'], items: [
+      'On a phone, tap a tower to see its name and what it hits before you spend any gold.',
+      'Bigger buttons on the pause and end screens.']},
+    {date: '2026-12-24', version: '2.188.33', title: 'Hype Cycle Exchange: see why a trade was refused', kind: 'fix',
+     tags: ['Hype Cycle Exchange'], items: [
+      'On a phone, the reason now shows right under the Buy or Sell button you tapped',
+      'Joining a class game on a phone opens at the top, with the news and the tabs in view']},
+    {date: '2026-12-24', version: '2.188.32', title: 'Trivium: the whole question fits on a phone', kind: 'fix',
+     tags: ['Trivium'], items: [
+      'Played sideways, the question, all four answers and the Next button now fit on one screen.',
+      'After each answer the page moves to the result and the fact by itself.']},
+    {date: '2026-12-24', version: '2.188.31', title: 'Hotspot: the guess box stays in view on phones', kind: 'fix',
+     tags: ['Hotspot'], items: [
+      'Using your phone\'s own keyboard (the abc key) now keeps the guess box, your guesses and the country names in view.',
+      'Every key fits on small phones held sideways.']},
+    {date: '2026-12-24', version: '2.188.30', title: 'Slither Snake gets a pause button on phones', kind: 'fix',
+     tags: ['Slither Snake'], items: [
+      'Pause, leave or copy the invite link while you play, without crashing first',
+      'A quick hint shows how to steer and boost by touch',
+      'If Quick match can\'t connect, the message now shows on screen']},
+    {date: '2026-12-24', version: '2.188.29', title: 'Daedalus is easier to use on phones', kind: 'fix',
+     items: [
+      'The workbench\'s part buttons, sliders and lists are bigger, so you hit the one you meant, and an iPhone no longer zooms in when you open a list.']},
+    {date: '2026-12-24', version: '2.188.28', title: 'Nearword: every key fits on a sideways phone', kind: 'fix',
+     tags: ['Nearword'], items: [
+      'Played sideways, all three rows of letters are on the screen again.',
+      'Using your phone\'s own keyboard (the abc key) now keeps the guess box and your last guess in view.']},
     {date: '2026-12-24', version: '2.188.27', title: 'Scribble Live: see the drawing while you type', kind: 'fix',
      tags: ['Scribble Live'], items: [
       'The picture, the guess box and Send all stay in view with your phone\'s keyboard open.',
@@ -2813,7 +3120,8 @@
   function artSvg(name) {
     return '<svg class="nws-art" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">' + (NEWS_ART[name] || NEWS_ART.generic) + '</svg>';
   }
-  window.BackRoomNews.entries.forEach(function (x, i) { x.art = artOf(list[i]); });
+  // (worked out when it's asked for: going through every entry's words took a slow phone a twentieth of a second)
+  window.BackRoomNews.entries.forEach(function (x, i) { Object.defineProperty(x, 'art', { enumerable: true, get: function () { return artOf(list[i]); } }); });
 
   function start() {
     if (document.getElementById('news')) return;
@@ -3091,6 +3399,17 @@
     var I_L = 'M15 5l-7 7 7 7', I_R = 'M9 5l7 7-7 7', I_X = 'M6 6l12 12M18 6L6 18';
 
     // ---- The games on this page ----
+    // Everything on the page that can open a game: links with a name, links in articles, puzzle titles, phone tiles. Kept
+    // while the list is gone through (see `found`), so the page is searched once rather than once for each name.
+    var cardsKept = null;
+    function cardsNow() {
+      if (found && cardsKept) return cardsKept;
+      var all = function (q) { return Array.prototype.slice.call(document.querySelectorAll(q)); };
+      return cardsKept = {
+        named: all('a[aria-label][href^="' + BASE + '"]'), links: all('article a[href^="' + BASE + '"]'), puzzles: all('article.pz h3'),
+        tiles: all('.tile[data-path^="' + BASE + '"]').map(function (b) { return { d: b.getAttribute('data-path').slice(BASE.length).replace(/\/$/, ''), n: tileName(b) }; })
+      };
+    }
     // The folder of a game card on this page that opens the game called nm (its folder can differ from its name), or ''.
     // Its "Open <name>" link, else a link to the folder named like it inside a game's or a daily puzzle's <article>,
     // else the link of a puzzle's cover whose <h3> is the name (Sudoku lives in ninefold/); links outside an article
@@ -3099,8 +3418,10 @@
       nm = String(nm).trim().replace(/["\\]/g, '');
       var slug = nm.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
       if (!nm) return '';
-      var a = document.querySelector('a[aria-label$=" ' + nm + '"][href^="' + BASE + '"]') || (slug && document.querySelector('article a[href="' + BASE + slug + '/"]'));
-      if (!a) Array.prototype.some.call(document.querySelectorAll('article.pz h3'), function (h) { if (h.textContent.trim() !== nm) return false; a = h.closest('article').querySelector('a[href^="' + BASE + '"]'); return !!a; });
+      var on = cardsNow(), a = null, i;
+      for (i = 0; i < on.named.length && !a; i++) if (on.named[i].getAttribute('aria-label').slice(-nm.length - 1) === ' ' + nm) a = on.named[i];
+      for (i = 0; i < on.links.length && !a && slug; i++) if (on.links[i].getAttribute('href') === BASE + slug + '/') a = on.links[i];
+      if (!a) on.puzzles.some(function (h) { if (h.textContent.trim() !== nm) return false; a = h.closest('article').querySelector('a[href^="' + BASE + '"]'); return !!a; });
       var m = a && a.getAttribute('href').slice(BASE.length).match(/^([a-z0-9-]{1,40})\/$/);
       return m ? m[1] : '';
     }
@@ -3118,10 +3439,7 @@
       nm = String(nm).trim();
       var slug = nm.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''), out = '';
       if (!nm) return '';
-      document.querySelectorAll('.tile[data-path^="' + BASE + '"]').forEach(function (b) {
-        var d = b.getAttribute('data-path').slice(BASE.length).replace(/\/$/, '');
-        if (!out && /^[a-z0-9-]{1,40}$/.test(d) && (d === slug || tileName(b) === nm)) out = d;
-      });
+      cardsNow().tiles.forEach(function (t) { if (!out && /^[a-z0-9-]{1,40}$/.test(t.d) && (t.d === slug || t.n === nm)) out = t.d; });
       return out;
     }
     // While the list is gone through, each name is looked for once: the same few games come up in hundreds of entries,
@@ -3399,7 +3717,7 @@
     rack.appendChild(brief);
     var runEl = el('div', 'nws-run'), runI = el('i'); runEl.setAttribute('aria-hidden', 'true'); runEl.appendChild(runI);
     box.append(np, rack, runEl);
-    found = null;
+    found = cardsKept = null;
     drawDateline(); redraws.push(drawDateline);
 
     // Headlines as big as their cover allows: every word fits the width, and the headline stays under its share of the
@@ -3432,10 +3750,12 @@
         }
         fits.forEach(function (f) { f.hl.style.fontSize = Math.floor(f.best) + 'px'; });
       }
-      // In brief: as many lines as fit whole
-      var lis = brief.querySelectorAll('li'), H = brL.clientHeight;
+      // In brief: as many lines as fit whole. Measured in one go and hidden after; a line left out makes room for a
+      // shorter one after it.
+      var lis = Array.prototype.slice.call(brief.querySelectorAll('li'));
       lis.forEach(function (li) { li.hidden = false; });
-      lis.forEach(function (li) { if (li.offsetTop - brL.offsetTop + li.offsetHeight > H + 1) li.hidden = true; });
+      var H = brL.clientHeight, top0 = brL.offsetTop, at = lis.map(function (li) { return { y: li.offsetTop - top0, h: li.offsetHeight }; }), up = 0;
+      lis.forEach(function (li, i) { if (at[i].y - up + at[i].h > H + 1) { li.hidden = true; up += i + 1 < at.length ? at[i + 1].y - at[i].y : 0; } });
       scrolled();
     }
     // A game's name in the masthead shrinks to fit the top of its cover (beside the issue line on a wide lead cover).
