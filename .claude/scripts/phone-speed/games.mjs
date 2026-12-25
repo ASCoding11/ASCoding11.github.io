@@ -12,7 +12,6 @@ export const GAMES = {
   'rampline': { play: ['#playBtn'], pause: '#hPause', restart: ['#pRestart'], wide: true },
   'flipline': { play: ['#mEndless'], pause: '#pauseBtn', restart: ['#pRestart'], again: ['#resBtns .btn'], thumbs: one, wide: true },
   'rumble-karts': { play: ['#bBots'], pause: '#bLeave', restart: ['#bBots'], wide: true },
-  'quizstream': { play: ['.cta'], loadOnly: true },
   'shell-crackers': { play: ['#practice'], pause: '#tPause', restart: ['#leave', '#practice'], again: ['#again'], wide: true, clock: '__sc.clock' },
   'backrooms-1v1': { play: ['#play'], pause: '#tPause', restart: ['#leave', '#play'], again: ['#again'], wide: true },
   'drop-zone': { play: ['#play'], pause: '#tPause', restart: ['#leave', '#play'], again: ['#again'], wide: true },
