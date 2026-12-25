@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.213', title: 'Golf Tour: the menus by controller too', kind: 'feature',
+     tags: ['Golf Tour'], items: [
+      'The line under the swing meter, How to play and the pause menu name the buttons on your own Xbox, PlayStation or Nintendo controller',
+      'Bigger club, scorecard and pause buttons on phones',
+      'The menus work with a controller too, and unplugging it pauses',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
     {date: '2026-12-24', version: '2.212.1', title: 'Small buttons that are easier to hit', kind: 'fix',
      tags: ['Phones'], items: [
       'Dark Splash: the Menu button takes a tap from just beside it, so pausing works first time.',

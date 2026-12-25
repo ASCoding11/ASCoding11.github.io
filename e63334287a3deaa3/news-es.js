@@ -7,6 +7,12 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Golf Tour: the menus by controller too": "Golf Tour: también los menús con el control",
+    "Golf Tour": "Golf Tour",
+    "The line under the swing meter, How to play and the pause menu name the buttons on your own Xbox, PlayStation or Nintendo controller": "La línea bajo el medidor, Cómo se juega y el menú de pausa nombran los botones de tu propio control de Xbox, PlayStation o Nintendo",
+    "Bigger club, scorecard and pause buttons on phones": "Botones de palo, tarjeta y pausa más grandes en el móvil",
+    "The menus work with a controller too, and unplugging it pauses": "Los menús también se manejan con el control, y si se desconecta, el juego se pausa",
+    "Keys no longer stick after a Cmd shortcut on a Mac": "Las teclas ya no se quedan pulsadas después de un atajo con Cmd en un Mac",
     "Small buttons that are easier to hit": "Botones pequeños más fáciles de acertar",
     "Phones": "Móviles",
     "Dark Splash: the Menu button takes a tap from just beside it, so pausing works first time.": "Dark Splash: el botón Menu acepta un toque justo al lado, así que pausar funciona a la primera.",
