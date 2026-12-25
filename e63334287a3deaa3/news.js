@@ -117,6 +117,14 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.89', title: 'Daedalus: whiteboard lists are readable in Light mode', kind: 'fix',
+     items: [
+      'The bullet points on the dark whiteboard were dark text on a dark board. They are light now, like the rest of the writing on it.']},
+    {date: '2026-12-25', version: '2.233.88', title: 'Daily puzzles: midnight no longer takes your puzzle', kind: 'fix',
+     tags: ['Daily Puzzles'], items: [
+      'Still solving at midnight? Your puzzle stays until you finish it, and it counts for the day you started.',
+      'Win it after midnight and your streak goes up by one instead of dropping back to 1.',
+      'A puzzle left open in another tab can no longer end your streak or replace the new day\'s puzzle.']},
     {date: '2026-12-25', version: '2.233.87', title: 'Deepword: 1,300 more everyday answers count', kind: 'fix',
      tags: ['Deepword'], items: [
       'Another 340 of the biggest questions got the same check: we typed 25,000 normal guesses, then added the fair ones they refused.',
