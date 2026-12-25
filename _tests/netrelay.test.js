@@ -11,7 +11,8 @@ function start(t) {
   t.mock.timers.enable({ apis: ['setTimeout', 'setInterval', 'Date'], now: 1e12 });
   const S = { tree: null, mode: 'up', rooms: [], got: [] }, split = p => String(p || '').split('/').filter(Boolean);
   const put = (segs, v) => { if (!segs.length) { S.tree = v; return; } let o = S.tree = S.tree || {}; segs.slice(0, -1).forEach(k => { o = o[k] = o[k] || {}; }); if (v === null) delete o[segs.at(-1)]; else o[segs.at(-1)] = v; };
-  const run = op => { S.got.push(op); const at = split(op.p); if (op.o === 'r') put(at, null); else if (op.o === 's') put(at, structuredClone(op.v)); else for (const k in op.v) put(at.concat(split(k)), structuredClone(op.v[k])); };
+  const at = p => split(p).reduce((o, x) => o && typeof o === 'object' ? o[x] : null, S.tree) ?? null, plus = (v, was) => v && typeof v === 'object' ? v['.sv'] && v['.sv'].increment ? (+was || 0) + v['.sv'].increment : Object.fromEntries(Object.entries(v).map(([k, x]) => [k, plus(x, was && was[k])])) : v;
+  const run = o => { S.got.push(o); const op = JSON.stringify(o).includes('increment') ? { ...o, v: o.o === 'u' ? Object.fromEntries(Object.entries(o.v).map(([k, x]) => [k, plus(x, at(o.p + '/' + k))])) : plus(o.v, at(o.p)) } : o; const to = split(op.p); if (op.o === 'r') put(to, null); else if (op.o === 's') put(to, structuredClone(op.v)); else for (const k in op.v) put(to.concat(split(k)), structuredClone(op.v[k])); };
   class Room {
     constructor() { this.on = {}; this.connection = { isOpen: true, close: () => { this.connection.isOpen = false; } }; this.reconnection = {}; S.rooms.push(this); }
     onMessage(k, f) { this.on[k] = f; if (k === 'hello' && S.mode !== 'mute') Promise.resolve().then(() => f({ tree: structuredClone(S.tree), now: Date.now() })); }
@@ -21,15 +22,15 @@ function start(t) {
       const late = new Promise((_, rej) => { if (S.mode === 'mute' || S.mode === 'deaf') setTimeout(() => rej(new Error(`request "${k}" timed out after 10000ms.`)), 10000); });   // as colyseus.js does
       if (S.mode === 'mute') return late;
       if (k === 'op') run(m);
-      if (k === 'cas') { const cur = split(m.p).reduce((o, x) => o && o[x], S.tree) ?? null; if (JSON.stringify(cur) !== JSON.stringify(m.expect ?? null)) return Promise.resolve({ err: 'conflict', cur }); run({ o: 's', p: m.p, v: m.v }); return Promise.resolve({ ok: 1, v: m.v }); }
+      if (k === 'cas') { const cur = at(m.p); if (JSON.stringify(cur) !== JSON.stringify(m.expect ?? null)) return S.mode === 'deaf' ? late : Promise.resolve({ err: 'conflict', cur }); run({ o: 's', p: m.p, v: m.v }); return S.mode === 'deaf' ? late : Promise.resolve({ ok: 1, v: m.v }); }
       return S.mode === 'deaf' ? late : Promise.resolve({ ok: 1 });
     }
     leave() { this.connection.isOpen = false; return Promise.resolve(); }
   }
-  const was = globalThis.fetch; globalThis.fetch = () => Promise.resolve({ ok: true, json: () => Promise.resolve({ now: Date.now() }) }); t.after(() => { globalThis.fetch = was; });
+  const was = globalThis.fetch; globalThis.fetch = u => S.mode !== 'up' && !S.web ? Promise.reject(new Error('no signal')) : Promise.resolve({ ok: true, json: () => Promise.resolve(/\/peek/.test(u) ? { v: structuredClone(at(new URL(u).searchParams.get('path'))) } : { now: Date.now() }) }); t.after(() => { globalThis.fetch = was; });
   S.page = {}; S.joinTakes = 0;
-  const win = { addEventListener: (k, f) => { S.page[k] = f; }, Colyseus: { Client: class { async joinOrCreate() { if (S.joinTakes) await new Promise(r => setTimeout(r, S.joinTakes)); if (S.mode === 'refuse') throw new Error('no signal'); return new Room(); } } } };
-  new Function('window', 'performance', SRC)(win, { now: () => Date.now() }); S.keepUp = win.NetRelay.keepUp; win.NetRelay.config({ url: 'ws://relay.test', getToken: () => S.token ? S.token() : 'x' });
+  const win = { addEventListener: (k, f) => { S.page[k] = f; }, removeEventListener: () => {}, Colyseus: { Client: class { async joinOrCreate() { if (S.joinTakes) await new Promise(r => setTimeout(r, S.joinTakes)); if (S.mode === 'refuse') throw new Error('no signal'); return new Room(); } } } };
+  S.win = win; new Function('window', 'performance', SRC)(win, { now: () => Date.now() }); S.keepUp = win.NetRelay.keepUp; win.NetRelay.config({ url: 'ws://relay.test', getToken: () => S.token ? S.token() : 'x' });
   S.db = win.NetRelay.database(null, () => true); S.conn = () => win.NetRelay._conns.r1;
   const settle = () => new Promise(r => setImmediate(r)); S.wait = async ms => { for (let i = 0; i <= ms; i += 50) { await settle(); t.mock.timers.tick(50); } await settle(); };
   // the server gives up on the seat, as it does after 15 seconds; whether it also takes the entry out is up to the test
@@ -43,8 +44,8 @@ function start(t) {
 test('a finish written while there is no way in still arrives', async t => {
   const S = start(t); await S.enter(); S.mode = 'refuse'; S.kick(); await S.wait(3000);
   let said = ''; const upd = o => S.me.update(o).then(() => { said += 'sent '; }, () => { said += 'refused '; });
-  upd({ x: 3 }); upd({ f: '3:41000' }); upd({ x: 4 }); await S.wait(200); assert.strictEqual(said, 'refused ', 'only the step that a later one replaced is given up');
-  S.mode = 'up'; await S.wait(8000); assert.strictEqual(said, 'refused sent sent ');
+  upd({ x: 3 }); upd({ f: '3:41000' }); upd({ x: 4 }); await S.wait(200); assert.strictEqual(said, '', 'nobody has answered yet');
+  S.mode = 'up'; await S.wait(8000); assert.strictEqual(said, 'sent sent sent '); assert.ok(!S.got.some(o => o.v && o.v.x === 3), 'the old step went out too');
   assert.deepStrictEqual({ ...S.tree.players.me, ts: 0 }, { n: 'Ben', x: 4, f: '3:41000', ts: 0 });
 });
 test('a finish written half a minute before there is a way in still arrives, a hit from then does not', async t => {
@@ -221,6 +222,64 @@ test('keepUp: after a second outage it waits for the others again, and a clock t
   const S = start(t); const N = { now: () => Date.now() }; S.keepUp(N); const t0 = N.ok; await S.wait(10000); N.heard(Date.now()); assert.strictEqual(N.ok, t0); await S.wait(60000); N.heard(Date.now()); assert.strictEqual(N.ok, t0, 'it trusts itself at once');
   for (let i = 0; i < 20; i++) { await S.wait(100); N.heard(Date.now()); } assert.ok(Date.now() - N.ok < 200);
   let off = 60000; const M = { now: () => Date.now() + off }; S.keepUp(M); off = 0; for (let i = 0; i < 20; i++) { await S.wait(100); M.heard(M.now()); } const was = M.asOf(); await S.wait(20000); assert.ok(M.asOf() - was <= 2600, 'it runs on for ' + (M.asOf() - was));
+});
+// a short drop: the server keeps the seat, and the same connection comes back
+const drop = S => { const r = S.rooms.at(-1); r.connection.isOpen = false; r.drop(); }, back = S => { const r = S.rooms.at(-1); r.connection.isOpen = true; r.back(); };
+test('somebody on a very slow line gets in, and back in', async t => {
+  const S = start(t); S.joinTakes = 12000; S.me.set({ n: 'Ben' }).catch(() => {}); S.me.onDisconnect().remove().catch(() => {}); await S.wait(14000); assert.strictEqual(S.tree.players.me.n, 'Ben');
+  S.kick(); S.me.update({ f: 'end' }).catch(() => {}); await S.wait(60000); assert.strictEqual(S.tree.players.me.f, 'end');
+});
+test('adding to a value does not replace what it was set to', async t => {
+  const S = start(t); await S.enter(); const k = S.db.ref('rooms/r1/k'), more = { '.sv': { increment: 1 } }; drop(S); k.set(5).catch(() => {}); k.set(more).catch(() => {}); await S.wait(2000); back(S); await S.wait(500); assert.strictEqual(S.tree.k, 6);
+  // both answers get lost, and both go out again
+  const r = S.rooms.at(-1), ask = r.request.bind(r), lost = []; r.request = (t, m) => lost.length < 2 ? (ask(t, m), new Promise((_, rej) => lost.push(() => rej(new Error('timed out'))))) : ask(t, m);
+  k.set({ a: 5 }).catch(() => {}); await S.wait(100); k.child('a').set(more).catch(() => {}); await S.wait(1100); lost[0](); await S.wait(1300); lost[1](); await S.wait(500); assert.deepStrictEqual(S.tree.k, { a: 6 });
+});
+test('a list of a thousand small numbers and an accented text go out', async t => {
+  const S = start(t); await S.enter(); const r = S.db.ref('rooms/r1'), grid = Array.from({ length: 1000 }, (_, i) => i % 4); let bad = 0; const no = () => bad++, n = S.got.length;
+  r.child('round').set({ id: 1, grid }).catch(no); r.child('msg').set('é'.repeat(1500)).catch(no); r.child('m').set(Object.fromEntries(Array.from({ length: 400 }, (_, i) => ['k' + i, 1]))).catch(no); r.child('l').set(Array(450).fill(1)).catch(no); await S.wait(300);
+  r.child('l').transaction(l => l.concat(2)).catch(no); await S.wait(300); assert.strictEqual(bad, 0); assert.strictEqual(S.got.length - n, 5, 'cut up for nothing'); assert.strictEqual(S.tree.l.length, 451); assert.strictEqual(S.tree.round.grid.length, 1000);
+});
+test('a round changed on a connection that dies before the answer is changed once', async t => {
+  const S = start(t); await S.enter(); S.tree.round = { id: 1, by: 'Ann' }; S.others({ o: 's', p: 'round', v: S.tree.round }); S.mode = 'deaf'; let ran = 0, said = null;
+  S.db.ref('rooms/r1/round').transaction(r => { ran++; return { id: r.id + 1, by: 'Ben' }; }).then(r => { said = r.committed; }).catch(() => {}); S.me.update({ x: 2 }).catch(() => {}); await S.wait(3000); S.mode = 'up'; await S.wait(15000);
+  assert.deepStrictEqual(S.tree.round, { id: 2, by: 'Ben' }); assert.strictEqual(said, true); assert.strictEqual(ran, 1);
+});
+test('"I quit" during a short drop goes out before the entry is taken out, and nobody comes back as a ghost', async t => {
+  const S = start(t); await S.enter(); drop(S); S.me.onDisconnect().cancel().catch(() => {}); S.me.update({ q: 7 }).catch(() => {}); S.me.remove().catch(() => {}); await S.wait(2000); back(S); await S.wait(500);
+  assert.deepStrictEqual(S.got.slice(-2).map(o => o.o + (o.v && 'q' in o.v ? ' quit' : '')), ['u quit', 'r']); assert.ok(!S.tree.players.me);
+  await S.enter(); for (let i = 0; i < 2; i++) { S.others({ o: 'r', p: 'players/me' }); await S.wait(100); } S.me.onDisconnect().cancel().catch(() => {}); await S.wait(4000); assert.ok(!S.tree.players.me, 'a ghost');
+});
+test('an entry that the host has reset for a new round stays reset', async t => {
+  const S = start(t); await S.enter(); S.me.update({ score: 5, k: 2, fin: 1 }).catch(() => {}); await S.wait(300); S.kick(); S.tree.players.me = { n: 'Ben', ts: 1 }; S.me.update({ x: 2 }).catch(() => {}); await S.wait(8000);
+  assert.deepStrictEqual({ ...S.tree.players.me, ts: 0 }, { n: 'Ben', x: 2, ts: 0 });
+});
+test('reading once works over the web while the game connection cannot be made', async t => {
+  const S = start(t); await S.enter(); S.tree.round = { id: 4 }; S.web = true; S.mode = 'refuse'; S.kick(); await S.wait(1000); let got = null; S.db.ref('rooms/r1/round').once('value').then(v => { got = v.val(); }, () => {}); await S.wait(1000); assert.deepStrictEqual(got, { id: 4 });
+});
+test('a chat line written just before the server gives up on the seat arrives with the next one', async t => {
+  const S = start(t); await S.enter(); drop(S); S.db.ref('rooms/r1/chat/c1').set('hi').catch(() => {}); await S.wait(12000); S.rooms.at(-1).left(); await S.wait(3000); assert.deepStrictEqual(S.tree.chat, { c1: 'hi' });
+});
+test('a write that a later one replaced, and an empty one, are no errors', async t => {
+  const S = start(t); await S.enter(); S.joinTakes = 1000; S.kick(); let bad = 0, ok = 0; const r = S.db.ref('rooms/r1/round'), yes = () => ok++, no = () => bad++;
+  r.set({ id: 1 }).then(yes, no); r.set({ id: 2 }).then(yes, no); S.me.update({}).then(yes, no); await S.wait(4000); assert.deepStrictEqual([ok, bad, S.tree.round], [3, 0, { id: 2 }]);
+});
+test('what a game writes as the tab closes still goes out', async t => {
+  const S = start(t), all = []; S.win.addEventListener = (k, f) => { if (k === 'pagehide') all.push(f); }; S.win.removeEventListener = (k, f) => { if (all.includes(f)) all.splice(all.indexOf(f), 1); };
+  if (S.page.pagehide) all.push(S.page.pagehide); all.push(() => { S.db.ref('rooms/r1/items/key').set({ x: 4 }).catch(() => {}); }); await S.enter();
+  for (const f of all.slice()) { f(); await new Promise(r => setImmediate(r)); } await S.wait(100); assert.deepStrictEqual(S.tree.items, { key: { x: 4 } }); assert.ok(S.rooms.every(r => !r.connection.isOpen), 'still in the room');
+});
+test('somebody who is signed out is told so', async t => {
+  const S = start(t); await S.enter(); S.token = () => Promise.reject(Object.assign(new Error('Sign in before joining a room.'), { signIn: true })); S.kick(); await S.wait(500); let said = [];
+  S.db.ref('rooms/r1/round').on('value', () => {}, e => said.push(e.message)); S.db.ref('rooms/r1/round').set(1).catch(e => said.push(e.message)); await S.wait(10000); assert.strictEqual(said.filter(m => /^Sign in/.test(m)).length, 2);
+});
+test('two rooms: the line counts as lost while a room in use is, not for one that was let go', async t => {
+  const S = start(t); await S.enter(); const x = S.db.ref('rooms/r2/x'); let line = null; S.db.ref('.info/connected').on('value', v => { line = v.val(); }); x.on('value', () => {}); await S.wait(500); assert.strictEqual(line, true);
+  const r2 = S.rooms.at(-1); r2.connection.isOpen = false; r2.left(); assert.strictEqual(line, false); x.off(); await S.wait(200); assert.strictEqual(line, true);
+});
+test('a page that is only there to change the round does not leave in the middle of it', async t => {
+  const S = start(t), round = S.db.ref('rooms/r1/round'); round.transaction(() => ({ id: 1 })).catch(() => {}); await S.wait(5000); const r = S.rooms.at(-1), ask = r.request.bind(r); let n = 0;
+  r.request = (k, m) => { if (k === 'cas') n++; return ask(k, m).then(async a => { await new Promise(f => setTimeout(f, 6000)); return a; }); }; round.transaction(v => ({ id: v.id + 1 })).catch(() => {}); await S.wait(4000); assert.ok(r.connection.isOpen, 'it left'); await S.wait(20000); assert.strictEqual(n, 1); assert.deepStrictEqual(S.tree.round, { id: 2 });
 });
 // Random writes on a line that keeps breaking in every way there is. Once it is up again, the server has exactly what the
 // player's own page last wrote, whatever got lost, came twice or arrived late. SEEDS=2000 tries more of them.
