@@ -95,7 +95,7 @@
   window.CodeMap = CodeMap;
 
   // ================= The page =================
-  var NS = 'http://www.w3.org/2000/svg', map = null, at = null, shown = null, tourAt = -1, byId = {}, placeById = {}, groupName = {}, cardEl = {};
+  var NS = 'http://www.w3.org/2000/svg', sampleMap = false, map = null, at = null, shown = null, tourAt = -1, byId = {}, placeById = {}, groupName = {}, cardEl = {};
   var $ = function (id) { return document.getElementById(id); };
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function svg(tag, attrs) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
@@ -109,6 +109,10 @@
     $('wait').hidden = true; $('app').hidden = false;
     $('sum').textContent = plural(map.files.length, 'file') + ' · ' + plural(map.links.length, 'link') + ' · as of ' + day(map.made);
     if (note) { $('flag').textContent = note; $('flag').hidden = false; }
+    // The mark beside the title: complete when the script found nothing to tidy (no tour step or named file gone missing).
+    var gaps = (map.gaps || []).length, done = $('done'); sampleMap = !!note;
+    done.textContent = note ? 'Sample' : gaps ? plural(gaps, 'thing') + ' to tidy' : '\u2713 Complete';
+    done.className = 'done' + (note || gaps ? ' warn' : ''); done.hidden = false;
     $('tour').hidden = !(map.tour && map.tour.length);
     draw(); show(null);
     var t, again = function () { clearTimeout(t); t = setTimeout(draw, 80); };
@@ -188,6 +192,7 @@
   function intro() {
     var d = el('div'), games = (map.places || []).filter(function (x) { return /game/.test(x.kind); }).length;
     d.appendChild(el('h2', '', 'How the shared files fit together'));
+    if (!sampleMap && !(map.gaps && map.gaps.length)) d.appendChild(el('p', 'ok', 'Complete. This is your own map, made from the code on ' + day(map.made) + ': ' + plural(map.files.length, 'file') + ', nothing left to tidy.'));
     d.appendChild(el('p', 'lead', 'Each card is a file that pages or games share. Choose one to see its lines: what it needs, and what needs it. The number on a card is how many games and pages load it.'));
     d.appendChild(el('p', 'lead', 'The games themselves aren\'t drawn, but the map knows which shared files each of the ' + games + ' loads: search for a game by name.'));
     var key = el('ul', 'key');

@@ -109,7 +109,9 @@ test('the viewer finds a file by its name or its notes, and a game by its name',
 
 test('the admin page says what the map shows, and says so when the saved map is an older kind', async () => {
   const mapLine = new Function('return ' + fn(ADMIN, 'function mapLine'))(), m = await map();
-  assert.match(mapLine({ ...m, made: '2026-12-25' }), new RegExp('^The ' + m.files.length + ' files the pages and games share, as they were on December 25, 2026\\.'));
+  assert.match(mapLine({ ...m, made: '2026-12-25', gaps: [] }), new RegExp('^\u2713 Your own code map, complete: the ' + m.files.length + ' files the pages and games share, as they were on December 25, 2026\\.'));
+  assert.match(mapLine({ ...m, gaps: ['a', 'b'] }), /^Your own code map, with 2 things to tidy/); assert.match(mapLine({ ...m, gaps: ['a'] }), /with 1 thing to tidy/);   // no tick: the line stays plain, not green
+  assert.match(src(ADMIN), /note\.style\.color=note\.textContent\.charAt\(0\)==='\\u2713'\?'var\(--up\)'/);
   assert.match(mapLine({ project: { analyzedAt: '2026-12-25' }, nodes: [] }), /older kind/); assert.match(mapLine(null), /older kind/);
   assert.match(src(ADMIN), /f\.src='codemap\/'/);
 });
@@ -118,7 +120,8 @@ test('the map\'s page runs only its own two files, and the viewer never fetches 
   const page = fs.readFileSync(path.join(DIR, 'index.html'), 'utf8'), csp = /Content-Security-Policy" content="([^"]+)"/.exec(page)[1], js = fs.readFileSync(path.join(DIR, 'viewer.js'), 'utf8');
   assert.match(csp, /default-src 'none'/); assert.match(csp, /script-src 'self'(;|$)/); assert.doesNotMatch(csp, /unsafe-inline|unsafe-eval|connect-src|\*/);
   assert.deepEqual([...page.matchAll(/<script\b[^>]*>/g)].map(x => x[0]), ['<script src="viewer.js?v=' + /viewer\.js\?v=(\w+)/.exec(page)[1] + '">']);
-  assert.doesNotMatch(page, /\son\w+=|style="/);                                 // the policy would stop them anyway: nothing inline
+  assert.doesNotMatch(page, /\son\w+=|style="/); assert.match(page, /<span id="done" class="done" hidden><\/span>/);
+  assert.match(fs.readFileSync(path.join(DIR, 'viewer.css'), 'utf8'), /--accent:#86efac/, 'the map is green: the colour of a finished thing');                                 // the policy would stop them anyway: nothing inline
   assert.doesNotMatch(js, /\bfetch\s*\(|XMLHttpRequest|WebSocket|EventSource|sendBeacon|\bimport\s*\(|innerHTML|outerHTML|insertAdjacentHTML|document\.write|\beval\s*\(|new Function/);
   assert.deepEqual(fs.readdirSync(DIR).sort(), ['index.html', 'map.txt', 'stamp.json', 'viewer.css', 'viewer.js']);
 });

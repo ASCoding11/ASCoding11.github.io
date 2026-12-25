@@ -12,13 +12,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
-<link rel="stylesheet" href="viewer.css?v=20261225a">
+<link rel="stylesheet" href="viewer.css?v=20261225b">
 </head>
 <body>
 <p id="wait" role="status">Opening the map…</p>
 <div id="app" hidden>
   <header class="top">
-    <div class="ttl"><h1>Code map</h1><p id="sum"></p></div>
+    <div class="ttl"><h1>Code map</h1><span id="done" class="done" hidden></span><p id="sum"></p></div>
     <div id="find">
       <label class="vh" for="q">Search the map</label>
       <input id="q" type="search" placeholder="Search a file, a game or a word" autocomplete="off" spellcheck="false">
@@ -32,6 +32,6 @@
     <aside id="panel" aria-label="About what is chosen"></aside>
   </main>
 </div>
-<script src="viewer.js?v=20261225a"></script>
+<script src="viewer.js?v=20261225b"></script>
 </body>
 </html>

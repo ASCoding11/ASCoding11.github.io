@@ -67,7 +67,11 @@ has gone is left out, and the tab's opening panel says so under "To tidy". `{her
   text. Its first part (`CodeMap`: where the cards go, the lines, the search) has no page in it, so the tests run it
   in plain Node. The board is laid out again when the frame changes width; at a phone's width each group is one
   column and the notes panel sits under the board.
-- `viewer.css` is its look, in the admin page's colours and type.
+- `viewer.css` is its look: the admin page's type and dark ground, in green. **The colours say the map is completed**
+  (Arjun, December 2026): a green "✓ Complete" mark sits beside the title and the admin page's line above the frame is
+  green and ticked, as long as the script left nothing to tidy. With something to tidy (a tour step whose file has
+  gone, a name in `code_map.json` that matches nothing) the mark turns amber and counts them, and the line is plain.
+  What a file needs is drawn in solid green, what needs it in dashed blue.
 - **To try the viewer without the codes**, open `codemap/?sample` on its own: it draws a small made-up map. That is
   the way to look at a change to the viewer on a pull request's preview site.
 

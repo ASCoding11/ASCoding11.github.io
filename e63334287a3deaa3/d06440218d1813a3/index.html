@@ -709,7 +709,8 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
   function mapLine(map){
     if(!map||map.format!=='ascoding-code-map/1'||!Array.isArray(map.files))return 'The saved map is an older kind. Make it again with .claude/scripts/gen_code_map.mjs.';
     var d=new Date(map.made+'T12:00:00'),when=isNaN(d)?String(map.made):d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
-    return 'The '+map.files.length+' files the pages and games share, as they were on '+when+'. It doesn\'t update by itself.';
+    var gaps=(map.gaps||[]).length,what='the '+map.files.length+' files the pages and games share, as they were on '+when+'. It doesn\'t update by itself.';
+    return gaps?'Your own code map, with '+gaps+(gaps===1?' thing':' things')+' to tidy (its opening panel says what): '+what:'\u2713 Your own code map, complete: '+what;   // (the tick turns the line green, below)
   }
   async function loadMap(){
     var p=$('p-map'),bar=document.createElement('div'),note=document.createElement('p'),b=document.createElement('button'),f=document.createElement('iframe'),map=null,ready=false;
@@ -720,7 +721,7 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
       var r=await fetch('codemap/map.txt',{cache:'no-cache'});if(!r.ok)throw new Error('missing');
       map=await openBox((await r.text()).trim());
     }catch(e){loaded.map=0;note.textContent='The map didn\'t open. Check your connection, then open this tab again.';return}
-    note.textContent=mapLine(map);
+    note.textContent=mapLine(map);note.style.color=note.textContent.charAt(0)==='\u2713'?'var(--up)':'';   // green when it is complete
     b.hidden=!f.requestFullscreen;
     addEventListener('message',function(e){if(e.source===f.contentWindow&&e.origin===location.origin&&e.data&&e.data.codemap==='ready'){ready=true;give()}});
     f.className='ml';f.title='Code map';f.allow='fullscreen';f.style.background='#04070b';f.src='codemap/';p.append(f);
