@@ -705,7 +705,7 @@
   }
   // [out from the middle, height, size, shade]: a dark ring underneath, a middle, a bright cap. Inside the ball W.leaves() keeps the camera out of.
   var ROUND = [[0, 3.15, 1.2, 1], [0.95, 2.62, 0.74, 0], [0.95, 2.72, 0.7, 0], [0.95, 2.6, 0.76, 0], [0.95, 2.7, 0.7, 0], [0.95, 2.64, 0.72, 0], [0.88, 3.45, 0.74, 1], [0.86, 3.6, 0.7, 2], [0.88, 3.42, 0.76, 1], [0.84, 3.62, 0.68, 2], [0.18, 4.05, 0.78, 2]], roundTop;
-  // the round top as three shapes, one for each shade, made once. Faces buried inside a neighbouring clump are left out: nobody can see them, and they are nearly half.
+  // the round top as three shapes, one for each shade, made once. Faces buried inside a neighbouring clump are left out: nobody can see them, and they are a quarter of the triangles (653 left of 880).
   function roundCrown() {
     if (roundTop) return roundTop;
     var P = leafBall().attributes.position, at = ROUND.map(function (q, k) { var a = k < 6 ? k * 1.257 : k * 1.571 + 0.5; return new THREE.Vector3(Math.cos(a) * q[0], q[1], Math.sin(a) * q[0]); }), out = [[], [], []], e = new THREE.Euler(), v = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()], n = new THREE.Vector3();

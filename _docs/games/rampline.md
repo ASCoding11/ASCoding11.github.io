@@ -244,3 +244,5 @@ leaves them), and ghosts, phones and Fast graphics get the lighter shape. Trees,
 clicks, sorted to the end of the track mesh in a group that is not drawn, and `RL.decoAt(pc)` says where the drawn
 one stands, so change it together with the deco part of `buildPiece`. Grass is on Pretty only. The captain's garage
 cars still draw themselves in `garage.js`.
+
+**Reduced motion (December 2026):** when the device asks for less movement (`prefers-reduced-motion`), Speed effects start switched off until the player picks for themselves (`fxOn()`; picking saves `fxPick:1` next to `fx` in `set`), and the finish flash is off (`CALM` in `index.html`; drawing only, read once when the page opens). Everyone else sees the game exactly as before.

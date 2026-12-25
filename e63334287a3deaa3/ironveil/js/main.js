@@ -63,7 +63,9 @@
         // Deploy (or the like) was pressed while it was loading: the loading screen stays until the mission's own fade has done its work under it (650 ms, deploy)
         const go = wanted; wanted = null; if (go) { MO.input.locked = document.pointerLockElement === canvas; go(); } setTimeout(() => $('boot').classList.add('done'), go ? 700 : 0); });
     } catch (e) { show(''); $('boot').classList.remove('away'); MO.errors.push(String(e && e.stack || e)); const s = $('boot-sub'), b = document.createElement('button'); s.textContent = MO.T('The game could not start on this device. Reload the page to try again; closing other tabs can help.');
-      b.className = 'btn go'; b.textContent = MO.T('Reload the page'); b.addEventListener('click', () => location.reload()); s.appendChild(b); console.error(e); }      // (what went wrong is in the console and MO.errors)
+      b.className = 'btn go'; b.textContent = MO.T('Reload the page'); b.addEventListener('click', () => location.reload());
+      // with no graphics at all the site's own box (autores.js, #autores-no3d) is up over the whole page: the button goes into it, or nobody could press it
+      const box = document.getElementById('autores-no3d'), card = box && box.firstChild; if (card) b.style.cssText = 'display:block;margin:16px auto 0'; (card || s).appendChild(b); console.error(e); }      // (what went wrong is in the console and MO.errors)
   }
 
   let deployT = 0;      // a deploy is fading in: a second click (a double-click on Deploy or Retry) must not start the mission twice

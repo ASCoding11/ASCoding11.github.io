@@ -188,3 +188,11 @@ ranked ones). Elo is ranked only: it has no unranked board, and Total shows the 
 ace and game-badge lines only show on Ranked, since the ranked boards decide them; `tops`, `ace`, miles and
 everything in `BackRoomBoards` never read `gu`. Admin merges fold `gu` like `g`. Unranked scores only exist from
 December 2026 on: before that, unranked play wasn't recorded.
+
+**Spanish.** `leaderboard.js` adds its own words to `lang.js` (the `es` map near the top). A new board needs Spanish for
+its `l`, `chip` and unit: the first two go in that map (or are covered by a `{n}` pattern in it), a unit goes in
+`UNIT_ES`, because `fmt()` writes the unit in the player's language itself. The boards are drawn again when the language
+changes. The board's title is built from separate text nodes (game name, dot, board name), so each part translates by
+itself. Game, track and character names stay in English. `Classic` and `Finished` are left out when a page only borrows
+the script (`data-lib`), because Slipstream uses those words for other things. `_tests/boards-spanish.test.js` fails
+when a board has no Spanish.

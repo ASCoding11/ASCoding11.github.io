@@ -117,6 +117,60 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.32', title: 'Aisles in Spanish', kind: 'fix',
+     items: [
+      'Playing in Spanish? The Aisles window, invites and Aisle leaderboards are now all in Spanish too, down to the names of the colors and emblems.']},
+    {date: '2026-12-25', version: '2.233.31', title: 'Battle Royale: build on roofs, upstairs and through trees', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Walls now go up on rooftops, upstairs and inside rooms. Before, the game refused nearly every wall you tried up there.',
+      'Put a second storey on your build and the door you cut below stays open.',
+      'Trees, posts, crates and roof edges no longer stop a wall or a ramp in the middle of a fight.']},
+    {date: '2026-12-25', version: '2.233.30', title: 'Prompted spots top 50 schools you type in', kind: 'fix',
+     tags: ['Prompted'], link: {text: 'Open Prompted', href: '/prompted/'}, items: [
+      'Type a top 50 school under Add any other school and Prompted offers its ready-made prompts and deadlines, so you don\'t have to paste them.',
+      'On a keyboard, saving or adding a school keeps your place in the list.']},
+    {date: '2026-12-25', version: '2.233.29', title: 'Canvas Wrapped tells you when a paste is wrong', kind: 'fix',
+     link: {text: 'Open Canvas Wrapped', href: '/canvas-wrapped/'}, items: [
+      'Drop or type the wrong text into the Canvas Wrapped box and it now says what\'s missing instead of doing nothing.',
+      'Close your story and the keyboard goes back to the button you started from.']},
+    {date: '2026-12-25', version: '2.233.28', title: 'Prompted reads a college\'s essay page better', kind: 'fix',
+     tags: ['Prompted'], items: [
+      'Paste a whole page into Prompted: it finds word limits written in words, limits set for a whole group, and lists of short questions',
+      'Menus and page text go to the end of the list, unchecked, so only the real prompts get added']},
+    {date: '2026-12-25', version: '2.233.27', title: 'The Docket spots mixed-up times', kind: 'fix',
+     tags: ['Docket'], items: [
+      'Mix up the start and end of an activity and the Docket tells you it runs into the next day, instead of quietly blocking your whole evening.',
+      'Study hours that go past midnight say “the next day” right under the end time.',
+      'Add homework with a due date that has gone by and it says so.']},
+    {date: '2026-12-25', version: '2.233.26', title: 'Spire: calmer with reduced motion', kind: 'fix',
+     tags: ['Spire'], items: [
+      'If your device is set to reduce motion, the speed lines are gone and the view no longer stretches when you move fast.']},
+    {date: '2026-12-25', version: '2.233.25', title: 'Leaderboards all in Spanish', kind: 'fix',
+     tags: ['Leaderboards'], items: [
+      'Leaderboards now read fully in Spanish: board names, units like races and wins, and the Top Cracker and Slipstream ace lines.',
+      'Game and track names stay as they are.']},
+    {date: '2026-12-25', version: '2.233.24', title: 'The Docket reads your own homework list', kind: 'fix',
+     tags: ['Docket'], items: [
+      'Type or paste your own homework list in the Docket, one per line, like “Math p. 112 due Friday”, and it finds the dates.',
+      'It reads today, tomorrow, weekday names and dates like 1/12 at 11:59pm.',
+      'A line with no date is pointed out instead of going missing.']},
+    {date: '2026-12-25', version: '2.233.23', title: 'Rampline: calmer with reduced motion', kind: 'fix',
+     tags: ['Rampline'], items: [
+      'If your device is set to reduce motion, Speed effects now start switched off and the finish flash is gone.',
+      'You can still turn Speed effects on in settings.']},
+    {date: '2026-12-25', version: '2.233.22', title: 'Pages hold still while they load', kind: 'fix',
+     tags: ['Home', 'Marketplace'], items: [
+      'Text on the home page, Outreach and About no longer shifts when the fonts arrive.',
+      'The Marketplace keeps room for its listings, so nothing jumps under your cursor.']},
+    {date: '2026-12-25', version: '2.233.21', title: 'Blitzline: a much faster start', kind: 'fix',
+     tags: ['Blitzline'], items: [
+      'The menu is up in well under a second on a computer, instead of more than one, and the stadium is built behind it.',
+      'Once the stadium is up, Kick off starts at once if you keep the two teams from the menu, and so does Play again.',
+      'There are fewer short hitches while the rest of the players get ready during the coin toss.',
+      'Each picture takes less work to draw, the game needs less memory, and a paused game rests.']},
+    {date: '2026-12-25', version: '2.233.20', title: 'Slipstream: calmer with reduced motion', kind: 'fix',
+     tags: ['Slipstream'], items: [
+      'If your device is set to reduce motion, the chase camera stays steady, with no shaking and no stretching view at speed.']},
     {date: '2026-12-25', version: '2.233.19', title: 'Statue places in Explore open sooner', kind: 'fix',
      tags: ['Explore'], items: [
       'The National Mall, Eiffel Tower, Statue of Liberty and Giza download 1 to 3 MB less.',

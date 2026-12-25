@@ -48,7 +48,13 @@ there were other rounds.
   up. With a pie in your hands the button throws it at whoever you face (it helps you aim); without one it hops. A hit is cream on the
   face for about 2 s and a stagger. If they were holding a pie, that takes the hit instead and is gone, so throwing leaves you open. Hopping into
   somebody takes their pie. At the flash: up to 40 for a clean face, 30 for every other face wearing *your* cream. A trolley takes a while to fill up again (`restock`).
-- **on Ice** and **on the Moon** are twists (`TWISTS`), in the last round of a show and in solo jobs. The last four kinds take no twist.
+- **on Ice**, **on the Moon** and **in a Gale** are twists (`TWISTS`), in the last round of a show and in solo jobs. Ice and the Moon only
+  go with the photo rounds (Class Photo, Hide, Selfie). The fan (`'wind'`) goes with every kind in `WINDY` in `show.js`: not Pile Up, where nobody
+  could stay up, nor Do as You're Told, where too many went over the edge. From the second show on, one round in the middle has it too.
+- **in a Gale**: a big fan stands at one side and swaps sides every photo (`SQ.fan`, by the photo's number). It blows right through every photo,
+  and once before that if there is time; it always speeds up for 0.8 s first as a warning. `SQ.gust(S, t)` works it out from the seed and the clock,
+  so every phone has the same wind and nothing extra is sent. It moves people without touching their speed, so standing still in it still counts
+  as still. Beans in the air go further, flat ones hardly move, and nobody on a stool moves.
 
 You reach a stool or a head with your thumb still pushing, so pushing only counts as leaving once you have let go, or after
 0.7 s (`GRIP`). Without that people walked straight off again.
@@ -65,7 +71,7 @@ When another phone takes a Pie Fight over, `heal` in `core.js` makes a fair gues
 empty and how much cream is left. Who threw the cream isn't sent either, so a thrower can lose the 30 points for a face hit just before that.
 `KINDS`, `ORDERS` and `TWISTS` are sent as their place in the list: **only ever add at the end**.
 
-Alone, there are sixteen jobs with three ticks each (`JOBS` in `show.js`), a quick show, or any one round. Three jobs
+Alone, there are seventeen jobs with three ticks each (`JOBS` in `show.js`), a quick show, or any one round. Three jobs
 are open at a time: a job opens when fewer than three before it have no tick.
 
 ## Files
@@ -89,7 +95,8 @@ Plain scripts and one canvas: no three.js, no downloads, about 90 KB as sent, so
 - **Computer keys:** arrows or WASD move, Space or Enter hops and also presses Ready or Carry on (not in a card's first half
   second, when you may still be hopping), Escape stops the clock.
 - `qr.js` (`SQQr`): makes the room's QR code (own encoder, checked against a real decoder at 2 to 178 characters).
-- `net.js` (`SQNet`): friends. `game.js`: the page. `window.__sq` is there for the tests.
+- `net.js` (`SQNet`): friends. `game.js`: the page. `scene()` gets a fresh copy of the view `V` every frame, so anything drawn that has to
+  last from one frame to the next goes inside an object made with `V`, like `V.air` (the wind). `window.__sq` is there for the tests.
 
 ## Friends
 

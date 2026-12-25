@@ -33,12 +33,18 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
       of helper (`STAFF`, with training costs), `TRAIN`, `PAYROLL`, `BARN` and `WRECKS` (the old barn), `STAGE_PAY`,
       `CHANGE`, `CASHIER`, `DETAIL`, `SLACK`, `FOREMAN`, `OFFLINE`, upgrades, restoration stages, customization, 2
       races, contracts, 9 Founder upgrades (with `LEGACY`, `FOUND_POW` and `FOUND_MIN` for the Founder bonus), `CUP`
-      (the Grand Cups), `PERK` (what each pass adds to sales), 71 objectives with rewards (after `aurora` the long way
+      (the Grand Cups), `PERK` (what each pass adds to sales), 65 objectives with rewards (after `aurora` the long way
       to the end of the game: late buildings and things you count, `k` and `n`, `core.objCount`; they pay `OBJ_LATE`
       seconds of income, the counted ones with no least amount, because some are won in the first minutes of a new
       company; one done early goes by without a word, and no car goal may ask for more than the 29 cars
       there are without a pass; `opt`: only a suggestion,
       dropped once the one after it is done; `ready`: what the founding goal says while the gold button shows),
+      `OBJ_END` (four that never run out, for after the list: every 4 Grand Cups, 50 gifts, 10 contracts and 5
+      races, each paid like a late one. `core.objective` shows the nearest and keeps it until it, or another, is done;
+      then the nearest of the others, so one you never play for doesn't stand there for good. Nothing about them is
+      saved: the next number is worked out from the counts when the game opens. Until 25 December 2026 the list ended
+      with six of these as fixed numbers, "Open 600 gifts" stood for 13 visits, and after day 19 there was no goal.
+      `OBJ_WAS`, 71, is how long the list was then: `sanitize` keeps numbers up to it, so old saves don't change),
       `CAR_STEPS`, `CAR_BONUS` and `TRADE` (what a car of your own adds, what a sold one brings),
       `WORTH`/`BACK`/`PLANS` (when a new company is worth it, how a big building or Cup you can pay for within `FIRST`
       seconds goes before it, `core.foundFirst`: the gold button and its banner wait ten minutes at most and the card
@@ -160,7 +166,7 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
     ring underneath, lighter ones above and a bright cap, or four zigzag skirts for a pine (`skirt`), in the colours of
     `LEAF3`. `roundCrown()` leaves out the faces buried inside a neighbouring clump. The instanced trees within `NEAR`
     metres of a lot wear the same top (`M.treeTop`) on medium and high; the far ones, and all of them on low, keep the
-    plain shape, which is a tenth of the triangles. `LEAF3` and the colours given to `round3` should stay the same.
+    plain shape: 80 triangles for 653 on a round tree, 48 for 112 on a pine. `LEAF3` and the colours given to `round3` should stay the same.
   - Paint and roads are worked out per screen dot, so they are sharp at any distance (`M.paint`, `M.road` in `models.js`).
     The lot's sheet (`lotPaint` in `world.js`) is drawn as masks, not colours: red is white paint, green yellow paint, both
     together the dark of a hazard stripe, blue the asphalt (a little less blue is an oil stain). Draw new paint with
@@ -193,7 +199,8 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
     name and a colour (`D.CUPS`, twelve, then again as II, III). Each adds 20% to all income for good and is kept when
     you found a new company (`S.cups`); the arena's board and trophies count them. Until 25 December 2026 a cup added
     10% and cost 1.18 times the last: the bot below won 11 in 20 days, with every other visit empty; now 16 to 18 in 20 days
-    and 60 in 42, and never more than three visits in a row without one or a new building.
+    and 60 in 42, and never more than three visits in a row without one or a new building. With the gallery's spots
+    filled (see Collection book) it is the first cup on day 11 instead of 13, 27 in 19 days and 66 in 42.
   - Departments:
     - Service: bays and jobs.
     - Restoration: 5 stages, each buys its parts when it starts. Keep the car or send it to the showroom. Do every
@@ -210,7 +217,8 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
       change how a car drives, each set per car.
     - Collection book: every car with its rarity, stats and how to get it. Your own cars are never shop stock.
       **Every different car you own adds 5% to everything you earn, for good** (`D.CAR_BONUS`, `core.carMult`, part
-      of `payMult` and `saleMult`), new companies included. The box at the top says what the collection adds now and
+      of `payMult` and `saleMult`), new companies included, and one parked in the gallery adds more on top (see
+      `D.RARITY`'s `show`). The box at the top says what the collection adds now and
       which car is next, with its price, a bar and how long it takes (`core.nextCar`). From the Regent on, the first
       one of a car has a collector's price (`own`, `core.carPrice`), about 3 to 15 minutes of income at the stage it
       appears, and comes with a building (`pad`, `core.carOpen`); a later company, which earns more by then, pays
@@ -396,8 +404,17 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
     skip the garage itself (`old`, `oldNeed`, `mid` and `last` are what a company started before a change of prices
     keeps, see Saved data).
   - The Brand licensing upgrade (opens with the headquarters, $500M x 1.45 a level, 400 levels) adds 5% a level to
-    every division. A performance kit from the parts works sells for $2M (`D.KIT_PRICE`), and a gallery car earns
-    0.3% of its price a second (`D.GALLERY_RATE`).
+    every division. A performance kit from the parts works sells for $2M (`D.KIT_PRICE`), and visitors pay
+    0.3% of a gallery car's price a second (`D.GALLERY_RATE`).
+  - **Cars on show.** Visitors' money is small change (0.03% of all income on day 2, next to nothing by day 11), so
+    the gallery's real worth is its bonus: each different collection car on show adds to **everything you earn** while
+    it stands there, by rarity (`show` in `D.RARITY`): common and uncommon 1%, rare and epic 2%, legendary 3%, exotic
+    4%, mythic 5% (`core.showBonus`, part of `core.carMult`, so of `payMult` and `saleMult`). A second one of the same
+    car and the founder's car add nothing. 6 spots, 12 with the museum tower (`core.gallerySpots`). `core.showBest()`
+    fills the spots with the best cars, one of each first, and never lowers the bonus; it is behind "Show my best cars"
+    in the Cars panel and the E prompt inside the room, and the Cars tab gets a dot when it would add something. The
+    room holds six stands (`L.GALLERY` in `world.js`, `W.galLight(n)` lights one lamp for each car); cars 7 to 12 are
+    only in the panel. A new company takes the cars off show; one click puts them back.
   - Every helper is bought: the first mechanic, the cashier, the second mechanic, the valet, the detailer and the
     foreman with their pads ($100, $500, $900, $4.8K, $14K, $60K), the rest in the Staff panel at
     `base x g^n x 1.18^(helpers you have) x 2.6^(stage - 1)`, so each one costs more of your income than the last as
