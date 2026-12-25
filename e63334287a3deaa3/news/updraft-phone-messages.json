@@ -1,0 +1,15 @@
+{
+  "kind": "fix",
+  "title": "Updraft: messages no longer land on your climber",
+  "tags": [
+    "Updraft"
+  ],
+  "items": [
+    "With the phone upright, big messages now sit higher, so you can see your climber while you read them."
+  ],
+  "es": {
+    "Updraft: messages no longer land on your climber": "Updraft: los mensajes ya no caen sobre tu escalador",
+    "Updraft": "Updraft",
+    "With the phone upright, big messages now sit higher, so you can see your climber while you read them.": "Con el móvil en vertical, los mensajes grandes salen más arriba, así ves a tu escalador mientras los lees."
+  }
+}

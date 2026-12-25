@@ -240,6 +240,9 @@ part the Space Helmet replaces). To keep the busy first 700 m light, each stretc
 above or below the camera (80 on High, 55 otherwise). Triangles in view: about 160,000 on High and 110,000 on a
 phone, up from 64,000. The heat vents' columns of fire are a small shader (`ventFx`).
 
+**Big messages on an upright phone** (`#toast`) sit at 28% of the screen, so a second line ends above the climber's head
+and below the room's list of climbers.
+
 **Spanish:** it loads `../lang.js` and its own words (and Gear's) in `updraft/es.js`; zone names, signs and Gear are
 translated. Text drawn on canvases or built in code uses `TX()` (`T` is the textures here); signs in the world are
 drawn when the course is built, so they change language on the next load. The EN | ES switch is in Settings.
