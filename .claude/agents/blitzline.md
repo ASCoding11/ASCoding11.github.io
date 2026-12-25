@@ -14,7 +14,7 @@ Its notes have more detailed points on single areas; read them before touching t
 
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/blitzline/`: `index.html`, `locker.js`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`
+- Folder: `e63334287a3deaa3/blitzline/`: `es.js`, `index.html`, `locker.js`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`
 - Docs: `_docs/games/blitzline.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and thumbnail `e63334287a3deaa3/m/thumbs/blitzline.jpg`.
 - Team: `.claude/teams/blitzline.md` has who takes which part of this game when a job is big enough for a team (the `agent-team` skill).

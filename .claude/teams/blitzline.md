@@ -7,6 +7,7 @@ For the director (the main session), when a job on Blitzline is big enough for a
 ## The parts of this game
 
 - **Rules and structure:** `index.html`. Taken by `blitzline`, the game's own agent, with anything no other part claims.
+- **Words and Spanish:** `es.js`. Taken by a `checker` for the Spanish, the game's agent for new lines.
 - **Shop, locker and looks players pick:** `locker.js`. Taken by a `builder`. Skills: `game-ui-ux`.
 - **Sound and music:** inside `index.html`. Taken by a `builder`. Skills: `audio-design`.
 - **Computer-controlled characters:** inside `index.html`. Taken by a `builder`. On the smart bots plan, `_docs/site/smart-bots.md`. Skills: `game-ai`, `ai-behavior-trees-utility-ai`.
@@ -65,7 +66,7 @@ Director (the main session)
 **Reviewer** (`reviewer`, Opus; answers to the quality lead)
 - Has not seen the work. Reads the finished change last, against `CLAUDE.md` and this plan, and changes nothing.
 
-**Checkers** (`checker`, Haiku; answer to the quality lead): up to ten, started only for a check that is needed. They carry out checks a lead designed and never decide whether something passed: the notes and `README.md` match the change; the rules in `CLAUDE.md` are kept.
+**Checkers** (`checker`, Haiku; answer to the quality lead): up to ten, started only for a check that is needed. They carry out checks a lead designed and never decide whether something passed: every new line has its Spanish; the notes and `README.md` match the change; the rules in `CLAUDE.md` are kept.
 
 **For a job of four,** keep the build lead, the quality lead, `blitzline` and the reviewer; the design lead takes the reviewer's place when looks, levels or words are the main thing.
 

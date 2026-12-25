@@ -6,7 +6,7 @@ For the director (the main session), when a job on WWII: Frontline is big enough
 
 ## The parts of this game
 
-- **Rules and structure:** `assets/`, `env/core.js`, `index.html`, `js/actions.js`, `js/core.js`, `js/hold.js`, `js/jobs.js`, `js/main.js` and 17 more. Taken by `wwii-frontline`, the game's own agent, with anything no other part claims.
+- **Rules and structure:** `assets/`, `env/core.js`, `index.html`, `js/actions.js`, `js/core.js`, `js/drill.js`, `js/hold.js`, `js/jobs.js` and 18 more. Taken by `wwii-frontline`, the game's own agent, with anything no other part claims.
 - **Words and Spanish:** `es.js`. Taken by a `checker` for the Spanish, the game's agent for new lines.
 - **Shop, locker and looks players pick:** `js/locker.js`. Taken by a `builder`. Skills: `game-ui-ux`.
 - **Sound and music:** `js/audio.js`. Taken by a `builder`. Skills: `audio-design`.
@@ -45,7 +45,7 @@ Director (the main session)
 - Decides the look, the feel, the levels and the words when the job changes them, and what players should notice. Sits out a job that changes none of them.
 
 **The game** (`wwii-frontline`, Sonnet; answers to the build lead)
-- Files: `assets/`, `env/core.js`, `index.html`, `js/actions.js`, `js/core.js`, `js/hold.js`, `js/jobs.js`, `js/main.js` and 17 more.
+- Files: `assets/`, `env/core.js`, `index.html`, `js/actions.js`, `js/core.js`, `js/drill.js`, `js/hold.js`, `js/jobs.js` and 18 more.
 - Takes the rules and structure, and the parts without a seat of their own: shop, locker and looks players pick; controls, screens and phones.
 - Done means: the job works, and every storage path, room prefix and saved-data format is as it was.
 
@@ -83,7 +83,7 @@ Each specialist is scored out of 100 by its own lead once its work is checked, a
 
 ## How to check it
 
-- Its own tests: `tests/` (42 files). The notes say which run with `node` alone and which need the site served.
+- Its own tests: `tests/` (43 files). The notes say which run with `node` alone and which need the site served.
 - Serve the repo (`python3 -m http.server` from the root) and open `/e63334287a3deaa3/ironveil/` at a laptop size, a phone upright and a phone sideways with touch on; no errors in the console.
 
 ## What waits for an owner
