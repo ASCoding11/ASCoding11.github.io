@@ -550,7 +550,7 @@ You're going to break your neck
 You're going to hurt yourself
 Somebody's going to get hurt
 It's all fun and games until someone loses an eye
-Someone's going to lose an eye
+Someone's going to lose an eye|you'll have someone's eye out|you'll have someones eye out
 Don't come crying to me
 Don't come running to me
 I told you that would happen
@@ -855,3 +855,15 @@ You have enough toys
 You have a million of those
 Use what you have
 Put it on the list
+Have you had a wee
+Clean your room|tidy your room
+I'm not made of money|we're not made of money
+Turn off the lights|turn the lights off
+Ask your mother|ask your mum
+If your friends jumped off a bridge, would you too|if your friends jumped off a cliff would you
+Mind your manners|Use your manners
+Put on your shoes|put your shoes on
+Don't make me count to three|i'm counting to three
+Put on a coat|put a coat on
+You treat this place like a hotel|it's not a hotel
+Stop|stop it

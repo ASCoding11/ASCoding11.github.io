@@ -56,7 +56,8 @@ It counts what doesn't depend on how fast the computer is: KB and files before y
 paint calls, gradients and picture uploads a frame, new objects a frame, pictures drawn while paused or hidden, and memory kept
 after three minutes and three restarts. Opening work and script work a frame are divided by how long the same computer
 takes over a fixed sum. Then it plays the game on a screen of 12, 30, 60 and 144 pictures a second and compares the game's own
-clock (`clock` in `games.mjs`): they must agree within 4%.
+clock (`clock` in `games.mjs`): they must agree within 4%. A
+clock that stands still (the player fell before the timing began, say) fails too, because then nothing was compared.
 
 If it fails, find what got heavier (`profile.mjs`) and fix that. Only when the new weight is worth it, write new limits with
 `ON=phone … check.mjs --set <game>` and say so in the pull request.

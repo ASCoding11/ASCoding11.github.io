@@ -33,6 +33,11 @@ Florence Nightingale
 Sally Ride
 Jane Goodall
 Ariana Grande
+Lady Gaga
+--- 30
+Mary Berry
+Davina McCall
+Holly Willoughby
 
 [gem]
 Ada Lovelace
@@ -41,3 +46,16 @@ Jane Austen
 Billie Jean King
 Queen Victoria
 Emmeline Pankhurst
+
+[add]
+Lady Gaga
+Jessica Ennis|Jessica Ennis-Hill
+Amy Johnson
+Davina McCall|Davina
+Holly Willoughby
+Barbara Windsor
+Mary Berry
+Margaret Thatcher|Maggie Thatcher
+Boudica|Boadicea
+Billie Eillish|Billie Eilish
+Queen Elizabeth II|the Queen

@@ -29,6 +29,8 @@ Tires
 Electronics
 Egg cartons
 Water
+Yogurt cups
+Eyeglasses
 
 [lure]
 Cereal boxes
@@ -41,7 +43,6 @@ Aluminum foil
 Compost
 Ink cartridges
 Motor oil
-Eyeglasses
 Crayons
 Car batteries
 
@@ -573,7 +574,7 @@ Hot sauce bottles
 Syrup bottles
 Glass milk bottles
 Milk bottles
-Yogurt cups
+Yogurt cups|yoghurt pots|yoghurt pot|yogurt pots
 Pudding cups
 Applesauce pouches
 Squeeze pouches
@@ -748,3 +749,11 @@ Food storage containers
 Glass containers
 Lunch containers
 Bento boxes
+Aluminum foil|foil
+Electronics|electricals
+Yard waste|garden waste
+Bags|carrier bags|bags for life
+Motor oil|oil|engine oil
+Egg cartons|egg boxes
+Aerosol cans|aerosols
+Eyeglasses|spectacles

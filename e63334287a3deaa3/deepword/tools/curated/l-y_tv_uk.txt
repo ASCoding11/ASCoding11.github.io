@@ -33,6 +33,9 @@ Postman Pat
 Danger Mouse
 Emmerdale
 Poirot
+Love Island
+--- 30
+Peaky Blinders
 
 [gem]
 Fawlty Towers
@@ -41,3 +44,10 @@ The Clangers
 Red Dwarf
 Dad's Army
 Blackadder
+
+[add]
+Love Island
+I'm a Celebrity...Get Me Out of Here!|I'm a Celebrity|Im a Celeb
+Tipping Point
+Escape to the Country
+Peaky Blinders

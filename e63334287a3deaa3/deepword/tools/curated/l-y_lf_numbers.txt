@@ -159,7 +159,7 @@ tire pressure gauge
 house number
 apartment door
 door number
-front door
+front door|house door
 street sign
 postbox
 letterbox
@@ -580,3 +580,7 @@ house plaque
 wedding table number|table number
 restaurant table number
 pager buzzer
+Jersey|football shirt|shirt
+Elevator|lift buttons
+Cash register|till
+Oven|cooker

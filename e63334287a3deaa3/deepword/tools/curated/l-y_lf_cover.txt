@@ -545,3 +545,4 @@ Propane tank
 Escape hatch
 Storm cellar
 TV|television
+Grill|bbq|bbq grill

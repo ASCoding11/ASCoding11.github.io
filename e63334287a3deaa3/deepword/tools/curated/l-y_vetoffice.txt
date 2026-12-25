@@ -730,3 +730,8 @@ Pet water fountain
 Travel bowl
 Slow feeder bowl
 Bowls
+Shots|Injection|jab
+Cat carrier|cat box
+Leash|Lead
+Microchip scanner|scanner
+Hand sanitizer|hand gel

@@ -400,7 +400,7 @@ Green chile stew
 Carne adovada
 Chuck wagon beans
 Barbecue brisket|Texas brisket
-Barbecue ribs
+Barbecue ribs|bbq ribs
 Pulled chicken
 Alabama white sauce
 Carolina mustard sauce
@@ -419,3 +419,6 @@ Corned beef and cabbage
 Chop suey sandwich
 Chow mein sandwich
 Poke
+peanut butter and jelly|pbj
+potato chips|crisps
+cotton candy|candy floss

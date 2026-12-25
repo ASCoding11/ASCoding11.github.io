@@ -35,6 +35,8 @@ Piano
 Lobster
 Giraffe
 --- 30
+Lizard
+Wardrobe
 
 [lure]
 Caterpillar
@@ -71,3 +73,10 @@ fingerling
 smolt
 spat
 sea urchin
+
+[add]
+Lizard
+Wardrobe
+Teddy bear|teddy
+Bathtub|bath
+Crib|Cot

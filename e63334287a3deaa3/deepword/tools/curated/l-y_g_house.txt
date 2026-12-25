@@ -86,3 +86,8 @@ sivas congress and ethnography museum
 new skete
 chartreuse saint sauveur de la nouvelle lumiere
 tomas bata memorial
+
+[add]
+10 Downing Street|Downing Street|Number 10
+Petworth House|Petworth
+Hill Top Farm|Hill Top

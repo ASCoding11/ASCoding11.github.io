@@ -212,3 +212,9 @@ island is worn.
 `pointercancel`, and the stick lets go after a fifth of a block.
 
 What the host says about a round (teams, bots, scores) is checked first: `onRound` and `cleanScores`.
+
+**Spanish:** the page's words are in `es.js` (loaded in the head after `lang.js`); text built in code goes through
+`LT(en, vars)`. Player and sleeper names, the bed row and the respawn countdown carry `data-noi18n`. The knockout messages are
+split by the name tags, so `es.js` holds each piece on its own (" knocked ", "into the clouds"), and a second one ending in
+" ·" for a final knockout: a new message needs both. Team names are written out per team, because the parts a `{name}` pattern
+catches aren't translated.

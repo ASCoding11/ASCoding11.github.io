@@ -36,3 +36,7 @@ Mulhacen
 Piz Bernina
 Musala
 Aiguille du Midi
+
+[add]
+Stromboli
+Mount Kazbek|Kazbek

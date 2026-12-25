@@ -35,6 +35,9 @@ Yarn
 Milk
 Mouse
 --- 30
+Drink
+Makeup
+TV
 
 [gem]
 Snow globe
@@ -753,3 +756,17 @@ Cup of coffee
 Glass of milk
 Glass of juice
 Glass of water
+Drink
+Tin|tin can
+Pen pot|pot of pens
+Makeup|make up
+TV|television|telly
+Picture frame|photo frame
+Mail|Post
+Jewelry|Jewellery
+Christmas ornament|bauble|christmas decorations
+Pepper|Pepper pot
+Hair tie|hair bobble|bobble
+Fishbowl|Goldfish bowl
+Fork|cutlery
+Jigsaw puzzle pieces|jigsaw

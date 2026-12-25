@@ -35,6 +35,7 @@ head bang
 two-step
 shimmy
 --- 30
+Jump
 
 [gem]
 cabbage patch
@@ -736,3 +737,4 @@ Highland fling
 Gay Gordons
 moonwalk|moonwalking
 chicken dance|birdie song|birdie dance
+Jump|jumping

@@ -898,3 +898,7 @@ Lever
 Hurdle
 Power hurdle
 Flip
+Star jump
+Somersault|roly poly
+Flic-flac|flip flop
+Bridge|crab

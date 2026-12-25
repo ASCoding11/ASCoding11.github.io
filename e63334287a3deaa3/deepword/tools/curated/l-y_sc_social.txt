@@ -35,6 +35,7 @@ GroupMe
 Google Classroom
 Marco Polo
 --- 30
+Mumsnet
 
 [gem]
 AOL Instant Messenger
@@ -626,3 +627,7 @@ Vevox
 Yo
 Hey
 Telegram Stories
+Mumsnet
+Friends Reunited
+Instagram|insta
+Snapchat|snap
