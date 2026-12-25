@@ -4659,7 +4659,7 @@ const Net={
     return best;
   },
   leave(bye){   // bye: they pressed Leave, so the others needn't wait to see if they come back
-    if(this.refs){const r=this.refs;try{if(r.keep)r.keep();r.players.off();if(bye)r.me.update({bye:1}).catch(()=>{});r.me.remove();r.me.onDisconnect().cancel()}catch(e){}}
+    if(this.refs){const r=this.refs;try{r.players.off();if(window.NetKeep)NetKeep.leave(r.me,r.keep,bye);else{r.me.remove();r.me.onDisconnect().cancel()}}catch(e){}}
     this.refs=null;this.room=null;this.others.clear();this.rsStr='';this.loaded=false;
   }
 };

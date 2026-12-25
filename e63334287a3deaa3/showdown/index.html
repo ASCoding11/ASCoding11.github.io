@@ -1166,7 +1166,7 @@ const Net={
   leave(){
     clearTimeout(this.pubT);this.pubT=0;
     // bye: gone for good, so the table needn't wait to see if we come back
-    if(this.refs){const r=this.refs;try{if(r.keep)r.keep();r.players.off();r.me.update({bye:1}).catch(()=>{});r.me.remove();r.me.onDisconnect().cancel()}catch(e){}}
+    if(this.refs){const r=this.refs;try{r.players.off();if(window.NetKeep)NetKeep.leave(r.me,r.keep,true);else{r.me.remove();r.me.onDisconnect().cancel()}}catch(e){}}
     this.refs=null;this.room=null;this.others.clear();this.tb='';this.hc='';
   }
 };

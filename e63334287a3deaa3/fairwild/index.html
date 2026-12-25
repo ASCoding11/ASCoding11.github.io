@@ -6639,7 +6639,7 @@ const Net = {
   live(uid) { const o = this.others.get(uid); return !!o && this.now() - o.ts < LIVE_MS; },
   elect() { let best = this.uid, bj = this.j; for (const [k, v] of this.others) { if (!this.live(k)) continue; if (v.j < bj || (v.j === bj && k < best)) { best = k; bj = v.j; } } return best; },
   leave() {
-    if (this.refs) { const r = this.refs; try { if (r.keep) r.keep(); r.players.off(); r.me.onDisconnect().cancel(); r.me.remove(); } catch (e) {} }
+    if (this.refs) { const r = this.refs; try { r.players.off(); if (window.NetKeep) NetKeep.leave(r.me, r.keep, inMatch()); else { r.me.onDisconnect().cancel(); r.me.remove(); } } catch (e) {} }
     this.refs = null; this.room = null; this.others.clear();
     MP.hostUid = ''; MP.cfg = null; MP.mStr = ''; clearInterval(MP.hb); MP.hb = 0;
     try { if (location.hash) history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
@@ -6669,6 +6669,7 @@ function onNode(uid, v) {
     sc: typeof v.sc === 'string' ? v.sc.slice(0, 60).split(',').map((x) => x === '' ? null : clamp(parseInt(x, 10) || 0, 1, 20)).slice(0, 18) : [],
     bx: n(v.bx, -3000, 3000), bz: n(v.bz, -3000, 3000), m: typeof v.m === 'string' ? v.m : '' });
   const o = Net.others.get(uid), r = GS.round; if (r && r.match && o.mi === r.match.id) MP.seen.set(uid, o);
+  if (v.bye && r && r.match && MP.seen.has(uid) && MP.seen.get(uid).hi < r.holes.length) MP.seen.delete(uid);   // left on purpose: nobody waits for them
   netChanged();
 }
 function netChanged() {
@@ -6699,7 +6700,7 @@ function netChanged() {
   if (!$('end').hidden && GS.round && GS.round.match) renderMatchEnd();
 }
 // everyone in this match (me first), with their card. A player who finished stays in the standings after they leave; one whose
-// connection is gone is waited for a minute (away), and one who gave up is out at once.
+// connection is gone is waited for a minute (away), and one who gave up or left on purpose is out at once.
 function matchPlayers() {
   const r = GS.round; if (!r || !r.match) return [];
   const c = COURSE_BY[r.course], par = r.holes.map((h) => c.holes[h - 1][0]);

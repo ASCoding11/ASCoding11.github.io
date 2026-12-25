@@ -1,6 +1,6 @@
 // The party games: Showdown, Props vs Hunters, Deepword, Puffer Party, Scribble Live and Smash Dudes. One player's page
 // (the host) runs the round, so most of this is about who runs it when somebody's phone locks or loses its signal.
-import { test, sleep, until, join } from '../test.mjs';
+import { test, sleep, until, join, goodbye } from '../test.mjs';
 
 // For each game: how to start it, what its page shows of the round, and how a player here keeps playing by themselves.
 //   st: id + at only ever go up while a room plays on · host: does this page run the round · seat: am I still in it
@@ -60,6 +60,16 @@ for (const [game, id, words] of [['puffer-party', 'lbMsg', 'Nobody else is in th
   const said = () => a.eval(i => document.getElementById(i).textContent, id); ok(await until(async () => (await said()).startsWith(words), 8000), 'it says: ' + await said());
 });
 const leaves = p => p.eval(h => window[h].Net.leave(true), PARTY[p.game].hook);
+// Leaves on a slow connection and comes straight back: the goodbye from before mustn't take the new entry with it.
+async function stays(b, code, nodes, ok) {
+  ok(await join(b, code), 'Ben could not come back in'); b.line.slow(300, 0); await b.eval(h => window[h].Net.leave(true), b.game === 'kerfuffle' ? 'KERFUFFLE' : PARTY[b.game].hook);
+  ok(await join(b, code), 'Ben left and could not come straight back'); await sleep(2500);
+  const n = (await nodes())[b.uid]; ok(n && !n.bye, 'Ben left, came straight back, and his entry is ' + JSON.stringify(n || null).slice(0, 120));
+}
+for (const game of Object.keys(PARTY)) test(`${game}: pressing Leave is heard as that, not as a lost connection`, { game, players: 2 }, async ({ ps: [a, b], code, room, ok, nodes }) => {
+  for (let i = 0; i < 3; i++) { if (i) ok(await join(b, code), 'Ben could not come back in'); const heard = await goodbye(a, b, room, leaves); ok(heard === 'bye gone', `leaving, time ${i + 1}: Ann heard "${heard}"`); }
+  await stays(b, code, nodes, ok);
+});
 for (const game of ['puffer-party', 'deepword']) test(`${game}: a drop of 8 seconds costs a life at most, not the match; pressing Leave ends it at once`, { game, players: 2 }, async ({ ps, ok }) => {
   const [a, b] = ps; await begin(ps); await b.eval(() => { window.__quiet = true; }); await sleep(3000); b.line.cut(); await sleep(8000);
   let s = await look(a); ok(s.on && s.ph !== 'over' && !s.out.includes(b.uid), 'Ben is out after 8 seconds: ' + JSON.stringify(s)); b.line.restore();
@@ -151,6 +161,10 @@ test('kerfuffle: nothing is left behind when everyone has gone', { game: 'kerfuf
 test('kerfuffle: what a fight costs', { game: 'kerfuffle', players: 2 }, async ({ ps: [a, b], ok }) => {
   await fight([a, b]); const stop = await b.eval(() => { window.__w = setInterval(() => { KERFUFFLE.tin.x = Math.sin(performance.now() / 700); }, 50); }); const m = { ...a.line.bytes }; await sleep(10000); const up = (a.line.bytes.up - m.up) / 10240, down = (a.line.bytes.down - m.down) / 10240;
   console.log(`        the host sends ${up.toFixed(1)} KB/s and gets ${down.toFixed(1)} KB/s`); ok(up < 4, `the host sends ${up.toFixed(1)} KB a second`);
+});
+test('kerfuffle: pressing Leave is heard as that, not as a lost connection', { game: 'kerfuffle', players: 2 }, async ({ ps: [a, b], code, room, ok, nodes }) => {
+  for (let i = 0; i < 3; i++) { if (i) ok(await join(b, code), 'Ben could not come back in'); const heard = await goodbye(a, b, room, p => p.eval(() => KERFUFFLE.Net.leave(true))); ok(heard === 'bye gone', `leaving, time ${i + 1}: Ann heard "${heard}"`); }
+  await stays(b, code, nodes, ok);
 });
 for (const roots of [['old', 'new'], ['new', 'old']]) test(`kerfuffle: ${roots.join(' host, ')} guest: a fight, a drop of 3 seconds, and leaving`, { game: 'kerfuffle', players: 2, roots }, async ({ ps, ok, nodes }) => {
   const [a, b] = ps, n = roots.indexOf('new'), p = ps[n], q = ps[1 - n]; await fight(ps); ok(await until(() => same(ps), 5000), 'not in the same match');

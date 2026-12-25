@@ -1853,7 +1853,7 @@ var Net = {
   leave: function () {
     clearInterval(this.pubT); clearInterval(this.tickT);
     // bye: left on purpose, so the other page ends the match at once instead of waiting for us (see matchTick)
-    if (this.refs) { var r = this.refs; try { if (r.keep) r.keep(); r.players.off(); r.me.onDisconnect().cancel(); if (netGame()) r.me.update({ bye: 1 }).catch(function () {}); r.me.remove(); } catch (e) {} }
+    if (this.refs) { var r = this.refs; try { r.players.off(); if (window.NetKeep) NetKeep.leave(r.me, r.keep, netGame() && { bye: 1, rd: -1 }); else { r.me.onDisconnect().cancel(); r.me.remove(); } } catch (e) {} }
     this.refs = null; this.room = ''; this.others = {}; this.claim = null;
     ON.on = false; ON.mid = 0; ON.rd = 0; ON.wait = 0; ON.oppUid = ''; ON.ox = ON.oy = 0; ON.ser = null;
     try { if (/^#gk-/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
@@ -1864,7 +1864,8 @@ function onNode(uid, v) {
   if (!v || typeof v !== 'object') return;
   var ts = num(v.ts), was = Net.others[uid];
   Net.others[uid] = { n: cleanName(v.n) || 'Guest', j: num(v.j) || ts, ts: ts, rd: num(v.rd), mid: num(v.mid), lk: typeof v.lk === 'string' ? v.lk.slice(0, 24) : '' };
-  if (!was && G.mode === 'lobby') sfx('serve');
+  if (v.bye) delete Net.others[uid];      // on their way out: the lobby would start the next match with them
+  if (!was && !v.bye && G.mode === 'lobby') sfx('serve');
   if (!netGame()) { if (v.g && v.g.n === Net.uid && uid === hostUid() && uid !== Net.uid) guestNode(v, ts, uid); return; }
   if (uid !== ON.oppUid) return;          // a match is between two: somebody else in the room can't touch it
   if (v.bye) { matchOff(TX('{n} left the match', { n: ON.oppName })); return; }

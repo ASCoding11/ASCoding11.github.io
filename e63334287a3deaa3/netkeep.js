@@ -7,7 +7,11 @@
  *                             game relay (netrelay-config.js loads this file); hold() calls it for the others.
  *   NetKeep.hold(me)          For games whose rooms are straight on Firebase (rooms/<prefix>-<code>/players/<uid>).
  *                             Call it right after joining, instead of me.onDisconnect().remove(). It returns a function:
- *                             call that when leaving the room, before me.remove().
+ *                             give that to leave() when leaving the room.
+ *   NetKeep.leave(me, stop, bye)
+ *                             Leaves the room: stops hold() and takes the entry away. bye: the player left on purpose, so
+ *                             the entry says bye: 1 first, and the others needn't wait to see if they come back.
+ *                             (bye can also be the fields to write, with bye: 1 among them.)
  *   NetKeep.alone(typed, n)   "Nobody else is here yet. Check the room code…", for somebody who typed a wrong one: any code
  *                             opens a room, so they would wait in an empty one without a word. Called right after joining,
  *                             by the games that say nothing themselves. typed: the room's code; one that wasn't typed by
@@ -238,6 +242,26 @@
     };
   }
 
+  // The goodbye and the removal must not go out together: whoever reads the room may then only see that the entry is gone,
+  // which is what a lost connection looks like too, and wait for a player who isn't coming back. So the entry goes a moment
+  // after the goodbye has arrived. Until then Firebase still takes it away if this page closes.
+  var BYE_MS = 250;
+  function leave(me, stop, bye) {
+    var on = true, last = null;
+    function out() { try { me.onDisconnect().cancel(); me.remove().catch(function () {}); } catch (e) {} }
+    function look(s) { last = s.val(); }
+    function go(no) {
+      if (!on) return;
+      on = false; me.off('value', look); G.removeEventListener('pagehide', go);
+      if (no === true || !last || last.bye) out();     // no bye in it any more: this page is back in the room already (true: it was refused)
+    }
+    if (stop) stop();
+    if (!bye) { out(); return; }
+    me.update(bye === true ? { bye: 1 } : bye).then(function () { setTimeout(go, BYE_MS); }, function () { go(true); });
+    me.on('value', look);
+    G.addEventListener('pagehide', go);
+  }
+
   var CARRY = 'netkeep-match', CARRY_MS = 60000;      // longer than anybody waits for a player who is gone
   function carry(room, uid, match) {
     try { if (match) sessionStorage.setItem(CARRY, JSON.stringify({ room: room, uid: uid, at: Date.now(), match: match })); else sessionStorage.removeItem(CARRY); } catch (e) {}
@@ -257,5 +281,5 @@
     return isObj(m.v) ? m : null;
   }
 
-  G.NetKeep = { line: line, quiet: quiet, hold: hold, alone: alone, carry: carry, carried: carried };
+  G.NetKeep = { line: line, quiet: quiet, hold: hold, leave: leave, alone: alone, carry: carry, carried: carried };
 })(typeof window !== 'undefined' ? window : globalThis);

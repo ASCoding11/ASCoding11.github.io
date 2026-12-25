@@ -2786,9 +2786,9 @@ const Net={
   leave(bye){
     clearInterval(this.pubTimer);clearInterval(this.tickTimer);
     // bye: gone for good, so the others needn't wait to see if we come back
-    if(this.refs){const r=this.refs;try{if(r.keep)r.keep();r.players.off();r.events.off();
+    if(this.refs){const r=this.refs;try{r.players.off();r.events.off();
       const ev={};for(const q of this.myEv)ev[q.key]=null;if(this.myEv.size)r.events.update(ev).catch(()=>{});this.myEv.clear();   // in one message: a page that closes may not get to send more
-      if(bye)r.me.update({bye:1}).catch(()=>{});r.me.remove();r.me.onDisconnect().cancel()}catch(e){}}
+      if(window.NetKeep)NetKeep.leave(r.me,r.keep,bye);else{r.me.remove();r.me.onDisconnect().cancel()}}catch(e){}}
     this.refs=null;this.room=null;online=false;this.amHost=false;this.host=null;this.myHs=null;this.lastHs=null;this.others.clear();
     try{if(/^#kf-/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)}catch(e){}
   }

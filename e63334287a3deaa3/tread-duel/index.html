@@ -2231,7 +2231,7 @@ var Net = {
   leave: function (closing) {
     clearInterval(this.pubT); clearInterval(this.tickT);
     // bye: left on purpose, so the other page ends the match at once. A page that is closing may be reloading: that one is waited for (see matchTick).
-    if (this.refs) { var r = this.refs; try { if (r.keep) r.keep(); r.players.off(); r.me.onDisconnect().cancel(); if (!closing && inOnline()) r.me.update({ bye: 1 }).catch(function () {}); r.me.remove(); } catch (e) {} }
+    if (this.refs) { var r = this.refs; try { r.players.off(); if (window.NetKeep) NetKeep.leave(r.me, r.keep, !closing && inOnline()); else { r.me.onDisconnect().cancel(); r.me.remove(); } } catch (e) {} }
     this.refs = null; this.others = {};
     ON.on = false; ON.room = ''; ON.mid = 0; ON.wait = 0; ON.m = null; ON.opp = ''; ON.host = false; ON.hostUid = '';
     if (!closing) try { if (/^#td-/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); } catch (e) {}

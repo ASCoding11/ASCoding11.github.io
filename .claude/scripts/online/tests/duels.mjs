@@ -1,5 +1,5 @@
 // The two-player games (Glidepuck, Tank Duel, Sumo Duel, Sandspike, Rimshot) and the two golf games.
-import { test, sleep, until, newPlayer, openGame, join, view, says, nodes } from '../test.mjs';
+import { test, sleep, until, newPlayer, openGame, join, view, says, nodes, goodbye } from '../test.mjs';
 
 // How each duel starts, and where its page keeps the match. ready: the button both press; go: the host's button.
 const DUEL = {
@@ -60,6 +60,16 @@ const inLobby = p => look(p).then(x => !x.on && x.mode === 'lobby');
 const told = async (p, re) => (await says(p)).some(t => re.test(t));
 
 for (const game of NAMES) {
+  // Rimshot is on the relay, and waits for its goodbye by itself
+  if (game !== 'rimshot') test(`${game}: leaving in the middle of a match is heard as that, not as a lost connection`, { game, players: 2 }, async ({ ps: [a, b], code, room, ok, nodes }) => {
+    for (let i = 0; i < 3; i++) {
+      if (i) ok(await join(b, code), 'Ben could not come back in'); await begin(a, b);
+      const heard = await goodbye(a, b, room, p => press(p, 'pMenu')); ok(heard === 'bye gone', `leaving, time ${i + 1}: Ann heard "${heard}"`); ok(await until(() => inLobby(a), 4000), `leaving, time ${i + 1}: Ann still waits in the match`);
+    }
+    ok(await join(b, code), 'Ben could not come back in'); b.line.slow(300, 0); await press(b, 'pMenu'); ok(await join(b, code), 'Ben left and could not come straight back');
+    await sleep(2500); const n = (await nodes())[b.uid]; ok(n && !n.bye, 'Ben left, came straight back, and his entry is ' + JSON.stringify(n || null).slice(0, 120));
+  });
+
   test(`${game}: a guest who reloads is back in the same match and can play on; leaving on purpose ends it at once`, { game, players: 2 }, async ({ ps: [a, b], code, ok }) => {
     await begin(a, b); ok(await plays(a, b), 'the host never saw the guest play before the reload'); const was = await look(a);
     await b.reload(); await openGame(b, game); ok(await join(b, code), 'the guest could not come back in');
@@ -253,6 +263,8 @@ for (const game of ['tread-duel', 'ringout', 'sandspike']) test(`${game}: a page
 for (const game of NAMES) for (const roots of [['old', 'new'], ['new', 'old']]) test(`${game}: a page from before (${roots[0] === 'old' ? 'the host' : 'the guest'}) and a new one play a match`, { game, players: 2, roots }, async ({ ps: [a, b], ok }) => {
   await begin(a, b); ok(await plays(a, b), 'the host never saw the guest play'); await sleep(4000); const t = (await look(b)).t, x = await look(a), y = await look(b);
   ok(same(x, y) || (x.on && y.on && x.mid === y.mid), 'they are not in the same match: ' + await both(a, b)); ok(await until(async () => (await look(b)).t !== t, 5000), 'the match stands still');
+  const [p, q] = roots[0] === 'new' ? [a, b] : [b, a]; await press(p, 'pMenu'); ok(await until(() => inLobby(q), 6000), 'the new page left, and the old one still waits: ' + JSON.stringify(await look(q)));
+  await sleep(1500); ok(await inLobby(q), 'the old page started again with somebody who has left: ' + JSON.stringify(await look(q)));
 });
 
 // ---- Putt Putt: everyone plays the same hole at once, and one page (the host) moves the round on
@@ -293,6 +305,12 @@ test('fairwild: a player who finished and left stays in the standings', { game: 
   await golfMatch(a, b); await sleep(5000); for (let i = 0; i < 3; i++) await holeOut(b, 5); await sleep(5000); await press(b, 'endAgain'); await sleep(1500);
   for (let i = 0; i < 3; i++) await holeOut(a, 4); const t = await until(async () => { const e = (await golf(a)).end; return /Final standings/.test(e) && e; }, 8000);
   ok(t && /Ben/.test(t) && /won/i.test(t), 'the last to finish is told they were alone: ' + (await golf(a)).end);
+});
+test('fairwild: a player who leaves in the middle of a match is out at once, not waited for', { game: 'fairwild', players: 2 }, async ({ ps: [a, b], ok }) => {
+  const names = () => a.eval(() => document.getElementById('lb').textContent);
+  await golfMatch(a, b); if (!ok(await until(async () => /Ben/.test(await names()), 15000), 'Ben is not in the standings: ' + await names())) return;
+  await b.eval(() => document.getElementById('pQuit').click());
+  ok(await until(async () => !/Ben/.test(await names()), 4000), 'Ben left, and is still waited for: ' + await names());
 });
 test('fairwild: a player who reloads during a match carries on with the same card', { game: 'fairwild', players: 2 }, async ({ ps: [a, b], code, ok }) => {
   await golfMatch(a, b); const id = (await golf(a)).id; await sleep(5000); await holeOut(b, 6); await b.reload(); await reopened(b); ok(await join(b, code), 'could not come back in');

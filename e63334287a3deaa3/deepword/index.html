@@ -2784,7 +2784,7 @@ const Net={
   leave(){
     clearInterval(this.beat);
     // bye: gone for good, so the others needn't wait to see if we come back
-    if(this.refs){const r=this.refs;try{if(r.keep)r.keep();r.players.off();r.me.update({bye:1}).catch(()=>{});r.me.remove();r.me.onDisconnect().cancel()}catch(e){}}
+    if(this.refs){const r=this.refs;try{r.players.off();if(window.NetKeep)NetKeep.leave(r.me,r.keep,true);else{r.me.remove();r.me.onDisconnect().cancel()}}catch(e){}}
     this.refs=null;this.room=null;this.others.clear();this.rsStr='';this.loaded=false;
     try{if(/^#dw-/.test(location.hash))history.replaceState(null,'',location.pathname)}catch(e){}
   }

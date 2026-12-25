@@ -23,7 +23,7 @@ function read(v) {
 // One entry of a Firebase room, as the browser's library shows it: a write is seen by the page at once, and stays on top of
 // what the server has until the server answers. The server answers at once too, unless r.slow is set: then r.answer() does.
 function room(rules) {
-  const r = { v: null, writes: [], up: true, slow: false, sending: [], seen: [], conn: [], clock: 1e6, timers: [] };       // v: what the server has
+  const r = { v: null, writes: [], up: true, slow: false, sending: [], seen: [], conn: [], clock: 1e6, timers: [], hide: [] };       // v: what the server has
   const copy = v => JSON.parse(JSON.stringify(v === undefined ? null : v));
   const tell = () => { const v = r.sending.reduce((v, w) => kept(w.turn(v)), r.v); r.seen.slice().forEach(f => f({ val: () => read(copy(v)) })); };
   const write = (kind, v, turn) => new Promise((ok, no) => {
@@ -38,6 +38,7 @@ function room(rules) {
   };
   class Ref {
     set(v) { v = copy(v); return write('set', v, () => v); }
+    remove() { return write('remove', null, () => null); }
     update(v) {
       v = Object.fromEntries(Object.entries(v).map(([k, x]) => [k, copy(x)]));
       return write('update', v, was => {
@@ -62,7 +63,9 @@ function room(rules) {
   const G = { setTimeout: (f, ms) => { r.timers.push({ f, at: r.clock + (ms || 0) }); return f; }, clearTimeout: f => { r.timers = r.timers.filter(t => t.f !== f); },
     setInterval: () => 0, clearInterval() {}, Promise, JSON, Object, Array, Date: { now: () => r.clock }, Math, String,
     firebase: { database: Object.assign(() => ({ goOffline() {}, goOnline() {} }), { ServerValue: { TIMESTAMP: { '.sv': 'timestamp' } } }) } };
+  G.addEventListener = (k, f) => { if (k === 'pagehide') r.hide.push(f); }; G.removeEventListener = (k, f) => { r.hide = r.hide.filter(g => g !== f); };
   G.window = G; vm.runInNewContext(CODE, G);
+  r.leave = bye => G.NetKeep.leave(r.me, null, bye);
   r.keep = () => G.NetKeep.hold(r.me);
   r.size = () => JSON.stringify(r.writes[r.writes.length - 1].v).length;
   return r;
@@ -324,4 +327,32 @@ test('a match taken along over a reload: who has to be in the room for it', () =
   assert.equal(who({ eve: eve(500) }), null, 'they are gone and somebody else is waiting to play');
   assert.equal(who({ ben: ben(20000), eve: eve(500) }), null);
   w.NetKeep.carry('td-ABCD', 'ann', { opp: 'ben', sc: [2, 1] }); assert.equal(who({}), null, 'nothing known of them at all');
+});
+
+test('leaving on purpose: the goodbye arrives first, and the entry goes a moment later', async () => {
+  const r = room(); await r.me.set(base()); r.leave(true);
+  assert.equal(r.v.bye, 1); await answers(); assert.equal(r.v.bye, 1, 'both went out together'); assert.equal(r.v.n, 'Ann');
+  r.wait(1000); await answers(); assert.equal(r.v, null); assert.equal(r.hide.length, 0); assert.equal(r.seen.length, 0);
+});
+
+test('leaving on purpose: a game can put more in its goodbye', async () => {
+  const r = room(); await r.me.set(base()); r.leave({ bye: 1, rd: -1 }); assert.equal(r.v.bye, 1); assert.equal(r.v.rd, -1);
+});
+
+test('leaving, and back in the same room straight away: the new entry stays', async () => {
+  const r = room(); await r.me.set(base()); r.leave(true); await answers(); await r.me.set({ ...base(), j: 9 });
+  r.wait(1000); await answers(); assert.equal(r.v && r.v.j, 9); assert.equal(r.seen.length, 0);
+});
+
+test('leaving, and the page closes at once: the entry goes with it', async () => {
+  const r = room(); await r.me.set(base()); r.leave(true); r.hide.slice().forEach(f => f()); await answers(); assert.equal(r.v, null);
+  const n = r.writes.length; r.wait(1000); await answers(); assert.equal(r.writes.length, n, 'taken away twice');
+});
+
+test('leaving because of something else, such as a full room: gone at once, without a goodbye', async () => {
+  const r = room(); await r.me.set(base()); r.leave(false); await answers(); assert.equal(r.v, null); assert.ok(!r.writes.some(w => w.v && w.v.bye));
+});
+
+test('leaving when the goodbye is refused: the entry goes all the same', async () => {
+  const r = room((kind, v) => !(v && v.bye)); await r.me.set(base()); r.leave(true); await answers(); await answers(); assert.equal(r.v, null);
 });

@@ -254,7 +254,7 @@ real time (other balls only show where they stopped), so there is no `netsmooth.
 under the hole card) shows the top four, and the end screen shows the standings; once everyone still in the match has
 finished, the winner gets `XP_WIN` (split evenly by a tie for first, which is nobody's win) and everyone gets
 `XP_BEAT` per player they beat. A player who finished stays in the standings after leaving, one whose connection is gone
-is waited for a minute (`MP.seen`, `GONE_MS`), and one who gave up is out at once. The tab keeps your card for the match
+is waited for a minute (`MP.seen`, `GONE_MS`), and one who gave up or left on purpose is out at once. The tab keeps your card for the match
 (`fairwild:match` in sessionStorage), so after a reload Carry on in the room takes you back to your hole and shot. A host
 who was away takes on a newer match (`t`) started meanwhile. Match rounds are never written to `fairwild:round`, so a saved solo round is kept,
 and don't set a best score. Under WebDriver the 3D drawing starves the page's timers in a software renderer, so a

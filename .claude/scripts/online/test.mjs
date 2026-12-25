@@ -42,3 +42,15 @@ async function main() {
   console.log(`${todo.length - failed - later} of ${todo.length - later} passed${later ? `, ${later} left for a phone` : ''}`); process.exit(failed ? 1 : 0);
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === path.join(HERE, 'test.mjs')) main();   // no await: the test files import this one
+
+// Leaves the room with everything the page sends arriving in one go, and says what the other page heard: 'bye' (they left on
+// purpose) has to come before 'gone', because 'gone' alone is what a lost connection looks like.
+export async function goodbye(a, b, room, leave) {
+  await a.eval(([r, u]) => {
+    const ref = firebase.database().ref('rooms/' + r + '/players/' + u); window.__heard = []; window.__here = false; if (window.__heardOff) __heardOff();
+    const f = s => { const v = s.val(), w = v ? v.bye ? 'bye' : '' : 'gone'; if (v && !v.bye) window.__here = true; if (w && __here && __heard[__heard.length - 1] !== w) __heard.push(w); };
+    ref.on('value', f); window.__heardOff = () => ref.off('value', f);
+  }, [room, b.uid]);
+  await until(() => a.eval(() => __here), 8000, 100); b.line.stall(); await leave(b); await sleep(400); b.line.restore();
+  await until(async () => (await a.eval(() => __heard)).includes('gone'), 15000, 100); return (await a.eval(() => __heard)).join(' ');
+}

@@ -20,6 +20,11 @@ Keeps a player in their online room through a bad connection, and tells them whe
   ghosts), puts the entry back whole when it was removed or only bits of it are there, keeps one newest state while there is no connection instead
   of a queue of old positions, and opens a new connection when Firebase has answered nothing for 12 seconds. While there is no connection it starts
   Firebase's tries afresh every 8 seconds at first (they get up to half a minute apart by themselves), so players are back within seconds of the signal.
+- **`NetKeep.leave(me, stop, bye)`**, for the same games, when a player leaves the room: it stops `hold()` (`stop` is what that returned) and takes
+  the entry away. With `bye` the entry first says `bye: 1`, so the others know the player left on purpose and don't wait to see whether they come
+  back. The goodbye and the removal must not be sent straight after each other: Firebase may hand both to the other pages as one change, and then they only see
+  somebody gone, as with a lost connection. So `leave()` waits for the goodbye to arrive and a quarter of a second more (`BYE_MS`), takes the entry
+  away at once if the page closes, and leaves it alone if the player is back in the room by then. `bye` is `true`, or the fields to write (Glidepuck: `{ bye: 1, rd: -1 }`).
 - **`NetKeep.carry(room, uid, match)`** and **`NetKeep.carried(room, uid, found, now)`**: a match that only the host's page knows,
   taken along over a reload. The five duels (Tank Duel, Glidepuck, Sumo Duel, Sandspike, Rimshot) call `carry()` on `pagehide`
   in the middle of a match and `carried()` when they join. It is kept in `sessionStorage`, so only the same tab gets it

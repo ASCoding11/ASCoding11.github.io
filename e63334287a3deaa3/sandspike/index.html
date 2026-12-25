@@ -3286,7 +3286,7 @@ function netJoin(room) {
 function netLeave(closing) {
   clearInterval(N.pubT); clearInterval(N.tickT);
   // bye: left on purpose, so the other page ends the match at once. A page that is closing may be reloading: that one is waited for (see matchTick).
-  if (N.refs) { var r = N.refs; try { if (r.keep) r.keep(); r.players.off(); r.events.off(); r.me.onDisconnect().cancel(); if (closing !== true && G.online) r.me.update({ bye: 1 }).catch(function () {}); r.me.remove(); } catch (e) {} }
+  if (N.refs) { var r = N.refs; try { r.players.off(); r.events.off(); if (window.NetKeep) NetKeep.leave(r.me, r.keep, closing !== true && G.online); else { r.me.onDisconnect().cancel(); r.me.remove(); } } catch (e) {} }
   N.refs = null; N.room = null; N.on = false; N.amHost = false; N.host = null; N.hs = null; N.others = {}; N.opp = null; N.mid = 0; N.wait = 0;
   G.online = false;
   if (closing !== true) try { if (/^#vb-/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); } catch (e) {}

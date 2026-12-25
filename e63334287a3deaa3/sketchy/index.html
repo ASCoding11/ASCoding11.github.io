@@ -843,7 +843,7 @@ const Net={
   inTouch(){return !this.nodes.size||performance.now()-this.ackT<8000},
   upd(o){if(!this.refs)return;o.ts=Math.round(this.now());this.hbT=performance.now();this.sentAt(this.refs.me.update(o))},
   leave(bye){   // bye: they pressed Leave, so the others needn't wait to see if they come back
-    if(this.refs){const r=this.refs;try{if(r.keep)r.keep();r.players.off();if(bye)r.me.update({bye:1}).catch(()=>{});r.me.remove();r.me.onDisconnect().cancel()}catch(e){}}
+    if(this.refs){const r=this.refs;try{r.players.off();if(window.NetKeep)NetKeep.leave(r.me,r.keep,bye);else{r.me.remove();r.me.onDisconnect().cancel()}}catch(e){}}
     this.refs=null;this.nodes.clear();this.loaded=false;
   }
 };
