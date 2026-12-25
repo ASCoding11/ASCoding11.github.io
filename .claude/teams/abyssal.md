@@ -17,18 +17,37 @@ Nearly all of it is one file, so two agents can't edit at once: the build lead g
 - **Up to four**, with up to three Haiku checkers. It is neither 3D nor played live online, so it only counts as intensive when an owner says so.
 - A small fix, a text change or a question gets no team: `abyssal` alone.
 
-## The seats
+## The team
 
-| Seat | Agent | Model | Takes |
-|---|---|---|---|
-| Build lead | `build-lead` | Opus | the plan, who owns which file, whether a part is good enough to hand on |
-| Quality lead | `quality-lead` | Fable | how it is tested, measuring before anything changes, whether it passes |
-| The game | `abyssal` | Sonnet | rules and structure, and every part without a seat of its own |
-| Reviewer | `reviewer` | Opus | reads the finished change fresh, last, and changes nothing |
+4 members, in three levels. The director is the main session; the members below are launched from the agents named, each with its entry here as its brief. Leave a seat empty when the job doesn't touch its part.
 
-The design lead takes the reviewer's seat when looks, levels or words are the main thing.
+```
+Director (the main session)
+├─ Build lead: The game
+└─ Quality lead: Reviewer, checkers
+```
 
-Checkers (`checker`, Haiku) carry out checks a lead designed: the notes and `README.md` match the change; the rules in `CLAUDE.md` are kept.
+**Build lead** (`build-lead`, Opus; answers to the director)
+- Plans the job, gives each file one owner, checks each part and hands the whole to the quality lead.
+- Nearly everything is in `index.html`, so it sets the order builders take the file in, or gives each a worktree.
+
+**Quality lead** (`quality-lead`, Fable; answers to the director, never the build lead)
+- Decides what proves the job, measures the game before anything changes, and says whether it passes.
+- The game has no tests yet, so the first thing it writes is one.
+
+**The game** (`abyssal`, Sonnet; answers to the build lead)
+- Files: `index.html`.
+- Takes the rules and structure, and the parts without a seat of their own: controls, screens and phones; looks.
+- Done means: the job works, and every storage path, room prefix and saved-data format is as it was.
+
+**Reviewer** (`reviewer`, Opus; answers to the quality lead)
+- Has not seen the work. Reads the finished change last, against `CLAUDE.md` and this plan, and changes nothing.
+
+**Checkers** (`checker`, Haiku; answer to the quality lead): up to three, started only for a check that is needed. They carry out checks a lead designed and never decide whether something passed: the notes and `README.md` match the change; the rules in `CLAUDE.md` are kept.
+
+The design lead (`design-lead`, Opus) takes the reviewer's place when looks, levels or words are the main thing.
+
+Each specialist is scored out of 100 by its own lead once its work is checked, and the lowest is cut at each review, as the `agent-team` skill says.
 
 ## How to check it
 

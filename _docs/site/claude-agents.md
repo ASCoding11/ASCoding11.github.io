@@ -30,7 +30,15 @@ a job of ten and of four, the game's own tests, and what waits for an owner (roo
 put in a part by the start of its name (`PARTS` at the top of the script: `net.js` is online play, `sfx.js` is sound); what
 matches nothing stays with the game's own agent, and in a one-file game the parts are named as living inside `index.html`.
 Each agent has a line pointing to its game's plan. A game is offered ten seats when it is 3D or played live online, as the
-`agent-team` skill counts intensive, and four otherwise. Plans are always written again, so change the script, not a plan.
+`agent-team` skill counts intensive, and four otherwise.
+
+**The team in each plan (December 2026).** Arjun then asked for the teams themselves to be built out. Each plan now has the
+team: every member by seat (build lead, quality lead, design lead, the game, then builders for looks, levels and places,
+online play, bots, sound or controls, a first-time player and a reviewer), the agent and model that fill it, who it answers
+to, its files, its skills and what done means for it, a chart of who manages whom, and the checkers. 67 games have seven to
+ten members and 43 have four. **Members are entries in the plan, not agent files of their own**, on purpose: a file each would
+be about 640 more files in `.claude/agents/`, and Claude Code reads every agent's description into every session. A member is
+launched from one of the six role agents or the game's own agent, with its entry as the brief. Plans are always written again, so change the script, not a plan.
 
 **The workflow (`.claude/workflows/game-team.js`).** `/game-team <game>: <job>` runs a game's team as a Claude Code dynamic
 workflow: plan, measure, build each part, test, fix up to twice, review, one report. It never commits or merges. Its steps

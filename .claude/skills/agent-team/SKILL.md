@@ -87,9 +87,11 @@ which also wakes an agent that has finished, with its memory intact.
 
 Every game has a team plan, `.claude/teams/<game>.md`, under the same name as its agent (Arjun, December 2026: a team is for
 editing the whole game, not one part of it). It lists the parts that game is made of (rules, looks, levels, sound, online play,
-controls, words, shop, the characters the computer plays) with the files in each, who takes each part, the seats for a job of ten
-and of four, the game's own tests, and what waits for an owner. The director starts `BRIEF.md` and `TEAM.md` from it, keeps the
-seats the job needs and leaves the rest empty. The plans are written by `.claude/scripts/gen_game_agents.py` with the agents, so
+controls, words, shop, the characters the computer plays) with the files in each, and then **the team itself**: every member by
+seat, the agent and model that fill it, who it answers to, its files, its skills and what done means for it, with the chart of who
+manages whom. An intensive game has up to ten members (three leads and seven specialists), the others four, with checkers on top.
+It ends with the game's own tests and what waits for an owner. The director copies the team into `TEAM.md`, launches each member
+from the agent named with its entry as the brief, keeps the seats the job needs and leaves the rest empty. The plans are written by `.claude/scripts/gen_game_agents.py` with the agents, so
 change the script or the game, not the plan.
 
 ## As a workflow

@@ -52,7 +52,8 @@ const plan = await agent(
   `You are the build lead for a team working on the game "${game}". Read .claude/agents/build-lead.md and act as it. ${rules}\n\n` +
     `The job, from the owner: ${job}\n\n` +
     `Decide the size the team plan allows for this job (four or ten) and split the job into tasks one agent can finish. ` +
-    `Use the parts in ${team}: give each task the part it belongs to, the seat that takes it, the files it may edit ` +
+    `Use the parts and the members under "The team" in ${team}: give each task the part it belongs to, the member's seat ` +
+    `that takes it, named exactly as it is there ("The game", "Looks", "Sound" and so on), the files it may edit ` +
     `(one owner per file: two tasks that need the same file must both list it, and they will run one after the other), ` +
     `exactly what to do, and what "done" means. Leave out parts the job does not touch. ` +
     `Say whether the job changes online play, sign-in or saved data, which waits for an owner. Change no files yourself.`,
@@ -123,7 +124,8 @@ for (const t of tasks) {
 
 const build = t =>
   agent(
-    `You are a specialist on a team working on the game "${game}", in the seat "${t.seat}" for the part "${t.part}". ` +
+    `You are the team member "${t.seat}" on the team working on the game "${game}", for the part "${t.part}". ` +
+      `Your entry under "The team" in ${team} is your brief: it names your files, your skills, who you answer to and what done means. ` +
       `If your seat is the game itself, read .claude/agents/${game}.md and act as it; otherwise read .claude/agents/builder.md and act as it. ${rules}\n\n` +
       `The whole job: ${job}\n\nYour task (${t.id}): ${t.todo}\n\nDone means: ${t.done}\n\n` +
       `Edit only these files: ${(t.files || []).join(', ') || '(none listed: ask for nothing, change nothing, and say so)'}. ` +
@@ -195,7 +197,7 @@ while (result && !result.passed && Array.isArray(result.faults) && result.faults
   log(`Fix round ${fixes}: ${again.length} task(s) sent back.`)
   for (const t of again) {
     const fixed = await agent(
-      `You are a specialist on a team working on the game "${game}", in the seat "${t.seat}". ` +
+      `You are the team member "${t.seat}" on the team working on the game "${game}"; your entry under "The team" in ${team} is your brief. ` +
         `If your seat is the game itself, read .claude/agents/${game}.md and act as it; otherwise read .claude/agents/builder.md and act as it. ${rules}\n\n` +
         `Your task (${t.id}) was: ${t.todo}\n\nThe quality lead found these faults in it:\n${JSON.stringify(byTask[t.id], null, 1)}\n\n` +
         `Fix them, editing only these files: ${(t.files || []).join(', ')}. Test the fix, then report.`,

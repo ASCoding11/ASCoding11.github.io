@@ -23,22 +23,49 @@ Nearly all of it is one file, so two agents can't edit at once: the build lead g
 - **Up to four** for everything else, with up to three checkers.
 - A small fix, a text change or a question gets no team: `slither-snake` alone.
 
-## The seats
+## The team
 
-| Seat | Agent | Model | Takes |
-|---|---|---|---|
-| Build lead | `build-lead` | Opus | the plan, who owns which file, whether a part is good enough to hand on |
-| Quality lead | `quality-lead` | Fable | how it is tested, measuring before anything changes, whether it passes |
-| Design lead | `design-lead` | Opus | the look, the feel, the levels and the words, when the job changes them |
-| The game | `slither-snake` | Sonnet | rules and structure, and every part without a seat of its own |
-| Online play | `builder` | Sonnet | online play |
-| Bots | `builder` | Sonnet | computer-controlled characters |
-| First-time player | `builder` | Sonnet | plays it as a beginner on a phone and a laptop, without having seen the work |
-| Reviewer | `reviewer` | Opus | reads the finished change fresh, last, and changes nothing |
+7 members, in three levels. The director is the main session; the members below are launched from the agents named, each with its entry here as its brief. Leave a seat empty when the job doesn't touch its part.
 
-For a job of four, keep the build lead, the quality lead, `slither-snake` and the reviewer; the design lead takes the reviewer's seat when looks, levels or words are the main thing.
+```
+Director (the main session)
+├─ Build lead: The game, Online play, Bots
+└─ Quality lead: First-time player, Reviewer, checkers
+```
 
-Checkers (`checker`, Haiku) carry out checks a lead designed: every new line has its Spanish; the notes and `README.md` match the change; the rules in `CLAUDE.md` are kept.
+**Build lead** (`build-lead`, Opus; answers to the director)
+- Plans the job, gives each file one owner, checks each part and hands the whole to the quality lead.
+- Nearly everything is in `index.html`, so it sets the order builders take the file in, or gives each a worktree.
+
+**Quality lead** (`quality-lead`, Fable; answers to the director, never the build lead)
+- Decides what proves the job, measures the game before anything changes, and says whether it passes.
+- The game has no tests yet, so the first thing it writes is one.
+
+**The game** (`slither-snake`, Sonnet; answers to the build lead)
+- Files: `index.html`, `wardrobe.js`.
+- Takes the rules and structure, and the parts without a seat of their own: shop, locker and looks players pick; sound and music; controls, screens and phones; looks.
+- Done means: the job works, and every storage path, room prefix and saved-data format is as it was.
+
+**Online play** (`builder`, Sonnet; answers to the build lead)
+- Files: `index.html`, in turn with the others.
+- Done means: two windows in one private room stay in step, a guest joining late sees the same match, and what is sent keeps the form older pages expect. It waits for an owner before merging.
+
+**Bots** (`builder`, Sonnet; answers to the build lead)
+- Files: `index.html`, in turn with the others.
+- Skills: `game-ai`, `ai-behavior-trees-utility-ai`.
+- Done means: they know only what a player in their place could know, stay beatable, and Easy has not got harder.
+
+**First-time player** (`builder`, Sonnet; answers to the quality lead)
+- Has not seen the work. Plays the finished game as a beginner on a phone and on a laptop and says where it is confusing, unfair or broken. Changes no files.
+
+**Reviewer** (`reviewer`, Opus; answers to the quality lead)
+- Has not seen the work. Reads the finished change last, against `CLAUDE.md` and this plan, and changes nothing.
+
+**Checkers** (`checker`, Haiku; answer to the quality lead): up to ten, started only for a check that is needed. They carry out checks a lead designed and never decide whether something passed: every new line has its Spanish; the notes and `README.md` match the change; the rules in `CLAUDE.md` are kept.
+
+**For a job of four,** keep the build lead, the quality lead, `slither-snake` and the reviewer; the design lead takes the reviewer's place when looks, levels or words are the main thing.
+
+Each specialist is scored out of 100 by its own lead once its work is checked, and the lowest is cut at each review, as the `agent-team` skill says.
 
 ## How to check it
 
