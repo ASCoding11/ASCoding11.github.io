@@ -418,7 +418,8 @@ body.touch #spec{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
       <div class="setting"><span>Screen</span><button class="btn sm" id="fsBtn" type="button">Full screen</button></div>
       <div class="setting"><span>Language</span><div data-lang-toggle></div></div>
       <div class="setting" id="perkRow" hidden title="Every height reward in Gear for free. Off: earn them by climbing, like everyone else."><span>Owner perks</span><div class="seg" id="perkSeg"><button type="button" data-v="1">On</button><button type="button" data-v="0">Off</button></div></div>
-      <div class="row" style="margin-top:18px;justify-content:flex-end"><button class="btn go" id="setDone" type="button">Done</button></div>
+      <p class="note" style="margin-top:14px;font-size:12px">The climbers move like real people: motion capture from Microsoft Rocketbox, Quaternius, the CMU Graphics Lab (mocap.cs.cmu.edu) and the 100STYLE dataset by Ian Mason.</p>
+      <div class="row" style="margin-top:14px;justify-content:flex-end"><button class="btn go" id="setDone" type="button">Done</button></div>
     </div>
   </section>
 
@@ -458,6 +459,7 @@ body.touch #spec{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
 <script src="../scenery.js"></script>
 <script src="pieces.js"></script>
 <script src="climber.js"></script>
+<script src="moves.js"></script>
 <script src="../keybinds.js"></script>
 <script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
 <script src="../netsmooth.js"></script>
@@ -2900,34 +2902,9 @@ function makeAvatar(color){
 // free what one climber's shadow or name tag made (figures share their shapes, which stay)
 function freeMesh(m){if(!m)return;if(m.material.map&&m.material.map!==shadowTex)m.material.map.dispose();m.material.dispose();if(m.geometry&&!m.isSprite)m.geometry.dispose()}
 function setAvatarColor(A,color){A.color=color;const g=CLIMB.everyday(color);for(const m of A.skin)m.geometry=g[m.userData.bone].lam}
-const POSE_KEYS=['ln','bk','hy','sp','sz','nk','aLx','aLz','eL','aRx','aRz','eR','lLx','kL','lRx','kR','lLz','lRz'];
-// st: {spd, gnd, vy, landT, impact, stun, mantle, slide, sprint, t}
-function poseAvatar(A,st,dt){
-  const T={ln:st.lean||0,bk:st.bank||0,hy:0,sp:0,sz:0,nk:0,aLx:0,aLz:.12,eL:-.25,aRx:0,aRz:-.12,eR:-.25,lLx:0,kL:.05,lRx:0,kR:.05,lLz:0,lRz:0};
-  const t=st.t,spd=st.spd;
-  if(st.climb){const s=Math.sin(t*7);T.aLx=-2.6+s*.4;T.aRx=-2.6-s*.4;T.eL=T.eR=-.55;T.lLx=-.9+s*.45;T.lRx=-.9-s*.45;T.kL=1.5-s*.35;T.kR=1.5+s*.35;T.sp=.12;T.nk=-.35;T.hy=-.04}   // up a ladder
-  else if(st.mantle){T.aLx=T.aRx=-2.7;T.eL=T.eR=-.5;T.lLx=-1.1;T.kL=1.4;T.lRx=-.4;T.kR=.9;T.sp=.35;T.hy=-.05}
-  else if(st.slide){T.hy=-.3;T.sp=-.25;T.lLx=-.9;T.kL=1.5;T.lRx=.3;T.kR=1;T.aLz=1.1;T.aRz=-1.1;T.aLx=-.4;T.aRx=-.4}
-  else if(!st.gnd){
-    // a jump in three parts: off the back foot with the arms thrown up, gathered up at the top, then the legs reach
-    // down for the landing with the arms out
-    if(st.vy>.5){const k=clamp(st.vy/C.JUMP,0,1);T.lLx=-1.15*k-.75*(1-k);T.kL=1.45*k+1.15*(1-k);T.lRx=.62*k-.3*(1-k);T.kR=.12*k+1.05*(1-k);T.aLx=-2.5*k-.9*(1-k);T.aRx=-1.9*k-.7*(1-k);T.aLz=.2+.35*(1-k);T.aRz=-.2-.35*(1-k);T.eL=T.eR=-.35-.35*(1-k);T.sp=.16-.08*k;T.nk=-.18*k}
-    else if(st.vy>-10){const q=clamp(-st.vy/8,0,1);T.lLx=-.75+.1*q;T.kL=1.15-.95*q;T.lRx=-.3+.45*q;T.kR=1.05-.7*q;T.aLx=-.9+.7*q;T.aRx=-.7+.6*q;T.aLz=.7+.8*q;T.aRz=-.7-.8*q;T.eL=T.eR=-.7+.4*q;T.sp=.16+.08*q;T.nk=.22*q}
-    else{const w=Math.sin(t*14),w2=Math.cos(t*11);T.aLx=-2.3+w*.5;T.aRx=-2.3-w*.5;T.aLz=1+w2*.3;T.aRz=-1-w2*.3;T.eL=T.eR=-.6;T.lLx=-.5+w*.35;T.lRx=.2-w*.35;T.kL=.7;T.kR=.9;T.lLz=.18;T.lRz=-.18;T.sp=-.15}
-  }else if(st.stun>0){const k=clamp(st.stun/.6,0,1);T.hy=-.42*k;T.sp=.7*k;T.lLx=-1.2*k;T.kL=2*k;T.lRx=-.7*k;T.kR=1.7*k;T.aLx=-1.2*k;T.aRx=-1.3*k;T.eL=T.eR=-.3;T.nk=-.3*k}
-  else if(spd>.35){
-    const run=st.sprint&&spd>C.WALK+.3,amp=run?1.05:.55+spd*.06,s=Math.sin(A.ph),c=Math.cos(A.ph);
-    T.lLx=s*amp;T.lRx=-s*amp;T.kL=(c>0?c*1.4:.15)*(run?1.1:.8)+.1;T.kR=(c<0?-c*1.4:.15)*(run?1.1:.8)+.1;
-    T.aLx=-s*amp*.9;T.aRx=s*amp*.9;T.eL=T.eR=run?-1.4:-.55;T.sp=run?.32:.08;T.hy=-Math.abs(c)*(run?.06:.035)+(run?-.03:0);T.nk=run?-.2:-.04;
-  }else{const b=Math.sin(t*1.8);T.sp=.02+b*.012;T.aLz=.12+b*.02;T.aRz=-.12-b*.02;T.nk=Math.sin(t*.37)*.08}
-  if(st.gnd&&st.landT<.22&&!st.stun){const k=(1-st.landT/.22)*clamp(st.impact/14,0,1);T.hy-=.22*k;T.kL+=.9*k;T.kR+=.9*k;T.lLx-=.45*k;T.lRx-=.45*k;T.sp+=.25*k}
-  const k=1-Math.exp(-dt*(st.gnd?16:14)),cu=A.cur;
-  for(const key of POSE_KEYS){const v=cu[key]==null?T[key]:cu[key];cu[key]=v+(T[key]-v)*k}
-  A.body.rotation.x=cu.ln;A.body.rotation.z=cu.bk;
-  A.hips.position.y=.88+cu.hy;A.spine.rotation.x=cu.sp;A.neck.rotation.x=cu.nk;
-  A.aL.rotation.set(cu.aLx,0,cu.aLz);A.aR.rotation.set(cu.aRx,0,cu.aRz);A.eL.rotation.x=cu.eL;A.eR.rotation.x=cu.eR;
-  A.lL.rotation.set(cu.lLx,0,cu.lLz);A.lR.rotation.set(cu.lRx,0,cu.lRz);A.kL.rotation.x=cu.kL;A.kR.rotation.x=cu.kR;
-}
+const MOVES=UpMoves({C});   // moves.js: how a climber moves
+// st: {spd, gnd, vy, landT, impact, stun, mantle, slide, sprint, t, lean, bank}. Says how many times a foot came down
+function poseAvatar(A,st,dt){return MOVES.go(A,st,dt)}
 // a soft round shadow under each climber, on whatever is below them. Yours has a pale rim while you're in the air: the
 // shadow is how you judge a landing, and on the dark stone past the gate a dark spot alone couldn't be seen.
 const shadowTex=(()=>{const c=cnv(64,64),x=c.getContext('2d'),g=x.createRadialGradient(32,32,2,32,32,30);g.addColorStop(0,'rgba(0,0,0,.55)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
@@ -2949,7 +2926,7 @@ function makeTag(name,color){
 // =====================================================================
 //  Game state
 // =====================================================================
-const G={mode:'menu',paused:false,winShown:false,spec:null,hold:0,lastSave:0,shake:0,net:false,bot:null,stepDist:0,lastZone:0,pbShown:false,slow:0,timeScale:1};
+const G={mode:'menu',paused:false,winShown:false,spec:null,hold:0,lastSave:0,shake:0,net:false,bot:null,lastZone:0,pbShown:false,slow:0,timeScale:1};
 const START=PATH[0];
 let me=U.Body(START.x,START.y1,START.z);me.gnd=START;me.yaw=Math.PI/2;
 // run.mile: the run clock when you passed the old summit (0 until then); run.fin: when you reached the Crown.
@@ -3649,8 +3626,6 @@ function stepOnce(){
   runTick(C.DT);
   if(me.y>run.maxY)run.maxY=me.y;
   for(const e of W.ev)onEvent(e);
-  // footsteps
-  if(me.gnd&&!me.mantle){const s=Math.hypot(me.vx,me.vz)*C.DT;G.stepDist+=s;const stride=inp.sprint&&Math.hypot(me.vx,me.vz)>C.WALK+.2?1.05:.78;if(G.stepDist>stride){G.stepDist=0;sfx('step',me.gnd.surf,clamp(Math.hypot(me.vx,me.vz)/6,.4,1))}}
   if(ride){}   // on a ride the plan says which way you face (in first person you can still look around)
   else if(fpOn()&&!me.mantle&&!G.bot){me.yaw=camYaw;me.yawWant=camYaw}   // first person: you face where you look
   else if(me.yawWant!=null&&!me.mantle&&(me.gnd||Math.hypot(me.vx,me.vz)>.5)){me.yaw+=angDiff(me.yawWant,me.yaw)*(1-Math.exp(-C.DT*(me.gnd?14:5)))}
@@ -3941,17 +3916,16 @@ function updateOthers(dt){
   for(const [id,o] of others){
     if(G.fakeNet){o.seen=now;o.ts=Net.now()}
     if(!o.live()){if(now-o.seen>LIVE_MS*1.5)dropOther(id);else{o.av.root.visible=o.tag.visible=o.sh.visible=false}continue}
-    const e=o.ent,bx=e.x,bz=e.z;
+    const e=o.ent,bx=e.x,by=e.y,bz=e.z;
     if(o.snaps&&o.snaps.length&&!G.fakeNet){NetSmooth.sample(o.snaps,o.lag.time(Net.now()),_rs,['x','y','z'],['h']);e.x=_rs.x;e.y=_rs.y;e.z=_rs.z;e.yaw=_rs.h}
     else{
       if(Math.hypot(e.tx-e.x,e.ty-e.y,e.tz-e.z)>25){e.x=e.tx;e.y=e.ty;e.z=e.tz}else{e.x+=(e.tx-e.x)*k;e.y+=(e.ty-e.y)*k;e.z+=(e.tz-e.z)*k}
       e.yaw+=angDiff(e.tyaw,e.yaw)*k;
-    }e.spd=lerp(e.spd,Math.hypot(e.x-bx,e.z-bz)/Math.max(dt,1e-3),.2);
+    }e.spd=lerp(e.spd,Math.hypot(e.x-bx,e.z-bz)/Math.max(dt,1e-3),.2);e.vy=lerp(e.vy||0,(e.y-by)/Math.max(dt,1e-3),.3);
     // only climbers on the side of the gate being drawn (their dot on the height bar stays either way)
     if(U.dimAt(e.y)!==VD){o.av.root.visible=o.tag.visible=o.sh.visible=false;continue}
-    const A=ANIM[e.a]||ANIM[0];const st={spd:A.spd!=null?(A.gnd?Math.max(A.spd*.5,e.spd):0):0,gnd:!!A.gnd||A.stun,vy:A.vy||0,landT:9,impact:0,stun:A.stun||0,mantle:!!A.mantle,slide:!!A.slide,sprint:!!A.sprint,climb:!!A.climb,t};
+    const A=ANIM[e.a]||ANIM[0];const st={spd:A.spd!=null?(A.gnd?Math.max(A.spd*.5,e.spd):0):0,gnd:!!A.gnd||A.stun,vy:A.gnd||A.tumble||A.vy<-9?A.vy||0:A.vy>0?clamp(e.vy,1,C.JUMP):clamp(e.vy,-9,-.5),landT:9,impact:0,stun:A.stun||0,mantle:!!A.mantle,slide:!!A.slide,sprint:!!A.sprint,climb:!!A.climb,t};
     if(st.gnd&&e.spd>1){const w=clamp(-angDiff(e.yaw,o.yw==null?e.yaw:o.yw)/Math.max(dt,1e-3)*e.spd*.012,-.2,.2);o.bk=(o.bk||0)+(w-(o.bk||0))*(1-Math.exp(-dt*9));st.bank=o.bk}else o.bk=0;o.yw=e.yaw;
-    o.av.ph+=dt*e.spd*(st.sprint?1.35:1.9);
     poseAvatar(o.av,st,dt);
     if(A.tumble){o.tum=(o.tum||0)+dt*3.4;setTumble(o.av,o.tum)}else if(o.tum){o.tum=0;setTumble(o.av,0)}
     o.av.root.position.set(e.x,e.y,e.z);o.av.root.rotation.y=e.yaw;o.av.root.visible=true;
@@ -4182,7 +4156,8 @@ function tick(dt){
   // leaning into it: forward as you speed up, back as you stop, over to the inside of a turn (only how it looks)
   {const L=bodyLean,q=1-Math.exp(-ds*9),d=Math.max(ds,1e-3),go=me.gnd&&!me.slide&&!me.stun&&!me.mantle&&!ride;
     L.f+=((go?clamp((st.spd-L.v)/d*.012,-.16,.16):0)-L.f)*q;L.b+=((go&&st.spd>1?clamp(-angDiff(me.yaw,L.y)/d*st.spd*.012,-.2,.2):0)-L.b)*q;L.v=st.spd;L.y=me.yaw;st.lean=L.f;st.bank=L.b}
-  myAv.ph+=ds*st.spd*(st.sprint?1.35:1.9);poseAvatar(myAv,st,ds);setTumble(myAv,tumbleAngle());myAv.root.position.set(vp.x,vp.y,vp.z);myAv.root.rotation.y=me.yaw;
+  if(poseAvatar(myAv,st,ds)&&!ride)sfx('step',me.gnd&&me.gnd.surf,clamp(st.spd/6,.4,1));   // a step is heard as the foot lands
+  setTumble(myAv,tumbleAngle());myAv.root.position.set(vp.x,vp.y,vp.z);myAv.root.rotation.y=me.yaw;
   placeShadow(myShadow,vp.x,vp.y,vp.z);if(ride)myShadow.visible=false;placeRim(myRim,myShadow,vp.y,!me.gnd&&!me.mantle&&!ride&&G.mode==='play'&&!G.spec,ds);
   updateOthers(dt);if(GEAR)GEAR.frame(dt);netTick(dt);updateSecrets(dt);
   slowLook(dt);
