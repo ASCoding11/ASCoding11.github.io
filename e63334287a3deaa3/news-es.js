@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Prompted spots top 50 schools you type in": "Prompted reconoce las 50 mejores universidades al escribirlas",
+    "Prompted": "Prompted",
+    "Open Prompted": "Abrir Prompted",
+    "Type a top 50 school under Add any other school and Prompted offers its ready-made prompts and deadlines, so you don't have to paste them.": "Escribe una de las 50 mejores universidades en «Add any other school» y Prompted te ofrece sus preguntas y fechas límite ya listas, sin tener que pegarlas.",
+    "On a keyboard, saving or adding a school keeps your place in the list.": "Con el teclado, guardar o añadir una universidad mantiene tu lugar en la lista.",
     "Open Canvas Wrapped": "Abrir Canvas Wrapped",
     "Canvas Wrapped tells you when a paste is wrong": "Canvas Wrapped te avisa si pegas algo equivocado",
     "Drop or type the wrong text into the Canvas Wrapped box and it now says what's missing instead of doing nothing.": "Si sueltas o escribes un texto equivocado en el cuadro de Canvas Wrapped, ahora te dice qué falta en vez de no hacer nada.",

@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.30', title: 'Prompted spots top 50 schools you type in', kind: 'fix',
+     tags: ['Prompted'], link: {text: 'Open Prompted', href: '/prompted/'}, items: [
+      'Type a top 50 school under Add any other school and Prompted offers its ready-made prompts and deadlines, so you don\'t have to paste them.',
+      'On a keyboard, saving or adding a school keeps your place in the list.']},
     {date: '2026-12-25', version: '2.233.29', title: 'Canvas Wrapped tells you when a paste is wrong', kind: 'fix',
      link: {text: 'Open Canvas Wrapped', href: '/canvas-wrapped/'}, items: [
       'Drop or type the wrong text into the Canvas Wrapped box and it now says what\'s missing instead of doing nothing.',
