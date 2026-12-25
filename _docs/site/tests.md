@@ -37,7 +37,7 @@ windows join one room, see each other, and notice when one leaves.
 
 **Why they can't pass or fail by luck.** `lib/clock.js` runs in the page before the game does. The game's clock only moves when the test moves
 it, exactly a 60th of a second at a time, however fast or busy the computer is; random numbers come from a fixed seed; the date is always 20
-December 2026, 3 pm in New York; the clock waits for files and pictures that are on their way. 3D drawing is skipped except when a
+December 2026, 3 pm in New York; the clock waits for files and pictures that are on their way, and for a game's background threads. 3D drawing is skipped except when a
 picture is looked at, which is why half a minute of play takes a second or two without a graphics card.
 
 **Nothing real is ever touched.** The browser can't even look up an address outside this machine. Firebase is a stand-in (`lib/fakefire.js` in the
