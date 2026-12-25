@@ -201,6 +201,7 @@ button:disabled{opacity:.45;cursor:default}
 .ab.raise{background:linear-gradient(180deg,#e2bd66,#b98d34);border-color:#f3d48b;color:#2a1b02}
 .ab.raise:hover{background:linear-gradient(180deg,#ebc874,#c59a3e)}
 .ab kbd{font:700 10px var(--f-u);opacity:.55;margin-left:4px}
+@media (hover:none){.ab kbd{display:none}}   /* no keys to press on a phone */
 .sizer{display:flex;gap:6px;align-items:center;width:min(760px,100%);flex-wrap:wrap;justify-content:center}
 .sizer button{height:32px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.05);cursor:pointer;font:700 13px var(--f-u);color:var(--ink-2);white-space:nowrap}
 .sizer button:hover{background:rgba(255,255,255,.12);color:var(--ink)}

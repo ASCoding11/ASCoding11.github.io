@@ -77,6 +77,7 @@ button:disabled{opacity:.45;cursor:default}
 .setting output{min-width:38px;text-align:right;font-variant-numeric:tabular-nums}
 .keys{display:grid;grid-template-columns:1fr 1fr;gap:7px 16px;margin:10px 0 0;font-size:14px}
 .keys div{display:flex;gap:9px;align-items:baseline}
+body:not(.touch) .tOnly,body.touch .kbOnly{display:none!important}   /* the controls list: buttons on a touch screen, keys on a computer */
 .keys dt{font-weight:800;min-width:66px;font-size:12px;background:rgba(255,255,255,.12);border:1px solid var(--line);border-radius:7px;padding:2px 6px;text-align:center;flex:0 0 auto}
 .keys dd{margin:0;color:var(--ink-2)}
 details{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
@@ -331,7 +332,15 @@ body.touch #spec{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
           <p class="note">Up to 12 climbers in a room. Everyone climbs their own run; you see each other and a live board of who's highest. Your own run comes with you.</p>
           <details>
             <summary>How to play</summary>
-            <dl class="keys">
+            <dl class="keys tOnly">
+              <div><dt>Stick</dt><dd>Move</dd></div>
+              <div><dt>Drag</dt><dd>Look around</dd></div>
+              <div><dt>Jump</dt><dd>Jump</dd></div>
+              <div><dt>Sprint</dt><dd>Sprint (jumps farther)</dd></div>
+              <div><dt>Slow</dt><dd>Hold in the air: slow motion</dd></div>
+              <div><dt>❚❚</dt><dd>Pause</dd></div>
+            </dl>
+            <dl class="keys kbOnly">
               <div><dt data-kb="forward left back right" data-kb-short>W A S D</dt><dd>Move</dd></div>
               <div><dt data-kb="jump">Space</dt><dd>Jump</dd></div>
               <div><dt data-kb="sprint">Shift</dt><dd>Sprint (jumps farther)</dd></div>
