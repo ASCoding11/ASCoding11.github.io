@@ -179,6 +179,7 @@
     var all = Object.keys(BODIES).filter(function (n) { return BODIES[n].late && n !== C.first(); }), ny = all.filter(function (n) { return BODIES[n].ny; }), i, j, x, P = [];
     for (i = ny.length - 1; i > 0; i--) { j = Math.random() * (i + 1) | 0; x = ny[i]; ny[i] = ny[j]; ny[j] = x; }
     ny.length = Math.min(ny.length, Math.max(0, ((RP.Squeeze && RP.Squeeze.can() ? RP.touch ? PHONE : ROOMY : ROOM)[RP.R.qname] || 22) - FIRST.length)); if (C.only) ny = C.only.filter(function (n) { return BODIES[n] && BODIES[n].ny && BODIES[n].late; });
+    C.coming = ny.slice();      // (js/crowd.js keeps room for these, not for all 44)
     function put(n, rank) { P.push(RP.sys.later('people:' + n, function () { return C.fetch(n).catch(function (e) { C.info.errors.push(n); console.error('[people] ' + n, e); }); }, rank)); }
     P.push(RP.sys.later('moves', function () { return A.more(OWN + 'moves.pack', MOVES_VERSION, true).catch(function (e) { C.info.errors.push(String(e)); }); }, 4));
     ny.forEach(function (n, i) { put(n, i < 6 ? 5 : 20); });

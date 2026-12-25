@@ -135,7 +135,8 @@
     m.customProgramCacheKey = function () { return key; }; if (lit) RP.Chars.lit(m, true); return m;
   }
   function build() {
-    var B = RP.Chars.BODIES, kinds = Object.keys(B).filter(function (n) { return B[n].ny || B[n].job || /^patrol/.test(n); }), low = !RP.R.q.shadow, nb = Math.min(kinds.length, 64), i;
+    // Room for the bodies that come here (a phone fetches ten of the 44, by chance which), for the patrol and the doormen, and for six that missions may bring: room for all was 6 MB too much here, and again on the card
+    var B = RP.Chars.BODIES, soon = RP.Chars.coming, kinds = Object.keys(B).filter(function (n) { return B[n].ny && (!B[n].late || !soon || soon.indexOf(n) >= 0) || /^(patrol|door)/.test(n); }), low = !RP.R.q.shadow, nb = Math.min(kinds.length + 6, 64), i;
     ['m', 'f'].forEach(function (s) { for (var a in ACTS) { ROW[s + a] = rows; rows += ACTS[a] + 1; } });
     bones = new T.DataTexture(new Float32Array(NB * 3 * rows * 4), NB * 3, rows, T.RGBAFormat, T.FloatType); bones.needsUpdate = true;
     info = new T.DataTexture(new Float32Array(C.MAX * 4 * 4), C.MAX, 4, T.RGBAFormat, T.FloatType); info.needsUpdate = true;
