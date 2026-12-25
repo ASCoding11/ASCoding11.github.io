@@ -7,6 +7,12 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Blockstorm: play with a controller": "Blockstorm: juega con un control",
+    "Blockstorm": "Blockstorm",
+    "Plug in an Xbox, PlayStation or Nintendo controller and play, menus included": "Conecta un control de Xbox, PlayStation o Nintendo y juega, también en los menús",
+    "The pause menu lists every button by the name on your own controller": "El menú de pausa muestra cada botón con el nombre que lleva en tu control",
+    "On phones, a thumb that lands just beside the stick still moves you": "En el móvil, un pulgar que cae justo al lado de la palanca también te mueve",
+    "Keys no longer stick after a Cmd shortcut on a Mac": "Las teclas ya no se quedan pulsadas después de un atajo con Cmd en un Mac",
     "Pitchside: How to play now names the phone buttons": "Pitchside: Cómo jugar ahora nombra los botones del móvil",
     "Pitchside": "Pitchside",
     "On a phone, How to play explains PASS, THRU, SHOOT and the rest instead of keyboard keys.": "En el móvil, Cómo jugar explica PASS, THRU, SHOOT y los demás botones en lugar de las teclas.",
