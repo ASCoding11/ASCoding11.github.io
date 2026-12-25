@@ -107,10 +107,10 @@ function* levelIn(w,opt){
     var hole=new THREE.Mesh(new THREE.PlaneGeometry(h*2,h*2),new THREE.MeshBasicMaterial({color:0x050607}));hole.rotation.x=-Math.PI/2;hole.position.set(d.x,gy+0.012,d.z);grp.add(hole);
     var sw=new THREE.Mesh(new THREE.RingGeometry(0.08,1.05,28,1),new THREE.MeshBasicMaterial({map:swirlTex,transparent:true,opacity:0,depthWrite:false}));sw.rotation.x=-Math.PI/2;sw.position.set(d.x,gy,d.z);sw.renderOrder=6;grp.add(sw);return{d:d,sw:sw,gy:gy}});
   // the enamel plates by a valve, each on a backing board with a screw at either end
-  w.signs.forEach(function(s){var y=w.groundAt(s.x,s.z)+s.y,tx=-s.nz,tz=s.nx,m=new THREE.Mesh(new THREE.PlaneGeometry(0.62,0.155),new THREE.MeshBasicMaterial({map:signTex(s.text)}));m.position.set(s.x+s.nx*0.028,y,s.z+s.nz*0.028);m.rotation.y=Math.atan2(s.nx,s.nz);grp.add(m);
+  w.signs.forEach(function(s){var y=w.groundAt(s.x,s.z)+s.y,tx=-s.nz,tz=s.nx,m=new THREE.Mesh(new THREE.PlaneGeometry(0.62,0.155),new THREE.MeshBasicMaterial({map:signTex(opt.T(s.text))}));m.position.set(s.x+s.nx*0.028,y,s.z+s.nz*0.028);m.rotation.y=Math.atan2(s.nx,s.nz);grp.add(m);
     P.box(s.x-tx*0.325-s.nx*0.01,y-0.092,s.z-tz*0.325-s.nz*0.01,s.x+tx*0.325+s.nx*0.024,y+0.092,s.z+tz*0.325+s.nz*0.024,0x2b2f33)});
   yield;L.story=w.def.look?w.def.look(L,w,HELP,B,grp,opt)||null:null;yield;   // a story job draws its own things (and may return {update(dt,time,api)})
-  (B.signs||[]).forEach(function(s){var m=new THREE.Mesh(new THREE.PlaneGeometry(s.w,s.h),new THREE.MeshBasicMaterial({map:nameTex(s.t,s.bg)}));m.position.set(s.x,s.y,s.z);m.rotation.y=s.ry;grp.add(m)});
+  (B.signs||[]).forEach(function(s){var m=new THREE.Mesh(new THREE.PlaneGeometry(s.w,s.h),new THREE.MeshBasicMaterial({map:nameTex(opt.T(s.t),s.bg)}));m.position.set(s.x,s.y,s.z);m.rotation.y=s.ry;grp.add(m)});
   // everything solid is one mesh; the windows and the leaves are one each
   var sm=KIT.merge([B.brick,B.wood,B.roof,B.plain,B.glass],MT.plain);if(sm)grp.add(sm);yield;
   var wn=B.win.mesh(MT.win);if(wn){wn.castShadow=false;grp.add(wn)}var lf=B.leaf.mesh(MT.leaf);if(lf)grp.add(lf);
