@@ -31,6 +31,7 @@ at a time runs on a machine, whoever starts it; `SLOTS=3` allows three (about wh
 - `games.mjs`: every game with rooms: prefix, most players, relay or Firebase, its test hook, its join boxes, and where its page keeps the other players.
   **A new online game adds its line here**, and nothing else, to get all the steps of `run.mjs`.
 - `play.mjs`: open, join, `view(p)` (who this page thinks is there and who runs the round), `says(p)` (messages on the screen), `nodes()` (the room's players).
+  `p.line.docs` counts the Firestore documents a player has read; `tests/other.mjs` covers the games without rooms (Hype Cycle Exchange, Boxed, Trivium).
 - `run.mjs`: the steps. It says FAULTS and what they were, or FINE, and notes how long things took and how much was sent.
 - `test.mjs` and `tests/`: the tests. Test through the page and the room, never through a function on its own: these faults live in between.
 - `rules.json` and `firestore.rules`: **our own guess at the security rules**, written from the notes and the games. The live rules are only in the Firebase
