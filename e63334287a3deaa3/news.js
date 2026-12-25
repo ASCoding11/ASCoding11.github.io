@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.230.2', title: 'Boxed: the menu keeps up with you', kind: 'fix',
+     tags: ['Boxed'], items: [
+      'Change the topics or difficulty during Practice, and the menu shows your new choice when you go back.']},
     {date: '2026-12-24', version: '2.230.1', title: 'Long Hunt: from the menu to the hide much faster', kind: 'fix',
      tags: ['Long Hunt'], items: [
       'The menu opens in about a third of the time it took on a slow phone.',

@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Boxed: the menu keeps up with you": "Boxed: el menú te sigue el ritmo",
+    "Boxed": "Boxed",
+    "Change the topics or difficulty during Practice, and the menu shows your new choice when you go back.": "Cambia los temas o la dificultad durante la práctica y el menú muestra tu nueva elección cuando vuelves.",
     "Long Hunt: from the menu to the hide much faster": "Long Hunt: del menú al puesto mucho más rápido",
     "Long Hunt": "Long Hunt",
     "The menu opens in about a third of the time it took on a slow phone.": "El menú se abre en un tercio del tiempo que tardaba en un teléfono lento.",
