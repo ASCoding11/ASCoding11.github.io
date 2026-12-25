@@ -541,7 +541,8 @@
     g.fill(); g.lineWidth = 4; g.strokeStyle = A.INK; g.stroke();
     var R = A.rnd(i * 31 + m * 7 + 5);
     for (var k = 0; k < 6; k++) {
-      var ox = FACE + 18 + R() * 46, oy = y0 + 36 + R() * 100, os = 18 + R() * 10;
+      // (two by two under the shaft's number and its share, which stand in the face's top corner)
+      var ox = FACE + 13 + (k % 2) * 31 + R() * 10, oy = y0 + 86 + (k >> 1) * 23 + R() * 8, os = 18 + R() * 8;
       A.ore(g, oi, ox, oy, os, ore);
       if (gfx() !== 'low' && Math.sin(tNow * 2 + k * 1.7 + i) > 0.92) A.star4(g, ox + 6, oy - 6, 6, '#fff');
     }
@@ -595,8 +596,8 @@
     g.restore();
     addHit(bx - 6, by - 6, UPB.w + 12, UPB.h + 14, function () { openPanel(m, 'shaft', i); }, 2);
     // shaft number, and its share of what this mine digs (the newest shaft takes nearly all of it)
-    A.text(g, '#' + (i + 1), WW - 24, y0 + 36, 17, '#ffe14a');
-    if (M.shafts.length > 1) A.text(g, pctTx(shr), WW - 27, y0 + 56, 13, shr >= 0.5 ? '#ffe14a' : shr >= 0.1 ? '#fff' : '#cfc5df');
+    A.text(g, '#' + (i + 1), WW - 14, y0 + 38, 21, '#ffe14a', 'right');
+    if (M.shafts.length > 1) A.text(g, pctTx(shr), WW - 14, y0 + 61, 20, shr >= 0.5 ? '#ffe14a' : shr >= 0.1 ? '#fff' : '#cfc5df', 'right');
     // manager slot
     drawMgrSlot(m, 'shaft', i, MGR.x, y0 + MGR.y);
     // power on: glow
