@@ -52,6 +52,21 @@ export default {
     'a ring marks where you are over the ground, only while you are in the air': async t => {
       await climb(t); t.check(await t.eval(() => !__up.myRim.visible), 'a ring while standing'); await t.key(' ', 250); t.check(await t.eval(() => __up.myRim.visible && __up.myRim.material.opacity > 0.3 && Math.abs(__up.myRim.position.y - __up.me.gnd?.y1 || 0) < 1), 'no ring in the air'); await t.run(1600); t.check(await t.eval(() => !!__up.me.gnd && !__up.myRim.visible), 'the ring stayed after landing');
     },
+    // how a climber looks is drawn from moves.js; this plays it at every speed and watches the shoes
+    'running shoes grip the ground, and every step is heard as a foot lands': async t => {
+      const r = await t.eval(() => { const S = __up, V = new (S.camera.position.constructor)(), out = [], sole = [[-0.455, -0.085], [-0.455, 0.12], [-0.44, 0.184]];
+        for (const spd of [1.4, 2.5, 4.6, 6, 7.4]) { const A = S.makeAvatar('#3aa0ff'); let z = 0, slid = 0, n = 0, low = 0, steps = 0, was = null; for (let i = 0; i < 300; i++) {
+          steps += S.poseAvatar(A, { spd, sprint: spd > 5, gnd: true, vy: 0, landT: 9, impact: 0, stun: 0, t: i / 60 }, 1 / 60); z += spd / 60; A.root.position.set(0, 0, z); A.root.updateMatrixWorld(true); const now = []; for (const k of ['kL', 'kR']) for (const q of sole) { A[k].localToWorld(V.set(0, q[0], q[1])); now.push([V.y, V.z]); }
+          if (i > 60) { const lo = Math.min(...now.map(v => v[0])); low = Math.min(low, lo); now.forEach((v, j) => { if (v[0] === lo && lo < 0.012 && was[j][0] < 0.012) { slid += Math.abs(v[1] - was[j][1]) * 100; n++; } }); } was = now; } out.push([spd, slid / n, low * 100, steps / 5, n]); } return out; });
+      for (const [spd, slid, low, steps, n] of r) { t.check(n > 30 && slid < 1.5, `at ${spd} m/s the shoe on the ground slides ${slid.toFixed(1)} cm a frame`); t.check(low > -1, `at ${spd} m/s a shoe goes ${(-low).toFixed(1)} cm into the ground`); t.check(steps > 1.5 && steps < 3.6, `at ${spd} m/s ${steps.toFixed(1)} steps a second`); }
+    },
+    'a run turns into a leap, a landing and a run again without a jerk': async t => {
+      const r = await t.eval(() => { const S = __up, A = S.makeAvatar('#3aa0ff'), J = ['hips', 'spine', 'neck', 'aL', 'eL', 'aR', 'eR', 'lL', 'kL', 'lR', 'kR']; let was = null, worst = [0], bad = 0; const f = (s, dt) => { S.poseAvatar(A, Object.assign({ spd: 0, gnd: true, vy: 0, landT: 9, impact: 0, stun: 0, t }, s), dt); const now = J.map(n => A[n].quaternion.clone()); if (was) now.forEach((q, i) => { const a = 2 * Math.acos(Math.min(1, Math.abs(q.dot(was[i])))) / dt / 60 * 57.3; if (a > worst[0]) worst = [a, J[i], t]; }); if (!now.every(q => Number.isFinite(q.x + q.w)) || !Number.isFinite(A.hips.position.y)) bad++; was = now; };
+        let t = 0; const play = (sec, s) => { for (let i = 0; i < sec * 60; i++) { t += 1 / 60; f(s(i / 60), 1 / 60); } };
+        play(1, () => ({})); for (let k = 0; k < 9; k++) { play(0.5 + k * 0.07, u => ({ spd: k ? 4.6 : Math.min(4.6, u * 40) })); play(0.72, u => ({ spd: 4.6, gnd: false, vy: 9.4 - 26 * u })); play(0.3, u => ({ spd: 4.6, landT: u, impact: 9.4 })); }
+        play(1.2, u => ({ gnd: false, vy: -26 * u })); play(0.6, u => ({ stun: 0.6 - u, landT: u, impact: 30 })); play(0.3, () => ({ gnd: false, vy: 4 })); play(0.34, () => ({ mantle: true })); play(0.5, () => ({ slide: true })); play(1, () => ({})); return [...worst, bad]; });
+      t.same(r[3], 0, 'broken poses'); t.check(r[0] < 45, `the ${r[1]} jumps ${r[0].toFixed(0)} degrees in one frame, ${Number(r[2]).toFixed(2)} s in`);
+    },
     'computers keep their camera': async t => {
       await climb(t); const a = await t.eval(() => [__up.camYaw, __up.camPitch]); await t.key('d', 900); await t.eval(() => { __up.me.y += 50; __up.me.gnd = null; }); await t.run(3000); t.same(await t.eval(() => [__up.camYaw, __up.camPitch]), a, 'where it points'); await t.key('Escape'); await t.press('#setPause'); t.check(!(await t.seen('#folSeg')), 'the phone switch shows in Settings');
     },
@@ -72,6 +87,8 @@ export default {
     { name: 'a thumb on Jump cannot look', find: 'if(far>14)look(', put: 'if(0)look(', test: 'the thumb on Jump can look round while it holds', size: 'phone' },
     { name: 'messages back on the climber', find: 'body.touch #toast{width:32vw}', put: 'body.touch #toast{top:37%;width:42vw}', test: 'big messages stay off the climber, and nothing is on top of anything else', size: 'sideways' },
     { name: 'no ring', find: 'm.visible=k>.02;', put: 'm.visible=false;', test: 'a ring marks where you are over the ground, only while you are in the air' },
+    { name: 'the stride is too short for the speed', file: 'moves.js', find: 'PI2 / far', put: 'PI2 / far * 1.5', test: 'running shoes grip the ground, and every step is heard as a foot lands' },
+    { name: 'moves snap from one to the next', file: 'moves.js', find: 'if (M.fade < 1) {', put: 'if (0) {', test: 'a run turns into a leap, a landing and a run again without a jerk' },
     { name: 'computers get the phone camera', find: 'if(!followOn||!isTouch||', put: 'if(!followOn||', test: 'computers keep their camera' },
     { name: 'a saved climb is thrown away', find: "const s=store.get('run',null);", put: 'const s=null;', test: 'a saved climb carries on, with every record' },
   ],

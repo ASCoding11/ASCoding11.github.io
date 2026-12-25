@@ -33,7 +33,6 @@ surf lifesaving
 Checkers
 Scrabble
 Backgammon
-Hoverboarding
 Fingerboarding
 
 [gem]
@@ -105,7 +104,6 @@ Skysurfing
 Go
 Xiangqi
 Shogi
-Checkers
 Draughts
 Backgammon
 Chess960
@@ -137,7 +135,6 @@ Parallel giant slalom
 Snowboard halfpipe
 Snowboard slopestyle
 Snowboard big air
-Boardercross
 Snowboard racing
 Freeride snowboarding
 Freestyle snowboarding
@@ -198,12 +195,12 @@ longboard
 Extreme ironing
 high diving
 Board breaking
-Hoverboarding
 Balance boarding
 Board sailing
 snow boarding
 dart
 sailboarding
+dive
 
 [drop]
 ladder golf

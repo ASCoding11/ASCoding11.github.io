@@ -1,7 +1,7 @@
 list: commonwealth
 # Curated answers for the list "commonwealth" (bank file l-commonwealth.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
-#   354 | Name a country in the Commonwealth of Nations
+#   354 | Name a country in the Commonwealth (mostly countries that used to be British)
 # One answer per line, in any spelling the list accepts (node tools/curate.js show commonwealth prints them).
 # Then: node tools/curate.js check commonwealth
 
@@ -59,9 +59,6 @@ antigua and barbuda
 nauru
 solomon islands
 
-[lure]
-# None: nothing here is a "clever" pick that a crowd piles onto.
-
 [gem]
 # Real members hardly anyone names: a rich sultanate on Borneo, a Pacific island chain once run jointly by Britain
 # and France, a mountain kingdom inside South Africa, and a French-speaking country that joined in 2022.
@@ -69,10 +66,6 @@ brunei
 vanuatu
 lesotho
 togo
-
-[deep]
-# Nothing to list: the seven members no line above names (Kiribati, Saint Kitts and Nevis, Saint Vincent and the
-# Grenadines, Dominica, Gambia, Eswatini, Gabon) are deep already. With the four gems that is 11 of the 56, a fifth.
 
 [add]
 # Other names for a member the list has: the parts of the United Kingdom (each sends its own team to the
@@ -95,8 +88,37 @@ brunei|brunie|burnei
 gambia|gambiya
 saint kitts and nevis|st kitts & nevis|st kits|saint kits and nevis|st kits and nevis
 saint vincent and the grenadines|st vincent and grenadines|saint vincent and grenadines|svg
-
-[drop]
-# Nothing here came from data.
-
-[show]
+mozambique|mozambeek
+malawi|nyasaland
+lesotho|basutoland|lesutu|losotho|lesothu|leshoto|lesuto
+botswana|bechuanaland
+zambia|northern rhodesia
+tanzania|tanganyika
+namibia|south west africa|southwest africa
+ghana|gold coast|gana|ganha
+belize|british honduras|beleez
+guyana|british guiana
+kiribati|gilbert islands|kirabiti|kiribate
+tuvalu|ellice islands|tuvula
+vanuatu|new hebrides|vanautu
+nauru|naoero|naru
+tonga|friendly islands
+seychelles|seychels|seychelle islands|seychelles islands
+eswatini|eswatine|esuatini
+grenada|granda
+dominica|dominika|domnica|domincia
+saint kitts and nevis|saint kits|kitts and nevis|st kitts nevis|nevis|saint christopher and nevis|st christopher and nevis
+saint vincent and the grenadines|grenadines|st vincent and the granadines|saint vincent and the granadines|saint vincent grenadines|st vincent grenadines
+antigua and barbuda|antigua barbuda
+trinidad and tobago|tobago
+papua new guinea|new guinea
+brunei|bruney|bruni
+australia|down under
+new zealand|n zealand
+united kingdom|n ireland
+south africa|sa
+singapore|singapur
+gabon|gaboon|gabbon
+cameroon|kamerun
+bahamas|bahama islands
+gambia|gambya|gambai

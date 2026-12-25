@@ -35,6 +35,24 @@ Old English sheepdog
 Bulldog
 Weimaraner
 --- 30
+Rhodesian ridgeback
+Afghan hound
+Labradoodle
+Chow Chow
+Belgian Malinois
+Vizsla
+Irish setter
+Airedale terrier
+German shorthaired pointer
+Giant schnauzer
+Samoyed
+Dogue de Bordeaux
+Foxhound
+Coonhound
+Anatolian shepherd
+English setter
+pointer
+Bernedoodle
 
 [gem]
 Leonberger
@@ -48,7 +66,7 @@ Bouvier des Flandres
 
 [add]
 Plott hound
-Bluetick coonhound
+Bluetick coonhound|blue tick hound|blue tick coonhound|bluetick
 Catahoula leopard dog
 Black mouth cur
 Mountain cur
@@ -76,7 +94,6 @@ Wirehaired pointing griffon
 Cesky fousek
 Hungarian wirehaired vizsla
 Braque d'Auvergne
-Braque du Bourbonnais
 Braque francais
 Drentsche patrijshond
 Irish water spaniel
@@ -93,16 +110,10 @@ Grand Gascon-Saintongeois
 Russian hound
 Russian spotted hound
 Finnish hound
-Norwegian hound|dunker
-Schillerstovare
-Smalandsstovare
-Halden hound
-Hygen hound
 English foxhound
-Entlebucher
 Cao de Castro Laboreiro
 Cao Fila de Sao Miguel
-Belgian Tervuren
+Belgian Tervuren|tervuren
 Belgian Laekenois
 Groenendael
 Bouvier des Ardennes
@@ -124,7 +135,7 @@ Mastador
 Golden Pyrenees
 Daniff
 Mastidoodle
-American bully XL|xl bully
+American bully XL|xl bully|american bully|bully xl
 Bull Arab
 Rough collie
 Armenian gampr|gampr
@@ -156,3 +167,82 @@ Dalmadoodle
 Bernese shepherd
 Great Shepherd
 Dane shepherd
+Ibizan hound
+German shepherd|gsd|alsatian|alsation|shepherd|german shepard|german sheperd
+Labrador|chocolate lab|labrador dog
+Golden retriever|retriever
+Scottish deerhound|deerhound
+Afghan hound|afghan
+Bernese mountain dog|mountain dog
+German shorthaired pointer|german pointer
+Pit bull|pitbull terrier|american pit bull terrier|pitbull
+Standard poodle|royal poodle|big poodle
+Goldendoodle|doodle
+Dogue de Bordeaux|dog de bordeaux
+Cane Corso|corso
+Rottweiler|rotwiler|rotweiller
+Saint Bernard|saint bernards
+Doberman|doberman pincher
+Rhodesian ridgeback|rodesian ridgeback
+White Swiss Shepherd Dog|swiss white shepherd
+spinone|spinone italiano
+Shiloh shepherd|shiloh shepherd dog
+Kangal|kangal shepherd dog|sivas kangal dog|kangal dog|turkish kangal
+Caucasian shepherd|caucasian shepherd dog|caucasian mountain dog|caucasian ovcharka|russian bear dog
+Central Asian shepherd|central asian shepherd dog|central asia ovcharka|alabai|cao|turkmen alabai|alabay
+Greater Swiss mountain dog|swiss mountain dog
+Smooth Collie|smooth coated collie
+South Russian Ovcharka|south russian shepherd dog
+Tornjak|bosnian tornjak
+Scotch Collie|scottish collie
+Airedale terrier|airedale|king of terriers|bingley terrier
+Belgian Sheepdog|belgian shepherd|belgian shepherd dog
+
+[drop]
+swiss white shepherd
+spinone italiano
+shiloh shepherd dog
+kangal shepherd dog
+caucasian shepherd dog
+central asian shepherd dog
+turkmen alabai
+swiss mountain dog
+smooth coated collie
+south russian shepherd dog
+bosnian tornjak
+scottish collie
+airedale
+Belgian Malinois|belgian shepherd
+Belgian Malinois|belgian tervuren
+Irish setter|irish red and white setter
+Coonhound|bluetick coonhound
+Coonhound|blue tick hound
+Coonhound|blue tick coonhound
+Goldendoodle|mini goldendoodle
+Bernedoodle|mini bernedoodle
+Australian shepherd|toy australian shepherd
+pyrenean sheepdog
+welsh sheepdog
+cirneco delletna
+stabyhoun
+taiwan dog
+nova scotia duck tolling retriever
+croatian sheepdog
+catalan sheepdog
+polish lowland sheepdog
+canaan dog
+lapponian shepherd
+portuguese sheepdog
+mcnab
+corman shepherd
+basset shepherd
+border sheepdog
+boston boxer
+faux frenchbo bulldog
+golden cocker retriever
+faroese sheepdog
+phu quoc ridgeback
+indian husky
+welsh black and tan sheepdog
+old welsh grey sheepdog
+patagonian sheepdog

@@ -62,18 +62,12 @@ tonga
 lesotho
 solomon islands
 
-[lure]
-# None: the "clever" picks here (Japan, Thailand, Malta, Cyprus) are simply on the said list where they fall.
-
 [gem]
 # Suriname: Dutch-speaking South America, on the left. Samoa: swapped sides in 2009 to match Australia and
 # New Zealand. Bhutan: the Himalayan kingdom follows India.
 suriname
 samoa
 bhutan
-
-[deep]
-# Nothing to list: the eight others named at the top were hand-written as rare, so they are deep already.
 
 [add]
 # The four countries of the United Kingdom, and short, local and older names. (Not "Barbuda" on its own: with
@@ -104,7 +98,31 @@ tuvalu|tuvulu|tuvalo
 bhutan|bhuttan|buhtan|bootan
 samoa|somoa
 eswatini|eswatani|kingdom of eswatini
-
-[drop]
-
-[show]
+Cook Islands|cook island
+Niue|niue island
+mozambique|mozambeek
+malawi|nyasaland
+lesotho|basutoland|lesutu
+botswana|bechuanaland
+zambia|northern rhodesia
+zimbabwe|southern rhodesia|simbabwe
+tanzania|tanganyika
+namibia|south west africa|southwest africa
+guyana|british guiana
+suriname|dutch guiana|surrinam|surinaam
+kiribati|gilbert islands|kirabiti|kiribate|kirabas|kirribati
+tuvalu|ellice islands|tuvula|tavalu|tovalu
+nauru|naoero|nauro
+tonga|friendly islands
+samoa|sammoa
+seychelles|seychels|seychelle islands|seychelles islands
+eswatini|eswatine|eswantini|esuatini
+grenada|granda
+dominica|domenica|dominika|dominca|domnica|domincia
+saint kitts and nevis|saint kits and nevis|st kits and nevis|st kits|saint kits|kitts and nevis|st kitts nevis
+saint vincent and the grenadines|grenadines|st vincent and the granadines|saint vincent and the granadines|saint vincent grenadines|st vincent grenadines
+antigua and barbuda|antigua barbuda
+bhutan|bhutaan
+east timor|east tymor|timor lest|east timore
+new zealand|n zealand
+singapore|singapur

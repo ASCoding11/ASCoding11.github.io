@@ -49,6 +49,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--sun);outline-offset
 #back:hover{background:rgba(255,255,255,.12)}
 .ib{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:rgba(10,12,34,.55);display:inline-flex;align-items:center;justify-content:center;padding:0;flex:none}
 .ib:hover{background:rgba(255,255,255,.12)}
+body.touch .ib,body.touch #back{height:42px;min-width:42px}
 .ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .ib .off{display:none}
 body.muted .ib .on{display:none}
@@ -212,6 +213,7 @@ body.touch .touchonly{display:revert!important}
         <li>Teal pads throw you high on their own. Under hanging crystals, <b>don't jump</b>.</li>
         <li>Reach the gate at the end. Practice mode starts you again from the last checkpoint.</li>
       </ul>
+      <div data-pad-list hidden></div>
       <dl class="keys kbonly">
         <dt class="moonc"><span data-kb="moon" data-kb-sep=" / "></span></dt><dd>Moon jumps (top)</dd>
         <dt class="sunc"><span data-kb="sun" data-kb-sep=" / "></span></dt><dd>Sun jumps (bottom)</dd>
@@ -226,6 +228,7 @@ body.touch .touchonly{display:revert!important}
   <div class="ov" id="pauseOv" hidden>
     <div class="panel" role="dialog" aria-modal="true" aria-labelledby="pauseT">
       <h2 id="pauseT">Paused</h2>
+      <div data-pad-list hidden></div>
       <div class="btns">
         <button class="cta" id="resumeBtn" type="button">Resume</button>
         <div class="row2"><button class="ghost" id="pRestart" type="button">Restart</button><button class="ghost" id="pMenu" type="button">Levels</button></div>
@@ -251,6 +254,7 @@ body.touch .touchonly{display:revert!important}
 </div>
 
 <script src="../keybinds.js"></script>
+<script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
 <script>
 // ==CORE==
 // Halfsky rules: no DOM, no clocks, no Math.random, so Node can load this slice and the solver can check every level.
@@ -662,10 +666,11 @@ addEventListener('keydown', function (e) {
 });
 addEventListener('keyup', function (e) {
   var c = e.code; delete keyHeld[c];
-  if (KB.is('moon', c) && !KB.held('moon', keyHeld) && !ptrHeld(1)) release(1, e.timeStamp || performance.now());
-  if (KB.is('sun', c) && !KB.held('sun', keyHeld) && !ptrHeld(0)) release(0, e.timeStamp || performance.now());
+  if (KB.is('moon', c) && !laneHeld(1)) release(1, e.timeStamp || performance.now());
+  if (KB.is('sun', c) && !laneHeld(0)) release(0, e.timeStamp || performance.now());
 });
-var ptrs = {};
+var ptrs = {}, padN = [0, 0];
+function laneHeld(li) { return padN[li] > 0 || KB.held(li ? 'moon' : 'sun', keyHeld) || ptrHeld(li); }
 function ptrHeld(li) { for (var k in ptrs) if (ptrs[k] === li) return true; return false; }
 function laneAt(y) { return y < LAY.seam ? 1 : 0; }
 cv.addEventListener('pointerdown', function (e) {
@@ -679,12 +684,30 @@ cv.addEventListener('pointerdown', function (e) {
 function ptrUp(e) {
   if (!(e.pointerId in ptrs)) return;
   var li = ptrs[e.pointerId]; delete ptrs[e.pointerId];
-  if (!ptrHeld(li) && !KB.held(li ? 'moon' : 'sun', keyHeld)) release(li, e.timeStamp || performance.now());
+  if (!laneHeld(li)) release(li, e.timeStamp || performance.now());
 }
 cv.addEventListener('pointerup', ptrUp); cv.addEventListener('pointercancel', ptrUp);
 cv.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 if (window.matchMedia && matchMedia('(pointer: coarse)').matches) document.body.classList.add('touch');
-addEventListener('blur', function () { keyHeld = {}; ptrs = {}; if (G.mode === 'play') pause(); });
+Controls.letGo(function () { keyHeld = {}; ptrs = {}; padN = [0, 0]; for (var i = 0; i < 2; i++) release(i, performance.now()); });
+addEventListener('blur', function () { if (G.mode === 'play') pause(); });
+// controllers (../controls.js), read at the top of every frame. The browser gives a controller's press no time stamp: it
+// happened somewhere since the last frame, so it counts from halfway (padT).
+var padT = 0;
+var PAD = Controls.pad({
+  playing: function () { return G.mode === 'play'; },
+  buttons: { y: 'moon', lt: 'moon', lb: 'moon', up: 'moon', a: 'sun', rt: 'sun', rb: 'sun', down: 'sun', view: 'restart' },
+  press: function (k, on) {
+    if (k === 'restart') { if (on) restart(); return; }
+    var li = k === 'moon' ? 1 : 0, t = padT || performance.now(); padN[li] = Math.max(0, padN[li] + (on ? 1 : -1));
+    if (on) press(li, t); else if (!laneHeld(li)) release(li, t);
+  },
+  labels: { moon: 'Moon jumps (top)', sun: 'Sun jumps (bottom)', restart: 'Restart' },
+  pause: function () { pause(); }, resume: function () { resume(); },
+  back: function () { if (!$('helpOv').hidden) closeHelp(); else if (G.mode === 'done') showMenu(); else if (G.mode === 'paused') resume(); else return false; },
+  first: '#resumeBtn,#nextBtn,#againBtn,#helpGo,.lv',
+  change: function (on) { if (on) audio(); }
+});
 document.addEventListener('visibilitychange', function () { if (document.hidden && G.mode === 'play') pause(); });
 
 // ---------------------------------------------------------------- simulation loop
@@ -1090,7 +1113,7 @@ function drawParts(cam, dt) {
   cx.globalAlpha = 1;
 }
 function drawTouchHints(time) {
-  if (!document.body.classList.contains('touch') || G.mode !== 'play') return;
+  if (!document.body.classList.contains('touch') || PAD.on || G.mode !== 'play') return;
   var u = LAY.u, s = Math.max(16, u * 0.5), x = Math.min(s * 1.6, LAY.w * LAY.runX * 0.45);   // behind the runners, out of the way of what's coming
   var early = G.att <= 2 && G.S.x < 14 ? 1 : 0.35;
   cx.globalAlpha = early * 0.8;
@@ -1106,12 +1129,12 @@ function drawTouchHints(time) {
 }
 function drawHint(time) {
   if (G.mode !== 'play' || G.lvl !== 0 || G.att > 2 || G.S.x > 24 || G.prac) return;
-  var touch = document.body.classList.contains('touch');
+  var touch = document.body.classList.contains('touch') && !PAD.on, name = function (id, a, b) { return PAD.on ? PAD.name(a) + ' / ' + PAD.name(b) : KB.short(id); };
   var a = Math.min(1, (24 - G.S.x) / 6);
   cx.globalAlpha = a; cx.textAlign = 'center'; cx.textBaseline = 'middle';
   cx.font = '700 ' + Math.round(Math.max(14, LAY.u * 0.42)) + 'px Fredoka, system-ui, sans-serif';
-  var m = touch ? TX('Tap up here: the moon jumps') : TX('{k}: the moon jumps', { k: KB.short ? KB.short('moon') : 'W' });
-  var s = touch ? TX('Tap down here: the sun jumps') : TX('{k}: the sun jumps', { k: KB.short ? KB.short('sun') : 'S' });
+  var m = touch ? TX('Tap up here: the moon jumps') : TX('{k}: the moon jumps', { k: name('moon', 'y', 'lt') });
+  var s = touch ? TX('Tap down here: the sun jumps') : TX('{k}: the sun jumps', { k: name('sun', 'a', 'rt') });
   cx.fillStyle = '#e6eaff'; cx.fillText(m, LAY.w / 2, LAY.roof + (LAY.seam - LAY.roof) * 0.62);
   cx.fillStyle = themeFor().t || '#5a2a20'; cx.fillText(s, LAY.w / 2, LAY.seam + (LAY.floor - LAY.seam) * 0.38);
   cx.globalAlpha = 1;
@@ -1119,7 +1142,9 @@ function drawHint(time) {
 
 var lastFrame = 0;
 function frame(now) {
-  requestAnimationFrame(frame); draw(now);
+  requestAnimationFrame(frame);
+  padT = (now + Math.max(lastFrame, now - 34)) / 2; PAD.poll(); padT = 0;
+  draw(now);
 }
 function draw(now) {
   var dt = Math.min(0.05, (now - (lastFrame || now)) / 1000); lastFrame = now;
@@ -1210,7 +1235,7 @@ var helpFrom = null;
 function openHelp(from) { helpFrom = from; $(from).hidden = true; $('helpOv').hidden = false; $('helpGo').focus({ preventScroll: true }); }   // on a short screen the page opens at its first line, not at the button
 function closeHelp() { $('helpOv').hidden = true; if (helpFrom) $(helpFrom).hidden = false; }
 function pause() {
-  if (G.mode !== 'play' || G.S.over) return;
+  if (G.mode !== 'play' || G.S.won) return;   // (after a crash too: the next attempt waits until you are back)
   G.mode = 'paused'; G.pauseAt = performance.now(); musicStop();
   $('pauseOv').hidden = false; $('pMute').textContent = TX(muted ? 'Sound: off' : 'Sound: on'); $('resumeBtn').focus();
 }

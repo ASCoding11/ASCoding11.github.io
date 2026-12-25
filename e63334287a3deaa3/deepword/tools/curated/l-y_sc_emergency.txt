@@ -35,6 +35,31 @@ raincoat
 shovel
 medicine
 --- 30
+lantern
+tent
+coat
+phone
+toilet paper
+sleeping bag
+duct tape
+umbrella
+lighter
+milk
+car
+pray
+911
+boots
+warm clothes
+helmet
+tools
+pillow
+stay calm
+books
+sirens
+TV
+make a plan
+stay home
+soap
 
 [gem]
 strap down the TV
@@ -52,7 +77,7 @@ Hand crank radio|crank radio|weather radio|noaa weather radio
 Bottled water
 Canned food|canned goods
 Nonperishable food|non perishable food
-Fill up the gas tank|fill the car with gas|gas up the car
+Fill up the gas tank|fill the car with gas|gas up the car|fill gas tank|fill up with gas
 Extension cord
 Surge protector
 UPS battery backup|battery backup
@@ -91,15 +116,15 @@ Roof rake
 Heat tape
 Drip the faucets|let the faucets drip
 Insulate pipes|wrap the pipes
-Shut off the water|turn off the water main
-Turn off the electricity|flip the breaker|shut off the power
+Shut off the water|turn off the water main|turn off water|turn off the water
+Turn off the electricity|flip the breaker|shut off the power|turn off power|turn off the power
 Unplug appliances
 Turn the fridge to coldest
 Coolers|cooler
 Ice packs
-Fill the freezer
+Fill the freezer|freezer
 Freeze ziploc bags of water
-Fill water bottles
+Fill water bottles|water bottles
 Fill pots with water
 Fill the sinks
 Water bricks
@@ -114,7 +139,6 @@ Charcoal grill|grill
 Charcoal
 Butane stove
 Sterno|chafing fuel
-Fondue pot
 Jetboil
 Thermos
 Instant noodles|ramen
@@ -170,12 +194,12 @@ Thermometer
 Hand sanitizer
 Masks|n95|dust mask
 Rubber gloves
-Garbage bags|trash bags
+Garbage bags|trash bags|bags|bin bags
 Paper towels
 Zip ties
 Bungee cords
 Plywood
-Hammer and nails
+Hammer and nails|nails|hammer
 Nail gun
 Sandbag wall
 Flood barrier
@@ -195,7 +219,6 @@ Paper map
 Battery powered fan|battery fan
 Handheld fan
 Fan
-Cooling towels
 Ice chest
 Battery operated tv
 Ham radio|amateur radio
@@ -207,7 +230,7 @@ Flare|road flares
 Reflective vest
 Hard hat
 Work gloves
-Sturdy shoes
+Sturdy shoes|shoes
 Crowbar
 Pry bar
 Wrench|gas wrench
@@ -227,7 +250,7 @@ Sleeping in the basement
 Safe room|storm shelter|storm cellar|tornado shelter
 Fallout shelter
 Panic room
-Get under a desk
+Get under a desk|under a desk
 Drop cover and hold on
 Hold on to a table leg
 Stay out of elevators
@@ -241,7 +264,7 @@ Fill prescriptions
 Get cash out|withdraw cash
 Pay bills early
 Secure loose items
-Anchor the furniture|bolt furniture to the wall|anchor bookshelves
+Anchor the furniture|bolt furniture to the wall|anchor bookshelves|bolt furniture|secure shelves|strap furniture to wall|secure furniture|bolt bookshelf to wall
 Earthquake straps
 Museum putty|earthquake putty
 Latches on cabinets|cabinet locks
@@ -259,7 +282,7 @@ Wireless emergency alerts
 Text alerts
 Listen to the radio
 Watch the weather channel|weather channel
-Follow the forecast|check the forecast
+Follow the forecast|check the forecast|weather forecast|forecast
 Track the hurricane|hurricane tracker
 Storm tracker
 Know your evacuation zone
@@ -297,25 +320,19 @@ Downloaded music
 Downloaded shows
 Podcasts
 Family games
-Charades
 Camp out in the living room
-Flashlight tag
-Storytelling
-Sing songs
 Comfort food
 Hot chocolate
 Marshmallows
-Ice cream eating before it melts
 Cook everything in the freezer
 Eat the fridge food first
 Check the fridge thermometer
-Throw out spoiled food
 Keep a cooler stocked
 Car charger
 Car battery
 Keep the car full
 Park the car in the garage
-Move the car to high ground
+Move the car to high ground|move car
 Cover the car
 Car cover
 Snow brush
@@ -324,7 +341,6 @@ Winter car kit
 Neighbors
 Community shelter
 Warming center
-Cooling center
 Church
 School gym
 Local shelter
@@ -377,7 +393,52 @@ Hurricane lamp
 Lamp
 Lantern batteries
 Glow in the dark tape
-Exit signs
 Emergency lights
 Motion lights
-Night vision
+close doors|lock doors|lock up
+Alarm|alarms
+Wood
+Backpack
+Eggs|milk and eggs
+TV|television|watch tv
+Park in the garage|park car in garage|put the car in the garage
+Goggles
+flashlight|torch|torches
+cash|money
+medicine|medication|meds
+gas|petrol
+emergency kit|survival kit|emergency supplies
+evacuation route|evacuation plan|escape route
+make a plan|plan|planning|have a plan
+drill|practice|drills
+go under a table|hide under table|under a table
+stop, drop and hold on|duck and cover|drop cover hold on
+doorway|door frame|stand in a doorway
+go to the basement|cellar
+trim trees|cut trees|cut down trees
+unplug everything|unplug electronics|unplug the tv
+turn off the gas|turn off gas
+storm shutters|shutters
+close the curtains|curtains
+copies of important papers|documents|important documents|passports and documents
+camp stove|camping stove|portable stove|stove
+space heater|heater|heaters
+board games|games
+watch the news|news|the news
+sirens|siren
+emergency alert|warning|warnings
+phone|cell phone|mobile phone
+buy groceries|go shopping|shopping|grocery store|grocery shopping|stock up on food|stock up on supplies
+hotel|go to a hotel
+board up windows|wood on windows|boards
+duct tape|tape
+close doors|shut doors
+keep the fridge closed|fridge
+baby formula|formula
+go to the basement|go to basement|go in the basement|hide in the basement
+buy groceries|buy food|get food|buy water
+fill the bathtub|fill bathtub|fill the tub|fill tub with water
+gas|get gas|buy gas
+bring in outdoor furniture|bring in furniture
+watch the news|listen to news|listen to the news|check the news
+tape the windows|tape windows|tape up windows

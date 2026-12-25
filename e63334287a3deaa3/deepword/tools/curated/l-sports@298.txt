@@ -108,8 +108,6 @@ Para Ice Hockey
 Pond Hockey
 Snowskating
 Fat Biking
-Ice Boating
-Iceboat Racing
 Natural Track Luge
 Skibobbing
 Snow Biking
@@ -127,7 +125,7 @@ Long Distance Skating
 Nordic Skating
 Wild Ice Skating
 Freestyle Skating
-Pairs Skating
+pair skating
 Singles Skating
 Precision Skating
 Speed Skating Mass Start
@@ -179,7 +177,6 @@ Parallel giant slalom
 Snowboard halfpipe
 Snowboard slopestyle
 Snowboard big air
-Boardercross
 Snowboard racing
 Freeride snowboarding
 Freestyle snowboarding
@@ -201,7 +198,6 @@ Para snowboard
 Para nordic skiing
 Para biathlon
 Snow soccer
-mogul skiing
 ice sledge racing
 nordic skiing
 Women's ice hockey

@@ -86,6 +86,14 @@ oxen
 tegu
 trex
 manx
+rats
+owls
+bats
+bees
+Stag
+Buck
+Fawn
+mutt
 
 [gem]
 # The smallest deer in the world (Chile), the dwarf buffalo of Sulawesi, New Zealand's bold flightless rail, the
@@ -104,3 +112,9 @@ tody
 [drop]
 # Not a real animal: the yeti is a legend (the yeti crab is real, but it has more letters).
 yeti
+dachshund
+red hind
+dutch warmblood
+drakensberg rockjumper
+large tree finch
+blue parrotfish

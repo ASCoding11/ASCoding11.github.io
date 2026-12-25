@@ -28,6 +28,22 @@ Shoebill
 Crowned crane
 Curlew
 Marabou stork
+great egret
+lapwing
+bittern
+roseate spoonbill
+wood stork
+scarlet ibis
+--- 30
+Black-necked stilt
+night heron
+cattle egret
+moa
+Great white heron
+Killdeer
+Oystercatcher
+Plover
+Wader
 
 [gem]
 Red-legged seriema
@@ -47,13 +63,10 @@ Great blue heron
 Great white heron
 Black crowned night heron
 Eurasian bittern|great bittern
-Swinhoe's egret|swinhoes egret
-Eastern reef heron
 Intermediate egret
 Pacific heron
 Sumatran heron
 Imperial heron
-Japanese crested ibis
 American flamingo|caribbean flamingo
 Lesser rhea
 Common ostrich
@@ -63,8 +76,6 @@ Vorombe
 Pied avocet|eurasian avocet
 Hawaiian stilt
 Ruff
-Dunlin
-Red knot
 Willet
 Short-billed dowitcher
 Long-billed dowitcher
@@ -86,8 +97,8 @@ Courser
 Northern lapwing
 Purple swamphen
 Pukeko
-Purple gallinule
-Common moorhen
+Purple gallinule|gallinule
+Common moorhen|moorhen|moor hen
 Clapper rail
 King rail
 Water rail
@@ -96,7 +107,7 @@ Grey-necked wood rail
 Grey-winged trumpeter
 Pale-winged trumpeter
 Dark-winged trumpeter
-Trumpeter bird
+Trumpeter bird|trumpeter
 Kagu
 Great bustard
 Lesser florican
@@ -105,7 +116,7 @@ Lesser roadrunner
 Greater roadrunner
 Long-legged buzzard
 Burrowing owl
-Crested caracara
+Crested caracara|caracara
 African harrier-hawk
 Crane hawk
 Barn owl
@@ -124,7 +135,33 @@ Seriema
 Blue heron
 White heron
 Woolly-necked stork
-Adjutant stork
 Grey-headed stork
 Hammerhead stork|hammerkop
 Whale-headed stork
+Plover
+Oystercatcher|oyster catcher
+Rail
+Wader|wading bird|shorebird|shore bird|water bird
+Ground hornbill|southern ground hornbill
+Korhaan
+jacana|lily trotter
+great egret|white egret
+Sandhill crane|sand crane|sandhill
+sacred ibis|egyptian ibis
+African houbara|houbara
+Bengal florican|florican
+Flamingo|flemingo|pink flamingo
+Ostrich|ostridge|osteridge|ostrich bird
+Secretary bird|secretary
+Heron|herron
+Stork|stork bird
+Emu|emue
+Pacific reef heron|eastern reef heron
+Chinese egret|swinhoes egret
+Greater adjutant|adjutant stork
+Crested ibis|japanese crested ibis
+
+[drop]
+pink flamingo
+purple sandpiper
+rock sandpiper

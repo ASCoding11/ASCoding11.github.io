@@ -117,6 +117,34 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.222.1', title: 'Deepword: 3,000 more right answers', kind: 'fix',
+     tags: ['Deepword'], items: [
+      '203 more questions take about 3,000 new answers and 18,000 more spellings: Olympic cities, cat breeds, donuts, soccer clubs, movie titles and more.',
+      'Answers listed twice are now one answer, so every way of typing it gives the same points.',
+      '23 questions have clearer wording, like "Name a brand of milk, yogurt, cheese, butter or cream".']},
+    {date: '2026-12-24', version: '2.222', title: 'Halfsky: play with a controller', kind: 'feature',
+     tags: ['Halfsky'], items: [
+      'One thumb or trigger for the moon, the other for the sun',
+      'Leave right after a crash and the next attempt waits for you',
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.221', title: 'Slither Snake: play with a controller', kind: 'feature',
+     tags: ['Slither Snake'], items: [
+      'Turn with A and D and the snake keeps the direction you gave it, instead of swinging back to the mouse',
+      'Switching windows pauses practice',
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller']},
+    {date: '2026-12-24', version: '2.220.2', title: 'Updraft: climbers move like real people', kind: 'fix',
+     tags: ['Updraft'], items: [
+      'Running, sprinting, long leaps and hard landings now use real people\'s moves, recorded with motion capture.',
+      'Shoes grip the ground instead of sliding, and you hear each step as the foot lands.',
+      'Long falls look the part: arms windmilling and legs running on nothing.']},
+    {date: '2026-12-24', version: '2.220.1', title: 'Boostball: bots that play as a team', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'Bots line up their shots, finish open goals and leave one car back to defend.',
+      'Rookie is gentler, Pro is a real match and All-Star is the toughest yet.',
+      'Bots no longer get stuck on the goal posts.']},
     {date: '2026-12-24', version: '2.220', title: 'Geometry Run: play with a controller', kind: 'feature',
      tags: ['Geometry Run'], items: [
       'Jump on the beat with a face button or a trigger; the top one restarts',

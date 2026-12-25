@@ -35,6 +35,37 @@ Hank
 Bubbles
 Winter
 --- 30
+Shark
+Whale
+Gary
+Plankton
+Larry the Lobster
+Monstro
+Loch Ness Monster
+Ursula
+Ariel
+Mermaid
+Great white shark
+Blue whale
+Killer whale
+Octopus
+Dolphin
+Gold Fish
+Clownfish
+Seahorse
+Starfish
+Gyarados
+Charlie the Tuna
+Oscar
+King Triton
+Pearl
+Leviathan
+Swordfish
+Jellyfish
+Lobster
+Narwhal
+Squirtle
+Bubble Guppies
 
 [gem]
 Swimmy
@@ -47,12 +78,12 @@ Tamatoa
 Inky
 
 [add]
-King Neptune
+King Neptune|neptune
 Mermaid Man
 Barnacle Boy
 Man Ray
 Dirty Bubble
-Kevin the sea cucumber
+Kevin the sea cucumber|kevin
 Fred the fish
 Mama Krabs
 Fluke
@@ -60,8 +91,8 @@ Rudder
 Gerald
 Jenny
 Ursula
-King Triton
-Ariel
+King Triton|triton|ariels dad
+Ariel|little mermaid
 Angie
 Ernie and Bernie
 Luca
@@ -69,7 +100,7 @@ Alberto
 Cthulhu
 Charybdis
 Cetus
-Sea serpent
+Sea serpent|sea monster
 Mermaid
 Merman
 Lusca
@@ -151,7 +182,7 @@ Croctopus
 Callie
 Marie
 Squid Sisters
-Oswald the octopus
+Oswald the octopus|oswald
 Squiddly Diddly
 Sharky and George
 Granny the orca|j2
@@ -160,11 +191,11 @@ Katharine the shark
 Nukumi
 Chessie the manatee
 Hugh the manatee
-Hope the dolphin
+Hope the dolphin|hope
 Delta and Dawn
 Pinchy
 Billy the Marlin
-Finn the goldfish
+Finn the goldfish|finn|pepperidge farm goldfish|goldfish cracker
 Mister Seahorse
 Clark the Shark
 Squid Girl|ika musume
@@ -172,7 +203,7 @@ Gawr Gura
 Blahaj|ikea shark
 Abe Sapien
 Gill man|creature from the black lagoon
-Amphibian Man
+Amphibian Man|shape of water
 Jinbe|jinbei
 Arlong
 Hachi|hatchan
@@ -187,7 +218,7 @@ Early Cuyler
 Rusty Cuyler
 Sammy the turtle
 Hungry Shark
-Milo the fish
+Milo the fish|milo|fish hooks
 Bea Goldfishberg
 Molly
 Goby
@@ -195,7 +226,7 @@ Deema
 Oona
 Nonny
 Blue whale
-Great white shark
+Great white shark|great white
 Colossal squid
 Blobfish
 Anglerfish
@@ -207,7 +238,7 @@ Whale shark
 Hammerhead shark
 Manta ray
 Stingray
-Sea turtle
+Sea turtle|turtle
 Seahorse
 Starfish|sea star
 Octopus
@@ -236,7 +267,7 @@ Beluga
 Humpback whale
 Sperm whale
 Walrus
-Sea otter
+Sea otter|otter
 Seal
 Sea lion
 Manatee
@@ -272,7 +303,7 @@ Salmon
 Betta fish|siamese fighting fish
 Catfish
 Bass
-Trout
+Trout|rainbow trout
 Cod
 Sardine
 Anchovy
@@ -308,3 +339,64 @@ Peacock mantis shrimp
 Irukandji jellyfish
 Lion's mane jellyfish|lions mane jellyfish
 Sea bunny
+Shark|sharks
+Whale
+Siren
+Squirtle
+Blastoise
+Vaporeon
+Sharkboy|shark boy
+Bubble Guppies|bubble guppy
+Mr. Grouper
+Lou Seal
+Sammy the Seal
+Squidina
+Sea bear|sea rhinoceros
+Alaskan Bull Worm
+Dopefish
+Namazu
+Ogopogo
+Champ
+Red herring
+Sharko|zig and sharko
+Professor Inkling
+Snorks|snork
+Sea sponge|sponge
+Mr. Krabs|krabs|mister krabs|eugene krabs
+Bruce|bruce the shark|shark from finding nemo
+Winter|winter the dolphin|dolphin tale
+Gary|gary the snail
+Wanda|a fish called wanda
+Monstro|pinocchio whale|whale from pinocchio
+Charlie the Tuna|starkist tuna|charlie tuna
+One Fish Two Fish|one fish two fish red fish blue fish|blue fish|dr seuss fish
+Pout-Pout Fish|mr pout pout fish
+Fish from The Cat in the Hat|fish from cat in the hat|cat in the hat fish
+Blinky|blinky the fish|simpsons fish
+Tilikum|blackfish
+Tamatoa|moana crab|crab from moana|the shiny crab
+Inkling|splatoon
+Cleo|cleo the goldfish
+Dorothy|elmos fish
+Gill|gil
+Mr. Limpet|don knotts fish
+Moby Dick|moby|white whale
+Tama-chan|tama
+Wally the Walrus|wally
+SpongeBob|sponge bob|bob esponja
+Patrick|patric
+Squidward|squid ward
+Nemo|finding nemo|nimo
+Dory|finding dory|dorey
+Flounder|ariels fish
+Sebastian|crab from little mermaid
+Flotsam and Jetsam|flotsam|jetsam
+Andre|andre the seal
+Neil the seal|neil
+Ecco|ecco the dolphin
+
+[drop]
+flotsam
+andre the seal
+neil
+Dolphin|ecco the dolphin

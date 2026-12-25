@@ -2,8 +2,8 @@ list: animatedfilms
 # Curated answers for the list "animatedfilms" (bank file l-animatedfilms.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   535 | Name an animated movie
-#   536 | Name an animated movie that starts with S
-#   537 | Name an animated movie that starts with T
+#   536 | Name an animated movie that starts with S, not counting "The"
+#   537 | Name an animated movie that starts with T, not counting "The"
 #   538 | Name an animated movie with a number in its title
 # A set that grows every year. Checked December 2026: the year's releases are in (Goat, Hoppers, The Super Mario
 # Galaxy Movie, Swapped, Toy Story 5, Minions & Monsters, Coyote vs. Acme, Forgotten Island, Wildwood, The Cat in the
@@ -280,8 +280,6 @@ the last unicorn
 watership down
 robot dreams
 
-[deep]
-
 [add]
 Sinbad: Beyond the Veil of Mists|sinbad beyond the veil of mists
 The Swan Princess III: The Mystery of the Enchanted Treasure|swan princess 3|the swan princess 3|swan princess iii
@@ -308,7 +306,7 @@ Space Brothers 0|space brothers 0|space brothers number zero
 Sahara
 Sir Billi
 Tom Thumb and Thumbelina|tom thumb and thumbelina
-Tangled: Before Ever After|tangled before ever after
+Tangled: Before Ever After|tangled before ever after|tangled 2
 Tinker Bell and the Pixie Hollow Games|pixie hollow games
 Time of Eve: The Movie|time of eve
 Tales of Vesperia: The First Strike|tales of vesperia the first strike
@@ -337,7 +335,7 @@ Scooby-Doo! Stage Fright|scooby doo stage fright
 Scooby-Doo! Legend of the Phantosaur|scooby doo legend of the phantosaur
 Scooby-Doo! and Kiss: Rock and Roll Mystery|scooby doo and kiss rock and roll mystery
 Scooby-Doo! and the Gourmet Ghost|scooby doo and the gourmet ghost
-Scooby-Doo! and the Curse of the 13th Ghost|scooby doo and the curse of the 13th ghost
+Scooby-Doo! and the Curse of the 13th Ghost|scooby doo and the curse of the 13th ghost|scooby doo and the 13th ghost|scooby doo the 13th ghost|curse of the 13th ghost
 Scooby-Doo! Return to Zombie Island|scooby doo return to zombie island
 Scooby-Doo! Mecha Mutt Menace|scooby doo mecha mutt menace
 Scooby-Doo! Shaggy's Showdown|scooby doo shaggys showdown
@@ -360,7 +358,7 @@ Superman: Brainiac Attacks|superman brainiac attacks
 Son of Batman
 Suicide Squad: Hell to Pay|suicide squad hell to pay
 Space Chimps 2: Zartog Strikes Back|space chimps 2|space chimps 2 zartog strikes back
-Spark: A Space Tail|spark a space tail
+Spark: A Space Tail|spark a space tail|spark
 Stand by Me Doraemon 2|stand by me doraemon 2
 Stuart Little 3: Call of the Wild|stuart little 3|stuart little 3 call of the wild
 The Sky Crawlers|sky crawlers
@@ -389,7 +387,7 @@ Sammy's Great Escape|sammys great escape|a turtles tale 2|a turtles tale 2 sammy
 Slam Dunk|the first slam dunk movie
 Scarygirl
 Shaun the Sheep: The Farmer's Llamas|shaun the sheep the farmers llamas
-Thomas & Friends: The Great Discovery|thomas and friends the great discovery|thomas the great discovery
+Thomas & Friends: The Great Discovery|thomas and friends the great discovery|thomas the great discovery|thomas and friends|thomas and friends movie|thomas the tank engine|thomas the tank engine movie|thomas the train
 Thomas & Friends: Hero of the Rails|thomas and friends hero of the rails|hero of the rails
 Thomas & Friends: Misty Island Rescue|thomas and friends misty island rescue|misty island rescue
 Thomas & Friends: Day of the Diesels|thomas and friends day of the diesels|day of the diesels
@@ -419,10 +417,10 @@ Teen Titans: The Judas Contract|teen titans the judas contract
 Tad the Lost Explorer and the Secret of King Midas|tad the lost explorer and the secret of king midas|tad jones 2
 Tad the Lost Explorer and the Curse of the Mummy|tad the lost explorer and the curse of the mummy|tad jones 3
 Tamagotchi: The Movie|tamagotchi the movie
-Tiny Toon Adventures: How I Spent My Vacation|tiny toon adventures how i spent my vacation|how i spent my vacation
+Tiny Toon Adventures: How I Spent My Vacation|tiny toon adventures how i spent my vacation|how i spent my vacation|tiny toons|tiny toon adventures
 Tamako Love Story|tamako love story
 Tsurune: The Movie|tsurune the movie
-Tekken: Blood Vengeance|tekken blood vengeance
+Tekken: Blood Vengeance|tekken blood vengeance|tekken
 Turtles Forever|turtles forever
 Trick or Treat Scooby-Doo!|trick or treat scooby doo
 The Tangerine Bear|tangerine bear
@@ -667,7 +665,7 @@ The Little Mermaid: Ariel's Beginning|ariels beginning|little mermaid 3|the litt
 Tarzan II|tarzan 2|tarzan two
 Tarzan & Jane|tarzan and jane
 Lilo & Stitch 2: Stitch Has a Glitch|lilo and stitch 2|stitch has a glitch|lilo and stitch 2 stitch has a glitch
-Stitch! The Movie|stitch the movie
+Stitch! The Movie|stitch the movie|stitch movie
 Leroy & Stitch|leroy and stitch
 Kronk's New Groove|kronks new groove|emperors new groove 2|the emperors new groove 2
 Brother Bear 2|brother bear two
@@ -696,11 +694,11 @@ Kim Possible Movie: So the Drama|kim possible so the drama|so the drama|kim poss
 Phineas and Ferb the Movie: Across the 2nd Dimension|phineas and ferb the movie|across the 2nd dimension|phineas and ferb across the 2nd dimension|phineas and ferb movie|across the second dimension|phineas and ferb
 Phineas and Ferb the Movie: Candace Against the Universe|candace against the universe|phineas and ferb candace against the universe
 The Proud Family Movie|proud family movie
-Tinker Bell|tinkerbell movie|tinker bell movie
+Tinker Bell|tinkerbell movie|tinker bell movie|tinkerbelle|tinkerbell 1
 Tinker Bell and the Lost Treasure|tinkerbell and the lost treasure|tinker bell 2
 Tinker Bell and the Great Fairy Rescue|the great fairy rescue|tinker bell 3
 Secret of the Wings|tinker bell secret of the wings|tinker bell and the secret of the wings
-The Pirate Fairy|pirate fairy|tinker bell and the pirate fairy
+The Pirate Fairy|pirate fairy|tinker bell and the pirate fairy|tinkerbell pirate fairy
 Tinker Bell and the Legend of the NeverBeast|legend of the neverbeast|the legend of the neverbeast
 Planes: Fire & Rescue|planes fire and rescue|planes 2|planes two
 The Wild|disney the wild
@@ -796,7 +794,7 @@ The SpongeBob Movie: Sponge Out of Water|sponge out of water|spongebob sponge ou
 The SpongeBob Movie: Sponge on the Run|sponge on the run|spongebob sponge on the run|spongebob movie 3|spongebob 3
 The SpongeBob Movie: Search for SquarePants|search for squarepants|spongebob search for squarepants|spongebob movie 4|spongebob 4|the spongebob movie search for squarepants
 Plankton: The Movie|plankton the movie|plankton movie|plankton
-Saving Bikini Bottom: The Sandy Cheeks Movie|saving bikini bottom|sandy cheeks movie|the sandy cheeks movie|saving bikini bottom the sandy cheeks movie
+Saving Bikini Bottom: The Sandy Cheeks Movie|saving bikini bottom|sandy cheeks movie|the sandy cheeks movie|saving bikini bottom the sandy cheeks movie|sandy cheeks
 PAW Patrol: The Mighty Movie|paw patrol the mighty movie|the mighty movie|paw patrol 2|paw patrol mighty movie
 PAW Patrol: The Dino Movie|paw patrol the dino movie|the dino movie|paw patrol 3|paw patrol dino movie
 Teenage Mutant Ninja Turtles: Mutant Mayhem|mutant mayhem|tmnt mutant mayhem|teenage mutant ninja turtles mutant mayhem|ninja turtles mutant mayhem|teenage mutant ninja turtles
@@ -857,7 +855,7 @@ Back to the Outback
 Next Gen
 I Lost My Body|jai perdu mon corps
 Arlo the Alligator Boy
-Trollhunters: Rise of the Titans|trollhunters rise of the titans|rise of the titans
+Trollhunters: Rise of the Titans|trollhunters rise of the titans|rise of the titans|trollhunters|troll hunters
 Scrooge: A Christmas Carol|scrooge a christmas carol|scrooge
 The House
 Luck
@@ -880,7 +878,7 @@ Delgo
 Battle for Terra|terra
 Space Chimps
 Fly Me to the Moon
-Star Wars: The Clone Wars|the clone wars|star wars the clone wars|clone wars|clone wars movie
+Star Wars: The Clone Wars|the clone wars|star wars the clone wars|clone wars|clone wars movie|star wars clone wars
 Alpha and Omega|alpha & omega
 Legends of Oz: Dorothy's Return|legends of oz|dorothys return|legends of oz dorothys return
 Norm of the North
@@ -922,7 +920,7 @@ G.I. Joe: The Movie|gi joe the movie|g i joe the movie
 The Secret of the Sword|he man and she ra the secret of the sword|secret of the sword
 Rainbow Brite and the Star Stealer|rainbow brite|rainbow brite and the star stealer movie
 Pound Puppies and the Legend of Big Paw|pound puppies
-Strawberry Shortcake: The Sweet Dreams Movie|the sweet dreams movie|strawberry shortcake movie
+Strawberry Shortcake: The Sweet Dreams Movie|the sweet dreams movie|strawberry shortcake movie|strawberry shortcake
 Barbie in the Nutcracker|barbie nutcracker
 Barbie as Rapunzel|barbie rapunzel
 Barbie of Swan Lake|barbie swan lake
@@ -1017,7 +1015,7 @@ When Marnie Was There|marnie|omoide no marnie
 The Red Turtle|red turtle|la tortue rouge
 Earwig and the Witch|earwig
 # ---- anime films
-5 Centimeters per Second|5 centimeters per second|five centimeters per second|5 centimetres per second|5cm per second
+5 Centimeters per Second|5 centimeters per second|five centimeters per second|5 centimetres per second|5cm per second|five centimetres per second
 The Garden of Words|garden of words|kotonoha no niwa
 Children Who Chase Lost Voices|journey to agartha
 The Place Promised in Our Early Days|place promised in our early days
@@ -1097,19 +1095,19 @@ My Hero Academia: Heroes Rising|my hero academia heroes rising|heroes rising
 My Hero Academia: World Heroes' Mission|world heroes mission|my hero academia world heroes mission
 My Hero Academia: You're Next|my hero academia youre next|youre next
 Chainsaw Man – The Movie: Reze Arc|chainsaw man the movie reze arc|chainsaw man reze arc|reze arc|chainsaw man movie|chainsaw man the movie
-Spy × Family Code: White|spy x family code white|code white|spy family code white
+Spy × Family Code: White|spy x family code white|code white|spy family code white|spy x family|spy family|spy family movie
 Haikyu!! The Dumpster Battle|haikyu the dumpster battle|the dumpster battle|haikyuu the dumpster battle|haikyu movie
 The First Slam Dunk|first slam dunk|slam dunk movie
 Blue Giant
 Look Back
 Violet Evergarden: The Movie|violet evergarden the movie|violet evergarden
 K-On! The Movie|k on the movie|k on movie
-Sword Art Online the Movie: Ordinal Scale|sword art online ordinal scale|ordinal scale|sword art online the movie
+Sword Art Online the Movie: Ordinal Scale|sword art online ordinal scale|ordinal scale|sword art online the movie|sword art online
 Attack on Titan: The Last Attack|attack on titan the last attack|the last attack
 Bleach: Memories of Nobody|bleach memories of nobody|memories of nobody
 Fullmetal Alchemist the Movie: Conqueror of Shamballa|conqueror of shamballa|fullmetal alchemist conqueror of shamballa|fullmetal alchemist the movie
 Fate/stay night: Heaven's Feel|fate stay night heavens feel|heavens feel
-Sailor Moon R: The Movie|sailor moon r the movie|sailor moon the movie|sailor moon r
+Sailor Moon R: The Movie|sailor moon r the movie|sailor moon the movie|sailor moon r|sailor moon
 Sailor Moon Eternal|pretty guardian sailor moon eternal
 Cardcaptor Sakura: The Movie|cardcaptor sakura the movie
 Stand by Me Doraemon|stand by me doraemon movie|doraemon stand by me
@@ -1306,7 +1304,7 @@ Flee
 # ---- films made from television cartoons
 Ed, Edd n Eddy's Big Picture Show|ed edd n eddys big picture show|big picture show|ed edd n eddy movie|ed edd and eddys big picture show
 Regular Show: The Movie|regular show the movie|regular show movie
-Steven Universe: The Movie|steven universe the movie|steven universe movie
+Steven Universe: The Movie|steven universe the movie|steven universe movie|steven universe
 Codename: Kids Next Door – Operation: Z.E.R.O.|operation zero|kids next door operation zero|codename kids next door operation zero
 Dexter's Laboratory: Ego Trip|dexters laboratory ego trip|ego trip
 Billy & Mandy's Big Boogey Adventure|billy and mandys big boogey adventure|big boogey adventure
@@ -1338,14 +1336,14 @@ Jumbo
 100 Meters|hyakuemu|100 metres
 The Pout-Pout Fish|pout pout fish
 The House of Magic|thunder and the house of magic|house of magic
-A Turtle's Tale: Sammy's Adventures|a turtles tale sammys adventures|sammys adventures|a turtles tale
+A Turtle's Tale: Sammy's Adventures|a turtles tale sammys adventures|sammys adventures|a turtles tale|turtles tale
 The Wild Life|robinson crusoe
 The Son of Bigfoot|son of bigfoot
 Bigfoot Family
 Shark Bait|the reef
 Super Mario Bros.: The Great Mission to Rescue Princess Peach!|the great mission to rescue princess peach|super mario bros the great mission to rescue princess peach|super mario bros peach hime kyushutsu dai sakusen
-Street Fighter II: The Animated Movie|street fighter ii the animated movie|street fighter 2 the animated movie|street fighter the animated movie
-Sonic the Hedgehog: The Movie|sonic the hedgehog the movie|sonic ova
+Street Fighter II: The Animated Movie|street fighter ii the animated movie|street fighter 2 the animated movie|street fighter the animated movie|street fighter|street fighter 2
+Sonic the Hedgehog: The Movie|sonic the hedgehog the movie|sonic ova|sonic the hedgehog|sonic movie|sonic
 Happily Ever After|snow white happily ever after
 Pinocchio and the Emperor of the Night|pinocchio and the emperor of the night movie
 The Secret of NIMH 2: Timmy to the Rescue|secret of nimh 2|timmy to the rescue
@@ -1353,7 +1351,7 @@ The Trumpet of the Swan|trumpet of the swan
 # ---- second pass: more films that start with S
 Sgt. Stubby: An American Hero|sgt stubby|sergeant stubby
 Seoul Station
-The Seven Deadly Sins the Movie: Prisoners of the Sky|seven deadly sins prisoners of the sky|7 deadly sins prisoners of the sky
+The Seven Deadly Sins the Movie: Prisoners of the Sky|seven deadly sins prisoners of the sky|7 deadly sins prisoners of the sky|seven deadly sins
 Space Dogs: Adventure to the Moon|space dogs 2
 Space Dogs: Tropical Adventure|space dogs 3
 Spycies
@@ -1394,15 +1392,15 @@ Saving Santa
 Scooby-Doo! and Batman: The Brave and the Bold
 Scooby-Doo! and Krypto, Too!
 Scooby-Doo Goes Hollywood
-Sofia the First: Once Upon a Princess
+Sofia the First: Once Upon a Princess|sofia the first
 South Park: Post Covid
 South Park: The Streaming Wars
 South Park: Joining the Panderverse
 South Park: The End of Obesity
 South Park: Imaginationland
-Samurai Jack: The Premiere Movie
+Samurai Jack: The Premiere Movie|samurai jack
 Shrek the Halls
-Scared Shrekless
+Scared Shrekless|shrek halloween
 Snoopy: The Musical
 She's a Good Skate, Charlie Brown
 Someday You'll Find Her, Charlie Brown
@@ -1433,7 +1431,7 @@ The Sea Prince and the Fire Child|legend of sirius
 Space Warrior Baldios
 Sound! Euphonium: Our Promise: A Brand New Day
 Santa Company
-Solo Leveling: ReAwakening
+Solo Leveling: ReAwakening|solo leveling
 Sgt. Frog the Super Movie|keroro gunso the super movie
 Sunshine Barry and the Disco Worms|disco worms
 Stowaways on the Ark
@@ -1573,7 +1571,7 @@ Ben 10 Versus the Universe: The Movie
 Happily N'Ever After 2: Snow White Another Bite at the Apple|happily never after 2
 Bionicle 2: Legends of Metru Nui
 Bionicle 3: Web of Shadows
-FernGully 2: The Magical Rescue
+FernGully 2: The Magical Rescue|ferngully 2
 Ivan Tsarevich and the Gray Wolf
 Ivan Tsarevich and the Gray Wolf 2
 Ivan Tsarevich and the Gray Wolf 3
@@ -2544,6 +2542,18 @@ Sailor Moon Cosmos Part 1
 Sailor Moon Eternal Part 1
 Strawberry Shortcake Meet Strawberry Shortcake
 Superman The Last Son of Krypton
+toy story|toy story 1
+trolls|trolls 1
+the tigger movie|tigger
+transformers one|transformers|transformers animated movie
+the tale of despereaux|tale of despero|tale of desperado
+Steamboat Willie
+shrek|shrek 1|shrek one
+spider-man into the spider-verse|spiderman|spider man|spider man movie
+soul|soul movie
+sing|sing 1
+the smurfs|smurf movie
+snow white|the seven dwarfs|seven dwarfs|the 7 dwarfs|7 dwarfs|7 dwarves
 
 [drop]
 # The data half of this list was a batch of live-action history films (and one live-action Sonic film) filed under
@@ -2598,5 +2608,3 @@ Alexander Nevsky
 # The bank ran Shaun the Sheep into the Were-Rabbit film as a spelling: it is a film of its own (added above).
 the curse of the were-rabbit|shaun the sheep
 the curse of the were-rabbit|curse of the were rabbshaun the sheep movie
-
-[show]

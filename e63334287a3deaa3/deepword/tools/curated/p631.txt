@@ -1,7 +1,7 @@
 list: ~631
 # Curated answers for the list "~631" (bank file p631.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
-#   631 | Name a pro team in the US or Canada whose nickname doesn't end in S
+#   631 | Name a pro sports team in the US or Canada whose nickname does not end in S, like the Miami Heat
 # One answer per line, in any spelling the list accepts (node tools/curate.js show ~631 prints them).
 # Then: node tools/curate.js check ~631
 #

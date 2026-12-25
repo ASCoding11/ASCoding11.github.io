@@ -480,6 +480,11 @@ Kyiv|keiv|kyev
 Kabul|kabool
 Lilongwe|lilongway
 Funafuti|funafooti
+Seoul|soul
+Accra|akra
+Oslo|oslow
+Phnom Penh|nom pen
+Vientiane|veintiane|vientianne|viantiane
 
 [drop]
 # No answer is dropped. These are spellings that came with the data and are not a name of the city (see the rule

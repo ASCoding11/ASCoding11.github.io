@@ -90,7 +90,6 @@ Knee hockey
 Sixes lacrosse
 Indoor lacrosse
 rinkball
-kayak polo
 international rules football
 indoor netball
 fast5 netball
@@ -128,6 +127,7 @@ team handball
 net ball
 unihockey
 quadball
+hurley
 
 [drop]
 gaelic handball

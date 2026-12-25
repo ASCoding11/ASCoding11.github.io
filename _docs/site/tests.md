@@ -84,6 +84,8 @@ fixed the run says so, and the line comes out.
 - `_tests/boards.test.js`: the shared lists (leaderboards, Aisles, schools, Hot right now, Fastest climbing, and the boards in Shell
   Crackers, Quizstream and Rampline) skip a record they can't read and still show everyone else, and the leaderboards
   keep everyone when thousands play.
+- `_tests/visit-counter.test.js`: the visit counter (`analytics/tracker.js`) saves every 30 seconds for the first 2 minutes and every 2
+  minutes after, and leaving the page still saves the time up to that moment.
 - `_tests/study-tools.test.js`: Docket and Prompted draw everything in a restored backup as plain text.
 - `_tests/level-codes.test.js`: Geometry Run's level codes (built-in and editor pieces come through whole, oversized ones are left out).
 - `_tests/main-address.test.js`: every page Google may list gives ascoding11.com as its main address (see

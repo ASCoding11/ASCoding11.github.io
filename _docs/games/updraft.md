@@ -11,7 +11,7 @@ The Orrery), with one checkpoint (the gate on the Crown, for anyone who has reac
 means falling until something catches you, or, beyond the gate, until the black river at the bottom carries you back
 to the gate (Three.js, Firebase Realtime Database rooms under `rooms/up-…`, same project and rules as Rumble Karts;
 Quick match uses `rooms/up-pub-1` to `up-pub-4`; invite links go through the home page as `#up-<code>`). The page
-has two scripts of its own and loads `pieces.js` and `climber.js` (how everything looks; see Models below). The
+has two scripts of its own and loads `pieces.js`, `climber.js` and `moves.js` (how everything looks and moves; see Models below). The
 first, `UpCore` (between `/*CORE-START*/` and `/*CORE-END*/`), has no DOM or Three.js in it: the movement constants
 `C` (a fixed 1/120 s step; keep them as they are, the whole course is measured against them), the collision (upright
 boxes, optionally turned or sloped, and cylinders, in an 8 m grid; the vertical move is swept, so even at full fall
@@ -250,8 +250,22 @@ by default; only shown on touch screens). It does nothing on computers, with a c
 while watching. Measured with a player who only uses the stick and Jump, upright: the next platform was on the screen
 37–78% of the time before and 88–100% now.
 
-**How the climber moves** (picture only; `UpCore` never sees it): `poseAvatar` has a jump in three parts (off the back
-foot, gathered at the top, legs reaching for the landing). `st.lean` and `st.bank` tip the whole body as you speed up,
+**How the climber moves** (picture only; `UpCore` never sees it): `updraft/moves.js` (`UpMoves`) turns the 11 joints that
+`makeAvatar` builds; `poseAvatar` only calls it. Standing, walking, running, sprinting, the running leap, the windmilling
+arms of a long fall and the hard landing are real people's moves from `motionkit/`. The game doesn't load MotionKit (1.9 MB
+with its clips): `node e63334287a3deaa3/updraft/tools/bake-moves.js` puts the moves on this figure and writes them as a
+13 KB table at the end of `moves.js`. Run it again after changing which moves are used, and keep the names in `moves.js`
+and in Settings, which the licences ask for. The standing jump, the slide and the pull up onto a ledge are posed by hand,
+because the captured ones looked worse (a stiff jump, a slide flat on the back).
+- Clips play straight, with no smoothing, and only a change of move fades (0.13 s, less for a landing). The old way eased
+  every joint all the time, which let the shoes slide. The stride is as long as the ground covered (`pace`), the lower shoe
+  sets the height of the hips, and a jump goes off the foot that is down and lands on the other. Measured: the shoe on the
+  ground slides under 1 cm a frame at every speed. Before December 2026 it slid 14.6 cm at a run: that run played backwards.
+- A step is heard when a foot lands (`go` returns the count), no longer once every so many metres.
+- Other climbers' height in a jump is worked out from their path on your screen, so nothing new is sent.
+- To compare moves, film them side by side before choosing; the test plays every speed and every change of move.
+
+`st.lean` and `st.bank` tip the whole body as you speed up,
 stop and turn; other climbers bank from how fast they turn, worked out here, so nothing new is sent. In the air your
 shadow has a pale ring (`myRim`): it is how you judge a landing, and a dark spot couldn't be seen on the far side's dark
 stone. The view widens a little as a fall gets fast (not with reduced motion), and a phone buzzes on a hard landing, a

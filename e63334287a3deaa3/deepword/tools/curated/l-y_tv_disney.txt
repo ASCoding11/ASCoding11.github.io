@@ -53,16 +53,16 @@ Goof Troop
 TaleSpin
 DuckTales (1987)
 Adventures of the Gummi Bears|gummi bears
-Mighty Ducks animated series
+Mighty Ducks animated series|mighty ducks|the mighty ducks
 Hercules: The Animated Series|hercules
-101 Dalmatians: The Series|101 dalmatians the series
+101 Dalmatians: The Series|101 dalmatians the series|101 dalmatians|101 dalmations
 Doug|disney's doug|brand spanking new doug
 Mickey Mouse Works
 American Dragon
 Stitch and Ai
 Mickey Mouse Funhouse
-Mickey Mouse Mixed-Up Adventures
-Disney Junior Ariel|ariel series
+Mickey Mouse Mixed-Up Adventures|mixed up adventures
+Disney Junior Ariel|ariel series|ariel|disney jr ariel|disney jrs ariel
 Kindergarten: The Musical
 Pupstruction
 Hey A.J.!|hey aj
@@ -95,7 +95,7 @@ Fillmore!
 Disney's Hercules
 Pickle and Peanut
 Future-Worm!
-Billy Dilley's Super-Duper Subterranean Summer
+Billy Dilley's Super-Duper Subterranean Summer|billy dilley
 Monsters at Work
 Chibi Tiny Tales
 Broken Karaoke
@@ -107,9 +107,9 @@ Kirby Buckets
 Crash and Bernstein
 Kick Buttowski
 Motorcity
-Randy Cunningham: 9th Grade Ninja
+Randy Cunningham: 9th Grade Ninja|randy cunningham
 Ultimate Spider-Man
-Star Wars Rebels
+Star Wars Rebels|rebels
 Star Wars Resistance
 The 7D
 Ducktales (2017)
@@ -149,7 +149,7 @@ The Wuzzles|wuzzles
 Lots of Lots
 The Edison Twins
 Danger Bay
-The All-New Mickey Mouse Club|mmc
+The All-New Mickey Mouse Club|mmc|new mickey mouse club|the new mickey mouse club
 Just Like Mom
 Teen Win Lose or Draw
 Walt Disney World Inside Out
@@ -176,9 +176,9 @@ Kid vs. Kat
 Rekkit Rabbit
 Avengers Assemble
 Hulk and the Agents of S.M.A.S.H.
-Guardians of the Galaxy (animated)
-Spider-Man (2017)
-Star Wars: The Clone Wars
+Guardians of the Galaxy (animated)|guardians of the galaxy
+Spider-Man (2017)|marvels spider man
+Star Wars: The Clone Wars|star wars clone wars|clone wars
 Lego Star Wars: The Freemaker Adventures
 Atomic Puppet
 Right Now Kapow
@@ -191,3 +191,103 @@ Slugterra
 Ready for Preschool
 Raw Toonage
 Kick Buttowski: Suburban Daredevil|kick buttowski
+RoboGobo|robo gobo
+Iron Man and His Awesome Friends|marvels iron man and his awesome friends|iron man and his friends|iron man
+Sofia the First: Royal Magic|royal magic
+Magicampers|magi campers
+BeddyByes|beddy byes
+The Wiggles|wiggles
+Ella the Elephant
+Jungle Cubs
+The Legend of Tarzan|tarzan|legend of tarzan
+Sister, Sister
+Dinosaurs
+Growing Pains
+Madeline|the new adventures of madeline
+Ocean Girl
+The Raccoons|raccoons
+Fraggle Rock
+Care Bears
+The Baby-Sitters Club|babysitters club|baby sitters club|the babysitters club
+Teamo Supremo
+Marsupilami
+Honey, I Shrunk the Kids: The TV Show|honey i shrunk the kids
+Muppets Tonight
+Sing Me a Story with Belle
+Brotherly Love
+The Torkelsons
+Braceface
+The Charlie Brown and Snoopy Show|charlie brown and snoopy show|charlie brown and snoopy
+The Worst Witch
+Wolfblood
+Mako Mermaids
+Backstage
+Eerie, Indiana
+Omba Mokomba
+Mike's Super Short Show
+Leo Little's Big Show
+Chuggington
+Timmy Time
+Kate & Mim-Mim
+Guess How Much I Love You
+Tinga Tinga Tales
+Gaspard and Lisa
+P. King Duckling
+The Doodlebops|doodlebops
+Molang
+Nina Needs to Go!
+Whisker Haven Tales with the Palace Pets|whisker haven|palace pets
+Cars Toons|cars toon|maters tall tales
+Disney Tsum Tsum|tsum tsum
+Baymax Dreams|baymax
+Studio DC: Almost Live|studio dc
+Wizards of Waverly Place|wizards of waverly
+The Suite Life of Zack & Cody|zack and cody|zack & cody|zach and cody|sweet life of zack and cody|the sweet life of zack and cody
+Zack & Cody on Deck|sweet life on deck
+Phineas and Ferb|phineas ferb
+Miles from Tomorrowland|miles from tomorrow
+Sheriff Callie's Wild West|sheriff callie|sherriff callie
+Spidey and His Amazing Friends|spidey|spidey and friends|spidey and his friends|spider man and his amazing friends
+Moon Girl and Devil Dinosaur|moon girl|moongirl
+The Ghost and Molly McGee|molly mcgee
+Buzz Lightyear of Star Command|buzz lightyear
+Chip 'n Dale Rescue Rangers|chip and dale|chip n dale
+Bizaardvark|bizzaardvark|bizardvark|bizarvark
+Gabby Duran & the Unsittables|gabby duran
+The Famous Jett Jackson|jett jackson
+ZOMBIES The Re-Animated Series|zombies
+Tangled: The Series|tangled
+Penn Zero: Part-Time Hero|penn zero
+Miraculous: Tales of Ladybug & Cat Noir|ladybug|lady bug|ladybug and cat noir|ladybug and chat noir
+The New Adventures of Winnie the Pooh|winnie the pooh
+Recess|disneys recess
+Mickey and the Roadster Racers|roadster racers|mickey and the roadsters
+Mickey Mouse Clubhouse|mickeys clubhouse|mickey clubhouse|mickey mouse club house plus
+That's So Raven|raven|so raven
+Jake and the Never Land Pirates|neverland pirates|never land pirates|jake and the pirates|jake and the neverland
+Doc McStuffins|doctor mcstuffins
+Star vs. the Forces of Evil|star vs forces of evil
+Lilo & Stitch: The Series|lilo and stitch the show
+Descendants Wicked World|descendants
+High School Musical The Musical The Series|hsm the series|high school musical series
+Minnie's Bow-Toons|bow toons|bowtoons
+Alice's Wonderland Bakery|alice in wonderland bakery|wonderland bakery
+Vampirina|vamperina
+Star Wars Young Jedi Adventures|jedi adventures|young jedi
+
+[drop]
+marvel studios assembled
+just beyond
+muppets mayhem
+turner and hooch
+american born chinese
+mighty ducks game changers
+crossover
+pick of the litter
+journey to the center of the earth
+intertwined
+it was always me
+limbo
+tierra incognita
+parallels
+knights of castelcorvo

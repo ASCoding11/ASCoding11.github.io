@@ -60,6 +60,10 @@ king poseidon
 burger beard
 mrs tentacles
 stanley s squarepants
+Goofy Goober
+David Hasselhoff
+Johnny Elaine
+Santa Claus
 
 [lure]
 # The deep-cut jokes that the whole internet quotes.
@@ -85,8 +89,6 @@ the quickster
 robot krabs
 the cyclops
 
-[deep]
-
 [add]
 Mama Krabs|betsy krabs
 Robo Sandy
@@ -94,7 +96,7 @@ Robo Patrick
 Robo Plankton
 Madame Kassandra
 Sardines
-David Hasselhoff
+David Hasselhoff|hasselhoff
 Bubble Poppin Boys
 Chocolate guy
 Fodder
@@ -183,14 +185,14 @@ Lou
 Lenny
 Thaddeus
 Dave
-Johnny Elaine|realistic fish head|the realistic fish head|fish head|johnny the news fish
-Officer Nancy|nancy omalley|officer nancy omalley
+Johnny Elaine|realistic fish head|the realistic fish head|fish head|johnny the news fish|news guy|fish news guy|news fish|the news guy|news anchor
+Officer Nancy|nancy omalley|officer nancy omalley|police officer|the cop|cop
 Officer John|officer john slugfish
 Officer Rob
 Craig Mammalton|the tan guy
 Frankie Billy
 Billy Fishkins
-Purple Doctorfish|the doctor|dr forrest|doctor fish
+Purple Doctorfish|the doctor|dr forrest|doctor fish|dr fish
 Dr Gill Gilliam|gill gilliam
 Colonel Carper
 Howard Blandy
@@ -207,11 +209,11 @@ Hans|hans the hand
 Sea Bear|the sea bear|sea bears
 Sea Rhinoceros|the sea rhinoceros
 Nosferatu|count orlok
-Clamu|clamu the giant clam|giant clam|the giant oyster
+Clamu|clamu the giant clam|giant clam|the giant oyster|clam
 Mr Doodles|mr doodles the worm
 Jerry|jerry the snail
 Mary|mary the snail
-Rocky|rocky the rock|patricks rock
+Rocky|rocky the rock|patricks rock|rock
 No Name|the blue jellyfish|blue jellyfish
 Queen Jellyfish
 The Gorilla|gorilla
@@ -228,7 +230,7 @@ Sinister Slug|the sinister slug
 Smitty Werbenjagermanjensen|smitty werbenjägermanjensen|smitty werben man jensen|smitty|he was number one|smitty werbenjagermanjenson
 Tattletale Strangler|the tattletale strangler|the strangler|strangler
 Dirty Dan|the real dirty dan
-Pinhead Larry
+Pinhead Larry|pinhead
 Jack Kahuna Laguna|jkl|j k l|jack kahuna laguna the surfer
 Twitchy
 Kelpy G
@@ -258,7 +260,7 @@ Burger Beard|burger beard the pirate|burgerbeard
 Bubbles|bubbles the dolphin
 King Poseidon|poseidon
 Otto|otto the robot
-Sage
+Sage|keanu reeves
 El Diablo
 Sue Nahmee
 Barb
@@ -289,10 +291,35 @@ pa cheeks|sandys dad
 randy cheeks|sandys brother|randy
 Cashina
 Judy
+Santa Claus|santa
+Magic Conch|magic conch shell|conch shell|the conch
+Nematodes|nematode
+Reg|salty spitoon bouncer|salty spitoon guy|bouncer
+Gale Doppler
+Slappy
+squidward tentacles|octopus|the octopus|squidworth
+patrick star|starfish|the starfish
+gary|the snail|snail|gery
+pearl|whale|the whale|perl
+sandy cheeks|squirrel|the squirrel|sandie|sandy squirrel
+mr krabs|crab|the crab
+larry the lobster|lobster|the lobster
+karen|computer|the computer|planktons computer wife
+mrs puff|mrs poof|pufferfish|puffer fish
+the flying dutchman|ghost|the ghost|ghost pirate
+patchy the pirate|pirate|the pirate
+alaskan bull worm|worm|the worm
+old man jenkins|cannonball jenkins
+fred|my leg fish
+king neptune|the king
+princess mindy|mermaid|the mermaid
+Angry Jack|judge|the judge
+Squidina Star|patricks sister squidina
+Sherm SquarePants|sherm
+Monty P. Moneybags|mr moneybags
+mystery|seahorse|the seahorse
 
 [drop]
 # Doubles: the same fish under a second name (the name is kept as a spelling above).
 nat peterson
 rosy cheeks
-
-[show]

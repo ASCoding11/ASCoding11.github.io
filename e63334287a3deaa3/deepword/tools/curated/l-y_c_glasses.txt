@@ -27,6 +27,8 @@ Mr. Peabody
 Mandark
 Bunsen Honeydew
 Simon
+Peter Griffin
+Clark Kent
 
 [gem]
 Leonard Hofstadter
@@ -36,19 +38,18 @@ Roz
 Alan Powers|the brain from arthur
 Mr Ratburn
 Grandma Thora
-Jane Read|mrs read
-Chas Finster
+Jane Read|mrs read|arthurs mom
+Chas Finster|chaz|chas|chazz
 Grandpa Lou|lou pickles
 Howard DeVille
-Hugh Neutron
-Scrooge McDuck
-Ludwig Von Drake
-Gyro Gearloose
+Hugh Neutron|jimmy neutrons dad
+Scrooge McDuck|scrooge
+Ludwig Von Drake|ludwig
+Gyro Gearloose|gyro
 Grandma Duck
 Lawrence Fletcher
-Ford Pines|stanford pines
+Ford Pines|stanford pines|ford
 Willow Park
-Marcy Wu
 Dib Membrane|dib
 Waylon Smithers|smithers
 Database
@@ -83,7 +84,7 @@ Gabriel Agreste
 Nathalie Sancoeur
 Harold from Total Drama
 Mrs Potato Head
-Mei Lee
+Mei Lee|mei|meilin|meilin lee
 Dawn Bellwether|bellwether
 Doctor Doppler|delbert doppler
 Maurice
@@ -108,7 +109,7 @@ Berdly
 Maru
 Ignis Scientia|ignis
 Lester Crest
-Futaba Sakura
+Futaba Sakura|futaba
 Byakuya Togami
 Toko Fukawa
 Albert Wesker|wesker
@@ -120,7 +121,7 @@ Gendo Ikari
 Kensuke Aida
 Yuki Nagato
 Shinpachi Shimura
-Maki Zenin
+Maki Zenin|maki
 Kento Nanami|nanami
 Satoru Gojo|gojo
 Captain Kuro
@@ -138,7 +139,7 @@ Franky Franklin
 Umino Gurio|umino
 Kizaru
 Donquixote Doflamingo|doflamingo
-Ittetsu Takeda
+Ittetsu Takeda|takeda
 Kiyoko Shimizu
 Shintaro Midorima|midorima
 Shoichi Imayoshi
@@ -155,7 +156,7 @@ Weevil Underwood
 Joe Kido
 Kenny from Beyblade
 Stuart Bloom
-Phyllis Vance
+Phyllis Vance|phyllis
 Artie Abrams
 Lane Kim
 Stevie Kenarban
@@ -167,7 +168,7 @@ Bill Lumbergh
 Dennis Nedry
 Henry Jones Sr
 Indiana Jones
-Kip Dynamite
+Kip Dynamite|kip
 Teddy Duchamp
 Wayne Szalinski
 Nick Szalinski
@@ -192,14 +193,14 @@ Wesley Wyndam-Pryce
 Farkle Minkus
 Paul Pfeiffer
 Father Mulcahy
-Brick Heck
+Brick Heck|brick
 Andre Johnson Jr
 Higgins from Ted Lasso|leslie higgins
 Jessica Fletcher
 Father Brown
 Penelope Garcia
 Mrs Doubtfire
-Dorothy Michaels
+Dorothy Michaels|tootsie
 Alvy Singer
 The Professor from Money Heist|sergio marquina
 Frank Rossitano
@@ -213,7 +214,7 @@ Nite Owl|dan dreiberg
 Aunt May
 Tenth Doctor
 Neo
-Morpheus
+Morpheus|morpheous
 Trinity
 Agent Smith
 Agent J
@@ -250,3 +251,94 @@ Duke Nukem
 Kazuhira Miller
 Funky Kong
 Wrinkly Kong
+Peter Griffin
+Penfold
+Postman Pat|pat clifton
+Miss Honey|jennifer honey
+Winston from Overwatch|winston
+Mr. Garrison|herbert garrison|mister garrison
+Mr. Frond|phillip frond
+Didi Pickles|didi
+John Darling|john from peter pan
+Mr. Snoops
+Sam Dullard|squid from rocket power
+Will McKenzie
+Wenda
+Odlaw
+KnowsMore
+Fungus
+Dexter's Dad|dexters father
+Principal Brown
+Professor Elm|elm
+Ren Amamiya|joker from persona 5|persona 5 joker|joker persona|akira kurusu
+Brainy from Hey Arnold
+Egghead Jr.|egghead junior
+Brains from Thunderbirds|brains|brains thunderbirds
+Hiro Nakamura
+Dwayne Wayne
+Cobra Bubbles
+Cyril Figgis
+Chief Bogo|bogo
+Kevin the Minion|kevin
+Bob the Minion|bob
+Stuart the Minion|stuart
+Edna Mode|edna|edna from the incredibles
+Bunsen Honeydew|bunsen|professor honeydew|doctor honeydew
+Simon|alvin and the chipmunks simon|simon the chipmunk
+Leonard Hofstadter|leonard|leonard from big bang theory
+Dr. Eggman|eggman|robotnik|doctor robotnik|egg man
+Professor McGonagall|mcgonagall
+Professor Trelawney|trelawney
+Arthur Weasley|mr weasley
+Moaning Myrtle|myrtle
+Harry Potter|harry
+Clark Kent|superman
+Egon Spengler|egon
+Geordi La Forge|geordi
+Carl Fredricksen|carl from up|the old man from up|old man from up
+Chuckie Finster|chucky|chuckie from rugrats
+Mr. Crocker|denzel crocker|crocker
+Velma Dinkley|velma from scooby doo
+Marcie|marcie from peanuts
+Stanley Hudson|stanley
+Toby Flenderson|toby
+Maurice Moss|moss
+Geppetto|gepetto|gepeto
+Milo Thatch|milo
+Atticus Finch|atticus
+Amy Farrah Fowler|amy
+Tony Stark|iron man
+Doctor Octopus|otto octavius
+Beast|hank mccoy
+Commissioner Gordon|james gordon|jim gordon
+Barbara Gordon|oracle
+Napoleon Dynamite|napoleon
+Santa Claus|santa
+Dilton Doiley|dilton
+Numbuh Two|numbuh 2|hoagie
+Numbuh One|numbuh 1|number one
+Connie Maheswaran|connie
+Old Man McGucket|mcgucket
+Conan Edogawa|conan
+Tenya Iida|iida
+Master Roshi|roshi
+Kabuto Yakushi|kabuto
+Shino Aburame|shino
+Uryu Ishida|uryu|ishida
+Sosuke Aizen|aizen
+Nanao Ise|nanao
+Kyoya Ootori|kyoya
+Kei Tsukishima|tsukishima|tsukki
+E. Gadd|professor elvin gadd
+Lisa Loud|lisa
+Clyde McBride|clyde
+Eliza Thornberry|eliza
+Sadness|sadness from inside out
+Mr. Magoo|magoo
+Hermes Conrad|hermes
+Priya Mangal|priya
+Arnold Perlstein|arnold from the magic school bus
+
+[drop]
+baljeet
+stinky pete

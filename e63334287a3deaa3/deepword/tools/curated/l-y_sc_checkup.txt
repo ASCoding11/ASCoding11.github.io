@@ -28,6 +28,30 @@ tonsils
 bones
 neck
 tongue
+stethoscope
+thermometer
+scale
+Shot
+Needle
+vaccines
+--- 30
+blood test
+eye test
+hearing test
+Urine test
+gloves
+tongue depressor
+reflex hammer
+blood pressure cuff
+feet
+asks questions
+eye chart
+Flu shot
+breath
+medications
+light
+hair
+computer
 
 [gem]
 growth chart
@@ -43,20 +67,20 @@ moles
 Otoscope
 Ophthalmoscope
 Sphygmomanometer
-Pulse oximeter
+Pulse oximeter|pulse ox|finger clip
 Penlight
 Tuning fork
 Snellen chart
 Stadiometer
 Baby scale
-Exam gown|paper gown
+Exam gown|paper gown|gown|hospital gown
 Paper on the exam table|exam table paper
 Ear thermometer
 Forehead thermometer
 Oral thermometer
 Ear speculum
 Swab|throat swab
-Nasal swab
+Nasal swab|swabs nose|nose swab
 Cotton swab
 Needle
 Syringe
@@ -66,9 +90,9 @@ Booster shot
 Tetanus shot
 Covid test
 Covid vaccine
-Urine test|urine sample
+Urine test|urine sample|urine|pee test|pee sample
 Pee in a cup
-Blood draw
+Blood draw|blood sample|drawing blood|draw blood|takes blood
 Lab work
 Ekg|ecg|electrocardiogram
 X ray
@@ -84,7 +108,7 @@ Sports physical
 School physical
 Physical exam
 Wellness visit
-Hernia check
+Hernia check|hernia
 Scoliosis check|scoliosis
 Spine
 Abdomen
@@ -140,7 +164,7 @@ Hop on one foot
 Bend over
 Touch your toes
 Take a deep breath
-Cough for me
+Cough for me|turn your head and cough|turn and cough
 Stick out your tongue
 Open wide
 Look up
@@ -168,19 +192,17 @@ Ask about safety
 Ask about bullying
 Ask about vaping|vaping
 Ask about smoking|smoking
-Ask about alcohol|alcohol
+Ask about alcohol|alcohol|drinking
 Ask about pain
 Ask how you feel
 Questionnaire
 Health history form
 Insurance card
-Medical chart
+Medical chart|chart|charts|medical records
 Electronic health record
 Vital signs|vitals
 Nurse
-Pediatrician
 Medical assistant
-Waiting room
 Exam room
 Sink
 Sharps container
@@ -206,8 +228,7 @@ Tablet
 Printer
 Prescription pad
 Referral
-Follow up appointment
-Next appointment
+Follow up appointment|next appointment
 Shot record
 Vaccine card
 Growth curve
@@ -323,7 +344,6 @@ Skin cancer check
 Mole check
 Hearing aid
 Ear tubes
-Cerumen
 Nasal passages
 Sinus pressure
 Jaw
@@ -337,7 +357,6 @@ Tape measure
 Scale weight
 Digital scale
 Balance scale
-Pulse ox|finger clip
 Heart monitor
 Stethoscope earpieces
 Cold stethoscope
@@ -356,3 +375,23 @@ Cotton ball and tape
 Smiley face sticker
 Lollipop reward
 Toy from the treasure box|prize box
+Hands
+Stool sample|poop sample|stool test
+Diagnosis
+Your health|health|overall health
+Notes|takes notes|writes notes
+Notepad|notebook
+Vitamin levels|vitamins|vitamin deficiency
+vaccines|vaccination|vaccinations|immunizations|immunization|jab|jabs
+reflex hammer|hammer|knee hammer
+medications|medicine|medicines
+oxygen level|oxygen|blood oxygen|oxygen levels
+stomach|belly
+says say ah|say ahh|says ahh|say aah
+asks questions|questions|ask questions|asks you questions
+exercise habits|exercise
+exam table|bed|examination table|doctors bed
+washes hands|wash hands
+blood pressure cuff|cuff|arm cuff
+tells you to breathe in|breathe in|breathe in and out
+earwax|cerumen

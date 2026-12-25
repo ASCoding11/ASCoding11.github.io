@@ -35,6 +35,10 @@ rounders
 wiffle ball
 flag football
 --- 30
+Track and field
+Catch
+Pro wrestling
+Beer pong
 
 [gem]
 caber toss
@@ -52,12 +56,12 @@ Greco-Roman wrestling
 Freestyle wrestling
 Sumo|sumo wrestling
 Aikido
-Jiu-jitsu|jujitsu|ju jitsu|brazilian jiu jitsu|bjj
+Jiu-jitsu|jujitsu|ju jitsu|brazilian jiu jitsu|bjj|jujutsu
 Sambo
 Schwingen|swiss wrestling
 Ssireum
 Glima
-Water balloon fight
+Water balloon fight|water balloon toss|water balloons|water balloon throwing
 Spear throwing
 Tenpin bowling|ten pin bowling
 Skee-ball|skeeball
@@ -68,7 +72,7 @@ Kilikiti
 Danish longball|langbold
 Corkball
 Vitilla
-Soccer|association football
+Soccer|association football|womens soccer
 Futsal
 Beach soccer
 Horseball
@@ -84,7 +88,7 @@ Diabolo
 Winter guard
 Throws pentathlon
 Strongman
-Cow chip throwing|cow pat throwing|cowpat throwing
+Cow chip throwing|cow pat throwing|cowpat throwing|cow patty throwing|cow pie throwing|cow dung throwing
 Tuna toss|tuna throwing
 Jeu provencal
 Raffa
@@ -97,12 +101,74 @@ Walking basketball
 Streetball
 Ultimate frisbee|ultimate
 Bean bag toss
-Shuriken throwing
+Shuriken throwing|ninja stars|throwing stars|shuriken|ninja star throwing
 Javelin throw
 Discus throw
 Hammer
-Medicine ball throw
+Medicine ball throw|medicine ball
 Little League baseball|little league
 Bocce ball
-Sevens rugby
 Team handball|olympic handball
+Track and field|athletics|track
+Catch|playing catch|game of catch|throwing a ball|ball throwing
+Pro wrestling|wwe|professional wrestling|lucha libre
+MMA|ufc|mixed martial arts|cage fighting
+Hapkido
+Roping|lasso|lassoing|calf roping|team roping|steer roping
+Paper plane throwing|paper airplane throwing|paper airplanes|paper airplane|paper planes
+Pumpkin chunking|pumpkin chucking|punkin chunkin|pumpkin throwing
+Beer pong|cup pong|water pong
+Wallball|wall ball
+Pentathlon
+Pitching pennies|penny pitching|pitch and toss|coin toss
+Brick throwing
+Pie throwing|custard pie throwing|pie in the face
+Fishing|casting|fly fishing|fly casting
+Bean bag throw|beanbag throw
+Rock throwing|stone throwing|throwing rocks
+Whirlyball
+Flickerball
+Wheelchair netball
+Korbball
+Marbles|marble
+Tama-ire|tamaire
+Softball throw
+rugby sevens|Sevens rugby
+Egg throwing|egg toss|egg tossing
+Snowball Fighting|snowball fight|snowball throwing|snowball|snowballs|snowball fights
+Stone skimming|skipping stones|skipping rocks|skimming stones
+KanJam|can jam
+Fastpitch Softball|fastpitch|fast pitch
+Slowpitch Softball|slowpitch|slow pitch
+baseball|pitching|mlb
+hammer throw|hammer throwing|hammer toss|throwing the hammer
+pesapallo|finnish baseball
+highland games|scottish highland games
+axe throwing|throwing axes|hatchet
+Knife throwing|throwing knives|knife throw
+Tomahawk throwing|tomahawk
+Mobile phone throwing|cell phone throwing|phone throwing
+Haggis hurling|haggis throwing
+Hay bale toss|hay bale throwing
+Boot throwing|wellington boot throwing|boot toss
+frisbee|frisby|frisbees|frisbee throwing
+basketball|free throws|nba
+shot put|shot putting|shotput
+javelin|spear|javelin throwing
+discus|discus throwing
+bowling|bowl
+cornhole|bags|bag toss|corn hole toss
+Seven a side football|seven a side
+cricket|womens cricket
+Nine pin bowling|kegeln
+Candlepin bowling|candlestick bowling
+jai alai|cesta punta
+
+[drop]
+five a side football
+softball slowpitch
+jai alai cesta punta
+candlestick bowling
+kegeln
+womens football
+womens cricket

@@ -24,6 +24,14 @@ St. Louis City SC
 Exeter City
 Lincoln City
 Bradford City
+York City
+Salford City
+Grimsby Town
+Mansfield Town
+Crawley Town
+Cheltenham Town
+Harrogate Town
+Oxford City
 
 [gem]
 Swindon Town
@@ -224,7 +232,6 @@ Cleveland City Stars
 Harrisburg City Islanders
 Mobile City
 Dallas City
-City SC
 Cape Town All Stars
 Addis Ababa City
 Dire Dawa City
@@ -299,3 +306,76 @@ Llangollen Town
 Tredegar Town
 Hitchin Town
 Wolverton Town
+Halifax Town|fc halifax town|halifax|football club halifax town
+St. Louis City SC|city sc|st louis|stl city
+Manchester City|manchester|mcfc
+New York City FC|nyc
+Orlando City|orlando
+Sporting Kansas City|sporting kc|skc|sporting kansas
+Barry Town|barry town united|barry
+Leicester City|leicester|lcfc
+Newport Pagnell Town football club|newport pagnell town|newport pagnell
+Angel City|acfc
+Oklahoma City Energy|okc energy
+Kansas City Current|kc current
+Norwich City|norwich
+Birmingham City|birmingham
+Cardiff City|cardiff
+Swansea City|swansea
+Hull City|hull
+Stoke City|stoke
+Bristol City|bristol
+Coventry City|coventry
+Ipswich Town|ipswich
+Luton Town|luton
+Huddersfield Town|huddersfield
+Exeter City|exeter
+Lincoln City|lincoln
+Bradford City|bradford
+Swindon Town|swindon
+Northampton Town|northampton
+Shrewsbury Town|shrewsbury
+Fleetwood Town|fleetwood
+Melbourne City|melbourne
+Mumbai City|mumbai
+Cork City|cork
+Derry City|derry
+Harrogate Town|harrogate
+Mansfield Town|mansfield
+Cheltenham Town|cheltenham
+Grimsby Town|grimsby
+Macclesfield Town|macclesfield
+Cambridge City|cambridge
+Oxford City|oxford
+Bath City|bath
+Gloucester City|gloucester
+Worcester City|worcester
+Chester City|chester
+Salford City|salford
+York City|york
+Truro City|truro
+Yeovil Town|yeovil
+Edinburgh City|edinburgh
+Elgin City|elgin
+Brechin City|brechin
+Louisville City|louisville
+Detroit City|detroit
+Lansing City|lansing
+Hanoi City|hanoi
+Ho Chi Minh City|ho chi minh
+Bangor City|bangor
+Aldershot Town|aldershot
+Braintree Town|braintree
+Farnborough Town|farnborough
+Kettering Town|kettering
+Bala Town|bala
+Aberystwyth Town|aberystwyth
+Carmarthen Town|carmarthen
+Prestatyn Town|prestatyn
+Port Talbot Town|port talbot
+Cwmbrân Town|cwmbran
+Warrenpoint Town|warrenpoint
+Bognor Regis Town|bognor regis
+
+[drop]
+fc halifax town
