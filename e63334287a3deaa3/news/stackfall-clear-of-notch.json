@@ -1,0 +1,15 @@
+{
+  "kind": "fix",
+  "title": "Stackfall: clear of the notch",
+  "tags": [
+    "Stackfall"
+  ],
+  "items": [
+    "Move, turn and drop buttons keep clear of the notch when you hold your phone sideways."
+  ],
+  "es": {
+    "Stackfall: clear of the notch": "Stackfall: lejos de la muesca",
+    "Stackfall": "Stackfall",
+    "Move, turn and drop buttons keep clear of the notch when you hold your phone sideways.": "Los botones de mover, girar y soltar quedan lejos de la muesca cuando giras el móvil."
+  }
+}
