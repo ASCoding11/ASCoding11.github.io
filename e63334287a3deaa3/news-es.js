@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Docket always shows the due date": "Docket siempre muestra la fecha de entrega",
+    "A long class name no longer hides an assignment's due date, or pushes the page wider than your phone.": "El nombre largo de una clase ya no oculta la fecha de entrega de una tarea ni hace que la página sea más ancha que tu móvil.",
+    "Prompted wraps a long link in a school's notes, and Canvas Wrapped a long course name, so you can read all of it.": "Prompted divide en varias líneas un enlace largo en las notas de una universidad, y Canvas Wrapped el nombre largo de un curso, para que puedas leerlo entero.",
     "Bed Battles has a clear aim on phones": "Bed Battles deja la mira libre en el móvil",
     "Bed Battles": "Bed Battles",
     "Carry as many items as you like: the item bar and health no longer cover the crosshair.": "Lleva todos los objetos que quieras: la barra de objetos y la vida ya no tapan la mira.",

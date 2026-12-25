@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.201.2', title: 'Docket always shows the due date', kind: 'fix',
+     items: [
+      'A long class name no longer hides an assignment\'s due date, or pushes the page wider than your phone.',
+      'Prompted wraps a long link in a school\'s notes, and Canvas Wrapped a long course name, so you can read all of it.']},
     {date: '2026-12-24', version: '2.201.1', title: 'Bed Battles has a clear aim on phones', kind: 'fix',
      tags: ['Bed Battles'], items: [
       'Carry as many items as you like: the item bar and health no longer cover the crosshair.',
