@@ -7,7 +7,9 @@ Project Daedalus, a build plan for a compact one-stick Bluetooth LE game control
 reading page with a few live parts, not a workbench: `index.html` uses the `.guide` styles from `site.css` (with the
 grey look of `pages.css`) plus a `<style>` block of its own (`dd-` classes: inline SVG drawings that take their
 colours from the site's variables, wide tables in `.dd-scroll` wrappers so they scroll sideways on a phone, the code
-box, the 3D viewer and the tester). `preview.jpg` is the card picture.
+box, the 3D viewer and the tester). `preview.jpg` is the card picture. On the Engineering page its card link has
+the extra class `whole` (`site.css`), so beside the text the drawing shows uncropped instead of cut at the controller's
+middle; the other cards keep the usual crop from the top left.
 
 **The design has not been built**: the page says so in its first box; take that box out, and update the costs, only
 when someone has built and tested one. Prices, JLCPCB fees, the US duty rate, shop listings and the FCC and
