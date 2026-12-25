@@ -1,0 +1,11 @@
+{
+  "kind": "fix",
+  "title": "Productivity and Web Apps: every project is now listed at the top",
+  "items": [
+    "Click Docket, Prompted, Canvas Wrapped or any other name and the page jumps straight to it, so you no longer have to scroll to find out what is there."
+  ],
+  "es": {
+    "Productivity and Web Apps: every project is now listed at the top": "Productividad y Apps web: ahora todos los proyectos aparecen arriba",
+    "Click Docket, Prompted, Canvas Wrapped or any other name and the page jumps straight to it, so you no longer have to scroll to find out what is there.": "Haz clic en Docket, Prompted, Canvas Wrapped o cualquier otro nombre y la página salta directo a él, así que ya no tienes que bajar para ver lo que hay."
+  }
+}
