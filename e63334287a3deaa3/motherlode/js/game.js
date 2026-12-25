@@ -146,10 +146,13 @@
   var pic = TycoonIcons.html; TycoonIcons.page();          // the little pictures: emoji in the texts, drawn by ../tycoon-icons.js
   // money that comes in at one place: while the last "+$" is still by its start the new one is added to it, as two of them can't be read
   var paid = {};
-  function payFloat(at, x, y, cash, size) {
-    var p = paid[at], f = p && p.f; if (f && f.t < 0.6 && floats.indexOf(f) >= 0) { p.sum += cash; f.txt = '+' + money(p.sum); f.t = Math.min(f.t, 0.1); f.size = Math.max(f.size, size); return; }
-    floatText(x, y, '+' + money(cash), '#ffe14a', size); paid[at] = { f: floats[floats.length - 1], sum: cash };
+  function payFloat(at, x, y, cash, size, say, col) {
+    say = say || function (n) { return '+' + money(n); };
+    var p = paid[at], f = p && p.f; if (f && f.t < 0.6 && floats.indexOf(f) >= 0) { p.sum += cash; f.txt = say(p.sum); f.t = Math.min(f.t, 0.1); f.size = Math.max(f.size, size); return; }
+    floatText(x, y, say(cash), col || '#ffe14a', size); paid[at] = { f: floats[floats.length - 1], sum: cash };
   }
+  // the levels just bought at one button, added up the same way: "+7 LV", not seven on top of each other
+  function saysLv(n) { return '+' + n + ' ' + L('LV'); }
   function floatText(x, y, txt, col, size) { floats.push({ x: x, y: y, txt: txt, col: col || '#ffe14a', size: size || 26, t: 0, life: 1.25 }); if (floats.length > 40) floats.shift(); }
   function cashTarget() { var r = q('#coin').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }
   function flyCoins(wx, wy, n) {
@@ -178,14 +181,16 @@
   var cineEl = q('#cine'), cineT = 0, cineTill = 0;
   function flash() { if (calm()) return; cineEl.hidden = false; cineEl.classList.remove('flash'); void cineEl.offsetWidth; cineEl.classList.add('flash'); clearTimeout(cineT); cineT = setTimeout(cineOff, 700); }
   function cineOff() { if (cineEl.classList.contains('go')) return; cineEl.hidden = true; cineEl.classList.remove('flash'); }
-  // kicker (small label), title (big), sub (one line under it). o: { sec, sm (smaller, higher up), star (gold), flash }
+  // kicker (small label), title (big), sub (one line under it). o: { sec, sm (smaller, higher up), star (gold), flash,
+  // side (in the rock left of the mine when there is room for it, so what is new stays in sight) }
   function cine(kicker, title, sub, o) {
     o = o || {};
     q('#cineK').textContent = kicker || ''; q('#cineT').innerHTML = pic(esc(title || '')); q('#cineS').textContent = sub || '';
     cineEl.hidden = false; cineEl.className = ''; void cineEl.offsetWidth;
+    var room = o.side && !LAND ? oxTarget() - EL - 24 : 0, side = room >= 300; if (side) cineEl.style.setProperty('--cw', Math.min(400, room) + 'px');
     var sec = o.sec || 2.4; cineEl.style.setProperty('--cd', sec + 's');
     cineTill = Date.now() + sec * 1000 + 60; if (LAND && backToast()) nextToast();   // (a low screen: the banner lies over the messages, so they come after it)
-    cineEl.className = 'go' + (o.sm ? ' sm' : '') + (o.star ? ' star' : '') + (o.flash ? ' flash' : '');
+    cineEl.className = 'go' + (o.sm ? ' sm' : '') + (side ? ' side' : '') + (o.star ? ' star' : '') + (o.flash ? ' flash' : '');
     clearTimeout(cineT); cineT = setTimeout(function () { cineEl.className = ''; cineEl.hidden = true; }, sec * 1000 + 60);
   }
   // a number that counts up in an element (the welcome card, the Stars card)
@@ -231,7 +236,7 @@
       case 'unload': if (e.m === m) { burst(PILE.x + PILE.w / 2, -20, 6, ['#fff', oreOf(m, 0).col], 120); AU.play('chunk', 0.6); } break;
       case 'up':
         var w = btnWorld(e.m, e.kind, e.i);
-        if (w && e.m === m) { floatText(w.x + w.w / 2, w.y - 6, '+' + e.n + ' ' + L('LV'), '#9dff6a', 24); burst(w.x + w.w / 2, w.y + 10, 10, ['#9dff6a', '#fff', '#ffd21f'], 200); }
+        if (w && e.m === m) { payFloat('lv' + e.kind + (e.i || 0), w.x + w.w / 2, w.y - 6, e.n, 24, saysLv, '#9dff6a'); burst(w.x + w.w / 2, w.y + 10, 10, ['#9dff6a', '#fff', '#ffd21f'], 200); }
         // a held Upgrade button climbs a semitone a level, up to an octave
         var nowB = performance.now(); buyRun = nowB - buyAt < 600 ? Math.min(12, buyRun + 1) : 0; buyAt = nowB;
         AU.play(e.n >= 10 ? 'big' : 'buy', buyRun ? buyRun / 2 : Math.random()); buzz(10);
@@ -249,7 +254,7 @@
         if (e.m === m) {
           kick(0.65); party(60);
           burst(320, e.i * ROW + 90, 30, ['#c98a4b', '#ffd21f', '#fff'], 320);
-          cine(L('New shaft'), L('Shaft {n}', { n: e.i + 1 }), L('{o}: each level digs {x} times as much as in the shaft above', { o: L(oreOf(m, e.i).name), x: D.SHAFT.PG }), { sm: true, sec: 1.9 });
+          cine(L('New shaft'), L('Shaft {n}', { n: e.i + 1 }), L('{o}: each level digs {x} times as much as in the shaft above', { o: L(oreOf(m, e.i).name), x: D.SHAFT.PG }), { sm: true, side: true, sec: 1.9 });
           scrollTo(e.i * ROW + ROW / 2);
         }
         dirty = true; refreshPanel(); break;

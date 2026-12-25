@@ -295,9 +295,11 @@ that helper with a ring round it (`openCrew(aim)`). The
 lift's and the minecart's panels start with the dollars a second they move or sell, like a shaft's.
 
 **Feel** (see FEEL at the top of `game.js`) comes in three sizes: small (every buy: the button squashes, a tap ring,
-a tick that rises in pitch through a run of buys, eased floating numbers), medium (a milestone, a hire: a short
+a tick that rises in pitch through a run of buys, eased floating numbers; levels or sales in quick succession at one
+place are added up in one number, `payFloat`), medium (a milestone, a hire: a short
 shake and a burst) and large (a new shaft, a new mine, a cash-in: the `#cine` banner, a flash, confetti, a bigger
-shake). With the device's reduced-motion setting on there is no shake, flash, confetti or pulsing button, and cards
+shake). The banner of a new shaft stands in the rock left of the mine when there are 300 px for it (computers; `side` in
+`cine`), so the shaft it is about stays in sight; on a phone it lies over the mine as before. With the device's reduced-motion setting on there is no shake, flash, confetti or pulsing button, and cards
 and banners fade in. Shake is trauma-based and decays; confetti is capped at 260 pieces and drawn on two canvases,
 `#fxb` under the panels and `#fx` over them, so it never covers a panel being read; coins fly on `#fx`, and on
 `#fxb` while a card or the panel is open. The cash counter drops at once when money is spent and rolls up quickly
