@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.230.39', title: 'Backrooms Escape: now in Spanish', kind: 'fix',
+     tags: ['Backrooms Escape'], items: [
+      'The whole game speaks Spanish: the menu, the hints, the messages and all five tapes. Switch any time under Settings.',
+      'On tablets the tape count no longer sits on top of your bars, and on small phones the messages stay off each other.']},
     {date: '2026-12-25', version: '2.230.38', title: 'Thereabouts: How to play, all in Spanish', kind: 'fix',
      tags: ['Thereabouts'], items: [
       'One paragraph of How to play was still in English when the game was in Spanish.']},

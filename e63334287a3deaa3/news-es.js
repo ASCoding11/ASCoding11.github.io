@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Backrooms Escape: now in Spanish": "Backrooms Escape: ahora en español",
+    "Backrooms Escape": "Backrooms Escape",
+    "The whole game speaks Spanish: the menu, the hints, the messages and all five tapes. Switch any time under Settings.": "Todo el juego está en español: el menú, las pistas, los mensajes y las cinco cintas. Cambia de idioma cuando quieras en Ajustes.",
+    "On tablets the tape count no longer sits on top of your bars, and on small phones the messages stay off each other.": "En tabletas, la cuenta de cintas ya no tapa tus barras, y en teléfonos pequeños los mensajes no se enciman.",
     "Thereabouts: How to play, all in Spanish": "Thereabouts: Cómo se juega, todo en español",
     "Thereabouts": "Thereabouts",
     "One paragraph of How to play was still in English when the game was in Spanish.": "Un párrafo de Cómo se juega seguía en inglés con el juego en español.",
