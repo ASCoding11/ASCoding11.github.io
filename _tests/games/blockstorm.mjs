@@ -33,6 +33,15 @@ export default {
   saves: ['blockstorm_profile'], saved: () => { const p = JSON.parse(localStorage.blockstorm_profile || 'null'); return p && [p.active, p.loadouts.map(l => l.guns), Object.keys(p.owned)]; },
 
   rules: {
+    'a save with a bad part in it still opens, and keeps the rest': async t => {
+      const set = async v => { await t.eval(v => localStorage.setItem('blockstorm_profile', JSON.stringify(v)), v); await t.load(true); t.check(await t.eval(() => !!document.querySelector('#btnSolo')), 'the menu came up empty'); return t.eval(() => __bs.profile); };
+      const mine = { name: 'Mine', guns: { primary: 'buzz_cube', backup: null, sniper: null, special: null } };
+      let p = await set({ owned: { block_ar: { level: 4 }, buzz_cube: null, boom_box: { level: 'x' } }, loadouts: [mine, null, { name: 5 }, mine, null, { name: 'x' }], active: 5, look: 'x', custom: { odd: 3 }, settings: { sens: 'x', fov: 95 } });
+      t.same([p.owned.block_ar.level, p.owned.buzz_cube.level, p.owned.boom_box.level], [4, 1, 1], 'the guns'); t.same(p.loadouts.map(l => l.name), ['Mine', 'Loadout 2', 'Loadout 3', 'Mine'], 'the loadouts');
+      t.same([p.active, typeof p.look, Object.keys(p.custom).length, p.settings.sens, p.settings.fov], [0, 'number', 0, 1, 95], 'the rest');
+      p = await set({ owned: { block_ar: { level: 5 } } }); t.same([p.owned.block_ar.level, p.loadouts.length], [5, 4], 'a save without loadouts');
+      p = await set({ owned: { block_ar: { level: 5 } }, loadouts: [mine, mine, mine, mine], active: 2, look: 77, custom: {}, settings: { fov: 70 } }); t.same([p.owned.block_ar.level, p.active, p.look, p.settings.fov, p.loadouts.map(l => l.name).join()], [5, 2, 77, 70, 'Mine,Mine,Mine,Mine'], 'a good save');
+    },
     'a kill counts, the fifth unlocks Rare guns, and most kills wins': async t => {
       await t.press('#btnSolo'); t.need(await alone(t, true), 'no clear line on any roof'); await t.run(300); t.same(await t.eval(() => [__b.hp, __b.sh]), [100, 100], 'the bot’s health and shield'); await t.eval(() => { __bs.G.player.kills = 4; });
       t.check(await shoot(t, () => !__b.alive), 'four seconds of rifle fire at a bot six metres away did not bring it down'); await t.run(700); t.same(await t.eval(() => [__bs.G.player.kills, __b.deaths, __bs.G.player.tier, __bs.G.player.weapons.filter(w => w).every(w => w.def.r === 1)]), [5, 1, 1, true], 'kills, the bot’s deaths, your gun tier and whether every gun is Rare');
@@ -91,6 +100,10 @@ export default {
     },
   },
   breaks: [
+    { name: 'a lost loadout in the save stays lost', find: 'if (!is(o) || !is(o.guns)) p.loadouts[i] = l;', put: 'if (false) p.loadouts[i] = l;', test: 'a save with a bad part in it still opens, and keeps the rest' },
+    { name: 'a gun with no level in the save stays so', find: 'if (!is(o)) p.owned[id] = { level: 1 };', put: 'if (!is(o)) continue;', test: 'a save with a bad part in it still opens, and keeps the rest' },
+    { name: 'one bad part wipes the whole save', find: 'if (!is(p) || !p.owned) return n;', put: 'if (!is(p) || !p.owned || !p.loadouts || !p.loadouts[1]) return n;', test: 'a save with a bad part in it still opens, and keeps the rest' },
+    { name: 'a fifth bad loadout in the save is kept', find: 'p.loadouts = p.loadouts.filter(', put: '[].filter(', test: 'a save with a bad part in it still opens, and keeps the rest' },
     { name: 'kills are not counted', find: 'killer.kills++; killer.streak++;', put: 'killer.streak++;', test: 'a kill counts, the fifth unlocks Rare guns, and most kills wins' },
     { name: 'Rare guns after six kills', find: 'const TIER_KILLS = [0, 5,', put: 'const TIER_KILLS = [0, 6,', test: 'a kill counts, the fifth unlocks Rare guns, and most kills wins' },
     { name: 'coming back takes ten seconds', find: 'v.respawnT = 3.2;', put: 'v.respawnT = 10;', test: 'being shot down costs a life, and you come back after three seconds' },

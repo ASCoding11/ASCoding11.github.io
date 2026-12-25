@@ -52,17 +52,26 @@
   // a story played for the first time starts from its plan's `start` (merged into a fresh save)
   var START0 = { up: { rake: 1, rakePush: 1 }, tool: 1, seen: { grab: 1, bin: 1, chute: 1, shop: 1 } };
   function applyStart(s) { var st0 = PLAN.start || START0; for (var k2 in st0) { var v = st0[k2]; if (v && typeof v === 'object' && !Array.isArray(v) && s[k2] && typeof s[k2] === 'object') { for (var k3 in v) s[k2][k3] = v[k3]; } else s[k2] = v; } }
+  /* A damaged save: a part that is missing or is not the kind of thing it should be (a word where a number goes, a list
+     where named parts go) starts again as in a fresh save, and everything else is kept. */
+  function kind(a, b) { return a === null || (typeof a === 'number' ? typeof b === 'number' && b >= 0 && isFinite(b) : typeof a === typeof b && b !== null && Array.isArray(a) === Array.isArray(b)); }
+  function take(to, from) { for (var k0 in to) if (from[k0] != null && kind(to[k0], from[k0])) to[k0] = from[k0]; }
+  function numbers(list, start) { for (var i0 = 0; i0 < A.length; i0++) if (!kind(0, list[i0])) list[i0] = start[i0]; return list; }
+  function level(id, v, start) { var u0 = upById(id); return kind(0, v) ? Math.min(Math.floor(v), u0 ? u0.costs.length : 1) : start; }
   var state = fresh();
-  try { var raw = JSON.parse(localStorage.getItem(KEY) || 'null'); if (raw && raw.v === 1) { var f = fresh(); for (var k in f) if (raw[k] != null) state[k] = raw[k];
+  try { var raw = JSON.parse(localStorage.getItem(KEY) || 'null'); if (raw && raw.v === 1) { var f = fresh(), k; if (STORY !== 'main') applyStart(f); for (k in state) if (!kind(state[k], raw[k])) state[k] = f[k]; else if (raw[k] != null) state[k] = raw[k];
     // nobody loses an ability: a rake bought before push was split off could push
     if (raw.up && raw.up.rakePush == null && raw.up.rake) state.up.rakePush = 1;
-    for (k in f.up) if (state.up[k] == null) state.up[k] = 0; for (k in f.set) if (state.set[k] == null) state.set[k] = f.set[k]; } } catch (e) {}
+    for (k in f.up) state.up[k] = level(k, state.up[k], f.up[k]); for (k in f.set) if (state.set[k] == null || !kind(f.set[k], state.set[k])) state.set[k] = f.set[k];
+    if (state.pos && !(typeof state.pos.x === 'number' && typeof state.pos.z === 'number' && typeof state.pos.yaw === 'number')) state.pos = null;
+    if (!Array.isArray(state.leaves)) state.leaves = null; } } catch (e) {}
   // a story never played before: its start, and the settings the player already chose in the Walled Gardens
-  if (STORY !== 'main' && !(raw && raw.v === 1)) { applyStart(state); try { var mainSave = JSON.parse(localStorage.getItem(WR.saveKey('main')) || 'null'); if (mainSave && mainSave.set) for (k in state.set) if (mainSave.set[k] != null) state.set[k] = mainSave.set[k]; } catch (e) {} }
+  if (STORY !== 'main' && !(raw && raw.v === 1)) { applyStart(state); try { var mainSave = JSON.parse(localStorage.getItem(WR.saveKey('main')) || 'null'); if (mainSave && mainSave.set) take(state.set, mainSave.set); } catch (e) {} }
+  if (!WR.QUALITY[state.set.q]) state.set.q = null;
   // a save from before the Front Yard existed has five gardens: it keeps them as they were and gets the yard, open, as a sixth
-  ['unlocked', 'done', 'bagUnits', 'gone'].forEach(function (key) { if (!Array.isArray(state[key])) state[key] = fresh()[key]; while (state[key].length < A.length) state[key].push(key === 'unlocked' && A[state[key].length].open ? 1 : 0); });
-  if (STORY !== 'main') { if (!state.story || typeof state.story !== 'object') state.story = {}; if (!Array.isArray(state.nets)) state.nets = [];
-    WR.CHUTES.forEach(function (c, i) { if (c.kind === 'net' && !state.nets[i]) state.nets[i] = { n: 0, u: zeros() }; if (state.nets[i] && state.nets[i].u) while (state.nets[i].u.length < A.length) state.nets[i].u.push(0); }); }
+  ['unlocked', 'done', 'bagUnits', 'gone'].forEach(function (key) { numbers(state[key], fresh()[key]); });
+  if (STORY !== 'main') WR.CHUTES.forEach(function (c, i) { var nt = state.nets[i]; if (c.kind !== 'net') { state.nets[i] = null; return; }
+    if (!nt || !kind(0, nt.n) || !Array.isArray(nt.u)) state.nets[i] = { n: 0, u: zeros() }; else numbers(nt.u, zeros()); });
   /* Steady hands (the upgrade id `hold`: keep grabbing while the button is held) was taken out, so every handful is its
      own click or tap. Whoever had it gets its 120 acorns back, once; `up.hold` stays in the save, always 0. */
   var holdBack = 0; if (state.up.hold) { holdBack = 120; state.acorns += holdBack; state.up.hold = 0; }
@@ -297,7 +306,7 @@
   function nextTool(d) { for (var i = 1; i <= NT; i++) { var t = (tool + d * i + NT * 3) % NT; if (owns(t)) { setTool(t); return; } } }
   // the story's tools: their models (in front of the camera, or out in the garden), shown while they are in hand
   XT.forEach(function (t) { t.view = t.model ? t.model(WR.vmKit, vm, scene) : null; if (t.view) { if (!t.view.parent) vm.scene.add(t.view); t.view.visible = false; } });
-  if (tool >= NT || (tool >= 3 && !owns(tool))) tool = state.tool = 0;
+  if (!owns(tool)) tool = state.tool = 0;
   // their tool-bar slots (4 and 5): the plan's name and, if it has one, its icon (the inside of a 24 by 24 svg)
   function slotLabels() { XT.forEach(function (t, k) { var b = document.querySelector('.slot[data-tool="' + (3 + k) + '"]'); if (!b) return; b.querySelector('span').textContent = T(t.name); if (t.icon) b.querySelector('svg').innerHTML = t.icon; }); }
   slotLabels();

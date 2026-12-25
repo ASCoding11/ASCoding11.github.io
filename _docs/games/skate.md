@@ -146,6 +146,7 @@ Nothing is for sale.
   key), and `skate:unlock` (the title's "Testing: unlock everything" switch, which works only while `SKATE_PREVIEW`
   is true and never changes the saved goals) as JSON, and `skate:name`, which is plain text because party.js writes
   it. Keys are in `keybinds:skate`. account-nudge.js saves the first three and the name to the player's account.
+  A part of `skate:prog` that can't be read starts again as the game opens, and the rest stays.
 - **Online.** `rooms/gr-<code>/players/<uid>`, 8 at most, quick match in `gr-pub-1` to `gr-pub-4`; the room runs on
   the game relay (`netrelay-config.js`). Everyone writes only their own node, always with `n, c, x, z, h, ts` (the
   shared rules want them), plus the pose packed in `q` (`pack`/`unpack`: only add to its end), score `sc`, best
@@ -153,6 +154,9 @@ Nothing is for sale.
   longest; only the host's node has the match `m`, the duel's state `d` and the bots' scores `bs`. If the host goes,
   the next one carries on from the last `d`. Skaters pass through each other and are drawn with `../netsmooth.js`.
   Party rooms never have bots. Results go to elo.js.
+  The countdown and the first second of the match clock follow the room's clock (`c.t`), not the pictures drawn, so a slow
+  computer starts with the others. It ends only once a first picture is drawn (`G.drawn`), and waits 5 s at most (`G.by`) if a
+  computer's clock is wrong. Whoever comes back to the tab when the others are done gets a whole match. Do nothing slow in `startNet` before the host's start message has gone out: the others wait for it.
 - **Tests.** `node e63334287a3deaa3/skate/tests/run.js` (add `long` for more) has bots skate every level and fails
   on a fall out of the world, a bad gap or a broken duel rule; it also prints scores, for tuning.
   `node e63334287a3deaa3/skate/tests/online.js` plays two and then three browsers in one room against a stand-in

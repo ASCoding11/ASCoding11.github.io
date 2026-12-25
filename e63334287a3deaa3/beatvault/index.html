@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/e63334287a3deaa3/earlytap.js"></script> <!-- taps on the menu count while the page loads (see README) -->
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
 <script src="es.js"></script> <!-- Geometry Run's Spanish words -->
 <script src="/namefilter.js"></script> <!-- masks rude words in level names typed or pasted in (see README) -->
@@ -640,6 +641,7 @@ var BV = (function () {
     for (bi = b0; bi <= b1; bi++) { list = L.bS[bi]; for (j = 0; j < list.length; j++) { s = list[j];
       if (S.x + hs > s.x0 && S.x - hs < s.x1 && S.y + hs > s.y0 && S.y - hs < s.y1) {
         var pt = s.y1 - (S.y - hs), pb = (S.y + hs) - s.y0;
+        if (s.floor && pt > 0.25) continue;   // already down in a hole: its far side is a wall, not a step
         if (pt < pb) { S.y = s.y1 + hs; if (S.vy < 0) S.vy = 0; if (gs > 0) S.grounded = true; }
         else { S.y = s.y0 - hs; if (S.vy > 0) S.vy = 0; if (gs < 0) S.grounded = true; }
       } } }

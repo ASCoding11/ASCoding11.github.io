@@ -253,7 +253,7 @@ Garlic pickle
 Mixed pickle
 Gongura pickle
 Avakaya
-Pickled chilies
+Pickled chilies|pickled chillies
 Pickled shallots
 Pickled red onions
 Pickled celery
@@ -1850,7 +1850,7 @@ Sprats in brine
 Pickled sprats
 Pickled anchovies
 Pickled eel
-Pickled cockles
+Pickled cockles|cockles|cockles in vinegar
 Pickled whelks
 Pickled winkles
 Pickled oysters
@@ -1878,3 +1878,5 @@ Pickled venison heart
 Pickled red hots|pickled hot sausage
 Pickled rope sausage
 Pickled wieners
+Pickled beets|beetroot
+Pickled red cabbage|red cabbage

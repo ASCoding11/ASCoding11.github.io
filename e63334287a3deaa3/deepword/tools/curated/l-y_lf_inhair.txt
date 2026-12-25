@@ -173,7 +173,7 @@ Alligator clip
 Duckbill clip
 U pins
 Kirby grips
-Hair slide
+Hair slide|slide
 Hair comb
 Side comb
 Circlet
@@ -398,7 +398,7 @@ Bigen
 Naturtint
 Herbatint
 Lush henna
-Hair grips
+Hair grips|grip
 Jaw clip
 Flexi clip
 Spin pins
@@ -624,3 +624,14 @@ Blowout cream
 Pomade wax
 Gel wax
 Hair spray wax
+Bun net
+Braids|plaits|plait
+Hairspray|hair spray|lacquer
+Curling iron|curling tongs
+Brush|hair brush|hairbrush
+Hairspray|spray
+Hair tie|bobble|hair bobble|elastic band
+Hat|cap
+Hair serum|serum
+Straightener|hair straighteners|straighteners
+Lice shampoo|nit treatment|nit shampoo

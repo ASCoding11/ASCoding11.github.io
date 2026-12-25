@@ -110,8 +110,21 @@ export default {
         t.same(await t.eval(() => [Object.keys(__btn.words).length, __btn.bad().join()]), [2, ''], 'words drawn, and the ones off their button or under its arrow, at ' + w + ' by ' + h + (es ? ' in Spanish' : ''));
       }
     } },
+    'no ore stands under a shaft\'s number or its share, and both read at computer size': { sizes: ['computer'], test: async t => {
+      await t.eval(() => { const c = Motherlode.core, M = c.S.mines[c.S.cur]; while (M.shafts.length < 8) M.shafts.push(JSON.parse(JSON.stringify(M.shafts[0])));
+        const A = window.MLArt, o = A.ore, x = A.text, r = window.__face = { ores: [], words: [] };
+        A.ore = function (c2, n, X, Y, z) { r.ores.push([X, Y, z / 2]); return o.apply(this, arguments); };
+        A.text = function (c2, s, X, Y, z, f, al) { if (/^#\d+$|^<?[\d.]+%$/.test(s) && X > 500) { c2.save(); c2.font = '700 ' + z + 'px Fredoka,ui-rounded,system-ui,sans-serif'; const w = c2.measureText(s).width; r.words.push([s, al === 'right' ? X - w : X - w / 2, al === 'right' ? X : X + w / 2, Y, z, c2.getTransform().a / devicePixelRatio]); c2.restore(); } return x.apply(this, arguments); }; });
+      for (const y of [0, 500, 1e5]) {
+        await t.eval(y => { Motherlode.scrollTo(y); }, y); await t.run(400); await t.eval(() => { __face.ores = []; __face.words = []; }); await t.run(60);
+        const got = await t.eval(() => ({ n: __face.words.filter(w => w[0][0] === '#').length, p: __face.words.filter(w => /%/.test(w[0])).length, ores: __face.ores.filter(o => o[0] > 480).length, under: __face.words.filter(w => __face.ores.some(o => o[0] + o[2] > w[1] && o[0] - o[2] < w[2] && o[1] + o[2] > w[3] - w[4] / 2 && o[1] - o[2] < w[3] + w[4] / 2)).map(w => w[0]).join(), small: __face.words.filter(w => w[4] * w[5] < 16).map(w => w[0] + ' ' + (w[4] * w[5]).toFixed(1)).join() }));
+        t.check(got.n > 0 && got.p > 0 && got.ores > 0, 'numbers, shares and ore are drawn at ' + y + ': ' + JSON.stringify(got)); t.same([got.under, got.small], ['', ''], 'words with ore under them, and words under 16px, at ' + y);
+      }
+    } },
   },
   breaks: [
+    { name: 'ore under the shaft share', file: 'js/game.js', find: 'y0 + 86 + (k >> 1) * 23', put: 'y0 + 60 + (k >> 1) * 23', test: 'no ore stands under a shaft\'s number or its share, and both read at computer size' },
+    { name: 'a shaft share too small to read', file: 'js/game.js', find: "WW - 14, y0 + 61, 20, shr", put: "WW - 14, y0 + 61, 13, shr", test: 'no ore stands under a shaft\'s number or its share, and both read at computer size' },
     { name: 'grown letters run off a button', file: 'js/game.js', find: 'if (sm > 13) {', put: 'if (false) {', test: 'the words on the lift and minecart buttons stay inside them in a short window' },
     { name: 'the dig hides the cash-in line', file: 'js/game.js', find: "!digSeen && !core.goal().endless && secondLine() === 'dig'", put: "!digSeen && secondLine() === 'dig'", test: 'past the end of the goals the box says when cashing in is worth it, also with the dig never opened' },
     { name: 'WASD only by letter', file: '../tycoon.js', find: "return at && used.indexOf(at) >= 0 ? at : k;", put: 'return k;', test: 'WASD work by place on other keyboards, with Caps Lock and with Option' },

@@ -49,7 +49,7 @@ Smokey Bear|smokey the bear
 Yogi Bear
 Boo-Boo|boo boo
 Winnie the Pooh|pooh|pooh bear
-Owl (Winnie the Pooh)|owl from winnie the pooh
+Owl (Winnie the Pooh)|owl from winnie the pooh|owl
 Rabbit (Winnie the Pooh)|rabbit from winnie the pooh
 Gopher (Winnie the Pooh)|gopher
 Kessie
@@ -91,7 +91,7 @@ General Woundwort
 Ratty
 Mole
 Mr. Badger
-Mr. Toad|toad of toad hall
+Mr. Toad|toad of toad hall|toad
 Otter (Wind in the Willows)
 Martin the Warrior
 Cluny the Scourge
@@ -144,7 +144,7 @@ Lady (direwolf)
 Hedwig
 Errol
 Pigwidgeon
-Remus Lupin
+Remus Lupin|lupin
 Fenrir Greyback
 Moony
 Prongs
@@ -675,3 +675,5 @@ Monty Mole
 Diglett
 Dugtrio
 Robbie the Reindeer
+Tufty|Tufty the squirrel
+Fox McCloud|star fox

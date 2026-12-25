@@ -653,17 +653,33 @@ let KIT = null;
 
 /* ================= profile ================= */
 const DEFAULT_SETTINGS = { sens: 1.0, fov: 80, vol: 0.8, botLevel: 1, minutes: 5, bots: 9, quality: 1 };
-let profile = store.get('profile', null);
-if (!profile || !profile.owned) {
-  profile = { name: 'You', look: Math.floor(Math.random() * 1e9), owned: {}, custom: {}, active: 0, loadouts: [], seen: '' };
-  for (const id of STARTER) profile.owned[id] = { level: 1 };
-  profile.loadouts = [
+const newProfile = () => ({
+  name: 'You', look: Math.floor(Math.random() * 1e9), owned: Object.fromEntries(STARTER.map(id => [id, { level: 1 }])), custom: {}, active: 0, seen: '',
+  loadouts: [
     { name: 'Starter', guns: { primary: 'block_ar', backup: 'pocket_pop', sniper: 'long_plank', special: null } },
     { name: 'Loadout 2', guns: { primary: 'boom_box', backup: 'pocket_pop', sniper: 'long_plank', special: 'chunk_rotor' } },
     { name: 'Loadout 3', guns: { primary: 'buzz_cube', backup: 'pocket_pop', sniper: null, special: null } },
     { name: 'Loadout 4', guns: { primary: null, backup: null, sniper: null, special: null } },
-  ];
+  ],
+});
+// A part of the save that can't be read goes back to how a new player has it, and the rest stays: one bad part used to leave the menu empty
+function mendProfile(p) {
+  const is = v => !!v && typeof v === 'object' && !Array.isArray(v), n = newProfile();
+  if (!is(p) || !p.owned) return n;
+  if (!is(p.owned)) p.owned = n.owned;
+  for (const id in p.owned) { const o = p.owned[id]; if (!is(o)) p.owned[id] = { level: 1 }; else if (!(o.level >= 1 && Number.isFinite(o.level))) o.level = 1; }
+  if (!is(p.custom)) p.custom = {};
+  for (const id in p.custom) if (!is(p.custom[id]) || !TYPES[p.custom[id].type] || !RARITIES[p.custom[id].r]) delete p.custom[id];
+  if (!Array.isArray(p.loadouts)) p.loadouts = [];
+  p.loadouts = p.loadouts.filter((o, i) => i < n.loadouts.length || is(o) && is(o.guns) && typeof o.name === 'string');
+  n.loadouts.forEach((l, i) => { const o = p.loadouts[i]; if (!is(o) || !is(o.guns)) p.loadouts[i] = l; else if (typeof o.name !== 'string') o.name = l.name; });
+  if (!p.loadouts[p.active]) p.active = 0;
+  if (!Number.isFinite(p.look)) p.look = n.look;
+  if (!is(p.settings)) p.settings = {};
+  for (const k in DEFAULT_SETTINGS) if (k in p.settings && !Number.isFinite(p.settings[k])) delete p.settings[k];
+  return p;
 }
+let profile = mendProfile(store.get('profile', null));
 profile.settings = Object.assign({}, DEFAULT_SETTINGS, profile.settings || {});
 if (profile.settings.botLevel === undefined || profile.settings.diff !== undefined) { profile.settings.botLevel = 1; delete profile.settings.diff; }
 if (!profile.uid) profile.uid = 'u' + Math.random().toString(36).slice(2, 12);
@@ -3853,7 +3869,7 @@ async function raise(fonts, menu) {
   clock.getDelta(); frame();
   kitSync(); if (CAPTAINS) CAPTAINS.onChange(kitSync);
   thumbRun();
-  if (navigator.webdriver) window.__bs = { get KIT() { return KIT; }, kitOn, kitLoad, G, NET, startMatch, hostStartMatch, NODES, BRIDGES, COL, findPath, nearestNode, get renderer() { return renderer; }, get scene() { return scene; }, get camera() { return camera; }, updateBot, joinRoomCode, quickMatch, setTouchUI, charById, CTF, losClear, onFloor, TOWERS, SPAWNS, CATALOG, CORE, FLAG_SPOTS, SKY, FIG, TEX, makeLook, makeGunModel, spawnChar, step, buildNext, LOOP, ARENA, updateWeather, updateRain, updateViewmodel, buildViewmodels, applyTier, animChar, drawFace, gunThumb, vm: () => [vmScene, vmCam] };
+  if (navigator.webdriver) window.__bs = { get KIT() { return KIT; }, get profile() { return profile; }, kitOn, kitLoad, G, NET, startMatch, hostStartMatch, NODES, BRIDGES, COL, findPath, nearestNode, get renderer() { return renderer; }, get scene() { return scene; }, get camera() { return camera; }, updateBot, joinRoomCode, quickMatch, setTouchUI, charById, CTF, losClear, onFloor, TOWERS, SPAWNS, CATALOG, CORE, FLAG_SPOTS, SKY, FIG, TEX, makeLook, makeGunModel, spawnChar, step, buildNext, LOOP, ARENA, updateWeather, updateRain, updateViewmodel, buildViewmodels, applyTier, animChar, drawFace, gunThumb, vm: () => [vmScene, vmCam] };
 }
 async function boot() {
   if (window.AutoRes && AutoRes.hold) AutoRes.hold(true);   // (until the arena stands: see holdRes)

@@ -31,6 +31,8 @@ acai bowl
 sweet and sour chicken
 tropical skittles
 tacos al pastor
+Mango
+Banana
 
 [gem]
 som tam
@@ -225,7 +227,7 @@ fruit cocktail
 frog eye salad
 Talenti Alphonso Mango sorbetto
 Outshine mango bars
-Solero Exotic
+Solero Exotic|solero
 pineapple whip
 mango smoothie bowl
 mango overnight oats
@@ -285,3 +287,25 @@ mango granita
 guava pastry
 mango puff pastry
 pineapple puff pastry
+Banana bread
+Banoffee pie
+Coconut water
+Coconut milk
+Lilt
+Um Bongo
+Banana split
+Banana milkshake
+Gammon and pineapple
+Kiwi|kiwi fruit
+Bananas and custard|banana and custard
+Cheese and pineapple sticks|cheese and pineapple|cheese and pineapple on sticks
+Banana chips
+Coconut ice
+Bounty|Bounty bar
+Tango Mango
+Plantain|fried plantain
+Coconut cake
+Banana
+Rubicon
+Canned pineapple|tinned pineapple
+Pineapple|pineapple cubes

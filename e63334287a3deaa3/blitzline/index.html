@@ -435,6 +435,17 @@ const TEAMS = [
   { n: 'Northpine Moose', ab: 'MOO', c: '#2d6a3e', c2: '#f1ead8', h: '#5a3b22', p: '#f1ead8' },
   { n: 'Volt City Meteors', ab: 'MET', c: '#5b2a8a', c2: '#bdf03c', h: '#bdf03c', p: '#2b1840' }
 ];
+// A part of the save that can't be read goes back to how a new player has it, and the rest stays: one bad part used to stop the whole game
+{
+  const team = (v) => Number.isInteger(v) && v >= 0 && v < TEAMS.length, won = (r) => Array.isArray(r) && r.length > 1 && r.every((n) => n >= 0 && Number.isFinite(n));
+  if (!team(SAVE.mine)) SAVE.mine = 0;
+  if (!team(SAVE.opp) || SAVE.opp === SAVE.mine) SAVE.opp = (SAVE.mine + 1) % TEAMS.length;
+  if (!['rookie', 'pro', 'allstar'].includes(SAVE.diff)) SAVE.diff = 'pro';
+  if (!(SAVE.qlen > 0 && Number.isFinite(SAVE.qlen))) SAVE.qlen = 4;
+  if (!SAVE.rec || typeof SAVE.rec !== 'object' || Array.isArray(SAVE.rec)) SAVE.rec = {};
+  for (const d of ['rookie', 'pro', 'allstar']) if (!won(SAVE.rec[d])) SAVE.rec[d] = [0, 0];
+}
+
 // juke: the chance your juke beats a tackler; help: how much your receivers win a ball a defender is also near (0 none); userTk scales how well your own side tackles and picks passes off;
 // stam: how fast your sprint runs out; fgWin: how wide the green part of the kick meter is
 const DIFFS = {

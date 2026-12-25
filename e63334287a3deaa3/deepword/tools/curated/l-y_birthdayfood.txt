@@ -35,6 +35,7 @@ tacos
 gummy bears
 mac and cheese
 --- 30
+Jelly and ice cream
 
 [gem]
 cookie cake
@@ -42,3 +43,38 @@ pinata candy
 pigs in a blanket
 fairy bread
 dirt cups
+
+[add]
+Party rings
+Sausage rolls
+Cocktail sausages|sausages on sticks|sausage
+Pork pies
+Wotsits
+Quavers
+Hula Hoops
+Twiglets
+Quiche
+Iced gems
+Vimto
+J2O
+Caterpillar cake|colin the caterpillar
+Cheese and pineapple sticks|cheese and pineapple
+Jelly and ice cream
+Scotch eggs|scotch egg
+Chocolate fingers
+Cucumber sticks|cucumber
+Grapes
+Strawberries
+Squash|orange squash
+Fruit Shoot
+Panda Pops
+Beer
+Wine
+Champagne
+Prosecco
+chips|crisps
+candy|sweets
+jello|jelly
+soda|fizzy drinks
+carrots|carrot sticks
+rice krispies treats|rice krispie cakes

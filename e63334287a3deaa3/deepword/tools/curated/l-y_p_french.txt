@@ -106,7 +106,7 @@ Theo Hernandez
 Christophe Dugarry
 Emmanuel Petit
 Frank Leboeuf
-Eric Cantona
+Eric Cantona|Cantona
 Sylvain Wiltord
 Louis Saha
 Yoann Gourcuff
@@ -415,3 +415,5 @@ Alexandre Desplat
 Michel Foucault
 Christine and the Queens
 Norman fait des videos
+Raymond Blanc
+Cyrano de Bergerac|Cyrano

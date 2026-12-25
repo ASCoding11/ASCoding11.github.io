@@ -361,9 +361,9 @@ Pancake mold
 Waffle iron
 Sandwich maker
 Panini press
-Toastie maker
+Toastie maker|sandwich toaster
 Hand mixer
-Immersion blender|stick blender
+Immersion blender|stick blender|hand blender
 Mini chopper
 Food processor
 Mini food processor
@@ -705,3 +705,9 @@ Measuring glass
 Shot glass
 Measuring beaker
 Pipette dropper
+Toaster
+Air fryer
+Slow cooker
+Mincer
+Coffee machine
+Waffle maker

@@ -69,7 +69,8 @@ Behind the title the computer plays itself.
 
 **Saved in this browser only**: `fastbreak:save` (`{ v: 1, mine, opp, diff, len, rec: { rookie, pro, allstar: [wins,
 losses] }, mute, size: 5 or 3, fouls, meter, assist }`; the last four are newer and get defaults, so older saves
-still load, and both sizes share one record).
+still load, and both sizes share one record). A part that can't be read goes back to how a new player has it as the
+game opens, and the rest stays.
 
 **Stats** (stats.js): `add('wins')` and `max('beat', 1 to 3)` for a win, `add('threes')` and `add('dunks')` for
 yours. **On touch screens**: a stick and six buttons whose names follow the moment: Shoot, Pass, Turbo, Move, Pick

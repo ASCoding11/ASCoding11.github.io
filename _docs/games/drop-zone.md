@@ -393,7 +393,11 @@ Sniper worked between shots (0.2 to 1.1 s after the shot, two sounds and the cas
 players' too, from their shot events), a reload motion for each kind (`RELOAD_ST`: magazine out, magazine in, rack;
 the Pump Shotgun a shell at a time; the Heavy Pistol's cylinder; the Bolt Sniper's bolt) with a sound at each stage,
 and a swing up from below when an item is taken out (`userData.sw`). Reloads show for you and for bots only, since a
-reload is not sent. `FLASH[id]` is the size of the muzzle flash and the length of its tongue (shotguns wide and
+reload is not sent. The left hand does the work (`rlHands`, timed per gun in `RLH`): down to the belt and back with the
+magazine or a shell, then to the rack. While it is out the gun is drawn without its magazine (`userData.rlE`, cut out
+with the corner ranges in `GUN_MAG`) and the loose one is drawn in the hand (`rlK`, `rlM`; at most `RL_N` at once; a
+gun over that number just keeps its magazine). `RL_POLE` turns the elbow outward meanwhile, or the upper arm sinks into the chest. With reduced motion
+the hand stays on the gun and only the gun moves. `FLASH[id]` is the size of the muzzle flash and the length of its tongue (shotguns wide and
 short, rifles and snipers long, SMGs a flicker; the big ones add a dimmer glow), `TR_TL` how long each family's
 tracer is, `shell` the spent case (a bit from the shared pool, only within 30 m; shotgun shells are red, the Heavy
 Pistol keeps its cases), and `PUNCH[id]` widens your view by up to 1.7° for a moment with each of your own shots
@@ -432,18 +436,33 @@ numbers in `index.html` (no files to load) taken from the site's MotionKit; whos
 `motionkit/CREDITS.md`. `GAIT` is a walk, a jog and a sprint: the path of the foot seen from the hip, how low the hips
 are, and how the chest, hips, left arm and elbow turn. `gaitMix` picks the mix for a speed, `gaitLeg` says where a foot
 is, `legTo` bends the leg to get there. While a foot is down it goes back exactly as fast as the body goes forward, so
-it doesn't slide (`LEG_U`, the drawn leg, sets the length of a step, not `LEG_L`, which is only for crawling). The legs
+it doesn't slide (`LEG_U`, the drawn leg, sets the length of a step). The legs
 turn up to 46 degrees toward the way the body is moving and step sideways or backward for the rest (`u.lt_`). `hurtFx`
 is a hit seen on this screen, your own, a bot's, or from another player's `s` event (nothing new is sent): the chest is
 pushed the way the shot went and comes back (`FLINCH`), further for a head shot, and the other way for a shot in the
 legs, which takes them from under it. `fallPose` is a knockout: thrown over by 40 damage or more or a
 head shot (`FALLS.back`), otherwise the knees give way (`FALLS.limp`), backward or forward by where the shot came from,
 no further than there is room. Someone running keeps going for a step (a light hit then drops them the way they were
-running), and someone in the air comes down to the ground first (`F.air`); a crowbar's victim waits for the bar to land (`SWING_HIT`); somebody already down lies
-still. It is all drawing: hit areas, aim, speed and damage don't use any of it. With reduced motion there is no flinch
+running), and someone in the air comes down to the ground first (`F.air`); a crowbar's victim waits for the bar to land (`SWING_HIT`); somebody already down
+sinks flat. It is all drawing: hit areas, aim, speed and damage don't use any of it. With reduced motion there is no flinch
 and a knockout topples over as before. Against the sine curves it replaced: the body goes up and down 5 cm in a run
 instead of 18, a planted foot stays put (it slipped 1.1 cm a picture), and nothing goes under the ground (3 cm
 before); one character costs about 0.001 ms more.
+
+**Down, picking up and healing (December 2026):** knocked down in Duos or Trios, the knees give, then the body comes down on its hands
+(`u.dk`, .55 s), and getting up is the same backward; the camera goes down and up with it (`camLow`). They crawl on hands and
+knees, left hand with right knee (`lowBody`, `lowArms`, `crawlAt`): each stays where it came down while the body goes over it, also
+sideways and turning on the spot, the hips ride over the lower knee, and on a slope the body lies along it. The height is set by
+the hit area for a downed player (0.55 m, the head 0.6 m, 1.35 m ahead): keep the two together. Whoever picks somebody up goes down on
+one knee, bent over them (`u.rk`, `kneelBy`). Nothing new is sent for it: online, a person of your own team is taken to be
+picking somebody up after standing still for half a second, facing them; other teams' bots online stay upright, because the area a
+shot can hit does too. In a match on one machine that area follows the kneeling body (`hitboxes`), so a shot at the head you see
+is a head shot. Healing (`healAt`, only you and this machine's bots, as others' heals aren't sent): the Shield Fizz is drunk from one hand, the
+Shield Jug from both with a breath halfway, and with a Bandage or Medkit the right hand goes from the box to the chest and the belly by turns.
+The "Down" line stands lower while you are down, so it isn't across your body (`#prompt.low`).
+  A bot kneels only while its pick-up is really going on (`revT` stays behind when it is called away), and a team-mate online who has
+  shot in the last seconds doesn't. Getting up, the hands take the weapon again halfway. Knocked out on one knee, the fall goes on from
+  there (`F.sk`). Sideways the steps are shorter, because a knee only reaches so far out: past that the shin flips over.
 
 **Winning and being knocked out (December 2026):** when a match is over, whoever has won (each of the winning team in Duos
 and Trios; in Box Fights and Zone Wars only after the last round, `MS.fin`) puts the gun away, leaps with both arms up and
@@ -596,7 +615,7 @@ two places to wander to, a bot usually takes the higher. Held up by a trunk or a
 then the other, before giving up. In stepped bots-only matches (tests only: `__dz.step`, `STUCK_LOG`) no bot gave up
 on a goal.
 
-**Bots indoors (practice only for now, `inOn`):** `inPath()` looks for a way through one building over a 2 m grid (A*). Every
+**Bots indoors (on the island, in practice and online, `inOn`):** `inPath()` looks for a way through one building over a 2 m grid (A*). Every
 step is tried with the rules a body moves by (`inWalk`: walls, stairs, headroom, one jump over a low wall, a drop to the floor
 below), so what it finds can be walked. Steps are remembered (`inN`), worked out a few at a time while the bots are on the plane
 (`inWarm`), and forgotten round a piece of the map or a build that breaks or goes up (`inTouch`). A building's balconies and
@@ -607,8 +626,9 @@ the door the old way, breaks what is in it, and the look begins just inside. Bot
 check used to be flat, and a roof over a chest was no roof). A bot sticks to the loot it
 is going for unless something else is a good deal nearer, and with the storm about to move it stays well inside the next circle:
 both used to have it turning round on the spot. Over whole matches of 11 bots, the time spent stuck went from 24% (8 matches) to
-about 0.2% (26 matches; none at all in the last 8). They also find more guns, so practice is a bit harder. Online, the bots of Duos, Trios and the other modes
-still find their way as before: changing that needs an owner's go-ahead.
+about 0.2% (26 matches; none at all in the last 8). They also find more guns, so matches with bots are a bit harder. Online (Duos and Trios) only
+the host's browser works this out, as with everything bots do, and nothing about it is sent: the others get the bots' positions as ever. When the
+host leaves, the next one starts looking afresh.
 
 **Maps:** `buildMapBg` draws the minimap and the big map from the land itself: sea by depth, sand, grass that pales
 with height, rock on steep faces, tracks and paving from the control map, lit from the north-west so slopes read,

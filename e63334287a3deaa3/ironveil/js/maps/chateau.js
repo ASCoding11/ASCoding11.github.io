@@ -266,7 +266,6 @@
     views: [[9, 1.9, 8, -1, 4.2, -14], [-28, 1.8, -52, -6, 3.5, -30], [30.5, 1.8, -15.5, 44, 2.6, -27]],
     paint: paint, par: [600, 900],
     exitLabel: 'Car', exitTitle: 'Get to Marcel\'s car at the back gate', exitHold: true,
-    via: [[-34, -64], [-17, -31.5], [-17, -27.5], [0, -12.5], [0, -21], [21.5, -20], [28, -20], [49, -20], [58, -20], [0, 62]],
     mapNotes: [[-6, -22, 'House'], [16, -21, 'Study'], [37, -5, 'Signals office'], [38, -17.2, 'Stable yard'], [-34, -66, 'Breach'], [58.5, -24.5, 'Back gate'], [0, 4, 'Forecourt'], [37, 37, 'Huts'], [-40, 6, 'Garden'], [-14, -48, 'Lawn']],
     build: (b, L, rnd) => {
       const HX = [-19.4, -12.65, -12.35, -5.65, -5.35, 5.35, 5.65, 12.35, 12.65, 19.4];      // the rooms' inner faces, west to east

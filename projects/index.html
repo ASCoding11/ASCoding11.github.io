@@ -61,13 +61,20 @@
     <p class="kicker">Free in your browser</p>
     <h1>Web Development Projects</h1>
     <p class="intro">Web apps we've built and coded ourselves: two classroom games and a way to walk around real places in 3D. Everything runs in the browser on a laptop or a phone, with no download or account needed. Our study tools are on the <a href="../productivity/">Productivity</a> page, and the rest of the games are on the <a href="../play/">Games</a> page.</p>
+    <nav class="jump" aria-label="On this page">
+      <ul class="related">
+        <li><a href="#hype-cycle-exchange"><b>Hype Cycle Exchange</b><span>A live market simulation a whole class plays at once</span></a></li>
+        <li><a href="#boxed"><b>Boxed</b><span>AMC and AIME practice, alone or as a live round</span></a></li>
+        <li><a href="#explore"><b>Explore</b><span>Walk around campuses and monuments in 3D</span></a></li>
+      </ul>
+    </nav>
   </header>
 
-  <!-- To add a game, copy a whole <article class="project"> ... </article> block and change the text, image and links.
-       Also add it to the Games list on the home page (../index.html). -->
+  <!-- To add a game, copy a whole <article class="project"> ... </article> block and change the text, image, links and id.
+       Add a link to that id in the jump list above, and add the game to the Games list on the home page (../index.html). -->
   <section aria-label="All web development projects">
     <div class="stack">
-    <article class="project">
+    <article class="project" id="hype-cycle-exchange">
       <a class="shot" href="../hype-cycle-exchange/" aria-label="Open Hype Cycle Exchange">
         <img fetchpriority="high" src="../hype-cycle-exchange/preview.png" srcset="../hype-cycle-exchange/preview-1280.webp 1280w, ../hype-cycle-exchange/preview-1920.webp 1920w" sizes="(max-width:900px) max(calc(100vw - 32px), 384px), 1200px" alt="Hype Cycle Exchange trading screen: a price ticker, buy and sell buttons for six stocks, a trading timer and a player's account value." width="1920" height="1200">
         <div class="ticker" aria-hidden="true"><span><b>A&amp;P</b><i class="u">+24.0%</i><b>CES</b><i class="u">+85.0%</i><b>WTW</b><i class="d">−30.0%</i><b>BBMI</b><i class="u">+55.0%</i><b>PPF</b><i class="d">−35.0%</i><b>DMI</b><i class="u">+25.0%</i><b>WTW</b><i class="d">BANKRUPT</i><b>A&amp;P</b><i class="u">+24.0%</i><b>CES</b><i class="u">+85.0%</i><b>WTW</b><i class="d">−30.0%</i><b>BBMI</b><i class="u">+55.0%</i><b>PPF</b><i class="d">−35.0%</i><b>DMI</b><i class="u">+25.0%</i><b>WTW</b><i class="d">BANKRUPT</i></span></div>
@@ -102,7 +109,7 @@
       <div class="step"><div class="n">03 · REVEAL</div><h4>Read the news</h4><p>The host reveals the year's headlines and new prices. After seven years, the podium crowns the winner.</p></div>
     </div>
 
-    <article class="project">
+    <article class="project" id="boxed">
       <a class="shot" href="../boxed/" aria-label="Open Boxed">
         <img src="../boxed/preview.jpg" srcset="../boxed/preview-1280.webp 1280w, ../boxed/preview-1920.webp 1920w" sizes="(max-width:900px) max(calc(100vw - 32px), 384px), 1200px" alt="Boxed title screen: the word Boxed drawn inside a box, a contest answer sheet with filled-in bubbles, and three ways to play: Daily five, Practice and Live game." width="1920" height="1200" loading="lazy" style="object-position:left top">
       </a>
@@ -128,7 +135,7 @@
         <p class="note">Problem text loads from the AoPS Wiki while you play. Problems © Mathematical Association of America.</p>
       </div>
     </article>
-    <article class="project">
+    <article class="project" id="explore">
       <a class="shot" href="../explore/princeton/" aria-label="Open Princeton University in 3D">
         <img src="../explore/princeton/preview.jpg" srcset="../explore/princeton/preview-640.webp 640w, ../explore/princeton/preview-1280.webp 1280w, ../explore/princeton/preview.jpg 1920w" sizes="(max-width:900px) max(calc(100vw - 32px), 384px), 1200px" alt="Blair Arch at Princeton in late afternoon light: a stone tower over a pointed arch, a broad flight of steps, and trees in autumn colour." width="1920" height="1200" loading="lazy">
       </a>

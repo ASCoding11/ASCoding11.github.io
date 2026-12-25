@@ -4,8 +4,8 @@ const plays = () => GB.G.running && !GB.G.paused && !GB.Menu.at && getComputedSt
 const faded = async t => { for (let i = 0; i < 300 && !await t.eval(() => getComputedStyle(document.querySelector('#load')).opacity === '0'); i++) await new Promise(ok => setTimeout(ok, 20)); };
 const opens = async (t, what) => { await t.needs(() => GB.G.running && !GB.Menu.at && !document.querySelector('#load.on'), 12000, `${what} did not open`); await faded(t); await t.run(500); };
 const keep = (t, o) => t.eval(o => { localStorage['groundbreaker:save'] = JSON.stringify(o); }, o);
-// a saved game at a save point, gone on with from the title
-const from = async (t, ch, cp) => { await keep(t, { v: 1, ch, done: {}, cpc: ch, cp }); await t.load(true); await t.press('.list .go'); await opens(t, 'Continue'); t.same(await t.eval(() => [GB.Menu.id, GB.G.level.part]), [ch, cp], 'the chapter and the save point it goes on from'); };
+// a saved game at a save point, five seconds in, gone on with from the title
+const from = async (t, ch, cp) => { await keep(t, { v: 1, ch, done: {}, cpc: ch, cp, ct: 5, at: { [ch]: cp }, tm: { [ch]: 5 } }); await t.load(true); await t.press('.list .go'); await opens(t, 'Continue'); t.same(await t.eval(() => [GB.Menu.id, GB.G.level.part]), [ch, cp], 'the chapter and the save point it goes on from'); };
 const paused = async t => { await (t.touch ? t.press('#touch .pz') : t.key('Escape')); await t.run(200); };
 // through a scene: Space again and again, however many presses it takes
 const skip = async (t, done, ms, say, arg) => { for (let n = 0; n < ms && !await t.eval(done, arg); n += 750) { await t.page.keyboard.down(' '); await t.run(50); await t.page.keyboard.up(' '); await t.until(done, 700, arg); } await t.needs(done, 100, say, arg); await t.run(100); };
@@ -32,7 +32,7 @@ export default {
   more: async t => { if (t.touch) { const [x, y] = await t.mid('#tStick'); await t.drag(x, y, x + 30, y - 30, 700); } else await t.key('d', 700); },
   restart: async t => { await paused(t); await t.press('.pane button:nth-of-type(2)'); await opens(t, 'the save point'); },
   fresh: () => GB.G.time < 1 && GB.G.level.part === 0 && Math.hypot(GB.G.player.pos.x - 40, GB.G.player.pos.z + 198) < 1,
-  toSave: async t => { await paused(t); await t.press('.pane button:nth-of-type(3)'); await t.fits('the settings'); await t.eval(() => [...document.querySelectorAll('.pane .seg button')].find(b => b.textContent === 'Hard').click()); await t.press('.pane .back'); await t.press('.pane .go'); },
+  toSave: async t => { await paused(t); await t.press('.pane button:nth-of-type(3)'); await t.fits('the settings'); await t.eval(() => [...document.querySelectorAll('.pane .seg button')].find(b => b.textContent === 'Hard').click()); await t.press('.pane .back'); await t.press('.pane .go'); await t.eval(() => GB.Menu.checkpoint(1)); },   // (nothing is written before the first save point)
   saves: ['groundbreaker:save', 'groundbreaker:settings'], saved: () => [GB.save.ch, GB.save.cpc, GB.save.cp, GB.settings.difficulty],
 
   rules: {
@@ -67,13 +67,18 @@ export default {
       t.check(got.Easy[0] < got.Normal[0] && got.Normal[0] < got.Hard[0], `the same blow took ${got.Easy[0]} on Easy, ${got.Normal[0]} on Normal and ${got.Hard[0]} on Hard`); t.check(got.Easy[1] > got.Normal[1] && got.Normal[1] > got.Hard[1], `the times she can get up are ${got.Easy[1]} on Easy, ${got.Normal[1]} on Normal and ${got.Hard[1]} on Hard`);
     },
     'an old chapter played again closes nothing, and only a better time counts': async t => {
-      await keep(t, { v: 1, ch: 4, done: { 1: { t: 9999 }, 2: { t: 500 }, 3: { t: 500 } }, cpc: 4, cp: 0 }); await t.load(true); const again = async () => { await t.eval(() => { GB.Menu.play(1, 5); }); await opens(t, 'Chapter 1'); await skip(t, () => GB.Menu.at === 'end', 40000, 'the last scene of chapter 1 does not end it'); return t.eval(() => { const s = JSON.parse(localStorage['groundbreaker:save']); return [s.ch, s.done[1].t, s.done[2].t]; }); };
+      await keep(t, { v: 1, ch: 4, done: { 1: { t: 9999 }, 2: { t: 500 }, 3: { t: 500 } }, cpc: 4, cp: 0 }); await t.load(true); const again = async () => { await t.eval(() => { GB.save.at[1] = 5; GB.save.tm[1] = 20; GB.Menu.play(1, 5); }); await opens(t, 'Chapter 1'); await skip(t, () => GB.Menu.at === 'end', 40000, 'the last scene of chapter 1 does not end it'); return t.eval(() => { const s = JSON.parse(localStorage['groundbreaker:save']); return [s.ch, s.done[1].t, s.done[2].t]; }); };
       const a = await again(); t.check(a[1] > 0 && a[1] < 600, `a faster run, and the time kept is ${a[1]}`); t.same([a[0], a[2]], [4, 500], 'the furthest chapter and the time of chapter 2'); await t.eval(() => { GB.save.done[1].t = 1; }); t.same(await again(), [4, 1, 500], 'the furthest chapter and the times after a slower run');
       await t.load(true); await page(t, 'Chapters'); await t.run(200); t.same(await t.eval(() => [...document.querySelectorAll('.chs button')].map(b => !b.disabled)), [true, true, true, true, false], 'the chapters that are open');
     },
+    'an older chapter played again leaves Continue where the story was': async t => {
+      await keep(t, { v: 1, ch: 3, done: { 1: { t: 600 }, 2: { t: 700 } }, cpc: 3, cp: 2 }); await t.load(true); const kept3 = () => t.eval(() => { const s = JSON.parse(localStorage['groundbreaker:save']); return [s.ch, s.cpc, s.cp]; });
+      await t.eval(() => [...document.querySelectorAll('.list button')].find(b => b.textContent === 'Chapters').click()); await t.press('.chs button:nth-of-type(1)'); await opens(t, 'Chapter 1'); t.same(await t.eval(() => GB.Menu.id), 1, 'the chapter that opens'); t.same(await kept3(), [3, 3, 2], 'the story’s place once the older chapter is open');
+      await t.eval(() => GB.Menu.checkpoint(1)); t.same(await kept3(), [3, 3, 2], 'the story’s place after a save point in the older chapter'); await t.load(true); await t.press('.list .go'); await opens(t, 'Continue'); t.same(await t.eval(() => [GB.Menu.id, GB.Menu.cp]), [3, 2], 'the chapter and the save point Continue leads to');
+    },
     'the time of a chapter counts what was played before a reload': async t => {
       await from(t, 1, 4); await t.run(20000); await place(t, 100, 101, -30); await t.needs(() => GB.Stage.fallers.length, 6000, 'he does not fall'); await t.run(700); await t.eval(() => { const m = GB.Stage.fallers[0].p; GB.G.player.place(m.pos.x, m.pos.y, m.pos.z, 0); }); await t.needs(() => !!GB.G.player.carry, 2000, 'she did not catch him'); await place(t, 114, 0.1, -8); await t.run(1500); await skip(t, () => GB.G.level.part === 5, 20000, 'the story did not go on');
-      await t.load(true); await t.press('.list .go'); await opens(t, 'Continue'); await skip(t, () => GB.Menu.at === 'end', 40000, 'the last scene of chapter 1 does not end it'); const s = await t.eval(() => JSON.parse(localStorage['groundbreaker:save']).done[1].t); t.check(s > 20, `more than 20 s played, and the time kept is ${Math.round(s)} s`);
+      await t.load(true); await t.press('.list .go'); await opens(t, 'Continue'); await skip(t, () => GB.Menu.at === 'end', 40000, 'the last scene of chapter 1 does not end it'); const s = await t.eval(() => JSON.parse(localStorage['groundbreaker:save']).done[1].t); t.check(s > 25, `5 s saved and more than 20 s played, and the time kept is ${Math.round(s)} s`);
     },
     'chapter 3: a minute late at the bridge you race again, in time the story goes on': async t => {
       await from(t, 3, 1); const left = () => t.eval(() => { const m = document.querySelector('#timer').textContent.match(/(\d+):(\d+)/); return m ? m[1] * 60 + +m[2] : null; }), full = await left(); t.check(full > 20, `the clock of the race shows ${full} s`); await t.run(10000); const then = await left(); t.check(Math.abs(full - then - 10) < 2, `ten seconds of the race took ${full - then} s off the clock`); t.check(await t.eval(() => !GB.Menu.failing), 'too late already');
@@ -102,18 +107,18 @@ export default {
     },
   },
 
-  known: [{ test: 'the time of a chapter counts what was played before a reload', has: 'and the time kept is', bug: 'the time of a chapter, on its end page and as the best time, leaves out what was played before a reload' }],
-
   breaks: [
-    { name: 'a finished chapter opens nothing', file: 'js/menu.js', find: 'GB.save.ch = Math.max(GB.save.ch, Math.min(5, id + 1));', put: '', test: 'the end of chapter 1 opens chapter 2' },
+    { name: 'an older chapter takes the story’s place', file: 'js/menu.js', find: 'if (N.story) { s.cpc = id; s.cp = cp; s.ct = t; }', put: '{ s.cpc = id; s.cp = cp; s.ct = t; }', test: 'an older chapter played again leaves Continue where the story was' },
+    { name: 'the time before a reload is lost', file: 'js/menu.js', find: 'N.whole = !cp || t > 0; N.time = t;', put: 'N.whole = true; N.time = 0;', test: 'the time of a chapter counts what was played before a reload' },
+    { name: 'a finished chapter opens nothing', file: 'js/menu.js', find: 's.ch = Math.max(s.ch, Math.min(5, id + 1));', put: '', test: 'the end of chapter 1 opens chapter 2' },
     { name: 'nobody is caught', file: 'js/stage.js', find: 'if (pd < 3.2 && !P.carry)', put: 'if (pd < 0 && !P.carry)', test: 'the man on the hook: missed, you start again; caught, the story goes on' },
-    { name: 'failing starts the chapter over', file: 'js/menu.js', find: 'N.play(N.id, N.cp || 0); };', put: 'N.play(N.id, 0); };', test: 'the man on the hook: missed, you start again; caught, the story goes on' },
+    { name: 'failing starts the chapter over', file: 'js/menu.js', find: 'N.play(N.id, N.cp || 0, N.how, true); };', put: 'N.play(N.id, 0, N.how, true); };', test: 'the man on the hook: missed, you start again; caught, the story goes on' },
     { name: 'she can get up for ever', file: 'js/hero.js', find: 'P.rises++; P.risesLeft--;', put: 'P.rises++;', test: 'four times down she gets up, the fifth time she starts again' },
     { name: 'a clap puts every fire out, however far', file: 'js/stage.js', find: 'if (f.on && f.p.distanceTo(G.player.cpos) < 25)', put: 'if (f.on)', test: 'chapter 2: a clap near the fire puts it out, and three people go to the ambulance' },
     { name: 'one person saved is enough', file: 'js/stage.js', find: 'if (h.n >= n) h.done = true;', put: 'h.done = true;', test: 'chapter 2: a clap near the fire puts it out, and three people go to the ambulance' },
     { name: 'the difficulty changes no blow', file: 'js/hero.js', find: 'dmg *= GB.diff().hurt; P.hp -= dmg;', put: 'P.hp -= dmg;', test: 'Easy forgives more than Normal, Hard less' },
     { name: 'as many times up on every difficulty', file: 'js/stage.js', find: "P.risesLeft = GB.settings.difficulty === 'easy' ? 99 : GB.settings.difficulty === 'hard' ? 2 : 4;", put: 'P.risesLeft = 4;', test: 'Easy forgives more than Normal, Hard less' },
-    { name: 'an old chapter closes the later ones', file: 'js/menu.js', find: 'GB.save.ch = Math.max(GB.save.ch, Math.min(5, id + 1));', put: 'GB.save.ch = Math.min(5, id + 1);', test: 'an old chapter played again closes nothing, and only a better time counts' },
+    { name: 'an old chapter closes the later ones', file: 'js/menu.js', find: 's.ch = Math.max(s.ch, Math.min(5, id + 1));', put: 's.ch = Math.min(5, id + 1);', test: 'an old chapter played again closes nothing, and only a better time counts' },
     { name: 'the last time is kept, not the best', file: 'js/menu.js', find: 'd.t = d.t ? Math.min(d.t, t) : t;', put: 'd.t = t;', test: 'an old chapter played again closes nothing, and only a better time counts' },
     { name: 'too late at the bridge is in time', file: 'js/levels/c3.js', find: 'var ok = t.t > 0;', put: 'var ok = true;', test: 'chapter 3: a minute late at the bridge you race again, in time the story goes on' },
     { name: 'the clock of the race stands still', file: 'js/hud.js', find: 'if (!G.paused && !tm.hold) tm.t = Math.max(0, tm.t - real * G.scale);', put: '', test: 'chapter 3: a minute late at the bridge you race again, in time the story goes on' },

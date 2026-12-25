@@ -858,3 +858,7 @@ Fruit snacks
 Gummies
 Craisins orange
 Craisins cherry
+Golden granulated sugar|golden granulated
+Dried fruit
+Seeds
+cocoa powder|cocoa
