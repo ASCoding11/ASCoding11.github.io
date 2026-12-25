@@ -839,7 +839,9 @@ when mission 5 needed more), two particle pools (the lit one also draws solid ch
 that fall, spin and bounce on the floor under where they were made; a streak's quad, kind 1, and a ground ring's,
 kind 2, come out back to front, and until December 2026 the pools and the rain drew only the front of a quad, so no
 tracer, spark, spray or raindrop had ever been drawn (0 pixels changed with the rain on or off): both sides are
-drawn now, the rain at 0.4 of the brightness it was written with, and only one round in three of yours, one in two
+drawn now, the rain at 0.32 of the brightness it was written with (since 25 December 2026 a drop is never thinner than
+a pixel and a half, and never takes light away: before, each was a dotted line with black dots down it, because its
+shading went below nothing at the edge pixels; `tests/rain.js`), and only one round in three of yours, one in two
 of theirs, is a tracer), bullet holes (below), spent cases (`F.shell`, in the shape of what was fired: the Thompson's
 short .45, the rifles' long .30-06, the M1's empty clip; until 25 December 2026 one shape did for all three and had no
 colours of its own, which a Builder material draws black, so the brass was black blocks), three shared flash lights (two on Low; a flash takes a free
