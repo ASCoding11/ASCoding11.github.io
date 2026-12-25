@@ -404,8 +404,8 @@
     R.frame++;
     R.flash.multiplyScalar(Math.exp(-dt * 9));
     RP.Sky.rooms(R.camera.position, dt);
-    var ce = R.camera.matrixWorld.elements, eye = (_look.exp || 1) * (1 + 0.55 * RP.Sky.inside) * (1 + 0.22 * (RP.Sky.under || 0) * (1 - RP.Sky.inside)); if (RP.CityLight && RP.CityLight.eye) eye *= 1 + (RP.CityLight.eye(R.camera.position, -ce[8], -ce[10], dt) - 1) * (1 - RP.Sky.inside); var pk = R.punch * (1 - RP.Sky.inside);
-    if (P) { var fu = P.fin.uniforms; fu.uExp.value = eye; fu.uLift.value = _look.lift + (R.PUNCH[0] - _look.lift) * pk; fu.uCon.value = _look.con + (R.PUNCH[1] - _look.con) * pk; fu.uSat.value = _look.sat * (1 - 0.16 * pk); } else r.toneMappingExposure = eye * 0.9 + 8 * Math.round(pk * 63);   // (Low has no final pass: the punch rides along in whole eights)
+    var ce = R.camera.matrixWorld.elements, eye = (_look.exp || 1) * (1 + 0.55 * RP.Sky.inside) * (1 + 0.22 * (RP.Sky.under || 0) * (1 - RP.Sky.inside)); if (RP.CityLight && RP.CityLight.eye) eye *= 1 + (RP.CityLight.eye(R.camera.position, -ce[8], -ce[10], dt) - 1) * (1 - RP.Sky.inside); eye *= RP.settings.bright || 1; var pk = R.punch * (1 - RP.Sky.inside);   // (bright: Settings > Screen > Brightness)
+    if (P) { var fu = P.fin.uniforms; fu.uExp.value = eye; fu.uLift.value = _look.lift + (R.PUNCH[0] - _look.lift) * pk; fu.uCon.value = _look.con + (R.PUNCH[1] - _look.con) * pk; fu.uSat.value = _look.sat * (1 - 0.16 * pk); } else r.toneMappingExposure = Math.min(7.9, eye * 0.9) + 8 * Math.round(pk * 63);   // (Low has no final pass: the punch rides along in whole eights)
     if (!P) { r.setRenderTarget(null); r.render(R.scene, R.camera); }
     else {
       // ../autores.js changes the drawing size by itself when frames drop: the targets follow it

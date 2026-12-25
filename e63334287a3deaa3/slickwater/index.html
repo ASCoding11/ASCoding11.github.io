@@ -203,6 +203,7 @@ if (!window.SW_LOCKED) LoadScreen.open({
   </div>
   <div class="set" data-s="screen" hidden>
     <label class="tc" for="sFs">Full screen</label><input class="tc" id="sFs" type="checkbox" name="full">
+    <label for="sBr">Brightness</label><input id="sBr" type="range" name="bright" min="0.7" max="2" step="0.1">
     <label for="sHd">On the screen</label><select id="sHd" name="hud"><option value="full">Everything</option><option value="quiet">Only what matters</option><option value="off">Nothing</option></select>
     <label class="kb" for="sHs">Size of words and signs</label><input class="kb" id="sHs" type="range" name="hudScale" min="0.8" max="1.5" step="0.05">
     <label for="sHi">Hints for new players</label><input id="sHi" type="checkbox" name="hints">
@@ -210,6 +211,7 @@ if (!window.SW_LOCKED) LoadScreen.open({
     <label for="sMt">The small map turns with you</label><input id="sMt" type="checkbox" name="mapTurn">
     <label for="sWm">Arrows on the road</label><select id="sWm" name="wayMarks"><option value="turns">At turns</option><option value="all">All the way</option><option value="off">Off</option></select>
     <label for="sUn">Distances</label><select id="sUn" name="units"><option value="auto">Automatic</option><option value="mi">Miles</option><option value="km">Kilometres</option></select>
+    <label for="sFp">Show frame rate</label><input id="sFp" type="checkbox" name="fps">
   </div>
   <div class="set" data-s="controls" hidden>
     <label for="sS">Look speed</label><input id="sS" type="range" name="sens" min="0.3" max="2.5" step="0.05">

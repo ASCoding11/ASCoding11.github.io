@@ -190,11 +190,16 @@
   }
   RP.blend = blend;
   function simStep(dt) { G.time += dt; runLater(); RP.HUD.interact = null; if (G.player) S.run('step', dt); }
-  // the numbers the tests and ?fps read
-  var pf = { n: 0, t: 0, worst: 0 };
+  // the numbers the tests and ?fps read; Settings > Screen > Show frame rate: a short line of them in the corner (pictures a second by the clock, the slowest, how many dots are drawn)
+  var pf = { n: 0, t: 0, worst: 0 }, fr = { n: 0, from: 0, last: 0, worst: 0 }, LONG = /[?&]fps\b/.test(location.search);
+  function rate() {
+    var e = $('fps'), now = performance.now(), d = now - fr.last; fr.last = now; if (LONG || e.hidden === !!RP.settings.fps) { if (LONG) return; e.hidden = !RP.settings.fps; e.className = 'short'; e.textContent = ''; fr.from = 0; } if (e.hidden) return;
+    if (!fr.from || d > 2000) { fr.from = now; fr.n = fr.worst = 0; return; } fr.n++; fr.worst = Math.max(fr.worst, d); if (now - fr.from < 1000) return;
+    var c = R.renderer.domElement; e.textContent = Math.round(fr.n * 1000 / (now - fr.from)) + ' fps \u00b7 ' + Math.round(fr.worst) + ' ms \u00b7 ' + c.width + '\u00d7' + c.height + ' ' + R.qname; fr.from = now; fr.n = fr.worst = 0;
+  }
   function perf(dt) {
-    pf.n++; pf.t += dt; pf.worst = Math.max(pf.worst, dt);
-    if (pf.t > 1) { RP.perf = { fps: pf.n / pf.t, worst: pf.worst * 1000, calls: R.stats.calls, tris: R.stats.tris }; if (!$('fps').hidden) $('fps').textContent = Math.round(RP.perf.fps) + ' fps · ' + R.stats.calls + ' calls · ' + Math.round(R.stats.tris / 1000) + 'k tris · ' + S.cost(true); pf = { n: 0, t: 0, worst: 0 }; }
+    rate(); pf.n++; pf.t += dt; pf.worst = Math.max(pf.worst, dt);
+    if (pf.t > 1) { RP.perf = { fps: pf.n / pf.t, worst: pf.worst * 1000, calls: R.stats.calls, tris: R.stats.tris }; if (LONG) $('fps').textContent = Math.round(RP.perf.fps) + ' fps · ' + R.stats.calls + ' calls · ' + Math.round(R.stats.tris / 1000) + 'k tris · ' + S.cost(true); pf = { n: 0, t: 0, worst: 0 }; }
   }
 
   // ------------------------------------------------------------------ the files that came from Agent 00X, as systems, until their parts take them over
@@ -241,7 +246,7 @@
       if (now - was > 180000) { why('stop'); return location.reload(); } if (low) { why('low'); return R.setQuality(low); }
       G.running = false; G.paused = true; sound(); canvas.style.visibility = 'hidden'; showScreen('lost'); $('lostOk').onclick = function () { why('stop'); location.reload(); }; unlockPointer();
     });
-    if (RP.Stand) RP.Stand.add(); adapt(); RP.buildTextures(); RP.In.init(canvas); if (/[?&]fps\b/.test(location.search)) $('fps').hidden = false; G.focus = null;
+    if (RP.Stand) RP.Stand.add(); adapt(); RP.buildTextures(); RP.In.init(canvas); if (LONG) $('fps').hidden = false; G.focus = null;
     S.load(null, !!RP.test).then(function () {
       RP.loadMs = performance.now(); L.step('Laying the streets'); return L.painted();
     }).then(function () {
