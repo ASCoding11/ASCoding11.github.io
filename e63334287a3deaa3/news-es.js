@@ -7,6 +7,8 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Rampline: undo brings back the old look": "Rampline: deshacer recupera el aspecto anterior",
+    "Track builder: try Summer, Snow or Desert, then tap Undo once to get the old look back, with every piece still in place": "Constructor de pistas: prueba Verano, Nieve o Desierto y toca Deshacer una vez para recuperar el aspecto anterior, con todas las piezas en su lugar",
     "Putt Putt: no more stuck turns": "Putt Putt: adiós a los turnos trabados",
     "Pass and play: look at the scorecard right after your ball drops, and the next player can still putt when it's their turn": "Por turnos: mira la tarjeta justo después de embocar y el siguiente jugador igual podrá tirar cuando le toque",
     "Golf Tour speaks Spanish": "Golf Tour ya habla español",
