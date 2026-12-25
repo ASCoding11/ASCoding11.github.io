@@ -30,6 +30,11 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Already at the top level': 'Ya está en el nivel máximo', 'Only the player who built it can sell it': 'Solo quien la construyó puede venderla',
   "You can't build on the road or scenery": 'No puedes construir en el camino ni en el decorado', 'Not enough gold for a {t}': 'No te alcanza para: {t}',
   "You're running the game now": 'Ahora llevas tú la partida', 'Tap a grass tile, then tap it again to build': 'Toca una casilla de pasto y tócala otra vez para construir',
+  'Tap a grass tile, then tap it again to build. Or drag the tower there.': 'Toca una casilla de pasto y tócala otra vez para construir. O arrastra la torre hasta ahí.',
+  '{a} builds it here · {b} cancels': '{a} la construye aquí · {b} cancela', '{l} and {r} pick a tower, {a} builds it': '{l} y {r} eligen una torre, {a} la construye',
+  // the controller's buttons (see ../controls.js)
+  'Move over the board': 'Moverse por el tablero', 'Zoom': 'Zoom', 'Build, or pick a tower': 'Construir o elegir una torre', 'Cancel': 'Cancelar', 'Tower before': 'Torre anterior', 'Next tower': 'Torre siguiente',
+  'Send the wave': 'Enviar la oleada', 'Give {n} 50 gold': 'Dar 50 de oro a {n}',
   'Click a grass tile to build · Esc or right-click to cancel': 'Haz clic en el pasto para construir · Esc o clic derecho para cancelar',
   'Pick a tower below, then tap the grass': 'Elige una torre abajo y toca el pasto', 'Pick a tower below (1-6), then click the grass': 'Elige una torre abajo (1-6) y haz clic en el pasto',
   // menu
@@ -44,13 +49,14 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Graphics': 'Gráficos', 'Pretty': 'Lindo', 'Fast': 'Rápido', 'Sound': 'Sonido', 'On': 'Sí', 'Off': 'No', 'How to play': 'Cómo jugar', 'Colour {c}': 'Color {c}',
   'The Gloom walks the road to your lantern. Each one that reaches it costs lives (big ones cost more, a boss costs 15).': 'El Gloom camina hacia tu farol. Cada uno que llega te quita vidas (los grandes más, un jefe 15).',
   'Pick a tower below (or press 1 to 6) and click a grass tile.': 'Elige una torre abajo (o pulsa 1 a 6) y haz clic en una casilla de pasto.',
-  'Pick a tower below, tap a grass tile to see it there, then tap it again to build.': 'Elige una torre abajo, toca una casilla de pasto para verla ahí y tócala otra vez para construir.',
+  'Pick a tower below, tap a grass tile to see it there, then tap it again to build. Or drag it from its button straight onto the grass.': 'Elige una torre abajo, toca una casilla de pasto para verla ahí y tócala otra vez para construir. O arrástrala desde su botón hasta el pasto.',
+  'Pick a tower, move to a grass tile with the left stick or the D-pad, and build it there.': 'Elige una torre, muévete a una casilla de pasto con la palanca izquierda o la cruceta y constrúyela ahí.',
   'Click or tap a tower to upgrade it twice, change what it aims at, or sell it for 70% back.': 'Haz clic o toca una torre para mejorarla dos veces, cambiar a qué apunta o venderla y recuperar el 70%.',
   "Flyers (Duskmoths) skip the road and fly straight at the lantern (on Whorl Garden, from their own pink gate). Thumpers can't hit them; Sky Lances only hit them.": 'Los voladores (Duskmoths) no usan el camino y van directo al farol (en Whorl Garden, desde su puerta rosa). Los morteros no les dan; las lanzas celestes solo les dan a ellos.',
   'Shellbacks are armoured: small hits barely scratch them. Thumpers and Sun Lenses (which ignore armour) do the job.': 'Los Shellbacks tienen armadura: los golpes chicos apenas los rayan. Los morteros y las lentes solares (que ignoran la armadura) sirven.',
   'Every 10th wave brings the Gloomwarden. Survive 30 waves to win, then keep going in endless mode.': 'Cada 10 oleadas llega el Gloomwarden. Resiste 30 oleadas para ganar y después sigue en modo sin fin.',
   'Send a wave early for bonus gold.': 'Envía una oleada antes de tiempo para ganar oro extra.',
-  'Drag or right-drag to move the view, scroll to zoom. Space sends the wave, F changes speed.': 'Arrastra (o con clic derecho) para mover la vista, rueda para zoom. Espacio envía la oleada, F cambia la velocidad.',
+  'Drag or right-drag to move the view, scroll to zoom. Space sends the wave, F changes speed. With a tower picked, U upgrades it and Delete sells it.': 'Arrastra (o con clic derecho) para mover la vista, rueda para zoom. Espacio envía la oleada, F cambia la velocidad. Con una torre elegida, U la mejora y Supr la vende.',
   'Drag to move the view, pinch to zoom.': 'Arrastra para mover la vista, pellizca para zoom.',
   "With friends, the team's gold is shared out evenly: every kill and wave bonus is split between everyone, and each player spends their own share. Give gold to a teammate from the team list.": 'Con amigos, el oro del equipo se reparte en partes iguales: cada baja y cada premio de oleada se divide entre todos, y cada uno gasta su parte. Puedes darle oro a un compañero desde la lista del equipo.',
   // lobby, pause, end

@@ -1,0 +1,27 @@
+{
+  "kind": "feature",
+  "title": "Tower Defense: play with a controller",
+  "tags": [
+    "Tower Defense"
+  ],
+  "items": [
+    "Drag a tower from its button straight onto the grass",
+    "On phones, buttons work while your other thumb is on the board",
+    "Held sideways, the wave box no longer hides your gold",
+    "With friends, the +50 gold button always counts and everyone's gold is up to date",
+    "On laptops with a touch screen, the mouse shows where a tower goes again after a tap",
+    "Plug in an Xbox, PlayStation or Nintendo controller and play, menus included",
+    "The pause menu lists every button by the name on your own controller"
+  ],
+  "es": {
+    "Tower Defense: play with a controller": "Tower Defense: juega con un control",
+    "Tower Defense": "Tower Defense",
+    "Drag a tower from its button straight onto the grass": "Arrastra una torre desde su botón directo al pasto",
+    "On phones, buttons work while your other thumb is on the board": "En teléfonos, los botones responden aunque tengas el otro pulgar en el tablero",
+    "Held sideways, the wave box no longer hides your gold": "Con el teléfono de lado, el cuadro de la oleada ya no tapa tu oro",
+    "With friends, the +50 gold button always counts and everyone's gold is up to date": "Con amigos, el botón de +50 de oro siempre cuenta y el oro de todos está al día",
+    "On laptops with a touch screen, the mouse shows where a tower goes again after a tap": "En portátiles con pantalla táctil, el mouse vuelve a mostrar dónde va la torre después de un toque",
+    "Plug in an Xbox, PlayStation or Nintendo controller and play, menus included": "Conecta un control de Xbox, PlayStation o Nintendo y juega, también en los menús",
+    "The pause menu lists every button by the name on your own controller": "El menú de pausa muestra cada botón con el nombre que lleva en tu control"
+  }
+}
