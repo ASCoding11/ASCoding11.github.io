@@ -83,9 +83,10 @@
     try { V = buildView(); } catch (e) { MO.errors.push('grenade hands: ' + (e && e.message || e)); V = null; }
   };
   /* put a grenade in the air: where from, its velocity, seconds to the bang, foe = thrown by the enemy. Returns it, or null if all are in use. */
+  let thrown = 0;
   AC.launch = (x, y, z, vx, vy, vz, fuse, foe) => {
     const n = pool.find((q) => !q.on); if (!n) return null;
-    n.on = true; n.foe = !!foe; n.by = null; n.t = fuse; n.bounces = 0; n.p.set(x, y, z); n.v.set(vx, vy, vz); n.w.set(Math.random() * 12 - 6, Math.random() * 12 - 6, Math.random() * 12 - 6);
+    n.on = true; n.no = ++thrown; n.foe = !!foe; n.by = null; n.t = fuse; n.bounces = 0; n.p.set(x, y, z); n.v.set(vx, vy, vz); n.w.set(Math.random() * 12 - 6, Math.random() * 12 - 6, Math.random() * 12 - 6);
     n.g.position.copy(n.p); n.g.visible = true; return n;
   };
   function stopThrow() { AC.throwT = -1; MO.weapon.stowK = 0; if (V) V.root.visible = false; }

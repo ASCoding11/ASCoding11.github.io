@@ -244,6 +244,7 @@
     'If you are hurt badly you cannot heal all the way back. The next checkpoint makes your health full again.': 'Si te hieren mucho no puedes recuperar toda la salud. El próximo punto de control la llena de nuevo.',
     'Pale blue bands on both arms: one of yours. No bands: one of theirs.': 'Bandas celestes en los dos brazos: es de los tuyos. Sin bandas: es de los suyos.', 'A red dot on the radar is a man who has just fired, or one your squad can see.': 'Un punto rojo en el radar es un hombre que acaba de disparar, o uno que tu escuadra ve.',
     'A grenade gets men out from behind cover.': 'Una granada saca a los hombres de detrás de su cobertura.',
+    'Rounds close to a man make him duck, even if they miss.': 'Las balas que pasan cerca de un hombre lo hacen agacharse, aunque fallen.',
     'A charge needs a clear line: no wall between you and the target.': 'Una carga necesita la línea libre: ningún muro entre tú y el objetivo.',
     'Out of fire for a few seconds, your health starts to come back.': 'Unos segundos lejos del fuego y tu salud empieza a volver.',
     'From behind, the rifle butt kills without a sound.': 'Por la espalda, la culata mata sin hacer ruido.',
