@@ -20,7 +20,7 @@ Serve the repo (`python3 -m http.server 8000` from its root), then, from the gam
 - `node tests/film.js <folder> [moves or all] [side|front|three|back|game]`: a film strip of each move, to be looked at. Numbers miss an ugly pose.
 - `node tests/words.js`: every spoken line, tip and task at five sizes in both languages, with the buttons that go with it: none may cover another. About a minute.
 - `node tests/camera.js [chapters] [walls|bot]`: he is stood against walls, on roofs and in the air and the view is swung all the way round, then a bot plays; every frame the camera must
-  be outside every wall, look into none, have nothing between it and him, and have him in the picture (or not draw him, when it is where his head is). About two minutes.
+  be outside every wall, look into none, have nothing between it and him, and have him in the picture (or not draw him, when it is where his head is). While he holds something up in a scene he must be seen too, with nothing drawn over him. About two minutes.
 - `tests/cost.js` as the steps: draw calls, triangles and script time a step.
 - `node tests/es.js`: every string has its Spanish. Run it after changing any words.
 - `python3 tests/sheet.py <prefix> <columns> <width> <names>`: puts pictures side by side.
