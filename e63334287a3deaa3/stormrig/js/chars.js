@@ -198,8 +198,9 @@
   // wrist (the two bones of the forearm cross over), so part k of whatever twist that takes about the forearm goes
   // into the forearm and the rest into the wrist; putting it all in the hand bone twisted the skin of the wrist
   // like a sweet wrapper. Rotating the forearm about its own axis leaves the wrist where the IK put it.
+  // m: { f, dt } remembers the forearm's part from picture to picture: past half a turn it would spin over in one
   var _tw1 = new T.Quaternion(), _tw2 = new T.Quaternion(), _tw3 = new T.Quaternion(), _twA = new T.Vector3(), _twB = new T.Vector3();
-  function setHandWorld(lo, h, want, w, k) {
+  function setHandWorld(lo, h, want, w, k, m) {
     if (w <= 0.001) return;
     worldQuat(h, _tw1); _tw2.copy(want).multiply(_tw1.invert());
     if (w < 1) _tw2.slerp(_qI, 1 - w);
@@ -208,7 +209,7 @@
       if (_tw2.w < 0) _tw2.set(-_tw2.x, -_tw2.y, -_tw2.z, -_tw2.w);
       var d = _tw2.x * _twB.x + _tw2.y * _twB.y + _tw2.z * _twB.z;
       _tw3.set(_twB.x * d, _twB.y * d, _twB.z * d, _tw2.w).normalize();
-      _tw3.slerp(_qI, 1 - k);
+      if (m) { var f = 2 * Math.atan2(d, _tw2.w) * k; m.f = m.f == null ? f : M.approach(m.f, f, 13, m.dt); _tw3.setFromAxisAngle(_twB, m.f); } else _tw3.slerp(_qI, 1 - k);
       rotWorld(lo, _tw3);
       worldQuat(h, _tw1); _tw2.copy(want).multiply(_tw1.invert());
       if (w < 1) _tw2.slerp(_qI, 1 - w);
@@ -413,7 +414,7 @@
     this._mode = { shoulder: 0, low: 0, port: 0, pAim: 0, pLow: 0, reload: 0, blind: 0, hand: 1 };
     this._we = { shoulder: 0, low: 0, port: 0, pAim: 0, pLow: 0, reload: 0, blind: 0, hand: 1, reach: 0, butt: 0 };
     this._flinch = new T.Vector3(); this._fl = 0; this._kickT = 9; this._kickK = 1; this._kick = 0; this._bolt = -1; this._boltSp = 1;
-    this.layers = {}; this._ll = []; this.tilt = new T.Quaternion(); this.tiltH = 0.95; this.shift = new T.Vector3(); this.handAt = null; this.after = null;
+    this.layers = {}; this._ll = []; this.tilt = new T.Quaternion(); this.tiltH = 0.95; this.shift = new T.Vector3(); this.handAt = null; this._rm = { l: {}, r: {} }; this.after = null;
     this.visibleFlag = true; this.rag = null;
     // which way the face looks in the head bone's own frame, from the rest pose (looking along the body's forward)
     if (this.bones.Head) {
@@ -656,7 +657,7 @@
     // ---- LOD by camera distance (somebody thrown or lying there: where the body is, and a little sooner)
     var cam = SR.R && SR.R.camera, rg = this.rag;
     if (cam) {
-      var d = cam.position.distanceTo(rg ? rg.p.pelvis : this.root.position) * (rg ? 1.5 : 1), L = SR.R.q ? SR.R.q.lod : C.lod;
+      var d = cam.position.distanceTo(rg ? rg.p.pelvis : this.root.position) * (rg ? 1.5 : 1), L = SR.R.q ? SR.R.q.lod : C.lod; this._d = d;
       var lvl = d < L[0] || this.isPlayer ? 0 : d < L[1] ? 1 : 2;
       if (lvl !== this.lodLevel) {
         this.lodLevel = lvl;
@@ -664,7 +665,7 @@
         if (this.onLod) this.onLod(lvl);
       }
     }
-    if (rg) { if (!(rg.frozen && rg.posed)) { rg.pose(this); if (this.held) this._handsLimp(); rg.posed = rg.frozen; if (this.face) this.face.step(dt, this.lodLevel); } return; }
+    if (rg) { this._arms = null; if (!(rg.frozen && rg.posed)) { rg.pose(this); if (this.held) this._handsLimp(); rg.posed = rg.frozen; if (this.face) this.face.step(dt, this.lodLevel); } return; }
     if (cam) {
       // a body that has come to rest keeps its last pose
       if (this.dead && this.dead.rest) return;
@@ -1026,8 +1027,9 @@
     if (we.blind > 0.01 && b.Head) { rotWorld(b.spine_01, _q.setFromAxisAngle(AXL, 0.15 * we.blind)); rotWorld(b.neck_01, _q.setFromAxisAngle(AXL, 0.3 * we.blind)); }
     if (lod === 0 || (lod === 1 && SR.R && SR.R.q && SR.R.q.shadow)) this._legs(dt, free);
     this._strikes(dt);
-    if (lod < 2) this._hands(dt); else this._handsFar();
-    if (this.handAt && lod < 2) this._reachOut();
+    if (lod < 2 || this.held && this._d < 45) this._hands(dt); else this._handsFar();   // (a gun is held as it should be as far as anybody is shot at from)
+    if (this.handAt && lod < 2) this._reachOut(dt);
+    this._quickest(dt);
     if (lod === 0) this._fingers(dt);
     this._fit();
     if (this.after) this.after(dt);
@@ -1540,15 +1542,29 @@
 
   // the hands reach for points in the world (a.handAt): { l: { p: Vector3, w: 0..1, pole: Vector3 or null (elbow hint, character
   // frame), q: the hand's world rotation or null } , r: ... }
-  var _rp = new T.Vector3(), _rq2 = new T.Quaternion();
-  AP._reachOut = function () {
+  // No arm turns faster than an arm can (40 degrees in a sixtieth of a second). Whatever changes over between two pictures, a gun put away, a rope let go
+  // of, one way of holding on to something for another, is a quick movement that way and not a jump
+  var ARMS = ['upperarm_l', 'lowerarm_l', 'hand_l', 'upperarm_r', 'lowerarm_r', 'hand_r'];
+  AP._quickest = function (dt) {
+    var l = this._arms, b = this.bones, i, o, d, far = false, cap = 42 * dt, snap = this._snap || !(dt > 0); if (!b.hand_r || !b.hand_l) return; if (!l) { l = this._arms = ARMS.map(function (n) { return b[n].quaternion.clone(); }); snap = true; }
+    for (i = 0; i < 6; i++) { o = b[ARMS[i]]; if (!snap) { d = 2 * Math.acos(Math.min(1, Math.abs(l[i].dot(o.quaternion)))); if (d > cap) { o.quaternion.copy(_rq2.copy(l[i]).slerp(o.quaternion, cap / d)); far = true; } } l[i].copy(o.quaternion); }
+    if (far) { b.upperarm_l.updateMatrixWorld(true); b.upperarm_r.updateMatrixWorld(true); if (this.held) this._handsFar(); }
+  };
+  var _rp = new T.Vector3(), _rq2 = new T.Quaternion(), _rd = new T.Vector3(), _ru = new T.Vector3(), _rl = new T.Vector3();
+  // the side an elbow points to swings round, it does not change over from one picture to the next when the arm passes its hint
+  function elbow(m, root, a, target, pole, dt) {
+    _rd.subVectors(target, a).normalize(); _ru.subVectors(pole, a).normalize(); _ru.addScaledVector(_rd, -_ru.dot(_rd)); var n = _ru.length();
+    if (m.u) { _rl.copy(m.u).applyQuaternion(root.quaternion); _rl.addScaledVector(_rd, -_rl.dot(_rd)).normalize(); _ru.addScaledVector(_rl, Math.max(0, 0.35 - n)).normalize().lerp(_rl, Math.exp(-20 * dt)); }
+    if (_ru.lengthSq() < 1e-6) return; _ru.normalize(); m.u = (m.u || new T.Vector3()).copy(_ru).applyQuaternion(_rq2.copy(root.quaternion).invert()); pole.copy(a).add(_ru);
+  }
+  AP._reachOut = function (dt) {
     for (var i = 0; i < 2; i++) {
-      var s = i ? 'r' : 'l', h = this.handAt[s]; if (!h || h.w < 0.003) continue;
+      var s = i ? 'r' : 'l', h = this.handAt[s], m = this._rm[s]; if (!h || h.w < 0.003) { m.f = m.u = null; continue; } m.dt = dt;
       var b = this.bones, up = b['upperarm_' + s], lo = b['lowerarm_' + s], hd = b['hand_' + s], gr = i && this.held && h.tool ? gripOf(this) : null;
       up.getWorldPosition(_rp); if (h.pole) _rp.add(_v.copy(h.pole).applyQuaternion(this.root.quaternion)); else _rp.add(_v.set(i ? -0.35 : 0.35, -0.8, -0.35).applyQuaternion(this.root.quaternion));
       // (h.tool: how the thing in the hand is turned in the world; h.p is then where its grip goes)
-      if (gr) { _hq.copy(h.tool).multiply(gr.qi); _hp.copy(gr.p).applyQuaternion(_hq); _hp.subVectors(h.p, _hp); ikPole(up, lo, hd, _hp, _rp, h.w); setHandWorld(lo, hd, _hq, h.w, 0.5); }
-      else { ikPole(up, lo, hd, h.p, _rp, h.w); if (h.q) setHandWorld(lo, hd, h.q, h.w * (h.qw == null ? 1 : h.qw), 0.5); }
+      if (gr) { _hq.copy(h.tool).multiply(gr.qi); _hp.copy(gr.p).applyQuaternion(_hq); _hp.subVectors(h.p, _hp); elbow(m, this.root, worldPos(up, _v), _hp, _rp, dt); ikPole(up, lo, hd, _hp, _rp, h.w); setHandWorld(lo, hd, _hq, h.w, 0.5, m); }
+      else { elbow(m, this.root, worldPos(up, _v), h.p, _rp, dt); ikPole(up, lo, hd, h.p, _rp, h.w); if (h.q) setHandWorld(lo, hd, h.q, h.w * (h.qw == null ? 1 : h.qw), 0.5, m); }
       if (i && this.held) { gr = gripOf(this); hd.getWorldQuaternion(_gqw); hd.getWorldPosition(_gpw).add(_v.copy(gr.p).applyQuaternion(_gqw)); _gqw.multiply(gr.q); this.held.quaternion.copy(_rq.copy(this.root.quaternion).invert()).multiply(_gqw); this.held.position.copy(this.root.worldToLocal(_v.copy(_gpw))); this.held.updateMatrixWorld(true); }
     }
   };
