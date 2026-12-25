@@ -39,6 +39,11 @@ Track and field
 Catch
 Pro wrestling
 Beer pong
+Kickball
+Curling
+Knife throwing
+Water balloon fight
+Snowball Fighting
 
 [gem]
 caber toss

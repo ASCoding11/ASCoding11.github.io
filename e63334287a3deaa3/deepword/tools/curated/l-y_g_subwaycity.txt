@@ -49,6 +49,14 @@ Vancouver
 Copenhagen
 Warsaw
 Naples
+Seattle
+Sydney
+Dubai
+Mumbai
+Delhi
+Bangkok
+Buenos Aires
+Osaka
 
 [gem]
 Pyongyang

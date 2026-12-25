@@ -38,6 +38,11 @@ bubble gum
 Catcher's gear
 Shorts
 Leggings
+Knee pads
+Scoreboard
+Chalk
+First base
+Dugout
 
 [gem]
 donut
