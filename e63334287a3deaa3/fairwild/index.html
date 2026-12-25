@@ -6769,8 +6769,9 @@ function renderLobby() {
   const kept = cfg && matchKept(cfg), over = kept && kept.i >= roundLen(cfg);      // our own card in this match, from before a reload
   const live = cfg && cfg.id && cfg.id !== MP.started && !over && ps.some((p) => !p.me && p.mi === cfg.id);
   MP.carry = !!(live && kept);
-  const what = cfg ? `${COURSE_BY[cfg.course].name}, ${modeName(cfg.mode, COURSE_BY[cfg.course]).toLowerCase()} on ${DIFFS[cfg.diff].n}. ${cfg.even ? 'Even field: upgrades are off, everyone plays stock clubs and skills.' : 'Own stats: everyone brings their own upgrades.'}` : '';
-  $('mInfo').textContent = host ? what + (ps.length < 2 ? ' Send the invite link, or start on your own and others can join in.' : '') : live ? 'A match is under way: ' + what + (kept ? ` Carry on from hole ${kept.i + 1} of your card.` : ' Join in from the first hole.') : cfg ? 'Waiting for the host to start. Next up: ' + what : 'Waiting for the host…';
+  // In pieces, a text of its own each: lang.js finds the Spanish of whole texts, never of a long line put together here.
+  const what = cfg ? [COURSE_BY[cfg.course].name, ', ', modeName(cfg.mode, COURSE_BY[cfg.course]).toLowerCase(), ' on ', DIFFS[cfg.diff].n, '. ', cfg.even ? 'Even field: upgrades are off, everyone plays stock clubs and skills.' : 'Own stats: everyone brings their own upgrades.'] : [];
+  $('mInfo').replaceChildren(...(host ? [...what, ps.length < 2 ? ' Send the invite link, or start on your own and others can join in.' : ''] : live ? ['A match is under way: ', ...what, kept ? ` Carry on from hole ${kept.i + 1} of your card.` : ' Join in from the first hole.'] : cfg ? ['Waiting for the host to start. Next up: ', ...what] : ['Waiting for the host…']));
   $('onStart').hidden = !host && !live;
   $('onStart').textContent = host && !MP.carry ? 'Start match' : MP.carry ? 'Carry on' : 'Join the match';
 }

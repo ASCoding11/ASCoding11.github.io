@@ -326,5 +326,6 @@ translated on the page by `lang.js`; text built in code, `confirm()` dialogs and
 `say()` or the `backroom:lang` handler redraws it when the language changes. The HUD, the meter line, the caddie and
 the banners are `data-noi18n`, so their words must go through `LT()`. Saved and sent values (`TERMS`, match results,
 computer golfers' position words, format names) stay in English and are translated only when shown. The game's name,
-course names, upgrade tiers, awards and default player names stay in English. In an online lobby the line describing
-the match is still in English. A new line of text needs its entry in `es.js`.
+course names, upgrade tiers, awards and default player names stay in English. The online lobby's line describing
+the match is put on the page in pieces (`replaceChildren`), because `lang.js` only knows whole texts. A new line of
+text needs its entry in `es.js`.

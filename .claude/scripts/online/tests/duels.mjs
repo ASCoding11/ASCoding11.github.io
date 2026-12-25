@@ -286,7 +286,10 @@ test('fairwild: a player who finished and left stays in the standings', { game: 
 });
 test('fairwild: a player who reloads during a match carries on with the same card', { game: 'fairwild', players: 2 }, async ({ ps: [a, b], code, ok }) => {
   await golfMatch(a, b); const id = (await golf(a)).id; await sleep(5000); await holeOut(b, 6); await b.reload(); await reopened(b); ok(await join(b, code), 'could not come back in');
-  await press(b, 'tOnline'); await until(() => b.eval(() => !document.getElementById('onStart').hidden), 15000); await press(b, 'onStart'); await sleep(1500); const y = await golf(b);
+  await press(b, 'tOnline'); await until(() => b.eval(() => !document.getElementById('onStart').hidden), 15000);
+  const line = async lang => { await b.eval(l => BackRoomLang.set(l), lang); await sleep(400); return b.eval(() => document.getElementById('mInfo').textContent); }, es = await line('es'), en = await line('en');
+  ok(/^Hay un partido en juego: .* 3 rápidos \(hoyos [\d, ]+\) en .* Sigue desde el hoyo 2 de tu tarjeta\.$/.test(es) && /^A match is under way: .* Carry on from hole 2 of your card\.$/.test(en), 'the line about the match is wrong: ' + es + ' / ' + en);
+  await press(b, 'onStart'); await sleep(1500); const y = await golf(b);
   ok(y.id === id && y.i === 1 && y.scores[0] === 6, 'the card is gone after a reload: ' + JSON.stringify(y));
 });
 test('fairwild: a host who comes back after losing signal takes on the match the others started meanwhile', { game: 'fairwild', players: 2 }, async ({ ps: [a, b], ok }) => {
