@@ -33,3 +33,5 @@ heading through `aria-labelledby`. A new pop-up needs the same.
 
 **Chosen ink:** the ring around it is an `outline`, the same property the keyboard focus ring uses, so focus on the chosen ink is
 drawn as a `box-shadow` outside that ring. Without it, tabbing to the chosen ink shows nothing.
+
+**Printing** puts each written page on one sheet of its own with no margin added, and leaves out the controls.

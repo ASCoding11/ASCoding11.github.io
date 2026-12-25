@@ -126,3 +126,6 @@ the button), and the button then opens the whole Back Room there, with its Party
 panels; this happens on phones too (`reveal(html, dir, true)`), because the phone version has no Online panel. It
 also loads the Back Room's "Tell us" feedback bar (`feedback.js`) at the top of the page straight away; its "Which
 game?" list starts with "The website, not a game" (`game: "site"`) for notes about the rest of the site.
+
+**Printing.** The last block in the page's inline `<style>` prints the home page in dark ink on white, whatever the theme. Text
+that is light because it sits on a dark button or picture has to be named there, because paper drops the background.

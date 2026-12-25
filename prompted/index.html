@@ -41,10 +41,10 @@
   --warn:#9A5B00; --warn-bg:#FFF4DE; --track:#E3E8E1;
 }
 /* dark unless Light is picked in the theme switch, like the rest of the page (pages.css) */
-:root:not([data-theme="light"]){
+@media screen{:root:not([data-theme="light"]){
   --c0:#6FA8E8;--c1:#F0995E;--c2:#C094E0;--c3:#4CC7B5;--c4:#EE7FA3;--c5:#B8C95A;--c6:#E2B048;--c7:#8E9BEA;
   --warn:#F2B35B; --warn-bg:#2E2618; --track:#353940;
-}
+}}
 button{font:inherit;color:inherit}
 button.btn{cursor:pointer;color:var(--ink)}
 button.btn.primary{color:var(--accent-ink)}
@@ -263,6 +263,18 @@ dialog[open] .toast{bottom:84px}
 .how{margin-top:0}
 /* 16px, so an iPhone doesn't zoom the page when you tap in to type (last, to win over the sizes above) */
 @media (pointer:coarse){#edPrompt,#edFrom{font-size:16px}}
+/* On paper: the schools, prompts and deadlines, without the buttons. With an essay open, that essay alone and in full. */
+@media print{
+  #secData,.acts,.how,.x,.fold,.toast,.lib-top,footer{display:none !important}
+  .erow,.stat{break-inside:avoid}
+  .erow .p{display:block; -webkit-line-clamp:none; overflow:visible}
+  .stat .s{white-space:normal; overflow:visible}
+  body:has(dialog[open]) > :not(dialog[open]):not(:has(dialog[open])){display:none !important}
+  dialog[open]{position:static; width:auto; max-width:none; height:auto; max-height:none; margin:0; padding:0; border:0; box-shadow:none; overflow:visible}
+  dialog[open] *{max-height:none}
+  dialog[open] .tools{display:none !important}
+  dialog[open] textarea{field-sizing:content; height:auto !important; min-height:0; border:0; padding:0; resize:none; overflow:visible}
+}
 </style>
 <link rel="icon" href="/icons/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32">
