@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Scrolling past a slider no longer changes it on phones": "Al deslizar la página ya no se mueven los controles en móviles",
+    "All games": "All games",
+    "Swipe a menu from the sensitivity or volume slider and your setting stays the same": "Desliza un menú desde el control de sensibilidad o volumen y tu ajuste no cambia",
     "Sky Duel: a clearer cockpit and scores on phones": "Sky Duel: cabina y puntos más claros en el teléfono",
     "Sky Duel": "Sky Duel",
     "Upright cockpit view keeps your hull, boost and guns in sight": "Con el teléfono vertical, la vista de cabina ya muestra tu casco, turbo y armas",

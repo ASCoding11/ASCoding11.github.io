@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.188.57', title: 'Scrolling past a slider no longer changes it on phones', kind: 'fix',
+     tags: ['All games'], items: [
+      'Swipe a menu from the sensitivity or volume slider and your setting stays the same']},
     {date: '2026-12-24', version: '2.188.56', title: 'Sky Duel: a clearer cockpit and scores on phones', kind: 'fix',
      tags: ['Sky Duel'], items: [
       'Upright cockpit view keeps your hull, boost and guns in sight',
