@@ -308,20 +308,20 @@
   // the recovery to finish on time. c0/c1: the part of the clip used. mask: 'full' plays over the whole body, 'upper'
   // over the upper body only (the legs keep walking or running), 'strike' over the whole body when standing and the
   // upper body on the move. hand/foot: the striking limb, pulled onto a victim in reach (actor.strikeAt) around the
-  // contact. hips: how much of the clip's own hip turn to keep while the legs walk. keepWeapon: the hands stay on the
+  // contact. at: when the fist is at its furthest in the clip, where the clip's own mark is late. hips: how much of the clip's own hip turn to keep while the legs walk. keepWeapon: the hands stay on the
   // gun through it. fit: kept above the ground. reach: draw and holster (where the hand goes, see REACH). in/out: fades.
   var MOVES = {
     jab: { dur: 0.42, hit: [0.1, 0.18], clip: 'jab', c0: 0.03, c1: 0.7, mask: 'strike', hand: 'l', fist: true, hips: 0.5, in: 0.05 },
-    cross: { dur: 0.5, hit: [0.14, 0.24], clip: 'cross', c0: 0.12, c1: 0.9, mask: 'strike', hand: 'r', fist: true, hips: 0.5, in: 0.05 },
-    hook: { dur: 0.6, hit: [0.2, 0.3], clip: 'hook', c0: 0.04, c1: 0.8, mask: 'strike', hand: 'l', fist: true, hips: 0.4 },
-    uppercut: { dur: 0.62, hit: [0.22, 0.32], clip: 'uppercut', c0: 0.06, c1: 0.75, mask: 'strike', hand: 'r', fist: true, hips: 0.4 },
+    cross: { dur: 0.5, hit: [0.14, 0.24], clip: 'cross', c0: 0.05, at: 0.27, c1: 0.9, mask: 'strike', hand: 'r', fist: true, hips: 0.5, in: 0.05 },
+    hook: { dur: 0.6, hit: [0.2, 0.3], clip: 'hook', c0: 0, at: 0.225, c1: 0.8, mask: 'strike', hand: 'l', fist: true, hips: 0.4 },
+    uppercut: { dur: 0.62, hit: [0.22, 0.32], clip: 'uppercut', c0: 0.06, at: 0.405, c1: 0.75, mask: 'strike', hand: 'r', fist: true, hips: 0.4 },
     kick: { dur: 0.72, hit: [0.26, 0.38], clip: 'kick', c0: 0.12, c1: 1.05, mask: 'full', foot: 'r', in: 0.06 },
     runPunch: { dur: 0.55, hit: [0.14, 0.26], push: 1.2, clip: 'hookR', c0: 0, c1: 0.85, mask: 'upper', hand: 'r', fist: true },
     stomp: { dur: 0.7, hit: [0.3, 0.4], proc: 'stomp' },
     gunWhip: { dur: 0.6, hit: [0.2, 0.3], clip: 'slash', c0: 0.1, c1: 0.8, mask: 'strike', hand: 'r', hips: 0.3 },
     gunButt: { dur: 0.6, hit: [0.2, 0.3], clip: 'slash', c0: 0.1, c1: 0.8, mask: 'strike', hips: 0.3, butt: true, keepWeapon: true, in: 0.05, out: 0.2 },   // gunWhip with a long gun
     swing: { dur: 0.7, hit: [0.24, 0.36], clip: 'bigSwing', c0: 0.18, c1: 1.0, mask: 'full', hand: 'r', two: true, in: 0.15, out: 0.2 },
-    chop: { dur: 0.75, hit: [0.3, 0.4], clip: 'chop', c1: 0.68, mask: 'strike', hand: 'r', two: true, hips: 0.3, out: 0.2 },
+    chop: { dur: 0.75, hit: [0.3, 0.4], clip: 'chop', c1: 0.68, mask: 'strike', hand: 'r', two: true, hips: 0.3, in: 0.17, out: 0.2 },
     bigSwing: { dur: 0.95, hit: [0.36, 0.5], clip: 'bigSwing', c0: 0.08, c1: 1.1, mask: 'full', hand: 'r', two: true, in: 0.2, out: 0.25 },
     stab: { dur: 0.48, hit: [0.14, 0.22], clip: 'cross', c0: 0.12, c1: 0.9, mask: 'strike', hand: 'r', hips: 0.4, thrust: true, in: 0.05 },
     _throw: { dur: 1, clip: 'throw', mask: 'strike', hips: 0.4, in: 0.1, out: 0.2 },
@@ -398,7 +398,7 @@
     this.height = tpl.userData.h; this.hs = this.height / 1.8;
     this.sc = tpl.userData.sc || 1;
     this.jb = A.bones.map(function (n) { return bones[n] || null; });
-    this.P = A.pose(); this.T1 = A.pose(); this.T2 = A.pose();
+    this.P = A.pose(); this.T1 = A.pose(); this.T2 = A.pose(); this._was = A.pose(); this._from = A.pose(); this._es = 0; this._esT = 1; A.sample(A.clips.idle, 0, this._was);
     this._seatH = 0.63 * this.hs * 1.04 / this.sc;
     this.st = { speed: 0, dir: 0, strafe: 0, stealth: 0, sprint: 0, turnRate: 0, accel: 0 };
     var sex = this.sex = def.fem ? 'f' : 'm';
@@ -458,7 +458,6 @@
   };
   // the pose is about to be swapped for another (a landing, the next blow): carry the one seen last over into it, for t seconds
   AP.ease = function (t) {
-    if (!this._was) { this._was = A.pose(); this._from = A.pose(); return; }
     A.copy(this._from, this._was); this._es = this._esT = t;
   };
   AP.stopFull = function (fade) { this.fulls.forEach(function (f) { f.target = 0; f.rate = 1 / (fade || 0.25); }); this.fullName = null; };
@@ -474,6 +473,7 @@
     if (name === 'gunWhip' && this.held && !this.held.userData.oneHand && !this.held.userData.oneHandMelee) name = 'gunButt';
     var def = MOVES[name]; if (!def) return null;
     o = o || {};
+    if (!o.stack) for (var mi = 0; mi < this.moves.length; mi++) if (!this.moves[mi].hold && this.moves[mi].env > 0.15) { this.ease(0.1); break; }   // one blow out of another
     if (!o.stack) this.moves = this.moves.filter(function (m) { return m.hold && m.name !== name; });
     var m = { name: name, def: def, t: 0, speed: o.speed || 1, side: o.side || 1, w: o.w == null ? 1 : o.w, hold: !!def.hold, fadeOut: 0, fadeT: 0, dur: def.dur, env: 0, laps: 0 };
     if (def.clip) {
@@ -702,7 +702,7 @@
   function clipTime(m) {
     var d = m.def, t = Math.min(m.t, m.dur), c0 = d.c0 || 0, c1 = d.c1 != null ? Math.min(d.c1, m.c.dur) : m.c.dur;
     if (d.hit && m.c.hit != null) {
-      var hm = contactT(d), at = m.c.hit;
+      var hm = contactT(d), at = d.at || m.c.hit;
       return t < hm ? c0 + (at - c0) * t / hm : at + (c1 - at) * (t - hm) / Math.max(1e-3, m.dur - hm);
     }
     return c0 + (c1 - c0) * t / Math.max(1e-3, m.dur);
@@ -916,10 +916,8 @@
         A.mix(P, T1, w); this._swimW = w; this._swimP = pt;
       }
     }
-    if (this._was) {
-      if (this._es > 0) { var eu = this._es / this._esT; A.mix(P, this._from, eu * eu); }
-      A.copy(this._was, P);
-    }
+    if (this._es > 0) { var eu = this._es / this._esT; A.mix(P, this._from, eu * eu); }
+    A.copy(this._was, P);
     return P;
   };
   AP._apply = function (P) {
