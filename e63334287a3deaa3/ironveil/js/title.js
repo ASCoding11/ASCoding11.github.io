@@ -286,7 +286,7 @@ void main(){
   /* draw the soldier w x h, a band at a time, then call done(canvas) with a 2D copy; null if there is no graphics */
   function paint(w, h, done) {
     const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
-    const gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: false, preserveDrawingBuffer: true, antialias: false, depth: false });
+    const how = { alpha: true, premultipliedAlpha: false, preserveDrawingBuffer: true, antialias: false, depth: false }, gl = cv.getContext('webgl2', how) || cv.getContext('webgl', how);
     if (!gl) { done(null); return; }
     const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
     const pr = gl.createProgram(), vs = sh(gl.VERTEX_SHADER, VS), fs = sh(gl.FRAGMENT_SHADER, FS); gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.linkProgram(pr);
@@ -299,13 +299,21 @@ void main(){
       gl.uniform2f(gl.getUniformLocation(pr, 'uRes'), w, h);
       gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.SCISSOR_TEST);
       let y = 0, band = 16;      // rows a draw: sized as it goes so each takes about 20 ms (a real graphics card does it in a few draws)
+      const last = () => { const out = document.createElement('canvas'); out.width = w; out.height = h; out.getContext('2d').drawImage(cv, 0, 0);
+        const lose = gl.getExtension('WEBGL_lose_context'); if (lose) lose.loseContext(); done(out); };
+      /* a band, and then the page goes on: each frame asks whether the card is done with it (a fence, WebGL 2). Waiting for it on the spot kept the page still
+         while the card got ready for its first band, 3 s where it is slow, and the menu could not come up (25 December 2026) */
+      let mark = null, n = 0, at = 0;
+      const ask = () => { if (gl.isContextLost()) { fail('lost'); return; }
+        if (mark) { if (gl.clientWaitSync(mark, 0, 0) === gl.TIMEOUT_EXPIRED) { requestAnimationFrame(ask); return; } gl.deleteSync(mark); mark = null; const ms = performance.now() - at;
+          y += n; band = Math.max(4, Math.min(h, ms < 24 ? n * 4 : Math.round(n * 20 / ms))); }      // (back by the next frame: as good as nothing)
+        if (y >= h) { last(); return; }
+        n = Math.min(band, h - y); gl.scissor(0, y, w, n); gl.drawArrays(gl.TRIANGLES, 0, 3); mark = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush(); at = performance.now(); requestAnimationFrame(ask); };
       const step = () => { const t0 = performance.now();
         while (y < h && performance.now() - t0 < 12) { const n = Math.min(band, h - y), a = performance.now(); gl.scissor(0, y, w, n); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.finish(); y += n;
           band = Math.max(4, Math.min(h, Math.round(n * 20 / Math.max(1, performance.now() - a)))); }
-        if (y < h) { requestAnimationFrame(step); return; }
-        const out = document.createElement('canvas'); out.width = w; out.height = h; out.getContext('2d').drawImage(cv, 0, 0);
-        const lose = gl.getExtension('WEBGL_lose_context'); if (lose) lose.loseContext(); done(out); };
-      requestAnimationFrame(step); };
+        if (y < h) requestAnimationFrame(step); else last(); };
+      requestAnimationFrame(gl.fenceSync ? ask : step); };
     // with KHR_parallel_shader_compile the program builds off the main thread: wait for it a frame at a time instead of stalling the page
     if (par) { const wait = () => { if (gl.getProgramParameter(pr, par.COMPLETION_STATUS_KHR)) go(); else requestAnimationFrame(wait); }; wait(); } else go();
   }
@@ -365,7 +373,7 @@ void main(){
 
   /* ---- what is loading (and a tip), and the title menu ---- */
   const TIPS = ['Pale blue bands on both arms: one of yours. No bands: one of theirs.', 'If you are hurt badly you cannot heal all the way back. The next checkpoint makes your health full again.', 'A red dot on the radar is a man who has just fired, or one your squad can see.',
-    'Stay low and out of the light: they take longer to see you.', 'A grenade gets men out from behind cover.', 'A charge needs a clear line: no wall between you and the target.',
+    'Stay low and out of the light: they take longer to see you.', 'A grenade gets men out from behind cover.', 'Rounds close to a man make him duck, even if they miss.', 'A charge needs a clear line: no wall between you and the target.',
     'Out of fire for a few seconds, your health starts to come back.', 'From behind, the rifle butt kills without a sound.'];
   const TIPS_MP = ['Pale blue bands on both arms: one of yours. Orange bands: one of theirs.', 'A red dot on the radar is a man who has just fired, or one your squad can see.', 'A grenade gets men out from behind cover.', 'Out of fire for a few seconds, your health starts to come back.',
     'Strongpoints: stand in a ring to take it. One of theirs in it holds you up.', 'Kneel to hold the sights steady at a distance.'];      // Warzone's own: nothing about checkpoints and charges

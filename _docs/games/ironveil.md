@@ -20,7 +20,8 @@ are this game's own.
 
 **Campaign:** the title's Missions list shows every mission (done with its grade, ready, locked until the one before
 is done, or coming soon); `?unlock` unlocks all for testing. The world for one mission is built at start-up, so
-choosing another reloads the page with `?m=<id>` (the last one chosen is remembered). In every mission you put
+choosing another reloads the page with `?m=<id>` (the last one chosen is remembered; the menu is back at once, see
+"The menu comes first"). In every mission you put
 charges on targets (stand at one, look at it, hold E for 2.4 s; the fuse burns 6 s; there must be nothing solid
 between you and it and you must be standing level with it, so a charge can't be set through a wall or from the river
 under the bridge), each blast brings reinforcements and is a checkpoint (dying restarts from the last one; the HUD
@@ -67,6 +68,26 @@ time in three in the yard, where the second tank is still to come. Somebody who 
 for Warzone, and `enemy.js` works without it). `MIX` says which mission has which, `N` holds the timings. The
 officer has the only cap, the grenadier the only gas mask and the only grenades. `EN.fetch(gates, then)` in a
 mission sends a man running for help instead of calling a wave at once; if he is stopped, `then` never runs.
+
+**Rounds that miss, and grenades (25 December 2026; test: `tests/nerve.js`).** `js/nerve.js`, campaign only (index.html does not
+load it for Warzone; `enemy.js`, `weapon.js` and `actions.js` work without it); its numbers are `MO.nerve.N`. Until then a round past a man's
+ear changed nothing and he stood by a grenade until it went off. Now each of your rounds within 1.1 m of a man who is in the fight wears on
+his nerve (`NV.crack`, called from `fire()`): two from the M1903, three from the M1 or about six from the Thompson and he ducks for about a
+second, or makes for cover if he stood in the open, and his next shot is a poor one. Then he holds out for 2 to 4 s whatever comes, so
+nobody can be kept down for good. A man on a machine gun ducks too, which gives you time to cross. A man who sees a grenade land within
+6.5 m, or hears it within 2.2, runs from it after about a second (later when he did not know about you; one in five in a fight does not
+notice), and round a corner if there is one. A man on a machine gun, on a perch or sitting with his legs shot stays. Of five men within
+4.2 m a grenade killed 56% before and kills about 30% now, with half the rest hurt and all of them out in the open; of men who do not
+know about you, about 46%. Keep it so: a grenade everybody runs from is no use.
+
+**How they come for you when you hide (25 December 2026; test: `tests/flank.js`).** `js/flank.js`, campaign only, as `nerve.js` above; its
+numbers are `MO.flank.N`. Every man used to run to where he had last seen you, so of five men 4.5 came round the same corner within
+2.5 s of the first. Now those within 28 m of the place who have not seen you for 0.9 s share it out: one comes in (`in`), one goes a longer way
+to come at it from another side when there is such a way (`round`, two of them in a fight with five or more), and the others kneel with their
+weapons on it (`watch`) and come in one by one, every 3 to 5 s. About 1.7 of five now show themselves in those first 2.5 s, and all have
+come after some 20 s, so missions take no longer. A man who was watching needs 0.45 to 0.8 s to fire when you step out, and that shot is as
+poor as any first one. An officer stays back while there is somebody to send. Men the mission itself has sent (`onto`, `climb`, `runTo`) are
+left alone.
 
 **Walking round corners and each other (December 2026).** `PHYS.gridClear` (`js/phys.js`, shared with Warzone's
 bots) checks a straight line for the man's middle and both shoulders (0.32 m) and never cuts the corner of a cell,
@@ -151,6 +172,16 @@ mission from its opening", and **Reset the story** (`resetStory` in `js/main.js`
 (the first press turns it red and says what it will erase), it puts the campaign back as on a first visit, clearing
 every mission's record and grade (`missions`) and which films have played (`seen`), and reopens the page on mission
 1; settings, key bindings and the control hints already learnt are kept.
+
+**The menu comes first (25 December 2026; test: `play.js --menus`).** The title used to come up only when the whole
+mission was built. Now `boot()` in `js/main.js` shows it as soon as the page is there and builds the world behind it in
+small steps (`MO.level.steps`, the two guns one by one with `MO.weapon.ahead`, the three men one by one), so the menu
+answers in between; a bar along the foot of the title (`.t-load`) says how far it is. Missions, Story, Settings and
+Controls work meanwhile. What needs the world (Deploy, Continue, a film) goes through `whenBuilt`: pressed early, it takes
+the mouse on that press, brings the loading screen back (`#boot` loses `away`) and goes in by itself when `booted`. Measured
+in the cloud workspace: the menu after 0.5 s in place of 7 to 10, the whole mission built in the same time as before. A
+new step of the start must be short, or be split. `window.__ready` still means that everything is there. Asking for the
+shaders and the pictures earlier was tried and took longer. Warzone still loads first and then shows its lobby.
 
 **When something goes wrong (22 December 2026):** settings of the wrong kind or out of range go back to their
 defaults (`js/core.js`); if a step of the start fails, the loading screen says so and has a Reload button; if the
@@ -595,8 +626,8 @@ shoulder straps and a radio aerial, lit by a warm key that pools on his head and
 dark, a cold back light that rims the far edge and glows in the haze beside it, in the rain, graded nearly black and
 white with grain. It is a square picture made by a signed-distance fragment shader of its own, without three.js (so
 AutoRes never sees it), once: it starts only after the loading screen's first frame, its program builds off the main
-thread where the browser allows (`KHR_parallel_shader_compile`), it draws in bands of about 20 ms, is copied into
-both screens, and its graphics context is let go. On the title it pushes in slowly with a haze drifting over it (no
+thread where the browser allows (`KHR_parallel_shader_compile`), it draws in bands of about 20 ms and asks once a frame whether
+the card is done with one (a WebGL 2 fence; waiting on the spot kept the menu away), is copied into both screens, and its graphics context is let go. On the title it pushes in slowly with a haze drifting over it (no
 motion for players who ask for less); once the loading screen has faded it leaves the page with its copy of the
 picture. A first visit's content note ("Before you play") has the title's look: the same picture behind it (copied
 in while it shows, let go when it closes), a stencil heading and the two choices as bars. Since 22 December 2026 it
@@ -1478,10 +1509,36 @@ way to skip the bolt; a grenade waits until the bolt is home. G with no grenades
 of these presses were lost: a man in your face in the middle of a reload could not be hit for up to two seconds, and after a round of
 the M1903 for one.
 
+**A gun with nothing left for it (25 December 2026; test: the end of `tests/hands.js`).** Not in Warzone. The pull that clicks brings up
+the other gun, if that has any rounds, in it or in the bag (`W.update`, `js/weapon.js`), with keys as well as by thumb; an automatic
+gun does it with the trigger still held after its last round. With nothing in either it clicks and says "Out of ammunition. The fallen
+leave some." (every 3 s at most), and stays in your hands. Until then a gun run dry at a computer only clicked until you pressed Q, and
+with both empty nothing on the screen said why.
+
+**One swipe of the wheel, one gun (25 December 2026; test: `tests/wheel.js`).** Not in Warzone, where the wheel still swaps once every
+350 ms. A firm two-finger swipe on a trackpad glides on for a second or more after your fingers leave it, and that used to bring the
+first gun straight back, as did spinning a mouse wheel. Now a swipe or a spin changes guns once (`js/input.js`, the wheel listener).
+The next one counts after 300 ms without a wheel event, or when the wheel turns the other way, or when a dying glide picks up again,
+which is a second swipe; never sooner than 600 ms after the last change, about as long as the change takes. A glide that began in the
+menu does nothing in the fight. With Shift held (aim, on a Mac's keys) some computers send the wheel sideways, and that counts too.
+
+**Resume right after Esc (25 December 2026; test: `tests/mouse.js`).** After the player's own Esc, Chrome refuses to give the mouse back
+for more than a second (about 1.3 s, measured with a real key in a real window). The game asked once, so Resume pressed sooner than that
+left you in the fight with a loose mouse until you clicked, and that click was not a shot. Now `I.lock` in `js/input.js` asks again every
+150 ms after a refusal, for 2.5 s, while the game still wants the mouse. Warzone's menu has it too. A made-up Esc from a test never starts
+the browser's pause, so the test acts the refusal itself.
+
+**Where an attack comes from (25 December 2026; test: `tests/attacks.js`).** While you hold The Bridge and The Crossroads a red "Enemy
+attack" marker stands on the side the men come in on, in the view, on the compass and on the round map: only while that attack is on,
+and with no distance, because it is where to look and not where to go. A mission adds one to its `marks` with `M.foeSide(x, z, on)`
+(`js/mission.js`; `on(st)` says when), and its place belongs with the `gates` of its `EN.wave`: move both together (the test fails when
+a man comes in more than 62 degrees off). Until then only the radio said it, once. Night Drop's short hold has none: its men come from
+whichever of the map's own gates are out of sight, so there is no one side to show. Warzone's letters and rings are not these.
+
 **Shooting with your thumbs (24 December 2026; test: `phone.js thumbs`).** On a touch screen, and never in Warzone: Aim is a button you press once, so it is easily
 left on: since 25 December 2026 the left thumb pushed far forward for a quarter of a second puts it away and you run (`off` in
 `I.poll`, `js/input.js`); an Aim pressed while you already run stays on. Fire on a gun without a round
-left for it brings up the other gun, if that has any (`js/weapon.js`; it used to click and no more). **Aim help** (`aimHelp`, `js/player.js`,
+left for it brings up the other gun (the paragraph above; it began here). **Aim help** (`aimHelp`, `js/player.js`,
 numbers in `MO.TUNE.help`; Settings > Aim help, on to begin with, shown only on touch screens; saved as `help`): the look
 is half as fast while the middle of the view is on a man, not for a quick swipe; the view goes half the way with him as he
 or you move, only while a thumb is busy; and pressing Aim within about 6 degrees of him brings the sights to his edge. It

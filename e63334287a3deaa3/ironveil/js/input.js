@@ -43,7 +43,16 @@
       if (!I.locked) { I.lock(); return; } if (e.button === 0 || (e.button === 2 && e.ctrlKey && mac())) I.fire = I.fireP = true; else if (e.button === 2) mouseAim = true; });
     addEventListener('mouseup', (e) => { if (e.button === 0 || e.ctrlKey) I.fire = false; if (e.button === 2) { mouseAim = false; if (e.ctrlKey && mac()) I.fire = false; } });
     canvas.addEventListener('contextmenu', (e) => e.preventDefault());
-    let wheelAt = 0; addEventListener('wheel', (e) => { if (I.active && I.locked && Math.abs(e.deltaY) > 20 && performance.now() - wheelAt > 350) { wheelAt = performance.now(); I.swapP = true; } }, { passive: true });
+    // The wheel swaps guns. One swipe on a trackpad glides on for a second or more and is still one swipe, and so is one spin of a wheel: the next one
+    // counts after a short quiet, or when it turns round, or when the glide, which only ever dies down, picks up again (an event that comes late holds
+    // several, so it does not count as that). Shift turns the wheel sideways on some computers. In Warzone it is once every 350 ms, as it was.
+    let wheelAt = -1e9, swapAt = -1e9, way = 0, fresh = true, top = 0, low = 0;
+    addEventListener('wheel', (e) => { const t = e.timeStamp, y = e.deltaY || (e.shiftKey ? e.deltaX : 0), d = Math.abs(y), on = I.active && I.locked;
+      if (MO.mp) { if (on && Math.abs(e.deltaY) > 20 && t - swapAt > 350) { swapAt = t; I.swapP = true; } return; }
+      if (t - wheelAt > 300 || y && Math.sign(y) !== way) fresh = true;
+      else if (!fresh) { top = Math.max(top, d); if (d > low * 2 + 20 && t - wheelAt < 40) fresh = true; else if (d < top / 2 && t - swapAt > 200) low = Math.min(low, d); }
+      wheelAt = t; if (y) way = Math.sign(y); if (!fresh || d <= 20 || t - swapAt < 600) return;
+      fresh = false; top = d; low = Infinity; if (on) { swapAt = t; I.swapP = true; } }, { passive: true });
     addEventListener('mousemove', (e) => { if (I.locked && I.active) { I.lx += e.movementX || 0; I.ly += e.movementY || 0; } });
     // The mouse was let go. If the player did it (Esc), that is a pause. If the game did it (the death screen, a menu), it is
     // not: the browser reports it a moment later, and on a slow machine that moment can be after you are back in play
@@ -54,7 +63,11 @@
       else if (was && I.active) I.pauseP = true; });
     if (MO.canTouch) { touch(); watch(); }
   };
-  I.lock = () => { if (MO.touch) return; try { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (e) {} };
+  /* A browser that has just let the mouse go on the player's Esc does not give it back for more than a second. Resume pressed sooner than that left you
+     in the fight with a loose mouse, and the first click only caught it. So a refusal is asked again, for 2.5 seconds, while the game still wants it */
+  let until = 0, again = 0; const ask = () => { try { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (e) {} };
+  I.lock = () => { if (MO.touch) return; until = performance.now() + 2500; ask(); };
+  document.addEventListener('pointerlockerror', () => { clearTimeout(again); if (performance.now() < until) again = setTimeout(() => { if (I.active && !I.locked && !MO.touch) ask(); }, 150); });
   let selfExit = false;      // the game itself asked the browser to let the mouse go; the change it reports next is not the player's Esc
   I.unlock = () => { try { if (document.pointerLockElement) { selfExit = true; document.exitPointerLock(); } } catch (e) {} };
   /* called once per frame before the game reads the state */

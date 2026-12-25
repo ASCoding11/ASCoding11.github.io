@@ -26,7 +26,8 @@ const LIST = {
     hopKick: ['jumpKick', '', 0.72, 1.9, 60],
     hurl: ['throwGame', 'load=60 follow=58', 0, 1.2, 60],
     absorb: ['jumpHigh', '', 1.309, 2.2, 30],
-    absorbRun: ['runJump', '', 1.143, 1.9, 30]
+    absorbRun: ['runJump', '', 1.143, 1.9, 30],
+    vault: ['vault', '', 0.46, 1.12, 30]
   }
 };
 const UE = { hips: 'pelvis', spine: 'spine_01', chest: 'spine_02', upperChest: 'spine_03', neck: 'neck_01', head: 'Head' };
