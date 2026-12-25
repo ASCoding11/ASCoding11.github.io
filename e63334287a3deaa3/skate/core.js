@@ -22,6 +22,7 @@ const PH = CC.PH = {
   cruise: 9.2, tuck: 12.2, max: 18,   // rolling speed, speed with the ollie charged, and the most you can ever do
   push: 7.5, stroke: 17, reach: 0.82, glide: 0.3, brake: 13, roll: 0.35, // m/s2: the steady shove (tucked, or straight off a wall), a foot stroke and the metres it covers, what rolling costs between strokes; braking; how fast extra speed fades (per second)
   turn: 2.7, turnFast: 1.75,          // rad/s at a crawl and flat out
+  lean: 10, unlean: 14, carve: 0.035, // how quickly your weight goes over into a turn and comes back up (per second), and the speed a carve scrubs off
   pop0: 5.6, pop1: 8.1, charge: 0.45, // ollie: a tap, a full charge, and how long a full charge takes
   spin: 7.4, spinV: 9.4,              // rad/s on flat and off vert
   coyote: 0.13, buffer: 0.16,
@@ -67,6 +68,8 @@ CC.pushing = (q, sp, dt, on) => {
   q.pu = u + dt / 0.34; if (q.pu >= 4) q.pu = 0; return false;
 };
 CC.dirOf = (x, y) => { const a = y > 0.4 ? 'u' : y < -0.4 ? 'd' : '', b = x > 0.4 ? 'r' : x < -0.4 ? 'l' : ''; return (a + b) || 'n'; };
+
+const ROUGH = { asphalt: 1.6, tile: 1.25, roof: 2, conc: 1.1, soil: 4 }; // what rolling costs on each ground, next to a smooth ramp
 
 // ---------- the world: triangles in a grid, rails, gaps ----------
 // Each triangle: 3 corners, 3 corner normals, kind (0 plain, 1 = a transition with coping at the top), rail (its coping).
@@ -158,7 +161,7 @@ class Skater {
     this.p = [x, u ? u.y : y, z]; this.n = u ? u.n.slice() : [0, 1, 0]; this.f = [Math.sin(h), 0, Math.cos(h)]; this.v = [0, 0, 0]; this.orth();
     this.st = 'ground'; this.T = u ? u.T : null; this.t = 0; this.spin = 0; this.om = 0; this.sw = false; this.vert = -1; this.crouch = 0; this.chg = 0;
     this.flip = null; this.grab = null; this.man = null; this.rev = 0; this.link = 0; this.bal = 0; this.bv = 0; this.balT = 0; this.rail = null; this.lastRail = -1; this.lastRailT = 9; this.slipped = false; this.lip = null;
-    this.prev = this.prev || {}; this.buf = { ollie: 9, flip: 9, grab: 9, grind: 9, manual: 9, special: 9 }; this.air = 0; this.airTricks = []; this.airPts = 0; this.combo = null; this.safe = [this.p[0], this.p[1], this.p[2], h]; this.safeT = 0; this.since = 0; this.offT = 9; this.stuck = 0; this.wallT = 9; this.kick = 0; this.pu = 0; this.pd = 0; this.wish = null; this.seek = 0; this.toRail = 0; this.left = 9; this.leftN = 0; this.rs2 = { n: 0, t: 0 }; this.sense = { n: 0, k: 0, t: 0 }; this.landT = 9; this.hard = 0;
+    this.prev = this.prev || {}; this.buf = { ollie: 9, flip: 9, grab: 9, grind: 9, manual: 9, special: 9 }; this.air = 0; this.airTricks = []; this.airPts = 0; this.combo = null; this.safe = [this.p[0], this.p[1], this.p[2], h]; this.safeT = 0; this.since = 0; this.offT = 9; this.stuck = 0; this.wallT = 9; this.kick = 0; this.pu = 0; this.pd = 0; this.wish = null; this.seek = 0; this.toRail = 0; this.left = 9; this.leftN = 0; this.rs2 = { n: 0, t: 0 }; this.sense = { n: 0, k: 0, t: 0 }; this.landT = 9; this.hard = 0; this.tw = 0; this.brk = 0;
   }
   orth() { const f = this.f, n = this.n, d = f[0] * n[0] + f[1] * n[1] + f[2] * n[2]; f[0] -= n[0] * d; f[1] -= n[1] * d; f[2] -= n[2] * d; const l = Math.hypot(f[0], f[1], f[2]); if (l > 1e-5) { f[0] /= l; f[1] /= l; f[2] /= l; } else { f[0] = n[1]; f[1] = -n[0]; f[2] = 0; const m = Math.hypot(f[0], f[1]) || 1; f[0] /= m; f[1] /= m; } }
   speed() { return Math.hypot(this.v[0], this.v[1], this.v[2]); }
@@ -196,6 +199,7 @@ class Skater {
     if (!I.grind) this.slipped = false;
     if (this.kick > 0) this.kick -= DT;
     this.lastRailT += DT; this.wallT += DT; this.landT += DT; this.offT += DT;
+    if (this.st !== 'ground') { this.tw *= 0.92; this.brk = 0; }
     if (this.st === 'ground') this.ground(I); else if (this.st === 'air') this.fly(I); else if (this.st === 'grind') this.grind(I); else if (this.st === 'lip') this.lipT(I); else this.down(I);
     for (const k in b) P[k] = !!I[k];
     if (this.special > 0 && !this.combo) { this.special = Math.max(0, this.special - DT * (this.hot ? 0.02 : 0.004)); if (this.hot && this.special < 0.6) { this.hot = false; this.emit('cool'); } }
@@ -214,17 +218,18 @@ class Skater {
     // a trick key pressed on the ground with a charge is remembered; the ollie comes when the jump key is let go
     const manual = !!this.man, steep = n[1] < 0.8;
     // steer
-    const tr = (PH.turn + (PH.turnFast - PH.turn) * clamp(sp / 14, 0, 1)) * (steep ? 0.8 : 1) * (manual ? 0.7 : 1) * (I.y < -0.5 && !manual ? 1.45 : 1) * (1 + 0.5 * clamp(1 - sp / 7, 0, 1)); this.senseWall(I, sp); const S = this.sense, a = (-I.x * tr + S.t * S.k * (I.x ? 3.4 : 4.2) + (S.k ? 0 : this.lineUp(I, sp))) * DT;
+    // The board turns because you lean on it: a turn builds up as the weight goes over, more slowly the faster you roll.
+    const tr = (PH.turn + (PH.turnFast - PH.turn) * clamp(sp / 14, 0, 1)) * (steep ? 0.8 : 1) * (manual ? 0.7 : 1) * (I.y < -0.5 && !manual ? 1.45 : 1) * (1 + 0.5 * clamp(1 - sp / 7, 0, 1)); this.senseWall(I, sp); { const t = -I.x * tr, k = (Math.abs(t) < Math.abs(this.tw) && t * this.tw >= 0 ? PH.unlean : PH.lean) * (1 - 0.3 * clamp(sp / 14, 0, 1)); this.tw += (t - this.tw) * (1 - Math.exp(-DT * k)); } const S = this.sense, a = (this.tw + S.t * S.k * (I.x ? 3.4 : 4.2) + (S.k ? 0 : this.lineUp(I, sp))) * DT;
     if (a && this.rev <= 0) { const c = Math.cos(a), s = Math.sin(a), q = sp > 0.25 ? v : f, x = n[1] * q[2] - n[2] * q[1], y = n[2] * q[0] - n[0] * q[2], z = n[0] * q[1] - n[1] * q[0]; q[0] = q[0] * c + x * s; q[1] = q[1] * c + y * s; q[2] = q[2] * c + z * s; if (q === v) { f[0] = v[0] / sp; f[1] = v[1] / sp; f[2] = v[2] / sp; } }
     // speed: pushes on the flat, gravity on slopes, a pump for crouching through a transition on the way down
-    let acc = -PH.g * f[1];
+    let acc = -PH.g * f[1] - Math.abs(this.tw) * sp * PH.carve; const brake = I.y < -0.5 && !manual && !this.link && !steep && sp > 0.4; this.brk += ((brake ? 1 : 0) - this.brk) * (1 - Math.exp(-DT * 12)); // a foot goes down, or the board goes sideways: it bites, it does not snap
     if (!steep) {
       const top = I.ollie ? tuck : cruise;
       const free = !manual && !I.ollie && !(I.y < -0.5) && !this.link && this.rev <= 0 && n[1] > 0.93; if (!free) this.pu = 0;
-      if (I.y < -0.5 && !manual && !this.link) acc -= sp > 0.4 ? PH.brake : 0;
+      if (I.y < -0.5 && !manual && !this.link) acc -= sp > 0.4 ? PH.brake * this.brk : 0;
       else if (free) { // two or three pushes up to speed, then a glide until there is room for another
         const go = CC.pushing(this, sp, DT, this.landT > 0.18 && sp < cruise * (this.pu > 0 && this.pu < 3 ? 0.96 : 0.87));
-        if (this.kick > 0 && sp < top) acc += PH.push * 2.4; else if (go && sp < top) acc += PH.stroke * this.stats.speed * this.stats.speed; else acc -= PH.glide * clamp(sp / 4, 0, 1) + Math.max(0, sp - top) * PH.roll;
+        if (this.kick > 0 && sp < top) acc += PH.push * 2.4; else if (go && sp < top) acc += PH.stroke * this.stats.speed * this.stats.speed * (0.45 + 0.86 * Math.sin(PI * clamp(this.pu - 1, 0, 1))) /* a stroke builds and tails off, like a leg does */; else acc -= PH.glide * (ROUGH[this.T && this.T.m] || 1) * clamp(sp / 4, 0, 1) + Math.max(0, sp - top) * PH.roll;
       } else if (sp < top && !manual) acc += PH.push * (this.kick > 0 ? 2.4 : sp < 4 ? 1.5 : 1) * clamp((n[1] - 0.8) * 8, 0, 1);
       else if (sp > top) acc -= (sp - top) * PH.roll;
       if (manual) acc -= 0.45;
@@ -460,7 +465,7 @@ class Skater {
     let late = false; if (this.grab && this.grab.t > 0.4 && I.grab || this.flip && this.flip.t < this.flip.d.t - 0.07) { late = true; const e = (this.grab || this.flip).e, k = Math.round(e.p * 0.5); this.addPts(e, -k); } // held or turned right into the ground: you stay up, for half its points
     this.flip = null; this.grab = null; this.gaps(p[0], p[1], p[2]); if (!drop) this.settle(halves); this.sketchy = err > 0.5 || late;
     const d = v[0] * h.n[0] + v[1] * h.n[1] + v[2] * h.n[2], sp = this.speed(); v[0] -= h.n[0] * d; v[1] -= h.n[1] * d; v[2] -= h.n[2] * d;
-    const l = Math.hypot(v[0], v[1], v[2]), keep = wasVert || h.T.kind === 1 ? Math.max(l, sp * 0.96) : Math.max(l, Math.min(sp * 0.75, l + 1.5)); if (l > 0.2) { const k = Math.min(keep, PH.max) / l; v[0] *= k; v[1] *= k; v[2] *= k; }
+    const l = Math.hypot(v[0], v[1], v[2]), keep = wasVert || h.T.kind === 1 ? Math.max(l, sp * 0.96) : Math.max(l, Math.min(sp * 0.75, l + 1.5)); if (l > 0.2) { const k = Math.min(keep * (1 - 0.12 * Math.max(0, clamp(fall / 12, 0, 1) - 0.4)), PH.max) / l; v[0] *= k; v[1] *= k; v[2] *= k; }
     if (this.sketchy) { v[0] *= 0.7; v[1] *= 0.7; v[2] *= 0.7; }
     this.st = 'ground'; this.vert = -1; this.spin = 0; this.om = 0; this.landT = 0; this.hard = clamp(fall / 12, 0, 1); this.orth(); if (l > 0.2) { const s = this.speed(); this.f = [v[0] / s, v[1] / s, v[2] / s]; }
     this.emit('land', { hard: this.hard, sketchy: this.sketchy, vert: wasVert, air: this.air });

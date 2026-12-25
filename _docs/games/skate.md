@@ -9,7 +9,7 @@ is a preview it has no Back Room card, phone row, typed address, Games page, lea
 or What's new entry, and invite links open nothing: to play together, everyone opens it from the admin page and
 types the same room code. `new-games-launch.md` has the steps to open it), an original arcade skateboarding game:
 two-minute runs, free skate, a lesson, and battles against bots or up to 8 people online (three.js r187 from
-`/lib/three/r187/` with `../autores.js`, `../modelkit.js` and `../scenery.js`; Web Audio; Firebase only for stats.js
+`/lib/three/r187/` with `../autores.js` and `../modelkit.js`; Web Audio; Firebase only for stats.js
 and online rooms under the prefix `gr`). Its crew, spots, gap names, music and signature tricks are its own: no real
 skaters, brands or songs, and nothing from other skating games; ordinary skate words (kickflip, revert) are fine.
 Nothing is for sale.
@@ -18,10 +18,33 @@ Nothing is for sale.
   in Node; its tuning is all in `CC.PH` and the trick tables under it. `levels.js` has the level builder
   (`CC.Builder`), the four levels and their goals (`CC.LEVELS`: After Hours, Block Party, Loading Bay, Overlook
   Park) and the lesson yard. `bots.js` has the bots (they press the same buttons as a player) and `CC.Duel`, the
-  trick duel's rules. `gfx.js` (window.CG) draws it: `ink()` is the halftone print shader every surface uses,
-  `CG.INKS` each level's colours, `CG.CREW`, `CG.DECKS` and `CG.FITS` what can be earned (`need` = goals done).
-  `audio.js` (window.CA) makes the sounds and four tunes. `main.js` is input, camera, goals, screens and online
+  trick duel's rules. The drawing is window.CG, in five files: `look.js` (light, surfaces, sky, picture), `gfx.js`
+  (the places and what stands in them, dust and sparks), `crew.js` (`CG.CREW`, `CG.DECKS` and `CG.FITS`, what can be
+  earned, `need` = goals done; the board, the skaters' clothes; `body.js` shapes the people), `rider.js` (how a skater
+  moves) and `art.js` (paint, wear, signs, people). `audio.js` (window.CA) makes the sounds and four tunes: hits are
+  worked out as the rings and bursts the real thing makes, rolling and grinding are noise read faster as you go faster,
+  through filters for what is under the wheels (`SURF`; triangles and ledges carry their material as `m`), and `CA.place`
+  gives each level its own air and echo. Every `CA.fx` name is listed at its top. Low graphics get a short echo. `main.js` is input, camera, goals, screens and online
   play; `es.js` the Spanish (trick and gap names stay in English on purpose).
+- **The look** (December 2026, an owner's call: as real as Powder Flip, in place of the halftone print). Everything is made
+  in code, in `look.js`. `LIGHT` has each place's sun, sky, haze and film settings, all in one table. `MATS` is one small
+  program for each surface (metres it covers, how deep its bumps are, the code); `bake` paints it once on the graphics
+  card into two pictures, colour with roughness and bumps with shade. `CG.warm` starts all of a place's programs together so
+  the driver compiles them side by side: a new surface must be in `MATS`, or loading gets slower. `CG.lit` is the one way
+  into the light: it gives any material the place's shadow, lamps, haze and, on Low, the film finish, so nothing is drawn
+  with a plain material. The sky is painted once for each place and is also what the haze fades to and what shiny things
+  reflect. The sun's shadow of a place is drawn once (`S.bake`, after everything still is in); only things marked
+  `userData.live` are in the small moving shadow round the skater. If the graphics card drops the page,
+  `webglcontextrestored` paints it all again into the same pictures: anything new that is painted on the card has to be
+  added there. Loading is mostly the driver compiling programs, so surfaces share them: a number that differs from one
+  surface to the next goes in a uniform (`uGm`, the wall paint's `uTk`), never into the code, and `CG.surf`'s `prog`
+  names the code when several keys share it. Errors in programs are only asked about on a local address, because asking
+  makes loading wait. High adds soft shade in corners, glow, a slight blur
+  at the edges at speed and film grain. Low has none of those and no bumps, but the same light and colours.
+- **The places** (`gfx.js`). `KINDS` are the materials, `PLACES` what lies beyond each fence, `PROPS` what stands inside
+  it. `Pile` gathers every still thing into one mesh for each material and part of the map (one part on Low), so a new
+  prop goes through it and not into a mesh of its own. `MK.at` takes its three sizes as separate numbers: an array gives
+  shapes that never draw. At most about 110 calls and 310,000 triangles on High, 75 and 135,000 on Low.
 - **Skating.** The world is triangles plus rails. Transitions (`kind 1`) have a coping rail; going over it straight
   up is "vert" air, which is held to the coping's line so you always come back down on the ramp, unless Up is held
   to cross it. Balance on rails, lips and manuals is an upside-down pendulum that gets harder with time. A combo is
@@ -64,29 +87,41 @@ Nothing is for sale.
   the tutorial and out of it.
 - **The push.** `CC.pushing` in `core.js` runs it as one number, `pu` (reach, stroke, swing forward, back on the
   tail), and speed rises only during a stroke; after two or three the skater glides (`PH.glide`) until there is room
-  for another. A stroke ends when `PH.reach` metres of ground have passed, and `pushPose`/`pushLegs`/`leg` in
-  `gfx.js` bend the legs to the exact spots, so the planted foot stays still on the ground: change `PH.reach` and
-  the drawing follows. Always the back foot; crew with `goofy` (Dex) stand and push the other way round, and so does
+  for another. A stroke ends when `PH.reach` metres of ground have passed, and `push` and
+  `pushFeet` in `rider.js` bend the legs to the exact spots, so the planted foot stays still on the ground: change
+  `PH.reach` and the drawing follows. Always the back foot; crew with `goofy` (Dex) stand and push the other way round, and so does
   anyone riding switch. Online, the last number of the pose says who is pushing and each browser runs the same cycle
   to draw them.
-- **Bodies** (December 2026, an owner's call: plain white for now). `body.js` sculpts every skater as one smooth
-  surface (a distance field, meshed once for each build and kept), so no limb jumps in thickness where parts meet;
-  sizes are the `lathe` tables in `sculpt`. `CC_BODY.dress` puts it on the `MK.human` rig, whose bones and poses are
-  unchanged. `CG.PLAIN` in `gfx.js` turns it on and hides clothes, hats and the Outfit row; set it to `false` for
-  the old look. Earned and chosen outfits (`fit`) stay saved and are still sent online. `surf.z` is a slight glow so
-  white stays white in shade.
-- **Feet on the board.** `stand` in `gfx.js` bends both legs so the shoes sit flat over the bolts however the deck
-  is tipped, for every size of skater; it lets go only during flips, handplants and falls. Shirts are `tuck: false`,
-  because a tucked one shows through the waist when the skater bends.
+- **Bodies** (December 2026: realistic; the plain white figures of before are gone, and the Outfit row is back). `body.js`
+  sculpts each person and their clothes as smooth surfaces (distance fields, meshed once per look and kept):
+  `CC_BODY.sculpt`, put on the `MK.human` bones by `rig`; `freeze` makes a still one. Trousers, tops, hems and shoes are
+  their own volumes, so nothing shows through when a back bends. `crew.js` has everyone's looks (`CREW`, height, build, hair, clothes),
+  outfits, the cloth, skin and hair shader, the board, and people to stand around: `CG.bystander(seed, pose, low)`
+  with `CG.personMat(low)`. Ids, order and stats of crew, decks and outfits are saved and sent online: never change them.
+- **How skaters move** (`rider.js`, December 2026). Hips, lean, chest and arms sit on springs driven only by where the
+  skater is, how fast and which way they face, so bots and online skaters move just like you do and nothing new is sent.
+  `onDeck` keeps the shoes over the bolts however the deck is tipped, and `over` keeps them clear of a board that is
+  turning. A fall is a real one: `Fall` turns the body into 17 loose points with bone lengths and joint limits that hit the
+  level itself (`S.B.w`), hands first, then a slide, and it gets up before the game puts the skater back; `Patch` is
+  the ground near it and `Loose` the board going its own way. How long a fall lasts is still `core.js`'s business. It needs
+  `MK.human`'s 17 bone names and the board's `userData.deck`, `trucks` (front, back) and `wheels`. `FAT` is how thick the
+  body is for falls: raise it if bodies get thicker. Known: a limb can clip a ledge's edge for a few frames.
 - **Goals.** Ten a level, 40 in all, and the total opens levels (0, 3, 8, 15), crew, boards and outfits. Score goals
   only count in a run; the rest also count in free skate; none count in battles. They are saved by their place in
   the level's `goals` list, so add new ones at the end and never reorder them.
-- **Dressing**: `art.js` adds pictures only, drawn in code, and nothing in it can be touched: ground murals (`PAINT`
-  is the drawings, `GROUND` where they go; pieces with no flat floor under them are left out), stands of people who
-  cheer at big combos (`STANDS`; each is drawn as flat pictures far off, models nearer and people with faces close
-  to, and skipped when off screen), Block Party's shops, balconies, fire escapes and signs (`WALLS`, `SIGNS`),
-  leaves, dust and birds (`AIR`), the board's trail and the speed streaks (off for people who ask for reduced
-  motion). `CG.level` calls `CG.dress`.
+- **Dressing**: `art.js` adds pictures only, drawn in code, and nothing in it can be touched. `PICS` holds the drawings and
+  `DECOR` says what goes where on each level; each level has one picture sheet. Ground paint is cut from the level's own
+  triangles, so it follows the ground. Wheel marks, wax and chips are placed from the ramps, rails, gaps and bot routes, so
+  they move if a level changes. Shops have rooms drawn behind the glass. People come from `CG.bystander`, simpler the
+  further they stand from where you ride, and some cheer at big combos (High only). Budget for this file: 30 draws and
+  150,000 triangles on High, 12 and 40,000 on Low. `CG.level` calls `CG.dress` before the sun's shadow is baked.
+- **Weight** (December 2026). Steering is a lean: `tw` is the turn the board is really making, and it goes after the keys
+  at `PH.lean` and back at `PH.unlean`, slower the faster you roll. Carving scrubs a little speed (`PH.carve`), braking
+  builds up (`brk`), a push swells and tails off over the stroke, hard landings cost a little speed, and rough ground
+  costs more between pushes (`ROUGH`, from the surface name `levels.js` puts on each triangle as `m`; sound uses it too).
+  The numbers were set so bots score as they did before.
+- **Camera** (`camera` in `main.js`): low and close behind, wider with speed. It leans with `tw`, sinks on a landing (`C.dip`)
+  and moves a little like a hand holds it; none of that for people who ask for reduced motion.
 - **Walls**: `senseWall` in `core.js` bends a rolling skater away from walls too tall to skate (over 1.7 m), more
   when they steer away and not when they steer in. Ledges, rails and ramps never count, so lines that use them are
   unchanged. Hitting a wall in the air keeps about half the speed or more.
