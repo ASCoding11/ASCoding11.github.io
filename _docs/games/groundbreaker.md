@@ -28,6 +28,11 @@ why) before changing it.
   drives his eyes, brows and mouth and lights up the crack. Change a shape there, then look with `tests/film.js`.
 - **Little talk** (December 2026): the owner asked for less story. About 200 short lines in all; when one is added,
   take one out.
+- **Skipping** (December 2026; `S.begin(id)` in `js/stage.js`, `js/recaps.js`, `rush` in `js/main.js`, `tests/skip.js`): in
+  a scene, one press of Space (Use, Skip on a phone) leaves a slide with a title and two lines while the world waits; the
+  next press plays the rest behind it as fast as it will go, so everything a scene sets up still happens. A new
+  scene needs an id and a recap if anything in it matters later. A scene ends where he must act: `S.hold`, `S.play()` and
+  `S.end()` stop a skip. Fire goes on to the next line. A front page can be put away with the same press.
 - **Saved** in localStorage only: `groundbreaker:save` (chapter reached, save point, best times) and
   `groundbreaker:settings`. Both are this browser's; neither is in the account's list yet.
 - **Rules worth keeping:** down is not out (hold to get up, four times a save point on Normal, each a little

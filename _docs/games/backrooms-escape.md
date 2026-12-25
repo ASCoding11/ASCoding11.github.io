@@ -133,7 +133,7 @@ that `rooms.js` builds once for it; the running level's light pictures (`tA`, `t
 
 **Phones (December 2026):** every message has its own band on touch, all in one block at the end of the styles
 (`body.touch`): a tape's note under the bars, Listen beside the crosshair, "It sees you" low down, and the big message moves
-under the crosshair while a note is showing (`#hud:has(#note.on) #toast`). Sideways the start card is packed so Enter is on
+under the crosshair while a note is showing (`#hud:has(#note.on) #toast`). The bars sit under the tape count on tablets too, and phones under 600 px tall get a smaller Listen. Sideways the start card is packed so Enter is on
 the first screen. Check the bands again if a message gets longer.
 
 **Controllers** go through [controls.js](../site/controls.md) (`PAD`): left stick walks, right stick looks, RT runs while held (pressing
@@ -141,3 +141,10 @@ the left stick runs until it rests), B crouches, X is the flashlight, A listens.
 
 **Run on a phone (December 2026)** lasts until the thumb lifts, and sliding that thumb looks around, so you can turn while you run away.
 On touch and controllers Run also stands you up; with the keyboard, crouching still wins. Leaving play drops every thumb (`show()`).
+
+**Spanish (December 2026):** `es.js` has the game's words for [lang.js](../site/lang.md), which changes them on the page by itself; the
+EN | ES switch is the last line of Settings. A new message needs its line there. The three difficulties are written out in full in each
+sentence, because a `{name}` part is copied as it is. `WORDS()` is only for Listen's distance, which changes every frame. The red "Run"
+when it sees you is set in `index.html`, since the Run button's word is another one in Spanish. What is written on things in the rooms (EXIT, the door, the tapes' labels, the bottles)
+stays in English, so the hints say EXIT too. The round buttons are
+only just wide enough for their Spanish words: measure a new one with the real font (Oswald), which the tests don't load.

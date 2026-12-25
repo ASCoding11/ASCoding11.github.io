@@ -13,7 +13,7 @@
       L.begin = function (l) {
         var cp = Math.min(L.opts.cp || 0, d.parts.length - 1), P = G.player = GB.Hero({ skill: 1 }), p = d.parts[cp]; P.place(p.at[0], p.at[1], p.at[2], p.at[3] || 0); GB.Cam.snap(p.at[3] || 0, p.at[4] || 0); prep(p, P, l); P.tear = d.tear || 0; GB.R.setAtmos(p.atmos || L.atmos);
         if (GB.Audio) GB.Audio.space('sea'); S.hear('playerOut', function () { GB.Menu.fail(); });
-        GB.run(function* () { for (var i = cp; i < d.parts.length; i++) { p = d.parts[i]; if (i > cp) prep(p, P, l); S.save(i); L.part = i; if (p.music !== undefined && GB.Audio) GB.Audio.music(p.music); if (GB.Audio) GB.Audio.heat(p.heat || 0); yield* p.run(P, l); GB.Hud.goal(null); GB.Hud.tip(null); } G.noPause = true; if (GB.Audio) GB.Audio.music('home'); GB.Hud.bars(false); GB.Menu.done(d.rows ? d.rows(P, l) : null); });
+        GB.run(function* () { for (var i = cp; i < d.parts.length; i++) { p = d.parts[i]; if (i > cp) prep(p, P, l); S.save(i); L.part = i; if (p.music !== undefined && GB.Audio) GB.Audio.music(p.music); if (GB.Audio) GB.Audio.heat(p.heat || 0); yield* p.run(P, l); GB.Hud.goal(null); GB.Hud.tip(null); } S.close(); G.noPause = true; if (GB.Audio) GB.Audio.music('home'); GB.Hud.bars(false); GB.Menu.done(d.rows ? d.rows(P, l) : null); }, 'story');
       };
       function prep(p, P, l) { S.cans(p.can || ''); if (p.skill != null) P.skill = p.skill; if (p.tear != null) P.tear = p.tear; if (p.plain) P.plain = 1; if (p.atmos) GB.R.setAtmos(p.atmos); }
       L.step = function (dt) { if (d.step) d.step(L, dt); }; L.draw = function (dt, real) { if (d.draw) d.draw(L, dt, real); }; L.end = function () { if (d.end) d.end(L); }; return L;
