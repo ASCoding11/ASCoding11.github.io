@@ -76,6 +76,7 @@ body.inmenu #prog,body.inmenu #pauseBtn{visibility:hidden}
 .cta:active{transform:translateY(2px);box-shadow:0 2px 0 #c46a12}
 .ghost{border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink)}
 .ghost:hover{background:rgba(255,255,255,.12)}
+body.touch .big{padding-bottom:.14em}   /* the gradient is cut at the box, which sliced the tail of a g */
 body.touch .kbonly{display:none!important}
 .touchonly{display:none!important}
 body.touch .touchonly{display:revert!important}
@@ -1206,7 +1207,7 @@ function showMenu() {
   $('progFill').style.width = '0';
 }
 var helpFrom = null;
-function openHelp(from) { helpFrom = from; $(from).hidden = true; $('helpOv').hidden = false; $('helpGo').focus(); }
+function openHelp(from) { helpFrom = from; $(from).hidden = true; $('helpOv').hidden = false; $('helpGo').focus({ preventScroll: true }); }   // on a short screen the page opens at its first line, not at the button
 function closeHelp() { $('helpOv').hidden = true; if (helpFrom) $(helpFrom).hidden = false; }
 function pause() {
   if (G.mode !== 'play' || G.S.over) return;

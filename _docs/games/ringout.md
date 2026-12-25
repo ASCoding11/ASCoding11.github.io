@@ -191,7 +191,9 @@ and the Top player badge goes by the streak (3 or more).
 **On touch screens** (`body.touch`): a stick on the left and SHOVE, BRACE (hold) and STEP on the right; upright they
 sit in a band under the ring, sideways in the spaces either side of it. They show against the bot and online, and
 are hidden in 2 Players, which needs a keyboard or two controllers (the menu says so on a phone). The phone page's
-row has `land` off: both ways play, and upright the ring is bigger.
+row has `land` off: both ways play, and upright the ring is bigger. The Tournament panel is
+tighter on a screen under 420 px tall and its buttons stick to the bottom, so First bout / Next bout is in view as it
+opens; it always opens scrolled to the top, so the new score shows after a bout.
 
 **Looks** (`ringout/locker.js`, the shared Locker, fetched only for someone who may see it): 51 wrestlers, belts,
 rings, emotes and ring-out effects, drawn with `look2d.js` through the `LOOKS` hooks in `index.html` (all null for

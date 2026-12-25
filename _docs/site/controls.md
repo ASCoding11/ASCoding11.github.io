@@ -6,8 +6,8 @@ Controllers, and keys that never stick, for the Back Room games. A game opts in:
 calls `Controls.pad({...})` (the comment at the top of the file lists every option) and `Controls.letGo(fn)`. Keys and mouse buttons the
 player can change stay in [keybinds.js](keybinds.md). Nothing is saved and nothing goes to Firebase.
 
-**Games that use it** (one pull request each, since December 2026): Shell Crackers, Blockstorm, Backrooms 1v1, Sky Duel, Bed Battles, Tumble Trials, Updraft, Turbo Trail, Spire, Props vs Hunters.
-Games with their own older controller code: Boostball, Smash Dudes, Slipstream, Fastbreak, Rimshot, Lokop, Blitzline, Sumo Duel, Tank Duel,
+**Games that use it** (one pull request each, since December 2026): Shell Crackers, Blockstorm, Backrooms 1v1, Sky Duel, Bed Battles, Tumble Trials, Updraft, Turbo Trail, Spire, Props vs Hunters, Escapade, Slipstream.
+Games with their own older controller code: Boostball, Smash Dudes, Fastbreak, Rimshot, Lokop, Blitzline, Sumo Duel, Tank Duel,
 Glidepuck, Sandspike, Putt Putt, Golf Tour, Pitchside.
 
 **Controllers.** `playing()` decides what the controller does: play the game, or move through the menu.
@@ -20,6 +20,9 @@ Glidepuck, Sandspike, Putt Putt, Golf Tour, Pitchside.
   left and right set a slider or a list, the right stick scrolls. The first press after picking the controller up only shows where you are.
 - `PAD.on` is true while the controller is what the player is using. A key, a click or a finger ends that. A game that waits for the mouse to be
   caught (pointer lock) has to let `PAD.on` through as it does for touch: a browser never catches the mouse for a controller.
+- A trigger as a slider: `PAD.value('rt')` is 0 to 1 (Slipstream's throttle).
+- Two players at one screen: give `players: () => 2` (or 1 while one plays alone) and read `PAD.seat[0]` and `PAD.seat[1]` after `PAD.poll()`: the
+  stick, what is held (`is`), what was just pressed (`hit`) and `name(btn)` for that player's own controller. Pulling out either one pauses.
 - Unplugging it, or an empty battery, calls the game's `pause`, but only if the controller was what the player was using.
 - Names follow the controller's own print: Xbox, PlayStation (✕ ○ □ △, L1, R2) or Nintendo (where A and B sit the other way round). Put an empty
   `<div data-pad-list hidden></div>` in the pause menu and it is filled with the buttons and what they do, while a controller is in use. An
@@ -48,6 +51,7 @@ For each game it checks:
 - **keys**: a key moves you; nobody keeps running after another tab or a Cmd shortcut; the same keys work on another keyboard layout.
 - **press to action**: how many frames from the press until the game does it, for keys, mouse, fingers and controller. 1 is the very next frame.
 - **controller**: reaching Play with the D-pad, a worn stick, moving, looking, every button, pause and back, unplugging, button names.
+- **two controllers** (games with `two` in their file): each moves and presses only its own player, and pulling out either one pauses.
 - **thumbs**, upright and sideways: controls clear of the notch and home bar, at least 40 px, not on top of each other; a thumb beside the stick or
   far off it still steers; moving, turning and pressing at once; the page never scrolls or zooms.
 

@@ -117,6 +117,47 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.200.2', title: 'Sumo Duel: the Tournament fits a sideways phone', kind: 'fix',
+     tags: ['Sumo Duel'], items: [
+      'Your record, the next wrestler and the bout button now show together, with no scrolling.',
+      'After a bout the panel opens on your new score.']},
+    {date: '2026-12-24', version: '2.200.1', title: 'Sandspike: names and Rematch stay in full view on phones', kind: 'fix',
+     tags: ['Sandspike'], items: [
+      'Hold your phone upright and every name sits right over its score, even at match point',
+      'Turn it sideways and Rematch, Change players and Menu are always there when a match ends',
+      'The beach now fills the whole screen on the widest phones']},
+    {date: '2026-12-24', version: '2.200', title: 'Escapade: play with a controller', kind: 'feature',
+     tags: ['Escapade'], items: [
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.199.5', title: 'Turbo Trail: one gold medal is counted properly', kind: 'fix',
+     tags: ['Turbo Trail'], items: [
+      'The end card now says "1 gold medal" when you have just one.']},
+    {date: '2026-12-24', version: '2.199.4', title: 'Buttons on the site and the study tools feel quicker to the touch', kind: 'fix',
+     items: [
+      'On a phone, buttons and links on the home page and the study tools now dim the moment you press them, and don\'t stay lit after you let go.',
+      'Two quick taps on a button no longer zoom the page, and the browser\'s own bar matches the page in Light and Dark.']},
+    {date: '2026-12-24', version: '2.199.3', title: 'Halfsky: How to play starts at the top', kind: 'fix',
+     tags: ['Halfsky'], items: [
+      'On a sideways phone, How to play opens at its first line instead of its last.',
+      'Level names on the Level complete card are no longer cut off at the bottom.']},
+    {date: '2026-12-24', version: '2.199.2', title: 'Stringwatch: see who\'s at the door on a phone', kind: 'fix',
+     tags: ['Stringwatch'], items: [
+      'On a phone, hold Light and you turn to the doorway. Before, you had to drag to see it.',
+      'The puppets move now: they step out of the dark, and lean in with their eyes lit when time is nearly up.',
+      'Sound captions say which side the footsteps and the dragging are on, even with the sound off.',
+      'Bigger camera buttons for thumbs, and the result shows the minute you were caught.']},
+    {date: '2026-12-24', version: '2.199.1', title: 'Sloped: the pause card fits a sideways phone', kind: 'fix',
+     tags: ['Sloped'], items: [
+      'With the phone sideways, Quit to title no longer hangs out past the edge of the pause card.']},
+    {date: '2026-12-24', version: '2.199', title: 'Props vs Hunters: play with a controller', kind: 'feature',
+     tags: ['Props vs Hunters'], items: [
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
     {date: '2026-12-24', version: '2.198.2', title: 'Updraft: messages no longer land on your climber', kind: 'fix',
      tags: ['Updraft'], items: [
       'With the phone upright, big messages now sit higher, so you can see your climber while you read them.']},
