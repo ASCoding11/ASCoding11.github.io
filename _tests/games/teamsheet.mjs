@@ -40,8 +40,8 @@ export default guessGame('teamsheet', {
     },
     [EXACT]: async t => { await type(t, 'Ronaldo'); await t.key('ArrowDown'); const n = await lit(t); t.need(n && n !== 'Cristiano Ronaldo', `the second name for “Ronaldo” is ${n}`); await t.key('Enter'); await t.run(300); t.same(await guessed(t), [n], 'the name guessed with a full name typed and another one lit up'); },
   },
-  known: [{ test: EXACT, has: 'the name guessed with a full name typed', bug: 'with a whole name typed (“Ronaldo”), Enter takes the player of that name and not the one chosen with the arrow keys: it costs a guess, or a life in Crossbar (every football puzzle with a name box)' }],
   breaks: [
+    { name: 'the arrow keys choose, and a whole name typed goes first', file: '../football-data/kit.js', find: 'if (moved && !ul.hidden', put: 'if (false', test: EXACT },
     { name: 'a miss gives no hint', find: "if(S.done||miss>=1)", put: 'if(S.done)', test: 'a wrong name helps, the right one wins' },
     { name: 'a sixth guess', find: 'S.g.length>=MAX', put: 'S.g.length>MAX', test: '5 wrong names lose, the same one twice does not count' },
     { name: 'a country line-up tells the country again', find: "(l.club?esc(K.nation(c.p.nat)):'Main club: '+esc(K.club(c.p.main)[0]))", put: 'esc(K.nation(c.p.nat))', test: HINTS },
@@ -52,7 +52,7 @@ export default guessGame('teamsheet', {
     { name: 'won in 100 counts the lost', file: KIT, find: 'Math.round(100 * o.wins / o.played)', put: 'Math.round(100 * o.wins / Math.max(1, o.wins))', test: STATS },
     { name: 'the bar of the day is not lit up', file: KIT, find: "(k === mine ? ' class=\"me\"' : '')", put: "''", test: STATS },
     { name: 'the squares shared have no gaps', find: "+'⬜'.repeat(Math.max(0,MAX-st.g.length))", put: '', test: STATS },
-    { name: 'Enter takes the first name', file: KIT, find: 'if (!ul.hidden && hi >= 0 && list[hi]) return choose(list[hi]);', put: 'if (list[0]) return choose(list[0]);', test: ARROWS },
+    { name: 'Enter takes the first name', file: KIT, find: 'if (moved && !ul.hidden && list[hi]) return choose(list[hi]);', put: 'if (list[0]) return choose(list[0]);', test: ARROWS },
     { name: 'a click on a name does nothing', file: KIT, find: "if (li) choose(list[+li.getAttribute('data-i')]);", put: '', test: ARROWS },
   ],
 });
