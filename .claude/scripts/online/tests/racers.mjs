@@ -133,7 +133,7 @@ for (const [game, get] of Object.entries(START)) test(`${game}: on a slow, uneve
 });
 test('slipstream: on a slow, uneven signal both screens end the race in the same order', { game: 'slipstream', players: 2 }, async ({ ps: [a, b], ok }) => {
   for (const p of [a, b]) p.line.slow(...LINE); await until(async () => await runs([a, b]) === 'Ann', 8000); await a.eval(() => __ss.Net.refs.round.update({ laps: 1 })); await sleep(1500); await inRace([a, b], ok);
-  const end = p => p.eval(() => { const r = __ss.race; return r && r.cars.every(c => c.fin) ? __ss.order().map(c => c.seat + '=' + __ss.raceTime(c).toFixed(2)).join(' ') : ''; }); let x, y;
+  const end = p => p.eval(() => { const r = __ss.race; return r && r.cars.every(c => c.fin) ? __ss.order().map(c => c.seat + '=' + __ss.raceTime(c).toFixed(3)).join(' ') : ''; }); let x, y;   // (three decimals: what is sent, and what players see)
   ok(await until(async () => (x ||= await end(a)) && (y ||= await end(b)), 240000, 500), 'the race never ended on both screens'); if (x && y) ok(x === y, `Ann: ${x}\n        Ben: ${y}`);
 });
 for (const [game, wait] of [['spire', 14000], ['turbo-trail', 36000]]) test(`${game}: a finish counts only when it could have happened, and then on every screen`, { game, players: 2 }, async ({ lab, room, ps: [a, b], ok }) => {
