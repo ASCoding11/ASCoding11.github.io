@@ -53,7 +53,8 @@ accuracy and headshot counts live only in the open tab (`Range` in the page). On
 each gun and a Reset button (`#tTrain`) to the usual touch controls. Ranked rating: Elo from each match's finishing
 order, multiplied by 1.25^(real opponents − 1) (×1 for one real opponent, capped at ×3; bots-only practice ×0.4;
 first 10 matches move faster; leaving an online match after 45 s counts as last place). Ratings are stored at
-`rooms/sc-ratings/players/<uid>`, which the existing rules allow; each player's own browser writes their rating, so
+`rooms/sc-ratings/players/<uid>`, which the existing rules allow; each player's own browser writes their rating (never before
+the saved one has been read, `rankRead`; a guest's comes along at Google sign-in, `an`), so
 it isn't cheat-proof.
 
 **Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs

@@ -54,12 +54,12 @@ Dragon Ball
 Dragon Ball GT
 Dragon Ball Super
 Gundam Wing|mobile suit gundam wing
-Mobile Suit Gundam SEED
+Mobile Suit Gundam SEED|gundam seed|gundam
 G Gundam|mobile fighter g gundam
 Outlaw Star
 Tenchi Muyo
 Tenchi in Tokyo
-Rurouni Kenshin
+Rurouni Kenshin|ruroni kenshin
 Yu Yu Hakusho
 Zatch Bell
 Inuyasha
@@ -75,11 +75,10 @@ Voltron
 Thundercats 2011
 Batman The Animated Series
 The Batman
-Superman The Animated Series
-Static Shock
+Superman The Animated Series|superman
+Static Shock|static
 Batman Beyond
 Young Justice Outsiders
-Green Lantern
 Transformers Armada
 Transformers Energon
 Transformers Cybertron
@@ -88,7 +87,6 @@ Yu Gi Oh
 Hamtaro Little Hamsters Big Adventures
 Code Lyoko
 Ozzy and Drix
-Puffy AmiYumi
 Ed Edd n Eddys Big Picture Show
 Dexters Lab Ego Trip
 Codename Kids Next Door Operation Zero
@@ -102,13 +100,13 @@ Taz Mania
 Animaniacs
 Pinky and the Brain
 Freakazoid
-Tom and Jerry Kids
+Tom and Jerry Kids|tom and jerry kids show
 Tom and Jerry Tales
 Droopy Master Detective
 The Addams Family
 Jonny Quest
 Space Ghost
-Birdman and the Galaxy Trio
+Birdman and the Galaxy Trio|birdman
 Herculoids
 Josie and the Pussycats
 Hong Kong Phooey
@@ -135,24 +133,20 @@ Penelope Pitstop|perils of penelope pitstop
 Wacky Races 2017
 Banana Splits
 Help Its the Hair Bear Bunch
-Popeye
+Popeye|popeye the sailor man|popeye the sailor
 Bugs Bunny Show
-Looney Tunes
+Looney Tunes|bugs bunny|loony toons|looney toons
 Merrie Melodies
 Pink Panther
 Godzilla
 Fantastic Four
 Fantastic Max
-Pac Man
+Pac Man|pac man show
 Dink the Little Dinosaur
 Captain Planet|captain planet and the planeteers
 Swat Kats|swat kats the radical squadron
-Juniper Lee
-My Gym Partner
-Flapjack
 Annoying Orange|the high fructose adventures of annoying orange
 Ok KO
-Mao Mao
 Tig n Seek
 Smiling Friends
 Rick and Morty
@@ -233,17 +227,16 @@ The Ridonculous Race
 Lamput
 Invincible Fight Girl
 Looney Tunes Cartoons
-Thomas and Friends
+Thomas and Friends|thomas the tank engine|thomas the train
 Cocomelon
 Cry Babies Magic Tears
 Little Ellen
-Oggy and the Cockroaches
+Oggy and the Cockroaches|oggy
 Skatoony
 Fat Dog Mendoza
 Powerpuff Girls Z
 What a Cartoon Show
 The Cartoon Cartoon Show
-Popeye the Sailor
 Scooby Doo
 The Scooby Doo Show
 A Pup Named Scooby Doo
@@ -257,7 +250,7 @@ Pokemon Black and White
 Pokemon Diamond and Pearl
 Beyblade Metal Masters
 Bakugan New Vestroia
-Dreamworks Dragons Riders of Berk
+Dreamworks Dragons Riders of Berk|dragons riders of berk|riders of berk
 Dragons Defenders of Berk
 Lego Chima
 Young Justice Invasion
@@ -286,11 +279,9 @@ Paw Paws
 Wildfire
 Pound Puppies
 Yo Yogi
-Tom and Jerry Kids Show
 Gravedale High
 Shirt Tales
 The Biskitts
-Pac Man Show
 Laff a Lympics
 Yogis Treasure Hunt
 Dynomutt Dog Wonder|dynomutt
@@ -304,7 +295,6 @@ Goober and the Ghost Chasers
 Partridge Family 2200 AD
 Valley of the Dinosaurs
 Josie and the Pussycats in Outer Space
-Birdman
 Space Ghost and Dino Boy
 Mightor
 Young Samson
@@ -313,6 +303,128 @@ Thundarr the Barbarian
 Bugs and Daffy
 Road Runner Show
 Sylvester and Tweety Mysteries
-Jackie Chan Adventures
-IGPX
-Mush Mush and the Mushables
+Jackie Chan Adventures|jackie chan
+IGPX|immortal grand prix
+Mush Mush and the Mushables|mush mush
+Adventure Time: Fionna and Cake|fionna and cake|adventure time fionna and cake|fiona and cake
+Adventure Time: Distant Lands|distant lands|adventure time distant lands
+The Wonderfully Weird World of Gumball|wonderfully weird world of gumball
+Villainous|villanous|villainos
+My Adventures with Superman
+Unicorn: Warriors Eternal|unicorn warriors eternal
+Iyanu: Child of Wonder|iyanu
+Out of Jimmy's Head|out of jimmys head
+Re-Animated|re animated
+Exchange Student Zero
+Monster Beach
+Tiny Toon Adventures|tiny toons|tiny toon
+¡Mucha Lucha!|mucha lucha
+X-Men: Evolution|x men evolution|x men|xmen
+Road Rovers
+The New Batman Adventures|new batman adventures
+Peppa Pig|peppa
+6teen
+Scaredy Squirrel
+Supernoobs
+League of Super Evil
+My Knight and Me
+Chaotic
+Princess Natasha
+Rescue Heroes
+Team Galaxy
+Dragon Hunters
+Winx Club
+Teenage Mutant Ninja Turtles|tmnt|ninja turtles
+Shaun the Sheep
+Pingu
+Pecola
+Little Robots
+Gordon the Garden Gnome
+Yoko! Jakamoko! Toto!
+The Mr. Men Show|mr men show|mr men
+G.I. Joe: A Real American Hero|gi joe
+ReBoot
+Beast Wars: Transformers|beast wars
+Robotech
+Cardcaptors|cardcaptor sakura
+Rave Master
+D.I.C.E.|dice
+Cyborg 009
+Knights of the Zodiac|saint seiya
+Zoids
+Shaman King
+MegaMan NT Warrior|mega man nt warrior
+MÄR
+The Prince of Tennis|prince of tennis
+Bobobo-bo Bo-bobo|bobobo
+Yu-Gi-Oh! GX|yugioh gx
+Yu-Gi-Oh! 5D's|yugioh 5ds
+Neon Genesis Evangelion|evangelion
+.hack//Sign|hack sign
+Tenkai Knights
+Goosebumps
+Caillou
+Pocoyo
+Bing
+Esme & Roy
+Lucas the Spider
+Blippi Wonders|blippi
+Sesame Street
+Beetlejuice
+Garfield and Friends
+Dennis the Menace
+Peanuts
+The Woody Woodpecker Show|woody woodpecker
+The Adventures of Rocky and Bullwinkle and Friends|rocky and bullwinkle|bullwinkle
+Dudley Do-Right
+Underdog
+Betty Boop
+Heathcliff
+Gumby
+Alvin and the Chipmunks
+The Pebbles and Bamm-Bamm Show|pebbles and bamm bamm
+The Flintstone Kids|flintstone kids
+Capitol Critters
+SilverHawks
+Centurions
+Fangface
+Plastic Man
+Lippy the Lion and Hardy Har Har|lippy the lion
+Hokey Wolf
+The Hillbilly Bears|hillbilly bears
+Yogi's Gang
+Yogi's Space Race
+James Bond Jr.
+Ben 10|ben ten|benten
+Courage the Cowardly Dog|courage|coward the courageous dog|courage the dog|courage the cowardly
+Foster's Home for Imaginary Friends|fosters home|fosters|home for imaginary friends|imaginary friends
+The Heroic Quest of the Valiant Prince Ivandoe|prince ivandoe|ivandoe
+Krypto the Superdog|krypto
+Lego Legends of Chima|chima|legends of chima|lego chima
+Lego City Adventures|lego city
+Beyblade|beyblade burst
+Transformers: Animated|transformers|transformers cartoon
+Dragon Ball Z|dbz
+DreamWorks Dragons|how to train your dragon
+Care Bears Unlock the Magic|care bears
+Mary Shelley's Frankenhole|frankenhole
+Hot Wheels Battle Force 5|hot wheels|battle force 5
+Generator Rex|gen rex
+Sailor Moon|salor moon
+My Gym Partner's a Monkey|gym partner|my gym partner
+The Amazing World of Gumball|the world of gumball
+The Grim Adventures of Billy & Mandy|billy and mandy show|grim adventures|billy mandy
+Dexter's Laboratory|dexter
+Ed, Edd n Eddy|the eds
+The Powerpuff Girls|power puffs
+Total Drama Island|tdi|total drama series
+The Life and Times of Juniper Lee|juniper lee
+The Marvelous Misadventures of Flapjack|flapjack|flap jack
+Mao Mao: Heroes of Pure Heart|mao mao
+Hi Hi Puffy AmiYumi|puffy amiyumi|puffy ami yumi
+Green Lantern: The Animated Series|green lantern
+Nexo Knights|lego nexo knights
+
+[drop]
+lego nexo knights
+legends of chima

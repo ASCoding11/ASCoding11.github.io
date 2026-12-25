@@ -117,6 +117,38 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.223.1', title: 'Stringwatch stays smooth after a break', kind: 'fix',
+     tags: ['Stringwatch'], items: [
+      'Leaving the game and coming back no longer makes it slower each time. Your phone stays cooler too, as nothing is drawn twice.']},
+    {date: '2026-12-24', version: '2.223', title: 'Dark Splash: play with a controller', kind: 'feature',
+     tags: ['Dark Splash'], items: [
+      'Playing alone, the pause menu now really stops the monster',
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'Keys no longer stick when you switch tabs or use a Cmd shortcut']},
+    {date: '2026-12-24', version: '2.222.3', title: 'Stringwatch: the puppets hang from their strings', kind: 'fix',
+     tags: ['Stringwatch'], items: [
+      'Arms and legs swing late and settle when a puppet steps, turns or lunges.',
+      'Vell walks up with his knees pulled by strings, and the Prompter drags himself along arm by arm.',
+      'On the cameras, somebody sometimes plucks a string.']},
+    {date: '2026-12-24', version: '2.222.2', title: 'Your progress is safer when you switch devices or share a computer', kind: 'fix',
+     items: [
+      'Signing in on a second device keeps whichever save is further on, instead of the newest one.',
+      'Start as a guest, then sign in: your ratings come with you.',
+      'If this device runs out of storage, your account save waits and tells you instead of losing anything.',
+      'Prompted open in two tabs keeps what you wrote in both.']},
+    {date: '2026-12-24', version: '2.222.1', title: 'Deepword: 3,000 more right answers', kind: 'fix',
+     tags: ['Deepword'], items: [
+      '203 more questions take about 3,000 new answers and 18,000 more spellings: Olympic cities, cat breeds, donuts, soccer clubs, movie titles and more.',
+      'Answers listed twice are now one answer, so every way of typing it gives the same points.',
+      '23 questions have clearer wording, like "Name a brand of milk, yogurt, cheese, butter or cream".']},
+    {date: '2026-12-24', version: '2.222', title: 'Halfsky: play with a controller', kind: 'feature',
+     tags: ['Halfsky'], items: [
+      'One thumb or trigger for the moon, the other for the sun',
+      'Leave right after a crash and the next attempt waits for you',
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
     {date: '2026-12-24', version: '2.221', title: 'Slither Snake: play with a controller', kind: 'feature',
      tags: ['Slither Snake'], items: [
       'Turn with A and D and the snake keeps the direction you gave it, instead of swinging back to the mouse',

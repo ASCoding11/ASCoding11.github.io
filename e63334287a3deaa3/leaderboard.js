@@ -168,7 +168,7 @@
       'Par days': 'Días en par', 'Par days (no hints)': 'Días en par (sin pistas)', 'Perfect routes': 'Rutas perfectas', 'Most entries found': 'Más respuestas encontradas'
     });
   })(0);
-  var TOP = 25, MAX_NODES = 20000, NODE_MAX = 8000, MAX_STATS = 240, STALE = 180 * 86400000;
+  var TOP = 25, MAX_NODES = 20000, NODE_MAX = 16000, MAX_STATS = 240, STALE = 180 * 86400000;
   var EPOCH = Date.UTC(2026, 9, 21);            // the day stats.js started counting
   var WEEK_DAYS = 7, DAY_GAMES = 12, DAY_REST = '_';   // This week: the most dates (Monday to Sunday); games a day accepted (stats.js keeps 8); d's other-games key
   var NAME_MAX = 14;
@@ -743,7 +743,7 @@
     // shared by every account used in it).
     p.v2 = v.v === 2;
     if (p.v2 && v.lg && typeof v.lg === 'object' && !Array.isArray(v.lg)) {
-      p.lg = {}; Object.keys(v.lg).slice(0, 80).forEach(function (k) { var x = Math.floor(num(v.lg[k])); if (BY[k] && x > 0) p.lg[k] = x; });
+      p.lg = {}; Object.keys(v.lg).slice(0, 160).forEach(function (k) { var x = Math.floor(num(v.lg[k])); if (BY[k] && x > 0) p.lg[k] = x; });
     }
     // Miles kept from before Slipstream's records reset (stats.js sx): only miles.js reads it; no board shows these times.
     // A lap is checked like any lap (no quicker than its track allows); the record count is capped like the records.
@@ -780,7 +780,7 @@
       var al = Object.keys(v.al).filter(function (u) { return okUid(u) && u !== uid && num(v.al[u]) > 0; }).slice(0, 8);
       if (al.length) { p.al = {}; al.forEach(function (u) { p.al[u] = 1; }); }
     }
-    var keys = Object.keys(v.g); if (keys.length > 80) return null;   // stats.js keeps at most 80 games (MAX_GAMES)
+    var keys = Object.keys(v.g); if (keys.length > 160) return null;   // stats.js keeps at most 160 games (MAX_GAMES)
     var ds = dailySecs(v.g, cap), ugu = v.gu && typeof v.gu === 'object' && !Array.isArray(v.gu) ? v.gu : null;
     for (var i = 0; i < keys.length; i++) {
       var meta = BY[keys[i]], src = v.g[keys[i]];

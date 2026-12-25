@@ -35,6 +35,8 @@ Leicester Tigers
 British and Irish Lions
 East High Wildcats
 --- 30
+Nashville Predators
+Ohio Bobcats
 
 [gem]
 Hanshin Tigers
@@ -159,7 +161,7 @@ Saint Joseph's Pumas
 Houston-Victoria Jaguars|uhv jaguars
 Texas A&M-San Antonio Jaguars|texas a and m san antonio jaguars
 Rogers State Hillcats
-Lynchburg Hillcats
+Lynchburg Hillcats|hill cats|hillcats
 UST Growling Tigers
 UST Golden Tigresses
 San Beda Red Lions
@@ -263,3 +265,21 @@ Labrador Tigers
 Gary SouthShore RailCats|railcats
 Catskill Cougars
 Blue Ridge Bobcats
+Nashville Predators|predators|preds
+Sunderland Black Cats|sunderland|black cats
+Schoolcraft Ocelots|ocelots
+Vermont Catamounts|catamounts|vermont
+Minnesota Lynx|lynx
+Hamilton Tiger-Cats|tiger cats|ti cats|tigercats
+Geelong Cats|geelong|cats
+Tri-City Valley Cats|valleycats|valley cats|tri city valleycats
+High Point Panthers|high point
+Indomitable Lions|cameroon
+Teranga Lions|senegal
+Atlas Lions|morocco
+Three Lions|england
+Sam Houston Bearkats|bearkats|sam houston|sam houston state
+San Jose SaberCats|sabercats|saber cats
+Sacramento River Cats|rivercats
+New Britain Rock Cats|rock cats
+Jacksonville Jaguars|jacksonville jags

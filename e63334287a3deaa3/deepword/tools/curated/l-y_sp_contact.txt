@@ -35,6 +35,9 @@ quidditch
 kabaddi
 rodeo
 --- 30
+Surfing
+Pro wrestling
+Bullfighting
 
 [gem]
 slamball
@@ -47,7 +50,6 @@ shinty
 Ice hockey
 College football
 High school football
-Tackle football
 Pop Warner football
 Nine man football
 Pond hockey
@@ -93,7 +95,6 @@ Vajra musti
 Pehlwani
 Mardani khel
 Bokh
-Yagli gures
 Laamb
 Kazakh kures
 Turkmen goresh
@@ -113,7 +114,6 @@ Pancrase
 Shootfighting
 Seido karate
 Shidokan
-Daido juku
 Combatives
 Bando
 Banshay
@@ -125,13 +125,12 @@ Muay Chaiya
 Dutch kickboxing
 Olympic boxing
 Professional boxing
-Womens boxing
 Slap fighting|power slap
 Bull riding
 Bulldogging
 Rodeo bullfighting|freestyle bullfighting
-Bullfighting
-Running of the bulls|encierro
+Bullfighting|bull fighting
+Running of the bulls|encierro|bull running
 Course landaise
 Course camarguaise
 Recortes
@@ -151,21 +150,20 @@ Cowboy polo
 Mass start speed skating
 Marathon skating
 Tug of war
-British bulldog
+British bulldog|bulldog|bulldogs
 Red rover
-Capture the flag
+Capture the flag|capture flag
 King of the hill
 Kickball
 Baseball
 Softball
-Gladiators|american gladiators
+Gladiators|american gladiators|gladiator|gladiator fighting
 HEMA|historical european martial arts
 Armored combat
 Sumo suit wrestling
 Mud wrestling
 Collegiate wrestling
 High school wrestling
-Womens wrestling
 Junior roller derby
 Mens roller derby
 Banked track roller derby
@@ -179,16 +177,11 @@ Inline skater hockey
 Taekwondo sparring
 Karate kumite|kumite
 Judo randori|randori
-Thai boxing
 Burmese boxing
-Khmer boxing
-Lao boxing
 French boxing
 Full contact kickboxing
 Low kick kickboxing
 Sport karate
-Kyokushin knockdown karate|knockdown karate
-Sambo wrestling
 Freestyle sambo
 Beach sambo
 Grappling sambo
@@ -212,3 +205,71 @@ Elimination race
 BMX supercross
 Mountain bike four cross|4x
 Dual slalom
+Surfing|surf
+LARPing|larp|live action role playing|live action roleplay
+Chicken fight|chicken fights|chicken fighting
+Self defense|self defence
+Bronc riding|saddle bronc riding
+Pro wrestling|wwe|wwf|aew|wrestlemania
+Royal Shrovetide Football|shrovetide football
+Bubble football|zorb football|bumper ball|knockerball|bubble ball|zorb soccer
+Greco roman wrestling|greco roman
+Submission Wrestling|submission grappling
+Bare Knuckle Boxing|bare knuckle fighting|bare knuckle|bkfc
+mma|ultimate fighting|street fighting|fighting
+Buhurt|battle of the nations|medieval fighting|knight fighting
+football|nfl|tackle football|xfl|ufl
+Pillow fighting|pillow fight|pillow fights
+beach soccer|beach football
+rugby sevens|rugby 7s|7s rugby
+gaelic football|gaelic|gaa
+rugby|womens rugby
+rugby league|league|nrl
+rugby union|union
+soccer|footie|soccer football|womens football|womens soccer
+touch football|touch
+hockey|ice hocky|womens ice hockey|womens hockey
+wrestling|womens wrestling|wrestler
+boxing|womens boxing|boxer
+Kyokushin|kyokushin karate|kyokushin knockdown karate|knockdown karate
+muay thai|thai boxing|thai kickboxing
+Kun Khmer|khmer boxing
+Muay Lao|lao boxing
+Canne de Combat|la canne
+Savate|savate boxing
+Rink bandy|bandy rink
+canoe polo|kayak polo
+snowboard cross|boardercross
+Sambo|sambo wrestling
+Oil wrestling|yagli gures|turkish wrestling
+Kudo|daido juku
+australian rules football|aussie football|australian rules|aussie rules football
+roller derby|rollerderby
+sumo|sumo wrestler
+martial arts|mixed martial art
+jousting|joust
+lacrosse|la crosse
+basketball|nba|basket ball
+quidditch|muggle quidditch
+arm wrestling|arm wrestle
+dodgeball|dodge balls
+Demolition derby|demo derby
+kung fu|kungfu
+Shotokan Karate|shotokan
+sled hockey|sledge ice hockey
+rodeo|bronco riding
+Steer wrestling|bull dogging
+handball|european handball
+cheerleading|cheer
+judo|judo throws
+
+[drop]
+saddle bronc riding
+kyokushin karate
+la canne
+savate boxing
+bandy rink
+kayak polo
+boardercross
+womens football
+womens ice hockey

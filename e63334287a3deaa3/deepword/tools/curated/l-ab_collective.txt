@@ -95,6 +95,8 @@ lodge
 town
 bunch
 murmuration of starlings
+crowd
+Cattle
 
 [lure]
 # The "clever" picks lots of people reach for.
@@ -139,8 +141,7 @@ hurtle|hurtle of sheep
 nye|nide|nide of pheasants
 wreck|wreck of seabirds
 chirm|chirm of finches
-dout|dout of wildcats
-dowt|dowt of wildcats
+dout|dout of wildcats|dowt|dowt of wildcats
 hermitage|hermitage of thrushes
 prattle|prattle of parrots
 chattering|chatter of budgerigars
@@ -172,7 +173,6 @@ throng
 multitude
 assembly
 pageant|pageant of peacocks
-pod of hippos
 # ---- the whole phrase, for answers the list already has
 herd|herd of cows|herd of cattle|herd of elephants|herd of deer|herd of horses|herd of buffalo|herd of sheep|herd of goats|herd of zebras
 flock|flock of sheep|flock of birds|flock of geese|flock of seagulls|flock of pigeons
@@ -343,7 +343,7 @@ Stench|stench of skunks
 Nursery|nursery of raccoons
 Passel|passel of possums|passel of hogs|passel of opossums
 Lodge|lodge of beavers|lodge of otters
-Family|family of otters|family of beavers|family group
+Family|family of otters|family of beavers|family group|family of ducks
 Cete|cete of badgers
 Coterie|coterie of prairie dogs
 Town|town of prairie dogs|prairie dog town
@@ -355,7 +355,7 @@ Array|array of hedgehogs
 Court|court of kangaroos
 Paddle|paddle of platypuses
 Camp|camp of bats|bat camp|camp of flying foxes
-Horde|horde of rats|horde of hamsters|horde of gerbils|horde of mice
+Horde|horde of rats|horde of hamsters|horde of gerbils|horde of mice|hord
 Plague|plague of rats|plague of locusts
 Company|company of moles|company of parrots
 Movement|movement of moles
@@ -459,7 +459,7 @@ Haul|haul of fish
 Glean|glean of herrings
 Battery|battery of barracudas
 Troubling|troubling of goldfish
-Troupe|troupe of shrimp|troupe of monkeys
+Troupe|troupe of shrimp|troupe of monkeys|troup
 Risk|risk of lobsters
 Audience|audience of squid
 Fluther|fluther of jellyfish
@@ -573,8 +573,6 @@ Rabbitry
 Hennery
 Goosery
 Pigeonry
-Fishery
-Hatchery
 Formicary|formicary of ants
 Termitary
 Vespiary
@@ -632,7 +630,16 @@ Snuggle|snuggle of sloths
 labor|labour
 clamor|clamour
 leap|lepe|lepe of leopards
-
-[drop]
-
-[show]
+Cavalcade
+Cavalry
+Herd|heard|heard of cows|heards
+Flock|flok
+Pride|prid
+Pack|pac|pack of coyotes|pack of lions|pack of rats|pack of animals
+Swarm|swam|swarm of mosquitoes
+Colony|collany|colony of rabbits|coloney
+School|school of whales|school of sharks
+Murder|murder of ravens
+Gaggle|gagle
+Pod|pod of hippos
+Parliament|parliment

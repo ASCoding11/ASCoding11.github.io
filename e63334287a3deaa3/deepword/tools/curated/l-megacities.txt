@@ -76,13 +76,6 @@ Xi'an
 Hangzhou
 Dongguan
 
-[deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
-# No line needed. Deep without one: Nagoya, Luanda and Nanjing (weight 2; each is near the ten-million line, so
-# none of them is a gem), and the adds Rhine-Ruhr and Pearl River Delta. With the gems that is nine deep answers,
-# under a fifth of the set.
-
 [add]
 # Real answers the list is missing:   Shown Name|other spelling|other spelling
 # or one more spelling for an answer: existing answer|new spelling
@@ -135,14 +128,11 @@ Nagoya|Chukyo|Greater Nagoya
 Suzhou
 Zhengzhou
 Shijiazhuang
-Harbin
 Changsha
 Qingdao
 Linyi
-
-[drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
-# Nothing: every answer here was written by hand.
+Hefei|hefei city
+Seoul|soul
 
 [show]
 # A better name to show for an answer: answer|Shown Name

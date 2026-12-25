@@ -1,15 +1,8 @@
 prompt: 66 | Name a bird that can't fly
 # List "flightless", no filter. The strict wording: a bird here must not be able to fly at all.
 
-[said]
-
-[lure]
-
-[deep]
-
-[gem]
-
 [add]
+Ratite|ratites
 
 [drop]
 # The weak fliers that l-flightless@697.txt lets in for "barely ever does": each of them can fly.
@@ -460,3 +453,5 @@ Holland chicken
 Nankin chicken
 Chocolate Orpington
 Lavender Orpington
+black east indian duck
+hook bill duck

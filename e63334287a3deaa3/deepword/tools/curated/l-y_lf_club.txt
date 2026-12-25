@@ -35,6 +35,63 @@ Music club
 Orchestra
 Gardening club
 --- 30
+National Honor Society
+Softball
+Lacrosse
+Hockey
+Golf
+Gymnastics
+French club
+Glee club
+Key club
+Color guard
+Board game club
+Knitting club
+Jazz band
+Bowling team
+Speech team
+Field hockey
+Rugby
+Badminton
+STEM club
+History club
+Creative writing club
+Film club
+Volunteer club
+Boy Scouts
+Girl Scouts
+Musical
+ROTC
+Fencing
+Bible club
+Christian club
+Black student union
+Archery
+Ski club
+Homework club
+Sewing club
+Poetry club
+German club
+Karate club
+GSA
+Business club
+Netball team
+Cricket team
+Rowing
+Stage crew
+Ultimate frisbee
+Weightlifting club
+Running club
+Table tennis club
+Journalism club
+Language club
+Craft club
+4-H
+Water polo
+Community service club
+Study club
+Flag football
+Diving
 
 [lure]
 Newspaper club
@@ -66,7 +123,7 @@ National Junior Honor Society|njhs
 Thespian Society|international thespian society|thespians
 Tri-M Music Honor Society|tri m
 Quill and Scroll
-National Art Honor Society
+National Art Honor Society|art honor society
 Science National Honor Society
 Rho Kappa
 National English Honor Society
@@ -74,7 +131,7 @@ Math Honor Society
 FCCLA|family career and community leaders of america
 SkillsUSA|skills usa
 Technology Student Association|tsa
-Business Professionals of America|bpa
+Business Professionals of America|bpa|bpa club
 Educators Rising|future teachers
 Future Problem Solvers
 Future Engineers
@@ -105,7 +162,7 @@ Kiwanis club
 Leo Club
 Link Crew
 SADD|students against destructive decisions
-Feminist club
+Feminist club|womens club|girls club|women empowerment club
 Women in STEM
 Society of Women Engineers
 NSBE|national society of black engineers
@@ -125,11 +182,10 @@ Scholastic Bowl
 Knowledge Bowl
 Model Congress
 Youth and Government
-Forensics team
+Forensics team|forensics
 Poetry Out Loud
 Math League
 Math team
-Chess team
 Smash Bros club
 League of Legends team
 Rocket League team
@@ -139,9 +195,9 @@ Unified sports
 Special Olympics
 Unified basketball
 Wheelchair basketball
-Judo club
-Taekwondo club
-Boxing club
+Judo club|judo
+Taekwondo club|taekwondo|tae kwon do
+Boxing club|boxing|boxing team
 Kendo club
 Jiu-jitsu club
 Kickboxing club
@@ -193,7 +249,6 @@ Honor council
 Student court
 Green team
 Recycling club
-Eco club
 Earth club
 Climate club
 Composting club
@@ -262,7 +317,6 @@ Young Life
 Catholic club
 Youth group
 Prayer club
-Bible study
 Model OAS
 Mock election
 Amnesty International club
@@ -271,9 +325,6 @@ St. Jude club|st jude club
 Make-A-Wish club
 Blood drive committee
 Food bank club
-Canned food drive
-Toys for Tots
-Letters to soldiers
 Veterans club
 Civil Air Patrol
 Sea Cadets
@@ -337,11 +388,10 @@ Music production club
 Songwriting club
 Karaoke club
 Opera club
-Dance marathon|mini thon
 Bollywood dance club
 Folk dance club
 Irish dance club
-Salsa club
+Salsa club|latin dance|latin dance club
 Swing dance club
 Line dancing club
 Square dancing club
@@ -350,13 +400,13 @@ Alpine ski team
 Nordic ski team
 Snowboard team
 Biathlon club
-Curling club
-Racquetball club
+Curling club|curling
+Racquetball club|racquetball
 Spikeball club|roundnet club
 Four square club
 Hacky sack club|footbag club
 CrossFit club
-Powerlifting team
+Powerlifting team|powerlifting
 Bodybuilding club
 Strength and conditioning
 Marathon club
@@ -380,3 +430,176 @@ Mountaineering club
 Bocce club
 Billiards club
 Ski and snowboard club
+Language club|foreign language club|languages club|foreign exchange club
+Tech club|technology club|tech team
+Prefects|prefect|head boy|head girl
+GSA|gay straight alliance|gsa club|pride club|lgbt club|lgbtq club|gay club
+Hunting club
+Business club|business
+Electronics club
+Shop club|shop|wood shop
+School play|play|the school play
+After school club|afterschool club|after school care
+Lunch club|lunch bunch
+Cadets|army cadets|cadet corps|air cadets
+T-ball
+Hurling
+Gaelic football
+Rounders|rounders team
+Makeup club|make up club|beauty club
+Fraternity|frat|fraternities|greek life
+Sorority|sororities
+Gospel choir
+Food club|foodie club|cooking and eating club
+Coffee club
+Vegan club|vegetarian club
+Gifted and talented|gifted club|gate|gifted program
+Decathlon
+Sports club|sports|sports team
+Relay team|relay
+Party planning committee|party committee|social committee
+Dance committee|decorating committee
+Rocket club|rocketry club|rocketry
+Chess club|chess team
+Film club|movie club|movies club|film society
+Sign language club|asl club|asl
+Table tennis club|ping pong club|ping pong|table tennis|ping pong team
+Bible club|bible study|bible study group
+Environmental club|eco club|environment club|enviro club
+Drama club|theater|theatre|theatre club|acting club|drama society|acting
+Math club|math|maths|maths club|maths team
+Science club|science
+Robotics|robotics team|robot club
+Art club|art|arts club
+Glee club|glee
+Golf|golf team|golf club
+Swim team|swim|swimming team|swim club|swimming club
+Diving|dive team|diving team
+Wrestling|wrestling team|wrestling club
+Hockey|hockey team|hockey club
+Rugby|rugby team|rugby club
+Cricket team|cricket|cricket club
+Netball team|netball|netball club
+Cheerleading|cheer squad|cheerleaders|cheerleading team|cheerleader|cheerleading squad
+Dance team|dance|dance crew|dancing|street dance
+Badminton|badminton club|badminton team
+Bowling team|bowling|bowling club
+Ultimate frisbee|frisbee|frisbee team|frisbee club|ultimate|ultimate frisbee team
+Archery|archery club|archery team
+Fencing|fencing club|fencing team
+Karate club|karate|karate team
+Martial arts club|martial arts
+Weightlifting club|weightlifting|weight lifting|lifting|lifting club
+Ski club|ski team|skiing
+Surfing club|surf club|surf team|surfing
+Crew team|crew
+Rowing|rowing team|rowing club
+Student council|student body government|school council|student body|student gov|sga|student government association|student association
+National Honor Society|nhs|honors society|honor roll
+4-H|4h club|4 h club
+Model UN|mun|model united nation|un club
+Mock trial|mock trial team
+Quiz bowl|scholars bowl|quiz team|quiz club|academic league
+Trivia club|trivia team|trivia
+Spelling bee club|spelling club|spelling team
+Poetry club|poetry|poetry slam
+Newspaper club|newspaper|newspaper team|school paper|student newspaper
+Journalism club|journalism
+Photography club|photography|photo club
+Morning announcements|news team|school news|announcements team
+Coding club|coding|programming club|programming|computer programming club|computer programming|computers
+STEM club|stem|steam club
+Anime club|anime|anime and manga club
+Comic book club|comic club|comics club
+Dungeons & Dragons club|dungeons and dragons|dnd|dnd club|d and d club|d d club|d d
+Board game club|games club|board games|game club|board games club
+Lego club|lego|legos
+Craft club|crafts|arts and crafts|arts and crafts club|crafting club
+Cooking club|cooking|chef club
+Gardening club|gardening
+Outdoors club|outdoor club|outdoor adventure club
+Fishing club|fishing team|fishing
+Climbing club|rock climbing|rock climbing club|climbing|climbing team
+Cycling club|cycling|bike club|biking club|cycling team
+Mountain bike team|mountain biking|mountain bike club
+Running club|run club|running
+Yoga club|yoga
+Black student union|bsu|black history club
+Asian student association|asian club|asian student union|asa
+Fellowship of christian athletes|fca
+Muslim student association|msa|muslim club|islamic club|islamic society
+Politics club|political club|political science club
+Speech team|speech|speech and debate|speech club|public speaking club|public speaking|speech and debate club|speech and debate team
+Debate club|debating|debating club|debating team|debating society
+Improv club|improv|improv team
+A cappella group|a cappella|acapella|acapella group|acapella club
+Choir|singing group|singing|singing club|choral|school choir
+Stage crew|tech crew|theater crew|theatre crew|theater tech crew|backstage crew
+Community service club|service club|community service
+Habitat for Humanity club|habitat for humanity
+Tutoring club|tutoring|tutors
+Boy Scouts|scouts|scout
+Class officers|class president|class council|senior class|class representative
+Equestrian team|equestrian|horse riding|horseback riding|horse riding club
+Squash team|squash
+Kickball team|kickball
+Triathlon club|triathlon
+Figure skating club|figure skating|ice skating|ice skating club
+Skateboarding club|skate club|skateboarding
+Jump rope club|jump rope team|double dutch|jump rope|skipping club
+Cup stacking club|cup stacking
+Step team|step|step dance|step club
+Ballet club|ballet
+Soccer|soccer club
+Football|football club
+Baseball|baseball club
+Basketball|basketball club
+Volleyball|volleyball club
+Tennis|tennis club
+Softball|softball team
+Field hockey|field hockey team
+Lacrosse|lacrosse team|lacrosse club|lax
+Gymnastics|gymnastics team|gymnastics club
+Water polo|water polo team
+Cross country|cross country team|xc
+Track|track club|running team
+Sailing|sailing club|sailing team
+Dodgeball|dodgeball team|dodgeball club
+Flag football|flag football team
+Pickleball|pickleball club|pickleball team
+Color guard|guard
+Quidditch club|quidditch
+Jazz band|jazz ensemble|jazz club|jazz
+Beekeeping club|bee club
+Prom committee|prom planning committee
+Safety patrol|school safety patrol|safeties
+Yearbook|yearbook committee|yearbook staff|yearbook team
+Knitting club|knitting|crochet
+Sewing club|sewing
+Baking club|baking
+Book club|reading|library book club|reading group
+Hosa|health occupations students of america
+Volunteer club|volunteering|volunteers|volunteering club
+Christian club|christian union|christian group
+Band|school band|band club
+Orchestra|strings|string orchestra|school orchestra
+String ensemble|string quartet
+Musical|musicals|musical theatre club
+Esports team|gaming team|e sports team|esports club
+Gaming club|video games|gaming|gamers club|video games club
+Spirit club|school spirit club
+Hall monitors|hall monitor
+Mascot|school mascot
+Library club|library helpers|librarian club
+Geography club|geography
+History club|history
+French club|french
+Spanish club|spanish|spanish class club
+German club|german
+
+[drop]
+rocketry club
+movie club
+asl club
+ping pong club
+Animal club|animal rescue club

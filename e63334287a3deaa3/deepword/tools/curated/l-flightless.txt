@@ -69,8 +69,6 @@ rodrigues solitaire
 guam rail
 terror bird
 
-[deep]
-
 [add]
 # ---- more spellings for birds the list has
 penguin|penguins
@@ -142,21 +140,21 @@ Tristan moorhen
 White swamphen|lord howe swamphen
 Atitlan grebe|giant pied billed grebe
 Amsterdam wigeon|amsterdam duck
-Adzebill
+Adzebill|aptornis
 Moa-nalo|moa nalo
 Jamaican ibis|xenicibis
 Hawaiian flightless ibis|apteribis
 # ---- and long ago
 Terror bird|phorusrhacid|phorusrhacos|titanis|kelenken
 Gastornis|diatryma
-Dromornis|mihirung|stirton's thunder bird
+Dromornis|mihirung|stirton's thunder bird|thunder bird|thunderbird
 Bullockornis|demon duck of doom
 Genyornis
 Hesperornis
 Cuban giant owl|ornimegalonyx
 Sylviornis
 Viti Levu giant pigeon|natunaornis
-Kumimanu
+Kumimanu|giant penguin
 Anthropornis
 Palaeeudyptes
 Icadyptes
@@ -201,8 +199,8 @@ Embden goose
 Toulouse goose
 African goose
 Sebastopol goose
-Domestic goose
-Domestic duck
+Domestic goose|farm goose
+Domestic duck|farm duck|white duck
 Dinornis
 Pachyornis
 Anomalopteryx
@@ -402,7 +400,21 @@ Kauai moa nalo
 Oahu moa nalo
 Bennett's cassowary
 Hesperornis regalis
+chicken|farm chicken|chickens|roosters|hens
+emu|emue|emu bird
+ostrich|ostrich bird|ostridge|osteridge|osterich|baby ostrich|astrich
+cassowary|cassowary bird|cassawary|casawary|kassowary
+turkey|turkey bird
+emperor penguin|emperor|penguin emperor|emporer
+king penguin|king
+Northern rockhopper penguin|northern rockhopper
+Western rockhopper penguin|southern rockhopper|rock hopper|rock hopper penguin
+dodo|extinct dodo|dodos
+great auk|giant auk|auk
+penguin|penquin|pinguin|pengwen|baby penguin
+kakapo|kakapoo|kakapo bird
+Greater rhea|american rhea
 
 [drop]
-
-[show]
+Greater rhea|balicassiao
+Greater rhea|spangled drongo

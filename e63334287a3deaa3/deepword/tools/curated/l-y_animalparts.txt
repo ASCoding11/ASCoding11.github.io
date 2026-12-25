@@ -35,6 +35,30 @@ Quills
 Webbed feet
 Blowhole
 --- 30
+Udder
+Pincers
+Proboscis
+Comb
+Muzzle
+Bill
+Venom glands
+Wool
+Rattle
+Tail feathers
+Suckers
+Tail fin
+Forked tongue
+Blubber
+Hide
+Hind legs
+Four stomachs
+Spines
+Compound eyes
+Crest
+Paw pads
+Extra legs
+Plumage
+Pointy ears
 
 [gem]
 Dorsal fin
@@ -51,10 +75,10 @@ Ossicones
 Horn sheath
 Antler velvet
 Pedicle
-Throat pouch
+Throat pouch|throat sac
 Vocal sac
 Parotoid gland
-Toe pads
+Toe pads|sticky feet|suction toes
 Lamellae
 Chromatophores
 Fin rays
@@ -64,7 +88,6 @@ Keel
 Electroreceptors
 Labyrinth organ
 Weberian apparatus
-Gas bladder|air bladder
 Rostrum
 Saw
 Sword
@@ -122,13 +145,11 @@ Brood pouch
 Train
 Ear tufts
 Facial disc
-Throat sac
 Salt glands
 Carpal pad
 Retractable claws
 Vibrissae
 Osteoderms
-Bony plates
 Flukes|tail flukes
 Cloven hooves
 Chestnut
@@ -150,75 +171,39 @@ Tail tuft
 Hood
 Spectacle|brille
 Parietal eye|third eye
-Detachable tail
-External gills
+Detachable tail|regenerating tail|regrowing tail
+External gills|gills on the outside
 Venom spur
 Duck bill
 Castor glands
-Flat tail|paddle tail
 Temporal gland|musth gland
 Dewlap fan|throat fan
 Crusher claw
 Pectines
 Book gills
-Three hearts
+Three hearts|multiple hearts|extra hearts
 Six legs
 Eight arms
 Wing claws
-Bushy tail
 Undercoat
 Guard hairs
-Head crest
+Head crest|mohawk
 Tail spikes
 Dorsal spines
 Venomous spines
-Stingray barb
+Stingray barb|barb|barbs
 Suction disc
-Bioluminescent organs
-Rhino horn
 Narwhal tusk
 Ever growing incisors
-Sticky tongue
+Sticky tongue|projectile tongue|ballistic tongue
 Pollen sacs
 Feathery antennae
 Clubbed antennae
-Beetle horn
-Fish scales
-Snake fangs
-Hyoid horns
 Crop milk gland
-Gills on the outside
-Shell plates
-Molting skin
-Swim fins
-Bat wings
-Insect wings
-Bird wings
-Ram horns|curled horns
-Bull horns
-Goat horns
-Antelope horns
-Buffalo horns
-Horn buds
-Moose antlers
-Elk antlers
-Deer antlers
-Reindeer antlers
-Fluffy tail
-Rat tail
-Scaly tail
-Fish tail
-Peacock tail
-Kangaroo tail
-Beaver tail
-Curly tail|corkscrew tail
-Stumpy tail
 Saber teeth|sabre teeth
 Multiple rows of teeth
 Pharyngeal teeth
 Pharyngeal jaws
-Hinged fangs
-Venom fangs
 Slime coat|mucus coat
 Poison glands
 Thick hide
@@ -227,11 +212,10 @@ Slit pupils
 Horizontal pupils
 W shaped pupils
 Eyeshine
-Eight eyes
+Eight eyes|extra eyes|more than two eyes
 Hundreds of legs
-Opposable big toe
+Opposable big toe|opposable toes
 Grasping feet
-Suction toes
 Rete mirabile
 Hepatopancreas
 Green gland
@@ -245,7 +229,6 @@ Hemolymph
 Pyloric caeca
 Spiral valve
 Topknot
-Hooked beak
 Cheek flanges
 Star nose
 Crochets
@@ -253,7 +236,6 @@ Osmeterium
 Urticating hairs
 Raptorial forelegs
 Digging claws
-Stag beetle mandibles
 Sucker mouth
 Hollow bones
 Lobed toes
@@ -266,26 +248,59 @@ Interdigital glands
 Preorbital glands
 Tarsal glands
 Metatarsal glands
-Tail flag
 Movable ears
-Armor plates|armadillo shell
-Regenerating tail|regrowing tail
+Armor plates|armadillo shell|armor|armour
 Turret eyes
-Projectile tongue|ballistic tongue
 Muscular foot
 Five arms
 Eversible stomach
 Body segments
 Spicules
 Osculum
-Bioluminescent lure
-Glowing spots
-Long snout
-Scaly skin
-Sticky feet
-Suction cups
 Ten arms
-Spiky skin
-Webbed wings
-Feathered tail
-Pincer claws
+Pointy ears
+Floppy ears
+Nine brains
+Webbed feet|webbed toes|web feet|webbed hands
+Udder|utters|udders|utter
+Pincers|pinchers|pincher|pincer claws
+Extra legs|four legs|four feet|more legs
+Venom glands|venom|poison
+Fur|coat|fur coat
+Proboscis|proboscus|probiscus
+Plumage|plume|plumes
+Four stomachs|second stomach|extra stomachs|extra stomach
+Hump|camel hump|humps
+Trunk|elephant trunk
+Tusks|ivory|ivory tusks
+Paw pads|pads|pad
+Hind legs|back legs
+Antennae|feelers|antenne|antena
+Eyestalks|stalks
+Shell|hard shell|turtle shell|shell plates
+Scent glands|stink glands|stink sac
+Horns|nose horn|ram horns|curled horns|bull horns|goat horns|antelope horns|buffalo horns|beetle horn|rhino horn|horn buds
+Stinger|stinger tail|sting
+Hooves|hoofed feet|hoove|hoofs
+Tentacles|tenticles|tentacels
+Mane|main|lion mane
+Pouch|kangaroo pouch
+Fangs|fang|snake fangs|venom fangs|hinged fangs
+Whiskers|wiskers
+Blowhole|blow hole
+Lure|glowing lure|bioluminescent lure
+Wings|bat wings|insect wings|bird wings|webbed wings
+Antlers|moose antlers|elk antlers|deer antlers|reindeer antlers
+Tail|fluffy tail|bushy tail|rat tail|scaly tail|fish tail|peacock tail|kangaroo tail|beaver tail|curly tail|corkscrew tail|stumpy tail|feathered tail|flat tail|paddle tail|tail flag
+Scales|fish scales|scaly skin
+Snout|long snout
+Beak|hooked beak
+Spines|spiky skin
+Plates|bony plates
+Suckers|suction cups
+Swim bladder|gas bladder|air bladder
+Mandibles|stag beetle mandibles
+Photophore|bioluminescent organs|glowing spots
+
+[drop]
+thorax

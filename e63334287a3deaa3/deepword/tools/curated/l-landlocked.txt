@@ -52,21 +52,12 @@ tajikistan
 moldova
 turkmenistan
 
-[lure]
-# None: a closed set. The clever picks are ranked on the said list where a crowd really puts them.
-
 [gem]
 # 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
 # Three of the forgotten nine that a player with a good map in their head can still reach.
 burkina faso
 eswatini
 malawi
-
-[deep]
-# The members almost nobody types: long names, new countries, a country most people do not think of as
-# landlocked because it has a Caspian shore, and two small Balkan states. They are hand-written with weight 1,
-# so they are deep without a line (the tool warns that a line here would do nothing):
-#   central african republic, south sudan, burundi, azerbaijan, north macedonia, kosovo
 
 [add]
 czech republic|czechia|czechland|cesko
@@ -117,9 +108,20 @@ central african republic|republica centroafricana
 south sudan|sudan del sur
 luxembourg|luxemburgo
 ethiopia|etiopia
-
-[drop]
-# Nothing to drop: every answer is hand-written and all 45 are landlocked.
-
-[show]
-# Nothing to rename.
+switzerland|swiss confederation
+malawi|malowi|malawe
+lesotho|lesutu
+zimbabwe|simbabwe
+burkina faso|burkino faso|burkina fasso|bukina faso
+eswatini|eswatani|eswatine|eswantini|esuatini
+central african republic|central africa republic|central african repulic
+burundi|burindi|barundi|burandi|burundy
+bhutan|bootan
+vatican city|vatican state
+azerbaijan|azerbaijhan|azerbaijn|azerbeijan|azarbaijan|azerbajian|azerbiajan|azerbaidzhan
+armenia|armina
+north macedonia|northern macedonia|macadonia|masedonia|macedona|macidonia
+kosovo|kosova|kossovo
+south sudan|southern sudan
+laos|loas
+serbia|srbija

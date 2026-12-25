@@ -32,6 +32,17 @@ Frogger
 Crazy Frog
 Lyle, Lyle, Crocodile
 Slippy Toad
+Ninja Turtles
+T. rex
+--- 30
+Tortoise
+Barney
+Yoshi
+Charizard
+The Frog Prince
+Toothless
+The Serpent in Eden
+Mushu
 
 [gem]
 Lonesome George
@@ -47,7 +58,7 @@ Rattlesnake Jake
 Yoshi
 Reptar
 Barney
-Rex
+Rex|toy story dinosaur|toy story rex|rex from toy story
 Littlefoot
 Cera
 Ducky
@@ -68,13 +79,13 @@ Denver the Last Dinosaur|denver
 Dorothy the Dinosaur
 Baby Sinclair
 Earl Sinclair
-Gertie the Dinosaur
+Gertie the Dinosaur|gertie
 Buddy|buddy the t rex
 Rodan
 Anguirus
 Zilla
 Nessie|loch ness monster
-Tick-Tock the Crocodile|tick tock|tick tock the crocodile
+Tick-Tock the Crocodile|tick tock|tick tock the crocodile|tick tock croc|tick tock crocodile|captain hook crocodile|crocodile from peter pan|peter pan crocodile
 The Enormous Crocodile
 Gena the Crocodile|crocodile gena
 Sobek
@@ -102,7 +113,7 @@ Rasputin the Mad Frog
 Beans
 Bad Bill
 Louie and Frank|budweiser lizards
-Bud Weis Er|budweiser frogs
+Bud Weis Er|budweiser frogs|bud frogs
 Lacoste crocodile
 Stegron
 Komodo
@@ -127,8 +138,8 @@ Frog|frog chrono trigger
 Gamabunta
 Gamakichi
 Manda
-Trevor
-Pepe the Frog
+Trevor|trevor the toad|nevilles toad|neville longbottoms toad
+Pepe the Frog|pepe
 Dat Boi
 Heqet|heket
 Jeremiah the Bullfrog
@@ -195,7 +206,7 @@ Kaliya
 Akupara
 Kappa
 Mack
-Alfie
+Alfie|esio trot
 Sammy
 Myrtle
 Esmeralda
@@ -216,3 +227,66 @@ Dodongo
 King Dodongo
 Lizalfos
 Kraid
+Ninja Turtles|teenage mutant ninja turtles|tmnt|ninja turtle|the ninja turtles
+T. rex|t rex|trex|tyrannosaurus rex|tyrannosaurus
+Tiana|princess tiana|princess and the frog
+Skipperdee
+Dig'em Frog|dig em|dig em frog|honey smacks frog|sugar smacks frog
+Freddo Frog|freddo
+Jean-Bob|jean bob
+The Serpent in Eden|serpent in the garden of eden|garden of eden snake|serpent|the serpent|eden snake|adam and eve snake|snake from adam and eve
+Toothless
+Smaug
+Mushu
+Spyro|spyro the dragon
+Jub-Jub|jub jub|jubjub
+Bert the Turtle|duck and cover turtle
+Koopalings
+Tiddalik|tiddalick
+King Ghidorah|ghidorah
+Gorn|the gorn
+Anaconda
+Indominus Rex|indominus
+Indoraptor
+Baby Bop
+Chomper
+Trixie
+Bumpy
+Alligator Loki|croki
+Cleopatra's asp|asp|cleopatras snake
+Titanoboa
+Leonardo|leo
+Raphael|raph|raphel|rafael|raffael
+Donatello|donnie|donny|donatelo
+Michelangelo|mikey|michaelangelo|michael angelo
+GEICO Gecko|gecko|geico|geico lizard
+Koopa Troopa|koopa|koopas
+Dr. Curt Connors|curt connors|lizard from spider man|spider man lizard
+Tortoise|the tortoise and the hare|hare and tortoise|tortoise and hare
+Master Oogway|oogwei|ugway|kung fu panda turtle|turtle from kung fu panda
+Toby Tortoise|toby
+Louis|louis the alligator
+Michigan J. Frog|michigan j|michigan frog|warner bros frog
+Bowser|king koopa
+King K. Rool|k rool
+Crush|turtle from finding nemo|nemo turtle|crush the turtle|crush from finding nemo
+Nagini|harry potter snake|snake from harry potter|voldemorts snake|voldemort snake
+Verne|verne over the hedge|over the hedge turtle
+Touché Turtle|touche
+Flip the Frog|flip
+Kaa|ka|jungle book snake|snake from jungle book|kaa the snake
+Mr. Toad|toad|toad of toad hall
+Sir Hiss|hiss|robin hood snake|snake from robin hood|prince johns snake
+Randall|randall boggs|randal|monsters inc lizard
+Pascal|tangled chameleon|chameleon from tangled|rapunzels chameleon|lizard from tangled
+Kermit|kermit frog|kermet|kermet the frog|muppet frog
+Rango|rango the lizard
+Master Viper|kung fu panda snake
+Hypno Toad|hypno
+Naveen|prince naveen
+Rattlesnake Jake|jake
+
+[drop]
+prince naveen
+jake
+lotad

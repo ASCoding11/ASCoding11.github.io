@@ -155,6 +155,27 @@ Beaver State|Hard-case State
 Pine Tree State|Vacationland|Old Dirigo State
 Magnolia State|Mud-cat State|Eagle State|Border-eagle State
 Cornhusker State|Bugeating State
+Last Frontier|49th state|final frontier|frontier state
+Aloha State|50th state
+Golden State|gold state|golden gate state
+Sunshine State|sunny state
+Mount Rushmore State|mt rushmore
+Land of 10,000 Lakes|land of a thousand lakes|land of 1000 lakes|10k lakes|land of ten thousand lake
+Land of Enchantment|enchantment|enchantment state|enchanted state|land of entrapment
+Badger State|cheesehead state|cheeseheads
+Centennial State|mile high|rocky mountain
+Natural State|razorback|razorbacks
+Mountain State|mountaineer|mountaineers
+Beehive State|mormon
+Constitution State|nutmegger state|nutmegger
+Empire State|excelsior
+Land of Lincoln|lincoln state
+Palmetto State|palmetto tree state|palm tree state
+Pine Tree State|vacation state
+Tar Heel State|tar hill state|tar heal state
+Peace Garden State|peace gardens
+Yellowhammer State|yellow hammer
+Cornhusker State|corn huskers
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
@@ -210,6 +231,3 @@ Green Mountain State|vermont
 Mountain State|west virginia
 Badger State|wisconsin
 Equality State|wyoming
-
-[show]
-# A better name to show for an answer: answer|Shown Name

@@ -35,6 +35,43 @@ dog cone
 unicorn horn
 roof
 --- 30
+spinning top
+icicle
+lampshade
+stalagmite
+shark tooth
+tooth
+nose
+strawberry
+seashell
+fir tree
+whirlpool
+coffee filter
+whipped cream
+soft serve
+Santa hat
+elf hat
+clown hat
+sorting hat
+bell
+trumpet
+vuvuzela
+French horn
+drill bit
+crayon
+Sharpened pencil
+Bullet tip
+golf tee
+arrowhead
+thorn
+beak
+umbrella
+steeple
+flower bouquet
+Cornetto
+chili pepper
+Flame
+Martini glass
 
 [gem]
 ice cream Drumstick
@@ -53,7 +90,7 @@ Pizza cone
 Cornetto
 Ice cream cone cupcake
 Cone hat
-Conical hat|Asian conical hat|rice hat
+Conical hat|Asian conical hat|rice hat|asian hat|farmer hat
 Non la
 Salakot
 Capirote
@@ -90,7 +127,6 @@ Witch's hat roof
 Silo roof
 Lighthouse
 Water tower top
-Cooling tower
 Bell tent
 Periwinkle
 Conch shell
@@ -124,7 +160,7 @@ Ear horn
 Pendant lamp
 Flashlight reflector
 Missile
-Bullet tip
+Bullet tip|bullet
 Artillery shell
 Airplane nose
 Propeller spinner
@@ -134,7 +170,7 @@ Nail tip
 Needle tip
 Ice pick
 Awl
-Sharpened pencil
+Sharpened pencil|pencil
 Lipstick
 Erlenmeyer flask
 Laboratory funnel
@@ -142,9 +178,9 @@ Buchner funnel
 Separatory funnel
 Bunsen burner flame
 Candle flame
-Flame
+Flame|fire
 Taper candle
-Incense cone|cone incense
+Incense cone|cone incense|incense
 Chocolate cone
 Sugar loaf
 Sugar Loaf Mountain
@@ -221,10 +257,10 @@ Spearhead
 Lance
 Tooth of a T Rex
 Canine tooth
-Sorry pawn
+Sorry pawn|pawn|chess pawn
 Trouble pawn
 Hourglass half
-Nun buoy
+Nun buoy|buoy
 Cone crusher
 Cone clutch
 Cone bearing
@@ -277,3 +313,31 @@ Korean pine
 Rocky Mountain juniper
 Chinese juniper
 Wichita Blue juniper
+rocket|rocket nose
+Tagine|tajine|tagine pot
+Martini glass|cocktail glass
+99 Flake|ice cream with a flake
+teepee|tepee|tipi|wigwam
+dunce cap|dunce hat
+traffic cone|pylon
+seashell|shell
+coffee filter|filter
+flashlight beam|torch beam
+headlight beam|car headlights|car headlight
+retina cone|eye cone|cone cell|cone cells|cones in your eyes
+old gramophone horn|gramophone horn
+flower bouquet|bouquet of flowers
+cypress|cypress tree
+fang|vampire teeth|vampire tooth
+ice cream cone|ice cream|icecream
+
+[drop]
+drain
+spool
+bobbin
+drinking glass
+wasp nest
+eraser cap
+tower
+tepee
+bhutan fir

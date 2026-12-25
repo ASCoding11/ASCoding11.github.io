@@ -35,6 +35,43 @@ Magic Eraser
 baking soda
 Pledge
 --- 30
+Cloth
+Wipes
+All-purpose cleaner
+Your hands
+Roomba
+hand sanitizer
+hand soap
+baby wipes
+shampoo
+toothpaste
+washcloth
+rubbing alcohol
+Dawn
+Tide
+Ajax
+Pine-Sol
+Fabuloso
+ammonia
+Toilet brush
+Toilet bowl cleaner
+Dyson
+Hoover
+furniture polish
+window cleaner
+tissue
+spray bottle
+body wash
+Bar soap
+carpet cleaner
+steam mop
+Tide Pods
+lemon juice
+lemon
+Toilet paper
+Scrub Daddy
+dental floss
+plunger
 
 [gem]
 squeegee
@@ -74,7 +111,7 @@ Chimney brush
 Chimney sweep
 Dryer vent brush
 Toilet brush
-Toilet bowl cleaner
+Toilet bowl cleaner|toilet cleaner
 Clorox toilet wand
 Grout brush
 Detail brush
@@ -244,7 +281,6 @@ Clay bar
 Detailing spray
 Sham-Wow|shamwow
 Window scraper
-Extension pole
 Window washer
 Gutter scoop
 Self-cleaning oven
@@ -258,7 +294,7 @@ Polaris pool cleaner|pool robot
 Makeup remover
 Makeup wipes
 Micellar water
-Cleanser|facial cleanser
+Cleanser|facial cleanser|face wash
 Exfoliator|facial scrub
 Body scrub
 Cleansing balm
@@ -279,7 +315,7 @@ Neti pot
 Dry shampoo
 Clarifying shampoo
 Baby shampoo
-Bar soap
+Bar soap|bar of soap
 Dove
 Ivory
 Irish Spring
@@ -401,7 +437,6 @@ Zero Odor
 Feather broom
 Fan cleaner|fan duster
 Mattress vacuum
-Bed bug spray
 Laundry sanitizer
 Lysol Laundry Sanitizer
 Disinfecting spray|hospital disinfectant
@@ -418,7 +453,7 @@ Lawn rake
 Snow brush
 Ice scraper
 Windshield washer fluid|wiper fluid
-Wiper blades
+Wiper blades|windshield wipers|windscreen wipers
 Rain-X
 Lens cleaner
 Camera blower
@@ -430,3 +465,41 @@ Rust remover
 Iron Out
 Calcium remover
 Whink
+Cloth|cloths|cleaning cloth
+Wipes|cleaning wipes
+All-purpose cleaner|all purpose cleaner|cleaner|cleaning spray|multi purpose cleaner
+Bathroom cleaner|bathroom spray
+Garbage bags|bin bag|trash bags|bin bags|garbage bag
+Your hands|hands
+Henry hoover|henry
+Faucet|tap
+paper towels|kitchen roll|kitchen paper
+dustpan|dustpan and brush
+scrub brush|scrubbing brush|scrubber
+dish soap|washing up liquid
+washing machine|washer
+hand sanitizer|sanitizer
+body wash|shower gel
+washcloth|flannel|face cloth
+dental floss|floss
+cotton swab|cotton buds|cotton bud
+scouring pad|scourer
+bathtub|bath
+furniture polish|polish
+spray bottle|spray
+detergent|washing powder|laundry powder
+rubbing alcohol|alcohol
+trash can|bin
+carpet sweeper|sweeper
+hand vacuum|handheld vacuum
+maid|cleaning lady
+
+[drop]
+fly swatter
+playlist
+chore chart
+step stool
+ladder
+clothesline
+drying rack
+dad

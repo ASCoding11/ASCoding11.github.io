@@ -43,9 +43,6 @@ guinea
 seychelles
 republic of the congo
 
-[lure]
-# None: a closed set.
-
 [gem]
 # 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
 # The one in the Pacific, the islands between Madagascar and Africa, and the country better known for Spanish.
@@ -53,15 +50,11 @@ vanuatu
 comoros
 equatorial guinea
 
-[deep]
-# The rest of the deep end is deep without a line: Burundi and the Central African Republic (hand-written with
-# weight 1 and not named above), and the two added below.
-
 [add]
 # Two countries of the same kind as Morocco or Lebanon, which the list already has: French is not the official
 # language but is used every day, in the press, at school and in offices.
-Mauritius|Ile Maurice
-Mauritania|Mauritanie
+Mauritius|Ile Maurice|mauritious|maurituis|mauricius|maritius|mauritus
+Mauritania|Mauritanie|moritania|mauratania|maurtania|mauritana|mauretania
 # Older names of answers the list has:
 congo|zaire|belgian congo
 burkina faso|upper volta
@@ -90,12 +83,18 @@ vanuatu|vanatu
 equatorial guinea|equitorial guinea|guinee equatoriale
 central african republic|central african rep|centrafrique
 # Andorra: Catalan is official, but French is in everyday use and it is a full member of La Francophonie.
-Andorra
+Andorra|andora
 switzerland|swiss confederation
 haiti|ayiti
-
-[drop]
-# Nothing to drop: every answer is hand-written.
-
-[show]
-# Nothing to rename.
+monaco|monoco
+haiti|hati|hatie
+vanuatu|vanuato|vanautu|vanuatoo
+comoros|camoros|comoras|commoros|cormoros|komoros|comoros islands
+seychelles|seychels
+equatorial guinea|equatorial guniea|equatorial guinnea
+central african republic|central africa republic|central african repulic
+burundi|burindi|barundi|burandi|burundy
+madagascar|malagasy republic
+cameroon|kamerun
+switzerland|swisserland
+djibouti|jabouti

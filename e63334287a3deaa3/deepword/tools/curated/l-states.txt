@@ -129,3 +129,35 @@ minnesota|minisota|minnisota
 connecticut|connetticut|conetticut|conneticutt
 missouri|missoury|mizzouri
 new hampshire|new hampshir|new hamphire
+connecticut|conn|conneticuit|connecticuit|connecticot
+texas|tex
+florida|fla
+california|calif
+oklahoma|okla
+washington|wash
+michigan|mich
+minnesota|minn
+mississippi|miss
+illinois|ill
+alabama|ala
+arizona|ariz
+arkansas|ark
+colorado|colo
+indiana|ind
+montana|mont
+nebraska|neb|nebr|nebaska
+nevada|nev
+pennsylvania|penna
+kansas|kans|cansas
+wisconsin|wis|wisc
+oregon|ore
+delaware|del|dellaware|delware
+tennessee|tenn
+maine|main|mane
+missouri|missuri|missourie
+north dakota|north dakoda|north dacota|norh dakota
+south dakota|south dakoda|south dacota
+iowa|iowah
+rhode island|rhodes island|rhode islands|rhoad island
+new hampshire|new hampsher|new hampshier
+west virginia|west verginia

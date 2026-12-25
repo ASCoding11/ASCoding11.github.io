@@ -35,6 +35,20 @@ can jam
 capture the flag
 freeze tag
 --- 30
+Running races
+snowball fight
+water gun fight
+tug of war
+jump rope
+hopscotch
+archery
+tennis
+climbing trees
+obstacle course
+scavenger hunt
+sack race
+simon says
+Bike riding
 
 [gem]
 molkky
@@ -46,11 +60,11 @@ manhunt
 [add]
 Beer pong|water pong
 Flip cup
-Giant chess
+Giant chess|chess|lawn chess|garden chess
 Checkers
 Lawn checkers
 Giant checkers
-Lawn twister
+Lawn twister|giant twister|yard twister
 Tic tac toss
 Ring toss game
 Bean bag toss
@@ -62,13 +76,11 @@ Hammerschlagen
 Bottle bash
 Kan jam
 Roundnet
-Pickleball doubles
 Paddle tennis
 Platform tennis
 Beach tennis
 Beach volleyball
 Grass volleyball
-Badminton doubles
 Shuttlecock
 Jianzi|shuttlecock kicking
 Sepak takraw
@@ -85,8 +97,6 @@ Wall ball
 Handball
 Four way tug of war
 Chicken fight
-Wheelbarrow racing
-Potato sack race
 Crab walk race
 Leap frog race
 Egg toss
@@ -96,25 +106,19 @@ Sponge relay
 Sponge bomb fight
 Trampoline dodgeball
 Sidewalk chalk
-Chalk drawing
-Hopscotch chalk
 Jump rope rhymes
 Chinese jump rope|french skipping|elastics
 Skipping
-Hula hoop contest
-Pogo stick
-Roller skating
-Rollerblading
-Skateboard ramp
-Basketball hoop
-Basketball HORSE|pig
+Pogo stick|pogo|pogo sticks
+Roller skating|rollerskating
+Rollerblading|roller blading
 21|twenty one
 Bump
 Lightning
 Free throw contest
 Dunk contest
 Mini golf|putt putt
-Putting green
+Putting green|putting|putting golf balls
 Chipping
 Golf chipping
 Croquet golf
@@ -123,28 +127,21 @@ Petanque|boules
 Lawn bowling
 Skittles
 Ninepins
-Kubb chess
 Finnish skittles
 Klask
 Ladder toss
 Washer toss
-Cornhole tournament
-Horseshoe pitching
 Quoit toss
-Lawn darts jarts
 Archery tag
 Slingshot
 Nerf war
-Water gun
 Super soaker
 Squirt gun tag
 Hose fight
 Sprinkler tag
-Slip n slide|slip 'n slide
 Wiffle ball home run derby
 Over the line
 Pepper
-Catch with a baseball
 Pitching practice
 Batting practice
 Long toss
@@ -159,34 +156,26 @@ Ghost runners
 Hot box
 Three flies up|500 up
 Flies and grounders
-Kickball home run
 Four square volleyball
 Squareball
-Nine square
-Gaga pit
-Dodgeball in the pit
+Nine square|9 square|9 square in the air
 Prison ball
 Bombardment
 Battleship dodgeball
 Chuck the chicken
-Ultimate
-Disc golf basket
-Frisbee catch
 Frisbee fetch
 Guts
 Double disc court
 Goaltimate
 Boomerang
-Flag football 7v7
 Two hand touch
 Backyard football
 Punt pass and kick
 Field goal kicking
 Kick the ball over the house|ante over|annie over
 Monkey in the middle football
-Soccer goals
 World Cup|world cup soccer
-Headers and volleys|volleys and headers
+Headers and volleys|volleys and headers|heads and volleys
 Crossbar challenge
 Penalties
 Wembley
@@ -194,17 +183,11 @@ Three and in
 Rebounds
 Soccer golf|footgolf
 Keep ups
-Juggling contest
 Street soccer
 Futsal
-Cricket in the garden|backyard cricket
-Garden cricket
 Tip and run
 Beach cricket
 Stoolball
-Rounders bat
-Lacrosse catch
-Wall lacrosse
 Field hockey
 Floorball
 Ball hockey
@@ -214,9 +197,6 @@ Shinny
 Broomball
 Curling on a backyard rink
 Snow fort
-Snowball target
-Tug of war rope
-Limbo stick
 Musical statues
 Musical bumps
 Corners
@@ -226,9 +206,7 @@ Hide and go seek
 What's the time Mr Wolf
 Grandmother's footsteps
 Sharks and fishes
-British bulldog
-Bulldog
-Red rover red rover
+British bulldog|bulldog tag|bulldog|bulldogs|bull rush
 Kick the can
 Mother may I
 Freeze tag
@@ -238,15 +216,11 @@ Fox and geese
 Wolf and sheep
 Chain tag|blob
 Infection tag
-Capture the flag night
 Spotlight
-Sardines hide
 Hare and hounds
 Paper chase
 Orienteering
 Geocaching
-Treasure map
-Scavenger list
 Nature scavenger hunt
 Easter egg roll
 Egg rolling
@@ -266,7 +240,6 @@ Dunk tank
 Bingo
 Giant Scrabble
 Giant Kerplunk
-Giant tumbling tower
 Lawn Yahtzee
 Yard pong
 Bucket ball
@@ -296,3 +269,115 @@ Hot and cold
 I spy
 Rock paper scissors
 Clapping games
+Darts
+Blind man's bluff|blind mans buff|blindmans bluff
+Backyard wrestling|wrestling
+Boxing|backyard boxing
+Running races|races|racing|foot race|foot races|running race|sprinting|sprints|running
+Stilts|stilt walking|walking on stilts
+RC cars|remote control cars|rc car racing|remote control car
+Sixty seconds|60 seconds
+Blitzball
+Shuffleboard
+Cannonball contest|cannonball|cannonballs|belly flop contest|belly flop|diving
+Parkour
+Dizzy bat|dizzy bat race
+Crab soccer|crab football
+Hook and ring|ring on a string|ring and hook|ring swing|ring hook
+Paper airplanes|paper planes|paper aeroplanes|paper airplane contest
+Water polo
+Bike riding|biking|cycling|riding bikes|bmx|riding a bike
+Lawn mower racing|lawnmower racing
+Beach ball|beach ball toss|beachball
+kick the can|kick the can tag
+manhunt|manhunt tag
+wheelbarrow race|Wheelbarrow racing
+water gun fight|Water gun
+juggling|Juggling contest
+hula hoop|Hula hoop contest
+cricket|Cricket in the garden|Garden cricket
+trampoline|trampolining|jumping on the trampoline|trampolines|bouncing on a trampoline
+giant jenga|jenga|giant tumbling tower|lawn jenga|yard jenga
+water gun fight|water fight|water war|water guns|squirt guns|squirt gun fight
+easter egg hunt|egg hunt|egg hunts
+monkey in the middle|piggy in the middle|pig in the middle
+gymnastics|handstands|tumbling|cartwheel
+giant connect four|connect four|connect 4|giant connect 4
+giant dominoes|dominoes
+yard yahtzee|yahtzee
+hacky sack|footbag|hackey sack
+snowman building|building a snowman|snowman|making a snowman
+nerf battle|nerf gun fight|nerf|nerf guns|nerf gun war|nerf gun
+fetch|playing fetch|playing with the dog|fetch with a dog|playing with dogs
+the floor is lava|hot lava|the ground is lava|ground is lava|lava
+keepy uppy|keepie uppies|keepie uppie|kick ups|juggling a football
+lawn darts|jarts|yard darts|lawn darts jarts
+zip line|ziplining|zip lining|zipline
+tightrope walking|slackline|tight rope|tightrope
+ninja course|ninja warrior
+swinging|rope swing|tire swing|tyre swing|playing on the swings|swing|swing set
+cornhole|corn toss|bags|corn hole|bag toss|cornhole tournament
+stomp rockets|model rockets|rocket launching
+croquet|croquette|crocket
+slip and slide|slip n slide|slip and slides|slip n slides
+catch|playing catch|catch with a baseball|game of catch|play catch|throwing a ball
+tug of war|tug of war rope|tug o war
+red rover|red rover red rover
+capture the flag|capture the flag night
+disc golf|frisbee golf|disc golf basket|frolf
+sardines|sardines hide
+sack race|potato sack race|potato sack racing|sack races
+rounders|rounders bat
+kickball|kickball home run|kick ball
+basketball|basketball hoop|hoops|shooting hoops|bball
+horse|basketball horse|pig
+flag football|flag football 7v7
+pickleball|pickleball doubles|pickle ball
+badminton|badminton doubles|badmitten
+hopscotch|hopscotch chalk|hop scotch
+scavenger hunt|scavenger list|scavenger hunts
+treasure hunt|treasure map|treasure hunting
+frisbee|frisbee catch|frisby|frisbees
+gaga ball|gaga pit|gaga|dodgeball in the pit
+skateboarding|skateboard ramp|skateboard
+lacrosse|wall lacrosse|lacrosse catch
+snowball fight|snowball target|snowball fights|snowballs|snowball
+limbo|limbo stick
+horseshoes|horseshoe pitching|horse shoes|horseshoe toss
+ultimate frisbee|ultimate
+soccer|football soccer|kicking a ball around
+football|tackle football|american football|throwing a football
+golf|chip shots|minigolf|miniature golf|crazy golf
+volleyball|volley ball
+baseball|backyard baseball|base ball
+tag|chasing|game of tag|playing tag|tiggy
+hide and seek|hide go seek
+swimming|pool games|swimming pool|swim
+wiffle ball|whiffleball|wiffleball|wiffle
+ring toss|ring throw
+tetherball|tether ball
+dodgeball|dodge ball
+ping pong|pingpong
+spikeball|spike ball
+jump rope|jumping rope|skip rope|jump roping
+hula hoop|hula hoops|hoola hoop
+water balloon toss|water balloons|water balloon|water balloon fights
+relay race|relay races|relays
+obstacle course|obstacle race|obstacle courses
+climbing trees|climb trees|tree climb
+kite flying|flying kites|fly a kite|kites|kite
+archery|bow and arrow|bows and arrows
+lawn bowls|lawn bowl
+bean bag toss|beanbags|bean bags
+sledding|sled|sledging|tobogganing
+marbles|playing marbles
+manhunt|man hunt
+ladder toss|hillbilly golf|ladder ball
+flashlight tag|flash light tag
+sprinkler|sprinklers|running through sprinklers
+
+[drop]
+kick the can tag
+manhunt tag
+bulldog tag
+frisbee golf

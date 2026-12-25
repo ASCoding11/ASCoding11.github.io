@@ -35,6 +35,41 @@ ABC
 branches of government
 triathlon
 --- 30
+Sandwich
+BLT
+snowman
+the Jonas Brothers
+Charlie's Angels
+Destiny's Child
+Star Wars trilogy
+Lord of the Rings
+recycling symbol
+Mercedes logo
+Adidas stripes
+outs
+bases
+triple jump
+three-pointer
+three-piece suit
+insect body parts
+atom parts
+Father, Son and Holy Ghost
+past, present and future
+beginning, middle and end
+ready, set, go
+red, yellow and green
+small, medium and large
+morning, noon and night
+Huey, Dewey and Louie
+Alvin, Simon and Theodore
+gold silver bronze
+Poseidon's trident
+tricolour flag
+Oreo parts
+dimensions
+bad things come in threes
+hamburger layers
+Three Billy Goats Gruff
 
 [gem]
 fidget spinner
@@ -58,9 +93,9 @@ Norns|the norns
 Hecate|triple goddess
 Three Billy Goats Gruff|billy goats gruff
 Three Little Kittens
-Three Wise Monkeys|see no evil hear no evil speak no evil
+Three Wise Monkeys|see no evil hear no evil speak no evil|monkeys
 Three Amigos
-Three Tenors
+Three Tenors|tenors
 Three Caballeros
 Three Investigators
 Three Men in a Boat
@@ -74,7 +109,7 @@ triskelion|triskele|isle of man flag
 triquetra
 trinacria|sicily flag
 shamrock
-trimester|trimesters of pregnancy
+trimester|trimesters of pregnancy|pregnancy
 school terms
 Triple Alliance
 Triple Entente
@@ -86,7 +121,7 @@ tricorn hat|tricorne
 trifecta
 triple axel
 triple word score
-tricolour flag|tricolor flag|tricolour
+tricolour flag|tricolor flag|tricolour|flag|flags
 French flag
 Italian flag
 Irish flag
@@ -206,7 +241,7 @@ on your marks get set go
 location location location
 lock stock and barrel
 bell book and candle
-hop skip and jump
+hop skip and jump|hop skip jump
 tall dark and handsome
 sugar and spice and everything nice
 mind body and spirit
@@ -217,10 +252,10 @@ eat pray love
 earth wind and fire
 sun moon and stars
 lions and tigers and bears
-knife fork and spoon
+knife fork and spoon|cutlery|knife fork spoon
 three cheers|hip hip hooray
-third time lucky|third times the charm
-bad things come in threes
+third time lucky|third times the charm|charms
+bad things come in threes|bad things|bad luck
 rule of three
 three strikes law
 three second rule
@@ -403,7 +438,7 @@ three way call
 three way valve
 tricolor pasta
 starter main and dessert
-gold silver bronze
+gold silver bronze|bronze silver gold
 first second third
 three point stance
 pole vault attempts
@@ -421,7 +456,7 @@ Three Billboards Outside Ebbing Missouri|three billboards
 Three Days of the Condor
 Three Body Problem novel
 Shrek trilogy
-Back to the Future trilogy
+Back to the Future trilogy|back to the future
 The Godfather trilogy
 Toy Story trilogy
 Matrix trilogy
@@ -448,3 +483,45 @@ Halo trilogy
 Crash Bandicoot trilogy
 Spyro trilogy
 three stage rocket
+French hens
+Celebrity deaths|deaths|death
+Yesterday, today and tomorrow|yesterday today tomorrow
+One, two, three|123|1 2 3
+Bermuda Triangle
+Tennis balls|can of tennis balls
+Buses|london buses
+Names (first, middle and last)|name|names|first middle last|full name
+Haiku|lines in a haiku
+Sandwich
+the Three Little Pigs|little pigs|pigs
+blind mice|mice
+the Three Stooges|stooges
+Wise Men|three wise men|three kings|kings
+Goldilocks's bears|bears|goldilocks|goldilocks and the three bears
+meals|breakfast lunch dinner
+Father, Son and Holy Ghost|father son and holy spirit|father son holy spirit
+medals|olympic medals
+Rice Krispies elves|snap crackle pop
+Star Wars trilogy|star wars|original star wars trilogy
+Books of Hunger Games|the hunger games|hunger games
+stool|milking stool
+three-piece suit|suit
+insect body parts|insect|ant|insects|ants
+hamburger layers|burger|hamburger
+beginning, middle and end|beginning middle end
+past, present and future|past present future
+morning, noon and night|morning noon night|morning afternoon evening
+red, yellow and green|red yellow green
+Pyramids of Giza|pyramids
+ghosts in A Christmas Carol|ghosts|christmas ghosts
+Alvin, Simon and Theodore|alvin and the chipmunks
+witches in Macbeth|witches
+Sanderson Sisters|hocus pocus
+wheels on an auto rickshaw|rickshaw
+prongs on a plug|prongs
+small, medium and large|sizes|small medium large
+dimensions|3d
+atom parts|atom|proton neutron electron
+triangle sides|sides|corners
+three-ring binder|ring binder|binder
+three-toed sloth|sloth

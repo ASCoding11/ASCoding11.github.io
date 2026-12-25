@@ -64,7 +64,7 @@
   var rank = { r: START, g: 0, wn: 0, pk: START, uid: null };
   try {
     var v = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if (v && isFinite(+v.r)) rank = { r: clamp(+v.r, LO, HI), g: Math.max(0, v.g | 0), wn: Math.max(0, v.wn | 0), pk: clamp(+v.pk || +v.r, LO, HI), uid: typeof v.uid === 'string' ? v.uid : null };
+    if (v && isFinite(+v.r)) rank = { r: clamp(+v.r, LO, HI), g: Math.max(0, v.g | 0), wn: Math.max(0, v.wn | 0), pk: clamp(+v.pk || +v.r, LO, HI), uid: typeof v.uid === 'string' ? v.uid : null, an: v.an ? 1 : 0, un: v.un ? 1 : 0 };
   } catch (e) {}
   function saveLocal() { try { localStorage.setItem(KEY, JSON.stringify(rank)); } catch (e) {} }
 
@@ -75,7 +75,7 @@
       var app = F.app(), url = (app.options && app.options.databaseURL) || '';
       if (url.indexOf(DB_URL) < 0) return null;
       var u = app.auth().currentUser; if (!u) return null;
-      return { db: app.database(), uid: u.uid, F: F };
+      return { db: app.database(), uid: u.uid, an: u.isAnonymous ? 1 : 0, F: F };
     } catch (e) { return null; }
   }
   function timeout(p, ms) { return new Promise(function (res) { var t = setTimeout(function () { res(null); }, ms); p.then(function (x) { clearTimeout(t); res(x); }, function () { clearTimeout(t); res(null); }); }); }
@@ -114,6 +114,7 @@
   try { document.addEventListener('backroom:ranked', function (e) { if (e && e.detail && e.detail.game === GAME) tell(); }); } catch (e) {}
   // Once the game is signed in: the account's saved rating wins; a new account keeps (and saves) this browser's.
   var synced = null;
+  function ownRank(c) { return !rank.uid || rank.uid === c.uid || !!(rank.an && !c.an); }
   function sync() {
     var c = conn(); if (!c) return Promise.resolve(false);
     if (synced === c.uid) return Promise.resolve(true);
@@ -121,11 +122,19 @@
       if (!s) return false;
       var n = s.val(); synced = c.uid;
       told = { uid: c.uid, u: n && (n.u === 0 || n.u === 1) ? n.u : -1 };
-      if (n && isFinite(+n.r) && (+n.g || 0) > 0) {
-        rank = { r: clamp(+n.r, LO, HI), g: n.g | 0, wn: n.wn | 0, pk: clamp(+n.pk || +n.r, LO, HI), uid: c.uid }; saveLocal();
+      // This browser's rating is this player's own: earned on this account, before any account, or as a guest who has now
+      // signed in. When it holds more matches than the account (one that never reached it, or the guest's), it stands.
+      var own = ownRank(c);
+      if (own && rank.un) {                  // played before the account's rating could be read: those matches are added to it
+        var b = n && isFinite(+n.r) && (+n.g || 0) > 0 ? n : { r: START, g: 0, wn: 0 }, r = clamp(+b.r + rank.r - START, LO, HI);
+        rank = { r: r, g: (b.g | 0) + rank.g, wn: (b.wn | 0) + rank.wn, pk: clamp(Math.max(+b.pk || 0, r), LO, HI), uid: c.uid, an: c.an }; saveLocal(); push();
+      }
+      else if (own && rank.g > ((n && +n.g) || 0)) { rank.uid = c.uid; rank.an = c.an; saveLocal(); push(); }
+      else if (n && isFinite(+n.r) && (+n.g || 0) > 0) {
+        rank = { r: clamp(+n.r, LO, HI), g: n.g | 0, wn: n.wn | 0, pk: clamp(+n.pk || +n.r, LO, HI), uid: c.uid, an: c.an }; saveLocal();
       } else if (rank.uid && rank.uid !== c.uid) {
         rank = { r: START, g: 0, wn: 0, pk: START, uid: c.uid }; saveLocal();   // another account's rating was in this browser
-      } else { rank.uid = c.uid; saveLocal(); if (rank.g) push(); }
+      } else { rank.uid = c.uid; rank.an = c.an; saveLocal(); if (rank.g) push(); }
       tell();
       return true;
     });
@@ -277,13 +286,14 @@
       return Promise.all([sync()].concat(reads)).then(function () {
         if (!rated && !forced) { busy = false; return unranked(); }
         if (!rated) held(true);                                        // the match's other stats count as ranked too
+        if (c && synced !== c.uid && !ownRank(c)) rank = { r: START, g: 0, wn: 0, pk: START, uid: c.uid, an: c.an, un: 1 };   // another account's rating is in this browser and ours can't be read yet
         var sum = 0;
         opp.forEach(function (x) { sum += x.s - 1 / (1 + Math.pow(10, (x.r - rank.r) / 400)); });
         var K = rank.g < NEW_GAMES ? K_NEW : K_BASE, w = humanW(humans.length);
         var delta = Math.round(K * w * sum / opp.length), before = Math.round(rank.r);
         rank.r = clamp(rank.r + delta, LO, HI); rank.g++; if (o.won) rank.wn++; rank.pk = Math.max(rank.pk, rank.r);
-        if (c) rank.uid = c.uid;
-        saveLocal(); push();
+        if (c) { rank.uid = c.uid; rank.an = c.an; }
+        saveLocal(); if (!c || synced === c.uid) push();   // never over a rating that couldn't be read
         var res = { game: GAME, before: before, after: Math.round(rank.r), delta: Math.round(rank.r) - before, humans: humans.length, w: w };
         if (!rated) res.forced = true;
         show(res.before, res.after, res.delta, rated ? '' : tr('Ranked match: another player chose Ranked'));

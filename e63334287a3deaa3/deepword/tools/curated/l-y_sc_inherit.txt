@@ -35,6 +35,40 @@ weight
 teeth
 hands
 --- 30
+watch
+wedding ring
+furniture
+clothes
+recipes
+family business
+farm
+clock
+piano
+big nose
+eyebrows
+voice
+cancer risk
+heart disease
+high blood pressure
+asthma
+religion
+accent
+toys
+necklace
+Gold
+debt
+temper
+sense of humor
+anxiety
+acne
+Talent
+traditions
+Depression
+language
+Wealth
+book
+painting
+muscles
 
 [gem]
 tongue rolling
@@ -201,7 +235,7 @@ Estate
 Fortune
 Trust fund
 Life insurance
-Retirement account|ira|401k
+Retirement account|ira|401k|pension
 Bonds
 Savings bonds
 Bank account
@@ -259,7 +293,7 @@ Persian rug|rug
 Hope chest
 Trunk
 Dresser
-Dining table
+Dining table|table
 China cabinet
 Desk
 Bookcase
@@ -276,7 +310,7 @@ Cabin
 Cottage
 Lake house
 Beach house
-Vacation home
+Vacation home|holiday home|holiday house
 Apartment
 Condo
 Ranch
@@ -290,7 +324,6 @@ Patents
 Copyright
 Royalties
 Company
-Shares
 Cryptocurrency|bitcoin
 Gold coins
 Art collection
@@ -360,6 +393,46 @@ Love of reading
 Green thumb
 Carpentry skills
 Trade
-Store
+Store|shop
 Restaurant
 Bakery
+Looks|your looks|good looks
+Traits|genetic traits
+Cutlery
+Diamond ring|diamond rings
+hair color|ginger hair|ginger|redhead
+Mental illness|mental health problems|mental health issues
+Talent|talents
+Tea set|teacups
+Collections|collection
+Gun|guns
+Dolls|doll
+Teddy bear
+Blanket|blankets
+Vase
+Mirror
+Bed
+Chair|chairs
+Violin
+Instruments|musical instruments|musical instrument
+Bloodline|blood
+Stroke risk|stroke|strokes
+Pots and pans
+Bracelet
+Junk|clutter
+genes|genetics
+land|property
+last name|surname|family name
+baldness|bald|balding|hair loss
+sickle cell anemia|sickle cell
+gray hair early|grey hair|gray hair|going gray
+bad eyesight|poor vision|poor eyesight|bad vision
+temper|anger|bad temper|short temper|anger issues
+intelligence|smarts|being smart
+stamp collection|stamps
+title|royal title
+record collection|vinyl records|vinyl
+habits|bad habits
+dishes|crockery|plates
+jewelry|jewellery|jewelery
+stocks|shares

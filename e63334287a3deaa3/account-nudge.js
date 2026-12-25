@@ -97,7 +97,8 @@
       'Account save is paused: the panels are signed in as someone else.': 'El guardado está en pausa: los paneles tienen otra sesión iniciada.',
       'Connecting your account save…': 'Conectando tu guardado…',
       'Account save needs the Party panel, which didn’t load.': 'El guardado necesita el panel de Grupo, que no cargó.',
-      'Couldn’t reach your account save. Check your connection.': 'No se pudo llegar a tu guardado. Revisa tu conexión.'
+      'Couldn’t reach your account save. Check your connection.': 'No se pudo llegar a tu guardado. Revisa tu conexión.',
+      'Account save is paused: this device is out of storage.': 'El guardado está en pausa: este dispositivo no tiene espacio.'
     });
   })(0);
 
@@ -189,6 +190,31 @@
       if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v);
     } catch (e) { return null; }
   }
+  // A write that says whether it worked (full or blocked storage throws, or silently keeps the old value).
+  function put(k, v) { try { localStorage.setItem(k, v); return localStorage.getItem(k) === v; } catch (e) { return false; } }
+  // A damaged save: cut-off JSON, or nothing at all. A name is plain text and may start with a bracket.
+  function bad(k, v) { if (v == null || v === '') return true; if (/name$/.test(k)) return false; if (v === 'null' || v === 'undefined') return true; if (!/^\s*[\[{]/.test(v)) return false; try { JSON.parse(v); return false; } catch (e) { return true; } }
+  // How far along a save is, for the ones where that can be told: more is better, so it beats newer. null: can't tell.
+  function sum(o) { var n = 0; if (o && typeof o === 'object') Object.keys(o).forEach(function (k) { n += typeof o[k] === 'object' ? sum(o[k]) : +o[k] > 0 ? +o[k] : 0; }); return n; }
+  function count(o) { var n = 0; if (o && typeof o === 'object') Object.keys(o).forEach(function (k) { n += Array.isArray(o[k]) ? o[k].length : 0; }); return n; }
+  var FAR = {
+    'shellcr-rank': function (o) { return +o.g; }, 'turf:stats': function (o) { return +o.secs; }, 'sd:pstats': function (o) { return +o.h; },
+    'spire:profile': function (o) { return +o.xp; }, 'drift:save': function (o) { return o.st && +o.st.earned; }, 'paddock:save': function (o) { return o.st && +o.st.races; },
+    'longhunt:v1': function (o) { return sum(o.stars) * 1e9 + sum(o.kit) * 1e6 + Math.min(sum(o.took), 1e6 - 1); }, 'skate:prog': function (o) { return count(o.g); }   // goals are kept as their numbers, from 0
+  };
+  function far(k, v) {
+    if (/^(coil|gridpop|melon-merge):best$|^stackfall:best:|^trivium\.best\./.test(k)) return isFinite(+v) ? +v : null;
+    if (/^tumble-best-/.test(k)) return +v > 0 ? -v : null;            // times: lower is better
+    if (!FAR[k]) return null;
+    try { var n = FAR[k](JSON.parse(v)); return isFinite(n) ? +n : null; } catch (e) { return null; }
+  }
+  // Which of two different copies to keep whatever their times say: 'a', 'b', or '' (the newer one).
+  function keep(k, a, b) {
+    if (bad(k, a) !== bad(k, b)) return bad(k, a) ? 'b' : 'a';
+    var x = far(k, a), y = far(k, b); return x == null || y == null || x === y ? '' : x > y ? 'a' : 'b';
+  }
+  // The copy about to be replaced is kept in this browser (sv:old), the last one per key. false: no room, so don't replace it.
+  function shelve(k, v) { var o = json(store('sv:old'), {}); o[k] = [v, Date.now()]; return put('sv:old', JSON.stringify(o)); }
   function json(s, d) { try { var v = JSON.parse(s); return v == null ? d : v; } catch (e) { return d; } }
   function el(tag, cls, text) { var x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; }
   function cleanName(s) { return String(s == null ? '' : s).replace(/[<>\u0000-\u001f\u007f]/g, '').replace(/\s+/g, ' ').trim().slice(0, 14); }
@@ -399,7 +425,7 @@
   }
 
   // ---- The save ----
-  var SY = { on: false, uid: '', user: null, conn: null, meta: null, timer: 0, poll: 0, busy: false, lastSave: 0, lastSig: '', restored: false, pending: null, again: false, unwait: null, since: 0 };
+  var SY = { on: false, uid: '', user: null, conn: null, meta: null, timer: 0, poll: 0, busy: false, lastSave: 0, lastSig: '', restored: false, pending: null, again: false, unwait: null, since: 0, nofit: {}, big: {}, behind: 0, live: null };   // nofit: keys there was no room to store here; big: ones left out of the last write (too big or damaged). Neither is fetched again and again
 
   function localKeys() {
     var out = [];
@@ -424,11 +450,13 @@
       seen[k] = 1;
       var v = store(k); if (v == null) return;
       var h = hash(v);
-      if (m.h[k] === h) return;
+      if (m.h[k] === h || bad(k, v)) return;
       m.t[k] = (m.h[k] == null && m.t[k] == null) ? 0 : now;
       m.h[k] = h; n++;
     });
-    Object.keys(m.h).forEach(function (k) { if (!seen[k]) { delete m.h[k]; m.t[k] = now; n++; } });  // deleted here since the last sync
+    var gone = Object.keys(m.h).filter(function (k) { return !seen[k]; });
+    if (gone.length > 3 || !Object.keys(seen).length || store(META) == null) { gone.forEach(function (k) { delete m.h[k]; delete m.t[k]; }); return n; }   // cleared or blocked storage, not the player: forget, never delete from the account
+    gone.forEach(function (k) { delete m.h[k]; m.t[k] = now; n++; });  // deleted here since the last sync
     return n;
   }
   // Everything the node says, checked: only whitelisted keys, string values within size, sane times.
@@ -458,10 +486,15 @@
       var lt = m.t[k], rt = remote.t[k];
       if (lt == null) lt = lv == null ? -1 : 0;           // nothing known locally; 0 = here but never synced
       if (rt == null) rt = rv == null ? -1 : 0;
-      if (rt > lt || (rt === lt && lt === 0 && rv != null && rv !== lv)) {
+      var pick = lv != null && rv != null && lv !== rv ? keep(k, lv, rv) : '';
+      if (pick === 'a') { m.t[k] = Math.max(now, rt + 1); m.h[k] = hash(lv); return; }   // ours is further on: it goes up, whatever the times say
+      if (pick === 'b' || rt > lt || (rt === lt && lt === 0 && rv != null && rv !== lv)) {
         // The account's copy is newer (or this browser never synced this key): take it.
         if (rv == null) { if (lv != null) { store(k, null); changed++; } }
-        else if (rv !== lv) { store(k, rv); changed++; }
+        else if (rv !== lv) {
+          if ((lv != null && !shelve(k, lv)) || !put(k, rv)) { SY.nofit[k] = 1; return; }   // full or blocked: not stored here, so say nothing about this key
+          changed++;
+        }
         m.t[k] = rt > 0 ? rt : now; m.h[k] = rv == null ? null : hash(rv);
         if (m.h[k] == null) delete m.h[k];
       } else {
@@ -480,14 +513,15 @@
   }
   // The node as it should be now: every whitelisted key with a value, within the size caps.
   function buildNode(c) {
-    var m = SY.meta, d = {}, t = {}, parts = [], size = 0;
+    var m = SY.meta, d = {}, t = {}, parts = [], size = 0; SY.big = {};
     localKeys().forEach(function (k) {
-      var v = store(k); if (v == null || v.length > MAX_VAL) return;
+      var v = store(k); if (v == null) return; if (v.length > MAX_VAL || bad(k, v)) { SY.big[k] = 1; return; }
       parts.push({ k: k, v: v });
     });
-    parts.sort(function (a, b) { return a.v.length - b.v.length; });      // smallest first, so big ones are the ones dropped
+    var day = function (p) { return p.k.indexOf('trivium.daily.') === 0; };   // old daily results go last, newest first
+    parts.sort(function (a, b) { return day(a) - day(b) || (day(a) ? (a.k < b.k ? 1 : -1) : a.v.length - b.v.length); });      // smallest first, so big ones are the ones dropped
     parts.forEach(function (p) {
-      if (Object.keys(d).length >= MAX_KEYS || size + p.v.length + p.k.length > MAX_NODE) return;
+      if (Object.keys(d).length >= MAX_KEYS || size + p.v.length + p.k.length > MAX_NODE) { SY.big[p.k] = 1; return; }
       size += p.v.length + p.k.length; d[enc(p.k)] = p.v;
     });
     Object.keys(m.t).forEach(function (k) {
@@ -501,7 +535,22 @@
     var nd = buildNode(c), sig = JSON.stringify([nd.d, nd.t, nd.n]);
     if (!force && sig === SY.lastSig) return Promise.resolve(false);
     SY.lastSig = sig;
-    return c.db.ref(PATH + '/' + c.uid).set(JSON.parse(JSON.stringify(nd))).then(function () {
+    var behind = false;
+    return c.db.ref(PATH + '/' + c.uid).transaction(function (cur) {
+      var r = cleanNode(cur, c.now()), o = JSON.parse(JSON.stringify(nd)), seen = {}; behind = false;
+      Object.keys(r.d).concat(Object.keys(r.t)).forEach(function (k) {
+        if (seen[k]) return; seen[k] = 1;
+        var e = enc(k), mine = o.t[e] || 0, theirs = r.t[k] || 0, rv = r.d[k];
+        if (rv != null && o.d[e] != null && rv !== o.d[e]) { var p = keep(k, o.d[e], rv); if (p === 'a' || (!p && mine >= theirs)) return; }
+        else if (mine && mine >= theirs) return;
+        if (rv == null) delete o.d[e]; else { if (o.d[e] == null && k.indexOf('trivium.daily.') === 0 && Object.keys(o.d).length >= MAX_KEYS) return; o.d[e] = rv; }
+        o.t[e] = theirs || 1; if (!SY.nofit[k] && !SY.big[k] && store(k) !== (rv == null ? null : rv)) behind = true;
+      });
+      return o;
+    }).then(function (res) {
+      if (!res || !res.committed) throw new Error('not saved');
+      SY.behind = behind ? SY.behind + 1 : 0;
+      if (behind && SY.on && SY.behind < 4) setTimeout(function () { if (SY.on) sync(); }, 1000);   // the account knew more than this page: take it in
       SY.lastSave = Date.now(); saveMeta(); showSaved(); return true;
     }, function (e) { SY.lastSig = ''; showStatus('Couldn’t save to your account. It’ll try again.', true); throw e; });
   }
@@ -545,7 +594,7 @@
       }
       else if (why === 'no-party') showStatus('Account save needs the Party panel, which didn’t load.', true);
       else showStatus('Couldn’t reach your account save. Check your connection.', true);
-    }).then(function () { SY.busy = false; if (SY.again && SY.on) sync(); });
+    }).then(function () { SY.busy = false; if (SY.again && SY.on) sync(); else if (SY.on && !SY.poll && !SY.unwait) setTimeout(function () { if (SY.on && SY.uid === uid && !SY.poll) sync(); }, 30000); });
   }
   // The panels are signed in as someone else: try again as soon as their sign-in becomes this account (party.js rejoins
   // on its own then), and once more after MISMATCH so the status tells the truth if it never does.
@@ -577,12 +626,16 @@
   function onHide() { if (document.visibilityState === 'hidden' || !document.visibilityState) { check(); flush(); } }
   function watch() {
     if (SY.poll) return;
+    // The account's save is followed live: the write on the way out then starts from the real thing and is one message, not two.
+    var ref = SY.conn.db.ref(PATH + '/' + SY.uid), cb = function () {};
+    try { ref.on('value', cb, function () {}); SY.live = function () { ref.off('value', cb); }; } catch (e) {}
     SY.poll = setInterval(function () { check(); }, POLL);
     window.addEventListener('storage', onStorage);
     document.addEventListener('visibilitychange', onHide);
     window.addEventListener('pagehide', onHide);
   }
   function unwatch() {
+    var f = SY.live; SY.live = null; if (f) { try { f(); } catch (e) {} }
     clearInterval(SY.poll); SY.poll = 0; clearTimeout(SY.timer); SY.timer = 0;
     window.removeEventListener('storage', onStorage);
     document.removeEventListener('visibilitychange', onHide);
@@ -591,8 +644,49 @@
   function startSave(u) {
     if (SY.on && SY.uid === u.uid) return;
     stopSave();
-    SY.on = true; SY.uid = u.uid; SY.user = u; SY.meta = loadMeta(u.uid); SY.lastSig = ''; SY.restored = false; SY.since = Date.now();
+    if (!handOver(u.uid)) { showStatus('Account save is paused: this device is out of storage.', true); return; }   // someone else's saves are still here: nothing goes up or down
+    SY.on = true; SY.uid = u.uid; SY.user = u; SY.meta = loadMeta(u.uid); SY.lastSig = ''; SY.restored = false; SY.since = Date.now(); SY.nofit = {}; SY.behind = 0;
+    saveMeta();   // whose saves these are, before anything can go wrong
     sync();
+  }
+  // ---- One browser, several people. sv:meta says whose saves are here (u); out: they've signed out, so what changes from
+  // then on is a guest's. sv:left:<uid> is their copy, waiting for them.
+  function leave() {
+    var m = json(store(META), null); if (!m || typeof m !== 'object' || !m.u || m.out) return;
+    SY.meta = loadMeta(m.u); noteLocal(Date.now());   // whatever isn't in the account yet is still theirs
+    SY.meta.out = aside(m.u, locals(), SY.meta) ? 1 : 2; saveMeta(); SY.meta = null;   // 2: no room for the copy yet, handOver tries again
+  }
+  // Added to what already waits there: something of theirs that didn't fit last time.
+  function aside(u, d, meta) {
+    var o = json(store('sv:left:' + u), null), all = {};
+    if (o && o.d) Object.keys(o.d).forEach(function (k) { all[k] = o.d[k]; });
+    Object.keys(d).forEach(function (k) { all[k] = d[k]; });
+    return put('sv:left:' + u, JSON.stringify({ d: all, m: { u: u, t: meta.t, h: meta.h } }));
+  }
+  function locals() { var d = {}; localKeys().forEach(function (k) { d[k] = store(k); }); return d; }
+  // Someone signs in: the last person's saves are put aside, a guest's stay and are now theirs, and so do their own from last time.
+  // False: there's no room to put them aside, so nothing was moved.
+  function handOver(uid) {
+    var m = json(store(META), null), was = m && typeof m === 'object' ? m.u : '', stayed = was === uid && !m.out;
+    if (was && was !== uid) {
+      leave(); m = json(store(META), null) || m;
+      var old = loadMeta(was), all = locals(), theirs = Object.keys(all).filter(function (k) { return old.h[k] === hash(all[k]); }), d = {};
+      theirs.forEach(function (k) { d[k] = all[k]; store(k, null); });
+      if (m.out !== 1 && !aside(was, d, old)) { theirs.forEach(function (k) { put(k, d[k]); }); return false; }
+      store(META, null);
+    }
+    var l = json(store('sv:left:' + uid), null); if (!l) return true;
+    store('sv:left:' + uid, null);
+    if (!l.d || !l.m || (stayed && !l.part)) return true;   // never left: a copy from before is out of date
+    var rest = {}, n = 0;
+    Object.keys(l.d).forEach(function (k) {
+      var mine = store(k), v = l.d[k]; if (!keyOk(k) || typeof v !== 'string' || mine === v) return;
+      if (mine != null && (stayed || keep(k, mine, v) !== 'b' || !shelve(k, mine))) return;   // played on since, as a guest: that stands unless theirs was further on
+      if (!put(k, v)) { rest[k] = v; n++; delete l.m.t[k]; delete l.m.h[k]; }
+    });
+    if (n) put('sv:left:' + uid, JSON.stringify({ d: rest, m: { u: uid, t: {}, h: {} }, part: 1 }));   // no room for these yet: next time
+    if (!stayed) put(META, JSON.stringify(l.m));
+    return true;
   }
   function stopSave() {
     unwatch(); unwaitUid();
@@ -631,7 +725,7 @@
   // ---- Wire it up ----
   function onUser(u) {
     if (u && u.uid && !u.isAnonymous) { closeModal(); hideCard(); startSave(u); linkAnon(u); }
-    else { stopSave(); showCard(); maybePrompt(); watchAnon(); }
+    else { stopSave(); leave(); showCard(); maybePrompt(); watchAnon(); }
   }
   function start() {
     var head = document.querySelector('header');

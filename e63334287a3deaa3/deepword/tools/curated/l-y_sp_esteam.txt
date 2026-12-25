@@ -35,6 +35,11 @@ Ninjas in Pyjamas
 Edward Gaming
 Golden Guardians
 --- 30
+Team Spirit
+Virtus.pro
+OG
+FURIA
+KT Rolster
 
 [gem]
 Rogue
@@ -43,7 +48,6 @@ San Francisco Shock
 Boston Uprising
 Mousesports
 Karmine Corp
-KT Rolster
 Team Secret
 
 [add]
@@ -62,7 +66,7 @@ Movistar R7
 Team Aze
 9INE|nine
 Into the Breach
-Aurora Gaming
+Aurora Gaming|aurora
 B8
 Parivision
 1win
@@ -81,7 +85,7 @@ Riyadh Falcons
 Trace Esports
 Dragon Ranger Gaming
 Titan Esports Club
-Wolves Esports
+Wolves Esports|wolves
 Xi Lai Gaming
 Rex Regum Qeon|rrq
 BOOM Esports
@@ -135,10 +139,9 @@ Snake Esports
 Suning|suning gaming
 eStar Gaming|estar
 Dominus Esports
-Gambit Gaming
 Moscow Five
 Team Roccat
-Giants Gaming
+Giants Gaming|giants
 Los Ratones
 Sengoku Gaming
 Crest Gaming
@@ -170,7 +173,6 @@ OverActive Media
 Danawa e-sports|danawa
 17 Gaming
 Tianba
-2HYPE
 Lazarus Esports
 ROX Tigers|rox tigers
 Clan Mystik
@@ -189,3 +191,85 @@ Titan|team titan
 Elevate
 Liberty Esports
 Mammoth Esports
+Movistar Riders
+Denial Esports|denial
+The Guard
+Fokus
+Tempo Storm|tempostorm
+Mindfreak
+Rebels Gaming
+Parabellum Esports|parabellum
+Samsung White
+Samsung Blue
+DRX|longzhu
+Red Reserve
+Obey Alliance
+SoaR Gaming|soar
+Andbox
+Kungarna
+Method
+Team Reciprocity|reciprocity
+Grayhound Gaming|grayhound
+x6tence
+Entropiq
+SINNERS|sinners esports
+eSuba
+Chaos Esports Club|chaos
+Extremum
+Nouns|nouns esports
+Team Singularity|singularity
+Tricked Esport|tricked
+Illuminar Gaming|illuminar
+Izako Boars
+Acend
+Team Vikings
+NUTURN Gaming|nuturn
+Vision Strikers
+FULL SENSE
+TSM|team solomid|team solo mid|solomid|solo mid|tsm ftx
+MIBR|made in brazil
+Complexity|complexity gaming
+Misfits|misfits gaming
+Gambit Esports|gambit gaming|gambit
+Gen.G|gen g league of legends|gen g esports
+DarkZero|darkzero esports
+SBENU|sbenu korea
+Minnesota Røkkr|minnesota rokkr|rokkr
+Cloud9|cloud9 league of legends|c9|cloud nine|cloud 9
+Bilibili Gaming|bilibili
+Leviatán|leviathan
+KRÜ Esports|kru
+Los Angeles Gladiators|la gladiators
+Los Angeles Valiant|la valiant
+Moist Esports|moist
+Tundra Esports|tundra
+ZETA DIVISION|zeta
+Detonation FocusMe|detonation
+ENVY|nv
+Panda Global|panda
+FC Schalke 04 Esports|schalke 04|schalke
+Susquehanna Soniqs|soniqs|susquehanna
+Oxygen Esports|oxygen
+KT Rolster|rolster|kt
+Hanwha Life Esports|hanwha life
+Dplus KIA|kia|damwon kia|dk
+Nongshim RedForce|nongshim
+LNG Esports|lng
+Weibo Gaming|weibo
+ahq eSports Club|ahq
+Misfits|msf|team misfits
+Complexity|col
+
+[drop]
+team solomid
+made in brazil
+complexity gaming
+misfits gaming
+geng league of legends
+darkzero esports
+sbenu korea
+minnesota rokkr
+cloud9 league of legends
+eleague
+faceit
+esports federation of ukraine

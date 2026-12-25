@@ -35,6 +35,31 @@ You came home
 Food
 Ball
 --- 30
+Protecting its family
+Siren
+Smell
+Warning
+Kids
+Guests
+Neighbor
+Hurt
+Greeting
+Another animal
+Aggression
+territorial
+Fox
+anxiety
+Motorcycle
+Bicycle
+Garbage truck
+Nothing
+Thirsty
+Ghost
+Sick
+Other dogs barking
+Guarding its yard
+UPS truck
+communicating
 
 [gem]
 Vacuum cleaner
@@ -49,34 +74,24 @@ Raccoon
 
 [add]
 separation anxiety
-boredom
-frustration
-pain
-fear
-anxiety
+frustration|frustrated|annoyed|irritated
+anxiety|anxious|nervous
 dementia|canine dementia|cognitive decline
-deafness|hearing loss
-attention seeking
+deafness|hearing loss|deaf
 territorial
 protective
 alert barking
-playful
 demand barking
 compulsive barking
-excitement
-hunger
-needs to pee|needs to go potty|needs the bathroom|has to pee
 wants a walk
-postman|mail carrier|postal worker
 Amazon delivery|Amazon driver|Amazon truck
 noise outside
 noises at night
-hears another dog
 church bells
 kids playing
 kids screaming
 bicycle bell
-car horn|horn honking
+car horn|horn honking|horn
 truck backing up
 beeping
 microwave beep
@@ -112,14 +127,13 @@ kite
 rollerblader
 wheelchair
 stroller
-person in a hat
+person in a hat|hat
 sunglasses
 beard
 hoodie
 uniform
 costume
 mask
-robot vacuum|Roomba
 Christmas tree
 inflatable decorations
 scarecrow
@@ -205,9 +219,8 @@ lack of exercise|not enough exercise
 under stimulated
 teething
 storm coming
-senses danger
+senses danger|danger|threat|threatened|feels threatened|enemy
 gas leak
-loneliness
 sadness|sad
 grief
 missing its owner
@@ -215,7 +228,7 @@ confused
 disoriented
 blind
 startled
-surprised
+surprised|surprise
 defensive
 dominance
 challenging another dog
@@ -223,9 +236,9 @@ greeting its owner
 saying hello
 saying goodbye
 talking back
-communicating
-asking for help
-owner in danger
+communicating|communicate|communication|to talk|talking|talk|to be heard
+asking for help|help
+owner in danger|someone in trouble|timmy fell down the well
 someone fell
 child in the pool
 protecting the house
@@ -316,17 +329,82 @@ hammering
 string trimmer
 snowblower
 pool vacuum
-hot tub
 trampoline
 basketball bouncing
 soccer ball
 tennis ball
 frisbee player
 kids on bikes
-swing set
 sledding kids
-snowballs
-icicles falling
 acorns falling
-pinecones
-apples falling
+Aggression|aggressive|to attack|attack|fight|fighting
+Another animal|animal|animals|other animals|sees an animal|wild animal
+To scare someone away|scare people|to scare someone|to scare away intruders|scare off intruders
+To wake you up|wake you up|waking you up|wake up|to wake you
+For fun|fun|its fun
+Love|loves you
+Carolers|carol singers|christmas carolers
+Another dog|other dogs|sees another dog|a dog|dogs|seeing another dog
+Other dogs barking|another dog barking|barking dog|hears another dog
+Knock at the door|knocking|knock|someone knocking|knocking at the door
+Someone at the door|door|somebody at the door|visitors at the door|someones at the door
+Doorbell|doorbell ringing|ringing doorbell|ring doorbell
+Wants to go outside|needs to poop|has to poop|potty|bathroom|has to go to the bathroom|outside|go outside|to go outside|wants out|let me out|let out|needs to go out|needs to pee|needs to go potty|needs the bathroom
+Leash|wants to go for a walk|walkies
+Wants to play|play|playing|playtime|fetch|playful
+Intruder|robber|thief|robbery|break in|breaking in|home invasion|trespasser|trespassing|robbers
+Delivery truck|delivery|delivery man|delivery guy|amazon|package|packages
+UPS truck|ups|ups man
+FedEx truck|fedex
+Thunder|storm|storms
+Angry|mad
+Wants attention|attention|attention seeker|attention seeking
+You came home|owner|owner comes home|owner is home|owner home|someone came home|dad comes home|mom comes home
+Its own reflection|reflection
+Another dog on TV|dog on tv
+A leaf|leaf|leaves
+Someone walking by|person walking by|people walking by|people|person|human|humans|sees a person|walking by|someone walking past
+Its own tail|tail|chasing its tail
+Protecting its family|protect|protection|protecting|protecting owner|defend|to protect
+Guarding its yard|guard|guarding|guard the house|defending territory|marking territory
+Warning|warn|warn owner|alert|to warn you|to alert you
+Hurt|injury|injured|pain
+Left alone|alone|home alone
+Guests|new people|friend|friends|visitor
+Siren|police siren
+Smoke alarm|fire alarm|alarm
+Kids|children|a child
+Bicycle|bike|cyclist
+Garbage truck|trash truck|garbage man|bin men|bin man|bin lorry
+Mailman|mail|post|letter|letterbox|letters through the door|postie|mail man|postman|postal worker
+The moon|full moon
+Geese|goose
+Greeting|hello|say hello|saying hi|to say hi
+Happy|joy|joyful
+Thirsty|water|thirst
+Too hot|hot
+Too cold|cold
+Told to speak|speak|command|training|trained to
+Smell|scent|smells something
+Loud noise|sound|sounds|hears something|hearing something|noises
+Cat|sees a cat|cats
+Squirrel|sees a squirrel|squirrels
+Stuck|trapped|locked in
+Wants to come inside|let me in|wants in|to come in|come inside|let in
+Dinner time|dinner|breakfast|feeding time
+Car|truck|trucks
+School bus|bus
+Motorcycle|motorbike
+Trick-or-treaters|halloween
+Pizza delivery|pizza guy|pizza man
+Bad dream|nightmare|dream
+Old age|old
+Ghost|spirit|ghosts
+Nothing|just because|because it can|its a dog
+Hungry|wants food|feed me|starving|hunger
+Scared|frightened|afraid|scarred|fear
+Bored|board|boredom
+Fireworks|firework
+Excited|exited|excitement
+Lonely|loneliness
+Vacuum cleaner|robot vacuum|roomba

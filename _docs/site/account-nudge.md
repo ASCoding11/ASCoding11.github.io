@@ -46,8 +46,19 @@ leaderboards. Only the owner can write their node. Node format: `n` (name, 14 ch
 `x`/`z`/`h` (0, required by the rules), `ts`, `v` (1), `d` (`{key: value}`, the raw localStorage strings; `.`, `#`,
 `$`, `/`, `[`, `]` and `%` in a key are written as `%XX`, because Firebase keys can't hold them) and `t`
 (`{key: ms}`, when each key last changed; a key in `t` but not in `d` was deleted then). Values over 64 KB are
-skipped and the node is kept under about 200 KB (largest keys dropped first). Merging: on sign-in, and on load when
-already signed in, the node is read once and for each key the newer copy wins (ties keep the local one); a key this
+skipped and the node is kept under about 200 KB (old Trivium daily results go first, then the largest keys). Merging: on
+sign-in, and on load when already signed in, the node is read once and for each key the copy that is **further on** wins
+where that can be told (`far`: bests, ratings, coins, stars; add a new record there), else the newer one (ties keep the
+local one). A damaged copy never wins, and a different local copy about to be replaced is put in `sv:old` first
+(`shelve`; the last one per key).
+
+**Never lose progress:** a value that doesn't fit on this device is left alone (`SY.nofit`), never reported as deleted;
+more than three keys gone at once is read as cleared storage, not as deletions; the node is written by a transaction, so a
+page left open can't undo what another device saved; a failed first read is tried again after 30 s. The node is followed live while the page is open, so the save on the way out is one
+message. **One browser, several people:** at sign-out the person's saves are copied to `sv:left:<uid>` and `sv:meta` gets
+`out`; what changes after that is a guest's and goes to whoever signs in next, the rest is put aside and comes back with its
+owner (`leave`, `handOver`). With no room to put it aside the save is paused, so nothing crosses over.
+`_tests/saves.test.js` plays all of this with several pretend devices. In the merge, a key this
 browser changed while the script wasn't running (a game opened on its own) is noticed by a hash of each value kept
 at the last sync (localStorage `sv:meta`, `{u, t, h}`) and stamped with the current time; a key this browser has
 never synced for this account has no time, so the account's copy wins over it (a new device's random defaults can't

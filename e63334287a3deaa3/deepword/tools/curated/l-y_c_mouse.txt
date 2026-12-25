@@ -30,6 +30,7 @@ Smokey Bear
 Mama Bear
 Velveteen Rabbit
 Chuck E. Cheese
+Kuromi
 
 [gem]
 Fievel Mousekewitz
@@ -102,7 +103,7 @@ Poppy Eyebright
 Dusty Dogwood
 Lady Woodmouse
 Mr Apple
-Lilly
+Lilly|lillys purple plastic purse
 Owen
 Sheila Rae
 Julius
@@ -125,7 +126,7 @@ Mouse and Mole
 Posy
 Pip
 Celestine
-Hickory Dickory Dock mouse
+Hickory Dickory Dock mouse|hickory dickory dock
 King Mickey
 Peepiceek
 Margalo
@@ -199,15 +200,15 @@ Mrs Rabbit
 Lily Bobtail
 Barnabas
 Bucky O'Hare
-Jazz Jackrabbit
+Jazz Jackrabbit|jackrabbit
 Lori Jackrabbit
-Rabbids|rabbid
+Rabbids|rabbid|raving rabbids
 Rabbid Peach
 Rabbid Mario
 Miyamoto Usagi|usagi yojimbo
 Harvey
-Frank
-Tortoise and the Hare
+Frank|donnie darko frank|frank from donnie darko
+Tortoise and the Hare|the hare|hare
 Blackberry
 Dandelion
 Pipkin
@@ -223,9 +224,9 @@ Strawberry
 Buckthorn
 Hawkbit
 Uncle Wiggily
-Little Bunny Foo Foo
+Little Bunny Foo Foo|bunny foo foo
 Bunny Rabbit
-Ducky and Bunny
+Ducky and Bunny|duck and bunny
 E.B.|eb
 Mr Herriman
 Bunnymund|e aster bunnymund
@@ -246,7 +247,7 @@ Molang
 Usahana
 Marron Cream
 Brer Bear
-Ted
+Ted|ted 2
 Big Ted
 Little Ted
 Humphrey B Bear
@@ -255,14 +256,14 @@ Bamse
 Colargol|barnaby the bear
 Little Polar Bear|lars
 Brown Bear Brown Bear
-Gentle Ben
+Gentle Ben|ben
 Kuma
 Monokuma
 Korilakkuma
 Gloomy Bear
 Brown Line Friends|brown
 Mor'du
-Queen Elinor bear|elinor
+Queen Elinor bear|elinor|queen elinor|meridas mom
 Tug
 Aunt Lucy
 Uncle Pastuzo
@@ -275,7 +276,7 @@ Beary Barrington
 Teddi Barra
 Bubi Bear
 Square Bear
-Vincent
+Vincent|vincent from over the hedge
 Polar
 Withered Freddy
 Funtime Freddy
@@ -306,7 +307,7 @@ Gummibar|gummy bear song
 Mishka
 Fuzzy Wuzzy
 Lotso Huggin Bear|lots-o-huggin bear
-Kit Cloudkicker
+Kit Cloudkicker|kit
 Rebecca Cunningham
 Molly Cunningham
 Freddy
@@ -327,7 +328,7 @@ Too-Tall Grizzly
 Cousin Fred
 Lizzy Bruin
 Queenie McBear
-Skippy Bunny|skippy
+Skippy Bunny|skippy|skippy rabbit
 Tagalong
 Lulubelle
 Lumpjaw
@@ -373,3 +374,85 @@ Viera
 Tilo
 Quill
 Sexton Mouse
+Kuromi
+Algernon|algernon from flowers for algernon|flowers for algernon
+Reader Rabbit
+Crusader Rabbit
+Captain Carrot
+Vibri
+Big Buck Bunny
+Bing|bing bunny
+Daddy Rabbit
+Mummy Rabbit
+Bionic Bunny
+Mouse King|the mouse king
+Mouse from The Lion and the Mouse|the lion and the mouse|lion and the mouse
+Bear from We're Going on a Bear Hunt|going on a bear hunt|bear hunt
+Mr. Bean's Teddy|mr bean teddy|teddy from mr bean
+Coca-Cola Polar Bear|coca cola bear|coca cola polar bears|coca cola bears|coke bear|coke polar bear
+Bobby BearHug|bobby bear hug|bobby bearhug
+Hoppy Hopscotch
+Bark the Polar Bear|bark
+Molten Freddy
+Nightmare Bonnie
+Rockstar Bonnie
+Glamrock Bonnie
+Special Agent Oso|oso|agent oso
+Blubber Bear|blubber
+Breezly
+Blabber Mouse
+Mushmouse
+Yin
+Yang
+Bugs Bunny|bugs
+Jerry|jerry from tom and jerry|tom and jerry jerry
+Yogi Bear|yogi
+Rabbit|rabbit from winnie the pooh
+Fievel Mousekewitz|feivel|fival|fivel
+Speedy Gonzales|speedy gonzalez
+Jaq|jaq and gus|jack from cinderella|jac
+Miss Bianca|bianca|bernard and bianca
+Basil|the great mouse detective|great mouse detective
+Pinky|pinky and the brain
+Maisy|maisy mouse
+Despereaux|the tale of despereaux|desperaux|despero
+Ralph S. Mouse|ralph|the mouse and the motorcycle|mouse and the motorcycle|ralph mouse
+Oswald the Lucky Rabbit|oswald|oswald rabbit
+Snowball|snowball from secret life of pets|snowball the bunny
+Ruby|max and ruby
+Buster Baxter|buster
+Cream the Rabbit|cream
+Pudsey Bear|pudsey
+Rupert Bear|rupert
+Lotso|lotso bear|lots o bear
+Iorek Byrnison|iorek|the golden compass bear
+Panda|panda bear|panda from we bare bears
+Banjo|banjo kazooie
+Gummi Bear|gummy bear|gummy bears
+Peppy Hare|peppy
+Ricochet Rabbit|ricochet
+Rabbit of Caerbannog|killer rabbit of caerbannog
+Tibbers|annies bear
+Gadget Hackwrench|gadget
+Timothy Q. Mouse|timothy|timothy mouse|dumbos mouse|the mouse from dumbo
+Edward Tulane|the miraculous journey of edward tulane
+Little Nutbrown Hare|guess how much i love you
+Brother Bear|brother berenstain|berenstain bears|the berenstain bears|berenstein bears
+Mama Bear|mama berenstain
+ShellieMay|shelly may
+Humphrey the Bear|humphrey
+Anais Watterson|anais
+Geronimo Stilton|stilton|geronimo|jeronimo stilton
+Town Mouse|city mouse
+Mortimer Mouse|mortimer
+Tanya Mousekewitz|tanya
+Lola Bunny|lola
+Hair Bear|help its the hair bear bunch
+Mickey Mouse|steamboat willie
+Corduroy|cordoroy|corderoy|cordaroy
+Velveteen Rabbit|the velvet rabbit|velvet rabbit
+Winnie the Pooh|winny the poo|winnie
+Reepicheep|repicheep|reapacheep
+Thumper|thumper from bambi
+White Rabbit|alice in wonderland rabbit|the rabbit from alice in wonderland
+Mouse|if you give a mouse a cookie

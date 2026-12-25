@@ -470,7 +470,7 @@ Boston terrier
 Bull terrier|english bull terrier
 Bullmastiff
 Cane corso
-Cavalier King Charles spaniel|king charles spaniel|cavalier spaniel
+Cavalier King Charles spaniel|king charles spaniel|cavalier spaniel|cavalier king charles|king charles|king charles cavalier
 Chow chow|chow
 Cockapoo
 Coonhound
@@ -3122,3 +3122,10 @@ Dzo|dso
 lugworm|lug
 botfly|bot
 Chihuahua|chi
+king prawn|king shrimp
+king salmon|alaskan king salmon
+king cobra|king cobra snake
+King baboon spider|king spider|king baboon
+kinglet|kinglet bird
+king penguin|king penquin|king pinguin
+king crab|king crabs
