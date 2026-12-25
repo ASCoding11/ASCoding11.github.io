@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.28', title: 'Prompted reads a college\'s essay page better', kind: 'fix',
+     tags: ['Prompted'], items: [
+      'Paste a whole page into Prompted: it finds word limits written in words, limits set for a whole group, and lists of short questions',
+      'Menus and page text go to the end of the list, unchecked, so only the real prompts get added']},
     {date: '2026-12-25', version: '2.233.27', title: 'The Docket spots mixed-up times', kind: 'fix',
      tags: ['Docket'], items: [
       'Mix up the start and end of an activity and the Docket tells you it runs into the next day, instead of quietly blocking your whole evening.',
