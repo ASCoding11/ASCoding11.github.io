@@ -325,7 +325,7 @@
     bigSwing: { dur: 0.95, hit: [0.36, 0.5], clip: 'bigSwing', c0: 0.08, c1: 1.1, mask: 'full', hand: 'r', two: true, in: 0.2, out: 0.25 },
     stab: { dur: 0.48, hit: [0.14, 0.22], clip: 'cross', c0: 0.12, c1: 0.9, mask: 'strike', hand: 'r', hips: 0.4, thrust: true, in: 0.05 },
     _throw: { dur: 1, clip: 'throw', mask: 'strike', hips: 0.4, in: 0.1, out: 0.2 },
-    _cast: { dur: 0.6, clip: 'throw', c0: 0.4, c1: 1, mask: 'strike', hips: 0.4, in: 0.06, out: 0.22 },   // the same throw with the arm already back
+    _cast: { dur: 0.6, clip: 'throw', c0: 0.4, c1: 1, mask: 'upper', hips: 0.4, in: 0.1, out: 0.24 },   // the same throw with the arm already back
     dodge: { dur: 0.42, clip: 'dodge', clipL: 'dodgeL', c0: 0.1, c1: 1.1, mask: 'full', keepWeapon: true, fit: true, in: 0.06, out: 0.12 },
     roll: { dur: 0.62, clip: 'roll', c0: 0.05, c1: 1.2, mask: 'full', fit: true, in: 0.05, out: 0.1 },
     jump: { dur: 0.5, hold: true, proc: 'jump', clip: 'leap', keepWeapon: true, in: 0.06 },
