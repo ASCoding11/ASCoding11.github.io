@@ -2062,3 +2062,9 @@ sits under Aim: it lay under Nade, so planting a charge could throw a grenade. T
 skipped where two would lie over each other.
 Switching language changes the words on the screen at once, in a versus game too (`MP.relang`). `tests/phone.js buttons`
 looks at the buttons on ten phone shapes in both languages, and at the size of the map's words.
+
+**Two tabs (December 2026).** `MO.store()` reads what is stored before it writes. A mission finished in the other tab stays
+finished, with the better score and time of the two, and the other tab's checkpoint stays unless this tab has made or used
+one of its own since it last wrote. Settings are the last writer's. Reset the story writes when it was (`rst`, a new
+field older saves lack) and merges nothing (`MO.store(true)`); a tab from before it drops what it still holds. Never
+hand `MO.store` itself to an event listener: the event would be its first argument.
