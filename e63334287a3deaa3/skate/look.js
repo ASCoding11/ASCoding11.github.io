@@ -24,10 +24,10 @@ const vec = (a) => `vec3(${a.map((v) => v.toFixed(4)).join(', ')})`, hex = (s) =
 // dir: towards the sun. sunK: how strong; zen: the sky overhead; hor, hor2: its edge towards the sun and away from it; glow round the sun; gnd: what the ground throws back
 // up; haze per metre; cloud 0..1; ex exposure; warm, cool: the tint of the bright and the dark parts of the picture; con, sat: contrast, colour
 const LIGHT = CG.LIGHT = {
-  school: { dir: [-0.66, 0.37, -0.62], sunC: '#ffd3a6', sunK: 7.4, zen: '#4a7dc0', hor: '#ffdcb4', hor2: '#c9d3dd', glow: '#ffab66', gnd: '#77695c', skyK: 1.45, haze: 0.0036, cloud: 0.44, cloudC: '#fff0dc', ex: 0.44, warm: '#fff8ee', cool: '#f0f4ff', con: 1.07, sat: 1.0 },
-  plaza: { dir: [0.90, 0.29, 0.33], sunC: '#ffc392', sunK: 7.0, zen: '#4a6eae', hor: '#ffcaa0', hor2: '#b4bfd4', glow: '#ff9a5a', gnd: '#6f6463', skyK: 1.35, haze: 0.0034, cloud: 0.52, cloudC: '#ffe0ca', ex: 0.50, warm: '#fff5ea', cool: '#ecf1ff', con: 1.08, sat: 0.98 },
+  school: { dir: [-0.66, 0.37, -0.62], sunC: '#ffd3a6', sunK: 7.4, zen: '#5487c4', hor: '#ffdfba', hor2: '#ccd5dd', glow: '#ffb06c', gnd: '#776c60', skyK: 1.65, haze: 0.0036, cloud: 0.44, cloudC: '#fff0dc', ex: 0.44, warm: '#fff8ee', cool: '#f0f4ff', con: 1.07, sat: 1.0 },
+  plaza: { dir: [0.90, 0.29, 0.33], sunC: '#ffc392', sunK: 7.0, zen: '#5a80b2', hor: '#ffd0a4', hor2: '#c3cbd2', glow: '#ffa05c', gnd: '#756b60', skyK: 1.6, haze: 0.0034, cloud: 0.52, cloudC: '#ffe4cf', ex: 0.47, warm: '#fff8ec', cool: '#f3f5f8', con: 1.07, sat: 0.94 },
   bay: { dir: [0.42, 0.80, -0.36], sunC: '#ffe8c8', sunK: 6.6, zen: '#5f8ccc', hor: '#e6e2d8', hor2: '#d3dbe2', glow: '#ffd9a8', gnd: '#6b6257', skyK: 1.5, haze: 0.0040, cloud: 0.3, cloudC: '#ffffff', ex: 0.62, warm: '#fff8ec', cool: '#ecf3f5', con: 1.06, sat: 0.97 },
-  park: { dir: [-0.70, 0.44, 0.56], sunC: '#ffe2bf', sunK: 7.0, zen: '#3d7ac4', hor: '#e9e6dc', hor2: '#c3d6e4', glow: '#ffd7a4', gnd: '#75716a', skyK: 1.5, haze: 0.0024, cloud: 0.45, cloudC: '#fffaf2', ex: 0.38, warm: '#fffaf2', cool: '#eef4ff', con: 1.07, sat: 1.0 }
+  park: { dir: [-0.70, 0.44, 0.56], sunC: '#ffe2bf', sunK: 7.0, zen: '#4683c6', hor: '#ebe8df', hor2: '#c8d9e5', glow: '#ffd9a8', gnd: '#75716a', skyK: 1.7, haze: 0.0024, cloud: 0.45, cloudC: '#fffaf2', ex: 0.38, warm: '#fffaf2', cool: '#eef4ff', con: 1.07, sat: 1.0 }
 };
 LIGHT.lesson = Object.assign({}, LIGHT.park, { cloud: 0.35 });
 // a few plain colours for the dust, the maps in the menus and the like
