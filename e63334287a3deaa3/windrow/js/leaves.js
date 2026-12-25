@@ -228,10 +228,10 @@
     litter.position.set(X0 + GW * CELL / 2, 0.016, Z0 + GH * CELL / 2); litter.receiveShadow = true; litter.renderOrder = 1; scene.add(litter);
     function litterUpdate(dt, all) {
       litterT += dt; if (!all && (!litterDirty || litterT < 0.2)) return; litterT = 0;
-      var moving = false;
+      var moving = false, changed = false;
       for (var c = GW, o = GW * 4 + 1, end = cnt.length - GW; c < end; c++, o += 4) { var want = (cnt[c] * 2 + cnt[c - 1] + cnt[c + 1] + cnt[c - GW] + cnt[c + GW]) * 70; if (want > 255) want = 255; var have = lit[o]; if (have === want) continue;
-        if (all) have = want; else if (have < want) have = Math.min(want, have + 70); else { have = Math.max(want, have - 30); } lit[o] = have; if (have !== want) moving = true; }
-      litterDirty = moving; litTex.needsUpdate = true;
+        if (all) have = want; else if (have < want) have = Math.min(want, have + 70); else { have = Math.max(want, have - 30); } lit[o] = have; changed = true; if (have !== want) moving = true; }
+      litterDirty = moving; if (changed) litTex.needsUpdate = true;   // (the sheet is only sent to the graphics card when it differs)
     }
 
     function write(i, s) {

@@ -119,6 +119,15 @@ green fingertips and palms, a red cuff and a leaf sewn on the back: keep them pl
 tan leather pair with knuckles and seams looked like bare, scarred hands), in two poses (open, and closed round a
 handle; `hold` puts a closed hand on a handle and leads its sleeve to the elbow).
 
+**Loading and speed (December 2026).** The gloves are the one shape that takes long to work out and is not on the title,
+so `hand()` in `hands.js` hands out an empty geometry (with every attribute a glove has, so the shaders built under the
+title fit) and `WR.fillHands` fills it: one a timer tick once the title is drawing, all that are left in `resume()`, and
+in `locker.js` before it dresses a glove. Anything new that reads a glove's vertices must call `WR.fillHands()` first.
+Under 20 pictures a second `frame` in `game.js` runs `update` two or three times a picture (0.05 s at most each, 0.15 s
+in all), so walking, leaves and the clock keep their speed; at 20 and over nothing is different. While a menu is up over
+the game `AutoRes.hold(true)` stops `autores.js` judging the undrawn frames. The litter sheet's texture is sent to the
+graphics card only when it changed. `renderer.debug.checkShaderErrors` is on only on localhost.
+
 **Fine or plain:** `WR.fine` is decided once, when the page opens: false on phones and on Low, which get plainer
 shapes (about half as many triangles), so a change of graphics shows its shapes the next time the game opens. If a
 computer takes the graphics card away and gives it back, `WR.surf.redo` draws the pictures again. The blower shows
