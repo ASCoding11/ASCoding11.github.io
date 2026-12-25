@@ -273,8 +273,9 @@
   // entry without that time was here before: the game has written over it since, or an older page wrote it. Whatever the game
   // writes while the page is still looking waits its turn, or the time would be gone before the others have seen it.
   // When the room turned out to be full it fails with an error that has full: true, and the entry is on its way out again.
+  // `live` is how old an entry may be in the game's own count; both counts have to see the same players.
   var LOOK_MS = 4000, JOIN_MS = 9000;      // no answer in this time: in. The games give up on a join after 10 s
-  function enter(refs, uid, node, max, now) {
+  function enter(refs, uid, node, max, now, live) {
     var me = refs.me, set = me.set, update = me.update, line = [], t0 = Date.now(), v = { sa: { '.sv': 'timestamp' } };
     function wait(f) { return function () { var a = arguments; return new Promise(function (res) { line.push(function () { res(f.apply(me, a)); }); }); }; }
     function free(full) {
@@ -287,11 +288,12 @@
       var all = (s && s.val()) || {}, at = (isObj(all[uid]) && all[uid].sa) || Infinity, t = now + Date.now() - t0;
       return Object.keys(all).filter(function (k) {
         var o = all[k];
-        return k !== uid && isObj(o) && !o.bye && t - (+o.ts || 0) < SEEN_MS && (!o.sa || o.sa < at || (o.sa === at && k < uid));
+        return k !== uid && isObj(o) && !o.bye && t - (+o.ts || 0) < (live || SEEN_MS) && (!o.sa || o.sa < at || (o.sa === at && k < uid));
       }).length >= max;
     }
     Object.keys(node).forEach(function (k) { v[k] = node[k]; });
     var sent = me.set(v);
+    var gone = me.onDisconnect().remove(); if (gone) gone.catch(function () {});      // the page may close while it is still looking
     me.set = wait(set); me.update = wait(update);
     return sent.then(function () {
       // no answer to the second look: in, as the first count said

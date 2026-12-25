@@ -374,8 +374,8 @@ function seats(all = {}) {
       all[uid] = o;
     };
     p.me = { set: v => { v = copy(v); return turn(() => put(v, {})); }, update: v => { v = copy(v); return turn(() => put(v, all[uid])); },
-      remove: () => turn(() => { delete all[uid]; }), on() {}, off() {}, onDisconnect: () => ({ cancel() {}, remove() {} }) };
-    p.join = () => { p.done = G.NetKeep.enter({ me: p.me, players: { once: () => turn(() => { const v = copy(all); return { val: () => v }; }) } }, uid, { ...base(), n: uid, ts: T }, max, T)
+      remove: () => turn(() => { delete all[uid]; }), on() {}, off() {}, onDisconnect: () => ({ cancel() { p.swept = false; }, remove() { p.swept = true; } }) };
+    p.join = live => { p.done = G.NetKeep.enter({ me: p.me, players: { once: () => turn(() => { const v = copy(all); return { val: () => v }; }) } }, uid, { ...base(), n: uid, ts: T }, max, T, live)
       .then(() => { p.full = false; }, e => { p.full = e.full || e; }); return p; };
     p.go = async () => { const f = p.line.shift(); if (f) f(); await answers(); };
     w.pages.push(p); return p;
@@ -412,6 +412,17 @@ test('joining: whoever is gone doesn\'t take a seat, and an entry without the ti
   for (const [more, full] of [[{ bye: 1 }, false], [{ ts: 1e6 - 60000 }, false], [{}, true], [{ sa: 5 }, true], [{ sa: 2e6 }, false]]) {
     const w = seats(here(4, more)), a = w.page('a', 4).join(); await w.settle(); assert.equal(a.full, full, JSON.stringify(more));
   }
+});
+
+test('joining: a seat is free as soon as the game itself says so', async () => {
+  const old = () => ({ ...here(2), gone: { ...base(), ts: 1e6 - 8000 } });
+  let w = seats(old()), p = w.page('p', 3).join(7000); await w.settle(); await p.done; assert.equal(p.full, false, 'refused a free seat');
+  w = seats(old()); p = w.page('p', 3).join(9000); await w.settle(); await p.done; assert.equal(p.full, true, 'took a seat somebody has');
+});
+
+test('joining: a page that closes while it is still looking leaves nobody behind', async () => {
+  const w = seats(here(1)), p = w.page('p', 4).join(); await p.go();
+  assert.ok(p.line.length && p.full === undefined, 'done looking already'); assert.equal(p.swept, true, 'its entry would stay in the room');
 });
 
 test('joining: what the game writes in the meantime goes out afterwards, in order', async () => {

@@ -7218,7 +7218,7 @@ const Net={
     this.j=Math.round(this.now());this.evSeq=this.j;this.joinedAt=this.heard=performance.now();this.lastTick=this.awayT=0;
     online=true;practice=false;MS=null;
     const s0=this.stateOf();
-    try{await (window.NetKeep&&NetKeep.enter?NetKeep.enter(this.refs,this.uid,s0,MAX_ROOM,this.now()):this.refs.me.set(s0))}
+    try{await (window.NetKeep&&NetKeep.enter?NetKeep.enter(this.refs,this.uid,s0,MAX_ROOM,this.now(),LIVE_MS):this.refs.me.set(s0))}
     catch(e){online=false;this.refs=null;throw new Error(e.full?'That room is full ('+MAX_ROOM+' players). Pick another code.':'The database rules blocked the game. They need to allow rooms/dz-… the same way they allow the other games’ rooms.')}
     for(const k in s0)if(k!=='ts')this.lastSent[k]=JSON.stringify(s0[k]);
     this.refs.me.onDisconnect().remove();

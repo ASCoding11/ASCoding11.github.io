@@ -951,7 +951,7 @@ const Net={
     this.room=room;this.isPublic=!!isPublic;this.others.clear();this.rsStr='';
     this.refs={players:roomRef.child('players'),me:roomRef.child('players/'+this.uid)};
     this.j=Math.round(this.now());
-    try{await withTimeout(window.NetKeep&&NetKeep.enter?NetKeep.enter(this.refs,this.uid,this.base(),MAX_ROOM,this.now()):this.refs.me.set(this.base()),10000,NET_BLOCKED)}
+    try{await withTimeout(window.NetKeep&&NetKeep.enter?NetKeep.enter(this.refs,this.uid,this.base(),MAX_ROOM,this.now(),LIVE_MS):this.refs.me.set(this.base()),10000,NET_BLOCKED)}
     catch(e){this.refs=null;throw new Error(e.full?'That room is full ('+MAX_ROOM+' players). Try another code.':e.message===NET_BLOCKED?NET_BLOCKED:'The database rules blocked the game ('+(e.code||e.message||'permission denied')+'). They need to allow rooms/'+PREFIX+'-… the same way they allow Rumble Karts rooms.')}
     this.ackT=performance.now();
     if (window.NetKeep) this.refs.keep = NetKeep.hold(this.refs.me); else this.refs.me.onDisconnect().remove();
