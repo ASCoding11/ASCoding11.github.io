@@ -370,6 +370,7 @@
   function findPrompt() {
     var best = null, i, d;
     if (state.bagFill > 0.01) for (i = 0; i < WR.BINS.length; i++) { var b = WR.BINS[i]; d = Math.hypot(b.x - p.x, b.z - p.z); if (d < BIN_R && (!best || d < best.d)) best = { type: 'bin', i: i, d: d, ok: true, text: T('Empty your sack') }; }
+    var bin = best;
     for (i = 0; i < WR.GATES.length; i++) { var g = WR.GATES[i], a = A[g.area]; if (isOpen(g.area)) continue; d = Math.hypot(g.x - p.x, g.z - p.z); if (d > (g.reach || 3.6) || (best && best.d < d)) continue;
       // a gate that opens by itself when another area is cleared: its own words, or the usual ones
       if (g.text || OPENER[g.area] != null) { best = { type: 'gate', d: d, ok: false, text: g.text ? T(g.text) : T('Clear every leaf in {a} and this gate opens', { a: T(A[OPENER[g.area]].name) }) }; continue; }
@@ -383,6 +384,8 @@
     // the story's own things to use: [{ id, x, z, r, text, ok, act(ctx), hold (seconds to hold Use) }]
     if (PLAN.prompts) { var list = PLAN.prompts(ctx) || []; for (i = 0; i < list.length; i++) { var q = list[i]; d = Math.hypot(q.x - p.x, q.z - p.z);
       if (d < (q.r || 2.5) && (!best || d < best.d)) best = { type: 'plan', id: q.id, d: d, ok: q.ok !== false, text: q.text, act: q.act, hold: q.hold || 0 }; } }
+    // on touch the one button has to do something if it can: a gate that is only telling you its price never hides a bin in reach
+    if (touchUI && bin && best && best.type === 'gate' && !best.ok) return bin;
     return best;
   }
   function interact() {
@@ -561,7 +564,7 @@
   function open(id) {
     if (playing()) { save(); keys.clear(); mouseUse = touchUse = false; if (document.pointerLockElement) { wasLocked = false; document.exitPointerLock(); } }
     ov.push(id); showOv(); Au.click();
-    if (id === 'journal') renderJournal(); if (id === 'settings') fillSettings(); if (id === 'stories') renderStories();
+    if (id === 'journal') { shedOrder = []; renderJournal(); } if (id === 'settings') fillSettings(); if (id === 'stories') renderStories();
     Au.frame && Au.ready && Au.frame(0.016, 0, false, false, 0);
   }
   function closeTop() {
@@ -635,7 +638,7 @@
     location.reload();
   });
   // journal: the map, the gardens and the shed
-  var tab = 'shed';
+  var tab = 'shed', shedOrder = [];   // shedOrder: the shed's list as it stood when it was opened (touch)
   // the shed shows what is useful now: three things at first, more as tools and gardens arrive
   function shedShows(u) {
     if (u.show) return !!u.show(state, isOpen);   // a story's own upgrade decides
@@ -649,6 +652,7 @@
     Array.prototype.forEach.call(document.querySelectorAll('.tabs .btn'), function (b) { b.classList.toggle('on', b.dataset.tab === tab); b.hidden = !maps; });
     $('jBody').classList.toggle('solo', !maps); $('jNote').hidden = !maps; $('jTitle').hidden = maps;
     $('jPurse').textContent = Math.floor(state.acorns) + ' ' + T('acorns');
+    if (touchUI && innerWidth <= 400) $('jPurse').innerHTML = $('hAcorns').querySelector('svg').outerHTML + Math.floor(state.acorns);   // a narrow phone: the acorn itself, so Close fits on the line
     var h = '', side = $('jSide'); side.setAttribute('data-noi18n', '');
     if (tab === 'areas') {
       WR.ORDER.forEach(function (i) {
@@ -661,7 +665,10 @@
       });
     } else {
       // cheapest next purchase first, things already at their best last
-      UP.filter(shedShows).sort(function (x, y) { var cx = (state.up[x.id] || 0) >= x.costs.length ? 1e9 : x.costs[state.up[x.id] || 0], cy = (state.up[y.id] || 0) >= y.costs.length ? 1e9 : y.costs[state.up[y.id] || 0]; return cx - cy; }).forEach(function (u) {
+      var shedList = UP.filter(shedShows).sort(function (x, y) { var cx = (state.up[x.id] || 0) >= x.costs.length ? 1e9 : x.costs[state.up[x.id] || 0], cy = (state.up[y.id] || 0) >= y.costs.length ? 1e9 : y.costs[state.up[y.id] || 0]; return cx - cy; });
+      // on touch the list keeps its order while it is open, so a second tap in the same place buys the same thing; new lines join at the end
+      if (touchUI) { shedList.forEach(function (u) { if (shedOrder.indexOf(u.id) < 0) shedOrder.push(u.id); }); shedList.sort(function (x, y) { return shedOrder.indexOf(x.id) - shedOrder.indexOf(y.id); }); }
+      shedList.forEach(function (u) {
         var lv = state.up[u.id] || 0, max = u.costs.length, lockd = u.needs && !state.up[u.needs];
         h += '<div class="item"><div class="tx"><b>' + T(u.name) + (max > 1 ? pips(lv, max) : '') + '</b><small>' + T(u.text) + '</small></div>';
         h += lv >= max ? '<small class="done">✓ ' + T(max > 1 ? 'Best' : 'Owned') + '</small>' : '<button class="btn sm buy" data-buy="' + u.id + '"' + (lockd || state.acorns < u.costs[lv] ? ' disabled' : '') + '>' + u.costs[lv] + '</button>';
@@ -685,12 +692,19 @@
     WR.CHUTES.forEach(function (ch) { if (ch.kind === 'net') { g.fillStyle = '#6f4a2a'; g.fillRect(X(ch.x) - 8, Z(ch.z) - 8, 16, 16); g.fillStyle = '#e8dfc6'; g.fillRect(X(ch.x) - 5, Z(ch.z) - 5, 10, 10); return; }
       g.fillStyle = '#e0b53a'; g.fillRect(X(ch.x) - 8, Z(ch.z) - 8, 16, 16); g.fillStyle = '#17130f'; g.fillRect(X(ch.x) - 5, Z(ch.z) - 5, 10, 10); });
     WR.BINS.forEach(function (b) { g.fillStyle = '#6f4a2a'; g.fillRect(X(b.x) - 7, Z(b.z) - 7, 14, 14); g.fillStyle = '#e2572f'; g.beginPath(); g.moveTo(X(b.x), Z(b.z) - 20); g.lineTo(X(b.x) + 13, Z(b.z) - 14); g.lineTo(X(b.x), Z(b.z) - 8); g.fill(); g.fillRect(X(b.x) - 1, Z(b.z) - 20, 2, 16); });
-    g.textAlign = 'center'; g.font = '800 17px Nunito, sans-serif';
+    // a phone shows the map small: bigger names there, so they read at about 11 px
+    var fs = touchUI && c.clientWidth ? Math.max(17, Math.min(28, Math.round(11 * c.width / c.clientWidth))) : 17;
+    g.textAlign = 'center'; g.font = '800 ' + fs + 'px Nunito, sans-serif';
     A.forEach(function (a, i) {
       var cx = X((a.x0 + a.x1) / 2), cz = Z((a.z0 + a.z1) / 2);
       if (!isOpen(i)) { g.fillStyle = 'rgba(40,32,20,.55)'; g.fillRect(X(a.x0) + 3, Z(a.z0) + 3, (a.x1 - a.x0) * S - 6, (a.z1 - a.z0) * S - 6); }
-      var label = T(a.name), sub = isOpen(i) ? (state.done[i] ? '✓ 100%' : Math.floor(leaves.share(i) * 100) + '%') : T('Locked') + ' · ' + a.cost, w = Math.max(g.measureText(label).width, g.measureText(sub).width) + 16;
-      g.fillStyle = 'rgba(246,236,212,.9)'; g.fillRect(cx - w / 2, cz - 24, w, 46); g.fillStyle = '#2e2416'; g.fillText(label, cx, cz - 5); g.fillStyle = state.done[i] ? '#3f6b52' : '#c4552d'; g.fillText(sub, cx, cz + 15);
+      var label = T(a.name), sub = isOpen(i) ? (state.done[i] ? '✓ 100%' : Math.floor(leaves.share(i) * 100) + '%') : T('Locked') + ' · ' + a.cost, ls = [label], aw = (a.x1 - a.x0) * S - 6, fz = fs, w = 0, k;
+      function wide() { w = g.measureText(sub).width; ls.forEach(function (t) { w = Math.max(w, g.measureText(t).width); }); w += 16; return w > aw; }
+      // the bigger names on a phone go on two lines, then get smaller, before they reach into the next garden
+      if (wide() && fs > 17) { var mid = -1; for (k = 0; k < label.length; k++) if (label[k] === ' ' && (mid < 0 || Math.abs(k - label.length / 2) < Math.abs(mid - label.length / 2))) mid = k;
+        if (mid > 0) ls = [label.slice(0, mid), label.slice(mid + 1)]; while (wide() && fz > 21) g.font = '800 ' + --fz + 'px Nunito, sans-serif'; cx = Math.max(w / 2, Math.min(c.width - w / 2, cx)); }
+      var fk = fz / 17, o = (ls.length - 1) * 10;
+      g.fillStyle = 'rgba(246,236,212,.9)'; g.fillRect(cx - w / 2, cz - (24 + o) * fk, w, (46 + o * 2) * fk); g.fillStyle = '#2e2416'; for (k = 0; k < ls.length; k++) g.fillText(ls[k], cx, cz + (k * 20 - 5 - o) * fk); g.fillStyle = state.done[i] ? '#3f6b52' : '#c4552d'; g.fillText(sub, cx, cz + (15 + o) * fk); if (fz !== fs) g.font = '800 ' + fs + 'px Nunito, sans-serif';
     });
     g.save(); g.translate(X(p.x), Z(p.z)); g.rotate(-p.yaw); g.fillStyle = '#fff'; g.strokeStyle = '#1d3b6a'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, -13); g.lineTo(9, 10); g.lineTo(0, 5); g.lineTo(-9, 10); g.closePath(); g.fill(); g.stroke(); g.restore();
   }
