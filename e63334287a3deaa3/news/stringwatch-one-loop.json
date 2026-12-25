@@ -1,0 +1,15 @@
+{
+  "kind": "fix",
+  "title": "Stringwatch stays smooth after a break",
+  "tags": [
+    "Stringwatch"
+  ],
+  "items": [
+    "Leaving the game and coming back no longer makes it slower each time. Your phone stays cooler too, as nothing is drawn twice."
+  ],
+  "es": {
+    "Stringwatch stays smooth after a break": "Stringwatch sigue fluido después de una pausa",
+    "Stringwatch": "Stringwatch",
+    "Leaving the game and coming back no longer makes it slower each time. Your phone stays cooler too, as nothing is drawn twice.": "Salir del juego y volver ya no lo hace más lento cada vez. Tu teléfono también se calienta menos, porque nada se dibuja dos veces."
+  }
+}
