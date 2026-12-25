@@ -13,7 +13,7 @@ const playDaily = async t => {
 // opens the page again as a new visitor with Firebase out of reach: no script at all ('gone'), or one whose sign-in ends as `signIn` says
 // (`stay`: still signed in, and `signIn` is code to run after the script)
 const without = async (t, signIn, stay) => {
-  await t.page.route(/gstatic\.com\/firebasejs/, r => (signIn === 'gone' ? r.abort() : /firebase-app-/.test(r.request().url()) ? r.fulfill({ contentType: 'text/javascript', body: stay ? `${t.db.script()};${signIn};` : `localStorage.removeItem('__uid');${t.db.script()};firebase.auth().signInAnonymously = () => ${signIn};` }) : r.fallback()));
+  await t.page.route(/gstatic\.com\/firebasejs/, r => (signIn === 'gone' ? r.abort() : /firebase-app-/.test(r.request().url()) ? r.fulfill({ contentType: 'text/javascript', body: stay ? `${t.db.script()};${signIn};` : `localStorage.removeItem('__uid');${t.db.script()};window.__real = firebase.auth().signInAnonymously;firebase.auth().signInAnonymously = () => ${signIn};` }) : r.fallback()));
   await t.load(true); await t.run(3500);
 };
 const host = async t => {
@@ -29,6 +29,7 @@ export default {
     'the Daily can be played and is saved': async t => { await t.run(500); t.need(await shown(t, '#landing'), 'no start screen'); t.same(await notice(t), '', 'the notice when all is well'); await playDaily(t); },
     'the Daily can be played when Firebase is blocked': async t => {
       await without(t, 'gone'); t.need(await shown(t, '#landing'), 'no start screen');
+      await t.eval(() => { document.querySelector('#joinCode').value = 'ABCDE'; document.querySelector('#joinName').value = 'Ann'; }); await t.press('#joinForm button'); t.check(/reload this page/.test(await t.text('#joinMsg')), 'Join did not say to reload');
       t.check(/Daily Challenge still works/.test(await notice(t)), 'nothing says the class games are out and the Daily is not'); await playDaily(t);
       await t.press('#dBack'); t.check(await shown(t, '#landing') && /class games/.test(await notice(t)), 'back on the start screen, the reason is gone');
     },
@@ -41,6 +42,14 @@ export default {
       const code = await host(t); await t.load(true); await t.run(500); t.need(await shown(t, '#game'), 'the class game did not open again');
       t.url += '?mode=daily'; await t.load(); await t.run(3500); t.check(await shown(t, '#dailyView') && !(await shown(t, '#game')), 'the Daily link did not open the Daily');
       await t.press('#dBack'); await t.run(500); t.check(await shown(t, '#game'), 'closing the Daily did not go back to the class game'); t.same([await notice(t), await t.eval(() => localStorage['hce.code'])], ['', code], 'the notice and the saved game');
+    },
+    'a class game opens by itself when the lookup works again': async t => {
+      await host(t); await without(t, '{ const c = firebase.firestore().collection; let n = 0; firebase.firestore().collection = p => (n++ ? c(p) : { doc: () => ({ get: () => Promise.reject(new Error("offline")) }) }); }', true);
+      t.check(await shown(t, '#landing') && /keeps trying/.test(await notice(t)), 'nothing says it keeps trying'); await t.run(3000); t.check(await shown(t, '#game'), 'the class game did not open by itself'); t.same(await notice(t), '', 'the notice over the class game');
+    },
+    'a first sign-in that fails late says nothing once connected': async t => {
+      await without(t, '(window.__n = (window.__n || 0) + 1) > 1 ? __real() : new Promise((_, no) => setTimeout(() => no(new Error("late")), 6000))'); await t.eval(() => dispatchEvent(new Event('online'))); await t.run(1000);
+      t.same(await notice(t), '', 'the notice once connected'); await t.run(4000); t.same(await notice(t), '', 'the notice after the first try failed');
     },
     'a class game that can not be looked up is kept, one that is gone is not': async t => {
       const code = await host(t); await without(t, 'firebase.firestore().collection = () => ({ doc: () => ({ get: () => Promise.reject(new Error("offline")) }) })', true);
@@ -57,5 +66,7 @@ export default {
     { name: 'closing the Daily forgets the class game', find: 'if (apart) showNotice(apart); resume(); }', put: 'if (apart) showNotice(apart); }', test: 'a class game opens again after a reload, and after the Daily' },
     { name: 'a failed lookup drops the saved game', find: 'if (g && !g.exists) store.del', put: 'if (!g || !g.exists) store.del', test: 'a class game that can not be looked up is kept, one that is gone is not' },
     { name: 'it says connecting for good', find: 'if (!apart && (!uid || looking)) cantReach(', put: 'if ($("landing").hidden) cantReach(', test: 'no word about connecting once connected' },
+    { name: 'one failed lookup and it gives up', find: 'lookAgain = setTimeout(resume,', put: 'lookAgain = setTimeout(() => {},', test: 'a class game opens by itself when the lookup works again' },
+    { name: 'an old failure speaks up after all', find: 'if (uid) return; // a later try got through first', put: '', test: 'a first sign-in that fails late says nothing once connected' },
   ],
 };

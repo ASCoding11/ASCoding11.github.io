@@ -828,7 +828,7 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
   const auth = linked ? firebase.auth() : null, fs = linked ? firebase.firestore() : null;
 
   let uid = null, code = null, isHost = false, apart = ""; // apart: why the class games can't be reached, "" when they can
-  const NOT_YET = "Not connected to the class games yet. Wait a moment and try again.";
+  const NOT_YET = linked ? "Not connected to the class games yet. Wait a moment and try again." : "The class games didn't load. Try another network, then reload this page.";
   let state = null, players = [], me = null, revealed = {};
   let unsubs = [], busy = false, resetArmed = false;
 
@@ -2047,20 +2047,24 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
   }
   function enter(c){ code = c; store.set("hce.code", c); apart = ""; showNotice(""); subscribe(); }
   // Back into the class game this player was in: once signed in, and again when the Daily closes. Not once they have started on Join or Host.
-  let looking = false, choosing = false;
+  let looking = false, choosing = false, looks = 0, lookAgain = 0;
   ["joinForm", "hostForm"].forEach(f => ["input", "submit"].forEach(e => $(f).addEventListener(e, () => { choosing = true; })));
   async function resume(){
     const saved = store.get("hce.code");
+    clearTimeout(lookAgain);
     if (!uid || !saved || code || looking || choosing) return;
     looking = true;
     let g = null; try { g = await fs.collection("games").doc(saved).get(); } catch (e){}
     looking = false; apart = "";
-    if (code || onDaily()) return; // the code is kept: closing the Daily comes back here
+    if (code || onDaily()) return; // the code is kept: closing the Daily looks again
     showNotice("");
     if (g && g.exists && !choosing){ enter(saved); return; }
     if ($("landing").hidden) showLanding();
     if (g && !g.exists) store.del("hce.code");
-    else if (!g) showNotice("Couldn't get back into your class game " + saved + ". Check your internet connection, then reload this page to try again.");
+    else if (!g && !choosing){
+      showNotice("Couldn't get back into your class game " + saved + ". Check your internet connection. This page keeps trying by itself.");
+      lookAgain = setTimeout(resume, Math.min(60, 5 * 2 ** looks++) * 1000);
+    }
   }
   if (!linked) cantReach(setUp ? "The class games didn't load, so you can't join or host one right now. The Daily Challenge still works. If you're on a school or work network it may be blocking them: try another one, then reload this page."
     : "Setup isn't finished: paste your Firebase settings into FIREBASE_CONFIG near the top of index.html. See README.md for the steps. The Daily Challenge works without them.");
@@ -2079,11 +2083,12 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
     const signIn = () => {
       clearTimeout(again); if (uid) return;
       auth.signInAnonymously().catch(() => {
+        if (uid) return; // a later try got through first
         cantReach("Can't reach the class games right now, so you can't join or host one yet. The Daily Challenge still works. Check your internet connection; if you're on a school or work network it may be blocking them, so try another one. This page keeps trying by itself.");
         again = setTimeout(signIn, Math.min(60, 5 * 2 ** tries++) * 1000);
       });
     };
-    addEventListener("online", signIn);
+    addEventListener("online", () => { signIn(); resume(); });
     signIn();
   }
 })();
