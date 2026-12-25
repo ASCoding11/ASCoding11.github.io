@@ -11,6 +11,7 @@
 //                           it happens. frames: how many it may take from the press (1: the very next one; `frames` beside `acts` is for all of them)
 //   touch: { stick, look, buttons: [] }                            selectors; stick and buttons as the player sees them
 //   pad: { first, start, look }                                    first: the button a menu starts on. start: how many times down to it (0)
+//   two: { begin(t), pos(), go: [,], acts: { name: { pad, seen(i) } } }      two players at one screen, each with a controller: pos() is [[x, y], [x, y]]
 //   pause: { shown() }                                             true while the pause menu is up
 // (functions that take `t` run in the test, the others in the page)
 import { Stop } from './play.mjs';
@@ -103,6 +104,17 @@ export const CHECKS = [
     const l = await t.eval(() => [...document.querySelectorAll('[data-pad-list]')].map(e => e.textContent).join(' ')); t.check(/R2|✕/.test(l) && !/\bRT\b/.test(l), 'the list of buttons does not use the names on a PlayStation controller: ' + l.slice(0, 80));
     await pad(t, s.pad.go || { ly: -1 }); await t.run(300); await t.eval(() => __pad.unplug()); t.check(await t.until(s.pause.shown, 600), 'pulling the controller out does not pause'); await t.run(300);
     if (await t.eval(s.pause.shown)) await s.resume(t); await still(t, s, 'the stick was held when the controller was pulled out');
+  } },
+  { kind: 'pad', name: 'two controllers', sizes: ['computer'], needs: s => s.two, run: async (t, s) => {
+    const T = s.two, set = (o, i) => t.eval(([o, i]) => __pad.set(o, i), [o || {}, i]); await t.eval(() => { __pad.plug('xbox', 0); __pad.plug('ps', 1); }); await T.begin(t); await t.run(400);
+    const go = i => (T.go || [])[i] || s.pad.go || { ly: -1 }, far = (a, b) => Math.hypot(...a.map((v, i) => v - b[i])), names = ['the first controller', 'the second controller'];
+    for (const i of [0, 1]) {
+      await home(t, s); await t.run(300); const a = await t.eval(T.pos); await set(go(i), i); await t.run(450); const b = await t.eval(T.pos); await set({}, i); await t.run(500);
+      t.check(far(a[i], b[i]) > 0.25 * (s.scale || 1), `${names[i]} does not move player ${i + 1}`); t.check(far(a[1 - i], b[1 - i]) < 0.1 * (s.scale || 1), `${names[i]} also moves the other player`);
+      for (const [n, q] of Object.entries(T.acts || {})) { await home(t, s); await t.run(600); const w = JSON.stringify([await t.eval(q.seen, 0), await t.eval(q.seen, 1)].map(String)), W = JSON.parse(w); await set({ [q.pad]: 1 }, i); await t.run(FRAME * (q.frames || 1)); const x = [String(await t.eval(q.seen, 0)), String(await t.eval(q.seen, 1))]; await set({}, i); await t.run(200);
+        t.check(x[i] !== W[i], `${n} does nothing on ${names[i]}`); t.check(x[1 - i] === W[1 - i], `${n} on ${names[i]} is also player ${2 - i}'s`); }
+    }
+    for (const i of [1, 0]) { await t.eval(i => __pad.unplug(i), i); t.check(await t.until(s.pause.shown, 600), `pulling out ${names[i]} does not pause`); await t.eval(i => __pad.plug('xbox', i), i); await t.run(100); await s.resume(t); await t.until(s.playing, 1500); await set({ x: 1 }, 0); await t.run(60); await set({}, 0); await t.run(200); }
   } },
   { kind: 'touch', name: 'thumbs', sizes: ['phone', 'sideways'], needs: s => s.touch, run: async (t, s) => {
     const T = s.touch; t.cdp ||= await t.ctx.newCDPSession(t.page); await t.cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: insets[t.size] }); await s.begin(t); await t.run(400);

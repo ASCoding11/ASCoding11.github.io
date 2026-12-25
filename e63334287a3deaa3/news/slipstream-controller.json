@@ -1,0 +1,19 @@
+{
+  "kind": "feature",
+  "title": "Slipstream: menus by controller, clearer phone buttons",
+  "tags": [
+    "Slipstream"
+  ],
+  "items": [
+    "Pick a race, pause and choose your tyres with an Xbox, PlayStation or Nintendo controller",
+    "Every hint and the pause menu name the buttons on your own controller",
+    "On phones, the wheel and the buttons stay clear of the notch and the home bar, and two fingers no longer zoom the page"
+  ],
+  "es": {
+    "Slipstream: menus by controller, clearer phone buttons": "Slipstream: menús con control y botones más claros en el móvil",
+    "Slipstream": "Slipstream",
+    "Pick a race, pause and choose your tyres with an Xbox, PlayStation or Nintendo controller": "Elige carrera, pausa y escoge tus neumáticos con un control de Xbox, PlayStation o Nintendo",
+    "Every hint and the pause menu name the buttons on your own controller": "Las pistas y el menú de pausa nombran los botones de tu propio control",
+    "On phones, the wheel and the buttons stay clear of the notch and the home bar, and two fingers no longer zoom the page": "En el móvil, el volante y los botones ya no quedan bajo el notch ni la barra de inicio, y dos dedos ya no agrandan la página"
+  }
+}

@@ -45,7 +45,7 @@
     'Steer (tap to correct, hold to turn)': 'Girar (toca para corregir, mantén para doblar)', 'Space': 'Espacio',
     'Boost (uses ERS; brake to recharge)': 'Turbo (usa ERS; frena para recargar)',
     'DRS: from lap 2, within 1 s of the car ahead at the detection line, open it in the green zone': 'DRS: desde la vuelta 2, si pasas la línea de detección a menos de 1 s del auto de adelante, ábrelo en la zona verde',
-    'Gamepad: left stick steer, RT/LT throttle/brake, A boost, X or RB DRS, Y camera; in a Grand Prix race D-pad up to pit, D-pad sideways for the next tyres': 'Control: stick izquierdo para girar, RT/LT acelerar/frenar, A turbo, X o RB DRS, Y cámara; en una carrera de Gran Premio, cruceta arriba para ir a boxes y a los lados para los siguientes neumáticos',
+    'Controller: left stick steer, RT/LT throttle/brake, A boost, X or RB DRS, Y camera; in a Grand Prix race D-pad up to pit, D-pad sideways for the next tyres': 'Control: stick izquierdo para girar, RT/LT acelerar/frenar, A turbo, X o RB DRS, Y cámara; en una carrera de Gran Premio, cruceta arriba para ir a boxes y a los lados para los siguientes neumáticos',
     'Back onto the track': 'Volver a la pista', 'Pause, invite link': 'Pausa, enlace de invitación', 'Change keys': 'Cambiar teclas',
     'Track limits: keep at least one wheel inside the white lines. Running wide costs you nothing but time, so just get back on the track. Cutting a corner to gain time adds 2.5 s to your race time.': 'Límites de pista: mantén al menos una rueda dentro de las líneas blancas. Abrirte de más solo te hace perder tiempo, así que vuelve a la pista. Si cortas una curva para ganar tiempo, se suman 2,5 s a tu tiempo de carrera.',
     'Advertisement': 'Publicidad',
