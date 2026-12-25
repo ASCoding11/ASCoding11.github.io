@@ -8,6 +8,22 @@
     st: setTimeout.bind(window), ct: clearTimeout.bind(window) };
   P.realNow = R.now;
 
+  // ---- workers: the browser can only slow down the page's own thread, so an answer from a worker is held back for as long as
+  // a processor this many times slower would still be busy with it. The worker itself says how long it was busy.
+  const CPU = 1, Work = window.Worker;
+  if (Work && CPU > 1) window.Worker = class Worker extends Work {
+    constructor(url, o) {
+      super(URL.createObjectURL(new Blob([`(() => { let t = 0; const post = self.postMessage.bind(self); addEventListener('message', () => { t = performance.now(); });
+        self.postMessage = (m, ...a) => { const n = performance.now(); post({ busy: n - t, m }, ...a); t = n; }; })(); importScripts(${JSON.stringify(new URL(url, location.href).href)});`])), o);
+      this.due = R.now();
+      super.addEventListener('message', e => {
+        if (e.late) return; e.stopImmediatePropagation(); this.due += e.data.busy * CPU;
+        R.st(() => { const m = new MessageEvent('message', { data: e.data.m, ports: [...e.ports] }); m.late = true; this.dispatchEvent(m); }, Math.max(0, this.due - R.now()));
+      });
+    }
+    postMessage(...a) { this.due = Math.max(this.due, R.now()); super.postMessage(...a); }
+  };
+
   // ---- the clock: real until P.fast(), then every frame is exactly 1/60 s of game time and runs as soon as the last one is done
   let fast = false, vnow = 0, epoch = 0, ids = 1;
   const timers = new Map(), rafs = new Map();
@@ -170,7 +186,7 @@
     const el = typeof sel === 'string' ? P.reach(sel) : sel; if (!el) return false;
     if (P.seen(el) === 'off') el.scrollIntoView({ block: 'center' });
     const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
-    const a = touch('start', 7, x, y); const b = touch('end', 7, x, y); if (a !== false && b !== false && el.isConnected) el.click(); return true;
+    const a = touch('start', 7, x, y); const b = touch('end', 7, x, y); if (a !== false && b !== false && P.seen(el) === true) el.click(); return true;   // (no click if the touch itself brought something up over it, as on a phone)
   };
   document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href]'); if (a && P.bot) e.preventDefault(); }, true);
   window.open = () => null;

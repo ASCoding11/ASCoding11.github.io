@@ -1,0 +1,79 @@
+// Battle Royale
+// straight onto the island beside a chest, without the flight; the bots are taken out of the plane and stand still far away, with nothing in their hands
+const land = async t => {
+  await t.press('#play'); await t.needs(() => __dz.inMatch && __dz.matchT() > 0.5, 9000, 'the match never began');
+  await t.eval(() => {
+    const c = window.__c = __dz.chests.find(c => c.present); __dz.teleport(c.x - Math.sin(c.yaw) * 1.6, c.z - Math.cos(c.yaw) * 1.6, c.y);
+    for (const b of __dz.bots.values()) { b.st = 'ground'; b.local = false; b.pos.set(c.x < 120 ? 200 : 40, 0, c.z < 120 ? 200 : 40); b.pos.y = __dz.groundAt(b.pos.x, b.pos.z, 200); }
+  }); await t.run(200);
+};
+// bots out of the match one by one, by another bot's hand, until n are left
+const leave = (t, n) => t.eval(n => { const l = [...__dz.bots.values()]; for (const b of l.slice(n)) __dz.damageEntity(b, 999, false, l[0].id, b.pos.clone(), 'ar'); return __dz.aliveIds().length; }, n);
+// one bot held seven metres in front of you on open ground, and your own gun turned to it
+const foe = t => t.eval(() => {
+  const D = __dz, p = D.player, b = window.__b = [...D.bots.values()].find(b => b.alive), g = (x, z) => D.groundAt(x, z, 200), V = (x, y, z) => p.pos.clone().set(x, y, z); let at = null;
+  for (let x = 50; x < 190 && !at; x += 5) for (let z = 50; z < 190 && !at; z += 5) {
+    const y = g(x, z); if (y < 3 || [-5, -2, 2, 4, 7].some(d => Math.abs(g(x, z + d) - y) > 0.3)) continue;
+    if ([-1, 0, 1].every(s => [0.6, 1.4, 2.4].every(h => D.lineClear(V(x + s, y + h, z - 5), V(x + s, y + h, z + 8))))) { at = [x, y, z + 7]; D.teleport(x, z, y); }
+  }
+  if (at) window.__pin = setInterval(() => { b.st = 'ground'; b.local = b.present = b.hittable = true; b.pos.set(...at); b.vel.set(0, 0, 0); b.inv = [null, null, null, null]; if (window.__aim) D.aimAt(b); }, 16); return !!at;
+});
+
+export default {
+  ready: () => window.__dz && !document.querySelector('#menu').hidden,
+  start: async t => { await t.press('#play'); await t.needs(() => __dz.inMatch && __dz.matchT() > __dz.busLine.tIn, 15000, 'the plane never set off'); },
+  playing: () => __dz.state === 'playing' && __dz.inMatch && __dz.player.alive && document.querySelector('#pause').hidden,
+  now: () => { const p = __dz.player; return [p.pos.x, p.pos.y, p.pos.z, __dz.matchT()].map(v => +v.toFixed(2)); },
+  play: async t => {
+    if (t.touch) { await t.run(1500); await t.drag(...await t.mid('#tJump'), ...await t.mid('#tJump'), 150); await t.needs(() => __dz.player.st === 'fall', 1000, 'Jump did not leave the plane'); const [x, y] = await t.mid('#tStick'); await t.drag(x, y, x + 10, y - 45, 1500); }
+    else { await t.run(1500); await t.key(' ', 100); await t.needs(() => __dz.player.st === 'fall', 1000, 'Space did not leave the plane'); await t.key('w', 1500); }
+    await t.needs(() => __dz.player.st === 'ground', 40000, 'never landed'); if (t.touch) { const [x, y] = await t.mid('#tStick'); await t.drag(x, y, x + 10, y - 45, 700); } else await t.key('w', 700);
+  },
+  pause: t => (t.touch ? t.press('#tPause') : t.eval(() => document.exitPointerLock())), paused: () => !document.querySelector('#pause').hidden, resume: t => t.press('#resume'),
+  more: t => t.run(700),
+
+  restart: async t => { await t.eval(() => { const p = __dz.player; __dz.damageEntity(p, 999, false, [...__dz.bots.keys()][0], p.pos.clone(), 'ar'); }); await t.needs(() => !document.querySelector('#end').hidden, 5000, 'the end screen never came'); await t.fits('the end screen'); await t.run(300); await t.press('#again'); await t.needs(() => __dz.inMatch && __dz.matchT() < 3 && __dz.player.alive, 3000, 'Play again started nothing'); },
+  fresh: () => __dz.player.alive && __dz.player.hp === 100 && __dz.myKills === 0 && __dz.player.st === 'bus' && __dz.aliveIds().length === 12 && document.querySelector('#end').hidden,
+  toSave: async t => { await t.load(true); await t.press('#modePick button:nth-child(5)'); await t.page.fill('#name', 'Gale'); },
+  saves: ['driftfall:mode', 'driftfall:name', 'driftfall:col'], saved: () => [document.querySelector('#name').value, document.querySelector('#modePick [aria-checked=true]').textContent, __dz.modePref],
+
+  rules: {
+    'a chest gives you a loaded gun': async t => {
+      await land(t); t.same(await t.eval(() => [__dz.player.inv.filter(Boolean).length, __c.open]), [0, false], 'your things and the chest at the start'); t.check(await t.seen('#prompt'), 'nothing on screen says the chest can be opened'); await t.key('g', 60); t.check(await t.eval(() => __c.open), 'G did not open the chest beside you');
+      await t.key('w', 300); for (let i = 0; i < 4 && !await t.eval(() => __dz.player.inv.some(s => s && __dz.WEAP[s.t])); i++) { await t.key('g', 60); await t.run(400); }
+      const got = await t.eval(() => { const s = __dz.player.inv.find(s => s && __dz.WEAP[s.t]); return s && [s.n, __dz.WEAP[s.t].mag]; }); t.need(got, 'no gun came out of the chest'); t.same(got[0], got[1], 'rounds in the gun from the chest');
+    },
+    'the last one standing wins': async t => {
+      await land(t); await t.eval(() => __dz.give('ar', 1)); t.same(await leave(t, 2), 3, 'left after nine went out'); await t.run(300); t.same(await t.text('#aliveN'), '3', 'left, on the screen'); await t.run(7000); t.same(await t.eval(() => __dz.MS.ph), 'play', 'the match with three left');
+      await leave(t, 1); t.need(await foe(t), 'no clear ground for the last bot'); await t.key('1'); await t.eval(() => { window.__aim = true; }); await t.run(400); await t.page.mouse.down(); t.check(await t.until(() => !__b.alive, 6000), 'six seconds of fire from seven metres did not bring the last bot down'); await t.page.mouse.up(); t.same(await t.text('#killN'), '1', 'knockouts on the screen');
+      await t.needs(() => !document.querySelector('#end').hidden, 6000, 'the match did not end with one left'); t.same([await t.text('#endTitle'), await t.text('#eKills')], ['VICTORY', '1'], 'the end screen');
+    },
+    'the storm hurts outside the circle, not inside, and can put you out': async t => {
+      await land(t); await t.eval(() => { __dz.MS.t0 -= 215000 - __dz.matchT() * 1000; }); await t.run(100); await t.eval(() => { const s = __dz.stormAt(__dz.matchT()); __dz.teleport(s.x, s.z); }); await t.run(2500); t.same(await t.eval(() => __dz.player.hp), 100, 'health after two seconds inside the circle');
+      await t.eval(() => { const s = __dz.stormAt(__dz.matchT()), d = s.x > 120 ? -1 : 1; __dz.teleport(s.x + d * (s.r + 30), s.z); }); await t.run(3050); t.same(await t.eval(() => __dz.player.hp), 88, 'health after three seconds outside it, with the storm at 4 a second'); t.check(/IN THE STORM/.test(await t.text('#stormWarn')), 'nothing on the screen warns of the storm');
+      await t.eval(() => { __dz.player.hp = 5; }); await t.needs(() => !__dz.player.alive, 2500, 'the storm never put you out'); await t.needs(() => !document.querySelector('#end').hidden, 5000, 'the end screen never came'); t.same([await t.text('#endTitle'), await t.text('#eKills')], ['#12', '0'], 'your place and knockouts, first out of twelve');
+    },
+    'a wall costs ten scrap, and there is none without': async t => {
+      await land(t); await t.eval(() => { const s = [...Array(400)].map((_, i) => [40 + i % 20 * 8, 40 + (i / 20 | 0) * 8]).find(([x, z]) => { __dz.teleport(x, z); __dz.player.yaw = 0; __dz.player.pitch = 0; __dz.updateCamera(0); return __dz.terrainH(x, z) > 1 && __dz.specValid(__dz.playerBuildSpec('wall')); }); window.__s = s; }); t.need(await t.eval(() => !!__s), 'no place for a wall'); await t.run(200);
+      t.same(await t.eval(() => [__dz.player.mats, __dz.pieces.size]), [30, 0], 'scrap and walls at the start'); await t.key('q'); await t.page.mouse.down(); await t.run(60); await t.page.mouse.up(); await t.run(100); t.same(await t.eval(() => [__dz.player.mats, [...__dz.pieces.values()].map(p => p.spec.kind)]), [20, ['wall']], 'scrap and builds after one wall'); t.same(await t.text('#mats'), '20', 'scrap on the screen');
+      await t.eval(() => { __dz.player.mats = 9; __dz.player.yaw += Math.PI / 2; }); await t.run(100); await t.page.mouse.down(); await t.run(60); await t.page.mouse.up(); await t.run(100); t.same(await t.eval(() => [__dz.player.mats, __dz.pieces.size]), [9, 1], 'scrap and builds after trying with nine');
+    },
+  },
+  online: {
+    join: async (t, room) => { await t.page.fill('#name', t.uid.slice(0, 8)); await t.page.fill('#room', room); await t.press('#joinRoom'); await t.needs(() => __dz.lobbyShown, 12000, 'could not get into the room'); },
+    players: () => (__dz.lobbyShown ? document.querySelectorAll('#plist li').length : __dz.aliveIds().length),
+    then: async (a, b, both) => {
+      a.need(await both(9000, async () => await a.seen('#startMatch') || await b.seen('#startMatch')), 'nobody in the room can start the match'); await ((await a.seen('#startMatch')) ? a : b).press('#startMatch'); a.need(await both(15000, async () => await a.eval(() => __dz.inMatch && __dz.matchT() > 1) && await b.eval(() => __dz.inMatch && __dz.matchT() > 1)), 'the match never started in both windows'); a.same(await a.eval(() => __dz.MS.sd), await b.eval(() => __dz.MS.sd), 'the island in the two windows');
+      const at = await a.eval(() => { __dz.teleport(120, 120); const p = __dz.player.pos; __dz.give('ar', 1); return [p.x, p.y, p.z]; }), to = await a.eval(() => { const p = __dz.player.pos, f = p.clone(); f.y += 1.4; for (let k = 0; k < 32; k++) { const g = k * Math.PI / 16, x = p.x + Math.sin(g) * 7, z = p.z + Math.cos(g) * 7, y = __dz.groundAt(x, z, p.y + 1), q = p.clone().set(x, y + 1.4, z); if (Math.abs(y - p.y) < 1.2 && __dz.lineClear(f, q)) return [x, z, y]; } return null; }); a.need(to, 'no clear ground at the middle of the island ' + at);
+      await b.eval(([x, z, y]) => __dz.teleport(x, z, y), to); await both(6500); await a.eval(() => { const e = [...__dz.remotes.values()][0]; window.__pin = setInterval(() => __dz.aimAt(e), 16); }); await a.key('1'); await both(400); await a.page.mouse.down(); a.check(await both(6000, () => b.eval(() => !__dz.player.alive)), 'six seconds of fire in one window did not bring down the player in the other'); await a.page.mouse.up();
+      await both(5000); a.same([await a.text('#endTitle'), await b.text('#endTitle')], ['VICTORY', '#2'], 'how it ended in the two windows');
+    },
+  },
+  breaks: [
+    { name: 'chests are empty', find: 'for(const it of chestLoot(c))addItem(it);', put: '', test: 'a chest gives you a loaded gun' },
+    { name: 'the match goes on with one left', find: 'if(t>6&&curMatch===MS.id){const al=aliveIds();if(al.length<=1){', put: 'if(t>6&&curMatch===MS.id){const al=aliveIds();if(al.length<=0){', test: 'the last one standing wins' },
+    { name: 'the storm does nothing', find: 'if(!outsideStorm(e,S)){e.stormAcc=0;return}', put: 'return;', test: 'the storm hurts outside the circle, not inside, and can put you out' },
+    { name: 'walls are free', find: 'if(tryBuild(sp,p)){p.mats-=COST;', put: 'if(tryBuild(sp,p)){', test: 'a wall costs ten scrap, and there is none without' },
+    { name: 'the name is not kept', find: "||'Glider';store.set('name',myName)", put: "||'Glider'" },
+  ],
+};
