@@ -456,6 +456,11 @@
     var l = this.layers[name]; if (!l) { l = this.layers[name] = { name: name, pose: null, w: 0, to: 0, rate: 6, mask: null, space: null, t: 0 }; this._ll.push(l); }
     if (o) for (var k in o) l[k] = o[k]; return l;
   };
+  // the pose is about to be swapped for another (a landing, the next blow): carry the one seen last over into it, for t seconds
+  AP.ease = function (t) {
+    if (!this._was) { this._was = A.pose(); this._from = A.pose(); return; }
+    A.copy(this._from, this._was); this._es = this._esT = t;
+  };
   AP.stopFull = function (fade) { this.fulls.forEach(function (f) { f.target = 0; f.rate = 1 / (fade || 0.25); }); this.fullName = null; };
   // How this person stands while nothing else moves them: a clip by name ('hide' behind low cover, 'cower', or 'chat'
   // for something to say, hear or read), or null for their own idle. Walking off simply walks.
@@ -670,6 +675,7 @@
     }
     // a new actor's first few frames go straight to their pose (every weight at its target), so nobody fades in from
     // the bind pose at a mission start
+    if (this._es > 0) this._es -= dt;
     var fresh = this._fresh > 0 && !this._snap; if (fresh) { this._fresh--; this._snap = true; }
     this._step(dt);
     this._apply(this._pose());
@@ -903,6 +909,10 @@
         A.mix(P, T1, w); this._swimW = w; this._swimP = pt;
       }
     }
+    if (this._was) {
+      if (this._es > 0) { var eu = this._es / this._esT; A.mix(P, this._from, eu * eu); }
+      A.copy(this._was, P);
+    }
     return P;
   };
   AP._apply = function (P) {
@@ -1023,13 +1033,21 @@
   // while standing (turning on the spot takes steps), feet on stairs and slopes with the hips coming down.
   var _fe = [new T.Vector3(), new T.Vector3()];
   var _ft = { l: new T.Vector3(), r: new T.Vector3() }, _fq = { l: new T.Quaternion(), r: new T.Quaternion() }, _fpl = new T.Vector3(), _fk = new T.Vector3(), _fm = new T.Vector3(), _fg = {};
-  var FS = ['l', 'r'];
+  var FS = ['l', 'r'], _f0 = { l: new T.Vector3(), r: new T.Vector3() }, _f0q = { l: new T.Quaternion(), r: new T.Quaternion() }, _fdq = new T.Quaternion();
   AP._legs = function (dt, free) {
     var b = this.bones, R = this.root, ry = R.position.y, i, s;
-    if (!SR.W || !b.foot_l || this.noFootIK || free < 0.3 || this.airborne || this.moveOf('climb') || this.moveOf('mantle')) { this._fd = null; this._lk = null; return; }
+    // what is done to the legs here comes in and goes out over a tenth of a second (off a quay, down onto one): never from one picture to the next
+    var on = !(!SR.W || !b.foot_l || this.noFootIK || free < 0.3 || this.airborne || this.moveOf('climb') || this.moveOf('mantle')), kd = this._ikd;
+    this._ikw = this._snap || this._ikw == null ? (on ? 1 : 0) : M.approach(this._ikw, on ? 1 : 0, 9, dt); var iw = M.smooth(this._ikw);
+    if (!on) {
+      this._fd = null; this._lk = null; if (iw < 0.01 || !kd) return;
+      for (i = 0; i < 2; i++) { s = FS[i]; b['foot_' + s].getWorldPosition(_ft[s]).addScaledVector(kd[s], iw); b['foot_' + s].getWorldQuaternion(_fq[s]); _fq[s].premultiply(_fdq.identity().slerp(kd['q' + s], iw)); }
+      b.pelvis.getWorldPosition(_v).addScaledVector(kd.p, iw); b.pelvis.parent.worldToLocal(_v); b.pelvis.position.copy(_v); b.pelvis.updateMatrixWorld(true);
+      this._legsTo(); return;
+    }
     var mW = this._mW, snap = this._snap;
     b.pelvis.getWorldPosition(_fpl);
-    for (i = 0; i < 2; i++) { s = FS[i]; b['foot_' + s].getWorldPosition(_ft[s]); b['foot_' + s].getWorldQuaternion(_fq[s]); }
+    for (i = 0; i < 2; i++) { s = FS[i]; b['foot_' + s].getWorldPosition(_ft[s]); b['foot_' + s].getWorldQuaternion(_fq[s]); _f0[s].copy(_ft[s]); _f0q[s].copy(_fq[s]); }
     var drop = this.deep ? -this.deep * this._cw * free : 0, changed = false, hx = 0, hz = 0;
     // stride warping: each foot's reach ahead of or behind the hips along the way of travel, times k
     var k = this._k, sk = (k - 1) * mW * free;
@@ -1078,6 +1096,9 @@
           f.s += dt / (f.d || 0.3); var u = M.smooth(Math.min(1, f.s));
           f.p.lerpVectors(f.p0, _ft[s], u); f.p.y = _ft[s].y + Math.sin(Math.PI * Math.min(1, f.s)) * 0.07; f.q.slerpQuaternions(f.q0, _fq[s], u);
           if (f.s >= 1) { f.p.copy(_ft[s]); f.q.copy(_fq[s]); f.s = -1; L.cool = 0.08; }
+        } else {     // only the place and the heading are held. Height and tilt go with the pose, or a foot that was still up when the lock took hold (a landing) would stay up
+          f.p.y += (_ft[s].y - f.p.y) * Math.min(1, dt * 18);
+          _fdq.copy(_fq[s]).invert().premultiply(f.q); _fdq.x = _fdq.z = 0; if (_fdq.lengthSq() > 1e-4) f.q.slerp(_fdq.normalize().multiply(_fq[s]), Math.min(1, dt * 14));
         }
         _ft[s].lerp(f.p, lockW * (1 - up)); _fq[s].slerp(f.q, lockW * (1 - up));
       }
@@ -1099,10 +1120,16 @@
     // a landing dips
     for (i = 0; i < this.moves.length; i++) { var m = this.moves[i]; if (m.def.proc === 'land') { var lt = m.t / m.dur; drop -= 0.2 * m.w * (lt < 0.2 ? M.smooth(lt / 0.2) : 1 - M.smooth((lt - 0.2) / 0.8)) * (m.fadeOut ? 1 - m.fadeT / m.fadeOut : 1); } }
     if (this.sink) drop -= this.sink; if (this.sway) { hx += AXL.x * this.sway * free; hz += AXL.z * this.sway * free; }   // a weight coming down on a leg, and moving over it (kettle.js)
-    drop *= free;
-    if (Math.abs(drop) > 0.002 || Math.abs(hx) + Math.abs(hz) > 0.002) { changed = true; _v.copy(_fpl); _v.x += hx; _v.z += hz; _v.y += Math.max(-0.45, drop); b.pelvis.parent.worldToLocal(_v); b.pelvis.position.copy(_v); b.pelvis.updateMatrixWorld(true); }
-    if (!changed) return;
-    for (i = 0; i < 2; i++) {
+    drop *= free; drop = Math.max(-0.45, drop);
+    if (iw < 0.999) { drop *= iw; hx *= iw; hz *= iw; for (i = 0; i < 2; i++) { s = FS[i]; _ft[s].lerpVectors(_f0[s], _ft[s], iw); _fdq.copy(_f0q[s]).slerp(_fq[s], iw); _fq[s].copy(_fdq); } changed = true; }
+    if (!kd) kd = this._ikd = { l: new T.Vector3(), r: new T.Vector3(), p: new T.Vector3(), ql: new T.Quaternion(), qr: new T.Quaternion() };
+    kd.l.subVectors(_ft.l, _f0.l); kd.r.subVectors(_ft.r, _f0.r); kd.p.set(hx, drop, hz); kd.ql.copy(_f0q.l).invert().premultiply(_fq.l); kd.qr.copy(_f0q.r).invert().premultiply(_fq.r);
+    if (Math.abs(drop) > 0.002 || Math.abs(hx) + Math.abs(hz) > 0.002) { changed = true; _v.copy(_fpl); _v.x += hx; _v.z += hz; _v.y += drop; b.pelvis.parent.worldToLocal(_v); b.pelvis.position.copy(_v); b.pelvis.updateMatrixWorld(true); }
+    if (changed) this._legsTo();
+  };
+  // both legs bent so that the feet are at _ft, turned as in _fq
+  AP._legsTo = function () {
+    for (var b = this.bones, i = 0, s; i < 2; i++) {
       s = FS[i]; var th = b['thigh_' + s], cf = b['calf_' + s], ft = b['foot_' + s];
       // the knee keeps the way it was bending (out to the side in a wide crouch), turned a little forward
       th.getWorldPosition(_v); ft.getWorldPosition(_v2); _v.add(_v2).multiplyScalar(0.5);
