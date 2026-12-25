@@ -16,6 +16,13 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Runs the game': 'Lleva la partida', 'host': 'anfitrión', 'Give 50 gold': 'Dar 50 de oro', 'Sent 50 gold': 'Enviaste 50 de oro', 'You': 'Tú', '{n} (you)': '{n} (tú)',
   'The Gloomwarden': 'El Gloomwarden', 'Wave {n} · Boss': 'Oleada {n} · Jefe',
   // towers and Gloom
+  // the tower buttons: what a screen reader says, and the note when the mouse rests on one
+  'Bolt Spire, {n} gold': 'Torre de rayos, {n} de oro', 'Bolt Spire ({n}): Quick single shots. Hits flyers.': 'Torre de rayos ({n}): Disparos rápidos de a uno. Le da a los voladores.',
+  'Thumper, {n} gold': 'Mortero, {n} de oro', 'Thumper ({n}): Lobbed blasts hurt whole groups. Ground only.': 'Mortero ({n}): Explosiones en parábola que dañan grupos enteros. Solo por tierra.',
+  'Frost Bell, {n} gold': 'Campana de hielo, {n} de oro', 'Frost Bell ({n}): Rings out to slow everything near it.': 'Campana de hielo ({n}): Suena y frena todo lo que está cerca.',
+  'Spark Coil, {n} gold': 'Bobina de chispas, {n} de oro', 'Spark Coil ({n}): Lightning that jumps between enemies.': 'Bobina de chispas ({n}): Un rayo que salta entre enemigos.',
+  'Sky Lance, {n} gold': 'Lanza celeste, {n} de oro', 'Sky Lance ({n}): Shoots down flyers. Can\'t hit the ground.': 'Lanza celeste ({n}): Derriba voladores. No le da a nada por tierra.',
+  'Sun Lens, {n} gold': 'Lente solar, {n} de oro', 'Sun Lens ({n}): Long-range beam that ignores armour.': 'Lente solar ({n}): Rayo de largo alcance que ignora la armadura.',
   'Bolt Spire': 'Torre de rayos', 'Quick single shots. Hits flyers.': 'Disparos rápidos de a uno. Le da a los voladores.', 'Fires two bolts at once': 'Dispara dos rayos a la vez',
   'Thumper': 'Mortero', 'Lobbed blasts hurt whole groups. Ground only.': 'Explosiones en parábola que dañan grupos enteros. Solo por tierra.', 'Bigger blast': 'Explosión más grande',
   'Frost Bell': 'Campana de hielo', 'Rings out to slow everything near it.': 'Suena y frena todo lo que está cerca.',

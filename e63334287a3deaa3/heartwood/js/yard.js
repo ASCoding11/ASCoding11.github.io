@@ -244,9 +244,12 @@
   function pot(b, x, y, z, s, c) { b.put({ x: x, y: y, z: z, s: s }, function () { b.lathe([[0.09, 0, 0.85], [0.125, 0.17], [0.145, 0.175, 1.06], [0.145, 0.215, 1.06], [0.12, 0.215, 0.6], [0, 0.19, 0.45]], 9, { c: '#e0683c' }); var r = C.rng(4); b.crown([[0, 0.34, 0, 0.17, 0, 0.9]], { det: 1, knobs: 8, c: '#4cc25c', leaves: 8, leaf: 0.14, seed: 3 }); b.skin.filter(function (q, i) { return i % 5 === 0 && q[1][1] > -0.2; }).forEach(function (q) { M.blossom(b, q[0], q[1], 0.085, c, r); }); }); }
 
   // ---------------------------------------------------------------- the forklift, coffee stand and bench
-  // a little yellow forklift; a seated driver goes in userData.seat, its load on the forks (userData.back)
-  function forklift() {
-    var g = new THREE.Group(), body = new THREE.Group(), b = C(); g.add(body);
+  // a little yellow forklift; a seated driver goes in userData.seat, its load on the forks (userData.back). Every
+  // forklift looks the same, so its three shapes are made once and shared: the helpers are built again after a new camp
+  // or a loaded save, and shapes of their own would pile up on the graphics card.
+  var FORK = null;
+  function forkShapes() {
+    var b = C(), f = C(), li = C();
     b.box(1.06, 0.36, 1.5, { y: 0.46, z: -0.15, c: '#ffc21f', r: 0.08, kb: 0.86 }).box(1.02, 0.22, 0.62, { y: 0.7, z: -0.62, c: '#ffc21f', r: 0.07 }).box(1.04, 0.5, 0.42, { y: 0.56, z: -0.9, c: '#2b2d42', r: 0.12 });
     for (var i = 0; i < 5; i++) b.box(0.13, 0.12, 0.02, { x: -0.4 + i * 0.2, y: 0.5, z: -1.115, rz: 0.5, c: '#ffd23f', r: 0 });
     b.box(0.5, 0.09, 0.46, { y: 0.78, z: -0.22, c: '#3b4252', r: 0.035 }).box(0.5, 0.42, 0.1, { y: 1.0, z: -0.5, rx: -0.14, c: '#3b4252', r: 0.04 }).box(0.7, 0.28, 0.12, { y: 0.78, z: 0.42, c: '#ffc21f', r: 0.03 });
@@ -258,12 +261,16 @@
     // the mast, its chains and the carriage
     [-0.35, 0.35].forEach(function (x) { b.box(0.11, 2.05, 0.13, { x: x, y: 1.1, z: 0.72, c: '#5d6b82', r: 0.02 }).box(0.05, 1.85, 0.04, { x: x * 0.7, y: 1.05, z: 0.74, c: '#8a97ad', r: 0 }); }); [0.18, 1.2, 2.06].forEach(function (y) { b.box(0.8, 0.09, 0.1, { y: y, z: 0.72, c: '#5d6b82', r: 0.02 }); }); b.box(0.74, 0.34, 0.06, { y: 0.32, z: 0.81, c: '#3b4252', r: 0.02 }).cyl(0.045, 1.5, 8, { y: 0.95, z: 0.7, r: 0, c: '#cfd8e3' });
     [-0.36, 0.36].forEach(function (x) { b.cyl(0.075, 0.05, 9, { x: x, y: 0.86, z: 0.5, rx: PI / 2, c: '#fff6c9' }); });
-    body.add(b.mesh());
-    var back = new THREE.Group(), f = C(); back.position.set(0, 0.05, 1.15); body.add(back);
-    [-0.25, 0.25].forEach(function (x) { f.box(0.12, 0.05, 0.92, { x: x, y: 0.05, c: '#8a97ad', r: 0.018 }).box(0.12, 0.34, 0.05, { x: x, y: 0.2, z: 0.4, c: '#8a97ad', r: 0.015 }); }); back.add(f.mesh());
+    [-0.25, 0.25].forEach(function (x) { f.box(0.12, 0.05, 0.92, { x: x, y: 0.05, c: '#8a97ad', r: 0.018 }).box(0.12, 0.34, 0.05, { x: x, y: 0.2, z: 0.4, c: '#8a97ad', r: 0.015 }); });
+    li.lathe([[0.085, 0, 0.8], [0.085, 0.07], [0.05, 0.13, 1.15], [0, 0.14, 1.2]], 9, { c: '#ff9f1c' });
+    return { body: b.geo(), forks: f.geo(), light: li.geo() };
+  }
+  function forklift() {
+    var g = new THREE.Group(), body = new THREE.Group(), back = new THREE.Group(), seat = new THREE.Group(); FORK = FORK || forkShapes(); g.add(body);
+    body.add(C().mesh({ geo: FORK.body })); back.position.set(0, 0.05, 1.15); body.add(back); back.add(C().mesh({ geo: FORK.forks }));
     back.rotation.y = PI;   // the stack's "back" faces forward on the forks
-    var seat = new THREE.Group(); seat.position.set(0, 0.55, -0.2); body.add(seat);
-    var li = C(); li.lathe([[0.085, 0, 0.8], [0.085, 0.07], [0.05, 0.13, 1.15], [0, 0.14, 1.2]], 9, { c: '#ff9f1c' }); var light = li.mesh({ kind: 'basic' }); light.position.set(0.3, 2.1, -0.52); body.add(light);
+    seat.position.set(0, 0.55, -0.2); body.add(seat);
+    var light = C().mesh({ geo: FORK.light, kind: 'basic' }); light.position.set(0.3, 2.1, -0.52); body.add(light);
     g.userData = { body: body, back: back, seat: seat, light: light, phase: 0 };
     return g;
   }

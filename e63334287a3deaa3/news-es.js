@@ -7,6 +7,21 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Tower Defense: the tower buttons are described in Spanish": "Tower Defense: los botones de las torres se describen en español",
+    "With the site in Spanish, screen readers now read each tower's name and price in Spanish, and resting the mouse on a tower explains it in Spanish too.": "Con el sitio en español, los lectores de pantalla ahora leen el nombre y el precio de cada torre en español, y al dejar el ratón sobre una torre también se explica en español.",
+    "Geometry Run: the level code box is named in Spanish": "Geometry Run: el cuadro del código se nombra en español",
+    "With the game in Spanish, a screen reader now names the level code box in Spanish, and says when it is waiting for you to paste a code.": "Con el juego en español, el lector de pantalla ahora nombra en español el cuadro del código del nivel y avisa cuando espera que pegues un código.",
+    "Sudoku: the board is named in Spanish": "Sudoku: el tablero se nombra en español",
+    "With the game in Spanish, a screen reader now names the board and the puzzle details in Spanish too.": "Con el juego en español, el lector de pantalla ahora también nombra en español el tablero y los datos del sudoku.",
+    "Poopdle: empty rungs read out in Spanish": "Poopdle: los pasos vacíos se leen en español",
+    "With the game in Spanish, a screen reader now says an empty step of the ladder in Spanish too.": "Con el juego en español, el lector de pantalla ahora también dice en español los pasos vacíos de la escalera.",
+    "Turbo Trail: your best full run, in Spanish too": "Turbo Trail: tu mejor carrera completa, también en español",
+    "With the game in Spanish, the best time under Full run on the start screen now reads in Spanish.": "Con el juego en español, el mejor tiempo de la carrera completa en la pantalla de inicio ahora se lee en español.",
+    "Geometry Run: Spanish label for screen readers": "Geometry Run: etiqueta en español para lectores de pantalla",
+    "In Spanish, screen readers now name the Geometry Run stage in Spanish.": "En español, los lectores de pantalla ahora nombran el escenario de Geometry Run en español.",
+    "Boostball in Spanish: goals, saves and quick chat": "Boostball en español: goles, atajadas y chat rápido",
+    "In Spanish, the goal card, the match feed and quick chat now speak to you in Spanish, even if you have not picked a name.": "En español, la tarjeta de gol, los avisos del partido y el chat rápido ahora te hablan en español, aunque no hayas elegido un nombre.",
+    "The controls list and the car colour labels are in Spanish too.": "La lista de controles y las etiquetas de los colores del auto también están en español.",
     "Escapade: faster to load and lighter to run": "Escapade: carga más rápido y pesa menos al jugar",
     "Escapade": "Escapade",
     "Opens sooner, with less of a wait while the first level gets ready.": "Se abre antes, con menos espera mientras se prepara el primer nivel.",

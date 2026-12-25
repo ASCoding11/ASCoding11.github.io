@@ -33,7 +33,7 @@
       S.s = M.approach(S.s, ease, ease > S.s ? 1.8 : 7, dt); S.g = M.approach(S.g, ready, ready > S.g ? 5 : 7, dt);
       var g = M.smooth(S.g) * (1 - hit); fight[0].w = fight[0].to = g * (1 - go) * E.full; fight[1].w = fight[1].to = g * (1 - (E.walk == null ? .35 : E.walk) * go) * E.full;
       hands.l = hands.r = M.smooth(S.g) * E.fist;
-      g *= 1 - go; S.w = Math.max(S.s, g); K = g > S.s ? E : W; ease = Math.max(ease, ready * (1 - go) * (1 - hit)); var eyes = ease * look * (1 - .88 * S.g); lookW = M.approach(lookW, eyes, eyes > lookW ? 2 : 6, dt); busy = M.approach(busy, look ? 0 : 1, look ? 1.1 : 2, dt);
+      g *= 1 - go; S.w = Math.max(S.s, g); K = g > S.s ? E : W; ease = Math.max(ease, ready * (1 - go) * (1 - hit)); var eyes = ease * look * (1 - .94 * S.g); lookW = M.approach(lookW, eyes, eyes > lookW ? 2 : 6, dt); busy = M.approach(busy, look ? 0 : 1, look ? 1.1 : 2, dt);
       own[0].w = own[0].to = M.smooth(S.s) * W.full; own[1].w = own[1].to = own[0].w * (1 - .9 * M.smooth(busy));
       bu += dt / bl; if (bu >= 1) { bu -= 1; bl = K.air[0] * (.88 + Math.random() * .3); bd0 = bd; bd = K.air[1] * (.75 + Math.random() * .5); }
       S.air = breath(bu) * M.lerp(bd0, bd, M.sat(bu / .3));

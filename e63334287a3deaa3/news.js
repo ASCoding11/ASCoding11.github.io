@@ -117,6 +117,28 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.53', title: 'Tower Defense: the tower buttons are described in Spanish', kind: 'fix',
+     tags: ['Tower Defense'], items: [
+      'With the site in Spanish, screen readers now read each tower\'s name and price in Spanish, and resting the mouse on a tower explains it in Spanish too.']},
+    {date: '2026-12-25', version: '2.233.52', title: 'Geometry Run: the level code box is named in Spanish', kind: 'fix',
+     tags: ['Geometry Run'], items: [
+      'With the game in Spanish, a screen reader now names the level code box in Spanish, and says when it is waiting for you to paste a code.']},
+    {date: '2026-12-25', version: '2.233.51', title: 'Sudoku: the board is named in Spanish', kind: 'fix',
+     tags: ['Sudoku'], items: [
+      'With the game in Spanish, a screen reader now names the board and the puzzle details in Spanish too.']},
+    {date: '2026-12-25', version: '2.233.50', title: 'Poopdle: empty rungs read out in Spanish', kind: 'fix',
+     tags: ['Poopdle'], items: [
+      'With the game in Spanish, a screen reader now says an empty step of the ladder in Spanish too.']},
+    {date: '2026-12-25', version: '2.233.49', title: 'Turbo Trail: your best full run, in Spanish too', kind: 'fix',
+     tags: ['Turbo Trail'], items: [
+      'With the game in Spanish, the best time under Full run on the start screen now reads in Spanish.']},
+    {date: '2026-12-25', version: '2.233.48', title: 'Geometry Run: Spanish label for screen readers', kind: 'fix',
+     tags: ['Geometry Run'], items: [
+      'In Spanish, screen readers now name the Geometry Run stage in Spanish.']},
+    {date: '2026-12-25', version: '2.233.47', title: 'Boostball in Spanish: goals, saves and quick chat', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'In Spanish, the goal card, the match feed and quick chat now speak to you in Spanish, even if you have not picked a name.',
+      'The controls list and the car colour labels are in Spanish too.']},
     {date: '2026-12-25', version: '2.233.46', title: 'Escapade: faster to load and lighter to run', kind: 'fix',
      tags: ['Escapade'], items: [
       'Opens sooner, with less of a wait while the first level gets ready.',

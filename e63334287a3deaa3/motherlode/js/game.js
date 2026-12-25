@@ -1693,8 +1693,10 @@
   // The goal in the box. "Cash in for Stars" is never the goal itself: the box names the next thing to build, the cheapest of a shaft
   // (also one in an old mine that was never finished), the next mine and the Golden Headframe (next: true, and it pays nothing), and
   // once cashing in is worth it that is its second line (starLine). So somebody who never cashes in is never stuck on it.
+  // The endless "Earn $X in all" goal waits the same way after a cash-in, until this run has earned a tenth of it.
   function goalNow() {
-    var gl = core.goal(); if (gl.kind !== 'prest') return gl;
+    var gl = core.goal(), far = gl.kind === 'earn' && gl.endless && S().runEarn < gl.n * 0.1;
+    if (gl.kind !== 'prest' && !far) return gl;
     var b = core.foreShaft(), k = core.nextMine(), c = core.towerCost(), a = [];
     S().mines.forEach(function (M, m) { var bc = M.open && (m === b || !core.isFull(m)) ? core.buildCost(m) : 0; if (bc) a.push({ kind: 'shafts', text: S().mines[1].open ? 'Shaft {n} in {m}: {c}' : 'Build Shaft {n}: {c}', n: M.shafts.length + 1, c: bc, m: m, mine: D.MINES[m].name }); });
     if (k > 0) a.push({ kind: 'mines', text: 'Open {m}: {c}', n: 1, c: core.mineCost(k), mine: D.MINES[k].name });

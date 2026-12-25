@@ -282,6 +282,7 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **One press skips a scene** (`scene(what happens, 'its slide')` in mine.js): a new press, half a second in at the earliest, because in the air Space is held to rise. The
   second word names its lines in `SR.GIST` (lines.js), and `SR.slide` (story.js) shows those on a dark page until the next press: at most two, only what the next part
   needs, and nothing the goal says anyway. A scene that is only something to look at has none. While the page is up `tick` in main.js takes no steps, so nothing goes on behind it.
+* **Every figure and word of the HUD has a dark plate under it** (`dark` and `plate` in hud.js), the list of keys at the bottom right too: white spray and lit cloud run right behind them in a chase.
 * **What is in the way is moved between two shots.** The Hermit falls wherever it was hit last, which could be right between the hero and the eye afterwards. While the view is on the wall, `tidy()`
   in boil.js sets the wreck down where it always lies after a save point (`h.layAt`), solid from then on, and nobody is left lying where the sea comes in.
 * **A press is never lost.** The fighting code does not ask "was this pressed in this step" but `SR.In.want(action)`: pressed within the last .3 s and not
@@ -424,6 +425,9 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   other ropes. A man can be shot off his rope, and the fall counts. `tests/ropes.js` tries a thousand landings; run it after touching the cavern.
 * **The Hermit can always be finished.** Every second leg brings it down with its doors open, and so does a rock sent back or a wall. With no legs left
   the furnace boils over by itself: the doors rattle for three seconds and burst open for seven, over and over (`boils` in hermit.js).
+* **The Hermit goes round what stands in the stope** (`standing` and `keepOut` in hermit.js): the timbers along the walls, the containers and the
+  frame of the lift, whose four posts count as one block. With one of them right in front of it, it turns off and walks round (`round`, `side`)
+  instead of marching on the spot, so the lift is cover for a moment and no more. A charge into one ends like a charge into the wall.
 * **Its fire is hit from where it can be seen** (`faced` in hermit.js): fists have to be in front of the open doors, or they clank. So that nobody has to know that, the view leads round to it by itself
   while the machine lies there and nobody touches the view (`lead`), and it lies open for eleven and a half seconds, time enough to walk round.
 * **The winch hook trips it.** The hook flies at the living leg nearest to the middle of the view (`HP.hookAt`), past claws and bow, not at the middle of the machine.

@@ -839,8 +839,12 @@ when mission 5 needed more), two particle pools (the lit one also draws solid ch
 that fall, spin and bounce on the floor under where they were made; a streak's quad, kind 1, and a ground ring's,
 kind 2, come out back to front, and until December 2026 the pools and the rain drew only the front of a quad, so no
 tracer, spark, spray or raindrop had ever been drawn (0 pixels changed with the rain on or off): both sides are
-drawn now, the rain at 0.4 of the brightness it was written with, and only one round in three of yours, one in two
-of theirs, is a tracer), bullet holes (below), brass, three shared flash lights (two on Low; a flash takes a free
+drawn now, the rain at 0.32 of the brightness it was written with (since 25 December 2026 a drop is never thinner than
+a pixel and a half, and never takes light away: before, each was a dotted line with black dots down it, because its
+shading went below nothing at the edge pixels; `tests/rain.js`), and only one round in three of yours, one in two
+of theirs, is a tracer), bullet holes (below), spent cases (`F.shell`, in the shape of what was fired: the Thompson's
+short .45, the rifles' long .30-06, the M1's empty clip; until 25 December 2026 one shape did for all three and had no
+colours of its own, which a Builder material draws black, so the brass was black blocks), three shared flash lights (two on Low; a flash takes a free
 one, else the one closest to going out: from 2 to 5 December 2026 that search was commented out by mistake, so every
 flash took the first light and put out the one before, and firing just after a blast cut its glow short; a flash can
 light your own gun and hands less than the world, and your own muzzle flash gives them only 0.3 of it,
@@ -915,8 +919,9 @@ instant-hit shots. In a reload the hands turn to hold what they carry (the hand 
 moved without turning they showed the palm the wrong way round): the Thompson's left hand takes the magazine by its
 side, pulls it down and away and pushes a full one home; the M1's right hand leaves the grip for a clip at the belt,
 brings it over the opening and presses it in. A shot kicks the gun in the hands (`rc` in `weapon.js`: snapped back
-and up at once, then sprung home; about 2.1 cm and 2 degrees for the Thompson, 6.5 cm and 6.5 degrees for the
-rifles, `vk` per gun, 0.6 of it when aimed, each round a little different; until December 2026 a shot moved the gun
+and up at once, then sprung home; about 3.5 cm and 3.3 degrees for the Thompson, 6.5 cm and 6.5 degrees for the
+rifles, `vk` per gun, 0.6 of it when aimed; the Thompson's own `hk` is used instead in the campaign since 25 December
+2026, since at 2.1 cm, 1.1 aimed, it hardly stirred while it fired, and in Warzone it is as it was; each round a little different; until December 2026 a shot moved the gun
 under a millimetre, and until later that month the kick was 1.3 times smaller). The view, per shot and per gun's
 `kick` (1.3 for the Thompson, 2.86 for the M1, 3.12 for the M1903: 1.3 times what they were until December 2026;
 0.62 of it when aimed, 0.85 crouched, 0.6 lying down): a kick up that comes back (`P.kickP`, 0.019 rad; a third more
@@ -933,7 +938,10 @@ a round up to 0.65 for automatic fire, 0.36 up to 0.5 for a rifle). A hot barrel
 (the gun's `smoke`: 0.045 a Thompson round, 0.11 an M1 round, 0.16 a sniper round; it cools by 0.28 a second), and
 once the shooting stops, while it is over 0.12, wisps curl up off the muzzle from `MO.fx.barrelSmoke`, a pool of its
 own (`F.gunSmoke`) on layer 1, so the gun's camera draws it and it rises from the muzzle as you see it; fainter when
-aimed, none from a short burst. From 7 to 8 December 2026 a comment had swallowed the climb and the sideways path,
+aimed, none from a short burst. The muzzle flash (25 December 2026, `burn` in `weapon.js`) is new every shot: tongues
+of uneven length round a small white-hot core, and a ragged flame thrown forward, orange at the edges; aimed it is
+0.7 of the size (not in Warzone), and a few grey puffs follow it (`F.shotSmoke`, five for a rifle, two for the
+Thompson). Until then it was a round yellow glow that covered what you shot at. Test: `tests/shot.js`. From 7 to 8 December 2026 a comment had swallowed the climb and the sideways path,
 so the view only kicked and came back. The M1 plays the M1903's report (the same .30-06 round) with its action
 cycling after it, and the Thompson's shot has a heavier low end. A hit you score ticks in your ears as the marker
 shows (`hitmark`, higher for the head; `killmark`, a heavier double tick, on a kill). Getting hit flinches the view

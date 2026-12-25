@@ -1017,6 +1017,11 @@ function longGame(perks, seed, days, gold) {   // gold: also cracks the gold vei
     mv.job = clock; says.push(f()); mv.job = -1e9; clock += 125e3; says.push(f()); other = ''; says.push(f()); ready = false; says.push(f()); ok(says.join() === 'star,,,star,', 'goal: cashing in has the second line for two minutes, not while you do a job, then when nothing else needs it (' + says + ')');
     ok(!D.GOALS.some(x => /^Build Shaft 6/.test(x.text)), 'goal: six shafts says "in a mine"'); }
 
+  // nor does it stand still on the endless "Earn $X in all" goal after a cash-in: until this run has earned a tenth of it, the box names a building
+  { const src = g.match(/  function goalNow\(\) \{[\s\S]*?\n  \}\n/)[0], c = fresh(); c.S.cash = 1e300; c.openMine(1); c.S.cash = 1e6; c.S.goal = D.GOALS.length + 14; c.S.stats.prest = 5; c.S.totalEarn = 3e20; c.S.runEarn = 1e6;
+    const now = () => new Function('core', 'S', 'D', src + 'return goalNow();')(c, () => c.S, D), gl = c.goal(), a = now(); ok(gl.kind === 'earn' && gl.endless && Math.abs(gl.n / 1e21 - 1) < 1e-9 && a.kind === 'shafts' && a.next && a.at > 0, 'goal: after a cash-in the endless goal waits, and the box names the next thing to build (' + a.kind + ')');
+    c.S.runEarn = 2e20; ok(now().kind === 'earn' && now().n === gl.n, 'goal: a run that has caught up gets the endless goal in the box'); c.S.runEarn = c.S.totalEarn; ok(now().kind === 'earn', 'goal: nobody who never cashed in sees anything else'); ok(c.goal().n === gl.n && c.S.goal === D.GOALS.length + 14, 'goal: the goal itself is still counted'); }
+
   // the Foreman on "Spend half" lets the cash reach the next shaft
   { const go = part => { const c = fresh(); c.S.cash = 1e300; c.openMine(1); c.view(1); c.S.cash = 1e300; c.build(1); const M = c.S.mines[1]; M.shafts.forEach(x => { x.mgr = true; x.L = 20; }); M.lift.L = M.yard.L = 35; M.lift.boss = M.yard.boss = true; c.S.fore.L = 6; c.S.fore.on = true; c.S.fore.mode = 'half';
       const p = c.buildCost(1); c.S.cash = p * part; let low = 9, at = 0; for (let t = 0; t < 600; t += 0.25) { c.step(0.25); low = Math.min(low, c.S.cash / p); if (!at && c.S.cash >= p) at = t; } return [low, at]; };
