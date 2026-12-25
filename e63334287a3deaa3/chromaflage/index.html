@@ -3237,6 +3237,16 @@ class Paint{
     if(s.length>60000)s=this.c.toDataURL('image/jpeg',.6);
     return s;
   }
+  // The same body in at most `max` characters: a rougher or smaller picture (load() draws any size over the whole atlas).
+  encodeIn(max){
+    let s=this.encode();if(s.length<=max)return s;
+    const webp=s.indexOf('data:image/webp')===0||this.c.toDataURL('image/webp').indexOf('data:image/webp')===0,at=(c,q)=>c.toDataURL(webp?'image/webp':'image/jpeg',q);
+    for(const [px,qs] of [[TEX,[.5,.25]],[TEX/2,[.75,.5,.25]],[TEX/4,[.8,.5,.2]],[TEX/8,[.7,.3]]]){
+      let c=this.c;if(px!==TEX){c=cnv(px,px);const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(this.c,0,0,px,px)}
+      for(const q of qs)if((s=at(c,q)).length<=max)return s;
+    }
+    return s;
+  }
   load(url,cb){
     if(typeof url!=='string'||!/^data:image\/(webp|jpeg|png);base64,/.test(url)||url.length>200000)return;
     const seq=++this.loadSeq,img=new Image();
@@ -3791,7 +3801,14 @@ function cleanSet(s){
   return{mode:s.mode==='infect'?'infect':'classic',map:n('map',-1,MAPS.length-1),hide:n('hide',5,300),seek:n('seek',30,900),sk:n('sk',0,MAX_ROOM-1),tn:tn&&tn<10?10:tn};
 }
 function defaultSet(){return cleanSet(store.get('hostset',null))}
-function lobbyRS(prev,set){return{id:prev?prev.id:0,ph:'lobby',t0:now(),dur:0,map:prev?prev.map:0,set:set||(prev&&prev.set)||defaultSet(),sk:[],pl:[],fd:{},sc:prev?prev.sc||{}:{},tn:prev?prev.tn||{}:{},as:0,lr:1}}
+// Scores and seeker turns stay for people who left (they may come back), but not for everyone a busy room has ever had:
+// the round has to fit in one message to the relay.
+function keepFew(o){
+  const ks=Object.keys(o||{}),MAX=12;if(ks.length<=MAX)return o||{};
+  const live=liveIds(),out={};for(const u of ks.filter(u=>live.indexOf(u)<0).slice(-Math.max(0,MAX-live.length)).concat(ks.filter(u=>live.indexOf(u)>=0)))out[u]=o[u];
+  return out;
+}
+function lobbyRS(prev,set){return{id:prev?prev.id:0,ph:'lobby',t0:now(),dur:0,map:prev?prev.map:0,set:set||(prev&&prev.set)||defaultSet(),sk:[],pl:[],fd:{},sc:keepFew(prev&&prev.sc),tn:keepFew(prev&&prev.tn),as:0,lr:1}}
 function liveIds(){if(G.mode==='practice')return[...ents.keys()];const a=[Net.uid];for(const k of Net.others.keys())if(Net.live(k))a.push(k);return a}
 function newRound(prev){
   const ids=liveIds(),set=prev.set,tn=Object.assign({},prev.tn||{});
@@ -3799,7 +3816,7 @@ function newRound(prev){
   const order=ids.slice().sort((a,b)=>((tn[a]||0)-(tn[b]||0))||((hashStr(a+prev.id)%997)-(hashStr(b+prev.id)%997)));
   const sk=order.slice(0,Math.max(1,n));for(const u of sk)tn[u]=(tn[u]||0)+1;
   const map=set.map>=0?set.map:rotMap(now());
-  return{id:(prev.id|0)+1,ph:'hide',t0:now(),dur:set.hide*1000,map,set,sk,pl:ids,fd:{},sc:prev.sc||{},tn,res:null,as:0};
+  return{id:(prev.id|0)+1,ph:'hide',t0:now(),dur:set.hide*1000,map,set,sk,pl:ids,fd:{},sc:keepFew(prev.sc),tn:keepFew(tn),res:null,as:0};
 }
 function setRS(rs){
   G.rs=rs;
@@ -4361,9 +4378,10 @@ const LIVE_MS=12000;
 function withTimeout(p,ms,msg){let t;return Promise.race([p,new Promise((_,rej)=>{t=setTimeout(()=>rej(new Error(msg)),ms)})]).finally(()=>clearTimeout(t))}
 function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('Could not load '+src));document.head.appendChild(s)})}
 // Positions go out 20 times a second on the game relay (10 on Firebase), so other players are shown closer to now.
+const PD_MAX=3300,PF_LEN=3300,PF_MAX=20,PF_WAIT=2500;   // the paint's sizes in characters, and how long it has to rest before the full copy goes (ms)
 const NET_DT=(window.NetRelay&&NetRelay.enabled)?.05:.1;
 const Net={
-  ready:false,uid:null,db:null,offset:0,room:null,refs:null,isPublic:false,j:0,others:new Map(),hbT:0,lastPos:'',rsStr:'',pv:0,
+  ready:false,uid:null,db:null,offset:0,room:null,refs:null,isPublic:false,j:0,others:new Map(),hbT:0,lastPos:'',rsStr:'',pv:0,fullT:0,pfN:0,heard:0,okAt:0,
   now(){return Date.now()+this.offset},
   async init(){
     if(this.ready)return;
@@ -4401,12 +4419,12 @@ const Net={
     const roomRef=this.db.ref('rooms/'+room);
     this.room=room;this.isPublic=!!isPublic;this.others.clear();this.lastPos='';this.rsStr='';
     this.refs={players:roomRef.child('players'),me:roomRef.child('players/'+this.uid)};
-    this.j=Math.round(this.now());this.pv=1;
-    const node=Object.assign(this.base(),{pv:this.pv,pd:me.av.paint.encode()});
+    this.j=Math.round(this.now());this.pv=1;this.pfN=0;
+    const node=Object.assign(this.base(),{pv:this.pv,pd:me.av.paint.encodeIn(PD_MAX)});this.fullT=performance.now()+PF_WAIT;
     try{await withTimeout(this.refs.me.set(node),10000,NET_BLOCKED)}
     catch(e){this.refs=null;throw new Error(e.message===NET_BLOCKED?NET_BLOCKED:'The database rules blocked the game ('+(e.code||e.message||'permission denied')+'). They need to allow rooms/cf-… the same way they allow Rumble Karts rooms.')}
     G.lastPaintBytes=node.pd.length;this.ktSent=node.kt||'';
-    this.refs.me.onDisconnect().remove();
+    this.heard=performance.now();this.okAt=0;this.refs.me.onDisconnect().remove();
     const up=s=>{if(s.key!==this.uid)onNode(s.key,s.val())};
     this.refs.players.on('child_added',up);this.refs.players.on('child_changed',up);
     this.refs.players.on('child_removed',s=>{if(s.key!==this.uid)onNodeGone(s.key)});
@@ -4414,13 +4432,25 @@ const Net={
     const players=this.refs.players;players.once('value',()=>{if(this.refs&&this.refs.players===players)this.loaded=true});
     try{if(!isPublic)history.replaceState(null,'','#'+room)}catch(e){}
   },
-  upd(o){if(!this.refs)return;o.ts=Math.round(this.now());this.hbT=performance.now();this.refs.me.update(o).catch(()=>{})},
+  upd(o){if(!this.refs)return;o.ts=Math.round(this.now());this.hbT=performance.now();this.refs.me.update(o).then(()=>{this.heard=performance.now()},()=>{})},
+  // Has the server answered lately? While it hasn't, and for a moment after it does again, everyone else looks gone, and
+  // a page that went by that would make itself the host and hand its old round to people who never stopped playing.
+  sure(){const t=performance.now();if(t-this.heard>5000){this.okAt=t+1500;return false}return t>=this.okAt},
+
   pubPos(){
     if(!this.refs||!me)return;const e=me;
     const s=[r2(e.pos.x),r2(e.pos.y),r2(e.pos.z),r3(e.yaw),e.pose,e.flat,e.wall,e.aimPitch==null?'':r2(e.aimPitch)].join(',');
     if(s!==this.lastPos||performance.now()-this.hbT>2000){this.lastPos=s;const o={x:r2(e.pos.x),y:r2(e.pos.y),z:r2(e.pos.z),h:r3(e.yaw),po:e.pose,fl:e.flat,wl:e.wall};o.p=e.aimPitch==null?null:r2(e.aimPitch);this.upd(o)}
   },
-  sendPaint(){if(!this.refs||!me)return;const pd=me.av.paint.encode();this.pv++;G.lastPaintBytes=pd.length;this.upd({pv:this.pv,pd,s:me.shape,rf:Math.round(me.rough*100)})},
+  // The relay takes 4 KB in one message, so the paint goes out as pd, a copy that fits (rougher if it has to be), and once
+  // the painting rests, in full as pieces f0, f1... with fn, "version:how many" (see notes: Chromaflage, paint).
+  sendPaint(){if(!this.refs||!me)return;const pd=me.av.paint.encodeIn(PD_MAX);this.pv++;G.lastPaintBytes=pd.length;this.fullT=performance.now()+PF_WAIT;this.upd({pv:this.pv,pd,s:me.shape,rf:Math.round(me.rough*100)})},
+  sendFull(){
+    if(!this.refs||!me||!this.fullT||performance.now()<this.fullT||G.stroking)return;this.fullT=0;
+    const s=me.av.paint.encode(),n=s.length<=PD_MAX?0:Math.ceil(s.length/PF_LEN),o={fn:n?this.pv+':'+n:null};
+    for(let i=0;i<Math.max(n,this.pfN||0);i++)o['f'+i]=i<n?this.pv+':'+s.slice(i*PF_LEN,(i+1)*PF_LEN):null;
+    if(!n&&!this.pfN)return;this.pfN=n;this.upd(o);
+  },
   pubRS(rs){const s=JSON.stringify(rs);if(s===this.rsStr)return;this.rsStr=s;this.upd({rs:s,he:G.he})},
   live(uid){const o=this.others.get(uid);return !!o&&this.now()-o.ts<LIVE_MS},
   elect(){
@@ -4456,6 +4486,12 @@ function sanitizeRS(p){
     ...(p.ph==='lobby'&&p.lr===1?{lr:1,al:numIn(p.al,0,t+3e5,0),rr:numIn(p.rr,0,t+3e5,0)}:{}),
     res:isObj(res)?{win:res.win==='seekers'?'seekers':'hiders',pts:intMap(res.pts),names:idMap(res.names,v=>cleanName(typeof v==='string'?v:'')||undefined),at:numIn(res.at,0,3600,0)}:null};
 }
+// the full paint from its pieces, once every one of this version is here ('' until then)
+function paintPieces(v){
+  const f=v.fn.split(':'),n=+f[1];if(+f[0]!==v.pv||!(n>0&&n<=PF_MAX))return'';
+  let s='';for(let i=0;i<n;i++){const t=v['f'+i],h=v.pv+':';if(typeof t!=='string'||t.length>PF_LEN+20||t.indexOf(h)!==0)return'';s+=t.slice(h.length)}
+  return s;
+}
 function onNode(uid,v){
   if(!v||typeof v!=='object')return;
   const str=(x,n)=>typeof x==='string'&&x.length<=n?x:'',he=+v.he;
@@ -4482,7 +4518,8 @@ function onNode(uid,v){
   const sz=clamp(v.sz|0,0,2);if(sz!==e.size){e.size=sz;e.moveT=clock}
   const rf=numIn(+v.rf,0,100,0)/100;if(rf!==e.rough){e.rough=rf;e.av.setRough(rf)}
   e.aimPitch=finN(v.p)?clamp(v.p,-1.6,1.6):null;
-  if(typeof v.pv==='number'&&v.pv!==e.paintVer&&typeof v.pd==='string'){e.paintVer=v.pv;e.av.paint.load(v.pd)}
+  if(typeof v.pv==='number'&&v.pv!==e.paintVer&&typeof v.pd==='string'){e.paintVer=v.pv;e.paintFull=0;e.av.paint.load(v.pd)}
+  if(typeof v.fn==='string'&&v.pv===e.paintVer&&!e.paintFull){const full=paintPieces(v);if(full){e.paintFull=1;e.av.paint.load(full)}}
   if(typeof v.sh==='string'&&v.sh.length<=200&&v.sh!==e.shotSeen){const first=!e.shotSeen;e.shotSeen=v.sh;if(!first&&clock-(e.shotFxT||-9)>.1){e.shotFxT=clock;remoteShot(e,v.sh)}}
   if(o.ta!==e.taSeen){const first=e.taSeen==null;e.taSeen=o.ta;if(!first&&o.ta&&clock-(e.taFxT||-9)>.5){e.taFxT=clock;doTauntFx(e)}}
   // round state from the host
@@ -4538,7 +4575,7 @@ function updateRemotes(dt){
 }
 function onlineTick(){
   if(!Net.refs)return;
-  if(!Net.loaded||performance.now()-G.joinedAt<1800)return;
+  if(!Net.loaded||!Net.sure()||performance.now()-G.joinedAt<1800)return;
   const h=Net.elect();
   if(h!==G.hostUid){G.hostUid=h;if(h===Net.uid)becomeHost();else if(G.host)stopHost();renderLobby()}
   if(G.host)hostTick();
@@ -4859,7 +4896,7 @@ function step(dt){
   if((G.mode==='online'||G.mode==='practice')&&!frozen){
     if(me)controlMe(dt);
     if(G.mode==='practice'){botsTick(dt);G.hostT=(G.hostT||0)-dt;if(G.hostT<=0){G.hostT=.2;hostTick()}}
-    else{updateRemotes(dt);G.hostT=(G.hostT||0)-dt;if(G.hostT<=0){G.hostT=.2;onlineTick()}G.netT=(G.netT||0)-dt;if(G.netT<=0){G.netT=NET_DT;Net.pubPos();flushPaint(false)}}
+    else{updateRemotes(dt);G.hostT=(G.hostT||0)-dt;if(G.hostT<=0){G.hostT=.2;onlineTick()}G.netT=(G.netT||0)-dt;if(G.netT<=0){G.netT=NET_DT;Net.pubPos();flushPaint(false);Net.sendFull()}}
     roundTimers(dt);
   }
   if(G.mode==='menu'){const w=ents.get('aw');if(w){w.spd=0}}
@@ -5036,7 +5073,10 @@ if(isTouch){$('touchNote').hidden=false;document.body.classList.add('touch');
   // Controls, for thumbs
   document.querySelectorAll('.keys').forEach(k=>{k.innerHTML=[['Left thumb','Move'],['Right thumb','Look'],['Jump','Jump'],['Paint','Paint studio'],['Crouch','Crouch'],['Lie','Lie flat'],['Flat','Flatten against a wall'],['Stick','Stick to a wall'],['Squeak','Squeak (bonus point)'],['Tag','Tag (seekers; hold to keep firing)']].map(a=>'<div><dt>'+a[0]+'</dt><dd>'+a[1]+'</dd></div>').join('')});
   document.querySelectorAll('.setting>span').forEach(s=>{if(s.textContent==='Mouse speed')s.textContent='Look speed'})}
-addEventListener('pagehide',()=>{if(Net.refs)Net.leave()});
+// The page is closing, reloading, or being put away by the browser (it may show it again: Back and Forward). netrelay.js
+// says goodbye and joins again, so the room isn't left here, or a page that is shown again would sit in a dead match.
+// Shown again, we count as out of touch: everyone else played on, and may have a new host.
+addEventListener('pageshow',e=>{if(e.persisted)Net.heard=-1e9});
 // A tab in the background gets no animation frames, so the main loop stops. Keep this player in the room with a slow
 // timer instead (browsers still run it about once a second) and, if it's the host, keep the round moving and the tag
 // claims checked; otherwise after LIVE_MS everyone else would count it as gone and the round would stall.

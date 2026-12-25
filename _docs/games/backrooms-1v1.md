@@ -7,7 +7,8 @@ shooter in Level 0 of the Backrooms (Three.js). Practice is you against the Enti
 browser. Online rooms hold up to 8 players split into Red and Blue (1v1 to 4v4, uneven teams like 4v3 are allowed
 and never filled with bots) in the Firebase Realtime Database under `rooms/br-…` (same project and rules as Rumble
 Karts; invite links go through the home page as `#br-<code>`). Quick match waits in `rooms/br-queue/players` and
-pairs two people into a `br-q…` room for a 1v1. Each player writes only their own node `players/<uid>`: `n`, `c`,
+pairs two people into a `br-q…` room for a 1v1: whoever sees the pair first writes the other's id in its own queue
+entry (`to`) and leaves it there for 4 s, so the other always finds it, however slow their line. Each player writes only their own node `players/<uid>`: `n`, `c`,
 `x`, `z`, `h` and `ts` always (the shared rules expect that shape), plus height, pitch, health, shield, weapon, a
 dead flag, the match `m` and round `rd` the position belongs to, the team picked in the lobby `t`, kills this match
 `k`, join time `j`, `mv`, the newest map version the page can build (3), and `ev`, set to 1 by a page that can edit
@@ -24,10 +25,14 @@ in it (see Editing builds). The host writes with transactions guarded on `id`, `
 the time of writing because the rules cap how far ahead it can be. Shots, builds and deaths go through
 `events/<push>` (deleted after 5 s): the shooter's rays pass through teammates and the shot lists only the enemies
 it hit; the victim applies damage only from someone on the other team of the same match, and reports its own death
-naming the last shooter, which gives the kill credit. A round ends when one team has nobody left: dead, or silent
-for 10 s (a closed tab removes its node at once). A team with nobody left in the room (disconnected, or silent for
-20 s) forfeits the match. A host whose own tab has just frozen waits a moment for the queued updates before judging
-anyone. Players who join mid-match wait in the lobby or watch until the next one, and dead players watch a living
+naming the last shooter, which gives the kill credit. A hit counts only for what the gun it names can do, from as far
+as it reaches and as often as it fires (`hitOk`), and not more than 3 s after it was sent (`at`). A round ends when one
+team has nobody left: dead, or silent for 10 s. A team with nobody left in the room (left, or silent for 20 s) forfeits
+the match. Leaving from the menu says so (`q`) and counts at once; whoever vanishes without that may only be
+reloading and gets 10 s to come back, and finds their place, health and score kept for the tab (`backrooms:here` in
+sessionStorage). A host whose own tab has just frozen, or that the server has stopped answering, waits until it has
+been answered again for a moment before judging anyone. The page doesn't leave the room itself when it closes: `netrelay.js` says goodbye, and joins again if the
+browser shows the page again (Back and Forward), which then counts as out of touch. Players who join mid-match wait in the lobby or watch until the next one, and dead players watch a living
 teammate (click, or tap Next on a touch screen, for the next one).
 
 **Find tags:** once a round's fight has run for 1 minute 30 seconds (`FIND_AT`), every 15 seconds (`FIND_EVERY`) a
@@ -130,7 +135,8 @@ shapes both ways round (shots straight and slanted through every tile from both 
 thrown and jumping bodies), all 15 floor shapes and all 15 ramp shapes in all four directions, at 60, 30 and 20
 frames a second, and whole pieces compared number for number with the page before editing. Online an edit travels as
 the build message for that spot again with `ed` added, the host answers anyone who comes into a round late (`bq`)
-with every piece standing, its health, shape and team (`bs`), and only the team that built a piece may reshape it (a
+with every piece standing, its health, shape and team (`bs`, 70 pieces to a message, because the relay takes 4 KB in
+one), and only the team that built a piece may reshape it (a
 message from anyone else is ignored). A page from before editing ignores a build for a spot that is taken, so it
 would keep the whole piece; to keep a mixed room agreeing on the shapes, every page says in its player node whether
 it can edit (`ev`), and the host turns editing on for a match (`ed: 1` in the round node, written like `mv`) only if

@@ -34,7 +34,8 @@ yaw and pitch, `w` gun slot, `sc` shots fired, `lf` life number, `a` alive, `m` 
 time, `v` format (1), and `ev/e0`…`ev/e31`, a ring of events with a number `i` that only goes up (`h` a hit you
 landed, added up per target per update, `sv` a shove, `pj` a launcher shot; from the host `kl` a kill, `hu` you were
 hurt, `hm` your hit killed, `kn` knockback, `bo` storm core, `ct`/`nt` feed lines). The host is the live player with
-the smallest `j` (a tab that was frozen for 5 s goes to the back of the line); its browser runs the match exactly as
+the smallest `j` (a tab that was frozen for 5 s, or that the server has stopped answering for about as long, takes a
+new `j` and so goes to the back of the line, and picks nobody until 1.5 s after it is answered again); its browser runs the match exactly as
 the original's host did (bots, damage, kills, clock, flags, storm core, gun tiers) and also writes `rs` (the match:
 `id`, `st` lobby / play / end, `md` mode, `bl` bot level, `nb` bots, `t0` start and `len` length rather than an end
 time, `et` when it ended), `ch` (one row per fighter: id, alive, health, shield, kills, deaths, spawn shield, best
@@ -42,9 +43,12 @@ streak, team, tier, storm core, life, and where it last spawned, which is how a 
 and looks), `bt` (bots' positions and shot counts), `cf` (flags and score) and `k` (storm core ready). Players send
 their own position about 12 times a second and the host its bots at the same rate; every fighter is drawn from those
 time-stamped updates with `netsmooth.js`, and others' shots are drawn from the `sc` counts. Each browser is trusted
-for its own position and hits, so it isn't cheat-proof. If the host leaves, the next in line takes over the match
+for its own position; the host takes a reported hit only for what the gun it names can do, from where it can reach and
+as often as it fires (`hitWorth`), and not one sent more than 3 s ago. If the host leaves, the next in line takes over the match
 from the last state it heard, and its bots become that browser's to run; people who join mid-match take a bot's
-place.
+place. Someone who drops out or reloads and comes back in the same match gets their score, team and, if they were
+still up, their health back (the host keeps them in `NET.left`). The page doesn't leave the room itself when it closes: `netrelay.js` says goodbye, and joins again if the
+browser shows the page again (Back and Forward), which then counts as out of touch.
 
 **Leaderboards:** play time through `stats.js`, and `kills`, `kdkills`, `deaths`, `mkills` (most in a match) and
 `wins` (online only, with at least one other real player in the match); the boards are in `leaderboard.js`.

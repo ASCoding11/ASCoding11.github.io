@@ -3826,7 +3826,7 @@ const Net={
   check(){
     const v=this.cur;if(!v||this.joining||!this.refs)return;
     if(this.isNewRound(v)){onMatch(v);return}
-    const t=performance.now();if(t-this.checkT<1000)return;this.checkT=t;
+    const t=performance.now();if(t-this.checkT<1000)return;this.checkT=t;keepHere();
     let same=0,diff=0,n=1,old=false,mk=MAPS.length;const now=this.now();
     for(const e of remotes.values()){const q=e.net;if(!q||now-(+q.ts||0)>10000)continue;n++;if(q.ar==null)old=true;mk=Math.min(mk,mapsOf(q));
       if(+q.m!==this.wm()||q.mp==null)continue;if(+q.mp===mapIdx&&(+q.ar||0)===mapSm)same++;else diff++}
@@ -3854,7 +3854,7 @@ const Net={
   send(e){
     if(!online||!this.refs)return;
     const ref=this.refs.events.push();this.seen.add(ref.key);
-    const data=JSON.parse(JSON.stringify(e));data.by=this.uid;data.m=this.wm();data.t=firebase.database.ServerValue.TIMESTAMP;
+    const data=JSON.parse(JSON.stringify(e));data.by=this.uid;data.m=this.wm();data.at=Math.round(this.now());data.t=firebase.database.ServerValue.TIMESTAMP;
     ref.set(data).catch(()=>{});
     setTimeout(()=>ref.remove().catch(()=>{}),5000);
   },
@@ -3950,11 +3950,24 @@ function remoteShotFx(e){
   sfx(e.wkey,e.pos);
 }
 const ksHeard=new Map();
+// A hit on our egg counts only if the gun it names could have made it: how much, from how far, and how often. (With room
+// to spare for a slow line. Not one from while their connection was down either: we have long moved on. at: when it was
+// sent; an older page leaves it out.)
+function hitOk(ev,att){
+  if(Net.now()-ev.at>3000)return false;
+  const w=WEAPONS[ev.w],ml=ev.w==='melee';if(!w&&!ml)return false;
+  const cap=ml?55:w.dmg*w.head*(w.pellets||1);if(!(+ev.dmg<=cap+1))return false;
+  if(!att.tpos||att.tpos.distanceTo(player.pos)>(ml?8:w.range*3+50))return false;
+  const t=performance.now(),a=att.hb=(att.hb||[]).filter(h=>t-h[0]<1500),per=ml?.6:w.burst?w.cd/w.burst:w.cd;
+  if(a.reduce((s,h)=>s+h[1],0)+ +ev.dmg>cap*(1.5/per+2))return false;
+  a.push([t,+ev.dmg]);return true;
+}
 function handleEvent(ev){
   if(Net.matchId==null||ev.m!==Net.wm()||state==='menu')return;
   if(ev.type==='hit'&&ev.to===Net.uid){
     const att=entById(ev.by)||{id:ev.by,name:'Someone',pos:null};
     if(mapCtf&&att.team===player.team)return;   // never from a team-mate
+    if(!hitOk(ev,att))return;
     damage(player,clamp(+ev.dmg||0,0,200),att,!!ev.hd,String(ev.w||''));
   }else if(ev.type==='died'){
     // by = the egg that was cracked (it sends its own death), kb = who cracked it
@@ -3983,6 +3996,18 @@ function handleEvent(ev){
     else if(ev.k==='fry'){if(!fry&&late<KS_FRY+2){startFry(o,Math.max(0,KS_FRY-late));ksFeed(o,'fry')}}
   }
 }
+// Your score in this match, kept for this tab only: a page that reloads carries on with it.
+const HERE='shellcrackers:here';let kept='';
+function keepHere(){
+  const v=Net.cur;if(state!=='playing'||!v||v.id!==Net.matchId)return;
+  const s=JSON.stringify([Net.room,v.id,v.ends,player.kills,player.deaths,player.gg]);
+  if(s!==kept){kept=s;try{sessionStorage.setItem(HERE,s)}catch(e){}}
+}
+function carryOn(v){
+  let h=null;try{h=JSON.parse(sessionStorage.getItem(HERE)||'null')}catch(e){}
+  if(!Array.isArray(h)||h[0]!==Net.room||h[1]!==v.id||h[2]!==v.ends)return;
+  player.kills=h[3]|0;player.deaths=h[4]|0;player.gg=RULES.ladder?clamp(h[5]|0,0,RULES.ladder.length-1):0;hudDirty=true;
+}
 function onMatch(v){
   const first=Net.matchId==null;
   Net.matchId=v.id;matchEnds=roundEnd(v);ctfOn=Net.ctfRoom;Net.gm=gmOf(v);setRules(Net.gm);
@@ -3991,7 +4016,7 @@ function onMatch(v){
   clearTimeout(Net.waitT);if(state!=='playing')setMsg('');
   resetFx();if(!sameMap)buildMap(mi,sm);
   for(const e of remotes.values())e.active=inMyMatch(e.net);
-  player.kills=0;player.deaths=0;player.streak=0;player.gg=0;target=TARGET_ONLINE;$('goal').textContent=goalText();
+  player.kills=0;player.deaths=0;player.streak=0;player.gg=0;if(first)carryOn(v);target=TARGET_ONLINE;$('goal').textContent=goalText();
   // capture the flag: the flags and score as the match has them, and (on arriving) a team
   if(mapCtf){if(first)ctfPick();ctfSync(ctfNorm(v.ctf),true);ctfGone[0]=ctfGone[1]=0;ctfSeen[0]=ctfSeen[1]=false}
   if(mapCtf){if(!(wasIn&&sameMap)){respawn(player);sfx('spawn')}}
@@ -4337,7 +4362,9 @@ document.addEventListener('backroom:lang',()=>{
   setTouchUI(touchUI);renderRank();renderRulesUI();setT('tKeys',trainKeysText());
   if(state==='playing'){if(mode!=='training'&&!mapCtf&&!RULES.ladder)setT('myL',TX('Your cracks'));$('goal').textContent=goalText();if(paused)showPause()}
 });
-addEventListener('pagehide',()=>{leaveCheck();Net.leave()});
+// The page is closing, reloading, or being put away by the browser (it may show it again: Back and Forward). netrelay.js
+// says goodbye and joins again, so the room isn't left here, or a page that is shown again would sit in a dead match.
+addEventListener('pagehide',leaveCheck);
 
 // An invite opens this page with #sc-<code>: fill in the room and point at the join button.
 const inv=/^#sc-([a-z0-9-]{1,17})$/.exec(location.hash);

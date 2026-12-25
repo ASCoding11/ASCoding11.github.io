@@ -980,7 +980,7 @@ const SHOP = [
 // ------------------------------------------------------------------ state
 const G = {
   mode: 'menu', solo: true, host: true, R: null, beds: [1, 1, 1, 1], up: [{}, {}, {}, {}], third: 0, camNear: false, paused: false,
-  bellRung: false, sunWarned: false, overShown: false, startShown: false, spect: { x: 56, y: 34, z: 20, yaw: 0, pitch: -0.5 }
+  bellRung: false, sunWarned: false, overShown: false, startShown: false, backT: [-1e9, -1e9, -1e9, -1e9], spect: { x: 56, y: 34, z: 20, yaw: 0, pitch: -0.5 }
 };
 const ents = new Map();
 let me = null;
@@ -1897,7 +1897,7 @@ function doBreak(e, x, y, z) {
 // ------------------------------------------------------------------ rounds
 function clearEnts() { for (const e of ents.values()) e.dispose(); ents.clear(); me = null; }
 function startRound(R) {
-  G.R = R; G.mode = 'play'; G.beds = [0, 0, 0, 0]; G.up = [{}, {}, {}, {}]; G.bellRung = false; G.sunWarned = false; G.overShown = false; G.startShown = false; G.paused = false;
+  G.R = R; G.mode = 'play'; G.beds = [0, 0, 0, 0]; G.up = [{}, {}, {}, {}]; G.bellRung = false; G.sunWarned = false; G.overShown = false; G.startShown = false; G.paused = false; G.backT.fill(-1e9);
   R.act.forEach(t => { G.beds[t] = 1; });
   buildWorld(); buildDecor(); placeBeds(); dressWorld(); rebuildDirty(true);
   TEAMS.forEach((_, t) => { bedMeshes[t].visible = !!G.beds[t]; });
@@ -1917,7 +1917,7 @@ function startRound(R) {
     if (G.host) e.ai = newAI(b.r || 'rush');
     ents.set(b.id, e); spawn(e);
   });
-  if (me) { me.av.visible = false; me.held = 'blade'; }
+  if (me) { me.av.visible = false; me.held = 'blade'; if (!G.solo) carryOn(); }
   showScreen(null); $('hud').hidden = false; buildHotbar(); updBeds(); updRes(true);
   if (!G.solo) Net.subRound(R.id);
   if (!me) { banner('Match in progress', 'You\'ll be in the next one. Fly around and watch.'); G.spect.x = 56; G.spect.y = 34; G.spect.z = 10; }
@@ -1938,6 +1938,7 @@ function startSolo() {
 }
 function teamAlive(t) {
   if (!G.R.act.includes(t)) return false;
+  if (performance.now() - G.backT[t] < 10000) return true;   // one of them may only be reloading
   const mem = [...ents.values()].filter(e => e.team === t);
   if (!mem.length) return false;
   return mem.some(e => !e.out);
@@ -2013,7 +2014,7 @@ const LIVE_MS = 12000, MAX_ROOM = 8;
 function withTimeout(p, ms, msg) { let t; return Promise.race([p, new Promise((_, rej) => { t = setTimeout(() => rej(new Error(msg)), ms); })]).finally(() => clearTimeout(t)); }
 function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('Could not load ' + src)); document.head.appendChild(s); }); }
 const Net = {
-  ready: false, uid: null, db: null, offset: 0, room: null, refs: null, j: 0, others: new Map(), rid: null, rrefs: null, lastUp: 0, lastBt: 0, sent: '', evKeys: [],
+  ready: false, uid: null, db: null, offset: 0, room: null, refs: null, j: 0, others: new Map(), rid: null, rrefs: null, lastUp: 0, lastBt: 0, sent: '', evKeys: [], heard: 0, tickT: 0, awayT: 0,
   now() { return Date.now() + this.offset; },
   async init() {
     if (this.ready) return;
@@ -2031,7 +2032,8 @@ const Net = {
     this.ready = true;
   },
   async count(room) { const s = await this.db.ref('rooms/' + room + '/players').once('value'); let n = 0; s.forEach(c => { const v = c.val(); if (c.key !== this.uid && v && this.now() - (+v.ts || 0) < LIVE_MS) n++; }); return n; },
-  async join(room) {
+  // seated: runs once we have a place, before the round that may already be on is read
+  async join(room, seated) {
     const others = await withTimeout(this.count(room), 10000, NET_BLOCKED);
     if (others >= MAX_ROOM) throw new Error('That room is full (' + MAX_ROOM + ' players). Try another code.');
     const roomRef = this.db.ref('rooms/' + room);
@@ -2040,21 +2042,33 @@ const Net = {
     this.j = Math.round(this.now());
     try { await withTimeout(this.refs.me.set({ n: S.name, j: this.j, ts: Math.round(this.now()), t: -1, lk: (LK.wire && LK.wire()) || null }), 10000, NET_BLOCKED); }
     catch (e) { this.refs = null; throw new Error(e.message === NET_BLOCKED ? NET_BLOCKED : 'The database refused the room (' + (e.code || e.message) + ').'); }
-    this.refs.me.onDisconnect().remove();
+    this.heard = this.tickT = performance.now(); this.awayT = 0;
+    this.refs.me.onDisconnect().remove(); seated();
     const up = s => { if (s.key !== this.uid) onNode(s.key, s.val()); };
     this.refs.players.on('child_added', up); this.refs.players.on('child_changed', up);
     this.refs.players.on('child_removed', s => { if (s.key !== this.uid) onNodeGone(s.key); });
     this.refs.round.on('value', s => onRound(s.val()));
     try { history.replaceState(null, '', '#' + room); } catch (e) {}
   },
+  // Leaving from the menu. (A page that is closed or reloaded goes without q, and gets a few seconds to come back. q is
+  // the server's time because a plain value would be skipped when the remove comes right behind it.)
   leave() {
-    if (this.refs) { const r = this.refs; try { r.players.off(); r.round.off(); r.me.onDisconnect().cancel(); r.me.remove(); } catch (e) {} }
+    if (this.refs) { const r = this.refs; try { r.players.off(); r.round.off(); r.me.onDisconnect().cancel(); r.me.update({ q: firebase.database.ServerValue.TIMESTAMP }).catch(() => {}); r.me.remove(); } catch (e) {} }
     this.unsubRound(); this.refs = null; this.room = null; this.others.clear();
     try { history.replaceState(null, '', location.pathname); } catch (e) {}
   },
-  upd(o) { if (!this.refs) return; o.ts = Math.round(this.now()); this.refs.me.update(o).catch(() => {}); },
+  upd(o) { if (!this.refs) return; o.ts = Math.round(this.now()); this.refs.me.update(o).then(() => { this.heard = performance.now(); }, () => {}); },
   live(uid) { const o = this.others.get(uid); return !!o && this.now() - o.ts < LIVE_MS; },
+  // Out of touch: the server has stopped answering, or this page was asleep (a locked phone). By now the others are picking
+  // a new host, so go to the back of the queue before the line is back, or our old bots would take over from theirs, and
+  // nobody is host here until everyone has been heard again.
+  check() {
+    const t = performance.now(), gap = t - this.tickT; this.tickT = t;
+    if (Math.max(gap, t - this.heard) > LIVE_MS - 1500 && (this.others.size || this.awayT)) { if (!this.awayT) this.j = Math.round(this.now()); this.awayT = t; }
+    else if (this.awayT && t - this.awayT > 1500) this.awayT = 0;
+  },
   hostId() {
+    if (this.awayT) return '';
     let best = this.uid, bj = this.j;
     for (const [k, v] of this.others) { if (!this.live(k)) continue; if (v.j < bj || (v.j === bj && k < best)) { best = k; bj = v.j; } }
     return best;
@@ -2089,10 +2103,18 @@ function netBlock(x, y, z, t) {
   if (!valid) return;
   setBlock(x, y, z, t, true);
 }
+// a hit on a sleeper this page runs counts only if the one it names is another player's to answer for, and was near enough
+function hitOk(v, e) {
+  if (!v.by) return true;
+  const by = ents.get(v.by); if (!by || simLocal(by) || (G.R.as[v.by] != null && v.by !== v.from)) return false;
+  return v.how !== 'hit' || by.pos.distanceTo(e.pos) < HIT_REACH + 8;   // (room to spare for a slow line and a fast fall)
+}
 function onEv(v) {
   if (G.mode !== 'play') return;
+  // thrown or landed while their connection was down, at someone who has long moved on
+  if ((v.k === 'h' || v.k === 'p' || v.k === 'x') && Net.now() - v.ts > 3000) return;
   switch (v.k) {
-    case 'h': { const e = ents.get(v.to); if (e && simLocal(e)) { applyHit(e, clamp(+v.d || 0, 0, 12), clamp(+v.kx || 0, -30, 30), clamp(+v.kz || 0, -30, 30), clamp(+v.ky || 0, 0, 12), String(v.by || ''), v.how); if (v.cr) hitFx(e, true); } else if (e) hitFx(e, !!v.cr); break; }
+    case 'h': { const e = ents.get(v.to); if (e && simLocal(e) && !hitOk(v, e)) break; if (e && simLocal(e)) { applyHit(e, clamp(+v.d || 0, 0, 12), clamp(+v.kx || 0, -30, 30), clamp(+v.kz || 0, -30, 30), clamp(+v.ky || 0, 0, 12), String(v.by || ''), v.how); if (v.cr) hitFx(e, true); } else if (e) hitFx(e, !!v.cr); break; }
     case 'k': onKill({ v: String(v.v), by: String(v.by || ''), fin: v.fin ? 1 : 0, how: String(v.how || ''), cu: clamp(v.cu | 0, 0, 999), ag: clamp(v.ag | 0, 0, 999), mo: clamp(v.mo | 0, 0, 99) }); break;
     case 'p': throwProj(null, v.kind === 'seed' ? 'seed' : v.kind === 'arrow' ? 'arrow' : 'ember', true, v); break;
     case 'x': explode(+v.x, +v.y, +v.z, '', -1, true); break;
@@ -2101,16 +2123,18 @@ function onEv(v) {
 }
 function onNode(uid, v) {
   if (!v || typeof v !== 'object') return;
-  const o = Net.others.get(uid) || {};
+  const o = Net.others.get(uid) || {}; o.q = v.q;
   o.n = cleanName(v.n) || 'Sleeper'; o.j = +v.j || 0; o.ts = Math.min(+v.ts || 0, Net.now() + 5000);
   Net.others.set(uid, o);
   const lk = typeof v.lk === 'string' ? v.lk.slice(0, 24) : ''; if (lk !== (o.lk || '')) { o.lk = lk; const e = G.R && ents.get(uid); if (e && LK.dress) { LK.dress(e, lk); dressWorld(); rebuildDirty(true); } }   // what they wear: said once, on joining
   if (G.mode === 'lobby') renderLobby();
   // the host's bots
-  if (typeof v.bt === 'string' && v.bt.length < 8000 && G.R && v.rid === G.R.id && !G.host) {
+  if (typeof v.bt === 'string' && v.bt.length < 8000 && G.R && v.rid === G.R.id && !G.host && uid === Net.hostId()) {
     try { const arr = JSON.parse(v.bt); arr.forEach(a => applyEntState(ents.get(String(a[0])), a.slice(1), o.ts)); } catch (e) {}
   }
-  const e = ents.get(uid);
+  let e = ents.get(uid);
+  // back in the match after a lost connection or a reload: so is their sleeper
+  if (!e && G.mode === 'play' && v.rid === G.R.id && G.R.as[uid] != null) { e = new Ent(uid, o.n, G.R.as[uid], 'remote'); ents.set(uid, e); spawn(e); if (LK.dress) LK.dress(e, lookOf(uid)); }
   if (e && e.kind === 'remote' && v.rid === G.R.id) applyEntState(e, [v.x, v.y, v.z, v.h, v.p, v.hp, v.a, v.o, v.it, v.bl, v.ar, v.sw, v.kl, v.fk, v.bd, v.sn], o.ts);
 }
 function applyEntState(e, a, ts) {
@@ -2130,8 +2154,9 @@ function applyEntState(e, a, ts) {
   }
 }
 function onNodeGone(uid) {
-  Net.others.delete(uid);
+  const q = (Net.others.get(uid) || {}).q; Net.others.delete(uid);
   const e = ents.get(uid);
+  if (e) G.backT[e.team] = e.out || q ? -1e9 : performance.now();
   if (e) { feed(`${nameTag(e)} left`); e.dispose(); ents.delete(uid); }
   if (G.mode === 'lobby') renderLobby();
 }
@@ -2726,7 +2751,7 @@ $('bJoin').onclick = async () => {
   if (!code) { $('onMsg').textContent = 'Type a room code.'; return; }
   S.room = code; store.set('room', code);
   $('onMsg').textContent = 'Connecting…'; $('bJoin').disabled = true;
-  try { await Net.init(); await Net.join('bf-' + code); G.solo = false; G.mode = 'lobby'; $('onMsg').textContent = ''; showScreen('sLobby'); renderLobby(); }
+  try { await Net.init(); await Net.join('bf-' + code, () => { G.solo = false; G.mode = 'lobby'; $('onMsg').textContent = ''; showScreen('sLobby'); renderLobby(); }); }
   catch (e) { $('onMsg').textContent = e.message || String(e); }
   finally { $('bJoin').disabled = false; }
 };
@@ -2912,7 +2937,7 @@ function frame(t) {
       const f = nearestFoeTeam(tm, b.position, 7); const ring = b.userData.ring;
       ring.visible = !!f; if (f) ring.material.opacity = 0.4 + Math.sin(t * 0.012) * 0.35;
     });
-  } else if (G.mode === 'lobby' && !G.solo) netTick(dt);
+  } else if ((G.mode === 'lobby' || G.mode === 'over') && !G.solo) netTick(dt);   // (on the results too, or the others would take the host for gone)
   for (const e of ents.values()) drawEnt(e, dt, t / 1000);
   stepParts(dt);
   // the camera
@@ -2967,11 +2992,32 @@ function frame(t) {
 }
 function nearestFoeTeam(t, p, r) { for (const e of ents.values()) if (e.team !== t && e.alive && !e.out && Math.hypot(e.pos.x - p.x, e.pos.z - p.z) < r) return e; return null; }
 // publish my state and (host) the bots'
-let sendSig = '';
+let sendSig = '', keptT = 0;
+// Where you are in this match, kept for this tab only: a page that reloads carries on from there, with what it had, and
+// someone already out stays out.
+const HERE = 'bunkfall:here', HERE_K = ['hp', 'alive', 'out', 'respawnAt', 'blade', 'armor', 'pickT', 'axeT', 'shears', 'inv', 'cur', 'kills', 'finals', 'bedsBroken'];
+function keepHere() {
+  if (G.solo || !me || G.mode !== 'play' || !G.R) return;
+  const h = { room: Net.room, id: G.R.id, at: [r2(me.pos.x), r2(me.pos.y), r2(me.pos.z), r2(me.yaw)] }; for (const k of HERE_K) h[k] = me[k];
+  try { sessionStorage.setItem(HERE, JSON.stringify(h)); } catch (e) {}
+}
+function carryOn() {
+  let h = null; try { h = JSON.parse(sessionStorage.getItem(HERE) || 'null'); } catch (e) {}
+  if (!h || h.room !== Net.room || h.id !== G.R.id || !Array.isArray(h.at) || !h.inv || !h.cur) return;
+  for (const k of HERE_K) if (h[k] != null) me[k] = h[k];
+  me.pos.set(+h.at[0] || 0, +h.at[1] || 0, +h.at[2] || 0); me.yaw = +h.at[3] || 0;
+}
+// The page is closing, reloading, or being put away by the browser (it may show it again: Back and Forward). netrelay.js
+// says goodbye and joins again, so the room isn't left here, or a page that is shown again would sit in a dead match.
+// Shown again, we count as out of touch: everyone else played on, and may have a new host.
+addEventListener('pagehide', keepHere);
+addEventListener('pageshow', e => { if (e.persisted && Net.refs) { Net.heard = -1e9; Net.check(); } });
 function netTick(dt) {
   netT += dt;
+  Net.check();
   G.host = Net.hostId() === Net.uid;
-  // a new host takes the bots over
+  // a new host takes the bots over, and whoever isn't the host any more goes back to drawing the host's
+  if (!G.host && G.mode === 'play') for (const e of ents.values()) if (e.kind === 'bot') { e.kind = 'rbot'; e.ai = null; e.snaps.length = 0; e.lag = null; }
   if (G.host && G.mode === 'play') for (const e of ents.values()) if (e.kind === 'rbot') { e.kind = 'bot'; e.ai = newAI('rush'); e.vel.set(0, 0, 0); if (!e.inv.felt) e.inv.felt = 24; e.snaps.length = 0; }
   if (netT < 1 / 15) return;
   netT = 0;
@@ -2988,7 +3034,8 @@ function netTick(dt) {
       for (const e of ents.values()) if (e.kind === 'bot') arr.push([e.id, r2(e.pos.x), r2(e.pos.y), r2(e.pos.z), r2(e.yaw), r2(e.pitch), Math.ceil(e.hp), e.alive ? 1 : 0, e.out ? 1 : 0, ITEMS.indexOf(e.held), e.blade, e.armor, e.sw, e.kills, e.finals, e.bedsBroken, e.drawT > 0 ? 2 : 0]);
       o.bt = JSON.stringify(arr);
     }
-  }
+  } else o.bt = null;   // (what we said about them as the host is out of date)
+  if (performance.now() - keptT > 1000) { keptT = performance.now(); keepHere(); }
   const sig = JSON.stringify(o);
   if (sig !== sendSig || performance.now() - Net.lastUp > 1000) { sendSig = sig; Net.lastUp = performance.now(); Net.upd(o); }
 }

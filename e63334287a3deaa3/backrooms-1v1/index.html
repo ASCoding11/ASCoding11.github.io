@@ -1769,7 +1769,7 @@ function resetScores(){score={you:0,opp:0};matchTime=0;hud.feed.innerHTML='';fin
 function showHud(){state='playing';paused=false;$('osd').hidden=false;$('menu').hidden=true;$('end').hidden=true;$('pause').hidden=true;$('lobby').hidden=true;lobbyShown=false;$('hud').hidden=false;setScores()}
 
 function startPractice(){
-  initAudio();Net.leave();online=false;oppName='Entity';
+  initAudio();Net.leave(true);online=false;oppName='Entity';
   opp.present=true;player.present=true;player.team=undefined;setSuit(player.model,'me');
   resetScores();newRound();
   showHud();requestLock(true);
@@ -1800,7 +1800,7 @@ function pauseGame(){if(state!=='playing'||paused||lobbyShown)return;
 function resumeGame(fromClick){if(!paused)return;$('pause').hidden=true;paused=false;requestLock(fromClick)}
 function toMenu(){
   const was=online;
-  Net.leave();online=false;state='menu';$('osd').hidden=true;paused=false;$('pause').hidden=true;$('end').hidden=true;$('hud').hidden=true;$('lobby').hidden=true;lobbyShown=false;$('menu').hidden=false;hideGhosts();hud.banner.hidden=true;
+  Net.leave(true);online=false;state='menu';$('osd').hidden=true;paused=false;$('pause').hidden=true;$('end').hidden=true;$('hud').hidden=true;$('lobby').hidden=true;lobbyShown=false;$('menu').hidden=false;hideGhosts();hud.banner.hidden=true;
   opp.present=true;player.present=true;player.team=undefined;setSuit(player.model,'me');
   if(was){practiceMap();spawn(player,soloCell(0));spawn(opp,soloCell(1))}
   if(document.pointerLockElement)document.exitPointerLock();showAd('adMenu')}
@@ -2275,7 +2275,7 @@ function onNode(uid,v){
   const e=remotes.get(uid);if(e){e.name=cleanName(v.n);applyNode(e,v)}
 }
 function onNodeGone(uid){
-  const o=Net.others.get(uid);Net.others.delete(uid);lobbyDirty=true;
+  const o=Net.others.get(uid);Net.others.delete(uid);lobbyDirty=true;if(o&&!o.v.q)Net.gone.set(uid,performance.now());else Net.gone.delete(uid);
   if(o)feed(esc(TX('{n} left',{n:cleanName(o.v.n)})),'info');
   const e=remotes.get(uid);if(e){e.present=false;e.alive=false;e.model.visible=false}
 }
@@ -2307,7 +2307,7 @@ function onRound(r){
   if(typeof r.rz==='string'&&r.rz){const i=r.rz.indexOf('|'),v=r.rz.slice(0,i);if(v!==lastRz){lastRz=v;const t=parseRo(r.rz.slice(i+1)).get(Net.uid);if(t)setMyTeam(t)}}
   if(r.ph!=='lobby'){
     if(curMatch!==r.id){
-      curMatch=r.id;curRound=0;myKills=0;kills.clear();roster=parseRo(r.ro);matchTime=0;hud.feed.innerHTML='';watchMode=false;
+      curMatch=r.id;curRound=0;const h=here(r);myKills=h?h.k|0:0;kdm.m=r.id;kdm.d=h?h.d|0:0;kills.clear();roster=parseRo(r.ro);matchTime=0;hud.feed.innerHTML='';watchMode=false;
       for(const u of roster.keys())names.set(u,nameOf(u));
       syncRoster();
     }
@@ -2355,7 +2355,8 @@ function startOnlineRound(){
     if(roster.has(e.uid)){e.present=Net.live(e.uid,10000);spawn(e,cellFor(e.uid));e.wi=0;setGun(e.model,0)}
   }
   const t=roster.get(Net.uid);player.team=t;
-  if(t){player.present=true;setSuit(player.model,t);spawn(player,cellFor(Net.uid));player.wi=0;setGun(player.model,0);mode='combat'}
+  if(t){player.present=true;setSuit(player.model,t);spawn(player,cellFor(Net.uid));player.wi=0;setGun(player.model,0);mode='combat';
+    const h=here(RD);if(h&&h.r===curRound&&Array.isArray(h.at)){player.pos.set(+h.at[0]||0,+h.at[1]||0,+h.at[2]||0);player.hp=clamp(+h.hp||0,0,100);player.shield=clamp(+h.sh||0,0,100);if(!h.al){player.alive=false;player.dieT=3}}}   // reloaded in the middle of this round
   else{player.present=false;player.alive=false;player.model.visible=false}
   banner(TX('ROUND {n}',{n:curRound}),TX('Red {a} – {b} Blue',{a:RD.sr|0,b:RD.sb|0})+' · '+(t?TX("you're {t}",{t:TX(TEAM_NAME[t])}):TX('watching')),1.8);
   Net.publishSoon();
@@ -2378,6 +2379,14 @@ function killFeed(k,v,wi,head){
   const nm=u=>`<span class="${roster.get(u)||''}">${u===Net.uid?esc(TX('You')):esc(nameOf(u))}</span>`;
   feed((k?nm(k)+' <b>⟶</b> ':'')+nm(v)+tail,k===Net.uid?'you':v===Net.uid?'them':'info');
 }
+// A hit on you counts only if the gun it names could have made it: how much, from how far, and how often (with room to
+// spare for a slow line).
+function hitOk(from,gun,d){
+  const cap=gun.dmg*gun.pellets*gun.head+1;if(!from||!(d>0&&d<=cap)||from.pos.distanceTo(player.pos)>gun.range+15)return false;
+  const t=performance.now(),a=from.hb=(from.hb||[]).filter(h=>t-h[0]<1500);
+  if(a.reduce((s,h)=>s+h[1],0)+d>cap*(1.5/gun.rate+2))return false;
+  a.push([t,d]);return true;
+}
 function handleEvent(e){
   if(curMatch==null||e.m!==curMatch)return;
   const sameRound=e.r===curRound&&inPlay();
@@ -2386,10 +2395,12 @@ function handleEvent(e){
     const o=Array.isArray(e.o)?new V3(e.o[0],e.o[1],e.o[2]):null;const ends=Array.isArray(e.e)?e.e:[];
     if(o){for(const p of ends)if(Array.isArray(p)){const v=new V3(p[0],p[1],p[2]);addTracer(o,v,mate?0x9fd4ff:0xff8a70);spark(v)}
       const w=WEAPONS[e.w]||WEAPONS[0];sfxShot(w.id,1/(1+camera.position.distanceTo(o)*.06));muzzleFlash(remotes.get(e.by),WEAPONS.indexOf(w))}
-    if(!sameRound)return;
-    if(Array.isArray(e.pd))for(const it of e.pd)if(Array.isArray(it))damagePiece(pieces.get(String(it[0])),+it[1]||0);
+    // (not a shot from while their connection was down, at someone who has long moved on)
+    if(!sameRound||Net.now()-e.at>3000)return;
+    const gun=WEAPONS[e.w]||WEAPONS[0],top=gun.dmg*gun.pellets;   // the most one shot of it can do to a build
+    if(Array.isArray(e.pd))for(const it of e.pd.slice(0,12))if(Array.isArray(it))damagePiece(pieces.get(String(it[0])),clamp(+it[1]||0,0,Math.ceil(top*gun.build)));
     if(Array.isArray(e.hs)&&RD.ph==='fight'&&player.alive)for(const h of e.hs){
-      if(!Array.isArray(h)||h[0]!==Net.uid)continue;
+      if(!Array.isArray(h)||h[0]!==Net.uid||!hitOk(remotes.get(e.by),gun,+h[1]))continue;
       // no friendly fire: a hit only counts from someone on the other team of this match
       const st=roster.get(e.by),mt=roster.get(Net.uid);
       if(!st||!mt||st===mt)continue;
@@ -2411,7 +2422,9 @@ function handleEvent(e){
     editPiece(pc,e.ed);
   }else if(e.type==='bq'){
     // someone came in after the round began: the host sends them every piece standing, with its health, shape and team
-    if(sameRound&&Net.amHost)Net.send({type:'bs',r:curRound,to:String(e.by),p:[...pieces.values()].map(pc=>{const s=pc.spec;return[s.kind[0],s.x,s.z,s.L,s.kind==='wall'?s.o:s.dir|0,Math.ceil(pc.hp),pc.ed,pc.team||'-']})});
+    // (70 to a message: the relay takes 4 KB in one)
+    if(sameRound&&Net.amHost){const p=[...pieces.values()].map(pc=>{const s=pc.spec;return[s.kind[0],s.x,s.z,s.L,s.kind==='wall'?s.o:s.dir|0,Math.ceil(pc.hp),pc.ed,pc.team||'-']});
+      for(let i=0;i===0||i<p.length;i+=70)Net.send({type:'bs',r:curRound,to:String(e.by),p:p.slice(i,i+70)})}
   }else if(e.type==='bs'){
     if(e.to!==Net.uid)return;
     pieceAsk=null;
@@ -2437,6 +2450,13 @@ function handleEvent(e){
   }
 }
 
+// What you have in this match, kept for this tab only: a page that reloads carries on from there.
+const HERE='backrooms:here';
+function keepHere(){
+  if(!online||curMatch==null||!RD||!roster.has(Net.uid))return;const p=player;
+  try{sessionStorage.setItem(HERE,JSON.stringify({room:Net.room,m:curMatch,sd:RD.seed,r:curRound,k:myKills,d:kdm.m===curMatch?kdm.d:0,al:p.alive?1:0,hp:p.hp,sh:p.shield,at:[r2(p.pos.x),r2(p.pos.y),r2(p.pos.z)]}))}catch(e){}
+}
+function here(r){let h=null;try{h=JSON.parse(sessionStorage.getItem(HERE)||'null')}catch(e){}return h&&h.room===Net.room&&h.m===r.id&&h.sd===r.seed?h:null}
 // This match's deaths online (m: the match they belong to), for the K/D on the results screen; kills are myKills.
 const kdm={m:null,d:0};
 function kdStr(k,d){return (k/Math.max(1,d)).toFixed(2)}
@@ -2446,8 +2466,9 @@ function lobbyPatch(){return{ph:'lobby',rn:0,dd:'',ro:'',rw:'',mw:'',fm:0,pt:0,s
 function hostDuties(){
   const r=RD;if(!r||!Net.amHost||Net.txBusy)return;
   const now=Net.now();
-  // silent for 10 s: out for the round; disconnected, or silent for 20 s: gone (a team with nobody left forfeits)
-  const quiet=(u,ms)=>!Net.live(u,ms);
+  // silent for 10 s: out for the round; left, or silent for 20 s: gone (a team with nobody left forfeits)
+  // (whoever vanished without leaving from the menu may only be reloading: they get 10 s to come back)
+  const quiet=(u,ms)=>!Net.live(u,ms)&&!(performance.now()-Net.gone.get(u)<10000);
   // change the round node only if it's still the version this decision was based on
   const upd=fn=>Net.tx(cur=>{if(!cur||cur.id!==r.id||cur.ph!==r.ph||(cur.rn|0)!==(r.rn|0))return;const o=Object.assign({},cur,fn(cur));o.ends=Math.round(Net.now());return o});
   if(r.ph==='lobby'){
@@ -2617,7 +2638,9 @@ function onlineTick(){
   // If this browser itself froze for a while (busy tab, slow machine), everyone else's last update looks old:
   // give the queued updates a moment to arrive before judging who has gone quiet.
   const t=performance.now(),gap=t-(Net.lastTick||t);Net.lastTick=t;
-  if(gap>1500)Net.settleUntil=t+1500;
+  // The same while the server isn't answering us (a lost connection): the silence is ours, not theirs.
+  if(gap>1500||t-Net.heard>5000)Net.settleUntil=t+1500;
+  if(t-Net.keptT>1000){Net.keptT=t;keepHere()}
   const settled=t>=(Net.settleUntil||0);
   // wait until the room's players and round have loaded (a slow phone can take a while) and a moment more,
   // so we see who's already here before picking a host
@@ -2629,7 +2652,7 @@ function onlineTick(){
   // a player whose node stops updating counts as gone (and out for the round)
   if(settled)for(const e of remotes.values()){const p=roster.has(e.uid)&&Net.live(e.uid,10000);if(p!==e.present){e.present=p;if(!p){e.alive=false;e.model.visible=false}else e.alive=remoteAlive(e.uid)}}
   // quick match: if your opponent never shows up or leaves, go back to the queue
-  if(Net.quick&&state!=='menu'){
+  if(settled&&Net.quick&&state!=='menu'){
     if(liveHumans().length>=2){Net.aloneT=0;Net.hadMate=true}
     else if(!Net.aloneT)Net.aloneT=performance.now();
     else if(performance.now()-Net.aloneT>(Net.hadMate?5000:12000)){Net.aloneT=0;quickMatch(true);return}
@@ -2647,7 +2670,7 @@ function onlineTick(){
 function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('Could not load '+src));document.head.appendChild(s)})}
 const Net={
   ready:false,uid:null,db:null,offset:0,room:null,refs:null,loaded:false,quick:false,j:0,joinT:0,joinedAt:0,others:new Map(),amHost:false,hostUid:null,
-  pubTimer:0,tickTimer:0,lastPub:0,soon:false,txBusy:false,roundErr:'',seen:new Set(),queueRef:null,queueTimer:0,searchTick:0,aloneT:0,hadMate:false,
+  pubTimer:0,tickTimer:0,lastPub:0,soon:false,txBusy:false,roundErr:'',seen:new Set(),queueRef:null,queueTimer:0,unqueue:0,searchTick:0,aloneT:0,hadMate:false,heard:0,keptT:0,gone:new Map(),
   now(){return Date.now()+this.offset},
   async init(){
     if(this.ready)return;
@@ -2684,7 +2707,7 @@ const Net={
     setMyTeam(info.r>info.b?'b':'r',true);   // start on the smaller team
     const roomRef=this.db.ref('rooms/'+room);
     this.refs={room:roomRef,players:roomRef.child('players'),events:roomRef.child('events'),round:roomRef.child('round'),me:roomRef.child('players/'+this.uid)};
-    this.j=Math.round(this.now());this.joinT=this.now();this.joinedAt=performance.now();
+    this.j=Math.round(this.now());this.joinT=this.now();this.joinedAt=this.heard=performance.now();this.gone.clear();
     online=true;
     try{await this.refs.me.set(this.stateOf())}
     catch(e){online=false;this.refs=null;throw new Error('The database rules blocked the game. They need to allow rooms/br-… the same way they allow Rumble Karts rooms.')}
@@ -2716,7 +2739,7 @@ const Net={
     const s=this.stateOf(),key=JSON.stringify(s,(k,v)=>k==='ts'?undefined:v);
     if(!force&&key===this.lastKey&&t-(this.lastSent||0)<500)return;
     this.lastKey=key;this.lastSent=t;
-    this.refs.me.set(s).catch(()=>{});
+    this.refs.me.set(s).then(()=>{this.heard=performance.now()},()=>{});
   },
   publishSoon(){this.soon=true},
   // the host is the live player who has been in the room longest
@@ -2729,13 +2752,14 @@ const Net={
   send(e){
     if(!online||!this.refs)return;
     const ref=this.refs.events.push();this.seen.add(ref.key);
-    const data=JSON.parse(JSON.stringify(e));data.by=this.uid;data.m=curMatch;data.t=firebase.database.ServerValue.TIMESTAMP;
+    const data=JSON.parse(JSON.stringify(e));data.by=this.uid;data.m=curMatch;data.at=Math.round(this.now());data.t=firebase.database.ServerValue.TIMESTAMP;
     ref.set(data).catch(()=>{});
     setTimeout(()=>ref.remove().catch(()=>{}),5000);
   },
   // Quick match: everyone searching waits in rooms/br-queue; the two longest-waiting people pair up into a private room.
   async queue(onPaired){
     await this.init();
+    clearTimeout(this.unqueue);
     const q=this.db.ref('rooms/br-queue/players');
     this.queueRef=q.child(this.uid);
     const j=this.now();
@@ -2746,22 +2770,29 @@ const Net={
     this.queueTimer=setInterval(beat,3000);
     q.on('value',s=>{
       if(!this.queueRef)return;
-      const list=[];s.forEach(c=>{const v=c.val();if(v&&this.now()-(+v.ts||0)<12000)list.push({uid:c.key,j:+v.j||0})});
+      const list=[];let mate=null;s.forEach(c=>{const v=c.val();if(!v||this.now()-(+v.ts||0)>=12000)return;if(v.to===this.uid)mate={uid:c.key};else if(!v.to)list.push({uid:c.key,j:+v.j||0})});
       list.sort((a,b)=>a.j-b.j||(a.uid<b.uid?-1:1));
       const i=list.findIndex(x=>x.uid===this.uid);if(i<0)return;
-      const mate=i%2===0?list[i+1]:list[i-1];if(!mate)return;
+      mate=mate||(i%2===0?list[i+1]:list[i-1]);if(!mate)return;
       const [a,b]=[this.uid,mate.uid].sort();
-      this.leaveQueue();
+      this.leaveQueue(mate.uid);
       onPaired('br-q'+a.slice(0,8)+b.slice(0,8));
     });
   },
-  leaveQueue(){
+  // mate: who we're paired with. They may still be on their way into the queue, and must find us there to know it, so our
+  // entry stays a few seconds with their name on it.
+  leaveQueue(mate){
     clearInterval(this.queueTimer);
-    if(this.queueRef){try{this.db.ref('rooms/br-queue/players').off();this.queueRef.onDisconnect().cancel();this.queueRef.remove()}catch(e){}this.queueRef=null}
+    const q=this.queueRef;if(!q)return;this.queueRef=null;
+    const out=()=>{try{q.onDisconnect().cancel();q.remove().catch(()=>{})}catch(e){}};
+    try{this.db.ref('rooms/br-queue/players').off()}catch(e){}
+    if(mate){q.update({to:mate}).catch(()=>{});this.unqueue=setTimeout(out,4000)}else out();
   },
-  leave(){
+  // quit: from the menu. A page that is closed or reloaded goes without it, and gets a few seconds to come back.
+  // (q is the server's time because a plain value would be skipped when the remove comes right behind it.)
+  leave(quit){
     clearInterval(this.searchTick);this.leaveQueue();clearInterval(this.pubTimer);clearInterval(this.tickTimer);
-    if(this.refs){const r=this.refs;try{r.players.off();r.events.off();r.round.off();r.me.onDisconnect().cancel();r.me.remove()}catch(e){}}
+    if(this.refs){const r=this.refs;try{r.players.off();r.events.off();r.round.off();r.me.onDisconnect().cancel();if(quit)r.me.update({q:firebase.database.ServerValue.TIMESTAMP}).catch(()=>{});r.me.remove()}catch(e){}}
     this.refs=null;this.room=null;this.others.clear();this.amHost=false;this.hostUid=null;this.loaded=false;online=false;
     RD=null;curMatch=null;curRound=0;roster=new Map();clearRemotes();
   }
@@ -2792,7 +2823,7 @@ async function joinPrivate(){
 async function quickMatch(again){
   busy(true);
   try{
-    Net.leave();prepOnline();
+    Net.leave(true);prepOnline();
     if(again){showRoom();$('lbStatus').textContent=TX('Back in the queue…')}else setMsg('Looking for an opponent…');
     let searching=0;
     const tick=setInterval(()=>{searching++;if(state==='menu')setMsg('Looking for an opponent… '+searching+'s');else $('lbStatus').textContent=TX('Looking for an opponent… {n}s',{n:searching})},1000);
@@ -3248,7 +3279,11 @@ $('keysPause').addEventListener('click',()=>KB.open());
 if(touchUI)setTouchUI(true);
 // English / Español switched (lang.js): redo the words this page put together itself (fixed text switches by itself)
 document.addEventListener('backroom:lang',()=>{lastHud='';findSec=-2;for(const el of tagEls)el._t=null;if(state!=='menu')setScores();if(lobbyShown)lobbyDirty=true;if(state==='end'&&online&&RD)fillOnlineEnd()});
-addEventListener('pagehide',()=>Net.leave());
+// The page is closing, reloading, or being put away by the browser (it may show it again: Back and Forward). netrelay.js
+// says goodbye and joins again, so the room isn't left here, or a page that is shown again would sit in a dead match.
+// Shown again, we count as out of touch: everyone else played on, and may have a new host.
+addEventListener('pagehide',keepHere);
+addEventListener('pageshow',e=>{if(e.persisted)Net.heard=-1e9});
 
 // An invite opens this page with #br-<code>: fill in the room and point at the join button.
 const inv=/^#br-([a-z0-9-]{1,17})$/.exec(location.hash);

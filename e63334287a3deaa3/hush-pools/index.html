@@ -2308,7 +2308,7 @@ function withTimeout(p, ms, msg) { let t; return Promise.race([p, new Promise((_
 function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('Could not load ' + src)); document.head.appendChild(s); }); }
 const lagged = f => SET.lag > 0 ? setTimeout(f, SET.lag) : f();
 const Net = {
-  ready: false, uid: null, db: null, offset: 0, room: null, refs: null, j: 0, hbT: 0,
+  ready: false, uid: null, db: null, offset: 0, room: null, refs: null, j: 0, hbT: 0, heard: 0, okAt: 0,
   now() { return Date.now() + this.offset; },
   async init() {
     if (this.ready) return;
@@ -2336,12 +2336,17 @@ const Net = {
     this.j = Math.round(this.now());
     try { await withTimeout(this.refs.me.set(nodeBase()), 10000, NET_BLOCKED); }
     catch (e) { this.refs = null; throw new Error(e.message === NET_BLOCKED ? NET_BLOCKED : 'The database refused the room (' + (e.code || e.message || 'permission denied') + ').'); }
+    this.heard = performance.now(); this.okAt = this.heard + 1400;
     this.refs.me.onDisconnect().remove();
     const up = s => { if (s.key !== this.uid) { const k = s.key, v = s.val(); lagged(() => onNode(k, v)); } };
     this.refs.players.on('child_added', up); this.refs.players.on('child_changed', up);
     this.refs.players.on('child_removed', s => { if (s.key !== this.uid) { const k = s.key; lagged(() => onNodeGone(k)); } });
   },
-  upd(o) { if (!this.refs) return; o.ts = Math.round(this.now()); this.hbT = performance.now(); const r = this.refs.me; lagged(() => r.update(o).catch(() => {})); },
+  upd(o) { if (!this.refs) return; o.ts = Math.round(this.now()); this.hbT = performance.now(); const r = this.refs.me; lagged(() => r.update(o).then(() => { this.heard = performance.now(); }, () => {})); },
+  // Has the server answered lately? While it hasn't, and for a moment after it does again (or after joining), everyone else
+  // looks gone, and a page that went by that would make itself the host and hand its old run to people who never stopped.
+  sure() { const t = performance.now(); if (t - this.heard > 5000) { this.okAt = t + 1500; return false; } return t >= this.okAt; },
+
   live(uid) { const o = G.others.get(uid); return !!o && this.now() - o.ts < LIVE_MS; },
   leave() { if (this.refs) { const r = this.refs; try { r.players.off(); r.me.onDisconnect().cancel(); r.me.remove(); } catch (e) {} } this.refs = null; this.room = null; G.others.clear(); }
 };
@@ -2362,6 +2367,7 @@ function onNode(uid, v) {
   o.x = clamp(+v.x || 0, -RHW, RHW); o.y = clamp(+v.y || 0, -4, 8); o.z = clamp(+v.z || 0, -30, 800); o.h = +v.h || 0; o.a = v.a | 0;
   o.hd = typeof v.hd === 'string' && v.hd.length < 40 ? v.hd : ''; o.rd = v.rd ? 1 : 0; o.up = typeof v.up === 'string' ? v.up.slice(0, 6) : '000000'; o.pk = parsePack(v.pk);
   const lk = typeof v.lk === 'string' ? v.lk.slice(0, 24) : ''; if (lk !== (o.lk || '')) { o.lk = lk; if (o.view) { dropSwimmer(o.view); o.view = null; } }   // what they wear
+  o.ac = typeof v.ac === 'string' ? v.ac : '';
   o.rs = typeof v.rs === 'string' && v.rs.length <= RS_MAX ? v.rs : ''; o.he = clamp(+v.he || 0, 0, 1e15);
   if (o.rs && o.he > G.maxHe) G.maxHe = o.he;
   const ls = o.snaps[o.snaps.length - 1];
@@ -2464,11 +2470,14 @@ function electHost() {
   return best;
 }
 function onlineTick() {
+  if (!Net.sure()) return;
   const want = electHost();
   if (want === myUid() && !G.host) {
     // taking over: carry on from the last snapshot we had
     G.host = true; G.he = Math.round(Net.now());
     G.S = G.lastRS ? stateFromRS(G.V) : newState();
+    // what the others did so far was the last host's to count: doing it again would throw their pebbles twice
+    G.S.ack = {}; for (const [k, o] of G.others) { const l = json(o.ac); if (Array.isArray(l)) for (const a of l) if (a && num(a.i)) G.S.ack[k] = Math.max(G.S.ack[k] || 0, a.i); }
     if (!G.S.pl[myUid()]) { G.S.pl[myUid()] = newPlayerRec(myName()); }
     G.V = G.S; G.hostUid = myUid();
   } else if (want !== myUid()) {
@@ -2525,6 +2534,7 @@ async function goOnline(room) {
       if (!room) throw new Error('Every quick-match room is full. Try a room code.');
     }
     G.room = room; G.host = false; G.hostUid = ''; G.maxHe = 0; G.he = 0; G.lastRS = null; G.rsSeen = ''; G.S = newState(); G.V = G.S;
+    G.acts = []; G.ai = Math.round(Net.now());   // from the clock, so after a reload the host doesn't take what we do for something it has seen
     await Net.join(room);
     try { history.replaceState(null, '', '#' + room); } catch (e) {}
     enterPlay(true);
@@ -3497,6 +3507,7 @@ setInterval(() => {
 // remember the room for a quick rejoin after a reload or a dropped connection
 const inOnlineRun = () => G.mode === 'play' && G.online && (G.V.ph === 'run' || G.V.ph === 'wipe');
 setInterval(() => { if (inOnlineRun()) store.set('hushpools:last', JSON.stringify({ room: G.room, ts: Date.now(), g: G.V.g })); }, 3000);
+addEventListener('pageshow', e => { if (e.persisted) Net.heard = -1e9; });   // put away by the browser and shown again (Back and Forward): out of touch till the server answers
 addEventListener('pagehide', () => { const live = inOnlineRun(), g = G.V.g, had = G.packed.g >= 0; returnItems(); if (live) store.set('hushpools:last', JSON.stringify({ room: G.room, ts: Date.now(), g, ret: had ? 1 : 0 })); });
 
 // ---- Start ----

@@ -65,7 +65,11 @@ With everyone on Unranked nothing counts, as before; capture the flag and the no
 the rating. Online, each egg writes its own `players/<uid>` node about 12 times a second while anything changed
 (position, aim, health, shots), twice more right after it stops changing (`Net.wantSend`, so others see it stop at
 once instead of carrying it on into the wall or floor it stopped at) and once a second otherwise; other eggs are
-dropped after 9 s without an update. The match lives in `rooms/sc-<code>/round` (set by a transaction on joining,
+dropped after 9 s without an update. A hit on your egg counts only for what the gun it names can do, from as far as it
+reaches and as often as it fires (`hitOk`, with room to spare for a slow line), and not more than 3 s after it was sent
+(`at` in each event). Your cracks, deaths and Gun Game rung are kept for the tab once a second (`shellcrackers:here` in
+sessionStorage), so a reload in the middle of a match carries on with them. The page doesn't leave the room itself when it closes: `netrelay.js` says goodbye, and joins again if the
+browser shows the page again (Back and Forward). The match lives in `rooms/sc-<code>/round` (set by a transaction on joining,
 replaced when it is 20 s past its end); the last egg to leave the room removes it (`Net.dropRound`, only when no
 other egg is in the room and only the match it played), so an unused code doesn't keep a stale node, and `rematch`
 starts a fresh match if there is none. The round is the only thing that decides the map: its `map`, and `sm` for a

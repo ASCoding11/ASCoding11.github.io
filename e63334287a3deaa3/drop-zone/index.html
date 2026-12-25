@@ -2765,6 +2765,12 @@ function buildList(){
     out+=(s.kind==='wall'?s.o:s.kind==='floor'?'F':'abcd'[s.dir])+B64[s.x]+B64[s.z]+B64[s.L]+B64[pc.ed>>6]+B64[pc.ed&63]+B64[pc.en>>6]+B64[pc.en&63]+B64[o>=0&&o<61?o:pc.owner==='T0'?61:pc.owner==='T1'?62:63]}   // (61, 62: a Box Fights team's own box)
   return out;
 }
+// the host's list from its parts (bd, bd2, bd3...; a page from before the parts reads the first)
+function buildParts(v){
+  if(!v.bd||typeof v.bd!=='object')return null;let s=v.bd.s;if(!v.bd2||typeof s!=='string')return v.bd;
+  for(let i=2;i<=9;i++){const p=v['bd'+i];if(!p||p.m!==v.bd.m||typeof p.s!=='string')break;s+=p.s}
+  return{m:v.bd.m,s};
+}
 // true if every listed piece is now here in the listed (or a newer) shape
 function applyBuilds(str){
   if(typeof str!=='string'||str.length%9||str.length>9*PCAP*3)return true;
@@ -5227,7 +5233,7 @@ function damageEntity(e,amt,head,shooterId,pt,wkey){
     if(SQ&&!e.dn&&mateUp(e)){goDown(e,wkey==='storm'?'':shooterId,wkey);return}   // Duos and Trios: down, not out, while a team-mate is up
     die(e,wkey==='storm'?(e.dn?e.dnBy||'':''):shooterId,wkey)}
 }
-function aliveIds(){const out=[];for(const id of roster){const e=entById(id);if(e&&e.alive&&(e===player||e.bot||e.present||remoteFresh(id)))out.push(id)}return out}
+function aliveIds(){const out=[];for(const id of roster){const e=entById(id);if(e&&(e.alive&&(e===player||e.bot||e.present||remoteFresh(id))||e.gone&&performance.now()-e.goneT<10000))out.push(id)}return out}   // (goneT: they may only be reloading)
 function remoteFresh(id){if(!online)return false;return Net.live(id,12000)}
 function deathDrops(e){
   const out=[];let k=0;const ring=(i)=>{const a=i*1.3,d=.8+(i%3)*.5;return[e.pos.x+Math.cos(a)*d,e.pos.z+Math.sin(a)*d]};
@@ -5909,9 +5915,11 @@ function setupMatch(ms){
   Net.brApplied='';Net.bdApplied='';Net.bdStr='';Net.bdAt=0;if(md==='br')spawnLoot();else clearLoot();bits.length=0;
   Net.oc=[];Net.pk=[];endShown=0;myResult=null;myKills=0;watchMode=false;specId=null;matchStartAt=performance.now();
   hud.feed.innerHTML='';
-  inMatch=roster.includes(myId())||(md==='cr'&&online);   // (Creative: everyone in the room builds, whenever they join)
+  const here=online&&md!=='cr'&&roster.includes(myId())?hereBefore(ms.id):null;   // reloaded in the middle of this match
+  inMatch=(roster.includes(myId())&&!(here&&here.st==='dead'))||(md==='cr'&&online);   // (Creative: everyone in the room builds, whenever they join)
   resetEnt(player);player.id=myId();player.present=inMatch;player.alive=inMatch;player.st=inMatch?'bus':'out';
-  if(md!=='br'){modeSetup(ms);return}   // spawns, loadouts, bots and boxes: see modeSetup
+  for(const e of remotes.values())e.gone=false;
+  if(md!=='br'){modeSetup(ms);if(here)comeBack(here);return}   // spawns, loadouts, bots and boxes: see modeSetup
   if(inMatch)busPos(0,player.pos);
   player.yaw=Math.atan2(-busLine.dx,-busLine.dz);player.pitch=-.25;
   // bots exist only in Practice (offline), where this browser runs them
@@ -5929,6 +5937,23 @@ function setupMatch(ms){
   else if(inMatch)banner(T('WHEELS UP'),practice?T('Practice · you and {n} bots · jump on the green light',{n:roster.filter(isBotId).length}):T('{n} players · jump on the green light',{n:roster.length}),3);
   else if(online){watchMode=false;showLobby()}
   else{watchMode=true;banner(T('WATCHING'),T('You\'ll drop in the next match'),3)}
+  if(here)comeBack(here);
+}
+// Where you are in this match, kept for this tab only: a page that reloads carries on from there, with what it had, and
+// someone already knocked out stays out.
+const HERE='dropzone:here';
+function keepHere(){
+  if(!online||!inMatch||!inPlay()||GM==='cr')return;const p=player,at=[p.pos.x,p.pos.y,p.pos.z,p.yaw].map(r2);
+  try{sessionStorage.setItem(HERE,JSON.stringify({r:Net.room,m:curMatch,st:p.alive?p.st:'dead',at,hp:p.hp,sh:p.sh,inv:p.inv,sel:p.sel,am:p.ammo,mt:p.mats,dn:p.dn?1:0,k:myKills,d:p.dmg,pl:p.place,oc:Net.oc,pk:Net.pk.slice(-400)}))}catch(e){}
+}
+function hereBefore(id){let h=null;try{h=JSON.parse(sessionStorage.getItem(HERE)||'null')}catch(e){}return h&&h.r===Net.room&&h.m===id&&Array.isArray(h.at)&&Array.isArray(h.inv)&&h.am?h:null}
+function comeBack(h){
+  const p=player;Net.oc=h.oc||[];Net.pk=h.pk||[];for(const i of Net.oc){const c=chests[i|0];if(c&&c.present&&!c.open)openChest(c)}for(const id of Net.pk)removeItem(id);
+  myKills=p.kills=h.k|0;p.dmg=+h.d||0;p.place=h.pl|0;if(!inMatch||h.st==='bus')return;
+  p.hp=clamp(+h.hp||1,1,100);p.sh=clamp(+h.sh||0,0,100);p.inv=h.inv.slice(0,4);p.ammo=h.am;p.mats=h.mt|0;p.dn=!!h.dn;
+  p.pos.set(+h.at[0]||0,+h.at[1]||0,+h.at[2]||0);p.yaw=+h.at[3]||0;p.vel.set(0,0,0);p.present=true;
+  if(h.st==='ground'){p.st='ground';p.float=false;p.glide=false;p.onGround=true}else{p.st='fall';p.float=true;p.glide=false}
+  p.sel=-1;selectSlot(p,h.sel|0);lastHud='';Net.publishSoon();
 }
 function endMatchView(){
   // back to the lobby (online) or the menu (practice)
@@ -5992,7 +6017,8 @@ function handleEvent(from,e){
     const sw=e.w==='cb'?CROW:WEAP[e.w],cap=sw?(sw===CROW?CROW.build:sw.sd*1.3*sw.pellets)+1:0;
     if(cap&&Array.isArray(e.pd))for(const it of e.pd.slice(0,12))if(Array.isArray(it)&&isFinite(+it[1])){const pc=pieces.get(String(it[0]));if(pc)setPieceHp(pc,Math.max(+it[1],pc.hp-cap))}
     if(cap&&!arenaOn&&Array.isArray(e.md))for(const it of e.md.slice(0,12))if(Array.isArray(it)&&isFinite(+it[1])){const P=mpieces[it[0]|0];if(P)mpSetHp(P,Math.max(+it[1],P.hp-cap),null)}
-    if(Array.isArray(e.hs))for(const h of e.hs.slice(0,12)){
+    // (not a hit from while their connection was down, at someone who has long moved on)
+    if(Array.isArray(e.hs)&&!(Net.now()-e.t>3000))for(const h of e.hs.slice(0,12)){
       if(!Array.isArray(h))continue;const vid=String(h[0]);
       const victim=vid===myId()?player:hostBot(vid);   // you, or (in a mode, on the host) a bot this browser runs
       if(!victim||!playing())continue;
@@ -6014,6 +6040,7 @@ function handleEvent(from,e){
   else if(e.k==='dr'){const it=cleanItem(e.it);if(it)addItem(it)}
   else if(e.k==='x'){
     const v=actor;if(Array.isArray(e.it))for(const d of e.it.slice(0,12)){const it=cleanItem(d);if(it)addItem(it)}
+    if(v)v.gone=false;
     if(v&&v.alive){v.alive=false;v.st='dead';v.dieT=0;v.place=e.pl|0;puff(v.pos.clone().add(new V3(0,1,0)),v.hex||0xffffff)}
     const by=String(e.by||'');killFeed(by,actorId,String(e.w||''));
     if(by===myId()&&v)gotKill(v);
@@ -6048,8 +6075,9 @@ function applyNode(e,v){
   if(st!=='bus'&&st!=='out'&&isFinite(s.x)&&isFinite(s.z)&&e.lag.note(s.t,Net.now())){e.snaps.push(s);if(e.snaps.length>30)e.snaps.shift()}
   e.hp=+v.hp||0;e.sh=+v.sh||0;{const hk=String(v.w||'cb');setHeldModel(e.model,hk,e.wr&&e.wr[hk]!=null?e.wr[hk]:-1)}
   e.st=st;e.kills=v.k|0;e.place=v.pl|0;e.dmg=v.dm|0;e.glide=st==='glide';e.hittable=true;e.dn=!!v.dn&&st==='ground';
-  if(st==='dead'){if(e.alive){e.alive=false;e.dieT=0}}
+  if(st==='dead'){e.gone=false;if(e.alive){e.alive=false;e.dieT=0}}
   else if(st==='out')e.alive=false;
+  else if(e.gone&&!e.alive&&roster.includes(e.id)){e.alive=true;e.dieT=0;e.gone=false}   // they had only lost their connection (or reloaded): still in it
   else if(GM==='cr'&&!e.alive){e.alive=true;e.dieT=0}   // Creative: back on their feet after a knockout
   e.present=st==='fall'||st==='glide'||st==='ground'||st==='dead';
 }
@@ -6067,7 +6095,7 @@ function onNode(uid,v){
   Net.others.set(uid,{v,ts:+v.ts||0});
   const e=remotes.get(uid)||makeRemote(uid,v);
   applyNode(e,v);
-  if(uid===Net.hostUid&&!Net.amHost){const ms=msOf(v);if(validMS(ms))Net.lastMS=ms;if(v.br&&typeof v.br==='object')Net.lastBR=v.br;Net.lastBD=v.bd&&typeof v.bd==='object'?v.bd:null;syncBots(v.bt,+v.ts||Net.now())}
+  if(uid===Net.hostUid&&!Net.amHost){const ms=msOf(v);if(validMS(ms))Net.lastMS=ms;if(v.br&&typeof v.br==='object')Net.lastBR=v.br;Net.lastBD=buildParts(v);syncBots(v.bt,+v.ts||Net.now())}
   if(fresh){Net.lastEv.set(uid,maxEv(v.ev));if(Net.now()-(+v.ts||0)<LIVE_MS&&performance.now()-Net.joinedAt>2500){feed(T('{n} joined',{n:esc(cleanName(v.n))}),'info');sfxJoin()}}
   else if(v.ev&&typeof v.ev==='object'){
     const last=Net.lastEv.get(uid)||0;let any=false;for(const k in v.ev){const x=v.ev[k];if(x&&typeof x.i==='number'&&x.i>last){any=true;break}}
@@ -6082,7 +6110,7 @@ function onNodeGone(uid){
   const o=Net.others.get(uid);Net.others.delete(uid);Net.lastEv.delete(uid);lobbyDirty=true;
   if(o)feed(T('{n} left',{n:esc(cleanName(o.v.n))}),'info');
   if(uid===Net.hostUid&&o){const ms=msOf(o.v);if(validMS(ms))Net.lastMS=ms}
-  const e=remotes.get(uid);if(e){e.present=false;if(e.alive&&roster.includes(uid)){e.alive=false;e.st='dead'}e.model.visible=false}
+  const e=remotes.get(uid);if(e){e.present=false;if(e.alive&&roster.includes(uid)){e.alive=false;e.st='dead';e.gone=true;e.goneT=o&&!o.v.q?performance.now():0}e.model.visible=false}
 }
 // the match state in a host's node: a mode's (mx) if there is one, else ms (pages from before the modes only read ms, which
 // says "lobby" while a mode is on, so they sit a mode out rather than play it on the island)
@@ -6878,10 +6906,11 @@ function sqTick(dt){
 
 /* ---------- networking (Firebase Realtime Database) ---------- */
 function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('Could not load '+src));document.head.appendChild(s)})}
+const FIELD_MAX=3400,BD_PART=9*370;   // the relay takes 4 KB in one message, and one value has to fit in one
 const stCode=()=>!curMatch?'l':!inMatch?'o':ST_TO[player.st]||'o';
 const Net={
   ready:false,uid:null,db:null,offset:0,room:null,refs:null,loaded:false,quick:false,j:0,joinedAt:0,others:new Map(),amHost:false,hostUid:null,prevHost:null,
-  stale:false,oldN:0,lastBR:null,brApplied:'',lastBD:null,bdApplied:'',bdTry:0,bdAt:0,bdStr:'',pubTimer:0,tickTimer:0,lastPub:0,lastBeat:0,soon:false,evSeq:0,evOut:[],lastSent:{},lastEv:new Map(),recon:new Map(),oc:[],pk:[],lastMS:null,
+  stale:false,oldN:0,lastBR:null,brApplied:'',lastBD:null,bdApplied:'',bdTry:0,bdAt:0,bdStr:'',pubTimer:0,tickTimer:0,lastPub:0,lastBeat:0,soon:false,evSeq:0,evOut:[],lastSent:{},lastEv:new Map(),recon:new Map(),oc:[],pk:[],lastMS:null,heard:0,awayT:0,keptT:0,
   now(){return Date.now()+this.offset},
   async init(){
     if(this.ready)return;
@@ -6908,14 +6937,14 @@ const Net={
                                     // and a page from before draws its standard look in your colour, so players there can still be told apart
     if(myLx)o.lx=myLx;   // the Locker's extras you wear (see lxOf), left out when none: a page from before ignores it
     if(myFace)o.fc=myFace;   // your drawn face, if you drew one (see "drawn faces"); left out for the outfit's own
-    if(curMatch){o.oc=this.oc.join('.');o.pk=this.pk.slice(-400).join(',')}
+    if(curMatch){o.oc=this.oc.join('.');o.pk=this.pk.slice(-400).join(',');if(o.pk.length>FIELD_MAX)o.pk=o.pk.slice(o.pk.indexOf(',',o.pk.length-FIELD_MAX)+1)}
     o.gm=1;   // this page knows the modes (Creative, Box Fights, Zone Wars): the host only puts pages with gm in a mode's matches
     if(this.amHost&&MS){const ms=MS.mv===mapV?MS:Object.assign({},MS,{mv:mapV});
       // a mode's state goes in mx; ms then just says "lobby", which is all a page from before the modes understands
       if(modeOf(MS)==='br')o.ms=ms;else{o.ms={id:MS.id,ph:'lobby',ce:0,mv:mapV};o.mx=ms}}
     if(this.amHost&&curMatch&&brokenN&&!arenaOn)o.br={m:curMatch,b:brokenBits()};   // what's broken on the island, for late joiners and the next host
     if(this.amHost&&curMatch&&(GM!=='br'||SQ)){const bt=botNet();if(bt)o.bt=bt}   // a mode's bots and Creative's targets (see botNet)
-    if(this.amHost&&curMatch){const t=performance.now();if(bdDirty&&t-this.bdAt>=BD_EVERY){bdDirty=false;this.bdAt=t;this.bdStr=buildList()}if(this.bdStr)o.bd={m:curMatch,s:this.bdStr}}   // the builds standing (see buildList)
+    if(this.amHost&&curMatch){const t=performance.now();if(bdDirty&&t-this.bdAt>=BD_EVERY){bdDirty=false;this.bdAt=t;this.bdStr=buildList()}for(let i=0;i<this.bdStr.length;i+=BD_PART)o[i?'bd'+(i/BD_PART+1):'bd']={m:curMatch,s:this.bdStr.slice(i,i+BD_PART)}}   // the builds standing (see buildList), in parts bd, bd2, bd3...
     return o;
   },
   async peek(room){
@@ -6930,7 +6959,7 @@ const Net={
     this.room=room;this.quick=!!quick;this.others.clear();this.lastEv.clear();this.recon.clear();this.amHost=false;this.hostUid=null;this.prevHost=null;this.lastMS=null;this.lastBR=null;this.brApplied='';this.lastBD=null;this.bdApplied='';this.bdStr='';this.bdAt=0;this.lastSent={};this.evOut=[];
     const roomRef=this.db.ref('rooms/'+room);
     this.refs={room:roomRef,players:roomRef.child('players'),me:roomRef.child('players/'+this.uid)};
-    this.j=Math.round(this.now());this.evSeq=this.j;this.joinedAt=performance.now();
+    this.j=Math.round(this.now());this.evSeq=this.j;this.joinedAt=this.heard=performance.now();this.lastTick=this.awayT=0;
     online=true;practice=false;MS=null;
     const s0=this.stateOf();
     try{await this.refs.me.set(s0)}
@@ -6961,22 +6990,34 @@ const Net={
     this.soon=false;this.lastPub=t;
     if(!changed&&t-this.lastBeat<(act?1000:2000))return;
     this.lastBeat=t;patch.ts=s.ts;
-    this.refs.me.update(patch).catch(()=>{});
+    this.refs.me.update(patch).then(()=>{this.heard=performance.now()},()=>{});
   },
   publishSoon(){this.soon=true},
   elect(){const now=this.now();let best=this.uid,bj=this.j;for(const [k,o] of this.others){if(now-o.ts>LIVE_MS||nodeV(o.v)!==mapV)continue;const j=+o.v.j||o.ts;if(j<bj||(j===bj&&k<best)){best=k;bj=j}}return best},
-  leave(){
+  // quit: from the menu. A page that is closed or reloaded goes without it, and gets a few seconds to come back.
+  // (q is the server's time because a plain value would be skipped when the remove comes right behind it.)
+  leave(quit){
     clearInterval(this.pubTimer);clearInterval(this.tickTimer);
-    if(this.refs){const r=this.refs;try{r.players.off();r.me.onDisconnect().cancel();r.me.remove()}catch(e){}}
+    if(this.refs){const r=this.refs;try{r.players.off();r.me.onDisconnect().cancel();if(quit)r.me.update({q:firebase.database.ServerValue.TIMESTAMP}).catch(()=>{});r.me.remove()}catch(e){}}
     this.refs=null;this.room=null;this.others.clear();this.amHost=false;this.stale=false;this.oldN=0;this.hostUid=null;this.loaded=false;online=false;
     MS=null;if(curMatch)endMatchView();curMatch=0;clearRemotes();
   }
 };
+function stepBack(){
+  Net.j=Math.round(Net.now());Net.hostUid=null;lobbyDirty=true;Net.publishSoon();
+  if(Net.amHost){Net.amHost=false;if(validMS(MS))Net.lastMS=MS;takeBots(false)}   // the next host runs a mode's bots
+}
 function onlineTick(){
   if(!online||!Net.refs)return;
   const t=performance.now(),gap=t-(Net.lastTick||t);Net.lastTick=t;
   if(gap>1500)Net.settleUntil=t+1500;
-  const settled=t>=(Net.settleUntil||0);
+  // Out of touch: the server has stopped answering, or this page was asleep (a locked phone). By now the others are picking
+  // a new host, so go to the back of the line before the line is back, or our old copy of the match would reach them, and
+  // go by nobody's silence until everyone has been heard again.
+  if((gap>5000||t-Net.heard>LIVE_MS-1500)&&(Net.others.size||Net.awayT)){if(!Net.awayT)stepBack();Net.awayT=t}
+  else if(Net.awayT&&t-Net.awayT>1500)Net.awayT=0;
+  const settled=!Net.awayT&&t>=(Net.settleUntil||0);
+  if(t-Net.keptT>1000){Net.keptT=t;keepHere()}
   if(settled&&Net.loaded&&t-Net.joinedAt>1500){
     const h=Net.elect();
     if(h!==Net.hostUid){
@@ -7003,7 +7044,7 @@ function onlineTick(){
   if(!Net.amHost){const bd=Net.lastBD;if(curMatch&&bd&&bd.m===curMatch&&typeof bd.s==='string'&&(bd.s!==Net.bdApplied||(Net.bdTry>0&&Net.bdTry<40))){
     if(bd.s!==Net.bdApplied){Net.bdApplied=bd.s;Net.bdTry=0}Net.bdTry=applyBuilds(bd.s)?0:Net.bdTry+1}}
   // a player whose node stops updating counts as gone
-  if(settled&&curMatch)for(const e of remotes.values())if(roster.includes(e.id)&&e.alive&&!Net.live(e.id,12000)&&performance.now()-matchStartAt>12000){e.alive=false;e.present=false;e.st='dead'}
+  if(settled&&curMatch)for(const e of remotes.values())if(roster.includes(e.id)&&e.alive&&!Net.live(e.id,12000)&&performance.now()-matchStartAt>12000){e.alive=false;e.present=false;e.st='dead';e.gone=true;e.goneT=0}
   if(lobbyDirty)renderLobby();
 }
 
@@ -7282,14 +7323,14 @@ function pauseText(){$('pauseRoom').textContent=(GM!=='br'?T(MODES[GM].name)+' �
 function resumeGame(fromClick){if(!paused)return;$('pause').hidden=true;paused=false;requestLock(fromClick)}
 function toMenu(){
   if(window.BackRoomReplay)BackRoomReplay.stop();
-  Net.leave();practice=false;MS=null;if(curMatch)endMatchView();curMatch=0;clearBots();clearInput();setArena(null);modeHudOff();GM='br';SQ=0;teams=null;
+  Net.leave(true);practice=false;MS=null;if(curMatch)endMatchView();curMatch=0;clearBots();clearInput();setArena(null);modeHudOff();GM='br';SQ=0;teams=null;
   state='menu';paused=false;lobbyShown=false;setBigMap(false);
   for(const id of ['hud','lobby','pause','end'])$(id).hidden=true;$('menu').hidden=false;
   hud.tint.style.opacity='0';if(document.pointerLockElement)document.exitPointerLock();
   try{history.replaceState(null,'',location.pathname)}catch(e){}
 }
 function startPractice(){
-  initAudio();Net.leave();online=false;practice=true;
+  initAudio();Net.leave(true);online=false;practice=true;
   MS=modePref==='br'?{id:0,ph:'lobby',ce:0}:{id:0,ph:'lobby',ce:0,md:modePref,op:prefOpts(modePref)};curMatch=0;   // (the mode picked in the menu)
   hostStart();showHud();requestLock(true);
 }
@@ -7848,7 +7889,7 @@ function randomRoom(){const w=['gull','drift','glide','storm','isle','crate','lo
 function busy(on){for(const id of ['quick','joinRoom','play'])$(id).disabled=on}
 function prepOnline(){initAudio();clearRemotes();clearBots();MS=null;curMatch=0;roster=[];inMatch=false;myKills=0;player.present=false;player.alive=false;player.st='out'}
 function showRoom(){Locker.close();Face.close();state='playing';paused=false;$('menu').hidden=true;$('end').hidden=true;$('pause').hidden=true;$('hud').hidden=true;showLobby()}
-async function goOnline(room,quick){Net.leave();prepOnline();await Net.joinRoom(room,quick);showRoom()}
+async function goOnline(room,quick){Net.leave(true);prepOnline();await Net.joinRoom(room,quick);showRoom()}
 async function joinPrivate(){
   const code=sanitizeRoom($('room').value)||randomRoom();$('room').value=code;store.set('room',code);
   busy(true);setMsg('Connecting…');
@@ -7923,7 +7964,11 @@ tButton($('tFly'),()=>{if(canAct())toggleFly()});
 tButton($('tDown'),()=>{if(canAct())tAct.flyDown=true},()=>{tAct.flyDown=false});
 
 if(touchUI)setTouchUI(true);
-addEventListener('pagehide',()=>Net.leave());
+// The page is closing, reloading, or being put away by the browser (it may show it again: Back and Forward). netrelay.js
+// says goodbye and joins again, so the room isn't left here, or a page that is shown again would sit in a dead match.
+// Shown again, we count as out of touch: everyone else played on, and may have a new host.
+addEventListener('pagehide',keepHere);
+addEventListener('pageshow',e=>{if(e.persisted&&Net.refs){Net.heard=-1e9;onlineTick()}});
 // a background tab keeps its node fresh (and, if it's the host, keeps the match moving)
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&online)Net.publishSoon()});
 

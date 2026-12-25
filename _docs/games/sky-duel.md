@@ -102,13 +102,19 @@ sitting out), `hp`, `k` kills, `d` deaths, `j` join time, `v` format (1), and `e
 with a number `i` that only goes up (`h` hits one of your planes landed, added up per target every 0.1 s; `k` one of
 your planes died, and who gets the credit; `m` a missile launched, `c` it lost its target, `x` it blew up; `f` a
 flare; `p` a ring taken). The host is the live player with the smallest `j` (a tab that is hidden while hosting
-moves itself to the back of the line); its node also carries `rs` (the match: `id`, `st` 0 briefing / 1 flying / 2
+moves itself to the back of the line, and so does one the server has stopped answering or that has just woken up: it
+takes a new `j`, drops its own `rs` and `bt`, and counts nobody as host until 1.5 s after it is answered again,
+`Net.check`); its node also carries `rs` (the match: `id`, `st` 0 briefing / 1 flying / 2
 over, `md` mode, `kl`, `tl`, `lvl`, `fill`, `t0` start time, `sky`, `tm` who is on which team, `bl` which bot seats
 are in use, `rev`, `et`, `win`) and `bt` (each bot's position, flags, hull and score). Nodes are sent 10 times a
 second and every other plane is drawn from those time-stamped updates with `netsmooth.js`. Each browser decides the
 hits of its own bullets and missiles against where it sees the other planes, the browser that owns the plane hit
 takes the damage and announces the kill, and the killer's own browser adds the kill to its score, so nobody writes
-anyone else's data (and it isn't cheat-proof). If the host leaves, the next in line carries on from the last `rs` it
+anyone else's data. A hit counts only for what that weapon does and, for guns, from as far as bullets fly, and shots sent
+more than 2.5 s ago (`at` in each event) no longer count. Your kills and losses in the match are kept for the tab
+(`skyduel:score` in sessionStorage), so a reload keeps them. The page doesn't leave the room itself when it closes: `netrelay.js` says goodbye, and joins again if the
+browser shows the page again (Back and Forward), which then counts as out of touch. A ring taken carries its place in `pi`, because `i` is the
+event's own number. If the host leaves, the next in line carries on from the last `rs` it
 heard and flies the bots from where they were; a newcomer takes a bot's seat and a bot takes the seat of someone who
 left (`fixRoster`). Solo and the dogfight behind the menu run the same code with this browser as the host.
 

@@ -145,14 +145,21 @@ with no blocks drops into the clouds to wake up at home while its bed stands.
 `sw` swing counter, `kl`/`fk`/`bd` scores, `sn` 1 sneaking + 2 drawing a bow (the last number of each bot in `bt` is
 the same), `rid` match id, `ts`) about 15 times a second while it changes; others are drawn from a short history
 (NetSmooth). The host is the live player who joined first (`Net.hostId`); it runs the bots and publishes them as
-JSON in its own node's `bt` about 10 times a second, and if it leaves the next player takes them over.
+JSON in its own node's `bt` about 10 times a second, and if it leaves the next player takes them over. A page the
+server has stopped answering, or that has just woken up, takes a new `j` and hands the bots back (`Net.check`), so the
+one who took over stays the host; `bt` is only read from the host. A player who drops out or reloads and comes back in
+the same match has their sleeper back on every screen, with what they carried (`bunkfall:here` in sessionStorage), and
+one already out stays out. Whoever goes without `q` (written on leaving from the menu) may only be reloading, so their
+team counts as still in for 10 seconds (`G.backT`). The page doesn't leave the room itself when it closes: `netrelay.js` says goodbye, and joins again if the
+browser shows the page again (Back and Forward), which then counts as out of touch.
 `rooms/bf-<code>/round` holds the lobby settings (`size`, `fill`, `diff`) and then the match (`id`, `st` start time,
 `as` uid → team, `bots`, `act` teams in play), and finally `w` and the scores. Everything in a match lives under
 `rooms/bf-<code>/m/<match id>/`: `blocks/<x_y_z>` (block type, 0 for broken), `beds/<team>` (`by`),
 `up/<team>/<f|s|h>` and `ev/<push>` (hits `h`, with `cr` on a critical hit, knockouts `k`, thrown things and arrows
 `p` (`kind` ember, seed or arrow; arrows add `c`, the draw), embers bursting `x`, the bell; each sender removes its
 own after 6 s). Only the player hit (or the host, for a bot) applies damage and knockback to itself and reports its
-own knockout, which credits the attacker. The host clears `m` when it starts a new match. Late joiners watch until
+own knockout, which credits the attacker; a hit counts only from the player it names, within reach, and not more than 3 s
+after it was sent. The host clears `m` when it starts a new match. Late joiners watch until
 the next match.
 
 **Saved in this browser** (localStorage, all `bunkfall:`): `name`, `size`, `diff`, `gfx` (Pretty, or Fast with lower

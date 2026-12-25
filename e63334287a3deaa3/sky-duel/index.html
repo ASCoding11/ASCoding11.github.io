@@ -1058,11 +1058,15 @@ function updateBullets(dt){
 
 // ---------- events: what happened, told to every browser in the room ----------
 function emit(ev){handleEvent(ev,true);if(G.online)Net.pushEv(ev)}
+const LATE_MS=2500;
 function handleEvent(ev,mine){
+  // shot while their connection was down, at a plane that has long moved on (at: when it was sent; older pages leave it out)
+  if(!mine&&(ev.t==='h'||ev.t==='m'||ev.t==='f')&&finN(ev.at)&&netNow()-ev.at>LATE_MS)return;
   switch(ev.t){
     case 'h':{const t=G.ents.get(ev.to);if(!t||!t.local||!t.alive||t.shield>0||!simLive())break;
       if(ev.w===1&&t.grace>0)break;   // spawn grace: missiles do nothing yet
-      const d=numIn(ev.d,0,100,0);t.hp-=d;t.lastHitBy=String(ev.by||'');t.lastHitT=G.time;if(t.ai)t.ai.hurtT=G.time;
+      const from=G.ents.get(ev.by);if(!mine&&(!from||(ev.w!==1&&from.pos.distanceTo(t.pos)>BULLET_V*BULLET_LIFE+500)))break;   // guns only reach so far
+      const d=numIn(ev.d,0,ev.w===1?MSL_DMG:BULLET_DMG*8,0);t.hp-=d;t.lastHitBy=String(ev.by||'');t.lastHitT=G.time;if(t.ai)t.ai.hurtT=G.time;
       if(t===G.me){G.hurtFlash=Math.min(1,G.hurtFlash+.25+d/90);sfx('hurt');dmgFrom(G.ents.get(String(ev.by||'')));if(!REDUCED)G.shake=Math.max(G.shake,.25+d/120)}
       if(t.hp<=0)kill(t,t.lastHitBy,ev.w===1?1:0);break}
     case 'k':{const v=G.ents.get(ev.v),by=G.ents.get(ev.by);if(!v)break;
@@ -1083,7 +1087,8 @@ function handleEvent(ev,mine){
       if(!mine)dropFlareFx(by);
       for(const m of G.missiles)if(m.local&&m.to===by.id&&!m.decoy&&m.pos.distanceTo(by.pos)<FLARE_R&&Math.random()<.7){m.decoy=G.flares[G.flares.length-1]||null;m.to='';emit({t:'c',mid:m.id})}
       break}
-    case 'p':{const i=ev.i|0;if(PICKS[i]){PICKS[i].until=netNow()+PICK_RESPAWN;const p=PICKS[i];for(let q=0;q<10;q++)FX.puff(p.x,p.y,p.z,rand(-22,22),rand(-22,22),rand(-22,22),.5,5,2,PICK_RGB[p.kind][0],PICK_RGB[p.kind][1],PICK_RGB[p.kind][2],1,1,0)}break}
+    case 'p':{const i=mine?ev.i:ev.pi;if(finN(i)&&PICKS[i]){   // (sent as pi: i becomes the event's own number on the way)
+      PICKS[i].until=netNow()+PICK_RESPAWN;const p=PICKS[i];for(let q=0;q<10;q++)FX.puff(p.x,p.y,p.z,rand(-22,22),rand(-22,22),rand(-22,22),.5,5,2,PICK_RGB[p.kind][0],PICK_RGB[p.kind][1],PICK_RGB[p.kind][2],1,1,0)}break}
   }
 }
 function kill(e,byId,w){
@@ -1173,7 +1178,7 @@ function updatePicks(dt){
       if(dx*dx+dy*dy+dz*dz<(PICK_R+4)*(PICK_R+4)){
         if(p.kind===0)e.hp=Math.min(100,e.hp+45);else if(p.kind===1)e.msl=Math.min(MSL_MAX,e.msl+2);else e.flares=Math.min(FLARE_MAX,e.flares+2);
         if(e===G.me){sfx('pickup');banner(PICK_NAME[p.kind],p.kind===0?'+45 hull':'+2',1100)}
-        emit({t:'p',i:p.i,by:e.id});break;
+        emit({t:'p',i:p.i,pi:p.i,by:e.id});break;
       }
     }
   }
@@ -1344,7 +1349,7 @@ function withTimeout(p,ms,msg){let t;return Promise.race([p,new Promise((_,rej)=
 function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('Could not load '+src));document.head.appendChild(s)})}
 let rsDirty=false;
 const Net={
-  ready:false,uid:null,db:null,offset:0,room:null,refs:null,isPublic:false,others:new Map(),j:0,beat:0,hbT:0,evI:0,sendT:0,joinedAt:0,wasHost:false,
+  ready:false,uid:null,db:null,offset:0,room:null,refs:null,isPublic:false,others:new Map(),j:0,beat:0,hbT:0,evI:0,sendT:0,joinedAt:0,wasHost:false,heard:0,tickT:0,awayT:0,kept:'',
   now(){return Date.now()+this.offset},
   async init(){
     if(this.ready)return;
@@ -1375,6 +1380,7 @@ const Net={
     this.j=Math.round(this.now());this.evI=Math.floor(Date.now()/10);this.joinedAt=this.now();
     try{await withTimeout(this.refs.me.set(this.base()),10000,NET_BLOCKED)}
     catch(e){this.refs=null;this.room=null;throw new Error(e.message===NET_BLOCKED?NET_BLOCKED:'The database rules blocked the game ('+(e.code||e.message||'permission denied')+').')}
+    this.heard=this.tickT=performance.now();this.awayT=0;
     this.refs.me.onDisconnect().remove();
     const up=s=>{if(s.key!==this.uid)onNode(s.key,s.val())};
     this.refs.players.on('child_added',up);this.refs.players.on('child_changed',up);
@@ -1382,6 +1388,7 @@ const Net={
     clearInterval(this.beat);
     this.beat=setInterval(()=>{
       if(!this.refs)return;
+      this.check();
       // a hidden tab can't run the match: go to the back of the host queue so someone else takes over
       if(document.hidden&&this.others.size&&this.hostUid()===this.uid){this.j=Math.round(this.now());this.upd({j:this.j})}
       else if(performance.now()-this.hbT>2500)this.upd({});
@@ -1389,15 +1396,24 @@ const Net={
     },500);
     try{if(!isPublic)history.replaceState(null,'','#'+room)}catch(e){}
   },
-  upd(o){if(!this.refs)return;o.ts=Math.round(this.now());this.hbT=performance.now();this.refs.me.update(o).catch(()=>{})},
-  pushEv(ev){ev.i=++this.evI;const o={};o['ev/e'+(this.evI%32)]=ev;this.upd(o)},
+  upd(o){if(!this.refs)return;o.ts=Math.round(this.now());this.hbT=performance.now();this.refs.me.update(o).then(()=>{this.heard=performance.now()},()=>{})},
+  pushEv(ev){ev.i=++this.evI;ev.at=Math.round(this.now());const o={};o['ev/e'+(this.evI%32)]=ev;this.upd(o)},
   live(uid){const o=this.others.get(uid);return !!o&&o.ver===NETV&&this.now()-o.ts<LIVE_MS},
-  hostUid(){let b=this.uid,bj=this.j;for(const [u,o] of this.others){if(o.ver!==NETV||this.now()-o.ts>=LIVE_MS)continue;if(o.j<bj||(o.j===bj&&u<b)){b=u;bj=o.j}}return b},
+  // Out of touch: the server has stopped answering, or this page was asleep (a locked phone). By now the others are picking
+  // a new host, so go to the back of the queue before the line is back, or our old copy of the match would take over from
+  // theirs, and nobody is host here until everyone has been heard again.
+  check(){
+    const t=performance.now(),gap=t-this.tickT;this.tickT=t;
+    if((gap>5000||t-this.heard>LIVE_MS-1500)&&(this.others.size||this.awayT)){if(!this.awayT){this.j=Math.round(this.now());this.upd({j:this.j,rs:null,bt:null})}this.awayT=t}
+    else if(this.awayT&&t-this.awayT>1500){this.awayT=0;const o=this.others.get(this.hostUid());if(o&&o.rs)readRS(o.rs)}
+  },
+  hostUid(){if(this.awayT)return'';let b=this.uid,bj=this.j;for(const [u,o] of this.others){if(o.ver!==NETV||this.now()-o.ts>=LIVE_MS)continue;if(o.j<bj||(o.j===bj&&u<b)){b=u;bj=o.j}}return b},
   sendState(){
     const e=G.me;if(!e||!this.refs)return;this.sendT=performance.now();
     const o={x:r1(e.pos.x),y:r1(e.pos.y),z:r1(e.pos.z),h:r3(e.h),p:r3(e.p),r:r3(wrapA(e.r)),s:Math.round(e.speed),f:flagsOf(e),hp:Math.round(e.hp),k:e.kills,d:e.deaths};
     if(this.hostUid()===this.uid){const bt={};let any=false;for(const b of G.ents.values())if(b.bot&&b.local){any=true;bt[b.id]=[r1(b.pos.x),r1(b.pos.y),r1(b.pos.z),r3(b.h),r3(b.p),r3(wrapA(b.r)),Math.round(b.speed),flagsOf(b),Math.round(b.hp),b.kills,b.deaths]}o.bt=any?bt:null}
     this.upd(o);
+    if(G.phase==='play'){const s=[this.room,G.matchId,e.kills,e.deaths].join('|');if(s!==this.kept){this.kept=s;try{sessionStorage.setItem('skyduel:score',s)}catch(err){}}}
   },
   leave(){
     clearInterval(this.beat);
@@ -1422,8 +1438,9 @@ function onNode(uid,v){
   R.ts=numIn(v.ts,0,1e15,0);R.j=numIn(v.j,0,1e15,1e15);R.ver=v.v;R.name=cleanName(v.n)||'Pilot';R.color=COLORS.indexOf(v.c)>=0?v.c:COLORS[0];
   if(Net.live(uid)!==wasLive)lobbyDirty=true;
   if(v.v!==NETV)return;
+  R.rs=isObj(v.rs)?v.rs:null;
   const host=Net.hostUid();
-  if(uid===host&&isObj(v.rs))readRS(v.rs);
+  if(uid===host&&R.rs)readRS(R.rs);
   let e=G.ents.get(uid);
   if(!e){e=mkEnt(uid,{name:R.name,color:R.color,frame:v.fr});if(G.rs)syncRoster()}
   if(e.local)return;
@@ -1503,7 +1520,7 @@ function teamScore(t){let s=0;for(const e of G.ents.values())if(e.team===t&&!e.o
 function standings(){const a=[...G.ents.values()].filter(e=>!e.out);a.sort((x,y)=>y.kills-x.kills||x.deaths-y.deaths||(x.id<y.id?-1:1));return a}
 function hostTick(){
   if(G.mode==='menu')return;
-  if(G.online){if(!isHost()){Net.wasHost=false;return}if(Net.now()-Net.joinedAt<1500)return;if(!Net.wasHost){Net.wasHost=true;rsDirty=true;syncRoster()}}
+  if(G.online){if(!isHost()){if(Net.wasHost){Net.wasHost=false;syncRoster()}return}if(Net.now()-Net.joinedAt<1500)return;if(!Net.wasHost){Net.wasHost=true;rsDirty=true;syncRoster()}}
   const now=netNow();
   if(G.online&&Net.isPublic&&(!G.rs||G.rs.st===0||(G.rs.st===2&&now-G.rs.et>12000))){G.cfg=PUB_CFG;hostStart()}
   const rs=G.rs;
@@ -1548,6 +1565,8 @@ function beginMatch(){
   G.missiles.length=0;G.flares.length=0;hitAcc.clear();
   let i=0;
   for(const e of G.ents.values())if(e.local){e.kills=0;e.deaths=0;e.alive=false;e.respT=.05+(e.bot?.12*(++i):0);e.mesh.visible=false}
+  // reloaded in the middle of this match: the score is still yours
+  if(G.online&&G.me){let a=[];try{a=(sessionStorage.getItem('skyduel:score')||'').split('|')}catch(e){}if(a[0]===Net.room&&+a[1]===rs.id){G.me.kills=numIn(+a[2],0,999,0)|0;G.me.deaths=numIn(+a[3],0,999,0)|0}}
   for(const p of PICKS)p.until=0;
   G.tgt=null;G.tgtManual=false;G.spec=null;camSnap=true;
   $('feed').textContent='';for(const id of ['menu','lobby','end','pause'])$(id).hidden=true;
@@ -2488,7 +2507,10 @@ kitSync();if(CAPTAINS)CAPTAINS.onChange(kitSync);
 // explosion or the first burst of speed doesn't stall a frame while the GPU compiles it.
 (function warmShaders(){const hid=[];scene.traverse(o=>{if((o.isMesh||o.isPoints||o.isLine)&&!o.visible){hid.push(o);o.visible=true}});try{renderer.compile(scene,camera)}catch(e){}for(const o of hid)o.visible=false})();
 setSky(0);showMenu();requestAnimationFrame(frame);
-addEventListener('pagehide',()=>{if(G.online)Net.leave()});
+// The page is closing, reloading, or being put away by the browser (it may show it again: Back and Forward). netrelay.js
+// says goodbye and joins again, so the room isn't left here, or a page that is shown again would sit in a dead match.
+// Shown again, we count as out of touch: everyone else played on, and may have a new host.
+addEventListener('pageshow',e=>{if(e.persisted&&Net.refs){Net.heard=-1e9;Net.check()}});
 // A hook for automated tests only (browsers driven by a test tool say so with navigator.webdriver).
 if(navigator.webdriver)window.__skd={get KIT(){return KIT},kitOn,kitLoad,ff(s){for(let i=0;i<s*30;i++)simStep(1/30,performance.now())},G,Net,FX,PICKS,KB,AIR,LAND,camera,spawn,kill,emit,hostStart,hostTick,groundH,keys,touch,standings,fireMissile,dropFlare,setSky,onlineCfg,solo,DIFF,mkEnt,endMatch,rateMatch,startSolo,renderer,scene,simStep,updateHud,drawEnts,updateCamera,frame,PLANE_GEO,CP};
 })();

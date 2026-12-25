@@ -141,7 +141,10 @@ rope; `hostStep` runs the monsters, items, valves, revives and the exit) and pub
 `rs` about 10 times a second (`encodeRS`; clients check every value in `decodeRS`). Players move themselves (so
 jumps feel instant) and the host moves them only by teleport (`tp`), after a fall, a too-fast move, a revive or a
 checkpoint retry. If the host leaves, the next player rebuilds the run from the last snapshot (`stateFromRS`) and
-carries on. Someone who drops out keeps their place for 60 s (`TUNING.rejoin`) and the menu offers Rejoin
+carries on, counting every action already in the others' `ac` as done so nothing is thrown or used twice. A page the
+server has stopped answering, or that has just woken up or joined, neither makes itself host nor runs the run until it
+has been answered again for a moment (`Net.sure`), so somebody coming back never pulls the party into an old run. The page doesn't leave the room itself when it closes: `netrelay.js` says goodbye, and joins again if the
+browser shows the page again (Back and Forward), which then counts as out of touch. Someone who drops out keeps their place for 60 s (`TUNING.rejoin`) and the menu offers Rejoin
 (`hushpools:last`). `?dev=1` adds a fake-lag slider to Settings for testing.
 
 **Saved in this browser** (localStorage, all `hushpools:`): `name`, `set` (settings: sensitivity, field of view,

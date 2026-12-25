@@ -1412,13 +1412,14 @@ const FIREBASE_CONFIG = {
 };
 const FIREBASE_SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
 const ROOM_PREFIX = 'bs-', NET_V = 1;
-const MAX_PLAYERS = 12, LIVE_MS = 9000, EV_N = 32;
+const MAX_PLAYERS = 12, LIVE_MS = 9000, EV_N = 32, LATE_MS = 3000;
 const PUB_ROOMS = { ffa: ['pub-1', 'pub-2', 'pub-3', 'pub-4'], ctf: ['ctf-pub-1', 'ctf-pub-2'] };
 const PUB_BOTS = 9, PUB_MINUTES = 5, PUB_NEXT_MS = 12000;
 const NET = {
   mode: 'off', ready: false, uid: null, db: null, offset: 0, room: null, code: '', refs: null, j: 0, joinedAt: 0,
   others: new Map(), hostUid: null, loaded: false, isPublic: false, evSeq: 0, evOut: [], lastEv: new Map(), lastSent: {},
-  lastPub: 0, lastBeat: 0, soon: false, pubTimer: 0, tickTimer: 0, rs: null, host: null, pendHits: new Map(), pendHurt: new Map(), lastTick: 0
+  lastPub: 0, lastBeat: 0, soon: false, pubTimer: 0, tickTimer: 0, rs: null, host: null, pendHits: new Map(), pendHurt: new Map(), lastTick: 0,
+  heard: 0, away: 0, left: new Map()
 };
 function netNow() { return Date.now() + NET.offset; }
 function curMode() { return G.state === 'play' ? G.mode : (profile.settings.mode === 'ctf' ? 'ctf' : 'ffa'); }
@@ -1504,7 +1505,7 @@ function netPubTick() {
   NET.soon = false; NET.lastPub = t;
   if (!changed && t - NET.lastBeat < 1000) return;
   NET.lastBeat = t; patch.ts = s.ts;
-  NET.refs.me.update(patch).catch(() => { });
+  NET.refs.me.update(patch).then(() => { NET.heard = performance.now(); }, () => { });
 }
 function netEv(ev) {
   if (!NET.refs) return;
@@ -1535,7 +1536,7 @@ async function netJoin(room, isPublic) {
   NET.refs = { room: roomRef, players: roomRef.child('players'), me: roomRef.child('players/' + NET.uid) };
   NET.others.clear(); NET.lastEv.clear(); NET.lastSent = {}; NET.evOut = []; NET.pendHits.clear(); NET.pendHurt.clear();
   NET.rs = null; NET.host = null; NET.hostUid = null; NET.loaded = false; NET.mode = 'client';
-  NET.j = Math.round(netNow()); NET.evSeq = NET.j; NET.joinedAt = performance.now(); NET.lastTick = 0;
+  NET.j = Math.round(netNow()); NET.evSeq = NET.j; NET.joinedAt = NET.heard = performance.now(); NET.lastTick = NET.away = 0; NET.left.clear();
   const s0 = netState();
   try { await withTimeout(NET.refs.me.set(s0), 10000, NET_BLOCKED); }
   catch (e) { NET.refs = null; NET.mode = 'off'; throw new Error(e.message === NET_BLOCKED ? NET_BLOCKED : 'The database rules blocked the game (' + (e.code || e.message || 'denied') + ').'); }
@@ -1642,6 +1643,19 @@ function ghostProjectile(ch, m) {
   spawnProjectile(ch, V(m.p), V(m.v), w, V(ok(m.s) ? m.s : m.p), true);
   sGun(def.type, ch.pos, def.r);
 }
+// What a hit a player reports is worth: no more than the gun it names can do in the moment since their last report, within
+// that gun's reach, and no faster than it fires (with room to spare for a slow line).
+function hitWorth(att, v, ev) {
+  const a = +ev.a, d = v.pos.distanceTo(att.pos); if (!(a > 0)) return 0;
+  const w = att.weapons.find(q => q && q.def.id === ev.d), def = gunDef(ev.d), st = w ? w.st : def ? gunStats(def, MAX_LEVEL) : null;
+  if (!st) return ev.d ? Math.min(a, 120) : d < 6 ? Math.min(a, 8) : 0;   // a gun this page doesn't know, or a shove
+  if (d > st.range * 2 + 15) return 0;
+  const one = st.dmg * st.pellets * st.head + 1, t = performance.now();
+  att.hb = (att.hb || []).filter(h => t - h[0] < 1500);
+  const amt = Math.min(a, one * Math.max(1, st.rpm / 60 * 0.4));
+  if (att.hb.reduce((s, h) => s + h[1], 0) + amt > one * (st.rpm / 60 * 1.5 + 2)) return 0;
+  att.hb.push([t, amt]); return amt;
+}
 function handleNetEv(uid, ev) {
   if (!ev || typeof ev.k !== 'string') return;
   const inMatch = G.state === 'play' && (ev.m | 0) === (G.matchId | 0);
@@ -1650,9 +1664,11 @@ function handleNetEv(uid, ev) {
   switch (ev.k) {
     case 'h': {   // a hit someone landed: the host applies it
       if (NET.mode !== 'host' || !inMatch) return;
+      if (netNow() - ev.t > LATE_MS) return;   // shot while their connection was down, at someone who has long moved on
       const att = charById(uid), v = charById(String(ev.v || ''));
       if (!att || !v || !att.alive) return;
-      damage(v, clamp(+ev.a || 0, 0, 400), att, gunDef(ev.d), !!ev.hd, ev.w ? String(ev.w).slice(0, 12) : null);
+      const a = hitWorth(att, v, ev); if (!a) return;
+      damage(v, a, att, gunDef(ev.d), !!ev.hd, ev.w ? String(ev.w).slice(0, 12) : null);
       return;
     }
     case 'sv': {  // a shove: the host checks the distance and pushes
@@ -1721,7 +1737,8 @@ function applyHostState(v) {
     if (typeof tier === 'number') applyTier(c, clamp(tier, 0, 4));
     if (c === G.player) {
       // our own spawn (the host picks the spot) and our own death if the event went missing
-      if (alive && (life | 0) !== (c.life | 0) && !c.alive) spawnChar(c, { x: +sx || 0, z: +sz || 0, yaw: +syaw || 0, life: life | 0 });
+      // (also when we missed being knocked out, or were away and lost our place: the host has us standing somewhere else)
+      if (alive && (life | 0) !== (c.life | 0)) spawnChar(c, { x: +sx || 0, z: +sz || 0, yaw: +syaw || 0, life: life | 0 });
       else if (!alive && c.alive && (life | 0) === (c.life | 0)) killChar(c, null, null, false, null, false);
       if (c.alive && (Math.ceil(c.hp) !== hp || Math.ceil(c.sh) !== sh)) { c.hp = hp; c.sh = sh; hudVitals(); }
       continue;
@@ -1763,9 +1780,11 @@ function netElect() {
 function netTick250() {
   if (!NET.refs) return;
   const t = performance.now(), gap = t - (NET.lastTick || t); NET.lastTick = t;
-  // a tab that was frozen (hidden on a phone, a sleeping laptop) goes to the back of the line, so it doesn't take the
-  // host's job back with an old copy of the match
-  if (gap > 5000 && liveOthers().length) { NET.j = Math.round(netNow()); NET.soon = true; if (NET.mode === 'host') { NET.mode = 'client'; NET.hostUid = null; } }
+  // Out of touch: this tab was frozen (hidden on a phone, a sleeping laptop) or the server has stopped answering, and
+  // the others are about to pick a new host. Go to the back of the line now, before the line is back, so our old copy of
+  // the match never reaches them, and pick nobody until everyone has been heard again.
+  if ((gap > 5000 || t - NET.heard > LIVE_MS - 1500) && (NET.others.size || NET.away)) { if (!NET.away) stepBack(); NET.away = t; }
+  if (NET.away) { if (t - NET.away < 1500) return; NET.away = 0; }
   for (const [k, o] of NET.others) if (netNow() - o.ts > LIVE_MS * 3) onNodeGone(k);
   if (NET.loaded && t - NET.joinedAt > 1500) {
     const h = netElect();
@@ -1784,6 +1803,12 @@ function netTick250() {
     else if (NET.rs) clientFollow();
   }
   if (lobbyDirty) { lobbyDirty = false; renderLobby(); }
+}
+function stepBack() {
+  NET.j = Math.round(netNow()); NET.soon = true; NET.hostUid = null; lobbyDirty = true;
+  if (NET.mode !== 'host') return;
+  NET.mode = 'client';
+  for (const c of G.chars) if (c.isBot && !c.puppet) { c.puppet = true; c.snaps = []; c.lag = NetSmooth.lag(); }   // the next host runs the bots
 }
 function becomeHost(was) {
   NET.mode = 'host';
@@ -1831,14 +1856,19 @@ function hostSyncRoster() {
     const humans = G.chars.filter(c => !c.isBot).length;
     if (humans >= MAX_PLAYERS) continue;
     const ch = makePuppet(uid, cleanName(v.n) || 'Player', v.lk >>> 0, tierGuns(0)); ch.tier = 0; G.chars.push(ch);
-    if (isCTF()) setTeam(ch, smallerTeam(ch));
+    const was = NET.left.get(uid), back = was && was.m === G.matchId ? was : null;   // here before in this match: their score is still theirs
+    if (back) { ch.kills = back.kills; ch.deaths = back.deaths; ch.best = back.best; ch.life = Math.max(back.life, v.lf | 0); checkTier(ch); }
+    if (isCTF()) setTeam(ch, back && back.team >= 0 ? back.team : smallerTeam(ch));
     const bots = G.chars.filter(c => c.isBot && (!isCTF() || c.team === ch.team));
     if (bots.length && bots.length > wantedBots(live.size)) { const b = bots[bots.length - 1]; b.dispose(); G.chars.splice(G.chars.indexOf(b), 1); }
-    spawnChar(ch);
+    // back after a dropped connection and still on their feet: they carry on from where they stand
+    if (back && v.a && (v.m | 0) === G.matchId && v.lf > 0) { spawnChar(ch, { x: clamp(+v.x || 0, -400, 400), z: clamp(+v.z || 0, -400, 400), yaw: +v.h || 0, life: v.lf | 0 }); ch.hp = back.hp; ch.sh = back.sh; }
+    else spawnChar(ch);
   }
   for (const c of G.chars.slice()) {
     if (c.isPlayer || c.isBot || live.has(c.id)) continue;
     const f = carrying(c); if (f) returnFlag(f);
+    NET.left.set(c.id, { m: G.matchId, kills: c.kills, deaths: c.deaths, best: c.best, life: c.life, team: c.team ?? -1, hp: Math.max(1, c.hp), sh: c.sh });
     c.dispose(); G.chars.splice(G.chars.indexOf(c), 1);
     if (G.chars.filter(x => x.isBot).length < wantedBots(live.size)) { const b = makeBot(freeBotName()); G.chars.push(b); if (isCTF()) setTeam(b, smallerTeam(b)); spawnChar(b); }
   }
@@ -3648,7 +3678,10 @@ async function boot() {
   if (inv) { invited = inv[1]; $('#room').value = inv[1]; }
   $('#menu').hidden = false; camera.fov = 70; camera.updateProjectionMatrix();
   showScreen('main'); updateBadge();
-  addEventListener('pagehide', () => netLeave());
+  // The page is closing, reloading, or being put away by the browser (it may show it again: Back and Forward). netrelay.js
+  // says goodbye and joins again, so the room isn't left here, or a page that is shown again would sit in a dead match.
+  // Shown again, we count as out of touch: everyone else played on, and may have a new host.
+  addEventListener('pageshow', e => { if (e.persisted && NET.refs) { NET.heard = -1e9; netTick250(); } });
   frame(); LoadScreen.done();
   kitSync(); if (CAPTAINS) CAPTAINS.onChange(kitSync);
   if (navigator.webdriver) window.__bs = { get KIT() { return KIT; }, kitOn, kitLoad, G, NET, startMatch, hostStartMatch, NODES, BRIDGES, COL, findPath, nearestNode, get renderer() { return renderer; }, get scene() { return scene; }, get camera() { return camera; }, updateBot, joinRoomCode, quickMatch, setTouchUI, charById, CTF, losClear, onFloor, TOWERS, SPAWNS, CATALOG, CORE, FLAG_SPOTS, SKY, FIG, TEX, makeLook, makeGunModel, spawnChar, step, updateWeather, updateRain, updateViewmodel, buildViewmodels, applyTier, animChar, drawFace, gunThumb, vm: () => [vmScene, vmCam] };

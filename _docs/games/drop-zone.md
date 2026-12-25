@@ -223,8 +223,15 @@ quarter of the damage it used to.
 **Hits:** the shooter's browser decides what its shots hit (`resolveShot`) and lists hits in the shot event; the
 victim's browser applies them only after a sanity check (`acceptHit`: a real weapon, no more than one shot of it can
 do, from within 16 m of where the shooter really is, within the weapon's range, and not faster than it fires), and
-reports its own knockout, which credits the shooter; hits on bots go to the host. If the host leaves, the next in
-line carries on the same match from the last `ms` it saw, with the broken pieces it already has. Someone who joins
+reports its own knockout, which credits the shooter; hits on bots go to the host. A hit sent more than 3 s ago no
+longer counts. If the host leaves, the next in line carries on the same match from the last `ms` it saw, with the
+broken pieces it already has. A page the server has stopped answering, or that has just woken up, takes a new join time
+(`stepBack`), so it goes to the back of the line for host and follows the others' match, and it goes by nobody's
+silence until 1.5 s after it is answered again. A player who has only gone quiet (`e.gone`) is in the match again as
+soon as their page says so. Where you are, what you carry and your knockouts are kept for the tab (`dropzone:here` in
+sessionStorage, once a second), so a reload carries on from there; someone already knocked out stays out. Whoever goes without `q` (written on leaving from
+the menu) may only be reloading, and counts as still in for 10 seconds (`e.goneT`). The page doesn't leave the room itself when it closes: `netrelay.js` says goodbye, and joins again if the
+browser shows the page again (Back and Forward), which then counts as out of touch. Someone who joins
 mid-match waits in the lobby panel or watches (Watch the match), and drops in at the next one; a room holds 30
 (`MAX_ROOM`). Other players and bots are drawn with `netsmooth.js`. Results: placing, knockouts, damage and time,
 with the room's final order when the match ends. Leaderboards hooks (online matches only, which always start with at
@@ -609,8 +616,9 @@ only on your screen.
 **Online:** an edit travels as the build event for that spot again with `ed` and `n` added (`n` counts the piece's
 edits, so an older shape never replaces a newer one), and is taken only from the player who built the piece. The
 host's node also carries `bd: {m, s}`, the builds standing, nine characters a piece (kind and direction, x, z,
-level, `ed`, `n`, and the builder as a place in the roster; `buildList`), written again at most every two seconds: a
-late joiner gets every piece in its shape from it, and a page that missed a build or an edit catches up
+level, `ed`, `n`, and the builder as a place in the roster; `buildList`), written again at most every two seconds. The
+game relay takes 4 KB in one message, so after 370 pieces the list goes on in `bd2`, `bd3`… (`BD_PART`, put together
+by `buildParts`; a page from before the parts reads only the first 370). A late joiner gets every piece in its shape from it, and a page that missed a build or an edit catches up
 (`applyBuilds`). A page never removes a piece because of the list (a build the host itself missed stays missing for
 the host), and doesn't put back one it saw break in the last 8 s. A page from before this would keep the whole piece
 where a door was cut, and the two would disagree about what is solid, so the map version went to 6: older pages are
