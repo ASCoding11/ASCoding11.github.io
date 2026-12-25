@@ -9,24 +9,33 @@
  *   marketListings/{id}       seller, sellerName, title, desc, price (cents), cat, cond, area, contact (private),
  *                             photos (how many), status (active | pending | sold | removed | hidden | banned), feePct,
  *                             offers / top (open offers and the highest one, shown on the card), deal (accepted offer),
- *                             chk (the version of the explicit-words list it last passed, RULES in _explicit.js)
+ *                             chk (the version of the explicit-words list it last passed, RULES in _explicit.js),
+ *                             reports, okReports (how many of them an owner had seen when they put it back up)
  *   marketPhotos/{id}_{n}     data (JPEG bytes), one row per photo
  *   marketOffers/{id}         one haggling thread per buyer per listing: listing, buyer, buyerName, buyerEmail, seller,
  *                             amount (the price on the table), by (who named it), status (open | accepted | declined |
- *                             withdrawn | paid | closed), hist [{ by, amount, note, at }], payStarted, paidAt, session
+ *                             withdrawn | paid | closed), hist [{ by, amount, note, at }], payStarted, checkout (the
+ *                             Stripe page the buyer was sent to), paidAt, session and pi (the payment that counted),
+ *                             paid (cents), money { charged, refunded } and disputes { <id>: { status, at, pi, main, seen,
+ *                             back } } (see marketReversed), twice (a second payment, to be refunded), report { why } (from
+ *                             the buyer, after paying), look (true while an owner should look at it, see issues)
  *   marketSellers/{uid}       acct (the seller's Stripe Connect account), ready (it can be paid)
  *   marketReports/{id}_{uid}  listing, uid, reason, at
+ *   marketMeta/board          rev: changes with every write to marketListings, so a copy of the list can be reused
  *
  * Money: the buyer pays on Stripe's own page and Stripe sends it on to the seller's connected account (a
  * "destination charge"), so the site never holds anyone's money. Out of the seller's payout come the site's cut
- * (FEE_PERCENT) and Stripe's card fee, which Stripe otherwise bills to the site.
+ * (FEE_PERCENT) and Stripe's card fee, which Stripe otherwise bills to the site. When a buyer's bank takes a payment back
+ * (a lost dispute), Stripe takes it from the site, so the site takes it back from the seller (marketReversed). Refunds are
+ * made by hand in Stripe and only noted here. With a Stripe test key only captains can pay (mayPay), as in the shop.
  *
  * Nothing explicit can be sold (_explicit.js holds the words): a new listing, an edit or an offer note that breaks the
  * rule is refused, and a listing that was already up when the rule (or a new word) came in is taken down the next time
  * someone opens the Marketplace (sweep). A listing taken down this way is "banned": nobody can open it except its seller
  * and the admins, its photos are no longer served to anyone, and its open offers are closed.
  */
-import { DOCS, FS, googleToken, googleUser, stripe, json, cors, allowedOrigin } from './_lib.js';
+import { DOCS, FS, googleToken, googleUser, stripe, json, cors, allowedOrigin, readBody, underLimit } from './_lib.js';
+import { DISPUTE_FREE, mayPay, recordUnclaimed } from './_wallet.js';
 import { OWNERS } from './_captains.js';
 import { isExplicit, RULES } from './_explicit.js';
 
@@ -40,6 +49,11 @@ const MIN_PRICE = 100, MAX_PRICE = 500000;                 // cents: $1 to $5,00
 const MAX_LISTINGS = 30, MAX_PHOTOS = 3, MAX_PHOTO_BYTES = 450000, MAX_HIST = 40;
 const PAY_WINDOW = 35 * 60 * 1000;                        // while a buyer is on Stripe's page the deal can't be cancelled
 const HIDE_AT_REPORTS = 3;
+const NEW_A_DAY = 20;                                     // listings one person can post in 24 hours
+const BODY_MAX = Math.ceil(MAX_PHOTOS * MAX_PHOTO_BYTES * 4 / 3) + 50000;
+// Calls a minute (per Cloudflare instance): from one address when signed out, which a whole school can share, else per person.
+const PER_MINUTE = { photo: 1200, look: 300, read: 90, write: 30 };
+const BOARD_MAX_AGE = 10 * 60 * 1000;
 const SWEEP_CHECKS = 20, SWEEP_BANS = 8;                   // at most this many per visit, to stay inside Cloudflare's limits
 export const CATS = ['electronics', 'books', 'clothing', 'sports', 'games', 'home', 'bikes', 'other'];
 export const CONDS = ['new', 'likenew', 'good', 'fair'];
@@ -56,7 +70,7 @@ export function split(amount, pct) {
   const cut = Math.round(amount * pct / 100), card = Math.round(amount * CARD_PCT / 100) + CARD_FIXED;
   return { cut, card, fee: cut + card, net: amount - cut - card };
 }
-function config(env) { return { feePct: feePct(env), cardPct: CARD_PCT, cardFixed: CARD_FIXED, min: MIN_PRICE, max: MAX_PRICE, maxPhotos: MAX_PHOTOS }; }
+function config(env, uid) { return { paying: mayPay(env, uid), feePct: feePct(env), cardPct: CARD_PCT, cardFixed: CARD_FIXED, min: MIN_PRICE, max: MAX_PRICE, maxPhotos: MAX_PHOTOS }; }
 
 // ---------- Firestore (service account; the security rules don't apply) ----------
 function enc(v) {
@@ -120,14 +134,22 @@ function put(coll, id, data, opts) {
 function del(coll, id) { return { delete: DOCS + '/' + coll + '/' + id }; }
 // False when a row changed under us (someone else got there first); the caller says "try again".
 async function commit(env, writes) {
-  const r = await fsCall(env, ':commit', { writes });
-  if (r.ok) return true;
-  if (r.status === 409 || r.status === 404 || r.status === 400) {
+  if (writes.some(w => (w.update ? w.update.name : w.delete).startsWith(DOCS + '/marketListings/'))) writes = writes.concat([put('marketMeta', 'board', { rev: newId() })]);
+  for (let i = 0; ; i++) {
+    const r = await fsCall(env, ':commit', { writes });
+    if (r.ok) return true;
     const t = await r.text();
+    // Somebody else was writing one of these rows at that very moment (marketMeta/board is in most writes): not a change of
+    // ours that went stale, so try again shortly.
+    if (r.status === 409 && /ABORTED/.test(t)) {
+      if (i >= 4) throw new Err(503, 'The Marketplace is busy. Try again in a moment.');
+      await new Promise(ok => setTimeout(ok, 40 + Math.random() * 120 * (i + 1)));
+      continue;
+    }
+    if (r.status !== 409 && r.status !== 404 && r.status !== 400) throw new Error('Firestore error ' + r.status);
     if (r.status !== 400 || /FAILED_PRECONDITION/.test(t)) return false;
     throw new Error('Firestore error 400 ' + t.slice(0, 200));
   }
-  throw new Error('Firestore error ' + r.status);
 }
 async function save(env, writes) { if (!(await commit(env, writes))) throw new Err(409, 'That just changed. Refresh and try again.'); }
 
@@ -201,13 +223,37 @@ function listingView(d, uid) {
 // One side's view of a haggling thread. `other` (who they're dealing with) is only filled in once it's paid.
 function offerView(d, uid, listing) {
   const o = d.data, role = o.buyer === uid ? 'buyer' : 'seller', paid = o.status === 'paid';
-  const v = { id: d.id, listing: o.listing, title: o.title, role, amount: o.amount, by: o.by, status: o.status,
+  const v = { id: d.id, listing: o.listing, title: o.title, role, amount: o.amount, by: o.by, status: o.status, money: paid ? moneyView(o) : null,
     hist: o.hist || [], created: o.created, updated: o.updated, paidAt: o.paidAt || 0,
     paying: o.status === 'accepted' && Date.now() - (o.payStarted || 0) < PAY_WINDOW, other: null };
   if (paid && role === 'seller') v.other = { name: o.buyerName || 'The buyer', contact: o.buyerEmail || '' };
   if (paid && role === 'buyer' && listing) v.other = { name: listing.data.sellerName || 'The seller', contact: listing.data.contact || '' };
   return v;
 }
+// What happened to a payment afterwards: refunded and back (taken back from the seller) in cents of the sale, dispute open,
+// lost (the buyer's bank gave them the money back) or won. Null when nothing did.
+function moneyView(o) {
+  const m = o.money || {}, all = Object.values(o.disputes || {}).filter(x => x.main);
+  const refunded = m.charged > 0 ? Math.round((o.paid || o.amount) * Math.min(1, (m.refunded || 0) / m.charged)) : 0;
+  const dispute = !all.length ? '' : all.some(isOpen) ? 'open' : all.some(x => x.status === 'lost') ? 'lost' : 'won';
+  return refunded || dispute ? { refunded, dispute, back: all.reduce((n, x) => n + (x.back || 0), 0) } : null;
+}
+function isOpen(x) { return x.status !== 'lost' && !DISPUTE_FREE.includes(x.status); }
+// What an owner should look at on a deal: { flag, key (which one, for settled), pi (the payment to open in Stripe), why }.
+//   dispute  a dispute to answer in Stripe      owed    one that was lost, with the seller's share not taken back yet
+//   twice    a second payment to refund         report  the buyer reported it after paying
+function issues(o) {
+  const out = [];
+  for (const [key, x] of Object.entries(o.disputes || {})) {
+    if (x.status === 'lost' && x.back === undefined) out.push({ flag: 'owed', key, pi: x.pi });
+    else if (isOpen(x) && !x.seen) out.push({ flag: 'dispute', key, pi: x.pi });
+  }
+  if (o.twice) out.push({ flag: 'twice', key: 'twice', pi: o.twice });
+  if (o.report) out.push({ flag: 'report', key: 'report', pi: o.pi || '', why: o.report.why || '' });
+  return out;
+}
+// Writes fields on a deal, if it hasn't changed since d was read, and works out again whether an owner should look at it.
+function noteDeal(d, f) { return put('marketOffers', d.id, Object.assign({}, f, { look: issues(Object.assign({}, d.data, f)).length > 0 }), { merge: true, at: d.at }); }
 // Keeps the "3 offers · best $25" line on a listing's card up to date.
 async function recount(env, listing) {
   const open = (await find(env, 'marketOffers', 'listing', listing)).filter(d => d.data.status === 'open');
@@ -268,7 +314,8 @@ function photoWrites(id, photos, had) {
 }
 async function create(env, user, body) {
   const f = listingFields(body);
-  const mine = (await find(env, 'marketListings', 'seller', user.uid)).filter(d => d.data.status === 'active' || d.data.status === 'pending');
+  const all = await find(env, 'marketListings', 'seller', user.uid), mine = all.filter(d => d.data.status === 'active' || d.data.status === 'pending');
+  if (all.filter(d => d.data.created > Date.now() - 24 * 3600 * 1000).length >= NEW_A_DAY) throw new Err(429, 'You’ve posted ' + NEW_A_DAY + ' things in a day. Try again tomorrow.');
   if (mine.length >= MAX_LISTINGS) throw new Err(400, 'You have ' + MAX_LISTINGS + ' things for sale already. Take one down first.');
   const id = newId(), now = Date.now(), photos = body.photos || [];
   const w = photoWrites(id, photos, 0);
@@ -315,17 +362,63 @@ async function report(env, user, body) {
   const fresh = await commit(env, [put('marketReports', d.id + '_' + user.uid, { listing: d.id, uid: user.uid, reason: text(body.reason, 300), at: Date.now() }, { create: true })]);
   if (fresh) {
     const n = (d.data.reports || 0) + 1, f = { reports: n };
-    if (n >= HIDE_AT_REPORTS && d.data.status === 'active') f.status = 'hidden';
+    if (n - (d.data.okReports || 0) >= HIDE_AT_REPORTS && d.data.status === 'active') f.status = 'hidden';
     await commit(env, [put('marketListings', d.id, f, { merge: true })]);
   }
+  // From the person who bought it, something went wrong with the sale: the owners hear about that straight away, also
+  // when they had reported the listing before they bought it.
+  const oid = await offerId(d.id, user.uid), o = d.data.deal === oid ? await getDoc(env, 'marketOffers', oid) : null;
+  if (o && o.data.status === 'paid') await save(env, [noteDeal(o, { report: { why: text(body.reason, 300) } })]);
+  return { ok: true };
+}
+
+// ---------- for the owners: what needs a look ----------
+// Listings hidden after reports, and deals with something on them (issues). Shown at the top of an owner's My deals.
+async function needsLook(env) {
+  const [deals, hidden] = await Promise.all([find(env, 'marketOffers', 'look', true, 50), find(env, 'marketListings', 'status', 'hidden', 30)]);
+  const said = hidden.length ? await find(env, 'marketReports', 'listing', hidden.map(d => d.id), 300) : [];
+  return {
+    deals: deals.flatMap(d => issues(d.data).map(x => Object.assign({ id: d.id, listing: d.data.listing, title: d.data.title, amount: d.data.paid || d.data.amount }, x))),
+    hidden: hidden.map(d => ({ id: d.id, title: d.data.title, price: d.data.price, photos: d.data.photos || 0, updated: d.data.updated,
+      why: said.filter(r => r.data.listing === d.id && r.data.reason).map(r => r.data.reason) }))
+  };
+}
+// Puts a hidden listing back up. It takes three new reports to hide it again.
+async function restore(env, user, body) {
+  if (!isAdmin(env, user)) throw new Err(403, 'Only the site’s owners can do that.');
+  const d = await ownListing(env, user, body.id, true);
+  if (d.data.status !== 'hidden') throw new Err(409, 'That listing isn’t hidden.');
+  await save(env, [put('marketListings', d.id, { status: 'active', okReports: d.data.reports || 0, updated: Date.now() }, { merge: true, at: d.at })]);
+  return { ok: true };
+}
+// An owner has dealt with one of a deal's issues, named by body.flag and body.key as their page showed it. Money still owed by
+// the seller is let go: Stripe's retries stop asking for it.
+async function settled(env, user, body) {
+  if (!isAdmin(env, user)) throw new Err(403, 'Only the site’s owners can do that.');
+  const d = OFFER_RE.test(String(body.offer || '')) ? await getDoc(env, 'marketOffers', body.offer) : null;
+  const x = d && issues(d.data).find(i => i.key === body.key && i.flag === body.flag);
+  if (!x) throw new Err(409, 'That one has changed. Have another look.');
+  const dispute = (f) => ({ disputes: Object.assign({}, d.data.disputes, { [x.key]: Object.assign({}, d.data.disputes[x.key], f) }) });
+  await save(env, [noteDeal(d, x.flag === 'owed' ? dispute({ back: 0 }) : x.flag === 'dispute' ? dispute({ seen: true }) : x.flag === 'twice' ? { twice: '' } : { report: null })]);
   return { ok: true };
 }
 
 // ---------- reading ----------
+// The listings that are up. Reading them costs one Firestore read each, so an instance keeps its copy until a listing
+// changes anywhere (marketMeta/board says so, for one read). Kept only once every one of them has passed the current words.
+let board = null;   // { rev, at, rows }
+export function resetBoard() { board = null; }
+async function boardRows(env) {
+  const m = await getDoc(env, 'marketMeta', 'board'), rev = m ? m.data.rev : '';   // read first: a change during the next read is noticed next time
+  if (board && board.rev === rev && Date.now() - board.at < BOARD_MAX_AGE) return board.rows;
+  const all = await find(env, 'marketListings', 'status', ['active', 'pending'], 300), done = all.every(d => d.data.chk === RULES);
+  const rows = (await sweep(env, all)).sort((a, b) => b.data.created - a.data.created);
+  board = done ? { rev, at: Date.now(), rows } : null;
+  return rows;
+}
 async function listings(env, user) {
-  const uid = user ? user.uid : '';
-  const rows = (await sweep(env, await find(env, 'marketListings', 'status', ['active', 'pending'], 300))).sort((a, b) => b.data.created - a.data.created);
-  return { listings: rows.map(d => { const v = listingView(d, uid); delete v.desc; delete v.contact; return v; }), config: config(env) };
+  const uid = user ? user.uid : '', rows = await boardRows(env);
+  return { listings: rows.map(d => { const v = listingView(d, uid); delete v.desc; delete v.contact; return v; }), config: config(env, uid) };
 }
 async function listing(env, user, q) {
   const id = String(q.get('id') || ''), uid = user ? user.uid : '';
@@ -334,7 +427,7 @@ async function listing(env, user, q) {
   const admin = isAdmin(env, user);
   if (!d || d.data.status === 'removed') throw new Err(404, 'That listing is gone.');
   const mine = d.data.seller === uid;
-  const out = { listing: listingView(d, uid), offer: null, offers: [], config: config(env), admin };
+  const out = { listing: listingView(d, uid), offer: null, offers: [], config: config(env, uid), admin };
   if (mine) {
     out.offers = (await find(env, 'marketOffers', 'listing', id)).sort((a, b) => a.data.created - b.data.created)
       .map((o, i) => Object.assign(offerView(o, uid, d), { label: 'Buyer ' + (i + 1) }));
@@ -349,9 +442,9 @@ async function listing(env, user, q) {
   return out;
 }
 async function mine(env, user) {
-  const uid = user.uid;
-  const [selling, buying, incoming, seller] = await Promise.all([
-    find(env, 'marketListings', 'seller', uid), find(env, 'marketOffers', 'buyer', uid), find(env, 'marketOffers', 'seller', uid), sellerState(env, uid)]);
+  const uid = user.uid, admin = isAdmin(env, user);
+  const [selling, buying, incoming, seller, look] = await Promise.all([
+    find(env, 'marketListings', 'seller', uid), find(env, 'marketOffers', 'buyer', uid), find(env, 'marketOffers', 'seller', uid), sellerState(env, uid), admin ? needsLook(env) : null]);
   const theirs = await getDocs(env, 'marketListings', buying.map(o => o.data.listing));
   selling.forEach(judge); Object.values(theirs).forEach(judge);
   const labels = {};
@@ -364,7 +457,7 @@ async function mine(env, user) {
       v.item = l && l.data.status !== 'removed' && l.data.status !== 'banned' ? { price: l.data.price, photos: l.data.photos || 0, status: l.data.status, area: l.data.area, updated: l.data.updated } : null;
       return v;
     }),
-    seller: { ready: seller.ready, started: seller.started }, config: config(env), admin: isAdmin(env, user)
+    seller: { ready: seller.ready, started: seller.started }, config: config(env, uid), admin, look
   };
 }
 async function photo(env, q) {
@@ -385,7 +478,7 @@ function push(o, e) { return (o.hist || []).concat([e]).slice(-MAX_HIST); }
 function acceptWrites(l, oid, o, amount, hist) {
   const now = Date.now();
   return [put('marketListings', l.id, { status: 'pending', deal: oid, updated: now }, { merge: true, at: l.at }),
-    put('marketOffers', oid, Object.assign({}, o, { amount, status: 'accepted', hist, updated: now, payStarted: 0 }))];
+    put('marketOffers', oid, Object.assign({}, o, { amount, status: 'accepted', hist, updated: now, payStarted: 0, checkout: '' }))];
 }
 
 // A buyer names a price: starts their thread, or changes the number in it. Naming the asking price buys it outright.
@@ -464,10 +557,16 @@ async function pay(env, user, body) {
   const o = d.data;
   if (o.status === 'paid') throw new Err(409, 'You’ve already paid for this.');
   if (o.status !== 'accepted') throw new Err(409, 'There’s no agreed price to pay yet.');
+  if (!mayPay(env, user.uid)) throw new Err(403, 'Paying by card isn’t open here yet. Your deal stays agreed.');
   const l = await getListing(env, o.listing);
   if (!l || l.data.status !== 'pending' || l.data.deal !== oid) throw new Err(409, 'This deal fell through.');
   const s = await sellerState(env, o.seller);
   if (!s.ready) throw new Err(409, 'The seller can’t be paid yet. Try again later.');
+  // Pressed Pay before: go back to that page while it's open, so the same deal can't be paid on two of them.
+  // (If Stripe can't say how that page stands, stop here: opening another could charge the buyer twice.)
+  const was = o.checkout ? await stripe(env, 'GET', 'checkout/sessions/' + o.checkout).catch(e => { if (e.status === 404) return null; throw e; }) : null;
+  if (was && was.status === 'complete' && !(await payFailed(env, was))) throw new Err(409, 'You’ve already paid for this. It can take a minute to show up here, or a few days from a bank account.');
+  if (was && was.status === 'open' && was.url) return { url: was.url };
   const back = backUrl(body.back, env), fee = split(o.amount, l.data.feePct || 0).fee;
   const ret = k => { const u = new URL(back); u.searchParams.set(k, oid); return u.toString(); };
   const meta = { kind: 'market', offer: oid, listing: o.listing, uid: user.uid };
@@ -479,29 +578,89 @@ async function pay(env, user, body) {
     expires_at: Math.floor(Date.now() / 1000) + 30 * 60 + 30,
     success_url: ret('paid'), cancel_url: ret('unpaid')
   });
-  await save(env, [put('marketOffers', oid, { payStarted: Date.now() }, { merge: true })]);
+  if (!(await commit(env, [put('marketOffers', oid, { payStarted: Date.now(), checkout: session.id }, { merge: true, at: d.at })]))) {
+    await stripe(env, 'POST', 'checkout/sessions/' + session.id + '/expire').catch(() => {});   // called off, or Pay pressed twice, meanwhile
+    throw new Err(409, 'That just changed. Refresh and try again.');
+  }
   return { url: session.url };
 }
 
+// A finished Stripe page whose payment didn't come through after all (from a bank account, that can take days to show).
+async function payFailed(env, s) {
+  if (s.payment_status !== 'unpaid' || !s.payment_intent) return false;
+  return ['requires_payment_method', 'canceled'].includes((await stripe(env, 'GET', 'payment_intents/' + s.payment_intent)).status);
+}
+
 // Called by the Stripe webhook (functions/api/stripe-webhook.js) when a marketplace payment has gone through. This is
-// the only thing that marks a deal paid, which is what lets the two people see each other. Safe to run twice.
+// the only thing that marks a deal paid, which is what lets the two people see each other. Safe to run twice. A payment
+// that can't count (a test card, a deal that is already paid) is written to orders/ as unclaimed.
 export async function marketPaid(env, session, at) {
-  const m = session.metadata || {}, oid = String(m.offer || '');
-  if (!OFFER_RE.test(oid)) return;
-  const d = await getDoc(env, 'marketOffers', oid);
-  if (!d) return;
-  if (d.data.status !== 'paid') {
-    const o = d.data, w = [put('marketOffers', oid, { status: 'paid', paidAt: at, session: session.id, paid: session.amount_total || o.amount, updated: at,
-      hist: push(o, { by: 'buyer', amount: o.amount, at, kind: 'paid' }) }, { merge: true })];
+  const m = session.metadata || {}, oid = String(m.offer || ''), pi = String(session.payment_intent || '');
+  if (!mayPay(env, String(m.uid || ''))) return recordUnclaimed(env, session, at, 'test payment');
+  const d = OFFER_RE.test(oid) ? await getDoc(env, 'marketOffers', oid) : null;
+  if (!d) return recordUnclaimed(env, session, at, 'no such deal');
+  const o = d.data, l = await getDoc(env, 'marketListings', o.listing);
+  if (o.status === 'paid') {
+    if (o.session === session.id) return {};
+    await recordUnclaimed(env, session, at, 'paid twice');
+    if (!(await commit(env, [noteDeal(d, { twice: pi })]))) throw new Error('could not flag the second payment');
+    return { unclaimed: 'paid twice' };
+  }
+  const gone = !!l && l.data.status === 'sold' && l.data.deal !== oid;   // someone else has bought it already
+  const w = [noteDeal(d, Object.assign({ status: 'paid', paidAt: at, session: session.id, pi, paid: session.amount_total || o.amount, updated: at,
+    hist: push(o, { by: 'buyer', amount: o.amount, at, kind: 'paid' }) }, gone ? { twice: pi } : {}))];
+  if (!gone) {
     w.push(put('marketListings', o.listing, { status: 'sold', deal: oid, updated: at, offers: 0, top: 0 }, { merge: true }));
     for (const x of await find(env, 'marketOffers', 'listing', o.listing))
       if (x.id !== oid && (x.data.status === 'open' || x.data.status === 'accepted')) w.push(put('marketOffers', x.id, { status: 'closed', updated: at }, { merge: true }));
-    if (!(await commit(env, w))) throw new Error('could not record the sale');
   }
+  if (!(await commit(env, w))) throw new Error('could not record the sale');
+  return {};
+}
+
+// A refund or a dispute of a marketplace payment (from the webhook, which found its Checkout session s). It is noted on the
+// deal, which stays paid, and both people see it. A refund only counts for the payment that counted; a dispute is noted for
+// a second payment too, because that one also went to the seller. An open dispute shows up for the owners, who have to
+// answer it in Stripe. Stripe takes a lost one from the site's balance although the seller has the money, so what the seller
+// was paid is taken back from them (back, in cents, on that dispute). If they haven't got it any more that fails, and so does
+// this: Stripe sends the event again for about three days, and the owners see it until it works or they let it go.
+export async function marketReversed(env, ev, s, at) {
+  const o = ev.data.object, m = s.metadata || {}, oid = String(m.offer || ''), main = d => d.data.session === s.id;
+  const d = OFFER_RE.test(oid) && mayPay(env, String(m.uid || '')) ? await getDoc(env, 'marketOffers', oid) : null;
+  if (!d) return { skipped: 'no such deal' };
+  if (d.data.status !== 'paid') throw new Error('the payment is not recorded yet');
+  const note = async f => { if (!(await commit(env, [noteDeal(d, Object.assign(f, { updated: at }))]))) throw new Error('could not note it'); };
+  if (ev.type === 'charge.refunded') {
+    if (!main(d)) return { skipped: 'not the payment that counted' };
+    const old = d.data.money || {}, refunded = Math.max(old.refunded || 0, o.amount_refunded || 0);
+    if (refunded !== old.refunded) await note({ money: { charged: o.amount, refunded } });
+    return { refunded };
+  }
+  const id = String(o.id || ''), all = d.data.disputes || {}, old = all[id] || { at: 0 }, evAt = Number.isSafeInteger(ev.created) ? ev.created * 1000 : at;
+  if (!/^\w{1,100}$/.test(id)) return { skipped: 'no dispute' };
+  const now = evAt < old.at ? old : Object.assign({}, old, { status: String(o.status || 'needs_response').slice(0, 30), at: evAt, pi: String(s.payment_intent || ''), main: main(d) });
+  if (now.status !== old.status) await note({ disputes: Object.assign({}, all, { [id]: now }) });
+  if (now.status !== 'lost' || now.back !== undefined) return { dispute: now.status };
+  now.back = await takeBack(env, o);
+  const d2 = await getDoc(env, 'marketOffers', oid);   // noted above, so it has changed
+  if (!(await commit(env, [noteDeal(d2, { disputes: Object.assign({}, d2.data.disputes, { [id]: now }) })]))) throw new Error('could not note what was taken back');
+  return { back: now.back };
+}
+// Takes the seller's share of a lost dispute back from their Stripe account, and gives them back the fees that came out of
+// it. Returns the cents reversed. The dispute's id goes on the reversal, so asking again never takes it twice.
+async function takeBack(env, dispute) {
+  const c = await stripe(env, 'GET', 'charges/' + (dispute.charge.id || dispute.charge), { expand: ['transfer'] }), t = c.transfer;
+  if (!t || !t.id) return 0;
+  const done = ((t.reversals && t.reversals.data) || []).find(r => r.metadata && r.metadata.dispute === dispute.id);
+  if (done) return done.amount;
+  const amount = Math.min(Math.round(t.amount * Math.min(1, dispute.amount / c.amount)), t.amount - (t.amount_reversed || 0));   // less if part was reversed by hand
+  if (amount <= 0) return 0;
+  const hour = Math.floor(Date.now() / 3600000);   // Stripe repeats the answer it gave to a key, a "not enough money" too
+  return (await stripe(env, 'POST', 'transfers/' + t.id + '/reversals', { amount, refund_application_fee: true, metadata: { kind: 'market', dispute: dispute.id } }, null, 'market-' + dispute.id + '-' + hour)).amount;
 }
 
 // ---------- routing ----------
-const GETS = { listings, listing, mine }, POSTS = { create, edit, remove, report, offer, respond, pay, payouts };
+const GETS = { listings, listing, mine }, POSTS = { create, edit, remove, report, offer, respond, pay, payouts, restore, settled };
 const OPEN = { listings: 1, listing: 1 };   // readable without signing in
 
 export async function handle(request, env, action) {
@@ -509,13 +668,18 @@ export async function handle(request, env, action) {
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: h });
   try {
     const q = new URL(request.url).searchParams;
-    if (request.method === 'GET' && action === 'photo') return await photo(env, q);
+    const slow = (key, max) => { if (!underLimit(key, max)) throw new Err(429, 'That’s a lot at once. Wait a minute and try again.'); };
+    const ip = request.headers.get('CF-Connecting-IP') || '?';
+    if (request.method === 'GET' && action === 'photo') { slow('mp:' + ip, PER_MINUTE.photo); return await photo(env, q); }
     const fn = (request.method === 'GET' ? GETS : request.method === 'POST' ? POSTS : {})[action];
     if (!fn) return json({ error: 'Not found.' }, 404, h);
     const user = await googleUser(request);
     if (!user && !OPEN[action]) return json({ error: 'Sign in with Google first.' }, 401, h);
+    if (!user) slow('ml:' + ip, PER_MINUTE.look);
+    else if (request.method === 'GET') slow('mr:' + user.uid, PER_MINUTE.read);
+    else slow('mw:' + user.uid, PER_MINUTE.write);
     let body = q;
-    if (request.method === 'POST') { try { body = await request.json(); } catch (e) { body = null; } if (!body || typeof body !== 'object') return json({ error: 'Bad request.' }, 400, h); }
+    if (request.method === 'POST') { try { body = JSON.parse(await readBody(request, BODY_MAX)); } catch (e) { body = null; } if (!body || typeof body !== 'object') return json({ error: 'Bad request.' }, 400, h); }
     return json(await fn(env, user, body), 200, h);
   } catch (e) {
     if (e instanceof Err) return json(Object.assign({ error: e.message }, e.extra || {}), e.status, h);
