@@ -12,6 +12,6 @@
   cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); TL.R.lost = true; TL.Menu.lost(); }); cv.addEventListener('webglcontextrestored', function () { TL.R.lost = false; TL.R.back(); TL.Menu.found(); });
   window.addEventListener('error', function (e) { __tl.err = (e.error && e.error.stack) || e.message; });
   new Promise(function (ok, no) { new T3.TextureLoader().load('assets/fx/atlas.webp?v=' + TL.ASSET_V, ok, undefined, no); }).then(function (t) {
-    TL.FX.init(t); var ch = q.get('ch'), b = null; __tl.ready = true; try { b = JSON.parse(sessionStorage.getItem('threeline:back')); sessionStorage.removeItem('threeline:back'); } catch (e) {} if (b && TL.Levels[b.id]) { if (b.free) TL.freeRun = b.free; return TL.Menu.play(b.id, b.cp); } if (ch && (TL.Levels[ch] || TL.Levels[+ch])) return TL.Menu.play(+ch || ch, +q.get('cp') || 0); TL.Menu.title();
+    TL.FX.init(t); var ch = q.get('ch'), b = null; __tl.ready = true; try { b = JSON.parse(sessionStorage.getItem('threeline:back')); sessionStorage.removeItem('threeline:back'); } catch (e) {} if (b && TL.Levels[b.id]) { if (b.free) TL.freeRun = b.free; return TL.Menu.play(b.id, b.cp, b.how); } if (ch && (TL.Levels[ch] || TL.Levels[+ch])) return TL.Menu.play(+ch || ch, +q.get('cp') || 0); TL.Menu.title();
   }).catch(fail);
 })();

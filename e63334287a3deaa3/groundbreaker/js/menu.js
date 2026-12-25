@@ -1,11 +1,11 @@
 /*
  * Everything that is not play (GB.Menu): the title, chapters, settings, pause, the end of a chapter, going down and getting up.
- *   Menu.play(id, cp) starts chapter 1..5 (from save point cp) · Menu.done(stats) chapter finished · Menu.fail(line)
+ *   Menu.play(id, cp, how) starts chapter 1..5 (from save point cp) · Menu.pick(id): the same, but asks where from if one is part of the way through · Menu.done(stats) chapter finished · Menu.fail(line)
  *   Menu.title() · GB.Levels[id]() gives the level (js/levels/*.js)
  */
 (function () {
   'use strict';
-  var G = GB.G, N = GB.Menu = { at: 'boot' }, root, t0 = 0, load, busy = false; GB.Levels = GB.Levels || {};
+  var G = GB.G, N = GB.Menu = { at: 'boot' }, root, load, busy = false; GB.Levels = GB.Levels || {};
   N.CH = [null, ['Late', 'It arrives in the worst week, on a bus.'], ['Small Print', 'Learning the job from people who take the bus to it.'], ['Too Late Again', 'Get there before her, for once.'], ['Terms', 'Your grandmother would like a word.'], ['No Deal', 'They come for what they are owed.']];
   var ORDER = [1, 2, 3, 4, 5];
   function h(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
@@ -30,38 +30,58 @@
     busy = true; N.id = null; sound(); GB.hush(); if (GB.Hud) { (GB.Hud.on = false); GB.Hud.clear(); } GB.In.unlock(); G.paused = false; curtain(1); var go = function () { busy = false; curtain(0); draw(); };
     if (GB.Levels.title) GB.Main.start(GB.Levels.title(), {}, bar).then(function () { G.cine = true; go(); if (GB.R.lost) N.lost(); }).catch(oops); else { GB.Main.clear(); go(); }
     function draw() {
-      var b = h('div', 'ttl', mark()), l = h('div', 'list'), s = GB.save, any = s.done[1] || s.ch > 1 || s.cp; N.back = null; if (any) l.appendChild(btn('Continue', function () { N.play(Math.min(5, s.ch), s.cpc === s.ch ? s.cp : 0); }, 'go', N.CH[Math.min(5, s.ch)][0])); l.appendChild(btn(any ? 'Start again' : 'Begin', function () { N.play(1); }, any ? '' : 'go')); l.appendChild(btn('Chapters', N.chapters)); l.appendChild(btn('Settings', function () { N.settings(N.title2); })); l.appendChild(btn('Controls', function () { N.controls(N.title2); }));
-      b.appendChild(l); b.appendChild(h('p', 'foot', '<a href="/e63334287a3deaa3/">' + txt('Back Room') + '</a>' + (window.GB_PREVIEW ? '<span>' + txt('Preview build') + '</span>' : ''))); if (window.GB_PREVIEW && s.ch < 5) { var o = btn('Open every chapter (preview)', function () { s.ch = 5; [1, 2, 3, 4].forEach(function (c) { s.done[c] = s.done[c] || { t: 0 }; }); GB.writeSave(); draw(); }, 'tiny'); b.appendChild(o); } show('title', b); N.title2 = draw;
+      var b = h('div', 'ttl', mark()), l = h('div', 'list'), s = GB.save, any = s.done[1] || s.ch > 1 || s.cp; N.back = null; var c0 = N.CH[s.cpc] ? s.cpc : Math.min(5, s.ch); if (any) l.appendChild(btn('Continue', function () { if (s.cp || !s.at[c0]) N.play(c0, c0 === s.cpc ? s.cp : 0, 'story'); else N.pick(c0, draw); }, 'go', N.CH[c0][0])); l.appendChild(btn(any ? 'Start again' : 'Begin', function () { N.play(1, 0, 'story'); }, any ? '' : 'go')); l.appendChild(btn('Chapters', N.chapters)); l.appendChild(btn('Settings', function () { N.settings(N.title2); })); l.appendChild(btn('Controls', function () { N.controls(N.title2); }));
+      b.appendChild(l); b.appendChild(h('p', 'foot', '<a href="/e63334287a3deaa3/">' + txt('Back Room') + '</a>' + (window.GB_PREVIEW ? '<span>' + txt('Preview build') + '</span>' : ''))); if (window.GB_PREVIEW && s.ch < 5) { var o = btn('Open every chapter (preview)', function () { s.cpc = s.cpc || s.ch; s.ch = 5; [1, 2, 3, 4].forEach(function (c) { s.done[c] = s.done[c] || { t: 0 }; }); GB.writeSave(); draw(); }, 'tiny'); b.appendChild(o); } show('title', b); N.title2 = draw;
     }
   };
   N.chapters = function () {
-    var b = h('div', 'pane'), l = h('div', 'chs'); b.appendChild(h('h2', '', txt('Chapters'))); ORDER.forEach(function (c) { var open = c <= GB.save.ch || GB.save.done[c], d = GB.save.done[c], e = btn(N.CH[c][0], function () { N.play(c); }, 'ch', open ? N.CH[c][1] : 'Finish the chapter before it first'); e.disabled = !open; e.insertBefore(h('i', '', String(c)), e.firstChild); if (d && d.t) e.appendChild(h('u', '', time(d.t))); l.appendChild(e); }); b.appendChild(l); b.appendChild(btn('Back', N.title2, 'back')); N.back = N.title2; show('chapters', b);
+    var b = h('div', 'pane'), l = h('div', 'chs'); b.appendChild(h('h2', '', txt('Chapters'))); ORDER.forEach(function (c) { var open = c <= GB.save.ch || GB.save.done[c], d = GB.save.done[c], e = btn(N.CH[c][0], function () { N.pick(c); }, 'ch', open && GB.save.at[c] ? 'You are part of the way through it' : open ? N.CH[c][1] : 'Finish the chapter before it first'); e.disabled = !open; e.insertBefore(h('i', '', String(c)), e.firstChild); if (d && d.t) e.appendChild(h('u', '', time(d.t))); l.appendChild(e); }); b.appendChild(l); b.appendChild(btn('Back', N.title2, 'back')); N.back = N.title2; show('chapters', b);
   };
+  // part of the way through that one: carry on, or from the start?
+  N.pick = function (c, back) { var at = GB.save.at[c], b; if (!at) return N.play(c); b = h('div', 'pane'); b.appendChild(h('h2', '', txt(N.CH[c][0]))); b.appendChild(h('p', '', txt('You are part of the way through it'))); b.appendChild(btn('Carry on', function () { N.play(c, at); }, 'go')); b.appendChild(btn('From the start', function () { N.play(c, 0, 'anew'); })); b.appendChild(btn('Back', back || N.chapters, 'back')); N.back = back || N.chapters; show('pick', b); };
   function time(s) { s = Math.round(s); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
 
-  N.play = function (id, cp) {
+  // ------------------------------------------------------------------ where one is, written down
+  // Every chapter keeps its own place, and the story has one more that only the story's own run moves: an older chapter played again never takes it. Nothing is written before a run's first
+  // save point, so a wrong tap loses nothing. how: 'story' (Continue, Begin, Start again), 'anew' (this chapter from its start: its old place goes at the first save point), or nothing
+  function placed(id, cp) {
+    var s = GB.save, t = N.whole ? Math.max(1, Math.round(N.time + G.time)) : 0; if (typeof id !== 'number' || !cp) return;
+    if (N.how === 'anew' || !(s.at[id] > cp)) { s.at[id] = cp; s.tm[id] = t; } if (N.story) { s.cpc = id; s.cp = cp; s.ct = t; } GB.writeSave();
+  }
+  // the time goes on from where it stood at that save point. Not known (a place from an older version): then this run gives no best time
+  function begun(id, cp, how) {
+    var s = GB.save, t = !cp ? 0 : id === s.cpc && cp === s.cp && s.ct || s.at[id] === cp && s.tm[id] || 0; N.how = how; N.whole = !cp || t > 0; N.time = t;
+    N.story = how === 'story' || id === s.cpc || !s.cp && s.cpc < 2 || id === s.ch && !s.done[id] || !!s.done[5];   // (after the end: whatever was played last)
+  }
+  function ended(id, t) {
+    var s = GB.save, d = s.done[id] || {}; if (N.whole) d.t = d.t ? Math.min(d.t, t) : t; s.done[id] = d; s.ch = Math.max(s.ch, Math.min(5, id + 1)); delete s.at[id]; delete s.tm[id];
+    if (N.story) { s.cpc = id === 5 ? 0 : id + 1; s.cp = s.ct = 0; } GB.writeSave();
+  }
+  // on: the same run goes on, from its last save point
+  N.play = function (id, cp, how, on) {
     if (busy) return; busy = true; var mk = GB.Levels[id]; if (!mk) { busy = false; return; } sound(); if (GB.Audio && GB.Audio.init) GB.Audio.init(); show(null); N.id = id; N.cp = cp || 0; GB.resetLines(); if (GB.Hud) { (GB.Hud.on = false); GB.Hud.clear(); } GB.In.lock(); curtain(1, typeof id === 'number' ? id : '', N.CH[id] ? N.CH[id][0] : String(id)); bar(0);
-    if (typeof id === 'number') { GB.save.cpc = id; GB.save.cp = cp || 0; GB.writeSave(); } t0 = cp && N.time ? t0 : 0; N.time = cp ? N.time || 0 : 0; G.cine = false; G.noPause = false;
+    if (!on) begun(id, cp || 0, how); G.cine = false; G.noPause = false;
     return GB.Main.start(mk(), { cp: cp || 0 }, bar).then(function () { busy = false; curtain(0); GB.fade(0, .5); if (GB.Hud) (GB.Hud.on = true); if (GB.R.lost) N.lost(); }).catch(oops);
   };
-  N.checkpoint = function (i) { if (typeof N.id === 'number') { GB.save.cpc = N.id; GB.save.cp = i; GB.writeSave(); } N.cp = i; if (GB.Hud && i) GB.Hud.toast('Saved', 1); };
-  N.retry = function () { N.play(N.id, N.cp || 0); };
+  N.checkpoint = function (i) { placed(N.id, i); N.cp = i; if (GB.Hud && i) GB.Hud.toast('Saved', 1); };
+  N.retry = function () { if (busy) return; placed(N.id, N.cp); N.time += G.time; N.play(N.id, N.cp || 0, N.how, true); };
   function oops(e) { console.error(e && e.stack || e); window.__gb.err = String(e && e.stack || e); busy = false; curtain(0); var b = h('div', 'pane'); b.appendChild(h('h2', '', txt('That did not load'))); b.appendChild(h('p', '', txt('Check the connection and try again.'))); b.appendChild(btn('Try again', function () { location.reload(); }, 'go')); show('oops', b); }
   // a page over the stopped game that says what is wrong
   function halt(at, head, line) { GB.Main.pause(true); GB.In.unlock(); if (GB.Audio && GB.Audio.hold) GB.Audio.hold(true); var b = h('div', 'pane'); b.appendChild(h('h2', '', txt(head))); b.appendChild(h('p', '', txt(line))); N.back = null; show(at, b); return b; }
+  function outside(at) { return !N.id || at === 'end' || at === 'pick'; }   // no chapter is being played
   // the phone took the graphics back (js/boot.js). Mostly it gives them back within a second or two; else a fresh page does, at the last save point
   var lostT = 0, from = null;
   // a fresh page is about to be opened: come back to this save point (js/boot.js reads it once)
-  N.keep = function () { if (GB.G.running && GB.Levels[N.id] && N.id !== 'title') try { sessionStorage.setItem('groundbreaker:back', JSON.stringify({ id: N.id, cp: N.cp || 0 })); } catch (e) {} };
+  N.keep = function () { if (GB.G.running && GB.Levels[N.id] && N.id !== 'title') try { sessionStorage.setItem('groundbreaker:back', JSON.stringify({ id: N.id, cp: N.cp || 0, how: N.how })); } catch (e) {} };
   N.lost = function () {
     clearTimeout(lostT); if (busy) return; if (N.at !== 'lost') { from = N.at; if (!from || from === 'pause') gone('Your device took back its graphics memory. One moment.'); }
     lostT = setTimeout(function wait() {
       if (!GB.R.lost) return; if (document.hidden) { lostT = setTimeout(wait, 2000); return; } gone('Your device took back its graphics memory. Your last save point is kept.')
-        .appendChild(btn('Carry on', function () { if (from !== 'title' && from !== 'chapters' && from !== 'end') N.keep(); location.reload(); }, 'go'));
+        .appendChild(btn('Carry on', function () { if (!outside(from)) N.keep(); location.reload(); }, 'go'));
     }, 4000);
   };
   function gone(line) { return halt('lost', 'The picture is gone', line); }
-  N.found = function () { clearTimeout(lostT); if (N.at !== 'lost') return; if (from === 'title' || from === 'chapters' || from === 'end') N.title(); else N.pause(); };
+  N.found = function () { clearTimeout(lostT); if (N.at !== 'lost') return; if (outside(from)) N.title(); else N.pause(); };
   // a fault that does not pass (js/main.js)
   N.jammed = function () { if (N.at || busy) return; var b = halt('jam', 'Something is stuck', 'A fault in the game, not yours. Your last save point still holds.'); b.appendChild(btn('Restart from the last save point', N.retry, 'go')); b.appendChild(btn('Quit to title', N.title)); };
   function curtain(on, n, name) { load.classList.toggle('on', !!on); if (on) { load.querySelector('small').textContent = n ? GB.T('Chapter {n}', { n: n }) : ''; load.querySelector('b').textContent = name ? GB.T(name) : ''; } }
@@ -86,10 +106,10 @@
 
   // the end of a chapter
   N.done = function (rows, last) {
-    var id = N.id, t = N.time + G.time, d = GB.save.done[id] || {}; if (typeof id === 'number') { d.t = d.t ? Math.min(d.t, t) : t; GB.save.done[id] = d; GB.save.ch = Math.max(GB.save.ch, Math.min(5, id + 1)); GB.save.cp = 0; GB.save.cpc = Math.min(5, id + 1); GB.writeSave(); } GB.Main.pause(true); GB.In.unlock(); if (GB.Hud) (GB.Hud.on = false); N.cp = 0;
-    var b = h('div', 'pane end'); b.appendChild(h('small', '', typeof id === 'number' ? txt('Chapter {n}', { n: id }) : '')); b.appendChild(h('h2', '', txt(N.CH[id] ? N.CH[id][0] : id))); var ul = h('div', 'rows'); [['Time', time(t)]].concat(rows || []).forEach(function (r) { ul.appendChild(h('div', 'row', '<span>' + txt(r[0]) + '</span><b>' + r[1] + '</b>')); }); b.appendChild(ul);
-    if (typeof id === 'number' && id < 5 && GB.Levels[id + 1]) b.appendChild(btn('Next chapter', function () { GB.In.lock(); N.play(id + 1); }, 'go', N.CH[id + 1][0])); b.appendChild(btn('Play it again', function () { N.play(id); })); b.appendChild(btn('Quit to title', N.title)); N.back = null; show('end', b); A('goal');
+    var id = N.id, t = N.time + G.time; if (typeof id === 'number') ended(id, t); GB.Main.pause(true); GB.In.unlock(); if (GB.Hud) (GB.Hud.on = false); N.cp = 0;
+    var b = h('div', 'pane end'); b.appendChild(h('small', '', typeof id === 'number' ? txt('Chapter {n}', { n: id }) : '')); b.appendChild(h('h2', '', txt(N.CH[id] ? N.CH[id][0] : id))); var ul = h('div', 'rows'); (N.whole ? [['Time', time(t)]] : []).concat(rows || []).forEach(function (r) { ul.appendChild(h('div', 'row', '<span>' + txt(r[0]) + '</span><b>' + r[1] + '</b>')); }); b.appendChild(ul);
+    if (typeof id === 'number' && id < 5 && GB.Levels[id + 1]) b.appendChild(btn('Next chapter', function () { N.pick(id + 1, N.title); }, 'go', N.CH[id + 1][0])); b.appendChild(btn('Play it again', function () { N.play(id); })); b.appendChild(btn('Quit to title', N.title)); N.back = null; show('end', b); A('goal');
   };
   // down: a breath of black, then back at the last safe place
-  N.fail = function (line, wait) { if (N.failing || busy) return; N.failing = true; N.time = (N.time || 0) + G.time; if (GB.Hud) GB.Hud.card('', line || 'She stays down', 2.6); GB.G.noPause = true; var s = GB.fade(1, wait || 2.2); var iv = setInterval(function () { if (!s.done) return; clearInterval(iv); N.failing = false; N.retry(); }, 60); };
+  N.fail = function (line, wait) { if (N.failing || busy) return; N.failing = true; if (GB.Hud) GB.Hud.card('', line || 'She stays down', 2.6); GB.G.noPause = true; var s = GB.fade(1, wait || 2.2); var iv = setInterval(function () { if (!s.done) return; clearInterval(iv); N.failing = false; N.retry(); }, 60); };
 })();
