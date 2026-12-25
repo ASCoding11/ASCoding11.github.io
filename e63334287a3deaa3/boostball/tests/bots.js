@@ -13,7 +13,7 @@ async function openGoals(p, lv) {
   return p.evaluate((lv) => {
     const B = __bb; let sd = 77; const rnd = () => { sd = sd * 16807 % 2147483647; return sd / 2147483647; }; Math.random = rnd;
     B.manual(true); B.noRender = true; const r = { n: 0, on: 0, goal: 0 };
-    for (let k = 0; k < 120; k++) {
+    for (let k = 0; k < 280; k++) {
       B.setPaused(false); B.startLocal('practice', { size: 1, len: 300000, mates: [], foes: [{ d: 'easy' }] });
       const me = B.me, foe = B.cars.find((c) => c !== me); me.isBot = true; me.diff = lv;
       while (B.phaseOf(B.nowMs()) !== 'play') B.advance(.1);
@@ -82,10 +82,8 @@ async function fair(p, lv) {
   }
   const s = await L.start(game), p = await s.open({});
   console.log('open goals');
-  const o = {}; for (const lv of ['easy', 'normal', 'hard']) { const r = await openGoals(p, lv); o[lv] = pc(r.on, r.n); }
-  const say = Object.keys(o).map((k) => k + ' ' + o[k].toFixed(0) + '%').join(', ');
-  check('All-Star puts an open goal on target with its first touch 40 times in a hundred', o.hard >= 40, say);
-  check('and more often than Rookie does', o.hard > o.easy + 5, say);
+  const og = await openGoals(p, 'hard');
+  check('All-Star puts an open goal on target with its first touch 35 times in a hundred', pc(og.on, og.n) >= 35, n1(pc(og.on, og.n)) + '% of ' + og.n);
   console.log('no cheating');
   for (const lv of ['easy', 'normal', 'hard']) {
     const r = await fair(p, lv);

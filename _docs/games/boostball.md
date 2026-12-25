@@ -550,6 +550,23 @@ keeps `step` ticking in 100 ms slices without drawing, so a hidden host's bots, 
 run that timer about once a second in a hidden tab, so others then get its updates once a second) instead of
 freezing until the room picks a new host.
 
+**Camera** (`updateCamera`; `tests/camera.js` drives four matches and measures every frame). It is kept inside the arena
+at all times (`collideArena`), shake and landing dip included. In ball cam `keepCar` turns the look up or down so your
+car is on the screen at the bottom and the ball at the top, clear of the score, and with the ball nearly overhead the
+camera also moves back (`camFar`): before, a phone held sideways lost your own car under a high ball. While you are
+out after a demolition it stays by the spot, a little higher, and watches the ball (it used to fly out through the
+back wall); waiting for a place, it looks from above your own goal. A new start (kickoff, respawn) is a cut
+(`camSnap`), not a flight across the pitch.
+
+**Controls:** jump presses are kept with their time (`jumpEdge`) and played back tick by tick (`jumpTick`), so two quick
+taps make a flip even when both fall between two frames; everything else is read once a frame (`readInput`). On touch,
+Cam and Pause act on the touch itself, because a phone sends no click for a second finger while the first holds the
+stick: keep that for any new button used while driving. A thumb can slide from one of Boost, Jump and Drift to another;
+`::before` gives the stick and the buttons a wider edge than they show; the first 12% of the stick counts as none.
+`tests/touch.js` checks the layout on ten screens and plays with two fingers; `tests/driving.js` checks the taps, that
+the same moves come out the same at 20 to 144 frames a second, landings (a tilted car is drawn as high as the turning
+body needs, so no wheel dips under the ground) and that the ball never sticks, leaves or gains speed.
+
 **Smoothness:** the physics runs in fixed 1/120 s ticks and each frame is drawn part-way between the last two ticks
 (`tweenMark` / `tweenIn` / `tweenOut` around `stepVisuals`, by `acc/H_STEP`), because a frame is rarely a whole
 number of ticks long (two, give or take one, at 60 Hz; one or none at 144 Hz; two or three on a laptop at 45 frames
