@@ -247,7 +247,9 @@ F gets in and out (out at sea there is no wall round the map: a current turns th
 back, `W.edge` in `world.js`), arcade handling, a chase camera, one-handed guns and SMGs fire from the driver's
 seat, also at whoever is behind (over the right shoulder); map data can list them in `RP.map.vehicles`. Their
 shapes, and those of the small boats, scooters, van and coach standing about, are made in code in `cars.js` and
-`craft.js`. Boats ride the sea's real swell (`RP.Sea.ride`), and the launch stops at walls, piers, moored boats and
+`craft.js`. At speed a wheel's windows, slots or fins melt into a smooth ring (`BLUR`, `C.spinBlur`: a ring that
+doesn't turn, over each wheel, in the colour they come to on average); without it they stood still or ran backwards.
+Boats ride the sea's real swell (`RP.Sea.ride`), and the launch stops at walls, piers, moored boats and
 the beach; a wake and whatever falls in leave froth and rings on the water (`S.wake`, `S.ring`, `F.splash`).
 
 **Getting in and out** (`aboard.js`; what it does is written at its top): everybody, bystanders and Halcyon's men
