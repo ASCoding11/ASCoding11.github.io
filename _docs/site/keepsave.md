@@ -17,7 +17,7 @@ thing back, so an old tab that was only closed used to put its old copy over eve
   puts a player's own name back while the match runs. Names on their own never count, in any tab.
 - **What it costs:** opening the same game in a second tab, saving there and going back in the middle of an online match reloads that match's tab, and a
   run left unfinished in the old tab ends unless the game saves runs. Leaf Sweep opens on the story played last.
-- **Loaded by** `stats.js`, so not in a page without it (a preview, an archived game). Flood Crew and Quizstream load it themselves. It comes in after the
+- **Loaded by** `stats.js`, so not in a page without it (a preview, an archived game). Flood Crew loads it itself. It comes in after the
   game has read its save, so a tab where another one saved in between opens again once.
 - **A game that puts something back as the page closes** can't count on it from an old tab. Dark Splash notes what is packed for a run in
   `hushpools:packed`, and gives it back the next time it opens.

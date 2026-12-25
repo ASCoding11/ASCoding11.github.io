@@ -597,7 +597,6 @@ Foreign service officer
 Intelligence analyst
 Counterterrorism agent
 Spy
-Secret agent
 Federal agent
 G-man
 Revenue officer

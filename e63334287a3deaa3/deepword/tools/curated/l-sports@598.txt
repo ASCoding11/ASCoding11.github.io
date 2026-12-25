@@ -4,18 +4,19 @@ prompt: 598 | Name a sport where you would wear a helmet
 # gridiron codes, taekwondo, short track skating, jousting and more.
 
 [said]
+football
 american football
 hockey
-baseball
 --- 3
+baseball
 cycling
 skateboarding
 snowboarding
 skiing
 lacrosse
 softball
-bmx
 --- 10
+bmx
 motocross
 nascar
 formula 1
@@ -35,8 +36,8 @@ hurling
 skydiving
 longboarding
 inline skating
-scootering
 --- 30
+scootering
 show jumping
 kayaking
 rafting

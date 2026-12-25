@@ -49,3 +49,6 @@ Dressmaker's dummy
 Rafters
 Wedding dress
 Love letters
+
+[drop]
+inglenook

@@ -18,6 +18,8 @@ Patch Attack (Back Room), a land-grabbing arena sewn out of felt: pull a ribbon 
 - Pace: `PACES`; a room plays at the newest pace every page in it knows. Run `node e63334287a3deaa3/turf/rules.test.js` after changing the rules.
 - Online: the relay drops the connection on any message over 4,096 bytes; `send` splits long ones, so keep new fields small.
 - **Preview, admin page only.** It is gated behind a preview flag set from the admin page, with no card, phone row, typed address, Games page, What's new entry or leaderboard. Keep it that way until an owner opens it; `e63334287a3deaa3/new-games-launch.md` has the steps.
+- Team: `.claude/teams/patch-attack.md` has who takes which part of this game when a job is big enough for a team (the `agent-team` skill).
+- Bots: its computer-controlled characters are on the smart bots plan, `_docs/site/smart-bots.md` (what every game's bots should do, the order the games go in, and what must stay as it is). Read it before changing how they decide.
 
 ## What it uses (detected from the code)
 

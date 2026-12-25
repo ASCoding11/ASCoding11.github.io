@@ -20,7 +20,8 @@ are this game's own.
 
 **Campaign:** the title's Missions list shows every mission (done with its grade, ready, locked until the one before
 is done, or coming soon); `?unlock` unlocks all for testing. The world for one mission is built at start-up, so
-choosing another reloads the page with `?m=<id>` (the last one chosen is remembered). In every mission you put
+choosing another reloads the page with `?m=<id>` (the last one chosen is remembered; the menu is back at once, see
+"The menu comes first"). In every mission you put
 charges on targets (stand at one, look at it, hold E for 2.4 s; the fuse burns 6 s; there must be nothing solid
 between you and it and you must be standing level with it, so a charge can't be set through a wall or from the river
 under the bridge), each blast brings reinforcements and is a checkpoint (dying restarts from the last one; the HUD
@@ -67,6 +68,76 @@ time in three in the yard, where the second tank is still to come. Somebody who 
 for Warzone, and `enemy.js` works without it). `MIX` says which mission has which, `N` holds the timings. The
 officer has the only cap, the grenadier the only gas mask and the only grenades. `EN.fetch(gates, then)` in a
 mission sends a man running for help instead of calling a wave at once; if he is stopped, `then` never runs.
+
+**Rounds that miss, and grenades (25 December 2026; test: `tests/nerve.js`).** `js/nerve.js`, campaign only (index.html does not
+load it for Warzone; `enemy.js`, `weapon.js` and `actions.js` work without it); its numbers are `MO.nerve.N`. Until then a round past a man's
+ear changed nothing and he stood by a grenade until it went off. Now each of your rounds within 1.1 m of a man who is in the fight wears on
+his nerve (`NV.crack`, called from `fire()`): two from the M1903, three from the M1 or about six from the Thompson and he ducks for about a
+second, or makes for cover if he stood in the open, and his next shot is a poor one. Then he holds out for 2 to 4 s whatever comes, so
+nobody can be kept down for good. A man on a machine gun ducks too, which gives you time to cross. A man who sees a grenade land within
+6.5 m, or hears it within 2.2, runs from it after about a second (later when he did not know about you; one in five in a fight does not
+notice), and round a corner if there is one. A man on a machine gun, on a perch or sitting with his legs shot stays. Of five men within
+4.2 m a grenade killed 56% before and kills about 30% now, with half the rest hurt and all of them out in the open; of men who do not
+know about you, about 46%. Keep it so: a grenade everybody runs from is no use.
+
+**How they come for you when you hide (25 December 2026; test: `tests/flank.js`).** `js/flank.js`, campaign only, as `nerve.js` above; its
+numbers are `MO.flank.N`. Every man used to run to where he had last seen you, so of five men 4.5 came round the same corner within
+2.5 s of the first. Now those within 28 m of the place who have not seen you for 0.9 s share it out: one comes in (`in`), one goes a longer way
+to come at it from another side when there is such a way (`round`, two of them in a fight with five or more), and the others kneel with their
+weapons on it (`watch`) and come in one by one, every 3 to 5 s. About 1.7 of five now show themselves in those first 2.5 s, and all have
+come after some 20 s, so missions take no longer. A man who was watching needs 0.45 to 0.8 s to fire when you step out, and that shot is as
+poor as any first one. An officer stays back while there is somebody to send. Men the mission itself has sent (`onto`, `climb`, `runTo`) are
+left alone. A mission file may have `press()`: while it says true they all run in as before. Rail Yard has one at the truck, which waits while
+men are about: hanging back let it drive off, so a straight sprint to it on Regular worked 12 times in 12 (`tests/yard.js`; 1 in 12 without the roles, 12 in 30 now).
+
+**When they have lost you (25 December 2026; test: `tests/search.js`).** Campaign only (`FL.lost` and `FL.look` in `js/flank.js`, numbers in
+`MO.flank.W`). A man who reached the place where he last saw you and has not seen you for 14 s used to stand there for 7 s with the others and
+then go back to his post. Now each looks round for 14 to 21 s: he walks with his weapon up from one place to another 4 to 15 m from there, nearest and out of his
+sight first, never within 4.5 m of where one of them has just been, and looks to both sides at each. Then he goes back. He does not know where you are; a
+noise or a glimpse of you takes him there. In the test, with you standing still 7 to 15 m from the place, four men find you in about 70% of the
+hiding places, some 8 s after they set off (up to 11% before), so it pays to move on while you heal. One path search at a time, as `goTo`. A man
+who aims without seeing you (searching, or watching a corner) now holds his weapon level: until then it pointed at your real height, even through a floor.
+
+**Hearing them come, and walls (25 December 2026; test: `tests/heard.js`).** Campaign only. Until then nobody but you made a footstep. Now each
+foot that comes down (`feet()` in `enemy.js`) calls `MO.tread` (`js/flank.js`, numbers in `MO.flank.S`): theirs are heard to 24 m at a run,
+14 at a walk and 7 bent low, a little louder from behind you, on whatever they tread on; the squad's are much softer. At 8 m a run is about as loud as the
+rain. No more than twelve sound in a second and those within 9 m come first, because a whole crowd's steps filled the quiet moments: with them the
+loudness range of `play.js --sound` fell from about 5.6 to 5.0 LU, and with the limit it is back at 5.5 (four runs of each, half a unit apart by chance).
+`audio.js` `play()` also looks whether something solid stands between you and a placed sound, once, as it starts: a step then loses most of its
+top and 40% of its level, a gun 30%, a blast 15%. Warzone has neither (`MO.mp`), since what you hear of other players there is part of the match.
+
+**What an explosion looks like (25 December 2026; test: `tests/blast.js`).** `js/blast.js`, campaign only: `F.explosion` (`fx.js`) hands the
+look to `MO.fx.burst` when that file is there and keeps the shake, the buzz and the white burst on snow. Warzone does not load it and shows the
+older one, since how much smoke hides you is part of a match. The old one was a soft yellow ball for half a second, a glowing ring and one even grey
+puff above the grass. Now: a flash of two or three frames, fire that is smoke a tenth of a second later, earth thrown up in spikes and falling back,
+dust running out along the ground, a dirty cloud that stops at once and leaves on the wind, and thin haze to about 6 s. From size 1.2 up (a
+charge, a fuel wagon) there is a fireball for about a second and a black column. The earth takes its colour from the ground (`N.earth`; snow, stone, mud), and
+nothing is thrown up by one more than 1.6 m in the air. Damage and what men can see are as they were. The puffs are one pool (420; 240 on low) drawn back to
+front in one call; their billows come from a 128-texel texture made at the start. Three at once cost no more to draw than three of the
+old ones. Numbers are in `MO.fx.B`: `sky` is above 1 because the ground also gets the sky's reflection, and without it the smoke is black beside it.
+
+**How they turn, set off and stop (25 December 2026; test: `tests/steer.js`).** Campaign only, theirs and the squad's: `FL.steer` in `js/flank.js`
+(numbers in `FL.C`), asked by `enemy.js` and `squad.js` where a man walks his route. A man at a run used to change course in one picture: some 11
+jumps of over 1.2 m/s sideways in every 100 m, and in the squad about 100, some of 9 m/s; and he stopped dead. Now he slows to half before a sharp
+corner and looks into it, his course swings round (8 radians a second, 16 near the corner), he runs only once he faces about the way he is
+going, and takes a step to stop. Under 1 jump in 100 m is left (the squad 0 to 12, small ones) at the same pace over a route (3.8 m/s), and the lean `pose()` gives
+a man who turns or brakes now shows. A route a mission sends up a stair (`climb`) is left as it was. Rail Yard's sprint is no easier for it: 6 of 24 on
+Regular with it and without.
+
+**They work the bolt, run dry and reload (25 December 2026; test: `tests/drill.js`).** `js/drill.js`, campaign only, as `nerve.js`; its numbers are
+`MO.TUNE.drill`. A rifleman stood still between his shots and nobody but you ever ran out. Now a rifleman works his bolt after each shot and reloads after
+five; a submachine gun has 28 rounds; your own men have eight and the clip's ping. A man who runs dry in the open runs to cover if there is some near and
+reloads behind it, or kneels where he is (so do the guards posted to wait for you, `sharp`). For those 2.4 to 2.8 seconds he can't shoot, and you see and
+hear it (to 26 m). A man on a machine gun never reloads. What moves is a bone of its own on the weapon, `work` (`enemy.js`; `c.part` in `arms.js` puts the
+magazine or the bolt on it), at rest in Warzone and for everyone who is not reloading; `pose()` asks `MO.drill` where the weapon and each hand go. So that a
+fight stays as hard, he waits less between shots while he has rounds (`pace`): without that a man who only sprints got to Rail Yard's truck in 14 tries of 20
+on Regular; with it in 20 of 60, against 15 of 50 before there were reloads.
+
+**No way there (25 December 2026; test: `tests/routes.js`).** `P.path` (`js/phys.js`, shared with Warzone's bots) used to find out that a place cannot be
+walked to by filling the map, 9000 cells at a time and again through every `P.via`: 5 to 28 ms. A squad man without a route asked again in every picture, so with
+you up a stair, on a stage or behind a fence a step of the game took 33 ms on the crossroads, chateau and clocktower maps, against half a millisecond elsewhere. Now
+each grid is divided once into areas that hang together (`areas()`), and two places in different ones have no way between them, said at once. The
+routes are the same ones as before (40,000 pairs over all eight maps, none different), and a squad man asks again after 0.7 s (`noWay`).
 
 **Walking round corners and each other (December 2026).** `PHYS.gridClear` (`js/phys.js`, shared with Warzone's
 bots) checks a straight line for the man's middle and both shoulders (0.32 m) and never cuts the corner of a cell,
@@ -152,12 +223,22 @@ mission from its opening", and **Reset the story** (`resetStory` in `js/main.js`
 every mission's record and grade (`missions`) and which films have played (`seen`), and reopens the page on mission
 1; settings, key bindings and the control hints already learnt are kept.
 
+**The menu comes first (25 December 2026; test: `play.js --menus`).** The title used to come up only when the whole
+mission was built. Now `boot()` in `js/main.js` shows it as soon as the page is there and builds the world behind it in
+small steps (`MO.level.steps`, the two guns one by one with `MO.weapon.ahead`, the three men one by one), so the menu
+answers in between; a bar along the foot of the title (`.t-load`) says how far it is. Missions, Story, Settings and
+Controls work meanwhile. What needs the world (Deploy, Continue, a film) goes through `whenBuilt`: pressed early, it takes
+the mouse on that press, brings the loading screen back (`#boot` loses `away`) and goes in by itself when `booted`. Measured
+in the cloud workspace: the menu after 0.5 s in place of 7 to 10, the whole mission built in the same time as before. A
+new step of the start must be short, or be split. `window.__ready` still means that everything is there. Asking for the
+shaders and the pictures earlier was tried and took longer. Warzone still loads first and then shows its lobby.
+
 **When something goes wrong (22 December 2026):** settings of the wrong kind or out of range go back to their
 defaults (`js/core.js`); if a step of the start fails, the loading screen says so and has a Reload button; if the
 browser takes the graphics away (`webglcontextlost`), the game pauses and `#glost` offers a reload, since every
 texture was drawn on the card at start-up. The campaign closes with one too, after mission 8 and before its grade
 (`MO.cine.film('end', …)`, played by `ending()` in `main.js`; the Story screen has it again once the mission is
-done; `?nocine` skips it). Each mission opens with a short film, 25 to 35 seconds, played in the mission's own world
+done; `?nocine` skips it). Each mission opens with a short film, 17 to 27 seconds, played in the mission's own world
 by `js/cine.js` (`MO.cine`) from the shot list `story.js` registers for it (`MO.cine.film(id, fn)`): a drawn
 campaign map with the route so far (a 2-D canvas, `SHEETS` and `drawMap`), then letterboxed shots with captions
 (soldiers walking in, Marcel's lorry, the target seen from a distance, someone speaking to you), and a last shot
@@ -168,10 +249,29 @@ that mission's map, so if a map moves its start, road or targets, check its film
 shot finds its own clear ground and camera side from the path grid, the others are fixed points). The film plays by
 itself only the first time a mission is started (`seen: {id: 1}` in the save, a new field older saves simply lack),
 never on Retry or from a checkpoint; `?cine` plays it every time and `?nocine` never (the tests use it). Skip: the
-button in the corner (a 48 px target on touch screens), or Space or Enter twice. While a film runs the mission state
+button in the corner (a 48 px target on touch screens), or one press of Space or Enter; it goes to the film's slide,
+see Less story below. While a film runs the mission state
 is `cine`: nothing can see or hurt you, the gun and HUD are hidden, the squad is hidden until a shot wants it, and
 everything the film added (actors, props, looping sounds) is removed when it ends or is skipped (`Stage.clear`).
 Every line of it has its Spanish in `es.js`.
+
+**Less story, and all of it skippable (25 December 2026, an owner's wish):** one press of Space or Enter, or the Skip
+button, leaves a film for one plain slide (`#c-brief`, `C.skip` in `js/cine.js`): the place and time, a title and three
+short lines that say what happened, why it matters and, in brass, what to do. The words are `MO.story.briefs` in
+`js/story.js`, a slide for each mission and one for the closing film. The slide waits; Space, Enter, a click or the
+button starts the mission. It takes no press in its first 0.3 s, and a key held down counts once, so nobody runs
+through it by accident. The film's actors, props and sounds are already gone while it is up, and the camera stands at
+the start point behind it. The mission state is still `cine`. The films were cut from 27 to 35 seconds to 17 to 27 (the
+closing one from 42 to about 28): a new film gets a map, the place and the way in, and only the words you need. The
+long telling is still on the Story screen. Dunning's first radio line in each mission said the film's words again, so
+it is gone: the radio opens with what to do. A new mission needs its slide and the Spanish;
+`tests/play.js --films` checks both.
+
+**Men in the films look like men (25 December 2026).** Two helps for telling men apart in a fight spoiled the films. The
+squad's pale blue arm bands grow with distance, and in a film nothing sized them for the squad, so they were glaring
+plates: `Stage.step` in `js/cine.js` does it now, and `EN.bandSize` goes by how far off a man looks, so a film's long lens or
+a scope counts. And on Low the light that picks out men past 24 m (`uFar`, `js/sky.js`) made them white: it is 2.5 at most
+while a film runs, and back as it was for the mission (`strike` in `cine.js`).
 
 **Mission 1, Night Drop** (`js/maps/hamlet.js`; reworked in December 2026 to play as a fight through dug-in
 positions, longer and harder, instead of a quick run across open ground): a Norman hamlet at night in the rain; you
@@ -498,9 +598,9 @@ them), the coach house on its east side (its arch leads to the back gate), and o
 (a switchboard, a clerk, the radio against the back wall, the aerial on the roof).
 
 **How it plays:** through the breach, across the lawn past its patrols (quietly if you can: if they see you before
-you are inside, the alarm goes and men come from the huts and from the west, though the men in the house stay at
-their posts: the alarm's call reaches 30 m round you, as far as a man who spots you calls out), and in by the
-kitchen door; through the house room by room to the study, past fourteen men in its rooms and three at the front;
+you are inside, the alarm goes and men come from the huts and from the west, though the men in the house and at
+its front stay at their posts: see `stays` below), and in by the kitchen door; through the house room by room to the
+study, past fourteen men in its rooms and three at the front;
 the maps on the operations room's table if you want them (an optional `papers` target); a charge on the safe's door
 (`safe`: the door swings open and smokes when it goes), then the plans out of it (`papers`, an `instant` target that
 is `locked` and `hidden` until the safe is open). The safe wakes the house (`M.alarm`): men come up the drive and
@@ -510,6 +610,18 @@ charge on the radio in the signals office so that nobody can warn the roadblocks
 to Marcel's car at the back gate (`exitHold`: once you reach it nothing can hurt you, and 2.5 s later the mission is
 over). Ammunition is in the kitchen until the alarm and on the terrace after it. Checkpoints: inside whichever door
 you got into the house by, in the hall, at the safe, with the plans, with the maps and at the radio.
+
+**The house keeps its posts (`stays`, 25 December 2026):** a mission may say which of its men stay where they are
+although a call or a shot has reached them: `stays(s, x, z)`, read by `EN.shout` and the `shot` listener in
+`enemy.js` (`s.post.part` is the post's part). Such a man turns to the noise and stands ready for 9 s, and joins in
+only if he sees you himself, is hit, or hears you within 9 m. The Château uses it for the house and the front until the
+safe goes up: for every call and shot while you are outside, and once you are in for anything more than `ROOM` (11 m)
+away, so a fight in a room still brings that room and the next.
+Before, each man hit on the lawn called the ones within 22 to 30 m of him, those were hit in their turn, and the calls
+ran on through the walls. Six plays each with the weaker player (`--skill human`): before, 7 to 14 men on you at once
+on the lawn and three deaths; now 3 to 6, and none. A first try used `ROOM` on the lawn as well: 6 to 10 men and still
+three deaths, because one man of the house who saw you through a window called in the rooms round his own. `play.js
+chateau` checks who joins in on a call and a shot on the lawn, a call in a room, and the alarm.
 
 **The soldiers:** every post has a `part` (the lawn, the house, the front, the windows, the yard, the loft), as in
 The Battery: `PART` gives the phases in which the parts posted from the start are kept (`skipPost` leaves them out
@@ -564,8 +676,8 @@ shoulder straps and a radio aerial, lit by a warm key that pools on his head and
 dark, a cold back light that rims the far edge and glows in the haze beside it, in the rain, graded nearly black and
 white with grain. It is a square picture made by a signed-distance fragment shader of its own, without three.js (so
 AutoRes never sees it), once: it starts only after the loading screen's first frame, its program builds off the main
-thread where the browser allows (`KHR_parallel_shader_compile`), it draws in bands of about 20 ms, is copied into
-both screens, and its graphics context is let go. On the title it pushes in slowly with a haze drifting over it (no
+thread where the browser allows (`KHR_parallel_shader_compile`), it draws in bands of about 20 ms and asks once a frame whether
+the card is done with one (a WebGL 2 fence; waiting on the spot kept the menu away), is copied into both screens, and its graphics context is let go. On the title it pushes in slowly with a haze drifting over it (no
 motion for players who ask for less); once the loading screen has faded it leaves the page with its copy of the
 picture. A first visit's content note ("Before you play") has the title's look: the same picture behind it (copied
 in while it shows, let go when it closes), a stencil heading and the two choices as bars. Since 22 December 2026 it
@@ -622,7 +734,10 @@ gun's camera would see it, 33 shaders of 73 that nothing ever used, and loading 
 workspace. **Anything first made in a fight must be made once behind the loading screen too**, or the picture stops
 while its shader is built: `MO.jobs.show` (the grenade a grenadier holds up, which used to stop it just when you had a
 second to shoot him) and `MO.enemies.prime` (the ammunition pouch) do that in `main.js`. Test: `tests/warm.js`
-(`Q=high` or `medium` for the other presets), which names whatever was built late. Each preset also says how often the shadow map is redrawn, `shadowEvery`, how far from you a figure
+(`Q=high` or `medium` for the other presets), which names whatever was built late. The same goes for sums: the first wound on a man
+needs his figure's triangles sorted by bone, 5 to 20 ms for each loadout, and until 25 December 2026 that was done as the round struck him, so the picture
+stopped as you hit your first man of each kind. `MO.wounds.prime` does it for every loadout while the shaders are built (a table for each geometry,
+`part()`), and puts one round through a man and lets him fall unseen, so the browser has met that code too: the first hit went from about 23 ms to 3 to 5. Each preset also says how often the shadow map is redrawn, `shadowEvery`, how far from you a figure
 still casts a shadow, `figShadow`, within how many metres of you a soldier is drawn in full detail, `figFine` (14 on
 High, 9 on Medium, further when you aim), beyond how many he is drawn thinned, `figThin` (25 on Low, 36 on Medium,
 50 on High), and how sharp a texture stays when seen at a slant, `aniso` (the colour, then the relief and roughness:
@@ -1145,6 +1260,16 @@ and so is each of a bush's masses (each has a stream of its own): Low builds coa
 leaf cards, and three of a bush's ring of masses, a little bigger. They cost about 4 to 8% more triangles a frame on
 Low and 6 to 15% on High, with the same number of draw calls.
 
+**Words at the foot of the picture on a computer (25 December 2026; test: `tests/lines.js`).** A radio line is up to three lines long and grows upward; the notice
+(`#h-msg`, "Stop the runner...") and the prompt (`#h-prompt`) stand at 70% and 62% of the height, or, in a low window, just above where a third line would be, because at 960x540
+the notice was printed through it. The test reads every radio line, notice and prompt from the source and tries the longest together in eight windows and both languages.
+
+**Where the sounds are made (25 December 2026; test: `tests/sounds.js`).** The 188 sounds take about two seconds of sums once Deploy has been pressed (only then is
+the sample rate known). They used to be done between the frames, in bites of up to 50 ms, so the first seconds of every mission stuttered. Now `js/audio.js` starts
+itself as a Worker (`sendOut()`; the last lines of the file are the Worker's side), two sounds asked for at a time, in the same order as before, and handed over
+without a copy; the same samples to the last one. The three menu sounds are still made at once on the page. A browser without Workers, or one whose Worker breaks or
+gives no answer in 8 s, makes them on the page as before. `MO.audio._drain()` (tests) fetches everything home and finishes it there.
+
 **Sound mix (December 2026):** every layer (the guns with every other sound, the rain bed with the distant battle,
 and the music) goes into the master compressor 8 dB down (`MIX_IN` in `audio.js`), comes out 3.5 dB up (`MIX_OUT`)
 and passes a tanh soft clip whose ceiling is 1 dB under full scale (`CEIL`) before the Volume slider. Until then the
@@ -1192,6 +1317,8 @@ prints what the scripted player saw (the game's state, health, ammunition, the s
 nearest soldiers), and it waits on the game's state, not on fixed times, so it can run while the machine is busy;
 running two at once is a cheap way to find a fault that only shows on a slow machine. A check that stops (a browser
 that dies, a wait that runs out) counts as a failure and the run goes on.
+A test that draws should stub `Element.prototype.requestPointerLock` (as `tests/drill.js` does): a browser without a screen that holds the pointer sends
+itself mouse moves without end (145,000 in two pictures), and each picture takes 10 seconds instead of half a one. A real computer does not do this.
 
 **Saving:** `localStorage` `ironveil:save` = `{v: 2, settings: {quality, sens, invertY, vol, music, fov, blood,
 keys, autoReload, diff, shake, flash}, missions: {nightdrop: {done, best, time}, radiomast: {...}, bridge: {...}},
@@ -1264,7 +1391,12 @@ fists (`MO.gunModel.buildNadeHands`) and the grenades on it are one small rig on
 during a throw; the sounds are `nade_off`, `nade_pin` and `nade_lever`; 3.2 s fuse, kills within about 7 m it can
 see, hurts you within 6 m, the bang alerts the area; soldiers throw the same grenade through `MO.actions.launch`,
 half as hard on their own side, and while one lies within 12 m the HUD shows a red arrow toward it and its distance,
-`#h-nade`), T inspect the weapon, M map (a paper sketch, north up: the ground from the paint mask (lane, mud, grass,
+`#h-nade`; since 25 December 2026 it lands in the same place on every screen (test: `tests/lands.js`; numbers: `NADE`):
+it flies in steps of 1/180 s whatever the picture rate, with one bounce, where the same throw used to come to rest up
+to 5 m apart at 60 and 120 pictures a second, or with the aim a hair higher. A level throw stops about 18 m off, a
+raised one 22 to 26. A soldier's rolls about two metres on, so `lob()` aims two metres past you, give or take one and
+a half: stand still and it costs you about 26 of your 100, much as before. Warzone has the same
+flight, and needs it more: there every player's page works out the flight of every grenade for itself), T inspect the weapon, M map (a paper sketch, north up: the ground from the paint mask (lane, mud, grass,
 running water), a 20 m grid, the colliders (buildings, walls, hedges, fences), the mission's place names
 (`mapNotes`), then the targets you can act on, the exit once open, your ping and your position, with a key
 underneath; nothing about the enemy), V ping a spot for 10 s, Tab or Caps Lock the status panel, Esc pause. 1 and 2
@@ -1428,19 +1560,72 @@ because you are alone there until the first gun. Its soldiers now find you a qua
 (`ease: 0.75` in `js/maps/hamlet.js`; any mission may have one). With both changes: 12 and 19 bullets in two runs, and none
 or one death where there were two.
 
-**Shooting with your thumbs (24 December 2026; test: `phone.js thumbs`).** On a touch screen, and never in Warzone
-(`MO.mp`: people fight people there). A press on Fire is kept for 0.3 s (`TAP`, `js/weapon.js`), so one that comes between
-two rounds of the M1, while the gun is still coming up from a run, or down and up within one slow frame is not lost; and
-wanting to fire stops a run (`W.shooting`, read by `js/player.js`), which goes on by itself when the thumb is still pushed
-forward half a second later. Until then Fire did nothing at all while you ran. Aim is a button you press once, so it is easily
+**A press on Fire is a round (24 December 2026 by thumb, 25 December 2026 with a mouse or Enter; tests: `phone.js thumbs`,
+`tests/clicks.js`).** Never in Warzone (`MO.mp`: people fight people there). A press is kept for 0.3 s (`I.fireP`, `js/input.js`;
+`TAP`, `js/weapon.js`), so one that comes between two rounds of the M1, while the gun is still coming up from a run, just
+before the M1903's bolt is closed, or down and up within one slow frame is not lost; and wanting to fire stops a run
+(`W.shooting`, read by `js/player.js`), which goes on by itself when you still hold forward and Shift 0.2 s after the last round
+(half a second by thumb). No gun fires any faster for it. Until then Fire did nothing at all while you ran, and the M1,
+clicked six times a second, fired three rounds a second, not its five.
+
+**F, G and R while your hands are busy (25 December 2026; test: `tests/hands.js`).** Never in Warzone, where such a press does nothing,
+as before. `W.asked` (`js/weapon.js`) is the newest press of the three that has not been answered yet, kept for 0.75 s (R 1.15 s, long
+enough for the M1903's bolt; a second F in a swing or G in a throw 0.3 s, so a double tap does it once), and done as soon as the hands
+are free: after a change of guns, a swing, a throw or the bolt. F and G do not wait for a reload: they leave it, at once (`W.leave`).
+What has gone in stays in: the magazine's rounds count when it is home (`load()`; in Warzone when the reload is over), a bolt left open is
+shut on the rounds pressed in so far, and the gun and both hands ease back in 0.14 s from where they were (`fade`, `LP`). A reload left
+early gives nothing and costs nothing. A swing in the middle of the bolt's cycle leaves the bolt to be worked after it (`owe`), so it is no
+way to skip the bolt; a grenade waits until the bolt is home. G with no grenades left says so and leaves the reload alone. Until then all
+of these presses were lost: a man in your face in the middle of a reload could not be hit for up to two seconds, and after a round of
+the M1903 for one.
+
+**A gun with nothing left for it (25 December 2026; test: the end of `tests/hands.js`).** Not in Warzone. The pull that clicks brings up
+the other gun, if that has any rounds, in it or in the bag (`W.update`, `js/weapon.js`), with keys as well as by thumb; an automatic
+gun does it with the trigger still held after its last round. With nothing in either it clicks and says "Out of ammunition. The fallen
+leave some." (every 3 s at most), and stays in your hands. Until then a gun run dry at a computer only clicked until you pressed Q, and
+with both empty nothing on the screen said why.
+
+**One swipe of the wheel, one gun (25 December 2026; test: `tests/wheel.js`).** Not in Warzone, where the wheel still swaps once every
+350 ms. A firm two-finger swipe on a trackpad glides on for a second or more after your fingers leave it, and that used to bring the
+first gun straight back, as did spinning a mouse wheel. Now a swipe or a spin changes guns once (`js/input.js`, the wheel listener).
+The next one counts after 300 ms without a wheel event, or when the wheel turns the other way, or when a dying glide picks up again,
+which is a second swipe; never sooner than 600 ms after the last change, about as long as the change takes. A glide that began in the
+menu does nothing in the fight. With Shift held (aim, on a Mac's keys) some computers send the wheel sideways, and that counts too.
+
+**Resume right after Esc (25 December 2026; test: `tests/mouse.js`).** After the player's own Esc, Chrome refuses to give the mouse back
+for more than a second (about 1.3 s, measured with a real key in a real window). The game asked once, so Resume pressed sooner than that
+left you in the fight with a loose mouse until you clicked, and that click was not a shot. Now `I.lock` in `js/input.js` asks again every
+150 ms after a refusal, for 2.5 s, while the game still wants the mouse. Warzone's menu has it too. A made-up Esc from a test never starts
+the browser's pause, so the test acts the refusal itself.
+
+**Cmd on a Mac (25 December 2026; test: `tests/keys.js`).** A Mac does not tell a page that a letter came up while Cmd
+was held, so W let go with a thumb on Cmd stayed down and you walked on by yourself until you pressed W again (Enter
+fired on in the same way). Now every key except Control, Shift, Option and Caps Lock is let go when Cmd comes up; one
+that is still held goes on repeating, and that takes it up again. Cmd and a letter is left to the browser and does
+nothing in the game (Cmd and C used to crouch as well); only Cmd and an arrow is held back, as before, so it does not
+leave the page in a fight.
+Tested with sent key events, not on a real Mac. Shared with Warzone.
+
+**Where an attack comes from (25 December 2026; test: `tests/attacks.js`).** While you hold The Bridge and The Crossroads a red "Enemy
+attack" marker stands on the side the men come in on, in the view, on the compass and on the round map: only while that attack is on,
+and with no distance, because it is where to look and not where to go. A mission adds one to its `marks` with `M.foeSide(x, z, on)`
+(`js/mission.js`; `on(st)` says when), and its place belongs with the `gates` of its `EN.wave`: move both together (the test fails when
+a man comes in more than 62 degrees off). Until then only the radio said it, once. Night Drop's short hold has none: its men come from
+whichever of the map's own gates are out of sight, so there is no one side to show. Warzone's letters and rings are not these.
+On the paper map (M) it is a red arrow from that side towards you, also only while the attack is on (`drawMap`, `js/hud.js`). For its
+first hours the map took these markers for Warzone's strongpoints, stopped with an error and shut itself, so M did nothing in those two
+missions. `tests/map.js` now opens and closes the map in all eight. It also fails if two names on the map are written over each other
+(English and Spanish; Spanish names are longer): put a new `mapNotes` name clear of the red targets, and leave room on both sides.
+
+**Shooting with your thumbs (24 December 2026; test: `phone.js thumbs`).** On a touch screen, and never in Warzone: Aim is a button you press once, so it is easily
 left on: since 25 December 2026 the left thumb pushed far forward for a quarter of a second puts it away and you run (`off` in
 `I.poll`, `js/input.js`); an Aim pressed while you already run stays on. Fire on a gun without a round
-left for it brings up the other gun, if that has any (`js/weapon.js`; it used to click and no more). **Aim help** (`aimHelp`, `js/player.js`,
+left for it brings up the other gun (the paragraph above; it began here). **Aim help** (`aimHelp`, `js/player.js`,
 numbers in `MO.TUNE.help`; Settings > Aim help, on to begin with, shown only on touch screens; saved as `help`): the look
 is half as fast while the middle of the view is on a man, not for a quick swipe; the view goes half the way with him as he
 or you move, only while a thumb is busy; and pressing Aim within about 6 degrees of him brings the sights to his edge. It
 never fires, needs a clear line to him (the same rays the soldiers see by: no help through walls or hedges) and stops at
-45 m. With a mouse nothing is different.
+45 m. With a mouse there is no aim help.
 
 **The M1's own sights (24 December 2026, the owner's wish; test: `tests/sights.js`).** Aimed, the M1 comes up to the
 eye (`line` in `GUNS`, `js/weapon.js`): the tip of its front post stands where the round goes, seen through the ring

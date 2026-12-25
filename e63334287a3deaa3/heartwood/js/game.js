@@ -733,14 +733,21 @@
   // THE PAD'S BUTTON (core.putIn). It shows as you stop on a pad: "Buy" when you can pay, else "Put in" with how much of the price
   // that is and what is left after it. Nothing goes in without it, bar small change (core.small), which needs no button.
   // E does the same; a tap counts when the finger comes up where it went down, so a drag that starts on it still walks
-  var padKey = '', padOn = '', tap = null, tapT = -1e9;
+  // Just bought here, and the next level is more than you have: the button rests until you step off. It used to turn into "Put in all
+  // your cash" under the finger that had just bought, and a second press put it all into a level far too dear (3% of it)
+  var padKey = '', padOn = '', stoodOn = '', stoodLv = 0, tap = null, tapT = -1e9;
+  function rests(p) {
+    var lv = p ? (S().pads[p.id] || { lv: 0 }).lv : 0; if (!p || p.id !== stoodOn) { stoodOn = p ? p.id : ''; stoodLv = lv; }
+    return !!p && lv > stoodLv && S().cash < core.padLeft(p.id);
+  }
   function act() {
     if (padOn === 'run') { if (core.river.start()) buzz(15); return; }
+    if (rests(core.padAt())) { A.deny(); return; }
     var v = core.putIn(); if (v > 0) { buzz(15); S().tips |= 16; } else if (core.padAt() && !core.pouring()) A.deny();
   }
   function updateAct() {
     updatePicks();
-    var s = S(), p = core.padAt(), on = p && isFinite(core.padLeft(p.id)) && !core.small(p.id) && s.cash >= 1 && (padOn === p.id || s.p.padT > 0.08) ? p.id : '';
+    var s = S(), p = core.padAt(), on = p && isFinite(core.padLeft(p.id)) && !core.small(p.id) && s.cash >= 1 && !rests(p) && (padOn === p.id || s.p.padT > 0.08) ? p.id : '';
     if (!p && core.river.atRun() && core.river.canRun() && (padOn === 'run' || !s.p.moving)) on = 'run'; padOn = on;
     if (on === 'run') {   // the bell over the river: the same button, the same key
       var rk = 'run|' + lang() + money(core.cashFor(D.FAR.run.sec)); if (rk === padKey) return; padKey = rk; var rb = $('padBtn'); if (rb.hidden) { rb.hidden = false; hudN = 0; $('keys').classList.add('off'); }
@@ -1176,7 +1183,7 @@
   function closeSettings() { $('settings').hidden = true; $('sText').hidden = true; $('sImpRow').hidden = true; save(); }
   $('bSet').addEventListener('click', function () { A.init(); A.ui(); syncSettings(); $('settings').hidden = false; });
   $('sClose').addEventListener('click', closeSettings);
-  $('sQ').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; S().set.q = b.dataset.q; applyQuality(); syncSettings(); });
+  $('sQ').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; S().set.q = b.dataset.q; applyQuality(); T.warm(THREE, renderer, W.scene, W.camera); syncSettings(); });
   $('sNum').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; S().set.sci = b.dataset.n === '1'; T.sci = S().set.sci; cashKey = ''; goalKey = ''; labelKeys = {}; syncSettings(); });
   // one switch for all the sound: the speaker button (computers), M, or Settings (phones)
   function setMute(m) { S().set.mute = !!m; A.setMute(m); $('bMute').setAttribute('aria-pressed', m ? 'true' : 'false'); syncSettings(); save(); }
@@ -1293,5 +1300,6 @@
   }
   if (!firstVisit && S().tut > 0) startGame(true);
   T.labels();
+  T.warm(THREE, renderer, W.scene, W.camera);
   requestAnimationFrame(frame);
 })();

@@ -559,9 +559,6 @@ Opteon
 Solstice
 Isceon
 Dymel
-Tabun
-Soman
-Cyclosarin
 CN gas
 CR gas
 Vomiting gas

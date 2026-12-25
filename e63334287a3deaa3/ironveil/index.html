@@ -78,7 +78,11 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 
 /* ---- loading ---- */
 #boot{position:absolute;inset:0;z-index:60;overflow:hidden;background:radial-gradient(ellipse 48% 62% at 74% 44%,rgba(58,68,80,.42),rgba(7,9,11,0) 72%),radial-gradient(ellipse 60% 50% at 10% 100%,rgba(40,44,48,.35),rgba(7,9,11,0) 70%),var(--night);transition:opacity .7s ease}
-#boot.done{opacity:0;pointer-events:none}
+#boot.done,#boot.away{opacity:0;pointer-events:none}
+/* the menu while its mission is still being built behind it (main.js): a bar along the foot of the screen, and a word where there is room */
+.t-load{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--faint);opacity:0;transition:opacity .6s ease;pointer-events:none}.t-load i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brass),var(--brass-hot));transition:width .25s ease}
+.t-load span{position:absolute;right:var(--gr);bottom:calc(var(--gb) + 8px);font-family:var(--f-ui);font-weight:500;font-size:12px;letter-spacing:.26em;color:var(--dim);text-transform:uppercase}
+.loading .t-load{opacity:1}.loading .t-foot{visibility:hidden}
 .b-col{position:absolute;left:calc(var(--gl) + clamp(8px,4vw,64px));top:38%;transform:translateY(-50%);max-width:min(560px,58vw)}
 .boot-mark{font-family:var(--f-stencil);font-size:clamp(38px,6vw,84px);line-height:.95;letter-spacing:.02em;text-transform:uppercase;text-shadow:0 3px 18px rgba(0,0,0,.7)}
 .b-tag{font-family:var(--f-ui);font-weight:500;font-size:13px;letter-spacing:.24em;color:var(--dim);text-transform:uppercase;margin-top:14px;padding-left:12px;border-left:2px solid var(--brass)}
@@ -157,6 +161,8 @@ body.touch #scope .sc-hint{left:calc(var(--gl) + 98px);bottom:auto;top:calc(var(
 .h-prompt u{display:block;width:160px;height:3px;background:var(--faint)}.h-prompt u s{display:block;height:100%;width:0;background:var(--brass)}
 .h-msg{position:absolute;left:50%;top:70%;transform:translateX(-50%);font-family:var(--f-ui);font-weight:500;font-size:16px;letter-spacing:.2em;text-transform:uppercase;opacity:0;white-space:nowrap}
 .h-msg.on{animation:msg 2.6s ease forwards}
+/* (in a low window on a computer: above a radio line of three lines, and the prompt above that) */
+@media (min-width:641px){body:not(.touch) .h-msg{top:min(70%,calc(100% - var(--gb) - 190px))}body:not(.touch) .h-prompt{top:min(62%,calc(100% - var(--gb) - 236px))}}
 /* the hint stands under the horizon, over the radar: at 38% it lay on the markers and, on a narrow window, on the crosshair (until 23 December 2026) */
 #h-hint{position:absolute;left:var(--gl);bottom:calc(var(--gb) + var(--rs) + 34px);max-width:min(420px,44vw);padding:8px 14px 9px 12px;background:rgba(9,11,13,.55);border-left:3px solid var(--brass);display:grid;grid-template-columns:auto auto;justify-content:start;align-items:center;gap:7px 12px;opacity:0;transform:translateX(-8px);transition:opacity .3s,transform .3s}
 #h-hint.on{opacity:1;transform:none}
@@ -189,7 +195,7 @@ body.touch #scope .sc-hint{left:calc(var(--gl) + 98px);bottom:auto;top:calc(var(
 .h-mark{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:var(--f-ui);font-weight:500;font-size:12px;letter-spacing:.12em;color:var(--brass);will-change:transform;text-transform:uppercase}
 .h-tag.hurt{color:#ffb454}
 .h-tag{position:absolute;left:0;top:0;width:90px;margin-left:-45px;text-align:center;font-family:var(--f-ui);font-weight:500;font-size:11px;letter-spacing:.16em;color:#a9d6ff;text-transform:uppercase;will-change:transform}
-.h-mark.runner{color:#ff8a70;pointer-events:none;flex-direction:row-reverse;gap:4px}.h-mark.runner i{background:#e2503a;border-color:#e2503a}.h-mark.ping{color:#9fd3ff}.h-mark.ping i{border-color:#9fd3ff;border-radius:50%;transform:none}
+.h-mark.foe{color:#ff8a70}.h-mark.foe i{border-color:#e2503a;background:#e2503a}.h-mark.runner{color:#ff8a70;pointer-events:none;flex-direction:row-reverse;gap:4px}.h-mark.runner i{background:#e2503a;border-color:#e2503a}.h-mark.ping{color:#9fd3ff}.h-mark.ping i{border-color:#9fd3ff;border-radius:50%;transform:none}
 #h-nade{position:absolute;left:50%;top:50%;width:0;height:0;opacity:0;transition:opacity .1s}#h-nade.on{opacity:1}
 #h-nade i{position:absolute;left:-17px;top:-136px;width:0;height:0;border-left:17px solid transparent;border-right:17px solid transparent;border-bottom:26px solid var(--danger);transform-origin:17px 136px;filter:drop-shadow(0 0 3px rgba(0,0,0,.8));animation:nadep .5s ease-in-out infinite alternate}
 #h-nade b{position:absolute;left:0;transform:translateX(-50%);width:max-content;max-width:80vw;top:72px;padding:4px 14px;background:rgba(8,10,12,.82);border:1px solid var(--danger);text-align:center;font-family:var(--f-stencil);font-weight:400;font-size:24px;letter-spacing:.08em;color:#ff8a70;text-transform:uppercase}
@@ -301,7 +307,7 @@ body.touch .t-keys{display:none}@media (max-height:720px){.t-keys{display:none}}
 /* the way out of a long page is always on the screen: its buttons stay at the bottom of the card while the rest scrolls under them */
 #missions .card>.t-btns,#settings .card>.t-btns,#controls .card>.t-btns,#story .card>.t-btns,#pause .card>.t-btns,#dead .card>.t-btns{position:sticky;bottom:-22px;z-index:1;margin:12px -28px -22px;padding:8px 28px 14px;background:#0b0d0f}
 /* Settings has a dozen rows: on a screen wide enough they go in two columns, so the card fits a 768-pixel-high laptop without scrolling */
-@media (min-width:700px){#settings .card{width:min(880px,100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:40px;align-content:start}#settings .card>h2,#settings .card>p,#settings .card>.t-btns{grid-column:1/-1}}
+@media (min-width:700px){#settings .card{width:min(880px,100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:40px;align-content:start}#settings .card>h2,#settings .card>p,#settings .card>.t-btns{grid-column:1/-1}#s-diff,#s-keys{max-width:72%}}
 .stats{display:grid;grid-template-columns:1fr auto;gap:7px 18px;font-family:var(--f-ui);font-size:16px;margin:14px 0 4px;border-top:1px solid var(--line);padding-top:14px}
 .stats dt{color:var(--dim);letter-spacing:.14em;text-transform:uppercase;font-size:13px;font-weight:500}.stats dd{margin:0;text-align:right}
 .grade{font-family:var(--f-stencil);font-size:44px;color:var(--brass);letter-spacing:.04em;line-height:1;text-transform:uppercase}
@@ -320,7 +326,7 @@ body.touch .t-keys{display:none}@media (max-height:720px){.t-keys{display:none}}
 #intro b{display:none}
 #intro span{display:block;font-family:var(--f-ui);font-weight:500;font-size:clamp(14px,1.5vw,17px);letter-spacing:.28em;color:var(--ink);text-transform:uppercase;text-shadow:var(--shadow)}
 @keyframes intro{0%{opacity:0;transform:translateX(-12px)}14%{opacity:1;transform:none}82%{opacity:1}100%{opacity:0}}
-/* the film before a mission (cine.js): two black bars, the place and time typed under the top one, what is said on a plate over the bottom one, Skip in the corner */
+/* the film before a mission (cine.js): two black bars, the place and time typed under the top one, what is said on a plate over the bottom one, Skip in the corner; c-brief: the slide a skip goes to */
 #cine{position:absolute;inset:0;z-index:18;display:none;pointer-events:none;--cb:11vh}#cine.on{display:block}
 #cine .bar{position:absolute;left:0;right:0;height:var(--cb);background:#000}#cine .bar.t{top:0}#cine .bar.b{bottom:0}
 #c-map{position:absolute;inset:0;width:100%;height:100%;display:none}#c-map.on{display:block}
@@ -332,8 +338,12 @@ body.touch .t-keys{display:none}@media (max-height:720px){.t-keys{display:none}}
 #c-cap b{font-family:var(--f-ui);font-weight:600;font-size:13px;letter-spacing:.2em;color:var(--brass);text-transform:uppercase;margin-right:8px}
 #c-cap span{font-family:var(--f-text);font-weight:500;font-size:clamp(16px,1.75vw,21px);line-height:1.35;color:var(--ink)}
 #c-skip{position:absolute;right:var(--gr);bottom:max(var(--gb),calc(var(--cb) / 2 - 24px));min-height:48px;padding:0 14px;display:flex;align-items:center;gap:10px;pointer-events:auto;background:none;border:0;color:var(--dim);font-family:var(--f-ui);font-weight:500;font-size:13px;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;transition:color .15s}
-#c-skip:hover,#c-skip.arm{color:var(--brass-hot)}#c-skip kbd{font-family:var(--f-ui);font-size:11px;letter-spacing:.1em;padding:2px 7px;border:1px solid currentColor;border-radius:2px}body.touch #c-skip kbd{display:none}
-@media (max-height:460px){#cine{--cb:9vh}#c-cap{padding:5px 12px 6px}#c-cap span{font-size:15px}}
+#c-brief.on+#c-skip{color:var(--ink)}#c-skip:hover{color:var(--brass-hot)}#c-skip kbd{font-family:var(--f-ui);font-size:11px;letter-spacing:.1em;padding:2px 7px;border:1px solid currentColor;border-radius:2px}body.touch #c-skip kbd{display:none}
+#c-brief{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:calc(var(--cb) + 8px) max(24px,6vw)}#c-brief.on{display:flex;animation:cbrief .3s ease}@keyframes cbrief{0%{opacity:0}100%{opacity:1}}
+#c-bk{font-family:var(--f-ui);font-weight:500;font-size:clamp(13px,1.2vw,16px);letter-spacing:.22em;color:var(--dim);text-transform:uppercase}
+#c-bt{margin:10px 0 18px;font-family:var(--f-stencil);font-weight:400;font-size:clamp(24px,3.4vw,46px);line-height:1.1;color:var(--ink);text-transform:uppercase}
+#c-bl p{margin:0 auto 8px;max-width:34em;font-family:var(--f-text);font-weight:500;font-size:clamp(17px,1.9vw,25px);line-height:1.35;color:var(--ink);text-wrap:balance}#c-bl p.do{margin-top:16px;color:var(--brass-hot)}
+@media (max-height:460px){#cine{--cb:9vh}#c-bt{margin:4px 0 8px}#c-bl p{margin-bottom:4px}#c-bl p.do{margin-top:8px}#c-cap{padding:5px 12px 6px}#c-cap span{font-size:15px}}
 /* the Story screen: a chapter a mission */
 #b-yreset{margin-left:auto;color:var(--dim)}#b-yreset.arm,#pause .btn.arm{color:#fff;background:#8f2f26}#story .t-btns{flex-wrap:wrap}
 #y-list{max-height:min(58vh,520px);overflow-y:auto;margin:10px 0 4px;padding-right:8px;-webkit-overflow-scrolling:touch}
@@ -343,7 +353,7 @@ body.touch .t-keys{display:none}@media (max-height:720px){.t-keys{display:none}}
 .ch p{margin:0;font-family:var(--f-text);font-weight:500;font-size:17px;line-height:1.45;color:rgba(232,227,214,.82)}
 #fade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .6s ease;z-index:15}#fade.on{opacity:1}
 @media (max-width:640px){
-  .t-btns{gap:8px}.t-foot{display:none}
+  .t-btns{gap:8px}.t-foot,.t-load span{display:none}
   .h-obj{max-width:calc(100vw - 150px)}.h-obj b{font-size:16px}
   #compass{width:46vw;top:calc(var(--ru,calc(var(--gt) + 64px)) - 2px)}.h-alert{top:calc(var(--ru,calc(var(--gt) + 64px)) + 60px)}
   body.touch{--rs:88px;--rt:64px}
@@ -369,7 +379,7 @@ body.touch .t-keys{display:none}@media (max-height:720px){.t-keys{display:none}}
   body.touch{--rs:84px;--rt:58px}
   body.touch .h-clock,body.touch .h-esc{right:auto;text-align:left;left:calc(var(--gl) + var(--rs) + 12px);top:calc(var(--ru) + 2px)}
   body.touch #radio{top:max(calc(var(--gt) + 98px),calc(var(--ob,0px) + 6px));width:min(570px,64vw)}body.touch #radio.on{padding:3px 10px 4px;background:rgba(9,11,13,.5)}body.touch #radio span{font-size:14px;line-height:1.3}body.touch #radio b{font-size:11px}      /* (clear of the crosshair and what you are aiming at) */
-  .t-logo{font-size:clamp(30px,10vh,48px)}.n-head{font-size:clamp(24px,8vh,36px)}.t-tag{margin-top:6px}.t-menu{margin-top:12px;gap:2px}.t-menu .btn{height:32px;font-size:13px}.t-foot,.t-keys{display:none}.t-line,.t-desc{font-size:14px;margin-top:8px;min-height:0}.t-col{margin-top:0}
+  .t-logo{font-size:clamp(30px,10vh,48px)}.n-head{font-size:clamp(24px,8vh,36px)}.t-tag{margin-top:6px}.t-menu{margin-top:12px;gap:2px}.t-menu .btn{height:32px;font-size:13px}.t-foot,.t-load span,.t-keys{display:none}.t-line,.t-desc{font-size:14px;margin-top:8px;min-height:0}.t-col{margin-top:0}
   /* a phone held sideways (its browser's bars can leave only 330 px): the bars two by two, the way in on its own row when there is only one */
   #title .t-col{width:min(520px,60vw)}#t-menu{display:grid;grid-template-columns:1fr 1fr}#t-menu .btn{height:38px;font-size:12px;letter-spacing:.2em;padding:0 10px}#b-cont[hidden]+#b-deploy{grid-column:1/-1}
   /* your missions first, the record under them: above them it filled the whole card of a phone held sideways */
@@ -460,6 +470,7 @@ body.touch:not(.mp) .h-clock.w{font-size:13px;letter-spacing:.02em}      /* (a w
     <canvas id="c-map" aria-hidden="true"></canvas><div id="c-black"></div><i class="bar t"></i><i class="bar b"></i>
     <div id="c-slug" data-noi18n></div>
     <div id="c-cap" data-noi18n><b id="c-who"></b><span id="c-txt"></span></div>
+    <div id="c-brief" data-noi18n><div id="c-bk"></div><h2 id="c-bt"></h2><div id="c-bl"></div></div>
     <button id="c-skip" data-no-ad-refresh><kbd>Space</kbd><span>Skip</span></button>
   </div>
 
@@ -475,6 +486,7 @@ body.touch:not(.mp) .h-clock.w{font-size:13px;letter-spacing:.02em}      /* (a w
       <div class="t-say"><p class="t-line" id="t-line"></p><p class="t-desc off" id="t-desc" data-noi18n></p></div>
     </div>
     <div class="t-keys" id="t-keys"></div>
+    <div class="t-load" aria-hidden="true"><i id="t-bar"></i><span>Loading the mission</span></div>
     <p class="t-foot" id="t-foot">Every stone, weapon and sound is made in your browser as the game starts.</p>
   </div>
 
@@ -528,7 +540,7 @@ body.touch:not(.mp) .h-clock.w{font-size:13px;letter-spacing:.02em}      /* (a w
   <div class="screen card-wrap" id="settings"><div class="card">
     <h2>Settings</h2>
     <label class="row"><span>Graphics</span><select id="s-q"><option value="auto">Auto</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select></label>
-    <label class="row"><span>Difficulty</span><select id="s-diff"><option value="recruit">Recruit: they miss more, hits hurt less</option><option value="regular">Regular</option><option value="veteran">Veteran: they shoot straighter, hits hurt more</option></select></label>
+    <label class="row"><span>Difficulty</span><select id="s-diff"><option value="recruit">Recruit: they miss more, hit softer</option><option value="regular">Regular</option><option value="veteran">Veteran: they miss less, hit harder</option></select></label>
     <label class="row"><span>Brightness</span><input type="range" id="s-bright" min="0.6" max="1.6" step="0.05"></label>
     <label class="row"><span>Look speed</span><input type="range" id="s-sens" min="0.3" max="2.5" step="0.05"></label>
     <label class="row" id="s-help-row" hidden><span>Aim help</span><input type="checkbox" id="s-help"></label>
@@ -578,7 +590,7 @@ else {
   // WWII Frontline: Warzone: the name filter, smooth movement for other players, the game relay (as the site's other online games) and the mode itself
   if (!window.IV_MP) files.splice(files.indexOf('js/main.js'), 0, 'js/record.js', 'js/service.js');      // the campaign's service record
   if (window.IV_MP) files.splice(files.indexOf('js/main.js'), 0, '/namefilter.js', '../netsmooth.js', '../colyseus.js', '../netrelay.js', '../netrelay-config.js', 'js/mp.js', 'js/record.js', 'js/bots.js', 'js/hold.js');
-  else files.splice(files.indexOf('js/wounds.js'), 0, 'js/jobs.js');      // the campaign's officers, grenadiers and runners
+  else files.splice(files.indexOf('js/wounds.js'), 0, 'js/jobs.js', 'js/nerve.js', 'js/flank.js', 'js/drill.js'), files.splice(files.indexOf('js/weather.js'), 0, 'js/blast.js');      // the campaign's officers, grenadiers and runners; near misses and grenades; how they come for you; and what an explosion looks like
   files.unshift('js/title.js');      // the loading screen and the title menu: first, so the soldier is drawing while the rest downloads
   for (var i = 0; i < files.length; i++) document.write('<script src="' + files[i] + '"><\/script>');
   // the Locker's files, once the game has started, for a player who may see it (captains.js can also say so later, or take it back)

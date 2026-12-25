@@ -19,7 +19,7 @@
     orders: { n: 'Do As I Say', go: 'Do what the photographer shouts. Quickly.', tip: 'Be seen doing it for extra points.' },
     selfie: { n: 'Selfie Stick', go: 'Grab the phone. The photo follows whoever has it.', tip: 'Hop into them to steal it.' },
     cake: { n: 'Grandma\'s Cake', go: 'Carry slices to a basket. Freeze when she wakes!', tip: 'No countdown. Listen to the snoring.' },
-    stools: { n: 'Take a Seat', go: 'Be sitting down when it flashes.', tip: 'None left? Hop into somebody and take theirs.' },
+    stools: { n: 'Take a Seat', go: 'Be sitting down when it flashes.', tip: 'Hop at people to steal a stool. Seated? Hop to dodge.' },
     pile: { n: 'Pile Up', go: 'Hop onto somebody\'s head. Then higher.', tip: 'Carrying people scores a bit too.' }
   };
   var TW = { ice: { n: 'on Ice', tip: 'The floor is very, very slippery.' }, moon: { n: 'on the Moon', tip: 'Hops go on for ages up here.' } };

@@ -102,3 +102,27 @@ Wryneck
 [drop]
 cobb 500
 ross 308
+elephant
+monkey
+jaguar
+alpaca
+antelope
+impala
+squirrel
+hedgehog
+tortoise
+lizard
+iguana
+mosquito
+flamingo
+pigeon
+walrus
+mongoose
+coyote
+ocelot
+cockatoo
+pheasant
+snowy owl
+cicada
+baboon
+mandrill

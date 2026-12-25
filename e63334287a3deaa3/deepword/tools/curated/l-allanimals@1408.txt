@@ -43,3 +43,41 @@ Pachycephalosaurus
 Archaeopteryx
 Lammergeier
 Coelacanth
+
+[drop]
+orangutan
+armadillo
+chameleon
+butterfly
+snow leopard
+cassowary
+kangaroo rat
+honey badger
+prairie dog
+tripod fish
+rockfish
+magpie lark
+flying fish
+hermit crab
+gopher snake
+brown snake
+green snake
+scarlet snake
+night snake
+ground snake
+cockroach
+praying mantis
+dung beetle
+tarantula
+springbok
+sugar glider
+flying squirrel
+doctor fish
+pencil fish
+kaiser i hind
+beau gregory
+torrent lark
+chiriqui olingo
+marlin sucker
+skillet skate
+scale shell

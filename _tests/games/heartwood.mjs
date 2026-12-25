@@ -10,6 +10,8 @@ const sell = async t => {
 };
 const startOver = async t => { await t.press('#bSet'); await t.fits('settings'); await t.press('#sReset'); await t.run(700); await t.press('#wpYes'); };
 const away = (t, hours) => t.eval(h => { Heartwood.save(); const k = 'heartwood:v2', s = JSON.parse(localStorage[k]); localStorage[k + ':tab'] = 'another tab'; Tycoon.stale = true; s.lastSeen = Date.now() - performance.now() - h * 3600e3; localStorage[k] = JSON.stringify(s); }, hours);
+// counts what the graphics card has to build from now on: each one stops the picture for a moment
+const links = t => t.eval(() => { const p = WebGL2RenderingContext.prototype, was = p.linkProgram; window.__links = 0; p.linkProgram = function () { window.__links++; return was.apply(this, arguments); }; });
 
 export default {
   flags: { 'tycoons:preview': '1' },
@@ -48,8 +50,16 @@ export default {
       await t.press('#play'); await t.eval(() => { const s = Heartwood.core.S; s.cash = 5000; s.life = 7000; s.stats.sold = 1; Heartwood.core.buyPad('trees1'); Heartwood.save(); }); const had = await cash(t); await startOver(t); t.same(await S(t, () => [Heartwood.core.S.cash, Heartwood.core.S.pads]), [0, {}], 'cash and pads after starting over');
       await t.load(true); if (!await t.eval(() => document.querySelector('#title').hidden)) await t.press('#play'); await t.press('#bSet'); await t.press('[data-old]'); await t.run(300); t.same([await cash(t), await S(t, () => Heartwood.core.S.pads.trees1.lv)], [had, 1], 'cash and pads after bringing the old camp back');
     },
+    'walking round for the first time never stops the picture': { sizes: ['computer'], test: async t => {
+      await t.press('#play'); await t.run(500); await links(t);
+      await t.eval(() => { Heartwood.core.S.pads.nursery = { lv: 1, paid: 0 }; Heartwood.core.S.sts.saw.inq.push(4, 4, 4); }); // a greenhouse, whose glass is like nothing else in the camp, and the first pile of logs
+      for (const [x, z] of [[-20, 6], [12, 0], [0, 12], [0, -12]]) { await at(t, x, z); await t.eval(() => Heartwood.world.snap()); await t.run(300); }
+      t.same(await S(t, () => window.__links), 0, 'shaders built after pressing play');
+    } },
   },
   breaks: [
+    { name: 'nothing is made ready before play', file: 'js/game.js', find: '\n  T.warm(THREE, renderer, W.scene, W.camera);', put: '', test: 'walking round for the first time never stops the picture' },
+    { name: 'the shadow of a pile is not made ready', file: '../tycoon.js', find: ', new THREE.InstancedMesh(geo, new THREE.MeshBasicMaterial(), 1)]', put: ']', test: 'walking round for the first time never stops the picture' },
     { name: 'planks sell for the price of logs', file: 'js/data.js', find: "name: 'Planks', mult: 3", put: "name: 'Planks', mult: 1", test: 'a tree becomes logs, planks, a sale and cash' },
     { name: 'what is in a pad is lost', file: 'js/core.js', find: 'if (amt > 0) { S.cash -= amt; rec.paid += amt;', put: 'if (amt > 0) { S.cash -= amt;', test: 'a pad takes only its price, keeps part payments, and builds' },
     { name: 'the pad button is dead', file: 'js/game.js', find: "tappable($('padBtn'), act);", put: '', test: 'a pad takes only its price, keeps part payments, and builds', size: 'phone' },

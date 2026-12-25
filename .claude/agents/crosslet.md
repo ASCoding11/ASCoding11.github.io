@@ -13,18 +13,22 @@ You are the specialist for **Crosslet**, a game on Arjun's site (ascoding11.gith
 
 ## What it is
 
-Crosslet (Back Room; off the puzzle lists since 18 Nov 2026 and archived, folder kept), a daily mini crossword like the NYT Mini: 5 × 5 grids with black corners (and some open 4 × 4s), the clue bar above the grid (tap it to switch direction), the clue lists beside the grid on wide screens, an on-screen keyboard on touch screens; letters auto-advance, Backspace steps back, arrows move (a sideways arrow first switches direction), Space switches, Tab/Enter go to the next clue; Check and Reveal by square, word or puzzle; a timer that starts at the first letter and pauses when paused, hidden or behind a dialog. A daily "win" is a clean solve (no reveals); the best clean daily time is kept in `crosslet:best`. **`puzzles.js`** holds 64 grids (`g` rows with `#` for black squares, `a`/`d` clue lists in number order).
+Crosslet (Back Room; off the puzzle lists since 18 Nov 2026 and archived, folder kept), a daily mini crossword like the NYT Mini: 5 × 5 grids with black corners (and some open 4 × 4s), the clue bar above the grid (tap it to switch direction), the clue lists beside the grid on wide screens, an on-screen keyboard on touch screens; letters auto-advance, Backspace steps back, arrows move (a sideways arrow first switches direction), Space switches, Tab/Enter go to the next clue; Check and Reveal by square, word or puzzle; a timer that starts at the first letter and pauses when paused, hidden or behind a dialog. A daily "win" is a clean solve (no reveals); the best clean daily time is kept in `crosslet:best`.
+
+Its notes have more detailed points on single areas; read them before touching those areas.
 
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/crosslet/`: `index.html`, `preview.jpg`, `puzzles.js`
+- Folder: `e63334287a3deaa3/crosslet/`: `index.html`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`, `puzzles.js`
 - Docs: `_docs/games/crosslet.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Shared files: `e63334287a3deaa3/wordplay/` (also used by quartets, sleight, mainstream). A change there affects those games too, so check them as well or keep the change backwards compatible.
+- Team: `.claude/teams/crosslet.md` has who takes which part of this game when a job is big enough for a team (the `agent-team` skill).
 
 ## What it uses (detected from the code)
 
 - plain DOM, no canvas engine
 - `../stats.js` for play time / Leaderboards
+- daily result stored as `daily:<slug>` for the Daily Puzzles page
 
 ## Must stay true
 
@@ -38,7 +42,7 @@ Crosslet (Back Room; off the puzzle lists since 18 Nov 2026 and archived, folder
 
 1. Read `CLAUDE.md`, then this game's notes (see Docs above), then the code you are about to change. Follow the code where the docs and the code disagree, and fix the docs.
 2. Make the smallest change that does the job. One feature or fix per pull request; leave unrelated code alone.
-3. Any change players can notice gets an entry at the top of `NEWS` in `e63334287a3deaa3/news.js` (follow the how-to at the top of that file: date, next version, `kind`, short title, bullets written for players) and the Spanish for each new line in `e63334287a3deaa3/news-es.js`.
+3. Any change players can notice gets its own new file in `e63334287a3deaa3/news/` (see the README there), with the Spanish for each line in `es`. Don't edit `news.js` or `news-es.js`, and don't pick a version or date: that happens when the pull request is merged.
 4. Test by serving the repo (`python3 -m http.server` from the repo root) and opening `/e63334287a3deaa3/crosslet/` with Playwright (pre-installed; `require('playwright')`, `chromium.launch()`): a laptop size such as 1366×768, a phone in portrait (390×844) and sideways (844×390) with touch on. Check the console for errors.
 5. Commit and push only when asked; never open a pull request unless asked. When you do, start the description with plain-English bullets of what changed and which pages it affects, and call out anything risky.
 

@@ -9,6 +9,7 @@
  *   RP.Cine.film(id, { open: function (S) -> film, close: function (S) -> film })
  *   film: { shots: [...], mid: [x, y, z] the middle of all the places shown (the kept shadow map stays round it, so a cut has
  *           nothing to draw anew), mood: 0 to 2, the music's (js/music.js), results: s, closing films: when the results come up }
+ *   def.recap: [line, line]    what an opening comes down to, for whoever skips it
  *   shot: { t: seconds,
  *     cam: [[x, y, z], ...]      the camera's way, through those points at an even pace (one point: it stands); or function (S, k, out)
  *                                for one that travels along with somebody
@@ -38,15 +39,16 @@
  *   S.gaze(e, yaw)             where the player or a guard looks, from straight ahead (to the left is more)
  *   S.v                        a film's own notes
  *
- * Skip: the button, or Enter, Space, Esc or the pad's A twice (the first press only lights the button, so a stray key doesn't
- * lose the film). An opening plays by itself the first time a mission is started from the menu (a note remembers: `seen`), and
+ * Skip: the button, or one press of Space, Enter, Esc or the pad's A (not in the first half second: that may be the key that
+ * started the mission). A skipped opening goes to one slide: the mission's name and the film's `recap`, two lines that say what
+ * matters. The same press, or a few seconds, and play begins. A skipped last shot goes to the results. An opening plays by itself the first time a mission is started from the menu (a note remembers: `seen`), and
  * again from the little button on its card. Trying again, checkpoints and ?test go without.
  */
 (function () {
   'use strict';
   var T = THREE, M = RP.M, W = RP.W, G = RP.G, R = RP.R, STEP = RP.TUNING.step;
   var CN = RP.Cine = { on: false, far: false, mood: 0, films: {} };
-  var F = null, S = null, el = null, si = 0, st = 0, acc = 0, armT = 0, said = null;
+  var F = null, S = null, el = null, si = 0, st = 0, acc = 0, said = null;
   var H = { pos: new T.Vector3(), look: new T.Vector3(), fov: 62 };   // where the game's own camera stands as play begins
   var _p = new T.Vector3(), _l = new T.Vector3(), _f = new T.Vector3(), _m = new T.Vector3();
   function $(id) { return document.getElementById(id); }
@@ -140,13 +142,13 @@
 
   // ------------------------------------------------------------------ the page's part
   function dom() {
-    if (el) return; el = { box: $('film'), dark: $('fDark'), title: $('fTitle'), say: $('fSay'), skip: $('fSkip') };
+    if (el) return; el = { box: $('film'), dark: $('fDark'), title: $('fTitle'), say: $('fSay'), skip: $('fSkip'), slide: $('fSlide') };
     el.skip.addEventListener('click', function (e) { e.preventDefault(); if (CN.on) CN.skip(); });
-    window.addEventListener('keydown', function (e) { if (CN.on && !F.out && !e.repeat && (e.code === 'Enter' || e.code === 'NumpadEnter')) { e.preventDefault(); CN.press(); } });
+    window.addEventListener('keydown', function (e) { if (CN.on && !e.repeat && (e.code === 'Enter' || e.code === 'NumpadEnter')) { e.preventDefault(); CN.press(); } });
   }
   function label() {
-    var pad = RP.In.lastDevice === 'pad', k = el.skip.lastElementChild; el.skip.classList.toggle('arm', armT > 0);
-    el.skip.firstElementChild.textContent = RP.t(armT > 0 && !RP.touch ? 'Press again to skip' : 'Skip'); k.textContent = pad ? 'A' : 'Enter'; k.hidden = RP.touch && !pad;
+    var pad = RP.In.lastDevice === 'pad', k = el.skip.lastElementChild;
+    el.skip.firstElementChild.textContent = RP.t(F.slide ? 'Go on' : 'Skip'); k.textContent = pad ? 'A' : RP.t('Space'); k.hidden = RP.touch && !pad;
   }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
   function say(text) {
@@ -177,7 +179,7 @@
     var p = G.player; F = { id: id, close: which === 'close', done: done, pos: p.pos.clone(), yaw: p.yaw, asp: 0, time: 0, out: 0, fp: RP.Cam.fp }; S = new Stage(); RP.Cam.fp = false; if (!F.close) home();
     var f = CN.films[id][which](S); F.shots = f.shots; F.mid = f.mid ? new T.Vector3(f.mid[0], f.mid[1], f.mid[2]) : null; F.results = f.results; CN.mood = f.mood || 0; F.len = 0;
     F.shots.forEach(function (sh) { F.len += sh.t; ways(sh); });
-    CN.on = true; si = -1; st = acc = 0; armT = 0; said = null; CN.lost = false; title(false); el.say.classList.remove('on'); el.box.hidden = false; el.box.className = ''; void el.box.offsetWidth; el.box.className = 'on'; document.body.classList.add('film'); label();
+    CN.on = true; si = -1; st = acc = 0; said = null; CN.lost = false; title(false); el.say.classList.remove('on'); el.slide.classList.remove('on'); el.box.hidden = false; el.box.className = ''; void el.box.offsetWidth; el.box.className = 'on'; document.body.classList.add('film'); label();
     prime(); next(0); return true;
   }
   function ways(sh) { if (typeof sh.cam !== 'function') sh._c = new Way(sh.home ? sh.cam.concat([[H.pos.x, H.pos.y, H.pos.z]]) : sh.cam); if (typeof sh.look !== 'function') sh._l = new Way(sh.look); }
@@ -223,8 +225,9 @@
   CN.frame = function (dt) {
     var I = RP.In, p = S.p, cam = R.camera, sh, n = 0, c = null, i, d;
     if (I.take('jump')) CN.press(); if (I.take('pause')) CN.press();
-    if (armT > 0) { armT -= dt; if (armT <= 0) label(); } if (I.lastDevice !== F.dev) { F.dev = I.lastDevice; label(); }
-    if (F.out) { F.out += dt; if (F.out > 0.32) return finish(); }   // (skipped: to black first)
+    if (I.lastDevice !== F.dev) { F.dev = I.lastDevice; label(); }
+    if (F.slide) { F.slide -= dt; if (F.slide <= 0) return finish(); ear.pos.copy(cam.position); RP.Audio.frame(dt, ear, cam, null); RP.Music.update(dt); return true; }   // (the picture stands still in the dark)
+    if (F.out) { F.out += dt; if (F.out > 0.32) { if (!CN.films[F.id].recap) return finish(); slide(); return true; } }   // (skipped: to black first)
     if (cam.aspect !== F.asp && !F.close) { home(); F.shots.forEach(function (q) { if (q.home) ways(q); }); }
     st += dt; F.time += dt; while ((sh = F.shots[si]) && st >= sh.t && !(F.close && si === F.shots.length - 1)) if (!next(st - sh.t)) return false;
     acc += dt; while (acc >= STEP && n < 6) { RP.keepPrev(); S.step(STEP); if (sh.step) sh.step(S, STEP, st); RP.Vehicles.update(STEP); if (p.vehicle) RP.Vehicles.sit(p); acc -= STEP; n++; } if (n >= 6) acc = 0; RP.blend(acc / STEP);
@@ -242,8 +245,14 @@
   var ear = { pos: new T.Vector3(), state: 'film', speed: 0, alive: true, hp: 100, vehicle: null };
   function results() { var f = F.done; F.done = null; el.box.classList.remove('on'); el.dark.style.opacity = 0; document.body.classList.remove('film'); say(null); title(false); if (f) f(); }
 
-  CN.press = function () { if (!CN.on || F.out || F.close && !F.done) return; if (armT > 0) return CN.skip(); armT = 3; label(); };
-  CN.skip = function () { if (!CN.on || F.out) return; if (F.close) { if (F.done) results(); return; } F.out = 0.001; };
+  // the slide a skipped opening goes to: long enough to read, and the thin line under it says how long
+  function slide() {
+    var d = G.mission.def, L = CN.films[F.id].recap.map(RP.t), c = el.slide.children; F.slide = 3 + L.join('').length * 0.05; title(false); say(null); el.dark.style.opacity = 1;
+    c[0].textContent = RP.t('Mission {n}', { n: d.num }); c[1].textContent = RP.t(d.title); c[2].textContent = L[0]; c[3].textContent = L[1]; el.slide.style.setProperty('--s', F.slide.toFixed(1) + 's'); el.slide.classList.add('on'); label();
+  }
+
+  CN.press = function () { if (CN.on && (F.slide || F.time > 0.5)) CN.skip(); };
+  CN.skip = function () { if (!CN.on) return; if (F.slide) { F.slide = 0.001; return; } if (F.out) return; if (F.close) { if (F.done) results(); return; } F.out = 0.001; };
   // the mouse was let go (Esc): that counts as a press, and the game waits in its pause menu when the film is over
   CN.freed = function () { CN.lost = true; CN.press(); };
   function finish() {
@@ -254,7 +263,7 @@
   function tidy() {
     S.clear(); var fp = F.fp, open = !F.close, p = S.p; CN.on = CN.far = false; F = S = null; R.focus.set(0, 0); CN.mood = 0;
     if (open) { RP.Cam.reset(p); var I = RP.In.look; I.x = I.y = 0; for (var i = 0; i < 90; i++) RP.Cam.update(1 / 30, p); } RP.Cam.fp = fp;
-    el.box.className = ''; el.dark.classList.remove('go'); el.dark.style.opacity = 0; el.title.classList.remove('on'); el.say.classList.remove('on'); document.body.classList.remove('film');
+    el.box.className = ''; el.dark.classList.remove('go'); el.dark.style.opacity = 0; el.title.classList.remove('on'); el.say.classList.remove('on'); el.slide.classList.remove('on'); document.body.classList.remove('film');
   }
   // the mission is left, or starts again: no last words
   CN.stop = function () { if (CN.on) { tidy(); el.box.hidden = true; } };

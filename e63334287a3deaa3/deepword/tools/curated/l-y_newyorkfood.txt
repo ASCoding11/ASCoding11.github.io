@@ -277,7 +277,6 @@ apple cider
 apple pie
 apple crisp
 apple strudel
-pumpkin pie
 pecan pie
 blueberry pie
 hot chocolate
@@ -334,7 +333,6 @@ prince street pepperoni
 joe's slice
 john's of bleecker street
 emmy squared
-detroit style pizza
 artichoke pizza
 cheesesteak hero
 italian hero
@@ -343,7 +341,6 @@ eggplant parm
 shrimp parm
 meatball slider
 hero sandwich with everything
-muffuletta
 prosciutto and mozzarella
 fresh mozzarella
 burrata
@@ -421,7 +418,6 @@ red rooster
 harlem chicken and waffles
 fried fish
 whiting sandwich
-fish and chips
 oyster bar
 grand central oyster bar
 oyster pan roast
@@ -429,7 +425,6 @@ lobster
 crab cakes
 shrimp cocktail
 clam chowder
-new england clam chowder
 fried clams
 soft shell crab
 scallops
@@ -451,18 +446,15 @@ german potatoes
 thick cut bacon
 prime rib
 burger
-smashburger
 double cheeseburger
 minetta black label burger
 corner bistro burger
 jg melon burger
 fries with gravy
-poutine
 cheese fries
 shake shack fries
 shackburger
 chicken shack
-concrete
 frozen custard shake
 milkshake
 malted
@@ -474,12 +466,8 @@ cookie dough
 doughnut plant donuts
 dough donuts
 cronuts at dominique ansel
-croissant
 pain au chocolat
 bakery bread
-sourdough
-baguette
-banana bread
 carrot cake
 crumb cake from entenmann's
 coffee cake
@@ -494,12 +482,10 @@ blondie
 black and white cake
 blackout cake
 chocolate cake
-cheesecake factory
 eileen's cheesecake
 two little red hens
 new york style cheesecake bites
 cheesecake on a stick
-frozen yogurt
 pinkberry
 12 grain bread
 bagel bites pizza
@@ -516,13 +502,11 @@ hot sausage
 italian sausage
 bratwurst
 kielbasa sandwich
-polish hot dog
 halal hot dog
 falafel cart
 chicken gyro
 lamb gyro
 rice platter
-red hot sauce
 kati roll
 dosa cart
 arepa lady
@@ -551,10 +535,7 @@ sausage egg and cheese|sec
 turkey egg and cheese
 ham egg and cheese
 egg whites on a roll
-western omelet
-denver omelet
 lox omelet
-breakfast burrito
 iced coffee
 bodega coffee regular|coffee regular
 black coffee
@@ -651,3 +632,29 @@ bagel hole
 kossar's bialys
 barney greengrass sturgeon
 sable and eggs
+
+[drop]
+bacon egg and cheese biscuit
+beef manhattan
+fairmount bagel
+goetta egg and cheese
+halal snack pack
+montreal style pastrami
+montreal style bagel
+new york coffee and sugar exchange
+new york system
+roast beef manhattan
+salami and brie
+salami and cheddar
+salami and colby jack
+salami and fontina
+salami and gouda
+salami and gruyere
+salami and havarti
+salami and monterey jack
+salami and mozzarella
+salami and muenster
+salami and pepper jack
+sausage egg and cheese mcgriddle
+scrapple egg and cheese
+st viateur bagel

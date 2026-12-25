@@ -4,8 +4,8 @@
 
 the home page. **Layout:** the shared top bar; a hero that fills the first screen (the logo and the name in very
 large type, side by side, or the logo above the name on screens up to 860 px wide or taller than they are wide, see
-`logo/`; the line "Engineering, games, productivity & experiments", and the "Install app" button with a line about
-offline use, see `install.js`) with a live wind tunnel behind it; one sliding tab bar with three panels (Web
+`logo/`; the line "Engineering, games, productivity & experiments", a "Play games" button to `play/`, the "Install app" button with a line about
+offline use, see `install.js`, and a row of six game pictures) with a live wind tunnel behind it; one sliding tab bar with three panels (Web
 applications, Engineering, Experiments); a Games band, and a slim Outreach band (`.hm-give`, see `outreach/`) above
 the footer.
 
@@ -27,12 +27,22 @@ an inline SVG drawing, a plain silhouette in one colour (`--shape`): an F1 car, 
 stock-chart tile (its green and red lines are the only colour). The outline the air sees is the drawing itself:
 every path marked `data-air`, each filled onto the grid on its own, so overlapping pieces just join and parts
 thinner than a grid cell (the satellite's boom and dish) don't stop the air. `DEFS` holds each shape's viewBox size,
-its width on a big screen and its turn (keep the satellite's `rot` in step with its `<g>` rotate). The wind crosses
+its width on a big screen, its turn (keep the satellite's `rot` in step with its `<g>` rotate) and `ins`, how far the
+drawing sits inside its own box on each side (re-measure it when a drawing changes). The wind crosses
 the screen at 0.34 of its width a second (270 to 540 px a second; `U0`, the speed per step, is 0.12, and the steps
 per second make up the rest). The shapes can be dragged with a mouse or a finger, or moved with the arrow keys
 (Shift for bigger steps), and the air bends round them; a moving shape pushes the air. On wide screens the tunnel
-fills the hero behind the text, its lines dim behind the text, and a shape can't be dropped on the text (`keep`); on
-screens up to 860 px wide, or taller than they are wide, it is a band under the text. The two small buttons put the
+fills the hero behind the text, its lines dim behind the text, and a shape can't be dropped on the text; on
+screens up to 860 px wide, or taller than they are wide, it is a band under the text. **Where a shape may go**
+(`clamp()`; changed 25 December 2026): the text has one rectangle for each of its lines (`keeps`: the name, the line
+under it and the row of buttons, each as wide as what it shows, measured with a Range by `inked()`, because the
+paragraph's own box is as wide as the name), and a shape is held by its drawing (`ins`), not by its box. Until then
+there was a single box round the whole text block, as wide as the name, so the space to the right of the buttons and
+of the line under the name was closed to the shapes for no reason anyone could see, and the satellite stopped a
+fifth of its height short of everything. `keep`, that single box, is still what the starting layout goes by, so the
+shapes start where they did. A shape that lands on the text moves to the nearest free spot (`_tests` has no test
+for it; a quick check is to move the satellite with Shift and the arrow keys up the right-hand side: it should stop
+just under the name). The two small buttons put the
 shapes back and pause the wind. It starts once the hero text's fonts are in (or after 1.5 seconds with whatever font
 is showing; if a font arrives later and moves the text, the tunnel is laid out again), not when the whole page has
 loaded, so the pictures further down never hold it up on a slow connection. To stay smooth on slow computers the
@@ -82,6 +92,27 @@ from a 720 × 360 land map packed as run lengths in `LAND`, made from the outlin
 so the land moves straight across as it turns; drag it sideways to turn it). Until these sites were added the panel
 was a "coming soon" card with a countdown to the new year (in the git history). When a page is added to the site,
 add it to the matching panel here.
+
+**The game pictures in the hero** (`.hero-play`; December 2026, so a first visit shows something to play): six games,
+picked on 25 December 2026 as the most played and the newest. The first four are the most played game of each of the
+four most played types, in the Back Room's own order (Slipstream for Cars, Shell Crackers for Shooters, Updraft for
+Parkour, Chromaflage for Party games; that order comes from the play-time count of 13 November 2026, see
+`back-room-page.md`, so re-pick after a new count). The last two are the newest games in What's new that have a page
+in `play/` and that one person can play straight away, on a phone too (Long Hunt, 21 December, and Blitzline,
+11 December). Until then the row was Slipstream, Shell Crackers, Bed Battles, Smash Dudes, Blitzline and Long Hunt.
+They sit on the bottom of the first screen on a computer (the wind tunnel stops above them, `--play-h`) and a
+row to swipe under the buttons on a phone or a tall screen. A click plays the game right there (`data-play` is its
+folder; `openPlay()`, the same as a typed game address), and the link is the game's page in `play/`, for search engines,
+new tabs, and when the Back Room can't be fetched. Pictures are `play/img/<slug>.jpg`, about 270 KB for the six, loaded
+at low priority. To change one, swap its `<a>`: slug, folder, name and type as in `play/games.json`.
+
+**Invites** (`openInvite()` in the last script; December 2026): an invite link, the home page address and `#<room>`,
+opens its game as soon as the page loads, on a computer and a phone, with a short "Opening your friend's game…" screen
+over the home page while the Back Room is fetched. Party (`#pt-`) and Aisle (`#xj-`) invites open the Back Room the same
+way. If it can't be fetched, that screen says so and offers Try again and the home page; the room is kept, so the Games
+band's button still opens it. Until then the room was only held, from when the site needed a code, and friends landed on
+the home page with nothing about the invite. An invite or game address pasted while the page is already open only changes
+the part after the `#`, so a `hashchange` listener loads the page again.
 
 **The Games band** (`.br-door`): the heading "Games" and a "Take me to the games →" button (`#brOpen`, a `<button>`
 rather than a link, so it isn't a crawlable link to the hidden folder), which opens the Back Room on the page

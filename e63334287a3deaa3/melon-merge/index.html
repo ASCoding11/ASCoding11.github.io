@@ -9,6 +9,7 @@
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Melon Merge</title>
+<meta name="description" content="Melon Merge: Drop fruit into the jar and join matching ones, from cherry up to watermelon, before it overflows. Free to play in your browser.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/melon-merge/">
 <meta name="referrer" content="no-referrer">
@@ -58,7 +59,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 .ib:disabled{opacity:.4;cursor:default}
 @media (max-width:430px){.brand{display:none}}
 
-#hint{position:absolute;transform:translate(-50%,-50%);font:700 15px var(--f-u);color:var(--ink);background:rgba(20,14,38,.78);border:1px solid var(--line);border-radius:999px;padding:7px 15px;white-space:nowrap;pointer-events:none;transition:opacity .5s;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+#hint{position:absolute;transform:translate(-50%,-50%);font:700 15px var(--f-u);color:var(--ink);background:rgba(20,14,38,.78);border:1px solid var(--line);border-radius:18px;padding:7px 15px;text-align:center;text-wrap:balance;pointer-events:none;transition:opacity .5s;width:max-content;max-width:92vw}   /* on a narrow phone it takes two lines: it is how a new player learns to drop */
 #hint.fade{opacity:0}
 #banner{position:absolute;transform:translate(-50%,-50%);text-align:center;pointer-events:none;width:min(92vw,440px)}
 #banner b{display:block;font:700 clamp(30px,6vw,52px)/1 var(--f-d);color:var(--gold);text-shadow:0 3px 0 #a3501b,0 0 26px rgba(255,209,102,.55);animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
@@ -219,6 +220,8 @@ html:not(.touch) .touch-only{display:none!important}
 <script>
 (function(){
 'use strict';
+// the device asks for less movement: no shaking, no full-screen flashes, no lurching view (drawing only)
+const CALM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 const TEST=!!navigator.webdriver;
 const $=id=>document.getElementById(id);
 const TAU=Math.PI*2;
@@ -1269,7 +1272,7 @@ function drawEndArt(){
 let scoreStr='0',bestStr='0';
 function render(alpha){
   const d=L.dpr,S=L.s*d;
-  const sx=G.shake>0?(Math.random()-.5)*G.shake:0,sy=G.shake>0?(Math.random()-.5)*G.shake:0;
+  const sx=G.shake>0&&!CALM?(Math.random()-.5)*G.shake:0,sy=G.shake>0&&!CALM?(Math.random()-.5)*G.shake:0;
   ctx.setTransform(1,0,0,1,0,0);
   ctx.fillStyle='#1b1531';ctx.fillRect(0,0,cv.width,cv.height);
   ctx.drawImage(BG,sx*d,sy*d);
@@ -1358,7 +1361,7 @@ function render(alpha){
   ctx.globalAlpha=1;
   // front glass sheen
   ctx.fillStyle='rgba(255,255,255,.035)';ctx.beginPath();ctx.moveTo(CW*.08,0);ctx.lineTo(CW*.16,0);ctx.lineTo(CW*.05,CH);ctx.lineTo(CW*-.03,CH);ctx.fill();
-  if(G.flash>0){ctx.globalAlpha=G.flash*.45;ctx.fillStyle='#fffadc';ctx.fillRect(VX0,VY0,VW,VH);ctx.globalAlpha=1}
+  if(G.flash>0&&!CALM){ctx.globalAlpha=G.flash*.45;ctx.fillStyle='#fffadc';ctx.fillRect(VX0,VY0,VW,VH);ctx.globalAlpha=1}
 
   drawHud(t);
 }

@@ -166,11 +166,17 @@
     }
     const T1 = [], T2 = []; for (let i = 0; i < n; i++) { const y = P[i * 3 + 1] / H; if (y > 0.74 && y < 0.85) { if (part[i * 2] === 1) T1.push(i); else if (part[i * 2] === 5) T2.push(i); } }
     const N0 = N.slice(), blend = (to, from) => { for (const i of to) { let x = 0, y = 0, z = 0, s = 0, best = 1; for (const j of from) { const dx = P[i * 3] - P[j * 3], dy = P[i * 3 + 1] - P[j * 3 + 1], dz = P[i * 3 + 2] - P[j * 3 + 2], d = Math.sqrt(dx * dx + dy * dy + dz * dz); if (d > 0.045) continue; if (N0[i * 3] * N0[j * 3] + N0[i * 3 + 1] * N0[j * 3 + 1] + N0[i * 3 + 2] * N0[j * 3 + 2] < 0.1) continue; best = Math.min(best, d); const w = 1 - d / 0.045; x += N0[j * 3] * w; y += N0[j * 3 + 1] * w; z += N0[j * 3 + 2] * w; s += w; } if (!s) continue; const k = 0.75 * smooth(0.045, 0.008, best); x = lerp(N0[i * 3], x / s, k); y = lerp(N0[i * 3 + 1], y / s, k); z = lerp(N0[i * 3 + 2], z / s, k); const l = Math.hypot(x, y, z) || 1; N[i * 3] = x / l; N[i * 3 + 1] = y / l; N[i * 3 + 2] = z / l; } }; blend(T1, T2); blend(T2, T1);
+    { // two more joints in each hand, so it can close on the board: the fingers and the thumb
+      const W = rig.J.wrist, hk = (r.build && r.build.hand) || 1, all = BN.map((b) => rig.B[b]), at = {};
+      for (const e of ['L', 'R']) for (const [k, y, z] of [['fg', 0.047, 0], ['tm', 0.013, 0.016]]) { const b = new T.Bone(); b.position.set(0, -y * hk * H, z * hk * H); rig.B['ha' + e].add(b); rig.B[k + e] = b; at[k + e] = all.length; all.push(b); }
+      for (let i = 0; i < n; i++) { const q = piece[top(i)]; if (!q.b.ha || q.b.el || q.hi > W) continue; const e = P[i * 3] > 0 ? 'L' : 'R', y = (W - P[i * 3 + 1] / H) / hk, tm = q.hi > W - 0.025, w = tm ? smooth(0.008, 0.024, y) : smooth(0.041, 0.055, y); SI[i * 4 + 1] = at[(tm ? 'tm' : 'fg') + e]; SW[i * 4] = 1 - w; SW[i * 4 + 1] = w; SW[i * 4 + 2] = SW[i * 4 + 3] = 0; }
+      const old = rig.mesh.skeleton; rig.g.updateMatrixWorld(true); rig.mesh.bind(new T.Skeleton(all), new T.Matrix4()); old.dispose();
+    }
     g.setAttribute('part', new T.BufferAttribute(part, 2)); return { rig, hem };
   }
 
   // ---------- small tools ----------
-  const V = () => new T.Vector3(), QN = () => new T.Quaternion(), X = new T.Vector3(1, 0, 0), Y = new T.Vector3(0, 1, 0), Zz = new T.Vector3(0, 0, 1), M = new T.Matrix4(), QI = QN(), qa = QN(), qb = QN(), qc = QN(), a1 = V(), a2 = V(), a3 = V(), a4 = V(), a5 = V(), a6 = V(), b1 = V(), b2 = V(), b3 = V(), V0 = V();
+  const V = () => new T.Vector3(), QN = () => new T.Quaternion(), X = new T.Vector3(1, 0, 0), Y = new T.Vector3(0, 1, 0), Zz = new T.Vector3(0, 0, 1), M = new T.Matrix4(), QI = QN(), qa = QN(), qb = QN(), qc = QN(), qd = QN(), a1 = V(), a2 = V(), a3 = V(), a4 = V(), a5 = V(), a6 = V(), b1 = V(), b2 = V(), b3 = V(), V0 = V();
   const basis = (q, x, y, z) => q.setFromRotationMatrix(M.makeBasis(x, y, z)), rot = (q, ax, a) => q.setFromAxisAngle(ax, a), ease = (r, dt) => 1 - Math.exp(-r * dt);
   const hash = (i) => { const s = Math.sin(i * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); }, wander = (t, k) => { t += k * 37.7; const i = Math.floor(t), f = t - i, u = f * f * (3 - 2 * f); return lerp(hash(i + k * 91), hash(i + 1 + k * 91), u) * 2 - 1; }; // -1..1, never repeats
   const euler = (q, x, y, z) => { rot(q, Y, y); rot(qc, X, x); q.multiply(qc); rot(qc, Zz, z); return q.multiply(qc); };
@@ -192,6 +198,7 @@
     ex: 'slow', ey: 'slow', ez: 'slow', gx: 'slow', gy: 'slow', gz: 'slow', kf: 'trunk', kb: 'trunk', roll: 'board', trim: 'board', fw: 'slow', bw: 'slow', shf: 'arm', shb: 'arm' }, CK = Object.keys(CH);
   const LASH = 1.78, NL = 16; // the leash: how long, and how many points
   const F = 0, K = 1; // the front limb and the back one
+  const TURN = { elbow: 14, wrist: 16 }; // radians a second, at most, for a free arm
 
   // how high the water is here for somebody at this height: the floor of the barrel if they're in it, or the top of the wave if they're out on it
   const pq = [0, 0, 0]; function sheet(W, t, x, s, y) {
@@ -204,14 +211,14 @@
     constructor(scene, kit, q) {
       this.scene = scene; this.q = q == null ? 2 : q; this.R = new T.Group(); scene.add(this.R); this.c = {}; this.v = {}; this.p = {}; for (const k of CK) this.c[k] = this.v[k] = this.p[k] = 0; this.t = 0; this.down = 0; this.G = 1;
       this.J = {}; for (const k of ['pel', 'wst', 'nek', 'hed']) this.J[k] = V(); for (const k of ['hi', 'kn', 'an', 'sh', 'el', 'ha']) this.J[k] = [V(), V()]; // where every joint is, in the board's space
-      this.hp = V(); this.hq = QN(); this.sq = QN(); this.cq = QN(); this.nq = QN(); this.feet = [V(), V()]; this.fq = [QN(), QN()]; this.poleL = [V(), V()]; this.poleA = [V(), V()]; this.hand = [V(), V()]; this.look = V().set(1, 0, 0); this.lk = V().set(1, 0, 0); this.hold = [V(), V()]; this.flat = [0, 0]; this.stand = 0; this.H0 = [V(), V()];
+      this.hp = V(); this.hq = QN(); this.sq = QN(); this.cq = QN(); this.nq = QN(); this.feet = [V(), V()]; this.fq = [QN(), QN()]; this.poleL = [V(), V()]; this.poleA = [V(), V()]; this.hand = [V(), V()]; this.close = [{ q: QN(), fg: 0, tm: 0 }, { q: QN(), fg: 0, tm: 0 }]; this.tw = [0, 0]; this.split = [0, 0]; this.hr = [QN(), QN()]; this.pv = [V(), V()]; this.look = V().set(1, 0, 0); this.lk = V().set(1, 0, 0); this.hold = [V(), V()]; this.h0 = [V(), V()]; this.fl0 = [0, 0]; this.pop0 = 9; this.flat = [0, 0]; this.stand = 0; this.H0 = [V(), V()];
       this.bodyM = SF.propMat({ hero: true, rim: 0.8 }); this.boardM = SF.propMat({ hero: true, rim: 0.5 }); this.cordM = SF.propMat({ hero: true, rim: 0.3 });
       this.leash(); this.wear(kit); this.reset();
     }
     wear(k) {
       if (this.rig) { this.R.remove(this.rig.g); this.rig.dispose(); this.R.remove(this.board); this.board.geometry.dispose(); }
       const r = SF.RIDERS[k.r] || SF.RIDERS[0], o = SF.OUTFITS[k.o] || SF.OUTFITS[0], b = SF.BOARDS[k.b] || SF.BOARDS[0], det = this.q > 0 ? 2 : 1, vest = r.hair.style === 'pony' || r.hair.style === 'bun';
-      const { rig, hem } = person(Object.assign({ vest }, r), o, det, this.bodyM); this.rig = rig; this.G = r.stance || 1; rig.mesh.frustumCulled = false; this.R.add(rig.g); this.u = r.h / 1.75;
+      const { rig, hem } = person(Object.assign({ vest }, r), o, det, this.bodyM); this.rig = rig; this.hk = (r.build && r.build.hand) || 1; this.G = r.stance || 1; rig.mesh.frustumCulled = false; this.R.add(rig.g); this.u = r.h / 1.75;
       const uni = { uA: c3(o.a), uB: c3(o.b), uC: c3(o.c), uSkin: c3(r.skin), uS: v4(...hem), uH: v4(o.cut || 1, o.suit === 'spring' ? 2 : 1, 0, r.h), uMus: f1(r.mus) };
       if (!this.dressed) { dress(this.bodyM, BODY, uni); } else for (const n in uni) this.bodyM.uniforms[n].value.copy ? this.bodyM.uniforms[n].value.copy(uni[n].value) : (this.bodyM.uniforms[n].value = uni[n].value);
       const g = plank(b, det), bu = { uA: c3(b.a), uB: c3(b.b), uC: c3(b.c), uB1: v4(b.l / 2, b.art, 0, 0) }; if (!this.dressed) dress(this.boardM, PLANK, bu); else for (const n in bu) this.boardM.uniforms[n].value.copy(bu[n].value); this.dressed = true;
@@ -222,7 +229,7 @@
       const zb = -this.S.L + 0.315, zf = zb + 0.76 * this.u; this.spot = [V().set(zf, this.S.deck(zf) + this.l.an + 0.002, -0.048), V().set(zb, this.S.deck(zb) + this.l.an + 0.009, -0.045)]; this.mid = lerp(zb, zf, 0.47); this.deck = this.S.deck(0);
       this.rope = null; if (this.down) this.reset();
     }
-    reset() { this.down = 0; this.body = null; this.first = 1; this.rv = 0; this.was = ''; this.gw = [0, 0]; this.stroke = 0; this.rope = null; this.com = 0; this.sink = 0; this.lf = null; this.m0 = this.m1 = null; this.pr = null; this.stand = 0; this.board.quaternion.identity(); this.board.position.set(0, 0, 0); }
+    reset() { this.pop0 = 9; for (let i = 0; i < 2; i++) { this.hr[i].on = this.hr[i].w0 = this.split[i] = 0; this.pv[i].set(0, 0, 0); } this.down = 0; this.body = null; this.first = 1; this.rv = 0; this.was = ''; this.gw = [0, 0]; this.stroke = 0; this.rope = null; this.com = 0; this.sink = 0; this.lf = null; this.m0 = this.m1 = null; this.pr = null; this.stand = 0; this.board.quaternion.identity(); this.board.position.set(0, 0, 0); }
 
     // ---- what each number should be, for each thing you can be doing ----
     // lying on the board: hands on the rails and a look back, or long strokes
@@ -248,7 +255,9 @@
       at(key([0, -0.335 * u], [0.12, -0.34 * u], [0.24, -0.40 * u], [0.36, -0.36 * u], [0.5, -0.20]), 'hx'); at(key([0, 0.118 * u + d], [0.12, 0.17 * u + d], [0.24, 0.42 * u + d], [0.36, 0.56 * u], [0.48, 0.46 * u], [0.6, 0.48 * u]), 'hh'); at(key([0, 0], [0.3, 0], [0.45, -0.05]), 'hz');
       at(key([0, PI / 2], [0.24, 1.50], [0.36, 1.22], [0.48, 0.85]), 'py'); at(key([0, 1.5], [0.12, 1.46], [0.24, 1.78], [0.36, 1.30], [0.48, 0.78]), 'pp'); at(key([0, 0]), 'pr'); at(key([0, -0.30], [0.12, -0.40], [0.24, 0.02], [0.36, 0.34], [0.5, 0.30]), 'sx'); at(key([0, -0.36], [0.12, -0.42], [0.24, 0.0], [0.36, 0.26], [0.5, 0.22]), 'cx'); at(key([0, 0]), 'sy'); at(key([0, 0]), 'cy'); at(key([0, 0]), 'lean'); at(key([0, 0]), 'tilt'); at(key([0, 0]), 'roll'); at(key([0, -0.02], [0.3, -0.05]), 'trim');
       // hands flat on the deck by the ribs until the feet are under
-      const off = [smooth(0.36, 0.44, t), smooth(0.40, 0.48, t)]; p.fw = 1 - off[0]; p.bw = 1 - off[1]; for (const s of [F, K]) { const sg = s ? 1 : -1; this.hold[s].set(0.055 * u, d + 0.036, sg * 0.185); this.flat[s] = lerp(1, 0, off[s]); a4.set(-0.75, 0.25, sg * 0.6); this.poleA[s].lerp(a4, 1 - off[s]); }
+      const off = [smooth(0.36, 0.44, t), smooth(0.40, 0.48, t)]; p.fw = 1 - off[0]; p.bw = 1 - off[1]; for (const s of [F, K]) { const sg = s ? 1 : -1; // from wherever each was in its stroke, over the rail and down, not in one frame
+        if (S.tm < this.pop0) { this.h0[s].copy(this.hold[s]); this.fl0[s] = this.flat[s]; } const on = smooth(0, 0.13, t); this.hold[s].copy(this.h0[s]).lerp(a4.set(0.055 * u, d + 0.036, sg * 0.185), on); this.hold[s].y += Math.sin(on * PI) * 0.5 * this.h0[s].distanceTo(a4) * 0.5; this.flat[s] = lerp(this.fl0[s], 1, on) * (1 - off[s]); a4.set(-0.75, 0.25, sg * 0.6); this.poleA[s].lerp(a4, (1 - off[s]) * lerp(0.25, 1, on)); }
+      this.pop0 = S.tm;
       const A = this.spot, f0 = [[0, -1.17 * u, d + 0.10, -0.062], [0.16, -1.08 * u, d + 0.13, -0.05], [0.27, -0.70 * u, d + 0.24, 0.01], [0.36, -0.16 * u, d + 0.20, 0.0], [0.43, A[F].x, A[F].y, A[F].z]], b0 = [[0, -1.17 * u, d + 0.10, 0.062], [0.15, -1.06 * u, d + 0.12, 0.06], [0.28, -0.80 * u, d + 0.20, 0.05], [0.38, A[K].x, A[K].y, A[K].z]];
       this.stand = smooth(0.22, 0.42, t); this.feet[F].copy(line(t, f0)); this.feet[K].copy(line(t, b0)); for (const s of [F, K]) { const sg = s ? 1 : -1; this.plant(s, qa); a1.set(0, 0, -1); a2.set(0.58, -0.80, 0).normalize(); a3.crossVectors(a1, a2); basis(qb, a1, a2, a3); this.fq[s].copy(qb).slerp(qa, smooth(0.10, s ? 0.36 : 0.40, t)); a4.set(0.35, -1, sg * 0.3).lerp(a5.set(1, 0.1, 0.35 + (s ? 0.35 : 0)), smooth(0.05, 0.28, t)).normalize(); this.poleL[s].lerp(a4, 1 - smooth(0.36, 0.52, t)); }
       if (t < 0.5) this.look.lerp(a4.set(1, 0.05, 0), 1 - smooth(0.3, 0.5, t));
@@ -314,7 +323,18 @@
       for (const s of [F, K]) { this.feet[s].copy(this.spot[s]); this.plant(s, this.fq[s]); const a = s ? p.kb : p.kf; this.poleL[s].set(Math.sin(a), 0.15, Math.cos(a)); this.poleA[s].set(...(s ? be : fe)).normalize(); this.flat[s] += (0 - this.flat[s]) * ease(12, dt); } this.stand = 1;
     }
     // where a hand holds the board
-    rail(g, out) { const S = this.S, w = S.half(this.mid / S.L), m = this.mid + 0.02, y = S.deck(m) - 0.025; if (g === 'Nose') return out.set(S.L - 0.13, S.deck(S.L - 0.13) - 0.01, 0.02); if (g === 'Tail') return out.set(-S.L + 0.02, S.deck(-S.L + 0.02) - 0.01, 0.01); return out.set(m + (g === 'Stalefish' ? -0.10 : g === 'Melon' ? 0.02 : g === 'Mute' ? 0.06 : -0.04), y, g === 'Stalefish' || g === 'Melon' ? -w - 0.015 : w + 0.015); }
+    rail(g, out, face) {
+      const S = this.S, toe = g === 'Stalefish' || g === 'Melon' ? -1 : 1, m = g === 'Nose' ? S.L - 0.16 : g === 'Tail' ? 0.12 - S.L : this.mid + (g === 'Stalefish' ? -0.08 : g === 'Melon' ? 0.04 : g === 'Mute' ? 0.08 : -0.02), z = m / S.L;
+      if (face) face.set((S.half(z - 0.02) - S.half(z + 0.02)) / (0.04 * S.L), 0, toe).normalize(); return out.set(m, S.rise(z) + RAIL * S.thick(z), toe * S.half(z));
+    }
+    // the hand over the rail: palm against the edge, fingers under the board, thumb on the deck. It turns with the arm that reaches down, so the wrist never has to
+    grip(s) {
+      const S = this.S, k = this.hk * this.u * 1.75, c = this.close[s]; this.rail(this.lastG, a1, a2); const z = a1.x / S.L, y = S.rise(z);
+      a3.subVectors(a1, this.J.sh[s]).normalize(); a3.addScaledVector(a2, -a3.dot(a2)).multiplyScalar(0.8); a3.y -= 0.8; a3.normalize(); // the way the fingers point before they bend
+      a1.addScaledVector(a2, 0.0122 * k).addScaledVector(a3, (y - 0.006 * k - a1.y) / a3.y - 0.047 * k);
+      c.tm = PI / 2 - 0.2 - Math.asin(clamp((a1.y + 0.013 * k * a3.y - y - 0.8 * S.thick(z) - 0.006 * k) / (0.038 * k), -0.4, 0.8)); c.fg = 1.42;
+      a4.copy(a2).multiplyScalar(s ? -1 : 1); a5.copy(a3).negate(); a6.crossVectors(a4, a5); basis(c.q, a4, a5, a6); this.hand[s].lerp(a1, smooth(0, 1, this.gw[s]));
+    }
 
     // S: the run; at: where the board is (SF.where, smoothed by the view)
     update(S, dt, at, view) {
@@ -345,13 +365,30 @@
       // arms trail behind a body that turns quickly
       const J = this.J; if (!this.pr) this.pr = this.R.quaternion.clone(); qa.copy(this.pr).invert().multiply(this.R.quaternion); this.pr.copy(this.R.quaternion); if (this.G < 0) qa.set(qa.x, -qa.y, -qa.z, qa.w); const turn = 2 * Math.acos(clamp(Math.abs(qa.w), 0, 1)); if (turn < 0.5 && !this.first) { qa.invert(); a1.set(c.fx, c.fy, c.fz); a2.copy(a1).applyQuaternion(qa).sub(a1); a3.set(c.bx, c.by, c.bz); a4.copy(a3).applyQuaternion(qa).sub(a3); const w = 0.7 * this.stand; c.fx += a2.x * w; c.fy += a2.y * w; c.fz += a2.z * w; c.bx += a4.x * w; c.by += a4.y * w; c.bz += a4.z * w; }
       rot(qb, X, c.lean * 0.62); rot(qc, Zz, -c.tilt); qb.multiply(qc); a1.set(c.fx, c.fy, c.fz).applyQuaternion(qb).add(J.sh[F]).lerp(this.hold[F], c.fw); this.hand[F].copy(a1); a1.set(c.bx, c.by, c.bz).applyQuaternion(qb).add(J.sh[K]).lerp(this.hold[K], c.bw); this.hand[K].copy(a1);
-      const g = S.mode === 'air' ? S.grab : '', by = g === 'Mute' || g === 'Melon' || g === 'Nose' ? F : K; if (g) this.lastG = g; for (const s of [F, K]) { this.gw[s] = clamp(this.gw[s] + dt * (g && by === s ? 6.5 : -7), 0, 1); if (this.gw[s] > 0) { this.rail(this.lastG, a1); this.hand[s].lerp(a1, smooth(0, 1, this.gw[s])); if (this.lastG === 'Stalefish' && s === K) this.poleA[s].lerp(a2.set(-0.7, 0.2, -0.8), this.gw[s]).normalize(); } }
+      const g = S.mode === 'air' ? S.grab : '', by = g === 'Mute' || g === 'Melon' || g === 'Nose' ? F : K; if (g) this.lastG = g; for (const s of [F, K]) { this.gw[s] = clamp(this.gw[s] + dt * (g && by === s ? 6.5 : -7), 0, 1); if (this.gw[s] > 0) { this.grip(s); if (this.lastG === 'Stalefish' && s === K) this.poleA[s].lerp(a2.set(-0.7, 0.2, -0.8), this.gw[s]).normalize(); this.fold(s); } }
     }
     // the hips go no further from a planted foot than the leg is long
     legsReach() { if (this.stand < 0.99) return; const L = (this.l.th + this.l.sn) * 0.985; for (let i = 0; i < 2; i++) for (const s of [F, K]) { a1.copy(this.off.hi); if (s) a1.x = -a1.x; a1.applyQuaternion(this.hq).add(this.hp); a2.subVectors(this.feet[s], a1); const d = a2.length(); if (d > L) this.hp.addScaledVector(a2, (d - L) / d); } }
     trunk() { const J = this.J, o = this.off; J.pel.copy(this.hp); qa.copy(this.hq); J.wst.copy(o.spine).applyQuaternion(qa).add(this.hp); qa.multiply(this.sq); J.wst.add(a1.copy(o.chest).applyQuaternion(qa)); qa.multiply(this.cq); this.chq = (this.chq || QN()).copy(qa); const shr = [this.c.shf, this.c.shb]; for (const s of [F, K]) { a1.copy(o.sh); a1.y += clamp(shr[s], 0, 0.04); if (s) a1.x = -a1.x; J.sh[s].copy(a1).applyQuaternion(qa).add(J.wst); } J.nek.copy(o.neck).applyQuaternion(qa).add(J.wst); }
 
+    // a grab the arm can't quite reach: bend the back and drop the hips until it can, whoever is riding and whatever the board
+    fold(s) {
+      const J = this.J, L = (this.l.ua + this.l.fa) * 0.97, to = this.hand[s]; let bent = 0;
+      for (let i = 0; i < 6; i++) {
+        a3.subVectors(to, J.sh[s]); const d = a3.length(), miss = d - L; if (miss < 0.002) return; a3.multiplyScalar(1 / d);
+        a4.subVectors(J.sh[s], J.pel); const r = a4.length(), ang = Math.min(miss * 0.6 / r, 0.5 - bent); bent += ang; a4.cross(a3); const k = a4.length();
+        if (k > 1e-4 && ang > 0) { qb.setFromAxisAngle(a4.multiplyScalar(1 / k), ang); qa.copy(this.hq).invert().multiply(qb).multiply(this.hq); this.sq.premultiply(qa); }
+        this.hp.addScaledVector(a3, miss * 0.6); this.legsReach(); this.trunk();
+      }
+    }
+
     // from hips, spine, hands and feet to bones. g: 1 as it is, -1 in the mirror
+    // an elbow swings round the line from shoulder to hand only so fast. With the arm nearly straight, the side it bends to can swap in one frame, and the whole forearm would flip
+    elbow(s, C) {
+      const P = this.poleA[s], v = this.pv[s]; a1.subVectors(this.hand[s], this.J.sh[s]); if (a1.lengthSq() < 1e-6) return; a1.normalize(); a2.copy(P).addScaledVector(a1, -P.dot(a1)); if (a2.lengthSq() < 1e-8) a2.set(0, 0, 0); else a2.normalize();
+      if (v.lengthSq() > 0.1) { a3.copy(v).applyQuaternion(C); a3.addScaledVector(a1, -a3.dot(a1)); if (a3.lengthSq() > 1e-4) { a3.normalize(); if (!a2.lengthSq()) a2.copy(a3); const a = Math.atan2(a4.crossVectors(a3, a2).dot(a1), a3.dot(a2)), m = TURN.elbow * (this.mdt || 1 / 60); if (Math.abs(a) > m) a2.copy(a3).applyAxisAngle(a1, a > 0 ? m : -m); P.copy(a2); } }
+      if (a2.lengthSq()) v.copy(a2).applyQuaternion(qc.copy(C).invert());
+    }
     solve(g, loose) {
       const J = this.J, B = this.rig.B, l = this.l, set = (b, q) => { if (g > 0) b.quaternion.copy(q); else b.quaternion.set(q.x, -q.y, -q.z, q.w); }, arm = g > 0 ? ['L', 'R'] : ['R', 'L'];
       B.hips.position.set(this.hp.x * g, this.hp.y, this.hp.z); set(B.hips, this.hq); set(B.spine, this.sq); set(B.chest, this.cq); const C = this.chq;
@@ -361,8 +398,14 @@
       for (const s of [F, K]) {
         const n = arm[s], sg = s ? -1 : 1;
         // arm. A hand just out of reach takes the shoulder with it
-        const bend = limb(J.sh[s], this.hand[s], this.poleA[s], l.ua, l.fa, 1, 2.55, qa); J.el[s].copy(mid); J.ha[s].copy(end); qb.copy(C).invert().multiply(qa); set(B['sh' + n], qb); B['el' + n].rotation.set(-bend, 0, 0); rot(qc, X, -bend); qa.multiply(qc); // qa: the forearm
-        if (this.flat[s] > 0.01) { a1.set(0, sg, 0); a2.set(-1, 0.10, 0).normalize(); a3.crossVectors(a1, a2).normalize(); a1.crossVectors(a2, a3); basis(qb, a1, a2, a3); qc.copy(qa).invert().multiply(qb); if (qc.w < 0) qc.set(-qc.x, -qc.y, -qc.z, -qc.w); qb.identity().slerp(qc, this.flat[s]); } else rot(qb, Y, -sg * 0.35); set(B['ha' + n], qb);
+        this.elbow(s, C); const bend = limb(J.sh[s], this.hand[s], this.poleA[s], l.ua, l.fa, 1, 2.55, qa); J.el[s].copy(mid); J.ha[s].copy(end); qb.copy(C).invert().multiply(qa); set(B['sh' + n], qb); B['el' + n].rotation.set(-bend, 0, 0); rot(qc, X, -bend); qa.multiply(qc); // qa: the forearm
+        if (this.flat[s] > 0.01) { a1.set(0, sg, 0); a2.set(-1, 0.10, 0).normalize(); a3.crossVectors(a1, a2).normalize(); a1.crossVectors(a2, a3); basis(qb, a1, a2, a3); qc.copy(qa).invert().multiply(qb); if (qc.w < 0) qc.set(-qc.x, -qc.y, -qc.z, -qc.w); qb.identity().slerp(qc, this.flat[s]); } else rot(qb, Y, -sg * 0.35);
+        // closing, the hand turns to the board as the grip comes on. Opening, or free, it forgets the board and turns back to rest, and only so fast
+        const w = smooth(0, 1, this.gw[s]), c = this.close[s], hr = this.hr[s], h = this.mdt || 1 / 60, shut = this.gw[s] > 0 && this.gw[s] >= hr.w0; hr.w0 = this.gw[s];
+        if (shut) { qc.copy(qa).invert().multiply(c.q); qb.slerp(qc, w); } else if (hr.on) { const a = hr.angleTo(qb), m = TURN.wrist * h; if (a > m) qb.copy(qc.copy(hr).slerp(qb, m / a)); }
+        hr.copy(qb); hr.on = 1; const k = this.split[s] = shut ? w : Math.max(w, this.split[s] - 4 * h);
+        if (k > 0) { let tw = 2 * Math.atan2(qb.y, qb.w); if (tw > PI) tw -= TAU; else if (tw < -PI) tw += TAU; this.tw[s] = tw; tw *= k / 2; rot(qd, Y, -tw); qb.premultiply(qd); rot(qd, X, -bend); rot(qc, Y, tw); set(B['el' + n], qd.multiply(qc)); } // half of the twist happens along the forearm, as in a real one
+        set(B['ha' + n], qb); rot(qc, Zz, -sg * c.fg * w); set(B['fg' + n], qc); rot(qc, Zz, -sg * c.tm * w); set(B['tm' + n], qc);
         // leg. If the shin has to come too far over the foot, the heel lifts
         a1.copy(this.off.hi); a1.x *= sg; J.hi[s].copy(a1).applyQuaternion(this.hq).add(this.hp); const Fq = this.fq[s]; a4.copy(this.feet[s]); let kb = limb(J.hi[s], a4, this.poleL[s], l.th, l.sn, -1, 2.62, qa), al = 0;
         if (!loose && this.stand > 0.5) { for (let i = 0; i < 3; i++) { b1.set(0, 0, 1).applyQuaternion(Fq); b2.set(0, 1, 0).applyQuaternion(Fq); a5.subVectors(mid, end); const fwd = Math.atan2(a5.dot(b1), a5.dot(b2)); al = clamp(al + (fwd - 0.62 - al) * 0.8, 0, 0.95); if (al < 0.01) break; const r = l.an * 0.92, b = 0.128 * this.u; a4.copy(this.feet[s]).addScaledVector(b1, b * (1 - Math.cos(al)) + r * Math.sin(al)).addScaledVector(b2, b * Math.sin(al) - r * (1 - Math.cos(al))); kb = limb(J.hi[s], a4, this.poleL[s], l.th, l.sn, -1, 2.62, qa); } }
@@ -416,7 +459,7 @@
       this.down = 1; this.board.updateMatrixWorld(true);
     }
     tumble(S, dt, view) {
-      const b = this.body; if (!b) return; const P = b.P, v = b.v, Q = b.Q, D = S.W.dir, u = this.u, G = this.G; b.t += dt; const t = b.t, tw = view && view.t != null ? view.t : S.t, n0 = b.n, o0 = b.o;
+      const b = this.body; if (!b) return; const P = b.P, v = b.v, Q = b.Q, D = S.W.dir, u = this.u, G = this.G; b.t += dt; for (let i = 0; i < 2; i++) this.gw[i] = Math.max(0, this.gw[i] - 7 * dt); const t = b.t, tw = view && view.t != null ? view.t : S.t, n0 = b.n, o0 = b.o;
       // the water here: flat enough to be a tilted plane under the body. It starts as the face you were on
       const mx = (P[6] + P[45] * 0.5 + P[48] * 0.5) / 2, mz = (P[8] + P[47] * 0.5 + P[50] * 0.5) / 2, H = (x, z) => sheet(S.W, tw, -z, -D * x, P[7]), h0 = H(mx, mz), gx = clamp((H(mx + 0.6, mz) - H(mx - 0.6, mz)) / 1.2, -0.7, 0.7), gz = clamp((H(mx, mz + 0.6) - H(mx, mz - 0.6)) / 1.2, -0.4, 0.4), k0 = smooth(0.10, 0.85, t), ny = Math.max(0.35, n0.y), s0 = o0.y - ((mx - o0.x) * n0.x + (mz - o0.z) * n0.z) / ny;
       const w0 = lerp(clamp(s0, -0.3, 5), h0, k0), wx = lerp(clamp(-n0.x / ny, -2, 2), gx, k0), wz = lerp(clamp(-n0.z / ny, -1, 1), gz, k0); if (b.first) { b.w = [w0, wx, wz]; b.first = 0; } else { const k = ease(t < 0.9 ? 12 : 6, dt); b.w[0] += (w0 - b.w[0]) * k; b.w[1] += (wx - b.w[1]) * k; b.w[2] += (wz - b.w[2]) * k; } const [Y0, WX, WZ] = b.w; this.wy = Y0 + (P[48] - mx) * WX + (P[50] - mz) * WZ;

@@ -20,6 +20,13 @@ export default {
   toSave: async t => { await heap(t); await score(t, 7000); await end(t); }, saves: ['melon-merge:best'], saved: () => localStorage['melon-merge:best'],
 
   rules: {
+    'the line that says how to drop shows whole, in English and Spanish': async t => {
+      for (const lang of ['en', 'es']) {
+        await t.eval(l => localStorage.setItem('lang:v1', l), lang); await t.load(true); await t.press('#play'); await t.run(300);
+        const h = await t.eval(() => { const e = document.querySelector('#hint'), b = e.getBoundingClientRect(); return { text: e.textContent, cut: e.scrollWidth - e.clientWidth, off: Math.round(Math.max(-b.left, b.right - innerWidth)) }; });
+        t.check(/soltar$/.test(h.text) === (lang === 'es') && /drop$/.test(h.text) === (lang === 'en'), `the hint in “${lang}”: ${h.text}`); t.check(h.cut <= 0 && h.off <= 0, `“${h.text}” is cut off by ${h.cut} px, ${h.off} px past the screen`);
+      }
+    },
     'two alike join into the next one, and score': async t => {
       await t.press('#play'); await drop(t, 200, 1); await t.run(1500); await drop(t, 200, 2); await t.run(1500); t.same(await t.eval(() => [__mm.G.sim.score, __mm.G.sim.count()]), [0, 2], 'score and fruit after two that differ');
       await drop(t, 60, 1); await t.run(1200); await t.eval(() => { const S = __mm.G.sim, [a, b] = S.bodies; a.x = 100; b.x = 420; a.vx = b.vx = S.bodies[2].vx = 0; S.bodies[2].x = 134.5; }); await t.run(1000);
@@ -43,6 +50,7 @@ export default {
     },
   },
   breaks: [
+    { name: 'the hint is held to one line', find: 'text-align:center;text-wrap:balance;pointer-events:none;', put: 'white-space:nowrap;overflow:hidden;pointer-events:none;', test: 'the line that says how to drop shows whole, in English and Spanish', size: 'phone' },
     { name: 'joining gives nothing', find: 'S.score+=SCORES[k+1];', put: '', test: 'two alike join into the next one, and score' },
     { name: 'any two fruit join', find: 'if(S.noMerge||A.stage!==B.stage)continue;', put: '', test: 'two alike join into the next one, and score' },
     { name: 'watermelons do not burst', find: 'if(k>=11){', put: 'if(k>=11)return null;if(k>=12){', test: 'two watermelons burst for 200' },

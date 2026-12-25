@@ -1093,7 +1093,6 @@ Hamra Street
 Al Azraq|Azraq
 Zarqa River
 Ras al Abyad
-Honghu
 Hongshan
 Baiyin
 Baishan
@@ -1211,7 +1210,3 @@ Brownlee Reservoir
 Pink Cliffs
 Redstone Arsenal
 Red Rock Crossing
-
-[drop]
-
-[show]

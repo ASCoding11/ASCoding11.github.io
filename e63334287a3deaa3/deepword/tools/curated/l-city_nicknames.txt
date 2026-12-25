@@ -1299,7 +1299,6 @@ Capital of Africa
 Sheger
 Haven of Peace
 Bongo
-Skies|Kontuthu Ziyathunqa
 Cape of Storms
 Banana City
 Snor City
@@ -1759,6 +1758,3 @@ Rzeszów
 Sialkot
 Jonava
 Zoetermeer
-
-[show]
-# A better name to show for an answer: answer|Shown Name

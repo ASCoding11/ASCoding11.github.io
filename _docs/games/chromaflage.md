@@ -77,6 +77,28 @@ Every pattern is drawn on a canvas by the `P` painters (damask and striped wallp
 tatami, shoji and fusuma, rugs, portraits, landscapes and modern paintings, and so on), from a fixed seed so all
 players get the same map. Every room must keep a ceiling.
 
+**Loading and speed (December 2026):** the menu is up before any map is. What must not break:
+
+- **Maps are built a step at a time.** The `build…` functions and `Builder.finish` are generators, and each `yield` is a
+  place to stop. `prepare(i)` starts a map, `work(ms)` (from `step`) carries on with it, `whenReady(i, fn)` calls back
+  when it is built and `loadMap(i)` puts it up now, finishing whatever is left at once. Every `r()` call, box and object
+  comes in the same order as before; keep it that way (no `yield` may decide anything). A practice button pressed early
+  says "Getting the map ready…" and starts when it is. `warm` draws a new map's meshes into a tiny off-screen picture, a few at a time,
+  before it is shown. The menu's bodies are then made one a picture (`startAttract`).
+- **Shadows** (see SHADOWS in the code): a map's shadows are drawn once and kept in their own picture; each shadow
+  redraw only puts back the places where bodies were (`mend`) and draws the bodies and their gear again. Set
+  `still.ok = false` if anything changes in the map's shadows or the sun. It leans on how three.js r128 draws shadows.
+  A browser without WebGL 2 draws everything every time, as before.
+- **Lamps out of reach are skipped** by a one-line change to three.js's light shader at load. They added nothing to the
+  pixel, so what hiders and seekers see is the same; check the change if three.js is ever updated.
+- **Time:** `frame` counts up to 0.15 s a picture and `step` works through it in steps of at most 0.05 s (`tick`), so
+  the game keeps its speed down to about 7 pictures a second (it used to slow down under 20). Positions are still sent
+  at most once a picture.
+- **A paused practice game stops drawing** after a few pictures (half a second, and once effects are over). `fresh()`
+  asks for more; call it after changing anything that can be seen while paused. `autores.js` is held then, and while a
+  map is being built, so that neither makes it lower the resolution.
+- Shader error checks are on only on localhost.
+
 **Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
 a game. Online play never pauses. While paused in practice `now()` stands still, so the clock on screen does too.
 
@@ -92,7 +114,7 @@ places and fairness between players on different settings depend on them), and c
 and `spots` before and after. There are two levels: full, and a lighter one with fewer rings and flat fronts for
 Fast; a computer whose resolution `autores.js` had to drop below 55% gets the lighter shapes from its next map on
 (`chroma-light` in localStorage, cleared by choosing Pretty). Shadows are drawn again every other frame
-(`shadowTick`). The seeker's goggles, belt of paint tins and blaster are one shared set per body shape (`gearOf`),
+(`shadowTick`; only the bodies, see Loading and speed below). The seeker's goggles, belt of paint tins and blaster are one shared set per body shape (`gearOf`),
 and `Avatar.gun` stays the point shots leave from. To add a map, write a `build…` function and add it to `MAPS`,
 then check it the way the existing ones were checked: every spawn, the seeker start and every bot `spot` free and
 reachable from the seeker start, a ceiling and a floor everywhere, no ray escaping the shell, and no solid furniture

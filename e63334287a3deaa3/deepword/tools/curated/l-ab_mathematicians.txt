@@ -115,8 +115,6 @@ Zu Chongzhi
 Danica McKellar
 Ulugh Beg
 
-[deep]
-
 [add]
 # Answers the bank took before the December 2026 rebuild that its new data lost, put back by hand.
 Sebastian Münster|Sebastian Munster
@@ -367,3 +365,22 @@ Hasan-i Sabbah
 Henry Adams
 Sima Qian
 Juana Inés de la Cruz
+johann kuhnau
+james turrell
+august ludwig von schlozer
+theodore ii palaiologos
+keto losaberidze
+sophistic works of antiphon
+p d ouspensky
+epicharmus of cos
+michael glykas
+al yaqubi
+al busiri
+william pogue
+alfred korzybski
+francesco algarotti
+alexius meinong
+maine de biran
+ion of chios
+johannes tinctoris
+cebes

@@ -74,17 +74,13 @@
     'Connecting…': 'Conectando…', 'Finding a race…': 'Buscando una carrera…',
     'You': 'Tú', 'You ({n})': 'Tú ({n})', 'READY': 'LISTO', 'Start race': 'Empezar carrera', 'Not ready': 'No estoy listo', 'Starting…': 'Empezando…',
     '{n} already has that seat.': '{n} ya tiene ese lugar.', 'Someone else grabbed that seat first. Pick another.': 'Alguien tomó ese lugar antes. Elige otro.',
-    'Invite link copied. Friends open it and enter the code to join.': 'Invitación copiada. Tus amigos la abren y ponen el código para unirse.',
+    'Invite link copied. Friends open it to join.': 'Invitación copiada. Tus amigos la abren y entran.',
     'You were invited to room ss-{c}. Press Play in room to join.': 'Te invitaron a la sala ss-{c}. Toca Jugar en la sala para entrar.',
     // errors
     "Couldn't reach the game database. If you're on a school or work network it may be blocking it; try another network, or play Practice.": 'No se pudo conectar con la base de datos del juego. Si estás en la red de la escuela o del trabajo, puede que esté bloqueada; prueba otra red o juega una práctica.',
     'Could not reach the game server. Check your connection, or play Practice.': 'No se pudo conectar con el servidor del juego. Revisa tu conexión o juega una práctica.',
     'Still signing in…': 'Todavía iniciando sesión…',
     'Signing in to the game server timed out. Check your connection, or play Practice.': 'El inicio de sesión en el servidor tardó demasiado. Revisa tu conexión o juega una práctica.',
-    // the same three in Quizstream, which has no practice
-    "Couldn't reach the game database. If you're on a school or work network it may be blocking it; try another network.": 'No se pudo conectar con la base de datos del juego. Si estás en la red de la escuela o del trabajo, puede que esté bloqueada; prueba otra red.',
-    'Could not reach the game server. Check your connection.': 'No se pudo conectar con el servidor del juego. Revisa tu conexión.',
-    'Signing in to the game server timed out. Check your connection.': 'El inicio de sesión en el servidor tardó demasiado. Revisa tu conexión.',
     'Sign-in failed: {e}': 'No se pudo iniciar sesión: {e}',
     'That room is full ({n} drivers). Try another code.': 'Esa sala está llena ({n} pilotos). Prueba otro código.',
     "Couldn't read the lobbies ({e}).": 'No se pudieron leer las salas ({e}).',
@@ -177,7 +173,7 @@
     'tyre: Hard': 'Duro', 'tyre: Medium': 'Medio', 'tyre: Soft': 'Blando', 'tyre: H': 'D', 'tyre: M': 'M', 'tyre: S': 'B',   // 'Hard' alone is the bots' level, 'S' alone a key
     'PIT LANE': 'CALLE DE BOXES', 'Your crew has the car until the pit exit': 'Tu equipo lleva el auto hasta la salida de boxes',
     'Pit stop {t} s · {c} tyres on': 'Parada de {t} s · neumático {c} puesto', 'Back on the track: the car is yours': 'De vuelta en la pista: el auto es tuyo',
-    'Getting the session ready…': 'Preparando la sesión…',
+    'Getting the session ready…': 'Preparando la sesión…', 'Getting the circuit ready…': 'Preparando el circuito…',
     'JUMP START': 'SALIDA EN FALSO', '+{n} s: wait for the lights to go out': '+{n} s: espera a que se apaguen las luces', 'Reaction {t} s': 'Reacción: {t} s',
     'Last chance to stop: boxing at the end of this lap': 'Última oportunidad de parar: entras a boxes al final de esta vuelta',
     '+{n} s: no pit stop for a second kind of tyre': '+{n} s: no paraste a poner otro tipo de neumático',

@@ -108,11 +108,6 @@ air cushion vehicle
 cycle rickshaw
 ice resurfacer
 
-[lure]
-
-[deep]
-# Hand-written answers that are deep in this prompt (see the list file).
-
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
 hansom cab
@@ -123,3 +118,16 @@ sedan chair
 dragon boat
 road train
 soapbox car
+
+[drop]
+lowrider
+drillship
+supercar
+minibus
+bobsled
+stagecoach
+minesweeper
+icebreaker
+fireboat
+tiltrotor
+sidewheeler

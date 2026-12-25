@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Code map</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<!-- The viewer (assets/) is Understand-Anything's, built from its source: see LICENSE.txt here and _docs/site/code-map.md.
+     It may load only its own files and Google's fonts, and may not contact any other site. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>body{margin:0;background:#0a0a0a;color:#e8e4dc}#wait{font:16px/1.5 system-ui,sans-serif;padding:32px 24px;margin:0}</style>
+</head>
+<body>
+<div id="root"></div>
+<p id="wait">Opening the map…</p>
+<script>
+// The map is sealed to the admin key (map.txt), so this page can't open it: the admin page does, once both codes are
+// in, and hands it over here. The viewer then starts, and reads the map from memory where it would have fetched it.
+(function(){
+  var wait=document.getElementById('wait'),started=false,own=window.fetch.bind(window);
+  if(window.parent===window){wait.textContent='This map opens on the admin page, in the Code map tab.';return}
+  addEventListener('message',function(e){
+    if(started||e.source!==window.parent||e.origin!==location.origin||!e.data||!e.data.codemap)return;
+    started=true;
+    var map=e.data.codemap,files={'knowledge-graph.json':map,'config.json':{outputLanguage:'en',autoUpdate:false}};
+    window.fetch=function(u,o){
+      var m=/([\w-]+\.json)(?:[?#]|$)/.exec(String(u&&u.url||u));
+      if(!m)return own(u,o);
+      var f=files[m[1]];
+      return Promise.resolve(f?new Response(JSON.stringify(f),{headers:{'Content-Type':'application/json'}}):new Response('',{status:404}));
+    };
+    CSS_FILES.forEach(function(h){var l=document.createElement('link');l.rel='stylesheet';l.href=h;document.head.appendChild(l)});
+    var s=document.createElement('script');s.type='module';s.src=APP;
+    s.onload=function(){wait.remove()};s.onerror=function(){wait.textContent='The map viewer didn\'t load. Reload the page.'};
+    document.body.appendChild(s);
+  });
+  var CSS_FILES=['./assets/xyflow-BZV40eAE.css','./assets/index-CqdMaOzk.css'],APP='./assets/index-oPVPIS3D.js';
+  window.parent.postMessage({codemap:'ready'},location.origin);
+})();
+</script>
+</body>
+</html>

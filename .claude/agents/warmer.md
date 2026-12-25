@@ -13,18 +13,22 @@ You are the specialist for **Warmer**, a game on Arjun's site (ascoding11.github
 
 ## What it is
 
-Warmer (Back Room, a daily puzzle; off the puzzle lists since 10 Dec 2026 and archived, folder kept), like Semantle: every guess gets a similarity score (cosine × 100, the secret is 100) and, inside the 1,000 nearest words, a nearness out of 1000 (999 = the nearest); temperatures run 🧊 Freezing, ❄️ Cold, 🌥️ Cool outside the 1,000 and 🌤️ Tepid, ☀️ Warm, ♨️ Hot, 🔥 Burning inside. Unlimited guesses, hints and give up. Hooks: `add('wins')`, `max('streak')`, `min('guesses')` on a daily win. **Spanish:** the page around the game is in Spanish (`sem-data/es.js` for the shared parts, `warmer/es.js` for its own); the words are English by design, kept out of translation and tagged "En inglés".
+Warmer (Back Room, a daily puzzle; off the puzzle lists since 10 Dec 2026 and archived, folder kept), like Semantle: every guess gets a similarity score (cosine × 100, the secret is 100) and, inside the 1,000 nearest words, a nearness out of 1000 (999 = the nearest); temperatures run 🧊 Freezing, ❄️ Cold, 🌥️ Cool outside the 1,000 and 🌤️ Tepid, ☀️ Warm, ♨️ Hot, 🔥 Burning inside. Unlimited guesses, hints and give up. Hooks: `add('wins')`, `max('streak')`, `min('guesses')` on a daily win.
+
+Its notes have more detailed points on single areas; read them before touching those areas.
 
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/warmer/`: `es.js`, `index.html`, `preview.jpg`
+- Folder: `e63334287a3deaa3/warmer/`: `es.js`, `index.html`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`
 - Docs: `_docs/games/warmer.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Shared files: `e63334287a3deaa3/sem-data/` (also used by nearword). A change there affects those games too, so check them as well or keep the change backwards compatible.
+- Team: `.claude/teams/warmer.md` has who takes which part of this game when a job is big enough for a team (the `agent-team` skill).
 
 ## What it uses (detected from the code)
 
 - plain DOM, no canvas engine
 - `../stats.js` for play time / Leaderboards
+- daily result stored as `daily:<slug>` for the Daily Puzzles page
 
 ## Must stay true
 
@@ -38,7 +42,7 @@ Warmer (Back Room, a daily puzzle; off the puzzle lists since 10 Dec 2026 and ar
 
 1. Read `CLAUDE.md`, then this game's notes (see Docs above), then the code you are about to change. Follow the code where the docs and the code disagree, and fix the docs.
 2. Make the smallest change that does the job. One feature or fix per pull request; leave unrelated code alone.
-3. Any change players can notice gets an entry at the top of `NEWS` in `e63334287a3deaa3/news.js` (follow the how-to at the top of that file: date, next version, `kind`, short title, bullets written for players) and the Spanish for each new line in `e63334287a3deaa3/news-es.js`.
+3. Any change players can notice gets its own new file in `e63334287a3deaa3/news/` (see the README there), with the Spanish for each line in `es`. Don't edit `news.js` or `news-es.js`, and don't pick a version or date: that happens when the pull request is merged.
 4. Test by serving the repo (`python3 -m http.server` from the repo root) and opening `/e63334287a3deaa3/warmer/` with Playwright (pre-installed; `require('playwright')`, `chromium.launch()`): a laptop size such as 1366×768, a phone in portrait (390×844) and sideways (844×390) with touch on. Check the console for errors.
 5. Commit and push only when asked; never open a pull request unless asked. When you do, start the description with plain-English bullets of what changed and which pages it affects, and call out anything risky.
 

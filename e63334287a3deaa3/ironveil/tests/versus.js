@@ -89,6 +89,15 @@ let failed = 0; const check = (ok, what) => { console.log((ok ? '  ok   ' : '  F
   const foe = await all(() => MO.actions.nades.filter((n) => n.on).map((n) => n.foe)); check(foe[1][0] === true && foe[2][0] === false, 'a thrown grenade appears for everyone: the other side\'s for B, his own side\'s for C');
   await b.evaluate(() => window.__mo.step(120)); await c.evaluate(() => window.__mo.step(120)); await sleep(500);
   const gb = await hurts(b), gc = await hurts(c); check(gb.length === 1 && gb[0] > 60 && gb[0] < 100 && !gc.length, 'at 2.6 m it hurts the other side (' + (gb[0] || 0) + ') and not the thrower\'s own');
+  // --- and it comes to rest in one place for everybody, though the thrower's screen draws 60 pictures a second and the other's 144 (or 30): down the lane, and against whatever stands to the side
+  const rest = []; await all(() => { for (const n of MO.actions.nades) if (n.on) { n.on = false; n.g.visible = false; } });      // (the last one is still lying on A's page)
+  for (const d of [[0.3137, 3.6471, -12.7133], [12.4177, 2.9042, -3.3381], [-11.2719, 4.1313, 5.9014]]) {
+    const run = (p, fps) => p.evaluate((f) => { const n = MO.actions.nades.find((q) => q.on); if (!n) return null; n.t = 99; for (let t = 0; t < 5; t += 1 / f) MO.actions.update(1 / f); n.on = false; n.g.visible = false; return [n.p.x, n.p.y, n.p.z]; }, fps);
+    await a.evaluate((d) => { const n = MO.actions.launch(0.1234, 1.6171, 67.4321, d[0], d[1], d[2], 3.2, false); MO.emit('nade', n); n.t = 99; }, d);
+    const there = (p) => p.waitForFunction(() => { const n = MO.actions.nades.find((q) => q.on); if (n) n.t = 99; return !!n; }, null, { timeout: 8000, polling: 50 }).catch(() => {}); await Promise.all([there(b), there(c)]);
+    const at = [await run(a, 60), await run(b, 144), await run(c, 30)]; rest.push(at.every(Boolean) ? +Math.max(...at.slice(1).map((q) => Math.hypot(q[0] - at[0][0], q[1] - at[0][1], q[2] - at[0][2]))).toFixed(3) : null); await sleep(1600);
+  }
+  check(rest.every((d) => d !== null && d < 0.02), 'a grenade comes to rest in the same place on every player\'s screen: ' + rest.join(', ') + ' m apart');
   // --- the rifle butt from behind
   await hold(b, 0, 60, 0); await sleep(4500); await hurts(b); await free(a);
   await a.evaluate(() => { MO.player.pos.set(0, 0, 61.3); MO.player.yaw = 0; MO.player.pitch = 0; window.__mo.step(20); MO.input.meleeP = true; window.__mo.step(30); }); await sleep(2000); await b.evaluate(() => window.__mo.step(3));

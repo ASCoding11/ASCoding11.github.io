@@ -285,3 +285,6 @@ Pink Oxheart tomato
 Gold Rush tomato
 Amish Gold tomato
 Black Ethiopian tomato
+
+[drop]
+for the best and for the onion

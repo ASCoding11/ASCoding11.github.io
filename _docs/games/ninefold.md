@@ -60,7 +60,8 @@ in the page's language with `T()` and marked `data-noi18n`, so they never flash 
 - **Leaderboard:** stats.js's Leaderboard button is put in a hidden `#lbHold` (`data-board-in` on its script tag),
   and the trophy in the top bar presses it, so nothing sits on the board or the number pad (before this, stats.js's
   button went at the end of `<main>` and, in the side-by-side layout, pushed most of the board off the screen). The
-  trophy only shows once stats.js has made its button.
+  trophy only shows once stats.js has made its button. The same row, with the Ranked | Unranked switch, shows at
+  the end of Statistics and goes back when it closes.
 - **Pause, finishing a line, finishing the puzzle:** the clock pill (or P) pauses: the numbers are hidden, the clock
   stops and the board shows Paused and Resume. Filling a row, column or box so it holds nine different numbers sends
   a quick wash of colour along it from the cell just filled (`celebrate()`; an inset shadow, so the picked cell

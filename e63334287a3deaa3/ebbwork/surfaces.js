@@ -58,7 +58,7 @@ var MAKE='precision highp float;precision highp int;varying vec2 vUv;\n'+
 'void main(){gl_FragColor=vec4(S(vUv),1.0);}',
   // the second step: how the surface leans, from the heights either side
   LEAN='precision highp float;uniform sampler2D tH;uniform float uN;varying vec2 vUv;void main(){float e=1.0/uN;vec3 c=texture2D(tH,vUv).rgb;float x=texture2D(tH,vUv+vec2(e,0.0)).r-texture2D(tH,vUv-vec2(e,0.0)).r,y=texture2D(tH,vUv+vec2(0.0,e)).r-texture2D(tH,vUv-vec2(0.0,e)).r;float k=uN/512.0*1.25;gl_FragColor=vec4(clamp(vec4(0.5-x*k,0.5-y*k,c.g,c.b),0.0,1.0));}';
-var rt=null,hr=null,made=0,next=NL,mk=null,rdr=null;
+var rt=null,hr=null,made=0,next=NL,mk=null,rdr=null,asked=false;
 // n: 512 on High, 256 on Low. The pictures are drawn one at a time (work) while the menu is up, and whatever is left is
 // drawn when a job starts (finish). They are only drawn again if High is chosen after Low.
 function init(renderer,low){rdr=renderer;var n=low?256:512,k;if(rt&&rt.width>=n)return;if(rt)rt.dispose();if(hr)hr.dispose();
@@ -66,14 +66,17 @@ function init(renderer,low){rdr=renderer;var n=low?256:512,k;if(rt&&rt.width>=n)
   hr=new THREE.WebGLRenderTarget(n,n,{type:THREE.HalfFloatType,depthBuffer:false,stencilBuffer:false,wrapS:THREE.RepeatWrapping,wrapT:THREE.RepeatWrapping,minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter});
   if(!mk){mk={s:new THREE.Scene(),c:new THREE.OrthographicCamera(-1,1,1,-1,0,1),m:[],q:new THREE.Mesh(new THREE.PlaneGeometry(2,2))};mk.s.add(mk.q);var vs='varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.0,1.0);}';
     for(k=0;k<NL;k++)mk.m.push(new THREE.ShaderMaterial({defines:{LN:k},vertexShader:vs,fragmentShader:MAKE,depthTest:false,depthWrite:false}));
-    mk.l=new THREE.ShaderMaterial({uniforms:{tH:{value:null},uN:{value:n}},vertexShader:vs,fragmentShader:LEAN,depthTest:false,depthWrite:false});
-    mk.m.concat(mk.l).forEach(function(m){mk.q.material=m;renderer.compile(mk.s,mk.c)})}   // the driver can get on with these while the menu is read
+    mk.l=new THREE.ShaderMaterial({uniforms:{tH:{value:null},uN:{value:n}},vertexShader:vs,fragmentShader:LEAN,depthTest:false,depthWrite:false})}
   mk.l.uniforms.uN.value=n;mk.l.uniforms.tH.value=hr.texture;next=0;U.tS.value=t;made=n}
 function one(){var k=next++,old=rdr.getRenderTarget();mk.q.material=mk.m[k];rdr.setRenderTarget(hr);rdr.render(mk.s,mk.c);
   if(k===NL-1)rt.texture.generateMipmaps=true;   // the smaller copies are made once, after the last picture
   mk.q.material=mk.l;rdr.setRenderTarget(rt,k);rdr.render(mk.s,mk.c);rdr.setRenderTarget(old);
   if(next>=NL&&hr){hr.dispose();hr=null}}
-function work(){if(next<NL)one()}
+// The same work without waiting for the graphics card. ask: have it make the programs, side by side. work: draw one picture
+// if its programs are there. 2: drew one, 1: the programs are not there yet, 0: every picture is drawn
+function able(m){var p=rdr.properties.get(m).currentProgram;return !p||p.isReady()}
+function ask(){asked=true;mk.m.concat(mk.l).forEach(function(m){mk.q.material=m;rdr.compile(mk.s,mk.c)})}
+function work(){if(next>=NL)return 0;if(!asked)ask();if(!able(mk.m[next])||!able(mk.l))return 1;one();return 2}
 function finish(){while(next<NL)one()}
 
 // ---------------------------------------------------------------- the site: ground, flood line, corners and ground types
@@ -92,11 +95,21 @@ function newSite(w,cols,pats){var S=w.S,W=w.W,H=w.H,n=S.n,i,k;site.w=w;site.data
   tide();ground();tick(9)}
 // the highest the water has stood, carried half a metre into the walls beside it
 function tide(){var w=site.w,S=w.S,n=S.n,L=site.line,ch=false,i;for(i=0;i<n;i++)if(!S.solid[i]&&S.d[i]>0.02){var y=S.g[i]+S.bar[i]+S.d[i];if(y>L[i]+0.012){L[i]=y;ch=true}}return ch}
+// a kind of ground, as the shader reads it: with 0.25 added when the eight cells round it are the same kind
+var KIND=[];(function(){for(var k=0;k<32;k++)KIND.push(THREE.DataUtils.toHalfFloat((k>>1)+(k&1)*0.25))})();
+function same(T,W,H,x,z){var t=T[z*W+x];for(var b=z>0?z-1:0;b<=z+1&&b<H;b++)for(var a=x>0?x-1:0;a<=x+1&&a<W;a++)if(T[b*W+a]!==t)return 0;return 1}
 function ground(){var w=site.w,S=w.S,h=THREE.DataUtils.toHalfFloat,D=site.data,W=w.W,H=w.H,L=site.line,x,z;
   for(z=0;z<H;z++)for(x=0;x<W;x++){var i=z*W+x,g=S.g[i],y=L[i];if(y<-50){for(var b=-2;b<=2;b++)for(var a=-2;a<=2;a++){var X=x+a,Z=z+b;if(X<0||Z<0||X>=W||Z>=H)continue;var q=L[Z*W+X];if(q>y)y=q}}
-    D[i*4]=h(g);D[i*4+1]=h(y<-50?g-0.6:y);D[i*4+3]=h(w.type[i])}
+    D[i*4]=h(g);D[i*4+1]=h(y<-50?g-0.6:y);D[i*4+3]=KIND[w.type[i]*2+same(w.type,W,H,x,z)]}
   site.tex.needsUpdate=true}
 function tick(dt){site.t+=dt;if(!site.w||site.t<0.8)return;site.t=0;if(tide())ground()}
+
+// ---------------------------------------------------------------- the sun's shadow
+// Read at the same five points as three.js reads it, but with their turn worked out once instead of ten sines and cosines
+// for every dot on the screen, and not read at all on a face turned away from the light, which gets none of it either way.
+(function(){var C=THREE.ShaderChunk,k,a,r,t=[];for(k=0;k<5;k++){a=k*2.399963229728653;r=Math.sqrt((k+0.5)/5);t.push('texture(shadowMap,vec3(shadowCoord.xy+tu_*'+(Math.cos(a)*r).toFixed(8)+'+tv_*'+(Math.sin(a)*r).toFixed(8)+',shadowCoord.z))')}
+  C.shadowmap_pars_fragment=C.shadowmap_pars_fragment.replace(/float phi = interleavedGradientNoise\( gl_FragCoord\.xy \) \* PI2;\s*shadow = \([\s\S]*?\) \* 0\.2;/,'float phi=interleavedGradientNoise(gl_FragCoord.xy)*PI2,co_=cos(phi),si_=sin(phi);vec2 tu_=vec2(co_,si_)*radius,tv_=vec2(-si_,co_)*radius;shadow=('+t.join('+')+')*0.2;');
+  C.lights_fragment_begin=C.lights_fragment_begin.replace(/\( directLight\.visible && receiveShadow \) \? getShadow\( directionalShadowMap/,'( directLight.visible && receiveShadow && dot( geometryNormal, directLight.direction ) > 0.0 ) ? getShadow( directionalShadowMap')})();
 
 // ---------------------------------------------------------------- one material for every solid thing
 // Lit by three's own Lambert model (sun, sky, shadows, the torch), with the picture's bumps, tints and shine added.
@@ -114,7 +127,8 @@ var VDEF='attribute float aL;varying float vL;varying vec2 vUvS;varying vec3 vWs
     'if(La>3.5&&La<4.5)glo_=0.10;if(La>18.5)glo_=La>19.5?1.3:0.55;c_*=li_;\n',
   // the foot of a wall, and how high the flood came
   FSITE='vec2 su_=vWs.xz/uSite.xy;vec2 so_=step(vec2(-0.01),su_)*step(su_,vec2(1.01));float in_=so_.x*so_.y;vec4 st_=texture2D(tSite,su_);float hg_=vWs.y-st_.r;'+
-    'if(in_>0.5){vec4 nz_=texture(tS,vec3(vec2(vWs.x+vWs.z,vWs.y)*0.33,5.0));float ln_=st_.g+0.05*(nz_.a-0.4);float up_=1.0-abs(normalize((vec4(vNormal,0.0)*viewMatrix).xyz).y);'+
+    // more than half a metre up and 69 cm over the flood line, none of this shows, so it is not worked out
+    'if(in_>0.5&&(hg_<0.5||vWs.y-st_.g<0.69)){vec4 nz_=texture(tS,vec3(vec2(vWs.x+vWs.z,vWs.y)*0.33,5.0));float ln_=st_.g+0.05*(nz_.a-0.4);float up_=1.0-abs(normalize((vec4(vNormal,0.0)*viewMatrix).xyz).y);'+
     'c_*=mix(1.0,0.62+0.38*smoothstep(-0.05,0.5,hg_),up_);float mu_=smoothstep(ln_+0.035,ln_-0.01,vWs.y);c_=mix(c_,c_*vec3(0.62,0.55,0.44)+uMud*0.12,mu_*0.75*(0.8+0.4*nz_.a));'+
     'c_=mix(c_,uMud,smoothstep(0.03,0.0,abs(vWs.y-ln_+0.012))*0.35*nz_.b*2.0);float dw_=smoothstep(ln_+0.30+0.35*nz_.a,ln_,vWs.y)*(1.0-mu_);c_*=1.0-0.16*dw_;glo_=max(glo_,mu_*0.22);}\n',
   FEND='diffuseColor.rgb=c_;\n',
@@ -141,8 +155,9 @@ function earth(G){var m=new THREE.MeshLambertMaterial({vertexColors:true});m.use
       'float ht_(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}\n#include <common>')
     .replace('#include <color_fragment>','#include <color_fragment>\nvec2 pw_=vWp.xz,su_=pw_/uSite.xy;bool in_=su_.x>=0.0&&su_.y>=0.0&&su_.x<=1.0&&su_.y<=1.0;vec3 g_=texture2D(tN,pw_*0.43).rgb;float big_=texture2D(tN,pw_*0.071+0.3).b;'+
       'vec3 c_=diffuseColor.rgb;float P_=vPat,La=8.0,sc_=0.55,ao_=1.0,ln_=-99.0;int ty_=-1;'+
-      'if(in_){vec4 st_=texture2D(tSite,su_);ao_=st_.b;ln_=st_.g;ivec2 mx_=ivec2(uSite.zw)-1;ivec2 a_=clamp(ivec2(floor(pw_/'+CS.toFixed(2)+')),ivec2(0),mx_);vec2 wv_=(texture2D(tN,pw_*0.9).rg-0.5)*0.36+(texture2D(tN,pw_*3.7).gr-0.5)*0.16;ivec2 b_=clamp(ivec2(floor((pw_+wv_)/'+CS.toFixed(2)+')),ivec2(0),mx_);'+
-        'int t0_=int(texelFetch(tSite,a_,0).a+0.5),t1_=int(texelFetch(tSite,b_,0).a+0.5);bool s0_=t0_==0||t0_==2||t0_==5||t0_>=7&&t0_!=9,s1_=t1_==0||t1_==2||t1_==5||t1_>=7&&t1_!=9;ty_=(s0_||s1_)?t1_:t0_;ty_=clamp(ty_,0,10);c_=uTC[ty_]*(1.0-vDug);P_=uTP[ty_];La=GL_[ty_];sc_=GS_[ty_];if(ty_==9)P_=0.0;}'+
+      'if(in_){vec4 st_=texture2D(tSite,su_);ao_=st_.b;ln_=st_.g;ivec2 mx_=ivec2(uSite.zw)-1;ivec2 a_=clamp(ivec2(floor(pw_/'+CS.toFixed(2)+')),ivec2(0),mx_);float k0_=texelFetch(tSite,a_,0).a;int t0_=int(k0_+0.5),t1_=t0_;'+
+        // the line only wanders where two kinds meet: a cell whose neighbours are all its own kind is marked with a quarter
+        'if(k0_-float(t0_)<0.1){vec2 wv_=(texture2D(tN,pw_*0.9).rg-0.5)*0.36+(texture2D(tN,pw_*3.7).gr-0.5)*0.16;t1_=int(texelFetch(tSite,clamp(ivec2(floor((pw_+wv_)/'+CS.toFixed(2)+')),ivec2(0),mx_),0).a+0.5);}bool s0_=t0_==0||t0_==2||t0_==5||t0_>=7&&t0_!=9,s1_=t1_==0||t1_==2||t1_==5||t1_>=7&&t1_!=9;ty_=(s0_||s1_)?t1_:t0_;ty_=clamp(ty_,0,10);c_=uTC[ty_]*(1.0-vDug);P_=uTP[ty_];La=GL_[ty_];sc_=GS_[ty_];if(ty_==9)P_=0.0;}'+
       'else{float lu_=dot(c_,vec3(0.33));La=lu_>0.7?12.0:c_.g>c_.r*1.08?6.0:8.0;sc_=La>11.0?0.35:0.6;}'+
       // slabs: each one shifted, toned and tilted a little on its own; a joint between them
       'vec2 uv_=pw_*sc_,dx_=dFdx(uv_),dy_=dFdy(uv_);float j_=0.0;vec2 bv_=vec2(0.0);if(P_>0.02){vec2 q_=pw_/P_,f_=fract(q_)-0.5,id_=floor(q_);vec2 e_=abs(f_);float ed_=(0.5-max(e_.x,e_.y))*P_;float h_=ht_(id_),h2_=ht_(id_+7.3);uv_+=vec2(h_,h2_)*7.0;'+
@@ -161,7 +176,7 @@ function earth(G){var m=new THREE.MeshLambertMaterial({vertexColors:true});m.use
     .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nif(uHiS>0.5){normal=normalize(normal+(viewMatrix*vec4(lean_.x,0.0,lean_.y,0.0)).xyz*0.85*(1.0-0.55*wetg_*step(0.5,float(ty_))));}')
     .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n'+
       // wet ground takes in the sky at a low angle: hard ground more than grass
-      '{vec3 vd_=normalize(vViewPosition);float fr_=pow(1.0-max(dot(normal,vd_),0.0),4.0);vec3 rw_=(vec4(reflect(-vd_,normal),0.0)*viewMatrix).xyz;totalEmissiveRadiance+=mix(uHorC,uZenC,clamp(rw_.y*1.4,0.0,1.0))*(0.03+0.5*fr_)*wetg_*(1.0-uw_)*(ty_==0?0.12:ty_==2?0.3:0.62)*ao_;}'+
+      'if(wetg_>0.0){vec3 vd_=normalize(vViewPosition);float fr_=pow(1.0-max(dot(normal,vd_),0.0),4.0);vec3 rw_=(vec4(reflect(-vd_,normal),0.0)*viewMatrix).xyz;totalEmissiveRadiance+=mix(uHorC,uZenC,clamp(rw_.y*1.4,0.0,1.0))*(0.03+0.5*fr_)*wetg_*(1.0-uw_)*(ty_==0?0.12:ty_==2?0.3:0.62)*ao_;}'+
       // caustics: sunlight focused by the ripples into a moving net of bright lines on the bottom of shallow water
       'if(uHi>0.5&&vWd>0.004&&vWd<0.3){vec2 cp_=vWp.xz*1.25;float c1_=texture2D(tN,cp_*0.61+vec2(uT*0.031,uT*0.019)).b;float c2_=texture2D(tN,cp_*0.73-vec2(uT*0.023,-uT*0.029)+0.5).b;'+
       'float ca_=pow(max(0.0,1.0-abs(c1_-c2_)*3.2),6.0);totalEmissiveRadiance+=uSunC*uDay*ca_*0.55*smoothstep(0.004,0.03,vWd)*exp(-vWd*11.0);}')};
@@ -211,7 +226,7 @@ function pane(clip){var m=new THREE.MeshLambertMaterial({vertexColors:true});if(
 // Sprays of leaves on flat cards: four pictures in one (0 a branch of broad leaves, 1 a clipped hedge, 2 fern and nettle,
 // 3 grass standing up). Grey, so each card is tinted by its own colour.
 var leafT=null;
-function leafTex(){if(leafT)return leafT;var N=256,c=document.createElement('canvas');c.width=c.height=N*2;var x=c.getContext('2d'),r=(function(a){return function(){a=(a*16807)%2147483647;return a/2147483647}})(4711),k,j;
+function leafTex(){if(leafT)return leafT;var N=256,c=document.createElement('canvas');c.width=c.height=N*2;var x=c.getContext('2d',{willReadFrequently:true}),r=(function(a){return function(){a=(a*16807)%2147483647;return a/2147483647}})(4711),k,j;
   function leaf(px,py,an,l,w,v){x.save();x.translate(px,py);x.rotate(an);var g=x.createLinearGradient(0,-w,0,w);g.addColorStop(0,'rgb('+v*0.80+','+v*0.80+','+v*0.80+')');g.addColorStop(0.49,'rgb('+v+','+v+','+v+')');g.addColorStop(0.51,'rgb('+v*0.9+','+v*0.9+','+v*0.9+')');g.addColorStop(1,'rgb('+v*0.72+','+v*0.72+','+v*0.72+')');x.fillStyle=g;
     x.beginPath();x.moveTo(0,0);x.quadraticCurveTo(l*0.35,-w*1.25,l,0);x.quadraticCurveTo(l*0.35,w*1.25,0,0);x.fill();x.strokeStyle='rgba(255,255,255,0.35)';x.lineWidth=1;x.beginPath();x.moveTo(0,0);x.lineTo(l*0.95,0);x.stroke();x.restore()}
   function tile(tx,ty,f){x.save();x.beginPath();x.rect(tx*N,ty*N,N,N);x.clip();x.translate(tx*N,ty*N);f();x.restore()}
@@ -231,5 +246,5 @@ function leaf(clip,aa){var m=new THREE.MeshLambertMaterial({vertexColors:true,ma
       .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n{vec3 sv_=(viewMatrix*vec4(uSunD,0.0)).xyz;float tr_=pow(max(dot(normalize(-vViewPosition),sv_),0.0),3.0);totalEmissiveRadiance+=diffuseColor.rgb*uSunC*tr_*0.30;}')};
   m.customProgramCacheKey=function(){return'ewleaf'};return m}
 
-return{LAY:LAY,U:U,sky:sky,init:init,work:work,finish:finish,site:newSite,tick:tick,ground:function(){if(site.w)ground()},skin:skin,earth:earth,pane:pane,leaf:leaf,leafTex:leafTex,wire:wire,BASE:BASE,MAKE:MAKE,get size(){return made},get rt(){return rt},get map(){return site},lean:FDEF};
+return{LAY:LAY,U:U,sky:sky,init:init,ask:ask,work:work,finish:finish,site:newSite,tick:tick,ground:function(){if(site.w)ground()},skin:skin,earth:earth,pane:pane,leaf:leaf,leafTex:leafTex,wire:wire,BASE:BASE,MAKE:MAKE,get size(){return made},get rt(){return rt},get map(){return site},lean:FDEF};
 })();

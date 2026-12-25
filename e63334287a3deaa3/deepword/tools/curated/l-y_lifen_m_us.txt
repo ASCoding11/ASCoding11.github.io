@@ -54,3 +54,6 @@ Dodge Neon
 Chrysler PT Cruiser
 Chevy Bel Air
 Cadillac Escalade
+
+[drop]
+isuzu panther

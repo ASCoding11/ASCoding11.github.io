@@ -56,12 +56,9 @@ Barefoot running
 Cross country running
 Orienteering on foot
 Rogaining
-Adventure racing
 Obstacle course racing
 Spartan race
 Tough Mudder
-Steeplechase
-3000 metres steeplechase
 100 metres|100m dash|100 meter dash
 60 metres
 300 metres
@@ -172,12 +169,10 @@ Belly dance
 Polka
 Folk dance
 Morris dancing
-Sword dance
 Haka
 Cheerleading
 Dance team
 Drill team
-Color guard
 Floor exercise
 Aerobic gymnastics
 Freerunning
@@ -309,16 +304,12 @@ Long distance walking
 Pilgrimage walking
 Speed walking
 Mall walking
-Skin diving
-Wheelbarrow racing
 Mountain marathon
 Desert marathon
 Ultra trail
 Trail ultra
 Fastest known time
 Speed hiking
-Fastpacking
-Coasteering
 Double dutch
 Skipping
 Finger pulling|fingerhakeln
@@ -405,13 +396,10 @@ Bökh wrestling|bokh wrestling
 Tegumi
 Okinawan wrestling
 Torite
-Kudo
-Nippon kempo
 Taido
 Seido juku
 Shidokan
 Kyokushin knockdown
-Daido juku
 Seishin kai
 Shinkyokushin
 Wadokai
@@ -715,8 +703,6 @@ Running jump
 Hop step and jump
 Long distance walk
 Ultrawalking
-Thru hiking
-Section hiking
 Day hiking
 Summit hiking
 Hill climbing
@@ -760,3 +746,8 @@ Alcatraz swim
 Catalina Channel swim
 Cook Strait swim
 Polar bear swim
+
+[drop]
+variable weight apnea
+no limits apnea
+ultraman

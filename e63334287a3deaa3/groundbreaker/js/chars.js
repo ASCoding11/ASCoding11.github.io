@@ -25,7 +25,7 @@
 
   // ------------------------------------------------------------------ who is who (made by tools/people, one file each)
   var BODIES = {
-    ines: { fem: true, hero: true }, marisol: { fem: true, hero: true }, dot: { fem: true }, olu: {}, hush: {}, ruth: { fem: true }, fire: {}, townA: { fem: true }, townB: {}, townC: {}, townD: { fem: true }
+    rafa: { hero: true, build: true }, marisol: { fem: true, hero: true }, dot: { fem: true }, olu: {}, hush: {}, ruth: { fem: true }, fire: {}, townA: { fem: true }, townB: {}, townC: {}, townD: { fem: true }
   };
   var KINDS = {}; Object.keys(BODIES).forEach(function (k) { KINDS[k] = [k]; });
 
@@ -53,9 +53,9 @@
     function prog(n, a, b) { seen[n] = a; if (b) totals[n] = b; var x = 0, y = 0; for (var k in totals) { x += Math.min(seen[k] || 0, totals[k]); y += totals[k]; } if (onProgress) onProgress(y ? x / y : 1); }
     if (!libs) { totals.anim = 8.4e5; libs = C.decoder()
       .then(function () { return A.load('assets/anim/', ANIM_VERSION, function (a, b) { prog('anim', a, b); }); }).then(setupLib); }
-    names = (names || []).filter(function (n) { return BODIES[n]; }); names.forEach(function (n) { if (!TEMPLATES[n]) totals[n] = 2.6e5; });
-    jobs = libs.then(function () { return Promise.all(names.map(function (n) { return waits[n] || (waits[n] = loadGLB(n, prog).then(function (g) { return template(n, g); })); })); });
-    return jobs.then(function () { C.info.loaded = true; if (GB.Poses && !GB.Poses.ready && TEMPLATES.ines) GB.Poses.bake(TEMPLATES.ines); return C; });
+    names = (names || []).filter(function (n) { return BODIES[n]; }); names.forEach(function (n) { if (!TEMPLATES[n] && !BODIES[n].build) totals[n] = 2.6e5; });
+    jobs = libs.then(function () { return Promise.all(names.map(function (n) { return waits[n] || (waits[n] = BODIES[n].build ? made(n) : loadGLB(n, prog).then(function (g) { return template(n, g); })); })); });
+    return jobs.then(function () { C.info.loaded = true; if (GB.Poses && !GB.Poses.ready && TEMPLATES.rafa) GB.Poses.bake(TEMPLATES.rafa); return C; });
   };
   C.template = function (n) { return TEMPLATES[n]; };
 
@@ -79,6 +79,12 @@
     });
     TEMPLATES[name] = root;
     return Promise.all(jobs.map(halve));
+  }
+
+  // the lead is not loaded but built (lead.js)
+  function made(name) {
+    var root = GB.Lead.build(GB.R.q && GB.R.q.small); root.traverse(function (o) { if (!o.isMesh) return; var L = /^LOD(\d)/.exec(o.name); o.castShadow = o.receiveShadow = true; o.userData.lods = L ? [0, +(L[1] === '1'), +(L[1] === '2')] : [1, 0, 0]; o.geometry.boundingSphere = new T.Sphere(new T.Vector3(0, 0.9, 0), 1.5); o.boundingSphere = o.geometry.boundingSphere.clone(); });
+    TEMPLATES[name] = root; return Promise.resolve();
   }
 
   // ------------------------------------------------------------------ bone helpers
@@ -296,7 +302,7 @@
     blindFire: { dur: 1, hold: true, proc: 'blind', in: 0.15 },
     swim: { dur: 1.3, loop: true, hold: true, proc: 'swim', in: 0.2 },
     brake: { dur: 0.55, clip: 'brake', c1: 0.7, mask: 'upper', keepWeapon: true },
-    // Ines on her feet (tools/moves/bake.js). go: when the wind-up ends and the fist starts, so the blow itself is quick however long
+    // Rafa on his feet (tools/moves/bake.js). go: when the wind-up ends and the fist starts, so the blow itself is quick however long
     // it was wound up. step: the clip takes a stride of its own, so the feet go where it puts them. soft: walking off ends it
     right: { dur: 0.62, hit: [0.1, 0.18], go: 0.055, clip: 'cross2', c0: 0.05, c1: 0.98, mask: 'strike', hand: 'r', fist: true, hips: 0.5, in: 0.075, out: 0.24, soft: 0.2 },
     left: { dur: 0.62, hit: [0.1, 0.18], go: 0.055, clip: 'hook2', c0: 0.04, c1: 0.92, mask: 'strike', hand: 'l', fist: true, hips: 0.4, in: 0.075, out: 0.24, soft: 0.2 },
@@ -348,7 +354,7 @@
       if (!o.isMesh) return;
       // body, hair and the simpler bodies hang on the same bones: one skeleton for all of them is worked out and sent to the graphics once, not once each
       sks.some(function (s) { if (!sameBones(s, o.skeleton)) return false; o.skeleton = s; return true; }) || o.skeleton && sks.push(o.skeleton);
-      meshes.push(o); o.visible = !!o.userData.lods[0]; if (def.hero || opts.own) { var k0 = o.material.uuid; o.material = mats[k0] || (mats[k0] = GB.Ink.person(o.material, o.name === 'Hair')); if (o.name !== 'Hair') self.mat = o.material; }
+      meshes.push(o); o.visible = !!o.userData.lods[0]; if (def.hero || opts.own) { var k0 = o.material.uuid; o.material = mats[k0] || (mats[k0] = o.material.userData.make ? o.material.userData.make() : GB.Ink.person(o.material, o.name === 'Hair')); if (o.name !== 'Hair') self.mat = o.material; }
     });
     this.lodLevel = 0;
     this.height = tpl.userData.h; this.hs = this.height / 1.8;
@@ -368,7 +374,7 @@
     this._upperName = null; this._upFade = 0.2;
     this._mode = { shoulder: 0, low: 0, port: 0, pAim: 0, pLow: 0, reload: 0, blind: 0, hand: 1 };
     this._we = { shoulder: 0, low: 0, port: 0, pAim: 0, pLow: 0, reload: 0, blind: 0, hand: 1, reach: 0, butt: 0 };
-    this._flinch = new T.Vector3(); this._fl = 0; this._kickT = 9; this._kickK = 1; this._kick = 0; this._bolt = -1; this._boltSp = 1;
+    this._hb = null; this._kickT = 9; this._kickK = 1; this._kick = 0; this._bolt = -1; this._boltSp = 1;
     this.layers = {}; this._ll = []; this.tilt = new T.Quaternion(); this.tiltH = 0.95; this.shift = new T.Vector3(); this.handAt = null; this.after = null;
     this.visibleFlag = true; this.rag = null;
     // which way the face looks in the head bone's own frame, from the rest pose (looking along the body's forward)
@@ -438,14 +444,34 @@
   AP.endMove = function (name) { this.moves.forEach(function (m) { if (!name || (name.test ? name.test(m.name) : m.name === name)) { if (!m.fadeOut) m.fadeOut = 0.15; } }); };
   AP.moveOf = function (name) { for (var i = 0; i < this.moves.length; i++) if (this.moves[i].name === name && !this.moves[i].old) return this.moves[i]; return null; };
   AP.setAim = function (p, y) { this.aimPT = p; this.aimYT = y; };
-  AP.flinch = function (fx, fz, k) {
-    // hit FROM direction (world): bend away from it
-    var yaw = this.root.rotation.y, c = Math.cos(yaw), s = Math.sin(yaw);
-    var lx = fx * c - fz * s, lz = fx * s + fz * c;
-    this._flinch.set(lx, 0, lz).normalize().multiplyScalar(Math.min(1, k)); this._fl = 1;
+  // A BLOW TAKEN. Hit FROM a direction (world): the back, the neck and the hips are each a weight on a spring, knocked their own way by each kind of
+  // blow. They snap away, come back past where they were and settle, the feet stay where they are and the knees give. how: left, right, jab, haymaker, uppercut, over (from above), burst (from everywhere)
+  //   back, head: bent away (rad) · turn, look: the chest and the face knocked round, + to their left · tip: the head on its side · give: the knees (m) · hips: pushed back (m)
+  var HITS = {
+    any: { back: .50, head: .55, turn: 0, look: 0, tip: 0, give: .07, hips: .09 },
+    jab: { back: .34, head: .70, turn: -.10, look: .12, tip: 0, give: .03, hips: .05 }, right: { back: .56, head: .30, turn: -.42, look: -.60, tip: -.30, give: .08, hips: .10 }, left: { back: .36, head: .15, turn: .46, look: .70, tip: .40, give: .09, hips: .07 },
+    haymaker: { back: .60, head: .50, turn: -.6, look: -.7, tip: -.4, give: .14, hips: .16 }, uppercut: { back: .50, head: 1.0, turn: 0, look: 0, tip: 0, give: -.05, hips: .10 },
+    over: { back: -.80, head: -.70, turn: 0, look: 0, tip: 0, give: .22, hips: .04 }, burst: { back: .45, head: .75, turn: 0, look: 0, tip: 0, give: .05, hips: .22 }
+  };
+  C.HITS = HITS;
+  var HW = [12, 12, 13, 15, 15, 16, 10, 11], HZ = .42;   // (how quick each is, rad/s: pitch, roll and turn of the back, of the head, then knees and hips)
+  AP.flinch = function (fx, fz, k, how) {
+    var yaw = this.root.rotation.y, c = Math.cos(yaw), s = Math.sin(yaw), lx = fx * c - fz * s, lz = fx * s + fz * c, l = Math.hypot(lx, lz) || 1, h = HITS[how] || HITS.any, b = this._hb || (this._hb = { x: new Float64Array(8), v: new Float64Array(8), d: [0, 0] }), r = .88 + Math.random() * .24, f = lz / l, i, to;
+    lx /= l; lz /= l; k = Math.min(1.4, k) * r; to = [-lz * h.back, lx * Math.abs(h.back), h.turn * f, -lz * h.head, lx * Math.abs(h.head) + h.tip * f, h.look * f, h.give, h.hips]; b.d = [-lx, -lz];
+    for (i = 0; i < 8; i++) b.v[i] = b.v[i] * .4 + to[i] * k * HW[i] / .62;
+  };
+  AP._takeBlow = function (dt) {
+    var h = this._hb, b = this.bones, n = Math.max(1, Math.ceil(dt / .009)), d = dt / n, i, j, e = 0; for (i = 0; i < 8; i++) { for (j = 0; j < n; j++) { h.v[i] += (-h.x[i] * HW[i] * HW[i] - 2 * HZ * HW[i] * h.v[i]) * d; h.x[i] += h.v[i] * d; } e += Math.abs(h.x[i]) + Math.abs(h.v[i]) * .05; } if (e < .01) { this._hb = null; return; }
+    var x = h.x, sp = [['spine_01', .40], ['spine_02', .32], ['spine_03', .28]], hd = [['neck_01', .42], ['Head', .58]];
+    for (i = 0; i < 3; i++) { j = b[sp[i][0]]; if (!j) continue; rotWorld(j, _q.setFromAxisAngle(AXL, x[0] * sp[i][1])); rotWorld(j, _q.setFromAxisAngle(AXF, x[1] * sp[i][1])); rotWorld(j, _q.setFromAxisAngle(UP, x[2] * sp[i][1])); }
+    for (i = 0; i < 2; i++) { j = b[hd[i][0]]; if (!j) continue; rotWorld(j, _q.setFromAxisAngle(AXL, x[3] * hd[i][1])); rotWorld(j, _q.setFromAxisAngle(AXF, x[4] * hd[i][1])); rotWorld(j, _q.setFromAxisAngle(UP, x[5] * hd[i][1])); }
+    // the arms are left behind by the chest
+    ['l', 'r'].forEach(function (s, q) { var u = b['upperarm_' + s], lo = b['lowerarm_' + s]; if (!u) return; rotWorld(u, _q.setFromAxisAngle(AXL, M.clamp(-x[0] * 1.5 - (q ? 1 : -1) * x[2] * .7, -.9, .9))); rotWorld(u, _q.setFromAxisAngle(AXF, (q ? -1 : 1) * Math.min(.5, Math.abs(x[0]) * .8))); if (lo) rotWorld(lo, _q.setFromAxisAngle(AXL, -Math.min(.7, Math.abs(x[0]) * 1.1))); });
+    // off the ground nothing holds the legs either: they swing on under him
+    if (this.loose || this.airborne) ['l', 'r'].forEach(function (s, q) { var t = b['thigh_' + s], c = b['calf_' + s]; if (t) rotWorld(t, _q.setFromAxisAngle(AXL, M.clamp(x[0] * (q ? 1.1 : .7), -.9, .9))); if (c) rotWorld(c, _q.setFromAxisAngle(AXL, Math.min(.8, Math.abs(x[0]) * (q ? .7 : 1.2)))); });
   };
   // the ragdoll takes over: drop every layer
-  AP.resetAnim = function () { this.fulls = []; this.moves = []; this._upperName = undefined; this._blendFrom = null; this._lk = null; this._bolt = -1; this._ovs = []; this._idleAsk = null; };
+  AP.resetAnim = function () { this._hb = null; this.fulls = []; this.moves = []; this._upperName = undefined; this._blendFrom = null; this._lk = null; this._bolt = -1; this._ovs = []; this._idleAsk = null; };
   // The ragdoll lets go (GB.Rag.release): the get-up clip for how the body lies (face up or face down) is lined up with
   // it, so the clip's first frame lies where the body is (the body's length along the same line, the hips on the
   // hips), and the bones blend from the ragdoll's pose into it. Returns where the feet (root) and facing go.
@@ -521,7 +547,7 @@
       clip = best || 'deathBack'; at = FALLS[clip] ? FALLS[clip].at[o.cover ? 0 : 1] * (o.cover || run ? 1 : 0) : 0;
     }
     this.setUpper(null, 0.12);
-    this.moves = []; this.aimPT = this.aimYT = 0; this.lhWant = 0; this.reloadU = null; this._fl = 0; this._bolt = -1; this._lk = null;
+    this.moves = []; this.aimPT = this.aimYT = 0; this.lhWant = 0; this.reloadU = null; this._hb = null; this._bolt = -1; this._lk = null;
     this.st.speed = 0; this.st.sprint = 0; this.st.turnRate = 0;
     var dur = 2.4, sp = 0.92 + Math.random() * 0.16;
     if (!o.clip) dur = this.playFull(clip, { fade: at ? 0.16 : 0.1, hold: true, speed: sp, start: at }) - at / sp;
@@ -845,7 +871,9 @@
       } else if (d.proc === 'jump') {
         // the capture runs from the last foot leaving the ground to the first one back on it: played by how far along its
         // arc the body is (airU: 0 leaving the ground, 0.5 at the top, 1 back down), so it always fits the jump
-        A.sample(m.c, M.clamp(this.airU == null ? m.t / 0.7 : this.airU, 0, 1) * m.c.dur, T1); A.mix(P, T1, w);
+        var ju = M.clamp(this.airU == null ? m.t / 0.7 : this.airU, 0, 1); A.sample(m.c, ju * m.c.dur, T1);
+        if (this.jumpShape) { var jm = this.jumpShape(T2, d.clip, ju); A.mix(T1, T2, 0.85 * M.smooth(m.t / 0.09), jm); }
+        A.mix(P, T1, w);
       } else if (d.proc === 'swim') {
         var pt = M.clamp(m.pitch || 0, 0, 1);
         A.sample(A.clips.swimIdle, m.t * 2.5, T1); A.sample(A.clips.swim, m.t, T2); A.mix(T1, T2, pt);
@@ -920,13 +948,8 @@
       var br = Math.sin(this._breath * 1.6) * 0.012 * (1 - mW) * free * Math.max(aimNow, this._cw);   // (the standing idles breathe on their own)
       if (lod === 0 && Math.abs(br) > 1e-4) rotWorld(b.spine_03, _q.setFromAxisAngle(AXL, -br));
     }
-    // flinch
-    if (this._fl > 0) {
-      this._fl = Math.max(0, this._fl - dt * 5);
-      var kf = Math.sin(this._fl * Math.PI) * 0.35, fv = this._flinch;
-      rotWorld(b.spine_02, _q.setFromAxisAngle(AXL, -fv.z * kf)); rotWorld(b.spine_02, _q.setFromAxisAngle(AXF, fv.x * kf));
-      if (b.Head) rotWorld(b.Head, _q.setFromAxisAngle(AXL, -fv.z * kf * 0.8));
-    }
+    // a blow taken
+    if (this._hb) this._takeBlow(dt);
     // aim offset over the spine, neck and head
     var aw = this.aimW * (1 - F * 0.85) * (1 - MF * 0.85);
     if (aw > 0.01 && (Math.abs(this.aimP) > 1e-3 || Math.abs(this.aimY) > 1e-3)) {
@@ -1042,6 +1065,8 @@
     // a landing dips
     for (i = 0; i < this.moves.length; i++) { var m = this.moves[i]; if (m.def.proc === 'land') { var lt = m.t / m.dur; drop -= 0.2 * m.w * (lt < 0.2 ? M.smooth(lt / 0.2) : 1 - M.smooth((lt - 0.2) / 0.8)) * (m.fadeOut ? 1 - m.fadeT / m.fadeOut : 1); } }
     drop *= free;
+    // a blow: the hips go with it and the knees give, over feet that stay
+    if (this._hb) { var hb = this._hb, hq = hb.x[7]; drop -= Math.max(-.06, hb.x[6]); hx += (AXL.x * hb.d[0] + AXF.x * hb.d[1]) * hq; hz += (AXL.z * hb.d[0] + AXF.z * hb.d[1]) * hq; }
     if (Math.abs(drop) > 0.002 || Math.abs(hx) + Math.abs(hz) > 0.002) { changed = true; _v.copy(_fpl); _v.x += hx; _v.z += hz; _v.y += Math.max(-0.45, drop); b.pelvis.parent.worldToLocal(_v); b.pelvis.position.copy(_v); b.pelvis.updateMatrixWorld(true); }
     if (!changed) return;
     for (i = 0; i < 2; i++) {

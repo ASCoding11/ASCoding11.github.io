@@ -101,7 +101,8 @@ const SIZES = [[390, 844], [844, 390], [568, 320]];
       const a = await snd(true); await see(false); const b = await snd(false); await sleep(200); await see(true); const c = await snd(true); check(a && b && c, name + ': the sound stops when you leave and is back when you are', [a, b, c]); };
     await tap(p, 'b-settings'); await sleep(200); await tap(p, 'b-sclose'); await p.evaluate(() => { MO.audio.init(); }); await blind(p, true); await round('the title');
     await p.evaluate(() => { MO.save.seen = {}; __mo.deploy(false, true); }); await until(p, () => MO.mission.state === 'cine', 60000); await round('the film'); check(await p.evaluate(() => MO.cine.on), 'and the film goes on');
-    await tap(p, 'c-skip'); await play(p); await until(p, () => MO.mission.state === 'play', 5000);
+    await tap(p, 'c-skip'); await sleep(600); await tap(p, 'c-skip'); await play(p);      // (the first tap goes to the film's slide, the second starts the mission)
+    await until(p, () => MO.mission.state === 'play', 5000);
     await see(false); const q0 = await snd(false), ps = await p.evaluate(() => MO.mission.state); await see(true); await sleep(500); const q1 = await p.evaluate(() => window.__snd()); await tap(p, 'b-resume'); check(q0 && ps === 'pause' && q1 !== 'running' && await snd(true), 'in play: it pauses, stays quiet behind the menu, and Resume brings the sound', [q0, ps, q1]);
     // the phone stops it (a call): refused at first, back at the first touch once the call is over
     await p.evaluate(() => window.__cut()); await sleep(600); const c0 = await p.evaluate(() => window.__snd()); await p.touchscreen.tap(500, 200); await sleep(400); const c1 = await p.evaluate(() => window.__snd());

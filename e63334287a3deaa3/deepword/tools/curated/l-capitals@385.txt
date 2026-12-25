@@ -62,3 +62,4 @@ washington
 # Let through only by the misspelling "Buda Pest".
 budapest
 episkopi cantonment
+basseterre

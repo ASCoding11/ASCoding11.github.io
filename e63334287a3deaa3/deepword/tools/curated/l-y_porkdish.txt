@@ -38,3 +38,6 @@ cochinita pibil
 tonkatsu
 carbonara
 head cheese
+
+[drop]
+bacon soft drink

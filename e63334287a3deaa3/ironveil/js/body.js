@@ -293,12 +293,12 @@
      memory) one corner where the plain list of triangles has four to six. Corners are the same only if everything about them is */
   /* the same figure for a man so far off that a pixel covers more of him than `cell` metres: corners that share a cell
      and a bone become one of them (the one nearest their middle), and the triangles that closes up are
-     dropped. What hangs on the bone `fine` (his rifle, thinner than a cell) has smaller cells, and keeps its sides apart. It borrows the full figure's corners and adds only an index, so it costs almost no memory. */
+     dropped. What hangs on the bone `fine` or the one after it (his rifle and what moves on it, thinner than a cell) has smaller cells, and keeps its sides apart. It borrows the full figure's corners and adds only an index, so it costs almost no memory. */
   B.thin = (g, cell, fine) => {
     const P = g.attributes.position.array, N = g.attributes.normal.array, SI = g.attributes.skinIndex.array, ix = g.index && g.index.array; if (!ix) return g;
     const c = P.length / 3, cells = new Map(), of = new Array(c), rep = new Uint32Array(c), s3 = (v) => (v > 0.45 ? 2 : v < -0.45 ? 0 : 1);
     for (let i = 0, j = 0; i < c; i++, j += 3) {
-      const gun = SI[i * 4] === fine, e = gun ? cell * 0.4 : cell, w = gun ? s3(N[j]) * 9 + s3(N[j + 1]) * 3 + s3(N[j + 2]) : 0;
+      const gun = SI[i * 4] >= fine, e = gun ? cell * 0.4 : cell, w = gun ? s3(N[j]) * 9 + s3(N[j + 1]) * 3 + s3(N[j + 2]) : 0;
       const k = ((((Math.floor(P[j] / e) + 256) * 512 + Math.floor(P[j + 1] / e) + 64) * 512 + Math.floor(P[j + 2] / e) + 256) * 27 + w) * 64 + SI[i * 4];
       let q = cells.get(k); if (!q) cells.set(k, q = { x: 0, y: 0, z: 0, n: 0, d: 1e9, i: 0 }); q.x += P[j]; q.y += P[j + 1]; q.z += P[j + 2]; q.n++; of[i] = q; }
     for (let i = 0, j = 0; i < c; i++, j += 3) { const q = of[i], d = Math.hypot(P[j] - q.x / q.n, P[j + 1] - q.y / q.n, P[j + 2] - q.z / q.n); if (d < q.d) { q.d = d; q.i = i; } }

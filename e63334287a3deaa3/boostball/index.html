@@ -10,6 +10,7 @@
 <script src="/e63334287a3deaa3/gameshop.js" data-game="boostball" data-name="Boostball" data-items="bb-decal bb-trail bb-goal bb-topper bb-hat bb-wheels bb-engine" data-gate="garage"></script> <!-- the shop in this game (gameshop.js) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Boostball</title>
+<meta name="description" content="Boostball: Soccer with rocket cars. Boost, jump and score, 1v1 to 3v3, with friends or bots. Free to play in your browser.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/boostball/">
 <meta name="referrer" content="no-referrer">
@@ -260,7 +261,7 @@ body.free #scorebar .sc{display:none}
 .sb-b kbd{font-family:var(--f-d);font-weight:400;font-size:11px;color:var(--ink-2);margin-left:5px}
 #solo .card{width:min(660px,100%)}
 #solo .row{margin-top:16px}#solo .row.end{justify-content:flex-end}
-.split.solo2{flex-wrap:nowrap}.solo2 .btn{flex:1 1 auto;min-width:0;font-size:15px;padding:11px 10px;white-space:nowrap}
+.solo2 .btn{flex:1 1 auto;min-width:max-content;font-size:15px;padding:11px 10px;white-space:nowrap}
 #newHere{display:flex;align-items:center;gap:8px;margin:0 0 14px;padding:9px 8px 9px 12px;border:1px solid rgba(255,211,74,.55);border-radius:10px;background:rgba(255,211,74,.1);font-size:16px}
 #newHere span{flex:1;line-height:1.25}#newHere .btn{flex:none;font-size:15px;padding:9px 16px}
 #newHere .x{flex:none;border:0;background:none;color:var(--ink-2);font-weight:700;font-size:16px;width:34px;height:34px;padding:0}
@@ -4939,7 +4940,7 @@ $('again').onclick=()=>{
 };
 $('copyInvite').onclick=()=>{
   const url=location.origin+'/#'+Net.room;
-  const done=ok=>{$('inviteMsg').textContent=ok?'Invite link copied. Friends who open it and enter the code land in this room.':'Copy this link: '+url};
+  const done=ok=>{$('inviteMsg').textContent=ok?'Invite link copied. Friends who open it land in this room.':'Copy this link: '+url};
   try{navigator.clipboard.writeText(url).then(()=>done(true),()=>done(false))}catch(e){done(false)}
 };
 function segBind(id,attr,get,set){

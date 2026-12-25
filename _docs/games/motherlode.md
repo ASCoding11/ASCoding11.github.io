@@ -35,8 +35,20 @@ speed, Cinder and Comet in minor: `tune` in `D.MINES`, `MLAudio.tune`; `Tycoon.s
 tab is hidden and once another tab has taken over, and brings it back; all of it goes through the shared mixer, `T.mix` in
 `_docs/site/tycoon.md`, where the miners' picks and coins get quieter the faster they come; the tune is a phrase that
 returns, A A B A), `js/game.js` (layout, camera, drawing, juice, the banner, the
-toast queue, panels, the Crew panel, the Stars card, the menu, input, saving, the loop, dev tools), `es.js`
+toast queue, panels, the Crew panel, the Stars card, the menu, input, saving, the loop, dev tools), `js/deep.js`
+(`MLDeep`, what is buried in the rock beside the mine), `js/click.js` (`MLClick`, "Click" for "Tap" with a mouse), `es.js`
 (Spanish).
+
+**The rock beside the mine** (`js/deep.js`): on a computer the mine is a narrow column, so the rest of the screen has layers
+of rock that get darker with depth, roots under the trees, the depth of each shaft and finds on a loose grid: fossils,
+geodes of the ore of that depth, pools, chests, lava in Cinder Gorge, glowing mushrooms, and moles, worms and eyes that
+duck for 3 seconds when clicked. `KINDS` lists what lies in each mine; the same mine always has the same finds
+(`MLDeep.at`), nothing is saved and nothing pays. A new mine needs a line in `KINDS`. Finds that stand still are drawn once
+and copied, so all of it costs about half a millisecond a frame; on the low graphics setting and with reduced motion
+nothing moves. Keep them paler than the mine (`SINK`), and keep the mine's own column free.
+
+**Texts say "Tap"** in the code and in `es.js`, always. Where the main pointer is a mouse, `js/click.js` turns them into
+"Click" (and "haz clic") as they come out of the dictionary. `test.js` checks that no Spanish text is left saying "toca".
 
 **Economy:** fixed 0.05 s steps (`Tycoon.stepper`), and ore is conserved, counted in dollars (every dollar is in a
 crate, the lift, the pile, the minecart or sold; `test.js` checks it); sale multipliers are applied at the moment of
@@ -276,13 +288,18 @@ a phone, always clear of the box, an open panel, a glowing crystal and a gold ve
 
 **One box, two lines:** the goal, and under it (beside it with the phone sideways, when both fit) whichever matters
 now (`secondLine`): a new dig until it has been looked at, the job or the bone you are in the middle of (its count
-moved in the last minute), then a job, then a bone that waits. Never add a third line: put it in `secondLine`. The
+moved in the last minute), then a job, then a bone that waits. Never add a third line: put it in `secondLine`. When one
+purchase does the goal (a manager, a shaft, the Foreman, a mine: `goalCost`), the bar fills with your cash, a computer also
+shows the price, and the bar turns gold (`.can`) once you can pay. Clicking a goal about a helper opens the Crew card at
+that helper with a ring round it (`openCrew(aim)`). The
 lift's and the minecart's panels start with the dollars a second they move or sell, like a shaft's.
 
 **Feel** (see FEEL at the top of `game.js`) comes in three sizes: small (every buy: the button squashes, a tap ring,
-a tick that rises in pitch through a run of buys, eased floating numbers), medium (a milestone, a hire: a short
+a tick that rises in pitch through a run of buys, eased floating numbers; levels or sales in quick succession at one
+place are added up in one number, `payFloat`), medium (a milestone, a hire: a short
 shake and a burst) and large (a new shaft, a new mine, a cash-in: the `#cine` banner, a flash, confetti, a bigger
-shake). With the device's reduced-motion setting on there is no shake, flash, confetti or pulsing button, and cards
+shake). The banner of a new shaft stands in the rock left of the mine when there are 300 px for it (computers; `side` in
+`cine`), so the shaft it is about stays in sight; on a phone it lies over the mine as before. With the device's reduced-motion setting on there is no shake, flash, confetti or pulsing button, and cards
 and banners fade in. Shake is trauma-based and decays; confetti is capped at 260 pieces and drawn on two canvases,
 `#fxb` under the panels and `#fx` over them, so it never covers a panel being read; coins fly on `#fx`, and on
 `#fxb` while a card or the panel is open. The cash counter drops at once when money is spent and rolls up quickly

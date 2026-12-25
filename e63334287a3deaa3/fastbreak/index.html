@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <script src="/namefilter.js"></script>
+<script src="/e63334287a3deaa3/lang.js"></script>
+<script src="es.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Fastbreak</title>
 <meta name="robots" content="index,follow">
@@ -182,8 +184,8 @@ body.touch #toast{top:calc(84px + env(safe-area-inset-top))}
   <div id="meter"><div id="mFill"></div><div id="mZone"></div><div id="mMark"></div></div>
   <div id="tag"><div><b id="tgT"></b><span id="tgS"></span></div></div>
   <div id="three" hidden>GET OUT OF THE LANE</div>
-  <div id="who"><span id="whoN"></span><div id="turbo"><i id="turboI"></i></div></div>
-  <div id="hint"></div>
+  <div id="who"><span id="whoN" data-noi18n></span><div id="turbo"><i id="turboI"></i></div></div>
+  <div id="hint" data-noi18n></div>
   <div id="touch"><div id="stick"><div id="knob"></div></div><div id="tb"></div></div>
 </div>
 
@@ -211,6 +213,7 @@ body.touch #toast{top:calc(84px + env(safe-area-inset-top))}
       <div><h4>Fouls</h4><div class="seg" id="sFoul"></div></div>
       <div><h4>Shot meter</h4><div class="seg" id="sMeter"></div></div>
     </div>
+    <h4>Language</h4><div data-lang-toggle></div>
     <div class="prow stick"><button class="btn" id="sBack">Back</button><button class="btn pri" id="sGo">Tip off</button></div>
   </div>
 </div>
@@ -291,6 +294,8 @@ body.touch #toast{top:calc(84px + env(safe-area-inset-top))}
 <script src="../modelkit.js"></script>
 <script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
 <script>
+// Text built from pieces goes through WORDS so all of it comes out in the player's language (es.js). Whole phrases are translated by lang.js on its own.
+const WORDS = window.BackRoomLang ? BackRoomLang.t : (s, v) => v ? s.replace(/\{(\w+)\}/g, (m, n) => v[n] == null ? m : v[n]) : s;
 /*
  * Fastbreak: original full-court basketball against the computer, five on five or three on three, in 3D from the sideline.
  * Our own take on arcade team basketball: the name, the six teams, art, sounds and numbers are ours (no real league,
@@ -593,9 +598,9 @@ function autoSubs(team, brk) {
     }
     if (!best) { if (gone) m.pf = lim - 1; continue; }
     const back = !starter && best.id < 5 && best.en > (late ? 0.35 : 0.8) && (m.en < 0.72 || late) && Math.abs(best.pos - p.pos) <= 1;
-    if (gone || (tired && best.en > m.en + 0.25) || (trouble && best.en > 0.4 && best.pf < lim - 1) || back) { if (!gone && !brk && n >= 2) continue; seat(p, best); inn.push(best.name + ' for ' + m.name); n++; }
+    if (gone || (tired && best.en > m.en + 0.25) || (trouble && best.en > 0.4 && best.pf < lim - 1) || back) { if (!gone && !brk && n >= 2) continue; seat(p, best); inn.push(WORDS('{a} for {b}', { a: best.name, b: m.name })); n++; }
   }
-  if (n && team === 0 && !G.auto) toast('In: ' + inn.join(', '));
+  if (n && team === 0 && !G.auto) toast(WORDS('In: {list}', { list: inn.join(', ') }));
 }
 
 // ---------- fouls and free throws ----------
@@ -1256,7 +1261,7 @@ function callScreen() { // a teammate comes to set a pick on your man; press it 
 function setPlay(dir) { // the coach: what your team runs, or how it guards
   const off = G.poss === 0, L = off ? ['auto', 'motion', 'pnr', 'iso', 'post'] : ['man', 'zone', 'press'], c = G.plan[0], k = off ? 'play' : 'def', i = L.indexOf(c[k]); c[k] = L[(i + (dir || 1) + L.length) % L.length];
   if (off) { G.play = c.play === 'auto' ? 'motion' : c.play; for (const p of G.pl) if (p.team === 0) p.spot = null; } else G.def[0] = c.def;
-  toast((off ? 'Offense: ' : 'Defense: ') + PLAYN[c[k]]); updateHUD();
+  toast(WORDS(off ? 'Offense: {play}' : 'Defense: {play}', { play: WORDS(PLAYN[c[k]]) })); updateHUD();
 }
 const PLAYN = { auto: 'Coach’s choice', motion: 'Motion', pnr: 'Pick and roll', iso: 'Isolation', post: 'Post up', man: 'Man to man', zone: '2-3 zone', press: 'Full-court press' };
 
@@ -1890,12 +1895,13 @@ function setHint(kind) {
   const L = HINTS[kind][DEV], i = kind in seen ? seen[kind]++ : 0; if (kind in seen && i >= L.length + 1) { $('hint').hidden = true; hintT = 0; return; }
   $('hint').textContent = named(L[Math.min(i, L.length - 1)]); $('hint').hidden = false; hintT = 7;
 }
-const named = (t) => t.replace(/\{(\w+)\}/g, (m, b) => PAD.name(b));   // {a}: what the player's own controller calls that button
+const named = (t) => WORDS(t).replace(/\{(\w+)\}/g, (m, b) => PAD.name(b));   // {a}: what the player's own controller calls that button
 let hand = DEV;   // the last one that was not a controller
 function device(d) { if (d !== 'pad') hand = d; if (DEV === d) return; DEV = d; document.body.classList.toggle('touch', d === 'touch'); if (hintT > 0 && HINTS[hintKind]) { const L = HINTS[hintKind][d]; $('hint').textContent = named(L[clamp((seen[hintKind] || 1) - 1, 0, L.length - 1)]); } }
 let hudKey = '';
+document.addEventListener('backroom:lang', () => { hudKey = ''; if (hintT > 0 && HINTS[hintKind]) { const d = DEV; DEV = ''; device(d); } });
 const clockText = (c) => c < 10 && c > 0 ? c.toFixed(1) : Math.floor(c / 60) + ':' + String(Math.floor(c % 60)).padStart(2, '0');
-const qName = (q) => q > 5 ? (q - 4) + 'OT' : q === 5 ? 'OT' : 'Q' + q;
+const qName = (q) => WORDS(q > 5 ? (q - 4) + 'OT' : q === 5 ? 'OT' : 'Q' + q);
 function updateHUD() {
   const c = Math.max(0, G.clock), sc = Math.ceil(Math.max(0, G.shot)), u = G.pl[G.user], m = u && u.mem, tired = m && m.en < 0.4;
   const k = [G.score, c < 10 ? c.toFixed(1) : Math.floor(c), sc, G.q, G.poss, G.tf, G.to, m && m.name, m && m.pf, tired].join('|');
@@ -1906,7 +1912,7 @@ function updateHUD() {
     const e = $('su' + 'AB'[t]); $('tm' + 'AB'[t]).classList.toggle('on', G.poss === t && G.mode !== 'tip');
     e.innerHTML = (G.fouls ? (inBonus(t) ? '<b>BONUS</b>' : '<span>FOULS ' + G.tf[t] + '</span>') : '') + '<i title="Timeouts left">' + '<u></u>'.repeat(G.to[t]) + '</i>';
   }
-  if (m) { const w = $('whoN'); w.textContent = ''; const i = document.createElement('i'); i.textContent = '#' + m.num + ' '; w.append(i, m.name + ' · ' + m.kind + (G.fouls && m.pf ? ' · ' + m.pf + (m.pf === 1 ? ' foul' : ' fouls') : '') + (tired ? ' · tired' : '')); }
+  if (m) { const w = $('whoN'); w.textContent = ''; const i = document.createElement('i'); i.textContent = '#' + m.num + ' '; w.append(i, m.name + ' · ' + WORDS(m.kind) + (G.fouls && m.pf ? ' · ' + WORDS(m.pf === 1 ? '{n} foul' : '{n} fouls', { n: m.pf }) : '') + (tired ? ' · ' + WORDS('tired') : '')); }
 }
 // what floats over the court: your ring, the shot meter, the early or late tag, and a number on each teammate
 const icons = [...$('ic').children];
@@ -2074,7 +2080,7 @@ function buildPause() {
   const t = $('pTime'), h = holder(), can = live && G.to[0] > 0 && (G.mode === 'dead' || G.mode === 'ft' || G.mode === 'live' && G.poss === 0 && h && !h.shoot && !h.dunk);
   t.disabled = !can; t.style.opacity = can ? 1 : 0.45; t.textContent = 'Timeout (' + G.to[0] + ' left)';
 }
-const many = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+const many = (n, w) => WORDS('{n} ' + w + (n === 1 ? '' : 's'), { n });
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const chip = (t) => '<span class="chip" style="background:' + TEAMS[G.teams[t]].c + ';border-color:' + TEAMS[G.teams[t]].c2 + '"></span>';
 const total = (t, k) => G.sq[t].reduce((a, m) => a + m.st[k], 0), pct = (a, b) => b ? Math.round(a / b * 100) + '%' : '–';
@@ -2090,7 +2096,7 @@ function leaders() { // one line for the best scorer, rebounder and passer on ea
   let h = '<table class="line">'; for (const t of [0, 1]) { h += '<tr><td>' + chip(t) + TEAMS[G.teams[t]].ab + '</td>'; for (const [k, n] of [['pts', 'pts'], ['reb', 'reb'], ['ast', 'ast']]) { const m = G.sq[t].slice().sort((a, b) => b.st[k] - a.st[k])[0]; h += '<td>' + (m.st[k] ? esc(m.name) + ' ' + m.st[k] + ' ' + n : '–') + '</td>'; } h += '</tr>'; } return h + '</table>';
 }
 function showBreak() {
-  const tied = G.q >= 4; $('bT').textContent = G.q === 2 ? 'Halftime' : tied ? 'Tied: overtime' : 'End of ' + qName(G.q); $('bGo').textContent = tied ? 'Play overtime' : 'Start ' + qName(G.q + 1);
+  const tied = G.q >= 4; $('bT').textContent = G.q === 2 ? 'Halftime' : tied ? 'Tied: overtime' : WORDS('End of {q}', { q: qName(G.q) }); $('bGo').textContent = tied ? 'Play overtime' : WORDS('Start {q}', { q: qName(G.q + 1) });
   $('bLine').innerHTML = lineScore(); $('bCmp').innerHTML = compare(); $('bTop').innerHTML = leaders(); setHint('');
   updateHUD(); showScreen('brk', 700);
 }
@@ -2100,7 +2106,7 @@ function boxScore() {
   seg('oTabs', [[0, TEAMS[G.teams[0]].n], [1, TEAMS[G.teams[1]].n]], boxTeam, (v) => boxTeam = v, boxScore);
   const F = ['pts', 'reb', 'ast', 'stl', 'blk', 'to'], L = G.sq[boxTeam].filter((m) => m.st.sec > 0), min = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
   let h = '<table class="line"><tr><th>Player</th><th>Min</th><th>Pts</th><th>Reb</th><th>Ast</th><th>Stl</th><th>Blk</th><th>TO</th><th>FG</th><th>3P</th>' + (G.fouls ? '<th>FT</th><th>PF</th>' : '') + '</tr>';
-  for (const m of L) { const s = m.st; h += '<tr><td>' + esc(m.name) + ' <span style="color:var(--ink2)">' + POS[m.pos] + '</span></td><td>' + min(s.sec) + '</td>' + F.map((k) => '<td>' + s[k] + '</td>').join('') + '<td>' + s.fgm + '-' + s.fga + '</td><td>' + s.tpm + '-' + s.tpa + '</td>' + (G.fouls ? '<td>' + s.ftm + '-' + s.fta + '</td><td>' + s.pf + '</td>' : '') + '</tr>'; }
+  for (const m of L) { const s = m.st; h += '<tr><td>' + esc(m.name) + ' <span data-noi18n style="color:var(--ink2)">' + POS[m.pos] + '</span></td><td>' + min(s.sec) + '</td>' + F.map((k) => '<td>' + s[k] + '</td>').join('') + '<td>' + s.fgm + '-' + s.fga + '</td><td>' + s.tpm + '-' + s.tpa + '</td>' + (G.fouls ? '<td>' + s.ftm + '-' + s.fta + '</td><td>' + s.pf + '</td>' : '') + '</tr>'; }
   const T = (k) => total(boxTeam, k); h += '<tr class="sum"><td>Team</td><td></td>' + F.map((k) => '<td>' + (k === 'to' ? G.tot[boxTeam].to : T(k)) + '</td>').join('') + '<td>' + pct(T('fgm'), T('fga')) + '</td><td>' + pct(T('tpm'), T('tpa')) + '</td>' + (G.fouls ? '<td>' + pct(T('ftm'), T('fta')) + '</td><td>' + T('pf') + '</td>' : '') + '</tr></table>';
   $('oBox').innerHTML = h;
 }
@@ -2112,7 +2118,7 @@ function endGame() {
   $('oT').textContent = win ? 'YOU WIN' : 'FINAL';
   $('oScore').innerHTML = G.score[0] + ' <small>' + TEAMS[G.teams[0]].ab + ' – ' + TEAMS[G.teams[1]].ab + '</small> ' + G.score[1];
   let best = null, bs = -1; for (const t of [0, 1]) for (const m of G.sq[t]) { const s = m.st, v = s.pts + s.reb * 1.2 + s.ast * 1.5 + s.stl * 2 + s.blk * 2 - s.to - (s.fga - s.fgm) * 0.5 + (t === (win ? 0 : 1) ? 3 : 0); if (v > bs) { bs = v; best = m; } }
-  const s = best.st; $('fStats').textContent = 'Player of the game: ' + best.name + ' (' + TEAMS[best.ti].ab + ') · ' + many(s.pts, 'point') + ' · ' + many(s.reb, 'rebound') + ' · ' + many(s.ast, 'assist');
+  const s = best.st; $('fStats').textContent = WORDS('Player of the game: {name} ({ab}) · {p} · {r} · {a}', { name: best.name, ab: TEAMS[best.ti].ab, p: many(s.pts, 'point'), r: many(s.reb, 'rebound'), a: many(s.ast, 'assist') });
   $('oLine').innerHTML = lineScore(); boxTeam = 0; boxScore();
   $('hud').hidden = true; if (win && LKF.win) LKF.win(() => { if (G.mode === 'over') showScreen('over', 700); }); else showScreen('over', 700);
   if (win) roar(0.6, 3);

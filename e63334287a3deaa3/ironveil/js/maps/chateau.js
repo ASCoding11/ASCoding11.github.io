@@ -244,6 +244,7 @@
   const PH = ['park', 'house', 'alarm', 'yard', 'out'];      // the phases, in order
   const PART = { lawn: [0, 0], house: [0, 1], front: [0, 2] }, LATE = { win: [2, 3], yard: [2, 4], loft: [2, 4] };
   const phase = (st) => Math.max(0, PH.indexOf(st.phase));
+  const ROOM = 11;      // m: how far a call or a shot brings the house's men to it once you are inside (see `stays`)
   const isDead = (st, i) => (',' + (st.dead || '') + ',').indexOf(',' + i + ',') >= 0;
   const inHouse = (x, z) => x > -19.4 && x < 19.4 && z > -29.4 && z < -14.6;
   const tg = (id) => MO.level.targets.find((t) => t.id === id);
@@ -265,7 +266,7 @@
     paint: paint, par: [600, 900],
     exitLabel: 'Car', exitTitle: 'Get to Marcel\'s car at the back gate', exitHold: true,
     via: [[-34, -64], [-17, -31.5], [-17, -27.5], [0, -12.5], [0, -21], [21.5, -20], [28, -20], [49, -20], [58, -20], [0, 62]],
-    mapNotes: [[-6, -22, 'House'], [16, -21, 'Study'], [37, -11, 'Signals office'], [37, -20, 'Stable yard'], [-34, -66, 'Breach'], [58.5, -24.5, 'Back gate'], [0, 4, 'Forecourt'], [37, 37, 'Huts'], [-40, 6, 'Garden'], [-14, -48, 'Lawn']],
+    mapNotes: [[-6, -22, 'House'], [16, -21, 'Study'], [37, -5, 'Signals office'], [38, -17.2, 'Stable yard'], [-34, -66, 'Breach'], [58.5, -24.5, 'Back gate'], [0, 4, 'Forecourt'], [37, 37, 'Huts'], [-40, 6, 'Garden'], [-14, -48, 'Lawn']],
     build: (b, L, rnd) => {
       const HX = [-19.4, -12.65, -12.35, -5.65, -5.35, 5.35, 5.65, 12.35, 12.65, 19.4];      // the rooms' inner faces, west to east
       const C = { kit: [1.0, 0.98, 0.9], cor: [0.92, 0.86, 0.76], mess: [1.0, 0.84, 0.7], hall: [1.08, 1.02, 0.92], ops: [0.82, 0.86, 0.9], study: [0.72, 0.84, 0.68] };
@@ -561,9 +562,13 @@
       { x: -17, z: -30.4, y: 2.6, label: MO.T('Kitchen door'), get hide() { return phase(M.state_()) !== 0; } }
     ].concat(SUP.map((s) => ({ x: s.x, z: s.z, y: 1.1, label: MO.T('Ammunition'), opt: true, get hide() { const i = phase(M.state_()); return i < s.ph[0] || i > s.ph[1]; } }))),
     shade: (x, z) => z < -64.4,      // the woods outside the wall: nobody on the lawn makes you out there (enemy.js). Until 24 December 2026 the first patrol saw you through the breach two to four seconds after you got control, before Dunning had said to keep low
+    // until the safe goes up the men of the house and its front keep their posts: a call or a shot puts them on their guard and no
+    // more (enemy.js), save for one a room away once you are in the house. A man who sees you himself still fights. Until 25
+    // December 2026 each man shot on the lawn called the ones within 22 to 30 m, and the calls ran on through the walls until
+    // most of the house was out there: up to 14 men on you at once
+    stays: (s, x, z) => { const ph = phase(MO.mission.state_()); return (s.post.part === 'house' || s.post.part === 'front') && (ph === 0 || (ph === 1 && Math.hypot(s.x - x, s.z - z) > ROOM)); },
     skipPost: (p, st) => { const r = PART[p.part], i = phase(st); return !r || i < r[0] || i > r[1] || isDead(st, MO.level.posts.indexOf(p)); },
-    intro: (M) => { M.say(WHO, 'The corps that sent those tanks at the crossroads is run from this house. The plans for their next attack are in a safe in the general\'s study, at the east end.', 7);
-      M.say(WHO, 'They can\'t see you in these trees. Go through the breach when the patrol turns his back, then left. The old hedge walk runs to the kitchen door. Keep low in it, and take the man at the end from behind.', 9); },
+    intro: (M) => { M.say(WHO, 'They can\'t see you in these trees. Go through the breach when the patrol turns his back, then left. The old hedge walk runs to the kitchen door. Keep low in it, and take the man at the end from behind.', 9); },
     onBegin: (M, st) => {
       const P = MO.player, EN = MO.enemies, i = phase(st);
       if (godByMe) { P.god = false; godByMe = false; }

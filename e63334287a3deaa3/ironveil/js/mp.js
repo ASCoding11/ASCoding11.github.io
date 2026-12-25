@@ -420,7 +420,9 @@
   MP.boom = (n, x, y, z) => { if (MP.state === 'match' && round && round.bt) MP.bots.boom(n.by || Net.uid, x, y, z); };
   /* actions.js asks, as a grenade goes off within reach of you: how hard does it hurt you (times the campaign's)? Yours and theirs do, your side's do not. */
   MP.blast = (n) => { const by = n.by || Net.uid; if (MP.state !== 'match' || protectT > 0) return 0; if (by !== Net.uid && teamOf(by) === me.tm) return 0; lastBy = { uid: by, how: 'grenade', t: MO.time }; return TV.blast; };
-  MO.on('nade', (n) => { n.by = Net.uid; thrown++; if (MP.state === 'match' && round) Net.ev({ k: 'g', r: round.id, x: r2(n.p.x), y: r2(n.p.y), z: r2(n.p.z), vx: r2(n.v.x), vy: r2(n.v.y), vz: r2(n.v.z) }); });
+  /* your grenade leaves your hand: the others are sent the throw, rounded, and each page flies it for itself, so yours flies the rounded one too */
+  MO.on('nade', (n) => { n.by = Net.uid; thrown++; if (MP.state !== 'match' || !round) return; const p = n.p, w = n.v; p.set(r2(p.x), r2(p.y), r2(p.z)); w.set(r2(w.x), r2(w.y), r2(w.z));
+    Net.ev({ k: 'g', r: round.id, x: p.x, y: p.y, z: p.z, vx: w.x, vy: w.y, vz: w.z }); });
 
   /* someone went down (you tell the room when it is you; everyone counts it the same way) */
   function killed(v, by, how, w) {
@@ -758,7 +760,7 @@ body.touch #mp-score{top:calc(var(--gt) + 28px);font-size:21px;gap:8px}body.touc
 .h-mark.f{color:#8cc8ff}.h-mark.f i{border-color:#8cc8ff;background:#2f6fb4}.h-mark.e{color:#ff9d86}.h-mark.e i{border-color:#ff9d86;background:#b5432c}
 #mp-net{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 112px);transform:translateX(-50%);z-index:60;background:var(--solid);border:1px solid var(--line);color:var(--brass-hot);font-family:var(--f-ui);font-size:14px;letter-spacing:.08em;padding:7px 14px;white-space:nowrap;display:none}#mp-net.on{display:block}
 #mp-note{color:var(--brass-hot);margin:0 0 10px}.mp-quick[hidden]{display:none!important}.mp-quick{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:12px 0 10px;font-family:var(--f-ui);font-size:13px;letter-spacing:.12em;color:var(--dim)}
-body:has(#mp-board.on) #intro{opacity:0}body.touch:has(#mp-board.on) #touch .tb:not(#t-board):not(#t-pause){opacity:.15}body.touch:has(#mp-board.on) #t-board{border-color:var(--brass);color:var(--brass)}      /* (the button that shuts the table again stays in sight) */
+body:has(#mp-board.on) #intro,body:not(.touch):has(#mp-board.on) #h-hint{opacity:0}body.touch:has(#mp-board.on) #touch .tb:not(#t-board):not(#t-pause){opacity:.15}body.touch:has(#mp-board.on) #t-board{border-color:var(--brass);color:var(--brass)}      /* (the button that shuts the table again stays in sight) */
 @media (max-width:560px){.mp-teams{grid-template-columns:1fr}#mp-lobby .card>h2:has(~ #mp-room:not([hidden]))+p,#mp-lobby .mp-r.open~.mp-r.open{display:none}#mp-lobby .mp-r.open[data-n]::after{content:attr(data-n);margin-left:6px}
 body.mp .h-clock,body.touch.mp .h-clock{left:calc(var(--gl) + 196px);right:auto;top:calc(var(--gt) + 28px);font-size:20px;text-align:left}
 #mp-score,body.touch #mp-score{font-size:20px;gap:7px}#mp-feed,body.touch #mp-feed{right:var(--gr);top:calc(var(--gt) + 162px)}body.touch.mp #h-hint{top:calc(var(--gt) + 214px);left:var(--gl);transform:none;width:calc(100vw - 92px)}#mp-feed div{font-size:13px}#mp-feed div:nth-last-child(n+3){display:none}

@@ -341,7 +341,6 @@ body.touch #keysMenu,body.touch #keysPause{display:none}
   #teams{grid-template-columns:1fr 1fr}
   .lbopts{grid-template-columns:1fr}
 }
-@media (max-width:560px){.qzRow #room{flex:1 0 100%!important}}   /* Quizstream has a third button in the room row: the code gets its own line */
 @media (max-width:560px){#resTable th:nth-child(4),#resTable td:nth-child(4){display:none}.card{padding:18px 16px 14px}.logo{font-size:38px}}
 @media (max-height:560px){#tower li:nth-child(n+9):not(.me):not(.gap){display:none}}
 
@@ -364,7 +363,6 @@ body.touch #keysMenu,body.touch #keysPause{display:none}
 <script src="/e63334287a3deaa3/replay.js" data-game="slipstream" defer></script> <!-- replay clips (../replay.js) -->
 <script src="/e63334287a3deaa3/gamechat.js" defer></script>
 <script src="/adrefresh.js" defer></script>
-<script src="/e63334287a3deaa3/cosmetics.js" defer></script> <!-- switched off (see README): garage.js is only fetched when something needs it -->
 <script src="/e63334287a3deaa3/wallet.js" defer></script>
 </head>
 <body>
@@ -544,22 +542,13 @@ const $=id=>document.getElementById(id);
 // in the room wears something (see the boot code at the end). Until then COS is null, every `if(COS)` in this file is
 // skipped, and the game is exactly as it was.
 let COS=null;
-// Quizstream (../quizstream/, see README): the class quiz version of this game. That page opens this one with ?quiz=1
-// and ../quizstream/quiz.js is loaded at the end of this script; every hook here is `if(QUIZ)` or `QUIZ_ON`. A right
-// answer evolves the player's own car one era (c.qe, 0 to 9: a 1950s racer, today's car, then three future cars up to a
-// rocket-powered flying car, drawn by quiz.js; a flying car's mesh is lifted off the ground and the cameras follow it), and
-// each era has a higher top speed and more acceleration (c.qv and c.qa, see physics). A bot drives the car while a
-// question is on screen, and because of that nothing from a quiz race counts for the leaderboards, ranked ratings or
-// sponsor challenges. Quiz mode has no boost (no ERS): the car's era is the only extra speed. Quiz races are people only (no bots, like a party race), the other cars are ghosts that can be
-// driven through (no car-to-car contact), and every quiz race is on the Quizstream Speedway, a track only quiz mode
-// has. Without ?quiz=1 nothing is loaded and the game is unchanged.
-const QUIZ_ON=/[?&]quiz=/.test(location.search);let QUIZ=null;
-const QUIZ_V=5;   // bump with every Quizstream change: it is in quiz.js's address (and the Quizstream page's v= for this page), so no browser keeps an old copy
+// Quiz mode (Quizstream, deleted in December 2026) is switched off for good: every `if(QUIZ)` and `QUIZ_ON` below is never true.
+const QUIZ_ON=false,QUIZ=null;
 // Grand Prix weekend and Championship (weekend.js, see README): qualifying, a season, tyres, pit stops, jump starts and
 // flags, for one player. The file is fetched when one of them is opened. Its sessions run in mode 'gp' and have race.gp;
 // every hook here is `if(race.gp)` or reads a number only weekend.js sets on a car (c.tg tyre grip, c.pit in the pit lane,
 // c.blue letting a leader by), so a race of any other kind drives, times and records exactly as it did without it.
-let GP=null;const GP_V=3;   // bump with every change to weekend.js (it is in the file's address), so no browser runs an old copy
+let GP=null;const GP_V=4;   // bump with every change to weekend.js (it is in the file's address), so no browser runs an old copy
 const TAU=Math.PI*2;
 const clamp=(v,a,b)=>v<a?a:v>b?b:v;
 const lerp=(a,b,t)=>a+(b-a)*t;
@@ -671,15 +660,6 @@ const SKIES={
   dusk:{sky:['#2f2a66','#ff9d5c'],fog:'#e9a070',sun:[.8,.35,-.3],sunCol:0xffc08a,hemiI:.7,hill:'#7a4a44'},
   night:{sky:['#02040b','#18223f'],fog:'#121a30',sun:[.25,1,.3],sunCol:0xe6ecff,hemiI:.5,hill:'#121829',night:1}
 };
-// Quizstream only: two long straights joined by two wide half-circle turns, so there is time to read a question.
-if(QUIZ_ON){
-  const LS=1500,R=120,pts=[[0,0],[250,0],[750,0],[1250,0],[LS,0]];
-  for(let k=1;k<8;k++){const a=k*Math.PI/8;pts.push([Math.round(LS+R*Math.sin(a)),Math.round(R-R*Math.cos(a))])}
-  pts.push([LS,2*R],[1250,2*R],[750,2*R],[250,2*R],[0,2*R]);
-  for(let k=1;k<8;k++){const a=k*Math.PI/8;pts.push([Math.round(-R*Math.sin(a)),Math.round(R+R*Math.cos(a))])}
-  FANTASY_TRACKS.push({id:'quiz-speedway',s:'Speedway',n:'Quizstream Speedway',c:'Original',sub:'Two long straights, two turns',line:320,props:'park',hw:9,
-    sunCol:0xffffff,hemiI:.85,hill:'#4d6b5a',sky:['#3d86d6','#cfe6f6'],ground:'#4a8a3a',fog:'#cfe3f2',sun:[.6,1,.35],pts});
-}
 const TRACKS=REAL_TRACKS.map(t=>{
   const f=t.pts.split(',').map(Number),pts=[];for(let i=0;i+1<f.length;i+=2)pts.push([f[i],f[i+1]]);
   return Object.assign({},t,SKIES[t.sky],{pts,sub:t.c,tod:t.sky});
@@ -725,16 +705,17 @@ function sampleTrack(P){
 // Map data can draw a hairpin as a near-instant cusp; ease any bend tighter than MIN_R into a drivable arc
 // (Laplacian smoothing spreads the turn over more road without changing where the corner is), then respace.
 const MIN_R=14;
-function roundCorners(P){
-  const N=P.length;let pts=P.map(p=>p.slice());
+function* roundCorners(P){
+  const N=P.length,pts=P.map(p=>p.slice()),nw=new Float64Array(N*2),hot=new Uint8Array(N),mark=new Uint8Array(N);
   const turn=(i)=>{const a=pts[(i-1+N)%N],b=pts[i],c=pts[(i+1)%N];return Math.abs(angDiff(Math.atan2(c[1]-b[1],c[0]-b[0]),Math.atan2(b[1]-a[1],b[0]-a[0])))/Math.hypot(c[0]-a[0],c[1]-a[1])*2};
+  for(let i=0;i<N;i++)hot[i]=turn(i)>1/MIN_R?1:0;
   for(let it=0;it<8000;it++){   // until no bend is tighter than MIN_R (Monaco's hairpin needs about 2,000 passes)
-    const hot=[];for(let i=0;i<N;i++)if(turn(i)>1/MIN_R)hot.push(i);
-    if(!hot.length)break;
-    const mark=new Uint8Array(N);for(const i of hot)for(let k=-6;k<=6;k++)mark[(i+k+N)%N]=1;
-    const nx=pts.map(p=>p.slice());
-    for(let i=0;i<N;i++)if(mark[i]){const a=pts[(i-1+N)%N],c=pts[(i+1)%N];nx[i][0]=pts[i][0]*.5+(a[0]+c[0])*.25;nx[i][1]=pts[i][1]*.5+(a[1]+c[1])*.25}
-    pts=nx;
+    let any=false;mark.fill(0);for(let i=0;i<N;i++)if(hot[i]){any=true;for(let k=-6;k<=6;k++)mark[(i+k+N)%N]=1}
+    if(!any)break;
+    for(let i=0;i<N;i++)if(mark[i]){const a=pts[(i-1+N)%N],c=pts[(i+1)%N];nw[i*2]=pts[i][0]*.5+(a[0]+c[0])*.25;nw[i*2+1]=pts[i][1]*.5+(a[1]+c[1])*.25}
+    for(let i=0;i<N;i++)if(mark[i]){pts[i][0]=nw[i*2];pts[i][1]=nw[i*2+1]}
+    for(let i=0;i<N;i++)if(mark[i]||mark[(i+1)%N]||mark[(i-1+N)%N])hot[i]=turn(i)>1/MIN_R?1:0;   // only a bend whose points have just moved can have changed
+    if(it%60===59)yield;
   }
   // respace evenly
   const cum=[0];for(let i=1;i<=N;i++){const a=pts[i-1],b=pts[i%N];cum.push(cum[i-1]+Math.hypot(b[0]-a[0],b[1]-a[1]))}
@@ -747,11 +728,11 @@ function cornerSpeed(k){
   if(r*DF>=.985)return VMAX*1.4;
   return Math.sqrt(r*G0/(1-r*DF));
 }
-function buildTrack(def){
+function* buildTrack(def){
   HALF_W=def.hw||7;
   WALL=def.street?HALF_W+KERB_W+1.6:21;
   const sm=sampleTrack(def.pts);
-  let pts=roundCorners(sm.pts);const N=pts.length,L=sm.L,ds=L/N;
+  yield;let pts=yield* roundCorners(sm.pts);yield;const N=pts.length,L=sm.L,ds=L/N;
   const sh=Math.round(def.line/ds)%N;pts=pts.slice(sh).concat(pts.slice(0,sh));
   const X=new Float32Array(N),Z=new Float32Array(N),TX=new Float32Array(N),TZ=new Float32Array(N),NX=new Float32Array(N),NZ=new Float32Array(N);
   for(let i=0;i<N;i++){X[i]=pts[i][0];Z[i]=pts[i][1]}
@@ -768,6 +749,7 @@ function buildTrack(def){
   const RL=new Float32Array(N),lim=HALF_W-(def.street?AI.lineStreet:AI.line);
   for(const [k,it] of [[24,60],[12,80],[6,90],[3,60]]){
     for(let n=0;n<it;n++){
+      if(n%20===19)yield;
       for(let i=0;i<N;i++){
         const a=(i-k+N)%N,b=(i+k)%N;
         const ax=X[a]+NX[a]*RL[a],az=Z[a]+NZ[a]*RL[a],bx=X[b]+NX[b]*RL[b],bz=Z[b]+NZ[b]*RL[b];
@@ -776,7 +758,7 @@ function buildTrack(def){
       }
     }
   }
-  const RLs=smooth(RL,3);
+  yield;const RLs=smooth(RL,3);
   const RX=new Float32Array(N),RZ=new Float32Array(N);for(let i=0;i<N;i++){RX[i]=X[i]+NX[i]*RLs[i];RZ[i]=Z[i]+NZ[i]*RLs[i]}
   const KR=curv(RX,RZ);
   // Target speeds along the racing line, with a braking pass backwards round the lap.
@@ -799,6 +781,7 @@ function buildTrack(def){
   // (Baku, Monaco and Montreal pass within 16-30 m of themselves), so the two roads never share a barrier.
   const WP=new Float32Array(N).fill(WALL),WN=new Float32Array(N).fill(WALL),skip=Math.ceil(120/ds),floor=HALF_W+KERB_W*.6;
   for(let i=0;i<N;i++){
+    if(i%200===199)yield;
     for(let j=0;j<N;j+=2){
       let dd=Math.abs(i-j);dd=Math.min(dd,N-dd);if(dd<skip)continue;
       const vx=X[j]-X[i],vz=Z[j]-Z[i];if(vx*vx+vz*vz>(2*WALL+20)*(2*WALL+20))continue;
@@ -836,7 +819,7 @@ let track=null;
 // nearest centre-line sample; searches near `hint` first
 function nearest(x,z,hint){
   const T=track,N=T.N;let best=-1,bd=1e18;
-  if(hint>=0){for(let j=-24;j<=24;j++){const i=(hint+j+N)%N,dx=x-T.X[i],dz=z-T.Z[i],d=dx*dx+dz*dz;if(d<bd){bd=d;best=i}}if(bd<45*45)return best}
+  if(hint>=0){for(let j=-24,i=(hint-24+N)%N;j<=24;j++,i=i+1===N?0:i+1){const dx=x-T.X[i],dz=z-T.Z[i],d=dx*dx+dz*dz;if(d<bd){bd=d;best=i}}if(bd<45*45)return best}
   for(let i=0;i<N;i++){const dx=x-T.X[i],dz=z-T.Z[i],d=dx*dx+dz*dz;if(d<bd){bd=d;best=i}}
   return best;
 }
@@ -874,7 +857,7 @@ function makeCar(seat){
 // party: a party launch's room (people only): only the people's cars race, lined up from the front of the grid.
 // race.seatCar is the car in each seat (undefined for an empty one); race.cars is every car that races.
 function newRace(o){
-  if(GP)GP.clear();   // takes the pit lane off the circuit
+  whenReady=null;if(GP)GP.clear();   // takes the pit lane off the circuit
   if(QUIZ_ON){o.track=QUIZ_TRACK;if(!o.attract)o.party=true}
   const T=setTrack(o.track);
   let cars=[];
@@ -1009,17 +992,25 @@ function contactRemote(l,r,dt){
   else if(l.v>r.v){const d=l.v-r.v;l.v-=d*Math.min(1,6*dt);hit=d}
   return hit;
 }
-function slipstream(c){
-  let best=0;const L=track.L;
-  for(const o of race.cars){
+// a move of `part` of the way in each 1/120 s, for a step of any length
+const share=(part,dt)=>{const k=dt*120;return k===1?part:1-Math.pow(1-part,k)};
+function slipstream(c,dt){
+  let best=0;const R=race.cars;if(looked!==c)lookAhead(c);looked=null;
+  for(let q=0;q<R.length;q++){const o=R[q];
     if(o===c)continue;
-    let dp=((o.P-c.P)%L+L)%L;if(dp>L/2)continue;
+    const dp=ahead[q];
     if(dp<5||dp>36||Math.abs(o.lat-c.lat)>2.6)continue;
     best=Math.max(best,1-(dp-5)/31);
   }
-  c.slip=lerp(c.slip,best,.1);
+  c.slip=lerp(c.slip,best,share(.1,dt));
 }
 
+// How far ahead of car c each car is, going forward round the lap (0 to one lap), in the order of race.cars.
+let ahead=new Float64Array(SEATS),looked=null;   // looked: the car it was last worked out for, while nothing has moved since (botInput, then slipstream)
+function lookAhead(c){
+  const R=race.cars,L=track.L,P=c.P;if(ahead.length<R.length)ahead=new Float64Array(R.length);
+  for(let i=0;i<R.length;i++){const d=R[i].P-P;if(d>-L&&d<L){const e=d+L;ahead[i]=e>=L?e-L:e}else ahead[i]=((d%L)+L)%L}
+}
 // ---------- bots ----------
 // Bot driving constants: braking (dec m/s² at skill 1, scaled by skill^decPow below 1; the car can do ~44,
 // and followDec of it with a car within followGap m ahead), how far ahead to plan (samples) and the lead (m)
@@ -1036,13 +1027,20 @@ const AI={dec:44,decTr:38,decPow:3,ahead:60,lead:0,offK:.035,offMax:.2,skLo:20,s
   lockC:[2,3,5],lockT:[1,1.6,2.2],clearOff:1.5,edge:2,line:1.2,lineStreet:1.8};
 // how much of a corner speed v is left with tyre grip tg (cornerSpeed solved again for the grip)
 function tyreK(tg,v){return Math.sqrt(tg/Math.max(.2,1+DF*(1-tg)*v*v/G0))}
+// the corner speeds of this circuit for this car's skill (v), and their squares (q)
+function botSpeeds(c,T){
+  const sk=c.skill;let S=c.vs;if(S&&S.T===T&&S.sk===sk)return S;
+  S=c.vs={T,sk,v:new Float64Array(T.N),q:new Float64Array(T.N)};
+  for(let i=0;i<T.N;i++){const v=T.VC[i],x=S.v[i]=v*(sk<=1?sk:1+(sk-1)*clamp((v-AI.skLo)/AI.skW,0,1));S.q[i]=x*x}
+  return S;
+}
 function botInput(c,dt,t){
   const T=track,N=T.N,ai=c.ai,inp={thr:0,brk:0,steer:0,boost:false};
   if(t<ai.react){ai.off=ai.tgt=c.lat-track.RL[Math.max(0,c.idx)];ai.hold=5;return inp}
-  const L=T.L;let blk=null,bdp=1e9;
-  for(const o of race.cars){
+  const L=T.L,cars=race.cars;let blk=null,bdp=1e9;lookAhead(c);looked=c;
+  for(let q=0;q<cars.length;q++){const o=cars[q];
     if(o===c)continue;
-    let dp=((o.P-c.P)%L+L)%L;if(dp>L/2)continue;
+    const dp=ahead[q];if(dp>L/2)continue;
     if(dp>1.5&&dp<42&&Math.abs(o.lat-c.lat)<3.1&&dp<bdp){bdp=dp;blk=o}
   }
   const i=c.idx;
@@ -1053,12 +1051,14 @@ function botInput(c,dt,t){
   // concertina.
   const close=blk&&bdp<AI.followGap&&Math.abs(blk.lat-c.lat)<2.5,clear=!blk&&Math.abs(ai.off)<AI.clearOff;
   const sk=c.skill,D=(clear?AI.dec:AI.decTr)*Math.pow(Math.min(1,sk),AI.decPow)*(close?AI.followDec:1)*(c.tg||1),lb=Math.max(0,c.v)*AI.boostLook;
-  let vcs=v=>v*(sk<=1?sk:1+(sk-1)*clamp((v-AI.skLo)/AI.skW,0,1));
-  if(c.tg){const f=vcs,tg=c.tg;vcs=v=>f(v)*tyreK(tg,v)}   // Grand Prix races: what the tyres have left
-  let vt0=vcs(T.VC[i]),vb=vt0;
-  for(let k=1;k<=AI.ahead;k++){const vc=vcs(T.VC[(i+k)%N]),d=k*T.ds-AI.lead;
-    const w=Math.sqrt(vc*vc+2*D*Math.max(0,d));if(w<vt0)vt0=w;
-    const wb=Math.sqrt(vc*vc+2*D*Math.max(0,d-lb));if(wb<vb)vb=wb}
+  const S=botSpeeds(c,T),tg=c.tg;   // tg: Grand Prix races, what the tyres have left
+  let vt0=S.v[i];if(tg)vt0*=tyreK(tg,T.VC[i]);let vb=vt0,m0=Infinity,mb=Infinity;
+  // (the smallest of the squares, and one square root at the end: the further look can't be slower once the braking alone sheds more)
+  for(let k=1,j=i+1;k<=AI.ahead;k++,j++){if(j>=N)j-=N;const d=k*T.ds-AI.lead,e=2*D*Math.max(0,d),b=2*D*Math.max(0,d-lb);
+    if(b>=mb&&e>=m0)break;
+    let q=S.q[j];if(tg){const vc=S.v[j]*tyreK(tg,T.VC[j]);q=vc*vc}
+    if(q+e<m0)m0=q+e;if(q+b<mb)mb=q+b}
+  vt0=Math.min(vt0,Math.sqrt(m0));vb=Math.min(vb,Math.sqrt(mb));
   if(c.fin)vt0*=.72;
   let vt=vt0*(1-Math.min(AI.offMax,Math.abs(ai.off)*AI.offK));
   ai.hold-=dt;
@@ -1076,9 +1076,9 @@ function botInput(c,dt,t){
   const look=9+Math.max(0,c.v)*.3,j=(i+Math.round(look/T.ds))%N;
   // cars alongside or just ahead box us in: keep a car's width from them instead of steering into them
   let lo=-(HALF_W-1.2),hi=HALF_W-1.2,boxed=null;
-  for(const o of race.cars){
+  for(let q=0;q<cars.length;q++){const o=cars[q];
     if(o===c)continue;
-    let dp=((o.P-c.P)%L+L)%L;if(dp>L/2)dp-=L;
+    let dp=ahead[q];if(dp>L/2)dp-=L;
     if(dp<-6.5||dp>10)continue;
     if(Math.abs(o.lat-c.lat)>3.4)continue;
     if(o.lat>=c.lat)hi=Math.min(hi,o.lat-2.8);else lo=Math.max(lo,o.lat+2.8);
@@ -1233,10 +1233,13 @@ function order(){
   cs.sort((a,b)=>(a.fin&&b.fin)?(race.online?0:(b.finK||0)-(a.finK||0))||raceTime(a)-raceTime(b):a.fin?-1:b.fin?1:b.P-a.P);
   return cs;
 }
+// Time goes in steps of about 1/120 s, two for each picture at 60 a second. The clock is read once for each pair, so 15
+// pictures a second or 120 drive exactly like 60.
+function stepAll(dt){const n=Math.max(1,Math.round(dt*120)),h=dt/n;for(let i=0;i<n;i++)stepRace(h,((n-1-i)>>1)*2*h)}
 let testAuto=false; // automated checks only (window.__ss.auto): a bot drives the player's car
-function stepRace(dt){
+function stepRace(dt,back){   // back: how long before now this step is
   const R=race;if(!R)return;
-  const t=raceT(),live=t>=0;
+  const t=raceT()-(back||0),live=t>=0,ease=share(.35,dt);
   const cars=R.cars;
   for(const c of cars){
     if(c.ctrl==='remote'){predictRemote(c,dt);if(t>=0)drsUpdate(c,t);continue}
@@ -1244,8 +1247,8 @@ function stepRace(dt){
     let inp=c.ctrl==='me'&&!c.fin&&!testAuto&&!(QUIZ&&QUIZ.auto)?humanInput(c,dt):botInput(c,dt,t);
     if(R.gp)GP.input(c,inp,t);
     if(c.ctrl==='me'&&c.fin)c.vcap=.7;
-    slipstream(c);
-    c.steer=lerp(c.steer,inp.steer,.35);c.thr=inp.thr;c.brk=inp.brk;
+    slipstream(c,dt);
+    c.steer=lerp(c.steer,inp.steer,ease);c.thr=inp.thr;c.brk=inp.brk;
     physics(c,inp,dt,live);
     trackUpdate(c);
     const hit=walls(c);
@@ -1258,7 +1261,8 @@ function stepRace(dt){
     }else if(live&&c.ctrl==='bot'&&Math.abs(c.v)<2&&t>4){c.stuck+=dt;if(c.stuck>2.5)resetCar(c)}
   }
   if(!(QUIZ_ON&&!R.attract))for(let i=0;i<cars.length;i++)for(let j=i+1;j<cars.length;j++){   // quiz races: the other cars are ghosts
-    const a=cars[i],b=cars[j];
+    const a=cars[i],b=cars[j],dx=b.x-a.x,dz=b.z-a.z;
+    if(dx*dx+dz*dz>49&&a.ctrl!=='remote'&&b.ctrl!=='remote')continue;   // too far apart to touch (collide): nearly every pair
     if(a.ctrl==='remote'&&b.ctrl==='remote'||a.pit||b.pit||a.freeT>t||b.freeT>t)continue;   // the pit lane has no contact
     const h=a.ctrl==='remote'?contactRemote(b,a,dt):b.ctrl==='remote'?contactRemote(a,b,dt):collide(a,b);
     if(h>0){a.lastContact=b.lastContact=t}
@@ -1283,6 +1287,7 @@ function stepRace(dt){
 const cv=$('view'),ov=$('ov'),ox=ov.getContext('2d');
 let touchUI=matchMedia('(pointer:coarse)').matches;
 const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:!touchUI,powerPreference:'high-performance'});
+renderer.debug.checkShaderErrors=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);   // asking after every shader whether it is all right makes the browser wait for it, so only a page on this computer asks
 renderer.setPixelRatio(Math.min(devicePixelRatio||1,touchUI?1.5:1.75));
 renderer.outputEncoding=THREE.sRGBEncoding;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
@@ -1295,7 +1300,7 @@ let W=1,H=1;
 function resize(){
   const r=document.body.getBoundingClientRect();W=Math.max(1,r.width|0);H=Math.max(1,r.height|0);
   renderer.setSize(W,H,false);camera.aspect=W/H;camera.updateProjectionMatrix();
-  const d=Math.min(devicePixelRatio||1,2);ov.width=W*d;ov.height=H*d;ox.setTransform(d,0,0,d,0,0);
+  const d=Math.min(devicePixelRatio||1,2);ov.width=W*d;ov.height=H*d;ox.setTransform(d,0,0,d,0,0);tagW.clear();
 }
 addEventListener('resize',resize);
 
@@ -1305,15 +1310,22 @@ function canvasTex(w,h,draw,rep){
   t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
   if(rep)t.repeat.set(rep[0],rep[1]);return t;
 }
-function noise(g,w,h,base,amp,n){
+// A canvas only notes what is drawn and paints it all when it is read: ink makes it paint now, so the work is spread out.
+const ink=g=>g.getImageData(0,0,1,1);
+function* noise(g,w,h,base,amp,n){
   g.fillStyle=base;g.fillRect(0,0,w,h);
-  for(let i=0;i<n;i++){const v=Math.random()*amp*2-amp;g.fillStyle=v>0?`rgba(255,255,255,${v})`:`rgba(0,0,0,${-v})`;g.fillRect(Math.random()*w,Math.random()*h,1+Math.random()*2,1+Math.random()*2)}
+  for(let i=0;i<n;i++){if(i%2000===1999){ink(g);yield}const v=Math.random()*amp*2-amp;g.fillStyle=v>0?`rgba(255,255,255,${v})`:`rgba(0,0,0,${-v})`;g.fillRect(Math.random()*w,Math.random()*h,1+Math.random()*2,1+Math.random()*2)}
 }
-const TEX={
-  asphalt:canvasTex(256,256,(g,w,h)=>{noise(g,w,h,'#474a50',.1,12000);
+// The pictures and shapes every circuit needs. They are made a piece at a time, before the first circuit (see "circuits, a step at a time").
+const TEX={};
+function* makeTex(){
+  let G;TEX.asphalt=canvasTex(256,256,g=>{G=g});
+  yield* noise(G,256,256,'#474a50',.1,12000);
+  {const g=G,w=256,h=256;
     for(let i=0;i<14;i++){const x=Math.random()*w,y=Math.random()*h,rad=14+Math.random()*30,q=g.createRadialGradient(x,y,0,x,y,rad);q.addColorStop(0,'rgba(0,0,0,.09)');q.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=q;g.fillRect(x-rad,y-rad,rad*2,rad*2)}
-    for(let i=0;i<500;i++){g.fillStyle='rgba(225,228,235,.16)';g.fillRect(Math.random()*w,Math.random()*h,1,1)}}),
-  gravel:canvasTex(128,128,(g,w,h)=>noise(g,w,h,'#c9b48a',.16,5000)),
+    for(let i=0;i<500;i++){g.fillStyle='rgba(225,228,235,.16)';g.fillRect(Math.random()*w,Math.random()*h,1,1)}ink(g)}
+  yield;TEX.gravel=canvasTex(128,128,g=>{G=g});yield* noise(G,128,128,'#c9b48a',.16,5000);yield;
+  Object.assign(TEX,{
   kerb:canvasTex(4,64,(g)=>{g.fillStyle='#e8262f';g.fillRect(0,0,4,32);g.fillStyle='#f4f4f4';g.fillRect(0,32,4,32)}),
   fence:canvasTex(256,64,(g,w,h)=>{   // 10 m of catch fence: fine mesh you can see through, three cables, a post every 5 m
     g.clearRect(0,0,w,h);g.fillStyle='rgba(150,158,168,.13)';g.fillRect(0,0,w,h);g.strokeStyle='rgba(176,184,194,.34)';g.lineWidth=1;g.beginPath();for(let x=-64;x<w+64;x+=8){g.moveTo(x,0);g.lineTo(x+64,h);g.moveTo(x+64,0);g.lineTo(x,h)}g.stroke();
@@ -1325,7 +1337,8 @@ const TEX={
     for(let i=0;i<6;i++){const [b,f]=cols[i];g.fillStyle=b;g.fillRect(i*w/6,0,w/6,h);g.fillStyle=f;g.font='900 italic 30px Titillium Web, Arial, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(words[i],i*w/6+w/12,h/2+2)}
     g.fillStyle='rgba(0,0,0,.35)';g.fillRect(0,h-6,w,6);
   })
-};
+  });
+}
 // Colours written as #rrggbb are screen colours; the renderer lights in linear light, so convert them or they come out pale.
 const lin=c=>new THREE.Color(c).convertSRGBToLinear();
 // Ground: soft light and dark patches so it isn't one flat colour, fine grain, and on grass, mown stripes.
@@ -1376,25 +1389,36 @@ const CAR_SHADOW_TEX=canvasTex(128,64,(g,w,h)=>{
 });
 
 // Triangles between two lateral offsets along the track; mask picks which segments get built.
-function ribbon(T,la,lb,y,vScale,mask,colorFn){
-  const pos=[],uv=[],col=[];const N=T.N;
-  const L=(f,i)=>typeof f==='function'?f(i):f;
+function ribbon(T,la,lb,y,vScale,mask){
+  const N=T.N,A=typeof la==='function'?la:()=>la,B=typeof lb==='function'?lb:()=>lb,on=i=>!mask||mask(i)&&mask((i+1)%N);let n=0,o=0;for(let i=0;i<N;i++)if(on(i))n++;
+  const pos=new Float32Array(n*18),uv=new Float32Array(n*12);
+  const put=(k,l,u,v)=>{pos[o*3]=T.X[k]+T.NX[k]*l;pos[o*3+1]=y;pos[o*3+2]=T.Z[k]+T.NZ[k]*l;uv[o*2]=u;uv[o*2+1]=v;o++};
   for(let i=0;i<N;i++){
-    const j=(i+1)%N;if(mask&&!(mask(i)&&mask(j)))continue;
-    const a1=L(la,i),b1=L(lb,i),a2=L(la,j),b2=L(lb,j);
-    const p=(k,l)=>[T.X[k]+T.NX[k]*l,y,T.Z[k]+T.NZ[k]*l];
-    const A=p(i,a1),B=p(i,b1),C=p(j,a2),D=p(j,b2);
-    const v1=i*T.ds/vScale,v2=v1+T.ds/vScale;
-    pos.push(...A,...B,...C,...B,...D,...C);
-    uv.push(0,v1,1,v1,0,v2,1,v1,1,v2,0,v2);
-    if(colorFn){const c1=colorFn(i,a1),c2=colorFn(j,a2),c3=colorFn(i,b1),c4=colorFn(j,b2);col.push(...c1,...c3,...c2,...c3,...c4,...c2)}
+    if(!on(i))continue;const j=(i+1)%N,a1=A(i),b1=B(i),a2=A(j),b2=B(j),v1=i*T.ds/vScale,v2=v1+T.ds/vScale;
+    put(i,a1,0,v1);put(i,b1,1,v1);put(j,a2,0,v2);put(i,b1,1,v1);put(j,b2,1,v2);put(j,a2,0,v2);
   }
-  const g=new THREE.BufferGeometry();
-  g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
-  g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
-  if(colorFn)g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
-  g.computeVertexNormals();
-  return g;
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('uv',new THREE.BufferAttribute(uv,2));
+  g.computeVertexNormals();return g;
+}
+// The road itself: strips side by side, darker along the racing line, as one mesh.
+function* roadGeo(T,lanes,vScale){
+  const N=T.N,n=lanes*N*6,pos=new Float32Array(n*3),uv=new Float32Array(n*2),col=new Float32Array(n*3),nor=new Float32Array(n*3),dark=(i,l)=>1-Math.exp(-Math.pow((l-T.RL[i])/2.2,2))*.28;let o=0;
+  for(let k=0;k<lanes;k++){
+    const a=-HALF_W+k*2*HALF_W/lanes,b=a+2*HALF_W/lanes;
+    for(let i=0;i<N;i++){
+      const j=(i+1)%N,v1=i*T.ds/vScale,v2=v1+T.ds/vScale,P=[[i,a,0,v1],[i,b,1,v1],[j,a,0,v2],[j,b,1,v2]];
+      for(const q of [0,1,2,1,3,2]){const [s,l,u,v]=P[q];pos[o*3]=T.X[s]+T.NX[s]*l;pos[o*3+2]=T.Z[s]+T.NZ[s]*l;uv[o*2]=u;uv[o*2+1]=v;col[o*3]=col[o*3+1]=col[o*3+2]=dark(s,l);o++}
+      for(const t of [o-6,o-3]){const A=t*3,B=A+3,C=A+6,y=(pos[C+2]-pos[B+2])*(pos[A]-pos[B])-(pos[C]-pos[B])*(pos[A+2]-pos[B+2]);nor[A+1]=nor[B+1]=nor[C+1]=Math.sign(y)}
+    }
+    yield;
+  }
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('normal',new THREE.BufferAttribute(nor,3));g.setAttribute('uv',new THREE.BufferAttribute(uv,2));g.setAttribute('color',new THREE.BufferAttribute(col,3));return g;
+}
+// Several shapes of the same material as one, so they are drawn in one go: [geometry, matrix or nothing]
+function weld(list){
+  const L=list.map(([g,m])=>{let q=g.index?g.toNonIndexed():g;if(m){if(q===g)q=g.clone();q.applyMatrix4(m)}return q}),n=L.reduce((s,g)=>s+g.attributes.position.count,0),out=new THREE.BufferGeometry();
+  for(const [k,d] of [['position',3],['normal',3],['uv',2]]){const a=new Float32Array(n*d);let o=0;for(const g of L){a.set(g.attributes[k].array,o);o+=g.attributes[k].array.length}out.setAttribute(k,new THREE.BufferAttribute(a,d))}
+  return out;
 }
 function wallGeo(T,side,hgt,vScale,extra){
   const pos=[],uv=[];const N=T.N;
@@ -1425,7 +1449,7 @@ const lightMats={on:new THREE.MeshBasicMaterial({color:0xff1a26}),off:new THREE.
 function disposeWorld(){
   if(!world)return;
   scene.remove(world.g);
-  if(world.scn)world.scn.dispose();
+  for(const r of world.made)r.dispose();   // the scenery's pictures
   world.g.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material&&!o.material.shared){(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(m.map&&!m.map.shared)m.map.dispose();m.dispose()})}});
   world=null;
 }
@@ -1438,11 +1462,10 @@ function carEnv(D){
   scene.environment=carEnvTex=MK.env(renderer,{sky:D.sky[0],horizon:D.fog,ground:D.ground,k:D.night?.5:.8,
     lights:D.night?[[-20,24,16,7,'#fff6dc',7],[22,24,-10,7,'#fff6dc',7],[0,30,0,6,'#fff6dc',5],[-14,22,-24,6,'#fff6dc',6]]:[[s[0]/l*38,s[1]/l*38,s[2]/l*38,8,'#fff4e0',9],[-s[0]/l*30,26,-s[2]/l*30,12,'#eaf2ff',1.6]]});
 }
-function buildWorld(ti){
-  disposeWorld();
+function* buildWorld(){   // the circuit in `track`; the last one is gone by now (newCircuit)
   const T=track,D=SlipstreamScenery.look(T.def),g=new THREE.Group();   // look: the circuit's own sky, light and ground (places.js)
-  carEnv(D);
-  world={g,lights:[]};
+  carEnv(D);yield;
+  world={g,lights:[],made:[]};
   // sky, fog, light
   renderer.toneMappingExposure=D.night?1.15:1.05;
   // three.js r128 mixes fog in after the tone mapping, so the haze needs the colour the sky's horizon ends up as on screen
@@ -1450,7 +1473,7 @@ function buildWorld(ti){
   scene.fog=new THREE.Fog(haze,D.night?520:760,D.night?4600:5600);
   scene.background=haze;
   const sky=new THREE.Mesh(new THREE.SphereGeometry(6000,32,16),new THREE.MeshBasicMaterial({map:skyTex(D),side:THREE.BackSide,fog:false,depthWrite:false}));
-  sky.renderOrder=-1;g.add(sky);world.sky=sky;
+  sky.renderOrder=-1;g.add(sky);world.sky=sky;yield;
   sun.position.set(D.sun[0]*1000,D.sun[1]*1000,D.sun[2]*1000);
   // a stronger sun and a weaker fill than before, so faces turned away from the sun fall into shade and shapes read
   sun.color.set(D.sunCol);sun.intensity=D.night?1.05:1.3;
@@ -1466,57 +1489,50 @@ function buildWorld(ti){
   const gt=grassTex(D.ground);gt.repeat.set(gw/30,gw/30);
   // cut into squares and pushed back a little in depth: as two huge triangles it could win the depth test against the road lying 5 cm above it and hide it
   const ground=new THREE.Mesh(new THREE.PlaneGeometry(gw,gw,24,24),new THREE.MeshLambertMaterial({map:gt,color:D.night?0xa9abb4:0xffffff,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:4}));
-  ground.rotation.x=-Math.PI/2;ground.position.set(cx,-.05,cz);g.add(ground);
+  ground.rotation.x=-Math.PI/2;ground.position.set(cx,-.05,cz);g.add(ground);yield;
   // road with darker rubber along the racing line
   const asphalt=TEX.asphalt.clone();asphalt.needsUpdate=true;asphalt.repeat.set(1.4,1);
-  const lanes=8,base=new THREE.Color('#ffffff');
-  for(let k=0;k<lanes;k++){
-    const a=-HALF_W+k*2*HALF_W/lanes,b=a+2*HALF_W/lanes;
-    const geo=ribbon(T,a,b,0,10,null,(i,l)=>{const r=Math.exp(-Math.pow((l-T.RL[i])/2.2,2))*.28;const c=base.clone().multiplyScalar(1-r);return [c.r,c.g,c.b]});
-    const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({map:asphalt,vertexColors:true}));g.add(m);
-  }
+  g.add(new THREE.Mesh(yield* roadGeo(T,8,10),new THREE.MeshLambertMaterial({map:asphalt,vertexColors:true})));
   // white edge lines
   const white=new THREE.MeshLambertMaterial({color:0xf2f2f2});
-  g.add(new THREE.Mesh(ribbon(T,-HALF_W+.15,-HALF_W+.45,.015,10),white));
-  g.add(new THREE.Mesh(ribbon(T,HALF_W-.45,HALF_W-.15,.015,10),white));
+  const marks=[[ribbon(T,-HALF_W+.15,-HALF_W+.45,.015,10)],[ribbon(T,HALF_W-.45,HALF_W-.15,.015,10)]];yield;   // and the grid boxes, below
   // kerbs
   const kt=TEX.kerb.clone();kt.needsUpdate=true;
   const km=new THREE.MeshLambertMaterial({map:kt});
-  g.add(new THREE.Mesh(ribbon(T,HALF_W,HALF_W+KERB_W,.03,4,i=>T.KB[i]),km));
-  g.add(new THREE.Mesh(ribbon(T,-HALF_W-KERB_W,-HALF_W,.03,4,i=>T.KB[i]),km));
+  g.add(new THREE.Mesh(weld([[ribbon(T,HALF_W,HALF_W+KERB_W,.03,4,i=>T.KB[i])],[ribbon(T,-HALF_W-KERB_W,-HALF_W,.03,4,i=>T.KB[i])]]),km));yield;
   // gravel traps on the outside of the big corners
   const gm=new THREE.MeshLambertMaterial({map:TEX.gravel});
-  g.add(new THREE.Mesh(ribbon(T,HALF_W+KERB_W,i=>Math.max(HALF_W+KERB_W+.5,Math.min(HALF_W+KERB_W+GRAVEL_W,T.WP[i]-.3)),.01,6,i=>T.GR[i]===1),gm));
-  g.add(new THREE.Mesh(ribbon(T,i=>-Math.max(HALF_W+KERB_W+.5,Math.min(HALF_W+KERB_W+GRAVEL_W,T.WN[i]-.3)),-HALF_W-KERB_W,.01,6,i=>T.GR[i]===-1),gm));
+  g.add(new THREE.Mesh(weld([[ribbon(T,HALF_W+KERB_W,i=>Math.max(HALF_W+KERB_W+.5,Math.min(HALF_W+KERB_W+GRAVEL_W,T.WP[i]-.3)),.01,6,i=>T.GR[i]===1)],
+    [ribbon(T,i=>-Math.max(HALF_W+KERB_W+.5,Math.min(HALF_W+KERB_W+GRAVEL_W,T.WN[i]-.3)),-HALF_W-KERB_W,.01,6,i=>T.GR[i]===-1)]]),gm));yield;
   // street circuits: paved run-off up to the barriers
   if(D.street){
     const pm=new THREE.MeshLambertMaterial({color:lin(D.night?'#5d6068':'#8f918d')});
-    g.add(new THREE.Mesh(ribbon(T,HALF_W,i=>T.WP[i]+.3,.006,10),pm));
-    g.add(new THREE.Mesh(ribbon(T,i=>-T.WN[i]-.3,-HALF_W,.006,10),pm));
+    g.add(new THREE.Mesh(weld([[ribbon(T,HALF_W,i=>T.WP[i]+.3,.006,10)],[ribbon(T,i=>-T.WN[i]-.3,-HALF_W,.006,10)]]),pm));yield;
   }
   // barriers
   const wt=TEX.wall.clone();wt.needsUpdate=true;
   const wm=new THREE.MeshLambertMaterial({map:wt,side:THREE.DoubleSide});
-  const wall=[new THREE.Mesh(wallGeo(T,1,1.15,48),wm),new THREE.Mesh(wallGeo(T,-1,1.15,48),wm)];g.add(...wall);
+  const wall=[new THREE.Mesh(wallGeo(T,1,1.15,48),wm),new THREE.Mesh(wallGeo(T,-1,1.15,48),wm)];g.add(...wall);yield;
   const ft=TEX.fence.clone();ft.anisotropy=Math.min(4,ft.anisotropy);ft.needsUpdate=true;
   const fm=new THREE.MeshLambertMaterial({map:ft,side:THREE.DoubleSide,transparent:true,depthWrite:false});
   const fence=(sd)=>{const geo=wallGeo(T,sd,3,10,.05);geo.translate(0,1.15,0);return new THREE.Mesh(geo,fm)};
-  const fences=[fence(1),fence(-1)];g.add(...fences);
+  const fences=[fence(1),fence(-1)];g.add(...fences);yield;
+  const on=(geo,x,y,z,rx,ry,rz)=>[geo,M4(x,y,z,rx,ry,rz)];   // a shape put in its place, for weld
   world.rails={'1':[wall[0],fences[0]],'-1':[wall[1],fences[1]]};   // a Grand Prix race opens a gap for its pit lane (weekend.js)
   // DRS: white lines across the track at the detection and activation points, with boards beside them
   if(T.drs){
     const lineM=new THREE.MeshBasicMaterial({color:0xf4f4f4});
     const board=(txt,col)=>{const c=document.createElement('canvas');c.width=256;c.height=96;const x=c.getContext('2d');x.fillStyle=col;x.fillRect(0,0,256,96);x.fillStyle='#fff';x.font='900 italic 44px Titillium Web, Arial';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,128,50);
       const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return new THREE.MeshBasicMaterial({map:t,side:THREE.DoubleSide})};
-    const bDet=board('DRS DETECTION','#1b2a3a'),bAct=board('DRS','#11a85a');
+    const bDet=board('DRS DETECTION','#1b2a3a'),bAct=board('DRS','#11a85a'),lines=[],poles=[],signs=new Map([[bDet,[]],[bAct,[]]]);
     for(const z of T.drs){
       for(const [P0,mat] of [[z.det,bDet],[z.a,bAct]]){
-        const p=posAt(P0,0);const ln=new THREE.Mesh(new THREE.PlaneGeometry(.45,HALF_W*2),lineM);ln.rotation.set(-Math.PI/2,0,-p.h);ln.position.set(p.x,.022,p.z);g.add(ln);
+        const p=posAt(P0,0);lines.push(on(new THREE.PlaneGeometry(.45,HALF_W*2),p.x,.022,p.z,-Math.PI/2,0,-p.h));
         for(const sd of [-1,1]){const i=Math.round(P0/T.ds)%T.N,q=posAt(P0,sd*(Math.min(sd>0?T.WP[i]:T.WN[i],HALF_W+5)-.8));
-          const b=new THREE.Mesh(new THREE.PlaneGeometry(2.6,1),mat);b.position.set(q.x,2.6,q.z);b.rotation.y=-q.h-Math.PI/2;g.add(b);
-          const pole=new THREE.Mesh(new THREE.BoxGeometry(.12,2.1,.12),new THREE.MeshLambertMaterial({color:0x333a44}));pole.position.set(q.x,1.05,q.z);g.add(pole)}
+          signs.get(mat).push(on(new THREE.PlaneGeometry(2.6,1),q.x,2.6,q.z,0,-q.h-Math.PI/2,0));poles.push(on(new THREE.BoxGeometry(.12,2.1,.12),q.x,1.05,q.z))}
       }
     }
+    if(lines.length){g.add(new THREE.Mesh(weld(lines),lineM),new THREE.Mesh(weld(poles),new THREE.MeshLambertMaterial({color:0x333a44})));for(const [m,l] of signs)g.add(new THREE.Mesh(weld(l),m))}
   }
   // start line, grid boxes, light gantry
   const at=(P,lat,y)=>{const p=posAt(P,lat);return [p.x,y||0,p.z,p.h]};
@@ -1525,19 +1541,18 @@ function buildWorld(ti){
     TEX.checker.repeat.set(1,3.5);m.rotation.set(-Math.PI/2,0,-h);m.position.set(x,.025,z);g.add(m);
     for(let k=0;k<SEATS;k++){
       const P0=-(GRID_FRONT+GRID_GAP*k),lat=(k%2?1:-1)*3.1;
-      const [gx,,gz,gh]=at(P0+3.3,lat);const b=new THREE.Mesh(new THREE.PlaneGeometry(.35,2.6),white);b.rotation.set(-Math.PI/2,0,-gh);b.position.set(gx,.02,gz);g.add(b);
+      const [gx,,gz,gh]=at(P0+3.3,lat);marks.push(on(new THREE.PlaneGeometry(.35,2.6),gx,.02,gz,-Math.PI/2,0,-gh));
     }
+    g.add(new THREE.Mesh(weld(marks),white));
     const [x2,,z2,h2]=at(4,0);
     const gan=new THREE.Group();gan.position.set(x2,0,z2);gan.rotation.y=-h2;
     const dark=new THREE.MeshLambertMaterial({color:0x1a1d22});
-    for(const s of [-1,1]){const post=new THREE.Mesh(new THREE.BoxGeometry(.6,8,.6),dark);post.position.set(0,4,s*(HALF_W+2.4));gan.add(post)}
-    const beam=new THREE.Mesh(new THREE.BoxGeometry(.8,1.1,HALF_W*2+5.4),dark);beam.position.set(0,7.6,0);gan.add(beam);
+    const frame=[-1,1].map(s=>on(new THREE.BoxGeometry(.6,8,.6),0,4,s*(HALF_W+2.4)));frame.push(on(new THREE.BoxGeometry(.8,1.1,HALF_W*2+5.4),0,7.6,0));
     for(let k=0;k<5;k++){
-      const pod=new THREE.Mesh(new THREE.BoxGeometry(.5,2.2,.9),dark);pod.position.set(-.5,6.4,(k-2)*1.4);gan.add(pod);
-      const ls=[];for(let r=0;r<2;r++){const l=new THREE.Mesh(new THREE.CircleGeometry(.3,14),lightMats.off);l.rotation.y=-Math.PI/2;l.position.set(-.76,6.95-r*.8,(k-2)*1.4);gan.add(l);ls.push(l)}
-      world.lights.push(ls);
+      frame.push(on(new THREE.BoxGeometry(.5,2.2,.9),-.5,6.4,(k-2)*1.4));
+      const pair=new THREE.Mesh(weld([0,1].map(r=>on(new THREE.CircleGeometry(.3,14),-.76,6.95-r*.8,(k-2)*1.4,0,-Math.PI/2,0))),lightMats.off);gan.add(pair);world.lights.push([pair]);
     }
-    g.add(gan);
+    gan.add(new THREE.Mesh(weld(frame),dark));g.add(gan);yield;
   }
   // which side of the start straight is the infield?
   const p0=posAt(0,0),inSide=insidePoly(T,p0.x+Math.cos(p0.h+Math.PI/2)*60,p0.z+Math.sin(p0.h+Math.PI/2)*60)?1:-1;
@@ -1561,7 +1576,7 @@ function buildWorld(ti){
   // everything beyond the barriers: stands, pits, city, landmarks, hills, water, trees and their shadows (scenery.js, places.js)
   scene.add(g);
   world.inSide=inSide;
-  world.scn=SlipstreamScenery.build({track:T,def:D,group:g,scene,renderer,sky,touch:touchUI,shadowDir:world.shadowDir,inSide,clear,lamps,posAt,teams:TEAMS});
+  world.scn=yield* SlipstreamScenery.build({track:T,def:D,group:g,scene,renderer,sky,touch:touchUI,shadowDir:world.shadowDir,inSide,clear,lamps,posAt,teams:TEAMS,made:world.made});
 }
 function setLights(n){ // n = number of lit pods (0..5)
   if(!world)return;
@@ -1604,16 +1619,17 @@ const M4=(x,y,z,rx,ry,rz,sx,sy,sz)=>new THREE.Matrix4().compose(new THREE.Vector
 // body and body0 are the car close up and far off (on phones only your own is the close-up one), the same for the wheels; flip is a wheel for the
 // car's left side, where the outside face is the other way round. rings are for the Garage's stickers (garage.js).
 const SLOT={team:0,second:1,carbon:2,cam:3,body:4};
-const CAR_GEO=(()=>{
+const CAR_GEO={};
+function* makeCarGeo(){
   const B=(w,h,d)=>new THREE.BoxGeometry(w,h,d),turn=g=>MK.at(g,0,0,0,0,Math.PI/2,0);
-  const racer=d=>MK.racer({detail:d,list:true}),far=racer(0),near=racer(1),body=q=>mergeParts(q.list.map(g=>[turn(g),null,SLOT[g.userData.tag]]));
+  const racer=d=>MK.racer({detail:d,list:true}),far=racer(0);yield;const near=racer(1);yield;const body=q=>mergeParts(q.list.map(g=>[turn(g),null,SLOT[g.userData.tag]]));
   // a tyre with a coloured line on its side, a rim that shows how fast it turns. sd: 1 the car's right side, -1 its left, 0 both faces
   const wheel=(r,w,size,d,sd)=>{
     const q=MK.wheel({r,w,size,rim:'multi',detail:d,parts:true,sides:sd?1:2}),h=w/2+.004,L=[[q.tyre,0],[q.rim,1],[q.dark,2]];
     for(const k of sd?[1]:[1,-1])L.push([MK.wheelTurn(k>0?[[r-.058,h],[r-.08,h*.995]]:[[r-.08,-h*.995],[r-.058,-h]],d?24:16),3]);
     return mergeParts(L.map(([g,s])=>{g.deleteAttribute('color');return [MK.at(g,0,0,0,0,sd<0?Math.PI/2:-Math.PI/2,0),null,s]}));
   };
-  const wheels=(r,w,size)=>{const lo=[0,1,2].map(i=>wheel(r,w,size,0,[0,1,-1][i])),hi=[lo[0],wheel(r,w,size,1,1),wheel(r,w,size,1,-1)];return {lo,hi}};
+  const wheels=function*(r,w,size){const lo=[];for(const k of [0,1,-1]){lo.push(wheel(r,w,size,0,k));yield}const hi=[lo[0],wheel(r,w,size,1,1)];yield;hi.push(wheel(r,w,size,1,-1));yield;return {lo,hi}};
   // the steering wheel seen from the cockpit camera: two grips on a panel with a screen, buttons and shift lights, and the driver's gloves
   const steer=()=>{
     const G=[],p=(g,c,m)=>G.push(MK.paint(g,c,m)),K={r:.6,m:.2};
@@ -1624,12 +1640,13 @@ const CAR_GEO=(()=>{
       ['#ff3b3b','#ffd21f','#35d07f'].forEach((c,i)=>p(MK.at(MK.ball(.0085,.0085,.006,8),s*(.066+(i===1?.014:0)),.03-i*.024,-.013),c,{r:.4,e:.35}))}
     for(let i=0;i<7;i++)p(MK.at(MK.box(.011,.007,.005,.001),(i-3)*.0145,.05,-.012),i<3?'#35d07f':i<5?'#ff3b3b':'#4a8dff',{r:.4,e:.7});
     const g=MK.at(MK.join(G),0,0,0,0,Math.PI/2,0);return g};
-  const wf=wheels(.36,.38,.64),wr=wheels(.38,.46,.6),fl=turn(MK.box(1.13,.035,.3,.012)),hel=new THREE.SphereGeometry(.17,touchUI?14:22,touchUI?10:16);
+  const wf=yield* wheels(.36,.38,.64),wr=yield* wheels(.38,.46,.6),fl=turn(MK.box(1.13,.035,.3,.012)),hel=new THREE.SphereGeometry(.17,touchUI?14:22,touchUI?10:16);
   {const P=hel.attributes.position;for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),f=x>0?1.1:1.04;P.setXYZ(i,x*f+(y<0&&x>0?-y*.12:0),Math.max(-.15,y*1.02),P.getZ(i)*.95)}hel.computeVertexNormals();
     const N=hel.attributes.normal,ws=hel.parameters.widthSegments+1;for(let j=0;j<=hel.parameters.heightSegments;j++){const a=j*ws,b=a+ws-1,v=[N.getX(a)+N.getX(b),N.getY(a)+N.getY(b),N.getZ(a)+N.getZ(b)],l=Math.hypot(...v)||1;N.setXYZ(a,v[0]/l,v[1]/l,v[2]/l);N.setXYZ(b,v[0]/l,v[1]/l,v[2]/l)}}   // the seam down the back
-  return {body:body(near),body0:body(far),wf,wr,rings:near.rings,flapT:mergeParts([[fl,null,0]]),
-    helmet:hel,light:B(.05,.1,.12),swheel:steer(),shadow:new THREE.PlaneGeometry(6.8,3.2).rotateX(-Math.PI/2)};
-})();
+  yield;Object.assign(CAR_GEO,{body:body(near)});yield;
+  Object.assign(CAR_GEO,{body0:body(far),wf,wr,rings:near.rings,flapT:mergeParts([[fl,null,0]]),
+    helmet:hel,light:B(.05,.1,.12),swheel:steer(),shadow:new THREE.PlaneGeometry(6.8,3.2).rotateX(-Math.PI/2)});
+}
 const FLAME_GEO=new THREE.ConeGeometry(.19,1.15,10,1,true).rotateZ(Math.PI/2).translate(-.575,0,0);
 const MAT={
   flameOut:new THREE.MeshBasicMaterial({color:0x2a72ff,transparent:true,opacity:.78,depthWrite:false,side:THREE.DoubleSide}),
@@ -1653,13 +1670,16 @@ function flapGeo(team){const k='f'+team;return geoCache[k]||(geoCache[k]=paintGe
 // sd: 1 the right side, 2 the left, 0 (or left out) a wheel that is the same from both sides
 function wheelGeo(front,odd,sd,far){const k='w'+front+odd+(sd|0)+(far?'f':'');if(!geoCache[k]){const c=[...WHEEL_COLS,BAND[odd]];c.wheel=true;geoCache[k]=paintGeo((front?CAR_GEO.wf:CAR_GEO.wr)[far?'lo':'hi'][sd|0],c)}return geoCache[k]}
 // a helmet with a visor and a stripe over the crown, on the picture layout garage.js's helmets use
-const helmetMats={};
+const helmetMats={},helmetDark=k=>k.r*.3+k.g*.6+k.b*.1<.25;
+function helmetFace(g,shell,stripe,visor,glint){
+  g.scale(2,2);g.fillStyle=shell;g.fillRect(0,0,128,64);
+  g.fillStyle=stripe;g.fillRect(59,0,3,23);g.fillRect(66,0,3,23);for(const x of [0,125])g.fillRect(x,0,3,64);g.fillRect(0,48,128,2);
+  g.beginPath();const x=40,y=22.5,w=48,h=13.5,q=6;g.moveTo(x+q,y);g.arcTo(x+w,y,x+w,y+h,q);g.arcTo(x+w,y+h,x,y+h,q);g.arcTo(x,y+h,x,y,q);g.arcTo(x,y,x+w,y,q);g.fillStyle=visor;g.fill();g.fillStyle=glint;g.fillRect(46,25,18,2.4);
+}
 function shellMat(map,shine){return touchUI?new THREE.MeshPhongMaterial({map,shininess:shine?170:90,specular:shine?0xaaaaaa:0x555555}):new THREE.MeshStandardMaterial({map,roughness:shine?.12:.22,metalness:shine?.5:.05,envMapIntensity:.8})}
 function helmetMat(c){
   if(!helmetMats[c]){
-    const t=canvasTex(256,128,(g)=>{g.scale(2,2);g.fillStyle=c;g.fillRect(0,0,128,64);const k=lin(c),dark=k.r*.3+k.g*.6+k.b*.1<.25;
-      g.fillStyle=dark?'#f2f4f7':'#1a1c22';g.fillRect(59,0,3,23);g.fillRect(66,0,3,23);for(const x of [0,125])g.fillRect(x,0,3,64);g.fillRect(0,48,128,2);
-      g.beginPath();const x=40,y=22.5,w=48,h=13.5,q=6;g.moveTo(x+q,y);g.arcTo(x+w,y,x+w,y+h,q);g.arcTo(x+w,y+h,x,y+h,q);g.arcTo(x,y+h,x,y,q);g.arcTo(x,y,x+w,y,q);g.fillStyle='#0e1117';g.fill();g.fillStyle='rgba(160,190,230,.45)';g.fillRect(46,25,18,2.4)});
+    const t=canvasTex(256,128,g=>helmetFace(g,c,helmetDark(lin(c))?'#f2f4f7':'#1a1c22','#0e1117','rgba(160,190,230,.45)'));
     helmetMats[c]=shellMat(t);helmetMats[c].shared=true;
   }
   return helmetMats[c];
@@ -1672,11 +1692,13 @@ function tkHat(parent,scale,y,z,ry){
   const m=new THREE.Mesh(EVT.hat(THREE),tkHatMat||(tkHatMat=new THREE.MeshLambertMaterial({vertexColors:true})));
   m.scale.setScalar(scale);m.position.set(0,y,z||0);if(ry)m.rotation.y=ry;parent.add(m);return m;
 }
+const NO_GEO=new THREE.BufferGeometry();
 function makeCarMesh(c){
-  const g=new THREE.Group(),sprung=new THREE.Group(),odd=c.seat&1;g.add(sprung);   // sprung: everything that leans on the wheels (carLean)
-  const body=new THREE.Mesh(bodyGeo(c.team,odd),MAT.paint);sprung.add(body);
-  const hel=new THREE.Mesh(CAR_GEO.helmet,helmetMat(c.bot?TEAMS[c.team].c2:'#ffffff'));hel.position.set(.12,.83,0);sprung.add(hel);
-  {const h=tkHat(sprung,.66,1.2,0,-Math.PI/2);if(h)h.position.x=-.4}   // the hat sits on the roll hoop, over the camera pod, where it can be seen
+  const blank=packOn&&!COS&&(c.ctrl==='bot'||c.ctrl==='remote'),   // only ever drawn together with the others (packCars): it needs places, not shapes
+    g=new THREE.Group(),sprung=new THREE.Group(),odd=c.seat&1;g.add(sprung);   // sprung: everything that leans on the wheels (carLean)
+  const body=new THREE.Mesh(blank?NO_GEO:bodyGeo(c.team,odd),MAT.paint);sprung.add(body);
+  const hel=new THREE.Mesh(CAR_GEO.helmet,blank?MAT.paint:helmetMat(c.bot?TEAMS[c.team].c2:'#ffffff'));hel.position.set(.12,.83,0);sprung.add(hel);
+  const hat=tkHat(sprung,.66,1.2,0,-Math.PI/2);if(hat)hat.position.x=-.4;   // the hat sits on the roll hoop, over the camera pod, where it can be seen
   const light=new THREE.Mesh(CAR_GEO.light,MAT.lightOff);light.position.set(-2.95,.55,0);sprung.add(light);
   const flame=new THREE.Group();flame.position.set(-2.98,.5,0);
   const fo=new THREE.Mesh(FLAME_GEO,MAT.flameOut),fi=new THREE.Mesh(FLAME_GEO,MAT.flameIn);fi.scale.set(.6,.5,.5);
@@ -1685,16 +1707,74 @@ function makeCarMesh(c){
   const wheels=[],pivots=[];
   for(const [x,z,front] of [[1.85,.88,1],[1.85,-.88,1],[-1.72,.86,0],[-1.72,-.86,0]]){
     const piv=new THREE.Group();piv.position.set(x,front?.36:.38,z);
-    const w=new THREE.Mesh(wheelGeo(front,c.band!=null?c.band:odd,z>0?1:2),MAT.wheel);   // band: the tyre's colour in a Grand Prix race
+    const w=new THREE.Mesh(blank?NO_GEO:wheelGeo(front,c.band!=null?c.band:odd,z>0?1:2),MAT.wheel);   // band: the tyre's colour in a Grand Prix race
     piv.add(w);g.add(piv);wheels.push(w);if(front)pivots.push(piv);
   }
-  const flap=new THREE.Group();flap.position.set(-2.5,1.16,0);const fm=new THREE.Mesh(flapGeo(c.team),MAT.paint);fm.position.set(-.12,0,0);flap.add(fm);flap.rotation.z=.3;sprung.add(flap);
+  const flap=new THREE.Group();flap.position.set(-2.5,1.16,0);const fm=new THREE.Mesh(blank?NO_GEO:flapGeo(c.team),MAT.paint);fm.position.set(-.12,0,0);flap.add(fm);flap.rotation.z=.3;sprung.add(flap);
   // a steering wheel, seen from the cockpit camera
   const wheel=new THREE.Group();wheel.position.set(.69,.755,0);wheel.add(new THREE.Mesh(CAR_GEO.swheel,MAT.wheel));wheel.children[0].rotation.z=-.3;
   wheel.visible=false;sprung.add(wheel);
-  const m={g,sprung,wheels,pivots,light,hel,flame,flap,wheel,sh,body,allPiv:wheels.map(w=>w.parent),team:c.team,odd,band:c.band!=null?c.band:odd,me:c.ctrl==='me',far:false};
+  const m={g,sprung,wheels,pivots,light,hel,flame,flap,wheel,sh,body,allPiv:wheels.map(w=>w.parent),team:c.team,odd,band:c.band!=null?c.band:odd,me:c.ctrl==='me',far:false,blank,fm,fo,fi,hat};
   if(COS)COS.dress(c,m,{body,fm,fo,fi});   // cosmetics: swaps geometries and materials only, never adds a mesh
   return m;
+}
+// ---------- the other cars on a phone, all drawn together ----------
+// On a phone every car but yours is the simpler model, and there are 21 of them in nine pieces each. Here all the bodies are
+// one thing to draw, all the front left wheels another, and so on: each car's place and colours are numbers beside the shape
+// instead of a mesh of its own. They look the same as the single ones. A car that wears something from the Garage, your own
+// car and every Quizstream car stay single; so do all cars on a computer.
+const packOn=touchUI&&!QUIZ_ON;let pack=null;
+function makePack(){
+  const N=SEATS,num=()=>new THREE.InstancedBufferAttribute(new Float32Array(N*3),3).setUsage(THREE.DynamicDrawUsage);
+  const at={paint:num(),second:num(),pod:num(),band:num(),shell:num(),stripe:num()},parts={};
+  // colours: vColor is the fixed part of a corner's colour plus how much it takes of each of the car's own three
+  const mixed=(m,key,vert,frag)=>{m.onBeforeCompile=sh=>{sh.vertexShader='attribute vec3 iA,iB,iC;\n'+vert(sh.vertexShader);if(frag)sh.fragmentShader=frag(sh.fragmentShader)};m.customProgramCacheKey=()=>'pack-'+key;m.shared=true;return m};
+  const three=v=>'attribute vec3 mixW;\n'+v.replace('#include <color_vertex>','vColor=color+iA*mixW.x+iB*mixW.y+iC*mixW.z;');
+  const paint=mixed(MAT.paint.clone(),'paint',three),wheel=mixed(MAT.wheel.clone(),'wheel',three);
+  const shape=(tpl,fixed,own,A,B,C)=>{ // fixed: slot -> its colour; own: slot -> 0, 1 or 2, one of the car's own
+    const n=tpl.slot.length,c=new Float32Array(n*3),w=new Float32Array(n*3),g=new THREE.BufferGeometry();
+    for(let i=0;i<n;i++){const s=tpl.slot[i],a=tpl.ao[i],k=fixed[s];if(k){c[i*3]=k.r*a;c[i*3+1]=k.g*a;c[i*3+2]=k.b*a}else w[i*3+own[s]]=a}
+    g.setAttribute('position',tpl.pos);g.setAttribute('normal',tpl.nor);g.setAttribute('color',new THREE.BufferAttribute(c,3));g.setAttribute('mixW',new THREE.BufferAttribute(w,3));g.setIndex(tpl.idx);
+    g.setAttribute('iA',A);g.setAttribute('iB',B);g.setAttribute('iC',C);return g;
+  };
+  const add=(k,g,m,order)=>{const q=new THREE.InstancedMesh(g,m,N);q.instanceMatrix.setUsage(THREE.DynamicDrawUsage);q.frustumCulled=false;q.visible=false;q.count=0;if(order)q.renderOrder=order;scene.add(q);return parts[k]=q};
+  add('body',shape(CAR_GEO.body0,[null,null,CARBON],[0,1,0,2,0],at.paint,at.second,at.pod),paint);
+  add('flap',shape(CAR_GEO.flapT,[],[1],at.paint,at.second,at.pod),paint);
+  [[CAR_GEO.wf,1],[CAR_GEO.wf,2],[CAR_GEO.wr,1],[CAR_GEO.wr,2]].forEach(([w,sd],i)=>add('w'+i,shape(w.lo[sd],WHEEL_COLS,[0,0,0,0],at.band,at.band,at.band),wheel));
+  // helmets: one picture says where the shell, the stripes and the visor are (red, green, neither); the colours are the car's
+  const face=canvasTex(256,128,g=>helmetFace(g,'#f00','#0f0','#000','#00f'));face.encoding=THREE.LinearEncoding;
+  const hel=CAR_GEO.helmet.clone();hel.setAttribute('iA',at.shell);hel.setAttribute('iB',at.stripe);
+  const vec=c=>'vec3('+[c.r,c.g,c.b].map(v=>v.toFixed(5)).join()+')';
+  add('hel',hel,mixed(new THREE.MeshPhongMaterial({map:face,shininess:90,specular:0x555555}),'helmet',v=>'varying vec3 vA,vB;\n'+v.replace('#include <uv_vertex>','#include <uv_vertex>\nvA=iA;vB=iB;'),
+    f=>'varying vec3 vA,vB;\n'+f.replace('#include <map_fragment>','vec4 face=texture2D(map,vUv);diffuseColor.rgb=vA*face.r+vB*face.g+'+vec(lin('#50606f'))+'*face.b+'+vec(lin('#0e1117'))+'*max(0.,1.-face.r-face.g-face.b);')));
+  add('light',CAR_GEO.light,Object.assign(new THREE.MeshBasicMaterial({color:0xffffff}),{shared:true}));parts.light.setColorAt(0,MAT.lightOff.color);parts.light.instanceColor.setUsage(THREE.DynamicDrawUsage);
+  add('shadow',CAR_GEO.shadow,Object.assign(MAT.shadow.clone(),{shared:true}),1);
+  add('fo',FLAME_GEO,Object.assign(MAT.flameOut.clone(),{shared:true}),1);add('fi',FLAME_GEO,Object.assign(MAT.flameIn.clone(),{shared:true}),1);
+  if(TKON)add('hat',EVT.hat(THREE),Object.assign(new THREE.MeshLambertMaterial({vertexColors:true}),{shared:true}));
+  pack={parts,at,who:[],dark:lin('#f2f4f7'),pale:lin('#1a1c22'),shells:{},pic:new THREE.Frustum(),m4:new THREE.Matrix4(),ball:new THREE.Sphere(new THREE.Vector3(),4.2)};
+}
+const single=(c,m)=>m.me||m.cos&&(m.cos.own.length>0||!!c.cosFx||m.hel.geometry!==CAR_GEO.helmet||m.hel.material!==helmetMat(c.bot?TEAMS[c.team].c2:'#ffffff'));
+function packCars(cars){ // after syncCarMeshes: which cars are in the picture, where, and in what colours
+  if(!pack)makePack();
+  const {parts:p,at,who}=pack,put=(q,i,o)=>o.matrixWorld.toArray(q.instanceMatrix.array,i*16),col=(a,i,c)=>{a.array[i*3]=c.r;a.array[i*3+1]=c.g;a.array[i*3+2]=c.b};let n=0,f=0,paint=false;
+  camera.updateMatrixWorld();pack.pic.setFromProjectionMatrix(pack.m4.multiplyMatrices(camera.projectionMatrix,pack.m4.copy(camera.matrixWorld).invert()));
+  for(const c of cars){
+    const m=c.mesh;if(!m)continue;
+    const one=single(c,m);if(one!==!!m.g.parent){if(one)scene.add(m.g);else scene.remove(m.g)}
+    if(one)continue;
+    pack.ball.center.set(c.x,.6,c.z);if(!pack.pic.intersectsSphere(pack.ball))continue;
+    m.g.updateMatrixWorld(true);
+    put(p.body,n,m.body);put(p.flap,n,m.fm);put(p.hel,n,m.hel);put(p.light,n,m.light);put(p.shadow,n,m.sh);for(let i=0;i<4;i++)put(p['w'+i],n,m.wheels[i]);if(m.hat)put(p.hat,n,m.hat);
+    if(m.flame.visible){put(p.fo,f,m.fo);put(p.fi,f,m.fi);f++}
+    col(p.light.instanceColor,n,m.light.material.color);
+    const w=who[n]||(who[n]={});if(w.team!==c.team||w.odd!==m.odd||w.band!==m.band||w.bot!==c.bot){
+      paint=true;w.team=c.team;w.odd=m.odd;w.band=m.band;w.bot=c.bot;const t=TEAMS[c.team],s=c.bot?t.c2:'#ffffff',h=pack.shells[s]||(pack.shells[s]=lin(s));
+      col(at.paint,n,paintCol(t.c));col(at.second,n,paintCol(t.c2));col(at.pod,n,POD[m.odd]);col(at.band,n,BAND[m.band]);col(at.shell,n,h);col(at.stripe,n,helmetDark(h)?pack.dark:pack.pale)}
+    n++;
+  }
+  for(const k in p){const q=p[k],i=k==='fo'||k==='fi'?f:q.count=n;q.count=i;q.visible=i>0;if(i){q.instanceMatrix.updateRange.count=i*16;q.instanceMatrix.needsUpdate=true}}
+  if(n){p.light.instanceColor.updateRange.count=n*3;p.light.instanceColor.needsUpdate=true}
+  if(paint)for(const k in at)at[k].needsUpdate=true;
 }
 // ---------- dust, tyre smoke and sparks ----------
 // Only for the picture: nothing here is read by the driving code or sent to other players. All of it is one pool of
@@ -1758,19 +1838,19 @@ let carMeshes=[];
 function buildCars(){
   for(const m of carMeshes)scene.remove(m.g);
   if(COS)COS.clear(carMeshes);
-  carMeshes=[];
+  carMeshes=[];if(pack)for(const k in pack.parts)pack.parts[k].visible=false;
   if(!race)return;
-  for(const c of race.cars){const m=makeCarMesh(c);c.mesh=m;scene.add(m.g);carMeshes.push(m)}
+  for(const c of race.cars){const m=makeCarMesh(c);c.mesh=m;if(!packOn||single(c,m))scene.add(m.g);carMeshes.push(m)}
 }
 function refreshCarMesh(c){ // a seat changed hands (bot <-> human): repaint the helmet
-  if(c.mesh)c.mesh.hel.material=helmetMat(c.bot?TEAMS[c.team].c2:'#ffffff');
+  if(c.mesh&&!c.mesh.blank)c.mesh.hel.material=helmetMat(c.bot?TEAMS[c.team].c2:'#ffffff');
   if(COS&&c.mesh)COS.redress(c);
 }
 // Cars more than about 45 m away are drawn from the simpler model (on a phone every car but your own always is). A car
 // wearing something from the Garage keeps its own body.
 const _cv=new THREE.Vector3();
 function lodCar(m){
-  const far=touchUI?!m.me:_cv.copy(m.g.position).sub(camera.position).length()*camera.fov/70>(m.far?42:46);if(far===m.far)return;   // a long lens brings a far car close
+  if(m.blank)return;const far=touchUI?!m.me:_cv.copy(m.g.position).sub(camera.position).length()*camera.fov/70>(m.far?42:46);if(far===m.far)return;   // a long lens brings a far car close
   m.far=far;
   if(!(m.cos&&m.cos.own.length))m.body.geometry=bodyGeo(m.team,m.odd,far);
   m.wheels.forEach((w,i)=>{w.geometry=wheelGeo(i<2?1:0,m.band,i%2+1,far)});
@@ -1807,15 +1887,77 @@ function syncCarMeshes(dt){
     if(!paused)fxCar(c,dt);
   }
   if(!paused)fxStep(dt);
+  if(packOn)packCars(race.cars);
 }
 
-const trackCache={};
+// ---------- circuits, a step at a time ----------
+// A circuit is seconds of work on a phone, so it is made in small steps (every yield above) between the pictures, with the
+// menus already working. While that goes on there is no race behind the menu: the last picture stays up, and the race there
+// starts when the circuit is ready (frame). setTrack finishes at once whatever is left, for code that can't wait.
+const trackCache={},parts=makeParts();let partsDone=false,job=null,whenReady=null;   // job: the circuit being made; whenReady: what is waiting for it
+function* makeParts(){
+  yield* makeTex();yield* makeCarGeo();
+  if(!packOn)for(let s=0;s<SEATS;s++){bodyGeo(s>>1,s&1,touchUI);flapGeo(s>>1);helmetMat(TEAMS[s>>1].c2);if(s<2)for(const f of [0,1])for(const d of [1,2])wheelGeo(f,s,d,touchUI);yield}
+}
+function* newCircuit(i){
+  while(!partsDone){if(parts.next().done)partsDone=true;else yield}
+  if(!trackCache[i])trackCache[i]=yield* buildTrack(TRACKS[i]);
+  track=trackCache[i];HALF_W=track.hw;WALL=track.wall;
+  if(warming===null)warming=warmCars();   // beside the rest (moreCircuit)
+  yield* buildWorld();
+  {const list=[];world.g.updateMatrixWorld();world.g.traverseVisible(o=>{if(o.isMesh&&(!o.isInstancedMesh||o.count))list.push(o)});yield* warm(list)}
+  while(warming||behind(0))yield WAIT;
+  worldTrack=i;miniBase=null;
+}
+// The first time a shape or a paint is drawn, the browser has to send it to the graphics chip and prepare its shader, and
+// doing that for a whole circuit in one picture is a long freeze. So each is drawn here once, in one dot of the game's own
+// picture (on another picture the chip may have to prepare it again) with the sky's colour over the rest.
+// It is done side by side with the page: a marker goes in after every few shapes, and no more are sent while two are unanswered
+// (six when a player is waiting for the race).
+let warming=null,hurry=false;const WAIT={},warmCam=new THREE.PerspectiveCamera(60,1,.1,9000);warmCam.layers.set(1);
+for(const l of [hemi,sun])l.layers.enable(1);   // the same lights, or it would be another shader
+const marks=[],mark=()=>{const gl=renderer.getContext();if(gl.fenceSync){marks.push(gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0));gl.flush()}else gl.finish()};
+const awaited=()=>!!whenReady&&whenReady!==attractRace,behind=n=>{if(hurry)return false;const gl=renderer.getContext();while(marks.length&&(gl.isContextLost()||gl.getSyncParameter(marks[0],gl.SYNC_STATUS)===gl.SIGNALED))gl.deleteSync(marks.shift());return marks.length>n};
+function* warmCars(){ // once: a car like your own, the others, and the dust
+  const own=makeCarMesh({seat:0,team:0,bot:true,ctrl:'me'}),list=[];yield;if(packOn&&!pack){makePack();yield}
+  own.flame.visible=own.wheel.visible=true;own.g.updateMatrixWorld(true);own.g.traverseVisible(o=>{if(o.isMesh)list.push(o)});list.push(fxPts);if(pack)list.push(...Object.values(pack.parts));
+  yield* warm(list,own.g);
+}
+function* warm(list,group){
+  const seen=new Set();list.sort((a,b)=>a.material.id-b.material.id);
+  for(let i=0;i<list.length&&!hurry;){   // (in a hurry the first picture does it all)
+    while(behind(awaited()?5:1))yield WAIT;
+    const batch=[];do{const o=list[i++];batch.push([o,o.frustumCulled,o.visible,o.count]);o.layers.enable(1);o.frustumCulled=false;o.visible=true;if(o.isInstancedMesh&&!o.count)o.count=1;if(!seen.has(o.material)){seen.add(o.material);break}}while(i<list.length&&batch.length<12);
+    if(group)scene.add(group);
+    try{renderer.setScissor(0,0,1,1);renderer.setClearColor(scene.background);renderer.clear();renderer.setScissorTest(true);renderer.setViewport(0,0,4,4);renderer.autoClear=false;renderer.render(scene,warmCam);mark()}
+    finally{renderer.autoClear=true;renderer.setScissorTest(false);const v=renderer.getSize(new THREE.Vector2());renderer.setViewport(0,0,v.x,v.y);if(group)scene.remove(group);for(const [o,f,vis,n] of batch){o.layers.disable(1);o.frustumCulled=f;o.visible=vis;if(o.isInstancedMesh)o.count=n}}
+    yield;
+  }
+}
+function startCircuit(i){
+  if(job&&job.i===i)return;
+  if(job)job.steps.return();   // another one was on its way: what there is of it goes below
+  disposeWorld();worldTrack=-1;if(gh.mesh)gh.mesh.g.visible=false;if(al.mesh)al.mesh.visible=false;
+  job={i,steps:newCircuit(i)};
+}
+function moreCircuit(ms){ // about ms of work on it
+  const t0=performance.now();
+  if(warming&&scene.fog)do{const r=warming.next();if(r.done)warming=false;else if(r.value===WAIT)break}while(warming&&(hurry||performance.now()-t0<ms/2));
+  do{let r;try{r=job.steps.next()}catch(e){job=null;throw e}
+    if(r.done){job=null;return}
+    if(r.value===WAIT)return}while(performance.now()-t0<ms);
+}
 function setTrack(i){
   i=clamp(i|0,0,TRACKS.length-1);
-  if(!trackCache[i])trackCache[i]=buildTrack(TRACKS[i]);
-  track=trackCache[i];HALF_W=track.hw;WALL=track.wall;
-  if(worldTrack!==i){buildWorld(i);worldTrack=i;miniBase=null}
+  if(worldTrack!==i){startCircuit(i);hurry=true;try{while(job)moreCircuit(1e9)}finally{hurry=false}}   // right now, in one go
   return track;
+}
+// calls go once circuit i is there: at once if it is, or else in a moment. Anything else the player does first cancels it.
+const onTrack=i=>worldTrack===(QUIZ_ON?QUIZ_TRACK:clamp(i|0,0,TRACKS.length-1));
+function onCircuit(i,go){
+  i=QUIZ_ON?QUIZ_TRACK:clamp(i|0,0,TRACKS.length-1);whenReady=null;
+  if(worldTrack===i){go();return}
+  if(GP)GP.clear();race=null;buildCars();startCircuit(i);whenReady=go;
 }
 
 // =====================================================================
@@ -1967,7 +2109,7 @@ function onPlayerNode(uid,v){
   const ts=+v.ts||0;
   Net.others.set(uid,{v,ts});
   lobbyDirty=true;
-  if(COS)COS.heard(uid,v);else if(typeof v.cs==='string'&&v.cs)cosLoad();   // someone here wears something: fetch what draws it
+  onCosmetics(uid,v);
   if(!race||!race.online||race.attract||v.rid!==race.id)return;
   const seat=race.uidSeat.get(uid);
   if(seat!=null){
@@ -2194,6 +2336,8 @@ function initAudio(){
     voices=[makeVoice(),makeVoice()];
   }catch(e){ac=null}
 }
+// a page nobody can see makes no sound
+document.addEventListener('visibilitychange',()=>{if(ac)(document.hidden?ac.suspend():ac.resume()).catch(()=>{})});
 function setMuted(m){muted=m;store.set('muted',m);if(master)master.gain.value=m?0:.8;$('mute').textContent=m?'🔇':'🔊'}
 function beep(freq,dur,vol){
   if(!ac||muted)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();
@@ -2560,17 +2704,18 @@ function gapText(c,o,i){
   if(lapsDown>=1&&!c.fin)return T(lapsDown>1?'+{n} laps':'+{n} lap',{n:lapsDown});
   const g=gapOf(c);return g?'+'+g.toFixed(1):'–';
 }
+let tower=[];   // its rows
 function updateTower(){
   if(race.gp){const m=GP.tower();if(m){posMap=m;return}}   // qualifying has a tower of its own
   const o=order(),t=raceT(),me=race.me,list=$('towerList');
   posMap=new Map(o.map((c,i)=>[c,i+1]));
-  let h='';
+  if(tower.length!==o.length||list.firstChild!==tower[0]){list.innerHTML=o.map((c,i)=>'<li><span class="p">'+(i+1)+'</span><span class="c"></span><span class="n"></span><span class="g"></span></li>').join('');tower=[...list.children]}
   o.forEach((c,i)=>{
     const cls=(c===me?'me ':'')+(!c.bot&&c!==me?'hu ':'')+(c.seat===race.fastSeat?'fl ':'');
     const g=t<0?'P'+c.gridPos:gapText(c,o,i);
-    h+='<li class="'+cls+'"><span class="p">'+(i+1)+'</span><span class="c" style="background:'+TEAMS[c.team].c+'"></span><span class="n">'+c.code+(c.pen?'<span class="pn">+'+c.pen+'s</span>':'')+(race.gp?GP.tag(c):'')+'</span><span class="g">'+g+'</span></li>';
+    const li=tower[i],n=c.code+(c.pen?'<span class="pn">+'+c.pen+'s</span>':'')+(race.gp?GP.tag(c):''),[,col,nm,gap]=li.children;
+    if(li.className!==cls)li.className=cls;if(li.team!==c.team){li.team=c.team;col.style.background=TEAMS[c.team].c}if(li.nm!==n){li.nm=n;nm.innerHTML=n}if(li.gap!==g){li.gap=g;gap.textContent=g}
   });
-  list.innerHTML=h;
   const lead=o[0],ln=clamp(Math.floor(lead.P/track.L)+1,1,race.laps);
   $('towerLap').textContent=lead.fin?T('FINISH'):T('LAP {n}/{m}',{n:ln,m:race.laps});
   $('towerTrk').textContent=TRACKS[race.track].s.toUpperCase();
@@ -2678,9 +2823,10 @@ function speedLines(c){
   const g=ox.createRadialGradient(cx,cy,R*.5,cx,cy,R);g.addColorStop(0,'rgba(63,180,255,0)');g.addColorStop(1,'rgba(63,180,255,'+(.16*b)+')');
   ox.fillStyle=g;ox.fillRect(0,0,W,H);ox.restore();
 }
+let tagged=true;const tagW=new Map();
 function drawTags(){
-  ox.clearRect(0,0,W,H);
-  if(!race||race.attract||state!=='race')return;
+  if(tagged)ox.clearRect(0,0,W,H);tagged=false;
+  if(!race||race.attract||state!=='race')return;tagged=(camTarget().bvis||0)>=.05;
   speedLines(camTarget());
   const me=camTarget(),cp=camera.position;
   ox.font='700 12px Titillium Web, system-ui, sans-serif';ox.textBaseline='middle';
@@ -2689,7 +2835,7 @@ function drawTags(){
     const d=Math.hypot(c.x-cp.x,c.z-cp.z);if(d>(c.bot?110:320)||d<4)continue;
     pv.set(c.x,1.9,c.z).project(camera);if(pv.z>1||pv.x<-1.1||pv.x>1.1||pv.y<-1.1||pv.y>1.1)continue;
     const x=(pv.x+1)/2*W,y=(1-pv.y)/2*H-6,txt=(posMap.get(c)||'')+'  '+(c.bot?c.code:c.name);
-    const w=ox.measureText(txt).width+16,a=clamp(1.3-d/(c.bot?110:320),.25,1);
+    let w=tagW.get(txt);if(w===undefined){if(tagW.size>400)tagW.clear();tagW.set(txt,w=ox.measureText(txt).width+16)}tagged=true;const a=clamp(1.3-d/(c.bot?110:320),.25,1);
     ox.globalAlpha=a;ox.fillStyle='rgba(10,12,18,.8)';ox.beginPath();ox.roundRect?ox.roundRect(x-w/2,y-9,w,18,5):ox.rect(x-w/2,y-9,w,18);ox.fill();
     ox.fillStyle=TEAMS[c.team].c;ox.fillRect(x-w/2,y-9,3,18);
     ox.fillStyle=c.bot?'#f3f5f9':'#3fd2ff';ox.fillText(txt,x-w/2+9,y+1);
@@ -2935,16 +3081,19 @@ for(const id of ['ghostSeg','lbGhost'])$(id).addEventListener('click',e=>{const 
 // =====================================================================
 //  Screens
 // =====================================================================
-let attractTrack=-1,lobbyDirty=true,lobbySig='';
+let attractTrack=-1,attractAt=-1,lobbyDirty=true,lobbySig='';
 function hideScreens(){for(const id of ['menu','lobby','pause','results'])$(id).hidden=true;if(GP)GP.hide();paused=false}
 function showHud(on){$('hud').hidden=!on;$('touch').hidden=!(on&&touchUI&&race&&race.me&&!race.me.fin);document.body.classList.toggle('touch',touchUI)}
 function setupAttract(ti){
   if(ti==null)ti=mode==='online'&&Net.round?Net.round.tr|0:prefs.track;
-  attractTrack=ti;
-  const grid=[...Array(SEATS).keys()].sort(()=>Math.random()-.5);
-  newRace({track:ti,laps:999,go:nowMs()-300,grid,humans:new Map(),runBots:true,skill:DIFF.normal,attract:true});
+  attractTrack=ti;attractAt=QUIZ_ON?QUIZ_TRACK:clamp(ti|0,0,TRACKS.length-1);
   cam.watch=-1;cam.watchAuto=null;cam.cut=1;cam.cutT=0;cam.ready=false;
-  setLights(0);ox.clearRect(0,0,W,H);
+  onCircuit(attractAt,attractRace);ox.clearRect(0,0,W,H);
+}
+function attractRace(){
+  const grid=[...Array(SEATS).keys()].sort(()=>Math.random()-.5);
+  newRace({track:attractAt,laps:999,go:nowMs()-300,grid,humans:new Map(),runBots:true,skill:DIFF.normal,attract:true});
+  setLights(0);
 }
 function toMenu(){
   if(window.BackRoomReplay)BackRoomReplay.stop();
@@ -2971,7 +3120,7 @@ function openWeekend(kind){
   initAudio();saveName();
   gpAsked=gpAsked||loadScript('weekend.js?v='+GP_V).then(()=>{
     GP=window.SlipstreamWeekend({$,T:LT,THREE,TRACKS,TEAMS,DRIVERS,SEATS,DIFF,PACE,VMAX,GRID_FRONT,GRID_GAP,BAND,lin,scene,store,esc,fmtTime,mulberry,strHash,clamp,lerp,angDiff,KB,kn,
-      toast,banner,hint,beep,posAt,insidePoly,wallGeo,ribbon,wheelGeo,makeCar,physics,trackUpdate,walls,drsUpdate,botInput,judgeEx,order,raceTime,raceT,newRace,beginRaceView,setupAttract,
+      toast,banner,hint,beep,posAt,insidePoly,wallGeo,ribbon,wheelGeo,makeCar,physics,trackUpdate,walls,drsUpdate,botInput,judgeEx,order,raceTime,raceT,newRace,beginRaceView,setupAttract,onTrack,onCircuit,
       hideScreens,showHud,toMenu,setTrack,setTrackPref,saveName,endRace,segSet,
       get race(){return race},set race(v){race=v},get track(){return track},get world(){return world},get state(){return state},set state(v){state=v},get mode(){return mode},set mode(v){mode=v},
       get seat(){return mySeat},set seat(v){mySeat=v;store.set('seat',v)},get name(){return myName},get touch(){return touchUI},get clock(){return localClock},set clock(v){localClock=v},
@@ -2991,6 +3140,7 @@ function practiceLobby(solo){
 }
 function startPractice(){
   initAudio();
+  if(!onTrack(prefs.track)){onCircuit(prefs.track,startPractice);lobbyDirty=true;return}   // still being made: it starts by itself, and the Start button says so
   const grid=[...Array(SEATS).keys()].sort(()=>Math.random()-.5);
   localClock+=1;
   newRace({track:prefs.track,laps:prefs.laps,go:localClock+START_DELAY,grid,humans:new Map([[mySeat,{me:true,name:myName||'You'}]]),runBots:true,skill:DIFF[prefs.diff]||DIFF.normal,party:soloRun&&!QUIZ_ON});   // party: Drive alone, just you from pole
@@ -3100,7 +3250,7 @@ function renderLobby(){
   }
   // buttons
   const rb=$('ready');
-  if(!online){rb.textContent='Start race';rb.className='cta';rb.disabled=false}
+  if(!online){const w=whenReady===startPractice;rb.textContent=w?'Getting the circuit ready…':'Start race';rb.className='cta';rb.disabled=w}
   else{rb.textContent=myReady?'Not ready':'Ready';rb.className=myReady?'ghost':'cta';rb.disabled=!r||r.ph!=='lobby'}
   $('startNow').hidden=!(online&&!Net.isPublic&&Net.amHost&&r&&r.ph==='lobby'&&hs.some(h=>!h.rd));
 }
@@ -3141,7 +3291,7 @@ function menuSeg(id,key,num){$(id).addEventListener('click',e=>{const b=e.target
 menuSeg('lapsSeg','laps',1);menuSeg('diffSeg','diff',0);
 function copyInvite(msgEl){
   const url=location.origin+'/#'+Net.room;
-  const done=ok=>{msgEl.textContent=ok?'Invite link copied. Friends open it and enter the code to join.':url};
+  const done=ok=>{msgEl.textContent=ok?'Invite link copied. Friends open it to join.':url};
   try{navigator.clipboard.writeText(url).then(()=>done(true),()=>done(false))}catch(e){done(false)}
 }
 $('lbInvite').onclick=()=>copyInvite($('lbMsg'));
@@ -3233,26 +3383,38 @@ $('chBtn').onclick=()=>openWeekend('ch');
 $('name').addEventListener('change',saveName);
 let last=performance.now(),lobbyT=0;
 function frame(now){
-  const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;
+  const raw=Math.max(0,(now-last)/1000);last=now;
+  // A slow phone is given all the time that has passed, in steps of the same size as everybody's; a gap of over .6 s was a hidden page.
+  const dt=raw>.6?.05:Math.min(.25,raw);
   try{
     padNow=pollPad();
+    if(job)moreCircuit(awaited()?150:now-touched>700?50:24);   // the most when a player is waiting for it, the least while they are tapping
+    if(!job&&whenReady){const go=whenReady;whenReady=null;go()}
+    if(cosWanted&&document.readyState==='complete')cosFetch();
     if(!paused){
       localClock+=dt*1000;
-      if(race){const n=dt>.02?3:2;for(let i=0;i<n;i++)stepRace(dt/n)}
+      if(race)stepAll(dt);
     }
     if(mode==='online')Net.tick(dt);
     lobbyT-=dt;
     if(state==='lobby'&&(lobbyT<=0||lobbyDirty)){lobbyT=.25;lobbyDirty=false;renderLobby()}
     if(state==='results'&&mode==='online'&&Net.round&&Net.round.ph==='done'){const s=Math.max(0,Math.ceil(((+Net.round.end||0)+RESULTS_MS-Net.now())/1000));$('resNext').textContent='Back to the grid in '+s+'s'}
-    if(race){updateCamera(dt);syncCarMeshes(dt);ghostFrame(dt);aidLine()}
-    if(world&&world.scn)world.scn.tick(dt,camera);
-    if(!(COS&&COS.frame(dt)))renderer.render(scene,camera);   // COS.frame draws the Garage's turning car instead while the Garage is open
-    updateHud(dt);drawTags();
-    if(QUIZ)QUIZ.frame(dt);
-    if(state==='race')drawMini();
-    engineSound(race?camTarget():null,dt);
+    still=paused&&!padNow?still+Math.min(raw,.05):0;
+    const rest=!!job||still>.5;if(rest!==resting){resting=rest;if(window.AutoRes)AutoRes.hold(rest)}   // pictures not drawn say nothing about how fast this phone draws
+    if(still<=.5)draw(dt);   // a paused race is a still picture: it is drawn again only when something is touched
   }catch(err){console.error(err)}
   requestAnimationFrame(frame);
+}
+let still=0,resting=false,touched=0;const wake=()=>{still=0;touched=performance.now()};
+for(const e of ['pointerdown','pointermove','keydown','resize','visibilitychange'])addEventListener(e,wake,{passive:true,capture:true});
+function draw(dt){
+  if(race){updateCamera(dt);syncCarMeshes(dt);ghostFrame(dt);aidLine()}
+  if(world&&world.scn)world.scn.tick(dt,camera);
+  if(!(COS&&COS.frame(dt))&&race&&!job)renderer.render(scene,camera);   // COS.frame draws the Garage's turning car instead while the Garage is open
+  updateHud(dt);drawTags();
+  if(QUIZ)QUIZ.frame(dt);
+  if(state==='race')drawMini();
+  engineSound(race?camTarget():null,dt);
 }
 
 // boot
@@ -3270,7 +3432,7 @@ if(inv&&!/^pub-/.test(inv[1])){$('room').value=inv[1];setMsg('You were invited t
 // test hook for automated browsers only (bots-only races, lap-time checks)
 if(navigator.webdriver)window.__ss={get race(){return race},get track(){return track},get state(){return state},get mode(){return mode},
   get clock(){return localClock},set clock(v){localClock=v},set paused(v){paused=v},
-  TRACKS,DIFF,PACE,AI,SEATS,HALF_W:()=>HALF_W,get garageOn(){return garageOn()},get COS(){return COS},Net,newRace,stepRace,setupAttract,startPractice,prefs,raceTime,order,
+  TRACKS,DIFF,PACE,AI,SEATS,HALF_W:()=>HALF_W,get garageOn(){return garageOn()},get COS(){return COS},Net,newRace,stepRace,setupAttract,startPractice(){setTrack(prefs.track);startPractice()},prefs,raceTime,order,
   get world(){return world},MAT,CAR_GEO,camera,scene,renderer,cam,makeCarMesh,syncCarMeshes,helmetMat,get carMeshes(){return carMeshes},set auto(v){testAuto=!!v},posAt,get quiz(){return QUIZ},
   aid,aidSync,humanInput,keys,tch,lean:carLean,cue(){cueBrake(race.me);return brakeCue},openWeekend,get GP(){return GP},
   get ghost(){return gh},get ghostOn(){return ghostOn},get solo(){return soloRun},setGhost,practiceLobby,trackFp,ghostDecode,soloRace,resetCar,
@@ -3296,28 +3458,11 @@ function cosLoad(){
     buildCars();
   }).catch(e=>console.error(e));
 }
+function onCosmetics(uid,v){if(COS)COS.heard(uid,v);else if(v&&typeof v.cs==='string'&&v.cs)cosLoad()}   // someone here wears something: fetch what draws it
 function cosSync(){if(garageOn())cosLoad();if(COS)COS.access()}
-addEventListener('DOMContentLoaded',()=>{cosSync();if(CAPTAINS)CAPTAINS.onChange(cosSync)});
-// Quizstream: the quiz layer (questions, boost levels, the class board's numbers) lives in ../quizstream/quiz.js.
-if(QUIZ_ON){
-  $('quick').hidden=true;   // no public lobbies in quiz mode
-  $('solo').hidden=true;document.querySelectorAll('.ghrow,.gpRow,.aidrow').forEach(el=>el.style.display='none');   // no Drive alone or ghosts in quiz mode
-  // no boost: hide the ERS meter, the BOOST tag, the touch BOOST button and the boost key in the key lists
-  // (style.display, not hidden: the page's CSS gives some of these a display of their own)
-  for(const el of [$('ers').querySelector('small'),$('ersBar'),$('boostTag'),$('tbo')])el.style.display='none';
-  document.querySelectorAll('dt[data-kb="boost"],dt[data-kb="pit tyre"]').forEach(dt=>{dt.style.display='none';if(dt.nextElementSibling)dt.nextElementSibling.style.display='none'});
-  document.querySelectorAll('.keys .bk').forEach(e=>{e.textContent='Brake (hold when stopped to reverse)'});   // the button doesn't light up here
-  // the touch list on phones: the same, and there are no ghosts either
-  document.querySelectorAll('.keys.tk dt').forEach(dt=>{if(/^(BOOST|TURBO|👻)$/.test(dt.textContent.trim())){dt.style.display='none';if(dt.nextElementSibling)dt.nextElementSibling.style.display='none'}});
-  $('room').parentNode.classList.add('qzRow');   // quiz.js puts a third button here
-  prefs.track=QUIZ_TRACK;   // not saved: Slipstream itself keeps the track you last picked
-  $('trackSel').hidden=true;$('lbTrackSel').parentNode.hidden=true;$('diffSeg').parentNode.hidden=true;   // one track, no bots
-  loadScript('../quizstream/quiz.js?v='+QUIZ_V).then(()=>{
-    QUIZ=window.SlipstreamQuiz({$,toast,banner,beep,esc,hint,raceT,practiceLobby,joinPrivate,toMenu,resetCar,TRACKS,THREE,MAT,CAR_GEO,TEAMS,WHEEL_COLS,BAND,CARBON,POD,
-      taperGeo,mergeParts,paintGeo,paintCol,M4,helmetMat,bodyGeo,wheelGeo,
-      get race(){return race},get state(){return state},get mode(){return mode},get paused(){return paused},get touch(){return touchUI}});
-  }).catch(e=>console.error(e));
-}
+// ../cosmetics.js (120 KB) is fetched once the menu is up and the first circuit is being made, so it holds up neither; for Quizstream never, it has no use for it.
+let cosWanted=!QUIZ_ON;
+function cosFetch(){cosWanted=false;loadScript('/e63334287a3deaa3/cosmetics.js').then(()=>{cosSync();if(CAPTAINS)CAPTAINS.onChange(cosSync);for(const [uid,o] of Net.others)onCosmetics(uid,o.v)}).catch(()=>{})}
 requestAnimationFrame(frame);
 })();
 </script>

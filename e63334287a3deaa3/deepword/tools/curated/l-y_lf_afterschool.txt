@@ -54,3 +54,137 @@ Robotics club
 Orthodontist appointment
 Choir
 Walk the dog
+
+[drop]
+formula 1
+indycar
+motogp
+ironman
+ultramarathon
+base jumping
+wingsuit flying
+camel racing
+elephant polo
+cave diving
+formula e
+air racing
+wife carrying
+free solo climbing
+heli skiing
+ski flying
+formula two
+formula three
+le mans racing
+offshore powerboat racing
+ocean racing
+vale tudo
+bare knuckle boxing
+slap fighting
+power slap
+yak polo
+camel polo
+bikini fitness
+speed flying
+canopy piloting
+skysurfing
+wingsuit racing
+elfstedentocht
+six day racing
+bike packing
+24 hour run
+backyard ultra
+big wall climbing
+masters swimming
+ocean rowing
+f1 powerboat racing
+tombstoning
+camel wrestling
+moto2
+moto3
+motoe
+stadium super trucks
+school bus racing
+caravan racing
+extreme e
+gas ballooning
+canopy formation
+speed skydiving
+ice diving
+military patrol
+first class cricket
+pole dancing
+white collar boxing
+dwile flonking
+man versus horse marathon
+warrior dash
+military pentathlon
+naval pentathlon
+expedition racing
+half ironman
+cow fighting
+palio
+elephant racing
+savika
+jallikattu
+white turf
+cat skiing
+ice mile
+hour record
+ultracycling
+24 hour mountain biking
+super formula
+indy nxt
+supercars
+dtm
+super gt
+btcc
+imsa
+wrc
+isle of man tt
+dakar rally
+baja 1000
+pikes peak hill climb
+monster jam
+nitrocross
+combine demolition derby
+top fuel
+funny car
+pro stock
+formula drift
+formula student
+no limits apnea
+variable weight apnea
+technical diving
+americas cup
+sailgp
+mixology
+storm chasing
+caravanning
+eclipse chasing
+volunteer firefighting
+fire breathing
+backpacking abroad
+couchsurfing
+van camping
+glamping
+mead making
+stealth camping
+overlanding
+rv traveling
+country counting
+hostel hopping
+interrailing
+solo traveling
+cruise traveling
+volunteering abroad
+classic car collecting
+chainsaw carving
+burlesque dancing
+day trading
+off grid living
+cider making
+hut tripping
+beard grooming
+mustache growing
+glacier hiking
+glacier walking

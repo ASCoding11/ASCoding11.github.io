@@ -4351,7 +4351,7 @@ async function quickMatch(){
   }catch(err){if(Net.refs)Net.leave();setupAttract();setMsg(err.message||String(err),true)}
   finally{busy(false)}
 }
-const copyInvite=()=>{const url=location.origin+'/#'+Net.room,m=$('inviteMsg');const done=ok=>{m.textContent=ok?'Invite link copied. Your friend opens it and enters the code to join.':url};try{navigator.clipboard.writeText(url).then(()=>done(true),()=>done(false))}catch(e){done(false)}};
+const copyInvite=()=>{const url=location.origin+'/#'+Net.room,m=$('inviteMsg');const done=ok=>{m.textContent=ok?'Invite link copied. Your friend opens it to join.':url};try{navigator.clipboard.writeText(url).then(()=>done(true),()=>done(false))}catch(e){done(false)}};
 $('copyInvite').onclick=copyInvite;
 $('quick').onclick=quickMatch;$('joinRoom').onclick=joinPrivate;$('room').addEventListener('keydown',ev=>{if(ev.key==='Enter')joinPrivate()});
 $('playBtn').onclick=()=>startLevel(firstOpen());

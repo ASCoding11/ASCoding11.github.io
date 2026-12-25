@@ -119,6 +119,32 @@
     }).catch(function () {}));
   };
 
+  // The lips are drawn shut but the mesh is open between them, a slot straight through the head: from below or beside
+  // him a thread of the sky behind showed in his mouth. This sews its two edges together (the points are there already;
+  // only triangles are added, facing both ways) on each level of detail, once per body.
+  function closeLips(g) {
+    var P = g.attributes.position, I = g.index, n = I.count, top = 0, i, j, id = {}, at = {}, open = {}, k; for (i = 0; i < P.count; i++) top = Math.max(top, P.getY(i));
+    function key(v) { return id[v] || (at[id[v] = P.getX(v) + ',' + P.getY(v) + ',' + P.getZ(v)] = v, id[v]); }
+    for (i = 0; i < n; i += 3) for (j = 0; j < 3; j++) {   // edges with a triangle on one side only, about where a mouth is
+      var a = I.getX(i + j), b = I.getX(i + (j + 1) % 3); if (P.getY(a) < top * 0.86 || P.getY(a) > top * 0.92 || Math.abs(P.getX(a)) > 0.04 || Math.abs(P.getX(b)) > 0.04) continue;
+      a = key(a); b = key(b); if (a === b) continue; k = a < b ? a + '|' + b : b + '|' + a; open[k] = (open[k] || 0) + 1;
+    }
+    var next = {}, seen = {}; for (k in open) if (open[k] === 1) { var e = k.split('|'); (next[e[0]] = next[e[0]] || []).push(e[1]); (next[e[1]] = next[e[1]] || []).push(e[0]); }
+    function X(q) { return P.getX(at[q]); }
+    // along the open edges from one corner to the other, taking each edge once (where the lips touch, the two ways cross)
+    function way(from, to) { var L = [from], c = from; while (c !== to && L.length < 60) { var N = next[c]; if (!N.length) return null; N.sort(function (a, b) { return X(b) - X(a); }); var d = N.shift(); next[d].splice(next[d].indexOf(c), 1); L.push(c = d); } return c === to ? L : null; }
+    for (var s in next) {
+      if (seen[s]) continue; var part = [s], lo = s, hi = s, y0 = 9, y1 = 0; seen[s] = 1;
+      for (i = 0; i < part.length; i++) { var c = part[i], y = P.getY(at[c]); if (X(c) < X(lo)) lo = c; if (X(c) > X(hi)) hi = c; y0 = Math.min(y0, y); y1 = Math.max(y1, y); next[c].forEach(function (q) { if (!seen[q]) { seen[q] = 1; part.push(q); } }); }
+      if (X(lo) > -0.012 || X(hi) < 0.012 || y1 - y0 > 0.012) continue;   // (not a mouth: that lies across the middle of the face, and flat)
+      var U = way(lo, hi), L = U && way(lo, hi), out = [], u = 0, l = 0; if (!L) continue;
+      while (u < U.length - 1 || l < L.length - 1) {   // the two edges joined like a zip
+        var up = l === L.length - 1 || u < U.length - 1 && X(U[u + 1]) < X(L[l + 1]), p = at[U[u]], q = at[L[l]], w = at[up ? U[++u] : L[++l]]; if (p !== q && w !== p && w !== q) out.push(p, q, w, q, p, w);
+      }
+      var arr = new (P.count > 65535 ? Uint32Array : Uint16Array)(n + out.length); for (i = 0; i < n; i++) arr[i] = I.getX(i); arr.set(out, n); g.setIndex(new T.BufferAttribute(arr, 1)); return;
+    }
+  }
+
   // the library was baked on a skeleton whose hips stand 0.896 m up; every body scales its hip motion by its own
   var REF_PELVIS = 0.8961;
   function template(name, g) {
@@ -128,7 +154,7 @@
       if (o.isBone && o.name === 'pelvis') u.sc = o.position.z / REF_PELVIS;
       if (!o.isMesh) return;
       var hair = o.name === 'Hair', L = /^LOD(\d)/.exec(o.name);
-      o.castShadow = !hair; o.receiveShadow = true;
+      o.castShadow = !hair; o.receiveShadow = true; if (!hair) closeLips(o.geometry);
       o.userData.lods = hair ? [1, 1, 0] : L ? [0, +(L[1] === '1'), +(L[1] === '2')] : [1, 0, 0];
       // three.js culls a skinned mesh by a sphere of its own, measured once from the first pose it is drawn in: a roll
       // then showed a bald head. One sphere that holds any pose does for every mesh.
@@ -370,16 +396,17 @@
   // contact. hips: how much of the clip's own hip turn to keep while the legs walk. keepWeapon: the hands stay on the
   // gun through it. fit: kept above the ground. reach: draw and holster (where the hand goes, see REACH). in/out: fades.
   // A blow asked for with `wind` (s) is drawn back first and held (COCK), so that it can be seen coming; its own time runs
-  // from -wind to 0 meanwhile. cock: where in the clip it waits, if not at c0.
+  // from -wind to 0 meanwhile. cock: where in the clip it waits, if not at c0. at: when in the clip the fist is in front of
+  // him, where the clip's own mark (the hand furthest from the hips) is not: a swung blow is furthest out when it has gone by.
   var MOVES = {
     jab: { dur: 0.42, hit: [0.1, 0.18], clip: 'jab', c0: 0.03, c1: 0.7, mask: 'strike', hand: 'l', fist: true, hips: 0.5, in: 0.05 },
-    cross: { dur: 0.5, hit: [0.14, 0.24], clip: 'cross', c0: 0.12, c1: 0.9, mask: 'strike', hand: 'r', fist: true, hips: 0.5, in: 0.05 },
-    hook: { dur: 0.6, hit: [0.2, 0.3], clip: 'hook', c0: 0.04, c1: 0.8, mask: 'strike', hand: 'l', fist: true, hips: 0.4 },
-    uppercut: { dur: 0.62, hit: [0.22, 0.32], clip: 'uppercut', c0: 0.06, c1: 0.75, mask: 'strike', hand: 'r', fist: true, hips: 0.4 },
+    cross: { dur: 0.5, hit: [0.14, 0.24], clip: 'cross', c0: 0.12, c1: 0.9, at: 0.26, mask: 'strike', hand: 'r', fist: true, hips: 0.5, in: 0.05 },
+    hook: { dur: 0.6, hit: [0.2, 0.3], clip: 'hook', c0: 0.04, c1: 0.8, at: 0.18, body: true, mask: 'strike', hand: 'l', fist: true, hips: 0.4 },
+    uppercut: { dur: 0.62, hit: [0.22, 0.32], clip: 'uppercut', c0: 0.06, c1: 0.75, at: 0.39, mask: 'strike', hand: 'r', fist: true, hips: 0.4 },
     kick: { dur: 0.72, hit: [0.26, 0.38], clip: 'kick', c0: 0.12, c1: 1.05, cock: 0.3, mask: 'full', foot: 'r', in: 0.06 },
     runPunch: { dur: 0.55, hit: [0.14, 0.26], push: 1.2, clip: 'hookR', c0: 0, c1: 0.85, mask: 'upper', hand: 'r', fist: true },
     stomp: { dur: 0.7, hit: [0.3, 0.4], proc: 'stomp' },
-    gunWhip: { dur: 0.6, hit: [0.2, 0.3], clip: 'slash', c0: 0.1, c1: 0.8, mask: 'strike', hand: 'r', hips: 0.3 },
+    gunWhip: { dur: 0.6, hit: [0.2, 0.3], clip: 'slash', c0: 0.1, c1: 0.8, at: 0.32, mask: 'strike', hand: 'r', hips: 0.3 },
     gunButt: { dur: 0.6, hit: [0.2, 0.3], clip: 'slash', c0: 0.1, c1: 0.8, mask: 'strike', hips: 0.3, butt: true, keepWeapon: true, in: 0.05, out: 0.2 },   // gunWhip with a long gun
     swing: { dur: 0.7, hit: [0.24, 0.36], clip: 'bigSwing', c0: 0.18, c1: 1.0, mask: 'full', hand: 'r', two: true, in: 0.15, out: 0.2 },
     chop: { dur: 0.75, hit: [0.3, 0.4], clip: 'chop', c1: 0.68, mask: 'strike', hand: 'r', two: true, hips: 0.3, out: 0.2 },
@@ -798,12 +825,14 @@
   }
   // when a strike connects (move time): a frame after its hit window opens, which is when the game deals the blow
   function contactT(d) { return d.hit[0] + 0.02; }
+  function hitAt(m) { return m.def.at != null ? m.def.at : m.c.hit; }
+  C.contactT = contactT;
   // the clip time of a move at move time t: the clip's own contact lands on the contact
   function clipTime(m) {
     var d = m.def, t = Math.min(m.t, m.dur), c0 = d.c0 || 0, c1 = d.c1 != null ? Math.min(d.c1, m.c.dur) : m.c.dur;
     if (m.wind) { if (d.cock != null) c0 = d.cock; if (t < 0) return c0 * M.smooth((t + m.wind) / (m.wind * 0.7)); }
     if (d.hit && m.c.hit != null) {
-      var hm = contactT(d), at = m.c.hit;
+      var hm = contactT(d), at = hitAt(m);
       return t < hm ? c0 + (at - c0) * t / hm : at + (c1 - at) * (t - hm) / Math.max(1e-3, m.dur - hm);
     }
     return c0 + (c1 - c0) * t / Math.max(1e-3, m.dur);
@@ -993,7 +1022,7 @@
         else if (d.mask === 'strike') { mixUpper(P, T1, w * nb, T2); A.mix(P, T1, w * nb * still); }
         else if (d.mask === 'pickup') { var lw = w * nb * (1 - M.smooth(sp / 0.8)); A.mix(P, T1, lw, MASK.lower); mixUpper(P, T1, w * nb, null, (d.yaw || 0) * D); }
         else mixUpper(P, T1, w * nb, null, (d.yaw || 0) * D);
-        if (d.hips && m.c.hit != null) this._hipYaw += (A.heading(m.c, ct) - A.heading(m.c, m.c.hit)) * d.hips * w * (1 - still);
+        if (d.hips && m.c.hit != null) this._hipYaw += (A.heading(m.c, ct) - A.heading(m.c, hitAt(m))) * d.hips * w * (1 - still);
       } else if (d.proc === 'getUp') {
         A.sample(m.c, Math.min(m.t * m.g.speed, m.g.end), T1); A.mix(P, T1, w);
       } else if (d.proc === 'jump') {
@@ -1244,6 +1273,7 @@
     _ck.set(c[0][0] * s, c[0][1], c[0][2]).multiplyScalar(this.hs).applyQuaternion(rq).add(this.root.position); _cp.set(c[1][0] * s, c[1][1], c[1][2]).multiplyScalar(this.hs).applyQuaternion(rq).add(this.root.position);
     ikPole(b['upperarm_' + side], b['lowerarm_' + side], b['hand_' + side], _ck, _cp, k);
   };
+  var _ax = new T.Vector3();
   AP._strikes = function (dt) {
     var b = this.bones; this._twoW = 0; this._coiled = 0;
     if (this.dead || !b.upperarm_r) return;
@@ -1284,12 +1314,25 @@
           var side = (d.hand || d.foot) === 'l' ? (m.side < 0 ? 'r' : 'l') : (m.side < 0 ? 'l' : 'r'), leg = !!d.foot;
           _sh.copy(this.strikeAt); if (leg) _sh.y -= 0.35 * hs; if (m.name === 'stab') _sh.y -= 0.25 * hs;
           var end = b[(leg ? 'foot_' : 'hand_') + side]; end.getWorldPosition(_sp);
-          var dd = _sp.distanceTo(_sh);
-          if (dd < 0.55) {
-            var a0 = b[(leg ? 'thigh_' : 'upperarm_') + side], a1 = b[(leg ? 'calf_' : 'lowerarm_') + side];
-            b[(leg ? 'calf_' : 'lowerarm_') + side].getWorldPosition(_se);   // keep the elbow / knee's own bend
+          var dd = _sp.distanceTo(_sh), bare = d.fist && !leg, a0 = b[(leg ? 'thigh_' : 'upperarm_') + side], a1 = b[(leg ? 'calf_' : 'lowerarm_') + side];
+          if (leg) _sh.addScaledVector(_v.subVectors(this.root.position, _sh).setY(0).normalize(), 0.16 * hs);   // (the sole on him, not the ankle in him)
+          if (bare && dd < 0.95) {
+            // a fist: the knuckles to his skin (the wrist stops 18 cm from the bone in a head, at the height of the jaw, and 24 from a chest's), and the
+            // striker's chest goes in after them as far as the arm is short
+            // (from the side they are coming, but always from this side of him, however far through him the clip would go)
+            _v.subVectors(_sp, _sh); _v2.subVectors(this.root.position, _sh).setY(0).normalize(); var back = _v.length() * 0.75 - _v.dot(_v2); if (back > 0) _v.addScaledVector(_v2, back);
+            _sh.addScaledVector(_v.normalize(), (d.body ? 0.245 : 0.18) * hs); if (!d.body && m.name !== 'uppercut') _sh.y += 0.04 * hs; rw *= 1 - M.smooth((dd - 0.6) / 0.35);
+            a0.getWorldPosition(_v2); var arm = _v2.distanceTo(a1.getWorldPosition(_se)) + _se.distanceTo(_sp), miss = _v2.distanceTo(_sh) - arm * 0.985;
+            if (miss > 0) {
+              _v.subVectors(_sh, _v2).setY(0).normalize(); var ln = Math.min(0.32, miss / (0.3 * hs)) * rw; _ax.set(_v.z, 0, -_v.x);
+              rotWorld(b.spine_01, _q.setFromAxisAngle(_ax, ln * 0.5)); rotWorld(b.spine_02, _q.setFromAxisAngle(_ax, ln * 0.5)); if (b.neck_01) rotWorld(b.neck_01, _q.setFromAxisAngle(_ax, -ln * 1.15));
+              end.getWorldPosition(_sp);
+            }
+          }
+          if (bare || dd < 0.55) {
+            a1.getWorldPosition(_se);   // keep the elbow / knee's own bend
             _v.subVectors(_se, a0.getWorldPosition(_v2)).normalize(); _se.addScaledVector(_v, 0.3);
-            ikPole(a0, a1, end, _sh, _se, rw * M.clamp(1.4 - dd * 1.6, 0, 1));
+            ikPole(a0, a1, end, _sh, _se, bare ? rw : rw * M.clamp(1.4 - dd * 1.6, 0, 1));
           }
         }
       }
