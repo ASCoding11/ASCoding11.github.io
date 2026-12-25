@@ -146,41 +146,70 @@ Splashes, rings, drops and the pale flecks that ride the current are small pools
 `fleckSpawn`). The scene is drawn once more upside down into a picture (`renderReflection`) so the water mirrors the
 buildings and sky: half the screen's resolution every frame on High, a third of it (at least 256 × 160) every other
 frame on Low; the sun's disc is left out of that pass (`uNoSun`) because a mirrored sun clipped to white blotches,
-and the water adds its own sharp sun glint instead. On Low the water also skips its two finest pattern layers, the
-silt layer and two of the four ripple reads (`uHi`). Low gets it too because without it the water did not read as
-water on a phone. The walls' materials carry one clipping plane all the time (it only bites during the mirror pass),
-because switching the renderer's planes on and off each frame made three re-check every material. Graphics: Phones
-ask for a pixel ratio of up to 2 on any setting, so that `../autores.js`, which can halve it, never takes them under 1.
-Auto starts High on computers and Low on touch screens and Chromebooks, and steps down to Low for the rest of the
-visit if frames stay under about 34 a second for nine seconds, after `../autores.js` has had its chance to lower the
-resolution (`quality`, `autoLow`); it never steps back up by itself. On Low there is one more step for slow phones:
-if frames stay under about 27 a second for nine seconds, the mirror pass is switched off for the visit (`mirrorOff`)
-and the water shows the sky only.
+and the water adds its own sharp sun glint instead. That picture is skipped when no water is in view, and on High
+only the part of it the water can show is drawn (`mirrorArea`, from the wet stretch of each row of the site, with a
+margin for the waves; if the water shader ever reads further than 0.12 of the picture to the side, widen it there).
+On Low the water also skips its two finest pattern layers, the silt layer and two of the four ripple reads (`uHi`).
+Low gets it too because without it the water did not read as water on a phone. The walls' materials carry one
+clipping plane all the time (it only bites during the mirror pass), because switching the renderer's planes on and
+off each frame made three re-check every material. Graphics: Phones ask for a pixel ratio of up to 2 on any setting,
+so that `../autores.js`, which can halve it, never takes them under 1. Auto starts High on computers and Low on
+touch screens and Chromebooks, and steps down to Low for the rest of the visit if frames stay under about 34 a
+second for nine seconds, after `../autores.js` has had its chance to lower the resolution (`quality`, `autoLow`); it
+never steps back up by itself. On Low there is one more step for slow phones: if frames stay under about 27 a second
+for nine seconds, the mirror pass is switched off for the visit (`mirrorOff`) and the water shows the sky only.
+
+**What keeps it fast (Dec 2026).** The biggest waste in a picture was the sky, painted over the whole screen
+and then covered up. So:
+
+- The sky is drawn after every solid thing (`renderOrder` 10, a story's own sky 11) and pushed to the far end in its
+  shader (`.xyww`), so it only costs where it shows. Hands come first (-5), then walls (0), then the ground (5). A new
+  sky dome needs the same two things.
+- Behind a panel nothing moves, so one picture is drawn and then none until the panel closes (`still` in `frame`).
+  Anything that changes what is seen behind an open panel must set `still=false`.
+- While the title is up, `getReady` gets the site that Start opens ready a few milliseconds at a time: the graphics
+  card's programs, the site, the rake, the surface pictures and one dot of a first picture, then the other tools.
+  `enter()` uses it if it is still the right one (`siteKey`) and otherwise builds the site itself. What is not ready
+  yet is done in short pieces behind a plain cover (`#cover`, `getting`), and no time passes in the game until the
+  cover goes (`__ew.covered`). `__ew.world` is there straight after `start(id)`; reading `__ew.lv` or calling `ff()`
+  finishes the site at once. Some places change their light in their first moment (Canal Street Station), which takes
+  other programs: `fresh` waits for those behind the cover too.
+- Nothing in getting ready may use `Math.random`. A site depends only on its own seed, so building it early changes
+  nothing a player meets.
+- The nine tools are made when first wanted (`need`, `ahead` in `hands.js`), not all at the start.
+- In a `Batch`, corners that triangles share are stored once: `i` holds three point numbers for each triangle, so code
+  that pushes its own points must push their numbers into `i` too.
+- Debris that lies still, words on screen that have not changed and sound levels that have not moved are left alone.
+- three only checks the programs for errors on localhost, because asking makes the page wait for each one in turn.
+
+`core.js` was not touched: old and new were run side by side in all 19 places with the same moves and gave the same
+water, drains, debris and player position at every sample.
 
 **Models and surfaces (rebuilt Dec 2026):** scripts load in the order three.js, `../autores.js`, `../modelkit.js`
 and `../carkit.js` (the site's shared model makers), `core.js`, `surfaces.js`, `kit.js`, `things.js`, `hands.js`,
 `models.js`, the stories, `game.js`. `surfaces.js` (`EWSurf`) draws 20 close-up pictures in code on the graphics
-card when the page opens (`LAY`: brick, board, timber, slate, paint, render, grass, stone, soil, road, gravel, sand,
-snow, metal, rubble, bark, cloth, cobble, cloud, tile), each with its bumps and how shiny it is, kept as the layers
-of one texture array, so one material (`skin`) covers every wall and prop and a whole place still costs few draw
-calls. Each point of a model says which picture it wants (`aL`), its colour tints the picture, and walls darken
-towards the ground and by the water line. The ground has a material of its own (`earth`), which mixes the pictures
-where two kinds of ground meet; leaves (`leaf`) are cards with see-through edges that sway; and window glass
-(`pane`) is one flat face with a room worked out behind it in the shader: curtains, a picture on the wall, or, for a
-shop, shelves of what it sells (the kind number: 0 a home, 0.33 a launderette, 0.42 loaves, 0.46 fruit, 0.50 mixed
-goods, 0.54 a cafe, 0.58 clothes, 0.62 tins, 0.66 books, 1 a bare room), with how lit it is beside it. `kit.js`
-(`EWKit`) is the shape maker: `Batch` puts rounded boxes, pipes, turned shapes, plates and leaf clumps into merged
-meshes (brick, wood, roof, plain, glass, win, leaf), and `K.hi` says whether to use the fuller shapes. `things.js`
-(`EWThings`) draws each kind of block a map declares (`thing()`: houses with sash windows, sills, gutters and
-chimneys, the Pell Street shop fronts, fences, hedges, sheds, bins, the van and cars from `../carkit.js`),
-decorations (`deco()`), and the pumps, generator, sandbags and drain grates. `hands.js` makes the gloved hands and
-all nine tools with real grips, and `models.js` puts a place together (`level`), draws leaves and litter as
-instanced meshes, and rebuilds the things the player puts down together when they change (`EWLook.dyn`). None of it
-touches `core.js`: depths, ground, barriers and solid cells were compared with the old version in all 19 places
-after using every tool and are the same. High draws 50,000 to 215,000 triangles in 11 to 37 draw calls; Low uses the
-plainer shapes, half-size pictures and no bumps (45,000 to 80,000). The Low or High shapes are chosen when a job
-starts, so a change in the pause menu shows fully from the next job. To check a change, look at `yard`, `street`,
-`quay`, `chapel`, `arches`, `metro` and `pumphouse` on both settings.
+card, one at a time while the title is up (`EWSurf.work`; `finish` draws the rest at once) (`LAY`: brick, board,
+timber, slate, paint, render, grass, stone, soil, road, gravel, sand, snow, metal, rubble, bark, cloth, cobble,
+cloud, tile), each with its bumps and how shiny it is, kept as the layers of one texture array, so one material
+(`skin`) covers every wall and prop and a whole place still costs few draw calls. Each point of a model says which
+picture it wants (`aL`), its colour tints the picture, and walls darken towards the ground and by the water line.
+The ground has a material of its own (`earth`), which mixes the pictures where two kinds of ground meet; leaves
+(`leaf`) are cards with see-through edges that sway; and window glass (`pane`) is one flat face with a room worked
+out behind it in the shader: curtains, a picture on the wall, or, for a shop, shelves of what it sells (the kind
+number: 0 a home, 0.33 a launderette, 0.42 loaves, 0.46 fruit, 0.50 mixed goods, 0.54 a cafe, 0.58 clothes, 0.62
+tins, 0.66 books, 1 a bare room), with how lit it is beside it. `kit.js` (`EWKit`) is the shape maker: `Batch` puts
+rounded boxes, pipes, turned shapes, plates and leaf clumps into merged meshes (brick, wood, roof, plain, glass,
+win, leaf), and `K.hi` says whether to use the fuller shapes. `things.js` (`EWThings`) draws each kind of block a
+map declares (`thing()`: houses with sash windows, sills, gutters and chimneys, the Pell Street shop fronts, fences,
+hedges, sheds, bins, the van and cars from `../carkit.js`), decorations (`deco()`), and the pumps, generator,
+sandbags and drain grates. `hands.js` makes the gloved hands and all nine tools with real grips, and `models.js`
+puts a place together (`level`), draws leaves and litter as instanced meshes, and rebuilds the things the player
+puts down together when they change (`EWLook.dyn`). None of it touches `core.js`: depths, ground, barriers and solid
+cells were compared with the old version in all 19 places after using every tool and are the same. High draws 50,000
+to 215,000 triangles in 11 to 37 draw calls; Low uses the plainer shapes, half-size pictures and no bumps (45,000 to
+80,000). The Low or High shapes are chosen when a job starts, so a change in the pause menu shows fully from the
+next job. To check a change, look at `yard`, `street`, `quay`, `chapel`, `arches`, `metro` and `pumphouse` on both
+settings.
 
 **Sound** is all made in the page with the Web Audio API (`sfx`, `audioTick`): steps and wading, splashes, raking,
 digging, a gulp when a drain runs shallow, the pump's hum, and a lapping that fades as the place dries.

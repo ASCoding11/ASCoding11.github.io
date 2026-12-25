@@ -77,7 +77,7 @@
     for (let i = 0; i < MAX; i++) {     // the grenade in the air: the body and its fuse (the lever has gone)
       const b = new MO.Builder(); nadeBody(b);
       const g = new THREE.Group(); b.build(g, { ao: false, dynamic: true }); g.visible = false; S.add(g);
-      pool.push({ g: g, on: false, foe: false, p: new THREE.Vector3(), v: new THREE.Vector3(), w: new THREE.Vector3(), t: 0, bounces: 0 });
+      pool.push({ g: g, on: false, foe: false, p: new THREE.Vector3(), v: new THREE.Vector3(), w: new THREE.Vector3(), t: 0, acc: 0, bounces: 0 });
     }
     AC.nades = pool;
     try { V = buildView(); } catch (e) { MO.errors.push('grenade hands: ' + (e && e.message || e)); V = null; }
@@ -86,9 +86,41 @@
   let thrown = 0;
   AC.launch = (x, y, z, vx, vy, vz, fuse, foe) => {
     const n = pool.find((q) => !q.on); if (!n) return null;
-    n.on = true; n.no = ++thrown; n.foe = !!foe; n.by = null; n.t = fuse; n.bounces = 0; n.p.set(x, y, z); n.v.set(vx, vy, vz); n.w.set(Math.random() * 12 - 6, Math.random() * 12 - 6, Math.random() * 12 - 6);
+    n.on = true; n.acc = 0; n.no = ++thrown; n.foe = !!foe; n.by = null; n.t = fuse; n.bounces = 0; n.p.set(x, y, z); n.v.set(vx, vy, vz); n.w.set(Math.random() * 12 - 6, Math.random() * 12 - 6, Math.random() * 12 - 6);
     n.g.position.copy(n.p); n.g.visible = true; return n;
   };
+  /* A grenade in the air and on the ground. It moves in steps of one size, whatever the screen: until 25 December 2026 the steps followed the
+     pictures and there were two different bounces, and which of them it got was chance, so the same throw came down up to 5 m apart on a 60
+     and a 120 Hz screen (tests/lands.js). One bounce now, as a lump of iron does it: it comes up a quarter as fast as it went down, and the
+     harder it comes down the more the ground holds it, so a lob stops where it lands and a flat throw runs on a little. */
+  const NADE = AC.NADE = { step: 1 / 180, up: 0.25, grip: 0.7, wall: 0.62 };
+  function strike(n, nx, ny, nz) {
+    const vn = n.v.x * nx + n.v.y * ny + n.v.z * nz; if (vn >= 0) return;
+    n.v.x -= vn * nx; n.v.y -= vn * ny; n.v.z -= vn * nz;      // what is left runs along the surface
+    const vt = n.v.length(), k = ny > 0.7 ? Math.max(0, 1 + NADE.grip * (1 + NADE.up) * vn / Math.max(vt, 1e-4)) : NADE.wall; n.v.multiplyScalar(k); n.w.multiplyScalar(vn < -0.5 ? 0.6 : k);
+    if (vn < -0.3) { n.v.x -= NADE.up * vn * nx; n.v.y -= NADE.up * vn * ny; n.v.z -= NADE.up * vn * nz; }
+    if (vn < -0.5 && n.bounces++ < 3 && vn < -1) MO.audio && MO.audio.play('shell', { x: n.p.x, y: n.p.y, z: n.p.z, vol: 0.9, pitch: 0.55 });
+  }
+  function fly(n, h) {
+    n.v.y -= 9.8 * h; const sp = n.v.length(), d = sp * h;
+    if (d > 1e-5 && MO.phys.ray(n.p.x, n.p.y, n.p.z, n.v.x / sp, n.v.y / sp, n.v.z / sp, d + 0.04, hit, true)) {
+      n.p.set(hit.x + hit.nx * 0.045, Math.max(0.045, hit.y + hit.ny * 0.045), hit.z + hit.nz * 0.045); strike(n, hit.nx, hit.ny, hit.nz);
+    } else n.p.addScaledVector(n.v, h);
+    if (n.p.y < 0.045) { n.p.y = 0.045; strike(n, 0, 1, 0); }
+  }
+  /* (Warzone's, as it was: every player's page works out the flight of every grenade, so it changes there for everybody at once or not at all) */
+  function flyMp(n, dt) {
+    const steps = 3, h = dt / steps;
+    for (let s = 0; s < steps; s++) {
+      n.v.y -= 9.8 * h; const sp = n.v.length(), d = sp * h;
+      if (d > 1e-5 && MO.phys.ray(n.p.x, n.p.y, n.p.z, n.v.x / sp, n.v.y / sp, n.v.z / sp, d + 0.04, hit, true)) {
+        n.p.set(hit.x + hit.nx * 0.045, Math.max(0.045, hit.y + hit.ny * 0.045), hit.z + hit.nz * 0.045);
+        const vn = n.v.x * hit.nx + n.v.y * hit.ny + n.v.z * hit.nz; n.v.x -= 1.4 * vn * hit.nx; n.v.y -= 1.4 * vn * hit.ny; n.v.z -= 1.4 * vn * hit.nz; n.v.multiplyScalar(0.62); n.w.multiplyScalar(0.6); if (hit.ny > 0.7) { n.v.x *= 0.45; n.v.z *= 0.45; }      // the ground grips: it doesn't skid far
+        if (n.bounces++ < 3 && sp > 2) MO.audio && MO.audio.play('shell', { x: n.p.x, y: n.p.y, z: n.p.z, vol: 0.9, pitch: 0.55 });
+      } else n.p.addScaledVector(n.v, h);
+      if (n.p.y < 0.05) { n.p.y = 0.045; if (n.v.y < 0) n.v.y *= -0.3; n.v.x *= 0.82; n.v.z *= 0.82; }
+    }
+  }
   function stopThrow() { AC.throwT = -1; MO.weapon.stowK = 0; if (V) V.root.visible = false; }
   AC.reset = () => { for (const n of pool) { n.on = false; n.g.visible = false; } AC.ping = null; MO.hud && MO.hud.ping(null); stopThrow(); };
 
@@ -159,17 +191,9 @@
     if (AC.ping) { AC.ping.t -= dt; if (AC.ping.t <= 0) { AC.ping = null; MO.hud.ping(null); } }
     for (const n of pool) { if (!n.on) continue;
       n.t -= dt;
-      const steps = 3, h = dt / steps;
-      for (let s = 0; s < steps; s++) {
-        n.v.y -= 9.8 * h; const sp = n.v.length(), d = sp * h;
-        if (d > 1e-5 && MO.phys.ray(n.p.x, n.p.y, n.p.z, n.v.x / sp, n.v.y / sp, n.v.z / sp, d + 0.04, hit, true)) {
-          n.p.set(hit.x + hit.nx * 0.045, Math.max(0.045, hit.y + hit.ny * 0.045), hit.z + hit.nz * 0.045);
-          const vn = n.v.x * hit.nx + n.v.y * hit.ny + n.v.z * hit.nz; n.v.x -= 1.4 * vn * hit.nx; n.v.y -= 1.4 * vn * hit.ny; n.v.z -= 1.4 * vn * hit.nz; n.v.multiplyScalar(0.62); n.w.multiplyScalar(0.6); if (hit.ny > 0.7) { n.v.x *= 0.45; n.v.z *= 0.45; }      // the ground grips: it doesn't skid far
-          if (n.bounces++ < 3 && sp > 2) MO.audio && MO.audio.play('shell', { x: n.p.x, y: n.p.y, z: n.p.z, vol: 0.9, pitch: 0.55 });
-        } else n.p.addScaledVector(n.v, h);
-        if (n.p.y < 0.05) { n.p.y = 0.045; if (n.v.y < 0) n.v.y *= -0.3; n.v.x *= 0.82; n.v.z *= 0.82; }
-      }
-      n.g.position.copy(n.p); n.g.rotation.x += n.w.x * dt; n.g.rotation.y += n.w.y * dt; n.g.rotation.z += n.w.z * dt;
+      if (MO.mp) flyMp(n, dt); else { n.acc += dt; while (n.acc >= NADE.step) { n.acc -= NADE.step; fly(n, NADE.step); } }
+      n.g.position.copy(n.p); if (n.acc) { n.g.position.addScaledVector(n.v, n.acc); n.g.position.y = Math.max(n.g.position.y, 0.045); }      // (drawn where it is by now, between two steps)
+      n.g.rotation.x += n.w.x * dt; n.g.rotation.y += n.w.y * dt; n.g.rotation.z += n.w.z * dt;
       if (n.t <= 0) { n.on = false; n.g.visible = false; blast(n); }
     }
   };

@@ -66,7 +66,9 @@ function tufts(L,w,grp,mat,gc){if(!K.hi||w.thaw||w.def.sky==='cellar')return;var
   m.frustumCulled=false;m.receiveShadow=true;m.castShadow=false;grp.add(m);L.tufts=m;
   L.cutTufts=function(i){var a=at[i];if(!a)return;a.forEach(function(k){M4.makeScale(0.0001,0.0001,0.0001).setPosition(0,-50,0);m.setMatrixAt(k,M4)});m.instanceMatrix.needsUpdate=true;delete at[i]}}
 // A job site. opt: {terrainMat, waterMat, T (translate), shown: which stations exist yet}
-function level(w,opt){
+function level(w,opt){var it=levelIn(w,opt),r;do r=it.next();while(!r.done);return r.value}
+// the same in small steps, each a few thousandths of a second, so that game.js can build a site while the menu is up
+function* levelIn(w,opt){
   var S=w.S,W=w.W,H=w.H,n=S.n,grp=new THREE.Group(),i,x,z,k,MT=mats(opt.clip),L={grp:grp,W:W,H:H,dyn:null,gush:[],mats:MT};LK.clip=opt.clip;
   // ground: a vertex at every cell centre
   var pos=new Float32Array(n*3),nor=new Float32Array(n*3),col=new Float32Array(n*3),pat=new Float32Array(n),wet=new Float32Array(n),dg=new Float32Array(n),idx=new Uint32Array((W-1)*(H-1)*6),q=0;
@@ -79,17 +81,18 @@ function level(w,opt){
     pos[i*3+1]=g[i];nor[i*3]=nx/l;nor[i*3+1]=ny/l;nor[i*3+2]=nz/l;var t=w.type[i],c=tc&&tc[t]||TYPECOL[t],dug=w.g0?Math.max(0,Math.min(0.45,(w.g0[i]-g[i])*1.6)):0,sh=1-dug;col[i*3]=c[0]*sh;col[i*3+1]=c[1]*sh;col[i*3+2]=c[2]*sh;pat[i]=tp&&tp[t]!=null?tp[t]:TYPEPAT[t];dg[i]=dug;if(L.cutTufts&&(t!==0||dug>0.03||S.bar[i]>0))L.cutTufts(i)};
   for(i=0;i<n;i++)L.vert(i);
   EWSurf.site(w,tc,TYPEPAT.map(function(v,t){return tp&&tp[t]!=null?tp[t]:v}));
-  tg.computeBoundingSphere();var tm=new THREE.Mesh(tg,opt.terrainMat);tm.frustumCulled=false;tm.receiveShadow=true;grp.add(tm);
+  tg.computeBoundingSphere();var tm=new THREE.Mesh(tg,opt.terrainMat);tm.frustumCulled=false;tm.receiveShadow=true;tm.renderOrder=5;grp.add(tm);yield;   // drawn after everything that stands on it, which hides much of it
   var cellar=w.def.sky==='cellar',B=TH.batches(),cx=w.def.w/2,cz=w.def.h/2,P=B.plain;
-  w.boxes.forEach(function(b,bi){if(b.kind==='house'&&w.def.depot)b.noDoor=b.noWin=true;if(w.def.id==='street'&&(b.kind==='house'||b.kind==='houseN'))b.shop=true;if(b.kind==='ceil'&&w.def.id==='cellar')b.well=[9.5,0.5,11.5,5];if(b.kind==='van'&&LK.van)LK.van(grp,b);else thing(B,b,bi+(w.def.seed||1),cx,cz)});
-  w.decos.forEach(function(d){deco(B,w,d)});
+  for(k=0;k<w.boxes.length;k++){block(w.boxes[k],k);yield}
+  function block(b,bi){if(b.kind==='house'&&w.def.depot)b.noDoor=b.noWin=true;if(w.def.id==='street'&&(b.kind==='house'||b.kind==='houseN'))b.shop=true;if(b.kind==='ceil'&&w.def.id==='cellar')b.well=[9.5,0.5,11.5,5];if(b.kind==='van'&&LK.van)LK.van(grp,b);else thing(B,b,bi+(w.def.seed||1),cx,cz)}
+  for(k=0;k<w.decos.length;k++){deco(B,w,w.decos[k]);yield}
   // what lies beyond the edge of the map: 'town' (grass and a ring of houses, the default outdoors), 'none' (a cellar),
   // or a function(B,H,w,o) from a story that draws its own (the sea, fells, a city), using H.skirt and H.town if it likes
   var around=w.def.around==null?(cellar?'none':'town'):w.def.around;
   if(around!=='none'){
     var bg=0,bn=0;for(x=0;x<W;x++){bg+=S.g[x]+S.g[(H-1)*W+x];bn+=2}for(z=0;z<H;z++){bg+=S.g[z*W]+S.g[z*W+W-1];bn+=2}bg=bg/bn-0.04;
-    if(typeof around==='function')around(B,HELP,w,{bg:bg,cx:cx,cz:cz});else{skirt(B,w,bg,0x58773a);town(B,w,bg)}
-  }
+    if(typeof around==='function')around(B,HELP,w,{bg:bg,cx:cx,cz:cz});else{skirt(B,w,bg,0x58773a);yield;town(B,w,bg)}
+    yield}
   // sockets: a yellow box with a lid that lifts, a lead coming up to it out of the wall
   w.sockets.forEach(function(s){var gy=w.groundAt(s.x,s.z)+s.y,tx=-s.nz,tz=s.nx;function bx(u0,v0,d0,u1,v1,d1,c,l){P.box(s.x+tx*u0+s.nx*d0,gy+v0,s.z+tz*u0+s.nz*d0,s.x+tx*u1+s.nx*d1,gy+v1,s.z+tz*u1+s.nz*d1,c,l)}
     bx(-0.13,-0.13,-0.13,0.13,0.13,0.07,0xe0b21c);bx(-0.135,-0.02,0.06,0.135,0.135,0.115,0xf0c63a);bx(-0.075,-0.105,0.065,0.075,-0.03,0.078,0x1c1f22);bx(-0.05,0.02,0.112,0.05,0.09,0.12,0x2a3034);P.rod(s.x+s.nx*0.02,gy+0.12,s.z+s.nz*0.02,s.x+s.nx*0.02,gy+0.55,s.z+s.nz*0.02,0.012,0x8b949a,LAY.metal);bx(-0.012,0.115,0.09,0.012,0.13,0.125,0x3fbf5a)});
@@ -106,12 +109,12 @@ function level(w,opt){
   // the enamel plates by a valve, each on a backing board with a screw at either end
   w.signs.forEach(function(s){var y=w.groundAt(s.x,s.z)+s.y,tx=-s.nz,tz=s.nx,m=new THREE.Mesh(new THREE.PlaneGeometry(0.62,0.155),new THREE.MeshBasicMaterial({map:signTex(s.text)}));m.position.set(s.x+s.nx*0.028,y,s.z+s.nz*0.028);m.rotation.y=Math.atan2(s.nx,s.nz);grp.add(m);
     P.box(s.x-tx*0.325-s.nx*0.01,y-0.092,s.z-tz*0.325-s.nz*0.01,s.x+tx*0.325+s.nx*0.024,y+0.092,s.z+tz*0.325+s.nz*0.024,0x2b2f33)});
-  L.story=w.def.look?w.def.look(L,w,HELP,B,grp,opt)||null:null;   // a story job draws its own things (and may return {update(dt,time,api)})
+  yield;L.story=w.def.look?w.def.look(L,w,HELP,B,grp,opt)||null:null;yield;   // a story job draws its own things (and may return {update(dt,time,api)})
   (B.signs||[]).forEach(function(s){var m=new THREE.Mesh(new THREE.PlaneGeometry(s.w,s.h),new THREE.MeshBasicMaterial({map:nameTex(s.t,s.bg)}));m.position.set(s.x,s.y,s.z);m.rotation.y=s.ry;grp.add(m)});
   // everything solid is one mesh; the windows and the leaves are one each
-  var sm=KIT.merge([B.brick,B.wood,B.roof,B.plain,B.glass],MT.plain);if(sm)grp.add(sm);
+  var sm=KIT.merge([B.brick,B.wood,B.roof,B.plain,B.glass],MT.plain);if(sm)grp.add(sm);yield;
   var wn=B.win.mesh(MT.win);if(wn){wn.castShadow=false;grp.add(wn)}var lf=B.leaf.mesh(MT.leaf);if(lf)grp.add(lf);
-  tufts(L,w,grp,MT.leaf,tc&&tc[0]||TYPECOL[0]);
+  yield;tufts(L,w,grp,MT.leaf,tc&&tc[0]||TYPECOL[0]);yield;
   // valves: a red wheel on a pipe
   L.valves=w.valves.map(function(v){var g=new THREE.Group(),gy=w.groundAt(v.x,v.z),b=new Batch(LAY.metal);g.position.set(v.x,gy+v.y,v.z);g.rotation.y=Math.atan2(v.nx,v.nz);
     b.box(-0.17,-0.22,0.0,0.17,0.22,0.028,0x3a4045,LAY.paint);[[-0.13,-0.18],[0.13,-0.18],[-0.13,0.18],[0.13,0.18]].forEach(function(q){b.turn([[0,0],[0.016,0],[0.014,0.01],[0,0.012]],q[0],q[1],0.026,0x9aa3a8,LAY.metal,6,Math.PI/2)});
@@ -128,7 +131,7 @@ function level(w,opt){
     if(s.kind==='board'){b.box(-0.85,-0.55,0.0,0.85,0.55,0.03,0xb58a55,LAY.cloth);[[-0.9,-0.6,0.9,-0.53],[-0.9,0.53,0.9,0.6],[-0.9,-0.53,-0.83,0.53],[0.83,-0.53,0.9,0.53]].forEach(function(q){b.box(q[0],q[1],-0.005,q[2],q[3],0.055,0x7a5632,LAY.timber)});
       var pt=paperTex();for(k=0;k<6;k++){var pp=new THREE.Mesh(new THREE.PlaneGeometry(0.36,0.42),new THREE.MeshLambertMaterial({color:[0xf3efe2,0xf7e9b0,0xe3eef2][k%3],map:pt}));pp.position.set((k%3-1)*0.5,k<3?0.25:-0.25,0.034);pp.rotation.z=(k*37%7-3)*0.02;f.add(pp);b.blob((k%3-1)*0.5,(k<3?0.25:-0.25)+0.18,0.042,0.014,0.014,0.014,[0xd4372b,0x2f79a0,0xe0b21c][k%3])}}
     f.add(b.mesh(MT.plain));grp.add(g);return{s:s,g:g}});
-  if(w.def.depot&&LK.depot)LK.depot(grp,w);
+  yield;if(w.def.depot&&LK.depot)LK.depot(grp,w);
   // debris: leaves, twigs and litter, drawn as instances; a story adds kinds of its own (EWLook.debrisKind) and asks for
   // spare instances (def.debrisSpare: a number for every kind, or {kind: n}) for pieces that arrive while playing
   var nk=3,sp=w.def.debrisSpare;w.debris.forEach(function(p){if(p.k+1>nk)nk=p.k+1});if(sp&&typeof sp==='object')for(var sk in sp)if(+sk+1>nk)nk=+sk+1;
@@ -169,8 +172,8 @@ function dyn(w,L){
 // userData.keep (things that move on their own) are left as they are. A material's userData.L names its close-up picture.
 function bake(group,side,hand){group.updateMatrixWorld(true);var inv=new THREE.Matrix4().copy(group.matrixWorld).invert(),b=new Batch(),kept=[],mm=new THREE.Matrix4();
   group.traverse(function(o){if(!o.isMesh)return;if(o.userData.keep){kept.push(o);return}var g=o.geometry,m=o.material,own=g.attributes.color&&m&&m.vertexColors;mm.multiplyMatrices(inv,o.matrixWorld);
-    var a=b.l.length;b.geo(g,mm,own?null:m.color.getHex(),m.userData.us||0,m.userData.L);
-    if(own&&g.attributes.aL){var ix=g.index?g.index.array:null,al=g.attributes.aL.array,uv=g.attributes.uv.array;for(var k=a;k<b.l.length;k++){var q=ix?ix[k-a]:k-a;b.l[k]=al[q];b.u[k*2]=uv[q*2];b.u[k*2+1]=uv[q*2+1]}}});
+    var a=b.l.length,k;b.geo(g,mm,own?null:m.color.getHex(),m.userData.us||0,m.userData.L);
+    if(own&&g.attributes.aL){var al=g.attributes.aL.array,uv=g.attributes.uv.array;for(k=a;k<b.l.length;k++){b.l[k]=al[k-a];b.u[k*2]=uv[(k-a)*2];b.u[k*2+1]=uv[(k-a)*2+1]}}});
   kept.forEach(function(o){var w=new THREE.Matrix4().multiplyMatrices(inv,o.matrixWorld);o.parent.remove(o);w.decompose(o.position,o.quaternion,o.scale)});
   while(group.children.length)group.remove(group.children[0]);
   var sk=EWSurf.skin({site:!hand,side:side||THREE.FrontSide});sk.userData.keep=false;var bm=b.mesh(sk);if(bm){bm.castShadow=bm.receiveShadow=false;group.add(bm)}kept.forEach(function(o){group.add(o)});return group}
@@ -179,7 +182,7 @@ function bake(group,side,hand){group.updateMatrixWorld(true);var inv=new THREE.M
 var HELP={Batch:Batch,UNIT:UNIT,LAY:LAY,K:K,shade:shade,rnd:rnd,house:house,fence:fence,hedge:hedge,shed:shed,thing:thing,deco:deco,tree:KIT.tree,signTex:signTex,tex:tex,bake:bake,dress:dress,merge:KIT.merge,car:TH.car,parts:TH,
   skirt:skirt,town:town,tube:tube,linePts:linePts,M4:M4,V:V,Q:Q,SC:SC,E:E,UP:UP,mats:mats,swirlTex:swirlTex};
 TH.H=HELP;
-return{level:level,dyn:dyn,hands:function(camera){return EWHands(camera,HELP,TOOLM)},dispose:dispose,swirlTex:swirlTex,H:HELP,
+return{level:level,levelIn:levelIn,dyn:dyn,hands:function(camera){return EWHands(camera,HELP,TOOLM)},dispose:dispose,swirlTex:swirlTex,H:HELP,
   kind:function(name,fn){KINDS[name]=fn},                 // fn(B, block, H, rnd, seed, cx, cz): draw one block of this kind into the batches
   debrisKind:function(k,o){DEBK[k]=o},                    // o: {geo(): geometry, cols: [hex...], lift, scale, shadow, layer}
   toolModel:function(id,fn){TOOLM[id]=fn}};               // fn(kit): a THREE.Group held in front of the camera

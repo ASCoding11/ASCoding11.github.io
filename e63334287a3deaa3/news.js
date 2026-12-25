@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.230.50', title: 'Flood Crew: starts sooner and runs lighter', kind: 'fix',
+     tags: ['Flood Crew'], items: [
+      'Press Play and you\'re in the water sooner: your first job is built while the title is up.',
+      'Each picture takes much less work to draw and looks the same, so laptops should stay cooler.',
+      'Pausing, or opening the job board, lets your computer rest instead of redrawing the flood behind it.']},
     {date: '2026-12-25', version: '2.230.49', title: 'Chromaflage: quicker to open, lighter to run', kind: 'fix',
      tags: ['Chromaflage'], items: [
       'The menu is up right away while the first house is built behind it.',
