@@ -38,7 +38,7 @@ async function main() {
   for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.mjs') && f.includes(inFile)).sort()) { globalThis.__onlineFile = f; await import(pathToFileURL(path.join(dir, f))); }
   const todo = list.filter(t => t.title.toLowerCase().includes(inTitle.toLowerCase())); let failed = 0, later = 0;
   if (!todo.length) { console.log('FAIL  no test has that file name and title'); process.exit(1); }
-  for (const t of todo) { const free = await turn(); const r = await run(t); if (r === null) later++; else if (!r) failed++; free(); await sleep(1500); }   // (the wait: another run's turn too)
+  for (const t of todo) { const free = await turn(); const r = await run(t).catch(e => { console.log(`FAIL  ${t.title}\n        ${String(e.stack || e).split('\n').slice(0, 2).join(' ')}`); return false; }); if (r === null) later++; else if (!r) failed++; free(); await sleep(1500); }   // (the wait: another run's turn too)
   console.log(`${todo.length - failed - later} of ${todo.length - later} passed${later ? `, ${later} left for a phone` : ''}`); process.exit(failed ? 1 : 0);
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === path.join(HERE, 'test.mjs')) main();   // no await: the test files import this one

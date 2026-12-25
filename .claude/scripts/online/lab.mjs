@@ -78,8 +78,11 @@ export async function startLab({ firestore = false, quiet = true } = {}) {
     const q = uid ? '&auth=' + idToken(uid) : '', r = await fetch(`http://127.0.0.1:${lab.rtdbPort}/${p}.json?ns=${NS}${q}`, { method, headers: uid ? {} : { Authorization: 'Bearer owner' }, body: v === undefined ? undefined : JSON.stringify(v) });
     return { ok: r.ok, status: r.status, v: await r.json().catch(() => null) };
   };
-  const rules = await lab.db('PUT', '.settings/rules', JSON.parse(fs.readFileSync(path.join(HERE, 'rules.json'), 'utf8')));
-  if (!rules.ok) throw new Error('the database refused rules.json: ' + JSON.stringify(rules.v));
+  const text = JSON.parse(fs.readFileSync(path.join(HERE, 'rules.json'), 'utf8')); let rules;
+  for (let i = 0; i < 20; i++) {   // on a busy machine its port is open before it can take rules
+    rules = await lab.db('PUT', '.settings/rules', text).catch(e => ({ ok: false, v: String(e.message || e) })); if (rules.ok || rules.status === 400) break; await sleep(500);
+  }
+  if (!rules.ok) { kids.forEach(k => k.kill('SIGKILL')); throw new Error(`the database refused rules.json: ${rules.status || ''} ${JSON.stringify(rules.v)}`); }
   lab.peek = async (room, p = '') => (await (await fetch(`http://127.0.0.1:${lab.relayPort}/peek?room=${encodeURIComponent(room)}&path=${encodeURIComponent(p)}`, { headers: { Authorization: 'Bearer ' + idToken('lab') } })).json()).v;
   lab.player = o => makePlayer(lab, o);
   // Somebody who isn't a browser: writes whatever it likes into a room as its own account. For full rooms and for cheats.
