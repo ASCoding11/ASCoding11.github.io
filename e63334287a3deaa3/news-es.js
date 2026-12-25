@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Flood Crew: play with a controller": "Flood Crew: juega con un control",
+    "Flood Crew": "Flood Crew",
+    "On phones, slide the thumb that holds Use to aim while you rake or dig": "En el móvil, desliza el pulgar que mantiene Usar para apuntar mientras rastrillas o cavas",
+    "On laptops with a touch screen, the keys work again after you tap the screen": "En portátiles con pantalla táctil, las teclas vuelven a funcionar después de tocar la pantalla",
+    "Plug in an Xbox, PlayStation or Nintendo controller and play, menus included": "Conecta un control de Xbox, PlayStation o Nintendo y juega, también en los menús",
+    "The pause menu lists every button by the name on your own controller": "El menú de pausa muestra cada botón con el nombre que lleva en tu control",
+    "Keys no longer stick after a Cmd shortcut on a Mac": "Las teclas ya no se quedan pulsadas después de un atajo con Cmd en un Mac",
     "Chromaflage: play with a controller": "Chromaflage: juega con un control",
     "Chromaflage": "Chromaflage",
     "Paint with a controller: move the dot with the left stick, hold the right trigger to paint and take colours with the left one": "Pinta con un control: mueve el punto con la palanca izquierda, mantén el gatillo derecho para pintar y toma colores con el izquierdo",

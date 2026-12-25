@@ -117,6 +117,13 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.228', title: 'Flood Crew: play with a controller', kind: 'feature',
+     tags: ['Flood Crew'], items: [
+      'On phones, slide the thumb that holds Use to aim while you rake or dig',
+      'On laptops with a touch screen, the keys work again after you tap the screen',
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
     {date: '2026-12-24', version: '2.227', title: 'Chromaflage: play with a controller', kind: 'feature',
      tags: ['Chromaflage'], items: [
       'Paint with a controller: move the dot with the left stick, hold the right trigger to paint and take colours with the left one',
