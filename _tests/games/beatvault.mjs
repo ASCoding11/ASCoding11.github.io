@@ -15,7 +15,9 @@ const near = (t, got, want, by, words) => t.check(Math.abs(got - want) <= by, `$
 const results = t => t.needs(() => !document.querySelector('#results').hidden, 4000, 'no results at the end of the level');
 const LAST = 'a pause just after the end of a level does not lose the results', ALL = 'all six levels can be finished', PARTS = 'a pad throws you by itself, a ring only at a press, and gates change your speed, your size and which way you fall';
 const BLOCKS = 'a block carries you, its side and a hole end the attempt, and the results count attempts, jumps and time', SETTINGS = 'the volumes, the delay and Reduced effects stay as you set them', LEFT = 'a best counts when you leave or restart from the pause card';
-const SIDES = 'a hole nobody jumps and a wall too high for a hop end the attempt';
+// runs on: is the attempt still going past x?
+const over = async (t, x) => { await t.until(x => __bv.GAME.S.dead || __bv.GAME.S.x > x, 9000, x); return t.eval(() => !__bv.GAME.S.dead); };
+const HOLE = 'a hole nobody jumps ends the attempt', SIDES = 'a wall too high for a hop ends the attempt';
 // a level of these pieces on First Fold's song, opened under Made here
 const built = async (t, o) => { await put(t, { 'beatvault:edit': { v: 1, lv: [{ id: 'mt', name: 'Parts', track: 'fold', start: { f: 'hop', sp: 1 }, o, at: 1 }] } }); await t.press('#tabMine'); await t.press('.myl .btn'); await t.until(() => __bv.GAME.S.n > 0, 1000); };
 const at = async (t, x, words) => { await t.until(x => __bv.GAME.S.x >= x || __bv.GAME.S.dead, 15000, x); t.need(await t.eval(x => __bv.GAME.S.x >= x, x), `the attempt ended ${words}`); };
@@ -106,17 +108,17 @@ export default {
     [LEFT]: async t => {
       for (const [out, words] of [['#quit', 'Back to levels'], ['#restartBtn', 'Restart']]) { await play(t); await bot(t, words === 'Restart' ? 104 : 72); await t.key('Escape'); const pct = await t.eval(() => __bv.BV.progress(__bv.GAME.L, __bv.GAME.S)); t.need(pct > 5, `it only got to ${pct}%`); await t.press(out); await t.run(200); t.same(await t.eval(() => (JSON.parse(localStorage['beatvault:save'] || '{"lv":{}}').lv['first-fold'] || { b: 0 }).b), pct, `the best percent after ${words} in the pause card`); }
     },
-    [SIDES]: async t => {
-      const over = async x => { await t.until(x => __bv.GAME.S.dead || __bv.GAME.S.x > x, 9000, x); return t.eval(() => !__bv.GAME.S.dead); }; await play(t); const [x, w, end] = await t.eval(() => [...__bv.GAME.meta.d.o.find(a => a[0] === 'h').slice(1), __bv.GAME.L.endX]); await nearEnd(t, end - x + 4); t.check(!await over(x + w + 1), 'First Fold goes on past its first hole without a jump');
-      await built(t, [['b', 24, 0, 6, 4]]); await at(t, 21.5, 'on an empty floor'); await t.key(' ', 50); t.check(!await over(26), `a hop into the side of a wall four high ends on top of it, at ${await t.eval(() => __bv.GAME.S.y.toFixed(1))}`);
+    [HOLE]: async t => {
+      await play(t); const [x, w, end] = await t.eval(() => [...__bv.GAME.meta.d.o.find(a => a[0] === 'h').slice(1), __bv.GAME.L.endX]); await nearEnd(t, end - x + 4); t.check(!await over(t, x + w + 1), 'First Fold goes on past its first hole without a jump');
     },
+    [SIDES]: async t => { await built(t, [['b', 24, 0, 6, 4]]); await at(t, 21.5, 'on an empty floor'); await t.key(' ', 50); t.check(!await over(t, 26), `a hop into the side of a wall four high ends on top of it, at ${await t.eval(() => __bv.GAME.S.y.toFixed(1))}`); },
   },
   known: [
     { test: LEFT, has: 'in the pause card', bug: 'a best percent is lost when you press Back to levels, Restart or Practice in the pause card, or close the page, before you crash (R in play keeps it)' },
-    { test: SIDES, has: 'past its first hole without a jump', bug: 'a hole up to 3.5 wide does nothing: the square sinks into it and pops up on the far side, so none of the eight holes of First Fold has to be jumped' },
     { test: SIDES, has: 'ends on top of it', bug: 'hit the upper half of the side of a block and you are lifted on top, up to 1.9 higher, and the attempt goes on' },
   ],
   breaks: [
+    { name: 'you roll over a hole', find: 'if (s.floor && pt > 0.25) continue;', put: '', test: HOLE },
     { name: 'rings do nothing', find: 'if (fresh && s.id !== S.lastRing', put: 'if (false && s.id !== S.lastRing', test: ALL },
     { name: 'the end of a level comes too late', find: 'if (S.x >= L.endX) S.won = 1;', put: 'if (S.x >= L.endX + 1e4) S.won = 1;', test: ALL },
     { name: 'pads do nothing', find: 'else { S.vy = s.up * k.padV; if', put: 'else { if', test: PARTS },
