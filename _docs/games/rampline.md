@@ -134,7 +134,8 @@ ms, `k` car, `p` paint, `pa`, `a`, and `lk` only when a Captain's garage look is
 `rooms/rl-g2-<key>/players/<uid>` the ghost behind it (`t`, `g` the inputs, `f` 2, `v` the contact rules it was
 driven with: 2, 3 or 4), where `<key>` is a built-in track's id or a custom track's `trackKey` and "2" is PHYS_V
 (new physics, new boards; the contact rules share one board). A clean new best is uploaded if it beats the account's
-entry. The top 10 shows only entries whose ghost, fetched and driven again on this device, finishes cleanly in
+entry; one that couldn't be (no signal, or the page was closed at once) goes up the next time that track's board is opened.
+The top 10 shows only entries whose ghost, fetched and driven again on this device, finishes cleanly in
 exactly the claimed time with the contact rules it names (`Online.verify`; results cached in `rampline:vc`), so a
 made-up time or an edited recording never shows. A page from before rules 3 (or 4) checks every run it doesn't know
 the rules of with rules 2, so until it is reloaded it doesn't list runs driven with the newer rules.
@@ -145,7 +146,8 @@ track (`p: {<trackKey>: [best ms, last played]}`, 150 at most).
 **Community** lists published tracks (newest, most raced, raced this week), with the featured track of the week on
 top (the most raced in the last 7 days, else one picked by the week number), each with its own top 10; names and
 track names go through `/namefilter.js`. Hide and Report hide a track in this browser only (`rampline:hidden`);
-there is no shared report list, so Report tells the player to use Tell us.
+there is no shared report list, so Report tells the player to use Tell us. The list is one big download (every published
+track and everybody's races), so it is kept for two minutes; publishing or unpublishing fetches it again.
 
 **Replay viewer:** watch any of your last 12 runs (`rampline:runs`) or a board run, with play/pause, frame steps, ¼×
 to 2×, a timeline, and a graph of speed over distance that can lay a second run (your best or a board run) over the

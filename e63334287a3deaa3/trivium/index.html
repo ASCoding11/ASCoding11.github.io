@@ -501,6 +501,7 @@ function showAd(id){
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="../netkeep.js"></script>
 <script src="../events.js"></script>
 <script src="bank/geography.js"></script>
 <script src="bank/history.js"></script>
@@ -953,6 +954,52 @@ function say(id, t, kind){ const el = $(id); if (!el) return; el.textContent = t
 function newCode(){ const A = "ABCDEFGHJKMNPQRSTUVWXYZ"; let s = ""; for (let i = 0; i < 5; i++) s += A[Math.floor(Math.random() * A.length)]; return s; }
 function randKey(){ return Math.random().toString(36).slice(2, 10); }
 function myPlayer(){ return players.find(p => p.id === uid); }
+/* "Connection lost. Reconnecting…" (netkeep.js): when Firestore says it only has its own copy, or something we asked for or
+   sent isn't answered for 4 seconds. steady: the last thing we heard came from the server itself. */
+let steady = false, kickT = 0;
+function online(up){
+  if (window.NetKeep && code) NetKeep.line(up);
+  if (up || !code){ clearTimeout(kickT); kickT = 0; }
+  // Firestore waits longer and longer between its own tries, up to a minute: here never more than 10 seconds
+  else if (!kickT) kickT = setTimeout(() => { kickT = 0; if (!code) return; online(false); fs.disableNetwork().then(() => fs.enableNetwork()).catch(() => {}); }, 10000);
+}
+function sent(p){
+  const t = setTimeout(() => online(false), 4000), end = e => { clearTimeout(t); online(steady || !e || e.code !== "unavailable"); };
+  p.then(() => end(), end); return p;
+}
+/* What comes from the room was written by somebody else: numbers are made numbers and text is made text before anything uses it. */
+const num = v => typeof v === "number" && isFinite(v) ? v : 0;
+function readGame(d){
+  const map = (o, f) => Object.fromEntries(Object.entries(o || {}).map(([k, v]) => [k, f(v || {})])), r = d.reveal, c = d.current;
+  return {...d, round: num(d.round), total: num(d.total), limit: num(d.limit), endsAt: num(d.endsAt),
+    scores: map(d.scores, s => ({name: String(s.name || ""), pts: num(s.pts), right: num(s.right), streak: num(s.streak), best: num(s.best)})),
+    current: c && {...c, d: num(c.d), opts: Array.isArray(c.opts) ? c.opts : []},
+    reveal: r && {...r, right: num(r.right), counts: [0, 1, 2, 3].map(i => num((r.counts || [])[i])), gains: map(r.gains, num), answered: num(r.answered), of: num(r.of), at: num(r.at), fastest: r.fastest ? {...r.fastest, ms: num(r.fastest.ms)} : null}};
+}
+function readPlayer(d){
+  const v = d.data({serverTimestamps: "estimate"});
+  return {id: d.id, name: String(v.name || "Player").slice(0, 24), joinedAt: num(v.joinedAt), lk: typeof v.lk === "string" ? v.lk.slice(0, 400) : "", ans: v.ans && typeof v.ans === "object" ? v.ans : {}};
+}
+/* This player's answer to question k: {v: 0 to 3, t}, or null. */
+function picked(p, k){ const a = p.ans && p.ans[k]; return a && Number.isInteger(a.v) && a.v >= 0 && a.v < 4 ? a : null; }
+/* Two people called Ben: the second one to join is "Ben 2" on every screen. */
+function named(list){
+  const seen = {};
+  list.slice().sort((a, b) => a.joinedAt - b.joinedAt || (a.id < b.id ? -1 : 1)).forEach(p => { const k = p.name.trim().toLowerCase(), n = seen[k] = (seen[k] || 0) + 1; if (n > 1) p.name += " " + n; });
+  return list;
+}
+/* The clock. endsAt is the host's own time, and two phones can be a minute apart. A question that opens while we watch opened
+   just now, so it tells by how much (the least of the last three, since signal can only be late). One that was already open
+   when we came tells only the most it can be: until we know, nothing is locked on this screen because of the time. */
+let gaps = [], gap = 0, gapOf = "", changedAt = 0;
+function setClock(was){
+  if (isHost || state.phase !== "question" || !state.current) return;
+  const start = state.endsAt - state.limit * 1000, of = state.current.k + ":" + start; if (of === gapOf) return;
+  gapOf = of; if (was && steady) gaps = gaps.concat(Date.now() - start).slice(-3);
+  gap = gaps.length ? Math.min(...gaps) : Math.min(0, Date.now() - start);
+}
+const clockSure = () => isHost || gaps.length > 0;
+const timeLeft = () => state.endsAt + (isHost ? 0 : gap) - Date.now();
 /* Invites go through the home page (#tv-code), the same way as the other Back Room games. */
 function inviteURL(){ return location.origin + "/#tv-" + code.toLowerCase(); }
 async function whenSignedIn(){
@@ -1004,22 +1051,48 @@ $("hostForm").addEventListener("submit", async e => {
 });
 
 function enterGame(c){
-  unsubs.forEach(u => u()); unsubs = [];
-  code = c; state = null; players = []; stageKey = ""; pendingPick = null;
+  unsubs.forEach(u => u()); unsubs = []; if (stopList) stopList(); stopList = null;
+  code = c; state = null; players = []; stageKey = ""; pendingPick = null; listAll = null; gaps = []; gapOf = ""; steady = false; missed = {};
   $("codeLbl").textContent = c;
   show("game");
-  unsubs.push(gameRef().onSnapshot(s => {
-    if (!s.exists){ leave("This contest was deleted."); return; }
-    state = s.data({serverTimestamps: "estimate"});
-    isHost = state.hostUid === uid;
-    render();
+  unsubs.push(gameRef().onSnapshot({includeMetadataChanges: true}, s => {
+    online(!s.metadata.fromCache);
+    if (!s.exists){ if (!s.metadata.fromCache) leave("This contest was deleted."); return; }
+    const was = state;
+    state = readGame(s.data({serverTimestamps: "estimate"}));
+    isHost = state.hostUid === uid; changedAt = Date.now();
+    setClock(was); steady = !s.metadata.fromCache; watchPlayers(); render();
+    if (state.phase === "done" && was && was.phase !== "done") lateLooks();
   }, () => leave("Lost access to this contest.")));
-  unsubs.push(gameRef().collection("players").onSnapshot(q => {
-    players = q.docs.map(d => ({id: d.id, ...d.data({serverTimestamps: "estimate"})}));
-    render();
-  }));
+}
+/* Who is here. Firebase counts every document that every phone reads, and everybody's answers are only needed on the host's
+   screen. The others get the list while it fills up in the lobby, and from the first question on only their own line; the
+   standings come with the scores. */
+let listAll = null, stopList = null;
+function watchPlayers(){
+  const all = isHost || state.phase === "lobby", ref = gameRef().collection("players");
+  if (all === listAll) return;
+  const first = listAll === null; listAll = all; if (stopList) stopList();
+  if (all) stopList = ref.onSnapshot(q => { players = named(q.docs.map(readPlayer)); render(); });
+  else {
+    if (first) ref.get().then(q => { if (listAll === false && code === ref.parent.id){ players = named(q.docs.map(readPlayer)); render(); } }).catch(() => {});
+    stopList = ref.doc(uid).onSnapshot(d => {
+      if (!d.exists) return;
+      const me = readPlayer(d), i = players.findIndex(p => p.id === uid);
+      if (i < 0) players = players.concat(me); else { me.name = players[i].name; players = players.map(p => p.id === uid ? me : p); }
+      render();
+    });
+  }
+}
+function lateLooks(){ // what somebody on the podium wears who joined after our list was made
+  board().slice(0, 3).filter(r => !players.some(p => p.id === r.id)).forEach(r => gameRef().collection("players").doc(r.id).get().then(d => {
+    if (!d.exists || !state || state.phase !== "done" || players.some(p => p.id === r.id)) return;
+    players = players.concat({...readPlayer(d), name: r.name}); redress = true; render(); redress = false;
+  }).catch(() => {}));
 }
 function leave(msg){
+  if (window.NetKeep) NetKeep.quiet();
+  if (stopList) stopList(); stopList = null; listAll = null;
   unsubs.forEach(u => u()); unsubs = []; code = null; state = null; players = []; isHost = false;
   store.del("trivium.code");
   show("landing");
@@ -1035,7 +1108,7 @@ $("leaveBtn").onclick = () => {
 async function hostUpdate(patch, okText){
   if (busy) return false; busy = true;
   let ok = true;
-  try { await gameRef().update(patch); say("hostCtlMsg", okText || "", okText ? "ok" : ""); }
+  try { await sent(gameRef().update(patch)); say("hostCtlMsg", okText || "", okText ? "ok" : ""); }
   catch(e){ ok = false; say("hostCtlMsg", "That didn't save. Check your connection and try again.", "err"); }
   busy = false;
   return ok;
@@ -1047,25 +1120,35 @@ function nextQuestion(){
   if (!cats.length) return say("hostCtlMsg", "Turn on at least one category.", "err");
   const q = pick(cats, diffsFor(state.diff), new Set(state.used || []));
   if (!q) return say("hostCtlMsg", "No questions match those settings. Turn on more categories.", "err");
-  const order = shuffled(4), limit = +state.secs || 20;
+  const order = shuffled(4), limit = +state.secs || 20, k = randKey(), at = Date.now();
   const swapping = state.phase === "question";
   hostUpdate({
     phase: "question", round: swapping ? state.round : state.round + 1,
-    current: {k: randKey(), id: q.id, cat: q.cat, d: q.d, q: q.q, opts: order.map(i => q.a[i])},
-    used: FV.arrayUnion(q.id), openedAt: FV.serverTimestamp(), limit, endsAt: Date.now() + limit * 1000, reveal: null
+    current: {k, id: q.id, cat: q.cat, d: q.d, q: q.q, opts: order.map(i => q.a[i])},
+    used: FV.arrayUnion(q.id), openedAt: FV.serverTimestamp(), limit, endsAt: at + limit * 1000, reveal: null
+  }).then(ok => { // no signal when it was pressed: the question opened only now, and everyone gets the full time for it
+    if (ok && Date.now() - at > 2500 && state && state.phase === "question" && state.current && state.current.k === k) hostUpdate({endsAt: Date.now() + limit * 1000});
   });
 }
 function rightIndex(cur){ const q = QBY[cur.id]; return q ? cur.opts.indexOf(q.a[0]) : -1; }
-function grade(){
+let missed = {}; // how many questions in a row each player has let go by (this screen's own count)
+async function grade(){
   const cur = state.current; if (!cur || gradingK === cur.k) return;
   gradingK = cur.k;
+  // The answers as the server has them now: a host whose phone was locked or had no signal hasn't got them all. (limit makes
+  // it a question of its own; otherwise Firestore may answer from the list it already has.)
+  let list = null;
+  try { list = named((await sent(gameRef().collection("players").limit(1000).get({source: "server"}))).docs.map(readPlayer)); } catch(e){}
+  if (!state || state.phase !== "question" || !state.current || state.current.k !== cur.k) return;
+  if (!list){ setTimeout(() => { if (gradingK === cur.k) gradingK = null; }, 1000); return; } // no connection: again in a second
   const opened = ms(state.openedAt), limit = (state.limit || 20) * 1000, cutoff = opened + limit + 1500, right = rightIndex(cur);
   const counts = [0, 0, 0, 0], gains = {}, scores = {...(state.scores || {})};
   let fastest = null, answered = 0;
-  players.forEach(p => {
-    const a = p.ans && p.ans[cur.k], s = scores[p.id] || {pts: 0, right: 0, streak: 0, best: 0};
+  list.forEach(p => {
+    const a = picked(p, cur.k), s = scores[p.id] || {pts: 0, right: 0, streak: 0, best: 0};
     let ok = false, g = 0;
-    if (a && a.v != null){
+    missed[p.id] = a ? 0 : (missed[p.id] || 0) + 1;
+    if (a){
       const ta = ms(a.t);
       if (ta && ta <= cutoff){
         answered++; counts[a.v] = (counts[a.v] || 0) + 1;
@@ -1082,7 +1165,7 @@ function grade(){
     scores[p.id] = {name: p.name, pts: (s.pts || 0) + g, right: (s.right || 0) + (ok ? 1 : 0), streak, best: Math.max(s.best || 0, streak)};
     if (g) gains[p.id] = g;
   });
-  hostUpdate({phase: "reveal", reveal: {k: cur.k, right, counts, gains, fastest, answered, of: players.length, at: Date.now(), f: (QBY[cur.id] || {}).f || ""}, scores})
+  hostUpdate({phase: "reveal", reveal: {k: cur.k, right, counts, gains, fastest, answered, of: list.length, at: Date.now(), f: (QBY[cur.id] || {}).f || ""}, scores})
     .then(ok => { if (!ok) gradingK = null; });
 }
 function resetGame(){ gradingK = null; hostUpdate({phase: "lobby", round: 0, current: null, used: [], scores: {}, reveal: null, endsAt: 0}, "Reset. Everyone is back in the lobby."); }
@@ -1113,14 +1196,14 @@ $("optSpeed").onchange = () => hostUpdate({speed: $("optSpeed").checked}).then(s
 $("optAuto").onchange = () => hostUpdate({auto: $("optAuto").checked}).then(saveHostCfg);
 
 /* ---- player actions ---- */
-function myAnswer(k){ const me = myPlayer(), a = me && me.ans && me.ans[k]; if (a && a.v != null) return a.v; return pendingPick && pendingPick.k === k ? pendingPick.v : null; }
+function myAnswer(k){ const me = myPlayer(), a = me && picked(me, k); if (a) return a.v; return pendingPick && pendingPick.k === k ? pendingPick.v : null; }
 async function liveAnswer(v){
   if (!state || state.phase !== "question" || !myPlayer()) return;
   const k = state.current.k;
-  if (myAnswer(k) != null || Date.now() > state.endsAt + 1500) return;
+  if (myAnswer(k) != null || (clockSure() && timeLeft() < -1500)) return;
   pendingPick = {k, v}; stageKey = ""; renderStage();
   if (LOOK.buzz) LOOK.buzz();
-  try { await gameRef().collection("players").doc(uid).set({ans: {[k]: {v, t: FV.serverTimestamp()}}}, {merge: true}); }
+  try { await sent(gameRef().collection("players").doc(uid).set({ans: {[k]: {v, t: FV.serverTimestamp()}}}, {merge: true})); }
   catch(e){ pendingPick = null; stageKey = ""; renderStage(); showNotice("Your answer didn't save. Try again."); }
 }
 
@@ -1137,8 +1220,8 @@ function shareLooks(){
 
 /* ---- rendering ---- */
 function board(){
-  const sc = state.scores || {};
-  return players.map(p => { const s = sc[p.id] || {}; return {id: p.id, name: p.name, lk: p.lk, pts: s.pts || 0, right: s.right || 0, streak: s.streak || 0}; })
+  const sc = state.scores || {}, late = Object.keys(sc).filter(id => !players.some(p => p.id === id)).map(id => ({id, name: sc[id].name || "Player", lk: ""})); // joined after our list was made
+  return players.concat(late).map(p => { const s = sc[p.id] || {}; return {id: p.id, name: p.name, lk: p.lk, pts: s.pts || 0, right: s.right || 0, streak: s.streak || 0}; })
     .sort((a, b) => b.pts - a.pts || b.right - a.right || a.name.localeCompare(b.name));
 }
 function renderBoard(){
@@ -1171,7 +1254,7 @@ function qHeader(cur){ const c = CBY[cur.cat] || {name: "", color: "#999"}; retu
 function renderStage(){
   const ph = state.phase, cur = state.current, me = myPlayer(), playing = !!me;
   const myV = cur ? myAnswer(cur.k) : null;
-  const answeredN = cur ? players.filter(p => p.ans && p.ans[cur.k] && p.ans[cur.k].v != null).length : 0;
+  const answeredN = cur ? players.filter(p => picked(p, cur.k)).length : 0;
   const key = [ph, cur && cur.k, myV, state.reveal && state.reveal.k, isHost, playing, ph === "lobby" || ph === "done" ? players.map(p => p.id + p.name + (p.lk || "")).join() + JSON.stringify(state.scores || {}) : ""].join("|");
   if (ph !== "done"){ if (cheered && LOOK.rest) LOOK.rest(); cheered = false; }
   if (LOOK.heard && isHost && ph === "question" && cur) LOOK.heard(players, cur.k);
@@ -1179,7 +1262,7 @@ function renderStage(){
   // live bits that change without a full redraw
   if (key === stageKey){
     const an = $("answeredN"); if (an) an.textContent = answeredN + " of " + players.length + " answered";
-    const dots = $("ansDots"); if (dots && cur){ const nm = names(); dots.innerHTML = players.map(p => '<span class="' + (p.ans && p.ans[cur.k] && p.ans[cur.k].v != null ? "in" : "") + '">' + nm(p) + '</span>').join(""); }
+    const dots = $("ansDots"); if (dots && cur){ const nm = names(); dots.innerHTML = players.map(p => '<span class="' + (picked(p, cur.k) ? "in" : "") + '">' + nm(p) + '</span>').join(""); }
     return;
   }
   stageKey = key;
@@ -1200,10 +1283,11 @@ function renderStage(){
     const canAnswer = playing && myV == null;
     st.innerHTML = '<section class="pop">' + qHeader(cur) + '<h2 class="qtext" data-noi18n>' + esc(cur.q) + '</h2><div class="answers' + (myV != null ? " locked" : "") + '" id="liveAns" data-noi18n>' + answersHTML(cur.opts, canAnswer) + '</div>' +
       (myV != null ? '<p class="answered" style="color:var(--ink)">' + TR("Locked in {k}. Waiting for the reveal…", {k: KEYS[myV]}) + '</p>' : '') +
+      (isHost ? '' : '<p class="answered" id="hostGone" hidden>' + TR("Waiting for the host's screen. The answer comes as soon as it's back.") + '</p>') +
       (isHost ? '<p class="answered" id="answeredN">' + TR("{a} of {b} answered", {a: answeredN, b: players.length}) + '</p><div class="dots" id="ansDots" data-noi18n></div>' : '') + '</section>';
     if (myV != null){ const b = st.querySelector('.ans[data-i="' + myV + '"]'); if (b) b.classList.add("picked"); }
     $("liveAns").onclick = e => { const b = e.target.closest(".ans"); if (b && !b.disabled) liveAnswer(+b.dataset.i); };
-    if (isHost){ const nm = names(); $("ansDots").innerHTML = players.map(p => '<span class="' + (p.ans && p.ans[cur.k] && p.ans[cur.k].v != null ? "in" : "") + '">' + nm(p) + '</span>').join(""); }
+    if (isHost){ const nm = names(); $("ansDots").innerHTML = players.map(p => '<span class="' + (picked(p, cur.k) ? "in" : "") + '">' + nm(p) + '</span>').join(""); }
     return;
   }
   if (ph === "reveal" && cur && state.reveal && state.reveal.k === cur.k){
@@ -1212,7 +1296,7 @@ function renderStage(){
     let you = "";
     if (playing){
       const g = (r.gains || {})[uid], rows = board(), rank = rows.findIndex(x => x.id === uid) + 1, s = (state.scores || {})[uid] || {};
-      you = '<div class="youbox ' + (g ? "r" : "w") + ' pop"><b>' + (g ? TR("Right!") + " +" + fmt(g) : TR(myV != null ? "Not this time" : "No answer")) + '</b><span>' + (g && r.fastest && r.fastest.id === uid ? TR("Fastest right answer in the room.") + " " : "") + (s.streak >= 2 ? "🔥 " + TR("{n} in a row.", {n: s.streak}) + " " : "") + TR("You're {r} of {n} with {p} points.", {r: ordinal(rank), n: rows.length, p: fmt(s.pts || 0)}) + "</span></div>";
+      you = '<div class="youbox ' + (g ? "r" : "w") + ' pop"><b>' + (g ? TR("Right!") + " +" + fmt(g) : TR(myV == null ? "No answer" : myV === r.right ? "Right, but after time" : "Not this time")) + '</b><span>' + (g && r.fastest && r.fastest.id === uid ? TR("Fastest right answer in the room.") + " " : "") + (s.streak >= 2 ? "🔥 " + TR("{n} in a row.", {n: s.streak}) + " " : "") + TR("You're {r} of {n} with {p} points.", {r: ordinal(rank), n: rows.length, p: fmt(s.pts || 0)}) + "</span></div>";
     }
     const nRight = Object.keys(r.gains || {}).length;
     st.innerHTML = '<section class="pop">' + qHeader(cur) + '<h2 class="qtext" data-noi18n>' + esc(cur.q) + '</h2><div class="answers done">' + tiles + '</div>' + you +
@@ -1246,18 +1330,22 @@ let liveLastSec = -1;
 function liveTick(){
   if (!state || !code) return;
   const live = state.phase === "question";
-  const left = live ? Math.max(0, state.endsAt - Date.now()) : 0, s = Math.ceil(left / 1000);
+  const raw = live ? timeLeft() : 0, left = Math.max(0, raw), s = Math.ceil(left / 1000);
   $("liveTimer").textContent = live ? s + "s" : "";
   $("liveTimer").classList.toggle("low", live && s <= 5);
   $("liveBar").style.width = live && state.limit ? (100 * left / (state.limit * 1000)) + "%" : "0%";
   $("liveBarWrap").classList.toggle("low", live && s <= 5);
   if (live && s <= 3 && s > 0 && s !== liveLastSec && (isHost || myAnswer(state.current.k) == null)){ liveLastSec = s; SFX.tick(); }
-  if (live && left <= 0 && !isHost){ const box = $("liveAns"); if (box) box.querySelectorAll(".ans").forEach(b => b.disabled = true); }
+  if (live && !isHost && myPlayer() && myAnswer(state.current.k) == null){ const box = $("liveAns"); if (box) box.querySelectorAll(".ans").forEach(b => b.disabled = left <= 0 && clockSure()); }
+  const gone = $("hostGone"); if (gone) gone.hidden = !(raw < -6000 && Date.now() - changedAt > 6000);
   if (!isHost || busy) return;
   // the host's screen runs the clock: reveal when time is up or everyone has answered
   if (live && state.current){
-    const k = state.current.k, all = players.length && players.every(p => p.ans && p.ans[k] && p.ans[k].v != null);
-    if (left <= 0 || (all && Date.now() - ms(state.openedAt) > 1500)) grade();
+    // (when time is up, 1.5 s more for the answers still on their way; somebody who let the last two questions go by is
+    // probably gone, and is waited for only half the time)
+    const k = state.current.k, been = state.limit * 1000 - raw, wait = players.filter(p => !picked(p, k)), away = p => missed[p.id] >= 2;
+    const all = wait.length < players.length && wait.every(away) && been > (wait.length ? state.limit * 500 : 1500);
+    if (raw <= -1500 || all) grade();
   }
   if (state.phase === "reveal" && state.auto && state.reveal){
     const wait = 10000, rem = Math.max(0, state.reveal.at + wait - Date.now());

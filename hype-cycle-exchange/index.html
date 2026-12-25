@@ -56,6 +56,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="/e63334287a3deaa3/netkeep.js" defer></script>
 <script>
 /* ============================================================
    STEP 1 OF SETUP: paste your Firebase web app config here.
@@ -835,11 +836,49 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
 
   const gameRef = () => fs.collection("games").doc(code);
 
+  /* ---------- the connection, the clock and what others write ---------- */
+  // "Connection lost. Reconnecting…" (netkeep.js): when Firestore says it only has its own copy, or something we asked for or
+  // sent isn't answered for 4 seconds. steady: the last thing we heard came from the server itself.
+  let steady = false, kickT = 0;
+  function online(up){
+    if (window.NetKeep && code) NetKeep.line(up);
+    if (up || !code){ clearTimeout(kickT); kickT = 0; }
+    // Firestore waits longer and longer between its own tries, up to a minute: here never more than 10 seconds
+    else if (!kickT) kickT = setTimeout(() => { kickT = 0; if (!code) return; online(false); fs.disableNetwork().then(() => fs.enableNetwork()).catch(() => {}); }, 10000);
+  }
+  function sent(p){
+    const t = setTimeout(() => online(false), 4000), end = e => { clearTimeout(t); online(steady || !e || e.code !== "unavailable"); };
+    p.then(() => end(), end); return p;
+  }
+  // endsAt is the host's own time, and two computers can be minutes apart. Trading that opens while we watch opened just now, so
+  // it tells by how much (the least of the last three, since signal can only be late). When it was already open as we came we
+  // only know the most it can be; until we know, this screen closes nothing by itself: the host's does.
+  let gaps = [], gap = 0;
+  function setClock(was){
+    if (isHost || state.phase !== "trading") return;
+    // moved, but not by the host's "+1 minute": trading was opened with no signal, and has its full time from now (openBtn)
+    const opened = !was || was.phase !== "trading", moved = !opened && (state.endsAt - was.endsAt) % 60000 !== 0;
+    if (!opened && !moved) return;
+    const g = Date.now() - (state.endsAt - state.tradeSeconds * 1000);
+    if (was && steady) gaps = gaps.concat(g).slice(-3);
+    gap = gaps.length ? Math.min(...gaps) : Math.min(0, g);
+  }
+  const clockSure = () => isHost || gaps.length > 0;
+  const timeLeft = () => state.endsAt + (isHost ? 0 : gap) - Date.now();
+  // What comes from the room was written by somebody else: only numbers get into the sums.
+  const num = v => typeof v === "number" && isFinite(v) ? v : 0;
+  const nums = o => Object.fromEntries(Object.entries(o || {}).filter(([, v]) => num(v)));
+  function readPlayer(d){
+    const v = d.data(), p = {...v, id: d.id, name: String(v.name || "Player").slice(0, 28), cash: num(v.cash), pos: nums(v.pos), lossBank: num(v.lossBank), taxPaid: num(v.taxPaid), trades: num(v.trades), joinedAt: num(v.joinedAt)};
+    if (v.lots) p.lots = Object.fromEntries(Object.entries(v.lots).filter(([, l]) => Array.isArray(l)).map(([t, l]) => [t, l.filter(x => x && num(x.q)).map(x => ({q: x.q, px: num(x.px), r: num(x.r)}))]));
+    return p;
+  }
+
   /* ---------- helpers ---------- */
   function equityOf(cash, pos, prices){ let v = cash; for (const t in pos) v += pos[t] * (prices[t] || 0); return v; }
   function shortExposure(pos, prices){ let v = 0; for (const t in pos) if (pos[t] < 0) v += -pos[t] * (prices[t] || 0); return v; }
   function longValue(pos, prices){ let v = 0; for (const t in pos) if (pos[t] > 0) v += pos[t] * (prices[t] || 0); return v; }
-  function tradingOpen(){ return !!state && state.phase === "trading" && Date.now() < state.endsAt; }
+  function tradingOpen(){ return !!state && state.phase === "trading" && (timeLeft() > 0 || !clockSure()); }
   const ST_RATE = 0.30, LT_RATE = 0.15, LT_YEARS = 2;
   function cloneLots(a){
     const o = {};
@@ -1406,10 +1445,13 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
 
   function ranked(){
     const P = state.prices;
-    return players.map(p => ({id: p.id, name: p.name || "Player", eq: r2(afterTaxOf(p, P)), j: p.joinedAt || 0}))
+    const seen = {}, tag = {}; // two people called Ben: the second one to join is "Ben 2" on every screen
+    players.slice().sort((a, b) => a.joinedAt - b.joinedAt || (a.id < b.id ? -1 : 1)).forEach(p => { const k = p.name.trim().toLowerCase(), n = seen[k] = (seen[k] || 0) + 1; if (n > 1) tag[p.id] = " " + n; });
+    return players.map(p => ({id: p.id, name: p.name + (tag[p.id] || ""), eq: r2(afterTaxOf(p, P)), j: p.joinedAt || 0}))
       .sort((a, b) => (b.eq - a.eq) || (a.j - b.j) || (a.id < b.id ? -1 : 1));
   }
   function renderBoard(){
+    if (listOld && state.phase !== "trading" && state.phase !== "locked") return; // new prices, but not yet what everyone holds: in a moment
     const rows = ranked();
     $("playerCount").textContent = rows.length + (rows.length === 1 ? " player" : " players") + (taxesOn() ? " · after tax" : "");
     const final = state.phase === "final";
@@ -1795,11 +1837,11 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
     if (!state) return;
     const t = $("timer"), bar = $("timebar");
     if (state.phase === "trading"){
-      const left = Math.max(0, state.endsAt - Date.now()), s = Math.ceil(left / 1000);
+      const left = Math.max(0, timeLeft()), s = Math.ceil(left / 1000);
       // countdown beeps in the last 5 seconds, then the time's-up sound
       if (left > 0){ tick.openKey = state.endsAt; if (s <= 5 && s !== tick.beep){ tick.beep = s; SFX.tick(s === 1); } else if (s > 5) tick.beep = null; }
       else if (tick.openKey === state.endsAt && tick.endKey !== state.endsAt){ tick.endKey = state.endsAt; SFX.end(); }
-      t.textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+      t.textContent = left > 0 || clockSure() ? String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0") : "--:--";
       t.classList.toggle("hurry", left > 0 && left <= 30000);
       bar.style.width = Math.min(100, 100 * left / ((state.tradeSeconds || 300) * 1000)) + "%";
       if (left <= 0 && isHost && !busy) hostUpdate({phase: "locked"}, "Time's up. Trading closed.");
@@ -1811,37 +1853,36 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
 
   /* ---------- live data ---------- */
   function subscribe(){
-    unsubs.forEach(u => u()); unsubs = [];
+    unsubs.forEach(u => u()); unsubs = []; if (stopList) stopList();
+    stopList = null; listAll = null; listOld = false; gaps = []; steady = false; good = null;
     let lastSnap = null;
-    unsubs.push(gameRef().onSnapshot(s => {
-      if (!s.exists){ showNotice("That game no longer exists."); leave(); return; }
+    unsubs.push(gameRef().onSnapshot({includeMetadataChanges: true}, s => {
+      online(!s.metadata.fromCache);
+      if (!s.exists){ if (s.metadata.fromCache) return; showNotice("That game no longer exists."); leave(); return; }
       const d = s.data(), old = lastSnap; lastSnap = d;
       isHost = d.hostUid === uid;
       state = {...d};
       applySecurities(d.securities);
       state = {...d, prices: {...startPrices, ...(d.prices || {})}, prev: {...startPrices, ...(d.prev || {})}};
+      setClock(old); steady = !s.metadata.fromCache;
+      if (!old || old.round !== d.round) roundAt = Date.now();
+      watchPlayers();
       const pseq = d.podium && d.podium.seq, oseq = old && old.podium && old.podium.seq;
       if (d.phase !== "final"){ podiumShown = false; closePodium(); }
       else if (pseq && !old) podiumShown = true; // opened the page after the podium was already revealed
       showGame(); render();
-      if (old && d.phase === "final" && pseq && pseq !== oseq) playPodium();
+      if (old && d.phase === "final" && pseq && pseq !== oseq) freshList(() => { if (state && state.phase === "final") playPodium(); });
       if (old){
         const N = totalRounds();
         if (d.phase !== old.phase) why();
         if (d.phase === "trading" && old.phase !== "trading"){ toast("TRADING OPEN", rOf(Math.min(d.round + 1, N), N) + ". The clock is running!"); SFX.start(); }
         else if (d.phase === "revealed" && d.round > old.round){ toast(periods() ? rlabel(d.round).toUpperCase() : "YEAR " + d.round, "Results are in. Check the News tab for every story."); SFX.reveal(); }
-        if (old.phase === "trading" && d.phase === "locked" && old.endsAt > Date.now() + 400 && tick.endKey !== old.endsAt){ tick.endKey = old.endsAt; SFX.end(); }
+        if (old.phase === "trading" && d.phase === "locked" && old.endsAt + (isHost ? 0 : gap) > Date.now() + 400 && tick.endKey !== old.endsAt){ tick.endKey = old.endsAt; SFX.end(); }
         const os = {taxes: true, shorting: true, ...(old.settings || {})}, ns = settings();
         if (!isHost && os.taxes !== ns.taxes) toast("RULE CHANGE", ns.taxes ? "Taxes are now on." : "Taxes are now off.");
         if (!isHost && os.shorting !== ns.shorting) toast("RULE CHANGE", ns.shorting ? "Short selling is now allowed." : "Short selling is now off.");
       }
     }, () => showNotice("Lost the connection to the game. Reload the page to reconnect.")));
-    unsubs.push(gameRef().collection("players").onSnapshot(q => {
-      players = q.docs.map(d => ({id: d.id, ...d.data(), pos: {...(d.data().pos || {})}}));
-      const mine = players.find(p => p.id === uid);
-      if (!busy) me = mine || null;
-      render();
-    }));
     let firstNews = true;
     unsubs.push(gameRef().collection("revealed").onSnapshot(q => {
       revealed = {};
@@ -1853,7 +1894,61 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
     }));
   }
 
+  /* Who is here and what they hold. Firebase counts every document that every phone reads, and with everybody listening to
+     everybody one trade is read by the whole class. Only the host's screen needs each trade as it happens. The others get the
+     list live in the lobby; after that they listen to their own account, and fetch the list again when trading closes and for
+     the podium. (A trade doesn't change what an account is worth, so the standings only move with the prices.) */
+  let listAll = null, stopList = null, listOld = false, asking = false; // listOld: others may have traded since we got the list
+  function gotList(q){ players = q.docs.map(readPlayer); listOld = false; mine(); checkAccounts(); }
+  function mine(){ if (!busy) me = players.find(p => p.id === uid) || null; render(); }
+  function freshList(then){
+    if (listAll) return then && then();
+    const c = code; let told = false; asking = true;
+    const tell = () => { if (told || c !== code) return; told = true; if (then){ listOld = false; render(); then(); } };
+    gameRef().collection("players").get({source: "server"}).then(q => { asking = false; if (c === code && !listAll) gotList(q); tell(); }, () => { asking = false; tell(); });
+    if (then) setTimeout(tell, 4000); // no signal: with what we have
+  }
+  function watchPlayers(){
+    const all = isHost || state.phase === "lobby", ref = gameRef().collection("players");
+    if (all !== listAll){
+      const first = listAll === null; listAll = all; if (stopList) stopList();
+      if (all) stopList = ref.onSnapshot(gotList);
+      else {
+        stopList = ref.doc(uid).onSnapshot(d => {
+          if (!d.exists) return;
+          const p = readPlayer(d); players = players.some(x => x.id === uid) ? players.map(x => x.id === uid ? p : x) : players.concat(p); mine();
+        });
+        if (first) freshList();
+      }
+    }
+    if (all) return;
+    if (state.phase === "trading") listOld = true;
+    else if (listOld && !asking && state.phase !== "final") freshList();
+  }
+  /* The host's screen keeps the accounts right. Trading never makes an account worth more at the prices it is done at, so one
+     that has grown some other way is put back to what it was at its last trade. (A trade from just before a reveal can come in
+     after it: for 20 seconds the prices from before count too.) */
+  let good = null, roundAt = 0, checkT = 0;
+  function checkAccounts(act){
+    if (!isHost || !state || !players.length) return;
+    const P = state.prices, before = Date.now() - roundAt < 20000 ? state.prev : P, first = !good && state.round > 0, start = {cash: START_CASH, pos: {}};
+    const worth = (a, prices) => equityOf(a.cash, posOf(a), prices);
+    if (!good) good = new Map();
+    for (const p of players){
+      const a = (state.phase !== "lobby" && good.get(p.id)) || start;
+      if (first || (p.cash > -1 && [P, before].some(x => worth(p, x) <= worth(a, x) + 1))) good.set(p.id, p);
+      else if (act !== true){ if (!checkT) checkT = setTimeout(() => { checkT = 0; checkAccounts(true); }, 1500); } // look again: the prices may be on their way
+      else {
+        const b = a === start ? {} : a;
+        gameRef().collection("players").doc(p.id).set({name: p.name, cash: a.cash, pos: a.pos || {}, lots: b.lots || cloneLots(b), lossBank: b.lossBank || 0, taxPaid: b.taxPaid || 0, trades: b.trades || 0, joinedAt: p.joinedAt || Date.now(), updatedAt: Date.now()}).catch(() => {});
+        say("hostMsg", p.name + "'s account was put back to their last trade.");
+      }
+    }
+  }
+
   function leave(){
+    if (window.NetKeep) NetKeep.quiet();
+    if (stopList) stopList(); stopList = null; listAll = null; listOld = false; good = null;
     unsubs.forEach(u => u()); unsubs = [];
     code = null; state = null; me = null; players = []; revealed = {}; isHost = false; revealMeta = null;
     applySecurities(null);
@@ -1872,6 +1967,7 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
     try {
       const g = await fs.collection("games").doc(c).get();
       if (!g.exists){ say("joinMsg", "No game has that code. Check it with your host.", "err"); return; }
+      if (g.data().kind){ say("joinMsg", "That code is for another game, " + (g.data().kind === "math" ? "Boxed" : "Trivium") + ". Open that one to join.", "err"); return; }
       const pref = fs.collection("games").doc(c).collection("players").doc(uid);
       const existing = await pref.get();
       if (!existing.exists) await pref.set({name, cash: START_CASH, pos: {}, lots: {}, lossBank: 0, taxPaid: 0, trades: 0, joinedAt: Date.now()});
@@ -1955,11 +2051,11 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
       no("That short is too big for your account. You can sell up to " + room + " shares of " + labelOf(t) + "."); return;
     }
     busy = true; why(); render();
-    const body = {name: me.name, cash: res.cash, pos: res.pos, lots: res.lots, lossBank: res.lossBank, taxPaid: r2((me.taxPaid || 0) + res.tax),
+    const round = state.round, body = {name: me.name, cash: res.cash, pos: res.pos, lots: res.lots, lossBank: res.lossBank, taxPaid: r2((me.taxPaid || 0) + res.tax),
       trades: (me.trades || 0) + 1, joinedAt: me.joinedAt || Date.now(), updatedAt: Date.now()};
     try {
-      await gameRef().collection("players").doc(uid).set(body);
-      me = {...body, id: uid};
+      await sent(saveTrade(body, round));
+      players = players.map(p => p.id === uid ? {...body, id: uid} : p);
       const verb = side === "buy" ? (held < 0 ? "Covered" : "Bought") : (held > 0 && next >= 0 ? "Sold" : "Shorted");
       let extra = "";
       if (res.tax > 0) extra = " Gain " + money(res.gain) + ", tax paid " + money(res.tax) + ".";
@@ -1968,17 +2064,33 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
       say("tradeMsg", verb + " " + qty + " " + labelOf(t) + " at $" + p.toFixed(2) + "." + extra, "ok");
       tradeFx(btn, verb + " " + qty + " " + labelOf(t), side === "buy" ? "buy" : "sell", $("row-" + t));
       if (side === "buy") SFX.buy(); else SFX.sell();
-    } catch (e){ no("The trade didn't go through. Check your connection and try again."); }
-    finally { busy = false; render(); }
+    } catch (e){ no(e === LATE ? "Trading closed before your trade got there, so it didn't count." : "The trade didn't go through. Check your connection and try again."); }
+    finally { busy = false; mine(); }
+  }
+  // A trade counts only while the round it was made in is still trading. It used to wait for a connection and go in whenever that
+  // came back, at the old price. (If the database won't check the round for us, it is saved the way it was before.)
+  const LATE = {}; let plain = false;
+  async function saveTrade(body, round){
+    const ref = gameRef().collection("players").doc(uid);
+    if (!plain) try {
+      return await fs.runTransaction(async tx => {
+        const g = (await tx.get(gameRef())).data();
+        if (!g || g.phase !== "trading" || g.round !== round) throw LATE;
+        tx.set(ref, body);
+      });
+    } catch (e){ if (e === LATE || e.code !== "permission-denied") throw e; plain = true; }
+    return ref.set(body);
   }
   $("qty").addEventListener("input", render);
 
   /* ---------- host actions ---------- */
   async function hostUpdate(patch, doneText){
     busy = true; renderHost();
-    try { await gameRef().update(patch); state = {...state, ...patch}; if (doneText) say("hostMsg", doneText, "ok"); }
+    let ok = false;
+    try { await sent(gameRef().update(patch)); ok = true; state = {...state, ...patch}; if (doneText) say("hostMsg", doneText, "ok"); }
     catch (e){ say("hostMsg", "That didn't save. Check your connection and try again.", "err"); }
     finally { busy = false; render(); }
+    return ok;
   }
   $("durSel").addEventListener("change", () => hostUpdate({tradeSeconds: Number($("durSel").value)}, "Trading window updated."));
   $("openBtn").addEventListener("click", async () => {
@@ -1987,7 +2099,9 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
     if (!briefing){
       try { const snap = await gameRef().collection("secret").doc("r" + n).get(); const b = snap.exists && snap.data().briefing; if (b) briefing = {n, ...b}; } catch (e){}
     }
-    hostUpdate({phase: "trading", tradeSeconds: sec, endsAt: Date.now() + sec * 1000, briefing: briefing || null}, rn(n) + " trading is open.");
+    const at = Date.now(), ok = await hostUpdate({phase: "trading", tradeSeconds: sec, endsAt: at + sec * 1000, briefing: briefing || null}, rn(n) + " trading is open.");
+    // no signal when it was pressed: trading opened only now, and everyone gets the full time
+    if (ok && Date.now() - at > 2500 && state && state.phase === "trading") hostUpdate({endsAt: Date.now() + sec * 1000});
   });
   $("podiumBtn").addEventListener("click", () => {
     ctx(); // unlock sound on the projector laptop
@@ -2023,7 +2137,7 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
   });
   $("resetBtn").addEventListener("click", async () => {
     if (!resetArmed){ resetArmed = true; renderHost(); setTimeout(() => { resetArmed = false; renderHost(); }, 5000); return; }
-    resetArmed = false; busy = true; renderHost();
+    resetArmed = false; busy = true; good = null; renderHost();
     try {
       const batch = fs.batch();
       for (let n = 1; n <= totalRounds(); n++) batch.delete(gameRef().collection("revealed").doc("r" + n));

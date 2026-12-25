@@ -2716,7 +2716,7 @@ function lsRaw(k){try{let v=localStorage.getItem(k);if(v&&v.charAt(0)==='"'){try
 // your name on the boards: the one you typed in the garage, else the Back Room's Online or party name, else "Racer"
 function myName(){for(const v of [gar.name,lsRaw('ol:name'),lsRaw('party:name')]){const n=nf(v).slice(0,14);if(n)return n}return 'Racer'}
 const Online={
-  db:null,uid:null,p:null,err:'',boards:{},vc:null,
+  db:null,uid:null,p:null,err:'',boards:{},sent:{},vc:null,
   init(){
     if(this.p)return this.p;
     this.p=(async()=>{
@@ -2734,24 +2734,28 @@ const Online={
   // a new clean best: send it if it beats what this account already has on the board
   async submit(key,id,ms,g,force,pv){
     if(!force&&!(G.builtin>=0||G.community))return;
+    const sk=key+':'+ms;if(this.sent[sk])return;this.sent[sk]=1; // on its way, or already there
     try{await this.init();const k2='b'+RL.PHYS_V+'-'+key,mine=await this.ref(k2,this.uid).once('value');const v=mine.val();
       if(v&&+v.t>0&&+v.t<=ms)return;
       await this.ref('g'+RL.PHYS_V+'-'+key,this.uid).set(Object.assign(this.base(),{t:ms,g,f:2,v:RL.pvOk(pv)}));
       const lk=myLk();await this.ref(k2,this.uid).set(Object.assign(this.base(),{t:ms,k:gar.car,p:gar.col,pa:gar.pat,a:gar.acc},lk?{lk}:{}));
-      delete this.boards[key];if(G.overlay==='results'&&G.key===key)renderResBoard();
-    }catch(e){console.warn('Rampline: upload failed',e&&e.message||e)}
+      delete this.boards[key];if(G.overlay==='results'&&G.key===key)renderResBoard();return true;
+    }catch(e){delete this.sent[sk];console.warn('Rampline: upload failed',e&&e.message||e)}
   },
   // verified top 10 of a track's board: [{uid, n, t, k, p, rec, me}], sorted; onRow is called as rows are checked
   async board(key,B,onRow){
     await this.init();
     const cached=this.boards[key];if(cached&&Date.now()-cached.at<20000){if(onRow)onRow(cached.rows);return cached.rows}
-    const snap=await withTimeout(this.ref('b'+RL.PHYS_V+'-'+key).once('value'),15000);const list=[];
+    const get=()=>withTimeout(this.ref('b'+RL.PHYS_V+'-'+key).once('value'),15000);let snap=await get();const list=[];
+    // a best set with no connection, or just before the page was closed, goes up now
+    const my=bestOf(key),gs=store.get(ghostKey(key),null),up=(snap.child(this.uid).val()||{}).t;
+    if(my&&gs&&gs.t===my.t&&gs.f===2&&typeof gs.g==='string'&&!(+up>0&&+up<=my.t)&&await this.submit(key,null,my.t,gs.g,true,gs.v))snap=await get();
     snap.forEach(c=>{const v=c.val();if(!v||typeof v!=='object'||typeof v.t!=='number')return;const t=Math.round(v.t);if(!(t>=3000&&t<=600000))return;
       list.push({uid:c.key,n:nf(v.n).slice(0,14)||'Racer',t,k:[0,1,2].includes(v.k)?v.k:0,p:clamp(v.p|0,0,7),lk:lkOf(v.lk),me:c.key===this.uid})});
     if(list.some(e=>e.lk))gxLoad(); // someone on it wears something from the hidden garage: fetch what draws it
     list.sort((a,b)=>a.t-b.t||(a.uid<b.uid?-1:1));
     const rows=[];let tries=0;
-    for(const e of list){if(rows.length>=10||tries>=24)break;tries++;
+    for(const e of list){if(rows.length>=10||tries>=60)break;tries++;
       const ok=await this.verify(key,B,e).catch(()=>false);if(ok){rows.push(e);onRow&&onRow(rows)}}
     this.boards[key]={at:Date.now(),rows,total:list.length};return rows;
   },
@@ -2769,31 +2773,32 @@ const Online={
     return ok;
   },
   // ---- community tracks ----
+  // (every published track and everybody's races are one download, so it is kept for two minutes)
   async listTracks(){
-    await this.init();
+    await this.init();if(this.tracks&&Date.now()-this.tracks.at<120000)return this.tracks.list;
     const [ts,ps]=await Promise.all([withTimeout(this.ref('tracks').once('value'),15000),withTimeout(this.ref('plays').once('value'),15000)]);
-    const byKey=new Map(),wk=Date.now()-7*864e5;
+    const byKey=new Map(),t0=Date.now(),wk=t0-7*864e5;
     ts.forEach(c=>{const v=c.val();if(!v||typeof v.tr!=='object'||!v.tr)return;let n=0;
       for(const k of Object.keys(v.tr)){if(++n>PUB_MAX)break;const e=v.tr[k];if(!e||typeof e.code!=='string'||e.code.length>CODE_MAX)continue;
         const d=RL.decodeTrack(e.code);if(!d.track||d.track.pieces.length>PUB_PIECES||RL.trackKey(d.track.pieces)!==k||!RL.validate(d.track).ok)continue;
-        const old=byKey.get(k),at=+e.at||0;if(old&&old.at<=at)continue;
-        byKey.set(k,{key:k,uid:c.key,author:nf(v.n).slice(0,14)||'Racer',name:nf(e.nm||d.track.name).slice(0,40)||'Untitled',code:e.code,track:d.track,at,pieces:d.track.pieces.filter(p=>!RL.PIECES[p.t].deco).length,plays:0,week:0,best:0,mine:c.key===this.uid})}});
+        const odd=!(+e.at<=t0+6e5),at=odd?0:+e.at,first=odd?Infinity:at,old=byKey.get(k);if(old&&old.first<=first)continue; // (a date in the future counts as none)
+        byKey.set(k,{key:k,uid:c.key,author:nf(v.n).slice(0,14)||'Racer',name:nf(e.nm||d.track.name).slice(0,40)||'Untitled',code:e.code,track:d.track,at,first,pieces:d.track.pieces.filter(p=>!RL.PIECES[p.t].deco).length,plays:0,week:0,best:0,mine:c.key===this.uid})}});
     ps.forEach(c=>{const v=c.val();if(!v||typeof v.p!=='object'||!v.p)return;let n=0;
       for(const k of Object.keys(v.p)){if(++n>PLAYS_MAX)break;const e=byKey.get(k),a=v.p[k];if(!e||!Array.isArray(a))continue;
-        e.plays++;if(+a[1]>wk)e.week++;const b=Math.round(+a[0]);if(b>=3000&&b<=600000&&(!e.best||b<e.best))e.best=b}
+        e.plays++;if(+a[1]>wk&&+a[1]<=t0+6e5)e.week++;const b=Math.round(+a[0]);if(b>=3000&&b<=600000&&(!e.best||b<e.best))e.best=b}
       if(c.key===this.uid)this.myPlays=v.p});
-    return [...byKey.values()];
+    this.tracks={at:t0,list:[...byKey.values()]};return this.tracks.list;
   },
   async myTracks(){await this.init();const s=await this.ref('tracks',this.uid).once('value');const v=s.val();return v&&v.tr&&typeof v.tr==='object'?v.tr:{}},
   async publish(track,code,key){
     await this.init();const tr=await this.myTracks();
     if(!tr[key]&&Object.keys(tr).length>=PUB_MAX)throw new Error('You can have '+PUB_MAX+' tracks published at once. Take one down first (Community → yours).');
     tr[key]={nm:nf(track.name).slice(0,40)||'Untitled',code,at:Date.now()};
-    await this.ref('tracks',this.uid).set(Object.assign(this.base(),{tr}));
+    await this.ref('tracks',this.uid).set(Object.assign(this.base(),{tr}));this.tracks=null;
     // your clean best on it opens its board
     const b=bestOf(key),gs=store.get(ghostKey(key),null);if(b&&gs&&gs.t===b.t&&gs.f===2&&typeof gs.g==='string')await this.submit(key,null,b.t,gs.g,true,gs.v);
   },
-  async unpublish(key){await this.init();const tr=await this.myTracks();delete tr[key];await this.ref('tracks',this.uid).set(Object.assign(this.base(),{tr}))},
+  async unpublish(key){await this.init();const tr=await this.myTracks();delete tr[key];await this.ref('tracks',this.uid).set(Object.assign(this.base(),{tr}));this.tracks=null},
   // you raced a published track: [your best on it (0 if none yet), when]
   played(key,ms){this.pq=(this.pq||Promise.resolve()).then(()=>this.played1(key,ms));return this.pq}, // one at a time
   async played1(key,ms){

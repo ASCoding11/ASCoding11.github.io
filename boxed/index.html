@@ -41,6 +41,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="/e63334287a3deaa3/netkeep.js" defer></script>
 <script>
 /* Same Firebase project and Firestore rules as Hype Cycle Exchange.
    Boxed games live in the same "games" collection, marked kind: "math". */
@@ -1130,6 +1131,52 @@ function say(id, t, kind){ const el = $(id); el.textContent = t || ""; el.classN
 function newCode(){ const A = "ABCDEFGHJKMNPQRSTUVWXYZ"; let s = ""; for (let i = 0; i < 5; i++) s += A[Math.floor(Math.random() * A.length)]; return s; }
 function randKey(){ return Math.random().toString(36).slice(2, 10); }
 function myPlayer(){ return players.find(p => p.id === uid); }
+/* "Connection lost. Reconnecting…" (netkeep.js): when Firestore says it only has its own copy, or something we asked for or
+   sent isn't answered for 4 seconds. steady: the last thing we heard came from the server itself. */
+let steady = false, kickT = 0;
+function online(up){
+  if (window.NetKeep && code) NetKeep.line(up);
+  if (up || !code){ clearTimeout(kickT); kickT = 0; }
+  // Firestore waits longer and longer between its own tries, up to a minute: here never more than 10 seconds
+  else if (!kickT) kickT = setTimeout(() => { kickT = 0; if (!code) return; online(false); fs.disableNetwork().then(() => fs.enableNetwork()).catch(() => {}); }, 10000);
+}
+function sent(p){
+  const t = setTimeout(() => online(false), 4000), end = e => { clearTimeout(t); online(steady || !e || e.code !== "unavailable"); };
+  p.then(() => end(), end); return p;
+}
+/* What comes from the room was written by somebody else: numbers are made numbers and text is made text before anything uses it. */
+const num = v => typeof v === "number" && isFinite(v) ? v : 0;
+function readGame(d){
+  const map = (o, f) => Object.fromEntries(Object.entries(o || {}).map(([k, v]) => [k, f(v || {})])), r = d.reveal, c = d.current;
+  return {...d, round: num(d.round), total: num(d.total), limit: num(d.limit), endsAt: num(d.endsAt),
+    scores: map(d.scores, s => ({pts: num(s.pts), right: num(s.right), firsts: num(s.firsts), name: String(s.name || ""), streak: num(s.streak)})),
+    current: c && CBYID[c.c] && TBYID[c.tier] && Number.isInteger(c.n) ? c : null,
+    reveal: r && {...r, counts: map(r.counts, num), gains: map(r.gains, num), firstBonus: num(r.firstBonus), answered: num(r.answered), of: num(r.of), fastest: r.fastest ? {...r.fastest, ms: num(r.fastest.ms)} : null}};
+}
+function readPlayer(d){
+  const v = d.data({serverTimestamps: "estimate"});
+  return {id: d.id, name: String(v.name || "Player").slice(0, 24), joinedAt: num(v.joinedAt), ans: v.ans && typeof v.ans === "object" ? v.ans : {}};
+}
+/* This player's answer to problem k: {v: A to E or 0 to 999, t}, or null. */
+function picked(p, k){ const a = p && p.ans[k]; return a && ((typeof a.v === "string" && /^[A-E]$/.test(a.v)) || (Number.isInteger(a.v) && a.v >= 0 && a.v <= 999)) ? a : null; }
+/* Two people called Ben: the second one to join is "Ben 2" on every screen. */
+function named(list){
+  const seen = {};
+  list.slice().sort((a, b) => a.joinedAt - b.joinedAt || (a.id < b.id ? -1 : 1)).forEach(p => { const k = p.name.trim().toLowerCase(), n = seen[k] = (seen[k] || 0) + 1; if (n > 1) p.name += " " + n; });
+  return list;
+}
+/* The clock. endsAt is the host's own time, and two phones can be a minute apart. A problem that opens while we watch opened
+   just now, so it tells by how much (the least of the last three, since signal can only be late). One that was already open
+   when we came tells only the most it can be: until we know, nothing is locked on this screen because of the time. */
+let gaps = [], gap = 0, gapOf = "", changedAt = 0;
+function setClock(was){
+  if (isHost || state.phase !== "question" || !state.current) return;
+  const start = state.endsAt - state.limit * 1000, of = state.current.k + ":" + start; if (of === gapOf) return;
+  gapOf = of; if (was && steady) gaps = gaps.concat(Date.now() - start).slice(-3);
+  gap = gaps.length ? Math.min(...gaps) : Math.min(0, Date.now() - start);
+}
+const clockSure = () => isHost || gaps.length > 0;
+const timeLeft = () => state.endsAt + (isHost ? 0 : gap) - Date.now();
 function limitFor(tier){ return state && state.time !== "auto" ? +state.time : TBYID[tier].secs; }
 
 async function whenSignedIn(){
@@ -1175,23 +1222,41 @@ $("hostForm").addEventListener("submit", async e => {
 });
 
 function enterGame(c){
-  unsubs.forEach(u => u()); unsubs = [];
-  code = c; state = null; players = []; padKey = null; sheetKey = null;
+  unsubs.forEach(u => u()); unsubs = []; if (stopList) stopList(); stopList = null;
+  code = c; state = null; players = []; padKey = null; sheetKey = null; listAll = null; gaps = []; gapOf = ""; steady = false; missed = {};
   $("codeLbl").textContent = c;
   show("game");
-  unsubs.push(gameRef().onSnapshot(s => {
-    if (!s.exists){ leave("This game was deleted."); return; }
-    state = s.data({serverTimestamps: "estimate"});
-    isHost = state.hostUid === uid;
-    render();
+  unsubs.push(gameRef().onSnapshot({includeMetadataChanges: true}, s => {
+    online(!s.metadata.fromCache);
+    if (!s.exists){ if (!s.metadata.fromCache) leave("This game was deleted."); return; }
+    const was = state;
+    state = readGame(s.data({serverTimestamps: "estimate"}));
+    isHost = state.hostUid === uid; changedAt = Date.now();
+    setClock(was); steady = !s.metadata.fromCache; watchPlayers(); render();
   }, () => leave("Lost access to this game.")));
-  unsubs.push(gameRef().collection("players").onSnapshot(q => {
-    players = q.docs.map(d => ({id: d.id, ...d.data({serverTimestamps: "estimate"})}));
-    render();
-    if (isHost) maybeAutoClose();
-  }));
+}
+/* Who is here. Firebase counts every document that every phone reads, and everybody's answers are only needed on the host's
+   screen. The others get the list while it fills up in the lobby, and from the first problem on only their own line; the
+   leaderboard comes with the scores. */
+let listAll = null, stopList = null;
+function watchPlayers(){
+  const all = isHost || state.phase === "lobby", ref = gameRef().collection("players");
+  if (all === listAll) return;
+  const first = listAll === null; listAll = all; if (stopList) stopList();
+  if (all) stopList = ref.onSnapshot(q => { players = named(q.docs.map(readPlayer)); render(); if (isHost) maybeAutoClose(); });
+  else {
+    if (first) ref.get().then(q => { if (listAll === false && code === ref.parent.id){ players = named(q.docs.map(readPlayer)); render(); } }).catch(() => {});
+    stopList = ref.doc(uid).onSnapshot(d => {
+      if (!d.exists) return;
+      const me = readPlayer(d), i = players.findIndex(p => p.id === uid);
+      if (i < 0) players = players.concat(me); else { me.name = players[i].name; players = players.map(p => p.id === uid ? me : p); }
+      render();
+    });
+  }
 }
 function leave(msg){
+  if (window.NetKeep) NetKeep.quiet();
+  if (stopList) stopList(); stopList = null; listAll = null;
   unsubs.forEach(u => u()); unsubs = []; code = null; state = null; players = []; isHost = false;
   if (livePad){ livePad.destroy(); livePad = null; }
   store.del("boxed.code");
@@ -1202,38 +1267,55 @@ $("leaveBtn").onclick = () => leave("");
 
 /* ---- host actions ---- */
 async function hostUpdate(patch, okText){
-  if (busy) return; busy = true;
-  try { await gameRef().update(patch); if (okText) say("hostCtlMsg", okText, "ok"); else say("hostCtlMsg", ""); }
-  catch(e){ say("hostCtlMsg", "That didn't save. Check your connection and try again.", "err"); }
+  if (busy) return false; busy = true;
+  let ok = true;
+  try { await sent(gameRef().update(patch)); if (okText) say("hostCtlMsg", okText, "ok"); else say("hostCtlMsg", ""); }
+  catch(e){ ok = false; say("hostCtlMsg", "That didn't save. Check your connection and try again.", "err"); }
   busy = false;
+  return ok;
 }
 function nextQuestion(){
   const p = pickProblem(state.tiers || [1], state.used || [], null, state.topics);
   if (!p) return say("hostCtlMsg", "No problems match those bands and topics. Turn on another band or topic.", "err");
-  const limit = limitFor(p.tier);
+  const limit = limitFor(p.tier), k = randKey(), at = Date.now();
   hostUpdate({
     phase: "question", round: (state.phase === "question" || state.phase === "closed") ? state.round : state.round + 1,
-    current: {c: p.c, n: p.n, tier: p.tier, k: randKey()},
+    current: {c: p.c, n: p.n, tier: p.tier, k},
     used: FV.arrayUnion(keyOf(p.c, p.n)),
-    openedAt: FV.serverTimestamp(), closedAt: null, limit, endsAt: Date.now() + limit * 1000, reveal: null
+    openedAt: FV.serverTimestamp(), closedAt: null, limit, endsAt: at + limit * 1000, reveal: null
+  }).then(ok => { // no signal when it was pressed: the problem opened only now, and everyone gets the full time for it
+    if (ok && Date.now() - at > 2500 && state && state.phase === "question" && state.current && state.current.k === k) hostUpdate({endsAt: Date.now() + limit * 1000});
   });
 }
 function closeNow(){ hostUpdate({phase: "closed", closedAt: FV.serverTimestamp(), endsAt: Date.now()}); }
 function addTime(){ hostUpdate({endsAt: Math.max(state.endsAt, Date.now()) + 30000, limit: (state.limit || 0) + 30}); }
+/* Everyone has answered: no need to wait. Somebody who let the last two problems go by is probably gone, and is waited for only half the time. */
+let missed = {}; // how many problems in a row each player has let go by (this screen's own count)
 function maybeAutoClose(){
-  if (!isHost || !state || state.phase !== "question" || busy || !players.length) return;
-  const k = state.current && state.current.k;
-  if (players.every(p => p.ans && p.ans[k] && p.ans[k].v != null) && Date.now() - ms(state.openedAt) > 3000) closeNow();
+  if (!isHost || !state || state.phase !== "question" || busy || !state.current) return;
+  const been = state.limit * 1000 - timeLeft(), wait = players.filter(p => !picked(p, state.current.k));
+  if (wait.length < players.length && wait.every(p => missed[p.id] >= 2) && been > (wait.length ? state.limit * 500 : 3000)) closeNow();
 }
-function grade(){
+let grading = false;
+async function grade(){
+  if (grading) return; grading = true;
   const cur = state.current, t = TBYID[cur.tier], opened = ms(state.openedAt);
+  // The answers as the server has them now: a host whose laptop slept or had no signal hasn't got them all. (limit makes it a
+  // question of its own; otherwise Firestore may answer from the list it already has.)
+  let list = null;
+  try { list = named((await sent(gameRef().collection("players").limit(1000).get({source: "server"}))).docs.map(readPlayer)); } catch(e){}
+  for (let i = 0; busy && i < 100; i++) await new Promise(r => setTimeout(r, 100)); // pressed while the closing was still being saved: the press counts
+  grading = false;
+  if (!state || state.phase !== "closed" || !state.current || state.current.k !== cur.k) return;
+  if (!list) return say("hostCtlMsg", "That didn't save. Check your connection and try again.", "err");
   const cutoff = Math.min(opened + (state.limit || t.secs) * 1000 + 2000, state.closedAt ? ms(state.closedAt) + 1500 : Infinity);
   const counts = {}, gains = {}, scores = {...(state.scores || {})};
   let fastest = null, answered = 0;
-  players.forEach(p => {
-    const a = p.ans && p.ans[cur.k];
+  list.forEach(p => {
+    const a = picked(p, cur.k);
     let ok = false;
-    if (a && a.v != null){
+    missed[p.id] = a ? 0 : (missed[p.id] || 0) + 1;
+    if (a){
       const ta = ms(a.t);
       if (ta && ta <= cutoff){
         answered++;
@@ -1259,7 +1341,7 @@ function grade(){
     scores[fastest.id].firsts += 1;
     fastest.bonus = firstBonus;
   }
-  hostUpdate({phase: "reveal", reveal: {k: cur.k, counts, gains, fastest, firstBonus, answered, of: players.length}, scores});
+  hostUpdate({phase: "reveal", reveal: {k: cur.k, counts, gains, fastest, firstBonus, answered, of: list.length}, scores});
 }
 function resetGame(){
   hostUpdate({phase: "lobby", round: 0, current: null, used: [], scores: {}, reveal: null, endsAt: 0}, "Game reset. Everyone is still in the lobby.");
@@ -1301,8 +1383,8 @@ async function lockIn(){
   const k = state.current.k;
   $("lockBtn").disabled = true; say("lockMsg", "Saving…");
   try {
-    await gameRef().collection("players").doc(uid).set({ans: {[k]: {v, t: FV.serverTimestamp()}}}, {merge: true});
-    say("lockMsg", "Locked in " + fmtVal(state.current.c, v) + ". You can change it until time runs out.", "ok");
+    await sent(gameRef().collection("players").doc(uid).set({ans: {[k]: {v, t: FV.serverTimestamp()}}}, {merge: true}));
+    if (state && state.phase === "question" && state.current && state.current.k === k) say("lockMsg", "Locked in " + fmtVal(state.current.c, v) + ". You can change it until time runs out.", "ok");
   } catch(e){ say("lockMsg", "That didn't save. Try again.", "err"); }
   $("lockBtn").disabled = false;
 }
@@ -1311,7 +1393,8 @@ $("lockBtn").onclick = lockIn;
 /* ---- rendering ---- */
 function board(){
   const sc = state.scores || {};
-  const rows = players.map(p => ({id: p.id, name: p.name, pts: (sc[p.id] && sc[p.id].pts) || 0, right: (sc[p.id] && sc[p.id].right) || 0, firsts: (sc[p.id] && sc[p.id].firsts) || 0}))
+  const late = Object.keys(sc).filter(id => !players.some(p => p.id === id)).map(id => ({id, name: sc[id].name || "Player"})); // joined after our list was made
+  const rows = players.concat(late).map(p => ({id: p.id, name: p.name, pts: (sc[p.id] && sc[p.id].pts) || 0, right: (sc[p.id] && sc[p.id].right) || 0, firsts: (sc[p.id] && sc[p.id].firsts) || 0}))
     .sort((a, b) => b.pts - a.pts || b.right - a.right || a.name.localeCompare(b.name));
   return rows;
 }
@@ -1346,7 +1429,7 @@ function renderStage(){
     const t = TBYID[cur.tier];
     const src = ph === "reveal" ? '<span class="src">' + esc(cur.c) + ', Problem ' + cur.n + ' · ' + esc(topicName(cur.c, cur.n)) + ' · <a href="' + esc(problemURL(cur.c, cur.n)) + '" target="_blank" rel="noopener">Solutions</a></span>' : '<span class="tier-tag">' + t.label + ' · <span class="topic-tag">' + esc(topicName(cur.c, cur.n)) + '</span> · ' + t.pts + ' pts</span>';
     let extra = "";
-    if (isHost && ph === "question"){ const k = cur.k, inn = players.filter(p => p.ans && p.ans[k] && p.ans[k].v != null); extra = '<div class="dots" style="margin-top:10px">' + players.map(p => '<span class="' + (inn.includes(p) ? "in" : "") + '">' + esc(p.name) + '</span>').join("") + '</div><p class="muted" style="font-size:14px;margin-top:6px">' + inn.length + ' of ' + players.length + ' answered</p>'; }
+    if (isHost && ph === "question"){ const k = cur.k, inn = players.filter(p => picked(p, k)); extra = '<div class="dots" style="margin-top:10px">' + players.map(p => '<span class="' + (inn.includes(p) ? "in" : "") + '">' + esc(p.name) + '</span>').join("") + '</div><p class="muted" style="font-size:14px;margin-top:6px">' + inn.length + ' of ' + players.length + ' answered</p>'; }
     stage.innerHTML = '<div class="sheet-head"><h2>Problem ' + state.round + '</h2>' + src + '</div>' + extra;
   } else if (ph === "done"){
     const rows = board(), top = rows.slice(0, 3), me = rows.findIndex(r => r.id === uid);
@@ -1360,16 +1443,16 @@ function renderStage(){
     if (padKey !== cur.k){
       padKey = cur.k; if (livePad) livePad.destroy();
       livePad = makePad($("livePad"), CBYID[cur.c].type, v => { $("lockBtn").disabled = v == null || state.phase !== "question"; });
-      const mine = myPlayer(), prev = mine && mine.ans && mine.ans[cur.k];
-      if (prev && prev.v != null){ livePad.set(prev.v); say("lockMsg", "Locked in " + fmtVal(cur.c, prev.v) + ".", "ok"); } else say("lockMsg", "");
+      const prev = picked(myPlayer(), cur.k);
+      if (prev){ livePad.set(prev.v); say("lockMsg", "Locked in " + fmtVal(cur.c, prev.v) + ".", "ok"); } else say("lockMsg", "");
     }
     const open = ph === "question";
     livePad.lock(!open);
     $("lockBtn").hidden = !open;
     $("lockBtn").disabled = !open || livePad.get() == null;
     if (!open){
-      const mine = myPlayer(), a = mine && mine.ans && mine.ans[cur.k];
-      if (ph === "closed") say("lockMsg", a && a.v != null ? "Time. Your answer: " + fmtVal(cur.c, a.v) + ". Waiting for the reveal." : "Time. You didn't lock in an answer.");
+      const a = picked(myPlayer(), cur.k);
+      if (ph === "closed") say("lockMsg", a ? "Time. Your answer: " + fmtVal(cur.c, a.v) + ". Waiting for the reveal." : "Time. You didn't lock in an answer.");
       if (ph === "reveal"){ say("lockMsg", ""); if (CBYID[cur.c].type === "a") livePad.mark(answerOf(cur.c, cur.n), a && a.v); }
     }
   }
@@ -1378,9 +1461,9 @@ function renderStage(){
     const r = state.reveal, type = CBYID[cur.c].type, right = answerOf(cur.c, cur.n);
     let me = "";
     if (!isHost){
-      const mine = myPlayer(), a = mine && mine.ans && mine.ans[cur.k], g = (r.gains || {})[uid];
+      const a = picked(myPlayer(), cur.k), g = (r.gains || {})[uid];
       const wasFirst = g && r.fastest && r.fastest.id === uid && r.firstBonus;
-      me = '<div class="feedback ' + (g ? "r" : a && a.v != null ? "w" : "s") + '" style="margin-top:12px"><b>' + (g ? (wasFirst ? "First right answer! +" : "Right. +") + g + " points" : a && a.v != null ? "Not this time" : "No answer") + '</b>' + (wasFirst ? '<span>Includes a +' + r.firstBonus + ' bonus for getting there first.</span>' : '') + (a && a.v != null && !g ? '<span>You put ' + esc(fmtVal(cur.c, a.v)) + '.</span>' : '') + '</div>';
+      me = '<div class="feedback ' + (g ? "r" : a ? "w" : "s") + '" style="margin-top:12px"><b>' + (g ? (wasFirst ? "First right answer! +" : "Right. +") + g + " points" : !a ? "No answer" : isRight(cur.c, cur.n, a.v) ? "Right, but after time" : "Not this time") + '</b>' + (wasFirst ? '<span>Includes a +' + r.firstBonus + ' bonus for getting there first.</span>' : '') + (a && !g ? '<span>You put ' + esc(fmtVal(cur.c, a.v)) + '.</span>' : '') + '</div>';
     }
     let dist = "";
     if (type === "a"){
@@ -1397,7 +1480,7 @@ function renderStage(){
 function tick(){
   if (!state){ return; }
   const live = state.phase === "question";
-  const left = live ? Math.max(0, state.endsAt - Date.now()) : 0;
+  const raw = live ? timeLeft() : 0, left = Math.max(0, raw);
   const s = Math.ceil(left / 1000);
   $("timer").textContent = live ? Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0") : "–:––";
   $("timer").classList.toggle("low", live && s <= 10);
@@ -1405,7 +1488,10 @@ function tick(){
   if (live && isHost) maybeAutoClose();
   if (live && left <= 0){
     if (isHost && !busy) closeNow();
-    else if (!isHost && livePad){ livePad.lock(true); $("lockBtn").disabled = true; }
+    else if (!isHost && livePad && clockSure()){
+      livePad.lock(true); $("lockBtn").disabled = true;
+      if (raw < -6000 && Date.now() - changedAt > 6000) say("lockMsg", "Waiting for the host's screen. The answer comes as soon as it's back.");
+    }
   }
 }
 setInterval(tick, 250);

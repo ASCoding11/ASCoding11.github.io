@@ -82,7 +82,9 @@ numbers are in their own node in the same room (`ok` right, `no` wrong, `rc` rac
 the newest car reached, 0 the 1950s car, 6 today's, 9 the rocket car), written at most every 2 seconds and added up
 across races and visits from localStorage `quizstream:me:<code>`; the Class board reads the room live and shows
 Today (the last 16 hours) or everyone so far. Everything read from the database or a link goes through `cleanSet`
-(lengths, counts, text only) and names through `NameFilter`. If the database can't be reached, the maker gets a link
+(lengths, counts, text only) and names through `NameFilter`. Saving a changed set updates the maker's node instead of
+replacing it, so their own numbers stay on the board, and numbers still waiting for their 2 seconds are sent when the page
+is closed. If the database can't be reached, the maker gets a link
 with the questions packed inside instead (`#set=<base64>`): it works with no code, but has no Class board. In the
 browser: `quizstream:sets` (the maker's own sets, with `code` and `uid` once shared, so saving again keeps the same
 code), `quizstream:name`, `quizstream:room`.

@@ -400,7 +400,7 @@ $('share').onclick=async()=>{
     // long sets are split: the first piece in the class room, the rest in rooms/qz-<code>-<n>
     for(let i=parts.length-1;i>=0;i--){
       const node=Object.assign(baseNode(),{r:'t',k:parts.length,q:parts[i]});
-      await timeout(db.ref('rooms/qz-'+code+(i?'-'+i:'')+'/players/'+uid).set(node),12000);
+      await timeout(db.ref('rooms/qz-'+code+(i?'-'+i:'')+'/players/'+uid).update(node),12000);   // update: my own score on the class board stays
     }
     editing.code=code;editing.uid=uid;saveMine();
   }catch(err){
@@ -487,8 +487,8 @@ function watchBoard(){
 }
 function drawBoard(){
   const v=boardVal||{},day=$('boardWhen').value==='day',t=now();
-  const num=x=>typeof x==='number'&&isFinite(x)?x:0;
-  const rows=Object.keys(v).map(u=>{const r=v[u]||{};return{u,n:typeof r.n==='string'?r.n:'',ok:num(r.ok),no:num(r.no),ts:num(r.ts),lv:num(r.lv),rc:num(r.rc),bp:num(r.bp)}}).filter(r=>((r.ok|0)+(r.no|0))>0&&(!day||t-(+r.ts||0)<16*3600e3));
+  const num=x=>typeof x==='number'&&x>0?Math.min(x,9999):0;
+  const rows=Object.keys(v).map(u=>{const r=v[u]||{};return{u,n:typeof r.n==='string'?r.n:'',ok:num(r.ok),no:num(r.no),ts:+r.ts||0,lv:num(r.lv),rc:num(r.rc),bp:num(r.bp)}}).filter(r=>((r.ok|0)+(r.no|0))>0&&(!day||t-(+r.ts||0)<16*3600e3));
   rows.sort((a,b)=>(b.ok|0)-(a.ok|0)||(a.no|0)-(b.no|0)||String(a.n).localeCompare(String(b.n)));
   $('boardRows').innerHTML=rows.map((r,i)=>{
     const ok=r.ok|0,no=r.no|0,n=window.NameFilter?NameFilter.clean(tidy(r.n,14)):tidy(r.n,14);
@@ -504,7 +504,8 @@ $('boardWhen').onchange=drawBoard;
 // =====================================================================
 // My numbers for a set add up across races and visits: `base` is what was saved before this race began, and quiz.js
 // reports this race session's totals, which are added on top.
-let base=null,lastPush=0,pushT=0;
+let base=null,lastPush=0,pushT=0,pushNow=null;
+addEventListener('pagehide',()=>{if(pushNow)pushNow()});   // the last answer before the tab is closed
 function scoreKey(){return 'me:'+(code||'link-'+strHash(pack(set)).toString(36))}
 function progress(o){
   const m={ok:base.ok+(o.ok|0),no:base.no+(o.no|0),rc:base.rc+(o.rc|0),lv:Math.max(base.lv,o.lv|0),bp:base.bp&&o.bp?Math.min(base.bp,o.bp):(base.bp||o.bp||0)};
@@ -512,14 +513,19 @@ function progress(o){
   if(!code||!db)return;
   // at most one write every 2 s; the last one always goes out
   clearTimeout(pushT);
-  const go=()=>{lastPush=Date.now();db.ref('rooms/qz-'+code+'/players/'+uid).update(Object.assign(baseNode(),m)).catch(()=>{})};
+  const go=pushNow=()=>{pushNow=null;clearTimeout(pushT);lastPush=Date.now();db.ref('rooms/qz-'+code+'/players/'+uid).update(Object.assign(baseNode(),m)).catch(()=>{})};
   const waitMs=2000-(Date.now()-lastPush);
   if(waitMs<=0)go();else pushT=setTimeout(go,waitMs);
 }
 const GAME_V=5;   // keep in step with QUIZ_V in ../slipstream/index.html
-function startRace(together){
+async function startRace(together){
   const n=readName($('name2'));
   if(!n){$('name2').focus();return say('setMsg','Type your name first, so the class board knows who you are.',true)}
+  if(code&&!uid){   // still signing in: a race that signed in at the same moment would give this page another account, and none of its numbers would reach the board
+    $('together').disabled=true;say('setMsg','Signing in…');
+    await Promise.race([boot(),new Promise(r=>setTimeout(r,20000))]).catch(()=>{});
+    $('together').disabled=false;say('setMsg','');if($('vSet').hidden)return;
+  }
   const b=ls.get(scoreKey(),null)||{};base={ok:b.ok|0,no:b.no|0,rc:b.rc|0,lv:b.lv|0,bp:b.bp|0};
   const room=together?'qz'+(code||strHash(pack(set)).toString(36))+$('roomSel').value:'';
   window.QuizstreamHost={set,name:n,room,progress,exit:endRace};

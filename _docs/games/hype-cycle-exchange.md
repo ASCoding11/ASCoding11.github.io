@@ -33,3 +33,23 @@ screen there. `why(btn, text)` in `index.html` draws it, the Daily Challenge use
 `window.HCE.why`, and it goes away on the next trade, when the number changes and when the round changes. It is
 hidden on a computer (`.why`, shown only for `pointer:coarse`). Joining a class game on a phone starts at the top of
 the game, not where the Join form was, and the floating "Bought 10 SNAK" stays on the screen.
+
+**Online** (December 2026; Trivium, Boxed and Hype Cycle Exchange do these the same way, so change one and look at the
+others):
+- **The clock.** `endsAt` is the host's own time. Every other screen works out how far its own clock is from the host's when
+  trading opens while it watches (`setClock`, `gap`; the host's "+1 minute" is not measured). A page opened in the middle of
+  trading doesn't know yet: it shows `--:--` at the end and closes nothing by itself, the host's screen does.
+- **A trade counts in its own round or not at all.** `saveTrade` checks in a transaction that the same round is still
+  trading, so a trade made without a signal fails and says so. If the database won't allow that check, the trade is saved the
+  old way.
+- **What others write is never trusted as it is:** `readPlayer` turns it into numbers before the sums, and the host's screen
+  (`checkAccounts`) keeps every account in line with its trades. Two people with the same name show as "Ben" and "Ben 2"
+  (only on screen, the saved name stays).
+- **Reads:** Firestore bills for every document every phone reads. Only the host's screen (and everybody in the lobby)
+  listens to every account. The others listen to their own and fetch the list when trading closes and before the podium, so
+  every screen has the same standings; during trading the others' line on the board is from the start of the round, which is
+  the same amount, because a trade doesn't change what an account is worth (only the tax on a sale does).
+- **Lost signal:** the site's "Connection lost. Reconnecting…" notice (`netkeep.js`). A code from Boxed or Trivium says so
+  instead of opening.
+- Games are never deleted. The tests are in
+  `.claude/scripts/online/tests/other.mjs`, with a made-up rounds file.

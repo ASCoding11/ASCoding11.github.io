@@ -47,3 +47,19 @@ the problem text arrives late (`overflow-anchor:none` on `#solo`). The AIME typi
 bubble grid, right above the button, and `aboveKeys()` scrolls Check answer (or Lock in answer in a live game) above
 the number keyboard while someone types. Enter in the box checks the answer in the Daily five and Practice only; in
 a live game the button is still the one way to lock in.
+
+**Online** (December 2026; Trivium, Boxed and Hype Cycle Exchange do these the same way, so change one and look at the
+others):
+- **The clock.** `endsAt` is the host's own time. Every other screen works out how far its own clock is from the host's when
+  a problem opens while it watches (`setClock`, `gap`). A phone that came in the middle doesn't know yet, and never locks
+  the answers by itself.
+- **The host's screen runs the game.** `grade()` asks the server for everybody's answers, never its own copy, which is
+  behind after a lost signal or a sleeping laptop. A problem opened with no signal gets its full time from when it really
+  opened. Somebody who let the last two problems go by doesn't hold up closing the answers.
+- **Lost signal:** `sent()` and the metadata of the game's own document drive the site's "Connection lost. Reconnecting…"
+  notice (`netkeep.js`). A right answer that came after time says so, instead of being called wrong.
+- **What others write is never trusted as it is:** `readGame`, `readPlayer` and `picked` turn it into numbers, text and
+  answers (A to E, or 0 to 999) before anything uses it. Two people with the same name show as "Ben" and "Ben 2" (`named`).
+- **Reads:** Firestore bills for every document every phone reads. Only the host's screen (and everybody in the lobby)
+  listens to the whole list of players; the others listen to the game and their own document.
+- Games are never deleted. The tests are in `.claude/scripts/online/tests/other.mjs`.
