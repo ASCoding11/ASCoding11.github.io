@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.201.4', title: 'Stackfall: clear of the notch', kind: 'fix',
+     tags: ['Stackfall'], items: [
+      'Move, turn and drop buttons keep clear of the notch when you hold your phone sideways.']},
     {date: '2026-12-24', version: '2.201.3', title: 'Trivium: clear of the notch', kind: 'fix',
      tags: ['Trivium'], items: [
       'The questions and answers keep clear of the notch when you hold your phone sideways.']},

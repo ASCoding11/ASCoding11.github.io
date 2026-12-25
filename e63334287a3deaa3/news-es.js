@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Stackfall: clear of the notch": "Stackfall: lejos de la muesca",
+    "Stackfall": "Stackfall",
+    "Move, turn and drop buttons keep clear of the notch when you hold your phone sideways.": "Los botones de mover, girar y soltar quedan lejos de la muesca cuando giras el móvil.",
     "Trivium: clear of the notch": "Trivium: lejos de la muesca",
     "Trivium": "Trivium",
     "The questions and answers keep clear of the notch when you hold your phone sideways.": "Las preguntas y respuestas quedan lejos de la muesca cuando giras el móvil.",
