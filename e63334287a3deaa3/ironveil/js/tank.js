@@ -221,7 +221,7 @@
     MO.fx.explosion(s.x, s.y, s.z, 1.5); MO.audio.play('explosion', { x: s.x, y: s.y + 1, z: s.z, vol: 1, pitch: 0.85 });
     for (const e of MO.enemies.list) { if (!e.alive) continue; const ds = Math.hypot(e.x - s.x, e.z - s.z); if (ds < B[2]) e.hit(Math.round(60 + 300 * (1 - ds / B[2])), false, e.x - s.x, e.z - s.z, false, { x: s.x, y: s.y + 0.5, z: s.z, f: 5 + 5 * (1 - ds / B[2]), kind: 'blast' }); }
     const d = Math.hypot(P.pos.x - s.x, P.pos.y + 0.9 - s.y, P.pos.z - s.z);
-    if (d < B[0] && MO.phys.los(s.x, s.y + 0.6, s.z, P.pos.x, P.pos.y + 1, P.pos.z)) P.damage(B[1] * (1 - d / B[0]) * (1 - d / B[0]), s.x, s.z, 'tank');
+    if (d < B[0] && MO.phys.los(s.x, s.y + 0.6, s.z, P.pos.x, P.pos.y + P.chest(), P.pos.z)) P.damage(B[1] * (1 - d / B[0]) * (1 - d / B[0]), s.x, s.z, 'tank');
     else if (d < 22) MO.fx.jolt(0.25 * (1 - d / 22));
     if (MO.squad) MO.squad.blast(s.x, s.y, s.z, B[0], B[1]);      // and the squad
   }
