@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Flood Crew: starts sooner and runs lighter": "Flood Crew: empieza antes y pesa menos",
+    "Flood Crew": "Flood Crew",
+    "Press Play and you're in the water sooner: your first job is built while the title is up.": "Pulsa Jugar y estarás antes en el agua: tu primer trabajo se construye mientras ves el título.",
+    "Each picture takes much less work to draw and looks the same, so laptops should stay cooler.": "Dibujar cada imagen cuesta mucho menos y se ve igual, así que los portátiles deberían calentarse menos.",
+    "Pausing, or opening the job board, lets your computer rest instead of redrawing the flood behind it.": "Al pausar o abrir el tablero de trabajos, tu ordenador descansa en vez de redibujar la inundación de fondo.",
     "Chromaflage": "Chromaflage",
     "Chromaflage: quicker to open, lighter to run": "Chromaflage: abre antes y pesa menos",
     "The menu is up right away while the first house is built behind it.": "El menú aparece enseguida mientras la primera casa se construye detrás.",
