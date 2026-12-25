@@ -399,6 +399,19 @@ html[lang="es"] #tBrace{font-size:12px;letter-spacing:.01em}
   .box th,.box td{padding:2px 6px}
   #banner .t{font-size:40px}
 }
+@media (orientation:landscape) and (max-height:420px){          /* a phone on its side: the bout button in view as the tournament opens */
+  #tourOv .panel{padding:8px 16px 10px}
+  #tourOv .btns{flex-direction:row;position:sticky;bottom:-10px;margin:0 -4px;padding:6px 4px 10px;background:linear-gradient(180deg,rgba(28,23,44,0),#1c172c 8px)}
+  #tourOv .cta{flex:1}
+  #tourOv .row2{flex:1.4}
+  #tourOv .ghost{padding:8px 6px;font-size:14px;white-space:nowrap}
+  .trk{margin-bottom:5px}
+  .days{grid-template-columns:repeat(15,1fr);max-width:520px;margin-bottom:5px}
+  .trec{font-size:30px}
+  .tmsg{margin-bottom:5px}
+  .topp{margin:0;padding:3px 12px}
+  .topp canvas{width:52px;height:52px}
+}
 
 /* Controls panel (../keybinds.js) */
 :root{--kb-bg:var(--panel);--kb-fg:var(--ink);--kb-muted:var(--ink-2);--kb-line:var(--line);--kb-accent:var(--acc);--kb-accent-ink:#3a1600;--kb-warn:#ff8f7a;
@@ -2698,7 +2711,7 @@ function tourBout(won) {
 }
 function showTour(after) {
   var r = after ? G.res : null, t = car.tour, done = !!(r && r.done), res = done ? r.res : t ? t.res : '', w = tally(res), l = res.length - w, day = res.length, k = done ? r.rank0 : car.rank;
-  G.mode = 'tour'; bodyMode(!after, false); showOnly('tourOv');
+  G.mode = 'tour'; bodyMode(!after, false); showOnly('tourOv'); $('tourOv').firstElementChild.scrollTop = 0;
   if (!after && !G.demo) newDemo();
   $('tourRank').innerHTML = esc(TX('Rank')) + ': <b>' + esc(TX(RANKS[car.rank])) + '</b>' + (car.cups ? ' · ' + esc(TX('Cups: {n}', { n: car.cups })) : '');
   $('tourDays').innerHTML = Array.apply(null, Array(DAYS)).map(function (_, i) { return '<i class="' + (res[i] || (i === day ? 'now' : '')) + '">' + (i + 1) + '</i>'; }).join('');
