@@ -215,10 +215,10 @@
     if (st === 'pause') { if (now - pauseDrawn > 250) { pauseDrawn = now; R.render(MO.time, 0); } return; }      // paused: the picture behind the menu is still, so draw it four times a second (for a resize), not sixty
     MO.time += dt;
     if (st === 'play' || st === 'intro' || st === 'dead' || st === 'done') {
-      I.poll(dt); if (st === 'intro') { I.fire = false; }
+      I.poll(dt); if (st === 'intro') I.fire = I.fireP = false;
       if (MO.mp && MO.mp.menu) { if (I.pauseP) pause(false); I.mx = I.my = I.lx = I.ly = 0; I.fire = I.aim = I.sprint = I.use = false; }      // (Versus: its menu is open, the world is not stopped)
       else if (I.pauseP && (st === 'play' || st === 'intro')) { I.endFrame(); pause(true); if (!MO.mp) return; }
-      if (st === 'done') { I.mx = I.my = 0; I.fire = false; }
+      if (st === 'done') { I.mx = I.my = 0; I.fire = I.fireP = false; }
       P.update(dt); MO.weapon.update(dt); MO.actions.update(dt);
       /* Warzone below 20 frames a second: the match doesn't wait for a slow computer, so you catch up in further steps of 0.05 s at
          most (you, your gun and your grenades). Before, everyone else kept full speed while you walked and fired in slow motion. */

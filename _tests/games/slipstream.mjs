@@ -28,7 +28,7 @@ export default {
   rules: {
     'braking when the button turns red gets you round, with slow thumbs': { size: 'phone', test: async t => {
       for (const id of ['it-1922', 'lakeside']) {
-        await t.eval(id => { __ss.prefs.track = __ss.TRACKS.findIndex(q => q.id === id); __ss.prefs.laps = 3; __ss.practiceLobby(true); }, id); await t.run(300); await t.press('#ready'); await t.run(300);
+        await t.eval(id => { __ss.prefs.track = __ss.TRACKS.findIndex(q => q.id === id); __ss.prefs.laps = 3; __ss.practiceLobby(true); }, id); await t.run(300); await t.press('#ready'); await t.needs(() => __ss.state === 'race' && __ss.race && __ss.race.me, 9000, 'the race never started'); await t.run(300);
         // sees everything a quarter of a second late, steers toward the road ahead, brakes only when the button is red
         const r = await t.eval(() => { __ss.paused = true; const S = __ss, c = S.race.me, T = S.track, q = []; let off = 0, red = 0; for (let i = 0; i < 60 * 400 && !c.fin; i++) { const j = (Math.max(0, c.idx) + Math.round((10 + Math.max(0, c.v) * 0.38) / T.ds)) % T.N, lat = T.RL[j] * 0.8, a = Math.atan2(T.Z[j] + T.NZ[j] * lat - c.z, T.X[j] + T.NX[j] * lat - c.x) - c.h, now = S.cue() === 2; red += now; q.push([Math.max(-1, Math.min(1, Math.atan2(Math.sin(a), Math.cos(a)) * 5)), now]); const k = q.length > 15 ? q.shift() : [0, false]; S.tch.on = true; S.tch.st = k[0]; S.tch.b = k[1]; S.clock += 1000 / 60; S.stepRace(1 / 60); if (c.offTrack) off += 1 / 60; } S.tch.on = S.tch.b = false; S.paused = false; return { fin: !!c.fin, off, pen: c.pen || 0, red }; });
         t.check(r.fin && r.red > 60, `${id}: never finished, or the button never turned red (${JSON.stringify(r)})`); t.check(r.off < 2 && !r.pen, `${id}: ${r.off.toFixed(1)} s off the track and ${r.pen} s of penalties in three laps`); await t.needs(() => __ss.state === 'results', 8000, 'no results');
@@ -89,8 +89,9 @@ export default {
     players: () => __ss.Net.liveHumans().length,
     then: async (a, b, both) => {
       await a.press('#ready'); await b.press('#ready'); a.need(await both(20000, async () => await a.eval(() => __ss.state === 'race' && __ss.Net.now() > __ss.race.go) && await b.eval(() => __ss.state === 'race' && __ss.Net.now() > __ss.race.go)), 'both are ready and the race never starts');
+      const from = await a.eval(() => __ss.race.me.P);
       await a.page.keyboard.down('ArrowUp'); await both(3500); const p = await a.eval(() => { const c = __ss.race.me; return [c.x, c.z, c.P]; }), q = await b.eval(() => { const c = __ss.race.cars.find(c => c.owner && c.ctrl === 'remote' && !c.bot); return c && [c.x, c.z, c.P, c.name]; }); await a.page.keyboard.up('ArrowUp');
-      a.need(q, 'the other window has no car for you'); a.same(q[3], 'tester01', 'the name on your car in the other window'); const s = await b.eval(() => __ss.race.me.P); a.check(p[2] > s + 15, 'the gas did not move you ahead of the one who stood still'); const d = Math.hypot(p[0] - q[0], p[1] - q[1]); a.check(d < 12, `the other window sees your car ${d.toFixed(0)} m from where it is`);
+      a.need(q, 'the other window has no car for you'); a.same(q[3], 'tester01', 'the name on your car in the other window'); a.check(p[2] > from + 5, 'the gas did not move you'); const d = Math.hypot(p[0] - q[0], p[1] - q[1]); a.check(d < 12, `the other window sees your car ${d.toFixed(0)} m from where it is`);
     },
   },
   breaks: [

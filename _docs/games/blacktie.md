@@ -42,8 +42,11 @@ is shown and said, `es.js` has the Spanish. A film runs in the mission's own wor
 clock, the guards' heads and the mission's checks stand still, and the stage puts everything back when the film ends, is
 skipped or the mission is left, so the mission after it is exactly the one without it. An opening plays by itself only
 the first time a mission is started from the menu, and again from the small Film button on its card; retries, checkpoints
-and `?test` go without. Skip: the button, or Enter, Space, Esc or the pad's A twice. Which openings have been watched is
-a note of its own in the browser (`blacktie:films`); the saved game is not touched. `tests/film-check.js` (`open`,
+and `?test` go without. **Skip** (owner's wish, December 2026: less story, and one key to skip it): the button, or one press
+of Space, Enter, Esc or the pad's A, but not in the first half second. A skipped opening goes to one dark slide with the
+mission's name and two lines that say what matters (`recap` in `js/story.js`); the same press, or a few seconds, begins play.
+A skipped last shot goes to the results. Openings are about 20 seconds; a new one needs a `recap` and its Spanish. Which
+openings have been watched is a note of its own in the browser (`blacktie:films`); the saved game is not touched. `tests/film-check.js` (`open`,
 `close`, `skip`, `menu`, `fit`) checks all that, that the camera is never inside anything, and that no words overlap.
 
 **Built** on three.js r187 from `/lib/three/r187/` (the r128 layer; colours are authored in sRGB and run through

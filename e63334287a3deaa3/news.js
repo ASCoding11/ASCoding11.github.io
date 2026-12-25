@@ -117,6 +117,36 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.230.40', title: 'Blockstorm: a much faster start on phones', kind: 'fix',
+     tags: ['Blockstorm'], items: [
+      'On a phone the menu is up in a few seconds, and the city is built behind it while you choose.',
+      'Matches run smoother on a slow phone, and at full speed instead of in slow motion.',
+      'The shop opens at once and its gun pictures fill in.',
+      'Pausing a solo match rests your phone instead of drawing the storm behind the card.',
+      'Fixed: starting a new match with your thumb still on the stick no longer leaves you with a blank screen.']},
+    {date: '2026-12-25', version: '2.230.39', title: 'Backrooms Escape: now in Spanish', kind: 'fix',
+     tags: ['Backrooms Escape'], items: [
+      'The whole game speaks Spanish: the menu, the hints, the messages and all five tapes. Switch any time under Settings.',
+      'On tablets the tape count no longer sits on top of your bars, and on small phones the messages stay off each other.']},
+    {date: '2026-12-25', version: '2.230.38', title: 'Thereabouts: How to play, all in Spanish', kind: 'fix',
+     tags: ['Thereabouts'], items: [
+      'One paragraph of How to play was still in English when the game was in Spanish.']},
+    {date: '2026-12-25', version: '2.230.37', title: 'Slipstream: the menu is up much sooner on phones', kind: 'fix',
+     tags: ['Slipstream'], items: [
+      'The menu shows in about half the time on a slow phone, and the circuit gets ready behind it while you pick your race.',
+      'Press Start early and the race begins by itself the moment the circuit is ready.',
+      'A slow phone now races at the same speed as everyone else instead of in slow motion.',
+      'A paused race no longer keeps your phone busy.']},
+    {date: '2026-12-25', version: '2.230.36', title: 'Melon Merge: how to drop, in full', kind: 'fix',
+     tags: ['Melon Merge'], items: [
+      'On phones the first tip shows whole in Spanish: drag to aim, lift your finger to drop.']},
+    {date: '2026-12-25', version: '2.230.35', title: 'Boostball: the menu in Spanish fits', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'Training, Free play and Tutorial show their whole name on every phone, in Spanish too.']},
+    {date: '2026-12-25', version: '2.230.34', title: 'Yardstick: tidier answers', kind: 'fix',
+     tags: ['Yardstick'], items: [
+      'Your size and the real size each get their own line in the results on a phone, with the unit beside the number.',
+      'The fact after each round no longer says the height twice.']},
     {date: '2026-12-25', version: '2.230.33', title: 'Rimshot: know what your baller is good at', kind: 'fix',
      tags: ['Rimshot'], items: [
       'Pick a baller and his two best skills show in words, on phones too.',

@@ -44,9 +44,16 @@
   // its single-round reload, and the breath behind the scope
   let cyc = -1, cycOpen = false, cycS1 = false, cycS2 = false, cycShell = false, rl = null, breath = 1, gasp = 0, gaspLock = false, steadyK = 0, swayT = 0, scoped = false;
   let meleeT = 0, meleeCool = 0, shotI = 0;
-  /* Fire on a touch screen (not in Warzone). A thumb cannot feel when the gun is ready, so a press is kept for TAP seconds: it still fires if it
+  /* F, G and R pressed while the hands are busy (not in Warzone, where they are lost as before). W.asked is the newest such press ('f', 'g' or
+     'r'), kept for askT seconds and done as soon as the hands are free: after a swap, a swing, a throw or the bolt. F and G also leave a reload
+     off, at once: what has gone in stays in. A swing in the middle of the bolt's cycle leaves the bolt to be worked after it (owe). */
+  let askT = 0, owe = false, fade = 0;      // fade: 1 to 0 while the hands and the gun ease back from a reload (or the bolt) left off, from where they were (LP)
+  const FADE = 0.14, LP = { r: 0, p: 0, y: 0, d: 0, x: 0, z: 0, g: 0, rg: 0, mrx: 0, lift: 0, back: 0, out: false, hv: new THREE.Vector3() };
+  W.asked = '';
+  /* Fire, by thumb or by mouse (not in Warzone). Nobody can feel when the gun is ready, so a press is kept for TAP seconds: it still fires if it
      came between two rounds of the rifle, while the gun comes up from a run, or went down and up again within one slow frame (all three were
-     simply lost). W.shooting: Fire is wanted or was used a moment ago, so the player stops running for it (player.js) and goes on afterwards. */
+     simply lost). W.shooting: Fire is wanted or was used a moment ago, so the player stops running for it (player.js) and goes on afterwards
+     (sooner with a mouse: whoever holds Shift means it). */
   const TAP = 0.3; let tap = 0;
   // recentring: the pitch the burst began at and how much of its climb is still to come back (radians); and the barrel's
   // heat for its smoke (0-1) with the time to the next wisp
@@ -170,7 +177,7 @@
   /* the start of a mission (or a checkpoint): the mission's two guns, full, the first in the hands */
   W.reset = (lo) => {
     loadout(lo || missionGuns());
-    W.nades = 2; W.stowK = 0; W.inspT = 0; meleeT = 0; tap = 0; W.shooting = false; meleeCool = 0; melTgt = null; melLanded = true; for (const q in rc) rc[q].x = rc[q].v = 0; W.reloading = false; cool = 0; rT = 0; heat = 0; swT = 0; owed = 0; smokeH = 0; wasFire = false;
+    W.nades = 2; W.stowK = 0; W.inspT = 0; meleeT = 0; tap = 0; W.asked = ''; askT = 0; owe = false; fade = 0; W.shooting = false; meleeCool = 0; melTgt = null; melLanded = true; for (const q in rc) rc[q].x = rc[q].v = 0; W.reloading = false; cool = 0; rT = 0; heat = 0; swT = 0; owed = 0; smokeH = 0; wasFire = false;
     cyc = -1; rl = null; breath = 1; gasp = 0; gaspLock = false; steadyK = 0; scoped = false; W.holding = false; W.gasping = false; W.breath = 1; W.scopeK = 0; W.swayP = W.swayY = 0;
     ST.forEach((s, i) => { s.ammo = GUNS[i].mag; s.reserve = GUNS[i].reserve; s.open = false;
       if (s.M) { s.M.mag.position.copy(s.magBase); s.M.mag.rotation.set(0, 0, 0); s.M.mag.visible = !GUNS[i].bolt; s.M.lhand.position.copy(s.lBase); s.M.lhand.quaternion.set(0, 0, 0, 1); s.M.rhand.position.copy(s.rBase); s.M.rhand.quaternion.set(0, 0, 0, 1); s.M.rhand.visible = true; if (s.M.bhand) s.M.bhand.visible = false; s.M.root.visible = false; } });
@@ -183,11 +190,21 @@
   W.restock = () => { let did = false; LO.forEach((i) => { if (ST[i].reserve < GUNS[i].reserve) { ST[i].reserve = GUNS[i].reserve; did = true; } }); if (W.nades < 2) { W.nades = 2; did = true; } return did; };
   /* both guns full, and two grenades: what coming back in at a checkpoint gives (mission 3's, after the blast) */
   W.refill = () => { LO.forEach((i) => { const s = ST[i]; s.ammo = Math.max(s.ammo, GUNS[i].mag); s.reserve = Math.max(s.reserve, GUNS[i].reserve); s.open = false; }); W.nades = Math.max(W.nades, 2); if (W.reloading) { W.reloading = false; rl = null; } };
-  W.startReload = () => { if (W.reloading || swT > 0 || meleeT > 0 || cyc >= 0 || S.ammo >= G.mag || S.reserve <= 0) return; W.reloading = true; rEmpty = S.ammo === 0; rDur = rEmpty ? G.rEmpty : G.rFull; rT = 0; rStage = 0;
+  W.startReload = () => { if (W.reloading || swT > 0 || meleeT > 0 || cyc >= 0 || owe || S.ammo >= G.mag || S.reserve <= 0 || !MO.mp && MO.actions.throwT >= 0) return; W.reloading = true; rEmpty = S.ammo === 0; rDur = rEmpty ? G.rEmpty : G.rFull; rT = 0; rStage = 0;
     if (G.bolt) rl = { ph: S.open ? 'round' : 'open', t: 0, T: 0, s1: false, in: false, stop: false, p0: null }; };
+  /* the magazine is home: its rounds count from here (in Warzone only when the reload is over, as before) */
+  function load() { const n = Math.min(G.mag - S.ammo, S.reserve); S.ammo += n; S.reserve -= n; }
+  /* the hands leave the reload, or the end of the bolt's cycle, for something else: the bolt is shut on whatever is in */
+  W.leave = () => {
+    if (!W.reloading && cyc < 0) return;
+    if (cyc >= 0 && cycOpen) S.open = true;
+    if (S.open && S.ammo > 0) { S.open = false; MO.audio && MO.audio.play('bolt_down', { vol: 0.7 }); }
+    W.reloading = false; rl = null; cyc = -1; fade = 1;
+  };
+  const bolted = () => cyc < 0 || cycShell && (cycOpen || cyc >= 0.73);      // the case is out and the bolt is home (or stays back, on the last round): the rest of the cycle is only the hand going back
   /* swap to the gun in slot k (0 or 1): the one in the hands goes down, the other comes up */
   W.swap = (k) => { const i = LO[k]; if (i === undefined || i === cur || swT > 0 || !MO.player.alive) return;
-    if (cyc >= 0 && cycOpen) S.open = true; W.reloading = false; rl = null; cyc = -1; W.inspT = 0; swTo = i; swT = 0.56; MO.audio && MO.audio.play('cloth', { vol: 0.8 }); };
+    if (cyc >= 0 && cycOpen) S.open = true; if (!MO.mp) { if (W.reloading || cyc >= 0) fade = 1; owe = false; if (W.asked === 'r') W.asked = ''; } W.reloading = false; rl = null; cyc = -1; W.inspT = 0; swTo = i; swT = 0.56; MO.audio && MO.audio.play('cloth', { vol: 0.8 }); };
 
   /* where a round can go: a cone that opens when moving, in the air and with sustained fire (h), and closes when aiming and crouched. The gap in the crosshair
      is this same cone (hud.js): until 25 December 2026 it had a sum of its own, which left out crouching, being in the air and most of the gun's own heat */
@@ -290,7 +307,7 @@
     if (killed && (behind || unaware) && !(MO.enemies.inCombat > 0)) MO.emit('msg', MO.T('Silent takedown'));
   }
   /* a grenade needs both hands: not while they are busy with the gun (actions.js lowers it on its sling with W.stowK, 0 to 1) */
-  W.canThrow = () => !W.reloading && swT <= 0 && meleeT <= 0 && cyc < 0 && W.scopeK < 0.3 && !rl;
+  W.canThrow = () => MO.mp ? !W.reloading && swT <= 0 && meleeT <= 0 && cyc < 0 && W.scopeK < 0.3 && !rl : swT <= 0 && meleeT <= 0 && !owe && bolted();      // (a reload, and the scope, are left for it: W.leave)
   W.throwKick = () => { sp.dy.v -= 1.4; sp.kp.v -= 1.6; sp.kr.v += 1.2; };
   /* the bolt gun's moving parts: the bolt (lift and draw, 0 to 1), and the right hand, which leaves the grip for the knob.
      Off the grip the right hand is a second model, a fist closed round the knob (M.bhand, its origin the knob's centre), and
@@ -307,12 +324,24 @@
   W.update = (dt) => {
     const P = MO.player, I = MO.input, A = MO.audio;
     cool -= dt; heat = Math.max(0, heat - dt * 1.6); dryT -= dt; meleeT = Math.max(0, meleeT - dt); meleeCool -= dt; W.inspT = Math.max(0, W.inspT - dt); sinceShot += dt;
-    const thumb = MO.touch && !MO.mp; tap = !thumb || !P.alive ? 0 : I.fireP ? TAP : Math.max(0, tap - dt); W.shooting = thumb && P.alive && (I.fire || tap > 0 || sinceShot < 0.45);
+    const solo = !MO.mp, thumb = MO.touch && solo; tap = !solo || !P.alive ? 0 : I.fireP ? TAP : Math.max(0, tap - dt); W.shooting = solo && P.alive && (I.fire || tap > 0 || sinceShot < (thumb ? 0.45 : 0.2));
+    const thr = solo && MO.actions.throwT >= 0;
+    if (solo) {
+      const k = I.meleeP ? 'f' : I.nadeP ? 'g' : I.reloadP ? 'r' : '';
+      if (k) { W.asked = k; askT = k === 'r' ? 1.15 : k === 'f' && meleeT > 0 || k === 'g' && thr ? 0.3 : 0.75; }      // (R long enough for the bolt; a second F or G only near the end of the first, so a double tap does it once)
+      else if (W.asked && (askT -= dt) <= 0) W.asked = '';
+      if (!P.alive || MO.R.hideWeapon) W.asked = '';
+    }
     if (P.alive && !MO.R.hideWeapon && !(W.stowK > 0.02)) {      // (not while the hands are on a grenade)
       if (I.slotP) W.swap(I.slotP - 1); else if (I.swapP && LO.length > 1) W.swap(1 - LO.indexOf(cur));
-      if (I.reloadP) W.startReload();
-      if (G.bolt && rl && I.fire && !wasFire && S.ammo > 0) rl.stop = true;       // firing ends a round-by-round reload with what is in
-      if (I.meleeP && meleeCool <= 0 && !W.reloading && swT <= 0 && cyc < 0) melee();
+      if (owe && meleeT <= 0) { owe = false; cyc = 0; cycOpen = S.ammo === 0; cycS1 = cycS2 = cycShell = false; }
+      if (!solo) { if (I.reloadP) W.startReload(); }
+      else if (W.asked === 'r' && (W.reloading || swT <= 0 && meleeT <= 0 && cyc < 0 && !thr)) { W.asked = ''; W.startReload(); }
+      if (G.bolt && rl && (I.fire && !wasFire || solo && I.fireP) && S.ammo > 0) rl.stop = true;       // firing ends a round-by-round reload with what is in
+      if (!solo) { if (I.meleeP && meleeCool <= 0 && !W.reloading && swT <= 0 && cyc < 0) melee(); }
+      else if (W.asked === 'f' && meleeCool <= 0 && swT <= 0 && !thr && (bolted() || !cycShell)) { W.asked = '';
+        if (!bolted()) { owe = true; cyc = -1; fade = 1; } else W.leave();
+        melee(); }
       if (meleeT > 0 && !melSwung && MEL.dur - meleeT >= 0.1) { melSwung = true; P.kickY += 0.032; P.kickR += 0.02; }      // the swing: the body turns into it
       if (meleeT > 0 && !melLanded) { if (MEL.dur - meleeT >= MEL.land) meleeLand();
         else if (melTgt && melTgt.alive) { let dy = Math.atan2(P.pos.x - melTgt.x, P.pos.z - melTgt.z) - P.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); if (Math.abs(dy) < 0.5) P.yaw += dy * Math.min(1, dt * 10); } }      // turn toward him as you swing
@@ -361,6 +390,8 @@
         if (!cycOpen && cycS2 && t > 0.6 && t - dt <= 0.6) { sp.kz.v -= 0.35; sp.kp.v += 0.3; }
         if (t >= end) { cyc = -1; if (cycOpen) S.open = true; }
         reach(hv, knob(kv, bLift, bBack), hand); out = hand > 0.02;
+      } else if (fade > 0 && !W.reloading) {                // left off: the fist back to the grip from wherever it was, and the bolt with it
+        const k = E(fade); bLift += (LP.lift - bLift) * k; bBack += (LP.back - bBack) * k; hv.copy(M.grip).lerp(LP.hv, k); out = LP.out && k > 0.04;
       } else if (W.reloading && rl) {
         rl.t += dt; rl.T += dt; const t = rl.t;
         let tk = E(rl.T / 0.3);
@@ -388,6 +419,7 @@
         }
         const q = SC.rlPose; tiltR = q.roll * tk; tiltP = q.pitch * tk; tiltY = q.yaw * tk; drop = -q.y * tk; rx = q.x * tk; rz = q.z * tk;
       }
+      if (cyc >= 0 || W.reloading) { LP.lift = bLift; LP.back = bBack; LP.out = out; LP.hv.copy(hv); }
       M.rhand.visible = !out; M.bhand.visible = out;
       if (out) { M.bhand.position.copy(hv); M.bhand.rotation.fromArray(SC.boltHand); M.bhand.scale.setScalar(SC.handScale); }
       M.bolt.rotation.z = bLift * LIFT; M.bolt.position.z = M.bore.z + bBack * DRAW;
@@ -405,7 +437,7 @@
         MP.copy(magBase).add(CLIP_LOW).lerp(v1.set(magBase.x, magBase.y + 0.085, magBase.z), p2).lerp(magBase, p3);
         magOn = t > 0.55; RH.copy(CLIP_HOLD).add(MP);
         if (rStage === 0 && t > 0.3) { rStage = 1; A && A.play('cloth', { vol: 0.6 }); }
-        if (rStage === 1 && t > 1.26) { rStage = 2; A && A.play('mag_in', { vol: 0.9, pitch: 1.15 }); sp.kp.v -= 0.5; sp.dy.v += 0.4; }
+        if (rStage === 1 && t > 1.26) { rStage = 2; if (solo) load(); A && A.play('mag_in', { vol: 0.9, pitch: 1.15 }); sp.kp.v -= 0.5; sp.dy.v += 0.4; }
         if (rStage === 2 && t > 1.85) { rStage = 3; A && A.play('bolt', { vol: 0.9 }); boltZ = 0.045; sp.kz.v += 0.6; }
       } else {            // the Thompson: the gun tips up and in, its left side toward you; the left hand takes the magazine, pulls it
                           // down and away, brings a full one up into the well, pushes it home and goes back to the fore-end
@@ -415,14 +447,18 @@
         grab = E((t - 0.1) / 0.26) * (1 - E((t - 1.5) / 0.3));
         LH.copy(MAG_HOLD).applyAxisAngle(XA, mrx).add(MP);
         if (rStage === 0 && t > 0.46) { rStage = 1; A && A.play('mag_out', { vol: 0.8 }); }
-        if (rStage === 1 && t > 1.33) { rStage = 2; A && A.play('mag_in', { vol: 0.9 }); sp.kp.v -= 0.5; sp.dy.v += 0.4; }
+        if (rStage === 1 && t > 1.33) { rStage = 2; if (solo) load(); A && A.play('mag_in', { vol: 0.9 }); sp.kp.v -= 0.5; sp.dy.v += 0.4; }
         if (rStage === 2 && rEmpty && t > 2.05) { rStage = 3; A && A.play('bolt', { vol: 0.9 }); boltZ = 0.045; sp.kz.v += 0.5; }
       }
-      if (t >= rDur) { const n = Math.min(G.mag - S.ammo, S.reserve); S.ammo += n; S.reserve -= n; W.reloading = false; }
+      if (t >= rDur) { load(); W.reloading = false; }
     } else if (G.clip) magOn = S.ammo > 0;       // an empty rifle shows an empty receiver
+    let mk = 0;      // how far a magazine still is from its place, when a reload has been left off
+    if (cyc >= 0 || W.reloading) { LP.r = tiltR; LP.p = tiltP; LP.y = tiltY; LP.d = drop; LP.x = rx; LP.z = rz; LP.g = grab; LP.rg = rgrab; LP.mrx = mrx; fade = 0; }
+    else if (fade > 0) { const k = MO.smoother(fade); fade -= dt / FADE;
+      tiltR = LP.r * k; tiltP = LP.p * k; tiltY = LP.y * k; drop = LP.d * k; rx = LP.x * k; rz = LP.z * k; grab = LP.g * k; rgrab = LP.rg * k; mrx = LP.mrx * k; if (!G.clip) mk = k; }
     if (!G.bolt) {
       M.mag.visible = magOn;
-      if (W.reloading) M.mag.position.copy(MP); else M.mag.position.copy(magBase);
+      if (W.reloading) M.mag.position.copy(MP); else { M.mag.position.copy(magBase); if (mk > 0) M.mag.position.lerp(MP, mk); }
       M.mag.rotation.x = G.clip ? 0 : mrx;
       boltZ = MO.damp(boltZ, S.ammo === 0 && !W.reloading ? 0.03 : 0, 40, dt); M.bolt.position.z = boltZ;
     }
@@ -436,7 +472,7 @@
     M.trigger.rotation.x = -trig * 0.28;
     // the scope: up when the gun is at the eye; the breath; the drift
     if (G.scope) {
-      const want = P.aimK > 0.86 && !W.reloading && cyc < 0 && swT <= 0 && P.alive && !MO.R.hideWeapon && meleeT <= 0;
+      const want = P.aimK > 0.86 && !W.reloading && !thr && cyc < 0 && swT <= 0 && P.alive && !MO.R.hideWeapon && meleeT <= 0;
       W.scopeK = MO.damp(W.scopeK, want ? 1 : 0, want ? 22 : 45, dt);
       if (want && !scoped) A && A.play('ads', { vol: 0.9 }); scoped = want;
       const key = I.sprint || I.steady, can = W.scopeK > 0.85 && breath > (gaspLock ? 0.6 : 0.03);

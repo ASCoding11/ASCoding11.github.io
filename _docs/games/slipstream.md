@@ -149,6 +149,27 @@ dropped during a race if it falls to .6. Materials are kept from one track to th
 `disposeWorld` leaves alone) so the shaders are only built once. The TV cameras ask `world.scn.solid` and
 `world.scn.sees` for a spot with a clear view of the car.
 
+**Loading in slices (December 2026):** the menu used to wait for the first circuit, one long freeze on a phone. Now the menu
+shows first and everything of a circuit is made behind it, a few milliseconds a picture: `newCircuit` is a generator (the
+parts every circuit shares, `makeParts`; the track; the world; then `warm`) that `moreCircuit(ms)` runs from `frame()`.
+`buildTrack`, `buildWorld` and everything in `scenery.js` and `places.js` that takes long are generators too: when you add
+something slow there, `yield` after it, and paint canvases with `ink` before the `yield` (a canvas only notes what is drawn
+and paints it when it is read, so without it all of it lands in one later picture). Start or Go to qualifying pressed early
+says "Getting the circuit ready…" and the race starts by itself (`whenReady`, `onCircuit`); weekend.js waits with
+`G.onTrack` (the numbers) or `G.onCircuit` (the picture too). `setTrack` still does all of it at once, for whatever can't wait
+(online, joining a race that is running). While a circuit is being made the race code has no `T` to drive on: nothing may
+read the track before `whenReady` has run.
+*Warming up:* the first time a shape or a paint is drawn the browser sends it to the graphics chip and prepares its shader,
+which for a whole circuit was a freeze of seconds. `warm` draws each one once into the corner of the picture behind the menu, a
+few at a time, and asks between pictures (`fenceSync`, `behind`) whether the chip is done instead of waiting for it. The
+cars are warmed up beside the building (`warmCars`). In a hurry (`hurry`) it is left out.
+
+**Same speed on a slow screen (December 2026):** `frame()` used to count at most 0.05 s a picture, so a phone drawing fewer
+than 20 a second raced in slow motion, online too. Now it counts up to 0.25 s, still driven in steps of 1/120 s (`stepAll`);
+only after a gap of more than 0.6 s (a phone call, another tab) does it count one short step. Anything that eases a bit
+each step goes through `share(part,dt)`, which is exact at 1/120 s, so races are the same to the last digit as before. A
+paused race on your own is drawn once and then stands still, and a hidden page makes no sound.
+
 **Cars** (redesigned December 2026) come from `MK.racer` in `../carkit.js` (the page loads `../modelkit.js` and
 `../carkit.js` after `../autores.js`) and are built for few draw calls: the body is one mesh (`CAR_GEO.body`, about
 7,000 triangles, 2,850 on touch screens), painted through vertex colours by `paintGeo`, which makes one geometry per
@@ -160,6 +181,11 @@ than about 45 m away (on touch screens every car but yours) to the simple body a
 for cars dressed by the Garage. The car's size on the road, its hitbox and its handling are unchanged. A car is
 about 10 draw calls (it was 21), so a full grid in view went from about 650 to about 420. The helmet, rear light,
 boost flame, DRS flap and steering wheel stay separate meshes because the game moves or recolours them.
+*On a phone* the other 21 cars are drawn together (December 2026; `packOn`, `makePack`, `packCars`): one instanced mesh for
+all the bodies, one for each corner's wheels, and so on, with each car's place and colours as numbers beside the shape. A
+grid is about 90 draw calls instead of 310 and looks the same. Such a car still has its own `c.mesh`, but only as places to
+read (`blank`: no shapes or paints of its own), so a new part of a car has to go into `packCars` as well as `makeCarMesh`.
+Your own car, a car dressed by the Garage (`single`), Quizstream and every computer still use a mesh for each car.
 
 **Dust, smoke and sparks** (`fxCar`, `fxStep`) are one pool of points in one draw call (520 on computers, 260 on
 touch screens): dust on grass and gravel, wheelspin smoke when pulling away, a wisp under heavy braking, sparks at
@@ -172,8 +198,8 @@ shared hat geometry and material from `events.js` (`tkHat`), one extra draw call
 Week switch on the Back Room page (see `events.js` below) once, when it loads (off means no hats are made); it has
 no button of its own.
 
-**Cosmetics (not public yet, `garage.js`):** the page loads `../captains.js`, `../cosmetics.js` and `../wallet.js`,
-and fetches `garage.js` (handing it the game's internals: `COS`; every hook in `index.html` is `if(COS)`) only when
+**Cosmetics (not public yet, `garage.js`):** the page loads `../captains.js` and `../wallet.js`, then `../cosmetics.js`
+once the page is up (`cosFetch`, so it doesn't hold up the menu), and fetches `garage.js` (handing it the game's internals: `COS`; every hook in `index.html` is `if(COS)`) only when
 something needs it: this player may see the Garage (`garageOn`: the cosmetics switch, see `cosmetics.js` below, or
 `?cosmetics=1` on localhost; or the account signed in is one of the site's captains, see `captains.js` below), or
 another driver in the room wears something, in which case the file only dresses that car (no Garage button, nothing
@@ -255,3 +281,4 @@ Quizstream doesn't get, and the code on `!QUIZ_ON`, so Quizstream is as it was. 
 every car, only the picture), an arrow by your position shows a place won or lost (`posNews`), and the results open at your own row.
 
 **Tests:** `node _tests/run.mjs slipstream` (`_tests/games/slipstream.mjs`), which also puts two players in a room.
+How fast it loads and runs on a slow phone, and the limits it has to stay under: [phone-speed.md](../site/phone-speed.md).
