@@ -1,0 +1,11 @@
+{
+  "kind": "fix",
+  "title": "Daedalus is easier to use on phones",
+  "items": [
+    "The workbench's part buttons, sliders and lists are bigger, so you hit the one you meant, and an iPhone no longer zooms in when you open a list."
+  ],
+  "es": {
+    "Daedalus is easier to use on phones": "Daedalus es más fácil de usar en el móvil",
+    "The workbench's part buttons, sliders and lists are bigger, so you hit the one you meant, and an iPhone no longer zooms in when you open a list.": "Los botones de piezas, los deslizadores y las listas del banco de trabajo son más grandes, así que aciertas a la primera, y el iPhone ya no hace zoom al abrir una lista."
+  }
+}
