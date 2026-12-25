@@ -129,7 +129,7 @@
     'Normandy, 8 June 1944': 'Normandía, 8 de junio de 1944', 'Normandy, France. 8 June 1944, 21:40': 'Normandía, Francia. 8 de junio de 1944, 21:40',
     'Marcel has the plans of the coast batteries and has to cross the square. Get up the clock tower and keep him alive with the rifle.': 'Marcel lleva los planos de las baterías de la costa y tiene que cruzar la plaza. Sube a la torre del reloj y mantenlo con vida con el fusil.',
     'Get into the clock tower': 'Entra en la torre del reloj', 'Climb to the belfry': 'Sube al campanario', 'Keep Marcel alive across the square': 'Mantén a Marcel con vida mientras cruza la plaza', 'Get down from the tower': 'Baja de la torre', 'Get to the truck in the orchard lane': 'Llega al camión del camino de los huertos',
-    'Tower': 'Torre', 'Belfry': 'Campanario', 'Marcel': 'Marcel', 'Mortars!': '¡Morteros!', 'Get down: {t}': 'Baja: {t}', 'Clocktower': 'Torre del reloj', 'Fountain': 'Fuente', 'Café': 'Café', 'Bakery': 'Panadería',
+    'Tower': 'Torre', 'Belfry': 'Campanario', 'Stairs': 'Escalera', 'Marcel': 'Marcel', 'Mortars!': '¡Morteros!', 'Get down: {t}': 'Baja: {t}', 'Clocktower': 'Torre del reloj', 'Fountain': 'Fuente', 'Café': 'Café', 'Bakery': 'Panadería',
     'Up the stairs. There is a lookout in the belfry: he watches the square, not the stairs.': 'Escaleras arriba. Hay un vigía en el campanario: mira la plaza, no la escalera.',
     'That is Marcel at the west end of the main street. Long coat, satchel. Anyone who goes for him, you put down.': 'Ese es Marcel, al oeste de la calle mayor. Abrigo largo y cartera al hombro. Al que vaya a por él, lo derribas.',
     'The checkpoint. If his papers hold, he walks straight through.': 'El control. Si sus papeles convencen, pasa sin más.',

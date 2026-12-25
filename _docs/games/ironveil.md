@@ -409,7 +409,8 @@ a hit) is a bar under the objective, and if he dies the mission fails.
 **Getting out:** once he is out of the square, whoever is left comes for you, and five seconds later mortar bombs
 fall round the tower (a falling whistle, `incoming` in `audio.js`, then the burst); the roof is hit after about 8 s
 (the bell swings and rings, `bell`), and after 17 s the belfry takes a direct hit that fails the mission if you are
-still above 9 m (a "Get down" clock under the objective). At the foot of the stairs the town is awake: men in the
+still above 9 m (a "Get down" clock under the objective). Until you are on your way down, a Stairs marker shows
+where they leave the belfry floor (`STAIR`), since you are facing the square with them behind you. At the foot of the stairs the town is awake: men in the
 courtyard, a machine gun at the east end of the back street, Hale and Marsh waiting in it, and help coming in from
 both its ends. Through the bakery (a box of ammunition by the oven), out of its back door and across the gardens to
 the truck in the orchard lane (`exitHold`; once you reach it you can't be hurt). Checkpoints: inside the tower, in
