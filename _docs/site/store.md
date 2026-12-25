@@ -28,7 +28,8 @@ above). A full refund or a chargeback takes an item back too, unless another pay
 paid twice (the second order says `duplicate`) keeps the item whichever of the two is refunded, and loses it only when
 both are. Refund the one that says `duplicate`; if the other one is refunded instead, the order that is left changes to
 `credited`, so nobody refunds that one as well. `GET /api/owned?uids=…` (no sign-in) is the public list of what players
-own, for games (see `owned.js` under `cosmetics.js` above); `GET /api/owned` with a sign-in is unchanged.
+own, for games (see `owned.js` under `cosmetics.js` above). Passes and tycoon perks (`ty:…`) are never in it, so nobody
+can look up who paid for one; `GET /api/owned` with a sign-in is unchanged.
 
 **One payment page at a time** (`onePage` in `checkout.js`; December 2026). A pass or an item is bought once, so a player
 has one open Stripe page for it. Its id and terms (price and return page) are kept in `entitlements/{uid}` as
