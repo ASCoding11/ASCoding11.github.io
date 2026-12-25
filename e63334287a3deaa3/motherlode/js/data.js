@@ -187,18 +187,25 @@
   // tile or to drive through a dug one. 1 for 5 lights is on purpose: "Right beside it!" is one of the four squares next to you.
   // start: the tile the digger stands on at first. Each creature has `parts` bones, named in the
   // order they turn up (bones.js draws them in the same order); stone, boulder, cave, bang: how many lumps of stone, boulders,
-  // hollows and crackling rocks its patches have; mine: whose colours the rock has. Every bone pays `per` on all sales, for good.
+  // hollows and crackling rocks its patches have; mine: whose colours the rock has.
+  // rounds: the whole herd comes up once for each of them. per: what a bone of it adds to all sales, for good; sec: and so many seconds
+  // of income at once (a gold vein is D.VEIN.sec); of: what it is called, with the bone's name
+  // (bones.js has its colours). More bones: another round at the end, never another creature, since a save only counts bones (dig.n).
   // jobs: what each of the seven bones asks for, d dig it out, c clean it, f fit its pieces (dig.js, THREE JOBS); no two in a row are
   // alike, from one creature to the next either. For c, the block is clean.w x clean.h cells, two rows to each of `bits` bands; hp:
   // what a cell takes, in cells of brushing (sand, mud) or taps (lump, glowing lump); speed: cells a second the brush can do; reach:
   // how far round the brush it cleans; last: a band falls clean with this many cells left; mud, lump, blast: how many there are.
   // For f, turned: how many of the seven pieces lie the wrong way round; cuts: where each bone broke, a number dig.js makes the cuts of
-  // the sheet-sized picture from. Those numbers were looked for: with them no two pieces of a bone look alike. A new bone to fit, or
-  // one drawn differently, needs a number of its own; test.js says so, and which pieces look alike.
+  // the sheet-sized picture from, by the bone's number in all rounds together. Those numbers were looked for: with them no two pieces
+  // of a bone look alike. A new bone to fit, or one drawn differently, needs a number of its own; test.js says so, and which look alike.
   D.DIG = {
-    w: 13, h: 19, start: 6, bits: 7, apart: 4, lamp: [1, 3, 5, 8], earth: 0.7, stone: 1.4, drive: 0.12, every: 6, first: 2, parts: 7, per: 0.01,
+    w: 13, h: 19, start: 6, bits: 7, apart: 4, lamp: [1, 3, 5, 8], earth: 0.7, stone: 1.4, drive: 0.12, every: 6, first: 2, parts: 7,
+    rounds: [{ per: 0.01 }, { per: 0.02, sec: 600, of: '{b} of gold' }, { per: 0.03, sec: 900, of: '{b} of crystal' }],
     clean: { w: 10, h: 14, speed: 14, reach: 1.2, hp: [0, 5, 11, 3, 1], last: 3 },
-    sheet: { w: 320, h: 150 }, cuts: { 2: 967, 5: 26, 7: 983, 10: 576, 13: 381, 16: 45, 18: 557, 22: 181, 26: 72, 29: 497, 33: 66, 35: 570, 38: 403, 41: 78 },
+    sheet: { w: 320, h: 150 },
+    cuts: { 2: 967, 5: 26, 7: 983, 10: 576, 13: 381, 16: 45, 18: 557, 22: 181, 26: 72, 29: 497, 33: 66, 35: 570, 38: 403, 41: 78,
+      43: 31, 46: 148, 50: 114, 54: 2495, 57: 236, 61: 167, 63: 96, 66: 198, 69: 158, 72: 245, 74: 543, 79: 82, 81: 166,
+      84: 196, 87: 152, 90: 179, 93: 197, 95: 101, 98: 88, 101: 125, 104: 498, 107: 92, 109: 149, 112: 195, 115: 65, 118: 229, 120: 199, 124: 44 },
     list: [
       { id: 'tri', name: 'Triceratops', mine: 0, stone: 3, boulder: 5, cave: 3, bang: 0, jobs: 'dcfdcfd', mud: 5, lump: 4, blast: 0, turned: 2, bones: ['Tail', 'Back legs', 'Ribs', 'Backbone', 'Front legs', 'Frill', 'Skull'] },
       { id: 'steg', name: 'Stegosaurus', mine: 1, stone: 5, boulder: 7, cave: 3, bang: 2, jobs: 'fcdfdcf', mud: 7, lump: 6, blast: 1, turned: 3, bones: ['Tail', 'Back legs', 'Ribs', 'Front legs', 'Back plates', 'Backbone', 'Skull'] },
@@ -358,7 +365,13 @@
     { id: 'bn33', name: 'Head of the class', text: 'Dig up 33 bones', kind: 'bones', n: 33, sec: 600 },
     { id: 'bn38', name: 'Museum helper', text: 'Dig up 38 bones', kind: 'bones', n: 38, sec: 600 },
     { id: 'bn20', name: 'Bone finder', text: 'Dig up 20 bones', kind: 'bones', n: 20, sec: 600 },
-    { id: 'bn42', name: 'The whole herd', text: 'Dig up all 42 bones', kind: 'bones', n: 42, sec: 600 },
+    { id: 'bn42', name: 'The whole herd', text: 'Dig up 42 bones', kind: 'bones', n: 42, sec: 600 },
+    // the bones of gold and of crystal (day 12 to about day 35)
+    { id: 'bn49', name: 'Heart of gold', text: 'Dig up 49 bones', kind: 'bones', n: 49, sec: 600 },
+    { id: 'bn63', name: 'Gold rush', text: 'Dig up 63 bones', kind: 'bones', n: 63, sec: 600 },
+    { id: 'bn84', name: 'The golden herd', text: 'Dig up 84 bones', kind: 'bones', n: 84, sec: 600 },
+    { id: 'bn105', name: 'Clear as crystal', text: 'Dig up 105 bones', kind: 'bones', n: 105, sec: 600 },
+    { id: 'bn126', name: 'Every last bone', text: 'Dig up all 126 bones', kind: 'bones', n: 126, sec: 600 },
     { id: 'tw1', name: 'Going up', text: 'Build a floor of the Golden Headframe', kind: 'floors', n: 1, sec: 600 },
     { id: 'tw10', name: 'Touch the clouds', text: 'Build 10 floors of the Golden Headframe', kind: 'floors', n: 10, sec: 600 }
   ];

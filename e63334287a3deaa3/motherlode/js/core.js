@@ -296,7 +296,7 @@
     // the "$/s" on the counter is what the mine makes now: not what it made while you were away, nor a time skip
     function earn(cash, m, why) {
       cash = pos(cash); if (!cash) return 0;
-      S.cash += cash; S.runEarn += cash; S.starEarn += cash; S.totalEarn += cash; if (why !== 'away' && why !== 'skip' && why !== 'vein') ringAcc += cash;
+      S.cash += cash; S.runEarn += cash; S.starEarn += cash; S.totalEarn += cash; if (why !== 'away' && why !== 'skip' && why !== 'vein' && why !== 'bone') ringAcc += cash;
       return cash;
     }
 
@@ -928,6 +928,7 @@
       return { sec: sec, cash: cash, cap: cap, capped: capped, boost: on };
     };
     core.earnVein = function (m, sec) { return sec > 0 ? earn(core.cashFor(sec, true), m, 'vein') : 0; };
+    core.earnBone = function (sec) { return earn(Math.max(core.cashFor(sec, true), core.headCash()), S.cur, 'bone'); };   // (right after a cash-in nothing earns yet)
     core.touch = seen;
     core.setPerks = function (p) { p = p || {}; PERKS.forEach(function (k) { perks[k] = !!p[k]; }); emit({ k: 'perks', perks: perks }); return perks; };
     core.addBoost = function (id, mult, seconds) {

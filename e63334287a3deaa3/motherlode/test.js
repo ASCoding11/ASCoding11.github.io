@@ -177,7 +177,7 @@ function crew(c, m) { const cash = c.S.cash; c.S.cash = 1e300; c.hire(m || 0, 's
   const m1 = c.saleMult(); c.S.troph.e1k = 1; ok(near(c.saleMult(), m1 * 1.04 / 1.02), 'each trophy is +2% income');
   { // the second half: money once, not income for good; a save that has earned many of them gets one message, and only once
     const e = fresh(), got = []; e.on(x => { if (x.k === 'trophy' && x.cash) got.push(x); }); e.S.mines[0].shafts[0].L = 30; e.S.mines[0].shafts[0].mgr = e.S.mines[0].lift.boss = e.S.mines[0].yard.boss = true;
-    const once = D.TROPHIES.filter(t => t.sec); ok(D.TROPHIES.length === 64 && once.length === 32, 'thirty-two and thirty-two');
+    const once = D.TROPHIES.filter(t => t.sec); ok(D.TROPHIES.length - once.length === 32 && once.length === 37, 'thirty-two for good and thirty-seven that pay once');
     e.S.stats.taps = 16000; e.S.stats.wakes = 180; e.checkNow(); const m = e.saleMult(), n = e.trophies(), all = e.trophiesAll(); e.S.stats.wakes = 200; const c0 = e.S.cash; e.checkNow();
     ok(got.length === 2 && got[0].n === 4 && got[1].n === 1 && got[1].cash > 0 && e.S.cash - c0 >= got[1].cash, 'one message for four, then one for one, each with its money: ' + got.map(x => x.n));
     ok(got[0].cash / got[1].cash < 3.01 && e.saleMult() === m && e.trophies() === n && e.trophiesAll() === all + 1, 'no more income for good, and never a pile of money');
@@ -915,24 +915,34 @@ function longGame(perks, seed, days, gold) {   // gold: also cracks the gold vei
     const c = deep(); ok(c.dig.left() === G.first && c.dig.now().n === 0, 'dig: a player who has it, with ' + G.first + ' bones');
     at(c, G.every - 0.1); const l0 = c.dig.left(); at(c, G.every + 0.1); ok(l0 === G.first && c.dig.left() === G.first + 1, 'dig: another after ' + G.every + ' hours');
     at(c, 72); const l3 = c.dig.left(); ok(l3 === G.first + 72 / G.every, 'dig: three days away are ' + l3 + ' bones to come back to, not none');
-    at(c, -500); at(c, 72); ok(c.dig.left() === l3, 'dig: a clock turned back and forth gives nothing'); at(c, 24 * 300); ok(c.dig.left() === c.dig.all && c.dig.all === 42 && Math.round((c.dig.all - G.first) * G.every / 24) === 10, 'dig: 42 bones, ten days of them');
+    at(c, -500); at(c, 72); ok(c.dig.left() === l3, 'dig: a clock turned back and forth gives nothing'); at(c, 24 * 300); ok(c.dig.left() === c.dig.all && c.dig.herd === 42 && c.dig.all === 126 && Math.round((c.dig.all - G.first) * G.every / 24) === 31, 'dig: 42 bones three times over, a month of them');
     const n = c.dig.dug(); c.S.cash = 1e9; c.S.fore.L = 6; c.S.sup = 3; c.S.plan.L = 1; run(c, 600); c.touch(T0); c.offline(T0 + 9 * H36 * 24); ok(c.dig.dug() === n && c.S.dig.b === 0 && c.S.dig.c.every(x => x === 0), 'dig: no helper and no time away digs a bone up');
     let told = 0; c.on(e => { if (/^dig(New|More)$/.test(e.k)) told++; }); run(c, 30); ok(!told, 'dig: and it says so only when there is something new'); }
 
   // every patch can be done, is the same for everybody, and no piece shows before it is dug free
-  { const c = deep(); c.S.dig.o = 42; let t = 0; const bad = [], pay = []; const m0 = c.saleMult();
-    for (let n = 0; n < 42; n++) {
-      const s = Dig.site(n), s2 = Dig.site(n); if (JSON.stringify(s) !== JSON.stringify(s2) || s.bits.length !== G.bits || s.bits.some(b => s.t[b[1] * G.w + b[0]] === Dig.OPEN || s.t[b[1] * G.w + b[0]] === Dig.BANG || b[1] < 3)) bad.push('patch ' + n);
+  { const c = deep(), ALL = c.dig.all; c.S.dig.o = ALL; let t = 0; const bad = [], pay = [], seen = new Set(); const m0 = c.saleMult();
+    for (let n = 0; n < ALL; n++) {
+      const s = Dig.site(n), key = JSON.stringify(s); if (seen.has(key)) bad.push('again ' + n); seen.add(key); const s2 = Dig.site(n); if (JSON.stringify(s) !== JSON.stringify(s2) || s.bits.length !== G.bits || s.bits.some(b => s.t[b[1] * G.w + b[0]] === Dig.OPEN || s.t[b[1] * G.w + b[0]] === Dig.BANG || b[1] < 3)) bad.push('patch ' + n);
       if (s.bits.some((a, i) => s.bits.some((b, j) => j > i && Math.hypot(a[0] - b[0], a[1] - b[1]) < 2.5))) bad.push('close ' + n);
       if (unearth(c) !== 1) { bad.push('stuck ' + n); break; } pay.push(c.saleMult() / m0);
     }
-    ok(!bad.length, 'dig: all 42 patches can be done, with the pieces apart and buried' + (bad.length ? ': ' + bad.slice(0, 4).join(', ') : ''));
-    ok(near(pay[0], 1 + G.per) && near(pay[41], 1 + 42 * G.per) && !c.dig.now() && c.dig.left() === 0, 'dig: each bone is +1% on every sale (' + pay[41].toFixed(2) + ' at the end), and then it is done');
-    c.S.starEarn = 1e30; const dug = c.S.dig; c.prestige(); ok(c.dig.dug() === 42 && c.S.dig === dug, 'dig: cashing in keeps the bones'); const o = MLCore.create(save(c)); ok(near(o.dig.mult(), 1.42), 'dig: and so does a save'); }
+    ok(!bad.length, 'dig: all 126 patches can be done, no two alike, with the pieces apart and buried' + (bad.length ? ': ' + bad.slice(0, 4).join(', ') : ''));
+    ok(near(pay[0], 1.01) && near(pay[41], 1.42) && near(pay[42], 1.44) && near(pay[83], 2.26) && near(pay[84], 2.29) && near(pay[125], 3.52) && !c.dig.now() && c.dig.left() === 0, 'dig: each bone is +1% on every sale, one of gold +2%, one of crystal +3% (' + pay[125].toFixed(2) + ' at the end), and then it is done');
+    c.S.starEarn = 1e30; const dug = c.S.dig; c.prestige(); ok(c.dig.dug() === ALL && c.S.dig === dug, 'dig: cashing in keeps the bones'); const o = MLCore.create(save(c)); ok(near(o.dig.mult(), 3.52) && o.dig.dug() === ALL, 'dig: and so does a save'); }
+
+  // the second and third round: a save that had every bone goes on with the gold ones, loses nothing, and is told once
+  { const c = deep(); c.S.dig.o = c.S.dig.n = 42; c.S.dig.b = 0; const old = save(c), o = MLCore.create(old), ev = []; o.on(e => { if (/^dig|^bone$/.test(e.k)) ev.push(e); }); let r = o.dig.round();
+    ok(o.dig.dug() === 42 && near(o.dig.mult(), 1.42) && !o.dig.now() && r.k === 0 && r.n === 42 && r.of === 42, 'gold: a save with all 42 bones keeps them, and reads 42/42 while nothing new is there');
+    at(o, G.every + 0.1); at(o, 2 * G.every + 0.1); r = o.dig.round(); ok(o.dig.left() === 2 && o.dig.now().round === 1 && o.dig.now().c === 0 && r.k === 1 && r.n === 0 && ev.filter(e => e.first).length === 1 && ev[0].first === 1, 'gold: the first bone of gold turns up within six hours, and that is said once');
+    hireAll(o); run(o, 30); const cash = o.S.cash, want = o.cashFor(600, true), got = unearth(o), e = ev.filter(e => e.k === 'bone')[0]; ok(got === 1 && e.round === 1 && near(e.cash, want) && near(o.S.cash - cash, want) && near(o.dig.mult(), 1.44), 'gold: a bone of gold is +2% for good and ten minutes of income at once');
+    const z = MLCore.create({ v: 3, dig: { t: T0, o: 126, n: 43 } }); z.S.pow.head = 3; const c0 = z.S.cash; z.jobs.now = () => T0; ok(unearth(z) === 1 && z.S.cash - c0 >= z.headCash(), 'gold: right after a cash-in, when nothing earns yet, it pays what Head Start gives');
+    const first = deep(); let n = 0; first.on(e => { if (e.k === 'bone') n = e.cash; }); unearth(first); ok(n === 0, 'gold: the bones of the first round pay no cash, as before');
+    // each bone asks for each of the three jobs once, one round after the other
+    ok([...Array(42).keys()].every(n => new Set([0, 42, 84].map(k => Dig.job(n + k))).size === 3) && [...Array(126).keys()].every(n => Dig.creature(n) === Math.floor(n % 42 / 7) && Dig.round(n) === Math.floor(n / 42)), 'gold: the same bone again is never the same job again'); }
 
   // somebody who only believes the lamp: a tile that can still hide a piece, watch the lamp on the way, think, the next one
-  { const c = deep(); c.S.dig.o = 42; let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647, lampAt = d => { const l = G.lamp.findIndex(x => d <= x); return l < 0 ? 1 : 5 - l; }, secs = [], taps = [];
-    for (const n of [0, 5, 9, 15, 20, 24, 31, 36, 41]) {
+  { const c = deep(); c.S.dig.o = 126; let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647, lampAt = d => { const l = G.lamp.findIndex(x => d <= x); return l < 0 ? 1 : 5 - l; }, secs = [], taps = [];
+    for (const n of [0, 5, 9, 15, 20, 24, 31, 36, 41, 44, 65, 82, 88, 103, 122]) {
       c.S.dig.n = n; c.S.dig.b = 0; c.S.dig.c = c.S.dig.c.map((_, y) => y ? 0 : 1); c.S.dig.x = 6; c.S.dig.y = 0; c.dig.go(null); let t = 0, tap = 0, cand = null, got = -1, goal = null, last = '';
       while (c.dig.dug() === n && t < 600) {
         const now = c.dig.now(), d = c.dig.digger(); if (now.got !== got) { got = now.got; cand = null; goal = null; }
@@ -959,8 +969,8 @@ function longGame(perks, seed, days, gold) {   // gold: also cracks the gold vei
     ok(!bad.length, 'dig: "Right beside it!" means one of the four squares next to you, and those are marked' + (bad.length ? ', not: ' + bad.slice(0, 4).join(' ') : '')); }
 
   // three jobs, never the same one twice running
-  { const J = [...Array(42)].map((_, n) => Dig.job ? Dig.job(n) : 'dig'), many = j => J.filter(x => x === j).length; ok(J.every((j, n) => !n || j !== J[n - 1]) && J[0] === 'dig' && new Set(J.slice(0, 3)).size === 3 && ['dig', 'clean', 'fit'].every(j => many(j) >= 12), 'dig: no two bones in a row are the same job, and the first three are all different (' + J.slice(0, 7).join(' ') + '; ' + ['dig', 'clean', 'fit'].map(j => j + ' ' + many(j)).join(', ') + ')'); }
-  const job = n => { const c = deep(); c.S.dig.o = 42; c.S.dig.n = n; return c; }, of = j => [...Array(42).keys()].filter(n => Dig.job(n) === j);
+  { const J = [...Array(126)].map((_, n) => Dig.job ? Dig.job(n) : 'dig'), many = j => J.filter(x => x === j).length; ok(J.every((j, n) => !n || j !== J[n - 1]) && J[0] === 'dig' && new Set(J.slice(0, 3)).size === 3 && ['dig', 'clean', 'fit'].every(j => many(j) === 42), 'dig: no two bones in a row are the same job, and the first three are all different (' + J.slice(0, 7).join(' ') + '; ' + ['dig', 'clean', 'fit'].map(j => j + ' ' + many(j)).join(', ') + ')'); }
+  const job = n => { const c = deep(); c.S.dig.o = 126; c.S.dig.n = n; return c; }, of = j => [...Array(126).keys()].filter(n => Dig.job(n) === j);
   // cleaning, by somebody who rubs back and forth at nine cells a second and needs a third of a second for a lump
   { const secs = [], taps = [], bad = [], w = G.clean.w; for (const n of of('clean')) { const c = job(n); let t = 0, tap = 0, x = 0, dir = 1; while (c.dig.dug() === n && t < 400) { const b = c.dig.block(); let k = 0; while (c.dig.found(k)) k++; const i = b.t.findIndex((v, i) => v >= Dig.LUMP && i >= k * 2 * w && i < (k + 1) * 2 * w); if (i >= 0) { c.dig.hit(i % w + 0.5, Math.floor(i / w) + 0.5); t += 0.35; tap++; continue; } x += dir * 0.45; if (x > w || x < 0) { dir = -dir; x = Math.max(0, Math.min(w, x)); } c.dig.brush(x, k * 2 + 1 + Math.sin(t * 3) * 0.5); c.dig.step(0.05); t += 0.05; } secs.push(Math.round(t)); taps.push(tap); }
     ok(secs.every(s => s > 25 && s < 80) && secs[secs.length - 1] > secs[0] && taps.every(x => x <= 45), 'dig: cleaning a bone is well under a minute and a half of rubbing, and the later ones are harder (seconds ' + secs + '; taps ' + taps + ')');
@@ -968,7 +978,7 @@ function longGame(perks, seed, days, gold) {   // gold: also cracks the gold vei
     const l = b.t.findIndex(v => v === Dig.LUMP), lx = l % w, ly = Math.floor(l / w); for (let i = 0; i < 300; i++) { c.dig.brush(lx + (i % 2 ? 2 : -1), ly + 0.5); c.dig.step(0.05); } ok(b.t[l] === Dig.LUMP, 'dig: rubbing never breaks a lump'); for (let i = 0; i < G.clean.hp[Dig.LUMP]; i++) c.dig.hit(lx + 0.5, ly + 0.5); ok(b.t[l] === 0, 'dig: ' + G.clean.hp[Dig.LUMP] + ' taps do');
     const n = of('clean').find(n => Dig.block(n).includes(Dig.BLAST)), g2 = job(n), b2 = g2.dig.block(), k = b2.t.indexOf(Dig.BLAST), was = b2.t.filter(Boolean).length; let bang = 0; g2.on(e => { if (e.k === 'bang') bang++; }); g2.dig.hit(k % w + 0.5, Math.floor(k / w) + 0.5); ok(bang >= 1 && was - b2.t.filter(Boolean).length >= 6, 'dig: a glowing lump blows everything round it clean'); }
   // fitting: every bone has pieces to turn, more of them later on; the wrong way round goes nowhere and costs nothing
-  { const t = of('fit').map(n => Dig.turns(n).filter(Boolean).length), c = job(2), T = c.dig.pieces(), k = T.findIndex(Boolean); ok(t.every((x, i) => x >= 2 && x <= 7 && (!i || x >= t[i - 1])) && t[t.length - 1] === 7, 'dig: pieces to turn, ' + t.join()); ok(c.dig.put(k) === false && c.dig.now().got === 0 && !c.dig.found(k), 'dig: a piece the wrong way round does not go in'); while (T[k]) c.dig.turn(k); ok(c.dig.put(k) === true && c.dig.now().got === 1 && c.dig.put(k) === false && !c.dig.turn(k), 'dig: the right way round it does, once'); }
+  { const t = of('fit').map(n => Dig.turns(n).filter(Boolean).length), c = job(2), T = c.dig.pieces(), k = T.findIndex(Boolean); ok(t.every((x, i) => x >= 2 && x <= 7 && (!i || x >= t[i - 1] || i === 14)) && t[14] > t[0] && t[13] === 7 && t[41] === 7, 'dig: pieces to turn, ' + t.join()); ok(c.dig.put(k) === false && c.dig.now().got === 0 && !c.dig.found(k), 'dig: a piece the wrong way round does not go in'); while (T[k]) c.dig.turn(k); ok(c.dig.put(k) === true && c.dig.now().got === 1 && c.dig.put(k) === false && !c.dig.turn(k), 'dig: the right way round it does, once'); }
   // each job is saved piece by piece, and a bone begun with the digger, before there were other jobs, ends with it
   { const c = job(1), w = G.clean.w; for (let k = 0; k < 900 && c.dig.now().got < 3; k++) { const b = c.dig.block(), i = b.t.findIndex(v => v >= Dig.LUMP); if (i >= 0) c.dig.hit(i % w + 0.5, Math.floor(i / w) + 0.5); else { const j = b.t.findIndex(v => v); c.dig.brush(j % w + (k % 2 ? 1.5 : -0.5), Math.floor(j / w) + 0.5); c.dig.step(0.1); } } const o = MLCore.create(save(c)); ok(c.dig.now().got >= 3 && o.dig.now().job === 'clean' && o.dig.now().got === c.dig.now().got && o.dig.block().t.slice(0, 2 * w).every(v => !v) && unearth(o) === 1, 'dig: a bone half cleaned is still half clean after a reload');
     const f = job(2); [0, 1, 2].forEach(k => { while (f.dig.pieces()[k]) f.dig.turn(k); f.dig.put(k); }); const f2 = MLCore.create(save(f)); ok(f2.dig.now().job === 'fit' && f2.dig.now().got === 3 && f2.dig.found(2) && !f2.dig.found(3) && unearth(f2) === 1, 'dig: and one half together stays half together');
@@ -976,7 +986,7 @@ function longGame(perks, seed, days, gold) {   // gold: also cracks the gold vei
 
   // the save: half a bone is still half a bone, and nonsense reads as not begun
   { const c = deep(), s = c.dig.site(); c.dig.go(s.bits[2][0], s.bits[2][1]); drive(c); const o = MLCore.create(save(c)); ok(c.dig.now().got >= 1 && o.dig.now().got === c.dig.now().got && JSON.stringify(o.S.dig) === JSON.stringify(c.S.dig) && o.dig.tile(o.S.dig.x, o.S.dig.y) === Dig.OPEN, 'dig: tunnels, pieces and the digger are where you left them');
-    const bad = [null, 5, 'x', [], {}, { t: 'a' }, { t: NaN, n: 9 }].map(d => MLCore.create({ v: 2, dig: d }).S.dig), odd = MLCore.create({ v: 2, dig: { t: 1e12, o: 1e9, n: -4, c: [1e9, 'x'], b: 1e9, x: 99, y: 99 } }); ok(bad.every(d => d === null) && odd.S.dig.o === 42 && odd.S.dig.n === 0 && odd.S.dig.b === 0 && odd.dig.site() && odd.dig.tile(odd.S.dig.x, odd.S.dig.y) === Dig.OPEN, 'dig: a broken one is mended or not begun'); }
+    const bad = [null, 5, 'x', [], {}, { t: 'a' }, { t: NaN, n: 9 }].map(d => MLCore.create({ v: 2, dig: d }).S.dig), odd = MLCore.create({ v: 2, dig: { t: 1e12, o: 1e9, n: -4, c: [1e9, 'x'], b: 1e9, x: 99, y: 99 } }); ok(bad.every(d => d === null) && odd.S.dig.o === 126 && odd.S.dig.n === 0 && odd.S.dig.b === 0 && odd.dig.site() && odd.dig.tile(odd.S.dig.x, odd.S.dig.y) === Dig.OPEN, 'dig: a broken one is mended or not begun'); }
 
   // a mine with every shaft built sells for a quarter more, for good
   { const c = fresh(); c.S.cash = 1e300; c.openMine(1); c.S.cash = 1e200; const M = c.S.mines[0], ev = []; c.on(e => { if (e.k === 'full') ev.push(e.m); });
@@ -1076,13 +1086,15 @@ function longGame(perks, seed, days, gold) {   // gold: also cracks the gold vei
       const like = (a, b) => { let most = 0; const ox = Math.round((a.w - b.w) / 2), oy = Math.round((a.h - b.h) / 2); for (let dy = oy - 6; dy <= oy + 6; dy += 2) for (let dx = ox - 6; dx <= ox + 6; dx += 2) { let both = 0; for (let y = Math.max(0, -dy); y < b.h && y + dy < a.h; y++) for (let x = Math.max(0, -dx); x < b.w && x + dx < a.w; x++) both += b.a[y * b.w + x] & a.a[(y + dy) * a.w + x + dx]; most = Math.max(most, both / (a.m + b.m - both)); } return most; };
       const alike = P => { const out = []; let top = 0; P.forEach((s, k) => { for (let q = 0; q < 4; q++, s = turned(s)) for (let j = k; j < P.length; j++) if (j > k || q) { const u = like(s, P[j]); top = Math.max(top, u); if (u >= SAME) out.push(k + ' and ' + j + (q ? ' turned ' + q : '')); } }); return { out, top }; };
       const sets = of('fit').map(n => { const solid = flat(n); return [n, cut(solid, Dig.cuts(n, solid))]; }), found = sets.map(([n, P]) => [n, alike(P)]), same = found.filter(f => f[1].out.length).map(f => G.list[Dig.creature(f[0])].id + ' ' + G.list[Dig.creature(f[0])].bones[f[0] % G.parts] + ': ' + f[1].out.join(', '));
-      ok(sets.length === 14 && sets.every(([, P]) => P.length === G.bits && P.every(s => s.m > 60)), 'fitting: 14 bones, each in seven pieces');
+      ok(sets.length === 42 && sets.every(([, P]) => P.length === G.bits && P.every(s => s.m > 60)), 'fitting: 42 bones, each in seven pieces');
       ok(!same.length, 'fitting: no piece can stand in for another, the likest two are ' + Math.round(Math.max(...found.map(f => f[1].top)) * 100) + '% the same' + (same.length ? ', but these look alike: ' + same.join('; ') : ''));
       // and the comparison does find them: a plain bar cut straight into seven is seven times the same piece
       const bar = i => Math.floor(i / W) > 60 && Math.floor(i / W) < 90 && i % W >= 20 && i % W < 300, straight = [1, 2, 3, 4, 5, 6].map((_, i) => ({ k: i, x: 0, y: 0, u: 1, v: 0, tooth: 1e-6, phase: 0, at: -140 + 40 * (i + 1) })); ok(alike(cut(bar, straight)).out.length >= 21, 'fitting: look-alikes are found where there are some');
     }
     const none = [...new Set(say)].filter(s => s && s !== 'Finished' && !ES[s]); ok(!none.length, 'Spanish for every line of the screen and the dig' + (none.length ? ', not: ' + none.slice(0, 4).join(' | ') : '')); }
 
+  // on touch the piece floats above the finger: let go with either of them on the place, it goes in
+  ok(/far = Math\.min\(Math\.hypot\(dx, dy\), Math\.hypot\(dx, dy \+ lift\)\)/.test(rd('js/digjobs.js')) && /drop\(a\.k, a\.x, a\.y, a\.lift\)/.test(rd('js/digjobs.js')), 'fitting: a piece goes in when it, or the finger under it, is on its place');
   // the page: in the right order, the dig above the ad breaks, and ways in
   ok(/function other\(e\) \{ return down && e\.pointerId !== finger; \}/.test(v) && (v.match(/other\(e\)/g) || []).length === 4, 'the dig follows one finger at a time: down, move and up all ask whose it is');
   { const pos = f => h.indexOf('<script src="js/' + f + '.js">'); ok(pos('data') > 0 && pos('dig') > pos('data') && pos('dig') < pos('core') && pos('bones') > pos('art') && pos('digjobs') > pos('bones') && pos('digjobs') > pos('audio') && pos('digview') > pos('digjobs') && pos('digview') > pos('bones') && pos('digview') > pos('audio') && pos('digview') < pos('game'), 'dig: the page loads it');

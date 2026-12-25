@@ -190,7 +190,7 @@
   var bodyTouch = false;
 
   // ---------------------------------------------------------------- the dig, on its own screen (digview.js)
-  var dv = MLDigView({ core: function () { return core; }, sharp: function () { return gfx() === 'low' ? 1.25 : 2; }, L: L, calm: calm, save: function () { save(); }, cine: cine,
+  var dv = MLDigView({ core: function () { return core; }, money: money, sharp: function () { return gfx() === 'low' ? 1.25 : 2; }, L: L, calm: calm, save: function () { save(); }, cine: cine,
     party: function (n, x, y) { party(n, x, y, true); }, closed: function () { tq.forEach(function (x) { x.at = Date.now(); }); if (!tBusy) nextToast(); updateHud(true); } });
 
   // ---------------------------------------------------------------- core events → juice
@@ -298,6 +298,7 @@
         if (e.m === m) cine(L('Every shaft built'), L(D.MINES[e.m].name), L('+{p}% here and +{q}% in every other mine, for good. Cashing in keeps it.', FULLP), { flash: true, sec: 3 });
         break;
       case 'digNew': toast(L('Old bones under the mine!'), L('Tap the bone line up here to dig them up.'), 'gold'); updateHud(true); break;
+      case 'digMore': if (e.first) { toast(L(e.first > 1 ? 'Something sparkles under the mine!' : 'Something shines under the mine!'), L(e.first > 1 ? 'Bones of crystal. Tap the bone line up here.' : 'Bones of gold. Tap the bone line up here.'), 'gold'); updateHud(true); } break;
       case 'tower':
         var big = core.towerAdd(e.L) > D.TOWER.per;
         AU.play('build'); AU.play('milestone'); buzz(50); kick(big ? 0.9 : 0.6); party(big ? 220 : 120, null, null, true);
@@ -702,9 +703,9 @@
   }
   // The way into the dig (dig.js, digview.js): the cave with the skeleton as far as it stands, and what waits there.
   function drawCave(i) {
-    var y0 = i * ROW, x = 130, w = 416, h = 140, y = y0 + 14, b = core.dig.now(), n = core.dig.left();
+    var y0 = i * ROW, x = 130, w = 416, h = 140, y = y0 + 14, b = core.dig.now(), n = core.dig.left(), rd = core.dig.round();
     dv.cave(g, x, y, w, h, tNow);
-    A.text(g, L('THE DIG'), x + 14, y + 18, 17, '#ffe14a', 'left'); A.text(g, core.dig.dug() + '/' + core.dig.all, x + w - 14, y + 18, 15, '#fff', 'right');
+    A.text(g, L('THE DIG'), x + 14, y + 18, 17, '#ffe14a', 'left'); A.text(g, rd.n + '/' + rd.of, x + w - 14, y + 18, 15, ['#fff', '#ffcf33', '#aef1ff'][rd.k], 'right');
     if (b) { var pu = calm() ? 0 : Math.sin(tNow * 4) * 2; A.button(g, x + w / 2 - 88, y + h - 26 + pu, 176, 34, 'up'); A.text(g, '🦴 ' + (n > 1 ? L('{n} bones waiting', { n: n }) : L('A bone is waiting')), x + w / 2, y + h - 9 + pu, 15, '#fff'); }
     addHit(x, y, w, h + 14, openDig, 2);
   }
@@ -1476,7 +1477,7 @@
     var item = function (id, ic, name, line, hot) { return '<button class="mi' + (hot ? ' hot' : '') + '" data-mi="' + id + '"><span class="ci">' + ic + '</span><span class="cn"><b>' + esc(name) + '</b><span>' + esc(line) + '</span></span></button>'; };
     var jd = core.jobs.today(), html = '<div class="menu">' +
       (core.jobs.ready() ? item('jobs', '📋', L("Today's jobs") + ' · ' + jd.filter(function (j) { return j.d; }).length + '/' + jd.length, core.jobs.kept() ? core.jobs.keptTx() : L('Three small jobs, each with a prize')) : '') +
-      (S().dig ? item('dig', '🦴', L('The dig') + ' · ' + core.dig.dug() + '/' + core.dig.all, core.dig.left() > 1 ? L('{n} bones waiting', { n: core.dig.left() }) : core.dig.left() ? L('A bone is waiting') : L('Every bone: +{p}% on every sale, for good', { p: Math.round(D.DIG.per * 100) })) : '') +
+      (S().dig ? item('dig', '🦴', L('The dig') + ' · ' + core.dig.round().n + '/' + core.dig.round().of, core.dig.left() > 1 ? L('{n} bones waiting', { n: core.dig.left() }) : core.dig.left() ? L('A bone is waiting') : L('Every bone: +{p}% on every sale, for good', { p: Math.round(D.DIG.rounds[core.dig.round().k].per * 100) })) : '') +
       item('stars', '⭐', L('Stars') + ' · ' + T.fmt(S().stars), can ? L('Cash in: +{n} Stars, income x{x}', { n: T.fmt(core.starsFor()), x: multTx(core.starGainMult()) }) : L('Each Star: +{p}% income for good', { p: Math.round(core.starVal() * 100) }), ready) +
       item('troph', '🏆', L('Trophies') + ' · ' + nt + '/' + D.TROPHIES.length, L('For things you do: income for good, or money')) +
       item('mines', '🗺️', L('Mines'), L('{n} of {t} open', { n: S().mines.filter(function (M) { return M.open; }).length, t: D.MINES.length })) +
@@ -1705,7 +1706,7 @@
     var gp = goalPay(gl); q('#grw').textContent = gp; q('#grw').hidden = !gp;
     if (welcoming) core.youFirst();                        // the Foreman's minute starts when the card closes
     // the second line: whichever matters now, never more than one (secondLine)
-    var had = !!second, what = second = (!digSeen && secondLine() === 'dig' ? '' : starLine()) || secondLine(), b2 = what === 'dig' && core.dig.now(), l2 = b2 ? L('The dig: {b}', { b: L(D.DIG.list[b2.c].bones[b2.part]) }) + '|' + b2.got + '/' + b2.of : what === 'star' ? L('Cash in for Stars') + '|x' + multTx(core.starGainMult()) : '';
+    var had = !!second, what = second = (!digSeen && secondLine() === 'dig' ? '' : starLine()) || secondLine(), b2 = what === 'dig' && core.dig.now(), l2 = b2 ? L('The dig: {b}', { b: dv.of(b2.round, D.DIG.list[b2.c].bones[b2.part]) }) + '|' + b2.got + '/' + b2.of : what === 'star' ? L('Cash in for Stars') + '|x' + multTx(core.starGainMult()) : '';
     if (l2 !== gTwoK) { gTwoK = l2; q('#gTwo').hidden = !l2; l2 = l2.split('|'); q('#gTwo').innerHTML = (what === 'star' ? '⭐' : '🦴') + ' <span>' + esc(l2[0]) + '</span><b>' + esc(l2[1] || '') + '</b>'; }
     TycoonJobs.line(jobLn, core.jobs, what !== 'job');
     if (had !== !!second) resize();
