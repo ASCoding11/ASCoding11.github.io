@@ -734,3 +734,5 @@ Gelatin
 Xanthan gum
 Guar gum
 Sticky rice
+White glue|PVA
+zipper|zip

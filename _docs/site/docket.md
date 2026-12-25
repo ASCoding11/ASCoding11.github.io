@@ -5,7 +5,7 @@
 Docket, a study planner for Canvas students (plain JavaScript, no backend; everything is saved in the student's
 browser). It imports assignments three ways: a bookmarklet that reads the Canvas API from the student's logged-in
 Canvas tab and hands the data to Docket in the URL hash (its source is the `bmSrc` block in the page), the Canvas
-calendar feed / any `.ics` or Google Calendar `.zip` export, or pasted text from a Canvas assignments page. It
+calendar feed / any `.ics` or Google Calendar `.zip` export, or pasted text: a Canvas assignments page, or the student's own list. It
 estimates time and difficulty per assignment, then schedules study sessions around calendar events and the student's
 activities. Once there are tasks the page drops its intro and leads with the plan (`body.in-use`). An imported
 assignment is matched to one that's already there by id, else by title and due time (`findSame`), so the bookmark,
@@ -36,3 +36,16 @@ like those on a phone upright and sideways.
 **Motion (December 2026):** the session pop-up and the messages at the bottom come in with a fade and small rise (0.2 s,
 `@starting-style`, styles only) and leave at once. Off with reduced motion; a browser without `@starting-style` just
 shows them.
+
+**Pasting your own list.** `parsePaste` first tries `parseOwnList`: one piece of work per line, or a day heading with
+the work under it. It reads calendar dates and day words (today, tomorrow, Friday, "next Friday" = that day in the week
+after this one; weeks start on Monday). "Sat" and "Sun" only count after "due", "by" or "on", so an SAT prep line isn't
+given a date. A line with no date is never dropped quietly: it goes in `skipped` and the preview names it. Text with
+signs of a Canvas or Classroom page (`PAGE_LINE`: points, "available until", "posted", `|`) skips this and goes to the
+Canvas reader, which must keep giving the same titles and dates as before. Saved items are the same as other pasted
+ones (`ext: 'paste-…'`), so pasting a list twice doesn't add it twice.
+
+**Times that look wrong are said out loud.** An activity or study hours that end before they start still run past
+midnight, as before, but the message after adding says so ("it runs until 5pm the next day") and the hours table shows
+"the next day" under the end time as soon as it's changed (`nextDay`; the table isn't redrawn while the cursor is in
+it). A task added with a due date that has gone by says it counts as overdue.

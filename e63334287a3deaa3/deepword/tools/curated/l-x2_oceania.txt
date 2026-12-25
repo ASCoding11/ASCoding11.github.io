@@ -140,7 +140,7 @@ Kangaroo Island
 Tiwi Islands
 Rottnest Island
 Great Barrier Island
-Waiheke Island
+Waiheke Island|waiheke
 Federated States of Micronesia|FSM
 Western New Guinea|West New Guinea|Irian Jaya
 Pagan Island|Pagan

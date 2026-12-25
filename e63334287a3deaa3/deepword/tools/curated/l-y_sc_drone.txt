@@ -48,12 +48,12 @@ deliver a proposal ring
 
 
 [add]
-Deliver pizza
+Deliver pizza|pizza delivery
 Deliver prescriptions
 Deliver burritos
 Deliver donuts
 Deliver lunch
-Deliver supplies
+Deliver supplies|carry supplies
 Deliver aid|humanitarian aid
 Drop seeds|seed bombs|seed balls
 Drop fish into lakes|stock fish
@@ -178,7 +178,7 @@ Carry antivenom
 Carry a test kit|covid tests
 Carry lab samples
 Carry bandages
-Carry a life jacket
+Carry a life jacket|drop life jackets
 Carry a phone charger|charger
 Carry a battery pack
 Carry a satellite phone
@@ -302,7 +302,7 @@ Bring you slippers
 Bring a towel
 Bring the mail
 Hold a phone for a video call
-Record your soccer game
+Record your soccer game|record
 Record a dance video|tiktok video
 Film a skateboard trick
 Film a basketball game
@@ -676,7 +676,7 @@ Check on horses
 Check on sheep
 Check on a beaver dam
 Check on a garden
-Check the weather
+Check the weather|weather research
 Check the snow
 Check the surf|surf report
 Check the traffic|traffic report
@@ -695,3 +695,13 @@ Inspect a stadium roof
 Inspect a church steeple
 Inspect a castle wall
 Inspect a monument
+video|film videos
+map land|map|survey land|mapping
+spy|surveillance
+film a wedding|film weddings
+race|racing
+help police|police chases
+watch traffic|monitor traffic
+blood for a hospital|carry blood
+mail|deliver mail
+news|news reporting

@@ -27,6 +27,7 @@ Carrion beetle
 Crappie
 Pygmy hippo
 Scottish terrier
+puppy
 
 [gem]
 Mudskipper

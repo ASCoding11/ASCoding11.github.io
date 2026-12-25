@@ -35,6 +35,7 @@ sweetarts
 laffy taffy
 tootsie pops
 --- 30
+Mars bar
 
 [gem]
 candy pumpkins
@@ -199,3 +200,8 @@ godiva gold ballotin
 
 [add]
 Heath bar|heath
+Mars bar|mars
+reese's|peanut butter cups|peanut butter cup
+candy pumpkins|pumpkins
+vampire fangs|fangs|vampire teeth
+gummy eyeballs|eyeballs

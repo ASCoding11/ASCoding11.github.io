@@ -26,6 +26,10 @@ Desert locust
 Mormon cricket
 Blue dasher
 Jerusalem cricket
+Butterfly
+Moth
+Mosquito
+Crane fly
 
 [gem]
 Weta
@@ -107,3 +111,17 @@ quince treehopper
 aspen treehopper
 grey planthopper
 eight lined leafhopper
+
+[add]
+Crane fly|daddy long legs|daddy longlegs
+Mosquito
+Butterfly
+Moth
+Lacewing
+Mayfly
+Cicada
+Water boatman
+Pond skater
+Caddisfly|caddis fly
+Stonefly
+Dobsonfly

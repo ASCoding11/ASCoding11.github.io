@@ -52,3 +52,7 @@ dirk van der ven
 adil ramzi
 christian gyan
 tobias levels
+
+[add]
+Stefan de Vrij|de vrij
+Louis van Gaal|van gaal

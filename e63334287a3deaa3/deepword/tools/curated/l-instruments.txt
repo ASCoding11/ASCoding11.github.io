@@ -1386,6 +1386,7 @@ bugle|bugl|bugal
 English horn|inglish horn
 erhu|ehru|eruh
 bouzouki|bazouki
+guitar|twelve string
 [drop]
 # Words for kinds of instrument, gear, sounds and stray things the data picked up: not an instrument.
 phonograph

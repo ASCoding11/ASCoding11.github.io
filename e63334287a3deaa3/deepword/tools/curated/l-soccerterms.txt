@@ -215,8 +215,6 @@ magic sponge
 sweeper keeper
 cruyff turn
 
-[deep]
-
 [add]
 # plural spellings that belong to the singular answer
 slider|sliders
@@ -1998,3 +1996,4 @@ Frauen-Bundesliga
 Première Ligue
 Damallsvenskan
 NWSL Challenge Cup
+penalty|penno

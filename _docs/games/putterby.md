@@ -107,6 +107,7 @@ in the way. With it off you get the old arrow and seven dots.
 
 **Pass and play** (`G.mode` `local`): 2 to 4 players on one device; each finishes the hole, then hands over (`turn`,
 `takeTurn`), with one shared card between holes. It keeps no records and sends no stats.
+`turn` closes the card (`G.cardOpen`) as it puts up the next player's name: `canAim` refuses while a card is open.
 
 **A hole in one** gets its own banner, tune, three rounds of confetti and a turn round the flag; the end of a solo
 round counts birdies, pars and bogeys (`tally`). **Daily hole:** `dailyHole(YYYYMMDD)` builds a straight 2 m lane of
@@ -156,3 +157,7 @@ only a picture beside the ball while it is your turn (there is none without one)
 ball and the aim line; a flag keeps the hole's number. `locker.js` hooks in through `PuttLooks.LOOK` in
 `index.html`. Online, a ball and its trail travel as `lk` (24 characters at most) in your own player node, and are
 left out when nothing is worn; only someone who has the Locker draws other people's.
+
+**Spanish**: the page is in English and Spanish (`../lang.js`, words in `es.js`). Text built in code that the page
+translator can't match whole (the power text, the two `confirm()` boxes, "Player 2", "(you)") goes through `LT`, short for
+`BackRoomLang.t`. Player names carry `data-noi18n`. Hole names stay in English.

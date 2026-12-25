@@ -506,11 +506,11 @@ Curdled milk
 Clotted milk
 Skimmed milk
 Semi skimmed milk|semi-skimmed
-Red top milk
-Blue top milk
-Green top milk
+Red top milk|red top
+Blue top milk|blue top
+Green top milk|green top
 Silver top
-Gold top milk
+Gold top milk|gold top
 Breakfast milk
 Channel Islands milk
 Guernsey milk
@@ -527,7 +527,7 @@ Skim
 Nonfat milk
 Lowfat milk
 Full cream milk
-Full fat milk
+Full fat milk|full fat
 Lite milk
 Light milk
 Zero fat milk
@@ -670,6 +670,11 @@ Alula
 A2 Platinum
 Bubs
 Oli6
+Sterilised milk|sterilised|sterilized milk
+cow milk|cow
+shelf-stable milk|uht
+pasteurized milk|Pasteurised milk|pasteurised
+Channel Island milk|channel island
 
 [drop]
 arabic clotted cream

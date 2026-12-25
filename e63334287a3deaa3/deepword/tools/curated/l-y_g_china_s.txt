@@ -47,3 +47,10 @@ Rainbow Mountains
 
 [drop]
 harbourfront landmark
+
+[add]
+Grand Canal
+Zhujiajiao
+Fenghuang|Fenghuang Ancient Town
+Chengdu Panda Base|pandas|Panda base
+Longsheng Rice Terraces|rice terraces

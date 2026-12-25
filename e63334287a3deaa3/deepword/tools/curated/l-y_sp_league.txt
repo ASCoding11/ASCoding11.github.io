@@ -99,7 +99,7 @@ USA Lacrosse
 Hockey Canada
 Canada Soccer
 The FA|football association
-Rugby Football Union
+Rugby Football Union|RFU
 England and Wales Cricket Board|ecb
 BCCI
 Cricket Australia
@@ -249,7 +249,7 @@ Major Arena Soccer League
 MISL|major indoor soccer league
 OFC|oceania football confederation
 Asian Football Confederation
-Rugby Football League
+Rugby Football League|RFL
 Championship rugby league|rfl championship
 Pro D2
 Japan Rugby League One
@@ -448,3 +448,7 @@ US Squash
 USA Racquetball
 Women's Sports Foundation
 Southwest Division
+MCC|Marylebone Cricket Club
+Sport England
+LTA|Lawn Tennis Association
+Big Bash League|Big Bash

@@ -35,6 +35,11 @@ A day off
 A clean house
 Blanket
 --- 30
+Pajamas
+Sweater
+Vacation
+Gift basket
+slippers
 
 [lure]
 Tulips
@@ -48,3 +53,25 @@ Orchid
 Handprint art
 Birthstone ring
 Coupon book
+
+[add]
+Wine|bottle of wine
+Gin|bottle of gin
+Champagne|bottle of champagne
+Prosecco|bottle of prosecco
+Afternoon tea
+Hot water bottle
+Cushion|cushions
+Bath set|pamper set|toiletries|smellies
+Pajamas|pyjamas|pjs
+Robe|dressing gown
+Picture|photo frame
+Money|voucher|gift voucher|vouchers
+Sweater|jumper
+Dinner|meal out
+Vacation|holiday
+Teddy bear|teddy
+Cookies|biscuits
+Chocolate|sweets
+Gift basket|hamper|pamper hamper
+A day off|lie in|lie in bed|sleep in

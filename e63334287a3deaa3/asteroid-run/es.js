@@ -10,7 +10,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Back in!': '¡De vuelta!', '◆{n} spent': '◆{n} gastados',
   // menu
   'Run the tunnels at full speed. Jump the holes, or step onto a wall and the whole tunnel turns with you.': 'Corre por los túneles a toda velocidad. Salta los agujeros o súbete a una pared y todo el túnel gira contigo.',
-  'Level map': 'Mapa de niveles', '{a} of {b} cleared': '{a} de {b} superados', 'Endless': 'Infinito', 'best {d}': 'récord {d}', 'Daily run': 'Carrera del día', 'same tunnel for all': 'el mismo túnel para todos',
+  'Level map': 'Mapa de niveles', '{a} of {b} cleared': '{a} de {b} superados', 'Endless': 'Infinito', 'best {d}': 'récord {d}', 'today {d}': 'hoy {d}', 'Daily run': 'Carrera del día', 'same tunnel for all': 'el mismo túnel para todos',
   'all cleared: replay any level': 'todo superado: repite cualquier nivel', 'of': 'de', 'levels ·': 'niveles ·', 'to spend · best': 'para gastar · récord',
   'Runner': 'Corredor', 'Pick a runner': 'Elige un corredor', 'Trail': 'Estela', 'Pick a trail': 'Elige una estela', 'Settings and help': 'Configuración y ayuda',
   'Sound volume': 'Volumen', 'Graphics': 'Gráficos', 'Fast': 'Rápidos', 'Sharp': 'Nítidos', 'Jump': 'Saltar', 'Hold for higher': 'Mantén para más alto', 'Always full': 'Siempre completo',

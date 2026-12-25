@@ -21,10 +21,10 @@
   'use strict';
   const MO = window.MO, W = MO.weapon = { reloading: false, nades: 2, stowK: 0, inspT: 0, spread: 0.03, flashOnGun: 0.3, scopeK: 0, swayP: 0, swayY: 0, breath: 1, holding: false, gasping: false };      // flashOnGun: fx.js F.forGun; scopeK: how far into the scope view (0-1); sway: the scope's drift, added to the view (player.js)
   /* kick: how hard a shot moves the view, vk: how hard it moves the gun in the hands (both 1.3 times what they were until
-     December 2026: the guns felt too tame); zoom: how many times nearer things look aimed (0: the usual, about 1.4 times
+     December 2026: the guns felt too tame), hk: the same in the campaign, where the gun has one (Warzone keeps vk); zoom: how many times nearer things look aimed (0: the usual, about 1.4 times
      at the default field of view; the M1 rifle is for distance, so it brings things twice as near) */
   const GUNS = [
-    { name: 'M1A1 THOMPSON', mag: 30, reserve: 150, cap: 210, rpm: 700, auto: true, dmg: 26, far: 0.75, hip: 0.028, ads: 0.0045, heatHip: 0.024, heatAds: 0.009, heat: 0.16, kick: 1.3, vk: 1.3, pitch: 1, rEmpty: 2.72, rFull: 2.1, pouch: 20, smoke: 0.045,
+    { name: 'M1A1 THOMPSON', mag: 30, reserve: 150, cap: 210, rpm: 700, auto: true, dmg: 26, far: 0.75, hip: 0.028, ads: 0.0045, heatHip: 0.024, heatAds: 0.009, heat: 0.16, kick: 1.3, vk: 1.3, hk: 2.2, pitch: 1, rEmpty: 2.72, rFull: 2.1, pouch: 20, smoke: 0.045,
       pose: { p: [0.1, -0.065, -0.30], r: [0, 0.1, -0.05] } },      // held higher and closer, a little turned in, so the gun and hands fill the lower right (until December 2026: p [0.105, -0.082, -0.37], r [0.05, 0.07, -0.10])
     { name: 'M1 RIFLE', mag: 8, reserve: 48, cap: 96, rpm: 300, auto: false, dmg: 85, far: 1, hip: 0.02, ads: 0.0012, heatHip: 0.03, heatAds: 0.004, heat: 0.3, kick: 2.86, vk: 4.42, pitch: 1.04, rEmpty: 2.45, rFull: 2.45, pouch: 8, smoke: 0.11, clip: true, sound: 'shot_rifle', act: 'action', zoom: 2, line: true,      // line: aimed, you look through its own sights, the tip of the front post where the round goes (24 December 2026, the owner's wish; the others stand lower); (the same .30-06 round as the M1903, so the same report, and its action cycling; until December 2026 the Thompson's shot played lower)
       pose: { p: [0.1, -0.064, -0.25], r: [0, 0.1, -0.05] } },      // (until December 2026: p [0.108, -0.09, -0.3], r [0.05, 0.07, -0.10])
@@ -126,16 +126,26 @@
     loadout(missionGuns());
     // a faint fill that only the gun's camera sees, so the hands and receiver keep their form in the dark
     const fill = new THREE.PointLight(new THREE.Color(0.78, 0.8, 0.88), 1.25, 3, 1.2); fill.position.set(-0.25, 0.3, 0.15); fill.layers.set(1); MO.R.camera.add(fill);
-    // muzzle flash: crossed quads with a star drawn in the shader, a new seed every shot
-    flashMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, uniforms: { uSeed: { value: 0 }, uA: { value: 0 } },
+    /* muzzle flash, new every shot (uSeed): tongues of burning gas of uneven length and width round a small white-hot core, facing you, and a
+       ragged flame thrown forward out of the muzzle, seen from the side. White-hot in the middle, orange at the ragged edges. (Until 25 December
+       2026 a round yellow glow, much the same for every shot, that covered what you shot at.) */
+    const U = { uSeed: { value: 0 }, uA: { value: 0 } }, burn = (main) => new THREE.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, uniforms: U,
       vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
       fragmentShader: `precision highp float; varying vec2 vUv; uniform float uSeed, uA;
-        void main(){ vec2 q = vUv - 0.5; float d = length(q) * 2.0, an = atan(q.y, q.x);
-          float star = pow(abs(sin(an * 2.5 + uSeed * 6.0)), 3.0) * 0.6 + pow(abs(sin(an * 3.5 + uSeed * 17.0)), 6.0) * 0.5;
-          float a = pow(max(0.0, 1.0 - d), 1.4) * (0.35 + star) + pow(max(0.0, 1.0 - d * 2.4), 2.0) * 2.5;
-          gl_FragColor = vec4(vec3(5.0, 2.9, 1.0) * a * uA, 1.0); }` });
-    flash = new THREE.Group(); const fg = new THREE.PlaneGeometry(0.3, 0.3);
-    for (let i = 0; i < 3; i++) { const m = new THREE.Mesh(fg, flashMat); m.layers.set(1); m.renderOrder = 30; m.frustumCulled = false; if (i === 1) { m.rotation.y = Math.PI / 2; m.scale.set(1.5, 0.6, 1); m.position.z = -0.1; } if (i === 2) { m.rotation.x = Math.PI / 2; m.scale.set(0.6, 1.5, 1); m.position.z = -0.1; } flash.add(m); }
+        float h(float n){ return fract(sin(n * 91.7 + uSeed * 311.7) * 43758.5); }
+        float n1(float x){ float i = floor(x), f = fract(x); return mix(h(i), h(i + 1.0), f * f * (3.0 - 2.0 * f)); }
+        vec3 heat(float a){ return mix(vec3(2.6, 0.75, 0.12), vec3(6.0, 4.3, 2.1), smoothstep(0.25, 1.0, a)) * a; }
+        void main(){ float a = 0.0; ${main} gl_FragColor = vec4(heat(min(a, 1.4)) * uA, 1.0); }` });
+    flashMat = burn(`vec2 q = (vUv - 0.5) * 2.0; float d = length(q);
+          for (int i = 0; i < 6; i++) { float k = float(i), an = (k + 0.85 * h(k + 1.0)) * 1.0472, ln = 0.3 + 0.68 * h(k + 11.0) * h(k + 17.0) + 0.12 * h(k + 19.0), wd = 0.09 + 0.12 * h(k + 23.0);
+            vec2 e = vec2(cos(an), sin(an)); float x = dot(q, e) / ln, y = dot(q, vec2(-e.y, e.x)) + 0.05 * (n1(x * 7.0 + k * 9.0) - 0.5);
+            float w = wd * (0.35 + 1.5 * x) * (1.0 - x) + 1e-4; a += step(0.0, x) * step(x, 1.0) * smoothstep(w, w * 0.15, abs(y)) * (1.0 - x) * 0.95; }
+          a = a * smoothstep(1.0, 0.8, d) + 1.3 * exp(-d * d * 42.0) + 0.16 * exp(-d * d * 7.0) * smoothstep(1.0, 0.6, d);`);
+    const side = burn(`float x = vUv.x, y = (vUv.y - 0.5) * 2.0 + 0.5 * x * (n1(x * 9.0 + 40.0) - 0.5), ln = 0.45 + 0.55 * h(61.0); x /= ln;
+          float w = (0.16 + 1.5 * x) * (1.0 - x) * (0.75 + 0.5 * n1(vUv.x * 14.0 + 71.0)) + 1e-4;
+          a = step(x, 1.0) * smoothstep(w, w * 0.1, abs(y)) * pow(max(0.0, 1.0 - x), 0.8) * smoothstep(0.0, 0.04, x);`);
+    flash = new THREE.Group(); const fwd = new THREE.PlaneGeometry(0.34, 0.15).translate(0.17, 0, 0).rotateY(Math.PI / 2);      // (fwd: along the barrel, from the muzzle on)
+    [[new THREE.PlaneGeometry(0.3, 0.3), flashMat], [fwd, side], [fwd.clone().rotateZ(Math.PI / 2), side]].forEach((q) => { const m = new THREE.Mesh(q[0], q[1]); m.layers.set(1); m.renderOrder = 30; m.frustumCulled = false; flash.add(m); });
     flash.visible = false;
     // the scope's view (SCOPE_FS, below): a full-screen square drawn by the gun's camera, over the world and before the HUD
     scopeMat = new THREE.ShaderMaterial({ transparent: true, depthTest: false, depthWrite: false, blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.DstColorFactor, blendDst: THREE.ZeroFactor,
@@ -187,6 +197,7 @@
   W.addAmmo = () => { LO.forEach((i) => { ST[i].reserve = Math.min(GUNS[i].cap, ST[i].reserve + GUNS[i].pouch); }); };
   W.needsAmmo = () => LO.some((i) => ST[i].reserve < GUNS[i].cap);
   /* a supply point: both guns back to what you set out with, and two grenades; false if nothing was short */
+  W.ready = () => LO.every((i) => ST[i].ammo >= GUNS[i].mag * 0.6 && ST[i].reserve >= GUNS[i].reserve * 0.6);      // loaded, with most of what a restock gives (a mission's pause ends early for a man who needs no more of it: bridge.js)
   W.restock = () => { let did = false; LO.forEach((i) => { if (ST[i].reserve < GUNS[i].reserve) { ST[i].reserve = GUNS[i].reserve; did = true; } }); if (W.nades < 2) { W.nades = 2; did = true; } return did; };
   /* both guns full, and two grenades: what coming back in at a checkpoint gives (mission 3's, after the blast) */
   W.refill = () => { LO.forEach((i) => { const s = ST[i]; s.ammo = Math.max(s.ammo, GUNS[i].mag); s.reserve = Math.max(s.reserve, GUNS[i].reserve); s.open = false; }); W.nades = Math.max(W.nades, 2); if (W.reloading) { W.reloading = false; rl = null; } };
@@ -237,15 +248,15 @@
       A && A.play(sn, { x: hit.x, y: hit.y, z: hit.z, vol: 0.7 }); if (tag === 'stone' || tag === 'metal') { if (Math.random() < 0.18) A && A.play('ricochet', { x: hit.x, y: hit.y, z: hit.z, vol: 0.5 }); } }
     // feel: sound, flash, light, brass, recoil
     A && A.play(G.sound || 'shot', { vol: 1, pitch: G.pitch });
-    flashT = 0.05; flashMat.uniforms.uSeed.value = Math.random(); flash.rotation.z = Math.random() * 6.28; flash.scale.setScalar((0.75 + Math.random() * 0.6) * (G.clip || G.bolt ? 1.25 : 1));
+    flashT = 0.05; flashMat.uniforms.uSeed.value = Math.random(); flash.rotation.z = Math.random() * 6.28; flash.scale.setScalar((0.75 + Math.random() * 0.6) * (G.clip || G.bolt ? 1.25 : 1) * (MO.mp ? 1 : 1 - 0.3 * P.aimK));      // (aimed, a little smaller: it is in front of what you aim at)
     MO.fx.light(v2.x, v2.y, v2.z, [1, 0.62, 0.28], 9, 16, 0.07, W.flashOnGun); MO.R.mFinal.uniforms.uFlash.value = 0.012;      // (the gun and hands get only W.flashOnGun of it)
-    MO.fx.muzzleSmoke(v2.x, v2.y, v2.z, v1.x, v1.y, v1.z);
+    MO.fx.muzzleSmoke(v2.x, v2.y, v2.z, v1.x, v1.y, v1.z); MO.fx.shotSmoke(v2.x, v2.y, v2.z, v1.x, v1.y, v1.z, G.auto ? 2 : 5);
     v3.copy(M.eject).applyMatrix4(root.matrixWorld); const rx = Math.cos(P.yaw), rz = -Math.sin(P.yaw);
-    if (!G.bolt) MO.fx.shell(v3.x, v3.y, v3.z, rx * (1.6 + Math.random()) + P.vel.x, 1.4 + Math.random() * 0.8, rz * (1.6 + Math.random()) + P.vel.z);      // (a bolt gun's case comes out when the bolt is drawn)
-    if (G.clip && S.ammo === 0) { A && A.play('ping', { vol: 0.9 }); MO.fx.shell(v3.x, v3.y, v3.z, rx * 0.6 + P.vel.x, 2.6, rz * 0.6 + P.vel.z); }      // the empty clip goes with the last case
+    if (!G.bolt) MO.fx.shell(v3.x, v3.y, v3.z, rx * (1.6 + Math.random()) + P.vel.x, 1.4 + Math.random() * 0.8, rz * (1.6 + Math.random()) + P.vel.z, G.clip ? 1 : 0);      // (a bolt gun's case comes out when the bolt is drawn)
+    if (G.clip && S.ammo === 0) { A && A.play('ping', { vol: 0.9 }); MO.fx.shell(v3.x, v3.y, v3.z, rx * 0.6 + P.vel.x, 2.6, rz * 0.6 + P.vel.z, 2); }      // the empty clip goes with the last case
     const k = MO.lerp(1, 0.62, P.aimK) * (P.proneK > 0.5 ? 0.6 : P.crouchK > 0.5 ? 0.85 : 1) * G.kick;      // aimed, crouched and above all lying down, the gun is held steadier
     sp.kz.v += 1.5 * k; sp.kp.v += 1.1 * k; sp.ky.v += (Math.random() - 0.5) * 1.3 * k; sp.kr.v += (Math.random() - 0.5) * 1.6 * k;
-    const vk = G.vk || 1, ak = 1 - 0.4 * P.aimK, vr = 1 + (Math.random() * 2 - 1) * RCL.up;      // vr: this round's own strength (up and down)
+    const vk = (!MO.mp && G.hk) || G.vk || 1, ak = 1 - 0.4 * P.aimK, vr = 1 + (Math.random() * 2 - 1) * RCL.up;      // vr: this round's own strength (up and down)
     rc.z.x += 0.016 * vk * ak * (0.8 + 0.4 * Math.random()); rc.p.x += 0.026 * vk * ak * vr; rc.r.x += (Math.random() - 0.35) * 0.03 * vk; rc.y.x += (Math.random() - 0.5) * 0.018 * vk;
     if (G.act) A && A.play(G.act, { vol: 0.9, delay: 0.028 }); MO.buzz(G.auto ? 22 : 60, G.auto ? 0.5 : 1);
     /* the view: a kick up that comes back (kickP; a rifle's is bigger, being gone before the next shot), a climb (pitch: pull
@@ -388,7 +399,7 @@
         if (!cycS1 && t > 0.2) { cycS1 = true; A && A.play('bolt_up', { vol: 0.85 }); }
         if (!cycShell && t > 0.43) { cycShell = true; sp.kz.v += 0.5;      // back against the stop: the empty case flies out to the right
           root.updateWorldMatrix(true, false); v3.copy(M.eject).applyMatrix4(root.matrixWorld); const ex = Math.cos(P.yaw), ez = -Math.sin(P.yaw);
-          MO.fx.shell(v3.x, v3.y, v3.z, ex * (1.2 + Math.random() * 0.6) + P.vel.x, 1.6 + Math.random() * 0.6, ez * (1.2 + Math.random() * 0.6) + P.vel.z); }
+          MO.fx.shell(v3.x, v3.y, v3.z, ex * (1.2 + Math.random() * 0.6) + P.vel.x, 1.6 + Math.random() * 0.6, ez * (1.2 + Math.random() * 0.6) + P.vel.z, 1); }
         if (!cycOpen && !cycS2 && t > 0.47) { cycS2 = true; A && A.play('bolt_down', { vol: 0.85 }); }
         if (!cycOpen && cycS2 && t > 0.6 && t - dt <= 0.6) { sp.kz.v -= 0.35; sp.kp.v += 0.3; }
         if (t >= end) { cyc = -1; if (cycOpen) S.open = true; }

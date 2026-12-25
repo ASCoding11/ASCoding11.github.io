@@ -115,7 +115,7 @@ Kilo|kilometre time trial
 Team sprint
 Artistic swimming
 Ten-pin bowling|ten pin bowling|tenpin bowling
-Indoor bowls
+Indoor bowls|bowls
 Short mat bowls
 Carpet bowls
 Bocce
@@ -145,7 +145,7 @@ Inline hockey
 Skater hockey
 Roller speed skating
 Mini golf|minigolf|putt putt
-Indoor golf|golf simulator
+Indoor golf|golf simulator|golf
 Glow golf
 Cornhole
 Snatch
@@ -187,7 +187,7 @@ Shooting sports|target shooting
 Climbing|indoor climbing
 Wall climbing
 Weight training|lifting
-Spin class
+Spin class|spin
 Barre
 Boxing fitness|boxercise
 Cardio kickboxing
@@ -237,7 +237,7 @@ Indoor basketball
 Indoor swimming
 Indoor diving
 Indoor water polo
-Indoor athletics
+Indoor athletics|athletics
 Ice sledge hockey|para ice hockey
 Para ice hockey
 Para fencing
@@ -281,6 +281,12 @@ World Chase Tag|chase tag
 Slot car racing
 Drone soccer
 Tag
+indoor cricket|cricket
+Indoor skiing|skiing
+Indoor archery|archery
+track cycling|cycling
+dance|dancing
+soccer|football
 
 [drop]
 camel wrestling

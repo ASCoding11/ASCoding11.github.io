@@ -2692,3 +2692,4 @@ pears|paer|perr
 plums|plm|pulm
 limes|liem|lyme|lme
 kiwis|kewi|keewee|kiwy|kwi
+cantaloupe|cantaloupe melon

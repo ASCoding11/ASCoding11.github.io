@@ -64,7 +64,7 @@ Gerbil
 Guinea pig
 Ferret
 Mink
-Pine marten
+Pine marten|Marten
 Stone marten
 Fisher
 Groundhog|woodchuck

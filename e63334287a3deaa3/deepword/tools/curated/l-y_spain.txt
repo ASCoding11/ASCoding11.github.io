@@ -219,7 +219,7 @@ Calamares en su tinta
 Calamares a la romana
 Bocadillo de calamares
 Sepia a la plancha
-Gambas a la plancha
+Gambas a la plancha|gambas
 Gambas rojas
 Carabineros
 Langostinos
@@ -534,6 +534,7 @@ Caballa
 Jurel
 Chicharro
 Sardina
+seafood|garlic prawns
 
 [drop]
 ossau iraty

@@ -850,3 +850,6 @@ Field shelter
 Fencing
 Electric fence
 Gate
+flat racing|flat race
+finish line|winning post|finishing post|winning line
+long shot|outsider

@@ -2957,6 +2957,13 @@ Property caretaker
 Prosthetic makeup artist
 Psychiatric pharmacist
 Public health nutritionist
+School teacher
+Brain surgeon
+Heart surgeon
+Rocket scientist
+police officer|copper
+electrician|sparky
+carpenter|chippy
 
 [drop]
 # Not jobs: what someone is, does or believes, rather than what they are paid to do.

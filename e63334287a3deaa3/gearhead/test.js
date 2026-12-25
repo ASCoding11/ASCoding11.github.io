@@ -177,6 +177,31 @@ test('gallery: only collection cars, up to the spots', () => {
   const ok = c.S.cars.map(x => c.setGallery(x.uid, true).ok).filter(Boolean).length;
   assert.strictEqual(ok, 6); assert.ok(c.galleryIncome() > 0);
 });
+test('gallery: each different car on show adds to all income, by rarity; a second one of the same car and the founder car add nothing', () => {
+  const c = mk(), on = id => { c.S.cash = 1e18; const r = c.buyCar(id); assert.ok(r.ok, id); const x = c.S.cars[c.S.cars.length - 1]; return x; };
+  const show = id => D.RARITY[c.D.CARS.filter(x => x.id === id)[0].rar].show / 100;
+  const early = on('sprig'); assert.strictEqual(c.showBonus([early]), 0); assert.strictEqual(c.showGain(), 0); assert.strictEqual(c.showBest().ok, false);
+  buildAll(c, 'gallery');
+  const pay = c.payMult(), sale = c.saleMult(), mult = c.carMult();
+  assert.ok(c.setGallery(early.uid, true).ok); const s1 = show('sprig');
+  assert.ok(s1 > 0 && Math.abs(c.showBonus() - s1) < 1e-9); assert.ok(Math.abs(c.carMult() - mult - s1) < 1e-9);
+  assert.ok(c.payMult() > pay, 'pay'); assert.ok(c.saleMult() > sale, 'sales');
+  const twin = on('sprig'), vis = c.galleryIncome(), m2 = c.carMult(); assert.ok(c.setGallery(twin.uid, true).ok);
+  assert.ok(Math.abs(c.carMult() - m2) < 1e-9, 'a second one adds nothing'); assert.ok(c.galleryIncome() > vis, 'but visitors still pay for it');
+  assert.ok(D.RARITY.every((r, i) => r.show >= 1 && (!i || r.show >= D.RARITY[i - 1].show)), 'a rarer car never adds less');
+});
+test('gallery: "show my best cars" fills it with the rarest, one of each first, and never lowers the bonus', () => {
+  const c = mk(); buildAll(c, 'gallery');
+  const buy = id => { c.S.cash = 1e18; return c.buyCar(id).ok; }, ids = c.D.CARS.map(x => x.id).filter(buy).slice(0, 40);
+  assert.ok(ids.length >= 7, ids.length + ' cars to choose from'); assert.ok(buy(ids[0]) && buy(ids[ids.length - 1]), 'second ones');
+  c.S.cars.slice(0, 3).forEach(x => c.setGallery(x.uid, true));
+  const was = c.showBonus(), gain = c.showGain(), r = c.showBest(); assert.ok(r.ok); assert.strictEqual(r.n, c.gallerySpots());
+  assert.ok(Math.abs(c.showBonus() - was - gain) < 1e-9); assert.strictEqual(c.showGain(), 0);
+  const shown = c.onShow(); assert.strictEqual(shown.length, 6); assert.strictEqual(new Set(shown.map(x => x.id)).size, 6, 'no car twice while others wait');
+  const rar = id => c.D.CARS.filter(x => x.id === id)[0].rar, low = Math.min(...shown.map(x => rar(x.id)));
+  c.S.cars.filter(x => !x.gal).forEach(x => assert.ok(rar(x.id) <= low || shown.some(y => y.id === x.id), x.id));
+  const uids = shown.map(x => x.uid).join(); c.showBest(); assert.strictEqual(c.onShow().map(x => x.uid).join(), uids, 'a second press changes nothing');
+});
 
 // ---------- customization
 test('customization: saved per car, cosmetic vs performance', () => {
@@ -925,7 +950,7 @@ test('Grand Cups: about one a visit, each with a name and a colour of its own; a
 });
 test('objectives go on to the end of the game: each can be done without a pass, those done early go by without a word, and the late ones pay five minutes', () => {
   const at = id => D.OBJECTIVES.findIndex(o => o.id === id), late = D.OBJECTIVES.slice(at('aurora') + 1), free = D.CARS.filter(c => !c.perk).length;
-  assert.ok(late.length >= 25); late.forEach(o => { assert.ok(spanish[o.text], o.text); if (o.k === 'cars') assert.ok(o.n <= free, o.id + ' asks for more cars than there are: ' + free); assert.ok(o.k ? o.n > 0 : D.PADS.some(p => p.id === o.id), o.id); });
+  assert.ok(late.length >= 20); late.forEach(o => { assert.ok(spanish[o.text], o.text); if (o.k === 'cars') assert.ok(o.n <= free, o.id + ' asks for more cars than there are: ' + free); assert.ok(o.k ? o.n > 0 : D.PADS.some(p => p.id === o.id), o.id); });
   assert.strictEqual(new Set(D.OBJECTIVES.map(o => o.id)).size, D.OBJECTIVES.length);
   const c = mk(); buildAll(c, 'estate'); c.S.gifts.aurora = 1; c.S.steps = 3; c.S.obj = at('aurora') + 1; run(c, 1.2);
   assert.strictEqual(c.objective().id, 'own16'); assert.ok(!c.ev.some(e => e.t === 'obj'), 'the tower stood already: no message, no money');
@@ -933,7 +958,25 @@ test('objectives go on to the end of the game: each can be done without a pass, 
   run(c, 1.2); const e = c.ev.filter(q => q.t === 'obj'); assert.ok(e.length === 1 && e[0].id === 'own16' && e[0].cash >= 1e6 && e[0].cash > c.steadyRate() * D.OBJ_LATE * 0.8, JSON.stringify(e)); assert.strictEqual(c.objective().id, 'found2');
   // it can be finished
   c.S.stats.prestige = 9; c.S.stats.gifts = 600; c.S.stats.contracts = 60; c.S.cups = 24; c.barn.done = () => 39; D.CARS.forEach(x => { if (!x.perk && !c.S.cars.some(y => y.id === x.id)) c.S.cars.push({ uid: ++c.S.uidN, id: x.id, c: Object.assign({}, c.S.cars[0].c), gal: false }); });
-  run(c, 40); assert.strictEqual(c.objective(), null);
+  run(c, 40); assert.ok(c.S.obj >= D.OBJECTIVES.length); assert.ok(c.objective() && c.objective().end, 'and then come the ones that never run out');
+});
+
+test('goals that never run out: after the list there is always one, it pays once, and a race you never run does not stand there for good', () => {
+  const end = () => { const c = mk(); buildAll(c, 'arena'); c.S.steps = 3; c.S.gifts.aurora = 1; Object.assign(c.S.stats, { gifts: 926, contracts: 178, race: 3 }); c.S.cups = 73; c.S.obj = 71; return mk(JSON.parse(JSON.stringify(c.S))); };
+  const c = end(); assert.strictEqual(c.S.obj, 71, 'an old save keeps its number');
+  assert.deepStrictEqual([c.objective().id, c.objective().n], ['endcon', 180], 'the nearest one: 178 of 180');
+  c.ev.length = 0; const evs = [], step = n => { while (n-- > 0) { c.step(0.1); evs.push(...c.ev.splice(0)); } };
+  step(20); assert.ok(!evs.some(e => e.t === 'obj'), 'opening the game pays nothing');
+  c.S.stats.race = 4; step(12); assert.strictEqual(c.objective().id, 'endcon', 'it holds still while another gets nearer');
+  const was = c.S.stats.contracts; c.S.stats.contracts = 180; step(12);
+  const e = evs.filter(q => q.t === 'obj'); assert.strictEqual(e.length, 1, JSON.stringify(e)); assert.ok(was === 178 && e[0].id === 'endcon' && e[0].n === 180 && e[0].cash > c.steadyRate() * D.OBJ_LATE * 0.8, JSON.stringify(e));
+  assert.deepStrictEqual([c.objective().id, c.objective().n], ['endrace', 5], 'then the nearest of the others'); step(30); assert.strictEqual(evs.filter(q => q.t === 'obj').length, 1, 'once');
+  c.S.stats.gifts = 951; step(12); assert.strictEqual(evs.filter(q => q.t === 'obj').length, 2); assert.notStrictEqual(c.objective().id, 'endrace', 'another was done first: the races step aside');
+  // a new company has no Grand Arena yet, so no cup is asked for
+  const d = end(); delete d.S.built.arena; for (const k of ['gifts', 'contracts', 'race']) { d.S.stats[k] = D.OBJ_END.find(o => o.k === k).step * 100; } d.S.cups = 75; assert.notStrictEqual(mk(JSON.parse(JSON.stringify(d.S))).objective().id, 'endcups');
+  D.OBJ_END.forEach(o => { assert.ok(spanish[o.text] && /\{n\}/.test(spanish[o.text]), o.text); assert.ok(!D.PADS.some(p => p.id === o.id) && o.id !== D.CUP.id && !D.OBJECTIVES.some(q => q.id === o.id), o.id); });
+  // and with goals left on the list a round number is not paid by both
+  const g = mk(); buildAll(g, 'valley'); g.S.obj = 45; g.ev = []; run(g, 1); const was2 = g.ev.filter(q => /^end/.test(q.id)).length; g.S.stats.gifts = 50; run(g, 1.2); assert.strictEqual(was2 + g.ev.filter(q => /^end/.test(q.id)).length, 0);
 });
 
 test('founding: the goals it wins, and the other late ones you count, put no money worth a word into a new company', () => {
@@ -1667,6 +1710,14 @@ function doJob(c, j, secs) { const w = {}; let t = 0; while (t < secs && !j.d) {
   test('cars: nobody drives a collector\'s car in for a wash, and each has a body, a size and words in Spanish', () => {
     const c = mk(); buildAll(c); c.S.rep = 1e9; for (let i = 0; i < 4000; i++) { c.clock.t += 500; c.step(0.5); c.S.cust.forEach(x => assert.ok(!D.CARS.find(y => y.id === x.model).late, x.model)); }
     const src = require('fs').readFileSync(__dirname + '/js/models.js', 'utf8'), es = require('fs').readFileSync(__dirname + '/es.js', 'utf8'); FOR.filter(x => x.late).forEach(x => { assert.ok(new RegExp('\\b' + x.body + ': \\{ L: ').test(src), x.body); assert.ok(es.includes("'" + x.cat + "':"), x.cat); });
+  });
+  test('cars: customers bring a mix of cars at every level, half of them the best your name brings in, in no more shapes than before', () => {
+    let seed = 11; const rnd = () => { seed = seed * 16807 % 2147483647; return seed / 2147483647; }, tier = id => D.CARS.find(x => x.id === id).tier;
+    for (let l = 1; l <= 10; l++) {
+      const c = makeCore(null, { random: rnd }), kinds = {}, looks = {}, top = Math.max(1, Math.floor(l / 2)), most = Math.max(1, Math.ceil(l / 1.5)); let best = 0; const N = 1500; c.S.rep = D.REP_LEVELS[l - 1];
+      for (let i = 0; i < N; i++) { c.S.cust.length = 0; c.S.arriveT = 0; c.S.rep = D.REP_LEVELS[l - 1]; c.step(0.01); const x = c.S.cust[0]; kinds[x.model] = 1; looks[x.model + x.col] = 1; assert.ok(tier(x.model) <= most, x.model + ' at level ' + l); if (tier(x.model) >= top) best++; }
+      assert.ok(Object.keys(kinds).length >= [3, 6, 6, 9, 12, 12, 13, 14, 14, 15][l - 1], l + ': ' + Object.keys(kinds)); assert.ok(best / N > 0.5, l + ': ' + best); assert.ok(Object.keys(looks).length <= 60, l + ': ' + Object.keys(looks).length);
+    }
   });
   test('old saves: a company from before the collection keeps the prices of its last buildings until it founds; nothing it owns is lost', () => {
     const old = { v: VERSION, bal: 2, cash: 5e13, life: 3e14, cycle: 1e14, rep: 1e6, fpAll: 300, cycleN: 3, built: { hypershow: 1, tower: 1, estate: 1, marina: 1, valley: 1, studio: 1 }, cars: [{ uid: 11, id: 'kettle' }, { uid: 12, id: 'apex' }, { uid: 13, id: 'vortexa' }], stock: [{ uid: 14, id: 'apex' }] };

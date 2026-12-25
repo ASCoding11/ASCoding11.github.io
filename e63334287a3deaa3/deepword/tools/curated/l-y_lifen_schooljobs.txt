@@ -471,7 +471,7 @@ Chaperone
 Field trip chaperone
 PTA president|pta member
 Parent teacher association member
-School governor
+School governor|governor
 Board of trustees member
 Trustee
 Board chair
@@ -566,7 +566,7 @@ Bookstore manager
 Bookstore clerk
 Store manager
 Vending machine stocker
-Canteen worker
+Canteen worker|canteen assistant
 Tuck shop worker
 Uniform shop worker
 Ticket seller
@@ -694,3 +694,6 @@ Massage therapist
 Sports medicine doctor
 Team doctor
 Team physician
+Technician|school technician
+Form tutor|form teacher
+Crossing guard|lollipop lady|lollipop man|crossing patrol

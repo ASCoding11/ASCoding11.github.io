@@ -29,6 +29,7 @@ rum cake
 black beans
 empanadas
 lobster
+dumplings
 
 [gem]
 doubles
@@ -641,6 +642,7 @@ Pan chicken
 Pepper shrimp
 Pepper swimps
 Middle Quarters shrimp
+Yam|yams
 
 [drop]
 balche

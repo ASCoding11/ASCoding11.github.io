@@ -3,6 +3,8 @@ const run = async (t, ms) => { if (t.touch) { const [x, y] = await t.mid('#tStic
 const toExit = t => t.eval(() => { const p = __er.G.W.parts.find(p => p.finish); Object.assign(__er.me, { x: p.x, y: p.y - p.hy + 0.1, z: p.z, vx: 0, vy: 0, vz: 0 }); });
 const out = async t => { await toExit(t); await t.needs(() => !document.querySelector('#results').hidden, 2500, 'going through the exit did nothing'); };
 const prof = t => t.eval(() => JSON.parse(localStorage['escapade:prof']));
+// World 1 with every level but the last escaped, in thirty seconds each
+const SEVEN = { flags: { 'escapade:prof': JSON.stringify({ best: { class: 30, lab: 30, kitchen: 30, toys: 30, sewer: 30, vault: 30, space: 30 }, st: { class: 3, lab: 3, kitchen: 3, toys: 1, sewer: 1, vault: 1, space: 1 }, esc: 7, deaths: 0 }) } };
 
 export default {
   ready: () => window.__er && __er.G.W,
@@ -40,6 +42,28 @@ export default {
       const go = async sec => { await t.eval(() => __er.startLevel(0)); await t.run(200); await t.eval(sec => { __er.G.startT = __er.G.t - sec; }, sec); await out(t); const p = await prof(t); return p.best[await t.eval(() => __er.LEVELS[0].id)]; };
       const a = await go(30); t.check(a >= 30 && a < 30.5, `thirty seconds saved as ${a}`); t.same(await go(40), a, 'the best after a slower escape'); t.check((await t.text('#resTime')).includes('Best 0:30'), `the results say ${await t.text('#resTime')}`); const c = await go(20); t.check(c >= 20 && c < 20.5, `the best after a faster escape is ${c}`);
     },
+    'the later worlds can be escaped too, with their ice, carts, water, belts, cannons and rings of fire': async t => {
+      for (const [w, ...ids] of [[2, 'ice', 'temple', 'gale'], [3, 'ddmine', 'ddflood', 'ddpump'], [4, 'turbine'], [5, 'balloonfest', 'orbiter'], [6, 'dreamwalk', 'gauntlet']]) {
+        await t.eval(w => { window.__world = ''; __er.ensureWorld(w).then(() => { __world = 'ok'; }, e => { __world = String(e); }); }, w); await t.until(() => __world, 3000); t.same(await t.eval(() => __world), 'ok', 'loading World ' + w);
+        for (const id of ids) { const [name, ok, why] = await t.eval(id => { const i = __er.LEVELS.findIndex(l => l && l.id === id); if (i < 0) return [id, false, 'no such level']; const r = __er.runBot(__er.buildLevel(i, 12345), 0, 200); return [__er.LEVELS[i].name, r.ok, String(r.why).slice(0, 120)]; }, id); t.check(ok, `the escaping bot can't get out of ${name} in World ${w}: ${why}`); }
+      }
+    },
+    'the gem and the target time are a star each, kept once you have escaped with them': async t => {
+      const gem = async () => { await t.eval(() => { const g = __er.G.W.items.find(p => p.item === 'gem'); Object.assign(__er.me, { x: g.x, y: g.y - 0.5, z: g.z, vx: 0, vy: 0, vz: 0 }); }); await t.needs(() => __er.G.gemRun, 500, 'the gem was not picked up'); }, stars = async () => [(await prof(t)).st[await t.eval(() => __er.LEVELS[0].id)], await t.eval(() => [...document.querySelectorAll('#resStars > div')].map(e => e.classList.contains('on')))];
+      const go = async (slow, withGem) => { await t.eval(() => __er.startLevel(0)); await t.run(200); await t.eval(slow => { __er.G.startT = __er.G.t - __er.LEVELS[0].par - (slow ? 5 : -5); }, slow); if (withGem) await gem(); await out(t); return stars(); };
+      await t.press('#playBtn'); await t.run(200); await gem(); await t.key('Escape'); await t.press('#leave'); t.same([await t.text('#pgStars'), await t.eval(() => __er.totalStars())], ['0', 0], 'stars after finding the gem and leaving without escaping');
+      t.same(await go(true, true), [5, [true, false, true]], 'stars after a slow escape with the gem, saved and on the results'); t.same(await go(false, false), [7, [true, true, true]], 'stars after a fast escape without it'); t.same(await go(true, false), [7, [true, false, true]], 'stars after a slow escape without it'); await t.load(true); t.same(await t.text('#pgStars'), '3', 'stars on the menu after opening the game again');
+    },
+    'escaping the last level of World 1 opens World 2, and gives the world its total time': { spec: SEVEN, test: async t => {
+      const open = () => t.eval(() => [...document.querySelectorAll('#wlds > button')].slice(0, 3).map(b => !b.disabled)); await t.press('#levelsBtn'); t.same(await open(), [true, false, false], 'the first three worlds, open or not'); await t.press('#wlds > button:nth-child(1)'); await t.press('#lvls > button:nth-child(8)'); t.same(await t.eval(() => [__er.G.lv, __er.G.mode]), [7, 'solo'], 'the level after clicking the eighth of World 1');
+      await t.run(200); await t.eval(() => { __er.G.startT = __er.G.t - 40; }); await out(t); await t.press('#resNext'); await t.needs(() => __er.G.lv === 8 && !__er.G.overlay && __er.G.W, 5000, 'World 2 did not start from the results'); await t.key('Escape'); await t.press('#leave'); await t.load(true); const best = Object.values((await prof(t)).best), sum = best.reduce((a, b) => a + b, 0); t.same(best.length, 8, 'levels with a best time');
+      const [m, s] = (await t.text('#pgTotal')).split(':'); t.check(Math.abs(+m * 60 + +s - sum) < 0.1, `World 1 total on the menu: ${m}:${s}, and the best times add up to ${sum.toFixed(1)} seconds`); t.same((await t.text('#pgCleared')).split('/')[0], '8', 'levels escaped on the menu'); await t.press('#levelsBtn'); t.same(await open(), [true, true, false], 'the first three worlds, open or not, the game opened again');
+    } },
+    'the pantry opens to the recipe in its order, and a wrong button starts it over': async t => {
+      await t.eval(() => __er.startLevel(2)); await t.run(300); const { order, set, other } = await t.eval(() => { const W = __er.G.W, { order, set } = W.seqs.recipe; return { order, set, other: W.btns.map(p => p.btn.sym).find(s => s && !order.includes(s)) }; });
+      const cook = async l => { for (const s of l) { await t.eval(s => { const p = __er.G.W.btns.find(p => p.btn.sym === s); Object.assign(__er.me, { x: p.stand[0], y: 0.02, z: p.stand[1], vx: 0, vy: 0, vz: 0 }); }, s); await t.run(100); await t.key('e'); await t.run(50); } return t.eval(f => __er.flagOn(__er.G.W, f, __er.G.t), set); };
+      t.same(order.length, 3, 'things in the recipe'); t.same(await cook([...order].reverse()), false, 'the pantry after the recipe backwards'); t.same(await cook([order[0], order[1], other, order[2]]), false, 'the pantry with something else in between'); t.same(await cook(order), true, 'the pantry after the recipe in its order');
+    },
   },
   online: {
     join: async (t, room, seat) => { await t.page.fill('#name', 'Tester' + seat); await t.page.fill('#room', room); await t.press('#joinRoom'); await t.needs(() => __er.G.mode === 'online' && __er.Net.refs && __er.Net.loaded, 8000, 'could not get into the room: ' + await t.text('#netMsg')); },
@@ -51,6 +75,13 @@ export default {
     },
   },
   breaks: [
+    { name: 'nobody gets out of the water', find: 'LEAP:12.6', put: 'LEAP:4', test: 'the later worlds can be escaped too, with their ice, carts, water, belts, cannons and rings of fire' },
+    { name: 'cannons do not fire', find: 'w5Launch(pl,w5Aim(p,t),t);st.used', put: 'st.used', test: 'the later worlds can be escaped too, with their ice, carts, water, belts, cannons and rings of fire' },
+    { name: 'the gem is worth no star', find: '|(G.gemRun?4:0)', put: '', test: 'the gem and the target time are a star each, kept once you have escaped with them' },
+    { name: 'a slower escape takes a star back', find: 'const mask=old|1|', put: 'const mask=1|', test: 'the gem and the target time are a star each, kept once you have escaped with them' },
+    { name: 'World 2 stays shut', find: 'escaped(WORLDS[n-2].ids[WPL-1])||', put: '', test: 'escaping the last level of World 1 opens World 2, and gives the world its total time' },
+    { name: 'the recipe goes in any order', find: 'if(!s.every((v,i)=>v===g.order[i])){st.seq[a.seq]=[];', put: 'if(g.order.indexOf(a.sym)<0){st.seq[a.seq]=[];', test: 'the pantry opens to the recipe in its order, and a wrong button starts it over' },
+    { name: 'a wrong button is forgiven', find: 'if(!s.every((v,i)=>v===g.order[i])){st.seq[a.seq]=[];', put: 'if(!s.every((v,i)=>v===g.order[i])){s.pop();', test: 'the pantry opens to the recipe in its order, and a wrong button starts it over' },
     { name: 'jumps are lower', find: 'JUMP_V:17.6', put: 'JUMP_V:14', test: 'every level of the first world can be escaped' },
     { name: 'stars are not kept', find: 'prof.st[d.id]=mask;', put: '', test: 'an escape is kept, with its time and stars, and opens the next level' },
     { name: 'any code opens the door', find: 'if(String(code)===W.codes[k]){', put: 'if(true){', test: 'the lab door opens to the right code only' },

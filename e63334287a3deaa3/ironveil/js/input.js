@@ -24,10 +24,13 @@
     addEventListener('keydown', (e) => {
       if (e.code === 'CapsLock') capsOn = e.getModifierState ? e.getModifierState('CapsLock') : !capsOn;
       if (e.metaKey && !MODS.test(e.code)) { loose[e.code] = true; if (I.active && e.code.startsWith('Arrow')) e.preventDefault(); return; }      // (Cmd and a letter is for the browser)
+      /* The browser's own use of a key stays out of it while you play, for the repeats of a held key as well: a held Tab would walk off to the
+         address bar, and Control (which crouches or sprints here) with R would load the page again, with F open the search bar */
+      if (I.active && (e.ctrlKey || e.code === 'Tab' || e.code === 'Space' || e.code.startsWith('Arrow'))) e.preventDefault();
       if (e.repeat) { if (loose[e.code]) { keys[e.code] = true; loose[e.code] = false; } return; } keys[e.code] = true; loose[e.code] = false;
       if (!I.active) return;
       if (e.code === 'KeyW') { const t = performance.now() / 1000; wRun = t - wAt < WTAP; wAt = t; }
-      if (e.code === 'Space') { I.jumpP = true; e.preventDefault(); }
+      if (e.code === 'Space') I.jumpP = true;
       if (e.code === 'KeyR') I.reloadP = true;
       if (e.code === 'KeyC') { if (MO.player.sprintK > 0.5 && Math.hypot(I.mx, I.my) > 0.3) I.slideP = true; else { I.crouch = !I.crouch; I.prone = false; } }
       if (e.code === 'KeyZ') { I.prone = !I.prone; if (I.prone) I.crouch = false; }
@@ -40,10 +43,12 @@
       if (e.code === 'Digit1') I.slotP = 1; if (e.code === 'Digit2') I.slotP = 2;
       if (e.code === 'KeyP' || e.code === 'Escape') I.pauseP = true;
       if (e.code === 'Enter') { I.fire = true; if (!e.repeat) I.fireP = true; }
-      if (e.code.startsWith('Arrow') || e.code === 'Tab' || (mac() && e.ctrlKey)) e.preventDefault();
     });
     addEventListener('keyup', (e) => { if (e.code.startsWith('Meta')) cmdUp(); keys[e.code] = loose[e.code] = false; if (e.code === 'KeyW') wRun = false; if (e.code === 'Enter') I.fire = false; if (e.code === 'CapsLock') capsOn = e.getModifierState ? e.getModifierState('CapsLock') : false; });
-    addEventListener('blur', () => { for (const k in keys) keys[k] = loose[k] = false; wRun = false; I.aim = false; mouseAim = false; aimToggle = false; I.drop(); });      // (aimToggle: the Aim button goes out too)
+    const allUp = () => { for (const k in keys) keys[k] = loose[k] = false; wRun = false; I.aim = false; mouseAim = false; aimToggle = false; I.drop(); };
+    addEventListener('blur', allUp);      // (aimToggle: the Aim button goes out too)
+    /* Control and W closes the tab on Windows and Chromebooks, and a page can't stop that; it can have the browser ask first */
+    addEventListener('beforeunload', (e) => { if (!I.active || !(K('ControlLeft') || K('ControlRight'))) return; e.preventDefault(); e.returnValue = ''; allUp(); });
     canvas.addEventListener('mousedown', (e) => { if (!I.active || MO.touch && !I.locked && e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents) return;
       if (!I.locked) { I.lock(); return; } if (e.button === 0 || (e.button === 2 && e.ctrlKey && mac())) I.fire = I.fireP = true; else if (e.button === 2) mouseAim = true; });
     addEventListener('mouseup', (e) => { if (e.button === 0 || e.ctrlKey) I.fire = false; if (e.button === 2) { mouseAim = false; if (e.ctrlKey && mac()) I.fire = false; } });

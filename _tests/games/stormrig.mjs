@@ -55,6 +55,50 @@ export default {
       await from(t, 3, 4); await skip(t, () => !SR.G.cine && !SR.G.player.frozen, 15000, 'the scene cannot be skipped'); await t.needs(() => SR.Hud.goalText, 9000, 'the storm does not come'); await t.eval(() => { const P = SR.G.player; P.charge = 2; P.safe = 0; P.god = false; P.hurt(9999, { kind: 'debris', dir: new THREE.Vector3(1, 0, 0), from: P.cpos.clone() }); }); t.check(await t.eval(() => SR.G.player.dead), 'the rig is still flying');
       await t.needs(() => !SR.G.player.dead && !SR.G.player.frozen, 9000, 'the rig does not get up again'); t.same(await t.eval(() => [Math.round(SR.G.player.charge), SR.G.player.hp > 0, SR.Menu.failing || false, SR.Menu.cp]), [1, true, false, 4], 'charges, health, whether it is a new try and the save point');
     },
+    'boots catch a wall, let go of it again, and shoot off it where you look': async t => {
+      await from(t, 3, 4); await skip(t, free, 15000, 'the scene cannot be skipped'); const k = t.page.keyboard;
+      // at the harbour wall, flat out; `until` is when to let go of the keys
+      const at = async (until, keep) => { await t.eval(() => { const P = SR.G.player, C = SR.Cam; P.god = true; P.vel.set(0, 0, 0); P.place(430, 1.6, 655, 0); C.snap(0, 0); P.mode = 'fly'; P.dir.set(0, 0, 1); P.spd = 56; P.vel.set(0, 0, 56); }); await k.down('Shift'); await k.down('w'); for (let i = 0; i < 90 && !await t.eval(until); i++) await t.run(17); if (!keep) { await k.up('w'); await k.up('Shift'); } };
+      const wall = () => t.eval(() => [!!SR.G.player.S.wl, +SR.G.player.actor.layers.wall.w.toFixed(1), SR.G.player.mode]);
+      await at(() => !!SR.G.player.S.wl); t.check((await wall())[0], 'the wall is not seen coming'); await t.run(600); t.same(await wall(), [false, 0, 'air'], 'fly let go of just before the wall: still at it, the pose, the mode');
+      await at(() => !!SR.G.player.S.wl && SR.G.player.S.wl.t >= 0); t.check((await wall())[0], 'the boots do not catch the wall'); await t.run(1200); t.same((await wall()).slice(0, 2), [false, 0], 'some time after the wall: still on it, the pose');
+      await at(() => !!SR.G.player.S.wl && SR.G.player.S.wl.t >= 0, true); await t.eval(() => { SR.Cam.yaw = Math.PI; }); await t.run(450); const v = await t.eval(() => [SR.G.player.mode, SR.G.player.vel.z]); await k.up('w'); await k.up('Shift'); t.check(v[0] === 'fly' && v[1] < -35, 'fly held and the view turned round, and it does not shoot off the wall: ' + v);
+    },
+    'three punches in a row: the last one hits harder and throws': async t => {
+      await from(t, 4, 0); await skip(t, free, 15000, 'the scene cannot be skipped');
+      await t.eval(() => { SR.stopScripts(); SR.G.level.step = () => {}; SR.G.cine = null; const P = SR.G.player; P.auto = P.push = null; P.frozen = false; P.god = true; P.vel.set(0, 0, 0); P.place(436, null, 720, Math.PI / 2); SR.Cam.snap(Math.PI / 2, 0); }); await t.run(400);
+      const blow = async combo => { await t.eval(combo => { const P = SR.G.player; if (window.__m) window.__m.dispose(); window.__m = SR.Foes.man('foreman', P.pos.x + 2.2, null, P.pos.z, { yaw: -Math.PI / 2, hush: true }); __m.hp = __m.hpMax = 1000; P.S.combo = combo; P.S.punchT = 0.3; P.melee(); }, combo); await t.run(500); return t.eval(() => [SR.G.player.S.fin, Math.round(1000 - __m.hp)]); };
+      const a = await blow(0), b = await blow(1); t.same([a[0], b[0]], [false, true], 'whether the first and the third are the big one'); t.check(a[1] > 0 && b[1] > a[1] * 1.3, `the third takes no more off than the first: ${a[1]} and ${b[1]}`);
+      await t.eval(() => { __m.dispose(); });
+    },
+    'the heavy suit jumps with its whole body, lands on its boots, and its shadow stays on the ground': async t => {
+      await from(t, 4, 0); await skip(t, free, 15000, 'the scene cannot be skipped');
+      await t.eval(() => { SR.stopScripts(); SR.G.level.step = () => {}; SR.G.cine = null; SR.G.player.dispose(); const P = SR.G.player = SR.Kettle({}); P.can.hop = true; P.god = true; P.steam = 1; P.place(436, null, 720, Math.PI / 2); SR.Cam.snap(Math.PI / 2, 0);
+        const blob = SR.FX.blob; SR.FX.blob = function (x, y, z, s, tall, w, body) { if (body === P.actor) window.__dark = y; return blob.apply(this, arguments); };
+        const v = new THREE.Vector3(), y = n => P.actor.bones[n].getWorldPosition(v).y; window.__leg = () => ({ y: P.pos.y, up: P.S.air, knee: y('pelvis') - y('calf_l'), sole: Math.min(y('ball_l'), y('ball_r')) - P.pos.y, dark: window.__dark }); });
+      await t.run(600); const a = await t.eval(() => __leg()); await t.eval(() => { SR.G.player.auto = { x: 0, y: 0, jump: 1 }; }); await t.run(60); await t.eval(() => { const P = SR.G.player; if (!P.S.air) { P.S.air = P.S.leapt = true; P.S.fall = 7.5; } P.auto = { x: 0, y: 0 }; });
+      let top = a, last = a; for (let i = 0; i < 60; i++) { await t.run(30); const b = await t.eval(() => __leg()); if (!b.up && last.up) break; if (b.up && b.y > top.y) top = b; last = b; }
+      t.check(top.y > a.y + 0.8, 'it does not leave the ground'); t.check(top.knee < a.knee - 0.12, `its legs hang straight in the air: hip over knee ${a.knee.toFixed(2)} standing, ${top.knee.toFixed(2)} at the top`);
+      t.check(Math.abs(top.dark - a.y) < 0.15, `its shadow went up with it, ${(top.dark - a.y).toFixed(2)} m`); t.check(last.sole < a.sole + 0.06, `it comes down with its boots ${((last.sole - a.sole) * 100).toFixed(0)} cm too high`);
+    },
+    'a blow shows on the heavy suit, from the side it came from and on Easy too, and makes it step without skating': async t => {
+      await from(t, 4, 1); await skip(t, free, 15000, 'the scene cannot be skipped');
+      await t.eval(() => { SR.stopScripts(); SR.G.level.step = () => {}; SR.G.cine = null; SR.G.player.dispose(); const P = SR.G.player = SR.Kettle({}); P.auto = { x: 0, y: 0 }; SR.settings.difficulty = 'easy'; const v = new THREE.Vector3(), w = new THREE.Vector3(); let last = null;
+        // where the head and the hands are, seen from the hips: ahead, to the left, up
+        window.__pose = () => { const b = P.actor.bones, y = P.actor.root.rotation.y, at = []; b.pelvis.getWorldPosition(w); for (const n of [b.head || b.Head, b.hand_l, b.hand_r]) { n.getWorldPosition(v).sub(w); at.push(v.x * Math.sin(y) + v.z * Math.cos(y), v.x * Math.cos(y) - v.z * Math.sin(y), v.y); } return { at, x: P.pos.x, z: P.pos.z, yaw: y }; };
+        // how far it skates: one foot at least has to stay where it is while the other steps
+        SR.on('drawn', () => { const f = ['ball_l', 'ball_r'].map(n => P.actor.bones[n].getWorldPosition(new THREE.Vector3())); if (last) window.__slip += Math.min(...f.map((q, i) => Math.hypot(q.x - last[i].x, q.z - last[i].z))); last = f; });
+        window.__blow = (x, z) => { window.__slip = 0; P.god = false; P.safe = 0; P.hp = P.hpMax; P.hurt(11, { kind: 'blow', dir: new THREE.Vector3(x, 0, z), from: P.cpos.clone(), at: P.cpos.clone() }); P.hp = P.hpMax; P.god = true; }; P.place(436, null, 720, 0); SR.Cam.snap(0, 0); });
+      const seen = {}, off = (p, q) => Math.hypot(...p.map((v, i) => v - q[i]));
+      for (const [side, x, z] of [['front', 0, -1], ['behind', 0, 1], ['left', -1, 0], ['right', 1, 0]]) {
+        await t.eval(() => { SR.G.player.place(436, null, 720, 0); }); await t.run(1200); const a = await t.eval(() => __pose()); await t.eval(([x, z]) => __blow(x, z), [x, z]); await t.run(120); const b = await t.eval(() => __pose()); await t.run(1100); const c = await t.eval(() => __pose()), slip = await t.eval(() => __slip);
+        seen[side] = b.at.map((v, i) => +(v - a.at[i]).toFixed(2)); const went = (c.x - a.x) * x + (c.z - a.z) * z; t.check(went > 0.15 && went < 1, `${side}: pushed ${went.toFixed(2)} m`); t.check(slip < went * 0.6, `${side}: both feet slide ${slip.toFixed(2)} m of the ${went.toFixed(2)} it is pushed`);
+        t.check(Math.hypot(...seen[side]) > 0.25, `${side}: head and hands hardly move, ${seen[side]}`); t.check(Math.abs(c.yaw - a.yaw) < 0.3, `${side}: it turned round by ${(c.yaw - a.yaw).toFixed(2)}`); t.check(off(c.at, a.at) < 0.15, `${side}: it does not come back to how it stood, ${off(c.at, a.at).toFixed(2)}`);
+      }
+      t.check(off(seen.front, seen.behind) > 0.3, `a blow from in front looks like one from behind, ${JSON.stringify(seen)}`); t.check(off(seen.left, seen.right) > 0.3, `left looks like right, ${JSON.stringify(seen)}`);
+      // in a scene it stays on its mark
+      const far = await t.eval(() => { const P = SR.G.player; P.place(436, null, 720, 0); SR.G.cine = {}; __blow(0, -1); SR.G.cine = null; return Math.hypot(P.vel.x, P.vel.z); }); t.check(far < 0.01, `a blow in a scene pushes it, ${far.toFixed(2)} m/s`);
+    },
     'Hard hurts more than Normal and Normal more than Easy, and it stays the way you set it': async t => {
       // what the same blow takes off the whole rig
       const blow = () => t.eval(() => { const P = SR.G.player; P.safe = 0; P.god = false; P.hp = P.hpMax; P.hurt(40, { kind: 'debris', dir: new THREE.Vector3(1, 0, 0), from: P.cpos.clone() }); const d = P.hpMax - P.hp; P.hp = P.hpMax; return Math.round(d); }), set = async w => { await paused(t); await tap(t, 'Settings'); await tap(t, w); await tap(t, 'Back'); await t.press('.pane .go'); await t.run(100); };
@@ -91,6 +135,13 @@ export default {
     { name: 'failing starts the chapter over', file: 'js/menu.js', find: 'N.tried = 1; N.play(N.id, N.cp || 0, N.fresh);', put: 'N.tried = 1; N.play(N.id, 0, N.fresh);', test: 'the gate: too slow and you start again, in time and chapter 2 opens' },
     { name: 'half a chapter counts as a time', file: 'js/menu.js', find: 'if (N.whole) d.t =', put: 'd.t =', test: 'the gate: too slow and you start again, in time and chapter 2 opens' },
     { name: 'a guard who catches you does nothing', file: 'js/guard.js', find: "SR.emit('caught', m); m.stop();", put: 'm.stop();', test: 'caught by a guard: back to the bench, and nothing built is lost' },
+    { name: 'the wall pose stays when the flight stops short', file: 'js/bird.js', find: "S.wl.t < 0 && P.mode !== 'fly')) S.wl = null;", put: 'false)) S.wl = null;', test: 'boots catch a wall, let go of it again, and shoot off it where you look' },
+    { name: 'every punch is the same', file: 'js/bird.js', find: 'S.fin = ', put: 'S.fin = false && ', test: 'three punches in a row: the last one hits harder and throws' },
+    { name: 'the heavy suit stands to attention in the air', file: 'js/kettle.js', find: "show('hop', up ? ", put: "show('hop', false && up ? ", test: 'the heavy suit jumps with its whole body, lands on its boots, and its shadow stays on the ground' },
+    { name: 'a blow only rocks the heavy suit', file: 'js/kettle.js', find: 'var on = S.reT < .9 && ', put: 'var on = false && ', test: 'a blow shows on the heavy suit, from the side it came from and on Easy too, and makes it step without skating' },
+    { name: 'the heavy suit skates when it is pushed', file: 'js/kettle.js', find: 'S.brace = P.spd < .8;', put: 'S.brace = false;', test: 'a blow shows on the heavy suit, from the side it came from and on Easy too, and makes it step without skating' },
+    { name: 'on Easy a wrench does not show', file: 'js/kettle.js', find: 'if (!hard || G.cine', put: 'if (dmg < 6 || G.cine', test: 'a blow shows on the heavy suit, from the side it came from and on Easy too, and makes it step without skating' },
+    { name: 'a blow moves the heavy suit in a scene', file: 'js/kettle.js', find: 'if (!hard || G.cine || P.frozen || ', put: 'if (!hard || ', test: 'a blow shows on the heavy suit, from the side it came from and on Easy too, and makes it step without skating' },
     { name: 'going down costs nothing', file: 'js/levels/coast.js', find: 'P.charge = Math.max(0, P.charge - 1); return false;', put: 'return false;', test: 'the rig goes down and gets back up, for one charge' },
     { name: 'pause does not stop the game', file: 'js/main.js', find: 'if (!G.paused && !page) { SR.Cam.turn(In.look, real); acc += dt;', put: '{ SR.Cam.turn(In.look, real); acc += G.paused ? real : dt;' },
     { name: 'the save is not written', file: 'js/core.js', find: 'localStorage.setItem(GKEY, JSON.stringify(SR.save));', put: '' },

@@ -35,6 +35,8 @@ Santa Claus
 San Sebastian
 Santa Paula
 --- 30
+Santiago
+Santorini
 
 [gem]
 San Pedro Sula
@@ -248,6 +250,12 @@ San Zeno
 Santa Maria del Mar
 San Telmo
 San Mames
+Santiago
+Santorini
+Santander
+San Antonio Bay
+Santa Susana|santa susanna
+Santa Margherita Ligure|santa margherita
 
 [drop]
 sao tome and principe

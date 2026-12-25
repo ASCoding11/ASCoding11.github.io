@@ -35,11 +35,12 @@ charcoal ice cream
 black garlic
 chocolate cake
 --- 30
+black pudding
+squid ink
+vegemite
 
 [gem]
-squid ink
 huitlacoche
-black pudding
 black truffles
 salmiakki
 
@@ -115,7 +116,7 @@ Dutch drop|drop
 Black gumdrops
 Black cotton candy
 Devils food cake
-Black Forest cake
+Black Forest cake|black forest gateau
 Black magic cake
 Black bottom pie
 Black bun
@@ -319,6 +320,11 @@ Black chickpea curry
 Black sesame smoothie
 Black goji tea
 Charcoal smoothie
+Guinness
+Stout
+Black Velvet
+black pudding|black sausage
+eggplant|aubergine
 
 [drop]
 aztec caviar

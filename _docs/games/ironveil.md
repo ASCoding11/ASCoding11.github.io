@@ -68,6 +68,8 @@ time in three in the yard, where the second tank is still to come. Somebody who 
 for Warzone, and `enemy.js` works without it). `MIX` says which mission has which, `N` holds the timings. The
 officer has the only cap, the grenadier the only gas mask and the only grenades. `EN.fetch(gates, then)` in a
 mission sends a man running for help instead of calling a wave at once; if he is stopped, `then` never runs.
+While he runs no goal is printed over his mark (`MO.jobs.mark`, read by `hud.js`; test: the end of `tests/jobs.js`): a goal behind it keeps only its
+diamond, or waits if that would be under the mark. The compass still shows it.
 
 **Rounds that miss, and grenades (25 December 2026; test: `tests/nerve.js`).** `js/nerve.js`, campaign only (index.html does not
 load it for Warzone; `enemy.js`, `weapon.js` and `actions.js` work without it); its numbers are `MO.nerve.N`. Until then a round past a man's
@@ -89,6 +91,14 @@ come after some 20 s, so missions take no longer. A man who was watching needs 0
 poor as any first one. An officer stays back while there is somebody to send. Men the mission itself has sent (`onto`, `climb`, `runTo`) are
 left alone. A mission file may have `press()`: while it says true they all run in as before. Rail Yard has one at the truck, which waits while
 men are about: hanging back let it drive off, so a straight sprint to it on Regular worked 12 times in 12 (`tests/yard.js`; 1 in 12 without the roles, 12 in 30 now).
+
+**Nobody hangs back to shoot at your squad (25 December 2026; test: the end of `tests/flank.js`).** A man on his way to you stopped as soon as he saw one
+of yours, and stayed for as long as he saw him. Where your squad hits a quarter as often on purpose (`lean`), two of them could shoot at each other
+for a minute and a half, and an officer behind them waited for that man to go in first. On The Crossroads the first attack so took 99 to 121 s, with
+nobody in sight for up to 84 s of it, and The Bridge's hold had gaps of up to 110 s. Now he stops for 4 to 7 s (`mate.stop`) and goes on for 5 to 8
+(`mate.go`) before he stops for another; the man whose turn it is to come in for you, or to go round, for 2 s at most
+(`mate.sent`; nobody else is sent while he stands there); and an officer does not wait for somebody who went in more than 20 s ago (`over`, `flank.js`). The first
+attack takes 34 to 49 s. A slow test player finished The Crossroads in 319 to 325 s (307 to 401) and The Bridge in 226 to 239 s (277 to 407), hurt no more than before.
 
 **When they have lost you (25 December 2026; test: `tests/search.js`).** Campaign only (`FL.lost` and `FL.look` in `js/flank.js`, numbers in
 `MO.flank.W`). A man who reached the place where he last saw you and has not seen you for 14 s used to stand there for 7 s with the others and
@@ -123,6 +133,16 @@ corner and looks into it, his course swings round (8 radians a second, 16 near t
 going, and takes a step to stop. Under 1 jump in 100 m is left (the squad 0 to 12, small ones) at the same pace over a route (3.8 m/s), and the lean `pose()` gives
 a man who turns or brakes now shows. A route a mission sends up a stair (`climb`) is left as it was. Rail Yard's sprint is no easier for it: 6 of 24 on
 Regular with it and without.
+
+**What a guard's body says (25 December 2026; test: `tests/tells.js`).** `js/tells.js`, campaign only, as `nerve.js`; its numbers are `MO.TUNE.tells`.
+A guard who half saw you looked straight ahead until he was in the fight, his weapon came up with no sign that he was surprised, and one with nothing to do
+swayed on the spot. Now his head comes round to you, and his chest after it, while he makes you out (`aware` 0.18 to 0.5, about 0.6 to 1.1 s before he is
+sure), and goes back if he loses you. The moment he knows, he jerks back before his weapon comes up. If he has others to tell he stands and points at you,
+and so does an officer who whistles a man forward. While he waits he looks about and over his shoulder, checks his weapon or its bolt, eases his neck, tugs
+his strap, wipes his face or sets his helmet; your own men do too. Only what you see changed: how far he sees and how fast he notices is still
+`enemy.js`, and the 0.2 s a start costs him comes off the wait before his first shot, so that comes when it did. Measured with `yard.js`, before in
+brackets: regular, sprint 26 of 72 (20 of 60), fight 57 of 72 (18 of 20); veteran, fight 4 of 24 (3 of 20), sneak 17 of 24 (18 of 24).
+To add something he does while he waits: a line in `ACT` and its name in `WAIT`; look at a film strip of it, since a hand can end up in a helmet.
 
 **They work the bolt, run dry and reload (25 December 2026; test: `tests/drill.js`).** `js/drill.js`, campaign only, as `nerve.js`; its numbers are
 `MO.TUNE.drill`. A rifleman stood still between his shots and nobody but you ever ran out. Now a rifleman works his bolt after each shot and reloads after
@@ -234,7 +254,8 @@ new step of the start must be short, or be split. `window.__ready` still means t
 shaders and the pictures earlier was tried and took longer. Warzone still loads first and then shows its lobby.
 
 **When something goes wrong (22 December 2026):** settings of the wrong kind or out of range go back to their
-defaults (`js/core.js`); if a step of the start fails, the loading screen says so and has a Reload button; if the
+defaults (`js/core.js`); if a step of the start fails, the loading screen says so and has a Reload button (with no
+graphics at all, the site's own box, `#autores-no3d` in `autores.js`, covers the page, so the button goes into that box; Warzone does the same); if the
 browser takes the graphics away (`webglcontextlost`), the game pauses and `#glost` offers a reload, since every
 texture was drawn on the card at start-up. The campaign closes with one too, after mission 8 and before its grade
 (`MO.cine.film('end', …)`, played by `ending()` in `main.js`; the Story screen has it again once the mission is
@@ -320,7 +341,9 @@ a head-high trench runs from behind the huts to the bunker's door, out of that g
 The bunker's doorway is 2 m wide so the path grid has a free cell in it: soldiers and the squad go in and out. The
 mission names its three ways through the fence in `via`, so a long path that fails is tried again through the
 nearest of them. Once the alarm is raised Hale and Marsh run in from the road to join you; with both targets down
-the enemy shells his own compound, so the run to the treeline is under fire. The generator is optional: blowing it
+the enemy shells his own compound: the shells fall round you until you are through the fence, then behind you, and a
+patrol of four (`WOODS`) comes in from the trees to cut you off, once (`st.cut`; 25 December 2026, test:
+`tests/woods.js`; until then the last 150 m were 41 s of running with nobody in sight). The generator is optional: blowing it
 kills the floodlights and the sweeping searchlight. The searchlight spots you if you stand in its beam for about
 half a second. Once the compound is alerted the radio calls the artillery: a 2:30 clock under the objective; if it
 runs out, a barrage lands on you and the mission fails. The clock stands still while a charge burns on the
@@ -339,7 +362,8 @@ demolition charges on the parapets (hold E; these targets are `instant`: no fuse
 the east end is clear there is a checkpoint behind its sentry box, out of sight of the gun across the river; a
 machine gun in the north-west nest covers the length of the bridge and can't be flanked, so it is a job for the
 rifle or a grenade. Part two: hold the bridge through three counter-attacks from the west bank (each start is a
-checkpoint; soldiers can only cross by the bridge); ammunition is stacked at the east sandbags (walk up to it, every
+checkpoint; soldiers can only cross by the bridge); the pause between them is 17 s, or ends some 9 s in once you are set: loaded, restocked, healed and at the sandbags (`W.ready`, 25 December 2026,
+test: `tests/pauses.js`); ammunition is stacked at the east sandbags (walk up to it, every
 20 s); the last attack brings mortars (a thump, then a bomb where you stood 2.6 s before; see "Mortar bombs" below).
 When the third attack is
 beaten a tank of ours (plain olive, no markings) comes up the east road and the mission ends where you stand.
@@ -390,6 +414,10 @@ in the belfry watches the square, not the stairs (a soldier with `perch` in `ene
 a floor the path grid knows nothing about, turns, looks and fights, but never walks). The belfry's sill is thin and
 0.85 m above the floor: standing at an arch you see the square, the main street both ways and the mouths of the
 streets south; kneeling leaves only your eyes over it, and lying down hides you.
+Six men hold the way in: a patrol in the back street, two at the courtyard gate, one walking the courtyard, one inside
+the tower and the lookout. Until 25 December 2026 none of them was there: `skipPost` is asked before `onBegin` sets the
+first phase, and it left out the part "behind you" (a mission's `skipPost` must read a missing phase as the first one).
+`tests/play.js` now counts the men each mission begins with.
 
 **The watch:** Marcel (a civilian rig, kind `c` in `enemy.js`: a long belted brown overcoat, a beret and a satchel,
 nothing in his hands, his arms swinging as he walks and over his head when he is pinned down) walks a set route
@@ -405,6 +433,13 @@ elsewhere they keep closing in. With hunters near, he runs to the nearest place 
 kneels there; with none near, he walks on, hurrying once they know him. His health (`MO.TUNE.courier`: a rifle hit
 takes 6.5 of his 100, a submachine-gun round 3.2, before the Difficulty setting, and it comes back after 7 s without
 a hit) is a bar under the objective, and if he dies the mission fails.
+
+The belfry is not out of reach (25 December 2026, test: `tests/stairs.js`): during the watch, whoever is after you comes
+up the stairs (`comeUp`, `WAY`, with `enemy.js`'s `climb`, as at The Battery), one man at a time, called out as he steps
+onto the first flight, about seven to twelve seconds before he fires; then he goes round the bell till he sees you. The next is sent
+nine seconds after he is down. Nobody is sent while Marcel is under fire or under 55 health, so they fill the gaps
+between the waves; leave the belfry, or let the shelling start, and he turns round. Until then they ran round the foot of
+the tower for as long as you stayed up there.
 
 **Getting out:** once he is out of the square, whoever is left comes for you, and five seconds later mortar bombs
 fall round the tower (a falling whistle, `incoming` in `audio.js`, then the burst); the roof is hit after about 8 s
@@ -451,7 +486,9 @@ smoke drifting out to sea, the barrel running back and forward, and, if you are 
 going out (`gal` on their lights) and dust coming down from the ceiling. After the alarm a gun fires only while a
 man is still in its casemate. If they see you before the guns go, the alarm sounds and help comes up the road, round
 the west end of the bank or in at the gallery's doors; the first gun to go wakes the whole battery anyway
-(`M.alarm`), and after each gun more men come down the gallery from both doors. With the fourth, men come up the
+(`M.alarm`), and after each gun more men come down the gallery from both doors. The last gun, whichever you
+left for last, is guarded: three men come in at its end of the gallery when you are within 24 m of it (`st.guard`, 25 December 2026;
+test: `tests/pauses.js`), where there used to be nobody at all. With the fourth, men come up the
 road and out of the trench line's east end, and there is a man on the post's roof (`perch`). Up the stair, and fire
 the red flare from its box on the roof (`flareBox`: an `instant` target 4.5 m up, `y0`, whose `foot` is the walkable
 spot at the foot of the stair, which `__mo.reach()` checks instead of a spot round the target). The flare climbs
@@ -515,7 +552,8 @@ down to the barricade with Abbott and Reyes (the first attack starts when you ge
 during it, when you have not fired or thrown anything for 15 s, your own men hit a quarter as often, because they
 used to beat that attack without you), and the
 attack comes up the street and through the gardens and the orchard either side. When it is beaten (a checkpoint)
-there is a breath, with ammunition behind the barricade, then a second attack by the east road under mortar fire
+there is a breath, with ammunition behind the barricade (they set off after 8 s, or as soon as you are loaded, restocked and healed,
+`st.off`; `st.sent` is when it is announced, 25 December 2026), then a second attack by the east road under mortar fire
 (`mortar()`: a whistle, then a burst 1.15 s later on open ground 8 to 22 m from you, every 2.6 to 5.4 s). When that
 is beaten (a checkpoint), the first tank comes up the south road, stops at the hedgehogs and shells the barricade,
 with three men posted round it and a few more coming up behind: you go round through the gardens to the west and set
@@ -523,7 +561,7 @@ a charge on its engine deck from behind. That starts the fall-back: more armour 
 through the square to the farm, under mortar fire and with an attack following (Abbott's and Reyes's posts move to
 the farm's west and east gates). Once you are in the yard (a checkpoint) the farm's west side is attacked, and when
 that is beaten, or after 80 s, the second tank comes in by the east road, turns up the north road and stops in the
-lane mouth (a checkpoint), firing down the lane into the yard. It is forty seconds on the road, so two riflemen come ahead
+lane mouth (a checkpoint), firing down the lane into the yard. It is 35 s on the road (43 before `road: 5.4` on its target, the speed of its first stretch, 25 December 2026), so two riflemen come ahead
 of it over the fields to the west (`st.scouts`; not when you come back in at that checkpoint, where the tank has already
 stopped); until 25 December 2026 there was nothing to do but wait. You go out through the farmhouse's back door and
 round by the fields to the north road, and set a charge on that one too; then the relief column's two lorries are on
@@ -819,13 +857,19 @@ when mission 5 needed more), two particle pools (the lit one also draws solid ch
 that fall, spin and bounce on the floor under where they were made; a streak's quad, kind 1, and a ground ring's,
 kind 2, come out back to front, and until December 2026 the pools and the rain drew only the front of a quad, so no
 tracer, spark, spray or raindrop had ever been drawn (0 pixels changed with the rain on or off): both sides are
-drawn now, the rain at 0.4 of the brightness it was written with, and only one round in three of yours, one in two
-of theirs, is a tracer), bullet holes (below), brass, three shared flash lights (two on Low; a flash takes a free
+drawn now, the rain at 0.32 of the brightness it was written with (since 25 December 2026 a drop is never thinner than
+a pixel and a half, and never takes light away: before, each was a dotted line with black dots down it, because its
+shading went below nothing at the edge pixels; `tests/rain.js`), and only one round in three of yours, one in two
+of theirs, is a tracer), bullet holes (below), spent cases (`F.shell`, in the shape of what was fired: the Thompson's
+short .45, the rifles' long .30-06, the M1's empty clip; until 25 December 2026 one shape did for all three and had no
+colours of its own, which a Builder material draws black, so the brass was black blocks), three shared flash lights (two on Low; a flash takes a free
 one, else the one closest to going out: from 2 to 5 December 2026 that search was commented out by mistake, so every
 flash took the first light and put out the one before, and firing just after a blast cut its glow short; a flash can
 light your own gun and hands less than the world, and your own muzzle flash gives them only 0.3 of it,
 `MO.weapon.flashOnGun`, set by `F.forGun` around the gun's own pass: at full strength, half a metre from the
-receiver, it lit your trigger hand like a lamp on every shot until December 2026); camera shake is a 0 to 1 "trauma"
+receiver, it lit your trigger hand like a lamp on every shot until December 2026; and since 25 December 2026 the shine
+of any light on the gun levels off, `gS` in `gunmodel.js`, because the Thompson's flat top was a white slab whenever
+you faced the moon: `tests/shot.js`); camera shake is a 0 to 1 "trauma"
 that decays, `MO.fx.shake`, which the frame loop turns into a smooth wobble by its square: a blast sets it by
 distance, a hit on you adds to it, and so do your own shots up to a limit, `joltCap`; on top of it, since December
 2026, the picture's own shake, added to the camera in `F.update` after the gun has fired so it never moves where
@@ -865,7 +909,10 @@ parts, bare steel, oiled walnut, webbing and leather, on three texture families 
 `gunwood` and `gunweb`), worn bright on every edge that sticks out and dark with old oil and dirt in every recess,
 both worked out from the built shape by `finish()` (long triangles split to 12 mm, then the curvature along each
 edge and how much of the gun lies within 3 cm round each point, from a grid of 2.5 mm cells; the vertex colour
-carries brightness, wear and depth; about a second a gun at load), with slotted screws, domed pin heads, sling
+carries brightness, wear and depth; about a second a gun at load; corners at the same spot share their wear, up to
+the sharpest edge of their own triangle, or a bevel's bright line comes and goes like stitching, test: `sights.js`;
+a scratch is never drawn thinner than the texture's own dots, or it turns into a row of dashes: `sw` in `gunmetal`
+and `gunwood`, which are 1024 across on High, `px`), with slotted screws, domed pin heads, sling
 swivels and a sling on each gun hanging in a loose curve below the hands (webbing on the Thompson and the M1,
 leather with a brass hook on the M1903), the M1's clip latch, safety and handguard ferrule, and the M1903's grasping
 grooves and cross bolts: about 55,000 triangles a gun with the hands; the rifle is drawn round the Thompson's two
@@ -895,8 +942,9 @@ instant-hit shots. In a reload the hands turn to hold what they carry (the hand 
 moved without turning they showed the palm the wrong way round): the Thompson's left hand takes the magazine by its
 side, pulls it down and away and pushes a full one home; the M1's right hand leaves the grip for a clip at the belt,
 brings it over the opening and presses it in. A shot kicks the gun in the hands (`rc` in `weapon.js`: snapped back
-and up at once, then sprung home; about 2.1 cm and 2 degrees for the Thompson, 6.5 cm and 6.5 degrees for the
-rifles, `vk` per gun, 0.6 of it when aimed, each round a little different; until December 2026 a shot moved the gun
+and up at once, then sprung home; about 3.5 cm and 3.3 degrees for the Thompson, 6.5 cm and 6.5 degrees for the
+rifles, `vk` per gun, 0.6 of it when aimed; the Thompson's own `hk` is used instead in the campaign since 25 December
+2026, since at 2.1 cm, 1.1 aimed, it hardly stirred while it fired, and in Warzone it is as it was; each round a little different; until December 2026 a shot moved the gun
 under a millimetre, and until later that month the kick was 1.3 times smaller). The view, per shot and per gun's
 `kick` (1.3 for the Thompson, 2.86 for the M1, 3.12 for the M1903: 1.3 times what they were until December 2026;
 0.62 of it when aimed, 0.85 crouched, 0.6 lying down): a kick up that comes back (`P.kickP`, 0.019 rad; a third more
@@ -913,7 +961,16 @@ a round up to 0.65 for automatic fire, 0.36 up to 0.5 for a rifle). A hot barrel
 (the gun's `smoke`: 0.045 a Thompson round, 0.11 an M1 round, 0.16 a sniper round; it cools by 0.28 a second), and
 once the shooting stops, while it is over 0.12, wisps curl up off the muzzle from `MO.fx.barrelSmoke`, a pool of its
 own (`F.gunSmoke`) on layer 1, so the gun's camera draws it and it rises from the muzzle as you see it; fainter when
-aimed, none from a short burst. From 7 to 8 December 2026 a comment had swallowed the climb and the sideways path,
+aimed, none from a short burst. The muzzle flash (25 December 2026, `burn` in `weapon.js`) is new every shot: tongues
+of uneven length round a small white-hot core, and a ragged flame thrown forward, orange at the edges; aimed it is
+0.7 of the size (not in Warzone), and a few grey puffs follow it (`F.shotSmoke`, five for a rifle, two for the
+Thompson). Until then it was a round yellow glow that covered what you shot at. Test: `tests/shot.js`. A soldier's
+flash (25 December 2026, `F.flash` in `fx.js`, `EN.flash` and `showShot` in `enemy.js`; the campaign's enemies, your
+squad, the tank's machine guns and Warzone's practice soldiers; Warzone's players and bots have none, only the light) is the same kind of fire at the end
+of his barrel, drawn once he is posed, with a little smoke; past 12 m it swells to 0.9 m so it is as easy to see as the
+round yellow ball it replaced, which hung in front of his chest; your own men had no flash at all. Only what you see
+moved to the muzzle (flash, light, smoke, the tracer's start): the round is still traced from where `shoot()` always
+traced it. Test: `tests/flash.js`. From 7 to 8 December 2026 a comment had swallowed the climb and the sideways path,
 so the view only kicked and came back. The M1 plays the M1903's report (the same .30-06 round) with its action
 cycling after it, and the Thompson's shot has a heavier low end. A hit you score ticks in your ears as the marker
 shows (`hitmark`, higher for the head; `killmark`, a heavier double tick, on a kill). Getting hit flinches the view
@@ -1124,6 +1181,10 @@ was not measured):
   time, without a reload. A steady 30 frames a second is left alone: a browser saving power gives every page that. What
   it came to is kept for a week (`localStorage` `ironveil:auto` = `{q, n, t}`), and if every step was not enough the
   next visit starts on Low. A quality chosen in Settings is never touched, and picking Auto again forgets it.
+- **How sharp it starts** (25 December 2026, both games). `autores.js` remembers its resolution step for the next visit
+  (`localStorage` `autores:<page>`), but on a 60 Hz screen it never gives one back (it steps up under 15 ms a frame; a frame
+  there takes 16.7), so the picture ended at half size after a few visits. Now `index.html` starts each visit two steps
+  sharper than the last one ended; a computer that really is slow loses them again in seconds. Test: `tests/sharp.js`.
 - **No graphics card:** if the browser draws in software (graphics acceleration switched off, or no driver), the title
   says so and where to turn it on (`R.noCard`).
 
@@ -1251,6 +1312,9 @@ it read as a wall. The bushes in The Radio Mast's woods (`PR.bush`) are a cluste
 over them instead of one smooth dark ball. Leaves (`leaves` and `hedge` in `tex.js`) are matte and reflect half as
 much sky (the `env` setting on a material preset), since a crown or a bush is thousands of leaves at every angle
 with no single shine; before, leaf masses caught the moon like wet balloons and the bushes looked like boulders.
+Leaves keep a fifth of the highlight a light makes on them (`shine` in `tex.js`: `leaves`, `hedge`, `leafcard`, `needlecard`; 25 December 2026, test:
+`tests/leaves.js`). With the moon behind a tree every leaf caught it edge on, as wet glass would, and a crown was paler than the sky behind it: 8% of what
+the leaves covered on Night Drop, 27% at The Château; now 0 and 2%. Snow on a fir stays white. Warzone's day map keeps the 0.15 it had (`dayLeaves`, `mp.js`).
 Leaf cards (`leafcard`) are lit the same on both faces, as if they faced out from the crown, hedge or bush they sit
 on: three.js turns a double-sided material's lighting direction round on its back face, so until December 2026 every
 card that showed you its back was lit as if it faced into the crown, and on the side away from the moon about half
@@ -1263,6 +1327,12 @@ drawn exactly as before. A hedge is the same shape on every quality (both its sh
 and so is each of a bush's masses (each has a stream of its own): Low builds coarser hedge bodies and banks, fewer
 leaf cards, and three of a bush's ring of masses, a little bigger. They cost about 4 to 8% more triangles a frame on
 Low and 6 to 15% on High, with the same number of draw calls.
+
+**The words on the picture read on anything (25 December 2026).** Every word of the HUD has a dark rim (`--shadow`,
+`index.html`), the quieter ones are a solid grey (`--dim` on `#hud`), and the bars, pips and diamonds have a thin dark
+edge. Before, white over lit snow or a dusk sky was as good as gone, because a see-through white shows its own shadow.
+Check a change here on a nearly white picture. On a computer, a goal's marker that would lie on a radio line stands just
+over it (`layout` and `H.update`, `hud.js`; test: `tests/lines.js`). Warzone has the same rim, but its markers stay put.
 
 **Words at the foot of the picture on a computer (25 December 2026; test: `tests/lines.js`).** A radio line is up to three lines long and grows upward; the notice
 (`#h-msg`, "Stop the runner...") and the prompt (`#h-prompt`) stand at 70% and 62% of the height, or, in a low window, just above where a third line would be, because at 960x540
@@ -1609,6 +1679,14 @@ that is still held goes on repeating, and that takes it up again. Cmd and a lett
 nothing in the game (Cmd and C used to crouch as well); only Cmd and an arrow is held back, as before, so it does not
 leave the page in a fight.
 Tested with sent key events, not on a real Mac. Shared with Warzone.
+
+**The browser's own keys (25 December 2026; test: `tests/keys.js`).** While you play (`I.active`), Tab, Space, the arrows
+and every letter pressed with Control are kept from the browser, in both layouts and for the repeats of a held key too:
+before, holding Tab for the map moved the browser's focus off the game, and crouching with Control in the Classic layout
+let Control+R load the page again and Control+F open the search bar. Control+W, which closes the tab on Windows and
+Chromebooks, can't be stopped by a page, so with Control down in play the browser asks before it closes (`beforeunload`);
+if the player stays, every key is let go, because none of them will be heard coming up. With Control up nothing is asked,
+and in the menus every key is the browser's own again.
 
 **Where an attack comes from (25 December 2026; test: `tests/attacks.js`).** While you hold The Bridge and The Crossroads a red "Enemy
 attack" marker stands on the side the men come in on, in the view, on the compass and on the round map: only while that attack is on,

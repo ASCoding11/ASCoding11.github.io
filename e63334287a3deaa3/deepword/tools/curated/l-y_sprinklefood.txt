@@ -35,6 +35,7 @@ ranch seasoning
 cilantro
 croutons
 --- 30
+vinegar
 
 [gem]
 furikake
@@ -44,3 +45,16 @@ za'atar
 nutritional yeast
 old bay
 dukkah
+
+[add]
+Ketchup|tomato ketchup|tomato sauce
+Worcestershire sauce|worcester sauce|lea and perrins
+Aromat
+Maggi
+Chip spice
+Seeds
+hot sauce|tabasco
+cocoa powder|chocolate powder
+almonds|flaked almonds
+fried onions|crispy onions
+cheese|grated cheese

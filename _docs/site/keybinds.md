@@ -23,4 +23,5 @@ Change keys / Controls buttons are hidden in the touch layout (`body.touch`).
 **Spanish** (lang.js, when the page loads it): keybinds.js adds the panel's own words and common key and action
 names once (guarded by `if (window.BackRoomLang)`), and builds its messages and aria-labels with the action and key
 names in the page's language (a game's own dictionary supplies its action names); in English, or without lang.js,
-every string is as before.
+every string is as before. A `data-kb` hint that joins several keys ("LEFT CLICK · E") is written key by key in the page's
+language, unless the game's dictionary has the whole hint, which then wins. Hints are redrawn when the language changes.

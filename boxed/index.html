@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
+<script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
+<script src="/boxed/es.js"></script> <!-- Boxed's Spanish words -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Boxed – Real AMC 10 &amp; AIME Problems, Daily and Live</title>
 <meta name="description" content="A free competition math game with real AMC 10 and AIME problems. Solve a new set of five every day, practice at your level, or host a live round for your math team where everyone answers on their phone.">
@@ -439,7 +441,7 @@ input.code{text-transform:uppercase;font:700 26px/1.2 var(--head);letter-spacing
       <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
         <span class="phase" id="phaseChip">Lobby</span>
         <span class="muted" id="roundLbl"></span>
-        <span class="muted">Code <span class="code" id="codeLbl"></span></span>
+        <span class="muted">Code <span class="code" id="codeLbl" data-noi18n></span></span>
       </div>
       <div><div class="timer" id="timer">–:––</div><div class="timebar"><i id="timebar"></i></div></div>
     </div>
@@ -509,6 +511,9 @@ const BANK=[["2019 AMC 10A","a","IS48JyBuIi4hbiIsKSEnLjwhJm8lLyBvJQ==",[],"ANAAC
 (() => {
 "use strict";
 const $ = id => document.getElementById(id);
+// The page's language (lang.js). Whole lines on screen are translated by lang.js itself from es.js; LT() is for what it
+// can't reach: the share card's canvas, the share text and picture label.
+const LT = window.BackRoomLang ? BackRoomLang.t : (s, v) => s.replace(/\{(\w+)\}/g, (m, n) => v && v[n] != null ? v[n] : m);
 const store = {
   get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
   set(k, v){ try { localStorage.setItem(k, v); } catch(e){} },
@@ -858,7 +863,7 @@ function texToHTML(src, figLink){
     return out;
   };
   return String(src).replace(/\r/g, "").split(/\[asy\][\s\S]*?\[\/asy\]/i).map(part =>
-    part.split(/\n\s*\n/).map(x => x.trim()).filter(Boolean).map(x => "<p>" + text(x.replace(/\s*\n\s*/g, " ")) + "</p>").join("")
+    part.split(/\n\s*\n/).map(x => x.trim()).filter(Boolean).map(x => "<p data-noi18n>" + text(x.replace(/\s*\n\s*/g, " ")) + "</p>").join("")
   ).join(fig);
 }
 function showHF(el, c, n, latex){
@@ -874,12 +879,14 @@ function problemLinks(c, n){
 }
 function showProblem(el, c, n, token){
   el.dataset.token = token;
+  el.removeAttribute("data-noi18n");
   el.innerHTML = '<p class="loading">Loading the problem…</p><p class="loading-alt">Taking a while? ' + problemLinks(c, n) + '.</p>';
   within(loadContest(c), 8000).then(map => {
     if (!map[n]) throw new Error("missing");
     return map[n];
   }).catch(() => within(loadOne(c, n), 8000)).then(html => {
     if (el.dataset.token !== token) return;
+    el.setAttribute("data-noi18n", ""); // the problem itself stays in English
     el.innerHTML = html;
   }).catch(e => {
     if (CBYID[c].type !== "i") throw e;
@@ -889,6 +896,7 @@ function showProblem(el, c, n, token){
     });
   }).catch(() => {
     if (el.dataset.token !== token) return;
+    el.removeAttribute("data-noi18n");
     el.innerHTML = '<div class="fail"><p>The AoPS Wiki isn\'t letting Boxed load its problems right now.</p><p>' + problemLinks(c, n) + ', then answer below.</p></div>';
   });
 }
@@ -1001,7 +1009,7 @@ const CARD = {w: 1080, h: 1350, ground: "#1B1D21", panel: "#23262B", line: "#353
 const CARD_HEAD = '"Inter Tight","IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif';
 const CARD_SANS = '"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif';
 const CARD_MONO = '"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace';
-const commas = n => { n = Math.round(+n || 0); try { return n.toLocaleString("en-US"); } catch(e){ return String(n); } };
+const commas = n => { n = Math.round(+n || 0); if (window.BackRoomLang) return BackRoomLang.num(n); try { return n.toLocaleString("en-US"); } catch(e){ return String(n); } };
 
 /* Draws the card on a canvas (1080 x 1350). d holds numbers only:
    {kind:"daily", day, pts, max, right, cells:[{s:"r"|"w"|"s", label}], streak} or {kind:"live", place, of, pts, right, asked}. */
@@ -1045,7 +1053,7 @@ function drawShareCard(cv, d){
   const wordW = ctx.measureText("Boxed").width || 190, boxW = wordW + 52, boxH = 104;
   text("Boxed", M + 26, M + 77, CARD.ink, "left");
   ctx.strokeStyle = CARD.accent; ctx.lineWidth = 5; ctx.lineJoin = "miter"; ctx.strokeRect(M + 2.5, M + 2.5, boxW - 5, boxH - 5);
-  const label = live ? "LIVE GAME" : "DAILY FIVE \u00B7 #" + d.day;
+  const label = live ? LT("LIVE GAME") : LT("DAILY FIVE \u00B7 #{day}", {day: d.day});
   spacing(3); fit(label, 500, 30, CARD_MONO, W - 2 * M - boxW - 48, 16);
   text(label, W - M, M + 63, CARD.ink2, "right"); spacing(0);
 
@@ -1053,8 +1061,9 @@ function drawShareCard(cv, d){
   const bandY = 1146;
   ctx.fillStyle = CARD.panel; ctx.fillRect(0, bandY, W, H - bandY);
   ctx.fillStyle = CARD.line; ctx.fillRect(0, bandY, W, 2);
-  fit("Same five problems for everyone, every day", 500, 36, CARD_SANS, W - 2 * M, 18);
-  text("Same five problems for everyone, every day", cx, bandY + 78, CARD.ink);
+  const tag = LT("Same five problems for everyone, every day");
+  fit(tag, 500, 36, CARD_SANS, W - 2 * M, 18);
+  text(tag, cx, bandY + 78, CARD.ink);
   fit(SHARE_ADDR, 600, 46, CARD_SANS, W - 2 * M, 20);
   text(SHARE_ADDR, cx, bandY + 148, CARD.accent);
 
@@ -1070,13 +1079,13 @@ function drawShareCard(cv, d){
   };
   if (live){
     line("#" + commas(d.place), 700, 380, CARD_HEAD, CARD.ink, 0, 80);
-    line("of " + commas(d.of) + (d.of === 1 ? " player" : " players"), 500, 44, CARD_SANS, CARD.ink2, 36, 20);
-    line(commas(d.pts) + (d.pts === 1 ? " point" : " points"), 600, 76, CARD_HEAD, CARD.ink, 84, 28);
-    line(commas(d.right) + (d.asked >= d.right && d.asked > 0 ? "/" + commas(d.asked) : "") + " right", 500, 44, CARD_SANS, CARD.ink2, 38, 20);
+    line(LT(d.of === 1 ? "of {n} player" : "of {n} players", {n: commas(d.of)}), 500, 44, CARD_SANS, CARD.ink2, 36, 20);
+    line(LT(d.pts === 1 ? "{n} point" : "{n} points", {n: commas(d.pts)}), 600, 76, CARD_HEAD, CARD.ink, 84, 28);
+    line(LT("{n} right", {n: commas(d.right) + (d.asked >= d.right && d.asked > 0 ? "/" + commas(d.asked) : "")}), 500, 44, CARD_SANS, CARD.ink2, 38, 20);
   } else {
     line(commas(d.pts), 700, 320, CARD_HEAD, CARD.ink, 0, 80);
-    line("of " + commas(d.max) + " points", 500, 44, CARD_SANS, CARD.ink2, 36, 20);
-    line(d.right + "/" + d.cells.length + " right", 600, 72, CARD_HEAD, CARD.ink, 66, 28);
+    line(LT("of {n} points", {n: commas(d.max)}), 500, 44, CARD_SANS, CARD.ink2, 36, 20);
+    line(LT("{n} right", {n: d.right + "/" + d.cells.length}), 600, 72, CARD_HEAD, CARD.ink, 66, 28);
     // the five results: green right, red wrong, grey skipped, each with a mark so they read without colour too
     const n = d.cells.length, gapX = 26, size = Math.min(116, Math.floor((inW - gapX * (n - 1)) / Math.max(1, n))), x0 = cx - (n * size + (n - 1) * gapX) / 2;
     rows.push({gap: 58, h: size, draw: y => d.cells.forEach((c, i) => {
@@ -1095,7 +1104,7 @@ function drawShareCard(cv, d){
     const ls = Math.min(...lab.map(t => fit(t, 500, 24, CARD_MONO, cellW, 15)));
     ctx.font = "500 " + ls + "px " + CARD_MONO;
     if (lab.every(t => t && !(ctx.measureText(t).width > cellW))) rows.push({gap: 24, h: Math.round(ls * .73), draw: y => { ctx.font = "500 " + ls + "px " + CARD_MONO; lab.forEach((t, i) => text(t, x0 + i * (size + gapX) + size / 2, y + Math.round(ls * .73), CARD.ink2)); }});
-    if (d.streak >= 2) line(commas(d.streak) + " day streak", 600, 44, CARD_SANS, CARD.ink, 62, 20);
+    if (d.streak >= 2) line(LT("{n} day streak", {n: commas(d.streak)}), 600, 44, CARD_SANS, CARD.ink, 62, 20);
   }
   let y = pY + Math.max(40, (pH - rows.reduce((a, r) => a + r.gap + r.h, 0)) / 2);
   rows.forEach(r => { y += r.gap; r.draw(Math.round(y)); y += r.h; });
@@ -1162,11 +1171,13 @@ function shareSheet(){
   return ui;
 }
 function shareSay(t, kind){ if (shareUI){ shareUI.status.textContent = t || ""; shareUI.status.className = "msg" + (kind ? " " + kind : ""); } }
-/* Opens the sheet. o: {card (what drawShareCard takes), text, name (the picture's file name), alt, from (id of the button to go back to)} */
-function openShare(o){
+/* Opens the sheet. make() gives {card (what drawShareCard takes), text, name (the picture's file name), alt, from (id of the
+   button to go back to)}, with its words in the page's language; it is asked again when the language changes. */
+function openShare(make){
+  const o = make();
   const ui = shareSheet(), my = ++shareSeq, wrap = document.querySelector(".wrap");
   if (shareNow && shareNow.url) try { URL.revokeObjectURL(shareNow.url); } catch(e){}
-  shareNow = {text: o.text, name: o.name, from: o.from, file: null, url: ""};
+  shareNow = {make, text: o.text, name: o.name, from: o.from, file: null, url: ""};
   const canShare = typeof navigator.share === "function";
   ui.prev.hidden = false; ui.prev.textContent = "Drawing your card\u2026";
   ui.go.hidden = !canShare; ui.go.disabled = true;
@@ -1183,11 +1194,12 @@ function openShare(o){
       ui.prev.hidden = true; ui.save.hidden = true;
       return shareSay("The picture couldn't be drawn in this browser. You can still " + (canShare ? "share or copy" : "copy") + " the text.");
     }
-    const img = document.createElement("img"); img.alt = o.alt || "Your result card"; img.width = CARD.w; img.height = CARD.h; img.src = shareNow.url;
+    const img = document.createElement("img"); img.alt = o.alt || LT("Your result card"); img.width = CARD.w; img.height = CARD.h; img.src = shareNow.url;
     ui.prev.textContent = ""; ui.prev.appendChild(img);
     ui.save.href = shareNow.url; ui.save.setAttribute("download", o.name); ui.save.classList.remove("off"); ui.save.removeAttribute("aria-disabled");
   });
 }
+document.addEventListener("backroom:lang", () => { if (shareNow) openShare(shareNow.make); }); // the card and its text are drawn words
 function closeShare(){
   if (!shareNow || !shareUI) return;
   const {from, url} = shareNow, wrap = document.querySelector(".wrap");
@@ -1303,7 +1315,7 @@ function soloAnswer(skip){
   if (CBYID[p.c].type === "a") soloPad.mark(answerOf(p.c, p.n), v);
   const cls = ok ? "r" : v == null ? "s" : "w";
   const head = ok ? "Right. +" + r.pts + " points" : v == null ? "Skipped" : "Not this time";
-  $("soloFeedback").innerHTML = '<div class="feedback ' + cls + ' pop"><b>' + head + '</b><span>The answer is <strong>' + fmtAns(p.c, p.n) + '</strong>' + (v != null && !ok ? '; you put ' + esc(fmtVal(p.c, v)) : '') + '.</span><span class="src">' + esc(p.c) + ', Problem ' + p.n + ' · ' + esc(topicName(p.c, p.n)) + ' · <a href="' + esc(problemURL(p.c, p.n)) + '" target="_blank" rel="noopener">Solutions on the AoPS Wiki</a></span></div>';
+  $("soloFeedback").innerHTML = '<div class="feedback ' + cls + ' pop"><b>' + head + '</b><span>The answer is <strong>' + fmtAns(p.c, p.n) + '</strong>' + (v != null && !ok ? '; you put ' + esc(fmtVal(p.c, v)) : '') + '.</span><span class="src">' + esc(p.c) + ', Problem ' + p.n + ' · <span>' + esc(topicName(p.c, p.n)) + '</span> · <a href="' + esc(problemURL(p.c, p.n)) + '" target="_blank" rel="noopener">Solutions on the AoPS Wiki</a></span></div>';
   $("soloCheck").hidden = true; $("soloSkip").hidden = true; $("soloNext").hidden = false;
   if (solo.mode === "daily"){
     store.set("boxed.daily." + solo.date, JSON.stringify({results: solo.results}));
@@ -1334,12 +1346,12 @@ function showDailyResults(){
   $("dailyDone").innerHTML = '<div class="results">' +
     '<h2 style="font-size:28px">Boxed #' + dayNum(s) + '</h2>' +
     '<div class="stats"><div><b class="big">' + pts + '</b><span>points out of 1,150</span></div><div><b>' + right + '/5</b><span>right</span></div><div><b>' + (st.cur || 0) + '</b><span>day streak</span></div><div><b>' + (st.best || 0) + '</b><span>best streak</span></div></div>' +
-    '<div class="res-list">' + res.map((r, k) => { const p = items[k]; return '<div class="row"><span class="bub sm ' + (r.ok ? "right" : r.v == null ? "" : "wrong") + '">' + (k + 1) + '</span><span>' + esc(p.c) + ', Problem ' + p.n + ' <span class="muted">· ' + TBYID[p.tier].label + ' · ' + esc(topicName(p.c, p.n)) + '</span><br><a class="src" href="' + esc(problemURL(p.c, p.n)) + '" target="_blank" rel="noopener">Solutions</a></span><span>' + fmtAns(p.c, p.n) + (r.ok ? "" : ' <span class="muted">(you: ' + esc(fmtVal(p.c, r.v)) + ')</span>') + '</span></div>'; }).join("") + '</div>' +
+    '<div class="res-list">' + res.map((r, k) => { const p = items[k]; return '<div class="row"><span class="bub sm ' + (r.ok ? "right" : r.v == null ? "" : "wrong") + '">' + (k + 1) + '</span><span>' + esc(p.c) + ', Problem ' + p.n + ' <span class="muted">· ' + TBYID[p.tier].label + ' · </span><span class="muted">' + esc(topicName(p.c, p.n)) + '</span><br><a class="src" href="' + esc(problemURL(p.c, p.n)) + '" target="_blank" rel="noopener">Solutions</a></span><span>' + fmtAns(p.c, p.n) + (r.ok ? "" : ' <span class="muted">(you: ' + esc(fmtVal(p.c, r.v)) + ')</span>') + '</span></div>'; }).join("") + '</div>' +
     '<div class="actions"><button type="button" class="primary" id="shareBtn" aria-haspopup="dialog">Share result</button><button id="toPractice">Keep practicing</button><button class="quiet" id="toMenu">Back to menu</button></div></div>';
   show("dailyDone");
   // the share step: the sheet with the card picture (openShare, above)
-  $("shareBtn").onclick = () => openShare({card, text: share, name: "boxed-" + day + ".png", from: "shareBtn",
-    alt: "Result card: Boxed #" + day + ", " + commas(pts) + " of " + commas(max) + " points, " + right + " of 5 right" + (streak >= 2 ? ", " + streak + " day streak" : "")});
+  $("shareBtn").onclick = () => openShare(() => ({card, text: share, name: "boxed-" + day + ".png", from: "shareBtn",
+    alt: LT("Result card: Boxed #{day}, {pts} of {max} points, {right} of 5 right", {day, pts: commas(pts), max: commas(max), right}) + (streak >= 2 ? LT(", {n} day streak", {n: streak}) : "")}));
   $("toPractice").onclick = startPractice;
   $("toMenu").onclick = () => { practiceChips(); show("landing"); };
 }
@@ -1583,7 +1595,7 @@ function board(){
 }
 function renderBoard(){
   const rows = board(), gains = state.phase === "reveal" && state.reveal ? state.reveal.gains || {} : {};
-  $("board").innerHTML = rows.length ? rows.map((r, i) => '<div class="row' + (r.id === uid ? " me" : "") + '"><span class="rank">' + (i + 1) + '</span><span style="overflow-wrap:anywhere">' + esc(r.name) + '</span><span class="pts">' + r.pts.toLocaleString() + (gains[r.id] ? '<span class="gain">+' + gains[r.id] + '</span>' : '') + '</span></div>').join("") : '<p class="muted" style="font-size:14px">No players yet.</p>';
+  $("board").innerHTML = rows.length ? rows.map((r, i) => '<div class="row' + (r.id === uid ? " me" : "") + '"><span class="rank">' + (i + 1) + '</span><span data-noi18n style="overflow-wrap:anywhere">' + esc(r.name) + '</span><span class="pts">' + r.pts.toLocaleString() + (gains[r.id] ? '<span class="gain">+' + gains[r.id] + '</span>' : '') + '</span></div>').join("") : '<p class="muted" style="font-size:14px">No players yet.</p>';
 }
 const PHASE = {lobby: "Lobby", question: "Answering", closed: "Time's up", reveal: "Answer", done: "Final results"};
 function render(){
@@ -1606,11 +1618,11 @@ function renderStage(){
   // stage header
   if (ph === "lobby"){
     stage.innerHTML = isHost
-      ? '<section class="panel"><div class="joinbig"><span class="bigcode">' + esc(code) + '</span><div><div class="state-big">Join at ' + esc(location.host + location.pathname.replace(/index\.html$/, "")) + '</div><p class="muted">' + (players.length ? players.length + ' joined so far.' : 'Start once at least one player has joined.') + '</p></div></div><div class="dots" style="margin-top:16px">' + players.map(p => '<span>' + esc(p.name) + '</span>').join("") + '</div></section>'
+      ? '<section class="panel"><div class="joinbig"><span class="bigcode" data-noi18n>' + esc(code) + '</span><div><div class="state-big">Join at ' + esc(location.host + location.pathname.replace(/index\.html$/, "")) + '</div><p class="muted">' + (players.length ? players.length + ' joined so far.' : 'Start once at least one player has joined.') + '</p></div></div><div class="dots" style="margin-top:16px">' + players.map(p => '<span>' + esc(p.name) + '</span>').join("") + '</div></section>'
       : '<section class="panel"><div class="state-big">You\'re in, ' + esc((myPlayer() || {}).name || "") + '.</div><p class="muted" style="margin-top:6px">Waiting for the host to start. ' + players.length + ' player' + (players.length === 1 ? "" : "s") + ' here.</p></section>';
   } else if (showingProblem){
     const t = TBYID[cur.tier];
-    const src = ph === "reveal" ? '<span class="src">' + esc(cur.c) + ', Problem ' + cur.n + ' · ' + esc(topicName(cur.c, cur.n)) + ' · <a href="' + esc(problemURL(cur.c, cur.n)) + '" target="_blank" rel="noopener">Solutions</a></span>' : '<span class="tier-tag">' + t.label + ' · <span class="topic-tag">' + esc(topicName(cur.c, cur.n)) + '</span> · ' + t.pts + ' pts</span>';
+    const src = ph === "reveal" ? '<span class="src">' + esc(cur.c) + ', Problem ' + cur.n + ' · <span>' + esc(topicName(cur.c, cur.n)) + '</span> · <a href="' + esc(problemURL(cur.c, cur.n)) + '" target="_blank" rel="noopener">Solutions</a></span>' : '<span class="tier-tag">' + t.label + ' · <span class="topic-tag">' + esc(topicName(cur.c, cur.n)) + '</span> · ' + t.pts + ' pts</span>';
     let extra = "";
     if (isHost && ph === "question"){ const k = cur.k, inn = players.filter(p => p.ans && p.ans[k] && p.ans[k].v != null); extra = '<div class="dots" style="margin-top:10px">' + players.map(p => '<span class="' + (inn.includes(p) ? "in" : "") + '">' + esc(p.name) + '</span>').join("") + '</div><p class="muted" style="font-size:14px;margin-top:6px">' + inn.length + ' of ' + players.length + ' answered</p>'; }
     stage.innerHTML = '<div class="sheet-head"><h2>Problem ' + state.round + '</h2>' + src + '</div>' + extra;
@@ -1623,6 +1635,7 @@ function renderStage(){
     const was = stage.firstElementChild;
     if (!was || was.boxedHTML !== html){ stage.innerHTML = html; if (stage.firstElementChild) stage.firstElementChild.boxedHTML = html; }
   } else stage.innerHTML = "";
+  stage.querySelectorAll(".dots span, .podium .name").forEach(el => el.setAttribute("data-noi18n", "")); // players' names
   // player pad
   const playerAnswering = !isHost && cur && (ph === "question" || ph === "closed" || ph === "reveal");
   padBox.hidden = !playerAnswering;
@@ -1661,7 +1674,7 @@ function renderStage(){
       dist = entries.length ? '<p class="muted" style="margin-top:12px;font-size:14px">Most common answers: ' + entries.map(([v, n]) => esc(String(v).padStart(3, "0")) + (Number(v) === right ? " ✓" : "") + " (" + n + ")").join(", ") + '</p>' : "";
     }
     const nRight = Object.keys(r.gains || {}).length;
-    rb.innerHTML = '<section class="panel pop"><div class="answer-reveal"><span class="muted">Answer</span><span class="val">' + fmtAns(cur.c, cur.n) + '</span><span>' + nRight + ' of ' + (r.of || 0) + ' got it' + (r.fastest ? '. First right answer: <b>' + esc(r.fastest.name) + '</b> in ' + (r.fastest.ms / 1000).toFixed(1) + ' s' + (r.firstBonus ? ' (+' + r.firstBonus + ' bonus)' : '') : '') + '</span></div>' + dist + me + '</section>';
+    rb.innerHTML = '<section class="panel pop"><div class="answer-reveal"><span class="muted">Answer</span><span class="val">' + fmtAns(cur.c, cur.n) + '</span><span>' + nRight + ' of ' + (r.of || 0) + ' got it' + (r.fastest ? '. First right answer: <b data-noi18n>' + esc(r.fastest.name) + '</b> in ' + (r.fastest.ms / 1000).toFixed(1) + ' s' + (r.firstBonus ? ' (+' + r.firstBonus + ' bonus)' : '') : '') + '</span></div>' + dist + me + '</section>';
   } else rb.innerHTML = "";
 }
 /* A player's own result as a card: their place, points and number right, and no names (see the share step, above). */
@@ -1670,9 +1683,10 @@ function liveShare(){
   const rows = board(), me = rows.findIndex(r => r.id === uid);
   if (me < 0) return;
   const place = me + 1, of = rows.length, pts = rows[me].pts, right = rows[me].right;
-  openShare({card: {kind: "live", place, of, pts, right, asked: state.round}, name: "boxed-live.png", from: "liveShareBtn",
-    text: "I finished #" + place + " of " + of + " in a Boxed live game with " + commas(pts) + (pts === 1 ? " point" : " points") + ".\n" + SHARE_URL,
-    alt: "Result card: finished #" + place + " of " + of + " in a Boxed live game, " + commas(pts) + " points, " + right + " right"});
+  const asked = state.round;
+  openShare(() => ({card: {kind: "live", place, of, pts, right, asked}, name: "boxed-live.png", from: "liveShareBtn",
+    text: LT(pts === 1 ? "I finished #{place} of {of} in a Boxed live game with {pts} point." : "I finished #{place} of {of} in a Boxed live game with {pts} points.", {place, of, pts: commas(pts)}) + "\n" + SHARE_URL,
+    alt: LT("Result card: finished #{place} of {of} in a Boxed live game, {pts} points, {right} right", {place, of, pts: commas(pts), right})}));
 }
 { const st = $("stage"); if (st) st.addEventListener("click", e => { if (e.target && e.target.closest && e.target.closest("#liveShareBtn")) liveShare(); }); }
 function tick(){

@@ -35,6 +35,9 @@ Donkey
 Silo
 Chicken coop
 --- 30
+Rubber boots
+Shovel
+Tools
 
 [lure]
 Pitchfork
@@ -51,3 +54,12 @@ Hayloft
 Milking stool
 Trough
 Llama
+
+[add]
+Tools
+Farm shop
+Chicken coop|coop
+Manure|cow pat|cowpat|muck
+Rubber boots|Wellies|wellington boots|wellingtons|gumboots
+ATV|Quad bike|quad
+Shovel|Spade

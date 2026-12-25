@@ -169,3 +169,17 @@ Songhai Empire|songhai
 Indus Valley Civilization|indus valley
 Ottoman Empire|ottoman|the ottomans
 Zulu Kingdom|zulu
+Celts|Celtic civilisation
+Roman Empire|Romans
+British Empire|British
+Ancient Greece|Greek|Greeks
+Mongol Empire|Mongols
+Ancient Egypt|Egyptians
+Anglo-Saxon England|Anglo Saxons|Saxons
+Duchy of Normandy|Normans
+Phoenicia|Phoenicians
+Mughal Empire|Mughals|Mughal
+Mali Empire|Mali
+Gupta Empire|Gupta
+Maurya empire|Maurya
+Parthian Empire|Parthian

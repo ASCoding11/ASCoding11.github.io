@@ -111,6 +111,23 @@ are instanced meshes, shards one plus one for their halos; Low swaps most of the
 flag, `fitModels`); a floating origin keeps numbers small. Graphics Auto / Low / Medium / High (`QP`: resolution,
 view distance, shadows on High only, glow blur on Medium and High, how many towers and motes), plus `../autores.js`.
 
+**Loading:** the menu (or How to play) comes first; the world is made behind it. In `index.html` everything heavy
+sits in `later(() => { … })` blocks (a generator where one block is long, such as `Skyway.panels()`), run by
+`drive` / `work` about 10 ms at a time, then the first chunks two at a time, then the shaders one object at a time
+(`warmUp`, which hands `renderer.compile` one object by swapping `scene.traverse` for that call; the glow's four come
+from `Skyway.bloom().warm()`). The world's names are declared in one `let` list near the top: new world code goes in a
+`later` block and its name in that list, and nothing that runs before the world stands may touch them (`jobs` is null
+once it does; `resize`, `setBall` and the Graphics buttons check). The blocks run in the order written. Start pressed
+early shows "Loading…", works 45 ms at a time and then starts the run. `locker.js` waits in `LOOK.waiting`. `__ra`
+exists only once the world is made, `__ra.warming` says the shaders are still being made and `__ra.run` finishes them.
+`sun.castShadow` must be set as `draw` sets it, or shaders are made twice; shader error checks are on only on
+localhost.
+
+**Pausing:** behind the pause screen (and Settings opened from it) the picture is drawn once and left: a press, key,
+input, new window size or ball change draws it again, so anything else that changes the picture while paused must call
+`redraw()`. `AutoRes` is held meanwhile, and the sound is suspended 1.2 s after the last press (`AU.sleep`; `AU.init`
+wakes it).
+
 **Saved in the browser only**, in Rollaway's keys and format: `rollaway:save` (`{v: 1, best, bestD, runs, gems,
 ball, daily: {day, best, bestD, g}, how, od: {best, bestD}}`) and `rollaway:set` (quality, sensitivity, reduce
 effects, volumes, mute, touch mode, tilt, mouse). `od` holds the bests on the new track; `best`/`bestD` are the
@@ -120,7 +137,8 @@ set on the new track has `g: 2`, and an older one from the same day is kept as `
 `max('od-score', score)`, `add('runs', 1)`; the Sloped row in `../leaderboard.js` shows those, with the old
 `distance` and `score` kept as the classic Rollaway boards.
 
-**Spanish:** `rollaway/es.js` (ball names stay English); text built in code goes through `TX()`. In an automated
+**Spanish:** `rollaway/es.js` (ball names stay English); text built in code goes through `TX()`,
+including the "BEST" flag on the track, which is painted once when the page loads. In an automated
 browser `window.__ra` drives it (`startRun(daily, seed)`, `bot(true)`, `run(seconds, hz, draw)`, `state()`, `info()`
 for draw calls and triangles).
 

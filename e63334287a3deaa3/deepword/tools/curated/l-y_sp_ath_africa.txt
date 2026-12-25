@@ -33,6 +33,8 @@ Serge Ibaka
 Ons Jabeur
 Tirunesh Dibaba
 Gary Player
+Mo Farah
+--- 30
 
 [gem]
 Abebe Bikila
@@ -91,3 +93,7 @@ jonas bergstedt
 salahdine parnasse
 tai odiase
 pape badiane
+
+[add]
+Mo Farah|Sir Mo Farah
+Maria Mutola

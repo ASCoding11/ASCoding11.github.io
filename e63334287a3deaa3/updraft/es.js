@@ -23,7 +23,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Crystal discs grow and shrink. Cross while they are full.': 'Los discos de cristal crecen y se encogen. Cruza mientras están enteros.',
   'Moons circle planets. Everything at once, up to the Lodestar.': 'Las lunas giran alrededor de los planetas. Todo a la vez, hasta la Estrella Guía.',
   '3,000 m': '3.000 m', '3,110 m': '3.110 m', '3,310 m': '3.310 m', '3,600 m': '3.600 m', '3,810 m': '3.810 m', '4,100 m': '4.100 m', '4,300 m': '4.300 m',
-  '4,600 m': '4.600 m', '4,810 m': '4.810 m', '5,100 m': '5.100 m', '5,310 m': '5.310 m', '5,600 m': '5.600 m', '5,800 m': '5.800 m', '6000 m · the top': '6000 m · la cima',
+  '4,600 m': '4.600 m', '4,810 m': '4.810 m', '5,100 m': '5.100 m', '5,310 m': '5.310 m', '5,600 m': '5.600 m', '5,800 m': '5.800 m', '3000 m · the top': '3000 m · la cima', '6000 m · the top': '6000 m · la cima',
   'Through the gate': 'Al otro lado de la puerta', 'The climb to the Lodestar is timed from here.': 'La subida hasta la Estrella Guía se cronometra desde aquí.',
   'Fall anywhere on this side and the river brings you back to this bank.': 'Si te caes en cualquier parte de este lado, el río te trae de vuelta a esta orilla.',
   'Back on the bank': 'De vuelta en la orilla', 'The river carried you back to the gate. The clock kept running.': 'El río te llevó de vuelta a la puerta. El reloj siguió corriendo.',

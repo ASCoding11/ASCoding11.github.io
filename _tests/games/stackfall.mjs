@@ -47,6 +47,32 @@ export default {
       await go(t, true); await t.eval(() => { const g = __sf.game(); g.score = 640; for (let y = 5; y < g.GH; y++) for (let x = 0; x < g.GW; x++) g.set(x, y, 1 + (Math.floor(x / 25) + Math.floor(y / 25)) % 4); g.hasPiece = false; });
       await t.needs(() => !document.querySelector('#over').hidden, 5000, 'the sand is up to the top, but the game goes on'); t.same([await t.text('#overTitle'), await t.text('#oScore')], ['Sand overflow', '640'], 'the end card'); await t.load(true); t.same([await t.text('#bestS'), await t.text('#bestC')], ['640', '0'], 'the bests of Sand and Classic on the menu');
     },
+    'a T turned in under an overhang scores as a T-spin, dropped straight in as two rows': async t => {
+      await go(t); await t.eval(() => { const g = __sf.game(); g.setRows(['.X........', 'X...XXXXXX', 'XX.XXXXXXX']); g.place(3, 1, 1, 4); }); await t.key('ArrowDown', 950); t.same(await t.eval(() => [__sf.game().r, __sf.game().y, __sf.game().score]), [1, 19, 15], 'the turn, the row and the score of a T brought down fifteen rows, a point each'); await t.key('ArrowUp', 50); await t.key(' ', 50); await t.run(500);
+      t.same(await stand(t), { score: 15 + 1200, lines: 2, level: 1, left: 1 }, 'after turning it in'); await t.eval(() => { const g = __sf.game(); g.setRows(['X...XXXXXX', 'XX.XXXXXXX']); g.place(3, 2, 1, 4); }); await t.key(' ', 50); await t.run(500);
+      // 300 for two rows, 50 for the second clear in a row, and 2 for each of the 15 rows dropped
+      t.same(await stand(t), { score: 1215 + 380, lines: 4, level: 1, left: 0 }, 'after the same two rows with a T dropped straight in');
+    },
+    'at a higher level a row gives more, and the pieces fall faster': async t => {
+      await go(t); const fall = async () => { await t.eval(() => { const g = __sf.game(); g.setRows([]); g.place(2, 0, 4, 2); }); await t.run(1100); return t.eval(() => __sf.game().y - 2); }; t.same(await fall(), 1, 'rows a piece falls in a second at level 1');
+      await t.eval(() => { const g = __sf.game(); g.score = 0; g.lines = 89; g.level = 9; }); await wellDrop(t, ['XXXXXXXXX.']); t.same(await stand(t), { score: 900 + 32, lines: 90, level: 10, left: 0 }, 'after one row at level 9'); const n = await fall(); t.check(n >= 10, `at level 10 a piece falls ${n} rows in a second`);
+    },
+    'sand that falls in after a clear and links up counts double, with a bonus for the second colour': async t => {
+      const sum = () => t.eval(() => [__sf.game().score, Math.round(__sf.game().grains)]); await go(t, true);
+      await t.eval(() => { const g = __sf.game(); g.clearAll(); for (let y = g.GH - 40; y < g.GH; y++) for (let x = 0; x < 100; x++) if (x < 45 || x > 54) g.set(x, y, y < g.GH - 10 ? 2 : 1); Object.assign(g, { hasPiece: true, t: 1, r: 1, col: 1, x: 25, y: 40 }); }); await t.key(' ', 50); await t.run(100);
+      t.same(await sum(), [832, 832], 'the score and the grains, 64 a block, once a bar joins up the red under the yellow'); await t.needs(() => __sf.game().clears === 2, 3000, 'the yellow never joined up after the red had gone'); const [s, n] = await sum(); t.check(n > 832 + 1500, `${n} grains are gone with both colours`); t.check(Math.abs(s - (832 + 2 * (n - 832) + 300)) <= 2, `${n - 832} yellow grains twice and 300 for a second colour on top of 832: the score is ${s}`);
+      await t.needs(() => __sf.game().chain === 0 && !__sf.game().clearing, 3000, 'the sand is at rest and the chain never ended'); await t.eval(() => { const g = __sf.game(); for (let y = g.GH - 10; y < g.GH; y++) for (let x = 0; x < 80; x++) g.set(x, y, 1); Object.assign(g, { hasPiece: true, t: 2, r: 0, col: 1, x: 80, y: 40 }); }); await t.key(' ', 50); await t.run(300);
+      const [s2, n2] = await sum(); t.check(n2 - n > 700 && Math.abs(s2 - s - (n2 - n)) <= 2, `a new link of ${n2 - n} grains after that gives ${s2 - s}`);
+    },
+    'Sand with five colours is remembered, and has a best of its own': async t => {
+      const bests = async () => [await t.eval(() => document.querySelector('#segCol [aria-checked=true]').dataset.c), await t.text('#bestS')]; await t.press('#segCol [data-c="5"]'); await go(t, true); t.same(await t.eval(() => __sf.game().colours), 5, 'colours in the game');
+      await t.eval(() => { const g = __sf.game(); g.score = 640; for (let y = 5; y < g.GH; y++) for (let x = 0; x < g.GW; x++) g.set(x, y, 1 + (Math.floor(x / 25) + Math.floor(y / 25)) % 4); g.hasPiece = false; }); await t.needs(() => !document.querySelector('#over').hidden, 5000, 'the sand is up to the top, but the game goes on');
+      await t.load(true); t.same(await bests(), ['5', '640'], 'the colours chosen and the best of Sand when the game is opened again'); await t.press('#segCol [data-c="4"]'); t.same(await bests(), ['4', '0'], 'the same with four colours'); await t.press('#segCol [data-c="5"]'); t.same(await bests(), ['5', '640'], 'the same back at five');
+    },
+    'a best score is kept when you leave a game before it ends': async t => {
+      const n = async () => +(await t.text('#bestC')).replace(/\D/g, ''), at = async s => { await go(t); await t.eval(s => { __sf.game().score = s; }, s); await t.run(200); };
+      await at(5000); await t.key('p'); await t.press('#restartP'); await t.run(200); await t.key('p'); await t.press('#modesP'); t.same(await n(), 5000, 'the best on the menu after Restart at 5000 points'); await at(6000); await t.key('p'); await t.press('#modesP'); t.same(await n(), 6000, 'the best on the menu after Back to modes at 6000 points'); await at(7000); await t.load(true); t.same(await n(), 7000, 'the best on the menu after leaving the page at 7000 points');
+    },
   },
   breaks: [
     { name: 'four rows give what three give', find: '[0,100,300,500,800][n]', put: '[0,100,300,500,500][n]', test: 'four rows at once go away and score 800, and again half as much more' },
@@ -60,5 +86,17 @@ export default {
     { name: 'sand can pile up for ever', find: "if(g.spawnWait>=SPAWN_WAIT_MS)over('overflow')", put: '', test: 'sand up to the top ends the game, with a best of its own' },
     { name: 'the pause does not stop the pieces', find: 'if(!paused){tickInput(dt);', put: '{tickInput(dt);' },
     { name: 'the touch buttons do nothing', find: "b.classList.add('on');try", put: "return;try", size: 'phone' },
+    { name: 'a T-spin counts as plain rows', find: 'if(g.t!==3||!g.lastRot)return 0;', put: 'return 0;', test: 'a T turned in under an overhang scores as a T-spin, dropped straight in as two rows' },
+    { name: 'bringing a piece down gives nothing', find: 'if(soft)g.score+=1;', put: '', test: 'a T turned in under an overhang scores as a T-spin, dropped straight in as two rows' },
+    { name: 'a piece on the floor is fixed at once', find: 'LOCK_MS=500', put: 'LOCK_MS=50', test: 'a T turned in under an overhang scores as a T-spin, dropped straight in as two rows' },
+    { name: 'rows give the same at every level', find: 'let pts=Math.floor(base*L);', put: 'let pts=Math.floor(base);', test: 'at a higher level a row gives more, and the pieces fall faster' },
+    { name: 'the pieces never fall faster', find: 'function gravityMs(L){', put: 'function gravityMs(L){L=1;', test: 'at a higher level a row gives more, and the pieces fall faster' },
+    { name: 'a chain gives no more', find: 'Math.round(norm*g.chain*', put: 'Math.round(norm*', test: 'sand that falls in after a clear and links up counts double, with a bonus for the second colour' },
+    { name: 'no bonus for a second colour', find: 'bonus=300*(k-1)*g.level', put: 'bonus=0', test: 'sand that falls in after a clear and links up counts double, with a bonus for the second colour' },
+    { name: 'a chain never ends', find: "g.chain=0;g.mask=0;ev('chainEnd')", put: "ev('chainEnd')", test: 'sand that falls in after a clear and links up counts double, with a bonus for the second colour' },
+    { name: 'Sand always has four colours', find: 'Sand({onEvent,B,colours:sandCols})', put: 'Sand({onEvent,B,colours:4})', test: 'Sand with five colours is remembered, and has a best of its own' },
+    { name: 'the number of colours is forgotten', find: "store.set('stackfall:sandColours',sandCols);", put: '', test: 'Sand with five colours is remembered, and has a best of its own' },
+    { name: 'five colours write the best of four', find: "bestKey=BEST_KEY['sand'+sandCols]", put: 'bestKey=BEST_KEY.sand4', test: 'Sand with five colours is remembered, and has a best of its own' },
   ],
+  known: [{ test: 'a best score is kept when you leave a game before it ends', has: 'the best on the menu after', bug: 'a best score is lost when you press Restart or Back to modes, or close the page, before the game ends' }],
 };

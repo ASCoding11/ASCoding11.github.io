@@ -451,7 +451,7 @@ Spray millet|millet spray
 Seed bells|seed bell
 Honey sticks
 Suet|suet cakes|suet balls
-Cuttlefish bone
+Cuttlefish bone|cuttlefish
 Mineral block|mineral lick|mineral stone
 Salt block
 Iodine block
@@ -706,3 +706,5 @@ Banana leaves
 Hostas
 Clover hay
 Peanut hay
+Dandelion greens|dandelion leaves
+Wet food|jelly meat

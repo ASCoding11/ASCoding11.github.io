@@ -97,7 +97,7 @@ Full cab|full cab
 Half-cab flip|half cab flip
 Full cab flip
 Caballerial
-Switch ollie
+Switch ollie|switch
 Switch kickflip|switch flip
 Switch heelflip
 Switch 360 flip|switch tre
@@ -3197,3 +3197,4 @@ Switch backside triple cork 1620
 Backside double cork 1080
 Frontside double cork 1260
 Frontside 1080 double cork
+Feeble grind|feeble

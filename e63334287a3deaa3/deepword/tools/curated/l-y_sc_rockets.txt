@@ -212,6 +212,8 @@ Scout rocket
 Vanguard rocket
 Juno I rocket
 Hubble servicing mission
+Titan II|titan
+skylab|skylab mission
 
 [drop]
 apollo 20

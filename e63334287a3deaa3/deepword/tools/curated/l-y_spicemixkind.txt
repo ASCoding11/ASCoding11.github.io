@@ -179,3 +179,11 @@ citadel spread
 masala dabba
 salsa
 tomato paste
+
+[add]
+Aromat
+Piri piri powder|piri piri
+peri peri seasoning|peri peri
+harissa powder|harissa
+everything bagel seasoning|everything bagel
+steak seasoning|montreal steak

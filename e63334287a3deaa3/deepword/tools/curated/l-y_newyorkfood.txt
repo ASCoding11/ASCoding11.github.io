@@ -38,7 +38,7 @@ knish
 cel-ray
 
 [add]
-new york strip steak|new york strip|ny strip|strip steak
+new york strip steak|new york strip|ny strip|strip steak|new york steak
 coney island hot dog
 nathan's fries|crinkle cut fries
 junior's cheesecake
@@ -632,6 +632,7 @@ bagel hole
 kossar's bialys
 barney greengrass sturgeon
 sable and eggs
+apples
 
 [drop]
 bacon egg and cheese biscuit

@@ -199,12 +199,14 @@
   var keys = {}, mouse = { down: false, x: 0, y: 0, moved: 0 }, cam = { yaw: P.yaw + Math.PI, pitch: innerWidth < innerHeight ? 0.5 : 0.42, dist: innerWidth < innerHeight ? 14.5 : 10, idle: 0, up: 0, at: 10, lift: 0 }, ePressed = false, eHeld = false;
   var stick = { x: 0, y: 0, id: null }, look = { id: null, x: 0, y: 0 }, tbtn = {};
   var started = false;
+  var LETTERS = 'wasdefrbchjm';   // every letter the keyboard uses here and in the barn (T.letter)
   function anyOverlay() { return !$('panel').hidden || !$('dlg').hidden || !$('title').hidden || barnV.isOpen(); }
   addEventListener('keydown', function (e) {
     if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
     if (window.TycoonShop && TycoonShop.isOpen && TycoonShop.isOpen()) return;   // the shop panel has the keys
     if (window.TycoonAds && TycoonAds.isOpen && TycoonAds.isOpen()) return;     // so does an ad
-    var k = e.key.toLowerCase();
+    if (T.combo(e)) return;                                                      // Cmd+C is the browser's, not the cars panel
+    var k = T.letter(e, LETTERS);
     if (k === 'escape') { if (founding) return; if (!$('dlg').hidden) leaveDlg(); else if (barnV.isOpen()) barnV.close(); else if (!$('panel').hidden) closePanel(); else openPanel('set'); return; }
     if (barnV.isOpen() && $('dlg').hidden) { if (k.indexOf('arrow') === 0 || k === ' ' || k === 'enter') e.preventDefault(); barnV.key(k, true); return; }
     if (anyOverlay()) { if (!$('title').hidden && (k === 'enter' || k === ' ')) { e.preventDefault(); begin(); } return; }
@@ -214,8 +216,9 @@
     keys[k] = true; if (k === 'e') eHeld = true;
     Au.start();
   });
-  addEventListener('keyup', function (e) { var k = e.key.toLowerCase(); keys[k] = false; barnV.key(k, false); if (k === 'e') eHeld = false; if (k === 'tab' && tabHeld) { tabHeld = false; lockMouse(); } });
+  addEventListener('keyup', function (e) { var k = T.letter(e, LETTERS); keys[k] = false; barnV.key(k, false); if (k === 'e') eHeld = false; if (k === 'tab' && tabHeld) { tabHeld = false; lockMouse(); } });
   addEventListener('blur', function () { keys = {}; eHeld = false; tabHeld = false; letGo(); });
+  T.cmdKey(function () { keys = {}; eHeld = false; });
   // ---------- mouse look (computers): the cursor is captured, so just moving the mouse turns the camera. Hold Tab to
   // get the cursor back and click buttons or helpers; let go and it's captured again. Esc also frees it (the browser's
   // rule); a click on the view captures it again. While Tab is held, dragging still looks around. Touch is unchanged.
@@ -262,7 +265,7 @@
     cam.yaw -= (e.clientX - mouse.x) * 0.006; cam.pitch = Math.max(0.05, Math.min(1.25, cam.pitch + (e.clientY - mouse.y) * 0.004)); cam.idle = 0;
     mouse.x = e.clientX; mouse.y = e.clientY;
   });
-  canvas.addEventListener('wheel', function (e) { e.preventDefault(); cam.dist = Math.max(4, Math.min(22, cam.dist * (e.deltaY > 0 ? 1.1 : 0.9))); }, { passive: false });
+  canvas.addEventListener('wheel', function (e) { e.preventDefault(); cam.dist = Math.max(4, Math.min(22, cam.dist * T.zoomBy(e))); }, { passive: false });
   canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
   // touch
   if (touchDev) document.body.classList.add('touch');   // a phone or tablet starts with its own words and buttons
@@ -472,6 +475,10 @@
     if (core.has('custom') && near(L.STUDIO.x, L.STUDIO.z + 3, 5)) return { kind: 'panel', tab: 'cust', text: tr('Customize a car') };
     if (core.has('show') && near(L.DESK.x, L.DESK.z + 1.5, 2.8)) return { kind: 'panel', tab: 'deal', text: tr('Dealer desk') };
     if (CARX && near(CARX.s.x, CARX.s.z, 3.4)) return { kind: 'enter', text: tr('Get in the {c}', { c: CAR[CARX.id].name }) };
+    if (core.has('gallery') && Math.abs(P.x - L.GALLERY.x) < L.GALLERY.w / 2 && Math.abs(P.z - L.GALLERY.z) < L.GALLERY.d / 2) {
+      var sg = pct(core.showGain());
+      return sg ? { kind: 'show', text: tr('Show your best cars: +{p}% on everything', { p: sg }) } : { kind: 'panel', tab: 'cars', text: tr('Choose the cars on show') };
+    }
     return null;
   }
   function jobName(id) { var j = D.JOBS.filter(function (x) { return x.id === id; })[0]; return j ? tr(j.name) : id; }
@@ -523,6 +530,7 @@
       }
       if (act.kind === 'sell') { txt = key + tr('Close the deal'); if (ePressed) { var amt = core.sellTo(act.buyer); if (amt) { Au.sfx('cash'); } } }
       if (act.kind === 'panel') { txt = key + esc(act.text); if (ePressed) openPanel(act.tab); }
+      if (act.kind === 'show') { txt = key + esc(act.text); if (ePressed) { showBest(); save(); dirtyPanel = true; } }
       if (act.kind === 'barn') { txt = key + esc(act.text); if (ePressed) openBarn(); }
       if (act.kind === 'enter') { txt = key + esc(act.text); if (ePressed) enterCar(); }
       if (act.kind === 'race') { txt = key + esc(act.text) + (document.body.classList.contains('touch') ? '' : ' · <kbd>F</kbd> ' + tr('get out')); if (ePressed) startRace(act.id); }
@@ -577,6 +585,7 @@
     if (big) banner(tr(area ? 'New district!' : 'New building!'), (area || tr(PAD[id].name)) + (dv > 0 ? ' · +' + money(dv) + '/s' : ''), 'gold'); else if (PAD[id].hire) toast(tr('Hired: {r}', { r: tr(STAFF_NAME[PAD[id].hire]) }), 'gold'); else toast(tr('Built: {p}', { p: tr(PAD[id].name) }), 'gold');
     var nc = D.CARS.filter(function (c) { return c.pad === id && core.carOpen(c.id) && !core.owns(c.id); })[0];   // a dear car comes up for sale with its building
     if (nc) setTimeout(function () { toast(tr('New car for sale: {c}, {m}. +{p}% on everything', { c: nc.name, m: money(core.carPrice(nc.id)), p: Math.round(D.CAR_BONUS * 100) }), 'gold'); }, big ? 3200 : 1200);
+    if ((id === 'gallery' || id === 'tower') && core.showGain() > 0) setTimeout(function () { var g = pct(core.showGain()); if (g) toast(tr('Put your best cars on show in the Cars menu: +{p}% on everything', { p: g }), 'gold'); }, nc ? 5200 : 3200);
     save(); dirtyPanel = true;
   }
   function collect() { var a = core.collect(); if (a > 0) { Au.sfx('till'); floatText('+' + money(a), L.REG.x, 2.6, L.REG.z, 'big'); coinsFrom3D(L.REG.x, 1.4, L.REG.z, Math.min(16, 5 + Math.round(Math.log(1 + a))), 0); world.sparkle(L.REG.x, 1.6, L.REG.z, 14); buzz(25); } }
@@ -728,7 +737,7 @@
       if (wide < (innerWidth >= 1100 && innerHeight >= 600 && !touchUI() ? 440 : 300)) { var x0 = Math.ceil((hTLr.right + 12) / 20) * 20, gap = mr.left - 12 - x0; if (gap > wide) { wide = gap; at = Math.round(x0 + gap / 2) + 'px'; } }   // no room in the middle of the screen: the middle of the free space
       var mw = Math.round(Math.max(150, Math.min(460, wide))) + 'px'; if (ho.style.maxWidth !== mw) ho.style.maxWidth = mw; if (ho.style.left !== at) ho.style.left = at;
     } else if (ho.style.maxWidth) { ho.style.maxWidth = ''; ho.style.left = ''; }
-    var goal = core.objective(), gk = goal ? goal.id + carsOf(goal) + (goal.ready && foundUp ? fmtX(fi.gain) : '') + core.objCash(goal) : 'done'; if ((gk !== lastObj || touchUI() !== objTouch) && !objBusy) { lastObj = gk; objTouch = touchUI(); drawObjectives(); }   // the wording follows the controls (E, or the USE button)
+    var goal = core.objective(), gk = goal ? goal.id + (goal.end ? goal.n : '') + carsOf(goal) + (goal.ready && foundUp ? fmtX(fi.gain) : '') + core.objCash(goal) : 'done'; if ((gk !== lastObj || touchUI() !== objTouch) && !objBusy) { lastObj = gk; objTouch = touchUI(); drawObjectives(); }   // the wording follows the controls (E, or the USE button)
     var x2 = bs.filter(function (x) { return x.mult >= 2; }).reduce(function (m, x) { return Math.max(m, x.left); }, 0), bt = x2 > 0 ? T.time(x2) : '';
     if ($('mBoostT').textContent !== bt) $('mBoostT').textContent = bt;
     document.body.classList.toggle('racing', !!race.run); world.turn(race.run && race.run.id === 'sprint' && race.run.next === 0);
@@ -739,7 +748,8 @@
     document.querySelector('.mb[data-tab="staff"]').classList.toggle('alert', canHire);
     $('mAll').classList.toggle('alert', conNew || (canHire && innerWidth <= 700));
     // and the tab inside the menu that the dot is about
-    var nxc = core.nextCar(), canCar = !!nxc && nxc.open && S.cash >= nxc.price; document.querySelector('#tabs [data-tab="cars"]').classList.toggle('alert', canCar); if (canCar) $('mAll').classList.add('alert');
+    var nxc = core.nextCar(), canCar = (!!nxc && nxc.open && S.cash >= nxc.price) || (core.has('gallery') && core.showGain() > 0);   // (a car to buy, or a better one for the gallery)
+    document.querySelector('#tabs [data-tab="cars"]').classList.toggle('alert', canCar); if (canCar) $('mAll').classList.add('alert');
     document.querySelector('#tabs [data-tab="con"]').classList.toggle('alert', conNew); document.querySelector('#tabs [data-tab="staff"]').classList.toggle('alert', canHire);
     if (P.mode === 'drive') { $('speedo').hidden = false; $('spN').textContent = Math.round(Math.abs(CARX.s.speed) * 3.6); $('spG').textContent = tr('KM/H') + ' · ' + (CARX.s.speed < -0.5 ? 'R' : CARX.s.gear); } else $('speedo').hidden = true;
     if (!$('panel').hidden && (dirtyPanel || (panelT -= 0.12) <= 0)) freshPanel();
@@ -751,15 +761,16 @@
   var objBusy = false;
   function goalText(o) {
     var c = o.cars ? core.stepCar() : null, fi = o.ready ? core.foundInfo() : null;
-    return tr(fi && foundUp ? o.ready : touchUI() && o.touch ? o.touch : o.text, { c: c ? CAR[c.id].name : '', n: fi ? fmtX(fi.gain) : '' });
+    return tr(fi && foundUp ? o.ready : touchUI() && o.touch ? o.touch : o.text, { c: c ? CAR[c.id].name : '', n: fi ? fmtX(fi.gain) : o.n || '' });
   }
   function carsOf(o) { var n = o.cars || o.n || (o.id === 'aurora' ? 12 : 0); return n ? Math.min(n, o.k ? core.objCount(o) : core.distinctOwned()) + '/' + n : ''; }
   // won: the goal just finished (an event of the core), ticked. It need not be the one on show: a race is only a suggestion, and
   // building the garage expansion used to put the tick on "try the Town Sprint"
   function drawObjectives(won) {
-    var o = won ? D.OBJECTIVES.filter(function (q) { return q.id === won.id; })[0] : core.objective(), bit = !o ? '' : o.cash && !o.k ? '+' + money(won ? won.cash : core.objCash(o)) : carsOf(o);
+    var o = won ? D.OBJECTIVES.concat(D.OBJ_END).filter(function (q) { return q.id === won.id; })[0] : core.objective(); if (won && won.n) o = Object.assign({}, o, { n: won.n });   // (n: a goal that never runs out, data.js D.OBJ_END)
+    var bit = !o ? '' : o.cash && !o.k ? '+' + money(won ? won.cash : core.objCash(o)) : carsOf(o);
     $('objList').innerHTML = o ? '<div class="o cur"><i></i><span>' + esc(goalText(o)) + '</span>' + (bit ? '<b>' + bit + '</b>' : '') + '</div>' : '';
-    $('obj').title = tr('Next step') + ' ' + Math.min(S.obj + 1, D.OBJECTIVES.length) + ' / ' + D.OBJECTIVES.length;
+    $('obj').title = tr('Next step') + (S.obj < D.OBJECTIVES.length ? ' ' + (S.obj + 1) + ' / ' + D.OBJECTIVES.length : '');
   }
   var aim = null, jobSeen = '', jobAt = -1e9;   // jobSeen, jobAt: today's jobs as they stood, and when one last moved on
   // 'pad', 'barn', 'job' or '': what the second line is about. A job you are in the middle of, then a pad you can pay for or will be able
@@ -1194,6 +1205,10 @@
     }
     return h + '</div>';
   }
+  function pct(x) { return Math.round(x * 100); }
+  function showBest() {   // the gallery filled with the best of the collection (the Cars panel's button, and E inside)
+    var r = core.showBest(); if (r.ok) { Au.sfx('fanfare'); toast(tr('Your best cars are on show: +{p}% on everything', { p: pct(core.showBonus()) }), 'gold'); } return r;
+  }
   function renderCars() {
     var owned = {}; core.allCars().forEach(function (c) { (owned[c.id] = owned[c.id] || []).push(c); });
     var list = D.CARS.filter(function (c) { return !c.perk || core.hasFounder(); });
@@ -1201,10 +1216,17 @@
     h += '<p class="note">' + tr('Your cars are yours to drive and keep; they are not shop stock. Pick one to drive and it comes to you.') + '</p>';
     // what the collection is for, and the next car for it
     var nx = core.nextCar(), per = Math.round(D.CAR_BONUS * 100);
-    h += '<div class="carb"><div class="cbt"><b>' + tr('Every different car: +{p}% on everything you earn', { p: per }) + '</b><span>' + tr('Now +{p}%, for good', { p: Math.round((core.carMult() - 1) * 100) }) + '</span></div>';
+    h += '<div class="carb"><div class="cbt"><b>' + tr('Every different car: +{p}% on everything you earn', { p: per }) + '</b><span>' + tr('Now +{p}%, for good', { p: Math.round((core.carMult() - 1 - core.showBonus()) * 100) }) + '</span></div>';
     if (nx && nx.open) h += '<div class="cbn"><span class="grow"><i>' + tr('Next car') + '</i> ' + esc(CAR[nx.id].name) + ' <small>' + (S.cash >= nx.price ? tr('You can buy it now') : (function (s) { return s ? tr('ready in {t}', { t: s }) : tr('{l} to go', { l: money(nx.price - S.cash) }); })(soon(core.timeTo(nx.price)))) + '</small></span>' + btn(money(nx.price), 'buycar', nx.id, null, 'gold', S.cash < nx.price) + '</div><div class="bar"><i style="width:' + (Math.min(1, S.cash / nx.price) * 100).toFixed(1) + '%"></i></div>';
     else if (nx) h += '<div class="cbn"><span class="grow"><i>' + tr('Next car') + '</i> ' + esc(CAR[nx.id].name) + ' <small>' + tr('comes with: {p}', { p: tr(PAD[nx.pad].name) }) + '</small></span></div>';
-    h += '</div><div class="grid">';
+    h += '</div>';
+    // the collector gallery: how many are on show, what they add, and one button that fills it with the best
+    var gal = core.has('gallery'), shown = core.onShow(), onIds = {}, gain = gal ? pct(core.showGain()) : 0; shown.forEach(function (c) { onIds[c.id] = 1; });
+    if (gal) {
+      h += '<div class="carb"><div class="cbt"><b>' + tr('Collector gallery: {n} of {m} on show', { n: shown.length, m: core.gallerySpots() }) + '</b><span>' + tr('Now +{p}% on everything', { p: pct(core.showBonus()) }) + '</span></div>';
+      h += '<div class="cbn"><span class="grow"><small>' + tr(gain ? 'The rarer the car, the more it adds. A second one of the same car adds nothing.' : 'Your best cars are on show. A rarer one adds more.') + '</small></span>' + (gain ? btn(tr('Show my best cars') + ' +' + gain + '%', 'galbest', null, null, 'gold') : '') + '</div></div>';
+    }
+    h += '<div class="grid">';
     list.forEach(function (c) {
       var mine = owned[c.id] || [], one = c.late && mine.length, sale = c.forSale !== false && !c.perk && !one, wait = sale && !mine.length && c.pad && !core.has(c.pad), lock = sale && (c.rep > core.repLevel() || wait), price = core.carPrice(c.id);
       var seen = S.seen[c.id] || mine.length || (sale && !lock), R = D.RARITY[c.rar];
@@ -1214,7 +1236,7 @@
       h += '<div class="ds">' + [price && (!sale || lock && !wait) && !one ? money(price) : '', c.get ? tr(c.get) : '', sale && !mine.length ? tr('+{p}% on everything', { p: per }) : ''].filter(Boolean).join(' · ') + '</div>';   // (the Buy button has the price on it)
       mine.forEach(function (m) {
         h += '<div class="acts" style="justify-content:flex-start">' + btn(CARX && CARX.uid === m.uid ? tr('Driving') : tr('Drive'), 'drive', m.uid, null, 'green', CARX && CARX.uid === m.uid);
-        if (core.has('gallery') && !m.perk) h += btn(m.gal ? tr('In gallery') : tr('Show'), 'gal', m.uid, null, 'ghost');
+        if (core.has('gallery') && !m.perk) h += btn(m.gal ? tr('In gallery') : tr('Show') + (!onIds[c.id] && shown.length < core.gallerySpots() ? ' +' + R.show + '%' : ''), 'gal', m.uid, null, 'ghost');
         if (core.has('show') && !c.starter && !m.perk && !m.won && mine.length > 1) h += btn(tr('Sell'), 'list', m.uid, null, 'ghost');
         h += '</div>';
       });
@@ -1378,6 +1400,7 @@
     if (a === 'auto') core.setAuto(x, x === 'budget' ? +y : y === 'true');
     if (a === 'drive') { var c = core.findCar(+x); if (c) { if (P.mode === 'drive') exitCar(); var cst = carStats(c.uid), cl = world.carSpot(P.x, P.z, cst.len, cst.wid, life.carCircles()) || L.HOMECAR; spawnCar(c.uid, cl.x, cl.z, cl.yaw); closePanel(); enterCar(); } }
     if (a === 'gal') { var g = core.findCar(+x); r = core.setGallery(+x, !g.gal); }
+    if (a === 'galbest') r = showBest();
     if (a === 'list') { r = core.listForSale(+x); if (r.ok) { toast(tr('Sent to the showroom')); if (CARX && CARX.uid === +x) { if (P.mode === 'drive') exitCar(); spawnCar(S.cars[0].uid, L.HOMECAR.x, L.HOMECAR.z, L.HOMECAR.yaw); } } }
     if (a === 'buycar') { r = core.buyCar(x); if (r.ok) { Au.sfx('build'); var nw = S.cars.filter(function (c) { return c.id === x; }).length === 1; toast(tr('{c} added to your collection', { c: CAR[x].name }) + (nw ? ' · ' + tr('+{p}% on everything', { p: Math.round(D.CAR_BONUS * 100) }) : ''), 'gold'); } }
     if (a === 'unlist') r = core.unlist(+x);
@@ -1639,7 +1662,7 @@
     renderer.render(scene, camera);
     saveT += dt; if (saveT > 5) { saveT = 0; save(); }
   }
-  T.labels();
+  T.labels(); T.trackpad();
   T.warm(THREE, renderer, scene, camera);
   requestAnimationFrame(frame);
 })();

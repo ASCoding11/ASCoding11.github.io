@@ -92,6 +92,15 @@ escapes of 48 and stars of 144. Death (touching anything red and glowing, or fal
 checkpoint after 0.6 s; what you found and opened stays, crates not on their plate go home, crumbled tiles come back
 and timed gates shut (`softReset`). On your own the clock stops while paused or while the keypad is open.
 
+**Speed on a computer (December 2026):** the menu comes first; the level behind it is built one frame later
+(`firstWorld`), then its shaders are asked for a few at a time (`warmStep`), and only then drawn. Play or a room pressed
+early doesn't wait (`needWorld` covers a room joined before the level stands). Soft shadows read the shadow picture four
+times a dot instead of sixteen (the same blend; WebGL 2). The ground and scenery are drawn after the level, then the sky
+last (`BEHIND`, sky `renderOrder` 1), so hidden dots aren't worked out: a new solid thing must not have `renderOrder`
+above the sky's. Snow, space and sea scenery are made the first time a level needs them. A paused solo game is drawn
+twice and then left (`stillN`; set it to 0 after anything that must show while paused), with `AutoRes` held meanwhile.
+Shader error checks are on only on localhost, and the music has no timer on a hidden page.
+
 **Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
 a game. Online play never pauses.
 

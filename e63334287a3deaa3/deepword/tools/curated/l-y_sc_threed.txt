@@ -45,3 +45,12 @@ another 3D printer
 hearing aid
 bracket
 board game piece
+
+[add]
+teeth|false teeth
+keychain|keyring|key ring
+hook|coat hook
+gears|cog
+prosthetic leg|prosthetic limb|false leg
+Christmas ornament|bauble
+Lego|lego brick|lego bricks

@@ -301,7 +301,7 @@ Bordoodle
 Pomsky
 English pointer
 Black ocellaris clownfish
-Humbug damselfish
+Humbug damselfish|humbug fish
 Three stripe damselfish
 Speckled kingsnake
 Argentine black and white tegu
@@ -960,7 +960,4 @@ Zebra sole
 Clouded Apollo
 Southern white admiral
 Brazilian black and white tarantula
-
-[drop]
-
-[show]
+banded sea snake|sea snake

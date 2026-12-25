@@ -24,11 +24,34 @@ Everything uses the `wet` material: painted colour and gloss, the working lamps 
 `FIG.props`, drawn with one shared material (`FMAT`); a room's light trays are hidden when it is more than 20 m
 away. Touch screens get simpler shapes.
 
+**Built behind the menu (December 2026).** The opening script makes only the rules' world (`buildWorld`). `warming()`
+then makes the level's meshes (`levelSteps`; `buildLevel` runs the same steps at once), your swimmer (`spare`, used by
+the first Play only if colour and look still match), sends one thing of every kind to the graphics card (`firstDraw`,
+into a 4-dot picture) so its shader is ready, and last the monster (`FIG.monsterSteps`). Behind the menu that is about
+10 ms a frame. Once a button needs it (`whenBuilt`, which every Play button goes through; the menu says "Loading the
+pools…") it runs 45 ms at a time by `MessageChannel`, not once a frame, and doesn't wait for the graphics card. The
+lobby has no monster, so the player goes in as soon as the rest stands (`playable`) and the monster follows (`tail`:
+2 ms a frame, 6 on a slow one, from one second after going in; if a run needs it sooner it is made at once).
+`ensureWorld` finishes whatever is left of the level, so nothing can meet half of one. Only one thing of each kind is
+sent ahead on purpose: sending everything added 18 MB of memory. The monster is made once and put back to its start
+pose (`newPose`) for every new world, and the last level's materials are let go after the new one has been drawn
+(`oldMats`), so their shaders aren't made again.
+`__hp.W` is null until the level stands. `G.simT` counts the seconds played, for the speed check.
+
+**A slow screen (December 2026):** alone, one frame moves the game on by up to 0.15 s (`MOST`), in steps of at most 0.05 s
+(`TICK`, `playStep`), so down to 7 frames a second it keeps real time, and at 20 or more nothing differs. In a room it is
+still one step of at most 0.05 s a frame, so below 20 frames a second an online game runs slow, as before: changing that
+changes what the host is sent and judges, which is an owner's decision.
+
 **Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
 a game. Online play never pauses.
 
 **Paused means paused (December 2026):** alone, the pause menu, and Party, Settings and How noise works opened during a run, stop
 the run (`halted()`, asked in the frame loop), and a computer tab in the background waits too. Online the host has to keep going.
+Behind those panels (alone, in the lobby too) nothing is drawn again unless something changes the picture (`dirty`, set by
+a click, a setting, a new size), and `AutoRes` is held meanwhile. Behind the pause menu and How noise works, and in a
+solo game in a hidden tab, the sound engine is suspended (`hushSound`); Settings and Party keep it, so you hear what you
+change.
 
 **Controllers** go through [controls.js](../site/controls.md) (`PAD`): left stick walks, right stick looks, A jumps (and changes who you
 watch while down), X is E, RT aims while held and throws when let go, B and pressing the left stick turn creeping and running on and off
@@ -213,3 +236,8 @@ the lobby you start facing the glowing ring.
 
 **The Menu button on a touch screen (December 2026):** it looks 47 by 25 px but takes a tap up to 12 px around it (`#clock button::after`).
 Keep that space free if the top right corner changes.
+
+**Spanish (December 2026):** the page's words are in `es.js` (loaded in the head after `lang.js`); text built in code goes through
+`LT()`, and so do the painted signs. Every sign is kept in `keySigns` so `backroom:lang` can redraw it when the language changes.
+Player names, chat and the text at the top that changes during a run are `data-noi18n`. A new room, sign or stall needs its line in
+`es.js`. The default name "Swimmer" stays in English because it is saved and sent to the others in the room.

@@ -61,7 +61,7 @@ Green vine snake
 Bronzeback tree snake
 Common sand boa
 Red sand boa
-Fulvous fruit bat
+Fulvous fruit bat|fruit bat
 Indian muntjac|barking deer
 Tibetan antelope|chiru
 Tibetan gazelle
@@ -540,3 +540,5 @@ Bullock
 Mule
 Pony
 Zebu
+Indian flying fox|flying fox
+Indian pangolin|pangolin

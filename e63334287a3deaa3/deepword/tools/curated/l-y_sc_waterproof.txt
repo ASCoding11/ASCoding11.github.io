@@ -70,12 +70,12 @@ Waterproof eyeliner
 Waterproof foundation
 Waterproof sunscreen
 Setting spray
-Waterproof bandage
+Waterproof bandage|waterproof plaster|plaster
 Liquid bandage
 Waterproof cast cover
 Cast cover
-Diaper
-Swim diaper
+Diaper|nappy
+Swim diaper|swim nappy
 Plastic pants
 Rubber pants
 Bib
@@ -905,3 +905,7 @@ Cooler lid
 Tupperware lid
 windshield|windscreen
 fish tank|aquarium
+Cagoule|kagool
+flashlight|torch|waterproof torch
+Bluetooth speaker|speaker
+trash bag|bin bag|bin liner

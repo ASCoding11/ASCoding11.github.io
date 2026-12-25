@@ -11,6 +11,8 @@ const run = async (t, ms) => { if (t.touch) { const [x, y] = await t.mid('#stick
 const atLine = t => t.eval(() => { const z = __ko.World.zones.find(z => z.type === 'fin'), b = __ko.me.b; b.pos.set((z.min[0] + z.max[0]) / 2, z.min[1] + 2.1, z.max[2] + 2); b.vel.set(0, 0, 0); __ko.camYaw = 0; });
 const drop = (t, who) => t.eval(who => { for (const e of __ko.ents.values()) if (who === 'bots' ? !e.isMe : e.isMe) { e.b.pos.set(60, __ko.L.kill + 1, 60); e.b.vel.set(0, 0, 0); } }, who);
 const stats = t => t.eval(() => JSON.parse(localStorage['tumble-stats'] || '{}'));
+const podium = async (t, words) => { await t.needs(() => !document.querySelector('#podium').hidden, 9000, words); await t.run(50); return t.eval(() => __ko.G.rs.win.map(i => __ko.G.rs.ro[i])); };
+const CROWN = 'in Crown Dash the first to touch the crown wins, and when the time is up whoever got furthest', HEX = 'a honeycomb tile falls away a second after you step on it, and below the last floor the crown goes to the other one', LAST = 'a survival sends on everyone still up when the time runs out, or ends once few enough are left', LOOK = 'your look, your name and the practice round you picked are kept, and your bean wears them';
 
 export default {
   ready: () => window.__ko && __ko.L,
@@ -51,6 +53,30 @@ export default {
       const go = async late => { await t.needs(() => __ko.G.mode === 'practice' && !__ko.me.fin && __ko.roundT() > 0.1, 8000, 'the practice round did not start'); await t.eval(late => { __ko.G.vt += late * 1000; }, late); await t.run(100); await atLine(t); await run(t, 700); await t.needs(() => __ko.me.fin, 1500, 'crossing the line did nothing'); return t.eval(() => +localStorage['tumble-best-whirl']); };
       await t.press('#practice'); const a = await go(20); t.check(a > 20000 && a < 22000, `about 20.5 seconds, saved as ${a}`); t.same([await go(40), await go(5) < a], [a, true], 'the best after a slower run, and after a faster one');
     },
+    [CROWN]: async t => {
+      // on the spot under the crown: `low` once it is within reach, else while it is right up
+      const under = (who, low) => t.needs(([who, low]) => { const L = __ko.L, z = __ko.World.zones.find(z => z.type === 'fin'), e = __ko.ents.get(who), y = z.max[1] - 0.95, all = Array.from({ length: 80 }, (_, i) => L.crownY(i / 10)), bottom = Math.min(...all); if (low ? y > bottom + 0.3 : y < Math.max(...all) - 0.3) return false; e.b.pos.set((z.min[0] + z.max[0]) / 2, bottom - 1.05, (z.min[2] + z.max[2]) / 2); e.b.vel.set(0, 0, 0); return true; }, 8000, 'the crown never comes down', [who, low]);
+      await t.press('#solo'); await show(t, ['crown', 1]); await under('me', false); await t.run(500); t.same(await t.eval(() => __ko.G.rs.q.length), 0, 'winners while the crown is out of reach'); await t.needs(() => __ko.G.rs.q.length, 5000, 'touching the crown did nothing'); t.same(await podium(t, 'no podium after the crown was touched'), ['me'], 'who won with the crown');
+      await show(t, ['crown', 1]); await under('b3', true); t.same(await podium(t, 'no podium after a bot touched the crown'), ['b3'], 'who won when a bot was first'); let s = await stats(t); t.same([s.g, s.w], [2, 1], 'shows and crowns after one won and one lost');
+      await show(t, ['crown', 1]); await t.eval(() => { const z = __ko.World.zones.find(z => z.type === 'cp' && z.idx === 2), p = z.spawns[0]; __ko.me.b.pos.set(p[0], p[1] + 0.1, p[2]); __ko.me.b.vel.set(0, 0, 0); __ko.G.vt += (__ko.L.def.time - __ko.roundT()) * 1000 - 300; }); t.same(await podium(t, 'no podium when the time was up'), ['me'], 'who won when the time was up'); s = await stats(t); t.same([s.g, s.w], [3, 2], 'shows and crowns after the third');
+    },
+    [HEX]: async t => {
+      // you on the tile in the middle of the top floor, one bot on the far edge, and the others gone
+      await t.press('#solo'); await show(t, ['hex', 1]); await t.eval(() => { const top = __ko.L.tiles.filter(q => q.li === 0), far = q => Math.hypot(q.x, q.z), put = (e, q) => { e.b.pos.set(q.x, q.y + 0.05, q.z); e.b.vel.set(0, 0, 0); }; top.sort((a, b) => far(a) - far(b)); window.__tile = top[0]; for (const [id, e] of __ko.ents) if (id === 'me') put(e, top[0]); else if (id === 'b0') { put(e, top[top.length - 1]); e.ai = null; } else { e.b.pos.set(60, __ko.L.kill + 1, 60); e.b.vel.set(0, 0, 0); } });
+      const y = () => t.eval(() => __ko.me.b.pos.y); await t.run(600); t.check(await y() > -0.2 && await t.eval(() => !__tile.gone && __tile.touch < 1e9), `the tile did not light up under you or did not hold: you are at ${(await y()).toFixed(1)}`); await t.needs(() => __tile.gone, 900, 'the tile never fell'); await t.needs(() => __ko.me.b.pos.y < -5 && __ko.me.b.onGround, 2500, 'you did not land on the floor below'); t.check(Math.abs(await y() + 7.5) < 0.5 && await t.eval(() => !__ko.me.out), `after the first floor you are at ${(await y()).toFixed(1)}, or out already`);
+      await t.eval(() => { const low = Math.min(...__ko.L.tiles.map(q => q.y)); __ko.me.b.pos.y = low - 2; }); await t.needs(() => __ko.me.out, 3000, 'below the last floor nothing happened'); t.same(await podium(t, 'no podium with one left'), ['b0'], 'who won'); const s = await stats(t); t.same([s.g, s.w], [1, 0], 'shows and crowns after losing a final');
+    },
+    [LAST]: async t => {
+      const over = () => t.needs(() => __ko.G.rs.ph === 'results', 1500, 'the round did not end'), thru = () => t.eval(() => __ko.G.rs.q.map(i => __ko.G.rs.ro[i])), down = l => t.eval(l => { for (const id of l) { const b = __ko.ents.get(id).b; b.pos.set(60, __ko.L.kill + 1, 60); b.vel.set(0, 0, 0); } }, l), bots = (a, b) => Array.from({ length: b - a }, (_, i) => 'b' + (a + i));
+      await t.press('#solo'); await show(t, ['dish', 3], ['spin', 1]); await down(bots(0, 5)); await t.run(200); t.same(await t.eval(() => __ko.G.rs.ph), 'round', 'the round with eleven left'); await t.eval(() => { __ko.G.vt += (__ko.L.def.time - __ko.roundT()) * 1000 - 200; }); await over(); t.same([(await thru()).sort(), await t.eval(() => __ko.G.rs.win)], [[...bots(5, 15), 'me'].sort(), []], 'who goes through when the time is up, and a winner already');
+      await t.needs(() => !document.querySelector('#results').hidden, 4000, 'no results'); t.same([await t.eval(() => [document.querySelector('#results').dataset.stamp, document.querySelectorAll('#resList .q').length, document.querySelectorAll('#resList .x').length]), (await stats(t)).q], [['QUALIFIED', 11, 5], 1], 'the stamp, the two lists, and rounds you got through');
+      await show(t, ['dish', 3], ['spin', 1]); await down(bots(0, 13)); await over(); t.same((await thru()).sort(), ['b13', 'b14', 'me'], 'who goes through once only three are left'); await show(t, ['dish', 3], ['spin', 1]); await down(bots(0, 12)); await t.run(300); t.same(await t.eval(() => __ko.G.rs.ph), 'round', 'the round with four left'); await down([...bots(12, 15), 'me']); await over(); const q = await thru(); t.check(q.length === 3 && q.every(id => ['b12', 'b13', 'b14', 'me'].includes(id)), 'when the last four fell together these went through: ' + q);
+    },
+    [LOOK]: async t => {
+      const on = () => t.eval(() => ['colors', 'faceSeg', 'patSeg', 'pcolors'].map(id => [...document.getElementById(id).children].findIndex(b => b.getAttribute('aria-pressed') === 'true'))), go = async () => { await t.press('#practice'); await t.needs(() => __ko.G.mode === 'practice' && __ko.me, 3000, 'practice did not start'); return t.eval(() => [__ko.L.def.id, __ko.me.look, __ko.me.name]); };
+      const at = await on(), want = at.map((i, k) => (i + 1 + k) % 5); for (const [k, id] of ['colors', 'faceSeg', 'patSeg', 'pcolors'].entries()) await t.press(`#${id} button:nth-child(${want[k] + 1})`); await t.page.fill('#name', 'Wobbly'); await t.page.selectOption('#pracMap', String(await lv(t, 'gates'))); t.same(await on(), want, 'the look picked'); const a = await go(); t.same([a[0], a[1].f, a[1].p, a[2]], ['gates', want[1], want[2], 'Wobbly'], 'the round, and the face, pattern and name of your bean');
+      t.same([a[1].c, a[1].pc], await t.eval(w => ['colors', 'pcolors'].map((id, k) => document.getElementById(id).children[w[k * 3]].getAttribute('aria-label')), want), 'the colours of your bean'); await t.load(true); t.same([await on(), await t.eval(() => document.querySelector('#name').value)], [want, 'Wobbly'], 'the look and the name after opening the game again'); t.same(await go(), a, 'the round and your bean after opening the game again');
+    },
   },
   online: {
     join: async (t, room, seat) => { await t.page.fill('#name', 'Tester' + seat); await t.page.fill('#room', room); await t.press('#joinRoom'); await t.needs(() => __ko.G.mode === 'online' && __ko.Net.refs && __ko.Net.loaded, 8000, 'could not get into the room: ' + await t.text('#netMsg')); },
@@ -70,6 +96,17 @@ export default {
     { name: 'a survival lets you come back', find: 'if(!knock){', put: 'if(true){', test: 'the slime ends a survival for you' },
     { name: 'crowns are not counted', find: "if(rs.win.includes(myI))bumpStatOnce('w',rs)", put: '', test: 'the last one standing wins the crown, and it is kept' },
     { name: 'a slower practice replaces the best', find: 'nb=!best||ms<best;', put: 'nb=true;', test: 'practice keeps the best time' },
+    { name: 'the crown is always within reach', find: 'zone.min[1]=y-1.05;', put: 'zone.min[1]=0;', test: CROWN },
+    { name: 'nobody wins Crown Dash when the time is up', find: 'if(back.length){q.push(back[0]);x.splice(x.indexOf(back[0]),1)}}win=q.slice()}', put: '}win=q.slice()}', test: CROWN },
+    { name: 'when the time is up the last one wins Crown Dash', find: 'back.sort((a,b)=>far(b)-far(a));if(back.length)', put: 'back.sort((a,b)=>far(a)-far(b));if(back.length)', test: CROWN },
+    { name: 'tiles never fall', find: 'if(age>=DELAY){', put: 'if(false){', test: HEX },
+    { name: 'tiles fall at once', find: 'const DELAY=1,', put: 'const DELAY=.1,', test: HEX },
+    { name: 'a lost final counts as a crown', find: "if(rs.win.includes(myI))bumpStatOnce('w',rs)", put: "bumpStatOnce('w',rs)", test: HEX },
+    { name: 'a survival never runs out of time', find: "else if(kind==='survival'){if(alive.length<=rs.qn||rt>=L.def.time){", put: "else if(kind==='survival'){if(alive.length<=rs.qn){", test: LAST },
+    { name: 'a survival goes on when few enough are left', find: "else if(kind==='survival'){if(alive.length<=rs.qn||rt>=L.def.time){", put: "else if(kind==='survival'){if(rt>=L.def.time){", test: LAST },
+    { name: 'places left over stay empty', find: 'if(end&&!isFinal&&q.length<want){', put: 'if(false){', test: LAST },
+    { name: 'the look is not kept', find: "function lookChanged(){store.set('look',myLook);", put: 'function lookChanged(){', test: LOOK },
+    { name: 'the practice round is not kept', find: "sel.onchange=()=>store.set('pmap',+sel.value)", put: 'sel.onchange=()=>0', test: LOOK },
     { name: 'the pause does not stop the show', find: "if(G.mode!=='online')G.paused=true;", put: '' },
     { name: 'nothing is saved', find: "store.set('stats',stats);", put: '' },
     { name: 'the show does not reach the others', find: "if(G.mode==='online'&&G.host)Net.pubRS(rs);", put: '', test: 'online' },

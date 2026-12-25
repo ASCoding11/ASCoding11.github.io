@@ -35,6 +35,8 @@ Chuckie Finster
 Mordecai
 Rigby
 --- 30
+Scooby-Doo
+Robin
 
 [gem]
 CatDog
@@ -824,3 +826,7 @@ Mona
 Party Horse
 Garrett Bobby Ferguson
 Anti-Pops
+Robin
+Scooby-Doo|Scooby Doo|Scooby
+Zim|Invader Zim
+Gwen Tennyson|Gwen
