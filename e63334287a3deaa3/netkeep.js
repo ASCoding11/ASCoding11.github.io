@@ -67,7 +67,7 @@
     var on = true, conn = me.root.child('.info/connected'), online = true, been = false;
     var last = null;                 // the entry as it was when it was last whole
     var wait = null;                 // writes made while there was no connection, as one
-    var backAt = 0, backT = 0, sent = 0, kicks = 0, kickAt = 0, watchT = 0, tickAt = Date.now();
+    var backAt = 0, backT = 0, sent = 0, kicks = 0, kickAt = 0, offAt = 0, offs = 0, watchT = 0, tickAt = Date.now();
     var set = me.set, update = me.update;
     function whole(v) { return isObj(v) && !!last && CORE.every(function (k) { return !(k in last) || (k in v); }); }
     function stamp(v) { if ('ts' in v) v.ts = G.firebase.database.ServerValue.TIMESTAMP; return v; }
@@ -105,7 +105,7 @@
       var up = s.val() === true;
       if (!on || up === online && been) return;
       if (!been && !up) return;       // the first answer, before the connection is known
-      online = up; line(up);
+      online = up; line(up); offAt = up ? 0 : Date.now(); if (up) offs = 0;
       if (up && been) { clearTimeout(backT); sent = 0; back(); }
       been = true;
     });
@@ -116,6 +116,9 @@
     watchT = setInterval(function () {
       var t = Date.now(), asleep = t - tickAt > 5000; tickAt = t;
       if (asleep) { if (sent) sent = t; return; }
+      // Without a connection Firebase waits longer and longer between its own tries (half a minute after a 30 second drop).
+      // Start it afresh after 8 seconds, then 8, 16, 24 and every 32, so that a line too slow to connect in 8 still gets there.
+      if (!online && been && t - offAt > 8000 * Math.max(1, Math.min(4, offs))) { offs++; offAt = t; try { var d0 = G.firebase.database(); d0.goOffline(); d0.goOnline(); } catch (e) {} }
       if (!online || !sent) return;
       if (t - sent > 4000) line(false);
       if (t - sent > 12000 * Math.pow(2, Math.min(2, kicks)) && t - kickAt > 12000) { kicks++; kickAt = t; sent = t; try { var db = G.firebase.database(); db.goOffline(); db.goOnline(); } catch (e) {} }
