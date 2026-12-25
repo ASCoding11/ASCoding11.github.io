@@ -117,6 +117,16 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.205.1', title: 'Text boxes that don\'t zoom the page', kind: 'fix',
+     tags: ['Phones'], items: [
+      'Tapping a text box no longer zooms the page in and leaves it zoomed on an iPhone: names, room codes, chat, level codes and the trade box in Hype Cycle Exchange.',
+      'On small phones the room code box is wide enough to show the whole code in Shell Crackers, Props vs Hunters, Turbo Trail, Escapade and Chromaflage.']},
+    {date: '2026-12-24', version: '2.205', title: 'Lokop: the menus by controller too', kind: 'feature',
+     tags: ['Lokop'], items: [
+      'Phones: the buttons moved clear of the home bar, and the practice list is no longer half hidden beside the notch',
+      'Practice names the buttons on your controller for all 11 moves',
+      'The menus work with a controller too, and unplugging it pauses',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
     {date: '2026-12-24', version: '2.204.4', title: 'The site: clear of the notch', kind: 'fix',
      tags: ['Phones'], items: [
       'The home page, the Back Room, the other pages and My replays keep clear of the notch when you hold your phone sideways.']},

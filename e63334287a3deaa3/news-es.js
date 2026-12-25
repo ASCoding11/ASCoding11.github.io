@@ -7,6 +7,16 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Text boxes that don't zoom the page": "Cuadros de texto que no amplían la página",
+    "Phones": "Móviles",
+    "Tapping a text box no longer zooms the page in and leaves it zoomed on an iPhone: names, room codes, chat, level codes and the trade box in Hype Cycle Exchange.": "Al tocar un cuadro de texto en un iPhone, la página ya no se amplía ni se queda así: nombres, códigos de sala, chat, códigos de nivel y el cuadro de operaciones de Hype Cycle Exchange.",
+    "On small phones the room code box is wide enough to show the whole code in Shell Crackers, Props vs Hunters, Turbo Trail, Escapade and Chromaflage.": "En móviles pequeños, el cuadro del código de sala ya muestra el código entero en Shell Crackers, Props vs Hunters, Turbo Trail, Escapade y Chromaflage.",
+    "Lokop: the menus by controller too": "Lokop: también los menús con el control",
+    "Lokop": "Lokop",
+    "Phones: the buttons moved clear of the home bar, and the practice list is no longer half hidden beside the notch": "Móvil: los botones ya no quedan bajo la barra de inicio, y la lista de práctica ya no queda medio tapada junto al notch",
+    "Practice names the buttons on your controller for all 11 moves": "La práctica nombra los botones de tu control para los 11 movimientos",
+    "The menus work with a controller too, and unplugging it pauses": "Los menús también se manejan con el control, y si se desconecta, el juego se pausa",
+    "Keys no longer stick after a Cmd shortcut on a Mac": "Las teclas ya no se quedan pulsadas después de un atajo con Cmd en un Mac",
     "The site: clear of the notch": "El sitio: lejos de la muesca",
     "Phones": "Móviles",
     "The home page, the Back Room, the other pages and My replays keep clear of the notch when you hold your phone sideways.": "La página de inicio, el Back Room, las demás páginas y Mis repeticiones quedan lejos de la muesca cuando giras el móvil.",
