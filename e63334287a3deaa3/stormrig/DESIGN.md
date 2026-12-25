@@ -105,8 +105,10 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   Plates that are off still go through the card as squashed triangles, so a piece of a suit on its own (`SR.Build.piece`: the helmet on the shelf, on Kit's back, on
   the bench) is cut out of the rig first (`Rig.cut`: 8,400 triangles instead of 78,500).
 * Quality: `low`, `medium`, `high` (`SR.QUALITY`); `../autores.js` handles slow frames on top.
-* Saves: `localStorage` `stormrig:save` `{ v:1, ch, done:{ chapter: { t } }, best:{ open, paint, patrol }, livery, cpc, cp }` (`cpc`/`cp`: the
-  chapter and save point to carry on from), settings in `stormrig:settings`, the preview flag in `stormrig:preview`.
+* Saves: `localStorage` `stormrig:save` `{ v:1, ch, done:{ chapter: { t } }, best:{ open, paint, patrol }, livery, cpc, cp, at }` (`cpc`/`cp`: the
+  chapter and save point "Continue" goes to; `at:{ chapter: save point }`: how far one has got in each chapter begun and not finished, so opening another one
+  loses nothing: the list then asks whether to carry on or begin anew, and only beginning anew can lower it; a best time counts only if played from the chapter's start), settings in `stormrig:settings`, the preview flag in `stormrig:preview`. `tests/saves.js`
+  checks it, with old saves put in first.
 * `?ch=1..5|patrol&cp=n` opens a chapter at a save point, `?q=low|medium|high` a quality, `?touch` the phone buttons. `?test` stops the
   game's own clock and exposes `window.__sr`, for the checks in `tests/`.
 * The waits use the site's `../loadscreen.js`: the first one is set up at the top of `<body>` in index.html, the ones before chapters in `wait.js` (picture,
