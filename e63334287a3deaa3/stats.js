@@ -206,7 +206,7 @@
   function myName(u) {
     var v0 = cleanName(lsName('ol:name'));
     if (v0) return v0;
-    if (u && (u.displayName || u.email)) { var g = cleanName(String(u.displayName || u.email).split(/[\s@]/)[0]); if (g) return g; }
+    if (u && u.displayName) { var g = cleanName(String(u.displayName).split(/[\s@]/)[0]); if (g) return g; }   // never the email
     var keys = ['party:name', 'coil:name', 'ss:name', 'sd:name', 'spire:name', 'updraft:name', 'boostball-name', 'shellcr-name', 'br1v1-name', 'rk_name', 'chroma-name', 'oddone-name', 'tumble-name', 'trivium.name'];
     for (var i = 0; i < keys.length; i++) { var v = cleanName(lsName(keys[i])); if (v) return v; }
     return 'Player';
@@ -763,7 +763,8 @@
   }
   function okGe(v) { return typeof v === 'string' && /^1\.[A-Za-z0-9+/=]{20,120}\.[A-Za-z0-9+/=]{8,40}\.[A-Za-z0-9+/=]{20,600}$/.test(v); }
   // A Google account's email and name, sealed to the admin key, when this browser hasn't sealed them yet ('' otherwise).
-  function geFor(u, uid) { return uid + ' ' + cleanName(u.displayName, 40); }
+  // The name is only kept as a number (hash), so it can't be read in the browser's storage after signing out.
+  function geFor(u, uid) { return uid + ' ' + hash(cleanName(u.displayName, 40)); }
   function sealGe(u, uid) {
     if (!u || !u.email || ls(GE_KEY) === geFor(u, uid) || !window.crypto || !crypto.subtle) return Promise.resolve('');
     return sealer().then(function (seal) { return seal({ k: 'ge', e: String(u.email).slice(0, 200), g: cleanName(u.displayName, 40), u: uid }); })

@@ -1306,7 +1306,7 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
       li.append(m,acts);ul.appendChild(li);
       if(!(key in AV.open)){
         AV.open[key]=undefined;                       // opening (shown as "Opening…" until it's done)
-        tryOpen(r.ac).then(function(c){if(c&&r.em)c.em=r.em;AV.open[key]=c||null;renderAvis()});
+        tryOpen(r.ac).then(function(c){if(c)c.em=r.em||'';AV.open[key]=c||null;renderAvis()});
       }
     });
     $('sAvisDone').hidden=!done;$('sAvisDone').textContent=AV.showDone?'Hide decided claims':'Show decided claims ('+fmtN(done)+')';

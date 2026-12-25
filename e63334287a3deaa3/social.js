@@ -654,7 +654,7 @@
 
   function guessName() {
     var u = window.SiteAccount && SiteAccount.user && SiteAccount.user();
-    if (u && (u.displayName || u.email)) return cleanName((u.displayName || u.email).split(/[\s@]/)[0]);
+    if (u && u.displayName) return cleanName(u.displayName.split(/[\s@]/)[0]);   // never the email: other players see this
     var keysTried = ['party:name', 'coil:name', 'ss:name', 'sd:name', 'spire:name', 'updraft:name', 'boostball-name', 'shellcr-name', 'br1v1-name', 'rk_name', 'chroma-name', 'oddone-name', 'tumble-name'];
     for (var i = 0; i < keysTried.length; i++) {
       var v = store(keysTried[i]); if (!v) continue;

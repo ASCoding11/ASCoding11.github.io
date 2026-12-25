@@ -54,3 +54,11 @@ test('an anonymous player has neither', async () => {
   const v = db.get(PLACE + 'a1');
   assert.equal(v.n, 'Moth'); assert.equal(v.ga, undefined); assert.equal(v.ge, undefined); assert.equal(sealed.length, 0);
 });
+
+test('a Google player with no name on the account is never called by their email', async () => {
+  const c = new Clock(Date.UTC(2026, 11, 26, 12)), db = new DB(c), A = new Device(c, db), sealed = [];
+  A.signIn(Object.assign(G('u1'), { displayName: '', email: 'jane.doe99@example.test' })); A.set('coil:best', '500');
+  await publish(A, c, sealed);
+  const v = db.get(PLACE + 'u1');
+  assert.equal(v.n, 'Player'); assert.ok(!/jane|doe99/.test(JSON.stringify(v)), JSON.stringify(v));
+});

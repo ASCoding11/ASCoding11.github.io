@@ -141,10 +141,12 @@ hook (`window.__lbs`) exists only when `navigator.webdriver` is set.
 
 **Email and Google name (`ge`):** on a Google account, each publish carries the account's email and display name sealed
 to the admin key (`adminkey.js`'s `BackRoomSeal` of `{ k: 'ge', e, g, u: uid }`, about 250 characters, loaded only when
-there's something to seal), sealed once per account and name in each browser (localStorage `lbs:ge2`) and otherwise kept
+there's something to seal), sealed once per account and name in each browser (localStorage `lbs:ge2`: the uid and a hash of the name) and otherwise kept
 as the node has it; only the admin page opens it. Never on anonymous accounts, and never in the clear. Until December 25,
 2026 the display name was in the node in the clear, as `gn`: it goes with that player's next publish, so nodes of people
 who haven't played since still have it (only they, or an owner in the Firebase console, can change them).
+An account with no display name is called by a name it typed or a game saved, else Player, never by its email (the same in
+social.js, party.js, aisles.js and account-nudge.js).
 `_tests/private-names.test.js` checks that no name or email is readable.
 
 **Miles kept across a records reset (`sx`):** before a game's retired record names are dropped (Slipstream's season
