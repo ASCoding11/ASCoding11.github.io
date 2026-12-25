@@ -589,6 +589,16 @@ two places to wander to, a bot usually takes the higher. Held up by a trunk or a
 then the other, before giving up. In stepped bots-only matches (tests only: `__dz.step`, `STUCK_LOG`) no bot gave up
 on a goal.
 
+**Bots indoors (practice only for now, `inOn`):** `inPath()` looks for a way through one building over a 2 m grid (A*). Every
+step is tried with the rules a body moves by (`inWalk`: walls, stairs, headroom, one jump over a low wall, a drop to the floor
+below), so what it finds can be walked. Steps are remembered (`inN`), worked out a few at a time while the bots are on the plane
+(`inWarm`), and forgotten round a piece of the map or a build that breaks or goes up (`inTouch`). A building's balconies and
+landings count as part of it (`inBld`). With no way there, the bot leaves that thing alone for 25 s. A bot sticks to the loot it
+is going for unless something else is a good deal nearer, and with the storm about to move it stays well inside the next circle:
+both used to have it turning round on the spot. Over whole matches of 11 bots, the time spent stuck went from 24% (8 matches) to
+about 0.2% (18 matches). They also find more guns, so practice is a bit harder. Online, the bots of Duos, Trios and the other modes
+still find their way as before: changing that needs an owner's go-ahead.
+
 **Maps:** `buildMapBg` draws the minimap and the big map from the land itself: sea by depth, sand, grass that pales
 with height, rock on steep faces, tracks and paving from the control map, lit from the north-west so slopes read,
 and a darker line every 4 m of height. To change the land: edit `designH` or `PADS` (keep every pad a multiple of 4

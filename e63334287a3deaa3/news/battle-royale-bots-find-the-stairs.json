@@ -1,0 +1,15 @@
+{
+  "kind": "fix",
+  "title": "Battle Royale: practice bots find the stairs",
+  "tags": ["Battle Royale"],
+  "items": [
+    "Practice bots now use stairs, doors and balconies to reach loot and get out, instead of getting stuck against a wall.",
+    "They pick up more guns that way, so practice matches put up a better fight."
+  ],
+  "es": {
+    "Battle Royale: practice bots find the stairs": "Battle Royale: los bots de práctica encuentran las escaleras",
+    "Battle Royale": "Battle Royale",
+    "Practice bots now use stairs, doors and balconies to reach loot and get out, instead of getting stuck against a wall.": "Los bots de práctica ahora usan escaleras, puertas y balcones para llegar al botín y salir, en vez de quedarse atascados contra una pared.",
+    "They pick up more guns that way, so practice matches put up a better fight.": "Así recogen más armas, y las partidas de práctica son más reñidas."
+  }
+}
