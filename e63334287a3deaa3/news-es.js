@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Battle Royale: kinder jumps, and guns fire the same on every phone": "Battle Royale: saltos más fáciles y armas igual de rápidas en todos los celulares",
+    "Battle Royale": "Battle Royale",
+    "Press Jump a moment early or just after stepping off an edge and you still jump.": "Pulsa Salto un instante antes, o justo después de salir de un borde, y saltas igual.",
+    "Fast guns no longer fire slower on a slow phone: every gun has the same pace on every device.": "Las armas rápidas ya no disparan más lento en un celular lento: cada arma va al mismo ritmo en todos los dispositivos.",
     "Boxed: the menu keeps up with you": "Boxed: el menú te sigue el ritmo",
     "Boxed": "Boxed",
     "Change the topics or difficulty during Practice, and the menu shows your new choice when you go back.": "Cambia los temas o la dificultad durante la práctica y el menú muestra tu nueva elección cuando vuelves.",
