@@ -53,6 +53,11 @@ why) before changing it.
   its own stride (nothing may hold the feet), `soft` that walking off ends it early. A move fades under the next one; do
   not drop it. More than .6 m up the legs are left alone, or they kick at a street far below. Each blow of the Tally
   has a wind-up of its own (`ACTS` in `js/foe.js`), so it can be told what is coming.
+  The long moves never hold one shape: the dive curls, throws open with both fists cocked behind the head and works
+  the arms and legs all the way down, tipping further over the faster it falls (`act.slamFall`). Anyone knocked away is
+  thrown about by it (`Poses.gust`, `knockB`), then folds up and swings the feet under before opening out (`catch` in
+  `js/hero.js`, `f.catchT` in `js/foe.js`; looks only, control comes back when it always did). In `js/foe.js` `f.flungT`
+  is the game's own countdown to getting up: never use it to time a look, `f.tossT` is for that.
 - **Hitting harder** (December 2026; `tests/fight.js` has a limit for each): Punch at somebody up to 40 m off that he is
   looking at and he is on them in a quarter of a second (`C.far`, `rush` in `js/hero.js`; never through a wall, never at
   a peaceful stray). The big blow goes where he looks: up, down into the street, or away. A punch in the last part of
