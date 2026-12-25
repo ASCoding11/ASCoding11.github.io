@@ -156,7 +156,7 @@
          out what can't be told there: the grass, the fine figures and the walls' small wear (uLite, tex.js). */
       G.mirrored = 0;
       R.hooks.push((r) => {
-        if (!R.Q.planar) return;      // (turned off for a computer that can't keep up: render.js, R.watch)
+        if (!R.Q.planar || !mesh.visible) return;      // (turned off for a computer that can't keep up: render.js, R.watch; or no ground in the picture: the glider's flight in story.js)
         R.camera.updateMatrixWorld(); R.camera.getWorldPosition(pos); R.camera.getWorldQuaternion(q);
         if (G.rt && R.frame % 2 === 0 && pos.distanceToSquared(pos0) < 1 && Math.abs(q.dot(q0)) > 0.985) return;      // (1 m, or 20 degrees)
         pos0.copy(pos); q0.copy(q); G.mirrored++;

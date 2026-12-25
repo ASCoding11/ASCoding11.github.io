@@ -428,8 +428,7 @@
       { x: SUP.x + 0.4, z: SUP.z, y: 1.7, label: MO.T('Ammunition'), opt: true, get hide() { return M.state_().phase !== 'escape'; } }
     ],
     skipPost: (p, st) => (p.part === 'in' && st.phase !== 'in' && st.phase !== 'climb') || (!!p.wave && ((st.wave || 0) >= p.wave || st.phase === 'shelled' || st.phase === 'escape')),
-    intro: (M) => { M.say(WHO, 'Marcel crosses the square at twenty to ten with the plans of the coast batteries in his coat. Every way over it is watched.', 6);
-      M.say(WHO, 'Get into the clock tower from the courtyard behind it, and up to the belfry. From there you can see every street he has to use.', 6); },
+    intro: (M) => { M.say(WHO, 'Get into the clock tower from the courtyard behind it, and up to the belfry. From there you can see every street Marcel has to use.', 6); },
     onBegin: (M, st) => {
       const L = MO.level, P = MO.player; shells.length = 0; bellT = -1; smokeT = 0; L.bell.rotation.set(0, 0, 0); L.mg.s = null; CR.s = null; CR.live = false; CR.x = CR.z = 0;
       if (godByMe) { P.god = false; godByMe = false; }

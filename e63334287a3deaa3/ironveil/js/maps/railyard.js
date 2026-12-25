@@ -255,8 +255,7 @@
       L.floodGlow = new THREE.Group(); g.build(L.floodGlow, { ao: false, cast: false }); S.add(L.floodGlow);
     },
     objective: (M) => (M.done < 3 ? { title: 'Set the charges on the fuel train', count: 'Charges', done: M.done, total: 3 } : { title: 'Get to the truck behind the engine shed' }),
-    intro: (M) => { M.say(WHO, 'That train is fuel for every tank between here and the coast. If it leaves the yard tonight, the beaches pay for it.', 6);
-      M.say(WHO, 'Three charges on three tank wagons, all on one fuse. The moment you set the first, it is burning: three minutes for the other two, and for you to get clear.', 7);
+    intro: (M) => { M.say(WHO, 'Three charges on three tank wagons, all on one fuse. The moment you set the first, it is burning: three minutes for the other two, and for you to get clear.', 7);
       M.say(WHO, 'The truck is waiting behind the engine shed. Hale and Marsh are with you. In through the gap in the wall, if it is still quiet.', 6); },
     skipPost: (p, st) => !!st.blown && !p.mg,      // back after the blast: the yard's first guards are behind you, and the men who run to the fire are the ones that count
     onBegin: (M, st) => {

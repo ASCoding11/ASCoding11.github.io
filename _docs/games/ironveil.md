@@ -157,7 +157,7 @@ defaults (`js/core.js`); if a step of the start fails, the loading screen says s
 browser takes the graphics away (`webglcontextlost`), the game pauses and `#glost` offers a reload, since every
 texture was drawn on the card at start-up. The campaign closes with one too, after mission 8 and before its grade
 (`MO.cine.film('end', …)`, played by `ending()` in `main.js`; the Story screen has it again once the mission is
-done; `?nocine` skips it). Each mission opens with a short film, 25 to 35 seconds, played in the mission's own world
+done; `?nocine` skips it). Each mission opens with a short film, 17 to 27 seconds, played in the mission's own world
 by `js/cine.js` (`MO.cine`) from the shot list `story.js` registers for it (`MO.cine.film(id, fn)`): a drawn
 campaign map with the route so far (a 2-D canvas, `SHEETS` and `drawMap`), then letterboxed shots with captions
 (soldiers walking in, Marcel's lorry, the target seen from a distance, someone speaking to you), and a last shot
@@ -168,10 +168,23 @@ that mission's map, so if a map moves its start, road or targets, check its film
 shot finds its own clear ground and camera side from the path grid, the others are fixed points). The film plays by
 itself only the first time a mission is started (`seen: {id: 1}` in the save, a new field older saves simply lack),
 never on Retry or from a checkpoint; `?cine` plays it every time and `?nocine` never (the tests use it). Skip: the
-button in the corner (a 48 px target on touch screens), or Space or Enter twice. While a film runs the mission state
+button in the corner (a 48 px target on touch screens), or one press of Space or Enter; it goes to the film's slide,
+see Less story below. While a film runs the mission state
 is `cine`: nothing can see or hurt you, the gun and HUD are hidden, the squad is hidden until a shot wants it, and
 everything the film added (actors, props, looping sounds) is removed when it ends or is skipped (`Stage.clear`).
 Every line of it has its Spanish in `es.js`.
+
+**Less story, and all of it skippable (25 December 2026, an owner's wish):** one press of Space or Enter, or the Skip
+button, leaves a film for one plain slide (`#c-brief`, `C.skip` in `js/cine.js`): the place and time, a title and three
+short lines that say what happened, why it matters and, in brass, what to do. The words are `MO.story.briefs` in
+`js/story.js`, a slide for each mission and one for the closing film. The slide waits; Space, Enter, a click or the
+button starts the mission. It takes no press in its first 0.3 s, and a key held down counts once, so nobody runs
+through it by accident. The film's actors, props and sounds are already gone while it is up, and the camera stands at
+the start point behind it. The mission state is still `cine`. The films were cut from 27 to 35 seconds to 17 to 27 (the
+closing one from 42 to about 28): a new film gets a map, the place and the way in, and only the words you need. The
+long telling is still on the Story screen. Dunning's first radio line in each mission said the film's words again, so
+it is gone: the radio opens with what to do. A new mission needs its slide and the Spanish;
+`tests/play.js --films` checks both.
 
 **Mission 1, Night Drop** (`js/maps/hamlet.js`; reworked in December 2026 to play as a fight through dug-in
 positions, longer and harder, instead of a quick run across open ground): a Norman hamlet at night in the rain; you

@@ -320,7 +320,7 @@ body.touch .t-keys{display:none}@media (max-height:720px){.t-keys{display:none}}
 #intro b{display:none}
 #intro span{display:block;font-family:var(--f-ui);font-weight:500;font-size:clamp(14px,1.5vw,17px);letter-spacing:.28em;color:var(--ink);text-transform:uppercase;text-shadow:var(--shadow)}
 @keyframes intro{0%{opacity:0;transform:translateX(-12px)}14%{opacity:1;transform:none}82%{opacity:1}100%{opacity:0}}
-/* the film before a mission (cine.js): two black bars, the place and time typed under the top one, what is said on a plate over the bottom one, Skip in the corner */
+/* the film before a mission (cine.js): two black bars, the place and time typed under the top one, what is said on a plate over the bottom one, Skip in the corner; c-brief: the slide a skip goes to */
 #cine{position:absolute;inset:0;z-index:18;display:none;pointer-events:none;--cb:11vh}#cine.on{display:block}
 #cine .bar{position:absolute;left:0;right:0;height:var(--cb);background:#000}#cine .bar.t{top:0}#cine .bar.b{bottom:0}
 #c-map{position:absolute;inset:0;width:100%;height:100%;display:none}#c-map.on{display:block}
@@ -332,8 +332,12 @@ body.touch .t-keys{display:none}@media (max-height:720px){.t-keys{display:none}}
 #c-cap b{font-family:var(--f-ui);font-weight:600;font-size:13px;letter-spacing:.2em;color:var(--brass);text-transform:uppercase;margin-right:8px}
 #c-cap span{font-family:var(--f-text);font-weight:500;font-size:clamp(16px,1.75vw,21px);line-height:1.35;color:var(--ink)}
 #c-skip{position:absolute;right:var(--gr);bottom:max(var(--gb),calc(var(--cb) / 2 - 24px));min-height:48px;padding:0 14px;display:flex;align-items:center;gap:10px;pointer-events:auto;background:none;border:0;color:var(--dim);font-family:var(--f-ui);font-weight:500;font-size:13px;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;transition:color .15s}
-#c-skip:hover,#c-skip.arm{color:var(--brass-hot)}#c-skip kbd{font-family:var(--f-ui);font-size:11px;letter-spacing:.1em;padding:2px 7px;border:1px solid currentColor;border-radius:2px}body.touch #c-skip kbd{display:none}
-@media (max-height:460px){#cine{--cb:9vh}#c-cap{padding:5px 12px 6px}#c-cap span{font-size:15px}}
+#c-brief.on+#c-skip{color:var(--ink)}#c-skip:hover{color:var(--brass-hot)}#c-skip kbd{font-family:var(--f-ui);font-size:11px;letter-spacing:.1em;padding:2px 7px;border:1px solid currentColor;border-radius:2px}body.touch #c-skip kbd{display:none}
+#c-brief{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:calc(var(--cb) + 8px) max(24px,6vw)}#c-brief.on{display:flex;animation:cbrief .3s ease}@keyframes cbrief{0%{opacity:0}100%{opacity:1}}
+#c-bk{font-family:var(--f-ui);font-weight:500;font-size:clamp(13px,1.2vw,16px);letter-spacing:.22em;color:var(--dim);text-transform:uppercase}
+#c-bt{margin:10px 0 18px;font-family:var(--f-stencil);font-weight:400;font-size:clamp(24px,3.4vw,46px);line-height:1.1;color:var(--ink);text-transform:uppercase}
+#c-bl p{margin:0 auto 8px;max-width:34em;font-family:var(--f-text);font-weight:500;font-size:clamp(17px,1.9vw,25px);line-height:1.35;color:var(--ink);text-wrap:balance}#c-bl p.do{margin-top:16px;color:var(--brass-hot)}
+@media (max-height:460px){#cine{--cb:9vh}#c-bt{margin:4px 0 8px}#c-bl p{margin-bottom:4px}#c-bl p.do{margin-top:8px}#c-cap{padding:5px 12px 6px}#c-cap span{font-size:15px}}
 /* the Story screen: a chapter a mission */
 #b-yreset{margin-left:auto;color:var(--dim)}#b-yreset.arm,#pause .btn.arm{color:#fff;background:#8f2f26}#story .t-btns{flex-wrap:wrap}
 #y-list{max-height:min(58vh,520px);overflow-y:auto;margin:10px 0 4px;padding-right:8px;-webkit-overflow-scrolling:touch}
@@ -460,6 +464,7 @@ body.touch:not(.mp) .h-clock.w{font-size:13px;letter-spacing:.02em}      /* (a w
     <canvas id="c-map" aria-hidden="true"></canvas><div id="c-black"></div><i class="bar t"></i><i class="bar b"></i>
     <div id="c-slug" data-noi18n></div>
     <div id="c-cap" data-noi18n><b id="c-who"></b><span id="c-txt"></span></div>
+    <div id="c-brief" data-noi18n><div id="c-bk"></div><h2 id="c-bt"></h2><div id="c-bl"></div></div>
     <button id="c-skip" data-no-ad-refresh><kbd>Space</kbd><span>Skip</span></button>
   </div>
 

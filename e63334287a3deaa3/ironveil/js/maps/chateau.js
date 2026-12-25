@@ -562,8 +562,7 @@
     ].concat(SUP.map((s) => ({ x: s.x, z: s.z, y: 1.1, label: MO.T('Ammunition'), opt: true, get hide() { const i = phase(M.state_()); return i < s.ph[0] || i > s.ph[1]; } }))),
     shade: (x, z) => z < -64.4,      // the woods outside the wall: nobody on the lawn makes you out there (enemy.js). Until 24 December 2026 the first patrol saw you through the breach two to four seconds after you got control, before Dunning had said to keep low
     skipPost: (p, st) => { const r = PART[p.part], i = phase(st); return !r || i < r[0] || i > r[1] || isDead(st, MO.level.posts.indexOf(p)); },
-    intro: (M) => { M.say(WHO, 'The corps that sent those tanks at the crossroads is run from this house. The plans for their next attack are in a safe in the general\'s study, at the east end.', 7);
-      M.say(WHO, 'They can\'t see you in these trees. Go through the breach when the patrol turns his back, then left. The old hedge walk runs to the kitchen door. Keep low in it, and take the man at the end from behind.', 9); },
+    intro: (M) => { M.say(WHO, 'They can\'t see you in these trees. Go through the breach when the patrol turns his back, then left. The old hedge walk runs to the kitchen door. Keep low in it, and take the man at the end from behind.', 9); },
     onBegin: (M, st) => {
       const P = MO.player, EN = MO.enemies, i = phase(st);
       if (godByMe) { P.god = false; godByMe = false; }

@@ -435,7 +435,9 @@ async function soundRun(DUR) {
 
   /* the film that opens each mission (cine.js, story.js): played through from the first frame, it must end by itself with
      the mission begun, the gun back in your hands, nothing of the film left in the world and no errors; then, started
-     again, Skip must end it at once the same way. The page is opened with ?nocine so nothing else here meets a film. */
+     again, one press of Space must go to its slide (a title and at most three lines, the film's things gone from the world, all of it
+     on the screen, Spanish for every word) and wait there, the key held down must not run on through it, and Space again must
+     start the mission the same way. The page is opened with ?nocine so nothing else here meets a film. */
   if (filmsOnly) for (const mission of (only ? [only] : Object.keys(ROUTES))) await guard(async () => { console.log('the opening film, ' + mission);
     const ctx = await browser.newContext({ viewport: { width: 960, height: 540 } }), errs = [];
     await ctx.addInitScript(() => { try { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); } catch (e) {} });
@@ -448,12 +450,20 @@ async function soundRun(DUR) {
         at: Math.hypot(MO.player.pos.x - MO.level.spawn.x, MO.player.pos.z - MO.level.spawn.z), squad: MO.squad.list.every((f) => !f.group || f.group.visible), seen: !!(MO.save.seen && MO.save.seen[MO.missions.current.id]) }; });
     (r.was === 'cine' ? pass : fail)('the film starts (state ' + r.was + ')');
     (r.state === 'intro' || r.state === 'play' ? pass : fail)('it ends by itself after ' + r.t + ' s with the mission begun (state ' + r.state + ', ' + r.caps + ' captions)');
-    (r.t >= 15 && r.t <= 45 ? pass : fail)('it runs ' + r.t + ' s (15 to 45)');
+    (r.t >= 15 && r.t <= 30 ? pass : fail)('it runs ' + r.t + ' s (15 to 30)');
     (!r.on && !r.box && r.left === 0 && r.gun && r.squad && r.at < 0.5 ? pass : fail)('nothing of it is left: overlay ' + (r.box ? 'up' : 'gone') + ', ' + r.left + ' film things in the world, gun ' + (r.gun ? 'shown' : 'hidden') + ', you ' + r.at.toFixed(2) + ' m from the start');
     (r.seen ? pass : fail)('the mission is marked as seen, so it does not play by itself again');
     await page.evaluate(() => __mo.deploy(false, true)); await page.waitForFunction(() => MO.mission.state === 'cine', null, { timeout: 60000 }).catch(() => 0);
-    const k = await page.evaluate(() => { __mo.step(90); const mid = MO.mission.state; document.getElementById('c-skip').click(); __mo.step(5); return { mid: mid, state: MO.mission.state, on: MO.cine.on, gun: !MO.R.hideWeapon }; });
-    (k.mid === 'cine' && (k.state === 'intro' || k.state === 'play') && !k.on && k.gun ? pass : fail)('Skip ends it at once (state ' + k.mid + ' then ' + k.state + ')');
+    await page.evaluate(() => __mo.step(90)); await page.keyboard.down('Space'); await page.evaluate(() => __mo.step(30)); await page.keyboard.down('Space'); await page.evaluate(() => __mo.step(300));      // (the second down is the browser's repeat of a held key)
+    const k = await page.evaluate(() => { const S = MO.cine.stage(), b = document.getElementById('c-brief'), t = [document.getElementById('c-bt')].concat([...document.querySelectorAll('#c-bl p')]), H = innerHeight, bar = document.querySelector('#cine .bar.b').getBoundingClientRect().top;
+      return { state: MO.mission.state, up: b.classList.contains('on'), left: S ? S.actors.length + S.things.length : 0, text: t.map((q) => q.textContent), fits: t.every((q) => { const r = q.getBoundingClientRect(); return r.top >= 0 && r.bottom <= bar && r.left >= 0 && r.right <= innerWidth && r.width > 0; }), skip: document.querySelector('#c-skip span').textContent }; });
+    (k.state === 'cine' && k.up && !k.left && k.text.length >= 3 && k.text.length <= 4 && k.text.every((q) => q.length > 3 && q.length < 110) && k.fits ? pass : fail)('one press of Space goes to the slide, and it waits: ' + k.text.join(' / ') + (k.fits ? '' : ' (does not fit)'));
+    if (process.env.SHOTS) await page.screenshot({ path: process.env.SHOTS + '/slide-' + mission + '.png' });
+    const es = await page.evaluate(async () => { const w = [], f = MO.cine.films[MO.missions.current.id](MO.level), b = MO.story.briefs[MO.missions.current.id]; for (const s of f.shots) { for (const c of (typeof s.cap === 'string' ? [[0, s.cap]] : s.cap || [])) w.push(c[1]); if (s.slug) w.push(s.slug); if (s.map) w.push(s.map.title, s.map.kicker); } w.push(b.title, ...b.lines);
+      const d = {}; new Function('window', 'BackRoomLang', await (await fetch('es.js')).text())({ BackRoomLang: 1 }, { add: (o) => Object.assign(d, o) }); return w.filter((q) => q && !d[q]); });
+    (!es.length ? pass : fail)('every line of it has its Spanish' + (es.length ? ', but not: ' + es.join(' | ') : ''));
+    await page.keyboard.up('Space'); await page.keyboard.press('Space'); const g = await page.evaluate(() => { __mo.step(5); return { state: MO.mission.state, on: MO.cine.on, box: document.getElementById('cine').classList.contains('on'), gun: !MO.R.hideWeapon, vy: MO.player.pos.y - (MO.level.spawn.y || 0), at: Math.hypot(MO.player.pos.x - MO.level.spawn.x, MO.player.pos.z - MO.level.spawn.z) }; });
+    ((g.state === 'intro' || g.state === 'play') && !g.on && !g.box && g.gun && g.vy < 0.1 && g.at < 0.5 ? pass : fail)('Space again starts the mission (state ' + g.state + ', ' + g.at.toFixed(2) + ' m from the start)');
     const moErrs = await page.evaluate(() => MO.errors || []); if (errs.length || moErrs.length) fail('errors: ' + errs.concat(moErrs).slice(0, 3).join(' | ')); await ctx.close(); });
 
   for (const mission of numbersOnly || menusOnly || soundOnly || filmsOnly || sightOnly ? [] : (only ? [only] : Object.keys(ROUTES))) await guard(async () => {
