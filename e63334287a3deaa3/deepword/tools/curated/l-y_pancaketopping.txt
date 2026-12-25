@@ -522,6 +522,7 @@ Cake crumbs
 Donut pieces
 Churro bits
 Waffle cone pieces
+whipped cream|squirty cream|spray cream
 
 [drop]
 garri thickened cassava jam

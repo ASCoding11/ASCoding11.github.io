@@ -45,3 +45,6 @@ Trumpetfish
 Needlefish
 Pipefish
 Tapeworm
+
+[add]
+Dachshund|sausage dog

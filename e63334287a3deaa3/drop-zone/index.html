@@ -2412,7 +2412,7 @@ function mpStage(P){const f=P.hp/P.mhp,st=f>.66?0:f>.33?1:2;if(st!==P.stage){P.s
 function mpSetHp(P,hp,by){if(!P||P.broken||!(hp<P.hp)||arenaOn)return;P.hp=hp;if(hp<=0)mpBreak(P,true,by);else mpStage(P)}
 const _mc=new V3();
 function mpBreak(P,fx,by,whole){
-  if(P.broken)return;P.broken=true;P.hp=0;brokenN++;
+  if(P.broken)return;P.broken=true;P.hp=0;brokenN++;inTouch(P);
   for(const pt of P.parts){const a=pt.B.pos.array,s0=pt.start*3,e=(pt.start+pt.count)*3,x=a[s0],y=a[s0+1],z=a[s0+2];for(let i=s0;i<e;i+=3){a[i]=x;a[i+1]=y;a[i+2]=z}mpMark(pt.B,'pos',pt.start,pt.count)}
   for(const s of P.solids){hashOut(hash,s);s.gone=true}
   if(P.runs)for(const g of P.runs){g.dirty=true;runBuild(g)}
@@ -2438,6 +2438,7 @@ function resetMap(){
     for(const pt of P.parts){const a=pt.B.pos.array,o=pt.B.p0,c=pt.B.col.array,oc=pt.B.c0;for(let i=pt.start*3,e=(pt.start+pt.count)*3;i<e;i++){a[i]=o[i];c[i]=oc[i]}mpMark(pt.B,'pos',pt.start,pt.count);mpMark(pt.B,'col',pt.start,pt.count)}
     if(P.broken)for(const s of P.solids){hashIn(hash,s);s.gone=false}
     P.broken=false;P.hp=P.mhp;P.stage=0}
+  inN.clear();inD.length=0;inQ=null;
   for(const g of allRuns)if(g.dirty){g.dirty=false;runBuild(g)}
   brokenN=0;mpBits='';mpBitsN=-1;shardsClear();
   for(const c of chests){c.y=chestSpots[c.id].y;drawChest(c)}
@@ -2774,6 +2775,7 @@ function piecesTick(dt){
   if(partDirty)partFlush();
 }
 function dropShape(pc){
+  inTouch(pc);
   for(const b of pc.boxes)hashOut(hash,b);
   for(const r of pc.rps){hashOut(rhash,r);const i=ramps.indexOf(r);if(i>=0)ramps.splice(i,1)}
   pc.boxes=[];pc.rps=[];
@@ -2784,6 +2786,7 @@ function shapePiece(pc,ed){
   const sh=pieceShape(pc.spec,ed);pc.ed=ed;pc.boxes=sh.boxes;pc.rps=sh.rps;
   for(const b of sh.boxes){b.hv=0;b.piece=pc;hashIn(hash,b)}
   for(const r of sh.rps){r.piece=pc;hashIn(rhash,r);ramps.push(r)}
+  inTouch(pc);
   if(ed){instOut(pc);if(!pc.parts)partList.push(pc);pc.parts=partsOf(pc.spec,ed);partDirty=true}
   else{if(pc.parts){partList.splice(partList.indexOf(pc),1);pc.parts=null;partDirty=true}if(pc.ix<0)instIn(pc)}
 }
@@ -5280,8 +5283,10 @@ function selectSlot(e,i){
   e.sel=i;e.reloadT=0;e.useT=0;e.switchT=.25;setHeldModel(e.model,heldKey(e),heldItem(e)?heldItem(e).r:-1);e.model.userData.sw=1;
   if(e===player){mode='combat';lastHud='';sfxSwitch(!!heldW(e))}
 }
-function nearestChest(e,maxD,filter){let best=null,bd=maxD;for(const c of chests){if(!c.present||c.open||Math.abs(c.y-e.pos.y)>2.2||(filter&&!filter(c)))continue;const d=Math.hypot(c.x-e.pos.x,c.z-e.pos.z);if(d<bd){bd=d;best=c}}return best}
-function nearestItem(e,maxD,filter){let best=null,bd=maxD;for(const it of itemList){if(Math.abs(it.y-e.pos.y)>1.8)continue;const d=Math.hypot(it.x-e.pos.x,it.z-e.pos.z);if(d<bd&&(!filter||filter(it))){bd=d;best=it}}return best}
+// (stairs: for bots that know their way indoors, loot a floor up or down in a building, or down on the land, only counts as further away)
+const byStairs=o=>o.y<walkH(o.x,o.z)+.7||!!inBld(o.x,o.y,o.z);
+function nearestChest(e,maxD,filter,stairs){let best=null,bd=maxD;for(const c of chests){const h=Math.abs(c.y-e.pos.y);if(!c.present||c.open||(h>2.2&&!(stairs&&byStairs(c)))||(filter&&!filter(c)))continue;const d=Math.hypot(c.x-e.pos.x,c.z-e.pos.z)+(stairs?h*2:0);if(d<bd){bd=d;best=c}}return best}
+function nearestItem(e,maxD,filter,stairs){let best=null,bd=maxD;for(const it of itemList){const h=Math.abs(it.y-e.pos.y);if(h>1.8&&!(stairs&&byStairs(it)))continue;const d=Math.hypot(it.x-e.pos.x,it.z-e.pos.z)+(stairs?h*2:0);if(d<bd&&(!filter||filter(it))){bd=d;best=it}}return best}
 function doOpen(e,c){if(openChest(c)){if(e===player||(e.bot&&amHost()))Net.oc.push(c.id);sendEv({k:'o',c:c.id},e);return true}return false}
 // G (or the touch button): open the nearest chest, else pick up (or swap for) the nearest item
 function interact(e){
@@ -5926,7 +5931,99 @@ function routeTo(p,g){
   if(B&&B!==A&&B.doors.length){const d=nearDoor(B,g.x,g.z,'in');pts.push(d.out,d.in)}
   return pts;
 }
+// ---- Finding a way indoors. Upstairs a bot used to walk straight at things: at a chest behind an inner wall, or at a
+// door two floors below. inPath() looks for a way over a 2 m grid through one building (A*), and every step of it is tried
+// with the same rules a body moves by (inStep: walls, stairs, headroom, a jump over a low wall, a drop to the floor
+// below), so whatever it finds can be walked. The steps are remembered (inN) until a piece of the map breaks or comes back.
+// Only in practice for now (inOn): online, bots find their way as they did.
+const inN=new Map(),inD=[];let inStamp=0;   // (inD: pieces that broke since the last look)
+const inOn=()=>!online&&!arenaOn;
+function inTouch(P){if(!inN.size)return;if(P.min){inD.push(P);return}
+  for(const b of P.boxes)inD.push(b);for(const r of P.rps)inD.push({min:[r.ax0,0,r.az0],max:[r.ax1,0,r.az1]})}   // (a build put up or gone: the ways round it are looked at again)
+const inNode=(i,j,y)=>{const k=(Math.round(y*2)+64)*262144+j*512+i;let n=inN.get(k);if(!n)inN.set(k,n={i,j,y,to:null,g:0,f:0,from:null,st:0,done:false,jp:false});return n};
+// the building a spot belongs to: also its balconies, landings and porch roofs, which reach up to 5 m out from its walls
+function inBld(x,y,z){const A=bldAt(x,z);if(A||y<walkH(x,z)+1)return A;let best=null,bd=5;for(const B of buildings){const d=Math.max(B.x0-x,x-B.x1,B.z0-z,z-B.z1);if(d<bd){bd=d;best=B}}return best}
+let inY=0,inJ=false;   // where the last inWalk ended, and whether it took a jump
+function inWalk(x,y,z,tx,tz){
+  const L=Math.hypot(tx-x,tz-z),m=Math.max(1,Math.ceil(L/.4)),dx=(tx-x)/m,dz=(tz-z)/m;inJ=false;
+  for(let k=0;k<m;k++){const nx=x+dx,nz=z+dz,s=blockedAt(nx,y,nz,x,z);
+    if(s){const top=s.max[1]+.001;
+      if(top-y<=STEP&&!solidAt(nx,top,nz))y=top;
+      else if(top-y<1.4&&!inJ&&!solidAt(x,top,z)&&!solidAt(nx,top,nz)){inJ=true;y=top}
+      else return false}
+    if(rampBlocked(nx,y,nz,x,z))return false;
+    const g=groundAt(nx,nz,y+STEP);if(g>y+.001&&(solidAt(nx,g,nz)||rampAt(nx,g,nz)))return false;
+    y=g;x=nx;z=nz}
+  inY=y;return true}
+// the steps of every building are worked out a few at a time while the bots are still on the plane, so no look for a way costs a frame
+let inQ=null;
+function inWarm(){
+  if(!inQ){inQ=[];for(const B of buildings)for(const d of B.doors){const i=Math.round(d.out.x/2),j=Math.round(d.out.z/2);inQ.push([inNode(i,j,groundAt(i*2,j*2,walkH(i*2,j*2)+STEP)),B])}}
+  for(let k=0;k<24&&inQ.length;k++){const [n,B]=inQ.pop();if(n.to)continue;for(const q of inSteps(n)){const x=q.n.i*2,z=q.n.j*2;if(!q.n.to&&x>=B.x0-5&&x<=B.x1+5&&z>=B.z0-5&&z<=B.z1+5)inQ.push([q.n,B])}}}
+// a straight line with room to spare either side (a door frame caught bots that came a little off the line)
+function inWide(a,b){
+  const dx=b.x-a.x,dz=b.z-a.z,L=Math.hypot(dx,dz)||1,ox=-dz/L*.35,oz=dx/L*.35;
+  for(const k of [0,1,-1])if(!inWalk(a.x+ox*k,a.y,a.z+oz*k,b.x+ox*k,b.z+oz*k)||inJ||Math.abs(inY-b.y)>.3)return false;
+  return true}
+function inSteps(n){if(n.to)return n.to;n.to=[];
+  for(const [a,b] of DV){const i=n.i+a,j=n.j+b;if(i<2||j<2||i*2>MAP-4||j*2>MAP-4||!inWalk(n.i*2,n.y,n.j*2,i*2,j*2))continue;
+    n.to.push({n:inNode(i,j,inY),c:2+(inJ?3:0)+(n.y-inY>2.5?2:0),j:inJ})}
+  return n.to}
+// from p (x, y, z) to g through building B: the points to walk through, or null. out: only as far as the open land outside it.
+function inPath(B,p,g,gy,out){
+  if(inD.length>40)inN.clear();else if(inD.length)for(const n of inN.values())if(n.to)for(const P of inD)if(n.i*2>P.min[0]-2.5&&n.i*2<P.max[0]+2.5&&n.j*2>P.min[2]-2.5&&n.j*2<P.max[2]+2.5){n.to=null;break}
+  inD.length=0;
+  let s=null,sd=9;const bi=Math.round(p.x/2),bj=Math.round(p.z/2);
+  for(let dj=-1;dj<=1;dj++)for(let di=-1;di<=1;di++){const x=(bi+di)*2,z=(bj+dj)*2,d=Math.hypot(x-p.x,z-p.z);if(d<sd&&inWalk(p.x,p.y,p.z,x,z)&&Math.abs(inY-p.y)<1.5){sd=d;s=inNode(bi+di,bj+dj,inY)}}
+  if(!s)return null;
+  const st=++inStamp,open=[],h=n=>Math.hypot(n.i*2-g.x,n.j*2-g.z);
+  const push=n=>{let i=open.length;open.push(n);while(i>0){const q=(i-1)>>1;if(open[q].f<=n.f)break;open[i]=open[q];i=q}open[i]=n};
+  const pop=()=>{const top=open[0],n=open.pop(),l=open.length;if(l){let i=0;for(;;){let m=i*2+1;if(m>=l)break;if(m+1<l&&open[m+1].f<open[m].f)m++;if(open[m].f>=n.f)break;open[i]=open[m];i=m}open[i]=n}return top};
+  s.g=0;s.f=h(s);s.from=null;s.st=st;s.done=false;s.jp=false;push(s);let e=null,e2=null,left=6000;
+  while(open.length&&left-->0){const n=pop();if(n.done)continue;n.done=true;const x=n.i*2,z=n.j*2,o=x<B.x0-.5||x>B.x1+.5||z<B.z0-.5||z>B.z1+.5;
+    if(out?o&&Math.abs(n.y-walkH(x,z))<.7:h(n)<1.5&&Math.abs(n.y-gy)<1.2){e=n;break}
+    if(o&&!e2)e2=n;   // (outside, but still up on something: a wall's walk, a roof next door)
+    if(x<B.x0-5||x>B.x1+5||z<B.z0-5||z>B.z1+5)continue;
+    for(const q of inSteps(n)){const m=q.n,c=n.g+q.c;if(m.st===st&&(m.done||m.g<=c))continue;m.st=st;m.done=false;m.g=c;m.f=c+h(m);m.from=n;m.jp=q.j;push(m)}}
+  if(!e&&out)e=e2;if(!e)return null;
+  const pts=[];for(let n=e;n;n=n.from){const w={x:n.i*2,z:n.j*2,y:n.y,in:1,j:n.jp,d:!!n.from&&n.from.y-n.y>1.5};
+    if(w.d){const x=w.x+(n.i-n.from.i)*.6,z=w.z+(n.j-n.from.j)*.6;if(inWalk(w.x,w.y,w.z,x,z)&&!inJ&&Math.abs(inY-w.y)<.5){w.x=x;w.z=z}}   // (well clear of the edge, or it lands back on it)
+    pts.push(w)}pts.reverse();   // (j: jump here, d: drop down to here)
+  // only the corners: skip ahead to the furthest point that can be walked to in a straight line on the same floor
+  const r=[];let at={x:p.x,y:p.y,z:p.z},i=0;
+  while(i<pts.length){let k=i;for(let q=Math.min(pts.length-1,i+7);q>i;q--){let flat=true;for(let w=i;w<=q;w++)if(pts[w].j||pts[w].d||Math.abs(pts[w].y-at.y)>.3)flat=false;if(flat&&inWide(at,pts[q])){k=q;break}}
+    r.push(at=pts[k]);i=k+1}
+  return r}
+// where a bot stands; in the middle of a jump, the floor underneath
+const inFeet=b=>b.onGround?b.pos:{x:b.pos.x,y:groundAt(b.pos.x,b.pos.z,b.pos.y),z:b.pos.z};
+// the whole way for a goal in a building, or from inside one: true if there is one, false if there is none, null: not this one's business
+function inGoal(b,g){
+  const p=inFeet(b);
+  const gy=g.chest?g.chest.y:g.item?g.item.y:g.rev?g.y:walkH(g.x,g.z),A=inBld(p.x,p.y,p.z),B=inBld(g.x,gy,g.z);
+  if(!A&&!B)return null;
+  // close by with nothing in between: straight at it
+  const L=Math.hypot(g.x-p.x,g.z-p.z);
+  if(L<10&&Math.abs(p.y-gy)<3){const k=Math.max(0,1-1.3/(L||1));if(inWalk(p.x,p.y,p.z,p.x+(g.x-p.x)*k,p.z+(g.z-p.z)*k)&&!inJ&&Math.abs(inY-gy)<1){b.ai.path=[];return true}}
+  if(A===B){const q=inPath(A,p,g,gy,false);if(q)b.ai.path=q;return !!q}
+  let pre=[],post=[],from=p;
+  if(A){pre=inPath(A,p,g,0,true);if(!pre||!pre.length)return null;from=pre[pre.length-1]}
+  if(B){post=null;const ds=B.doors.slice().sort((a,c)=>Math.hypot(a.out.x-from.x,a.out.z-from.z)-Math.hypot(c.out.x-from.x,c.out.z-from.z));
+    for(const d of ds.slice(0,3)){const o={x:d.out.x,y:walkH(d.out.x,d.out.z),z:d.out.z,in:1},q=inPath(B,o,g,gy,false);if(q){post=[o].concat(q);break}}
+    // a boulder in front of the door: up to the door and in as ever (what is in the way gets broken), and the way from just inside
+    if(!post)for(const d of ds.slice(0,3)){const q=inPath(B,{x:d.in.x,y:groundAt(d.in.x,d.in.z,walkH(d.out.x,d.out.z)+STEP),z:d.in.z},g,gy,false);if(q){post=[d.out,d.in].concat(q);break}}
+    if(!post)return false}
+  const to=post.length?post[0]:g;let mid=[];
+  if(!landClear(from.x,from.z,to.x,to.z)){const lp=landPath(from.x,from.z,to.x,to.z);if(lp&&lp.length){if(!post.length&&!navShut[navCell(g.x,g.z)])lp.pop();mid=lp}}
+  b.ai.path=pre.concat(mid,post);return true}
+// caught on the way through a building: look for a way again from here; the fifth time for the same thing, leave it be
+function inAgain(b,land){
+  const p=inFeet(b);if(!land&&!inBld(p.x,p.y,p.z))return false;   // (out on the land it breaks through what is in the way first, see updateBot)
+  const ai=b.ai,k=goalKey(ai.goal);if(ai.reK!==k){ai.reK=k;ai.re=0}
+  if(++ai.re>4){if(!k)return ai.re>8?(ai.re=0,false):false;ai.re=0;ai.bad.set(k,performance.now()+25000);setGoal(b,null);ai.think=.1;return true}
+  ai.pT=0;ai.dodge=0;setGoal(b,ai.goal);return true}
 function setGoal(b,g){b.ai.goal=g;b.ai.goalT=0;if(!g){b.ai.path=[];return}
+  if(inOn()){const w=inGoal(b,g);if(w)return;
+    const k=goalKey(g);if(w===false&&k){b.ai.bad.set(k,performance.now()+25000);b.ai.goal=null;b.ai.path=[];return}}   // (no way to that loot: something else, then; anywhere else, set off as best it can)
   // out by the nearest door of the building the bot is in, round whatever the land and the buildings put in the way
   // (landPath's corners), in by the nearest door of the building the goal is in
   const A=bldAt(b.pos.x,b.pos.z),B=bldAt(g.x,g.z),pre=[],post=[];
@@ -5948,19 +6045,26 @@ function botThink(b,t){
     else ai.seenT=0}else ai.seenT=0;
   // the storm comes first
   const dS=Math.hypot(b.pos.x-S.x,b.pos.z-S.z),dN=Math.hypot(b.pos.x-S.nx,b.pos.z-S.nz);
-  if(dS>S.r-6||(S.showNext&&dN>S.nr-4&&S.left<35)){if(!ai.goal||!ai.goal.storm){const a=Math.atan2(S.nz-b.pos.z,S.nx-b.pos.x),rr=Math.max(2,S.nr*.4);setGoal(b,{x:S.nx-Math.cos(a)*rr*.5,z:S.nz-Math.sin(a)*rr*.5,storm:true})}return}
+  // (with the storm about to move: well into the next circle before anything else, and no loot outside it, or the bot walks to and fro over the line)
+  const late=S.showNext&&S.left<35,wary=inOn(),well=wary&&ai.goal&&ai.goal.storm?Math.max(4,Math.min(14,S.nr*.3)):4,safe=q=>!wary||!late||Math.hypot(q.x-S.nx,q.z-S.nz)<S.nr-5;
+  if(dS>S.r-6||(late&&dN>S.nr-well)){if(!ai.goal||!ai.goal.storm){const a=Math.atan2(S.nz-b.pos.z,S.nx-b.pos.x),rr=Math.max(2,S.nr*.4);setGoal(b,{x:S.nx-Math.cos(a)*rr*.5,z:S.nz-Math.sin(a)*rr*.5,storm:true})}return}
   if(hasGun&&!heldW(b))botPickWeapon(b,30);
   if(ai.target&&hasGun){setGoal(b,null);return}
   if(SQ){const g=sqBotGoal(b);if(g){const o=ai.goal;if(!o||(o.rev||'')!==(g.rev||'')||Math.hypot(o.x-g.x,o.z-g.z)>4)setGoal(b,g);return}}   // Duos and Trios: a downed team-mate, or keeping up with its person
   const now=performance.now(),bad=k=>(ai.bad.get(k)||0)>now;
   // loot nearby
-  const it=nearestItem(b,hasGun?40:90,it=>canTake(b,it)&&!bad('i'+it.id)&&(WEAP[it.t]||HEALS[it.t]||isAmmo(it.t)||it.t==='mt'));
-  const c=nearestChest(b,hasGun?50:120,c=>!bad('c'+c.id));
+  const it=nearestItem(b,hasGun?40:90,it=>canTake(b,it)&&safe(it)&&!bad('i'+it.id)&&(WEAP[it.t]||HEALS[it.t]||isAmmo(it.t)||it.t==='mt'),inOn());
+  const c=nearestChest(b,hasGun?50:120,c=>safe(c)&&!bad('c'+c.id),inOn());
   const pick=c&&(!it||Math.hypot(c.x-b.pos.x,c.z-b.pos.z)<Math.hypot(it.x-b.pos.x,it.z-b.pos.z))?{x:c.x,z:c.z,chest:c}:it?{x:it.x,z:it.z,item:it}:null;
-  if(pick){if(goalKey(pick)!==goalKey(ai.goal))setGoal(b,pick);return}
+  if(pick){const o=ai.goal,k=goalKey(o);if(goalKey(pick)===k)return;
+    // on its way to something already: only something a good deal nearer changes its mind (it used to turn round and round between two)
+    if(inOn()&&k&&!bad(k)&&safe(o)&&(o.chest?!o.chest.open:canTake(b,items.get(o.item.id)||{}))){const D=g=>Math.hypot(g.x-b.pos.x,g.z-b.pos.z)+Math.abs((g.chest||g.item).y-b.pos.y)*2;if(D(pick)>D(o)*.6)return}
+    setGoal(b,pick);return}
   if(!ai.goal||ai.goal.chest||ai.goal.item||Math.hypot(ai.goal.x-b.pos.x,ai.goal.z-b.pos.z)<3||(ai.wander-=.4)<0){const pick=()=>{const a=Math.random()*Math.PI*2,d=Math.random()*Math.max(8,S.nr*.7);return{x:clamp(S.nx+Math.cos(a)*d,10,MAP-10),z:clamp(S.nz+Math.sin(a)*d,10,MAP-10)}};let g1=pick();const g2=pick();
     if(terrainH(g2.x,g2.z)>terrainH(g1.x,g1.z)&&Math.random()<.7)g1=g2;if(terrainH(g1.x,g1.z)<0)g1=g2;setGoal(b,g1);ai.wander=8+Math.random()*8}   // (of two places to go, usually the higher: bots like a hill)
 }
+// no getting there: leave that goal alone for a while and go somewhere else first
+function botElse(b){const ai=b.ai,k=goalKey(ai.goal);if(k)ai.bad.set(k,performance.now()+25000);const a=Math.random()*Math.PI*2;setGoal(b,{x:clamp(b.pos.x+Math.cos(a)*14,10,MAP-10),z:clamp(b.pos.z+Math.sin(a)*14,10,MAP-10)});ai.wander=3}
 function updateBot(b,dt,t){
   if(b.dummy){dummyTick(b,dt);return}   // Creative's practice targets just stand there
   if(b.prac&&!b.alive){pracTick(b,dt);return}   // (and its sparring bots come back)
@@ -5995,11 +6099,15 @@ function updateBot(b,dt,t){
     // heal when it's quiet
     if(b.useT<=0&&ai.healCd<=0&&(b.hp<70||b.sh<50)){const i=b.inv.findIndex(s=>s&&HEALS[s.t]&&canHeal(b,HEALS[s.t]));if(i>=0){selectSlot(b,i);b.useT=HEALS[b.inv[i].t].use;b.useSlot=i;ai.healCd=1}}
     if(b.useT>0)spd*=.45;
-    if(ai.goal){while(ai.path.length&&Math.hypot(ai.path[0].x-b.pos.x,ai.path[0].z-b.pos.z)<1.3)ai.path.shift();
+    if(ai.goal){while(ai.path.length&&Math.hypot(ai.path[0].x-b.pos.x,ai.path[0].z-b.pos.z)<(ai.path[0].in?.35:1.3)&&!(ai.path[0].in&&b.pos.y-ai.path[0].y>1.2))ai.path.shift();
+      if(ai.path.length&&ai.path[0].in){const w=ai.path[0];if(w.j&&b.blocked&&b.onGround&&ai.jumpCd<=0){b.vel.y=JUMP;b.onGround=false;ai.jumpCd=.5}
+        if(b.onGround&&Math.abs(w.y-b.pos.y)>2.4){if((ai.lost=(ai.lost||0)+dt)>(w.d?2.5:.5)){ai.lost=0;setGoal(b,ai.goal)}}else ai.lost=0}   // (on another floor than it meant to be: look again)
+     if(ai.goal){
       const wp=ai.path.length?ai.path[0]:ai.goal,dx=wp.x-b.pos.x,dz=wp.z-b.pos.z,D_=Math.hypot(dx,dz),L=ai.path.length?99:D_;
       if(D_>1.2||ai.path.length){mx=dx/(D_||1);mz=dz/(D_||1);b.yaw=wrapAng(b.yaw+wrapAng(yawTo(dx,dz)-b.yaw)*Math.min(1,dt*6));b.pitch*=.9}
-      if(ai.goal.chest&&L<2.6){doOpen(b,ai.goal.chest);setGoal(b,null);ai.think=.2}
-      else if(ai.goal.item&&L<1.6){const it=items.get(ai.goal.item.id);if(it&&canTake(b,it))pickUp(b,it);setGoal(b,null);ai.think=.1}}
+      if(inOn()&&L<1.6&&(ai.goal.chest||ai.goal.item)&&Math.abs((ai.goal.chest||ai.goal.item).y-b.pos.y)>2.2){if(b.onGround)botElse(b)}   // (on the roof over it: somewhere else first, and that is down)
+      else if(ai.goal.chest&&L<2.6&&(!inOn()||Math.abs(ai.goal.chest.y-b.pos.y)<=2.2)){doOpen(b,ai.goal.chest);setGoal(b,null);ai.think=.2}
+      else if(ai.goal.item&&L<1.6){const it=items.get(ai.goal.item.id);if(it&&canTake(b,it))pickUp(b,it);setGoal(b,null);ai.think=.1}}}
     // reload while it's quiet
     const w=heldW(b),s=heldItem(b);if(w&&s.n<w.mag*.5&&b.ammo[w.am]>0)startReload(b);
   }
@@ -6015,13 +6123,14 @@ function updateBot(b,dt,t){
     if(ai.stuck>.5&&!(ai.dodge>0)){ai.dodgeDir=ai.dodgeDir>0?-1:1;ai.dodge=.55}
     // stuck against something breakable in the way: break through it (a few tries, then go another way as before)
     if(ai.stuck>.7&&(ai.brk|0)<10&&b.cd<=0&&b.useT<=0){const L=Math.hypot(mx,mz);if(botBreak(b,[mx/L,0,mz/L],1.6,false))ai.stuck=.4}
-    if(ai.stuck>2.2){ai.stuck=0;if(STUCK_LOG)STUCK_LOG.push([b.id,r1(b.pos.x),r1(b.pos.y),r1(b.pos.z),r1(b.pos.y-terrainH(b.pos.x,b.pos.z)),r2(terrainSlope(b.pos.x,b.pos.z)),footprints.some(f=>b.pos.x>f.x0-1.5&&b.pos.x<f.x1+1.5&&b.pos.z>f.z0-1.5&&b.pos.z<f.z1+1.5)?'bld':'open',ai.goal?r1(ai.goal.x)+','+r1(ai.goal.z)+(ai.goal.chest?' chest':ai.goal.item?' item':ai.goal.storm?' storm':''):'']);const k=goalKey(ai.goal);if(k)ai.bad.set(k,performance.now()+25000);const a=Math.random()*Math.PI*2;setGoal(b,{x:clamp(b.pos.x+Math.cos(a)*14,10,MAP-10),z:clamp(b.pos.z+Math.sin(a)*14,10,MAP-10)});ai.wander=3}}
+    if(ai.stuck>2.2){ai.stuck=0;if(STUCK_LOG)STUCK_LOG.push([b.id,r1(b.pos.x),r1(b.pos.y),r1(b.pos.z),r1(b.pos.y-terrainH(b.pos.x,b.pos.z)),r2(terrainSlope(b.pos.x,b.pos.z)),footprints.some(f=>b.pos.x>f.x0-1.5&&b.pos.x<f.x1+1.5&&b.pos.z>f.z0-1.5&&b.pos.z<f.z1+1.5)?'bld':'open',ai.goal?r1(ai.goal.x)+','+r1(ai.goal.z)+(ai.goal.chest?' chest':ai.goal.item?' item':ai.goal.storm?' storm':''):'']);botElse(b)}}
   else{ai.stuck=Math.max(0,ai.stuck-dt);if(moved>spd*dt*.6)ai.brk=0}
   // sliding to and fro along a line of builds without getting any nearer the goal (stepping aside never comes to a stop, so
   // the bot never counted as stuck): after two seconds of that, break through the build that is in the way
   if(!tg&&ai.goal&&(mx||mz)){const g=ai.path.length?ai.path[0]:ai.goal,dG=Math.hypot(g.x-b.pos.x,g.z-b.pos.z);
     if(g!==ai.pG||dG<ai.pD-.6){ai.pG=g;ai.pD=dG;ai.pT=0}
-    else if((ai.pT+=dt)>2&&b.cd<=0&&b.useT<=0&&dG>.1){if(botBreak(b,[(g.x-b.pos.x)/dG,0,(g.z-b.pos.z)/dG],2.4,true)){ai.dodge=0;ai.pT=1.3}else if(ai.pT>5)ai.pT=0}}
+    else if(ai.pT>1.1&&ai.path.length&&ai.path[0].in&&inAgain(b)){}   // (indoors: look again from here)
+    else if((ai.pT+=dt)>2&&b.cd<=0&&b.useT<=0&&dG>.1){if(botBreak(b,[(g.x-b.pos.x)/dG,0,(g.z-b.pos.z)/dG],2.4,true)){ai.dodge=0;ai.pT=1.3}else if(ai.path.length&&ai.path[0].in&&inAgain(b,true)){}else if(ai.pT>5){ai.pT=0;if(inOn())botElse(b)}}}
   stormDamage(b,dt,t);
 }
 // A bot hits or shoots the breakable thing in its way, dr (a build, or unless builds is set a wall, a tree...). An edited
@@ -6039,7 +6148,7 @@ function botShoot(b,w,s){
   const camF=fwdOf(b.yaw,b.pitch),cp=b.pos.clone().add(new V3(0,EYE,0));
   const saved=camDist;camDist=0;shootFrom(b,w||CROW,s?s.r:0,camF,cp,false,0xffb08a);camDist=saved;
 }
-function updateBots(dt){if(!inPlay()||!amHost())return;const t=matchT();for(const b of bots.values())if(b.local){if(MS.ph==='end'&&b.onGround&&b.st==='ground'&&cheerOn()&&won(b)){b.vel.set(0,0,0);continue}updateBot(b,dt,t)}}   // (a bot that has won stands where it is and celebrates)
+function updateBots(dt){if(!inPlay()||!amHost())return;const t=matchT();if(inOn()&&(!inQ||inQ.length))inWarm();for(const b of bots.values())if(b.local){if(MS.ph==='end'&&b.onGround&&b.st==='ground'&&cheerOn()&&won(b)){b.vel.set(0,0,0);continue}updateBot(b,dt,t)}}   // (a bot that has won stands where it is and celebrates)
 
 /* ---------- match setup ---------- */
 function resetEnt(e){
@@ -7031,7 +7140,7 @@ function botDown(b,dt,t){
 }
 // where a bot goes in Duos and Trios before its own looting: to a downed team-mate, or back to its person when far behind
 function sqBotGoal(b){
-  const ai=b.ai,m=sqDownMate(b,45);if(m)return{x:m.pos.x,z:m.pos.z,rev:sqId(m)};
+  const ai=b.ai,m=sqDownMate(b,45);if(m)return{x:m.pos.x,y:m.pos.y,z:m.pos.z,rev:sqId(m)};
   if(ai.follow){const h=entById(ai.follow);if(h&&h.alive&&(h===player||h.present)&&h.st==='ground'&&!h.dn&&Math.hypot(h.pos.x-b.pos.x,h.pos.z-b.pos.z)>24){if(!ai.fo)ai.fo=[(Math.random()-.5)*10,(Math.random()-.5)*10];return{x:clamp(h.pos.x+ai.fo[0],8,MAP-8),z:clamp(h.pos.z+ai.fo[1],8,MAP-8)}}}
   return null;
 }
@@ -8605,7 +8714,7 @@ if(navigator.webdriver)window.__dz={rampMeets,cheerTarget,cheerT,cheerC,get gotM
   draws(){return renderer.info.render.calls},
   setNoRender(v){window.__noRender=!!v},onNode,updateRemotes,renderOnce(){piecesTick(0);mpFlush();syncLimbs();drawScene()},get fxTier(){return fxTier},set fxTier(v){fxTier=v},get lookKey(){return lookKey},mpieces,mpBreak,mpSetHp,resetMap,mpAt,allRuns,brokenBits,applyBits,sendEv,get brokenN(){return brokenN},hash,setMapV(v){mapV=v},get mapV(){return mapV},mapSize:MAP,ICONS,paintControl,get mapBg(){if(!mapBg)buildMapBg();return mapBg},removePiece,wallSpec,pushOut,SPEED,AIR,BODY:{R,H},buildings,rampIn,updateBots,updatePlayer,
   GUN_GEO,GUN_TIP,GUN_OCT,RTAG,RET,SNIPER_RET,SCOPE,killFeed,MAT,gunIM,itemIM,flashes,trs,bits,animModel,gunTip,startReload,tickWeapon,sfxShot,sfxReload,sfxPump,sfxBolt,sfxSwitch,sfxBuild,initAudio,sndAt,setVol,stormHum,isADS,KICK,
-  STUCK_LOG,landPath,landClear,navShut,NAVN,updateBots,updatePlayer,step(dt){pClock+=dt*1000;practiceTick(dt);if(inPlay()){updatePlayer(dt);updateBots(dt)}},
+  STUCK_LOG,inPath,inN,bldAt,setGoal,walkH,landPath,landClear,navShut,NAVN,updateBots,updatePlayer,step(dt){pClock+=dt*1000;practiceTick(dt);if(inPlay()){updatePlayer(dt);updateBots(dt)}},
   landOk,landFit,landUnder,skirtOf,skirtList,pieceBox,buildList,applyBuilds,handleEvent,get bdDirty(){return bdDirty},bdGone,ED_N,edRects,edOk,pieceShape,partsOf,partList,partIM,pieceInst,editPiece,wouldTrap,openEdit,closeEdit,confirmEdit,editKey,editKeyUp,editTarget,editTile,edTileAt,edPoint,edName,screenRay,setEditRelease,get editRelease(){return editRelease},get editHold(){return editHold},get editLatch(){return editLatch},get editHelp(){return editHelp},set editHelp(v){editHelp=!!v},updateEdit,canEdit,pieceMatrix,pieceCentre,EDIT_TAP,EDIT_RANGE,pressCode,get edit(){return edit},get editAim(){return editAim},get buildCd(){return buildCd},rampH,rampAt,rampBlocked,solidAt,rayRamp,rhash,COST,JUMP,GRAV:G,STEP,RT,MAXL,terrainH,walkH,terrainSlope,rayTerrain,TH,TN,TS,TM,LVL,LAKE,PADS,SHED_Y,chestSpots,floorSpots,buildings,footprints,get groundMesh(){return groundMesh},
   Face,FACE_STARTS,FACE0,faceOf,faceBits,faceStr,faceRows,faceSpot,faceZ,bagFace,setShowFaces,NOOB,get myFace(){return myFace},get showFaces(){return showFaces},
   Locker,get LOCKER_ON(){return lockerOn()},lockerSync,get LX(){return LX},lxLoad,lxOf,lxSync,get myLx(){return myLx},syncLimbs,newEnt,OUTFITS,bodyGeo,LEG_GEO,legIM,fitLegIM,fitLegGeo,makeModel,setModelColor,legSpec,STD_LEGS,fitOf,hitboxes,POSES,SWING,posePut,heldFollow,GLIDER_GEO,bodyRig,ARM_H,ARM_E,ARM_P,armIK,GHOLD,GH_POLE,ARM_K,VIEWM,get windN(){return windIM.count},TKON,PCOLS,SKINS,get mySkin(){return mySkin},Plane,get droneV(){return droneV},

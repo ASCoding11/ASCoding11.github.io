@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <script src="/e63334287a3deaa3/earlytap.js"></script> <!-- taps on the menu count while the game loads (see README) -->
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
+<script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
+<script src="es.js"></script> <!-- Putt Putt's Spanish words -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Putt Putt</title>
 <meta name="robots" content="index,follow">
@@ -223,7 +225,7 @@ body.touch #hint{font-size:13px}
     </div>
     <div id="feed"></div>
     <div id="hint" hidden></div>
-    <div id="aimTxt" hidden></div>
+    <div id="aimTxt" data-noi18n hidden></div>
     <div id="power" hidden><i id="powerFill"></i><b id="cupMark" hidden></b></div>
   </div>
   <div id="banner"><b id="bnBig"></b><span id="bnSmall"></span></div>
@@ -306,7 +308,7 @@ body.touch #hint{font-size:13px}
   <div class="screen" id="turnScreen" hidden>
     <div class="card">
       <div class="kicker"><span id="turnHole"></span><span id="turnPar"></span></div>
-      <h2 id="turnName"></h2>
+      <h2 id="turnName" data-noi18n></h2>
       <p class="lead" id="turnLead"></p>
       <div class="btns"><button class="btn cta" id="turnGo" type="button">Putt</button></div>
     </div>
@@ -351,6 +353,7 @@ const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v;
 const lerp=(a,b,t)=>a+(b-a)*t;
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LT=window.BackRoomLang?BackRoomLang.t:(s,v)=>s.replace(/\{(\w+)\}/g,(m,n)=>v&&v[n]!=null?v[n]:m);   // names go in as {values}: never translated
 const r2=v=>Math.round(v*100)/100;
 const store={
   get(k,d){try{const v=localStorage.getItem('putterby:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
@@ -933,7 +936,7 @@ $('plRows').addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;r
 function readLocal(){for(const el of $('plRows').querySelectorAll('input'))locals[+el.getAttribute('data-i')].n=cleanName(el.value);store.set('locals',locals)}
 function startLocal(){
   Net.leave();G.mode='local';setCourse(pickedCourse());const used=[];
-  G.pl=locals.slice(0,localN).map((p,i)=>{let c=p.c;while(used.indexOf(c)>=0)c=COLORS[(COLORS.indexOf(c)+1)%COLORS.length];used.push(c);return{n:p.n||'Player '+(i+1),c,card:Array(G.len).fill(null),done:false}});
+  G.pl=locals.slice(0,localN).map((p,i)=>{let c=p.c;while(used.indexOf(c)>=0)c=COLORS[(COLORS.indexOf(c)+1)%COLORS.length];used.push(c);return{n:p.n||LT('Player {n}',{n:i+1}),c,card:Array(G.len).fill(null),done:false}});
   startLocalHole();
 }
 function startLocalHole(){loadHole(prepHole(courseHole(G.holeIdx)));for(const p of G.pl)p.done=false;turn(0)}
@@ -972,7 +975,7 @@ function renderDaily(){const d=dailyState(),k=dayKey();let t;
 // ---- scorecard ----
 function cardRows(){
   if(G.mode==='local')return G.pl.map(p=>({n:p.n,c:p.c,card:p.card}));
-  const mine={n:myName?myName+' (you)':'You',c:myColor,card:G.card,me:1};
+  const mine={n:myName?LT('{name} (you)',{name:myName}):LT('You'),c:myColor,card:G.card,me:1};
   if(G.mode!=='online')return[mine];
   const rows=[mine];
   for(const [uid,o] of Net.others){if(o.r===G.rid&&G.rid&&Net.live(uid))rows.push({n:o.n,c:o.c,card:parseCard(o.sc)})}
@@ -991,7 +994,7 @@ function renderCardTable(){
     h+='<tr class="par"><td class="nm">Par</td>'+pars.map(v=>'<td>'+v+'</td>').join('')+(full?'<td>'+ps+'</td>':'')+'<td>'+(last?coursePar(COURSES[G.ck]):'')+'</td></tr>';
     if(bests&&bests.some((v,i)=>v&&i>=G.from&&i<G.from+G.len))h+='<tr class="par"><td class="nm">'+(innerWidth<=480&&full?'Best':'Your best')+'</td>'+cols.map(i=>'<td>'+(bests[G.from+i]||'–')+'</td>').join('')+(full?'<td></td>':'')+'<td></td></tr>';
     for(const r of rows){
-      h+='<tr><td class="nm"><span style="color:'+r.c+'">●</span> '+esc(r.n)+'</td>'+cols.map(i=>{const v=r.card[i],cur=(G.mode!=='menu')&&i===G.holeIdx&&G.state!=='over'?' cur':'';
+      h+='<tr><td class="nm" data-noi18n><span style="color:'+r.c+'">●</span> '+esc(r.n)+'</td>'+cols.map(i=>{const v=r.card[i],cur=(G.mode!=='menu')&&i===G.holeIdx&&G.state!=='over'?' cur':'';
         return'<td class="'+cur+'">'+(v==null?'–':'<span class="'+(v===1?'ace':v<par(i)?'u':v>par(i)?'o':'')+'">'+v+'</span>')+'</td>'}).join('');
       if(full)h+='<td>'+(sum(r.card,a,b)||'–')+'</td>';
       h+='<td class="tot">'+(!last?'':r.k?r.s+' <small class="'+(r.d<0?'u':r.d>0?'o':'')+'">('+rel(r.d)+')</small>':'–')+'</td></tr>';
@@ -1114,10 +1117,10 @@ function startAim(){
 }
 function showAim(){
   const p=drag.p;$('powerFill').style.width=(p*100).toFixed(1)+'%';
-  let t=p<0.04?'Pull back for power':(p<0.18?'Tap':p<0.4?'Soft':p<0.64?'Medium':p<0.9?'Firm':'Full')+' · '+Math.round(p*100)+'%';
+  let t=p<0.04?LT('Pull back for power'):LT(p<0.18?'Tap':p<0.4?'Soft':p<0.64?'Medium':p<0.9?'Firm':'Full')+' · '+Math.round(p*100)+'%';
   drag.line=null;
   if(aimLine&&p>=0.04){const q=drag.line=tracePutt(drag.dx,drag.dz,p),m=q.d.toFixed(q.d<3?1:0)+' m';
-    t+={stop:' · rolls '+m,back:' · rolls back down',bounce:' · bounces after '+m,cup:' · cup pace',water:' · into the water',out:' · off the course',loop:' · clears the loop',slow:' · too slow for the loop',pipe:' · into the pipe'}[q.end]||''}
+    const e={stop:'rolls {m}',back:'rolls back down',bounce:'bounces after {m}',cup:'cup pace',water:'into the water',out:'off the course',loop:'clears the loop',slow:'too slow for the loop',pipe:'into the pipe'}[q.end];if(e)t+=' · '+LT(e,{m})}
   $('aimTxt').textContent=t;
 }
 // Roll a ghost of the ball with the real physics, on a copy of the hole with nothing moving on it, as far as its first bounce
@@ -1178,7 +1181,7 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>{keys[e.code]=false;if(e.code==='Space')chargeEnd()});
 Controls.letGo(()=>{for(const k in keys)keys[k]=false;if(drag&&drag.key)cancelAim()});
 function toggleView(){cam.over=!cam.over;$('bView').classList.toggle('on',cam.over);if(cam.over&&drag&&drag.aim)cancelAim()}
-function toggleMenuConfirm(){if(G.mode==='online'){if(confirm('Leave this room?'))toMenu()}else if(G.mode==='local'||G.mode==='solo'&&document.body.classList.contains('touch')&&G.state!=='over'&&(G.strokes||G.card.some(v=>v!=null))){if(confirm('Leave this round? The card won’t be kept.'))toMenu()}else toMenu()}
+function toggleMenuConfirm(){if(G.mode==='online'){if(confirm(LT('Leave this room?')))toMenu()}else if(G.mode==='local'||G.mode==='solo'&&document.body.classList.contains('touch')&&G.state!=='over'&&(G.strokes||G.card.some(v=>v!=null))){if(confirm(LT('Leave this round? The card won’t be kept.')))toMenu()}else toMenu()}
 $('bView').onclick=toggleView;$('bCard').onclick=()=>{if(G.cardOpen){if(G.state!=='over')hideCard()}else showCard(false,{user:1})};$('bMenu').onclick=toggleMenuConfirm;
 
 // ---- a controller (../controls.js): the sticks turn, A held and let go putts, Menu opens the card; the shared script does the menus ----
@@ -1414,7 +1417,7 @@ function applyRS(rs){
 }
 function renderLobby(){
   if(G.mode!=='online')return;
-  const list=[{n:myName||'You',c:myColor,me:1,uid:Net.uid}];for(const [k,o] of Net.others)if(Net.live(k))list.push({n:o.n,c:o.c,uid:k});
+  const list=[{n:myName||LT('You'),c:myColor,me:1,uid:Net.uid}];for(const [k,o] of Net.others)if(Net.live(k))list.push({n:o.n,c:o.c,uid:k});
   $('lobbyList').innerHTML=list.map(p=>'<li><i style="background:'+p.c+'"></i>'+esc(p.n)+(p.me?' (you)':'')+(p.uid===G.hostUid?'<small>host</small>':'')+'</li>').join('');
   $('lbRoom').textContent=(Net.room||'').replace(/^qg-/,'Room ');
   $('inviteLink').textContent=Net.isPublic?'Public room':location.origin+'/#'+(Net.room||'');$('copyInvite').hidden=Net.isPublic;
@@ -1424,9 +1427,9 @@ function renderLobby(){
   $('lobbyLead').textContent=G.host?(Net.isPublic&&rs&&rs.ne?'The round starts by itself in a few seconds, or start it now.':'You’re the host: start the round when everyone’s here.'):'The host starts the round. Everyone plays the same hole at the same time.';
 }
 function renderPlayers(){
-  if(G.mode==='local'){$('players').innerHTML=G.pl.map((p,i)=>'<div class="'+(p.done?'done':'')+'"><i style="background:'+p.c+'"></i><u>'+esc(p.n)+'</u><s>'+(p.done?'✓ '+p.card[G.holeIdx]+' · ':i===G.cur?'putting · ':'')+rel(totals(p.card).d)+'</s></div>').join('');return}
+  if(G.mode==='local'){$('players').innerHTML=G.pl.map((p,i)=>'<div class="'+(p.done?'done':'')+'"><i style="background:'+p.c+'"></i><u data-noi18n>'+esc(p.n)+'</u><s>'+(p.done?'✓ '+p.card[G.holeIdx]+' · ':i===G.cur?'putting · ':'')+rel(totals(p.card).d)+'</s></div>').join('');return}
   if(G.mode!=='online'||!G.rs||G.rs.ph==='lobby'){$('players').innerHTML='';if(G.mode==='online')renderLobby();return}
-  const rows=[];for(const [k,o] of Net.others){if(!Net.live(k)||o.r!==G.rid)continue;const done=o.hd>=G.holeIdx&&o.ho===G.holeIdx;const st=parseCard(o.sc)[G.holeIdx];rows.push('<div class="'+(done?'done':'')+'"><i style="background:'+o.c+'"></i><u>'+esc(o.n)+'</u><s>'+(done?'✓ '+(st||''):o.ho===G.holeIdx?'shot '+(o.s+1):'…')+'</s></div>')}
+  const rows=[];for(const [k,o] of Net.others){if(!Net.live(k)||o.r!==G.rid)continue;const done=o.hd>=G.holeIdx&&o.ho===G.holeIdx;const st=parseCard(o.sc)[G.holeIdx];rows.push('<div class="'+(done?'done':'')+'"><i style="background:'+o.c+'"></i><u data-noi18n>'+esc(o.n)+'</u><s>'+(done?'✓ '+(st||''):o.ho===G.holeIdx?'shot '+(o.s+1):'…')+'</s></div>')}
   $('players').innerHTML=rows.slice(0,7).join('');
 }
 

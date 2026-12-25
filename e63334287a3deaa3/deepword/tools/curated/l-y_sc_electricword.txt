@@ -162,7 +162,7 @@ Soldering iron
 Solder
 Wire stripper
 Wire nut
-Terminal block
+Terminal block|terminal
 Junction box
 Conduit
 Romex
@@ -263,7 +263,7 @@ Neutral
 Earth wire
 Grounding
 Bonding
-Earthing
+Earthing|earth
 Insulated
 Conductive
 Nonconductive
@@ -391,7 +391,7 @@ Hydropower
 Wind power
 Wind farm
 Solar power
-Solar energy
+Solar energy|solar
 Solar farm
 Solar roof
 Photovoltaic|pv
@@ -550,3 +550,9 @@ Starter motor
 Car alternator
 Electric starter
 Electricity bill
+Mains|mains electricity
+light|bulb
+live wire|live
+series circuit|series
+parallel circuit|parallel
+blackout|power cut

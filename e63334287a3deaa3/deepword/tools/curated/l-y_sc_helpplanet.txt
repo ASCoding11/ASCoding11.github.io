@@ -35,6 +35,7 @@ unplug chargers
 save the bees
 LED light bulbs
 --- 30
+renewable energy
 
 [gem]
 rain barrel
@@ -60,12 +61,12 @@ Reusable sandwich bags
 Silicone bags
 Reusable snack bags
 Thrift shopping|thrifting|shop at thrift stores
-Buy secondhand
+Buy secondhand|second hand|buy second hand
 Sell old things|yard sale|garage sale
 Donate toys
 Donate books
 Donate furniture
-Repair clothes|mend clothes|sew holes
+Repair clothes|mend clothes|sew holes|mend
 Darn socks
 Patch jeans
 Borrow instead of buy|borrow
@@ -106,7 +107,7 @@ Energy Star appliances|energy star
 Turn off the power strip|power strip
 Smart power strip
 Smart plugs
-Unplug appliances
+Unplug appliances|switch off at the plug
 Turn off the game console
 Turn off the monitor
 Sleep mode on computer
@@ -804,3 +805,20 @@ Battery lawn tools
 Close windows on the highway
 Turn off the car AC
 Park in the shade
+renewable energy
+turn off the lights|switch off lights|switch off the lights|turn the lights off
+take shorter showers|have a shower not a bath
+take the bus|public transport
+don't litter|dont drop litter
+pick up trash|litter picking
+reusable bags|bags for life
+turn down the heat|turn down the heating
+LED light bulbs|energy saving bulbs
+grow your own food|grow your own
+hang clothes to dry|hang washing out
+wear a sweater|put a jumper on
+turn off the water|turn off the tap
+insulate your house|insulation
+buy used clothes|charity shops|charity shop
+fix something instead of throwing it away|repair
+ride a bike|cycling|cycle

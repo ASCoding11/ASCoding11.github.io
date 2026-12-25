@@ -55,3 +55,4 @@ Leatherjacket|leatherjackets
 Aphid|greenfly
 Head louse|head lice
 Fly|bluebottle
+Head louse|nits|nit

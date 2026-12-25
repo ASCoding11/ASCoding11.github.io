@@ -163,3 +163,7 @@ only a picture beside the ball while it is your turn (there is none without one)
 ball and the aim line; a flag keeps the hole's number. `locker.js` hooks in through `PuttLooks.LOOK` in
 `index.html`. Online, a ball and its trail travel as `lk` (24 characters at most) in your own player node, and are
 left out when nothing is worn; only someone who has the Locker draws other people's.
+
+**Spanish**: the page is in English and Spanish (`../lang.js`, words in `es.js`). Text built in code that the page
+translator can't match whole (the power text, the two `confirm()` boxes, "Player 2", "(you)") goes through `LT`, short for
+`BackRoomLang.t`. Player names carry `data-noi18n`. Hole names stay in English.

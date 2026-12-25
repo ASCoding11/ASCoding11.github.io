@@ -51,7 +51,7 @@ curling stone
 Mattress
 Desk
 Coffin
-pool table|table
+pool table
 steel beam|beam
 clothes dryer|tumble dryer
 bathtub|bath
