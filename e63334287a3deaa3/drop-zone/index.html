@@ -5929,9 +5929,9 @@ function routeTo(p,g){
 // door two floors below. inPath() looks for a way over a 2 m grid through one building (A*), and every step of it is tried
 // with the same rules a body moves by (inStep: walls, stairs, headroom, a jump over a low wall, a drop to the floor
 // below), so whatever it finds can be walked. The steps are remembered (inN) until a piece of the map breaks or comes back.
-// Only in practice for now (inOn): online, bots find their way as they did.
+// On the island, in practice and online (inOn); the small arenas have no buildings to get lost in.
 const inN=new Map(),inD=[];let inStamp=0;   // (inD: pieces that broke since the last look)
-const inOn=()=>!online&&!arenaOn;
+const inOn=()=>!arenaOn;
 function inTouch(P){if(!inN.size)return;if(P.min){inD.push(P);return}
   for(const b of P.boxes)inD.push(b);for(const r of P.rps)inD.push({min:[r.ax0,0,r.az0],max:[r.ax1,0,r.az1]})}   // (a build put up or gone: the ways round it are looked at again)
 const inNode=(i,j,y)=>{const k=(Math.round(y*2)+64)*262144+j*512+i;let n=inN.get(k);if(!n)inN.set(k,n={i,j,y,to:null,g:0,f:0,from:null,st:0,done:false,jp:false});return n};
