@@ -298,8 +298,16 @@ for folder, path, backroom in games:
         keep.append('Other players must be stamped with `ts` and drawn from a short history of updates '
                     '(`../netsmooth.js` or the game\'s own equivalent), not snapped to the newest one.')
     if backroom:
-        keep.append('This is a Back Room page: keep `<meta name="robots" content="noindex,nofollow,noarchive">`, keep it '
-                    'out of `sitemap.xml`, and never link to it from the public pages.')
+        # Released games are indexed; secret, preview and archived ones stay hidden. The page's own robots tag says which.
+        page = os.path.join(ROOT, path, 'index.html')
+        if os.path.exists(page) and '<meta name="robots" content="index,follow">' in open(page, encoding='utf-8').read():
+            keep.append('This is a released Back Room game, so search engines may list it: keep `<meta name="robots" '
+                        'content="index,follow">`, its canonical link to its ascoding11.com address and its entry in '
+                        '`sitemap.xml`. Public pages open it through the home page (`/#play=<word>`), never by linking '
+                        'to its folder.')
+        else:
+            keep.append('This is a Back Room page: keep `<meta name="robots" content="noindex,nofollow,noarchive">`, keep it '
+                        'out of `sitemap.xml`, and never link to it from the public pages.')
     keep.append('Write all game text, questions and prompts in your own words; no copyrighted text. No new outside '
                 'scripts, trackers or ads.')
     lines += ['## Must stay true', ''] + ['- ' + k for k in keep] + ['']
@@ -308,9 +316,9 @@ for folder, path, backroom in games:
         'Read `CLAUDE.md`, then this game\'s notes (see Docs above), then the code you are about to change. Follow the code where '
         'the docs and the code disagree, and fix the docs.',
         'Make the smallest change that does the job. One feature or fix per pull request; leave unrelated code alone.',
-        'Any change players can notice gets an entry at the top of `NEWS` in `%s/news.js` (follow the how-to at the top '
-        'of that file: date, next version, `kind`, short title, bullets written for players) and the Spanish for each new '
-        'line in `%s/news-es.js`.' % (BR, BR),
+        'Any change players can notice gets its own new file in `%s/news/` (see the README there), with the Spanish for '
+        'each line in `es`. Don\'t edit `news.js` or `news-es.js`, and don\'t pick a version or date: that happens when the '
+        'pull request is merged.' % BR,
         'Test by serving the repo (`python3 -m http.server` from the repo root) and opening `/%s/` with Playwright '
         '(pre-installed; `require(\'playwright\')`, `chromium.launch()`): a laptop size such as 1366×768, a phone in '
         'portrait (390×844) and sideways (844×390) with touch on. Check the console for errors.%s'
