@@ -117,6 +117,16 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.196.1', title: 'Forkful: the Ranked switch fits sideways', kind: 'fix',
+     tags: ['Forkful'], items: [
+      'Pick Ranked or Unranked with your phone on its side',
+      'How to play now covers every goal, up to mate in 4']},
+    {date: '2026-12-24', version: '2.196', title: 'Updraft: play with a controller', kind: 'feature',
+     tags: ['Updraft'], items: [
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
     {date: '2026-12-24', version: '2.195.4', title: 'Thereabouts: see why a guess was refused', kind: 'fix',
      tags: ['Thereabouts'], items: [
       'On a phone held sideways, the reason now moves into view under your guess']},

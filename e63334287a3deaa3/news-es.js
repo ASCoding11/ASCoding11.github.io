@@ -7,6 +7,16 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Forkful: the Ranked switch fits sideways": "Forkful: el selector de ranking cabe en horizontal",
+    "Forkful": "Forkful",
+    "Pick Ranked or Unranked with your phone on its side": "Elige con ranking o sin ranking con el móvil en horizontal",
+    "How to play now covers every goal, up to mate in 4": "Cómo se juega ahora incluye todos los objetivos, hasta mate en 4",
+    "Updraft: play with a controller": "Updraft: juega con un control",
+    "Updraft": "Updraft",
+    "Plug in an Xbox, PlayStation or Nintendo controller and play, menus included": "Conecta un control de Xbox, PlayStation o Nintendo y juega, también en los menús",
+    "The pause menu lists every button by the name on your own controller": "El menú de pausa muestra cada botón con el nombre que lleva en tu control",
+    "On phones, a thumb that lands just beside the stick still moves you": "En el móvil, un pulgar que cae justo al lado de la palanca también te mueve",
+    "Keys no longer stick after a Cmd shortcut on a Mac": "Las teclas ya no se quedan pulsadas después de un atajo con Cmd en un Mac",
     "Thereabouts: see why a guess was refused": "Thereabouts: mira por qué se rechazó una estimación",
     "Thereabouts": "Thereabouts",
     "On a phone held sideways, the reason now moves into view under your guess": "Con el móvil en horizontal, el motivo ahora aparece a la vista debajo de tu estimación",
