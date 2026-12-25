@@ -49,6 +49,8 @@
   S.load = function (tell, wait) {
     var n = 0, k = 0; return Promise.all(L.filter(function (o) { return o.load; }).map(function (o) { n++; var t = performance.now(); return Promise.resolve().then(function () { return o.load(); }).catch(function (e) { fail(o, 'load', e); o.off = true; }).then(function () { o.loadMs = performance.now() - t; k++; if (tell) tell(k / n); }); })).then(function () { var p = begin(); return wait === false ? null : p.then(S.rest); });
   };
+  // whose files are still on their way (tests/play.js says it when the title never comes)
+  S.waiting = function () { return L.filter(function (o) { return o.load && o.loadMs == null; }).map(function (o) { return o.name; }).concat(SOON.filter(function (o) { return o.ms == null; }).map(function (o) { return 'soon ' + o.name; })); };
   // What play needs from its first moment and the title doesn't (people, cars: 4 MB, and nobody walks or drives behind the title): S.soon('people', fn) before S.load. It starts
   // when the title's own files are in, all at once, while the streets are laid; Game.go doesn't let anybody into the city before S.all() is through. S.here(): the share that is
   // there, 1 for all. What comes later waits for it, so it doesn't take the line away. What fails is asked for again: twice more, or with `must` (nobody can be put into the city without
