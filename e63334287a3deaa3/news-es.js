@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Seven games now mend a damaged save": "Siete juegos ya reparan una partida guardada dañada",
+    "Blitzline, Fastbreak, Pitchside, Blockstorm, Flood Crew, Long Hunt and Leaf Sweep now open even if part of your save is damaged.": "Blitzline, Fastbreak, Pitchside, Blockstorm, Flood Crew, Long Hunt y Leaf Sweep ahora se abren aunque una parte de tu partida guardada esté dañada.",
+    "Only the damaged part starts again. Your other records, coins and gear stay.": "Solo la parte dañada empieza de nuevo. Tus demás récords, monedas y equipo se quedan.",
+    "Fixes": "Arreglos",
     "Battle Royale: reloads you can see": "Battle Royale: recargas que se ven",
     "Battle Royale": "Battle Royale",
     "Reload and your left hand takes the magazine out, grabs a new one from your belt and clicks it in.": "Al recargar, tu mano izquierda saca el cargador, coge uno nuevo del cinturón y lo encaja.",

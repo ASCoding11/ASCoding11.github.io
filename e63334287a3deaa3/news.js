@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.94', title: 'Seven games now mend a damaged save', kind: 'fix',
+     tags: ['Fixes'], items: [
+      'Blitzline, Fastbreak, Pitchside, Blockstorm, Flood Crew, Long Hunt and Leaf Sweep now open even if part of your save is damaged.',
+      'Only the damaged part starts again. Your other records, coins and gear stay.']},
     {date: '2026-12-25', version: '2.233.93', title: 'Battle Royale: reloads you can see', kind: 'fix',
      tags: ['Battle Royale'], items: [
       'Reload and your left hand takes the magazine out, grabs a new one from your belt and clicks it in.',
