@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.226.3', title: 'Bed Battles: pause stops the match clock', kind: 'fix',
+     tags: ['Bed Battles'], items: [
+      'Bed Battles against bots: the match clock now waits while the game is paused, so you come back to the time you left and your bed is still there. Online matches still go on without you.']},
     {date: '2026-12-24', version: '2.226.2', title: 'An old tab can\'t undo your progress', kind: 'fix',
      items: [
       'Left a game open in another tab? It can\'t save over what you\'ve earned since: come back to it and it picks up your newest progress.',

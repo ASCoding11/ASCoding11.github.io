@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Bed Battles: pause stops the match clock": "Bed Battles: la pausa detiene el reloj de la partida",
+    "Bed Battles": "Bed Battles",
+    "Bed Battles against bots: the match clock now waits while the game is paused, so you come back to the time you left and your bed is still there. Online matches still go on without you.": "Bed Battles contra bots: el reloj de la partida ahora espera mientras el juego está en pausa, así que vuelves al tiempo que dejaste y tu cama sigue ahí. Las partidas en línea siguen sin ti.",
     "An old tab can't undo your progress": "Una pestaña vieja ya no puede deshacer tu progreso",
     "Left a game open in another tab? It can't save over what you've earned since: come back to it and it picks up your newest progress.": "¿Dejaste un juego abierto en otra pestaña? Ya no puede guardar encima de lo que ganaste después: vuelve a ella y sigue con tu progreso más nuevo.",
     "Quizstream keeps the question set you're writing, half-finished questions too, even if you close the page.": "Quizstream guarda el conjunto de preguntas que estás escribiendo, incluso las preguntas a medias, aunque cierres la página.",
