@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.230.27', title: 'Mainstream is easier to read', kind: 'fix',
+     tags: ['Mainstream'], items: [
+      'On a computer the prompt, the answer box and the board are bigger, and the whole board fits on the screen with the Next button.',
+      'The ×1, ×2 and ×3 labels are larger and no longer sit on top of the river.']},
     {date: '2026-12-25', version: '2.230.26', title: 'Your Google name stays private', kind: 'fix',
      tags: ['Privacy'], items: [
       'The name on your Google account is now locked away with your email the next time you play: other players only get your player name.',
