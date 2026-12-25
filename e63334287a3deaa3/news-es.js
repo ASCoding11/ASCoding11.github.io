@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Dark Splash: quicker to open.": "Dark Splash: se abre más rápido.",
+    "Dark Splash": "Dark Splash",
+    "The menu works sooner, and the pool halls are built behind it.": "El menú responde antes, y las salas de piscinas se construyen detrás.",
+    "Playing alone on a slow computer no longer runs in slow motion.": "Jugar solo en un ordenador lento ya no va a cámara lenta.",
+    "Pausing on your own now stops the drawing and the hum of the halls.": "Si pausas jugando solo, ahora se detienen el dibujo y el zumbido de las salas.",
     "Leaderboards: the title inside each game is in Spanish": "Tablas de posiciones: el título dentro de cada juego está en español",
     "With the site in Spanish, the leaderboard you open inside a game now has its title in Spanish too.": "Con el sitio en español, la tabla de posiciones que abres dentro de un juego ahora también tiene el título en español.",
     "Chromaflage: the map menu is fully in Spanish": "Chromaflage: el menú de mapas está todo en español",
