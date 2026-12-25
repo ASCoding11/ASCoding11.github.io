@@ -95,9 +95,10 @@
   AC.throwNade = () => {
     const W = MO.weapon, P = MO.player, A = MO.audio;
     if (AC.throwT >= 0) return;
-    if (W.nades <= 0) { MO.hud.msg(MO.T('No grenades left')); return; }
+    if (W.nades <= 0) { W.asked = ''; MO.hud.msg(MO.T('No grenades left')); return; }
     if (W.canThrow && !W.canThrow()) return;
     if (!pool.some((q) => !q.on)) return;
+    if (!MO.mp) { W.asked = ''; W.leave(); W.scopeK = 0; }
     AC.throwT = 0; P.kickP -= 0.02; A && A.play('cloth', { vol: 0.9 });
     if (V) { V.st = 0; V.slot = W.nades >= 2 ? 1 : 0; V.root.visible = true; V.nade.visible = false; V.pin.visible = true; V.lpin.visible = false; V.l.visible = false; V.hung.forEach((g, i) => { g.visible = i < Math.min(2, W.nades); }); }
   };
@@ -149,7 +150,7 @@
   }
   AC.update = (dt) => {
     const I = MO.input, P = MO.player;
-    if (I.nadeP && P.alive && !MO.R.hideWeapon && !MO.weapon.reloading && (MO.mission.state === 'play')) AC.throwNade();
+    if ((MO.mp ? I.nadeP && !MO.weapon.reloading : MO.weapon.asked === 'g') && P.alive && !MO.R.hideWeapon && (MO.mission.state === 'play')) AC.throwNade();      // (the campaign keeps the press until the hands are free: weapon.js)
     if (AC.throwT >= 0) stepThrow(dt);
     if (I.pingP && P.alive) { const cam = MO.R.camera; cam.getWorldDirection(v);
       const d = MO.phys.ray(cam.position.x, cam.position.y, cam.position.z, v.x, v.y, v.z, 160, hit, true) ? hit.t : 70;      // nothing in the way: mark a spot in the distance
