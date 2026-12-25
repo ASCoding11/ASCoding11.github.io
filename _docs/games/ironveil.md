@@ -92,6 +92,10 @@ view). Until then the crosshair had a sum of its own, the same number of pixels 
 on a phone, the same standing or crouched, and too small in the air, where on a laptop two rounds in three landed
 outside it. Where rounds go did not change. An objective's marker is fainter near the crosshair (the compass has it).
 
+**The compass reads on any sky (25 December 2026; test: `versus-hold.js`).** Its letters, diamonds and labels have a
+dark edge (`hud.js`): the labels hang below the dark band, and by day A, B and C were pale on a pale sky. Every edge is
+drawn before any word, or one label's edge covers its neighbour.
+
 **Falling in Warzone (December 2026).** Beyond 35 m a computer soldier's aim falls off fast and he comes closer
 instead (`TB.far`, `js/bots.js`); players' guns are as they were. You are back after 2.5 s (`TV.respawn`, it was 5;
 the computer soldiers too), and the view goes down but stays level (`js/player.js`; the campaign's still tips over).
