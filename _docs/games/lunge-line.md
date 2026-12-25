@@ -248,3 +248,5 @@ see them if they have the Locker's files. A test hook (`window.__ll`) exists onl
 It has Spanish: its words and a Spanish How to play are in `lunge-line/es.js` (lang.js), with a Language switch on
 the menu and the pause screen; the big pixel-font words on the duel canvas (WINS, STAGE 2 OF 5, NEXT GAME) and the
 arena names stay English, because the pixel font has no accented letters.
+
+**Reduced motion (December 2026):** when the device asks for less movement (`prefers-reduced-motion`), the view doesn't shake and the full-screen flashes on hits, parries and wins are off (the touched fencer still turns white, so a hit is still clear) (`CALM` in `index.html`; drawing only, read once when the page opens). Everyone else sees the game exactly as before.

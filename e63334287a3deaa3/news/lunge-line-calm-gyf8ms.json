@@ -1,0 +1,15 @@
+{
+  "kind": "fix",
+  "title": "Lokop: calmer with reduced motion",
+  "tags": [
+    "Lokop"
+  ],
+  "items": [
+    "If your device is set to reduce motion, the screen no longer shakes or flashes on hits and parries."
+  ],
+  "es": {
+    "Lokop: calmer with reduced motion": "Lokop: más calma con movimiento reducido",
+    "If your device is set to reduce motion, the screen no longer shakes or flashes on hits and parries.": "Si tu dispositivo está configurado para reducir el movimiento, la pantalla ya no tiembla ni destella con los golpes y las paradas.",
+    "Lokop": "Lokop"
+  }
+}
