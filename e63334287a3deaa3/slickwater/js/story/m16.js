@@ -100,7 +100,7 @@
         },
         check: function (mm) { if (!mm.sat) return false; K.lock(false); return true; } },
 
-      { id: 'locks', text: 'Turn it, and hold', sub: 'Both of you. Whatever comes through the door.', at: null, checkpoint: true,
+      { id: 'locks', text: 'Turn it, and hold', sub: 'Stay on your lock until it opens. Let go only to help.', at: null, checkpoint: true,
         enter: function (mm) {
           A.show('white'); A.door(0); if (RP.Clock) RP.Clock.set(LIT); out(mm); mm.turn = -1; mm.opened = false; K.person(mm, 'hale', A.at('chair')); K.say(mm, 'wake'); mm.next = function () {
             mm.turn++; var t = TURNS[mm.turn], o = t && (t.who === 'mara' ? 'jonah' : 'mara'), k; for (k in mm.men) if (k !== 'hale') K.gone(mm, k); if (!t) { mm.holds = true; K.say(mm, 'opened', { then: function () { mm.opened = true; } }); return; }

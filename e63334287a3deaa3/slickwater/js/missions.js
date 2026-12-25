@@ -60,7 +60,7 @@
     if (s.checkpoint || mm.step === 0) {
       R.cp = { id: mm.id, step: mm.step, x: p.pos.x, y: p.pos.y, z: p.pos.z, yaw: p.yaw, hp: Math.max(p.hp, 60), armour: p.armour, spent: mm.spent + G.time - mm.t0, kit: kit(p) }; S.cur = { id: mm.id, step: mm.step }; if (mm.step) RP.writeSave();
     }
-    RP.HUD.objective(s.text || '', s.sub || ''); aim(mm, s); if (s.enter) s.enter(mm); RP.emit('mission', mm.id, 'step', mm.step); if (mm.step > 0 && s.text) RP.Audio.ui('objective');
+    RP.HUD.objective(s.text || '', typeof s.sub === 'function' ? s.sub(mm) : s.sub || ''); aim(mm, s); if (s.enter) s.enter(mm); RP.emit('mission', mm.id, 'step', mm.step); if (mm.step > 0 && s.text) RP.Audio.ui('objective');
   }
   function kit(p) { var o = {}; for (var id in p.inv) o[id] = { mag: p.inv[id].mag, reserve: p.inv[id].reserve, mods: p.inv[id].mods ? Object.assign({}, p.inv[id].mods) : undefined }; return { inv: o, cur: p.cur }; }
   function unkit(p, k) { if (!k) return; for (var id in k.inv) { RP.Player.give(p, id, 0); var e = p.inv[id], o = k.inv[id]; if (!e) continue; e.mag = o.mag; e.reserve = o.reserve; if (o.mods) e.mods = Object.assign({}, o.mods); } RP.Player.equip(p, k.cur, true); }

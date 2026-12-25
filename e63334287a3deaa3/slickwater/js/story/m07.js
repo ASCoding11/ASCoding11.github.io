@@ -50,7 +50,7 @@
         },
         fail: function (mm) { return mm.cars.first.dead ? 'Nell is going to want that car back' : null; } },
 
-      { id: 'change', text: 'Become somebody else', sub: 'They know the car, the suit, and two men.', at: null, checkpoint: true,
+      { id: 'change', text: 'Become somebody else', sub: 'Jacket off, then into the white pickup.', at: function () { var v = K.now.said.swap && K.now.cars.pickup; return v ? { x: v.pos.x, z: v.pos.z, r: 3 } : null; }, checkpoint: true,
         enter: function (mm) {
           K.unuse(mm, 'chair'); K.tip('City Patrol looks for what it was told, and nothing else'); ['bastion0', 'bastion1'].forEach(function (k) { if (mm.cars[k]) { K.halt(mm.cars[k]); if (K.off(mm.cars[k]) > 60) { RP.Vehicles.remove(mm.cars[k]); delete mm.cars[k]; } } }); var c = K.curb(UNDER, DOWN);
           if (mm.retry) K.be('jonah', { x: c.x + 2, z: c.z }); var p = K.car(mm, 'pickup', 'pickup', { x: c.x + Math.sin(c.yaw) * 10, z: c.z + Math.cos(c.yaw) * 10, yaw: c.yaw }, WHITE); K.person(mm, 'dov', { x: c.x + Math.cos(c.yaw) * 3, z: c.z - Math.sin(c.yaw) * 3 }); T.hush();

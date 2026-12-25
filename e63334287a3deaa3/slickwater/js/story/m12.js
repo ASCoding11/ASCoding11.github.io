@@ -102,7 +102,7 @@
           if (K.to(K.curb(SUBWAY)) < 55) K.once(mm, 'fight2'); return K.near(K.curb(SUBWAY), 8);
         } },
 
-      { id: 'throw', text: 'Drive', at: null, checkpoint: true,
+      { id: 'throw', text: 'Drive', sub: 'Anywhere but here. They are right behind you.', at: null, checkpoint: true,
         enter: function (mm) {
           K.both(mm, false); T.hush(); out(mm); K.wantedOff(); var v = wheels(mm); if (mm.retry) K.put(v, K.curb(SUBWAY)); K.be('jonah'); K.sit(v); T.as.jonah = null; delete T.as.jonah;
           K.person(mm, 'mara', K.spot('', SUBWAY, -9, 3.4)); [0, 1, 2].forEach(function (i) { K.guard(mm, 'cut' + i, K.spot('', SUBWAY, -15 - i * 3, 3 + i * 0.7)); }); K.say(mm, 'throw');

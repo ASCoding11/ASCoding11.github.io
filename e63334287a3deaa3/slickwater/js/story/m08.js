@@ -62,7 +62,7 @@
         enter: function (mm) { K.meter(null); K.fade(function () { out(mm); K.be('jonah', sp('room', 6, 7)); K.lock(true); K.face(K.person(mm, 'marlow', sp('marlow', 7.4, 7))); chain(mm, ['marlow3', 'marlow4'], DO, function () { K.gone(mm, 'marlow'); mm.left = true; }); }); },
         check: function (mm) { return mm.left; } },
 
-      { id: 'cell', text: 'Wait', at: null, checkpoint: true,
+      { id: 'cell', text: 'Wait', sub: 'Somebody is coming.', at: null, checkpoint: true,
         enter: function (mm) { K.fade(function () { out(mm); K.be('jonah', sp('cell', 9, 7)); K.lock(true); K.face(K.person(mm, 'mara', sp('bars', 10.4, 7))); K.say(mm, 'cell', { do: { unlock: function () { RP.emit('door', 'precinct.cell', true); } }, then: function () { mm.free = true; } }); }); },
         check: function (mm) { if (!mm.free) return false; K.lock(false); return true; } },
 
