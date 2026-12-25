@@ -18,7 +18,8 @@ content. Read its `DESIGN.md` (story, cast, powers, look, and why) before changi
 - **Files:** `js/` has one file per system, all on `window.TW`, each with its use written at the top: `core.js` (all
   the numbers in `TW.TUNING`), `hammer.js` (the throw, the bend, the way back, and the lightning), `hero.js`,
   `foes.js`, `serpent.js`, `clay.js`, `beasts.js` (goats, chariot, hounds), `kit.js` and `jobs.js` (what a chapter
-  is written with: scenes, tasks, save points), `lines.js` (every spoken line), `es.js` (Spanish), `touch.js`, and
+  is written with: scenes, tasks, save points), `lines.js` (every spoken line), `es.js` (Spanish), `touch.js` (a phone's buttons;
+  in a scene only the pause and Hold to skip, which is jump), and
   `js/levels/ch1.js` to `ch5.js`, `yard.js` (the practice yard) and `hold.js` (the long night, an endless mode in
   the same yard). `runes.js` is silver, the runes it buys, and the carved stones and chests off the path; `eagle.js`
   the boss in the sky in chapter 4; `front.js` the fighting in the background; `braid.js` Magni's hair. `tools/`
