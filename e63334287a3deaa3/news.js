@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.194.4', title: 'Spire: the first hints no longer cover your climber', kind: 'fix',
+     tags: ['Spire'], items: [
+      'With the phone upright, the opening hints now sit at the top, so you can see your feet and where to land.',
+      'Your dot on the height bar stays under the Pause card.']},
     {date: '2026-12-24', version: '2.194.3', title: 'Geometry Run: the level editor\'s buttons are all reachable on phones', kind: 'fix',
      tags: ['Geometry Run'], items: [
       'With the phone upright, the zoom buttons no longer cover Share code: they moved above the pieces.',

@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Spire: the first hints no longer cover your climber": "Spire: los primeros consejos ya no tapan a tu escalador",
+    "Spire": "Spire",
+    "With the phone upright, the opening hints now sit at the top, so you can see your feet and where to land.": "Con el móvil en vertical, los consejos del principio están arriba, así ves tus pies y dónde caer.",
+    "Your dot on the height bar stays under the Pause card.": "Tu punto en la barra de altura queda debajo del menú de pausa.",
     "Geometry Run: the level editor's buttons are all reachable on phones": "Geometry Run: todos los botones del editor de niveles se alcanzan en el móvil",
     "Geometry Run": "Geometry Run",
     "With the phone upright, the zoom buttons no longer cover Share code: they moved above the pieces.": "Con el móvil en vertical, los botones de zoom ya no tapan el de compartir código: ahora están encima de las piezas.",
