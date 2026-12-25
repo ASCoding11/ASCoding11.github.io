@@ -157,10 +157,11 @@
     R.cloudU = { tNoise: { value: R.noise }, uCloudT: { value: 0 }, uCloud: { value: new T.Vector4(0.5, 0.3, 1, 1) }, uCloudLit: { value: new T.Color() }, uCloudDark: { value: new T.Color() }, uDisc: { value: 1 }, uCeil: { value: new T.Vector4(560, 0.9, 0, 0) }, uEye: { value: new T.Vector4(0, 0, 500, 0) } };
     var mat = new T.ShaderMaterial({
       uniforms: Object.assign({}, R.skyU, R.cloudU), side: T.BackSide, depthWrite: false, fog: false, toneMapped: true,
-      vertexShader: 'varying vec3 vD; void main(){ vD = normalize(position); vec4 p = modelViewMatrix*vec4(position,1.0); gl_Position = projectionMatrix*p; gl_Position.z = gl_Position.w*0.99999; }',
+      vertexShader: 'varying vec3 vD; void main(){ vD = normalize(position); vec4 p = modelViewMatrix*vec4(position,1.0); gl_Position = projectionMatrix*p; gl_Position.z = gl_Position.w; }',
       fragmentShader: R.SKY_GLSL + '\n' + CLOUD_GLSL + '\nvarying vec3 vD;\nvoid main(){ vec3 d = normalize(vD); vec4 cl = skyClouds(d);\n vec3 c = mix(skyBase(d), cl.rgb, cl.a) + skyDisc(d) * uDisc * (1.0 - cl.a);\n c = mix(c, uGround, smoothstep(-0.02, -0.3, d.y));\n gl_FragColor = vec4(c, 1.0);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'
     });
-    R.sky = new T.Mesh(new T.SphereGeometry(1, 48, 24), mat); R.sky.scale.setScalar(1000); R.sky.frustumCulled = false; R.sky.renderOrder = -10; R.scene.add(R.sky);
+    R.sky = new T.Mesh(new T.SphereGeometry(1, 48, 24), mat); R.sky.scale.setScalar(1000); R.sky.frustumCulled = false; R.sky.renderOrder = 6;   // drawn after everything solid, at the very back, so only the sky that shows is worked out
+    R.scene.add(R.sky);
   }
 
   // ------------------------------------------------------------------ the looks (sRGB colours)
@@ -283,9 +284,13 @@
     var u = P.fin.uniforms; u.tA.value = P.hdr.texture; u.tB.value = P.bl[0].texture; u.uTime.value = (R.time * 1) % 97; u.uHurt.value = R.hurt; u.uLow.value = R.low; u.uBeat.value = Math.pow(Math.max(0, Math.sin(R.time * 7)), 4); u.uSpeed.value.z = GB.settings.shake ? R.speed : R.speed * 0.3; u.uNF.value.set(R.camera.near, R.camera.far); P.blit(P.fin, null);
     R.stats.calls = r.info.render.calls; R.stats.tris = r.info.render.triangles;
   };
-  // one frame with every hidden thing shown, so shaders compile behind the loading screen and not mid-fight
+  // one frame with every hidden thing shown, so shaders compile behind the loading screen and not mid-fight. What a chapter only makes
+  // later (a foe, a sign, a ring) has a tiny one of its own in R.early. The scene is drawn into P.hdr, so it must be compiled for P.hdr:
+  // compiled for the screen, every shader was made twice, and the buildings' own not until the first one stood in view
+  R.early = []; var early = null;
   R.warm = function () {
-    var hidden = []; R.scene.traverse(function (o) { if (!o.visible && !o.userData.noWarm) { hidden.push(o); o.visible = true; } });
-    try { R.renderer.compile(R.scene, R.camera); R.draw(0); } catch (e) { console.warn(e); } hidden.forEach(function (o) { o.visible = false; });
+    var hidden = [], r = R.renderer; if (!early) { early = new T.Group(); R.early.forEach(function (f) { var o = f(); o.frustumCulled = false; early.add(o); }); } early.position.copy(R.camera.position); early.scale.setScalar(1e-4); R.scene.add(early);
+    R.scene.traverse(function (o) { if (!o.visible && !o.userData.noWarm) { hidden.push(o); o.visible = true; } });
+    try { r.setRenderTarget(R.post.hdr); r.compile(R.scene, R.camera); R.draw(0); } catch (e) { console.warn(e); } r.setRenderTarget(null); hidden.forEach(function (o) { o.visible = false; }); R.scene.remove(early);
   };
 })();
