@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.223', title: 'Dark Splash: play with a controller', kind: 'feature',
+     tags: ['Dark Splash'], items: [
+      'Playing alone, the pause menu now really stops the monster',
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'Keys no longer stick when you switch tabs or use a Cmd shortcut']},
     {date: '2026-12-24', version: '2.222.3', title: 'Stringwatch: the puppets hang from their strings', kind: 'fix',
      tags: ['Stringwatch'], items: [
       'Arms and legs swing late and settle when a puppet steps, turns or lunges.',

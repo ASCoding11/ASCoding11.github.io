@@ -7,6 +7,12 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Dark Splash: play with a controller": "Dark Splash: juega con un control",
+    "Dark Splash": "Dark Splash",
+    "Playing alone, the pause menu now really stops the monster": "Al jugar en solitario, el menú de pausa ahora detiene de verdad al monstruo",
+    "Plug in an Xbox, PlayStation or Nintendo controller and play, menus included": "Conecta un control de Xbox, PlayStation o Nintendo y juega, también en los menús",
+    "The pause menu lists every button by the name on your own controller": "El menú de pausa muestra cada botón con el nombre que lleva en tu control",
+    "Keys no longer stick when you switch tabs or use a Cmd shortcut": "Las teclas ya no se quedan pulsadas al cambiar de pestaña o usar un atajo con Cmd",
     "Stringwatch: the puppets hang from their strings": "Stringwatch: las marionetas cuelgan de sus hilos",
     "Stringwatch": "Stringwatch",
     "Arms and legs swing late and settle when a puppet steps, turns or lunges.": "Los brazos y las piernas se balancean con retraso y se calman cuando una marioneta da un paso, gira o se abalanza.",
