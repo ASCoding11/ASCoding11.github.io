@@ -3,7 +3,7 @@
    Closet item names come from the lists shared with ../cosmetics.js and stay English, except the wave added in November 2026 (at the end). */
 if (window.BackRoomLang) BackRoomLang.add({
   // HUD and the show's calls
-  'Tumble Trials game view': 'Vista del juego Tumble Trials', 'Lobby': 'Sala de espera', 'Round {a} of {b}': 'Ronda {a} de {b}', 'Round 1': 'Ronda 1',
+  'Tumble Trials game view': 'Vista del juego Tumble Trials', 'Lobby': 'Sala de espera', 'Lobby panel (online)': 'Panel de la sala (en línea)', 'Round {a} of {b}': 'Ronda {a} de {b}', 'Round 1': 'Ronda 1',
   'Final round': 'Ronda final', 'Show over': 'Fin del show', 'Qualified': 'Clasificados', 'Qualified · you {p}': 'Clasificados · tú {p}', 'Your place': 'Tu puesto',
   'Still standing': 'Siguen en pie', 'Still in · {n} go through': 'Siguen · pasan {n}', 'Players': 'Jugadores', 'Time': 'Tiempo',
   'Race': 'Carrera', 'Survival': 'Supervivencia', 'Final': 'Final', 'Level': 'Nivel', 'Rounds in this show': 'Rondas de este show',

@@ -192,7 +192,7 @@
       const l = document.querySelectorAll('[data-pad-list]'); if (!l.length) return; style();
       const w = cfg.labels || {}, out = [];
       if (cfg.move) out.push([tr('Left stick'), tr(w.move || 'Move')]); if (cfg.look) out.push([tr('Right stick'), tr(w.look || 'Look')]);
-      for (const k in buttons) if (w[buttons[k]]) out.push([P.name(k), tr(w[buttons[k]])]);
+      for (const k in buttons) { const a = buttons[k], i = Object.keys(w).indexOf(a); if (i < 0) continue; const o = out.find(q => q[2] === a); if (o) o[0] += '</b><b>' + P.name(k); else out.push([P.name(k), tr(w[a]), a]); }
       if (cfg.pause) out.push([P.name('menu'), tr('Pause')]);
       const h = out.map(([k, t]) => '<span>' + key(k) + t + '</span>').join('');
       l.forEach(e => { e.classList.add('pad-list'); e.hidden = !P.on; if (e.innerHTML !== h) e.innerHTML = h; });
