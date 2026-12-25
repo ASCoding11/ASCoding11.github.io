@@ -46,10 +46,9 @@ h1,h2,h3{font-family:var(--f-d);margin:0;font-weight:900;letter-spacing:-.01em}
 #back{display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 12px 0 9px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.92);color:var(--ink);text-decoration:none;font:800 14px var(--f-b);box-shadow:0 4px 14px rgba(20,30,50,.16)}
 #cash{font:900 26px var(--f-d);padding:4px 14px 4px 12px;color:var(--ink)}
 #cash .c{color:var(--green);margin-right:1px}
-#cash.pop{animation:pop .3s}
 @keyframes pop{40%{transform:scale(1.08)}}
 #cash{flex-direction:column;align-items:stretch;gap:1px;min-width:150px}
-#cash .cr{display:flex;align-items:center;gap:4px}
+#cash .cr{display:flex;align-items:center;gap:4px;transform-origin:left center}
 #cash .cs{display:flex;justify-content:space-between;gap:10px;font:800 12px var(--f-b);white-space:nowrap}
 #rate{color:#17a84f}
 #rep{color:#7a4a00;opacity:.85}
@@ -152,6 +151,7 @@ h1,h2,h3{font-family:var(--f-d);margin:0;font-weight:900;letter-spacing:-.01em}
 .cc .rar{font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:900}
 .cc .sw{height:46px;border-radius:10px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
 .cc .sw svg{width:92%;height:40px}
+.cc .nm{font-weight:900;font-size:14.5px;line-height:1.2}.cc .ds{font-size:12.5px;line-height:1.3;color:var(--ink-2);font-weight:700}
 .cc.unk{opacity:.6}
 .cc .own{position:absolute;right:8px;top:8px;font-size:12px;background:var(--ink);color:#fff;border-radius:99px;padding:1px 8px}
 .stats{display:grid;grid-template-columns:auto 1fr;gap:2px 6px;font-size:11px;color:var(--ink-2);align-items:center}
@@ -214,8 +214,8 @@ body.touch #speedo b{font-size:32px}
 .chip{border:2px solid rgba(255,255,255,.9);box-shadow:0 5px 0 rgba(29,43,68,.12),0 8px 18px rgba(20,30,50,.18)}
 #cash{background:linear-gradient(180deg,#fff27a,#ffc928);border-color:#fff;color:#5a3300;gap:4px;position:relative;transform-origin:left center}
 #cash .c{color:#1f9e4a}
-#cash.pop{animation:cashpop .38s cubic-bezier(.3,1.8,.5,1)}
-@keyframes cashpop{30%{transform:scale(1.16) rotate(-2deg)}}
+#cash.pop .cr{animation:cashpop .32s ease-out}   /* the number alone: the whole box swelled over the goal box, all the time once money comes in nonstop */
+@keyframes cashpop{0%{transform:none}35%{transform:scale(1.07)}100%{transform:none}}
 #cash .plus{margin-left:6px;width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:linear-gradient(180deg,#3ce07a,#17a84f);color:#fff;font:900 19px/1 var(--f-d);display:inline-flex;align-items:center;justify-content:center;padding:0;box-shadow:0 2px 0 rgba(0,0,0,.18)}
 #repB i{background:linear-gradient(90deg,#ff5ad1,#9a4dff)}
 #combo{background:linear-gradient(90deg,#ff5ad1,#9a4dff);color:#fff;border-color:#fff;gap:6px;padding:4px 12px;flex-wrap:wrap;max-width:190px;animation:cpop .3s cubic-bezier(.3,1.8,.5,1)}
@@ -248,10 +248,10 @@ body.touch #speedo b{font-size:32px}
 @keyframes shine{60%,100%{left:130%}}
 #prompt .getcash{pointer-events:auto;border:2px solid #fff;border-radius:14px;background:linear-gradient(180deg,#3ce07a,#17a84f);color:#fff;font:900 14px var(--f-b);padding:7px 14px;box-shadow:0 4px 0 rgba(0,0,0,.15)}
 #prompt .chip{background:#fff;display:block;text-align:center}
-.float{font-size:22px;color:#17a84f;text-shadow:0 2px 0 #fff,0 0 10px rgba(255,255,255,.95);-webkit-text-stroke:0}
-.float.big{font-size:34px;color:#ffb31f;text-shadow:0 3px 0 #7a3a00,0 0 14px rgba(255,255,255,.9);animation:fpop .35s cubic-bezier(.3,1.8,.5,1)}
-.float.lucky{font-size:42px;color:#fff27a;text-shadow:0 3px 0 #b8600f,0 0 16px rgba(255,200,40,.9)}
-.float.gold{color:#ffb31f}
+.float{font-size:22px;color:#7dff9f;text-shadow:0 2px 0 rgba(0,0,0,.25);-webkit-text-stroke:5px #2a1c3a;paint-order:stroke fill}   /* a dark edge: they rise in front of white walls and of dark ones */
+.float.big{font-size:34px;color:#ffc62e;-webkit-text-stroke-width:7px;animation:fpop .35s cubic-bezier(.3,1.8,.5,1)}
+.float.lucky{font-size:42px;color:#fff27a;-webkit-text-stroke-width:8px}
+.float.gold{color:#ffc62e}
 @keyframes fpop{0%{transform:translate(-50%,-50%) scale(.3)}}
 #coins{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .coin{position:absolute;left:0;top:0;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff9c4,#ffd21f 45%,#e39a00);border:2px solid #fff3a0;box-shadow:0 2px 4px rgba(0,0,0,.25);will-change:transform}
@@ -295,8 +295,8 @@ body.touch #speedo b{font-size:32px}
 .slk:not(.edge) .em{animation:slkb 1.1s ease-in-out infinite}
 @keyframes slkb{50%{transform:translateY(-3px) rotate(-8deg)}}
 @keyframes slkp{to{opacity:0;scale:1.8}}
-.float.wake{font-size:28px;color:#ff5ad1;text-shadow:0 3px 0 #fff,0 0 12px rgba(255,255,255,.95);animation:fpop .35s cubic-bezier(.3,1.8,.5,1)}
-.float.crew{font-size:15px;color:#2f5bff}
+.float.wake{font-size:28px;color:#ff9ae4;-webkit-text-stroke-width:6px;animation:fpop .35s cubic-bezier(.3,1.8,.5,1)}
+.float.crew{font-size:15px;color:#a9d4ff;-webkit-text-stroke-width:4px}
 .row.staff .ic{flex:none;width:34px;height:34px;border-radius:10px;background:#eef3ff;display:flex;align-items:center;justify-content:center;font-size:19px}
 .row.staff.off{opacity:.6}
 .row.staff .lv{color:#9a4dff;font-size:12px}
@@ -396,7 +396,7 @@ b.red,.ds b.red{color:#e8455b}
   #raceHud .chip{font-size:16px}
   #count{font-size:80px}
 }
-@media (prefers-reduced-motion:reduce){.toast,#cash.pop,#till,.mb.boost2,.mb.gem::after,#banner.in,#combo,#play,#title .hero .burst{animation:none}}
+@media (prefers-reduced-motion:reduce){.toast,#cash.pop .cr,#till,.mb.boost2,.mb.gem::after,#banner.in,#combo,#play,#title .hero .burst{animation:none}}
 /* ---- the Founder chip, income shares, the Founder card and the founding ceremony */
 #found{pointer-events:auto;cursor:pointer;border:2px solid #fff;background:linear-gradient(180deg,#ffd84a,#ff9a1f);color:#5a2a00;font:900 13.5px var(--f-b);gap:6px;padding:5px 12px;animation:fpulse 1.6s ease-in-out infinite}
 #found i{font-style:normal;font-size:15px;color:#fff;text-shadow:0 1px 0 rgba(150,70,0,.6)}
@@ -561,6 +561,14 @@ body.barn #hud,body.barn #touch{visibility:hidden}
 /* a phone: no blurred glass over a moving picture, and a thumb's room round the small buttons */
 body.touch .chip{backdrop-filter:none;-webkit-backdrop-filter:none}
 body.touch #jobLn{position:relative}body.touch #jobLn::after{content:'';position:absolute;inset:-8px 0}
+/* a computer's screen is an arm away: nothing at the edges smaller than 16 px there, but for the ad's own mark, and the cards are a fifth larger */
+@media (pointer:fine) and (min-width:1100px) and (min-height:600px){
+  #cash{font-size:28px;min-width:172px}#cash .cs{font-size:16px}#objList .o{font-size:17px}#objList .o b,#guide,#gTxt,#gRow,#gNext,#gnX,#jobLn,#jobLn span,#jobLn b,#till,#back,#mHint{font-size:16px}#mHint kbd{font-size:15px}
+  .mb .l,.mb.adb b{font-size:14.5px}.mb.adb .left{font-size:14px}.mb.adb .ad-tag{font-size:12px}.toast{font-size:16px}.float.crew{font-size:18px}
+  #panel:not(.look) .card,#dlg .card{zoom:1.2}
+}
+@media (pointer:fine) and (min-width:1400px) and (min-height:600px){.mb .l,.mb.adb b{font-size:16px}}   /* (narrower, and the four buttons would not fit on one line in Spanish) */
+@media (pointer:fine) and (min-width:1300px) and (min-height:820px){#panel.look .card{zoom:1.2;width:430px}}
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="gearhead" data-board-in="#title .mini" defer></script>
 </head>
@@ -590,7 +598,7 @@ body.touch #jobLn{position:relative}body.touch #jobLn::after{content:'';position
       </div>
     </div>
     <div id="hTR">
-      <button class="mb adb" id="mAd" data-tycoon-ad="boost" hidden type="button" title="Watch an ad: 2x income for 3 minutes" data-no-ad-refresh><span class="tv" aria-hidden="true">📺</span><b>2x for 3 min</b><span class="ad-tag">AD</span><span class="left" data-ad-left data-noi18n></span></button>
+      <button class="mb adb" id="mAd" data-tycoon-ad="boost" hidden type="button" title="Watch an ad: 2x income for 3 minutes" data-no-ad-refresh><span class="tv tic" aria-hidden="true">📺</span><b>2x for 3 min</b><span class="ad-tag">AD</span><span class="left" data-ad-left data-noi18n></span></button>
       <button class="mb boost2" id="mBoost" data-tycoon-shop="boost" hidden type="button" title="Double your income"><b>2x</b><span id="mBoostT" data-noi18n></span></button>
       <button class="mb gem" id="mShop" data-tycoon-shop hidden type="button" title="Shop"><svg viewBox="0 0 24 24"><path d="M6 3h12l3 6-9 12L3 9z M3 9h18M9 3l3 6 3-6M12 21L9 9M12 21l3-12" fill="none" stroke="#1d2b44" stroke-width="2" stroke-linejoin="round"/></svg><span class="l">Shop</span></button>
       <button class="mb" data-tab="biz" type="button" title="Business (B)"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3" fill="none" stroke="#1d2b44" stroke-width="2"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2" fill="none" stroke="#1d2b44" stroke-width="2"/></svg><span class="l">Business</span><span class="dot"></span></button>
@@ -601,7 +609,7 @@ body.touch #jobLn{position:relative}body.touch #jobLn::after{content:'';position
     <div id="count" hidden data-noi18n></div>
     <div id="toasts"></div>
     <div id="mHint" class="kbonly" hidden>Click to look around · hold <kbd>Tab</kbd> for the cursor</div>
-    <div id="prompt" hidden><div class="chip" id="pTxt" data-noi18n></div><div class="pbtns"><button class="getcash" id="pCash" hidden type="button" data-no-ad-refresh>Get cash</button><span id="pAdW" hidden><button class="getcash adc" data-tycoon-ad="cash" hidden type="button" data-no-ad-refresh>📺 Free cash <span class="ad-tag">AD</span></button></span></div><div class="bar" id="pBar" hidden><i id="pFill"></i></div></div>
+    <div id="prompt" hidden><div class="chip" id="pTxt" data-noi18n></div><div class="pbtns"><button class="getcash" id="pCash" hidden type="button" data-no-ad-refresh>Get cash</button><span id="pAdW" hidden><button class="getcash adc" data-tycoon-ad="cash" hidden type="button" data-no-ad-refresh><span class="tic" aria-hidden="true">📺</span> <span>Free cash</span> <span class="ad-tag">AD</span></button></span></div><div class="bar" id="pBar" hidden><i id="pFill"></i></div></div>
     <div id="banner" hidden data-noi18n><div class="b1" id="bnT"></div><div class="b2" id="bnS"></div></div>
     <div id="coins"></div>
     <div id="speedo" hidden data-noi18n><b id="spN">0</b><span id="spG">KM/H · 1</span></div>
@@ -668,6 +676,7 @@ body.touch #jobLn{position:relative}body.touch #jobLn::after{content:'';position
 <script src="../modelkit.js"></script>
 <script src="../carkit.js"></script>
 <script src="../tycoon.js"></script>
+<script src="../tycoon-icons.js"></script>
 <script src="../wallet.js"></script>
 <script src="../tycoon-shop.js"></script>
 <script src="../tycoon-ads.js"></script>

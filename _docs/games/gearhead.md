@@ -565,6 +565,11 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
     set.
   - Upright, the opening camera sits further back (14.5 m) so the first pad's price card is in view, and the race
     clock sits below the Register chip.
+  - **Pictures and text on a computer.** The little pictures are drawn (`../tycoon-icons.js`, notes in
+    `_docs/site/tycoon-icons.md`): the texts hold emoji and `pic()` in `game.js` swaps them. With a mouse and 1100 × 600 or
+    more, the HUD text is 16 px (the menu buttons from 1400 px wide; the marks on the ad button are smaller), the cards are
+    a fifth larger (`zoom`), and the goal box leaves the middle for a wider place when the menu buttons leave it under 440 px.
+    "+$" at one place adds up while the last one is still low (`pay`); all pops have a dark edge and stay on the screen.
   - Checked upright from 412 x 785 down to 320 x 460 (what Safari leaves of an iPhone SE) and sideways from 932 x 382
     down to 568 x 268 with nothing overlapping, on foot and driving (the Reset button sits a little higher so it
     clears Gas). "Sideways" is wider than high and at most 500 px high, never the height alone. The panel's tabs wrap
