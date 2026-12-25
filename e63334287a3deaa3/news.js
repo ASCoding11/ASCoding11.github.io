@@ -117,6 +117,16 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.189.1', title: 'Boxed: easier to play on a phone', kind: 'fix',
+     tags: ['Boxed'], items: [
+      'Every new problem opens at the top, ready to read',
+      'Type an AIME answer and Check stays in view above the keyboard, or just press Enter']},
+    {date: '2026-12-24', version: '2.189', title: 'Shell Crackers: play with a controller', kind: 'feature',
+     tags: ['Shell Crackers'], items: [
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
     {date: '2026-12-24', version: '2.188.63', title: 'See both languages on the switch', kind: 'fix',
      tags: ['Phones'], items: [
       'In Asteroid Run, Sloped and Updraft the ES button on the language switch was there but couldn\'t be seen. Now it can.']},

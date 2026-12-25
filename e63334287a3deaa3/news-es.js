@@ -7,6 +7,16 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Boxed: easier to play on a phone": "Boxed: más fácil de jugar en el móvil",
+    "Boxed": "Boxed",
+    "Every new problem opens at the top, ready to read": "Cada problema nuevo se abre desde el principio, listo para leer",
+    "Type an AIME answer and Check stays in view above the keyboard, or just press Enter": "Escribe una respuesta del AIME: el botón para comprobar queda a la vista sobre el teclado, o pulsa Intro",
+    "Shell Crackers: play with a controller": "Shell Crackers: juega con un control",
+    "Shell Crackers": "Shell Crackers",
+    "Plug in an Xbox, PlayStation or Nintendo controller and play, menus included": "Conecta un control de Xbox, PlayStation o Nintendo y juega, también en los menús",
+    "The pause menu lists every button by the name on your own controller": "El menú de pausa muestra cada botón con el nombre que lleva en tu control",
+    "On phones, a thumb that lands just beside the stick still moves you": "En el móvil, un pulgar que cae justo al lado de la palanca también te mueve",
+    "Keys no longer stick after a Cmd shortcut on a Mac": "Las teclas ya no se quedan pulsadas después de un atajo con Cmd en un Mac",
     "See both languages on the switch": "Se ven los dos idiomas",
     "Phones": "Móviles",
     "In Asteroid Run, Sloped and Updraft the ES button on the language switch was there but couldn't be seen. Now it can.": "En Asteroid Run, Sloped y Updraft el botón ES estaba ahí pero no se veía. Ahora sí.",
