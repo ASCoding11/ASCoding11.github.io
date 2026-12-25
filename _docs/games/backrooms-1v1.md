@@ -227,3 +227,6 @@ result is packed so Rematch and Menu fit. The pause and result screens sit above
 
 **Sideways phones, the top row (December 2026):** up to 900 px wide the health bars are 118 px (they end at 178 px, the score box
 starts at 184) and the slot names have no letter spacing, so SHOTGUN fits its 44 px box. Keep both if the row changes.
+
+**Two controls lists (December 2026):** the menu's Controls has one list for a touch screen (`dl.keys.tOnly`, the names on the buttons) and
+one for keys (`dl.keys.kbOnly`). When a control changes, change both.

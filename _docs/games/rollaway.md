@@ -101,7 +101,9 @@ whose filter opens as the speed rises; Volume, Music, Effects and Mute (M).
 **Controls:** A/D or the arrow keys (rebindable, `keybinds:rollaway`), optional mouse steering; touch: drag left and
 right anywhere (a floating stick, the default), or hold either side, and optional tilt; a sensitivity slider; R or
 Space restarts at once. On a phone held sideways the pause card is as wide as its four buttons, and Settings says
-"Mute" without the M key.
+"Mute" without the M key. Controllers go through [controls.js](../site/controls.md) (`PAD`): the stick steers as finely
+as a dragged thumb (times the sensitivity), the D-pad steers fully, Y starts again, and A does once the run is over.
+Its test is `_tests/controls/rollaway.mjs`.
 
 **Drawing:** the deck is built in 10 m chunks (one rebuilt per frame at most, so no frame does much work) from a
 pool of meshes rewritten in place; the piers under it, the arches, the masts and lamps and each part of each hazard

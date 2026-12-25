@@ -117,6 +117,52 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.218', title: 'Rampline: play with a controller', kind: 'feature',
+     tags: ['Rampline'], items: [
+      'The car\'s wheel follows your stick, for gentle turns as well as hard ones',
+      'On phones, one thumb slides between the two arrows without lifting',
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.217', title: 'Sloped: play with a controller', kind: 'feature',
+     tags: ['Sloped'], items: [
+      'The stick steers as finely as a dragged thumb',
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.216', title: 'Asteroid Run: play with a controller', kind: 'feature',
+     tags: ['Asteroid Run'], items: [
+      'On phones, one thumb slides between the two arrows without lifting',
+      'Leave while your runner is falling and the next try waits for you, paused',
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'Keys no longer stick when you switch tabs or use a Cmd shortcut']},
+    {date: '2026-12-24', version: '2.215.1', title: 'Sudoku: cells with notes can be picked again', kind: 'fix',
+     tags: ['Sudoku'], items: [
+      'Tapping right on a pencil note now picks its cell. Before, the next number could say “Pick a cell first”.']},
+    {date: '2026-12-24', version: '2.215', title: 'Pitchside: the menus by controller too', kind: 'feature',
+     tags: ['Pitchside'], items: [
+      'The box of controls, the hints and the pause menu name the buttons on your own Xbox, PlayStation or Nintendo controller',
+      'The menus work with a controller too, and unplugging it pauses',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.214', title: 'Updraft: a camera that keeps up on phones, and a climber who really jumps', kind: 'feature',
+     cover: 'Better on phones', tags: ['Updraft'], items: [
+      'On a phone the camera now follows you round every bend, so your thumb is free to jump. You can switch it off in Settings.',
+      'Slide the thumb that\'s on Jump or Slow to look around while you hold it.',
+      'Long falls look down, so you can spot something to land on.',
+      'A pale ring shows where you\'ll land, even on the dark stone past the gate.',
+      'Your climber pushes off, tucks and reaches for the landing, and leans into turns.',
+      'A gold number shows how far it is to the next zone, and big messages stay off your climber.']},
+    {date: '2026-12-24', version: '2.213.3', title: 'Phone instructions for phone players', kind: 'fix',
+     tags: ['Phones'], items: [
+      'Battle Royale, Backrooms, Props vs Hunters and Updraft now list the buttons on your screen, not keyboard keys.',
+      'Golf Tour, Dark Splash and Yardstick say tap where they said click or press a key.',
+      'The TAB button in Blockstorm and Shell Crackers is now a scoreboard icon, and Showdown\'s buttons drop their key letters.']},
+    {date: '2026-12-24', version: '2.213.2', title: 'Rumble Karts: no more leaving by accident', kind: 'fix',
+     tags: ['Phones'], items: [
+      'On a phone, Leave sits near your thumb and ended the match on one tap. Now it asks for a second tap.',
+      'On small sideways phones the round\'s opening message no longer runs under Leave.']},
     {date: '2026-12-24', version: '2.213.1', title: 'Tower Defense and Slither Snake: sound you can hear', kind: 'fix',
      tags: ['Phones'], items: [
       'On a phone, Tower Defense was far quieter than the other games. Shots, waves and leaks are now as loud as the rest.',

@@ -1133,7 +1133,7 @@ document.addEventListener('pointerdown', (e) => {
   if (!st || openModal) return;
   if (e.target.closest('#board,#panel,#head,#top,.modal,#toast,.lbd-modal,.cover')) return;
   if (sel >= 0) { sel = -1; focusDigit = 0; render(); }
-});
+}, true);   // before the cell's own listener: that one draws the notes again, and a tapped note is no longer on the board afterwards
 
 // ------------------------------------------------------------------ start
 Daily.load(); // clears a streak that ended before yesterday

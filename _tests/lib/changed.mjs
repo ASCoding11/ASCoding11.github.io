@@ -20,7 +20,7 @@ export function gamesFor(files) {
   for (const f of files) {
     if (/^(_docs|\.github|\.claude|\.githooks)\//.test(f) || /\.md$/.test(f)) continue;
     let m = /^_tests\/games\/([^/]+)\.mjs$/.exec(f); if (m) { if (GAMES.includes(m[1])) add(m[1], f); else for (const g of GAMES) { const t = path.join(ROOT, '_tests/games', g + '.mjs'); if (fs.existsSync(t) && fs.readFileSync(t, 'utf8').includes(m[1] + '.mjs')) add(g, f); } continue; }
-    if (/^_tests\//.test(f)) { if (/^_tests\/(lib\/|run\.mjs$)/.test(f)) all(f); continue; }   // (the small checks beside them open no game)
+    if (/^_tests\//.test(f)) { if (/^_tests\/(lib\/(?!controls\.mjs|pad\.js)|run\.mjs$)/.test(f)) all(f); continue; }   // (the controller tests and the small checks are run on their own)
     if (/(^|\/)(tests?|tools)\//.test(f) || /\/(test|check)\.js$/.test(f)) continue;       // a game's own older checks: not part of the game
     const own = GAMES.find(g => f.startsWith(dirOf(g) + '/'));
     if (own) { add(own, f); for (const g of mentions(own)) if (g !== own && new RegExp(`(\\.\\./|${BR}/)${own}/`).test(textOf(g))) add(g, f); continue; }

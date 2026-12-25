@@ -1,9 +1,10 @@
 /* WWII: Frontline and Warzone by hand: real fingers (and a real mouse) on four kinds of machine. What a test that calls the page's own functions never notices.
-     BASE=http://localhost:8765 node e63334287a3deaa3/ironveil/tests/phone.js [machines] [play] [thumbs] [leave] [words] [pages] [warzone]      (no word: all of it; SHOTS=<folder> takes pictures; CAMPAIGN=1 leaves Warzone's words out)
+     BASE=http://localhost:8765 node e63334287a3deaa3/ironveil/tests/phone.js [machines] [play] [thumbs] [leave] [buttons] [words] [pages] [warzone]      (no word: all of it; SHOTS=<folder> takes pictures; CAMPAIGN=1 leaves Warzone's words out)
    machines  a phone, a tablet, a laptop with a touch screen, a plain computer: who gets the buttons and who gets the mouse, and changing over
    play      sideways: Duck while sprinting slides; Aim goes out when you leave the page
    thumbs    shooting on glass: no press on Fire is lost, Fire stops a run, running puts Aim away, and the aim help does what it says and no more
    leave     another app, a call: the sound stops and comes back on every screen, and no thumb is left on the stick or on Fire (dying too)
+   buttons   every button of a fight is whole on the screen and lies on no other, on ten shapes of phone; and the map's words can be read
    words     every line the game can put on the screen, English and Spanish, on three phones: whole, and over nothing
    pages     everything that opens is opened by a tap and shut again by a tap on something that is on the screen without scrolling. warzone: the same there */
 const { chromium } = require(process.env.PLAYWRIGHT || 'playwright'), fs = require('fs'), path = require('path');
@@ -118,6 +119,21 @@ const SIZES = [[390, 844], [844, 390], [568, 320]];
       const b = await st(); await p.fingers('touchMove', [[150, 198], [z.x, z.y]]); await sleep(120); const c = await st(); await p.fingers('touchEnd', []); await sleep(120); check(still(a) && still(b) && c[1] > 0.8 && still(await st()), 'a thumb kept on the stick through a pause goes on from where it was', [a, b, c]); }
     await p.context().close(); }
 
+  if (want('buttons')) { console.log('Room for every button');
+    const p = await open({ ctx: { viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true } }); await tap(p, 'b-deploy'); await play(p); await blind(p, true);
+    for (const lang of ['', 'es']) { if (lang) await p.evaluate(() => { document.documentElement.lang = 'es'; });
+      for (const [w, h] of [[320, 460], [360, 560], [375, 553], [390, 664], [390, 844], [568, 320], [667, 325], [750, 340], [780, 300], [844, 390]]) { await p.setViewportSize({ width: w, height: h }); await sleep(350);
+        const bad = await p.evaluate(() => { for (const i of ['t-use', 't-hit']) document.getElementById(i).classList.add('show'); const L = [...document.querySelectorAll('#touch .tb')].filter((e) => e.id !== 't-steady' && getComputedStyle(e).display !== 'none').map((e) => { const r = e.getBoundingClientRect(); return { id: e.id, l: r.left, t: r.top, r: r.right, b: r.bottom, round: getComputedStyle(e).borderRadius === '50%' }; }), out = [];
+          for (const a of L) { if (a.l < 0 || a.t < 0 || a.r > innerWidth || a.b > innerHeight) out.push(a.id + ' off the screen'); const g = document.createRange(); g.selectNodeContents(document.getElementById(a.id)); if (g.getBoundingClientRect().width > a.r - a.l - 2) out.push(a.id + ' too narrow for its word'); }
+          /* two round ones may share a corner of their squares: what counts is the discs, or the disc and the box */
+          for (let i = 0; i < L.length; i++) for (let j = 0; j < i; j++) { const a = L[i], b = L[j], c = (q) => [(q.l + q.r) / 2, (q.t + q.b) / 2, (q.r - q.l) / 2]; let d; if (a.round && b.round) { const x = c(a), y = c(b); d = x[2] + y[2] - Math.hypot(x[0] - y[0], x[1] - y[1]); }
+            else if (a.round !== b.round) { const o = c(a.round ? a : b), q = a.round ? b : a, dx = o[0] - Math.max(q.l, Math.min(o[0], q.r)), dy = o[1] - Math.max(q.t, Math.min(o[1], q.b)); d = o[2] - Math.hypot(dx, dy); } else d = Math.min(a.r, b.r) - Math.max(a.l, b.l) > 0 && Math.min(a.b, b.b) - Math.max(a.t, b.t) > 0 ? 9 : 0; if (d > 1) out.push(a.id + ' on ' + b.id + ' by ' + d.toFixed(0)); }
+          return out; }); check(!bad.length, w + 'x' + h + (lang ? ' in Spanish' : ''), bad); if (!lang) await shot(p, 'buttons-' + w); } }
+    for (const [w, h] of [[844, 390], [568, 320], [390, 844], [320, 460]]) { await p.setViewportSize({ width: w, height: h }); await sleep(300); const px = await p.evaluate(async () => { const c = document.getElementById('h-mapc'), P = CanvasRenderingContext2D.prototype, F = P.fillText; let least = 99; P.fillText = function (t) { if (this.canvas.width === 640) least = Math.min(least, parseFloat(/([\d.]+)px/.exec(this.font)[1])); return F.apply(this, arguments); };
+        MO.input.mapP = true; await new Promise((r) => setTimeout(r, 900)); P.fillText = F; const k = c.clientWidth / 640, ping = /Ping/.test(document.getElementById('h-mapk').textContent); return [least * k, c.clientWidth, ping]; });
+      check(px[0] > 9 && px[0] < 20 && !px[2], 'the words on the map at ' + w + 'x' + h + ' are ' + px[0].toFixed(1) + ' px', px); await shot(p, 'map-' + w); await p.evaluate(() => { MO.input.mapP = true; }); await sleep(400); }
+    await p.context().close(); }
+
   if (want('words')) { console.log('Words on small screens');
     const dir = path.join(__dirname, '../js'), src = [dir, path.join(dir, 'maps')].flatMap((d) => fs.readdirSync(d).filter((f) => f.endsWith('.js')).map((f) => [f, fs.readFileSync(path.join(d, f), 'utf8')]));
     const txt = (s) => s.replace(/\\'/g, '\''), W = { msg: new Set(), wave: new Set(), prompt: new Set(['Hold to plant the charge']) };
@@ -142,7 +158,7 @@ const SIZES = [[390, 844], [844, 390], [568, 320]];
           for (const t of L.prompt) { H.prompt(T(t), 0.5); test('to do', 'h-prompt', T(t), [...all(), ...vis('#t-use'), ...vis('#radio')]); }
           { const g = $('h-wn'), was = g.textContent; for (const t of ['M1A1 THOMPSON', 'M1903 SNIPER', 'Reloading']) { g.textContent = T(t); test('gun', 'h-wn', T(t), [...vis('#radio').map(([i, r]) => [i, { left: r.left + 10, right: r.right - 10, top: r.top, bottom: r.bottom }]), ...vis('#touch .tb:not(#t-use):not(#t-swap)')]); }      // (the words, not the box round them; #t-swap is the count itself, to tap)
           g.textContent = was; }
-          { const n = $('h-nade'), b = n.lastChild, was = b.textContent; n.classList.add('on'); b.id = 'h-nade-b'; for (const t of [T('Grenade! Get away'), T('Grenade') + ' 12m']) { b.textContent = t; test('grenade', 'h-nade-b', t, [...all(), ...vis('#radio')]); } b.removeAttribute('id'); b.textContent = was; n.classList.remove('on'); }
+          { const n = $('h-nade'), b = n.lastChild, was = b.textContent; n.classList.add('on'); b.id = 'h-nade-b'; for (const t of [T('Grenade! Get away'), T('Grenade') + ' 12m', T('Incoming! Get away'), T('Incoming') + ' 9m']) { b.textContent = t; test('grenade', 'h-nade-b', t, [...all(), ...vis('#radio')]); } b.removeAttribute('id'); b.textContent = was; n.classList.remove('on'); }
           for (const t of lines) { H.msg(t); test('message', 'h-msg', t, [...all(), ...vis('#radio'), ...(wz ? [] : [...vis('#t-use'), ...vis('#h-prompt')])]); }
           { const h = $('h-hint'), was = h.innerHTML; $('radio').classList.remove('on'); h.style.transition = 'none'; h.classList.add('on'); h.innerHTML = '<p></p>'; for (const t of L.hint) { h.firstChild.textContent = T(t); test('hint', 'h-hint', T(t), all().filter((q) => !/feed|h-obj/.test(q[0]))); } h.classList.remove('on'); h.innerHTML = was; $('radio').classList.add('on'); }
           if (!wz && innerWidth > innerHeight) { MO.hud.setMarks([{ x: MO.player.pos.x + 1, z: MO.player.pos.z - 60, label: 'X' }]); H.wave('X'); const s = getComputedStyle(document.querySelector('#marks .h-mark')).visibility; if (s !== 'hidden') out.push('a marker stands on the red words'); }

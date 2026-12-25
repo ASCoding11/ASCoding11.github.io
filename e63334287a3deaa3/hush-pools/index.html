@@ -1886,7 +1886,7 @@ function buildLevel(W) {
     const post1 = new THREE.Mesh(BOX, MAT.dark); post1.position.set(-1.5, 1.4, -0.5); post1.scale.set(0.08, 2.8, 0.08); g.add(post1);
     const post2 = post1.clone(); post2.position.x = 1.5; g.add(post2);
     const can = new THREE.Mesh(BOX, ownMat(lampPatch(new THREE.MeshLambertMaterial({ color: st.k === 'equip' ? 0x3f8f80 : 0xc99a3c })))); can.position.set(0, 2.85, -0.2); can.scale.set(3.6, 0.14, 1.8); g.add(can);
-    const sg = new THREE.Mesh(new THREE.PlaneGeometry(3, 0.75), ownMat(new THREE.MeshBasicMaterial({ map: signTex(st.n.toUpperCase() + '|Walk up and press E'), color: 0xb5b2a6 }))); sg.position.set(0, 2.3, 0.45); g.add(sg);
+    const sg = new THREE.Mesh(new THREE.PlaneGeometry(3, 0.75), ownMat(new THREE.MeshBasicMaterial({ map: signTex(st.n.toUpperCase() + (TOUCH ? '|Walk up and tap E' : '|Walk up and press E')), color: 0xb5b2a6 }))); sg.position.set(0, 2.3, 0.45); g.add(sg);
     G.add(g);
   }
   const pad = new THREE.Mesh(new THREE.RingGeometry(L.pad.r - 0.25, L.pad.r, 48).rotateX(-Math.PI / 2), ownMat(new THREE.MeshBasicMaterial({ color: 0x46f0d8, transparent: true, opacity: 0.85, fog: !TOUCH })));   // on a phone it glows through the dark, all the way from where you start
@@ -2498,7 +2498,7 @@ function enterPlay(online) {
   if (!online) { G.host = true; G.S = newState(); G.S.pl.me = newPlayerRec(myName()); G.S.pl.me.pack = parsePack(packStr()); G.S.pl.me.up = upStr(SAVE.up); G.V = G.S; G.hostUid = 'me'; }
   lockPointer();
   renderHotbar(); renderTeam();
-  toast(online ? 'Room ' + G.room.replace(/^hp-/, '') : 'Lobby: walk to the glowing ring and press E', 2.5);
+  toast(online ? 'Room ' + G.room.replace(/^hp-/, '') : TOUCH ? 'Lobby: walk to the glowing ring and tap E' : 'Lobby: walk to the glowing ring and press E', 2.5);
 }
 function toMenu(why) {
   returnItems();

@@ -4,6 +4,7 @@
 //   node _tests/run.mjs spire coil           only these
 //   node _tests/run.mjs --changed            only the games this branch touches (against origin/main; --changed=<commit> for another)
 //   --times=10   each test ten times: they must all end the same way        --prove   break each game on purpose: its test has to notice
+//                (--prove="part of its name": only that one)
 //   --only=shared | rules | online           one kind        --size=phone | computer        --workers=3        --part=1/4
 //   --list       every game and what tests it has            --out=file.json    SHOTS=folder saves the pictures it looked at
 // Nothing here reaches the internet beyond the code libraries, so no test can touch the live database or a real player.
@@ -34,7 +35,7 @@ const [part, parts] = (opt.part || '1/1').split('/').map(Number); list = list.fi
 const jobs = [], wants = k => !opt.only || opt.only === k, sizeOk = z => !opt.size || opt.size === z;
 for (const g of list) {
   const s = specs[g];
-  if (opt.prove) { for (const b of s.breaks || []) jobs.push({ g, kind: 'prove', name: b.name, brk: b, size: b.size || 'computer' }); continue; }
+  if (opt.prove) { for (const b of s.breaks || []) if (opt.prove === true || b.name.includes(opt.prove)) jobs.push({ g, kind: 'prove', name: b.name, brk: b, size: b.size || 'computer' }); continue; }
   if (wants('shared') && s.play && !opt.rule) for (const z of s.sizes || ['computer', 'phone']) if (sizeOk(z)) jobs.push({ g, kind: 'shared', name: 'shared', size: z });
   if (wants('online') && s.online && !opt.rule) for (const z of s.online.sizes || ['computer']) if (sizeOk(z)) jobs.push({ g, kind: 'online', name: 'online', size: z });
   if (wants('rules')) for (const [n, r] of Object.entries(s.rules || {})) if (!opt.rule || n === opt.rule) for (const z of r.sizes || [r.size || 'computer']) if (sizeOk(z)) jobs.push({ g, kind: 'rules', name: n, size: z });
@@ -44,7 +45,7 @@ if (!jobs.length) { console.log('Nothing to test.'); if (none.length) console.lo
 
 const testOf = (s, name) => (name === 'shared' ? sharedTest : name === 'online' ? onlineTest : typeof s.rules[name] === 'function' ? s.rules[name] : s.rules[name].test);
 async function once(browser, site, j, name) {
-  const s = specs[j.g], t = new Play(j.g, j.size, s.rules && s.rules[name] ? { ...s, ...(s.rules[name].spec || {}) } : s), limit = (s.limit || 120) * 1000; let timer;
+  const s = specs[j.g], t = new Play(j.g, j.size, s.rules && s.rules[name] ? { ...s, ...(s.rules[name].spec || {}) } : s), limit = (s.limit || 120) * 1000 * Math.min(5, Math.max(1, os.loadavg()[0] / os.cpus().length)); let timer;   // (only against hanging: longer on a busy machine)
   try {
     await Promise.race([(async () => { await t.open(browser, site); await testOf(s, name)(t, browser, site); })(), new Promise((_, no) => { timer = setTimeout(() => no(new Error(`took more than ${limit / 1000} s`)), limit); })]);
   } catch (e) { if (!(e instanceof Stop)) t.bad('stopped: ' + String(e.message || e).split('\n').slice(0, 3).join(' ').slice(0, 300)); }

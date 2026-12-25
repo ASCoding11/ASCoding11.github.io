@@ -31,6 +31,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'unlock runners early and buy trails.': 'desbloquean corredores antes y compran estelas.', 'Keys': 'Teclas',
   ": A / D or the arrow keys sidestep, Space, W or the up arrow jumps, S, the down arrow or Shift is Spool's bridge, R restarts, Esc pauses. Change them under Controls.":
     ': A / D o las flechas para esquivar; Espacio, W o la flecha arriba para saltar; S, la flecha abajo o Shift para el puente de Spool; R reinicia y Esc pausa. Cámbialas en Controles.',
+  ': the left stick or the D-pad sidesteps,': ': la palanca izquierda o la cruceta esquivan,', 'or': 'o', 'jumps,': 'salta,', 'is Spool’s bridge,': 'es el puente de Spool,', 'restarts and': 'reinicia y', 'pauses.': 'pausa.',
   ": the arrow buttons (or the two halves of the screen, in Settings) sidestep, the green button jumps (hold it for a bigger jump), the blue button is Spool's bridge, and the top-left button pauses.":
     ': los botones de flecha (o las dos mitades de la pantalla, en Configuración) esquivan, el botón verde salta (mantenlo para un salto más grande), el azul es el puente de Spool y el de arriba a la izquierda pausa.',
   'Clear a level to open the ones it leads to. Each zone teaches one thing; the path splits, and dashed side tunnels are harder and each frees a runner.':
