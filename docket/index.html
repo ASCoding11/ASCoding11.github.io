@@ -147,6 +147,7 @@ button.chip{cursor:pointer;min-height:32px}
 .hours td:first-child{font-weight:600;white-space:nowrap}
 .hours input[type=time]{min-width:0;padding:6px}
 .hours input[type=number]{width:70px}
+.hours .nextday:not([hidden]){display:block;font-size:12px;color:var(--ink-2);padding-left:6px}
 .hours tr.off td:not(:first-child):not(:nth-child(2)){opacity:.35}
 @media (max-width:520px){.hours input[type=time],.hours input[type=number]{padding:4px}.hours td{padding:4px 3px}.hours th{padding:0 3px 6px;font-size:11px;letter-spacing:0}.hours input[type=number]{width:46px;-moz-appearance:textfield;appearance:textfield}.hours input[type=time]{width:84px;text-align:center}.hours input[type=time]::-webkit-calendar-picker-indicator{display:none}}
 
@@ -383,8 +384,8 @@ button.chip{cursor:pointer;min-height:32px}
         </div>
 
         <div class="pane" data-pane="paste">
-          <h3>Paste your Canvas assignments page</h3>
-          <p>Open a course's <b>Assignments</b> page (or your To Do list), select all with Ctrl+A or ⌘+A, copy, and paste it here. Docket finds the titles, due dates and points.</p>
+          <h3>Paste your Canvas page or your own list</h3>
+          <p>Open a course's <b>Assignments</b> page (or your To Do list), select all with Ctrl+A or ⌘+A, copy, and paste it here. Docket finds the titles, due dates and points. Your own list works too, one per line: “Math p. 112 due Friday”.</p>
           <label class="f">Pasted text<textarea id="pasteBox" placeholder="Essay 2: Rhetorical Analysis&#10;Due Oct 8 at 11:59pm | -/100 pts&#10;Problem Set 4.2&#10;Due Oct 9 at 8am | -/20 pts"></textarea></label>
           <div class="row" style="margin-top:10px">
             <label class="f">Class (optional)<input type="text" id="pasteCourse" list="courseList" placeholder="e.g. AP Calculus BC"></label>
@@ -920,16 +921,91 @@ function findDate(line, now){
   if (h != null) { hour = +h % 12 + (/p/i.test(ap || '') ? 12 : 0); if (!ap && +h <= 12 && +h >= 1) hour = +h < 7 ? +h + 12 : +h; min = +(mi || 0); }
   let t = new Date(year, mo, d, hour, min).getTime();
   if (!y) { if (t < now - 120 * DAY) t = new Date(year + 1, mo, d, hour, min).getTime(); else if (t > now + 300 * DAY) t = new Date(year - 1, mo, d, hour, min).getTime(); }
-  return {t, index:m.index, text:m[0]};
+  return {t, index:m.index, text:m[0], timed:h != null};
 }
-const META = /^(due|available|not available|closed|until|points?|pts|score|submitted|missing|late|graded|excused|upcoming|overdue|past|undated|show by|assignments?|modules?|quiz(zes)?|discussions?|pages?|files?|grades?|home|announcements?|syllabus|people|to do|coming up|view calendar|search for assignment|show all|collapse|expand|published|unpublished|no due date|-\/|\d+\s*\/\s*\d+|\d+(\.\d+)?\s*(pts|points))\b/i;
+// A day in words: "tomorrow", "Friday", "next Mon". The last one in the line counts, so "Friday Night Lights essay due Tuesday" is due Tuesday.
+const DAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+const REL_RE = /\b(?:(this|next)\s+)?(today|tonight|tom+or+ow|tmrw|tmr|sun(?:day)?|mon(?:day)?|tue(?:s(?:day)?)?|wed(?:s|nesday)?|thu(?:rs?(?:day)?)?|fri(?:day)?|sat(?:urday)?)\b/gi;
+const TIME_RE = /(?:\b(?:at|by)\s*|@\s*)?\b(?:(\d{1,2})(?::(\d{2}))?\s*([ap])\.?\s?m\b\.?|(noon|midnight)\b)|(?:\b(?:at|by)\s*|@\s*)(\d{1,2}):(\d{2})\b/i;
+function findTime(line){
+  const m = TIME_RE.exec(line); if (!m) return null;
+  let h, mi = +(m[2] || m[6] || 0);
+  if (m[4]) { const mid = /^mid/i.test(m[4]); h = mid ? 23 : 12; mi = mid ? 59 : 0; }
+  else if (m[3]) h = +m[1] % 12 + (/p/i.test(m[3]) ? 12 : 0);
+  else h = +m[5] < 7 ? +m[5] + 12 : +m[5];
+  return h > 23 || mi > 59 ? null : {h, mi, text:m[0]};
+}
+function findDay(line, now){
+  let m = null;
+  for (const x of line.matchAll(REL_RE)) {
+    if (/^(sat|sun)$/i.test(x[2]) && (x[2] === 'SAT' || !x[1] && !/\b(due|by|on)\s+$/i.test(line.slice(0, x.index)))) continue;   // the SAT, The Sun Also Rises
+    m = x;
+  }
+  if (!m) return null;
+  const w = m[2].toLowerCase(), base = new Date(now), today = base.getDay();
+  let n = /^to(day|night)$/.test(w) ? 0 : 1;
+  if (!/^t(o|m)/.test(w)) {
+    const want = DAYS.indexOf(w.slice(0, 3));
+    n = (want - today + 7) % 7 || 7;
+    if (/next/i.test(m[1] || '')) n = (want + 6) % 7 - (today + 6) % 7 + 7;   // that day in the week after this one, weeks starting Monday
+  }
+  const tm = findTime(line.slice(0, m.index) + ' ' + line.slice(m.index + m[0].length));
+  return {t:new Date(base.getFullYear(), base.getMonth(), base.getDate() + n, tm ? tm.h : 23, tm ? tm.mi : 59).getTime(), index:m.index, text:m[0], timed:!!tm, word:true};
+}
+// The day a line is due: a calendar date after "due", then a day in words after "due", then either one anywhere in the line.
+function findWhen(line, now){
+  const di = line.search(/\bdue\b/i), part = di >= 0 ? line.slice(di) : '';
+  let d = part && (findDate(part, now) || findDay(part, now));
+  if (d) return {...d, index:d.index + di, after:di};
+  d = findDate(line, now) || findDay(line, now);
+  return d && {...d, after:-1};
+}
+const META = /^(due|available|not available|closed|until|points?|pts|score|submitted|missing|late|graded|excused|upcoming|overdue|past|undated|show by|(assignments?|modules?|quiz(zes)?|discussions?|pages?|files?|grades?|home|announcements?|syllabus|people)(?=\s*(\(\d+\)|:)?\s*$)|to do|coming up|view calendar|search for assignment|show all|collapse|expand|published|unpublished|no due date|-\/|\d+\s*\/\s*\d+|\d+(\.\d+)?\s*(pts|points))\b/i;
+// A student's own list: one piece of work per line with its day in it ("Math p. 112 due Friday"), or a day with the work under it.
+// Returns null when the text looks like a page copied from Canvas or Classroom, where the title and the date are on separate lines.
+const PAGE_LINE = /\||^(not )?available\b|^closed\b|^until\b|^posted\b|^(score|points|pts)\b|^(submitted|graded|missing|late)$|^[-–]?\s*\/?\s*\d+(\.\d+)?\s*(\/\s*\d+\s*)?(pts|points)\b|^due:?\s*\d{1,2}(:\d{2})?\s*[ap]\.?m/i;
+function parseOwnList(lines, now, ptsOf){
+  if (lines.some(L => PAGE_LINE.test(L))) return null;
+  const tidy = s => s.replace(/^(?:[•·▪◦●○☐□✓*\-–—]+\s*|\[[ x]?\]\s*|\d{1,2}[.)]\s+)+/i, '').replace(/^(turn in|submit|complete)\s+/i, '').replace(/[\s,;:•·\-–—]+$/, '').trim();
+  const titleOf = (L, d) => {
+    if (d.after > 0) {
+      const b = L.slice(0, d.after).replace(/\s+(is|are)\s*$/i, '').replace(/[|•·,\-–—:(\s]+$/, '');
+      if (b.length >= 3 && !META.test(b) && !findDate(b, now)) return tidy(b);
+    }
+    let s = L.slice(0, d.index) + '\x01' + L.slice(d.index + d.text.length);
+    if (!d.word) s = s.replace(/\b(sun|mon|tue|wed|thu|fri|sat)[a-z]*\.?,?\s*\x01|\x01,?\s*\(?(sun|mon|tue|wed|thu|fri|sat)[a-z]*\b\)?/i, '\x01');
+    const tm = findTime(s); if (tm) s = s.replace(tm.text, '\x01');
+    s = s.replace(/[-–]?\s*\/?\s*\(?\b\d+(\.\d+)?\s*(pts|points)\b( possible)?\)?/i, '\x01').replace(/\bdue\b/gi, '\x01');
+    for (let k = 0; k < 4; k++) s = s.replace(/(?:\b(?:by|on|at|for|before|is|are)\b|@)[\s:,]*\x01/gi, '\x01').replace(/\x01[\s:,]*\b(?:by|on|at)\b(?=[\s:,]*(\x01|$))/gi, '\x01').replace(/\(\s*\x01[\s\x01]*\)/g, '\x01');
+    return tidy(s.replace(/[\s,;:•·\-–—]*\x01[\s,;:•·\-–—\x01]*/g, ' ').replace(/\s+/g, ' ').trim());
+  };
+  const rows = lines.map(L => { const d = findWhen(L, now); if (!d) return {L}; const title = titleOf(L, d); return {L, d, title:/[^\W\d_]{2}/.test(title) || /[^\x00-\x7f]{2}/.test(title) ? title : ''}; });
+  if (!rows.some(r => r.d) || !(rows[0].d && !rows[0].title) && rows.some(r => r.d && !r.title)) return null;
+  const res = [], skipped = []; let head = null;
+  const add = (title, L, d) => {
+    let due = d.t; const tm = !d.timed && findTime(L);
+    if (tm) { const x = new Date(due); x.setHours(tm.h, tm.mi, 0, 0); due = x.getTime(); }
+    if (!res.some(r => r.title === title && Math.abs(r.due - due) < DAY)) res.push({title, course:'', due, pts:ptsOf(L)});
+  };
+  rows.forEach(r => {
+    if (r.d && r.title) add(r.title, r.L, r.d);
+    else if (r.d) head = r.d;
+    else if (!/[^\W\d_]{2}|[^\x00-\x7f]{2}/.test(r.L) || /:$/.test(r.L) || /^(my\s+)?(homework|hw|to[- ]?do|assignments|tasks|this week)(\s+list)?$/i.test(r.L)) return;
+    else if (head) add(tidy(r.L), r.L, head);
+    else skipped.push(tidy(r.L));
+  });
+  res.skipped = skipped;
+  return res.length ? res : null;
+}
 function parsePaste(text, now){
   const lines = text.split(/\n/).map(l => l.replace(/[​ ]/g, ' ').trim()).filter(Boolean);
   const res = [], prev = [];
   const ptsOf = s => { const m = /(\d+(?:\.\d+)?)\s*(?:pts|points)\b/i.exec(s || ''); return m ? +m[1] : 0; };
   const clean = s => s.replace(/^(turn in|submit|complete)\s+/i, '').replace(/^[•·\-–*\d.)\s]+(?=[A-Za-z])/, '').trim();
+  const own = parseOwnList(lines, now, ptsOf);
+  if (own) return own;
   for (let i = 0; i < lines.length; i++) {
-    const L = lines[i], di = L.search(/\bdue\b/i), d = (di >= 0 && findDate(L.slice(di), now)) || findDate(L, now);
+    const L = lines[i], di = L.search(/\bdue\b/i), d = di >= 0 ? findWhen(L, now) : findDate(L, now);
     if (d && (/\bdue\b/i.test(L) || /\b(pts|points)\b/i.test(L) || /^[\s(]*(\w+day,?\s+)?(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)/i.test(L))) {
       const dueIdx = di;
       let before = (dueIdx > 0 ? L.slice(0, dueIdx) : L.slice(0, d.index)).replace(/[|•·,\-–:]+\s*$/, '').trim();
@@ -943,7 +1019,7 @@ function parsePaste(text, now){
       title = clean(title);
       if (title && !res.some(r => r.title === title && Math.abs(r.due - d.t) < DAY)) res.push({title, course, due:d.t, pts:ptsOf(L) || ptsOf(lines[i + 1])});
       prev.length = 0;
-    } else if (!d && !META.test(L) && L.length >= 3 && L.length <= 160 && !/^[\d\s./-]+$/.test(L)) {
+    } else if (!d && !META.test(L) && !/^posted\b/i.test(L) && L.length >= 3 && L.length <= 160 && !/^[\d\s./-]+$/.test(L)) {
       prev.push(L); if (prev.length > 3) prev.shift();
     }
   }
@@ -1322,7 +1398,7 @@ function renderLists(){
   const st = S.settings;
   $('#hoursTbl').innerHTML = `<tr><th>Day</th><th>On</th><th>From</th><th>Until</th><th>Max h</th></tr>` + [1, 2, 3, 4, 5, 6, 0].map(i => {
     const d = st.days[i];
-    return `<tr class="${d.on ? '' : 'off'}"><td>${DOW[i]}</td><td><input type="checkbox" ${d.on ? 'checked' : ''} data-act="dayOn" data-i="${i}" aria-label="Study on ${DOW[i]}" style="width:20px;height:20px"></td><td><input type="time" value="${esc(d.start)}" data-act="dayStart" data-i="${i}" aria-label="${DOW[i]} start"></td><td><input type="time" value="${esc(d.end)}" data-act="dayEnd" data-i="${i}" aria-label="${DOW[i]} end"></td><td><input type="number" min="0.5" max="12" step="0.5" inputmode="decimal" value="${+d.max || 0}" data-act="dayMax" data-i="${i}" aria-label="${DOW[i]} max hours"></td></tr>`;
+    return `<tr class="${d.on ? '' : 'off'}"><td>${DOW[i]}</td><td><input type="checkbox" ${d.on ? 'checked' : ''} data-act="dayOn" data-i="${i}" aria-label="Study on ${DOW[i]}" style="width:20px;height:20px"></td><td><input type="time" value="${esc(d.start)}" data-act="dayStart" data-i="${i}" aria-label="${DOW[i]} start"></td><td><input type="time" value="${esc(d.end)}" data-act="dayEnd" data-i="${i}" aria-label="${DOW[i]} end" aria-describedby="nx${i}"><small class="nextday" id="nx${i}"${d.end <= d.start ? '' : ' hidden'}>the next day</small></td><td><input type="number" min="0.5" max="12" step="0.5" inputmode="decimal" value="${+d.max || 0}" data-act="dayMax" data-i="${i}" aria-label="${DOW[i]} max hours"></td></tr>`;
   }).join('');
   $('#setSession').value = st.session; $('#setBreak').value = st.brk; $('#setBuffer').value = st.buffer; $('#setHorizon').value = st.horizon;
 }
@@ -1439,6 +1515,7 @@ let typing = null;
 function soon(){ clearTimeout(redrawT); redrawT = setTimeout(render, 250); }
 document.addEventListener('focusout', ev => { if (typing && ev.target === typing) { typing = null; soon(); } });
 document.addEventListener('keydown', ev => { if (ev.key === 'Enter' && typing && ev.target === typing) typing.blur(); });
+function nextDay(i){ const d = S.settings.days[i]; $('#nx' + i).hidden = d.end > d.start; }   // straight away: the table itself isn't redrawn while the cursor is in it
 function commitFrom(el){
   save();
   setTimeout(() => {   // while the cursor hops from hours to minutes nothing has focus for a moment, so look once it has settled
@@ -1462,8 +1539,8 @@ document.addEventListener('change', ev => {
     case 'alias': S.courses[b.dataset.c].alias = b.value.trim(); commit(); break;
     case 'calOn': { const c = S.calendars.find(x => x.id === b.dataset.id); if (c) { c.on = b.checked; commit(); } break; }
     case 'dayOn': st.days[i].on = b.checked; commit(); break;
-    case 'dayStart': if (b.value) { st.days[i].start = b.value; commitFrom(b); } break;
-    case 'dayEnd': if (b.value) { st.days[i].end = b.value; commitFrom(b); } break;
+    case 'dayStart': if (b.value) { st.days[i].start = b.value; nextDay(i); commitFrom(b); } break;
+    case 'dayEnd': if (b.value) { st.days[i].end = b.value; nextDay(i); commitFrom(b); } break;
     case 'dayMax': st.days[i].max = clamp(+b.value || 1, 0.5, 12); commitFrom(b); break;
   }
 });
@@ -1512,7 +1589,8 @@ $('#actForm').addEventListener('submit', e => {
   if (!date && !actDays.length) { toast('Pick the days it repeats, or a single date.'); return; }
   const v = {name, days:date ? [] : actDays.slice().sort(), date:date || '', start:s, end:en}, old = editAct && S.activities.find(x => x.id === editAct);
   if (old) Object.assign(old, v); else S.activities.push(Object.assign({id:'a' + uid()}, v));
-  actReset(); commit(); toast(old ? `Saved ${name}.` : `Added ${name}. Docket won't plan study time over it.`);
+  actReset(); commit(); const nd = en <= s ? ` It ends before it starts, so it runs until ${fmtTime(atTime(Date.now(), en))} the next day. If that's wrong, press Edit.` : '';
+  toast(old ? `Saved ${name}.${nd}` : `Added ${name}.${nd || " Docket won't plan study time over it."}`);
 });
 
 // manual task
@@ -1528,7 +1606,7 @@ $('#manForm').addEventListener('submit', e => {
   $('#manTitle').value = '';
   commit();
   const tk = P.tasks.find(x => x.t.title === title && x.chunks.length);
-  toast(`Added "${title}".` + (tk ? ` First session: ${fmtDay(tk.chunks[0].s)} at ${fmtTime(tk.chunks[0].s)}.` : ''));
+  toast(`Added "${title}".` + (due <= Date.now() ? ` It was due ${fmtDay(due)}, so it counts as overdue. If that's wrong, change the date on the task.` : '') + (tk ? ` First session: ${fmtDay(tk.chunks[0].s)} at ${fmtTime(tk.chunks[0].s)}.` : ''));
 });
 
 // paste
@@ -1538,12 +1616,17 @@ $('#pasteGo').addEventListener('click', () => {
   window.__paste = items;
   const P2 = $('#pastePreview');
   if (!txt.trim()) { P2.innerHTML = '<div class="msg warn">Paste something first.</div>'; return; }
-  if (!items.length) { P2.innerHTML = '<div class="msg warn">I couldn\'t find any due dates in that text. Make sure it includes lines like "Due Oct 8 at 11:59pm", or add the work in the Add a task tab.</div>'; return; }
+  if (!items.length) { P2.innerHTML = '<div class="msg warn">I couldn\'t find any due dates in that text. Make sure it includes lines like "Due Oct 8 at 11:59pm" or "Math p. 112 due Friday", or add the work in the Add a task tab.</div>'; return; }
   const nowT = Date.now(), old = items.filter(x => x.due < nowT).length;   // already due: listed, but left unticked
-  P2.innerHTML = `${old ? `<div class="msg">${old === items.length ? 'These are all' : old + (old === 1 ? ' is' : ' are')} already past due, so ${old === 1 ? 'it starts' : 'they start'} unticked. Tick any you still need to do.</div>` : ''}<ul class="list">${items.map((x, i) => `<li><input type="checkbox" id="pp${i}" ${x.due < nowT ? '' : 'checked'} style="width:20px;height:20px;flex:0 0 auto"><label class="grow" for="pp${i}">${esc(x.title)}<small>${x.course ? esc(x.course) + ' · ' : ''}Due ${esc(fmtDay(x.due))} ${esc(fmtTime(x.due))}${x.pts ? ' · ' + x.pts + ' pts' : ''}</small></label></li>`).join('')}</ul>
+  P2.innerHTML = `${old ? `<div class="msg">${old === items.length ? 'These are all' : old + (old === 1 ? ' is' : ' are')} already past due, so ${old === 1 ? 'it starts' : 'they start'} unticked. Tick any you still need to do.</div>` : ''}${skippedNote(items.skipped)}<ul class="list">${items.map((x, i) => `<li><input type="checkbox" id="pp${i}" ${x.due < nowT ? '' : 'checked'} style="width:20px;height:20px;flex:0 0 auto"><label class="grow" for="pp${i}">${esc(x.title)}<small>${x.course ? esc(x.course) + ' · ' : ''}Due ${esc(fmtDay(x.due))} ${esc(fmtTime(x.due))}${x.pts ? ' · ' + x.pts + ' pts' : ''}</small></label></li>`).join('')}</ul>
     <div class="actions" style="margin-top:12px"><button class="btn primary" type="button" data-act="pasteAdd" id="pasteAdd">Add to my plan</button></div>`;
   pasteCount();
 });
+function skippedNote(list){   // lines of a student's own list with no day in them: named, never dropped without a word
+  if (!list || !list.length) return '';
+  const one = list.length === 1, shown = list.slice(0, 6).map(t => '“' + esc(t.length > 60 ? t.slice(0, 58) + '…' : t) + '”').join(', ');
+  return `<div class="msg warn">No date in ${one ? 'this line' : 'these ' + list.length + ' lines'}, so ${one ? 'it isn\'t' : 'they aren\'t'} in the list below: ${shown}${list.length > 6 ? ' and ' + (list.length - 6) + ' more' : ''}. Add a day, like “due Friday”, and press Find assignments again.</div>`;
+}
 function pasteCount(){ const b = $('#pasteAdd'); if (!b) return; const n = $$('#pastePreview input:checked').length; b.textContent = n ? `Add ${n} to my plan` : 'Add to my plan'; b.disabled = !n; }
 
 // calendar files

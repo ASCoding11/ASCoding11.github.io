@@ -117,6 +117,18 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.26', title: 'Spire: calmer with reduced motion', kind: 'fix',
+     tags: ['Spire'], items: [
+      'If your device is set to reduce motion, the speed lines are gone and the view no longer stretches when you move fast.']},
+    {date: '2026-12-25', version: '2.233.25', title: 'Leaderboards all in Spanish', kind: 'fix',
+     tags: ['Leaderboards'], items: [
+      'Leaderboards now read fully in Spanish: board names, units like races and wins, and the Top Cracker and Slipstream ace lines.',
+      'Game and track names stay as they are.']},
+    {date: '2026-12-25', version: '2.233.24', title: 'The Docket reads your own homework list', kind: 'fix',
+     tags: ['Docket'], items: [
+      'Type or paste your own homework list in the Docket, one per line, like “Math p. 112 due Friday”, and it finds the dates.',
+      'It reads today, tomorrow, weekday names and dates like 1/12 at 11:59pm.',
+      'A line with no date is pointed out instead of going missing.']},
     {date: '2026-12-25', version: '2.233.23', title: 'Rampline: calmer with reduced motion', kind: 'fix',
      tags: ['Rampline'], items: [
       'If your device is set to reduce motion, Speed effects now start switched off and the finish flash is gone.',
