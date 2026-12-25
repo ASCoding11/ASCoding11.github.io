@@ -6,8 +6,8 @@ Controllers, and keys that never stick, for the Back Room games. A game opts in:
 calls `Controls.pad({...})` (the comment at the top of the file lists every option) and `Controls.letGo(fn)`. Keys and mouse buttons the
 player can change stay in [keybinds.js](keybinds.md). Nothing is saved and nothing goes to Firebase.
 
-**Games that use it** (one pull request each, since December 2026): Shell Crackers, Blockstorm, Backrooms 1v1, Sky Duel, Bed Battles, Tumble Trials, Updraft, Turbo Trail, Spire, Props vs Hunters, Escapade, Slipstream, Sumo Duel, Tank Duel.
-Games with their own older controller code: Boostball, Smash Dudes, Fastbreak, Rimshot, Lokop, Blitzline, Glidepuck, Sandspike, Putt Putt, Golf Tour, Pitchside.
+**Games that use it** (one pull request each, since December 2026): Shell Crackers, Blockstorm, Backrooms 1v1, Sky Duel, Bed Battles, Tumble Trials, Updraft, Turbo Trail, Spire, Props vs Hunters, Escapade, Slipstream, Sumo Duel, Tank Duel, Smash Dudes.
+Games with their own older controller code: Boostball, Fastbreak, Rimshot, Lokop, Blitzline, Glidepuck, Sandspike, Putt Putt, Golf Tour, Pitchside.
 
 **Controllers.** `playing()` decides what the controller does: play the game, or move through the menu.
 
@@ -16,10 +16,12 @@ Games with their own older controller code: Boostball, Smash Dudes, Fastbreak, R
 - `PAD.poll()` belongs at the top of the game's frame, before its step: a press then counts in that very frame. Without it the shared loop reads
   the controller after the game has drawn, one frame late.
 - Menus: every button that can be seen and is on top can be reached with the D-pad or the left stick. A presses it, B goes back to the game from a pause menu, or else sends Esc (or runs `back`),
-  left and right set a slider or a list, the right stick scrolls. The first press after picking the controller up only shows where you are.
+  left and right set a slider or a list, the right stick scrolls, and so do up and down in a long text. A menu that draws itself again keeps your place. The first press after picking the controller up only shows where you are.
 - `PAD.on` is true while the controller is what the player is using. A key, a click or a finger ends that. A game that waits for the mouse to be
   caught (pointer lock) has to let `PAD.on` through as it does for touch: a browser never catches the mouse for a controller.
 - A trigger as a slider: `PAD.value('rt')` is 0 to 1 (Slipstream's throttle).
+- Buttons that change with the moment (Blitzline's A snaps, throws, stiff-arms or switches): leave `buttons` out, read `PAD.me` after `PAD.poll()`
+  (sticks, `is` held, `hit` pressed, `up` let go; null unless the controller is playing), and give the words for the list in `words`.
 - Two players at one screen: give `players: () => 2` (or 1 while one plays alone) and read `PAD.seat[0]` and `PAD.seat[1]` after `PAD.poll()`: the
   stick, what is held (`is`), what was just pressed (`hit`) and `name(btn)` for that player's own controller. Pulling out either one pauses.
 - Unplugging it, or an empty battery, calls the game's `pause`, but only if the controller was what the player was using.
