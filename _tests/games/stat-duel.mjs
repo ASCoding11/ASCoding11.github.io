@@ -1,5 +1,5 @@
 // Stat Duel: has the second player a higher or a lower number? Ten calls a day, one miss ends it
-import { football, mode, overOnPhone, DAY } from './_football.mjs';
+import { football, mode, overOnPhone, DAY, NIGHT, midnight, nightBreak } from './_football.mjs';
 import { fourInARow, WON, LOST, counted, notCounted } from './_daily.mjs';
 const call = async (t, right) => { const up = await t.eval(() => { const s = __game.S.steps[__game.S.at]; return FBK.PL[s.b][s.s] > FBK.PL[s.a][s.s]; }); await t.press(`[data-hl=${up === right ? 'h' : 'l'}]`); await t.run(1400); };
 const calls = async (t, n) => { for (let i = 0; i < n; i++) { t.need(await t.eval(() => !__game.S.done), `the run ended after ${i} right calls`); await call(t, true); } };
@@ -14,6 +14,7 @@ export default {
   saves: ['stat-duel:day:' + DAY, 'stat-duel:unl'],
 
   rules: {
+    [NIGHT]: midnight('stat-duel', t => calls(t, 1), t => calls(t, 9)),
     'ten right calls are a perfect run': { spec: fourInARow('stat-duel'), test: async t => {
       await calls(t, 10); t.same([await t.text('#res .lbl'), await t.text('#res .big')], ['Perfect run', '10 / 10 right'], 'the words at the end'); await counted(t, 'stat-duel', { ...WON, score: 10, tries: 10, dist: { 10: 1 } }, () => __game.S.done && !document.querySelector('#res').hidden);
     } },
@@ -30,6 +31,7 @@ export default {
     'everything can be reached on a phone when it is over': overOnPhone(t => call(t, false)),
   },
   breaks: [
+    nightBreak,
     { name: 'the last call lands in the other run', find: 'if(settle)settle();', put: '', test: SWITCH },
     { name: 'lower counts as higher', find: "(hl==='h'?b>a:b<a)", put: 'b>a', test: 'ten right calls are a perfect run' },
     { name: 'a wrong call does not end the run', find: "if(!ok){S.done=true}\n    else if(mode==='daily')", put: "if(mode==='daily')", test: 'a wrong call ends the run, and four right are no win' },
