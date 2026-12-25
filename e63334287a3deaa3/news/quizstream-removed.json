@@ -1,0 +1,17 @@
+{
+  "kind": "fix",
+  "title": "Quizstream has left the Back Room",
+  "tags": [
+    "Quizstream"
+  ],
+  "items": [
+    "Quizstream, the class quiz version of Slipstream, is gone from the site, and its class codes no longer open.",
+    "Slipstream itself is just as it was."
+  ],
+  "es": {
+    "Quizstream has left the Back Room": "Quizstream ya no está en la Back Room",
+    "Quizstream": "Quizstream",
+    "Quizstream, the class quiz version of Slipstream, is gone from the site, and its class codes no longer open.": "Quizstream, la versión de Slipstream con preguntas para clase, ya no está en el sitio y sus códigos de clase ya no se abren.",
+    "Slipstream itself is just as it was.": "Slipstream sigue igual que siempre."
+  }
+}

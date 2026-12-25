@@ -178,7 +178,6 @@
     { k: 'gt', n: 'Golf Tour', d: 'fairwild', max: 8, nk: 'fairwild:name', ids: { name: 'name', room: 'room', join: 'onGo' } },
     // Games whose rooms get their code from the host's screen: everyone opens the game, one of you hosts and shares
     // the code (Party chat). host: 1, so the panel says so.
-    { k: 'qz', n: 'Quizstream', d: 'quizstream', solo: 1, host: 1 },
     { k: 'tv', n: 'Trivium', d: 'trivium', solo: 1, host: 1 },
     // Games with no online rooms: Play together opens the game for everyone, each playing their own (solo: 1). Their
     // keys only name them here (never a room prefix), so they stay clear of the two-letter prefixes above.

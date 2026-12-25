@@ -98,3 +98,12 @@ buying again.
   hits and walking are in `MOBT` there and have nothing to do with the shapes. `HOLD` in `index.html` says where
   each kind of item is gripped, `poseHand()` moves the hand, and `updateShades()` draws the round pixel shadows, cut
   at block edges, in one mesh.
+
+## Deleted, not archived
+
+**Quizstream** (`quizstream/`, the class quiz version of Slipstream) was deleted on 25 Dec 2026, at Arjun's request: its
+folder, card, phone row, address (`/quizstream`), Party row, shop items and notes are gone, and it is not in the Archive or
+the "Ask for a game back" menu. Its What's new entries stay as text (`GONE` in `news.js`). Its room prefix `qz-` stays in the invite
+routing (`index.html`, `PREFIX` in `m/index.html`) and must not be used again: without it an old class link would open
+Rumble Karts. Question sets already shared are still in the database (`rooms/qz-<code>`) and in their makers' browsers
+(`quizstream:` keys); nothing reads them. To bring it back, revert the pull request that deleted it.
