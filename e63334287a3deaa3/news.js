@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.76', title: 'Showdown: one hand is one hand', kind: 'fix',
+     tags: ['Showdown'], items: [
+      'After your first practice hand, the menu now says "1 hand played" instead of "1 hands played".']},
     {date: '2026-12-25', version: '2.233.75', title: 'Puffer Party: How to play stops the fuse', kind: 'fix',
      tags: ['Puffer Party'], items: [
       'Playing the bots on your own? Open How to play in the middle of a turn and the fuse waits. Close it and you have just as much time left as before.']},
