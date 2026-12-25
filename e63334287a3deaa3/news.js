@@ -117,6 +117,28 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.210.2', title: 'Solo games wait for you', kind: 'fix',
+     tags: ['Phones'], items: [
+      'Take a call or answer a text mid-game: 17 games now open their pause menu when you leave the app, so you pick up right where you were.',
+      'Match clocks stop too. Before, a few minutes away from Boostball, Shell Crackers, Sky Duel, Rumble Karts or Chromaflage practice could end the match.',
+      'Pausing Shell Crackers practice or a solo Sky Duel match now really stops the clock.',
+      'Online matches carry on as before.']},
+    {date: '2026-12-24', version: '2.210.1', title: 'Tower Defense: a bigger island on sideways phones', kind: 'fix',
+     tags: ['Tower Defense'], items: [
+      'The card about the tower you picked no longer covers the tiles you build on.',
+      'On small phones the island is about twice as big, so its tiles are easier to tap.']},
+    {date: '2026-12-24', version: '2.210', title: 'Rimshot: the menus by controller too', kind: 'feature',
+     tags: ['Rimshot'], items: [
+      'The tips and How to play name the buttons on your own Xbox, PlayStation or Nintendo controller',
+      'The menus work with a controller too, and unplugging it pauses',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.209', title: 'Glidepuck: the menus by controller too', kind: 'feature',
+     tags: ['Glidepuck'], items: [
+      'On phones with a notch, the score no longer covers the top of the table, and the table stays clear of the home bar',
+      'The menus work with a controller too, and unplugging it pauses',
+      'The pause menu names the buttons on your own Xbox, PlayStation or Nintendo controller',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
     {date: '2026-12-24', version: '2.208', title: 'Fastbreak: the menus by controller too', kind: 'feature',
      tags: ['Fastbreak'], items: [
       'The tips, How to play and the buttons over your teammates show what is printed on your own Xbox, PlayStation or Nintendo controller',

@@ -64,6 +64,18 @@ new player's first tips cover nothing, that the logbook can be read to its end w
 computer (the mouse is locked, so its buttons can't be clicked), and that forward held from climbing a tree doesn't
 walk you off the top.
 
+**Leaving the page (24 December 2026).** A solo match pauses when the page is hidden (a call, another app) and when the
+phone takes the graphics away; every finger is dropped with it (`UI.dropTouch`), as iPhones never say they lifted, and he
+used to walk on by himself. Online it goes on without you, as before. The graphics given back, the picture carries on
+(`webglcontextrestored`, `G.applyQuality`); not back after six seconds of looking at the page, `#glost` offers a Reload.
+`phone-check.js away`. The sound comes back from an iPhone's `interrupted` as well as from `suspended`.
+
+**A phone upright with little height** (the browser's bars up; the smallest is 320 by 460): the arrows stand beside the
+belt, not in its column, under 545 px the belt is two by two and the other buttons three in a row, and the big words fit
+between Duck and Jump. The map's words are drawn as much bigger as the map is shown smaller, never under about 10 px,
+and a landmark's name that would lie across another is left out. The Pack button's own tap no longer picks up whatever
+slot opens under the finger. `phone-check.js short`.
+
 **Music** (`S.score` in `js/sfx.js`, notes made in code, its own slider: `music` in the settings): calm with rests,
 tightening over the last half minute before the fog moves and while it does, a short tune for a win, none on the
 menu (`phone-check.js music` measures it).

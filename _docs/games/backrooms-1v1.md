@@ -30,6 +30,9 @@ for 10 s (a closed tab removes its node at once). A team with nobody left in the
 anyone. Players who join mid-match wait in the lobby or watch until the next one, and dead players watch a living
 teammate (click, or tap Next on a touch screen, for the next one).
 
+**Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
+a game. Online play never pauses.
+
 **Find tags:** once a round's fight has run for 1 minute 30 seconds (`FIND_AT`), every 15 seconds (`FIND_EVERY`) a
 name tag shows over every living player for 2 seconds (`FIND_SHOW`), through walls, with how far away they are, so
 players who can't find each other can; it pops in white, holds in the team colour and blinks out (a plain fade with

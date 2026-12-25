@@ -1790,6 +1790,8 @@ function endMatch(){
 }
 // "3 kills · 1 death · K/D 3.00"
 function kdLine(k,d){return TX('{k} kill'+(k===1?'':'s')+' · {d} death'+(d===1?'':'s')+' · K/D {r}',{k,d,r:kdStr(k,d)})}
+// a phone that leaves the app comes back to the pause menu, so a call never costs a solo game (online never pauses)
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&matchMedia('(pointer:coarse)').matches&&!online)pauseGame()});
 function pauseGame(){if(state!=='playing'||paused||lobbyShown)return;
   // online and not playing this match (watching): Esc brings the lobby panel back instead
   if(online&&!activeOnline()){watchMode=false;showLobby();return}

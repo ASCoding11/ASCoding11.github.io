@@ -3147,6 +3147,8 @@ function copyInvite(msgEl){
 $('lbInvite').onclick=()=>copyInvite($('lbMsg'));
 $('lbLeave').onclick=toMenu;
 // ---------- pause ----------
+// a phone that leaves the app comes back to the pause menu, so a call never costs a solo game (online never pauses)
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&matchMedia('(pointer:coarse)').matches&&mode!=='online'&&!paused)openPause()});
 function openPause(){
   if(state!=='race')return;
   paused=mode!=='online';keys.clear();

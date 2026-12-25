@@ -36,6 +36,9 @@ room, mode and sound setting in the browser; the Leaderboards get play time, wre
 touch screens it shows a stick and a Fire button; `window.__rumble` exposes the game's objects for debugging and
 tests.
 
+**Leaving the app (December 2026):** practice has no pause menu, so `Net.now()` stands still while the page is hidden and leaves
+that time out afterwards: the round's clock carries on where it was. Online keeps the server's clock.
+
 **How it is drawn** (looks only; none of it is sent to the room): each map's `look` has a `dome` entry that
 `buildSky` turns into two unlit meshes, a sky dome (a painted fade from deep sky to haze with clouds and the sun,
 which follows the camera) and a ring of far-off hills or mountains (`ridge`: colour, tallest, lowest, and 1 for

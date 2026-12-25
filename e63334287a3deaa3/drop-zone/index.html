@@ -7295,6 +7295,8 @@ function showEnd(final){
   $('end').hidden=false;watchMode=false;hud.banner.hidden=true;bannerTimer=0;
   if(document.pointerLockElement)document.exitPointerLock();
 }
+// a phone that leaves the app comes back to the pause menu, so a call never costs a solo game (online never pauses)
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&matchMedia('(pointer:coarse)').matches&&!online)pauseGame()});
 function pauseGame(){if(state!=='playing'||paused||lobbyShown||toolsOpen||!$('end').hidden)return;
   paused=true;clearInput();$('pause').hidden=false;pauseText();
   if(document.pointerLockElement)document.exitPointerLock()}

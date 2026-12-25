@@ -1,5 +1,8 @@
 # Turbo Trail
 
+**Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
+a game. Online play never pauses.
+
 `e63334287a3deaa3/turbo-trail/` · [All notes](../../README.md)
 
 Turbo Trail (Back Room), a speedrun obby: 25 short levels (about 6 to 12 seconds each at gold pace) in five worlds

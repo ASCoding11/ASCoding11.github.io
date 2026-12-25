@@ -46,6 +46,7 @@ input,select{font:inherit}
 #tags .tg.dn{background:rgba(224,72,62,.85)}
 #tags .tg b{display:block;font:500 12px/1.3 var(--f-d);max-width:220px;white-space:normal;color:#e9fffc}
 #tags .pg{position:absolute;left:0;top:0;font:900 13px var(--f-d);letter-spacing:.06em;color:#0f2426;background:var(--amber);padding:3px 8px;border-radius:999px;box-shadow:0 0 0 3px rgba(242,193,78,.35)}
+#tags .tg.go{font:900 13px/1.25 var(--f-d);letter-spacing:.05em;color:#06211d;background:#46f0d8;padding:4px 10px;border-radius:999px;box-shadow:0 0 0 3px rgba(70,240,216,.3)}
 #tags .pg.danger{background:var(--warn);color:#fff;box-shadow:0 0 0 3px rgba(224,72,62,.35)}
 /* what made a noise, at the spot it happened: bigger and hotter the louder it was; quiet things are small and calm */
 #tags .nz{position:absolute;left:0;top:0;display:flex;align-items:center;gap:5px;white-space:nowrap;font:800 13px/1 var(--f-d);letter-spacing:.02em;padding:5px 9px 5px 6px;border-radius:999px;transform-origin:50% 100%;will-change:transform,opacity}
@@ -1887,7 +1888,7 @@ function buildLevel(W) {
     const sg = new THREE.Mesh(new THREE.PlaneGeometry(3, 0.75), ownMat(new THREE.MeshBasicMaterial({ map: signTex(st.n.toUpperCase() + '|Walk up and press E'), color: 0xb5b2a6 }))); sg.position.set(0, 2.3, 0.45); g.add(sg);
     G.add(g);
   }
-  const pad = new THREE.Mesh(new THREE.RingGeometry(L.pad.r - 0.25, L.pad.r, 48).rotateX(-Math.PI / 2), ownMat(new THREE.MeshBasicMaterial({ color: 0x46f0d8, transparent: true, opacity: 0.85 })));
+  const pad = new THREE.Mesh(new THREE.RingGeometry(L.pad.r - 0.25, L.pad.r, 48).rotateX(-Math.PI / 2), ownMat(new THREE.MeshBasicMaterial({ color: 0x46f0d8, transparent: true, opacity: 0.85, fog: !TOUCH })));   // on a phone it glows through the dark, all the way from where you start
   pad.position.set(L.pad.x, L.pad.y + 0.01, L.pad.z); G.add(pad); LV.pad = pad;
   const ps = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 1.05), ownMat(new THREE.MeshBasicMaterial({ map: signTex('TOUCH TO CREATE A PARTY|Stand in the ring · Tab opens it too'), color: 0xb5b2a6 })));
   ps.position.set(0, 3.2, -1.2); ps.rotation.y = Math.PI; G.add(ps);
@@ -2682,6 +2683,8 @@ function addPing(u, n, k, x, y, z) { for (let i = pingList.length - 1; i >= 0; i
 // ---- Panels ----
 function closePanels() { ['party', 'shop', 'keypad', 'settings', 'pause', 'nhelp'].forEach(id => $(id).hidden = true); if (G.panel === 'chat') closeChat(); G.panel = ''; lockPointer(); }
 function openPanel(id) { closePanels(); G.panel = id; $(id).hidden = false; if (document.pointerLockElement) document.exitPointerLock(); }
+// a phone that leaves the app comes back to the pause menu, so a call never costs a solo game (online never pauses)
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&matchMedia('(pointer:coarse)').matches&&G.mode === 'play' && !G.online && !G.panel)openPause()});
 function openPause() { openPanel('pause'); $('pauseSub').textContent = G.online ? 'The run keeps going for everyone else.' : 'The run is paused.'; }
 $('resume').onclick = () => closePanels();
 $('pauseParty').onclick = () => openParty();
@@ -2920,7 +2923,7 @@ function renderNoiseHelp() {
 }
 function objective() {
   const V = G.V, R = roomAt(G.W, G.body.z);
-  if (V.ph === 'lobby' || V.ph === 'count') return ['Lobby', V.ph === 'count' ? 'Starting in ' + Math.ceil(V.count) + '…' : TOUCH ? 'Stalls for gear and upgrades. Tap E in the glowing ring to start a run.' : 'Stalls for gear and upgrades. Press E in the glowing ring to start a run.'];
+  if (V.ph === 'lobby' || V.ph === 'count') return ['Lobby', V.ph === 'count' ? 'Starting in ' + Math.ceil(V.count) + '…' : TOUCH ? (G.body.inW ? 'Out of the pool: push the stick at the edge and tap JUMP.' : 'Stalls for gear and upgrades. Tap E in the glowing ring to start a run.') : 'Stalls for gear and upgrades. Press E in the glowing ring to start a run.'];
   if (V.ph === 'wipe') return [R.name, 'Everyone is down. Back to the checkpoint…'];
   if (V.ph === 'won') return ['Out', 'You escaped.'];
   const last = R.i === G.W.rooms.length - 1, n = V.valves.filter(v => v >= 1).length;
@@ -3482,6 +3485,8 @@ function drawHud(dt, it) {
     place('n' + u, dn ? P.dx : q.x, (dn ? P.dy : q.y) + 2.05, dn ? P.dz : q.z, esc(o.n) + (dn ? ' · DOWN' : '') + say, dn ? 'dn' : '');
   }
   if (G.say && nowP - G.say.t < 6000 && ME) place('me', ME.g.position.x, ME.g.position.y + 2.05, ME.g.position.z, '<b>' + esc(G.say.text) + '</b>');
+  // phones: a marker over the start ring, which is on the far side of the pool, until you stand in it
+  if (TOUCH && V.ph === 'lobby' && G.body && !G.panel) { const L = G.W.lobby.pad, d = Math.hypot(G.body.x - L.x, G.body.z - L.z); if (d > L.r) place('go', L.x, L.y + Math.min(4.7, 1.4 + d * 0.2), L.z, 'START HERE · ' + Math.round(d) + ' m', 'go'); }
   for (const [k, el] of tagEls) if (!live.has(k)) { el.remove(); tagEls.delete(k); }
   for (let i = pingList.length - 1; i >= 0; i--) {
     const pg = pingList[i]; if (nowP - pg.t > 5000) { pg.el.remove(); pingList.splice(i, 1); continue; }

@@ -1,0 +1,17 @@
+{
+  "kind": "fix",
+  "title": "Dark Splash: find the start at once",
+  "tags": [
+    "Phones"
+  ],
+  "items": [
+    "On phones a marker shows where to start a run and how far away it is. The glowing ring was across the pool, lost in the dark.",
+    "Fall in the lobby pool and the hint box tells you how to climb out."
+  ],
+  "es": {
+    "Dark Splash: find the start at once": "Dark Splash: encuentra la salida enseguida",
+    "Phones": "Móviles",
+    "On phones a marker shows where to start a run and how far away it is. The glowing ring was across the pool, lost in the dark.": "En el móvil, una señal muestra dónde empezar la partida y a qué distancia está. El anillo brillante quedaba al otro lado de la piscina, perdido en la oscuridad.",
+    "Fall in the lobby pool and the hint box tells you how to climb out.": "Si caes en la piscina de la sala, el cuadro de pistas te dice cómo salir."
+  }
+}

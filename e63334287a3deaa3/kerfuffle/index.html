@@ -2999,6 +2999,8 @@ function wireSettings(){
     s.onchange=()=>{prefs.stage=+s.value;store.set('prefs',prefs);refreshMenu()};
   });
 }
+// a phone that leaves the app comes back to the pause menu, so a call never costs a solo game (online never pauses)
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&matchMedia('(pointer:coarse)').matches&&!online&&$('pause').hidden)togglePause()});
 function togglePause(){
   if(phase==='menu'||!$('lobby').hidden||!$('end').hidden||mode==='attract')return;
   if(!$('pause').hidden){$('pause').hidden=true;paused=false;return}

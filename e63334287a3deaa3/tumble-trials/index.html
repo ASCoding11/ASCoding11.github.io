@@ -3612,6 +3612,8 @@ function becomeHost(){
 }
 function stopHost(){G.host=false;G.he=0;Net.rsStr='';Net.rsKey='';Net.rsPend=null;Net.upd({rs:'',he:0,bt:'',sw:''});for(const e of ents.values())if(e.bot)e.local=false}
 function toMenu(){if(Net.refs)Net.leave();try{if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}showMenu()}
+// a phone that leaves the app comes back to the pause menu, so a call never costs a solo game (online never pauses)
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&matchMedia('(pointer:coarse)').matches&&G.mode!=='online'&&!G.paused)showPause()});
 function showPause(){
   if(G.mode==='menu')return;pauseShownAt=performance.now();
   if(G.mode!=='online')G.paused=true;

@@ -36,6 +36,9 @@ the clock runs out; on Whirlwind Dish and Last Spin the low beam (0.08 to 0.58 m
 beam's underside (`HIGH_BEAM_Y`, 1.95 m) is well above a standing bean (1.6 m), so you can stand, run or dive under
 it but not jump into it; the Warm-up Yard is the lobby and menu backdrop and the Crown Stage the podium.
 
+**Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
+a game. Online play never pauses.
+
 **Look (December 2026 clean-up):** every round names a colour mood in `THEMES` (sky, haze, hills, lights, slime);
 the slime is one plane per level (`slime()`) whose material fades it into the mood's haze colour between 14 and 150
 m from the camera (its own fade in `onBeforeCompile`, nearer than the scene fog), so the horizon has no hard edge;
