@@ -62,6 +62,15 @@ export default {
       await crew(t); const at = () => S(t, () => { const c = Motherlode.core.S; return [c.mines[0].shafts[0].slk > 0, +c.stats.mined.toFixed(3), c.stats.wakes]; }); await t.run(5000); const work = (await at())[1]; t.check(work > 0, 'he dug nothing in five seconds before he sat down'); await t.eval(() => { Motherlode.core.forceSlack(0, 'shaft', 0); }); await t.run(300); const sat = await at(); t.same([sat[0], sat[2]], [true, 0], 'whether he sits, and how often you woke somebody'); await t.run(7000); t.same(await at(), sat, 'the same and the ore dug, seven seconds later');
       await tap(t, 'miner'); await t.run(100); const up = await at(); t.same([up[0], up[2]], [false, 1], 'whether he sits, and how often you woke somebody, after tapping him'); await t.run(5000); t.check((await at())[1] > sat[1], 'awake, and he still digs nothing');
     },
+    'WASD work by place on other keyboards, with Caps Lock and with Option': { sizes: ['computer'], test: async t => {
+      const send = (type, key, code) => t.eval(a => { document.body.dispatchEvent(new KeyboardEvent(a[0], { key: a[1], code: a[2], bubbles: true, cancelable: true })); }, [type, key, code]);
+      const top = () => t.eval(() => Math.round(Motherlode.toScreen(0, 0).y)), tap = async (key, code) => { const a = await top(); await send('keydown', key, code); await send('keyup', key, code); await t.run(300); return Math.sign(a - await top()); };
+      // a mine deep enough to scroll, seen from its middle
+      await t.eval(() => { const c = Motherlode.core; c.S.cash = 1e12; for (let i = 0; i < 6; i++) c.build(0); }); await t.run(1500); await t.eval(() => Motherlode.scrollTo(300)); await t.run(200);
+      for (const [key, code, way, name] of [['s', 'KeyS', 1, 'S'], ['w', 'KeyW', -1, 'W'], ['S', 'KeyS', 1, 'S with Caps Lock'], ['W', 'KeyW', -1, 'W with Caps Lock'], ['ы', 'KeyS', 1, 'Russian S place'], ['z', 'KeyW', -1, 'French W place']]) t.same(await tap(key, code), way, name + ' scrolls the mine');
+      await t.eval(() => { const c = Motherlode.core; c.S.troph.m3 = 1; c.dig.tick(2); Motherlode.openDig(); }); await t.run(400); const where = () => t.eval(() => { const d = Motherlode.core.dig.digger(); return [d.x, d.y].join(); });
+      const was = await where(); await send('keydown', 'ы', 'KeyS'); await t.run(6000); t.check(await where() !== was, 'the S place does not dig'); await send('keyup', 'ы', 'KeyS'); await t.run(4000); const now = await where(); await t.run(5000); t.same(await where(), now, 'and stops when let go');
+    } },
     'a Cmd shortcut does nothing in the game, and no key sticks after it': { sizes: ['computer'], test: async t => {
       const send = (type, key, code, metaKey) => t.eval(a => { const e = new KeyboardEvent(a[0], { key: a[1], code: a[2], metaKey: !!a[3], bubbles: true, cancelable: true }); document.body.dispatchEvent(e); return e.defaultPrevented; }, [type, key, code, metaKey]);
       // a Mac: Cmd goes down, a letter goes down, Cmd comes up, and nothing says that the letter was let go
@@ -85,6 +94,7 @@ export default {
     } },
   },
   breaks: [
+    { name: 'WASD only by letter', file: '../tycoon.js', find: "return at && used.indexOf(at) >= 0 ? at : k;", put: 'return k;', test: 'WASD work by place on other keyboards, with Caps Lock and with Option' },
     { name: 'a Cmd shortcut acts in the game', file: 'js/game.js', find: "if (T.combo(e)) return;", put: '', test: 'a Cmd shortcut does nothing in the game, and no key sticks after it' },
     { name: 'a key sticks in the dig after Cmd', file: 'js/digview.js', find: 'window.Tycoon.cmdKey(function () { keys = []; jv.key(null); });', put: '', test: 'a Cmd shortcut does nothing in the game, and no key sticks after it' },
     { name: 'a trackpad swipe leaves the game', file: 'js/game.js', find: ' T.trackpad();', put: '', test: 'a trackpad pinch or sideways swipe over the page stays in the game' },

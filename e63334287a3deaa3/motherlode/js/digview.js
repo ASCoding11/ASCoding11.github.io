@@ -250,10 +250,11 @@
     function turn(by) { AU.play('click'); var k = look >= 0 ? look : current(); look = (k + by + G.list.length) % G.list.length; roar = 0; }
     q('#digL').addEventListener('click', function () { turn(-1); }); q('#digR').addEventListener('click', function () { turn(1); });
     q('#digX').addEventListener('click', function () { AU.play('click'); api.close(); }); q('#digBack').addEventListener('click', function () { AU.play('click'); api.close(); });
-    var KEY = { ArrowUp: [0, -1], w: [0, -1], W: [0, -1], ArrowDown: [0, 1], s: [0, 1], S: [0, 1], ArrowLeft: [-1, 0], a: [-1, 0], A: [-1, 0], ArrowRight: [1, 0], d: [1, 0], D: [1, 0] };
+    var KEY = { arrowup: [0, -1], w: [0, -1], arrowdown: [0, 1], s: [0, 1], arrowleft: [-1, 0], a: [-1, 0], arrowright: [1, 0], d: [1, 0] };
+    function dirOf(e) { return KEY[window.Tycoon.letter(e, 'wasdm')]; }   // m is the sound's, in game.js
     // game.js sends every key here while the dig is open; true: it was for the dig
-    api.key = function (e) { if (e.key === 'Escape') { api.close(); return true; } var k = KEY[e.key], jb = dig().now(); if (jb && jb.job !== 'dig' && !win) { var on2 = document.activeElement; if (e.key === 'Enter' || e.key === ' ') { if (on2 && on2.tagName === 'BUTTON') return false; k = 'do'; } if (!k) return false; if (on2 !== el) el.focus({ preventScroll: true }); if (!e.repeat) jv.key(k); return true; } if (!k) return false; if (!e.repeat && !win) { keys = keys.filter(function (x) { return x !== k; }); keys.push(k); goal = null; if (dig().now()) { var m = dig().digger(); dig().go(m.x + k[0], m.y + k[1]); if (!dig().going()) no = 1; } } return true; };
-    addEventListener('keyup', function (e) { var k = KEY[e.key]; if (k) jv.key(null); if (k) keys = keys.filter(function (x) { return x[0] !== k[0] || x[1] !== k[1]; }); });
+    api.key = function (e) { if (e.key === 'Escape') { api.close(); return true; } var k = dirOf(e), jb = dig().now(); if (jb && jb.job !== 'dig' && !win) { var on2 = document.activeElement; if (e.key === 'Enter' || e.key === ' ') { if (on2 && on2.tagName === 'BUTTON') return false; k = 'do'; } if (!k) return false; if (on2 !== el) el.focus({ preventScroll: true }); if (!e.repeat) jv.key(k); return true; } if (!k) return false; if (!e.repeat && !win) { keys = keys.filter(function (x) { return x !== k; }); keys.push(k); goal = null; if (dig().now()) { var m = dig().digger(); dig().go(m.x + k[0], m.y + k[1]); if (!dig().going()) no = 1; } } return true; };
+    addEventListener('keyup', function (e) { var k = dirOf(e); if (k) jv.key(null); if (k) keys = keys.filter(function (x) { return x[0] !== k[0] || x[1] !== k[1]; }); });
     addEventListener('blur', function () { keys = []; down = false; jv.key(null); jv.up(true); });
     window.Tycoon.cmdKey(function () { keys = []; jv.key(null); });
 
