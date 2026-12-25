@@ -211,7 +211,7 @@
     '1 bay · {q} can wait · {r} customers a minute': '1 puesto · {q} pueden esperar · {r} clientes por minuto', '{b} bays · {q} can wait · {r} customers a minute': '{b} puestos · {q} pueden esperar · {r} clientes por minuto', '{c} added to your collection': '{c} se sumó a tu colección',
     '{n} of {m} owned': '{n} de {m} en tu poder', '{n} of {m} spots': '{n} de {m} lugares', 'buyers want cars up to {r}': 'los compradores quieren autos hasta {r}', 'buyers want every kind of car': 'los compradores quieren cualquier auto',
     // the rush: objectives, the goal bar, combos, lucky customers, gift boxes, banners and the shop shortcuts
-    'Fix your first car (hold E at the bay)': 'Arregla tu primer auto (mantén E en el puesto)', 'Collect the coins in the cash register': 'Recoge las monedas de la caja',
+    'Fix a car: hold E at the bay': 'Arregla un auto: mantén E', 'Collect the coins in the cash register': 'Recoge las monedas de la caja',
     'Fix 10 cars': 'Arregla 10 autos', 'Install the vehicle lift': 'Instala el elevador de autos', 'Fix 3 cars in a row yourself': 'Arregla 3 autos seguidos por tu cuenta',
     'Build the customer parking': 'Construye el estacionamiento de clientes', 'Grab a gift box on the lot': 'Agarra una caja de regalo en el terreno',
     'Serve a lucky customer (the golden car)': 'Atiende a un cliente de la suerte (el auto dorado)',
@@ -304,7 +304,7 @@
     'Points come from all you have ever earned ({m} so far), so each company has to go further than the last.': 'Los puntos salen de todo lo que has ganado ({m} hasta ahora), así que cada empresa tiene que llegar más lejos que la anterior.', 'Your Grand Cups': 'Tus Grandes Copas',
     'You get {n} Founder Points and all income goes from x{a} to x{b}. You keep your car collection, Founder upgrades, achievements and race records. Cash, buildings, staff, upgrades, stock and reputation start again.': 'Recibes {n} puntos de fundador y todos los ingresos pasan de x{a} a x{b}. Conservas tu colección de autos, las mejoras de fundador, los logros y los récords de carrera. El dinero, los edificios, el personal, las mejoras, el inventario y la reputación empiezan de nuevo.',
     'Company {n}': 'Empresa {n}', 'Everything you build now earns x{n}. The early stages will go by fast.': 'Todo lo que construyas ahora gana x{n}. Las primeras etapas pasarán rápido.', 'Open the doors': 'Abrir las puertas',
-    'Fix your first car (hold USE at the bay)': 'Arregla tu primer auto (mantén USAR en el puesto)', 'Drive your old Kettle (tap USE next to it)': 'Maneja tu viejo Kettle (toca USAR al lado)',
+    'Fix a car: hold USE at the bay': 'Arregla un auto: mantén USAR', 'Drive your old Kettle (tap USE next to it)': 'Maneja tu viejo Kettle (toca USAR al lado)',
     'Hold USE at the restoration bay to work on it, or hire restorers in the Staff panel. Each stage buys its parts when it starts.': 'Mantén USAR en el taller de restauración para trabajar en él, o contrata restauradores en el panel de Personal. Cada etapa compra sus piezas al empezar.',
     'Off: tap USE on a pad to buy. Big buildings always ask first.': 'No: toca USAR sobre una placa para comprar. Los edificios grandes siempre preguntan antes.',
     // today's jobs (js/jobs.js; the words every tycoon shares are in ../tycoon-jobs.js)
