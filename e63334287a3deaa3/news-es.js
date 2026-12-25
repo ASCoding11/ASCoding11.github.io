@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Blockstorm: a much faster start on phones": "Blockstorm: empieza mucho antes en el móvil",
+    "Blockstorm": "Blockstorm",
+    "On a phone the menu is up in a few seconds, and the city is built behind it while you choose.": "En el móvil, el menú aparece en unos segundos y la ciudad se construye detrás mientras eliges.",
+    "Matches run smoother on a slow phone, and at full speed instead of in slow motion.": "Las partidas van más fluidas en un móvil lento, y a velocidad normal en vez de a cámara lenta.",
+    "The shop opens at once and its gun pictures fill in.": "La tienda se abre al instante y las imágenes de las armas van apareciendo.",
+    "Pausing a solo match rests your phone instead of drawing the storm behind the card.": "Al pausar una partida en solitario, tu móvil descansa en vez de seguir dibujando la tormenta detrás del menú.",
+    "Fixed: starting a new match with your thumb still on the stick no longer leaves you with a blank screen.": "Arreglado: empezar otra partida con el pulgar aún en la palanca ya no te deja la pantalla en blanco.",
     "Backrooms Escape: now in Spanish": "Backrooms Escape: ahora en español",
     "Backrooms Escape": "Backrooms Escape",
     "The whole game speaks Spanish: the menu, the hints, the messages and all five tapes. Switch any time under Settings.": "Todo el juego está en español: el menú, las pistas, los mensajes y las cinco cintas. Cambia de idioma cuando quieras en Ajustes.",
