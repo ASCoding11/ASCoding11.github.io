@@ -116,6 +116,8 @@ loudness range of `play.js --sound` fell from about 5.6 to 5.0 LU, and with the 
 `audio.js` `play()` also looks whether something solid stands between you and a placed sound, once, as it starts: a step then loses most of its
 top and 40% of its level, a gun 30%, a blast 15%. Warzone has neither (`MO.mp`), since what you hear of other players there is part of the match.
 
+**Who a blast can reach (25 December 2026; test: `tests/cover.js`).** `blast()` in `js/actions.js` measures from where the grenade went off to the man's own chest (`s.y + 1`), and `gap()` adds how far above or below him it was, so a man in a tower, a loft or an upstairs window dies from the one at his feet and not from the one in the street under him (until now it was the other way round: the check always looked 1 m above the ground). For you the height is `P.chest()` in `js/player.js`: 1 m standing or crouched, down to 0.42 m (your eyes) lying down, so whatever hides you while you lie there also keeps the blast off you, a grenade's and a tank shell's (`js/tank.js`). Versus: `gap()` is 0 and nobody can lie down, so its reach is unchanged.
+
 **What an explosion looks like (25 December 2026; test: `tests/blast.js`).** `js/blast.js`, campaign only: `F.explosion` (`fx.js`) hands the
 look to `MO.fx.burst` when that file is there and keeps the shake, the buzz and the white burst on snow. Warzone does not load it and shows the
 older one, since how much smoke hides you is part of a match. The old one was a soft yellow ball for half a second, a glowing ring and one even grey
