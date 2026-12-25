@@ -1,0 +1,17 @@
+{
+  "kind": "fix",
+  "title": "A clearer top row in Backrooms",
+  "tags": [
+    "Phones"
+  ],
+  "items": [
+    "On a sideways phone, your health and shield bars no longer run into the score box.",
+    "SHOTGUN fits inside its box."
+  ],
+  "es": {
+    "A clearer top row in Backrooms": "Una fila superior más clara en Backrooms",
+    "Phones": "Móviles",
+    "On a sideways phone, your health and shield bars no longer run into the score box.": "Con el móvil de lado, tus barras de vida y escudo ya no chocan con el marcador.",
+    "SHOTGUN fits inside its box.": "ESCOPETA cabe en su recuadro."
+  }
+}
