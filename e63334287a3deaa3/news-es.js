@@ -7,6 +7,12 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Battle Royale: a clearer phone screen": "Battle Royale: una pantalla más clara en el celular",
+    "Battle Royale": "Battle Royale",
+    "Wall, Floor and Ramp pop up around Place, right by your thumb.": "Pared, Piso y Rampa aparecen alrededor de Poner, junto a tu pulgar.",
+    "The rounds you have left are on the Reload button, and knockout messages stay off your crosshair.": "Las balas que te quedan están en el botón Recarga, y los avisos de eliminación ya no tapan la mira.",
+    "Aim a rifle with the phone upright and you can see the rifle.": "Apunta con un rifle con el celular en vertical y ahora se ve el rifle.",
+    "A very quick tap on Fire or Jump always counts.": "Un toque muy rápido en Fuego o Salto siempre cuenta.",
     "Scribble Live: see the whole drawing while you type": "Scribble Live: ves todo el dibujo mientras escribes",
     "Scribble Live": "Scribble Live",
     "Sideways on a phone, the bottom of the drawing was cut off when the keyboard opened. Now all of it shows.": "En horizontal en el móvil, la parte de abajo del dibujo se cortaba al abrir el teclado. Ahora se ve entero.",

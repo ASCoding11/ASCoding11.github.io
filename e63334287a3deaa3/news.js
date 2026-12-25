@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.206.2', title: 'Battle Royale: a clearer phone screen', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Wall, Floor and Ramp pop up around Place, right by your thumb.',
+      'The rounds you have left are on the Reload button, and knockout messages stay off your crosshair.',
+      'Aim a rifle with the phone upright and you can see the rifle.',
+      'A very quick tap on Fire or Jump always counts.']},
     {date: '2026-12-24', version: '2.206.1', title: 'Scribble Live: see the whole drawing while you type', kind: 'fix',
      tags: ['Scribble Live'], items: [
       'Sideways on a phone, the bottom of the drawing was cut off when the keyboard opened. Now all of it shows.']},
