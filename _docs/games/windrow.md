@@ -74,7 +74,7 @@ the cells it reaches; and leaves do not collide one with another: a cell is a st
 higher), a cell with 26 leaves turns sliding leaves away (40 for falling ones, about 56 cm) and a leaf near the top
 of a stack 5 taller than a neighbour slides off onto it. A leaf never moves more than 0.22 m in a step and its new
 place is rounded to what the arrays hold before the wall test, so nothing gets through or into a wall. That is what
-makes heaps against walls and rows in front of the rake. `Leaves.blow` is the blower (a cone; force falls with
+makes heaps against walls and rows in front of the rake. `Leaves.blow` is the blower (a cone, whose direction must be 1 long; force falls with
 distance and with angle off the middle, 13 rays stop it at walls, leaves low in a heap are sheltered), `rake`
 carries the leaves under the head along with it, `scoop` sends the nearest leaves in a ring to the sack (they need a
 clear line from the player, except a garden's last 6 leaves, so none can be stranded behind a bench), `kick` is

@@ -81,14 +81,14 @@
       if (b.thin) { s.strokeStyle = '#4b4b4b'; s.setLineDash([3, 3]); if (b.ob) { obPath(s, b, (v) => ms(v, N)); s.stroke(); } else s.strokeRect(x0, z0, Math.max(1, x1 - x0), Math.max(1, z1 - z0)); s.setLineDash([]); continue; }
       s.fillStyle = col[b.tag] || (b.maxY > 2.2 ? '#5d574d' : b.maxY < 0.5 ? '#a39b8a' : '#857d6f'); s.globalAlpha = b.soft ? 0.5 : 0.92; if (b.ob) { obPath(s, b, (v) => ms(v, N)); s.fill(); } else s.fillRect(x0, z0, Math.max(1.5, x1 - x0), Math.max(1.5, z1 - z0)); s.globalAlpha = 1; }
     // place names, with a paper-coloured halo so they read over walls and hedges
-    s.textAlign = 'center'; s.textBaseline = 'middle'; s.font = '600 ' + Math.round(15 * mapK) + 'px ' + SMALL; s.lineJoin = 'round'; const put = [];
-    for (const n of MO.missions.current.mapNotes || []) { const t = MO.T(n[2]), hw = s.measureText(t).width / 2, x = MO.clamp(ms(n[0], N), hw + 6, N - hw - 6), y = ms(n[1], N); if (mapK > 1.2 && put.some((q) => Math.abs(q.x - x) < q.hw + hw && Math.abs(q.y - y) < 15 * mapK)) continue; put.push({ x: x, y: y, hw: hw }); s.strokeStyle = 'rgba(226,219,202,.9)'; s.lineWidth = 4; s.strokeText(t, x, y); s.fillStyle = INK; s.fillText(t, x, y); }
+    s.textAlign = 'center'; s.textBaseline = 'middle'; s.font = '600 ' + Math.round(15 * mapK) + 'px ' + SMALL; s.lineJoin = 'round'; const put = [], bar = 20 / (2 * MAPR) * N, scaleW = 22 + bar + 40 * mapK, scaleY = N - 16 - 24 * mapK;      // (the corner the scale bar takes)
+    for (const n of MO.missions.current.mapNotes || []) { const t = MO.T(n[2]), hw = s.measureText(t).width / 2, x = MO.clamp(ms(n[0], N), hw + 6, N - hw - 6), y = x - hw < scaleW ? Math.min(ms(n[1], N), scaleY) : ms(n[1], N); if (mapK > 1.2 && put.some((q) => Math.abs(q.x - x) < q.hw + hw && Math.abs(q.y - y) < 15 * mapK)) continue; put.push({ x: x, y: y, hw: hw }); s.strokeStyle = 'rgba(226,219,202,.9)'; s.lineWidth = 4; s.strokeText(t, x, y); s.fillStyle = INK; s.fillText(t, x, y); }
     s.textBaseline = 'alphabetic';
     // frame, north, and a 20 m scale bar
     s.strokeStyle = INK; s.lineWidth = 2; s.strokeRect(1, 1, N - 2, N - 2);
     s.fillStyle = INK; s.font = Math.round(Math.max(22, 15 * mapK)) + 'px "Black Ops One", Impact, sans-serif'; s.fillText('N', N / 2, 26);
     s.beginPath(); s.moveTo(N / 2, 30); s.lineTo(N / 2 - 5, 40); s.lineTo(N / 2 + 5, 40); s.closePath(); s.fill();
-    const bar = 20 / (2 * MAPR) * N, bx = 16, by = N - 16; s.lineWidth = 2; s.beginPath(); s.moveTo(bx, by - 5); s.lineTo(bx, by); s.lineTo(bx + bar, by); s.lineTo(bx + bar, by - 5); s.stroke();
+    const bx = 16, by = N - 16; s.lineWidth = 2; s.beginPath(); s.moveTo(bx, by - 5); s.lineTo(bx, by); s.lineTo(bx + bar, by); s.lineTo(bx + bar, by - 5); s.stroke();
     s.font = '600 ' + Math.round(13 * mapK) + 'px ' + SMALL; s.textAlign = 'left'; s.fillText('20 m', bx + bar + 6, by + 1);
     return cv;
   }

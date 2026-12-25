@@ -305,7 +305,7 @@ body.touch .t-keys{display:none}@media (max-height:720px){.t-keys{display:none}}
 /* the way out of a long page is always on the screen: its buttons stay at the bottom of the card while the rest scrolls under them */
 #missions .card>.t-btns,#settings .card>.t-btns,#controls .card>.t-btns,#story .card>.t-btns,#pause .card>.t-btns,#dead .card>.t-btns{position:sticky;bottom:-22px;z-index:1;margin:12px -28px -22px;padding:8px 28px 14px;background:#0b0d0f}
 /* Settings has a dozen rows: on a screen wide enough they go in two columns, so the card fits a 768-pixel-high laptop without scrolling */
-@media (min-width:700px){#settings .card{width:min(880px,100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:40px;align-content:start}#settings .card>h2,#settings .card>p,#settings .card>.t-btns{grid-column:1/-1}}
+@media (min-width:700px){#settings .card{width:min(880px,100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:40px;align-content:start}#settings .card>h2,#settings .card>p,#settings .card>.t-btns{grid-column:1/-1}#s-diff,#s-keys{max-width:72%}}
 .stats{display:grid;grid-template-columns:1fr auto;gap:7px 18px;font-family:var(--f-ui);font-size:16px;margin:14px 0 4px;border-top:1px solid var(--line);padding-top:14px}
 .stats dt{color:var(--dim);letter-spacing:.14em;text-transform:uppercase;font-size:13px;font-weight:500}.stats dd{margin:0;text-align:right}
 .grade{font-family:var(--f-stencil);font-size:44px;color:var(--brass);letter-spacing:.04em;line-height:1;text-transform:uppercase}
@@ -538,7 +538,7 @@ body.touch:not(.mp) .h-clock.w{font-size:13px;letter-spacing:.02em}      /* (a w
   <div class="screen card-wrap" id="settings"><div class="card">
     <h2>Settings</h2>
     <label class="row"><span>Graphics</span><select id="s-q"><option value="auto">Auto</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select></label>
-    <label class="row"><span>Difficulty</span><select id="s-diff"><option value="recruit">Recruit: they miss more, hits hurt less</option><option value="regular">Regular</option><option value="veteran">Veteran: they shoot straighter, hits hurt more</option></select></label>
+    <label class="row"><span>Difficulty</span><select id="s-diff"><option value="recruit">Recruit: they miss more, hit softer</option><option value="regular">Regular</option><option value="veteran">Veteran: they miss less, hit harder</option></select></label>
     <label class="row"><span>Brightness</span><input type="range" id="s-bright" min="0.6" max="1.6" step="0.05"></label>
     <label class="row"><span>Look speed</span><input type="range" id="s-sens" min="0.3" max="2.5" step="0.05"></label>
     <label class="row" id="s-help-row" hidden><span>Aim help</span><input type="checkbox" id="s-help"></label>

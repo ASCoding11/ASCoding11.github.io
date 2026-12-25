@@ -62,8 +62,8 @@ export default {
     },
     'everything can be reached on a phone when it is over': overOnPhone(async t => { await t.press('#start'); await t.press('#giveUp'); }),
   },
-  known: [{ test: PLACE, has: 'Leicester City', bug: 'on the list of Premier League champions (25 December 2026, then every 14 days) Leicester City lights up Manchester City, and Manchester City named twice gives you Leicester too' }],
   breaks: [
+    { name: 'the last word is enough, also when two clubs share it', find: '&&only(l.type,w[w.length-1])', put: '', test: PLACE },
     nightBreak,
     { name: 'the clock begins again when you come back', find: 'if(S.t0&&!S.done){', put: 'if(S.t0&&!S.done){S.t0=Date.now();', test: AWAY },
     { name: 'the clock stands still when you come back', find: 'if(remaining()<=0)finishNow();else tick=setInterval(onTick,250)', put: 'if(remaining()<=0)finishNow()', test: AWAY },

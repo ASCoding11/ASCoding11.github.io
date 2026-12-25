@@ -117,6 +117,26 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.230.49', title: 'Chromaflage: quicker to open, lighter to run', kind: 'fix',
+     tags: ['Chromaflage'], items: [
+      'The menu is up right away while the first house is built behind it.',
+      'Less work for your computer every picture, with the rooms and paint looking the same.',
+      'On slow computers the game now keeps its proper speed, and a paused practice game rests.']},
+    {date: '2026-12-25', version: '2.230.48', title: 'Leaf Sweep: the blower clears the leaves at your feet', kind: 'fix',
+     tags: ['Leaf Sweep'], items: [
+      'Look down and blow, and the leaves right in front of you move. A new blower left them lying there.']},
+    {date: '2026-12-25', version: '2.230.47', title: 'Hunch: the Hard mode switch works after a word', kind: 'fix',
+     tags: ['Hunch'], items: [
+      'Turn Hard mode on or off once your word is over, and the switch shows what your next word will use.']},
+    {date: '2026-12-25', version: '2.230.46', title: 'Hunch and Fourcast: Unlimited always has a puzzle ready', kind: 'fix',
+     tags: ['Hunch', 'Fourcast'], items: [
+      'Come back to Unlimited after finishing a puzzle and a new one is waiting. Before, the old board came back and no key did anything.']},
+    {date: '2026-12-25', version: '2.230.45', title: 'Back Four: Enter does what the button says', kind: 'fix',
+     tags: ['Back Four'], items: [
+      'On the keyboard, Enter on Deselect no longer sends your four names, and Enter on Submit sends them once.']},
+    {date: '2026-12-25', version: '2.230.44', title: 'Top Bins: Leicester City counts as Leicester City', kind: 'fix',
+     tags: ['Top Bins'], items: [
+      'Naming Leicester City on the Premier League champions list filled in Manchester City. Now each club gets its own place.']},
     {date: '2026-12-25', version: '2.230.43', title: 'Football puzzles: the arrow keys pick the right player', kind: 'fix',
      tags: ['Football puzzles'], items: [
       'Choose a name with the arrow keys and press Enter, and that player is your guess. Before, typing “Ronaldo” always guessed Cristiano Ronaldo.']},
