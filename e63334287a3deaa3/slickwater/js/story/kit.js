@@ -236,6 +236,10 @@ for (i = n - 2; i >= 0; i -= 2) { q = Math.hypot(crumbs[i] - x, crumbs[i + 1] - 
     for (d = 0.5; d < 3; d += 0.5) for (i = 0; i < 12; i++) { x = at.x + Math.sin(i * Math.PI / 6) * d; z = at.z + Math.cos(i * Math.PI / 6) * d; g = W.ground(x, z, y + 1.4).y; if (g > y - 0.05 && g < y + 0.5 && !W.blocked(x, g + 0.05, z, 0.35, 1.6)) return Object.assign({}, at, { x: x, y: g, z: z }); }
     return at;
   }
+  // the same again once the street is there: after a cut they are put down before it has come
+  function feet(mm, dt) {
+    if ((mm.feetT = (mm.feetT || 0) - dt) > 0) return; mm.feetT = 0.3; for (var k in mm.men) { var e = mm.men[k], q; if (!e || !e.pos || e.alive === false || e.ko || e.inAt || e.speed > 0.05 || e.vehicle || e.state && !/^(idle|post|patrol)$/.test(e.state) || e.actor && e.actor._act) continue; q = beside(e.pos); if (q !== e.pos) { e.pos.x = q.x; e.pos.y = q.y; e.pos.z = q.z; } }
+  }
   K.person = function (mm, id, at, look, o) {
     var e = mm.men[id]; if (e && e.alive !== false) return e; at = beside(K.at(at)); o = Object.assign({ wander: 0 }, face(id, look), o || {});
     e = mm.men[id] = RP.AI.spawnCiv({ x: at.x, y: at.y, z: at.z, yaw: at.yaw || 0 }, o); if (!e) return null; if (o.calm !== false && e.scare) e.scare = function () {}; if (at.room) e.inAt = at; if (T.NAMES[id]) T.as[id] = e; return e;
@@ -437,7 +441,7 @@ for (i = n - 2; i >= 0; i -= 2) { q = Math.hypot(crumbs[i] - x, crumbs[i + 1] - 
   var bare = null; RP.on('switched', function (w) { delete T.as[w]; if (bare && bare === K.now && !(RP.Alert && RP.Alert.level > 0) && G.player && G.player.cur !== 'fists' && RP.Player && RP.Player.equip) RP.Player.equip(G.player, 'fists', true); bare = null; });
 
   RP.sys.add('story', { order: 81, start: function () { if (G.player) wear(G.player.who || 'jonah'); }, step: function (dt) {
-    var mm = K.now, i; if (inHand || (mm || K.errands && K.errands.now)) hand(); if (K.going && K.going.room) roomStep(dt); if (hold(dt) || !mm || !G.player || K.going) return; mm.t += dt; crumb(); clothe(mm); filming(mm, dt); spare(mm); wreck(mm, dt); seats(mm); if (mm.grace > 0 && (mm.grace -= dt) <= 0) { K.quietly(true); if (mm.report) K.wanted(mm.report, true); mm.report = null; } for (i = 0; i < drivers.length; i++) if (!drivers[i].v.dead) stepDriver(drivers[i], dt);
+    var mm = K.now, i; if (inHand || (mm || K.errands && K.errands.now)) hand(); if (K.going && K.going.room) roomStep(dt); if (hold(dt) || !mm || !G.player || K.going) return; mm.t += dt; crumb(); clothe(mm); feet(mm, dt); filming(mm, dt); spare(mm); wreck(mm, dt); seats(mm); if (mm.grace > 0 && (mm.grace -= dt) <= 0) { K.quietly(true); if (mm.report) K.wanted(mm.report, true); mm.report = null; } for (i = 0; i < drivers.length; i++) if (!drivers[i].v.dead) stepDriver(drivers[i], dt);
     if (W.on) { W.t = K.near(W, W.r) ? 0 : W.t + dt; if (W.t > 3) W.on = false; }
   } });
 })();
