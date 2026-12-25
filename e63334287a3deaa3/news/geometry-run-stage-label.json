@@ -1,0 +1,14 @@
+{
+  "kind": "fix",
+  "title": "Geometry Run: Spanish label for screen readers",
+  "tags": [
+    "Geometry Run"
+  ],
+  "items": [
+    "In Spanish, screen readers now name the Geometry Run stage in Spanish."
+  ],
+  "es": {
+    "Geometry Run: Spanish label for screen readers": "Geometry Run: etiqueta en español para lectores de pantalla",
+    "In Spanish, screen readers now name the Geometry Run stage in Spanish.": "En español, los lectores de pantalla ahora nombran el escenario de Geometry Run en español."
+  }
+}
