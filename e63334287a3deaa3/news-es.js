@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Stackfall: see what every button does on your phone": "Stackfall: mira qué hace cada botón en el móvil",
+    "Stackfall": "Stackfall",
+    "Controls now shows the buttons on your screen: move, turn, drop and hold": "Controles ahora muestra los botones de tu pantalla: mover, girar, soltar y reservar",
+    "How to play opens at the start, ready to read": "Cómo se juega se abre desde el principio, listo para leer",
     "Sudoku: read the whole hint on your phone": "Sudoku: lee la pista entera en el móvil",
     "Sudoku": "Sudoku",
     "Everyday hints now show the full reason at a glance": "Las pistas de cada día muestran el motivo completo de un vistazo",

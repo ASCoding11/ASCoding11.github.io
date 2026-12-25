@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.191.3', title: 'Stackfall: see what every button does on your phone', kind: 'fix',
+     tags: ['Stackfall'], items: [
+      'Controls now shows the buttons on your screen: move, turn, drop and hold',
+      'How to play opens at the start, ready to read']},
     {date: '2026-12-24', version: '2.191.2', title: 'Sudoku: read the whole hint on your phone', kind: 'fix',
      tags: ['Sudoku'], items: [
       'Everyday hints now show the full reason at a glance',
