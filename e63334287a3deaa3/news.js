@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.20', title: 'Slipstream: calmer with reduced motion', kind: 'fix',
+     tags: ['Slipstream'], items: [
+      'If your device is set to reduce motion, the chase camera stays steady, with no shaking and no stretching view at speed.']},
     {date: '2026-12-25', version: '2.233.19', title: 'Statue places in Explore open sooner', kind: 'fix',
      tags: ['Explore'], items: [
       'The National Mall, Eiffel Tower, Statue of Liberty and Giza download 1 to 3 MB less.',

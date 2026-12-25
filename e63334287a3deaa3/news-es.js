@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Slipstream: calmer with reduced motion": "Slipstream: más calma con movimiento reducido",
+    "If your device is set to reduce motion, the chase camera stays steady, with no shaking and no stretching view at speed.": "Si tu dispositivo está configurado para reducir el movimiento, la cámara de persecución se mantiene estable, sin temblores y sin que la vista se estire a gran velocidad.",
+    "Slipstream": "Slipstream",
     "Statue places in Explore open sooner": "Los lugares con estatuas de Explore se abren antes",
     "Explore": "Explore",
     "The National Mall, Eiffel Tower, Statue of Liberty and Giza download 1 to 3 MB less.": "El National Mall, la Torre Eiffel, la Estatua de la Libertad y Giza descargan de 1 a 3 MB menos.",
