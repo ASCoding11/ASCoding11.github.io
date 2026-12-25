@@ -117,6 +117,35 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.231.1', title: 'Leaf Sweep: scoop up leaves with both hands', kind: 'fix',
+     tags: ['Leaf Sweep'], items: [
+      'Both gloves now sweep the leaves into a heap, lift it and pour it into your sack.',
+      'Click quickly and the heap grows before you tip it in. Watch a few leaves slip off on the way!']},
+    {date: '2026-12-25', version: '2.231', title: 'New tool: type in your own handwriting', kind: 'feature',
+     tags: ['Handwriting Typewriter'], link: {text: 'Open Handwriting Typewriter', href: '/handwriting/'}, items: [
+      'Photograph your handwriting once, then everything you type comes out in it.',
+      'Save a page as a PDF or picture, or turn your letters into a font.']},
+    {date: '2026-12-25', version: '2.230.56', title: 'Game links show the game', kind: 'fix',
+     items: [
+      'Copy a game\'s address into a chat and it now shows the game\'s name and picture.']},
+    {date: '2026-12-25', version: '2.230.55', title: 'Play from the home page', kind: 'fix',
+     items: [
+      'The home page now has a Play games button and six game pictures: tap one and it starts right there.']},
+    {date: '2026-12-25', version: '2.230.54', title: 'Invite links open the game straight away', kind: 'fix',
+     items: [
+      'Send a friend your invite link and they land right in your game or party, with no button to find first.']},
+    {date: '2026-12-25', version: '2.230.53', title: 'Leaf Sweep: your picking glove is back', kind: 'fix',
+     tags: ['Leaf Sweep'], items: [
+      'For a short while the glove that picks up leaves was missing and only its sleeve showed. It\'s back on your hand.']},
+    {date: '2026-12-25', version: '2.230.52', title: 'Leaf Sweep: watch every handful drop into your sack', kind: 'fix',
+     tags: ['Leaf Sweep'], items: [
+      'Your glove now reaches down, closes on the leaves and carries them over to your sack.',
+      'The very leaves you picked tumble in, and the sack dips and fills up as they land.',
+      'On a phone held upright you can now see your sack while you gather.']},
+    {date: '2026-12-25', version: '2.230.51', title: 'Leaf Sweep: no more slow motion', kind: 'fix',
+     tags: ['Leaf Sweep'], items: [
+      'On a slow computer, walking and the leaves keep their normal speed instead of going into slow motion.',
+      'The title menu is ready a little sooner.']},
     {date: '2026-12-25', version: '2.230.50', title: 'Flood Crew: starts sooner and runs lighter', kind: 'fix',
      tags: ['Flood Crew'], items: [
       'Press Play and you\'re in the water sooner: your first job is built while the title is up.',

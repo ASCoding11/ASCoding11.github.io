@@ -124,6 +124,12 @@ going, and takes a step to stop. Under 1 jump in 100 m is left (the squad 0 to 1
 a man who turns or brakes now shows. A route a mission sends up a stair (`climb`) is left as it was. Rail Yard's sprint is no easier for it: 6 of 24 on
 Regular with it and without.
 
+**No way there (25 December 2026; test: `tests/routes.js`).** `P.path` (`js/phys.js`, shared with Warzone's bots) used to find out that a place cannot be
+walked to by filling the map, 9000 cells at a time and again through every `P.via`: 5 to 28 ms. A squad man without a route asked again in every picture, so with
+you up a stair, on a stage or behind a fence a step of the game took 33 ms on the crossroads, chateau and clocktower maps, against half a millisecond elsewhere. Now
+each grid is divided once into areas that hang together (`areas()`), and two places in different ones have no way between them, said at once. The
+routes are the same ones as before (40,000 pairs over all eight maps, none different), and a squad man asks again after 0.7 s (`noWay`).
+
 **Walking round corners and each other (December 2026).** `PHYS.gridClear` (`js/phys.js`, shared with Warzone's
 bots) checks a straight line for the man's middle and both shoulders (0.32 m) and never cuts the corner of a cell,
 so a route can't shave a wall he would catch on. In the campaign two men in each other's way step round one another,
@@ -719,7 +725,10 @@ gun's camera would see it, 33 shaders of 73 that nothing ever used, and loading 
 workspace. **Anything first made in a fight must be made once behind the loading screen too**, or the picture stops
 while its shader is built: `MO.jobs.show` (the grenade a grenadier holds up, which used to stop it just when you had a
 second to shoot him) and `MO.enemies.prime` (the ammunition pouch) do that in `main.js`. Test: `tests/warm.js`
-(`Q=high` or `medium` for the other presets), which names whatever was built late. Each preset also says how often the shadow map is redrawn, `shadowEvery`, how far from you a figure
+(`Q=high` or `medium` for the other presets), which names whatever was built late. The same goes for sums: the first wound on a man
+needs his figure's triangles sorted by bone, 5 to 20 ms for each loadout, and until 25 December 2026 that was done as the round struck him, so the picture
+stopped as you hit your first man of each kind. `MO.wounds.prime` does it for every loadout while the shaders are built (a table for each geometry,
+`part()`), and puts one round through a man and lets him fall unseen, so the browser has met that code too: the first hit went from about 23 ms to 3 to 5. Each preset also says how often the shadow map is redrawn, `shadowEvery`, how far from you a figure
 still casts a shadow, `figShadow`, within how many metres of you a soldier is drawn in full detail, `figFine` (14 on
 High, 9 on Medium, further when you aim), beyond how many he is drawn thinned, `figThin` (25 on Low, 36 on Medium,
 50 on High), and how sharp a texture stays when seen at a slant, `aniso` (the colour, then the relief and roughness:
@@ -1241,6 +1250,16 @@ drawn exactly as before. A hedge is the same shape on every quality (both its sh
 and so is each of a bush's masses (each has a stream of its own): Low builds coarser hedge bodies and banks, fewer
 leaf cards, and three of a bush's ring of masses, a little bigger. They cost about 4 to 8% more triangles a frame on
 Low and 6 to 15% on High, with the same number of draw calls.
+
+**Words at the foot of the picture on a computer (25 December 2026; test: `tests/lines.js`).** A radio line is up to three lines long and grows upward; the notice
+(`#h-msg`, "Stop the runner...") and the prompt (`#h-prompt`) stand at 70% and 62% of the height, or, in a low window, just above where a third line would be, because at 960x540
+the notice was printed through it. The test reads every radio line, notice and prompt from the source and tries the longest together in eight windows and both languages.
+
+**Where the sounds are made (25 December 2026; test: `tests/sounds.js`).** The 188 sounds take about two seconds of sums once Deploy has been pressed (only then is
+the sample rate known). They used to be done between the frames, in bites of up to 50 ms, so the first seconds of every mission stuttered. Now `js/audio.js` starts
+itself as a Worker (`sendOut()`; the last lines of the file are the Worker's side), two sounds asked for at a time, in the same order as before, and handed over
+without a copy; the same samples to the last one. The three menu sounds are still made at once on the page. A browser without Workers, or one whose Worker breaks or
+gives no answer in 8 s, makes them on the page as before. `MO.audio._drain()` (tests) fetches everything home and finishes it there.
 
 **Sound mix (December 2026):** every layer (the guns with every other sound, the rain bed with the distant battle,
 and the music) goes into the master compressor 8 dB down (`MIX_IN` in `audio.js`), comes out 3.5 dB up (`MIX_OUT`)

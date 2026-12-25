@@ -9,9 +9,10 @@
 <script>
 // Every game's own address (see README): ascoding11.com/slipstream, a game's name in lower case with dashes or its
 // folder name, opens that game on the home page, and /backroom (or /backrooms) opens the whole Back Room there. These
-// aren't files, so they land here first and are sent on as /#play=<word>; the home page does the rest. The address bar
+// are answered by the small pages in go/ on ascoding11.com (_redirects), so a link in a chat has a name and a picture;
+// anywhere else, or typed in capitals, they aren't files, so they land here and are sent on as /#play=<word>; the home page does the rest. The address bar
 // shows them while a game is open, so reloading, sharing or bookmarking one lands here. An invite code after one
-// (/trivium#tv-1234) is passed on as it is. Keep GO in step with the Back Room's cards when a game is added or renamed.
+// (/trivium#tv-1234) is passed on as it is. After a change to GO, run .claude/scripts/gen_address_pages.mjs. Keep GO in step with the Back Room's cards when a game is added or renamed.
 (function () {
   // The last two lines are the archived games (ARCHIVED in e63334287a3deaa3/feedback.js), by folder; Starhop and Abyssal
   // also have a page at the site root that does the same. sw.js reads this list too, for reloading a game offline.
@@ -46,6 +47,7 @@
   var PAGES = {
     game: 'play', arcade: 'play', study: 'productivity', 'study-tools': 'productivity', tools: 'productivity', homework: 'productivity',
     planner: 'docket', calendar: 'docket', canvas: 'canvas-wrapped', wrapped: 'canvas-wrapped', canvaswrapped: 'canvas-wrapped',
+    'handwriting-typewriter': 'handwriting', handwritten: 'handwriting', 'my-handwriting': 'handwriting', myhandwriting: 'handwriting',
     college: 'prompted', essays: 'prompted', essay: 'prompted', prompts: 'prompted', market: 'marketplace',
     places: 'explore', help: 'contact', support: 'contact', feedback: 'contact'
   };

@@ -222,27 +222,30 @@
     if (L.length >= 8) { let k = 0, bd = 1e9; for (let i = 0; i < L.length; i++) { const d = Math.hypot(L[i].x - w.x, L[i].y - w.y, L[i].z - w.z); if (d < bd) { bd = d; k = i; } } L[k].R = Math.min(0.16, L[k].R * 1.15); return; }
     L.push(w);
   }
-  /* his figure's triangles by the bone each hangs on, with its middle and size, made once for each kind of figure (the same
-     geometry is shared by every man who wears it), so a new wound looks only at the triangles on the bones it can mark */
-  const TRI = new Map();
+  /* his figure's triangles by the bone each hangs on, with its middle and size, so a new wound looks only at the triangles on the
+     bones it can mark. Made once for each geometry (every man who wears it shares it; 5 to 20 ms for a whole figure, so prime() does it behind the loading
+     screen: made at the first hit, it cost a picture just as you hit your first man). Returns the geometries and, for each, its triangles by bone. */
+  const TRI = new Map(), NONE = [];
+  function part(g) {
+    let by = TRI.get(g); if (by) return by; by = []; for (let b = 0; b < 32; b++) by.push([]);
+    const pa = g.attributes.position.array, si = g.attributes.skinIndex.array, ix = g.index ? g.index.array : null, nt = (ix ? ix.length : pa.length / 3) / 3;
+    for (let t = 0; t < nt; t++) { const a = ix ? ix[t * 3] : t * 3, b = ix ? ix[t * 3 + 1] : t * 3 + 1, c = ix ? ix[t * 3 + 2] : t * 3 + 2, b0 = si[a * 4];
+      const cx = (pa[a * 3] + pa[b * 3] + pa[c * 3]) / 3, cy = (pa[a * 3 + 1] + pa[b * 3 + 1] + pa[c * 3 + 1]) / 3, cz = (pa[a * 3 + 2] + pa[b * 3 + 2] + pa[c * 3 + 2]) / 3;
+      let r = 0; for (const v of [a, b, c]) r = Math.max(r, Math.hypot(pa[v * 3] - cx, pa[v * 3 + 1] - cy, pa[v * 3 + 2] - cz));
+      if (b0 < 32) by[b0].push(t, cx, cy, cz, r); }
+    by = by.map((L) => new Float32Array(L)); TRI.set(g, by); return by;
+  }
   function tris(s) {
     const D = s.wd, src = []; for (const m of s.group.children) if (m.isSkinnedMesh && m.visible && m !== s.sh && m !== D.mesh && m.geometry.attributes.skinIndex) src.push(m.userData.fine || m.geometry);      // (his full figure, however far off he is)
-    const key = src.map((g) => g.uuid).join(); let T = TRI.get(key); if (T) return T;
-    const by = []; for (let b = 0; b < 32; b++) by.push([]);
-    src.forEach((g, gi) => { const pa = g.attributes.position.array, si = g.attributes.skinIndex.array, ix = g.index ? g.index.array : null, nt = (ix ? ix.length : pa.length / 3) / 3;
-      for (let t = 0; t < nt; t++) { const a = ix ? ix[t * 3] : t * 3, b = ix ? ix[t * 3 + 1] : t * 3 + 1, c = ix ? ix[t * 3 + 2] : t * 3 + 2, b0 = si[a * 4];
-        const cx = (pa[a * 3] + pa[b * 3] + pa[c * 3]) / 3, cy = (pa[a * 3 + 1] + pa[b * 3 + 1] + pa[c * 3 + 1]) / 3, cz = (pa[a * 3 + 2] + pa[b * 3 + 2] + pa[c * 3 + 2]) / 3;
-        let r = 0; for (const v of [a, b, c]) r = Math.max(r, Math.hypot(pa[v * 3] - cx, pa[v * 3 + 1] - cy, pa[v * 3 + 2] - cz));
-        if (b0 < 32) by[b0].push(gi, t, cx, cy, cz, r); } });
-    T = { src: src, by: by.map((L) => new Float32Array(L)) }; TRI.set(key, T); return T;
+    return { src: src, by: src.map(part) };
   }
   /* the distance along a line (from o, unit direction d, rest pose) to the first triangle of bone bi it crosses, within max;
      -1 when it crosses none. Triangles too far from the line are passed over by their bounding ball first. */
   function surface(s, bi, ox, oy, oz, dx, dy, dz, max) {
-    const T = tris(s), A = T.by[bi]; if (!A || !A.length) return -1; let best = max, hit = false;
-    for (let i = 0; i < A.length; i += 6) { const cx = A[i + 2] - ox, cy = A[i + 3] - oy, cz = A[i + 4] - oz, tc = cx * dx + cy * dy + cz * dz, r = A[i + 5];
+    const T = tris(s); let best = max, hit = false;
+    for (let gi = 0; gi < T.src.length; gi++) for (let i = 0, A = T.by[gi][bi] || NONE; i < A.length; i += 5) { const cx = A[i + 1] - ox, cy = A[i + 2] - oy, cz = A[i + 3] - oz, tc = cx * dx + cy * dy + cz * dz, r = A[i + 4];
       if (tc < -r || tc > best + r) continue; const qx = cx - dx * tc, qy = cy - dy * tc, qz = cz - dz * tc; if (qx * qx + qy * qy + qz * qz > r * r) continue;
-      const g = T.src[A[i]], pa = g.attributes.position.array, ix = g.index ? g.index.array : null, t = A[i + 1], a = ix ? ix[t * 3] : t * 3, b = ix ? ix[t * 3 + 1] : t * 3 + 1, c = ix ? ix[t * 3 + 2] : t * 3 + 2;
+      const g = T.src[gi], pa = g.attributes.position.array, ix = g.index ? g.index.array : null, t = A[i], a = ix ? ix[t * 3] : t * 3, b = ix ? ix[t * 3 + 1] : t * 3 + 1, c = ix ? ix[t * 3 + 2] : t * 3 + 2;
       const e1x = pa[b * 3] - pa[a * 3], e1y = pa[b * 3 + 1] - pa[a * 3 + 1], e1z = pa[b * 3 + 2] - pa[a * 3 + 2], e2x = pa[c * 3] - pa[a * 3], e2y = pa[c * 3 + 1] - pa[a * 3 + 1], e2z = pa[c * 3 + 2] - pa[a * 3 + 2];
       const px = dy * e2z - dz * e2y, py = dz * e2x - dx * e2z, pz = dx * e2y - dy * e2x, det = e1x * px + e1y * py + e1z * pz; if (Math.abs(det) < 1e-9) continue;      // (Moller and Trumbore's test, both faces)
       const iD = 1 / det, sx = ox - pa[a * 3], sy = oy - pa[a * 3 + 1], sz = oz - pa[a * 3 + 2], u = (sx * px + sy * py + sz * pz) * iD; if (u < 0 || u > 1) continue;
@@ -255,9 +258,9 @@
   function rebuild(s) {
     const D = s.wd, L = D.list, T = tris(s), M = T.src.map((g) => new Uint8Array((g.index ? g.index.count : g.attributes.position.count) / 3)), hit = [];
     for (let k = 0; k < L.length; k++) { const w = L[k], reach = w.R * 1.6 + 0.02;
-      for (let j = 0; j < 32; j++) { if (!(w.mask & (1 << j))) continue; const A = T.by[j];
-        for (let i = 0; i < A.length; i += 6) { const dx = A[i + 2] - w.x, dy = (A[i + 3] - w.y) * (A[i + 3] < w.y ? 0.5 : 1.35), dz = A[i + 4] - w.z, r = reach + A[i + 5];
-          if (dx * dx + dy * dy + dz * dz < r * r) { const gi = A[i], t = A[i + 1]; if (!M[gi][t]) hit.push(gi, t); M[gi][t] |= 1 << k; } } } }
+      for (let j = 0; j < 32; j++) { if (!(w.mask & (1 << j))) continue;
+        for (let gi = 0; gi < T.src.length; gi++) for (let i = 0, A = T.by[gi][j]; i < A.length; i += 5) { const dx = A[i + 1] - w.x, dy = (A[i + 2] - w.y) * (A[i + 2] < w.y ? 0.5 : 1.35), dz = A[i + 3] - w.z, r = reach + A[i + 4];
+          if (dx * dx + dy * dy + dz * dz < r * r) { const t = A[i]; if (!M[gi][t]) hit.push(gi, t); M[gi][t] |= 1 << k; } } } }
     const n = hit.length / 2, P = new Float32Array(n * 9), SI = new Uint16Array(n * 12), SW = new Float32Array(n * 12), MK = new Float32Array(n * 3);
     for (let h = 0; h < n; h++) { const gi = hit[h * 2], t = hit[h * 2 + 1], g = T.src[gi], pa = g.attributes.position.array, si = g.attributes.skinIndex.array, sw = g.attributes.skinWeight.array, ix = g.index ? g.index.array : null, mk = M[gi][t];
       for (let j = 0; j < 3; j++) { const v = ix ? ix[t * 3 + j] : t * 3 + j, o = h * 3 + j;
@@ -360,6 +363,15 @@
     if (!ready) return; parts.live = 0; parts.geo.instanceCount = 0; dPtr = 0; dCount = 0; dmesh.geometry.setDrawRange(0, 0);
     for (const s of MO.enemies.list.concat(MO.enemies.extra)) Wd.forget(s);
   };
+  /* behind the loading screen (main.js): the triangles of every loadout this figure carries, hidden ones too (see part()); then, with `fall`, a round
+     through him and his fall, unseen, so the browser has met that code before the first man you hit */
+  Wd.prime = (s, fall) => {
+    if (!ready) return; for (const m of s.group.children) if (m.isSkinnedMesh && m.userData.fine && !m.userData.spare) part(m.userData.fine);
+    if (!fall) return; s.group.updateMatrixWorld(true); const k = { x: s.x, y: s.y + 1.25, z: s.z + 0.12, dx: 0, dy: 0, dz: -1, f: 12, kind: 'shot', zone: 'chest', gun: 'smg' };
+    for (const zone of ['chest', 'lTh', 'head']) mark(s, zone, k.x, zone === 'head' ? s.y + 1.65 : zone === 'lTh' ? s.y + 0.8 : k.y, k.z, 0, 0, 0, -1); rebuild(s); Wd.forget(s);
+    const r = MO.rag.make(s, k); for (let i = 0; i < 45; i++) MO.rag.update(r, s, 0.033);
+  };
+  Wd.made = () => TRI.size;      // (tests: how many figures' triangles are ready)
   Wd.forget = (s) => { const D = s.wd; if (!D) return; if (D.mesh) { D.mesh.parent && D.mesh.parent.remove(D.mesh); D.mesh.geometry.dispose(); } s.wd = null; };
 
   /* made once the renderer and the scene are up. The overlay's shader is built with everything else before play (R.warm draws

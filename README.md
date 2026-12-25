@@ -159,6 +159,7 @@ What each part of the site is, in the order it was written.
 - **Search engines** [notes](_docs/site/search-engines.md): which pages are indexed and which are not
 - `play/` [notes](_docs/site/play.md): the public Games pages, made so Google can see the site's games
 - `logo/` [notes](_docs/site/logo.md): the ASCoding logo in two versions that differ only in one colour
+- `lib/engine/` [notes](_docs/site/engine-tools.md): physics, paths and crowds, lighter models, noise and effects for new high-end 3D games
 - `.claude/skills/` [notes](_docs/site/claude-skills.md): skills that Claude Code picks up by itself when working in this repo
 - `.claude/agents/` [notes](_docs/site/claude-agents.md): one Claude Code subagent per game, named after the game's current display name
 - `e63334287a3deaa3/index.html` [notes](_docs/site/back-room-page.md): the Back Room page (with `games.css`)
@@ -222,6 +223,7 @@ What each part of the site is, in the order it was written.
 - `e63334287a3deaa3/door.js` [notes](_docs/site/door.md): the way into the admin page
 - `e63334287a3deaa3/adminkey.js` [notes](_docs/site/adminkey.md): the admin key
 - `e63334287a3deaa3/d06440218d1813a3/` [notes](_docs/site/admin-page.md): the admin page
+- `e63334287a3deaa3/d06440218d1813a3/codemap/` [notes](_docs/site/code-map.md): the admin page's Code map tab, how the shared files fit together
 - `harvest-steps/` [notes](_docs/site/harvest-steps.md): the Harvest Steps workbench
 - `daedalus/` [notes](_docs/site/daedalus.md): Project Daedalus, a build plan for a compact one-stick Bluetooth LE game controller made in a batch of about 30
 - `about/` [notes](_docs/site/about.md): the About page and the guides
@@ -235,6 +237,7 @@ What each part of the site is, in the order it was written.
 - `docket/` [notes](_docs/site/docket.md): Docket, a study planner for Canvas students
 - `prompted/` [notes](_docs/site/prompted.md): Prompted, a supplemental essay tracker for college applicants
 - `canvas-wrapped/` [notes](_docs/site/canvas-wrapped.md): Canvas Wrapped, a year in review for Canvas students
+- `handwriting/` [notes](_docs/site/handwriting.md): Handwriting Typewriter, photograph your handwriting and type in it
 - `firsthand/` [notes](_docs/site/firsthand.md): two college applications, explained (preview, admin page only)
 - `e63334287a3deaa3/m/` [notes](_docs/site/phone-page.md): the phone version of the Back Room
 - `e63334287a3deaa3/keepsave.js` [notes](_docs/site/keepsave.md): a game left open in an old tab never saves over a newer one, and a game says so when it can't save
@@ -247,10 +250,12 @@ What each part of the site is, in the order it was written.
 
 Too short to need a file of their own:
 
+- `go/`: the small pages behind the games' own addresses, so a link sent in a chat shows the game's name and picture ([notes](_docs/site/typed-game-addresses.md)).
 - `showcase/`: only a short page that sends old links to the home page. It was the landing page for ascoding11.com until December 2026 (owner decision to remove it: both addresses now open straight on the home page; the old page is in the git history). `_redirects` does the same on ascoding11.com.
 - `projects/`: the Web Development Projects page, with a full card for each game
 - `productivity/`: the Productivity page, with a full card for each tool
 - `engineering/`: the Engineering Projects page, with a full card for each engineering project (four workbenches and one build plan, Project Daedalus)
+- `analytics/` [notes](_docs/site/analytics.md): the visit counter and the owner's visitor stats page, and how it stays inside Firebase's free daily reads
 - `account/account.js`: optional Google sign-in, added to every page with the shared top bar. Uses the `rumblekarts` Firebase project (same as the analytics and the Back Room games). Signed-in visitors get a row in Firestore `members/{uid}` (name, email, photo, first/last visit, page count and the analytics visitor IDs of their browsers), which the analytics dashboard shows under Signed-in visitors. The Back Room games reuse a signed-in account instead of switching to an anonymous one.
 - `site.css`: the shared base styles: page layout, the top bar, project cards, steps, buttons and the reading pages (`.guide`), with its own colours (pale green-white, or dark green in dark mode) and tall Big Shoulders Display headings. Those colours and that font show as they are only on the Back Room page, the admin page and the phone page; the home page has its own look on top, and the other public pages load `pages.css` straight after it. Change the public pages' look in `pages.css`, not here.
 - `logo/share-card.jpg`: the link preview, the picture messaging apps and social sites show when someone sends a link to the home page (`og:image` and `twitter:image` in `index.html`; 1200 × 630). Slanted strips of real gameplay and of Docket above the logo and name, in the home page's colours. `.claude/scripts/share_card.js` draws it from the pages' own `preview.jpg` pictures: `node .claude/scripts/share_card.js` from the repo root (needs Playwright); swap a game in `SLATS` at the top, released games only. Apps remember a picture by its address, so give a very different one a new file name. The other public pages keep their own preview pictures.

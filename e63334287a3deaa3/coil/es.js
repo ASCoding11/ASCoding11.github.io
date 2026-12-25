@@ -32,7 +32,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Could not reach the game server. Check your connection, or play Practice.': 'No se pudo llegar al servidor del juego. Revisa tu conexión o juega Práctica.',
   'Signing in to the game server timed out. Check your connection, or play Practice.': 'Se agotó el tiempo para entrar al servidor. Revisa tu conexión o juega Práctica.',
   'That room is full ({n} players). Try another code.': 'Esa sala está llena ({n} jugadores). Prueba otro código.',
-  'Invite link copied. Your friends open it and enter the code to join.': 'Invitación copiada. Tus amigos la abren y ponen el código para entrar.',
+  'Invite link copied. Your friends open it to join.': 'Invitación copiada. Tus amigos la abren y entran.',
   'You were invited to room cl-{c}. Press Play in room to join.': 'Te invitaron a la sala cl-{c}. Pulsa Jugar en sala para entrar.',
   // keybinds panel
   'Boost': 'Turbo', 'Hold. Left click works too': 'Mantener. También sirve el clic izquierdo', 'Turn left': 'Girar a la izquierda', 'Turn right': 'Girar a la derecha',

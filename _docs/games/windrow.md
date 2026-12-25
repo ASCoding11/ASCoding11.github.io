@@ -12,7 +12,8 @@ wall, prop, colour and its scenery; then `story-gull.js`, `story-brook.js` and `
 stories), the drawing kit (`surfaces.js`, `parts.js`, `plants.js`, `places.js`; see **The look** below), `world.js`
 (the engine: it builds whichever story's plan is active, its collision grid and everything that stands still),
 `leaves.js` (the leaf simulation and its drawing), `audio.js` (every sound, made in code), `hands.js` (gloves,
-sleeves and the motor housing the blower and the vacuum share), `models.js` (sack, rake, blower, finder beams) and
+sleeves and the motor housing the blower and the vacuum share), `grab.js` (the gloves sweeping leaves up and pouring them into the sack), `models.js` (sack, rake,
+blower, finder beams) and
 `game.js` (player, tools, money, HUD, menus, saving, the frame loop); `es.js` is its Spanish. Everything is drawn
 and textured in code; nothing is downloaded.
 
@@ -37,6 +38,24 @@ so older levels carry over) widens the circle in four steps, and kneeling (the k
 twice the leaves. Steady hands (`hold`, which kept grabbing while the button was held) was taken out of the shed:
 `up.hold` stays in the save but is always 0, and a save that had it gets its 120 acorns back once on loading (with a
 notice when play starts).
+
+**What a grab looks like** (`grab.js`, `vm.grab`; December 2026, made two-handed the same month after Arjun asked for a
+better pick-up animation, not a better glove): both gloves go down to either side of the circle, sweep its leaves
+together into a heap, cup it, lift it (a few slip off, copies only), and pour it into the sack over the left hand. The
+sack sinks out of the way, comes up to meet them and dips under the load, the heap in its mouth rises once they have
+landed, and the left glove takes hold of the edge again. About 1.3 s for one click, in parts (`LONG`, `REACH` to `BACK`).
+It is only a picture: the leaves are taken at the click and count within 0.35 s (it was 0.24 s with one hand).
+`scoop` and `step` in `leaves.js` slide them along the ground between the gloves (`vm.grab.target`: the middle, the
+sideways direction and how far apart the gloves are; `lift` once they have left the ground), and `onGone` in `game.js`
+hands each one to `vm.grab.arrive` with where it lay, so it carries on from there in its own shape and colour (up to 80,
+30 with plain shapes). No click waits for the picture: while the gloves gather, another click adds a sweep and the heap
+grows (up to `GATHER`), while they carry it hurries them, and later it drops what is left and starts again. A handful
+of a few leaves is drawn higher and bigger (`few`), or the gloves would hide it. The gloves close with two morph
+targets (`grabber(side)` in `hands.js`); a look that swaps their shape must keep `morphAttributes` (`parts` in
+`locker.js`). Between grabs the left hand is a fist of its own (`vm.lh`) on the sack: `vm.lhold` moves it, so the
+change from the open glove happens halfway back, where nobody sees it. On a tall phone screen the hands and
+sack stand farther off and closer together, so that both are in the picture. `Leaves.coming()` is what is on its way
+into the sack, so quick clicks can't overfill it. A story's tool still sends leaves to `ctx.bag` with `X.toBag`.
 
 **Bins:** with anything in the sack, standing within `BIN_R` (3.2 m) of a bin's middle (it is 1.4 m across) shows
 the prompt (`#hPrompt`: the Use key, E, and "Empty your sack"; on touch the gold `#tAct` button instead); Use or
@@ -118,6 +137,17 @@ bins, nets and the rest. `hands.js` makes the gloves as one smooth skin over sof
 green fingertips and palms, a red cuff and a leaf sewn on the back: keep them plain and plump, because an earlier
 tan leather pair with knuckles and seams looked like bare, scarred hands), in two poses (open, and closed round a
 handle; `hold` puts a closed hand on a handle and leads its sleeve to the elbow).
+
+**Loading and speed (December 2026).** The gloves are the one shape that takes long to work out and is not on the title,
+so `hand()` in `hands.js` hands out an empty geometry (with every attribute a glove has, so the shaders built under the
+title fit) and `WR.fillHands` fills it: one a timer tick once the title is drawing, all that are left in `resume()`, and
+in `locker.js` before it dresses a glove. Anything new that reads a glove's vertices must call `WR.fillHands()` first.
+A glove made from another one (`grabber`, which copies the open glove) needs a job of its own after that one's: without
+it the picking glove was missing in play, with only its sleeve showing.
+Under 20 pictures a second `frame` in `game.js` runs `update` two or three times a picture (0.05 s at most each, 0.15 s
+in all), so walking, leaves and the clock keep their speed; at 20 and over nothing is different. While a menu is up over
+the game `AutoRes.hold(true)` stops `autores.js` judging the undrawn frames. The litter sheet's texture is sent to the
+graphics card only when it changed. `renderer.debug.checkShaderErrors` is on only on localhost.
 
 **Fine or plain:** `WR.fine` is decided once, when the page opens: false on phones and on Low, which get plainer
 shapes (about half as many triangles), so a change of graphics shows its shapes the next time the game opens. If a

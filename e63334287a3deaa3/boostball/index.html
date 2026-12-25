@@ -4939,7 +4939,7 @@ $('again').onclick=()=>{
 };
 $('copyInvite').onclick=()=>{
   const url=location.origin+'/#'+Net.room;
-  const done=ok=>{$('inviteMsg').textContent=ok?'Invite link copied. Friends who open it and enter the code land in this room.':'Copy this link: '+url};
+  const done=ok=>{$('inviteMsg').textContent=ok?'Invite link copied. Friends who open it land in this room.':'Copy this link: '+url};
   try{navigator.clipboard.writeText(url).then(()=>done(true),()=>done(false))}catch(e){done(false)}
 };
 function segBind(id,attr,get,set){

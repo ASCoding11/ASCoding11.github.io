@@ -3310,7 +3310,7 @@ function menuSeg(id,key,num){$(id).addEventListener('click',e=>{const b=e.target
 menuSeg('lapsSeg','laps',1);menuSeg('diffSeg','diff',0);
 function copyInvite(msgEl){
   const url=location.origin+'/#'+Net.room;
-  const done=ok=>{msgEl.textContent=ok?'Invite link copied. Friends open it and enter the code to join.':url};
+  const done=ok=>{msgEl.textContent=ok?'Invite link copied. Friends open it to join.':url};
   try{navigator.clipboard.writeText(url).then(()=>done(true),()=>done(false))}catch(e){done(false)}
 }
 $('lbInvite').onclick=()=>copyInvite($('lbMsg'));
