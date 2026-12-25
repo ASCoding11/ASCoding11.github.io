@@ -1,0 +1,13 @@
+{
+  "kind": "fix",
+  "title": "Asteroid Run: your best run today now reads in Spanish",
+  "tags": ["Asteroid Run"],
+  "items": [
+    "In Spanish, the Daily run button now shows how far you got today in Spanish too."
+  ],
+  "es": {
+    "Asteroid Run: your best run today now reads in Spanish": "Asteroid Run: tu mejor carrera de hoy ya sale en español",
+    "Asteroid Run": "Asteroid Run",
+    "In Spanish, the Daily run button now shows how far you got today in Spanish too.": "En español, el botón Carrera del día ahora también muestra en español hasta dónde llegaste hoy."
+  }
+}
