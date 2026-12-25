@@ -216,7 +216,7 @@ async function makePlayer(lab, { name = 'Player', phone = false, root = ROOT, dr
   const p = { name, phone, line, ctx, browser, errors: [], logs: [], page: null, setRoot: r => { at = r; } };
   p.open = async url => {
     const page = p.page = await ctx.newPage();
-    page.on('pageerror', e => p.errors.push(String(e.message || e).split('\n')[0].slice(0, 200))); page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') p.logs.push(m.text().slice(0, 240)); });
+    page.on('pageerror', e => p.errors.push(String(e.message || e).split('\n')[0].slice(0, 200) + ((String(e.stack || '').match(/[^\s(/]+\/[^\s(/]*:\d+:\d+/g) || []).slice(0, 3).map(w => ' < ' + w).join('')))); page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') p.logs.push(m.text().slice(0, 240)); });
     page.on('dialog', d => d.accept().catch(() => {})); p.cdp = await ctx.newCDPSession(page);
     await page.goto(SITE + url, { waitUntil: 'load', timeout: 90000 }); return page;
   };

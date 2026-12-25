@@ -273,7 +273,8 @@ test('putterby: a player who reloads during a round keeps their card and the sho
 
 // ---- Golf Tour: the same holes at your own pace, with standings at the end
 const golf = p => p.eval(() => { const { GS, MP, Net } = __fw, r = GS.round; return { id: r && r.match ? r.match.id : 0, i: r ? r.i : 0, scores: r ? [...r.scores] : [], shots: GS.strokes, host: MP.hostUid === Net.uid, cfg: MP.cfg && MP.cfg.id, end: document.getElementById('end').hidden ? '' : document.getElementById('endMatch').textContent }; });
-const holeOut = async (p, n) => { await p.eval(n => { __fw.GS.strokes = n; __fw.holeOut(); __fw.nextHole(); }, n); await sleep(500); };
+// (not while the next hole is still behind the loading screen: nobody can play then either)
+const holeOut = async (p, n) => { await until(() => p.eval(() => document.getElementById('loading').hidden), 30000); await p.eval(n => { __fw.GS.strokes = n; __fw.holeOut(); __fw.nextHole(); }, n); await sleep(500); };
 async function golfMatch(a, b) {
   await press(a, 'tOnline'); await press(b, 'tOnline');
   if (!await until(async () => (await golf(a)).host, 15000)) throw new Error('nobody runs the room'); await a.eval(() => { __fw.MP.cfg.mode = 'q3'; document.getElementById('onStart').click(); });
