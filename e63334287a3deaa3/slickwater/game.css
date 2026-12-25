@@ -91,6 +91,8 @@ kbd{font:600 15px/1.2 var(--f);background:rgba(238,240,236,.13);border-radius:3p
   #map.finding #mapSide{display:block;width:100%;max-height:none;bottom:0;border-radius:0;background:#0f161d;z-index:2} #mapPick{left:50%;max-width:calc(100vw - 24px);min-width:min(320px,calc(100vw - 24px));gap:3px 16px;padding:12px 12px 12px 16px} #mapPick b{font-size:19px} #mpLine{font-size:15.5px} #mpMeta{font-size:14.5px} }
 @media (max-width:760px){ #mapTop{flex-wrap:wrap;gap:8px 10px} #mapTop>div{order:3;flex:1 0 100%} #mapFind{flex:1 1 0} #mapPick{width:calc(100vw - 24px)} }
 @media (max-height:480px){ #mapPick{max-width:min(520px,calc(100vw - 170px))} }
+/* (low: the zoom buttons go into the corner, clear of the kinds of place, and those step aside for the card) */
+@media (max-height:480px){ #mapZoom{top:auto;bottom:var(--b);transform:none} } @media (max-height:345px){ #mapZoom .btn{width:46px;height:44px;min-height:44px} #map:has(#mapPick:not([hidden])) #mapShow{visibility:hidden} }
 
 /* ---------- HUD (js/hud.js). --m is the margin to the edge of the screen; zoom makes all of it larger on high windows and as Settings say.
    What can grow (prompt, choices, talk) is stacked in the flow of #hud, so a long line pushes its neighbours instead of covering them */
@@ -326,7 +328,9 @@ body.touch #tel{right:calc(10px + env(safe-area-inset-right));bottom:calc(10px +
 #tel .lr:not(:has(>span))>b{grid-row:1/3} #tel .lr:not(:has(>span))>em{grid-row:1/3}
 body.touch #touch .tb{scale:var(--ts,1)} @media (max-width:760px){ .binds.binds{columns:1} }
 #hint{position:fixed;z-index:10;right:max(24px,env(safe-area-inset-right));bottom:calc(176px*var(--ui,1));max-width:min(400px,60vw);display:flex;align-items:center;gap:6px;padding:11px 16px 11px 12px;background:rgba(12,17,22,.8);border-radius:3px;font:500 calc(17px*var(--ui,1))/1.3 var(--f);color:var(--chalk);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s,transform .25s,visibility 0s .25s;pointer-events:none} #hint.on{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .25s} #hint kbd{background:var(--chalk);color:var(--night)} #hint span{margin-left:6px} body:is(.inmenu,.phone,.shooting) #hint,[data-hud=off] #hint{display:none}
-body.touch #hint{bottom:auto;right:auto;left:50%;translate:-50% 0;top:calc(272px + env(safe-area-inset-top));width:max-content;max-width:min(320px,84vw);font-size:16px;padding:9px 14px} body.touch #hint span{margin:0} @media (orientation:landscape){ body.touch #hint{left:max(66vw,calc(var(--l) + 124px + min(280px,33vw) + 12px + 14vw));top:calc(66px + env(safe-area-inset-top));max-width:25vw} }
+body.touch #hint{bottom:auto;right:auto;left:50%;translate:-50% 0;top:calc(272px + env(safe-area-inset-top));width:max-content;max-width:min(320px,84vw);font-size:16px;padding:9px 14px} body.touch #hint span{margin:0} @media (orientation:landscape){ body.touch #hint{--fw:calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right));left:max(calc(env(safe-area-inset-left) + var(--fw)*.66),calc(var(--l) + 124px + min(280px,33vw) + 12px + var(--fw)*.14));top:calc(66px + env(safe-area-inset-top));max-width:calc(var(--fw)*.25)}
+  /* (in a car it ends where the use button begins, --uw wide: js/hud.js) */
+  body.touch.driving.use #hint{left:auto!important;translate:none;right:calc(76px + var(--uw,84px) + env(safe-area-inset-right));max-width:max(130px,calc(100vw - 88px - var(--uw,84px) - env(safe-area-inset-right) - var(--l) - 124px - min(280px,33vw)))} }
 
 /* the radio's own strip (js/radio.js): never over a menu, and under the round map where the screen is narrow */
 body.inmenu #radioTag,body.inmenu #radioBtn{display:none!important}
