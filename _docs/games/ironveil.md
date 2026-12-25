@@ -56,8 +56,6 @@ breach: before, he saw you two to four seconds after you got control, even if yo
 `js/sky.js` (`storm`, `fire`, `sea`, `grey`, `moon`, `blizzard`), named by a mission as `mood`, or as `light` where
 Warzone builds its map from the same mission (Night Drop; Warzone ignores `light`). `fig` is what makes a man stand
 out at 30 m on Low: measure it with `tests/play.js --sight` after any change to a mood.
-A test that draws should stub `Element.prototype.requestPointerLock` (as `tests/drill.js` does): a browser without a screen that holds the pointer sends
-itself mouse moves without end (145,000 in two pictures), and each picture takes 10 seconds instead of half a one. A real computer does not do this.
 
 **No last stand wins itself (24 December 2026):** a mission's `lean` (a share of the squad's usual aim, `squad.js`)
 applies once you have not fired or thrown for 15 s. Night Drop's rally point, Bridge at Dawn's hold, The Battery's
@@ -1319,6 +1317,8 @@ prints what the scripted player saw (the game's state, health, ammunition, the s
 nearest soldiers), and it waits on the game's state, not on fixed times, so it can run while the machine is busy;
 running two at once is a cheap way to find a fault that only shows on a slow machine. A check that stops (a browser
 that dies, a wait that runs out) counts as a failure and the run goes on.
+A test that draws should stub `Element.prototype.requestPointerLock` (as `tests/drill.js` does): a browser without a screen that holds the pointer sends
+itself mouse moves without end (145,000 in two pictures), and each picture takes 10 seconds instead of half a one. A real computer does not do this.
 
 **Saving:** `localStorage` `ironveil:save` = `{v: 2, settings: {quality, sens, invertY, vol, music, fov, blood,
 keys, autoReload, diff, shake, flash}, missions: {nightdrop: {done, best, time}, radiomast: {...}, bridge: {...}},
