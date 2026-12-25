@@ -80,6 +80,7 @@ export default {
     { name: 'creeping is as loud as running', find: 'const kind = run ? 2 : crouch ? 0 : 1;', put: 'const kind = 2;', test: 'it hears you run, and not creep' },
     { name: 'water does nothing', find: 'P.san = Math.min(100, P.san + 40);', put: '', test: 'almond water calms you, and the flashlight runs down' },
     { name: 'every difficulty is Easy', find: 'G.diff = DIFFS[SET.diff] || DIFFS[1];', put: 'G.diff = DIFFS[0];', test: 'Nightmare comes for you sooner than Easy, and each has a best of its own' },
+    { name: 'the first run keeps the difficulty of before', find: 'G.diff = DIFFS[SET.diff] || DIFFS[1];', put: '', test: 'the difficulty you choose on the menu is the one you play' },
     { name: 'one best for all difficulties', find: 'BEST[SET.diff] = Math.round(G.t);', put: 'BEST[0] = BEST[1] = BEST[2] = Math.round(G.t);', test: 'Nightmare comes for you sooner than Easy, and each has a best of its own' },
     { name: 'the difficulty is forgotten', find: 'SET.diff = +b.dataset.diff; saveSet();', put: 'SET.diff = +b.dataset.diff;', test: 'Nightmare comes for you sooner than Easy, and each has a best of its own' },
     { name: 'Listen points to any tape', find: 'if (d < bd) { bd = d; b = t; }', put: 'b = t;', test: 'Listen points to the nearest tape and then to the exit, and it can hear you listen' },
@@ -90,5 +91,4 @@ export default {
     { name: 'the pause button does nothing', find: "if (e.code === 'KeyP') pauseGame();", put: '' },
     { name: 'the best is not kept', find: 'function saveBest() { try {', put: 'function saveBest() { return; try {' },
   ],
-  known: [{ test: 'the difficulty you choose on the menu is the one you play', has: 'and the results say:', bug: 'the first run from the menu is played on the difficulty the map behind the menu was made for, and its time is saved for the one you chose' }],
 };
