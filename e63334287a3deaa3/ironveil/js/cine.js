@@ -27,7 +27,7 @@
   'use strict';
   const MO = window.MO, C = MO.cine = { on: false, films: {} }, PI = Math.PI;
   const $ = (id) => document.getElementById(id), lerp = MO.lerp;
-  let film = null, src = null, si = -1, st = 0, done = null, S = null, el = null, capKey = '', slideT = -1, fov0 = 74, mapK = -1, lockSeen = false;
+  let film = null, src = null, si = -1, st = 0, done = null, S = null, el = null, capKey = '', slideT = -1, fov0 = 74, mapK = -1, lockSeen = false, far0 = -1;
 
   // ---------------------------------------------------------------------------------------------------- the stage
   class Stage {
@@ -47,7 +47,7 @@
       for (const a of this.actors) { MO.enemies.bandSize(a); const c = a.cine; let tx = a.x, tz = a.z, sp = 0, face = c.face;
         if (c.pts && c.i < c.pts.length) { const p = c.pts[c.i]; tx = p[0]; tz = p[1]; const d = Math.hypot(tx - a.x, tz - a.z); if (d < 0.35) { c.i++; if (c.i >= c.pts.length) { if (c.endFace !== undefined) c.face = c.endFace; if (c.endCrouch !== undefined) c.crouch = c.endCrouch; } } else { sp = c.sp; face = Math.atan2(tx - a.x, tz - a.z); c.face = face; } }
         EN.drive(a, dt, tx, tz, sp, face, false, c.crouch && sp < 0.1, 0); }
-      for (const f of MO.squad.list) if (f.alive && f.group && f.group.visible) EN.drive(f, dt, f.x, f.z, 0, f.h, false, false, 0); }
+      for (const f of MO.squad.list) if (f.alive && f.group && f.group.visible) { EN.bandSize(f); EN.drive(f, dt, f.x, f.z, 0, f.h, false, false, 0); } }
     drop(list) { for (const a of list) { const i = this.actors.indexOf(a); if (i >= 0) { this.actors.splice(i, 1); try { a.remove(); } catch (e) {} } } }
     squad(on) { for (const f of MO.squad.list) if (f.group) f.group.visible = on; }      // the men who start the mission beside you: out of the picture until a shot wants them
     clear() { this.squad(true); for (const a of this.actors) { try { a.remove(); } catch (e) {} } this.actors.length = 0;
@@ -135,6 +135,8 @@
   C.play = (f, onEnd) => {
     dom(); src = f; film = typeof f === 'function' ? f(MO.level) : f; done = onEnd || null; S = new Stage(); si = -1; st = 0; C.on = true; capKey = ''; slideT = -1; mapK = -1; lockSeen = false;
     fov0 = MO.R.camera.fov; el.box.classList.add('on'); el.brief.classList.remove('on'); el.skip.lastChild.textContent = MO.T('Skip'); el.black.style.opacity = 1; el.cap.classList.remove('on'); el.slug.classList.remove('on'); el.map.classList.remove('on');
+    // the light that picks far men out for you in a fight on Low (sky.js) made them white as bones in a film, where nobody has to be spotted
+    if (far0 < 0) far0 = MO.shared.uFar.value; MO.shared.uFar.value = Math.min(far0, 2.5);
     S.squad(false); MO.R.hideWeapon = true; if (MO.audio && MO.audio.ready) MO.audio.setIntensity(film.music === undefined ? 0.4 : film.music);
     next();
   };
@@ -153,7 +155,7 @@
     el.brief.classList.add('on'); el.skip.lastChild.textContent = MO.T(id === 'end' ? 'Continue' : 'Start the mission');
     const s0 = MO.level.spawn, yaw = s0.yaw || 0, cam = MO.R.camera; cam.fov = fov0; cam.updateProjectionMatrix(); cam.position.set(s0.x, (s0.y || 0) + 1.66, s0.z); cam.lookAt(s0.x - Math.sin(yaw) * 20, (s0.y || 0) + 1.66, s0.z - Math.cos(yaw) * 20); MO.player.pos.set(s0.x, 0, s0.z); };      // (behind the slide the camera already stands where you start, so the first look round is ready)
   /* the film's own things out of the world; skipped in the middle of a shot, that shot first puts back what it changed */
-  function strike(cut) { const cur = cut !== false && film && film.shots[si]; if (cur && cur.off && S) { try { cur.off(S); } catch (e) { MO.errors.push('cine off: ' + e.message); } } if (S) S.clear(); S = null; }
+  function strike(cut) { if (far0 >= 0) { MO.shared.uFar.value = far0; far0 = -1; } const cur = cut !== false && film && film.shots[si]; if (cur && cur.off && S) { try { cur.off(S); } catch (e) { MO.errors.push('cine off: ' + e.message); } } if (S) S.clear(); S = null; }
   C.stop = (skipped) => {
     if (!C.on) return; C.on = false; const cb = done, id = MO.missions.current.id; done = null;
     strike(!!skipped); slideT = -1; el.box.classList.remove('on'); el.brief.classList.remove('on'); el.map.classList.remove('on'); el.black.style.opacity = 0; capKey = '';
@@ -166,6 +168,7 @@
   C.update = (dt) => {
     if (!C.on) return; if (MO.input.locked) lockSeen = true;
     if (slideT >= 0) { slideT += dt; return; }
+    if (st >= film.shots[si].t) { next(); if (!C.on) return; }      // (the cut comes first: at the end of a frame, the next shot's men and props were drawn once from where the last one stood)
     const sh = film.shots[si], cam = MO.R.camera, P = MO.player; st += dt;
     const k = MO.sat(st / sh.t), ke = sh.ease ? MO.smoother(k) : k;
     // the picture: from and to black
@@ -186,7 +189,6 @@
     if (sh.cap) { const list = typeof sh.cap === 'string' ? [[0.5, sh.cap]] : sh.cap; let cur = null; for (const q of list) if (st >= q[0]) cur = q; if (cur && st > sh.t - 0.25 && !sh.capHold) cur = null; caption(cur ? cur[2] || '' : '', cur ? cur[1] : ''); }
     if (sh.tick) { try { sh.tick(S, k, dt, st); } catch (e) { MO.errors.push('cine tick: ' + (e && e.message || e)); sh.tick = null; } }
     S.step(dt);
-    if (st >= sh.t) next();
   };
   /* for the tests and the Story screen: every film's length in seconds */
   C.stage = () => S;      // (for the tests)

@@ -444,14 +444,18 @@ async function soundRun(DUR) {
     const page = await ctx.newPage(); page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); }); page.on('pageerror', (e) => errs.push(e.message));
     await page.goto(BASE + '/e63334287a3deaa3/ironveil/?q=low&unlock=1&nocine=1&m=' + mission, { waitUntil: 'load' }); await page.waitForFunction('window.__ready === true', null, { timeout: 180000 });
     await page.evaluate(() => __mo.deploy(false, true)); await page.waitForFunction(() => MO.mission.state !== 'title' && MO.mission.state !== 'boot', null, { timeout: 60000 });
-    const r = await page.evaluate(() => { window.requestAnimationFrame = () => 0; const was = MO.mission.state; let n = 0, shots = 0, caps = new Set(), last = null;
-      while (MO.mission.state === 'cine' && n < 3000) { __mo.step(1); n++; const t = document.getElementById('c-txt').textContent; if (t && t !== last) { caps.add(t); last = t; } }
-      const S = MO.cine.stage(); return { was: was, t: +(n * 0.033).toFixed(1), state: MO.mission.state, on: MO.cine.on, caps: caps.size, left: S ? S.actors.length + S.things.length : 0, gun: !MO.R.hideWeapon, box: document.getElementById('cine').classList.contains('on'),
+    const r = await page.evaluate(() => { window.requestAnimationFrame = () => 0; const was = MO.mission.state, D = MO.missions.current, far = D.far === undefined ? MO.mood.far || 0 : D.far; let n = 0, band = 0, white = 0, caps = new Set(), last = null;
+      while (MO.mission.state === 'cine' && n < 3000) { __mo.step(1); n++; const S = MO.cine.stage(), cm = MO.R.camera, look = Math.tan(cm.fov * Math.PI / 360) / 0.7536; white = Math.max(white, MO.cine.on ? MO.shared.uFar.value : 0);
+        // (a man who looks nearer than 15 m wears his arm band at its own size, 1)
+        if (S && MO.cine.on) for (const f of S.actors.concat(MO.squad.list)) if (f.bands && f.group && f.group.visible && Math.hypot(f.x - cm.position.x, f.z - cm.position.z) * look < 13) band = Math.max(band, f.bands[0].scale.y);
+        const t = document.getElementById('c-txt').textContent; if (t && t !== last) { caps.add(t); last = t; } }
+      const S = MO.cine.stage(); return { was: was, t: +(n * 0.033).toFixed(1), state: MO.mission.state, on: MO.cine.on, caps: caps.size, band: +band.toFixed(2), white: white, far: far, farNow: MO.shared.uFar.value, left: S ? S.actors.length + S.things.length : 0, gun: !MO.R.hideWeapon, box: document.getElementById('cine').classList.contains('on'),
         at: Math.hypot(MO.player.pos.x - MO.level.spawn.x, MO.player.pos.z - MO.level.spawn.z), squad: MO.squad.list.every((f) => !f.group || f.group.visible), seen: !!(MO.save.seen && MO.save.seen[MO.missions.current.id]) }; });
     (r.was === 'cine' ? pass : fail)('the film starts (state ' + r.was + ')');
     (r.state === 'intro' || r.state === 'play' ? pass : fail)('it ends by itself after ' + r.t + ' s with the mission begun (state ' + r.state + ', ' + r.caps + ' captions)');
     (r.t >= 15 && r.t <= 30 ? pass : fail)('it runs ' + r.t + ' s (15 to 30)');
     (!r.on && !r.box && r.left === 0 && r.gun && r.squad && r.at < 0.5 ? pass : fail)('nothing of it is left: overlay ' + (r.box ? 'up' : 'gone') + ', ' + r.left + ' film things in the world, gun ' + (r.gun ? 'shown' : 'hidden') + ', you ' + r.at.toFixed(2) + ' m from the start');
+    (r.band <= 1.1 && r.white <= 2.5 && r.farNow === r.far ? pass : fail)('the men in it look like men: arm bands ' + r.band + ' times their size at most, far men picked out by ' + r.white + ' (' + r.farNow + ' again in the mission)');
     (r.seen ? pass : fail)('the mission is marked as seen, so it does not play by itself again');
     await page.evaluate(() => __mo.deploy(false, true)); await page.waitForFunction(() => MO.mission.state === 'cine', null, { timeout: 60000 }).catch(() => 0);
     await page.evaluate(() => __mo.step(90)); await page.keyboard.down('Space'); await page.evaluate(() => __mo.step(30)); await page.keyboard.down('Space'); await page.evaluate(() => __mo.step(300));      // (the second down is the browser's repeat of a held key)
