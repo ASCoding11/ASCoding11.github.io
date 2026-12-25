@@ -114,11 +114,14 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
   (`b.bendA`). It used to be all in one frame, 54 degrees on average, and every catch looked like a jerk. The top of a wall within reach
   (`over`) is a hurdle at the speed he had, not a stop. Thrown at a wall with nothing held, the speed takes him a few steps up it
   (`b.rush`) before he hangs on. Low over a roof that goes on no line is thrown: he comes down, runs, and the line is for the edge. A long
-  fall has two halves (`fall`, then `sky` in `js/poses.js`): treading the air, then tipped over flat on it, leaning into the turn.
+  fall has two halves (`fall`, then `sky` in `js/poses.js`): treading the air, then tipped over flat on it, leaning into the turn. In each half the legs
+  go round four shapes (`round` in `js/hero.js`: a shape, its second, and both mirrored). They swapped between one shape and its mirror, and
+  came to rest at each end: a foot could go only 10 cm in half a second (`tests/moves.js` asks for 22, over six falls).
 - **Jumps keep moving** (December 2026; `tests/moves.js`): off a run a hero goes up in a long stride (`stride` in `js/poses.js`, by how fast the
   run was: `runUp` in `js/hero.js`) and the legs change places over the top. The falling shape starts as soon as he comes down; it waited for
   3 m/s, so most of a jump was one held pose. Dez's scarf falls as fast as cloth does once he stands still (`tail` in `js/fight.js`): it
-  stood straight up over the head for a second after a roll or a hard landing.
+  stood straight up over the head for a second after a roll or a hard landing. A swing up also dies sooner the slower he goes, or the ends came
+  up past his neck out of a sideways roll; never a swing down, or they hang over his head after a hard landing.
 - **Arcs clear the street** (December 2026; `swing` in `js/body.js`): an arc that would end in the ground is drawn in, its hub sliding down
   the line toward him, until it just clears it. He keeps all his speed; he used to lose a quarter of it on the first swing of the game.
   A hurdle also needs room to stand on top (`W.blocked`): under chapter 5's upside-down street a house's "roof" is what it hangs from.
