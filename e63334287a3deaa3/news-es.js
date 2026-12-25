@@ -7,6 +7,12 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Turbo Trail: play with a controller": "Turbo Trail: juega con un control",
+    "Turbo Trail": "Turbo Trail",
+    "Plug in an Xbox, PlayStation or Nintendo controller and play, menus included": "Conecta un control de Xbox, PlayStation o Nintendo y juega, también en los menús",
+    "The pause menu lists every button by the name on your own controller": "El menú de pausa muestra cada botón con el nombre que lleva en tu control",
+    "On phones, a thumb that lands just beside the stick still moves you": "En el móvil, un pulgar que cae justo al lado de la palanca también te mueve",
+    "Keys no longer stick after a Cmd shortcut on a Mac": "Las teclas ya no se quedan pulsadas después de un atajo con Cmd en un Mac",
     "Docket keeps up with a full plan": "Docket va más rápido con un plan lleno",
     "Ticking off a study session is quicker on phones when you have a lot of assignments.": "Marcar una sesión de estudio como hecha es más rápido en el móvil cuando tienes muchas tareas.",
     "Forkful: the Ranked switch fits sideways": "Forkful: el selector de ranking cabe en horizontal",
