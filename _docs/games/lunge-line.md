@@ -199,7 +199,11 @@ paint burst, "runs" banner and the stats) and the win (the drop into the pit) ar
 inputs for that tick are in, with the victim drawn where they stood meanwhile, which the 8-tick hit-freeze mostly
 covers. Kills, wins and stats come only from settled ticks, so both players always agree; if the checksums ever
 differ the guest reloads the host's snapshot and replays. Watchers play both input logs a few ticks behind from the
-host's latest snapshot. The other player is drawn from the simulation, not from position updates, so `netsmooth.js`
+host's latest snapshot, and are let go when either fencer's page calls the match off (`fx` `<id>|q`) or no inputs come for 35
+seconds. **Lost signal:** the match stands still and waits half a minute while either fencer has no connection
+(`foeAway`, `Net.linked`); if both are here and no inputs come for 9 seconds, it's over, and `fx` says so to the others.
+After a gap of more than a second both pages go on from the tick they stopped at, at the normal speed (`skew`). The
+other player is drawn from the simulation, not from position updates, so `netsmooth.js`
 isn't used; small corrections after a rewind glide out over a few frames. A background tab keeps stepping on a 250
 ms timer.
 

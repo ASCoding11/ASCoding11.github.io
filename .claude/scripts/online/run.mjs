@@ -67,7 +67,7 @@ async function check(d) {
     for (const p of [a, b, c]) if (p && p.errors.length) fault('page errors', p.tag + ': ' + [...new Set(p.errors)].slice(0, 3).join(' | '));
     if (on('full') || on('wrong')) {
       const p = await newPlayer(lab, d, { name: 'Dee' }); p.tag = 'Dee'; await openGame(p, d);
-      if (on('full')) {
+      if (on('full') && !g.watch) {
         const crowd = await Promise.all(Array.from({ length: g.max }, async (_, i) => { const s = lab.stranger(g.on, roomOf(d, 'full1')), now = Date.now(); s.node = { n: 'P' + i, c: '#ffffff', x: 0, y: 0, z: 0, h: 0, ts: now, j: now - 60000 + i }; await s.set('players/' + s.uid, s.node); return s; }));
         const beat = setInterval(() => crowd.forEach(s => s.set('players/' + s.uid, { ...s.node, ts: Date.now() })), 2000), got = await join(p, 'full1', 'Dee', 9000), m = await says(p); clearInterval(beat);
         // The tool presses Join without opening the panel it is in, so the answer can be in a part of the page that isn't showing.

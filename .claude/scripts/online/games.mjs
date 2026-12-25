@@ -21,7 +21,7 @@ export const GAMES = {
   blockstorm: { n: 'Blockstorm', k: 'bs', max: 12, on: 'relay', hook: '__bs' },
   'sky-duel': { n: 'Sky Duel', k: 'vq', max: 8, on: 'relay', hook: '__skd' },
   putterby: { n: 'Putt Putt', k: 'qg', max: 8, on: 'relay', hook: '__qg' },
-  'lunge-line': { n: 'Lokop', k: 'gd', max: 8, on: 'relay', hook: '__ll' },
+  'lunge-line': { n: 'Lokop', k: 'gd', max: 8, watch: true /* anyone past the first two watches: no limit */, on: 'relay', hook: '__ll' },
   lanternhold: { n: 'Tower Defense', k: 'lh', max: 4, on: 'relay', hook: '__lh', ids: { name: 'name', room: 'room', join: 'joinBtn' } },
   bunkfall: { n: 'Bed Battles', k: 'bf', max: 8, on: 'relay', hook: '__bunk', ids: { name: 'iName', room: 'iRoom', join: 'bJoin' } },
   'hush-pools': { n: 'Dark Splash', k: 'hp', max: 4, on: 'relay', hook: '__hp', who: `[...H.G.others]` },

@@ -3045,7 +3045,7 @@ const NET_BLOCKED = 'Couldn’t reach the game database. A school or work networ
 function withTimeout(p, ms, msg) { let t; return Promise.race([p, new Promise((_, rej) => { t = setTimeout(() => rej(new Error(msg)), ms); })]).finally(() => clearTimeout(t)); }
 function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('Could not load ' + src)); document.head.appendChild(s); }); }
 const Net = {
-  ready: false, uid: null, db: null, offset: 0, room: null, refs: null, isPublic: false, others: new Map(), j: 0, beat: 0, hbT: 0, pq: 0, pqAt: new Map(), rtt: [],
+  ready: false, uid: null, db: null, offset: 0, room: null, refs: null, isPublic: false, others: new Map(), j: 0, beat: 0, hbT: 0, heard: 0, pq: 0, pqAt: new Map(), rtt: [],
   now() { return Date.now() + this.offset; },
   async init() {
     if (this.ready) return;
@@ -3077,15 +3077,16 @@ const Net = {
     this.j = Math.round(this.now());
     try { await withTimeout(this.refs.me.set(this.base()), 10000, NET_BLOCKED); }
     catch (e) { this.refs = null; throw new Error(e.message === NET_BLOCKED ? NET_BLOCKED : 'The database rules blocked the game (' + (e.code || e.message || 'permission denied') + ').'); }
-    this.refs.me.onDisconnect().remove();
+    this.heard = performance.now(); this.refs.me.onDisconnect().remove();
     const up = s => { if (s.key !== this.uid) onNode(s.key, s.val()); };
     this.refs.players.on('child_added', up); this.refs.players.on('child_changed', up);
-    this.refs.players.on('child_removed', s => { if (s.key !== this.uid) { this.others.delete(s.key); lobbyDirty = true; if (G.mode === 'online' && G.net && s.key === G.net.opp) opponentGone(); } });
+    this.refs.players.on('child_removed', s => { if (s.key !== this.uid) { this.others.delete(s.key); lobbyDirty = true; if (G.mode === 'online' && G.net && s.key === G.net.opp && performance.now() - G.net.news < 5000) opponentGone(); } });   // gone while still playing: they left. Silent for a while first: a lost signal, see foeAway
     clearInterval(this.beat);
     this.beat = setInterval(() => { if (!this.refs) return; if (performance.now() - this.hbT > 2500) this.upd({}); onlineTick(); if (document.hidden && (G.mode === 'online' || G.mode === 'spec')) (G.mode === 'online' ? netFrame : specFrame)(performance.now()); }, 250);
     try { if (!isPublic) history.replaceState(null, '', '#' + room); } catch (e) {}
   },
-  upd(o) { if (!this.refs) return; o.ts = Math.round(this.now()); this.hbT = performance.now(); this.refs.me.update(o).catch(() => {}); },
+  upd(o) { if (!this.refs) return; o.ts = Math.round(this.now()); this.hbT = performance.now(); this.refs.me.update(o).then(() => { this.heard = performance.now(); }, () => {}); },
+  linked() { return performance.now() - this.heard < 5000; },   // the server has answered us lately
   live(uid) { const o = this.others.get(uid); return !!o && this.now() - o.ts < LIVE_MS; },
   leave() {
     clearInterval(this.beat);
@@ -3124,7 +3125,7 @@ function newRB(id, cfg, seat, D, T0, opp) {
   const m = C.newMatch(cfg);
   return {id, cfg, seat, D, T0, opp, S: m.S, w: m.w, cur: 0, sched: -1, loc: [], rem: [], used: [], known: -1, roll: Infinity, ring: new Array(RING), evLog: new Map(),
     finalT: -1, skew: 0, advS: 0, frames: 0, sentSched: -1, sentAt: 0, lastBits: -1, stallAt: 0, myHash: new Map(), desync: 0, rolls: 0, rollTicks: 0, maxRoll: 0,
-    lastRemote: performance.now(), shown: new Map(), finalKeys: new Set(), ghosts: 0, shifted: 0, ping: null, hcOut: '', ssOut: '', remAd: 0, stallMs: 0};
+    news: performance.now() + Math.max(0, T0 - Net.now()), hereT: 0, shown: new Map(), finalKeys: new Set(), ghosts: 0, shifted: 0, ping: null, hcOut: '', ssOut: '', remAd: 0, stallMs: 0};
 }
 function rbSim(n) {
   const t = n.cur;
@@ -3139,16 +3140,15 @@ function rbSim(n) {
 function onRemote(o) {
   const n = G.net; if (!n) return;
   n.remAd = o.ad / 10;
-  if (o.fx === n.id + '|q' && !G.ended) { opponentGone(); return; }
+  if (o.fx === n.id + '|q' && !G.ended) { opponentGone(); return; }   // they left it, or their page has called it off
   const m = /^(\d+)\.(\d+)\.([0-9a-zA-Z_-]*)$/.exec(o.i);
   if (m && +m[1] === n.id) {
-    n.lastRemote = performance.now();
     const a = +m[2];
     if (a <= n.known + 1) {
       unrle(m[3], a, (t, v) => {
         if (t <= n.known) return;
         if (t !== n.known + 1) return;
-        n.rem[t] = v; n.known = t;
+        n.rem[t] = v; n.known = t; n.news = performance.now();
         if (t < n.cur && n.used[t] !== v) n.roll = Math.min(n.roll, t);
       });
     } else if (n.seat === 1) n.needSync = 1; // a gap we can't fill: catch up from the host's snapshot
@@ -3219,6 +3219,9 @@ function netFrame(now) {
   G.S = n.S;
   const stalled = n.cur < tNow - 1 && n.cur - n.known > MAXR;
   if (stalled) { if (!n.stallAt) n.stallAt = now; n.stallMs += 16; } else n.stallAt = 0;
+  // After a gap (a lost signal, a locked phone) the clock is more than a second past the match: go on from here at the
+  // normal speed. Both pages stood still, so neither has anything to catch up on.
+  if (!stalled && tNow - n.cur > 60) n.skew += tNow - n.cur;
   setWait(stalled && now - n.stallAt > 350 ? (G.names[1 - n.seat] ? LT('Waiting for {n}…', {n: G.names[1 - n.seat]}) : LT('Waiting for {n}…', {n: LT('opponent')})) : '');
   // ease out the glide offsets
   for (const v of R.vis) { if (v.ox) { v.ox *= 0.72; if (Math.abs(v.ox) < 0.2) v.ox = 0; } if (v.oy) { v.oy *= 0.72; if (Math.abs(v.oy) < 0.2) v.oy = 0; } }
@@ -3231,7 +3234,15 @@ function netFrame(now) {
   }
   rbFinalize(n);
   rbSend(n, false);
-  if (performance.now() - n.lastRemote > 9000 && !G.ended) opponentGone();
+  if (!G.ended && foeAway(n)) opponentGone();
+}
+// Has the other fencer been away too long? While either of us has no connection the match waits half a minute. If we are
+// both here and still nothing comes for 9 seconds, their page isn't in this match any more.
+function foeAway(n) {
+  const t = performance.now(), o = Net.others.get(n.opp), here = Net.linked() && !!o && Net.now() - o.ts < 5000;
+  if (!here) { n.hereT = 0; return t - n.news > 30000; }
+  if (!n.hereT) n.hereT = t;
+  return t - Math.max(n.news, n.hereT) > 9000;
 }
 function rbFinalize(n) {
   const upto = Math.min(n.known, n.cur - 1);
@@ -3263,13 +3274,14 @@ function rbFinalize(n) {
 function snapJSON(st) { const o = Object.assign({}, st); delete o.cfg; delete o.ev; delete o.kq; return JSON.stringify(o); }
 function opponentGone() {
   if (!G.running || G.ended) return;
-  G.ended = true; G.endAt = performance.now() - 3000; G.winner = -1; G.leftMsg = G.names[1 - (G.net ? G.net.seat : 0)] ? LT('{n} left the match.', {n: G.names[1 - (G.net ? G.net.seat : 0)]}) : LT('Your opponent left the match.');
+  if (G.net) Net.upd({fx: G.net.id + '|q'});   // for whoever is watching, and for them if they come back
+  G.ended = true; G.endAt = performance.now() - 3000; G.winner = -1; G.leftMsg = !Net.linked() ? LT('Your connection was lost.') : G.names[1 - (G.net ? G.net.seat : 0)] ? LT('{n} left the match.', {n: G.names[1 - (G.net ? G.net.seat : 0)]}) : LT('Your opponent left the match.');
 }
 
 // --- watching a match: play both players' inputs, a little behind, from the host's latest snapshot
 function startSpectate(host, other, m) {
   const cfg = parseCfg(m.cfg), mm = C.newMatch(cfg);
-  G.spec = {id: m.id, host, other, uids: [m.u0, m.u1], cfg, w: mm.w, S: null, rem: [[], []], known: [-1, -1], base: mm.S, T0: m.T0, need: true};
+  G.spec = {id: m.id, host, other, uids: [m.u0, m.u1], cfg, w: mm.w, S: null, rem: [[], []], known: [-1, -1], base: mm.S, T0: m.T0, need: true, news: performance.now() + Math.max(0, m.T0 - Net.now())};
   begin(cfg, {mode: 'spec', names: [nameOf(m.u0), nameOf(m.u1)], ctrl: [null, null], statSeat: -1, cdAt: performance.now() + Math.max(0, m.T0 - Net.now())});
   G.w = mm.w; G.S = mm.S; G.spec.S = mm.S;
   for (const u of [m.u0, m.u1]) { const o = Net.others.get(u); if (o) onSpecNode(u, o); }
@@ -3278,15 +3290,17 @@ function onSpecNode(uid, o) {
   const sp = G.spec; if (!sp) return;
   const k = sp.uids.indexOf(uid); if (k < 0) return;
   const m = /^(\d+)\.(\d+)\.([0-9a-zA-Z_-]*)$/.exec(o.i);
-  if (m && +m[1] === sp.id) { const a = +m[2]; unrle(m[3], a, (t, v) => { sp.rem[k][t] = v; }); let kn = Math.max(sp.known[k], (sp.S && !sp.need ? sp.S.t : a) - 1); while (sp.rem[k][kn + 1] != null) kn++; sp.known[k] = kn; }
+  if (m && +m[1] === sp.id) { const a = +m[2]; unrle(m[3], a, (t, v) => { sp.rem[k][t] = v; }); let kn = Math.max(sp.known[k], (sp.S && !sp.need ? sp.S.t : a) - 1); while (sp.rem[k][kn + 1] != null) kn++; if (kn > sp.known[k]) sp.news = performance.now(); sp.known[k] = kn; }
   if (k === 0 && o.ss && sp.need) {
     const s = /^(\d+)\|(\d+)\|([\s\S]+)$/.exec(o.ss);
     if (s && +s[1] === sp.id) { try { const st = JSON.parse(s[3]); st.cfg = sp.base.cfg; st.ev = []; st.kq = []; sp.S = st; G.S = st; sp.need = false; for (let q = 0; q < 2; q++) { let kn = st.t - 1; while (sp.rem[q][kn + 1] != null) kn++; sp.known[q] = kn; } } catch (e) {} }
   }
-  if (o.fx && o.fx.indexOf(sp.id + '|') === 0) sp.fx = o.fx;
+  if (o.fx === sp.id + '|q') specOver('The match was called off.');
 }
+function specOver(why) { if (G.ended) return; G.ended = true; G.winner = -1; G.endAt = performance.now() - 3000; G.leftMsg = why; }
 function specFrame(now) {
   const sp = G.spec; if (!sp) return;
+  if (performance.now() - sp.news > 35000) specOver('The players left.');
   if (sp.need && sp.rem[0][0] != null && sp.rem[1][0] != null) { sp.S = sp.base; sp.need = false; }
   if (sp.need || !sp.S) { setWait('Joining the match…'); return; }
   const S = sp.S, tgt = Math.min(sp.known[0], sp.known[1]) - 3;
@@ -3297,7 +3311,7 @@ function specFrame(now) {
   while (S.t <= tgt && n < lim && sp.rem[0][S.t] != null && sp.rem[1][S.t] != null) { const t = S.t; C.step(S, sp.w, sp.rem[0][t], sp.rem[1][t]); if (S.ev.length) { effects(S.ev, S); finals(S.ev); } n++; }
   if (S.t > 0 && G.lastCd !== 0) G.lastCd = 0;
   G.S = S;
-  if (!Net.live(sp.uids[0]) && !Net.live(sp.uids[1]) && !G.ended) { G.ended = true; G.endAt = now - 3000; G.leftMsg = 'The players left.'; }
+  if (!Net.live(sp.uids[0]) && !Net.live(sp.uids[1]) && Net.linked()) specOver('The players left.');
 }
 
 // --- lobby: the first two people in the room (by when they joined) fence; anyone else watches
