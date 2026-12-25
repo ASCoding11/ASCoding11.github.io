@@ -11,14 +11,31 @@ export default {
   ready: () => window.__tv && document.querySelector('#dailyStatus').textContent,  still: true,
   start: t => t.press('#quickGo'), playing: () => __tv.solo && !document.querySelector('#solo').hidden,
   now: () => [__tv.solo.i, __tv.solo.score, document.querySelector('#soloTimer').textContent],
+  pause: t => t.press('#soloPause'), paused: () => document.querySelector('#solo').classList.contains('paused'), resume: t => t.press('#soloResume'),
   play: async t => { await t.run(1200); await both(t); await t.run(600); await both(t, false); await t.run(500); },
-  more: async t => { await both(t); await t.run(300); },      // (nothing pauses it: after every answer it waits for Next anyway)
+  more: async t => { await both(t); await t.run(300); },
   restart: async t => { await t.press('#soloQuit'); await t.needs(() => !document.querySelector('#results').hidden, 500, 'no results after quitting'); await t.fits('results'); await t.press('#againBtn'); },
   fresh: () => __tv.solo.i === 0 && __tv.solo.score === 0,
   toSave: async t => { await t.press('#soloQuit'); await t.press('#dailyGo'); await t.run(800); await both(t); await both(t, false); await both(t); },
   saves: ['trivium.daily.2026-12-20', 'trivium.seen'], savedAt: t => t.press('#dailyGo'), saved: () => [__tv.solo.i, __tv.solo.score, document.querySelector('#soloQ').textContent, document.querySelector('#soloScore').textContent],
 
   rules: {
+    'a pause stops the clock and covers the question': async t => {
+      await quick(t, 'mix', '20'); await t.run(4000); const left = await t.text('#soloTimer');
+      await t.press('#soloPause'); t.same([await t.seen('#soloAns'), await t.seen('#soloPaused')], [false, true], 'the question is covered');
+      if (!t.touch) { await t.key('1'); await t.key('Enter'); t.need(!await t.eval(() => __tv.solo.answered), 'a key answered the covered question'); if (!await t.eval(() => __tv.solo.heldAt)) await t.press('#soloPause'); }
+      await t.run(60000); t.need(!await t.eval(() => __tv.solo.answered), 'the time ran out during the pause');
+      await t.press('#soloResume'); t.same([await t.text('#soloTimer'), await t.seen('#soloAns')], [left, true], 'the time left after the pause');
+      await answer(t); t.same(await t.eval(() => __tv.solo.results.length), 1, 'questions answered');
+      await t.press('#soloQuit'); await t.press('#menuBtn'); await quick(t, 'mix', '0'); t.need(!await t.seen('#soloPause'), 'a game without a clock has a Pause button');
+    },
+    'leaving the app pauses Blitz, and no question is skipped': async t => {
+      await t.press('#blitzGo'); await t.run(5000); const left = await t.text('#soloTimer');
+      await t.eval(() => __clk.away(true)); await t.run(90000); await t.eval(() => __clk.away(false)); await t.run(300);
+      t.need(await t.seen('#soloPaused'), 'Blitz ran on while the app was away'); await t.press('#soloResume'); t.same(await t.text('#soloTimer'), left, 'the time left');
+      await answer(t); await t.press('#soloPause'); await t.run(5000); await t.press('#soloResume'); await t.run(1500);
+      t.same(await t.eval(() => [__tv.solo.results.length, __tv.solo.i, __tv.solo.answered]), [1, 1, false], 'answered, question number, answered already');
+    },
     'without a timer a question is worth 1,000 to 1,500, and a row of right answers adds up to 500': async t => {
       await quick(t, 1, 0); const gains = []; for (let i = 0; i < 8; i++) { const was = await t.eval(() => __tv.solo.score); await t.run(900); await both(t, i !== 6); gains.push(await t.eval(() => __tv.solo.score) - was); }
       t.same(gains, [1000, 1100, 1200, 1300, 1400, 1500, 0, 1000], 'points for six right, one wrong and one right, all Easy'); for (let i = 0; i < 2; i++) await both(t); t.same([await t.text('#resBox h2'), await stat(t, 1), await stat(t, 3)], ['9 of 10 right', '10,800', '6'], 'the results');
@@ -86,6 +103,11 @@ export default {
     { test: TEN, has: 'the streak on the menu after', bug: 'close the page after the tenth answer, without pressing See results, and the day does not count for the streak' },
   ],
   breaks: [
+    { name: 'the clock runs on during a pause', find: 'solo.qStart += away;', put: '', test: 'a pause stops the clock and covers the question' },
+    { name: 'a pause leaves the question in view', find: '#solo.paused .qcard{display:none}', put: '', test: 'a pause stops the clock and covers the question' },
+    { name: 'a pause lets the keys answer', find: 'else if (solo.heldAt) return;', put: '', test: 'a pause stops the clock and covers the question' },
+    { name: 'Blitz runs on during a pause', find: 'if (solo.endsAt) solo.endsAt += away;', put: '', test: 'leaving the app pauses Blitz, and no question is skipped' },
+    { name: 'leaving the app is no pause', find: 'if (document.hidden && solo &&', put: 'if (false && solo &&', test: 'leaving the app pauses Blitz, and no question is skipped' },
     { name: 'a row of right answers adds nothing', find: 'const streakBonus = s => s >= 2 ?', put: 'const streakBonus = s => s >= 99 ?', test: 'without a timer a question is worth 1,000 to 1,500, and a row of right answers adds up to 500' },
     { name: 'being quick is worth nothing', find: 'const base = speed && limit ?', put: 'const base = false ?', test: 'a slow answer scores less, and no answer in time scores nothing' },
     { name: 'the daily is not marked as done', find: 'done: true, pts', put: 'done: false, pts', test: 'the daily ten counts once, with its streak' },

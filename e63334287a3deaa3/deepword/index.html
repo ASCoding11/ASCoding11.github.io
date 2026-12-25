@@ -520,6 +520,7 @@ li.open>.rhead .chev{transform:rotate(90deg)}
   <div id="top">
     <a id="back" class="pill" href="/e63334287a3deaa3/">‹ Back</a>
     <button id="quit" class="pill" type="button" hidden>‹ Quit</button>
+    <button id="pauseBtn" class="pill" type="button" hidden>Pause</button>
     <button id="mute" class="pill ico" type="button" aria-label="Sound on" title="Sound (M)">♪</button>
     <button id="helpBtn" class="pill ico" type="button" aria-label="How to play" title="How to play">?</button>
   </div>
@@ -2168,6 +2169,7 @@ function show(name){
   if(name!=='help'){G.scene=name;$('app').dataset.scene=name}
   const inGame=name!=='menu';
   $('back').hidden=inGame;$('quit').hidden=!inGame||name==='pause'||name==='help';
+  $('pauseBtn').hidden=name!=='dive'||G.mode!=='practice';
   $('rul').hidden=!(name==='dive'||name==='pause'||(name==='help'&&G.scene==='dive'));Ruler.key='';
 }
 let toastT=0;
@@ -2694,6 +2696,10 @@ const Daily={ref:null,ok:false,day:'',total:0,
 // ---- pause (practice only) ----
 function pauseDive(){if(G.scene!=='dive'||G.mode!=='practice'||G.paused)return;G.paused=true;D.left=Math.max(0,D.deadline-performance.now());show('pause')}
 function resumeDive(){if(!G.paused)return;G.paused=false;D.deadline=performance.now()+D.left;show('dive');if(D.state==='typing')focusInput($('ans'))}
+// leaving the page pauses a practice dive too, unless its answer is already up and no air is being used
+function pauseAway(){if(!document.hidden||G.scene!=='dive'||G.mode!=='practice'||D.state==='reveal')return;if(!$('help').hidden)closeHelp();pauseDive()}
+document.addEventListener('visibilitychange',pauseAway);
+$('pauseBtn').addEventListener('click',pauseDive);
 $('resume').addEventListener('click',resumeDive);
 $('restart').addEventListener('click',()=>{G.paused=false;startDive(false)});
 $('pQuit').addEventListener('click',()=>{G.paused=false;toMenu()});

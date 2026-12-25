@@ -80,13 +80,19 @@ there were other rounds.
   nose is going stops it (`stifle`): they get nothing, and whoever did it gets 50 more and the star. The numbers are in `AH`. Playing it
   well pays 1.5 times the others with three players, about 1.1 with six and next to nothing with eight, where it is mostly luck;
   standing still loses with any number.
-- **on Ice**, **on the Moon** and **in a Gale** are twists (`TWISTS`), in the last round of a show and in solo jobs. Ice and the Moon only
+- **on Ice**, **on the Moon**, **in a Gale** and **in the Dark** are twists (`TWISTS`), in the last round of a show and in solo jobs. Ice and the Moon only
   go with the photo rounds (Class Photo, Hide, Selfie). The fan (`'wind'`) goes with every kind in `WINDY` in `show.js`: not Pile Up, where nobody
   could stay up, nor Do as You're Told, where too many went over the edge. From the second show on, one round in the middle has it too.
 - **in a Gale**: a big fan stands at one side and swaps sides every photo (`SQ.fan`, by the photo's number). It blows right through every photo,
   and once before that if there is time; it always speeds up for 0.8 s first as a warning. `SQ.gust(S, t)` works it out from the seed and the clock,
   so every phone has the same wind and nothing extra is sent. It moves people without touching their speed, so standing still in it still counts
   as still. Beans in the air go further, flat ones hardly move, and nobody on a stool moves.
+- **in the Dark** (`'dark'`, always the fifth in `TWISTS`): the lights are off until the flash. You see everybody's eyes, a small pool of light round your
+  own bean, candles, and a spotlight that wanders over the stage; the photo is lit, with red eyes. It is only a picture (`night`, `lamp` and `seen` in
+  `draw.js`): the rules, the bots and what is sent are the same as with the lights on, and a test checks that. Bots see perfectly. The kinds that can have it
+  are in `DARK` in `show.js`; Do As I Say is left out because you have to see who is doing what, and Selfie, Pie, Beach Ball, Scarf, Fans and Ah-Choo!
+  because you have to see one thing coming. From the second show on, one round in the middle has it, next to the windy one. Names over
+  friends' heads are off while it is dark, or they would give everybody away.
 
 You reach a stool or a head with your thumb still pushing, so pushing only counts as leaving once you have let go, or after
 0.7 s (`GRIP`). Without that people walked straight off again.

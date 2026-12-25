@@ -78,6 +78,8 @@
     '✓ {d} done today · 🔥 {n} days in a row': '✓ {d} hechos hoy · 🔥 {n} días seguidos',
     // The top bar's theme switch (theme.js) and sign-in link (account/account.js) show on this page too.
     'Auto': 'Auto', 'follows this device': 'sigue a este dispositivo', 'Light': 'Claro', 'Dark': 'Oscuro',
+    'dark on this page': 'oscuro en esta página', 'light on this page': 'claro en esta página',
+    'Theme: Auto (dark on this page)': 'Tema: Auto (oscuro en esta página)', 'Theme: Auto (light on this page)': 'Tema: Auto (claro en esta página)',
     'Theme: Auto (follows this device)': 'Tema: Auto (sigue a este dispositivo)', 'Theme: Light': 'Tema: Claro', 'Theme: Dark': 'Tema: Oscuro',
     'Sign in': 'Iniciar sesión', 'Main site': 'Sitio principal', 'Privacy': 'Privacidad', 'Signed in': 'Sesión iniciada',
     'Your browser blocked the sign-in window. Allow pop-ups for this site and try again.': 'Tu navegador bloqueó la ventana para iniciar sesión. Permite las ventanas emergentes de este sitio y vuelve a intentarlo.',

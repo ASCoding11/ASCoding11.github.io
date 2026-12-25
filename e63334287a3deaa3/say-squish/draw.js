@@ -98,7 +98,7 @@
   function face(c, L, u, p, t, sx, sy) {
     c.save(); c.scale(sx, sy); c.lineCap = c.lineJoin = 'round'; var line = Math.max(1.3, u * 0.034), ex = u * 0.135, ey = -u * 0.045, sm = p.smile || 0, i, tired = p.held > SQ.F.tired * 0.75, k; c.strokeStyle = c.fillStyle = C.ink; c.lineWidth = line;
     var look = clamp((p.vx || 0) * 0.4, -1, 1) * u * 0.03, blink = !p.still && (t * 0.37 + (p.i || 0) * 0.31) % 1 > 0.972;
-    function eye(x, r, px, py) { c.fillStyle = C.white; ell(c, x, ey, r * 0.92, r * 1.3, x < 0 ? 0.09 : -0.09); c.fill(); c.fillStyle = C.ink; ell(c, x * 0.94 + px, ey + py + r * 0.12, r * 0.6, r * 0.8); c.fill(); c.fillStyle = C.white; ell(c, x * 0.94 + px - r * 0.2, ey + py - r * 0.26, r * 0.22, r * 0.26); c.fill(); }
+    function eye(x, r, px, py) { c.fillStyle = C.white; ell(c, x, ey, r * 0.92, r * 1.3, x < 0 ? 0.09 : -0.09); c.fill(); c.fillStyle = p.red ? '#e0304e' : C.ink; ell(c, x * 0.94 + px, ey + py + r * 0.12, r * 0.6, r * 0.8); c.fill(); c.fillStyle = C.white; ell(c, x * 0.94 + px - r * 0.2, ey + py - r * 0.26, r * 0.22, r * 0.26); c.fill(); }
     // Biggest Fan: whoever got their photo has heart eyes in it
     if (p.tick) sneezy(c, u, p, t, ex, ey, line, eye);
     else if (p.got) { for (i = -1; i < 2; i += 2) heart(c, i * ex * 1.12, ey, u * 0.125); c.strokeStyle = C.ink; c.lineWidth = line; c.fillStyle = '#7c1f2e'; c.beginPath(); c.moveTo(-u * 0.15, u * 0.11); c.quadraticCurveTo(0, u * 0.34, u * 0.15, u * 0.11); c.closePath(); c.fill(); c.stroke(); }
@@ -134,7 +134,7 @@
     var top = G.SQMove.HATS[L.h]; arm(-1); arm(1); if (!top) hat(c, L, w, h, u, p.still ? 0 : t, m.hat);
     pillow(c, w, h, SQ.PEAR + j * 0.1); var g = c.createRadialGradient(-w * 0.35, -h * 0.55, u * 0.05, 0, 0, Math.max(w, h) * 1.5); g.addColorStop(0, L.l); g.addColorStop(0.5, L.c); g.addColorStop(1, L.c); c.fillStyle = g; c.fill();
     c.save(); c.clip(); shirt(c, L, w, h, u); c.fillStyle = 'rgba(43,33,64,.12)'; c.beginPath(); c.rect(-w * 1.3, -h, w * 2.6, h * 2.2); c.ellipse(-w * 0.22, -h * 0.1, w * 1.06, h * 1.05, 0.1, 0, TAU, true); c.fill(); c.restore(); pillow(c, w, h, SQ.PEAR + j * 0.1); c.stroke(); if (top) hat(c, L, w, h, u, p.still ? 0 : t, m.hat);
-    var up = (0.8 / SQ.TALL - 0.5) * 2 * h; c.translate(0, -up); face(c, L, u, p, t, 1 + 0.42 * o.f, 1 - 0.45 * o.f); if (p.cream) cream(c, u, p.cream, 1 + 0.42 * o.f, 1 - 0.45 * o.f); if (p.pie) pie(c, w + u * 0.26, up - h * 0.66, u * 0.72, 0.16); if (p.tray) { c.translate(0, up - h - u * 0.3); c.fillStyle = C.white; c.strokeStyle = C.ink; c.lineWidth = line * 0.8; ell(c, 0, 0, u * 0.36, u * 0.075); c.fill(); c.stroke(); wedge(c, -u * 0.02, -u * 0.02, u * 0.52); } c.restore();
+    var up = (0.8 / SQ.TALL - 0.5) * 2 * h; c.translate(0, -up); if (seen) seen.push([c.getTransform(), u, p, 1 + 0.42 * o.f, 1 - 0.45 * o.f]); face(c, L, u, p, t, 1 + 0.42 * o.f, 1 - 0.45 * o.f); if (p.cream) cream(c, u, p.cream, 1 + 0.42 * o.f, 1 - 0.45 * o.f); if (p.pie) pie(c, w + u * 0.26, up - h * 0.66, u * 0.72, 0.16); if (p.tray) { c.translate(0, up - h - u * 0.3); c.fillStyle = C.white; c.strokeStyle = C.ink; c.lineWidth = line * 0.8; ell(c, 0, 0, u * 0.36, u * 0.075); c.fill(); c.stroke(); wedge(c, -u * 0.02, -u * 0.02, u * 0.52); } c.restore();
   }
 
   // ------------------------------------------------------------------ cardboard cutouts, exactly the shape the rules use
@@ -456,10 +456,50 @@
     [[b[0], b[2]], [b[1], b[2]], [b[1], b[3]], [b[0], b[3]]].forEach(function (q) { var p = SQ.project(q[0], 0, q[1]); c.lineTo(X(p.x), Y(p.y)); }); c.closePath(); c.fillStyle = C.star; c.globalAlpha = 0.5 + 0.18 * Math.sin(t * 9); c.fill(); c.globalAlpha = 1; c.strokeStyle = C.starD; c.lineWidth = U * 0.05; c.lineJoin = 'round'; c.stroke();
   }
   // V: { ps, looks, half, kind, tw, star: {x, z} or null, order (while it counts), props, hold, phone, photo }. o: { x: what the middle looks at (units), y: screen y of the front edge, U, W, H, t }
+  // In the Dark: the lights are off until the flash. What still shows is everybody's eyes, your own pool of light, a spotlight that wanders about, and whatever the
+  // round can't be played without, faintly. Nobody's rules change and nothing extra is sent: every phone works the same light out from the clock.
+  var seen = null, shade = null;
+  function lamp(S) { var T = S.len - S.t + S.shot * 3.7 + S.seed % 7; return { x: S.half * 0.85 * Math.sin(T * 0.9), z: 1.7 + 1.1 * Math.sin(T * 1.3 + 1) }; }
+  function night(c, V, X, Y, U, o) {
+    var S = V.S, k = S.ph === 'go' ? 1 : S.ph === 'ready' ? clamp(1 - S.t / 0.6, 0, 1) : 0; if (k <= 0) return;
+    var all = (o.all || o.W) + 60, h = o.H + 60, R = 0.25, w = Math.ceil(all * R), g, q, i, L, m = c.getTransform();
+    if (!shade) shade = document.createElement('canvas'); if (shade.width !== w || shade.height !== Math.ceil(h * R)) { shade.width = w; shade.height = Math.ceil(h * R); }
+    g = shade.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'copy'; g.fillStyle = 'rgba(16,14,44,' + (o.me < 0 ? 0.84 : 0.95) * k + ')'; g.fillRect(0, 0, shade.width, shade.height);
+    g.globalCompositeOperation = 'destination-out'; g.setTransform(R, 0, 0, R, 20 * R, 20 * R);
+    function hole(x, y, z, r, a, hard) {
+      var p = SQ.project(x, y, z), px = X(p.x), py = Y(p.y), f; r *= U * p.s; f = g.createRadialGradient(px, py, r * (hard || 0), px, py, r); f.addColorStop(0, 'rgba(0,0,0,' + a + ')'); f.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = f; g.fillRect(px - r, py - r, r * 2, r * 2); return [px, py, r];
+    }
+    if (S.ps[o.me] && !S.ps[o.me].off) { q = S.ps[o.me]; hole(q.x, q.y + 0.42, q.z, 1.05, 0.9, 0.25); }
+    (V.props || []).forEach(function (b) {
+      if (b.k === 3) hole(b.x, 0.95, b.z, 0.75 + 0.05 * Math.sin(o.t * 11) + 0.03 * Math.sin(o.t * 17), 0.62);            // the candles
+      else if (b.k > 2 && !b.off) hole(b.x, 0.15, b.z, 0.5, 0.4);
+    });
+    if (V.star && V.star.x != null) hole(V.star.x, 0, V.star.z || 0, 0.6, 0.45); if (V.kind === 'cake') hole(0, 1.2, SQ.DEEP, 1.1, 0.22);
+    L = S.ph === 'go' ? lamp(S) : null; if (L) L = hole(L.x, 0.4, L.z, 1.15, 0.93, 0.82);
+    c.drawImage(shade, -20, -20, w / R, shade.height / R);
+    if (L) { c.fillStyle = 'rgba(255,226,140,.13)'; ell(c, L[0], L[1], L[2] * 0.93, L[2] * 0.93); c.fill(); }
+    // the eyes, on top of the dark, where nobody nearer is in the way
+    var os = S.ps.map(function (p) { return p.off ? null : SQ.outline(p); }), cs = (V.props || []).map(function (b) { return b.k < 3 && !b.down ? SQ.cutout(b) : null; }), pile = V.kind === 'pile';
+    function near(p) { return pile ? p.z - p.y * 0.5 : p.z; }
+    c.globalAlpha = k;
+    seen.forEach(function (e) {
+      var u = e[1], p = e[2], n = S.ps.indexOf(p), a = n < 0 || !os[n] ? null : SQ.faceAt(os[n]), ex = u * 0.135, ey = -u * 0.045, r = u * 0.105, t = o.t, look = clamp((p.vx || 0) * 0.4, -1, 1) * u * 0.03, blink = (t * 0.37 + (p.i || 0) * 0.31) % 1 > 0.972;
+      if (p.off || blink) return; c.setTransform(e[0]); c.scale(e[3], e[4]);
+      [-1, 1].forEach(function (s) {
+        if (a) { var dx = s * a.rx * 0.45, x = a.x + Math.cos(os[n].a) * dx, y = a.y + Math.sin(os[n].a) * dx; if (os.some(function (b, j) { return b && j !== n && near(S.ps[j]) < near(p) && SQ.inBody(b, x, y); }) || cs.some(function (b, j) { return b && V.props[j].z < p.z && SQ.inBody(b, x, y); })) return; }
+        if (p.down > 0) { c.strokeStyle = C.white; c.lineWidth = u * 0.045; c.lineCap = 'round'; c.beginPath(); c.moveTo(s * ex - r * 0.7, ey - r * 0.7); c.lineTo(s * ex + r * 0.7, ey + r * 0.7); c.moveTo(s * ex + r * 0.7, ey - r * 0.7); c.lineTo(s * ex - r * 0.7, ey + r * 0.7); c.stroke(); return; }
+        c.fillStyle = C.white; ell(c, s * ex, ey, r * 0.92, r * 1.3, s < 0 ? 0.09 : -0.09); c.fill(); c.fillStyle = C.ink; ell(c, s * ex * 0.94 + look, ey + r * 0.12, r * 0.6, r * 0.8); c.fill();
+      });
+    });
+    c.setTransform(m); c.globalAlpha = 1;
+  }
   function scene(c, V, o) {
+    seen = V.tw === 'dark' && !V.photo && V.S ? [] : null;
     var U = o.U, r = roomFor(U, V.half, SQ.place(V), V.photo || o.soft), rs = U / r.U, cx = o.W / 2, X = function (v) { return cx + (v - o.x) * U; }, Y = function (v) { return o.y - v * U; }, p, q, k; if (Math.abs(rs - 1) < 0.001) c.drawImage(r.c, Math.round(X(0) - r.mid), Math.round(o.y - r.base)); else c.drawImage(r.c, X(0) - r.mid * rs, o.y - r.base * rs, r.c.width * rs, r.c.height * rs);
     // a wide screen shows more than the painting: its outermost bit goes on to the edge
     k = X(0) - r.mid * rs; q = k + r.c.width * rs; if (k > 0) c.drawImage(r.c, 0, 0, 2, r.c.height, 0, o.y - r.base * rs, k + 1, r.c.height * rs); if (q < (o.all || o.W)) c.drawImage(r.c, r.c.width - 2, 0, 2, r.c.height, q - 1, o.y - r.base * rs, (o.all || o.W) - q + 2, r.c.height * rs);
+    if (V.photo && V.tw === 'dark') { c.fillStyle = 'rgba(20,18,60,.5)'; c.fillRect(-20, -20, (o.all || o.W) + 40, o.H + 40); }
     var wind = 0; if (V.tw === 'wind') { wind = gale(V, o.t); k = SQ.fan(V.photo ? V : V.S || V); q = SQ.project(-k * (V.half + 0.15), 0, SQ.DEEP + 0.35); blower(c, X(q.x), Y(q.y), U * q.s * 1.15, k, V.air.a, V.air.s, Math.abs(wind), o.t); gusts(c, V, X, Y, U, o.t, wind, 0); }
     if (V.order) zone(c, V, X, Y, U, o.t); poses(V); var pile = V.kind === 'pile', left = 0; if (V.kind === 'ball') towels(c, V, X, Y, U, o.t); if (V.kind === 'cake' && V.props && V.props[0] && V.props[0].k === 3) { q = SQ.project(0, 0, SQ.DEEP + 0.3); granny(c, X(q.x), Y(q.y), U * q.s, V.eye || 0, o.t, V.photo); left = SQ.cakeLeft({ n: V.ps.length, hold: V.bits }) / SQ.cakeLeft({ n: V.ps.length, hold: 0 }); }
     // where the next stool lands
@@ -481,11 +521,12 @@
     V.ps.forEach(function (p) { if (!V.photo || !p.shock || p.off) return; q = SQ.outline(p); c.lineCap = 'round'; for (var i = 0; i < 2; i++) { c.strokeStyle = i ? C.star : C.ink; c.lineWidth = U * (i ? 0.075 : 0.15); c.beginPath(); c.ellipse(X(q.x), Y(q.y), (q.w + 0.3 * q.s) * U, (q.h + 0.24 * q.s) * U, -0.08, -1.2, TAU - 0.95); c.stroke(); } });
     // in a selfie the arm holding the phone reaches out of the bottom of the picture
     if (V.photo && V.hold >= 0 && V.ps[V.hold]) { p = V.ps[V.hold]; q = SQ.outline(p); if (!p.off) { var L = LOOKS[V.looks[V.hold] % LOOKS.length], ax = X(q.x) + q.w * U * 0.75, ay = Y(q.y) + q.h * U * 0.45; c.lineCap = 'round'; c.beginPath(); c.moveTo(ax, ay); c.quadraticCurveTo(ax + U * 0.3, ay + U * 0.1, o.W * 0.93, o.H * 1.12); c.strokeStyle = L.d; c.lineWidth = U * 0.34; c.stroke(); c.strokeStyle = L.c; c.lineWidth = U * 0.25; c.stroke(); } }
+    if (seen) { night(c, V, X, Y, U, o); seen = null; }
     return { X: X, Y: Y };
   }
   // a photo: just what was inside the frame, on its own canvas
   function photo(pic, looks, w) {
-    var c = document.createElement('canvas'), f = pic.frame, U = w / f.w, h = Math.round(f.h * U); c.width = w; c.height = h; var ps = pic.at.map(function (p, i) { var q = {}; for (var k in p) q[k] = p[k]; q.i = i; q.still = true; var hs = pic.kind === 'sneeze' && pic.hold > 0 ? pic.hold >> 3 * i & 7 : 0; q.tick = !(hs & 1) || p.down > 0 || p.flat > 0 ? 0 : hs & 4 ? 3 : hs & 2 ? 2 : 0.95; q.got = pic.kind === 'fans' && !!pic.rows && !!pic.rows[i] && pic.rows[i].pts >= SQ.FANS.got; q.shock = pic.kind === 'cake' && !!pic.rows && !!pic.rows[i] && pic.rows[i].by === 99; return q; });
+    var c = document.createElement('canvas'), f = pic.frame, U = w / f.w, h = Math.round(f.h * U); c.width = w; c.height = h; var ps = pic.at.map(function (p, i) { var q = {}; for (var k in p) q[k] = p[k]; q.i = i; q.still = true; q.red = pic.tw === 'dark'; var hs = pic.kind === 'sneeze' && pic.hold > 0 ? pic.hold >> 3 * i & 7 : 0; q.tick = !(hs & 1) || p.down > 0 || p.flat > 0 ? 0 : hs & 4 ? 3 : hs & 2 ? 2 : 0.95; q.got = pic.kind === 'fans' && !!pic.rows && !!pic.rows[i] && pic.rows[i].pts >= SQ.FANS.got; q.shock = pic.kind === 'cake' && !!pic.rows && !!pic.rows[i] && pic.rows[i].by === 99; return q; });
     scene(c.getContext('2d'), { ps: ps, looks: looks, star: pic.star, half: pic.half, kind: pic.kind, tw: pic.tw, order: pic.order, props: pic.props, hold: pic.kind === 'selfie' ? pic.hold : -1, bits: SQ.BITS[pic.kind] ? pic.hold : 0, eye: 1, photo: true, shot: pic.s | 0 }, { x: f.x, y: h + (f.y - f.h / 2) * U, U: U, W: w, H: h, t: 0.3 + pic.frame.x }); var g = c.getContext('2d'), v = g.createRadialGradient(w / 2, h / 2, h * 0.3, w / 2, h / 2, w * 0.75); v.addColorStop(0, 'rgba(255,250,230,.12)'); v.addColorStop(1, 'rgba(43,33,64,.22)'); g.fillStyle = v; g.fillRect(0, 0, w, h); return c;
   }
   function portrait(c, L, x, y, U, mood, t) { var p = { x: 0, y: 0, z: 0, flat: 0, down: 0, smile: 1, i: 0, vx: 0, held: 0 }; for (var k in mood || {}) p[k] = mood[k]; var o = SQ.outline(p); person(c, typeof L === 'number' ? LOOKS[L % LOOKS.length] : L, p, o, x, y - o.y * U, U, t || 0); }
