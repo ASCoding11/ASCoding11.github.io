@@ -6,7 +6,8 @@
      round   goes the long way and comes at it from another side, if there is one: one of them, two in a big fight
      watch   stays where he is, or a few steps off where he can see the place, kneels and keeps his weapon on it. Every few seconds the next of
              them goes in, so it is never a siege.
-   Men further off run up as they always did. An officer watches as long as there are others to send. Men sent for you by the mission and men on a stair are left alone. */
+   Men further off run up as they always did. An officer watches as long as there are others to send. Men sent for you by the mission and men on a stair are left alone.
+   And you can hear them come: MO.tread, at the foot of this file. */
 (function () {
   'use strict';
   const MO = window.MO, FL = MO.flank = {};
@@ -69,4 +70,15 @@
   };
   /* saw: because he sees you again */
   FL.drop = (s, saw) => { if (saw && s.role === 'watch') { s.first = true; s.fireT = Math.max(s.fireT, N.react[0] + Math.random() * N.react[1]); } s.role = ''; s.way = null; s.post2 = null; s.watchT = 0; };
+
+  /* a foot of his comes down, at spd metres a second (feet(), enemy.js): theirs you hear to 24 m at a run, 14 at a walk, 7 bent low, a little louder when
+     he is outside your view, since two speakers cannot say that something is behind you; the squad's softly, so the two are not mistaken for each other.
+     Until 25 December 2026 nobody but you made a step in the campaign. In a crowd those near you go first (left: how many more may sound just now; spare: the share kept back for them). */
+  const S = FL.S = { far: [24, 14, 7], vol: [2, 1.1, 0.6], ours: 0.35, behind: 1.35, most: 12, spare: 0.65 }; let left = S.most, at = 0;
+  MO.tread = (s, spd) => {
+    const A = MO.audio, P = MO.player, st = MO.mission && MO.mission.state; if (!A || st !== 'play') return; const k = s.crouch > 0.5 ? 2 : spd > 2.4 ? 0 : 1, dx = s.x - P.pos.x, dz = s.z - P.pos.z, d = Math.hypot(dx, dz), foe = MO.enemies.list.indexOf(s) >= 0;
+    if (d > S.far[k] * (foe ? 1 : 0.5)) return; const t = MO.time; left = Math.min(S.most, left + Math.max(0, t - at) * S.most); at = t; if (left < (d < 9 && foe ? 1 : S.most * S.spare)) return; left--;
+    const out = foe && (dx * -Math.sin(P.yaw) + dz * -Math.cos(P.yaw)) < d * 0.4;
+    A.play('step_' + (s.y > 0.1 ? 'wood' : MO.ground.at(s.x, s.z).kind), { x: s.x, y: s.y + 0.1, z: s.z, vol: S.vol[k] * (foe ? (out ? S.behind : 1) : S.ours) });
+  };
 })();
