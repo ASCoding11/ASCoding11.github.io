@@ -19,14 +19,15 @@
      S.go(a, [[x, z], ...], speed, o)     send him along those points (the last one found by the path grid); o.face, o.crouch at the end
      S.prop(fn(builder), o)         a thing built from parts, a group to move; S.add(object3d) for anything else
      S.sfx(name, opts), S.loop(name) (a running sound: {set(x, y, z, vol, rate)}), S.v: the film's own notes
-   Skip: the Skip button, or Space or Enter twice (the first press only lights the button, so a stray key does not lose
-   the film). A film plays by itself the first time a mission is started (the save remembers: seen), and again from the
+   Skip: the Skip button, or one press of Space or Enter (an owner's wish, 25 December 2026; it took two before). It goes
+   to one plain slide with the three things that matter (MO.story.briefs in story.js: what happened, why it matters, what
+   to do), and Space, Enter, a click or the button again starts the mission. The slide waits for you. A film plays by itself the first time a mission is started (the save remembers: seen), and again from the
    Story screen; ?cine plays it every time and ?nocine never (the tests use that). */
 (function () {
   'use strict';
   const MO = window.MO, C = MO.cine = { on: false, films: {} }, PI = Math.PI;
   const $ = (id) => document.getElementById(id), lerp = MO.lerp;
-  let film = null, si = -1, st = 0, done = null, S = null, el = null, capKey = '', armT = 0, fov0 = 74, mapK = -1, lockSeen = false;
+  let film = null, src = null, si = -1, st = 0, done = null, S = null, el = null, capKey = '', slideT = -1, fov0 = 74, mapK = -1, lockSeen = false;
 
   // ---------------------------------------------------------------------------------------------------- the stage
   class Stage {
@@ -57,10 +58,11 @@
   // ---------------------------------------------------------------------------------------------------- the page's part
   function dom() {
     if (el) return el;
-    el = { box: $('cine'), cap: $('c-cap'), who: $('c-who'), txt: $('c-txt'), slug: $('c-slug'), skip: $('c-skip'), black: $('c-black'), map: $('c-map') };
+    el = { box: $('cine'), cap: $('c-cap'), who: $('c-who'), txt: $('c-txt'), slug: $('c-slug'), skip: $('c-skip'), black: $('c-black'), map: $('c-map'), brief: $('c-brief'), bk: $('c-bk'), bt: $('c-bt'), bl: $('c-bl') };
     el.skip.addEventListener('click', (e) => { e.preventDefault(); if (C.on) C.skip(); });
     addEventListener('keydown', (e) => { if (!C.on) return; if (e.code !== 'Space' && e.code !== 'Enter') return; e.preventDefault();
-      if (armT > 0) C.skip(); else { armT = 3; el.skip.classList.add('arm'); el.skip.lastChild.textContent = MO.T('Press again to skip'); } });
+      if (!e.repeat) C.skip(); });      // (a key held down is one press: it must not run on through the slide)
+    addEventListener('mousedown', (e) => { if (C.on && slideT >= 0 && !MO.touch && e.button === 0 && !el.skip.contains(e.target)) C.skip(); });      // (the mouse is held by the game, so it cannot reach the button; after the canvas's own listener, so the click is not also a shot)
     return el;
   }
   function caption(who, text) { const k = who + '|' + text; if (k === capKey) return; capKey = k;
@@ -131,8 +133,8 @@
   /* should this mission's film play by itself now? (the first time it is started; force: asked for from the Story screen) */
   C.wanted = (def, force) => { const f = C.films[def.id]; if (!f) return null; if (force) return f; if (MO.params.has('nocine')) return null; return MO.params.has('cine') || !(MO.save.seen && MO.save.seen[def.id]) ? f : null; };
   C.play = (f, onEnd) => {
-    dom(); film = typeof f === 'function' ? f(MO.level) : f; done = onEnd || null; S = new Stage(); si = -1; st = 0; C.on = true; capKey = ''; armT = 0; mapK = -1; lockSeen = false;
-    fov0 = MO.R.camera.fov; el.box.classList.add('on'); el.skip.classList.remove('arm'); el.skip.lastChild.textContent = MO.T('Skip'); el.black.style.opacity = 1; el.cap.classList.remove('on'); el.slug.classList.remove('on'); el.map.classList.remove('on');
+    dom(); src = f; film = typeof f === 'function' ? f(MO.level) : f; done = onEnd || null; S = new Stage(); si = -1; st = 0; C.on = true; capKey = ''; slideT = -1; mapK = -1; lockSeen = false;
+    fov0 = MO.R.camera.fov; el.box.classList.add('on'); el.brief.classList.remove('on'); el.skip.lastChild.textContent = MO.T('Skip'); el.black.style.opacity = 1; el.cap.classList.remove('on'); el.slug.classList.remove('on'); el.map.classList.remove('on');
     S.squad(false); MO.R.hideWeapon = true; if (MO.audio && MO.audio.ready) MO.audio.setIntensity(film.music === undefined ? 0.4 : film.music);
     next();
   };
@@ -142,11 +144,19 @@
     const sh = film.shots[si]; el.map.classList.toggle('on', !!sh.map); if (sh.squad !== undefined) S.squad(!!sh.squad); if (sh.slug !== undefined) slug(sh.slug); if (!sh.cap) caption('', '');
     if (sh.on) { try { sh.on(S, sh); } catch (e) { MO.errors.push('cine on: ' + (e && e.message || e)); } }
   }
-  C.skip = () => { if (!C.on) return; C.stop(true); };
+  /* out of the film and onto its slide; a second press, a moment later at the soonest, starts the mission. A film with no slide just ends */
+  C.skip = () => { if (!C.on) return; if (slideT >= 0) { if (slideT > 0.3) C.stop(true); return; }
+    const id = Object.keys(C.films).find((k) => C.films[k] === src), b = MO.story && MO.story.briefs[id]; if (!b) { C.stop(true); return; }
+    strike(); slideT = 0; caption('', ''); slug(''); el.map.classList.remove('on'); el.black.style.opacity = 1; MO.fx.shake = 0;
+    el.bk.textContent = MO.T(b.when || MO.missions.current.stamp); el.bt.textContent = MO.T(b.title); el.bl.textContent = '';
+    b.lines.forEach((l, i) => { const q = document.createElement('p'); q.textContent = MO.T(l); if (i === b.lines.length - 1 && id !== 'end') q.className = 'do'; el.bl.appendChild(q); });
+    el.brief.classList.add('on'); el.skip.lastChild.textContent = MO.T(id === 'end' ? 'Continue' : 'Start the mission');
+    const s0 = MO.level.spawn, yaw = s0.yaw || 0, cam = MO.R.camera; cam.fov = fov0; cam.updateProjectionMatrix(); cam.position.set(s0.x, (s0.y || 0) + 1.66, s0.z); cam.lookAt(s0.x - Math.sin(yaw) * 20, (s0.y || 0) + 1.66, s0.z - Math.cos(yaw) * 20); MO.player.pos.set(s0.x, 0, s0.z); };      // (behind the slide the camera already stands where you start, so the first look round is ready)
+  /* the film's own things out of the world; skipped in the middle of a shot, that shot first puts back what it changed */
+  function strike(cut) { const cur = cut !== false && film && film.shots[si]; if (cur && cur.off && S) { try { cur.off(S); } catch (e) { MO.errors.push('cine off: ' + e.message); } } if (S) S.clear(); S = null; }
   C.stop = (skipped) => {
     if (!C.on) return; C.on = false; const cb = done, id = MO.missions.current.id; done = null;
-    const cur = skipped && film && film.shots[si]; if (cur && cur.off && S) { try { cur.off(S); } catch (e) { MO.errors.push('cine off: ' + e.message); } }      // (skipped in the middle of a shot: it puts back what it changed)
-    if (S) S.clear(); S = null; el.box.classList.remove('on'); el.map.classList.remove('on'); el.black.style.opacity = 0; capKey = '';
+    strike(!!skipped); slideT = -1; el.box.classList.remove('on'); el.brief.classList.remove('on'); el.map.classList.remove('on'); el.black.style.opacity = 0; capKey = '';
     const cam = MO.R.camera; cam.fov = fov0; cam.updateProjectionMatrix(); MO.fx.shake = 0;
     (MO.save.seen = MO.save.seen || {})[id] = 1; MO.store();
     C.lostMouse = lockSeen && !MO.touch && !MO.input.locked;      // the player let the mouse go during the film (Esc): main.js pauses, so that Resume takes it back
@@ -154,9 +164,9 @@
   };
   const v3 = (a, o, k) => (a.length >= 6 ? [lerp(a[0], a[3], k), lerp(a[1], a[4], k), lerp(a[2], a[5], k)] : [a[0], a[1], a[2]]);
   C.update = (dt) => {
-    if (!C.on) return; const sh = film.shots[si], cam = MO.R.camera, P = MO.player;
-    if (MO.input.locked) lockSeen = true;
-    st += dt; if (armT > 0) { armT -= dt; if (armT <= 0) { el.skip.classList.remove('arm'); el.skip.lastChild.textContent = MO.T('Skip'); } }
+    if (!C.on) return; if (MO.input.locked) lockSeen = true;
+    if (slideT >= 0) { slideT += dt; return; }
+    const sh = film.shots[si], cam = MO.R.camera, P = MO.player; st += dt;
     const k = MO.sat(st / sh.t), ke = sh.ease ? MO.smoother(k) : k;
     // the picture: from and to black
     let f = 1; if (sh.fadeIn) f = Math.min(f, MO.sat(st / sh.fadeIn)); if (sh.fadeOut) f = Math.min(f, MO.sat((sh.t - st) / sh.fadeOut)); if (sh.black) f = 0;

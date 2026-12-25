@@ -175,7 +175,7 @@
       if (!Ms.destroyed) return { title: 'Bring down the mast', count: 'Charges', done: M.done, total: 2 };
       return { title: 'Get to the treeline' };
     },
-    intro: (M) => { M.say(WHO, 'That mast is how they call the guns down on our lines. Kill the transmitter in the bunker, then drop the mast.', 6); M.say(WHO, 'Three ways in: the main gate, the drainage ditch on the west side, or the broken fence behind the generator.', 6); M.say(WHO, 'If they see you, that radio starts calling for artillery. Keep out of the searchlight.', 5); },
+    intro: (M) => { M.say(WHO, 'Destroy the transmitter in the bunker, then drop the mast.', 4); M.say(WHO, 'Three ways in: the main gate, the drainage ditch on the west side, or the broken fence behind the generator.', 6); M.say(WHO, 'If they see you, that radio starts calling for artillery. Keep out of the searchlight.', 5); },
     onBegin: (M, st) => {
       const L = MO.level; setPower(!st.dark); st.expo = 0; st.track = false; shells.length = 0;
       for (const n of L.mg) n.s = MO.enemies.list.find((s) => s.mg && Math.hypot(s.x - n.x, s.z - n.z) < 1.5) || null;
