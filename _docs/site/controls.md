@@ -6,9 +6,8 @@ Controllers, and keys that never stick, for the Back Room games. A game opts in:
 calls `Controls.pad({...})` (the comment at the top of the file lists every option) and `Controls.letGo(fn)`. Keys and mouse buttons the
 player can change stay in [keybinds.js](keybinds.md). Nothing is saved and nothing goes to Firebase.
 
-**Games that use it** (one pull request each, since December 2026): Shell Crackers, Blockstorm, Backrooms 1v1, Sky Duel, Bed Battles, Tumble Trials, Updraft, Turbo Trail, Spire, Props vs Hunters, Escapade, Slipstream, Sumo Duel.
-Games with their own older controller code: Boostball, Smash Dudes, Fastbreak, Rimshot, Lokop, Blitzline, Tank Duel,
-Glidepuck, Sandspike, Putt Putt, Golf Tour, Pitchside.
+**Games that use it** (one pull request each, since December 2026): Shell Crackers, Blockstorm, Backrooms 1v1, Sky Duel, Bed Battles, Tumble Trials, Updraft, Turbo Trail, Spire, Props vs Hunters, Escapade, Slipstream, Sumo Duel, Tank Duel.
+Games with their own older controller code: Boostball, Smash Dudes, Fastbreak, Rimshot, Lokop, Blitzline, Glidepuck, Sandspike, Putt Putt, Golf Tour, Pitchside.
 
 **Controllers.** `playing()` decides what the controller does: play the game, or move through the menu.
 
