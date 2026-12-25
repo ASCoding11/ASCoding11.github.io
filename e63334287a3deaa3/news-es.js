@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Poopdle: pick Ranked or Unranked": "Poopdle: elige Con ranking o Sin ranking",
+    "Poopdle": "Poopdle",
+    "Open Statistics to choose whether your games count on the Leaderboards. The switch was hidden before.": "Abre Estadísticas para elegir si tus partidas cuentan en las Tablas de posiciones. Antes el selector estaba oculto.",
     "Mainstream is easier to read": "Mainstream se lee mejor",
     "Mainstream": "Mainstream",
     "On a computer the prompt, the answer box and the board are bigger, and the whole board fits on the screen with the Next button.": "En una computadora la pregunta, la casilla de respuesta y el tablero son más grandes, y todo el tablero cabe en la pantalla con el botón Siguiente.",

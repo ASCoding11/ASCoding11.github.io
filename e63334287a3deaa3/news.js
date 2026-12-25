@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.230.28', title: 'Poopdle: pick Ranked or Unranked', kind: 'fix',
+     tags: ['Poopdle'], items: [
+      'Open Statistics to choose whether your games count on the Leaderboards. The switch was hidden before.']},
     {date: '2026-12-25', version: '2.230.27', title: 'Mainstream is easier to read', kind: 'fix',
      tags: ['Mainstream'], items: [
       'On a computer the prompt, the answer box and the board are bigger, and the whole board fits on the screen with the Next button.',
