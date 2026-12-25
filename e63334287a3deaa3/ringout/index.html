@@ -3036,7 +3036,7 @@ function onNode(uid, v) {
   }
   var ts = +v.ts || 0, o = NET.opp && NET.opp.uid === uid ? NET.opp : { uid: uid, lag: NetSmooth.lag() };
   if (NET.opp && NET.opp.uid !== uid && NET.now() - NET.opp.ts < FRESH) return;   // a third browser: not part of this match
-  o.n = cleanName(v.n) || 'Guest'; o.ch = clamp(v.ch | 0, 0, CH.length - 1); o.j = +v.j || ts; o.ts = ts; o.rd = v.rd ? 1 : 0; o.mid = +v.mid || 0; o.rv = v.rv === 2 ? 2 : 1;
+  o.n = cleanName(v.n) || 'Guest'; o.ch = clamp(v.ch | 0, 0, CH.length - 1); o.j = +v.j || ts; o.ts = ts; o.rd = v.rd ? 1 : 0; o.mid = +v.mid || 0; o.inM = Array.isArray(v.in); o.rv = v.rv === 2 ? 2 : 1;
   o.hs = v.hs && typeof v.hs === 'object' ? v.hs : null; o.s = Array.isArray(v.s); o.lk = typeof v.lk === 'string' ? v.lk.slice(0, 24) : '';
   NET.opp = o;
   if (NET.amHost && Array.isArray(v.in)) {                  // the guest's stick and buttons
@@ -3136,12 +3136,12 @@ function netTick() {
 // by itself, so it also works when the connection that went was ours.
 function matchTick() {
   var o = NET.opp, t = performance.now(), S = G.S, live = !!o && NET.now() - o.ts < AWAY_MS;
-  if (live && (S.over || (NET.amHost ? o.mid === NET.mid : o.s && o.hs && o.hs.mid === NET.mid))) {
+  if (live && (S.over || (NET.amHost ? o.mid === NET.mid && o.inM : o.s && o.hs && o.hs.mid === NET.mid))) {
     NET.hereAt = t;
     if (NET.wait) { NET.wait = 0; o.lag = NetSmooth.lag(); NET.snaps = []; if (!S.over) G.intro = 1; if (NET.waitS) toast(TX('{n} is back', { n: NET.mateN }), 1400); }
     return;
   }
-  if (live && !NET.amHost && t - NET.hereAt > 1500) { toast(TX('This match can’t go on. You can start a new one here.'), 3200); NET.rd = 0; showLobby(); return; }   // the host is back, but without the match
+  if (live && (!NET.amHost || o.mid === NET.mid) && t - NET.hereAt > 1500) { toast(TX('This match can’t go on. You can start a new one here.'), 3200); NET.rd = 0; showLobby(); return; }   // the host is back, but without the match (or the guest is in the lobby already: they send their controls only in a match)
   if (!NET.wait && o && t - NET.hereAt < AWAY_MS) return;
   if (!NET.wait) { NET.wait = t; NET.waitS = 0; }
   if (t - NET.wait > WAIT_MS) { toast(TX('The connection was gone too long, so the match is over.'), 3200); NET.rd = 0; showLobby(); return; }

@@ -135,10 +135,19 @@ for (const game of HOSTS) test(`${game}: a host who reloads can start again with
   await begin(a, b); await sleep(1500); await a.reload();
   if (!ok(await reopened(a), 'the host\'s page did not open again') || !ok(await join(a, code), 'the host could not come back in')) return;
   await sleep(2500); if (same(await look(a), await look(b))) return;
-  if (!ok(await inLobby(a) && await inLobby(b), 'not both in the match and not both in the lobby: ' + await both(a, b))) return;
+  if (!ok(await until(async () => await inLobby(a) && await inLobby(b), 6000, 200), 'not both in the match and not both in the lobby: ' + await both(a, b))) return;
   // whoever has the Start button now: the guest may have become the host while the other page reloaded
   const go = DUEL[game].go, starts = go ? await b.eval(i => !document.getElementById(i).hidden, go) : (await look(a)).seat !== 0;
   await begin(...(starts ? [b, a] : [a, b])); ok(same(await look(a), await look(b)), 'they could not start a new match: ' + await both(a, b));
+});
+// A host who is back late: the guest has given up on the match and is in the lobby (a page from before does that within
+// seconds, a new one after 45). The host must not play on alone.
+for (const game of HOSTS) test(`${game}: a host who is back after the guest went to the lobby doesn't play on alone`, { game, players: 2, roots: ['new', 'old'] }, async ({ ps: [a, b], code, ok }) => {
+  await begin(a, b); await sleep(1500); await a.reload();
+  if (!ok(await reopened(a), 'the host\'s page did not open again')) return;
+  await until(() => inLobby(b), 20000, 200); if (!ok(await inLobby(b), 'the guest did not give up')) return;
+  await join(a, code); await until(() => inLobby(a), 6000, 200); await sleep(1500);
+  ok(await inLobby(a) && await inLobby(b) || same(await look(a), await look(b)), 'not together: ' + await both(a, b));     // (Glidepuck starts the next match by itself)
 });
 // The last point is in, but the game hasn't called the match yet (it stands still here until the reload).
 const LAST = {
