@@ -17,5 +17,15 @@ calls `onStale` and shows a "Play here" card that loads the newer save. `T.tabOk
 save or spend. `T.menu(box)` keeps an open panel fresh without rebuilding it: `patch(html)` puts new words, prices
 and disabled buttons into what is already there (false when the rows themselves changed), `redraw(fn)` rebuilds but
 keeps the scroll and the keyboard's place, and `held()` is true while a finger or the mouse is down on it, when a
-game should wait. `node e63334287a3deaa3/tycoon-test.js` runs the tests for this file and `tycoon-shop.js` (243
-checks).
+game should wait.
+
+**Phones, the same in all three games.** `T.sound({ctx, start, quiet})` owns when a game's sound runs: it starts with the
+first tap, stops while the page is hidden, an ad plays or another tab took over, and comes back by itself afterwards,
+also from an iPhone's `interrupted` (a call, Siri, another app) and from a sound that says it runs while its clock
+stands still. A game's `audio.js` never calls `resume` or `suspend` itself. `T.onSize(fn)` replaces a `resize`
+listener: after a turn an iPhone first reports the old size and says nothing when the right one is there, so it looks
+again. `T.low()` is the one test for "held sideways" (wider than high, at most 500 px high) and `T.notch()` gives what
+the notch and the home bar take. `T.skipHidden(scene)` keeps three.js from placing hidden objects every frame (about
+half of that work late in the Woodshop and the Garage).
+
+`node e63334287a3deaa3/tycoon-test.js` runs the tests for this file and `tycoon-shop.js` (283 checks).

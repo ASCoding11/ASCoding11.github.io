@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/e63334287a3deaa3/earlytap.js"></script> <!-- taps on the menu count while the game loads (see README) -->
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
 <script src="es.js"></script> <!-- Tower Defense's Spanish words -->
@@ -173,6 +174,12 @@ details.how ul{margin:8px 0 0;padding-left:18px;font-size:13px;font-weight:700;c
 .endstats b{display:block;font-family:var(--f-d);font-weight:400;font-size:26px}
 .endstats span{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2)}
 
+/* the picked tower's name and use, above the how-to (touch only) */
+#hint b,#hint span{display:block}#hint b{font-family:var(--f-d);font-weight:400;font-size:18px;line-height:1.1}#hint span{margin:1px 0 4px;color:var(--ink-2)}
+body.touch #hint{white-space:normal;text-align:center;max-width:min(92vw,420px);width:max-content}
+/* stacked in a column the buttons shrank to thin strips */
+.acts[style*="column"]>button{flex:none;min-height:46px}
+
 /* ---------- Phone and small screens ---------- */
 @media (max-width:1000px){ #waveBox{width:340px;min-width:0} .tb{width:76px;height:78px} }
 @media (max-width:860px){
@@ -214,7 +221,7 @@ details.how ul{margin:8px 0 0;padding-left:18px;font-size:13px;font-weight:700;c
   .pill b{font-size:17px}
   .pill .lbl{display:none}
   button.pill{min-width:36px}
-  #waveBox{top:calc(6px + env(safe-area-inset-top));left:50%;right:auto;transform:translateX(-50%);width:min(330px,calc(100vw - 420px));min-width:220px;padding:4px 5px 4px 9px}
+  #waveBox{top:calc(6px + env(safe-area-inset-top));left:50%;right:auto;transform:translateX(-50%);width:min(330px,calc(100vw - 480px));min-width:220px;padding:4px 5px 4px 9px}
   #wRow{min-height:26px}
   #wStat{font-size:12.5px}
   #wStat small{font-size:11px}
@@ -235,9 +242,14 @@ details.how ul{margin:8px 0 0;padding-left:18px;font-size:13px;font-weight:700;c
   #selName{font-size:17px}
   #selStats{font-size:11.5px;margin-top:1px}
   .sb{height:48px;min-width:62px;font-size:12px}
+  /* what you picked goes on the water at the left: under the island it covered the tiles you are told to tap */
+  body.touch #hint{left:calc(8px + env(safe-area-inset-left));right:auto;top:auto;bottom:calc(66px + env(safe-area-inset-bottom));transform:none;width:154px;max-width:154px;box-sizing:border-box;padding:8px 10px;text-align:left;font-size:12.5px;line-height:1.25}
 }
 @media (max-height:520px) and (orientation:landscape) and (max-width:700px){
-  #waveBox{left:auto;right:calc(8px + env(safe-area-inset-right));transform:none;top:calc(46px + env(safe-area-inset-top));width:250px;min-width:0}
+  #waveBox{left:auto;right:calc(8px + env(safe-area-inset-right));transform:none;top:calc(46px + env(safe-area-inset-top));width:148px;min-width:0;padding:6px 8px}   /* a narrow column beside the island (measureHud lets the island be tall there) */
+  #wRow{flex-wrap:wrap}
+  #wStat{flex:1 1 100%}
+  .send{flex:1}
 }
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="lanternhold" defer></script>
@@ -373,7 +385,7 @@ details.how ul{margin:8px 0 0;padding-left:18px;font-size:13px;font-weight:700;c
 </div>
 
 <script src="../netsmooth.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
 <script src="../autores.js"></script>
 <script src="../chromaflage/shapes.js"></script>
 <script src="pieces.js"></script>
@@ -993,7 +1005,7 @@ function measureHud(){
   // on an upright phone the team list is a row under the wave box; elsewhere it sits at the left and the board may go under it
   const row=vw<=620&&vh>vw,tm=$('team');
   if(row){const wb=$('waveBox').getBoundingClientRect();tm.style.top=(wb.bottom+6)+'px'}else tm.style.top='';
-  let t=0;for(const id of row?['top','waveBox','team']:['top','waveBox']){const el=$(id);if(el.hidden)continue;const r=el.getBoundingClientRect();if(r.height&&r.top<vh*.4)t=Math.max(t,r.bottom)}
+  let t=0;for(const id of row?['top','waveBox','team']:['top','waveBox']){const el=$(id);if(el.hidden)continue;const r=el.getBoundingClientRect();if(id==='waveBox'&&vh<=520&&r.left>vw*.7)continue;if(r.height&&r.top<vh*.4)t=Math.max(t,r.bottom)}
   const d=$('dock').getBoundingClientRect();topPx=t+4;botPx=d.height?vh-d.top+4:0;
 }
 function fitCam(){
@@ -1425,7 +1437,9 @@ $('bSpeed').onclick=()=>{initAudio();sendAct({k:'f'});sfx('click')};
 $('bMenu').onclick=()=>showPause();
 function startPlacing(k){
   G.placing=k;G.sel=null;G.ghostAt=null;setGhost(k);gridMesh.visible=!!k;
-  const h=$('hint');if(k){h.hidden=false;h.textContent=touchUI?'Tap a grass tile, then tap it again to build':'Click a grass tile to build · Esc or right-click to cancel'}else h.hidden=true;
+  const h=$('hint');if(k){h.hidden=false;h.textContent=touchUI?'Tap a grass tile, then tap it again to build':'Click a grass tile to build · Esc or right-click to cancel';
+    // a phone has no room for names on the buttons and nothing to hover, so the note says what you picked before you pay for it
+    if(touchUI){const D=TW[k],n=document.createElement('b'),d=document.createElement('span');n.textContent=D.n;d.textContent=D.d;h.prepend(n,d)}}else h.hidden=true;
   hudKey='';sfx('click');
 }
 function tapCell(p,isTouch){

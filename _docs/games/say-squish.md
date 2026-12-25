@@ -1,0 +1,82 @@
+# Say Squish!
+
+`e63334287a3deaa3/say-squish/` · [All notes](../../README.md)
+
+Say Squish! (working title; **preview, admin page only**: the script at the top of its `index.html` sends anyone without the
+`saysquish:preview` flag, which the admin page's "Say Squish! (preview)" card sets, back to the Back Room before
+anything loads; localhost always opens it. While it is a preview it has no Back Room card, phone row, typed address,
+shop, Spanish, sitemap or What's new entry). **One way round the gate:** an invite link, `index.html#sq-mop-123`,
+opens for anyone (`SQ_GUEST`), but only that room: no solo play, no other codes. A party game for 2 to 8 phones in
+the same room, held upright (December 2026).
+
+Everybody is a bean on a photographer's stage. A photo is taken every few seconds, and you score for how much of your
+face is in it. Left thumb moves, HOP jumps. Standing still makes you smile, but smiles go stale. Landing on somebody
+squashes them flat, and hopping into them knocks them over. The last page is the album of every photo, with captions.
+Everybody can put a heart on one photo; the one with the most is the Photo of the Night, big on the saved picture.
+
+## Rounds
+
+A show is 1, 3 or 5 rounds of about a minute. It starts with a Class Photo, doesn't repeat a kind until all four are
+done, and the last round is double points.
+
+- **Class Photo**: the frame moves and shrinks. Be seen, and be smiling. Whoever stands under the star counts double.
+- **Not Me!**: a police line-up. Points for *not* being seen. Hide behind people and three cardboard cutouts, which
+  fall when you hop into them.
+- **Do As I Say**: the photographer shouts one of eleven orders and you have a moment to do it.
+- **Selfie Stick**: one phone. The photo follows whoever holds it, and hopping into them takes it.
+- **on Ice** and **on the Moon** are twists of the class photo (`TWISTS`), in five-round shows and solo jobs.
+
+Alone, there are twelve jobs with three ticks each (`JOBS` in `show.js`), or a quick show. A job opens once the one
+before it has any tick.
+
+## Files
+
+Plain scripts and one canvas: no three.js, no downloads, about 80 KB as sent, so it opens quickly on a phone.
+
+- `core.js` (`SQ`): the rules of one round, 60 steps a second, nothing drawn, no `Math.random`. The same seed and the
+  same thumbs always give the same round. `look()` works out who is visible from the same outlines `draw.js` draws,
+  so what you see is what is scored: **change an outline in both or neither**. Bots are here too (`think`).
+- `show.js` (`SQShow`): a whole show: cards, rounds, scores, prizes, jobs, and packing a show or a photo into text.
+- `words.js` (`SQWords`): captions, tags, what the photographer says. A caption is picked by what is in the photo.
+- `draw.js` (`SQDraw`): everything drawn. A photo is only numbers, and each phone develops it itself with `photo()`.
+- `sound.js` (`SQSound`): Web Audio, made in code. `album.js` (`SQAlbum`): the last page and the picture you can save.
+- `qr.js` (`SQQr`): makes the room's QR code (own encoder, checked against a real decoder at 2 to 178 characters).
+- `net.js` (`SQNet`): friends. `game.js`: the page. `window.__sq` is there for the tests.
+
+## Friends
+
+The site's usual way: Firebase anonymous sign-in, room `rooms/sq-<word>-<three digits>`, each phone writes only
+`players/<its uid>`. **Room prefix `sq`** (don't reuse it). It goes over the relay with its own test for the prefix
+passed to `NetRelay.database()`, so `netrelay-config.js` was not touched; that means taking a prefix out of the list
+there doesn't move this game back to Firebase, but blanking the relay's address does (tested, and the existing
+database rules allow it). When it opens to everyone, add `sq` to that list and to the invite links on the home page.
+
+- One phone runs the show and says so in its `g` (settings and when it took over); the rest follow it. If it goes
+  quiet for 3.5 s, or its page is put away, whoever has been there longest carries on from the last thing it heard.
+  If two say they run it, one with a show going beats one without, then the one who took over last. Somebody new
+  waits up to 6 s to hear from the runner before running anything (`grace`), or a joiner could wipe out a show.
+- "Play with friends" looks for a code nobody is using (`create`).
+- A seat whose phone is silent for 4 s, or put away, is played by a bot until it is back. A friend who comes in the
+  middle takes a bot's seat at once. The same phone gets its own seat and points back.
+- Your own bean moves on your phone straight away and is nudged to where the runner has it (`mend`); the others are
+  drawn a moment in the past with `../netsmooth.js`. Hops are counted, not sent as "down now", so none gets lost.
+- The runner picks each caption and sends it with the photo, so everybody laughs at the same words.
+- Hearts: each phone writes its own in its node (`f`, "show:round.shot") and counts everybody's itself (`night` in
+  `album.js`; two photos with as many hearts: the funnier one). Nothing is stored. On your own it says "Your favourite".
+- Updates are about 1.6 KB at most with eight people (the relay's limit is 4 KB), 15 a second in a round.
+- If the relay can't be reached it says so and stays on the menu. It does not switch to Firebase by itself: half the
+  room would end up somewhere else.
+
+## Saved on this phone
+
+`saysquish:name`, `saysquish:look`, `saysquish:solo` (one number a job, joined with dots; bits 1, 2 and 4 are the three
+ticks), `saysquish:mute`, `saysquish:moved` (has moved once, so the "Drag to move" hint stays away), `saysquish:room` (the last
+code). Nothing is saved online.
+
+## Tests
+
+- `node e63334287a3deaa3/say-squish/tests/rules.js shows|text|fair|words`: no browser. Run it after any change to the
+  rules, the bots or the jobs. `fair` checks that standing still and hopping about both lose, in every kind.
+- With the repo served on port 8962 and `NODE_PATH=$(npm root -g)`: `tests/page.js gate|solo|jobs|sizes` (the gate,
+  real touches, saving, every screen at nine sizes) and `tests/online.js play|late|away|again|full|direct|down` (real
+  browsers in a real room, up to eight). Each part takes under a minute; run two at a time.

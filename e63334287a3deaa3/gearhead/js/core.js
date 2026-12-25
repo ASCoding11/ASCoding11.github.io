@@ -1028,6 +1028,14 @@
       serve100: function () { return S.stats.serve >= 100; }, serve1000: function () { return S.stats.serve >= 1000; }, contracts10: function () { return S.stats.contracts >= 10; },
       b1: function () { return S.life >= 1e9; }, prestige: function () { return S.stats.prestige >= 1; }, mythic: function () { return S.cars.some(function (c) { return c.id === 'aurora'; }); }
     };
+    // Somebody who never drives, trains or paints a car would have that as their goal for good, and the whole list waits behind it: such a
+    // goal goes by once D.OBJ_GONE pads from further down the list stand. Not the ones about a pad, a level, a new company or cars to own.
+    var TRY = { upgrade: 1, combo: 1, drive: 1, wake: 1, gift: 1, train: 1, lucky: 1, restore1: 1, sell1: 1, custom: 1 };
+    function outgrown(at) {
+      if (!TRY[D.OBJECTIVES[at].id]) return false;
+      for (var i = at + 1, n = 0; i < D.OBJECTIVES.length; i++) if (PAD[D.OBJECTIVES[i].id] && S.built[D.OBJECTIVES[i].id] && ++n >= D.OBJ_GONE) return true;
+      return false;
+    }
     function stepGoals() {
       var lvl = core.repLevel();
       if (core._lvl && lvl > core._lvl) emit({ t: 'level', lvl: lvl });
@@ -1039,7 +1047,7 @@
       var guard = 0;
       while (S.obj < D.OBJECTIVES.length && guard++ < 60) {
         var o = D.OBJECTIVES[S.obj], after = D.OBJECTIVES[S.obj + 1];
-        if (!OBJ[o.id]()) { if (o.opt && after && OBJ[after.id]()) { S.obj++; continue; } objSeen = S.obj; break; }   // (opt: only a suggestion, so it goes once you have done the one after it)
+        if (!OBJ[o.id]()) { if (o.opt && after && OBJ[after.id]() || outgrown(S.obj)) { S.obj++; continue; } objSeen = S.obj; break; }   // (opt: only a suggestion, so it goes once you have done the one after it)
         if (S.obj > LATE && objSeen !== S.obj) { S.obj++; continue; }   // done before you got to it
         S.obj++;
         var oc = core.objCash(o); if (oc) { S.cash += oc; if (offAcc) offAcc.goals += oc; }
@@ -1126,10 +1134,16 @@
     // Loyal crew: the first mechanic and the cashier are on the books from the first minute (their pads count as built)
     function startCrew() { S.staff.mechanic = Math.max(1, S.staff.mechanic); S.staff.cashier = Math.max(1, S.staff.cashier); S.built.mech1 = 1; S.built.cashier = 1; }
     /* What founding now would do, for the Founder tab and the HUD prompt: the points, the income bonus before and
-       after, and whether it is worth it yet (D.WORTH). */
+       after, and whether it is worth it yet: D.WORTH, or already D.STALL.worth when this company has stopped (core.stalled). */
+    var stuck = '';   // the building this company got stuck on: said once, it stays said until that is bought or half as far away, so the button does not come and go
+    core.stalled = function () {
+      var b = core.nextBuild(), k = b ? b.id + S.cups : '', t = b ? core.timeTo(core.padCost(b.id)) : 0;
+      if (!(t < Infinity && t > D.STALL.mins * (stuck === k ? 30 : 60))) k = '';   // (Infinity: it makes nothing yet)
+      return !!(stuck = k);
+    };
     core.foundInfo = function () {
       var g = core.prestigeGain(), a = core.legacyMult(), b = core.legacyMult(g), need = core.foundNeed();
-      return { fp: g, mins: D.BACK[Math.min(S.cycleN, D.BACK.length - 1)], ok: g >= D.FOUND_MIN, now: a, after: b, gain: b / a, worth: g >= D.FOUND_MIN && b / a >= D.WORTH, great: g >= D.FOUND_MIN && b / a >= D.WORTH * 1.5, need: need, pct: need > 0 ? S.life / (S.life + need) : 1 };
+      return { fp: g, mins: D.BACK[Math.min(S.cycleN, D.BACK.length - 1)], ok: g >= D.FOUND_MIN, now: a, after: b, gain: b / a, worth: g >= D.FOUND_MIN && (b / a >= D.WORTH || b / a >= D.STALL.worth && core.stalled()), great: g >= D.FOUND_MIN && b / a >= D.WORTH * 1.5, need: need, pct: need > 0 ? S.life / (S.life + need) : 1 };
     };
     /* A big building (or a Grand Cup) you can pay for now, or within D.FIRST seconds: it goes before a new company, which would take
        it away just as you get there. Its id and whether you have the money, or null. game.js keeps "New company ready" back for it. */

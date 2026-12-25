@@ -43,7 +43,7 @@ body{font-family:var(--f-u);-webkit-font-smoothing:antialiased;user-select:none;
 [hidden]{display:none!important}
 /* Backdrop: a faint grid of dots (the board's rhythm carried out to the edges) over two soft washes of colour.
    It is plain CSS behind the canvas, so it costs nothing per frame. */
-#app{position:fixed;inset:0;overflow:hidden;background:
+#app{position:fixed;inset:0;overflow:hidden;padding:0 env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px);background:
   radial-gradient(circle at 50% 50%,rgba(170,195,255,.11) 0 1.4px,transparent 1.9px) 0 0/34px 34px,
   radial-gradient(70% 55% at 12% 0%,rgba(91,108,255,.30) 0%,transparent 70%),
   radial-gradient(60% 50% at 100% 100%,rgba(176,92,255,.20) 0%,transparent 70%),
@@ -149,7 +149,7 @@ html.touch .kbonly{display:none!important}
 .kb-panel .kb-label{font-weight:700}
 .kb-panel .cta,.kb-panel .ghost{font-size:16px}
 </style>
-<script src="/e63334287a3deaa3/stats.js" data-game="gridpop" defer></script>
+<script src="/e63334287a3deaa3/stats.js" data-game="gridpop" data-board-touch="#pauseOv .panel" defer></script>
 </head>
 <body>
 <div id="app" class="v">
@@ -611,8 +611,9 @@ function layout(){
   const pad=12,barH=50,hint=touchUI?0:22,small=H<640;
   const scoreH=small?54:70,gapT=small?8:12;
   const CAP=640,SIDE=172;
+  const ac=getComputedStyle(app),edge=Math.max(pad,parseFloat(ac.paddingLeft)||0,parseFloat(ac.paddingRight)||0);   // clear of the notch when the phone is sideways
   const bsV=Math.min(W-2*pad,(H-barH-scoreH-gapT-hint-pad)/1.38,CAP);
-  const bsH=Math.min(H-2*pad,W-4*pad-2*SIDE,CAP);
+  const bsH=Math.min(H-2*pad,W-2*pad-2*edge-2*SIDE,CAP);
   L.mode=(bsV>=bsH*0.8||bsH<160)?'v':'h';
   app.classList.toggle('v',L.mode==='v');app.classList.toggle('h',L.mode==='h');
   let bs=Math.floor(L.mode==='v'?bsV:bsH);bs=Math.max(bs,120);
@@ -633,13 +634,13 @@ function layout(){
     Object.assign(kh.style,{left:pad+'px',width:(W-2*pad)+'px',top:(H-hint)+'px',height:hint+'px'});
   }else{
     L.bx=Math.round((W-bs)/2);L.by=Math.round((H-bs)/2);
-    const side=L.bx-2*pad;
-    Object.assign(bar.style,{left:pad+'px',top:pad+'px',width:side+'px',height:'auto'});
+    const side=L.bx-pad-edge;
+    Object.assign(bar.style,{left:edge+'px',top:pad+'px',width:side+'px',height:'auto'});
     const bh=bar.offsetHeight||40;
-    Object.assign(sb.style,{left:pad+'px',top:(pad+bh+14)+'px',width:side+'px',height:'auto'});
-    Object.assign(kh.style,{left:pad+'px',width:side+'px',top:'auto',height:'auto'});
+    Object.assign(sb.style,{left:edge+'px',top:(pad+bh+14)+'px',width:side+'px',height:'auto'});
+    Object.assign(kh.style,{left:edge+'px',width:side+'px',top:'auto',height:'auto'});
     kh.style.bottom=pad+'px';
-    const rx=L.bx+bs+pad,rw=W-pad-rx,sw=Math.min(rw,300),sx=rx+(rw-sw)/2,sh=(H-2*pad)/3;
+    const rx=L.bx+bs+pad,rw=W-edge-rx,sw=Math.min(rw,300),sx=rx+(rw-sw)/2,sh=(H-2*pad)/3;
     for(let i=0;i<3;i++){const s=L.slots[i];s.x=sx;s.y=pad+i*sh;s.w=sw;s.h=sh}
   }
   if(L.mode==='v')kh.style.bottom='auto';

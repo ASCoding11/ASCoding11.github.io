@@ -35,19 +35,12 @@ kosovo
 north macedonia
 moldova
 
-[lure]
-# None: on a set this small the clever picks (Kosovo, Uzbekistan, Moldova) sit where they really fall on the said
-# list.
-
 [gem]
 # The two mountain republics of Central Asia that nobody can place or spell, and the small Adriatic country that
 # stayed joined to Serbia until 2006.
 kyrgyzstan
 tajikistan
 montenegro
-
-[deep]
-# Nothing to write here: Turkmenistan (weight 2) is deep (90) already when no line above names it.
 
 [add]
 # Other names people type: the usual abbreviations, the names North Macedonia went by before 2019, the Soviet-era
@@ -79,7 +72,4 @@ azerbaijan|azerbaycan
 slovenia|slovenija
 belarus|bielorussia|white russia
 kosovo|kosova
-
-[drop]
-
-[show]
+kyrgyzstan|khirgizstan|khyrgyzstan

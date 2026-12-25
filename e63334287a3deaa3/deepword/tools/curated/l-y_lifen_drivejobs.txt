@@ -35,6 +35,51 @@ DoorDash driver
 Helicopter pilot
 NASCAR driver
 --- 30
+Tour bus driver
+Test driver
+Fighter pilot
+Airline pilot
+Driver
+Ferry captain
+Cruise ship captain
+Coast Guard
+Subway driver
+Trolley driver
+Shuttle driver
+Tour guide
+Semi truck driver
+Dump truck driver
+Snowplow driver
+Jockey
+Excavator operator
+Cement truck driver
+Formula 1 driver
+Moving truck driver
+Submarine captain
+Copilot
+Golf cart driver
+Courier
+Tank driver
+Hot air balloon pilot
+Air Force pilot
+Drone pilot
+Lawn mower
+Milkman
+Go-kart racer
+Fishing boat captain
+Grocery delivery driver
+Street sweeper
+Monster truck driver
+Private jet pilot
+Personal driver
+Motorcycle cop
+Cyclist
+Carriage driver
+Hearse driver
+Tuk tuk driver
+Dog sled driver
+Pirate
+Speedboat driver
 
 [lure]
 Valet
@@ -47,9 +92,7 @@ Zamboni driver
 Gondolier
 Helmsman
 Rickshaw driver
-Pit crew test driver
 Tugboat captain
-Snowplow driver
 Crop duster
 
 [add]
@@ -58,15 +101,10 @@ Tram driver|streetcar operator
 Cable car operator|cable car gripman
 Light rail operator
 Freight train engineer
-Yard engineer|switchman
 Brakeman
 Railway shunter
-Metro operator
-Bus captain
-City bus driver
+Metro operator|metro driver
 School bus driver
-Transit bus operator
-Coach captain
 Airport shuttle driver
 Paratransit driver
 Hotel shuttle driver
@@ -74,7 +112,7 @@ Jitney driver
 Matatu driver
 Tuk tuk driver|auto rickshaw driver
 Boda boda rider
-Motorcycle taxi driver
+Motorcycle taxi driver|moped driver
 Cab driver|cabbie
 Black cab driver
 Hackney driver
@@ -83,8 +121,8 @@ Grab driver
 Bolt driver
 Didi driver
 Ola driver
-Instacart shopper
-Grubhub driver
+Instacart shopper|instacart
+Grubhub driver|grubhub
 Uber eats driver
 Postmates driver
 Deliveroo rider
@@ -110,7 +148,7 @@ Organ transport pilot
 Hotshot driver
 Owner operator trucker
 Team driver
-Car hauler
+Car hauler|car transporter driver|car transporter
 Auto transporter
 Heavy haul driver
 Oversize load driver
@@ -129,7 +167,6 @@ Sewer truck operator
 Fire truck driver|fire apparatus operator
 Tiller driver|tillerman
 Rescue boat operator
-Ems driver|emt driver
 Police driver
 Mounted police officer
 Traffic cop
@@ -157,16 +194,15 @@ Barge operator
 Towboat pilot
 Sea captain
 Skipper
-Coxswain
+Coxswain|rowing coxswain|cox
 Quartermaster
-Helmsman of a ship|wheelman
 Ship navigator
 Navigation officer
 Officer of the watch
 Master mariner
 Merchant mariner
 Tanker captain
-Oil tanker pilot
+Oil tanker pilot|oil tanker driver
 Icebreaker captain
 Fishing trawler captain
 Lobsterman
@@ -181,7 +217,6 @@ Canoe guide
 Gondola operator
 Punt chauffeur
 Dragon boat steerer
-Rowing coxswain
 Sailing instructor
 Sailboat racer
 America's cup sailor
@@ -203,10 +238,8 @@ Navy helmsman
 Destroyer captain
 Aircraft carrier captain
 Naval aviator
-Marine pilot officer
 Army aviator
 Coast guard pilot
-Air force fighter pilot
 Bomber pilot
 Transport pilot
 Tanker pilot|air refueling pilot
@@ -217,7 +250,6 @@ Black hawk pilot
 Chinook pilot
 Osprey pilot
 Drone operator
-Uav operator
 Fpv drone racer
 Drone racer
 Aerial photographer
@@ -233,14 +265,13 @@ Tour helicopter pilot
 Sightseeing pilot
 Air taxi pilot
 Corporate pilot
-Private jet pilot
+Private jet pilot|private plane pilot
 Regional airline pilot
 Airline captain
 First officer
 Second officer
 Relief pilot
 Flight engineer
-Ferry pilot aircraft
 Freight pilot
 Mail pilot
 Airmail pilot
@@ -259,8 +290,6 @@ Paraglider pilot
 Paramotor pilot
 Ultralight pilot
 Gyrocopter pilot
-Airship pilot
-Balloonist
 Skydiving pilot
 Jump pilot
 Tandem skydiving instructor
@@ -270,7 +299,7 @@ Space shuttle commander
 Mission commander
 Cosmonaut
 Taikonaut
-Rocket pilot
+Rocket pilot|rocket ship pilot|spaceship pilot
 Lunar rover driver
 Remote vehicle operator
 Pushback tractor driver|tug driver
@@ -282,7 +311,6 @@ Airport bus driver
 Forklift operator
 Reach truck operator
 Pallet jack operator
-Order picker operator
 Telehandler operator
 Scissor lift operator
 Boom lift operator
@@ -298,12 +326,11 @@ Trencher operator
 Dredge operator
 Drill rig operator
 Oil rig driller
-Mining truck driver|haul truck driver
+Mining truck driver|haul truck driver|miner
 Dragline operator
 Shovel operator
 Continuous miner operator
 Shuttle car operator
-Locomotive driver mine
 Gantry crane operator
 Container crane operator
 Straddle carrier driver
@@ -321,7 +348,6 @@ Wrangler
 Cattle driver|drover
 Horse breaker
 Exercise rider
-Racehorse jockey
 Steeplechase jockey
 Polo player
 Show jumper
@@ -347,22 +373,17 @@ Reindeer herder
 Sled driver
 Snowmobile racer
 Snow groomer
-Snowcat operator
-Zamboni operator|ice resurfacer driver
 Ice cream man
 Food truck operator
 Taco truck driver
 Lunch truck driver
-Mobile library driver
 Bloodmobile driver
 Roadside assistance driver
 Aaa driver
-Repo man|repossession agent
-Tow operator
+Repo man|repossession agent|repo
 Wrecker driver
 Car jockey
-Parking valet
-Test driver
+Test driver|car tester|crash test driver
 Automotive journalist
 Car reviewer
 Stunt double driver
@@ -405,15 +426,13 @@ Stunt rider
 Motorcycle courier
 Motorcycle escort
 Bike courier|bicycle courier
-Pedicab operator
 Velotaxi driver
 Cyclist pro|pro cyclist
 Tour de france rider
 Track cyclist
 Bmx racer
 Mountain biker
-Bobsledder|bobsled pilot
-Bobsleigh driver
+Bobsledder|bobsled pilot|bobsleigh driver|bobsleigher
 Luger
 Skeleton racer
 Ice sailor
@@ -425,10 +444,8 @@ Canoeist
 Kayaker
 Rower
 Rafter
-Gondolier venice
 Rickshaw puller
 Subway operator
-Monorail operator
 People mover operator
 Roller coaster operator|ride operator
 Tractor pull driver
@@ -449,3 +466,115 @@ Charioteer
 Pony express rider
 Wagon train driver
 Rickshaw wallah
+Designated driver
+Prison van driver|prison bus driver|prison transport officer
+Warehouse worker
+Bumper car operator|bumper cars
+Baggage handler
+Bus driver|bus|bus operator|city bus driver|bus man
+Truck driver|truck|hgv driver|lorry|truckdriver
+Pilot|airplane pilot|plane pilot|plane|plane driver|jet pilot|airplane driver|fly a plane|airplane
+Taxi driver|taxi|cabby|cab|taxicab driver|taxi man|cabdriver
+Uber driver|uber
+Lyft driver|lyft
+Race car driver|race driver|racer|racecar|race car|racing car driver
+Mailman|postman|usps|mail man|mail driver|postal worker|mail truck
+Delivery driver|delivery|delivery man|food delivery driver|flower delivery|food delivery|package delivery|delivery truck driver
+Train conductor|railroad engineer
+Train conductor|train|conductor|steam train driver|train conducter
+Garbage man|dustman|trash man|trash truck driver|garbage truck|trash collector|dump man|garbage collector
+Limo driver|limousine driver|limo|chaufer|chauffer
+Ambulance driver|emt|ems driver|paramedic driver|ambulance
+Captain|boat pilot|sailing captain|captain of a ship|boat driver|ship driver|boat|ship
+Firefighter|fireman|firetruck driver|fire engine driver|fire truck
+Police officer|police|cops|policeman|police car driver
+Pizza delivery driver|pizza delivery|pizza man|pizza delivery man|pizza driver
+Amazon driver|amazon
+FedEx driver|ups|fedex|ups truck driver
+DoorDash driver|doordash|door dash|doordasher|uber eats|door dasher|door dash driver|uber eats delivery
+Ice cream truck driver|ice cream van driver|ice cream van|ice cream truck
+Crane operator|crane
+Forklift driver|forklift
+NASCAR driver|nascar|nascar racer
+Construction worker|heavy equipment operator|heavy machinery operator|machine operator|construction
+Helicopter pilot|helicopter driver|helicopter
+Tow truck driver|tow truck|tow operator|tow driver
+Valet|valet parker|parking valet|valet driver
+Driving instructor|driving teacher|drivers ed teacher|drivers ed instructor|driver instructor|driving school teacher
+Golf cart driver|golf caddy|caddy|golf cart
+Carriage driver|horse and carriage driver
+Fishing boat captain|fisherman|fishermen|commercial fisherman
+Navy pilot|navy
+Air Force pilot|air force
+Tank driver|army tank driver|tank operator|army|soldier|military
+Lawn mower|landscaper|gardener|lawn mowing|lawn care|riding lawn mower|mow lawns
+Hearse driver|undertaker
+Food truck driver|food truck owner|food truck|food truck worker
+Moving truck driver|removal man|moving man|movers|moving company|uhaul driver
+Ferry captain|ferry driver|ferry boat driver|ferry boat captain
+Cement truck driver|concrete truck driver
+Newspaper delivery person|newspaper delivery|paper boy|paperboy|newspaper boy|paper route
+Subway driver|tube driver|underground driver|subway train driver
+Sleigh driver|santa|santa claus
+Go-kart racer|go kart driver|go karter
+Logging truck driver|log truck driver|logger
+Armored truck driver|armoured car driver|security van driver|armored car driver|bank truck driver|brinks truck driver
+Coast Guard|lifeboat driver
+Combine driver|combine harvester driver|harvester driver
+Zamboni driver|zamboni operator|zamboni
+Snowplow driver|snowplough driver|snowplow|snow plow
+Hot air balloon pilot|balloonist|hot air balloon driver|hot air balloon operator|hot air balloonist
+Milkman|milk delivery|milk truck driver|milk man
+Helmsman|helmsman of a ship
+Astronaut|spaceman|astronauts|space pilot
+Farmer|farming|tractor
+Semi truck driver|tractor trailer driver|big rig driver|18 wheeler driver|semi
+Car salesman|car dealer
+Car mechanic|mechanic
+Tour bus driver|tourist bus driver
+Bookmobile driver|mobile librarian|mobile library driver
+Copilot|first pilot|second pilot
+Submarine captain|submarine driver|submarine
+Motorcycle racer|motorcyclist|motorcycle driver|motorcycle rider
+Jockey|horse jockey|racehorse jockey|horse racer|horse rider
+Shuttle driver|shuttle|shuttle bus
+Street sweeper|street cleaner driver
+Trolley driver|tram|cable car driver
+Dump truck driver|dumper truck driver
+Grocery delivery driver|walmart delivery driver|grocery delivery
+Blimp pilot|airship pilot
+Drone pilot|uav operator|drone flyer
+Bulldozer driver|bulldozer
+Excavator operator|excavator|excavator driver|digger
+Tugboat captain|tugboat operator|tugboat driver
+Speedboat driver|speed boat driver
+Tanker driver|fuel tanker driver
+Bike messenger|bike delivery
+Sailor|sailing
+Cruise ship captain|cruise captain|cruise ship driver
+Tour guide|tour driver
+Driver|driving
+Personal driver|private driver|celebrity driver
+Fighter pilot|fighter jet pilot|air force fighter pilot
+Courier|courier driver
+School van driver|day care driver|daycare driver
+Monorail driver|monorail operator
+Coach driver|coach captain|bus captain
+Snowcat driver|snowcat operator
+Pedicab driver|pedicab operator
+
+[drop]
+conductor
+milk delivery
+chauffeur driver
+bus operator
+combine harvester driver
+snowplough driver
+paramedic driver
+pit crew test driver
+fuel tanker driver
+tugboat operator
+courier driver
+car transporter
+private driver
+railroad engineer

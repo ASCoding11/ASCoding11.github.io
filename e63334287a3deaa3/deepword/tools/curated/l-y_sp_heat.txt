@@ -35,6 +35,8 @@ Jason Williams
 Caleb Martin
 Andrew Wiggins
 --- 30
+Giannis Antetokounmpo
+Klay Thompson
 
 [gem]
 Glen Rice
@@ -46,47 +48,95 @@ Jamal Mashburn
 
 [add]
 
-Max Strus
-Haywood Highsmith
-Kendrick Nunn
+Max Strus|strus
+Haywood Highsmith|highsmith
+Kendrick Nunn|nunn
 Derrick Jones Jr|Derrick Jones
-Precious Achiuwa
-Dewayne Dedmon
-Markieff Morris
-Avery Bradley
-Maurice Harkless|Moe Harkless
-Trevor Ariza
+Precious Achiuwa|achiuwa|precious
+Dewayne Dedmon|dedmon
+Markieff Morris|morris
+Avery Bradley|bradley
+Maurice Harkless|Moe Harkless|harkless
+Trevor Ariza|ariza
 Dru Smith
 Orlando Robinson
-Jamal Cain
-Cody Zeller
+Jamal Cain|cain
+Cody Zeller|zeller
 Thomas Bryant
-Josh Christopher
-Kel'el Ware|Kelel Ware
-Pelle Larsson
-Alec Burks
-Kyle Anderson
+Josh Christopher|christopher
+Kel'el Ware|Kelel Ware|ware|kelel
+Pelle Larsson|larsson|pelle|larson
+Alec Burks|burks
+Kyle Anderson|slow mo
 Davion Mitchell
 Delon Wright
-Cole Swider
-RJ Hampton|R J Hampton
+Cole Swider|swider
+RJ Hampton|R J Hampton|hampton
 Alondes Williams
-Keshad Johnson
+Keshad Johnson|keshad
 Patty Mills
-Simone Fontecchio
-Kasparas Jakucionis
-Isaiah Stevens
-Marcus Garrett
-Mychal Mulder
+Simone Fontecchio|fontecchio
+Kasparas Jakucionis|jakucionis|kas jakucionis
+Isaiah Stevens|stevens
+Marcus Garrett|garrett
+Mychal Mulder|mulder
 Javonte Smart
 Kyle Guy
 Ryan Anderson
-Rodney McGruder
-Yante Maten
+Rodney McGruder|mcgruder
+Yante Maten|maten
 Okaro White
-Luke Babbitt
-A J Hammons|AJ Hammons
-Derrick Walton Jr|Derrick Walton
-Matt Williams Jr
-Willie Reed
-Vladislav Goldin
+Luke Babbitt|babbitt
+Derrick Walton Jr|Derrick Walton|walton
+Matt Williams Jr|matt williams
+Willie Reed|reed
+Vladislav Goldin|goldin
+Giannis Antetokounmpo|giannis|greek freak|the greek freak|antetokounmpo|giannis antetokumpo|yannis|giannis antentokounmpo
+Klay Thompson|klay|clay thompson
+Bobby Portis|portis|bobby portis jr
+Tim Hardaway Jr|tim hardaway junior|hardaway jr
+Nick Richards
+Tre Donaldson
+Patrick Beverley|beverley|pat bev|patrick beverly|beverly
+Nemanja Bjelica|bjelica
+Jamaree Bouyea|bouyea
+Myron Gardner|gardner
+Trevor Keels|keels
+Nik Stauskas|stauskas|sauce castillo
+Emanuel Terry
+Jahmir Young
+Dwyane Wade|flash|dwyane|dwayne
+LeBron James|king james
+Shaquille O'Neal|shack|shaq o'neal|shaq oneal|diesel
+Jimmy Butler|jimmy buckets|jimmy
+Udonis Haslem|ud|udonis
+Alonzo Mourning|zo|alonzo
+Chris Bosh|cb4|bosch
+Bam Adebayo|bam
+Andre Iguodala|iggy|andre iguadala
+Penny Hardaway|penny
+Mario Chalmers|rio|mario
+Jason Williams|white chocolate|jwill|j will
+Terry Rozier|scary terry
+Goran Dragic|goran
+Gary Payton|the glove|glove|gp
+Shawn Marion|the matrix|matrix
+Josh Richardson|j rich|jrich
+Rafer Alston|skip to my lou
+Duncan Robinson|duncan
+Justise Winslow|justise
+Amar'e Stoudemire|amare
+Andrew Wiggins|wiggs
+Jaime Jaquez Jr|jaquez|jjj|jaime
+Nikola Jović|nikola
+Manute Bol|bol
+Alan Ogg|ogg
+Dwayne Washington|pearl
+
+[drop]
+david fizdale
+kevin loughery
+kenny hasbrouck
+luis david montero
+Stacey King|pearl
+Manute Bol|minutiae

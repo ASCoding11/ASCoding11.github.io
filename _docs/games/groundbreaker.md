@@ -25,6 +25,34 @@ why) before changing it.
 - **Rules worth keeping:** down is not out (hold to get up, four times a save point on Normal, each a little
   stronger); Marisol never throws a punch; anything a player must land on or stand under is `tough: 9`, so it can't
   be broken (chapter 1's roofs once could, and there was no way on); Ctrl is never a control.
+- **Camera** (December 2026; `js/cam.js`, `tests/camera.js`): it sits behind her, out at the shoulder, and has the last
+  word on where it is every frame: off every wall, nothing between it and her (a lamp post may pass), under a bridge and not
+  on top of it. With a wall at her back there is no room behind her, so it goes to where her head is and she is not drawn
+  (`P.actor.root.visible`; a scene that hides her must use `actor.setVisible`, which the camera respects).
+- **How it handles** (December 2026; `TUNING.hero` in `js/core.js`, `js/hero.js`; `tests/feel.js` has a limit for each):
+  quick to answer, heavy to stop. Full pace in the air in under half a second, cruise in under a second, about 20 m to
+  stop from cruise. Jump, Dodge and Punch pressed while she is still landing or finishing a blow are kept until she can.
+- **Fights are fair** (December 2026): a handful of chalk counts as one blow, somebody who has been thrown is not hit
+  again until half a second after they can move, foes far away come back faster the farther they are, and a foe out of
+  the picture has an arrow. When nobody is near, the nearest one left is marked with its distance (`foes` in `js/hud.js`).
+- **Speed** (December 2026; `tests/speed.js`): every shader is made while a chapter loads. Whatever a chapter makes
+  later (a foe, a sign, a ring) puts a tiny one of its own in `R.early`, or the game freezes for a moment when it first
+  appears. The ground, the sea and the sky are drawn last (`renderOrder` 4, 5, 6; the stars in chapter 4 are 7), so only
+  what shows of them is worked out. A foe's plates are cut once a kind and shared (`GB.wear`), and a person, sign or foe
+  that leaves lets go of its textures (`dispose`).
+- **Sharpness on a phone** (December 2026; `dots` in `js/render.js`): Low on a phone draws about 620,000 dots whatever the
+  screen (it was .85 of the page's points, 717 by 331 on its side, and looked it). `../autores.js` takes from that where it
+  is too much. Choosing another Graphics setting opens a fresh page and comes back to the save point (`Menu.keep`).
+- **On a phone** (December 2026; `tests/page.js` checks all of it on the real page): the sound stops while the page is
+  out of sight or a menu holds the game, and is asked for again when you come back and at every touch until it runs
+  (iPhones stop it by themselves for a call: `A.hold` and `back` in `audio.js`). If the phone takes the graphics back
+  the game stops and says so; mostly they are given back and it goes on where it was, else "Carry on" opens a fresh
+  page at the last save point (`N.lost` in `menu.js`; `groundbreaker:back` in sessionStorage, read once). A fault in
+  every step, or in a chapter's own script, brings up a page that leads back to the save point (`N.jammed`). On touch
+  screens `place()` in `hud.js` lays out the words at the top one under the other, clear of the notch, the pause
+  button and the thumbs; a new thing on the display goes in there too, or keeps to `Hud.safe` (the notch's sizes).
+  What the screen calls a button is what the button says (`Touch.says`).
+- **Where** (Tab, d-pad down, a button beside pause): shows the goal again and turns the view to it (`Hud.where`).
 - **Words:** voices are computer-made and in English only; Spanish has subtitles, menus and tips. After changing a
   line in `lines.js`, change `es.js`, run `node tests/es.js`, and make its voice again with `tools/audio/voices.py`.
 - **Tests** (`tests/README.md`): a bot plays each chapter from start to end card. Measured at Medium: up to 142 draw

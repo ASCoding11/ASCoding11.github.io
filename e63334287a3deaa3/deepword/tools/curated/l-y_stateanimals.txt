@@ -29,12 +29,10 @@ Salmon
 Lobster
 Chickadee
 Ladybug
-Owl
 Brown pelican
 Orca
 Manatee
 Bighorn sheep
---- 30
 
 [gem]
 Nene
@@ -57,14 +55,13 @@ Northern cardinal
 American robin
 Eastern bluebird
 Northern mockingbird
-Hawaiian goose
 Tarpon
 Greenback cutthroat trout
 American shad
 Red drum|channel bass|redfish
 Kentucky spotted bass|spotted bass
-White crappie
-Landlocked salmon
+White crappie|crappie
+Landlocked salmon|atlantic salmon
 Rockfish
 Brook trout|southern appalachian brook trout
 Westslope cutthroat trout
@@ -75,9 +72,7 @@ Yellowstone cutthroat trout
 White bass
 Chinook salmon
 Steelhead|steelhead trout
-Atlantic cod
 Florida largemouth bass
-Atlantic sailfish
 Colorado hairstreak
 Two tailed swallowtail
 Diana fritillary
@@ -95,7 +90,6 @@ Vivid dancer
 Sandia hairstreak
 Nine spotted ladybug|nine spotted lady beetle
 Kamehameha butterfly
-European praying mantis
 Stonefly
 Idaho giant salamander
 Three toed box turtle
@@ -108,13 +102,12 @@ Pacific chorus frog|pacific tree frog
 Tennessee cave salamander
 Northern leopard frog
 Arizona treefrog|arizona tree frog
-New Mexico spadefoot toad
+New Mexico spadefoot toad|spadefoot toad
 Red hills salamander
 Greater short horned lizard|horned toad
 Texas horned lizard
 Kemp's ridley sea turtle|kemp's ridley
 Eastern garter snake
-Red bellied turtle|alabama red bellied turtle
 Mountain boomer
 Johnstone's junonia|junonia
 Lettered olive
@@ -135,43 +128,150 @@ Phacops
 Pterotrigonia
 Beluga whale
 Chesapecten
-Jefferson's ground sloth
 Calymene
 Columbian mammoth
 Woolly mammoth
-Zeuglodon
 Desert bighorn sheep
-Rocky Mountain bighorn sheep
 Florida panther
-American black bear
 Louisiana black bear
-Rocky Mountain elk
-American beaver
-Eastern gray squirrel
-Gray fox
+Gray fox|grey fox
 Virginia big eared bat
 Hawaiian hoary bat
-West Indian manatee|florida manatee
-North Atlantic right whale
 American bison|american buffalo|buffalo
 Texas longhorn
 American water spaniel
-Golden retriever
 Blue lacy|texas blue lacy
 American foxhound
 Colonial Spanish horse|banker horse|colonial spanish mustang
 Florida cracker horse
-Kentucky thoroughbred
-American quarter horse
 Spanish mustang
-Shelter dog|rescue dog
-Shelter cat|rescue cat
-American bullfrog
-Eastern hellbender
+Shelter dog|rescue dog|dog
+Shelter cat|rescue cat|cat
 Eastern tiger salamander
 Honey bee|western honey bee|european honey bee
-Lady beetle|convergent lady beetle
-Monarch
-Alaska malamute
-Muskie
-American lobster
+Carolina wolf spider|wolf spider|spider
+Texas Gulf shrimp|gulf shrimp|shrimp|brown shrimp|white shrimp
+Harbor seal|seal
+Dilophosaurus
+Dryptosaurus
+Sonorasaurus
+Podokesaurus
+Oryctodromeus
+Nanuqsaurus
+Siberian husky|husky
+Labrador retriever|labrador|lab
+Alligator gar|gar
+Golden eagle
+Red knot
+Prothonotary warbler
+Wood turtle
+Giant garter snake
+Rusty patched bumblebee|bumblebee|bumble bee
+Gulf fritillary
+Pink-edged sulphur
+Blue dasher
+Burying beetle|american burying beetle
+Groundhog
+Brine shrimp|sea monkey
+Dunkleosteus
+Knightia
+Giant beaver
+Randall Lineback
+Seppala Siberian Sleddog
+Spotted sea trout|speckled trout
+Western meadowlark|meadowlark
+Carolina wren|wren
+Willow ptarmigan|ptarmigan
+Baltimore oriole|oriole
+Purple finch|finch
+Ring-necked pheasant|pheasant
+Ruffed grouse|grouse
+Hermit thrush|thrush
+Nene|goose|hawaiian goose
+California gull|seagull|gull
+California quail|quail
+Yellowhammer|flicker
+Grizzly bear|grizzly|california grizzly|california grizzly bear
+Panther|mountain lion|cougar|puma
+Red fox|fox
+Gray squirrel|squirrel|eastern gray squirrel
+Mexican free-tailed bat|bat
+Opossum|possum|virginia opossum
+Morgan horse|morgan
+Mule|missouri mule
+Dairy cow|cow|holstein
+Milking Devon|devon cow
+Right whale|whale|north atlantic right whale
+Bottlenose dolphin|dolphin
+Hawaiian monk seal|monk seal
+Painted turtle|turtle
+Loggerhead sea turtle|loggerhead turtle|sea turtle
+Gopher tortoise|tortoise
+Diamondback terrapin|terrapin
+New Mexico whiptail|whiptail
+Timber rattlesnake|rattlesnake
+Arizona ridge-nosed rattlesnake|ridge nosed rattlesnake
+Black racer|black snake
+Garter snake|snake
+Bullfrog|frog|american bullfrog
+Texas toad|toad
+Tiger salamander|salamander
+Red-spotted newt|eastern newt|newt
+Eastern tiger swallowtail|tiger swallowtail
+Swallowtail butterfly|swallowtail
+Viceroy|viceroy butterfly
+Ladybug|ladybird|seven spotted ladybug|lady beetle|convergent lady beetle
+Firefly|lightning bug
+Praying mantis|mantis|european mantis|european praying mantis
+Largemouth bass|bass
+Channel catfish|catfish
+Bluegill|sunfish
+Humuhumunukunukuapuaa|triggerfish
+Lobster|maine lobster|american lobster
+Blue crab|crab
+Eastern oyster|oyster
+Quahog|clam
+Knobbed whelk|whelk
+Stegosaurus|dinosaur
+Saber-toothed cat|sabertooth|saber tooth cat
+Giant ground sloth|ground sloth|sloth|jeffersons ground sloth
+Peregrine falcon|falcon
+Red-tailed hawk|hawk
+Wood duck|duck
+Wild turkey|turkey
+Bald eagle|eagle
+Rhode Island Red|chicken|hen|rooster
+Collared lizard|lizard
+Monarch butterfly|butterfly|monarch
+Bighorn sheep|sheep|rocky mountain bighorn sheep
+Cardinal|redbird|red bird
+Black coral|coral
+Catahoula leopard dog|catahoula
+Appaloosa|appaloosa horse
+Black bear|american black bear
+Manatee|west indian manatee|florida manatee
+Beaver|american beaver
+Elk|rocky mountain elk
+Red-bellied cooter|red bellied turtle
+Alaskan malamute|alaska malamute
+Muskellunge|muskie
+Hellbender|eastern hellbender
+Quarter horse|american quarter horse
+Thoroughbred|kentucky thoroughbred
+Sailfish|atlantic sailfish
+Cod|atlantic cod
+Salmon|king salmon
+Basilosaurus|zeuglodon
+
+[drop]
+king salmon
+owl
+gray wolf
+great blue heron
+snowy egret
+barking tree frog
+gray tree frog
+white perch
+shovelnose sturgeon
+t rex
+Red fox|gray fox

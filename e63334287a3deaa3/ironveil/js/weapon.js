@@ -44,6 +44,10 @@
   // its single-round reload, and the breath behind the scope
   let cyc = -1, cycOpen = false, cycS1 = false, cycS2 = false, cycShell = false, rl = null, breath = 1, gasp = 0, gaspLock = false, steadyK = 0, swayT = 0, scoped = false;
   let meleeT = 0, meleeCool = 0, shotI = 0;
+  /* Fire on a touch screen (not in Warzone). A thumb cannot feel when the gun is ready, so a press is kept for TAP seconds: it still fires if it
+     came between two rounds of the rifle, while the gun comes up from a run, or went down and up again within one slow frame (all three were
+     simply lost). W.shooting: Fire is wanted or was used a moment ago, so the player stops running for it (player.js) and goes on afterwards. */
+  const TAP = 0.3; let tap = 0;
   // recentring: the pitch the burst began at and how much of its climb is still to come back (radians); and the barrel's
   // heat for its smoke (0-1) with the time to the next wisp
   let p0 = 0, owed = 0, smokeH = 0, smokeT = 0;
@@ -165,7 +169,7 @@
   /* the start of a mission (or a checkpoint): the mission's two guns, full, the first in the hands */
   W.reset = (lo) => {
     loadout(lo || missionGuns());
-    W.nades = 2; W.stowK = 0; W.inspT = 0; meleeT = 0; meleeCool = 0; melTgt = null; melLanded = true; for (const q in rc) rc[q].x = rc[q].v = 0; W.reloading = false; cool = 0; rT = 0; heat = 0; swT = 0; owed = 0; smokeH = 0; wasFire = false;
+    W.nades = 2; W.stowK = 0; W.inspT = 0; meleeT = 0; tap = 0; W.shooting = false; meleeCool = 0; melTgt = null; melLanded = true; for (const q in rc) rc[q].x = rc[q].v = 0; W.reloading = false; cool = 0; rT = 0; heat = 0; swT = 0; owed = 0; smokeH = 0; wasFire = false;
     cyc = -1; rl = null; breath = 1; gasp = 0; gaspLock = false; steadyK = 0; scoped = false; W.holding = false; W.gasping = false; W.breath = 1; W.scopeK = 0; W.swayP = W.swayY = 0;
     ST.forEach((s, i) => { s.ammo = GUNS[i].mag; s.reserve = GUNS[i].reserve; s.open = false;
       if (s.M) { s.M.mag.position.copy(s.magBase); s.M.mag.rotation.set(0, 0, 0); s.M.mag.visible = !GUNS[i].bolt; s.M.lhand.position.copy(s.lBase); s.M.lhand.quaternion.set(0, 0, 0, 1); s.M.rhand.position.copy(s.rBase); s.M.rhand.quaternion.set(0, 0, 0, 1); s.M.rhand.visible = true; if (s.M.bhand) s.M.bhand.visible = false; s.M.root.visible = false; } });
@@ -300,6 +304,7 @@
   W.update = (dt) => {
     const P = MO.player, I = MO.input, A = MO.audio;
     cool -= dt; heat = Math.max(0, heat - dt * 1.6); dryT -= dt; meleeT = Math.max(0, meleeT - dt); meleeCool -= dt; W.inspT = Math.max(0, W.inspT - dt); sinceShot += dt;
+    const thumb = MO.touch && !MO.mp; tap = !thumb || !P.alive ? 0 : I.fireP ? TAP : Math.max(0, tap - dt); W.shooting = thumb && P.alive && (I.fire || tap > 0 || sinceShot < 0.45);
     if (P.alive && !MO.R.hideWeapon && !(W.stowK > 0.02)) {      // (not while the hands are on a grenade)
       if (I.slotP) W.swap(I.slotP - 1); else if (I.swapP && LO.length > 1) W.swap(1 - LO.indexOf(cur));
       if (I.reloadP) W.startReload();
@@ -313,11 +318,14 @@
       if (MO.settings.autoReload && S.ammo === 0 && S.reserve > 0 && !W.reloading && cool <= 0.05 && swT <= 0) W.startReload();     // automatic reload when the magazine runs dry
       const can = !W.reloading && P.sprintK < 0.35 && !(P.handsK > 0.3) && meleeT <= 0 && swT <= 0 && cyc < 0, ready = can && !(G.bolt && S.open);
       // the Thompson fires while the trigger is held; the rifles once a press (held on a touch screen, the M1 repeats slowly)
-      const pull = G.auto ? I.fire : (I.fire && (!wasFire || (MO.touch && sinceShot > 0.34)));
+      const pull = tap > 0 || (G.auto ? I.fire : (I.fire && (!wasFire || (MO.touch && sinceShot > 0.34))));
       // The gun fires on a clock: each round is due one interval after the last, and what is left of a frame carries over
       // while the trigger is held, so the rate is the same at 30 frames a second as at 144. Nothing is banked while idle.
-      if (pull && ready && S.ammo > 0) { let n = 0; while (cool <= 0 && S.ammo > 0 && cyc < 0 && n++ < (G.auto ? 4 : 1)) fire(); if (cool < -0.05) cool = 0; }
-      else { if (cool < 0) cool = 0; if (pull && can && dryT <= 0 && S.ammo === 0) { dryT = 0.35; A && A.play('dry', { vol: 0.7 }); if (S.reserve > 0) W.startReload(); } }
+      if (pull && ready && S.ammo > 0) { let n = 0; while (cool <= 0 && S.ammo > 0 && cyc < 0 && n++ < (G.auto && I.fire ? 4 : 1)) { fire(); tap = 0; } if (cool < -0.05) cool = 0; }
+      else { if (cool < 0) cool = 0; if (pull && can && dryT <= 0 && S.ammo === 0) { dryT = 0.35; tap = 0; A && A.play('dry', { vol: 0.7 }); if (S.reserve > 0) W.startReload();
+        /* not a round left for it: on a phone the other gun comes up, if it has any (until 25 December 2026 it only clicked, and that
+           a tap on the count changes guns is easily not known). With keys, Q does it, as before; not in Warzone */
+        else if (thumb && LO.length > 1) { const o = 1 - LO.indexOf(cur), q = ST[LO[o]]; if (q.ammo + q.reserve > 0) W.swap(o); } } }
       trig = MO.damp(trig, I.fire && can ? 1 : 0, 30, dt);
     }
     wasFire = I.fire;

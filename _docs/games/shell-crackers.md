@@ -334,3 +334,8 @@ below). Nothing in the game changes: it follows the `kills` count the game alrea
 **Spanish** (lang.js): the game's own words are in `shell-crackers/es.js` (the Locker's too), text it puts together
 goes through `TX()`, HUD parts that change during play are `data-noi18n`, and weapon, map, bot, streak and reward
 names stay as they are.
+
+**Phones (December 2026):** the Controls list has two versions, `.tOnly` (the touch buttons) and `.kOnly` (the keys), and
+`setTouchUI()` also swaps "Mouse speed" for "Look speed". Held sideways, the feed sits left of Reload and Bomb and the
+result's buttons stick to the bottom of the card. `#board` is above the touch buttons while TAB is held. `setMsg()`
+scrolls its message into view on touch.

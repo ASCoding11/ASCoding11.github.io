@@ -61,7 +61,7 @@
     'Common · Lv{n}': 'Común · Nv{n}', 'Rare · Lv{n}': 'Rara · Nv{n}', 'Epic · Lv{n}': 'Épica · Nv{n}', 'Legendary · Lv{n}': 'Legendaria · Nv{n}', 'Mythic · Lv{n}': 'Mítica · Nv{n}',
     '{n} · +1 kill': '{n} · +1 baja', '{n} · {k} streak': '{n} · racha de {k}',
     // ---- settings ----
-    'SETTINGS': 'CONFIGURACIÓN', 'Mouse sensitivity ·': 'Sensibilidad del mouse ·', 'Field of view ·': 'Campo de visión ·', 'Volume ·': 'Volumen ·',
+    'SETTINGS': 'CONFIGURACIÓN', 'Mouse sensitivity ·': 'Sensibilidad del mouse ·', 'Look sensitivity ·': 'Sensibilidad de la cámara ·', 'Field of view ·': 'Campo de visión ·', 'Volume ·': 'Volumen ·',
     'Bots in your matches': 'Bots en tus partidas', 'No bots': 'Sin bots', 'Medium bots': 'Bots medios', 'Hard bots': 'Bots difíciles', 'Extreme bots': 'Bots extremos',
     'Match length': 'Duración de la partida', '{n} minutes': '{n} minutos', 'Bots in the match': 'Bots en la partida', '{n} bots': '{n} bots',
     'Graphics': 'Gráficos', 'Fast (lower resolution, less rain)': 'Rápido (menos resolución, menos lluvia)', 'Balanced': 'Equilibrado', 'Sharp (high-DPI)': 'Nítido (alta definición)',
@@ -98,7 +98,7 @@
     'That room is full ({n} players). Try another code.': 'Esa sala está llena ({n} jugadores). Prueba otro código.',
     'The database rules blocked the game ({e}).': 'Las reglas de la base de datos bloquearon el juego ({e}).', "Couldn't read the lobbies ({e}).": 'No se pudieron leer las salas ({e}).',
     // ---- HUD ----
-    'FIRE': 'TIRO', 'JUMP': 'SALTO', 'AIM': 'MIRA', 'RELOAD': 'CARGA', 'SWAP': 'ARMA', 'SHOVE': 'EMPUJE', 'Pause': 'Pausa',
+    'Fire': 'Disparar', 'FIRE': 'TIRO', 'JUMP': 'SALTO', 'AIM': 'MIRA', 'RELOAD': 'CARGA', 'SWAP': 'ARMA', 'SHOVE': 'EMPUJE', 'Pause': 'Pausa',
     'SPAWN SHIELD ACTIVE': 'ESCUDO DE APARICIÓN ACTIVO', 'LOW HEALTH': 'POCA VIDA', 'SHIELD': 'ESCUDO', 'HEALTH': 'VIDA',
     'WASD move · SPACE jump · SHIFT aim · F shove · R reload · 1-4 swap · TAB scores': 'WASD moverse · ESPACIO saltar · SHIFT apuntar · F empujar · R recargar · 1-4 arma · TAB tabla',
     'ELIMINATED': 'ELIMINADO', 'SCOREBOARD': 'TABLA', 'JOINING': 'ENTRANDO', 'Dropping you onto a tower…': 'Te dejamos en una torre…', 'No weapon': 'Sin arma',

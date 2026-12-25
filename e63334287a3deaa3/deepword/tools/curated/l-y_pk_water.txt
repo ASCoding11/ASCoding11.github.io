@@ -50,7 +50,7 @@ Paldean Tauros|Aqua Breed Tauros|Tauros Aqua Breed
 Wellspring Mask Ogerpon|Ogerpon Wellspring|Wellspring Ogerpon
 Hisuian Samurott
 Mega Blastoise
-Mega Gyarados
+Mega Gyarados|gyrados mega
 Mega Swampert
 Mega Slowbro
 Mega Sharpedo
@@ -63,3 +63,59 @@ Gigantamax Kingler
 Gigantamax Inteleon
 Gigantamax Drednaw
 Hero Palafin|Palafin Hero Form
+Gecqua
+Mega Starmie
+Mega Greninja
+Mega Feraligatr
+Mega Tatsugiri
+Croconaw|crocanaw|croconor
+Frogadier|frogadeer
+Froakie|froaky|froki|frokie
+Primarina|primerina|primarena
+Marshtomp|marshstomp
+Empoleon|empolian
+Dewott|dewot
+Samurott|samurot
+Drizzile|drizzle|drizile
+Inteleon|intelleon|intelion
+Quaxly|quackly
+Quaquaval|quaquavel|quackquaval
+Quaxwell|quackwell
+Wailmer|whalemer|whailmer
+Blastoise|blastoys
+Poliwhirl|poliwirl|polywhirl
+Mantine|manta ray|manteen
+Sharpedo|sharpeedo
+Carvanha|carvana
+Phione|fione
+Suicune|suicoon|sweecoon
+Manaphy|manafi|manaphee
+Wishiwashi|wishy washy
+Toxapex|toxipex
+Golisopod|goliospod|golisapod
+Crawdaunt|crawdont|crawdant
+Ludicolo|ludacolo
+Pelipper|pelican|peliper
+Wingull|wing gull|wingul
+Azumarill|azumaril
+Marill|merill|maril
+Politoed|poli toad|politoad
+Wooper|whooper
+Quagsire|quagmire
+Corsola|coral
+Octillery|octilery
+Luvdisc|love disc
+Relicanth|relicant
+Clamperl|clam pearl
+Buizel|weasel|buizle
+Floatzel|floatzle
+Bibarel|bibaral
+Seismitoad|seismatoad
+Drednaw|dreadnaw
+Wugtrio|wugtri
+Seaking|sea king
+Dewgong|dugong
+Bruxish|bruxsish
+Walrein|walrus|walrain
+Lanturn|lantern
+Qwilfish|quillfish

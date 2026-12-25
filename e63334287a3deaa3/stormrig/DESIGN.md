@@ -105,8 +105,10 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   Plates that are off still go through the card as squashed triangles, so a piece of a suit on its own (`SR.Build.piece`: the helmet on the shelf, on Kit's back, on
   the bench) is cut out of the rig first (`Rig.cut`: 8,400 triangles instead of 78,500).
 * Quality: `low`, `medium`, `high` (`SR.QUALITY`); `../autores.js` handles slow frames on top.
-* Saves: `localStorage` `stormrig:save` `{ v:1, ch, done:{ chapter: { t } }, best:{ open, paint, patrol }, livery, cpc, cp }` (`cpc`/`cp`: the
-  chapter and save point to carry on from), settings in `stormrig:settings`, the preview flag in `stormrig:preview`.
+* Saves: `localStorage` `stormrig:save` `{ v:1, ch, done:{ chapter: { t } }, best:{ open, paint, patrol }, livery, cpc, cp, at }` (`cpc`/`cp`: the
+  chapter and save point "Continue" goes to; `at:{ chapter: save point }`: how far one has got in each chapter begun and not finished, so opening another one
+  loses nothing: the list then asks whether to carry on or begin anew, and only beginning anew can lower it; a best time counts only if played from the chapter's start), settings in `stormrig:settings`, the preview flag in `stormrig:preview`. `tests/saves.js`
+  checks it, with old saves put in first.
 * `?ch=1..5|patrol&cp=n` opens a chapter at a save point, `?q=low|medium|high` a quality, `?touch` the phone buttons. `?test` stops the
   game's own clock and exposes `window.__sr`, for the checks in `tests/`.
 * The waits use the site's `../loadscreen.js`: the first one is set up at the top of `<body>` in index.html, the ones before chapters in `wait.js` (picture,
@@ -278,7 +280,7 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   (An arrow under a thumb button comes in towards the middle until it is clear of it, `SR.Touch.over`; one on a gauge's label moves up or down past it, `beside`.)
   `text()` never writes smaller than 11 pixels on a touch screen, and `sub()` is how far under a figure its name then has to stand. While Kit's hands are busy at a bench the subtitles stand at
   the top on every screen.
-* **Texts on the display never lie on each other.** While a boss's name and bar are up the compass is away (it lives in the same place). The names and distances at the markers are written
+* **Texts on the display never lie on each other.** Arrows at the edge keep clear of what is being said (`unsaid` in hud.js), and while a title is up on a phone, speech and news go under it (`:has(#card.on)` in game.css). While a boss's name and bar are up the compass is away (it lives in the same place). The names and distances at the markers are written
   in order (places to go before foes, near before far), and one that finds no room is left out; its mark stays. On a phone the goal stands in the middle under a boss's bar;
   `SR.Hud.below(px)` keeps so many pixels free between the two for something of a level's own (Patrol's lamps). `SR.Touch.left` and `.high` say where the flier's buttons begin, and the
   charge gauge gives way to them. Looked at in fights at 360×640, 375×553, 390×844, 667×375, 740×340, 844×340 and 844×390, the last two also with a notch.
@@ -286,11 +288,31 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **Our shots are drawn for the eye behind them** (`drawLines` and `strike` in combat.js). Seen from behind, a bolt is a dot that shrinks: so every bolt and charged blast leaves a line of light
   from the fist that fades from the moment it was there, carries a glow that never gets smaller than a few pixels, and what it does where it hits is drawn larger the farther away that is
   (and smaller at arm's length, where it would fill the picture).
+* **Fire on Low has its own colours** (look 1 in fx.js). Added up without the HDR steps it was a yellow smudge. There it is laid over the picture instead, from red through orange to white by how
+  hot it is, with creases from the same relief that shades the smoke, and a blast warms the air round it with one wide faint glow.
+* **How sharp a phone's picture is** goes by a number of dots (`dots` in render.js), not by a share of the screen: .85 of a phone's 844×390 was a picture 330 dots high, blown up four times over.
+  Phones get smoothed edges as well. `../autores.js` takes from both where a phone is too slow for them.
+* **The stick comes along with the thumb** (`LEASH`, `RUN`, `WALK` in input.js). It runs, or flies, from 66 pixels out, and only stops below 42: before, both were at 72 from where the thumb came
+  down, and a thumb that slid back by a hair dropped the hero out of a flight. The flier's buttons for all the time (Blast, Up, Down, Punch) lie where the thumb is, and those that have to charge
+  first (Light, Catch) farther out. Every one of the flier's buttons also turns the view while it is held, or going up would mean flying blind.
+* **With a thumb or a pad the view helps too** (`help` in cam.js), as long as "Aim help" is on. It turns at .58 of its speed while somebody is near its middle, unless it is a quick swipe, and while they are shot
+  at it goes along with .6 of the way they move across it. Never with a mouse, never in full flight or a dive (there the view steers), nor while the sprats are being painted. Nor with a boss
+  (`phases`): one aims at a part of it there, its middle goes another way, and it made the masts of the Breakwater twice as slow to break. A made-up thumb, a fifth of a
+  second late, lands 65 bolts in a hundred on the men in the square of chapter 4 with it, and 50 without.
+* **Speed shows in the air on Low** (the streaks in bird.js): there is no blur there, so there are two and a half times as many, wider, brighter and nearer.
+* **Above a hundred knots the suit goes straight through a storm lantern** (`through` in bird.js, a hit of kind `ram`, which also sends out `ram`): one pass, one lantern, next to no speed lost and a
+  little charge gained. Chapter 5 says so once the first two are down.
+* **A new goal is said out loud first**: larger and in gold for a second and a half, then it settles into its corner (`told` in game.css; not for those who asked for less motion).
+* **A lump of burning slag fades as it comes past the lens** (combat.js): on Low one of them filled half the picture.
 * **Chips of stone are lit like the rock they came out of** (look 3 in fx.js): they tumble, thin when seen edge-on, turn light and dark, come to rest with their flight, and shrink close to
   the eye. Before, they were flat shapes brighter than the wall: confetti.
 * **The flier's punch lands when the arm does** (`melee` and `stepLunge` in bird.js; the poses `blowAR`, `blowBR`, `blowCR` in poses.js, drawn back, landed and swung on through; the left's are
   made from the right's). The way there takes at least .11 s, so wind-up, contact and the frozen moment fall on the same step from any distance: `S.blow` counts down to it and on from it. It
   comes round wide and ends across the body, because from behind a straight punch cannot be seen.
+* **A punch or a dive at something that moves goes along with it** (`recoil`, `under`, `board` in bird.js). A gunboat makes eleven metres a second. Whoever caught her up from astern
+  hung a third of a second behind the gun before the fist landed (the lunge waited for a gap that never closed), and whoever stopped dead after the blow was run over by her cabin. Now the
+  gap allows for her speed, the hero comes off the blow backwards and up with her speed in it, a dive over water follows the boat it was meant for and ends on her deck and not in the sea
+  beside her, a punch from astern goes over the cabin (`BO.hump`) with the eye lifted for as long (`P.over`), and her hull and cabin are solid (`MP.shove`, the giant's too).
 * **The steam suit's hook ends in the fist** (`stepHook` in kettle.js): whoever hangs on it is pulled by the chest, so arms and legs trail, to a place an arm's length ahead of the hero.
   `S.blow` counts down to the moment they get there, and the fist lands on that step; the body is stopped first (`SR.Rag.drag(..., 0, .97, true)`), or the blow would only slow it down. The
   camera moves out to the side for that half second (`haul`), because straight from behind the hero hides it all.
@@ -383,10 +405,14 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   view comes out of the rock (`C.out`, `Mt.see`), or the whole mine would be. Where there is no room behind the right shoulder it looks over the left one
   (`shoulder`), and stays there while you aim. It is pulled in at 18 m/s at most: no more leaps. With the view turned once round close to a wall, the hero
   was in the picture 63% of the time in the first boss's hall before, 91% now; jumps of more than a metre in three runs of chapter 2: 20 before, none now.
+* **Hanging in the air by a house, too.** Hovering .75 m from a wall and looking away from it, the hero was out of the picture at 7 looks of 10. The jets' own wash now carries them clear of
+  a wall at their back, to 2.4 m (`offWall` in bird.js), if there is anywhere to go, and the eye may change shoulders there as it does on the ground (`ARM.hover`): 93 to 100% good looks.
 * **A pose is measured against the turn that is drawn** (`a.root.rotation.y`), never against the step's `yaw`: a man who turned while he swung a wrench
   shook sixty times a second (`tests/steps.js` finds it).
 * **Near a giant the camera steps back** (`big` in cam.js), and the Hermit gives way like a post does (`GIVES` in machine.js) instead of pushing the camera into the
   Kettle's back: the hero's head was out of the picture at 14 of 90 looks in that fight, now at 1 of 79.
+* **The Breakwater's arms and masts pass through the view** and open up round the hero, two and a half times as wide as a post does (`SEE` in machine.js). Its hull and its house still stop the
+  camera (`big` in breakwater.js). When its arms stopped it too, a swipe left nothing in the picture but rust.
 * **A thrown bolt goes where the eye points** (`point` and `lob` in foot.js), as far as 14 m; the arc shows it while Throw is held.
 * **What stands in front of you gives way.** Posts, loose boards and beams do not stop the camera, so they can end up before the lens. Whatever is between the
   eye and the hero opens in a fine pattern of dots, as wide as the hero, never the floor (`R.giveWay` in render.js, in the mine's materials and in
@@ -445,6 +471,14 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **What comes right up to the lens thins out** (`R.lens`): the hero's own chimneys and anybody thrown past it, in the same dots, from about a metre on; Kit only by half; nothing of it in scenes.
 * **The heavy suit weighs something** (`gait` and `weigh` in kettle.js): slower steps, longer, hips that sink at each footfall (`a.sink`), a trunk that rolls over the standing leg (`a.sway`) and leans into
   speeding up and braking, chimneys that ring (`suit.jar`), dust and chips at a run. After a slam loose stones hop, steam goes off at the joints and a star of cracks stays in the floor.
+* **No body jumps from one pose to another** (chars.js, bird.js, kettle.js, hermit.js). `a.ease(sec)` carries the pose on the screen over into whatever comes next: call it on every hard switch (the ground
+  gained or lost, one blow out of another). It costs the controls nothing, only the picture follows. One gait gives way to the next over an eighth of a second. A foot that stands keeps its place and
+  heading; how high it is and how it tilts follows the pose. No toe or heel goes under the floor (`a.rise`: how far the suit's soles lift the body; `a.tread`: also while `noFootIK`). `S.tti` in bird.js is the
+  time until a dive hits: the legs swing through in the last fifth of a second.
+  No arm turns faster than 40 degrees in a sixtieth of a second (`_quickest`), and an elbow or a forearm that would change sides swings round (`elbow`, `m.f` in `setHandWorld`). Men hold their guns properly
+  out to 45 m on every quality. A test: load a script with `HOOK=` that compares each bone with the picture before.
+* **A blow has a wind-up you can see, and lands when the arm is out**: `at` in `MOVES` is the moment in the clip when the fist is furthest, for a clip whose own mark is late. The Kettle's shoulders draw back
+  first (`actor.flex`). The Hermit's claws gather speed (`a.go`), and `stepTo()` makes its feet step to where they belong; `stepTo(true)` puts them there at once, only behind a cut.
 * **Nobody wades in out of their depth.** `W.deep(x, z, floor)` from the chapter (mine.js: the pool) stops Kit at knee height, as at any other edge.
 * **A tip stays until it has been done.** `Hud.tip(text, seconds, until, foe)`: with an `until` it goes as soon as that is true, and if its seconds run out first it
   comes back every quarter of a minute (with `foe`, only while there is somebody near to try it on). `SR.In.tried('melee')` is the usual one. Weapons are

@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/e63334287a3deaa3/earlytap.js"></script> <!-- taps on the menu count while the game loads (see README) -->
 <script src="/e63334287a3deaa3/lang.js"></script>
 <script src="es.js"></script>
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
@@ -123,6 +124,9 @@ h1 span{color:var(--lime)}
 #mapSvg .zl{font-family:var(--f-d);font-size:24px}
 #mapSvg .zl.lock{opacity:.45}
 #mapSvg .zi{font-family:var(--f-b);font-weight:800;font-size:14px;fill:#8d92c8}
+#mapSvg .v{text-anchor:middle;font-size:22px;paint-order:stroke;stroke:#080a20;stroke-width:8;stroke-linejoin:round}
+#mapSvg .zi.v{font-size:16px}
+#mapSvg .zl.v.lock{opacity:1;fill-opacity:.6}
 #mapSvg .lnk.side{stroke-dasharray:6 8}
 #mapSvg .lnk{stroke:#3a3f7a;stroke-width:4;stroke-dasharray:2 9;stroke-linecap:round}
 #mapSvg .lnk.on{stroke:#9aa0e0;stroke-dasharray:none}
@@ -329,7 +333,7 @@ body.touch #hint,body.touch .kbonly{display:none}
   </section>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
 <script src="../autores.js"></script>
 <script src="../keybinds.js"></script>
 <script src="../chromaflage/shapes.js"></script> <!-- the shape tools the models are made with -->
@@ -1458,15 +1462,18 @@ document.addEventListener('backroom:lang',()=>{try{renderMenu();if(G.overlay==='
 function drawMap(scroll){
   const svg=$('mapSvg');svg.setAttribute('aria-label',TX('Level map'));const tall=innerWidth<640&&innerHeight>innerWidth,W0=AR.MAP_W,H0=AR.MAP_H;
   const P=i=>tall?[MAP[i][1],MAP[i][0]]:[MAP[i][0],MAP[i][1]];
-  const vw=tall?H0:W0,vh=tall?W0:H0,sc=tall?.62:innerWidth<900?.62:.72;
+  const vw=tall?H0+50:W0,vh=tall?W0:H0,sc=tall?.62:innerWidth<900?.62:.72;
   svg.setAttribute('viewBox','0 0 '+vw+' '+vh);svg.style.width=Math.round(vw*sc)+'px';svg.style.height=Math.round(vh*sc)+'px';
-  let h='';
-  // zone names
+  let h='',tl='';
+  // zone names: beside the path, or on an upright phone centred on it, just before the zone's first level (over the lines: tl)
   for(const z of ZONES.concat(SIDES)){const [x,y]=tall?[z.at[1],z.at[0]]:[z.at[0],z.at[1]];const first=Array.isArray(z.lv[0])?z.lv[0][0]:z.lv[0];
     const op=isOpen(first),c=hex(THEMES[LEVELS[first].th].a);
-    h+='<text class="zl'+(op?'':' lock')+'" x="'+(tall?x+44:x-24)+'" y="'+(tall?y-34:y-(z.gift?44:84))+'" fill="'+c+'"'+(tall?' text-anchor="start"':'')+'>'+esc(zoneName(z))+'</text>';
-    h+='<text class="zi" x="'+(tall?x+44:x-24)+'" y="'+(tall?y-14:y-(z.gift?26:66))+'">'+esc(z.gift?TX('Side tunnel: {i} · frees {n}',{i:TX(z.idea),n:charById(z.gift).name}):TX(z.idea))+'</text>'}
+    if(tall){const up=z.at[2]<0,lx=x+(!z.gift?0:z.id==='comet'?-8:14),nm=z.gift?TX('Side tunnel: {i} · frees {n}',{i:TX(z.idea),n:charById(z.gift).name}).replace(/^[^:]*: /,''):TX(z.idea);
+      tl+='<text class="zl v'+(op?'':' lock')+'" x="'+lx+'" y="'+(up?y+62:y-54)+'" fill="'+c+'">'+esc(zoneName(z))+'</text><text class="zi v" x="'+lx+'" y="'+(up?y+81:y-34)+'">'+esc(nm)+'</text>';continue}
+    h+='<text class="zl'+(op?'':' lock')+'" x="'+(x-24)+'" y="'+(y-(z.gift?44:84))+'" fill="'+c+'">'+esc(zoneName(z))+'</text>';
+    h+='<text class="zi" x="'+(x-24)+'" y="'+(y-(z.gift?26:66))+'">'+esc(z.gift?TX('Side tunnel: {i} · frees {n}',{i:TX(z.idea),n:charById(z.gift).name}):TX(z.idea))+'</text>'}
   MAP.forEach((m,i)=>m[2].forEach(j=>{const a=P(i),b=P(j);h+='<line class="lnk'+(save.lv[i]?' on':'')+(zoneOf(j).gift?' side':'')+'" x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'"/>'}));
+  h+=tl;
   MAP.forEach((m,i)=>{const [x,y]=P(i),op=isOpen(i),done=!!save.lv[i],th=THEMES[LEVELS[i].th],c=hex(th.a);
     h+='<g class="nd'+(op?'':' lock')+(i===mapSel?' sel':'')+'" data-i="'+i+'" tabindex="0" role="button" aria-label="'+esc(TX('Level {l}',{l:LABEL[i]})+' '+LEVELS[i].n+(op?'':' '+TX('(locked)')))+'"><circle cx="'+x+'" cy="'+y+'" r="26" fill="'+(done?'#b6ff3b':c)+'"/><text x="'+x+'" y="'+y+'">'+LABEL[i]+'</text>';
     if(done){const cb=save.lv[i].c;for(let k=0;k<3;k++){const gx=x-12+k*12,gy=y+36;h+='<path class="gem'+(cb>>k&1?'':' no')+'" d="M'+gx+' '+(gy-6)+'l5 6-5 6-5-6z"/>'}}

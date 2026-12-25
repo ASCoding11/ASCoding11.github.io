@@ -54,10 +54,6 @@ tuvalu
 nauru
 kiribati
 
-[deep]
-# Nothing to list: Palau, Micronesia, the Marshall Islands (all three pay in US dollars), East Timor and
-# Dominica were hand-written as rare, so they are deep already.
-
 [add]
 # Short forms, nicknames, older names and the half of a two-island name that people type on its own. (Not
 # "Barbuda": with it, a typed Bermuda, which is not a country, was offered Antigua and Barbuda.)
@@ -79,7 +75,6 @@ nauru|naru
 tuvalu|tuvulu|tuvalo
 palau|palua|belau
 micronesia|micronisia|federated states of micronesia
-
-[drop]
-
-[show]
+Cook Islands|cook island
+Niue
+nauru|naoero|republic of naoero

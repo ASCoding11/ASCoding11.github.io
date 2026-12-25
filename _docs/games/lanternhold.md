@@ -58,6 +58,10 @@ again to build; drag to move the board, pinch to zoom. The camera fits the board
 (`fitCam`, `measureHud`), and on an upright phone the wave box becomes a row under the top bar and the dock gets
 compact.
 
+**Sideways phones (December 2026):** the note about the tower you picked (`#hint`) sits on the water at the left, not over the
+tiles you are told to tap. Under 700 px wide the wave box is a narrow column at the right, and `measureHud()` leaves it out of the
+fit there, so the island is about twice as big.
+
 **Drawing** (looks only: nothing in the rules, saves or messages reads a shape): `pieces.js` (`LanternPieces`, `K`
 in the page) makes the six towers at three levels each, the eight Gloom, and the bolts, lances and cannonballs; its
 header has the art brief. A tower is two meshes, what stands still and the head that aims, cached by kind, level,
@@ -93,3 +97,6 @@ that player builds or upgrades, seen by everyone, from the same particle pool). 
 unchanged, and a page draws the usual look for numbers it doesn't know. The test hook `window.__lh` adds `WD` (with
 `wear(slot, n)`), `wardOn`, `wdLoad`, `wearOf`, `towerViews`, `towerMesh`, `wx`, `wz` and `world`. Its words and
 item names are in `lanternhold/es.js`.
+
+**Phones:** the tower buttons have no room for names, so tapping one puts the tower's name and what it does above the how-to
+line (`startPlacing()`), before you pay for it.

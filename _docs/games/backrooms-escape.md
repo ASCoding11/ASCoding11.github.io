@@ -105,3 +105,8 @@ mean the entity is near, no look flickers and none makes a sound. Held things ar
 the hand's own space (`cut` in `BE.held()` is where the flashlight ends and the sleeve starts), and `LK.lift` holds
 the hand 2 cm higher while a sleeve or a watch is worn. The Locker's preview is the same hand in a small corridor
 that `rooms.js` builds once for it; the running level's light pictures (`tA`, `tB`) are put back straight after.
+
+**Phones (December 2026):** every message has its own band on touch, all in one block at the end of the styles
+(`body.touch`): a tape's note under the bars, Listen beside the crosshair, "It sees you" low down, and the big message moves
+under the crosshair while a note is showing (`#hud:has(#note.on) #toast`). Sideways the start card is packed so Enter is on
+the first screen. Check the bands again if a message gets longer.

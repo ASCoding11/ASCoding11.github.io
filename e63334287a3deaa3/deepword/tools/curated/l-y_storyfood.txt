@@ -35,6 +35,71 @@ roast beef
 cheese
 bread and honey
 --- 30
+Jam
+Berries
+donuts
+spaghetti
+pizza
+strawberries
+ice cream
+chocolate cake
+Cocoa
+banana
+milk
+cupcakes
+steak
+butter
+sausage
+ham
+chicken
+marmalade sandwich
+chocolate frog
+bertie bott's beans
+butterbeer
+lollipop
+blueberries
+watermelon
+plums
+pears
+oranges
+potatoes
+chicken soup
+lettuce
+gumdrops
+candy cane
+pudding
+acorn
+grapes
+sugar
+corn
+toast
+mushroom
+fish
+rice
+Apple pie
+cherry pie
+Sandwiches
+peanut butter
+bread and butter
+Gruel
+Jelly
+onion
+tacos
+Blueberry pie
+popcorn
+cabbage
+Oatmeal
+Turkey
+duck
+pickle
+jam tarts
+marmalade
+gum
+worms
+radishes
+whey
+hamburger
+Tomato
 
 [gem]
 turkish delight
@@ -48,7 +113,7 @@ the giant peach
 
 
 [add]
-Chocolate cake
+Chocolate cake|matildas chocolate cake|matilda chocolate cake|bruce bogtrotters cake|bruce bogtrotter cake|bruce bogtrotters chocolate cake|miss trunchbulls cake
 Ice cream cone
 Licorice wands
 Acid pops
@@ -75,7 +140,7 @@ Drooble's Best Blowing Gum
 Toothflossing Stringmints
 Wonka Bar
 Snozzberries
-Three-course dinner chewing gum
+Three-course dinner chewing gum|blueberry gum|three course dinner gum|violet beauregardes gum|blueberry pie gum|willy wonkas gum
 Hair toffee
 Square candies that look round
 Hot ice cream
@@ -83,7 +148,7 @@ Chocolate river
 Rainbow drops
 Marshmallow pillows
 Butterscotch
-Snozzcumber
+Snozzcumber|snozcumber|snozzcumbers|snozcumbers
 Frobscottle
 Bird pie
 Wormy spaghetti
@@ -97,27 +162,25 @@ Cram
 Rabbit stew|coney stew
 Miruvor
 Ent-draught
-Cocoa
-Buns
+Cocoa|hot chocolate|hot cocoa
 Haycorns
 Condensed milk
 Extract of malt
 Thistles
-Roly-poly pudding
+Roly-poly pudding|roly poly|jam roly poly pudding
 Veal and ham pie
 Sage and onion
 Eat me cake
 Treacle
 Jam tomorrow
 Plum cake
-Leg of mutton
+Leg of mutton|mutton|mutton chop
 Biscuits
 Blackbird pie|four and twenty blackbirds
 Rye
 Christmas plum
 Pease pudding
 Pickled peppers
-White bread and butter
 Silver nutmeg
 Golden pear
 Lemons
@@ -125,7 +188,7 @@ Broth
 Sugar candy
 Poisoned apple
 Magic beans
-Cake and wine
+Cake and wine|wine|cakes and wine
 Partridges
 Sour grapes
 Chicken soup with rice
@@ -151,8 +214,8 @@ White rolls
 Cold chicken
 Cold tongue
 Pickled gherkins
-Potted meat
-Ginger beer
+Potted meat|spam
+Ginger beer|lashings of ginger beer
 Hot buttered toast
 Bubble and squeak
 Pemmican
@@ -189,16 +252,13 @@ Puffed wheat
 Shrimp
 Peanut butter sandwich
 Jelly
-Currant bun
-Rock candy
+Currant bun|buns|five currant buns|currant buns
+Rock candy|sugar crystals
 Snow cones
 Lemon drops
-Gingerbread cookies
 Candy house
-Gobstopper
 Strawberry shortcake
 Marshmallows
-Hot chocolate
 Cocoa buns
 Bread and milk
 Pancakes with jam
@@ -211,7 +271,6 @@ Fish and chips
 Mashed turnips
 Roast chicken
 Bacon
-Doughnuts and dumplings
 Pheasant
 Raisins
 Honey cakes
@@ -269,10 +328,82 @@ Po-tay-toes
 Oatcakes
 Shortbread
 Honey pot|hunny pot
-Hot supper
+Hot supper|supper|max's supper|dinner
 Morning cake
 Chocolate sandwich cookies
 Birthday soup
-Magic pasta pot
+Magic pasta pot|pasta|strega nona pasta
 Ham sandwiches
 Peanut butter and jelly sandwich
+Rice pudding
+Pig|roast pig|suckling pig
+Jam|jams|strawberry jam
+Wolf stew|wolf soup|big bad wolf stew
+Berries|berry|wild berries
+Goodies|basket of goodies|basket of food|grandmas goodies|picnic basket
+Bone|dog bone|old mother hubbards bone|bones
+Cucumber|cucumbers
+Vinegar|vinegar and brown paper
+Salt|meat loves salt
+Fat and lean|fat|lean|jack sprats fat|lean meat|jack sprat fat
+Mango|mangoes|handas mango
+Pineapple|handas pineapple
+Avocado|avocado pear
+Passion fruit
+Guava
+cabbage|charlies cabbage soup|cabbage water
+Nutty Crunch Surprise
+Firewhisky|firewhiskey|fire whiskey
+Ton-Tongue Toffee
+Skiving Snackboxes|puking pastilles|nosebleed nougat|fainting fancies
+Vanity cakes
+Mouse soup
+Vegetable soup|growing vegetable soup
+Alphabet soup
+French toast|sir french toast
+Fry bread
+Junk food|berenstain bears junk food
+Meat|raw meat
+everlasting gobstopper|gobstopper|everlasting gobstoppers|gobstoppers
+gingerbread man|gingerbread cookies|gingerbread|gingerbred|gingerbread men|gingerbred man|ginger bread man|ginger bread
+donuts|doughnuts and dumplings|doughnut|doughnuts|donut
+bread and butter|white bread and butter
+gingerbread house|house of candy|house made of candy|hansel and gretel house|witchs house|gingerbred house|ginger bread house|hansel and gretels house|house of sweets
+curds and whey|curds|miss muffets curds and whey|little miss muffets curds and whey|kurds and whey
+pie|four and twenty blackbirds baked in a pie|simple simons pie|blackbirds|blackbirds in a pie|24 blackbirds|pies|blackbirds baked in a pie
+goose|golden goose|roast goose|goose that laid the golden egg
+bertie bott's beans|every flavor beans|every flavour beans|bertie botts every flavor beans|bertie bots beans|berty botts beans|bertie botts|harry potter jelly beans
+drink me potion|drink me|drink me bottle
+cake|eat me|eat me cookie|cakes|alices cake
+tarts|king of hearts tarts|knave of hearts tarts|tart
+rampion|rapunzel|rapunzel salad|rapunzels salad|salad
+apple|red apple|snow whites apple|snow white apple|poisonous apple|snow whites poisoned apple|poison apples
+chamomile tea|camomile tea|camomile|chamomile|peter rabbits camomile tea|peter rabbits chamomile tea
+mince and quince|mince|mince and slices of quince
+pancakes|the runaway pancake|stack of pancakes
+peas|peas and honey|the pea|princess and the peas
+cloudy with a chance of meatballs hot dogs|hot dog
+meatballs|cloudy with a chance of meatballs|giant meatball|giant meatballs|meatball
+candy|sweets|candies|sweeties
+stone soup|nail soup|button soup|axe soup
+porridge|goldilocks porridge|porrige|porage|goldilocks and the three bears porridge|goldilocks porrige|poridge|bowl of porridge|baby bears porridge
+cheese|moldy cheese|cheese touch|mouldy cheese|diary of a wimpy kid cheese
+carrots|creepy carrots|carrot|peter rabbits carrots|carrot seed
+green eggs and ham|green eggs|green eggs ham|sam i am eggs|dr seuss green eggs and ham
+eggs|golden egg|goose egg|humpty dumpty egg
+beans|jack and the beanstalk|jacks beans|jack and the beanstalk beans|jacks magic beans|magic bean
+chocolate bar|willy wonka chocolate|willy wonka bar|willy wonka chocolate bar|wonka chocolate|wonka bars|willy wonkas chocolate
+butterbeer|butter beer
+pumpkin|cinderellas pumpkin|cinderella pumpkin|pumpkins
+honey|winnie the pooh honey|pooh bears honey|poohs honey|hunny|pot of honey
+marmalade sandwich|paddingtons marmalade sandwich|paddingtons marmalade sandwiches|marmalade sandwiches|paddington sandwich
+the giant peach|james peach|james and the giant peach
+hot cross buns|hot cross bun|hotcross buns
+sausage|judys sausages
+peppers|pickled pepper|peck of pickled peppers|a peck of pickled peppers|peter pipers pickled peppers
+muffin|muffins
+the crow's cheese|the moon
+worms|how to eat fried worms
+gum|chewing gum|bubble gum
+milk and cookies|cookies and milk
+mock turtle soup|turtle soup

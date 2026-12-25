@@ -1,4 +1,4 @@
-prompt: 561 | Name a Harry Potter character whose name ends in Y
+prompt: 561 | Name a Harry Potter character whose first name or surname ends in Y
 # List "hpchars", filter y$. About 110 names pass: every Weasley, Malfoy, Dursley and Diggory, plus the first
 # names and nicknames that end in Y. A line here must end in Y as written, so it is "harry", "lily", "moony" and
 # "mad eye moody", all spellings the list accepts.
@@ -55,11 +55,6 @@ trolley lady
 astoria malfoy
 delphi diggory
 
-[lure]
-
-[deep]
-# Nothing to write: the Y names nobody ranked above are deep already.
-
 [gem]
 # The old house-elf framed for poisoning her mistress, the Death Eater who talked his way out of Azkaban, the
 # ancient examiner who asks Harry for a Patronus, the washerwoman who turns into a rabbit in Beedle's tales, the
@@ -78,5 +73,88 @@ abernathy
 Binky|binky the rabbit
 Snowy
 Tufty
+harry potter
+lily potter
+gilderoy lockhart
+ginny potter
+molly prewett
+dobby the house elf
+fluffy the three headed dog
+gregory goyle
+pansy parkinson
+kingsley shacklebolt
+barty crouch
+teddy lupin
+lily luna potter
+stanley shunpike
+Terry Boot
+Charity Burbage
+Mary Cattermole
+Benjy Fenwick
+lily moon
+barry ryan
+Anthony Goldstein
+Jimmy Peakes
+Kennilworthy Whisp
+Mary Macdonald
+Mandy Brocklehurst
+Daisy Dodderidge
+Nobby Leach
+kirley duke
+mary riddle
+Polly Chapman
+Sally Smith
+Sally-Anne Perks
+Tracey Davis
+Fay Dunbar
+Billy Stubbs
+Henry Potter
+Sidley Smirk Platter
+Bunty Broadacre
+Harvey Ridgebit
+Amy Benson
+Modesty Barebone
+Mary Lou Barebone
+Emily Rappaport
+Lally Hicks
+Ivy Warrington
+Penny Haywood
+Vicky Frobisher
+Willy Widdershins
+Yardley Platt
+Chauncey Oldridge
+Tilly Toke
+Roddy Pontner
+Stubby Boardman
+Geoffrey Hooper
+Davey Gudgeon
+Chastity Barebone
+Henry Shaw
+Henry Shaw Jr
+Poppy Sweeting
+natty onai
+Barnaby Lee
+Penny the house-elf
+Parry Pippin
+Timothy Teasdale
+Dorothy Sprottle
+Daisy Rabe
+Mary Portman
+Ackley Barnes
+Hetty Bayliss
+Joey Jenkins
+Mary Dorkins
+Modesty Rabnott
+Daisy Hookum
+Betty Braithwaite
+Jimmy Kiddell
+Charity Wilkinson
+Fytherley Undercliffe
+Jeremy Stretton
+Corey Hayden
+Tony Silva
+Timothy Blenkinsop
+Humphrey Belcher
 
 [drop]
+hermione granger

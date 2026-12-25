@@ -29,6 +29,7 @@ Giant otter
 Weddell seal
 Mink
 Asian small-clawed otter
+seal
 
 [gem]
 Hooded seal
@@ -47,15 +48,13 @@ Northern sea otter
 Russian sea otter
 Pacific harbor seal
 Atlantic harbor seal
-Largha seal
 Sea bear
 Pinniped
 Sumatran otter
 Indian otter
-Clawless otter
 Asian otter
 Star-nosed mole
-Giant otter shrew
+Giant otter shrew|otter shrew
 Nimba otter shrew
 Ruwenzori otter shrew
 Web-footed tenrec|aquatic tenrec
@@ -98,3 +97,21 @@ Boykin spaniel
 Landseer
 Lutra
 Water buffalo
+Brown rat|rat|sewer rat
+Turkish Van|turkish van cat|swimming cat
+Sea wolf|coastal wolf
+seal|seal pup|baby seal|pup
+Portuguese water dog|water dog
+Earless seal|hair seal
+River otter|baby otter
+Water vole|vole
+Spotted seal|largha seal
+Spotted-necked otter|spot necked otter
+Asian small-clawed otter|small clawed otter
+African clawless otter|clawless otter|cape clawless otter
+
+[drop]
+spot necked otter
+small clawed otter
+cape clawless otter
+point arena mountain beaver

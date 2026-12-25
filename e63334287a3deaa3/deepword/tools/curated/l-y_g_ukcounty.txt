@@ -60,14 +60,8 @@ Huntingdon and Peterborough
 North Riding of Yorkshire|north riding
 West Riding of Yorkshire|west riding
 Salop
-Queen's County|queens county
 King's County|kings county
-Elginshire
 Forfarshire
-Haddingtonshire
-Linlithgowshire
-Edinburghshire
-Zetland
 Cork City
 Galway City
 Limerick City
@@ -75,7 +69,6 @@ Waterford City
 South Tipperary
 Orkney Islands
 Shetland Islands
-Na h-Eileanan Siar|western isles
 Northamptonshire|northants
 Gloucestershire|glos
 Leicestershire|leics
@@ -85,3 +78,54 @@ Yorkshire|yorks
 Brecknockshire|breconshire|brecon
 Caernarfonshire|carnarvonshire|caernarvonshire
 Dunbartonshire|dumbartonshire
+Laois|queens county|leix
+Moray|elginshire|elgin
+East Lothian|haddingtonshire
+West Lothian|linlithgowshire
+Midlothian|edinburghshire
+Shetland|zetland
+Outer Hebrides|na h eileanan siar|na h eileanan an iar|hebrides|western isles
+Leicestershire|lestershire|lecestershire|leistershire|lecistershire
+Gloucestershire|glostershire|gloucestshire
+Worcestershire|woostershire|wostershire
+Warwickshire|warickshire|warrickshire
+Northamptonshire|nothamptonshire|northhamptonshire
+Bedfordshire|bedforshire
+Buckinghamshire|buckinghampshire
+Isle of Wight|isle of white|the isle of white
+Middlesex|middlesx
+Rutland|rutlandshire
+Highland|scottish highlands|the highlands
+Argyll|argyle|argyleshire
+Scottish Borders|borders|the borders
+Dumfriesshire|dumfries|dumfrieshire
+Inverness-shire|inverness
+Perthshire|perth
+Berwickshire|berwick
+Selkirkshire|selkirk
+Peeblesshire|peebles
+Roxburghshire|roxburgh
+Nairnshire|nairn
+Kinross-shire|kinross
+Wigtownshire|wigtown
+Banffshire|banff
+Kirkcudbrightshire|kirkcudbright
+Ross-shire|ross
+Cromartyshire|cromarty
+Pembrokeshire|pembroke
+Cardiganshire|cardigan
+Monmouthshire|monmouth
+Caernarfonshire|caernarfon|caernarvon
+Merionethshire|merioneth
+Brecknockshire|brecknock
+Conwy|conway
+Tyrone|tyronne|tirone
+Roscommon|rosscommon
+Wicklow|wiclow
+Kildare|kildair
+Fermanagh|fermanah|firmanagh
+Monaghan|monahan
+Tipperary|tiperary|tipparary
+Antrim|co antrim
+Greater London|london
+Greater Manchester|manchester

@@ -60,6 +60,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .navbtn .badge{position:absolute;top:-9px;right:-8px;background:var(--red);color:#fff;font-size:10px;padding:2px 5px;border-radius:4px;font-family:var(--f-display)}
 .screen{flex:1;min-height:0;overflow:auto;padding:8px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}
 .panel{background:#141a3aee;border:3px solid var(--line);border-radius:8px;padding:16px;box-shadow:0 6px 0 #0006}
+*{font-variant-ligatures:none!important}   /* Pixelify Sans joins fl and fi into something like an A: "Capture the Aag" */
 h2{font-family:var(--f-display);font-size:16px;margin:0 0 14px;color:var(--ink);letter-spacing:.04em;text-wrap:balance}
 h3{font-family:var(--f-display);font-size:11px;margin:0 0 10px;color:var(--mute);letter-spacing:.08em}
 .muted{color:var(--mute)}
@@ -265,8 +266,11 @@ body.touch .ctlpanel .controls-list{display:none}
    and timer readouts move up to the top so nothing sits under a thumb, upright or sideways. */
 #touch{display:none;position:absolute;inset:0;pointer-events:none;font-family:var(--f-display)}
 body.touch #touch{display:block}
+/* the sniper's black scope is drawn over the HUD: while it's up, the buttons, the bars and the gun slots stay on top of it */
+body.touch #hud.scoped #touch,body.touch #hud.scoped #vitals,body.touch #hud.scoped #weapon{z-index:1}
 #tLook{position:absolute;inset:0;pointer-events:auto;touch-action:none}
 #tStick{position:absolute;left:calc(22px + env(safe-area-inset-left,0px));bottom:calc(22px + env(safe-area-inset-bottom,0px));width:128px;height:128px;border-radius:50%;background:#0b102466;border:3px solid #ffffffaa;pointer-events:auto;touch-action:none}
+#tStick::before{content:'';position:absolute;inset:-26px;border-radius:50%}   /* a thumb that lands beside it still counts */
 #tStick i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:10px;background:var(--sun);border:3px solid #fff;box-shadow:inset 0 -5px 0 #c99a00}
 .tb{position:absolute;pointer-events:auto;touch-action:none;width:56px;height:56px;border-radius:10px;border:3px solid #fff;background:#141a3acc;color:#fff;font:8px/1.2 var(--f-display);padding:0;-webkit-user-select:none;user-select:none;box-shadow:inset 0 -5px 0 #0008;text-shadow:0 2px 0 #000a}
 .tb.on{background:var(--sun);color:#221a00;text-shadow:none}
@@ -280,7 +284,7 @@ body.touch #touch{display:block}
 #tPause,#tBoard{top:calc(10px + env(safe-area-inset-top,0px));width:44px;height:44px;font-size:9px}
 #tPause{left:calc(10px + env(safe-area-inset-left,0px))}
 #tBoard{left:calc(60px + env(safe-area-inset-left,0px))}
-body.touch #hint,body.touch #board{display:none}
+body.touch #hint,body.touch #board,body.pad #hint{display:none}
 body.touch #minimap{left:calc(10px + env(safe-area-inset-left,0px));top:calc(62px + env(safe-area-inset-top,0px));width:84px;height:84px;border-width:2px}
 body.touch #vitals{left:calc(112px + env(safe-area-inset-left,0px));bottom:auto;top:calc(10px + env(safe-area-inset-top,0px));width:240px;transform:scale(.72);transform-origin:left top}
 body.touch #weapon{right:calc(10px + env(safe-area-inset-right,0px));bottom:auto;top:calc(8px + env(safe-area-inset-top,0px));transform:scale(.66);transform-origin:right top}
@@ -294,6 +298,17 @@ body.touch #feed .k:nth-child(n+4){display:none}
 body.touch #spawnProt,body.touch #lowhp{bottom:auto;top:40%;white-space:nowrap}
 body.touch #centerMsg{top:24%;font-size:13px;white-space:normal;width:min(92vw,520px)}
 body.touch #tabboard{max-height:calc(100% - 20px);overflow:auto}
+/* short screens (a phone held sideways): the way into a match comes first, and the result keeps its buttons in view */
+@media (max-height:480px){
+  .hero .tag,.hero h1,.hero p{display:none} #playBox{gap:8px} #playBox .field{flex-direction:row;align-items:center}
+  #endScreen{padding:6px 16px} #endScreen .panel{padding-top:10px} #endScreen h2{margin-bottom:6px} #endScreen #podium{display:none}
+  #endScreen .row{position:sticky;bottom:-16px;background:#141a3a;margin:6px -16px -16px;padding:8px 16px 12px}
+  #endScreen .sbt,#tabboard .sbt{font-size:14px} #endScreen .sbt td,#endScreen .sbt th,#tabboard .sbt td,#tabboard .sbt th{padding:3px 6px}
+  #tabboard{padding:6px 12px} #tabboard h2,#tabboard h3{margin:0 0 4px}
+}
+@media (max-width:760px) and (min-height:481px){.hero p{font-size:16px;margin-bottom:14px} .hero .tag{display:none}}
+@media (orientation:landscape){body.touch #ctfBar{top:calc(92px + env(safe-area-inset-top,0px))}}
+@media (orientation:landscape) and (max-width:700px){body.touch #vitals{width:200px}}
 body.touch #death h2{font-size:16px}
 body.touch #death p{font-size:15px;text-align:center;padding:0 16px}
 /* upright phones: the gun block goes under the health bars, the clock under both, and Swap above the stick's corner */
@@ -305,6 +320,7 @@ body.touch #death p{font-size:15px;text-align:center;padding:0 16px}
   body.touch #feed{top:calc(250px + env(safe-area-inset-top,0px));max-width:70vw}
   #tSwap{right:calc(188px + env(safe-area-inset-right,0px));bottom:calc(160px + env(safe-area-inset-bottom,0px))}
 }
+@media (pointer:coarse){#pauseLink,#inviteLink{font-size:16px}}   /* under 16 px an iPhone zooms in when you tap the box, and stays zoomed */
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="blockstorm" defer></script>
 <script src="/e63334287a3deaa3/gamechat.js" defer></script>
@@ -396,6 +412,7 @@ LoadScreen.open({
       <button class="btn green big" id="btnResume">Resume</button>
       <button class="btn gray" id="btnQuit">Leave match</button>
     </div>
+    <div data-pad-list hidden></div>
     <div data-lang-toggle style="margin-top:14px"></div>
   </div>
 </div>
@@ -455,6 +472,7 @@ LoadScreen.open({
 <!-- three.js r160 as an ES module, from cdnjs like the other 3D games' three.js. It is put on window.THREE as a plain
      object so autores.js (a classic script, run next because module and deferred scripts run in page order) can wrap
      THREE.WebGLRenderer the way it does for the games that load three.min.js; the game script below then uses it. -->
+<script type="importmap">{"integrity":{"https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.module.min.js":"sha384-8/hf5tabFfIo0BPku31TKUvGIKpWGYaMwNtlSNqNyZzXgZCMd4lnOGWbJElML9dv"}}</script>
 <script type="module">
 import * as T from 'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.module.min.js';
 window.THREE = Object.assign({}, T);
@@ -464,6 +482,7 @@ window.THREE = Object.assign({}, T);
 <script src="fighters.js" defer></script>    <!-- fighters, guns, flags and the storm core -->
 <script src="skyline.js" defer></script>     <!-- the roofs, the bridges, the city and the storm -->
 <script src="../netsmooth.js" defer></script>
+<script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
 <script src="../colyseus.js"></script> <!-- the game relay: online rooms go through it (see README) -->
 <script src="../netrelay.js"></script>
 <script src="../netrelay-config.js"></script>
@@ -1417,7 +1436,10 @@ function cleanName(n) {
 function withTimeout(p, ms, msg) { let t; return Promise.race([p, new Promise((_, rej) => { t = setTimeout(() => rej(new Error(msg)), ms); })]).finally(() => clearTimeout(t)); }
 const NET_BLOCKED = "Couldn't reach the game database. If you're on a school or work network it may be blocking it; try another network, or play Solo vs bots.";
 function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('Could not load ' + src)); document.head.appendChild(s); }); }
-function setNetMsg(t, err) { const m = $('#netMsg'); if (!m) return; m.textContent = t || ''; m.classList.toggle('bad', !!err); }
+function setNetMsg(t, err) {
+  const m = $('#netMsg'); if (!m) return; const was = m.textContent; m.textContent = t || ''; m.classList.toggle('bad', !!err);
+  if (t && (!was || err) && document.body.classList.contains('touch') && m.getBoundingClientRect().bottom > innerHeight - 60) m.scrollIntoView({ block: 'center', behavior: 'smooth' });   // phones: it may be below the screen
+}
 const r2 = v => Math.round(v * 100) / 100;
 const r3 = v => Math.round(v * 1000) / 1000;
 let _myColor = null;
@@ -2680,7 +2702,7 @@ function playerDied(killer, def, fell) {
   $('#death').style.display = 'flex'; $('#death h2').textContent = 'ELIMINATED';
   $('#deathBy').innerHTML = killer ? `${fell ? 'Knocked off the tower by' : 'Taken down by'} <b style="color:var(--sun)">${esc(killer.name)}</b>${def && !fell ? ` · <span style="color:${RARITIES[def.r].color}">${esc(def.name)}</span>` : ''}` : (fell ? 'You fell off the tower' : 'Eliminated');
   G.ads = 0; camera.fov = profile.settings.fov; camera.updateProjectionMatrix();
-  $('#scope').style.display = 'none';
+  $('#scope').style.display = 'none'; $('#hud').classList.remove('scoped');
 }
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 
@@ -2817,7 +2839,7 @@ function quitToMenu() {
   showScreen('main');
 }
 function lockPointer() {
-  if (touchUI) { G.noLock = true; return; }
+  if (touchUI || PAD.on) { G.noLock = true; return; }
   const cv = $('#game');
   try {
     const r = cv.requestPointerLock && cv.requestPointerLock();
@@ -2829,7 +2851,7 @@ function setPaused(v) {
   G.paused = v; $('#pause').hidden = !v;
   G.mouse.l = G.mouse.r = false; G.keys = {}; for (const k in tAct) tAct[k] = false;
   $('#pauseInvite').hidden = !netActive() || NET.isPublic;
-  $('#pauseNote').textContent = netActive() ? 'The match keeps going while you are paused.' : touchUI ? 'Tap Resume to carry on.' : 'Click Resume to grab the mouse again.';
+  $('#pauseNote').textContent = netActive() ? 'The match keeps going while you are paused.' : touchUI || PAD.on ? 'Tap Resume to carry on.' : 'Click Resume to grab the mouse again.';
   if (netActive()) $('#pauseLink').value = inviteLink();
 }
 
@@ -2885,7 +2907,7 @@ function buildCrosshair() {
 function updateCrosshair() {
   const p = G.player; const w = p.w; const ch = $('#crosshair');
   const scoped = w && w.st.scope && G.ads > 0.85 && p.alive;
-  $('#scope').style.display = scoped ? 'block' : 'none';
+  $('#scope').style.display = scoped ? 'block' : 'none'; $('#hud').classList.toggle('scoped', !!scoped);
   ch.style.display = scoped || !p.alive ? 'none' : 'block';
   if (!w) return;
   let sp = w.st.spread * (G.ads > 0.5 ? (w.st.scope ? 0.2 : 0.45) : 1) + Math.hypot(p.vel.x, p.vel.z) / SPEED * 0.012 + (p.onGround ? 0 : 0.025) + (G.recoilVis || 0) * 0.04;
@@ -3028,6 +3050,7 @@ setInterval(() => {
 }, 33);
 function frame() {
   requestAnimationFrame(frame);
+  PAD.poll();   // before the step, so a press counts in this very frame
   let dt = Math.min(0.05, clock.getDelta());
   _hiddenLast = performance.now();
   if (G.state === 'play' && (!G.paused || netActive())) {
@@ -3071,6 +3094,7 @@ function bindInput() {
   addEventListener('keydown', e => {
     if (G.state !== 'play') return;
     if (e.code === 'Escape' && G.noLock) { setPaused(!G.paused); return; }
+    if (e.code === 'Escape' && !G.paused && document.pointerLockElement !== cv) { setPaused(true); return; }   // the mouse is not caught yet (after a controller)
     if (G.paused) return;
     G.keys[e.code] = true;
     const p = G.player;
@@ -3083,7 +3107,7 @@ function bindInput() {
     if (e.code === 'Space') e.preventDefault();
   });
   addEventListener('keyup', e => { G.keys[e.code] = false; if (e.code === 'Tab') $('#tabboard').style.display = 'none'; });
-  addEventListener('blur', () => { G.keys = {}; G.mouse.l = G.mouse.r = false; });
+  Controls.letGo(() => { G.keys = {}; G.mouse.l = G.mouse.r = false; $('#tabboard').style.display = 'none'; });
   cv.addEventListener('mousedown', e => {
     if (G.state !== 'play') return;
     if (G.paused) return;
@@ -3127,6 +3151,30 @@ const tMove = { on: false, x: 0, y: 0 }, tAct = { fire: false, jump: false, aim:
 function setTouchUI(on) { touchUI = on; document.body.classList.toggle('touch', on); if (on) G.noLock = true; }
 addEventListener('pointerdown', e => { if (e.pointerType === 'touch' && !touchUI) setTouchUI(true); }, true);
 const canAct = () => G.state === 'play' && !G.paused && G.player && G.player.alive;
+const swapNext = () => { if (!canAct()) return; const p = G.player, n = p.weapons.length; let i = p.cur; for (let k = 0; k < n; k++) { i = (i + 1) % n; if (p.weapons[i]) break; } switchWeapon(p, i); };
+const showBoard = on => { if (on && G.state !== 'play') return; $('#tabboard').style.display = on ? 'block' : 'none'; if (on) hudBoard(); };
+// Controllers (../controls.js): the sticks and buttons feed the same places as the touch controls
+const PAD = Controls.pad({
+  playing: () => G.state === 'play' && !G.paused,
+  move: (x, y) => { tMove.on = !!(x || y); tMove.x = x; tMove.y = y; },
+  look: (x, y, dt) => {
+    if (!canAct()) return;
+    const s = profile.settings.sens * dt * Math.pow(camera.fov / profile.settings.fov, 0.85);
+    G.player.yaw -= x * 3.4 * s; G.player.pitch = clamp(G.player.pitch - y * 2.3 * s, -1.5, 1.5);
+  },
+  buttons: { rt: 'fire', lt: 'aim', a: 'jump', x: 'reload', y: 'swap', b: 'shove', view: 'board' },
+  labels: { fire: 'Fire', aim: 'Aim / zoom', jump: 'Jump', reload: 'Reload', swap: 'Swap gun', shove: 'Shove', board: 'Scoreboard' },
+  press: (a, on) => {
+    if (a === 'board') return showBoard(on);
+    if (a in tAct) tAct[a] = on && !!canAct();
+    if (!on || !canAct()) return; audioInit();
+    if (a === 'fire') G.pressBuf = 0.18; else if (a === 'reload') startReload(G.player); else if (a === 'swap') swapNext(); else if (a === 'shove') tryShove(G.player);
+  },
+  pause: () => { G.noLock = true; setPaused(true); if (document.pointerLockElement) document.exitPointerLock(); },
+  resume: () => { if (G.state === 'play' && G.paused) setPaused(false); },
+  first: '#btnResume,#btnAgain,#btnLobbyStart,#btnSolo',
+  change: on => { if (on) { if (!document.pointerLockElement) G.noLock = true; } else if (!touchUI) G.noLock = false; }   // back to the mouse: the next click catches it
+});
 function bindTouch() {
   const look = (dx, dy) => {
     if (!canAct()) return;
@@ -3164,9 +3212,9 @@ function bindTouch() {
   tButton('#tJump', () => { if (canAct()) tAct.jump = true; }, () => { tAct.jump = false; });
   tButton('#tAim', () => { if (canAct()) tAct.aim = !tAct.aim; }, () => { $('#tAim').classList.toggle('on', !!tAct.aim); });
   tButton('#tReload', () => { if (canAct()) startReload(G.player); });
-  tButton('#tSwap', () => { if (!canAct()) return; const p = G.player, n = p.weapons.length; let i = p.cur; for (let k = 0; k < n; k++) { i = (i + 1) % n; if (p.weapons[i]) break; } switchWeapon(p, i); });
+  tButton('#tSwap', swapNext);
   tButton('#tShove', () => { if (canAct()) tryShove(G.player); });
-  tButton('#tBoard', () => { if (G.state === 'play') { $('#tabboard').style.display = 'block'; hudBoard(); } }, () => { $('#tabboard').style.display = 'none'; });
+  tButton('#tBoard', () => showBoard(true), () => showBoard(false));
   tButton('#tPause', () => { if (G.state === 'play' && !G.paused) setPaused(true); });
   // the gun slots in the HUD are buttons on a touch screen
   $('#slots').addEventListener('pointerdown', e => { const s = e.target.closest('.s'); if (!s || !touchUI || !canAct()) return; e.preventDefault(); switchWeapon(G.player, [...$('#slots').children].indexOf(s)); });
@@ -3552,7 +3600,7 @@ function renderSettings() {
   const S = profile.settings;
   const opt = (v, cur, label) => `<option value="${v}" ${v == cur ? 'selected' : ''}>${label}</option>`;
   $('#scr-settings').innerHTML = `<div class="panel" style="max-width:900px"><h2>SETTINGS</h2><div class="set-grid">
-    <div class="field"><label for="sSens">Mouse sensitivity · <span id="vSens">${S.sens.toFixed(2)}</span></label><input type="range" id="sSens" min="0.2" max="3" step="0.05" value="${S.sens}"></div>
+    <div class="field"><label for="sSens">${document.body.classList.contains('touch') ? 'Look' : 'Mouse'} sensitivity · <span id="vSens">${S.sens.toFixed(2)}</span></label><input type="range" id="sSens" min="0.2" max="3" step="0.05" value="${S.sens}"></div>
     <div class="field"><label for="sFov">Field of view · <span id="vFov">${S.fov}</span>°</label><input type="range" id="sFov" min="65" max="105" step="1" value="${S.fov}"></div>
     <div class="field"><label for="sVol">Volume · <span id="vVol">${Math.round(S.vol * 100)}</span>%</label><input type="range" id="sVol" min="0" max="1" step="0.05" value="${S.vol}"></div>
     <div class="field"><label for="sDiff">Bots in your matches</label><select id="sDiff">${BOT_LEVELS.map((n, i) => opt(i, S.botLevel, i ? n + ' bots' : 'No bots')).join('')}</select></div>
@@ -3593,7 +3641,7 @@ async function boot() {
   buildWorld(scene, renderer);
   initFX();
   bindInput();
-  document.querySelectorAll('.navbtn[data-scr]').forEach(b => b.onclick = () => { sUI(); showScreen(b.dataset.scr); });
+  document.querySelectorAll('.navbtn[data-scr]').forEach(b => b.onclick = () => { sUI(); const here = curScreen === b.dataset.scr; showScreen(b.dataset.scr); if (here && curScreen === 'main') $('#playBox').scrollIntoView({ block: 'center', behavior: 'smooth' }); });
   document.addEventListener('pointerdown', () => audioInit(), { once: true });
   bindPlayBox();
   if (touchUI) setTouchUI(true);

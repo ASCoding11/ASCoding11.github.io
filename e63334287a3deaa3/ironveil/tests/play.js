@@ -327,6 +327,20 @@ async function soundRun(DUR) {
     for (const r of n.ads) (Math.abs(r.ratio - r.want) < 0.01 ? pass : fail)('aim turn ratio at field of view ' + r.fov + ': ' + r.ratio + ' (wanted ' + r.want + ')');
     if (errs.length) fail('console errors: ' + errs.slice(0, 3).join(' | ')); await ctx.close(); });
 
+  /* a man outside your view warns you: his first shot goes past you and is marked at the edge of the picture, the next ones hit half as often until you have him in view */
+  if (!menusOnly && !soundOnly && !filmsOnly && !sightOnly) await guard(async () => { console.log('shots from somebody you cannot see'); const { page, ctx, errs } = await open('nightdrop');
+    const n = await page.evaluate(() => { const P = MO.player, EN = MO.enemies, out = {}; EN.clear(); let c = 0, w = 0; P.damage = () => { c++; }; MO.on('warn', () => { w++; });
+      let at = null; for (let a = 0; a < 6.28 && !at; a += 0.2) { const x = P.pos.x + Math.sin(a) * 14, z = P.pos.z + Math.cos(a) * 14; if (MO.phys.walkable(x, z) && MO.phys.los(P.pos.x, 1.5, P.pos.z, x, 1.42, z) && MO.phys.los(P.pos.x, 1.0, P.pos.z, x, 1.42, z)) at = [x, z, a]; }
+      const s = EN.spawn('r', at[0], at[1], {}); s.update(1 / 60); s.h = at[2] + Math.PI; const front = Math.atan2(P.pos.x - s.x, P.pos.z - s.z), was = MO.settings.diff;
+      const fire = (N, yaw, fresh, burst) => { c = w = 0; s.warnT = -99; s.warnB = false; P.yaw = yaw; for (let i = 0; i < N; i++) { MO.time += fresh ? 20 : burst ? 0.1 : 1; s.first = false; s.burst = burst ? burst - i : 1; s.shoot(14); } return [c / N, w]; };
+      for (const d of ['regular', 'veteran']) { MO.settings.diff = d; MO.applyDiff(); out[d] = { front: fire(900, front), side: fire(900, front + 0.4), first: fire(300, front + Math.PI, true), burst: fire(9, front + Math.PI, false, 9), then: fire(900, front + Math.PI) }; }
+      MO.settings.diff = was; MO.applyDiff(); return out; });
+    const r = n.regular, v = n.veteran; (r.front[0] > 0.25 && Math.abs(r.side[0] - r.front[0]) < 0.08 && !r.front[1] ? pass : fail)('in view he hits ' + (r.front[0] * 100).toFixed(0) + '% at 14 m, near the edge of the view ' + (r.side[0] * 100).toFixed(0) + '%');
+    (r.first[0] === 0 && r.first[1] === 300 && r.burst[0] === 0 && r.burst[1] === 1 ? pass : fail)('from behind you his first shot, or all of his first burst, goes past you and is marked: ' + JSON.stringify([r.first, r.burst]));
+    (Math.abs(r.then[0] / r.front[0] - 0.5) < 0.12 && r.then[1] === 1 ? pass : fail)('and the next ones hit half as often: ' + (r.then[0] * 100).toFixed(0) + '%, one mark');
+    (Math.abs(v.then[0] / v.front[0] - 0.8) < 0.12 && v.then[1] === 0 ? pass : fail)('on Veteran there is no warning, and they hit four times in five of what they would: ' + (v.then[0] * 100).toFixed(0) + '% against ' + (v.front[0] * 100).toFixed(0) + '%');
+    if (errs.length) fail('console errors: ' + errs.slice(0, 3).join(' | ')); await ctx.close(); });
+
   if (!menusOnly && !soundOnly && !filmsOnly && !sightOnly) await guard(async () => { console.log('how soldiers fall'); const { page, ctx, errs } = await open('nightdrop'); const f = await page.evaluate(falls);
     if (f.err) fail('falls: ' + f.err);
     else { for (const c of f.cases) { const line = c.name + ': struck ' + c.part + ', at rest after ' + c.t + ' s, lowest point ' + c.low + ' m, highest ' + c.high + ' m';
@@ -445,6 +459,14 @@ async function soundRun(DUR) {
         I.poll = poll; return out; });
       (j.every((q) => q[1] < 1 && q[2] === 'escape' && q[3]) ? pass : fail)('running off any side of the belfry under the shelling is a way out: ' + j.map((q) => q.join(' ')).join(', '));
       await page.evaluate(() => { MO.player.god = false; __mo.deploy(false); }); await page.waitForTimeout(1200); await page.waitForFunction(inPlay, null, { timeout: 120000 }); await page.evaluate(() => __mo.step(150)); }
+    if (mission === 'radiomast') {      // the clock runs out while the mast's charge burns: the checkpoint that charge makes must be one you can come back in to
+      const n = await page.evaluate(() => { const M = MO.mission, P = MO.player, E = MO.enemies, st = M.state_(), L = MO.level, Ms = L.targets[1], o = [], poll = MO.input.poll; MO.input.poll = () => {}; P.god = true;
+        E.alerted = true; __mo.step(5); st.clock = 0.2; __mo.step(30); const shelled = st.barrage > 0; P.pos.set(Ms.x + 1.8, 0, Ms.z); const plant = (t) => { const inst = t.instant, by = t.fuse; t.fuse = 0.4; for (const [dx, dz] of [[1.6, 0], [-1.6, 0], [0, 1.6], [0, -1.6]]) { if (t.planted) break; P.pos.set(t.x + dx, 0, t.z + dz); P.yaw = Math.atan2(dx, dz); MO.input.use = true; __mo.step(120); } MO.input.use = false; t.fuse = by; void inst; }; plant(Ms); __mo.step(30); const cp = JSON.stringify(MO.save.cp), kept = MO.save.cp.st;
+        for (const old of [0, 1]) { MO.save.cp = JSON.parse(cp); if (old) { MO.save.cp.st.barrage = 1; MO.save.cp.st.clockOn = false; } M.resume(); M.begin(true); M.state = 'play'; let t = 0; for (; t < 45 && M.state === 'play'; t++) { E.clear(); P.hp = 100; __mo.step(30); } o.push(M.state, t, Math.round(M.state_().clock)); }
+        // and the clock waits for a charge that is burning on the transmitter
+        M.state_().clock = 1; L.targets[0].planted = true; L.targets[0].fuse = 5; __mo.step(120); const wait = M.state; MO.input.poll = poll; P.god = false; return { shelled: shelled, mast: !!Ms.destroyed, kept: kept.barrage, o: o, wait: wait }; });
+      (n.shelled && n.mast && n.o[0] === 'play' && n.o[3] === 'play' && n.wait === 'play' ? pass : fail)('the mast blown under the barrage: you come back in and play on, from an old save too, and a burning charge stops the clock: ' + JSON.stringify(n));
+      await page.evaluate(() => { __mo.deploy(false); }); await page.waitForTimeout(1200); await page.waitForFunction(inPlay, null, { timeout: 120000 }); await page.evaluate(() => __mo.step(150)); }
     if (mission === 'chateau') {      // the woods you start in: nobody sees you there while you listen, but the lawn is watched
       const n = await page.evaluate(() => { const P = MO.player, M = MO.mission, E = MO.enemies, seen = [0, 0]; P.god = true;
         for (const [k, s] of [[0, 1500], [1, 600]]) for (let r = 0; r < 3; r++) { M.begin(false); if (k) { M.state = 'play'; P.pos.set(-36, 0, -55); } for (let i = 0; i < s; i += 10) { __mo.step(10); if (E.onYou > 0) { seen[k]++; break; } } } return seen; });

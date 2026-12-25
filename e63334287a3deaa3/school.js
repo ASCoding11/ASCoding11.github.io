@@ -360,6 +360,7 @@
     '.sch-acts button.go{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}' +
     '.sch-acts button:disabled{opacity:.6;cursor:default}' +
     '.sch-msg{font-size:13px;color:var(--ink-2)}.sch-msg.err{color:#c0392b}' +
+    '@media (pointer:coarse){.sch-find input,.sch-form input{font-size:16px}}' +   // an iPhone zooms the page into anything smaller
     '@media (max-width:600px){.sch{padding:12px 14px}.sch-opts{width:100%}.sch-opt{flex:1 1 140px}}';
   document.head.appendChild(css);
 
@@ -609,7 +610,7 @@
         var hand = handRow(x.s), uni = !hand && x.s.indexOf('ror-') === 0;
         if (!uni && !hand) continue;                               // only schools that exist: hand-added ones and universities
         if (hand && x.s !== hand.id) x = { s: hand.id, ts: x.ts };  // a university that is also a hand-added row
-        out[k[i]] = { s: x.s, sn: uni ? filt(strip(x.sn, 120)) : '', sp: uni ? strip(x.sp, 80) : '', ts: +x.ts || 0 };
+        out[k[i]] = { s: x.s, sn: uni && typeof x.sn === 'string' ? filt(strip(x.sn, 120)) : '', sp: uni && typeof x.sp === 'string' ? strip(x.sp, 80) : '', ts: typeof x.ts === 'number' ? x.ts : 0 };
         n++;
       }
       ybNodes = out; ybRead = Date.now();

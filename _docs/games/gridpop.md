@@ -59,3 +59,6 @@ and white blocks are the page's own; a board recolours the frame, bed and wells,
 game's own (`MAX_WELL_L`) and still in two tones by quarter. What is picked is saved in this browser as
 `gridpop:look` (`{b, w}`, item numbers, 0 for the game's own); scores, `gridpop:save` and the best score are
 untouched. The words are in `es.js`.
+
+**The notch:** `#app` has the phone's side margins as padding, which `layout()` reads as `edge` and keeps clear on both sides
+in the sideways layout. Without a notch `edge` is the usual 12 px.

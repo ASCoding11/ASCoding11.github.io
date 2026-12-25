@@ -352,7 +352,7 @@
     '.onl-live{width:10px;height:10px;border-radius:50%;background:var(--up,#4CC98A);flex:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--up,#4CC98A) 25%,transparent)}' +
     '.onl-sub{margin:0;color:var(--ink-2);font-size:15px;flex:1 1 220px;min-width:0}' +
     '.onl-b{font:inherit;font-family:var(--body,var(--f-b,sans-serif));font-size:14px;font-weight:600;color:var(--ink);background:var(--panel-2);border:1px solid var(--line);border-radius:8px;min-height:36px;padding:6px 12px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;text-decoration:none}' +
-    '.onl-b:hover{border-color:var(--ink-2)}' +
+    '@media (hover:hover) and (pointer:fine){.onl-b:hover{border-color:var(--ink-2)}}' +
     '.onl-b.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}' +
     '.onl-b.warn{color:var(--down)}' +
     '.onl-b[disabled]{opacity:.5;cursor:default}' +
@@ -365,7 +365,7 @@
     '.onl-sub{order:30;flex-basis:100%;font-size:14px}' +   // the line about the panel under the title row, so the row holds the title, the buttons and you
     '.onl-you{position:relative;order:20;margin-left:auto;flex:none;display:flex}.onl-you[hidden]{display:none}' +
     '.onl-yb{display:inline-flex;align-items:center;gap:9px;min-height:40px;max-width:240px;padding:3px 12px 3px 3px;border:1px solid var(--line);border-radius:999px;background:var(--panel-2);color:var(--ink);font:inherit;font-family:var(--body,var(--f-b,sans-serif));text-align:left;cursor:pointer}' +
-    '.onl-yb:hover{border-color:var(--ink-2)}.onl-yb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.onl-yb[aria-expanded="true"]{border-color:var(--accent)}' +
+    '@media (hover:hover) and (pointer:fine){.onl-yb:hover{border-color:var(--ink-2)}}.onl-yb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.onl-yb[aria-expanded="true"]{border-color:var(--accent)}' +
     '.onl-ya{position:relative;flex:none;display:inline-flex;line-height:0}' +
     '.onl-ypen{position:absolute;right:-4px;bottom:-3px;width:17px;height:17px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);box-shadow:0 0 0 2px var(--panel-2)}' +
     '.onl-yt{display:grid;min-width:0;line-height:1.15}' +
@@ -395,12 +395,13 @@
     '.onl-meav{display:inline-flex;flex:none;line-height:0}.onl-meav:empty{display:none}' +
     '.onl-tier{display:inline-flex;align-items:center;gap:6px;min-width:0;font-size:13px;color:var(--ink-2)}.onl-tier:empty{display:none}' +
     '.onl-find{margin:0 0 8px}.onl-find input{width:100%;box-sizing:border-box;min-height:38px;padding:7px 12px;border-radius:10px;border:1px solid var(--line,#2a3442);background:var(--panel-2,rgba(255,255,255,.04));color:inherit;font:inherit;font-size:15px}' +
+    '@media (pointer:coarse){.onl-find input{font-size:16px}}' +   // an iPhone zooms the page into anything smaller
     '.onl-nomatch{margin:4px 2px;font-size:14px;color:var(--ink-2,#9aa4b2);grid-column:1/-1}' +
     '.onl-more{grid-column:1/-1}.onl-more .onl-b{width:100%}' +
     '.onl-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;max-height:252px;overflow:auto}' +
     '.onl-p{display:flex;align-items:center;gap:10px;width:100%;min-width:0;background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;color:inherit;text-align:left;cursor:pointer}' +
-    '.onl-p:hover{border-color:var(--ink-2)}' +
-    '.onl-p.me{cursor:default}.onl-p.me:hover{border-color:var(--line)}' +
+    '@media (hover:hover) and (pointer:fine){.onl-p:hover{border-color:var(--ink-2)}}' +
+    '.onl-p.me{cursor:default}@media (hover:hover) and (pointer:fine){.onl-p.me:hover{border-color:var(--line)}}' +
     '.onl-jl{position:relative}.onl-jl .onl-p{padding-right:76px}.onl-jlp .onl-p{padding-right:100px}.onl-jlp .onl-jb{padding:4px 9px}.onl-jb{position:absolute;right:8px;top:50%;transform:translateY(-50%);min-height:34px;padding:4px 12px}' +
     '.onl-av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;color:#fff;flex:none}' +
     '.onl-who{display:grid;min-width:0;line-height:1.25;flex:1;gap:2px}' +
@@ -429,7 +430,7 @@
     '@keyframes onl-ntf{0%,100%{box-shadow:0 0 0 0 transparent}25%,60%{box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 55%,transparent)}}.onl-nt.flash{animation:onl-ntf 1.1s ease}' +
     '@media (prefers-reduced-motion:reduce){.onl-nt.flash{animation:none}}' +
     // On a name tile: the hover edge, and a ring so the unread count doesn't melt into a red tile.
-    '.onl-p.bra-nt.bra-nt.bra-nt:not(.me):hover{border-color:var(--nt-ink)}.bra-nt .onl-n{box-shadow:0 0 0 1.5px var(--nt-ring)}' +
+    '@media (hover:hover) and (pointer:fine){.onl-p.bra-nt.bra-nt.bra-nt:not(.me):hover{border-color:var(--nt-ink)}}.bra-nt .onl-n{box-shadow:0 0 0 1.5px var(--nt-ring)}' +
     // Collapsed (the default; localStorage ol:open = '1' keeps it open): one slim row, the first faces stacked and how
     // many are here, instead of the whole list. Show everyone opens the list at full length (no scroll box).
     '.onl-tog{order:19;gap:6px}.onl-tog svg{transition:transform .2s ease}.onl-tog[aria-expanded="true"] svg{transform:rotate(180deg)}' +
@@ -438,7 +439,7 @@
     '.onl{grid-template-columns:minmax(0,1fr)}.onl-peek{min-width:0}' +   // the one-line names never widen the panel past the screen
     '.onl:not(.onl-shut) .onl-list{max-height:none;overflow:visible}' +
     '.onl-peek{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:4px 6px;margin:-4px 0 0;border:0;border-radius:12px;background:none;color:var(--ink-2);font:inherit;font-size:14px;text-align:left;cursor:pointer}' +
-    '.onl-peek:hover{background:var(--panel-2);color:var(--ink)}.onl-peek:focus-visible{outline:2px solid var(--accent);outline-offset:2px}' +
+    '@media (hover:hover) and (pointer:fine){.onl-peek:hover{background:var(--panel-2);color:var(--ink)}}.onl-peek:focus-visible{outline:2px solid var(--accent);outline-offset:2px}' +
     '.onl-stk{display:flex;flex:none;padding-left:8px}.onl-stk:empty{display:none}' +
     '.onl-stk > *{margin-left:-8px;border-radius:50%;box-shadow:0 0 0 2px var(--panel);line-height:0}' +
     '.onl-stk .onl-av{width:30px;height:30px;font-size:12px}' +
@@ -609,7 +610,8 @@
     var after = party || head;
     if (after && after.parentNode) after.parentNode.insertBefore(sec, after.nextSibling); else document.body.appendChild(sec);
     // The phone page spaces its panels with a bottom margin instead of section padding.
-    if (party) { var mb = getComputedStyle(party).marginBottom; if (parseFloat(mb) > 0) { sec.style.paddingTop = '0'; sec.style.marginBottom = mb; } }
+    // Asked just before the next picture is drawn: asking right away has the whole page's styles worked out an extra time.
+    if (party) requestAnimationFrame(function () { var mb = getComputedStyle(party).marginBottom; if (parseFloat(mb) > 0) { sec.style.paddingTop = '0'; sec.style.marginBottom = mb; } });
   }
   place();
   function say(t, err) { $msg.textContent = t || ''; $msg.classList.toggle('err', !!err); }

@@ -100,6 +100,10 @@ code{font-family:var(--mono);font-size:12.5px;background:var(--panel-2);border:1
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 14px;min-width:0}
 .card h2{font-size:24px;margin:0 0 4px}
 .hint{margin:0 0 12px;font-size:13.5px;color:var(--ink-2)}
+/* Motion Lab: the page in a frame as wide as the window, with room left above and below to scroll by on a phone */
+#t-motion{scroll-margin-top:12px}.ml-bar{display:flex;gap:8px;justify-content:flex-end;margin:0 0 10px}.ml-bar a{display:inline-flex;align-items:center;text-decoration:none}.ml-bar .sm:hover{color:var(--ink);border-color:var(--accent)}
+.ml{display:block;width:calc(100vw - 48px);margin-left:calc(50% - 50vw + 24px);height:calc(100vh - 150px);height:calc(100dvh - 150px);min-height:540px;border:1px solid var(--line);border-radius:12px;background:#dfe3ea}
+@media (max-width:760px){.ml{width:calc(100vw - 16px);margin-left:calc(50% - 50vw + 8px);height:calc(100vh - 190px);height:calc(100dvh - 190px)}}
 .bars{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 .bars button{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) auto;gap:6px 12px;align-items:center;width:100%;background:none;border:1px solid transparent;border-radius:8px;padding:6px 8px;text-align:left;cursor:pointer}
 .bars button:hover{border-color:var(--line);background:var(--panel-2)}
@@ -320,8 +324,8 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
         <a class="pv" id="fpPreview" href="/e63334287a3deaa3/paddock/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('paddock:preview','1');localStorage.setItem('paddock:preview','1')}catch(e){}"><img src="thumbs/paddock.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="pv-n">Full Paddock <i>preview</i></span><span class="pv-d">Circuit racing: 27 cars of every kind, eight circuits</span></a>
         <a class="pv" id="gbPreview" href="/e63334287a3deaa3/groundbreaker/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('groundbreaker:preview','1');localStorage.setItem('groundbreaker:preview','1')}catch(e){}"><img src="thumbs/groundbreaker.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="pv-n">Groundbreaker <i>preview</i></span><span class="pv-d">Story action: learn to fly, hit hard, keep getting up</span></a>
         <a class="pv" id="tkPreview" href="/e63334287a3deaa3/thunderwake/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('thunderwake:preview','1');localStorage.setItem('thunderwake:preview','1')}catch(e){}"><img src="thumbs/thunderwake.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="pv-n">Thunderwake <i>preview</i></span><span class="pv-d">Story action: two brothers, one hammer, and it comes back</span></a>
+        <a class="pv" id="sqPreview" href="/e63334287a3deaa3/say-squish/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('saysquish:preview','1');localStorage.setItem('saysquish:preview','1')}catch(e){}"><img src="thumbs/say-squish.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="pv-n">Say Squish! <i>preview</i></span><span class="pv-d">Party game for phones: squeeze into the group photo, 2 to 8 by link</span></a>
         <a class="pv" id="shPreview" href="/e63334287a3deaa3/swaphop/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('swaphop:preview','1');localStorage.setItem('swaphop:preview','1')}catch(e){}"><img src="thumbs/swaphop.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="pv-n">Swaphop <i>preview</i></span><span class="pv-d">Blocky obby where every jump swaps which blocks are solid</span></a>
-        <a class="pv" id="moPreview" href="/e63334287a3deaa3/motion-lab/" target="_blank" rel="noopener"><img src="thumbs/motion-lab.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="pv-n">Motion Lab <i>tool</i></span><span class="pv-d">Animation playground: any body, any move, a slider for everything</span></a>
         <a class="pv" id="srPreview" href="/e63334287a3deaa3/stormrig/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('stormrig:preview','1');localStorage.setItem('stormrig:preview','1')}catch(e){}"><img src="thumbs/stormrig.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="pv-n">Stormrig <i>preview</i></span><span class="pv-d">Story action: build the suit, break out, then learn to fly it</span></a>
         <a class="pv" id="tlPreview" href="/e63334287a3deaa3/threeline/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('threeline:preview','1');localStorage.setItem('threeline:preview','1')}catch(e){}"><img src="thumbs/threeline.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="pv-n">Threeline <i>preview</i></span><span class="pv-d">Story action: three heroes, three cities, one line to swing on</span></a>
         <a class="pv" id="mlPreview" href="/e63334287a3deaa3/motherlode/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('tycoons:preview','1');localStorage.setItem('tycoons:preview','1')}catch(e){}"><img src="thumbs/motherlode.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="pv-n">Idle Mine Tycoon <i>preview</i></span><span class="pv-d">Idle mining tycoon in a cut-away mine</span></a>
@@ -342,6 +346,7 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
         <button type="button" role="tab" id="t-aisles" aria-controls="p-aisles" data-tab="aisles">Aisles</button>
         <button type="button" role="tab" id="t-prices" aria-controls="p-prices" data-tab="prices">Pricing</button>
         <button type="button" role="tab" id="t-college" aria-controls="p-college" data-tab="college">College</button>
+        <button type="button" role="tab" id="t-motion" aria-controls="p-motion" data-tab="motion">Motion Lab</button>
       </div>
 
       <!-- Stats: the Leaderboards' data (rooms/lb-all/players, written by stats.js inside each game), one read, checked like leaderboard.js. -->
@@ -467,6 +472,9 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
 
       <!-- College (college.js): the two applications and questions on /firsthand/ (a private draft, sealed when saved), and the requests people send from it. -->
       <div role="tabpanel" id="p-college" aria-labelledby="t-college" hidden></div>
+
+      <!-- Motion Lab (../motion-lab/): the owners' animation playground, the page itself in a frame. It loads the first time the tab is opened. -->
+      <div role="tabpanel" id="p-motion" aria-labelledby="t-motion" hidden></div>
     </div>
   </section>
 </div>
@@ -657,13 +665,13 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
   };
 
   // ---------- Tabs ----------
-  var TABS=['stats','players','chat','fb','aisles','prices','college'],tab=TABS.indexOf(store('bra:tab'))>=0?store('bra:tab'):'stats',loaded={};
+  var TABS=['stats','players','chat','fb','aisles','prices','college','motion'],tab=TABS.indexOf(store('bra:tab'))>=0?store('bra:tab'):'stats',loaded={};
   function showTab(t){
     tab=t;store('bra:tab',t);
     TABS.forEach(function(x){var b=$('t-'+x),on=x===t;b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1;$('p-'+x).hidden=!on});
-    if(!loaded[t]){loaded[t]=1;({stats:loadStats,players:loadPlayers,chat:loadChat,fb:loadFb,aisles:loadAisles,prices:loadPrices,college:loadCollege})[t]()}
+    if(!loaded[t]){loaded[t]=1;({stats:loadStats,players:loadPlayers,chat:loadChat,fb:loadFb,aisles:loadAisles,prices:loadPrices,college:loadCollege,motion:loadMotion})[t]()}
   }
-  document.querySelector('.tabs').addEventListener('click',function(e){var b=e.target.closest('[data-tab]');if(b)showTab(b.dataset.tab)});
+  document.querySelector('.tabs').addEventListener('click',function(e){var b=e.target.closest('[data-tab]');if(!b)return;showTab(b.dataset.tab);if(tab==='motion')b.scrollIntoView({block:'start'})});
   document.querySelector('.tabs').addEventListener('keydown',function(e){
     if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
     var i=(TABS.indexOf(tab)+(e.key==='ArrowRight'?1:TABS.length-1))%TABS.length;showTab(TABS[i]);$('t-'+TABS[i]).focus();
@@ -682,6 +690,14 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
     G.admin($('p-college'),{read:function(){return api.fhRead()},write:function(n){return api.fhWrite(n)},seal:window.BackRoomSeal,open:openBox,name:savedName,now:Date.now.bind(Date),
       list:function(){return api.fbList().then(function(r){return r.filter(function(x){return x.game==='college'&&x.c})})},done:function(id,v){return api.fbDone(id,v)},
       sign:async function(r){if(!PRIVS)throw new Error('Unlock the page again to save.');var g=new Uint8Array(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},PRIVS,new TextEncoder().encode(r)));var s='';for(var i=0;i<g.length;i++)s+=String.fromCharCode(g[i]);return btoa(s)}});
+  }
+
+  // ================= Motion Lab (the page itself, in a frame, so it saves and works exactly as it does at its own address) =================
+  function loadMotion(){
+    var p=$('p-motion'),src='/e63334287a3deaa3/motion-lab/',bar=document.createElement('div'),f=document.createElement('iframe'),b=document.createElement('button'),a=document.createElement('a');
+    bar.className='ml-bar';b.type='button';b.className='sm';b.textContent='Full screen';b.hidden=!f.requestFullscreen;b.addEventListener('click',function(){f.requestFullscreen().then(function(){f.contentWindow.focus()},function(){})});
+    a.className='sm';a.href=src;a.target='_blank';a.rel='noopener';a.textContent='Open on its own';bar.append(b,a);
+    f.className='ml';f.title='Motion Lab';f.allow='fullscreen; clipboard-write; autoplay';f.src=src;p.append(bar,f);
   }
 
   // ================= Pricing (pricing.js draws the tab; a save is signed here with the admin key) =================

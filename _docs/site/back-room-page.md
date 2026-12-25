@@ -49,7 +49,7 @@ open Online list made that column screens long and left the games side empty.
 `social.js`, `news.js` and `seasons.js` with `?v=<date>` on the end (and `tabs.js`, and `kit.css`, which games.css
 imports and the phone and Daily Puzzles pages link, with the same tag; layout.js fetches `tabs.js` itself in the
 home page's copy, with its tag written in layout.js). A second change on the same day adds a letter
-(`?v=20261210b`). ascoding11.com tells browsers to keep CSS and JavaScript for 4 hours (a Cloudflare setting, not
+(`?v=20261225a`). ascoding11.com tells browsers to keep CSS and JavaScript for 4 hours (a Cloudflare setting, not
 something in this repo) while pages are fetched fresh every time, so a change to the page and its CSS together can
 show the new page with the old CSS. When you change one of those files together with the page's markup, change its
 `?v=` in all three places.

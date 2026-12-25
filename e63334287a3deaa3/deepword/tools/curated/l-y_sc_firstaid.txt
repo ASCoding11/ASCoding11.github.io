@@ -31,6 +31,34 @@ burn cream
 safety pins
 itch cream
 cotton swabs
+rubbing alcohol
+antiseptic wipes
+wet wipes
+--- 30
+water
+face mask
+eye drops
+iodine
+Cotton wool
+Needle
+gauze pads
+aloe vera
+pocket knife
+cough drops
+Paracetamol
+inhaler
+sunscreen
+antihistamine
+antiseptic spray
+petroleum jelly
+butterfly bandages
+hot pack
+wound dressing
+Towel
+tissues
+adhesive tape
+adhesive bandage
+Pills
 
 [gem]
 triangular bandage
@@ -64,7 +92,7 @@ Excedrin
 Calpol
 Nurofen
 Panadol
-Paracetamol
+Paracetamol|paracetemol|parasetamol
 Acetaminophen
 Naproxen
 Diphenhydramine
@@ -95,7 +123,7 @@ Nasal spray
 Saline nasal spray
 Ear drops
 Robitussin
-Cough syrup
+Cough syrup|cough medicine
 Cold medicine
 NyQuil
 DayQuil
@@ -104,7 +132,7 @@ Halls
 Ricola
 Strepsils
 Chloraseptic
-Vicks VapoRub|vapor rub|vaporub
+Vicks VapoRub|vapor rub|vaporub|vicks|vicks rub
 Tiger Balm
 Blistex
 Carmex
@@ -167,7 +195,7 @@ Cold compress
 Hand warmers
 Heat pack
 Space blanket|foil blanket|mylar blanket
-CPR face shield
+CPR face shield|face shield
 Nitrile gloves
 Latex gloves
 Vinyl gloves
@@ -193,21 +221,20 @@ Nasopharyngeal airway
 Oral airway
 Bag valve mask
 AED|defibrillator
-Pulse oximeter
-Trauma shears|ems shears|emt shears
+Pulse oximeter|oximeter
+Trauma shears|ems shears|emt shears|shears
 Bandage scissors
 Penlight
 Headlamp
 Glow stick
 Steri-Strips|steri strips
 Skin closure strips
-Sutures
 Suture kit
 Scalpel
 Razor
 Q-tips
 Cotton pads
-Cotton wool
+Cotton wool|cotton|cotton ball wool
 Eye cup
 Eye shield
 Eyewash solution
@@ -230,7 +257,7 @@ Xeroform
 Iodoform gauze
 Kerlix
 Kling
-Sterile pads
+Sterile pads|pads
 Cohesive bandage|self-adhesive wrap
 Coban
 Vet wrap
@@ -258,7 +285,7 @@ Forceps
 Splinter remover
 Tick key
 Tick tweezers
-Needle
+Needle|needles
 Lancet
 Glucose gel
 Glucometer
@@ -267,7 +294,7 @@ Nitroglycerin
 Anti-diarrhea pills
 Laxative
 Stool softener
-Oral rehydration salts|ors
+Oral rehydration salts|ors|rehydration salts|rehydration sachets|dioralyte|hydralyte
 Activated charcoal
 Syrup of ipecac
 Antiseptic mouthwash
@@ -294,7 +321,7 @@ Cravat
 Snake bite kit
 Venom extractor
 Bee sting kit
-Insect sting relief|after bite
+Insect sting relief|after bite|sting relief|bite cream|sting cream|bite relief|bite and sting cream
 Antiseptic gel
 Sanitary pads
 Tampons
@@ -320,17 +347,14 @@ Disinfectant wipes
 Zip-lock bags|ziploc bags
 Rescue Remedy
 Cold sore cream
-Antibiotic cream
-Ibuprofen tablets
+Antibiotic cream|antibacterial cream|cream|wound cream
 Children's medicine
 Antiemetic
 Rehydration drink
 Energy bar
 Sugar packets
-Candy
-Emergency food
-Water bottle
-Bottle of water
+Candy|sweets
+Emergency food|food|snack|snacks
 Smelling salts
 Ammonia inhalant
 Gauze sponges
@@ -341,17 +365,14 @@ Resuscitation mask
 Tongue blades
 Wooden spatula
 Cotton-tipped applicators
-Medical scissors
 Bandage clips
 Butterfly closures
-Bandage pins
 Elastic wrap
 Triangular sling
 Heel cups
 Corn pads
 Bunion pads
 Foot powder
-Antiperspirant
 Insect repellent
 Sun cream
 After-sun lotion
@@ -363,10 +384,76 @@ Sting relief spray
 Allergy medicine
 Antibiotics
 Prescription medicine
-Glucose sweets
 Fever reducer
 Heartburn tablets
 Sleep aid
 Melatonin
 Vitamin C
 Zinc lozenges
+Towel|towels|hand towel
+Oxygen mask|oxygen|oxygen tank
+Radio|emergency radio
+Styptic pencil|styptic powder|styptic
+Baby wipes
+Cloth|washcloth|flannel
+Pills|pill|tablets
+Heating pad|heat pad
+Needle and thread|thread
+Paper|pen and paper
+Lollipop|lolly
+Vitamins|vitamin
+Lighter
+Popsicle stick|lolly stick
+Nail scissors
+Contents list|checklist|list
+Band-Aid|plaster|plasters|sticking plaster|sticky plaster|bandaide|bandades|kids band aids|cartoon band aids
+gauze|guaze|guaz|gause|sterile gauze
+Neosporin|neosporine|ointments
+tourniquet|turniquet|tourniquette|tornique|tornicate|tourniket|turnicate
+tape|surgical tape|first aid tape|bandage tape
+rubbing alcohol|alcohol|surgical spirit|isopropyl alcohol|isopropyl|alcohol bottle
+medicine|meds|medication|medications|medicines
+pain killers|painkiller|pain medicine|pain meds|pain pills|pain medication|pain relief|pain tablets|ibuprofen tablets
+aspirin|asprin|aspirine
+ice pack|ice|ice bag|gel pack|ice packs|gel ice pack
+hot pack|warm compress
+gloves|medical gloves|disposable gloves|plastic gloves|surgical gloves
+face mask|surgical mask|medical mask
+stitches|sutures
+cotton swabs|cotton buds|cotton bud|ear buds|q tip
+saline solution|saline|saline wash
+emergency blanket|blanket|thermal blanket|foil|survival blanket
+flashlight|torch|flash light
+instruction booklet|first aid book|instructions|guide|booklet|leaflet|manual|pamphlet|first aid instructions|first aid handbook|instruction manual
+water|bottled water|bottle of water|water bottle|drinking water
+hydrocortisone cream|hydrocortisone
+calamine lotion|calamine|calomine lotion
+aloe vera|aloe|aloe vera gel
+tongue depressor|tongue depressors
+pocket knife|knife|penknife|swiss army knife|small knife
+notepad|note pad
+emergency phone numbers|phone numbers|emergency numbers
+glucose tablets|glucose|sugar|glucose sweets|dextrose tablets
+wound dressing|dressing|dressings|sterile dressing|sterile dressings
+plastic bags|bag|bags
+trash bag|bin bag|garbage bag
+compression wrap|wrap|bandage wrap
+clotting powder|hemostatic powder|blood clotting powder
+antiseptic spray|spray|first aid spray|wound spray
+blood pressure cuff|blood pressure monitor
+antiseptic|anticeptic|antisceptic
+antiseptic wipes|antibacterial wipes|cleansing wipes|cleaning wipes|sterile wipes
+hand sanitizer|sanitizer|sanitiser|purell|hand gel|germ x
+bug spray|bug repellent|insect spray|mosquito repellent|mosquito spray
+scissors|safety scissors|sissors|medical scissors
+EpiPen|epinephrine|epi pen injector|eppy pen
+inhaler|rescue inhaler|asthma inhaler
+zinc oxide|zinc|zinc cream
+safety pins|bandage pins
+wet wipes|moist wipes
+candle|candles
+roller bandage|bandage roll|rolled bandage|roll of bandage
+
+[drop]
+poultice|plaster
+rescue inhaler

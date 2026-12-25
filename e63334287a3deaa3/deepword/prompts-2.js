@@ -2473,7 +2473,7 @@ p("science","Name something doctors, nurses or scientists wear or carry","y_sc_d
 l("y_sc_automatic","breathe;blink;heartbeat;sleep;walk;eat;sneeze;swallow;yawn;hiccup;cough;talk;digest food;sweat;dream;scratch;laugh;burp;shiver;drool");
 p("science","Name something you do without thinking about it","y_sc_automatic");
 l("y_sc_contagious","flu;COVID;cold;chicken pox;measles;rabies;polio;strep throat;pink eye;mumps;tetanus;pneumonia;mono;stomach bug;whooping cough;lice;hepatitis B;tuberculosis;smallpox;hand foot and mouth disease");
-p("science","Name an illness or infection you can catch (like the flu)","y_sc_contagious");
+p("science","Name an illness or infection a person can catch (like the flu)","y_sc_contagious");
 l("y_sc_medtech","X-ray;MRI;surgery;CT scan;ultrasound;scalpel;stethoscope;microscope;camera;stitches;medicine;endoscopy;laser;robot;scissors;blood test;pacemaker;transplant;scope;tweezers");
 p("science","Name something doctors use to see or fix the inside of your body","y_sc_medtech");
 l("y_sc_fromtree","apple;paper;oak;wood;leaf;maple syrup;pine tree;orange;acorn;palm tree;cherry;coconut;bark;pine cone;branch;maple tree;sap;lemon;oxygen;banana");
@@ -2677,7 +2677,7 @@ l("y_sc_decomposer","worms;bacteria;mushroom;mold;fungus;maggots;flies;beetles;v
 p("science","Name something that helps dead things rot, or any kind of mushroom or fungus","y_sc_decomposer");
 p("science","Name a science or school subject that ends in -ICS","sciences","ics$");
 l("y_sc_blackstem","George Washington Carver;Mae Jemison;Katherine Johnson;Neil deGrasse Tyson;Garrett Morgan;Benjamin Banneker;Madam C. J. Walker;Dorothy Vaughan;Mary Jackson;Lewis Latimer;Charles Drew;Elijah McCoy;Granville Woods;Bessie Coleman;Ben Carson;Guion Bluford;Lonnie Johnson;Daniel Hale Williams;Percy Julian;Patricia Bath");
-p("science","Name a Black scientist, inventor, doctor, engineer or astronaut","y_sc_blackstem");
+p("science","Name a Black scientist, inventor, doctor, engineer, pilot or astronaut","y_sc_blackstem");
 l("y_sc_eurosci","Albert Einstein;Marie Curie;Galileo;Leonardo da Vinci;Louis Pasteur;Nikola Tesla;Archimedes;Alfred Nobel;Nicolaus Copernicus;Johannes Kepler;Niels Bohr;Sigmund Freud;Johannes Gutenberg;Pythagoras;Aristotle;Euclid;Pierre Curie;Karl Benz;Anders Celsius;Erwin Schrödinger");
 p("science","Name a European scientist or inventor who wasn't British (like Einstein)","y_sc_eurosci");
 l("y_sc_shortname","Marie Curie;Alexander Graham Bell;Bill Nye;Alfred Nobel;Henry Ford;Niels Bohr;Steve Jobs;Bill Gates;Elon Musk;Carl Sagan;Jonas Salk;James Watt;Samuel Morse;Alessandro Volta;Pierre Curie;Enrico Fermi;Francis Crick;Sally Ride;John Deere;Robert Boyle");
@@ -3217,7 +3217,7 @@ p("sports","Name a sport or activity people do on a mountain","y_sp_mountain");
 l("y_sp_stable","horses;hay;saddle;barn;poop;helmet;stalls;boots;reins;brush;ponies;carrots;bridle;bucket;horseshoes;apples;fence;straw;grass;jumps");
 p("sports","Name something you would see or use at a horse stable or riding lesson","y_sp_stable");
 l("y_sp_halftime","Beyoncé;Rihanna;Bruno Mars;Kendrick Lamar;Usher;Lady Gaga;Katy Perry;Michael Jackson;Shakira;Jennifer Lopez;Prince;Justin Timberlake;Maroon 5;The Weeknd;Eminem;Snoop Dogg;Dr. Dre;Coldplay;Bad Bunny;SZA");
-p("sports","Name a singer, band or star who has performed at a Super Bowl halftime show or sung the national anthem there","y_sp_halftime");
+p("sports","Name a singer, band or star who has performed at the Super Bowl (halftime show or before the game)","y_sp_halftime");
 l("y_sp_eagles","Jalen Hurts;Saquon Barkley;Jason Kelce;AJ Brown;DeVonta Smith;Nick Foles;Carson Wentz;Jalen Carter;Donovan McNabb;Terrell Owens;Brian Dawkins;Cooper DeJean;Zach Ertz;Fletcher Cox;Lane Johnson;Dallas Goedert;Randall Cunningham;Reggie White;DeSean Jackson;LeSean McCoy");
 p("sports","Name a player who has played for the Philadelphia Eagles","y_sp_eagles");
 l("y_sp_mls","Lionel Messi;David Beckham;Luis Suárez;Zlatan Ibrahimović;Wayne Rooney;Landon Donovan;Clint Dempsey;Sergio Busquets;Jordi Alba;Thierry Henry;Carlos Vela;Javier Hernández;Son Heung-min;Tim Howard;Kaká;Didier Drogba;Freddy Adu;Andrea Pirlo;David Villa;Josef Martínez");

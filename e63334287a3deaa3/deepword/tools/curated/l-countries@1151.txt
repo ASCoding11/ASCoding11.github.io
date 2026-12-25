@@ -50,3 +50,73 @@ Suriname
 Cook Islands
 South Africa
 Tonga
+usa
+united mexican states
+peoples republic of china
+hindustan
+brasil
+austrailia
+naija
+republic of kenya
+tailand
+viet nam
+indonisia
+phillipines
+saudiarabia
+republic of colombia
+republic of peru
+venezuala
+republic of cuba
+jamacia
+ethopia
+republic of ghana
+malasia
+republic of china
+nipal
+srilanka
+burma
+kampuchea
+lao
+republic of yemen
+southsudan
+tanzinia
+ugandah
+ruanda
+zimbabwae
+republic of zambia
+mozambic
+madagasgar
+republic of angola
+cameroun
+cote divoire
+democratic republic of the congo
+republic of congo
+gabonese republic
+togolese republic
+republic of benin
+republic of guinea
+sierraleone
+republic of liberia
+republic of malawi
+republic of burundi
+union of the comoros
+sao tome
+eq guinea
+car
+equador
+republic of bolivia
+paraguy
+guiana
+republic of panama
+costarica
+republic of nicaragua
+republic of honduras
+elsalvador
+guatamala
+republic of haiti
+dominican
+trinidad
+republic of fiji
+png
+vut
+timor leste

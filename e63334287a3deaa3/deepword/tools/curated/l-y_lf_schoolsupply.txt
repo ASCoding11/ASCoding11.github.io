@@ -35,6 +35,49 @@ Whiteboard
 Planner
 Staples
 --- 30
+Red pen
+Phone
+Chair
+Rubber band
+Correction fluid
+USB drive
+Headphones
+Snacks
+Lunch
+Chalk
+Dictionary
+Sharpie
+Uniform
+Paint
+Paintbrush
+Gel pen
+Clipboard
+Lined paper
+Poster board
+Stickers
+Charger
+Chalkboard
+Push pin
+IPad
+Safety scissors
+Sketchbook
+Measuring tape
+Coloring book
+Gym clothes
+Ink
+Bookmark
+Printer paper
+Graphing calculator
+Elmer's glue
+Mouse
+Keyboard
+Student ID
+Art kit
+Desk
+Pencil lead
+Compass
+Globe
+Map
 
 [lure]
 Mechanical pencil
@@ -54,7 +97,6 @@ Dividers
 [add]
 Spiral notebook
 Loose-leaf paper|loose leaf
-Filler paper
 Notebook paper
 Copy paper
 Drawing paper
@@ -67,7 +109,6 @@ Kraft paper
 Manila paper
 Newsprint
 Handwriting paper
-Primary writing paper
 Dot grid notebook
 Bullet journal
 Steno pad
@@ -83,12 +124,11 @@ Pencil box
 Pencil pouch
 Zipper pouch
 Binder pouch
-Pencil bag
 Pencil cup
 Crayon box
 Marker set
 Art box
-Art kit
+Art kit|art supplies|art stuff
 Tackle box
 Supply caddy
 Book bag
@@ -104,7 +144,6 @@ Sandwich bags
 Gallon bags
 Name tag
 Name labels
-Luggage tag
 Keychain
 Lanyard
 ID badge holder
@@ -128,9 +167,7 @@ Binder rings|loose leaf rings
 Binder reinforcements|hole reinforcements
 Tab dividers
 Subject dividers
-Paper clip holder
 Pencil extender
-Pencil sharpener with cup
 Electric pencil sharpener
 Handheld sharpener
 Crayon sharpener
@@ -175,7 +212,6 @@ Paper trimmer
 Yardstick
 Metric ruler
 Flexible ruler
-Triangle ruler|set square
 T-square
 Straightedge
 French curve
@@ -205,7 +241,6 @@ Clock model
 Timer
 Sand timer|hourglass
 Lab apron
-Magnifier
 Goggles
 Earbuds
 Headset
@@ -226,12 +261,10 @@ Library book bag
 Textbook
 Reading log
 Vocabulary book
-Homework folder
+Homework folder|homework
 Take-home folder
 Communication folder
 Agenda|student agenda
-Student planner
-Homework planner
 Calendar planner
 Wall calendar
 Desk calendar
@@ -257,7 +290,6 @@ Poster paint
 Paint palette
 Paint tray
 Paint cups
-Water cup
 Paint smock
 Easel
 Canvas
@@ -303,7 +335,7 @@ Ink pad
 Stamp pad
 Dry erase markers|whiteboard markers|Expo markers
 Mini whiteboard
-Chalkboard
+Chalkboard|blackboard|black board
 Slate
 Chalk eraser
 Whiteboard cleaner
@@ -326,7 +358,7 @@ Pen set
 Multi-color pen
 Click pen
 Retractable pen
-Ink cartridges
+Ink cartridges|pen cartridges
 Fountain pen ink
 Lead refills
 Eraser refills
@@ -338,7 +370,7 @@ Triangle crayons
 Crayon rocks
 Jumbo pencils
 Primary pencils
-Ticonderoga pencils
+Ticonderoga pencils|ticonderoga
 Pre-sharpened pencils
 Colored pens
 Bic pen
@@ -364,3 +396,94 @@ Wet wipes
 Mask|face mask
 Indoor shoes
 PE uniform
+Red pen
+Phone|cell phone|mobile phone|cellphone|iphone
+Mouse pad
+Keyboard
+Coloring book|colouring book
+Envelope
+Projector|overhead projector
+Smartboard|smart board|interactive whiteboard
+Microscope
+Beaker
+Test tubes
+Lunch money|money
+First aid kit
+Bus pass
+Carpet squares|carpet square|rug
+Hard drive|external hard drive
+Fidget toy|stress ball|fidget spinner
+Spelling book
+Encyclopedia
+Jump rope
+Pencil|pencle|lead pencil|wooden pencil
+Eraser|rubber|erazer
+Pen|blue pen|black pen
+Paper|filler paper|blank paper
+Notebook|exercise book|jotter|copybook|copy book|note book|spiral
+Backpack|bag|school bag|schoolbag|rucksack|satchel|back pack|knapsack
+Glue|gluestick|glue bottle|bottle of glue
+Markers|magic marker|marker pen
+Crayons|crayola|crayolas|box of crayons
+Calculator|calculater
+Book|math book|reading book|school books|story book|library book|science book
+Colored pencils|colors|colours|color pencils|coloring pencils|colouring pencils|pencil crayons|colour pencils|coloured pencils
+Pencil sharpener|pencil sharpner|sharpner
+Pencil case|pencil bag|pencil pack
+Laptop|computers|macbook
+Sticky notes|postits
+Index cards|note cards|notecards|flashcards|cue cards
+Whiteboard|dry erase board|whiteboard pen|expo|expo marker|dry erase pen
+Planner|diary|school diary|student planner|homework planner|school planner|homework diary|agenda book
+Hole punch|hole puncher|holepunch
+Composition notebook|composition|comp book|comp notebook
+Graph paper|grid paper|squared paper
+Dividers|binder tabs|tabs
+USB drive|usb|memory stick|thumb drive|pen drive|flashdrive
+Correction fluid|tippex|tipp ex|whiteout|correction pen
+Rubber band|elastic band|elastics
+Push pin|drawing pin|pins|tacks|pin
+Felt tip pen|felt pen|felt markers
+Pencil lead|lead|led
+Clorox wipes|cleaning wipes|disinfectant wipes
+Gym clothes|pe kit|gym kit|pe clothes|gym uniform|gym outfit
+Headphones|airpods|ear phones|earphones
+Protractor set|maths set|compass set|geometry box|instrument box
+Sheet protectors|plastic wallets|poly pockets|punched pockets|plastic sleeves
+Scratch paper|scrap paper|rough paper
+Dry erase eraser|whiteboard eraser|board eraser|board rubber|whiteboard rubber
+Sleeping mat|yoga mat|nap time mat
+IPad|tablets|kindle
+Paint|water colors|watercolours|water colour
+Lunch|packed lunch|food
+Snacks|granola bar|fruit snacks
+Sketchbook|drawing pad|drawing book|art book|sketchpad
+Measuring tape|tape measure
+Uniform|school clothes|clothes
+Student ID|id|school id|id badge
+Band-aids|bandaids|plasters|bandages
+Highlighter|highliter|hilighter
+Scissors|scisors|siccors|scissor|sizzors
+Protractor|protracter
+Construction paper|color paper|colour paper
+Magnifying glass|magnifier
+Triangle|triangle ruler
+Lined paper|line paper
+Combination lock|locker lock
+Paintbrush|paint brush
+Paper clips|paperclips|paper clip holder
+Ziploc bags|ziplocks|zip lock bags|baggies
+Hand sanitizer|sanitizer|hand gel|purell|hand sanitiser
+Printer paper|a4 paper|white paper
+Recorder|flute
+Umbrella|raincoat
+Map|world map
+Calendar|calender
+
+[drop]
+business card
+business card holder
+paperweight
+paper shredder
+date stamp
+dry erase board

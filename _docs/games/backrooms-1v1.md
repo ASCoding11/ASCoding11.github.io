@@ -142,10 +142,15 @@ move, jump, shoot / place, aim (Shift and right click), the three guns, reload, 
 each), Edit (G), the arrow keys that look around when the mouse can't be locked, and pause (P; Esc is fixed).
 Clicking to watch the next teammate stays on the left mouse button, and the mouse wheel still switches guns. On
 touch screens it has a move stick, drag-to-look, Fire/Place, Jump, Aim, Reload, Edit and pause buttons, with the
-weapon and build slots as buttons along the top; while you watch, those give way to a Next button, and the lobby,
+weapon and build slots as buttons along the top (a thumb up to 26 px beside the stick counts); while you watch, those give way to a Next button, and the lobby,
 pause and results screens are plain buttons that fit a phone either way up. Each browser is trusted for its own
 health and hits, so it isn't cheat-proof. A test hook (`window.__br`) exists only when `navigator.webdriver` is set
 (its `findShift` moves the find-tag clock forward so a test need not wait a minute and a half).
+
+**Controllers** (`PAD`, through [controls.js](../site/controls.md)): RT shoots or places, LT aims while held (and cancels an edit), A jumps, X reloads
+(or resets an edit), LB wall, B floor, RB ramp (the same one again goes back to the gun), Y the gun you had, then the next one. D-pad up is Edit: held, the
+right stick sweeps the tiles, slower than normal looking, and letting go confirms. A or RT watches the next teammate when you are out. The
+hint line and the build slots show the names on the player's own controller. The mouse is never caught while a controller is in use.
 
 **The look is blocky on purpose:** box people, box guns and plain rooms. Owner decision, December 2026: a more
 detailed version (rounded suits, fitted-out rooms) was tried for a day and taken out again, so don't refine the
@@ -212,3 +217,7 @@ while an effect plays. During Turkey Week an outfit with its own hat hides the p
 **Spanish** (lang.js): its words are in `backrooms-1v1/es.js`, text it puts together (banners, lobby, help line,
 results) goes through `TX()`, HUD parts that change during play are `data-noi18n`, and only team and room keys go
 over the network, never words.
+
+**Phones held sideways (December 2026):** under 520 px tall the start screen is two columns, the title and name
+(`.m-head`, which is `display:contents` everywhere else) on the left and the ways into a match on the right, and the
+result is packed so Rematch and Menu fit. The pause and result screens sit above the gun slots.

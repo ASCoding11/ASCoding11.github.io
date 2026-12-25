@@ -34,9 +34,7 @@ yemen
 algeria
 tunisia
 oman
-
-[lure]
-# None: on a set this small the clever picks (Qatar, Oman, Yemen) sit where they really fall on the said list.
+Afghanistan
 
 [gem]
 # Cyprus is in Western Asia, off the coast of Syria and Lebanon; Sudan is North Africa on the UN's map; Bahrain is
@@ -44,8 +42,6 @@ oman
 cyprus
 sudan
 bahrain
-
-[deep]
 
 [add]
 # Other names people type: the old name of Iran, the spelling of Iraq used in most other languages, the formal
@@ -78,7 +74,7 @@ tunisia|tunisie
 kuwait|koweit|state of kuwait
 qatar|state of qatar
 yemen|republic of yemen
-
-[drop]
-
-[show]
+Afghanistan|afganistan|afghanastan|afganastan
+Somalia|somolia|somallia
+iraq|irac
+kuwait|kuwate|quwait

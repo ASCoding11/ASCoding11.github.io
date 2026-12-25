@@ -90,8 +90,6 @@ dr congo
 curacao
 israel
 
-[deep]
-
 [add]
 # ---- spellings only
 united states|the united states|the us|the usa|u s a|u s|united states of america
@@ -123,3 +121,12 @@ cape verde|cabo verde islands
 dr congo|zaire
 indonesia|dutch east indies
 germany|west germany
+england|uk|great britain|britain
+switzerland|swiss
+slovakia|slovekia
+chile|chilli
+uzbekistan|uzbekstan
+haiti|haity
+cape verde|cape verdi
+el salvador|el salvadore
+spain|espana

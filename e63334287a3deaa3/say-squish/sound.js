@@ -1,0 +1,58 @@
+/*
+ * Say Squish!: sound (window.SQSound). All of it is made here with Web Audio, no files. on(): call from a tap, or phones stay silent.
+ * play(name, v): v is how loud (your own bumps are louder than other people's). music(kind or '', hurry): a small oompah band; only one phone in a room
+ * plays it, or eight bands would be a beat apart.
+ */
+(function (G) {
+  'use strict';
+  var A = null, out = null, noise = null, mute = false, quiet = false, last = {}, buzz = true;
+  try { mute = localStorage.getItem('saysquish:mute') === '1'; } catch (e) {}
+  function on() {
+    if (A) { if (A.state !== 'running') A.resume().catch(function () {}); return; } var K = G.AudioContext || G.webkitAudioContext; if (!K) return;
+    try { A = new K(); } catch (e) { return; } var lim = A.createDynamicsCompressor(); lim.threshold.value = -14; lim.ratio.value = 6; out = A.createGain(); out.gain.value = mute ? 0 : 0.8; out.connect(lim); lim.connect(A.destination);
+    noise = A.createBuffer(1, A.sampleRate, A.sampleRate); var d = noise.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    document.addEventListener('visibilitychange', function () { if (document.hidden) A.suspend().catch(function () {}); else A.resume().catch(function () {}); });
+  }
+  function env(g, t, v, a, d) { g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d); }
+  function tone(type, f0, f1, v, d, at, a, to) { var t = A.currentTime + (at || 0), o = A.createOscillator(), g = A.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t); if (f1 && f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t + d); env(g, t, v, a || 0.005, d); o.connect(g); g.connect(to || out); o.start(t); o.stop(t + d + 0.1); return o; }
+  function hiss(type, f0, f1, q, v, d, at, a) { var t = A.currentTime + (at || 0), s = A.createBufferSource(), b = A.createBiquadFilter(), g = A.createGain(); s.buffer = noise; b.type = type; b.Q.value = q; b.frequency.setValueAtTime(f0, t); if (f1) b.frequency.exponentialRampToValueAtTime(f1, t + d); env(g, t, v, a || 0.003, d); s.connect(b); b.connect(g); g.connect(out); s.start(t, Math.random() * 0.4); s.stop(t + d + 0.1); }
+  function wob(o, rate, depth, d) { var l = A.createOscillator(), g = A.createGain(); l.frequency.value = rate; g.gain.value = depth; l.connect(g); g.connect(o.frequency); l.start(); l.stop(A.currentTime + d + 0.2); }
+  var BANK = {
+    hop: function (v, r) { tone('sine', 210 * r, 520 * r, 0.2 * v, 0.16); tone('triangle', 420 * r, 900 * r, 0.05 * v, 0.1); },
+    land: function (v, r) { tone('sine', 130 * r, 60, 0.22 * v, 0.1); hiss('lowpass', 700, 200, 1, 0.08 * v, 0.07); },
+    bonk: function (v, r) { tone('triangle', 640 * r, 300 * r, 0.3 * v, 0.09); tone('sine', 170 * r, 70, 0.4 * v, 0.16); hiss('bandpass', 1400, 500, 2, 0.12 * v, 0.05); },
+    bump: function (v, r) { tone('sine', 220 * r, 120 * r, 0.12 * v, 0.07); },
+    flat: function (v, r) { var o = tone('sawtooth', 330 * r, 80 * r, 0.09 * v, 0.34); wob(o, 27, 46, 0.34); hiss('bandpass', 500, 2600, 3, 0.4 * v, 0.2); hiss('lowpass', 900, 120, 6, 0.45 * v, 0.26, 0.05); tone('sine', 140, 52, 0.4 * v, 0.2); },
+    fell: function (v, r) { tone('sine', 110 * r, 45, 0.42 * v, 0.2, 0.12); hiss('lowpass', 500, 120, 1, 0.24 * v, 0.14, 0.12); },
+    off: function (v, r) { var o = tone('sawtooth', 620 * r, 150 * r, 0.075 * v, 0.62, 0, 0.04), p = tone('triangle', 625 * r, 150 * r, 0.16 * v, 0.62, 0, 0.04); wob(o, 8, 24, 0.7); wob(p, 8, 24, 0.7); tone('sine', 90, 40, 0.5 * v, 0.2, 0.68); hiss('lowpass', 800, 200, 1, 0.3 * v, 0.2, 0.68); },
+    board: function (v) { hiss('bandpass', 900, 500, 1.2, 0.5 * v, 0.06); hiss('lowpass', 600, 150, 1, 0.5 * v, 0.12, 0.14); tone('sine', 150, 70, 0.25 * v, 0.1, 0.14); },
+    phone: function (v, r) { tone('square', 880 * r, 880 * r, 0.05 * v, 0.06); tone('square', 1320 * r, 1320 * r, 0.05 * v, 0.09, 0.07); },
+    three: function (v) { tone('square', 660, 660, 0.07 * v, 0.09); tone('sine', 660, 660, 0.18 * v, 0.12); }, one: function (v) { tone('square', 990, 990, 0.07 * v, 0.16); tone('sine', 990, 990, 0.2 * v, 0.2); },
+    snap: function (v) { hiss('highpass', 2500, 0, 0.7, 0.5 * v, 0.022); hiss('bandpass', 1800, 900, 1, 0.5 * v, 0.045, 0.07); tone('sine', 5200, 9000, 0.025 * v, 0.5, 0.05, 0.05); hiss('highpass', 5000, 2500, 0.5, 0.16 * v, 0.3); },
+    order: function (v) { var o = tone('sine', 2100, 2300, 0.12 * v, 0.22); wob(o, 32, 160, 0.25); o = tone('sine', 2300, 2150, 0.12 * v, 0.3, 0.26); wob(o, 32, 160, 0.6); },
+    good: function (v) { [523, 659, 784].forEach(function (f, i) { tone('triangle', f, f, 0.16 * v, 0.2, i * 0.07); }); }, star: function (v) { [784, 988, 1175, 1568].forEach(function (f, i) { tone('triangle', f, f, 0.15 * v, 0.26, i * 0.065); tone('sine', f * 2, f * 2, 0.05 * v, 0.2, i * 0.065); }); },
+    bad: function (v) { var o = tone('sawtooth', 233, 185, 0.07 * v, 0.24); wob(o, 6, 6, 0.3); o = tone('sawtooth', 196, 131, 0.08 * v, 0.5, 0.25); wob(o, 6, 7, 0.9); },
+    tap: function (v) { tone('sine', 420, 620, 0.14 * v, 0.06); }, join: function (v) { tone('triangle', 494, 494, 0.14 * v, 0.1); tone('triangle', 740, 740, 0.14 * v, 0.18, 0.09); },
+    card: function (v) { hiss('bandpass', 1200, 3200, 0.8, 0.14 * v, 0.16, 0, 0.05); }, tick: function (v, r) { tone('square', 1200 * r, 1200 * r, 0.025 * v, 0.03); },
+    win: function (v) { [[392, 0], [523, 0.14], [659, 0.28], [784, 0.42], [659, 0.62], [784, 0.74]].forEach(function (n, i) { ['triangle', 'square'].forEach(function (w, k) { tone(w, n[0], n[0], (k ? 0.035 : 0.17) * v, i === 5 ? 0.7 : 0.16, n[1], 0.01); }); tone('triangle', n[0] / 2, n[0] / 2, 0.12 * v, 0.2, n[1]); }); crowd(v, 1.6); },
+    cheer: function (v) { crowd(v, 0.9); }
+  };
+  function crowd(v, d) { hiss('bandpass', 700, 1300, 0.8, 0.13 * v, d, 0.1, 0.25); hiss('bandpass', 1500, 2200, 1.4, 0.07 * v, d * 0.9, 0.2, 0.3); for (var i = 0; i < 9; i++) hiss('bandpass', 1200 + Math.random() * 900, 0, 2.5, 0.12 * v, 0.03, 0.15 + Math.random() * d); }
+  function play(n, v) { if (!A || mute || A.state !== 'running' || !BANK[n]) return; var t = A.currentTime, gap = n === 'bump' || n === 'land' ? 0.07 : 0.03; if (last[n] && t - last[n] < gap) return; last[n] = t; BANK[n](v == null ? 1 : v, 0.92 + Math.random() * 0.16); }
+  function shake(ms) { if (buzz && !mute && navigator.vibrate) try { navigator.vibrate(ms); } catch (e) {} }
+
+  // ------------------------------------------------------------------ the band: tuba on the beat, squeezebox off it, a whistled tune on top
+  var ROOT = { class: 0, hide: -3, orders: 2, selfie: 5, ice: 3, moon: -5, menu: 0 }, CH = [0, 0, 5, 7, 0, 9, 2, 7], TUNE = [[7, 9, 12, null, 9, 7], [4, null, 7, 4, 2, 0], [9, 12, 14, 12, 9, null], [11, null, 7, 11, 14, null], [12, null, 12, 9, 7, 4], [9, 9, null, 12, 16, null], [14, 12, 9, 6, 9, null], [11, 9, 7, null, null, null]], band = { k: '', t: 0, n: 0, g: null, fast: false, id: 0 };
+  function hz(n) { return 261.6 * Math.pow(2, n / 12); }
+  function bar() {
+    if (!A || !band.k || A.state !== 'running') return; if (band.t < A.currentTime) band.t = A.currentTime + 0.05;
+    while (band.t < A.currentTime + 0.35) {
+      var beat = band.n % 4, b = Math.floor(band.n / 4) % 8, r = (ROOT[band.k] || 0) + CH[b], minor = CH[b] === 9 || CH[b] === 2, at = band.t - A.currentTime, len = 60 / (band.fast ? 184 : 138) , sad = band.k === 'hide' || band.k === 'moon';
+      if (beat % 2 === 0) { var f = hz(r - 24 + (beat ? 7 : 0)); tone('triangle', f * 1.03, f, 0.3, 0.2, at, 0.012, band.g); tone('square', f, f, 0.03, 0.13, at, 0.012, band.g); } else [0, minor || sad ? 3 : 4, 7].forEach(function (q) { tone('square', hz(r - 12 + q), hz(r - 12 + q), 0.022, 0.07, at, 0.008, band.g); });
+      if (band.k !== 'menu' || b > 3) for (var i = 0; i < 2; i++) { var m = TUNE[b][(beat * 2 + i) % 8]; if (beat < 3 && m != null && (band.n >> 5) % 2 === 0) tone('sine', hz((ROOT[band.k] || 0) + m + 12), hz((ROOT[band.k] || 0) + m + 12), 0.045, 0.15, at + i * len / 2, 0.015, band.g); }
+      band.t += len; band.n++;
+    }
+  }
+  function music(k, fast) { band.fast = !!fast; k = quiet ? '' : k || ''; if (k === band.k || !A) return; band.k = k; if (band.g) { var g = band.g; g.gain.setTargetAtTime(0, A.currentTime, 0.06); setTimeout(function () { g.disconnect(); }, 600); band.g = null; } if (!k) { clearInterval(band.id); band.id = 0; return; } band.g = A.createGain(); band.g.gain.value = 0.55; band.g.connect(out); band.t = 0; band.n = 0; if (!band.id) band.id = setInterval(bar, 90); }
+  G.SQSound = { on: on, play: play, shake: shake, music: music, names: Object.keys(BANK), get muted() { return mute; }, set muted(v) { mute = !!v; try { localStorage.setItem('saysquish:mute', mute ? '1' : '0'); } catch (e) {} if (out) out.gain.value = mute ? 0 : 0.8; }, get quiet() { return quiet; }, set quiet(v) { quiet = !!v; if (quiet) music(''); }, get state() { return A ? A.state : 'off'; }, get ctx() { return A; } };
+})(window);

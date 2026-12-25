@@ -39,6 +39,14 @@ lines or music. Nobody is killed: people are knocked out cold. No swearing or se
 - **Rules worth keeping:** going down is never the end, you always get back up near the fight; on foot, light is what
   gives you away; every blow of a boss shows itself first; whatever a scene sets must also hold when the player skips
   it; every new effect has to be looked at on Low too, which draws without the HDR steps; Ctrl is never a control.
+- **On a phone** a button is only there while its move is allowed (`P.can`, `js/touch.js`): whoever switches every move
+  off and then asks for one has to allow that one, or there is nothing to press (`tests/thumbs.js`). What is drawn on
+  the glass's left edge steps aside for a notch (`SR.Hud.notch`). On Low a blow and a hull nearly gone show as a red
+  edge (`#hurt`), as there is no last pass to do it. Leaving the page pauses; when the phone has taken the graphics
+  away, `R.watchLoss` paints again what only the card had (the reflections), reads the stone and wood of the world again
+  (`SR.Mat.again`: those pictures are thrown out of memory once they are on the card) and `SR.Menu.lost` offers Reload
+  if the graphics don't come back. Another graphics quality chosen during a chapter waits for the title (`R.stale`): the page starts
+  again for it, which used to throw away everything since the last save point.
 - **Words:** voices are computer-made and in English only; Spanish has subtitles, menus and tips. After changing a
   line in `lines.js`, change `es.js`, run `python3 tools/es-check.py`, and make its voice again with
   `tools/audio/voices.py`.
@@ -50,5 +58,6 @@ lines or music. Nobody is killed: people are knocked out cold. No swearing or se
 - **Tests** (`tests/README.md`): `tests/whole.js` plays the whole story from title to last end card by itself, on a
   phone's screen too; `tests/masher.js` presses anything at any time to find what stops it. Measured at Medium over
   all five chapters: mostly about 50 draw calls and 250,000 triangles a frame, at most 144 (holding the lift) and
-  448,000 (chapter 4's square). Not yet checked on a real graphics card, on loudspeakers, on a real phone, or in
+  448,000 (chapter 4's square). On a phone, Low draws about 620,000 dots with smoothed edges, and `../autores.js`
+  takes from that where the phone is too slow. Not yet checked on a real graphics card, on loudspeakers, on a real phone, or in
   Safari or Firefox.

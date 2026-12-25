@@ -35,6 +35,28 @@ Car
 Truck
 Jet ski
 --- 30
+Van
+Taxi
+Jeep
+SUV
+FBI van
+Tank
+Police boat
+Paramedic car
+Humvee
+Rescue truck
+State trooper car
+Roadside assistance truck
+Emergency vehicle
+Utility truck
+Inflatable boat
+Submarine
+Red Cross truck
+Search and rescue truck
+Search and rescue helicopter
+Pickup truck
+Horse
+Police SUV
 
 [lure]
 Hook and ladder
@@ -95,7 +117,7 @@ C 17
 Hospital ship
 Usns mercy
 Usns comfort
-Rnli lifeboat
+Rnli lifeboat|rnli
 All weather lifeboat
 Inshore lifeboat
 Rescue boat
@@ -117,7 +139,6 @@ Decon trailer
 Cbrn vehicle
 Field kitchen|mobile kitchen
 Canteen truck
-Emergency response vehicle
 Fema trailer
 Mobile shower trailer
 Water purification truck
@@ -125,7 +146,6 @@ Supply truck
 Relief truck
 Cargo plane
 Evacuation bus
-Highway assistance truck
 Freeway service patrol
 Road ranger
 Aaa truck
@@ -137,7 +157,7 @@ Traffic control truck
 Arrow board truck
 Piste basher
 Mountain rescue land rover
-Land rover defender
+Land rover defender|land rover
 Ski doo
 Argo atv
 Hagglunds|bv206
@@ -146,7 +166,7 @@ Coast guard response boat
 Flying boat
 Air sea rescue plane
 Catalina flying boat
-Flying doctor plane|royal flying doctor service
+Flying doctor plane|royal flying doctor service|flying doctors|flying doctor
 Flying eye hospital
 Field hospital
 Mash unit
@@ -154,7 +174,6 @@ Mobile surgical unit
 Paddy wagon
 Police cruiser|cop car
 Squad car
-Patrol car
 Crown victoria|police interceptor
 Police lamborghini
 Dubai police supercar
@@ -174,7 +193,6 @@ Ratchet
 Jupiter fire engine
 Robocar poli
 Roy the fire truck
-Rescue bots
 Mobile crane
 Fire department crane
 Firefighting drone
@@ -185,7 +203,6 @@ Lifeguard drone
 Rescue robot
 Thermite robot
 Colossus robot
-Incident command vehicle
 Battalion chief truck
 Fire marshal car
 Fire investigation van
@@ -206,7 +223,6 @@ Snorkel truck
 Telesquirt
 Bronto skylift
 Rescue squad
-Mounted police
 Tuk tuk ambulance
 Ambulance rickshaw
 Snowmobile ambulance
@@ -234,7 +250,6 @@ Air cascade truck
 Breathing air truck
 Light tower truck
 Generator trailer
-Mobile command bus
 Sheriff helicopter
 Sheriff boat
 Game warden truck
@@ -244,7 +259,7 @@ Lifeguard tower truck
 Beach patrol truck
 Ski patrol atv
 Snowcat ambulance
-Emergency doctor car
+Emergency doctor car|doctors car|doctor car|doctor
 Mountie car|rcmp car
 Volunteer ambulance
 Hatzalah ambulance
@@ -252,7 +267,6 @@ Fire ambulance
 Learjet air ambulance
 Medical helicopter
 Medical jet
-Medical evacuation plane
 Rescue helicopter
 Coastguard helicopter
 Navy rescue helicopter
@@ -266,7 +280,7 @@ Tracked ambulance
 Mobile emergency room
 Trauma bus
 Disaster response truck
-Search and rescue truck
+Search and rescue truck|search and rescue|search and rescue vehicle|search and rescue team
 Rescue atv
 Rescue utv
 Rescue snowmobile
@@ -275,6 +289,106 @@ Hoist helicopter
 Search helicopter
 Spotter plane
 Surveillance plane
-Rescue train
+Rescue train|emergency train
 Breakdown train
 Rail crane
+Van|minivan
+Taxi|uber|cab
+Jeep
+SUV|4x4|four by four|off roader
+Tractor
+FBI van|fbi car|fbi truck|fbi
+Blood bike
+Navy ship|aircraft carrier|warship|navy
+Fire truck|fire|engine|fire brigade|fire department|fire van|fire lorry|fireman truck|firefighter truck|fire car|firefighters
+Ambulance|ambulance car|ambulance van|st john ambulance|ambulace|ambulans|ambalance|hospital van
+Police car|police|cops|cop|cruiser|panda car|patrol car|cop cruiser|police vehicle|police automobile|squad
+Tow truck|tow|breakdown van|breakdown lorry
+SWAT truck|swat|swat team truck|swat vehicle
+Undercover cop car|unmarked police car|unmarked car|undercover police car
+Life flight|air ambulance helicopter|ambulance helicopter|helicopter ambulance|medivac|life flight helicopter|care flight|lifeflight
+Motorcycle|motorbike
+Police bike|bicycle|bike|cop bike
+Sheriff car|sheriff|sheriff truck
+Lifeboat|life saving boat
+Army truck|military truck|military vehicle|army vehicle|army
+Firefighting plane|water plane|fire fighting plane|water dropping plane
+Fire helicopter|water helicopter
+Police van|riot van|cop van
+Bomb squad truck|bomb disposal|bomb disposal truck|bomb squad|bomb squad van
+Mobile command center|mobile command bus|command vehicle|incident command vehicle
+Tanker truck|tanker|fire tanker|water truck tanker
+Pumper truck|pump truck
+Paramedic car|paramedic|paramedics|medic|emt|ems|emt truck|first responder|first responders|paramedic truck
+ATV|quad|quad bike
+Humvee|hummer
+Inflatable boat|dinghy|rubber boat|rubber dinghy
+Excavator|digger|jcb
+Utility truck|power truck|electric company truck|gas truck|cherry picker|electric truck|power company|gas company truck|electrician van
+Roadside assistance truck|highway assistance truck|aaa|roadside assistance|triple a|aa van|rac van|aaa tow truck
+Harbor patrol boat|harbour patrol|harbor patrol
+State trooper car|state trooper|state police car
+Riot truck|riot vehicle
+Red Cross truck|red cross
+FEMA truck|fema
+Bloodmobile|blood bus|blood van|blood donation bus
+Mountain rescue vehicle|mountain rescue
+Rescue truck|rescue vehicle|rescue van|rescue car
+National Guard truck|national guard
+Snowcat|sno cat|snow cat
+Chinook helicopter|chinook
+Salt truck|gritter|salt spreader
+Animal control truck|animal control
+Vet truck|vet|vet van
+Stretcher|gurney
+Flatbed tow truck|flatbed|flatbed truck
+Lifeguard truck|lifeguard|baywatch truck
+Paramedic motorcycle|motorcycle ambulance|ambulance motorcycle|motorbike ambulance
+Bike ambulance|ambulance bicycle|bicycle ambulance
+Aerial ladder truck|aerial ladder
+Wildland fire truck|wildfire truck|forest fire truck
+Ski patrol snowmobile|ski patrol
+Police horse|mounted police
+Medical plane|medical evacuation plane|hospital plane
+Police boat|police launch
+Fire ATV|fire quad
+Rescue submarine|submarine
+Security car|security guard|security|security truck
+Prison van|police transport van
+Generator truck|power generator truck
+Mobile hospital|hospital truck|hospital bus
+Emergency vehicle|emergency car|emergency response vehicle|emergency truck
+Animal rescue van|animal rescue
+Water truck|water lorry
+Ecto-1|ghostbusters car|ghostbusters
+Batmobile|batman car
+Fire motorcycle|fire motorbike
+Police ATV|police quad
+Bike ambulance|ambulance bike
+Snowplow|snow plow truck
+Helicopter|chopper
+
+[drop]
+unmarked police car
+ambulance bicycle
+ambulance bike
+ambulance car
+ambulance van
+ambulance helicopter
+helicopter ambulance
+ambulance motorcycle
+air ambulance helicopter
+fire quad
+forest fire truck
+fire tanker
+rescue ambulance
+rescue van
+police quad
+police launch
+bomb disposal truck
+bomb squad van
+Crash truck|attenuator truck
+command vehicle
+paramedic truck
+snow plow truck
+emergency train

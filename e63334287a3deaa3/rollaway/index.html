@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/e63334287a3deaa3/earlytap.js"></script> <!-- taps on the menu count while the game loads (see README) -->
 <script src="/e63334287a3deaa3/lang.js"></script>
 <script src="es.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -149,7 +150,7 @@ body.touch .kbonly,body:not(.touch) .tconly{display:none!important}
 .haz{display:flex;gap:8px;justify-content:center;margin:12px 0 2px;flex-wrap:wrap}
 .haz figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:13px;font-weight:700;color:var(--tx-2);width:56px;text-align:center;line-height:1.05}
 .haz svg{width:38px;height:38px}
-@media (max-height:430px){.card{padding:12px 16px}.bignum{font-size:36px;margin-top:6px}.facts{margin-top:8px}.stack{margin-top:8px;flex-direction:row}.stack .btn{flex:1}#over .card{width:min(520px,100%)}}
+@media (max-height:430px){.card{padding:12px 16px}.bignum{font-size:36px;margin-top:6px}.facts{margin-top:8px}.stack{margin-top:8px;flex-direction:row}.stack .btn{flex:1}#over .card{width:min(520px,100%)}#pause .card{width:min(600px,100%)}#pause .stack{flex-wrap:wrap}}
 @media (max-height:430px){#how .card{width:min(700px,100%)}#how ol{font-size:14.5px;line-height:1.25;margin-top:6px}#how ol li{margin-bottom:2px}.haz{margin:6px 0 0}.haz figure{width:52px}.haz svg{width:26px;height:26px}#how .stack{margin-top:8px}}
 @media (max-width:420px){.card{padding:15px 14px}}
 @media (prefers-reduced-motion:reduce){#multi.pop b,#pops div{animation-duration:.01s}#banner,#hint{transition:none}}
@@ -228,7 +229,7 @@ body.touch .kbonly,body:not(.touch) .tconly{display:none!important}
       <div class="setting"><span>Volume</span><input id="vMaster" type="range" min="0" max="1" step="0.05" aria-label="Volume"></div>
       <div class="setting"><span>Music</span><input id="vMusic" type="range" min="0" max="1" step="0.05" aria-label="Music volume"></div>
       <div class="setting"><span>Effects</span><input id="vSfx" type="range" min="0" max="1" step="0.05" aria-label="Effects volume"></div>
-      <label class="setting"><span>Mute (M)</span><input id="mute" type="checkbox"></label>
+      <label class="setting"><span class="kbonly">Mute (M)</span><span class="tconly">Mute</span><input id="mute" type="checkbox"></label>
       <div class="row" style="margin-top:14px"><button class="btn sm kbonly" id="keysBtn" type="button">Controls</button><div data-lang-toggle></div></div>
       <div class="stack"><button class="btn gold" id="setDone" type="button">Done</button></div>
     </div>
@@ -265,7 +266,7 @@ body.touch .kbonly,body:not(.touch) .tconly{display:none!important}
   </section>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
 <script src="../autores.js"></script>
 <script src="skyway.js"></script>
 <script src="city.js"></script>

@@ -27,7 +27,7 @@
   // `also` is one more box to miss: they keep off the yellow marker (WP.keep.pin), which is placed first.
   var PANELS = ['.goal', '.chips3', '#plate', '#mini', '#mini span', '#shutsIn'], boxes = [], button = null, read = -1e9, AIR = 6;
   WP.keep = function (q, l, t, r, b, slide, also) {
-    var all, now = performance.now(), i, n, p, dx, dy; if (now - read > 250 || now < read) { read = now; boxes = PANELS.concat(innerHeight > 520 ? '#toast.on' : []).map(function (s) { var e = document.querySelector(s); return e && e.getBoundingClientRect(); }).filter(function (k) { return k && k.width; }); button = document.body.classList.contains('touch') && document.getElementById('doBtn').getBoundingClientRect(); }
+    var all, now = performance.now(), i, n, p, dx, dy; if (now - read > 250 || now < read) { read = now; boxes = PANELS.concat(innerHeight > 520 || innerHeight > innerWidth ? '#toast.on' : []).map(function (s) { var e = document.querySelector(s); return e && e.getBoundingClientRect(); }).filter(function (k) { return k && k.width; }); button = document.body.classList.contains('touch') && document.getElementById('doBtn').getBoundingClientRect(); }
     all = also ? boxes.concat(also) : boxes;
     for (n = 0; n < 9; n++) {
       for (i = 0; i < all.length; i++) { p = all[i]; if (q.x + r > p.left - AIR + 1 && q.x - l < p.right + AIR - 1 && q.y + b > p.top - AIR + 1 && q.y - t < p.bottom + AIR - 1) break; } if (i === all.length) break;
@@ -65,7 +65,7 @@
       // the marker: over it, or at the edge of the screen on its side
       dx = goal.at[0] - pos.x; dz = goal.at[2] - pos.z; show = dx * dx + dz * dz > 5; if (show !== on) { on = show; pin.classList.toggle('on', on); WP.keep.pin = null; } if (!on) return;
       V.set(goal.at[0], goal.at[1], goal.at[2]).applyMatrix4(o.camera.matrixWorldInverse); off = V.z > -0.2; V.applyMatrix4(o.camera.projectionMatrix); x = V.x; y = -V.y; if (off) { x = -x; y = 0.2; }
-      k = 1 - 84 / o.view.w; off = off || Math.abs(x) > k; if (off) { a = Math.max(Math.abs(x) / k, 1e-6); x /= a; y = clamp(y / a, o.view.h < 521 ? 0 : -0.3, 0.3); } y = clamp(y, -0.66, 0.7); k = (1 - x) * o.view.w / 2 < 110; if (k !== flip) { flip = k; pin.classList.toggle('flip', k); }      // no room for the distance on its right
+      k = 1 - (84 + 2 * (o.view.in || 0)) / o.view.w; off = off || Math.abs(x) > k; if (off) { a = Math.max(Math.abs(x) / k, 1e-6); x /= a; y = clamp(y / a, o.view.h < 521 && o.view.w > o.view.h ? 0 : -0.3, 0.3); } y = clamp(y, -0.66, 0.7); k = (1 - x) * o.view.w / 2 < 110; if (k !== flip) { flip = k; pin.classList.toggle('flip', k); }      // no room for the distance on its right
       spot.x = (x + 1) * o.view.w / 2; spot.y = (y + 1) * o.view.h / 2; if (off) WP.keep(spot, 36, 36, 36, 58); else WP.keep(spot, k ? 92 : 24, 60, k ? 24 : 92, 0, true);
       WP.keep.pin = off ? { left: spot.x - 36, right: spot.x + 36, top: spot.y - 30, bottom: spot.y + 58 } : { left: spot.x - (k ? 92 : 24), right: spot.x + (k ? 24 : 92), top: spot.y - 60, bottom: spot.y };
       pin.style.transform = 'translate(' + spot.x.toFixed(1) + 'px,' + spot.y.toFixed(1) + 'px)'; if (off !== side) { side = off; pin.classList.toggle('off', off); } if (off) pin.style.setProperty('--turn', x > 0 ? '-90deg' : '90deg');

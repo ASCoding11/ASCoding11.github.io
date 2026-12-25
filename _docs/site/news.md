@@ -38,10 +38,15 @@ the fonts or the language change. Each game always gets the same two colours (`P
 cover uses the entry's own `img` instead when it isn't a phone thumbnail (a teaser's poster), the phone thumbnail
 when a `preview.jpg` is missing, and a `NEWS_ART` drawing when there's no picture at all. The phone page and the
 home page's copy load the same `preview.jpg` files as the Back Room page's cards (the first two covers at once, the
-rest when scrolled to).
+rest when scrolled to); phones and ordinary screens get the smaller `preview-1280.webp` copy (see faster-opens.md).
 
 **In brief**, always the last slide: the newest `BRIEFS` (8) entries that aren't any cover's story, as a newspaper
 column on newsprint, as many lines as fit whole, each opening its own story, and Every update (the full list).
+
+**Finding each entry's game** goes through hundreds of entries, so the page's cards and tiles are listed once
+(`cardsNow()`) and each name is looked up in that list, until the rack is up. `BackRoomNews.entries[i].art` is worked
+out when read. `fit()` measures In brief's lines in one go before hiding any. All three are there to keep the page from
+freezing on phones: don't measure and change the page in turns, or search it once per entry.
 
 **The story:** a cover or a brief opens in a dialog over the page (full screen on a phone, with the picture on top):
 the picture, the same kicker and headline (under a cover line, the entry's plain title as a subhead, Smarter monster

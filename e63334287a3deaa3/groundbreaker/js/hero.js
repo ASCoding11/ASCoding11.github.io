@@ -20,7 +20,7 @@
     o = o || {}; var actor = GB.Chars.spawn('ines', {}); actor.isPlayer = true; actor.noHabits = true; GB.R.scene.add(actor.root); actor.fists = { l: 0, r: 0 };
     var P = { kind: 'ines', actor: actor, pos: new V3(), pp: new V3(), vel: new V3(), cpos: new V3(), c: null, v: new V3(), dir: new V3(0, 0, 1), spd: 0, mode: 'ground', yaw: 0, hp: H.hp, hpMax: H.hp, hitR: .55, radius: H.radius, bank: 0, fast: 0, height: 0, dead: false, frozen: false, safe: 0, lagK: .022, mid: HIP,
       can: Object.assign({}, o.can || ALL), skill: o.skill == null ? 1 : o.skill, str: 1, tear: o.tear || 0, hurtMark: 0, rises: 0, risesLeft: 4, held: null, riseK: 0, clapT: 0, dodgeT: 0, hurtT: 9, combo: 0, broken: 0 }; P.c = P.cpos;
-    var S = P.S = { coil: -1, atk: null, hay: -1, fireT: 0, lift: 0, stun: 0, dash: 0, dashD: new V3(), dashS: 0, chase: null, chaseT: 0, hard: 0, soft: 9, turn: 0, boomed: false, furrow: 0, bob: Math.random() * 9, slamV: 0, launchT: 0, fallT: 0, last: null, lastT: 9, chain: 0, combT: 9, buf: 0, wob: Math.random() * 9, throwT: 9, upT: 9, air: 0 };
+    var S = P.S = { coil: -1, atk: null, hay: -1, fireT: 0, lift: 0, stun: 0, dash: 0, dashD: new V3(), dashS: 0, chase: null, chaseT: 0, hard: 0, soft: 9, turn: 0, boomed: false, furrow: 0, bob: Math.random() * 9, slamV: 0, launchT: 0, fallT: 0, last: null, lastT: 9, chain: 0, combT: 9, buf: 0, jumpB: 0, dodgeB: 0, wob: Math.random() * 9, throwT: 9, upT: 9, air: 0 };
     var acc = new V3(), pv = new V3(), sx = { x: 0, v: 0 }, sz = { x: 0, v: 0 }, sb = { x: 0, v: 0 }, flyK = 0, boostK = 0, brakeK = 0, riseK = 0, bodyYaw = 0, rollA = 0, knockA = 0, tilt = new Q4(), PO = GB.Poses.P, AN = GB.Anim;
     var hands = actor.handAt = { l: { p: new V3(), w: 0, q: new Q4(), qw: 0, pole: new V3() }, r: { p: new V3(), w: 0, q: new Q4(), qw: 0, pole: new V3() } };
 
@@ -54,8 +54,8 @@
     }
     function touchdown(into) {
       var p = P.pos, g = W.floor(p.x, p.y + .7, p.z, fl), was = P.mode; if (g.water) { F.splash(p.x, g.y, p.z, M.clamp(into / 14, .5, 4)); P.vel.y = Math.max(P.vel.y, 3); return; } var slam = was === 'drop' && P.can.slam && into > 32; setMode('ground'); p.y = g.y; S.soft = 0; P.vel.y = 0;
-      if (into < 13) { P.vel.multiplyScalar(.55); F.puff(p.x, p.y + .05, p.z, 3, { s0: .3, s1: 1.2, speed: 1.6 }); A().play('landS'); Cam.kick(-.02); return; }
-      var k = M.sat((into - 12) / 60); P.vel.multiplyScalar(slam ? 0 : .3); S.hard = slam ? .62 : .34 + .3 * k; S.hardP = slam ? 'slamDown' : 'land3'; C.impact(v1.copy(p), 0, 1, 0, slam ? .4 + .6 * k : k * .8); Cam.kick(-.10, 0, .02); Cam.shake(.3 + .5 * k); GB.haptic('land'); GB.hitstop(slam ? .09 : .03);
+      if (into < 17) { P.vel.multiplyScalar(.7); F.puff(p.x, p.y + .05, p.z, 3, { s0: .3, s1: 1.2, speed: 1.6 }); A().play('landS'); Cam.kick(-.02); return; }
+      var k = M.sat((into - 12) / 60); P.vel.multiplyScalar(slam ? 0 : .3); S.hard = slam ? .62 : .22 + .3 * k; S.hardP = slam ? 'slamDown' : 'land3'; C.impact(v1.copy(p), 0, 1, 0, slam ? .4 + .6 * k : k * .8); Cam.kick(-.10, 0, .02); Cam.shake(.3 + .5 * k); GB.haptic('land'); GB.hitstop(slam ? .09 : .03);
       if (slam) { var r = H.slamR * (.65 + .6 * k); C.blast(v1.copy(p).setY(p.y + .5), r, H.slam * P.str * (.6 + .6 * k), { kind: 'slam', force: 34 + 26 * k }); B.shove(p, r + 4, .6 + .5 * k); GB.City.hit(v1.copy(p).setY(p.y + 1), 2 + 3.5 * k, null, { speed: 12 }); A().play('slam'); Cam.punch(9); } else if (k > .5) { B.shove(p, 8, .5); if (g.box && g.box.bld) GB.City.hit(v1.copy(p).setY(p.y - 1), 2.2, null, { speed: 8 }); }
       GB.emit('landed', into, slam);
     }
@@ -70,9 +70,9 @@
       if (P.hurtT > H.regenDelay && P.mode !== 'down') P.hp = Math.min(P.hpMax, P.hp + H.regen * dt);
       if (P.mode === 'down') { stepDown(dt); P.v.copy(P.pos).sub(P.pp).divideScalar(dt); return; }
       if (S.stun > 0) { stepStun(dt); P.v.copy(P.pos).sub(P.pp).divideScalar(dt); return; }
-      C.sight(P); fight(dt, on, hit);
+      C.sight(P); fight(dt, on, hit); var hj = hit('jump'), hd = hit('dodge'); var kd = S.hard > .2 ? 0 : dt; S.jumpB = hj && (P.mode === 'ground' || P.mode === 'leap') ? .3 : S.jumpB - kd; S.dodgeB = hd ? .25 : S.dodgeB - kd;   // pressed a moment too early (still landing, a blow not finished): kept until it can be done
       // ---- a dodge: to the side you are pushing, or back
-      if (hit('dodge') && P.can.dodge && P.dodgeT <= 0 && !S.chase && S.hard < .25) { P.dodgeT = H.dodgeCool; S.dash = H.dodgeT; S.dashD.copy(wl > .1 ? wish : v0.copy(Cam.fwd).setY(0).negate()).normalize(); S.dashS = Math.abs(mx) > .4 ? Math.sign(mx) : 0; P.safe = Math.max(P.safe, H.dodgeT * .8); S.hay = -1; S.atk = null; if (P.mode === 'fly') P.vel.addScaledVector(S.dashD, 20); if (P.mode === 'drop') setMode('air'); A().play('whoosh', { vol: .7 }); GB.emit('dodge'); if (P.grounded()) { F.puff(P.pos.x, P.pos.y + .1, P.pos.z, 4, { s0: .3, s1: 1.5, speed: 2 }); actor.move('dodge', { speed: 1.1 }); } }
+      if (S.dodgeB > 0 && P.can.dodge && P.dodgeT <= 0 && !S.chase && S.hard < .25) { S.dodgeB = 0; P.dodgeT = H.dodgeCool; S.dash = H.dodgeT; S.dashD.copy(wl > .1 ? wish : v0.copy(Cam.fwd).setY(0).negate()).normalize(); S.dashS = Math.abs(mx) > .4 ? Math.sign(mx) : 0; P.safe = Math.max(P.safe, H.dodgeT * .8); S.hay = -1; S.atk = null; if (P.mode === 'fly') P.vel.addScaledVector(S.dashD, 20); if (P.mode === 'drop') setMode('air'); A().play('whoosh', { vol: .7 }); GB.emit('dodge'); if (P.grounded()) { F.puff(P.pos.x, P.pos.y + .1, P.pos.z, 4, { s0: .3, s1: 1.5, speed: 2 }); actor.move('dodge', { speed: 1.1 }); } }
       if (S.dash > 0 && P.mode !== 'fly') { S.dash -= dt; var dk = H.dodge * (.3 + .7 * M.smooth(S.dash / H.dodgeT * 1.5)); P.vel.x = S.dashD.x * dk; P.vel.z = S.dashD.z * dk; if (P.grounded()) { W.move(P.pos, P.vel.x * dt, P.vel.z * dt, .34, 1.7); stick(dt); } else { P.vel.y = M.damp(P.vel.y, 0, 6, dt); go(dt); } fin(dt); return; } S.dash = Math.max(0, S.dash - dt);
       if (S.chase) { stepChase(dt); fin(dt); return; }
       if (S.atk && S.atk.go) { stepLunge(dt); fin(dt); return; }
@@ -81,7 +81,7 @@
         var busy = S.hard > 0 || S.atk, top = on('sprint') && !P.can.fly ? FT.sprint : FT.run; if (P.slow) top = Math.min(top, P.slow); if (P.held) top *= .8; if (S.coil >= 0 || S.hay >= 0) top = 1.2; if (busy) top = 0; v0.copy(wish).multiplyScalar(top); v0.x -= P.vel.x; v0.z -= P.vel.z; v0.y = 0; var ac = (wl > .05 && !busy ? FT.accel : FT.decel) * dt, dl = v0.length(); if (dl > ac) v0.multiplyScalar(ac / dl); P.vel.x += v0.x; P.vel.z += v0.z; P.vel.y = 0;
         if (S.hard < .2) {
           // Space: a tap is a jump. Held, she goes down on her heels and the road starts to go
-          if (on('jump') && S.coil < 0 && !S.atk && (hit('jump') || S.coilWait)) { S.coil = 0; S.coilWait = false; }
+          if (S.jumpB > 0 && S.coil < 0 && !S.atk) { S.coil = 0; S.jumpB = 0; }
           if (S.coil >= 0) { var was = S.coil; S.coil = Math.min(H.leapT, S.coil + dt); if (P.can.leap && was < .2 && S.coil >= .2) A().play('coil'); if (P.can.leap && S.coil > .25 && Math.random() < dt * 22) { var a = Math.random() * 6.28, r = .5 + S.coil; F.puff(P.pos.x + Math.cos(a) * r, P.pos.y + .1, P.pos.z + Math.sin(a) * r, 1, { s0: .2, s1: .9, speed: .8 }); B.chunk(P.pos.x + Math.cos(a) * r, P.pos.y + .1, P.pos.z + Math.sin(a) * r, 0, 2 + 3 * S.coil, 0, [.33, .32, .4], .12 + .15 * S.coil); Cam.shake(.02 + .03 * S.coil); } if (!on('jump')) { leap(M.sat((S.coil - .16) / (H.leapT - .16)), my); S.coil = -1; } }
           else if (P.can.fly && (on('sprint')) && !S.atk && S.hay < 0) { S.launchT += dt; if (S.launchT > .09) { S.launchT = 0; P.vel.set(P.vel.x * 1.4, 15, P.vel.z * 1.4); setMode('fly'); P.spd = 24; P.dir.copy(Cam.fwd); if (P.dir.y < .25) { P.dir.y = .25; P.dir.normalize(); } S.lift = .45; P.pos.y += .15; crack(.22); } } else S.launchT = 0;
         } else S.coil = -1;
@@ -89,15 +89,15 @@
       }
       S.coil = -1;
       // ---- thrown up, no way yet of staying there
-      if (P.mode === 'leap') { P.vel.y -= H_G * dt; v0.copy(wish).multiplyScalar(14); P.vel.x += (v0.x - P.vel.x) * (1 - Math.exp(-dt * (wl > .1 ? .7 : .12))); P.vel.z += (v0.z - P.vel.z) * (1 - Math.exp(-dt * (wl > .1 ? .7 : .12))); if (P.can.fly && (on('sprint') || hit('jump'))) setMode('air'); land(go(dt), dt); fin(dt); return; }
+      if (P.mode === 'leap') { P.vel.y -= H_G * dt; v0.copy(wish).multiplyScalar(14); P.vel.x += (v0.x - P.vel.x) * (1 - Math.exp(-dt * (wl > .1 ? .7 : .12))); P.vel.z += (v0.z - P.vel.z) * (1 - Math.exp(-dt * (wl > .1 ? .7 : .12))); if (P.can.fly && (on('sprint') || hj)) { setMode('air'); S.jumpB = 0; } land(go(dt), dt); fin(dt); return; }
       // ---- C: she falls. That is all, and it is plenty
       if (P.mode !== 'fly' && on('crouch') && P.can.fly && S.lift <= 0) setMode('drop'); else if (P.mode === 'drop' && !on('crouch')) setMode('air');
       if (P.mode === 'drop') { P.vel.y = Math.max(-H.sink * 9, P.vel.y - 74 * dt); P.vel.x *= 1 - 1.2 * dt; P.vel.z *= 1 - 1.2 * dt; v0.copy(wish).multiplyScalar(16 * dt); P.vel.add(v0); land(go(dt, 1.6), dt); fin(dt); return; }
       if (P.mode === 'air' && on('sprint') && P.can.fly && S.hay < 0 && !S.atk) { setMode('fly'); if (P.spd < 26) { P.spd = 26; P.dir.copy(Cam.fwd); } crack(.12); A().play('push'); }
-      if (P.mode === 'fly' && !on('sprint')) setMode('air');
+      if (P.mode === 'fly' && !on('sprint')) { if (P.spd > 40) { var bk = M.sat((P.spd - 30) / 90); F.ring(P.cpos.x, P.cpos.y, P.cpos.z, 1, 5 + 9 * bk, .3, [1, 1, 1.05], { n: P.dir, a: .55 }); Cam.shake(.08 + .2 * bk); Cam.punch(-3 - 4 * bk); A().play('whoosh', { vol: .5 + .4 * bk, rate: .7 }); GB.haptic('hit', .5 + bk); } setMode('air'); }
       if (P.mode === 'fly') stepFly(dt, mx, my, on); else {
-        P.spd = P.vel.length(); var sp = Math.hypot(P.vel.x, P.vel.z), hv = P.held ? H.hover * .7 : S.hay >= 0 ? 4 : H.hover, up = on('jump') ? H.rise : 0; if (S.lift > 0) up = Math.max(up, 4); v0.copy(wish).multiplyScalar(hv); v0.x -= P.vel.x; v0.z -= P.vel.z; v0.y = 0; v0.multiplyScalar(1 - Math.exp(-dt * (sp > hv * 1.2 ? H.stop : wl > .05 ? H.hoverK * 1.4 : H.hoverK))); P.vel.x += v0.x; P.vel.z += v0.z;
-        P.vel.y = M.damp(P.vel.y, up + (up ? 0 : Math.sin(S.bob * 1.5) * .25) + (1 - P.skill) * Math.sin(S.wob * 3.1) * 1.6, P.vel.y > 14 ? 1.15 : P.vel.y < -8 ? 2.2 : 4, dt); if (!P.can.fly) setMode('leap'); land(go(dt), dt);
+        P.spd = P.vel.length(); var sp = Math.hypot(P.vel.x, P.vel.z), hv = P.held ? H.hover * .7 : S.hay >= 0 ? 4 : H.hover, up = on('jump') ? H.rise : 0; if (S.lift > 0) up = Math.max(up, 4); v0.copy(wish).multiplyScalar(hv); v0.x -= P.vel.x; v0.z -= P.vel.z; v0.y = 0; v0.multiplyScalar(1 - Math.exp(-dt * (sp > hv * 1.2 ? H.stop : wl > .05 ? H.hoverK * 1.55 : H.hoverK))); P.vel.x += v0.x; P.vel.z += v0.z;
+        P.vel.y = M.damp(P.vel.y, up + (up ? 0 : Math.sin(S.bob * 1.5) * .25) + (1 - P.skill) * Math.sin(S.wob * 3.1) * 1.6, P.vel.y > 14 ? 1.15 : P.vel.y < -8 ? 2.2 : up ? 6 : 4, dt); if (!P.can.fly) setMode('leap'); land(go(dt), dt);
       }
       fin(dt);
     };
@@ -116,7 +116,7 @@
       var ang = P.dir.angleTo(look), stp = Math.min(ang, Math.min(rate, ang * 5) * dt); if (ang > 1e-4) { v1.crossVectors(P.dir, look); if (v1.lengthSq() < 1e-8) v1.copy(UP); v1.normalize(); P.dir.applyAxisAngle(v1, stp).normalize(); S.turn = M.damp(S.turn, -v1.y * stp / dt, 9, dt); } else S.turn = M.damp(S.turn, 0, 9, dt);
       // what it costs: turning, climbing. What it gives: falling, and W
       P.spd -= H.turnCost * (stp / dt) * P.spd * (.35 + sf) * dt; P.spd -= P.dir.y * (P.dir.y > 0 ? 9 : 17) * dt; var top = P.can.boost ? H.boost : 62; if (P.held) top *= .62; if (P.capV) top = Math.min(top, P.capV);
-      if (my > .3 && P.spd < top) P.spd += H.push * (1.25 - .6 * P.spd / top) * dt; else if (my < -.3) P.spd = Math.max(8, P.spd - 58 * dt); else P.spd = M.approach(P.spd, Math.min(H.cruise, top), P.spd > H.cruise ? 7 : 30, dt); if (P.spd > top) P.spd = M.damp(P.spd, top, .8, dt); if (P.spd < 12) P.spd += 26 * dt;
+      if (my > .3 && P.spd < top) P.spd += Math.max(H.push * (1.25 - .6 * P.spd / top), P.spd < H.cruise ? 40 : 0) * dt; else if (my < -.3) P.spd = Math.max(8, P.spd - 58 * dt); else P.spd = M.approach(P.spd, Math.min(H.cruise, top), P.spd > H.cruise ? 7 : 30, dt); if (P.spd > top) P.spd = M.damp(P.spd, top, .8, dt); if (P.spd < 12) P.spd += 26 * dt;
       brakeW = M.damp(brakeW, my < -.3 ? 1 : 0, 9, dt);
       var tv = v1.copy(P.dir).multiplyScalar(P.spd), rise = (on('jump') ? 1 : 0) * 13 - (on('crouch') ? 1 : 0) * 13; tv.y += rise; P.vel.lerp(tv, 1 - Math.exp(-dt * M.lerp(H.slide, H.slideFast, sf)));
       var before = P.vel.length(), R = go(dt, 1.35), after = P.vel.length(); if (R.n) P.spd = Math.max(16, P.spd * M.clamp(after / Math.max(1, before), .3, 1)); else if (R.into > 0) bump(R);
@@ -139,9 +139,9 @@
       if (P.held) { holding(dt, on, hit); return; } if (P.carry) { return; }
       if (S.clapB > 0) S.clapB -= dt; if (S.atk && P.can.clap && hit('clap')) S.clapB = .5;   // asked for while a blow is still finishing: it comes next
       if (S.atk && !S.atk.go) { var a = S.atk; a.t += dt; if (!a.done && a.t >= a.hit) { a.done = true; strike(a); } if (a.t >= a.dur) S.atk = null; else if (hit('fire')) S.buf = .3; if (S.buf > 0) { S.buf -= dt; if (a.done && a.t > a.hit + .06) { if (after()) return; if (a.kind !== 'hay' && a.kind !== 'clap') { S.buf = 0; S.atk = null; punch(); } } } return; }
-      if (S.chase || S.hard > .2) return;
+      if (S.chase || S.hard > .2) { if (hit('fire')) S.buf = .3; return; }
       if (P.can.punch) {
-        if (hit('fire') || S.buf > 0) { S.fireT = 0; if (after()) return; if (!S.buf || on('fire')) S.armed = true; S.buf = 0; }
+        if (hit('fire') || S.buf > 0) { S.fireT = 0; if (after()) return; if (S.buf > 0 && !on('fire')) { S.buf = 0; punch(); return; } S.armed = true; S.buf = 0; }
         if (S.armed) { if (on('fire')) { S.fireT += dt; if (P.can.hay && S.fireT > .2 && S.hay < 0) { S.hay = 0; A().play('coil'); } } else { S.armed = false; if (S.hay >= 0) { hay(M.sat(S.hay / H.hayT)); S.hay = -1; GB.emit('haymaker'); } else if (P.mode !== 'fly' || P.spd < 60) punch(); } }
         if (S.hay >= 0) { S.hay = Math.min(H.hayT * 1.3, S.hay + dt); if (S.hay > H.hayT * .9) { if (Math.random() < dt * 30) F.puff(P.cpos.x, P.cpos.y, P.cpos.z, 1, { s0: .3, s1: 1.3, col: [1, .95, .9], a: .4, life: .3 }); Cam.shake(dt * .5); } }
       }
@@ -198,8 +198,8 @@
 
     // ---------------------------------------------------------------- being hit, going down, getting up
     P.hurt = function (dmg, h) {
-      if (P.dead || P.safe > 0 || P.god || P.mode === 'down') return; dmg *= GB.diff().hurt; P.hp -= dmg; P.hurtT = 0; GB.R.hurt = Math.min(1, GB.R.hurt + dmg / 50); Cam.shake(Math.min(.6, dmg / 45)); P.hurtMark = Math.min(1, P.hurtMark + dmg / 420); S.hay = -1; S.atk = null; S.chase = null; S.armed = false; S.coil = -1; if (P.held) drop();
-      if (h.force > 22) { P.vel.copy(h.dir).multiplyScalar(h.force); if (P.grounded()) { P.pos.y += .2; if (P.vel.y < 4) P.vel.y = 4; } P.mode = 'air'; S.stun = 1.5; S.stunFree = .45; S.knock = 1; C.smack(h.at || P.cpos, h.dir, M.sat(h.force / 90)); } else { if (h.dir) { P.vel.addScaledVector(h.dir, h.force || 0); actor.flinch(-h.dir.x, -h.dir.z, 1); } A().play('hurt'); }
+      if (P.dead || P.safe > 0 || P.god || P.mode === 'down') return; dmg *= GB.diff().hurt; P.hp -= dmg; P.hurtT = 0; GB.R.hurt = Math.min(1, GB.R.hurt + dmg / 50); Cam.shake(Math.min(.6, dmg / 45)); P.hurtMark = Math.min(1, P.hurtMark + dmg / 420); S.hay = -1; S.atk = null; S.chase = null; S.armed = false; S.coil = -1; S.buf = S.jumpB = S.dodgeB = 0; if (P.held) drop();
+      if (h.force > 22) { P.vel.copy(h.dir).multiplyScalar(h.force); if (P.grounded()) { P.pos.y += .2; if (P.vel.y < 4) P.vel.y = 4; } P.mode = 'air'; S.stun = 1.5; S.stunFree = .45; S.knock = 1; P.safe = Math.max(P.safe, .5); C.smack(h.at || P.cpos, h.dir, M.sat(h.force / 90)); } else { if (h.dir) { P.vel.addScaledVector(h.dir, h.force || 0); actor.flinch(-h.dir.x, -h.dir.z, 1); } A().play('hurt'); if (h.kind === 'mark') P.safe = Math.max(P.safe, .45); }   // (a handful of chalk is one blow, not five)
       GB.haptic('hurt', dmg / 20); GB.emit('hurt', dmg, h); if (P.hp <= 0) { P.hp = 0; if (P.noDown) { P.hp = 1; return; } if (h.force <= 22) { P.vel.y += 3; if (P.grounded()) P.pos.y += .1; P.mode = 'air'; S.stun = 1.2; S.knock = 1; } S.falling = true; }
     };
     function stepStun(dt) {
@@ -207,7 +207,7 @@
       if (sp0 > 24 && Math.random() < dt * 40) F.puff(P.cpos.x, P.cpos.y, P.cpos.z, 1, { s0: .5, s1: 2.2, col: [.95, .92, .88], a: .5, life: .6 });
       if (R.into > 11 && !R.sea) { C.impact(mid, R.x, R.y, R.z, M.sat(R.into / 80)); P.vel.multiplyScalar(.45); P.vel.addScaledVector(v0.set(R.x, R.y, R.z), 3); }
       if (R.into > 0 && R.y > .7 && P.vel.length() < 14 || R.sea && P.vel.length() < 14) { if (S.falling) { fall(); return; } S.stun = Math.min(S.stun, .12); if (!R.sea) { setMode('ground'); S.hard = .3; S.hardP = 'land3'; } }
-      if (S.falling) { if (S.stun <= .05) S.stun = .1; return; } if (S.stunFree <= 0 && P.vel.length() < 34 || S.stun <= 0) { S.stun = 0; S.knock = 0; if (P.mode !== 'ground') setMode(P.can.fly ? 'air' : 'leap'); GB.emit('caught'); }
+      if (S.falling) { if (S.stun <= .05) S.stun = .1; return; } if (S.stunFree <= 0 && P.vel.length() < 34 || S.stun <= 0) { S.stun = 0; S.knock = 0; if (P.mode !== 'ground') setMode(P.can.fly ? 'air' : 'leap'); GB.emit('caught'); if (!S.falling) P.safe = Math.max(P.safe, .7); }
     }
     function fall() { S.falling = false; S.stun = 0; S.knock = 0; P.mode = 'down'; P.riseK = 0; S.downT = 0; S.rel = false; P.vel.set(0, 0, 0); var g = W.floor(P.pos.x, P.pos.y + .6, P.pos.z, fl); P.pos.y = g.y; A().play('down'); GB.emit('playerDown', P.rises); }
     P.fall = fall;

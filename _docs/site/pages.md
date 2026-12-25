@@ -8,6 +8,9 @@ Terms, the page-not-found page (`/pages.css`), Docket, Prompted, Project Daedalu
 and Hype Cycle Exchange guides. It matches the home page: the same top bar with the logo (see `logo/`), Inter Tight
 headings in sentence case, mono labels with an orange dot, rounded cards, white main buttons and orange accents.
 
+**The notch (December 2026):** `site.css` gives `body` side padding of 16 px or the phone's own side margins
+(`safe-area-inset-left/right`), whichever is more, so no page's words are under it sideways. My replays has the same.
+
 **Two shades:** the pages the top bar opens and the footer pages (About, Outreach, Contact, Terms, page not found)
 use the home page's own colours exactly (`--ground` #08090B, flat, no glow, and #08090B as the browser bar colour);
 if the home page's colours (`:root:has(.hero)` in `index.html`) change, change them here too. Pages inside a project
@@ -23,3 +26,27 @@ a page's own headings that use `var(--display)` follow (write new ones in senten
 Big Shoulders. A new public page that uses `site.css` should load `pages.css` and that font line too. Boxed and Hype
 Cycle Exchange have the same grey look written into their own styles (see their entries); the Back Room and every
 game keep their own looks.
+
+**Small links on touch screens (December 2026):** `pages.css` gives the logo, the trail above the title (`.crumbs a`),
+a game page's type link (`.kicker a`) and the Marketplace's "Rules and fees" fold-out room to tap that can't be seen,
+about 40 px tall, inside `@media (pointer:coarse)`. Links in `.guide` paragraphs, lists and tables get 7 px of unseen
+padding above and below, which doesn't move the lines; Canvas Wrapped's footer has its own. The words keep their size and place. A new small link that stands
+on its own should get the same.
+
+**Hover and press (December 2026):** every `:hover` rule in `site.css`, `pages.css`, the home page, the study tools and
+the `play/` pages sits inside `@media (hover:hover) and (pointer:fine)`, because a phone keeps a hover look on after a
+tap until something else is tapped. On touch screens `pages.css` (and the same few lines in the home page, Canvas Wrapped
+and Harvest Steps) dims whatever is under the finger with `:active` instead of the browser's grey box, and a quick double
+tap on a button doesn't zoom. Write a new hover rule the same way; a new button needs nothing extra.
+
+**Text size on an iPhone turned sideways:** Safari blows up some of a page's text there unless told not to, so `site.css`
+sets `-webkit-text-size-adjust:100%`, inside `@supports (-webkit-touch-callout:none)` so it's iPhones and iPads only.
+Canvas Wrapped, Harvest Steps, the phone page and Daily Puzzles, which don't load `site.css`, have the same line.
+
+**`<main>`:** everything between the menu and the footer sits in one `<main>` (title included), on these pages and on the
+`play/` pages, so a screen reader can jump past the menu. The space above a title comes from `.topbar + header` or
+`.topbar + :where(main) > header`; the `:where` keeps it from outranking a page's own header rules (the home page's hero).
+The Marketplace doesn't have `<main>` yet.
+
+**Very narrow phones** (340 px and under, such as a folding phone's outer screen): a long web or email address inside
+`.guide` text wraps, so the page never slides sideways.

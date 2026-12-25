@@ -35,6 +35,68 @@ Use less electricity
 Cancel subscriptions
 Borrow from the library
 --- 30
+Go to the dollar store
+Quit smoking
+Skip alcohol
+Eat less
+Pay off debt
+Stocks
+Eat leftovers
+Get a second job
+Turn down the heat
+Shop clearance
+Shop at Walmart
+Shop at Costco
+Shop at Aldi
+Shop secondhand
+Use cash
+Use a shopping list
+Drive less
+Get a roommate
+Unplug things
+Stay home
+Diy
+401k
+Under the mattress
+Go to garage sales
+Set a savings goal
+Haggle
+Goodwill
+Cut cable
+Downsize
+Eat ramen
+Track your spending
+Skip vacation
+Borrow from friends
+Cut up your credit cards
+Live below your means
+Buy one get one free
+Get free stuff
+Use a refillable water bottle
+Buy used cars
+Buy only what you need
+Work out at home
+Stop eating fast food
+Cashback
+Use promo codes
+Drink tap water
+Use solar panels
+Fix things
+Emergency fund
+In a safe
+Open a savings account
+Set up automatic transfers
+Wallet
+Ask your parents
+Pick up overtime
+Get a side hustle
+Drink water
+Bonds
+Work from home
+Shop around
+Sew your own clothes
+Staycation
+Open a retirement account
 
 [lure]
 Live with your parents
@@ -57,16 +119,16 @@ Put on a sweater instead of turning up the heat
 The envelope method
 
 [add]
-Use a budgeting app|budget app
+Use a budgeting app|budget app|app|budgeting app|savings app|money app
 YNAB|you need a budget
 50/30/20 rule|50 30 20 rule
 Zero-based budget
 Sinking funds
-Emergency fund
-High-yield savings account|high yield savings
+Emergency fund|rainy day fund|rainy day
+High-yield savings account|high yield savings|high interest savings account|hysa
 Money market account
 Index funds
-Roth IRA
+Roth IRA|ira|individual retirement account
 HSA|health savings account
 FSA|flexible spending account
 Get the employer match
@@ -77,7 +139,7 @@ Pay insurance annually
 Avoid ATM fees
 Avoid late fees
 Avoid overdraft fees
-Join a credit union|credit union
+Join a credit union|credit union|credit unions
 Switch banks
 No-fee bank account
 Consolidate debt
@@ -86,21 +148,20 @@ Pay more than the minimum
 Debt snowball
 Debt avalanche
 Refinance student loans
-Cut up your credit cards
+Cut up your credit cards|cut up credit cards|no credit cards|don't use credit cards|cancel credit cards|dont use credit cards|stop using credit cards|get rid of credit cards|avoid credit cards|credit card|not use credit cards
 Freeze your credit card in ice
 Unsubscribe from store emails
 Delete shopping apps
 Remove saved cards
-Cash only
 30-day rule|30 day rule
 Keep a wish list
-Sleep on it
-Avoid impulse buys|no impulse buying
+Sleep on it|think before you buy|think before buying|wait before buying|wait
+Avoid impulse buys|no impulse buying|impulse control|self control|no impulse purchases|don't impulse buy
 Avoid lifestyle inflation
-Live below your means
-Minimalism|be a minimalist
+Live below your means|being stingy|be frugal|frugal|frugality|live frugally|live simply|be cheap|being cheap|be a cheapskate|be stingy|stingy|penny pinching|pinch pennies|being frugal|frugal living|be thrifty|tighten your belt|live within your means|cheapskate|dont be greedy
+Minimalism|be a minimalist|minimalist|live with less
 Declutter and sell
-Facebook Marketplace
+Facebook Marketplace|marketplace|fb marketplace
 Craigslist
 Poshmark
 Depop
@@ -111,18 +172,17 @@ Freecycle
 Curb alerts|free stuff on the curb
 Extreme couponing
 Digital coupons
-Store loyalty card|loyalty card
+Store loyalty card|loyalty card|rewards card|clubcard|tesco clubcard|nectar card|points card|store card|reward cards|rewards
 Ibotta
 Fetch Rewards
 Rakuten
 Honey browser extension|honey
-Price match
 Price tracking|camelcamelcamel
 Subscribe and Save
 Buy store brand|store brand
 Kirkland brand|kirkland
 Great Value
-Shop at Sam's Club|sams club
+Shop at Sam's Club|sams club|sams
 Shop at BJ's
 Shop at Trader Joe's
 Shop at Lidl|lidl
@@ -135,7 +195,7 @@ Day-old bread
 Frozen vegetables
 Dried beans
 Batch cooking
-Freezer meals
+Freezer meals|frozen food|frozen meals|frozen dinners|eat frozen food
 Slow cooker meals|crockpot meals
 Eat oatmeal
 Pasta nights
@@ -151,14 +211,14 @@ Hunting
 Foraging
 Can your own food|canning
 Bring a thermos
-Drink tap water
+Drink tap water|tap water|don't buy bottled water|stop buying bottled water
 Water filter instead of bottled water
-Skip alcohol|drink less alcohol
+Skip alcohol|drink less alcohol|stop drinking|quit drinking|dont drink|don't drink alcohol|no alcohol|dont buy alcohol|drink less|stop buying alcohol
 BYOB
-Potluck
-Host a game night
+Potluck|pot luck
+Host a game night|stay in with friends
 Free museum days
-Go to the park
+Go to the park|parks
 Go hiking
 Have a picnic
 Free concerts
@@ -166,45 +226,44 @@ Rotate streaming subscriptions
 Run outside instead of the gym
 YouTube workouts
 Dye your hair at home
-Skip makeup
+Skip makeup|don't buy makeup
 Capsule wardrobe
 Outlet malls
 End of season sales
 Cyber Monday
 Prime Day
 Tax-free weekend|sales tax holiday
-Regift
+Regift|re gift
 Secret Santa
 Set a gift limit
 Experience gifts
 Travel off-season
-Stay in hostels|hostel
+Stay in hostels|hostel|cheap hotels
 Airbnb with a kitchen
 House sitting
 House swap
 Travel rewards card
-Budget airlines
+Budget airlines|fly economy|cheap flights|fly coach
 Pack carry-on only|carry on only
 Flight price alerts|google flights
 Road trip
-Bus pass|transit pass
+Bus pass|transit pass|railcard
 Sell your second car
-Scooter
-Keep your car longer
+Keep your car longer|keep old car|old car|drive an old car|keep your old car
 Buy a car with cash
 Regular car maintenance
 Change your own oil
 GasBuddy|gas apps
 Costco gas
 Combine errands
-Work from home
-Move somewhere cheaper
+Work from home|wfh
+Move somewhere cheaper|move|cheaper rent|cheap rent|live somewhere cheap|move to a cheaper place|move to a cheaper city|cheaper apartment
 Move closer to work
 Rent out a room
 House hacking
 Rent out your parking spot
 Programmable thermostat|smart thermostat
-Insulate your home|insulation
+Insulate your home|insulation|insulate|insulate your house
 Weatherstripping
 Caulk windows
 Energy audit
@@ -219,16 +278,16 @@ Heat pump
 Close the curtains in summer
 Wear layers
 Off-peak electricity|time of use plan
-Switch energy supplier
-Prepaid phone plan
-Mint Mobile
+Switch energy supplier|switch suppliers|change energy supplier
+Prepaid phone plan|prepaid phone
+Mint Mobile|mint
 Family phone plan
 Use Wi-Fi instead of data
-Keep your old phone
+Keep your old phone|old phone|dont buy a new phone|don't upgrade your phone|keep your phone longer
 Buy last year's model
 Negotiate your bills
 Ask for retention offers
-Free trials and cancel
+Free trials and cancel|free trials|free trial|use free trials
 Cheaper internet plan
 TV antenna|over the air tv
 Tubi
@@ -267,18 +326,18 @@ Round-up app
 Separate savings account
 Hide your savings account
 CD ladder
-Treasury bonds|treasuries
+Treasury bonds|treasuries|savings bonds|savings bond|us savings bonds|premium bonds|bond
 I bonds
 Reinvest dividends
 Employee stock purchase plan
-Do your own taxes
+Do your own taxes|taxes|tax return|file taxes yourself|pay taxes
 IRS Free File|file taxes for free
-Claim tax deductions
+Claim tax deductions|tax deductions|deductions|write offs|tax write offs
 Tax credits
 Adjust your withholding
 Buy in season
 Shop alone
-Avoid the mall
+Avoid the mall|don't go to the mall|stay away from the mall
 Leave your cards at home
 Stick to your list
 Spending freeze
@@ -291,22 +350,21 @@ Military discount
 Teacher discount
 AAA discount
 Employee discount
-Loyalty programs
+Loyalty programs|rewards programs|reward programs
 Punch card
 Early bird specials
 Lunch specials
 Skip appetizers
 Take leftovers home|doggy bag
-Cancel DoorDash|stop ordering delivery
+Cancel DoorDash|stop ordering delivery|no doordash|stop ordering doordash|don't use doordash|no uber eats|stop using uber eats|cancel uber eats|stop ordering food
 Pick up instead of delivery
-Swear jar
-Christmas club account
+Swear jar|swearing jar
+Christmas club account|christmas club
 Brown bag lunch
 Bring your own coffee
 Make your own baby food
 Buy secondhand furniture
 Buy a used phone
-Use a clothesline
 Rainwater barrel|rain barrel
 Make your own laundry detergent
 Use cloth napkins
@@ -315,10 +373,10 @@ Buy a water filter pitcher
 Shop with cash envelopes
 Pay off your credit card in full
 Use a 0% APR card|zero percent apr
-Get a side hustle|side hustle
+Get a side hustle|side hustle|side jobs|side gig|gig work|side job|sell crafts|side business
 Freelance
-Ask for a raise
-Pick up overtime
+Ask for a raise|get a raise|raise|get a better job|get promoted|get a promotion
+Pick up overtime|overtime|work overtime
 Cancel unused memberships
 Shop at Five Below
 Shop at TJ Maxx|tj maxx
@@ -327,8 +385,185 @@ Shop at Marshalls
 Shop at Big Lots
 Shop at Ollie's
 Shop at Kohl's with Kohl's Cash|kohls cash
-Shop at Dollar Tree
 Shop at Grocery Outlet
 Shop at WinCo
 Price book
 Unit pricing|compare unit prices
+Eat less|eat less food|skip meals|fasting|diet|eat cheap|eat cheap food
+Buy cheaper gas|cheap gas|cheaper gas
+Buy a house|own a home|buy a home
+Financial advisor|financial planner|get a financial advisor|hire a financial advisor
+Bitcoin|crypto|buy bitcoin|cryptocurrency
+Buy gold|gold|silver|buy silver
+Don't have kids|no kids|have less kids|no children|have fewer kids|dont have children
+Don't get married|stay single|be single|don't date|no girlfriend|dont have a girlfriend|no dating
+Ask your parents|ask parents|ask your parents for money|ask your parents to buy it|ask mom|parents
+Let someone else pay|have someone else pay|let others pay|make someone else pay|make your friends pay
+Borrow from friends|borrow|borrow things|borrow stuff|borrow from a friend|borrow clothes
+Get free stuff|free stuff|freebies|get things for free|free things|free samples and freebies|free food
+Don't tip|no tipping|stop tipping
+Pick up loose change|pick up pennies|pick up coins|find change on the ground|pick up change|find money on the ground
+Don't lend money|dont loan money|don't give money away|don't lend it|stop lending money|don't loan people money
+Don't carry money|leave your wallet at home|leave your wallet|don't bring money|leave wallet at home|leave money at home|don't carry cash|don't bring your wallet
+Wallet|put it in your wallet|keep it in your wallet|purse|put it in a wallet|keep it in a wallet
+ISA|cash isa|lifetime isa
+Robinhood|fidelity|charles schwab
+Coinstar|coin machine|cash in coins
+Monzo|starling
+Savings pot|savings pots
+Do chores|chores|mow lawns|babysit|lemonade stand
+Movies at home|movie night at home|watch movies at home|no movies|skip the movies
+Don't buy lunch|dont buy lunch at work|stop buying lunch|don't buy school lunch
+Don't buy candy|stop buying candy|no candy|dont buy junk food|stop buying snacks|no snacks|no junk food
+Don't buy toys|stop buying toys|don't buy games
+Buy cheaper clothes|cheap clothes|buy cheap clothes
+Reuse containers|reuse bags|reuse jars|reuse plastic bags|reuse ziploc bags|reuse tin foil
+Don't waste|waste less|stop wasting|don't waste money|don't waste things|stop wasting money
+Learn about money|financial literacy|learn finance|read about money|dave ramsey
+Do your own nails|do your nails at home|no nails|stop getting your nails done|skip the salon|skip nail salon
+Use coupons|coupon|couponing|coupon clipping|cut coupons|find coupons|use a coupon|coupon book|vouchers|use vouchers
+Piggy bank|put it in a piggy bank|put money in a piggy bank|money box|moneybox|put it in my piggy bank|piggybank
+Put it in the bank|bank account|savings|put money in the bank|put it in savings|put it in a savings account|put money in savings|banking|use a bank|put in the bank|bank it|put it in your savings|deposit it
+Don't spend it|stop spending|not spending|not spend|spend less|dont spend money|don't spend any|stop spending money|dont buy anything|don't buy stuff|not buying things|do not spend|not spending money|spend less money|don't buy things|stop buying stuff|stop buying things|buy nothing|not buying stuff|don't use it|spending less|do not buy|keep it|save it|save
+Budget|set a budget|have a budget|budget plan|create a budget|keep a budget|budget your money|stick to a budget|budjet
+Cook at home|cooking|cook|make food at home|make your own food|cook your own food|cook more|home cooking|cook dinner|cook meals at home|homemade food|home cooked meals|make dinner|cook food
+Buy things on sale|buy on sale|discounts|shop the sales|discount|buy stuff on sale|sale|shop on sale|buy sale items|buy discounted items|deals|look for deals|look for sales|find deals
+Walk|walk to work|walk more|walk everywhere|walk places
+Get a job|work|work more|jobs|job|work hard|working|make more money|earn more money|earn money|earn more
+Turn off the lights|lights off|turn lights off|turn off lights when not in use|switch off the lights|turning lights off|switch off lights|keep lights off
+Thrift|thrifting|thrift stores|thrift store|thrift shops|charity shop|charity shops|op shop|go thrifting|buy from thrift stores|thrift store shopping|go to thrift stores
+Shop less|dont shop|don't go shopping|don't shop|buy less|not shopping|buy less stuff|buy fewer things|stop going shopping|no shopping|shop less often
+Carpool|carpooling|car pool|ride share|car share|lift share
+Ride a bike|bike|bike to work|biking|cycle|cycling|cycle to work|bike instead of drive|use a bike|bicycle
+Don't eat out|stop eating out|not eating out|no eating out|stop going to restaurants|eat out less often|no restaurants|dont go out to eat|not going out to eat|eating out less often|stop dining out|stop buying takeout|don't order takeout|dont order food|no takeout
+Buy generic|generic brands|off brand|buy off brand|generic|generic brand|buy generic brands|store brands|buy knockoffs|knock offs|use generic brands|buy off brand stuff|own brand|supermarket own brand
+Buy in bulk|bulk|bulk buy|bulk buying|bulk shopping|shop in bulk
+Take the bus|public transport|bus|use public transport|use public transportation|subway|take the train|take public transportation|take the subway|ride the bus|take public transport|train|transit
+Pack a lunch|packed lunch|bring your lunch|bring your own lunch|pack your lunch|bring food from home|pack your own lunch|bring lunch to work|make lunch|make your own lunch|bring your own food
+Invest|invest it|investment|investments|invest money|invest in stocks|investing in stocks
+Grow your own food|grow vegetables|grow your own vegetables|grow food|plant a garden|vegetable garden|grow veggies|grow your own veg|grow a garden|have a garden|allotment
+Put it in a jar|jar|money jar|save in a jar|put money in a jar|coffee can|savings jar
+Buy cheap things|buy cheap|buy cheaper things|buy cheaper stuff|buy cheap stuff|buy cheaper brands|cheap food|cheaper stores|buy cheaper food
+Hide it|hide your money|hide money|hide it from yourself|hide it under your bed|under the bed|put it under the bed|put it under your bed|sock drawer|hide it in a drawer|bury it
+Recycle|reuse|reuse things|recycle cans|reduce reuse recycle|collect cans
+Stop buying coffee|no starbucks|skip starbucks|stop going to starbucks|make your own coffee|make coffee|brew coffee at home|no coffee|dont buy coffee|don't buy starbucks|stop drinking coffee|less starbucks|coffee at home
+Use less water|conserve water
+Use less electricity|save electricity|save energy|conserve energy|save power|use less energy|conserve electricity|use less power|save on electricity|electricity
+Cancel subscriptions|cancel netflix|unsubscribe|cancel your subscriptions|cut subscriptions|no subscriptions|less subscriptions|cancel streaming services|cancel spotify
+Borrow from the library|library|use the library|library books|borrow books|library card|get a library card
+Hang clothes out to dry|hang dry clothes|line dry|air dry clothes|dry clothes outside|use a clothesline|clothesline|hang dry|washing line
+Round up your change|save change|loose change|change|round up|save coins|save your change|save pennies|save loose change|coins
+Cut your own hair|home haircut|home haircuts|cut hair at home|cut your hair at home|skip haircuts
+Hand-me-downs|use hand me downs
+Put on a sweater instead of turning up the heat|wear sweaters|wear a sweater|put on a jumper|put on a sweater|blankets|use blankets|wear a jumper|bundle up|blanket
+The envelope method|envelope system|cash envelopes|envelopes|cash stuffing|envelope|cash envelope system
+Get a second job|second job|two jobs|part time job|another job|get another job|extra job
+Live with your parents|live at home|move in with parents|move in with your parents|move back home|move back in with parents|stay with parents|don't move out|live with family|live with mom|move home
+Compare prices|price matching|price match|price compare|price comparison|comparison shop|comparison shopping|check prices
+Sell old clothes|sell stuff|sell things|sell clothes|sell your stuff|selling things|selling stuff|sell items|sell your clothes|sell unwanted items
+Black Friday|black friday sales|wait for black friday
+Meal prep|meal planning|plan meals|meal plan|meal prepping|plan your meals|make a meal plan
+Take shorter showers|short showers|shorter showers|shower less|cold showers|take cold showers|quick showers|take short showers|showers
+Matinee movies|matinees
+Use a shopping list|grocery list|shopping list|make a shopping list|make a grocery list|stick to a list
+Use cash|pay with cash|cash only|cash|pay in cash|pay cash|only use cash|use only cash
+Credit card points|points
+Use promo codes|promo codes|promo code|discount codes|discount code|coupon codes|voucher codes
+Use Groupon|groupon
+Use a refillable water bottle|refillable water bottle|reusable water bottle|use a reusable water bottle|bring a water bottle|bring your own water|carry water|water bottle|refill water bottles|reuse water bottles
+Use LED light bulbs|led bulbs|led lights|energy saving light bulbs|light bulbs|use led lights
+Use solar panels|solar panels|solar power|solar|get solar panels|install solar panels
+Use a fan instead of AC|fan|use fans
+Eat leftovers|leftovers|save leftovers|use leftovers|freeze leftovers|freeze food|dont waste food|don't waste food|waste less food|food waste
+Share a streaming account|share passwords|share accounts|share netflix|share a netflix account|share subscriptions
+Get a roommate|roommates|roommate|have roommates|live with roommates|flatmates|housemates|get roommates|live with friends
+Downsize|smaller house|get a smaller house|live in a small house|tiny house|smaller home|downsizing
+Drive a hybrid|hybrid|hybrid car|get a hybrid|buy a hybrid
+Drive an electric car|electric car|electric vehicle|get an electric car|tesla|buy an electric car
+Go to free events|free events|free activities|free entertainment|do free things|free fun
+Go to garage sales|garage sales|yard sales|garage sale|yard sale|car boot sale|car boot sales|flea market|flea markets|shop at garage sales|jumble sale
+Go to the dollar store|dollar store|dollar stores|shop at dollar stores|dollar tree|shop at dollar tree|dollar general|poundland|pound shop|shop at the dollar store|99 cent store|pound store|family dollar|shop dollar stores
+Shop at Walmart|walmart
+Shop at Aldi|aldi|shop at aldis
+Shop at Costco|costco|costco membership
+Shop online|amazon|online shopping|shop on amazon
+Shop clearance|clearance|clearance rack|clearance racks|clearance section|clearance sales|buy clearance|sale rack
+Shop secondhand|second hand|buy second hand|secondhand|second hand stores|used clothes|buy second hand clothes|second hand shops|buy secondhand|second hand clothes
+Buy used cars|used car|buy an old car|cheap car|buy a cheap car
+Buy one get one free|bogo|bogof|buy one get one|bogo deals|2 for 1
+Buy only what you need|needs vs wants|only buy what you need|only buy necessities|buy necessities|only buy essentials|just buy what you need|buy what you need
+Stay home|stay at home|don't go out|stay in|not going out|don't leave the house|dont go out
+Skip vacation|no vacations|don't travel|no holidays|don't go on vacation|travel less|dont go on holiday|no vacation|stop traveling
+Go camping instead of a hotel|camp|camping
+Staycation|stay cation|vacation at home
+Cut cable|cancel cable|no cable|get rid of cable|streaming|cancel tv
+Quit smoking|stop smoking|dont smoke|don't smoke|no smoking
+Quit the gym|cancel gym membership|gym|cancel your gym membership|cancel the gym
+Work out at home|exercise at home|home gym|home workouts
+Stop eating fast food|no fast food|don't eat fast food|avoid fast food|less fast food|dont buy fast food
+Stop gambling|don't gamble|no gambling|dont gamble|quit gambling|stop betting
+Stop buying clothes|don't buy new clothes|buy fewer clothes|buy less clothes|don't buy clothes
+Turn down the heat|turn down the heating|turn down the thermostat|lower thermostat|lower the thermostat|turn off the heat|turn off the heating|lower the heat|use less heat|thermostat|heating off|adjust the thermostat|turn the heating down|turn the thermostat down
+Turn off the AC|use less ac|no ac|less ac|turn off the air conditioning
+Unplug things|unplug appliances|unplug electronics|unplug devices|unplug
+Fix things|repair|repair things|repair things yourself|repair it yourself|fix it yourself|mend things|fix things yourself|make do and mend
+Diy|do it yourself|do things yourself|diy projects|make things yourself
+Sew your own clothes|make your own clothes|sew|sewing|make clothes
+Make your own gifts|homemade gifts|make gifts
+Trade with friends|swap|trade|barter|trading|bartering|swap things|share things
+Return bottles for deposits|return bottles|bottle returns|return cans|recycle bottles|cash in cans
+Set a savings goal|goals|have a goal|savings goals|save for something|goal
+Set up automatic transfers|auto save|direct deposit|automatic savings|automate savings|automatic deposits|autosave|automatic transfer|standing order|auto transfer|auto deposit
+Open a retirement account|pension|retirement account|retirement|retirement fund|save for retirement|retirement savings
+401k|401 k
+CDs at a bank|cds|certificate of deposit|cd|certificates of deposit
+Stocks|stock market|stock|shares|buy stocks|buy shares
+Pay off debt|pay off credit cards|get out of debt|avoid debt|no debt|pay your debts|pay debt|pay off loans|stay out of debt|don't go into debt
+Pay bills on time|pay your bills|pay bills
+Avoid interest|zero interest
+Earn interest|interest|compound interest
+Haggle|bargain|bargaining|haggling|barganing|bargain hunt|bargain shopping|bargains|bargain hunting
+Track your spending|track spending|track expenses|track your expenses|keep track of spending|watch your spending|expense tracker|monitor spending|spreadsheet|keep track of your money|budget spreadsheet
+Lower your insurance|insurance|switch insurance|cheaper insurance|change insurance|cheap insurance
+Pick a cheaper phone|cheap phone|cheaper phone
+Switch phone plans|cheap phone plan|cheaper phone plan
+Refinance|refinancing|refinance your house|remortgage|refinance your mortgage
+Don't shop hungry|dont grocery shop hungry|dont go to the store hungry
+Eat ramen|ramen|ramen noodles|top ramen|instant noodles|eat noodles|pot noodles
+Eat rice and beans|rice and beans|beans and rice|beans|rice|eat beans|eat rice
+Bring snacks to the movies|bring snacks|bring your own snacks
+Sneak snacks|sneak snacks into the movies|sneak food into movies|sneak food into the movies|sneak candy into the movies|sneak snacks into the movie theater
+Split meals|split the bill|split bills|go dutch|split a meal|split the check|split costs
+Drive less|gas|save gas|save on gas|don't drive|use less gas|stop driving|no driving|fuel rewards
+Put coins in a jar|change jar|save coins in a jar|penny jar|loose change jar
+Under the mattress|mattress|put it under the mattress|put it under your mattress|under your mattress|hide it under your mattress|hide it under the mattress|under a mattress
+In a safe|safe|put it in a safe|lock it up|lock box|lockbox|put it in a lockbox|locked box|lock it away|put it in a box
+Do a no-spend month|no spend month|no spend january|no spend week|no spend day|no spend days
+No-spend challenge|savings challenge
+52-week challenge|52 week savings challenge|money challenge
+Stay with family on vacation|stay with friends
+Use a debit card|debit card
+Get scholarships|scholarship|scholarships
+Rent instead of buy|rent|rent an apartment
+Go to happy hour specials for food|happy hour
+Sell stuff on eBay|ebay|shop on ebay
+Goodwill|shop at goodwill|salvation army
+Skip dessert|no dessert
+
+[drop]
+pirate nothing and use free apps
+use leftovers
+yard sales
+shop at dollar stores
+get a library card
+automatic savings
+discount codes
+clearance racks
+repair things yourself
+homemade gifts
+buy less
+skip starbucks
+library card
+get a smaller house
+share netflix
+use a reusable water bottle

@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/e63334287a3deaa3/earlytap.js"></script> <!-- taps on the menu count while the game loads (see README) -->
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
 <script src="es.js"></script> <!-- Puffer Party's Spanish words (categories and answers stay English) -->
 <script src="/e63334287a3deaa3/captains.js"></script> <!-- who may open the hidden Wardrobe (see README) -->
@@ -343,7 +344,15 @@ details.how summary:hover{color:var(--ink)}
   .big{font-size:34px}
   .rlist li{padding:4px 0 3px}
   .rlist li+li{padding-top:6px}
+  /* the result's buttons stay at the bottom of the card while a long list scrolls behind them */
+  #over .row{position:sticky;bottom:calc(-1*clamp(18px,3.5vh,30px));background:var(--panel);margin-top:8px!important;padding:8px 0 10px}
+  #over .msg:empty{display:none}
 }
+/* sideways with the phone's keyboard up (fitViewport): only what you need to answer, the category, the air and the box */
+#app.tiny #top,#app.tiny #catK,#app.tiny #used,#app.tiny #catHint{display:none}
+#app.tiny #game{padding-top:6px;padding-bottom:4px}
+#app.tiny #side{gap:5px} #app.tiny #catBox{flex:none;padding:5px 10px 7px} #app.tiny #catName{font-size:20px;margin:0}
+@media (max-width:520px){.rlist .deep{white-space:normal} #over .row{position:sticky;bottom:calc(-1*clamp(18px,3.5vh,30px));background:var(--panel);padding:8px 0 12px}}
 /* short, wide windows (a small laptop window): the same side-by-side game layout */
 @media (min-height:521px) and (max-height:640px) and (min-aspect-ratio:3/2){
   #game{flex-direction:row;align-items:stretch;gap:16px}
@@ -1501,7 +1510,8 @@ function isPartyRoom(r){return /^p[a-hjkmnp-z2-9]{6}$/.test(sanitizeRoom(r))}
 function partyRoom(){return !!Net.room&&isPartyRoom(Net.room)}
 function sanitizeRoom(s){return String(s||'').toLowerCase().replace(/^pf-/,'').replace(/[^a-z0-9-]/g,'').slice(0,17)}
 function randomRoom(){const a='abcdefghjkmnpqrstuvwxyz23456789';let s='';for(let i=0;i<4;i++)s+=a[Math.floor(Math.random()*a.length)];return s}
-function setMsg(t,err){const m=$('netMsg');m.textContent=t;m.className='msg'+(err?' err':'')}
+function setMsg(t,err){const m=$('netMsg'),was=m.textContent;m.textContent=t;m.className='msg'+(err?' err':'');
+  if(t&&t!==was&&document.body.classList.contains('touch')&&!$('menu').hidden&&m.getBoundingClientRect().bottom>innerHeight-60)m.scrollIntoView({block:'center',behavior:'smooth'})}   // phones: it can be below the screen, and the button looked dead
 async function joinRoom(room,isPublic){
   saveName();ac();
   $('quick').disabled=$('joinRoom').disabled=true;setMsg(isPublic?'Finding a room…':'Joining pf-'+room+'…');
@@ -2028,7 +2038,7 @@ document.addEventListener('touchmove',e=>{if(!e.target.closest('.card'))e.preven
 // Tapping the ring while it's your turn brings the keyboard back.
 $('stage').addEventListener('pointerdown',()=>{if(myTurn())focusInput($('ans'))});
 // Phones: fit the page to the part of the screen the on-screen keyboard leaves free.
-function fitViewport(){const vv=window.visualViewport,app=$('app');if(!vv)return;const h=Math.round(vv.height);if(Math.abs(h-innerHeight)>2){app.style.bottom='auto';app.style.height=h+'px';app.style.top=Math.round(vv.offsetTop)+'px'}else{app.style.bottom='';app.style.height='';app.style.top=''}resize()}
+function fitViewport(){const vv=window.visualViewport,app=$('app');if(!vv)return;const h=Math.round(vv.height);app.classList.toggle('tiny',h<=230);if(Math.abs(h-innerHeight)>2){app.style.bottom='auto';app.style.height=h+'px';app.style.top=Math.round(vv.offsetTop)+'px'}else{app.style.bottom='';app.style.height='';app.style.top=''}resize()}
 if(window.visualViewport){visualViewport.addEventListener('resize',fitViewport);visualViewport.addEventListener('scroll',fitViewport)}
 addEventListener('resize',resize);
 // A long category name (Deepword's questions can take two lines) makes the ring's space shorter: lay the seats out again.

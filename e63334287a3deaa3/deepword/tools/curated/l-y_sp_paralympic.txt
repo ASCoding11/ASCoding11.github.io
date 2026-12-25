@@ -64,7 +64,6 @@ Para shooting|shooting para sport
 Para judo
 Para sailing
 Wheelchair fencing
-Blind football 5-a-side|football 5-a-side|five a side football
 Cerebral palsy football|cp football|7-a-side football
 Standing volleyball
 Wheelchair racing 100m
@@ -156,7 +155,6 @@ Wheelchair 400m
 Visually impaired sprint|t11 100m
 Guide running|guided running
 Sitting shot put|seated throws
-Lawn bowling
 Wheelchair snooker
 Wheelchair table tennis
 Wheelchair archery
@@ -188,3 +186,22 @@ Para alpine downhill
 Para snowboard cross
 Para ice hockey final
 Para nordic skiing
+blind football|blind football 5 a side|football 5 a side|five a side football|5 a side football|5 a side|football
+lawn bowls|lawn bowling|bowls
+equestrian|horse riding|horseback riding
+table tennis|ping pong
+wheelchair curling|curling
+wheelchair basketball|basketball
+wheelchair tennis|tennis
+wheelchair rugby|rugby|murderball|quad rugby
+sled hockey|hockey|para hockey|sledge ice hockey
+track|running|para running
+sprint|sprinting
+100 meters|100 metres|100 meter dash
+swimming|freestyle
+boccia|bocce|bocchia
+judo|blind judo
+tandem cycling|tandem bike
+badminton|wheelchair badminton
+skiing|monoskiing|visually impaired skiing
+volleyball|volleyball standing

@@ -16,6 +16,7 @@
   var WP = window.WP = window.WP || {}, KEY = 'wetpaint:mute', AC = window.AudioContext || window.webkitAudioContext, ctx = null, out = null, noise = null, off = false, chasing = false, paused = false, beat = 0, nextBeat = 0, bed = false, bar = 0, nextNote = 0;
   try { off = localStorage.getItem(KEY) === '1'; } catch (e) {}
 
+  function go(p) { if (p && p.catch) p.catch(function () {}); }
   function wake() {
     if (!AC) return false;
     if (!ctx) {
@@ -23,10 +24,10 @@
       var squash = ctx.createDynamicsCompressor(); out = ctx.createGain(); out.gain.value = off ? 0 : 0.55; out.connect(squash); squash.connect(ctx.destination);
       noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate); var d = noise.getChannelData(0), i; for (i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     }
-    if (ctx.state === 'suspended' && !document.hidden) ctx.resume(); return true;
+    if (ctx.state !== 'running' && ctx.state !== 'closed' && !document.hidden) go(ctx.resume()); return true;      // (an iPhone says 'interrupted' after a call)
   }
   ['pointerdown', 'keydown'].forEach(function (n) { window.addEventListener(n, wake, true); });
-  document.addEventListener('visibilitychange', function () { if (ctx) { if (document.hidden) ctx.suspend(); else ctx.resume(); } });
+  document.addEventListener('visibilitychange', function () { if (ctx) { go(document.hidden ? ctx.suspend() : ctx.resume()); } });
 
   // one note: a frequency, when, how long, how loud, the shape of the wave, and where it slides to
   function note(f, at, len, vol, type, to) {

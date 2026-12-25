@@ -127,8 +127,6 @@ carolina dog
 nova scotia duck tolling retriever
 tibetan mastiff
 
-[deep]
-
 [gem]
 # Real, findable, and a small joy to think of.
 # A lean sighthound named after a valley of the southern Sahara.
@@ -651,3 +649,4 @@ frenchton
 bordoodle
 goldador
 labsky
+spitz

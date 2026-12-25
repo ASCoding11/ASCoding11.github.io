@@ -63,6 +63,10 @@ look (bevelled edges from a per-face `fe` attribute, as in Spire), moving, blink
 own meshes, scenery is one mesh per level, the sky one shader and particles one point buffer, so a level is about 20
 to 30 draw calls; Pretty graphics adds sun shadows.
 
+**Controllers** (`PAD`, through [controls.js](../site/controls.md)): sticks run and look, A or RT jumps (hold to keep hopping), View restarts the level, a
+click on the right stick is Shift lock, LB and RB zoom. The mouse is not caught
+while a controller is in use.
+
 **The look is blocky on purpose:** box people and simple shapes. Owner decision, December 2026: smooth runners and
 scenery were tried and taken out again, so don't refine the models. (`turbo-trail/props.js` holds the smooth
 scenery; only Tumble Trials uses it now, for its islands.) Leaderboards hooks: `BackRoomStats.min('obby', seconds)`
@@ -70,6 +74,8 @@ for a finished full run (`obby` is already in stats.js's `LOWER` list; stats are
 mix with Spire's), `max('stars', total)`, `add('levels', 1)` at every portal and `add('wins', 1)` for winning a race
 against at least one other runner. Ads follow the `AD_SLOT` pattern (empty). A test hook (`window.__sr`, with
 `advance(seconds)`, `autopilot(on)` and `buildLevel`/`runBot`) exists only when `navigator.webdriver` is set.
+
+**The end card** counts gold medals with a line of its own for exactly one ("1 gold medal so far"), in both languages.
 
 **Spanish:** it loads `../lang.js` and its own words in `turbo-trail/es.js` (level names stay English; signs drawn
 on canvases use `T()` and follow the language when the level is built), with an EN | ES switch next to Controls in

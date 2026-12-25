@@ -31,14 +31,24 @@ metacarpals
 carpals
 tarsals
 deltoid
+Glutes
+Shoulder
+thumb bone
+--- 30
+big toe bone
+gastrocnemius
+forearm muscle
+shin muscle
+inner thigh
+soleus
+calcaneus
+pinky bone
+Knee
 
 [gem]
 sartorius
 brachioradialis
-soleus
 scaphoid
-calcaneus
-gastrocnemius
 pisiform
 gracilis
 
@@ -53,11 +63,11 @@ calf bone
 upper arm bone
 forearm bones
 finger bones|finger bone
-thumb bone
-index finger bone
-middle finger bone
-ring finger bone
-little toe bone|pinky toe bone
+thumb bone|thumb
+index finger bone|index finger
+middle finger bone|middle finger
+ring finger bone|ring finger
+little toe bone|pinky toe bone|pinky toe|little toe
 hand bones
 foot bones
 distal phalanx
@@ -81,7 +91,7 @@ accessory navicular
 os peroneum
 os naviculare
 olecranon
-medial malleolus
+medial malleolus|malleolus|inner ankle bone
 lateral malleolus
 femoral head
 femoral neck
@@ -99,12 +109,10 @@ fibular head
 femoral condyle
 hook of hamate
 sustentaculum tali
-heel spur
 coronoid process
 peroneus longus|fibularis longus
 peroneus brevis
-triceps surae
-quadriceps femoris
+triceps surae|triceps surae muscle
 biceps brachii
 triceps brachii
 tensor fasciae latae
@@ -116,8 +124,8 @@ lumbricals
 interossei
 dorsal interossei
 palmar interossei
-medial gastrocnemius
-lateral gastrocnemius
+medial gastrocnemius|gastrocnemius medial head
+lateral gastrocnemius|gastrocnemius lateral head
 extensor carpi radialis
 flexor pollicis
 abductor pollicis
@@ -127,8 +135,8 @@ extensor hallucis
 abductor hallucis
 adductor hallucis
 flexor digiti minimi brevis of the foot
-long head of the triceps
-short head of the biceps
+long head of the triceps|triceps long head
+short head of the biceps|biceps short head
 vastus medialis oblique|VMO
 hip adductors|adductors
 abductors
@@ -148,11 +156,10 @@ big toe muscle
 thumb pad muscle
 fleshy part of the thumb
 sole muscles
-upper arm muscle
+upper arm muscle|upper arm
 back of the arm muscle
 bicep curl muscle
 popliteus muscle
-gastroc
 outer thigh muscle
 front thigh muscle
 back thigh muscle
@@ -193,3 +200,59 @@ distal phalanx of the fourth toe
 proximal phalanx of the little toe
 middle phalanx of the little toe
 distal phalanx of the little toe
+Glutes|glute|gluteus maximus|gluteus|gluteals
+Shoulder|shoulder muscle|shoulder bone
+Knee|knees|knee bone
+Leg muscles|leg muscle
+Arm muscles|arm muscle
+Hand muscles|hand muscle
+Foot muscles|foot muscle
+kneecap|knee cap bone|petella
+deltoid|delts|delt|deltoids|front delt|rear delt|side delt|anterior deltoid|posterior deltoid|lateral deltoid|deltoid muscle
+bicep|big arm muscle|bicept
+tricep|tricept|triceps muscle
+femur|upper leg bone|leg bone|femer|femure
+humerus|arm bone|humorous|humourous
+tibia|lower leg bone
+fibula|fibulas
+quad|upper leg muscle|quadracep|quadrecep|quadriceps femoris
+hamstring|ham string|hammy|hamstrings muscle
+calf muscle|calfs|calve|calve muscle|lower leg muscle
+big toe bone|big toe|hallux
+toe bones|toe|toes
+phalanges|finger|fingers|falanges|falangies|phalangies
+pinky bone|pinky|pinky finger|little finger|pinkie
+metatarsals|foot bone|metatarsels
+metacarpals|hand bone|metacarples|metacarpels
+carpals|wrist bones|carples|carpels
+tarsals|ankle bones|tarsels
+heel bone|heal|heal bone
+palm muscle|thenar|palm
+foot arch muscle|foot arch|arch
+shin|shins
+shin muscle|front shin muscle
+forearm|lower arm|lower arm bone
+inner thigh|inner thigh muscle
+gastrocnemius|gastronemius|gastroc
+calcaneus|calcaneum|calcaneous
+Tibialis posterior muscle|posterior tibialis
+biceps femoris|biceps of the thigh
+peroneus|fibular muscle
+Dorsal interossei of the foot|dorsal interossei of foot
+hip flexors|hip flexer
+
+[drop]
+quadratus lumborum
+quadratus labii superioris
+quadratus labii inferioris
+heel bone calcaneus
+calf gastrocnemius
+gastrocnemius medial head
+gastrocnemius lateral head
+posterior tibialis
+biceps of the thigh
+fibular muscle
+hamstrings muscle
+triceps long head
+biceps short head
+dorsal interossei of foot

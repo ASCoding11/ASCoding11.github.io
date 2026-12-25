@@ -26,7 +26,7 @@
     'Your name': 'Tu nombre', 'Player': 'Jugador', 'Vs bot': 'Contra bot', 'Duel a bot on this device': 'Duelo contra un bot en este dispositivo',
     'Duel an easy bot on this device': 'Duelo contra un bot fácil', 'Duel a normal bot on this device': 'Duelo contra un bot normal', 'Duel a hard bot on this device': 'Duelo contra un bot difícil', 'Duel an expert bot on this device': 'Duelo contra un bot experto',
     'On your own: try every move': 'Solo: prueba cada movimiento', 'Quick match': 'Partida rápida', 'Online 1v1 in a public room': '1 contra 1 online en sala pública',
-    'Local 2 players': '2 jugadores locales', 'Two on one keyboard (or two gamepads)': 'Dos en un teclado (o dos mandos)', 'Two players need a keyboard or two gamepads': 'Dos jugadores necesitan teclado o dos mandos',
+    'Local 2 players': '2 jugadores locales', 'Two on one keyboard (or two gamepads)': 'Dos en un teclado (o dos mandos)', 'Needs a keyboard or two gamepads': 'Necesita un teclado o dos mandos', 'Press a key or connect two gamepads first': 'Pulsa una tecla o conecta dos mandos primero',
     'Tournament': 'Torneo', '3 to 8 players, knockout bracket': 'De 3 a 8 jugadores, eliminación directa', 'Bot': 'Bot', 'Bot level': 'Nivel del bot', 'Easy': 'Fácil', 'Normal': 'Normal',
     'Hard': 'Difícil', 'Expert': 'Experto', 'Room code': 'Código de sala', 'Play in room': 'Jugar en sala',
     'Make up a room code and send friends the invite link, or leave it blank for a random one. A third person in a room watches.': 'Inventa un código de sala y manda la invitación, o déjalo vacío para uno al azar. Una tercera persona en la sala mira.',
@@ -53,6 +53,8 @@
     // tournament
     'Knockout': 'Eliminación', '3 to 8 players': 'De 3 a 8 jugadores',
     "Everyone plays on this computer, two at a time: the first name in each match is Tide (player 1 keys), the second is Bloom (player 2 keys). Bots can fill places. Lose once and you're out.": 'Todos juegan en esta computadora, de a dos: el primer nombre de cada partida es Tide (teclas del jugador 1), el segundo es Bloom (teclas del jugador 2). Los bots pueden completar lugares. Si pierdes una vez, quedas fuera.',
+    "You fence with the buttons on your screen, and bots take the other places. Lose once and you're out.": 'Juegas con los botones de tu pantalla y los bots ocupan los otros lugares. Si pierdes una vez, quedas fuera.',
+    'Only one person can play on a phone: two need a keyboard or two gamepads. Turn the others into bots.': 'En un teléfono solo puede jugar una persona: dos necesitan un teclado o dos mandos. Cambia a los demás por bots.',
     '+ Add a player': '+ Agregar jugador', 'Skip bot-vs-bot matches (decide them instantly)': 'Saltar partidas entre bots (se deciden al instante)', 'Draw the bracket': 'Sortear el cuadro',
     'Back': 'Volver', 'Bracket': 'Cuadro', 'Play next match': 'Jugar la próxima', 'End tournament': 'Terminar torneo', 'Name': 'Nombre', 'Player or bot': 'Jugador o bot', 'Person': 'Persona',
     'Bot: easy': 'Bot: fácil', 'Bot: normal': 'Bot: normal', 'Bot: hard': 'Bot: difícil', 'Bot: expert': 'Bot: experto', 'Remove': 'Quitar',
@@ -67,7 +69,9 @@
     'Tap for the next game.': 'Toca para el siguiente juego.', 'Press any key for the next game.': 'Pulsa cualquier tecla para el siguiente juego.',
     'Paused': 'Pausa', 'Resume': 'Seguir', 'Quit match': 'Salir de la partida', 'The duel carries on while this is open.': 'El duelo sigue mientras esto está abierto.', 'Got it': 'Entendido',
     // keys and practice list
-    'Player 1': 'Jugador 1', 'Player 2': 'Jugador 2', 'Move': 'Moverse', 'Sword up / down': 'Espada arriba / abajo',
+    'Tap for a step, hold to run': 'Toca para un paso, mantén para correr', 'Sword up and down. Hold ▼ to crouch, or tap it while running to roll': 'Espada arriba y abajo. Mantén ▼ para agacharte, o tócalo corriendo para rodar',
+    'Attack. While running, a lunge': 'Atacar. Corriendo, una embestida', 'touch buttons': 'botones táctiles',
+    'Player 1': 'Jugador 1', 'Player 2': 'Jugador 2', 'Move': 'Moverse', 'Sword up / down': 'Espada arriba / abajo', 'Move, sword up and down': 'Moverse, espada arriba y abajo',
     'Playing alone, both sets work at once: move with either hand and jump or attack with the other. Gamepads: stick or d-pad, A jumps, X or B attacks, Start pauses.': 'Jugando solo, los dos juegos de teclas sirven: muévete con una mano y salta o ataca con la otra. Mandos: palanca o cruceta, A salta, X o B atacan, Start pausa.',
     'Stab': 'Estocada', 'Lunge': 'Embestida', 'Crouch': 'Agacharse', 'Kick': 'Patada', 'Roll': 'Rodar', 'Dive kick': 'Patada aérea', 'Throw': 'Lanzar', 'Hang and climb': 'Colgarse y trepar',
     'run + blade': 'correr + espada', 'hold ▼': 'mantén ▼', 'hold ▼ + blade': 'mantén ▼ + espada', 'run + ▼': 'correr + ▼', 'jump + blade': 'saltar + espada', '▲▲ + blade': '▲▲ + espada',

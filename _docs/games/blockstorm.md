@@ -49,7 +49,11 @@ place.
 **Leaderboards:** play time through `stats.js`, and `kills`, `kdkills`, `deaths`, `mkills` (most in a match) and
 `wins` (online only, with at least one other real player in the match); the boards are in `leaderboard.js`.
 
-**Touch:** on touch screens a move stick, drag to look, Fire, Jump, Aim, Reload, Swap, Shove, pause and scoreboard
+**Controllers** go through [controls.js](../site/controls.md): sticks move and look, RT fires, LT aims while held, A jumps, X reloads, Y swaps, B
+shoves, View shows the scores. The controller never catches the mouse (`G.noLock` is true while it is in use), and the look speed follows the
+game's own sensitivity setting.
+
+**Touch:** on touch screens a move stick (a thumb that lands up to 26 px beside it counts), drag to look, Fire, Jump, Aim, Reload, Swap, Shove, pause and scoreboard
 buttons, and the gun slots at the top are tap targets; the health, gun and clock readouts move to the top so nothing
 sits under a thumb upright or sideways. The keyboard and mouse controls are the original's. A webdriver-only test
 hook is `window.__bs`.
@@ -89,3 +93,9 @@ own gun and on the gun others see. Hits never depend on what is drawn.  **Spanis
 `blockstorm/es.js` (the menus are rebuilt as HTML and translated by lang.js as they appear); the flag and Storm Core
 lines the host sends to the room stay English on the wire and each page shows them in its own language, and gun,
 set, bot and loadout names stay as they are.
+
+**Phones (December 2026):** the sniper's black scope is drawn over the HUD, so while it's up `updateCrosshair()` puts
+`scoped` on `#hud` and the touch buttons, health bars and gun slots go on top of it (touch only). Under 480 px tall the
+start screen drops its headline so Quick match is on the first screen, and the result hides the podium and keeps its
+buttons stuck to the bottom of the panel. `setNetMsg()` scrolls its message into view on touch. Ligatures are off for the
+whole page, because Pixelify Sans joins fl and fi into something like an A.

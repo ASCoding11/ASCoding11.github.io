@@ -35,6 +35,73 @@ Eat boogers
 Draw on walls
 Take naps
 --- 30
+Play
+Play video games
+Learn the alphabet
+Play with Play-Doh
+Play with Barbies
+Play with blocks
+Play with slime
+Drink from a bottle
+Drink from a sippy cup
+have a pacifier
+Sleep with a stuffed animal
+Sit in a car seat
+Ride a tricycle
+Have sleepovers
+Have playdates
+Believe in the tooth fairy
+Get a timeout
+Get grounded
+Scream
+Whine
+Eat candy
+Dance in public
+Draw
+Hunt Easter eggs
+play with a jump rope
+Ride a school bus
+Have show and tell
+Play in the mud
+Eat dirt
+Bite
+Have a bedtime
+Be afraid of the dark
+Crawl
+Potty train
+Finger paint
+Use sidewalk chalk
+Do cartwheels
+Sit on Santa's lap
+Watch Bluey
+Blow bubbles
+Ride a scooter
+Take field trips
+Go to daycare
+Go to summer camp
+Play Roblox
+Sing the ABCs
+Have pillow fights
+Eat Happy Meals
+Play the floor is lava
+Play duck duck goose
+Hang upside down on monkey bars
+Refuse vegetables
+Play in a bounce house
+Ride with training wheels
+Have a favorite blanket
+Hopping
+Build snowmen
+Fight over toys
+Play with trains
+Play with toy cars
+TikTok dances
+Ride bikes
+Eat ice cream
+Peekaboo
+Breastfeed
+Make faces
+Burp
 
 [lure]
 Jump in puddles
@@ -58,48 +125,46 @@ Make mud pies
 
 
 [add]
-play four square
-play hopscotch at recess
-play marbles
-play jacks
-play with a yo-yo
-play with fidget spinners
-play with pop its
+play four square|four square
+play marbles|marbles
+play jacks|jacks
+play with a yo-yo|yoyo|yo yo|play with yoyos
+play with fidget spinners|fidget toys|fidget spinner|play with fidgets|play with fidget toys
+play with pop its|pop its
 play with squishies
-play with Pokemon
-play Fortnite
+play with Pokemon|pokemon
+play Fortnite|fortnite
 play with Beyblades
-play with Nerf guns
-have Nerf wars
-play with water guns
-play with a jump rope|jump rope
+play with Nerf guns|nerf guns|nerf|nerf war|nerf gun fights
+play with water guns|squirt guns|water guns|water gun fight|play with squirt guns
+play with a jump rope|jump rope|jump roping|skipping rope|jumprope
 double dutch
 play hand clapping games
-play rock paper scissors
-play I spy
+play rock paper scissors|rock paper scissors
+play I spy|i spy
 play Uno
 play Candy Land
 play Chutes and Ladders
 play Go Fish
 play Hungry Hungry Hippos
-play musical chairs
+play musical chairs|musical chairs
 play hot potato
 play mother may I
 play Marco Polo
 play sharks and minnows
-play capture the flag
-play dodgeball
-play red rover
-play telephone
+play capture the flag|capture the flag
+play dodgeball|dodgeball|dodge ball
+play red rover|red rover
+play telephone|telephone game
 play sardines
 play kick the can
-play tic tac toe
+play tic tac toe|tic tac toe
 play with paper dolls
-play with dollhouses
-play with stuffed animals
-play with puppets
+play with dollhouses|dollhouse|play with a dollhouse|dollhouses
+play with stuffed animals|play with teddy bears|play with stuffies|stuffies
+play with puppets|puppets
 play with a toy kitchen
-play with a tea set|have tea parties
+play with a tea set|have tea parties|tea party|tea parties|have a tea party
 play with toy dinosaurs
 play with army men
 play with Polly Pocket
@@ -115,140 +180,135 @@ play with a toy phone
 play with Etch A Sketch
 play with a Magna Doodle
 play with a ride-on car|Power Wheels
-play on a trampoline
-play on a slip and slide
-play in a treehouse
-play in cardboard boxes
+play on a trampoline|trampoline|jump on a trampoline|jump on trampolines
+play on a slip and slide|slip and slide|slip n slide
+play in a treehouse|treehouse|tree house|tree houses
+play in cardboard boxes|cardboard boxes|play in boxes|cardboard box
 play with balloons
 bounce on exercise balls
 go down a slide on their tummy
 swing on the swings standing up
-climb on furniture
+climb on furniture|climb on things|climb everything|climb on everything
 climb up the slide
-build pillow forts|blanket forts
 build with Duplos
 stack cups
 knock down block towers
-color in coloring books|coloring books
+color in coloring books|coloring books|color books|colouring books|coloring book
 draw with markers
 use glitter
-make crafts with pipe cleaners
+make crafts with pipe cleaners|arts and crafts|crafts
 make popsicle stick crafts
 make hand turkeys
 make a volcano for the science fair
-enter the science fair
-make Valentines for the whole class
-send Valentine's cards to classmates
+enter the science fair|science fair
+make Valentines for the whole class|valentines cards|send valentines cards
 make a gingerbread house
-decorate Easter eggs
+decorate Easter eggs|dye easter eggs
 write a letter to the Easter Bunny
-leave cookies for Santa
+leave cookies for Santa|leave out milk and cookies
 leave carrots for reindeer
-put a tooth under the pillow
+put a tooth under the pillow|put teeth under their pillow
 count down to Christmas
 shake presents
 open an Advent calendar
-dress up for Halloween
+dress up for Halloween|dress up on halloween
 carve pumpkins with markers
 eat cereal for dinner
 eat Kraft mac and cheese
-eat dinosaur nuggets|dino nuggets
+eat dinosaur nuggets|dino nuggets|chicken nuggets|eat dino nuggets|eat chicken nuggets|dino nuggies
 eat ants on a log
 eat Goldfish crackers
 eat fruit snacks
 eat Gogurt
 eat Dunkaroos
-eat cake with their hands
+eat cake with their hands|eat with their hands
 eat with their fingers
 eat paste
-eat crayons
-eat Play-Doh
+eat crayons|eating crayons
+eat Play-Doh|eat playdough
 lick the bowl
 lick the beaters
 dip everything in ketchup
-blow bubbles in their milk
+blow bubbles in their milk|blow bubbles in milk
 make milk come out their nose
 spill juice
 drink Capri Sun
 drink Kool-Aid
 drink from a juice pouch
-order off the kids menu
+order off the kids menu|kids menu|order from the kids menu|kids menus|eat off the kids menu
 use a kids' cup with a lid
 use training chopsticks
 cut their own hair
 cut their doll's hair
 draw on themselves
 write on their hands
-get temporary tattoos
-wear temporary tattoos
+get temporary tattoos|temporary tattoos
 wear character pajamas
-wear footie pajamas|onesies
+wear footie pajamas|onesies|footie pajamas|wear onesies
 wear mittens on a string
 wear rain boots in sunshine
 wear superhero costumes to the store
 wear princess dresses everywhere
 wear mismatched socks
 wear a backpack on wheels
-carry a lunchbox
-eat lunch in a cafeteria
-trade lunches
+carry a lunchbox|lunch box|lunchbox|bring a lunchbox|packed lunch
+eat lunch in a cafeteria|school lunch|eat school lunch
+trade lunches|trade food
 trade snacks
 buy from the ice cream truck
-chase the ice cream truck
+chase the ice cream truck|ice cream truck
 run to the mailbox
 wave at trucks to honk
 wave at trains
 press all the elevator buttons
 press the crosswalk button
 spin on office chairs
-ride on a carousel
+ride on a carousel|carousel|ride carousels|carousels
 ride the kiddie rides
 ride a rocking horse
 ride a Big Wheel
 ride a bike with streamers
 ride a balance bike
 get pushed on a swing
-get pushed in a stroller
+get pushed in a stroller|ride in a stroller|stroller|sit in a stroller|strollers|ride in strollers
 sit in a cart at the grocery store
 nap in the car
 fall asleep anywhere
 fall asleep in the car and get carried in
 get carried to bed
-need a bedtime story|bedtime stories
+need a bedtime story|bedtime stories|bedtime story|story time at bedtime|get read to|be read to
 ask for one more story
-ask for a glass of water at night
 check for monsters in the closet
 sleep with the hall light on
-have a security blanket
 carry a lovey
-have a pacifier
-use a potty chair
-take bubble baths with toys
+have a pacifier|pacifier|use a pacifier|suck on a pacifier|dummy|binky|pacifiers|use a dummy|use pacifiers|use a binky|suck a dummy
+use a potty chair|use a potty|potty|pottychair
+take bubble baths with toys|bubble bath|bubble baths|take bubble baths|take a bubble bath
 cry over spilled ice cream
 cry at bedtime
 cry over a scraped knee
 ask for a band-aid for every scratch
 wear Band-Aids as decoration
 kiss boo-boos
-grow out of clothes
+grow out of clothes|grow|grow taller|growing|get taller
 outgrow shoes
 get growth spurts
 lose baby teeth
 wiggle loose teeth
-get braces
-get a school picture taken|picture day
+get braces|braces|wear braces
+get a school picture taken|picture day|school pictures|school picture day
 have a class pet
 take the class pet home
-go to story time
+go to story time|story time|storytime
 go to Sunday school
 go to Vacation Bible School
-go to Scouts|go to Girl Scouts|go to Cub Scouts
+go to Scouts|go to Girl Scouts|go to Cub Scouts|girl scouts|boy scouts|cub scouts|be in girl scouts|scouts
 sell Girl Scout cookies
 earn merit badges
 sell candy for fundraisers
 have a pen pal
 pass notes in class
-sit on a carpet at school|circle time
+sit on a carpet at school|circle time|sit on a rug|sit on the floor
 sing the clean up song
 learn times tables
 practice cursive
@@ -256,19 +316,17 @@ get a gold star
 get a participation trophy
 play in a recital
 have piano lessons
-learn the recorder
+learn the recorder|play recorder|recorder|play the recorder
 have swim lessons
-take gymnastics class
+take gymnastics class|gymnastics|ballet|dance class
 go to tee ball|play tee ball
 play peewee football
 play in a little league
-have a lemonade stand in summer
-sell lemonade
 count their allowance
-keep a piggy bank|piggy bank
+keep a piggy bank|piggy bank|have a piggy bank|save money in a piggy bank
 make wishes on dandelions
 blow dandelions
-make wishes on birthday candles
+make wishes on birthday candles|make a wish
 make daisy chains
 pick flowers for mom
 catch tadpoles
@@ -282,16 +340,16 @@ collect bottle caps
 bury treasure
 dig to China
 make a time capsule
-make prank calls
-whisper secrets
+make prank calls|prank calls|prank call|prank call people|prank calling
+whisper secrets|tell secrets
 have secret clubs
 build a clubhouse
 make a no-boys-allowed sign
 form a band in the garage
 put on shows for their parents
-put on puppet shows
-do magic tricks
-believe in magic
+put on puppet shows|puppet shows|puppet show
+do magic tricks|magic tricks
+believe in magic|magic
 believe in unicorns
 believe in fairies
 believe in leprechauns
@@ -301,25 +359,20 @@ dress up their pets
 draw on fogged windows
 press their faces on windows
 stick their head out the car window
-make car noises
-make engine sounds
-make explosions sounds
+make car noises|engine noises|make engine sounds
 make up songs
 make up words
 mispronounce words
 say I'm telling
 call shotgun
 call dibs
-pinky promise|pinky swear
+pinky promise|pinky swear|pinky swears|pinky promises
 say jinx
 say no take backs
-play rock paper scissors to decide
-count to ten for hide and seek
 cover their eyes during scary movies
-watch the same movie over and over
-watch Frozen over and over
-watch Disney Junior
-watch Nickelodeon
+watch the same movie over and over|watch frozen|watch frozen over and over|watch disney movies
+watch Disney Junior|watch disney channel|disney channel|disney junior|watch disney
+watch Nickelodeon|nickelodeon|watch nick jr|nick jr
 watch Saturday morning cartoons
 watch Blippi
 watch Ms Rachel
@@ -329,14 +382,271 @@ want to be a dinosaur
 want to be a firefighter
 want to be an astronaut
 want to be a YouTuber
-want to be older
-lie about their age to be older
+want to be older|want to grow up
+lie about their age to be older|lie|tell lies
 count how old they are in halves
 say they are five and a half
-get excited about birthdays
-get goody bags
-hit a piñata
+get excited about birthdays|birthday parties|birthday party|have birthday parties
+get goody bags|goody bags|party bags|goodie bags
+hit a piñata|pinata|pinatas
 blow out candles
 have a bouncy castle party
-get their face painted
+get their face painted|face painting|get face paint|get face painted
 get balloon animals
+Play|playing|play games|have fun|play with friends|goof off|be silly|fool around|mess around
+Breastfeed|nurse|drink breast milk|breast feed
+Draw|drawing|draw pictures|doodle
+Play video games|video games|gaming|playing video games|play games on ipad|play on an ipad|ipad|play on a tablet|xbox
+Eat candy|candy|eat sweets|eat lots of candy|eat too much candy|sweets
+Suck on a lollipop|suck on candy|suck on hard candy|lollipops|lollipop|eat lollipops|suckers|ring pops|push pops|ring pop
+Eat ice cream|ice cream|popsicles|eat popsicles
+Dance in public|dance|dancing|dance around|dance like nobody is watching
+TikTok dances|tiktok|make tiktoks|tiktok dance|do tiktok dances
+Say six seven|six seven|67|6 7|say 67|say 6 7
+Dab|dabbing|do the floss|flossing dance|floss dance
+Sing loudly|sing|singing|sing in public
+Burp|burping|burp out loud|fart|farting|fart in public|burp the alphabet
+Truth or dare|play truth or dare
+Fly a kite|fly kites|kites|kite|kite flying
+Hula hoop|hula hooping|hoola hoop
+Wear heelys|heelys|heelies|wear wheelies
+Leapfrog|play leapfrog|leap frog
+Pin the tail on the donkey|play pin the tail on the donkey
+Ring around the rosie|ring a ring o roses|play ring around the rosie|ring around the rosy
+Peekaboo|peek a boo|play peekaboo|play peek a boo
+London Bridge|london bridge is falling down
+Toilet paper houses|toilet papering|tp houses|tp a house|egg houses|toilet paper a house
+Count on their fingers|count on fingers|count|count with their fingers|count with fingers
+Play airplane|airplane|airplane arms|be an airplane|pretend to be an airplane|run with airplane arms
+Ride a seesaw|seesaw|teeter totter|play on a seesaw|see saw|play on the seesaw
+Learn to talk|learn to speak|say their first word|first words|first word
+Learn karate|karate|martial arts
+Meet Mickey Mouse|go to disney world|go to disneyland|meet disney characters|disney|disneyland
+Play in leaves|jump in leaves|play in the leaves|jump in a pile of leaves|leaf piles|jump in leaf piles|jump in piles of leaves
+Catch snowflakes|catch snowflakes on their tongue
+Walk on the curb|avoid cracks on the sidewalk|step on cracks|not step on cracks|walk on walls
+Skip school|ditch school|play hooky|skip class|bunk off
+Take tests|tests|take a test|take exams|exams|study for a test
+Call their parents mommy|say mommy|call for mommy|say mommy and daddy|call mom mommy|call out for mom
+Live with their parents|live with parents|live at home|listen to their parents|obey their parents
+Spill things|spill|make a mess|make messes|spill food|spill drinks|spill stuff
+Break things|break toys|break stuff
+Interrupt|interrupt people|interrupt adults|interrupt conversations
+Point at people|point|stare at people|stare|stare at strangers|point at strangers
+Not clean their room|messy room|leave toys on the floor|leave toys out|not clean up|refuse to clean their room
+Refuse to go to bed|refuse to sleep|fight sleep|not want to sleep|refuse to take a nap
+Not work|don't work|not have a job|don't pay bills|not pay bills|not pay taxes|don't have a job|don't pay taxes
+Have summer break|summer break|summer vacation|summer holidays|have summer vacation|get summers off|spring break|summer off
+Have snow days|snow days|snow day
+Ride a pony|pony ride|pony rides|ride ponies
+Go to school dances|prom|go to prom|school dances|homecoming
+Hopping|hop|play hop|jump|jump around|jumping|jump up and down|bounce|hop around
+Ride bikes|ride a bike|bike|ride bike|ride their bikes
+Skateboard|skateboarding|ride a skateboard|skate
+Play in the rain|play in rain|dance in the rain
+Eat PB&J|peanut butter and jelly|eat pb and j|eat peanut butter and jelly sandwiches|pb and j|uncrustables
+Eat cereal|sugary cereal|eat sugary cereal|cereal
+Hide|hide under the bed|hide under the table|hide from people|hiding
+Be loud|loud|be noisy|be annoying|annoy people|annoy their parents|loud in public|be obnoxious|make noise
+Copy people|copycat|repeat what people say|mimic people|copy each other|repeat everything
+Play sports|sports|play soccer|soccer|play little league|play on a team
+Call people names|name calling|call names|bully|bullying|tease|tease people
+Read comics|comic books|read comic books
+Watch YouTube|youtube|watch youtube videos|mr beast|watch mr beast
+Play with toys|toys|toy|play toys
+Go to school|school|attend school|go to elementary school|elementary school|high school|middle school
+Cry|cry a lot|cry in public|cry for no reason|cry over nothing|weep|cry in stores|cry loudly
+Play tag|play tag at recess
+Play on the playground|play on playgrounds|playgrounds|play in the playground|play at the playground|go to the playground
+Play outside|go outside to play|playing outdoors|play outdoors
+Watch cartoons|cartoons|watch kids shows|watch cartoon|kids shows|watch tv shows for kids
+Color|colour|colouring|color with crayons|coloring in|coloring pictures|colour in
+Trick or treat|trick or treating|trick or treats|go trick or treating|halloween|trick r treat
+Throw tantrums|temper tantrums|have a tantrum|have tantrums|tantrums|throw a tantrum|throw a fit|throw fits|temper tantrum|have a meltdown|meltdowns|throw a temper tantrum|tantrum in a store
+Suck their thumb|thumb sucking|suck thumb|thumbsucking|suck their thumbs|suck on their thumb|sucking thumb|suck your thumb|sucking their thumb|sucking thumbs|suck thumbs
+Jump on the bed|jumping on beds|jump on beds|bounce on the bed
+Play hide and seek|hide and seek|hide n seek|hide and go seek|play hide and go seek|play hide n seek
+Recess|go to recess|play at recess
+Do homework|homework
+Play with Legos|legos|lego|play legos|build legos|play with lego|play lego|building legos
+Pick their nose|nose picking|pick nose|pick their noses|pick your nose|pick boogers|picking nose
+Climb trees|tree climbing|climb
+Wet the bed|bed wetting|pee the bed|wet their pants|pee their pants|pee in the bed|pee themselves|wetting the bed|pee on themselves|have accidents|pee in their pants|poop their pants|bedwetting|wet themselves|poop their diaper
+Run around|run|run everywhere|running
+Build forts|forts|blanket fort|build a blanket fort|pillow fort|make forts|make a fort|build pillow forts|build a pillow fort|pillow forts|build blanket forts|fort building
+Believe in Santa|santa claus|believe in santa claus|santa|think santa is real
+Slide|slides|play on slides|go down the slide|play on the slide
+Swing|play on swings|swings|swing set|play on the swings|swing on swings|swing on a swing set|play on a swing set
+Play dress up|dress up|dressup
+Play pretend|pretend|make believe|play make believe|use their imagination|pretend play|imagine
+Eat boogers|eat their boogers|eat their own boogers|eat bogies
+Draw on walls|draw on the walls|color on walls|write on walls|colour on the walls|color on the walls|write on the wall|draw on the wall|draw on the wall with crayon
+Take naps|nap time|take a nap|naps|naptime|nap at school|nap in school
+Lose teeth|loose teeth|lose their teeth|lose a tooth
+Ask why over and over|say why|why|ask a lot of questions|ask questions|ask so many questions|ask why all the time|asking questions|ask too many questions
+Have imaginary friends|have an imaginary friend|imaginary friends|pretend friends|make up friends
+Tattle|tattling|tell on people|snitch|tattle tale|tell on others|tell on each other|snitching|tattletale|tattle on people|tell on their siblings|tell on someone
+Make mud pies|mud pies|mud pie
+Have a lemonade stand|sell lemonade|lemonade stands
+Have a favorite blanket|security blanket|have a security blanket|blankie|blankies|have a blankie|sleep with a blankie|baby blanket|carry a blanket
+Jump in puddles|puddles|splash in puddles|puddle jumping|play in puddles|splash in the puddles|jumping in muddy puddles
+Wear diapers|diapers|diaper|use diapers|wear nappies|nappies|poop in diapers|wear a nappy
+Play house|house|play mommy
+Play in the sandbox|sandbox|sand box|play in the sand|play in sand|play in a sandbox|sandpit|play in sand boxes
+Write to Santa|letter to santa|write letters to santa|write a letter to santa|letters to santa
+Get an allowance|allowance|pocket money|get pocket money
+Make fart jokes|fart jokes|potty humor|poop jokes|make poop jokes
+Scream|yell|scream in public|scream for no reason|shout|yelling|yell in public|scream in stores
+Ride a tricycle|tricycle|tricycles|trike|ride tricycles|ride a trike
+Whine|whining|moan|complain|whinge
+Sleep with a stuffed animal|teddy|teddy bear|teddy bears|sleep with stuffed animals|sleep with a teddy bear|stuffed animal|sleep with a teddy
+Have a bedtime|bedtime|early bedtime|bed time
+Have a curfew|curfew
+Have show and tell|show and tell|show n tell|do show and tell
+Have playdates|playdates|play dates|playdate|have play dates|go on playdates
+Have sleepovers|sleepovers|sleepover|slumber party|sleep over|slumber parties|sleep overs|have a sleepover
+Have pillow fights|pillow fight|pillow fights|have a pillow fight
+Have birthday parties at Chuck E. Cheese|go to chuck e cheese|chuck e cheeses
+Believe in the tooth fairy|tooth fairy|believe in tooth fairy|think the tooth fairy is real
+Believe in the Easter Bunny|easter bunny|believe in easter bunny
+Believe in monsters under the bed|monsters under the bed|believe in monsters|fear of monsters|scared of monsters|be scared of monsters|check for monsters|monster under the bed
+Hunt Easter eggs|egg hunt|easter egg hunt|easter egg hunts|egg hunts|go on an easter egg hunt|easter egg hunting
+Sit on Santa's lap|visit santa|see santa|take pictures with santa|santas lap|meet santa
+Sit in a high chair|high chair|highchair|sit in highchairs|use a high chair|sit in high chairs
+Sit in a car seat|car seat|carseat|car seats|use a car seat|ride in a car seat|sit in the back seat
+Booster seat|sit in a booster seat|booster chair|use a booster seat
+Sit crisscross applesauce|crisscross applesauce|sit criss cross|sit cross legged|criss cross apple sauce
+Ride a school bus|school bus|ride the bus|ride the school bus|take the school bus|take the bus to school|ride the bus to school|take the bus
+Ride a merry-go-round|merry go round|merry go rounds
+Ride a scooter|scooter|scooters|ride scooters|scootering|scoot
+Ride with training wheels|use training wheels|ride a bike with training wheels|training wheel
+Roll down hills|roll down a hill|roll in the grass
+Do cartwheels|cartwheels|cartwheel|do a cartwheel|handstands|do handstands
+Do somersaults|somersaults|somersault|do a somersault|forward rolls|roly poly
+Spin until dizzy|spin around|get dizzy|spin|spin in circles|spin around in circles|spinning
+Hang upside down on monkey bars|hang upside down|play on monkey bars|play on the monkey bars|climb on monkey bars|swing on monkey bars
+Play in the mud|mud|play in dirt|get muddy|play in the dirt|roll in the mud
+Build sandcastles|sand castles|sandcastle|sandcastles|make sandcastles|make sand castles|build a sandcastle|build sand castles
+Build snowmen|build a snowman|make a snowman|snowman|make snowmen
+Make snow angels|snow angels
+Have snowball fights|snowball fight|snowball fights|throw snowballs
+Have water balloon fights|water balloons|water balloon fight|water balloon fights|throw water balloons|water fights
+Have food fights|throw food|food fight|food fights
+Catch bugs|bugs|collect bugs|catch butterflies|look for bugs|play with worms
+Eat dirt|eat mud|eat worms
+Collect Pokemon cards|pokemon cards|trading cards
+Trade pokemon cards|trade cards|trading pokemon
+Collect stickers|stickers|sticker books|put stickers on everything
+Play with Play-Doh|play doh|playdough|play with playdough|play dough|playdoh|play with clay|make things with playdough
+Play with blocks|blocks|build with blocks|building blocks|block building|toy blocks
+Play with slime|make slime|slime
+Play with action figures|action figures|play with superheroes
+Play with Barbies|barbies|barbie|barbie dolls|play barbies|play with barbie dolls|play barbie
+Play with toy cars|play with cars|toy cars|play cars|toy trucks|play with trucks|play with toy trucks
+Play with hot wheels|hot wheels
+Play with trains|train set|toy trains|play with toy trains
+Play with bubbles|bubbles
+Play with food|play with their food
+Play in the bathtub|play in the bath|play with bath toys|bath time|bathtime
+Play in a ball pit|ball pit|ball pits|ballpit|play in ball pits
+Play in a bounce house|bouncy castle|bouncy house|bounce houses|jump in a bounce house|bouncy castles|moonwalk|bouncy houses|jump in bounce houses
+Play at the park|go to the park|park
+Play cops and robbers|cops and robbers
+Play kickball|kickball
+Play tetherball|tetherball
+Play duck duck goose|duck duck goose
+Play freeze tag|freeze tag
+Play red light green light|red light green light
+Play Simon says|simon says
+Play patty cake|patty cake|pat a cake|pattycake
+Play the floor is lava|floor is lava|lava|pretend the floor is lava|the ground is lava
+Play Roblox|roblox
+Play Minecraft|minecraft
+Finger paint|finger painting|paint with fingers|fingerpaint|paint with their fingers
+Use crayons|crayons|crayon|draw with crayons
+Use sidewalk chalk|chalk|sidewalk chalk|draw with chalk|chalk art|draw with sidewalk chalk|play with chalk|chalk drawing|draw on the sidewalk
+Wear costumes|wear costumes in public|wear a costume
+Wear a cape|play superhero|play superheroes|superheroes|superhero
+Wear light-up shoes|light up shoes|light up sneakers
+Wear Velcro shoes|velcro shoes|velcro
+Wear a bib|bib|bibs|wear bibs
+Drink from a sippy cup|sippy cup|sippy cups|use a sippy cup|drink out of a sippy cup|use sippy cups|drink from sippy cups
+Drink juice boxes|juice boxes|drink a juice box|drink juice|capri sun
+Drink chocolate milk|chocolate milk|drink milk
+Drink from a bottle|bottle|baby bottle|bottles|drink out of a bottle|bottle feed|drink from a baby bottle|drink bottles|drink baby formula
+Eat Happy Meals|happy meal|eat a happy meal|get a happy meal|get happy meals|mcdonalds happy meal
+Eat Lunchables|lunchables
+Eat baby food|baby food
+Refuse vegetables|not eat vegetables|don't eat vegetables|hate vegetables|not eat their vegetables|refuse to eat|picky eating|don't eat their vegetables|not eat veggies|complain about vegetables|picky eaters|be picky eaters|picky
+Spit up|spit
+Put things in their mouth|put everything in their mouth|put toys in their mouth|chew on everything
+Stick out their tongue|stick out tongue|stick tongue out|stick their tongue out
+Make faces|silly faces|make silly faces|funny faces
+Make fart noises|armpit farts|fart noises
+Giggle|laugh a lot|giggling|laugh|laugh at farts
+Say goo goo|baby talk|babble|goo goo ga ga|babbling
+Tell knock knock jokes|knock knock jokes
+Sing the ABCs|abcs|sing the alphabet|alphabet|abc|sing the alphabet song|say the alphabet|recite the alphabet|abc song|sing abc
+Sing nursery rhymes|nursery rhymes|nursery rhyme
+Sing Baby Shark|baby shark
+Watch Bluey|bluey
+Watch Cocomelon|cocomelon
+Watch Paw Patrol|paw patrol
+Watch Sesame Street|sesame street
+Watch Peppa Pig|peppa pig
+Learn the alphabet|learn abcs|learn their abcs|learn the abcs|learn|learning|learn to count
+Learn to read|learn to write|read aloud
+Learn to walk|toddle
+Potty train|potty training|get potty trained|potty trained|toilet training
+Get a timeout|time out|time outs|get put in time out|timeouts|go to time out|timeout|go in timeout|sit in time out|get time outs|get a time out
+Get grounded|grounded|get in trouble|get punished|in trouble|get in trouble with their parents
+Get detention|detention
+Get tucked in|get tucked into bed|be tucked in
+Get piggyback rides|piggyback rides|piggyback|piggy back rides|piggyback ride|ride on someones back
+Ride on their dad's shoulders|ride on shoulders|sit on their dads shoulders|ride on dads shoulders|sit on shoulders
+Get carried|be carried|get picked up|carried|be held|get carried around
+Get spanked|spankings|get a spanking|spanking|get smacked
+Raise their hand|raise hand|raise their hands|raise your hand
+Take field trips|field trip|field trips|go on field trips|go on a field trip|school trips|school trip
+Go to daycare|daycare|preschool|go to preschool|nursery|go to nursery
+Go to summer camp|summer camp|go to camp|camp
+Go to kindergarten|kindergarten
+Go to bed early|sleep early
+Stay up past bedtime|stay up late|stay up past their bedtime|sneak out|stay up
+Hold a parent's hand|hold hands|hold hands crossing the street|hold moms hand|hold their moms hand|hold their parents hand|hold hands with their parents|hold hands in a line
+Bite|biting|bite people|bite others|bite each other
+Hit|hit people|slap|hit each other
+Fight over toys|fight|fighting|fight with siblings|fight with their siblings|argue over toys|fight each other|wrestle
+Refuse to share|share|not share|don't share|share toys
+Steal cookies|sneak cookies
+Pull pranks|pranks|prank people|prank|play pranks
+Ding dong ditch|knock down ginger|ring doorbells and run away|knock and run|ding dong ditching|doorbell ditch
+Be afraid of the dark|afraid of the dark|scared of the dark|fear of the dark|be scared of the dark|get scared of the dark|fear the dark
+Sleep with a night light|night light|nightlight|use a night light|sleep with a nightlight|use a nightlight|sleep with the light on|have a night light
+Sleep in their parents' bed|sleep with parents|sleep with their parents|sleep in parents bed|sleep in mommy and daddys bed|sleep with mom and dad|sleep in their parents room|sleep with their mom
+Ask are we there yet|are we there yet|say are we there yet|ask if we are there yet
+Make friendship bracelets|friendship bracelets|loom bands|rainbow loom|make bracelets
+Make paper airplanes|paper airplanes|paper planes|make paper planes
+Pretend to be a superhero|pretend to be superheroes
+Act like animals|pretend to be animals|make animal noises|bark like a dog
+Swim with floaties|floaties|wear floaties|arm bands|water wings|armbands
+Use a kiddie pool|kiddie pool|paddling pool|swim in a kiddie pool|play in a kiddie pool
+Run through sprinklers|sprinklers|run through a sprinkler|play in the sprinkler|play in the sprinklers|run through the sprinkler|run through the sprinklers
+Have a babysitter|babysitter|get babysat|need a babysitter|babysitters
+Beg for candy|beg|beg for things|beg for stuff|ask for candy
+Beg for toys|ask for toys|ask parents for money|ask for money|ask for things
+Race everywhere|race|race each other|races
+Eat snow|eat icicles
+Eat the crust off sandwiches|cut the crust off|cut the crusts off sandwiches|not eat the crust|cut off the crust
+Read picture books|picture books|read kids books|read childrens books
+Say potty words|potty mouth|say poopy
+Hopscotch|play hopscotch
+
+[drop]
+time out
+go in timeout
+easter egg hunt
+pretend the floor is lava
+be scared of the dark
+go trick or treating
+go on field trips

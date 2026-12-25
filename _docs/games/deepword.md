@@ -31,7 +31,9 @@ less in that prompt, so never an Abyss answer or a Seafloor find): the same unde
 so on), or one edit away (a letter wrong, missing, extra, or two swapped) for five letters or more with the first
 letter right, or two edits from nine letters typed, each only when exactly one known answer is that close; a list's
 guard names (`q` in its rank data, written by `curate.js apply` from `tools/guard.js`: well-known names one or two
-letters from an answer, like Iceland next to Ireland) are never guessed.
+letters from an answer, like Iceland next to Ireland, and number words like "eighty nine" next to 81) are never
+guessed. Two names are only treated as the same thing there when one answer has both as spellings, never through a
+chain of answers: with this many answers a chain joins nearly everything, and Australia was read as Austria.
 
 **C, "Did you mean …?" buttons** (`suggest`, at most two; the player has to press one): known answers one edit away
 (two from seven letters), and one deep answer with the first letter right, one edit away from seven letters typed
@@ -88,6 +90,12 @@ questions about it, always ones anybody can answer; the page never names the the
 for another question and run `node tools/plan.js` (it refuses a day without one question from each category, a
 fourth themed question or a wrong question text); never touch a day that has come, and leave a week before the day
 you change.
+
+**Rewording a question** keeps its position, so change its words in every place at once: the `p(...)` line, its lines in
+`tools/calendar.txt`, and the first line of its curated file when that is a `prompt:` file (`l-<list>@<position>.txt` or
+`p<position>.txt`), or `curate.js apply` refuses. Then run `node tools/plan.js` and `apply`. Leave alone the words of a
+question that is a Mainstream board (`mainstream/boards.js` finds it by its words), was asked in the last 30 days (Past
+dives) or is planned for the coming week. Check the new words both ways: what they let in and what they shut out.
 
 **Before the end of 2027** plan the next year with `node tools/plan.js fill 20280101 20281231 [dates file]`, which
 asks the questions rested longest first (a `later | 1402 1403` line in the dates file names hard ones to leave for
@@ -295,7 +303,11 @@ data and room state don't depend on any of this.
 near-black navy with two small steps cut from each corner (`--cut`), aqua marks depth and the main buttons, pink the
 current prompt, the points and the send button, and faint scan lines (`#scan`) lie over everything. The menu and the
 results are open pages over the water, with no card. The answer box sits right under the question, so a phone's
-keyboard never covers it.
+keyboard never covers it. With the keyboard up on a phone (`pointer:coarse` only), an upright dive puts
+Quit, the depth, the points and the round buttons in one row, and a sliver (220 px or less, or 300 on an upright
+phone) shows only the prompt, the box and the line under it, so "isn't on the list" and "Did you mean" are always in
+view: `low()` sets the class `.low` on `#app` from `visualViewport`, because an iPhone's keyboard covers the page
+without making it shorter.
 
 **Sending an answer:** nothing on screen says whether an answer counts until it is sent (Dive and Brawl;
 `clearCheck` only clears the last message while typing); a wrong one can be tried again while there is air. The
@@ -320,3 +332,6 @@ fish of whoever is out (a bot's shows the player's own). In a Brawl a player's o
 wear, checked by `kit.parse`) and `em` (the time of their last emote); neither is read by the rules, and only
 someone with the Locker sees them. The code between the `answers and scoring` markers doesn't know about any of
 this. `kitlooks.test.mjs` checks that a dive scores the same whatever is worn.
+
+**The notch and messages on phones:** `#top`, `.screen` and the sideways `.hud` keep at least the phone's own side margins
+(`safe-area-inset-left/right`). `#toast` wraps on phones and, during a dive, sits at the bottom instead of over the question.

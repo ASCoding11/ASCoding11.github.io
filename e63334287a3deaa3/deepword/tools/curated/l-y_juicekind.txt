@@ -35,6 +35,74 @@ blueberry
 passion fruit
 berry
 --- 30
+pear
+blood orange
+tangerine
+apple cider
+strawberry kiwi
+strawberry banana
+lychee
+papaya
+raspberry
+blackberry
+acai
+dragon fruit
+black currant
+cucumber
+kale
+ginger
+clam
+tropicana
+minute maid
+simply orange
+ocean spray
+mott's
+juicy juice
+capri sun
+welch's
+sunny d
+hi-c
+hawaiian punch
+freshly squeezed
+beetlejuice
+banana
+melon
+Mixed fruit
+tropical juice
+cran-grape
+cran-raspberry
+cranapple
+Kool-Aid
+Snapple
+dole
+concentrate
+limeade
+Ribena
+apricot
+wheatgrass
+pulp
+pulp free
+spinach
+cantaloupe
+honeydew
+potato
+pineapple orange
+orange mango
+Fresh juice
+Apple and blackcurrant
+Innocent
+Black cherry
+elderberry
+onion
+cabbage
+tamarind
+star fruit
+Robinsons
+pumpkin juice
+Apple mango
+Orange and passion fruit
+rhubarb
+pom wonderful
 
 [gem]
 sugarcane
@@ -60,9 +128,9 @@ Appy Fizz
 Real fruit juice|dabur real
 Paper Boat
 Frooti
-Jumex
+Jumex|jumex nectar
 Del Valle
-Kern's|kerns
+Kern's|kerns|kerns nectar
 Goya
 Langers
 Lakewood
@@ -88,100 +156,99 @@ Ssips
 Fruitopia
 Little Hug
 Kool-Aid Bursts
-Mixed fruit|multifruit
-Tutti frutti
+Mixed fruit|multifruit|mixed fruit juice|fruit juice|fruit|fruits|mixed|mixed juice|mixed fruits|multi fruit|mix juice
+Tutti frutti|tutti frutti juice
 ACE juice|ace
-Apple mango
-Apple cherry
-Apple raspberry
-Apple grape
-Apple pear
-Apple kiwi
-Apple banana
+Apple mango|apple mango juice|apple and mango|apple and mango juice|mango apple juice
+Apple cherry|apple cherry juice
+Apple raspberry|apple raspberry juice|apple and raspberry|apple and raspberry juice
+Apple grape|apple grape juice
+Apple pear|apple pear juice
+Apple kiwi|apple kiwi juice
+Apple banana|apple banana juice
 Pink grapefruit
 Ruby red grapefruit
 Cara cara orange
 Valencia orange
-Navel orange
-Seville orange
+Navel orange|navel orange juice
+Seville orange|seville orange juice
 Satsuma
-Pomelo
-Bergamot
-Ugli fruit
-Key lime
-Meyer lemon
-Finger lime
-Citron
-Sudachi
-Kabosu
-Amla
-Jamun
-Phalsa
+Pomelo|pomelo juice
+Bergamot|bergamot juice
+Ugli fruit|ugli fruit juice
+Key lime|key lime juice
+Meyer lemon|meyer lemon juice
+Finger lime|finger lime juice
+Citron|citron juice
+Sudachi|sudachi juice
+Kabosu|kabosu juice
+Amla|amla juice
+Jamun|jamun juice
+Phalsa|phalsa juice
 Wood apple
-Sapodilla|chikoo
+Sapodilla|chikoo|sapodilla juice
 Custard apple
-Mangosteen
-Rambutan
-Durian
-Salak
-Jabuticaba
-Pitanga
-Cajá|caja
+Mangosteen|mangosteen juice
+Rambutan|rambutan juice
+Durian|durian juice
+Salak|salak juice
+Jabuticaba|jabuticaba juice
+Pitanga|pitanga juice
+Cajá|caja|cajá juice
 Maracuja
-Graviola
-Naranjilla
-Tamarillo|tomate de arbol
-Mora
-Feijoa
-Kiwano|horned melon
-Pepino melon
+Naranjilla|lulo juice|jugo de lulo|naranjilla juice
+Tamarillo|tomate de arbol|tamarillo juice
+Mora|mora juice
+Feijoa|feijoa juice
+Kiwano|horned melon|kiwano juice
+Pepino melon|pepino melon juice
 Prickly pear|tuna fruit
-Rose apple
-Wax apple
-Loquat
+Rose apple|rose apple juice
+Wax apple|wax apple juice
+Loquat|loquat juice
 Concord grape
-Niagara grape
-Muscat grape
+Niagara grape|niagara grape juice
+Muscat grape|muscat grape juice
 Red grape
-Cloudberry
-Bilberry
-Chokecherry
-Saskatoon berry|serviceberry
-Rowan berry
-Rose hip
-Hawthorn
-Barberry
+Cloudberry|cloudberry juice
+Bilberry|bilberry juice
+Chokecherry|chokecherry juice
+Saskatoon berry|serviceberry|saskatoon berry juice
+Rowan berry|rowan berry juice
+Rose hip|rose hip juice
+Hawthorn|hawthorn juice
+Barberry|barberry juice
 Morello cherry
-Black cherry
-Damson
-Mirabelle
-Greengage
-Sloe
-Casaba melon
-Barley grass
-Parsley
-Cilantro
-Mint
-Lettuce
-Romaine
-Swiss chard
-Collard greens
-Broccoli
-Red bell pepper|bell pepper
-Fennel
-Jicama
-Radish
+Black cherry|black cherry juice
+Damson|damson juice
+Mirabelle|mirabelle juice
+Greengage|greengage juice
+Sloe|sloe juice
+Casaba melon|casaba melon juice
+Barley grass|barley grass juice
+Parsley|parsley juice
+Cilantro|cilantro juice
+Mint|mint juice
+Lettuce|lettuce juice
+Romaine|romaine juice
+Swiss chard|swiss chard juice
+Collard greens|collard greens juice
+Broccoli|broccoli juice
+Red bell pepper|bell pepper|red bell pepper juice
+Fennel|fennel juice
+Jicama|jicama juice
+Radish|radish juice
 Turnip
-Daikon
-Sweet potato
-Butternut squash
-Zucchini
-Bitter melon|karela
-Bottle gourd|lauki
-Moringa
-Lemongrass
-Black carrot
-Purple carrot
+Daikon|daikon juice
+Sweet potato|sweet potato juice
+Butternut squash|butternut squash juice
+Zucchini|zucchini juice
+Bitter melon|karela|bitter melon juice|bitter gourd|bitter gourd juice
+Bottle gourd|lauki|bottle gourd juice
+Moringa|moringa juice
+Lemongrass|lemongrass juice
+Black carrot|black carrot juice
+Purple carrot|purple carrot juice
 Nectar
 Fresh juice
 Juice box
@@ -193,25 +260,244 @@ Sparkling juice
 Ginger shot|wellness shot
 Detox juice
 Immunity juice
-Orange carrot ginger
-Apple ginger
-Beet ginger
-Kale apple
-Pineapple mint
-Watermelon mint
-Lemon ginger
-Strawberry watermelon
-Mango passion fruit
-Peach mango
-Pineapple coconut
-Cherry pomegranate
-Blueberry pomegranate
-Grape cranberry
-Pineapple banana
-Mango pineapple
-Guava pineapple
-Kiwi strawberry
-Orange tangerine
-Orange pineapple banana
-Banana strawberry orange
+Orange carrot ginger|orange carrot ginger juice
+Apple ginger|apple ginger juice
+Beet ginger|beet ginger juice
+Kale apple|kale apple juice
+Pineapple mint|pineapple mint juice
+Watermelon mint|watermelon mint juice
+Lemon ginger|lemon ginger juice
+Strawberry watermelon|strawberry watermelon juice
+Mango passion fruit|mango passion fruit juice
+Peach mango|peach mango juice
+Pineapple coconut|pineapple coconut juice
+Cherry pomegranate|cherry pomegranate juice
+Blueberry pomegranate|blueberry pomegranate juice
+Pineapple banana|pineapple banana juice
+Mango pineapple|mango pineapple juice
+Guava pineapple|guava pineapple juice
+Orange tangerine|orange tangerine juice
+Orange pineapple banana|orange pineapple banana juice
+Banana strawberry orange|banana strawberry orange juice
 Passion orange guava|pog
+Robinsons|robinsons squash|robinson's
+Vimto
+Fruit Shoot|fruit shoots|robinsons fruit shoot
+Oasis
+Tampico|tampico punch
+Kool-Aid|koolaid|kool aid|cool aid
+Hibiscus|hibiscus juice|sorrel|jamaica juice|agua de jamaica
+Hot pepper juice|jalapeno juice|pepper juice|chili juice|chilli juice
+Orange and passion fruit|orange passion fruit|orange passionfruit
+Apple and blackcurrant|apple blackcurrant|apple and black currant|blackcurrant and apple
+Citrus juice|citrus|citrus punch
+orange|orange juice|orangejuice|orange juce|fresh orange juice|fresh squeezed orange juice|florida orange juice|o j|ornage juice|orang juice|orange jucie|orange juise|oranje juice|oragne juice|orange juic
+apple|apple juice|applejuice|motts apple juice|cloudy apple juice|hot apple juice|appel juice|aple juice|apple jucie|apple juise|apple juce
+carrot|carrot juice|carrot punch|gajar juice|carrot and orange juice|carrots juice|carrott juice
+lemon|lemon juice|fresh lemon juice|lemon vinaigrette|lemon and oil|lemons juice
+sea buckthorn|sea buckthorn juice
+capri sun|capri sun juice|caprisun|capri suns
+black currant|blackcurrant juice|black currant juice|blackcurrent juice|black current|blackcurrent
+coconut|coconut juice|buko juice|coconut water|coco juice
+grape|grape juice|grapejuice|welchs grape juice|white grape juice|red grape juice|purple grape juice|grapes juice|grape jucie|concord grape juice
+cranberry|cranberry juice|cran juice|ocean spray cranberry|hot cranberry juice|cramberry juice|crandberry juice|cranbery juice|cran berry juice|white cranberry|white cranberry juice|cranberry cocktail|cranberry juice cocktail
+pineapple|pineapple juice|pine apple juice|dole pineapple juice|jugo de pina|pinapple juice|pinaple juice|pineaple juice
+tomato|tomato juice|tomato juice on a plane|tomatoe juice|tamato juice|tomatoes juice
+v8|v8 juice|vegetable juice|v8 vegetable juices|v 8|veggie juice|veg juice|veggie|vegetables|vegetable juices
+prune|prune juice|plum juice|prunes juice
+grapefruit|grapefruit juice|pink grapefruit juice|ruby red grapefruit juice|grape fruit juice|grapefuit juice|ruby red
+tamarind|tamarind juice|agua de tamarindo|tamarindo|tamarind drink|tamarind agua fresca
+sugarcane|sugarcane juice|ganne ka ras|ganna juice|nuoc mia|cane juice|sugar cane juice|sugar cane
+lime|lime juice|limes juice
+cucumber|cucumber juice
+pomegranate|pomegranate juice|anar juice|pom juice|pomegranite juice|pomagranate juice|pomegranate juce
+cherry|cherry juice|tart cherry juice|sweet cherry juice|cherries juice
+raspberry|raspberry juice|rasberry juice
+lingonberry|lingonberry juice|lingon drink|lingondricka
+date|date juice
+sauerkraut|kraut juice|sauerkraut juice|sourkraut juice
+clam|clam juice|clam broth|clam stock
+ginger|ginger juice|gnamakoudji|jus de gingembre|tangawizi juice
+cranapple|cran apple juice|cranberry apple juice|cranapple juice
+fruit punch|fruit punch juice|punch|fruitpunch|froot punch
+mango|mango juice|mango nectar|aam ras drink|jugo de mango|rubicon mango|mangos juice|mangoe juice
+guava|guava juice|guava nectar|jugo de guayaba
+peach|peach juice|peach nectar|peaches juice
+pear|pear juice|pear nectar|pears juice
+apricot|apricot nectar|apricot juice
+tart cherry|sour cherry juice|vyssinada|visne suyu|morello cherry juice|albaloo sharbat
+watermelon|watermelon juice|agua de sandia|watermelon agua fresca|tarbooz juice|water melon juice|watermellon juice
+passion fruit|passion fruit juice|passionfruit juice|maracuya juice|jugo de maracuya|parcha juice
+lychee|lychee juice|lychee drink|litchi juice|lichi juice
+papaya|papaya juice|jugo de papaya|papaya nectar|pawpaw juice
+soursop|soursop juice|guanabana juice|jugo de guanabana|champola|guanabana nectar|graviola
+tangerine|tangerine juice|mandarin juice|clementine juice
+beet|beet juice|beetroot juice|beets juice
+celery|celery juice
+wheatgrass|wheatgrass juice|wheatgrass shot|wheat grass juice
+aloe vera|aloe juice|aloe drink|aloe vera juice|aloe vera drink
+noni|noni juice
+acai|acai juice|acai berry juice
+birch|birch juice
+calamansi|calamansi juice|kalamansi juice|calamondin juice
+clamato|clamato juice
+cashew|cashew juice|suco de caju|cashew apple juice
+minute maid|minute maid orange juice|minute maid juice|minutemaid|minute maid apple juice
+tropicana|tropicana orange juice|tropicana juice|tropicanna
+simply orange|simply juice|simply|simply apple
+Ceres Fruit Juices|ceres juice
+cantaloupe|cantaloupe juice
+elderberry|elderberry juice
+spinach|spinach juice
+cherimoya|cherimoya juice|chirimoya juice
+star fruit|carambola juice|starfruit juice|star fruit juice
+cran-grape|cranberry grape juice|grape cranberry|cran-grape juice
+green|citrus green juice|cold pressed green juice
+yuzu|yuzu juice
+freshly squeezed|freshly squeezed orange juice|squeezed orange juice|fresh squeezed|fresh orange
+blood orange|blood orange juice
+potato|potato juice
+strawberry kiwi|kiwi strawberry|strawberry kiwi juice|kiwi strawberry juice|strawberry and kiwi
+strawberry|strawberry juice|strawbery juice|strawberries juice|straberry juice
+kiwi|kiwi juice|kiwi fruit juice|kiwifruit juice
+blueberry|blueberry juice|bluberry juice|blue berry juice
+berry|berry juice|berries|mixed berry juice|berry blend|mixed berries
+acerola|acerola juice
+cran-raspberry|cran-raspberry juice|cranberry raspberry|cranraspberry|cranberry raspberry juice|cranberry and raspberry
+apple cider|apple cider juice|cider
+sparkling grape|sparkling grape juice
+pineapple orange|pineapple orange juice|orange pineapple|orange pineapple juice|orange and pineapple
+orange mango|orange mango juice|orange and mango|mango orange|mango orange juice|orange and mango juice
+strawberry banana|strawberry banana juice
+mango peach|mango peach juice
+blackberry|blackberry juice
+dragon fruit|dragon fruit juice|dragonfruit juice
+aronia|aronia juice
+honeydew|honeydew juice
+turmeric|turmeric juice
+cabbage|cabbage juice
+onion|onion juice
+garlic|garlic juice
+olive|olive juice|olive brine|olives juice
+r.w. knudsen|r.w. knudsen juice
+banana|banana juice
+melon|melon juice|mellon juice
+kumquat|kumquat juice
+fig|fig juice
+nectarine|nectarine juice
+gooseberry|gooseberry juice
+mulberry|mulberry juice
+raisin|raisin juice
+persimmon|persimmon juice
+jackfruit|jackfruit juice
+quince|quince juice
+boysenberry|boysenberry juice
+currants|currants juice
+goji berry|goji berry juice|goji juice
+rhubarb|rhubarb juice
+huckleberry|huckleberry juice
+marionberry|marionberry juice
+golden berry|golden berry juice
+pluot|pluot juice
+tropical juice|tropical|tropical fruit|tropical fruit juice|tropical fruits|tropical punch
+pulp|with pulp|orange juice with pulp|pulpy orange juice|extra pulp
+pulp free|orange juice no pulp|no pulp orange juice
+sunny d|sunny delight|sunnyd
+hi-c|high c|hic
+juicy juice|juicyjuice
+ocean spray|oceanspray|ocean spray cranberry juice
+pickle|pickles juice|dill pickle juice
+concentrate|juice from concentrate|orange juice concentrate
+martinellis apple juice|martinellis|martinelli's|martinellis sparkling cider
+birch|birch sap
+cranapple|apple cranberry|apple and cranberry|cranberry and apple
+
+[drop]
+juicer
+juice fasting
+juicero
+jilly juice
+drink mix
+sky juice
+sultana
+fruit syrup
+hemp juice
+juice
+orange juice
+apple juice
+carrot juice
+lemon juice
+sea buckthorn juice
+capri sun juice
+blackcurrant juice
+coconut juice
+grape juice
+cranberry juice
+pineapple juice
+tomato juice
+v8 juice
+prune juice
+grapefruit juice
+tamarind juice
+sugarcane juice
+lime juice
+cucumber juice
+pomegranate juice
+cherry juice
+raspberry juice
+lingonberry juice
+date juice
+v8 vegetable juices
+kraut juice
+clam juice
+ginger juice
+cran apple juice
+fruit punch juice
+mango juice
+guava juice
+peach juice
+pear juice
+apricot nectar
+sour cherry juice
+watermelon juice
+passion fruit juice
+lychee juice
+papaya juice
+soursop juice
+lulo juice
+tangerine juice
+beet juice
+celery juice
+wheatgrass juice
+aloe juice
+noni juice
+acai juice
+birch juice
+calamansi juice
+clamato juice
+cashew juice
+minute maid orange juice
+tropicana orange juice
+simply juice
+jumex nectar
+kerns nectar
+ceres juice
+hot cranberry juice
+cantaloupe juice
+elderberry juice
+guanabana nectar
+spinach juice
+cherimoya juice
+carambola juice
+cranberry apple juice
+cranberry grape juice
+citrus green juice
+cold pressed green juice
+calamondin juice
+hot apple juice
+yuzu juice
+freshly squeezed orange juice
+blood orange juice
+florida orange juice
+potato juice
+sauerkraut juice

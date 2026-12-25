@@ -169,9 +169,6 @@ tuck and roll
 chatter telephone
 moonwind
 
-[deep]
-# Nothing to write: every hand-written answer of weight 3 or more is on the said list.
-
 [add]
 # ---- more spellings and short names for answers the list already has
 woody|sheriff woody|woody pride|woodie|woody the cowboy
@@ -253,7 +250,7 @@ RC|rc car|remote control car
 Buster|buster the dog
 Lenny|lenny the binoculars
 Etch|etch a sketch
-Mr. Spell|mr spell|speak and spell
+Mr. Spell|mr spell|speak and spell|mister spell
 Rocky Gibraltar|rocky
 Mr. Shark|mr shark
 Troll Doll|troll|trolls
@@ -264,17 +261,17 @@ Rollerbob
 Janie
 Mr. Mike|mr mike
 Barrel of Monkeys|monkeys|barrel o monkeys
-Bucket O Soldiers|green army men|army men|bucket of soldiers|toy soldiers|soldiers
+Bucket O Soldiers|green army men|army men|bucket of soldiers|toy soldiers|soldiers|army guys|parachute men|green army guys|green soldiers
 Tour Guide Barbie
 Utility Belt Buzz
 Rock 'Em Sock 'Em Robots|rock em sock em robots
-Big Baby
+Big Baby|the baby|baby|the baby doll|baby doll
 Chunk
 Twitch
 Sparks
-Chatter Telephone|chatter phone|the chatter telephone
+Chatter Telephone|chatter phone|the chatter telephone|chatter|the phone|toy phone|telephone
 Cymbal Monkey|the monkey|cymbal banging monkey
-Peas-in-a-Pod|peas in a pod|peatey peatrice and peanelope
+Peas-in-a-Pod|peas in a pod|peatey peatrice and peanelope|peas|the peas
 Dragon the Cat|dragon
 Bonnie's Mom|bonnies mom|mrs anderson
 Bonnie's Dad|bonnies dad|mr anderson
@@ -290,7 +287,7 @@ Melephant Brooks
 Chairol Burnett
 Carl Reineroceros
 Bitey White
-Pizza Planet Truck|the pizza planet truck
+Pizza Planet Truck|the pizza planet truck|pizza planet
 Smarty Pants
 Atlas
 Snappy
@@ -838,6 +835,34 @@ Vishnu
 Durga
 Hanuman
 Ravana
+woody|cowboy|the cowboy|sherif woody
+buzz lightyear|space ranger|the space ranger|buzz lightyeer
+jessie|cowgirl|the cowgirl|jessy
+bo peep|bow peep|little bo beep
+rex|dinosaur|the dinosaur|t rex
+hamm|pig|the pig|piggy bank|dr porkchop
+slinky dog|slinkey|the dog|sausage dog
+mr potato head|potato man
+forky|fork|the fork
+aliens|the claw|green aliens|squeaky aliens
+lotso|pink bear|purple bear|strawberry bear|teddy bear|the teddy bear|the pink bear|lots of hugs|lotto
+bullseye|the horse|horse|woodys horse|bulls eye
+wheezy|penguin|the penguin|weezy
+mr pricklepants|hedgehog|the hedgehog
+trixie|triceratops|the triceratops|trixy
+buttercup|unicorn|the unicorn
+sarge|sergeant|sargent
+ducky|ducky and bunny
+Lilypad|lily|tablet|the tablet|lily pad
+Scud|sids dog
+Hannah|sids sister
+Molly|andys sister|baby molly
+Stretch|octopus|the octopus|stretch the octopus
+Geri|the toy cleaner|toy cleaner
+zurg|zerg
+stinky pete|pete
+Combat Carl|combat karl
+Al McWhiggin|al toy barn|als toy barn
 
 [drop]
 # The same character twice under a longer name: the longer name is now a spelling of the short one (see [add]).
@@ -858,5 +883,3 @@ husband fish
 husband crab
 lewis hamilton
 dusty crophopper
-
-[show]

@@ -137,7 +137,6 @@ Nasonov gland
 Dufour's gland|dufours gland
 Mandibular gland
 Hypopharyngeal gland
-Palpi
 Androconia|scent scales
 Hair pencils
 Osmeterium
@@ -145,7 +144,7 @@ True legs
 False legs
 Cremaster
 Wing margin
-Wing apex
+Wing apex|wing tip
 Tornus
 Discal spot
 Epipleuron
@@ -169,7 +168,7 @@ Shell plates
 Armor|armour
 Spots
 Stripes
-Fuzz
+Fuzz|fur|furry body|hairy body
 Mouthparts
 Belly
 Back
@@ -177,7 +176,7 @@ Neck
 Face
 Muscles
 Flight muscles
-Venom
+Venom|poison
 Eye stalks|eyestalks
 Tracheal gills|gills
 Siphon|breathing tube
@@ -208,7 +207,7 @@ Tergum|terga
 Sternum plates
 Sclerites|sclerite
 Wing hinge
-Ganglion
+Ganglion|ganglia
 Corpora allata
 Mushroom bodies
 Optic lobes
@@ -216,3 +215,40 @@ Antennal lobes
 Esophagus|oesophagus
 Rectum
 Lamina
+Scutum
+Stinger|sting
+Chelicerae|chelicera
+Elytra|elytron
+Tarsus|tarsi
+Maxillae|maxilla
+Cerci|cercus
+Pollen basket|pollen sac|pollen sacs
+Teeth|tooth
+Suction pads|pad|pads|sticky feet|toe pads|suction cups|suckers|sucker
+Light organ|light|glow
+Butt|bottom|rear|behind|bum|hind
+Front legs|arms
+Feet|toes
+Legs|long legs
+Labium|lips|lip
+Scales|dust|powder|wing dust
+Thorax|chest|torax
+Rostrum|snout|trunk
+Proboscis|straw|proboscus|probiscus
+Horn|antlers
+Pincers|pinchers|pincher|pinscher
+Spinnerets|spinner|web shooter|spinarets
+Antennae|antena|antenas|anteni|antenaes|feler
+Mandibles|mandables
+Six legs|6 legs
+Eight legs|8 legs
+Eight eyes|8 eyes
+Shell|skeleton|outer shell|hard shell
+Hair|tiny hairs
+Palps|palpi
+Trachea|tracheal tubes
+Eyes|big eyes|multiple eyes
+
+[drop]
+ganglia
+tracheal tubes

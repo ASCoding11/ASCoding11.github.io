@@ -131,12 +131,17 @@ sets of keys: A D W S, Space jump, J attack, I smash, K special, L shield, U gra
 and for player 2 the arrow keys with , . / ; [ and ' (or Numpad 1 to 6); with one player on the device both sets
 work. A key tapped for less than a frame still counts (`latch`). Gamepads use the standard layout (A jump, X attack,
 Y or the right stick smash, B special, shoulders shield, left trigger grab, right trigger Super, Start pause); with
-two local players the first two gamepads are players 1 and 2. On touch screens `#touch` has a stick that appears
+two local players the first two gamepads are players 1 and 2. They go through [controls.js](../site/controls.md) (`PAD`): `padInto` reads each
+player's own from `PAD.seat`, `padLatch` is what `latch` is for keys, `howHint` names keys or buttons, the shared script does the menus, and
+pulling a controller out opens the pause menu (either one with two players; online the fight carries on behind it). On touch screens `#touch` has a stick that appears
 under the left thumb and seven buttons (Grab on its own above Shield; Super, Shield, Special in the middle row;
 Smash, Jump, Attack below; Super glows when the bar is full); sideways they sit over the bottom corners and the
-camera keeps the fight between them, and upright they get their own strip under the fight (`body.portrait`) and the
+camera keeps the fight between them (`PADL` and `PADR` in `resize` are what the stick and the Super and Smash
+buttons take, safe areas included; `camUpdate` fits the fight into what's left and `CX` moves the middle of the
+picture there, so if a button moves inwards change those numbers with it), and upright they get their own strip under the fight (`body.portrait`) and the
 camera frames tighter so fighters aren't tiny. On touch the damage panels move to the top of the screen so they
-never share space with the buttons, and the camera leaves room for the panels either way. The pause and sound
+never share space with the buttons, and the camera leaves room for the panels either way. On touch the How to play list leaves out the
+keyboard keys (`body.touch .keys`), since each line starts with the name on its button. The pause and sound
 buttons carry `data-no-ad-refresh`. `AD_SLOT` is empty (one banner on the menu once it is filled in).
 
 **Speed.** `QUAL` steps quality down by itself when drawing takes more than about 11 ms a frame or frames come
@@ -162,3 +167,5 @@ sets. `window.SmashLooks` lends the game's drawing to the Locker (`on(ctx, fn)` 
 moment). `window.KERFUFFLE` (also `window.SMASHDUDES`) exposes the state for tests, including `sim(cfg, frames)`,
 which plays a match between computer players as fast as it can and returns who was knocked out at what damage
 (useful when changing a move's numbers), and `tin`, the touch input, which tests can set.
+
+**The notch:** the menu's `.inner` keeps at least the phone's own left margin (`safe-area-inset-left`), as the touch buttons do.

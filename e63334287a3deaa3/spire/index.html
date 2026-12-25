@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/e63334287a3deaa3/earlytap.js"></script> <!-- taps on the menu count while the game loads (see README) -->
 <script src="/e63334287a3deaa3/lang.js"></script>
 <script src="es.js"></script>
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
@@ -278,6 +279,7 @@ h1 span{color:var(--coral)}
 body.touch.playing #touch{display:block}
 #tLook{position:absolute;inset:0;pointer-events:auto;touch-action:none}
 #tStick{position:absolute;left:calc(24px + env(safe-area-inset-left,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));width:132px;height:132px;border-radius:50%;background:rgba(24,22,58,.28);border:3px solid rgba(255,250,242,.8);pointer-events:auto;touch-action:none}
+#tStick::before{content:'';position:absolute;inset:-26px;border-radius:50%}   /* a thumb that lands beside it still counts */
 #tStick i{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:var(--paper);border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink)}
 .tb{position:absolute;pointer-events:auto;touch-action:none;width:58px;height:58px;border-radius:50%;border:3px solid var(--ink);background:rgba(255,250,242,.9);color:var(--ink);font:400 15px var(--f-d);letter-spacing:.03em;box-shadow:0 4px 0 var(--ink);padding:0;-webkit-user-select:none;user-select:none}
 .tb.on{background:var(--sun);transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
@@ -285,7 +287,9 @@ body.touch.playing #touch{display:block}
 #tPause{left:calc(10px + env(safe-area-inset-left,0px));top:calc(10px + env(safe-area-inset-top,0px));width:44px;height:44px;font-size:14px}
 #tView{right:calc(47px + env(safe-area-inset-right,0px));bottom:calc(148px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:center}
 #tView svg{width:30px;height:30px;display:block}
-body.touch #hint,body.touch #lockHint,body.touch #reticle{display:none}
+.padonly,body.pad #coach .kbonly,body.pad #coach .touchonly{display:none}
+body.pad #coach .padonly{display:inline}
+body.pad #hint,body.pad #lockHint,body.touch #hint,body.touch #lockHint,body.touch #reticle{display:none}
 body.touch #keysMenu,body.touch #keysPause,body.touch .kbonly{display:none}
 body.touch #top{top:calc(8px + env(safe-area-inset-top,0px));left:calc(50% + 10px)}
 body.touch .pill{padding:2px 8px 3px}
@@ -305,6 +309,9 @@ body.touch #specBar span{flex:1 1 100%;text-align:center;white-space:nowrap}
 body.touch #specBar:not([hidden])~#feed{top:calc(150px + env(safe-area-inset-top,0px))}
 body.touch #banner{width:calc(100% - 150px)}
 body.touch #coach{bottom:calc(224px + env(safe-area-inset-bottom,0px));font-size:15px;white-space:normal}
+@media (orientation:portrait){body.touch #coach{top:calc(80px + env(safe-area-inset-top,0px));bottom:auto;left:calc(50% + 24px);width:max-content;max-width:calc(100% - 130px)}} /* over the sky, not over the climber's feet */
+@media (max-width:380px){body.touch #secLbl{letter-spacing:0;font-size:9.5px}}
+body.touch #hbar{z-index:0} /* keeps your dot under the Pause and results cards */
 body.touch #banner{top:30%}
 body.touch #banner b{font-size:clamp(28px,9vw,46px)}
 @media (orientation:landscape){
@@ -312,7 +319,7 @@ body.touch #banner b{font-size:clamp(28px,9vw,46px)}
   body.touch #top{left:50%}
   body.touch #nameBox{max-width:calc(100vw - 330px)}
   body.touch #banner{top:32%}
-  body.touch #coach{bottom:calc(20px + env(safe-area-inset-bottom,0px));max-width:calc(100% - 440px)}
+  body.touch #coach{bottom:calc(20px + env(safe-area-inset-bottom,0px));max-width:calc(100% - 480px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px))}
   body.touch #specBar{top:calc(56px + env(safe-area-inset-top,0px));left:50%;right:auto;transform:translateX(-50%);flex-wrap:nowrap;white-space:nowrap;max-width:calc(100% - 300px)}
   body.touch #specBar span{flex:0 1 auto}
   body.touch #specBar:not([hidden])~#feed{top:calc(112px + env(safe-area-inset-top,0px))}
@@ -347,8 +354,8 @@ body.touch #banner b{font-size:clamp(28px,9vw,46px)}
     <div id="reticle" hidden><svg viewBox="-11 -11 22 22" aria-hidden="true"><g class="ro"><path class="arm" d="M0-9V-4M0 4V9M-9 0H-4M4 0H9"/><circle class="small" r=".9"/><circle class="big" r="2.6"/></g><g class="rx"><path class="arm" d="M0-9V-4M0 4V9M-9 0H-4M4 0H9"/><circle class="small" r=".9"/><circle class="big" r="2.6"/></g></svg></div>
     <div id="lockHint" class="out" hidden>Click to aim</div>
     <div id="coach" hidden>
-      <div class="c0"><span class="kbonly"><kbd data-kb="forward left back right" data-kb-short data-kb-join="" data-kb-sep="">WASD</kbd> to move · the mouse looks around</span><span class="touchonly">Push the <b>stick</b> to move · drag to look around</span></div>
-      <div class="c1"><span class="kbonly"><kbd data-kb="jump" data-kb-short>Space</kbd> to jump</span><span class="touchonly">Tap <b>JUMP</b></span></div>
+      <div class="c0"><span class="kbonly"><kbd data-kb="forward left back right" data-kb-short data-kb-join="" data-kb-sep="">WASD</kbd> to move · the mouse looks around</span><span class="touchonly">Push the <b>stick</b> to move · drag to look around</span><span class="padonly">Left stick to move · right stick to look around</span></div>
+      <div class="c1"><span class="kbonly"><kbd data-kb="jump" data-kb-short>Space</kbd> to jump</span><span class="touchonly">Tap <b>JUMP</b></span><span class="padonly"><kbd data-pad-key="a">A</kbd> to jump</span></div>
       <div class="c2">Follow the <b>gold arrow</b> up · red sends you back</div>
     </div>
     <div id="hint" class="kbonly"><span id="hintShift"><kbd data-kb="shiftLock" data-kb-short>Shift</kbd> shift lock on</span><span id="hintView" hidden><kbd data-kb="view" data-kb-short>V</kbd> first person</span><span><kbd data-kb="reset" data-kb-short>R</kbd> <i id="hintReset" style="font-style:normal">restart</i></span><span><kbd>Esc</kbd> menu</span></div>
@@ -483,6 +490,7 @@ body.touch #banner b{font-size:clamp(28px,9vw,46px)}
         <button class="btn alt" id="leave" type="button">Leave</button>
       </div>
       <p class="msg" id="inviteMsg"></p>
+      <div data-pad-list hidden></div>
       <div class="hostbox" id="hostBox" hidden>
         <div class="label" style="margin-top:0">Host options · next tower</div>
         <div class="row"><span style="min-width:78px">Clock</span><div class="seg" id="setLen"><button type="button" data-v="2">2 min</button><button type="button" data-v="4">4</button><button type="button" data-v="6">6</button><button type="button" data-v="8">8</button></div></div>
@@ -516,8 +524,9 @@ body.touch #banner b{font-size:clamp(28px,9vw,46px)}
 </div>
 
 <script src="../keybinds.js"></script>
+<script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
 <script src="../netsmooth.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
 <script src="../autores.js"></script>
 <script src="../colyseus.js"></script> <!-- the game relay: online rooms go through it (see README) -->
 <script src="../netrelay.js"></script>
@@ -2798,7 +2807,7 @@ function updateHud(){
   if(!G.finished)G.finT=G.t-G.startT;
   if(G.mode==='obby'){const st=obbyStageOf(G.cp);setText('secLbl','Stage '+Math.min(OBBY_STAGES,G.cp+1)+' of '+OBBY_STAGES);setText('towerName',WORLDS[st.world].name)}
   else if(G.mode==='practice'){setText('secLbl',['Easy','Normal','Hard'][G.pracD===0?0:G.pracD===1?2:1]+' · try '+(G.tries||1));setText('towerName',W.name)}
-  else{const k=secOf(me.y);setText('secLbl',(G.finished?'Finished · ':'')+'Section '+(k+1)+' of '+W.sections.length);setText('towerName',W.name)}
+  else{const k=secOf(me.y);setText('secLbl',G.finished&&touchUI?'Finished':(G.finished?'Finished · ':'')+'Section '+(k+1)+' of '+W.sections.length);setText('towerName',W.name)}
   // height bar
   if(W.kind==='tower'){
     const top=W.top,list=[{id:'me',y:me.y,c:myColor,n:myName||'You'}];
@@ -2861,7 +2870,7 @@ $('keepClimb').onclick=()=>{G.spec=null;$('specBar').hidden=true;respawnMe();req
 // and spectating all let go of it. A refused request (Chrome refuses one made within about a second of Esc) is only
 // counted: after three in a row the "Click to aim" hint goes and the old drag-to-look carries on, but every click still
 // tries again, and any success starts the count over. Browsers without Pointer Lock just drag.
-function requestLock(){if(touchUI||!hasLock||!playing()||G.spec||G.pauseOpen||G.overlay||KB.busy()||locked())return;try{const r=canvas.requestPointerLock();if(r&&r.catch)r.catch(()=>{})}catch(e){G.lockFails=(G.lockFails||0)+1}}
+function requestLock(){if(touchUI||PAD.on||!hasLock||!playing()||G.spec||G.pauseOpen||G.overlay||KB.busy()||locked())return;try{const r=canvas.requestPointerLock();if(r&&r.catch)r.catch(()=>{})}catch(e){G.lockFails=(G.lockFails||0)+1}}
 // let go of the mouse on purpose (a menu or spectating), without the pause screen that losing it otherwise brings up
 function releaseLock(){if(!document.pointerLockElement)return;G.quietUnlock=true;try{document.exitPointerLock()}catch(e){}}
 let pauseShownAt=0;
@@ -2919,7 +2928,7 @@ addEventListener('keydown',e=>{
   keys[c]=true;if(e.repeat)return;
   if(G.pauseOpen)return;
   if(KB.is('jump',c))G.jumpQ=true;
-  if(KB.is('shiftLock',c)){G.shiftLock=!G.shiftLock;store.set('slock',G.shiftLock);feed('Shift lock '+(G.shiftLock?'on':'off'))}
+  if(KB.is('shiftLock',c))toggleShiftLock();
   if(KB.is('reset',c))selfReset();
   if(KB.is('zoomIn',c))zoomBy(-1);
   if(KB.is('zoomOut',c))zoomBy(1);
@@ -2927,9 +2936,30 @@ addEventListener('keydown',e=>{
   if(KB.is('view',c))toggleView();
 });
 addEventListener('keyup',e=>{keys[e.code]=false});
-addEventListener('blur',()=>{for(const k in keys)keys[k]=false;for(const k in tAct)tAct[k]=false;tMove.on=false;tMove.x=tMove.y=0});
+Controls.letGo(()=>{for(const k in keys)keys[k]=false;for(const k in tAct)tAct[k]=false;G.drag=null});
 $('keysMenu').addEventListener('click',()=>KB.open());
 $('keysPause').addEventListener('click',()=>KB.open());
+
+function toggleShiftLock(){G.shiftLock=!G.shiftLock;store.set('slock',G.shiftLock);feed('Shift lock '+(G.shiftLock?'on':'off'))}
+// Controllers (../controls.js): the left stick is the touch stick, and the buttons feed the same places as the touch buttons
+const PAD=Controls.pad({
+  playing:()=>playing()&&!G.pauseOpen&&!G.overlay&&!G.spec&&!KB.busy(),
+  move:(x,y)=>{tMove.x=x;tMove.y=y;tMove.on=!!(x||y)},
+  look:(x,y,dt)=>lookBy(x*3.4*dt*sens,y*2.3*dt*sens),
+  buttons:{a:'jump',rt:'jump',y:'view',view:'reset',rs:'shiftLock',lb:'zoomOut',rb:'zoomIn'},
+  labels:{jump:'Jump',view:'First / third person',reset:'Back to the start',shiftLock:'Shift lock',zoomOut:'Zoom out',zoomIn:'Zoom in'},
+  press:(a,on)=>{
+    if(on)initAudio();
+    if(a==='jump'){tAct.jump=on;if(on)G.jumpQ=true}
+    else if(!on)return;
+    else if(a==='reset')selfReset();else if(a==='shiftLock')toggleShiftLock();else if(a==='view')toggleView();else zoomBy(a==='zoomIn'?-1:1);
+  },
+  pause:()=>showPause(),
+  resume:()=>{if(G.pauseOpen&&!KB.busy())resume()},
+  back:()=>{if(KB.busy())return false;if(G.pauseOpen)resume();else if(G.spec)showPause();else if(!$('obbyMenu').hidden)$('obbyBack').click();else return false},
+  first:'#resume,#resAgain,#obbyGo,#playBtn',
+  change:on=>{if(on)releaseLock()}
+});
 
 // Touch controls: a move stick, a jump button, drag anywhere else to turn the camera, pinch to zoom.
 function setTouchUI(on){if(on)releaseLock();touchUI=on;document.body.classList.toggle('touch',on);$('touchNote').hidden=!on}
@@ -3167,6 +3197,7 @@ function juice(dt,x,y,z){
 }
 function frame(now){
   const dt=Math.min(.1,Math.max(0,(now-last)/1000));last=now;
+  PAD.poll();   // before the step, so a press counts in this very frame
   try{update(dt)}catch(err){console.error(err)}
   requestAnimationFrame(frame);
 }

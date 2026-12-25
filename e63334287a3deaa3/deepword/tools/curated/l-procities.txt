@@ -116,10 +116,6 @@ inglewood
 orchard park
 landover
 
-[deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
-
 [add]
 # Real answers the list is missing:   Shown Name|other spelling|other spelling
 # or one more spelling for an answer: existing answer|new spelling
@@ -148,7 +144,7 @@ Pennsylvania
 Missouri
 Wisconsin
 Maryland
-Massachusetts
+Massachusetts|mass
 Ontario
 Alberta
 # States and provinces whose teams are all in one city, and other names for the cities.
@@ -233,11 +229,14 @@ Oklahoma County
 Essex County
 Suffolk County
 Canada
+san francisco|the bay
+vancouver|bc
+atlanta|atlanta georgia
+denver|denver colorado
+houston|houston texas
+boston|boston ma|boston mass
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
 foxborough|new england
 long island|elmont
-
-[show]
-# A better name to show for an answer: answer|Shown Name

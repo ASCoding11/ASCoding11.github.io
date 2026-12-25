@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/e63334287a3deaa3/earlytap.js"></script> <!-- taps on the menu count while the game loads (see README) -->
 <script src="/e63334287a3deaa3/lang.js"></script>
 <script src="es.js"></script>
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
@@ -230,6 +231,7 @@ h1 .w span:nth-child(odd){transform:rotate(-3deg)}h1 .w span:nth-child(even){tra
 /* ---------- touch ---------- */
 #touch{position:absolute;inset:0;pointer-events:none}
 #stick{position:absolute;left:calc(20px + env(safe-area-inset-left,0px));bottom:calc(22px + env(safe-area-inset-bottom,0px));width:124px;height:124px;border-radius:50%;background:rgba(36,22,63,.22);border:2.5px solid rgba(255,255,255,.85);box-shadow:0 0 0 2px rgba(36,22,63,.35);pointer-events:auto;touch-action:none}
+#stick::before{content:'';position:absolute;inset:-26px;border-radius:50%}   /* a thumb that lands beside it still counts */
 #stick i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(255,255,255,.8);border:2.5px solid var(--ink)}
 #tbtns{position:absolute;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));width:156px;height:146px;pointer-events:none}
 #tbtns button{position:absolute;border-radius:50%;border:2.5px solid var(--ink);background:rgba(255,248,238,.9);font-family:var(--f-b);font-weight:900;font-size:12px;box-shadow:0 3px 0 var(--ink);touch-action:none;padding:0;pointer-events:auto;color:var(--ink)}
@@ -237,7 +239,7 @@ h1 .w span:nth-child(odd){transform:rotate(-3deg)}h1 .w span:nth-child(even){tra
 #tJump{right:0;bottom:0;width:76px;height:76px;background:var(--sun)!important;font-size:14px!important}
 #tDive{right:86px;bottom:4px;width:60px;height:60px}
 #tGrab{right:10px;bottom:86px;width:56px;height:56px}
-#tMenu{position:absolute;right:calc(12px + env(safe-area-inset-right,0px));top:calc(10px + env(safe-area-inset-top,0px));pointer-events:auto;font-family:var(--f-b);font-weight:900;font-size:12px;border:2.5px solid var(--ink);border-radius:11px;background:rgba(255,248,238,.92);padding:6px 10px;box-shadow:0 2px 0 var(--ink);color:var(--ink)}
+#tMenu{position:absolute;right:calc(12px + env(safe-area-inset-right,0px));top:calc(10px + env(safe-area-inset-top,0px));pointer-events:auto;font-family:var(--f-b);font-weight:900;font-size:12px;border:2.5px solid var(--ink);border-radius:11px;background:rgba(255,248,238,.92);padding:6px 12px;min-height:40px;box-shadow:0 2px 0 var(--ink);color:var(--ink)}
 
 @media (max-width:760px){
   #hint{display:none}
@@ -297,6 +299,8 @@ body.touch #banner{top:30%}
   body.touch #tbtns{bottom:calc(10px + env(safe-area-inset-bottom,0px))}
   body.touch #cd{font-size:100px}
 }
+@media (pointer:coarse){#pracMap{font-size:16px}}   /* under 16 px an iPhone zooms in when you tap the box, and stays zoomed */
+@media (max-width:340px){.roomrow{flex-wrap:wrap}.roomrow .field{flex:1 1 100%}.roomrow .btn{flex:1}}   /* small phones: the room code gets a line of its own, so all of it shows */
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="tumble-trials" defer></script>
 <script src="/e63334287a3deaa3/elo.js" data-game="tumble-trials" defer></script>
@@ -310,7 +314,7 @@ body.touch #banner{top:30%}
   <section id="lobby" class="card" hidden>
     <div class="row" style="justify-content:space-between;align-items:flex-start;flex-wrap:nowrap">
       <div style="min-width:0"><h2 id="lobbyTitle">Lobby</h2><p class="code" id="lobbyCode"></p></div>
-      <button class="btn sm alt" id="lobbyMin" type="button">Hide</button>
+      <span style="display:flex;gap:6px;align-items:center"><kbd data-pad-key="view" hidden></kbd><button class="btn sm alt" id="lobbyMin" type="button">Hide</button></span>
     </div>
     <div class="lb-body">
       <ul id="plist"></ul>
@@ -465,6 +469,7 @@ body.touch #banner{top:30%}
         <button class="btn red" id="leave" type="button">Leave</button>
       </div>
       <p class="msg" id="inviteMsg"></p>
+      <div data-pad-list hidden></div>
       <label class="setting"><span>Sensitivity</span><input type="range" id="sens2" min="0.2" max="3" step="0.05"></label>
       <label class="setting"><span>Invert camera Y</span><input type="checkbox" id="invY2"></label>
       <label class="setting"><span>Music</span><input type="range" id="mus2" min="0" max="1" step="0.05"></label>
@@ -473,7 +478,7 @@ body.touch #banner{top:30%}
   </section>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
 <script src="../autores.js"></script>
 <script src="../modelkit.js"></script>
 <script src="../scenery.js"></script>
@@ -482,6 +487,7 @@ body.touch #banner{top:30%}
 <script src="isles.js"></script>
 <script src="kit.js"></script>
 <script src="../keybinds.js"></script>
+<script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
 <script src="../events.js"></script>
 <script src="../colyseus.js"></script> <!-- the game relay: online rooms go through it (see README) -->
 <script src="../netrelay.js"></script>
@@ -1293,15 +1299,19 @@ const B={
 function syncLevelMeshes(t,dt){for(const c of Lvl.dyn){c.mesh.position.copy(c.pos);c.mesh.quaternion.copy(c.quat);c.mesh.visible=c.active||!!c.showOff}for(const f of Lvl.anims)f(t,dt)}
 // a platform with its top at y, from z0 to z1 (either order), width w centred on x
 function pad(x,y,z0,z1,w,c,o){const d=Math.abs(z0-z1),th=(o&&o.th)||1.2;if(THEME.pad&&THEME.pad[c])c=THEME.pad[c];return B.box(Object.assign({p:[x,y-th/2,(z0+z1)/2],s:[w,th,d],tex:TX.foam(c),tile:2},o||{}))}
-function arch(z,y,w,label,c1,c2){
+function arch(z,y,w,label,c1,c2,clear){
   // the posts are still two plain boxes to bump into; what you see is the puffy arch over them
   for(const s of [-1,1]){const c=makeCol({type:'box',p:[s*(w/2+.5),y+2.6,z],s:[1,5.2,1]});addCol(c)}
-  trim(KIT.arch(w,c1,c2),0,y,z);
+  // clear: the arch the bean starts under. From the back rows the camera sits in or just behind it, and on an upright phone it
+  // was a thick bar across the whole view, so it is a mesh of its own that hides there while the camera is close.
+  if(clear){const m=new THREE.Mesh(IS.bake([{g:KIT.arch(w,c1,c2),m:new THREE.Matrix4().makeTranslation(0,y,z)}]),IS.mat);m.frustumCulled=false;B.add(m,true);clear=m}
+  else trim(KIT.arch(w,c1,c2),0,y,z);
   const sw=Math.min(w,9),g=new THREE.PlaneGeometry(sw,sw/4);g.translate(0,0,.725);const sign=new THREE.Mesh(g,new THREE.MeshBasicMaterial({map:TX.word(label,c2,'#ffffff'),fog:true}));
   sign.position.set(0,y+5.6,z);B.add(sign);const back=sign.clone();back.rotation.y=Math.PI;B.add(back);
+  if(clear)Lvl.anims.push(()=>{clear.visible=sign.visible=back.visible=camera.aspect>=1||Math.abs(camera.position.z-z)>6.5});
 }
 function spawnGrid(x,y,z,cols,rows,dx,dz){const a=[];for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)a.push([x+(c-(cols-1)/2)*dx,y+.05,z+r*dz]);return a}
-function startPad(w){pad(0,0,15,-2,w,C.cyan);arch(13.6,0,w-2,TRN('GO!'),C.pink,'#ff4f9a');return spawnGrid(0,0,2.8,4,4,2.6,2.6)}
+function startPad(w){pad(0,0,15,-2,w,C.cyan);arch(13.6,0,w-2,TRN('GO!'),C.pink,'#ff4f9a',true);return spawnGrid(0,0,2.8,4,4,2.6,2.6)}
 function finishPad(z0,z1,y,w){
   B.box({p:[0,y-.6,(z0+z1)/2],s:[w,1.2,Math.abs(z1-z0)],tex:TX.checker('#ffffff','#24163f'),tile:2});
   const az=z0-3;arch(az,y,w-2,TRN('FINISH'),C.yel,'#24163f');
@@ -3227,7 +3237,7 @@ addEventListener('keydown',ev=>{
   if(spectating()&&!ev.repeat&&(KB.is('left',c)||KB.is('right',c)))cycleSpec(KB.is('left',c)?-1:1);
 });
 addEventListener('keyup',ev=>{held.delete(ev.code)});
-addEventListener('blur',()=>{held.clear();touch.grab=false});
+Controls.letGo(()=>{held.clear();touch.grab=false;drag=null});
 function readInput(){
   let mx=0,mz=0;
   if(kbHeld('left'))mx-=1;if(kbHeld('right'))mx+=1;if(kbHeld('up'))mz+=1;if(kbHeld('down'))mz-=1;
@@ -3247,12 +3257,12 @@ function readInput(){
 let camYaw=0,camPitch=.34,camDist=8.4,lockFails=0,quietUnlock=false,unlockAt=-1e9,drag=null;
 const hasLock=!!(canvas.requestPointerLock&&'pointerLockElement' in document);
 const locked=()=>document.pointerLockElement===canvas;
-const lockWanted=()=>hasLock&&!isTouch&&lockFails<3;
+const lockWanted=()=>hasLock&&!isTouch&&!PAD.on&&lockFails<3;
 const cardUp=()=>!$('results').hidden||!$('podium').hidden;
 // somewhere the camera can be steered: a show, practice or the online lobby, with no menu or card in the way
 const canLook=()=>G.mode!=='menu'&&$('pause').hidden&&!KB.busy()&&!cardUp();
 const inLobby=()=>G.mode==='online'&&!!G.rs&&G.rs.ph==='lobby';
-function requestLock(){if(isTouch||!hasLock||locked()||!canLook())return;try{const p=canvas.requestPointerLock();if(p&&p.catch)p.catch(()=>{})}catch(e){lockFails++}}
+function requestLock(){if(isTouch||PAD.on||!hasLock||locked()||!canLook())return;try{const p=canvas.requestPointerLock();if(p&&p.catch)p.catch(()=>{})}catch(e){lockFails++}}
 // let go of the mouse on purpose (a menu or a card), without the pause menu that losing it otherwise brings up
 function releaseLock(){if(!document.pointerLockElement)return;quietUnlock=true;try{document.exitPointerLock()}catch(e){}}
 canvas.addEventListener('pointerdown',ev=>{
@@ -3306,6 +3316,28 @@ canvas.addEventListener('pointermove',ev=>{const L=touch.look;if(L&&L.id===ev.po
   $('tMenu').addEventListener('click',()=>showPause());
   $('specPrev').addEventListener('click',()=>cycleSpec(-1));$('specNext').addEventListener('click',()=>cycleSpec(1));
 })();
+// Controllers (../controls.js): the left stick is the touch stick, and the buttons feed the same places as the touch buttons.
+// In the online lobby the bean can run about, so View hands the stick to the lobby panel, and B (or View) hands it back.
+let padLobby=false;
+const PAD=Controls.pad({
+  playing:()=>G.mode!=='menu'&&$('pause').hidden&&$('podium').hidden&&!KB.busy()&&!(padLobby&&!$('lobby').hidden),
+  move:(x,y)=>{touch.x=x;touch.y=y;touch.active=!!(x||y)},
+  look:(x,y,dt)=>{if(canLook())look(x,y*.68,3.4*dt)},
+  buttons:{a:'jump',x:'dive',rb:'dive',rt:'grab',lt:'grab',view:'lobby',left:'prev',right:'next'},
+  labels:{jump:'Jump',dive:'Dive',grab:'Grab',lobby:'Lobby panel (online)'},
+  press:(a,on)=>{
+    if(on)initAudio();
+    if(a==='grab'){touch.grab=on;return}
+    if(!on)return;
+    if(a==='lobby'){padLobby=inLobby()&&!$('lobby').hidden;return}
+    if(spectating()){if(a!=='dive')cycleSpec(a==='prev'?-1:1);return}
+    if(a==='jump')press.jump=true;else if(a==='dive')press.dive=true;
+  },
+  pause:()=>showPause(),
+  resume:()=>{if(padLobby){padLobby=false;return}if(!$('pause').hidden&&!KB.busy())resume()},
+  first:'#resume,#rematch,#readyBtn,#startShow,#quick',
+  change:on=>{padLobby=false;if(on)releaseLock();syncTouchUI()}
+});
 function syncTouchUI(){document.body.classList.toggle('touch',isTouch);$('touch').hidden=!isTouch||G.mode==='menu';$('touchNote').hidden=!isTouch}
 
 // =====================================================================
@@ -3529,7 +3561,7 @@ function showMenu(){
 function enterGame(){
   $('menu').hidden=true;$('hud').hidden=false;$('pause').hidden=true;syncTouchUI();$('touch').hidden=!isTouch;hideCards();
   setText('rndLbl','');setHidden('cntBox',true);setHidden('clkBox',true);camSnap();
-  $('hint').innerHTML=isTouch?'':'<span><kbd>'+esc(KB.label(['up','left','down','right'],' ','',1))+'</kbd> run</span><span><kbd>'+esc(KB.short('jump'))+'</kbd> jump</span><span><kbd>'+esc(KB.short('dive'))+'</kbd> dive</span><span><kbd>'+esc(KB.short('grab'))+'</kbd> grab</span><span><kbd>Esc</kbd> menu</span>';
+  $('hint').innerHTML=isTouch||PAD.on?'':'<span><kbd>'+esc(KB.label(['up','left','down','right'],' ','',1))+'</kbd> run</span><span><kbd>'+esc(KB.short('jump'))+'</kbd> jump</span><span><kbd>'+esc(KB.short('dive'))+'</kbd> dive</span><span><kbd>'+esc(KB.short('grab'))+'</kbd> grab</span><span><kbd>Esc</kbd> menu</span>';
   setTimeout(()=>{$('hint').innerHTML=''},12000);
 }
 function startSolo(){
@@ -3611,7 +3643,7 @@ function showAd(id){
 //  Main loop
 // =====================================================================
 let last=performance.now(),lastFrame=performance.now();
-function frame(t){lastFrame=performance.now();const dt=Math.min(.1,Math.max(0,(t-last)/1000));last=t;try{if(!G.hold)step(dt)}catch(err){console.error(err)}requestAnimationFrame(frame)}
+function frame(t){lastFrame=performance.now();const dt=Math.min(.1,Math.max(0,(t-last)/1000));last=t;PAD.poll();try{if(!G.hold)step(dt)}catch(err){console.error(err)}requestAnimationFrame(frame)}
 // keep the host's show moving while its tab is in the background
 setInterval(()=>{const p=performance.now();if(p-lastFrame>400&&G.mode!=='menu'&&!G.hold){const dt=Math.min(.5,(p-last)/1000);last=p;lastFrame=p;try{step(dt,true)}catch(e){console.error(e)}}},250);
 // A background tab gets few or no animation frames: keep this player's node fresh once a second regardless,

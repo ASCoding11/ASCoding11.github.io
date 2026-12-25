@@ -174,7 +174,9 @@ phases toward seeded centres, each pulled toward the middle if it would fall at 
 Drifter sets off; the last closes to nothing about 4¾ minutes in), and damage outside (health only) grows from 1 to
 15 a second. The Drifter's line starts and ends 230 m either side of a point within 37 m of the middle, so it's
 always over the sea at both ends. The minimap (tap it, or M, for the big map with place names) shows the circle, the
-next one (dashed), the Drifter's line with a little plane on it, and you.
+next one (dashed), the Drifter's line with a little plane on it, and you. On phones `#mapBox` needs its `z-index:1`:
+without it the look layer (`#tLook`) lies on top and takes the tap. Menu sliders put their value back when a touch
+turns into a scroll (`pointercancel`).
 
 **Rooms and matches:** each player writes only their own node `rooms/dz-<code>/players/<uid>`: `n, c, x, z, h, ts`
 always (as the shared rules expect), plus `y`, `p` (pitch), `hp`, `sh`, `st` (state: `l` lobby, `b` on the Drifter,
@@ -231,8 +233,8 @@ least two people): `add('matches', 1)`, `add('wins', 1)`, `max('kills', n)` (mos
 `name`, `col` (your colour), `sens`, `room`; keys in `keybinds:drop-zone`. Touch: a move stick, drag-to-look, Fire
 (Place, Use or Hit as it fits), Jump, Aim, Reload, an Open/Take/Swap button that appears when something's in reach,
 an Edit button that appears when the crosshair is on a build of yours, and the Crowbar, four slots and the scrap
-chip as buttons along the top (tap the chip to build: the three pieces appear next to it; tap it again, or a slot,
-to stop); the map is top right. Practice (offline) is the same match against 11 bots with no database at all, on its
+chip as buttons along the top (tap the chip to build: the three pieces come up round Place, see Phone screen; tap the
+chip or the lit piece again, or a slot, to stop); the map is top right. Practice (offline) is the same match against 11 bots with no database at all, on its
 own clock that stops while paused. A slow frame is played in steps of at most 1/20 s (up to a quarter of a second),
 since the Drifter and the storm run on the clock.
 
@@ -404,6 +406,18 @@ it. The three build pieces are only in the hotbar while you are building (`#slot
 `build` in the key settings, `toggleBuild`) or a tap on the scrap chip goes in with the piece you last used and
 comes back out, and Q/Z, F/X and C/E still go straight to a piece as before; a slot key, the crowbar or Aim leaves
 build mode and the pieces go away again.
+
+**Phone screen (December 2026):** on a touch screen Wall, Floor and Ramp are not in the hotbar: `setTouchUI` moves
+`#slotwall`, `#slotfloor` and `#slotramp` into `#touch`, round Place, where Reload, Open and Aim are the rest of the
+time (`#hud.building`). A computer keeps them in the hotbar; their places are under `body.touch`, because a bare
+`#slotwall{right:…}` moves them there too. The rounds left are on the Reload button instead of `#ammo`, which lay under
+the knockout list. `banner(…, low)` is for a banner in the middle of a fight (a knockout, the storm closing): on a phone
+it is small and below the crosshair (`#banner.low`); on a computer it is as it was. Slots widen with the screen (36 to
+54 px) and `fitSlotName` then shrinks a name that still doesn't fit. An aimed rifle sits nearer the middle on a tall
+screen (`syncLimbs`), where its usual place is out of view. A tap that ends before the next picture is drawn, which a
+slow phone can do, still lasts for one picture (`tButton`, `frameN`), so a quick Fire or Jump is never lost. Checked at
+320x568, 390x844, 568x320, 667x375 and 844x390 in English, and at 390x844 and 667x375 in Spanish, with nothing on top
+of anything else.
 
 **Land (November 2026, map version 5):** the island is no longer flat. `designLand()` fills a grid of heights (`TH`,
 one every 2 m, reaching 16 m past the 240 m square for the sea bed) and `terrainH(x, z)` reads it with the very
@@ -629,8 +643,7 @@ and at the skirt, 1.7 million moves, doors walked through where the land allows 
 doesn't), and 8 floors and 8 ramps in every shape; whole pieces compared number for number with the page before (37
 pieces on flat and sloping ground, 444,000 moves and 11,100 rays, all identical). Weak or not done: the first wall
 on rising ground can still show as little as 1.5 m above it (the land rule from map version 5 was left alone); you
-still start with 30 scrap, three pieces, so a build fight needs the crowbar first; on a phone the build pieces are
-still behind the scrap chip; a body that another player's build lands on can still be left inside it (as before:
+still start with 30 scrap, three pieces, so a build fight needs the crowbar first; a body that another player's build lands on can still be left inside it (as before:
 only this browser's own builds and edits are refused).
 
 **Spanish (November 2026):** the whole game has Spanish through `../lang.js` (switch in the menu's settings and the

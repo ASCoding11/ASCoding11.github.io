@@ -44,3 +44,156 @@ Andorra
 
 [add]
 Wales
+usa
+cananda
+united mexican states
+hindustan
+french republic
+frg
+republic of italy
+kingdom of spain
+russian federation
+eygpt
+republic of argentina
+southafrica
+naija
+republic of kenya
+hellenic republic
+portugual
+holland
+republic of ireland
+tailand
+indonisia
+phillipines
+islamic republic of pakistan
+iri
+republic of iraq
+isreal
+republic of poland
+ukrain
+republic of austria
+belguim
+chili
+republic of colombia
+republic of peru
+venezuala
+republic of cuba
+ethopia
+republic of ghana
+spore
+malasia
+afganistan
+northkorea
+hungry
+czechia
+rumania
+republic of croatia
+republic of serbia
+republic of bulgaria
+slovak republic
+slo
+republic of estonia
+republic of latvia
+lithuana
+luxemburg
+principality of monaco
+republic of malta
+moldavia
+belorussia
+republic of armenia
+azerbajan
+uzbekstan
+mongola
+srilanka
+burma
+kampuchea
+lao
+quatar
+uae
+kuwiat
+sultanate of oman
+republic of yemen
+kingdom of jordan
+lebannon
+syrian arab republic
+bahrein
+peoples democratic republic of algeria
+lybia
+sud
+southsudan
+tanzinia
+ugandah
+ruanda
+zimbabwae
+republic of zambia
+mozambic
+madagasgar
+republic of angola
+nambia
+botswanna
+cameroun
+sengal
+cote divoire
+republic of mali
+republic of the niger
+republic of chad
+democratic republic of the congo
+republic of congo
+gabonese republic
+togolese republic
+republic of benin
+burkinafaso
+republic of guinea
+sierraleone
+republic of liberia
+republic of the gambia
+murutaane
+republic of malawi
+djbouti
+lesoto
+swaziland
+maritius
+seychelle
+union of the comoros
+cabo verde
+sao tome
+eq guinea
+guineabissau
+car
+equador
+republic of bolivia
+paraguy
+uraguay
+surinam
+costarica
+republic of nicaragua
+republic of honduras
+elsalvador
+guatamala
+belieze
+republic of haiti
+bahama
+barbadoes
+trinidad
+commonwealth of dominica
+antigua
+saint kitts
+saint vincent
+vut
+solomons
+kirabati
+republic of naoero
+marshall island
+brunai
+tadjikistan
+turkmenstan
+vatican
+sanmarino
+lichtenstein
+andora
+pse
+country of aruba
+curocao
+republic of somaliland
+sint martin
+turkish republic of north cyprus

@@ -7,6 +7,9 @@ Firebase). The rules are two pure engines with no DOM in them, `Classic(opts)` a
 `update(ms, softDrop)` and the move, rotate, hardDrop and holdPiece calls; the view only reads their state, and they
 report sounds and effects through `onEvent`.
 
+**The notch:** sideways, `notch()` reads how far it reaches in from `#touch`'s padding, and `computeLayout` and `placeTouch`
+keep the buttons and the board clear of it. Without one it gives the usual 10 px.
+
 **Classic**: a 10 × 20 well plus 2 hidden rows, 7-bag randomizer (`makeBag`), SRS rotation with the published kick
 tables (`KICKS_UP`, one table for J/L/S/T/Z and one for I; `KICKS` is the same data converted to y-down), DAS 170 ms
 and ARR 50 ms, 500 ms lock delay that up to 15 moves or turns can reset (`LOCK_MS`, `MAX_RESETS`), gravity from the
@@ -53,3 +56,8 @@ each piece its own ball); Sand's grains are never restyled; every board keeps th
 game's own (`MAX_INNER_L`); clear effects redraw the same particles in other shapes. What is picked is saved in this
 browser as `stackfall:look` (`{b, w, c}`, item numbers, 0 for the game's own); scores, saves and stats are
 untouched. The words are in `es.js`.
+
+**On a phone** (`pointer:coarse`): How to play opens at its top (the last button is focused without scrolling to it)
+and lists the on-screen buttons (`#tkeys`, the icons copied from `#touch`) instead of the keys. Controls, on the menu
+and the pause card, opens the same window at that list; the key settings stay behind its Change keys button for
+someone with a keyboard attached. A computer keeps the list of keys and the Controls panel.

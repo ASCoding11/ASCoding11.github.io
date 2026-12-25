@@ -146,10 +146,12 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
     design studio, engine plant, wind tunnel, motor museum, gigaplant and, last, the Grand Arena (stands with a
     crowd, a gate with two towers and a gold cup over the sign).
   - **Grand Cups** (`D.CUP`), the goal that never runs out: once the Grand Arena stands, its pad sells the next cup:
-    four that lead up (`first`), then 500ac x 1.18 a cup, about one a visit (until `D.BAL` 5 it was 11.2ac x 1.4, six
+    four that lead up (`first`), then 500ac x 1.1 a cup, about one a visit (until `D.BAL` 5 it was 11.2ac x 1.4, six
     in one visit; a company begun under those prices keeps whichever is lower, `was` and `S.midRun` 3). Each has a
-    name and a colour (`D.CUPS`, twelve, then again as II, III). Each adds 10% to all income for good and is kept when
-    you found a new company (`S.cups`); the arena's board and trophies count them.
+    name and a colour (`D.CUPS`, twelve, then again as II, III). Each adds 20% to all income for good and is kept when
+    you found a new company (`S.cups`); the arena's board and trophies count them. Until 25 December 2026 a cup added
+    10% and cost 1.18 times the last: the bot below won 11 in 20 days, with every other visit empty; now 16 to 18 in 20 days
+    and 60 in 42, and never more than three visits in a row without one or a new building.
   - Departments:
     - Service: bays and jobs.
     - Restoration: 5 stages, each buys its parts when it starts. Keep the car or send it to the showroom. Do every
@@ -290,10 +292,15 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
     cheapest open one, else the next that waits for a reputation level, else the next Grand Cup) is always named
     with its price, and while you save for it with the time that takes at the present income (`core.timeTo`). The
     arrow goes there once you can pay. A race is only a suggestion: it has the arrow while there is no pad you can
-    pay for, and the list goes on without it. A goal done on a button and not in the town (the first upgrade, the
+    pay for, and the list goes on without it. A goal that only asks you to try something (drive, train, a gift box, sell or
+    restore a car …) goes by too, unpaid, once four pads from further down the list stand (`D.OBJ_GONE`, `outgrown` in
+    `core.js`): until December 2026 somebody who never drove still had "Drive your old Kettle, +$100" on day 11. A goal done on a button and not in the town (the first upgrade, the
     Staff panel, the gold button) makes that button pulse (`.here`, `goalButton`). The arrow and the chevrons lead
     round walls, on foot and at the wheel (`js/way.js`), and the metres are the length of that way. A job of today
-    has the arrow on foot too (`jobPlace`). With nowhere else to go it leads to a gift box and shows a 🎁.
+    has the arrow on foot too (`jobPlace`). With nowhere else to go it leads to a gift box and shows a 🎁, and
+    after eight seconds without one to work for your own hands (`workPlace`): the golden car (⭐), a helper asleep while there
+    is no foreman (💤), else the nearest bay (🔧); it used to point nowhere, for most of a late visit. A goal about the
+    barn's crates has the arrow at the barn while crates wait.
   - Until the first job is paid, the tool rack's price board and beam stay down, so nothing stands in front of the
     first car.
   - The HUD is kept small so the next action is obvious:
@@ -317,7 +324,7 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
       the dot is about has one too. Cars, Dealer, Contracts, Awards and Settings are panel tabs behind Menu.
     - Under the cash card, a gold "New company: x1.6 income" chip (`#found`; players never read "found", which
       children take for "discovered") appears once founding a new company is worth it (`core.foundInfo().worth`: the
-      bonus would at least double, `D.WORTH`, or everything is built); it glows deeper orange when the jump is x3 or
+      bonus would at least double, `D.WORTH`, or grow by half once this company has stopped, `D.STALL`); it glows deeper orange when the jump is x3 or
       more, opens the Founder tab, hides at the wheel, and a one-time "New company ready" banner announces it.
     - The Business panel has "Where the money comes from": one bar per department (Garage, Dealership, Collector
       gallery, Parts works, then each division) with its income a second and share (`core.incomeBy`, a slow
@@ -382,6 +389,13 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
     the arena comes on day 3.3. What each pass is worth is in `shop/PRICING.md`; measure again after changing a
     cost, a division or a pass.
 
+    The figures above are from before 25 December 2026, when the game began to suggest a new company to one that has
+    stopped (`D.STALL`, below) and the cups changed. The same bot since then, two seeds: arena on day 11 (a day later,
+    since it starts again sooner), 13 companies in 20 days instead of 9, all income x5,400 to x5,800 instead of x2,250, and visits
+    with no new building or cup down from 13 to 5 of 60. It earns as much as before after 7 to 24 minutes of play in
+    most companies and 36 in the slowest, so `D.BACK` still holds. With every pass: arena day 2.7, cups in a burst of
+    up to 23 a visit at first, one or none a visit from day 13 on.
+
 - **Founder Points** (prestige).
   - Points come from everything ever earned: `10 x (lifetime earnings / $1M)^0.2` in all (`D.FOUND_POW`), and
     founding gives what you don't have yet (`core.prestigeGain`): 10 at $1M (the least you can found with), 63 at
@@ -401,9 +415,10 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
     two buildings further on than the last. The "Start a new company" objective comes right after reputation 5, when
     the first one is due.
   - The Founder tab leads with a card: the points you would get, "All income x1.0 → x1.6", a line saying whether it
-    is worth it yet and about how many minutes of play it takes until you earn as much as now (`D.BACK`, measured
-    with the bot below: 15 for the second company, 25 to 45 for later ones), and the "Start it" button. The new
-    company starts by itself after the reload, with no title card. Founding plays a short ceremony (the points count
+    is worth it yet (from x2, or from x1.5 once the next building is over two hours of income away: `D.STALL`,
+    `core.stalled`, which holds on until that is built or half as far away, so the button does not come and go) and
+    about how many minutes of play it takes until you earn as much as now (`D.BACK`, measured with the bot above: 15
+    for the second company, 25 to 45 for later ones), and the "Start it" button. The new company starts by itself after the reload, with no title card. Founding plays a short ceremony (the points count
     up, the new bonus, confetti), then reloads the page so the lot is rebuilt from nothing, and the new company
     opens with a "Company 2 · All income x1.6" banner.
   - Founder upgrades (9): starting capital, service revenue, cheaper construction, faster restoration, reputation,
@@ -522,10 +537,13 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
     set.
   - Upright, the opening camera sits further back (14.5 m) so the first pad's price card is in view, and the race
     clock sits below the Register chip.
-  - Checked at 390 x 844 upright and 844 x 390 sideways with nothing overlapping, on foot and driving (the Reset
-    button sits a little higher so it clears Gas). The panel's tabs wrap to a second and third row where they don't
-    fit, or (beside the Customize car) scroll with a chevron at the edge. The speedometer stands on a dark plate.
+  - Checked upright from 412 x 785 down to 320 x 460 (what Safari leaves of an iPhone SE) and sideways from 932 x 382
+    down to 568 x 268 with nothing overlapping, on foot and driving (the Reset button sits a little higher so it
+    clears Gas). "Sideways" is wider than high and at most 500 px high, never the height alone. The panel's tabs wrap
+    to a second row where they don't fit; beside the Customize car, on screens under 300 px high and on phones up to
+    374 px wide they scroll on one line with a chevron at the edge. The speedometer stands on a dark plate.
     The start card has the EN / ES switch.
+  - `letGo()` lets go of the stick, the look finger and every button when the page is left, hidden or shows an ad.
 - **Layout notes.**
   - The cash register and its pad sit just off the customer cars' lane (pad at z -21; cars drive in to the bays
     along z -19.2 and out along z -16.8).

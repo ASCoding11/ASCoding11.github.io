@@ -60,10 +60,6 @@ utah mammoth
 coyotes
 whalers
 
-[lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
-# None: the Kraken, the Ducks and the Whalers are the picks that feel rare, and they are on the said list.
-
 [gem]
 # 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
 # Teams a hockey fan remembers: Quebec's team (now the Avalanche), Minnesota's first (now the Stars), Atlanta's
@@ -75,11 +71,6 @@ atlanta thrashers
 california golden seals
 montreal maroons
 kansas city scouts
-
-[deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
-# None: every hand-written answer is a club playing today, and all of them are on the said list.
 
 [add]
 # Real answers the list is missing:   Shown Name|other spelling|other spelling
@@ -121,7 +112,7 @@ Hartford Whalers|whalers|hartford|the whale
 # The 1970s to 2011 teams that moved.
 Quebec Nordiques|nordiques|nordiques de quebec|nords|quebec
 Minnesota North Stars|north stars|northstars
-Atlanta Thrashers|thrashers
+Atlanta Thrashers|thrashers|atlanta
 Colorado Rockies
 Kansas City Scouts|scouts|kc scouts
 California Golden Seals|golden seals|oakland seals|california seals|seals
@@ -139,10 +130,7 @@ Detroit Cougars
 Detroit Falcons
 Toronto Arenas|arenas
 Toronto St. Patricks|toronto st pats|st pats|st patricks|toronto saint patricks
-
-[drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
-# None: the list has no data answers.
+rangers|new york|ny
 
 [show]
 # A better name to show for an answer: answer|Shown Name

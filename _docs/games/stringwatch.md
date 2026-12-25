@@ -31,6 +31,22 @@ Prompter on Night 3, Night 6 is the Encore. A test bot that reacts after about a
 wins Nights 1 to 4 every time, Night 5 most of the time and the Encore rarely (mostly running out of power); a
 player who checks the lights uses more power, so it's harder for people.
 
+**At the booth** a puppet moves (`act()` in `index.html`; the poses are only looks, `step()` decides when it comes in):
+it walks out of the dark into the doorway, Vell sways and beckons, Pirouette turns a notch at a time like a music box,
+Gully's face comes up in the vent. In its last two seconds of patience it leans in and its eyes light up; a closed
+shutter keeps it back, and giving up shakes the steel three times. The Prompter can be seen dragging himself up the hall
+on the side he picked, if you light it. Calm mode leaves the shaking out.
+
+**Sound captions** (`cue()`): "◂ Footsteps, close", "Dragging ▸", "Little bells above". A phone held upright plays both
+sides alike, so the side has to be on the screen as well. On from the start on touch screens, a tick box on the title for
+everybody, and always on while the sound is off.
+
+**On a touch screen** holding Light, or tapping a shutter, turns your head to that doorway and back (`glance()`): on an
+upright phone neither doorway is in view from the desk. A drag takes over. At the cameras the bottom row is Lights up on
+the left and The booth (the way back) on the right. Computers keep the keys, the mouse and the layout they had.
+
+**Tests:** `tests/play.js` in the game's folder, in four parts (`phone`, `sizes`, `computer`, `nights`); how to run it is at its top.
+
 **Drawing** (December 2026 rebuild, all made in code, namespace `SW`): `surfaces.js` paints the close-up textures
 (colour, relief and roughness for wallpaper, planks, panelling, carpet, plaster, brick, velvet, painted steel),
 `art.js` paints the flat pictures (posters, Marsh's notes, clock face, signs), `kit.js` is the geometry maker
@@ -53,7 +69,7 @@ the left doorway. On an upright phone the feed shows whole above the camera map.
 
 **Saved in the browser only:** `stringwatch-night` (nights unlocked, up to 6), `stringwatch-best` (furthest night
 survived), `stringwatch-mute`, `stringwatch-calm` (Calm mode: no shaking or lunges, also on with
-prefers-reduced-motion). Stats hooks: `max('night', n)` and `add('nights', 1)` when a night is survived (the
+prefers-reduced-motion), `stringwatch-captions` (sound captions, 1 or 0; nothing until someone picks). Stats hooks: `max('night', n)` and `add('nights', 1)` when a night is survived (the
 Leaderboards show Furthest night survived), `add('shifts', 1)` when caught. Controls: A / D hold the lights, Q / E
 the shutters, W the vent, S or Space the cameras (1–8 or ← → to pick), C hold to crank, L Lights up, Esc or P pause,
 M sound; touch screens get the same as buttons along the bottom. Its Spanish is in `stringwatch/es.js`.
@@ -77,3 +93,6 @@ monitors drawn just for a look go into three spare pictures at the end of the st
 and the camera map gets a thin frame in the same picture. The Locker's preview is the real booth, drawn by the
 game's own renderer, because the picture stack can't be shared with a second one; the game itself stops drawing
 while the Locker is open (`LK.still`).
+
+**Two thumbs:** a phone sends no `click` for a second finger, so the shutters, the vent and the cameras act as the touch lands
+(`tapBtn()`); you can hold Light and slam the shutter. Sideways the Power box sits beside the clock, clear of the camera map.

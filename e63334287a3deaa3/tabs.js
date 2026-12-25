@@ -75,8 +75,10 @@
     function bubble(a, b, f) {
       if (!a || !a.offsetWidth || !b) return;
       function l(p, q) { return p + (q - p) * f; }
-      nav.style.setProperty('--bx', l(a.offsetLeft, b.offsetLeft) + 'px'); nav.style.setProperty('--by', l(a.offsetTop, b.offsetTop) + 'px');
-      nav.style.setProperty('--bw', l(a.offsetWidth, b.offsetWidth) + 'px'); nav.style.setProperty('--bh', l(a.offsetHeight, b.offsetHeight) + 'px');
+      // measured first, then set: measuring after each change laid the page out four times
+      var x = l(a.offsetLeft, b.offsetLeft), y = l(a.offsetTop, b.offsetTop), w = l(a.offsetWidth, b.offsetWidth), h = l(a.offsetHeight, b.offsetHeight);
+      nav.style.setProperty('--bx', x + 'px'); nav.style.setProperty('--by', y + 'px');
+      nav.style.setProperty('--bw', w + 'px'); nav.style.setProperty('--bh', h + 'px');
     }
     // The bar scrolls sideways when its tabs don't fit (kit.css): keep the open tab in view, and mark which sides
     // have more tabs past the edge (.gs-more-l, .gs-more-r) so kit.css can fade them.
@@ -213,9 +215,30 @@
       }));
     }
     // Pictures for the tabs next to the open one, fetched while nothing else is happening, so they're ready when you
-    // swipe or tap across (the page's own pictures only load once their tab shows).
+    // swipe or tap across (the page's own pictures only load once their tab shows). Only once the page itself has
+    // finished loading, and never with Data Saver on or on a slow connection: they'd hold up the pictures you can see.
+    // Nor while the bar is more than a screen from the window (nearBy): on the phone page it starts far below, and
+    // half a megabyte of pictures went to people who never scrolled that far or had a game open over the page.
+    var near = !window.IntersectionObserver;
+    function nearBy() {
+      if (near) { later(preload); return; }
+      var io, seen = function (es) {
+        near = es[es.length - 1].isIntersecting;   // where it is now: it can start high up and be pushed down as the page is built
+        if (near) later(preload);
+      };
+      // measured from this page's own window: inside the home page's frame the margin wouldn't count otherwise
+      try { io = new IntersectionObserver(seen, { root: document, rootMargin: '100% 0px' }); }
+      catch (e) { io = new IntersectionObserver(seen, { rootMargin: '100% 0px' }); }
+      io.observe(nav);
+    }
     function preload() {
-      if (drag || busy) return;
+      if (drag || busy || !near) return;
+      if (document.readyState !== 'complete') { addEventListener('load', function () { later(preload); }, { once: true }); return; }
+      var c = navigator.connection;
+      if (c && (c.saveData || /^(slow-2g|2g|3g)$/.test(c.effectiveType || ''))) return;
+      // how wide this page draws a picture, so the copy fetched is the copy the card will use (sizes="auto" can't be
+      // asked of a picture that isn't showing)
+      var seen = [].concat.apply([], panels().map(function (p) { return Array.prototype.slice.call(p.querySelectorAll('img')); })).map(function (im) { return im.offsetWidth; }).filter(function (w) { return w > 40; }).sort(function (x, y) { return x - y; });
       [neighbour(-1), neighbour(1)].forEach(function (b) {
         var src = contentOf(b); if (!src || src.__pre === idOf(b)) return;
         src.__pre = idOf(b);
@@ -223,7 +246,7 @@
         Array.prototype.slice.call(list, 0, 8).forEach(function (im) {
           if (im.complete && im.naturalWidth) return;
           var p = new Image();
-          var sz = (im.getAttribute('sizes') || '').replace(/^\s*auto\s*,?\s*/, '');
+          var sz = seen.length && /^\s*auto/.test(im.getAttribute('sizes') || '') ? seen[seen.length >> 1] + 'px' : (im.getAttribute('sizes') || '').replace(/^\s*auto\s*,?\s*/, '');
           if (im.getAttribute('srcset')) { if (sz) p.sizes = sz; p.srcset = im.getAttribute('srcset'); }
           p.src = im.currentSrc || im.getAttribute('src') || '';
         });
@@ -357,7 +380,7 @@
         }, 140);
       }, { passive: true });
       nav.addEventListener('brtabs:change', function () { later(preload); });
-      later(preload);
+      nearBy();
     }
     // .gs-stuck while the bar is stuck to the top of the window (kit.css)
     var sq = 0;
@@ -379,7 +402,7 @@
     }, { passive: false });
     addEventListener('resize', function () { slide(); edges(); });
     if (window.ResizeObserver) new ResizeObserver(function () { slide(); edges(); if (cur) reveal(cur); }).observe(nav);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(slide, function () {});
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { slide(); edges(); }, function () {});   // the real font is narrower: the bar may fit after all
     // the bubble only animates once it is in place, so it doesn't fly in from the left as the page opens
     requestAnimationFrame(function () { requestAnimationFrame(function () { slide(); nav.classList.add('ready'); }); });
 

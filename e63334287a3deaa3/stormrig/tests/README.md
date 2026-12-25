@@ -16,6 +16,8 @@ triangles, and what it looks like. What they cannot: frame rate on a real laptop
   opens a new game, `SEED=7` throws the same dice every time (one chapter at a time: two versions with the same rules then print the same `SAME` lines, so a change meant only
   for the eye can be proved to be one), `HOOK=file.js` loads a script of your own into the page (to count or log something for a whole chapter). Run it before every change that touches the game itself.
 * `camera.js` counts how often the camera jumps or sticks to the player's back, goal by goal: `HOOK=tests/camera.js PORT=8080 node tests/whole.js 2 2 low`.
+* `thumbs.js` says when a tip asks for a button that is not on a phone's screen: `PHONE=1 HOOK=tests/thumbs.js PORT=8080 node tests/whole.js 1 5 low`
+  should print no `NO BUTTON` lines. The bot needs no buttons, so chapter 2 could not be finished on a phone and `whole.js` alone never said so. Run it after touching a tip or `P.can`.
 * `hitch.js` finds what makes the picture stop for a moment: shaders built and big things sent to the card while playing, and slow steps.
   `HOOK=tests/hitch.js PORT=8080 node tests/whole.js 1 5 medium` should print no `PROGRAM` lines. Run it after adding a model, a material or a scene.
 * `steps.js` finds what stutters on a fast screen or in slow motion because it is drawn only where the last step left it:
@@ -27,6 +29,8 @@ triangles, and what it looks like. What they cannot: frame rate on a real laptop
 * `page.js` the real page with its own clock and a real mouse: a new save and its opening, the end card, a knock-out, "Continue", and a
   download that breaks. `PORT=8080 node tests/page.js` (about four minutes). It found what `whole.js` can't: timers that overtake the
   game on a slow computer, and a button nobody could click because the game still held the mouse. Run it after touching `menu.js` or `wait.js`.
+* `saves.js` old saves put in as the game wrote them, chapters opened every way there is, and the save read back: nobody's place, times, paint or lamps may go.
+  `PORT=8080 node tests/saves.js` (a minute). Run it after touching `place`, `play`, `checkpoint`, `swap` or the end card in `menu.js`.
 * `masher.js` a player who presses anything at any time, skips scenes, gets knocked out and pushes whatever button a menu has:
   `PORT=8080 node tests/masher.js 3 0 200 7` (chapter, save point, seconds, dice), or `all` for the chapter: every save point of the game, three at a
   time, about ten minutes. It should print no `TROUBLE`. Run it after changing what a button does or where, or what a place loads.

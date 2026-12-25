@@ -25,3 +25,28 @@ Maryland
 [gem]
 New Hampshire
 Connecticut
+
+[add]
+cali
+tx
+flordia
+newyork
+ak
+hawai
+washington state
+oregan
+louisianna
+mississipi
+alabamma
+ga
+s carolina
+n carolina
+virgina
+marryland
+deleware
+newjersey
+conneticut
+road island
+massachusets
+newhampshire
+me

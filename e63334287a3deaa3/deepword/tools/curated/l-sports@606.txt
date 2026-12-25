@@ -40,10 +40,8 @@ luging
 inline
 bungee
 sevens
-
-[lure]
-
-[deep]
+kungfu
+gokart
 
 [gem]
 shinty
@@ -55,6 +53,8 @@ shinny
 roping
 aikido
 
-[add]
-
 [drop]
+croquet
+padel
+parkour
+ultimate frisbee

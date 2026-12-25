@@ -35,6 +35,31 @@ plate
 pencil
 jackhammer
 --- 30
+Tractor
+garden fork
+scoop
+wooden spoon
+bowl
+hammer
+screwdriver
+pitchfork
+ax
+Garden tools
+Animal
+rabbit
+badger
+trencher
+explosion
+Dynamite
+laser
+shoe
+pan
+mini excavator
+snow shovel
+nails
+chisel
+front loader
+robot
 
 [gem]
 post hole digger
@@ -120,7 +145,7 @@ Air spade
 Hydraulic breaker
 Demolition hammer
 Rotary hammer
-Pneumatic drill
+Pneumatic drill|hydraulic drill
 Gravedigger
 Ditch digger
 Paleontologist
@@ -190,14 +215,13 @@ Husky
 Labrador
 Puppy
 Ferret
-Elephant
+Elephant|elephant trunk
 Cake server|pie server
 Coffee can
 Paint can
 Flower pot
 Wok
 Saucepan
-Colander
 Litter scoop|kitty litter scoop
 Pooper scooper
 Ice scraper
@@ -217,17 +241,10 @@ Golden pickaxe
 Netherite pickaxe
 Dig Dug
 Dynamite
-Hockey puck
-Cricket bat
 Canoe paddle
 Ski pole
 Trekking pole
-Ice skate
-Sled
 Cleats
-Frisbee golf disc
-Spatula turner
-Trowel and brush
 Sharpened stick|digging stick
 Deer antler
 Oyster shell
@@ -249,7 +266,6 @@ Rebar
 Metal rod
 Lead pipe
 Steel bar
-Crowbar and shovel
 Plastic spoon
 Plastic fork
 Plastic knife
@@ -262,9 +278,6 @@ Toy bulldozer
 Toy backhoe
 Remote control excavator
 Tonka truck
-Monster truck
-Jeep
-Tank tread
 Bulldozer blade
 Snowblower
 Leaf rake
@@ -275,7 +288,91 @@ Garden weasel
 Edger
 Half moon edger
 Sod cutter
-Aerator|core aerator
+Aerator|core aerator|lawn aerator
 Seed drill
 Dibber|dibble
 Widger
+Tractor
+Garden tools|gardening tools|gardening tool|tools|tool|digging tools|digging tool
+Construction vehicle|construction equipment|digging machine|machine
+Popsicle stick|lolly stick|lollipop stick
+Bear claws|bear claw
+Animal|animals|burrowing animal|an animal
+Lizard
+Ant lion|antlion
+Trapdoor spider|trapdoor
+Penguin
+Wolverine
+Bob the Builder|scoop from bob the builder
+Drillbur|excadrill
+Shovel Knight
+Stanley Yelnats|stanley from holes|holes stanley
+Paper cup
+Bomb|bombs|nuclear bomb|nuke
+Grenade|grenades
+shovel|big shovel|metal shovel|small shovel|mini shovel|steel shovel
+hands|your hands|bare hands|my hands|a hand
+excavator|jcb|mechanical digger|big digger|digger truck|excavator truck|giant digger
+mini excavator|mini digger|small digger
+stick|sticks|big stick|wooden stick|wood stick|a stick|sharp stick|pointy stick|bamboo stick
+broken branch|tree branch|tree limb
+rock|stone|stones|rocks
+sharp stone|pointy rock|pointed rock
+spoon|teaspoon|metal spoon|big spoon|spoons|silver spoon|tea spoon
+fork|metal fork|dinner fork|forks
+cup|tea cup|teacup|coffee cup
+plastic cup|solo cup|red solo cup|red cup
+bowl|cereal bowl|soup bowl|plastic bowl
+water bottle|bottle|plastic bottle
+lid|plastic lid|jar lid|pan lid
+coconut shell|coconut|half a coconut
+board|plank|wood|wooden plank|piece of plank|wooden board
+plow|plough|snow plow|snow plough
+tractor with a plow|tractor plow|tractor plough
+drill|electric drill|big drill|drill machine
+drilling rig|drill rig|drilling machine
+trencher|trench digger|ditch digging machine
+dredge|dredger|dredging machine
+entrenching shovel|entrenching tool|e tool|army shovel|trench shovel
+garden fork|gardening fork
+toy shovel|sand spade|kids shovel|plastic spade|childs spade
+toy truck|toy digger|kids digger|digger toy
+Netherite shovel|minecraft shovel
+post hole digger|post hole borer
+explosion|explosive
+meteor|meteorite|meteors
+dog|a dog|your dog|pet dog|dogs|dog paws
+rabbit|bunny|bunnies|bunny rabbit
+sea turtle|turtle|turtles
+foot|your foot|your feet|bare feet
+shoe|sneaker|sneakers|trainer
+hose|garden hose|water hose
+ice auger|ice drill
+scoop|ice scoop|scooper|sand scooper
+
+[drop]
+crane|tractor
+power trowel
+fresno trowel
+dump truck
+comb
+clipboard
+book
+hat
+belt buckle
+umbrella
+skateboard
+tennis racket
+wrench
+tongs
+action figure
+lego
+toy car
+motorcycle
+tank
+elbow
+knees
+leaf blower
+bat
+credit card
+magic

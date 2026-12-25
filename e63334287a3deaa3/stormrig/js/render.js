@@ -28,11 +28,14 @@
     var qm = /[?&]q=(low|medium|high)/.exec(location.search), name = qm ? qm[1] : SR.settings.quality;
     return Q[name] ? name : SR.touch ? 'low' : 'medium';
   };
+  // How many dots to a point of the page. The numbers in the table are for a computer's window; a phone's is so small that .85 of it is a picture 330 dots high, blown
+  // up four times over. So on a phone it is a number of dots that is given, not a share: 620 000, still fewer than a small laptop draws. (../autores.js takes from that where it is too much)
+  function dots() { var n = Math.max(1, window.innerWidth * window.innerHeight), k = SR.touch && R.qname === 'low' ? M.clamp(Math.sqrt(620000 / n), R.q.pr, 1.6) : R.q.pr; return Math.min(window.devicePixelRatio || 1, k); }
   R.init = function (canvas) {
     var name = R.qname = R.pick(); R.q = Q[name];
-    var r = R.renderer = new T.WebGLRenderer({ canvas: canvas, antialias: name === 'low' && !SR.touch, powerPreference: 'high-performance', stencil: false, preserveDrawingBuffer: SR.test });
+    var r = R.renderer = new T.WebGLRenderer({ canvas: canvas, antialias: name === 'low', powerPreference: 'high-performance', stencil: false, preserveDrawingBuffer: SR.test });
     r.debug.checkShaderErrors = SR.test;   // asking whether a shader is all right waits until it is built: only the tests want to know
-    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, R.q.pr));
+    r.setPixelRatio(dots());
     R.aniso = Math.min(r.capabilities.getMaxAnisotropy ? r.capabilities.getMaxAnisotropy() : 4, R.q.aniso);
     r.outputEncoding = T.sRGBEncoding; r.toneMapping = T.ACESFilmicToneMapping;
     r.shadowMap.enabled = R.q.shadow > 0; r.shadowMap.type = T.PCFShadowMap; r.info.autoReset = false;
@@ -47,16 +50,25 @@
     patchFog(); if (R.q.shadow) patchShadowEdge();
     R.noise = noiseTex(R.q.small ? 256 : 512); clouds(1, new Uint8Array([90, 90, 90, 90]), new Uint8Array([90, 128])); buildVolume(); buildSky();
     // three.js filters what shiny things mirror at 256 pixels a side or more. 128 are plenty for worn metal, and a quarter of the work when the weather turns
-    R.pmrem = new T.PMREMGenerator(r); R.pmrem._setSize = function () { this._cubeSize = 128; };
+    pmrem();
     if (R.q.post) buildPost(); else lowToneMapping();
     R.resize();
     var later = function () { R.resize(); setTimeout(R.resize, 150); setTimeout(R.resize, 500); };
     window.addEventListener('resize', later); window.addEventListener('orientationchange', later); if (window.visualViewport) visualViewport.addEventListener('resize', later);
   };
-  R.setQuality = function (name) { SR.settings.quality = name; SR.saveSettings(); location.reload(); };
+  function pmrem() { R.pmrem = new T.PMREMGenerator(R.renderer); R.pmrem._setSize = function () { this._cubeSize = 128; }; }
+  // A phone takes the graphics away from a page left in the background, and mostly gives them back. three.js then sends up again what it has a copy of;
+  // what was painted on the card itself (what shiny things mirror) has to be painted anew. on(true) as they go, on(false) once they are back
+  R.watchLoss = function (canvas, on) {
+    canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); R.gone = true; on(true); });
+    canvas.addEventListener('webglcontextrestored', function () { R.gone = false; pmrem(); R.envRT = null; if (R.atmos) R.makeEnv(); var go = function () { if (!R.gone) on(false); }; SR.Mat.again().then(go, go); });
+  };
+  // a quality chosen in the middle of a chapter waits for the title: the page starts again with it there, and nothing played is lost
+  R.stale = function () { return R.pick() !== R.qname; };
+  R.setQuality = function (name) { SR.settings.quality = name; SR.saveSettings(); if (!SR.G.level) location.reload(); };
   R.resize = function () {
     var w = window.innerWidth, h = window.innerHeight; if (w < 2 || h < 2 || w === R.vw && h === R.vh) return;   // (a window that is put away can have no size at all: 0 divided by 0 would end up in everything)
-    R.vw = w; R.vh = h; R.renderer.setSize(w, h, false); R.camera.aspect = w / h; R.camera.updateProjectionMatrix(); SR.emit('resize', w, h);
+    R.vw = w; R.vh = h; if (R.renderer.__want == null || R.renderer.__want !== dots()) R.renderer.setPixelRatio(dots()); R.renderer.setSize(w, h, false); R.camera.aspect = w / h; R.camera.updateProjectionMatrix(); SR.emit('resize', w, h);
   };
 
   // ------------------------------------------------------------------ one tiling noise picture used by clouds, sea, smoke and rock
@@ -178,10 +190,10 @@
   // the lens, never in the floor. (Posts, loose boards and beams overhead do not stop the camera: js/cam.js.) For a material's onBeforeCompile.
   // R.wayU: the hero's middle seen from the eye, w: how near to it this ends (0: nothing gives way)
   R.wayU = { value: new T.Vector4() }; var wayAt = new T.Vector3();
-  R.giveWay = function (sh) {
+  R.giveWay = function (sh, k) { // k: how wide, 1 is a hero's width
     sh.uniforms.uWay = R.wayU; sh.fragmentShader = 'uniform vec4 uWay;\n' + sh.fragmentShader.replace('#include <clipping_planes_fragment>', ['#include <clipping_planes_fragment>',
       'if ( uWay.w > 0.0 ) { vec3 sp = - vViewPosition; float sl = length( uWay.xyz ), st = dot( sp, uWay.xyz ) / sl, sf = sl - uWay.w - st; if ( sf > 0.0 && dot( sp - uWay.xyz, viewMatrix[ 1 ].xyz ) > - 0.7 ) {',
-      ' float sr = length( sp - uWay.xyz * ( st / sl ) ), sw = max( 0.55, st / sl ); if ( ( 1.0 - smoothstep( sw * 0.6, sw, sr ) ) * min( 1.0, sf * 6.0 ) > fract( 52.9829189 * fract( dot( gl_FragCoord.xy, vec2( 0.06711056, 0.00583715 ) ) ) ) ) discard; } }'].join('\n'));
+      ' float sr = length( sp - uWay.xyz * ( st / sl ) ), sw = ' + (k || 1).toFixed(2) + ' * max( 0.55, st / sl ); if ( ( 1.0 - smoothstep( sw * 0.6, sw, sr ) ) * min( 1.0, sf * 6.0 ) > fract( 52.9829189 * fract( dot( gl_FragCoord.xy, vec2( 0.06711056, 0.00583715 ) ) ) ) ) discard; } }'].join('\n'));
   };
   // And with a wall close behind, the hero's own chimneys and helmet, when they come right up to the lens, and anybody thrown past it: they thin out in the same dots, from a metre or so on (gone at a, whole again from b). Not in scenes, which go close on purpose
   R.lensU = { value: 0 };
@@ -189,9 +201,11 @@
     sh.uniforms.uLens = R.lensU; sh.fragmentShader = 'uniform float uLens;\n' + sh.fragmentShader.replace('#include <clipping_planes_fragment>', ['#include <clipping_planes_fragment>',
       'if ( uLens > 0.0 ) { float ld = length( vViewPosition ); if ( ld < ' + b.toFixed(2) + ' && ( 1.0 - smoothstep( ' + a.toFixed(2) + ', ' + b.toFixed(2) + ', ld ) ) * uLens > fract( 52.9829189 * fract( dot( gl_FragCoord.xy, vec2( 0.06711056, 0.00583715 ) ) ) ) ) discard; }'].join('\n'));
   };
+  // (in the air there is room to look past things; only not in a fight with something whose arm is as long as a house)
+  function giant() { var l = SR.G.foes, i = l.length; while (i--) if (l[i].kind === 'breakwater' && l[i].alive) return true; return false; }
   SR.on('drawn', function () {
     var P = SR.G.player, c = R.camera, u = R.wayU.value, l; R.lensU.value = P && !SR.G.cine && !SR.Cam.cine ? P.kind === 'foot' ? .55 : .78 : 0;   // (never quite: who else would one be looking at)
-    if (!P || !P.cpos || P.kind === 'bird' || SR.G.cine || SR.Cam.cine || P.actor && !P.actor.root.visible) { u.w = 0; return; }
+    if (!P || !P.cpos || P.kind === 'bird' && !giant() || SR.G.cine || SR.Cam.cine || P.actor && !P.actor.root.visible) { u.w = 0; return; }
     c.updateMatrixWorld(); wayAt.copy(P.cpos).applyMatrix4(c.matrixWorldInverse); l = wayAt.length(); u.set(wayAt.x, wayAt.y, wayAt.z, Math.max(.2, Math.min(.5, l * .3)));
   });
 

@@ -61,7 +61,7 @@ button:disabled{opacity:.45;cursor:default}
   radial-gradient(ellipse 90% 80% at 50% 55%,#10231a 0%,#08130d 58%,#030705 100%)}
 
 /* top bar */
-#bar{position:absolute;left:0;right:0;top:0;height:calc(48px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 10px 0;display:flex;align-items:center;gap:8px;z-index:20}
+#bar{position:absolute;left:0;right:0;top:0;height:calc(48px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) max(10px,env(safe-area-inset-right,0px)) 0 max(10px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:8px;z-index:20}
 #bar .brand{font:400 22px var(--f-d);color:var(--gold-2);letter-spacing:.01em;margin-right:4px}
 #bar .room{font:700 12px var(--f-u);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
 .tb{height:34px;min-width:34px;padding:0 11px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.05);cursor:pointer;font:700 13px var(--f-u);color:var(--ink-2);white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px}
@@ -134,7 +134,7 @@ button:disabled{opacity:.45;cursor:default}
 .seat{position:absolute;transform:translate(-50%,-50%);width:var(--pw);display:flex;flex-direction:column;align-items:center;pointer-events:auto}
 .seat.empty .plate{background:rgba(0,0,0,.25);border-style:dashed;justify-content:center;color:var(--ink-3);font:700 12px var(--f-u);letter-spacing:.1em;text-transform:uppercase}
 .seat .hole{position:absolute;bottom:calc(100% - 10px);left:50%;transform:translateX(-50%);display:flex;gap:2px;z-index:0;pointer-events:none}
-.seat.down .hole{bottom:auto;top:calc(100% - 10px)}
+.seat.down .hole{bottom:auto;top:calc(100% + 1px)}   /* clear of the name plate: the rank is in the card's top corner, and it has to be readable at the showdown */
 .seat .hole .cd{--w:var(--hw)}
 .seat.me .hole{bottom:calc(100% - 14px);gap:5px}
 .seat.me .hole .cd{--w:var(--mw)}
@@ -220,6 +220,7 @@ button:disabled{opacity:.45;cursor:default}
 #coach .bar{height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden;margin:4px 0 6px;position:relative}
 #coach .bar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#2f9a68,#7fe0a5);border-radius:3px}
 #coach .bar u{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--win)}
+#coach .cs{display:none;font-style:normal}#app.cstrip #coach .cs{display:inline}
 #coach .good{color:var(--good)}#coach .bad{color:var(--bad)}
 
 /* side panel */
@@ -247,6 +248,7 @@ button:disabled{opacity:.45;cursor:default}
 .menu{background:linear-gradient(90deg,rgba(4,9,6,.96) 0%,rgba(4,9,6,.88) 40%,rgba(4,9,6,.25) 75%,rgba(4,9,6,.1) 100%);align-items:flex-start}
 .center{background:rgba(3,7,5,.66);align-items:center;justify-content:center}
 .inner{width:min(500px,100%);padding:clamp(20px,4.5vh,46px) clamp(18px,4vw,46px);margin:auto 0}
+.menu .inner{padding-left:max(clamp(18px,4vw,46px),env(safe-area-inset-left,0px))}   /* clear of the notch on a sideways phone */
 .center .inner{background:var(--panel-2);border:1px solid var(--line);border-radius:20px;margin:auto;width:min(440px,calc(100% - 28px));box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .kicker{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;font:800 12px var(--f-u);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
 .kicker b{color:var(--c-h)}
@@ -341,10 +343,16 @@ details.how[open] summary::before{content:'– '}
 #app.dock .info{font-size:13px;line-height:1.35}
 #app.dock .chk{font-size:13px;padding:8px 10px}
 #app.dock .pill{height:42px;padding:0 10px}
-#app.dock #coach{max-width:230px}
+#app.cstrip #coach{left:8px;right:8px;width:auto;max-width:none;height:68px;box-sizing:border-box;padding:6px 10px;font-size:12px;line-height:1.5;overflow:hidden}
+#app.cstrip #coach h4,#app.cstrip #coach .bar,#app.cstrip #coach br{display:none}
+#app.dock #coach{right:auto;top:calc(4px + env(safe-area-inset-top,0px));bottom:auto;width:calc(100% - 268px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px));height:40px;padding:4px 10px;font-size:11px;line-height:1.45;z-index:31}
 #app.dock #center{top:46%}
 #app.dock #tmsg{display:none}
 #app.dock .seat.me .hole .cd{--w:calc(var(--mw)*.86)}
+/* sideways, two players on one side sit close: cards shown at the end go beside the name, towards the middle, so neither hides the other's */
+#app.dock .seat.shown.sl .hole{left:calc(100% + 3px);top:50%;bottom:auto;transform:translateY(-50%)}
+#app.dock .seat.shown.sr .hole{left:auto;right:calc(100% + 3px);top:50%;bottom:auto;transform:translateY(-50%)}
+@media (max-height:330px){#app.dock .seat.shown:not(.me) .hole .cd{--w:23px}#app.dock .seat.me .hole{bottom:calc(100% - 20px)}#app.dock .seat.me .hole .cd{--w:calc(var(--mw)*.68)}#app.dock #center{top:43%}}   /* the shortest phones: smaller cards, so yours don't cover the table's */
 #dockmsg{display:none}
 #app.dock #dockmsg{display:block;position:absolute;right:0;top:calc(56px + env(safe-area-inset-top,0px));width:calc(204px + env(safe-area-inset-right,0px));padding:0 calc(10px + env(safe-area-inset-right,0px)) 0 10px;z-index:16;pointer-events:none;
   font:700 13px/1.35 var(--f-u);color:var(--gold-2);text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.6)}
@@ -360,6 +368,7 @@ details.how[open] summary::before{content:'– '}
   html.rails body{position:fixed;top:0;bottom:0;left:var(--rail);right:var(--rail);width:auto;height:auto;margin:0;transform:translateZ(0);overflow:visible}
   html.rails .rail-ad{display:flex}
 }
+@media (pointer:coarse){#chatForm input{font-size:16px}}   /* under 16 px an iPhone zooms in when you tap the box, and stays zoomed */
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="showdown" defer></script>
 <script src="/e63334287a3deaa3/gamechat.js" defer></script>
@@ -1203,7 +1212,8 @@ function practiceStats(){
   const w=S.seats[i].w-S.seats[i].t;if(w>st.big)st.big=w;store.set('pstats',st);
 }
 // ---- online ----
-function setMsg(t,err){const m=$('netMsg');m.textContent=t;m.classList.toggle('err',!!err)}
+function setMsg(t,err){const m=$('netMsg'),was=m.textContent;m.textContent=t;m.classList.toggle('err',!!err);
+  if(t&&t!==was&&!$('menu').hidden&&matchMedia('(pointer: coarse)').matches&&m.getBoundingClientRect().bottom>innerHeight-8)m.scrollIntoView({block:'center',behavior:'smooth'})}   // phones held sideways: it's below the screen, and the button looked dead
 // A party launch (party.js, Play together) opens a room named p + 6 characters from party.js's own alphabet. Those
 // rooms are for the party's people only: no bots, whatever this browser's Fill seats says, and a new dealer keeps it so.
 function isPartyRoom(r){return /^p[a-hjkmnp-z2-9]{6}$/.test(sanitizeRoom(r))}
@@ -1398,13 +1408,14 @@ function layout(){
   const topH=inGame?48:0,botH=dock?0:inGame?Math.max(96,$('actions').offsetHeight||96):0;
   const sideW=G.side&&inGame&&W>=1100?300:0;
   const offL=!inGame&&W>900?Math.min(520,W*.4):0;
-  const w=W-sideW-offL-dockW,h=H-topH-botH;
+  const coachH=G.coach&&inGame&&!dock&&W<=600?72:0;
+  const w=W-sideW-offL-dockW,h=H-topH-botH-coachH;
   const land=w/h>1.05;L.land=land;
   const pw=land?clamp(w*.105,104,148):clamp(w*.27,88,124);
   let tw,th;
   if(dock){const mh=h-108,mw=w-pw*1.15;tw=Math.min(mw,mh*2.2);th=Math.min(mh,tw/1.55)}
   else if(land){const mh=h-pw*1.25,mw=w-pw*1.15;tw=Math.min(mw,mh*2.05);th=tw/2.05}
-  else{const mw=w-pw*.95,mh=h-pw*1.7;th=Math.min(mh,mw*1.6);tw=th/1.6;if(tw<mw*.98&&th===mh){tw=Math.min(mw,th/1.25)}}
+  else{const mw=w-pw*.95,mh=h-pw*1.7+(coachH?50:0);th=Math.min(mh,mw*1.6);tw=th/1.6;if(tw<mw*.98&&th===mh){tw=Math.min(mw,th/1.25)}}
   tw=Math.max(tw,200);th=Math.max(th,140);
   L.tw=tw;L.th=th;
   const left=offL+(w-tw)/2,top=topH+(h-th)/2+(inGame?(dock?-3:land?pw*.06:0):0);
@@ -1415,8 +1426,10 @@ function layout(){
   app.setProperty('--hw',clamp(pw*.3,26,40)+'px');app.setProperty('--mw',clamp(pw*.5,46,74)+'px');
   app.setProperty('--rim',clamp(Math.min(tw,th)*.062,11,24)+'px');
   $('side').style.width=sideW?sideW+'px':'';
-  // coach sits above the action bar, left
-  $('coach').style.bottom=(botH+8)+'px';
+  // coach sits above the action bar, left. Phones: a short strip instead, so it never lies on your own cards: upright it
+  // gets room of its own under the table (coachH), sideways it takes the place of the room's name in the top bar.
+  $('app').classList.toggle('cstrip',inGame&&(dock||W<=600));
+  $('coach').style.bottom=dock?'':(botH+(coachH?4:8))+'px';
   positions();render(true);
 }
 function positions(){
@@ -1470,7 +1483,7 @@ function renderPot(S){
   if(potEl.innerHTML!==h)potEl.innerHTML=h;
   let m='';
   if(S.ph==='wait')m=S.msg||'Next hand starting…';
-  else if(S.ph==='show'&&S.win&&S.win.length){
+  else if(S.ph==='show'&&S.win&&S.win.length){if($('app').classList.contains('dock')&&$('toast').dataset.turn)$('toast').style.opacity=0;   // sideways both sit in the same corner: who won goes first
     m=S.win.map(([i,a,hn])=>{const s=S.seats[i];const x=(s?(s.u===G.me?'You win ':s.n+' wins '):'')+fmt(a)+(hn?' · '+hn:'');return window.SD_TR?SD_TR(x,sdNames()):x}).join(' · ');
   }
   if(window.SD_TR&&S.ph==='wait')m=SD_TR(m,sdNames());$('tmsg').textContent=m;$('dockmsg').textContent=G.mode==='attract'?'':m;
@@ -1494,6 +1507,7 @@ function renderSeats(){
     const me=i===ms&&G.mode!=='attract';
     const down=!me&&sa<-.35;
     el.classList.toggle('me',me);el.classList.toggle('down',down);
+    el.classList.toggle('sl',!me&&x<L.cx-L.tw*.2);el.classList.toggle('sr',!me&&x>L.cx+L.tw*.2);el.classList.toggle('shown',!!(s&&s.i&&s.sh));
     const holeEl=el.firstChild,plate=holeEl.nextSibling,tag=plate.nextSibling;
     if(!s){
       el.className='seat empty'+(down?' down':'');
@@ -1607,7 +1621,7 @@ function animate(P,S){
   const ms=mySeat();
   if(ms>=0&&S.turn===ms&&(P.turn!==ms||P.q!==S.q||P.id!==S.id)&&G.mode!=='attract'){
     if(G.preCF){const s=S.seats[ms],toCall=S.cb-s.b;G.preCF=false;setTimeout(()=>doAct(toCall>0?'f':'c',0),250);return}
-    sfx('turn');toast('Your turn');
+    sfx('turn');toast('Your turn');$('toast').dataset.turn=1;
   }
 }
 let toastT=0;
@@ -1615,7 +1629,7 @@ function toast(t){const e=$('toast');const r=table.getBoundingClientRect(),cw=pa
   // with the bar docked on the right (phone sideways) the note goes above the buttons, so it never covers your cards
   if($('app').classList.contains('dock')){const a=$('actions').getBoundingClientRect();e.style.top=(a.top+8)+'px';e.style.left=(a.left+a.width/2)+'px'}
   else{e.style.top=(r.top+r.height/2+cw*1.2)+'px';e.style.left=(r.left+r.width/2)+'px'}
-  e.textContent=t;e.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>{e.style.opacity=0},1600)}
+  delete e.dataset.turn;e.textContent=t;e.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>{e.style.opacity=0},1600)}
 // the timer ring on whoever is acting
 function ringLoop(){
   const S=G.S;
@@ -1721,15 +1735,15 @@ function renderCoach(){
   if(bd.length<3){
     const pct=pfPct(h[0],h[1]),name=pfName(pfIdx(h[0],h[1]));
     const T=engineLike(S);
-    html+='<b>'+esc(name)+'</b> · top '+Math.max(1,Math.round(pct*100))+'% of starting hands<br>'+'Position: <b>'+esc(posName(T,v.i))+'</b><br>';
+    html+='<b>'+esc(name)+'</b> · top '+Math.max(1,Math.round(pct*100))+'% of starting hands<i class="cs"> · </i><br>'+'Position: <b>'+esc(posName(T,v.i))+'</b><i class="cs"> · </i><br>';
   }else{
-    html+='You have <b>'+esc(window.SD_HAND?SD_HAND(handName(evalOf(h.concat(bd)))):handName(evalOf(h.concat(bd))))+'</b><br>';
+    html+='You have <b>'+esc(window.SD_HAND?SD_HAND(handName(evalOf(h.concat(bd)))):handName(evalOf(h.concat(bd))))+'</b><i class="cs"> · </i><br>';
   }
   if(v.s.f){html+='<span style="color:var(--ink-3)">You folded this hand.</span>';el.innerHTML=html;el.hidden=false;return}
   const eq=coach.eq;
   html+='Win chance vs '+opp+' random hand'+(opp>1?'s':'')+': <b>'+(eq==null?'…':Math.round(eq*100)+'%')+'</b>';
   const need=v.toCall>0?v.toCall/(v.pot+v.toCall):0;
-  html+='<div class="bar">'+(eq!=null?'<i style="width:'+(eq*100).toFixed(1)+'%"></i>':'')+(need?'<u style="left:'+(need*100).toFixed(1)+'%"></u>':'')+'</div>';
+  html+='<i class="cs"> · </i><div class="bar">'+(eq!=null?'<i style="width:'+(eq*100).toFixed(1)+'%"></i>':'')+(need?'<u style="left:'+(need*100).toFixed(1)+'%"></u>':'')+'</div>';
   if(v.toCall>0&&BETTING.includes(S.ph)){
     html+='Call '+fmt(Math.min(v.toCall,v.s.s))+' to win '+fmt(v.pot)+': you need <b>'+Math.round(need*100)+'%</b>';
     if(eq!=null)html+=' · <span class="'+(eq>=need?'good':'bad')+'">'+(eq>=need?'the price is right':'the price is too high')+'</span>';
@@ -1834,7 +1848,7 @@ document.querySelectorAll('[data-opt]').forEach(seg=>seg.addEventListener('click
 $('bLeave').onclick=askLeave;$('leaveYes').onclick=leave;$('leaveNo').onclick=()=>{$('leaveDlg').hidden=true};
 $('bMute').onclick=()=>{initAudio();setMuted(!muted)};
 $('bSide').onclick=()=>setSide(!G.side);
-function setCoach(on){G.coach=on;store.set('coach',on);$('bCoach').setAttribute('aria-pressed',String(on));renderCoach()}
+function setCoach(on){G.coach=on;store.set('coach',on);$('bCoach').setAttribute('aria-pressed',String(on));renderCoach();if(innerWidth<=600)layout()}
 $('bCoach').onclick=()=>setCoach(!G.coach);
 function setFour(on){G.four=on;store.set('four',on);$('bFour').setAttribute('aria-pressed',String(on));$('app').classList.toggle('four',on)}
 $('bFour').onclick=()=>setFour(!G.four);

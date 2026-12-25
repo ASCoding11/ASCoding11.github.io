@@ -73,7 +73,8 @@
 
     // ---------------------------------------------------------------- the buttons
     H.fight = function (In) {
-      if (H.handsBusy || H.noFight) return; if (In.pressed('heal')) H.mend(); if (In.pressed('dodge')) dodge(); if (In.pressed('special')) H.own(); if (In.pressed('together') && TL.Team) TL.Team.together();
+      if (H.handsBusy || H.noFight) return; if (In.pressed('heal')) H.mend(); if (In.pressed('dodge')) dodge(); if (In.dev === 'touch' && In.pressed('crouch') && b.mode === 'ground' && H.inFight && !act) { trip(pick(S.lunge, 1.7, 3)); return; }   // (one thumb cannot hold Dive and tap Strike)
+      if (In.pressed('special')) H.own(); if (In.pressed('together') && TL.Team) TL.Team.together();
       if (In.pressed('fire')) { fireT = 0; if (act && act.kind === 'strike') buf = .28; else if (!act) { var md = b.mode, sp = b.v.length(), f; if ((md === 'swing' || md === 'air' && sp > 11 || md === 'zip') && (f = pick(26, .9, 24)) && f.c.distanceTo(b.c) > 3.5) swingKick(f); else if (md !== 'wall') strike(); } else buf = .28; }
       if (In.down('fire') && fireT >= 0) { fireT += 1 / 60; if (fireT > .24 && b.mode === 'ground' && !b.ctl.dive && (!act || act.kind === 'strike' && act.t > .12)) { fireT = -1; stop(); launch(); } } else fireT = -1; if (buf > 0 && !act) { buf = 0; strike(); }
       if (In.pressed('pull') && (!act || act.kind === 'strike' && act.hit)) { stop(); if (!catchShot()) { pullT = 0; pullG = pick(24, .8, 14); } } if (pullT >= 0) { pullT += 1 / 60; if (!In.down('pull')) { pullT = -1; if (!act) pull(pullG && pullG.alive ? pullG : pick(24, .9, 14)); } else if (pullT > .27) { pullT = -1; if (!act) wrap(); } }

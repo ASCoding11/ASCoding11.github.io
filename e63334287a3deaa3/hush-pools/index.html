@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/e63334287a3deaa3/earlytap.js"></script> <!-- taps on the menu count while the game loads (see README) -->
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Dark Splash</title>
@@ -199,6 +200,11 @@ body.touch .rules-touch{display:grid}
 #kpScreen.bad{color:var(--warn)}
 #kpKeys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 #kpKeys button{min-height:56px;border-radius:10px;background:rgba(255,255,255,.08);font:700 22px var(--f-m)}
+#kpHave{margin:-4px 0 10px;font:600 15px var(--f-m);color:var(--ink-2,#cfe)}
+@media (max-height:460px){   /* a phone held sideways: the screen on the left, the keys on the right, all of it in view */
+  #keypad .panel{width:min(520px,100%);display:grid;grid-template-columns:1fr 1.25fr;gap:8px 16px;padding:12px 14px}
+  #kpScreen{align-self:end;margin:0} #kpHave{margin:0} #kpKeys{grid-column:2;grid-row:1 / span 3;gap:6px} #kpKeys button{min-height:48px} #keypad .row{margin-top:0!important;align-self:start}
+}
 #kpKeys button.e{background:var(--teal);color:#062022;font-size:15px}
 .set{display:grid;gap:12px}
 .set label{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;font:600 13px var(--f-d)}
@@ -226,7 +232,9 @@ body.touch .rules-touch{display:grid}
 #tSneak{right:calc(176px + env(safe-area-inset-right));bottom:calc(30px + env(safe-area-inset-bottom));width:54px!important;height:54px!important;font-size:11px!important}
 #tPing{right:calc(104px + env(safe-area-inset-right));bottom:calc(170px + env(safe-area-inset-bottom));width:48px!important;height:48px!important;font-size:11px!important}
 #stickZone{position:absolute;left:0;bottom:0;width:45%;height:60%;pointer-events:auto;touch-action:none}
-#stick{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:2px solid rgba(255,255,255,.3);background:rgba(10,36,38,.3);display:none}
+/* it rests in the corner so a new player can see how to walk, and jumps to the thumb */
+#stick{position:absolute;left:calc(84px + env(safe-area-inset-left));top:calc(100% - 84px - env(safe-area-inset-bottom));width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:2px solid rgba(255,255,255,.3);background:rgba(10,36,38,.3);opacity:.7}
+#stick.held{opacity:1}
 #stick i{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;background:rgba(255,255,255,.45)}
 body.touch #noise{bottom:auto;top:calc(92px + env(safe-area-inset-top));left:auto;right:calc(14px + env(safe-area-inset-right));width:150px;padding:7px 10px}
 body.touch #team{top:calc(84px + env(safe-area-inset-top))}
@@ -245,7 +253,7 @@ body.touch #teach{bottom:auto;top:calc(300px + env(safe-area-inset-top));max-wid
   body.touch #obj .tx{font-size:13px}
   body.touch #team{top:calc(146px + env(safe-area-inset-top))}
   body.touch #team .tm{font-size:12px;padding:4px 9px 4px 5px}
-  body.touch #noise{top:calc(146px + env(safe-area-inset-top));width:140px}
+  body.touch #noise{top:calc(146px + env(safe-area-inset-top));width:max-content;min-width:140px}
   body.touch #clock{top:calc(216px + env(safe-area-inset-top));bottom:auto;padding:5px 9px;font-size:12px;gap:9px}
   body.touch #snaps{top:calc(262px + env(safe-area-inset-top))}
   body.touch #teach{top:43%}
@@ -261,12 +269,13 @@ body.touch #teach{bottom:auto;top:calc(300px + env(safe-area-inset-top));max-wid
   body.touch #noise{top:calc(8px + env(safe-area-inset-top));width:150px}
   body.touch #clock{top:calc(80px + env(safe-area-inset-top));right:calc(14px + env(safe-area-inset-right));bottom:auto;padding:5px 8px;font-size:12px;gap:8px}
   body.touch #snaps{top:calc(120px + env(safe-area-inset-top))}
-  body.touch #toast{top:24%;font-size:18px}
+  body.touch #toast{top:38%;font-size:17px;width:max-content;max-width:50vw}
   body.touch #teach{top:calc(66px + env(safe-area-inset-top));max-width:min(300px,38vw);font-size:12px;padding:7px 10px 7px 8px}
   body.touch #noise .st{margin-top:4px}
   .panel{padding:16px}
 }
 @media (prefers-reduced-motion:reduce){#toast,#noise .bar i,#teach{transition:none}#alarm.on{animation-duration:.01s;opacity:1}}
+@media (pointer:coarse){#chatbox input,#sGfx{font-size:16px}}   /* under 16 px an iPhone zooms in when you tap the box, and stays zoomed */
 </style>
 </head>
 <body>
@@ -349,6 +358,7 @@ body.touch #teach{bottom:auto;top:calc(300px + env(safe-area-inset-top));max-wid
 <div id="keypad" class="scrim" hidden>
   <div class="panel" role="dialog" aria-label="Keypad">
     <div id="kpScreen">____</div>
+    <p id="kpHave" hidden></p>
     <div id="kpKeys"></div>
     <div class="row" style="margin-top:12px"><button class="btn wide" id="kpClose" type="button">Back</button></div>
   </div>
@@ -401,7 +411,7 @@ body.touch #teach{bottom:auto;top:calc(300px + env(safe-area-inset-top));max-wid
 </div>
 
 <script src="../netsmooth.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
 <script src="../autores.js"></script>
 <script src="../modelkit.js"></script> <!-- better 3D models, made in code (see README) -->
 <script src="figures.js"></script> <!-- the swimmers, the monster and the small props -->
@@ -1647,7 +1657,10 @@ const BLOB_TEX = canvasTex(64, 64, (g, w) => { const r = g.createRadialGradient(
 const ARROW_TEX = canvasTex(256, 128, (g, w, h) => { g.fillStyle = '#4f9a8a'; for (let i = 0; i < 3; i++) { const x = 24 + i * 70; g.beginPath(); g.moveTo(x, 18); g.lineTo(x + 50, 64); g.lineTo(x, 110); g.lineTo(x + 18, 110); g.lineTo(x + 68, 64); g.lineTo(x + 18, 18); g.closePath(); g.fill(); } });
 const CURRENT_TEX = (() => { const t = canvasTex(128, 128, (g, w) => { g.clearRect(0, 0, w, w); g.fillStyle = 'rgba(96,196,176,.85)'; for (let y = 0; y < 2; y++) { const yy = 16 + y * 64; g.beginPath(); g.moveTo(20, yy); g.lineTo(70, yy + 16); g.lineTo(20, yy + 32); g.lineTo(34, yy + 16); g.closePath(); g.fill(); g.beginPath(); g.moveTo(70, yy); g.lineTo(120, yy + 16); g.lineTo(70, yy + 32); g.lineTo(84, yy + 16); g.closePath(); g.fill(); } }); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; })();
 const PLANK_TEX = (() => { const t = canvasTex(64, 256, (g, w, h) => { for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? '#c9c5b2' : '#35607a'; g.fillRect(0, i * 32, w, 32); } g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(0, 0, 4, h); g.fillRect(w - 4, 0, 4, h); grime(g, w, h, 'plank', 0.8); }); t.wrapT = THREE.RepeatWrapping; return t; })();
+// the signs name keys; on a phone they name the buttons (only the picture changes, every browser still builds the same level)
+const TOUCH_SIGN = [['WASD move · SPACE jump|CTRL creep (silent) · SHIFT run (louder)', 'Left thumb: move · JUMP|CREEP is silent · RUN is louder'], ['(hold SHIFT)', '(hold RUN)'], [' · Tab opens it too', '']];
 function signTex(text, o) {
+  if (TOUCH) for (const [a, b] of TOUCH_SIGN) text = String(text).replace(a, b);
   o = o || {};
   const lines = String(text).split('|');
   return canvasTex(1024, 256, (g, w, h) => {
@@ -2468,13 +2481,16 @@ function onlineTick() {
 }
 
 // ---- Starting, ending, leaving ----
-function setMsg(t) { $('msg').textContent = t || ''; }
+function setMsg(t) {
+  const m = $('msg'), was = m.textContent; m.textContent = t || '';
+  if (t && t !== was && TOUCH && m.getBoundingClientRect().bottom > innerHeight - 8) m.scrollIntoView({ block: 'center', behavior: 'smooth' });   // phones: it's below the screen, and the button looked dead
+}
 function enterPlay(online) {
   G.mode = 'play'; G.online = online; G.ready = false; G.panel = '';
   $('menu').hidden = true; $('hud').hidden = false; document.body.classList.toggle('touch', TOUCH); $('touch').hidden = !TOUCH; if (TOUCH) $('menuBtn').textContent = 'Menu';
   audioInit();
   ensureWorld(1, 0);
-  const sp = G.W.lobby.spawn; G.body = newBody(sp.x + (Math.random() * 3 - 1.5), sp.y, sp.z); G.yaw = Math.PI; G.pitch = -0.12;
+  const sp = G.W.lobby.spawn; G.body = newBody(sp.x + (Math.random() * 3 - 1.5), sp.y, sp.z); G.yaw = 0; G.pitch = -0.12;   // facing the glowing ring, not the wall
   G.tpSeen = 0; G.runG = -1; G.lastNoise = 0; G.rings.length = 0; G.snaps = [null, null, null, null];
   if (!ME) ME = makeSwimmer(colorOf(myUid()), true, LK.wire && LK.wire()); else ME.cm.color.set(colorOf(myUid()));
   if (!online) { G.host = true; G.S = newState(); G.S.pl.me = newPlayerRec(myName()); G.S.pl.me.pack = parsePack(packStr()); G.S.pl.me.up = upStr(SAVE.up); G.V = G.S; G.hostUid = 'me'; }
@@ -2558,9 +2574,9 @@ document.addEventListener('pointerlockchange', () => { if (!document.pointerLock
 const stick = { id: null, ox: 0, oy: 0, x: 0, y: 0 }, lookT = { id: null, x: 0, y: 0 };
 function bindTouch() {
   const z = $('stickZone'), st = $('stick');
-  z.addEventListener('touchstart', e => { e.preventDefault(); audioInit(); const t = e.changedTouches[0]; stick.id = t.identifier; stick.ox = t.clientX; stick.oy = t.clientY; stick.x = stick.y = 0; st.style.display = 'block'; st.style.left = t.clientX + 'px'; st.style.top = t.clientY + 'px'; }, { passive: false });
+  z.addEventListener('touchstart', e => { e.preventDefault(); audioInit(); const t = e.changedTouches[0]; stick.id = t.identifier; stick.ox = t.clientX; stick.oy = t.clientY; stick.x = stick.y = 0; const zb = z.getBoundingClientRect(); st.classList.add('held'); st.style.left = (t.clientX - zb.left) + 'px'; st.style.top = (t.clientY - zb.top) + 'px'; }, { passive: false });
   z.addEventListener('touchmove', e => { for (const t of e.changedTouches) if (t.identifier === stick.id) { const dx = t.clientX - stick.ox, dy = t.clientY - stick.oy, l = Math.hypot(dx, dy), m = Math.min(1, l / 50); stick.x = l ? dx / l * m : 0; stick.y = l ? dy / l * m : 0; st.firstElementChild.style.transform = 'translate(' + stick.x * 35 + 'px,' + stick.y * 35 + 'px)'; } e.preventDefault(); }, { passive: false });
-  const end = e => { for (const t of e.changedTouches) if (t.identifier === stick.id) { stick.id = null; stick.x = stick.y = 0; st.style.display = 'none'; } };
+  const end = e => { for (const t of e.changedTouches) if (t.identifier === stick.id) { stick.id = null; stick.x = stick.y = 0; st.classList.remove('held'); st.style.left = st.style.top = ''; } };
   z.addEventListener('touchend', end); z.addEventListener('touchcancel', end);
   const v = $('view');
   v.addEventListener('touchstart', e => { audioInit(); const t = e.changedTouches[0]; if (lookT.id == null) { lookT.id = t.identifier; lookT.x = t.clientX; lookT.y = t.clientY; } }, { passive: true });
@@ -2748,7 +2764,10 @@ function renderShop() {
   [...$('shopList').querySelectorAll('[data-up]')].forEach(b => b.onclick = () => { const r = buyUpgrade(SAVE, b.dataset.up); $('shopMsg').textContent = r || 'Upgraded.'; if (!r) { saveSave(); sfx('ok'); } renderShop(); });
 }
 // keypad
-function openKeypad() { openPanel('keypad'); G.kpCode = ''; G.lastKb = G.V.kpBad; kpDraw(); }
+function openKeypad() {
+  // the numbers you snapped, on the pad itself: on a phone it covers the corner they are shown in
+  $('kpHave').hidden = !TOUCH || !G.snaps.some(v => v != null); $('kpHave').textContent = 'Your numbers: ' + G.snaps.map(v => v == null ? '·' : v).join(' ');
+  openPanel('keypad'); G.kpCode = ''; G.lastKb = G.V.kpBad; kpDraw(); }
 $('kpClose').onclick = () => closePanels();
 $('kpKeys').innerHTML = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '<', '0', 'E'].map(k => '<button type="button" data-k="' + k + '" class="' + (k === 'E' ? 'e' : '') + '">' + (k === '<' ? '⌫' : k === 'E' ? 'ENTER' : k) + '</button>').join('');
 [...$('kpKeys').children].forEach(b => b.onclick = () => kpPress(b.dataset.k));
@@ -2988,7 +3007,7 @@ function playFrame(dt) {
   }
   if (V.ph === 'lobby' && G.runG !== -1) {
     ensureWorld(1, 0); G.runG = -1; returnItems(); clearScare();
-    const sp = G.W.lobby.spawn; G.body = newBody(sp.x - 3 + Math.random() * 6, sp.y, sp.z); G.yaw = Math.PI;
+    const sp = G.W.lobby.spawn; G.body = newBody(sp.x - 3 + Math.random() * 6, sp.y, sp.z); G.yaw = 0;
     if (!$('result').hidden) { $('result').hidden = true; if (G.panel === 'result') G.panel = ''; lockPointer(); }
     renderHotbar(); renderSnaps();
   }
