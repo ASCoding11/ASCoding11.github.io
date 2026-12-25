@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Sharper sleepers in Bed Battles": "Durmientes más listos en Bed Battles",
+    "Bed Battles": "Bed Battles",
+    "Normal and Hard bots finish breaking a bed they've nearly got through, so guard yours early.": "Los bots en Normal y Difícil terminan de romper una cama cuando casi lo han logrado, así que protege la tuya pronto.",
+    "They turn on whoever is hitting them, and stop building bridges to chase someone across the clouds.": "Se vuelven contra quien les pega y dejan de construir puentes para perseguir a alguien al otro lado de las nubes.",
+    "Easy bots play just as they did.": "Los bots en Fácil juegan igual que antes.",
     "Asteroid Run: calmer with reduced motion": "Asteroid Run: más calma con movimiento reducido",
     "If your device is set to reduce motion, the view no longer shakes, flashes or stretches on speed strips.": "Si tu dispositivo está configurado para reducir el movimiento, la vista ya no tiembla, destella ni se estira en las franjas de velocidad.",
     "Asteroid Run": "Asteroid Run",

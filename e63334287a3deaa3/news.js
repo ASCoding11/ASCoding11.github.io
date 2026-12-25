@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.18', title: 'Sharper sleepers in Bed Battles', kind: 'fix',
+     tags: ['Bed Battles'], items: [
+      'Normal and Hard bots finish breaking a bed they\'ve nearly got through, so guard yours early.',
+      'They turn on whoever is hitting them, and stop building bridges to chase someone across the clouds.',
+      'Easy bots play just as they did.']},
     {date: '2026-12-25', version: '2.233.17', title: 'Asteroid Run: calmer with reduced motion', kind: 'fix',
      tags: ['Asteroid Run'], items: [
       'If your device is set to reduce motion, the view no longer shakes, flashes or stretches on speed strips.']},
