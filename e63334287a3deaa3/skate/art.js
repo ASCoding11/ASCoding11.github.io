@@ -564,7 +564,7 @@ CG.dress = function (S, B, K, G) {
   (DECOR[B.id] || DECOR.lesson)(d); p.done(g); w.done(g); k.done(g); s.done(g); v.done(g); folk(S, B, g, low ? d.who.filter((q, i) => i % 5 !== 4) : d.who);
   const l = B.w.lim, low0 = w.feet.filter((f) => f[0][1] > -0.1 && f[0][1] < 2.6 && f[0][0] > l[0] && f[0][0] < l[1] && f[0][2] > l[2] && f[0][2] < l[3]); if (/school|park/.test(B.id)) for (const [a, b, n] of [[[l[0], 0, l[2]], [l[1], 0, l[2]], [0, 0, 1]], [[l[0], 0, l[3]], [l[1], 0, l[3]], [0, 0, -1]], [[l[0], 0, l[2]], [l[0], 0, l[3]], [1, 0, 0]], [[l[1], 0, l[2]], [l[1], 0, l[3]], [-1, 0, 0]]]) low0.push([a, b, n, Math.hypot(b[0] - a[0], b[2] - a[2])]);
   if (B.id !== 'bay') leaves(S, B, g, low0, r, (B.id === 'school' ? 900 : B.id === 'park' ? 420 : 220) >> (low ? 1 : 0), B.id === 'school' ? (low ? 14 : 46) : low ? 4 : 12); else motes(S, g, r, low ? 160 : 900);
-  if (d.gulls) gulls(S, g, low ? d.gulls.slice(0, 4) : d.gulls, r); const birds = d.pigeons ? pigeons(S, B, g, low ? d.pigeons.slice(0, 2).map((f) => [f[0], f[1], 4]) : d.pigeons, r) : null; let want = 0, at = null;
+  if (d.gulls) gulls(S, g, low ? d.gulls.slice(0, 4) : d.gulls, r); const birds = d.pigeons ? pigeons(S, B, g, low ? d.pigeons.slice(0, 2).map((f) => [f[0], f[1], 3]) : d.pigeons, r) : null; let want = 0, at = null;
   crowdU.uCh.value = 0; S.calmFx = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   S.art = { cheer(q) { want = Math.max(want, q); }, tick(dt) { const u = crowdU.uCh; u.value += (Math.min(1, want) - u.value) * Math.min(1, dt * 5); want = Math.max(0, want - dt * 0.4); if (birds) birds(dt, at); }, ride(q, P) { at = P || q && q.p || null; }, clear() { at = null; } };
 };
