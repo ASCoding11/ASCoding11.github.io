@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Asteroid Run: calmer with reduced motion": "Asteroid Run: más calma con movimiento reducido",
+    "If your device is set to reduce motion, the view no longer shakes, flashes or stretches on speed strips.": "Si tu dispositivo está configurado para reducir el movimiento, la vista ya no tiembla, destella ni se estira en las franjas de velocidad.",
+    "Asteroid Run": "Asteroid Run",
     "Boostball: the free play hint on touch screens is all in Spanish": "Boostball: la pista del juego libre en pantallas táctiles, toda en español",
     "Boostball": "Boostball",
     "With the site in Spanish, the free play hint about boost and the ball camera was half in English on touch screens. Now it's all in Spanish.": "Con el sitio en español, la pista del juego libre sobre el turbo y la cámara de pelota salía mitad en inglés en pantallas táctiles. Ahora está toda en español.",
