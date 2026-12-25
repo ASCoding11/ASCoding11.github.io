@@ -5,11 +5,12 @@
       (hash of the name + variant), so the buffers are the same every session.
    3. Runtime: Web Audio graph (voices -> buses -> trim -> compressor -> make-up -> soft clip -> master), a voice pool with priorities,
       3D panning with a distance lowpass, the rain bed and four music stems driven by combat intensity.
-   The recipes need no browser: MO.audio._render(name, variant, sampleRate) works in Node for testing. */
+   The recipes need no browser: MO.audio._render(name, variant, sampleRate) works in Node for testing. They are worked out in a Worker, which is this same
+   file (the end of it): about two seconds of sums that would otherwise stand between the frames of a mission's first moments. */
 (function () {
   'use strict';
   const W = typeof window !== 'undefined' ? window : globalThis;
-  const MO = W.MO = W.MO || {};
+  const MO = W.MO = W.MO || {}, HERE = typeof document !== 'undefined' && document.currentScript ? document.currentScript.src : '';
   const PI = Math.PI, TAU = PI * 2;
   const mkRng = MO.rng || function (seed) { let s = seed >>> 0; return () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
@@ -1164,7 +1165,7 @@
   let ctx = null, sfxBus, rainGain, musicGain, master, stemGains = [], stemSrc = null, rainSrc = null;
   let lastMus = -1, paused = false, lastVol = -1, rainLevel = 0, intensity = 0, musicOn = false, dying = null;
   const voices = [], queue = [], LP = [0, 0, 0];
-  let cur = null, curTask = null, pumping = false, genMs = 0, bytes = 0;
+  let cur = null, curTask = null, pumping = false, genMs = 0, bytes = 0, hand = null, out = [], handT = 0;
   const now = () => (W.performance && performance.now ? performance.now() : Date.now());
 
   const A = MO.audio = {
@@ -1172,9 +1173,9 @@
     init: init, setVolume: setVolume, setListener: setListener, play: play, setRain: setRain, setIntensity: setIntensity, setMusic: setMusic, pause: pause,
     // for tests and tools
     _dsp: D, _recipes: defs, _order: order, _render: render, _renderGen: renderGen,
-    _drain: () => { while (step()) { /* build everything now */ } },
+    _drain: () => { home(); while (step()) { /* build everything now */ } },
     _buses: () => ctx ? { sfx: sfxBus, bed: rainGain, music: musicGain } : null,      // where each layer meets the others (the sound check meters them)
-    _stats: () => ({ built: order.reduce((s, n) => s + defs[n].bufs.length, 0), total: order.reduce((s, n) => s + defs[n].vars, 0), pending: queue.length + (cur ? 1 : 0), ms: genMs, bytes: bytes, voices: voices.length })
+    _stats: () => ({ built: order.reduce((s, n) => s + defs[n].bufs.length, 0), total: order.reduce((s, n) => s + defs[n].vars, 0), pending: queue.length + out.length + (cur ? 1 : 0), away: !!hand, ms: genMs, bytes: bytes, voices: voices.length })
   };
 
   function init() {
@@ -1212,8 +1213,22 @@
     for (const t of first.concat(loops, rest, STEMS.map((n) => [n, 0]), spare)) queue.push(t);
     for (let i = 0; i < first.length; i++) { do { step(); } while (cur); }
     A.ready = true;
-    pump();
+    if (!sendOut()) pump();
   }
+  /* the rest of the sounds, one after another, in a Worker (two asked for at a time, so it never waits for the next). A browser that has none, or one that
+     gives no answer in 8 s, makes them here, between the frames, as every browser did until 25 December 2026: bites of up to 50 ms, for the first
+     three to eight seconds after Deploy. */
+  function sendOut() {
+    if (!HERE || typeof Worker === 'undefined' || !queue.length) return false;
+    try { hand = new Worker(HERE); } catch (e) { hand = null; return false; }
+    const back = (e) => { if (e && e.preventDefault) e.preventDefault(); if (hand) { home(); pump(); } }, late = () => { clearTimeout(handT); handT = setTimeout(back, 8000); };
+    const next = () => { while (out.length < 2 && queue.length) { const t = queue.shift(); out.push(t); hand.postMessage([t[0], t[1], ctx.sampleRate]); } if (!out.length) home(); else late(); };
+    hand.onerror = hand.onmessageerror = back;
+    hand.onmessage = (e) => { const d = e.data; out = out.filter((t) => t[0] !== d.name || t[1] !== d.v); genMs += d.ms; store(d.name, d.r); next(); };
+    next(); return true;
+  }
+  // the Worker is let go; whatever it had not finished goes back to the front of the queue
+  function home() { clearTimeout(handT); if (hand) { hand.onmessage = hand.onerror = null; hand.terminate(); hand = null; } while (out.length) queue.unshift(out.pop()); }
 
   // one step of the build queue. Returns false when there is nothing left
   function step() {
@@ -1442,4 +1457,7 @@
   }
 
   if (MO.on) MO.on('thunder', () => play('thunder', { delay: 1 + Math.random() * 2 }));
+
+  // this file as a Worker (sendOut above): one sound for each message, handed over without a copy
+  if (typeof document === 'undefined' && typeof importScripts === 'function') W.onmessage = (e) => { const t0 = now(), r = render(e.data[0], e.data[1], e.data[2]); W.postMessage({ name: e.data[0], v: e.data[1], r: r, ms: now() - t0 }, r.ch.map((c) => c.buffer)); };
 })();
