@@ -1,0 +1,13 @@
+{
+  "kind": "fix",
+  "title": "Bed Battles: pause stops the match clock",
+  "tags": ["Bed Battles"],
+  "items": [
+    "Bed Battles against bots: the match clock now waits while the game is paused, so you come back to the time you left and your bed is still there. Online matches still go on without you."
+  ],
+  "es": {
+    "Bed Battles: pause stops the match clock": "Bed Battles: la pausa detiene el reloj de la partida",
+    "Bed Battles": "Bed Battles",
+    "Bed Battles against bots: the match clock now waits while the game is paused, so you come back to the time you left and your bed is still there. Online matches still go on without you.": "Bed Battles contra bots: el reloj de la partida ahora espera mientras el juego está en pausa, así que vuelves al tiempo que dejaste y tu cama sigue ahí. Las partidas en línea siguen sin ti."
+  }
+}
