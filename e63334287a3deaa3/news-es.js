@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Sloped: the best-run flag speaks Spanish": "Sloped: la bandera de tu mejor carrera, en español",
+    "Sloped": "Sloped",
+    "Playing in Spanish? The flag that marks your best run on the track now reads RÉCORD instead of BEST.": "¿Juegas en español? La bandera que marca tu mejor carrera en la pista ahora dice RÉCORD en vez de BEST.",
     "Every sign in Spanish": "Todos los letreros en español",
     "Flood Crew": "Flood Crew",
     "Play Flood Crew in Spanish and the signs on every job are in Spanish too, from the stop tap to the names over the shops.": "Juega Flood Crew en español y los letreros de cada trabajo también están en español, desde la llave de paso hasta los nombres de las tiendas.",
