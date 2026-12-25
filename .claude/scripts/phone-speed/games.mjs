@@ -23,7 +23,7 @@ export const GAMES = {
   'turbo-trail': { play: ['#playBtn'], pause: '#tPause', restart: ['#restartRunBtn'], again: ['#resAgain'], wide: true },
   'spire': { play: ['#playBtn'], pause: '#tPause', restart: ['#resetBtn'], again: ['#resAgain'], wide: true },
   'asteroid-run': { play: ['#contBtn'], pause: '#tP', restart: ['#restartBtn'], wide: true },
-  'rollaway': { play: ['#howGo', '#runBtn'], pause: '#tP', restart: ['#restartBtn'], again: ['#again'] },
+  'rollaway': { play: ['#howGo', '#runBtn'], pause: '#tP', restart: ['#restartBtn'], again: ['#again'], clock: '(__ra.G.bot || __ra.bot(true), __ra.G.st.t)', clockWait: .5 },
   'escapade': { play: ['#playBtn'], pause: '#tPause', restart: ['#restartBtn'], again: ['#resAgain'], wide: true },
   'chromaflage': { play: ['#pracHide'], pause: '#tMenu', restart: ['#leave', '#pracHide'], again: ['#again'], wide: true, clock: '__cf.clock' },
   'odd-one-out': { play: ['#pracHunt'], pause: '#tMenu', restart: ['#leave', '#pracHunt'], again: ['#again'], wide: true, clock: '__ph.clock' },
