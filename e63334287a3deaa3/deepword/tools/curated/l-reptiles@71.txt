@@ -112,8 +112,6 @@ titanoboa
 boomslang
 gaboon viper
 
-[deep]
-
 [gem]
 # A snake that glides between trees, one with two feelers on its nose, a viper whose tail looks like a spider,
 # one that shines like oil, the smallest snake on Earth, one that swallows eggs whole, a viper with eyelashes and
@@ -290,6 +288,9 @@ gaboon viper
 diamondback
 water moccasin
 bronzeback
+Boa
+Mamba
+Rattler
 
 [drop]
 # "snake" is not a kind of snake, and the glass lizard ("glass snake") and the Florida worm lizard ("graveyard

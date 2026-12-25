@@ -40,6 +40,19 @@ if (window.BackRoomLang) (function(){
     "New to hosting? One-page teacher guide": "¿Primera vez? Guía de una página para docentes",
     "Game version 2.0 · supports the Decades Edition": "Versión 2.0 del juego · incluye la Edición Décadas",
 
+    // the theme button at the top (theme.js)
+    'Colour theme': 'Tema de colores',
+    'Auto': 'Auto',
+    'Light': 'Claro',
+    'Dark': 'Oscuro',
+    'dark on this page': 'oscuro en esta página',
+    'light on this page': 'claro en esta página',
+    'follows this device': 'sigue a este dispositivo',
+    'Theme: Light': 'Tema: Claro',
+    'Theme: Dark': 'Tema: Oscuro',
+    'Theme: Auto (dark on this page)': 'Tema: Auto (oscuro en esta página)',
+    'Theme: Auto (light on this page)': 'Tema: Auto (claro en esta página)',
+    'Theme: Auto (follows this device)': 'Tema: Auto (sigue a este dispositivo)',
     // game screen and host panel
     "Current prices": "Precios actuales", "Headlines": "Titulares", "Host controls": "Controles del anfitrión", "Sections": "Secciones",
     "Players join with this code": "Los jugadores se unen con este código",

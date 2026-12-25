@@ -356,7 +356,7 @@ Ogof Ffynnon Ddu
 Peak Cavern
 Blue John Cavern
 Speedwell Cavern
-Treak Cliff Cavern
+Treak Cliff Cavern|Treak Cliff
 Poole's Cavern|pooles cavern
 Thor's Cave|thors cave
 Creswell Crags
@@ -748,7 +748,7 @@ Kek Lok Tong
 Perak Tong
 Sam Poh Tong
 Gua Musang
-Puerto Princesa Underground River|puerto princesa subterranean river
+Puerto Princesa Underground River|puerto princesa subterranean river|Puerto Princesa
 Sumaguing Cave
 Lumiang Burial Cave
 Callao Cave
@@ -1560,3 +1560,8 @@ Sand Cave
 Outlaw Cave
 Cherokee Caverns
 Sinks of Gandy
+Winnats Pass
+Ironbridge Gorge
+Waitomo Caves|glow worm caves
+Cave of the Crystals|Cave of Crystals
+Gorges du Tarn|Gorge du Tarn

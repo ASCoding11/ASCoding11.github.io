@@ -60,29 +60,44 @@
   }
 
   // ------------------------------------------------------------------ the daily:<slug> record (read by the Daily hub)
+  var endedAt = 0; // when a daily game last finished on this page, or was last seen unfinished: some show their ending later
   var Daily = {
     blank: function () { return { v: 1, days: {}, played: 0, wins: 0, streak: 0, maxStreak: 0, last: '', dist: {} }; },
-    load: function (slug) {
+    // the record as it is saved, made safe to read
+    read: function (slug) {
       var o = store.get('daily:' + slug, null);
       if (!o || typeof o !== 'object' || o.v !== 1) o = Daily.blank();
       ['played', 'wins', 'streak', 'maxStreak'].forEach(function (f) { o[f] = Math.max(0, +o[f] || 0); });
       if (!o.days || typeof o.days !== 'object') o.days = {};
       if (!o.dist || typeof o.dist !== 'object') o.dist = {};
-      var t = today(), y = addDays(t, -1);
-      if (o.streak && o.last !== t && o.last !== y) { o.streak = 0; store.set('daily:' + slug, o); }
       return o;
     },
+    // the record as it counts today. A streak that ended shows as 0 but is never saved as 0: the last day's puzzle can still be open, and be won after midnight
+    load: function (slug) {
+      var o = Daily.read(slug), t = today();
+      if (o.last !== t && o.last !== addDays(t, -1) && o.last !== addDays(t, 1)) o.streak = 0; // (a day ahead: played in another time zone)
+      return o;
+    },
+    // days won in a row up to the newest one
+    row: function (o) { var n = 0, d = o.last; while (o.days[d] && o.days[d].win) { n++; d = addDays(d, -1); } return n; },
+    // time for the next day's puzzle? Not in the middle of one, nor in the minute after its ending shows or with a window open: it is still being read or shared
+    due: function (k, done, begun) { if (!done) endedAt = Date.now(); return k !== today() && (done ? Date.now() - endedAt > 60000 && !document.querySelector('.modal') : !begun); },
+    // saves the day's puzzle as it is played, but never over a newer day's: another tab may have moved on already
+    put: function (slug, o) { var s = store.get(slug + ':day', null); if (!(s && s.day > o.day && s.day <= today())) store.set(slug + ':day', o); },
     // res: {win, score, tries, time, dist}; called once when a daily game ends.
     finish: function (slug, k, res) {
-      var o = Daily.load(slug);
+      endedAt = Date.now();
+      var o = Daily.read(slug);
       if (o.days[k] && o.days[k].done) return o;
-      var prev = addDays(k, -1);
+      var prev = addDays(k, -1), late = o.last > k && o.last <= addDays(today(), 1); // late: a newer day is in already, from another tab
       o.days[k] = { done: true, win: !!res.win, score: res.score == null ? null : res.score, tries: res.tries == null ? null : res.tries, time: res.time == null ? null : Math.round(res.time) };
       o.played++;
-      if (res.win) { o.wins++; o.streak = (o.days[prev] && o.days[prev].win && o.streak > 0) ? o.streak + 1 : 1; }
+      if (res.win) o.wins++;
+      if (late) o.streak = Math.max(o.streak, Daily.row(o));
+      else if (res.win) o.streak = (o.days[prev] && o.days[prev].win && o.streak > 0) ? o.streak + 1 : 1;
       else o.streak = 0;
       o.maxStreak = Math.max(o.maxStreak, o.streak);
-      if (!o.last || k > o.last) o.last = k;
+      if (!late) o.last = k;
       if (res.dist != null) o.dist[res.dist] = (o.dist[res.dist] || 0) + 1;
       var cut = addDays(today(), -59);
       Object.keys(o.days).forEach(function (d) { if (d < cut) delete o.days[d]; });
@@ -119,7 +134,6 @@
   }
   function shell(o) {
     // o: {slug, name, how: html, foot, dist: [[key,label],...], distTitle, noLose, extra(record) -> node, shareText: fn() -> text|null, onModal(open)}
-    Daily.load(o.slug); // clears a streak that ended before yesterday
     var top = h('header', { id: 'top' }, [
       h('a', { class: 'pill', href: '/e63334287a3deaa3/daily/', id: 'back', text: '‹ Back' }),
       h('h1', { html: o.name + '<span>' + (o.sub || '') + '</span>' }),

@@ -244,13 +244,15 @@
   }
 
   /* Where things are on the screen, measured now and then instead of every frame (asking makes the browser work the whole
-     layout out on the spot): the compass, the radar's width, and on a touch screen the line on the radio or the hint that is up (bb). At once
+     layout out on the spot): the compass, the radar's width, and the line on the radio that is up (bb; on a touch screen the hint too), in the HUD's own pixels. At once
      when another line comes up (H.update's radio sets lay.t to 0) or the screen changes size, and five times a second anyway. */
   const lay = { w: 0, h: 0, top: 0, left: 0, rad: 0, bb: null, box: null, t: 0, vw: 0, vh: 0, k: 0 };
   function layout(dt) {
-    const box = MO.touch ? (el.radio.classList.contains('on') ? el.radio : hintEl && hintEl.classList.contains('on') ? hintEl : null) : null, R = MO.R;
+    const box = MO.touch ? (el.radio.classList.contains('on') ? el.radio : hintEl && hintEl.classList.contains('on') ? hintEl : null) : !MO.mp && el.radio.classList.contains('on') ? el.radio : null, R = MO.R;
     if ((lay.t -= dt) > 0 && box === lay.box && lay.vw === R.vw && lay.vh === R.vh && lay.k === MO.uiK && lay.w) return;
-    const c = el.compass; lay.t = 0.2; lay.box = box; lay.vw = R.vw; lay.vh = R.vh; lay.k = MO.uiK; lay.w = c.clientWidth; lay.rad = el['h-radar'].clientWidth; lay.h = c.clientHeight; lay.top = c.offsetTop; lay.left = c.offsetLeft; lay.bb = box && box.getBoundingClientRect();
+    const c = el.compass; lay.t = 0.2; lay.box = box; lay.vw = R.vw; lay.vh = R.vh; lay.k = MO.uiK; lay.w = c.clientWidth; lay.rad = el['h-radar'].clientWidth; lay.h = c.clientHeight; lay.top = c.offsetTop; lay.left = c.offsetLeft;
+    lay.bb = box && box.getBoundingClientRect(); if (box && !MO.touch) {      // on a computer the box is wider and higher than its words: take the words. The HUD is scaled as a whole, and browsers don't agree whether a rectangle in it is: its own width tells
+      const f = R.vw / (MO.uiK || 1) / (el.hud.getBoundingClientRect().width || R.vw), a = el['r-who'].getBoundingClientRect(), b = el['r-txt'].getBoundingClientRect(); lay.bb = { left: Math.min(a.left, b.left) * f, right: Math.max(a.right, b.right) * f, top: Math.min(a.top, b.top) * f, bottom: Math.max(a.bottom, b.bottom) * f }; }
   }
   const SPAN = 110, cm = []; let cHead = -99, cLast = -1, cpr = 0;      // the compass: degrees across; its markers, and the heading and how many of them it was last drawn with
 
@@ -304,6 +306,7 @@
         g.fillStyle = c.col || '#d9ad4e'; g.save(); g.translate(c.x, 31); g.rotate(Math.PI / 4); g[ink ? 'fillRect' : 'strokeRect'](-3, -3, 6, 6); g.restore(); if (c.r >= 0) g[ink ? 'fillText' : 'strokeText'](c.t, c.tx, 43 + c.r * 12); } }
     // the objective markers as diamonds in the world
     /* touch screens: a line on the radio (or a hint) is in the band where far places stand; a marker it would lie over stands just under it while it is up, or just over it where under it is the crosshair.
+       (On a computer, in the campaign, the line is at the foot of the picture, and a marker that would lie over it stands just above it.)
        Nor does one stand on the compass, whose own labels are at the same height on a phone held sideways: it comes down under it, or, with no room between it and the radio, waits (the compass has it) */
     const cb = MO.touch && !MO.mp ? lay.top + h : -1e9, cl = lay.left - w / 2, cr = cl + w, bb = lay.bb;
     const seen = []; for (const k of marks) { const m = k.m; if (m.hide) { k.d.style.display = 'none'; continue; }
@@ -311,7 +314,7 @@
       v.set(m.x, m.y || 1.6, m.z).project(cam); const behind = v.z > 1;
       if (behind || Math.abs(v.x) > 1.05 || Math.abs(v.y) > 1.05 || dist < 3) { k.d.style.display = 'none'; continue; }
       if (m.cls !== undefined && k.cl !== m.cls) { k.cl = m.cls; k.d.classList.remove('f', 'e'); if (m.cls) k.d.classList.add(m.cls); }
-      const mx = (v.x * 0.5 + 0.5) * vw, hw = 9 + Math.max(m.label.length * 9.5, 30) / 2; let my = (-v.y * 0.5 + 0.5) * vh; if (bb && my + 22 > bb.top && my - 36 < bb.bottom && mx + hw > bb.left && mx - hw < bb.right) my = bb.bottom > vh / 2 - 60 && Math.abs(mx - vw / 2) < 110 && !MO.mp ? bb.top - 28 : bb.bottom + 38;
+      const mx = (v.x * 0.5 + 0.5) * vw, hw = 9 + Math.max(m.label.length * 9.5, 30) / 2; let my = (-v.y * 0.5 + 0.5) * vh; if (bb && my + 22 > bb.top && my - 36 < bb.bottom && mx + hw > bb.left && mx - hw < bb.right) my = !MO.touch || bb.bottom > vh / 2 - 60 && Math.abs(mx - vw / 2) < 110 && !MO.mp ? bb.top - 28 : bb.bottom + 38;
       if (my - 34 < cb && mx + hw > cl && mx - hw < cr) { my = cb + 34; if (bb && my + 22 > bb.top && my - 36 < bb.bottom && mx + hw > bb.left && mx - hw < bb.right) { k.d.style.display = 'none'; continue; } }
       k.d.style.display = ''; k.d.style.transform = 'translate(' + (mx - 20).toFixed(1) + 'px,' + (my - 34).toFixed(1) + 'px)'; k.d.style.opacity = MO.clamp(dist / 14, 0.25, 0.9) * (1 - 0.7 * P.aimK) * MO.lerp(0.4, 1, MO.sat((Math.hypot(mx - vw / 2, my - vh / 2) - 30) / 50));      // (fainter where the crosshair is: what you look at to go there is what you shoot at)
       const ds = m.foe ? '' : Math.round(dist) + 'm'; if (k.ls !== ds) { k.ls = ds; k.s.textContent = ds; }

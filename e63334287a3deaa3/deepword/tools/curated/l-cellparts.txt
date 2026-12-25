@@ -1597,6 +1597,9 @@ vitamin d receptor
 retinoic acid receptor
 ppar
 liver x receptor
+cell sap|sap
+cytoplasm|jelly
+cell wall|wall
 [drop]
 # A liposome is a man-made bubble of fat, not a part of a cell.
 liposome

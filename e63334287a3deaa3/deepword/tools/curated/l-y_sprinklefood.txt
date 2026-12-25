@@ -47,7 +47,6 @@ old bay
 dukkah
 
 [add]
-Ketchup|tomato ketchup|tomato sauce
 Worcestershire sauce|worcester sauce|lea and perrins
 Aromat
 Maggi

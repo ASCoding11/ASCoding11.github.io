@@ -68,3 +68,9 @@ jeff minter
 yahtzee croshaw
 michael moritz
 virginia henderson
+
+[add]
+Maggie Aderin-Pocock
+John Snow
+John Logie Baird|Logie Baird
+James Prescott Joule|James Joule

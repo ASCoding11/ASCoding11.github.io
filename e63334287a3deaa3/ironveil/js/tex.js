@@ -319,7 +319,7 @@ void main(){
   let quad, qscene, qcam; const baked = {};
   function bake(name) {
     if (baked[name]) return baked[name];
-    const F = FAM[name], R = MO.R.renderer, size = MO.R.Q.tex >= 1024 && F.tile >= 1.5 ? 1024 : (F.tile < 0.6 ? 256 : 512);
+    const F = FAM[name], R = MO.R.renderer, size = MO.R.Q.tex >= 1024 && (F.px || F.tile >= 1.5) ? F.px || 1024 : (F.tile < 0.6 ? 256 : 512);      // (px: a small tile that is looked at from close by, the guns')
     if (!quad) { qscene = new THREE.Scene(); qcam = new THREE.Camera(); quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); quad.frustumCulled = false; qscene.add(quad); }
     const mat = new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: fragFor(F.src), depthTest: false, depthWrite: false,
       uniforms: { uMode: { value: 0 }, uPx: { value: 1 / size }, uBump: { value: F.bump * size / 512 * 3.0 / Math.max(0.5, F.tile) * 0.5 }, tH: { value: null } } });

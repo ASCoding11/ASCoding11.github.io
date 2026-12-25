@@ -497,7 +497,7 @@ Plasma wave|langmuir wave|plasma oscillation|plasma waves
 Alfven wave|alfven waves|alfvén wave
 Density wave|spiral density wave|density waves
 Traffic wave|phantom traffic jam|traffic jam wave|traffic shockwave|stop and go wave|phantom jam
-Hand wave|waving|wave hello|wave goodbye|royal wave|waving hand|a wave of the hand
+Hand wave|waving|wave hello|wave goodbye|royal wave|waving hand|a wave of the hand|wave of the hand
 # ---- brain and heart
 Beta wave|beta waves|beta brain wave|beta rhythm
 Theta wave|theta waves|theta rhythm
@@ -1427,3 +1427,4 @@ Angle ray
 Positive ray maths
 Bisecting ray
 Roker
+heat wave|heat

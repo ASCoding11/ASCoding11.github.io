@@ -35,6 +35,7 @@ takis
 pretzels
 water
 --- 30
+Crisps
 
 [gem]
 shredded cheese
@@ -331,3 +332,13 @@ Pot Noodle
 Super Noodles
 Cheesy chips
 Kebab and chips
+Horlicks
+Porridge
+Jam sandwich
+Takeaway|takeout
+Jelly
+cookies|biscuits
+candy|sweets
+milk|glass of milk
+hot chocolate|cocoa
+cold fried chicken|cold chicken
