@@ -22,13 +22,6 @@ why) before changing it.
   own, so a fix in one doesn't reach the others.
 - **Saved** in localStorage only: `groundbreaker:save` (chapter reached, save point, best times) and
   `groundbreaker:settings`. Both are this browser's; neither is in the account's list yet.
-- **The place in the story** (December 2026; `placed`, `begun`, `ended` in `menu.js`, `tests/saves.js`): `cpc` and `cp` are
-  where Continue goes, and only the story's own run moves them: Continue, Begin, Start again, the chapter it is in, and the
-  furthest one while it is unfinished (once the story is done, whatever was played last). Every other chapter keeps its own place in `at`, so playing an older one again takes
-  nothing away, and the Chapters list, Next chapter and Continue ask whether to carry on or start over when a chapter has one. Nothing is written before a run's first save
-  point, so a wrong tap loses nothing. `ct` and `tm` are the seconds up to those places: a best time counts the whole run, also
-  over a reload. `at`, `ct` and `tm` were added to the old format; a save without them opens where it did, and gives no best
-  time for the run it was in the middle of.
 - **Rules worth keeping:** down is not out (hold to get up, four times a save point on Normal, each a little
   stronger); Marisol never throws a punch; anything a player must land on or stand under is `tough: 9`, so it can't
   be broken (chapter 1's roofs once could, and there was no way on); Ctrl is never a control.

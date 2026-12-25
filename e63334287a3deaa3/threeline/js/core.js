@@ -26,12 +26,10 @@
   TL.touch = !!(window.matchMedia && matchMedia('(pointer:coarse)').matches) || /[?&]touch\b/.test(location.search);
   TL.test = /[?&]test\b/.test(location.search);
 
-  // ------------------------------------------------------------------ the save: { v:1, ch: furthest chapter, done: { ch: {t, ...} }, best: {}, cpc + cp: the story's chapter and save point, where Continue goes, ct: the seconds that took;
-  // at: { ch: save point }: how far one has got in every chapter that is begun and not finished, tm: { ch: the seconds that took } } (0 seconds: not known)
+  // ------------------------------------------------------------------ the save: { v:1, ch: furthest chapter, done: { ch: {t, ...} }, best: {}, cpc + cp: the chapter in hand and its last save point }
   var GKEY = 'threeline:save';
-  TL.save = { v: 1, ch: 1, done: {}, best: {}, cpc: 0, cp: 0, ct: 0, at: {}, tm: {} };
+  TL.save = { v: 1, ch: 1, done: {}, best: {}, cpc: 0, cp: 0 };
   try { var g = JSON.parse(localStorage.getItem(GKEY) || 'null'); if (g && g.v === 1) { for (k in TL.save) if (g[k] != null && typeof g[k] === typeof TL.save[k]) TL.save[k] = g[k]; } } catch (e) {}
-  if (TL.save.cpc && TL.save.cp > (TL.save.at[TL.save.cpc] || 0)) TL.save.at[TL.save.cpc] = TL.save.cp;   // (a save from before `at`)
   TL.writeSave = function () { try { localStorage.setItem(GKEY, JSON.stringify(TL.save)); } catch (e) {} };
 
   TL.DIFF = { easy: { hurt: 0.55, hp: 0.8, acc: 0.65, react: 1.45 }, normal: { hurt: 1, hp: 1, acc: 1, react: 1 }, hard: { hurt: 1.5, hp: 1.25, acc: 1.3, react: 0.72 } };
