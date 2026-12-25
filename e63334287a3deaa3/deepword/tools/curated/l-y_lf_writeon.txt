@@ -99,6 +99,7 @@ Scroll
 Toilet paper
 Person
 Lined paper
+sand
 
 [lure]
 Stone
@@ -110,7 +111,6 @@ Smartboard
 [gem]
 Papyrus
 Fogged-up mirror
-Sand
 Cake
 Cast on a broken arm
 Clay tablet

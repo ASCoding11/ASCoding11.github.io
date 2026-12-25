@@ -47,6 +47,10 @@ Tennessee State
 Alabama State
 Norfolk State
 California State University
+Arkansas State
+New Mexico State
+South Dakota State
+North Dakota State
 
 [gem]
 Coppin State

@@ -62,3 +62,4 @@ tang soo do
 
 [drop]
 triathlon sprint
+road cycling

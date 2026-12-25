@@ -22,6 +22,9 @@ node _tests/run.mjs spire --prove       breaks the game on purpose (in memory, n
 node _tests/run.mjs --list          every game and what tests it has
 ```
 
+**Only the computer size runs for now** (owner decision, December 2026: phones get tested later, all together). The phone tests stay in the
+files and are kept in step; `--size=phone` or `--size=all` runs them, and a run says how many it left out.
+
 More options are at the top of `run.mjs` (`--only=shared`, `--rule="…"`, `--size=phone`, `--workers`, `--part`, `SHOTS=folder`).
 
 **What every game is tested for** (`lib/shared.mjs`), on a computer screen (1366 × 768) and an iPhone 13: it opens, starts, is played
@@ -84,6 +87,7 @@ fixed the run says so, and the line comes out.
 - `_tests/boards.test.js`: the shared lists (leaderboards, Aisles, schools, Hot right now, Fastest climbing, and the boards in Shell
   Crackers, Quizstream and Rampline) skip a record they can't read and still show everyone else, and the leaderboards
   keep everyone when thousands play.
+- `_tests/saved-numbers.test.js`: Putterby, Starhop and the football puzzles show a saved number as a number, or 0 if it isn't one.
 - `_tests/visit-counter.test.js`: the visit counter (`analytics/tracker.js`) saves every 30 seconds for the first 2 minutes and every 2
   minutes after, and leaving the page still saves the time up to that moment.
 - `_tests/study-tools.test.js`: Docket and Prompted draw everything in a restored backup as plain text.
@@ -97,3 +101,4 @@ fixed the run says so, and the line comes out.
   damaged storage, shared computers, guests signing in. `_tests/devices.js` is the pretend devices, clock and account.
 - `_tests/online-input.test.js`: what another player's page can send into a room is turned into plain numbers and short text first.
 - `_tests/elo.test.js`: what a rating counts and what it refuses to count.
+- `_tests/keepsave.test.js`: an old tab of a game never saves over a newer one, Quizstream keeps what was typed, and Dark Splash gives packed items back (see [keepsave.js](keepsave.md)).

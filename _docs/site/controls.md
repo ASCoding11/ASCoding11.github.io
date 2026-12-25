@@ -6,7 +6,7 @@ Controllers, and keys that never stick, for the Back Room games. A game opts in:
 calls `Controls.pad({...})` (the comment at the top of the file lists every option) and `Controls.letGo(fn)`. Keys and mouse buttons the
 player can change stay in [keybinds.js](keybinds.md). Nothing is saved and nothing goes to Firebase.
 
-**Games that use it** (one pull request each, since December 2026): Shell Crackers, Blockstorm, Backrooms 1v1, Sky Duel, Bed Battles, Tumble Trials, Updraft, Turbo Trail, Spire, Props vs Hunters, Escapade, Slipstream, Sumo Duel, Tank Duel, Smash Dudes, Lokop, Blitzline, Fastbreak, Glidepuck, Rimshot, Sandspike, Putt Putt, Golf Tour, Pitchside, Asteroid Run, Sloped, Rampline, Flip Rider, Geometry Run, Slither Snake, Halfsky, Dark Splash, Backrooms Escape, Stringwatch.
+**Games that use it** (one pull request each, since December 2026): Shell Crackers, Blockstorm, Backrooms 1v1, Sky Duel, Bed Battles, Tumble Trials, Updraft, Turbo Trail, Spire, Props vs Hunters, Escapade, Slipstream, Sumo Duel, Tank Duel, Smash Dudes, Lokop, Blitzline, Fastbreak, Glidepuck, Rimshot, Sandspike, Putt Putt, Golf Tour, Pitchside, Asteroid Run, Sloped, Rampline, Flip Rider, Geometry Run, Slither Snake, Halfsky, Dark Splash, Backrooms Escape, Stringwatch, Long Hunt, Chromaflage, Flood Crew, Leaf Sweep.
 Games with their own older controller code: Boostball.
 
 **Controllers.** `playing()` decides what the controller does: play the game, or move through the menu.
@@ -27,7 +27,7 @@ Games with their own older controller code: Boostball.
   stick, what is held (`is`), what was just pressed (`hit`) and `name(btn)` for that player's own controller. Pulling out either one pauses.
 - Unplugging it, or an empty battery, calls the game's `pause`, but only if the controller was what the player was using.
 - Names follow the controller's own print: Xbox, PlayStation (✕ ○ □ △, L1, R2) or Nintendo (where A and B sit the other way round). Put an empty
-  `<div data-pad-list hidden></div>` in the pause menu and it is filled with the buttons and what they do, while a controller is in use. An
+  `<div data-pad-list hidden></div>` in the pause menu (also one the game writes when it opens) and it is filled with the buttons and what they do, while a controller is in use. An
   element with `data-pad-key="lb"` shows that one button's name, for a hint in the game itself. One with `data-pad-name="a"` (or `"stick"`) shows its own
   text, the key, until a controller is in use, and that button's name while it is.
 
