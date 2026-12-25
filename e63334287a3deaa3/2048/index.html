@@ -24,11 +24,11 @@
 :root{
   --bg:#f6eddf;
   --ink:#5c4636;
-  --ink-2:#8a7360;
-  --board:#8a7059;
+  --ink-2:#725d4c;
+  --board:#7f664f;
   --tray-edge:#8d745b;
   --tan:#a88d70;
-  --orange:#e8743b;
+  --orange:#e8743b;--orange-deep:#bd4e18;
   --gold:#e3a51a;
   --panel:#fffaf2;
   --line:rgba(92,70,54,.16);
@@ -66,7 +66,7 @@ body.framed #back{display:none}
   font:700 31px/1 var(--f-d);letter-spacing:.01em;box-shadow:inset 0 -5px 0 rgba(120,72,0,.25),0 6px 18px rgba(223,154,18,.35);text-shadow:0 2px 0 rgba(120,72,0,.3)}
 .scores{flex:1;display:flex;gap:8px;justify-content:flex-end}
 .sbox{position:relative;min-width:84px;flex:0 1 120px;padding:8px 12px 7px;border-radius:12px;background:var(--board);color:#fffaf0;text-align:center}
-.sbox small{display:block;font:800 11px var(--f-u);letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.sbox small{display:block;font:800 11px var(--f-u);letter-spacing:.14em;text-transform:uppercase}
 .sbox b{display:block;font:700 26px/1.1 var(--f-d);font-variant-numeric:tabular-nums;white-space:nowrap}
 .plus{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);font:700 20px/1 var(--f-d);color:var(--orange);pointer-events:none;white-space:nowrap;text-shadow:0 1px 0 #fff;animation:plus .8s ease-out forwards;z-index:3}
 #score.bump{animation:bump .26s ease-out}
@@ -77,7 +77,7 @@ body.framed #back{display:none}
 .btn{min-height:42px;padding:8px 16px;border-radius:12px;border:0;background:#8b6c52;color:#fffaf2;font:800 15px var(--f-u);box-shadow:inset 0 -3px 0 rgba(0,0,0,.14)}
 .btn:hover:not(:disabled){filter:brightness(1.07)}
 .btn:active:not(:disabled){transform:translateY(1px)}
-.btn.primary{background:var(--orange)}
+.btn.primary{background:var(--orange-deep)}
 .btn.light{background:rgba(92,70,54,.1);color:var(--ink);box-shadow:none}
 .chip{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:6px 12px 6px 10px;margin-left:auto;border-radius:999px;border:2px solid var(--line);background:var(--panel);font:800 14px var(--f-u);color:var(--ink)}
 .sw{position:relative;width:34px;height:20px;border-radius:999px;background:#cbb9a2;transition:background .15s;flex:none}
@@ -121,9 +121,9 @@ body.touch .kh{display:none} body.touch .th{display:inline}
 .ov .btn{min-height:44px;font-size:max(14px,calc(var(--s)*.038))}
 .ovstats{display:flex;gap:10px}
 .ovstats div{min-width:calc(var(--s)*.26);padding:6px 12px;border-radius:12px;background:var(--board);color:#fffaf0}
-.ovstats small{display:block;font:800 11px var(--f-u);letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.ovstats small{display:block;font:800 11px var(--f-u);letter-spacing:.14em;text-transform:uppercase}
 .ovstats b{display:block;font:700 calc(max(20px,var(--s)*.07))/1.1 var(--f-d);font-variant-numeric:tabular-nums}
-.nb{color:var(--orange)!important;font-weight:800!important}
+.nb{color:var(--orange-deep)!important;font-weight:800!important}
 
 /* Menu: How to play and settings. Doubles as the pause screen. */
 .modal{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(60,44,30,.38);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
@@ -145,7 +145,7 @@ body.touch .kh{display:none} body.touch .th{display:inline}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
 
 /* Controls panel (../keybinds.js), light to match */
-:root{--kb-bg:var(--panel);--kb-fg:var(--ink);--kb-muted:var(--ink-2);--kb-line:var(--line);--kb-accent:var(--orange);--kb-accent-ink:#fff;--kb-warn:#c0392b;
+:root{--kb-bg:var(--panel);--kb-fg:var(--ink);--kb-muted:var(--ink-2);--kb-line:var(--line);--kb-accent:var(--orange-deep);--kb-accent-ink:#fff;--kb-warn:#c0392b;
   --kb-border:0;--kb-radius:20px;--kb-key-radius:10px;--kb-key-border:1px solid rgba(92,70,54,.22);--kb-key-bg:rgba(92,70,54,.06);
   --kb-font:var(--f-u);--kb-font-display:var(--f-d);--kb-font-key:var(--f-u);--kb-key-weight:800;--kb-title-size:28px;--kb-title:var(--ink);
   --kb-backdrop:rgba(60,44,30,.38);--kb-shadow:0 24px 60px rgba(60,40,20,.3);--kb-width:460px}

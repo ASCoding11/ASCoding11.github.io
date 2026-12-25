@@ -305,9 +305,11 @@
       const li = document.createElement("li"), b = document.createElement("b"), c = document.createElement("span"), para = document.createElement("p");
       b.textContent = s.t; c.className = "chg";
       const mv = R.moves[s.t];
+      // the move as the prices on screen show it (they are rounded to the cent), so this line and the ticker above always agree
+      const shown = pv[s.t] > 0 && p[s.t] > 0 ? p[s.t] / pv[s.t] - 1 : mv;
       if (R.kind[s.t] === "dead"){ c.classList.add("gone"); c.textContent = "Gone"; }
       else if (mv <= -1){ c.classList.add("dead"); c.textContent = "Bankrupt"; }
-      else { c.classList.add(mv > 0 ? "up" : mv < 0 ? "down" : "flat"); c.textContent = pct(mv); }
+      else { c.classList.add(shown > .0005 ? "up" : shown < -.0005 ? "down" : "flat"); c.textContent = pct(shown); }
       para.textContent = R.stories[s.t];
       const held = S.pos[s.t] || 0;
       if (held && R.kind[s.t] !== "dead"){ const g = held * (p[s.t] - pv[s.t]); const e = document.createElement("span"); e.className = "d-pl"; e.textContent = " You " + (g >= 0 ? "made " : "lost ") + money(Math.abs(g)) + "."; e.style.color = g >= 0 ? "var(--up)" : "var(--down)"; para.appendChild(e); }
