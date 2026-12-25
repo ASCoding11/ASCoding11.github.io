@@ -58,7 +58,7 @@
     if (cp && fromSave && IW.save.cp && IW.save.cp.mission === id) { data = IW.save.cp.data; M.setDiff(IW.save.cp.diff); }
     else if (cp && M.cpData && M.def === def) { data = M.cpData; }
     else { M.setDiff(IW.save.diff | 0); cp = 0; if (o && o.air) data = { air: true }; }
-    if (!cp) { const c = IW.save.cp; if (c && c.mission === id) { IW.save.cp = null; IW.persist(); } }
+    // (a checkpoint you already had stays until this flight reaches one of its own: a look at the film or a restart used to throw it away)
     M.load(def, cp || 0, data);
     await stage('Starting engines…');
     IW.camera.frame(1 / 60); W.frame(0, P.render); IW.fx.warm(); W.warmShaders();
