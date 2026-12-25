@@ -14,6 +14,9 @@ const from = async (t, ch, cp, more = {}) => { await keep(t, { v: 1, ch, done: {
 const back = async t => { await t.needs(() => !SR.Menu.failing && SR.G.running && !document.querySelector('#load.on'), 9000, 'no way back to the save point'); await faded(t); };
 const kept = t => t.eval(() => { const s = JSON.parse(localStorage['stormrig:save']); return [s.cpc, s.cp]; });
 const paused = async t => { await (t.touch ? t.press('#touch [data-act=pause]') : t.key('Escape')); await t.run(200); };
+// a saved game with these chapters finished, opened at the title
+const story = async (t, done, more = {}) => { await keep(t, { v: 1, ch: Math.min(5, Math.max(...done) + 1), done: Object.fromEntries(done.map(c => [c, { t: 400 }])), best: { open: 1 }, livery: 0, cpc: 0, cp: 0, at: {}, ...more }); await t.load(true); };
+const free = () => !SR.G.cine && SR.G.player && !SR.G.player.frozen;
 
 export default {
   limit: 300,
@@ -52,6 +55,35 @@ export default {
       await from(t, 3, 4); await skip(t, () => !SR.G.cine && !SR.G.player.frozen, 15000, 'the scene cannot be skipped'); await t.needs(() => SR.Hud.goalText, 9000, 'the storm does not come'); await t.eval(() => { const P = SR.G.player; P.charge = 2; P.safe = 0; P.god = false; P.hurt(9999, { kind: 'debris', dir: new THREE.Vector3(1, 0, 0), from: P.cpos.clone() }); }); t.check(await t.eval(() => SR.G.player.dead), 'the rig is still flying');
       await t.needs(() => !SR.G.player.dead && !SR.G.player.frozen, 9000, 'the rig does not get up again'); t.same(await t.eval(() => [Math.round(SR.G.player.charge), SR.G.player.hp > 0, SR.Menu.failing || false, SR.Menu.cp]), [1, true, false, 4], 'charges, health, whether it is a new try and the save point');
     },
+    'Hard hurts more than Normal and Normal more than Easy, and it stays the way you set it': async t => {
+      // what the same blow takes off the whole rig
+      const blow = () => t.eval(() => { const P = SR.G.player; P.safe = 0; P.god = false; P.hp = P.hpMax; P.hurt(40, { kind: 'debris', dir: new THREE.Vector3(1, 0, 0), from: P.cpos.clone() }); const d = P.hpMax - P.hp; P.hp = P.hpMax; return Math.round(d); }), set = async w => { await paused(t); await tap(t, 'Settings'); await tap(t, w); await tap(t, 'Back'); await t.press('.pane .go'); await t.run(100); };
+      await from(t, 3, 4); await skip(t, free, 15000, 'the scene cannot be skipped'); const normal = await blow(); await set('Easy'); const easy = await blow(); await set('Hard'); const hard = await blow(); t.check(easy > 0 && easy < normal * 0.8 && hard > normal * 1.2, `the same blow takes ${easy} on Easy, ${normal} on Normal and ${hard} on Hard`);
+      await t.load(true); await t.press('.list .go'); await opens(t, 'Continue'); await skip(t, free, 15000, 'the scene cannot be skipped'); t.same(await blow(), hard, 'the blow after opening the game again');
+    },
+    'a paint is shut until it is earned, and the one you choose is on the rig and stays': async t => {
+      const tiles = () => t.eval(() => [...document.querySelectorAll('.tile')].map(b => (b.disabled ? 'shut' : b.getAttribute('aria-pressed') === 'true' ? 'on' : 'open'))), coat = () => t.eval(() => SR.G.player.suit.mat.userData.u.zA.value[0].toArray().slice(0, 3).map(x => +x.toFixed(3))), color = i => t.eval(i => SR.col(SR.Suit.LIVERY[i].shell).toArray().map(x => +x.toFixed(3)), i);
+      await story(t, [1, 2]); t.check(!await t.eval(() => [...document.querySelectorAll('.list button')].some(b => b.textContent.startsWith('Paint'))), 'there is paint for a rig that has not been built yet'); const i = await t.eval(() => SR.Suit.LIVERY.findIndex(p => p.ch === 4));
+      await story(t, [1, 2, 3], { cpc: 3, cp: 4 }); await tap(t, 'Paint'); const a = await tiles(); t.check(a.length > 2 && a[0] === 'on' && a.slice(1).every(x => x === 'shut'), 'the paints after chapter 3: ' + a);
+      await story(t, [1, 2, 3, 4], { cpc: 3, cp: 4 }); await tap(t, 'Paint'); t.same((await tiles()).map((x, k) => (x === 'shut' ? 0 : k)).filter(k => k), [i], 'the paints that are open after chapter 4, besides the first'); await t.press(`.tile:nth-child(${i + 1})`); t.same((await tiles()).indexOf('on'), i, 'the paint that is on after choosing it');
+      await t.load(true); await tap(t, 'Paint'); t.same((await tiles()).indexOf('on'), i, 'the paint that is on after opening the game again'); await tap(t, 'Back'); await t.press('.list .go'); await opens(t, 'Continue'); t.same(await coat(), await color(i), 'the colour of the plates in the air');
+    },
+    'Patrol: a lamp is kept if you are in time, and the lamps of all nights earn paint': async t => {
+      const X = f => t.eval(`(() => { const X = SR.G.level.peek(), P = SR.G.player; return (${f}); })()`), gate = async () => { for (const s of [-3, 3]) { await t.eval(s => { const g = SR.G.level.peek().gates, q = g.list[g.i], P = SR.G.player; if (!q) return; SR.G.player.place(q.s[0] + Math.sin(q.s[3]) * s, q.s[1] - 0.95, q.s[2] + Math.cos(q.s[3]) * s, q.s[3]); P.safe = 9; }, s); await t.run(40); } };
+      const i = await t.eval(() => SR.Suit.LIVERY.findIndex(p => p.lamps)), need = await t.eval(i => SR.Suit.LIVERY[i].lamps, i); await story(t, [1, 2, 3], { best: { open: 1, paint: [0], patrol: { nights: 1, lamps: need - 1, most: 1, runs: { gut: 99 } } } }); await tap(t, 'Patrol'); await opens(t, 'Patrol');
+      // a short night: two courses of lights
+      await X("X.night.splice(0, 9, 'gut', 'cliffs')"); await skip(t, () => !SR.G.cine && SR.G.player && !SR.G.player.frozen && SR.G.level.peek().gates, 20000, 'there are no lights to fly through'); let n = await X('X.gates.n'); t.check(n > 5, 'lights on the first course: ' + n); for (let k = 0; k < n; k++) await gate();
+      t.check(await X('X.gates.done'), 'the first course is flown and not over'); await t.needs(() => SR.G.level.peek().now === 1 && SR.G.level.peek().gates && !SR.G.level.peek().gates.done, 15000, 'the second call does not come'); t.same(await X('X.kept[0]'), 1, 'the lamp of the first course, flown in good time');
+      n = await X('X.gates.n'); await gate(); t.check(await X('X.lamp.on && X.lamp.k > 0.9'), 'the lamp does not burn from the first light on'); await X('X.lamp.t = X.lamp.par - 0.5'); await t.run(900); t.check(await X('X.lamp.k <= 0'), 'its time is up and the lamp still burns'); for (let k = 1; k < n; k++) await gate();
+      await t.needs(() => SR.G.level.peek().now === 2, 15000, 'it does not get light'); t.same(await X('X.kept[1]'), -1, 'the lamp of the second course, flown too late'); await t.until(() => /gallery/.test(SR.Hud.goalText) || SR.G.level.peek().gates && !SR.G.level.peek().gates.done && SR.G.level.peek().gates.n < 12, 9000); await t.eval(() => SR.G.player.place(-332, 62, 124, 0));
+      await skip(t, () => SR.Menu.at === 'end', 25000, 'back on the gallery and the night does not end'); t.check((await t.text('.end')).includes('1 / 2'), 'the lamps of the night on the last card: ' + await t.text('.end')); await tap(t, 'Wear it from now on'); await t.load(true); const p = await t.eval(() => SR.save.best.patrol); t.same([p.nights, p.lamps, p.most, p.runs.gut < 99, await t.eval(() => SR.save.livery)], [2, need, 1, true, i], 'nights, lamps, most in one night, a better time on the first course, and the new paint on the rig, after opening the game again');
+    },
+    'the chapter list opens what you have reached, keeps your place in each, and a slower time is not the best': async t => {
+      const list = () => t.eval(() => [...document.querySelectorAll('.ch')].map(b => ({ n: b.querySelector('i').textContent, shut: b.disabled, best: b.querySelector('u') ? b.querySelector('u').textContent : '' }))), end = async secs => { await skip(t, free, 20000, 'the scene cannot be skipped'); await t.eval(s => { SR.G.time = s; SR.Menu.done([]); }, secs); await t.run(200); const a = await t.eval(() => document.querySelector('.end .rows b').textContent); return a; };
+      await story(t, [1, 2], { cpc: 3, cp: 2, at: { 3: 2 } }); await tap(t, 'Chapters'); t.same((await list()).filter(c => c.shut).map(c => c.n), ['4', '5'], 'the chapters that are shut'); t.same((await list()).find(c => c.n === '2').best, '6:40', 'the best time of chapter 2');
+      await tap(t, '2'); await opens(t, 'Chapter 2'); t.same(await t.eval(() => [SR.Menu.id, SR.Menu.cp]), [2, 0], 'where it starts'); t.same(await end(900), '15:00', 'the time on the last card'); await tap(t, 'Play it again'); await opens(t, 'Chapter 2 again'); await t.eval(() => { window.__t = SR.save.done[2].t; }); t.same(await t.eval(() => __t), 400, 'the best time after a slower run'); await end(200);
+      await tap(t, 'Quit to title'); await t.needs(() => SR.Menu.at === 'title', 9000, 'the title does not come'); await t.load(true); await tap(t, 'Chapters'); t.same((await list()).find(c => c.n === '2').best, '3:20', 'the best time after a quicker run'); await tap(t, '3'); await tap(t, 'Carry on'); await opens(t, 'Chapter 3'); t.same(await t.eval(() => [SR.Menu.id, SR.Menu.cp]), [3, 2], 'the chapter and the save point it carries on from');
+    },
   },
 
   breaks: [
@@ -62,5 +94,14 @@ export default {
     { name: 'going down costs nothing', file: 'js/levels/coast.js', find: 'P.charge = Math.max(0, P.charge - 1); return false;', put: 'return false;', test: 'the rig goes down and gets back up, for one charge' },
     { name: 'pause does not stop the game', file: 'js/main.js', find: 'if (!G.paused && !page) { SR.Cam.turn(In.look, real); acc += dt;', put: '{ SR.Cam.turn(In.look, real); acc += G.paused ? real : dt;' },
     { name: 'the save is not written', file: 'js/core.js', find: 'localStorage.setItem(GKEY, JSON.stringify(SR.save));', put: '' },
+    { name: 'every difficulty hurts the same', file: 'js/bird.js', find: 'dmg *= SR.diff().hurt * SR.ease()', put: 'dmg *= SR.ease()', test: 'Hard hurts more than Normal and Normal more than Easy, and it stays the way you set it' },
+    { name: 'the settings are forgotten', file: 'js/core.js', find: 'localStorage.setItem(SKEY, JSON.stringify(SR.settings));', put: '', test: 'Hard hurts more than Normal and Normal more than Easy, and it stays the way you set it' },
+    { name: 'every paint is open', file: 'js/suit.js', find: 'return !!l && (!l.ch ||', put: 'return !!l || (!l.ch ||', test: 'a paint is shut until it is earned, and the one you choose is on the rig and stays' },
+    { name: 'the rig flies in its first colours', file: 'js/bird.js', find: "'kittiwake', { livery: SR.save.livery }", put: "'kittiwake', {}", test: 'a paint is shut until it is earned, and the one you choose is on the rig and stays' },
+    { name: 'a lamp never goes out', file: 'js/levels/patrol.js', find: 'lamp.k = lamp.n / lamp.par;', put: 'lamp.k = 1;', test: 'Patrol: a lamp is kept if you are in time, and the lamps of all nights earn paint' },
+    { name: 'the lamps of a night are not added', file: 'js/levels/patrol.js', find: 'B.lamps += won;', put: '', test: 'Patrol: a lamp is kept if you are in time, and the lamps of all nights earn paint' },
+    { name: 'every chapter is open', file: 'js/menu.js', find: "e.disabled = !open; e.insertBefore(h('i', '', String(c))", put: "e.insertBefore(h('i', '', String(c))", test: 'the chapter list opens what you have reached, keeps your place in each, and a slower time is not the best' },
+    { name: 'the last time is the best', file: 'js/menu.js', find: 'd.t = d.t ? Math.min(d.t, t) : t;', put: 'd.t = t;', test: 'the chapter list opens what you have reached, keeps your place in each, and a slower time is not the best' },
+    { name: 'the place in a chapter is not kept', file: 'js/menu.js', find: 'if (at) part(c, at); else N.play(c);', put: 'N.play(c);', test: 'the chapter list opens what you have reached, keeps your place in each, and a slower time is not the best' },
   ],
 };

@@ -26,7 +26,7 @@ export const GAMES = {
   'rollaway': { play: ['#howGo', '#runBtn'], pause: '#tP', restart: ['#restartBtn'], again: ['#again'] },
   'escapade': { play: ['#playBtn'], pause: '#tPause', restart: ['#restartBtn'], again: ['#resAgain'], wide: true },
   'chromaflage': { play: ['#pracHide'], pause: '#tMenu', restart: ['#leave', '#pracHide'], again: ['#again'], wide: true },
-  'odd-one-out': { play: ['#pracHunt'], pause: '#tMenu', restart: ['#leave', '#pracHunt'], again: ['#again'], wide: true },
+  'odd-one-out': { play: ['#pracHunt'], pause: '#tMenu', restart: ['#leave', '#pracHunt'], again: ['#again'], wide: true, clock: '__ph.clock' },
   'showdown': { play: ['#practice'], pause: null, restart: ['#bLeave', '#leaveYes', '#practice'], thumbs: one },
   'puffer-party': { play: ['#solo'], pause: null, restart: ['#quit', '#solo'], thumbs: keys },
   'sketchy': { play: ['#quick'], loadOnly: true },
