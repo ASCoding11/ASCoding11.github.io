@@ -166,7 +166,7 @@
   };
   // Is a loading screen still over the game? What a finger in the middle of the screen would touch says so.
   P.covered = () => { if (window.LoadScreen && LoadScreen.up) return true; for (let e = document.elementFromPoint(innerWidth / 2, innerHeight / 2); e && e !== document.body; e = e.parentElement) if (/load|splash|boot/i.test(e.id + ' ' + (e.getAttribute('class') || '')) && e.clientWidth > innerWidth * .8 && e.clientHeight > innerHeight * .8) return true; return false; };
-  P.find = sel => { for (const el of document.querySelectorAll(sel)) if (P.seen(el)) return el; return null; };
+  P.find = sel => { if (/^js:/.test(sel)) return sel; for (const el of document.querySelectorAll(sel)) if (P.seen(el)) return el; return null; };
   // The same, but scrolls a list inside the page to bring it into view first, as a player would.
   P.reach = sel => { const e = P.find(sel); if (e) return e; for (const el of document.querySelectorAll(sel)) if (el.offsetParent && el.getBoundingClientRect().width > 4) { el.scrollIntoView({ block: 'center' }); if (P.seen(el)) return el; } return null; };
   const ev = (K, type, el, o) => el.dispatchEvent(new K(type, Object.assign({ bubbles: true, cancelable: true, composed: true, view: window }, o)));
@@ -198,6 +198,7 @@
     return ok;
   }
   P.tap = sel => {
+    if (/^js:/.test(sel)) { (0, eval)(sel.slice(3)); return true; }   // a step no button can do (games.mjs)
     const el = typeof sel === 'string' ? P.reach(sel) : sel; if (!el) return false;
     if (P.seen(el) === 'off') el.scrollIntoView({ block: 'center' });
     const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;

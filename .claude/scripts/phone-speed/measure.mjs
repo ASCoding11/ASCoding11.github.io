@@ -99,7 +99,8 @@ export async function speed(g, port, opt = {}) {
     await sleep((opt.seconds || 20) * 1000);
     const m1 = await work(cdp), secs = (Date.now() - h0) / 1000, d = await page.evaluate(t => { const P = __phone; P.on = false; P.bot = false; P.lift(); return { frames: P.frames, freeze: P.long.filter(l => l[0] >= t).map(l => l[1]), agains: P.agains || 0, programs: P.programs,
       canvas: [...document.querySelectorAll('canvas')].filter(c => P.seen(c) || c.getBoundingClientRect().width > 100).map(c => c.width * c.height).reduce((a, b) => a + b, 0) }; }, f0);
-    const fr = d.frames; out.frames = fr.length; out.seconds = r1(secs);
+    const fr = d.frames.slice(1);   // the first one starts before the drawing is switched off, so it holds a whole software-drawn picture
+    out.frames = fr.length; out.seconds = r1(secs);
     // the busiest three seconds: the run of frames that took longest on average
     let busy = null; for (let i = 0, a = 0, t = 0; i < fr.length; i++) { t += fr[i][0]; while (t > 3000 && a < i) t -= fr[a++][0]; if (t > 2500 || i === fr.length - 1) { const w = fr.slice(a, i + 1), b = avg(w.map(x => x[0])); if (!busy || b > busy.ms || (Math.abs(b - busy.ms) < .5 && avg(w.map(x => x[1])) > busy.work)) busy = { ms: b, work: avg(w.map(x => x[1])), n: w.length }; } }
     out.frameMs = busy ? r1(busy.ms) : null; out.frameP95 = r1(pct(fr.map(f => f[0]), .95)); out.scriptMs = busy ? r1(busy.work) : null; out.scriptP95 = r1(pct(fr.map(f => f[1]), .95));
