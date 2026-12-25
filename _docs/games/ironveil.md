@@ -85,6 +85,13 @@ places as one row, so Start stays on the screen.
 (`js/core.js`), the exact step for one value chasing another that fades; two `MO.damp`s one after the other went
 further the longer the frame was. Tuned to feel as it did at 60 frames a second. Test: `tests/kick.js`.
 
+**The crosshair is the cone (25 December 2026; test: `play.js --numbers`).** The gap in the crosshair is exactly as
+wide as the cone the next round can go in, in this view on this screen: one sum, `cone()` in `js/weapon.js`, places
+the round and sizes the gap (`W.spread`; `hud.js` turns it into pixels by the height of the picture and the field of
+view). Until then the crosshair had a sum of its own, the same number of pixels on every screen: over twice too wide
+on a phone, the same standing or crouched, and too small in the air, where on a laptop two rounds in three landed
+outside it. Where rounds go did not change. An objective's marker is fainter near the crosshair (the compass has it).
+
 **Falling in Warzone (December 2026).** Beyond 35 m a computer soldier's aim falls off fast and he comes closer
 instead (`TB.far`, `js/bots.js`); players' guns are as they were. You are back after 2.5 s (`TV.respawn`, it was 5;
 the computer soldiers too), and the view goes down but stays level (`js/player.js`; the campaign's still tips over).
