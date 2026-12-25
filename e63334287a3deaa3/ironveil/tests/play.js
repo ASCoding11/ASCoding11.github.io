@@ -489,6 +489,11 @@ async function soundRun(DUR) {
       const n = await page.evaluate(() => { const P = MO.player, M = MO.mission, E = MO.enemies, seen = [0, 0]; P.god = true;
         for (const [k, s] of [[0, 1500], [1, 600]]) for (let r = 0; r < 3; r++) { M.begin(false); if (k) { M.state = 'play'; P.pos.set(-36, 0, -55); } for (let i = 0; i < s; i += 10) { __mo.step(10); if (E.onYou > 0) { seen[k]++; break; } } } return seen; });
       (n[0] === 0 && n[1] > 0 ? pass : fail)('stand 25 s where you start: seen ' + n[0] + ' times of 3 (none); out on the lawn: ' + n[1] + ' of 3 (some)');
+      // a call or a shot on the lawn by the house brings the lawn's men, not the house's; one in a room brings that room; the safe's alarm brings them all
+      const j = await page.evaluate(() => { const M = MO.mission, E = MO.enemies, P = MO.player, out = {}, up = () => { const o = { lawn: 0, house: 0, front: 0 }; for (const s of E.list) if (s.alive && s.state === 'combat' && s.post.part in o) o[s.post.part]++; return o; };
+        const run = (name, phase, f) => { M.begin(false); M.state = 'play'; M.state_().phase = phase; P.pos.set(-34, 0, -75); f(); out[name] = up(); };
+        run('call', 'park', () => E.shout(-20, -35, 26, -34, -75)); run('shot', 'park', () => MO.emit('shot', -20, -35)); run('room', 'house', () => E.shout(-14, -25, 26, -17, -28)); run('alarm', 'alarm', () => M.alarm(MO.level.targets.find((t) => t.id === 'S'))); return out; });
+      (j.call.lawn > 1 && !j.call.house && !j.call.front && j.shot.lawn > 1 && !j.shot.house && !j.shot.front && j.room.house > 1 && j.room.house < 9 && !j.room.front && j.alarm.house > 12 && j.alarm.front === 3 ? pass : fail)('the house keeps to its posts until the safe goes up: who joins in on a call and a shot on the lawn, a call in a room, the alarm: ' + JSON.stringify(j));
       await page.evaluate(() => { MO.player.god = false; __mo.deploy(false); }); await page.waitForTimeout(1200); await page.waitForFunction(inPlay, null, { timeout: 120000 }); await page.evaluate(() => __mo.step(150)); }
     if (opt('diff')) await page.evaluate((d) => { MO.settings.diff = d; MO.applyDiff(); }, opt('diff')); await page.evaluate(installBot, [ROUTES[mission], SKILLS[skill]]);
     let last = '', stuck = 0, r = null, deaths = 0, end = 'ran out of time', why = null; const where = [];
