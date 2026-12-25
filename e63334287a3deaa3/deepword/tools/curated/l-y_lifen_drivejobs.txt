@@ -562,6 +562,8 @@ Monorail driver|monorail operator
 Coach driver|coach captain|bus captain
 Snowcat driver|snowcat operator
 Pedicab driver|pedicab operator
+Captain|capten
+Astronaut|astronot
 
 [drop]
 conductor

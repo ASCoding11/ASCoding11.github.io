@@ -29,7 +29,7 @@ Bette Nesmith Graham
 Elizabeth Fry
 
 [add]
-Liza Minnelli
+Liza Minnelli|liza minelli|liza minnelly|lisa minnelli|liza manelli
 Liza Weil
 Liza Lapira
 Liza Snyder
@@ -38,7 +38,7 @@ Lizzie Borden
 Lizzie Velasquez
 Lizzie Yarnold|lizzy yarnold
 Lizzie Armitstead
-Elizabeth Holmes|liz holmes
+Elizabeth Holmes|liz holmes|elizabeth homes
 Elizabeth Smart|liz smart
 Elizabeth Bathory|elizabeth báthory|erzsebet bathory
 Elizabeth Vargas
@@ -293,6 +293,8 @@ Elizabeth Banks|liz banks
 Bette Davis|bett davis
 Elizabeth Shue|elisabeth shoe
 Elizabeth Bowes-Lyon|bowes lyon
+Liz Cheney|liz chaney|liz cheny
+Bette Davis|bette davies|bettie davis
 
 [drop]
 betty

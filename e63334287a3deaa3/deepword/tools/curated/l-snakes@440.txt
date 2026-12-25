@@ -130,9 +130,6 @@ death adder
 spitting cobra
 emerald tree boa
 
-[deep]
-# Hand-written answers that are deep in this prompt (see the list file).
-
 [gem]
 # Real, findable, and a joy to think of: the viper with a fake spider on its tail, the one with horns on its
 # nose and a quilt for a skin, the python with no heat pits that hunts in burrows, the cobra cousin that spits
@@ -211,6 +208,11 @@ Moojen's lancehead|moojens lancehead
 Marajo lancehead
 Tsushima mamushi
 Kikuchi's habu|kikuchis habu
+asp
+ader
+constrictor
+anicondo
+cascabel
 
 [drop]
 # The name has one of the filter's words in it, but the snake is none of the five.

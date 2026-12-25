@@ -90,10 +90,6 @@ al quds
 alice springs
 antananarivo
 
-[lure]
-
-[deep]
-
 [gem]
 isfahan
 armagh
@@ -104,11 +100,12 @@ oaxaca
 ayutthaya
 essaouira
 
-[add]
-
 [drop]
 delhi
 mount isa
 mbabane
 gaza city
 ayers rock
+helsinki
+hanoi
+havana

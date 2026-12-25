@@ -301,6 +301,9 @@ salmon|canadian salmon|bc salmon
 smarties|canadian smarties
 timbits|tims
 maple cookies|maple leaf
+bacon|baken|bacn|bcon
+cheddar|cheder|cheddar chese|shedder
+cod|codd
 
 [drop]
 caesar salad pizza|montreal smoked meat

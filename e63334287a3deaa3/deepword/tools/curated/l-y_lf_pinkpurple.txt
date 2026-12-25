@@ -35,6 +35,144 @@ Eraser
 Crayon
 Strawberry ice cream
 --- 30
+Unicorn
+Lilac
+Octopus
+Beet
+Taro
+Himalayan salt
+Earthworm
+Salmon
+Shrimp
+Seashell
+Jellyfish
+Starfish
+Coral
+Brain
+Lips
+Cheeks
+Skin
+Elephant
+Hello Kitty's bow
+Princess Peach
+Sleeping Beauty
+Minnie Mouse's bow
+Ursula
+Waluigi
+Daphne
+Dora
+Tinky Winky
+Twilight Sparkle
+Pinkie Pie
+Gengar
+Mew
+Mewtwo
+Ditto
+Amy Rose
+Pink Ranger
+Joker
+Willy wonka
+Cheshire Cat
+Courage the Cowardly Dog
+Sour Patch Kids
+Laffy Taffy
+Jolly Rancher
+Nerds
+Grape jelly
+Grape juice
+Kool-Aid
+Pink lemonade
+Raspberry
+Blackberry
+Dragon fruit
+Watermelon
+Grapefruit
+Radish
+Red cabbage
+Purple onion
+Purple potato
+Ham
+Hot dog
+Raw chicken
+Bacon
+Yogurt
+Frosting
+Frosted donut
+Cupcake
+Birthday cake
+Macaron
+Strawberry milkshake
+Smoothie
+Medicine
+Sunset
+Sunrise
+Sky
+Galaxy
+Northern lights
+Iris
+Hydrangea
+Peony
+Carnation
+Lily
+Butterfly
+Bruise
+Hair
+Blush
+Makeup
+Purse
+Backpack
+Hoodie
+Socks
+Skirt
+Shoes
+Ribbon
+Royalty
+Lakers
+Vikings
+Heart
+Valentine
+T-mobile
+Taco bell
+Planet Fitness
+Yahoo
+Fedex
+Instagram
+Lyft
+Dunkin'
+Marker
+Highlighter
+Pen
+Colored pencil
+Paint
+Play-Doh
+Slime
+Balloon
+Doll
+Barbie dream house
+My Little Pony
+Care Bear
+Squishmallow
+Teddy bear
+Bike
+Easter egg
+Piggy bank
+Insulation
+Miss Piggy
+fuchsia
+magenta
+hot pink
+Candy
+Toys
+lotus flower
+princess costume
+pink marshmallows
+Porky Pig
+Baby girl clothes
+Glitter
+Pajamas
+Lego
+Construction paper
+Sticky note
 
 [lure]
 Tulip
@@ -57,7 +195,7 @@ Pepto-Bismol
 Naked mole rat
 
 [add]
-fuchsia
+fuchsia|fuschia
 sweet pea
 cosmos
 phlox
@@ -80,7 +218,7 @@ snapdragon
 stock flower
 sweet william
 dianthus
-lotus flower
+lotus flower|lotus
 water lily
 lantana
 ageratum
@@ -144,7 +282,6 @@ pink trumpet tree
 silk floss tree
 purple leaf plum
 copper beech
-Japanese maple
 mangosteen
 prickly pear
 lychee
@@ -199,7 +336,7 @@ Good and Plenty
 Bazooka gum
 Hubba Bubba
 Starburst
-purple Skittles
+purple Skittles|skittles
 pink drink
 dragon drink
 Grimace shake
@@ -208,15 +345,15 @@ ube ice cream
 butterfly pea tea
 hibiscus tea
 prickly pear lemonade
-grape Gatorade
-grape Fanta
+grape Gatorade|gatorade
+grape Fanta|fanta grape|fanta
 strawberry Nesquik
 strawberry shortcake
 raspberry ripple
-pink marshmallows
+pink marshmallows|marshmallow|marshmallows
 Lofthouse cookie|pink frosted cookie
 Ring Pop
-grape popsicle
+grape popsicle|popsicle|popsicles|ice pop|ice lolly
 pink fairy armadillo
 pink river dolphin|boto|amazon river dolphin
 pink katydid
@@ -251,7 +388,7 @@ pink backed pelican
 queen conch
 violet sea snail
 purple sea urchin
-Pinky the ghost|pinky from pac man
+Pinky the ghost|pinky from pac man|pinky
 Spike the dragon
 Princess Cadance
 Hamm
@@ -333,7 +470,6 @@ Love a Lot Bear
 Harmony Bear
 Purple People Eater
 Grape Ape
-Sulley
 Celia
 eggplant emoji
 purple heart emoji
@@ -345,7 +481,7 @@ pink tourmaline
 kunzite
 morganite
 pink sapphire
-pink diamond
+pink diamond|diamond
 pink opal
 rhodonite
 tanzanite
@@ -374,14 +510,13 @@ Razzmatazz
 Wild Strawberry
 Vivid Violet
 Carnation Pink
-Victorias Secret Pink
+Victorias Secret Pink|victorias secret
 Glossier
 Klarna
 Deutsche Telekom
 Pinkberry
 Purple mattress
 Crown Royal bag
-Welchs grape juice
 Discord logo
 Viber
 Nubank
@@ -393,12 +528,12 @@ Owens Corning|pink panther insulation
 Game Boy Color grape
 GameCube indigo
 atomic purple controller
-LSU Tigers
+LSU Tigers|lsu
 Sacramento Kings
 Phoenix Suns
 Colorado Rockies
 Northwestern Wildcats
-TCU Horned Frogs
+TCU Horned Frogs|tcu
 Kansas State Wildcats
 Washington Huskies
 Fiorentina
@@ -407,11 +542,11 @@ Austria Wien
 Real Valladolid
 Toulouse FC
 Palermo
-Inter Miami
+Inter Miami|inter miami jersey|messi jersey
 maglia rosa|giro pink jersey
 pink cricket ball
 Stade Francais
-Pink Sands Beach
+Pink Sands Beach|sand|pink sand|pink sand beach|pink beach
 Elafonissi
 Pink Beach Komodo
 Lake Retba
@@ -420,15 +555,14 @@ Jaipur|pink city
 Hawa Mahal
 Petra
 Valensole
-Purple Mountain
 Bubblegum Alley
 Pink Wall
 feather boa
 fairy wings
-princess costume
+princess costume|princess dress|princess|princesses|princess gown
 bishops robes
 Lent vestments
-Mardi Gras beads
+Mardi Gras beads|beads|mardi gras
 Pink Shirt Day
 Spirit Day
 Purple Day
@@ -464,3 +598,142 @@ Nexium|the purple pill
 grape cough syrup
 Barbie Jeep
 princess castle
+Barbie|barbie doll|barbies|barbie dress
+Eggplant|aubergine
+Beet|beetroot|beets
+Cotton candy|candy floss|candyfloss|fairy floss
+Strawberry ice cream|ice cream|pink ice cream
+Frosted donut|doughnut|pink donut|pink frosted donut
+Birthday cake|cake|pink cake
+Valentine|valentines day card|valentines candy|valentines card|valentines day|valentines
+Shrimp|prawn|prawns
+Rare steak|steak
+Pig|pig nose|pig tail|pigs tail|pigs nose|pig ears
+Nail polish|nails|painted nails
+Baby girl clothes|baby girl|girl baby clothes
+Construction paper|paper|pink paper|purple paper
+Sticky note|post it|post its
+Quartz|crystal|crystals
+Amethyst|amethyst geode|geode|purple crystal
+Barney|barney the dinosaur|dinosaur|purple dinosaur
+Peppa Pig|peppa
+Piglet|piglet from winnie the pooh
+Unicorn|unicorn horn|unicorns
+Tinky Winky|teletubby|teletubbies|purple teletubby
+Princess Peach|princess peachs dress|princess peach dress
+Count von Count|the count|count dracula from sesame street
+Hello Kitty's bow|hello kitty
+Joker|jokers suit|joker suit
+Lakers|lakers jersey|la lakers|los angeles lakers
+Vikings|minnesota vikings jersey|minnesota vikings
+Cadbury wrapper|dairy milk|cadbury dairy milk
+Dunkin'|dunkin donuts
+Taco bell|taco bell sign|taco bell logo
+Bubble gum|bubblicious|chewing gum
+Insulation|fiberglass|pink insulation|fibreglass
+Ribbon|breast cancer|breast cancer awareness|breast cancer logo
+Bike|bicycle|pink bike
+Barbie dream house|doll house|dollhouse|dolls house
+Play-Doh|playdough|play dough
+Baby blanket|blanket
+Baby girl's room|girls room|bedroom|my room|bedroom walls
+Royal robe|kings robe|king robe|robe
+Acai|acai bowl
+Purple potato|potato
+Purple carrot|carrot|carrots
+Dum-Dum|lollipop|lollipops|lolly
+Macaron|macaroon|macarons
+Lipstick|lipstick mark
+Tongue|dog tongue|tongue of a dog
+Roseate spoonbill|spoonbill
+Himalayan salt|pink salt
+Himalayan salt lamp|salt lamp
+Pool float|flamingo float|flamingo floatie|pink pool float
+High heels|heels|pink heels
+Dora|doras shirt|dora the explorer
+Daphne|daphnes dress|daphne from scooby doo
+Boo|boos shirt|boo from monsters inc
+Willy wonka|willy wonkas coat|wonka
+T-mobile|t mobile logo
+Yahoo|yahoo logo
+Roku|roku logo
+Fedex|fedex logo
+Instagram|instagram logo|insta
+Lyft|lyft logo
+Baskin-robbins|baskin robbins logo
+Takis bag|takis
+Flamingo lawn ornament|lawn flamingo|yard flamingo|plastic flamingo
+Purple Heart|purple heart medal
+Jacaranda|jacaranda tree
+Sunset|sky at sunset
+Lavender|lavender field
+Cherry blossom|sakura|cherry blossom tree
+Care Bear|care bears
+My Little Pony|mlp|my little ponies
+Squishmallow|squishmallows
+Milka|milka chocolate
+Pink Ranger|power ranger|power rangers
+Sleeping Beauty|auroras dress|aurora
+Violet Beauregarde|violet from willy wonka
+Grape juice|welchs grape juice
+Blush|blusher
+Lily|lilies
+Hibiscus|hibiscus flower
+Strawberry milk|pink milk
+Skin|sunburnt skin
+Makeup|make up
+Smoothie|berry smoothie
+Highlighter|highlighters
+Marker|markers
+Jellyfish|jelly fish
+Pencil|pink pencil
+Pen|pink pen|purple pen
+Candy|sweets|pink candy|purple candy
+Lungs|lung
+Intestines|guts|intestine
+Blossom|blossom from powerpuff girls|powerpuff girls|powerpuff girl
+Bath bomb|bath bombs
+Loofah|loofa|bath sponge
+Razor|razors|venus razor|pink razor
+Toys|toy|girls toys|pink toys
+Silly Putty|putty
+Jelly beans|jelly bean|jellybean
+Sea anemone|anemone in the sea
+Daisy Duck|daisy ducks bow
+Prune|prunes|prune juice
+Pig|pigg
+Rose|rsoe|roze
+Tongue|tounge|tung|toung
+Tutu|tuut
+Amethyst|amythest|amathist
+Kirby|kirbie
+
+[drop]
+sand
+doras shirt
+daphnes dress
+jokers suit
+boos shirt
+princess peachs dress
+willy wonkas coat
+t mobile logo
+taco bell sign
+yahoo logo
+roku logo
+fedex logo
+instagram logo
+lyft logo
+baskin robbins logo
+lakers jersey
+minnesota vikings jersey
+takis
+lawn flamingo
+yard flamingo
+flamingo float
+purple heart medal
+valentines day card
+jacaranda tree
+sky at sunset
+lavender field
+kings robe
+auroras dress

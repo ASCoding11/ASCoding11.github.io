@@ -1,5 +1,5 @@
 list: y_g_southkorea
-# Name a city or town in South Korea
+# Name a city, town or district in South Korea
 
 [said]
 Seoul
@@ -24,6 +24,28 @@ Goyang
 Yongin
 Pohang
 Cheongju
+Gangnam
+Itaewon
+Hongdae
+Pyeongtaek
+Bucheon
+Uijeongbu
+Ansan
+Songdo
+Cheonan
+Gunsan
+--- 30
+Mokpo
+Anyang
+Paju
+Myeongdong
+Chuncheon
+Insadong
+Gumi
+Haeundae
+Osan
+Asan
+Gimpo
 
 [gem]
 Andong
@@ -311,3 +333,171 @@ Cheongpa
 Haengju
 Seongnae
 Umyeon
+Goyang|goyang si
+Seongnam|seongnam si
+Cheongju|cheongju si
+Bucheon|bucheon si
+Hwaseong|hwaseong si
+Ansan|ansan si
+Anyang|anyang si
+Uijeongbu|uijeongbu si
+Gyeongsan|gyeongsan si
+Gimpo|gimpo si
+Icheon|icheon si
+Guri|guri si
+Donghae|donghae city
+Pyeongchang|pyeongchang county|pjongchang|pyongchang
+Cheorwon|cheorwon county|cheolwon|south cheorwon
+Goseong|goseong county|kosong
+Buyeo|buyeo county|puyo
+Hongseong|hongseong county|eunha|guhang|gwangcheon|gyeolseong
+Hwacheon|hwacheon county
+Buan|buan county
+Yeongdong|yeongdong county
+Muan|muan county
+Boseong|boseong county
+Yesan|yesan county
+Gapyeong|gapyeong county
+Gangjin|gangjin county
+Yeoncheon|yeoncheon county
+Yeongam|yeongam county
+Okcheon|okcheon county
+Cheongyang|cheongyang county
+Gijang|gijang county
+Hadong|hadong county
+Yeongdeok|yeongdeok county
+Yecheon|yecheon county
+Wanju|wanju county
+Imsil|imsil county
+Changnyeong|changnyeong county
+Yanggu|yanggu county
+Hwasun|hwasun county
+Damyang|damyang county
+Sinan|sinan county
+Yeonggwang|yeonggwang county
+Jangseong|jangseong county
+Haenam|haenam county
+Jangheung|jangheung county
+Gimhae|kimhae
+Jinju|chinju
+Gwangyang|kwangyang
+Yangpyeong County|yangpyong
+Hongcheon County|hongchon
+Gochang County|kochang
+Jincheon County|chinchon
+Gimje|kimje
+Goesan County|koesan
+Gunwi County|kunwi
+Dangjin|tangjin
+Gurye County|kurye
+Jangsu County|changsu
+Jeungpyeong County|jungpyong
+Ganghwa Island|ganghwa county
+Panmunjom|dmz|the dmz
+Seoul|seol|soul|seul|seoul korea
+Jeju|cheju|cheju island
+Jeonju|chonju
+Sejong|sejong city
+Dongducheon|tongduchon
+Ulleung County|ulleungdo|ulleung island
+Seoul|soel
+Busan|boosan
+Incheon|incheon city
+Daegu|dagu|daegoo
+Daejeon|daejun
+Gwangju|gwangzhou|gwanjiu|gwangjoo
+Ulsan|usan
+Suwon|soowon
+Jeju|jeju do|jeiju|cheju do|jejudo
+Jeonju|junju|jeonjoo
+Seongnam|sungnam
+Gyeongju|gyungju
+Goyang|koyang
+Pohang|bohang
+Cheongju|chungjoo
+Gangnam|gangam|gungnam|gangnum|gangname|kangnam|gangnam gu|gangham
+Itaewon|itaweon|etaewon|itaewan|iteawon|itwaewon|itaewong
+Hongdae|hongdai|hondae
+Pyeongtaek|pyongtaek|pyungtaek
+Sokcho|sock cho|sokch|sokjo|sockcho
+Yeosu|yeoso|yousu
+Bucheon|buchon|bucheun|puchon|buchean
+Andong|andung|andon
+Gimhae|ginhae|gimhea|gimhay
+Uijeongbu|uijongbu|uijeonbu|uijungbu|euijeongbu|ujeongbu
+Ansan|ansang
+
+[drop]
+goyang si
+seongnam si
+cheongju si
+bucheon si
+hwaseong si
+ansan si
+anyang si
+uijeongbu si
+gyeongsan si
+gimpo si
+icheon si
+guri si
+donghae city
+pyeongchang county
+cheorwon county
+goseong county
+buyeo county
+hongseong county
+hwacheon county
+buan county
+yeongdong county
+muan county
+boseong county
+yesan county
+gapyeong county
+gangjin county
+yeoncheon county
+yeongam county
+okcheon county
+cheongyang county
+gijang county
+hadong county
+yeongdeok county
+yecheon county
+wanju county
+imsil county
+changnyeong county
+yanggu county
+hwasun county
+damyang county
+sinan county
+yeonggwang county
+jangseong county
+haenam county
+jangheung county
+kimhae
+chinju
+kwangyang
+yangpyong
+hongchon
+kochang
+chinchon
+kimje
+koesan
+kunwi
+tangjin
+kurye
+kosong
+changsu
+jungpyong
+ganghwa county
+cheongnyangni 588
+hamgyeongbuk do
+yongsan electronics market
+nangen
+kyosai
+eisen
+santyoku
+neietsu
+kinzan
+jenzan
+gaigeturi
+sintansin

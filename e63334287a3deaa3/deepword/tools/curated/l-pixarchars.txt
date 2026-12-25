@@ -863,6 +863,20 @@ zurg|zerg
 stinky pete|pete
 Combat Carl|combat karl
 Al McWhiggin|al toy barn|als toy barn
+woody|wudy
+rex|recks
+mr potato head|mr potato
+andy|andie
+forky|forkie
+sid|syd|sidney
+bonnie|bonny
+zurg|zurge
+ken|ken doll
+barbie|barby
+trixie|tricksy
+gabby gabby|gabi gabi
+sarge|sarg
+wheezy|wheezie
 
 [drop]
 # The same character twice under a longer name: the longer name is now a spelling of the short one (see [add]).

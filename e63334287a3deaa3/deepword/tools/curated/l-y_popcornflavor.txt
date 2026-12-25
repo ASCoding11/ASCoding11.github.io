@@ -367,6 +367,24 @@ truffle|truffle butter
 sugar|sugary
 nutritional yeast|yeast
 pumpkin spice|pumpkin spiced
+butter|budder
+cheese|cheez|sheese
+salt|slat|satl
+chocolate|choclet|chocolet|choclat|shocolate|chocalat
+cinnamon|cinimon|sinnamon|cinniman|cinemon
+sugar|sugre|shuger|sugr|sgar
+ranch|rach|ranh|rnch
+salt and vinegar|salt vinegar
+sour cream and onion|sour cream onion
+bacon|baken|bacn|bcon
+pepper|pepar
+birthday cake|bday cake
+lime|liem|lyme|lme
+plain|plane
+bbq|bqq|bbg|bar b q
+honey|hony|hunny|hunney|honie
+oreo|orio|orea|oero|orieo
+vinegar|vinager
 
 [drop]
 captain crunch|cinnamon toast crunch

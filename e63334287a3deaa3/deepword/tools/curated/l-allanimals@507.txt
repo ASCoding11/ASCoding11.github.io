@@ -92,3 +92,6 @@ sitatunga
 oncilla
 humuhumunukunukuapuaa
 chuckwalla
+
+[drop]
+panther

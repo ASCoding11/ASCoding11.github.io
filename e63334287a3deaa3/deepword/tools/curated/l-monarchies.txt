@@ -115,3 +115,12 @@ new zealand|n zealand
 united kingdom|n ireland
 bahamas|bahama islands
 liechtenstein|lichtenstien|leichtenstien|liechtenstien|lichenstein
+japan|japn
+spain|spane
+thailand|tylend
+canada|kanada
+australia|ostralia|austrila
+united arab emirates|united arab emerits
+kuwait|cuwait|quwait
+cambodia|kambodia
+andorra|endorra

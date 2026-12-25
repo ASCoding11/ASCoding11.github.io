@@ -257,6 +257,7 @@ longboarding|longboard
 mountain biking|mountain bike|mtb
 monster trucks|monster truck
 Hydrofoiling|hydrofoil
+parkour|parcore
 
 [drop]
 saddle bronc riding

@@ -28,6 +28,25 @@ Williams
 Goodyear
 Casa Grande
 Nogales
+Bullhead City
+Apache Junction
+Queen Creek
+Avondale
+Buckeye
+Maricopa
+--- 30
+Fountain Hills
+Sierra Vista
+Oro Valley
+Cave Creek
+Payson
+Globe
+Sun City
+Paradise Valley
+Cottonwood
+Window Rock
+Grand Canyon
+Prescott Valley
 
 [gem]
 Show Low
@@ -110,7 +129,6 @@ Bacavi
 Red Valley
 Sweetwater
 Pine Springs
-Navajo Mountain
 Inscription House
 Coalmine Canyon
 The Gap|gap
@@ -135,3 +153,34 @@ Cordes
 Cordes Junction
 Arcosanti
 Texas Canyon
+Lake Havasu City|lake havasu|havasu
+Bullhead City|bullhead
+Oljato-Monument Valley|monument valley|oljato
+San Tan Valley|san tan
+Grand Canyon Village|grand canyon south rim
+Bisbee|bisby
+Flagstaff|flag
+Phoenix|pheonex|pheonixs
+Tucson|tuscan|tusan|tooson
+Scottsdale|scotdale
+Flagstaff|flagstag
+Mesa|masa|meza|maysa
+Sedona|cedona|sadonna
+Yuma|youma|yoma
+Glendale|glendail
+Prescott|prescet|preskit
+Lake Havasu City|lake havasue|lake havisu|lake havasoo|havasu lake|lake hasavu|havisu
+Surprise|suprize
+Peoria|piora
+Page|paige
+Bullhead City|bull head|bullhed city
+Apache Junction|apachee junction|apachi junction|apache junktion|apatchy junction|apache
+Queen Creek|queens creek|queen creak
+Avondale|avendale|avondail|avandale
+Buckeye|buckey
+Maricopa|marikopa|maracopa|mericopa|maricopia
+
+[drop]
+crownpoint
+rocky point
+petrified forest national park

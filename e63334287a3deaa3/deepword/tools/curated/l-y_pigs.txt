@@ -173,6 +173,7 @@ Pygmy hog|pygmy pig
 Basque pig|kintoa|pie noir du pays basque
 Landrace|landrace pig|landrace pigs
 Cinta Senese PDO|cinta senese|cinta
+Yorkshire|yorksher
 
 [drop]
 chinook salmon

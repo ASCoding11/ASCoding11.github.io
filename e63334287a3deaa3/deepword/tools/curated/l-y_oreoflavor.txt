@@ -135,7 +135,7 @@ Filled Cupcake
 Marshmallow Crispy|marshmallow crisp
 Caramel Coconut
 Chocolate Peanut Butter Pie|oreo peanut butter pie
-Coffee|coffee ice cream|coffee creme|coffe|kona coffee
+Coffee|coffee ice cream|coffee creme|coffe|kona coffee|koffee|cofe
 Cappuccino
 Espresso
 Hazelnut
@@ -146,7 +146,7 @@ Chocolate Mint|mint chocolate oreo|mint chocolate|thin mint|thin mints|grasshopp
 Mint Chocolate Chip|oreo mint chocolate chip|baskin robbins mint chocolate chip
 Sugar Cookie
 Candy Cane|candy cane oreo|joe joes peppermint|trader joes joe joes candy cane|candy cane joe joes|oreo peppermint
-Peppermint
+Peppermint|peppermint candy
 Christmas Oreo|holiday oreo|christmas|holiday|christmas oreos
 Valentine's Day Oreo|valentines|valentine
 Easter Oreo|easter
@@ -154,7 +154,7 @@ Summer Oreo|summer
 Lemon Meringue
 Lemon Bar
 Key Lime
-Orange|orange oreo|orange creme oreo
+Orange|orange oreo|orange creme oreo|orang
 Blood Orange
 Mango|oreo mango
 Mango Orange
@@ -236,7 +236,7 @@ Cake Batter
 Confetti Cake|confetti
 Funfetti
 Red Velvet Cake
-Cheesecake
+Cheesecake|cheese cake
 Pumpkin Cheesecake
 Boston Cream Pie
 Lemon Pie
@@ -487,6 +487,13 @@ cherry blossom|sakura|cherry blossom oreo
 hot chicken wing|oreo chicken wing|chicken wing|chicken wings|spicy|spicy chicken wing
 toasty chocolate|chocolate marshmallow
 blackout cake|chocolate cake
+mint|mnit|mynt|minte
+chocolate|choclet|shocolate
+lemon|leman|limon
+mini|minie|miny
+carrot cake|karrot cake
+cotton candy|kotton candy
+caramel|carmal|karamel|carmell|carmle
 
 [drop]
 sandwich cookie|mouse poultry

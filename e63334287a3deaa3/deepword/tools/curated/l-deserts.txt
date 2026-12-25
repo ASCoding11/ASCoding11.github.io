@@ -564,6 +564,20 @@ Alashan|alxa desert
 Djurab Desert|erg djourab|djourab
 Aralkum Desert|aral karakum desert|aral karakum
 Nafud Desert|great nafud
+sahara|sarahara|sahar
+gobi|kobi desert
+arabian|arab desert|saudi desert|saudi arabian desert|arabic desert
+atacama|acatama
+death valley|valley of death
+namib|namibian
+thar|rajasthan desert
+negev|israel desert
+arctic|arctic tundra
+taklamakan|taklaman
+black rock desert|burning man desert|black rock city
+white sands|white sand desert|white sands missile range
+libyan|lybian|lybia desert
+karakum|karakoom|carakum
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)

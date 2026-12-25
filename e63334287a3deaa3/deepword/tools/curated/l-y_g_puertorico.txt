@@ -399,3 +399,32 @@ Villa Andalucia
 Bayamon Gardens
 Guaynabo City
 Ponce Playa
+San Juan|san juan puerto rico|san wan
+Ponce|ponce puerto rico|ponsay
+Bayamon|biamon|vayamon
+Carolina|carolina puerto rico|karolina
+Rincon|rincon puerto rico
+Fajardo|fajardo puerto rico
+Caguas|kaguas|caugus
+Arecibo|aricebo|arecibo observatory|erecibo
+Dorado|el dorado|dorado beach|dorado puerto rico
+Culebra|coolebra|flamenco beach|isla culebra
+Vieques|vieges|isla de vieques|biequez
+Aguadilla|aguadia|aguadeya
+Humacao|umacao|humacow
+Isabela|isabela puerto rico
+Luquillo|luquillo beach|lukillo|luquio|luquiyo
+Cabo Rojo|cabo rojo puerto rico
+Guanica|juanica
+Aguada|aguada puerto rico
+Utuado|otuado
+Rio Grande|rio grande valley|rio grande puerto rico|el yunque
+Cayey|caye|kayey|callay|calle
+Coamo|como|quamo|coamo puerto rico
+Old San Juan|el viejo san juan|old town san juan
+Loiza|loiza aldea
+Manati|manatee
+Vega Baja|baja vega
+Yauco|yaco|jauco
+Salinas|salinas puerto rico
+Guayama|guallama

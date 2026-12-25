@@ -118,3 +118,6 @@ dutch warmblood
 drakensberg rockjumper
 large tree finch
 blue parrotfish
+tiger
+whale
+krill

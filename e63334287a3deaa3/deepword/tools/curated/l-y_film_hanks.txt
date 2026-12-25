@@ -60,7 +60,7 @@ Dragnet
 Extremely Loud & Incredibly Close
 
 [add]
-Saving Private Ryan|private ryan
+Saving Private Ryan|private ryan|save private ryan|saving pvt ryan
 The Green Mile
 Road to Perdition
 Charlie Wilson's War
@@ -111,3 +111,6 @@ Jack Reacher: Never Go Back|jack reacher 2|never go back
 Austin Powers in Goldmember|austin powers|austin powers 3|goldmember|gold member
 Valkyrie|valkerie|valkirie
 Jerry Maguire|jerry mcguire|jerry macguire
+Toy Story|toystorie
+Sully|suly
+The Mummy|the mummie|the mumy

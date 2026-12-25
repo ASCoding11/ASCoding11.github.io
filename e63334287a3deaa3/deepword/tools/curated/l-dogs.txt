@@ -491,7 +491,7 @@ Puggle
 Maltipoo|malti poo|maltepoo|moodle|multipoo
 Cavapoo|cavoodle|cavadoodle|cava poo
 Bernedoodle|bernadoodle|bernese doodle|mini bernedoodle
-Schnoodle
+Schnoodle|snoodle
 Yorkipoo|yorkiepoo|yorkie poo
 Aussiedoodle|aussie doodle|aussiepoo
 Sheepadoodle|sheepdoodle|sheepapoo
@@ -1041,6 +1041,7 @@ labrador|black labrador|brown lab
 German Shorthaired Pointer|shorthair|short haired pointer
 collie|scottish sheepdog
 pit bull|blue nose pit|blue pitbull
+shar pei|char pei
 
 [drop]
 # Not breeds: catch-all words and stray lines from the data.

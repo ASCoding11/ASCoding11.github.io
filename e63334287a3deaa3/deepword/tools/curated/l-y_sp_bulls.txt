@@ -235,6 +235,22 @@ Tracy Jackson|jackson
 Ron Artest|metta world peace|metta sandiford artest|artest
 Lou Amundson|louis amundson|amundson
 David Nwaba|nwaba
+Scottie Pippen|pippin
+Derrick Rose|derek rose
+Lonzo Ball|zo ball|alonzo ball|zo
+Steve Kerr|steve kur|stephen kerr
+Alex Caruso|bald mamba
+Coby White|koby white
+Nikola Vucevic|vuc|nik vucevic|nikola vuc|vuch
+Patrick Williams|p will|pat will
+Lauri Markkanen|lauri
+Pau Gasol|pow gasol
+Rajon Rondo|playoff rondo
+Wendell Carter Jr|wendell carter junior
+Kirk Hinrich|heinrich
+Nate Robinson|nathan robinson
+Ayo Dosunmu|io dosunmu
+Luc Longley|luke longly
 
 [drop]
 phil jackson

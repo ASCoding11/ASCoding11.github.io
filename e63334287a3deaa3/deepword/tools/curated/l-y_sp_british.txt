@@ -122,6 +122,15 @@ the hundred|100 ball cricket
 squash|squash rackets
 rackets|racquets
 rowing|boat racing
+golf|glof
+rugby|rugbie|rgby
+field hockey|hockie
+squash|skwash
+croquet|crokay
+cricket|kricket|criket
+curling|kurling
+snooker|snuker
+soccer|futball
 
 [drop]
 lawn tennis

@@ -123,3 +123,7 @@ ant-man and the wasp quantumania|quantamania|ant man quantum mania|quantum mania
 the avengers|the avengers 2012|avengers one
 captain america brave new world|new world order|captain america new world order
 the fantastic four first steps|fantastic 4 first step
+thor|thore
+spider-man no way home|spiderman no way
+captain america civil war|civil war captain america
+thor love and thunder|love and thunder thor

@@ -35,6 +35,35 @@ Cave
 Wool
 Antlers
 --- 30
+Bones
+Smell
+Scratch marks
+Claw marks
+Baby animals
+Beeswax
+Dung
+Droppings
+Manure
+Bite marks
+Snail trail
+Spit
+Guano
+Seashell
+Bubbles
+Fossil
+Scat
+Regurgitated food
+Trail
+Drool
+Exoskeleton
+Broken shells
+Venom
+Ink
+Bird's nest
+Scent
+Fart
+Carcass
+Reef
 
 [gem]
 Beaver lodge
@@ -129,7 +158,7 @@ Bubble ring
 Spout|whale blow
 Dust cloud
 Methane
-Carbon dioxide
+Carbon dioxide|breath
 Body heat
 Sweat
 Tears
@@ -137,7 +166,7 @@ Saliva
 Blood
 Vomit
 Snot
-Fart
+Fart|gas
 Crop milk|pigeon milk
 Cuckoo spit
 Edible bird's nest
@@ -176,7 +205,6 @@ Mussel bed
 Sponge reef
 Atoll
 Coral island
-Pufferfish sand circle|sand circle
 Termite fishing stick|fishing stick
 Larvacean house
 Gossamer
@@ -190,7 +218,7 @@ Spider retreat
 Egg mass
 Frogspawn|frog spawn
 Toad spawn
-Fish roe|roe
+Fish roe|roe|caviar
 Spawn
 Mermaid's purse
 Ootheca
@@ -218,10 +246,8 @@ Rookery
 Heronry
 Redd
 Lamprey nest
-Hornet nest
 Wasp nest
 Ant nest
-Termite nest
 Bluegill bed
 Red coral|precious coral
 Conch pearl
@@ -250,13 +276,11 @@ Beaver canal
 Beaver pond
 Prairie dog town
 Rabbit warren
-Mole run
 Ant highway
 Mouse droppings
 Rat droppings
 Goose poop
 Deer droppings|deer pellets
-Owl castings
 Fur clumps
 Tail feather
 Peacock feather
@@ -279,10 +303,10 @@ Sea urchin test|urchin shell
 Sand dollar
 Coral skeleton
 Whale bones
-Carcass
+Carcass|carcase
 Leftover kill|kill
 Food cache|stash
-Acorn stash
+Acorn stash|acorns|nut stash
 Squirrel stash
 Larder
 Shrike larder
@@ -290,3 +314,60 @@ Woodpecker granary|granary tree
 Acorn granary
 Bowerbird decorations
 Nest lining
+Larvae|maggots
+Burp
+Pee|urine
+Shed skin|skin
+Venom|poison
+Coral reef|coral
+Regurgitated food|puke
+Bite marks|teeth marks
+Smell|stink
+Baby animals|puppies|kittens|chick|offspring
+Manure|fertilizer
+Half-eaten food|food scraps
+Woodpecker hole|tree hole|hole in tree
+Bird's nest|bird nest
+Rabbit burrow|rabbit hole
+Worm castings|worm casts
+Poop|poo
+Cow pie|cowpat|cow pat
+Den|home|house
+Foam nest|foam
+Exoskeleton|husk
+Nest|nset
+Web|webb
+Pearl|perl
+Honey|hunny
+Egg|eg
+Milk|mlik
+Shell|shel
+Footprints|foot prints
+Drey|dray
+Crop circle|pufferfish sand circle|sand circle
+Paper nest|hornet nest|vespiary|wasps nest
+Anthill|formicary|ant mound
+Termite mound|termitarium|termitary|termite nest
+Wallow|mud wallow
+Mole tunnel|mole run|mole burrow
+Owl pellet|owl castings
+
+[drop]
+dray
+vespiary
+formicary
+ant mound
+termitarium
+mud wallow
+mole burrow
+nucleus hive
+warre hive
+wbc hive
+flow hive
+horizontal hive
+clay hive
+basket hive
+top bar hive
+nest box colony
+pillow mound
+rocky reef

@@ -445,6 +445,11 @@ and a knockout topples over as before. Against the sine curves it replaced: the 
 instead of 18, a planted foot stays put (it slipped 1.1 cm a picture), and nothing goes under the ground (3 cm
 before); one character costs about 0.001 ms more.
 
+**Where a shot came from (`hitFrom`, `drawFrom`):** each of the last four players who hit you gets a red curve on a ring
+round the crosshair (up is ahead, down is behind you), wider for a harder hit, gone after 1.5 s. It points at the spot the
+shot was fired from and turns as you turn, but doesn't follow the shooter, so it can't be used to track somebody. The storm
+shows none. It is worked out on your own screen from the hit you already receive; nothing is sent.
+
 **Steps and the camera:** `moveEntity` puts a step up or down into `e.sy` (how far the body is still drawn from where it
 is, at most 0.65 m), which eases away; the camera follows it, so stairs and kerbs don't jolt the view. Touching down
 from the glider, the camera comes in from 7 m to 4 m over about a third of a second (`camAir`) instead of in one
@@ -460,6 +465,13 @@ is what it always came to at 60 pictures a second, and a gun that gets ready par
 over to its next shot (`useHeld`). So every gun fires at the same pace at 24, 30, 45, 60, 120 and 144 pictures a second;
 before, an SMG held down fired 10 shots a second at 30, 12 at 60 and 13.3 at 144. Bots keep their own timing, and what the
 shot target's browser accepts (`acceptHit`) still goes by `rate`.
+
+**Computer screen (December 2026):** the menu puts each label beside its buttons and the name on one line (`#menu` under
+`(hover:hover) and (pointer:fine)`), so Quick match, Play in room and Practice are on the first screen in every mode and
+both languages from a 1280 × 665 window up; under 760 px high the intro goes, because the mode's text says the same. A
+name too long for its hotbar slot shrinks (`fitSlotName`, no smaller than 8.5 px; 6.5 on a phone) instead of being cut.
+On a computer it leaves 1 px spare, because the browser rounds the widths it reports and a fraction too much still cuts the
+name; in windows up to 960 px wide the name also gets the slot's side padding.
 
 **Phone screen (December 2026):** on a touch screen Wall, Floor and Ramp are not in the hotbar: `setTouchUI` moves
 `#slotwall`, `#slotfloor` and `#slotramp` into `#touch`, round Place, where Reload, Open and Aim are the rest of the

@@ -82,7 +82,7 @@ Snail
 Lame duck
 
 [add]
-cougar
+cougar|cooger
 silver fox
 vixen
 stud
@@ -214,7 +214,7 @@ cub scout
 tiger dad
 puma
 hellcat
-cat|catty
+cat|catty|kat
 church mouse
 mouse potato
 rink rat
@@ -324,3 +324,17 @@ Bull|bullheaded|bull headed
 Animal|wild animal
 Tiger mom|tiger mother
 Bear|she bear
+Chicken|chikin
+Cow|kow
+Snake|snak
+Monkey|monkie
+Shark|shrak
+Bear|bare
+Sheep|shep|seep
+Goat|gote|gaot
+Busy bee|bizzy bee
+Whale|wale|whal
+Mouse|mous
+Wolf|wofl
+Tiger|tigr
+Puppy|pupy|puppie

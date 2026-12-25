@@ -368,6 +368,8 @@ southern right whale|southern right
 killer whale|orka|killerwhale|orca killer whale
 Spinner dolphin|long snouted spinner dolphin
 Irrawaddy dolphin|snubfin dolphins
+Porpoise|porpus
+Harbour porpoise|harbour porpus
 
 [drop]
 # Cuvier's beaked whale is its own whale (added above), not a spelling of the family name

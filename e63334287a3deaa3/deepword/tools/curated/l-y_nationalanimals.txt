@@ -187,6 +187,20 @@ Himalayan monal|danphe
 Phoenix
 Leopard|persian leopard
 Andean cock-of-the-rock|andean cock of the rock|cock of the rock|tunki|tunqui
+Bald eagle|bald egal
+Lion|lyon
+Kangaroo|kangaru
+Tiger|tigr
+Bear|bare
+Emu|emoo|eemu
+Elephant|elefent
+Rooster|ruster
+Camel|kamel
+Wolf|wofl
+Horse|hors
+Cow|kow
+Leopard|lepord|leapord|lepperd
+Cheetah|cheata|chita
 
 [drop]
 torogoz

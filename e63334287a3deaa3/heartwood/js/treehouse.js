@@ -3,7 +3,7 @@
  * D.HOUSE.parts, house.js for the rules). Every piece is drawn in the wood it was built of, so two houses never look alike.
  *
  * M.oldMaple() is the bare tree, there from the day the Autumn Hills open. M.housePart(id, sp) is one piece, placed where it
- * belongs: { g, move } (move(t): what swings, waves or turns). M.house(list of woods, n) is the first n pieces in ONE mesh
+ * belongs: { g, move } (move(t): what swings, waves or turns). M.house(woods of all pieces, which ones) is those pieces in ONE mesh
  * plus their moving bits. The trunk stands at 0, 0; +z is towards the player.
  */
 (function () {
@@ -13,14 +13,15 @@
   function shade(c, k) { return '#' + new THREE.Color(c).multiplyScalar(k).getHexString(); }
   var F = 2.35, ROPE = '#e8d5a8', X = [-0.35, 0.95];   // the deck's height; the middle of the house on it
 
-  function oldMaple() {
-    var b = C(), few = lite(), leaf = '#ff7a45';
+  function oldMaple(bloom) {   // bloom: the house is made over, every piece of it
+    var b = C(), few = lite(), leaf = bloom ? '#ffa9cf' : '#ff7a45';
     b.trunk(0.62, 4.7, { c: '#7d4a2b', seg: few ? 8 : 14, seed: 11, flare: 0.95, lobes: 5, root: 8, taper: 0.62, wob: 0.08 });
     // the limbs: one low and long to the west (the swing hangs from it), others up into the leaves
     b.tube([[-0.2, 3.0, 0, 0.26], [-1.5, 3.7, 0.15, 0.19], [-2.7, 3.95, 0.35, 0.15], [-3.7, 4.0, 0.5, 0.09]], few ? 5 : 8, { c: '#7d4a2b' }).tube([[0.1, 3.6, -0.1, 0.24], [0.9, 4.7, -0.6, 0.16], [1.3, 5.4, -0.8, 0.1]], few ? 5 : 7, { c: '#7d4a2b' }).tube([[-0.1, 3.9, -0.1, 0.24], [-0.9, 4.9, -0.7, 0.16], [-1.4, 5.5, -0.9, 0.1]], few ? 5 : 7, { c: '#7d4a2b' });
     if (!few) b.ball(0.16, 0.24, 0.08, { x: 0.12, y: 1.25, z: 0.6, seg: 9, rows: 6, c: '#4a2a18' });
     var B = [[0, 5.7, -1.1, 1.35], [-1.35, 5.45, -1.0, 1.05, '#ffb13b'], [1.35, 5.5, -1.05, 1.05, '#ff5d8f'], [0.1, 6.5, -1.3, 0.95, '#ffb13b'], [-3.75, 4.3, 0.35, 0.72], [-2.6, 4.75, -0.35, 0.78, '#ff5d8f']];
-    b.crown(few ? B.slice(0, 5) : B, { c: leaf, seed: 21, det: few ? 1 : 2, knobs: 11, bump: 0.17, leaves: few ? 24 : 150, leaf: 0.27, lc: ['#ffb13b', '#ff8fb4', '#ffd23f'] });
+    if (bloom) B.forEach(function (q, i) { q[4] = ['#ffa9cf', '#ffd0e4', '#ff8fc0', '#fff0f6', '#ffa9cf', '#ffd0e4'][i]; });
+    b.crown(few ? B.slice(0, 5) : B, { c: leaf, seed: 21, det: few ? 1 : 2, knobs: 11, bump: 0.17, leaves: few ? 24 : 150, leaf: 0.27, lc: bloom ? ['#ffffff', '#ff7fb6', '#ffe58a'] : ['#ffb13b', '#ff8fb4', '#ffd23f'] });
     var g = new THREE.Group(); g.add(b.mesh()); return g;
   }
 
@@ -135,12 +136,28 @@
     }
   };
 
-  // the pieces list[from..to) drawn together: { g, move(t) }
-  function build(list, from, to) {
-    var b = C(), gl = C(), g = new THREE.Group(), mvs = [], i;
-    for (i = from; i < to; i++) DRAW[Q.parts[i][0]](b, D.SPECIES[list[i]].plank, gl, function (s, x, y, z, fn, kind) { var m = s.mesh({ kind: kind }); m.position.set(x, y, z); g.add(m); mvs.push([m, fn]); });
+  // the lanterns, one for each piece made over, in the color it was given: on strings from two poles on the deck to each other, up into the
+  // tree and over to the long limb. list: what those pieces are made of
+  var LINES = [[[-2.2, F + 2.15, 2.9], [2.2, F + 2.15, 2.9], 0.32, 6], [[0.05, 6.35, 0.05], [-2.2, F + 2.15, 2.9], 0.3, 6], [[0.35, 6.35, 0.05], [2.2, F + 2.15, 2.9], 0.3, 6], [[-3.65, 4.0, 0.5], [-2.2, F + 2.15, 2.9], 0.22, 4]];
+  function lanterns(list) {
+    var b = C(), gl = C(), g = new THREE.Group(), i = 0; if (!list.length) return g;
+    [-2.2, 2.2].forEach(function (x) { b.cyl(0.055, 2.25, 7, { x: x, y: F + 1.1, z: 2.9, r: 0, c: '#8a5a35' }).ball(0.1, 0.1, 0.1, { x: x, y: F + 2.25, z: 2.9, seg: 8, rows: 6, c: '#ffd23f' }); });
+    LINES.forEach(function (q) {
+      if (i >= list.length) return; rope(b, q[0], q[1], q[2], 0.018, '#fff3d6');
+      for (var j = 0; j < q[3] && i < list.length; j++, i++) {
+        var u = (j + 0.5) / q[3], x = q[0][0] + (q[1][0] - q[0][0]) * u, y = q[0][1] + (q[1][1] - q[0][1]) * u - q[2] * 4 * u * (1 - u), z = q[0][2] + (q[1][2] - q[0][2]) * u;
+        b.cyl(0.09, 0.07, 8, { x: x, y: y - 0.06, z: z, r: 0, c: '#ffd23f' }).cyl(0.08, 0.06, 8, { x: x, y: y - 0.55, z: z, r: 0, c: '#ffd23f' }); gl.ball(0.21, 0.24, 0.21, { x: x, y: y - 0.3, z: z, seg: lite() ? 7 : 10, rows: lite() ? 5 : 8, c: D.SPECIES[list[i]].plank });
+      }
+    });
+    g.add(b.mesh()); g.add(gl.mesh({ kind: 'basic' })); return g;
+  }
+
+  // the pieces `which` drawn together, list: what each piece is made of: { g, move(t) }
+  function build(list, which) {
+    var b = C(), gl = C(), g = new THREE.Group(), mvs = [];
+    which.forEach(function (i) { DRAW[Q.parts[i][0]](b, D.SPECIES[list[i]].plank, gl, function (s, x, y, z, fn, kind) { var m = s.mesh({ kind: kind }); m.position.set(x, y, z); g.add(m); mvs.push([m, fn]); }); });
     if (b.i.length) g.add(b.mesh()); if (gl.i.length) g.add(gl.mesh({ kind: 'basic' }));
     return { g: g, move: function (t) { for (var j = 0; j < mvs.length; j++) mvs[j][1](mvs[j][0], t); } };
   }
-  M.oldMaple = oldMaple; M.house = build;
+  M.oldMaple = oldMaple; M.house = build; M.lanterns = lanterns;
 })();

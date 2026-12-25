@@ -31,6 +31,25 @@ Horse
 Ant
 Tiger
 Crab
+Toad
+Ferret
+Lion
+--- 30
+Weasel
+Penguin
+Pufferfish
+Gorilla
+Chimpanzee
+Fox
+Goat
+Hippo
+Rhino
+Seal
+Blue whale
+Grasshopper
+Bird
+Raccoon
+Shrimp
 
 [gem]
 Sea cucumber
@@ -59,7 +78,7 @@ Bombardier beetle
 Horned lizard|horny toad|horned toad
 Short-horned lizard
 Spitting spider
-Spittlebug|froghopper
+Spittlebug|froghopper|spit bug
 Sharpshooter
 Glassy-winged sharpshooter
 Leafhopper
@@ -89,7 +108,7 @@ Whip scorpion
 Fire salamander
 Cane toad
 Common toad
-Spiny-tailed gecko
+Spiny-tailed gecko|gecko
 Hognose snake
 Garter snake
 Grass snake
@@ -157,8 +176,8 @@ Harbor porpoise
 Baboon
 Macaque
 Triggerfish
-Pufferfish
-Sea anemone
+Pufferfish|blowfish
+Sea anemone|anemone
 Salp
 Dragonfly nymph
 Dragonfly larva
@@ -254,3 +273,70 @@ Hippopotamus
 Hoopoe nestling
 Wild camel
 Dromedary camel
+Sea slug
+Shrimp
+Piddock
+Leaf-footed bug
+Human|baby|person|people
+Chimpanzee|chimp
+Leopard|panther
+Cat|house cat|kat
+Binturong|bearcat
+Camel|kamel
+Snake|snak|spitting snake
+Squid|sqid|skwid
+Whale|wale
+Elephant|elefent
+Dog|dawg
+Monkey|monkie
+Horse|hors
+Tiger|tigr
+Crab|krab
+Llama|llma
+Frog|forg
+Skunk|skunck
+
+[drop]
+long nosed horned frog
+mindanao horned frog
+little horned toad
+mangshan horned toad
+zhangs horned toad
+huangshan horned toad
+short legged horned toad
+convex tailed horned toad
+kuatun horned toad
+spiny fingered horned toad
+omei horned toad
+wushan horned toad
+great piebald horned toad
+boettgers horned toad
+shaping horned toad
+wawu horned toad
+rough skinned horned toad
+nankiang horned toad
+wuliangshan horned toad
+jingdong horned toad
+chishui horned toad
+common horned frogs
+dragonfish
+tailless whipscorpions
+tail less whip scorpion
+land lobster
+indian stick insect
+golden eyed stick insect
+smooth stick insect
+ridleys stick insect
+kauri forest stick insect
+scotts stick insect
+pygmy stick insect
+ridgebacked stick insect
+alluauds stick insect
+gardiners stick insect
+seychelles stick insect
+prickly stick insect
+wallaces stick insect
+horrid stick insect
+rough nosed horned lizard
+rhino horned lizard
+dumbo octopus

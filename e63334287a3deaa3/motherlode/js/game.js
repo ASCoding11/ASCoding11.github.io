@@ -319,7 +319,7 @@
         var cj = core.jobs.wants('crystal'); floatText(CRYS - 70, e.i * ROW + 60, cj ? core.jobs.count(cj) : L('Finished'), '#c8fbff', 30);
         break;
       // a gold vein (js/vein.js): a new one, a tap on it, wide open
-      case 'veinNew': AU.play('power'); toast(L('Shaft {n} hit gold!', { n: e.i + 1 }), !veinSaid++ ? L('Tap the gold to crack it open. The bright spot counts three times.') : L('Crack it open: it pays {n} minutes of income.', { n: D.VEIN.sec / 60 }), 'gold'); break;
+      case 'veinNew': AU.play('power'); toast(L('Shaft {n} hit gold!', { n: e.i + 1 }), !veinSaid++ ? L('Tap the gold to crack it open. The bright spot counts three times.') : L('Crack it open: it pays {n} minutes of income.', { n: core.veinSec() / 60 }), 'gold'); break;
       case 'veinHit':
         if (e.m !== m) return;
         var vv = V('vein'), vp = VEIN[vv.spot || 0]; vv.hit = 1; vv.run = e.on ? Math.min(12, (vv.run || 0) + 1) : 0;
@@ -1460,7 +1460,7 @@
       '<p class="note" style="margin:0 0 10px">' + esc(L('You have {n} of {m}. The first 32 add 2% to all your income each, for good: +{p}% now. The others pay 10 minutes of income, once.', { n: core.trophiesAll(), m: D.TROPHIES.length, p: core.trophies() * 2 })) + '</p>' +
       // the next ones first, the nearest on top, with how far you are; then the ones you have
       '<div class="grid">' + D.TROPHIES.map(function (t) { var n = core.count(t.kind) / t.n; return { t: t, k: S().troph[t.id] ? -1 : t.kind === 'earn' ? n / 1e3 : Math.min(1, n) }; }).sort(function (a, b) { return b.k - a.k; }).map(function (x) {
-        var t = x.t, got = !!S().troph[t.id], at = got || t.kind === 'earn' || t.n < 2 ? '' : ' <b class="tn">' + Math.floor(core.count(t.kind)) + '/' + t.n + '</b>';
+        var t = x.t, got = !!S().troph[t.id], at = got || t.kind === 'earn' || t.n < 2 ? '' : ' <b class="tn">' + (t.n < 1e5 ? Math.floor(core.count(t.kind)) + '/' + t.n : T.fmt(core.count(t.kind)) + '/' + T.fmt(t.n)) + '</b>';
         return '<div class="card troph' + (got ? ' got' : '') + '"><div class="ti">' + (got ? '🏆' : '🔒') + '</div><div><b>' + esc(L(t.name)) + '</b><br>' + esc(L(t.text)) + at + '</div></div>';
       }).join('') + '</div>';
     openModal(L('Trophies'), html);
@@ -1499,6 +1499,7 @@
     shine: ['✨', 'Brighter Stars', function (l) { return L('Every Star is worth +{p}% income.', { p: Math.round((D.STAR.bonus + D.POWERS.shine.add * l) * 100) }); }, function (l) { return '+' + Math.round((D.STAR.bonus + D.POWERS.shine.add * l) * 100) + '%'; }],
     gear: ['⚙️', 'Greased Gear', function (l) { return L('The lift and the minecart move {p}% faster.', { p: Math.round(D.POWERS.gear.add * l * 100) }); }, function (l) { return Math.round(D.POWERS.gear.add * l * 100) + '%'; }],
     arm: ['💪', 'Strong Arm', function (l) { return L('Every tap pays at least {p}% of what you earn in a second.', { p: Math.round(core.handShare(l) * 100) }); }, function (l) { return Math.round(core.handShare(l) * 100) + '%'; }],
+    vein: ['⛏️', 'Rich Veins', function (l) { return L('A gold vein pays {n} minutes of income.', { n: core.veinSec(l) / 60 }); }, function (l) { return core.veinSec(l) / 60 + ' min'; }],
     deal: ['🏷️', 'Haggler', function (l) { return L('New shafts and new mines cost {p}% less.', { p: Math.round(D.POWERS.deal.off * l * 100) }); }, function (l) { return Math.round(D.POWERS.deal.off * l * 100) + '%'; }],
     night: ['🌙', 'Night Shift', function (l) { var h = D.POWERS.night.hours * l; return h === 1 ? L('Away earnings count 1 more hour.') : L('Away earnings count {h} more hours.', { h: h }); }, function (l) { return '+' + D.POWERS.night.hours * l + ' h'; }]
   };
@@ -1546,11 +1547,12 @@
     return '<div class="shead"><div class="big">⭐ ' + T.fmt(now) + '</div><div class="smul">' + esc(L('All income')) + ' <b>x' + multTx(core.starMult()) + '</b></div></div>' +
       '<p class="note ctr" style="margin-top:6px">' + esc(L('Every Star is +{p}% income, for good. Stars come from everything your mines have ever earned, so each run has to go further than the last.', { p: Math.round(core.starVal() * 100) })) + '</p>' + cash +
       '<h3 class="ch">' + esc(L('Star Powers')) + '<em>' + esc(L('⭐ {n} to spend', { n: T.fmt(left) })) + '</em></h3>' +
-      '<div class="pgrid">' + D.POWER_ORDER.map(function (id) { return powerCard(id); }).join('') + '</div>' +
+      '<div class="pgrid">' + powIds.map(function (id) { return powerCard(id); }).join('') + '</div>' +
       '<p class="note">' + esc(L('Powers are kept for good. Spending Stars on them never lowers your income.')) + '</p>';
   }
   var starAsk = false, askAt = 0;                         // the card, or the question before cashing in
-  function openStars() { starAsk = false; openModal(L('Stars'), starsHtml(), false, starsHtml); starsOn = true; }
+  var powIds = D.POWER_ORDER;                             // what you can still buy first, as it was when the card opened: nothing moves while you buy
+  function openStars() { starAsk = false; powIds = [true, false].reduce(function (a, more) { return a.concat(D.POWER_ORDER.filter(function (id) { return !!core.powerCost(id) === more; })); }, []); openModal(L('Stars'), starsHtml(), false, starsHtml); starsOn = true; }
   function askStars(on) { starAsk = on; askAt = Date.now(); AU.play('click'); refreshCard(2); mbody.scrollTop = 0; q(on ? '#starNo' : '#starGo').focus({ preventScroll: true }); }
   mbody.addEventListener('click', function (e) {
     if (!starsOn) return;

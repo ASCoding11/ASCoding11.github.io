@@ -76,6 +76,9 @@ fencing
 rugby league
 rugby union
 touch football
+track
+horse racing
+kickball
 
 [lure]
 underwater hockey
@@ -799,3 +802,27 @@ dive
 hurley
 wakeboard
 walking soccer
+track
+horse racing
+horse riding
+polo
+kickball
+disc golf
+archery
+Shooting
+clay pigeon shooting
+hunting
+skiing
+snowboarding
+mma
+beach volleyball
+capture the flag
+croquet
+bocce
+mini golf
+speed skating
+roller derby
+boat racing
+cheese rolling
+motogp
+nascar

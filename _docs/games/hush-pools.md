@@ -162,7 +162,10 @@ browser shows the page again (Back and Forward), which then counts as out of tou
 **Saved in this browser** (localStorage, all `hushpools:`): `name`, `set` (settings: sensitivity, field of view,
 volumes, gentler scare, invert, graphics, dev lag, and `tips`, the tips already shown), `save` (coins, upgrade
 levels, items owned (at most 3 of each), Normal and Hard escapes, best time), `last` (the room of a run in progress,
-for Rejoin). Items you take into a run leave the shelf and whatever you didn't use comes back after it.
+for Rejoin). Items you take into a run leave the shelf and whatever you didn't use comes back after it. The host is
+another player's page, so your own page keeps count too: it counts your throws (`packLeft`: the host can give a refused
+throw back, but not take more than you used), and it banks no more coins than a run pays, and online no more than one
+whole Hard run for each minute in the room (`coinsDue`).
 
 **Coins** (no real money anywhere): 10 a room cleared and 50 for the escape, times the difficulty's factor; the
 lobby's Equipment stall sells bottles 15, toys 25, flares 30 and ropes 25, and the Upgrades stall has six upgrades

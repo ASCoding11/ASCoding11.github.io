@@ -82,12 +82,17 @@ SW.surfaces = function* (renderer, low) {
   const s = new T.Scene(), c = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1), q = new T.Mesh(new T.PlaneGeometry(2, 2)); s.add(q);
   const mk = (frag, o) => new T.ShaderMaterial(Object.assign({ vertexShader: VS, fragmentShader: frag, depthTest: false, depthWrite: false }, o));
   const lean = mk(LEAN, { uniforms: { tH: { value: hr.texture }, uN: { value: n } } }), copy = mk(COPY, { uniforms: { tH: { value: null } } });
+  // All the programs go to the driver first: it prepares them while the canvases are painted. The canvases are painted in their
+  // own order (they share one run of chance numbers), and the spare pictures at the end stay empty until a look paints them.
+  const ask = []; q.material = lean; ask.push(SW.compile(renderer, s, c, rt)); q.material = copy; ask.push(SW.compile(renderer, s, c, rt)); yield;
+  const make = []; for (let k = 0; k < ART; k++) { make.push(q.material = mk(MAKE, { defines: { LN: k } })); ask.push(SW.compile(renderer, s, c, hr)); yield; }
+  for (let k = ART; k < NL; k++) { if (!SW.art[k]) continue; const cv = document.createElement('canvas'); cv.width = cv.height = n; const g = cv.getContext('2d', { willReadFrequently: true }); g.scale(n / 512, n / 512); SW.art[k](g); make[k] = cv; yield; }
+  yield* SW.until(...ask);
   for (let k = 0; k < NL; k++) {
-    let done = null; const old = renderer.getRenderTarget(), tone = renderer.toneMapping; renderer.toneMapping = T.NoToneMapping;
-    if (k < ART) { q.material = done = mk(MAKE, { defines: { LN: k } }); renderer.setRenderTarget(hr); renderer.render(s, c); q.material = lean; }
-    else { const cv = document.createElement('canvas'); cv.width = cv.height = n; const g = cv.getContext('2d'); g.scale(n / 512, n / 512); (SW.art[k] || (() => {}))(g); done = new T.CanvasTexture(cv); done.generateMipmaps = false; done.minFilter = T.LinearFilter; copy.uniforms.tH.value = done; q.material = copy; }
-    if (k === NL - 1) t.generateMipmaps = true;   // the smaller copies are made once, after the last picture
-    renderer.setRenderTarget(rt, k); renderer.render(s, c); done.dispose(); renderer.setRenderTarget(old); renderer.toneMapping = tone; yield;
+    if (!make[k]) continue; const old = renderer.getRenderTarget(), tone = renderer.toneMapping; renderer.toneMapping = T.NoToneMapping; let m = make[k]; make[k] = null;
+    if (k < ART) { q.material = m; renderer.setRenderTarget(hr); renderer.render(s, c); q.material = lean; } else { m = new T.CanvasTexture(m); m.generateMipmaps = false; m.minFilter = T.LinearFilter; copy.uniforms.tH.value = m; q.material = copy; }
+    if (!make.some((x) => x)) t.generateMipmaps = true;   // the smaller copies are made once, after the last picture
+    renderer.setRenderTarget(rt, k); renderer.render(s, c); m.dispose(); renderer.setRenderTarget(old); renderer.toneMapping = tone; yield* SW.until(SW.sent(renderer)); yield;
   }
   hr.dispose(); lean.dispose(); copy.dispose(); q.geometry.dispose();
   U.tS.value = t; U.uFine.value = low ? 0 : 1;
@@ -135,6 +140,7 @@ SW.mat = function (o) {
     Object.assign(sh.uniforms, U);
     sh.vertexShader = sh.vertexShader.replace('#include <common>', PV).replace('#include <project_vertex>', '#include <project_vertex>\nvM=aM;vUvS=uv;\n#ifdef USE_INSTANCING\nvWs=(modelMatrix*instanceMatrix*vec4(transformed,1.0)).xyz;vWn=mat3(modelMatrix)*mat3(instanceMatrix)*objectNormal;\n#else\nvWs=(modelMatrix*vec4(transformed,1.0)).xyz;vWn=mat3(modelMatrix)*objectNormal;\n#endif');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', PF).replace('#include <color_fragment>', COL)
+      .replace('#include <lights_fragment_begin>', '#undef RE_Direct\n#define RE_Direct(l,p,n,v,c,m,r) if(l.visible&&dot(n,l.direction)>0.0)RE_Direct_Physical(l,p,n,v,c,m,r)\n#include <lights_fragment_begin>')   // a lamp that doesn't reach a dot, or is behind it, adds nothing: left out
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=clamp(ro_,0.06,1.0);').replace('#include <metalnessmap_fragment>', 'float metalnessFactor=me_;')
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nif(uFine>0.5){vec2 nn=(s_.rg-0.5)*(La<0.5||(La>14.5&&fa_<0.5)?0.9:La>3.5&&La<5.5?1.2:1.9);normal=lean(normal,-vViewPosition,vUvS,nn);}')
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance+=c_*vM.z*4.0;');

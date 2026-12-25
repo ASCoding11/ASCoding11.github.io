@@ -459,6 +459,13 @@ munchies|munchies snack mix
 crunch 'n munch|crunch munch|crunch and munch
 Honey Butter Chips|honey butter chip|haitai honey butter chip
 Pom-Bear|pom bears|pombear
+lay's|layes|leys
+pringles|pringals
+cheetos|sheetos
+ruffles|rufels
+fritos|freetos
+ritz|rits|ritts|writz
+utz|uttz|uts
 
 [drop]
 twinkie

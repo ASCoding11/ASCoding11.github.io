@@ -278,3 +278,7 @@ Cat hair|cat fur
 Wire|cable
 Cloth|clothes
 Cotton|cotton plant|cotton from trees
+Hair|hare
+Dirt|durt
+Cotton|coton
+Bark|barck

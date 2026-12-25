@@ -130,13 +130,28 @@ Bow Road|bow
 Hampstead|hampsted
 Bank|bank monument|bank and monument
 Waterloo|waterloo station
-Embankment
+Embankment|imbankment
 Euston Square
 Shepherd's Bush|sheperds bush|shepards bush
 Highgate
 North Greenwich|greenwich|the o2|o2
 Clapham Common|clapham
 Tooting Broadway|tooting
+King's Cross|kings crossing
+Baker Street|baker
+Piccadilly Circus|picadilly circle
+Paddington|padinton
+Oxford Circus|oxford
+Victoria|victoria station
+Euston|euston station|uston
+Notting Hill Gate|noting hill
+Charing Cross|charing x
+Bank|bank station
+Hyde Park Corner|hyde park station|hyde corner
+South Kensington|s kensington|kensinton
+Wimbledon|wimbledon station
+Knightsbridge|nightsbridge
+Canary Wharf|canary
 
 [drop]
 Charing Cross|embankment

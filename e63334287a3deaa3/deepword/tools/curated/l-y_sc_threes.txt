@@ -525,3 +525,9 @@ atom parts|atom|proton neutron electron
 triangle sides|sides|corners
 three-ring binder|ring binder|binder
 three-toed sloth|sloth
+tricycle|trycicle
+traffic light|traffic lite
+Neapolitan ice cream|napoleon ice cream
+medals|meddles|metals
+Rice Krispies elves|rice crispy elves
+branches of government|branches of the goverment

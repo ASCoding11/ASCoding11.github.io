@@ -135,3 +135,37 @@ test('Boxed: the host\'s game record is read as numbers, and a normal one is unc
 test('Boxed and Trivium: an answer\'s time only counts when the server set it', () => {
   for (const f of ['/boxed/index.html', 'trivium/index.html']) assert.match(line(f, 'const ta = '), /a\.t && a\.t\.toMillis \? ms\(a\.t\) : 0;/);
 });
+
+test('Dark Splash: the host can not hand out coins or lose the items you packed', () => {
+  const f = 'hush-pools/index.html', clock = { t: 0 }; let me = null;
+  const G = { V: { df: 1 }, W: { rooms: Array(9) }, online: true, inAt: 0, paid: 0, banked: { n: 0 }, packed: null };
+  const P = new Function('G', 'clamp', 'performance', 'myRec', 'const TUNING = { coinsRoom: 10, coinsEscape: 50 }, DIFFS = [{ coin: .5 }, { coin: 1 }, { coin: 1.6 }];' + ['const roomCoins =', 'const escapeCoins =', 'const runCoins =', 'const packFor ='].map(w => line(f, w)).join('\n') + fn(f, 'function packLeft(') + fn(f, 'function coinsDue(') + ';return{packFor,packLeft,coinsDue}')(G, clamp, { now: () => clock.t }, () => me);
+  // a real run: ten a hall as they come, then the way out; the same number twice pays once
+  let got = 0; for (const c of [10, 20, 20, 80, 140]) got += P.coinsDue(c); assert.equal(got, 140);
+  assert.equal(P.coinsDue(100000), 0);
+  // run after run in the same minute: one whole Hard run at most, and what is over waits for the next minute
+  for (let i = 0; i < 50; i++) { G.banked = { n: 0 }; got += P.coinsDue(100000); } assert.equal(got, 224);
+  clock.t = 60000; got += P.coinsDue(140); assert.ok(got > 224 && got <= 448);
+  // Hard, then Easy: paid in full
+  Object.assign(G, { V: { df: 2 }, paid: 0, banked: { n: 0 } }); assert.equal(P.coinsDue(224), 224); G.V = { df: 0 }; G.banked = { n: 0 }; assert.equal(P.coinsDue(70), 70);
+  // on your own there is no clock
+  Object.assign(G, { online: false, inAt: 60000, V: { df: 1 } }); for (let i = 0; i < 3; i++) { G.banked = { n: 0 }; assert.equal(P.coinsDue(140), 140); }
+
+  G.packed = P.packFor(7, [6, 3, 2, 1, 0]); const left = inv => { me = inv && { inv }; return P.packLeft().slice(1); };
+  assert.deepEqual(left([6, 3, 2, 1, 0]), [3, 2, 1, 0]); assert.deepEqual(left([0, 0, 0, 0, 0]), [3, 2, 1, 0]); assert.deepEqual(left(null), [3, 2, 1, 0]);
+  G.packed.used[1] = 2; assert.deepEqual(left([6, 1, 2, 1, 0]), [1, 2, 1, 0]); assert.deepEqual(left([6, 2, 2, 1, 0]), [2, 2, 1, 0]);   // one of the two throws was refused
+  assert.deepEqual(left([6, 999, 999, 999, 999]), [3, 2, 1, 0]); G.packed.used[3] = 5; assert.deepEqual(left([0, 0, 0, 0, 0]), [1, 2, 0, 0]);
+});
+
+test('Sketchy: a word another player sends goes through the filter before anyone sees it', () => {
+  const f = 'sketchy/index.html', s = src(f), a = s.indexOf('const Censor=(function(){'), censor = s.slice(a, s.indexOf('\n})();', a) + 6), rude = 'fuvg'.replace(/./g, c => String.fromCharCode((c.charCodeAt(0) - 84) % 26 + 97));
+  const G = { room: 'sk-a' }, Net = { uid: 'me', nodes: new Map() };
+  const P = new Function('G', 'Net', censor + ';' + ['function obf(', 'function deobf(', 'function turnWord('].map(h => fn(f, h)).join(';') + ';' + line(f, 'const sentWord=') + line(f, 'const pickOf=') + ';return{obf,pickOf,turnWord,Censor}')(G, Net);
+  const rs = { ph: 'draw', dr: 'bo', tn: 4, aw: '', wr: '' }, sends = (w, tn = 4) => Net.nodes.set('bo', { wp: tn + '|' + P.obf(w, tn) });
+  for (const w of ['zebra', 'ice cream', 'crème brûlée', 't-rex']) { sends(w); assert.equal(P.turnWord(rs), w); assert.ok(P.pickOf(Net.nodes.get('bo'), 4)); }
+  sends(rude); G.wordMemo = null; assert.equal(P.turnWord(rs), ''); assert.equal(P.pickOf(Net.nodes.get('bo'), 4), '');   // so the host picks one for them
+  assert.equal(P.turnWord({ ...rs, aw: P.obf('zebra', 4) }), 'zebra'); assert.equal(P.turnWord({ ...rs, aw: P.obf(rude, 4) }), '');
+  sends('zebra', 3); assert.equal(P.turnWord(rs), '');   // last turn's word
+  assert.match(s, /wr:Censor\.clean\(/); assert.match(s, /:!!pickOf\(n,rs\.tn\);/);
+  const topics = new Function('window', src('sketchy/words.js') + ';return window.SKETCHY_TOPICS')({}), all = topics.flatMap(t => t.w); assert.ok(all.length > 500); assert.deepEqual(all.filter(w => P.Censor.bad(w)), []);
+});

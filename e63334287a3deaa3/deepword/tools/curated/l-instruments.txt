@@ -149,8 +149,6 @@ handpan
 jaw harp
 singing bowl
 
-[deep]
-
 [add]
 # plural spellings that belong to the singular answer
 jingle bell|jingle bells
@@ -412,7 +410,7 @@ Prepared piano
 Tack piano|saloon piano
 Dulcitone
 # ---- wind: woodwinds
-Baritone|baritone horn|baritone bugle
+Baritone|baritone horn|baritone bugle|baritoan
 Alto horn|tenor horn|e flat horn|althorn|peck horn
 Wagner tuba|wagner horn
 Cimbasso
@@ -500,7 +498,7 @@ Otamatone|otomatone
 Kaossilator|kaoss pad
 Sampler|mpc|akai mpc|sample pad|launchpad|drum pad|pad controller
 Vocoder|talk box|talkbox
-Electronic drums|electric drums|electronic drum kit|e drums|electric drum kit|v drums|roland v drums|drum pads
+Electronic drums|electric drums|electronic drum kit|e drums|electric drum kit|v drums|roland v drums|drum pads|electric drum
 Laser harp
 Synthesizer guitar|guitar synth|synthaxe
 Seaboard|roli seaboard|continuum fingerboard|haken continuum
@@ -544,7 +542,7 @@ Thunder drum|spring drum|thunder tube
 Steel tongue drum|tongue drum|tank drum|hank drum|hapi drum
 Rototoms|roto toms|rototom
 Octoban|octobans|tube toms
-Bucket drum|bucket drums|bucket drumming|trash can drums|junk percussion
+Bucket drum|bucket drums|bucket drumming|trash can drums|junk percussion|buckets|bucket
 Tabla tarang
 # ---- percussion: tuned bars, bells and gongs
 Balafon|bala|balaphone|african xylophone
@@ -1378,6 +1376,16 @@ Bamboo shaker
 Alto steel drum
 Bass steel drum
 Electric tabla
+bass drum|big drum
+acoustic guitar|acoustic
+electric guitar|elec guitar|electric
+Blown bottle|beer bottle|blowing on a bottle
+bells|bell instrument
+oboe|obeo
+bugle|bugl|bugal
+English horn|inglish horn
+erhu|ehru|eruh
+bouzouki|bazouki
 [drop]
 # Words for kinds of instrument, gear, sounds and stray things the data picked up: not an instrument.
 phonograph

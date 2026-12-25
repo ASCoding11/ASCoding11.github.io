@@ -134,11 +134,19 @@ at the top, so you always see your character.
     your load goes (`houseNo`); while you stand at a pile the piece needs, the carriers leave it to you (`kept` in
     `core.js`).
   - One piece on the day the hills first open (three for a player who has already had a new camp), then three more
-    every calendar day until 13 have come, two a day until 19 and one a day for the last three (`D.HOUSE.day`), so
-    there is something to build for about ten days. They wait and add up; there is no streak and no countdown, and a
+    every calendar day until 13 have come, two a day until 19 and one a day from then on (`D.HOUSE.day`), so the
+    house itself takes about ten days. They wait and add up; there is no streak and no countdown, and a
     clock turned back gives nothing.
   - Each piece is +1% on every sale for good and stays up in every new camp. With the zip line up, stand at the foot
     of the ladder to ride from the lookout to the sawmill.
+  - **Made over** (`D.HOUSE.over`, since December 2026). When the 22nd piece is up the whole house is made anew, one
+    piece a day in the same order, which is something to do until about day 33. Each is done by the job of the piece
+    `shift` further on, so it is never the job it was the first time, and in the wood or the paint it is given now. It
+    adds 2% on every sale for good, pays ten minutes of income at once (`core.grant`, why `house`) and hangs a lantern
+    of its color on strings in the tree (`M.lanterns`); after the last one the old maple is in bloom
+    (`M.oldMaple(true)`). `th.n` and `th.w` simply count on past 22 to 44, so a save with a finished house goes on
+    from there, one piece on its next day; `core.house.look()` is what each piece is made of now, `over()` how many are
+    made over, `first` is 22 and `all` 44.
   - Helpers and time away never add to it. Events: `plank` (one thing brought, `k` its kind), `dip` (a paint
     chosen), `tap`, `nail` (a nail in or a dab done), `house` (a piece done), `houseNo`, `houseNew`, `houseDay`,
     `climb`, `zip`, `zipEnd`. New pieces only go at the end of `D.HOUSE.parts`, each with a job unlike the one
@@ -153,7 +161,12 @@ at the top, so you always see your character.
   counts) and comes back with a present and the next wish.
   - **Not a chore, on purpose.** No day limit, no streak, no countdown on the wish, nothing lost by leaving it: it
     waits for days. It has no pop-up, only the second line of the goal box, a sign at the landing and an arrow (⛵,
-    🎁) while the line is about it. After the last present it is done.
+    🎁) while the line is about it.
+  - **After the last present it trades** (`D.BOAT.more`, since December 2026), from the next day on: the same wishes,
+    now for a chest worth four minutes of income (`core.grant`, why `chest`), and the shop's flag goes up the mast at
+    the landing (`M.mast`). All eight flags are +2% on every sale for good and a golden ring on the mast, then the
+    next eight begin; there is no last one. `boat.n` counts on past 24 and `boat.m` is 1 once it trades, so a save
+    with all its presents gets a new wish the next time it loads. Events: `boatMore`, `chest`.
   - A wish is sized to one to three minutes of the player's own axe, stack and boots (`size`), never more logs than
     three fellings of the standing trees of that wood. In a new camp the boat waits until the hills are open again,
     and a wish that is too big by then shrinks together with what is on board, so it is never full by itself.

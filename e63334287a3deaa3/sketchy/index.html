@@ -415,6 +415,9 @@ const TOPICS=window.SKETCHY_TOPICS||[];
 const TOPIC_KEYS=new Set(TOPICS.map(t=>t.k));
 // What a guess and a word are compared as: lower case, no accents, letters and digits only ("T-Rex!" -> "trex").
 function normW(s){return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'')}
+// A word that came from another player: the room's own words have all passed the filter, so one that wouldn't is not used.
+const sentWord=(code,tn)=>{const w=deobf(code,tn);return w&&!Censor.bad(w)?w:''};
+const pickOf=(n,tn)=>{const i=n&&n.wp?n.wp.indexOf('|'):-1;return i>0&&+n.wp.slice(0,i)===tn?sentWord(n.wp.slice(i+1),tn):''};
 function parseCustom(text){
   const out=[],seen=new Set();
   for(let w of String(text||'').split(/[,\n]/)){
@@ -864,7 +867,7 @@ function cleanRS(o){
   const nmap=(m,a,b)=>{const r={};if(isObj(m))for(const k in m)if(isId(k)&&finN(m[k]))r[k]=clamp(Math.round(m[k]),a,b);return r};
   const num=v=>finN(v)?v:0;
   return{id:int(o.id,0,1e12,0),ph,pub:o.pub?1:0,set:cleanSet(o.set),sd:int(o.sd,1,2147483647,1),dk:int(o.dk,0,1e7,0),rn:int(o.rn,0,99,0),tn:int(o.tn,0,1e9,0),
-    dr:isId(o.dr)?o.dr:'',ord:ids(o.ord),oi:int(o.oi,-1,30,0),t0:num(o.t0),ends:num(o.ends),as:num(o.as),aw:str(o.aw,200),wr:str(o.wr,60),
+    dr:isId(o.dr)?o.dr:'',ord:ids(o.ord),oi:int(o.oi,-1,30,0),t0:num(o.t0),ends:num(o.ends),as:num(o.as),aw:str(o.aw,200),wr:Censor.clean(str(o.wr,60)),
     sc:nmap(o.sc,0,1e6),gd:nmap(o.gd,0,3e5),lt:nmap(o.lt,0,1e4),kk:ids(o.kk),msg:int(o.msg,0,9,0),hv:int(o.hv,0,1e6,0)};
 }
 function newLobby(pub){return{id:1,ph:'lobby',pub:pub?1:0,set:Object.assign({},DEF_SET,{tp:[]}),sd:1,dk:0,rn:0,tn:0,dr:'',ord:[],oi:0,t0:0,ends:0,as:0,aw:'',wr:'',sc:{},gd:{},lt:{},kk:[],msg:0,hv:0}}
@@ -920,8 +923,8 @@ function turnWord(rs){
   if(rs.ph==='reveal'&&rs.wr)return rs.wr;
   if(rs.dr===Net.uid&&G.myWord&&G.myWord.tn===rs.tn)return G.myWord.w;
   const n=Net.nodes.get(rs.dr);
-  if(n&&n.wp){const i=n.wp.indexOf('|');if(+n.wp.slice(0,i)===rs.tn){const w=deobf(n.wp.slice(i+1),rs.tn);if(w){G.wordMemo={tn:rs.tn,w};return w}}}
-  if(rs.aw)return deobf(rs.aw,rs.tn);
+  const w=pickOf(n,rs.tn);if(w){G.wordMemo={tn:rs.tn,w};return w}
+  if(rs.aw)return sentWord(rs.aw,rs.tn);
   // the artist has gone (their node with it): the word as it was last read this turn
   return G.wordMemo&&G.wordMemo.tn===rs.tn?G.wordMemo.w:'';
 }
@@ -951,7 +954,7 @@ function hostTick(){
       if(tooFew(rs,live)){toLobby(rs,1);ch=true;break}
       if(artistGone(rs)||now>=rs.ends&&!liveSet.has(rs.dr)){nextTurn(rs,live,now);ch=true;break}
       const n=rs.dr===Net.uid?null:Net.nodes.get(rs.dr);
-      const picked=rs.dr===Net.uid?(G.myWord&&G.myWord.tn===rs.tn):(n&&n.wp&&+n.wp.split('|')[0]===rs.tn);
+      const picked=rs.dr===Net.uid?(G.myWord&&G.myWord.tn===rs.tn):!!pickOf(n,rs.tn);   // a word that isn't fit to show doesn't count: they get one picked for them
       if(picked||now>=rs.ends){
         if(!picked){const c=choicesFor(rs);rs.aw=obf(c[Math.floor(Math.random()*c.length)],rs.tn)}
         rs.ph='draw';rs.t0=now;rs.ends=now+rs.set.t*1000;rs.gd={};rs.hv=0;ch=true;

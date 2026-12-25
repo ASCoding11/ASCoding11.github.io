@@ -201,6 +201,18 @@ Kotzebue|kotzebu|kotzbue
 Unalaska|dutch harbour
 Talkeetna|talkeetnah|talketna
 Eielson Air Force Base|eielson afb
+Juneau|juneoh|junoe
+Nome|nom|knome
+Homer|homer spit
+Kodiak|codiak|codiac
+Valdez|valdies|valdese
+Kenai|keni|kenai peninsula|keenye
+Hoonah|huna|hunah|whoonah
+Cordova|kordova
+Wrangell|rangell|rangel
+Kotzebue|cotzebue
+Prudhoe Bay|prudhoe|prudo bay
+Denali Park|denali national park|denally
 
 [drop]
 eielson afb

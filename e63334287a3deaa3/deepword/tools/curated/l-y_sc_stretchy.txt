@@ -454,6 +454,16 @@ skin|your skin|human skin
 hair|curly hair
 bubble|soap bubble|bubbles
 couch cover|stretch couch cover|sofa cover|slipcover
+elastic|alastic
+leggings|legins
+balloon|bloon
+pants|pance
+socks|soks|sox
+swimsuit|swimsute
+cheese|cheez
+pizza dough|pizza doe
+taffy|taffie|tafy
+muscle|mussel
 
 [drop]
 chain mail armor net

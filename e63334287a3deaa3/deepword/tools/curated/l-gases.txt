@@ -76,6 +76,9 @@ wind
 coal gas
 nerve gas
 poison gas
+Hot air
+Cooking gas
+hydrogen cyanide
 
 [lure]
 # The "funny" and the "clever" answers that every class reaches for: the two gases the body makes, the gas of the
@@ -98,9 +101,6 @@ firedamp
 heliox
 formaldehyde
 phosphine
-
-[deep]
-# Nothing to write: every hand-written answer of weight 3 or more is ranked under [said].
 
 [add]
 Bromodifluoromethane
@@ -289,7 +289,7 @@ Real gas
 Industrial gas
 Specialty gas
 Medical gas
-Refrigerant gas
+Refrigerant gas|refrigerant
 Propellant gas
 Carrier gas
 Calibration gas
@@ -474,7 +474,7 @@ Mains gas
 Bog gas
 Mine gas
 Patio gas
-Cooking gas
+Cooking gas|stove gas
 Petroleum gas
 Refinery off gas
 Renewable natural gas
@@ -575,7 +575,7 @@ Enflurane
 Methoxyflurane
 Diethyl ether vapour|ether vapour
 Chloroform vapour
-Petrol fumes|gasoline vapor
+Petrol fumes|gasoline vapor|gasoline fumes|gas fumes
 Alcohol vapour
 Vog
 Ground level ozone
@@ -778,8 +778,6 @@ Shale oil gas
 Oil field gas
 Pipeline gas
 Fracked gas
-Solar wind
-Stellar wind
 Aerosol propellant
 Cryogenic gas
 Helium 6
@@ -875,6 +873,22 @@ neon|r 720
 nitrogen|r 728
 oxygen|r 732
 argon|r 740
+air|atmosphere
+hydrogen cyanide|cyanide
+helium|he
+carbon monoxide|co
+ozone|o3
+chlorine|cl2
+neon|ne
+argon|ar
+krypton|kr
+xenon|xe
+radon|rn
+methane|natural
+propane|propain
+chlorine|cloreen
+butane|butain
+exhaust|exost
 
 [drop]
 # The same gas twice: each of these is now a spelling of the answer it belongs to (see [add]): oxygen, nitrogen,
@@ -891,5 +905,3 @@ sarin gas
 VX gas
 # A brand of pesticide pellets, not a gas, and no answer for a school game.
 Zyklon B
-
-[show]

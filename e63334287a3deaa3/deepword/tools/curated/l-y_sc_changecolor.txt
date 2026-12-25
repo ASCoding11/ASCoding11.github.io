@@ -399,6 +399,24 @@ grass|dead grass
 mood ring|ring|moodring
 cup|color changing tumbler|starbucks cup|color changing starbucks cup
 transition lenses|glasses|sunglasses|color changing glasses|transition sunglasses
+chameleon|kamelion|camilion
+mood ring|mud ring
+traffic light|traffic lite
+sky|skie|skye
+hair|hiar
+LED lights|led lites
+eyes|eys
+clothes|cloths
+squid|skwid
+light|lite
+ocean|oshun|oshen
+bruise|broose
+tree|tre
+chicken|chikin
+toast|tost
+face|fase
+Hot Wheels color-changing car|hot weels car
+apple|aple
 
 [drop]
 rust|metal

@@ -3,9 +3,11 @@ list: constellations
 # top of tools/curate.js. Prompts that use the list:
 #   259 | Name a constellation
 #   455 | Name a constellation named after an animal   (hand-written filter of 42 names, see l-constellations@455.txt)
-# A closed set: the 88 constellations the astronomers' union recognises. All 88 are here (checked name by name
-# against the official list, December 2026). Ursa Major and Ursa Minor are filed under the names a class says, Big
-# Dipper and Little Dipper. Nothing to add but spellings: the English meaning of each Latin name, and common slips.
+# The 88 constellations the astronomers' union recognises, all here (checked name by name against the official list,
+# December 2026), then constellations of other times and peoples: the ones old star maps drew, the Chinese and Indian
+# ones, and those of Babylon, Egypt, the Incas, the Maori and others. Ursa Major and Ursa Minor are filed under the
+# names a class says, Big Dipper and Little Dipper. Patterns that are only part of a constellation or join several
+# (the Summer Triangle, the Teaspoon, the Keystone) are not constellations: question 259 drops them.
 # Then: node tools/curate.js check constellations
 
 [said]
@@ -84,8 +86,6 @@ telescopium
 sextans
 coma berenices
 canes venatici
-
-[deep]
 
 [add]
 # ---- spellings only: everyday names, the English meaning, common slips
@@ -349,8 +349,7 @@ Sah|sah the egyptian orion
 Chakana|the inca cross
 Tianguan|celestial gate
 Zhinu|vega weaver girl
-[drop]
-
+cancer|kancer
 [show]
 big dipper|Ursa Major (Big Dipper)
 little dipper|Ursa Minor (Little Dipper)

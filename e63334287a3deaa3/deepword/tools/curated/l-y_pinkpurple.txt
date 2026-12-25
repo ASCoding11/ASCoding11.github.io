@@ -31,6 +31,23 @@ Mouse
 Sea anemone
 Sea urchin
 Beetle
+Piglet
+Blobfish
+Hippo
+--- 30
+Pink Panther
+Patrick Star
+Peppa Pig
+Miss Piggy
+Sea slug
+Sea cucumber
+Courage the Cowardly Dog
+Barney
+Cheshire Cat
+Goblin shark
+Pink lobster
+Pink robin
+Elephant hawk moth
 
 [gem]
 Pink fairy armadillo
@@ -53,7 +70,7 @@ Rose-ringed parakeet
 Pink-headed fruit dove
 Rosy bee-eater
 Carmine bee-eater
-Pink-backed pelican
+Pink-backed pelican|pelican
 Lesser flamingo
 Greater flamingo
 Chilean flamingo
@@ -156,8 +173,7 @@ Nudibranch
 Pink jellyfish
 Purple jellyfish|mauve stinger jellyfish
 Moon jellyfish
-Portuguese man o' war
-Pink anemone
+Portuguese man o' war|man o war
 Purple anemone
 Pink-tipped anemone
 Strawberry anemone
@@ -182,7 +198,7 @@ Halloween crab
 Purple land crab
 Purple hermit crab
 Purple pincher crab
-Pink lobster
+Pink lobster|lobster
 Purple lobster
 Pink squat lobster
 Pink conch
@@ -227,7 +243,7 @@ Lyretail anthias
 Squarespot anthias
 Bartlett's anthias
 Purple moray eel
-Purple spotted gudgeon
+Purple spotted gudgeon|purple spotted gudgeon fish
 Purple queen
 Fairy basslet
 Purple fairy wrasse
@@ -282,7 +298,7 @@ Purple tiger moth
 Purple grasshopper
 Pink cicada
 Pink dragonfly
-Purple dragonfly
+Purple dragonfly|dragonfly
 Violet dancer
 Purple beetle
 Purple scarab
@@ -311,14 +327,14 @@ Pink axolotl
 Lavender axolotl
 Pink snake
 Pink-tailed skink
-Purple lizard
+Purple lizard|lizard
 Pink iguana
 Albino corn snake
-Pink corn snake
+Pink corn snake|corn snake
 Lavender ball python
 Pink-bellied side-necked turtle
-Pink elephant
-Hairless rat
+Pink elephant|elephant
+Hairless rat|rat|baby rat
 Newborn mouse|pinky mouse
 Lilac rabbit
 Lilac Netherland dwarf
@@ -332,7 +348,7 @@ Lavender Araucana
 Lavender chicken
 Lavender guinea fowl
 Lavender pigeon
-Lilac French bulldog|lilac frenchie
+Lilac French bulldog|lilac frenchie|bulldog
 Lilac dachshund
 Lilac pitbull
 Lilac poodle
@@ -354,7 +370,7 @@ Teacup pig
 Peppa Pig
 Babe the pig
 Wilbur
-Miss Piggy
+Miss Piggy|ms piggy
 Hamm
 Pinkie Pie
 Twilight Sparkle
@@ -362,10 +378,10 @@ Starlight Glimmer
 Princess Cadance
 Purple dinosaur
 Barney
-Pink Panther
+Pink Panther|panther
 Cheshire Cat
 Lotso
-Patrick Star
+Patrick Star|patrick
 Purple budgie
 Violet budgie
 Mauve budgie
@@ -383,9 +399,9 @@ Purple-winged ground dove
 Pink-spotted fruit dove
 Many-colored fruit dove
 Wompoo fruit dove
-Purple-capped fruit dove
+Purple-capped fruit dove|purple capped fruit dove bird
 Indian roller
-Anna's hummingbird
+Anna's hummingbird|hummingbird
 Broad-tailed hummingbird
 Calliope hummingbird
 Lucifer hummingbird
@@ -402,11 +418,10 @@ Varied bunting
 Red-legged honeycreeper
 Purple-faced langur
 Purple-faced leaf monkey
-Bald uakari
-Red uakari
+Bald uakari|uakari|red uakari
 Mandrill
 Gelada
-Pink ladybug|pink ladybird
+Pink ladybug|pink ladybird|ladybug
 Pink sea slug
 Pink-throated brilliant
 Violet-capped hummingbird
@@ -459,9 +474,9 @@ Purple sea hare
 California sea hare
 Pink manta ray
 Inspector Clouseau the pink manta
-Panther chameleon
+Panther chameleon|chameleon
 Ambilobe panther chameleon
-Lavender leopard gecko
+Lavender leopard gecko|gecko
 Lavender crested gecko
 Lavender albino ball python
 Snow corn snake
@@ -469,10 +484,9 @@ Bubblegum corn snake
 Lavender corn snake
 Pink tarantula
 Mexican pink tarantula
-Pink crab spider
+Pink crab spider|spider
 Flower crab spider
 Orchid crab spider
-Purple-spotted gudgeon fish
 Purple-striped gudgeon
 Purple moorhen
 Grey-headed swamphen
@@ -502,7 +516,6 @@ Rosy Bourke's parakeet
 Rose-faced parrot
 Pink-necked fruit dove
 Superb fruit dove
-Purple-capped fruit dove bird
 Rosy pastor
 Plum-coloured starling
 Long-tailed glossy starling
@@ -531,4 +544,53 @@ Purple-mask angelfish
 Pink-ear emperor
 Violet woodnymph
 Purple-crowned woodnymph
-Pink sea anemone
+Hippo|hippopotamus
+Baby bird|hatchling
+Courage the Cowardly Dog
+Snagglepuss
+Goblin shark|shark
+Purple emperor|purple emperor butterfly
+Pink fairy armadillo|armadillo
+Elephant hawk moth|moth
+Shrimp|prawn
+Sea anemone|anemone|pink anemone|pink sea anemone
+Pink skunk clownfish|clownfish
+Violet snail|snail|purple snail
+Purple sunbird|sunbird
+Pink cockatoo|cockatoo|major mitchells cockatoo
+Pink pigeon|pigeon
+Pink robin|robin
+Starfish|sea star
+Purple tarantula|tarantula
+Violet turaco|turaco
+Pig|hog|hogs
+Spoonbill|pink spoonbill
+Fish|pink fish|purple fish|fihs
+Bird|pink bird|purple bird|brid|burd
+Pink land iguana|iguana|galapagos pink land iguana|gal pagos pink land iguana
+Pygmy seahorse|seahorse|sea horse
+Galah|galaga
+Rose snapper|snapper
+Sea urchin|purple urchin
+Worm|werm
+Cat|kat
+Snake|snak
+Squid|sqid|skwid
+Crab|krab
+Mouse|mous
+Frog|forg
+Coral|corral
+Rosy boa|desert rosy boa
+
+[drop]
+major mitchells cockatoo
+galapagos pink land iguana
+desert rosy boa
+meagre
+shark mackerel
+lilac root weevil
+rose hip fly
+rose leaf beetle
+rose stem girdler
+rose tortrix
+orchid island crab

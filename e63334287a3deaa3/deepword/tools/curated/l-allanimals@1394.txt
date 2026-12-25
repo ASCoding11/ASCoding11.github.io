@@ -40,3 +40,7 @@ Oystercatcher
 Wallcreeper
 Sapsucker
 Skimmer
+
+[drop]
+hare
+arctic hare

@@ -525,6 +525,14 @@ Burnt hair|singed hair
 Fertilizer|fertiliser|manure pile
 Old carpet|carpet
 Wet towel|old towel|smelly towel
+Fart|fatr
+Socks|soks
+Fish|fihs|fsih
+Dog|dogg
+Smoke|smoak
+Gym socks|jim socks
+Pig|pigg
+Milk|mikl|mlik|mik
 
 [drop]
 old people

@@ -452,6 +452,23 @@ egg bagel|egg bagels
 cheese|melted cheese|shredded cheese
 strawberries|strawberry
 garlic|garlic bagels
+everything|everthin
+plain|plane
+butter|budder
+blueberry|bluberrie
+lox|loxx|loks
+sesame|sesimi
+onion|onin|unyun
+eggs|egs|eggz|egges|eegs
+bacon|baken|bacn|bcon
+jelly|jely|jellie|gelly
+avocado|avacodo
+cheese|cheez|sheese
+ham|hamm
+salt|sault|slat|satl
+turkey|tukey|turkie
+capers|kapers
+honey|hony|hunny|hunney|honie
 
 [drop]
 jelly|jello

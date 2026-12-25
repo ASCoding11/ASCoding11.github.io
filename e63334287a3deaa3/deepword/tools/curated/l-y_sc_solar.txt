@@ -500,3 +500,15 @@ Superman|kal el
 cooler|solar cooler
 clock|wall clock
 crops|farm crops
+house|hous
+lights|lites
+flashlight|flashlite
+watch|wach
+street light|street lite
+satellite|satalite
+oven|ovan
+airplane|airplain|areoplane
+school|skool
+road sign|rode sign
+phone|fone|phon
+Christmas lights|christmas lites
