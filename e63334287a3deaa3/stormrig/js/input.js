@@ -115,10 +115,11 @@
     }
     tl.addEventListener('touchend', end); tl.addEventListener('touchcancel', end); document.addEventListener('visibilitychange', function () { if (document.hidden) dropTouches(); });
   }
-  I.reset = function () { keys = {}; tapped = {}; now = I.now = {}; prev = {}; since = {}; padRun = false; dropTouches(); I.clearEdges(); I.forget(); I.mouseDX = I.mouseDY = 0; };
+  // (what a pad still holds down afterwards was pressed before, on a menu's button most likely: it is no new press)
+  I.reset = function () { fresh = true; keys = {}; tapped = {}; now = I.now = {}; prev = {}; since = {}; padRun = false; dropTouches(); I.clearEdges(); I.forget(); I.mouseDX = I.mouseDY = 0; };
 
   // ------------------------------------------------------------------ once a frame (I.fake: a test's own hands on the controls)
-  var _sx = 0, _sy = 0; I.fake = null;
+  var _sx = 0, _sy = 0, fresh = false; I.fake = null;
   function dead(x, y) { var m = Math.hypot(x, y); if (m < 0.15) { _sx = _sy = 0; return 0; } var k = Math.min(1, (m - 0.15) / 0.85); _sx = x / m * k; _sy = y / m * k; return k; }
   I.update = function (dt) {
     prev = now; now = I.now = {}; clock += dt; var k;
@@ -132,11 +133,11 @@
     if (gp) {
       var gm = dead(gp.axes[0] || 0, gp.axes[1] || 0); if (gm) { mx = _sx; my = -_sy; I.dev = 'pad'; } if (gp.buttons[10] && gp.buttons[10].pressed) padRun = true; else if (gm < 0.2) padRun = false; if (padRun) now.sprint = true;
       var rm = dead(gp.axes[2] || 0, gp.axes[3] || 0); if (rm) { lx += _sx * rm * 3.4 * dt * SR.settings.sens; ly += _sy * rm * 2.5 * dt * SR.settings.sens * inv; I.dev = 'pad'; }
-      for (var b in PAD) { var btn = gp.buttons[b]; if (btn && (btn.pressed || btn.value > 0.35)) { now[PAD[b]] = true; I.dev = 'pad'; } }
+      for (var b in PAD) { var btn = gp.buttons[b]; if (btn && (btn.pressed || btn.value > 0.35)) { now[PAD[b]] = true; if (fresh) prev[PAD[b]] = true; I.dev = 'pad'; } }
       if (now.use && I.dev === 'pad') now.storm = true;
     }
     var go = Math.hypot(mx, my) > .4; if (go && !I.going) times.move = (times.move || 0) + 1; I.going = go;
-    I.pad = !!gp; I.move.x = mx; I.move.y = my; I.look.x = lx; I.look.y = ly;
+    fresh = false; I.pad = !!gp; I.move.x = mx; I.move.y = my; I.look.x = lx; I.look.y = ly;
     if (I.fake && I.fake.look) { I.look.x += I.fake.look[0]; I.look.y += I.fake.look[1]; } if (I.fake && I.fake.stick) { I.move.x = I.fake.stick[0]; I.move.y = I.fake.stick[1]; }
     for (k in now) { since[k] = prev[k] ? (since[k] || 0) + dt : 0; if (!prev[k]) { edgeP[k] = true; asked[k] = clock; times[k] = (times[k] || 0) + 1; I.hitAt = clock; } } I.clock = clock; for (k in prev) if (!now[k]) edgeR[k] = true;
   };

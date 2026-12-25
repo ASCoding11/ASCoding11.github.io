@@ -299,7 +299,8 @@
     }
     return es;
   }
-  function mirror(es) { var u = R.skyU.uBolt.value, b = u.w, t; u.w = 0; t = R.pmrem.fromScene(es, 0.02); u.w = b; return t; }
+  // (without a flash that happens to be in the sky, and always the sky from under the clouds: this stays until the weather changes, wherever they fly meanwhile)
+  function mirror(es) { var u = R.skyU.uBolt.value, c = R.cloudU.uCeil.value, b = u.w, z = c.z, t; u.w = c.z = 0; t = R.pmrem.fromScene(es, 0.02); u.w = b; c.z = z; return t; }
   R.makeEnv = function () {
     if (R.envRT) R.envRT.dispose(); R.envRT = mirror(env(!!R.atmos.inside));
     R.scene.environment = R.envRT.texture; if ('environmentIntensity' in R.scene) R.scene.environmentIntensity = R.atmos.env;

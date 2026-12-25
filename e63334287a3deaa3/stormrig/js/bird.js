@@ -70,6 +70,8 @@
     };
 
     // ================================================================ the simulation
+    // so much higher or lower between two steps, and nothing else about them changes (behind a cloud: SR.Clouds.hide)
+    P.shift = function (y) { for (var tn in trail) trail[tn].end(); trail = {}; P.pos.y += y; P.pp.y += y; P.cpos.y += y; };
     P.place = function (x, y, z, yaw) { for (var tn in trail) trail[tn].end(); trail = {}; P.pos.set(x, y, z); P.pp.copy(P.pos); P.vel.set(0, 0, 0); P.cpos.set(x, y + HIP, z); P.yaw = bodyYaw = yaw || 0; P.dir.set(Math.sin(P.yaw), 0, Math.cos(P.yaw)); P.spd = 0; var g = W.floor(x, y + .5, z); P.mode = y - g.y < .3 && !g.water ? 'ground' : 'air'; if (P.mode === 'ground') P.pos.y = P.pp.y = g.y; S.hardT = S.stun = S.beam = S.storm = S.dashT = 0; S.lunge = null; pv.set(0, 0, 0); actor._fresh = 3; airW = airL.w = P.mode === 'ground' ? 0 : 1; actor.root.position.copy(P.pos); sx.x = sz.x = sb.x = 0; flyK = boostK = brakeK = 0; suit.stamp++; };
     var tc = { n: 0 }, fl = {}, wish = new V3(), mid = new V3(), flat = new V3();
     function grounded() { return P.mode === 'ground'; }

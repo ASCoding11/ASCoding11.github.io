@@ -198,6 +198,8 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   Searchlights and rain stop at the clouds. `C.hide(k)` puts cloud all round for a moment: every cut from outside a cloud to inside it goes through that (into the storm wall, in the opening too).
 * **There is a top to the air**, 62 m over the clouds: the suit is bent back softly (`lid` in bird.js), never turned over.
 * **Of the tunnel in the wall only a stretch is drawn**, from 170 m behind to 900 m ahead (`near` in `Tunnel`), and `SR.W.road` says that somebody is in it: no edge of the world, no top to the air and no clouds there.
+  So the tunnel has to hold them itself: the wind in it pulls harder the farther out they are, both its ends are closed, and whoever comes in from above the clouds is set down to where it begins (`P.shift`) while cloud covers the view.
+* **Reflections are always those from under the clouds** (`mirror` in render.js): they are made once and stay until the weather changes, wherever the suit flies meanwhile.
   `cloud` in `R.ATMOS`: `cov` less is more cloud, `soft` how torn the edges are, `lit` and `dark` its two colours. `sunLit` is the sun's light on things where that must be paler than the sun.
 * **The storm wall stands on the sea**: `SR.Water.foot` is where, and there the sea goes white and its spray is drawn round with the wall. Seen from outside, the wall is drawn only above the water.
 * **Splashes are thrown water**, not puffs: `F.splash` (a person is about .3, a boat 2) and `F.surge` (the giant's) are a crown, a jet that hangs and falls, drops, mist and a patch of foam
