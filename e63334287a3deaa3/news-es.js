@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Rampline: play with a controller": "Rampline: juega con un control",
+    "Rampline": "Rampline",
+    "The car's wheel follows your stick, for gentle turns as well as hard ones": "Las ruedas siguen tu palanca, en las curvas suaves y en las cerradas",
+    "On phones, one thumb slides between the two arrows without lifting": "En el móvil, un solo pulgar pasa de una flecha a la otra sin levantarse",
+    "Plug in an Xbox, PlayStation or Nintendo controller and play, menus included": "Conecta un control de Xbox, PlayStation o Nintendo y juega, también en los menús",
+    "The pause menu lists every button by the name on your own controller": "El menú de pausa muestra cada botón con el nombre que lleva en tu control",
+    "Keys no longer stick after a Cmd shortcut on a Mac": "Las teclas ya no se quedan pulsadas después de un atajo con Cmd en un Mac",
     "Sloped: play with a controller": "Sloped: juega con un control",
     "Sloped": "Sloped",
     "The stick steers as finely as a dragged thumb": "La palanca gira con la misma finura que un dedo al arrastrar",
