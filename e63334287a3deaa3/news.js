@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.230.25', title: 'Football puzzles start again for everyone', kind: 'fix',
+     tags: ['Daily football puzzles'], items: [
+      'If a daily football puzzle opened to an empty page this morning, open it again: it starts now, with your streak as it was.']},
     {date: '2026-12-25', version: '2.230.24', title: 'Dark Splash: keep your eyes on the hall', kind: 'fix',
      tags: ['Dark Splash'], items: [
       'With your back to a wall or a pillar you now see what\'s coming, not a close-up of your own swimmer.']},

@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Football puzzles start again for everyone": "Los puzles de fútbol vuelven a abrirse para todos",
+    "Daily football puzzles": "Puzles diarios de fútbol",
+    "If a daily football puzzle opened to an empty page this morning, open it again: it starts now, with your streak as it was.": "Si esta mañana un puzle diario de fútbol se abría en una página vacía, vuelve a abrirlo: ya funciona, con tu racha tal como estaba.",
     "Dark Splash: keep your eyes on the hall": "Dark Splash: no pierdas de vista la sala",
     "Dark Splash": "Dark Splash",
     "With your back to a wall or a pillar you now see what's coming, not a close-up of your own swimmer.": "De espaldas a una pared o una columna ahora ves lo que se acerca, no un primer plano de tu propio nadador.",
