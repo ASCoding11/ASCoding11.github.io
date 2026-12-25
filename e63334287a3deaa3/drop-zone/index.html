@@ -763,9 +763,9 @@ const $=id=>document.getElementById(id);
 const V3=THREE.Vector3;
 const PREFIX='dz';
 // The island is MAP metres square; builds sit on a grid of CELL-metre cells, as in Backrooms.
-// MAPV is the island's version: it went from 1 (320 m) to 2 (240 m), then to 3 for the slower pace, 4 for the November 2026 fixes, 5 for real terrain, 6 for edited builds and 7 for builds on roofs. Every node carries it, and the host only puts people
+// MAPV is the island's version: it went from 1 (320 m) to 2 (240 m), then to 3 for the slower pace, 4 for the November 2026 fixes, 5 for real terrain and 6 for edited builds. Every node carries it, and the host only puts people
 // on the same version in a match, so nobody plays on a different island from everyone else.
-const MAPV=7;   // 7: where a wall gets a skirt and what stops a build (December 2026), so a page from before would refuse builds the others have. 6: builds can be edited (November 2026): a page from before would keep the whole piece where a door or a window was cut, and the two would disagree about what is solid. 5: real terrain (November 2026): the island has hills, cliffs and a shore, every place stands at its own height and loot, shots and builds follow the land, so a page with the flat island must not share a match. 3: the slower pace (November 2026): speeds, damage and the storm's times changed. 4: solid ramps, the smaller characters, the pace part-way back and ten weapons (new item ids), so the two must not share a match.
+const MAPV=6;   // 6: builds can be edited (November 2026): a page from before would keep the whole piece where a door or a window was cut, and the two would disagree about what is solid. 5: real terrain (November 2026): the island has hills, cliffs and a shore, every place stands at its own height and loot, shots and builds follow the land, so a page with the flat island must not share a match. 3: the slower pace (November 2026): speeds, damage and the storm's times changed. 4: solid ramps, the smaller characters, the pace part-way back and ten weapons (new item ids), so the two must not share a match.
 let mapV=MAPV;   // only a test changes this, to play the part of a page from before the change
 const nodeV=v=>+(v&&v.mv)||1;   // nodes from before map versions existed are on the old island
 const MAP=240,CELL=4,NC=MAP/CELL,MAX_ROOM=30,PRACTICE_BOTS=11,LIVE_MS=8000,MAXL=7,MAXL_TOP=13,COST=10,MAX_MATS=500,EDGE=3;
@@ -2605,7 +2605,7 @@ function wallSpec(cx,cz,dir,L){if(dir===0)return{kind:'wall',o:'V',x:cx+1,z:cz,L
 function pieceMatrix(s){
   if(s.kind==='ramp'){_e.set(-Math.PI/4,DIR_YAW[s.dir],0,'YXZ');_q.setFromEuler(_e);return new THREE.Matrix4().compose(new V3(s.x*4+2,s.L*4+2,s.z*4+2),_q,new V3(1,1,1))}   // the ramp geometry is already full size
   _o.rotation.set(0,0,0);_o.scale.setScalar(1);
-  if(s.kind==='wall'){const y=s.L*4+1.98;if(s.o==='H')_o.position.set(s.x*4+2,y,s.z*4);else{_o.rotation.y=Math.PI/2;_o.position.set(s.x*4,y,s.z*4+2)}}   // (drawn 2 cm low, so its top doesn't show through the floor above a room)
+  if(s.kind==='wall'){if(s.o==='H')_o.position.set(s.x*4+2,s.L*4+2,s.z*4);else{_o.rotation.y=Math.PI/2;_o.position.set(s.x*4,s.L*4+2,s.z*4+2)}}
   else _o.position.set(s.x*4+2,s.L*4,s.z*4+2);
   _o.updateMatrix();return _o.matrix.clone();
 }
@@ -2638,12 +2638,7 @@ function landOk(s){
 // the lowest level, from the one asked for (or the one below it, for a ramp built from the bare ground), that the land allows
 function landFit(s,down){const L0=s.L;for(let L=Math.max(s.kind==='floor'?1:0,down?L0-1:L0);L<=L0+1;L++){s.L=L;if(landOk(s))return s}s.L=L0;return s}
 // a wall's skirt: how far below its foot the land is at the lowest point along it (0 if the foot is in the ground)
-// Only the lowest wall the land allows has one (December 2026): where a wall could stand one level below (its foot LOW or more above the
-// highest land along it), the skirt would run down through that wall, or through the building whose roof or upper floor this one
-// stands on. It sealed the doors cut below, and nearly no wall could go up on a roof. This asks the land and nothing else, never
-// what is built, so every browser agrees whatever has been put up or shot away.
-const LOW=1.5;
-function skirtOf(s){if(s.kind!=='wall')return 0;const u=landUnder(s),y=s.L*4,g=y-u[0];return g>.05&&y-u[1]<LOW?g+.3:0}
+function skirtOf(s){if(s.kind!=='wall')return 0;const g=s.L*4-landUnder(s)[0];return g>.05?g+.3:0}
 function pieceBox(s){
   const x=s.x*4,z=s.z*4,y=s.L*4;
   if(s.kind==='wall'){const y0=y-skirtOf(s);return s.o==='H'?{min:[x,y0,z-.125],max:[x+4,y+4,z+.125]}:{min:[x-.125,y0,z],max:[x+.125,y+4,z+4]}}
@@ -2652,21 +2647,13 @@ function pieceBox(s){
 }
 const NBV=[];
 // Does a build's box run into the map? It's shrunk a little on each side (never past its middle, so a thin wall still counts),
-// so a build may touch a map wall or floor but not pass into it. Slim things (a trunk, a post, a barrel: up to 1.3 m across) never
-// stop a build, and neither does what pass(s) lets by.
-function hitsStatic(b,sh,pass){
+// so a build may touch a map wall or floor but not pass into it.
+function hitsStatic(b,sh){
   const mn=[0,1,2].map(i=>b.min[i]+Math.min(sh,(b.max[i]-b.min[i])/2-.02)),mx=[0,1,2].map(i=>b.max[i]-Math.min(sh,(b.max[i]-b.min[i])/2-.02));
   near(hash,mn[0],mn[2],mx[0],mx[2],NBV);
-  for(const s of NBV){if(s.piece||s.max[0]-s.min[0]<=1.3&&s.max[2]-s.min[2]<=1.3)continue;
-    if(mn[0]<s.max[0]&&mx[0]>s.min[0]&&mn[1]<s.max[1]&&mx[1]>s.min[1]&&mn[2]<s.max[2]&&mx[2]>s.min[2]&&!(pass&&pass(s)))return true}
+  for(const s of NBV){if(s.piece)continue;
+    if(mn[0]<s.max[0]&&mx[0]>s.min[0]&&mn[1]<s.max[1]&&mx[1]>s.min[1]&&mn[2]<s.max[2]&&mx[2]>s.min[2])return true}
   return false;
-}
-// Something low in a ramp's way that you can still walk up past: it stays under the slope, or you are already standing on it (a
-// roof that runs under the ramp's whole foot and 2 m or more in front of it, as a hillside may)
-function rampClears(r,q){
-  const y=r.L*4,top=q.max[1];if(top>y+LOW)return false;
-  const a=r.dir%2?2:0,c=2-a,a0=(a?r.z:r.x)*4,c0=(c?r.z:r.x)*4,in0=r.dir<2?q.min[a]-a0:a0+4-q.max[a];
-  return top<=y+Math.max(0,in0)+.35||(in0<=-2&&q.min[c]<=c0+.5&&q.max[c]>=c0+3.5);
 }
 function specValid(s){
   if(!s||typeof s!=='object')return false;
@@ -2676,13 +2663,7 @@ function specValid(s){
   else if(s.kind==='ramp'){if(s.L>MAXL_TOP||!(s.dir>=0&&s.dir<=3)||s.x<0||s.z<0||s.x>NC-1||s.z>NC-1)return false}
   else return false;
   if(pieces.has(pieceKey(s))||!landOk(s)||(arenaOn&&!arenaBuildOk(s)))return false;
-  const b=pieceBox(s);
-  if(s.kind==='floor')return !hitsStatic(b,.13);
-  if(s.kind==='ramp')return !hitsStatic(b,0,q=>rampClears(s,q));
-  // a wall may stand over low things (a crate, a roof's edge), its top may run into a ceiling's thickness and its ends into the walls it
-  // meets (0.3 m each): only what is between LOW and 3.65 m above its foot, away from its ends, stops it. Its skirt never does.
-  const y=s.L*4,e=s.o==='H'?0:2;b.min[1]=y+LOW-.13;b.max[1]=y+3.78;b.min[e]+=.22;b.max[e]-=.22;
-  return !hitsStatic(b,.13);
+  return !hitsStatic(pieceBox(s),s.kind==='ramp'?0:.13);
 }
 // ---- Editing, as in Backrooms 1v1–4v4 (its ED_N, edRects and pieceShape, on Battle Royale's hash and land). A piece is a
 // grid of tiles, and its edit (ed) has one bit for each tile cut out; 0 is the whole piece. A wall is 3 x 3 (u along the
