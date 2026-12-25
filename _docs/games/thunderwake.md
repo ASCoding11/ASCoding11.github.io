@@ -27,6 +27,9 @@ content. Read its `DESIGN.md` (story, cast, powers, look, and why) before changi
   copy is its own, so a fix in one doesn't reach the other.
 - **Saved** in localStorage only: `thunderwake:save` (chapter reached, save point, best times, silver, runes, finds,
   best night) and `thunderwake:settings`. Both are this browser's; neither is in the account's list yet.
+- **Jumping backwards** (`leapBack` in `hero.js`, numbers in `TW.TUNING.hero.back`) is its own move: 0.6 m up and 4 m back with the hammer,
+  0.8 m and 5 m without, facing what is in front the whole way. The keys bend it in the air: forwards holds it back. Its two clips
+  (`hopB`, `leapB`) are only in this game: `tools/anims/add.py` puts them after Agent 00X's 80. Already running that way, Space is the usual jump.
 - **Rules worth keeping:** the hammer coming home bends through whoever is nearest its road, because chapter 1 tells
   players to use it that way; the joke in chapter 3 is Magni's appetite and temper, never the dress; every new start
   clears the fade (`TW.noFade`), or a fall leaves the screen black, so run `tests/falls.js` after touching fades or
