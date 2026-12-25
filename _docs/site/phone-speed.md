@@ -16,7 +16,8 @@ saver all differ, and iPhones run Safari, not Chrome.
 game goes through the same steps:
 
 - **The phone:** headless Chrome at 360 × 740 with a 2x screen (turned sideways for the games played that way), touch,
-  and its processor slowed 6 times, which gives a Lighthouse speed index of about 360: a cheap Android phone.
+  and its processor slowed 6 times, which gives a Lighthouse speed index of about 360: a cheap Android phone. Work a page
+  gives to a worker is held back as if it were just as slow. Runs on one computer wait for each other.
 - **The line:** slow 4G as Lighthouse defines it (1.6 Mbit/s down, 750 kbit/s up, 150 ms there and back), nothing
   saved from an earlier visit. `server.mjs` serves this checkout the way GitHub Pages does (gzip, HTTP/2) and kept
   copies of the code libraries and fonts. Firebase, ads and analytics are refused, so a test never touches real
@@ -65,6 +66,7 @@ differ from the first numbers below, which were taken with nothing else running.
 |---|---|---|---|---|---|---|---|---|
 | Long Hunt | 43.7 → 25.0 | 471 → 475 | 72.4 → 57.6 | 31.8 → 31.4 | 350.8 → 232.3 | 105 → 95 | 163.7 → 164.2 | 163.2 → 163.9 |
 | Stringwatch | 21.8 → 15.8 | 441 → 449 | 20.5 → 18.2 | 16 → 14.2 | 455.8 → 168.6 | 151 → 0 | 58.2 → 43 | 60.4 → 43 |
+| Golf Tour | 21.1 → 19.3 | 549 → 554 | 25.9 → 45 | 18.9 → 30.8 | 418.5 → 355.9 | 53 → 72 | 59.4 → 72.9 | 50.8 → 63.2 |
 | Updraft | 35.4 → 11.4 | 552 → 573 | 30.3 → 35.7 | 26.6 → 24.5 | 73.4 → 36.6 | 72 → 80 | 108.5 → 49.4 | 86.9 → 46.9 |
 <!-- /fixed -->
 
