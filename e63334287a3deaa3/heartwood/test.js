@@ -1575,6 +1575,13 @@ test('the first minutes: with a player who stops to think, something new (not on
     const gap = Math.max(...news.slice(1).map((x, i) => x - news[i])); assert.ok(wood && wood < 330 && gap < 210, 'forest ' + (wood / 60).toFixed(1) + ' min, longest ' + (gap / 60).toFixed(1));
   } finally { Math.random = r0; }
 });
+test('the ground: the pad groups\' slabs are drawn before their pads and names, and every path between two places joins another or a zone', () => {
+  const w = require('fs').readFileSync(__dirname + '/js/world.js', 'utf8'); assert.ok(/plaza\.renderOrder = -1/.test(w), 'or the slab lies over them like a haze');
+  const ways = [], from = w.indexOf('// the loop: trees -> sawmill'), src = w.slice(from, w.indexOf('laid(RIM', from)); new Function('path', 'D', src)((...q) => ways.push(q), D); assert.ok(ways.length > 8);
+  const off = (x, z, q) => { const dx = q[2] - q[0], dz = q[3] - q[1], t = Math.max(0, Math.min(1, ((x - q[0]) * dx + (z - q[1]) * dz) / (dx * dx + dz * dz))); return Math.hypot(x - q[0] - dx * t, z - q[1] - dz * t) - q[4] / 2; };
+  const road = ways.find(q => q[0] === D.SHOP.spawn[0]); assert.ok(ways.some(q => q !== road && off(road[2], road[3], q) < 0), 'the customers\' road runs into the line');
+  const north = ways.find(q => q[0] === -1.5 && q[2] === -1.5); assert.ok(ways.some(q => q !== north && off(north[0], north[1], q) < 0), 'the road north starts at the sawmill');
+});
 test('the pad\'s button: after buying, a next level you can\'t pay for is not offered until you step off; one you can pay for is', () => {
   const g = require('fs').readFileSync(__dirname + '/js/game.js', 'utf8'), src = g.match(/  function rests\(p\) \{[\s\S]*?\n  \}\n/)[0], c = fresh(); c.S.stats.sold = 1; open(c, ['trees1']);
   const rests = new Function('core', 'S', "var stoodOn = '', stoodLv = 0;\n" + src + 'return rests;')(c, () => c.S), p = c.PAD.jack1;
