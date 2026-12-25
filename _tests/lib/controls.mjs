@@ -17,6 +17,7 @@
 //            field()            [left, top, right, bottom] of the playing field on the canvas: nothing may cover it
 //   pad: { first, start, look }                                    first: the button a menu starts on. start: how many times down to it (0)
 //   two: { begin(t), pos(), go: [,], acts: { name: { pad, seen(i) } } }      two players at one screen, each with a controller: pos() is [[x, y], [x, y]]
+//   also: { name: async (t, s) => {} }                         checks for a fault only this game had
 //   pause: { shown() }                                             true while the pause menu is up
 // (functions that take `t` run in the test, the others in the page)
 import { Stop } from './play.mjs';
@@ -151,6 +152,7 @@ export const CHECKS = [
     // a thumb that lands beside the stick, and one that slides far off it
     if (T.float) for (const [fx, fy] of [[0.3, 0.3], [0.7, 0.7], [0.4, 0.8]]) {
       const p = [Math.max(I.left + 20, zone[1] + (zone[3] - zone[1]) * fx), Math.min(W[1] - I.bottom - 20, zone[2] + (zone[4] - zone[2]) * fy)];
+      if (T.area && on.some(b => b[0] !== main && p[0] > b[1] - 5 && p[0] < b[3] + 5 && p[1] > b[2] - 5 && p[1] < b[4] + 5)) continue;   // that is a button there, not the field
       await t.finger('touchStart', [p]); await t.run(34); await t.finger('touchMove', [[p[0] + go[0] * R, p[1] + go[1] * R]]); await moves(t, s, `a thumb that lands ${fx * 100}% across and ${fy * 100}% down the stick's side`); await t.finger('touchEnd'); await still(t, s, 'after lifting it'); await home(t, s);
     } else if (T.stick) { await t.finger('touchStart', [[sx + go[0] * (R + 14), sy + go[1] * (R + 14)]]); await t.run(34); await moves(t, s, 'a thumb that lands 14 px outside the stick'); await t.finger('touchEnd'); await still(t, s, 'after lifting it'); }
     if (T.pair) {   // two arrows: one thumb slides from one to the other
