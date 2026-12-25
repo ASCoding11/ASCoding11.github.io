@@ -92,7 +92,8 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
     - `race.js`: checkpoint time trials with a countdown, gates and a ghost of your best lap.
     - `audio.js`: engine, sound effects (including a coin that rises in pitch with the combo, a fanfare, gift and
       lucky jingles) and the music, all made in code: three short loops written as note lists (`A.LOOPS`), two that
-      take turns in the garage and a quicker one while you drive (`A.drive`), changing over only on a bar line.
+      take turns in the garage and a quicker one while you drive (`A.drive`), changing over only on a bar line. It all goes through the shared mixer
+      (`T.mix`, `_docs/site/tycoon.md`).
     - `looks.js`: the 14 looks (5 outfits, 5 pets, 4 garage colours), the items of `../shop/catalog/gearhead.js`,
       not on sale yet. Ridge Finisher Garage means "finished the Ridge Circuit", so it is in no drop (`hid`) and
       shows only to a player who had earned it. Fetched only for a player who may see them (Looks under Tycoon

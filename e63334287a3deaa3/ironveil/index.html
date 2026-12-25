@@ -99,7 +99,8 @@ body:not(.touch) #hud,body:not(.touch) #radio{zoom:var(--ui,1)}
 .h-obj b{display:block;font-family:var(--f-ui);font-weight:600;font-size:clamp(17px,2.1vw,22px);letter-spacing:.07em;line-height:1.08;text-transform:uppercase}
 .h-obj span{display:flex;align-items:center;gap:6px;font-family:var(--f-text);font-weight:600;font-size:14px;letter-spacing:.1em;color:var(--dim);margin-top:4px;text-transform:uppercase}
 .h-obj i{display:inline-block;flex:none;width:9px;height:9px;border:1px solid var(--ink);opacity:.8;transform:rotate(45deg);margin:0 2px}.h-obj i.on{background:var(--brass);border-color:var(--brass)}
-.h-clock{position:absolute;left:var(--gl);top:calc(var(--gt) + 78px);font-family:var(--f-num);font-weight:600;font-size:26px;line-height:1;letter-spacing:.06em;color:var(--danger);opacity:0;transition:opacity .3s}.h-clock.on{opacity:1}
+.h-clock{position:absolute;left:var(--gl);top:calc(var(--gt) + 78px);font-family:var(--f-num);font-weight:600;font-size:26px;line-height:1;letter-spacing:.06em;color:var(--danger);opacity:0;transition:opacity .3s}.h-clock.on{opacity:1}.h-clock small{font:inherit;white-space:pre}
+body.touch:not(.mp) .h-clock small{display:block;font-size:11px;line-height:13px;letter-spacing:.06em;text-transform:uppercase;white-space:normal}
 .h-esc{position:absolute;left:var(--gl);top:calc(var(--gt) + 78px);width:min(190px,34vw);opacity:0;transition:opacity .4s;text-shadow:var(--shadow)}.h-esc.on{opacity:1}
 .h-esc small{font-family:var(--f-ui);font-weight:500;font-size:12px;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
 .h-esc u{display:block;height:5px;background:var(--faint);margin-top:4px}.h-esc u s{display:block;height:100%;width:100%;background:var(--ink);transition:width .15s,background .15s}.h-esc.low u s{background:var(--danger)}.h-esc.hit u s{background:var(--brass-hot)}
@@ -133,8 +134,13 @@ body:not(.touch) #hud,body:not(.touch) #radio{zoom:var(--ui,1)}
 #scope .sc-hint{position:absolute;left:50%;bottom:calc(var(--gb) + 30px);transform:translateX(-50%);font-family:var(--f-ui);font-weight:500;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:rgba(232,227,214,.8);text-shadow:0 1px 2px #000;white-space:nowrap;transition:opacity .2s}
 #scope .sc-br{position:absolute;left:50%;bottom:calc(var(--gb) + 18px);width:132px;height:3px;margin-left:-66px;background:rgba(228,220,198,.16)}
 #scope .sc-br s{display:block;height:100%;width:100%;background:rgba(228,220,198,.78);transform-origin:left center}#scope .sc-br.gasp s{background:#c0503a}
-body.touch #scope .sc-hint{bottom:auto;top:calc(var(--gt) + 84px);font-size:11px}body.touch #scope .sc-br{bottom:auto;top:calc(var(--gt) + 104px)}
-@media (orientation:portrait){body.touch #scope .sc-hint{top:calc(var(--gt) + 112px)}body.touch #scope .sc-br{top:calc(var(--gt) + 132px)}}
+/* on a phone: Steady under the radar and your health, where your left thumb is, and how it works beside it (it lay on the radar, and its words under the radio's) */
+body.touch{--st:calc(var(--ru) + var(--rs) + 24px)}
+body.touch #scope .sc-hint{left:calc(var(--gl) + 98px);bottom:auto;top:calc(var(--st) + 28px);transform:translateY(-50%);width:132px;white-space:normal;font-size:11px;line-height:13px;letter-spacing:.08em}body.touch #scope .sc-br{left:calc(var(--gl) + 18px);bottom:auto;top:calc(var(--st) + 77px);width:72px;margin:0}
+/* upright: Steady under the radio's words and no higher than your thumb, its words beside the radar. On the lowest screens there is no place left: there it stands in for Nade while you look through the scope */
+@media (orientation:portrait){body.touch{--st:max(calc(var(--ru) + var(--rs) + 98px),calc(100% - var(--gb) - 240px))}body.touch #scope .sc-hint{left:calc(var(--gl) + var(--rs) + 12px);top:calc(var(--ru) + 79px);transform:none;width:112px;line-height:12px;letter-spacing:.03em}}
+@media (orientation:portrait) and (max-height:600px){body.touch{--st:calc(100% - var(--gb) - 166px)}body.touch:has(#t-steady.show) #t-nade{display:none}body.mp.touch:has(#intro.on) #touch .tb:not(#t-fire){opacity:.15}body.touch #radio{line-height:17px}body.touch #radio span{font-size:14px;line-height:17px}}
+@media (orientation:portrait) and (max-width:340px){body.touch .h-alert u{width:34px}}      /* (Warzone's opening line has nowhere to go but over them) */
 #hitm{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;opacity:0}
 #hitm::before,#hitm::after{content:'';position:absolute;left:12px;top:0;width:2px;height:26px;background:linear-gradient(var(--ink) 0 32%,transparent 32% 68%,var(--ink) 68%)}
 #hitm::before{transform:rotate(45deg)}#hitm::after{transform:rotate(-45deg)}
@@ -229,7 +235,7 @@ body.mp.touch #t-hit:not(.show){display:block;border-color:rgba(228,220,198,.4);
 #t-map{right:calc(var(--gr) + 50px);top:var(--gt);width:42px;height:42px;border-radius:6px;font-size:11px;letter-spacing:.04em}
 body.touch #h-nade b{font-size:15px;line-height:17px;max-width:112px;padding:3px 8px;top:38px;left:-26px}@media(orientation:landscape) and (max-height:380px){body.touch #h-nade b{left:-90px}}@media(max-width:359px){body.touch #h-nade b{left:-94px;top:-7px}}      /* (two short lines, clear of the buttons beside it, Hit among them) */
 #t-board{display:none;right:calc(var(--gr) + 100px);top:var(--gt);width:42px;height:42px;border-radius:6px;font-size:11px;letter-spacing:.02em}body.mp.touch #t-board{display:block}@media (max-width:599px) and (min-height:461px){#t-board{right:var(--gr);top:calc(var(--gt) + 250px)}}
-#t-steady{left:calc(var(--gl) + 18px);bottom:calc(var(--gb) + 168px);width:72px;height:72px;display:none;border-color:var(--brass);color:var(--brass)}#t-steady.show{display:block}
+#t-steady{left:calc(var(--gl) + 18px);top:var(--st);width:72px;height:72px;display:none;border-color:var(--brass);color:var(--brass)}#t-steady.show{display:block}
 /* touch screens: ammunition top right, the radar under the objective, health under the radar, the radio's band below */
 /* --rt: how far down the radar starts; --ob: where the objective above it ends (hud.js measures it: a long one takes three or four lines on a small phone), so the radar, the
    health bar, the clock and the bar of whoever you look after always stand below its last line */
@@ -393,6 +399,11 @@ body.touch .t-keys{display:none}@media (max-height:720px){.t-keys{display:none}}
   /* and nothing on the crosshair: Nade and Duck stood in the middle of the picture, right under it, and the radio's words ran over it. Duck goes below Fire, Nade above Load, Hit (there only when a man is close) low in the middle, and the radio moves up into the red words' place while there are none */
   body.touch #t-crouch{right:calc(var(--gr) + 31px);bottom:calc(var(--gb) + 4px)}#t-jump{bottom:calc(var(--gb) + 8px)}#t-aim{bottom:calc(var(--gb) + 76px)}body.touch #t-reload{right:calc(var(--gr) + 178px);bottom:calc(var(--gb) + 30px)}body.touch #t-nade{right:calc(var(--gr) + 182px);bottom:calc(var(--gb) + 98px)}body.touch #t-hit{right:calc(var(--gr) + 242px);bottom:calc(var(--gb) + 40px)}
   body.touch #radio{top:calc(var(--gt) + 78px);left:calc(var(--gl) + 28vw - 8px);transform:none;width:calc(100vw - var(--gl) - var(--gr) - 28vw - 78px);line-height:15px}body.touch #radio span{font-size:12.5px;line-height:15px}body.touch #hud:has(#h-wave.on,#h-esc.on,#h-clock.on)~#radio{top:calc(var(--gt) + 98px)}}
+/* the clock, upright: under the rounds left and beside the compass, where no goal is long enough to push it down on to Jump */
+@media (orientation:portrait) and (max-width:640px){body.touch:not(.mp) .h-clock{top:calc(var(--gt) + 100px);width:64px}}
+body.touch:not(.mp) .h-clock.w{font-size:13px;letter-spacing:.02em}      /* (a word and no time: Incoming!) */
+/* sideways, while a clock runs: it stands where the radio's words began, so they begin after it */
+@media (max-height:460px) and (orientation:landscape){body.touch:not(.mp) #hud:has(#h-clock.on)~#radio{left:calc(var(--gl) + var(--rs) + 112px);transform:none;width:calc(100vw - var(--gl) - var(--gr) - var(--rs) - 200px)}body.touch:not(.mp) .h-clock{max-width:76px}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 </style>
 </head>

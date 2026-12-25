@@ -517,7 +517,7 @@ export async function recordUnclaimed(env, s, at, reason) {
 // the purchase was credited writes the order first, so the purchase is never credited afterwards.
 // An item (creditItem) is taken away while a dispute is open or lost, or once all of its price is refunded, and comes back
 // when the dispute is won. A partial refund leaves it.
-const DISPUTE_FREE = ['won', 'warning_closed'];
+export const DISPUTE_FREE = ['won', 'warning_closed'];
 // Puts a refund or dispute event into the order: refunded (the most seen, so late events change nothing), charged (the
 // charge's own total, in the currency of amount_refunded: a player abroad may have paid in theirs, see creditEmeralds), and
 // the newest dispute status. -> { disputed, amt (what was charged; 0: not known), refunded (at most amt) }
@@ -555,6 +555,7 @@ export async function reversePayment(env, ev, at, fetchFn) {
   const s = list && list.data && list.data[0], md = (s && s.metadata) || {};
   const sku = String(md.sku || ''), E = has(CATALOG.EMERALDS, sku) ? CATALOG.EMERALDS[sku] : null, uid = String(md.uid || '');
   const evAt = int(ev.created) ? ev.created * 1000 : at;
+  if (s && md.kind === 'market') return { market: s };   // a Marketplace sale: the webhook hands it to marketReversed (_market.js)
   if (s && !E && !md.kind && !s.payment_link && UID_RE.test(uid) && SKU_RE.test(sku) && /^[A-Za-z0-9_]{1,200}$/.test(String(s.id || ''))) return reverseItem(env, s, o, isDispute, evAt, at, pi);
   if (!s || !E || md.kind !== 'emeralds' || !UID_RE.test(uid) || !/^[A-Za-z0-9_]{1,200}$/.test(String(s.id || ''))) return { skipped: 'not an emerald pack' };
   return transact(env, async get => {

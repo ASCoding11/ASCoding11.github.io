@@ -117,6 +117,25 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.230.26', title: 'Your Google name stays private', kind: 'fix',
+     tags: ['Privacy'], items: [
+      'The name on your Google account is now locked away with your email the next time you play: other players only get your player name.',
+      'The privacy policy now says exactly what the games save and who can see it.']},
+    {date: '2026-12-25', version: '2.230.25', title: 'Football puzzles start again for everyone', kind: 'fix',
+     tags: ['Daily football puzzles'], items: [
+      'If a daily football puzzle opened to an empty page this morning, open it again: it starts now, with your streak as it was.']},
+    {date: '2026-12-25', version: '2.230.24', title: 'Dark Splash: keep your eyes on the hall', kind: 'fix',
+     tags: ['Dark Splash'], items: [
+      'With your back to a wall or a pillar you now see what\'s coming, not a close-up of your own swimmer.']},
+    {date: '2026-12-25', version: '2.230.23', title: 'Marketplace: see where your money is', kind: 'fix',
+     tags: ['Marketplace'], items: [
+      'A refund or a bank dispute now shows on the deal, for the buyer and the seller.',
+      'Report something you paid for and it goes straight to the site\'s owners.',
+      'Pressing Pay twice can\'t charge you twice.']},
+    {date: '2026-12-25', version: '2.230.22', title: 'Gridpop: see your rank right after a game', kind: 'fix',
+     tags: ['Gridpop'], items: [
+      'The end card has a Leaderboard button, and on a computer there is a trophy in the top bar.',
+      'The Ranked switch is in the pause card, so nothing covers the key tips or your pieces, and the tips are bigger.']},
     {date: '2026-12-25', version: '2.230.21', title: 'Hotspot: nothing covers your keys any more', kind: 'fix',
      tags: ['Hotspot'], items: [
       'The Leaderboard and Ranked buttons no longer sit on the letter keys, the guess box or the far-to-near colour key.',

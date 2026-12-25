@@ -1343,6 +1343,15 @@ Missions, Story, the pause menu, the results, Warzone's room and last screen) ha
 20 px, or 8 above and below sideways, so on an iPhone held sideways the words in Settings were under the notch and its last
 rows under the bar at the bottom.
 
+**The clock and the scope on a phone (25 December 2026; test: `phone.js words`, nine shapes of phone, both languages).** A
+mission's clock (`MO.hud.clock('Guns called: 2:29')`: words, then ": ", then the time) stands in two lines on a phone, the
+words small above the time: in one line it ran into Under fire. Upright it is under the rounds left; sideways it is beside
+the radar, and the radio's words begin after it while it runs. Steady stands under the radar and your health sideways (it
+lay on the radar), and upright at your left thumb; `--st` is its top, and the breath bar hangs from it. Its words are beside
+it sideways and beside the radar upright (they lay under the radio's). On upright screens lower than 600 px there is no
+place left, so it stands in for Nade while you look through the scope, and Warzone's buttons fade for the four seconds its
+opening line is up. Computers look as they did.
+
 **A long goal on a phone (24 December 2026; test: `phone.js words`).** The goal at the top left takes three or four
 lines there. `hud.js` measures where it ends (`--ob`) and the radar, the health bar, the clock, the bar of whoever you
 look after and, upright, the compass and the radio hang from `--ru` (`index.html`), which is never above that; they used
