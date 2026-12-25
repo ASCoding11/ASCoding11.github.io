@@ -124,8 +124,10 @@ the podium too (`resultsAgain`). Once a driver has said they finished (`c.sure`)
 not the bots' list, not the driver's own page opened again. Their node stops saying so when they reload or leave, so the
 host passes finished results on in `fr` in its own node (`seat,fin,best,pen,uid,name`, joined by `|`, `Net.doneOf`), and
 `alreadyHome` fills them in for whoever missed them. Pages from before `fr` ignore it. The rating and the cosmetics go
-out once, by the final order (`settleResults`): at once when every driver's own time is in, otherwise after 2 s, or when
-the signal is back; leaving the room or the next race sends them first. While a page is cut off
+out once, by the final order (`settleResults`): at once when every driver's own time is in, otherwise after 3.5 s (a
+lost signal only shows after 3), or when the signal is back; leaving the room, the lobby, the next race and closing or
+reloading the page send them first (elo.js then rates the match on the next visit). A car that this page was driving
+and that turns out to be somebody's carries on from where it stands (`snapHere`), as a ghost once it is quiet. While a page is cut off
 from people who were still there it doesn't end the race by itself (`Net.away`, two minutes at most). Someone who has
 already finished and then drops out keeps their car, name and time (`adoptOrphans` passes them over). A car taken over
 part way round a lap gets no time for that lap (`c.part`), since nobody on the new page saw it start, and a car that
@@ -133,7 +135,10 @@ has been quiet for over 1.5 s can be driven through, by bots too.
 
 **Joining or reloading during a race** goes straight to the race, to watch until the next one (`afterJoin`; a bot has the
 car of someone who reloads). The round can come in while the page is still joining, so the lobby is only shown when no
-race is on; it used to be put over the running race and stay there.
+race is on; it used to be put over the running race and stay there. A party race has no bots, so there it goes the other
+way: a car leaves the track with its driver, and `onPlayerNode` puts it back (`race.gone`) when they come in again and
+start over. The page that came in later was never told who left before it, so four seconds after the start
+`dropMissing` takes away the cars whose drivers aren't in the room.
 
 **Track building (`buildTrack`, `buildWorld`):** every circuit is flat and built from its points: `roundCorners`
 eases any bend tighter than `MIN_R` (14 m) and runs until none is left (Monaco's hairpin needs about 2,000 passes;

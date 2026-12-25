@@ -170,16 +170,45 @@ test('slipstream: a driver who has finished and then reloads the page keeps thei
   ok(own.t === was.t && own.n === 'Ben' && !own.bot, `Ben's own screen: ${JSON.stringify(own)}, before: ${JSON.stringify(was)}`); await sleep(4000);
   const seen = await driver(a, b.uid); ok(seen.t === was.t && seen.n === 'Ben' && !seen.bot, `Ann's screen: ${JSON.stringify(seen)}, before: ${JSON.stringify(was)}`);
 });
-test('slipstream: a driver finishes and leaves while somebody has no signal, who still gets their name and result', { game: 'slipstream', players: 3 }, async ({ ps: [a, b, c], ok }) => {
+test('slipstream: a driver finishes and leaves while somebody has no signal, who still gets their name and result', { game: 'slipstream', players: 3 }, async ({ ps: [a, b, c], ok, code }) => {
   await oneLap([a, b, c], ok); await sleep(6000); await standStill(a); await standStill(c);
   const near = until(() => b.eval(() => __ss.race.me.P > __ss.track.L * .93), 200000, 200).then(() => c.line.cut()); ok(await bringHome(b), 'Ben never finished'); await near; ok(!(await driver(c, b.uid)).t, 'Cat should not have heard it');
   await sleep(1500); const was = await driver(a, b.uid); ok(was.t > 0, 'Ann never heard it'); await b.leave(); await sleep(6000); c.line.restore(); let seen;
   await until(async () => (seen = await driver(c, b.uid)).t === was.t, 20000); ok(seen.t === was.t && seen.n === 'Ben' && !seen.bot, `Cat's screen: ${JSON.stringify(seen)}, Ann's: ${JSON.stringify(was)}`);
+  // nobody sends that car any more, so it must not stand in Cat's way
+  const ghost = () => c.eval(u => { const q = __ss.race.cars.find(q => q.seat === __ss.race.uidSeat.get(u)); return q ? [q.ctrl, !!q.snap, q.ghostT > 0] : 'gone'; }, b.uid);
+  const through = async when => ok(await until(async () => { const g = await ghost(); return g === 'gone' || g[1] && g[2]; }, 6000), `the car of the driver who left is still solid ${when}: ` + await ghost());
+  await through('after the drop'); await c.reload(); await openGame(c, 'slipstream'); ok(await join(c, code), 'Cat could not come back in');
+  ok(await until(async () => (seen = await driver(c, b.uid)).t === was.t, 20000), 'after a reload Cat has: ' + JSON.stringify(seen)); await through('after a reload');
 });
 test('slipstream: a page that reloads during a race is back at the race, not in the lobby', { game: 'slipstream', players: 2 }, async ({ ps: [a, b], ok, code }) => {
   await inRace([a, b], ok); const id = await a.eval(() => __ss.race.id); await b.reload(); await openGame(b, 'slipstream'); ok(await join(b, code), 'Ben could not come back in');
   const st = () => b.eval(() => ({ s: __ss.state, id: __ss.race && __ss.race.id, lobby: [...document.querySelectorAll('#startNow')].some(e => e.offsetParent) })); ok(await until(async () => (await st()).id === id, 20000), 'the race never came back: ' + JSON.stringify(await st()));
   await sleep(1500); const s = await st(); ok(s.s === 'race' && !s.lobby, 'what Ben sees: ' + JSON.stringify(s)); ok(await a.eval(() => __ss.state) === 'race', "Ann's race stopped");
+});
+// the first driver's page ends the race, whoever is still out on the track
+const endNow = a => a.eval(() => { __ss.race.anyFin = 1; __ss.race.firstFinT = -999; });
+const results = (p, ms = 12000) => until(() => p.eval(() => __ss.state === 'results'), ms, 50);
+test('slipstream: a driver whose signal goes while the results are up is rated once, also when the lobby is back first', { game: 'slipstream', players: 2 }, async ({ ps: [a, b], ok }) => {
+  await inRace([a, b], ok); await b.eval(() => { window.__rep = []; BackRoomElo.report = o => { window.__rep.push(o); return Promise.resolve(null); }; });
+  await endNow(a); ok(await results(b), 'no results'); b.line.cut(); ok(await until(() => a.eval(() => __ss.state === 'lobby'), 30000), 'Ann is not back in the lobby'); await sleep(2000);
+  const early = await b.eval(() => window.__rep.length); b.line.restore(); ok(await until(() => b.eval(() => __ss.state === 'lobby'), 20000), 'Ben is not back in the lobby'); await sleep(4000);
+  const rep = await b.eval(() => window.__rep); ok(!early, 'rated before Ben had his signal back'); ok(rep.length === 1 && rep[0].opp.some(o => o.u === a.uid), `rated ${rep.length} times: ${JSON.stringify(rep).slice(0, 200)}`);
+});
+test('slipstream: a driver who reloads as soon as the results are up is still rated, once', { game: 'slipstream', players: 2 }, async ({ ps: [a, b], ok, code }) => {
+  const again = async () => { await b.reload(); await openGame(b, 'slipstream'); ok(await join(b, code), 'Ben could not come back in'); };   // (the page signs in when it goes into a room)
+  const games = () => b.eval(() => (JSON.parse(localStorage.getItem('elo:slipstream') || '{}').g || 0));
+  await inRace([a, b], ok); const was = await games(); await endNow(a); ok(await results(b), 'no results'); await again();
+  ok(await until(async () => await games() === was + 1, 30000), `rated games: ${was} before, ${await games()} after`); await again(); await sleep(14000); ok(await games() === was + 1, `rated ${await games() - was} times`);
+});
+test('slipstream: in a party race a driver who reloads is on the track again for everyone, and one who left is not', { game: 'slipstream', players: 3 }, async ({ ps: [a, b, c], ok }) => {
+  const party = 'pqwerty', ps = [a, b, c]; for (const p of ps) { await p.reload(); await openGame(p, 'slipstream'); ok(await join(p, party), p.name + ' could not get in'); p.uid = await p.eval(() => __ss.Net.uid); }
+  await inRace(ps, ok); ok(await a.eval(() => __ss.race.party && __ss.race.cars.length === 3), 'not a party race with three cars');
+  const on = (p, uid) => p.eval(u => { const s = __ss.race.uidSeat.get(u), q = __ss.race.cars.find(q => q.seat === s); return q ? { x: q.x, z: q.z, ctrl: q.ctrl } : null; }, uid);
+  await c.leave(); ok(await until(async () => !await on(a, c.uid), 20000), "Cat's car is still there"); await b.reload(); await openGame(b, 'slipstream'); ok(await join(b, party), 'Ben could not come back in');
+  ok(await until(() => b.eval(() => __ss.state === 'race' && !!__ss.race.me), 20000), 'Ben has no car'); await b.eval(() => { __ss.auto = true; });
+  ok(await until(async () => await on(a, b.uid), 8000), "Ann doesn't see Ben's car any more"); const p = await on(a, b.uid); await sleep(5000); const q = await on(a, b.uid);
+  ok(p && q && Math.hypot(p.x - q.x, p.z - q.z) > 15, `on Ann's screen Ben stands still: ${JSON.stringify([p, q])}`); ok(!await on(b, c.uid), "Cat, who left, stands on Ben's track"); ok((await on(b, a.uid)), "Ben doesn't see Ann");
 });
 test('slipstream: a finish that arrives after the results are up changes the place in the headline too, and the rating goes by it', { game: 'slipstream', players: 2 }, async ({ ps: [a, b], ok }) => {
   await oneLap([a, b], ok); await b.eval(() => { window.__rep = []; BackRoomElo.report = o => { window.__rep.push(o); return Promise.resolve(null); }; });
