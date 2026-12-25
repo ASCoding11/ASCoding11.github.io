@@ -212,7 +212,7 @@ body.touch.prac #hint{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 70px)}
       <button class="btn alt kbonly" type="button" id="keysBtn">Controls</button>
       <div data-lang-toggle></div>
     </div>
-    <p class="note kbonly" style="color:var(--ink-2);text-align:center;margin:0">Press <kbd data-kb="act" data-kb-short>Space</kbd> or click to jump · <kbd data-kb="pause" data-kb-short>Esc</kbd> pause · <kbd data-kb="restart" data-kb-short>R</kbd> restart</p>
+    <p class="note kbonly" style="color:var(--ink-2);text-align:center;margin:0">Press <kbd data-kb="act" data-pad-name="a" data-kb-short>Space</kbd> or click to jump · <kbd data-kb="pause" data-pad-name="menu" data-kb-short>Esc</kbd> pause · <kbd data-kb="restart" data-pad-name="y" data-kb-short>R</kbd> restart</p>
     <p class="note touchonly" style="color:var(--ink-2);text-align:center;margin:0">Tap anywhere to jump. Hold to keep going.</p>
   </div>
 
@@ -220,6 +220,7 @@ body.touch.prac #hint{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 70px)}
     <div class="card" style="min-width:min(340px,100%)">
       <h2>Paused</h2>
       <p class="note" id="pauseInfo" data-noi18n></p>
+      <div data-pad-list hidden></div>
       <div class="row" style="margin-top:10px"><button class="btn big" type="button" id="resume">Resume</button></div>
       <div class="row" style="margin-top:10px"><button class="btn alt" type="button" id="restartBtn">Restart</button><button class="btn alt" type="button" id="pracBtn">Practice: off</button></div>
       <div class="setting"><span>Music</span><input type="range" min="0" max="100" id="pMv" aria-label="Music volume"></div>
@@ -293,6 +294,7 @@ body.touch.prac #hint{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 70px)}
   </div>
 </div>
 <script src="../keybinds.js"></script>
+<script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
 <script>
 // ==CORE==
 // Everything that decides what happens in a run lives here, with no DOM, canvas or audio in it, so a test can run it
@@ -2125,8 +2127,26 @@ var BV = (function () {
   // ================================================================ GAME FLOW
   var GAME = { state: 'menu', L: null, S: null, meta: null, mode: 'play', t0: 0, att: 1, deadAt: 0, cps: [], won: 0, wonAt: 0, lastPct: -1, showHit: false, kickI: 0, pulse: 0, startHeld: false, from: null };
   var queue = [];          // timestamped presses: {t: performance.now() ms, down}
-  var held = { keys: new Set(), ptr: new Set() };
-  function anyHeld() { return held.keys.size > 0 || held.ptr.size > 0; }
+  var held = { keys: new Set(), ptr: new Set(), pad: 0 };
+  function anyHeld() { return held.keys.size > 0 || held.ptr.size > 0 || held.pad > 0; }
+  // controllers (../controls.js), read at the top of every frame. The browser gives a controller's press no time stamp: it
+  // happened somewhere since the last frame, so it counts from halfway (padT).
+  var padT = 0;
+  var PAD = Controls.pad({
+    playing: function () { return CAL.on || GAME.state === 'play'; },
+    buttons: { a: 'act', b: 'act', x: 'act', rt: 'act', lt: 'act', up: 'act', y: 'restart', lb: 'cpPut', rb: 'cpDel' },
+    press: function (k, on) {
+      if (CAL.on) { if (on && k === 'act') calTap(padT || performance.now()); return; }
+      if (k === 'act') { held.pad = Math.max(0, held.pad + (on ? 1 : -1)); if (GAME.state === 'play' && (on || !anyHeld())) push(on, padT || performance.now()); }
+      else if (on) { if (k === 'restart') giveUp(); else if (k === 'cpPut') cpPut(false); else cpDel(); }
+    },
+    labels: { act: 'Jump / act', restart: 'Restart', cpPut: 'Place checkpoint (practice)', cpDel: 'Remove checkpoint (practice)' },
+    pause: function () { if (CAL.on) $('calClose').click(); else if (!GAME.won) pauseGame(); }, resume: resumeGame,
+    back: function () { var l = { results: 'resMenu', calib: 'calClose', codeBox: 'codeClose', ed: 'edBack' }; for (var k in l) if (!$(k).hidden) { $(l[k]).click(); return; } return false; },
+    first: '#resume,#resNext,#resAgain,#calUse,#calGo,#codeOk,#sMv,#levels .btn,#newLv',
+    change: function (on) { if (on) audioInit(); }
+  });
+  function giveUp() { if (!GAME.S.dead && !GAME.won) { GAME.S.dead = 1; die(); } }
   function push(down, ts) { queue.push({ t: ts == null ? performance.now() : ts, down: down }); }
 
   function levelMeta(i) { var d = BV.LEVELS[i]; return { kind: 'main', i: i, id: d.id, name: d.name, d: d }; }
@@ -2164,8 +2184,8 @@ var BV = (function () {
     GAME.lastPct = -1; updateHud(true);
     var r = rec(GAME.meta.id);
     var hint = '';
-    if (GAME.meta.kind === 'main' && GAME.meta.i === 0 && (r.a || 0) + GAME.att <= 3) hint = TX(document.body.classList.contains('touch') ? 'Tap to jump · hold to keep hopping' : 'Space or click to jump · hold to keep hopping');
-    else if (first && GAME.mode === 'practice') hint = TX(document.body.classList.contains('touch') ? 'Practice: checkpoints save themselves; Save point adds one' : 'Practice: checkpoints save themselves; Z adds one, X removes it');
+    if (GAME.meta.kind === 'main' && GAME.meta.i === 0 && (r.a || 0) + GAME.att <= 3) hint = PAD.on ? TX('{k} to jump · hold to keep hopping', { k: PAD.name('a') }) : TX(document.body.classList.contains('touch') ? 'Tap to jump · hold to keep hopping' : 'Space or click to jump · hold to keep hopping');
+    else if (first && GAME.mode === 'practice') hint = PAD.on ? TX('Practice: checkpoints save themselves; {a} adds one, {b} removes it', { a: PAD.name('lb'), b: PAD.name('rb') }) : TX(document.body.classList.contains('touch') ? 'Practice: checkpoints save themselves; Save point adds one' : 'Practice: checkpoints save themselves; Z adds one, X removes it');
     showHint(hint);
     if (S.n === 0) { if (first) { var f0 = S.f; clearTimeout(beginAttempt.tip); beginAttempt.tip = setTimeout(function () { if (GAME.state === 'play') noteForm(f0, true); }, 2100); } else noteForm(S.f, true); }
   }
@@ -2251,6 +2271,7 @@ var BV = (function () {
   var MENU = { x: 0, L: null, t: 0 };
   function frame(now) {
     requestAnimationFrame(frame);
+    padT = (now + Math.max(lastFrame, now - 34)) / 2; PAD.poll(); padT = 0;
     var dt = Math.min(0.1, (now - lastFrame) / 1000); lastFrame = now;
     fpsN++; fpsT += dt; if (fpsT > 1) { FPS = fpsN / fpsT; fpsN = 0; fpsT = 0; }
     tick(now, dt);
@@ -2339,7 +2360,7 @@ var BV = (function () {
     if (GAME.state === 'play') {
       if (KB.is('act', c)) { if (!e.repeat && !held.keys.has(c)) { held.keys.add(c); push(true, e.timeStamp); } return; }
       if ((c === 'Escape' || KB.is('pause', c)) && !e.repeat) { pauseGame(); return; }
-      if (KB.is('restart', c) && !e.repeat) { if (!GAME.S.dead && !GAME.won) { GAME.S.dead = 1; die(); } return; }
+      if (KB.is('restart', c) && !e.repeat) { giveUp(); return; }
       if (KB.is('cpPut', c) && !e.repeat) { cpPut(false); return; }
       if (KB.is('cpDel', c) && !e.repeat) { cpDel(); return; }
     } else if (GAME.state === 'paused') {
@@ -2353,8 +2374,9 @@ var BV = (function () {
   addEventListener('keyup', function (e) {
     if (held.keys.has(e.code)) { held.keys.delete(e.code); if (!anyHeld() && GAME.state === 'play') push(false, e.timeStamp); }
   });
-  function blurAll() { if (held.keys.size || held.ptr.size) { held.keys.clear(); held.ptr.clear(); if (GAME.state === 'play') push(false); } }
-  addEventListener('blur', function () { blurAll(); if (GAME.state === 'play' && !GAME.won && !GAME.S.dead) pauseGame(); });
+  function blurAll() { if (anyHeld()) { held.keys.clear(); held.ptr.clear(); held.pad = 0; if (GAME.state === 'play') push(false); } }
+  Controls.letGo(blurAll);
+  addEventListener('blur', function () { if (GAME.state === 'play' && !GAME.won && !GAME.S.dead) pauseGame(); });
   document.addEventListener('visibilitychange', function () { if (document.hidden) { blurAll(); if (GAME.state === 'play' && !GAME.won) pauseGame(); } else if (A.ctx && A.ctx.state === 'suspended') A.ctx.resume(); });
   // Tap or click anywhere on the stage (not on a button) acts.
   $('app').addEventListener('pointerdown', function (e) {
@@ -2427,6 +2449,7 @@ var BV = (function () {
     $('pause').hidden = true; GAME.state = 'play';
     var S = GAME.S, lead = 0.25;
     GAME.t0 = performance.now() + lead * 1000 - S.n / HZ * 1000;
+    BV.input(S, anyHeld());   // paused while holding: let go, or the next press would count for nothing
     if (!S.dead) musicStart(GAME.L.song, S.n / HZ, lead);
   }
   $('pauseBtn').addEventListener('click', function () { if (GAME.state === 'play') pauseGame(); else if (GAME.state === 'paused') resumeGame(); });
