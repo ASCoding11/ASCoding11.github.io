@@ -117,6 +117,14 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.204.1', title: 'Showdown: clear of the notch', kind: 'fix',
+     tags: ['Showdown'], items: [
+      'The menu and the top bar, with its Leave button, keep clear of the notch when you hold your phone sideways.']},
+    {date: '2026-12-24', version: '2.204', title: 'Smash Dudes: the menus by controller too', kind: 'feature',
+     tags: ['Smash Dudes'], items: [
+      'The menus work with a controller too, and unplugging it pauses',
+      'Tips and the pause menu name the buttons on your own Xbox, PlayStation or Nintendo controller',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
     {date: '2026-12-24', version: '2.203.2', title: 'The Marketplace fits your phone, however long the text', kind: 'fix',
      items: [
       'Long item names, places and offer notes go onto the next line instead of pushing the page off the side of the screen.',

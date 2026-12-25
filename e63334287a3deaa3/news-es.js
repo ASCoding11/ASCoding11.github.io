@@ -7,6 +7,14 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Showdown: clear of the notch": "Showdown: lejos de la muesca",
+    "Showdown": "Showdown",
+    "The menu and the top bar, with its Leave button, keep clear of the notch when you hold your phone sideways.": "El menú y la barra de arriba, con su botón de salir, quedan lejos de la muesca cuando giras el móvil.",
+    "Smash Dudes: the menus by controller too": "Smash Dudes: también los menús con el control",
+    "Smash Dudes": "Smash Dudes",
+    "The menus work with a controller too, and unplugging it pauses": "Los menús también se manejan con el control, y si se desconecta, el juego se pausa",
+    "Tips and the pause menu name the buttons on your own Xbox, PlayStation or Nintendo controller": "Las pistas y el menú de pausa nombran los botones de tu propio control de Xbox, PlayStation o Nintendo",
+    "Keys no longer stick after a Cmd shortcut on a Mac": "Las teclas ya no se quedan pulsadas después de un atajo con Cmd en un Mac",
     "The Marketplace fits your phone, however long the text": "El Marketplace cabe en tu móvil, por largo que sea el texto",
     "Long item names, places and offer notes go onto the next line instead of pushing the page off the side of the screen.": "Los nombres de artículos, lugares y notas de oferta largos pasan a la línea siguiente en vez de sacar la página de la pantalla.",
     "Item names get two lines on a phone, so you can tell two calculators apart.": "Los nombres de los artículos ocupan dos líneas en el móvil, para que puedas distinguir dos calculadoras.",
