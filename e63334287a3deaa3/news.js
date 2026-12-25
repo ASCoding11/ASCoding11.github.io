@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.223.2', title: 'Whole pictures on the Games page', kind: 'fix',
+     items: [
+      'Every card on the public Games page shows the whole screenshot instead of a narrow slice, and each game\'s page has a sharp picture on computers.']},
     {date: '2026-12-24', version: '2.223.1', title: 'Stringwatch stays smooth after a break', kind: 'fix',
      tags: ['Stringwatch'], items: [
       'Leaving the game and coming back no longer makes it slower each time. Your phone stays cooler too, as nothing is drawn twice.']},

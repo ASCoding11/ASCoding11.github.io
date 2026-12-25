@@ -7,6 +7,8 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Whole pictures on the Games page": "Imágenes completas en la página de juegos",
+    "Every card on the public Games page shows the whole screenshot instead of a narrow slice, and each game's page has a sharp picture on computers.": "Cada tarjeta de la página pública de juegos muestra la captura entera en vez de una franja estrecha, y la página de cada juego tiene una imagen nítida en computadoras.",
     "Stringwatch stays smooth after a break": "Stringwatch sigue fluido después de una pausa",
     "Stringwatch": "Stringwatch",
     "Leaving the game and coming back no longer makes it slower each time. Your phone stays cooler too, as nothing is drawn twice.": "Salir del juego y volver ya no lo hace más lento cada vez. Tu teléfono también se calienta menos, porque nada se dibuja dos veces.",
