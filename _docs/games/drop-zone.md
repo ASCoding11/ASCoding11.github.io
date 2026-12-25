@@ -420,6 +420,22 @@ the leading leg) that comes down on the leading foot. It is drawing only, the sa
 hit areas and shots don't use it. Measured at 60 pictures a second, the most a leg or knee turned in one picture at a
 take-off, landing or glider opening went from 50 to 80 degrees to about 25.
 
+**Real steps, hits and falls (December 2026):** how the body moves on foot comes from motion capture, as small tables of
+numbers in `index.html` (no files to load) taken from the site's MotionKit; whose moves they are is in
+`motionkit/CREDITS.md`. `GAIT` is a walk, a jog and a sprint: the path of the foot seen from the hip, how low the hips
+are, and how the chest, hips, left arm and elbow turn. `gaitMix` picks the mix for a speed, `gaitLeg` says where a foot
+is, `legTo` bends the leg to get there. While a foot is down it goes back exactly as fast as the body goes forward, so
+it doesn't slide (`LEG_U`, the drawn leg, sets the length of a step, not `LEG_L`, which is only for crawling). The legs
+turn up to 46 degrees toward the way the body is moving and step sideways or backward for the rest (`u.lt_`). `hurtFx`
+is a hit seen on this screen, your own, a bot's, or from another player's `s` event (nothing new is sent): the chest is
+pushed the way the shot went and comes back (`FLINCH`). `fallPose` is a knockout: thrown over by 40 damage or more or a
+head shot (`FALLS.back`), otherwise the knees give way (`FALLS.limp`), backward or forward by where the shot came from,
+no further than there is room; a crowbar's victim waits for the bar to land (`SWING_HIT`); somebody already down lies
+still. It is all drawing: hit areas, aim, speed and damage don't use any of it. With reduced motion there is no flinch
+and a knockout topples over as before. Against the sine curves it replaced: the body goes up and down 5 cm in a run
+instead of 18, a planted foot slips about 0.4 cm a picture instead of 1.1, and nothing goes under the ground (3 cm
+before); one character costs about 0.001 ms more.
+
 **Steps and the camera:** `moveEntity` puts a step up or down into `e.sy` (how far the body is still drawn from where it
 is, at most 0.65 m), which eases away; the camera follows it, so stairs and kerbs don't jolt the view. Touching down
 from the glider, the camera comes in from 7 m to 4 m over about a third of a second (`camAir`) instead of in one

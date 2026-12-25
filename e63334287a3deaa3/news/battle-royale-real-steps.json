@@ -1,0 +1,21 @@
+{
+  "kind": "fix",
+  "title": "Battle Royale: everyone runs, takes a hit and falls like a real person",
+  "tags": [
+    "Battle Royale"
+  ],
+  "items": [
+    "Running, jogging and walking follow real footsteps: heels kick up, knees drive through, and planted feet stay put.",
+    "Take a shot and you see it: the body jolts the way the bullet was going, on every player's screen.",
+    "A heavy hit throws you off your feet, forward or back. A light one, or the storm, and your knees give way.",
+    "Speed, aim, damage and hit areas are exactly the same as before."
+  ],
+  "es": {
+    "Battle Royale: everyone runs, takes a hit and falls like a real person": "Battle Royale: todos corren, reciben golpes y caen como personas de verdad",
+    "Running, jogging and walking follow real footsteps: heels kick up, knees drive through, and planted feet stay put.": "Correr, trotar y caminar siguen pasos reales: los talones suben, las rodillas empujan y el pie apoyado no resbala.",
+    "Take a shot and you see it: the body jolts the way the bullet was going, on every player's screen.": "Si recibes un disparo, se nota: el cuerpo se sacude hacia donde iba la bala, en la pantalla de todos.",
+    "A heavy hit throws you off your feet, forward or back. A light one, or the storm, and your knees give way.": "Un golpe fuerte te tira al suelo, hacia delante o hacia atrás. Con uno flojo, o con la tormenta, te fallan las rodillas.",
+    "Speed, aim, damage and hit areas are exactly the same as before.": "La velocidad, la puntería, el daño y las zonas de impacto son exactamente los mismos de antes.",
+    "Battle Royale": "Battle Royale"
+  }
+}
