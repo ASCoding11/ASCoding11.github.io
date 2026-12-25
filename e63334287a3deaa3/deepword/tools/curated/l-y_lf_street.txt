@@ -35,6 +35,8 @@ Parking meters
 Hot dog stand
 Lights
 --- 30
+Houses
+Mailbox
 
 [lure]
 Potholes
@@ -46,7 +48,27 @@ Graffiti
 [gem]
 Manhole cover
 Street performer
-Mailbox
 Scaffolding
 Parking ticket
 Newspaper box
+
+[add]
+Houses|house
+Offices|office
+Bin|bins|wheelie bin
+Chewing gum
+Traffic warden
+Railings
+Pub
+Motorcycle|motorbike
+Apartment building|flats
+Curb|kerb
+Crosswalk|crossing
+Trash|rubbish
+Mailbox|post box|postbox
+Phone booth|phone box
+Dog poop|dog poo
+ATM|cash machine
+Billboard|advert|adverts
+Stroller|pram
+Security camera|cctv

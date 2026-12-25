@@ -178,3 +178,9 @@ mapleleaf mussel
 floater mussel
 banbury springs lanx
 false tree coral
+
+[add]
+Shellfish
+Lugworm
+Periwinkle|winkle|winkles
+Sea worm|worm|worms

@@ -36,6 +36,8 @@ Right field
 Center field
 --- 30
 Cornerback
+Left back
+Right back
 
 [gem]
 Libero

@@ -35,6 +35,7 @@ Monsters University
 Back to the Future
 Descendants
 --- 30
+American Pie
 
 [gem]
 Pretty in Pink
@@ -72,3 +73,24 @@ f k it list
 getting my brother laid
 stoned age
 private school
+
+[add]
+American Pie
+Superbad
+Easy A
+Animal House
+21 Jump Street
+Booksmart
+Project X
+Old School
+Turning Red
+Inside Out 2
+John Tucker Must Die
+St Trinian's
+Kes
+Cruel Intentions
+Fast Times at Ridgemont High
+Do Revenge
+Barely Lethal
+Van Wilder
+Bill & Ted's Excellent Adventure|Bill and Ted

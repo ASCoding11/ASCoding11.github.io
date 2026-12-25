@@ -66,7 +66,7 @@ neck pull
 rollover
 hip circles
 mermaid
-shoulder bridge
+shoulder bridge|bridge
 spine stretch forward
 Pilates reformer|reformer Pilates
 Pilates ring|magic circle
@@ -301,7 +301,7 @@ hypopressives
 belly breathing
 drawing-in maneuver
 abdominal bracing
-Kegels|pelvic floor exercises
+Kegels|pelvic floor exercises|pelvic floor
 pelvic tilts
 pelvic curl
 heel slides
@@ -675,3 +675,6 @@ pull-up knee raise
 chin-up hold
 dead hang knee raise
 arch hang
+Windmills|windmill
+push-ups|press ups|press-ups
+crunches|stomach crunches

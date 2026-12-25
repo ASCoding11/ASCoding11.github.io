@@ -1,5 +1,5 @@
 // Overland: from one country to another by naming the ones in between
-import { TODAY, EVE, seen, fourInARow, WON, LOST, counted, untouched, notCounted, help, mode } from './_daily.mjs';
+import { TODAY, EVE, seen, fourInARow, WON, LOST, counted, untouched, notCounted, help, mode, night, ownBreaks, TYPING } from './_daily.mjs';
 import { say } from './_six.mjs';
 // a shortest way, found here from the list of neighbours
 const way = t => t.eval(() => { const { a, b } = __ov.st, from = { [a]: null }, q = [a]; for (const x of q) for (const y of Geo.byId[x].nb) if (!(y in from)) { from[y] = x; q.push(y); } const r = []; for (let x = from[b]; x !== a; x = from[x]) r.unshift(Geo.byId[x].name); return r; });
@@ -24,6 +24,7 @@ export default {
   saves: ['overland:day'], saved: () => [document.querySelector('#route').textContent, document.querySelector('#need').textContent, document.querySelector('#list').textContent],
 
   rules: {
+    ...night('overland', { box: 'input[enterkeyhint=go]', at: () => [__ov.st.day, !!__ov.st.done], did: () => __ov.st.guesses, part: t => say(t, 'Fiji'), win: async t => { for (const c of await way(t)) await say(t, c); } }),
     'the shortest way wins, and is perfect': { spec: fourInARow('overland'), test: async t => {
       const w = await way(t); t.same(await t.text('#need b'), String(w.length), 'countries on the shortest way');
       for (const c of w) { t.need(await t.eval(() => !__ov.st.done), 'it ended before the way was whole'); await say(t, c); t.same(await t.eval(() => [...document.querySelectorAll('#list .tag2')].pop().textContent), 'on route', c); }
@@ -53,7 +54,7 @@ export default {
     } },
     [NIGHT]: { spec: LATE, test: async t => {
       await winLate(t); await t.needs(() => __ov.st.done && __ov.st.win, 100, 'the way was named, but it did not win'); const days = () => t.eval(() => { const o = JSON.parse(localStorage['daily:overland']); return [Object.keys(o.days).filter(d => o.days[d].win).sort(), o.played, o.wins, o.last]; }), want = [[EVE, TODAY], 7, 6, TODAY];
-      t.same(await days(), want, 'the days won, played, wins and the last day'); await t.run(4000); await t.press('.modal .x'); await t.run(1500); t.same([await t.eval(() => [__ov.st.day, __ov.st.done, __ov.st.guesses.length]), await days()], [['20261221', false, 0], want], 'the new trip, and the record beside it');
+      t.same(await days(), want, 'the days won, played, wins and the last day'); await t.run(4000); await t.press('.modal .x'); await t.run(62000); t.same([await t.eval(() => [__ov.st.day, __ov.st.done, __ov.st.guesses.length]), await days()], [['20261221', false, 0], want], 'the new trip, and the record beside it');
     } },
     [KEEPS]: { spec: LATE, test: async t => {
       const [first] = await way(t); await say(t, first); await past(t); t.same(await names(t), [first], 'the guesses left after midnight');
@@ -61,24 +62,21 @@ export default {
     } },
     'everything can be reached on a phone when it is over': { size: 'phone', test: async t => { for (const c of await way(t)) await say(t, c); await t.run(4000); await t.press('.modal .x'); await t.fits('the end'); } },
   },
-  known: [
-    { test: KEEPS, has: 'the guesses left after midnight', bug: 'at midnight a half-done trip of the day is swapped for the next one, and its guesses are gone' },
-    { test: KEEPS, has: 'the streak after a win past midnight', bug: 'a daily trip won after midnight counts for its day, but the streak starts again at 1' },
-  ],
   breaks: [
+    ...ownBreaks('G.Daily.due(st.day, st.done, ', 'st.t0', 'G.Daily.put(SLUG, '),
     { name: 'a detour scores all its guesses', find: 'score: win ? over : null', put: 'score: win ? n : null', test: DETOUR },
     { name: 'a detour is never seen', find: "s <= D + 2 ? 'yellow'", put: "s <= D ? 'yellow'", test: DETOUR },
     { name: 'the same country counts twice', find: 'used: id => st && (st.guesses.indexOf(id) >= 0)', put: 'used: () => false', test: DETOUR },
     { name: 'the shortest way shown leaves a country out', find: 'if (!cur) break; r.push(cur); }', put: 'if (!cur) break; r.push(cur); }\n  r.splice(1, 1);', test: DETOUR },
-    { name: 'an unlimited trip is saved over the day', find: "function save() { if (st.mode === 'daily')", put: 'function save() { if (true)', test: FREE },
+    { name: 'an unlimited trip is saved over the day', find: "function save() { if (st.mode === 'daily') G.Daily.put(SLUG, {", put: "function save() { G.store.set(SLUG + ':day', {", test: FREE },
     { name: 'a loss in unlimited ends the streak', find: "if (st.mode === 'daily') {\n    G.Daily.finish(SLUG, st.day,", put: '{ G.Daily.finish(SLUG, G.today(),', test: FREE },
     { name: 'a trip counts for the day it is finished on', find: 'G.Daily.finish(SLUG, st.day,', put: 'G.Daily.finish(SLUG, G.today(),', test: NIGHT },
-    { name: 'midnight takes away what you are typing', find: '&& !box.input.value) start', put: ') start', test: NIGHT },
+    { name: 'midnight takes away what you are typing', find: '&& !box.input.value) start', put: ') start', test: TYPING },
     { name: 'the way is never found', find: 'if (routeThrough(set)) finish(true);\n  else if', put: 'if', test: 'the shortest way wins, and is perfect' },
     { name: 'a perfect way scores one over', find: 'over = n - st.short;\n  if', put: 'over = n - st.short + 1;\n  if', test: 'the shortest way wins, and is perfect' },
     { name: 'the guesses never run out', find: 'else if (st.guesses.length >= st.max) finish(false);', put: '', test: 'a country off the way costs a guess, and running out loses' },
     { name: 'the start counts as a guess', find: "if (c.id === st.a || c.id === st.b) {", put: 'if (false) {', test: 'a country off the way costs a guess, and running out loses' },
-    { name: 'the guesses of the day are not kept', find: "G.store.set(SLUG + ':day', {", put: '(() => {})({' },
+    { name: 'the guesses of the day are not kept', find: 'G.Daily.put(SLUG, {', put: '(() => {})({' },
     { name: 'unlimited counts for the day', find: "if (st.mode === 'daily') {\n    G.Daily", put: '{ st.day = G.today(); G.Daily' },
   ],
 };

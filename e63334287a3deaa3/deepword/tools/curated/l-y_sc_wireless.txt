@@ -32,6 +32,7 @@ radio station
 remote control car
 Wii remote
 spaceship
+satellite dish
 
 [gem]
 AirTag
@@ -49,7 +50,7 @@ Smartphone|smart phone
 Cell phone|cellphone|mobile phone
 Flip phone
 Android phone
-Wireless headphones|bluetooth headphones
+Wireless headphones|bluetooth headphones|headphones
 Bluetooth headset
 Noise-cancelling headphones
 Amazon Echo|echo dot
@@ -106,7 +107,7 @@ Cockpit radio
 Satellite TV|dish network|directv
 Satellite receiver
 Cable box
-Set-top box
+Set-top box|sky box
 Fire TV stick|firestick
 Streaming stick
 Smart TV remote
@@ -413,7 +414,7 @@ Rooftop antenna
 Rabbit ears
 Yagi antenna
 Dish antenna
-Radio mast
+Radio mast|mast
 TV tower
 Eiffel Tower
 CN Tower
@@ -902,3 +903,7 @@ Nerf blaster with app
 Electric skateboard
 Boosted board
 Onewheel
+phone|mobile
+cell tower|phone mast|mobile mast
+antenna|aerial
+wireless keyboard|keyboard

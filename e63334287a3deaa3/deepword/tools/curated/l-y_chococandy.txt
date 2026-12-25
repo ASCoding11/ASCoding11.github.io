@@ -48,3 +48,29 @@ symphony
 
 [drop]
 jolly rancher gummies
+
+[add]
+Celebrations
+Picnic|picnic bar
+Time Out
+Revels
+Matchmakers
+Thorntons
+Green and Black's|green and blacks|green & blacks
+Topic|topic bar
+galaxy minstrels|minstrels
+cadbury roses|roses
+cadbury heroes|heroes
+cadbury fudge|fudge
+chocolate buttons|buttons
+snickers|marathon
+nestle quality street|quality street
+nestle milkybar|milkybar|milky bar
+nestle toffee crisp|toffee crisp
+Cadbury Freddo|freddo
+nestle munchies|munchies
+black magic chocolates|black magic
+cadbury milk tray|milk tray
+nestle drifter|drifter
+Cadbury Starbar|starbar|star bar
+Cadbury Daim|daim|dime|dime bar|daim bar

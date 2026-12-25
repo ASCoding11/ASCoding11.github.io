@@ -35,6 +35,7 @@ Capri
 Florence Cathedral
 Naples
 --- 30
+Gondolas
 
 [gem]
 Alberobello
@@ -44,3 +45,9 @@ Matera
 Blue Grotto
 Villa d'Este
 Bocca della Verita
+
+[add]
+Gondolas|gondola
+Shroud of Turin|turin shroud
+Monza|monza circuit
+St. Peter's Basilica|st peters

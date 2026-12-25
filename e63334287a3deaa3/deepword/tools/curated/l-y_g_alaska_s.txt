@@ -44,3 +44,7 @@ Kotzebue
 Little Diomede
 Attu
 Santa Claus House
+
+[add]
+Inside Passage
+Alyeska

@@ -49,7 +49,7 @@ sliced almonds
 [add]
 # ---- sprinkles, sugars and icings
 Jimmies
-Dragées|dragees|silver dragees
+Dragées|dragees|silver dragees|silver balls|edible balls
 Sugar pearls
 Confetti sprinkles
 Sugar crystals
@@ -309,7 +309,7 @@ Freeze dried strawberries
 Freeze dried raspberries
 Goji berries
 Currants
-Golden raisins
+Golden raisins|sultanas
 Craisins
 Cloves
 Bay leaves
@@ -435,7 +435,7 @@ Caramel drizzle
 Candy melt drizzle
 Candy wafers
 Chocolate discs
-Chocolate buttons
+Chocolate buttons|white buttons|giant buttons
 Chocolate pretzels
 Yogurt pretzels
 Yogurt raisins
@@ -505,3 +505,11 @@ Trolli
 Trolli Sour Brite Crawlers
 Albanese gummies
 Gummy bears mini
+Strawberry laces|laces
+Nuts
+Icing pens|edible pens
+Rainbow drops
+Edible flowers
+candy|sweets
+maraschino cherry|cherries
+sour belts|fizzy belts

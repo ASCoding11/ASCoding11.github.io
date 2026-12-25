@@ -180,3 +180,6 @@ flask|hip flask
 Candy|Sweets
 Cookies|Biscuits
 Gift basket|hamper
+Beer|beers
+Whisky|whiskey|scotch
+Wine|bottle of wine

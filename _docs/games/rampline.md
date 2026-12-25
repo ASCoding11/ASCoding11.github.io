@@ -156,7 +156,7 @@ wheel or Q/E for the build height), a palette (keys 1–0 for the first ten), cl
 preview shows arrows where the road leaves), right-click, X then click, or the bin to delete, the select tool (V:
 click, Shift-click or drag a box) to move (M, or M over a piece to pick it up), copy (Ctrl+C), cut (Ctrl+X), paste
 (Ctrl+V, R turns the group, Esc cancels and puts a moved group back) or delete pieces, Ctrl+Z / Ctrl+Y undo and redo
-(200 steps), Look (theme), a check, Test drive (T), Share, and Publish (in Track builder's list).
+(200 steps, each holding the pieces and the look: `edSnap`), Look (theme), a check, Test drive (T), Share, and Publish (in Track builder's list).
 
 **Share codes:** `RL1.` + base64url of: version 1, name length + UTF-8 name (≤ 40 bytes), piece count (2 bytes), 5
 bytes a piece (type, x + 128, z + 128, y, turn + 4 × walls), then an FNV-1a checksum (4 bytes); version 2 is the
