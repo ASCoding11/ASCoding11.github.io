@@ -227,7 +227,7 @@ body.mp.touch #t-hit:not(.show){display:block;border-color:rgba(228,220,198,.4);
 .lng{--panel:transparent;--accent:var(--brass);--accent-ink:#14110a}
 #t-swap{right:var(--gr);top:calc(var(--gt) + 50px);width:104px;height:48px;border-radius:6px;border-color:transparent;background:none;font-size:0}
 #t-map{right:calc(var(--gr) + 50px);top:var(--gt);width:42px;height:42px;border-radius:6px;font-size:11px;letter-spacing:.04em}
-body.touch #h-nade b{font-size:16px;white-space:nowrap;padding:3px 10px;top:62px}
+body.touch #h-nade b{font-size:15px;line-height:17px;max-width:112px;padding:3px 8px;top:38px;left:-26px}@media(orientation:landscape) and (max-height:380px){body.touch #h-nade b{left:-90px}}@media(max-width:359px){body.touch #h-nade b{left:-94px;top:-7px}}      /* (two short lines, clear of the buttons beside it, Hit among them) */
 #t-board{display:none;right:calc(var(--gr) + 100px);top:var(--gt);width:42px;height:42px;border-radius:6px;font-size:11px;letter-spacing:.02em}body.mp.touch #t-board{display:block}@media (max-width:599px) and (min-height:461px){#t-board{right:var(--gr);top:calc(var(--gt) + 250px)}}
 #t-steady{left:calc(var(--gl) + 18px);bottom:calc(var(--gb) + 168px);width:72px;height:72px;display:none;border-color:var(--brass);color:var(--brass)}#t-steady.show{display:block}
 /* touch screens: ammunition top right, the radar under the objective, health under the radar, the radio's band below */
@@ -383,6 +383,8 @@ body.touch .t-keys{display:none}@media (max-height:720px){.t-keys{display:none}}
 }
 /* a very low window (the smallest phones sideways, or a phone's browser with its bars): the bars three by three, so the name above them and the last bar are both on the screen */
 @media (max-height:360px){#title .t-col{width:min(520px,78vw)}#t-menu{grid-template-columns:repeat(3,1fr);margin-top:8px}#t-menu .btn{height:40px;font-size:11.5px;letter-spacing:.1em;padding:0 6px}#title .t-line,#title .t-desc{font-size:13px;line-height:1.3;margin-top:6px}}
+/* small phones sideways: no room for the gun's name beside the radio's words, which ran over it (the grenades left are on Nade) */
+@media (max-height:460px) and (max-width:759px){body.touch .h-ammo small,body.touch .h-ammo #h-nd{display:none}}
 /* the smallest phones sideways: what you can do, and its button, to the left of the buttons under your right thumb */
 @media (max-height:460px) and (max-width:700px){#compass{width:42vw}.h-obj b{font-size:13px;letter-spacing:.04em}.h-obj span{font-size:12px;letter-spacing:.04em;gap:2px 3px;flex-wrap:wrap;margin-right:-8px}.h-obj i{width:7px;height:7px;margin:0 1px}body.touch #t-use{left:auto;margin:0;right:calc(var(--gr) + 314px);top:auto;bottom:calc(var(--gb) + 48px)}
   body.touch .h-prompt{left:auto;right:calc(var(--gr) + 304px);transform:none;top:auto;bottom:calc(var(--gb) + 95px);gap:3px}body.touch .h-prompt span{font-size:11.5px;line-height:14px;letter-spacing:0;max-width:calc(100vw - 420px)}body.touch .h-prompt u{width:120px}body.touch .h-msg{font-size:13px;line-height:16px}body.touch .h-wave{font-size:17px;letter-spacing:.06em}body.touch #h-hint{top:calc(var(--gt) + 77px)!important;width:324px!important;box-sizing:border-box;padding:4px 8px}body.touch #h-hint p{font-size:12.5px;line-height:15px;letter-spacing:0}
