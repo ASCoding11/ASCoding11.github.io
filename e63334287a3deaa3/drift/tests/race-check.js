@@ -6,7 +6,8 @@
  *
  *   A  the cars are quicker and slides are as before: the game's own pilot against the old figures (about 25 s)
  *   R  the race: every place and strength finishes, times, same seed same race, nobody stuck or lost, nobody helped
- *      for being behind, strengths in order, boost, result and credits, a stopped player, a wrong-way player, a beginner
+ *      for being behind, strengths in order, boost, result and credits, a stopped player, a wrong-way player, a beginner,
+ *      a rival stopped nose to tail behind a parked car, rivals racing as a pack
  *   S  saving: raceClean repairs junk, raceSave keeps records, old saves come through clean() exactly as they did
  *
  * --full runs three seeds a place and ten-race series (several minutes). Node only; nothing here touches a browser or a database.
@@ -198,7 +199,7 @@ function partR() {
   check('R0 constants', DR.RACE && Array.isArray(DR.RACE.levels) && same(DR.RACE.levels.map((l) => l.id), LV) && DR.RACE.min > 0 && DR.RACE.min < 1 && DR.RACE.secs > 0 && Array.isArray(DR.RACE.pay) && DR.RACE.pay.length === 6 && DR.RACE.pay.every((p, i, a) => p > 0 && (!i || p <= a[i - 1])), 'DR.RACE has three strengths, the boost numbers and six prizes that fall with place');
   const y0 = yard(), ms = [], lapMed = { rookie: [], pro: [], ace: [] }, slips = { rookie: 0, pro: 0, ace: 0 }, swaps = { rookie: 0, pro: 0, ace: 0 }, fills = { rookie: 0, pro: 0, ace: 0 }, burns = { rookie: 0, pro: 0, ace: 0 };
   const notes = []; let aceVsRookie = 0, aceVsRookieN = 0, aceVsAce = 0, aceVsAceN = 0, novTop = {}, wallT = 0, races = 0;
-  const seeds = FULL ? [11, 12, 13, 14, 15, 16] : [11, 12, 13], seeds7 = FULL ? [11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30] : [11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22], far3 = [];
+  const seeds = FULL ? [11, 12, 13, 14, 15, 16] : [11, 12, 13], seeds7 = FULL ? [11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30] : [11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22], far3 = [], far19 = [];
   for (const p of PL) {
     const E = DR.raceOf(p), D = DR.envOf(p), tag = (s) => s + ' ' + p; let bads = [], keep = {}; const farLead = [], farStop = [], farAmong = [];
     // R3, R4: the circuit
@@ -285,10 +286,27 @@ function partR() {
     }
     // R10: a beginner against Rookie
     {
-      const n = FULL ? 20 : 10, need = FULL ? 6 : 3; let top3 = 0, fin = 0; const places = [];
-      for (let k = 0; k < n; k++) { const W = one('beginner ' + k, { level: 'rookie', seed: 200 + k }, (r, st) => novice(r, st, 1), 'end', 330); if (W.ended) { fin++; places.push(W.result.pos); if (W.result.pos <= 3) top3++; } else places.push('-'); }
+      const n = FULL ? 20 : 10, need = FULL ? 6 : 3; let top3 = 0, fin = 0; const places = [], far = [], swap = [];
+      for (let k = 0; k < n; k++) { const W = one('beginner ' + k, { level: 'rookie', seed: 200 + k }, (r, st) => novice(r, st, 1), 'end', 330); if (W.ended) { const T = W.result.order.filter((x) => !x.me).map((x) => x.time); far.push(Math.max(...T) - Math.min(...T)); swap.push(W.swaps); fin++; places.push(W.result.pos); if (W.result.pos <= 3) top3++; } else places.push('-'); }
       { const wins = places.filter((x) => x === 1).length, okAim = top3 * 2 >= n && wins * 10 >= 3 * n && wins * 10 <= 6 * n; notes.push(p + ': beginner against Rookie wins ' + wins + ' of ' + n + ', top three ' + top3 + ' of ' + n + (okAim ? ' (on the aim)' : ' (OFF the aim: top three at least half, wins about 3 to 6 of 10; an aim, not a pass or fail)')); }
       check(tag('R10'), fin === n && top3 >= need, 'a beginner against Rookie finishes ' + places.join(', ') + ' (top three in at least ' + need + ' of ' + n + ')');
+      // R19: it is a race, not five cars strung out along the lap. It was 23 to 48 s from first to last, by circuit, when the grid was in order of speed and they never used boost to pass.
+      const apart = mean(far); far19.push(apart);
+      check(tag('R19'), far.length === n && apart <= 28, 'the last Rookie comes home ' + f1(apart) + ' s after the first on average (no more than 28), and they change places ' + f1(mean(swap)) + ' times a race');
+    }
+    // R20: a rival set down with its nose against a car that has stopped (the player, 20 s into a race, going nowhere). It has
+    // to back off, swing out round it and go, by itself. It was judged stuck and put back on the road (15 times of 15 on the ice).
+    {
+      let worst = 0, who = '', backs = 0, never = 0, n = 0;
+      for (const lv of LV) for (let i = 1; i < 6; i++) for (const gap of [5.05, 5.3, 6]) {
+        const r = DR.newRace({ place: p, level: lv, seed: 300 + i, car: 'sprig', up: {}, tune: {}, name: 'You' }), E = r.env; while (r.phase !== 'go' || r.t < 20) r.step(NONE());
+        const e = r.cars[i], c = e.c, q = E.at(r.me.s - gap, r.me.l, {}); DR.place(c, q.x, q.z, q.h, E); c.v = c.vf = c.vx = c.vz = 0; c.px = c.x; c.pz = c.z; c.ph = c.h; c.py = c.y;
+        e.ghost = 0; e.s = r.me.s - gap; e.l = r.me.l; Object.assign(e.ai, { mode: 0, shift: 0, side: 0, stuck: 0, tries: 0, out: 0 });
+        let t = 0, v = 0, past = false; n++;
+        while (t < 30 && !past) { r.step(NONE()); t += DT; if (v < 1.5 && c.v - v > 5) backs++; v = c.v; let g = e.s - r.me.s; g -= Math.round(g / E.len) * E.len; past = g > 3 && g < 60; }
+        if (!past) never++; if (t > worst) { worst = t; who = lv + ', car ' + i; }
+      }
+      check(tag('R20'), !never && !backs && worst <= 15, 'a rival stopped nose to tail behind a parked car gets round it by itself ' + n + ' times of ' + n + (never ? ' (' + never + ' never did)' : '') + ', put back on the road ' + backs + ' times, slowest ' + f1(worst) + ' s (' + who + '; no more than 15)');
     }
     check(tag('R12'), !bads.length, 'in every race here nobody is lost, stuck, thrown, inside another car, or breaks a boost rule' + (bads.length ? ': ' + bads.slice(0, 8).join('; ') + (bads.length > 8 ? '; and ' + (bads.length - 8) + ' more' : '') : ''));
   }
@@ -298,6 +316,7 @@ function partR() {
     check('R7', Math.abs(fa - 1) <= 0.01 && Math.abs(fc - 1) <= 0.01, 'no help for being behind, none held back for being ahead: over all places rivals are ' + pc(fc - 1) + ' slower with the player stopped and ' + pc(fa - 1) + ' slower with the player far ahead than with the player among them (within 1%)');
     check('R8', m('rookie') > m('pro') * 1.03 && m('pro') > m('ace') * 1.03, 'strengths: seconds per 100 m, middle rival lap, rookie ' + m('rookie').toFixed(2) + ', pro ' + m('pro').toFixed(2) + ', ace ' + m('ace').toFixed(2) + ' (each at least 3% quicker than the one before)');
     check('R9', LV.every((lv) => slips[lv] + swaps[lv] > 0) && slips.rookie >= slips.ace, 'rivals make mistakes: times one ran off the road, spun or hit something, rookie ' + slips.rookie + ', pro ' + slips.pro + ', ace ' + slips.ace + '; changes of order among rivals ' + LV.map((lv) => swaps[lv]).join(', '));
+    check('R19', mean(far19) <= 22, 'over all places the last Rookie comes home ' + f1(mean(far19)) + ' s after the first (no more than 22; it was 31 when they set off in order of speed)');
     check('R11 rookie', aceVsRookie >= Math.ceil(aceVsRookieN * 0.9 - 0.5), 'the best driver against Rookie wins ' + aceVsRookie + ' of ' + aceVsRookieN);
     check('R11 ace', aceVsAce <= Math.ceil(aceVsAceN * 0.5), 'the best driver against Ace wins ' + aceVsAce + ' of ' + aceVsAceN + ' (no more than half)');
   }

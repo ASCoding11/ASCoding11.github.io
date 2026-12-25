@@ -43,6 +43,10 @@ Credits are only ever earned by driving; nothing is for real money.
   race. Rivals drive the same cars and tyres through `DR.step`. Rookie, Pro and Ace differ in how well they drive
   (`BRAIN`, and `EVEN` for a circuit that suits people more or less than it suits them) and in how many of your
   garage parts they get too: none, half or all of them. **Nobody is ever sped up for being behind.**
+  The quicker rivals tend to start further up, but not in order, so they have cars to pass, and they use boost to get by as
+  well as on the way out of a bend. Lined up fastest first they strung out from the first corner. A rival stopped nose to
+  tail behind a parked car backs straight off to about 13 m and then swings round it (`A.wall`): with 10 m it can't turn
+  in time, and backing slower than 5 m/s lets three of them block each other. On ice a slow getaway takes longer to count as stuck.
   In a race `W.env` is still the open place with its buildings and `G.race.env` is the circuit: the camera has to ask
   `W.env` what is in its way, and `parked()` in `world.js` leaves out any parked car that would stand on the circuit.
   Sliding, a clean pass and a little drafting fill the boost bar; Boost is `nitro` in the key settings (left Shift
@@ -72,5 +76,7 @@ Credits are only ever earned by driving; nothing is for real money.
 - **Tests.** `node e63334287a3deaa3/drift/tests/core-check.js` (add `quick`, or a place id) drives every car on
   every place with on/off keys and times the basic moves, then checks three race rules (who is home, what an unfinished race
   pays, the reset key). Run it after any change to `core.js`, `places.js` or `race.js`.
-  `node e63334287a3deaa3/drift/tests/race-check.js` (one to three minutes; `--part=`, `--place=`, `--full`) runs whole races
+  `node e63334287a3deaa3/drift/tests/race-check.js` (two to four minutes; `--part=`, `--place=`, `--full`) runs whole races
   on every circuit at every strength; run it after a change to `core.js`, `places.js` or `race.js`.
+  Two checks came with the closer racing: R19, the last Rookie is home within 28 s of the first on each circuit and 22 s over
+  all of them, and R20, a rival set down nose to tail behind a parked car gets round it in 15 s without being put back.

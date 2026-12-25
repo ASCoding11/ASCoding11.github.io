@@ -28,12 +28,12 @@
    * coming round. slide: how many of the sharp bends are taken sideways. late: seconds off the line. nerve: how close they
    * will drive to another car. */
   const BRAIN = {
-    rookie: { pace: [0.27, 0.46], brake: 4.2, gas: 0.8, vary: 0.05, err: 1300, wild: 60, spin: 0.3, slide: 0.25, late: [0.35, 0.8], nerve: 0.35 },
+    rookie: { pace: [0.34, 0.43], brake: 4.2, gas: 0.8, vary: 0.05, err: 1300, wild: 60, spin: 0.3, slide: 0.25, late: [0.35, 0.8], nerve: 0.35 },
     pro: { pace: [0.49, 0.62], brake: 6.2, gas: 0.95, vary: 0.03, err: 1500, wild: 20, spin: 0.12, slide: 0.45, late: [0.18, 0.45], nerve: 0.65 },
     ace: { pace: [0.62, 0.70], brake: 8, gas: 1, vary: 0.012, err: 4500, wild: 9, spin: 0.08, slide: 0.55, late: [0.08, 0.22], nerve: 1 }
   };
   // Some circuits suit people better and some suit the rivals. Their pace is multiplied by this, settled on the grid like the rest.
-  const EVEN = { lot: { rookie: 0.96 }, dock: { rookie: 1.06 }, ring: { rookie: 1.1, ace: 0.88 }, pass: { rookie: 0.86 }, city: { rookie: 0.96 }, lake: { rookie: 0.73 } };
+  const EVEN = { lot: { rookie: 0.93 }, dock: { rookie: 1.02 }, ring: { rookie: 1.12, ace: 0.88 }, pass: { rookie: 0.9 }, city: { rookie: 0.97 }, lake: { rookie: 0.87 } };
   const PAINT = ['#2f6fd0', '#f2c230', '#2f9e62', '#e9ecef', '#8a4fc4', '#d8432f', '#26c1c9', '#ef7fb0'];
 
   /* ---------- the quick way round ----------
@@ -86,14 +86,17 @@
   /* ---------- a driver ---------- fills in e.in from what is ahead. The same brain drives your car home after the flag. */
   function brain(E, sp, lv, u, seed) {
     const B = BRAIN[lv], pace = lerp(B.pace[0], B.pace[1], u) * (EVEN[E.def.id][lv] || 1);
-    return { B, pace, V: speeds(E, sp, pace, B.brake), rnd: rand(seed), shift: 0, side: 0, k: 1, next: 0, miss: false, loose: false, oops: 0, out: 0, tries: 0, late: lerp(B.late[0], B.late[1], rand(seed + 9)()), mode: 0, hold: 0, dir: 0, was: -1, stuck: 0, easy: 1 };
+    return { B, pace, V: speeds(E, sp, pace, B.brake), rnd: rand(seed), shift: 0, side: 0, k: 1, next: 0, miss: false, loose: false, oops: 0, out: 0, tries: 0, late: lerp(B.late[0], B.late[1], rand(seed + 9)()), mode: 0, hold: 0, dir: 0, was: -1, stuck: 0, wall: null, easy: 1 };
   }
+  // the car standing still right in front of this one, if there is one
+  const ahead = (E, e, o) => { const g = o.s - e.s; return g - Math.round(g / E.len) * E.len; };
+  const stopped = (r, e) => r.cars.find((o) => { const g = ahead(r.env, e, o); return o !== e && !(o.ghost > 0) && o.c.v < 1.5 && g > 0 && g < 8 && Math.abs(o.l - e.l) < 2.4; }) || null;
   function drive(r, e) {
     const E = r.env, A = e.ai, B = A.B, L = lineOf(E), c = e.c, s = c.sp, N = E.n, ds = E.ds, v = c.v, i = c.idx, inp = e.in, mu = E.mu, ah = (m) => (i + Math.max(0, Math.round(m / ds))) % N;
     // a little quicker or slower from bend to bend, and now and then a real mistake: braking too late for one
     if ((A.next -= v * DT) <= 0) { A.next = 45 + 30 * A.rnd(); A.k = 1 + B.vary * (A.rnd() * 2 - 1); if (r.phase === 'go' && A.rnd() < 60 / B.err) A.miss = true; }
     if (A.miss && A.V[ah(v * 1.2 + 6)] < v * 0.8) { A.miss = false; A.oops = 2.2; A.loose = A.rnd() < B.spin; } if (A.oops > 0) A.oops -= DT;
-    let vt = A.V[A.oops > 0 ? (ah(0) + N - Math.round(B.wild / ds)) % N : ah(v * 0.10)] * A.k * A.easy;
+    let vt = A.V[A.oops > 0 ? (ah(0) + N - Math.round(B.wild / ds)) % N : ah(v * 0.10)] * A.k * A.easy; const vt0 = vt;   // vt0: what it would do on an empty road
 
     // ---- traffic: go round what is slower, leave room for what is beside, follow if there is no room
     const hi = Math.min(E.W[i], E.VL[i] - 0.2) - 1.15, lo = -Math.min(E.W[i], E.VR[i] - 0.2) + 1.15, base = L.n[ah(clamp(4 + v * 0.42, 6, 26))]; let want = 0, near = null, ng = 99, free = true;
@@ -114,7 +117,10 @@
     const look = clamp(4 + v * 0.42, 6, 26), j = ah(look), l = clamp(L.n[j] + A.shift, lo, hi), qx = E.X[j] + E.TZ[j] * l, qz = E.Z[j] - E.TX[j] * l, crs = v > 2 ? Math.atan2(c.vx, c.vz) : c.h, err = wrap(Math.atan2(qx - c.x, qz - c.z) - crs), sl = c.slip;
     inp.hb = 0; inp.brk = 0; inp.key = false; inp.help = 0.8;
 
-    if (A.out > 0) { const q = wrap(Math.atan2(E.TX[i], E.TZ[i]) - c.h); A.out = Math.abs(q) < 0.8 && c.v > 1.5 ? 0 : A.out - DT; A.mode = 0; inp.brk = 1; inp.thr = 0; inp.nitro = false; inp.steer = -Math.sign(q); return; } // nose against a barrier: back out of it, turning as it goes
+    if (A.out > 0) { // nose against a barrier: back out of it, turning as it goes. Stopped right behind a parked car: straight back until there is room to swing out round it
+      const q = wrap(Math.atan2(E.TX[i], E.TZ[i]) - c.h), o = A.wall, g = o ? ahead(E, e, o) : 99, room = !o || o.c.v > 2 || g < 0 || g > 13;
+      A.out = room && Math.abs(q) < 0.8 && c.v > 1.5 ? 0 : A.out - DT; A.mode = 0; inp.brk = o && c.v > 5 ? 0 : 1; inp.thr = 0; inp.nitro = false; inp.steer = o ? clamp(-q * 3, -1, 1) : -Math.sign(q); return;
+    }
     // ---- a sharp bend taken sideways: flick, hold it on the power, straighten up as the road does
     const kA = L.K[ah(v * 0.62 + 3)], kF = L.K[ah(v * 0.9 + 4)];
     if (A.mode === 0 && Math.abs(kA) > 0.026 && free && v > 9 && r.phase === 'go') { if (A.was < 0) A.was = A.rnd() < B.slide ? 1 : 0; if (A.was === 1 && v < vt * (A.oops > 0 ? 1.4 : 1.1)) { A.was = 0; A.mode = 1; A.hold = 0.24; A.dir = Math.sign(kA); } } else if (A.mode === 0 && Math.abs(kA) < 0.014) A.was = -1;
@@ -130,8 +136,10 @@
     const lockV = Math.min(s.lock, lerp(s.lock, 0.11 + 0.9 * s.muF * mu * G * s.L / Math.max(v * v, 25), smooth(5, 17, v))), kd = 2 * Math.sin(err) / look;
     inp.steer = clamp((s.L * kd + kd * v * v * 0.0075 / mu - (c.r - kd * v) * 0.12) / lockV, -1, 1);
     inp.thr = Math.min(clamp((vt - v) * 0.8 + 0.3, 0, 1) * B.gas, gas(c, mu)); if (v > vt + 0.4) { inp.thr = 0; inp.brk = clamp((v - vt) * 0.3, 0, (A.oops > 0 ? 0.5 : 0.9) * Math.max(0.25, spare(c, mu))); }
-    // boost: on the way out of a bend with road ahead
-    inp.nitro = e.on ? vt > v + 1 && Math.abs(sl) < 0.2 : e.nitro > lerp(0.75, 0.35, B.nerve) && vt > v + 4 && Math.abs(sl) < 0.08 && Math.abs(L.K[ah(v * 0.8)]) < 0.012 && !(near && ng < 12);
+    // boost: on the way out of a bend with road ahead, or to get past the car in front once pulled out from behind it
+    const clear = !!near && A.side !== 0 && Math.abs(near.l - e.l) > 1.7, straight = Math.abs(sl) < 0.08 && Math.abs(L.K[ah(v * 0.8)]) < 0.012;
+    if (e.on) inp.nitro = vt > v + 1 && Math.abs(sl) < 0.2;
+    else inp.nitro = straight && (e.nitro > lerp(0.75, 0.35, B.nerve) && vt > v + 4 && (!near || ng >= 12 || clear) || clear && ng < 22 && e.nitro > lerp(0.6, 0.3, B.nerve) && vt0 > v + 2);
   }
 
   /* ---------- a race ---------- */
@@ -145,11 +153,13 @@
       e.s = locate(e); e.l0 = e.l; e.run = e.s - E.s0; e.run -= Math.round(e.run / E.len) * E.len; r.cars.push(e); return e;
     };
     function locate(e) { const c = e.c, i = c.idx; e.l = E.lat(c.x, c.z, i); return i * E.ds + (c.x - E.X[i]) * E.TX[i] + (c.z - E.Z[i]) * E.TZ[i]; }
-    // the player last on the grid; rivals in cars of about the same class, on no more parts than yours, slowest at the back
+    // the player last on the grid; rivals in cars of about the same class, on no more parts than yours. The quicker
+    // ones tend to start further up but not in order, or they would drive off in a line and nobody would have anyone to pass
     const own = Math.max(0, DR.CARS.findIndex((c) => c.id === o.car)), up = o.up || {}, me = r.me = add(0, true, o.name || 'You', DR.CARS[own].id, up, o.tune, DR.CARS[own].paint, 5, null);
     me.ai = brain(E, me.c.sp, o.auto || 'rookie', 1, seed + 77); const names = DR.NAMES.slice(), paints = PAINT.slice(), pick = (a) => a.splice(Math.floor(rnd() * a.length), 1)[0];
     const lo = clamp(own - 2, 0, DR.CARS.length - 5), ids = [0, 1, 2, 3, 4].map((k) => DR.CARS[lo + k].id), part = { rookie: 0, pro: 0.5, ace: 1 }[lv.id];
-    for (let k = 0; k < 5; k++) { const u = {}; for (const p of DR.PARTS) u[p.id] = Math.floor((up[p.id] | 0) * part); const id = pick(ids), e = add(k + 1, false, pick(names), id, u, null, pick(paints), k, null); e.ai = brain(E, e.c.sp, lv.id, clamp(1 - k / 4 + (rnd() - 0.5) * 0.3, 0, 1), seed + 131 * (k + 1)); }
+    const rank = [0, 1, 2, 3, 4].map((k) => [k + 6 * rnd(), k]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);   // rank[k]: 0 is the quickest of the five
+    for (let k = 0; k < 5; k++) { const u = {}; for (const p of DR.PARTS) u[p.id] = Math.floor((up[p.id] | 0) * part); const id = pick(ids), e = add(k + 1, false, pick(names), id, u, null, pick(paints), k, null); e.ai = brain(E, e.c.sp, lv.id, clamp(1 - rank[k] / 4 + (rnd() - 0.5) * 0.3, 0, 1), seed + 131 * (k + 1)); }
     r.order = r.cars.slice().sort((a, b) => a.pos - b.pos); const say = (k, x) => { if (r.ev.length < 60) r.ev.push(Object.assign({ k }, x)); }; let clock = 0, wait = 0.5 + 0.8 * rnd(), tick = 0, upT = 0, seen = me.pos, seenT = 0, wallT = 0, firstHome = null; const touch = new Map();
 
     // two cars: each is two circles, as on the walls. The one doing the ramming loses most, and nobody is turned round by it
@@ -208,7 +218,7 @@
         if (e.me && r.phase === 'go' && !o.auto) assist(e, inp, E.mu);
         else { q.nitro = false; drive(r, e); if (r.t < e.ai.late) { q.thr = 0; q.nitro = false; }
           const A = e.ai; if (c.v > 6 && !c.rev) A.tries = 0; if (c.v > 1.2 || A.out > 0 || r.t < 3) A.stuck = 0;
-          else if ((A.stuck += DT) > 0.6) { A.stuck = 0; if (++A.tries > 2) { A.tries = 0; back(e); } else A.out = 2.4; } // against something: two goes at backing out, then it is put back
+          else if ((A.stuck += DT) > 0.6 / Math.min(1, E.mu * E.mu)) { A.stuck = 0; if (++A.tries > 2) { A.tries = 0; back(e); } else { A.wall = stopped(r, e); A.out = A.wall ? 4 : 2.4; } } // against something (on ice a slow getaway is only that, so it gets longer): two goes at backing out, then it is put back
         }
         juice(e, !e.done && !(e.me && r.phase === 'end')); DR.step(c, q, E, DT); count(e);
       }
