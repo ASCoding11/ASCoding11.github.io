@@ -57,6 +57,23 @@ first 10 matches move faster; leaving an online match after 45 s counts as last 
 the saved one has been read, `rankRead`; a guest's comes along at Google sign-in, `an`), so
 it isn't cheat-proof.
 
+**Bots (December 2026).** Between the `BOT CHOICES` markers in the page is `BB`: plain functions with every number in
+`BB.T` (who to shoot, when to back off, when to use a reward), tested by `tests/bots-check.js` with node. Around it,
+`botThink` runs a short list of priorities each think: back off, fight, look for someone, roam.
+- **They know only what a player there could.** `botSense` is what a bot sees (about 125° in front, further round while
+  it follows someone, nothing through walls, and anyone within 2.6 m) and hears (a shot within 42 m, running within
+  9 m, a little off the true place). `noiseT` on an egg is when it last fired. `botHit` is being hit: it turns
+  roughly that way, not exactly. Its own Candler and a flag carrier's marker still show it people behind walls.
+- **They remember.** Someone who goes out of sight is looked for where they were last seen for 4, 6 or 8 s (Easy,
+  Normal, Hard), then forgotten.
+- **They back off** behind cover when badly cracked or reloading with nothing else to shoot with (rarely on Easy;
+  never carrying a flag), for at most 5 s and not again for 10 s. Normal and Hard also swap to the pistol when the
+  main gun runs dry and throw yolk bombs at someone behind cover; Easy does neither.
+- **Easy must not get harder.** Damage, aim and reaction times in `DIFF` are unchanged. To tune, change `BB.T` only and
+  never give back sight through walls.
+- **No way down.** A few ledges (on Yolk Works' roofs) can be landed on but have no route off in the graph. A bot with
+  no route to anywhere walks and jumps straight at a new spot for 3 s (`hopP`, `hopT`) until it drops off.
+
 **Loading and speed (December 2026).** What keeps the game quick on a phone, and what each part relies on:
 
 - *A map is built in small pieces.* `mapWork` is a generator (so are `meshBlocks` and the big parts of `props.js`): each `yield`
