@@ -7,6 +7,15 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Gridpop: clear of the notch": "Gridpop: lejos de la muesca",
+    "Gridpop": "Gridpop",
+    "The buttons, your score and the pieces keep clear of the notch when you hold your phone sideways.": "Los botones, tu puntuación y las piezas quedan lejos de la muesca cuando giras el móvil.",
+    "Sumo Duel: the menus by controller too": "Sumo Duel: también los menús con el control",
+    "Sumo Duel": "Sumo Duel",
+    "The menus work with a controller too, and unplugging it pauses": "Los menús también se manejan con el control, y si se desconecta, el juego se pausa",
+    "Tips and the pause menu name the buttons on your own Xbox, PlayStation or Nintendo controller": "Las pistas y el menú de pausa nombran los botones de tu propio control de Xbox, PlayStation o Nintendo",
+    "On phones, a thumb that lands just beside the stick still moves you": "En el móvil, un pulgar que cae justo al lado de la palanca también te mueve",
+    "Keys no longer stick after a Cmd shortcut on a Mac": "Las teclas ya no se quedan pulsadas después de un atajo con Cmd en un Mac",
     "Deepword: clear of the notch": "Deepword: lejos de la muesca",
     "Deepword": "Deepword",
     "Quit, the clock and the Dive button keep clear of the notch when you hold your phone sideways.": "Salir, el reloj y el botón de sumergirse quedan lejos de la muesca cuando giras el móvil.",

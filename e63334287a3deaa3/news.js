@@ -117,6 +117,15 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.202.1', title: 'Gridpop: clear of the notch', kind: 'fix',
+     tags: ['Gridpop'], items: [
+      'The buttons, your score and the pieces keep clear of the notch when you hold your phone sideways.']},
+    {date: '2026-12-24', version: '2.202', title: 'Sumo Duel: the menus by controller too', kind: 'feature',
+     tags: ['Sumo Duel'], items: [
+      'The menus work with a controller too, and unplugging it pauses',
+      'Tips and the pause menu name the buttons on your own Xbox, PlayStation or Nintendo controller',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
     {date: '2026-12-24', version: '2.201.5', title: 'Deepword: clear of the notch', kind: 'fix',
      tags: ['Deepword'], items: [
       'Quit, the clock and the Dive button keep clear of the notch when you hold your phone sideways.',
