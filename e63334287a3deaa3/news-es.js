@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Battle Royale: ramp rushes cost half the scrap": "Battle Royale: subir con rampas cuesta la mitad de chatarra",
+    "Battle Royale": "Battle Royale",
+    "Run up your own ramps and each level now costs one ramp. Before, the game slipped in a second one you didn't need.": "Sube corriendo por tus propias rampas y cada nivel cuesta una sola. Antes el juego colaba una segunda que no necesitabas.",
+    "Ramps on hills start at your feet far more often, instead of hanging out of reach.": "En las colinas, las rampas empiezan a tus pies muchas más veces, en vez de quedar colgadas fuera de tu alcance.",
     "Long Hunt counts one star properly": "Long Hunt cuenta bien una estrella",
     "A locked place that needs one more star now says “1 more star”, not “1 more stars”.": "Un lugar cerrado al que le falta una estrella ahora dice «1 estrella más», no «1 estrellas más».",
     "Long Hunt": "Long Hunt",
