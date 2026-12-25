@@ -248,9 +248,7 @@
    * upright face, a little proud of it, cut where the wall itself turns, and every other picture as it was asked for. */
   function seat(w, kit) {
     if (!w.held) return;
-    const t = w.t, n = t.n, st = w.tier ? 2 : 3, ads = new Set([0, 1, 2, 3, 4, 5, 6, 7].map((k) => kit.CELL['ad' + k])), V = [];
-    for (let i = 0, sp = st; i < n; i += sp) { sp = Math.abs(t.k[i]) > 1 / 45 ? 1 : st; V.push(i); }
-    V.push(n);
+    const t = w.t, n = t.n, ads = new Set([0, 1, 2, 3, 4, 5, 6, 7].map((k) => kit.CELL['ad' + k]));
     for (const [sec] of w.held) delete sec.pic.quad;
     const boards = [];
     // the sample beside a point on the wall, and which side of the road it is on
@@ -258,7 +256,7 @@
     for (const [sec, args] of w.held) {
       const [a, b, , , col, , U] = args;
       if (!ads.has(U)) { sec.pic.quad(...args); continue; }
-      const [ia, sd] = find(a), [ib] = find(b), i0 = sd > 0 ? ia : ib, len = (((sd > 0 ? ib : ia) - i0) % n + n) % n, wd = sd > 0 ? t.wl : t.wr;
+      const [ia, sd] = find(a), [ib] = find(b), i0 = sd > 0 ? ia : ib, len = (((sd > 0 ? ib : ia) - i0) % n + n) % n, wd = sd > 0 ? t.wl : t.wr, V = w.railAt[sd].concat(n);
       if (!len) { sec.pic.quad(...args); continue; } // not along the wall: the end of the pit building
       // a point on the wall at sample m: between the two places where the wall has its own corners
       const P = (m, out, y) => { const q = m % n; let j = 0; while (V[j + 1] <= q) j++; const at = (v) => w.at(v, (wd[v % n] + out) * sd, y), u = (q - V[j]) / (V[j + 1] - V[j]), A = at(V[j]), B = at(V[j + 1]); return [lerp(A[0], B[0], u), lerp(A[1], B[1], u), lerp(A[2], B[2], u)]; };
@@ -880,10 +878,12 @@
         });
         const h = w.secOf(0).solid, [x, z] = L.wheel, R = 38, y = w.foot(x, z) + R + 4, f = [0, 1], steel = C('#5a626c');
         for (const s of [-1, 1]) { h.quad([x + 2, y - R - 5, z + s * 14], [x + 2, y - R - 5, z + s * 12], [x + 2, y, z - s * 0.5], [x + 2, y, z + s * 1.5], steel, [-1, 0, 0]); }
+        // a lamp far off: on Low only the side that faces the circuit is drawn (the wheel's to the west, the bridge's to the south)
+        const glow = ([px, py, pz], s2, hi, c, west) => { if (!low) return h.box(px, py, pz, s2, hi, s2, f, c); const q = (a, b) => (west ? [px - s2, py + b, pz + a] : [px + a, py + b, pz + s2]); h.quad(q(-s2, 0), q(s2, 0), q(s2, hi), q(-s2, hi), c, west ? [-1, 0, 0] : [0, 0, 1]); };
         const lamps = [[4, 0.8, 2.6], [0.4, 3.6, 3.6], [4.2, 2.6, 0.5]];
-        for (let k = 0, m = low ? 18 : 36; k < m; k++) { const a = k / m * TAU, b = (k + 1) / m * TAU, P = (q, rr) => [x, y + Math.sin(q) * rr, z + Math.cos(q) * rr]; h.quad(P(a, R - 1.2), P(b, R - 1.2), P(b, R), P(a, R), steel, [-1, 0, 0]); const L2 = P(a, R + 0.3); h.box(L2[0], L2[1], L2[2], 1.5, 2.6, 1.5, f, lamps[(k >> 1) % 3]); if (k % 3 === 0) h.quad(P(a - 0.008, 1), P(a + 0.008, 1), P(a + 0.002, R), P(a - 0.002, R), steel, [-1, 0, 0]); if (k % 4 === 0) { const c = P(a, R - 1.5); h.box(c[0], c[1] - 1.8, c[2], 1.3, 1.6, 1.3, f, [2.4, 2.1, 1.4]); } }
+        for (let k = 0, m = low ? 18 : 36; k < m; k++) { const a = k / m * TAU, b = (k + 1) / m * TAU, P = (q, rr) => [x, y + Math.sin(q) * rr, z + Math.cos(q) * rr]; h.quad(P(a, R - 1.2), P(b, R - 1.2), P(b, R), P(a, R), steel, [-1, 0, 0]); const L2 = P(a, R + 0.3); glow(L2, 1.5, 2.6, lamps[(k >> 1) % 3], 1); if (k % 3 === 0) h.quad(P(a - 0.008, 1), P(a + 0.008, 1), P(a + 0.002, R), P(a - 0.002, R), steel, [-1, 0, 0]); if (k % 4 === 0) { const c = P(a, R - 1.5); glow([c[0], c[1] - 1.8, c[2]], 1.3, 1.6, [2.4, 2.1, 1.4], 1); } }
         // a cable bridge far off, drawn in two lines of lamps
-        const bz = w.box[2] - 640, dot = (px, py, s2) => h.box(px, py, bz, s2, s2 * 1.4, s2, f, [3.4, 3.0, 2.0]);
+        const bz = w.box[2] - 640, dot = (px, py, s2) => glow([px, py, bz], s2, s2 * 1.4, [3.4, 3.0, 2.0]);
         for (let px = -520; px <= 520; px += low ? 104 : 16) { dot(px, 16, 1.1); dot(px, 24 + 62 * Math.pow(Math.min(1, Math.abs(Math.abs(px) - 230) / 230), 2) * (Math.abs(px) < 230 ? 0 : 1) + (Math.abs(px) < 230 ? 62 * Math.pow(Math.abs(px) / 230, 2) : 0), 0.9); }
         for (const s of [-230, 230]) h.box(s, w.pl.seaY, bz, 2.5, 90, 2.5, f, C('#3a4252'));
       }

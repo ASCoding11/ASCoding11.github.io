@@ -46,9 +46,12 @@ money.
   church village, an old engine house, a farm and an airship. A landmark in `LAYOUT` is `[x, z, facing x, facing z]`, and
   `views` lists the places on the lap (as a share of it) that must see it: trees, hedges and hills keep out of that line
   (`inView`), and `SPACE` is the room kept clear round each kind. Move a landmark and its `views` have to be checked again.
-- **Drawing budget** (`DESIGN.md`): Medium has room everywhere, Aldermoor is the heaviest at 144,000 of 180,000 triangles.
-  Low is nearly full at Aldermoor and Meridian Quay (80,000). On Low the road and grass are cut in 4 m slices except in
-  bends tighter than 45 m (`step` in `js/world.js`); that is what keeps it there.
+- **Drawing budget** (`DESIGN.md`), counted from 30 to 40 places on each lap (12 is too few and misses the peaks): Medium
+  has room everywhere, Aldermoor is the heaviest at 149,000 of 180,000 triangles. Low is full at Aldermoor and Meridian
+  Quay: both peak at 79,000 to 83,000 against 80,000, at one place on the lap. Anything added there on Low has to be paid
+  for. What keeps Low there: the road and grass are cut in 4 m slices except in bends tighter than 45 m (`step` in
+  `js/world.js`), straight walls use pieces twice as long, far lamps are flat, and tall blocks have no roof edge. The
+  adverts on a wall (`seat()` in `js/trackside.js`) read the wall's own pieces from `w.railAt`, so they always lie flat on it.
 - **Banks under the road.** The drawn land is pushed below any lower road near by, so where the lap climbs past itself the
   edge of the verge used to hang in the air with sky under it (up to 15 m at Passo Corvo). `banks()` in `js/world.js`
   closes every gap over 1.5 m with a slope of grass, or rock on the mountain, and keeps it off other roads.
