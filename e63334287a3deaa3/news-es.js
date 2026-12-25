@@ -7,6 +7,15 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Dark Splash speaks Spanish": "Dark Splash ya habla español",
+    "Set the site to Spanish and Dark Splash follows: menus, stalls, hints, room names and the painted signs in the pools.": "Pon el sitio en español y Dark Splash también cambia: menús, puestos, pistas, nombres de las salas y los letreros pintados de las piscinas.",
+    "Bed Battles: no more frozen match after a pause": "Bed Battles: la partida ya no se congela tras una pausa",
+    "Pressing the stall key on the pause screen used to freeze your match for good. Now it waits until you're back in the game.": "Pulsar la tecla del puesto en la pantalla de pausa dejaba la partida congelada para siempre. Ahora espera a que vuelvas al juego.",
+    "Bed Battles now speaks Spanish": "Bed Battles ya habla español",
+    "Pick Español and the whole game follows: menu, how to play, the stall, hints, knockout messages and results.": "Elige Español y cambia todo el juego: menú, cómo jugar, el puesto, consejos, mensajes de derribo y resultados.",
+    "Switch language in the middle of a match and nothing is lost.": "Cambia de idioma en plena partida sin perder nada.",
+    "Scribble Live now speaks Spanish": "Scribble Live ya habla español",
+    "Menus, the lobby, topics, hints and results are all in Spanish when you pick Español. The words you draw and guess stay in English, so friends in both languages can share a room.": "Los menús, la sala de espera, los temas, las pistas y los resultados están en español cuando eliges Español. Las palabras que dibujas y adivinas siguen en inglés, para que amigos de los dos idiomas compartan sala.",
     "Putt Putt in Spanish": "Putt Putt en español",
     "The whole game reads in Spanish now: menus, how to play, tips, shot power, scorecards, the daily hole and online rooms.": "Todo el juego ya está en español: los menús, cómo se juega, los consejos, la fuerza del golpe, las tarjetas, el hoyo del día y las salas en línea.",
     "Battle Royale: practice bots find the stairs": "Battle Royale: los bots de práctica encuentran las escaleras",

@@ -117,6 +117,19 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.67', title: 'Dark Splash speaks Spanish', kind: 'fix',
+     tags: ['Dark Splash'], items: [
+      'Set the site to Spanish and Dark Splash follows: menus, stalls, hints, room names and the painted signs in the pools.']},
+    {date: '2026-12-25', version: '2.233.66', title: 'Bed Battles: no more frozen match after a pause', kind: 'fix',
+     tags: ['Bed Battles'], items: [
+      'Pressing the stall key on the pause screen used to freeze your match for good. Now it waits until you\'re back in the game.']},
+    {date: '2026-12-25', version: '2.233.65', title: 'Bed Battles now speaks Spanish', kind: 'fix',
+     tags: ['Bed Battles'], items: [
+      'Pick Español and the whole game follows: menu, how to play, the stall, hints, knockout messages and results.',
+      'Switch language in the middle of a match and nothing is lost.']},
+    {date: '2026-12-25', version: '2.233.64', title: 'Scribble Live now speaks Spanish', kind: 'fix',
+     tags: ['Scribble Live'], items: [
+      'Menus, the lobby, topics, hints and results are all in Spanish when you pick Español. The words you draw and guess stay in English, so friends in both languages can share a room.']},
     {date: '2026-12-25', version: '2.233.63', title: 'Putt Putt in Spanish', kind: 'fix',
      tags: ['Putt Putt'], items: [
       'The whole game reads in Spanish now: menus, how to play, tips, shot power, scorecards, the daily hole and online rooms.']},

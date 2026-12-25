@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <script src="/e63334287a3deaa3/earlytap.js"></script> <!-- taps on the menu count while the game loads (see README) -->
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
+<script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
+<script src="es.js"></script> <!-- Bed Battles' Spanish words -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Bed Battles</title>
 <meta name="robots" content="index,follow">
@@ -293,7 +295,7 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border-radius:6px;backgr
 
 <div class="hud" id="hud" hidden>
   <div id="topL"><button class="ib plate pe" id="bPause" aria-label="Pause"><svg viewBox="0 0 24 24" fill="#fff"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg></button></div>
-  <div id="beds" class="plate"></div>
+  <div id="beds" class="plate" data-noi18n></div>
   <div id="feed"></div>
   <div id="cross"><svg class="c" viewBox="0 0 26 26"><circle cx="13" cy="13" r="2.4" fill="#fff" stroke="#1c1838" stroke-width="1.2"/><path d="M13 3v5M13 18v5M3 13h5M18 13h5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M13 3v5M13 18v5M3 13h5M18 13h5" stroke="#1c1838" stroke-width=".8" stroke-linecap="round" opacity=".5"/></svg>
     <svg id="mineRing" viewBox="0 0 42 42" hidden><circle cx="21" cy="21" r="17" fill="none" stroke="rgba(28,24,56,.5)" stroke-width="5"/><circle id="mineArc" cx="21" cy="21" r="17" fill="none" stroke="#8ff3e3" stroke-width="5" stroke-linecap="round" stroke-dasharray="107" stroke-dashoffset="107" transform="rotate(-90 21 21)"/></svg></div>
@@ -2094,7 +2096,7 @@ function endRound(w, sc, why) {
     : won ? 'Last bed standing. Sweet dreams.' : w === -2 || (w >= 0 && me) ? 'Your team was knocked out. Next time, cover that bed.' : w >= 0 ? '' : 'No team was left standing.';
   if (sun && w < 0) $('oTitle').textContent = 'Draw at sunrise';
   const rows = (sc || scoreList()).slice().sort((a, b) => (b[1] === w) - (a[1] === w) || b[2] + b[3] * 2 + b[4] * 3 - (a[2] + a[3] * 2 + a[4] * 3));
-  $('oList').innerHTML = rows.map(r => `<div>${teamIcon(r[1])}${esc(r[0])}<em>${r[2] | 0} KO · ${r[3] | 0} final · ${r[4] | 0} bed${(r[4] | 0) === 1 ? '' : 's'}</em></div>`).join('');
+  $('oList').innerHTML = rows.map(r => `<div>${teamIcon(r[1])}<span data-noi18n>${esc(r[0])}</span><em>${r[2] | 0} KO · ${r[3] | 0} final · ${r[4] | 0} bed${(r[4] | 0) === 1 ? '' : 's'}</em></div>`).join('');
   $('bAgain').textContent = G.solo ? 'Play again' : G.host ? 'Back to lobby' : 'Back to lobby';
   $('hud').hidden = true;
   // the results, after a moment; a victory dance goes first, and any press skips the rest of it
@@ -2299,6 +2301,7 @@ function hostStart() {
   Net.refs.room.child('m').remove().catch(() => {});
   Net.setRound({ ph: 'play', id: rid(), st: Math.round(Net.now() + 4000), size, diff, as, bots, act });
 }
+document.addEventListener('backroom:lang', () => { if (G.mode === 'lobby') renderLobby(); });   // the "(you)" beside your name
 function renderLobby() {
   if (!Net.refs) return;
   G.host = Net.hostId() === Net.uid;
@@ -2306,7 +2309,7 @@ function renderLobby() {
   $('lCode').textContent = Net.room.replace(/^bf-/, '');
   const list = [[Net.uid, { n: S.name, j: Net.j }], ...[...Net.others].filter(([k]) => Net.live(k))].sort((a, b) => a[1].j - b[1].j);
   const hid = Net.hostId();
-  $('lPlayers').innerHTML = list.map(([k, o]) => `<div>${esc(o.n)}${k === Net.uid ? ' (you)' : ''}<em>${k === hid ? 'Host' : ''}</em></div>`).join('');
+  $('lPlayers').innerHTML = list.map(([k, o]) => `<div><span data-noi18n>${esc(k === Net.uid ? LT('{name} (you)', { name: o.n }) : o.n)}</span><em>${k === hid ? 'Host' : ''}</em></div>`).join('');
   $('lHostOpts').style.pointerEvents = G.host ? '' : 'none'; $('lHostOpts').style.opacity = G.host ? '' : '.6';
   setSeg('lSize', v.size === 2 ? 2 : 1); setSeg('lFill', v.fill === 0 ? 0 : 1); setSeg('lDiff', clamp(v.diff | 0, 0, 2));
   $('bStart').hidden = !G.host;
@@ -2630,7 +2633,8 @@ function updFpItem() {
 
 // ------------------------------------------------------------------ HUD
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const nameTag = e => `<span style="color:${TEAMS[e.team].col}">${esc(e.name)}</span>`;
+const LT = window.BackRoomLang ? BackRoomLang.t : (s, v) => s.replace(/\{(\w+)\}/g, (m, n) => v && v[n] != null ? v[n] : m);   // the page's language (lang.js)
+const nameTag = e => `<span data-noi18n style="color:${TEAMS[e.team].col}">${esc(e.name)}</span>`;
 const teamTag = t => `<span style="color:${TEAMS[t].col}">${TEAMS[t].name}</span>`;
 function feed(html, cls) {
   const f = $('feed'), d = document.createElement('div'); d.innerHTML = html; if (cls) d.className = cls;
@@ -2646,12 +2650,12 @@ const fmtS = s => { s = Math.max(0, s); return `${Math.floor(s / 60)}:${String(M
 function updBeds() {
   if (!G.R) return;
   const ms = Math.max(0, matchSec()), left = BELL_S - ms;
-  const clock = left > 0 ? `${Math.floor(ms / 60)}:${String(Math.floor(ms % 60)).padStart(2, '0')}<small>Bell ${Math.floor(left / 60)}:${String(Math.floor(left % 60)).padStart(2, '0')}</small>` : `${Math.floor(ms / 60)}:${String(Math.floor(ms % 60)).padStart(2, '0')}<small>Sunrise ${fmtS(SUN_S - ms)}</small>`;
+  const clock = left > 0 ? `${Math.floor(ms / 60)}:${String(Math.floor(ms % 60)).padStart(2, '0')}<small>${LT('Bell {t}', { t: Math.floor(left / 60) + ':' + String(Math.floor(left % 60)).padStart(2, '0') })}</small>` : `${Math.floor(ms / 60)}:${String(Math.floor(ms % 60)).padStart(2, '0')}<small>${LT('Sunrise {t}', { t: fmtS(SUN_S - ms) })}</small>`;
   if (!G.sunWarned && ms >= SUN_S - 60 && ms < SUN_S - 50 && G.mode === 'play') { G.sunWarned = true; banner('Sunrise in 1 minute', 'Most sleepers still standing wins.'); sfx('alarm'); }
   let h = `<div class="clock tnum">${clock}</div>`;
   for (const t of G.R.act) {
     const mem = [...ents.values()].filter(e => e.team === t), up = mem.filter(e => !e.out).length;
-    h += `<div class="tchip${me && me.team === t ? ' me' : ''}${teamAlive(t) ? '' : ' out'}" title="${TEAMS[t].name}">${teamIcon(t, '#fff')}${BED_SVG(t, G.beds[t])}<span class="tnum">${up}</span></div>`;
+    h += `<div class="tchip${me && me.team === t ? ' me' : ''}${teamAlive(t) ? '' : ' out'}" title="${LT(TEAMS[t].name)}">${teamIcon(t, '#fff')}${BED_SVG(t, G.beds[t])}<span class="tnum">${up}</span></div>`;
   }
   $('beds').innerHTML = h;
 }
@@ -2711,16 +2715,16 @@ function updHud() {
   const dead = !me.alive && !LK.dancing;   // nothing in front of a winner's dance
   $('dead').hidden = !dead;
   if (dead) {
-    if (me.out) $('deadT').innerHTML = '<h2>Final knockout</h2><p>Your bed is gone. Fly around and watch the rest.</p>';
-    else $('deadT').innerHTML = `<h2>Knocked out</h2><p>Waking up in ${Math.max(0, Math.ceil((me.respawnAt - gms()) / 1000))}…</p>`;
+    if (me.out) $('deadT').innerHTML = `<h2>${LT('Final knockout')}</h2><p>${LT('Your bed is gone. Fly around and watch the rest.')}</p>`;
+    else $('deadT').innerHTML = `<h2>${LT('Knocked out')}</h2><p>${LT('Waking up in {n}…', { n: Math.max(0, Math.ceil((me.respawnAt - gms()) / 1000)) })}</p>`;
   }
 }
 // death overlay
-(function () { const d = document.createElement('div'); d.id = 'dead'; d.hidden = true; d.innerHTML = '<div id="deadT"></div>'; document.body.appendChild(d); })();
+(function () { const d = document.createElement('div'); d.id = 'dead'; d.hidden = true; d.innerHTML = '<div id="deadT" data-noi18n></div>'; document.body.appendChild(d); })();
 function showBoard(on) {
   const b = $('board'); b.hidden = !on || !G.R; if (!on || !G.R) return;
   let h = '<h3>Scores</h3><table>';
-  for (const t of G.R.act) for (const e of ents.values()) if (e.team === t) h += `<tr><td>${teamIcon(t)}</td><td>${esc(e.name)}${e.kind === 'bot' || e.kind === 'rbot' ? ' <small style="opacity:.6">bot</small>' : ''}</td><td class="r tnum">${e.kills} KO</td><td class="r tnum">${e.finals} final</td><td class="r tnum">${e.bedsBroken} bed</td></tr>`;
+  for (const t of G.R.act) for (const e of ents.values()) if (e.team === t) h += `<tr><td>${teamIcon(t)}</td><td data-noi18n>${esc(e.name)}${e.kind === 'bot' || e.kind === 'rbot' ? ' <small style="opacity:.6">bot</small>' : ''}</td><td class="r tnum">${e.kills} KO</td><td class="r tnum">${e.finals} final</td><td class="r tnum">${e.bedsBroken} bed</td></tr>`;
   b.innerHTML = h + '</table>';
 }
 // name tags over other players, and the piles waiting on forges
@@ -2736,7 +2740,7 @@ function updTags() {
     if (d > 38 || (e.sneak && e.team !== (me && me.team) && behindBlock(_v1))) continue;   // a sneaking enemy's name doesn't show through walls
     _v1.project(camera); if (_v1.z > 1 || Math.abs(_v1.x) > 1.1 || Math.abs(_v1.y) > 1.1) continue;
     let el = tagEls.get(e.id);
-    if (!el) { el = document.createElement('div'); el.className = 'tag'; el.innerHTML = '<b></b><i><s></s></i>'; box.appendChild(el); tagEls.set(e.id, el); el._n = ''; }
+    if (!el) { el = document.createElement('div'); el.className = 'tag'; el.innerHTML = '<b data-noi18n></b><i><s></s></i>'; box.appendChild(el); tagEls.set(e.id, el); el._n = ''; }
     const nm = teamIcon(e.team, '#fff') + esc(e.name);
     if (el._n !== nm) { el._n = nm; el.firstChild.innerHTML = nm; }
     const foe = me && e.team !== me.team;
@@ -2766,6 +2770,7 @@ function updTags() {
 
 // ------------------------------------------------------------------ shop UI
 function openShop() {
+  if (G.paused) return;   // the stall would cover the pause screen, and closing it would leave the match stopped
   if (!me || !me.alive || !nearStall(me)) { if (me && me.alive) hint('Walk up to your team\'s stall to shop'); return; }
   releasePointer(); hitHeld = placeHeld = false; renderShop(); showScreen('shop', true);
 }

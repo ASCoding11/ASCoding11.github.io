@@ -79,7 +79,6 @@ export default {
       await a.eval(() => { __bunk.setBlock(56, 18, 40, 5); }); await both(800); a.same(await b.eval(() => __bunk.get(56, 18, 40)), 5, 'a block placed in one window, in the other');
     },
   },
-  known: [{ test: STALL, has: 'the game stands still', bug: 'paused beside your stall, E opens it over the pause; close it, and the game stays frozen with no way on' }],
   breaks: [
     { name: 'the pause does not stop the clock', find: 'if (G.paused) stopped = stopped || t; else', put: '', test: 'a pause stops the match clock and the bots' },
     { name: 'nobody wakes up', find: 'if (fin) e.out = true; else', put: 'e.out = true;', test: 'you wake up again only while your bed stands' },

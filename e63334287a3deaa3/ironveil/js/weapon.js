@@ -197,6 +197,7 @@
   W.addAmmo = () => { LO.forEach((i) => { ST[i].reserve = Math.min(GUNS[i].cap, ST[i].reserve + GUNS[i].pouch); }); };
   W.needsAmmo = () => LO.some((i) => ST[i].reserve < GUNS[i].cap);
   /* a supply point: both guns back to what you set out with, and two grenades; false if nothing was short */
+  W.ready = () => LO.every((i) => ST[i].ammo >= GUNS[i].mag * 0.6 && ST[i].reserve >= GUNS[i].reserve * 0.6);      // loaded, with most of what a restock gives (a mission's pause ends early for a man who needs no more of it: bridge.js)
   W.restock = () => { let did = false; LO.forEach((i) => { if (ST[i].reserve < GUNS[i].reserve) { ST[i].reserve = GUNS[i].reserve; did = true; } }); if (W.nades < 2) { W.nades = 2; did = true; } return did; };
   /* both guns full, and two grenades: what coming back in at a checkpoint gives (mission 3's, after the blast) */
   W.refill = () => { LO.forEach((i) => { const s = ST[i]; s.ammo = Math.max(s.ammo, GUNS[i].mag); s.reserve = Math.max(s.reserve, GUNS[i].reserve); s.open = false; }); W.nades = Math.max(W.nades, 2); if (W.reloading) { W.reloading = false; rl = null; } };

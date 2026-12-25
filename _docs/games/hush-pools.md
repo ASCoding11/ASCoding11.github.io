@@ -239,3 +239,8 @@ the lobby you start facing the glowing ring.
 
 **The Menu button on a touch screen (December 2026):** it looks 47 by 25 px but takes a tap up to 12 px around it (`#clock button::after`).
 Keep that space free if the top right corner changes.
+
+**Spanish (December 2026):** the page's words are in `es.js` (loaded in the head after `lang.js`); text built in code goes through
+`LT()`, and so do the painted signs. Every sign is kept in `keySigns` so `backroom:lang` can redraw it when the language changes.
+Player names, chat and the text at the top that changes during a run are `data-noi18n`. A new room, sign or stall needs its line in
+`es.js`. The default name "Swimmer" stays in English because it is saved and sent to the others in the room.

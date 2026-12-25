@@ -10,7 +10,7 @@ page (prefix `sk` in the home page's invite list; the game's Invite buttons copy
 Back Room games, so a shared link doesn't show the Back Room's folder), a phone row (`m/thumbs/sketchy.jpg`), the
 typed address ascoding11.com/sketchy, `stats.js` for play time with `data-board="off"` (no Leaderboards entry yet:
 adding one means a `leaderboard.js` entry and a `miles.js` badge), the analytics tracker as `sketchy`, and the Back
-Room card's Spanish in `es.js`; the game page itself is English only). An original draw-and-guess party game for 2
+Room card's Spanish and the game page's own in `es.js`; the words to draw and guess stay in English in both languages, so one room can mix them). An original draw-and-guess party game for 2
 to 12 players: each turn one player (the artist) picks one of a few words and draws it, and everyone else types
 guesses into the chat; guessing sooner scores more, and the artist scores for every player who gets it.
 
