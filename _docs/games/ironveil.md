@@ -1251,6 +1251,12 @@ and so is each of a bush's masses (each has a stream of its own): Low builds coa
 leaf cards, and three of a bush's ring of masses, a little bigger. They cost about 4 to 8% more triangles a frame on
 Low and 6 to 15% on High, with the same number of draw calls.
 
+**Where the sounds are made (25 December 2026; test: `tests/sounds.js`).** The 188 sounds take about two seconds of sums once Deploy has been pressed (only then is
+the sample rate known). They used to be done between the frames, in bites of up to 50 ms, so the first seconds of every mission stuttered. Now `js/audio.js` starts
+itself as a Worker (`sendOut()`; the last lines of the file are the Worker's side), two sounds asked for at a time, in the same order as before, and handed over
+without a copy; the same samples to the last one. The three menu sounds are still made at once on the page. A browser without Workers, or one whose Worker breaks or
+gives no answer in 8 s, makes them on the page as before. `MO.audio._drain()` (tests) fetches everything home and finishes it there.
+
 **Sound mix (December 2026):** every layer (the guns with every other sound, the rain bed with the distant battle,
 and the music) goes into the master compressor 8 dB down (`MIX_IN` in `audio.js`), comes out 3.5 dB up (`MIX_OUT`)
 and passes a tanh soft clip whose ceiling is 1 dB under full scale (`CEIL`) before the Volume slider. Until then the
