@@ -7,6 +7,17 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Boostball online: matches that survive a bad signal": "Boostball en línea: partidos que aguantan la mala señal",
+    "Boostball": "Boostball",
+    "Everyone's clock now matches, so nobody gets away early at kickoff.": "Todos los relojes van a la par: nadie sale antes en el saque.",
+    "Lost your signal for a moment? You come back to the right score, ball and car.": "¿Perdiste la señal un momento? Vuelves con el marcador, el balón y el coche correctos.",
+    "Friends who join at the same moment are split onto two teams.": "Los amigos que entran a la vez se reparten en dos equipos.",
+    "If the player running the match leaves, the bots and the ball carry on.": "Si se va quien lleva la partida, los bots y el balón siguen.",
+    "Bots in online rooms play as smart as Pro bots in practice.": "Los bots de las salas en línea juegan tan bien como los Pro de la práctica.",
+    "Head-on clashes keep the ball in play online too.": "Los choques de frente dejan el balón en juego también en línea.",
+    "Battle Royale: weapon names fit in small windows too": "Battle Royale: los nombres de las armas caben también en ventanas pequeñas",
+    "Battle Royale": "Battle Royale",
+    "Crowbar and Shotgun now show in full in the hotbar, even when the game's window is small on a computer.": "Los nombres de la palanca, la escopeta y la chatarra ya se ven completos en la barra, aunque la ventana del juego sea pequeña en la computadora.",
     "Deepword: 5,000 more right answers": "Deepword: 5000 respuestas correctas más",
     "Deepword": "Deepword",
     "193 more questions take about 5,000 new answers and 30,000 more spellings: world cities, soccer clubs, songs, movies, candy, animals and more.": "Otras 193 preguntas aceptan unas 5000 respuestas nuevas y 30 000 formas más de escribirlas: ciudades del mundo, clubes de fútbol, canciones, películas, dulces, animales y más.",

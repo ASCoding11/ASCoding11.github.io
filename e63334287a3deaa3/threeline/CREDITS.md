@@ -45,7 +45,7 @@ The skeleton's bone names and rest orientations are those of the Universal Anima
 ## Animation (`assets/anim/`)
 
 The same baked set as Agent 00X's (`../blacktie/tools/anims/`): cut, looped, grounded and moved onto the game's skeleton, so
-every clip is a changed copy of its source. Some are not used here. The poses for swinging, zipping, crawling, diving, landing and tricks are our own (`js/poses.js`).
+every clip is a changed copy of its source. Some are not used here. The poses for swinging, zipping, climbing, diving, landing and tricks are our own (`js/poses.js`), and so is how the body follows on and finds its holds (`js/flow.js`, `js/holds.js`).
 
 | What | Source | Licence |
 |---|---|---|
@@ -53,6 +53,7 @@ every clip is a changed copy of its source. Some are not used here. The poses fo
 | Standing, walking and sidestepping with a weapon up | **The 100STYLE Dataset - Ian Mason**, https://ianxmason.github.io/100style/, https://zenodo.org/record/8127870 (Mason, Starke and Komura, "Real-Time Style Modelling of Human Locomotion via Feature-Wise Transformations and Local Motion Phases", 2022): takes `Swat_ID`, `Swat_FW`, `Swat_BW`, `Swat_SW`, `Neutral_SR`, cut, looped and changed for this game | CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ |
 | The jog, walking backwards, crouched standing, walking, running and sidestepping, cowering, the rifle aim, the hooks, uppercut and kick, the swings and the chop, the throw, both jumps, the dodges, the vault, the stumble, the fall forward, the fall onto the side and the get-up from face down | CMU Graphics Lab Motion Capture Database, https://mocap.cs.cmu.edu/, trials 09_02, 14_01, 16_03, 22_12, 49_04, 77_03, 77_09, 77_10, 79_96, 80_71, 83_01, 124_07, 127_25, 135_04, 136_09, 136_11, 139_14, 139_16, 139_18, 143_20, 143_39; as glTF on each capture's own skeleton (joint rotations unchanged) from https://huggingface.co/datasets/codepawl/cmu-mocap-glb | Free to use, including in products; the data itself may not be resold (https://mocap.cs.cmu.edu/faqs.php). The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. |
 | The jab and the cross and their guard, the pistol aim, driving, swimming, landings, the roll, climbing up, picking up, being hit, the stagger, the fall back, the fall from a blast, the get-up from face up, and both sides of the takedown (made in `tools/anims/pair.py` from `Idle_Shield_Break` and `LayToIdle`) | Universal Animation Library and Universal Animation Library 2, Standard editions, by Quaternius (https://quaternius.com/), from OpenGameArt | CC0 |
+| Moves added by `../groundbreaker/tools/moves/bake.js` from the site's own animation engine (`../motionkit/`, whose `CREDITS.md` has the same sources), changed again on the way: Marlow's straight right (`Punch_Cross`), left hook and big swing (14_01), Dez's spinning kick (88_06), Pip's jumping kick (90_05), an enemy's throw (`OverhandThrow`) and the landings (16_03, 75_03) | Universal Animation Library and Universal Animation Library 2 by Quaternius; CMU Graphics Lab Motion Capture Database | CC0; free to use, including in products, as above |
 
 ## Voices (`assets/audio/vo*.bin`)
 
