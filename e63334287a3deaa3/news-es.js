@@ -7,6 +7,19 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Sudoku: pick Ranked or Unranked": "Sudoku: elige Con ranking o Sin ranking",
+    "Sudoku": "Sudoku",
+    "Open Statistics to choose whether your puzzles count on the Leaderboards. The switch was hidden before.": "Abre Estadísticas para elegir si tus sudokus cuentan en las Tablas de posiciones. Antes el selector estaba oculto.",
+    "In Spanish, the Statistics card is fully translated and fits small phones.": "En español, la tarjeta de Estadísticas está traducida por completo y cabe en teléfonos pequeños.",
+    "Leaderboards open faster": "Las clasificaciones se abren más rápido",
+    "Leaderboards": "Clasificaciones",
+    "The leaderboards now open right away when you've looked at them in the last few minutes, in every game and in the Back Room, with your own scores always up to date.": "Las clasificaciones ahora se abren al momento si las miraste hace pocos minutos, en cada juego y en la Back Room, con tus puntuaciones siempre al día.",
+    "Offline mode takes less space": "El modo sin conexión ocupa menos",
+    "Offline": "Sin conexión",
+    "Games you play are still saved to work without internet, but the site now keeps to 300 MB on your device and clears out the ones you haven't opened for the longest.": "Los juegos que abres se siguen guardando para funcionar sin internet, pero ahora el sitio se limita a 300 MB en tu dispositivo y borra los que llevas más tiempo sin abrir.",
+    "Poopdle: pick Ranked or Unranked": "Poopdle: elige Con ranking o Sin ranking",
+    "Poopdle": "Poopdle",
+    "Open Statistics to choose whether your games count on the Leaderboards. The switch was hidden before.": "Abre Estadísticas para elegir si tus partidas cuentan en las Tablas de posiciones. Antes el selector estaba oculto.",
     "Mainstream is easier to read": "Mainstream se lee mejor",
     "Mainstream": "Mainstream",
     "On a computer the prompt, the answer box and the board are bigger, and the whole board fits on the screen with the Next button.": "En una computadora la pregunta, la casilla de respuesta y el tablero son más grandes, y todo el tablero cabe en la pantalla con el botón Siguiente.",
