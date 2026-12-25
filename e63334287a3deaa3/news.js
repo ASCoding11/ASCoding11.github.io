@@ -117,6 +117,13 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.98', title: '3D games get their sharp picture back', kind: 'fix',
+     tags: ['3D games'], items: [
+      'A 3D game that turned blurry after one slow moment now sharpens again while you play. Before, it stayed blurry, on later visits too.',
+      'Golf Tour runs smoother on slow computers: it now draws a lighter picture when it has to, like the other 3D games.']},
+    {date: '2026-12-25', version: '2.233.97', title: 'Battle Royale: weapon swaps you can see', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Swapping guns now puts the old one away over your shoulder and pulls the new one out. Pistols go to your hip. It takes no longer than before.']},
     {date: '2026-12-25', version: '2.233.96', title: 'Study tools print properly', kind: 'fix',
      items: [
       'Print an essay from Prompted, your Docket list, handwriting pages or Harvest Steps and get dark text on white paper, even in the dark theme.',

@@ -9,7 +9,7 @@ if needed, then sends them to Stripe's own payment page), `Store.owned()` / `Sto
 and `Store.returned()` / `Store.waitFor(sku)` when Stripe sends them back (`?purchase=success&sku=…`). The server
 side is three Cloudflare Pages Functions, which run only on ascoding11.com (GitHub Pages can't run code), so the
 shop on ascoding11.github.io calls them there: `functions/api/checkout.js` (checks the Google sign-in, refuses items
-already owned, starts a Stripe Checkout), `functions/api/stripe-webhook.js` (Stripe's signed "payment finished"
+already owned, starts a Stripe Checkout; see "One payment page at a time" below), `functions/api/stripe-webhook.js` (Stripe's signed "payment finished"
 message: the only thing that gives an item) and `functions/api/owned.js`; shared code in `functions/_lib.js`. The
 same checkout and webhook also sell the Back Room's emerald packs (lookup keys `emeralds_7` … `emeralds_4000`,
 credited to the server wallet; see "Server wallet" under `cosmetics.js` above); item purchases work exactly as
@@ -28,7 +28,18 @@ above). A full refund or a chargeback takes an item back too, unless another pay
 paid twice (the second order says `duplicate`) keeps the item whichever of the two is refunded, and loses it only when
 both are. Refund the one that says `duplicate`; if the other one is refunded instead, the order that is left changes to
 `credited`, so nobody refunds that one as well. `GET /api/owned?uids=…` (no sign-in) is the public list of what players
-own, for games (see `owned.js` under `cosmetics.js` above); `GET /api/owned` with a sign-in is unchanged.
+own, for games (see `owned.js` under `cosmetics.js` above). Passes and tycoon perks (`ty:…`) are never in it, so nobody
+can look up who paid for one; `GET /api/owned` with a sign-in is unchanged.
+When Google's sign-in keys can't be loaded, `/api/checkout` and `/api/owned` answer 502 with "try again in a minute"
+(`reason: 'server'`), as the wallet does. A 401 means only that the player isn't signed in.
+
+**One payment page at a time** (`onePage` in `checkout.js`; December 2026). A pass or an item is bought once, so a player
+has one open Stripe page for it. Its id and terms (price and return page) are kept in `entitlements/{uid}` as
+`open: { sku: { id, terms } }`, written by the checkout. Asking again gives the same page back while it is open, closes it
+for a new one when the price or the return page changed, and is refused (409, `reason: 'paid'`) once it has been paid, even
+if the webhook hasn't arrived or recorded the payment as `unclaimed`. Buying again works after a full refund, a chargeback
+(on an `unclaimed` order these set `returned: true`) or a bank payment that failed. Emerald packs can be bought again and
+again, so they aren't held to one page.
 
 **Passes** (`functions/_passes.js`): things bought once, straight with money, each with its own switch apart from
 the shop's and its price in that file instead of in Stripe; so far only Deepword Unlimited (see

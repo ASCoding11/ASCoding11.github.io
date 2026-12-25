@@ -120,14 +120,15 @@ h2{font:600 clamp(26px,3vw,36px)/1.1 var(--head);letter-spacing:-.03em;text-tran
 @media (hover:hover) and (pointer:fine){.shot:hover img{transform:scale(1.025)}}
 .ticker b{font-family:var(--head);font-weight:700;letter-spacing:-.01em}
 .body{padding:26px 26px 28px}
-.body h3{font:700 clamp(28px,3vw,36px)/1.02 var(--head);letter-spacing:-.035em;text-transform:none}
+.body h2,.body h3{font:700 clamp(28px,3vw,36px)/1.02 var(--head);letter-spacing:-.035em;text-transform:none}
+.body h2{text-wrap:wrap}
 .tags li{font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);background:transparent;padding:6px 9px}
 .feats{color:var(--ink-2)}
 .feats b{color:var(--ink);font-weight:600}
 .feats li::marker{color:var(--accent)}
 .step{border-radius:16px;padding:18px 20px}
 .step .n{font:500 12px/1 var(--mono);letter-spacing:.08em}
-.step h4{font:600 19px/1.2 var(--head);letter-spacing:-.02em;text-transform:none;margin:10px 0 6px}
+.step h3,.step h4{font:600 19px/1.2 var(--head);letter-spacing:-.02em;text-transform:none;margin:10px 0 6px}
 .empty{border:1px dashed var(--ink-3);border-radius:20px}
 .empty h3{font:700 clamp(26px,3vw,34px)/1.05 var(--head);letter-spacing:-.03em;text-transform:none}
 

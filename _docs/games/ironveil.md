@@ -586,9 +586,11 @@ that rises, recoils and fires high-explosive shells, and two machine guns, one i
 It drives down its route (`route` on the target, a list of points) without steering round anything, so routes keep
 to the roads; it stops now and then on the way for a shot, and at the last point it turns on the spot to its parked
 heading (`face`), one track forward and one back, parks and fights from there. It sees you up to 85 m (less crouched
-or prone), remembers where it saw you for 11 s and hears your shots up to 60 m. Its first shell comes 3.2 s after it
+or prone), over its own hull too (its own colliders don't count in `look()`; until 25 December 2026 they hid whoever
+stood within about 35 m in front of its gun), remembers where it saw you for 11 s and hears your shots up to 60 m. Its first shell comes 3.2 s after it
 sees you, then one every 7.5 to 9.5 s, and shells at the same place land closer each time (5.5 m off, then 3, 1.6
-and 1: the first is a warning to run), starting again from the first when you move 3 m; a shell hurts you within 7.5
+and 1: the first is a warning to run, and never bursts within `warn`, 2.6 m, of you unless walls all round leave no
+other spot), starting again from the first when you move 3 m (test: `tests/tank.js`); a shell hurts you within 7.5
 m (150 right at it, falling off with the square of the distance) and soldiers within 8 m. Its machine guns fire
 bursts that walk onto you, each round hitting by the same odds as an enemy machine gunner's, and standing in front
 of it while it drives costs 45 health a second. All its numbers are `MO.TUNE.tank`. Bullets spark off it and
@@ -1192,9 +1194,10 @@ was not measured):
   it came to is kept for a week (`localStorage` `ironveil:auto` = `{q, n, t}`), and if every step was not enough the
   next visit starts on Low. A quality chosen in Settings is never touched, and picking Auto again forgets it.
 - **How sharp it starts** (25 December 2026, both games). `autores.js` remembers its resolution step for the next visit
-  (`localStorage` `autores:<page>`), but on a 60 Hz screen it never gives one back (it steps up under 15 ms a frame; a frame
-  there takes 16.7), so the picture ended at half size after a few visits. Now `index.html` starts each visit two steps
-  sharper than the last one ended; a computer that really is slow loses them again in seconds. Test: `tests/sharp.js`.
+  (`localStorage` `autores:<page>`). Until later that day it never gave one back on a 60 Hz screen, so the picture ended at
+  half size after a few visits, and `index.html` was made to start each visit two steps sharper than the last one ended.
+  autores.js now sharpens again by itself while you play (see its notes); the head start stays, because it gets there
+  sooner. A computer that really is slow loses it again in seconds. Test: `tests/sharp.js`.
 - **No graphics card:** if the browser draws in software (graphics acceleration switched off, or no driver), the title
   says so and where to turn it on (`R.noCard`).
 
@@ -1697,6 +1700,9 @@ let Control+R load the page again and Control+F open the search bar. Control+W, 
 Chromebooks, can't be stopped by a page, so with Control down in play the browser asks before it closes (`beforeunload`);
 if the player stays, every key is let go, because none of them will be heard coming up. With Control up nothing is asked,
 and in the menus every key is the browser's own again.
+The mouse is kept the same way: its thumb buttons went back a page and out of the mission, Control (crouch) with the wheel (the next
+gun) zoomed the whole page, and on a Mac's trackpad two fingers sideways can go back a page and a pinch zooms it. The wheel
+still changes guns.
 
 **Where an attack comes from (25 December 2026; test: `tests/attacks.js`).** While you hold The Bridge and The Crossroads a red "Enemy
 attack" marker stands on the side the men come in on, in the view, on the compass and on the round map: only while that attack is on,

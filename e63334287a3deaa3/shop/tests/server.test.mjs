@@ -1025,6 +1025,19 @@ test('attack: Google rotates its keys: a new kid is fetched again (at most once 
   assert.ok(await ask(await k1.token(ALICE)));
   resetKeyCache();
 });
+test('Google’s sign-in keys can’t be reached: checkout and what you own say try again, and nothing is started', async () => {
+  world(); CATALOG.PUBLIC = true; resetKeyCache();
+  const real = globalThis.fetch, h = { Authorization: 'Bearer ' + await keys.token(ALICE), Origin: 'https://ascoding11.com' };
+  globalThis.fetch = async () => { throw new TypeError('network down'); };
+  try {
+    for (const r of [await checkout.onRequestPost({ request: new Request('https://ascoding11.com/api/checkout', { method: 'POST', headers: h, body: JSON.stringify({ sku: 'emeralds_7', back: 'https://ascoding11.com/' }) }), env }),
+      await owned.onRequestGet({ request: new Request('https://ascoding11.com/api/owned', { headers: h }), env })]) {
+      assert.equal(r.status, 502); assert.equal(r.headers.get('Access-Control-Allow-Origin'), 'https://ascoding11.com');
+      const d = await r.json(); assert.match(d.error, /check your sign-in/); assert.equal(d.reason, 'server');
+    }
+    assert.equal(W.st.sessions.length, 0);
+  } finally { globalThis.fetch = real; resetKeyCache(); CATALOG.PUBLIC = false; }
+});
 test('a renamed or removed item stays in the wallet (not silently dropped by the next purchase)', async () => {
   world(); CATALOG.PUBLIC = true;
   seed(ALICE, { balance: 500, owned: { 'retired-item': 5 } });
@@ -1040,15 +1053,15 @@ async function ownedOf(uids, extra) {
 }
 test('public owned list: wallet items, gifts and item-shop skus; captains own everything; nothing private; negative = nothing', async () => {
   world(); CATALOG.PUBLIC = true;
-  seed(ALICE, { balance: 1000, owned: { [ITEM_RARE]: 1 } }); seed(BOB, {});
+  seed(ALICE, { balance: 1000, owned: { [ITEM_RARE]: 1, 'ty:heartwood:x2': 1 } }); seed(BOB, {});
   await call(gift, 'POST', 'wallet/gift', { as: ALICE, body: { what: DROP, to: BOB, note: 'secret note' } });
   const GOT = Object.keys(doc('wallets/' + BOB).owned)[0];
-  W.fs.docs.set('entitlements/' + BOB, { fields: encFields({ items: { boostball_flame: 5 } }), v: 1 });
+  W.fs.docs.set('entitlements/' + BOB, { fields: encFields({ items: { boostball_flame: 5, deepword_unlimited: 5 } }), v: 1 });
   const C = 'carolCCCCCCCCCCCCCCCCCCCCCC3';
   const r = await ownedOf([BOB, ALICE, CAP, C].join(','));
   assert.equal(r.status, 200);
-  assert.deepEqual(r.data.players[ALICE], [ITEM_RARE]);
-  assert.deepEqual(r.data.players[BOB], ['boostball_flame', GOT].sort(), 'a gift counts, and so does an item-shop purchase');
+  assert.deepEqual(r.data.players[ALICE], [ITEM_RARE], 'only what others can see: no tycoon perks');
+  assert.deepEqual(r.data.players[BOB], ['boostball_flame', GOT].sort(), 'a gift counts, and so does an item-shop purchase, but no pass');
   assert.equal(r.data.players[CAP], '*'); assert.deepEqual(r.data.players[C], []);
   assert.ok(r.data.give.length > 0 && r.data.give.every(id => CATALOG.ITEMS[id][3]));
   const text = JSON.stringify(r.data);

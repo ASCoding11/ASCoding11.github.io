@@ -10,8 +10,8 @@
  *   ?unlimited=preview   shows the limit in this tab while OPEN is false, to try it out. The server sells only to captains
  *                        until its switch is on, so for anyone else the preview only locks their own Practice.
  *
- * WHO HAS IT: the server says (entitlements/{uid}, written only by the Stripe webhook): GET /api/owned?uids=<uid>, asked
- * for a signed-in player at most every 12 hours, or GET /api/owned with the sign-in right after a payment. The last yes is
+ * WHO HAS IT: the server says (entitlements/{uid}, written only by the Stripe webhook): GET /api/owned with the player's own
+ * sign-in, at the start of a visit (a yes is asked about again after 12 hours) and right after a payment. The last yes is
  * kept in this browser with the account it belongs to (localStorage deepword:pass { u, t }), so an owner can play offline
  * and Practice doesn't blink at the start; it counts for 30 days without the server, and never for another account. A
  * refund takes it back at the next look. After a payment (localStorage deepword:pass-paid, the time) the screen waits for the
@@ -43,21 +43,13 @@
   var fns = [], uid = null, captain = false, C = null, was;   // uid: null until the account is known, '' signed out
   function can() { if (!ACTIVE || (captain && !preview)) return true; var o = read(); return !!o && (uid === null || o.u === uid); }
   function tell() { var now = can() + '|' + uid; if (now === was) return; was = now; fns.forEach(function (f) { try { f(); } catch (e) { console.error(e); } }); }
-  function has(items) { return Array.isArray(items) ? items.indexOf(SKU) >= 0 : !!items && Object.prototype.hasOwnProperty.call(items, SKU); }
+  function has(items) { return !!items && Object.prototype.hasOwnProperty.call(items, SKU); }
 
   // ---------- The server's answer ----------
-  function look(force) {   // the light one: no Firebase, no sign-in needed, but up to a minute old (Cloudflare keeps it)
-    var u = uid, o = read(), at = Date.now();
-    if (!u || (o && o.u === u && !force && Date.now() - o.t < FRESH)) return Promise.resolve(can());
-    return fetch(API + 'owned?uids=' + encodeURIComponent(u)).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
-      var l = d && d.players && d.players[u];
-      if (l === '*') { if (!preview) keep(u); }   // a captain; the preview wants to see what a player sees, so only a real purchase counts
-      else if (Array.isArray(l) && u === uid) {
-        var n = read();
-        if (has(l)) keep(u); else if (!n || n.u !== u || n.t < at) keep('');   // a yes saved while this (older) no was on its way stands
-      }
-      tell(); return can();
-    }).catch(function () { return can(); });       // offline or busy: the last yes stands
+  function look() {   // with the player's own sign-in: what somebody has bought is theirs to ask about, nobody else's
+    var u = uid, o = read();
+    if (!u || (captain && !preview) || (o && o.u === u && Date.now() - o.t < FRESH)) return Promise.resolve(can());
+    return boot().then(function () { var g = user(); return g && g.uid === u && u === uid ? mine(g) : can(); }).catch(function () { return can(); });   // offline or busy: the last yes stands
   }
   function call(path, u, body) {
     return u.getIdToken().then(function (t) {
@@ -68,7 +60,14 @@
       var e = new Error(d.error || 'Something went wrong. Try again in a minute.'); e.reason = d.owned ? 'owned' : d.reason || ''; throw e;
     }); });
   }
-  function mine(u) { return call('owned', u).then(function (d) { var y = has(d.items); keep(y ? u.uid : ''); uid = u.uid; tell(); return can(); }); }   // can(): a captain has it without buying
+  function mine(u) {
+    var at = Date.now();
+    return call('owned', u).then(function (d) {
+      var n = read();
+      if (has(d.items)) keep(u.uid); else if (!n || n.u !== u.uid || n.t < at) keep('');   // a yes saved while this (older) no was on its way stands
+      uid = u.uid; tell(); return can();   // can(): a captain has it without buying
+    });
+  }
 
   // ---------- The account: the site's Google sign-in ----------
   var cfg = null, authP = null, auth = null;

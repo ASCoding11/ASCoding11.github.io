@@ -19,7 +19,8 @@
  *                   mode: nothing credited, the owners decide by hand), 'refunded' / 'partly-refunded' / 'disputed'
  *                   (refunded = cents refunded, dispute = Stripe's dispute status, clawed = mangos taken back); an item's
  *                   (kind 'item') says 'credited', 'duplicate' or the same refund words, and taken while it is taken away
- *   entitlements/{uid}  items { sku: time bought } and paid { sku: { session id: time } }, see setItem
+ *   entitlements/{uid}  items { sku: time bought } and paid { sku: { session id: time } }, see setItem; open { sku: the last
+ *                       payment page }, see buying
  *
  * Every change is one Firestore transaction (read the wallet, check, debit, grant, write the ledger), retried when
  * Firestore says another request changed the same wallet first, so double clicks and concurrent requests can't
@@ -479,6 +480,30 @@ async function itemOf(get, uid, sku) {
   const e = (await get(docPath('entitlements', uid))) || {}, i = e.items || {}, p = e.paid || {};
   return { at: has(i, sku) ? i[sku] : null, paid: has(p, sku) && p[sku] && typeof p[sku] === 'object' ? p[sku] : {} };
 }
+// The payment page a player last opened for an item (functions/api/checkout.js onePage): entitlements/{uid}.open { sku:
+// { id: Checkout session, terms } }. -> { owned, page: null or { id, terms } }
+function buyingOf(e, sku) {
+  const i = (e && e.items) || {}, p = (e && e.open) || {}, page = has(p, sku) && p[sku] && typeof p[sku].id === 'string' && p[sku].id ? p[sku] : null;
+  return { owned: has(i, sku), page };
+}
+export async function buying(env, uid, sku) { return buyingOf(await getDoc(env, docPath('entitlements', uid)), sku); }
+// Remembers a new page, unless the item has been given or another page was opened since the one that was read (was: its id,
+// or '') -> { ok: true }, or { ok: false, owned, page } with what is there now
+export function setBuying(env, uid, sku, was, page) {
+  return transact(env, async get => {
+    const now = buyingOf(await get(docPath('entitlements', uid)), sku);
+    if (now.owned || (now.page ? now.page.id : '') !== was) return { writes: [], result: { ok: false, ...now } };
+    const w = put(docPath('entitlements', uid), { open: { [sku]: page } });
+    w.updateMask = { fieldPaths: ['open.' + sku] };
+    return { writes: [w], result: { ok: true } };
+  });
+}
+// Was this payment given back (refunded, or taken back by the bank)?
+export async function givenBack(env, id) {
+  const o = (await getDoc(env, docPath('orders', id))) || {};
+  return !!o.returned || ['refunded', 'disputed'].includes(o.status);
+}
+
 // A paid Checkout for an item: gives it once per Checkout session. The order is read and written in the same transaction,
 // so a repeated webhook (Stripe can resend one for weeks) finds it and does nothing: it can't hand back an item that a
 // refund or chargeback has since taken away. Paid for twice (two tabs): the second order is marked 'duplicate' and gives
@@ -544,8 +569,12 @@ function reverseItem(env, s, o, isDispute, evAt, at, pi) {
   const uid = String(s.metadata.uid), sku = String(s.metadata.sku);
   return transact(env, async get => {
     const op = docPath('orders', s.id), found = await get(op), writes = [];
-    // Never credited to this player: there is nothing to take away.
-    if (found && found.status === 'unclaimed') return { writes, result: { skipped: found.status } };
+    // Never credited to this player: there is nothing to take away. Noted, so they may buy it again (givenBack).
+    if (found && found.status === 'unclaimed') {
+      const order = { ...found }, r = noteReversal(order, o, isDispute, evAt);
+      order.returned = r.disputed || (r.amt > 0 && r.refunded >= r.amt);
+      return { writes: [put(op, order)], result: { skipped: found.status } };
+    }
     const own = await itemOf(get, uid, sku), known = has(own.paid, s.id);
     // Paid twice, from before the payments were kept: the item came from the other one.
     if (found && found.status === 'duplicate' && !known) return { writes, result: { skipped: found.status } };

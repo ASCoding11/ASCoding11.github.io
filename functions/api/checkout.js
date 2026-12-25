@@ -9,8 +9,10 @@
 // (mayPay()): a test card is free, and what it bought would still be there when real payments open.
 // A pass (functions/_passes.js, e.g. deepword_unlimited) has its own switch, apart from the shop's, and its price is written
 // there and sent with the Checkout, so it needs no price in Stripe.
-import { cors, json, allowedOrigin, googleUser, stripe, ownedItems, readBody, underLimit, SKU_RE } from '../_lib.js';
-import { CATALOG, allowed, isCaptain, mayPay } from '../_wallet.js';
+// A pass or an item is bought once, so a player has one payment page for it at a time (onePage below): asking again goes
+// back to the page that is still open, and two tabs can't both be paid.
+import { cors, json, allowedOrigin, googleUser, stripe, payFailed, readBody, underLimit, SKU_RE } from '../_lib.js';
+import { CATALOG, allowed, isCaptain, mayPay, buying, setBuying, givenBack } from '../_wallet.js';
 import { passOf } from '../_passes.js';
 
 // Shown on Stripe's page above the Pay button (custom_text.submit, plain text, Stripe allows up to 1,200 characters).
@@ -20,11 +22,46 @@ export const FINAL_TEXT = 'All sales are final. No refunds. Need help with a pay
 // The same for a pass, whose buyers may not have the shop (it can be closed while a pass is on sale).
 export const PASS_TEXT = 'Paid once, not a subscription. All sales are final. No refunds. Need help with a payment? Write to us on the Contact page at ascoding11.com/contact.';
 
+class Stop extends Error { constructor(more, message) { super(message); this.more = more; } }
+const owns = () => new Stop({ owned: true }, 'You already own this.');
+const paidFor = () => new Stop({ reason: 'paid' }, 'You’ve already paid for this. It can take a minute to show up here.');
+const expire = (env, id) => stripe(env, 'POST', 'checkout/sessions/' + id + '/expire');
+
+// The one payment page this player has for this pass or item -> its address. terms is everything the page was made with
+// (price and return page): the page still open is used again when they are the same, and closed for a new one when not.
+// If Stripe can't say how the last page stands, this stops (the player tries again): another page could charge them twice.
+async function onePage(env, uid, sku, terms, make) {
+  const now = await buying(env, uid, sku);
+  if (now.owned) throw owns();
+  if (now.page) {
+    let was = await stripe(env, 'GET', 'checkout/sessions/' + now.page.id).catch(e => { if (e.status === 404) return null; throw e; });
+    if (was && was.status === 'open') {
+      if (now.page.terms === terms && was.url) return was.url;
+      was = await expire(env, was.id).catch(() => stripe(env, 'GET', 'checkout/sessions/' + now.page.id));   // can't be closed: paid this very moment?
+      if (was.status === 'open') throw new Error('page still open');
+    }
+    // Paid, and the webhook is on its way. (Unless that payment was given back since, or never came through.)
+    if (was && was.status === 'complete' && !(await givenBack(env, was.id)) && !(await payFailed(env, was))) throw paidFor();
+  }
+  const mine = await make();
+  let kept;
+  try { kept = await setBuying(env, uid, sku, now.page ? now.page.id : '', { id: mine.id, terms }); }
+  catch (e) { await expire(env, mine.id).catch(() => {}); throw e; }   // not remembered, so not offered
+  if (kept.ok) return mine.url;
+  await expire(env, mine.id).catch(() => {});   // asked twice at once: the first page kept is the one both get
+  if (kept.owned) throw owns();
+  const other = await stripe(env, 'GET', 'checkout/sessions/' + kept.page.id);
+  if (other.status === 'open' && other.url) return other.url;
+  if (other.status === 'complete') throw paidFor();
+  throw new Error('page gone');
+}
+
 export const onRequestOptions = ({ request, env }) => new Response(null, { status: 204, headers: cors(request, env) });
 
 export async function onRequestPost({ request, env }) {
   const h = cors(request, env);
-  const user = await googleUser(request);
+  let user;
+  try { user = await googleUser(request); } catch (e) { return json({ error: 'Couldn’t check your sign-in. Try again in a minute.', reason: 'server' }, 502, h); }
   if (!user) return json({ error: 'Sign in with Google to buy items.' }, 401, h);
   const closed = () => json({ error: 'The shop isn’t open yet.', reason: 'closed' }, 403, h);
   if (!mayPay(env, user.uid)) return closed();
@@ -70,17 +107,17 @@ export async function onRequestPost({ request, env }) {
   }
 
   try {
-    if ((await ownedItems(env, user.uid))[sku]) return json({ error: 'You already own this.', owned: true }, 409, h);
-    let line;
+    let line, price = null;
     if (pass) line = { price_data: { currency: pass.currency, unit_amount: pass.cents, product_data: { name: pass.name, description: pass.about } }, quantity: 1 };
     else {
       const prices = await stripe(env, 'GET', 'prices', { lookup_keys: [sku], active: 'true' });
-      const price = prices.data && prices.data[0];
+      price = prices.data && prices.data[0];
       if (!price) return json({ error: 'Unknown item.' }, 404, h);
       line = { price: price.id, quantity: 1 };
     }
     const ret = (k) => { const u = new URL(back); u.searchParams.set('purchase', k); u.searchParams.set('sku', sku); return u.toString(); };
-    const session = await stripe(env, 'POST', 'checkout/sessions', {
+    const terms = [price ? price.id : pass.currency + pass.cents, back].join(' ');
+    const url = await onePage(env, user.uid, sku, terms, () => stripe(env, 'POST', 'checkout/sessions', {
       mode: 'payment',
       line_items: [line],
       client_reference_id: user.uid,
@@ -90,9 +127,10 @@ export async function onRequestPost({ request, env }) {
       custom_text: { submit: { message: pass ? PASS_TEXT : FINAL_TEXT } },
       success_url: ret('success'),
       cancel_url: ret('cancel')
-    });
-    return json({ url: session.url }, 200, h);
+    }));
+    return json({ url }, 200, h);
   } catch (e) {
+    if (e instanceof Stop) return json({ error: e.message, ...e.more }, 409, h);
     return json({ error: 'Couldn’t start checkout. Try again in a minute.' }, 502, h);
   }
 }
