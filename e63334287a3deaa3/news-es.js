@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Updraft: messages no longer land on your climber": "Updraft: los mensajes ya no caen sobre tu escalador",
+    "Updraft": "Updraft",
+    "With the phone upright, big messages now sit higher, so you can see your climber while you read them.": "Con el móvil en vertical, los mensajes grandes salen más arriba, así ves a tu escalador mientras los lees.",
     "Fastbreak: banners are readable on a sideways phone": "Fastbreak: los carteles se leen con el móvil en horizontal",
     "Fastbreak": "Fastbreak",
     "The turbo bar no longer cuts through TIP-OFF, OUT OF BOUNDS and the other big signs.": "La barra de turbo ya no tapa TIP-OFF, OUT OF BOUNDS ni los demás carteles grandes.",

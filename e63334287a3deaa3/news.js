@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.198.2', title: 'Updraft: messages no longer land on your climber', kind: 'fix',
+     tags: ['Updraft'], items: [
+      'With the phone upright, big messages now sit higher, so you can see your climber while you read them.']},
     {date: '2026-12-24', version: '2.198.1', title: 'Fastbreak: banners are readable on a sideways phone', kind: 'fix',
      tags: ['Fastbreak'], items: [
       'The turbo bar no longer cuts through TIP-OFF, OUT OF BOUNDS and the other big signs.']},
