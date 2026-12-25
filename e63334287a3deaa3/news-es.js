@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Leaf Sweep: the blower clears the leaves at your feet": "Leaf Sweep: el soplador despeja las hojas a tus pies",
+    "Look down and blow, and the leaves right in front of you move. A new blower left them lying there.": "Mira hacia abajo y sopla, y las hojas que tienes delante se mueven. Un soplador nuevo las dejaba ahí.",
+    "Leaf Sweep": "Leaf Sweep",
     "Hunch: the Hard mode switch works after a word": "Hunch: el interruptor de Hard mode funciona al acabar una palabra",
     "Turn Hard mode on or off once your word is over, and the switch shows what your next word will use.": "Activa o desactiva Hard mode cuando termines tu palabra, y el interruptor muestra lo que usará la siguiente.",
     "Hunch": "Hunch",

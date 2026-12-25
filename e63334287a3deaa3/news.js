@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.230.48', title: 'Leaf Sweep: the blower clears the leaves at your feet', kind: 'fix',
+     tags: ['Leaf Sweep'], items: [
+      'Look down and blow, and the leaves right in front of you move. A new blower left them lying there.']},
     {date: '2026-12-25', version: '2.230.47', title: 'Hunch: the Hard mode switch works after a word', kind: 'fix',
      tags: ['Hunch'], items: [
       'Turn Hard mode on or off once your word is over, and the switch shows what your next word will use.']},
