@@ -66,8 +66,9 @@ why) before changing it.
   `js/hero.js`, `f.catchT` in `js/foe.js`; looks only, control comes back when it always did). In `js/foe.js` `f.flungT`
   is the game's own countdown to getting up: never use it to time a look, `f.tossT` is for that.
 - **A small jump.** The captured hop barely moves the arms and legs, and the captured running jump holds both arms straight
-  out, so `actor.jumpShape` (`js/hero.js`) is laid over them by how far along the arc he is. From standing: arms thrown up, legs
-  folded at the top, legs reaching for the street. At a run, only the arms: driven like a runner's, then swapped for the next
+  out, so `actor.jumpShape` (`js/hero.js`) is laid over them by how far along the arc he is. From standing: one knee driven
+  up while the other leg trails, one arm forward and the other out, legs reaching for the street. Keep the two sides different:
+  with both sides the same he looked like a puppet (`tests/moves.js` checks the feet). At a run, only the arms: driven like a runner's, then swapped for the next
   stride. It is mixed in inside the move (`js/chars.js`, `proc: 'jump'`), because a layer can't do it: `actor.layer` poses are
   drawn first and the moves cover them.
 - **Flying.** Nothing in the air holds one shape. Straight flight and the boost each have two ends of a gust to drift
