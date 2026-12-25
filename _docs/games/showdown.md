@@ -51,6 +51,10 @@ the first player after the button), and a hand that can't win or tie any pot it'
 (its action `l` becomes `Muck`, the log says it mucks, and its cards are never published). Hands that end with
 everyone else folding are never shown.
 
+**Shown cards sideways (December 2026):** two players on one side sit close there, so at the showdown `renderSeats()` adds
+`.shown` with `.sl` or `.sr`, and `#app.dock` puts those cards beside the name, towards the middle, instead of under it. Under
+330 px tall all cards are smaller, so yours don't cover the table's. "Your turn" goes when the result shows (`dataset.turn`).
+
 **Coach on phones (December 2026):** `layout()` adds `.cstrip` to `#app` on narrow upright screens (600 px and under) and
 when docked: the coach becomes a short strip, in its own space under the table upright (`coachH`) and in place of the
 room's name in the top bar sideways, so it never lies on your cards. The `.cs` dots only show there, where the line breaks
