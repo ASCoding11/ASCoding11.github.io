@@ -1,7 +1,8 @@
 // Stringwatch played in a real browser. In parts, so they can run side by side (python3 -m http.server 8962 in the repo's root first):
-//   NODE_PATH=$(npm root -g) node e63334287a3deaa3/stringwatch/tests/play.js phone|sizes|computer|nights
+//   NODE_PATH=$(npm root -g) node e63334287a3deaa3/stringwatch/tests/play.js phone|sizes|computer|nights|moves
 // phone: an upright phone with real thumbs: Light turns you to the doorway and shows who is there, the shutter drops with the other thumb, captions say which side.
 // sizes: nothing overlaps or leaves the screen, in the booth and at the cameras. computer: keys and mouse as they always were, and no captions unless asked.
+// moves: limbs swing on their strings when a puppet moves, settle again, and never bend the wrong way.
 // nights: a bot that reacts after a second wins Nights 1 to 4, and doing nothing loses. SHOTS=folder keeps pictures.
 const { chromium } = require('playwright'), URL_ = (process.env.BASE || 'http://localhost:8962') + '/e63334287a3deaa3/stringwatch/', part = process.argv[2] || 'phone', SHOTS = process.env.SHOTS; let bad = 0; const errs = [];
 const ok = (v, name, x) => { console.log(v ? 'ok  ' : 'FAIL', name, v ? '' : JSON.stringify(x)); if (!v) bad++; };
@@ -27,6 +28,16 @@ const ok = (v, name, x) => { console.log(v ? 'ok  ' : 'FAIL', name, v ? '' : JSO
     await touch('touchStart', [{ x: 120, y: 420, id: 5 }]); await touch('touchMove', [{ x: 300, y: 420, id: 5 }]); await p.waitForTimeout(500); const y = await p.evaluate(() => __sw.S.yaw); await touch('touchEnd', []); await p.waitForTimeout(700); ok(y > 0.6 && Math.abs(await p.evaluate(() => __sw.S.yaw) - y) < 0.02, 'a drag still looks around, and stays where you leave it', y);
     await p.evaluate(() => { __sw.S.doorL = false; const q = __sw.TH.prom; q.st = 3; q.need = 0; q.rate = 1; }); await p.waitForFunction(() => __sw.TH.prom.run > 0); const s = await p.evaluate(() => { __sw.TH.prom.rate = 0; return __sw.TH.prom.side; }); ok((s < 0 ? /◂ Dragging/ : /Dragging ▸/).test(await cueText(p)), 'the Prompter: the caption has his side', [s, await cueText(p)]); await touch('touchStart', [await at(s < 0 ? 'bLL' : 'bLR', 0)]); await p.waitForTimeout(1300); ok(await p.evaluate(() => __sw.CAST.prom.where === __sw.CAST.prom.g.parent && !!__sw.CAST.prom.where), 'and a light shows him coming up the hall'); await shot(p, 'prompter'); await touch('touchEnd', []);
     await still(p); await p.evaluate(() => { __sw.S.power = 0.01; }); await p.waitForFunction(() => __sw.S.outT > 5.5); const e = await seen(p, 'vell'); ok(e, 'when the power goes you see his eyes in the doorway', e); await shot(p, 'dark'); await p.evaluate(() => { __sw.S.t = 165; __sw.S.outT = 99; }); await p.waitForFunction(() => __sw.S.mode === 'lost'); ok(await p.evaluate(() => document.getElementById('resT').textContent) === '3:40 AM', 'the result says how far you got, to the minute');
+  }
+  if (part === 'moves') {
+    const p = await open(390, 844, true); await still(p, 5);
+    // plays a puppet's arrival and waits, looking at every frame: how far its limbs swung early and late, and whether a knee or elbow bent backwards
+    const play = (k, i, sec) => p.evaluate(([k, i, sec]) => new Promise(done => { const T = __sw.TH[k], t0 = performance.now(), r = { early: 0, late: 0, knee: 9, elbow: -9, bad: 0, n: 0 }; if (k === 'prom') { T.st = 3; T.run = T.run0 = 9; T.side = -1; } else { T.i = i; T.wait = 30; } __sw.place(k);
+      const f = () => { const P = __sw.CAST[k], u = (performance.now() - t0) / 1000, j = P.j, off = P.sw ? Math.max(...P.sw.a.map(Math.abs)) : 0; r.n++; if (u < sec * 0.4) r.early = Math.max(r.early, off); if (u > sec * 0.8) r.late = Math.max(r.late, off); r.knee = Math.min(r.knee, j.kna.rotation.x, j.knb.rotation.x); r.elbow = Math.max(r.elbow, j.ea.rotation.x, j.eb.rotation.x); for (const n in j) if (j[n].rotation && !Number.isFinite(j[n].rotation.x + j[n].rotation.z)) r.bad++; if (u < sec) requestAnimationFrame(f); else { T.run = 0; done(r); } }; requestAnimationFrame(f); }), [k, i, sec]);
+    const v = await play('vell', 4, 6); ok(v.early > 0.15, 'Vell walks up and his limbs swing', v); ok(v.late < v.early / 3, 'and they settle while he waits', v);
+    const q = await play('pir', 5, 4); ok(q.early > 0.1 && q.late > 0.03, 'Pirouette\'s limbs swing at every notch of her turn', q); const c = await play('prom', 0, 4); ok(c.early > 0.03, 'the Prompter\'s limbs drag', c); const g = await play('gully', 3, 3);
+    for (const [n, r] of [['Vell', v], ['Pirouette', q], ['the Prompter', c], ['Gully', g]]) ok(!r.bad && r.knee > -0.01 && r.elbow < 0.06, n + ': no knee or elbow bends backwards', r);
+    await p.evaluate(() => { __sw.TH.vell.i = 0; __sw.place('vell'); }); const st = await p.evaluate(() => { const j = __sw.CAST.vell.j; return [j.sa.rotation.z, j.hipa.rotation.x]; }); await p.waitForTimeout(1500); const s2 = await p.evaluate(() => { const j = __sw.CAST.vell.j; return [j.sa.rotation.z, j.hipa.rotation.x]; }); ok(Math.abs(st[0] - s2[0]) < 0.8 && Math.abs(st[1] - s2[1]) < 0.5, 'on the stage he keeps his pose', [st, s2]);
   }
   if (part === 'sizes') {
     const all = [[320, 568], [360, 640], [375, 667], [390, 844], [430, 932], [568, 320], [667, 375], [844, 390], [768, 1024]], half = process.env.HALF, l = half ? all.filter((_, i) => i % 2 === +half) : all;
