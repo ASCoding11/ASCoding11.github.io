@@ -29,6 +29,19 @@ window.SW_PREVIEW = true;
 <link rel="stylesheet" href="game.css">
 </head>
 <body>
+<script>
+/* One of the 600 scripts lost on a weak signal: the page starts again by itself, three times at most (the browser keeps what has come, so that is quick). Only then the loading screen
+   says so and has a button. Without any connection it says so at once, and starts again when the connection is back. tests/again-check.js */
+(function () {
+  var K = 'slickwater:again', on = false;
+  addEventListener('error', function (e) {
+    var s = e.target, n = 3; if (!s || s.tagName !== 'SCRIPT' || !/\/slickwater\/js\/|\/lib\/three\//.test(s.src) || window.__ready) return; if (on) { if (on === 1) e.stopImmediatePropagation(); return; }
+    function anew() { location.reload(); } if (navigator.onLine === false) { on = 2; addEventListener('online', function () { setTimeout(anew, 500); }, { once: true }); return; }
+    try { n = +sessionStorage.getItem(K) || 0; sessionStorage.setItem(K, n + 1); } catch (x) {} if (n >= 3) { on = 2; try { sessionStorage.removeItem(K); } catch (x) {} return; }
+    on = window.SW_AGAIN = 1; e.stopImmediatePropagation(); setTimeout(anew, 400 + n * 1600);
+  }, true);
+})();
+</script>
 <script src="../loadscreen.js"></script> <!-- the loading screen (how to use it: at the top of that file) -->
 <script>
 if (!window.SW_LOCKED) LoadScreen.open({
@@ -36,7 +49,7 @@ if (!window.SW_LOCKED) LoadScreen.open({
   // New York at 20:28, High; made by Light with tests/fly.html: the river from Brooklyn (x 2000, y 5, z 5650, yaw -83, pitch 11, fov 54); on an upright screen the bridge's walk (x 1803, y 38, z 5445.7, yaw 283, pitch 11, fov 66)
   art: innerHeight > innerWidth ? 'load-up.webp' : 'load.webp', spot: '80% 60%', spotUp: '50% 35%',
   tiny: 'data:image/webp;base64,' + (innerHeight > innerWidth ? 'UklGRn4AAABXRUJQVlA4IHIAAAAQBACdASoUABgAPxF+s1QsKCQjKAqpgCIJZQAAHCTGrfptX5w/eX5wAADXMrl8mYdIiF6QhywkCGnHirLGzBvy319TrvUPt0u/L2s/YcH9W2vGAYcu6ShrQTGT/hEnSgAMNgsx4d8gboSgaSrheCBd8AA=' : 'UklGRnQAAABXRUJQVlA4IGgAAABQBACdASoYAA4APxFysFAsJqSisAgBgCIJYwC7ACErJ9dcPmD7I9zaberAAP5ZiexkZZduTlWJkA/dSkv+xqGV4nsN5Y70CGjtyWpT/TRv+dQJiCKQTcyoCwgeaelC7y9WIDZFbGmAAA=='),
-  kb: 13200,   // what is fetched before the streets are laid, the same for every quality (measured with tools/screens/load.js)
+  kb: 9100,    // what is fetched before the streets are laid, the same for every quality (measured with tools/screens/load.js)
   say: 'Fetching the city', steps: 2,
   keys: (function () {   // the player's own keys (Controls keeps the changed ones in slickwater:settings)
     var own = {}; try { own = (JSON.parse(localStorage.getItem('slickwater:settings')) || {}).keys || {}; } catch (e) {}
@@ -281,7 +294,7 @@ if (!window.SW_LOCKED) LoadScreen.open({
   var L = ['/lib/three/r187/three.min.js', '/lib/three/r187/three-addons.min.js', 'js/list.js'];
   L.forEach(function (src) {
     var s = document.createElement('script'); s.src = src; s.async = false;
-    if (src === 'js/list.js') { s.setAttribute('data-with', 'all'); s.onload = function () { SCRIPTS.then(function () { RP.Game.boot(); }, function (e) { console.error(e); LoadScreen.fail('Part of the game did not arrive. Check your connection, then try again.'); }); }; }
+    if (src === 'js/list.js') { s.setAttribute('data-with', 'all'); s.onload = function () { SCRIPTS.then(function () { RP.Game.boot(); }, function (e) { if (window.SW_AGAIN) return; console.error(e); LoadScreen.fail('Part of the game did not arrive. Check your connection, then try again.'); }); }; }
     document.body.appendChild(s);
   });
 })();

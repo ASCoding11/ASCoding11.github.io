@@ -46,20 +46,21 @@ Run in a real browser since (25 December), all pass unless it says otherwise:
   marina-check, move-check, packs-check, pad-check, parks-check, patrol-up-check, people-check, pier42-check,
   places-check, play-check, railcut-check, railing-check, ramps-check, reach-check, rhythm-check, riders, river-check,
   roof-check, roofdoor-check, roofs, roofs-check, rooms-auction, rooms-bank, rooms-cellar, rooms-chromediner,
-  rooms-church, rooms-clock, rooms-clockhotel, rooms-concourse, rooms-monarch, rooms-rob, schools-check, stuck-check,
-  switch-check, thumb-check, thumb-fights, tight-check, transit, window-check, yards-check.
+  rooms-church, rooms-clock, rooms-clockhotel, rooms-concourse, rooms-cost, rooms-counter, rooms-daisys, rooms-flat,
+  rooms-gallery, rooms-home, rooms-jewel, rooms-longshelf, rooms-map, rooms-monarch, rooms-nine, rooms-rob,
+  schools-check, stuck-check, switch-check, thumb-check, thumb-fights, tight-check, transit, window-check,
+  yards-check.
 - Not compared since: street-check, rooms-doors, rooms-fronts, boards-check, doubles-check, friends-check, corners-check, cover-check, crowd-stays, cars-nudge, cans, blind-check.
 
 Not run yet when this was written (strike out what the pull request says has passed since):
 
 landmarks-local mission-fights outings-check panes-check plazas-check police-play rooftops-check rooms-clear
-rooms-corner rooms-cost rooms-counter rooms-daisys rooms-flat rooms-gallery rooms-home rooms-jewel rooms-longshelf
-rooms-map rooms-nine rooms-office rooms-penthouse rooms-pier rooms-quiet rooms-seaport rooms-shops rooms-shut
-rooms-sit rooms-stacks rooms-station rooms-subway rooms-tower rooms-up rooms-upstairs saddle-check scars-check
-shapes-check shore-check sights-check slab-check slips-check spots-check spots-play stand stops story-cards
-stranger-park street-shot swim-check switchyard-check tables-check terminal-check terminal-drive through-check
-traffic-play trunks trunks-check under-check units view-check villages-escape villages-garden villages-greens
-walk-check wayout-check wedding-check weigh
+rooms-corner rooms-office rooms-penthouse rooms-pier rooms-quiet rooms-seaport rooms-shops rooms-shut rooms-sit
+rooms-stacks rooms-station rooms-subway rooms-tower rooms-up rooms-upstairs saddle-check scars-check shapes-check
+shore-check sights-check slab-check slips-check spots-check spots-play stand stops story-cards stranger-park
+street-shot swim-check switchyard-check tables-check terminal-check terminal-drive through-check traffic-play trunks
+trunks-check under-check units view-check villages-escape villages-garden villages-greens walk-check wayout-check
+wedding-check weigh
 
 Plain-node tests (run with `node`, not through `tests/play.js`): list-check, cars-rows, flat-check, roads-check, bump-check,
 cabs-check, story-check, traffic-check. Also outside the 210 and not run: cars-check, streets-check, shops-check, rooms-check,
@@ -87,7 +88,7 @@ peds-play, register, real, cuts.
 4. The sound has been heard by nobody, and most new things have not been seen at night, in rain or on Low.
 5. The loop on Houston Street has no painted lines, and park paths by its ramps end at a wall.
 6. Shops: `shops.bin` was not built again after the merges; it needs data that is not in the repository.
-7. The download before the title is 13.6 MB; the aim was 11 (DESIGN.md, "When things load"). 4.2 MB are 357 city scripts, 262 of them landmarks, most of that lists of numbers written by tools.
+7. The download before the title is 9.5 MB (it was 13.6; people and cars come behind the title now, `RP.sys.soon`). 3.6 MB of it, zipped, are 262 landmark scripts, most of that lists of numbers written by tools.
    Two ways, neither begun: landmarks far from where you start come after the title (they register with `once()`, the styles table and `L.init`, so that has to be able to run twice), or the lists
    are packed as text (tried on paper: 1,275 KB become 1,019). Starting the big files together with the scripts was tried and is slower: they push the scripts back.
    After the download, `L.init` in `js/city/landmarks.js` puts up the walls of every landmark that is seen from afar, all at once: about a tenth of the time before the title.

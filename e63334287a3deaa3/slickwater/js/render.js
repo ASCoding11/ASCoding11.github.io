@@ -442,18 +442,21 @@
   // What loading waits for longest are the card's programs: a big one takes the driver up to a second, and to draw with it is to wait for it, one after the other. So behind the
   // loading screen and the dark they are asked for first and drawn with when they are there: the driver builds several side by side (KHR_parallel_shader_compile; without it nothing changes).
   //   R.ahead(things)   asks for the next of what these need, MANY at a time, and says how many are still being built. null: what the camera sees now
+  //   R.brew()          while the title is up: two at a time of all there is, seen or not, so that less is left to wait for after New game (main.js calls it; true while there is something to do)
   var MANY = 16, asked = new Set(), flying = [], _fr = new T.Frustum(), _pm = new T.Matrix4();
   function kind(o, m) { return m.uuid + (o.isSkinnedMesh ? 's' : '') + (o.isInstancedMesh ? 'i' : '') + (o.isBatchedMesh ? 'b' : ''); }
   function needs(o) { return [].concat(o.material).filter(function (m) { return m && !asked.has(kind(o, m)); }); }
   function drawn(o) { return (o.isMesh || o.isPoints || o.isLine || o.isSprite) && o.material; }
-  R.ahead = function (L) {
+  R.ahead = function (L, most) {
     var r = R.renderer, go = [], i, was; if (R.ahead.off || !r.extensions.has('KHR_parallel_shader_compile')) return 0;
-    flying = flying.filter(function (m) { var p = r.properties.get(m).currentProgram; return p && !p.isReady(); }); if (flying.length >= MANY) return flying.length;
+    flying = flying.filter(function (m) { var p = r.properties.get(m).currentProgram; return p && !p.isReady(); }); most = most || MANY; if (flying.length >= most) return flying.length;
     if (!L) { L = []; R.camera.updateMatrixWorld(); _fr.setFromProjectionMatrix(_pm.multiplyMatrices(R.camera.projectionMatrix, R.camera.matrixWorldInverse)); R.scene.traverseVisible(function (o) { if (drawn(o) && o.layers.test(R.camera.layers) && needs(o).length && (!o.frustumCulled || _fr.intersectsObject(o))) L.push(o); }); }
-    for (i = 0; i < L.length && flying.length < MANY; i++) { var N = needs(L[i]); if (!N.length) continue; N.forEach(function (m) { asked.add(kind(L[i], m)); flying.push(m); }); go.push(L[i]); }
+    for (i = 0; i < L.length && flying.length < most; i++) { var N = needs(L[i]); if (!N.length) continue; N.forEach(function (m) { asked.add(kind(L[i], m)); flying.push(m); }); go.push(L[i]); }
     if (go.length) { was = r.getRenderTarget(); try { r.setRenderTarget(R.post && R.post.hdr || null); r.compile({ traverse: function (f) { go.forEach(f); }, traverseVisible: function () {} }, R.camera, R.scene); } catch (e) { console.warn(e); flying = []; } r.setRenderTarget(was); }
     return flying.length;
   };
+
+  R.brew = function () { var L = []; if (R.ahead.off || !R.renderer.extensions.has('KHR_parallel_shader_compile')) return false; R.scene.traverse(function (o) { if (drawn(o) && needs(o).length) L.push(o); }); return R.ahead(L, 2) > 0 || L.length > 0; };
 
   // one frame with every hidden thing shown, so shaders compile behind the loading screen and not mid-fight
   // Everything there is to draw is made ready for the card while the picture is dark: a few materials at a time, so that the page goes on living meanwhile

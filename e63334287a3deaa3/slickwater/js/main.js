@@ -41,11 +41,11 @@
   function here(x, z) { return RP.City.nearMissing === 0 && RP.Collide.ready(x, z) && (!RP.Rooms || RP.Rooms.settled(x, z)); }
   function sleep(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
   // first: from the title into the city, which takes a while: the picture is there at once. Otherwise only if it lasts
-  function dark(on, first) { var f = $('fade'); f.classList.toggle('on', on); if (on) { f.classList.toggle('slow', !!first); tellHow(0, 0); } clearTimeout(dark.t); if (on && !first) dark.t = setTimeout(function () { f.classList.add('slow'); }, 1400); }
+  function dark(on, first) { var f = $('fade'); f.classList.toggle('on', on); if (on) { base = 0; f.classList.toggle('slow', !!first); tellHow(0, 0); } clearTimeout(dark.t); if (on && !first) dark.t = setTimeout(function () { f.classList.add('slow'); }, 1400); }
   // what we are waiting for: the blocks round there (counted), then the famous houses' close pieces, then the people of the job, and once, on the way in from the title, the card gets everything ready it will draw (R.warm)
-  var said = '';
+  var said = '', base = 0;
   function tellHow(what, share, a, b) {
-    var s = what === 4 ? RP.t('Light and color: {a} of {b}', { a: a, b: b }) : what === 1 && b ? RP.t('Streets: {a} of {b} blocks', { a: a, b: b }) : RP.t(what === 2 ? 'Doors, signs and windows' : what === 3 ? 'The people of the job' : 'The streets are on their way'), k = what === 4 ? 0.4 + share * 0.6 : what === 3 ? 0.38 : what === 2 ? 0.34 : share * 0.3;
+    var s = what === 4 ? RP.t('Light and color: {a} of {b}', { a: a, b: b }) : what === 1 && b ? RP.t('Streets: {a} of {b} blocks', { a: a, b: b }) : RP.t(what === 5 ? 'People and cars' : what === 2 ? 'Doors, signs and windows' : what === 3 ? 'The people of the job' : 'The streets are on their way'), k = what === 4 ? 0.4 + share * 0.6 : what === 3 ? 0.38 : what === 2 ? 0.34 : what === 5 ? base = 0.02 + share * 0.13 : base + share * (0.3 - base);
     if (s !== said) $('fadeSay').textContent = said = s; $('fadeBar').style.transform = 'scaleX(' + k.toFixed(3) + ')';
   }
   function count(t1, n) { if (t1) return tellHow(2); if (halted && navigator.onLine === false) { $('fadeSay').textContent = said = RP.t('No connection. The game goes on when it is back'); return; } var C = RP.City, s = C.share(), left = C.nearMissing || 0, all = s < 1 ? Math.round(left / (1 - s)) : 0; if (!left && n < 4) return; if (left) count.all = all; tellHow(1, s, all ? all - left : count.all, all || count.all); }
@@ -70,6 +70,8 @@
     o = o || {}; if (typeof at === 'string') at = RP.PLACES[at]; var d = at.door, x = d ? d[0] : at.x, z = d ? d[1] : at.z, yaw = d ? d[2] : at.yaw || 0, y = at.y || 0, p = G.player, v = p && p.vehicle;
     if (halted) { halted = false; sound(); } G.loading = true; dark(true, o.first); RP.HUD && RP.In.reset();
     return sleep(RP.test ? 0 : 380).then(function () {
+      if (S.here() === 1) return; look(x, y, z); (function on() { if (S.here() === 1) return; tellHow(5, S.here()); setTimeout(on, 200); })(); return S.all();   // (people and cars: they come behind the title, and somebody was quick)
+    }).then(function () {
       if (o.fresh) begin({ x: x, y: y, z: z, yaw: yaw }, 'retry'); look(x, y, z); return wait(x, z);
     }).then(function () { if (o.wait) tellHow(3); return o.wait && Promise.race([o.wait, sleep(12000)]); }).then(function () {
       p = G.player; y = W.ground(x, z, (at.y == null ? 0 : at.y) + 1.6).y; if (o.car && v && !o.fresh) { v.pos.set(x, y, z); v.yaw = yaw; v.v = 0; if (v.vel && v.vel.set) v.vel.set(0, 0, 0); v.ppos = null; } else if (p && p.vehicle) RP.Vehicles.exit(p);
@@ -100,6 +102,8 @@
   };
   var warmed = false;
   // the people the game will open with (nothing else took as long after New game), fetched while you read the title
+  // the card's programs are built while somebody reads the title (what is left of them is built in the dark after New game: 'Light and color')
+  function brew() { if (G.running || warmed) return; var more = document.hidden || R.brew(); setTimeout(brew, more ? 120 : 1000); }
   function early() { var cur = (RP.save.story || {}).cur, first = RP.missions.order[0], id = cur && RP.missions.list[cur.id] ? cur.id : first; if (id && RP.Run && RP.Run.cast) RP.Run.cast(id); }
   Game.title = function () { G.running = false; G.paused = true; G.loading = false; dark(false); clearWorld(); sound(); titlePlace(); RP.Menu.offer(); showScreen('title'); unlockPointer();
     // (the dial stays dark until Broadway is in: it showed the street you left, then houses coming in one by one)
@@ -217,7 +221,8 @@
     var P = function () { return G.player; }, hit = false;
     RP.on('enter', function (v) { v.used = true; });   // (yours now: nobody tidies it away)
     add('player', { order: 20, step: function (dt) { RP.Player.step(P(), dt); }, frame: function (dt, sdt, on) { if (on && sdt) RP.Player.frame(P(), sdt); } });
-    add('people', { order: 21, load: function () { return RP.Chars.load(); }, init: function () { RP.Chars.loadLate().then(function () { window.__late = true; }); }, step: function (dt) { RP.AI.step(dt); RP.AI.stepCivs(dt); }, frame: function (dt, sdt, on) { if (on && sdt) RP.AI.frame(sdt); }, clear: function () { RP.Rag.list = []; } });
+    S.soon('people', function () { return RP.Chars.load(); });
+    add('people', { order: 21, init: function () { RP.Chars.loadLate().then(function () { window.__late = true; }); }, step: function (dt) { RP.AI.step(dt); RP.AI.stepCivs(dt); }, frame: function (dt, sdt, on) { if (on && sdt) RP.AI.frame(sdt); }, clear: function () { RP.Rag.list = []; } });
     add('cars', { order: 30, init: function () { if (RP.Cars.finish) RP.Cars.finish(); }, clear: function () { RP.Vehicles.clear(); }, step: function (dt) { RP.Vehicles.update(dt); },
       frame: function (dt) { var t = G.time + (G.running ? 0 : performance.now() / 1000); if (RP.Cars.stream) RP.Cars.stream(R.camera.position, t); } });
     add('fights', { order: 60, init: function () { RP.FX.init(); }, start: function () { RP.Alert.reset(true); }, clear: function () { RP.Items.clear(); RP.Combat.projs.forEach(function (q) { R.scene.remove(q.m); }); RP.Combat.projs = []; RP.Combat.noises = []; RP.FX.smokes = []; },
@@ -265,8 +270,8 @@
       return wait(focus.x, focus.z, function () { L.part(0.9 * RP.City.share()); });   // (the last tenth: the famous houses' fronts, and the first picture)
     }).then(function () {
       setTimeout(early, 200); G.loading = false; RP.readyMs = performance.now(); RP.buildMs = RP.readyMs - t0; var seen = false; try { seen = localStorage.getItem('slickwater:note') === '2'; } catch (e) {}
-      showScreen(seen || RP.test ? 'title' : 'note'); var up = L.done(); if (!RP.test) { S.rest(); return up; } if ($('ls')) $('ls').style.display = 'none';
-    }).then(function () { window.__ready = true; }).catch(function (e) { console.error(e); L.fail('The game stopped while it was starting.'); });
+      showScreen(seen || RP.test ? 'title' : 'note'); var up = L.done(); if (!RP.test) { S.rest(); S.all().then(brew); return up; } if ($('ls')) $('ls').style.display = 'none';
+    }).then(function () { window.__ready = true; try { sessionStorage.removeItem('slickwater:again'); } catch (e) {} }).catch(function (e) { console.error(e); L.fail('The game stopped while it was starting.'); });
   };
   ['pointerdown', 'touchend'].forEach(function (n) { window.addEventListener(n, function () { RP.Audio.init(); }, true); });   // (Safari counts the finger coming up as the tap)
   window.addEventListener('keydown', function () { RP.Audio.init(); }, { once: true });

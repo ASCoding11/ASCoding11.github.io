@@ -8,7 +8,8 @@
 
   // ------------------------------------------------------------------ systems
   // RP.sys.add('props', { order, load, init, start, clear, step, frame }); every function is optional.
-  //   load()             before the title: a Promise for what must be there (files). What can wait goes to RP.sys.later (below)
+  //   load()             before the title: a Promise for what must be there (files). What play needs but the title doesn't: RP.sys.soon;
+  //                      what can wait longer: RP.sys.later (both below)
   //   init()             once, when everything is loaded and the renderer runs
   //   start(how)         a game begins or goes on: RP.G.player exists. how: 'new' | 'load' | 'retry' | 'mission'
   //   clear()            take away everything you put in for the game that ends
@@ -46,8 +47,18 @@
   S.boot = function () { var l = []; L.forEach(function (o) { if (o.loadMs > 40) l.push([o.loadMs, o.name + ' load']); if (o.initMs > 15) l.push([o.initMs, o.name + ' init']); }); return l.sort(function (a, b) { return b[0] - a[0]; }).map(function (q) { return q[1] + ' ' + Math.round(q[0]); }).join(', '); };
   // (tell(share) as it goes on; wait: false leaves what is for later to S.rest(), which only the game itself does)
   S.load = function (tell, wait) {
-    var n = 0, k = 0; return Promise.all(L.filter(function (o) { return o.load; }).map(function (o) { n++; var t = performance.now(); return Promise.resolve().then(function () { return o.load(); }).catch(function (e) { fail(o, 'load', e); o.off = true; }).then(function () { o.loadMs = performance.now() - t; k++; if (tell) tell(k / n); }); })).then(function () { return wait === false ? null : S.rest(); });
+    var n = 0, k = 0; return Promise.all(L.filter(function (o) { return o.load; }).map(function (o) { n++; var t = performance.now(); return Promise.resolve().then(function () { return o.load(); }).catch(function (e) { fail(o, 'load', e); o.off = true; }).then(function () { o.loadMs = performance.now() - t; k++; if (tell) tell(k / n); }); })).then(function () { var p = begin(); return wait === false ? null : p.then(S.rest); });
   };
+  // What play needs from its first moment and the title doesn't (people, cars: 4 MB, and nobody walks or drives behind the title): S.soon('people', fn) before S.load. It starts
+  // when the title's own files are in, all at once, while the streets are laid; Game.go doesn't let anybody into the city before S.all() is through. S.here(): the share that is
+  // there, 1 for all. What comes later waits for it, so it doesn't take the line away.
+  var SOON = [], came = 0, all = null, let_in; all = new Promise(function (ok) { let_in = ok; });
+  S.soon = function (name, fn) { SOON.push({ name: name, fn: fn }); };
+  S.all = function () { return all; }; S.here = function () { return SOON.length ? came / SOON.length : 1; };
+  function begin() {
+    Promise.all(SOON.map(function (o) { var t = performance.now(); return Promise.resolve().then(o.fn).catch(function (e) { console.error('[soon: ' + o.name + ']', e); }).then(function () { o.ms = performance.now() - t; came++; }); })).then(function () { came = SOON.length; let_in(); if (open) next(); });
+    return all;
+  }
 
   // What nobody misses in the first minute comes after the title: S.later('buses', fn, rank) in your load(). fn() gives a Promise; they run one after the
   // other, lowest rank first (50), so they never take the line away from the streets. Until yours is through, do with what you have. It gives a Promise that
@@ -59,6 +70,7 @@
   S.rest = function () { open = true; return new Promise(function (ok) { idle.push(ok); next(); }); };
   // (one after the other, so nothing stutters; a second one runs beside a job that takes more than a second, and at once whatever somebody needs now)
   function next() {
+    if (Q.length && S.here() < 1 && !Q.some(function (j) { return j.rank < 0; })) return;   // (begin() calls again)
     if (!Q.length) { if (!busy) idle.splice(0).forEach(function (f) { f(); }); return; } Q.sort(function (a, b) { return a.rank - b.rank; });
     if (busy > 1) return; if (busy && Q[0].rank >= 0 && performance.now() - since < 1000) { if (!again) again = setTimeout(function () { again = 0; next(); }, 1050); return; }
     var j = Q.shift(), t = since = performance.now(); busy++;

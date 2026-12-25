@@ -35,9 +35,10 @@
     }).then(function (r) { open.delete(c); return r; }, function (e) { open.delete(c); throw e; });
   }
   if (real) G.fetch = function (url, opt) { return typeof url === 'string' && /(^|\/slickwater\/|\.\.\/)assets\//.test(url) && !(opt && (opt.method || opt.signal)) ? RP.retry(function () { return whole(url, opt); }) : real.apply(G, arguments); };
-  RP.picture = function (url) {
-    return G.fetch(url).then(function (r) { if (!r.ok) throw new Error(url + ' ' + r.status); return r.blob(); }).then(function (b) {
+  var asked = {};
+  RP.picture = function (url) {   // (two that ask for the same one at the same time share it: the map was fetched twice)
+    return asked[url] || (asked[url] = G.fetch(url).then(function (r) { if (!r.ok) throw new Error(url + ' ' + r.status); return r.blob(); }).then(function (b) {
       return new Promise(function (ok, no) { var i = new Image(), u = URL.createObjectURL(b), end = function (f, v) { return function () { URL.revokeObjectURL(u); f(v); }; }; i.onload = end(ok, i); i.onerror = end(no, new Error(url)); i.src = u; });
-    });
+    }).finally(function () { delete asked[url]; }));
   };
 })(self);
