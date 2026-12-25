@@ -7,6 +7,8 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Key hints in Spanish": "Teclas en español",
+    "In Spanish, key hints that list more than one key now read all the way through: \"CLIC IZQ. · E\" in Props vs Hunters, \"Espacio · E\" in Sandspike, and the same in Gridpop, Melon Merge and Rimshot.": "En español, las indicaciones con más de una tecla ya se leen enteras: \"CLIC IZQ. · E\" en Props vs Hunters, \"Espacio · E\" en Sandspike, y lo mismo en Gridpop, Melon Merge y Rimshot.",
     "Hotspot: screen readers name the globe in Spanish": "Hotspot: los lectores de pantalla nombran el globo en español",
     "With the site in Spanish, a screen reader now calls the globe \"Globo terráqueo\" instead of \"Globe\".": "Con el sitio en español, un lector de pantalla ahora dice \"Globo terráqueo\" en vez de \"Globe\".",
     "Dark Splash: quicker to open.": "Dark Splash: se abre más rápido.",
