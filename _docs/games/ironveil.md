@@ -1194,9 +1194,10 @@ was not measured):
   it came to is kept for a week (`localStorage` `ironveil:auto` = `{q, n, t}`), and if every step was not enough the
   next visit starts on Low. A quality chosen in Settings is never touched, and picking Auto again forgets it.
 - **How sharp it starts** (25 December 2026, both games). `autores.js` remembers its resolution step for the next visit
-  (`localStorage` `autores:<page>`), but on a 60 Hz screen it never gives one back (it steps up under 15 ms a frame; a frame
-  there takes 16.7), so the picture ended at half size after a few visits. Now `index.html` starts each visit two steps
-  sharper than the last one ended; a computer that really is slow loses them again in seconds. Test: `tests/sharp.js`.
+  (`localStorage` `autores:<page>`). Until later that day it never gave one back on a 60 Hz screen, so the picture ended at
+  half size after a few visits, and `index.html` was made to start each visit two steps sharper than the last one ended.
+  autores.js now sharpens again by itself while you play (see its notes); the head start stays, because it gets there
+  sooner. A computer that really is slow loses it again in seconds. Test: `tests/sharp.js`.
 - **No graphics card:** if the browser draws in software (graphics acceleration switched off, or no driver), the title
   says so and where to turn it on (`R.noCard`).
 
@@ -1702,6 +1703,23 @@ and in the menus every key is the browser's own again.
 The mouse is kept the same way: its thumb buttons went back a page and out of the mission, Control (crouch) with the wheel (the next
 gun) zoomed the whole page, and on a Mac's trackpad two fingers sideways can go back a page and a pinch zooms it. The wheel
 still changes guns.
+
+**Controllers (25 December 2026; test: `node _tests/controls.mjs ironveil`).** The game uses the site's shared controller
+script ([controls.md](../site/controls.md)); `I.padStart()` in `js/input.js` holds the buttons and `I.padPoll()` reads them once a
+frame. Left stick moves and its click sprints (one click, until the stick is let go or you aim; while aiming it holds your
+breath), right stick looks and its click is melee, LT aims, RT fires, A jumps, B crouches or slides, X reloads, Y changes gun,
+LB uses and plants, RB throws a grenade; on the arrows up is the map, down lies prone, left inspects and right pings; View is
+the status, Menu the pause menu, and B goes back in the menus. In a film the first press of A shows the skip button is picked, the second presses it.
+Three things to keep: the mouse is never asked for while a controller is in use (`I.lock`, and `C.lostMouse` in `js/cine.js`,
+or the browser's "press Esc" bar and the pause menu come up); picking up the mouse or keyboard gives everything back at once
+(`change`); and Settings > Aim help works for a stick too, as for a thumb (`aimHelp` in `js/player.js`), so it shows in
+Settings then. The hints, the Controls page and the map's "to close" line name the buttons of the controller in hand
+(`I.padName`); the game writes its own list, so the shared one is off. The extra help a thumb gets in `js/weapon.js` stays the
+thumb's.
+Leaving the window pauses the campaign (a controller has no mouse whose release would do it); a Warzone match goes on. The
+mouse arrow is hidden on the picture while a controller is in use. `want` in `js/input.js` is whether the game still wants the
+mouse: one that the browser hands over after the pause menu opened is given back. Warzone's away clock (`I.padAt`) counts a
+button or stick that changes, not one that stays pressed.
 
 **Where an attack comes from (25 December 2026; test: `tests/attacks.js`).** While you hold The Bridge and The Crossroads a red "Enemy
 attack" marker stands on the side the men come in on, in the view, on the compass and on the round map: only while that attack is on,

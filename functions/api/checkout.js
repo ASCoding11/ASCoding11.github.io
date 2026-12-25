@@ -60,7 +60,8 @@ export const onRequestOptions = ({ request, env }) => new Response(null, { statu
 
 export async function onRequestPost({ request, env }) {
   const h = cors(request, env);
-  const user = await googleUser(request);
+  let user;
+  try { user = await googleUser(request); } catch (e) { return json({ error: 'Couldn’t check your sign-in. Try again in a minute.', reason: 'server' }, 502, h); }
   if (!user) return json({ error: 'Sign in with Google to buy items.' }, 401, h);
   const closed = () => json({ error: 'The shop isn’t open yet.', reason: 'closed' }, 403, h);
   if (!mayPay(env, user.uid)) return closed();

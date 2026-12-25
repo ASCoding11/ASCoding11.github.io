@@ -30,6 +30,8 @@ both are. Refund the one that says `duplicate`; if the other one is refunded ins
 `credited`, so nobody refunds that one as well. `GET /api/owned?uids=…` (no sign-in) is the public list of what players
 own, for games (see `owned.js` under `cosmetics.js` above). Passes and tycoon perks (`ty:…`) are never in it, so nobody
 can look up who paid for one; `GET /api/owned` with a sign-in is unchanged.
+When Google's sign-in keys can't be loaded, `/api/checkout` and `/api/owned` answer 502 with "try again in a minute"
+(`reason: 'server'`), as the wallet does. A 401 means only that the player isn't signed in.
 
 **One payment page at a time** (`onePage` in `checkout.js`; December 2026). A pass or an item is bought once, so a player
 has one open Stripe page for it. Its id and terms (price and return page) are kept in `entitlements/{uid}` as
