@@ -1,0 +1,15 @@
+{
+  "kind": "fix",
+  "title": "Spire: calmer with reduced motion",
+  "tags": [
+    "Spire"
+  ],
+  "items": [
+    "If your device is set to reduce motion, the speed lines are gone and the view no longer stretches when you move fast."
+  ],
+  "es": {
+    "Spire: calmer with reduced motion": "Spire: más calma con movimiento reducido",
+    "If your device is set to reduce motion, the speed lines are gone and the view no longer stretches when you move fast.": "Si tu dispositivo está configurado para reducir el movimiento, ya no hay líneas de velocidad y la vista no se estira cuando vas rápido.",
+    "Spire": "Spire"
+  }
+}
