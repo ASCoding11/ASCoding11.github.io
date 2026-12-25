@@ -133,8 +133,10 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
   - Everything touches the ground (25 December 2026). `M.blob` is the soft plum shadow under people and cars (`long`: the
     shape of a car). Lot paint, roads and floors lie over the height it is drawn at, so its depth counts as 25 cm nearer
     (`nearer`); without that it is hidden and cars float. `M.skirt` is the same shade along the foot of walls, one mesh
-    per building and one for all the houses. `M.bake(root, true)` (buildings and scenery) uses `M.footShade`, which
+    per building and one for all the houses. `M.bake(root, true)` (buildings and scenery) uses `footShade`, which
     darkens walls towards the ground in the shader. Your shadow stays on the ground when you jump.
+  - Shadows: the sun's shadow map covers 48 m each way, 24 m ahead of the camera, and moves in whole dots (`sunOver`), or
+    shadow edges crawl as you walk. `M.toon` does not ask it about faces turned away from the sun: that made stripes.
   - Floors: `slab(g, w, d, y, ...)` takes the height of its TOP and lists it in `W.floors`. `W.floorAt(x, z)` is the
     height you stand at (0 outside), `W.stand(o, x, z, dt)` the same eased over a step. People, customers' cars, your
     car and the cars on show all use it, so a new floor made with `slab` needs nothing else.
