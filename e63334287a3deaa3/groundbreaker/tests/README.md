@@ -4,6 +4,8 @@ Serve the repo (`python3 -m http.server 8000` from its root), then, from the gam
 
 - `node tests/play.js "<query>" <picture prefix> <width> <height> <steps.js>`: opens the real page without a clock of its own and moves it a step at a time. The query takes `ch=1..5`, `cp=` (save point), `q=low|medium|high`, `touch`, `ch=yard` (a test ground), `nofoe`.
 - `tests/whole.js` as the steps: a bot plays a chapter from its first second to its end card. It has the same moves as a player but not the same hands, so it shows that a chapter *can* be finished, not that it is fair or fun.
+- `node tests/page.js [picture folder or -] [parts]`: the real page with its own clock, by real touches, about half a minute. What a phone does to a game that
+  is being played: leaving the app, a call that stops the sound, the graphics taken away, a notch, a button for every control, a window without a size, a fault.
 - `tests/cost.js` as the steps: draw calls, triangles and script time a step.
 - `node tests/es.js`: every string has its Spanish. Run it after changing any words.
 - `python3 tests/sheet.py <prefix> <columns> <width> <names>`: puts pictures side by side.

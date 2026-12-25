@@ -25,6 +25,16 @@ why) before changing it.
 - **Rules worth keeping:** down is not out (hold to get up, four times a save point on Normal, each a little
   stronger); Marisol never throws a punch; anything a player must land on or stand under is `tough: 9`, so it can't
   be broken (chapter 1's roofs once could, and there was no way on); Ctrl is never a control.
+- **On a phone** (December 2026; `tests/page.js` checks all of it on the real page): the sound stops while the page is
+  out of sight or a menu holds the game, and is asked for again when you come back and at every touch until it runs
+  (iPhones stop it by themselves for a call: `A.hold` and `back` in `audio.js`). If the phone takes the graphics back
+  the game stops and says so; mostly they are given back and it goes on where it was, else "Carry on" opens a fresh
+  page at the last save point (`N.lost` in `menu.js`; `groundbreaker:back` in sessionStorage, read once). A fault in
+  every step, or in a chapter's own script, brings up a page that leads back to the save point (`N.jammed`). On touch
+  screens `place()` in `hud.js` lays out the words at the top one under the other, clear of the notch, the pause
+  button and the thumbs; a new thing on the display goes in there too, or keeps to `Hud.safe` (the notch's sizes).
+  What the screen calls a button is what the button says (`Touch.says`).
+- **Where** (Tab, d-pad down, a button beside pause): shows the goal again and turns the view to it (`Hud.where`).
 - **Words:** voices are computer-made and in English only; Spanish has subtitles, menus and tips. After changing a
   line in `lines.js`, change `es.js`, run `node tests/es.js`, and make its voice again with `tools/audio/voices.py`.
 - **Tests** (`tests/README.md`): a bot plays each chapter from start to end card. Measured at Medium: up to 142 draw
