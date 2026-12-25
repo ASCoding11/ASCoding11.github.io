@@ -23,10 +23,16 @@ The quality lead answers to the director, never to the build lead: whoever makes
 
 ## Size
 
-Four agents at most for each game or application, not counting the director (Arjun, December 2026, to use fewer tokens; it was ten): the build
-lead, the quality lead and two specialists, usually one who builds and one who hasn't seen the work and tests or reviews it. When looks, levels
-or words are the main thing, the design lead takes one specialist's place. Start each one when there is work for it, not before, and use fewer
-when fewer will do. An agent that takes over from one that was cut fills its place; it doesn't make a fifth.
+The director picks one of two sizes before launching anyone, and says which in the plan (Arjun, December 2026). Neither counts the director.
+
+- **Intensive games: up to ten.** The three leads and seven specialists. A game is intensive when the work is a new game or a major rebuild and it
+  is 3D and realistic, open-world, or played live online, or when Arjun says so. A usual seven: structure, behaviour or features, measuring,
+  online play, speed and phones, playing it as a beginner, and a fresh reviewer. Change the seven to fit the project.
+- **Everything else: up to four,** to use fewer tokens. The build lead, the quality lead and two specialists, usually one who builds and one who
+  hasn't seen the work and tests or reviews it. When looks, levels or words are the main thing, the design lead takes one specialist's place.
+  When in doubt, it's four.
+- Start each agent when there is work for it, not before, and use fewer when fewer will do. An agent that takes over from one that was cut fills
+  its place; it doesn't add one.
 - **Models:** launch every specialist with `model: "sonnet"`, the games' own agents too when they work in a team. Leads stay on the main
   session's model. If Sonnet has failed the same task twice, the director may give that one task to the main session's model.
 - Small fixes, text changes and questions still get no team.
