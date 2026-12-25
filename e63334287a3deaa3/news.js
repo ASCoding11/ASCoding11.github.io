@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.188.31', title: 'Hotspot: the guess box stays in view on phones', kind: 'fix',
+     tags: ['Hotspot'], items: [
+      'Using your phone\'s own keyboard (the abc key) now keeps the guess box, your guesses and the country names in view.',
+      'Every key fits on small phones held sideways.']},
     {date: '2026-12-24', version: '2.188.30', title: 'Slither Snake gets a pause button on phones', kind: 'fix',
      tags: ['Slither Snake'], items: [
       'Pause, leave or copy the invite link while you play, without crashing first',

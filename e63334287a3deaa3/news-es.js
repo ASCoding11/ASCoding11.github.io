@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Hotspot: the guess box stays in view on phones": "Hotspot: la casilla se queda a la vista en el móvil",
+    "Hotspot": "Hotspot",
+    "Using your phone's own keyboard (the abc key) now keeps the guess box, your guesses and the country names in view.": "Si usas el teclado de tu móvil (la tecla abc), la casilla, tus intentos y los nombres de países siguen a la vista.",
+    "Every key fits on small phones held sideways.": "Todas las teclas caben en móviles pequeños en horizontal.",
     "Slither Snake gets a pause button on phones": "Slither Snake tiene botón de pausa en móviles",
     "Slither Snake": "Slither Snake",
     "Pause, leave or copy the invite link while you play, without crashing first": "Pausa, sal o copia la invitación mientras juegas, sin tener que chocar antes",
