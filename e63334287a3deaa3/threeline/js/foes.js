@@ -55,7 +55,7 @@
   P.leap = function (a, b, h) { var g = 21, top = Math.max(a.y, b.y) + h, v = Math.sqrt(2 * g * (top - a.y)), T0 = v / g + Math.sqrt(2 * (top - b.y) / g); this.lp = { a: a, b: b, v: v, g: g, t: 0, T: T0 }; this.pos.set(a.x, a.y, a.z); this.pp.copy(this.pos); this.yaw = this.want = Math.atan2(b.x - a.x, b.z - a.z) || this.yaw; this.a.move('jump'); this.a.airU = 0; };
   P.stepLeap = function (dt) {
     var l = this.lp, u; l.t += dt; u = Math.min(1, l.t / l.T); this.pos.set(l.a.x + (l.b.x - l.a.x) * u, l.a.y + l.v * l.t - l.g * l.t * l.t / 2, l.a.z + (l.b.z - l.a.z) * u); this.a.airU = Math.min(1, u * 1.04); this.vel.set((l.b.x - l.a.x) / l.T, 0, (l.b.z - l.a.z) / l.T); this.c.set(this.pos.x, this.pos.y + .95, this.pos.z); this.aim.set(this.pos.x, this.pos.y + 1.3, this.pos.z);
-    if (u >= 1) { this.lp = null; this.pos.set(l.b.x, l.b.y, l.b.z); this.fall = 0; this.speed = this.spd = 0; this.a.endMove(); this.a.airU = null; this.a.move(l.v > 6.5 || l.a.y > l.b.y + 1 ? 'hardLand' : 'land'); this.stag = .5; F.puff(l.b.x, l.b.y, l.b.z, 4, { s0: .25, s1: 1.1, speed: 1.6, a: .3 }); snd('land', this.pos, { vol: .5 }); }
+    if (u >= 1) { this.lp = null; this.pos.set(l.b.x, l.b.y, l.b.z); this.fall = 0; this.speed = this.spd = 0; this.a.endMove(); this.a.airU = null; this.a.move(l.v > 6.5 || l.a.y > l.b.y + 1 ? 'hardLand' : 'land'); this.stag = .5; F.puff(l.b.x, l.b.y, l.b.z, 4, { s0: .25, s1: 1.1, speed: 1.6, a: .3 }); snd('landHard', this.pos, { vol: .5 }); }
   };
   P.step = function (dt) {
     this.t += dt; this.pp.copy(this.pos); this.wait -= dt; this.stag -= dt; if (this.bound > 0) { this.bound -= dt; if (this.bound <= 0) this.unbind(); }

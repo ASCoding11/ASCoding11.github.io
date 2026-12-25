@@ -68,5 +68,7 @@ const { chromium } = require('playwright');
     ok(r.took.turn, 25, 90, 'an enemy hit with the right: his face is turned by', 'degrees'); ok(r.took.bend, .12, .6, 'and his head goes', 'm'); ok(r.took.left, 0, .12, 'and is back to', 'm'); ok(r.reach.n, 3, 9, 'blows that land in a chain'); ok(r.reach.land, 0, .5, 'and none stops short by more than', 'm'); ok(r.come.up, 0, 0, 'of eight who join a fight, seen before they are over the edge'); ok(r.come.legs, 40, 200, 'their legs go', 'degrees'); ok(r.come.long, .4, 1.7, 'the longest on the way', 's'); ok(r.view, 6, 40, 'in a fight, left alone, the two are apart in the picture by', '% of its width');
     console.log(lines.join('\n'));
   }));
+  // every sound the code asks for by name is one there is (js/audio.js only says so in the console: an enemy landed without a sound for a day)
+  const fs = require('fs'), J = require('path').join(__dirname, '../js'), sfx = JSON.parse(fs.readFileSync(J + '/../assets/audio/audio.json')).sfx, no = []; for (const f of fs.readdirSync(J).filter(f => /js$/.test(f))) for (const m of fs.readFileSync(J + '/' + f, 'utf8').matchAll(/(?:Audio\.play|Foes\.at|\bat|\bsnd)\('(\w+)'\s*[,)]/g)) if (!sfx[m[1]]) no.push(m[1] + ' in ' + f); if (no.length) bad++; console.log((no.length ? 'BAD  ' : 'ok   ') + 'sounds that do not exist: ' + (no.join(', ') || 'none'));
   await b.close(); console.log(bad ? 'BAD: ' + bad : 'all ok'); process.exitCode = bad ? 1 : 0;
 })();

@@ -20,7 +20,7 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
   number is there, and `tests/sim.js` checks it without a picture), `lines.js` (what a line may hold: only real
   walls and beams), `hero.js`, `flow.js` and `holds.js` (how the body follows on and climbs), `fight.js`, `foes.js`, `machines.js` (bosses), `mates.js` (the other two), `geo.js`
   and `city.js` (buildings: one material, a block to a draw), `street.js`, `cam.js`, `kit.js` and `levels/base.js`
-  (what chapters are written with), `script.js` (every spoken line), `es.js` (Spanish), `sound.js`, and
+  (what chapters are written with), `script.js` (every spoken line), `recaps.js` (what a skipped scene comes down to), `es.js` (Spanish), `sound.js`, and
   `levels/ch1.js` to `ch5.js`. The renderer and animation began as another of the site's games; these copies are its
   own.
 - **Saved** in localStorage only: `threeline:save` (chapter reached, save point, best times) and
@@ -67,6 +67,12 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
   player is flying at, and one flown past is let go (`K.course`; `fixed: 1` for a course that must stay where it is). The camera is close
   (4.9 m on a line), stands off the wall being run on, and the three heroes have a thin edge of light (`star` in `R.ATMOS`,
   `uStar` in `js/chars.js`) so that they are found at once against the dark.
+- **Scenes are short and can be skipped** (owner's wish, December 2026: less story, and one key to skip it; `tests/skip.js`). One press
+  of jump (Space) or use in a scene (`K.talk`) ends it and puts up one slide: a title and two lines from `recaps.js`, found by the
+  front half of the scene's first line (`c1_a1` -> `c1_a`). The next press goes on, or time does. A click goes on to the next line
+  only. So a new scene needs a recap and its Spanish; without one it cannot be skipped. Functions in the list of a scene still run
+  when it is skipped, anything else the game needs belongs in `place`. A press in the first half second does not count (a jump under
+  way). Lines that were cut from the scenes are still in `script.js` with their voices.
 - **Blows that land** (December 2026; `tests/moves.js`): whoever is hit is knocked by the blow itself (`HITS` in `js/chars.js`: back,
   head and hips are weights on springs, each kind of blow its own way, over feet that stay), so a new blow needs a line there, one in
   `REACH` (`js/fight.js`: how near it wants to be; without it the fists stopped half a metre short) and `strikeAt` puts it on the face or the
@@ -77,7 +83,7 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
   a place the story sends you to is never inside one: on a roof with another storey on it use `K.onRoof` (`tests/goals.js`). Both could
   leave chapters 4 and 5 without an end.
 - **Words and buttons** (December 2026; `tests/words.js`): on a phone the tip stands under the spoken words, however many lines
-  they take (`--sh`, set in `H.sub`), and in a scene Next sits in the corner where Line is, clear of them.
+  they take (`--sh`, set in `H.sub`), and in a scene Skip sits in the corner where Line is, clear of them.
 - **Camera** (December 2026; `tests/camera.js`): the last thing `C.frame` in `js/cam.js` does is stand off walls, pull in
   when something stays between it and the hero, and leave whatever it is still inside. With a wall at the hero's back they
   are not drawn, and you look out past them. After a scene, or from one hero to another, it glides only if the way is
