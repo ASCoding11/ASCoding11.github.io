@@ -35,7 +35,7 @@
  * miners alone add nothing whenever something else is the slowest part of a mine.
  *
  * THE GOLDEN HEADFRAME (D.TOWER, S.tower = its floors): the goal that never runs out, open once every mine is. Each floor is
- * +10% on every sale, for good: it is never reset by cashing in.
+ * +10% on every sale, every fifth one +75% (towerAdd), for good: it is never reset by cashing in.
  *
  * STAR POWERS (D.POWERS, S.pow = {id: level}): permanent upgrades bought with Stars. S.stars is every Star ever earned
  * and always counts for income; starsLeft() = S.stars - the price of the power levels owned, so nothing is stored twice.
@@ -261,7 +261,7 @@
     // a mine finished once (all shafts built) pays D.FULL more itself, and all the others D.FULL_ALL more for each such mine, for good
     function fullMult(m) { var n = 0, k; for (k in S.full) if (k !== MD(m).id) n++; return (S.full[MD(m).id] ? 1 + D.FULL : 1) * (1 + D.FULL_ALL * n); }
     core.isFull = function (m) { return !!S.full[MD(m).id]; };
-    function towerMult() { return Math.pow(1 + D.TOWER.per, S.tower); }
+    function towerMult() { var b = Math.floor(S.tower / D.TOWER.step); return Math.pow(1 + D.TOWER.per, S.tower - b) * Math.pow(1 + D.TOWER.big, b); }
 
     // Steady rate of one mine's chain, $ of ore a second before saleMult. all: count every part as running (as if it
     // had a manager); otherwise only parts with a manager (or everything with Auto-Run) count.
@@ -697,6 +697,8 @@
     core.mineCost = function (m) { return MD(m) ? (S.oldRun === 1 && MD(m).old || S.oldRun === 2 && MD(m).mid || MD(m).cost) * dealMult() : 0; };
     // The Golden Headframe: the next floor's price (0 until every mine is open, or at the very top), and buying it.
     core.towerOpen = function () { return S.tower > 0 || S.mines.every(function (M) { return M.open; }); };
+    core.towerAdd = function (n) { return n % D.TOWER.step ? D.TOWER.per : D.TOWER.big; };   // what floor n adds to every sale
+    core.towerNext = function () { var n = S.tower + 1, b = core.towerAdd(n) > D.TOWER.per; return { kind: 'tower', text: b ? 'Headframe {n}, +{p}%: {c}' : 'Headframe floor {n}: {c}', n: n, c: core.towerCost(), p: Math.round(core.towerAdd(n) * 100) }; };   // the goal box's words
     core.towerCost = function () { return core.towerOpen() && S.tower < D.TOWER.max ? T.cost(D.TOWER.c0, D.TOWER.g, S.tower + 1) : 0; };
     core.buyTower = function () {
       var c = core.towerCost(); if (!c || S.cash < c) return false;
@@ -813,7 +815,7 @@
     // full the bar is; buyTower pays the reward).
     core.goal = function () {
       if (S.goal < D.GOALS.length) return D.GOALS[S.goal];
-      var tc = core.towerCost(); if (tc && (S.tower > 0 || S.mines.every(function (M, m) { return M.shafts.length >= D.MINES[m].shafts; }))) return { id: 'tower' + S.tower, text: 'Headframe floor {n}: {c}', kind: 'tower', n: S.tower + 1, c: tc, at: Math.min(1, S.cash / tc), pay: 60, min: 0, endless: true };
+      var tc = core.towerCost(); if (tc && (S.tower > 0 || S.mines.every(function (M, m) { return M.shafts.length >= D.MINES[m].shafts; }))) return Object.assign(core.towerNext(), { id: 'tower' + S.tower, at: Math.min(1, S.cash / tc), pay: 60, min: 0, endless: true });
       var k = S.goal - D.GOALS.length;
       return { id: 'earn' + k, text: 'Earn {c} in all', kind: 'earn', n: earnGoal(k), pay: 60, min: 0, endless: true };
     };

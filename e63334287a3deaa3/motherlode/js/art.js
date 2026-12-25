@@ -458,13 +458,15 @@
   };
   // The Golden Headframe, standing on the ground at (cx, y): its floors (up to six drawn, each narrower than the last), a wheel on
   // top, and a flag that says how many floors there are.
+  var TOWER = [['#ffc93c', '#ffb21f'], ['#ff7a8a', '#f45a70'], ['#5fdc8c', '#38c270'], ['#6cb8ff', '#3f98f2'], ['#b98cff', '#9a66f0'], ['#c9f6ff', '#93e4f5']];   // gold, ruby, emerald, sapphire, amethyst, diamond, and gold again
   A.tower = function (c, cx, y, floors, t) {
     if (!(floors > 0)) return;
-    var n = Math.min(6, floors), fh = 21, i, k;
+    // each new floor paints one storey, from the bottom up; the fifth one, the big one, finishes the colour
+    var n = Math.min(6, floors), fh = 21, i, k, cyc = Math.floor((floors - 1) / 5), did = floors - cyc * 5;
     rr(c, cx - 43, y - 8, 86, 9, 3); fs(c, '#8a5cff', 3);
     for (i = 0; i < n; i++) {
       var w = 72 - i * 8, b = y - 8 - i * fh, wn = w > 50 ? 3 : 2;
-      rr(c, cx - w / 2 + 3, b - fh + 3, w - 6, fh - 2, 3); fs(c, i % 2 ? '#ffb21f' : '#ffc93c', 3);
+      rr(c, cx - w / 2 + 3, b - fh + 3, w - 6, fh - 2, 3); fs(c, TOWER[(i < did || did === 5 ? cyc : cyc - 1) % TOWER.length][i % 2], 3);
       for (k = 0; k < wn; k++) { rr(c, cx + (k - (wn - 1) / 2) * 16 - 4, b - 15, 8, 9, 2); fs(c, '#fff8d8', 1.8); }
       rr(c, cx - w / 2, b - fh, w, 6, 3); fs(c, '#ffe27a', 2.5);
     }
