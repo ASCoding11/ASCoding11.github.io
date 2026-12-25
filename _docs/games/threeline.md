@@ -57,7 +57,12 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
   hero in under 3 m, planted and leaning back (`halt`). A run along a wall ends in a hop off it, ready for the next line; only
   somebody pushing into the wall goes on creeping up it. The body has to face the way it goes in every direction: for a day the turn sat
   behind a comment in `H.draw`, and film strips of somebody running straight ahead did not show it, so film `turn` and `bend` too. Each hero has a chain of four blows of their own (`STY` in `js/fight.js`), and a
-  flying kick is wound up on the way and lands with the blow. Clips from the site's animation engine are baked in by
+  flying kick is wound up on the way and lands with the blow. In the air the chain is its own (`AIR`): shapes in `js/poses.js`
+  (`blow`, `sweep`, `spike`) turn the whole body from one blow to the next, legs and all, because the ground clips keep the legs still.
+  A move's `mark` in `js/chars.js` is the moment in the clip when the foot or fist is furthest out, and the clip is timed so the hit
+  lands on it; Dez's `whirl` and Pip's `hopKick` had the wrong moment and hurt somebody after the foot had gone by. A move with
+  `turns` spins the body round, so the next one blends in over longer. `tests/moves.js` measures both chains: how far the fist or foot
+  is from him when it hurts, and how much a limb turns in one frame. Clips from the site's animation engine are baked in by
   `../groundbreaker/tools/moves/bake.js threeline`; raise `ANIM_VERSION` in `js/chars.js` after baking.
 - **Somebody new to it** (December 2026; `tests/newplayer.js` holds the keys a first-timer holds: forward, Shift, a slow hand on the
   mouse): before, they swung into walls, crept along them and flew past the hoops, 1 to 3 a minute; now 6 to 20 (it differs by a third from run to run). What did it, and has to

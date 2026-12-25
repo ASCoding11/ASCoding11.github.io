@@ -63,3 +63,5 @@ and the pause card, opens the same window at that list; the key settings stay be
 someone with a keyboard attached. A computer keeps the list of keys and the Controls panel.
 
 **Sand colour buttons (December 2026):** on a touch screen they are at least 40 by 38 px (`pointer:coarse`); a mouse keeps the small ones.
+
+**Reduced motion (December 2026):** when the device asks for less movement (`prefers-reduced-motion`), the board doesn't shake on a hard drop; the line-clear flash on the pieces and all timing stay the same (`CALM` in `index.html`; drawing only, read once when the page opens). Everyone else sees the game exactly as before.

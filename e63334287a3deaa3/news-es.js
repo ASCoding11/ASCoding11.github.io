@@ -7,6 +7,20 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Boostball: the free play hint on touch screens is all in Spanish": "Boostball: la pista del juego libre en pantallas táctiles, toda en español",
+    "Boostball": "Boostball",
+    "With the site in Spanish, the free play hint about boost and the ball camera was half in English on touch screens. Now it's all in Spanish.": "Con el sitio en español, la pista del juego libre sobre el turbo y la cámara de pelota salía mitad en inglés en pantallas táctiles. Ahora está toda en español.",
+    "Pitchside speaks Spanish": "Pitchside habla español",
+    "Pitchside": "Pitchside",
+    "Play a whole match in Spanish: the title, How to play, the referee's calls, your team sheet and the shoot-out.": "Juega un partido entero en español: el título, cómo jugar, lo que cobra el árbitro, tu equipo y los penales.",
+    "It follows the language you chose for the site. To change it in the game, use the EN | ES switch in the setup.": "Usa el idioma que elegiste para el sitio. Para cambiarlo dentro del juego, usa el botón EN | ES en los ajustes del partido.",
+    "Fastbreak speaks Spanish": "Fastbreak habla español",
+    "Fastbreak": "Fastbreak",
+    "Play a whole match in Spanish: the title, How to play, the plays you call, the fouls and the final box score.": "Juega un partido entero en español: el título, cómo jugar, las jugadas que pides, las faltas y las estadísticas finales.",
+    "It follows the language you chose for the site. To change it in the game, use the EN | ES switch in the setup.": "Usa el idioma que elegiste para el sitio. Para cambiarlo dentro del juego, usa el botón EN | ES en los ajustes del partido.",
+    "Stackfall: calmer with reduced motion": "Stackfall: más calma con movimiento reducido",
+    "If your device is set to reduce motion, the board no longer shakes on hard drops.": "Si tu dispositivo está configurado para reducir el movimiento, el tablero ya no tiembla con las caídas rápidas.",
+    "Stackfall": "Stackfall",
     "Tower Defense: calmer with reduced motion": "Tower Defense: más calma con movimiento reducido",
     "If your device is set to reduce motion, the map no longer shakes, and the menu view stays still.": "Si tu dispositivo está configurado para reducir el movimiento, el mapa ya no tiembla y la vista del menú se queda quieta.",
     "Tower Defense": "Tower Defense",

@@ -324,7 +324,7 @@
     courier: CR,      // (for the tests)
     id: 'clocktower', num: 4, seed: 8521, title: 'The Clocktower', place: 'Normandy, 8 June 1944', stamp: 'Normandy, France. 8 June 1944, 21:40',
     line: 'Marcel has the plans of the coast batteries and has to cross the square. Get up the clock tower and keep him alive with the rifle.',
-    mood: 'dusk', edge: 64, guns: [2, 0],
+    mood: 'dusk', edge: 64, guns: [2, 0], figures: ['c'],      // (figures: who else the loading screen must make: Marcel, main.js)
     views: [[7, 1.7, 17, 0, 9, -11.8], [0.2, 14.7, -9.3, -4, 3, 12], [-30, 1.7, -30.5, 0, 4, -27]],
     paint: paint, flow: [0, 0], exitLabel: 'Truck', exitTitle: 'Get to the truck in the orchard lane', exitHold: true, par: [480, 720],
     via: [[-40, -38], [-40, -46], [-36, -30], [36, -30], [-36, -4], [36, -4], [0, -24], [0, -6], [-13, 26], [13, 26], [19, -46], [22, -32]],

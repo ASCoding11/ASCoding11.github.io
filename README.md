@@ -223,7 +223,7 @@ What each part of the site is, in the order it was written.
 - `e63334287a3deaa3/door.js` [notes](_docs/site/door.md): the way into the admin page
 - `e63334287a3deaa3/adminkey.js` [notes](_docs/site/adminkey.md): the admin key
 - `e63334287a3deaa3/d06440218d1813a3/` [notes](_docs/site/admin-page.md): the admin page
-- `e63334287a3deaa3/d06440218d1813a3/codemap/` [notes](_docs/site/code-map.md): the admin page's Code map tab, how the shared files fit together
+- `e63334287a3deaa3/d06440218d1813a3/codemap/` [notes](_docs/site/code-map.md): the admin page's Code map tab, how the shared files fit together, made from this repo by `.claude/scripts/gen_code_map.mjs`
 - `harvest-steps/` [notes](_docs/site/harvest-steps.md): the Harvest Steps workbench
 - `daedalus/` [notes](_docs/site/daedalus.md): Project Daedalus, a build plan for a compact one-stick Bluetooth LE game controller made in a batch of about 30
 - `about/` [notes](_docs/site/about.md): the About page and the guides

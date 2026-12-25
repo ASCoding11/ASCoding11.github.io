@@ -747,7 +747,10 @@ second to shoot him) and `MO.enemies.prime` (the ammunition pouch) do that in `m
 (`Q=high` or `medium` for the other presets), which names whatever was built late. The same goes for sums: the first wound on a man
 needs his figure's triangles sorted by bone, 5 to 20 ms for each loadout, and until 25 December 2026 that was done as the round struck him, so the picture
 stopped as you hit your first man of each kind. `MO.wounds.prime` does it for every loadout while the shaders are built (a table for each geometry,
-`part()`), and puts one round through a man and lets him fall unseen, so the browser has met that code too: the first hit went from about 23 ms to 3 to 5. Each preset also says how often the shadow map is redrawn, `shadowEvery`, how far from you a figure
+`part()`), and puts one round through a man and lets him fall unseen, so the browser has met that code too: the first hit went from about 23 ms to 3 to 5. **And for people:** the loading screen makes one rifleman, one sergeant
+and one of ours; a mission that also shows somebody else must name him in its `figures` (`figures: ['c']`, Marcel, in `clocktower` and `chateau`). Until
+25 December 2026 he was made as he walked in, which stopped the picture for about 50 ms on Low and 75 to 100 on High. `tests/play.js` fails if a mission or its film makes a figure
+that the loading screen did not (`MO.enemies.figures()`). Each preset also says how often the shadow map is redrawn, `shadowEvery`, how far from you a figure
 still casts a shadow, `figShadow`, within how many metres of you a soldier is drawn in full detail, `figFine` (14 on
 High, 9 on Medium, further when you aim), beyond how many he is drawn thinned, `figThin` (25 on Low, 36 on Medium,
 50 on High), and how sharp a texture stays when seen at a slant, `aniso` (the colour, then the relief and roughness:
@@ -1405,8 +1408,8 @@ half as hard on their own side, and while one lies within 12 m the HUD shows a r
 it flies in steps of 1/180 s whatever the picture rate, with one bounce, where the same throw used to come to rest up
 to 5 m apart at 60 and 120 pictures a second, or with the aim a hair higher. A level throw stops about 18 m off, a
 raised one 22 to 26. A soldier's rolls about two metres on, so `lob()` aims two metres past you, give or take one and
-a half: stand still and it costs you about 26 of your 100, much as before. Warzone keeps the old flight (`flyMp`) and
-the old aim, because every player's page works out the flight of every grenade for itself), T inspect the weapon, M map (a paper sketch, north up: the ground from the paint mask (lane, mud, grass,
+a half: stand still and it costs you about 26 of your 100, much as before. Warzone has the same
+flight, and needs it more: there every player's page works out the flight of every grenade for itself), T inspect the weapon, M map (a paper sketch, north up: the ground from the paint mask (lane, mud, grass,
 running water), a 20 m grid, the colliders (buildings, walls, hedges, fences), the mission's place names
 (`mapNotes`), then the targets you can act on, the exit once open, your ping and your position, with a key
 underneath; nothing about the enemy), V ping a spot for 10 s, Tab or Caps Lock the status panel, Esc pause. 1 and 2

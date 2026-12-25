@@ -63,6 +63,15 @@ why) before changing it.
   folded at the top, legs reaching for the street. At a run, only the arms: driven like a runner's, then swapped for the next
   stride. It is mixed in inside the move (`js/chars.js`, `proc: 'jump'`), because a layer can't do it: `actor.layer` poses are
   drawn first and the moves cover them.
+- **Flying.** Nothing in the air holds one shape. Hovering, straight flight and the boost each have two ends of a gust to drift
+  between (`hoverB`/`hoverC`, `cruiseB`, `boostB`), mixed by `Poses.gust` on `S.wind`, arms and legs on their own times. Never
+  change the rate given to `gust` while it runs, or it jumps: speed up `S.wind` instead. Steering leans the arms first and
+  the legs about a sixth of a second later (`flying` in `js/hero.js`). Plain flight has one arm ahead; the boost has both arms
+  swept back, so the two can be told apart. Straight up has its own shape (`climbA`, `climbB`). Pulling up from speed leans
+  back against it, then folds his chest over his knees (`brake`, `brakeB`, `overK`) and has him upright by 3/4 s. In a pose,
+  `back` above 0 folds the chest forward. A staggered enemy folds over, then lurches once to catch himself (`slumpA`, `slumpB`).
+  The boost and the climb once went missing for a while because the line that turned them on sat at the end of a `//` comment;
+  `tests/moves.js` now checks that each looks different from plain flight and the hover.
 - **Hitting harder** (December 2026; `tests/fight.js` has a limit for each): Punch at somebody up to 40 m off that he is
   looking at and he is on them in a quarter of a second (`C.far`, `rush` in `js/hero.js`; never through a wall, never at
   a peaceful stray). The big blow goes where he looks: up, down into the street, or away. A punch in the last part of
