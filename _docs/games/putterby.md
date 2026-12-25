@@ -67,8 +67,9 @@ that crept into a loop could hang at the foot of it for good; now it always roll
 length against 38% of the screen's shorter side, direction from the drag projected onto the ground); drag anywhere
 else turns the camera, the wheel or a pinch zooms, V or View shows the whole hole, Tab, C or Card opens the
 scorecard, arrow keys or A/D/W/S turn and zoom. Holding Space fills the power bar up and down, and letting go putts
-the way the camera faces (`chargeStart`). A controller does the same with A (`tickPad`: left stick aims, right stick
-looks round, triggers zoom, Y is View, X the card, Start the menu; in menus the d-pad moves and A presses).
+the way the camera faces (`chargeStart`). A controller does the same with A, through
+[controls.js](../site/controls.md) (`PAD`, `tickPad`: left stick aims, right stick looks round, triggers zoom, Y is View, X or Menu the card,
+which then has a Leave button, because the browser's own "Leave this round?" box can't be pressed with a controller).
 
 **Aim line** (`putterby:aim`, on until switched off on the menu, on the scorecard or with L): while you aim,
 `tracePutt` rolls a ghost of the ball with the real physics, on a copy of the hole with its moving parts taken off

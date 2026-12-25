@@ -9,9 +9,9 @@
      look: (x, y, dt) => {},                              // right stick, -1 to 1 with a soft start, every frame it is held
      buttons: {a: 'jump', rt: 'fire', lt: 'aim'},         // button -> the game's own action
      press: (action, down) => {},                         // that action begins (true) or ends (false)
-     labels: {jump: 'Jump', fire: 'Fire'},                // words for the list of buttons, in English (lang.js puts them in Spanish)
+     labels: {jump: 'Jump', fire: 'Fire'},                // words for the list of buttons, in English (lang.js puts them in Spanish); also move, look and pause
      words: {rt: 'Sprint'},                               // the list of buttons for a game without `buttons` (see PAD.me)
-     table: '#help td:nth-child(3)',                      // cells written with Xbox names (A, LB, RT, Back, Start): they get the names on the player's own
+     table: '#help td:nth-child(3)',                      // cells written with Xbox names (A, LB, RT, Back, Start, or just View or Menu): they get the names on the player's own
      pause: () => {},                                     // Menu button while playing, and when the controller is unplugged
      resume: () => {},                                    // Menu button while paused (left out: nothing)
      back: () => {},                                      // B in a menu (left out: resume, and if that does nothing, the Esc key is sent; return false to send it too)
@@ -101,13 +101,13 @@
     return top;
   }
   function nearest(from, list, dx, dy) {
-    const a = from.getBoundingClientRect(), ax = a.left + a.width / 2, ay = a.top + a.height / 2; let best = null, bd = Infinity;
+    const a = from.getBoundingClientRect(), ax = a.left + a.width / 2, ay = a.top + a.height / 2, off = (v, lo, hi) => Math.max(0, lo - v, v - hi) * 0.3 + Math.abs(v - (lo + hi) / 2) * 0.02; let best = null, bd = Infinity;
     for (const e of list) {
       if (e === from || from.contains(e)) continue;
       const b = e.getBoundingClientRect();
       const gap = dx > 0 ? b.left - a.right : dx < 0 ? a.left - b.right : dy > 0 ? b.top - a.bottom : a.top - b.bottom;
       const on = dx ? (b.left + b.width / 2 - ax) * dx : (b.top + b.height / 2 - ay) * dy; if (on <= 2 || gap < -Math.min(dx ? a.width : a.height, dx ? b.width : b.height) * 0.6) continue;
-      const side = dx ? Math.max(0, b.top - a.bottom, a.top - b.bottom) + Math.abs(b.top + b.height / 2 - ay) * 0.3 : Math.max(0, b.left - a.right, a.left - b.right) + Math.abs(b.left + b.width / 2 - ax) * 0.3;
+      const side = dx ? Math.max(0, b.top - a.bottom, a.top - b.bottom) + off(ay, b.top, b.bottom) : Math.max(0, b.left - a.right, a.left - b.right) + off(ax, b.left, b.right);
       const d = Math.max(0, gap) + side * 2.2; if (d < bd) { bd = d; best = e; }
     }
     return best;
@@ -217,14 +217,14 @@
     function list() {
       document.querySelectorAll('[data-pad-key]').forEach(e => { e.hidden = !P.on; const n = P.name(e.dataset.padKey); if (e.textContent !== n) e.textContent = n; });
       if (cfg.table && P.on) document.querySelectorAll(cfg.table).forEach(e => {
-        if (e.textContent !== e.dataset.n) e.dataset.w = e.textContent; const n = e.dataset.n = e.dataset.w.replace(/\b(A|B|X|Y|LB|RB|LT|RT|Back|Start)\b/g, m => P.name(m === 'Back' ? 'view' : m === 'Start' ? 'menu' : m.toLowerCase())); if (e.textContent !== n) e.textContent = n;
+        if (e.textContent !== e.dataset.n) e.dataset.w = e.textContent; const n = e.dataset.n = e.dataset.w.replace(/\b(A|B|X|Y|LB|RB|LT|RT|Back|Start)\b|^(View|Menu)$/g, m => P.name(m === 'Back' ? 'view' : m === 'Start' ? 'menu' : m.toLowerCase())); if (e.textContent !== n) e.textContent = n;
       });
       const l = document.querySelectorAll('[data-pad-list]'); if (!l.length) return; style();
       const w = cfg.labels || {}, out = [];
-      if (cfg.move || cfg.words) out.push([tr('Left stick'), tr(w.move || 'Move')]); if (cfg.look) out.push([tr('Right stick'), tr(w.look || 'Look')]);
+      if (cfg.move || cfg.words) out.push([tr('Left stick'), tr(w.move || 'Move')]); if (cfg.look || w.look) out.push([tr('Right stick'), tr(w.look || 'Look')]);
       for (const k in buttons) { const a = buttons[k], i = Object.keys(w).indexOf(a); if (i < 0) continue; const o = out.find(q => q[2] === a); if (o) o[0] += '</b><b>' + P.name(k); else out.push([P.name(k), tr(w[a]), a]); }
       for (const k in cfg.words || {}) out.push([P.name(k), tr(cfg.words[k])]);
-      if (cfg.pause) out.push([P.name('menu'), tr('Pause')]);
+      if (cfg.pause) out.push([P.name('menu'), tr(w.pause || 'Pause')]);
       const h = out.map(([k, t]) => '<span>' + key(k) + t + '</span>').join('');
       l.forEach(e => { e.classList.add('pad-list'); e.hidden = !P.on; if (e.innerHTML !== h) e.innerHTML = h; });
     }
