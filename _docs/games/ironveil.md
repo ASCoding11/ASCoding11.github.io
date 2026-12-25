@@ -1699,6 +1699,9 @@ let Control+R load the page again and Control+F open the search bar. Control+W, 
 Chromebooks, can't be stopped by a page, so with Control down in play the browser asks before it closes (`beforeunload`);
 if the player stays, every key is let go, because none of them will be heard coming up. With Control up nothing is asked,
 and in the menus every key is the browser's own again.
+The mouse is kept the same way: its thumb buttons went back a page and out of the mission, Control (crouch) with the wheel (the next
+gun) zoomed the whole page, and on a Mac's trackpad two fingers sideways can go back a page and a pinch zooms it. The wheel
+still changes guns.
 
 **Where an attack comes from (25 December 2026; test: `tests/attacks.js`).** While you hold The Bridge and The Crossroads a red "Enemy
 attack" marker stands on the side the men come in on, in the view, on the compass and on the round map: only while that attack is on,
