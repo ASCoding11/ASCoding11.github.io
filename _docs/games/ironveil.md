@@ -1534,6 +1534,9 @@ and with no distance, because it is where to look and not where to go. A mission
 (`js/mission.js`; `on(st)` says when), and its place belongs with the `gates` of its `EN.wave`: move both together (the test fails when
 a man comes in more than 62 degrees off). Until then only the radio said it, once. Night Drop's short hold has none: its men come from
 whichever of the map's own gates are out of sight, so there is no one side to show. Warzone's letters and rings are not these.
+On the paper map (M) it is a red arrow from that side towards you, also only while the attack is on (`drawMap`, `js/hud.js`). For its
+first hours the map took these markers for Warzone's strongpoints, stopped with an error and shut itself, so M did nothing in those two
+missions. `tests/map.js` now opens and closes the map in all eight.
 
 **Shooting with your thumbs (24 December 2026; test: `phone.js thumbs`).** On a touch screen, and never in Warzone: Aim is a button you press once, so it is easily
 left on: since 25 December 2026 the left thumb pushed far forward for a quarter of a second puts it away and you run (`off` in
