@@ -38,7 +38,7 @@
     draw(acc / STEP, dt, real);
   }
   function step(dt) {
-    var L = G.level, i, l; G.time += dt; if (G.player) G.player.step(dt); for (l = G.actors, i = 0; i < l.length; i++) if (l[i].step && !l[i].gone) l[i].step(dt); if (l.some(gone)) { G.actors = l.filter(kept); G.foes = G.foes.filter(kept); }
+    var L = G.level, i, l; G.time += dt; if (G.player) G.player.step(dt); for (l = G.actors, i = 0; i < l.length; i++) if (l[i].step && !l[i].gone) l[i].step(dt); if (l.some(gone)) { l.forEach(function (a) { if (a.gone && a.dispose) a.dispose(); }); G.actors = l.filter(kept); G.foes = G.foes.filter(kept); }
     if (TL.Kit) TL.Kit.step(dt); if (TL.Foes) TL.Foes.stepLoose(dt); if (TL.Rag) { TL.Rag.keep(); TL.Rag.update(dt); } stepScripts(dt); if (L.step) L.step(dt);
   }
   function gone(a) { return a.gone; } function kept(a) { return !a.gone; }
@@ -52,7 +52,7 @@
   // ------------------------------------------------------------------ levels
   H.clear = function () {
     var L = G.level; G.running = false; H.stuck = false; jam = 0; TL.stopScripts(); scripts = []; if (L && L.end) L.end(); G.actors.forEach(function (a) { if (a.dispose) a.dispose(); }); if (G.player) G.player.dispose(); G.player = null; G.actors = []; G.foes = []; G.allies = []; if (L && L.root) { R.scene.remove(L.root); L.root.traverse(function (o) { if (o.isMesh || o.isPoints) { if (o.geometry && !o.geometry.userData.keep) o.geometry.dispose(); var m = o.material; if (m && !m.userData.keep) (Array.isArray(m) ? m : [m]).forEach(function (x) { x.dispose(); }); } }); }
-    G.level = null; if (TL.Foes) TL.Foes.clearLoose(); if (TL.Kit) TL.Kit.clear(); if (TL.Street) TL.Street.clear(); TL.City.clear(); TL.FX.clear(); if (TL.Water) TL.Water.clear(); R.setVolume(null); TL.Cam.cine = null; TL.Cam.camMode = null; TL.Cam.trauma = 0; TL.Cam.sideK = null; TL.Cam.distK = 1; R.speed = R.charge = R.low = R.hurt = 0; if (TL.Audio) TL.Audio.clear(); if (R.post) R.post.fin.uniforms.uFade.value = 0;
+    G.level = null; if (TL.Foes) TL.Foes.clearLoose(); if (TL.Kit) TL.Kit.clear(); if (TL.Street) TL.Street.clear(); TL.City.clear(); TL.FX.clear(); if (TL.Water) TL.Water.clear(); TL.Cam.cine = null; TL.Cam.camMode = null; TL.Cam.trauma = 0; TL.Cam.sideK = null; TL.Cam.distK = 1; R.speed = R.charge = R.low = R.hurt = 0; if (TL.Audio) TL.Audio.clear(); if (R.post) R.post.fin.uniforms.uFade.value = 0;
   };
   // start(level, options, progress(0..1)): everything it needs is fetched, it is built, its shaders are made, and it begins
   H.start = function (L, opts, prog) {
