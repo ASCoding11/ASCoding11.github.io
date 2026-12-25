@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.225.1', title: 'Boostball: head-on clashes keep the ball in play', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'Meet a bot head on and the ball pops up between you instead of flying to the roof.']},
     {date: '2026-12-24', version: '2.225', title: 'Stringwatch: play with a controller', kind: 'feature',
      tags: ['Stringwatch'], items: [
       'The triggers light the two doorways and the bumpers drop their shutters',

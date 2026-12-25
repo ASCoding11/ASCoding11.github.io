@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Boostball: head-on clashes keep the ball in play": "Boostball: los choques de frente dejan el balón en juego",
+    "Boostball": "Boostball",
+    "Meet a bot head on and the ball pops up between you instead of flying to the roof.": "Si chocas de frente con un bot, el balón salta entre los dos en vez de salir volando al techo.",
     "Stringwatch: play with a controller": "Stringwatch: juega con un control",
     "Stringwatch": "Stringwatch",
     "The triggers light the two doorways and the bumpers drop their shutters": "Los gatillos iluminan las dos puertas y los botones de arriba bajan sus persianas",
