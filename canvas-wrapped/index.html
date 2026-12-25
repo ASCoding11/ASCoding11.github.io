@@ -146,8 +146,8 @@ pre{overflow:auto;max-height:340px;background:#08291f;padding:16px;border-radius
 .aw small{font:800 13px/1.2 Figtree,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--yel)}
 .aw b{font:400 clamp(22px,2.3vw,30px)/1.08 var(--big);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .aw span,.ph span{font-size:15px;line-height:1.3}
-.ph li{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:3px 14px;align-items:baseline}
-.ph i{font:400 24px/1 var(--big);grid-row:span 2;color:var(--yel)}
+.ph li{display:grid;grid-template-columns:minmax(3.4em,auto) minmax(0,1fr);gap:3px 14px;align-items:baseline}
+.ph i{font:400 24px/1 var(--big);grid-row:span 2;color:var(--yel);white-space:nowrap}
 .ph b{font:400 clamp(24px,2.8vw,36px)/1 var(--big)}
 .ph span{grid-column:2}
 /* what goes on the picture, and what to do with it */
@@ -360,7 +360,7 @@ function stats(d,p){
   const tally=(f)=>{const m=new Map;subs.forEach(s=>m.set(f(s),(m.get(f(s))||0)+1));return[...m].sort((a,b)=>b[1]-a[1])};
   o.courses=tally(s=>s.c).map(([c,n])=>({n:d.courses[c].n,v:n}));
   const K={online_upload:'File uploads',online_quiz:'Quizzes',online_text_entry:'Typed answers',discussion_topic:'Discussions',external_tool:'Outside tools',basic_lti_launch:'Outside tools',online_url:'Links',media_recording:'Recordings'};
-  o.kinds=tally(s=>K[s.k]||'Everything else').slice(0,5);
+  o.kinds=tally(s=>(Object.hasOwn(K,s.k)&&K[s.k])||'Everything else').slice(0,5);
   o.hours=Array(24).fill(0);subs.forEach(s=>o.hours[s.t.getHours()]++);
   o.peak=o.hours.indexOf(Math.max(...o.hours));
   const share=f=>N?subs.filter(f).length/N:0,h=s=>s.t.getHours();
@@ -393,7 +393,7 @@ function stats(d,p){
 /* The longer story's numbers. Everything is counted from the same data as above, in the browser. */
 const STOP=new Set('the and for with from that this your you are was not but all any can has had have its our out who how why what when into over than then them they will due part unit week day one two three four five six'.split(' '));
 const PHASES=[
- ['Peak Chaos',m=>m.top,m=>'the most you handed in all year'],
+ ['Peak Chaos',m=>m.top,m=>'your busiest month'],
  ['Photo Finish Season',m=>m.last>=.3,m=>Math.round(m.last*100)+'% landed in the final hour'],
  ['Moonlight Mode',m=>m.night>=.4,m=>Math.round(m.night*100)+'% came in after 10 PM'],
  ['The Extension Era',m=>m.late>=.2,m=>Math.round(m.late*100)+'% arrived past the deadline'],
@@ -402,7 +402,10 @@ const PHASES=[
  ['Soft Launch',m=>m.first&&m.n<m.avg*.75,m=>'easing into it'],
  ['Victory Lap',m=>m.final&&m.n<m.avg*.75,m=>'coasting to the finish'],
  ['The Quiet Stretch',m=>m.n<m.avg*.5,m=>'barely a ripple'],
- ['Locked In',m=>true,m=>'steady work, no drama']];
+ ['Locked In',m=>true,m=>'steady work, no drama'],
+ ['Cruise Control',m=>true,m=>'nothing to report, in a good way'],
+ ['Business as Usual',m=>true,m=>'the usual, done the usual way'],
+ ['Steady Rhythm',m=>true,m=>'one thing after another']];
 function more(o,d,subs,due,gr){
   const N=o.N,h=s=>s.t.getHours(),nightly=s=>h(s)>=22||h(s)<5,mid=a=>a.length?a[a.length>>1]:null;
   o.dow=Array(7).fill(0);subs.forEach(s=>o.dow[s.t.getDay()]++);o.dowTop=o.dow.indexOf(Math.max(...o.dow));
@@ -418,7 +421,7 @@ function more(o,d,subs,due,gr){
   const ts=subs.map(s=>+s.t).sort((a,b)=>a-b);let run=[0,0];
   for(let i=0,j=0;i<ts.length;i++){while(ts[i]-ts[j]>H)j++;if(i-j+1>run[0])run=[i-j+1,ts[j]]}
   o.sprint=run[0]>=3?{n:run[0],t:new Date(run[1])}:null;
-  const gap=N>1?(ts.at(-1)-ts[0])/N:0;
+  const gap=N>1?(ts.at(-1)-ts[0])/(N-1):0;
   o.every=gap>=6*H?(gap<36*H?'one every '+plural(Math.round(gap/H),'hour'):'one every '+(gap/D).toFixed(1)+' days'):'';
   const days=[...new Set(subs.map(s=>dayNo(s.t)))].sort((a,b)=>a-b);o.dstreak=0;let r=0;
   days.forEach((x,i)=>{r=i&&x===days[i-1]+1?r+1:1;o.dstreak=Math.max(o.dstreak,r)});
@@ -428,10 +431,10 @@ function more(o,d,subs,due,gr){
   o.words=[...wc].filter(x=>x[1]>=2).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([w,v])=>({n:w[0].toUpperCase()+w.slice(1),v}));
   // course awards: a course needs four things with a due date to be in the running, and wins one award at most
   const by=new Map;subs.forEach(s=>{(by.get(s.c)||by.set(s.c,[]).get(s.c)).push(s)});
-  const rows=[...by].map(([c,a])=>{const l=a.filter(s=>s.d).map(s=>s.d-s.t).sort((x,y)=>x-y);return{n:d.courses[c].n,k:a.length,l:l.length>=4?mid(l):null,night:a.filter(nightly).length/a.length,m:a.reduce((x,s)=>x+s.m,0)}});
+  const rows=[...by].map(([c,a])=>{const l=a.filter(s=>s.d).map(s=>s.d-s.t).sort((x,y)=>x-y);return{c,n:d.courses[c].n,k:a.length,l:l.length>=4?mid(l):null,night:a.filter(nightly).length/a.length,m:a.reduce((x,s)=>x+s.m,0)}});
   o.awards=[];
   if(rows.length>1){
-    const used=new Set,give=(t,list,line)=>{const w=list.find(x=>!used.has(x.n));if(w){used.add(w.n);o.awards.push([t,w.n,line(w)])}};
+    const used=new Set,give=(t,list,line)=>{const w=list.find(x=>!used.has(x.c));if(w){used.add(w.c);o.awards.push([t,w.n,line(w)])}};
     const timed=rows.filter(x=>x.l!=null);
     give('Most down to the wire',[...timed].sort((a,b)=>a.l-b.l),w=>w.l>=0?'typically handed in with '+span(w.l)+' to spare':'typically '+span(-w.l)+' after the deadline');
     give('Night class',rows.filter(x=>x.k>=4&&x.night>=.3).sort((a,b)=>b.night-a.night),w=>Math.round(w.night*100)+'% of it handed in after 10 PM');
@@ -441,14 +444,14 @@ function more(o,d,subs,due,gr){
   }
   // the year in phases: one line per month that had at least three things in it
   const mm=new Map;subs.forEach(s=>{const k=s.t.getFullYear()*12+s.t.getMonth();(mm.get(k)||mm.set(k,[]).get(k)).push(s)});
-  let ms=[...mm].filter(x=>x[1].length>=3).sort((a,b)=>a[0]-b[0]).map(([k,a])=>{const dd=a.filter(s=>s.d);return{k,n:a.length,night:a.filter(nightly).length/a.length,wkend:a.filter(s=>[0,6].includes(s.t.getDay())).length/a.length,late:a.filter(s=>s.late).length/a.length,last:dd.length?dd.filter(s=>s.d>=s.t&&s.d-s.t<=H).length/dd.length:0,med:mid(dd.map(s=>s.d-s.t).sort((x,y)=>x-y))||0}});
+  let ms=[...mm].filter(x=>x[1].length>=3).sort((a,b)=>a[0]-b[0]).map(([k,a])=>{const dd=a.filter(s=>s.d);return{k,n:a.length,night:a.filter(nightly).length/a.length,wkend:a.filter(s=>[0,6].includes(s.t.getDay())).length/a.length,late:a.filter(s=>s.late).length/a.length,last:dd.filter(s=>s.d>=s.t&&s.d-s.t<=H).length/a.length,med:dd.length>=3&&dd.length*2>=a.length?mid(dd.map(s=>s.d-s.t).sort((x,y)=>x-y)):0}});
   o.phases=[];
   if(ms.length>1){
     const avg=ms.reduce((a,m)=>a+m.n,0)/ms.length,top=ms.reduce((a,m)=>m.n>a.n?m:a);
     ms.forEach((m,i)=>{m.avg=avg;m.first=!i;m.final=i===ms.length-1;m.top=m===top});
     if(ms.length>4){const pickd=new Set([ms[0],top,ms[Math.round((ms.length-1)/2)],ms.at(-1)]);for(const m of ms){if(pickd.size>=4)break;pickd.add(m)}ms=ms.filter(m=>pickd.has(m))}
-    const used=new Set;
-    o.phases=ms.map(m=>{const P=PHASES.find(x=>x[1](m)&&!used.has(x[0]))||PHASES.at(-1);used.add(P[0]);return{mon:MON[m.k%12],name:P[0],line:plural(m.n,'thing')+', '+P[2](m)}});
+    const used=new Set,years=new Set(ms.map(m=>Math.floor(m.k/12))).size>1;   // more than one year in view: the month says which
+    o.phases=ms.map(m=>{const P=PHASES.find(x=>x[1](m)&&!used.has(x[0]))||PHASES.at(-1);used.add(P[0]);return{mon:MON[m.k%12]+(years?' ’'+String(Math.floor(m.k/12)).slice(-2):''),name:P[0],line:plural(m.n,'thing')+', '+P[2](m)}});
   }
   // the genre: the hour, the kind of work and the habit, said the way a music app would
   const g1=o.peak<5?'Midnight':o.peak<10?'Sunrise':o.peak<16?'Daylight':o.peak<20?'Golden Hour':'After-Dark';
@@ -490,10 +493,10 @@ function slides(o){
   const dmax=Math.max(...o.dow)||1,quiet=o.dow.indexOf(Math.min(...o.dow));
   add('--yel','--ink',`<div><h2>${DAYS[o.dowTop]} was your day</h2><p>${plural(o.dow[o.dowTop],'thing')} went in on ${DAYS[o.dowTop]}s, ${Math.round(o.dow[o.dowTop]/o.N*100)}% of the lot. ${QUIP[o.dowTop]}${quiet!==o.dowTop?` ${DAYS[quiet]} got ${o.dow[quiet]?'just '+o.dow[quiet]:'nothing at all'}.`:''}</p></div><div class="dw" style="color:var(--red)" role="img" aria-label="Submissions by day of the week, most on ${DAYS[o.dowTop]}">${o.dow.map((n,i)=>`<div class="${i===o.dowTop?'top':''}"><b style="height:${n/dmax*100}%"></b><span style="color:var(--ink)">${'SMTWTFS'[i]}</span></div>`).join('')}</div>`);
   if(o.close)add('--red','#fff',`<div><h2>Your closest call</h2><b class="n t pop" style="margin-top:14px">${span(o.close.d-o.close.t)}</b><p>to spare on <b>${esc(o.close.n)}</b> for ${esc(o.closeC)}.</p><div class="facts"><div><b>${o.last}</b>turned in during the final hour</div><div><b>${o.late}</b>turned in late</div>${o.med>0?`<div><b>${span(o.med)}</b>ahead is your typical finish</div>`:''}</div></div>${WATCH}`);
-  if(o.far)add('--grn','#fff',`<div class="wide"><h2>And then, one time, you finished</h2><b class="n t pop" style="color:var(--yel);margin-top:14px">${span(o.far.ms)} early</b><p>That was <b>${esc(o.far.n)}</b> for ${esc(o.far.c)}. We don't know who that was either.</p><div class="facts"><div><b>${o.banked.toLocaleString()}</b>hours of head start, added up</div><div><b>${o.photo}</b>handed in with under 5 minutes left</div><div><b>${o.dstreak}</b>days in a row is your longest run</div></div></div>`);
+  if(o.far)add('--grn','#fff',`<div class="wide"><h2>${o.med>=D?'Your biggest head start':'And then, one time, you finished'}</h2><b class="n t pop" style="color:var(--yel);margin-top:14px">${span(o.far.ms)} early</b><p>That was <b>${esc(o.far.n)}</b> for ${esc(o.far.c)}. ${o.med>=D?'Early is normal for you. This was something else.':'We don’t know who that was either.'}</p><div class="facts"><div><b>${o.banked.toLocaleString()}</b>hours of head start, added up</div><div><b>${o.photo}</b>handed in with under 5 minutes left</div><div><b>${o.dstreak}</b>${o.dstreak===1?'day':'days'} in a row is your longest run</div></div></div>`);
   const byM=o.weeks.length>60,B=byM?Object.values(o.weeks.reduce((a,[w,n])=>{const t=new Date((w*7-3)*D),k=t.getUTCFullYear()*12+t.getUTCMonth();(a[k]??=[w,0])[1]+=n;return a},{})):o.weeks,mx=Math.max(...B.map(b=>b[1])),tick=[0,.25,.5,.75,1].map(x=>B[Math.round(x*(B.length-1))][0]);
   add('--pap','--ink',`<div class="wide"><h2>The week of ${weekStart(o.top[0])} was a lot</h2><p>${plural(o.top[1],'thing')} turned in within seven days. Your longest run was ${plural(o.streak,'week')} in a row with something handed in.${o.sprint?` Your fastest hour: ${o.sprint.n} things in 60 minutes on ${dated(o.sprint.t)}.`:''}</p></div><div class="wide"><div class="wk" role="img" aria-label="Submissions per ${byM?'month':'week'}">${B.map(b=>`<b class="${b[1]===mx?'top':''}" style="height:${b[1]/mx*100}%"></b>`).join('')}</div><div class="mo">${[...new Set(tick)].map(w=>`<span>${weekStart(w)}</span>`).join('')}</div></div>`);
-  if(o.phases.length>1)add('--blue','#fff',`<div><h2>Your year had phases</h2><p>Same student, different months.</p></div><ol class="ph">${o.phases.map(m=>`<li><i>${m.mon}</i><b>${m.name}</b><span>${m.line}</span></li>`).join('')}</ol>`);
+  if(o.phases.length>1)add('--blue','#fff',`<div><h2>${/^\d+$/.test(o.p)?'Your year had phases':'It came in phases'}</h2><p>Same student, different months.</p></div><ol class="ph">${o.phases.map(m=>`<li><i>${m.mon}</i><b>${m.name}</b><span>${m.line}</span></li>`).join('')}</ol>`);
   if(o.words.length>2&&o.words[0].v>2)add('--pink','--ink',`<div><h2>Your top word</h2><b class="n t pop" style="margin-top:10px;margin-bottom:.24em;overflow-wrap:anywhere">${esc(o.words[0].n)}</b><p>It was in the title of ${o.words[0].v} things you turned in.</p></div><div style="color:var(--blue)">${bars(o.words).replaceAll('<span>','<span style="color:var(--ink)">')}</div>`);
   if(o.best.length)add('--yel','--ink',`<div><h2>Your greatest hits</h2><p>${o.full?`You got full marks ${plural(o.full,'time')}. `:''}Across ${plural(o.graded,'graded assignment')} you earned ${o.avg.toFixed(0)}% of the points${o.pts>0?', '+o.pts.toLocaleString()+' in all':''}.${o.comments?` You also got ${plural(o.comments,'comment')} back.`:''}</p></div><ol class="list">${o.best.map((r,i)=>`<li><i>${i+1}</i><span>${esc(r.n)}<small>${esc(r.c)}</small></span><em>${Math.round(r.v)}%</em></li>`).join('')}</ol>`);
   add('--red','#fff',`<div><h2 style="font-size:clamp(24px,3vw,36px)">If your year were a genre</h2><b class="n g pop" style="color:var(--yel);margin-top:10px">${o.genre[0]}</b><p><b>${o.genre[1]}</b></p><p>Mixed from ${/^(8|11) /.test(hour(o.peak))?'an':'a'} ${hour(o.peak)} peak and ${esc(o.kind)}.</p></div>${DISC}`);
@@ -538,7 +541,7 @@ async function card(o,show){
 }
 
 /* ---------- player ---------- */
-let data,cur=0,o,cardC;
+let data,cur=0,o,cardC,cardF;
 const rail=$('rail'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const goTo=(i,smooth=true)=>{i=Math.max(0,Math.min(rail.children.length-1,i));rail.scrollTo({left:i*rail.clientWidth,behavior:smooth&&!still?'smooth':'instant'});mark(i)};
 function mark(i){cur=i;[...rail.children].forEach((s,k)=>{const on=k===i;if(on&&!s.classList.contains('on')){const n=s.querySelector('[data-n]');if(n&&!still)count(n)}s.classList.toggle('on',on);s.inert=!on});
@@ -546,15 +549,19 @@ function mark(i){cur=i;[...rail.children].forEach((s,k)=>{const on=k===i;if(on&&
   const f=rail.children[i].style.getPropertyValue('--f');$('bar').style.color=f;$('nav').style.setProperty('--sb',rail.children[i].style.getPropertyValue('--b'));$('prev').disabled=!i;$('next').hidden=i===rail.children.length-1}
 function count(n){const v=+n.dataset.n,t0=performance.now();const f=t=>{const k=Math.min(1,Math.max(0,(t-t0)/900));n.textContent=Math.round(v*(1-(1-k)**3)).toLocaleString();k<1&&requestAnimationFrame(f)};requestAnimationFrame(f)}
 const shown=()=>({name:!!$('ckname')?.checked,courses:!!$('ckcourses')?.checked,grade:!!$('grade')?.checked});
-const draw=async()=>{const me=o,sh=shown(),c=await card(me,sh);if(me!==o)return;cardC=c;const im=$('card');if(!im)return;im.src=c.toDataURL('image/png');
-  im.alt='Summary picture: '+me.who[0]+', '+me.genre[0]+', '+me.N+' turned in, peak hour '+hour(me.peak)+(sh.courses?', top courses listed':'')+(sh.grade&&me.avg!=null?', average '+me.avg.toFixed(0)+'%':'')};
 const blobOf=c=>new Promise(r=>c.toBlob(r,'image/png'));
+let drawN=0;
+/* A tick box changed, or the period did: the old picture is dropped at once, so Share and Save can never send what was just unticked. */
+const draw=async()=>{const me=o,sh=shown(),n=++drawN;cardC=cardF=null;const c=await card(me,sh),b=await blobOf(c);if(me!==o||n!==drawN)return;cardC=c;
+  try{cardF=b&&new File([b],'canvas-wrapped.png',{type:'image/png'})}catch(e){cardF=null}
+  const im=$('card');if(!im)return;im.src=c.toDataURL('image/png');
+  im.alt='Summary picture: '+me.who[0]+', '+me.genre[0]+', '+me.N+' turned in, peak hour '+hour(me.peak)+(sh.courses?', top courses listed':'')+(sh.grade&&me.avg!=null?', average '+me.avg.toFixed(0)+'%':'')};
 /* Share: the picture as it is on screen, a line and this page's own address. Never the Canvas data. */
 async function share(){
   const say=$('sharemsg'),text='My Canvas Wrapped: '+o.who[0]+'. Get yours:';say.textContent='';
-  try{
-    const b=cardC&&await blobOf(cardC),f=b&&new File([b],'canvas-wrapped.png',{type:'image/png'});
-    if(f&&navigator.canShare?.({files:[f]}))await navigator.share({files:[f],text:text+' '+LINK});
+  if(!cardC){say.textContent='The picture is still being made. Try again in a moment.';return}
+  try{   // the file was made with the picture, so the share sheet opens straight from the tap
+    if(cardF&&navigator.canShare?.({files:[cardF]}))await navigator.share({files:[cardF],text:text+' '+LINK});
     else await navigator.share({title:'Canvas Wrapped',text,url:LINK});
   }catch(e){if(e.name!=='AbortError')say.textContent='Sharing didn’t open. Save the picture and send it with the link instead.'}
 }
@@ -570,7 +577,7 @@ function build(){
   goTo(0,false);
   if($('card')){
     draw();['ckname','ckcourses','grade'].forEach(id=>{if($(id))$(id).onchange=draw});$('again').onclick=()=>goTo(0);
-    $('save').onclick=()=>cardC?.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='canvas-wrapped.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)});
+    $('save').onclick=()=>cardC?cardC.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='canvas-wrapped.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}):($('sharemsg').textContent='The picture is still being made. Try again in a moment.');
     // a phone's share sheet takes the picture itself; where there is none, the picture is saved and the link copied
     if(navigator.share){$('share').hidden=false;$('save').className='alt';$('save').removeAttribute('style');$('save').textContent='Save';$('again').hidden=true;$('share').onclick=share}
     $('link').onclick=copyLink;

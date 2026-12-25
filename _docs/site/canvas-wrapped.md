@@ -28,7 +28,7 @@ the early finish something two days ahead). `more` works out the new ones from t
 homework bedtime (the middle of everything handed in between 6 PM and 5 AM) and the latest night, the day of the
 week, the course awards (`o.awards`: a course wins one at most and needs four things with a due date), the earliest
 finish with the hours of head start, the fastest hour, the phases of the year (`PHASES`: one name per month, each
-name used once), the top words in assignment titles (`STOP` is the words left out) and the genre (`o.genre`: made
+name used once, and the month carries its year when more than one year is in view), the top words in assignment titles (`STOP` is the words left out) and the genre (`o.genre`: made
 from the peak hour, the most common kind of work and the student type). The bookmark (`collector`) is unchanged: it
 reads nothing new. Every name and title from Canvas goes through `esc` before it is drawn.
 
@@ -38,4 +38,5 @@ average (off until ticked). The picture always ends with ascoding11.com/canvas-w
 device has a share sheet) hands over the picture, one line with the student type and the page's own address
 (`LINK`); Copy the link copies that address. Neither ever sends the Canvas data, and nothing is uploaded: the picture
 is made in the browser. The last slide has to fit like the others, so its tick boxes sit in one row (`.cks`) and the
-picture is shorter on a small phone.
+picture is shorter on a small phone. A tick box
+or period change drops the old picture at once (`draw`), so Share and Save can't send what was just unticked.
