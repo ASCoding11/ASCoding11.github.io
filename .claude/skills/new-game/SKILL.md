@@ -24,6 +24,9 @@ style, its shapes, surfaces and light, and check every model against them.
 - Something not in the table: name what makes the original recognisable at a glance and build that.
 - If the subject could go two ways ("a racing game"), use the style of whatever the owner named. If they named nothing,
   pick one and say which.
+- **Ask for polish.** Claude keeps visuals simple unless told otherwise (Arjun has seen this), so end the task of every agent that
+  makes something players see with: "Make visuals look better." Without a team, hold your own work to the same line. It means better
+  work inside the chosen style: a blocky game stays blocky.
 - Don't mix styles. A realistic car on a blocky street makes both look wrong.
 - "As real as possible" is the High setting. Phones and school laptops get a lighter version of the same look, so use
   `game-performance` and quality tiers.

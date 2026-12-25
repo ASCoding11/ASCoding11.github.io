@@ -11,7 +11,8 @@ Read `CLAUDE.md` (the two owner rules: graphics match what the game is based on,
 
 - **Direction:** write `plan-design.md` in the project folder: what players should notice first, the look, colours, shapes, light, sound,
   how it should feel to play, and what to leave out. Short enough that every specialist reads all of it.
-- **Manage:** message your specialists by ID with exact tasks and the files they own. Agree with the build lead on how parts load and what
+- **Manage:** message your specialists by ID with exact tasks and the files they own. End each task that makes something
+  players see with "Make visuals look better.", because visuals come out simple unless asked for more. Agree with the build lead on how parts load and what
   they may cost to draw.
 - **Check:** judge screenshots at computer and phone size and real play, before against after. Send back what doesn't match, with the picture
   and the reason.
