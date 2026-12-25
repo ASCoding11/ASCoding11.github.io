@@ -475,7 +475,7 @@ const TW={
 };
 const TK=Object.keys(TW);
 const MODES=['First','Last','Strong','Close'];
-const SELL=.7;
+const SELL=7;   // tenths of what a tower cost (.7 of 170 comes out just under 119)
 function hpScale(w,df){return DIFFS[df].hp*(1+.12*(w-1)+.0035*(w-1)*(w-1))*(w>CAMPAIGN?Math.pow(1.06,w-CAMPAIGN):1)}
 function enemyMax(k,w,df){return Math.round(EN[k].hp*hpScale(Math.max(1,w),df)*(k==='boss'?1+.25*Math.max(0,Math.floor(w/10)-1):1))}
 // A wave is a list of spawns {k, t (seconds into the wave), p (which road)}; it depends only on the wave, map and road count.
@@ -680,7 +680,7 @@ function act(S,uid,a){
     }
     if(!live)return 'Not now';
     if(t.own!==uid&&S.pl.indexOf(t.own)>=0)return 'Only the player who built it can sell it';
-    S.money.set(uid,money+Math.floor(t.spent*SELL));S.towers.delete(t.id);fxSell(t);return '';
+    S.money.set(uid,money+Math.floor(t.spent*SELL/10));S.towers.delete(t.id);fxSell(t);return '';
   }
   if(a.k==='w'){if(S.ph!=='build')return '';const bonus=S.bl>0?Math.floor(S.bl*2):0;if(bonus)income(S,bonus);startWave(S);return ''}
   if(a.k==='f'){S.sp=S.sp>=3?1:S.sp+1;return ''}
@@ -1447,7 +1447,7 @@ function renderSel(){
   const up=$('bUp');if(N){up.disabled=money<N.c;$('bUpC').innerHTML=COIN+N.c;up.firstChild.textContent='Upgrade'}else{up.disabled=true;$('bUpC').textContent='Max';up.firstChild.textContent='Top level'}
   $('bModeT').textContent=t.k==='frost'?'All':MODES[t.mode];$('bMode').disabled=t.k==='frost';
   const canSell=G.mode!=='online'||t.own===myUid()||(S.pl&&S.pl.indexOf(t.own)<0);
-  $('bSell').disabled=!canSell;$('bSellC').innerHTML=canSell?COIN+Math.floor(t.spent*SELL):'Not yours';
+  $('bSell').disabled=!canSell;$('bSellC').innerHTML=canSell?COIN+Math.floor(t.spent*SELL/10):'Not yours';
 }
 $('bUp').onclick=()=>{const t=G.S&&G.S.towers.get(G.sel);if(!t)return;const N=TW[t.k].lv[t.lv];if(!N)return;if(myMoney()<N.c){toast('Not enough gold');sfx('err');return}sendAct({k:'u',id:t.id});selKey=''};
 $('bSell').onclick=()=>{const t=G.S&&G.S.towers.get(G.sel);if(!t)return;sendAct({k:'s',id:t.id});G.sel=null};

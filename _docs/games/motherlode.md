@@ -82,7 +82,7 @@ from the second mine or the first cash-in on, a shaft on the screen hits gold 75
 seconds after the last one was cracked. 30 taps open it, but one on the bright spot (`VEIN` in `game.js`; the nearest
 of its four places counts, so a thumb needn't aim) is worth three and the spot then jumps, so it is ten good taps. It
 pays 120 seconds of what the mines earn by themselves (`core.cashFor(s, true)`, as an ad does, no boosts), a tenth at
-each of four steps and the rest at the end, so it is worth the same on day 12 as on day 1. It waits: no countdown,
+each of four steps and the rest at the end, so it is worth the same on day 12 as on day 1 (and more with Rich Veins, a Star Power). It waits: no countdown,
 nobody else cracks it, and it comes along to the mine the player goes to. The page picks the shaft (`veinTick`), never
 one with a job's crystal. Who cracks every one has the last shaft on day 8 to 9 (two seeds; 10 without).
 
@@ -99,6 +99,16 @@ bones to dig up; another turns up every 6 hours, played or not, and they wait, s
 and there is no streak, countdown, fuel or way to fail. 42 bones, seven to a creature: a triceratops, a stegosaurus,
 a mammoth, an elasmosaurus, a T. rex and a dragon, about ten days of them.
 
+**Then twice more, of gold and of crystal** (`D.DIG.rounds`, `core.dig.round()`): until December 2026 the dig was over
+for good around day 12, just when little else asks for a hand. Now the whole herd comes up again, of gold and then of
+crystal, 126 bones and about a month in all, and each takes the place of the old bone on the skeleton. A bone of gold is
++2% for good and 10 minutes of income at once, one of crystal +3% and 15 minutes. Nothing is asked twice the same way:
+each round moves every bone on to a job it has not asked for yet (dig, clean, fit, dig), in a patch, block or break of its
+own, with the harder numbers of a creature further down the list (`MLDig.rules`). The save is still one count (`dig.n`,
+`dig.o`, now up to 126), so a save with all 42 goes straight on, the first bone of gold at most six hours later. The cave
+and the menu count the round (`3/42`), not all 126. Whoever brings them all up builds about a third more Headframe
+floors in a month (17 a day, 12 to 13 without; scripted players), and it does not run away.
+
 **Three jobs, never the same one twice in a row** (`jobs` in `D.DIG.list`, `MLDig.job(n)`; `test.js` checks the
 order across all 42, so keep to it when adding a creature): *dig* it out, *clean* it, *fit* it together; the first
 three bones are one of each.
@@ -114,19 +124,21 @@ the seven bands falls clean by itself once nearly done.
 
 **To fit:** the bone's drawing is cut into seven pieces (`Dig.cuts`, from the drawing and the bone's number in
 `D.DIG.cuts`, the same on every screen), and its outline shows the cracks; tap a piece to turn it, drag it to its
-place; a wrong place costs nothing, and after two tries the right one glows.
+place (on touch it floats above the finger, and either of the two on the place will do); a wrong place costs nothing,
+and after two tries the right one glows.
 
 **No piece looks like another**, or like itself the wrong way round, so nothing that seems to fit is refused:
-`test.js` draws all 14 bones with a small canvas of its own (`testpen.js`), compares every two pieces in every turn,
+`test.js` draws all 42 bones to fit with a small canvas of its own (`testpen.js`), compares every two pieces in every turn,
 and names the ones that are 75% or more the same shape. A new bone to fit, or one drawn differently, needs a number
 in `D.DIG.cuts` that passes; try some until one does. All three have keys too (arrows, Space, Enter), get harder
 from creature to creature (`mud`, `lump`, `blast`, `turned`) and fill the same seven bits of the save (`dig.b`); a
 save with tunnels in it is always a bone to dig, so bones begun before the other jobs existed end the way they
-began. A bone takes about a minute, and is +1% on every sale for good (`core.dig.mult()`, in `saleMult`), +42% in
-all. Helpers, managers and time away never dig. The patch of bone n is the same for everybody (`MLDig.site(n)`),
+began. A bone takes about a minute, and is +1% on every sale for good (`core.dig.mult()`, in `saleMult`), +42% for
+the first round and +252% for all three. Helpers, managers and time away never dig. The patch of bone n is the same for everybody (`MLDig.site(n)`),
 half-dug tunnels are saved, and the mine goes on selling, quietly, behind it (`QUIET` in `game.js`). The dig opens
-from the second line of the goal box, the cave, and the menu. New bones only go at the end of `D.DIG.list`, each
-with a drawing in `bones.js` and its Spanish in `es.js`.
+from the second line of the goal box, the cave, and the menu. For more
+bones add a round at the end of `D.DIG.rounds` (its colours in `SKIN` in `bones.js`, numbers for its bones to fit in
+`D.DIG.cuts`), never a creature to `D.DIG.list`: the count in every save goes by six creatures a round.
 
 **The Golden Headframe** (`D.TOWER`, `S.tower`) is the goal that never runs out: it opens with the last mine, each
 floor is +10% on every sale for good and every fifth one +75% (`core.towerAdd`, worked out from the number of floors,
@@ -178,11 +190,12 @@ the Foreman, the break room and the Supervisor; then 14 for after the first cash
 an endless "Earn $X in all" goal ("Cash in for Stars" is never the big line: the box names the cheapest thing left
 to build and in which mine, `goalNow` in `game.js`, and once cashing in is worth it that is the second line,
 `starLine`, so somebody who never does it is not stuck), and once every shaft is built the next floor of the Golden
-Headframe; Auto-Run counts as done the goals to hire things it replaces, `core.goalCount`; 64 trophies: the first 32
+Headframe; Auto-Run counts as done the goals to hire things it replaces, `core.goalCount`; 100 trophies: the first 32
 (including
-Rise and shine, Full crew, Clipboard king and Autopilot) pay 2% each for good; the other 32 (`sec` in `D.TROPHIES`,
+Rise and shine, Full crew, Clipboard king and Autopilot) pay 2% each for good; the other 68 (`sec` in `D.TROPHIES`,
 December 2026) are for day 4 and on, when a visit is often only building up again: things you do and collect that a
-cash-in does not take away (slackers woken, taps, bones, Stars, floors of the Golden Headframe). They pay 10 minutes
+cash-in does not take away (slackers woken, taps, bones, Stars, floors of the Golden Headframe). The last 31 and the
+ones for bones of gold and crystal are spread over days 12 to 43, about one a day for the scripted player. They pay 10 minutes
 of income once, not 2%: at 2% each the whole game was a day and a half shorter. Several won at one moment (an old
 save) come as one message with three times the money at most, and so do the endless "Earn $X" goals already passed.
 (Won right after a cash-in, when nothing earns yet, they pay what Head Start gives, at least $500: the old run's income
@@ -211,8 +224,10 @@ operator, driver and the first 1, 2, 4, 6, 8, 10 shaft managers of every mine wo
 starts with $500 up to $3e16; a level bought pays the difference into the run that is going on, and it is not
 income), Brighter Stars (10: +1% per Star each), Greased Gear (6: lift and minecart +15% faster each), Strong Arm
 (5: a tap pays at least 13, 16, 19, 22, 25% of a second of all income in place of 10, `core.handShare`: four a second
-are x1.4 without it and x2 with all of it, on any shaft), Haggler (5: shafts and mines 10% cheaper each) and Night Shift (4: one more hour
-of away earnings each).
+are x1.4 without it and x2 with all of it, on any shaft), Rich Veins (10: a gold vein pays 25% more each, from 2
+minutes of income up to 7, `core.veinSec`), Haggler (5: shafts and mines 10% cheaper each) and Night Shift (4: one more hour
+of away earnings each). All the others are at their top by about day 23; Rich Veins (3,000 Stars, then x2.2 a level) is
+the one that lasts: a new level at about every cash-in, the last one around day 41. The card lists the finished ones last.
 
 **Saving:** `Tycoon.store('motherlode:v2', 1, migrate)`, every 5 s and on `pagehide`/`visibilitychange`, with a
 backup copy, export/import and reset in Settings; `MLCore.sanitize` cleans junk saves. `T.oneTab` lets only the tab
@@ -331,7 +346,7 @@ Only the player's presses count, never a manager, a hired hand, the foreman or t
 minutes** of x2, as an ad does, and all three a tenth of the Stars the next cash-in would give, at least 1 (what
 longer boosts do to the pace is at the top of `js/jobs.js`).
 
-**Tests:** `node e63334287a3deaa3/motherlode/test.js` (530 checks, including gold veins, what a cash-in gives, keeps and says,
+**Tests:** `node e63334287a3deaa3/motherlode/test.js` (over 540 checks, including gold veins, what a cash-in gives, keeps and says,
 the Foreman's four rules in the very situations that used to go wrong, today's jobs, the dig (when bones come, the
 order of its three jobs, that every bone can be done, how long one takes, the save), a finished mine's 25%, the goal
 box and where toasts go, a tune per mine, every bone drawn, a save's age through the real `Tycoon.store`, boosts
