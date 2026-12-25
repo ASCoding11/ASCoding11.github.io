@@ -309,7 +309,7 @@
         if (v.tx == null || Math.hypot(v.tx - v.x, v.tz - v.z) < 0.2) { var gs = L.GAL[Math.floor(Math.random() * Math.min(6, nGal))]; v.tx = gs.x + (Math.random() - 0.5) * 5; v.tz = gs.z + 2.8; v.wait = 2 + Math.random() * 4; }
         if ((v.wait -= dt) <= 0) walkTo(v, v.tx, v.tz, dt); else walkTo(v, v.x, v.z, dt);
       }
-      for (k in people) { var q = people[k]; if (!q.used) { q.out = (q.out == null ? 0.2 : q.out) - dt; if (q.out <= 0) { world.puff(q.x, 0.4, q.z, 4, 0xffffff, 1); root.remove(q.g); delete people[k]; } else { var qs = q.out / 0.2; q.g.scale.set(qs, qs, qs); } } else { q.out = null; draw(q, dt); } }
+      for (k in people) { var q = people[k]; if (!q.used) { q.out = (q.out == null ? 0.2 : q.out) - dt; if (q.out <= 0) { world.puff(q.x, 0.4, q.z, 4, 0xffffff, 1); M.drop(q.g); delete people[k]; } else { var qs = q.out / 0.2; q.g.scale.set(qs, qs, qs); } } else { q.out = null; draw(q, dt); } }
     };
     function pkey(hk) { var q = hk.split(':'), m = { mechanic: 'm', sales: 's', restorer: 'r', factory: 'f', cashier: 'c', valet: 'va', detailer: 'd', foreman: 'fo' }; return (m[q[0]] || q[0]) + q[1]; }
     // where a helper stands now ({ x, z } or null), by their key in core ('mechanic:0')
