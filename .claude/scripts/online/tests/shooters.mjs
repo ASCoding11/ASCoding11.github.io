@@ -51,6 +51,16 @@ async function begin(ps, wait = 2500) {
 }
 
 // ---- the host loses the signal long enough for somebody else to take over, and comes back
+for (const [how, away] of [['who closes the page', b => b.reload()], ['who goes to the menu', b => click(b, 'toMenu')], ['whose host starts the next match', (b, a) => click(a, 'again')]])
+  test(`sky-duel: a pilot ${how} in the moment after a match ends is still rated for it, once`, { game: 'sky-duel', players: 2 }, async ({ ps: [a, b], ok, code }) => {
+    const games = () => b.eval(() => (JSON.parse(localStorage.getItem('elo:sky-duel') || '{}').g || 0));
+    await begin([a, b]); const was = await games();
+    const over = p => p.eval(() => { if (!__skd.G.ended) __skd.G.me.kills = 99; return __skd.G.phase === 'end'; });   // (Ann reaches the kill target)
+    ok(await until(() => over(a), 20000, 50), 'the match did not end for Ann'); if (!ok(await until(() => b.eval(() => __skd.G.phase === 'end'), 12000, 20), 'the match did not end for Ben')) return;
+    const id = await b.eval(() => __skd.G.rs.id); await away(b, a); if (how.includes('next')) ok(await until(() => b.eval(i => __skd.G.rs.id !== i, id), 1200, 20), 'the next match came too late to show anything');
+    if (how.includes('closes')) { await openGame(b, 'sky-duel'); ok(await join(b, code), 'Ben could not come back in'); }
+    ok(await until(async () => await games() === was + 1, 30000), `rated games: ${was} before, ${await games()} after`); await sleep(5000); ok(await games() === was + 1, `rated ${await games() - was} times`);
+  });
 for (const game of ['blockstorm', 'sky-duel', 'drop-zone', 'chromaflage', 'hush-pools']) test(`${game}: the host is gone for 25 seconds and comes back into the match the others went on with`, { game, players: 3 }, async ({ ps, ok }) => {
   const [a, b, c] = ps; await begin(ps); await sleep(3000); a.line.cut();
   const next = await until(async () => { for (const p of [b, c]) if ((await look(p)).host) return p; return null; }, 20000); if (!ok(next, 'nobody took over')) return;

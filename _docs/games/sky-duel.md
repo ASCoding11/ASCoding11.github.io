@@ -132,7 +132,8 @@ fewer losses, equal both is a draw) and by the result in a duel or 2v2. It is on
 real person among those opponents, and only if you flew at least a minute of the match (`RANK_MIN`, from the start
 or from when you joined), or were there from the start of one that ended on the kill target (before its clock ran
 out); it waits 1.5 s (`RANK_SETTLE`) after the end for the last scores to arrive from the other browsers, redraws
-the standings with them, and the host's winner always counts as having beaten you; solo, the menu's dogfight,
+the standings with them (closing the page, Menu or the next match starting before that rates it at once, `settleRank`),
+and the host's winner always counts as having beaten you; solo, the menu's dogfight,
 leaving early and watching never count. The end screen shows the new rating and the change (or why the match was
 unranked) under the standings, as well as elo.js's own pill, and the Elo board comes first among Sky Duel's boards.
 The briefing room also shows your current rating after the room code (`BackRoomElo.get()`, "Your rating"), so it's

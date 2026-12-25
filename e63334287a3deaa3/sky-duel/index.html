@@ -1554,6 +1554,7 @@ function syncRoster(){
   }
 }
 function applyRS(rs){
+  if(rs.id!==G.matchId)settleRank();   // (the next match: rate the last one while its pilots are still here)
   G.rs=rs;syncRoster();
   if(G.mode==='menu')return;
   if(rs.st===1){if(G.matchId!==rs.id)beginMatch()}
@@ -1602,10 +1603,17 @@ const RANK_MIN=60000;
 let rankView=null;
 // The match can end (the host's rs) a moment before the last scores arrive from the other browsers, so the rating
 // waits RANK_SETTLE for them (and redraws the standings with them) before it is worked out.
+// Whoever closes the page, goes to the menu or is taken into the next match before that is rated there and then.
 const RANK_SETTLE=1500;
+let rateDue=null;
+function settleRank(){const go=rateDue;rateDue=null;if(go)go()}
+addEventListener('pagehide',settleRank);
 function rateMatch(rs,me,won){
   rankView=null;
-  if(G.online&&me&&!me.out&&window.BackRoomElo){rankView={wait:true};setTimeout(()=>rateNow(rs,me,won),RANK_SETTLE)}
+  if(G.online&&me&&!me.out&&window.BackRoomElo){
+    const go=()=>rateNow(rs,me,won);
+    rankView={wait:true};rateDue=go;setTimeout(()=>{if(rateDue===go)settleRank()},RANK_SETTLE);
+  }
   showRank();
 }
 function rateNow(rs,me,won){
@@ -2380,7 +2388,7 @@ function closePause(){
   if(!touchUI&&!PAD.on&&G.phase==='play'){try{const p=canvas.requestPointerLock();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
 }
 function togglePause(){if(G.paused)closePause();else openPause()}
-function leaveGame(){if(G.online)Net.leave();G.paused=false;setMsg('');showMenu()}
+function leaveGame(){settleRank();if(G.online)Net.leave();G.paused=false;setMsg('');showMenu()}
 function copyInvite(msgEl){
   const url=location.origin+'/#'+Net.room;
   const done=()=>{msgEl.textContent='Invite link copied: '+url};
