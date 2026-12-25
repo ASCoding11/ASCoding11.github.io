@@ -82,8 +82,11 @@
     L.blow = a.layer('blow', { rate: 9, pose: function (T1) { var b = f.bl, u; if (!b) return; if (b.t < b.tw) { u = b.t / b.tw; AN.past(T1, PO.due, PO[b.a], 1.14 * M.outCubic(Math.min(1, u * 1.6)) - .14 * (1 - u)); } else GB.Poses.strike(T1, PO[b.a], PO[b.b], (b.t - b.tw) / b.ts, b.t - b.tw - b.ts, .16, b.arm); } });
     // knocked away: thrown about by it; and at the end of it he folds up and swings his feet under him
     L.knock.pose = function (T1) { AN.copy(T1, PO.knock); AN.mix(T1, PO.knockB, M.smooth(GB.Poses.gust(f.tossT, 3.6)) * M.sat(f.tossT * 5)); if (f.st !== 'flung') AN.mix(T1, PO.tuck, M.smooth((.6 - f.catchT) / .16)); }; f.tossT = f.catchT = 0;
-    // staggered: a captured sway under the slump
-    L.brake.pose = function (T1) { AN.copy(T1, PO.brake); if (AN.clips.sway) AN.mix(T1, AN.sample(AN.clips.sway, f.t, TS || (TS = AN.pose())), .5); }; a.tiltH = .95; a._fresh = 3;
+    // staggered: rocked back by it, folding over it, then the weight going from one side to the other until the head clears
+    L.brake.pose = function (T1) {
+      var t = f.t, on = M.smooth((t - .1) / .26) * M.smooth(f.stagT / .4); AN.copy(T1, PO.brake); if (AN.clips.sway) AN.mix(T1, AN.sample(AN.clips.sway, t, TS || (TS = AN.pose())), .35 + .45 * M.smooth(t / .3));
+      if (f.st !== 'stag') return; AN.mix(T1, PO.slumpA, on); AN.mix(T1, PO.slumpB, on * (M.smooth((t - .46) / .4) * (1 - .8 * M.smooth((t - .98) / .42))));
+    }; a.tiltH = .95; a._fresh = 3;
     function show(n, rate) { for (var i in L) { L[i].to = i === n ? 1 : 0; L[i].rate = i === n ? rate || 9 : 6; } }
     function set(s, t) { if (f.st === 'wind' || f.st === 'hit') { if (s !== 'hit') { if (f.turn) { f.turn = false; turns--; } } } f.st = s; f.t = t || 0; f.n = 0; }
     f.set = set; f.show = show; var mv = { r: k.r * .8, breakV: 26, br: 1.3 * Math.max(1, k.r), cost: 1.5, float: .8 };
