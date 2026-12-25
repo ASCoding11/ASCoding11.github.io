@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Sandspike: calmer with reduced motion": "Sandspike: más calma con movimiento reducido",
+    "If your device is set to reduce motion, the beach no longer shakes or flashes white on big spikes.": "Si tu dispositivo está configurado para reducir el movimiento, la playa ya no tiembla ni destella en blanco con los remates fuertes.",
+    "Sandspike": "Sandspike",
     "Blitzline speaks Spanish": "Blitzline habla español",
     "Blitzline": "Blitzline",
     "Play the whole match in Spanish: every play, penalty, hint and final score.": "Juega todo el partido en español: cada jugada, castigo, pista y marcador final.",
