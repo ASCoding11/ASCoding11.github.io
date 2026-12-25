@@ -59,6 +59,12 @@ false. An ordinary explosion (`explodeFX` with the default colours) also sends a
 scorch mark for 5 s. On an upright phone the item box and armour bar sit at the bottom right so they clear the
 stick.
 
+**On a touch screen** (`body.touch`, looks only): one notice at a time. The big message (`#banner`) hides the hint, the
+weapon tip, the zone arrow and the next weapon until it goes, and the tip's time only starts then (`tipT` in
+`updateHud`). When a round is over the card sits above the stick and Fire, Leave and Sound move to the bottom left, and
+a sideways phone lists the results in two columns. Sideways, the timer sits at 40% so the wreck messages fit between it
+and the map, and Leave and Sound are under the map.
+
 **Turkey Week** (`../events.js`, November 15 to 21, 2026): **Turkey Week** (`../events.js`, November 15 to 26,
 2026): every kart is drawn as a turkey on wheels (`turkeyParts`, `dressKart`): the usual body (`parts.shellG`) is
 hidden and a bird of two shared meshes is shown in its place, with every other tail feather in the driver's paint so
