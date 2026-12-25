@@ -27,16 +27,19 @@ export const engine = (slug, rows, others) => ({
     const [w] = await others(t); await type(t, w); await t.needs(() => new Date().getDate() === 21, 40000, 'midnight never came'); await t.run(3000);
     if (!t.same(await guesses(t), [w], 'the guesses left after midnight')) return; for (const x of await answers(t)) await type(t, x); t.same(await record(t, slug), [[EVE, TODAY], 7, 6, 5, TODAY], SAYS);
   } },
-  [AGAIN]: async t => { await t.press('#mFree'); for (const w of await answers(t)) await type(t, w); t.need((await over(t))[1], 'the right words did not win'); await close(t); await t.press('#mDaily'); await t.press('#mFree'); await t.run(1000); t.same(await over(t), [false, false], 'over and won on coming back to Unlimited'); },
+  [AGAIN]: async t => { await t.press('#mFree'); for (const w of await answers(t)) await type(t, w); t.need((await over(t))[1], 'the right words did not win'); await close(t); await t.press('#mDaily'); await t.press('#mFree'); await t.run(1000); t.same(await over(t), [false, false], 'over and won on coming back to Unlimited');
+    const [w] = await others(t), a = await answers(t); await type(t, w); await t.press('#mDaily'); await t.press('#mFree'); t.same([await answers(t), await guesses(t)], [a, [w]], 'a half-done Unlimited puzzle on coming back');
+  },
 });
 export const engineKnown = [
   { test: KEEPS, has: 'the guesses left after midnight', bug: 'at midnight a half-done puzzle of the day is swapped for the next one, and its guesses are gone' },
-  { test: AGAIN, has: 'over and won on coming back to Unlimited', bug: 'Unlimited brings the finished puzzle back: no key does anything, and only the Statistics window has a button for a new one' },
 ];
 export const engineBreaks = [
+  { name: 'Unlimited brings the finished puzzle back', find: 'if(p&&!over&&', put: 'if(p&&', test: AGAIN },
+  { name: 'Unlimited throws a half-done puzzle away', find: 'if(p&&!over&&', put: 'if(false&&', test: AGAIN },
   { name: 'an Unlimited puzzle is saved over the day', find: "if(G.mode==='daily')ls.set(SLUG+':day'", put: "if(true)ls.set(SLUG+':day'", test: FREE },
   { name: 'an Unlimited loss counts for the day', find: "if(G.mode==='daily')recordDaily();", put: 'recordDaily();', test: FREE },
-  { name: 'the same Unlimited puzzle comes back', find: "if(G.mode==='free'&&G.done)startFree(true);", put: "if(G.mode==='free'&&G.done)startFree(false);", test: FREE },
+  { name: 'the same Unlimited puzzle comes back', find: 'const w=ANSWERS[Math.floor(Math.random()*ANSWERS.length)]', put: 'const w=ANSWERS[a.length]', test: FREE },
   { name: 'a puzzle counts for the day it is finished on', find: 'const o=loadRec(),d=G.day;', put: 'const o=loadRec(),d=todayKey();', test: STROKE },
   { name: 'the next puzzle only comes when the page is opened again', find: "closeModals();startDaily();toast('A new puzzle is ready',2000)", put: '', test: STROKE },
 ];
