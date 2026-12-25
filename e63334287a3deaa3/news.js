@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.194.2', title: 'Rampline: words that match your phone\'s buttons', kind: 'fix',
+     tags: ['Rampline'], items: [
+      'On phones, the track builder and the results screen no longer tell you to press keyboard keys.',
+      'Track builder messages no longer cover the buttons at the top.']},
     {date: '2026-12-24', version: '2.194.1', title: 'Small links are easier to tap on phones', kind: 'fix',
      items: [
       'Guide links, Project Daedalus\'s contents list and Canvas Wrapped\'s bottom links take a tap a little above or below the words.',

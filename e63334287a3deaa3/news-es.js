@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Rampline: words that match your phone's buttons": "Rampline: textos que coinciden con los botones del móvil",
+    "Rampline": "Rampline",
+    "On phones, the track builder and the results screen no longer tell you to press keyboard keys.": "En el móvil, el creador de pistas y la pantalla de resultados ya no te piden pulsar teclas.",
+    "Track builder messages no longer cover the buttons at the top.": "Los mensajes del creador de pistas ya no tapan los botones de arriba.",
     "Small links are easier to tap on phones": "Los enlaces pequeños son más fáciles de tocar en el móvil",
     "Guide links, Project Daedalus's contents list and Canvas Wrapped's bottom links take a tap a little above or below the words.": "Los enlaces de las guías, el índice de Project Daedalus y los enlaces del pie de Canvas Wrapped responden aunque toques un poco por encima o por debajo.",
     "The sliders in Harvest Steps are easier to grab with a finger.": "Los controles deslizantes de Harvest Steps se agarran mejor con el dedo.",
