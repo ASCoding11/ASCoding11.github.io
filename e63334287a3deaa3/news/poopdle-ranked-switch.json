@@ -1,0 +1,13 @@
+{
+  "kind": "fix",
+  "title": "Poopdle: pick Ranked or Unranked",
+  "tags": ["Poopdle"],
+  "items": [
+    "Open Statistics to choose whether your games count on the Leaderboards. The switch was hidden before."
+  ],
+  "es": {
+    "Poopdle: pick Ranked or Unranked": "Poopdle: elige Con ranking o Sin ranking",
+    "Poopdle": "Poopdle",
+    "Open Statistics to choose whether your games count on the Leaderboards. The switch was hidden before.": "Abre Estadísticas para elegir si tus partidas cuentan en las Tablas de posiciones. Antes el selector estaba oculto."
+  }
+}
