@@ -52,3 +52,10 @@ Kohler
 Messerschmidt
 Baumgartner
 Roentgen
+
+[add]
+Lorenz
+Martin
+Kroos
+Götze|Goetze|Gotze
+Ballack

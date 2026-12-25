@@ -94,6 +94,7 @@ Heron
 Cardano
 John Venn
 Florence Nightingale
+Stephen Hawking
 
 [lure]
 # The "clever" picks lots of people reach for: the Alice author, the Alexandria scholar, the paradox man.
@@ -338,6 +339,10 @@ Sophie Morel
 Ana Caraiani
 Jack Thorne
 Joshua Zahl
+Stephen Hawking|Hawking
+Matt Parker
+Albert Einstein|Einstein
+Nicolaus Copernicus|Copernicus
 
 [drop]
 # The data's copies of hand-written answers (their names are spellings above now).

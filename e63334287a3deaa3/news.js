@@ -117,6 +117,22 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.39', title: 'Sloped: the best-run flag speaks Spanish', kind: 'fix',
+     tags: ['Sloped'], items: [
+      'Playing in Spanish? The flag that marks your best run on the track now reads RÉCORD instead of BEST.']},
+    {date: '2026-12-25', version: '2.233.38', title: 'Every sign in Spanish', kind: 'fix',
+     tags: ['Flood Crew'], items: [
+      'Play Flood Crew in Spanish and the signs on every job are in Spanish too, from the stop tap to the names over the shops.',
+      'When a pipe bursts, the message now names it in Spanish.']},
+    {date: '2026-12-25', version: '2.233.37', title: 'The Halloway speaks Spanish', kind: 'fix',
+     tags: ['Stringwatch'], items: [
+      'The posters, signs, notes and labels in the booth are now in Spanish when you play in Spanish',
+      'Marsh’s first-night note on the desk can be read in Spanish too']},
+    {date: '2026-12-25', version: '2.233.36', title: 'Deepword: 840 more everyday answers count', kind: 'fix',
+     tags: ['Deepword'], items: [
+      'We typed 20,000 normal guesses into 340 of the biggest questions, then added the fair ones they refused.',
+      'New ones include The Shawshank Redemption for a 1990s movie, Baked beans in the microwave and Blackpool for a vacation.',
+      'More British words count too, like wellies, a boot on a car and washing up liquid.']},
     {date: '2026-12-25', version: '2.233.35', title: 'Battle Royale: ramp rushes cost half the scrap', kind: 'fix',
      tags: ['Battle Royale'], items: [
       'Run up your own ramps and each level now costs one ramp. Before, the game slipped in a second one you didn\'t need.',

@@ -35,6 +35,8 @@ Ethan Allen
 Pier 1
 Kirkland's
 --- 30
+Next Home
+Currys
 
 [lure]
 Williams Sonoma
@@ -305,7 +307,7 @@ B and M|B&M
 The Range
 Wilko
 Matalan
-Next Home
+Next Home|next
 Marks and Spencer
 Zara Home
 H and M Home|H&M Home
@@ -462,3 +464,13 @@ Steelcase Gesture
 Varidesk|Vari
 Flexispot
 Ergotron
+Debenhams
+Currys
+TK Maxx
+The White Company
+George at Asda|george asda|asda
+Sainsbury's|sainsburys home|sainsburys
+Liberty
+Ercol
+G Plan
+Tempur-Pedic|tempur

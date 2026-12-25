@@ -208,6 +208,7 @@ pontoon
 dinghy
 off road vehicle
 flatbed truck
+Tesla
 
 [lure]
 # At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
@@ -230,10 +231,6 @@ trireme
 snowcat
 maglev
 ironclad
-
-[deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
 # Real answers the list is missing:   Shown Name|other spelling|other spelling
@@ -285,7 +282,7 @@ tank|panzer|battle tank|army tank
 military vehicle|army truck|military truck|army vehicle
 # ---- road vehicles the list was missing
 Supercar|hypercar|super car|hyper car
-Formula One car|formula 1 car|f1 car|formula car|open wheel car|open wheeler
+Formula One car|formula 1 car|f1 car|formula car|open wheel car|open wheeler|formula 1|formula one
 IndyCar|indy car
 Stock car|nascar|nascar car
 Dragster|drag racer|drag car|funny car|top fuel dragster
@@ -3384,5 +3381,3 @@ telescopic handler|Telehandler
 phaeton body|Phaeton
 gravity racer|Soapbox car
 bumper cars|Bumper car
-
-

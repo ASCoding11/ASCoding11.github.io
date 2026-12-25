@@ -319,13 +319,20 @@
       for (var i = 0; i < open.length; i++) { r -= w[i]; if (r <= 0) return open[i]; }
       return open[open.length - 1];
     }
+    // Half the customers drive one of the best cars your reputation brings in, half any ordinary car up to that, so a
+    // full lot is never three wedges in ten colours. Looks only: nothing pays by the car. One rnd() call, as ever.
     function pickModel() {
-      var l = core.repLevel(), ok = D.CARS.filter(function (c) { return !c.perk && !c.barn && !c.late && c.tier <= Math.max(1, Math.ceil(l / 1.5)) && c.tier >= Math.max(1, Math.floor(l / 2)); });
-      return ok[Math.floor(rnd() * ok.length)] || CAR.sprig;
+      var l = core.repLevel(), all = D.CARS.filter(function (c) { return !c.perk && !c.barn && !c.late && c.tier <= Math.max(1, Math.ceil(l / 1.5)); });
+      var top = all.filter(function (c) { return c.tier >= Math.max(1, Math.floor(l / 2)); }), r = rnd() * 2, from = r < 1 ? top : all;
+      return from[Math.floor(r % 1 * from.length)] || CAR.sprig;
+    }
+    // Every colour while few kinds of car come in, then four for each kind: a shape is kept for each car in each colour.
+    function pickColour(m) {
+      var few = core.repLevel() < 4, r = rnd(); return CUST_COLS[few ? Math.floor(r * CUST_COLS.length) : (D.CARS.indexOf(m) + 3 * Math.floor(r * 4)) % CUST_COLS.length];
     }
     function spawnCustomer(st) {
       var j = pickJob(), m = pickModel();
-      var c = { id: ++S.uidN, job: j.id, vip: core.perks.vip && rnd() < 0.2, st: st || 'arrive', t: 0, bay: -1, work: 0, model: m.id, col: CUST_COLS[Math.floor(rnd() * CUST_COLS.length)], by: 'staff' };
+      var c = { id: ++S.uidN, job: j.id, vip: core.perks.vip && rnd() < 0.2, st: st || 'arrive', t: 0, bay: -1, work: 0, model: m.id, col: pickColour(m), by: 'staff' };
       if (luckyDue && !offAcc) { luckyDue = false; c.lucky = true; c.col = '#ffc928'; }
       S.cust.push(c); return c;
     }

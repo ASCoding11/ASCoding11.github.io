@@ -313,7 +313,7 @@ Cranberry orange
 Cranberry white chocolate
 Cranberry pecan
 Orange chocolate
-Chocolate orange
+Chocolate orange|terry's chocolate orange
 Blood orange
 Mandarin
 Mandarin orange
@@ -723,3 +723,7 @@ Turtle pecan
 Turtle brownie
 Salted caramel turtle
 Caramel pecan brownie
+Daim|daim bar
+Honeycomb
+mixed berry|forest fruits|fruits of the forest
+rhubarb cheesecake|Rhubarb

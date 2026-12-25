@@ -61,17 +61,16 @@
     // ---------- green
     TREES.forEach(function (t) { var o = kit.potted(t[2], t[3]); o.position.set(t[0], 0, t[1]); o.rotation.y = t[0]; scen.add(o); circles.push({ x: t[0], z: t[1], r: 0.35 }); });
     HEDGES.forEach(function (h) {
-      var w = h[2] - h[0], d = h[3] - h[1], long = Math.max(w, d), n = Math.round(long / 1.5);
-      put(box(w, 0.62, d), 0x2fb457, (h[0] + h[2]) / 2, 0.31, (h[1] + h[3]) / 2); if (!lo) for (var i = 0; i < n; i++) { var a = (i + 0.5) / n - 0.5; put(box(w > d ? 1.1 : w * 0.8, 0.16, w > d ? d * 0.8 : 1.1), 0x45cc66, (h[0] + h[2]) / 2 + (w > d ? a * w : 0), 0.68, (h[1] + h[3]) / 2 + (w > d ? 0 : a * d), true); }
+      var o = M.hedge(h[2] - h[0], h[3] - h[1], 0.7, lo ? 1.6 : 0.42); o.position.set((h[0] + h[2]) / 2, 0, (h[1] + h[3]) / 2); scen.add(o);
       boxes.push({ x0: h[0], z0: h[1], x1: h[2], z1: h[3], h: 0.7 });
     });
-    var petal = new THREE.IcosahedronGeometry(0.17, 0), heart = new THREE.IcosahedronGeometry(0.08, 0), stem = new THREE.ConeGeometry(0.05, 0.4, 4), leafG = new THREE.IcosahedronGeometry(0.42, 0), COL = [0xff5ad1, 0xffd21f, 0xff3d5e, 0xffffff, 0x9a4dff, 0xff8a1f];
+    var petal = new THREE.IcosahedronGeometry(0.17, 0), heart = new THREE.IcosahedronGeometry(0.08, 0), stem = new THREE.ConeGeometry(0.05, 0.4, 4), COL = [0xff5ad1, 0xffd21f, 0xff3d5e, 0xffffff, 0x9a4dff, 0xff8a1f];
     BEDS.forEach(function (b, n) {
       var s = rect(THREE.Shape, [b[0] - b[2] / 2, b[1] - b[3] / 2, b[0] + b[2] / 2, b[1] + b[3] / 2], 0, 0.5), soil = put(new THREE.ExtrudeGeometry(s, { depth: 0.12, bevelEnabled: false, curveSegments: 3 }), 0x8a5a36, 0, 0, 0, true); soil.rotation.x = -Math.PI / 2; soil.receiveShadow = true;
       var c1 = COL[n % 6], c2 = COL[(n + 1 + n % 3) % 6], many = Math.round(b[2] * b[3] * (lo ? 0.7 : 2));
       for (var i = 0; i < many; i++) {
         var x = b[0] + (((i + 0.5) / many) - 0.5) * (b[2] > b[3] ? b[2] - 0.6 : 0) + (b[2] > b[3] ? 0 : (rnd() - 0.5) * (b[2] - 0.6)), z = b[1] + (b[2] > b[3] ? (rnd() - 0.5) * (b[3] - 0.6) : (((i + 0.5) / many) - 0.5) * (b[3] - 0.6)), h = 0.36 + rnd() * 0.16;
-        if (i % 5 === 2) { var bu = put(leafG, 0x3fbf5a, x, 0.3, z, true); bu.scale.y = 0.75; bu.rotation.y = i; continue; }
+        if (i % 5 === 2) { var bu = M.bush(0.9 + i * 7 % 5 * 0.06, i); bu.position.set(x, 0.08, z); scen.add(bu); continue; }
         put(stem, 0x2fa84e, x, h / 2 + 0.1, z, true); var f = put(petal, i % 2 ? c1 : c2, x, h + 0.1, z, true); f.scale.y = 0.6; f.rotation.y = i; if (!lo) put(heart, (i % 2 ? c1 : c2) === 0xffd21f ? 0xff8a1f : 0xffe27a, x, h + 0.19, z, true);
       }
     });

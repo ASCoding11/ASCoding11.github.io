@@ -35,6 +35,8 @@ Mitch Marner
 Marcus Mariota
 Luke Littler
 --- 30
+Boris Becker
+David De Gea
 
 [gem]
 George Gervin
@@ -45,3 +47,19 @@ Marco Materazzi
 Darryl Dawkins
 Maria Mutola
 Sam Snead
+
+[add]
+Boris Becker
+Chris Chelios
+Sam Stosur
+Paul Pierce
+Jon Jones
+David De Gea|De Gea
+Kyle Kuzma
+Gordon Greenidge
+Sophia Smith|Sofia Smith
+Jackie Joyner-Kersee|Jackie Joyner
+Darryl Dawkins|Daryl Dawkins
+Moses Malone
+Marcus Morris Sr.|Marcus Morris
+Alexander Albon|Alex Albon|Albon

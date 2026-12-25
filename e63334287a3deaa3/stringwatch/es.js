@@ -82,6 +82,18 @@
     'If a light shows someone in a doorway, drop that shutter and wait for the bang that means they gave up. The crank on the desk recharges the battery, but the noise makes every puppet restless and your hands are too busy for the cameras. If the power runs out, pray for six o\'clock.':
       'Si una luz muestra a alguien en una puerta, baja esa persiana y espera el golpe que significa que se rindió. La manivela del escritorio recarga la batería, pero el ruido pone inquietas a todas las marionetas y tus manos están demasiado ocupadas para las cámaras. Si se acaba la energía, reza por que lleguen las seis.',
     'Got it': 'Entendido',
-    'Night note': 'Nota de la noche', 'Result': 'Resultado'
+    'Night note': 'Nota de la noche', 'Result': 'Resultado',
+    // painted on the theatre's papers, signs and labels (SW.words in surfaces.js)
+    'MARIONETTE THEATRE': 'TEATRO DE MARIONETAS', 'NIGHTLY AT EIGHT': 'TODAS LAS NOCHES A LAS OCHO',
+    'and his Circus of Strings': 'y su Circo de Hilos', 'the Dancer Who Never Tires': 'la Bailarina Incansable', 'the Fool in the Rafters': 'el Bufón de las Vigas',
+    'SEASON OF 1961': 'TEMPORADA DE 1961', 'LAST WEEK · 1962': 'ÚLTIMA SEMANA · 1962',
+    'NIGHT LOG': 'REGISTRO NOCTURNO', '12:40 vell, west': '12:40 vell, oeste', '1:15 bells in vent': '1:15 cascabeles', '2:02 left shutter': '2:02 persiana izq.',
+    '2:41 battery 38': '2:41 batería 38', '3:30 curtain open': '3:30 telón abierto', '4:10 dragging, R': '4:10 arrastre, der.',
+    'STAGE': 'ESCENARIO', 'STALLS': 'PLATEA', 'WEST': 'OESTE', 'EAST': 'ESTE', 'BOOTH': 'CABINA', 'THE HALLOWAY  PLAN': 'PLANO DEL HALLOWAY',
+    'Welcome to the booth.': 'Esta es tu cabina.', 'The power runs off the': 'La energía viene de la', 'old house battery and': 'vieja batería del teatro', 'it won\u2019t last if you\u2019re': 'y no dura si la gastas',
+    'careless. Hold a light': 'sin cuidado. Mantén una', 'to check a doorway.': 'luz para ver cada puerta.',
+    'BATTERY': 'BATERÍA', 'HOUSE SUPPLY': 'RED DEL TEATRO', 'LEFT SHUTTER': 'PERSIANA IZQ.', 'RIGHT SHUTTER': 'PERSIANA DER.', 'VENT': 'REJILLA', 'HOUSE BATTERY': 'BATERÍA', 'NO SMOKING': 'NO FUMAR',
+    'REEL 1': 'ROLLO 1', 'REEL 2': 'ROLLO 2', 'REEL 5': 'ROLLO 5', 'SPARE': 'REPUESTO', 'DO NOT RUN': 'NO PROYECTAR',
+    'WEST HALL': 'PASILLO OESTE', 'ADMIT ONE': 'ENTRADA', 'TICKETS': 'ENTRADAS'
   });
 })();

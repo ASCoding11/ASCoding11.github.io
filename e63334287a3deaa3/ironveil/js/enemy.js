@@ -49,7 +49,7 @@
     losHold: 0.35,                                          // seconds one glimpse of you keeps him on you in a fight (no gun raised and lowered at a corner)
     reacquire: 0.15,                                        // seconds, after losing you for longer, before his first shot once his aim is back on you
     tokens: 3,                                              // how many may be shooting at once (machine-gunners are not counted); the Difficulty setting's MO.diffTokens takes its place: 2, 2 and 3
-    mate: { range: 45, share: 0.4, near: 0.5, again: [3, 3] },      // the squad (squad.js) as targets in a fight: how far he sees one of ours (metres); the share of his men who pick one of ours over you while both are in sight; one of ours nearer than this share of your distance is shot at first; seconds before he chooses again (at least, plus up to)
+    mate: { range: 45, share: 0.4, near: 0.5, again: [3, 3], stop: [4, 3], go: [5, 3] },      // the squad (squad.js) as targets in a fight: how far he sees one of ours (metres); the share of his men who pick one of ours over you while both are in sight; one of ours nearer than this share of your distance is shot at first; seconds before he chooses again (at least, plus up to); on his way to you he stops for one of ours for so long, and then goes on for so long before he stops for another (the same)
     hunt: { notice: 20, range: 75, react: [0.6, 0.6] },     // a soldier sent after someone else (a `focus`, such as mission 5's courier): he notices you only this close (metres), sees his man this far, and takes this long (at least, plus up to) before his first shot each time he sees him again
     fall: { push: 12, base: 6, perDmg: 0.19, melee: 15, blast: [2.5, 5.5] },      // how hard the killing hit shoves the body (js/ragdoll.js, which reads 6 as a light round and 22 as a rifle round): a hit that says nothing more; a bullet: base + its damage * perDmg; a rifle butt; a blast: at its edge, plus up to this much more at its middle (metres a second)
     flinch: { k: 1, aim: 0.4, wild: 0.45, acc: 0.35, step: 0.6 },      // a hit that does not kill: how hard it moves him (1 as tuned), his aim knocked down to this (0 to 1, 0.8 to fire), for this many seconds his rounds go wild, at this much of his chance to hit; how fast it shoves him a step (metres a second, for a Thompson round)
@@ -314,6 +314,7 @@
          turns, looks and fights, but never walks. focus: someone else he is sent to kill (an object with x, y, z, ay (where to
          aim), live, hit(by, weapon) and shotAt(by), and optionally from(soldier): false where he may not shoot at it from): while it
          lives he hunts it, not you, unless you come close or hurt him. */
+      this.goT = 0; this.stopT = T.mate.stop[0] + Math.random() * T.mate.stop[1];      // (until goT he does not stop for one of ours either: he has done that for long enough)
       this.onto = 0;      // (until then he does not stop for one of ours: he is coming round something to get at you, mission 3)
       this.mk = null; this.mkT = 0; this.mkPick = false;      // one of ours he may shoot at instead of you (see the top of this file)
       this.perch = o.perch; this.focus = o.focus || null; this.fLos = false; this.hunting = false; if (o.perch !== undefined) this.nade = 0;
@@ -483,8 +484,9 @@
       if (MO.nerve) { JO.aim = wantAim; JO.run = run; JO.face = face; JO.crouch = this.wantCrouch; if (MO.nerve.tick(this, dt, JO)) { wantAim = JO.aim; run = JO.run; face = JO.face; this.wantCrouch = JO.crouch; this.wantDuck = JO.duck; } }
       // --- one of ours to shoot at instead of you (his mark): he stands, turns to him and aims
       let mk = this.mk, md = 0;
-      if (mk && mk.alive && this.state === 'combat' && !(this.onto > MO.time && !this.los) && !this.wantDuck && !(this.downT >= 0 && this.downT <= 1.1)) { md = Math.hypot(mk.x - this.x, mk.z - this.z); if (this.los && P.alive && !this.mkPick && md >= d * T.mate.near) mk = null; } else mk = null;
+      if (mk && mk.alive && this.state === 'combat' && !((this.onto > MO.time || this.goT > MO.time) && !this.los) && !this.wantDuck && !(this.downT >= 0 && this.downT <= 1.1)) { md = Math.hypot(mk.x - this.x, mk.z - this.z); if (this.los && P.alive && !this.mkPick && md >= d * T.mate.near) mk = null; } else mk = null;
       const stand = !!mk && !this.los && !this.climb;       // (he was on his way to where he last saw you: he stops to fire, and keeps his route for afterwards; a man sent up a stair to you keeps going)
+      if (stand && this.path && (this.stopT -= dt) <= 0) { this.stopT = T.mate.stop[0] + Math.random() * T.mate.stop[1]; this.goT = MO.time + T.mate.go[0] + Math.random() * T.mate.go[1]; }      // (until 25 December 2026 he stood there for as long as he saw him: on The Crossroads two of them shot at each other for a minute and a half while you waited)
       if (mk) { wantAim = true; face = Math.atan2(mk.x - this.x, mk.z - this.z); }
       const halt = !!MO.tells && MO.tells.hold(this); if (halt) wantAim = false;      // (he starts at the sight of you, or stands and points: tells.js)
       // --- his magazine is empty: he reloads, on one knee if he is not on his way somewhere (drill.js)

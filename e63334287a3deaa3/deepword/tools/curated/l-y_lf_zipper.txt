@@ -73,3 +73,8 @@ happi coat
 straitjacket
 surgical gown
 surgeons gown
+
+[add]
+Zip-up cardigan|cardigan
+Duffel bag|holdall
+Couch cushion|sofa cushion

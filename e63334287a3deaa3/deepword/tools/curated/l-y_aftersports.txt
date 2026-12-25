@@ -35,6 +35,11 @@ pizza
 nuts
 body armor
 --- 30
+cookies
+Cheese
+Energy drink
+Fruit
+Energy bar
 
 [gem]
 pickle juice
@@ -233,7 +238,7 @@ Swiss Rolls
 Honey Buns
 Cosmic Brownies
 Brownies
-Rice Krispies bar
+Rice Krispies bar|rice krispie treats|rice crispy treats
 Special K bar
 Fiber One bar
 Quest bar
@@ -317,7 +322,7 @@ Raisinets
 Yogurt-covered raisins
 Chocolate-covered raisins
 Yogurt pretzels
-Orange wedges
+Orange wedges|orange segments
 Oranges
 Lemon wedges
 Lime wedges
@@ -401,6 +406,20 @@ Hint water
 Sparkling ice
 Spindrift
 Bai
+Energy bar
+Cheese
+Squash|orange squash|fruit squash
+Energy drink
+Jaffa cakes|jaffa cake
+Flapjack|flapjacks
+Bovril
+Pie|meat pie
+Tea|cup of tea
+Malt loaf
+Fruit
+popsicle|ice lolly|ice pop|freeze pop
+chips|crisps
+cookies|biscuits
 
 [drop]
 peanut butter stew

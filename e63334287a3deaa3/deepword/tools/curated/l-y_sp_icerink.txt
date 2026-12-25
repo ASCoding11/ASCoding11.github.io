@@ -103,7 +103,7 @@ gate|bench door
 zamboni door|zamboni gate
 zamboni driver|zamboni operator
 ice technician|rink attendant
-rink guard|skate guard staff
+rink guard|skate guard staff|ice marshal|marshal|ice steward
 skate monitor
 rink manager
 assistant coach
@@ -992,3 +992,12 @@ locker room interview
 media
 newspaper
 sports writer
+First aider
+skate guards|blade guards
+rental counter|skate hire
+hot chocolate|hot choc
+penguin helper|skating penguin
+snack bar|cafe|tuck shop
+penguin helper|skate aid
+hats|woolly hat
+lights|disco lights

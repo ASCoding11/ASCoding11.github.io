@@ -184,7 +184,7 @@ Sunflowers
 Stake
 Sapling
 Young tree
-Plant to a stake
+Plant to a stake|plants
 Grapevine
 Herbs
 Herb bundle
@@ -1620,3 +1620,6 @@ Baby shower gifts
 Gift wrapping
 Bow on top of a gift
 Head tie|headtie
+Conker on a string|conker
+Shoes|bootlaces
+Bag|rubbish bag

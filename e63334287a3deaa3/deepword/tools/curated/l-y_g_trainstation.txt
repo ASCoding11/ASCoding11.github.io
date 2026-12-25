@@ -45,3 +45,11 @@ Llanfairpwll
 Goathland
 Kanazawa Station
 Berlin Hauptbahnhof
+
+[add]
+Liverpool Lime Street railway station|Lime Street
+Glenfinnan station|Glenfinnan
+Carnforth station|Carnforth
+Ribblehead station|Ribblehead
+Chhatrapati Shivaji Terminus|Chhatrapati Shivaji
+Clapham Junction|Clapham

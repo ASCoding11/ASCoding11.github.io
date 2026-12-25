@@ -35,6 +35,8 @@ Woodfield Mall
 NorthPark Center
 Houston Galleria
 --- 30
+Lakeside
+Brent Cross
 
 [gem]
 Galleria Vittorio Emanuele II
@@ -45,3 +47,29 @@ Trafford Centre
 Bluewater
 Siam Paragon
 SM Mall of Asia
+
+[add]
+Lakeside
+Manchester Arndale|Arndale
+Westfield Stratford City|Westfield Stratford
+Merry Hill
+Cribbs Causeway|The Mall Cribbs Causeway
+Brent Cross
+Silverburn
+Victoria Centre
+Chadstone
+Touchwood
+White Rose|White Rose Centre
+The Oracle|Oracle
+Cabot Circus
+Princesshay
+Drake Circus
+Kingsgate
+Victoria Square
+Buchanan Galleries
+St Enoch Centre|St Enoch
+Bicester Village
+Gunwharf Quays
+intu Eldon Square|Eldon Square
+Meadowhall Centre|Meadowhall
+Highcross Leicester|Highcross

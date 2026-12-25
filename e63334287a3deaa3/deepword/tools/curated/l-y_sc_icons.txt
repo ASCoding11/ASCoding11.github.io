@@ -83,7 +83,7 @@ parking
 restaurant fork and knife
 coffee cup
 shopping bag
-shopping basket
+shopping basket|basket
 receipt
 credit card
 wallet
@@ -416,7 +416,7 @@ history
 clock with arrow
 recent
 pending
-loading spinner
+loading spinner|loading wheel
 spinning wheel|spinning wheel of death|beach ball
 progress bar
 loading bar
@@ -782,3 +782,4 @@ floppy disk
 autosave
 checkpoint
 respawn
+trash can|bin|bin icon

@@ -7,6 +7,21 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Sloped: the best-run flag speaks Spanish": "Sloped: la bandera de tu mejor carrera, en español",
+    "Sloped": "Sloped",
+    "Playing in Spanish? The flag that marks your best run on the track now reads RÉCORD instead of BEST.": "¿Juegas en español? La bandera que marca tu mejor carrera en la pista ahora dice RÉCORD en vez de BEST.",
+    "Every sign in Spanish": "Todos los letreros en español",
+    "Flood Crew": "Flood Crew",
+    "Play Flood Crew in Spanish and the signs on every job are in Spanish too, from the stop tap to the names over the shops.": "Juega Flood Crew en español y los letreros de cada trabajo también están en español, desde la llave de paso hasta los nombres de las tiendas.",
+    "When a pipe bursts, the message now names it in Spanish.": "Cuando se rompe un caño, el mensaje ahora dice cuál en español.",
+    "The Halloway speaks Spanish": "El Halloway habla español",
+    "The posters, signs, notes and labels in the booth are now in Spanish when you play in Spanish": "Los carteles, letreros, notas y etiquetas de la cabina ahora salen en español cuando juegas en español",
+    "Marsh’s first-night note on the desk can be read in Spanish too": "La nota de Marsh sobre el escritorio también se puede leer en español",
+    "Deepword: 840 more everyday answers count": "Deepword: ya cuentan 840 respuestas normales más",
+    "Deepword": "Deepword",
+    "We typed 20,000 normal guesses into 340 of the biggest questions, then added the fair ones they refused.": "Escribimos 20 000 respuestas normales en 340 de las preguntas más grandes y añadimos las justas que rechazaban.",
+    "New ones include The Shawshank Redemption for a 1990s movie, Baked beans in the microwave and Blackpool for a vacation.": "Entre las nuevas están The Shawshank Redemption como película de los 90, Baked beans en el microondas y Blackpool para irse de vacaciones.",
+    "More British words count too, like wellies, a boot on a car and washing up liquid.": "También cuentan más palabras británicas, como wellies, el boot de un coche y washing up liquid.",
     "Battle Royale: ramp rushes cost half the scrap": "Battle Royale: subir con rampas cuesta la mitad de chatarra",
     "Battle Royale": "Battle Royale",
     "Run up your own ramps and each level now costs one ramp. Before, the game slipped in a second one you didn't need.": "Sube corriendo por tus propias rampas y cada nivel cuesta una sola. Antes el juego colaba una segunda que no necesitabas.",

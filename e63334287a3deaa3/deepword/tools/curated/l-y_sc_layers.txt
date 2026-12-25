@@ -35,6 +35,7 @@ winter clothes
 brownies
 rainbow
 --- 30
+Victoria sponge
 
 [gem]
 baklava
@@ -473,7 +474,7 @@ Bandage
 Plaster cast
 Sling
 Splint
-Diaper
+Diaper|nappy
 Face mask
 N95 mask
 Surgical gown
@@ -526,3 +527,9 @@ Bombe
 Ice cream log
 Arctic roll
 Swiss roll cake
+Sediment
+Victoria sponge|Victoria sandwich
+Liquorice allsorts|licorice allsorts
+clothes|clothing|outfit
+Russian nesting doll|Russian dolls|Russian doll|nesting dolls
+insulation|loft insulation

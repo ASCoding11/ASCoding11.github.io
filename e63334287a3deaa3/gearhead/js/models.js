@@ -705,23 +705,49 @@
   }
   // [out from the middle, height, size, shade]: a dark ring underneath, a middle, a bright cap. Inside the ball W.leaves() keeps the camera out of.
   var ROUND = [[0, 3.15, 1.2, 1], [0.95, 2.62, 0.74, 0], [0.95, 2.72, 0.7, 0], [0.95, 2.6, 0.76, 0], [0.95, 2.7, 0.7, 0], [0.95, 2.64, 0.72, 0], [0.88, 3.45, 0.74, 1], [0.86, 3.6, 0.7, 2], [0.88, 3.42, 0.76, 1], [0.84, 3.62, 0.68, 2], [0.18, 4.05, 0.78, 2]], roundTop;
-  // the round top as three shapes, one for each shade, made once. Faces buried inside a neighbouring clump are left out: nobody can see them, and they are a quarter of the triangles (653 left of 880).
-  function roundCrown() {
-    if (roundTop) return roundTop;
-    var P = leafBall().attributes.position, at = ROUND.map(function (q, k) { var a = k < 6 ? k * 1.257 : k * 1.571 + 0.5; return new THREE.Vector3(Math.cos(a) * q[0], q[1], Math.sin(a) * q[0]); }), out = [[], [], []], e = new THREE.Euler(), v = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()], n = new THREE.Vector3();
-    ROUND.forEach(function (q, k) {
+  // Clumps of leaves ([x, y, z, size, shade]) as three shapes, one for each shade. Faces buried inside a neighbouring clump or in the ground are left out: nobody can see them.
+  function clumps(list) {
+    var P = leafBall().attributes.position, at = list.map(function (q) { return new THREE.Vector3(q[0], q[1], q[2]); }), out = [[], [], []], e = new THREE.Euler(), v = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()], n = new THREE.Vector3();
+    list.forEach(function (q, k) {
       e.set(k * 1.3, k * 2.1, k * 0.7);
       for (var i = 0; i < P.count; i += 3) {
-        v.forEach(function (p, c) { p.fromBufferAttribute(P, i + c).applyEuler(e).multiplyScalar(q[2]).add(at[k]); });
-        if (at.some(function (o, j) { return j !== k && v.every(function (p) { return p.distanceTo(o) < ROUND[j][2] * 0.86; }); })) continue;
-        v.forEach(function (p) { n.copy(p).sub(at[k]).normalize(); out[q[3]].push([p.x, p.y, p.z, n.x, n.y, n.z]); });
+        v.forEach(function (p, c) { p.fromBufferAttribute(P, i + c).applyEuler(e).multiplyScalar(q[3]).add(at[k]); });
+        if (v.every(function (p) { return p.y < 0; }) || at.some(function (o, j) { return j !== k && v.every(function (p) { return p.distanceTo(o) < list[j][3] * 0.86; }); })) continue;
+        v.forEach(function (p) { n.copy(p).sub(at[k]).normalize(); out[q[4]].push([p.x, p.y, p.z, n.x, n.y, n.z]); });
       }
     });
-    return roundTop = out.map(function (l) {
+    return shades(out);
+  }
+  // three lists of corners ([x, y, z, and the way it faces]) as three shapes
+  function shades(out) {
+    return out.map(function (l) {
       var g = new THREE.BufferGeometry(), p = [], m = []; l.forEach(function (r) { p.push(r[0], r[1], r[2]); m.push(r[3], r[4], r[5]); });
       g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(m, 3)); return g;
     });
   }
+  // the round top, made once (653 triangles left of 880)
+  function roundCrown() {
+    return roundTop = roundTop || clumps(ROUND.map(function (q, k) { var a = k < 6 ? k * 1.257 : k * 1.571 + 0.5; return [Math.cos(a) * q[0], q[1], Math.sin(a) * q[0], q[2], q[3]]; }));
+  }
+  function leafy(shapes, s, turn) { var g = new THREE.Group(); shapes.forEach(function (geo, k) { var m = mesh(geo, std(LEAF3[0][k], 0.85), 0, 0, 0); m.scale.setScalar(s || 1); m.rotation.y = turn || 0; g.add(m); }); return g; }
+  // a small bush, about a metre across and 0.7 high: a dark skirt of leaves and a bright top, like the trees
+  var bushTop;
+  M.bush = function (s, turn) { return leafy(bushTop = bushTop || clumps([[0.26, 0.2, 0.05, 0.27, 0], [-0.13, 0.19, 0.24, 0.26, 0], [-0.15, 0.21, -0.22, 0.27, 0], [0.02, 0.36, 0, 0.3, 1], [0.05, 0.52, 0.03, 0.19, 2]]), s, turn); };
+  // a clipped hedge w by d and h high, its middle at 0: a long body with soft shoulders and a leafy, uneven skin. `step` is how far apart its rings of points stand.
+  M.hedge = function (w, d, h, step) {
+    var turned = d > w, L = turned ? d : w, D = turned ? w : d, n = Math.max(2, Math.round(L / (step || 0.42))), out = [[], [], []];
+    var ring = [[-1.02, 0], [-1, 0.5], [-0.9, 0.86], [-0.5, 1], [0.04, 1.03], [0.5, 1], [0.9, 0.86], [1, 0.5], [1.02, 0]], rings = [], a = new THREE.Vector3(), b = new THREE.Vector3();
+    function off(i, k, q) { var r = Math.sin(i * 12.9 + k * 78.2 + q * 37.7 + L * 3.1) * 43758.5; return r - Math.floor(r) - 0.5; }
+    for (var i = 0; i <= n; i++) rings.push(ring.map(function (p, k) {
+      var end = i === 0 || i === n, x = (i / n - 0.5) * L + (end ? 0 : off(i, k, 1) * L / n * 0.4), z = p[0] * D / 2 * (end ? 0.82 : 1) + (k % 8 ? off(i, k, 2) * 0.16 : 0), y = k % 8 ? p[1] * h * (end ? 0.9 : 1) + off(i, k, 3) * 0.13 : -0.08;
+      return turned ? new THREE.Vector3(z, y, -x) : new THREE.Vector3(x, y, z);
+    }));
+    function face(p, q, r) { a.copy(q).sub(p); b.copy(r).sub(p); a.cross(b).normalize(); var m = (p.y + q.y + r.y) / 3 / h + off(p.x * 3, q.z * 5, r.x) * 0.5, s = a.y > 0.5 && m > 0.85 ? 2 : m > 0.3 ? 1 : 0;   // darker low down, brighter on top, and dappled
+      [p, q, r].forEach(function (v) { out[s].push([v.x, v.y, v.z, a.x, a.y, a.z]); }); }
+    for (i = 0; i < n; i++) for (var k = 0; k < 8; k++) { var A = rings[i][k], B = rings[i][k + 1], C = rings[i + 1][k + 1], E = rings[i + 1][k]; face(A, B, C); face(A, C, E); }
+    [rings[0], rings[n]].forEach(function (r, last) { for (var k = 1; k < 8; k++) if (last) face(r[0], r[k], r[k + 1]); else face(r[0], r[k + 1], r[k]); });
+    return leafy(shades(out));
+  };
   M.tree = function (s, kind) {
     var g = new THREE.Group(), c = LEAF3[kind || 0].map(function (h) { return std(h, 0.85); }), turn = (treeN++ * 2.4) % 6.283, i, m; s = s || 1;
     g.add(mesh(cyl(0.18 * s, 0.26 * s, 2.2 * s, 7), std(0xa0623a, 0.9), 0, 1.1 * s, 0));

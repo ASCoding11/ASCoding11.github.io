@@ -153,8 +153,6 @@ vanillin
 phenolphthalein
 tyrian purple
 
-[deep]
-
 [add]
 # ---- formulas and everyday names for answers the list has
 water|h20|hoh|dhmo|ice|steam|water vapor|water vapour
@@ -451,7 +449,7 @@ Gluten
 Casein
 Albumin|albumen
 Lecithin
-Sodium benzoate
+Sodium benzoate|benzoate
 Sodium nitrite|nano2
 Carrageenan
 Xanthan gum
@@ -1710,7 +1708,7 @@ Magnesium chlorate
 Magnesium nitrite
 Magnesium citrate
 Magnesium silicate
-Magnesium stearate
+Magnesium stearate|stearate
 Magnesium gluconate
 Magnesium lactate
 Magnesium bicarbonate
@@ -1959,6 +1957,14 @@ Ruthenium tetroxide
 Dinitrogen monoxide
 Iodine monochloride
 Iodine pentoxide
+Iodide
+Bromide
+Acetate
+Sulfide|sulphide
+Nitride
+Permanganate
+magnesium sulfate|magnesium sulphate
+rosaniline hydrochloride|hydrochloride
 
 [drop]
 # Spellings that pointed at the wrong chemical: glucose is not table sugar, sulfurous acid is not sulfuric acid,

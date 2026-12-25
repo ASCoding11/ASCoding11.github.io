@@ -29,6 +29,7 @@ zinc oxide
 carbonate
 calcium phosphate
 titanium dioxide
+Sulfide
 
 [gem]
 magnesium sulfate

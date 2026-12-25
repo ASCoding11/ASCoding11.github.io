@@ -35,6 +35,9 @@ hummus
 falafel
 stir fry
 --- 30
+Beans on toast
+Nut roast
+Cauliflower cheese
 
 [gem]
 ratatouille
@@ -117,3 +120,18 @@ sooth
 tartiflette
 tofu curtain
 tripe salad
+
+[add]
+Beans on toast
+Cauliflower cheese
+Egg and chips
+Bubble and squeak
+Cheese and onion pie
+Nut roast
+Welsh rarebit
+Yorkshire pudding
+Veggie sausages|veggie sausage|vegetarian sausages
+dal|dhal
+vegetarian chili|bean chilli
+grilled cheese|cheese on toast
+vegetable lasagna|Vegetable lasagne|veggie lasagne

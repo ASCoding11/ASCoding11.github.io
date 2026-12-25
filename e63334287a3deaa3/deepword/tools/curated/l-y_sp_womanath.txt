@@ -35,6 +35,8 @@ Ilona Maher
 Jordan Chiles
 Bethany Hamilton
 --- 30
+Kelly Holmes
+Paula Radcliffe
 
 [gem]
 Babe Didrikson Zaharias
@@ -45,3 +47,17 @@ Jackie Joyner-Kersee
 Annika Sorenstam
 Gertrude Ederle
 Florence Chadwick
+
+[add]
+Kelly Holmes|Dame Kelly Holmes
+Paula Radcliffe
+Ellen MacArthur
+Sarah Storey
+Tanni Grey-Thompson
+Tessa Sanderson
+Fatima Whitbread
+Zola Budd
+Babe Didrikson Zaharias|Babe Didrikson
+Ellie Simmonds
+Hannah Cockroft
+Lizzy Yarnold

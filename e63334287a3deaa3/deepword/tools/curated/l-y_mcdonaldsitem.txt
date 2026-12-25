@@ -35,6 +35,7 @@ hotcakes
 chili
 baked potato
 --- 30
+hot tea
 
 [gem]
 junior bacon cheeseburger
@@ -311,7 +312,7 @@ impossible king
 whopper melt
 big fish
 ch'king
-chicken royale
+chicken royale|bk chicken royale
 royal crispy wrap
 chicken jr
 spicy chicken jr
@@ -640,7 +641,7 @@ unsweetened iced tea
 peach tea
 raspberry tea
 green tea
-hot tea
+hot tea|Tea|cup of tea
 decaf coffee
 premium roast coffee
 iced french vanilla coffee
@@ -706,7 +707,7 @@ grilled onions
 slivered onions
 whopper bites
 bk stackers
-bk veggie burger
+bk veggie burger|Veggie burger|vegan burger
 veggie whopper
 plant based whopper
 bk breakfast muffin sandwich
@@ -731,3 +732,6 @@ king fries
 large onion rings
 two cheeseburger meal
 double cheeseburger meal
+Chilli cheese bites|chili cheese bites|cheese bites
+ice cream|cone
+snack wrap|wrap

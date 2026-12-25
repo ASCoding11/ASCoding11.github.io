@@ -35,6 +35,10 @@ Grand Canyon
 Lake
 Bora Bora
 --- 30
+Blackpool
+Butlin's
+Caravan park
+Countryside
 
 [lure]
 Costa Rica
@@ -1197,3 +1201,13 @@ Jerusalem
 Tel Aviv
 Cruise ship
 Campsite
+Blackpool
+Butlin's|butlins
+Center Parcs|centre parcs
+Caravan park|caravan
+Skegness
+Brighton
+Bournemouth
+Yorkshire
+Countryside
+Beach|Seaside|the seaside
