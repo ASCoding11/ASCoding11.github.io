@@ -33,6 +33,7 @@ CG.ringMat = null;
 
 // ---------- a level ----------
 CG.level = function (S, B) {
+  S.B = B; // the skaters fall against the real level
   if (S.world) { S.scene.remove(S.world); S.world.traverse((o) => { if (o.geometry && !o.geometry.keep) o.geometry.dispose(); }); }
   const K = INKS[B.id], G = S.world = new T.Group(), tint = TINT[B.id] || {}; S.K = K; S.scene.add(G); S.dir.set(...K.dir).normalize(); S.scene.fog = new T.Fog(K.fog, K.near, K.far); S.scene.background = new T.Color(K.fog);
   U.shade.value.set(K.shade).lerp(new T.Color('#ffffff'), 0.14); U.sun.value.set(K.sun).multiplyScalar(1.06); U.dots.value = B.indoor ? 0.15 : 1; // dots on every ramp side were too busy indoors
