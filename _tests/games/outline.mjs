@@ -1,6 +1,6 @@
 // Outline: name the country from its shape
 import { six, say, FAR } from './_six.mjs';
-import { fourInARow, mode } from './_daily.mjs';
+import { fourInARow, mode, nightBreaks, ownBreaks } from './_daily.mjs';
 // how much of the picture the shape fills, and how much of it differs from the last time this looked
 const look = t => t.eval(() => { const c = document.querySelector('#shape'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data, now = [], old = window.__shape || []; for (let i = 3; i < d.length; i += 4) now.push(d[i] > 200); window.__shape = now; return [now.filter(x => x).length / now.length, now.filter((x, i) => x !== old[i]).length / now.length]; });
 const answer = t => t.eval(() => Geo.byId[__ol.st.answer].name), wrong = async t => { const a = await answer(t); return FAR.filter(n => n !== a); };
@@ -37,6 +37,8 @@ export default six('outline', {
     } },
   },
   breaks: [
+    ...nightBreaks('../geo-data/geo.js'),
+    ...ownBreaks('G.Daily.due(st.day, st.done, ', 'st.t0', 'G.Daily.put(SLUG, ', '../geo-data/six.js'),
     { name: 'the shape is always France', find: 'G.drawShape(c, st.answer,', put: "G.drawShape(c, 'fr',", test: SHAPE },
     { name: 'the arrow points away from the answer', file: '../geo-data/six.js', find: 'd = G.km(id, st.answer), b = G.bearing(id, st.answer)', put: 'd = G.km(id, st.answer), b = G.bearing(st.answer, id)', test: ARROW },
     { name: 'east and west are swapped', file: '../geo-data/geo.js', find: '(b.lon - a.lon) * D2R;', put: '(a.lon - b.lon) * D2R;', test: ARROW },

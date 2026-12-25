@@ -78,7 +78,7 @@ export default {
     { name: 'Shuffle is forgotten', find: 'K.shuffle(S.order);save()', put: 'K.shuffle(S.order)', test: PICKS },
     { name: 'an unlimited puzzle half done is thrown away', find: 'S=sv&&!sv.done&&PZ[sv.i]?sv:newState', put: 'S=newState', test: FREE },
     { name: 'a loss in unlimited keeps the streak', find: 'else K.unlimited(S.win)', put: 'else K.unlimited(true)', test: FREE },
-    { name: 'a day missed keeps the streak', file: KIT, find: 'if (o.streak && o.last !== t && o.last !== y)', put: 'if (false)', test: LAPSED },
+    { name: 'a day missed keeps the streak', file: KIT, find: 'o.last === addDays(t, 1) ? o.streak : 0', put: 'true ? o.streak : 0', test: LAPSED },
     { name: 'the best streak goes with the streak', file: KIT, find: 'o.maxStreak = Math.max(o.maxStreak, o.streak);', put: 'o.maxStreak = o.streak;', test: LAPSED },
     { name: 'the puzzle of the day is not kept', find: "K.store.set(mode==='daily'?dayKeyS():SLUG+':unlcur',S)", put: '' },
     { name: 'unlimited counts for the day', find: "if(mode==='daily'){K.finish", put: 'if(true){K.finish' },
