@@ -3,11 +3,11 @@
   "title": "Docket always shows the due date",
   "items": [
     "A long class name no longer hides an assignment's due date, or pushes the page wider than your phone.",
-    "Prompted wraps a long link in a school's notes, so you can read all of it."
+    "Prompted wraps a long link in a school's notes, and Canvas Wrapped a long course name, so you can read all of it."
   ],
   "es": {
     "Docket always shows the due date": "Docket siempre muestra la fecha de entrega",
     "A long class name no longer hides an assignment's due date, or pushes the page wider than your phone.": "El nombre largo de una clase ya no oculta la fecha de entrega de una tarea ni hace que la página sea más ancha que tu móvil.",
-    "Prompted wraps a long link in a school's notes, so you can read all of it.": "Prompted divide en varias líneas un enlace largo en las notas de una universidad, para que puedas leerlo entero."
+    "Prompted wraps a long link in a school's notes, and Canvas Wrapped a long course name, so you can read all of it.": "Prompted divide en varias líneas un enlace largo en las notas de una universidad, y Canvas Wrapped el nombre largo de un curso, para que puedas leerlo entero."
   }
 }
