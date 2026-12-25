@@ -87,7 +87,7 @@ fixed the run says so, and the line comes out.
   runs the site's real code, not a copy. If the code it looks for is renamed, the test says so: point it at the new name.
 - `_tests/boards-copy.test.js`: the Leaderboards reuse a download for five minutes on every page, with the player's own scores always fresh.
 - `_tests/boards.test.js`: the shared lists (leaderboards, Aisles, schools, Hot right now, Fastest climbing, and the boards in Shell
-  Crackers, Quizstream and Rampline) skip a record they can't read and still show everyone else, and the leaderboards
+  Crackers and Rampline) skip a record they can't read and still show everyone else, and the leaderboards
   keep everyone when thousands play.
 - `_tests/saved-numbers.test.js`: Putterby, Starhop and the football puzzles show a saved number as a number, or 0 if it isn't one.
 - `_tests/online-list.test.js`: the Online list's check-ins stay seldom, and every page that counts who is online waits longer than one takes.
@@ -109,4 +109,4 @@ fixed the run says so, and the line comes out.
   damaged storage, shared computers, guests signing in. `_tests/devices.js` is the pretend devices, clock and account.
 - `_tests/online-input.test.js`: what another player's page can send into a room is turned into plain numbers and short text first.
 - `_tests/elo.test.js`: what a rating counts and what it refuses to count.
-- `_tests/keepsave.test.js`: an old tab of a game never saves over a newer one, Quizstream keeps what was typed, and Dark Splash gives packed items back (see [keepsave.js](keepsave.md)).
+- `_tests/keepsave.test.js`: an old tab of a game never saves over a newer one, and Dark Splash gives packed items back (see [keepsave.js](keepsave.md)).

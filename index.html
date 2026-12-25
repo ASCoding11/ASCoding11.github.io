@@ -498,16 +498,17 @@ body:not(:has(.hero)) .hm-film{display:none}
         <p><span class="in-browser"><b>For offline access, install the app.</b> Everything you've opened keeps working without internet.</span><span class="in-app"><b>You're in the app.</b> Everything you've opened keeps working without internet.</span></p>
       </div>
     </div>
-    <!-- Six games to start with: a click plays the game right here (the last script), and the link itself is its page in
-         play/, for search engines, new tabs and browsers without scripts. -->
+    <!-- Six games to start with: the most played game of each of the four most played types (the Back Room's order),
+         then the two newest games that one person can play straight away. A click plays the game right here (the last
+         script), and the link itself is its page in play/, for search engines, new tabs and browsers without scripts. -->
     <nav class="hero-play" aria-label="Games to try">
       <div class="hp-row">
         <a href="/play/slipstream/" data-play="slipstream"><img src="/play/img/slipstream.jpg" width="560" height="350" alt="" fetchpriority="low"><span><b>Slipstream</b><i>Racing</i></span></a>
         <a href="/play/shell-crackers/" data-play="shell-crackers"><img src="/play/img/shell-crackers.jpg" width="560" height="350" alt="" fetchpriority="low"><span><b>Shell Crackers</b><i>Shooter</i></span></a>
-        <a href="/play/bunkfall/" data-play="bunkfall"><img src="/play/img/bunkfall.jpg" width="560" height="350" alt="" fetchpriority="low"><span><b>Bed Battles</b><i>Fighting</i></span></a>
-        <a href="/play/kerfuffle/" data-play="kerfuffle"><img src="/play/img/kerfuffle.jpg" width="560" height="350" alt="" fetchpriority="low"><span><b>Smash Dudes</b><i>Fighting</i></span></a>
-        <a href="/play/blitzline/" data-play="blitzline"><img src="/play/img/blitzline.jpg" width="560" height="350" alt="" fetchpriority="low"><span><b>Blitzline</b><i>Sports</i></span></a>
+        <a href="/play/updraft/" data-play="updraft"><img src="/play/img/updraft.jpg" width="560" height="350" alt="" fetchpriority="low"><span><b>Updraft</b><i>Obby</i></span></a>
+        <a href="/play/chromaflage/" data-play="chromaflage"><img src="/play/img/chromaflage.jpg" width="560" height="350" alt="" fetchpriority="low"><span><b>Chromaflage</b><i>Party</i></span></a>
         <a href="/play/long-hunt/" data-play="longhunt"><img src="/play/img/long-hunt.jpg" width="560" height="350" alt="" fetchpriority="low"><span><b>Long Hunt</b><i>Shooter</i></span></a>
+        <a href="/play/blitzline/" data-play="blitzline"><img src="/play/img/blitzline.jpg" width="560" height="350" alt="" fetchpriority="low"><span><b>Blitzline</b><i>Sports</i></span></a>
       </div>
     </nav>
     <!-- The wind tunnel: real airflow worked out by the script at the bottom, shown as smoke lines on the canvas. The
@@ -1521,7 +1522,7 @@ body:not(:has(.hero)) .hm-film{display:none}
   var f=document.querySelector('footer'),c=f&&f.querySelector('span');if(!c)return;
   var t=[],box=null,miss=0,shown=false,ov=null,base='',room='';
   // An invite link (home page + #room) opens its game straight away (openInvite below), and the address is tidied right away.
-  // Backrooms 1v1 rooms start with br-, Shell Crackers rooms with sc-, Trivium contests with tv-, Hail Mary rooms with hm-, Coil rooms with cl-, Slipstream rooms with ss-, Boostball rooms with bb-, Quarry worlds with qy-, Kartwheel rooms with kw-, Showdown tables with sd-, Chromaflage rooms with cf-, Spire rooms with tw-, Updraft rooms with up-, Odd One Out rooms with ph-, Tumble Trials rooms with ko-, Deepword rooms with dw-, Turbo Trail races with sr-, Escapade rooms with er-, Puffer Party rooms with pf-, Driftfall rooms with dz-, Lokop rooms with gd-, Quizstream class codes with qz-, Rimshot rooms with rs-, Patch Attack rooms with pa-; every other room code is a Rumble Karts room.
+  // Backrooms 1v1 rooms start with br-, Shell Crackers rooms with sc-, Trivium contests with tv-, Hail Mary rooms with hm-, Coil rooms with cl-, Slipstream rooms with ss-, Boostball rooms with bb-, Quarry worlds with qy-, Kartwheel rooms with kw-, Showdown tables with sd-, Chromaflage rooms with cf-, Spire rooms with tw-, Updraft rooms with up-, Odd One Out rooms with ph-, Tumble Trials rooms with ko-, Deepword rooms with dw-, Turbo Trail races with sr-, Escapade rooms with er-, Puffer Party rooms with pf-, Driftfall rooms with dz-, Lokop rooms with gd-, the deleted Quizstream's class codes with qz- (they open nothing), Rimshot rooms with rs-, Patch Attack rooms with pa-; every other room code is a Rumble Karts room.
   // Party invites start with pt-: they don't open a game, they join the party in the Back Room's Party panel (party.js).
   // A typed game address (ascoding11.com/slipstream, or /backroom) arrives from 404.html as #play=<word>; see below.
   var play=/^#play=([a-z0-9-]{1,40})$/.exec(location.hash);
