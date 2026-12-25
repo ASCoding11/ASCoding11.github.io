@@ -28,7 +28,8 @@ backpacks behind the pines, by the north fence), shown once one of its pads is t
 place they work (Sunny Meadow → Oak Forest → the workshop that turns planks into furniture worth 3× → Autumn Hills →
 Giant Redwoods → Frost Ridge → Ember Canyon). Each new wood sells for about 5× the last and the whole camp moves on
 to it (see Best wood first), so the old groves stop mattering until a Legacy starts a new camp, where they fly by. A
-chevron on the ground and the goal pill always show the next thing to do, starting with a 6-step tutorial. It uses
+chevron on the ground and the goal pill always show the next thing to do, starting with a 6-step tutorial (its "Collect
+your money" step is done whoever takes the money, Auto-Collect too: `bank()` in `js/core.js`). It uses
 three.js (the site's r187 build, `/lib/three/r187/three.min.js` with its r128 layer, toon materials, no tone mapping
 for bright colours), then `../autores.js`, `../tycoon.js`, `../wallet.js`, `../tycoon-shop.js` and
 `../tycoon-ads.js`. There is no Firebase and no rooms; `stats.js` (`data-game="heartwood"`) tracks play time, with

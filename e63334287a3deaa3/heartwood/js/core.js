@@ -579,6 +579,7 @@
     function bank(by) {
       if (offlineMode || !(S.counter > 0)) return 0;
       var v = S.counter; S.counter = 0; S.cash += v; S.stats.banked++;
+      if (S.tut === 4) S.tut = 5;                             // whoever takes it: Auto-Collect emptied the counter before you could, and 'Collect your money' stayed for good
       if (!offlineMode) ev.push({ e: 'bank', v: v, by: by });
       return v;
     }
@@ -831,7 +832,6 @@
           if (C.length) busy = true;
         } else if (z.kind === 'cash' && S.counter > 0) {
           busy = true; bank('you');
-          if (S.tut === 4) S.tut = 5;
         } else if (z.kind === 'house') {
           var li = core.house.pick(P.stack);
           if (li >= 0) busy = true;
