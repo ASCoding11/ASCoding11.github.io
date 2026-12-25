@@ -18,6 +18,9 @@ same in every game.
   `data-locker` is the button "Wear it" presses. The comment at the top of the file lists the rest.
 - **It also fetches `soundback.js`** (see [soundback.md](soundback.md)), because it is the one file every game loads. That has
   nothing to do with the shop and runs for everyone.
+- **And on touch screens it stops a double tap from zooming the page** (iPhone Safari; pinching still zooms) and a long
+  press on a button from picking up its words. It is one small `<style>` put first in the head with `:where()`, so any
+  `touch-action` or `user-select` a game sets itself wins.
 - **And it keeps sliders still while scrolling**, for the same reason: a thumb that lands on a slider and scrolls the page
   used to change the setting (Chrome moves the slider before it knows it's a scroll). On `pointercancel` the slider gets
   its value back and an `input` event, so the game hears about it.

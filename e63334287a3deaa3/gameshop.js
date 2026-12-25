@@ -227,6 +227,9 @@
   }
   // Not the shop's, but this is the one file every game loads: sound that comes back after leaving the app.
   var snd = document.createElement('script'); snd.src = BASE + 'soundback.js'; document.head.appendChild(snd);
+  // Also for every game, on touch screens: two quick taps no longer zoom the page in on an iPhone (pinching still does), and holding a
+  // button doesn't pick up its words. First in the head and :where(), so any rule a game has of its own wins.
+  var tap = document.createElement('style'); tap.textContent = '@media (pointer:coarse){:where(html){touch-action:manipulation}:where(button,[role=button]){-webkit-user-select:none;user-select:none}}'; document.head.prepend(tap);
   // Also for every game: a thumb that starts on a slider and scrolls the page moves the slider first, so sensitivity or volume
   // changed without the player knowing. When the browser takes the touch over to scroll, the slider goes back.
   var held = null, heldAt = '';
