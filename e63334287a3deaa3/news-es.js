@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Stackfall: calmer with reduced motion": "Stackfall: más calma con movimiento reducido",
+    "If your device is set to reduce motion, the board no longer shakes on hard drops.": "Si tu dispositivo está configurado para reducir el movimiento, el tablero ya no tiembla con las caídas rápidas.",
+    "Stackfall": "Stackfall",
     "Tower Defense: calmer with reduced motion": "Tower Defense: más calma con movimiento reducido",
     "If your device is set to reduce motion, the map no longer shakes, and the menu view stays still.": "Si tu dispositivo está configurado para reducir el movimiento, el mapa ya no tiembla y la vista del menú se queda quieta.",
     "Tower Defense": "Tower Defense",
