@@ -1509,10 +1509,30 @@ way to skip the bolt; a grenade waits until the bolt is home. G with no grenades
 of these presses were lost: a man in your face in the middle of a reload could not be hit for up to two seconds, and after a round of
 the M1903 for one.
 
+**A gun with nothing left for it (25 December 2026; test: the end of `tests/hands.js`).** Not in Warzone. The pull that clicks brings up
+the other gun, if that has any rounds, in it or in the bag (`W.update`, `js/weapon.js`), with keys as well as by thumb; an automatic
+gun does it with the trigger still held after its last round. With nothing in either it clicks and says "Out of ammunition. The fallen
+leave some." (every 3 s at most), and stays in your hands. Until then a gun run dry at a computer only clicked until you pressed Q, and
+with both empty nothing on the screen said why.
+
+**One swipe of the wheel, one gun (25 December 2026; test: `tests/wheel.js`).** Not in Warzone, where the wheel still swaps once every
+350 ms. A firm two-finger swipe on a trackpad glides on for a second or more after your fingers leave it, and that used to bring the
+first gun straight back, as did spinning a mouse wheel. Now a swipe or a spin changes guns once (`js/input.js`, the wheel listener).
+The next one counts after 300 ms without a wheel event, or when the wheel turns the other way, or when a dying glide picks up again,
+which is a second swipe; never sooner than 600 ms after the last change, about as long as the change takes. A glide that began in the
+menu does nothing in the fight. With Shift held (aim, on a Mac's keys) some computers send the wheel sideways, and that counts too.
+
+**Where an attack comes from (25 December 2026; test: `tests/attacks.js`).** While you hold The Bridge and The Crossroads a red "Enemy
+attack" marker stands on the side the men come in on, in the view, on the compass and on the round map: only while that attack is on,
+and with no distance, because it is where to look and not where to go. A mission adds one to its `marks` with `M.foeSide(x, z, on)`
+(`js/mission.js`; `on(st)` says when), and its place belongs with the `gates` of its `EN.wave`: move both together (the test fails when
+a man comes in more than 62 degrees off). Until then only the radio said it, once. Night Drop's short hold has none: its men come from
+whichever of the map's own gates are out of sight, so there is no one side to show. Warzone's letters and rings are not these.
+
 **Shooting with your thumbs (24 December 2026; test: `phone.js thumbs`).** On a touch screen, and never in Warzone: Aim is a button you press once, so it is easily
 left on: since 25 December 2026 the left thumb pushed far forward for a quarter of a second puts it away and you run (`off` in
 `I.poll`, `js/input.js`); an Aim pressed while you already run stays on. Fire on a gun without a round
-left for it brings up the other gun, if that has any (`js/weapon.js`; it used to click and no more). **Aim help** (`aimHelp`, `js/player.js`,
+left for it brings up the other gun (the paragraph above; it began here). **Aim help** (`aimHelp`, `js/player.js`,
 numbers in `MO.TUNE.help`; Settings > Aim help, on to begin with, shown only on touch screens; saved as `help`): the look
 is half as fast while the middle of the view is on a man, not for a quick swipe; the view goes half the way with him as he
 or you move, only while a thumb is busy; and pressing Aim within about 6 degrees of him brings the sights to his edge. It

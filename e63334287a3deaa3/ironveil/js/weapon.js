@@ -69,7 +69,7 @@
   const RCL = MO.TUNE.recoil = { burst: 0.35, up: 0.25, walk: 0.5, side: 0.0009, jit: 0.0011 };
   let drift = 0, patK = 1;
   MO.TUNE.guns = GUNS;
-  let flash, flashMat, cool = 0, rT = 0, rDur = 0, rEmpty = false, rStage = 0, flashT = 0, boltZ = 0, trig = 0, heat = 0, dryT = 0;
+  let flash, flashMat, cool = 0, rT = 0, rDur = 0, rEmpty = false, rStage = 0, flashT = 0, boltZ = 0, trig = 0, heat = 0, dryT = 0, noneT = 0;
   // the kick of a shot in the hands, in metres and radians: snapped back and up at once, then sprung home (vk per gun). Until
   // December 2026 a shot moved the gun under a millimetre, through the springs above, so firing hardly showed in the hands.
   const rc = { z: MO.spring(230, 21), p: MO.spring(190, 17), r: MO.spring(150, 13), y: MO.spring(170, 16) };
@@ -324,7 +324,7 @@
   function held(out) { return out.copy(ROUND).multiplyScalar(SC.handScale).applyEuler(bhE.fromArray(SC.boltHand)); }      // the cartridge in the fist, from the fist's origin
   W.update = (dt) => {
     const P = MO.player, I = MO.input, A = MO.audio;
-    cool -= dt; heat = Math.max(0, heat - dt * 1.6); dryT -= dt; meleeT = Math.max(0, meleeT - dt); meleeCool -= dt; W.inspT = Math.max(0, W.inspT - dt); sinceShot += dt;
+    cool -= dt; heat = Math.max(0, heat - dt * 1.6); dryT -= dt; noneT -= dt; meleeT = Math.max(0, meleeT - dt); meleeCool -= dt; W.inspT = Math.max(0, W.inspT - dt); sinceShot += dt;
     const solo = !MO.mp, thumb = MO.touch && solo; tap = !solo || !P.alive ? 0 : I.fireP ? TAP : Math.max(0, tap - dt); W.shooting = solo && P.alive && (I.fire || tap > 0 || sinceShot < (thumb ? 0.45 : 0.2));
     const thr = solo && MO.actions.throwT >= 0;
     if (solo) {
@@ -356,9 +356,11 @@
       // while the trigger is held, so the rate is the same at 30 frames a second as at 144. Nothing is banked while idle.
       if (pull && ready && S.ammo > 0) { let n = 0; while (cool <= 0 && S.ammo > 0 && cyc < 0 && n++ < (G.auto && I.fire ? 4 : 1)) { fire(); tap = 0; } if (cool < -0.05) cool = 0; }
       else { if (cool < 0) cool = 0; if (pull && can && dryT <= 0 && S.ammo === 0) { dryT = 0.35; tap = 0; A && A.play('dry', { vol: 0.7 }); if (S.reserve > 0) W.startReload();
-        /* not a round left for it: on a phone the other gun comes up, if it has any (until 25 December 2026 it only clicked, and that
-           a tap on the count changes guns is easily not known). With keys, Q does it, as before; not in Warzone */
-        else if (thumb && LO.length > 1) { const o = 1 - LO.indexOf(cur), q = ST[LO[o]]; if (q.ammo + q.reserve > 0) W.swap(o); } } }
+        /* not a round left for it: the pull that clicks brings up the other gun, if that has any (with keys too since 25 December 2026:
+           Q in the middle of a fight, for a gun you did not know was empty, is what gets you shot). Nothing in either: say where more is.
+           Not in Warzone */
+        else if (solo && LO.length > 1) { const o = 1 - LO.indexOf(cur), q = ST[LO[o]]; if (q.ammo + q.reserve > 0) W.swap(o);
+          else if (noneT <= 0) { noneT = 3; MO.hud.msg(MO.T('Out of ammunition. The fallen leave some.')); } } } }
       trig = MO.damp(trig, I.fire && can ? 1 : 0, 30, dt);
     }
     wasFire = I.fire;
