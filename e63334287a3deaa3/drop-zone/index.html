@@ -8103,9 +8103,9 @@ function prepOnline(){initAudio();clearRemotes();clearBots();MS=null;curMatch=0;
 function showRoom(){Locker.close();Face.close();state='playing';paused=false;$('menu').hidden=true;$('end').hidden=true;$('pause').hidden=true;$('hud').hidden=true;showLobby()}
 async function goOnline(room,quick){Net.leave(true);prepOnline();await Net.joinRoom(room,quick);showRoom()}
 async function joinPrivate(){
-  const code=sanitizeRoom($('room').value)||randomRoom();$('room').value=code;store.set('room',code);
+  const typed=sanitizeRoom($('room').value),code=typed||randomRoom();$('room').value=code;store.set('room',code);
   busy(true);setMsg('Connecting…');
-  try{await goOnline(PREFIX+'-'+code,false);setMsg('')}
+  try{await goOnline(PREFIX+'-'+code,false);setMsg('');if(window.NetKeep&&NetKeep.alone)NetKeep.alone(typed,()=>Net.refs?Net.others.size:-1)}
   catch(err){Net.leave();setMsg(err.message||String(err),true)}
   finally{busy(false)}
 }

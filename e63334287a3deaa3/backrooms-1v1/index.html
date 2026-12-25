@@ -2825,12 +2825,12 @@ function prepOnline(){
 // In a room: the lobby panel first; the HUD takes over once the host starts a match.
 function showRoom(){state='playing';paused=false;$('osd').hidden=false;$('menu').hidden=true;$('end').hidden=true;$('pause').hidden=true;$('hud').hidden=true;setScores();showLobby();syncView()}
 async function joinPrivate(){
-  const code=sanitizeRoom($('room').value)||randomRoom();$('room').value=code;store.set('room',code);
+  const typed=sanitizeRoom($('room').value),code=typed||randomRoom();$('room').value=code;store.set('room',code);
   busy(true);setMsg('Connecting…');
   try{
     Net.leave();prepOnline();
     await Net.joinRoom('br-'+code,false);
-    setMsg('');showRoom();
+    setMsg('');showRoom();if(window.NetKeep&&NetKeep.alone)NetKeep.alone(typed,()=>Net.refs?Net.others.size:-1);
   }catch(err){Net.leave();setMsg(err.message||String(err),true)}
   finally{busy(false)}
 }

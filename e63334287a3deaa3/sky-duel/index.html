@@ -2440,7 +2440,7 @@ function syncSettings(){
   syncSettings();
   $('solo').onclick=startSolo;
   $('quick').onclick=()=>goOnline('',true);
-  $('joinRoom').onclick=()=>{let c=sanitizeRoom($('room').value);if(!c){c=randomRoom();$('room').value=c}goOnline(c,/^pub-\d$/.test(c))};
+  $('joinRoom').onclick=()=>{let c=sanitizeRoom($('room').value);const typed=c;if(!c){c=randomRoom();$('room').value=c}goOnline(c,/^pub-\d$/.test(c)).then(()=>window.NetKeep&&NetKeep.alone&&NetKeep.alone(typed,()=>Net.refs?Net.others.size:-1))};
   $('room').addEventListener('keydown',e=>{if(e.key==='Enter')$('joinRoom').click()});
   $('startMatch').onclick=()=>{if(G.online&&isHost()&&!Net.isPublic){initAudio();G.cfg=onlineCfg;hostStart();hostTick()}};
   $('lobbyInvite').onclick=()=>copyInvite($('lobbyMsg'));$('copyInvite').onclick=()=>copyInvite($('inviteMsg'));

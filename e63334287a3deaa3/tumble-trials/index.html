@@ -3720,9 +3720,9 @@ function sanitizeRoom(s){return String(s||'').toLowerCase().replace(/^ko-/,'').r
 function randomRoom(){return pick(['wobble','tumble','bean','bounce','jelly','spin','slime','hop','crown'])+'-'+Math.floor(100+Math.random()*900)}
 function busy(on){for(const id of ['quick','joinRoom','solo','practice'])$(id).disabled=on}
 async function joinPrivate(){
-  const code=sanitizeRoom($('room').value)||randomRoom();$('room').value=code;store.set('room',code);
+  const typed=sanitizeRoom($('room').value),code=typed||randomRoom();$('room').value=code;store.set('room',code);
   busy(true);setMsg('Connecting…');
-  try{await goOnline(PREFIX+'-'+code,false);setMsg('')}
+  try{await goOnline(PREFIX+'-'+code,false);setMsg('');if(window.NetKeep&&NetKeep.alone)NetKeep.alone(typed,()=>Net.refs?Net.others.size:-1)}
   catch(err){if(Net.refs)Net.leave();if(G.mode!=='menu')showMenu();setMsg(err.message||String(err),true)}
   finally{busy(false)}
 }

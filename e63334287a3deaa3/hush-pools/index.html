@@ -2903,8 +2903,9 @@ $('quick').onclick = () => { audioInit(); saveName(); goOnline('quick'); };
 $('joinRoom').onclick = () => {
   audioInit(); saveName();
   let r = $('room').value.trim().toLowerCase().replace(/^#?hp-/, '').replace(/[^a-z0-9-]/g, '').slice(0, 17);
+  const typed = r;
   if (!r) { r = String(Math.floor(1000 + Math.random() * 9000)); $('room').value = r; }
-  goOnline('hp-' + r);
+  goOnline('hp-' + r).then(() => window.NetKeep&&NetKeep.alone&&NetKeep.alone(typed, () => Net.refs ? G.others.size : -1));
 };
 $('rejoin').onclick = () => { const L = json(store.get('hushpools:last')); if (L && L.room) { audioInit(); saveName(); goOnline(L.room); } };
 function saveName() { const n = myName(); store.set('hushpools:name', n); }

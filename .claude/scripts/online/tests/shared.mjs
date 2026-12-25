@@ -49,3 +49,12 @@ for (const game of ['spire', 'puffer-party', 'glidepuck']) test(`${game}: an old
   b.line.cut(); await sleep(6000); b.line.restore(); ok(await until(both, 15000), 'they no longer see each other after a drop'); b.line.stall(); await sleep(15000); b.line.restore(); await sleep(5000);
   ok(await until(both, 15000), 'they no longer see each other after a dead spot'); await b.leave(); ok(await until(async () => !((await nodes())[b.uid]) && !(b.uid in (await view(a)).who), 12000), 'the old page still shows a player who left');
 });
+// A wrong code opens an empty room, so whoever typed it is told that nobody else is there. The other games say so in their lobbies.
+const ALONE = /Nobody else is here yet/, alone = async p => (await says(p)).some(s => ALONE.test(s));
+for (const game of ['spire', 'tumble-trials', 'turbo-trail', 'escapade', 'updraft', 'drop-zone', 'coil', 'slipstream', 'backrooms-1v1', 'shell-crackers', 'blockstorm', 'bunkfall', 'sky-duel', 'hush-pools', 'putterby'])
+  test(`${game}: alone behind a code you typed, you are told to check it`, { game, players: 0 }, async ({ lab, code, ok }) => {
+    const come = async (name, c) => { const p = await newPlayer(lab, game, { name }); await openGame(p, game); ok(await join(p, typeof c === 'string' ? c : await p.eval(c)), `${name} could not join: ${(await says(p)).join(' / ')}`); return p; };
+    const a = await come('Ann', game !== 'bunkfall' ? '' : () => { document.getElementById('bNewCode').click(); return document.getElementById('iRoom').value; }); /* Bed Battles fills its box in itself */ ok(!await until(() => alone(a), 6000, 200), 'said to somebody who typed no code'); await a.leave();
+    const b = await come('Ben', code); ok(await until(() => alone(b), 8000, 200), 'Ben is alone and is not told');
+    const c = await come('Cat', code); ok(await until(async () => !await alone(b), 5000, 200), 'still there after Cat came in'); ok(!await until(() => alone(c), 5000, 200), 'said to Cat, who is not alone');
+  });

@@ -7,6 +7,12 @@ Keeps a player in their online room through a bad connection, and tells them whe
 - **The notice**, `NetKeep.line(up)`: "Connection lost. Reconnecting…" at the top of the screen after 2.5 seconds without a connection, "Back online" for a moment
   after. It takes no taps, sits inside whatever is full screen, and speaks Spanish through `lang.js`. Games on the relay get it from `netrelay.js`
   ([notes](netrelay.md)); nothing to do in the game.
+- **Nobody else here**, `NetKeep.alone(typed, n)`: a wrong code opens an empty room, and the player used to stand there alone without a word. Now the same
+  notice says "Nobody else is here yet. Check the room code with your friends, or wait for them here.", after 3 seconds alone, for 12 seconds or until
+  somebody comes in. `typed` is what the player typed, or `''` when the game made the code up; `n()` is how many others are in the room, or -1
+  once this page has left. Nothing is said in public rooms (`pub-…`) or for a party's code, and "Connection lost" goes first. Called right after joining a
+  typed code by Slipstream, Slither Snake, Spire, Turbo Trail, Tumble Trials, Escapade, Updraft, Putt Putt, Shell Crackers, Backrooms 1v1–4v4, Battle Royale,
+  Blockstorm, Sky Duel, Bed Battles, Dark Splash, Patch Attack and Curb Club. The other online games already say it in their own lobby or waiting screen.
 - **`NetKeep.hold(me)`**, for the games whose rooms are straight on Firebase: Showdown, Props vs Hunters, Deepword, Puffer Party, Scribble Live, Smash Dudes, Glidepuck,
   Tank Duel, Sumo Duel, Sandspike and Golf Tour. Called right after joining instead of `me.onDisconnect().remove()`; it returns a function that the
   game calls first thing when it leaves (`refs.keep`). It asks for the on-disconnect removal again on every reconnect (Firebase forgets it after one use, which left

@@ -1,13 +1,17 @@
 /*
  * netkeep.js: keeps a player in their online room through a bad connection, and tells them when it is gone.
  *
- * Two parts, for two kinds of game:
+ * Three parts:
  *
  *   NetKeep.line(up)          The "Connection lost. Reconnecting…" notice. netrelay.js calls it for every game on the
  *                             game relay (netrelay-config.js loads this file); hold() calls it for the others.
  *   NetKeep.hold(me)          For games whose rooms are straight on Firebase (rooms/<prefix>-<code>/players/<uid>).
  *                             Call it right after joining, instead of me.onDisconnect().remove(). It returns a function:
  *                             call that when leaving the room, before me.remove().
+ *   NetKeep.alone(typed, n)   "Nobody else is here yet. Check the room code…", for somebody who typed a wrong one: any code
+ *                             opens a room, so they would wait in an empty one without a word. Called right after joining,
+ *                             by the games that say nothing themselves. typed: what the player typed ('' when the game made
+ *                             the code up). n(): how many others are in the room, or -1 when this page has left it.
  *
  * Why hold() is needed: when a connection drops, Firebase removes the player's entry (that is what onDisconnect does),
  * and it does so only once per connection. A game that isn't told comes back without its name, colour and join time, or
@@ -28,7 +32,7 @@
     try { es = !!G.BackRoomLang && G.BackRoomLang.get() === 'es'; } catch (e) {}
     return up ? (es ? 'De nuevo en línea' : 'Back online') : (es ? 'Sin conexión. Reconectando…' : 'Connection lost. Reconnecting…');
   }
-  function paint(up) {
+  function paint(words) {
     var d = G.document;
     if (!d || !d.body) return;
     if (!el) {
@@ -42,19 +46,41 @@
     var home = d.fullscreenElement || d.webkitFullscreenElement || d.body;
     if (home.tagName === 'CANVAS' || home.tagName === 'VIDEO') home = d.body;
     if (el.parentNode !== home) home.appendChild(el);
-    el.textContent = text(up); void el.offsetWidth; el.style.opacity = '1';
+    el.textContent = words; void el.offsetWidth; el.style.opacity = '1';
   }
-  function hide() { if (el) { el.style.opacity = '0'; setTimeout(function () { if (!shown && el.parentNode && el.style.opacity === '0') el.parentNode.removeChild(el); }, 300); } }
+  function hide() { if (el) { el.style.opacity = '0'; setTimeout(function () { if (!shown && !lonely && el.parentNode && el.style.opacity === '0') el.parentNode.removeChild(el); }, 300); } }
   // up: is this page connected to its room? Short blips (under 2.5 s) are never mentioned.
   function line(up) {
     up = !!up;
     if (up === isUp) return;
     isUp = up; clearTimeout(showT); clearTimeout(hideT);
-    if (!up) showT = setTimeout(function () { shown = true; paint(false); }, SHOW_AFTER);
-    else if (shown) { shown = false; paint(true); hideT = setTimeout(hide, 1600); }
+    if (!up) showT = setTimeout(function () { together(); shown = true; paint(text(false)); }, SHOW_AFTER);
+    else if (shown) { shown = false; paint(text(true)); hideT = setTimeout(hide, 1600); }
   }
   // Left the room: nothing to reconnect to.
-  function quiet() { isUp = true; shown = false; clearTimeout(showT); clearTimeout(hideT); hide(); }
+  function quiet() { together(); isUp = true; shown = false; clearTimeout(showT); clearTimeout(hideT); hide(); }
+
+  // ---------------- Nobody else here ----------------
+  // After three seconds alone, for twelve seconds, or until somebody comes in. Not for public rooms, where nobody typed a
+  // code, nor for a party's (party.js makes those), where the others are on their way.
+  var aloneT = 0, lonely = false, NO_CODE = /^((ctf-)?pub-|p[a-hjkmnp-z2-9]{6}$)/;
+  function together() { clearInterval(aloneT); if (lonely) { lonely = false; hide(); } }
+  function alone(typed, n) {
+    together();
+    typed = String(typed || '').trim().toLowerCase();
+    if (!typed || NO_CODE.test(typed)) return;
+    var s = 0;
+    aloneT = setInterval(function () {
+      var c; try { c = n(); } catch (e) { c = -1; }
+      if (c !== 0 || ++s >= 15) { together(); return; }
+      if (s < 3 || lonely || !isUp || shown) return;
+      var es = false;
+      try { es = !!G.BackRoomLang && G.BackRoomLang.get() === 'es'; } catch (e) {}
+      lonely = true; clearTimeout(hideT);
+      paint(es ? 'Aún no hay nadie más aquí. Revisa el código de la sala con tus amigos o espéralos aquí.'
+        : 'Nobody else is here yet. Check the room code with your friends, or wait for them here.');
+    }, 1000);
+  }
 
   // ---------------- Firebase rooms ----------------
   // What every entry has from the moment its player joins. One that lacks something it had is not the player's own any more.
@@ -134,5 +160,5 @@
     };
   }
 
-  G.NetKeep = { line: line, quiet: quiet, hold: hold };
+  G.NetKeep = { line: line, quiet: quiet, hold: hold, alone: alone };
 })(typeof window !== 'undefined' ? window : globalThis);

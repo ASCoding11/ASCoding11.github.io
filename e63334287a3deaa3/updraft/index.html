@@ -4018,9 +4018,9 @@ function enterGame(){
 }
 function playSolo(){if(Net.refs)Net.leave();enterGame()}
 async function joinPrivate(){
-  const code=sanitizeRoom($('room').value)||randomRoom();$('room').value=code;store.set('room',code);
+  const typed=sanitizeRoom($('room').value),code=typed||randomRoom();$('room').value=code;store.set('room',code);
   busy(true);setMsg('Connecting…');
-  try{await Net.init();if(Net.refs)Net.leave();await Net.join(PREFIX+'-'+code,false);setMsg('');enterGame();feed('You\'re in room '+code+'. Send friends the invite link from the pause menu.')}
+  try{await Net.init();if(Net.refs)Net.leave();await Net.join(PREFIX+'-'+code,false);setMsg('');enterGame();feed('You\'re in room '+code+'. Send friends the invite link from the pause menu.');if(window.NetKeep&&NetKeep.alone)NetKeep.alone(typed,()=>Net.refs?others.size:-1)}
   catch(err){if(Net.refs)Net.leave();setMsg(err.message||String(err),true)}
   finally{busy(false)}
 }

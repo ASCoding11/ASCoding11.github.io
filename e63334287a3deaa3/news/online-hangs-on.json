@@ -7,6 +7,7 @@
   "items": [
     "Lose your connection in an online game and you now come back as yourself: same name, same color, same place in the room.",
     "The game tells you when the connection is gone, and when it is back.",
+    "Typed the wrong room code? The game now tells you that nobody else is there.",
     "A friend who closes the game leaves the room at once instead of standing there for 15 seconds.",
     "Play together and Join now take you straight into Tower Defense rooms.",
     "Glidepuck, Tank Duel, Sumo Duel, Sandspike and Rimshot wait up to 45 seconds for a player who lost the signal, then go on from the same score.",
@@ -18,6 +19,7 @@
     "Online": "En línea",
     "Lose your connection in an online game and you now come back as yourself: same name, same color, same place in the room.": "Si pierdes la conexión en un juego en línea, ahora vuelves siendo tú: mismo nombre, mismo color, mismo lugar en la sala.",
     "The game tells you when the connection is gone, and when it is back.": "El juego te avisa cuando se pierde la conexión y cuando vuelve.",
+    "Typed the wrong room code? The game now tells you that nobody else is there.": "¿Escribiste mal el código de la sala? Ahora el juego te avisa de que no hay nadie más.",
     "A friend who closes the game leaves the room at once instead of standing there for 15 seconds.": "Un amigo que cierra el juego sale de la sala al momento, en vez de quedarse ahí parado 15 segundos.",
     "Play together and Join now take you straight into Tower Defense rooms.": "Jugar juntos y Unirse ahora te llevan directo a las salas de Tower Defense.",
     "Glidepuck, Tank Duel, Sumo Duel, Sandspike and Rimshot wait up to 45 seconds for a player who lost the signal, then go on from the same score.": "Glidepuck, Tank Duel, Sumo Duel, Sandspike y Rimshot esperan hasta 45 segundos a quien perdió la señal y siguen con el mismo marcador.",

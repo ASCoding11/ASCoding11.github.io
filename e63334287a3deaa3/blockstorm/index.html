@@ -2010,11 +2010,12 @@ async function enterRoom(room, isPublic) {
 }
 async function joinRoomCode(code) {
   if (!ARENA.up) { audioInit(); await arenaUp(); }
-  code = sanitizeRoom(code) || randomRoom();
+  const typed = sanitizeRoom(code); code = typed || randomRoom();
   const inp = $('#room'); if (inp) inp.value = code; store.set('room', code);
   // a public lobby's code joins it as the public lobby it is
   const pub = PUB_ROOMS.ffa.includes(code) || PUB_ROOMS.ctf.includes(code);
   await enterRoom(ROOM_PREFIX + code, pub);
+  if(window.NetKeep&&NetKeep.alone)NetKeep.alone(typed, () => NET.refs ? NET.others.size : -1);
 }
 async function quickMatch() {
   audioInit(); if (!ARENA.up) await arenaUp(); setBusy(true); setNetMsg('Finding a lobby…');

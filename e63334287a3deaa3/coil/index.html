@@ -1334,9 +1334,9 @@ function beginOnline(){
 }
 async function joinPrivate(){
   initAudio();
-  const code=sanitizeRoom($('room').value)||randomRoom();$('room').value=code;store.set('room',code);
+  const typed=sanitizeRoom($('room').value),code=typed||randomRoom();$('room').value=code;store.set('room',code);
   busy(true);setMsg('Connecting…');
-  try{Net.leave();await Net.joinRoom('cl-'+code,false);beginOnline();setMsg('')}
+  try{Net.leave();await Net.joinRoom('cl-'+code,false);beginOnline();setMsg('');if(window.NetKeep&&NetKeep.alone)NetKeep.alone(typed,()=>Net.refs?Net.others.size:-1)}
   catch(err){Net.leave();setupAttract();setMsg(err.message||String(err),true)}
   finally{busy(false)}
 }

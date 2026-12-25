@@ -4380,11 +4380,11 @@ function prepOnline(){
 async function joinPrivate(){
   // A capture-the-flag room is one whose code starts with ctf- (rooms/sc-ctf-…): the name alone says what the room
   // plays, so nothing an older copy of the game writes there can change it.
-  let code=sanitizeRoom($('room').value)||randomRoom();
+  const typed=sanitizeRoom($('room').value);let code=typed||randomRoom();
   if(/^ctf-/.test(code))setMode('ctf');else if(gmode==='ctf')code=('ctf-'+code).slice(0,17).replace(/-+$/,'');
   $('room').value=code;store.set('room',code);
   busy(true);setMsg('Connecting…');
-  try{Net.leave();prepOnline();await Net.joinRoom('sc-'+code,false);enterRoom()}
+  try{Net.leave();prepOnline();await Net.joinRoom('sc-'+code,false);enterRoom();if(window.NetKeep&&NetKeep.alone)NetKeep.alone(typed,()=>Net.refs?remotes.size:-1)}
   catch(err){Net.leave();setupAttract();setMsg(err.message||String(err),true)}
   finally{busy(false)}
 }

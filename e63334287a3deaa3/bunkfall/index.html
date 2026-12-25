@@ -2786,7 +2786,8 @@ $('iName').value = S.name;
 $('iName').addEventListener('change', () => { S.name = cleanName($('iName').value) || S.name; $('iName').value = S.name; store.set('name', S.name); });
 $('bSolo').onclick = () => { audio(); $('iName').dispatchEvent(new Event('change')); startSolo(); };
 $('bOnline').onclick = () => { $('iName').dispatchEvent(new Event('change')); $('iRoom').value = S.room || randCode(); showScreen('sOnline'); };
-const randCode = () => String(1000 + Math.floor(Math.random() * 9000));
+let madeUp = ''; // the last code the game made up itself: nobody typed that one
+const randCode = () => madeUp = String(1000 + Math.floor(Math.random() * 9000));
 $('bNewCode').onclick = () => { $('iRoom').value = randCode(); };
 $('bOnBack').onclick = () => showScreen('sMenu');
 $('bHow').onclick = () => { backTo = 'sMenu'; showScreen('sHow'); };
@@ -2818,7 +2819,7 @@ $('bJoin').onclick = async () => {
   if (!code) { $('onMsg').textContent = 'Type a room code.'; return; }
   S.room = code; store.set('room', code);
   $('onMsg').textContent = 'Connecting…'; $('bJoin').disabled = true;
-  try { await Net.init(); await Net.join('bf-' + code, () => { G.solo = false; G.mode = 'lobby'; $('onMsg').textContent = ''; showScreen('sLobby'); renderLobby(); }); }
+  try { await Net.init(); await Net.join('bf-' + code, () => { G.solo = false; G.mode = 'lobby'; $('onMsg').textContent = ''; showScreen('sLobby'); renderLobby(); }); if(window.NetKeep&&NetKeep.alone)NetKeep.alone(code === madeUp ? '' : code, () => Net.refs ? Net.others.size : -1); }
   catch (e) { $('onMsg').textContent = e.message || String(e); }
   finally { $('bJoin').disabled = false; }
 };
