@@ -1,0 +1,17 @@
+{
+  "kind": "fix",
+  "title": "Halfsky: How to play starts at the top",
+  "tags": [
+    "Halfsky"
+  ],
+  "items": [
+    "On a sideways phone, How to play opens at its first line instead of its last.",
+    "Level names on the Level complete card are no longer cut off at the bottom."
+  ],
+  "es": {
+    "Halfsky: How to play starts at the top": "Halfsky: Cómo jugar empieza por el principio",
+    "Halfsky": "Halfsky",
+    "On a sideways phone, How to play opens at its first line instead of its last.": "Con el móvil en horizontal, Cómo jugar se abre en la primera línea y no en la última.",
+    "Level names on the Level complete card are no longer cut off at the bottom.": "Los nombres de los niveles ya no salen cortados por abajo en la tarjeta de nivel completado."
+  }
+}
