@@ -1,0 +1,12 @@
+{
+  "kind": "fix",
+  "title": "Blockstorm loadouts speak Spanish",
+  "tags": ["Blockstorm", "Español"],
+  "items": [
+    "Playing in Spanish? Your four starting loadouts in Blockstorm now have Spanish names. Any name you typed yourself stays exactly as you wrote it."
+  ],
+  "es": {
+    "Blockstorm loadouts speak Spanish": "Los equipos de Blockstorm hablan español",
+    "Playing in Spanish? Your four starting loadouts in Blockstorm now have Spanish names. Any name you typed yourself stays exactly as you wrote it.": "¿Juegas en español? Tus cuatro equipos iniciales de Blockstorm ahora tienen nombre en español. Los nombres que escribiste tú quedan tal como los pusiste."
+  }
+}
