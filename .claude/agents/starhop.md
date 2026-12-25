@@ -16,7 +16,7 @@ Starhop: a one-tap space game. Slingshot from planet to planet, chain perfect la
 
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/starhop/`: `index.html`, `preview.jpg`
+- Folder: `e63334287a3deaa3/starhop/`: `index.html`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`
 - Docs: there are no notes of its own; see `_docs/games/archived-games.md`, then the code itself.
 
 ## What it uses (detected from the code)
@@ -24,7 +24,6 @@ Starhop: a one-tap space game. Slingshot from planet to planet, chain perfect la
 - Canvas 2D / plain DOM, no 3D library
 - `../keybinds.js` rebindable controls (keep its `keybinds:<id>` storage key)
 - ads via the `AD_SLOT` pattern (leave `AD_SLOT` empty) and `/adrefresh.js`
-- daily result stored as `daily:<slug>` for the Daily Puzzles page
 
 ## Must stay true
 
@@ -38,7 +37,7 @@ Starhop: a one-tap space game. Slingshot from planet to planet, chain perfect la
 
 1. Read `CLAUDE.md`, then this game's notes (see Docs above), then the code you are about to change. Follow the code where the docs and the code disagree, and fix the docs.
 2. Make the smallest change that does the job. One feature or fix per pull request; leave unrelated code alone.
-3. Any change players can notice gets an entry at the top of `NEWS` in `e63334287a3deaa3/news.js` (follow the how-to at the top of that file: date, next version, `kind`, short title, bullets written for players) and the Spanish for each new line in `e63334287a3deaa3/news-es.js`.
+3. Any change players can notice gets its own new file in `e63334287a3deaa3/news/` (see the README there), with the Spanish for each line in `es`. Don't edit `news.js` or `news-es.js`, and don't pick a version or date: that happens when the pull request is merged.
 4. Test by serving the repo (`python3 -m http.server` from the repo root) and opening `/e63334287a3deaa3/starhop/` with Playwright (pre-installed; `require('playwright')`, `chromium.launch()`): a laptop size such as 1366×768, a phone in portrait (390×844) and sideways (844×390) with touch on. Check the console for errors.
 5. Commit and push only when asked; never open a pull request unless asked. When you do, start the description with plain-English bullets of what changed and which pages it affects, and call out anything risky.
 

@@ -12,3 +12,12 @@ setting still counts. The scale each game settles on is remembered in the browse
 `AutoRes.scale` shows the current scale and `AutoRes.off()` turns it off for a visit. A single gap over a quarter of a
 second (a hidden tab, a loading pause) isn't counted, but since December 2026 five in a row with a picture drawn each
 time are: before that, a computer drawing under four frames a second, the one that needed it most, never got any help.
+
+**No 3D at all** (25 Dec 2026): when the browser can't make a WebGL context (an old or locked-down browser, or one
+with its graphics switched off), three.js throws as the game makes its renderer. That used to leave the game's menu on
+screen with empty lists and buttons that did nothing, with no word why (found in a first-visit review, in a browser
+without 3D). Since it already wraps `THREE.WebGLRenderer`, autores.js now catches that, puts one full-screen box over
+the page (`#autores-no3d`, `role="alert"`: "This browser can't draw 3D", what to try, and a link to the puzzle
+games on the Games page, opened in the top window because games run in a frame), adds its own Spanish through
+`BackRoomLang.add`, and throws the error on to the game as before. `AutoRes.no3d` is true afterwards. Quarry, which
+doesn't load this file, has its own check. Test: `node --test _tests/no-3d-message.test.js`.

@@ -15,9 +15,11 @@ You are the specialist for **Fourcast**, a game on Arjun's site (ascoding11.gith
 
 Fourcast (Back Room, a daily puzzle; off the puzzle lists since 10 Dec 2026 and archived, folder kept), four five-letter words at once in nine guesses, like Quordle. The same engine as Hunch with `boards: 4, rows: 9, offset: 777`, and the same word lists (it loads `/e63334287a3deaa3/hunch/words.js`, so don't move that file). Each guess goes on every unsolved board; a solved board stops. Day n uses `ANSWERS[(777 + 4n + k) % length]` for boards k = 0–3, so appending answers keeps past days. Each keyboard key shows four corner colours, one per board in reading order (top left = board 1). Tiles may be up to 1.45× wider than tall, and `fit()` picks a 1 × 4 or 2 × 2 layout, whichever gives bigger tiles; on a sideways phone the keyboard stays underneath in short rows. Win = all four within nine; the share card shows the guess each board fell on (🟥 for missed).
 
+Its notes have more detailed points on single areas; read them before touching those areas.
+
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/fourcast/`: `es.js`, `index.html`, `preview.jpg`
+- Folder: `e63334287a3deaa3/fourcast/`: `es.js`, `index.html`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`
 - Docs: `_docs/games/fourcast.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Shared files: `e63334287a3deaa3/hunch/` (also used by other games). A change there affects those games too, so check them as well or keep the change backwards compatible.
 
@@ -39,7 +41,7 @@ Fourcast (Back Room, a daily puzzle; off the puzzle lists since 10 Dec 2026 and 
 
 1. Read `CLAUDE.md`, then this game's notes (see Docs above), then the code you are about to change. Follow the code where the docs and the code disagree, and fix the docs.
 2. Make the smallest change that does the job. One feature or fix per pull request; leave unrelated code alone.
-3. Any change players can notice gets an entry at the top of `NEWS` in `e63334287a3deaa3/news.js` (follow the how-to at the top of that file: date, next version, `kind`, short title, bullets written for players) and the Spanish for each new line in `e63334287a3deaa3/news-es.js`.
+3. Any change players can notice gets its own new file in `e63334287a3deaa3/news/` (see the README there), with the Spanish for each line in `es`. Don't edit `news.js` or `news-es.js`, and don't pick a version or date: that happens when the pull request is merged.
 4. Test by serving the repo (`python3 -m http.server` from the repo root) and opening `/e63334287a3deaa3/fourcast/` with Playwright (pre-installed; `require('playwright')`, `chromium.launch()`): a laptop size such as 1366×768, a phone in portrait (390×844) and sideways (844×390) with touch on. Check the console for errors.
 5. Commit and push only when asked; never open a pull request unless asked. When you do, start the description with plain-English bullets of what changed and which pages it affects, and call out anything risky.
 

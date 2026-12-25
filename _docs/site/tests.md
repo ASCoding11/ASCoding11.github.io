@@ -18,6 +18,7 @@ node _tests/run.mjs                 every game that has a test
 node _tests/run.mjs spire coil      only these
 node _tests/run.mjs --changed       only the games this branch touches; all of them if it changes a script games share
 node _tests/run.mjs spire --times=10    each test ten times: they must all end the same way
+node _tests/run.mjs spire --seeds=5     each test five times, each time with other random numbers (--seed=3: only the third)
 node _tests/run.mjs spire --prove       breaks the game on purpose (in memory, nothing on disk): its tests have to notice (--prove="part of a name": one)
 node _tests/run.mjs --list          every game and what tests it has
 ```
@@ -37,7 +38,7 @@ windows join one room, see each other, and notice when one leaves.
 
 **Why they can't pass or fail by luck.** `lib/clock.js` runs in the page before the game does. The game's clock only moves when the test moves
 it, exactly a 60th of a second at a time, however fast or busy the computer is; random numbers come from a fixed seed; the date is always 20
-December 2026, 3 pm in New York; the clock waits for files and pictures that are on their way, and for a game's background threads. 3D drawing is skipped except when a
+December 2026, 3 pm in New York (a fixed seed also hides a rule that only holds with those numbers, and any change to the game shifts them: so try a new rule with `--seeds=5` too); the clock waits for files and pictures that are on their way, and for a game's background threads. 3D drawing is skipped except when a
 picture is looked at, which is why half a minute of play takes a second or two without a graphics card.
 
 **Nothing real is ever touched.** The browser can't even look up an address outside this machine. Firebase is a stand-in (`lib/fakefire.js` in the
@@ -84,9 +85,11 @@ fixed the run says so, and the line comes out.
 
 - `_tests/lib.js` cuts a function (`fn`) or one line (`line`) out of a page or script and hands back its source, so a test
   runs the site's real code, not a copy. If the code it looks for is renamed, the test says so: point it at the new name.
+- `_tests/changed-games.test.js`: `--changed` picks every game a shared script is in, also when only another shared script loads it (stats.js brings
+  in keepsave.js).
 - `_tests/boards-copy.test.js`: the Leaderboards reuse a download for five minutes on every page, with the player's own scores always fresh.
 - `_tests/boards.test.js`: the shared lists (leaderboards, Aisles, schools, Hot right now, Fastest climbing, and the boards in Shell
-  Crackers, Quizstream and Rampline) skip a record they can't read and still show everyone else, and the leaderboards
+  Crackers and Rampline) skip a record they can't read and still show everyone else, and the leaderboards
   keep everyone when thousands play.
 - `_tests/saved-numbers.test.js`: Putterby, Starhop and the football puzzles show a saved number as a number, or 0 if it isn't one.
 - `_tests/online-list.test.js`: the Online list's check-ins stay seldom, and every page that counts who is online waits longer than one takes.
@@ -94,15 +97,18 @@ fixed the run says so, and the line comes out.
 - `_tests/private-names.test.js`: a Google player's own name and email are never readable in the leaderboard data (only sealed, for the admin page).
 - `_tests/visit-counter.test.js`: the visit counter (`analytics/tracker.js`) saves every 30 seconds for the first 2 minutes and every 2
   minutes after, and leaving the page still saves the time up to that moment.
+- `_tests/pageviews.test.js`: the visitor stats page reads each page view once, notices what changed, stops at its share of the day's
+  free reads, and skips nothing after Firebase refused (see [Visitor stats](analytics.md)).
 - `_tests/study-tools.test.js`: Docket and Prompted draw everything in a restored backup as plain text.
 - `_tests/level-codes.test.js`: Geometry Run's level codes (built-in and editor pieces come through whole, oversized ones are left out).
 - `_tests/main-address.test.js`: every page Google may list gives ascoding11.com as its main address (see
   [Search engines](search-engines.md)).
 - `_tests/open-anyway.test.js`: Geometry Run, Lokop and Abyssal open when storage is blocked or holds something they can't use.
+- `_tests/no-3d-message.test.js`: autores.js says so, once, when the browser can't draw 3D, and still passes the error on to the game.
 - `_tests/outside-scripts.test.js`: every library loaded from another site (three.js, KaTeX, the QR code maker, Chart.js) carries its fingerprint, so a
   browser refuses it if the file is ever changed there. A new version needs its new fingerprint in the page and in this test.
 - `_tests/saves.test.js` and `_tests/saves-pages.test.js`: nobody loses progress: several devices, two tabs, full, blocked or
   damaged storage, shared computers, guests signing in. `_tests/devices.js` is the pretend devices, clock and account.
 - `_tests/online-input.test.js`: what another player's page can send into a room is turned into plain numbers and short text first.
 - `_tests/elo.test.js`: what a rating counts and what it refuses to count.
-- `_tests/keepsave.test.js`: an old tab of a game never saves over a newer one, Quizstream keeps what was typed, and Dark Splash gives packed items back (see [keepsave.js](keepsave.md)).
+- `_tests/keepsave.test.js`: an old tab of a game never saves over a newer one, and Dark Splash gives packed items back (see [keepsave.js](keepsave.md)).

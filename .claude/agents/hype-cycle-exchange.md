@@ -8,17 +8,19 @@ You are the specialist for **Hype Cycle Exchange**, a game on Arjun's site (asco
 
 ## What it is
 
-Hype Cycle Exchange, a live classroom stock-market game (Firebase)
+Hype Cycle Exchange, a live classroom stock-market game (Firebase). **Look:** the grey look of the home page's project pages (`pages.css`), with the values copied into the game's own CSS variables at the top of its `<style>`, since the game doesn't load `site.css` or `pages.css`: charcoal grey (`--ground` #1B1D21, panels #23262B), Inter Tight headings in sentence case, small IBM Plex Mono labels in capitals, IBM Plex Sans for reading, white main buttons (near-black in Light), orange as the one accent (`--accent`: focus rings, the active tab, the round you're on) and a little maroon (the NEWS tag on the news crawl, the glow on the Daily Challenge card). Green and red only mean up and down (gains, losses, Buy and Sell). Prices, money and the clock use tabular figures, so they don't shift sideways as they change.
+
+Its notes have more detailed points on single areas; read them before touching those areas.
 
 ## Where it lives
 
-- Folder: `hype-cycle-exchange/`: `daily.js`, `guide/`, `index.html`, `preview.png`
+- Folder: `hype-cycle-exchange/`: `daily.js`, `guide/`, `index.html`, `preview-1280.webp`, `preview-1920.webp`, `preview.png`, `teachers/`
 - Docs: `_docs/games/hype-cycle-exchange.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Public game: full card in `projects/index.html` and an entry in `sitemap.xml`; it also has a tile on the phone page.
 
 ## What it uses (detected from the code)
 
-- plain DOM, no canvas engine
+- Canvas 2D / plain DOM, no 3D library
 - Firebase (project `rumblekarts`), Firestore `games` collection
 
 ## Must stay true
@@ -32,7 +34,7 @@ Hype Cycle Exchange, a live classroom stock-market game (Firebase)
 
 1. Read `CLAUDE.md`, then this game's notes (see Docs above), then the code you are about to change. Follow the code where the docs and the code disagree, and fix the docs.
 2. Make the smallest change that does the job. One feature or fix per pull request; leave unrelated code alone.
-3. Any change players can notice gets an entry at the top of `NEWS` in `e63334287a3deaa3/news.js` (follow the how-to at the top of that file: date, next version, `kind`, short title, bullets written for players) and the Spanish for each new line in `e63334287a3deaa3/news-es.js`.
+3. Any change players can notice gets its own new file in `e63334287a3deaa3/news/` (see the README there), with the Spanish for each line in `es`. Don't edit `news.js` or `news-es.js`, and don't pick a version or date: that happens when the pull request is merged.
 4. Test by serving the repo (`python3 -m http.server` from the repo root) and opening `/hype-cycle-exchange/` with Playwright (pre-installed; `require('playwright')`, `chromium.launch()`): a laptop size such as 1366×768, a phone in portrait (390×844) and sideways (844×390) with touch on. Check the console for errors.
 5. Commit and push only when asked; never open a pull request unless asked. When you do, start the description with plain-English bullets of what changed and which pages it affects, and call out anything risky.
 

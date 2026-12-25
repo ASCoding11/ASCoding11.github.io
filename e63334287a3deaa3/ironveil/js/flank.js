@@ -96,6 +96,21 @@
     if (K.wait <= 0 && t !== picked) { K.g = where(s, K); if (!K.g) K.wait = 0.2; } return true;
   };
 
+  /* the way he walks (yours and theirs): he slows before a sharp corner and looks into it, his course swings round instead of snapping to the next leg, he does not
+     run until he faces about the way he is going, and he takes a step to stop. Until 25 December 2026 a man at a run turned on the spot at full speed (ten
+     times in every hundred metres) and stopped dead, so the lean that enemy.js gives a man who speeds up, turns or stops never had anything to work on.
+     s.md: his course. Returns where to send him, how fast and which way to look, or null: he stands. way, i: his route, and the point he is walking to. */
+  const C = FL.C = { from: 0.55, to: 1.7, slow: 0.5, brake: 1.2, rate: 8, look: 0.55, face: 0.35 }, GO = { x: 0, z: 0, sp: 0, h: 0 };      // a corner: from this sharp he slows, by this sharp to that share of his speed, over so many metres; how fast his course turns (radians a second); how much of the next leg he looks to; his speed while he faces the other way
+  FL.steer = (s, dt, sp, tx, tz, way, i, aim) => {
+    const moving = s.speed > 0.35; if (!(sp > 0)) { if (!moving || s.md === undefined || s.downT >= 0) { s.md = undefined; return null; } GO.x = s.x + Math.sin(s.md); GO.z = s.z + Math.cos(s.md); GO.sp = 0; GO.h = s.md; return GO; }
+    const wd = Math.hypot(tx - s.x, tz - s.z), want = Math.atan2(tx - s.x, tz - s.z), near = 1 - MO.sat((wd - 0.45) / C.brake); if (s.md === undefined || !moving) s.md = want;
+    let turn = 0; if (way && near > 0) for (let j = i + 1; j < way.length; j++) { const w = way[j]; if (Math.hypot(w.x - tx, w.z - tz) > 0.6) { turn = MO.angDiff(want, Math.atan2(w.x - tx, w.z - tz)); break; } }
+    const df = MO.angDiff(s.md, want); let k = 1 - (1 - C.slow) * near * MO.sat((Math.abs(turn) - C.from) / (C.to - C.from)); k = Math.min(k, MO.lerp(C.slow, 1, MO.sat((Math.cos(df) - 0.2) / 0.6)));
+    if (!aim) k = Math.min(k, MO.lerp(C.face, 1, MO.sat((Math.cos(MO.angDiff(s.h, want)) + 0.2) / 0.8)));
+    s.md += MO.clamp(df, -C.rate * dt * (wd < 0.9 ? 2 : 1), C.rate * dt * (wd < 0.9 ? 2 : 1)); const l = Math.max(1, wd);
+    GO.x = s.x + Math.sin(s.md) * l; GO.z = s.z + Math.cos(s.md) * l; GO.sp = sp * (sp > 2 ? k : Math.max(k, 0.8)); GO.h = want + turn * C.look * near; return GO;
+  };
+
   /* a foot of his comes down, at spd metres a second (feet(), enemy.js): theirs you hear to 24 m at a run, 14 at a walk, 7 bent low, a little louder when
      he is outside your view, since two speakers cannot say that something is behind you; the squad's softly, so the two are not mistaken for each other.
      Until 25 December 2026 nobody but you made a step in the campaign. In a crowd those near you go first (left: how many more may sound just now; spare: the share kept back for them). */

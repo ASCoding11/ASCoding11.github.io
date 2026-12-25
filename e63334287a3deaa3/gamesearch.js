@@ -76,7 +76,6 @@
     'rampline': 'stunt jumps ramps racing track builder editor time trial driving',
     'flipline': 'bike motorbike motorcycle flip tricks stunts one button',
     'rumble-karts': 'kart karts racing battle weapons driving bumper',
-    'quizstream': 'class quiz school teacher questions study learning racing',
     'shell-crackers': 'eggs fps guns first person shooting',
     'backrooms-1v1': 'build fight building pvp fps guns teams red blue',
     'drop-zone': 'battle royale br last one standing building loot storm fps guns',
@@ -178,7 +177,6 @@
     'boostball': ['rocket league'],
     'rampline': ['trackmania', 'hot wheels'],
     'flipline': ['moto x3m', 'bike race'],
-    'quizstream': ['kahoot', 'blooket', 'gimkit', 'quizizz'],
     'updraft': ['only up', 'getting over it', 'roblox'],
     'spire': ['roblox', 'tower of hell'],
     'turbo-trail': ['roblox'],
@@ -223,7 +221,7 @@
   // one computer, c co-op, d a daily puzzle. For the All tab's buttons and for searches like "2 player" or "co-op".
   // A game with no line here goes by its card's chips.
   var HOW = {
-    'slipstream': 'o', 'boostball': 'o', 'rampline': 's', 'flipline': 's', 'rumble-karts': 'o', 'quizstream': 'o',
+    'slipstream': 'o', 'boostball': 'o', 'rampline': 's', 'flipline': 's', 'rumble-karts': 'o',
     'shell-crackers': 'o', 'backrooms-1v1': 'o', 'drop-zone': 'o', 'blockstorm': 'o', 'sky-duel': 'o', 'longhunt': 's',
     'updraft': 'os', 'tumble-trials': 'o', 'turbo-trail': 'os', 'spire': 'os', 'asteroid-run': 's', 'rollaway': 's', 'escapade': 'os',
     'chromaflage': 'o', 'odd-one-out': 'o', 'showdown': 'o', 'puffer-party': 'o', 'putterby': 'o', 'sketchy': 'o',

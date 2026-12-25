@@ -10,6 +10,7 @@
   const {money} = H;
   const pct = v => (Math.abs(v) < .0005 ? "0.0%" : H.pct(v));
   const ROUNDS = 5, START_CASH = 10000, LAUNCH = "2026-09-29";
+  const SHARE_LINK = (H.shareHome || "https://ascoding11.com/hype-cycle-exchange/") + "?mode=daily"; // the site's main address; ?mode=daily opens the Daily (last line of this file)
   const store = {
     get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch (e){ return null; } },
     set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch (e){} }
@@ -304,9 +305,11 @@
       const li = document.createElement("li"), b = document.createElement("b"), c = document.createElement("span"), para = document.createElement("p");
       b.textContent = s.t; c.className = "chg";
       const mv = R.moves[s.t];
+      // the move as the prices on screen show it (they are rounded to the cent), so this line and the ticker above always agree
+      const shown = pv[s.t] > 0 && p[s.t] > 0 ? p[s.t] / pv[s.t] - 1 : mv;
       if (R.kind[s.t] === "dead"){ c.classList.add("gone"); c.textContent = "Gone"; }
       else if (mv <= -1){ c.classList.add("dead"); c.textContent = "Bankrupt"; }
-      else { c.classList.add(mv > 0 ? "up" : mv < 0 ? "down" : "flat"); c.textContent = pct(mv); }
+      else { c.classList.add(shown > .0005 ? "up" : shown < -.0005 ? "down" : "flat"); c.textContent = pct(shown); }
       para.textContent = R.stories[s.t];
       const held = S.pos[s.t] || 0;
       if (held && R.kind[s.t] !== "dead"){ const g = held * (p[s.t] - pv[s.t]); const e = document.createElement("span"); e.className = "d-pl"; e.textContent = " You " + (g >= 0 ? "made " : "lost ") + money(Math.abs(g)) + "."; e.style.color = g >= 0 ? "var(--up)" : "var(--down)"; para.appendChild(e); }
@@ -333,7 +336,21 @@
   function shareText(){
     const f = S.final, n = dayNum(S.date);
     const sq = S.roundRet.map(x => x > .0005 ? "🟩" : x < -.0005 ? "🟥" : "⬜").join("");
-    return "Hype Cycle Daily #" + n + (f.you > f.mkt ? " 📈" : " 📉") + "\nMy return: " + pct(f.you) + " (market " + pct(f.mkt) + ")\n" + sq + "\n" + location.origin + location.pathname + "?mode=daily";
+    return "Hype Cycle Daily #" + n + (f.you > f.mkt ? " 📈" : " 📉") + "\nMy return: " + pct(f.you) + " (market " + pct(f.mkt) + ")\n" + sq + "\n" + SHARE_LINK;
+  }
+  // The share sheet and its card live in index.html (window.HCE.share), which the class game's podium uses too.
+  // The card shows this player's own numbers and nothing else; it is drawn in the browser and sent nowhere.
+  async function shareResult(){
+    const t = shareText(), f = S.final, n = dayNum(S.date);
+    try {
+      if (H.share && await H.share({kind: "daily", text: t, opener: "dShare", name: "hype-cycle-daily-" + n + ".png",
+        alt: "Your result card: Daily Challenge #" + n + ", your return " + pct(f.you) + ", the Daily 500 " + pct(f.mkt) + ".",
+        data: {n, you: f.you, mkt: f.mkt, rounds: S.roundRet.slice(0, ROUNDS), youLine: S.history.map(h => h.you / START_CASH * 100), mktLine: S.history.map(h => h.mkt), streak: stats().streak}})) return;
+    } catch (e){}
+    // No sheet on this page (an old copy of index.html): the text alone, as before.
+    try { if (navigator.share){ await navigator.share({text: t}); return; } } catch (e){ if (e && e.name === "AbortError") return; }
+    try { await navigator.clipboard.writeText(t); H.toast("COPIED", "Your result is on the clipboard. Paste it anywhere!"); }
+    catch (e){ H.toast("COULDN'T COPY", "Copying isn't allowed here. Reload the page and try Share my result again."); }
   }
   let tickTimer = null;
   function renderFinal(){
@@ -358,13 +375,8 @@
     const lg = document.createElement("div"); lg.className = "legend"; lg.innerHTML = '<span><i style="background:var(--c1)"></i>You</span><span><i style="background:var(--c2)"></i>Daily 500 Index</span>'; box.appendChild(lg);
     const acts = document.createElement("div"); acts.className = "d-actions";
     if (!S.practice){
-      const sh = document.createElement("button"); sh.type = "button"; sh.className = "primary"; sh.textContent = "Share my result";
-      sh.addEventListener("click", async () => {
-        const t = shareText();
-        try { if (navigator.share) { await navigator.share({text: t}); return; } } catch (e){}
-        try { await navigator.clipboard.writeText(t); H.toast("COPIED", "Your result is on the clipboard. Paste it anywhere!"); }
-        catch (e){ window.prompt("Copy your result:", t); }
-      });
+      const sh = document.createElement("button"); sh.type = "button"; sh.className = "primary"; sh.id = "dShare"; sh.textContent = "Share my result";
+      sh.addEventListener("click", shareResult); // opens the sheet: the card, then Share, Save picture or Copy text
       acts.appendChild(sh);
     }
     const pr = document.createElement("button"); pr.type = "button"; pr.textContent = "Play a practice market"; pr.addEventListener("click", () => start(true)); acts.appendChild(pr);

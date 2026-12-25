@@ -24,6 +24,9 @@ style, its shapes, surfaces and light, and check every model against them.
 - Something not in the table: name what makes the original recognisable at a glance and build that.
 - If the subject could go two ways ("a racing game"), use the style of whatever the owner named. If they named nothing,
   pick one and say which.
+- **Ask for polish.** Claude keeps visuals simple unless told otherwise (Arjun has seen this), so end the task of every agent that
+  makes something players see with: "Make visuals look better." Without a team, hold your own work to the same line. It means better
+  work inside the chosen style: a blocky game stays blocky.
 - Don't mix styles. A realistic car on a blocky street makes both look wrong.
 - "As real as possible" is the High setting. Phones and school laptops get a lighter version of the same look, so use
   `game-performance` and quality tiers.
@@ -38,7 +41,8 @@ style, its shapes, surfaces and light, and check every model against them.
   or copy its points, textures or animation.
 - No asset packs, model generators or `.glb` / `.gltf` / `.fbx` / `.obj` files, even free or CC0 ones. This overrides
   the general skills that suggest them (`create-game-assets`, `threejs-gltf-loading`).
-- What is fine to use: three.js, and this repo's own shared code (`modelkit.js`, `carkit.js`, `scenery.js`,
+- What is fine to use: three.js, the engine tools in `lib/engine/` (physics, paths, noise; see the `engine-tools` skill,
+  and use it for every new high-end 3D game), and this repo's own shared code (`modelkit.js`, `carkit.js`, `scenery.js`,
   `motionkit/`, `netsmooth.js`). MotionKit's recorded moves are already in the repo and credited.
 - Older games with downloaded art keep it until an owner asks for a replacement. Don't add more to them.
 - If something truly can't be made in code (a famous painting, say), ask the owner before using a file.
@@ -77,7 +81,7 @@ people" until it opens, except its notes file and README line.
 ### Hooking it into the site
 
 - [ ] When it opens to everyone: a card in `e63334287a3deaa3/index.html`, `<meta name="robots" content="index,follow">`, a canonical link to its ascoding11.com address and an entry in `sitemap.xml` (secret, preview and archived games stay `noindex` and out of the sitemap; see Games in `CLAUDE.md`).
-- [ ] Add its name (lower case, dashes) and its folder to the `GO` list at the top of `404.html`, so its own address, ascoding11.com/<name>, opens it: the address bar shows it while the game is open (see `_docs/site/typed-game-addresses.md`). Check with `node .claude/scripts/address_check.mjs`.
+- [ ] Add its name (lower case, dashes) and its folder to the `GO` list at the top of `404.html`, so its own address, ascoding11.com/<name>, opens it: the address bar shows it while the game is open (see `_docs/site/typed-game-addresses.md`). Then run `node .claude/scripts/gen_address_pages.mjs` (the page that gives a sent link its name and picture) and check with `node .claude/scripts/address_check.mjs`.
 - [ ] Load the shop inside the game: `<script src="/e63334287a3deaa3/gameshop.js" data-game="<folder>" defer></script>` (see `_docs/site/gameshop.md` for where its button goes). Looks are only ever won by chance, in drops, never picked and bought; a game that draws its own looks asks `GameShop` which ones the player has. `shop/tests/gameshop.test.mjs` fails for a game with a card and no tag.
 - [ ] Add its folder to `OWN` in `e63334287a3deaa3/keepsave.js`, with how its storage keys start, so an old tab never saves over a newer one (see `_docs/site/keepsave.md`).
 - [ ] If the game shows ads, follow the existing `AD_SLOT` pattern and leave `AD_SLOT` empty; Arjun fills it in, and load `/adrefresh.js` in the `<head>`. Mark in-game touch buttons that aren't inside `#touch` with `data-no-ad-refresh`, so tapping them during play never reloads an ad.

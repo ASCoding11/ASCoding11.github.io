@@ -55,8 +55,9 @@
       await later(() => { MO.R.hideWeapon = true; MO.player.pos.set(-2, 0, 22); MO.R.camera.position.set(v[0], v[1], v[2]); MO.R.camera.lookAt(v[3], v[4], v[5]); MO.R.camera.updateMatrixWorld();
         if (MO.R.noCard) { const f = $('t-foot'); f.textContent = MO.T('This browser is drawing without your graphics card, so the game will run slowly. Turn on graphics acceleration in the browser\'s settings, then reload the page.'); f.style.color = 'rgba(232,227,214,.85)'; }
         if (MO.jobs) MO.jobs.show(figs[0]); MO.enemies.prime(); MO.R.ask(); });
+      for (const f of figs) await later(() => MO.wounds.prime(f));      // (while the graphics card builds: what the first hit needs)
       for (const t0 = performance.now(); performance.now() - t0 < 12000 && !MO.R.built();) await later(() => {});      // (12 s at most: warm() waits for whatever is left)
-      await later(() => { MO.R.warm(); figs.forEach((s) => s.remove()); booted = true; bootStep(1); window.__ready = true;
+      await later(() => { MO.R.warm(); MO.wounds.prime(figs[0], true); figs.forEach((s) => s.remove()); booted = true; bootStep(1); window.__ready = true;
         M.state = 'title'; if (!ahead) show(accepted() ? 'title' : 'note'); $('title').classList.remove('loading'); requestAnimationFrame(frame); MO.emit('ready');
         // Deploy (or the like) was pressed while it was loading: the loading screen stays until the mission's own fade has done its work under it (650 ms, deploy)
         const go = wanted; wanted = null; if (go) { MO.input.locked = document.pointerLockElement === canvas; go(); } setTimeout(() => $('boot').classList.add('done'), go ? 700 : 0); });

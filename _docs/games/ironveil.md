@@ -106,6 +106,39 @@ loudness range of `play.js --sound` fell from about 5.6 to 5.0 LU, and with the 
 `audio.js` `play()` also looks whether something solid stands between you and a placed sound, once, as it starts: a step then loses most of its
 top and 40% of its level, a gun 30%, a blast 15%. Warzone has neither (`MO.mp`), since what you hear of other players there is part of the match.
 
+**What an explosion looks like (25 December 2026; test: `tests/blast.js`).** `js/blast.js`, campaign only: `F.explosion` (`fx.js`) hands the
+look to `MO.fx.burst` when that file is there and keeps the shake, the buzz and the white burst on snow. Warzone does not load it and shows the
+older one, since how much smoke hides you is part of a match. The old one was a soft yellow ball for half a second, a glowing ring and one even grey
+puff above the grass. Now: a flash of two or three frames, fire that is smoke a tenth of a second later, earth thrown up in spikes and falling back,
+dust running out along the ground, a dirty cloud that stops at once and leaves on the wind, and thin haze to about 6 s. From size 1.2 up (a
+charge, a fuel wagon) there is a fireball for about a second and a black column. The earth takes its colour from the ground (`N.earth`; snow, stone, mud), and
+nothing is thrown up by one more than 1.6 m in the air. Damage and what men can see are as they were. The puffs are one pool (420; 240 on low) drawn back to
+front in one call; their billows come from a 128-texel texture made at the start. Three at once cost no more to draw than three of the
+old ones. Numbers are in `MO.fx.B`: `sky` is above 1 because the ground also gets the sky's reflection, and without it the smoke is black beside it.
+
+**How they turn, set off and stop (25 December 2026; test: `tests/steer.js`).** Campaign only, theirs and the squad's: `FL.steer` in `js/flank.js`
+(numbers in `FL.C`), asked by `enemy.js` and `squad.js` where a man walks his route. A man at a run used to change course in one picture: some 11
+jumps of over 1.2 m/s sideways in every 100 m, and in the squad about 100, some of 9 m/s; and he stopped dead. Now he slows to half before a sharp
+corner and looks into it, his course swings round (8 radians a second, 16 near the corner), he runs only once he faces about the way he is
+going, and takes a step to stop. Under 1 jump in 100 m is left (the squad 0 to 12, small ones) at the same pace over a route (3.8 m/s), and the lean `pose()` gives
+a man who turns or brakes now shows. A route a mission sends up a stair (`climb`) is left as it was. Rail Yard's sprint is no easier for it: 6 of 24 on
+Regular with it and without.
+
+**They work the bolt, run dry and reload (25 December 2026; test: `tests/drill.js`).** `js/drill.js`, campaign only, as `nerve.js`; its numbers are
+`MO.TUNE.drill`. A rifleman stood still between his shots and nobody but you ever ran out. Now a rifleman works his bolt after each shot and reloads after
+five; a submachine gun has 28 rounds; your own men have eight and the clip's ping. A man who runs dry in the open runs to cover if there is some near and
+reloads behind it, or kneels where he is (so do the guards posted to wait for you, `sharp`). For those 2.4 to 2.8 seconds he can't shoot, and you see and
+hear it (to 26 m). A man on a machine gun never reloads. What moves is a bone of its own on the weapon, `work` (`enemy.js`; `c.part` in `arms.js` puts the
+magazine or the bolt on it), at rest in Warzone and for everyone who is not reloading; `pose()` asks `MO.drill` where the weapon and each hand go. So that a
+fight stays as hard, he waits less between shots while he has rounds (`pace`): without that a man who only sprints got to Rail Yard's truck in 14 tries of 20
+on Regular; with it in 20 of 60, against 15 of 50 before there were reloads.
+
+**No way there (25 December 2026; test: `tests/routes.js`).** `P.path` (`js/phys.js`, shared with Warzone's bots) used to find out that a place cannot be
+walked to by filling the map, 9000 cells at a time and again through every `P.via`: 5 to 28 ms. A squad man without a route asked again in every picture, so with
+you up a stair, on a stage or behind a fence a step of the game took 33 ms on the crossroads, chateau and clocktower maps, against half a millisecond elsewhere. Now
+each grid is divided once into areas that hang together (`areas()`), and two places in different ones have no way between them, said at once. The
+routes are the same ones as before (40,000 pairs over all eight maps, none different), and a squad man asks again after 0.7 s (`noWay`).
+
 **Walking round corners and each other (December 2026).** `PHYS.gridClear` (`js/phys.js`, shared with Warzone's
 bots) checks a straight line for the man's middle and both shoulders (0.32 m) and never cuts the corner of a cell,
 so a route can't shave a wall he would catch on. In the campaign two men in each other's way step round one another,
@@ -701,7 +734,10 @@ gun's camera would see it, 33 shaders of 73 that nothing ever used, and loading 
 workspace. **Anything first made in a fight must be made once behind the loading screen too**, or the picture stops
 while its shader is built: `MO.jobs.show` (the grenade a grenadier holds up, which used to stop it just when you had a
 second to shoot him) and `MO.enemies.prime` (the ammunition pouch) do that in `main.js`. Test: `tests/warm.js`
-(`Q=high` or `medium` for the other presets), which names whatever was built late. Each preset also says how often the shadow map is redrawn, `shadowEvery`, how far from you a figure
+(`Q=high` or `medium` for the other presets), which names whatever was built late. The same goes for sums: the first wound on a man
+needs his figure's triangles sorted by bone, 5 to 20 ms for each loadout, and until 25 December 2026 that was done as the round struck him, so the picture
+stopped as you hit your first man of each kind. `MO.wounds.prime` does it for every loadout while the shaders are built (a table for each geometry,
+`part()`), and puts one round through a man and lets him fall unseen, so the browser has met that code too: the first hit went from about 23 ms to 3 to 5. Each preset also says how often the shadow map is redrawn, `shadowEvery`, how far from you a figure
 still casts a shadow, `figShadow`, within how many metres of you a soldier is drawn in full detail, `figFine` (14 on
 High, 9 on Medium, further when you aim), beyond how many he is drawn thinned, `figThin` (25 on Low, 36 on Medium,
 50 on High), and how sharp a texture stays when seen at a slant, `aniso` (the colour, then the relief and roughness:
@@ -1224,6 +1260,16 @@ and so is each of a bush's masses (each has a stream of its own): Low builds coa
 leaf cards, and three of a bush's ring of masses, a little bigger. They cost about 4 to 8% more triangles a frame on
 Low and 6 to 15% on High, with the same number of draw calls.
 
+**Words at the foot of the picture on a computer (25 December 2026; test: `tests/lines.js`).** A radio line is up to three lines long and grows upward; the notice
+(`#h-msg`, "Stop the runner...") and the prompt (`#h-prompt`) stand at 70% and 62% of the height, or, in a low window, just above where a third line would be, because at 960x540
+the notice was printed through it. The test reads every radio line, notice and prompt from the source and tries the longest together in eight windows and both languages.
+
+**Where the sounds are made (25 December 2026; test: `tests/sounds.js`).** The 188 sounds take about two seconds of sums once Deploy has been pressed (only then is
+the sample rate known). They used to be done between the frames, in bites of up to 50 ms, so the first seconds of every mission stuttered. Now `js/audio.js` starts
+itself as a Worker (`sendOut()`; the last lines of the file are the Worker's side), two sounds asked for at a time, in the same order as before, and handed over
+without a copy; the same samples to the last one. The three menu sounds are still made at once on the page. A browser without Workers, or one whose Worker breaks or
+gives no answer in 8 s, makes them on the page as before. `MO.audio._drain()` (tests) fetches everything home and finishes it there.
+
 **Sound mix (December 2026):** every layer (the guns with every other sound, the rain bed with the distant battle,
 and the music) goes into the master compressor 8 dB down (`MIX_IN` in `audio.js`), comes out 3.5 dB up (`MIX_OUT`)
 and passes a tanh soft clip whose ceiling is 1 dB under full scale (`CEIL`) before the Volume slider. Until then the
@@ -1271,6 +1317,8 @@ prints what the scripted player saw (the game's state, health, ammunition, the s
 nearest soldiers), and it waits on the game's state, not on fixed times, so it can run while the machine is busy;
 running two at once is a cheap way to find a fault that only shows on a slow machine. A check that stops (a browser
 that dies, a wait that runs out) counts as a failure and the run goes on.
+A test that draws should stub `Element.prototype.requestPointerLock` (as `tests/drill.js` does): a browser without a screen that holds the pointer sends
+itself mouse moves without end (145,000 in two pictures), and each picture takes 10 seconds instead of half a one. A real computer does not do this.
 
 **Saving:** `localStorage` `ironveil:save` = `{v: 2, settings: {quality, sens, invertY, vol, music, fov, blood,
 keys, autoReload, diff, shake, flash}, missions: {nightdrop: {done, best, time}, radiomast: {...}, bridge: {...}},
@@ -1343,7 +1391,12 @@ fists (`MO.gunModel.buildNadeHands`) and the grenades on it are one small rig on
 during a throw; the sounds are `nade_off`, `nade_pin` and `nade_lever`; 3.2 s fuse, kills within about 7 m it can
 see, hurts you within 6 m, the bang alerts the area; soldiers throw the same grenade through `MO.actions.launch`,
 half as hard on their own side, and while one lies within 12 m the HUD shows a red arrow toward it and its distance,
-`#h-nade`), T inspect the weapon, M map (a paper sketch, north up: the ground from the paint mask (lane, mud, grass,
+`#h-nade`; since 25 December 2026 it lands in the same place on every screen (test: `tests/lands.js`; numbers: `NADE`):
+it flies in steps of 1/180 s whatever the picture rate, with one bounce, where the same throw used to come to rest up
+to 5 m apart at 60 and 120 pictures a second, or with the aim a hair higher. A level throw stops about 18 m off, a
+raised one 22 to 26. A soldier's rolls about two metres on, so `lob()` aims two metres past you, give or take one and
+a half: stand still and it costs you about 26 of your 100, much as before. Warzone keeps the old flight (`flyMp`) and
+the old aim, because every player's page works out the flight of every grenade for itself), T inspect the weapon, M map (a paper sketch, north up: the ground from the paint mask (lane, mud, grass,
 running water), a 20 m grid, the colliders (buildings, walls, hedges, fences), the mission's place names
 (`mapNotes`), then the targets you can act on, the exit once open, your ping and your position, with a key
 underneath; nothing about the enemy), V ping a spot for 10 s, Tab or Caps Lock the status panel, Esc pause. 1 and 2

@@ -161,6 +161,8 @@ body.touch #scope .sc-hint{left:calc(var(--gl) + 98px);bottom:auto;top:calc(var(
 .h-prompt u{display:block;width:160px;height:3px;background:var(--faint)}.h-prompt u s{display:block;height:100%;width:0;background:var(--brass)}
 .h-msg{position:absolute;left:50%;top:70%;transform:translateX(-50%);font-family:var(--f-ui);font-weight:500;font-size:16px;letter-spacing:.2em;text-transform:uppercase;opacity:0;white-space:nowrap}
 .h-msg.on{animation:msg 2.6s ease forwards}
+/* (in a low window on a computer: above a radio line of three lines, and the prompt above that) */
+@media (min-width:641px){body:not(.touch) .h-msg{top:min(70%,calc(100% - var(--gb) - 190px))}body:not(.touch) .h-prompt{top:min(62%,calc(100% - var(--gb) - 236px))}}
 /* the hint stands under the horizon, over the radar: at 38% it lay on the markers and, on a narrow window, on the crosshair (until 23 December 2026) */
 #h-hint{position:absolute;left:var(--gl);bottom:calc(var(--gb) + var(--rs) + 34px);max-width:min(420px,44vw);padding:8px 14px 9px 12px;background:rgba(9,11,13,.55);border-left:3px solid var(--brass);display:grid;grid-template-columns:auto auto;justify-content:start;align-items:center;gap:7px 12px;opacity:0;transform:translateX(-8px);transition:opacity .3s,transform .3s}
 #h-hint.on{opacity:1;transform:none}
@@ -588,7 +590,7 @@ else {
   // WWII Frontline: Warzone: the name filter, smooth movement for other players, the game relay (as the site's other online games) and the mode itself
   if (!window.IV_MP) files.splice(files.indexOf('js/main.js'), 0, 'js/record.js', 'js/service.js');      // the campaign's service record
   if (window.IV_MP) files.splice(files.indexOf('js/main.js'), 0, '/namefilter.js', '../netsmooth.js', '../colyseus.js', '../netrelay.js', '../netrelay-config.js', 'js/mp.js', 'js/record.js', 'js/bots.js', 'js/hold.js');
-  else files.splice(files.indexOf('js/wounds.js'), 0, 'js/jobs.js', 'js/nerve.js', 'js/flank.js');      // the campaign's officers, grenadiers and runners; near misses and grenades; how they come for you
+  else files.splice(files.indexOf('js/wounds.js'), 0, 'js/jobs.js', 'js/nerve.js', 'js/flank.js', 'js/drill.js'), files.splice(files.indexOf('js/weather.js'), 0, 'js/blast.js');      // the campaign's officers, grenadiers and runners; near misses and grenades; how they come for you; and what an explosion looks like
   files.unshift('js/title.js');      // the loading screen and the title menu: first, so the soldier is drawing while the rest downloads
   for (var i = 0; i < files.length; i++) document.write('<script src="' + files[i] + '"><\/script>');
   // the Locker's files, once the game has started, for a player who may see it (captains.js can also say so later, or take it back)

@@ -53,6 +53,31 @@ export default {
       for (let i = 1; i <= 3; i++) { await go(false); await t.run(100); t.check(await t.eval(() => __bs.CTF.flags.some(f => f.state === 'carried' && f.carrier === __bs.G.player)), 'touching the other flag did not pick it up'); await go(true); await t.run(100); t.same(await score(), [i, 0], `the score after ${i} flags`); }
       await over(t); t.check(new RegExp((await t.eval(() => ['BLUE', 'RED'][__bs.G.player.team])) + ' TEAM WINS').test(await t.text('#endTitle')), 'the title: ' + await t.text('#endTitle'));
     },
+    'the Storm Core fills your shield, makes your shots hit harder for a while, and comes back': async t => {
+      await t.press('#btnSolo'); t.need(await alone(t, true), 'no clear line on any roof'); await t.run(300); const spot = await t.eval(() => { const p = __bs.G.player.pos; return [p.x, p.z]; }), to = ([x, z]) => t.eval(([x, z]) => { const p = __bs.G.player; p.pos.set(x, 0, z); p.vel.set(0, 0, 0); }, [x, z]);
+      const hit = async w => { await t.eval(() => { const { G } = __bs; __b.hp = __b.sh = 100; G.player.pitch = -0.08; for (const g of G.player.weapons) g.ammo = g.st.mag; }); await t.run(400); t.need(await shoot(t, () => __b.hp + __b.sh < 200), 'no shot landed ' + w); return t.eval(() => 200 - __b.hp - __b.sh); };
+      const plain = await hit('before'); await t.eval(() => { __bs.G.player.sh = 0; }); t.check(await t.eval(() => __bs.CORE.mesh.visible), 'the core is not on its tower'); await to(await t.eval(() => [__bs.CORE.x, __bs.CORE.z])); await t.run(100); t.same(await t.eval(() => [__bs.G.player.sh, __bs.CORE.mesh.visible]), [100, false], 'your shield, and whether the core is still there, after touching it');
+      await to(spot); const strong = await hit('with the core'); t.check(strong > plain * 1.15, `a shot does ${plain} without the core and ${strong} with it`); await t.run(15000); t.same(await hit('after the core'), plain, 'what a shot does once the core has run out'); t.check(!await t.eval(() => __bs.CORE.mesh.visible), 'the core is back after sixteen seconds'); await t.run(20000); t.check(await t.eval(() => __bs.CORE.mesh.visible), 'the core never came back');
+    },
+    'a flag lies where its thief is shot, and goes home when its own side touches it': async t => {
+      await t.press('[data-mode=ctf]'); await t.press('#btnSolo'); await t.run(100); t.need(await alone(t, true), 'no clear line on any roof'); t.check(await t.eval(() => __b.team !== __bs.G.player.team), 'the bot in front of you should be on the other team');
+      await t.eval(() => { const { G, CTF } = __bs, p = G.player; window.__f = CTF.flags.find(f => f.team !== p.team); const at = p.pos.clone(); window.__back = () => { p.pos.copy(at); p.vel.set(0, 0, 0); }; p.pos.set(__f.spot.x, 0, __f.spot.z); }); await t.run(100); t.same(await t.eval(() => __f.state), 'carried', 'the flag you ran into');
+      await t.eval(() => { __back(); window.__armed = 1; for (const w of __b.weapons) if (w) w.reloadT = 0; __bs.G.player.sh = 0; __bs.G.player.hp = 1; }); await t.needs(() => !__bs.G.player.alive, 8000, 'a bot six metres away never hit you'); await t.run(34); t.same(await t.eval(() => [__f.state, Math.hypot(__f.x - __bs.G.player.pos.x, __f.z - __bs.G.player.pos.z) < 2]), ['dropped', true], 'the flag after its thief is shot, and whether it lies there');
+      await t.eval(() => { window.__free = 1; __b.pos.set(__f.x, 0, __f.z); }); await t.run(100); t.same(await t.eval(() => [__f.state, __f.x === __f.spot.x && __f.z === __f.spot.z, __bs.CTF.score]), ['home', true, [0, 0]], 'the flag after its own side touches it, whether it stands on its spot, and the score');
+    },
+    'one of today’s guns you took and upgraded is still yours when the shop has changed': { spec: { date: '2026-12-20T23:59:50-05:00' }, test: async t => {
+      await t.press('[data-scr=shop]'); const [id, name] = await t.eval(() => { const b = document.querySelector('#scr-shop [data-act=get]'); return [b.dataset.id, b.closest('.gun').querySelector('.nm').textContent]; }), mine = `[data-id="${id}"]`;
+      await t.press(`[data-act=get]${mine}`); await t.press(`[data-act=up]${mine}`); await t.press(`[data-act=equip]${mine}`); const have = () => t.eval(name => { const s = [...document.querySelectorAll('#scr-loadouts .slot.filled')].find(e => e.querySelector('b').textContent === name); return s ? s.querySelector('.muted').textContent.split(' · ').pop() : 'not there'; }, name);
+      for (const w of ['when its day is over', 'and when the game is opened again after that']) {
+        if (w[0] === 'a') await t.load(true); await t.run(15000); await t.press('[data-scr=shop]'); t.same(await t.eval(id => [document.querySelectorAll('#scr-shop .new').length > 0, !!document.querySelector(`#scr-shop [data-id="${id}"]`)], id), [true, false], 'whether the shop has guns of the day, and still yours, ' + w);
+        await t.press('[data-scr=loadouts]'); t.same(await have(), 'Lv2', `“${name}” in your loadout ${w}`);
+      }
+    } },
+    'the length and the number of bots you choose are the match you get': async t => {
+      const match = async () => { await t.press('#btnSolo'); await t.run(100); return t.eval(() => { const { G } = __bs; return [G.chars.filter(c => c.isBot).length, Math.ceil(G.left / 60)]; }); }, was = await match(); await t.eval(() => document.exitPointerLock()); await t.run(50); await t.press('#btnQuit');
+      await t.press('[data-scr=settings]'); const pick = async sel => { const v = await t.eval(sel => [...document.querySelector(sel).options].filter(o => !o.selected).pop().value, sel); await t.page.selectOption(sel, v); return +v; }, want = [await pick('#sBots'), await pick('#sMin')]; t.check(want[0] !== was[0] && want[1] !== was[1], `what the settings showed is not the match you had: ${was}`);
+      await t.load(true); t.same(await match(), want, 'the bots and the minutes in a match, once the game is opened again');
+    },
   },
   online: {
     join: async (t, room) => { await t.page.fill('#room', room); await t.press('#joinRoom'); await t.needs(() => !document.querySelector('#lobby').hidden && document.querySelectorAll('#lobbyList li').length, 12000, 'could not get into the room'); },
@@ -71,6 +96,12 @@ export default {
     { name: 'coming back takes ten seconds', find: 'v.respawnT = 3.2;', put: 'v.respawnT = 10;', test: 'being shot down costs a life, and you come back after three seconds' },
     { name: 'falling off the map does nothing', find: 'if (c.pos.y < -14)', put: 'if (c.pos.y < -1e9)', test: 'a shove off the edge is a kill' },
     { name: 'a captured flag scores nothing', find: 'CTF.score[c.team]++;', put: '', test: 'three captured flags win for the team' },
+    { name: 'the Storm Core does nothing for your shots', find: 'attacker.boostT > 0) amount *= 1.3;', put: 'attacker.boostT > 0) amount *= 1;', test: 'the Storm Core fills your shield, makes your shots hit harder for a while, and comes back' },
+    { name: 'the Storm Core never comes back', find: 'CORE_STATE.t -= dt; if (CORE_STATE.t <= 0)', put: 'if (CORE_STATE.t <= 0)', test: 'the Storm Core fills your shield, makes your shots hit harder for a while, and comes back' },
+    { name: 'a dropped flag stays where it is', find: "f.team === c.team && f.state === 'dropped') { returnFlag(f);", put: "f.team === c.team && f.state === 'dropped') {", test: 'a flag lies where its thief is shot, and goes home when its own side touches it' },
+    { name: 'a gun of the day is gone the next day', find: 'if (d.daily) profile.custom[id] = d;', put: '', test: 'one of today’s guns you took and upgraded is still yours when the shop has changed' },
+    { name: 'every match has nine bots', find: 'return Math.max(0, profile.settings.bots - humans);', put: 'return 9;', test: 'the length and the number of bots you choose are the match you get' },
+    { name: 'every match takes five minutes', find: 'profile.settings.minutes * 60;', put: '300;', test: 'the length and the number of bots you choose are the match you get' },
     { name: 'the profile is never saved', find: "const saveProfile = () => store.set('profile', profile);", put: 'const saveProfile = () => {};' },
     { name: 'a thumb left on the stick when a match ends breaks the next one', find: 'if (!R) return;', put: '', size: 'phone' },
     { name: 'the pause screen does not stop the game', find: "stopped = G.state === 'play' && G.paused && !netActive();", put: 'stopped = false;', size: 'phone' },

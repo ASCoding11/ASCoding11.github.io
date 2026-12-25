@@ -6685,7 +6685,7 @@ function openPause(){
   $('pause').hidden=false;
   const on=session.kind==='online';
   $('pauseSub').textContent=on?(Net.isPublic?'Public world':session.room):session.meta.name;
-  $('pauseMsg').textContent=on?(Net.isPublic?'This is a public world. Anyone can join and build here.':'Send friends the invite link. They open it and enter the code to join you here.')+' Everything built here is saved in the world. The game keeps running while this menu is open.':'Game paused. Your world is saved in this browser.';
+  $('pauseMsg').textContent=on?(Net.isPublic?'This is a public world. Anyone can join and build here.':'Send friends the invite link. They open it to join you here.')+' Everything built here is saved in the world. The game keeps running while this menu is open.':'Game paused. Your world is saved in this browser.';
   $('copyInvite').hidden=!(on&&!Net.isPublic);$('inviteMsg').textContent='';
 }
 function resume(){$('pause').hidden=true;$('win').hidden=true;state='play';lockPointer();updateLook()}
@@ -6996,7 +6996,7 @@ $('respawn').onclick=respawn;
 $('deadQuit').onclick=()=>{respawn();quit()};
 $('copyInvite').onclick=()=>{
   const url=location.origin+'/#'+Net.room,m=$('inviteMsg');
-  const done=ok=>{m.textContent=ok?'Invite link copied. Friends open it and enter the code to join.':url};
+  const done=ok=>{m.textContent=ok?'Invite link copied. Friends open it to join.':url};
   try{navigator.clipboard.writeText(url).then(()=>done(true),()=>done(false))}catch(e){done(false)}
 };
 $('name').addEventListener('change',saveProfile);
