@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Props vs Hunters: you can read the scores again": "Props vs Hunters: las puntuaciones se leen otra vez",
+    "Props vs Hunters": "Props vs Hunters",
+    "Names, finds and points on the Scores panel are dark on cream, on phones and computers.": "Los nombres, hallazgos y puntos del panel de puntuaciones se ven oscuros sobre crema, en móviles y computadoras.",
+    "Play again stays in reach on a sideways phone, and connection messages scroll into view.": "Jugar otra vez queda a mano con el móvil en horizontal, y los mensajes de conexión aparecen a la vista.",
     "Showdown: every card can be read at the showdown": "Showdown: todas las cartas se leen al mostrarlas",
     "Showdown": "Showdown",
     "Cards at the top of the table no longer hide behind the name plates.": "Las cartas de arriba de la mesa ya no quedan detrás de los nombres.",

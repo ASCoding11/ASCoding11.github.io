@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.188.37', title: 'Props vs Hunters: you can read the scores again', kind: 'fix',
+     tags: ['Props vs Hunters'], items: [
+      'Names, finds and points on the Scores panel are dark on cream, on phones and computers.',
+      'Play again stays in reach on a sideways phone, and connection messages scroll into view.']},
     {date: '2026-12-24', version: '2.188.36', title: 'Showdown: every card can be read at the showdown', kind: 'fix',
      tags: ['Showdown'], items: [
       'Cards at the top of the table no longer hide behind the name plates.',
