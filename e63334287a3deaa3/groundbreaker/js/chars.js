@@ -20,7 +20,7 @@
   'use strict';
   var T = THREE, M = GB.M, A = GB.Anim, D = Math.PI / 180;
   var C = GB.Chars = { info: { loaded: false, errors: [], bytes: 0 }, lod: [12, 30] };
-  var ASSETS = 'assets/people/', VERSION = GB.ASSET_V, ANIM_VERSION = '2';
+  var ASSETS = 'assets/people/', VERSION = GB.ASSET_V, ANIM_VERSION = '3';
   var TEMPLATES = {};
 
   // ------------------------------------------------------------------ who is who (made by tools/people, one file each)
@@ -295,7 +295,18 @@
     stumble: { dur: 0.9, clip: 'stumble', c1: 1.2, mask: 'upper', keepWeapon: true },
     blindFire: { dur: 1, hold: true, proc: 'blind', in: 0.15 },
     swim: { dur: 1.3, loop: true, hold: true, proc: 'swim', in: 0.2 },
-    brake: { dur: 0.55, clip: 'brake', c1: 0.7, mask: 'upper', keepWeapon: true }
+    brake: { dur: 0.55, clip: 'brake', c1: 0.7, mask: 'upper', keepWeapon: true },
+    // Ines on her feet (tools/moves/bake.js). go: when the wind-up ends and the fist starts, so the blow itself is quick however long
+    // it was wound up. step: the clip takes a stride of its own, so the feet go where it puts them. soft: walking off ends it
+    right: { dur: 0.62, hit: [0.1, 0.18], go: 0.055, clip: 'cross2', c0: 0.05, c1: 0.98, mask: 'strike', hand: 'r', fist: true, hips: 0.5, in: 0.075, out: 0.24, soft: 0.2 },
+    left: { dur: 0.62, hit: [0.1, 0.18], go: 0.055, clip: 'hook2', c0: 0.04, c1: 0.92, mask: 'strike', hand: 'l', fist: true, hips: 0.4, in: 0.075, out: 0.24, soft: 0.2 },
+    haymaker: { dur: 0.86, hit: [0.17, 0.26], go: 0.115, step: true, clip: 'haymaker', c0: 0.08, c1: 1.1, mask: 'strike', hand: 'r', fist: true, hips: 0.4, in: 0.12, out: 0.3, soft: 0.34 },
+    lunge: { dur: 0.9, hit: [0.05, 0.16], go: 0.001, step: true, clip: 'lunge', c0: 0.28, c1: 1.3, mask: 'strike', hand: 'r', fist: true, hips: 0.3, in: 0.03, out: 0.34, soft: 0.36 },
+    hitChest: { dur: 0.36, clip: 'hitChest', mask: 'strike', in: 0.03, out: 0.2 },
+    hitHead: { dur: 0.42, clip: 'hitHead', mask: 'strike', in: 0.03, out: 0.22 },
+    absorb: { dur: 0.72, clip: 'absorb', c1: 0.86, mask: 'strike', in: 0.03, out: 0.36, soft: 0.1 },
+    absorbRun: { dur: 0.4, clip: 'absorbRun', c1: 0.5, mask: 'upper', in: 0.05, out: 0.24 },
+    halt: { dur: 0.62, clip: 'brake', c0: 0.16, c1: 0.8, mask: 'strike', in: 0.08, out: 0.3, soft: 0.16 }
   };
   C.MOVES = MOVES;
   // where the right hand goes to draw or put away (character frame for a 1.8 m body [x left, y up, z forward]) and
@@ -413,7 +424,8 @@
     if (name === 'gunWhip' && this.held && !this.held.userData.oneHand && !this.held.userData.oneHandMelee) name = 'gunButt';
     var def = MOVES[name]; if (!def) return null;
     o = o || {};
-    if (!o.stack) this.moves = this.moves.filter(function (m) { return m.hold && m.name !== name; });
+    // the one before it is not dropped but fades under it, so one blow runs into the next instead of the body jumping between them
+    if (!o.stack) { var over = Math.max(0.09, (def.in != null ? def.in : 0.08) * 1.6); this.moves = this.moves.filter(function (m) { if (m.hold && m.name !== name) return true; if (m.def.proc) return false; m.old = true; m.hold = false; if (!m.fadeOut || m.fadeOut - m.fadeT > over) { m.w = m.w * (m.fadeOut ? 1 - m.fadeT / m.fadeOut : 1); m.fadeOut = over; m.fadeT = 0; } return true; }); }
     var m = { name: name, def: def, t: 0, speed: o.speed || 1, side: o.side || 1, w: o.w == null ? 1 : o.w, hold: !!def.hold, fadeOut: 0, fadeT: 0, dur: def.dur, env: 0, laps: 0 };
     if (def.clip) {
       var sd = Math.sin(this.st.dir || 0), left = def.clipL && (Math.abs(sd) > 0.2 ? sd > 0 : Math.random() < 0.5);
@@ -424,7 +436,7 @@
     return m;
   };
   AP.endMove = function (name) { this.moves.forEach(function (m) { if (!name || (name.test ? name.test(m.name) : m.name === name)) { if (!m.fadeOut) m.fadeOut = 0.15; } }); };
-  AP.moveOf = function (name) { for (var i = 0; i < this.moves.length; i++) if (this.moves[i].name === name) return this.moves[i]; return null; };
+  AP.moveOf = function (name) { for (var i = 0; i < this.moves.length; i++) if (this.moves[i].name === name && !this.moves[i].old) return this.moves[i]; return null; };
   AP.setAim = function (p, y) { this.aimPT = p; this.aimYT = y; };
   AP.flinch = function (fx, fz, k) {
     // hit FROM direction (world): bend away from it
@@ -634,6 +646,7 @@
     var d = m.def, t = Math.min(m.t, m.dur), c0 = d.c0 || 0, c1 = d.c1 != null ? Math.min(d.c1, m.c.dur) : m.c.dur;
     if (d.hit && m.c.hit != null) {
       var hm = contactT(d), at = m.c.hit;
+      if (d.go && m.c.go != null && t < hm) return t < d.go ? c0 + (Math.max(c0, m.c.go) - c0) * t / d.go : Math.max(c0, m.c.go) + (at - Math.max(c0, m.c.go)) * (t - d.go) / (hm - d.go);
       return t < hm ? c0 + (at - c0) * t / hm : at + (c1 - at) * (t - hm) / Math.max(1e-3, m.dur - hm);
     }
     return c0 + (c1 - c0) * t / Math.max(1e-3, m.dur);
@@ -653,14 +666,14 @@
     this.fulls = this.fulls.filter(function (f) { return !(f.w <= 0 && f.target === 0); });
     this._F = F; this._Fb = Fb;
     // moves
-    var MF = 0, MW = 0, reachW = 0, reach = null, guardW = 0, fist = 0, strikeW = 0, buttW = 0;
+    var MF = 0, MW = 0, SW = 0, reachW = 0, reach = null, guardW = 0, fist = 0, strikeW = 0, buttW = 0;
     for (i = 0; i < this.moves.length; i++) {
       var m = this.moves[i], d = m.def;
       m.t += dt * m.speed;
       if (m.fadeOut > 0) { m.fadeT += dt; if (m.fadeT >= m.fadeOut) { m.done = true; continue; } }
       if (d.loop && m.t >= m.dur) { m.t %= m.dur; m.laps++; }
       if (m.t >= m.dur && !m.hold) { m.done = true; continue; }
-      if (d.proc === 'getUp' && m.t > m.dur * 0.6 && (st.speed || 0) > 0.6 && !m.fadeOut) m.fadeOut = 0.25;
+      if ((d.soft ? m.t > d.soft : d.proc === 'getUp' && m.t > m.dur * 0.6) && (st.speed || 0) > 0.6 && !m.fadeOut) m.fadeOut = 0.25;
       m.env = envOf(m);
       if (d.mask === 'full' || d.proc === 'getUp' || d.proc === 'swim' || (d.proc === 'jump')) { MF = Math.max(MF, m.env); if (!d.keepWeapon) MW = Math.max(MW, m.env); }
       if (d.mask === 'pickup' || (d.hand === 'r' && (d.mask === 'upper' || d.mask === 'strike')) || m.name === '_throw') MW = Math.max(MW, m.env);
@@ -669,13 +682,14 @@
         rw *= m.w * (m.fadeOut > 0 ? Math.max(0, 1 - m.fadeT / m.fadeOut) : 1);
         if (rw > reachW) { reachW = rw; reach = d.reach; }
       }
+      if (d.step) SW = Math.max(SW, m.env);
       if (d.pose === 'guard') guardW = Math.max(guardW, m.env);
       if (d.fist) fist = Math.max(fist, m.env > 0.01 ? 1 : 0);
       if (d.clip && (d.mask === 'upper' || d.mask === 'strike')) strikeW = Math.max(strikeW, m.env);
       if (d.butt) buttW = Math.max(buttW, m.env);
     }
     this.moves = this.moves.filter(function (m) { return !m.done; });
-    this._MF = MF; this._guardW = guardW; this._fist = fist; this._strikeW = strikeW; this._buttW = buttW;
+    this._MF = MF; this._stepW = SW; this._guardW = guardW; this._fist = fist; this._strikeW = strikeW; this._buttW = buttW;
     for (i = 0; i < this._ll.length; i++) { var ly = this._ll[i]; ly.t += dt; ly.w = snap ? ly.to : M.approach(ly.w, ly.to, ly.rate, dt); }
     // ---- what the hands do with the weapon
     var held = this.held, gun = held && !held.userData.oneHandMelee, pistol = !!(gun && held.userData.oneHand), up = this._upperName || '', md = this._mode;
@@ -954,6 +968,9 @@
   AP._legs = function (dt, free) {
     var b = this.bones, R = this.root, ry = R.position.y, i, s;
     if (!GB.W || !b.foot_l || this.noFootIK || free < 0.3 || this.airborne || this.moveOf('climb') || this.moveOf('mantle')) { this._fd = null; this._lk = null; return; }
+    // in the air there is nothing to stand on: the legs are as the pose has them (feet drawn towards a street far below stretched the legs out straight, and the
+    // step that puts a left-behind foot back under the body snapped the knees)
+    if (ry - GB.W.ground(R.position.x, R.position.z, ry + 0.55, 0.05, _fg).y > 0.6) { this._fd = null; this._lk = null; return; }
     var mW = this._mW, snap = this._snap;
     b.pelvis.getWorldPosition(_fpl);
     for (i = 0; i < 2; i++) { s = FS[i]; b['foot_' + s].getWorldPosition(_ft[s]); b['foot_' + s].getWorldQuaternion(_fq[s]); }
@@ -981,7 +998,7 @@
       if (h.o.lengthSq() > 1e-6) { _ft[s].addScaledVector(h.o, free); changed = true; }
     }
     // standing: the feet stay where they are on the ground; one steps when it has been left 12 cm or 26 degrees out
-    var lockW = (1 - M.smooth(mW / 0.3)) * free;
+    var lockW = (1 - M.smooth(mW / 0.3)) * free * (1 - this._stepW);
     if (lockW > 0.01 && !this.dead) {
       var L = this._lk, turn = 0.27 * (1 - 0.8 * this._strikeW);   // (in a punch the feet may turn on the spot)
       // put somewhere else (a mission start, a car door) or left far behind: take new ground at once
