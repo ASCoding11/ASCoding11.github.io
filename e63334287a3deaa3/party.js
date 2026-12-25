@@ -160,7 +160,7 @@
     { k: 'ko', n: 'Tumble Trials', d: 'tumble-trials', max: 16, nk: 'tumble-name' },
     { k: 'dz', n: 'Battle Royale', d: 'drop-zone', max: 30, nk: 'driftfall:name' },
     { k: 'bs', n: 'Blockstorm', d: 'blockstorm', max: 12, nk: 'blockstorm:name' },
-    { k: 'lh', n: 'Tower Defense', d: 'lanternhold', max: 4, nk: 'lanternhold:name' },
+    { k: 'lh', n: 'Tower Defense', d: 'lanternhold', max: 4, nk: 'lanternhold:name', ids: { name: 'name', room: 'room', join: 'joinBtn' } },
     { k: 'bf', n: 'Bed Battles', d: 'bunkfall', max: 8, nk: 'bunkfall:name', ids: { name: 'iName', room: 'iRoom', join: 'bJoin' } },
     { k: 'hp', n: 'Dark Splash', d: 'hush-pools', max: 4, nk: 'hushpools:name' },
     { k: 'vq', n: 'Sky Duel', d: 'sky-duel', max: 8, nk: 'skyduel-name' },
@@ -658,7 +658,7 @@
       if (!fr.isConnected) return;
       var d; try { d = fr.contentDocument; } catch (e) { return; }
       var btn = d && d.getElementById(ids.join), room = d && d.getElementById(ids.room);
-      if (!btn || !room || btn.disabled) { if (++tries < 60) setTimeout(tick, 250); return; }
+      if (!btn || !room || btn.disabled) { if (++tries < 180) setTimeout(tick, 250); return; }   // 45 s: a 3D game takes its time on a slow phone
       // Party launches always play under the party name, even over a name the game saved or made up
       // (Egg123, Driver123, Wanderer123, a random Hail Mary team), so the party sees the names it knows.
       var nm = d.getElementById(ids.name), before = g.nk ? store(g.nk) : null, set = '';
