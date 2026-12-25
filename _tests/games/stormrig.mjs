@@ -5,8 +5,9 @@ const faded = async t => { for (let i = 0; i < 300 && !await t.eval(() => getCom
 const opens = async (t, what) => { await t.needs(() => SR.G.running && !SR.Menu.at && !document.querySelector('#load.on'), 15000, `${what} did not open`); await faded(t); await t.run(500); };
 // a button of a menu, by its first words
 const tap = async (t, words) => { await t.needs(w => { document.querySelectorAll('[data-tap]').forEach(b => b.removeAttribute('data-tap')); const b = [...document.querySelectorAll('#screens button')].find(b => b.textContent.startsWith(w)); if (b) b.dataset.tap = 1; return !!b; }, 2000, `there is no “${words}” to press`, words); await t.press('[data-tap]'); };
-// a scene goes by while jump is held
-const skip = async (t, done, ms, say) => { await t.run(300); if (t.touch) await t.finger('touchStart', [await t.mid('#touch [data-act=jump]')]); else await t.page.keyboard.down(' '); await t.needs(done, ms, say); if (t.touch) await t.finger('touchEnd'); else await t.page.keyboard.up(' '); await t.run(100); };
+// a scene goes by with one press, and so does the page that says what it was about: a new press now and then for as long as there is one
+const talks = () => !!SR.sliding || !!(SR.scene && SR.scene.open);
+const skip = async (t, done, ms, say) => { for (const end = ms; ; ) { await t.run(300); ms -= 300; if (await t.eval(done)) return t.run(100); if (ms <= 0) return t.needs(done, 1, say + ` (${end} ms)`); if (!await t.eval(talks)) continue; if (t.touch) { await t.finger('touchStart', [await t.eval(() => !!SR.sliding) ? [200, 200] : await t.mid('#touch [data-act=jump]')]); await t.run(50); await t.finger('touchEnd'); } else await t.key(' ', 50); } };
 const keep = (t, o) => t.eval(o => { localStorage['stormrig:save'] = JSON.stringify(o); }, o);
 // a saved game at a save point, gone on with from the title
 const from = async (t, ch, cp, more = {}) => { await keep(t, { v: 1, ch, done: {}, cpc: ch, cp, ...more }); await t.load(true); await t.press('.list .go'); await opens(t, 'Continue'); t.same(await t.eval(() => [SR.Menu.id, SR.Menu.cp]), [ch, cp], 'the chapter and the save point it goes on from'); };
@@ -48,7 +49,7 @@ export default {
       await t.needs(() => SR.G.cine, 6000, 'face to face with a guard, and Kit is not caught'); await t.needs(() => !SR.G.cine && !SR.G.player.frozen, 5000, 'caught, and it goes no further'); t.same(await t.eval(() => [Math.round(SR.G.player.pos.x), Math.round(SR.G.player.pos.z), SR.Menu.failing || false]), [-11, 3, false], 'where Kit is'); t.same(await kept(t), [1, 1], 'the chapter and the save point');
     },
     'the rig goes down and gets back up, for one charge': async t => {
-      await from(t, 3, 4); await skip(t, () => !SR.G.cine && !SR.G.player.frozen, 15000, 'the scene cannot be skipped'); await t.eval(() => { const P = SR.G.player; P.charge = 2; P.safe = 0; P.god = false; P.hurt(9999, { kind: 'debris', dir: new THREE.Vector3(1, 0, 0), from: P.cpos.clone() }); }); t.check(await t.eval(() => SR.G.player.dead), 'the rig is still flying');
+      await from(t, 3, 4); await skip(t, () => !SR.G.cine && !SR.G.player.frozen, 15000, 'the scene cannot be skipped'); await t.needs(() => SR.Hud.goalText, 9000, 'the storm does not come'); await t.eval(() => { const P = SR.G.player; P.charge = 2; P.safe = 0; P.god = false; P.hurt(9999, { kind: 'debris', dir: new THREE.Vector3(1, 0, 0), from: P.cpos.clone() }); }); t.check(await t.eval(() => SR.G.player.dead), 'the rig is still flying');
       await t.needs(() => !SR.G.player.dead && !SR.G.player.frozen, 9000, 'the rig does not get up again'); t.same(await t.eval(() => [Math.round(SR.G.player.charge), SR.G.player.hp > 0, SR.Menu.failing || false, SR.Menu.cp]), [1, true, false, 4], 'charges, health, whether it is a new try and the save point');
     },
   },
@@ -59,7 +60,7 @@ export default {
     { name: 'half a chapter counts as a time', file: 'js/menu.js', find: 'if (N.whole) d.t =', put: 'd.t =', test: 'the gate: too slow and you start again, in time and chapter 2 opens' },
     { name: 'a guard who catches you does nothing', file: 'js/guard.js', find: "SR.emit('caught', m); m.stop();", put: 'm.stop();', test: 'caught by a guard: back to the bench, and nothing built is lost' },
     { name: 'going down costs nothing', file: 'js/levels/coast.js', find: 'P.charge = Math.max(0, P.charge - 1); return false;', put: 'return false;', test: 'the rig goes down and gets back up, for one charge' },
-    { name: 'pause does not stop the game', file: 'js/main.js', find: 'if (!G.paused) { SR.Cam.turn(In.look, real); acc += dt;', put: '{ SR.Cam.turn(In.look, real); acc += G.paused ? real : dt;' },
+    { name: 'pause does not stop the game', file: 'js/main.js', find: 'if (!G.paused && !page) { SR.Cam.turn(In.look, real); acc += dt;', put: '{ SR.Cam.turn(In.look, real); acc += G.paused ? real : dt;' },
     { name: 'the save is not written', file: 'js/core.js', find: 'localStorage.setItem(GKEY, JSON.stringify(SR.save));', put: '' },
   ],
 };
