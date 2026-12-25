@@ -133,7 +133,7 @@
       var m = o.material, em = m.emissive && (m.emissive.r + m.emissive.g + m.emissive.b) * (m.emissiveIntensity == null ? 1 : m.emissiveIntensity) > 0.001;
       var plain = m.isMeshToonMaterial && !m.transparent && !em && m.side === THREE.FrontSide && !m.vertexColors;
       // parts keep their own shadow flags: a wall that never received shadows must not start to (it shows as speckle); casting is shared
-      var key = (plain ? 'plain' : m.uuid) + (o.receiveShadow ? 'r' : '');
+      var key = (plain ? 'plain' : m.uuid) + (o.receiveShadow ? 'r' : '') + (o.userData.fine ? 'f' : '');   // (fine: trim too small to throw a shadow of its own)
       if (!groups[key]) { groups[key] = { plain: plain, mat: m, pos: [], nor: [], col: [], cast: false, recv: false }; order.push(key); }
       var G = groups[key], g = o.geometry, P = g.attributes.position, N = g.attributes.normal, ix = g.index, n = ix ? ix.count : P.count;
       bkM.multiplyMatrices(bkI, o.matrixWorld); bkN.getNormalMatrix(bkM);
@@ -398,6 +398,60 @@
   var dark2 = null;
   function cap(r, len) { var k = 'cap' + r + ',' + len; return geoC[k] || (geoC[k] = new THREE.CapsuleGeometry(r, len, 4, 10)); }
   function sph(r, ws, hs, ts, tl) { var k = 's' + r + ',' + ws + ',' + (ts || 0) + ',' + (tl || 0); return geoC[k] || (geoC[k] = new THREE.SphereGeometry(r, ws, hs, 0, Math.PI * 2, ts || 0, tl || Math.PI)); }
+  /* A WHOLE PERSON IN ONE DRAW. The parts that move (torso, head, limbs) stay as they are, and posing them works as before,
+     but they are only bones now: the shapes under them are folded into one skinned mesh, each point following its own part. All
+     people share one material: a part's colour and its glow are painted on its points (aGlow; eyes and whites are all glow).
+     People who look the same share their shape too. It is freed once nobody on the lot wears it and 24 newer ones wait. */
+  var wholeM = null, shadeM = null, shapes = {}, spare = [], NOT = new THREE.Matrix4();
+  // each point here follows one part, so read one bone for it and not three.js's usual four: a quarter of the work
+  function oneBone(s) {
+    s.vertexShader = s.vertexShader.replace('#include <skinbase_vertex>', 'mat4 boneM = bindMatrixInverse * getBoneMatrix(skinIndex.x);').replace('#include <skinnormal_vertex>', 'objectNormal = mat3(boneM) * objectNormal;')
+      .replace('#include <skinning_vertex>', 'transformed = (boneM * vec4(transformed, 1.0)).xyz;');
+  }
+  function glowing(s) {
+    oneBone(s);
+    s.vertexShader = 'attribute vec3 aGlow;\nvarying vec3 vGlow;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vGlow = aGlow;');
+    s.fragmentShader = 'varying vec3 vGlow;\n' + s.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += vGlow;');
+  }
+  function whole(g, bones, key, skin) {
+    var S = shapes[key], lists = bones.map(function (b, i) {
+      var l = []; (function walk(o) { if (o !== b && bones.indexOf(o) >= 0) return; if (o.isMesh) l.push(o); o.children.forEach(walk); })(b); return l;
+    });
+    if (!S) {
+      var pos = [], nor = [], col = [], glow = [], bone = [], ix = [], skinC = new THREE.Color(skin), e = new THREE.Color(); g.updateMatrixWorld(true);
+      lists.forEach(function (l, b) {
+        bkI.copy(bones[b].matrixWorld).invert();
+        l.forEach(function (o) {
+          var m = o.material, P = o.geometry.attributes.position, N = o.geometry.attributes.normal, I = o.geometry.index, at = pos.length / 3, i;
+          bkM.multiplyMatrices(bkI, o.matrixWorld); bkN.getNormalMatrix(bkM); bkC.copy(m.color); e.setRGB(0, 0, 0);
+          if (m.isMeshBasicMaterial) { e.copy(bkC).multiplyScalar(m.opacity); bkC.copy(skinC).multiplyScalar(1 - m.opacity); }   // eyes; cheeks let the skin through
+          else if (m.isMeshStandardMaterial) e.copy(bkC).multiplyScalar(0.2);   // buckles and visors
+          if (m.emissive) e.add(new THREE.Color().copy(m.emissive).multiplyScalar(m.emissiveIntensity));
+          for (i = 0; i < P.count; i++) {
+            bkV.fromBufferAttribute(P, i).applyMatrix4(bkM); pos.push(bkV.x, bkV.y, bkV.z);
+            bkV.fromBufferAttribute(N, i).applyMatrix3(bkN).normalize(); nor.push(bkV.x * 127, bkV.y * 127, bkV.z * 127, 0);
+            col.push(bkC.r * 255, bkC.g * 255, bkC.b * 255, 255); glow.push(Math.min(255, e.r * 255), Math.min(255, e.g * 255), Math.min(255, e.b * 255), 0); bone.push(b, 0, 0, 0);
+          }
+          for (i = 0; i < (I ? I.count : P.count); i++) ix.push(at + (I ? I.getX(i) : i));
+        });
+      });
+      var geo = new THREE.BufferGeometry(), n = pos.length / 3, one = new Uint8Array(n * 4); for (var w = 0; w < n; w++) one[w * 4] = 255;
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('normal', new THREE.BufferAttribute(new Int8Array(nor), 4, true));
+      geo.setAttribute('color', new THREE.BufferAttribute(new Uint8Array(col), 4, true)); geo.setAttribute('aGlow', new THREE.BufferAttribute(new Uint8Array(glow), 4, true));
+      geo.setAttribute('skinIndex', new THREE.BufferAttribute(new Uint8Array(bone), 4)); geo.setAttribute('skinWeight', new THREE.BufferAttribute(one, 4, true)); geo.setIndex(ix);
+      S = shapes[key] = { key: key, geo: geo, n: 0 };
+    }
+    // out with the parts. A limb's own mesh becomes an empty group: a cup or a phone hangs from it later
+    lists.forEach(function (l, b) { l.forEach(function (o) { if (o.parent && b > 2 && o === bones[b].children[0]) { var h = new THREE.Group(); h.position.copy(o.position); bones[b].remove(o); bones[b].add(h); } else if (o.parent) o.parent.remove(o); }); });
+    var sk = new THREE.SkinnedMesh(S.geo, wholeM || (wholeM = M.toon({ vertexColors: true }, glowing)));
+    sk.bind(new THREE.Skeleton(bones, bones.map(function () { return NOT; })), NOT); sk.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 1, 0), 1.7);
+    if (!shadeM) { shadeM = new THREE.MeshDepthMaterial(); shadeM.onBeforeCompile = oneBone; }
+    sk.customDepthMaterial = shadeM; sk.castShadow = true; g.add(sk); g.userData.whole = sk; S.n++; g.userData.shape = S; var z = spare.indexOf(S); if (z >= 0) spare.splice(z, 1);
+  }
+  function unwear(g) {
+    var S = g.userData.shape; if (!S) return; g.userData.shape = null; g.userData.whole.skeleton.dispose();
+    if (--S.n < 1) { spare.push(S); if (spare.length > 24) { var o = spare.shift(); delete shapes[o.key]; o.geo.dispose(); } }
+  }
   /* look (the shop's outfits, looks.js) changes the player's colours and adds: stripe (a band down the shirt), hatKind
      'helmet' | 'crown' | 'band' (a headset), glow (the whole suit shines a little), cape, sleeve, boots, badge (its colour). */
   M.person = function (kind, seed, look) {
@@ -458,7 +512,7 @@
       var white = mesh(sph(0.062, 10, 8), FACE.shine, sx * 0.112, HY + 0.035, 0.275, false); white.scale.set(0.85, 1.12, 0.45); head.add(white);
       var eye = mesh(sph(0.044, 10, 8), FACE.eye, sx * 0.112, HY + 0.025, 0.294, false); eye.scale.set(0.9, 1.15, 0.4); head.add(eye);
       head.add(mesh(sph(0.014, 6, 4), FACE.shine, sx * 0.112 + 0.016, HY + 0.05, 0.31, false));
-      var brow = mesh(box(0.1, 0.024, 0.03), hairM || FACE.eye, sx * 0.115, HY + 0.125, 0.27, false); brow.rotation.z = sx * -0.12; head.add(brow);
+      if (!k.hat || k.hatKind) { var brow = mesh(box(0.1, 0.024, 0.03), hairM || FACE.eye, sx * 0.115, HY + 0.125, 0.27, false); brow.rotation.z = sx * -0.12; head.add(brow); }   // (a cap comes down over them)
       var ch = mesh(sph(0.055, 8, 6), FACE.cheek, sx * 0.185, HY - 0.06, 0.245, false); ch.scale.set(1, 0.6, 0.35); head.add(ch);
     });
     head.add(mesh(sph(0.042, 8, 6), skin, 0, HY - 0.035, 0.31, false));          // nose
@@ -490,9 +544,7 @@
       var fr = mesh(sph(0.17, 10, 6, 0, Math.PI / 2), hairM, 0.06, HY + 0.24, 0.17, false); fr.scale.set(1.5, 0.6, 1); fr.rotation.set(0.6, 0, -0.25); head.add(fr);
     }
     g.userData.parts = P; g.userData.kind = kind;
-    // fold each rigid part (hips and belt, torso, head, the four limbs) into a mesh or two: see M.bake
-    var still = new THREE.Group(); g.children.filter(function (c) { return c.isMesh; }).forEach(function (c) { still.add(c); }); g.add(still); M.bake(still);
-    [P.ll, P.rl, P.la, P.ra].forEach(function (l) { M.bake(l.children[0]); }); M.bake(P.torso); M.bake(P.head);
+    whole(g, [g, P.torso, P.head, P.ll, P.rl, P.la, P.ra], kind + JSON.stringify(k), k.skin);
     g.add(g.userData.shade = M.blob(1.15, 1.15));
     return g;
   };
@@ -574,18 +626,18 @@
      a metre nearer than it is, and stops at the shins, so a floor or a doorstep never tints the feet. */
   var GHOST = new THREE.MeshBasicMaterial({ color: 0x2f6bff, depthFunc: THREE.GreaterDepth, depthWrite: false });
   GHOST.onBeforeCompile = function (s) {
+    oneBone(s);
     s.vertexShader = 'varying float vGy;\n' + s.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vGy = (modelMatrix * vec4(transformed, 1.0)).y;\n vec4 gNear = projectionMatrix * vec4(mvPosition.xyz * (1.0 - 0.5 / max(1.0, length(mvPosition.xyz))), 1.0);\n gl_Position.z = gNear.z / gNear.w * gl_Position.w;');
     s.fragmentShader = 'varying float vGy;\n' + s.fragmentShader.replace('void main() {', 'void main() {\n if (vGy < 0.4) discard;');
   };
   M.ghost = function (p) {
-    var ms = []; p.traverse(function (o) { if (o.isMesh && !o.userData.blob && !o.material.transparent) ms.push(o); });
-    ms.forEach(function (o) { var c = new THREE.Mesh(o.geometry, GHOST); c.renderOrder = -1; c.userData.ghost = true; o.add(c); });
-    return p;
+    var o = p.userData.whole, c = new THREE.SkinnedMesh(o.geometry, GHOST);
+    c.bind(o.skeleton, NOT); c.boundingSphere = o.boundingSphere; c.renderOrder = -1; c.userData.ghost = true; o.add(c); return p;
   };
   M.solid = function (g) { g.traverse(function (o) { if (o.isMesh && !o.material.transparent) o.renderOrder = -2; }); return g; };
   M.drop = function (g) {
-    if (g.parent) g.parent.remove(g);
-    var shared = new Set(Object.keys(geoC).map(function (k) { return geoC[k]; })); g.traverse(function (o) { if (o.isMesh && !shared.has(o.geometry)) o.geometry.dispose(); });
+    if (g.parent) g.parent.remove(g); unwear(g);
+    var shared = new Set(Object.keys(geoC).map(function (k) { return geoC[k]; })); g.traverse(function (o) { if (o.isMesh && !o.isSkinnedMesh && !shared.has(o.geometry)) o.geometry.dispose(); });
   };
 
   // slacking poses, laid over the walk cycle: 'sit' (on a bench), 'nap' (sitting on the ground, head down),

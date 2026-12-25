@@ -192,22 +192,49 @@
 
     // ---------- town: houses, trees, lamps, fences
     var HOUSE_COLS = [0xff8fb0, 0x7fd8ff, 0xffd86b, 0x8fe87a, 0xc8a2ff, 0xffb070, 0x6fe8d0, 0xfff1d6], ROOF_COLS = [0xff3d5e, 0x3d6bff, 0xff8a1f, 0x9a4dff, 0x1fb88a];
+    /* A house: flat colour on a box looked like a box, so what a wall has in real life stands out from it or sits in it. A stone
+       foot, white corner boards and eaves, windows set back in a frame with a sill, a door with a step and a small roof. The
+       fine parts throw no shadow of their own (fine: M.bake keeps them apart), and on low quality the sides and back get plain ones. */
+    var glassM = std(0x8fe0ff, 0.2, 0, { emissive: 0x2a6a9a }), stone = std(0xcfc6dc, 0.9), trimM = std(0xffffff, 0.8), step = std(0xe3dcea, 0.9);
+    var doorsteps = [];   // for W.floors, which is made further down
     function house(x, z, rot, i) {
-      var g = new THREE.Group(), w = 9 + (i % 3) * 2, d = 8, h = 4.2 + (i % 2) * 2.6;
-      g.add(mesh(box(w, h, d), std(HOUSE_COLS[i % HOUSE_COLS.length], 0.85), 0, h / 2, 0));
+      var g = new THREE.Group(), w = 9 + (i % 3) * 2, d = 8, two = i % 2, h = 4.2 + two * 2.6, wall = std(HOUSE_COLS[i % HOUSE_COLS.length], 0.85), roofM = std(ROOF_COLS[i % ROOF_COLS.length], 0.8), doorM = std(ROOF_COLS[(i + 2) % ROOF_COLS.length], 0.7);
+      function put(p, bw, bh, bd, m, bx, by, bz) { var o = mesh(box(bw, bh, bd), m, bx, by, bz, false); o.userData.fine = true; p.add(o); return o; }
+      g.add(mesh(box(w, h, d), wall, 0, h / 2, 0));
+      put(g, w + 0.24, 0.45, d + 0.24, stone, 0, 0.225, 0); put(g, w + 0.3, 0.26, d + 0.3, trimM, 0, h - 0.13, 0);
+      [-1, 1].forEach(function (sx) { [-1, 1].forEach(function (sz) { put(g, 0.3, h - 0.2, 0.3, trimM, sx * (w / 2 - 0.09), h / 2, sz * (d / 2 - 0.09)); }); });
       // a gable roof: a three-sided prism along the house, ridge up, flat faces (the old one was a pyramid on its side,
       // which read as a diamond stuck through the house from the road)
       var rr = (d / 2 + 0.5) / 0.866, rh = 2.3 + (i % 3) * 0.5, rsx = rh / (1.5 * rr);
       var rgeo = new THREE.CylinderGeometry(rr, rr, w + 0.9, 3, 1, false, Math.PI / 2).toNonIndexed(); rgeo.computeVertexNormals();
-      var roof = mesh(rgeo, std(ROOF_COLS[i % ROOF_COLS.length], 0.8), 0, h + 0.5 * rr * rsx - 0.02, 0);
+      var roof = mesh(rgeo, roofM, 0, h + 0.5 * rr * rsx - 0.02, 0);
       roof.rotation.z = Math.PI / 2; roof.scale.set(rsx, 1, 1); g.add(roof);
-      g.add(mesh(box(0.9, 1.6, 0.9), std(HOUSE_COLS[(i + 3) % HOUSE_COLS.length], 0.85), w * 0.28, h + rh * 0.55, -d * 0.18));
-      var win = std(0x8fe0ff, 0.2, 0, { emissive: 0x2a6a9a });
-      for (var k = -1; k <= 1; k += 2) { g.add(mesh(box(1.4, 1.2, 0.08), win, k * w * 0.25, h * 0.55, d / 2 + 0.02, false)); }
-      g.add(mesh(box(1.2, 2.1, 0.1), std(ROOF_COLS[(i + 2) % ROOF_COLS.length], 0.7), 0, 1.05, d / 2 + 0.03, false));
+      // boards along the gable ends, a cap on the ridge, a chimney with a lid
+      var sl = Math.hypot(d / 2 + 0.5, rh), sa = Math.atan2(rh, d / 2 + 0.5);
+      [-1, 1].forEach(function (sx) { [-1, 1].forEach(function (sz) { put(g, 0.16, 0.3, sl + 0.12, trimM, sx * (w / 2 + 0.47), h + rh / 2, sz * (d / 2 + 0.5) / 2).rotation.x = sz * sa; }); });
+      put(g, w + 1.0, 0.2, 0.42, roofM, 0, h + rh - 0.02, 0);
+      g.add(mesh(box(0.9, 1.6, 0.9), std(HOUSE_COLS[(i + 3) % HOUSE_COLS.length], 0.85), w * 0.28, h + rh * 0.55, -d * 0.18)); put(g, 1.12, 0.2, 1.12, stone, w * 0.28, h + rh * 0.55 + 0.85, -d * 0.18);
+      // a window on the side of the house that ry faces, a along that wall and y up it; best: the front ones, with a cross, a sill and shutters
+      function win(ry, off, a, y, best) {
+        var p = new THREE.Group(), ww = 1.3, wh = 1.3; p.rotation.y = ry; p.position.set(Math.sin(ry) * off + Math.cos(ry) * a, y, Math.cos(ry) * off - Math.sin(ry) * a); g.add(p);
+        if (!best) { put(p, ww + 0.36, wh + 0.36, 0.1, trimM, 0, 0, 0.05); put(p, ww, wh, 0.06, glassM, 0, 0, 0.09); return; }
+        put(p, ww, wh, 0.04, glassM, 0, 0, 0.03);
+        [-1, 1].forEach(function (q) { put(p, 0.2, wh + 0.4, 0.2, trimM, q * (ww / 2 + 0.1), 0, 0.1); put(p, 0.5, wh + 0.2, 0.1, doorM, q * (ww / 2 + 0.48), 0, 0.06); });
+        put(p, ww, 0.2, 0.2, trimM, 0, wh / 2 + 0.1, 0.1); put(p, 0.1, wh, 0.08, trimM, 0, 0, 0.07); put(p, ww, 0.1, 0.08, trimM, 0, 0.08, 0.07); put(p, ww + 0.7, 0.18, 0.4, trimM, 0, -wh / 2 - 0.09, 0.2);
+        if ((i + (a > 0 ? 1 : 0)) % 3 === 0 && y < 3) { put(p, ww + 0.3, 0.3, 0.36, std(0xa0623a, 0.9), 0, -wh / 2 - 0.02, 0.46); [-0.5, 0, 0.5].forEach(function (q, n) { put(p, 0.34, 0.3, 0.3, std([0xff5ad1, 0xffd21f, 0xff3d5e][n], 0.8), q, -wh / 2 + 0.26, 0.46); }); }
+      }
+      for (var f = 0; f <= two; f++) {
+        var y = 2.15 + f * 2.75;
+        for (var k = -1; k <= 1; k += 2) { win(0, d / 2, k * (w / 2 - 1.75), y, !lo); win(Math.PI, d / 2, k * w * 0.25, y); win(k * Math.PI / 2, w / 2, 0, y); }
+        if (f) win(0, d / 2, 0, y, !lo);
+      }
+      var fz = d / 2;
+      put(g, 1.66, 2.5, 0.14, trimM, 0, 1.25, fz + 0.07); put(g, 1.2, 2.2, 0.12, doorM, 0, 1.15, fz + 0.12); put(g, 0.7, 0.5, 0.06, glassM, 0, 1.75, fz + 0.18); put(g, 0.12, 0.12, 0.12, std(0xffd21f, 0.5), 0.42, 1.1, fz + 0.22);
+      put(g, 2.2, 0.22, 1.2, step, 0, 0.11, fz + 0.6); g.add(mesh(box(2.3, 0.16, 1.2), roofM, 0, 2.72, fz + 0.6)); g.children[g.children.length - 1].rotation.x = 0.16;
       g.position.set(x, 0, z); g.rotation.y = rot; scen.add(g);
       var hw = (Math.abs(Math.sin(rot)) > 0.5 ? d : w) / 2 + 0.3, hd = (Math.abs(Math.sin(rot)) > 0.5 ? w : d) / 2 + 0.3;
       boxes.push({ x0: x - hw, z0: z - hd, x1: x + hw, z1: z + hd, h: h + rh });
+      var turned = Math.abs(Math.sin(rot)) > 0.5; doorsteps.push({ g: { parent: scen, position: { x: x, z: z } }, x: Math.sin(rot) * (fz + 0.6), z: Math.cos(rot) * (fz + 0.6), w: turned ? 0.6 : 1.1, d: turned ? 1.1 : 0.6, y: 0.22 });
     }
     var hi2 = 0;
     for (var hx = -250; hx <= 120; hx += 19) { if (hx > -40 && hx < 60) continue; if (Math.abs(hx + 181) < 14) { hi2++; continue; } house(hx, 72 + (hi2 % 2) * 4, Math.PI, hi2++); }
@@ -228,14 +255,17 @@
     while (spots.length < nTrees && tries++ < 6000) { var x = -270 + rnd() * 560, z = -300 + rnd() * 450; if (x > 140 && z > 60) continue; if (freeSpot(x, z)) spots.push([x, z, 0.8 + rnd() * 0.7, rnd() < 0.35 ? 1 : 0]); }
     spots = spots.filter(function (s) { return (Math.abs(s[0] - BN[0]) > 14 || Math.abs(s[1] - BN[1]) > 12) && !(s[0] > -31 && s[0] < -4 && s[1] > -62 && s[1] < -46); });   // the old barn's place and the way out behind the garage (taken out here, so no other tree moves)
     (function () {
-      var trunkG = new THREE.CylinderGeometry(0.2, 0.3, 2.4, 6); trunkG.translate(0, 1.2, 0);
-      var crownG = new THREE.IcosahedronGeometry(1.7, 0); crownG.translate(0, 3.4, 0);
-      var pineG = new THREE.ConeGeometry(1.7, 4.2, 7); pineG.translate(0, 3.8, 0);
+      /* one shape for each kind of tree, its shades of green painted on: a round one is a big ball with smaller ones round it,
+         dark underneath and light on top; a pine is three skirts. Blossom is the round one in pinks. */
+      function crown(parts) { var g = new THREE.Group(); parts.forEach(function (p) { var geo = p[0] ? new THREE.ConeGeometry(p[4], p[0], 8) : new THREE.IcosahedronGeometry(p[4], 0), o = mesh(geo, std(p[5], 0.85), p[1], p[2], p[3]); o.rotation.y = p[2] * 5; g.add(o); }); M.bake(g); return g.children[0].geometry; }
+      function round3(low, mid, top) { var p = [[0, 0, 3.3, 0, 1.55, mid], [0, 0.95, 2.75, 0.45, 0.95, low], [0, -0.85, 2.85, -0.55, 0.9, low], [0, 0.3, 4.35, -0.25, 0.95, top]]; return crown(lo ? p.slice(0, 2) : p); }
+      var trunkG = new THREE.CylinderGeometry(0.2, 0.32, 2.4, 6); trunkG.translate(0, 1.2, 0);
+      var crownG = round3(0x2eae52, 0x3fcf5a, 0x6fe066), pinkG = round3(0xf070b0, 0xff8fc8, 0xffb8dc), pineG = crown([[2.2, 0, 2.6, 0, 1.75, 0x189a62], [1.9, 0, 3.8, 0, 1.4, 0x22b070], [1.6, 0, 4.95, 0, 1.0, 0x3cc886]]), leafM = M.toon({ vertexColors: true });
       var tm = new THREE.InstancedMesh(trunkG, std(0xa0623a, 0.9), spots.length);
       var round = spots.filter(function (s) { return !s[3]; }), pine = spots.filter(function (s) { return s[3]; });
       var pink = round.filter(function (s, i) { return i % 5 === 2; }); round = round.filter(function (s, i) { return i % 5 !== 2; });
-      var cm = new THREE.InstancedMesh(crownG, std(0x3fcf5a, 0.85), round.length), pm = new THREE.InstancedMesh(pineG, std(0x22b070, 0.85), pine.length);
-      var km = new THREE.InstancedMesh(crownG, std(0xff8fc8, 0.85), pink.length), ik = 0;
+      var cm = new THREE.InstancedMesh(crownG, leafM, round.length), pm = new THREE.InstancedMesh(pineG, leafM, pine.length);
+      var km = new THREE.InstancedMesh(pinkG, leafM, pink.length), ik = 0;
       var m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3(), ps = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
       var ir = 0, ip = 0;
       spots.forEach(function (s, i) {
@@ -273,7 +303,7 @@
       [[-72, -48, 72, -44], [-72, 34, 18, 38], [34, 34, 72, 38], [-72, -48, -68, 38], [68, -48, 72, 38]].forEach(function (r) { var o = mesh(box(r[2] - r[0], 0.12, r[3] - r[1]), walk, (r[0] + r[2]) / 2, 0.06, (r[1] + r[3]) / 2, false); o.receiveShadow = true; scen.add(o); });
       void lane; void yel;   // lanes, bays and arrows are painted on the lot (lotPaint below)
       // planters
-      [[-66, 30], [-30, 30], [10, 30], [64, 30], [-66, -6], [66, 8], [66, -40], [-66, -42]].forEach(function (p, i) {
+      [[-66, 18], [-30, 30], [10, 30], [64, 30], [-66, -6], [66, 8], [66, -40], [-66, -42]].forEach(function (p, i) {
         var g = new THREE.Group(); g.position.set(p[0], 0, p[1]); scen.add(g);
         g.add(mesh(box(4, 0.6, 4), plant, 0, 0.3, 0)); g.add(mesh(box(3.6, 0.1, 3.6), soil, 0, 0.62, 0, false));
         var tr = potted(0.8, i % 2); tr.position.y = 0.6; g.add(tr);
@@ -293,16 +323,30 @@
       return m;
     }
     // walls round a rectangle, with one side open (or a gap): returns the colliders. glass: the side you see through
+    /* What makes a wall more than a coloured board: a stone foot, a band along the top, posts, and between the posts windows in
+       frames (they go right through, so they are there from inside too). x, z the wall's middle in g, ww by dd its size, h its height;
+       post the colour of posts, band and frames (a paler wall if left out); wins false for no windows. Trim throws no shadow (fine). */
+    function dress(g, x, z, ww, dd, h, m, wins, post) {
+      var along = ww > dd, len = Math.max(ww, dd), t = Math.min(ww, dd), n = Math.max(1, Math.round(len / 4.4)), step = (len - 0.4) / n, i;
+      if (!post) { var c = m.color.clone(), pale = c.r + c.g + c.b > 2.7; post = std((pale ? c.multiply(new THREE.Color(0.86, 0.86, 0.95)) : c.lerp(new THREE.Color(1, 1, 1), 0.5)).getHex(), 0.8); }
+      function put(l, bh, b, mt, at, y) { var o = mesh(along ? box(l, bh, b) : box(b, bh, l), mt, along ? x + at : x, y, along ? z : z + at, false); o.userData.fine = true; g.add(o); }
+      if (len < 1.2) { put(len + 0.12, h, t + 0.12, post, 0, h / 2); return; }
+      put(len + 0.2, 0.42, t + 0.24, stone, 0, 0.21); put(len + 0.16, 0.3, t + 0.2, post, 0, h - 0.15);
+      for (i = 0; i <= n; i++) put(0.42, h, t + 0.14, post, -len / 2 + 0.2 + i * step, h / 2);
+      if (!wins || step < 2.6) return;
+      var wh = h > 7 ? 2.2 : h > 5.5 ? 1.5 : 1.1, y = h > 7 ? 3.6 : h * 0.56, wd = Math.min(2.6, step - 1.5);
+      for (i = 0; i < n; i++) { var at = -len / 2 + 0.2 + (i + 0.5) * step; put(wd + 0.36, wh + 0.36, t + 0.12, post, at, y); put(wd, wh, t + 0.18, glassM, at, y); put(0.1, wh, t + 0.24, post, at, y); put(wd + 0.6, 0.16, t + 0.4, post, at, y - wh / 2 - 0.2); }
+    }
     function walls(g, cx, cz, w, d, h, m, open, gap, glass) {
       var t = 0.3, out = [], hw = w / 2, hd = d / 2, side;
       function wall(x0, z0, x1, z1) {
         var ww = Math.max(t, x1 - x0), dd = Math.max(t, z1 - z0), gls = glass === side || m === glassW;
-        var o = mesh(box(ww, h, dd), gls ? glassW : m, (x0 + x1) / 2 - cx, h / 2, (z0 + z1) / 2 - cz); o.receiveShadow = true; g.add(o);
+        var o = mesh(box(ww, h, dd), gls ? glassW : m, (x0 + x1) / 2 - cx, h / 2, (z0 + z1) / 2 - cz); o.receiveShadow = true; g.add(o); if (!gls) dress(g, (x0 + x1) / 2 - cx, (z0 + z1) / 2 - cz, ww, dd, h, m, true);
         out.push({ x0: x0, z0: z0, x1: x1, z1: z1, h: h, glass: gls });
       }
       var sides = { n: [cx - hw, cz - hd, cx + hw, cz - hd + t], s: [cx - hw, cz + hd - t, cx + hw, cz + hd], w: [cx - hw, cz - hd, cx - hw + t, cz + hd], e: [cx + hw - t, cz - hd, cx + hw, cz + hd] };
       for (var k in sides) {
-        if (k === open) continue;
+        if (open && open.indexOf(k) >= 0) continue;   // (open: the sides without a wall, 's' or 'ew')
         var s = sides[k]; side = k;
         if (gap && gap.side === k) {   // a doorway in the middle
           if (k === 'n' || k === 's') { wall(s[0], s[1], cx + (gap.at || 0) - gap.w / 2, s[3]); wall(cx + (gap.at || 0) + gap.w / 2, s[1], s[2], s[3]); }
@@ -319,7 +363,7 @@
       var geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.computeVertexNormals(); return geo;
     }
     // a floor whose top is y high. The ones you can walk on are listed: whoever stands there is that much higher (floorAt)
-    W.floors = [];
+    W.floors = doorsteps;
     function slab(g, w, d, y, m, x, z) { var o = mesh(box(w, 0.25, d), m, x || 0, y - 0.125, z || 0); o.receiveShadow = y < 1; g.add(o); if (y < 1) floor(g, w, d, y, x, z); return o; }   // (an upper floor takes no shadow: its underside showed stripes)
     function floor(g, w, d, y, x, z) { W.floors.push({ g: g, x: x || 0, z: z || 0, w: w / 2, d: d / 2, y: y }); }
     W.floorAt = function (x, z) {
@@ -328,7 +372,13 @@
     };
     // the height to draw o at (a person, a car): the floor under it, reached in a tenth of a second so a doorstep is a step and not a jump
     W.stand = function (o, x, z, dt) { var y = W.floorAt(x, z); return (o.floor = o.floor == null || dt == null ? y : o.floor + (y - o.floor) * Math.min(1, dt * 16)); };
-    function roofPlane(g, w, d, y, m, x, z) { var o = mesh(box(w, 0.35, d), m, x || 0, y, z || 0); g.add(o); W.roofs.push(o); return o; }
+    // a flat roof with a raised edge and, on the bigger ones, two vents: one shape, as it goes see-through when you are under it
+    function roofPlane(g, w, d, y, m, x, z) {
+      var o = mesh(box(w, 0.35, d), m, x || 0, y, z || 0), R = 0.3; g.add(o); W.roofs.push(o);
+      [-1, 1].forEach(function (s) { o.add(mesh(box(w, 0.3, R), m, 0, 0.32, s * (d - R) / 2), mesh(box(R, 0.3, d - R * 2), m, s * (w - R) / 2, 0.32, 0)); });
+      if (w > 11 && d > 9) [[0.24, -0.2], [0.24, 0.12]].forEach(function (p) { o.add(mesh(box(1.7, 0.8, 1.2), std(0xd8d2e6, 0.8), p[0] * w, 0.55, p[1] * d), mesh(box(1.3, 0.06, 0.8), dark, p[0] * w, 0.97, p[1] * d, false)); });
+      M.bake(o); return o;
+    }
     var white = std(0xffffff, 0.6), cream = std(0xfff0cc, 0.8), red = std(0xff3d4e, 0.6), navy = std(0x2f5bff, 0.6), goldM = M.pbr(0xffc21f, 0.3, 0.8, { emissive: 0x7a5200 });
     var rust = std(0xf08a3e, 0.95), oldRoof = std(0xd2493a, 0.8), concrete = std(0xeee4d2, 0.9), steel = M.pbr(0xc8d2e0, 0.35, 0.7, { emissive: 0x1a2030 }), glassW = new THREE.MeshStandardMaterial({ color: 0x9fe8ff, emissive: 0x1a5a7a, roughness: 0.05, metalness: 0.3, transparent: true, opacity: 0.4, depthWrite: false });
     var dark = M.dark;
@@ -373,9 +423,7 @@
         return [{ x0: -50.3, z0: -26.7, x1: -49.3, z1: -25.9, h: 1.7 }, { x0: -44.6, z0: -26.7, x1: -43.6, z1: -25.9, h: 1.9 }];
       },
       wash: function (g) {
-        var cl = walls(g, A.wash[0], A.wash[1], 20, 8, 4.4, std(0x7fd8ff, 0.6), null, null);
-        cl = cl.filter(function (c) { return c.z1 - c.z0 < 1; });   // only the long sides: cars drive through the ends
-        g.children.slice().forEach(function (o) { if (o.geometry && o.geometry.parameters && o.geometry.parameters.depth > 1) g.remove(o); });
+        var cl = walls(g, A.wash[0], A.wash[1], 20, 8, 4.4, std(0x7fd8ff, 0.6), 'ew');   // only the long sides: cars drive through the ends
         roofPlane(g, 20.6, 8.6, 4.5, std(0x1f6bff, 0.5));
         W.brushes = [];
         [-4, 0, 4].forEach(function (x) { [-2.2, 2.2].forEach(function (z) { var b = mesh(cyl(0.55, 0.55, 3.4, 10), std(0xff5ad1, 0.9), x, 1.9, z); g.add(b); W.brushes.push(b); }); });
@@ -439,7 +487,7 @@
         var water = mesh(cyl(6.4, 6.4, 0.1, 32), std(0x5fc3e8, 0.1, 0.2), 0, 0.8, 0, false); g.add(water);
         g.add(mesh(cyl(0.8, 1.2, 2.6, 12), std(0xe8e2d4, 0.6), 0, 1.6, 0));
         var jet = mesh(cyl(0.2, 0.6, 3, 10), new THREE.MeshStandardMaterial({ color: 0xbfefff, transparent: true, opacity: 0.6 }), 0, 4.2, 0, false); g.add(jet); W.jet = jet;
-        for (var i = 0; i < 8; i++) { var a = i / 8 * Math.PI * 2, p = mesh(box(1.4, 0.5, 1.4), std(0xe0b8d8, 0.8), Math.cos(a) * 9.5, 0.25, Math.sin(a) * 9.5); g.add(p); }
+        for (var i = 0; i < 8; i++) { var a = i / 8 * Math.PI * 2; if (i !== 1) g.add(mesh(box(1.4, 0.5, 1.4), std(0xe0b8d8, 0.8), Math.cos(a) * 9.5, 0.25, Math.sin(a) * 9.5)); }   // (a planter stands where the second one would)
         return [{ x0: A.fountain[0] - 6.5, z0: A.fountain[1] - 6.5, x1: A.fountain[0] + 6.5, z1: A.fountain[1] + 6.5, h: 0.9 }];
       },
       coast: function (g) {
@@ -691,7 +739,7 @@
       var slots = big ? (annex ? 6 : 4) : 2, x0 = L.BAYS[0].x - 3.4, x1 = L.BAYS[slots - 1].x + 3.4, z0 = -39, z1 = -24.5, h = big ? 6.2 : 4.4;
       var cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
       var wl = [[x0, z0, x1, z0 + 0.35], [x0, z0, x0 + 0.35, z1], [x1 - 0.35, z0, x1, z1]];
-      wl.forEach(function (w) { var o = mesh(box(w[2] - w[0], h, w[3] - w[1]), wallM, (w[0] + w[2]) / 2, h / 2, (w[1] + w[3]) / 2); o.receiveShadow = true; g.add(o); dynBoxes.garage.push({ x0: w[0], z0: w[1], x1: w[2], z1: w[3], h: h }); });
+      wl.forEach(function (w) { var o = mesh(box(w[2] - w[0], h, w[3] - w[1]), wallM, (w[0] + w[2]) / 2, h / 2, (w[1] + w[3]) / 2); o.receiveShadow = true; g.add(o); dress(g, (w[0] + w[2]) / 2, (w[1] + w[3]) / 2, w[2] - w[0], w[3] - w[1], h, wallM, painted || big || w[2] - w[0] < 1, painted || big ? null : std(0xb5652c, 0.9)); dynBoxes.garage.push({ x0: w[0], z0: w[1], x1: w[2], z1: w[3], h: h }); });
       // a front wall above the doors, posts between bays
       var fw = mesh(box(x1 - x0, h - 3.9, 0.35), wallM, cx, 3.9 + (h - 3.9) / 2, z1); g.add(fw);
       for (var i = 0; i <= slots; i++) { var px = L.BAYS[0].x - 3.2 + i * 6.4; g.add(mesh(box(0.5, 3.9, 0.5), trim, px, 1.95, z1)); dynBoxes.garage.push({ x0: px - 0.3, z0: z1 - 0.3, x1: px + 0.3, z1: z1 + 0.3, h: 3.9 }); }
@@ -837,7 +885,7 @@
       if (!STRUCT[id] || W.structs[id]) return W.structs[id];
       var g = new THREE.Group(), a = A[id] || [0, 0]; g.position.set(a[0], 0, a[1]);
       var cl = STRUCT[id](g) || [];
-      g.traverse(function (o) { if (o.isMesh && !o.material.transparent) { o.castShadow = true; } });
+      g.traverse(function (o) { if (o.isMesh && !o.material.transparent && !o.userData.fine) o.castShadow = true; });
       var foot = footOf(cl, a); if (foot.length) g.add(M.skirt(foot));
       // fold the building into a few shapes; roofs that lift off and parts that move stay on their own
       var own = [W.turntable, W.jet, W.truck, W.washCar, W.fan, W.yacht].concat(W.brushes || [], W.flags || [], W.roofs, W.cupG || []).filter(function (o) { return o && o.parent === g; });

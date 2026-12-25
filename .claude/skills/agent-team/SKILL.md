@@ -23,9 +23,18 @@ The quality lead answers to the director, never to the build lead: whoever makes
 
 ## Size
 
-Ten agents for each game or application, not counting the director (Arjun, December 2026): the three leads and seven specialists. A usual
-seven: structure, behaviour or features, measuring, online play, speed and phones, playing it as a beginner, and a fresh reviewer. Change the
-seven to fit the project, and start each one when there is work for it, not before: ten on the team doesn't mean ten at once.
+The director picks one of two sizes before launching anyone, and says which in the plan (Arjun, December 2026). Neither counts the director.
+
+- **Intensive games: up to ten.** The three leads and seven specialists. A game is intensive when the work is a new game or a major rebuild and it
+  is 3D and realistic, open-world, or played live online, or when Arjun says so. A usual seven: structure, behaviour or features, measuring,
+  online play, speed and phones, playing it as a beginner, and a fresh reviewer. Change the seven to fit the project.
+- **Everything else: up to four,** to use fewer tokens. The build lead, the quality lead and two specialists, usually one who builds and one who
+  hasn't seen the work and tests or reviews it. When looks, levels or words are the main thing, the design lead takes one specialist's place.
+  When in doubt, it's four.
+- Start each agent when there is work for it, not before, and use fewer when fewer will do. An agent that takes over from one that was cut fills
+  its place; it doesn't add one.
+- **Models:** launch every specialist with `model: "sonnet"`, the games' own agents too when they work in a team. Leads stay on the main
+  session's model. If Sonnet has failed the same task twice, the director may give that one task to the main session's model.
 - Small fixes, text changes and questions still get no team.
 - One team is working at a time on one machine, or two when neither is running browsers.
 
@@ -39,7 +48,7 @@ which also wakes an agent that has finished, with its memory intact.
    files, and who they report to). Tell the owner the plan in one sentence and start.
 2. **Leads first:** launch them with the brief. Each writes its part of the plan: tasks small enough for one agent, the files each
    owns, and what "done" means. The quality lead writes the tests and measures how things are now before anything changes.
-3. **Specialists:** launch them together, each with its task, its files and its lead's ID. Add every ID to `TEAM.md`.
+3. **Specialists:** launch them on Sonnet (see Size), each with its task, its files and its lead's ID. Add every ID to `TEAM.md`.
 4. **Reports go up one level.** A specialist writes `reports/<name>.md` and messages its lead: what was done, what was tested, what
    failed, what is unsure. The lead reads the work itself, not only the report, sends it back if it isn't right, and reports
    to the director in ten lines or fewer.
