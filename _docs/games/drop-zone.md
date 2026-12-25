@@ -433,7 +433,7 @@ head shot (`FALLS.back`), otherwise the knees give way (`FALLS.limp`), backward 
 no further than there is room; a crowbar's victim waits for the bar to land (`SWING_HIT`); somebody already down lies
 still. It is all drawing: hit areas, aim, speed and damage don't use any of it. With reduced motion there is no flinch
 and a knockout topples over as before. Against the sine curves it replaced: the body goes up and down 5 cm in a run
-instead of 18, a planted foot slips about 0.4 cm a picture instead of 1.1, and nothing goes under the ground (3 cm
+instead of 18, a planted foot stays put (it slipped 1.1 cm a picture), and nothing goes under the ground (3 cm
 before); one character costs about 0.001 ms more.
 
 **Steps and the camera:** `moveEntity` puts a step up or down into `e.sy` (how far the body is still drawn from where it
