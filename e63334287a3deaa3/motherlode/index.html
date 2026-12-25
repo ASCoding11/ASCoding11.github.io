@@ -285,7 +285,7 @@ textarea{width:100%;min-height:80px;border-radius:12px;border:2px solid var(--in
 @keyframes cbox{0%{transform:scale(.3);opacity:0}9%{transform:scale(1.1);opacity:1}15%{transform:scale(.97)}20%{transform:scale(1)}84%{transform:scale(1);opacity:1}100%{transform:translateY(-30px) scale(1.06);opacity:0}}
 #cineK{font:700 17px var(--f-d);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:linear-gradient(180deg,#fff07a,#ffb21f);border:3px solid var(--ink);border-radius:999px;padding:3px 16px;box-shadow:0 3px 0 var(--ink)}
 #cineT{font:700 clamp(40px,9vw,76px)/1 var(--f-d);color:#fff;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:0 6px 0 var(--ink)}
-#cineS{font:800 clamp(15px,3.4vw,21px) var(--f-b);color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:16px;padding:6px 16px;box-shadow:0 3px 0 var(--ink);max-width:min(560px,92vw)}
+#cineS{font:800 clamp(15px,3.4vw,21px) var(--f-b);color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:16px;padding:6px 16px;box-shadow:0 3px 0 var(--ink);max-width:min(560px,92vw);text-wrap:balance}
 #cineK,#cineS{text-shadow:none}
 #cineS:empty,#cineK:empty{display:none}
 #cine.sm #cineT{font-size:clamp(30px,6.5vw,50px)}
@@ -397,6 +397,7 @@ textarea{width:100%;min-height:80px;border-radius:12px;border:2px solid var(--in
   .adb small[data-ad-left]{display:none}
 }
 @media (max-width:374px){
+  #goal .gt span{white-space:normal;overflow:visible;line-height:1.15}
   .sgo .cb{font-size:16px;padding-left:8px;padding-right:8px}
   .pw{gap:8px;padding:8px}.pw .pi{width:34px;height:34px;font-size:18px}.pw .pn b{font-size:15px}.pw .cb{min-width:66px;padding:4px 6px}
   #dock{gap:4px}
@@ -525,6 +526,7 @@ textarea{width:100%;min-height:80px;border-radius:12px;border:2px solid var(--in
   /* and the goal takes all of the top row there is, one line a thing, so the mine under it stays in sight */
   #sub{left:calc(140px + var(--sl));max-width:calc(100vw - 320px - var(--sl) - var(--sr))}
   #goalB{gap:6px}body:not(.panel) #goal :is(#gTwo,#jobLn){flex:1 1 100%;line-height:1.05}
+  #starTx .sg{display:none}   /* as on a small phone upright: the goal's words need the room more */
   #toasts .toast{font-size:12px;padding:4px 10px}
   #pbody .mg{flex-wrap:wrap}#pbody .mg canvas{width:40px;height:40px}#pbody .mg .mt{flex:1 1 60%}#pbody .mg>.cb,#pbody .mg .bc{flex:1 1 100%;width:100%}   /* the button under the words, not over them */
   body.panel #goal{visibility:hidden}   /* no room for words beside an open panel */
@@ -614,6 +616,7 @@ textarea{width:100%;min-height:80px;border-radius:12px;border:2px solid var(--in
 <script src="../tycoon-ads.js"></script>
 <script src="js/data.js"></script>
 <script src="js/dig.js"></script>
+<script src="js/vein.js"></script>
 <script src="../tycoon-jobs.js"></script>
 <script src="js/jobs.js"></script>
 <script src="js/core.js"></script>

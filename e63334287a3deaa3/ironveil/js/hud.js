@@ -20,6 +20,7 @@
     MO.on('hurt', (n, fx, fz) => { const P = MO.player, a = Math.atan2(fx - P.pos.x, fz - P.pos.z), rel = MO.angDiff(P.yaw + Math.PI, a); const d = el.dmg[dmgI++ % 3]; d.style.transform = 'rotate(' + (-rel * 180 / Math.PI) + 'deg)'; d.className = ''; void d.offsetWidth; d.className = 'on'; });
     MO.on('msg', (t) => H.msg(t)); el['h-wave'].addEventListener('animationend', () => { el['h-wave'].className = 'h-wave'; });      // (.on only while the red words are there)
     MO.on('capped', () => { const e = el['h-hp']; e.classList.remove('cap'); void e.offsetWidth; e.classList.add('cap'); });      // the cap just dropped (player.js, worn down): the lost end of the bar flashes
+    if (window.ResizeObserver) new ResizeObserver(() => { const o = el['h-obj']; if (o.offsetHeight) document.body.style.setProperty('--ob', (o.offsetTop + o.offsetHeight) + 'px'); }).observe(el['h-obj']);      // (index.html, --ob: the radar and what goes with it stand below the objective, however many lines it takes)
     document.body.classList.toggle('touch', MO.touch);
     MO.on('touch', () => { document.body.classList.toggle('touch', MO.touch); MO.R.zoom(); rd.t = 0; if (hs.cur) hintReset(); if (mapOn) mapKey(); });      // (input.js: from fingers to the mouse and keys, or back)
   };
@@ -34,6 +35,12 @@
   /* radio subtitles, queued: who, text, seconds */
   H.quiet = () => { el.radio.classList.remove('on'); radioQ.length = 0; radioT = 0; };      // whatever was being said, and was waiting to be, is over
   H.say = (who, text, dur) => { radioQ.push({ who: who, text: text, dur: dur || Math.max(3, text.length * 0.06) }); };
+  /* on a phone a long line is said in parts, a sentence or two at a time, each as long as its share of it: whole, it was four or five lines of text across the middle of the picture */
+  function short(r) {
+    const lim = !MO.touch ? 1e9 : innerWidth < 700 ? 100 : innerHeight <= 460 ? 150 : 1e9; if (r.text.length <= lim) return;
+    const parts = []; for (const s of r.text.match(/[^.!?]+[.!?]+["\u201d\u00bb]?\s*|[^.!?]+$/g) || [r.text]) { const n = parts.length - 1; if (n >= 0 && (parts[n] + s).trim().length <= lim) parts[n] += s; else parts.push(s); }
+    if (parts.length < 2) return; const all = r.dur, L = r.text.length, q = parts.map((s, i) => ({ who: r.who, text: s.trim(), dur: Math.max(2, all * s.length / L), more: i > 0 }));
+    r.text = q[0].text; r.dur = q[0].dur; radioQ.unshift(...q.slice(1)); }
   H.setMarks = (list) => { el.marks.textContent = ''; tags = []; marks = list.map((m) => { const d = document.createElement('div'); d.className = 'h-mark' + (m.exit ? ' exit' : '') + (m.opt ? ' opt' : ''); d.innerHTML = '<b></b><i></i><span></span>'; d.firstChild.textContent = m.label; el.marks.appendChild(d); return { m: m, d: d, s: d.lastChild }; }); };
   H.prompt = (text, k) => { const p = el['h-prompt']; if (!text) { if (last.pr) { last.pr = ''; p.classList.remove('on'); el['t-use'].classList.remove('show'); } return; }
     if (last.pr !== text) { last.pr = text; el['h-pt'].textContent = text; p.classList.add('on'); el['t-use'].classList.add('show'); } el['h-pb'].style.width = (k * 100).toFixed(0) + '%'; };
@@ -270,7 +277,9 @@
     const ends = [-1e9, -1e9]; for (const c of cm) {      // each label on the first of two rows it fits on, kept inside the strip; one that fits on neither keeps only its diamond
       const tw = cctx.measureText(c.t).width, tx = MO.clamp(c.x, tw / 2 + 1, w - tw / 2 - 1), l = tx - tw / 2, row = ends[0] + 5 <= l ? 0 : ends[1] + 5 <= l ? 1 : -1;
       cctx.fillStyle = c.col || '#d9ad4e'; cctx.save(); cctx.translate(c.x, 31); cctx.rotate(Math.PI / 4); cctx.fillRect(-3, -3, 6, 6); cctx.restore(); if (row >= 0) { ends[row] = tx + tw / 2; cctx.fillText(c.t, tx, 43 + row * 12); } }
-    /* touch screens: a line on the radio (or a hint) is in the band where far places stand; a marker it would lie over stands just under it while it is up, or just over it where under it is the crosshair */
+    /* touch screens: a line on the radio (or a hint) is in the band where far places stand; a marker it would lie over stands just under it while it is up, or just over it where under it is the crosshair.
+       Nor does one stand on the compass, whose own labels are at the same height on a phone held sideways: it comes down under it, or, with no room between it and the radio, waits (the compass has it) */
+    const cb = MO.touch && !MO.mp ? c.offsetTop + h : -1e9, cl = c.offsetLeft - w / 2, cr = cl + w;
     const box = MO.touch && (el.radio.classList.contains('on') ? el.radio : hintEl && hintEl.classList.contains('on') ? hintEl : null), bb = box && box.getBoundingClientRect();
     const seen = []; for (const k of marks) { const m = k.m; if (m.hide) { k.d.style.display = 'none'; continue; }
       const dx = m.x - P.pos.x, dz = m.z - P.pos.z, dist = Math.hypot(dx, dz);
@@ -278,6 +287,7 @@
       if (behind || Math.abs(v.x) > 1.05 || Math.abs(v.y) > 1.05 || dist < 3) { k.d.style.display = 'none'; continue; }
       if (m.cls !== undefined && k.cl !== m.cls) { k.cl = m.cls; k.d.classList.remove('f', 'e'); if (m.cls) k.d.classList.add(m.cls); }
       const mx = (v.x * 0.5 + 0.5) * vw, hw = 9 + Math.max(m.label.length * 9.5, 30) / 2; let my = (-v.y * 0.5 + 0.5) * vh; if (bb && my + 22 > bb.top && my - 36 < bb.bottom && mx + hw > bb.left && mx - hw < bb.right) my = bb.bottom > vh / 2 - 60 && Math.abs(mx - vw / 2) < 110 && !MO.mp ? bb.top - 28 : bb.bottom + 38;
+      if (my - 34 < cb && mx + hw > cl && mx - hw < cr) { my = cb + 34; if (bb && my + 22 > bb.top && my - 36 < bb.bottom && mx + hw > bb.left && mx - hw < bb.right) { k.d.style.display = 'none'; continue; } }
       k.d.style.display = ''; k.d.style.transform = 'translate(' + (mx - 20).toFixed(1) + 'px,' + (my - 34).toFixed(1) + 'px)'; k.d.style.opacity = MO.clamp(dist / 14, 0.25, 0.9) * (1 - 0.7 * P.aimK);
       const ds = Math.round(dist) + 'm'; if (k.ls !== ds) { k.ls = ds; k.s.textContent = ds; }
       if (!m.col) seen.push({ k: k, x: mx, y: my, r: (m.opt ? 1e4 : 0) + dist, w: 9 + Math.max(m.label.length * 9.5, 30) }); }
@@ -311,7 +321,7 @@
     hints(dt, P, W, zk);
     // radio
     if (radioT > 0) { radioT -= dt; if (radioT <= 0) el.radio.classList.remove('on'); }
-    else if (radioQ.length) { const r = radioQ.shift(); el['r-who'].textContent = r.who; el['r-txt'].textContent = r.text; el.radio.classList.add('on'); radioT = r.dur; MO.audio && MO.audio.play('radio', { vol: 0.5 }); }
+    else if (radioQ.length) { const r = radioQ.shift(); short(r); el['r-who'].textContent = r.who; el['r-txt'].textContent = r.text; el.radio.classList.add('on'); radioT = r.dur; if (!r.more && MO.audio) MO.audio.play('radio', { vol: 0.5 }); }
     void msgT;
   };
 })();

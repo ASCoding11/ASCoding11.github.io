@@ -342,6 +342,22 @@
     for (const s of MO.enemies.list) { const ds = Math.hypot(s.x - q.x, s.z - q.z); if (s.alive && ds < 10) s.hit(400, false, s.x - q.x, s.z - q.z, false, { x: q.x, y: y + 0.6, z: q.z, f: 6 + 5 * (1 - ds / 10), kind: 'blast' }); }
     const d = Math.hypot(q.x - P.pos.x, y - P.pos.y, q.z - P.pos.z); if (d < 9 && MO.phys.los(q.x, y + 0.8, q.z, P.pos.x, P.pos.y + 1, P.pos.z)) P.damage(110 * (1 - d / 9), q.x, q.z, 'shell');
   }
+  /* the roof is not out of reach: from the second counter-attack on, one man at a time is sent up the stair (24 December 2026: until then
+     nobody could, so the hold was won by standing in the middle of the roof). It is called out as he steps onto it, and the next is not
+     sent until a few seconds after he is down. Leave the roof and he turns round. enemy.js's `climb` walks him where the path grid has nothing, as at the Rail Yard */
+  const STAIR = [[75.7, 21.2], [67.1, 21.2], [67.2, 23.2]];
+  function comeUp(M, st, dt) {
+    const P = MO.player, up = P.pos.y > OP.top - 1, off = (q) => Math.hypot(q.x - STAIR[0][0], q.z - STAIR[0][1]); let on = false;
+    for (const q of MO.enemies.list) { if (!q.alive || !q.climb) continue; on = true;
+      if (up && !q.told && q.y > 0.4) { q.told = true; if (!st.stair) { st.stair = true; M.say(WHO, 'They are coming up the stair!', 3); } else MO.hud.msg(MO.T('One on the stair')); }
+      if (q.path) continue; const k = q.y < 0.1 ? 0 : q.x > 67.6 ? 1 : 2;      // the rest of the way, up to you or back down
+      if (up) { if (k < 2 || Math.hypot(q.x - STAIR[2][0], q.z - STAIR[2][1]) > 0.6) { q.path = (k ? [] : MO.phys.path(q.x, q.z, STAIR[0][0], STAIR[0][1]) || []).concat(STAIR.slice(k).map((a) => ({ x: a[0], z: a[1] }))); q.pi = 0; } }
+      else if (k) { q.path = STAIR.slice(0, k).reverse().map((a) => ({ x: a[0], z: a[1] })); q.pi = 0; } else { q.climb = false; q.perch = undefined; } }
+    if (on) { st.upT = 6 / (MO.diffK || 1); return; }
+    if (!up || st.ca < 2 || (st.upT = (st.upT === undefined ? 3 : st.upT) - dt) > 0) return;
+    const q = MO.enemies.list.filter((q) => q.alive && !q.mg && !q.job && q.perch === undefined && !(q.downT >= 0) && q.y < 0.5 && off(q) < 45).sort((a, c) => (a.kind === 's' ? 0 : 15) + off(a) - (c.kind === 's' ? 0 : 15) - off(c))[0];
+    if (!q) return; const way = MO.phys.path(q.x, q.z, STAIR[0][0], STAIR[0][1]); if (!way) { st.upT = 1; return; }
+    q.climb = true; q.perch = OP.top; q.nade = 0; q.cover = null; q.path = way.concat(STAIR.map((a) => ({ x: a[0], z: a[1] }))); q.pi = 0; }
   /* the flare is up: hold the roof while the ships find the range */
   function hold(M, st) {
     st.phase = 'hold'; st.holdT = 0; st.ca = 0; salvoT = 8;
@@ -493,6 +509,7 @@
       if (i === 4) return { title: 'Fire the flare from the roof of the post on the point' };
       return { title: 'Hold the roof until the ships have the range' }; },
     exitWhen: (M) => M.state_().phase === 'boat',
+    lean: () => (MO.mission.state_().phase === 'hold' ? 0.25 : 1),      // (squad.js: the roof is not held by standing still)
     marks: (M) => [
       { x: SAP.x, z: SAP.z0, y: 1.6, label: MO.T('Sap'), get hide() { return phase(M.state_()) > 0; } },
       { x: -66, z: 9.4, y: 2.4, label: MO.T('Command post'), get hide() { return phase(M.state_()) !== 1; } },
@@ -541,7 +558,8 @@
       // --- ammunition (the crew room, the post's roof)
       for (const s of SUP) if (ph >= s.ph[0] && ph <= s.ph[1] && Math.hypot(s.x - p.x, s.z - p.z) < 1.7 && Math.abs(p.y - s.y) < 1 && MO.weapon.restock()) { MO.hud.msg(MO.T('Ammunition restocked')); A.play('mag_in', { vol: 0.7, pitch: 0.85 }); }
       // --- the hold: three counter-attacks while the ships find the range, then down to the boat
-      if (st.phase === 'hold') { st.holdT += dt;
+      if (st.phase === 'hold') { comeUp(M, st, dt);
+        if (Math.hypot(p.x - 70, p.z - 26) < 14) st.holdT += dt; else if (!(st.warnT > MO.time)) { st.warnT = MO.time + 6; MO.hud.msg(MO.T('Stay near the post')); }      // (the minute only runs while you hold it)
         if (st.ca < 3 && st.holdT > [1, 21, 41][st.ca]) { st.ca++; MO.hud.wave(MO.T('Counter-attack {n} of 3', { n: st.ca }));
           EN.wave(st.ca + 1, st.ca === 3 ? 3 : 1, st.ca === 2 ? [G_TRENCH, G_ROAD2] : [G_ROAD, G_ROAD2, G_TRENCH]);
           M.say(WHO, ['Here they come, up the road from the village!', 'More of them, along the trench line this time.', 'Last push. Hold on!'][st.ca - 1], 3.5); }

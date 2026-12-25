@@ -64,6 +64,9 @@
   // every shaft. Price of the next one: mine.mult * c0 * SHAFT.PG^i * g^hands. Saves keep any
   // hands they already have, even past the cap.
   D.HANDS = { max: 2, c0: 250, g: 8, bonus: 0.25, top: 8 };
+  // gold veins (vein.js): the first after `first` seconds of play, the next `every` after the last was open; `hp` taps, one on the bright spot
+  // counts `spot`; worth `sec` seconds of what the mines earn, `bit` of it at each of `bits` steps and the rest at the end
+  D.VEIN = { first: 75, every: 200, hp: 30, spot: 3, sec: 120, bits: 4, bit: 0.1 };
   D.TAPBURST = { sec: 2, mult: 2 };                // tapping a moving lift or minecart hurries it (2 s); a tapped shaft digs faster for 1 s
   // Manager abilities: double speed for a while, then a rest.
   D.ABILITY = { sec: 30, cd: 180, mult: 2 };
@@ -166,7 +169,10 @@
   // What the shop's passes add to every sale past their name: Auto-Run, Express Lift, Deep Bins, each Extra Hands.
   D.PERK = { auto: 1.6, lift: 1.2, bins: 1.2, pro: 1.25, hands: 1.15 };
   // THE GOLDEN HEADFRAME: opens once every mine is open, one floor at a time, each +`per` on every sale for good. Never full.
-  D.TOWER = { per: 0.1, c0: 5e52, g: 1.25, max: 999 };
+  // A floor costs a quarter more and used to give a tenth, always: four a visit on day 10, one every second visit on day 13, and slower from
+  // there. Every `step`th floor gives `big` instead, which keeps it at one to nine a visit until day 43 at least (four scripted players, December 2026).
+  // Mind both ends: with 0.5 it dies out as before, only later, and with 1 (x2) the Stars on top of it make it 50 floors a visit in a week.
+  D.TOWER = { per: 0.1, c0: 5e52, g: 1.25, max: 999, step: 5, big: 0.75 };
   D.TROPHY = 0.02;                                 // each trophy: +2% income for good
   // a mine whose every shaft has been built once sells for FULL more, and every other mine for FULL_ALL more, for good. That second part
   // is why an old mine is worth finishing once a newer one earns everything. With it, a Foreman who saves

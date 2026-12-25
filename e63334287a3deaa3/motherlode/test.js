@@ -648,6 +648,8 @@ function crew(c, m) { const cash = c.S.cash; c.S.cash = 1e300; c.hire(m || 0, 's
   w.S.cash = D.TOWER.c0 * 0.99; ok(!w.buyTower(), 'and costs what it says'); w.S.cash = D.TOWER.c0; const s1 = w.saleMult(); let te = null; w.on(e => { if (e.k === 'tower') te = e; });
   ok(w.buyTower() && w.S.tower === 1 && w.S.cash === 0 && te.L === 1 && near(w.saleMult(), s1 * (1 + D.TOWER.per)) && near(w.towerCost(), D.TOWER.c0 * D.TOWER.g), 'a floor is +10% on every sale, and the next one costs more');
   ok(w.goal().kind === 'tower' && w.goal().n === 2 && w.goal().c === w.towerCost(), 'the next floor is the goal from then on');
+  { const g = [], a = w.S.tower, b = w.saleMult(); for (let f = 2; f <= 10; f++) { const s = w.saleMult(), said = w.goal(); w.S.cash = w.towerCost(); w.buyTower(); g.push(Math.round((w.saleMult() / s - 1) * 100) === said.p && said.n === f && said.p === (f % 5 ? 10 : 75) && /\+\{p\}%/.test(said.text) === !(f % 5)); }
+    ok(g.length === 9 && g.every(Boolean) && near(w.towerMult(), Math.pow(1.1, 8) * 1.75 * 1.75), 'every fifth floor is +75% in place of +10%, and the goal says so before you pay'); w.S.tower = a; ok(near(w.saleMult(), b), 'worked out from the floors alone: nothing new is saved'); }
   w.S.starEarn = 1e53; w.prestige(); ok(w.S.tower === 1 && w.S.mines.slice(1).every(M => !M.open) && w.towerOpen(), 'cashing in keeps the floors');
   const back = MLCore.create(JSON.parse(JSON.stringify(w.save()))); ok(back.S.tower === 1 && near(back.saleMult(), w.saleMult()) && MLCore.create({ tower: 1e9 }).S.tower === D.TOWER.max && MLCore.create({ tower: 'x' }).S.tower === 0, 'and so does the save');
 }
@@ -667,7 +669,7 @@ function crew(c, m) { const cash = c.S.cash; c.S.cash = 1e300; c.hire(m || 0, 's
 // ---- the long game: a player who makes three 12-minute visits a day (away 5 h, 4 h and 15 h), presses something every 2.5 seconds
 // and cashes in when the game says it is time. Free: every mine built in 10 to 14 days, one mine at a time, always something to
 // buy, then floor after floor of the Golden Headframe. With every pass: about four times faster, never done in an afternoon.
-function longGame(perks, seed, days) {
+function longGame(perks, seed, days, gold) {   // gold: also cracks the gold veins, half the taps on the spot
   const rng = () => (seed = (seed * 16807) % 2147483647) / 2147483647, c = MLCore.create(null, { random: rng }), S = () => c.S, A = !!perks.auto;
   c.setPerks(perks); let now = 1.7e12, play = 0, dry = 0; c.touch(now);
   const R = { open: {}, share: {}, legs: [], built: 0, tower: [], dry: 0 }, at = {}; let day = 0;
@@ -690,10 +692,12 @@ function longGame(perks, seed, days) {
   const DT = 0.25;
   for (let d = 0; d < days; d++) for (let v = 0; v < 3; v++) {
     if (d || v) { now += [15, 5, 4][v] * 3600e3; c.offline(now); }
-    let tap = 0, press = 0, busy = 0;
+    let tap = 0, press = 0, busy = 0, seen = 0;
     for (let t = 0; t < 720; t += DT) {
       day = d + v / 3 + t / 2160; c.step(DT); play += DT; tap += DT; press += DT; busy -= DT;
       if (t % 5 === 0) for (const m in at) if (play - at[m] < 300) R.share[m] = Math.max(R.share[m] || 0, c.mineShares()[m]);
+      if (gold && c.vein.due()) { c.vein.show(S().cur, S().mines[S().cur].shafts.length - 1); seen = t; }
+      if (tap >= 0.5 && c.vein.now && t - seen > 3) { tap = 0; c.vein.hit(t % 1 < 0.5); }
       if (tap >= 0.5) { tap = 0; const m = S().cur, M = S().mines[m]; c.slackers(m).forEach(x => c.wake(m, x.kind, x.i));
         if (!c.yardAuto(m) && M.yard.ph === 'idle' && M.yard.pile > 0) c.tapYard(m); else if (!c.liftAuto(m) && M.lift.ph === 'idle' && !M.lift.cargo && M.shafts.some(s => s.bin > 0)) c.tapLift(m); else c.tapShaft(m, Math.max(0, M.shafts.findIndex(s => !s.mgr))); }
       if (press < 2.5 || busy > 0) continue; press = perks.mega ? -3 * rng() : 0;   // (with every pass nothing else is left to chance)
@@ -702,7 +706,7 @@ function longGame(perks, seed, days) {
       if (act()) dry = 0; else { dry += 2.5; if (play < 3 * 3600) R.dry = Math.max(R.dry, dry); }
       if (!R.built && S().mines.every((M, m) => M.shafts.length >= D.MINES[m].shafts)) R.built = day;
     }
-    now += 720e3; c.touch(now); if (R.built && perks.mega) return R;
+    now += 720e3; c.touch(now); if (R.built && (perks.mega || gold)) return R;
   }
   return R;
 }
@@ -711,11 +715,14 @@ function longGame(perks, seed, days) {
   console.log('long game, free: mines open on days ' + dd(f.open) + '; everything built on day ' + f.built.toFixed(1) + '; ' + f.legs.length + ' cash-ins (x' + Math.min(...f.legs).toFixed(1) + ' to x' + Math.max(...f.legs).toFixed(1) + '); Golden Headframe floors ' + f.tower.map(x => x.toFixed(1)).join(', ') + '; the most a new mine earns of the income in its first 5 minutes: ' + Object.values(f.share).map(x => Math.round(x * 100) + '%').join(', '));
   console.log('long game, every pass: mines open on days ' + dd(all.open) + '; everything built on day ' + alls.map(x => x.built.toFixed(1)).join(', '));
   ok(f.built >= 8.5 && f.built <= 14.5, 'free: everything is built in 9 to 14 days');   // (six seeds: 9.6 on average, it was 9.7 before a tap paid a share)
+  const g = [4242, 99].map(s => longGame({}, s, 12, true)); console.log('long game, free, every gold vein: everything built on day ' + g.map(x => x.built.toFixed(1)).join(', '));
+  ok(g.every(x => x.built >= 7.5 && x.built <= 10.5), 'gold veins: whoever cracks them all is at most two days ahead');
   ok(f.dry <= 60, 'something to press at least once a minute in the first three hours (longest wait ' + f.dry + ' s)');
   ok(Object.keys(f.open).length === 5 && Object.values(f.open).every((x, k, a) => k === 0 || x > a[k - 1]) && f.open[5] - f.open[4] > 1, 'mines open one at a time');
   ok(Object.values(f.share).filter(x => x > 0.9).length >= 4, 'within five minutes of play a new mine earns over 90% of the money, four times in five at the least: the ones before are small change');   // (one that opens just before a visit ends has had hardly any of them)
   ok(f.legs.length >= 10 && f.legs.every(x => x >= 1.45 && x < 8), 'each cash-in multiplies income by about 1.5 or more: a clear step, never a leap to the end');
   ok(f.tower.length >= 1 && f.tower[0] > f.built, 'and then the Golden Headframe');
+  { const per = [], from = Math.ceil(f.tower[0]); for (let d = from; d < 16; d++) per.push(f.tower.filter(x => x >= d && x < d + 1).length); console.log('floors a day from day ' + from + ': ' + per.join(', ')); ok(per.length >= 3 && per.slice(-2).reduce((a, b) => a + b) >= 10 && per.every(x => x <= 25), 'its floors keep coming, day after day, and never in a flood'); }
   // (three players who hesitate, each differently: one alone is up to a day off, by where the last visit falls)
   // 2.7 days until December 2026; a finished mine's +25% brings the last shaft one visit closer (2.3), since passes finish mines sooner
   ok(allB >= 2.3 && allB <= f.built / 2.8, 'every pass: at least twice as fast, and still days, not an afternoon');
@@ -724,7 +731,7 @@ function longGame(perks, seed, days) {
 // ---- every goal and every number, from $1 to the end of what a number can be, reads as a real amount
 {
   const T = globalThis.Tycoon || require('../tycoon.js'), bad = t => /\$0(?![.\d])|NaN|Infinity|undefined|\{[a-z]\}/.test(t);
-  const say = g => g.text.replace('{c}', T.money(g.c || g.n)).replace('{n}', g.n);
+  const say = g => g.text.replace('{c}', T.money(g.c || g.n)).replace('{n}', g.n).replace('{p}', g.p);
   let last = '', wrong = [], n = 0;
   const c = fresh();
   for (let i = 0; i <= D.GOALS.length + 1000; i++) {                      // the list, then far past the last "Earn $X"
@@ -1021,7 +1028,7 @@ function longGame(perks, seed, days) {
     const CR = num('FACE') + 30;
     for (const [VW, VH, box, SC, OX] of [[390, 844, [8, 64, 232, 142], 0.696, 0], [844, 390, [200, 6, 560, 48], 0.65, 230], [568, 268, [156, 6, 360, 80], 0.5, 125], [1366, 768, [8, 70, 240, 148], 0.82, 453], [1024, 768, [8, 70, 240, 148], 0.82, 282], [360, 640, [8, 64, 232, 142], 0.643, 0]]) for (const pan of [false, true]) for (let camY = -520; camY < 900; camY += 40) for (const cry of [null, 0, 2, 4]) {
       const LB = { x: VH < 500 ? -140 : 8, w: 124 }, st = {}, pw = Math.min(380, VW * 0.46), panel = { hidden: !pan, getBoundingClientRect: () => ({ left: VW - pw - 10 }) }, ox = pan && (VW >= 700 || VH < 500) ? Math.max(VH < 500 ? 6 + 146 * SC : 8, Math.min(OX, (VW - pw - 20 - 560 * SC) / 2)) : OX, R = { '#goal': { bottom: box[3], right: box[2] }, '#money': { right: 160 }, '#topR': { left: VW - 170 } };
-      new Function('VW', 'LAND', 'q', 'panel', 'toScreen', 'LIFTB', 'core', 'S', 'CRYS', 'ROW', 'toasts', src + 'placeToasts();')(VW, VH < 500, k => ({ getBoundingClientRect: () => R[k] }), panel, (x, y) => ({ x: ox + x * SC, y: (y - camY) * SC }), LB, { crystal: cry === null ? null : { m: 0, i: cry } }, () => ({ cur: 0 }), CR, ROW, { style: st });
+      new Function('VW', 'LAND', 'q', 'panel', 'toScreen', 'LIFTB', 'core', 'S', 'CRYS', 'ROW', 'toasts', src + 'placeToasts();')(VW, VH < 500, k => ({ getBoundingClientRect: () => R[k] }), panel, (x, y) => ({ x: ox + x * SC, y: (y - camY) * SC }), LB, (o => camY % 80 ? { crystal: o, vein: { now: null } } : { crystal: null, vein: { now: o } })(cry === null ? null : { m: 0, i: cry }), () => ({ cur: 0 }), CR, ROW, { style: st });
       const x0 = parseFloat(st.left), x1 = x0 + parseFloat(st.width), y0 = parseFloat(st.top), y1 = y0 + 50, cx = ox + (CR - 44) * SC, c0 = ((cry || 0) * ROW + 50 - camY) * SC, c1 = ((cry || 0) * ROW + 136 - camY) * SC;
       const who = VW + (pan ? ' panel ' : ' ') + camY + ' ' + cry; if (x0 < 0 || x1 > VW || x1 - x0 < 150) bad.push(who + ' off: ' + [x0, x1]); if (cry !== null && x1 > cx && x0 < cx + 88 * SC && y1 > c0 && y0 < c1) bad.push(who + ' crystal'); if (y0 < box[3] && x0 < box[2] && x1 > box[0]) bad.push(who + ' box'); if (pan && (VW >= 700 || VH < 500) && VW <= 1040 && x1 > VW - pw - 10) bad.push(who + ' panel');
     }
@@ -1121,6 +1128,30 @@ function longGame(perks, seed, days) {
   ok(/function fitTop\(\)[\s\S]*?sub\.style\.maxWidth/.test(g), 'sideways the goal takes the room between the cash and the Stars'); ok(/max-width:700px\) and \(max-height:500px\)\{[^@]*body\.panel #goal\{visibility:hidden\}/.test(h), 'and steps aside while a panel is open');
   ok(!/\d\.000/.test(es), 'Spanish: a point is never a thousand here, as the money is drawn with points for tenths');
   ok(/tq\.unshift\(tCur\)/.test(g) && /T\.labels\(\)/.test(g) && ["'Close'", "'Back'", "'Next'", "'Stars'"].every(k => es.includes(k + ':')), 'messages wait for the welcome-back card; buttons with no words have Spanish names');
+}
+
+// ---- gold veins (js/vein.js)
+{
+  const G = D.VEIN, make = () => { const c = fresh(); c.S.cash = 1e300; c.openMine(1); c.S.cur = 0; managed(c, [30, 30, 30], 30, 30); c.S.cash = 0; run(c, 60); return c; };
+  const n = fresh(); run(n, 400); ok(!n.vein.due() && n.vein.show(0, 0) === null, 'gold: none before the second mine or the first cash-in');
+  n.S.stars = 1; run(n, G.first - 5); ok(!n.vein.due(), 'gold: the first takes a while'); run(n, 6); ok(n.vein.due(), 'gold: then it is due');
+  const c = make(); run(c, G.first); const v = c.vein.show(0, 2); ok(v && v.hp === G.hp && v.m === 0 && v.i === 2 && c.vein.show(9, 0) === null && c.vein.show(0, 7) === null, 'gold: it shows in a shaft that is there');
+  run(c, 3600); ok(c.vein.now === v && v.hp === G.hp && !c.vein.due(), 'gold: it waits an hour untouched, and nobody else cracks it');
+  c.vein.show(1, 0); ok(c.vein.now === v && v.m === 1, 'gold: it comes along to another mine'); c.vein.show(0, 2);
+  ok(!/vein/.test(JSON.stringify(c.S)), 'gold: nothing of it is in the save');
+  // what it pays: D.VEIN.sec seconds of what runs by itself, however it is tapped, on top of the taps themselves
+  const paid = on => { const c = make(); run(c, G.first); c.vein.show(0, 2); let hits = 0, sum = 0, last = -1, same = 0, bits = 0; const spots = new Set(); c.addBoost('job', 2, 600); const unit = c.cashFor(1, true); c.on(e => { if (e.k === 'veinHit' && e.cash) bits++; });
+    while (c.vein.now && hits < 200) { const s = c.vein.now.spot; spots.add(s); if (s === last && on) same++; last = s; sum += c.vein.hit(on); hits++; } return { hits, sec: sum / unit, spots: spots.size, same, bits, c }; };
+  const a = paid(true), b = paid(false);
+  ok(a.hits === G.hp / G.spot && b.hits === G.hp, 'gold: ' + a.hits + ' taps on the bright spot, ' + b.hits + ' beside it');
+  ok(near(a.sec, G.sec, 1e-6) && near(b.sec, G.sec, 1e-6) && a.bits === G.bits && b.bits === G.bits, 'gold: pays ' + G.sec + ' s of income either way, boosts not counted (' + a.sec + ', ' + b.sec + ')');
+  ok(a.same === 0 && a.spots > 2, 'gold: the spot jumps after every good tap');
+  ok(!a.c.vein.due(), 'gold: the next one takes a while'); run(a.c, G.every + 1); ok(a.c.vein.due(), 'gold: and comes');
+  const z = make(); run(z, G.first); z.vein.show(0, 1); z.S.mines[0].shafts[1].slk = 5; ok(z.vein.hit(true) === 0 && z.vein.now.hp === G.hp && !(z.S.mines[0].shafts[1].slk > 0), 'gold: a tap on sleepers wakes them first');
+  const p = make(); run(p, G.first); p.vein.show(0, 2); p.S.mines[0].shafts.length = 1; run(p, 1); ok(!p.vein.now && !p.vein.due() && p.vein.hit(true) === 0, 'gold: gone with its shaft after a cash-in');
+  const g = require('fs').readFileSync(__dirname + '/js/game.js', 'utf8'), at = JSON.parse('[' + g.match(/var VEIN = \[(.*?)\];/)[1].replace(/FACE \+ (\d+)/g, (x, y) => 488 + +y) + ']');
+  ok(at.length === require('./js/vein.js').SPOTS && at.every(q => q[0] < 550 && q[0] > 480 && q[1] > 40 && q[1] < 140), 'gold: a place for every spot, inside the rock');
+  ok(/Tap the gold/.test(require('fs').readFileSync(__dirname + '/es.js', 'utf8')), 'gold: in Spanish too');
 }
 
 console.log(pass + ' passed, ' + fail + ' failed');

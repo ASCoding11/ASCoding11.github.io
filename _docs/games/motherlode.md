@@ -23,7 +23,8 @@ hurries it for 2 s. The lift and minecart start slow and small on purpose (the f
 after.
 
 **Files:** `js/data.js` (every number, ore, mine, helper, goal and trophy), `js/core.js` (`MLCore`, the whole
-economy with no DOM, runs in node), `js/dig.js` (`MLDig`, the rules of the dig, no DOM), `js/digview.js`
+economy with no DOM, runs in node), `js/dig.js` (`MLDig`, the rules of the dig, no DOM), `js/vein.js` (`MLVein`, the gold
+veins, no DOM), `js/digview.js`
 (`MLDigView`, the dig on the screen and how it is steered), `js/digjobs.js` (`MLDigJobs`, the dig's two other jobs,
 cleaning and fitting, on the same screen), `js/bones.js` (`MLBones`, the six skeletons, drawn in code), `js/art.js`
 (`MLArt`, all the vector drawing: the crew in one uniform (orange shirt, blue overalls, yellow hard hat; hired hands
@@ -76,6 +77,15 @@ miners too, but from the first cash-in on not those of a manager: that shaft ear
 x2 on top. Before the first cash-in nothing is capped. Who only taps the deepest shaft has the last one on day 10.3
 (9.6 before December 2026, 8.6 without the cap), who plays normally on day 11.2.
 
+**Gold veins** (`js/vein.js`, `D.VEIN`, `core.vein`, nothing saved) are the quick hand work of a mine that runs itself:
+from the second mine or the first cash-in on, a shaft on the screen hits gold 75 seconds into a visit, and again 200
+seconds after the last one was cracked. 30 taps open it, but one on the bright spot (`VEIN` in `game.js`; the nearest
+of its four places counts, so a thumb needn't aim) is worth three and the spot then jumps, so it is ten good taps. It
+pays 120 seconds of what the mines earn by themselves (`core.cashFor(s, true)`, as an ad does, no boosts), a tenth at
+each of four steps and the rest at the end, so it is worth the same on day 12 as on day 1. It waits: no countdown,
+nobody else cracks it, and it comes along to the mine the player goes to. The page picks the shaft (`veinTick`), never
+one with a job's crystal. Who cracks every one has the last shaft on day 8 to 9 (two seeds; 10 without).
+
 **A finished mine** (`D.FULL`, `core.fullMult(m)`, saved in `full` by mine id): build all 10 shafts of a mine once
 and everything it sells, nuggets too, is worth 25% more for good, and everything every other mine sells 10% more for
 each finished one (`D.FULL_ALL`), also after cashing in. The second part is why an old mine stays worth finishing. A
@@ -119,9 +129,14 @@ from the second line of the goal box, the cave, and the menu. New bones only go 
 with a drawing in `bones.js` and its Spanish in `es.js`.
 
 **The Golden Headframe** (`D.TOWER`, `S.tower`) is the goal that never runs out: it opens with the last mine, each
-floor is +10% on every sale for good and costs 1.25 times the last (from $5e52), it stays when cashing in, it stands
-beside the warehouse (`A.tower`: six floors drawn, the flag says how many there are), and it is bought from the sign
-under a finished mine or its card in Mines.
+floor is +10% on every sale for good and every fifth one +75% (`core.towerAdd`, worked out from the number of floors,
+nothing else is saved), a floor costs 1.25 times the last (from $5e52), it stays when cashing in, and it is bought from
+the sign under a finished mine or its card in Mines. The goal box, the sign and the card say when the +75% comes. With
++10% alone (until December 2026) it died out: four floors a visit on day 10, one every second visit on day 13, and
+slower from there. Now it is one to nine a visit until day 43 at least, with a cash-in every three or four days. Mind both
+ends when changing it: +50% dies out too, only later, and x2 runs away, because Stars come on top (50 floors a visit
+within a week). It stands beside the warehouse (`A.tower`: up to six storeys drawn, the flag says how many floors there
+are): from the sixth on each floor paints one storey in the next colour, and the fifth of them finishes it.
 
 **Managers** are all bought: each shaft its own (`mult·60·9^i`), the lift operator (`mult·100`) and the minecart
 driver (`mult·150`); every manager has a timed power (Dig Rush, Express, Hustle: ×2 speed for 30 s, 3 min cooldown).
@@ -239,7 +254,7 @@ button only once it is useful: Crew after the first hire, Mines from the 5th sha
 Crew is kept from the start, `.wait`, so Crew never moves), Shop and the 2x boost only while the shop is open.
 Toasts come one at a time (`D.TOAST`: 2.2 s each, at most 3 waiting, older than 6 s dropped) as small pills, placed
 by `placeToasts` each time and while they stay: inside the top bar's band on a computer, just under the goal box on
-a phone, always clear of the box, an open panel and a glowing crystal; none come while the dig is open, and on a low screen
+a phone, always clear of the box, an open panel, a glowing crystal and a gold vein; none come while the dig is open, and on a low screen
 (under 500 px) none under a banner, which lies over them: they wait, and one already up is said again (`backToast`).
 
 **One box, two lines:** the goal, and under it (beside it with the phone sideways, when both fit) whichever matters
@@ -316,7 +331,7 @@ Only the player's presses count, never a manager, a hired hand, the foreman or t
 minutes** of x2, as an ad does, and all three a tenth of the Stars the next cash-in would give, at least 1 (what
 longer boosts do to the pace is at the top of `js/jobs.js`).
 
-**Tests:** `node e63334287a3deaa3/motherlode/test.js` (508 checks, including what a cash-in gives, keeps and says,
+**Tests:** `node e63334287a3deaa3/motherlode/test.js` (530 checks, including gold veins, what a cash-in gives, keeps and says,
 the Foreman's four rules in the very situations that used to go wrong, today's jobs, the dig (when bones come, the
 order of its three jobs, that every bone can be done, how long one takes, the save), a finished mine's 25%, the goal
 box and where toasts go, a tune per mine, every bone drawn, a save's age through the real `Tycoon.store`, boosts
