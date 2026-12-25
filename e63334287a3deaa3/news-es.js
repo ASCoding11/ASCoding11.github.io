@@ -7,6 +7,8 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Puffer Party: How to play stops the fuse": "Puffer Party: Cómo jugar detiene la mecha",
+    "Playing the bots on your own? Open How to play in the middle of a turn and the fuse waits. Close it and you have just as much time left as before.": "¿Juegas tú solo contra los bots? Abre Cómo jugar en medio de un turno y la mecha espera. Ciérralo y te queda el mismo tiempo que antes.",
     "Lokop: How to play no longer freezes the duel": "Lokop: Cómo jugar ya no congela el duelo",
     "Open How to play in the middle of a duel, close it with Escape or P, and the fight carries on. If you had paused first, you go back to the pause screen.": "Abre Cómo jugar en medio de un duelo, ciérralo con Escape o P y la pelea sigue. Si habías pausado antes, vuelves a la pantalla de pausa.",
     "Rampline: undo brings back the old look": "Rampline: deshacer recupera el aspecto anterior",
