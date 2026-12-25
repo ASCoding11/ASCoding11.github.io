@@ -1147,12 +1147,12 @@ function restoreMsg(t){ if (S.schools.length) dataMsg(t); else $('#heroMsg').tex
 const countOf = d => `${d.schools.length} ${d.schools.length === 1 ? 'school' : 'schools'} and ${d.essays.length} ${d.essays.length === 1 ? 'prompt' : 'prompts'}`;
 $('#importFile').addEventListener('change', async ev => {
   const f = ev.target.files[0]; ev.target.value = ''; if (!f) return;
-  const start = !S.schools.length;
   try {
     const d = tidy(JSON.parse(await f.text())); if (!d) throw new Error('shape');
+    const start = !S.schools.length;   // looked at after the file is read: another tab may have added a school meanwhile
     if (start && !d.schools.length) { restoreMsg('That backup has no schools in it, so there is nothing to restore.'); return; }
     if (!start && !confirm(`Replace what's here with the backup (${countOf(d)})?`)) return;
-    S = d; save(); render(); dataMsg(`Restored ${countOf(d)}.`); if (start) toast(`Restored ${countOf(d)}.`); sayFixed();
+    S = d; const saved = save(); render(); dataMsg(`Restored ${countOf(d)}.`); if (start && saved) toast(`Restored ${countOf(d)}.`); sayFixed();   // a toast would cover save()'s own warning
   } catch (e) { restoreMsg("That file isn't a Prompted backup. Pick the one named prompted-backup, with a date after it."); }
 });
 function download(name, content, type){
