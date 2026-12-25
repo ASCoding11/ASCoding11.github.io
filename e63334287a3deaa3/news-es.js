@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Dark Splash: keep your eyes on the hall": "Dark Splash: no pierdas de vista la sala",
+    "Dark Splash": "Dark Splash",
+    "With your back to a wall or a pillar you now see what's coming, not a close-up of your own swimmer.": "De espaldas a una pared o una columna ahora ves lo que se acerca, no un primer plano de tu propio nadador.",
     "Marketplace: see where your money is": "Mercado: mira dónde está tu dinero",
     "Marketplace": "Mercado",
     "A refund or a bank dispute now shows on the deal, for the buyer and the seller.": "Un reembolso o una disputa con el banco ahora se ve en el trato, para quien compra y para quien vende.",
