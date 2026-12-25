@@ -1,0 +1,15 @@
+{
+  "kind": "fix",
+  "title": "Play in one tap from the home page",
+  "items": [
+    "The home page's Games band has three games you can open in one tap: Gridpop, Slither Snake and Stackfall.",
+    "The sign-in reminder no longer pops up when you arrive. It waits until you've played something.",
+    "A new Jump to the games button at the top of the games page skips straight down to the games."
+  ],
+  "es": {
+    "Play in one tap from the home page": "Juega con un solo toque desde la página principal",
+    "The home page's Games band has three games you can open in one tap: Gridpop, Slither Snake and Stackfall.": "La sección Juegos de la página principal tiene tres juegos que se abren con un toque: Gridpop, Slither Snake y Stackfall.",
+    "The sign-in reminder no longer pops up when you arrive. It waits until you've played something.": "El aviso para iniciar sesión ya no aparece al llegar. Espera hasta que hayas jugado algo.",
+    "A new Jump to the games button at the top of the games page skips straight down to the games.": "Un nuevo botón Ir a los juegos, arriba en la página de juegos, baja directo a los juegos."
+  }
+}

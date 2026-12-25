@@ -416,6 +416,18 @@ section#work{padding-top:clamp(36px,6vh,72px)}
 .br-door .br-art{flex:1 1 100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
 .br-door .br-art img{display:block;width:100%;aspect-ratio:8/5;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
 @media (max-width:560px){.br-door .hm-btn{width:100%;justify-content:center}}
+/* three games that open in one tap, under the heading (the last script wires them up) */
+.br-door .br-play{flex:1 1 100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:6px}
+.br-pick{display:block;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--ground);color:var(--ink);cursor:pointer;text-align:left;font:inherit;transition:border-color .16s,transform .16s}
+.br-pick img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}
+.br-pick span{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;min-height:54px}
+.br-pick b{font:600 17px/1.2 var(--head);letter-spacing:-.01em}
+.br-pick i{font:600 13px/1 var(--body);font-style:normal;white-space:nowrap;padding:8px 12px;border-radius:99px;background:var(--ink);color:var(--ground)}
+.br-pick:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.br-pick:disabled{opacity:.6;cursor:default}
+@media (hover:hover){.br-pick:hover{border-color:var(--orange);transform:translateY(-2px)}}
+@media (prefers-reduced-motion:reduce){.br-pick{transition:none}.br-pick:hover{transform:none}}
+@media (max-width:640px){.br-door .br-play{grid-template-columns:minmax(0,1fr)}.br-pick{display:grid;grid-template-columns:132px minmax(0,1fr);align-items:stretch}.br-pick img{height:100%;aspect-ratio:auto;min-height:72px}}
 
 /* ---------- outreach: one slim band under the games, linking to outreach/. Gone once the Back Room opens here. ---------- */
 .hm-give{display:flex;flex-wrap:wrap;align-items:center;gap:14px clamp(20px,3vw,40px);margin-top:18px;padding:clamp(20px,2.6vw,30px) clamp(26px,4.4vw,56px);border-radius:24px;border:1px solid var(--line);background:var(--panel)}
@@ -612,9 +624,16 @@ body:not(:has(.hero)) .hm-film{display:none}
   <div class="br-door rise">
     <div>
       <h2>Games</h2>
-      <p>Looking for the games? They're through here. Or <a href="play/">browse every game</a> with how to play, controls and tips for each.</p>
+      <p>Play one right now, with no sign-in, or see them all. Or <a href="play/">browse every game</a> with how to play, controls and tips for each.</p>
     </div>
     <button type="button" class="hm-btn go" id="brOpen">Take me to the games <span class="arr" aria-hidden="true">→</span></button>
+    <!-- One tap to play: each opens its game straight away, the way its typed address does (openPlay in the last
+         script). Quick 2-D games that need no setup; the pictures are the public Games pages' own (play/img/). -->
+    <div class="br-play" role="group" aria-label="Play now">
+      <button type="button" class="br-pick" data-play="gridpop"><img src="play/img/gridpop.jpg" width="560" height="350" alt="" loading="lazy" decoding="async"><span><b>Gridpop</b><i>Play now</i></span></button>
+      <button type="button" class="br-pick" data-play="coil"><img src="play/img/coil.jpg" width="560" height="350" alt="" loading="lazy" decoding="async"><span><b>Slither Snake</b><i>Play now</i></span></button>
+      <button type="button" class="br-pick" data-play="stackfall"><img src="play/img/stackfall.jpg" width="560" height="350" alt="" loading="lazy" decoding="async"><span><b>Stackfall</b><i>Play now</i></span></button>
+    </div>
   </div>
 
   <!-- The trailer (the intro film), small on purpose. Pressing it plays the film right here (the script in the <head>
@@ -1478,6 +1497,7 @@ body:not(:has(.hero)) .hm-film{display:none}
       art.className='br-art';art.setAttribute('aria-hidden','true');art.style.cursor='pointer';
       art.innerHTML=['rumble-karts','shell-crackers','slipstream'].map(function(g){return '<img src="'+BR+'m/thumbs/'+g+'.jpg" alt="" loading="lazy">'}).join('');
       art.addEventListener('click',function(){var b=document.getElementById('brOpen');if(b)b.click()});
+      var pk=door.querySelector('.br-play');if(pk)pk.remove();   // this link shows its own three pictures instead of the play-now games
       door.appendChild(art);
     }
     // The "Tell Arjun" feedback bar (feedback.js, in the Back Room folder) goes at the top of the page, so those
@@ -1507,9 +1527,10 @@ body:not(:has(.hero)) .hm-film{display:none}
   // A game's address opened by itself (typed, reloaded or sent by a friend): the Back Room opens here, and then that
   // game in the game layer, as if its card were clicked (on a phone, inside the phone version). The folder's name works
   // too (/drop-zone). /backroom (or /backrooms) opens just the Back Room, and stays in the address bar.
-  if(play){
+  // The Games band's play-now buttons open their game the same way, in one tap (done: runs once it has opened or failed).
+  function openPlay(play,done){
     var pdir='/e63334287a3deaa3/';
-    fetch(pdir,{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(html){
+    return fetch(pdir,{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(html){
       if(!html||shown)return;
       var just=play==='backroom'||play==='backrooms',hit=null;
       function go(){
@@ -1526,8 +1547,17 @@ body:not(:has(.hero)) .hm-film{display:none}
       if(hit)return go();
       // an archived game has no card, but its folder is still there
       return fetch(pdir+play+'/').then(function(r){if(r.ok)hit={path:pdir+play+'/',folder:play,name:'',word:play}},function(){}).then(go);
-    }).catch(function(){});
+    }).catch(function(){}).then(function(){if(done)done()});
   }
+  if(play)openPlay(play);
+  Array.prototype.forEach.call(document.querySelectorAll('.br-pick[data-play]'),function(b){
+    b.addEventListener('click',function(){
+      if(shown||b.disabled)return;
+      var all=document.querySelectorAll('.br-pick');
+      Array.prototype.forEach.call(all,function(x){x.disabled=true});
+      openPlay(b.getAttribute('data-play'),function(){Array.prototype.forEach.call(all,function(x){x.disabled=false})});
+    });
+  });
   // The button in the Games band above the footer opens the hidden page without the code (on a phone, the phone
   // version; with #new, the whole page on a phone too).
   var brBtn=document.getElementById('brOpen');

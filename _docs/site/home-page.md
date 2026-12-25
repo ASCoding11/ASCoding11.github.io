@@ -86,7 +86,12 @@ add it to the matching panel here.
 **The Games band** (`.br-door`): the heading "Games" and a "Take me to the games →" button (`#brOpen`, a `<button>`
 rather than a link, so it isn't a crawlable link to the hidden folder), which opens the Back Room on the page
 without the code, the same way the code does (`reveal()`; on a phone, the phone version); the band hides once the
-Back Room is showing. The code (triple-click the © in the footer) still works too. A share link, the home page
+Back Room is showing. Under the heading are three **play-now games** (`.br-play`: Gridpop, Slither Snake and
+Stackfall, quick 2-D games that need no setup; December 2026): each is a `<button class="br-pick" data-play="word">`
+with the game's picture from the public Games pages (`play/img/`), and one tap opens that game through `openPlay()`,
+the same code a typed game address (`#play=<word>`) runs, so a phone gets the phone version with the game open. To
+swap one, change its `data-play` (a word `404.html` knows), name and picture; keep them to released games that start
+at once. The `#new` link takes them out and shows its own three pictures. The code (triple-click the © in the footer) still works too. A share link, the home page
 address followed by `#` and the Back Room's folder name (`ascoding11.com/#e63334287a3deaa3`), opens the Back Room
 there without the code. The folder name isn't written in the home page's markup, and without the link the code is
 still needed. A second link, `ascoding11.com/#new` (made for the old showcase page, and still working), leaves the
