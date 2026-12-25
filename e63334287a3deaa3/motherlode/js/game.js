@@ -662,10 +662,14 @@
   // px: letters in the mine, grown on a small screen until they can be read there (at most by half)
   function px(n, least) { return Math.max(n, Math.min(n * 1.5, least / SC)); }
   function levelButton(x, y, w, h, lv, sub, can, share) {
-    var tc = A.button(g, x, y, w, h, can ? 'up' : 'off'), cx = x + w / 2 - (can ? 11 : 0), has = share != null;
+    var tc = A.button(g, x, y, w, h, can ? 'up' : 'off'), cx = x + w / 2 - (can ? 11 : 0), has = share != null, sm = px(13, 10), full = false;
+    if (sm > 13) {   // grown letters: a word too long to stand beside the arrow gets the whole width, and the arrow moves up beside the level
+      g.font = '700 ' + sm + 'px Fredoka,ui-rounded,system-ui,sans-serif'; var tw = g.measureText(sub).width;
+      full = can && tw > w - 40; if (tw > w - 16) sm *= (w - 16) / tw;
+    }
     A.text(g, L('LV') + ' ' + lv, cx, y + h * (has ? 0.31 : 0.36) - (px(13, 10) - 13) * 0.3, px(20, 12), tc);
-    A.plainText(g, sub, cx, y + h * (has ? 0.65 : 0.74), px(13, 10), can ? '#0d4a20' : '#3f3358');
-    if (can) A.text(g, '⬆', x + w - 20, y + h * (has ? 0.42 : 0.5), 19, '#fff');
+    A.plainText(g, sub, full ? x + w / 2 : cx, y + h * (has ? 0.65 : 0.74), sm, can ? '#0d4a20' : '#3f3358');
+    if (can) A.text(g, '⬆', x + w - 20, y + h * (full ? (has ? 0.31 : 0.36) : has ? 0.42 : 0.5), 19, '#fff');
     if (has) {
       var bw = w - 30, bx = x + 15, by = y + h - 10;
       A.rr(g, bx, by, bw, 5, 2.5); g.fillStyle = 'rgba(42,24,64,.35)'; g.fill();

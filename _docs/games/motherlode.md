@@ -328,6 +328,8 @@ alone)** the lift's and the minecart's buttons stand beside the rails instead of
 `SIDEWAYS`), the camera starts at the hut's roof so two shafts are in sight, and `EL`/`ER` keep everything clear of the
 notch. Every finger taps for itself (`fingers`): two thumbs drumming count twice, and only the first one down scrolls. Desktop: wheel scrolls, arrows/PageUp/PageDown/Home move, C opens the
 Crew, M mutes, Esc closes.
+In a short window the words on the lift's and the minecart's buttons are drawn larger, up to 1.5 times (`levelButton`). When
+they no longer fit beside the arrow they take the whole width and the arrow moves up beside the level.
 
 **Dev switch:** `?dev=1`, only on localhost or in an automated browser, folded into a small "dev" tab (+$1K, +$1M,
 x1000 $, Skip 1h, Away 2h, a 2× boost, Mid game, Slack!, Helpers, Crew all, +50 ⭐, Star ready, Deep, Hands, Reset,

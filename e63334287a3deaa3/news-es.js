@@ -7,6 +7,14 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Scribble Live now speaks Spanish": "Scribble Live ya habla español",
+    "Menus, the lobby, topics, hints and results are all in Spanish when you pick Español. The words you draw and guess stay in English, so friends in both languages can share a room.": "Los menús, la sala de espera, los temas, las pistas y los resultados están en español cuando eliges Español. Las palabras que dibujas y adivinas siguen en inglés, para que amigos de los dos idiomas compartan sala.",
+    "Putt Putt in Spanish": "Putt Putt en español",
+    "The whole game reads in Spanish now: menus, how to play, tips, shot power, scorecards, the daily hole and online rooms.": "Todo el juego ya está en español: los menús, cómo se juega, los consejos, la fuerza del golpe, las tarjetas, el hoyo del día y las salas en línea.",
+    "Battle Royale: practice bots find the stairs": "Battle Royale: los bots de práctica encuentran las escaleras",
+    "Battle Royale": "Battle Royale",
+    "Practice bots now use stairs, doors and balconies to reach loot and get out, instead of getting stuck against a wall.": "Los bots de práctica ahora usan escaleras, puertas y balcones para llegar al botín y salir, en vez de quedarse atascados contra una pared.",
+    "They pick up more guns that way, so practice matches put up a better fight.": "Así recogen más armas, y las partidas de práctica son más reñidas.",
     "Deepword: 690 more everyday answers count": "Deepword: ya cuentan 690 respuestas normales más",
     "Deepword": "Deepword",
     "Another 340 of the biggest questions got the same check: we typed 20,000 normal guesses, then added the fair ones they refused.": "Otras 340 de las preguntas más grandes pasaron la misma revisión: escribimos 20 000 respuestas normales y añadimos las justas que rechazaban.",
