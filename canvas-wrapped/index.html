@@ -168,6 +168,8 @@ label.ck{margin:4px 0}#card{height:auto;max-height:calc(100dvh - 124px)}
   :where(button,summary,[role="button"]){-webkit-user-select:none;user-select:none}
   :where(a,button,summary,[role="button"]):active{opacity:.65}
 }
+/* an iPhone turned sideways keeps the text its size (Safari blows some of it up otherwise) */
+@supports (-webkit-touch-callout:none){html{-webkit-text-size-adjust:100%}}
 </style></head><body ontouchstart="">
 <div id="home">
 <nav class="site" aria-label="Site"><b><a href="../">ASCoding</a></b><a href="../productivity/">Productivity</a><a href="../docket/">Docket</a></nav>

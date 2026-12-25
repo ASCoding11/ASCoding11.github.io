@@ -1308,7 +1308,7 @@ function renderLists(){
   const st = S.settings;
   $('#hoursTbl').innerHTML = `<tr><th>Day</th><th>On</th><th>From</th><th>Until</th><th>Max h</th></tr>` + [1, 2, 3, 4, 5, 6, 0].map(i => {
     const d = st.days[i];
-    return `<tr class="${d.on ? '' : 'off'}"><td>${DOW[i]}</td><td><input type="checkbox" ${d.on ? 'checked' : ''} data-act="dayOn" data-i="${i}" aria-label="Study on ${DOW[i]}" style="width:20px;height:20px"></td><td><input type="time" value="${esc(d.start)}" data-act="dayStart" data-i="${i}" aria-label="${DOW[i]} start"></td><td><input type="time" value="${esc(d.end)}" data-act="dayEnd" data-i="${i}" aria-label="${DOW[i]} end"></td><td><input type="number" min="0.5" max="12" step="0.5" value="${+d.max || 0}" data-act="dayMax" data-i="${i}" aria-label="${DOW[i]} max hours"></td></tr>`;
+    return `<tr class="${d.on ? '' : 'off'}"><td>${DOW[i]}</td><td><input type="checkbox" ${d.on ? 'checked' : ''} data-act="dayOn" data-i="${i}" aria-label="Study on ${DOW[i]}" style="width:20px;height:20px"></td><td><input type="time" value="${esc(d.start)}" data-act="dayStart" data-i="${i}" aria-label="${DOW[i]} start"></td><td><input type="time" value="${esc(d.end)}" data-act="dayEnd" data-i="${i}" aria-label="${DOW[i]} end"></td><td><input type="number" min="0.5" max="12" step="0.5" inputmode="decimal" value="${+d.max || 0}" data-act="dayMax" data-i="${i}" aria-label="${DOW[i]} max hours"></td></tr>`;
   }).join('');
   $('#setSession').value = st.session; $('#setBreak').value = st.brk; $('#setBuffer').value = st.buffer; $('#setHorizon').value = st.horizon;
 }

@@ -36,6 +36,10 @@ tap until something else is tapped. On touch screens `pages.css` (and the same f
 and Harvest Steps) dims whatever is under the finger with `:active` instead of the browser's grey box, and a quick double
 tap on a button doesn't zoom. Write a new hover rule the same way; a new button needs nothing extra.
 
+**Text size on an iPhone turned sideways:** Safari blows up some of a page's text there unless told not to, so `site.css`
+sets `-webkit-text-size-adjust:100%`, inside `@supports (-webkit-touch-callout:none)` so it's iPhones and iPads only.
+Canvas Wrapped, Harvest Steps, the phone page and Daily Puzzles, which don't load `site.css`, have the same line.
+
 **`<main>`:** everything between the menu and the footer sits in one `<main>` (title included), on these pages and on the
 `play/` pages, so a screen reader can jump past the menu. The space above a title comes from `.topbar + header` or
 `.topbar + :where(main) > header`; the `:where` keeps it from outranking a page's own header rules (the home page's hero).

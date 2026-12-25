@@ -27,7 +27,7 @@
 <script src="/e63334287a3deaa3/seasons.js?v=20261225a" defer fetchpriority="high"></script> <!-- the seasonal look: first, so the page doesn't change colour once it's on screen -->
 <script src="/e63334287a3deaa3/feedback.js" defer fetchpriority="high"></script>
 <script src="/e63334287a3deaa3/archive.js" defer fetchpriority="high"></script> <!-- the Archive tab's list, from feedback.js's ARCHIVED (archive.js) -->
-<script src="/e63334287a3deaa3/news.js?v=20261225a" defer fetchpriority="high"></script>
+<script src="/e63334287a3deaa3/news.js?v=20261225b" defer fetchpriority="high"></script>
 <script src="/e63334287a3deaa3/leaderboard.js" defer></script>
 <script src="/offline.js" defer></script> <!-- Offline mode: keeps opened games for no-internet play (see README) -->
 <script src="/e63334287a3deaa3/account-nudge.js" defer></script>
@@ -84,16 +84,16 @@ h1 [data-door]{color:inherit;padding:12px 10px;margin:-12px -10px;-webkit-tap-hi
 .count{font:500 11.5px/1.3 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);margin:9px 0 0}
 button.full{background:none;cursor:pointer}
 .full{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;font:500 13.5px/1 var(--body);color:var(--ink-2);text-decoration:none;border:1px solid var(--line);border-radius:999px;white-space:nowrap;transition:color .16s,border-color .16s}
-.full:hover{color:var(--ink);border-color:var(--ink-3)}
+@media (hover:hover) and (pointer:fine){.full:hover{color:var(--ink);border-color:var(--ink-3)}}
 /* the jump past the panels to the search and the games: filled, since it's what most people come for */
-.full.go,.full.go:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.full.go{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}@media (hover:hover) and (pointer:fine){.full.go:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}}
 .tip{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:18px;font-size:14px;line-height:1.45;color:var(--ink-2)}
 .tip b{color:var(--ink)}
 .tip button{margin-left:auto;flex:0 0 auto;background:none;border:0;color:var(--ink-2);font-size:20px;line-height:1;padding:0 2px;cursor:pointer;position:relative}
 .tip button::after{content:"";position:absolute;inset:-12px -14px}   /* a thumb-sized tap area round the × */
 /* Keep playing: the last game played, a tap away */
 .cont{display:flex;align-items:center;gap:12px;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:8px;margin-bottom:22px;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:border-color .16s,transform .15s}
-.cont:hover{border-color:var(--ink-3)}
+@media (hover:hover) and (pointer:fine){.cont:hover{border-color:var(--ink-3)}}
 .cont:active{transform:scale(.98)}
 .cont img{width:96px;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:11px;flex:0 0 auto;background:var(--tape)}
 .cont small{display:block;font:500 11px/1.2 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--br-b-t)}
@@ -131,7 +131,7 @@ h2{font:700 26px/1.05 var(--head);letter-spacing:-.03em;margin:22px 0 10px}
 .tile{position:relative;display:flex;flex-direction:column;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;color:inherit;font:inherit;text-align:left;padding:0;cursor:pointer;transition:transform .15s var(--ease),border-color .2s}
 .tile:active{transform:scale(.97)}
 .tile:focus-visible{outline:2px solid var(--br-b-t);outline-offset:3px}
-@media (hover:hover){.tile:hover{border-color:var(--ink-3)}}
+@media (hover:hover) and (pointer:fine){.tile:hover{border-color:var(--ink-3)}}
 .tile .t{flex:1;display:flex;flex-direction:column;gap:4px;padding:9px 11px 11px;min-width:0}
 .tile strong{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}   /* the name is on the cover; kept for screen readers, the search and Edit layout */
 .tile .ln{font-size:12.5px;line-height:1.35;color:var(--ink-2)}
@@ -186,6 +186,9 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
 body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):not([hidden]) ~ :is(#climbing,#playingnow,#party,#online){padding-top:0!important}
 body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):not([hidden]) ~ :is(#climbing,#playingnow,#party,#online) > :is(.pty,.onl){border-top-left-radius:0;border-top-right-radius:0;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)!important}
 body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbing,#playingnow,#party,#online):not([hidden])) > :is(.pty,.onl){border-bottom-left-radius:0;border-bottom-right-radius:0;border-bottom-width:0!important}
+/* touch: a press dims what's under the finger (the browser's grey box is off here); iPhones keep the text its size when turned sideways */
+@media (pointer:coarse){:where(a,button,summary,[role="button"]):active{opacity:.65}}
+@supports (-webkit-touch-callout:none){html{-webkit-text-size-adjust:100%}}
 </style>
 </head>
 <body>
@@ -628,7 +631,7 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
   };
   var ps=document.createElement('script');ps.src=B+'party.js';document.body.appendChild(ps);
   // Online (social.js): who else is here, private messages, invites and the cabin chat, under the Party panel.
-  var os=document.createElement('script');os.src=B+'social.js?v=20261224b';document.body.appendChild(os);
+  var os=document.createElement('script');os.src=B+'social.js?v=20261225a';document.body.appendChild(os);
   var ai=document.createElement('script');ai.src=B+'aisles.js';document.body.appendChild(ai); // Aisles (aisles.js): crews, tags by names, the Aisle boards
   // Avis miles (avismiles.js): the claim dialog, opened from the Online panel or #avis-miles.
   var avm=document.createElement('script');avm.src=B+'avismiles.js';document.body.appendChild(avm);

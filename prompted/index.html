@@ -190,7 +190,7 @@ dialog::backdrop{background:rgba(10,11,13,.62)}
 .dlg-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
 .dlg-h h3{font-family:var(--display);font-weight:700;font-size:24px;line-height:1.1;letter-spacing:-.025em;margin:0}
 .dlg-h .kick{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 4px}
-.dlg-b{padding:18px 20px;overflow:auto;display:flex;flex-direction:column;gap:14px}
+.dlg-b{padding:18px 20px;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:14px}
 .dlg-f{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;padding:14px 20px;border-top:1px solid var(--line)}
 .dlg-f .left{margin-right:auto}
 @media (max-width:640px){
@@ -376,7 +376,7 @@ dialog[open] .toast{bottom:84px}
           <label class="f">Major, in your words (optional)<input type="text" id="libMajor" autocomplete="off" placeholder="e.g. Mechanical engineering"></label>
         </div>
         <p class="muted lib-note">Your major decides which school or college prompts you get (Penn Engineering vs. Wharton, Cornell's colleges, Princeton B.S.E. vs. A.B.) and you can change it per school below. Prompts are short summaries of each 2026–27 question, with the real word limits; paste the exact wording when you write. Confirm deadlines on each school's site.</p>
-        <input type="text" id="libQ" placeholder="Search schools" aria-label="Search schools" autocomplete="off">
+        <input type="text" id="libQ" placeholder="Search schools" aria-label="Search schools" autocomplete="off" autocorrect="off" enterkeyhint="search">
       </div>
       <ul class="lib-list" id="libList"></ul>
     </div>
@@ -839,7 +839,7 @@ function renderFound(){
     <input type="checkbox" ${f.on ? 'checked' : ''} aria-label="Include this prompt" data-k="on">
     <textarea data-k="prompt" aria-label="Prompt text" rows="2">${esc(f.prompt)}</textarea>
     <div class="row">
-      <label class="f" style="flex:0 1 96px">Limit<input type="number" min="0" data-k="limit" value="${esc(f.limit)}" placeholder="None"></label>
+      <label class="f" style="flex:0 1 96px">Limit<input type="number" min="0" inputmode="numeric" data-k="limit" value="${esc(f.limit)}" placeholder="None"></label>
       <label class="f" style="flex:0 1 130px">Counted in<select data-k="unit"><option value="words">Words</option><option value="chars">Characters</option></select></label>
       <label class="f">Kind<select data-k="type">${typeOpts}</select></label>
       <label class="f" style="flex:0 1 124px">Required?<select data-k="required"><option value="1">Required</option><option value="0">Optional</option></select></label>
@@ -1135,6 +1135,7 @@ function renderLib(){
   $('#libAdd').disabled = !k; $('#libAdd').textContent = k ? `Add ${k} school${k === 1 ? '' : 's'}` : 'Add schools';
 }
 $('#libQ').addEventListener('input', renderLib);
+$('#libQ').addEventListener('keydown', e => { if (e.key === 'Enter' && matchMedia('(pointer:coarse)').matches) e.target.blur(); });   // the phone keyboard's Search key puts the keyboard away, so the list shows
 $('#libField').addEventListener('change', () => {
   S.major = $('#libField').value; save();
   libSel.forEach((o, id) => { o.college = defaultCollege(libEntry(id), S.major); });

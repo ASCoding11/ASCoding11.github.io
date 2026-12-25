@@ -32,7 +32,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--br-b-t);outline-off
 /* top bar */
 .top{display:flex;align-items:center;gap:10px;margin-bottom:28px}
 .pill{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;font:500 13.5px/1 var(--body);color:var(--ink-2);text-decoration:none;white-space:nowrap;transition:color .16s,border-color .16s}
-.pill:hover{color:var(--ink);border-color:var(--ink-3)}
+@media (hover:hover) and (pointer:fine){.pill:hover{color:var(--ink);border-color:var(--ink-3)}}
 .top .date{margin-left:auto;font:500 11.5px/1.3 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap}
 
 /* heading */
@@ -65,7 +65,7 @@ h1{margin:0;font:700 clamp(40px,6.4vw,72px)/.95 var(--head);letter-spacing:-.045
 @media (max-width:999px){.cvg{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .cv{position:relative;display:flex;flex-direction:column;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;color:var(--ink);text-decoration:none;transition:transform .3s var(--ease),border-color .2s}
 .cv:active{transform:scale(.985)}
-@media (hover:hover){.cv:hover{transform:translateY(-3px);border-color:var(--ink-3)}}
+@media (hover:hover) and (pointer:fine){.cv:hover{transform:translateY(-3px);border-color:var(--ink-3)}}
 .cv-body{flex:1;display:flex;flex-direction:column;gap:10px;padding:12px 15px 14px;min-width:0}
 .cv-n{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}   /* the name is on the cover */
 .cv-body .bl{font-size:14px;line-height:1.42;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
@@ -99,7 +99,7 @@ h1{margin:0;font:700 clamp(40px,6.4vw,72px)/.95 var(--head);letter-spacing:-.045
 .done-all > div,.empty > div{flex:1 1 260px;min-width:0}
 .done-all i{position:absolute;top:-14px;font-style:normal;font-size:16px;animation:fall 3.2s linear infinite;opacity:.9;pointer-events:none}
 .go{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:8px 18px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--ground);font:600 15px/1 var(--body);text-decoration:none;cursor:pointer;transition:background-color .16s,transform .16s}
-.go:hover{background:color-mix(in srgb,var(--ink) 84%,var(--ground))}
+@media (hover:hover) and (pointer:fine){.go:hover{background:color-mix(in srgb,var(--ink) 84%,var(--ground))}}
 .go:active{transform:scale(.97)}
 @keyframes wob{50%{transform:rotate(-10deg) scale(1.08)}}
 @keyframes fall{to{transform:translateY(120px) rotate(300deg);opacity:0}}
@@ -137,7 +137,10 @@ h1{margin:0;font:700 clamp(40px,6.4vw,72px)/.95 var(--head);letter-spacing:-.045
   .cvg{grid-template-columns:repeat(3,minmax(0,1fr))}
   h1{font-size:40px}
 }
-@media (prefers-reduced-motion:reduce){.done-all .em,.done-all i,.tabp{animation:none}.done-all i{display:none}.cv,.go{transition:none}.cv:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.done-all .em,.done-all i,.tabp{animation:none}.done-all i{display:none}.cv,.go{transition:none}@media (hover:hover) and (pointer:fine){.cv:hover{transform:none}}}
+/* touch: a press dims what's under the finger (the browser's grey box is off here); iPhones keep the text its size when turned sideways */
+@media (pointer:coarse){:where(a,button,summary,[role="button"]):active{opacity:.65}}
+@supports (-webkit-touch-callout:none){html{-webkit-text-size-adjust:100%}}
 </style>
 </head>
 <body>
