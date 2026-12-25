@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Top Bins: Leicester City counts as Leicester City": "Top Bins: el Leicester City cuenta como Leicester City",
+    "Naming Leicester City on the Premier League champions list filled in Manchester City. Now each club gets its own place.": "Al nombrar al Leicester City en la lista de campeones de la Premier League aparecía el Manchester City. Ahora cada club tiene su propio puesto.",
+    "Top Bins": "Top Bins",
     "Football puzzles: the arrow keys pick the right player": "Puzles de fútbol: las flechas eligen al jugador correcto",
     "Choose a name with the arrow keys and press Enter, and that player is your guess. Before, typing “Ronaldo” always guessed Cristiano Ronaldo.": "Elige un nombre con las flechas y pulsa Enter, y ese jugador es tu intento. Antes, al escribir “Ronaldo” siempre salía Cristiano Ronaldo.",
     "Football puzzles": "Football puzzles",

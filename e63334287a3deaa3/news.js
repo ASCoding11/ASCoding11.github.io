@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.230.44', title: 'Top Bins: Leicester City counts as Leicester City', kind: 'fix',
+     tags: ['Top Bins'], items: [
+      'Naming Leicester City on the Premier League champions list filled in Manchester City. Now each club gets its own place.']},
     {date: '2026-12-25', version: '2.230.43', title: 'Football puzzles: the arrow keys pick the right player', kind: 'fix',
      tags: ['Football puzzles'], items: [
       'Choose a name with the arrow keys and press Enter, and that player is your guess. Before, typing “Ronaldo” always guessed Cristiano Ronaldo.']},
