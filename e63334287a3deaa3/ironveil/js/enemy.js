@@ -420,7 +420,7 @@
         if (see) this.sawT = MO.time;
         this.los = see || fight && MO.time - this.sawT < T.losHold;      // one glimpse holds him on you for a moment (see the top of this file)
         if (see) { this.seen.x = px; this.seen.z = pz; this.seen.t = MO.time;
-          if (this.state !== 'combat') { this.aware += (0.14 + 0.06) * (2.6 / Math.max(0.35, d / 9)) * (P.proneK > 0.5 ? 0.3 : P.crouchK > 0.5 ? 0.55 : 1) * (1 + P.noise) * (this.post && this.post.drowsy && (P.crouchK > 0.5 || P.proneK > 0.5) ? this.post.drowsy : 1); if (this.aware >= 1) { this.alert(px, pz, true); EN.shout(this.x, this.z, 30, px, pz); MO.emit('spotted', this); } } }
+          if (this.state !== 'combat') { this.aware += (0.14 + 0.06) * (2.6 / Math.max(0.35, d / 9)) * (P.proneK > 0.5 ? 0.3 : P.crouchK > 0.5 ? 0.55 : 1) * (1 + P.noise) * (this.post && this.post.drowsy && (P.crouchK > 0.5 || P.proneK > 0.5) ? this.post.drowsy : 1); if (this.aware >= 1) { this.alert(px, pz, true); if (MO.tells) MO.tells.start(this, 1); if (EN.shout(this.x, this.z, 30, px, pz) && MO.tells && !this.sharp) MO.tells.point(this); MO.emit('spotted', this); } } }
         else if (this.state !== 'combat') this.aware = Math.max(0, this.aware - 0.05);
         if (this.state !== 'combat' && P.noise > 0.8 && d < 9 && P.alive) this.alert(px, pz, false);
         // --- his mark: the nearest of ours in his sight (and, for a man on a machine gun, in his arc), while he is in a fight
@@ -486,11 +486,12 @@
       if (mk && mk.alive && this.state === 'combat' && !(this.onto > MO.time && !this.los) && !this.wantDuck && !(this.downT >= 0 && this.downT <= 1.1)) { md = Math.hypot(mk.x - this.x, mk.z - this.z); if (this.los && P.alive && !this.mkPick && md >= d * T.mate.near) mk = null; } else mk = null;
       const stand = !!mk && !this.los && !this.climb;       // (he was on his way to where he last saw you: he stops to fire, and keeps his route for afterwards; a man sent up a stair to you keeps going)
       if (mk) { wantAim = true; face = Math.atan2(mk.x - this.x, mk.z - this.z); }
+      const halt = !!MO.tells && MO.tells.hold(this); if (halt) wantAim = false;      // (he starts at the sight of you, or stands and points: tells.js)
       // --- his magazine is empty: he reloads, on one knee if he is not on his way somewhere (drill.js)
       if (MO.drill && MO.drill.tick(this)) { wantAim = false; if ((!this.path || stand) && this.perch === undefined && this.downT < 0) { this.wantCrouch = true; if (this.cover) this.wantDuck = true; } }
       // --- walk the path
       let sp = 0; const ox = this.x, oz = this.z;
-      if (stand) { /* stays where he is */ }
+      if (stand || halt) { /* stays where he is */ }
       else if (this.path && this.pi < this.path.length) { const w = this.path[this.pi]; tx = w.x; tz = w.z; const wd = Math.hypot(tx - this.x, tz - this.z); if (wd < 0.45) { this.pi++; } else { sp = (run ? (this.kind === 's' ? 4.3 : 3.7) : 1.35) * (this.quick || 1) * (1 - (1 - T.limp.speed) * this.limp); if (!wantAim) face = Math.atan2(tx - this.x, tz - this.z); else sp *= 0.75; } }
       else if (this.path) this.path = null;
       if (MO.flank && !this.climb) { const g = MO.flank.steer(this, dt, sp, tx, tz, this.path, this.pi, wantAim); if (g) { tx = g.x; tz = g.z; if (sp > 0 && !wantAim) face = g.h; sp = g.sp; } }      // (flank.js: how he takes a corner, sets off and stops)
@@ -650,6 +651,7 @@
       this.detail();
       if (!this.alive) { if (this.dr) MO.drill.end(this); if (!this.rag) this.rag = MO.rag.make(this, this.kill); MO.rag.update(this.rag, this, dt); return; }
       g.rotation.set(0, this.h, 0); dt = MO.clamp(dt || 0.016, 1e-4, 0.1);
+      const tl = MO.tells ? MO.tells.pose(this, dt) : null;      // (looking at you, or about him: tells.js)
       const dr = this.dr ? MO.drill.step(this, dt) : null;      // (working his bolt, or reloading)
       const K = GS[this.kind] || GS.r, L = MO.lerp, sat = MO.sat, sm = MO.smooth, TAU = PI * 2, R = this.rx;
       // --- how he really moves (a hit's shove too): his speed and its direction in his own frame, and the stride's clock
@@ -681,13 +683,14 @@
       let hX = -0.028 * idle * wt + 0.02 * sway, hY = L(0.97 - 0.03 * m - 0.03 * runK + L(L(W0.bob[0], W0.bob[1], runK), W0.bob[2], sprK) * m * bob - 0.012 * aim, L(0.53, W0.creep + 0.01 * bob, G.mv), c) - 0.17 * dk * (1 - 0.5 * G.mv) - 0.045 * onH, hZ = -0.04 * c * (1 + G.mv) - 0.05 * dk;
       let spP = 0.03 + 0.07 * runK + 0.03 * sprK + 0.07 * c + 0.15 * cm + 0.04 * aim - 0.1 * f + 0.5 * dk + 0.06 * lp + 0.4 * leanF, spY = -BL[1] * aim + 0.12 * tw + (BL0(K, aim, st, c) * -1 - hipT) * 0.6, spR = 0.04 * idle * wt - 0.02 * sway - 0.06 * onH * ls;
       let chP = 0.015 * Math.sin(MO.time * 1.7 + this.ph0) * (1 - 0.7 * aim) + 0.05 * aim - 0.18 * f + 0.03 * runK + 0.4 * dk, chY = -BL[2] * aim + L(0.04, 0.1, runK) * tw + (BL0(K, aim, st, c) * -1 - hipT) * 0.4, chR = 0.02 * idle * wt;
+      if (tl) { chY += tl.cy; chP += tl.cp; }
       if (bk > 0 || sit > 0) {
         hpP = L(hpP + 0.25 * bk, -0.45, sit); hpY = L(hpY, 0, sit); hpR = L(hpR - 0.3 * ls * bk, 0, sit);
         spP = L(spP + 0.2 * bk, 0.22 + 0.08 * aim, sit); spY = L(spY, -0.05 * aim, sit); spR = L(spR, 0, sit);
         chP = L(chP + 0.25 * bk, 0.18 + 0.1 * aim, sit); chY = L(chY, -0.12 * aim, sit); chR = L(chR, 0, sit);
         hX = L(hX, 0, sit); hY = L(hY - 0.32 * bk, 0.2, sit); hZ = L(hZ, -0.06, sit); }
-      const look = Math.sin(MO.time * 0.6 + this.ph0) * 0.35 * idle;
-      const hdP = -(hpP + spP + chP) + 0.06 + 0.27 * aim - 0.08 * runK + 0.05 * f + 0.5 * dk + (dr ? 0.3 * dr.K.down * dr.env : 0), hdY = -(hpY + spY + chY) + look - 0.04 * aim, hdR = -(hpR + spR + chR) + 0.2 * aim;
+      const look = tl ? tl.y : Math.sin(MO.time * 0.6 + this.ph0) * 0.35 * idle * (MO.tells ? 0.3 : 1);
+      const hdP = -(hpP + spP + chP) + 0.06 + 0.27 * aim - 0.08 * runK + 0.05 * f + 0.5 * dk + (dr ? 0.3 * dr.K.down * dr.env : 0) + (tl ? tl.p : 0), hdY = -(hpY + spY + chY) + look - 0.04 * aim, hdR = -(hpR + spR + chR) + 0.2 * aim + (tl ? tl.r : 0);
       // --- what a hit does (react()): the trunk knocked about, the head going with it and lagging, the hips dropped as a knee gives
       const rP = MO.clamp(R[0], -0.7, 0.8), rR = MO.clamp(R[1], -0.6, 0.6), rY = MO.clamp(R[2], -0.7, 0.7), drop = MO.clamp(R[10], -0.05, 0.3);
       const low = this.feet(dt, { G: G, spd: spd, Lc: Lc, beta: beta, betaH: betaH, lp: lp, ls: ls, fk: fk, runK: runK, sprK: sprK, hipT: hpY, hX: hX, hZ: hZ, slow: slow, fresh: fresh || sit > 0, ch: ch, sh: sh }), hy = Math.min(hY - drop, L(low, 9, sit));
@@ -734,7 +737,7 @@
       else for (const s of [-1, 1]) {
         const up = s > 0 ? b.lUp : b.rUp, lo = s > 0 ? b.lFo : b.rFo, ha = s > 0 ? b.lHa : b.rHa, hold = s > 0 ? K.lh : K.rh, he = s > 0 ? K.lhE : K.rhE;
         const qh = _q[4].copy(gq).multiply(qE(_q[5], he[0], he[1], he[2], 'XYZ'));
-        const W = _v[4].fromArray(hold).applyQuaternion(gq).add(gp); if (dr) MO.drill.hand(this, dr, s, W, qh, gp, gq, Mh);
+        const W = _v[4].fromArray(hold).applyQuaternion(gq).add(gp); if (dr) MO.drill.hand(this, dr, s, W, qh, gp, gq, Mh); else if (tl && s > 0) MO.tells.hand(this, tl, W, qh, Mc);
         W.sub(_v[5].set(-s * HOLE[0], HOLE[1], HOLE[2]).applyQuaternion(qh)).applyMatrix4(iMc);
         const E = K.elb[s > 0 ? 0 : 1], pole = s > 0 ? _v[6].set(L(0.6, E[0], aim), L(-1, E[1], aim), L(-0.35, E[2], aim)) : _v[6].set(L(-0.7, E[0], aim), L(-1, E[1], aim), L(-0.5, E[2], aim));
         const cl = s === ls ? this.clutch * (1 - aim) : 0;
@@ -781,8 +784,8 @@
      from x,z has reached him. He then turns to it and stands ready, and joins in when he sees you himself, is hit, or hears
      you close by (chateau.js: the men in the house) */
   const stays = (s, x, z) => { const m = MO.missions.current; return !!(m && m.stays && m.stays(s, x, z)); };
-  /* a shout: soldiers within r of x,z learn where the player was */
-  EN.shout = (x, z, r, px, pz) => { for (const s of EN.list) if (s.alive && s.state !== 'combat' && !(s.focus && s.focus.live) && Math.hypot(s.x - x, s.z - z) < r) { if (stays(s, x, z)) { s.alert(px, pz, false, true); continue; } s.stay = false; s.seen.x = px; s.seen.z = pz; s.seen.t = MO.time; s.think = 0.3 + Math.random() * 0.9; s.state = 'combat'; s.first = true; s.fireT = (T.reactTold[0] + Math.random() * T.reactTold[1]) * (s.sharp ? 0.6 : 1); s.path = null; } EN.alerted = true; };
+  /* a shout: soldiers within r of x,z learn where the player was. Gives back how many were told */
+  EN.shout = (x, z, r, px, pz) => { let told = 0; for (const s of EN.list) if (s.alive && s.state !== 'combat' && !(s.focus && s.focus.live) && Math.hypot(s.x - x, s.z - z) < r) { if (stays(s, x, z)) { s.alert(px, pz, false, true); continue; } s.stay = false; s.seen.x = px; s.seen.z = pz; s.seen.t = MO.time; s.think = 0.3 + Math.random() * 0.9; s.state = 'combat'; s.first = true; s.fireT = (T.reactTold[0] + Math.random() * T.reactTold[1]) * (s.sharp ? 0.6 : 1); s.path = null; told++; if (MO.tells) MO.tells.start(s, 0.55); } EN.alerted = true; return told; };
   MO.on('shot', (x, z) => { for (const s of EN.list) if (s.alive && s.state !== 'combat') { const d = Math.hypot(s.x - x, s.z - z); if (s.focus && s.focus.live && d > 8) continue; if (d < 55) { const st = stays(s, x, z); s.alert(x + (Math.random() - 0.5) * 6, z + (Math.random() - 0.5) * 6, d < 22 && !st, st); } } });
   /* reinforcements: come in from the gates that are far from the player and out of sight. A wave may name its own
      gates (a counter-attack from one side); otherwise the level's gates are used. */

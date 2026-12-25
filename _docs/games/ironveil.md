@@ -124,6 +124,16 @@ going, and takes a step to stop. Under 1 jump in 100 m is left (the squad 0 to 1
 a man who turns or brakes now shows. A route a mission sends up a stair (`climb`) is left as it was. Rail Yard's sprint is no easier for it: 6 of 24 on
 Regular with it and without.
 
+**What a guard's body says (25 December 2026; test: `tests/tells.js`).** `js/tells.js`, campaign only, as `nerve.js`; its numbers are `MO.TUNE.tells`.
+A guard who half saw you looked straight ahead until he was in the fight, his weapon came up with no sign that he was surprised, and one with nothing to do
+swayed on the spot. Now his head comes round to you, and his chest after it, while he makes you out (`aware` 0.18 to 0.5, about 0.6 to 1.1 s before he is
+sure), and goes back if he loses you. The moment he knows, he jerks back before his weapon comes up. If he has others to tell he stands and points at you,
+and so does an officer who whistles a man forward. While he waits he looks about and over his shoulder, checks his weapon or its bolt, eases his neck, tugs
+his strap, wipes his face or sets his helmet; your own men do too. Only what you see changed: how far he sees and how fast he notices is still
+`enemy.js`, and the 0.2 s a start costs him comes off the wait before his first shot, so that comes when it did. Measured with `yard.js`, before in
+brackets: regular, sprint 26 of 72 (20 of 60), fight 57 of 72 (18 of 20); veteran, fight 4 of 24 (3 of 20), sneak 17 of 24 (18 of 24).
+To add something he does while he waits: a line in `ACT` and its name in `WAIT`; look at a film strip of it, since a hand can end up in a helmet.
+
 **They work the bolt, run dry and reload (25 December 2026; test: `tests/drill.js`).** `js/drill.js`, campaign only, as `nerve.js`; its numbers are
 `MO.TUNE.drill`. A rifleman stood still between his shots and nobody but you ever ran out. Now a rifleman works his bolt after each shot and reloads after
 five; a submachine gun has 28 rounds; your own men have eight and the clip's ping. A man who runs dry in the open runs to cover if there is some near and

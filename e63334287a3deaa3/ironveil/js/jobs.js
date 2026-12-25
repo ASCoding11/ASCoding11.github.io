@@ -53,7 +53,7 @@
     if (s.state !== 'combat' || !P.alive) return false;
     if (s.rushT > t) { s.cover = null; if (d > 8 && !s.path) s.goTo(P.pos.x, P.pos.z); if (d <= 8) s.rushT = 0; }
     if (s.job === 'officer') { s.whistleT -= dt; if (s.whistleT <= 0 && MO.mission.state === 'play') { s.whistleT = N.every[0] + Math.random() * N.every[1]; const m = near(s, 25).filter((q) => q.kind === 'r' && !q.job && !q.hold && !q.runTo && q.perch === undefined && q.downT < 0)[0];
-      if (m) { MO.audio && MO.audio.play('whistle', { x: s.x, y: 1.6, z: s.z, vol: 0.6 }); m.rushT = t + N.rush; m.cover = null; m.path = null; if (s.los) say('officer', 'Officer: he is the one in the cap'); } } }
+      if (m) { MO.audio && MO.audio.play('whistle', { x: s.x, y: 1.6, z: s.z, vol: 0.6 }); if (MO.tells) MO.tells.point(s); m.rushT = t + N.rush; m.cover = null; m.path = null; if (s.los) say('officer', 'Officer: he is the one in the cap'); } } }
     return false;
   };
   const near = (s, r) => MO.enemies.list.filter((q) => q !== s && q.alive && q.state === 'combat' && Math.hypot(q.x - s.x, q.z - s.z) < r).sort((a, b) => Math.hypot(a.x - s.x, a.z - s.z) - Math.hypot(b.x - s.x, b.z - s.z));
