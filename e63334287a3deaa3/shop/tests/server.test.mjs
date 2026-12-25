@@ -1025,6 +1025,19 @@ test('attack: Google rotates its keys: a new kid is fetched again (at most once 
   assert.ok(await ask(await k1.token(ALICE)));
   resetKeyCache();
 });
+test('Google’s sign-in keys can’t be reached: checkout and what you own say try again, and nothing is started', async () => {
+  world(); CATALOG.PUBLIC = true; resetKeyCache();
+  const real = globalThis.fetch, h = { Authorization: 'Bearer ' + await keys.token(ALICE), Origin: 'https://ascoding11.com' };
+  globalThis.fetch = async () => { throw new TypeError('network down'); };
+  try {
+    for (const r of [await checkout.onRequestPost({ request: new Request('https://ascoding11.com/api/checkout', { method: 'POST', headers: h, body: JSON.stringify({ sku: 'emeralds_7', back: 'https://ascoding11.com/' }) }), env }),
+      await owned.onRequestGet({ request: new Request('https://ascoding11.com/api/owned', { headers: h }), env })]) {
+      assert.equal(r.status, 502); assert.equal(r.headers.get('Access-Control-Allow-Origin'), 'https://ascoding11.com');
+      const d = await r.json(); assert.match(d.error, /check your sign-in/); assert.equal(d.reason, 'server');
+    }
+    assert.equal(W.st.sessions.length, 0);
+  } finally { globalThis.fetch = real; resetKeyCache(); CATALOG.PUBLIC = false; }
+});
 test('a renamed or removed item stays in the wallet (not silently dropped by the next purchase)', async () => {
   world(); CATALOG.PUBLIC = true;
   seed(ALICE, { balance: 500, owned: { 'retired-item': 5 } });
