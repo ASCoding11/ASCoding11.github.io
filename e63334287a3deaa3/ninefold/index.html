@@ -249,6 +249,8 @@ svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-widt
 }
 @media (min-aspect-ratio:6/5) and (max-height:540px){
   :root{--top:calc(46px + env(safe-area-inset-top,0px));--gap:6px;--toolh:34px;--padh:max(34px,calc((100vh - var(--top) - 150px) / 3))}
+  /* a phone's 100vh counts the space under its address bar, which pushed the last row of keys off the screen */
+  @supports (height:100dvh){:root{--padh:max(34px,calc((100dvh - var(--top) - 150px) / 3))}}
   #top h1{font-size:19px}.ico{width:33px;height:33px}.back{height:31px}
   #game{padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
   #head{gap:5px}.seg button{padding:5px 10px;font-size:13px}.clock{height:28px;font-size:14px}.meta{font-size:13px}
