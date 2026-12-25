@@ -1371,8 +1371,8 @@ half as hard on their own side, and while one lies within 12 m the HUD shows a r
 it flies in steps of 1/180 s whatever the picture rate, with one bounce, where the same throw used to come to rest up
 to 5 m apart at 60 and 120 pictures a second, or with the aim a hair higher. A level throw stops about 18 m off, a
 raised one 22 to 26. A soldier's rolls about two metres on, so `lob()` aims two metres past you, give or take one and
-a half: stand still and it costs you about 26 of your 100, much as before. Warzone keeps the old flight (`flyMp`) and
-the old aim, because every player's page works out the flight of every grenade for itself), T inspect the weapon, M map (a paper sketch, north up: the ground from the paint mask (lane, mud, grass,
+a half: stand still and it costs you about 26 of your 100, much as before. Warzone has the same
+flight, and needs it more: there every player's page works out the flight of every grenade for itself), T inspect the weapon, M map (a paper sketch, north up: the ground from the paint mask (lane, mud, grass,
 running water), a 20 m grid, the colliders (buildings, walls, hedges, fences), the mission's place names
 (`mapNotes`), then the targets you can act on, the exit once open, your ping and your position, with a key
 underneath; nothing about the enemy), V ping a spot for 10 s, Tab or Caps Lock the status panel, Esc pause. 1 and 2
