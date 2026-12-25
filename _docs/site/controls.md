@@ -6,7 +6,7 @@ Controllers, and keys that never stick, for the Back Room games. A game opts in:
 calls `Controls.pad({...})` (the comment at the top of the file lists every option) and `Controls.letGo(fn)`. Keys and mouse buttons the
 player can change stay in [keybinds.js](keybinds.md). Nothing is saved and nothing goes to Firebase.
 
-**Games that use it** (one pull request each, since December 2026): Shell Crackers, Blockstorm.
+**Games that use it** (one pull request each, since December 2026): Shell Crackers, Blockstorm, Backrooms 1v1.
 Games with their own older controller code: Boostball, Smash Dudes, Slipstream, Fastbreak, Rimshot, Lokop, Blitzline, Sumo Duel, Tank Duel,
 Glidepuck, Sandspike, Putt Putt, Golf Tour, Pitchside.
 
@@ -16,13 +16,14 @@ Glidepuck, Sandspike, Putt Putt, Golf Tour, Pitchside.
   rules. A stick rests within 0.17 of the middle without counting (worn sticks never rest at 0) and is full from 0.94. The right stick starts soft.
 - `PAD.poll()` belongs at the top of the game's frame, before its step: a press then counts in that very frame. Without it the shared loop reads
   the controller after the game has drawn, one frame late.
-- Menus: every button that can be seen and is on top can be reached with the D-pad or the left stick. A presses it, B sends Esc (or `back`),
+- Menus: every button that can be seen and is on top can be reached with the D-pad or the left stick. A presses it, B goes back to the game from a pause menu, or else sends Esc (or runs `back`),
   left and right set a slider or a list, the right stick scrolls. The first press after picking the controller up only shows where you are.
 - `PAD.on` is true while the controller is what the player is using. A key, a click or a finger ends that. A game that waits for the mouse to be
   caught (pointer lock) has to let `PAD.on` through as it does for touch: a browser never catches the mouse for a controller.
 - Unplugging it, or an empty battery, calls the game's `pause`, but only if the controller was what the player was using.
 - Names follow the controller's own print: Xbox, PlayStation (✕ ○ □ △, L1, R2) or Nintendo (where A and B sit the other way round). Put an empty
-  `<div data-pad-list hidden></div>` in the pause menu and it is filled with the buttons and what they do, while a controller is in use.
+  `<div data-pad-list hidden></div>` in the pause menu and it is filled with the buttons and what they do, while a controller is in use. An
+  element with `data-pad-key="lb"` shows that one button's name, for a hint in the game itself.
 
 **Keys that never stick.** `Controls.letGo(fn)` runs `fn` when the page loses the keyboard, and when Cmd is let go: on a Mac the letter of a
 shortcut (Cmd+W, Cmd+D) never says it came up, so until then the player kept running by themselves until they pressed that key again.

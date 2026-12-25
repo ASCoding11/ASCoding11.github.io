@@ -12,13 +12,14 @@
      labels: {jump: 'Jump', fire: 'Fire'},                // words for the list of buttons, in English (lang.js puts them in Spanish)
      pause: () => {},                                     // Menu button while playing, and when the controller is unplugged
      resume: () => {},                                    // Menu button while paused (left out: nothing)
-     back: () => {},                                      // B in a menu (left out: the Esc key is sent)
+     back: () => {},                                      // B in a menu (left out: resume, and if that does nothing, the Esc key is sent)
      first: '#play, #resume',                             // what a menu starts on: the first of these that can be seen
      change: on => {}                                     // the player picked up the controller, or put it down for keys, mouse or touch
    });
      PAD.poll()      call it at the top of the game's frame, so a press counts in that very frame
      PAD.on          true while the controller is what the player is using
    Any element with data-pad-list is filled with the buttons and what they do, and only shown while a controller is in use.
+   An element with data-pad-key="lb" shows that button's name, also only then (for a hint in the game itself).
 
    Controls.letGo(fn)   fn has to let go of every held key: runs when the page loses the keyboard (another tab or window), and when
                         Cmd is let go, because a Mac never says that a key held together with Cmd came up.
@@ -105,9 +106,9 @@
   let css = false;
   function style() {
     if (css) return; css = true; const s = document.createElement('style');
-    s.textContent = '.pad-at{outline:3px solid #fff!important;outline-offset:2px!important;box-shadow:0 0 0 8px #1f6bff!important}' +
+    s.textContent = '.pad-at{scroll-margin:64px 24px!important;outline:3px solid #fff!important;outline-offset:2px!important;box-shadow:0 0 0 8px #1f6bff!important}' +
       '.pad-note{position:fixed;z-index:2147483500;pointer-events:none;box-sizing:border-box;max-width:calc(100vw - 24px);padding:7px 14px;border-radius:999px;background:rgba(12,14,20,.86);color:#fff;font:700 14px/1.3 system-ui,sans-serif;white-space:nowrap;display:flex;gap:14px}' +
-      '.pad-note[hidden]{display:none}.pad-tip{left:calc(10px + env(safe-area-inset-left,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px))}.pad-say{left:50%;transform:translateX(-50%);top:calc(12px + env(safe-area-inset-top,0px))}' +
+      '.pad-note[hidden]{display:none}.pad-tip{left:calc(10px + env(safe-area-inset-left,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px))}.pad-tip.pad-over{left:auto;right:calc(10px + env(safe-area-inset-right,0px))}.pad-say{left:50%;transform:translateX(-50%);top:calc(12px + env(safe-area-inset-top,0px))}' +
       '.pad-list{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin:8px 0;font:600 13px/1.35 system-ui,sans-serif}.pad-list[hidden]{display:none}.pad-list span{white-space:nowrap}' +
       '.pad-list b,.pad-note b{display:inline-block;min-width:1.5em;margin-right:5px;padding:1px 6px;border-radius:7px;background:#f2f3f7;color:#14161d;text-align:center;font-weight:800}';
     document.head.appendChild(s);
@@ -151,9 +152,12 @@
         if (!at) { const e = start(l); if (e) mark(e); go = false; }
         if (go) { const x = d === 'l' ? -1 : d === 'r' ? 1 : 0; if (x && (at.type === 'range' || at.tagName === 'SELECT')) change(at, x); else { const e = nearest(at, l, x, d === 'u' ? -1 : d === 'd' ? 1 : 0); if (e) mark(e); } }
       }
+      if (at && tip) {   // the hint steps aside when it covers the button you are on
+        tip.classList.remove('pad-over'); const a = at.getBoundingClientRect(), t = tip.getBoundingClientRect(); tip.classList.toggle('pad-over', a.left < t.right + 8 && a.right > t.left - 8 && a.bottom > t.top - 8 && a.top < t.bottom + 8);
+      }
       const r = stick(g.axes[2], g.axes[3]); if (r[1]) { const b = at && scroller(at) || document.scrollingElement; if (b) b.scrollTop += r[1] * 900 * dt; }
       if (hit.a && at) { const e = at; e.click(); }
-      else if (hit.b) cfg.back ? call(cfg.back) : esc();
+      else if (hit.b) { if (cfg.back) call(cfg.back); else { call(cfg.resume); if (!call(cfg.playing)) esc(); } }
       else if (hit.menu) call(cfg.resume);
     }
 
@@ -184,6 +188,7 @@
     function tell(t) { if (!say) say = note('pad-say'); say.textContent = t; say.hidden = false; sayT = performance.now() + 2600; setTimeout(() => { if (performance.now() >= sayT - 5) say.hidden = true; }, 2600); }
 
     function list() {
+      document.querySelectorAll('[data-pad-key]').forEach(e => { e.hidden = !P.on; const n = P.name(e.dataset.padKey); if (e.textContent !== n) e.textContent = n; });
       const l = document.querySelectorAll('[data-pad-list]'); if (!l.length) return; style();
       const w = cfg.labels || {}, out = [];
       if (cfg.move) out.push([tr('Left stick'), tr(w.move || 'Move')]); if (cfg.look) out.push([tr('Right stick'), tr(w.look || 'Look')]);

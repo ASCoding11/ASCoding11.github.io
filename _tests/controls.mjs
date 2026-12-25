@@ -11,11 +11,17 @@ import { CHECKS } from './lib/controls.mjs';
 const args = process.argv.slice(2), opt = Object.fromEntries(args.filter(a => a.startsWith('--')).map(a => { const [k, ...v] = a.slice(2).split('='); return [k, v.length ? v.join('=') : true]; })), names = args.filter(a => !a.startsWith('--'));
 const DIR = path.join(TESTS, 'controls'), all = fs.readdirSync(DIR).filter(f => f.endsWith('.mjs')).map(f => f.slice(0, -4)), list = names.length ? names : all;
 for (const g of list) if (!all.includes(g) || !GAMES.includes(g)) { console.error('No control test for ' + g); process.exit(2); }
+// the same faults put into every game that names none of its own
+const BREAKS = [
+  { name: 'the stick only listens right on it', find: "::before{content:'';position:absolute;inset:-26px", put: '::before{position:absolute;inset:-26px', test: 'thumbs' },
+  { name: 'Cmd leaves a key down', find: 'Controls.letGo(', put: "addEventListener('blur',", test: 'keys' },
+  { name: 'a press waits for the next frame', find: 'PAD.poll();', put: '', test: 'controller: plug in and play' }
+];
 const PAD = fs.readFileSync(path.join(TESTS, 'lib', 'pad.js'), 'utf8'), jobs = [];
 for (const g of list) {
   const s = (await import(path.join(DIR, g + '.mjs'))).default;
   for (const c of CHECKS) if ((!opt.only || opt.only === c.kind) && !(s.skip || {})[c.name]) for (const size of c.sizes) if ((!opt.size || opt.size === size) && (!s.sizes || s.sizes.includes(size)) && (!c.needs || c.needs(s))) {
-    if (opt.prove) { for (const b of s.breaks || []) if (b.test === c.name && (b.size || c.sizes[0]) === size) jobs.push({ g, s, c, size, brk: b }); } else jobs.push({ g, s, c, size });
+    if (opt.prove) { for (const b of s.breaks || BREAKS) if (b.test === c.name && (b.size || c.sizes[0]) === size) jobs.push({ g, s, c, size, brk: b }); } else jobs.push({ g, s, c, size });
   }
 }
 let bad = 0; const plain = await serve(), queue = jobs.slice(), out = [];
