@@ -78,7 +78,7 @@
     'Nice shot!': '¡Buen tiro!', 'Great pass!': '¡Gran pase!', 'What a save!': '¡Qué atajada!', 'Thanks!': '¡Gracias!',
     'Quick chat 1': 'Chat rápido 1', 'Quick chat 2': 'Chat rápido 2', 'Quick chat 3': 'Chat rápido 3', 'Quick chat 4': 'Chat rápido 4',
     'Again with a direction to flip': 'Otra vez con una dirección para hacer pirueta', 'In the air: air roll while steering': 'En el aire: giro aéreo al girar',
-    'Boost is unlimited in free play · <b>CAM</b> switches ball cam': 'En juego libre el turbo es ilimitado · <b>CÁM</b> cambia la cámara de pelota',
+    'Boost is unlimited in free play ·': 'En juego libre el turbo es ilimitado ·', 'switches ball cam': 'cambia la cámara de pelota',
     'Public lobby': 'Sala pública', 'Public lobby · the match keeps going': 'Sala pública · el partido sigue', 'Room {c}': 'Sala {c}', 'You joined {c}': 'Entraste a {c}',
     'Waiting for players · share the invite link from the pause menu': 'Esperando jugadores · comparte la invitación desde el menú de pausa',
     'Lost the connection. Trying to get back…': 'Se perdió la conexión. Intentando volver…',
