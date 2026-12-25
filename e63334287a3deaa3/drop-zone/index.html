@@ -5246,7 +5246,8 @@ function reachable(e){if(!e.alive||e.st!=='ground')return null;const c=nearestCh
 
 /* ---------- combat ---------- */
 // Being hit shows (December 2026, drawing only): the chest is pushed the way the shot was going and comes back (FLINCH),
-// more for a harder hit, turning with the shoulder that was struck. u.hit is also what a knockout falls away from (fallPose).
+// more for a harder hit, turning with the shoulder that was struck. A head shot throws it back further and straight; a shot
+// in the legs takes them from under it, so the chest tips the other way. u.hit is also what a knockout falls away from (fallPose).
 function hurtFx(e,from,amt,head,pt,w,by){
   const u=e.model&&e.model.userData;if(!u||!e.alive||e.st==='bus')return;
   if(teams&&by&&teamOf(by)!=null&&teamOf(by)===teamOf(e===player?myId():e.id))return;
@@ -5254,8 +5255,8 @@ function hurtFx(e,from,amt,head,pt,w,by){
   const cb=w==='cb',H=u.hit||(u.hit={sum:0,at:-9e9}),now=performance.now();
   H.sum=now-H.at<250?H.sum+amt:amt;H.at=now;H.x=x;H.z=z;H.head=head;H.cb=cb;   // (a shotgun's or an SMG's hits close together count as one shove)
   if(RM)return;
-  const sy=Math.sin(e.yaw),cy=Math.cos(e.yaw),f=-x*sy-z*cy,s=x*cy-z*sy,k=clamp(.3+H.sum/75,.35,1)*(head?1.15:1),o=clamp(((pt.x-e.pos.x)*cy-(pt.z-e.pos.z)*sy)*4,-1,1);
-  u.fv=u.fv||[0,0,0];u.fp=[-f*.28*k,-s*.24*k,o*f*.2*k];u.f0=u.fv.slice();u.ft=cb?-SWING_HIT/1000:0}
+  const sy=Math.sin(e.yaw),cy=Math.cos(e.yaw),f=-x*sy-z*cy,s=x*cy-z*sy,low=!head&&pt.y-e.pos.y<.7,k=clamp(.3+H.sum/75,.35,1)*(head?1.35:1),o=head||low?0:clamp(((pt.x-e.pos.x)*cy-(pt.z-e.pos.z)*sy)*4,-1,1);
+  u.fv=u.fv||[0,0,0];u.fp=[-f*(low?-.17:.28)*k,-s*(low?-.12:.24)*k,o*f*.2*k];u.f0=u.fv.slice();u.ft=cb?-SWING_HIT/1000:0}
 // Each browser is the authority on its own health: the shooter reports hits, the victim checks they're possible and applies them.
 function damageEntity(e,amt,head,shooterId,pt,wkey){
   if(!e.alive||e.st==='bus')return;
@@ -7392,21 +7393,25 @@ const FALLS={
     ar:[-.47,-.59,-.67,-.46,-.03,.28,.67,1.06,1.51,2.11,2.7,2.7,2.7],or:[.58,.76,.83,.82,.55,.23,.21,.03,.18,.66,.9,.88,.87],er:[1.38,1.48,1.53,1.49,1.33,1.02,.58,.31,.41,.3,.32,.31,.33]}};
 const _fv=new V3(),_fq=new THREE.Quaternion();
 // Knocked out: thrown over by a hard hit, or the knees give way (a light one, or the storm); away from where it came from, as
-// far as there is room, turning with it. Starts from the pose they were last drawn in. Down in Duos or Trios they lie still.
+// far as there is room, turning with it. Someone running goes on the way they were running for a step (and a light hit then drops
+// them that way, whichever side it came from); someone in the air comes down first. Starts from the pose they were last drawn
+// in. Down in Duos or Trios they lie still.
 function fallPose(e,u,t,sc){
   const m=e.model;let F=u.fall;
   if(!F||t<F.t){
-    const H=u.hit,on=H&&performance.now()-H.at<700,sy=Math.sin(e.yaw),cy=Math.cos(e.yaw),x=on?H.x:sy,z=on?H.z:cy,f=-x*sy-z*cy,s=x*cy-z*sy,hard=on&&(H.sum>=40||H.head);
-    F=u.fall={A:FALLS[hard?'back':'limp'],lie:u.lk===6,way:f>.3?-1:1,wait:on&&H.cb?SWING_HIT/1000:0,x,z,go:0,dy:0,q:[0,1].map(i=>u.legs[i].quaternion.clone()),k:[u.legs[0].k,u.legs[1].k],a:[0,1,2,3,4,5].map(i=>u.bones[i].quaternion.clone()),pit:u.pit,y:m.position.y-e.pos.y};
+    const H=u.hit,on=H&&performance.now()-H.at<700,sy=Math.sin(e.yaw),cy=Math.cos(e.yaw),hard=on&&(H.sum>=40||H.head),vx=e.vel.x,vz=e.vel.z,v=Math.hypot(vx,vz),run=!hard&&v>2.5,x=run?vx/v:on?H.x:sy,z=run?vz/v:on?H.z:cy,f=-x*sy-z*cy,s=x*cy-z*sy;
+    F=u.fall={A:FALLS[hard?'back':'limp'],lie:u.lk===6,way:f>.3?-1:1,wait:on&&H.cb?SWING_HIT/1000:0,x:0,z:0,dy:0,vy:0,q:[0,1].map(i=>u.legs[i].quaternion.clone()),k:[u.legs[0].k,u.legs[1].k],a:[0,1,2,3,4,5].map(i=>u.bones[i].quaternion.clone()),pit:u.pit,y:m.position.y-e.pos.y};
     F.turn=F.way>0?Math.atan2(-s,-f):Math.atan2(s,f);F.turn=clamp(F.turn,-1.2,1.2)*-1;   // (the front, or the back, toward where it came from)
-    const D=hard?.8:.2,y=e.pos.y;if(e.onGround){const r=raycast([e.pos.x,y+.6,e.pos.z],[x,0,z],D+.9,e,false);F.go=Math.min(D,Math.max(0,r.t-.9));F.dy=groundAt(e.pos.x+x*F.go,e.pos.z+z*F.go,y+.6)-y;if(Math.abs(F.dy)>.35)F.go=F.dy=0}
+    const y=e.pos.y,c=(e.onGround?hard?.2:.13:.3)*Math.min(1,7/(v||1));let D=hard?.8:run?0:.2,X=x*D+vx*c,Z=z*D+vz*c;D=Math.hypot(X,Z);
+    if(D>.01){X/=D;Z/=D;const r=raycast([e.pos.x,y+.6,e.pos.z],[X,0,Z],D+.9,e,false),go=Math.min(D,Math.max(0,r.t-.9));F.x=X*go;F.z=Z*go}
+    F.dy=groundAt(e.pos.x+F.x,e.pos.z+F.z,y+.6)-y;if(!e.onGround){F.air=1;F.vy=Math.min(0,e.vel.y);if(F.dy>0)F.x=F.z=F.dy=0}else if(Math.abs(F.dy)>.35)F.x=F.z=F.dy=0;
     u.hit=null;u.fp=null}
   F.t=t;t-=F.wait;if(t<0)return;   // (a crowbar's blow lands a moment after the press)
   u.gun.visible=false;if(F.lie){m.scale.setScalar(BS*sc);return}
-  const A=F.A,q=Math.min(t/A.dt,A.p.length-1-1e-6)/(A.p.length-1),at=T=>tabCR(T,q),w=1-clamp(t/.12,0,1),b=w*w*(3-2*w),go=1-(1-clamp(t/.5,0,1))**2,L=BS*LEG_U;
+  const A=F.A,q=Math.min(t/A.dt,A.p.length-1-1e-6)/(A.p.length-1),at=T=>tabCR(T,q),w=1-clamp(t/.12,0,1),b=w*w*(3-2*w),go=1-(1-clamp(t/.5,0,1))**2,L=BS*LEG_U,dy=F.air?Math.max(F.dy,F.vy*t-G*t*t/2):F.dy*go;
   const pit=-(at(A.p)*F.way)*(1-b)+F.pit*b,yaw=e.yaw+F.turn*go,h0=at(A.h),lie=(F.way>0?.36:.2)*Math.sin(pit)**2,hh=(h0+lie*clamp(1-h0,0,1))*(1-b)+(1+F.y/L)*b;
   m.rotation.set(pit,yaw,u.roll*b,'YXZ');m.scale.setScalar(BS*sc);
-  _fv.set(0,.86*BS*sc,0).applyQuaternion(_fq.setFromEuler(m.rotation));m.position.set(e.pos.x+F.x*F.go*go-_fv.x,e.pos.y+F.dy*go+hh*L-_fv.y,e.pos.z+F.z*F.go*go-_fv.z);
+  _fv.set(0,.86*BS*sc,0).applyQuaternion(_fq.setFromEuler(m.rotation));m.position.set(e.pos.x+F.x*go-_fv.x,e.pos.y+dy+hh*L-_fv.y,e.pos.z+F.z*go-_fv.z);
   for(let i=0;i<2;i++){const l=u.legs[i],f=at(i?A.rf:A.lf)*F.way,h=hh-Math.max(0,h0-at(i?A.rh:A.lh));legTo(l,0,f*LEG_U,h*LEG_U,pit,0);if(b>0){l.quaternion.slerp(F.q[i],b);l.k+=(F.k[i]-l.k)*b}}
   const pf=u.pf;pf.fill(0);pf[2]=at(A.al)-1.57;pf[4]=-at(A.ol);pf[12]=at(A.el);pf[5]=at(A.ar)-1.57;pf[7]=at(A.or);pf[13]=at(A.er);u.hipT=0;
   posePut(u,pf);if(b>0)for(let i=0;i<6;i++)u.bones[i].quaternion.slerp(F.a[i],b)}

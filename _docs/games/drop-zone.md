@@ -428,9 +428,11 @@ is, `legTo` bends the leg to get there. While a foot is down it goes back exactl
 it doesn't slide (`LEG_U`, the drawn leg, sets the length of a step, not `LEG_L`, which is only for crawling). The legs
 turn up to 46 degrees toward the way the body is moving and step sideways or backward for the rest (`u.lt_`). `hurtFx`
 is a hit seen on this screen, your own, a bot's, or from another player's `s` event (nothing new is sent): the chest is
-pushed the way the shot went and comes back (`FLINCH`). `fallPose` is a knockout: thrown over by 40 damage or more or a
+pushed the way the shot went and comes back (`FLINCH`), further for a head shot, and the other way for a shot in the
+legs, which takes them from under it. `fallPose` is a knockout: thrown over by 40 damage or more or a
 head shot (`FALLS.back`), otherwise the knees give way (`FALLS.limp`), backward or forward by where the shot came from,
-no further than there is room; a crowbar's victim waits for the bar to land (`SWING_HIT`); somebody already down lies
+no further than there is room. Someone running keeps going for a step (a light hit then drops them the way they were
+running), and someone in the air comes down to the ground first (`F.air`); a crowbar's victim waits for the bar to land (`SWING_HIT`); somebody already down lies
 still. It is all drawing: hit areas, aim, speed and damage don't use any of it. With reduced motion there is no flinch
 and a knockout topples over as before. Against the sine curves it replaced: the body goes up and down 5 cm in a run
 instead of 18, a planted foot stays put (it slipped 1.1 cm a picture), and nothing goes under the ground (3 cm
