@@ -85,3 +85,5 @@ fixed the run says so, and the line comes out.
   Crackers, Quizstream and Rampline) skip a record they can't read and still show everyone else.
 - `_tests/study-tools.test.js`: Docket and Prompted draw everything in a restored backup as plain text.
 - `_tests/level-codes.test.js`: Geometry Run's level codes (built-in and editor pieces come through whole, oversized ones are left out).
+- `_tests/main-address.test.js`: every page Google may list gives ascoding11.com as its main address (see
+  [Search engines](search-engines.md)).

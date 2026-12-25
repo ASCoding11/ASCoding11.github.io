@@ -117,6 +117,45 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.193', title: 'Docket and Prompted work with no internet', kind: 'feature',
+     items: [
+      'Open Docket or Prompted once, and they open again on that device with no signal. Tasks and essays you add there are kept.',
+      'Canvas Wrapped\'s sample, Harvest Steps and Project Daedalus open without internet too.']},
+    {date: '2026-12-24', version: '2.192', title: 'Sky Duel: play with a controller', kind: 'feature',
+     tags: ['Sky Duel'], items: [
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.191.4', title: 'Putt Putt: your score is easy to read on small phones', kind: 'fix',
+     tags: ['Putt Putt'], items: [
+      'Your score against par now sits beside the hole\'s name instead of hiding under the Card button.',
+      'On a phone, the menu button asks before it drops a round you have started.',
+      'Quick match and Play in room now show what they are doing on a sideways phone.']},
+    {date: '2026-12-24', version: '2.191.3', title: 'Stackfall: see what every button does on your phone', kind: 'fix',
+     tags: ['Stackfall'], items: [
+      'Controls now shows the buttons on your screen: move, turn, drop and hold',
+      'How to play opens at the start, ready to read']},
+    {date: '2026-12-24', version: '2.191.2', title: 'Sudoku: read the whole hint on your phone', kind: 'fix',
+     tags: ['Sudoku'], items: [
+      'Everyday hints now show the full reason at a glance',
+      'Solve one sideways and your time, the levels and the buttons all stay on the screen']},
+    {date: '2026-12-24', version: '2.191.1', title: 'Trivium opens faster on slow phones', kind: 'fix',
+     tags: ['Trivium'], items: [
+      'The menu shows right away on a slow connection instead of a blank screen',
+      'Tap Play today\'s ten while it loads and it starts as soon as it\'s ready']},
+    {date: '2026-12-24', version: '2.191', title: 'Backrooms 1v1–4v4: play with a controller', kind: 'feature',
+     tags: ['Backrooms 1v1–4v4'], items: [
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.190', title: 'Blockstorm: play with a controller', kind: 'feature',
+     tags: ['Blockstorm'], items: [
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
     {date: '2026-12-24', version: '2.189.4', title: 'Pitchside: How to play now names the phone buttons', kind: 'fix',
      tags: ['Pitchside'], items: [
       'On a phone, How to play explains PASS, THRU, SHOOT and the rest instead of keyboard keys.',

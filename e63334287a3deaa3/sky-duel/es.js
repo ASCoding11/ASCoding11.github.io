@@ -89,7 +89,7 @@
     // the Change keys panel (keybinds.js) and its action names
     'Nose up': 'Nariz arriba', 'Nose down': 'Nariz abajo', 'Turn left': 'Girar a la izquierda', 'Turn right': 'Girar a la derecha', 'Fly': 'Vuelo', 'Fight': 'Pelea', 'Other': 'Otros',
     'Throttle up': 'Más potencia', 'Throttle down': 'Menos potencia', 'Barrel roll left': 'Tonel a la izquierda', 'Barrel roll right': 'Tonel a la derecha',
-    'Launch missile': 'Lanzar misil', 'Pause': 'Pausa', 'Controls': 'Controles',
+    'Steer': 'Dirigir', 'Launch missile': 'Lanzar misil', 'Pause': 'Pausa', 'Controls': 'Controles',
     'Click a key, then press the new one (or a mouse button). Esc cancels, Backspace removes it.': 'Haz clic en una tecla y luego pulsa la nueva (o un botón del mouse). Esc cancela, Retroceso la borra.',
     'Reset to defaults': 'Volver a las de fábrica', 'Press a key': 'Pulsa una tecla', 'Add a key': 'Agregar tecla', 'Add a key for {a}': 'Agregar tecla para {a}',
     '{a}: {k}. Press to change': '{a}: {k}. Pulsa para cambiar', 'Back to the default keys.': 'Volviste a las teclas de fábrica.', 'Cancelled.': 'Cancelado.',

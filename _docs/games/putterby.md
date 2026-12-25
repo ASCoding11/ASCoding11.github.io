@@ -100,6 +100,11 @@ rooms start again after 30 s). Someone who joins during a round plays from the h
 they arrive between holes) and, missing the earlier holes, isn't ranked. Other balls are drawn from a short history
 of updates (`NetSmooth`), sent at most 10 times a second while the ball moves and every 2 s otherwise.
 
+**On phones:** under 420 px wide the score against par (`#hInfo i`) sits at the top right of the plate, beside the
+hole's name (`#holeBox.tot`), because at the end of the second line it ran under Card; check the longest name,
+Homeward Bound, at 360 px. The menu button asks before it drops a solo round with a putt played (touch screens only;
+pass and play and online ask everywhere). `setMsg` scrolls the menu to its line when that is below the screen.
+
 **Saved in this browser:** `putterby:name` (plain text, the key party.js puts back after a party launch),
 `putterby:color`, `putterby:room`, `putterby:best` (best solo card on the front nine), `putterby:bestBack` and
 `putterby:best18` (the same for the back nine and all eighteen), `putterby:holeBest` (18 numbers: the fewest putts

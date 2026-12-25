@@ -3,7 +3,8 @@
 `offline.js` · [All notes](../../README.md)
 
 `offline.js`, `sw.js`, `offline.html`: offline mode (version 2). `offline.js` (a deferred `<script>` on the home,
-`projects/`, `productivity/` and `engineering/` pages, the Back Room page and the phone page) registers `sw.js`, one
+`projects/`, `productivity/`, `engineering/` and `explore/` pages, the Back Room page, the phone page, and since 25 Dec 2026
+Docket, Prompted, Canvas Wrapped, Harvest Steps and Daedalus) registers `sw.js` once the page has finished loading, one
 service worker for the whole site and the installed app. Every page, game and file of the site that a browser opens
 is kept in its Cache Storage (`site-v2`), so it opens again on that device with no internet; ahead of time it only
 saves the app shell (`CORE` in `sw.js`: home page, `404.html` (which opens a game's own address), `offline.html`, manifest, icons, `site.css`, `theme.js`,
@@ -22,3 +23,9 @@ only) and fades the Back Room's game cards (`a.btn.primary` Play links) and the 
 once with internet instead of opening it. A page that isn't saved shows `offline.html` (or a built-in note), never
 the browser's own error. A game's practice/bot modes then work as normal; its online modes just can't connect until
 the internet is back. Bump `VERSION` in `sw.js` only to wipe every device's saved files.
+
+**On the study tools** the script tag has `data-note="Offline · …"`, that tool's own words for the note, and the note fades
+after 6 seconds, because it sits where Docket and Prompted show their own messages (Undo). Before these pages had the
+script, someone who only ever opened Docket got the browser's error page with no signal. Docket and Prompted keep
+everything in the browser, so adding tasks and essays offline works and stays. Firsthand doesn't have it yet, as it is still
+an admin-only preview: add it when that page opens to everyone.
