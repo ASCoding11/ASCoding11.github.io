@@ -1,0 +1,21 @@
+{
+  "kind": "fix",
+  "title": "Shell Crackers: faster on phones",
+  "tags": [
+    "Phones"
+  ],
+  "items": [
+    "The menu opens sooner, and Practice starts on the map you see behind it instead of loading another one.",
+    "The map is set out bit by bit, so the menu keeps answering while it loads.",
+    "Less work for your phone in every picture, and none at all while practice is paused.",
+    "Switching between Pretty and Fast no longer stops the match while the map changes."
+  ],
+  "es": {
+    "Shell Crackers: faster on phones": "Shell Crackers: más rápido en el móvil",
+    "Phones": "Móviles",
+    "The menu opens sooner, and Practice starts on the map you see behind it instead of loading another one.": "El menú se abre antes y Práctica empieza en el mapa que ves detrás, en vez de cargar otro.",
+    "The map is set out bit by bit, so the menu keeps answering while it loads.": "El mapa se prepara poco a poco, así que el menú sigue respondiendo mientras carga.",
+    "Less work for your phone in every picture, and none at all while practice is paused.": "Tu móvil trabaja menos en cada imagen, y nada mientras la práctica está en pausa.",
+    "Switching between Pretty and Fast no longer stops the match while the map changes.": "Cambiar entre Lindo y Rápido ya no detiene la partida mientras cambia el mapa."
+  }
+}
