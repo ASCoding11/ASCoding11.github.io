@@ -64,3 +64,11 @@ the sitemap or linked from the public pages.
 game as a compact row; a row opens its game in the full-screen frame like a tile. While searching, the box shows
 with the matches (its heading hides like the others). (`#lists > h3` styles only the row headings, so the Archive's
 own type headings keep kit.css's look.)
+
+**Measuring without freezing (December 2026):** every script that adds a panel used to measure the page right after
+changing it, and each time the browser laid the whole page out again: about 420 more times than needed while the page
+opened, a third of a second frozen on a slow phone. So: read every size first, then change things (news.js's cover
+headlines, layout.js's Even rows, tabs.js's bubble); put off what can wait to `requestAnimationFrame`, which still runs
+before the next picture is drawn (Even rows after cards change, the margin social.js and playingnow.js copy from the
+Party panel); and don't set a style to the value it already has (gamesearch.js's `--gs-above`). While What's new builds,
+news.js looks each game's name up on the page once (`found`).

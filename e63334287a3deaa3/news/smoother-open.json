@@ -1,0 +1,13 @@
+{
+  "kind": "fix",
+  "title": "The games page opens smoother on phones",
+  "items": [
+    "The page freezes for about a quarter less time while it opens on a slower phone, so your first scroll or tap answers sooner.",
+    "The row of game types no longer fades its last tab when every tab already fits."
+  ],
+  "es": {
+    "The games page opens smoother on phones": "La página de juegos se abre con más fluidez en el teléfono",
+    "The page freezes for about a quarter less time while it opens on a slower phone, so your first scroll or tap answers sooner.": "La página se congela cerca de una cuarta parte menos de tiempo al abrirse en un teléfono lento, así que responde antes a tu primer toque.",
+    "The row of game types no longer fades its last tab when every tab already fits.": "La fila de tipos de juego ya no difumina su última pestaña cuando todas caben."
+  }
+}
