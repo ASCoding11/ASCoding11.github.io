@@ -156,11 +156,16 @@
     decals = F.decals = new THREE.Mesh(dg, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, vertexShader: DV, fragmentShader: DF,
       uniforms: { uHead: { value: 0 }, uN: { value: DN }, uAmb: { value: 0.5 } }, blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.SrcAlphaFactor }));
     decals.frustumCulled = false; decals.renderOrder = 5; decals.userData.n = DN; S.add(decals);
-    // --- spent brass
-    const sg = MO.lathe([[0, 0], [0.0057, 0], [0.0057, 0.018], [0.0052, 0.023], [0, 0.023]], 6); sg.translate(0, -0.011, 0);
-    shells = F.shells = new THREE.InstancedMesh(sg, MO.mat('brass'), 40); shells.frustumCulled = false; shells.count = 40; shells.userData = { i: 0, s: [] };
-    for (let i = 0; i < 40; i++) { shells.userData.s.push({ p: new THREE.Vector3(0, -50, 0), v: new THREE.Vector3(), q: new THREE.Quaternion(), w: new THREE.Vector3(), life: 0, b: 0 }); }
-    S.add(shells);
+    /* --- spent brass, in the shape of what was fired (F.shell): the Thompson's short .45, the rifles' long bottlenecked .30-06 and the M1's
+       empty clip. A Builder material takes its shade from the model's own colours, and a model with none is drawn black: until 25 December
+       2026 every case was one, a black block. So each has them: white, dark down its open mouth. */
+    const tint = (g, f) => { const q = g.attributes.position, c = new Float32Array(q.count * 3); for (let i = 0; i < q.count; i++) c.fill(f(q.getX(i), q.getY(i), q.getZ(i), i), i * 3, i * 3 + 3); g.setAttribute('color', new THREE.BufferAttribute(c, 3)); return g; };
+    const brass = (pts, len) => { const g = MO.lathe(pts, 10), n = pts.length; tint(g, (x, y, z, i) => (i % n >= n - 2 ? 0.04 : i % n >= n - 3 ? 0.5 : 1)); g.translate(0, -len / 2, 0); return g; };      // (the last two points are the inside)
+    const clip = MO.extrude([[-0.0115, -0.012], [0.0115, -0.012], [0.0115, 0.012], [0.0095, 0.012], [0.0095, -0.01], [-0.0095, -0.01], [-0.0095, 0.012], [-0.0115, 0.012]], 0.034); tint(clip, () => 1);
+    const kinds = [[brass([[0, 0], [0.006, 0], [0.006, 0.0012], [0.0051, 0.0016], [0.0051, 0.0026], [0.006, 0.0034], [0.006, 0.0228], [0.0054, 0.0228], [0.0052, 0.004], [0, 0.004]], 0.0228), 'brass', 40],
+      [brass([[0, 0], [0.006, 0], [0.006, 0.0012], [0.0052, 0.0017], [0.0052, 0.003], [0.006, 0.004], [0.0056, 0.0495], [0.0043, 0.0538], [0.0043, 0.0633], [0.0038, 0.0633], [0.0037, 0.05], [0, 0.05]], 0.0633), 'brass', 24], [clip, 'steel', 4]];
+    shells = F.shells = kinds.map((k) => { const m = new THREE.InstancedMesh(k[0], MO.mat(k[1]), k[2]), s = []; m.frustumCulled = false; m.visible = false;
+      for (let i = 0; i < k[2]; i++) s.push({ p: new THREE.Vector3(0, -50, 0), v: new THREE.Vector3(), q: new THREE.Quaternion(), w: new THREE.Vector3(), life: 0, b: 0 }); m.userData = { i: 0, s: s }; S.add(m); return m; });
     for (let i = 0; i < (MO.R.Q.name === 'low' ? 2 : 3); i++) { const l = new THREE.PointLight(0xffffff, 0, 10, 2); l.layers.enableAll(); l.userData = { t: 0, d: 1, i: 0, gk: 1 }; S.add(l); lights.push(l); }
     dPtr = 0;
   };
@@ -192,7 +197,8 @@
       U[(i * 4 + c) * 2] = (CORNER[c][0] + 1) / 2; U[(i * 4 + c) * 2 + 1] = (CORNER[c][1] + 1) / 2; const a = (i * 4 + c) * 4; A[a] = st; A[a + 1] = sd; A[a + 2] = i; A[a + 3] = k === undefined ? 1 : k; }
     g.attributes.position.needsUpdate = g.attributes.uv.needsUpdate = g.attributes.aD.needsUpdate = true; decals.material.uniforms.uHead.value = dPtr;
   };
-  F.shell = (x, y, z, vx, vy, vz) => { const u = shells.userData, s = u.s[u.i]; u.i = (u.i + 1) % 40; s.p.set(x, y, z); s.v.set(vx, vy, vz); s.w.set(rr(30), rr(30), rr(30)); s.life = 6; s.b = 0; };
+  /* a case thrown out: from where, how fast, and which (0 a pistol round's, 1 a rifle round's, 2 the M1's clip) */
+  F.shell = (x, y, z, vx, vy, vz, kind) => { const u = shells[kind || 0].userData, s = u.s[u.i]; u.i = (u.i + 1) % u.s.length; s.p.set(x, y, z); s.v.set(vx, vy, vz); s.w.set(rr(30), rr(30), rr(30)); s.life = 6; s.b = 0; };
   /* a tracer from x0.. to x1.. (hot: yours, brighter). Only some rounds are tracers (one in three of yours, one in two of
      theirs), as in a belt or a magazine loaded for it: since streaks first drew (December 2026) every round was one, which
      read as a laser show. lk: the look of your own, from the Locker (looks.js: r, g, b and size); the same rounds in three show */
@@ -265,6 +271,8 @@
     if (tag !== 'grass' && near < 90) F.decal(x, y, z, nx, ny, nz, tag === 'plaster' ? 0.09 + R01() * 0.025 : tag === 'dirt' || tag === 'mud' || tag === 'sand' ? 0.1 + R01() * 0.045 : tag === 'metal' ? 0.05 + R01() * 0.015 : 0.068 + R01() * 0.026, tag, tag === 'dirt' || tag === 'mud' ? 0.7 : 1);
   };
   F.barrelSmoke = (x, y, z, k) => { gsm.add({ x: x + rr(0.006), y: y, z: z + rr(0.006), vx: rr(0.1), vy: 0.08 + R01() * 0.08, vz: rr(0.1), life: 1 + R01() * 0.8, size: 0.016 + R01() * 0.01, grow: 0.042, r: 0.3, g: 0.3, b: 0.32, a: 0.1 + 0.32 * k, drag: 1.5, grav: -0.15, spin: rr(1.2), fade: 1 }); };      // k: how hot (0-1)
+  /* what a shot pushes out of the muzzle, as you see it (the gun's camera): a few grey puffs thrown forward that slow at once, spread and lift away. n: how many */
+  F.shotSmoke = (x, y, z, dx, dy, dz, n) => { for (let i = 0; i < n; i++) { const v = 0.5 + 2.4 * (i + R01()) / n; gsm.add({ x: x + dx * 0.02 * i, y: y + dy * 0.02 * i, z: z + dz * 0.02 * i, vx: dx * v + rr(0.35), vy: dy * v + 0.12 + rr(0.25), vz: dz * v + rr(0.35), life: 0.35 + R01() * 0.45, size: 0.035 + R01() * 0.03, grow: 0.34, r: 0.34, g: 0.34, b: 0.35, a: 0.2, drag: 7, grav: -0.35, spin: rr(2) }); } };
   F.muzzleSmoke = (x, y, z, dx, dy, dz) => { smoke.add({ x: x, y: y, z: z, vx: dx * 2.5 + rr(0.4), vy: dy * 2.5 + 0.4, vz: dz * 2.5 + rr(0.4), life: 0.6 + R01() * 0.5, size: 0.08, grow: 0.7, r: 0.3, g: 0.3, b: 0.32, a: 0.16, drag: 3, grav: -0.3 }); };
   /* camera shake: F.shake is a 0..1 "trauma" that decays; the frame loop (main.js) turns its square into a smooth wobble, so a
      light knock barely moves the view and a heavy one punches. A blast sets it by distance; a hit on you adds to it; so does
@@ -317,12 +325,12 @@
       if (b > 0.001) { c.position.y += b * 0.035 * Math.sin(t * 29); c.position.x += b * 0.025 * Math.sin(t * 31 + 1); }
     }
     // brass
-    const u = shells.userData;
-    for (let i = 0; i < 40; i++) { const s = u.s[i]; if (s.life <= 0) continue; s.life -= dt;
+    for (const m of shells) { const l = m.userData.s; let any = false;
+    for (let i = 0; i < l.length; i++) { const s = l[i]; if (s.life <= 0) continue; any = true; s.life -= dt;
       if (s.b < 4) { s.v.y -= 9.8 * dt; s.p.addScaledVector(s.v, dt); E.set(s.w.x * dt, s.w.y * dt, s.w.z * dt); s.q.multiply(dq.setFromEuler(E));
         const fl = MO.phys.floor(s.p.x, s.p.y + 0.3, s.p.z, 0.02) + 0.006; if (s.p.y < fl) { s.p.y = fl; s.v.y *= -0.38; s.v.x *= 0.55; s.v.z *= 0.55; s.w.multiplyScalar(0.5); s.b++; if (s.b === 1) MO.audio && MO.audio.play('shell', { x: s.p.x, y: s.p.y, z: s.p.z, vol: 0.5 }); if (s.b >= 4) E.set(Math.PI / 2, R01() * 6, 0), s.q.setFromEuler(E); } }
-      if (s.life <= 0) s.p.y = -50; M4.compose(s.p, s.q, SC); shells.setMatrixAt(i, M4); }
-    shells.instanceMatrix.needsUpdate = true;
+      if (s.life <= 0) s.p.y = -50; M4.compose(s.p, s.q, SC); m.setMatrixAt(i, M4); }
+    if (any) m.instanceMatrix.needsUpdate = true; m.visible = any; }
     // rain splashes around the player: little crowns where drops land
     splashT += dt; const pp = MO.player.pos;
     const every = 0.012 / MO.mood.rain;
