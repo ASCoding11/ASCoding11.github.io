@@ -1,0 +1,23 @@
+{
+  "kind": "feature",
+  "title": "Flood Crew: play with a controller",
+  "tags": [
+    "Flood Crew"
+  ],
+  "items": [
+    "On phones, slide the thumb that holds Use to aim while you rake or dig",
+    "On laptops with a touch screen, the keys work again after you tap the screen",
+    "Plug in an Xbox, PlayStation or Nintendo controller and play, menus included",
+    "The pause menu lists every button by the name on your own controller",
+    "Keys no longer stick after a Cmd shortcut on a Mac"
+  ],
+  "es": {
+    "Flood Crew: play with a controller": "Flood Crew: juega con un control",
+    "Flood Crew": "Flood Crew",
+    "On phones, slide the thumb that holds Use to aim while you rake or dig": "En el móvil, desliza el pulgar que mantiene Usar para apuntar mientras rastrillas o cavas",
+    "On laptops with a touch screen, the keys work again after you tap the screen": "En portátiles con pantalla táctil, las teclas vuelven a funcionar después de tocar la pantalla",
+    "Plug in an Xbox, PlayStation or Nintendo controller and play, menus included": "Conecta un control de Xbox, PlayStation o Nintendo y juega, también en los menús",
+    "The pause menu lists every button by the name on your own controller": "El menú de pausa muestra cada botón con el nombre que lleva en tu control",
+    "Keys no longer stick after a Cmd shortcut on a Mac": "Las teclas ya no se quedan pulsadas después de un atajo con Cmd en un Mac"
+  }
+}
