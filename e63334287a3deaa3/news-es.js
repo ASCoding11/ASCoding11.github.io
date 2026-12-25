@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Deepword": "Deepword",
+    "Pause a Deepword practice dive": "Pausa la práctica en Deepword",
+    "Practice dives have a Pause button now. Your air holds until you carry on.": "Los buceos de práctica ya tienen un botón Pausa. Tu aire se detiene hasta que sigas.",
+    "Switch to another app mid-question and practice pauses by itself. The Daily Dive still runs on.": "Si cambias de aplicación en plena pregunta, la práctica se pausa sola. El Buceo diario sigue corriendo.",
     "Trivium": "Trivium",
     "Pause a Trivium game": "Pausa en Trivium",
     "Playing alone against the clock? A Pause button stops it and covers the question until you carry on.": "¿Juegas solo contra el reloj? El botón Pausa lo detiene y tapa la pregunta hasta que sigas.",

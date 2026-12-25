@@ -249,7 +249,8 @@ there). The best depth shown is the deepest Daily dated on or after `RULES_FROM`
 `best`, which still only ever goes up. `RULES_FROM` is the device's first day on the six-value scoring, saved in
 `rulesFrom` the first time the new page runs: that day, or the next one when that day's Daily was already started or
 finished on the old page, so no Daily scored the old way counts, whatever day the update reaches the player.
-Practice serves random prompts and can be paused with Esc.
+Practice serves random prompts and can be paused: the Pause button at the top (`#pauseBtn`, practice only), Esc, or
+leaving the page while a prompt is open (`pauseAway`; not once the answer is up, when no air is used). The Daily never pauses.
 
 **Puffer Party button:** the menu has a Puffer Party group (`#pfGo`) under Blowfish Brawl that saves the name and
 opens `/e63334287a3deaa3/puffer-party/?from=dw`; Puffer Party then shows "‹ Deepword" as its Back pill. Puffer Party
