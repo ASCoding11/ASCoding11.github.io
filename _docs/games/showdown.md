@@ -56,3 +56,5 @@ when docked: the coach becomes a short strip, in its own space under the table u
 room's name in the top bar sideways, so it never lies on your cards. The `.cs` dots only show there, where the line breaks
 are gone. Cards of the seats along the top (`.seat.down`) start just below the name plate, so their ranks can be read
 when hands are shown.
+
+**The notch:** `#bar` and the menu's `.inner` keep at least the phone's own side margins (`safe-area-inset-left/right`).

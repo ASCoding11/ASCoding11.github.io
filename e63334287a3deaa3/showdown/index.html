@@ -61,7 +61,7 @@ button:disabled{opacity:.45;cursor:default}
   radial-gradient(ellipse 90% 80% at 50% 55%,#10231a 0%,#08130d 58%,#030705 100%)}
 
 /* top bar */
-#bar{position:absolute;left:0;right:0;top:0;height:calc(48px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 10px 0;display:flex;align-items:center;gap:8px;z-index:20}
+#bar{position:absolute;left:0;right:0;top:0;height:calc(48px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) max(10px,env(safe-area-inset-right,0px)) 0 max(10px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:8px;z-index:20}
 #bar .brand{font:400 22px var(--f-d);color:var(--gold-2);letter-spacing:.01em;margin-right:4px}
 #bar .room{font:700 12px var(--f-u);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
 .tb{height:34px;min-width:34px;padding:0 11px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.05);cursor:pointer;font:700 13px var(--f-u);color:var(--ink-2);white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px}
@@ -248,6 +248,7 @@ button:disabled{opacity:.45;cursor:default}
 .menu{background:linear-gradient(90deg,rgba(4,9,6,.96) 0%,rgba(4,9,6,.88) 40%,rgba(4,9,6,.25) 75%,rgba(4,9,6,.1) 100%);align-items:flex-start}
 .center{background:rgba(3,7,5,.66);align-items:center;justify-content:center}
 .inner{width:min(500px,100%);padding:clamp(20px,4.5vh,46px) clamp(18px,4vw,46px);margin:auto 0}
+.menu .inner{padding-left:max(clamp(18px,4vw,46px),env(safe-area-inset-left,0px))}   /* clear of the notch on a sideways phone */
 .center .inner{background:var(--panel-2);border:1px solid var(--line);border-radius:20px;margin:auto;width:min(440px,calc(100% - 28px));box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .kicker{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;font:800 12px var(--f-u);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
 .kicker b{color:var(--c-h)}
