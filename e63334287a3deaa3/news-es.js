@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Daedalus: whiteboard lists are readable in Light mode": "Daedalus: las listas de la pizarra se leen bien en modo claro",
+    "The bullet points on the dark whiteboard were dark text on a dark board. They are light now, like the rest of the writing on it.": "Los puntos de la pizarra oscura eran texto oscuro sobre fondo oscuro. Ahora son claros, como el resto de lo escrito en ella.",
+    "Daily puzzles: midnight no longer takes your puzzle": "Puzles diarios: la medianoche ya no te quita el puzle",
+    "Daily Puzzles": "Puzles diarios",
+    "Still solving at midnight? Your puzzle stays until you finish it, and it counts for the day you started.": "¿Sigues resolviendo a medianoche? Tu puzle se queda hasta que lo termines y cuenta para el día en que lo empezaste.",
+    "Win it after midnight and your streak goes up by one instead of dropping back to 1.": "Si lo ganas después de medianoche, tu racha sube uno en vez de volver a 1.",
+    "A puzzle left open in another tab can no longer end your streak or replace the new day's puzzle.": "Un puzle abierto en otra pestaña ya no puede cortar tu racha ni reemplazar el puzle del nuevo día.",
     "Deepword: 1,300 more everyday answers count": "Deepword: ya cuentan 1300 respuestas normales más",
     "Deepword": "Deepword",
     "Another 340 of the biggest questions got the same check: we typed 25,000 normal guesses, then added the fair ones they refused.": "Otras 340 de las preguntas más grandes pasaron la misma revisión: escribimos 25 000 respuestas normales y añadimos las justas que rechazaban.",

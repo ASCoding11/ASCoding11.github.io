@@ -132,7 +132,6 @@
     var wrap = document.querySelector('.wrap');
     if (wrap) { var n = document.createElement('p'); n.className = 'note'; n.innerHTML = esc(NOTE) + '<a href="/e63334287a3deaa3/" target="_top">Tell us</a>.'; wrap.appendChild(n); }
     if (!store.get(c.slug + ':seen', false)) { store.set(c.slug + ':seen', true); openModal(how); }
-    normaliseDaily(c.slug);
     document.addEventListener('visibilitychange', function () { if (!document.hidden) turnDay(); });
   }
   var lastFocus = null;
@@ -147,7 +146,7 @@
   function openStats() {
     var o = loadDaily(cfg.slug), t = day();
     $('fbP').textContent = o.played; $('fbW').textContent = o.played ? Math.round(100 * o.wins / o.played) : 0;
-    $('fbS').textContent = o.streak; $('fbM').textContent = o.maxStreak;
+    $('fbS').textContent = liveStreak(o); $('fbM').textContent = o.maxStreak;
     var keys = cfg.distKeys || [], max = 1, mine = o.days[t] && o.days[t].done ? String(o.days[t].dist) : null, html = '';
     keys.forEach(function (k) { max = Math.max(max, o.dist[k] || 0); });
     keys.forEach(function (k) {
@@ -172,22 +171,21 @@
     ['played', 'wins', 'streak', 'maxStreak'].forEach(function (k) { o[k] = Math.max(0, Math.floor(+o[k] || 0)); });
     return o;
   }
-  function normaliseDaily(slug) {
-    var o = loadDaily(slug), t = today(), y = addDays(t, -1);
-    if (o.streak && o.last !== t && o.last !== y) { o.streak = 0; store.set('daily:' + slug, o); }
-  }
+  // The streak as it counts today. One that ended shows as 0 but is never saved as 0: the last day's puzzle can still be open in another tab, and be won after midnight
+  function liveStreak(o) { var t = today(); return o.last === t || o.last === addDays(t, -1) || o.last === addDays(t, 1) ? o.streak : 0; }   // (a day ahead: played in another time zone)
+  function inARow(o) { var n = 0, d = o.last; while (o.days[d] && o.days[d].win) { n++; d = addDays(d, -1); } return n; }   // days won in a row up to the newest one
   // res: {win, score, tries, time, dist (distribution key), best: function(BackRoomStats)}
   function finish(res) {
-    var slug = cfg.slug, o = loadDaily(slug), t = day(), y = addDays(t, -1), late = o.last > t;   // late: a newer day is in already, from another tab
+    var slug = cfg.slug, o = loadDaily(slug), t = day(), y = addDays(t, -1), late = o.last > t && o.last <= addDays(today(), 1);   // late: a newer day is in already, from another tab
     if (o.days[t] && o.days[t].done) return o;
     o.days[t] = { done: true, win: !!res.win, score: res.score == null ? null : res.score, tries: res.tries == null ? null : res.tries, time: res.time == null ? null : Math.round(res.time), dist: res.dist == null ? null : String(res.dist) };
     o.played++;
     if (res.win) o.wins++;
-    if (!late) { if (res.win) o.streak = (o.last === y || o.last === t ? o.streak : 0) + 1; else o.streak = 0; o.last = t; }
+    if (!late) { if (res.win) o.streak = (o.last === y || o.last === t ? o.streak : 0) + 1; else o.streak = 0; o.last = t; } else o.streak = Math.max(o.streak, inARow(o));
     o.maxStreak = Math.max(o.maxStreak, o.streak);
     if (res.dist != null) o.dist[String(res.dist)] = (o.dist[String(res.dist)] || 0) + 1;
     var cut = addDays(t, -59);
-    Object.keys(o.days).forEach(function (k) { if (!/^\d{8}$/.test(k) || k < cut || k > today()) delete o.days[k]; });
+    Object.keys(o.days).forEach(function (k) { if (!/^\d{8}$/.test(k) || k < cut || k > addDays(today(), 1)) delete o.days[k]; });
     store.set('daily:' + slug, o);
     var S = window.BackRoomStats;
     if (S) {
