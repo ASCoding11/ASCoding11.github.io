@@ -1027,18 +1027,19 @@ function frame(dt, now) {
   if (cueT > 0 && S.mode !== 'paused') { cueT -= dt; if (cueT <= 0) $('cue').classList.remove('on'); }
   if (toastT > 0) { toastT -= dt; if (toastT <= 0) $('toast').classList.remove('on'); }
 }
-var last = performance.now(), acc = 0, STEP = 1 / 60, running = true;
+var last = performance.now(), acc = 0, STEP = 1 / 60, running = true, raf = 0;
 function loop(now) {
   if (!running) return;
-  requestAnimationFrame(loop);
+  raf = requestAnimationFrame(loop);
   var dt = Math.min(.1, (now - last) / 1000); last = now;
   if (S.mode === 'play') { acc += dt; while (acc >= STEP) { step(STEP); acc -= STEP; } } else acc = 0;
   frame(dt, now);
 }
-requestAnimationFrame(loop);
+raf = requestAnimationFrame(loop);
 document.addEventListener('visibilitychange', function () {
   if (document.hidden) { running = false; pause(); if (AU.ctx) AU.ctx.suspend(); }
-  else { running = true; last = performance.now(); requestAnimationFrame(loop); if (AU.ctx && S.mode === 'play') AU.ctx.resume(); }
+  else { running = true; last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);   // the frame asked for before leaving still comes: without the cancel, two loops run
+    if (AU.ctx && S.mode === 'play') AU.ctx.resume(); }
 });
 window.addEventListener('blur', function () { if (!TEST) pause(); });
 
