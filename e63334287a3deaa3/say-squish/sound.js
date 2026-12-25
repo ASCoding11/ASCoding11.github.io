@@ -33,6 +33,7 @@
     stir: function (v, r) { hiss('bandpass', 420 * r, 240, 4, 0.8 * v, 0.2, 0, 0.03); var o = tone('sawtooth', 120 * r, 82 * r, 0.09 * v, 0.24); wob(o, 31, 20, 0.3); },
     gasp: function (v) { hiss('bandpass', 700, 3000, 1.4, 0.5 * v, 0.3, 0, 0.2); tone('triangle', 370, 392, 0.14 * v, 0.5, 0.12); tone('triangle', 523, 554, 0.14 * v, 0.5, 0.12); tone('triangle', 740, 784, 0.12 * v, 0.5, 0.12); },
     thunk: function (v, r) { tone('sine', 190 * r, 80, 0.45 * v, 0.12); tone('triangle', 420 * r, 300 * r, 0.16 * v, 0.06); hiss('bandpass', 1100, 500, 1.4, 0.35 * v, 0.05); }, sat: function (v, r) { var o = tone('triangle', 300 * r, 520 * r, 0.2 * v, 0.24); wob(o, 19, 60, 0.3); hiss('lowpass', 900, 300, 1, 0.15 * v, 0.08); },
+    dodge: function (v, r) { tone('sine', 520 * r, 1250 * r, 0.2 * v, 0.17); hiss('bandpass', 900, 2800, 1.2, 0.2 * v, 0.16, 0, 0.03); tone('triangle', 330 * r, 150 * r, 0.16 * v, 0.2, 0.16); },
     up: function (v, r) { tone('triangle', 392 * r, 588 * r, 0.2 * v, 0.12); tone('sine', 784 * r, 784 * r, 0.09 * v, 0.14, 0.09); tone('sine', 150, 90, 0.25 * v, 0.09); },
     three: function (v) { tone('square', 660, 660, 0.07 * v, 0.09); tone('sine', 660, 660, 0.18 * v, 0.12); }, one: function (v) { tone('square', 990, 990, 0.07 * v, 0.16); tone('sine', 990, 990, 0.2 * v, 0.2); },
     snap: function (v) { hiss('highpass', 2500, 0, 0.7, 0.5 * v, 0.022); hiss('bandpass', 1800, 900, 1, 0.5 * v, 0.045, 0.07); tone('sine', 5200, 9000, 0.025 * v, 0.5, 0.05, 0.05); hiss('highpass', 5000, 2500, 0.5, 0.16 * v, 0.3); },

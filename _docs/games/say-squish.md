@@ -33,9 +33,15 @@ there were other rounds.
   countdown: 0.95 s before she wakes (`WAKE`) the snoring stops and one eye opens, and whoever is moving at the flash is caught,
   gets nothing and is ringed on the photo. A slice in a basket is 50, one still in your hands 20. The slices run out (`cakeLeft`).
 - **Take a Seat**: stools drop from the ceiling, fewer for every photo, one for the last. Be sitting at the flash, for 100 to 200.
-  Walk into a stool to sit; push again or hop to get up. Hopping into somebody knocks them off, and for 0.7 s only you
-  can take that stool (`claim`, `mine`). In the first half second after sitting down (`SNUG`) you can't be knocked off, or the last
-  stool would be empty in half of all rounds. About 0.8 s before the flash is the best moment to jump; much earlier or later loses.
+  Walk into a stool to sit; push again to get up. Hopping into somebody knocks them off, and you are on their stool at once (`rob`,
+  `seat`). For the first half second you can't be knocked off (`SNUG`), and you have your breath back, so you can dodge.
+  **Dodging:** hop on the spot (thumb let go) as somebody dives at you. They go sprawling underneath (`dodge`), nobody can touch you
+  or take your stool while you are up (`duck`, `claim`, `mine`), and you land on it 0.55 s later. After that you are out of breath for a second.
+  In the air doesn't count as sitting, so a dodge in the last 0.45 s loses the photo.
+  Why it is like this: with nothing to do once you sat, a good player got no more than the others with four people or more, and the
+  last stool was empty in one photo in five. Now it is about one in forty, attacking without ever dodging gets less than average, and
+  doing both well wins about a quarter of rounds with six (17% would be luck). `DUCK`, how long you are safe after a dodge, has to stay
+  short: at 0.5 s everybody can hop a second before the flash and nothing more can happen.
 - **Pile Up**: land on a head and you stand on it (nobody is squashed here). 60 for each level up, 25 for everybody you carry, 40
   more for the highest. If the one below hops, everybody above goes flying. The frame and the view grow with the tower.
 - **on Ice** and **on the Moon** are twists (`TWISTS`), in the last round of a show and in solo jobs. The last three kinds take no twist.
@@ -45,8 +51,10 @@ You reach a stool or a head with your thumb still pushing, so pushing only count
 
 **What the last three remember** goes in `S.hold`, a number the other phones already get: three bits a seat (`slot`, `BITS`). Cake: 1 for
 a slice in hand, 2 for each one in a basket. Stools: 1 if you are sitting (which stool goes by where you are). Pile: the level. So they needed nothing new sent
-between phones, and `net.js` doesn't know about them. The others work out the sounds from how it changes (`changed` in `game.js`).
-Measured over 40 stool photos online: a friend gets a seat as often as whoever runs the room (16 and 17).
+between phones, and `net.js` doesn't know about them. The others work out the sounds from how it changes (`changed` in `game.js`),
+and a dodge from who falls over next to somebody up in the air (`event`). Your own dodge shows on your phone at once (`home` in `solo`).
+Measured over 120 stool photos online: a friend gets a seat as often as whoever runs the room (52 and 49). That needs `solo` to put them
+down on a stool they stole as soon as the runner says so: while it let the hop finish first, they couldn't dodge and got 26 to 45.
 `KINDS`, `ORDERS` and `TWISTS` are sent as their place in the list: **only ever add at the end**.
 
 Alone, there are fifteen jobs with three ticks each (`JOBS` in `show.js`), a quick show, or any one round. Three jobs
@@ -109,7 +117,7 @@ code), `saysquish:had` (the kinds of round played, the latest last). Nothing is 
 
 - `node e63334287a3deaa3/say-squish/tests/rules.js shows|text|fair|words|moves|kinds`: no browser. Run it after any change to the
   rules, the bots or the jobs. `fair` checks that standing still and hopping about both lose, in every kind. `moves` checks that feet don't slide and that a photo is the same on every phone. `kinds` checks the
-  rules of the last three rounds: slices add up, one bean to a stool, nobody stands on nothing.
+  rules of the last three rounds: slices add up, one bean to a stool, a dodge in time, too early and with the thumb held, nobody stands on nothing.
 - With the repo served on port 8962 and `NODE_PATH=$(npm root -g)`: `tests/page.js gate|solo|jobs|sizes|computer` (the gate,
-  real touches, saving, every screen at nine sizes, a round with only the keyboard) and `tests/online.js play|kinds|hand|late|away|again|full|direct|down` (real
+  real touches, saving, every screen at nine sizes, a round with only the keyboard) and `tests/online.js play|kinds|hand|dodge|late|away|again|full|direct|down` (real
   browsers in a real room, up to eight). `DESK=1` gives both of them computer windows (not `sizes`). Each part takes under a minute; run two at a time.
