@@ -336,6 +336,14 @@
   };
 
   // ---- one tab at a time (see the top)
+  // The phone took the graphics away (a page left in the background, short of memory). three.js draws again by itself when they are
+  // given back; what was painted only on the graphics card (Garage's reflections) is not, so `fresh` loads the page again, saved. Not back after
+  // six seconds of somebody looking at the page: the page is loaded again too, once a minute at most.
+  T.watchGL = function (canvas, save, fresh) {
+    var iv = 0, again = function () { var at = 0; try { at = +sessionStorage.getItem('tycoon:gl') || 0; sessionStorage.setItem('tycoon:gl', String(Date.now())); } catch (e) {} if (Date.now() - at < 60000) return; save(); location.reload(); };
+    canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); save(); var n = 0; clearInterval(iv); iv = setInterval(function () { if (document.hidden || ++n < 12) return; clearInterval(iv); again(); }, 500); });
+    canvas.addEventListener('webglcontextrestored', function () { clearInterval(iv); if (fresh) again(); });
+  };
   T.oneTab = function (store, onStale) {
     var tabKey = store.key + ':tab', me = Date.now().toString(36) + Math.random().toString(36).slice(2, 10), st = ls(), write = store.save, stale = false;
     try { st.setItem(tabKey, me); if (st.getItem(tabKey) !== me) return false; } catch (e) { return false; }   // blocked or full: nothing to guard
