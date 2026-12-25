@@ -20,8 +20,8 @@
      PAD.poll()      call it at the top of the game's frame, so a press counts in that very frame
      PAD.on          true while the controller is what the player is using
      PAD.value('rt') how far that button is pressed, 0 to 1 (a throttle on a trigger); 0 unless the controller is playing
-     PAD.seat        with `players`: the first two controllers, each {x, y, is: {a: true}, hit: {a: true}, name(btn)}: its stick, what is held and
-                     what was pressed since the last frame. The game asks these itself while playing() is true
+     PAD.seat        with `players`: the first two controllers, each {x, y, rx, ry, is: {a: true}, hit: {a: true}, name(btn)}: its sticks, what is held
+                     and what was pressed since the last frame. The game asks these itself while playing() is true
    Any element with data-pad-list is filled with the buttons and what they do, and only shown while a controller is in use.
    An element with data-pad-key="lb" shows that button's name, also only then (for a hint in the game itself).
 
@@ -111,6 +111,7 @@
   function style() {
     if (css) return; css = true; const s = document.createElement('style');
     s.textContent = '.pad-at{scroll-margin:64px 24px!important;outline:3px solid #fff!important;outline-offset:2px!important;box-shadow:0 0 0 8px #1f6bff!important}' +
+      '.pad-at.pad-in{outline-offset:-7px!important;box-shadow:inset 0 0 0 5px #1f6bff!important}' +   // cut to a shape (clip-path): a ring round it would be cut off, so it goes inside
       '.pad-note{position:fixed;z-index:2147483500;pointer-events:none;box-sizing:border-box;max-width:calc(100vw - 24px);padding:7px 14px;border-radius:999px;background:rgba(12,14,20,.86);color:#fff;font:700 14px/1.3 system-ui,sans-serif;white-space:nowrap;display:flex;gap:14px}' +
       '.pad-note[hidden]{display:none}.pad-tip{left:calc(10px + env(safe-area-inset-left,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px))}.pad-tip.pad-over{left:auto;right:calc(10px + env(safe-area-inset-right,0px))}.pad-say{left:50%;transform:translateX(-50%);top:calc(12px + env(safe-area-inset-top,0px))}' +
       '.pad-list{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin:8px 0;font:600 13px/1.35 system-ui,sans-serif}.pad-list[hidden]{display:none}.pad-list span{white-space:nowrap}' +
@@ -137,7 +138,7 @@
       P.seat = l.slice(0, 2).map(g => {
         const c = chairs[g.index] || (chairs[g.index] = { is: {} }), s = stick(g.axes[0], g.axes[1]), t = kind(g.id || ''), was = c.is; c.is = {}; c.hit = {};
         IDS.forEach((k, i) => { if (down(g, i, was[k])) { c.is[k] = true; if (!was[k]) c.hit[k] = true; } });
-        c.x = s[0]; c.y = s[1]; c.name = b => NAMES[t][b] || ARROWS[b] || b; return c;
+        c.x = s[0]; c.y = s[1]; [c.rx, c.ry] = stick(g.axes[2], g.axes[3]); c.name = b => NAMES[t][b] || ARROWS[b] || b; return c;
       });
     }
     function release() { now = null; P.seat = []; for (const k in held) if (held[k]) { held[k] = false; call(cfg.press, k, false); } if (moved) { moved = false; call(cfg.move, 0, 0); } }
@@ -145,7 +146,7 @@
       if (P.on === on) return; P.on = on; style(); document.body.classList.toggle('pad', on); if (!on) { release(); mark(null); if (tip) tip.hidden = true; }
       list(); call(cfg.change, on);
     }
-    function mark(e) { if (at && at !== e) at.classList.remove('pad-at'); at = e; if (e) { e.classList.add('pad-at'); try { e.focus({ preventScroll: true }); } catch (x) {} e.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } }
+    function mark(e) { if (at && at !== e) at.classList.remove('pad-at', 'pad-in'); at = e; if (e) { e.classList.add('pad-at'); e.classList.toggle('pad-in', getComputedStyle(e).clipPath !== 'none'); try { e.focus({ preventScroll: true }); } catch (x) {} e.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } }
     function start(l) {
       for (const s of (cfg.first || '').split(',')) if (s.trim()) for (const e of document.querySelectorAll(s)) if (l.includes(e)) return e;
       const a = document.activeElement; if (a && l.includes(a)) return a;
@@ -160,7 +161,7 @@
     function menus(g, hit, dt) {
       const s = stick(g.axes[0], g.axes[1]), d = down(g, 12) || s[1] < -0.55 ? 'u' : down(g, 13) || s[1] > 0.55 ? 'd' : down(g, 14) || s[0] < -0.55 ? 'l' : down(g, 15) || s[0] > 0.55 ? 'r' : '';
       let go = false; if (dir === null) { dir = d; dirT = 0.38; } else if (d !== dir) { dir = d; dirT = 0.38; go = !!d; } else if (d && (dirT -= dt) <= 0) { dirT = 0.12; go = true; }
-      if (at && (!at.isConnected || !seen(at) || at.disabled)) { at.classList.remove('pad-at'); at = null; }
+      if (at && (!at.isConnected || !seen(at) || at.disabled)) { at.classList.remove('pad-at', 'pad-in'); at = null; }
       if (!at || go) {
         const l = choices(); if (at && !l.includes(at)) mark(null);
         if (!at) { const e = start(l); if (e) mark(e); go = false; }

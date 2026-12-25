@@ -17,7 +17,9 @@ version, where only the edge ends a bout, kept bit for bit for online matches ag
 **Modes**: Vs Bot (four levels, Easy, Normal, Hard and Expert, with your win–loss record against each), Online (1v1,
 see below) and 2 Players (P1 on WASD, Space to shove, Q to brace, E to sidestep; P2 on the arrows (or I, J, K, L), /
 or U to shove, . or O to brace, , or ; to sidestep; or two controllers, the first one P1: stick or d-pad, A shove, X
-/ LB / triggers brace, B or RB sidestep; every key can be changed under Change keys). Tournament (see below) is the
+/ LB / triggers brace, B or RB sidestep; every key can be changed under Change keys). Controllers go through
+[controls.js](../site/controls.md) (`PAD`): `pollPads` reads each player's own from `PAD.seat`, the shared script moves through the menus,
+`padName` gives the print on that player's controller, and in 2 Players pulling out either one pauses. Tournament (see below) is the
 third way to play alone. A match is first to 3 bouts, or first to 2 (Quick); the menu also picks the ring. Against
 the bot either player's keys work. The menu and the pause screen show both players' keys.
 
