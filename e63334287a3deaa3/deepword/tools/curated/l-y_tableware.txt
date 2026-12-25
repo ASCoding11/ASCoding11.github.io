@@ -35,6 +35,10 @@ coaster
 check
 lemon
 --- 30
+Sauce
+parmesan cheese
+jelly packets
+Brown sauce
 
 [gem]
 spork
@@ -177,7 +181,7 @@ Banchan
 Relish
 Vinegar
 Balsamic vinegar
-Olive oil
+Olive oil|oil
 Dipping oil
 Bread basket
 Breadsticks
@@ -568,4 +572,7 @@ Julep cup
 Sling glass
 Poco grande glass
 Fizz glass
-
+Brown sauce
+Sauce|sauces
+parmesan cheese|Parmesan|grated cheese
+jelly packets|Jam|jelly

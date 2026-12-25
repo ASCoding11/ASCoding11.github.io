@@ -45,3 +45,9 @@ euglena
 listeria
 eyelash mites
 tuberculosis
+
+[add]
+HIV
+mold|mould
+dust mites|mite|mites
+cold|cold virus

@@ -35,6 +35,7 @@ churros
 kiwi
 gummy bears
 --- 30
+Fruit
 
 [gem]
 biscotti
@@ -45,3 +46,15 @@ honeycomb
 ladyfingers
 crystallized ginger
 figs
+
+[add]
+Digestive biscuits|digestive|digestives
+Rich tea biscuits|rich tea
+Ginger biscuits|ginger biscuit
+Fruit|fresh fruit
+Breadsticks
+Profiteroles
+Rice Krispie cakes|rice krispie cake
+Madeira cake
+cookies|Biscuits|biscuit
+donuts|Doughnuts|doughnut|donut

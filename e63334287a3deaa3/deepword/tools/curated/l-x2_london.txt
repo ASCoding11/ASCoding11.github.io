@@ -56,6 +56,7 @@ Wimbledon
 Cutty Sark
 Marble Arch
 Portobello Road
+Changing of the Guard
 
 [gem]
 Cleopatra's Needle
@@ -1414,3 +1415,6 @@ Marianne North Gallery
 South Bank Lion|coade stone lion
 The Valley|charlton athletic stadium
 Allies sculpture
+Changing of the Guard
+Buckingham Palace|the Palace
+Madame Tussauds|Tussauds

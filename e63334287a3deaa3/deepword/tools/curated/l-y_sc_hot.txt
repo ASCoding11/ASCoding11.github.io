@@ -31,6 +31,7 @@ shower
 curling iron
 metal slide
 sand
+Hot chips
 
 [gem]
 Earth's core
@@ -300,7 +301,7 @@ Dijon mustard
 English mustard
 Spicy brown mustard
 Hot curry
-Hot chips
+Hot chips|chips
 Takis
 Hot Cheetos
 Paqui One Chip Challenge|one chip challenge
@@ -937,3 +938,6 @@ Middle East
 Australia
 Tropic of Cancer
 Tropic of Capricorn
+Bovril
+chili|chilli
+frying pan|pan

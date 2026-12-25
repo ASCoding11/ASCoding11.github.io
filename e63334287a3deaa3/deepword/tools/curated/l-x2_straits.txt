@@ -422,13 +422,13 @@ Imperial Canal of Aragon|canal imperial de aragon
 Canal de Isabel II
 Alqueva Canal
 Llangollen Canal
-Kennet and Avon Canal
+Kennet and Avon Canal|Kennet and Avon
 Leeds and Liverpool Canal
 Grand Union Canal
 Bridgewater Canal
 Oxford Canal
 Shropshire Union Canal
-Trent and Mersey Canal
+Trent and Mersey Canal|Trent and Mersey
 Staffordshire and Worcestershire Canal
 Worcester and Birmingham Canal
 Birmingham Canal Navigations
@@ -438,7 +438,7 @@ Macclesfield Canal
 Peak Forest Canal
 Rochdale Canal
 Huddersfield Narrow Canal
-Forth and Clyde Canal
+Forth and Clyde Canal|Forth and Clyde
 Union Canal
 Crinan Canal
 Monmouthshire and Brecon Canal
@@ -960,3 +960,4 @@ Saale Elster Canal
 Oder Spree Canal
 Masurian Canal
 Klodnica Canal
+Strait of Messina|Messina

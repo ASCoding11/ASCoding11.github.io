@@ -348,7 +348,7 @@ Georgia Tennant
 Georgia King
 Georgia Flood
 Georgia Lock
-Georgia Toffolo
+Georgia Toffolo|Toff
 Georgia Kousoulou
 Georgia Steel
 Georgia Harrison
@@ -633,3 +633,5 @@ George Lois
 George Jensen|georg jensen
 George Kaiser
 George Roberts
+George Lamb
+King George III|King George

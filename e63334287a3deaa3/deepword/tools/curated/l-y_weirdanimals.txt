@@ -35,6 +35,9 @@ Pug
 Chameleon
 Emu
 --- 30
+Baboon
+Toad
+Vampire bat
 
 [gem]
 Shoebill
@@ -45,3 +48,13 @@ Saiga antelope
 Thorny devil
 Matamata turtle
 Gerenuk
+
+[add]
+Baboon
+Vampire bat
+Frilled shark
+Marabou stork|marabou
+Toad
+Horned lizard
+Lamprey
+Hagfish

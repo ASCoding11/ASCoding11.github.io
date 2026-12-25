@@ -35,6 +35,7 @@ Swiss Family Robinson
 Treasure Island
 Jumanji: The Next Level
 --- 30
+Peter Pan
 
 [gem]
 Romancing the Stone
@@ -43,3 +44,17 @@ Atlantis: The Lost Empire
 The Road to El Dorado
 The Man Who Would Be King
 Nim's Island
+
+[add]
+Peter Pan
+The Jewel of the Nile|Jewel of the Nile
+Master and Commander
+Swallows and Amazons
+Five Children and It
+The Chronicles of Narnia Prince Caspian|Narnia|Chronicles of Narnia
+Zathura: A Space Adventure|Zathura
+Dora and the Lost City of Gold|Dora
+King Kong|Kong
+Atlantis: The Lost Empire|Atlantis
+Indiana Jones and the Temple of Doom|Temple of Doom
+Indiana Jones and the Last Crusade|Last Crusade
