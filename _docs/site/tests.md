@@ -87,3 +87,4 @@ fixed the run says so, and the line comes out.
 - `_tests/level-codes.test.js`: Geometry Run's level codes (built-in and editor pieces come through whole, oversized ones are left out).
 - `_tests/main-address.test.js`: every page Google may list gives ascoding11.com as its main address (see
   [Search engines](search-engines.md)).
+- `_tests/open-anyway.test.js`: Geometry Run, Lokop and Abyssal open when storage is blocked or holds something they can't use.
