@@ -349,10 +349,15 @@
   try { played = sessionStorage.getItem(HUB) === '1'; sessionStorage.setItem(HUB, '1'); } catch (e) {}
   // back from a game with a page of its own, when the browser kept this page as it was
   addEventListener('pageshow', function (e) { if (e.persisted) { played = true; maybePrompt(); } });
+  // The Back Room page loaded inside a game's frame (a game that sends its own frame back to the hub): never there, or the
+  // prompt would open in a frame that is about to close and the real page would count as asked. The phone page lives
+  // in the home page's frame on purpose, so it still prompts.
+  var framed = false;
+  try { framed = window.top !== window && !/\/m\/(index\.html)?$/.test(location.pathname); } catch (e) { framed = true; }
   function maybePrompt() {
-    if (modal || modalWait || prompted() || !A || (A.user && A.user())) return;
+    if (framed || modal || modalWait || prompted() || !A || (A.user && A.user())) return;
     if (gameOpen()) { played = true; modalWait = setTimeout(function () { modalWait = 0; maybePrompt(); }, 1000); return; }
-    if (!played) { modalWait = setTimeout(function () { modalWait = 0; maybePrompt(); }, 2000); return; }
+    if (!played) { modalWait = setTimeout(function () { modalWait = 0; maybePrompt(); }, 1000); return; }
     try { sessionStorage.setItem(PROMPTED, '1'); } catch (e) { return; }   // no session storage: never risk showing it on every load
     openModal();
   }

@@ -25,11 +25,12 @@ whether it's open.
 
 **Never on arrival (December 2026):** a new visitor gets to play first, so the prompt no longer opens when the hub
 page does. It waits until they have opened a game and are back on a hub page (`played` in `maybePrompt`): a game
-layer that opened and closed on this page (it looks every 2 seconds until then), a hub page opened again later in
+layer that opened and closed on this page (it looks every second until then), a hub page opened again later in
 the same visit (sessionStorage `sv:hub`, set the first time; so also after a reload), or coming back with the
 browser's Back button to a page it kept as it was (`pageshow`). The small card under What's new is unchanged and
 still shows on arrival. Nothing about signing in itself, the save or the merge changed. `__acctNudgeT.played` says
-whether it has seen a game.
+whether it has seen a game. It never opens on the Back Room page loaded inside a game's own frame (`framed`); the phone page in
+the home page's frame still prompts.
 
 **The save:** while someone is signed in with Google, a whitelist of the games' localStorage keys is mirrored to the
 Firebase Realtime Database (same project and rules as the games) at `rooms/sv-saves/players/<uid>` (prefix `sv`, not

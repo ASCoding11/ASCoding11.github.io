@@ -89,7 +89,7 @@ without the code, the same way the code does (`reveal()`; on a phone, the phone 
 Back Room is showing. Under the heading are three **play-now games** (`.br-play`: Gridpop, Slither Snake and
 Stackfall, quick 2-D games that need no setup; December 2026): each is a `<button class="br-pick" data-play="word">`
 with the game's picture from the public Games pages (`play/img/`), and one tap opens that game through `openPlay()`,
-the same code a typed game address (`#play=<word>`) runs, so a phone gets the phone version with the game open. To
+the same code a typed game address (`#play=<word>`) runs, so a phone gets the phone version with the game open. A tap drops an invite link the page was still holding, so the tapped game is the one that opens. To
 swap one, change its `data-play` (a word `404.html` knows), name and picture; keep them to released games that start
 at once. The `#new` link takes them out and shows its own three pictures. The code (triple-click the © in the footer) still works too. A share link, the home page
 address followed by `#` and the Back Room's folder name (`ascoding11.com/#e63334287a3deaa3`), opens the Back Room

@@ -1555,6 +1555,7 @@ body:not(:has(.hero)) .hm-film{display:none}
       if(shown||b.disabled)return;
       var all=document.querySelectorAll('.br-pick');
       Array.prototype.forEach.call(all,function(x){x.disabled=true});
+      room='';   // a tap here is a choice: an invite link the page was still holding doesn't open its game over this one
       openPlay(b.getAttribute('data-play'),function(){Array.prototype.forEach.call(all,function(x){x.disabled=false})});
     });
   });
