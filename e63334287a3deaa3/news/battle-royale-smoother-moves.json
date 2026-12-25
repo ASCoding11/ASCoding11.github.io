@@ -1,0 +1,17 @@
+{
+  "kind": "fix",
+  "title": "Battle Royale: smoother moves and kinder jumps",
+  "tags": ["Battle Royale"],
+  "items": [
+    "Running jumps, landings, gliders and weapon switches flow into each other instead of snapping.",
+    "Press Jump a moment early or just after stepping off an edge and you still jump.",
+    "Stairs and landings no longer jolt the view."
+  ],
+  "es": {
+    "Battle Royale: smoother moves and kinder jumps": "Battle Royale: movimientos más fluidos y saltos más fáciles",
+    "Battle Royale": "Battle Royale",
+    "Running jumps, landings, gliders and weapon switches flow into each other instead of snapping.": "Los saltos en carrera, los aterrizajes, el planeador y los cambios de arma se enlazan con fluidez, sin tirones.",
+    "Press Jump a moment early or just after stepping off an edge and you still jump.": "Pulsa Salto un instante antes, o justo después de salir de un borde, y saltas igual.",
+    "Stairs and landings no longer jolt the view.": "Las escaleras y los aterrizajes ya no sacuden la vista."
+  }
+}
