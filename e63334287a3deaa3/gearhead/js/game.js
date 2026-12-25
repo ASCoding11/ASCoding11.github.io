@@ -1390,7 +1390,7 @@
     if (a === 'cdrop') core.dropContract(x);
     if (a === 'fbuy') { r = core.founderBuy(x); if (r.ok) Au.sfx('level'); }
     if (a === 'prest') return prestigeDlg();
-    if (a === 'set') { SET[x] = y === 'true' ? true : y === 'false' ? false : y; if (x === 'sci') T.sci = SET.sci; if (x === 'q') applyQuality(); }
+    if (a === 'set') { SET[x] = y === 'true' ? true : y === 'false' ? false : y; if (x === 'sci') T.sci = SET.sci; if (x === 'q') { applyQuality(); T.warm(THREE, renderer, scene, camera); } }
     if (a === 'exp') { var code = store.exportText(S); $('sCode').value = code; try { navigator.clipboard.writeText(code); toast(tr('Save code copied')); } catch (e) {} return; }
     if (a === 'imp') { var o = store.importText($('sCode').value); if (!o) { toast(tr('That code did not work')); return; } confirmDlg(tr('Load this save?'), tr('It replaces the game in this browser.'), tr('Load it'), function () { if (saver.replace($('sCode').value)) location.reload(); else toast(tr('That code did not work')); }); return; }
     if (a === 'reset') { confirmDlg(T.say('Start over from nothing?'), T.startOver(tr('Your garage, cars, Founder Points and records are deleted.')), T.say('Delete my save'), function () { saver.wipe(); location.reload(); }, 'red'); return; }
@@ -1640,5 +1640,6 @@
     saveT += dt; if (saveT > 5) { saveT = 0; save(); }
   }
   T.labels();
+  T.warm(THREE, renderer, scene, camera);
   requestAnimationFrame(frame);
 })();
