@@ -472,7 +472,7 @@
     if (!at) { AL.reinfT = 3; return; }
     team.forEach(function (t, i) {
       var g = AI.spawnGuard(t, { x: at[i].x, z: at[i].z, y: at[i].y, yaw: Math.atan2(p.pos.x - at[i].x, p.pos.z - at[i].z) });
-      g.group = AL.groups; AI.alertGuard(g, AL.searchCentre || p.pos, false); g.react = 0.5;
+      g.group = AL.groups; AI.alertGuard(g, AL.searchCentre || p.pos, false); g.react = 0.5 * RP.diff().react;
       if (RP.Warm) RP.Warm(g);
     });
     AL.spawned += team.length; AL.groups++;

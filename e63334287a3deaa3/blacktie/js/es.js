@@ -65,6 +65,7 @@
     'Go up to the wall and press RB. Hold LT to lean out and aim.': 'Acércate al muro y pulsa RB. Mantén LT para asomarte y apuntar.',
     'Go up to the wall and tap Cover. Hold Aim to lean out.': 'Acércate al muro y toca Cubrirse. Mantén Apuntar para asomarte.',
     'They are waiting for you in there. Try the wall by the archway first: back to it, out to shoot, and in again.': 'Te esperan ahí dentro. Prueba antes con el muro junto al arco: pégate a él, asómate para disparar y vuelve a cubrirte.',
+    'More of them on the way. There is a vest near you, the blue mark on your map.': 'Vienen más. Tienes un chaleco cerca, la marca azul de tu mapa.',
     'Like that. There are low walls on both sides as you come out. Get behind one before you shoot.': 'Así. Al salir hay muros bajos a ambos lados. Ponte detrás de uno antes de disparar.',
     'There is a suppressor on the ground near you. With it on the pistol, only the closest guards hear a shot.': 'Hay un silenciador en el suelo, cerca de ti. Con él en la pistola, solo te oyen los guardias más cercanos.',
     'Find the ledger in the study': 'Busca el libro en el estudio', 'The study is in the north-west corner of the house.': 'El estudio está en la esquina noroeste de la casa.', 'Take the ledger': 'Tomar el libro',
@@ -474,6 +475,7 @@
     'Yes': 'Sí', 'No': 'No',
     'Play again': 'Jugar otra vez', 'Retry': 'Reintentar', 'Retry from checkpoint': 'Reintentar desde el punto de control', 'Next mission': 'Siguiente misión', 'Title': 'Inicio',
     'Back on your feet': 'De nuevo en pie', 'Back on dry land': 'De vuelta en tierra', 'The current turns you back': 'La corriente te devuelve', 'Nothing for you out that way': 'Por ahí no hay nada para ti', 'The guards you took down stay down.': 'Los guardias que derrotaste siguen fuera de combate.',
+    'The picture is gone': 'Se ha perdido la imagen', 'Your device took back the graphics while the game was in the background. Reload to go on: your last checkpoint is kept.': 'Tu dispositivo retiró los gráficos mientras el juego estaba en segundo plano. Recarga para seguir: se conserva tu último punto de control.',
     'Paused': 'En pausa', 'Resume': 'Seguir', 'Restart from checkpoint': 'Volver al punto de control', 'Quit to title': 'Salir al inicio', 'Restart mission': 'Reiniciar misión', 'Go back': 'Volver',
     'Quit to the title? Your progress in this mission will be lost.': '¿Salir al inicio? Perderás tu progreso en esta misión.', 'Start again from the beginning? Your progress in this mission will be lost.': '¿Empezar otra vez desde el principio? Perderás tu progreso en esta misión.', 'Checkpoint': 'Punto de control',
 
