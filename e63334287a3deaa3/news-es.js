@@ -7,6 +7,16 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Halfsky: How to play starts at the top": "Halfsky: Cómo jugar empieza por el principio",
+    "Halfsky": "Halfsky",
+    "On a sideways phone, How to play opens at its first line instead of its last.": "Con el móvil en horizontal, Cómo jugar se abre en la primera línea y no en la última.",
+    "Level names on the Level complete card are no longer cut off at the bottom.": "Los nombres de los niveles ya no salen cortados por abajo en la tarjeta de nivel completado.",
+    "Stringwatch: see who's at the door on a phone": "Stringwatch: mira quién está en la puerta desde el teléfono",
+    "On a phone, hold Light and you turn to the doorway. Before, you had to drag to see it.": "En el teléfono, mantén Luz y te giras hacia la puerta. Antes había que arrastrar para verla.",
+    "The puppets move now: they step out of the dark, and lean in with their eyes lit when time is nearly up.": "Ahora las marionetas se mueven: salen de la oscuridad y se asoman con los ojos encendidos cuando casi no queda tiempo.",
+    "Sound captions say which side the footsteps and the dragging are on, even with the sound off.": "Los subtítulos de sonidos dicen de qué lado vienen los pasos y lo que se arrastra, incluso sin sonido.",
+    "Bigger camera buttons for thumbs, and the result shows the minute you were caught.": "Botones de cámara más grandes para los pulgares, y el resultado muestra el minuto en que te atraparon.",
+    "Stringwatch": "Stringwatch",
     "Sloped: the pause card fits a sideways phone": "Sloped: el menú de pausa cabe con el móvil en horizontal",
     "Sloped": "Sloped",
     "With the phone sideways, Quit to title no longer hangs out past the edge of the pause card.": "Con el móvil en horizontal, Salir al inicio ya no se sale del borde del menú de pausa.",

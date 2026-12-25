@@ -117,6 +117,16 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.199.3', title: 'Halfsky: How to play starts at the top', kind: 'fix',
+     tags: ['Halfsky'], items: [
+      'On a sideways phone, How to play opens at its first line instead of its last.',
+      'Level names on the Level complete card are no longer cut off at the bottom.']},
+    {date: '2026-12-24', version: '2.199.2', title: 'Stringwatch: see who\'s at the door on a phone', kind: 'fix',
+     tags: ['Stringwatch'], items: [
+      'On a phone, hold Light and you turn to the doorway. Before, you had to drag to see it.',
+      'The puppets move now: they step out of the dark, and lean in with their eyes lit when time is nearly up.',
+      'Sound captions say which side the footsteps and the dragging are on, even with the sound off.',
+      'Bigger camera buttons for thumbs, and the result shows the minute you were caught.']},
     {date: '2026-12-24', version: '2.199.1', title: 'Sloped: the pause card fits a sideways phone', kind: 'fix',
      tags: ['Sloped'], items: [
       'With the phone sideways, Quit to title no longer hangs out past the edge of the pause card.']},
