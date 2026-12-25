@@ -240,7 +240,6 @@ What each part of the site is, in the order it was written.
 - `e63334287a3deaa3/stats.js` [notes](_docs/site/stats.md): play time and personal bests for the Leaderboards
 - `e63334287a3deaa3/leaderboard.js` [notes](_docs/site/leaderboard.md): the Leaderboards
 - `e63334287a3deaa3/gamechat.js` [notes](_docs/site/gamechat.md): in-game party chat
-- `functions/api/traffic.js` [notes](_docs/site/traffic.md): live traffic numbers
 - `store.js` [notes](_docs/site/store.md): buying with Stripe (with `functions/`)
 - `marketplace/` [notes](_docs/site/marketplace.md): the public page where people sell second-hand things (with `functions/_market.js`)
 - `adrefresh.js` [notes](_docs/site/adrefresh.md): loads a fresh ad when someone taps a button
