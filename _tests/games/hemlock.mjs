@@ -7,8 +7,10 @@ const calm = (t, keep = 11) => t.eval(keep => {
   let at = null; for (let r = 40; r < 200 && !at; r += 6) for (let k = 0; k < 24 && !at; k++) { const x = Math.cos(k * Math.PI / 12) * r, z = Math.sin(k * Math.PI / 12) * r; if (flat(x, z)) at = [x, z]; }
   M.animals.forEach(a => a.pos.set(-250, W.h(-250, 0), 0)); M.chars.filter(c => c.isBot).forEach((c, i) => { if (i >= keep) c.hurt(999, { kind: 'fall', w: 'the fall' }, true); }); window.__at = at; if (at) { M.me.pos.set(at[0], W.h(...at), at[1]); M.me.vel.set(0, 0, 0); } return !!at;
 }, keep);
-// one bot held a step and a half in front of you, its face to you (move the mouse first: that turns you)
-const foe = t => t.eval(() => { const M = HK.Match, b = window.__b = M.chars.find(c => c.isBot && c.alive), d = HK.Game.camera.getWorldDirection(new THREE.Vector3()).setY(0).normalize(), x = __at[0] + d.x * 1.5, z = __at[1] + d.z * 1.5; window.__pin = setInterval(() => { if (!b.alive) return; b.pos.set(x, HK.World.h(x, z), z); b.vel.set(0, 0, 0); b.inp.yaw = b.yaw = Math.atan2(-d.x, -d.z); }, 16); });
+// one bot held a step and a half in front of you (or so many metres), its face to you (move the mouse first: that turns you)
+const foe = (t, far = 1.5) => t.eval(far => { const M = HK.Match, b = window.__b = M.chars.find(c => c.isBot && c.alive), d = HK.Game.camera.getWorldDirection(new THREE.Vector3()).setY(0).normalize(), x = __at[0] + d.x * far, z = __at[1] + d.z * far; window.__pin = setInterval(() => { if (!b.alive) return; b.pos.set(x, HK.World.h(x, z), z); b.vel.set(0, 0, 0); b.inp.yaw = b.yaw = Math.atan2(-d.x, -d.z); }, 16); }, far);
+// the mouse moved until the middle of the screen is on the chest of that bot
+const aim = async t => { let x = 683, y = 384; for (let i = 0; i < 5; i++) { const [dx, dy] = await t.eval(() => { const c = HK.Game.camera, d = c.getWorldDirection(new THREE.Vector3()), to = __b.J.chest.clone().sub(c.position).normalize(), k = 0.0023 * HK.settings.sens; return [-HK.angDiff(Math.atan2(to.x, to.z), Math.atan2(d.x, d.z)) / k, (Math.asin(d.y) - Math.asin(to.y)) / k]; }); await t.page.mouse.move(x += dx, y += dy); await t.run(200); } };
 const me = (t, k) => t.eval(k => HK.Match.me[k], k);
 
 export default {
@@ -51,6 +53,36 @@ export default {
       await t.key('r'); await t.run(2500); const hp = await me(t, 'hp'); t.check(await t.eval(() => !!HK.Match.me.poison) && hp < 100, 'deadly food did no harm'); await t.eval(() => { const m = HK.Match.me; m.select(m.belt.findIndex(s => s && s.type === 'cure')); }); await t.page.mouse.move(683, 384); await t.page.mouse.down(); await t.run(50); await t.page.mouse.up(); await t.run(1400);
       t.same(await me(t, 'poison'), null, 'the poison after charcoal root'); const after = await me(t, 'hp'); await t.run(1500); t.check(await me(t, 'hp') >= after, 'you go on losing health after the cure');
     },
+    'the longer a bow is drawn the harder it hits, and without arrows nothing flies': async t => {
+      await go(t); t.need(await calm(t, 2), 'no open ground to shoot on'); await t.eval(() => { const m = HK.Match.me; m.give('bow'); m.give('arrows', 2); }); await t.page.mouse.move(683, 384); await t.run(200);
+      await foe(t, 4); await t.run(300); await aim(t);
+      const shoot = async ms => { const had = await t.eval(() => { __b.hp = 100; return HK.Match.me.arrowsN; }); await t.page.mouse.down(); await t.run(ms); await t.page.mouse.up(); await t.run(1000); return t.eval(had => [Math.round(100 - __b.hp), had - HK.Match.me.arrowsN], had); };
+      const [short, one] = await shoot(400), [full, two] = await shoot(1200), none = await shoot(1200); t.check(short > 0 && full > short * 1.3, `a short draw took ${short} and a full one ${full}`); t.same([one, two], [1, 1], 'arrows a shot costs'); t.same([none, await t.eval(() => HK.Combat.arrows.length)], [[0, 0], 0], 'harm, arrows used and arrows in the air with an empty quiver');
+    },
+    'you pick up what lies before you, a full belt needs a backpack, and the fallen leave what they carried': async t => {
+      await go(t); t.need(await calm(t, 2), 'no open ground to stand on'); await t.eval(() => { for (const id of [...HK.Items.list.keys()]) HK.Items.remove(id); }); await t.page.mouse.move(683, 384); await t.run(200);
+      const lay = async type => { await t.eval(type => { const d = HK.Game.camera.getWorldDirection(new THREE.Vector3()).setY(0).normalize(), m = HK.Match.me.pos, x = m.x + d.x, z = m.z + d.z; HK.Match.dropItem({ type, n: 1, x, y: HK.World.h(x, z) + 0.4, z, v: [0, 0, 0], w: [0, 0, 0], q: [0, 0, 0, 1] }); }, type); await t.run(800); }, take = async type => { await lay(type); await t.key('e'); await t.run(500); };
+      const have = () => t.eval(() => HK.Match.me.slots().map(s => s && s.type)), lies = type => t.eval(type => [...HK.Items.list.values()].filter(i => i.type === type).length, type), belt = ['knife', 'sword', 'axe', 'spear'];
+      for (const w of belt) await take(w); t.same(await have(), belt, 'the belt after picking up four weapons'); await take('bow'); t.same([await have(), await lies('bow')], [belt, 1], 'the belt, and bows on the ground, after trying to take a fifth'); await take('backpack'); await t.key('e'); await t.run(500); const all = await have(); t.check(all.length > 4 && all.includes('bow') && !await lies('bow'), 'with a backpack you carry ' + all);
+      await t.key('2'); await t.run(300); t.same(await me(t, 'item'), belt[1], 'what 2 puts in your hands'); await t.key('q'); await t.run(800); t.same([await me(t, 'item'), await lies(belt[1])], [null, 1], 'your hands, and swords on the ground, after dropping it');
+      await t.eval(() => { const b = HK.Match.chars.filter(c => c.isBot && c.alive)[0]; b.belt = b.belt.map(() => null); b.give('cure'); b.hurt(999, { kind: 'fall', w: 'the fall' }, true); }); await t.run(500); t.same(await lies('cure'), 1, 'what the fallen one carried, on the ground');
+    },
+    'the same blow hurts more on Hard than on Easy, and nobody can strike you twice at once': async t => {
+      const level = async v => {
+        await t.eval(v => { const s = document.querySelector('#sDiff'); s.value = v; s.dispatchEvent(new Event('change', { bubbles: true })); }, v); await go(t); t.need(await calm(t, 2), 'no open ground to fight on'); await t.page.mouse.move(683, 384); await t.run(200); await foe(t);
+        const skill = await t.eval(() => HK.Match.chars.filter(c => c.isBot).map(c => c.ai.skill)); await t.eval(() => { __b.give('sword'); const C = HK.Combat, f = window.__f ||= C.resolve; C.resolve = (v, cl) => { if (v.isLocal) window.__on = HK.Rig.PART_MULT[cl.part] || 1; return f(v, cl); }; });
+        // (what it took, had it met the chest)
+        const blow = async () => { await t.eval(() => { HK.Match.me.hp = 100; __b.stamina = 100; HK.Combat.idle(__b); HK.Combat.tryAttack(__b); }); await t.run(900); return t.eval(() => (100 - HK.Match.me.hp) / window.__on); }; const one = await blow(), two = await blow(); await t.run(1700); const three = await blow(); await t.key('Escape'); await t.press('#btnQuit'); return { skill, one, two, three };
+      };
+      const easy = await level('easy'), hard = await level('hard'); t.check(easy.one > 0 && hard.one > easy.one * 1.1, `the same blow took ${easy.one} on Easy and ${hard.one} on Hard`); t.check(Math.min(...hard.skill) > Math.max(...easy.skill), 'a contender on Hard is no better than one on Easy: ' + JSON.stringify([easy.skill, hard.skill]));
+      for (const [w, l] of [['Easy', easy], ['Hard', hard]]) { t.same(l.two, 0, `on ${w}, what the next blow took, right after the first`); t.check(l.three > 0, `on ${w}, a blow two seconds later did nothing`); }
+    },
+    'a win without a bow gives a title, which stays on until you take it off': async t => {
+      const goal = () => t.eval(() => { const g = HK.Goals.state().find(g => g.id === 'nobow'), b = document.querySelector('[data-goal=nobow]'); return [g.done, !!b && b.getAttribute('aria-pressed') === 'true', document.querySelector('#rec').textContent.includes(', ' + g.title)]; });
+      const win = async bow => { await go(t); if (bow) { await t.eval(() => { HK.Match.me.give('bow'); }); await t.run(200); } await t.eval(() => HK.Match.chars.filter(c => c.isBot).forEach(c => c.hurt(999, { kind: 'fall', w: 'the fall' }, true))); await t.needs(() => !document.querySelector('#end').hidden, 6000, 'the end screen never came'); t.same(await t.eval(() => HK.Match.winner), 'me', 'the winner'); const said = await t.seen('#end .goal'); await t.press('#btnMenu'); return said; };
+      t.same([await win(true), await goal()], [false, [false, false, false]], 'after a win with a bow: told on the end screen, reached, worn, beside your name'); t.same([await win(false), await goal()], [true, [true, true, true]], 'after a win without one');
+      await t.load(true); t.same(await goal(), [true, true, true], 'after opening the game again: reached, worn, beside your name'); await t.press('#goalSum'); await t.press('[data-goal=nobow]'); t.same(await goal(), [true, false, false], 'after taking it off'); await t.load(true); t.same(await goal(), [true, false, false], 'after taking it off and opening the game again');
+    },
   },
   online: {
     join: async (t, room) => { await t.page.fill('#name', t.uid.slice(0, 8)); await t.page.fill('#room', room); await t.press('#btnJoin'); await t.needs(() => !document.querySelector('#lobby').hidden, 12000, 'could not get into the room'); },
@@ -65,6 +97,14 @@ export default {
     { name: 'a guard stops nothing', file: 'js/combat.js', find: "if (a.type === 'guard') {", put: 'if (false) {', test: 'a raised guard stops a blow and costs breath, without one it hurts' },
     { name: 'the fog is harmless', file: 'js/match.js', find: "if (out && M.phase === 'play') c.hurt(", put: "if (false) c.hurt(", test: 'the fog hurts outside its wall, not inside, and can put you out' },
     { name: 'charcoal root cures nothing', file: 'js/entity.js', find: 'this.poison = null; this.sickT = 0; if (this.isLocal) HK.emit(', put: 'if (this.isLocal) HK.emit(', test: 'the Eat key takes the ration, asks before wild food, and charcoal root cures the poison' },
+    { name: 'every shot is a full one', file: 'js/combat.js', find: 'dmg: HK.lerp(T.ARROW_DMG0, T.ARROW_DMG1, k)', put: 'dmg: T.ARROW_DMG1', test: 'the longer a bow is drawn the harder it hits, and without arrows nothing flies' },
+    { name: 'arrows are never used up', file: 'js/combat.js', find: 'c.arrowsN--; c.changed();', put: 'c.changed();', test: 'the longer a bow is drawn the harder it hits, and without arrows nothing flies' },
+    { name: 'a backpack holds nothing', file: 'js/entity.js', find: 'const groups = d.kind === \'weapon\' ? [this.belt, this.pack] : [this.pack, this.belt]', put: 'const groups = [this.belt]', test: 'you pick up what lies before you, a full belt needs a backpack, and the fallen leave what they carried' },
+    { name: 'the fallen leave nothing', file: 'js/entity.js', find: 'this.dropAll();', put: '', test: 'you pick up what lies before you, a full belt needs a backpack, and the fallen leave what they carried' },
+    { name: 'every level hits alike', file: 'js/ai.js', find: 'AI.softer = (c, o) => o.isChar && !o.ai ? lv().hit : 1;', put: 'AI.softer = (c, o) => 0.5;', test: 'the same blow hurts more on Hard than on Easy, and nobody can strike you twice at once' },
+    { name: 'blow upon blow', file: 'js/combat.js', find: "if (cl.kind === 'melee' && HK.AI.waits(att, tgt) > 0) return;", put: '', test: 'the same blow hurts more on Hard than on Easy, and nobody can strike you twice at once' },
+    { name: 'a bow in your hands is not noticed', file: 'js/goals.js', find: "if (me.item === 'bow') f.bow = true;", put: '', test: 'a win without a bow gives a title, which stays on until you take it off' },
+    { name: 'goals are not kept', file: 'js/goals.js', find: 'try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {}', put: '', test: 'a win without a bow gives a title, which stays on until you take it off' },
     { name: 'your record is not kept', file: 'js/core.js', find: 'try { localStorage.setItem(RKEY, JSON.stringify(o)); } catch (e) {}', put: '' },
     { name: 'the pause screen does not stop the match', file: 'js/main.js', find: 'G.paused = on; G.hush();', put: 'G.paused = false; G.hush();' },
   ],
