@@ -1,0 +1,12 @@
+{
+  "kind": "fix",
+  "title": "Lokop: How to play no longer freezes the duel",
+  "items": [
+    "Open How to play in the middle of a duel, close it with Escape or P, and the fight carries on. If you had paused first, you go back to the pause screen."
+  ],
+  "tags": ["Lokop"],
+  "es": {
+    "Lokop: How to play no longer freezes the duel": "Lokop: Cómo jugar ya no congela el duelo",
+    "Open How to play in the middle of a duel, close it with Escape or P, and the fight carries on. If you had paused first, you go back to the pause screen.": "Abre Cómo jugar en medio de un duelo, ciérralo con Escape o P y la pelea sigue. Si habías pausado antes, vuelves a la pantalla de pausa."
+  }
+}
