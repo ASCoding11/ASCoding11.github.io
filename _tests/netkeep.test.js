@@ -147,6 +147,19 @@ test('a write that is really refused is still reported to the game', async () =>
   await assert.rejects(r.me.update({ x: 3 }), /PERMISSION_DENIED/);
 });
 
+test('letting go of a room gives the entry back the writes it came with', async () => {
+  const r = room(), own = [];
+  r.me.set = v => { own.push(['set', v]); return Promise.resolve(); };          // a game, or the game relay, may have put its own there
+  r.me.update = v => { own.push(['update', v]); return Promise.resolve(); };
+  const mine = [r.me.set, r.me.update], stop = r.keep();
+  assert.notEqual(r.me.set, mine[0]);
+  stop();
+  assert.deepEqual([r.me.set === mine[0], r.me.update === mine[1]], [true, true]);
+  await r.me.set({ gone: 1 });
+  assert.deepEqual(own.pop(), ['set', { gone: 1 }]);
+  assert.equal(r.writes.length, 0);                                            // nothing went round it
+});
+
 test('ten thousand random writes leave the entry as if each had gone out whole', () => {
   let s = 7; const rnd = n => { s = (s * 48271) % 2147483647; return s % n; };
   const any = d => [() => rnd(4), () => 'w' + rnd(3), () => null, () => [], () => !!rnd(2), () => Array.from({ length: rnd(4) }, () => d ? any(d - 1) : rnd(3)),
