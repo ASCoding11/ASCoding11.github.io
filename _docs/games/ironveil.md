@@ -586,9 +586,11 @@ that rises, recoils and fires high-explosive shells, and two machine guns, one i
 It drives down its route (`route` on the target, a list of points) without steering round anything, so routes keep
 to the roads; it stops now and then on the way for a shot, and at the last point it turns on the spot to its parked
 heading (`face`), one track forward and one back, parks and fights from there. It sees you up to 85 m (less crouched
-or prone), remembers where it saw you for 11 s and hears your shots up to 60 m. Its first shell comes 3.2 s after it
+or prone), over its own hull too (its own colliders don't count in `look()`; until 25 December 2026 they hid whoever
+stood within about 35 m in front of its gun), remembers where it saw you for 11 s and hears your shots up to 60 m. Its first shell comes 3.2 s after it
 sees you, then one every 7.5 to 9.5 s, and shells at the same place land closer each time (5.5 m off, then 3, 1.6
-and 1: the first is a warning to run), starting again from the first when you move 3 m; a shell hurts you within 7.5
+and 1: the first is a warning to run, and never bursts within `warn`, 2.6 m, of you unless walls all round leave no
+other spot), starting again from the first when you move 3 m (test: `tests/tank.js`); a shell hurts you within 7.5
 m (150 right at it, falling off with the square of the distance) and soldiers within 8 m. Its machine guns fire
 bursts that walk onto you, each round hitting by the same odds as an enemy machine gunner's, and standing in front
 of it while it drives costs 45 health a second. All its numbers are `MO.TUNE.tank`. Bullets spark off it and
