@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.230.17', title: 'Shell Crackers: faster on phones', kind: 'fix',
+     tags: ['Phones'], items: [
+      'The menu opens sooner, and Practice starts on the map you see behind it instead of loading another one.',
+      'The map is set out bit by bit, so the menu keeps answering while it loads.',
+      'Less work for your phone in every picture, and none at all while practice is paused.',
+      'Switching between Pretty and Fast no longer stops the match while the map changes.']},
     {date: '2026-12-25', version: '2.230.16', title: 'Games tell you when your browser can\'t save', kind: 'fix',
      items: [
       'If your browser\'s storage is full or blocked, a short note at the top of the game says your progress isn\'t being saved, so you find out right away.']},
