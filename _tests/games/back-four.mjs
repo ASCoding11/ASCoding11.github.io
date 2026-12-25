@@ -59,11 +59,13 @@ export default {
       const g = await groups(t), press = async id => { for (let i = 0; i < 80 && await t.eval(() => document.activeElement.id) !== id; i++) await t.page.keyboard.press('Tab'); t.need(await t.eval(id => document.activeElement.id === id, id), `Tab never came to #${id}`); await t.key('Enter'); };
       for (const n of wrong(g, 0)) await tile(t, n); await press('desel'); t.same([await names(t, '.on'), await left(t)], [[], 4], 'Enter on Deselect: the names picked and the mistakes left');
       const had = await left(t); for (const n of wrong(g, 1)) await tile(t, n); await press('sub'); t.same([await t.text('#toast.on'), await left(t)], ['One away…', had - 1], 'Enter on Submit: the words and the mistakes left');
+      if (!t.touch) { const g2 = await groups(t); await t.press('#desel'); for (const n of wrong(g2, 2)) await tile(t, n); await t.press('#shuf'); const m = await left(t); await t.key('Enter'); await t.run(100); t.same(await left(t), m - 1, 'Enter after a click on Shuffle: the mistakes left'); }
     },
     'everything can be reached on a phone when it is over': overOnPhone(solve),
   },
-  known: [{ test: ENTER, has: 'Enter on ', bug: 'with four names picked, Enter on the Deselect button sends them first and costs a mistake (on Submit it sends them twice, and “One away” is gone at once)' }],
   breaks: [
+    { name: 'Enter on a button sends the four as well', find: "&&!(e.target.closest&&e.target.closest('button,a'))", put: '', test: ENTER },
+    { name: 'Enter after a click on Shuffle shuffles again', find: 'if(b)b.blur()', put: '', test: ENTER },
     nightBreak,
     { name: 'a win is not written down', file: KIT, find: "    store.set('daily:' + slug, o);\n    var S", put: '    var S', test: 'four links found win' },
     { name: 'three of a link are not told', find: "top===3?'One away…':'Not a group.'", put: "'Not a group.'", test: 'four links found win' },
