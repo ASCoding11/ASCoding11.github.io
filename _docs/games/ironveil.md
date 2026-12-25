@@ -1625,6 +1625,14 @@ nothing in the game (Cmd and C used to crouch as well); only Cmd and an arrow is
 leave the page in a fight.
 Tested with sent key events, not on a real Mac. Shared with Warzone.
 
+**The browser's own keys (25 December 2026; test: `tests/keys.js`).** While you play (`I.active`), Tab, Space, the arrows
+and every letter pressed with Control are kept from the browser, in both layouts and for the repeats of a held key too:
+before, holding Tab for the map moved the browser's focus off the game, and crouching with Control in the Classic layout
+let Control+R load the page again and Control+F open the search bar. Control+W, which closes the tab on Windows and
+Chromebooks, can't be stopped by a page, so with Control down in play the browser asks before it closes (`beforeunload`);
+if the player stays, every key is let go, because none of them will be heard coming up. With Control up nothing is asked,
+and in the menus every key is the browser's own again.
+
 **Where an attack comes from (25 December 2026; test: `tests/attacks.js`).** While you hold The Bridge and The Crossroads a red "Enemy
 attack" marker stands on the side the men come in on, in the view, on the compass and on the round map: only while that attack is on,
 and with no distance, because it is where to look and not where to go. A mission adds one to its `marks` with `M.foeSide(x, z, on)`

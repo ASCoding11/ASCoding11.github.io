@@ -412,15 +412,19 @@
     { id: 'con40', k: 'contracts', n: 40, text: 'Complete 40 contracts', cash: 1e6 },
     { id: 'cup8', k: 'cups', n: 8, text: 'Win 8 Grand Cups', cash: 1e6 },
     { id: 'found9', k: 'found', n: 9, text: 'Start your ninth new company', cash: 1e6 },
-    { id: 'cup12', k: 'cups', n: 12, text: 'Win all 12 Grand Cups, from Copper to Diamond', cash: 1e6 },
-    { id: 'gifts450', k: 'gifts', n: 450, text: 'Open 450 gifts', cash: 1e6 },
-    { id: 'cup16', k: 'cups', n: 16, text: 'Win 16 Grand Cups', cash: 1e6 },
-    { id: 'con60', k: 'contracts', n: 60, text: 'Complete 60 contracts', cash: 1e6 },
-    { id: 'cup20', k: 'cups', n: 20, text: 'Win 20 Grand Cups', cash: 1e6 },
-    { id: 'gifts600', k: 'gifts', n: 600, text: 'Open 600 gifts', cash: 1e6 },
-    { id: 'cup24', k: 'cups', n: 24, text: 'Win 24 Grand Cups: every one of them twice', cash: 1e6 }
+    { id: 'cup12', k: 'cups', n: 12, text: 'Win all 12 Grand Cups, from Copper to Diamond', cash: 1e6 }
   ];
   D.OBJ_LATE = 300;
+  /* Once the list is done: goals that never run out. The number to reach is the next multiple of step above what you have, so nothing
+     about them is saved; the one on show is the one nearest to done (core.js endGoals). need: the building it takes.
+     The list ended in six fixed ones before ("Open 450 gifts" stood for eight visits, then nothing was left): a save may still be at 71. */
+  D.OBJ_WAS = 71;
+  D.OBJ_END = [
+    { id: 'endcups', k: 'cups', step: 4, need: 'arena', text: 'Win {n} Grand Cups' },
+    { id: 'endgifts', k: 'gifts', step: 50, text: 'Open {n} gifts' },
+    { id: 'endcon', k: 'contracts', step: 10, text: 'Complete {n} contracts' },
+    { id: 'endrace', k: 'race', step: 5, text: 'Finish {n} races' }
+  ];
 
   /* Your collection pays in cars: 3, 6 and 9 different ones each win another (12 wins the Aurora Zero, core.js stepGoals). The prize
      is the car named here, or the next dearer one you don't have; it counts as one more of your own and can't be sold. */
