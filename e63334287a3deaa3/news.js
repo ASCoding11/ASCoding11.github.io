@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.188.54', title: 'Backrooms Escape: read every message on your phone', kind: 'fix',
+     tags: ['Backrooms Escape'], items: [
+      'The tape\'s note no longer covers big messages like the exit unlocking',
+      'Listen points to the next tape without hiding your light bar',
+      'Hold your phone sideways and Enter is right there']},
     {date: '2026-12-24', version: '2.188.53', title: 'Leaf Sweep: the bin and the shed work better on phones', kind: 'fix',
      tags: ['Leaf Sweep'], items: [
       'Empty your sack at any bin, even right beside a locked gate',

@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Backrooms Escape: read every message on your phone": "Backrooms Escape: lee todos los mensajes en tu móvil",
+    "Backrooms Escape": "Backrooms Escape",
+    "The tape's note no longer covers big messages like the exit unlocking": "La nota de la cinta ya no tapa mensajes grandes como el de la salida abierta",
+    "Listen points to the next tape without hiding your light bar": "Escuchar señala la próxima cinta sin tapar la barra de luz",
+    "Hold your phone sideways and Enter is right there": "Con el móvil en horizontal, el botón para entrar se ve al momento",
     "Leaf Sweep: the bin and the shed work better on phones": "Leaf Sweep: la compostera y el cobertizo van mejor en móviles",
     "Leaf Sweep": "Leaf Sweep",
     "Empty your sack at any bin, even right beside a locked gate": "Vacía tu saco en cualquier compostera, incluso al lado de una puerta cerrada",
