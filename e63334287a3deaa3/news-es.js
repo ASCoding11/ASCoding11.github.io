@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Asteroid Run: play with a controller": "Asteroid Run: juega con un control",
+    "Asteroid Run": "Asteroid Run",
+    "On phones, one thumb slides between the two arrows without lifting": "En el móvil, un solo pulgar pasa de una flecha a la otra sin levantarse",
+    "Leave while your runner is falling and the next try waits for you, paused": "Si sales mientras tu corredor cae, el siguiente intento te espera en pausa",
+    "Plug in an Xbox, PlayStation or Nintendo controller and play, menus included": "Conecta un control de Xbox, PlayStation o Nintendo y juega, también en los menús",
+    "The pause menu lists every button by the name on your own controller": "El menú de pausa muestra cada botón con el nombre que lleva en tu control",
+    "Keys no longer stick when you switch tabs or use a Cmd shortcut": "Las teclas ya no se quedan pulsadas al cambiar de pestaña o usar un atajo con Cmd",
     "Sudoku: cells with notes can be picked again": "Sudoku: las casillas con notas se pueden volver a elegir",
     "Sudoku": "Sudoku",
     "Tapping right on a pencil note now picks its cell. Before, the next number could say “Pick a cell first”.": "Al tocar justo encima de una nota ahora se elige su casilla. Antes, el siguiente número podía decir «Pick a cell first».",
