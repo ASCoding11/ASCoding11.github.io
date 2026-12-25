@@ -35,6 +35,7 @@ Blanket
 Flag
 Seashells
 --- 30
+chocolate
 
 [lure]
 Patch
@@ -411,7 +412,7 @@ Wine
 Beer
 Cider
 Mead
-Whiskey
+Whiskey|whisky
 Liqueur
 BBQ sauce
 Salsa
@@ -777,7 +778,7 @@ Yo-yo string
 Top hat souvenir
 Cowboy bandana
 Sheriff badge
-Bow and arrow set
+Bow and arrow set|bow and arrow
 Tomahawk
 Rubber snake
 Rubber spider
@@ -808,3 +809,18 @@ Collector's spoon
 Commemorative mug
 Commemorative plate
 Commemorative pin
+Stick of rock|rock|seaside rock
+Model|models
+Wooden sword
+Toy windmill|windmill
+Money box
+Gin
+Keychain|keyring|key ring
+Candy|sweets
+Eraser|rubber
+Pin|badge|pin badge
+Teddy bear|teddy
+Stuffed animal|soft toy|cuddly toy
+Snow globe|snow dome
+Lollipop|lolly
+Collector spoon|spoon|teaspoon

@@ -881,7 +881,7 @@ geothermal vent
 geotropism
 germanium
 germ theory
-gibbous moon
+gibbous moon|gibbous
 ginkgo
 glacial
 glial cell
@@ -1330,3 +1330,6 @@ Propulsion
 Piston
 Precipitate
 Pivot
+eruption|erupt
+endocrine system|endocrine
+Group

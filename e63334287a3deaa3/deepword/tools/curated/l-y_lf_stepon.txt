@@ -35,6 +35,7 @@ Beach
 Tile
 Scale
 --- 30
+pavement
 
 [lure]
 Thumbtack
@@ -116,7 +117,7 @@ Dirt path
 Footpath
 Hiking trail
 Nature trail
-Bike path
+Bike path|cycle path
 Bridle path
 Towpath
 Greenway
@@ -312,7 +313,7 @@ Sidewalk chalk
 Hopscotch grid
 Painted lines
 Lane lines
-Zebra crossing
+Zebra crossing|crossing
 Pelican crossing
 Tactile paving
 Braille tiles
@@ -553,6 +554,14 @@ Snow trail
 Snowshoe path
 Sled run
 Toboggan run
+Lane
+Bridleway
+Deck|decking
+Driveway|drive
+Cobblestone|cobbles
+Linoleum|lino
+Hallway|corridor
+Wood|wooden floor
 
 [drop]
 a brake pedal

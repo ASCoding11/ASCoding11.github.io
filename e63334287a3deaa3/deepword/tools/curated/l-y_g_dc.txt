@@ -247,3 +247,7 @@ Walter Reed Army Medical Center|walter reed
 Smithsonian Folklife Festival
 National Cherry Blossom Festival
 Smithsonian metro station
+Potomac River|potomac
+National Museum of African American History and Culture|african american history museum
+National Portrait Gallery|portrait gallery
+Treasury Building|treasury

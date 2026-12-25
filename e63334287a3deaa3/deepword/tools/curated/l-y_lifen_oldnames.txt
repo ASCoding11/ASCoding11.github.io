@@ -35,6 +35,8 @@ Clarence
 Walter
 Florence
 --- 30
+Ivy
+Lily
 
 [lure]
 Olga
@@ -549,3 +551,16 @@ Winona
 Zadie
 Zena
 Zettie
+Ivy
+Lily
+Eric
+Ronald|ron|ronnie
+Dennis
+Brenda
+Maureen
+Tilly
+Reginald|reg
+Nora|norah
+Edward|eddie
+Ernest|ernie
+Wilfred|wilf

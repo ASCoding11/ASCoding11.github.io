@@ -35,6 +35,8 @@ Lock the door
 Passport
 Pay bills
 --- 30
+Pajamas
+Underwear
 
 [lure]
 Turn in homework
@@ -65,7 +67,7 @@ Gym bag
 Gym membership card
 Membership card
 Loyalty card
-Debit card
+Debit card|bank card
 Cash
 Change
 Coins
@@ -285,7 +287,7 @@ Diaper bag
 Sippy cup
 Bib
 Burp cloth
-Teddy bear
+Teddy bear|teddy
 Stuffed animal
 Favorite toy
 Blankie
@@ -1044,3 +1046,13 @@ TV on
 Fan on
 Heater on
 Unmute|unmute themselves
+Gym clothes|pe kit
+Swimsuit|swimming costume|swimming cossie
+Sunscreen|sun cream|suncream
+Reusable bags|bags for life|bag for life
+Take out the trash|put the bins out|bins out
+Take medicine|take meds|take tablets
+Pajamas|pyjamas
+Books|reading book
+Underwear|pants|knickers
+Diapers|nappies|nappy

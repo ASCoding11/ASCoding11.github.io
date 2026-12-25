@@ -146,11 +146,11 @@ Fox's Glacier Mints
 Chewits
 Fruittella
 Mentos
-Polo mints
-Tunnock's Teacakes|teacake
+Polo mints|polo|polos
+Tunnock's Teacakes|teacake|tunnocks
 Tunnock's Caramel Wafer
-Penguin bar
-Club biscuit
+Penguin bar|penguin|penguin biscuit
+Club biscuit|club
 Gold bar biscuit
 Blue Riband
 Breakaway
@@ -366,3 +366,19 @@ Ptasie mleczko
 Krowki
 Michalki
 Sesame snaps
+Toffee|toffees
+Ice cream
+Choc ice
+Kebab
+Cheese
+Mini roll|mini rolls
+Easter egg
+Fruit pastilles|fruit pastels
+Stock cube|oxo|oxo cube
+Rock|stick of rock
+Sugar cube
+Flapjack
+Mochi
+candy|sweet|sweets
+fruit roll up|fruit winder
+laughing cow|cheese triangle|dairylea triangle

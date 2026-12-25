@@ -35,6 +35,8 @@ churros
 snow cone
 hot chocolate
 --- 30
+Beer
+Pie
 
 [gem]
 garlic fries
@@ -45,7 +47,7 @@ crab fries
 toasted grasshoppers
 
 [add]
-Beer
+Beer|pint|pint of beer
 Draft beer
 Light beer
 Craft beer
@@ -145,7 +147,7 @@ Poke
 Cheesesteak
 Hoagie
 Italian hoagie
-Roast pork sandwich
+Roast pork sandwich|pork sandwich|hog roast
 Pastrami sandwich
 Corned beef sandwich
 Brisket tacos
@@ -426,3 +428,18 @@ Fried chicken
 Chicken drumsticks
 Chicken thighs
 Burger and fries
+Pasty|cornish pasty
+Bovril
+Balti pie|chicken balti pie
+Chips and gravy
+Tea|cup of tea
+Chocolate
+Noodles
+Curry
+Energy drink|energy drinks
+cotton candy|candy floss
+meat pie|steak pie
+chips|crisps
+candy|sweets
+onions|fried onions
+peanuts|roasted nuts

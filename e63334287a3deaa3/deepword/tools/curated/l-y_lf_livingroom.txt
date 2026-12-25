@@ -35,6 +35,8 @@ Candle
 Door
 Walls
 --- 30
+Ottoman
+cushion
 
 [lure]
 Loveseat
@@ -44,7 +46,6 @@ Fish tank
 Loose change
 
 [gem]
-Ottoman
 Chaise longue
 Grandfather clock
 Mantelpiece
@@ -646,3 +647,9 @@ Fleece blanket
 Knit blanket
 Baby blanket
 Snuggie
+Nest of tables
+TV|telly
+Pictures|photos
+Outlet|plug socket|plug sockets
+Ottoman|pouffe
+Cable box|sky box

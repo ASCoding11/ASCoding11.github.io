@@ -31,6 +31,10 @@ washing machine
 nickel
 wrench
 dishwasher
+Refrigerator door
+safety pin
+Needles
+--- 30
 
 [gem]
 cast iron skillet
@@ -727,3 +731,6 @@ Pasta machine
 Waffle iron
 Sandwich press
 Panini press
+can|tin
+hairpin|hair grip|kirby grip
+manhole cover|drain cover

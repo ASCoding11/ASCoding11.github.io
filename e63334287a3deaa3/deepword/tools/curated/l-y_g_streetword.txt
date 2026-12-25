@@ -653,3 +653,4 @@ Market place|Marketplace
 Shopping street
 Commercial street
 Bowery
+Loan

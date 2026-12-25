@@ -628,6 +628,8 @@ Slug
 Banana slug
 Snail
 Crayfish
+Snowshoe hare|hare
+Blue jay|jay
 
 [drop]
 american ivory billed woodpecker

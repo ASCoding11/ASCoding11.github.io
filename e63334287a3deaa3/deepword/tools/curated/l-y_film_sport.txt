@@ -35,10 +35,11 @@ Goal!
 King Richard
 F1
 --- 30
+Chariots of Fire
+Jerry Maguire
 
 [gem]
 Eddie the Eagle
-Chariots of Fire
 Breaking Away
 Seabiscuit
 Whip It
@@ -291,3 +292,5 @@ Tyson
 Jim Thorpe All American
 The Lou Gehrig Story
 Brian Banks
+Mike Bassett: England Manager|mike bassett
+Victory|escape to victory

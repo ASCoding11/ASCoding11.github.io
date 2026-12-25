@@ -35,6 +35,10 @@ Restaurant
 Train
 Traffic
 --- 30
+Field
+Van
+Tractor
+Hill
 
 [gem]
 Water Tower
@@ -427,7 +431,7 @@ Potato field
 Hay field
 Alfalfa
 Canola field
-Rows of crops
+Rows of crops|crops
 Corn maze
 Hay rides
 Grain elevator
@@ -749,7 +753,7 @@ Four way stop
 Flashing yellow light
 Crosswalk
 Speed bump
-Road work ahead
+Road work ahead|roadworks|road works|roadwork
 Flagger
 Construction cones
 Barrels
@@ -832,3 +836,17 @@ Dolphins
 Manatees
 Crabs
 Starfish
+Village
+Castle
+Hedges
+Yellow car
+Angel of the North
+Motorcycle|motorbike|motorbikes
+Gas Station|petrol station
+Traffic Cone|cones
+License Plate|number plates
+Trucks|lorry|lorries
+Power Lines|pylons|electricity pylons
+Ocean|sea
+Trailer|caravan
+Rest Stop|services|service station|service area|motorway services
