@@ -34,7 +34,9 @@ Nothing is for sale.
   into the light: it gives any material the place's shadow, lamps, haze and, on Low, the film finish, so nothing is drawn
   with a plain material. The sky is painted once for each place and is also what the haze fades to and what shiny things
   reflect. The sun's shadow of a place is drawn once (`S.bake`, after everything still is in); only things marked
-  `userData.live` are in the small moving shadow round the skater. High adds soft shade in corners, glow, a slight blur
+  `userData.live` are in the small moving shadow round the skater. If the
+  graphics card drops the page, `webglcontextrestored` paints it all again into the same pictures: anything new that is painted
+  on the card has to be added there. High adds soft shade in corners, glow, a slight blur
   at the edges at speed and film grain. Low has none of those and no bumps, but the same light and colours.
 - **Skating.** The world is triangles plus rails. Transitions (`kind 1`) have a coping rail; going over it straight
   up is "vert" air, which is held to the coping's line so you always come back down on the ramp, unless Up is held

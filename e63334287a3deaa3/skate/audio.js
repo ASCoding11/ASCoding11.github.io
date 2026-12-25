@@ -196,7 +196,7 @@ const FX = {
 FX.catch = FX.caught; FX.flick = FX.flip; FX.powerslide = FX.brake; CA.names = Object.keys(FX);
 const heard = {}; let now = { sp: 0, surf: 'conc', metal: undefined };
 CA.fx = (n, k, o) => {
-  if (!live() || !Object.prototype.hasOwnProperty.call(FX, n)) return; const t = ctx.currentTime; if (t - (heard[n] == null ? -1 : heard[n]) < 0.035) return; heard[n] = t; // the same thing twice in one frame is one sound
+  if (!live() || !Object.prototype.hasOwnProperty.call(FX, n)) return; const t = ctx.currentTime, key = o && o.vol != null ? n + '~' : n; if (t - (heard[key] == null ? -1 : heard[key]) < 0.035) return; heard[key] = t; // the same thing twice in one frame is one sound (someone else's never hides yours)
   o = o || {}; k = Math.max(0, num(k, 1)); if (n !== 'bank') k = Math.min(k, n === 'wall' || n === 'bail' || n === 'board' ? 20 : 1.3); who = { pan: num(o.pan, 0), vol: clamp(num(o.vol, 1), 0, 1) }; FX[n](k, surfOf(o.surf || now.surf).hit, { metal: o.metal == null ? now.metal : !!o.metal, sketchy: !!o.sketchy, nodrag: !!o.nodrag }); who = { pan: 0, vol: 1 };
 };
 // both axles over one joint: a knock, and the same knock again a wheelbase later
