@@ -14,7 +14,7 @@ const list = async t => { await t.press('#b-missions'); const l = await t.eval((
 export default {
   flags: { 'ironveil:preview': '1' }, limit: 300,
   ready: () => window.__ready === true && ['note', 'title'].includes(MO.screen),
-  start: async t => { if (await t.seen('#b-accept')) await t.press('#b-accept'); await t.press('#b-deploy'); await t.needs(() => MO.mission.state === 'cine', 3000, 'the film before the first mission never began'); await t.run(600); await t.press('#c-skip'); await t.run(300); },
+  start: async t => { if (await t.seen('#b-accept')) await t.press('#b-accept'); await t.press('#b-deploy'); await t.needs(() => MO.mission.state === 'cine', 3000, 'the film before the first mission never began'); await t.run(600); await t.press('#c-skip'); await t.run(500); if (await t.seen('#c-brief')) { await t.fits('the slide a skipped film leaves'); await t.key(' '); } await t.run(300); },   // (a skipped film leaves a slide, the next press starts the mission)
   playing: () => ['intro', 'play'].includes(MO.mission.state) && !MO.screen && MO.player.alive,
   now: () => [MO.mission.time, MO.player.pos.x, MO.player.pos.z, MO.enemies.list.find(s => s.route).x].map(v => +v.toFixed(2)),
   play: async t => {
