@@ -13,8 +13,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap">
 <link rel="stylesheet" href="/e63334287a3deaa3/geo-data/geo.css">
-<script src="/e63334287a3deaa3/stats.js" data-game="hotspot" defer></script>
-<script src="/e63334287a3deaa3/gameshop.js" data-game="hotspot" data-name="Hotspot" data-looks="../look2d.js ../pagelooks.js locker.js" data-locker="#lockerBtn" defer></script> <!-- the shop in this game (gameshop.js) -->
+<script src="/e63334287a3deaa3/stats.js" data-game="hotspot" data-board-in="#lbHold" defer></script>
+<script src="/e63334287a3deaa3/gameshop.js" data-game="hotspot" data-name="Hotspot" data-after="#lbBtn" data-icon data-looks="../look2d.js ../pagelooks.js locker.js" data-locker="#lockerBtn" defer></script> <!-- the shop in this game (gameshop.js) -->
 <style>
 /* Hotspot: the globe fills the stage; the panel lists guesses from nearest to farthest. */
 .legend{position:absolute;left:10px;bottom:12px;z-index:3;display:flex;align-items:center;gap:6px;font:800 11px var(--f-u);color:var(--ink-3);pointer-events:none}
@@ -36,6 +36,7 @@
     <div id="endBox" hidden></div>
   </section>
 </main>
+<div id="lbHold" hidden></div>
 <script src="/e63334287a3deaa3/geo-data/countries.js"></script>
 <script src="/e63334287a3deaa3/hotspot/es.js"></script>
 <script src="/e63334287a3deaa3/geo-data/shapes.js"></script>
@@ -72,7 +73,7 @@ const HOW = '<p>Find the <b>mystery country</b>. Every guess is coloured on the 
 
 let st = null;       // {mode, day, answer, guesses: [id], done, win, gaveUp, t0, t1}
 let mode = 'daily';
-const S = G.shell({ slug: SLUG, name: NAME, how: { toString: () => window.HotspotHow ? window.HotspotHow(HOW) : HOW }, dist: DIST, shareText: () => st && st.done ? shareText() : null });
+const S = G.shell({ slug: SLUG, name: NAME, how: { toString: () => window.HotspotHow ? window.HotspotHow(HOW) : HOW }, dist: DIST, shareText: () => st && st.done ? shareText() : null, board: $('lbHold') });
 const mb = G.modeBar($('panel'), m => start(m));
 $('panel').insertBefore(mb.el, $('list'));
 const box = G.entry({ parent: $('panel'), onGuess: guess, used: id => st && st.guesses.indexOf(id) >= 0, toast: S.toast, placeholder: 'Guess a country…' });
