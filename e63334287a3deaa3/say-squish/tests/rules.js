@@ -10,11 +10,14 @@ function play(o, inputs, each) { const M = Sh.make(o); let t = 0; while (M.ph !=
 if (want('shows')) {
   for (let n = 2; n <= 8; n++) {
     let worst = ''; const M = play({ seed: 40 + n, seats: seats(n), rounds: 5 }, null, M => { if (M.S) for (const p of M.S.ps) if (![p.x, p.y, p.z, p.vx, p.vz, p.smile, p.sum].every(isFinite) || Math.abs(p.x) > 9 || p.z < -0.01 || p.z > SQ.DEEP + 0.01 || p.y > 4) worst = worst || JSON.stringify([M.S.kind, p]); });
-    ok(!worst, n + ' play: nobody leaves the world', worst); ok(M.pics.length === M.plan.reduce((a, p) => a + SQ.KINDS[p.kind].shots, 0), n + ' play: every photo is in the album', M.pics.length); ok(M.sums.every((s, i) => s === M.pics.reduce((a, p) => a + p.rows[i].pts, 0)), n + ' play: the scores are the photos added up', M.sums);
+    ok(!worst, n + ' play: nobody leaves the world', worst); ok(M.pics.length === M.plan.reduce((a, p) => a + (p.shots || SQ.KINDS[p.kind].shots), 0), n + ' play: every photo is in the album', M.pics.length); ok(M.sums.every((s, i) => s === M.pics.reduce((a, p) => a + p.rows[i].pts, 0)), n + ' play: the scores are the photos added up', M.sums);
     ok(M.secs < 5 * 75 + 30, n + ' play: five rounds in about five minutes', M.secs);
   }
   const a = play({ seed: 9, seats: seats(6), rounds: 3 }), b = play({ seed: 9, seats: seats(6), rounds: 3 }); ok(a.sums.join() === b.sums.join() && Sh.packPic(a.pics[7]) === Sh.packPic(b.pics[7]), 'the same show twice is the same', [a.sums, b.sums]);
-  for (let s = 0; s < 40; s++) { const l = Sh.plan(s, 3), m = Sh.plan(s, 5); if (l[0].kind !== 'class' || !l[2].dbl || l[0].dbl || new Set(l.map(p => p.kind)).size !== 3 || m.length !== 5 || new Set(m.slice(0, 4).map(p => p.kind)).size !== 4 || !m[4].tw || !m[4].dbl) { ok(false, 'what a show is made of', [l, m]); break; } if (s === 39) ok(true, 'a show starts with a class photo, never repeats a kind until all four are done, and ends on double points'); }
+  { const K = SQ.NAMES.length; let odd = '', seenAll = 0; for (let s = 0; s < 60; s++) {
+    const a = Sh.plan(s, 5), had = a.map(p => p.kind), b = Sh.plan(s + 500, 5, had), n = Math.min(5, K), first = new Set(had).size, both = new Set(had.concat(b.map(p => p.kind))).size; if (both === K) seenAll++;
+    if (a[0].kind !== 'class' || a[0].shots !== 3 || first !== n || a.length !== 5 || b.length !== 5 || new Set(b.map(p => p.kind)).size !== n) odd = odd || ['kinds', a, b]; for (const l of [a, b]) if (l.some((p, i) => p.dbl !== (i === 4) || p.tw && i < Math.min(4, K))) odd = odd || ['double', l]; if (K > 5 && had.includes(b[0].kind)) odd = odd || ['starts with something old', had, b]; const c = Sh.plan(s, 1, had); if (c.length !== 1 || c[0].dbl) odd = odd || c; }
+    ok(!odd, 'a first show starts with a short class photo, every round is another kind, the last one counts double', odd); ok(seenAll === 60, 'nobody needs more than two shows to see all ' + K + ' kinds', seenAll); }
   // people drop out for a bot and come back
   const M = Sh.make({ seed: 3, seats: seats(4, 4), rounds: 1 }); let k = 0; while (M.ph !== 'end') { if (k++ === 600) M.seats[2].bot = true; if (k === 1500) M.seats[2].bot = false; Sh.step(M, [null, null, null, null], true); } ok(M.sums.length === 4, 'a seat goes to a bot and back');
 }
