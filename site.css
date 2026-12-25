@@ -1,9 +1,18 @@
+/* Stand-ins shown for the moment before the web fonts arrive: Arial, resized to take the same room, so the page doesn't move when they swap.
+   Text widths are in em, not ch, for the same reason: 1ch is .6em in Plex Sans but less in Arial.
+   Only letters and punctuation: arrows and symbols keep the device's own font. */
+@font-face{font-family:"Plex Sans Fallback";font-weight:400;src:local("Arial"),local("ArialMT"),local("Liberation Sans");size-adjust:100.7%;ascent-override:102.3%;descent-override:27.8%;line-gap-override:0%;unicode-range:U+0-FF,U+131,U+152-153,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Plex Sans Fallback";font-weight:500;src:local("Arial"),local("ArialMT"),local("Liberation Sans");size-adjust:103.0%;ascent-override:100.0%;descent-override:27.2%;line-gap-override:0%;unicode-range:U+0-FF,U+131,U+152-153,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Plex Sans Fallback";font-weight:600 700;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:96.9%;ascent-override:106.3%;descent-override:28.9%;line-gap-override:0%;unicode-range:U+0-FF,U+131,U+152-153,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Inter Tight Fallback";font-weight:500;src:local("Arial"),local("ArialMT"),local("Liberation Sans");size-adjust:98.2%;ascent-override:98.8%;descent-override:24.4%;line-gap-override:0%;unicode-range:U+0-FF,U+131,U+152-153,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Inter Tight Fallback";font-weight:600;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:93.3%;ascent-override:104.0%;descent-override:25.7%;line-gap-override:0%;unicode-range:U+0-FF,U+131,U+152-153,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Inter Tight Fallback";font-weight:700;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:95.4%;ascent-override:101.7%;descent-override:25.2%;line-gap-override:0%;unicode-range:U+0-FF,U+131,U+152-153,U+2000-206F,U+20AC,U+2122,U+2212}
 :root{
   color-scheme:light;
   --ground:#EEF1EC; --panel:#FFFFFF; --panel-2:#F6F8F4; --ink:#16201B; --ink-2:#4A5751; --line:#D3DAD2;
   --accent:#1D6A4B; --accent-ink:#FFFFFF; --up:#0B7A43; --down:#B42318; --tape:#10261C; --tape-ink:#D8F2E3;
   --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
-  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:"IBM Plex Sans","Plex Sans Fallback",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
 }
 /* Dark: the device's dark mode (Auto, unless Light was chosen), or Dark chosen with the theme switch (theme.js) */
@@ -30,7 +39,7 @@ a{color:inherit}
 header{padding:56px 0 36px;border-bottom:1px solid var(--line)}
 .kicker{font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 10px}
 h1{font-family:var(--display);font-weight:800;font-size:clamp(56px,11vw,112px);line-height:.9;letter-spacing:.01em;text-transform:uppercase;margin:0}
-.intro{max-width:56ch;color:var(--ink-2);font-size:18px;margin:18px 0 0}
+.intro{max-width:33.6em;color:var(--ink-2);font-size:18px;margin:18px 0 0}
 
 section{padding-top:40px}
 h2{font-family:var(--display);font-weight:700;font-size:28px;letter-spacing:.03em;text-transform:uppercase;margin:0 0 18px}
@@ -103,7 +112,7 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-si
 .stack .how{margin-top:-26px}
 .empty{background:var(--panel);border:1px dashed var(--ink-2);border-radius:14px;padding:32px 24px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
 .empty h3{font-family:var(--display);font-weight:800;font-size:34px;line-height:1;text-transform:uppercase;letter-spacing:.02em;margin:0}
-.empty p{margin:0;color:var(--ink-2);max-width:56ch}
+.empty p{margin:0;color:var(--ink-2);max-width:33.6em}
 @media (max-width:480px){ h1{font-size:10.5vw} }
 
 /* ---------- card grid (Back Room): three games per row ---------- */
@@ -127,7 +136,7 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-si
 .more .note{margin-top:8px}
 
 /* ---------- guides and the About page: long-form reading ---------- */
-.guide{max-width:68ch;padding-top:36px}
+.guide{max-width:40.8em;padding-top:36px}
 .guide h2{font-size:30px;margin:40px 0 12px}
 .guide h3{font-size:18px;margin:26px 0 8px}
 .guide p,.guide li{color:var(--ink);font-size:17px;line-height:1.7}

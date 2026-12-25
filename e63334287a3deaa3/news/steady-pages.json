@@ -1,0 +1,19 @@
+{
+  "kind": "fix",
+  "title": "Pages hold still while they load",
+  "tags": [
+    "Home",
+    "Marketplace"
+  ],
+  "items": [
+    "Text on the home page, Outreach and About no longer shifts when the fonts arrive.",
+    "The Marketplace keeps room for its listings, so nothing jumps under your cursor."
+  ],
+  "es": {
+    "Pages hold still while they load": "Las páginas no se mueven al cargar",
+    "Home": "Inicio",
+    "Marketplace": "Marketplace",
+    "Text on the home page, Outreach and About no longer shifts when the fonts arrive.": "El texto de la página de inicio, Outreach y About ya no se mueve cuando llegan las fuentes.",
+    "The Marketplace keeps room for its listings, so nothing jumps under your cursor.": "El Marketplace guarda el espacio de sus anuncios, así que nada salta bajo el cursor."
+  }
+}
