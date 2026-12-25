@@ -42,8 +42,8 @@
     var back = (cur.back + fast * 1.3) * (C.distK || 1); tmp.copy(C.fwd).negate(); var dd = back, h1 = TL.W.ray(want.x, want.y, want.z, tmp.x, tmp.y, tmp.z, back + .4);
     // something low in the way (a vent, a stair head): go up and look down over it, if up is clear
     var over = 0; if (h1 && h1.t < back * .72 && !inAir && C.pitch > -.9) { var up2 = TL.W.ray(want.x, want.y, want.z, 0, 1, 0, 2.5); if (!up2) { var h2 = TL.W.ray(want.x, want.y + 2.2, want.z, tmp.x, tmp.y, tmp.z, back + .4); if (!h2 || h2.t > h1.t + 1.2) over = 1; } } lift = M.damp(lift, over ? 1 : 0, over ? 7 : 1.6, dt); if (hold) lift = 0; if (lift > .02) { var hu = TL.W.ray(want.x, want.y, want.z, 0, 1, 0, 2.2 * lift + .4); want.y += hu ? Math.max(0, hu.t - .4) : 2.2 * lift; h1 = TL.W.ray(want.x, want.y, want.z, tmp.x, tmp.y, tmp.z, back + .4); } if (h1) dd = Math.max(.7, h1.t - .4); 
-    // hard up against something with the body in the air or on a wall: swing the eye round to whichever side has room, rather than into the back of a head
-    var slip = 0; if (inAir && dd < 2.6) { var best = dd, bk = 0; for (var si = 0; si < 6; si++) { var sa = [.5, -.5, .95, -.95, 1.5, -1.5][si], sx = tmp.x * Math.cos(sa) + tmp.z * Math.sin(sa), sz = tmp.z * Math.cos(sa) - tmp.x * Math.sin(sa), hs2 = TL.W.ray(want.x, want.y, want.z, sx, tmp.y, sz, back + .4), room = hs2 ? hs2.t - .4 : back; if (room > best + 1.2) { best = room; bk = sa; if (room > 3.4) break; } } if (bk) slip = bk; }
+    // hard up against something, in the air, on a wall or with his back to one in a fight (he was not in the picture at all then): swing the eye round to whichever side has room, rather than into the back of a head
+    var slip = 0; if (inAir && dd < 2.6 || C.mode === 'fight' && dd < 2.4 || C.mode === 'ground' && dd < 1.2 && C.idle > 1.2) { var best = dd, bk = 0; for (var si = 0; si < 6; si++) { var sa = [.5, -.5, .95, -.95, 1.5, -1.5][si], sx = tmp.x * Math.cos(sa) + tmp.z * Math.sin(sa), sz = tmp.z * Math.cos(sa) - tmp.x * Math.sin(sa), hs2 = TL.W.ray(want.x, want.y, want.z, sx, tmp.y, sz, back + .4), room = hs2 ? hs2.t - .4 : back; if (room > best + 1.2) { best = room; bk = sa; if (room > 3.4) break; } } if (bk) slip = bk; }
     if (slip && C.free && !C.cine && C.idle > .25) { C.yaw = M.wrap(C.yaw + slip * (1 - Math.exp(-4.5 * dt))); C.dirs(); }
     dNow = hold ? dd : dd < dNow ? M.damp(dNow, dd, 22, dt) : M.damp(dNow, dd, 4, dt); if (h1) dNow = Math.min(dNow, Math.max(.3, h1.t - .22)); C.pos.copy(want).addScaledVector(tmp, dNow); C.dist = dNow;
     // the last word. Along a wall the way back can be clear and the corner of the picture still in the brick: stand off it. Then never on the other side of something from
@@ -63,6 +63,7 @@
     // nor anybody else who walks into the lens
     if (!C.cine) for (var fi = 0; fi < TL.G.actors.length; fi++) { var fo2 = TL.G.actors[fi], fr2 = fo2.a && fo2.a.root; if (!fr2 || !fo2.c || fo2.gone) continue; tc.copy(fo2.c); tc.y = M.clamp(cam.position.y, tc.y - .9, tc.y + .8); var near2 = tc.distanceTo(cam.position) < (fo2.lens ? .95 : .75); if (near2 !== !!fo2.lens) { fo2.lens = near2; fr2.visible = !near2 && fo2.a.visibleFlag !== false; } }
     var a = cam.aspect; if (a < 1) fov = Math.min(100, 2 * Math.atan(Math.tan(fov * Math.PI / 360) * Math.min(1.4, 1.05 / a)) * 180 / Math.PI); if (Math.abs(cam.fov - fov) > .01) { cam.fov = fov; cam.updateProjectionMatrix(); } cam.updateMatrixWorld(); hold = 0;
+    if (P.cpos && !C.cine) TL.Geo.u.uHero.value.copy(P.cpos); else TL.Geo.u.uHero.value.copy(cam.position);   // (treetops on the way to him draw in: js/geo.js)
   };
   C.dirs();
 })();

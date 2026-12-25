@@ -22,6 +22,8 @@
     // the body can't fold shut at the waist (chest on the thighs, head between the knees)
     ['chest', 'knL', 0.42], ['chest', 'knR', 0.42], ['head', 'knL', 0.5], ['head', 'knR', 0.5], ['head', 'ftL', 0.55], ['head', 'ftR', 0.55]];
   var SLACK = [['hiL', 'ftL', 0.74], ['hiR', 'ftR', 0.7], ['chest', 'knL', 0.72], ['chest', 'knR', 0.76], ['head', 'pelvis', 0.56]];
+  // in the air nothing holds the limbs in the step he was taking: the knees come together and bend, the arms fold
+  var LIMP = [['hiL', 'ftL', .60], ['hiR', 'ftR', .70], ['knL', 'knR', .22], ['shL', 'haL', .40], ['shR', 'haR', .46]];
   // how far each joint sits inside the body: a body lies ON the ground, not half in it. The spine runs nearer the
   // back than the chest, so the two torso joints rest lower face up than face down (step() adds that).
   var RAD = { pelvis: 0.105, chest: 0.12, head: 0.1, shL: 0.07, elL: 0.045, haL: 0.035, shR: 0.07, elR: 0.045, haR: 0.035,
@@ -78,6 +80,14 @@
   };
   // drawn along by something that has hold of it: every joint goes at v (k: how completely)
   Rg.drag = function (actor, v, k) { var rag = actor.rag; if (!rag) return; rag.still = 0; rag.t = Math.min(rag.t, 1); J.forEach(function (j) { _a.copy(rag.p[j]).addScaledVector(v, -1 / 60); rag.o[j].lerp(_a, k); }); };
+  // held up in the air by blows: the middle of him goes at v and comes round on to its back (d: which way the blows drive him), and the head, arms and legs
+  // hang from it by their own weight. Every joint at one speed is what drag does, and he hung there as stiff as a statue in the pose he was hit in
+  var TRUNK = ['pelvis', 'chest', 'shL', 'shR', 'hiL', 'hiR'];
+  Rg.carry = function (actor, v, d, k) {
+    var rag = actor.rag; if (!rag) return; rag.still = 0; rag.t = Math.min(rag.t, 1); var P = rag.p, l = P.pelvis.distanceTo(P.chest), h = Math.hypot(d.x, d.z) || 1;
+    TRUNK.forEach(function (j) { _a.copy(P[j]).addScaledVector(v, -1 / 60); rag.o[j].lerp(_a, k); });
+    _d0.set(d.x / h * .93, .3, d.z / h * .93).multiplyScalar(l).add(P.pelvis).sub(P.chest).multiplyScalar(.042); ['chest', 'shL', 'shR'].forEach(function (j) { rag.o[j].sub(_d0); }); rag.o.pelvis.add(_d0);
+  };
   var _nb = [];
   function collide(p, o, rad) {
     var g = W.ground(p.x, p.z, p.y + 0.3, 0.6), sea = TL.Water ? TL.Water.height(p.x, p.z) - 0.12 : -1e9;
@@ -120,6 +130,7 @@
     // lying down, the legs and the middle slacken and slide out straight: nobody comes to rest folded up with their knees in the air
     var low = P.pelvis.y - W.ground(P.pelvis.x, P.pelvis.z, P.pelvis.y + 0.3, 0.6).y < 0.3; rag.lie = low ? (rag.lie || 0) + dt : 0; var give = Math.min(1, rag.lie * 2.5) * Math.max(0, 1 - Math.max(0, rag.lie - 0.75) * 5);
     if (give > 0) for (i = 0; i < SLACK.length; i++) { p = P[SLACK[i][0]]; o = P[SLACK[i][1]]; _v.subVectors(o, p); vx = _v.length() || 1e-4; if (vx < SLACK[i][2]) { vy = Math.min(0.012, SLACK[i][2] - vx) * give * 0.5 / vx; p.addScaledVector(_v, -vy); o.addScaledVector(_v, vy); } }
+    if (!low && W.ground(P.pelvis.x, P.pelvis.z, P.pelvis.y, .7).y < P.pelvis.y - .6) for (i = 0; i < LIMP.length; i++) { p = P[LIMP[i][0]]; o = P[LIMP[i][1]]; _v.subVectors(o, p); vx = _v.length() || 1e-4; vy = M.clamp((LIMP[i][2] - vx) * .05, -.008, .008) * .5 / vx; p.addScaledVector(_v, -vy); o.addScaledVector(_v, vy); }
     for (var it = 0; it < 6; it++) {
       for (i = 0; i < LINKS.length; i++) {
         var a = rag.p[LINKS[i][0]], b = rag.p[LINKS[i][1]], L0 = rag.len[i];
