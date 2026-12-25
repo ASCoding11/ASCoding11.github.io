@@ -10,12 +10,20 @@
 //   acts: { name: { key | mouse | touch | pad, seen(), reset(), frames, rest } }   an action, every way to do it, and a number or word that changes when
 //                           it happens. frames: how many it may take from the press (1: the very next one; `frames` beside `acts` is for all of them)
 //   touch: { stick, look, buttons: [] }                            selectors; stick and buttons as the player sees them
+//            float: true        the stick is wherever the thumb lands in that box (then `stick` is the box, and only its middle counts for the notch)
+//            hold: '#right'     no stick: the button that moves you while it is held
 //   pad: { first, start, look }                                    first: the button a menu starts on. start: how many times down to it (0)
 //   two: { begin(t), pos(), go: [,], acts: { name: { pad, seen(i) } } }      two players at one screen, each with a controller: pos() is [[x, y], [x, y]]
 //   pause: { shown() }                                             true while the pause menu is up
 // (functions that take `t` run in the test, the others in the page)
 import { Stop } from './play.mjs';
 const FRAME = 1000 / 60;
+// two quick taps, then two fingers moving apart: the page itself stays where it is
+async function pageStays(t, W, [x, y]) {
+  await t.run(300); const p0 = [x, Math.min(W[1] - 40, y)]; for (let i = 0; i < 2; i++) { await t.finger('touchStart', [p0]); await t.run(30); await t.finger('touchEnd'); await t.run(60); }
+  const [mx, my] = [W[0] / 2, W[1] / 2]; await t.finger('touchStart', [[mx - 30, my], [mx + 30, my]]); for (let i = 1; i < 6; i++) { await t.finger('touchMove', [[mx - 30 - i * 12, my], [mx + 30 + i * 12, my]]); await t.run(30); } await t.finger('touchEnd'); await t.run(100);
+  const z = await t.eval(() => [visualViewport.scale, scrollX, scrollY, Math.round(visualViewport.offsetTop)]); t.same(z, [1, 0, 0, 0], 'the page zoomed or scrolled (scale, across, down)');
+}
 const insets = { phone: { top: 47, bottom: 34, left: 0, right: 0 }, sideways: { top: 0, bottom: 21, left: 47, right: 47 } };
 const pad = (t, o) => t.eval(o => __pad.set(o), o || {});
 const speed = (t, s) => t.eval(s.moving);
@@ -119,38 +127,43 @@ export const CHECKS = [
   { kind: 'touch', name: 'thumbs', sizes: ['phone', 'sideways'], needs: s => s.touch, run: async (t, s) => {
     const T = s.touch; t.cdp ||= await t.ctx.newCDPSession(t.page); await t.cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: insets[t.size] }); await s.begin(t); await t.run(400);
     // where things are: clear of the notch and the home bar, big enough, not on top of each other, within a thumb's reach
-    const box = await t.eval(l => l.map(q => { const e = document.querySelector(q); if (!e) return [q]; const b = e.getBoundingClientRect(); return [q, b.left, b.top, b.right, b.bottom, !e.checkVisibility || e.checkVisibility({ opacityProperty: true, visibilityProperty: true }), parseFloat(getComputedStyle(e).borderTopLeftRadius) >= (/%/.test(getComputedStyle(e).borderTopLeftRadius) ? 45 : b.width * 0.45) && Math.abs(b.width - b.height) < 4]; }), [T.stick, ...T.buttons].filter(Boolean));
+    const box = await t.eval(l => l.map(q => { const e = document.querySelector(q); if (!e) return [q]; const b = e.getBoundingClientRect(); return [q, b.left, b.top, b.right, b.bottom, !e.checkVisibility || e.checkVisibility({ opacityProperty: true, visibilityProperty: true }), parseFloat(getComputedStyle(e).borderTopLeftRadius) >= (/%/.test(getComputedStyle(e).borderTopLeftRadius) ? 45 : b.width * 0.45) && Math.abs(b.width - b.height) < 4]; }), [T.stick || T.hold, ...T.buttons].filter(Boolean));
     const W = await t.eval(() => [innerWidth, innerHeight]), I = insets[t.size], on = box.filter(b => b[5] && b[3] - b[1] > 4); t.check(on.length > 1, 'no touch controls on the screen');
     for (const [q, l, u, r, d] of on) {
+      if (T.float && q === T.stick) continue;
       const over = Math.max(I.left - l, I.top - u, r - (W[0] - I.right), d - (W[1] - I.bottom)); t.check(over <= 1, `${q} is ${Math.round(over)} px under the notch or the home bar`);
       t.check(Math.min(r - l, d - u) >= 39.5, `${q} is only ${Math.round(Math.min(r - l, d - u))} px wide`);
     }
     for (let i = 0; i < on.length; i++) for (let k = i + 1; k < on.length; k++) { const a = on[i], b = on[k], x = Math.min(a[3], b[3]) - Math.max(a[1], b[1]), y = Math.min(a[4], b[4]) - Math.max(a[2], b[2]); const far = a[6] && b[6] && Math.hypot((a[1] + a[3] - b[1] - b[3]) / 2, (a[2] + a[4] - b[2] - b[4]) / 2) > (a[3] - a[1] + b[3] - b[1]) / 2 - 3; t.check(far || !(x > 3 && y > 3), `${a[0]} and ${b[0]} are on top of each other (${Math.round(x)} × ${Math.round(y)} px)`); }
-    if (!T.stick) return;
-    const [sx, sy] = await t.mid(T.stick), R = (on.find(b => b[0] === T.stick)[3] - on.find(b => b[0] === T.stick)[1]) / 2, go = T.go || [0, -1];
+    const main = T.stick || T.hold; if (!main) return pageStays(t, W, [W[0] / 2, W[1] * 0.7]);
+    const [sx, sy] = await t.mid(main), zone = on.find(b => b[0] === main), R = T.hold ? 0 : T.float ? 45 : (zone[3] - zone[1]) / 2, go = T.go || [0, -1];
+    const down = async p => { if (T.float) { await t.finger('touchStart', [[sx, sy]]); await t.run(17); await t.finger('touchMove', [p]); } else await t.finger('touchStart', [p]); };
     // a thumb that lands beside the stick, and one that slides far off it
-    await t.finger('touchStart', [[sx + go[0] * (R + 14), sy + go[1] * (R + 14)]]); await t.run(34); await moves(t, s, 'a thumb that lands 14 px outside the stick'); await t.finger('touchEnd'); await still(t, s, 'after lifting it');
-    await t.finger('touchStart', [[sx, sy]]); for (const k of [0.5, 1, 2, 2.6]) { await t.finger('touchMove', [[Math.max(4, sx + go[0] * R * k), Math.max(4, sy + go[1] * R * k)]]); await t.run(34); } await t.run(500); await moves(t, s, 'the thumb slid far off the stick'); await t.finger('touchEnd'); await still(t, s, 'after lifting it');
+    if (T.float) for (const [fx, fy] of [[0.3, 0.3], [0.7, 0.7], [0.4, 0.8]]) {
+      const p = [Math.max(I.left + 20, zone[1] + (zone[3] - zone[1]) * fx), Math.min(W[1] - I.bottom - 20, zone[2] + (zone[4] - zone[2]) * fy)];
+      await t.finger('touchStart', [p]); await t.run(34); await t.finger('touchMove', [[p[0] + go[0] * R, p[1] + go[1] * R]]); await moves(t, s, `a thumb that lands ${fx * 100}% across and ${fy * 100}% down the stick's side`); await t.finger('touchEnd'); await still(t, s, 'after lifting it'); await home(t, s);
+    } else if (T.stick) { await t.finger('touchStart', [[sx + go[0] * (R + 14), sy + go[1] * (R + 14)]]); await t.run(34); await moves(t, s, 'a thumb that lands 14 px outside the stick'); await t.finger('touchEnd'); await still(t, s, 'after lifting it'); }
+    if (T.hold) { await down([sx, sy]); await moves(t, s, `holding ${T.hold}`); await t.finger('touchEnd'); await still(t, s, 'after lifting it'); }
+    else { await t.finger('touchStart', [[sx, sy]]); for (const k of [0.5, 1, 2, 2.6]) { await t.finger('touchMove', [[Math.max(4, sx + go[0] * R * k), Math.max(4, sy + go[1] * R * k)]]); await t.run(34); } await t.run(500); await moves(t, s, 'the thumb slid far off the stick'); await t.finger('touchEnd'); await still(t, s, 'after lifting it'); }
     // several fingers: move, turn, press. Lifting one leaves the others
     const st = [sx + go[0] * R * 0.9, sy + go[1] * R * 0.9];
     if (T.look) {
       const [lx, ly] = T.lookAt ? await t.eval(T.lookAt) : [W[0] * 0.62, W[1] * 0.3], v = await t.eval(s.view);
-      await t.finger('touchStart', [st]); await t.run(50); await t.finger('touchStart', [st, [lx, ly]]); for (let i = 1; i <= 6; i++) { await t.finger('touchMove', [st, [lx + i * 9, ly]]); await t.run(34); }
+      await down(st); await t.run(50); await t.finger('touchStart', [st, [lx, ly]]); for (let i = 1; i <= 6; i++) { await t.finger('touchMove', [st, [lx + i * 9, ly]]); await t.run(34); }
       t.check(Math.abs(await t.eval(s.view) - v) > 0.05, 'turning the view does not work while the other thumb moves'); await moves(t, s, 'moving while the other thumb turns');
       await lift(t, 1, [lx + 54, ly]); await t.run(350); await moves(t, s, 'moving after the other thumb is lifted'); await t.finger('touchEnd'); await still(t, s, 'after lifting both');
     }
     for (const [n, a] of Object.entries(s.acts || {}).filter(([, a]) => a.touch).slice(0, 2)) {
-      await home(t, s); if (a.reset) await t.eval(a.reset); const b = await t.mid(a.touch); await t.finger('touchStart', [st]); await t.run(a.rest || 300); const w = JSON.stringify(await t.eval(a.seen)); await t.finger('touchStart', [st, b]); await t.run(120);
+      await home(t, s); if (a.reset) await t.eval(a.reset); const b = await t.mid(a.touch); await down(st); await t.run(a.rest || 300); const w = JSON.stringify(await t.eval(a.seen)); await t.finger('touchStart', [st, b]); await t.run(120);
       t.check(JSON.stringify(await t.eval(a.seen)) !== w, `${n} does nothing while the other thumb moves`); await moves(t, s, `moving while pressing ${n}`); await lift(t, 1, b); await t.run(350); await moves(t, s, `moving after letting go of ${n}`); await t.finger('touchEnd'); await t.run(500);
     }
     // the page itself stays where it is
-    await t.run(300); const p0 = [sx, Math.min(W[1] - 40, sy)]; for (let i = 0; i < 2; i++) { await t.finger('touchStart', [p0]); await t.run(30); await t.finger('touchEnd'); await t.run(60); }
-    const [mx, my] = [W[0] / 2, W[1] / 2]; await t.finger('touchStart', [[mx - 30, my], [mx + 30, my]]); for (let i = 1; i < 6; i++) { await t.finger('touchMove', [[mx - 30 - i * 12, my], [mx + 30 + i * 12, my]]); await t.run(30); } await t.finger('touchEnd'); await t.run(100);
-    const z = await t.eval(() => [visualViewport.scale, scrollX, scrollY, Math.round(visualViewport.offsetTop)]); t.same(z, [1, 0, 0, 0], 'the page zoomed or scrolled (scale, across, down)');
+    await pageStays(t, W, [sx, sy]);
   } },
   { kind: 'touch', name: 'tap to action', sizes: ['phone'], needs: s => s.touch, run: async (t, s) => {
     await s.begin(t); const T = s.touch;
-    if (T.stick) { const [x, y] = await t.mid(T.stick), go = T.go || [0, -1]; await quick(t, 'moving', 'stick', { seen: s.moving, frames: s.keys && s.keys.frames }, () => t.finger('touchStart', [[x + go[0] * 40, y + go[1] * 40]]), () => t.finger('touchEnd')); }
+    if (T.stick) { const [x, y] = await t.mid(T.stick), go = T.go || [0, -1]; await quick(t, 'moving', 'stick', { seen: s.moving, frames: s.keys && s.keys.frames }, async () => { if (T.float) await t.finger('touchStart', [[x, y]]); await t.finger(T.float ? 'touchMove' : 'touchStart', [[x + go[0] * 40, y + go[1] * 40]]); }, () => t.finger('touchEnd')); }
+    if (T.hold) { const p = await t.mid(T.hold); await quick(t, 'moving', 'touch', { seen: s.moving, frames: s.keys && s.keys.frames }, () => t.finger('touchStart', [p]), () => t.finger('touchEnd')); }
     for (const [n, a] of Object.entries(s.acts || {})) if (a.touch) { const p = await t.mid(a.touch); await quick(t, n, 'touch', a, () => t.finger('touchStart', [p]), () => t.finger('touchEnd')); }
   } }
 ];
