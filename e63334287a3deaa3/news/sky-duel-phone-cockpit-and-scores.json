@@ -1,0 +1,19 @@
+{
+  "kind": "fix",
+  "title": "Sky Duel: a clearer cockpit and scores on phones",
+  "tags": [
+    "Sky Duel"
+  ],
+  "items": [
+    "Upright cockpit view keeps your hull, boost and guns in sight",
+    "Sideways, the scores, status box and Fly again button are no longer hidden or covered",
+    "Tap Missile too early and the game tells you why it won't launch"
+  ],
+  "es": {
+    "Sky Duel: a clearer cockpit and scores on phones": "Sky Duel: cabina y puntos más claros en el teléfono",
+    "Sky Duel": "Sky Duel",
+    "Upright cockpit view keeps your hull, boost and guns in sight": "Con el teléfono vertical, la vista de cabina ya muestra tu casco, turbo y armas",
+    "Sideways, the scores, status box and Fly again button are no longer hidden or covered": "Con el teléfono de lado, los puntos, el estado del avión y el botón Volar de nuevo ya no quedan tapados",
+    "Tap Missile too early and the game tells you why it won't launch": "Toca Misil antes de tiempo y el juego te dice por qué no sale"
+  }
+}
