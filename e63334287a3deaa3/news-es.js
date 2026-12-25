@@ -7,6 +7,15 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Chromaflage: play with a controller": "Chromaflage: juega con un control",
+    "Chromaflage": "Chromaflage",
+    "Paint with a controller: move the dot with the left stick, hold the right trigger to paint and take colours with the left one": "Pinta con un control: mueve el punto con la palanca izquierda, mantén el gatillo derecho para pintar y toma colores con el izquierdo",
+    "On phones, slide the thumb that holds Tag to aim while you fire": "En el móvil, desliza el pulgar que mantiene Atrapar para apuntar mientras disparas",
+    "Fixed: on phones, pressing Done with a finger still on your body could leave the brush dead": "Arreglado: en el móvil, tocar Listo con un dedo todavía sobre tu cuerpo podía dejar el pincel sin funcionar",
+    "Fixed: paint could stay unseen by other players after you zoomed with two fingers": "Arreglado: otros jugadores podían no ver tu pintura después de acercar con dos dedos",
+    "Plug in an Xbox, PlayStation or Nintendo controller and play, menus included": "Conecta un control de Xbox, PlayStation o Nintendo y juega, también en los menús",
+    "On phones, a thumb that lands just beside the stick still moves you": "En el móvil, un pulgar que cae justo al lado de la palanca también te mueve",
+    "Keys no longer stick after a Cmd shortcut on a Mac": "Las teclas ya no se quedan pulsadas después de un atajo con Cmd en un Mac",
     "Bed Battles: pause stops the match clock": "Bed Battles: la pausa detiene el reloj de la partida",
     "Bed Battles": "Bed Battles",
     "Bed Battles against bots: the match clock now waits while the game is paused, so you come back to the time you left and your bed is still there. Online matches still go on without you.": "Bed Battles contra bots: el reloj de la partida ahora espera mientras el juego está en pausa, así que vuelves al tiempo que dejaste y tu cama sigue ahí. Las partidas en línea siguen sin ti.",

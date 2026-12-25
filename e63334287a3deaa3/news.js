@@ -117,6 +117,15 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.227', title: 'Chromaflage: play with a controller', kind: 'feature',
+     tags: ['Chromaflage'], items: [
+      'Paint with a controller: move the dot with the left stick, hold the right trigger to paint and take colours with the left one',
+      'On phones, slide the thumb that holds Tag to aim while you fire',
+      'Fixed: on phones, pressing Done with a finger still on your body could leave the brush dead',
+      'Fixed: paint could stay unseen by other players after you zoomed with two fingers',
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
     {date: '2026-12-24', version: '2.226.3', title: 'Bed Battles: pause stops the match clock', kind: 'fix',
      tags: ['Bed Battles'], items: [
       'Bed Battles against bots: the match clock now waits while the game is paused, so you come back to the time you left and your bed is still there. Online matches still go on without you.']},
