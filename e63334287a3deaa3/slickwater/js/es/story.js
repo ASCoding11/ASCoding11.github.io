@@ -260,7 +260,7 @@
     'Find him': 'Encuéntralo',
     'Forty tins. His wore a seat belt.': 'Cuarenta latas. La suya llevaba cinturón.',
     'Lose Bastion': 'Piérdele a Bastion',
-    'Listen': 'Escucha', 'Take Mara to Grand Central': 'Lleva a Mara a Grand Central', 'She has something to say, and not in a car': 'Tiene algo que decir, y no en un auto',
+    'Listen': 'Escucha', 'Nobody is after you. Just drive.': 'Nadie te persigue. Solo maneja.', 'Take Mara to Grand Central': 'Lleva a Mara a Grand Central', 'She has something to say, and not in a car': 'Tiene algo que decir, y no en un auto',
     'Go to your corner': 'Ve a tu esquina', 'Across from hers. Nose to the wall': 'Enfrente de la de ella. Nariz a la pared', 'Talk to the wall': 'Háblale a la pared', 'Go up to 42nd Street': 'Sube a la calle 42', 'Go down to the whispering arch': 'Baja al arco de los susurros', 'The whispering arch, under Grand Central': 'El arco de los susurros, bajo Grand Central',
     'Recycling: nobody hurt': 'Reciclaje: nadie lastimado',
     'One go: the first tin was him': 'A la primera: la primera lata era él',

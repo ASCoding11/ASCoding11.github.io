@@ -100,8 +100,11 @@
     function add(m, x, y, z, yaw, s, sy, tint, slot, way) { if (y < 1 && SOLID[m] && m.indexOf('sigpost') !== 0 && m !== 'lamp' && m !== 'crook' && m.indexOf('scroll') !== 0 && lane(x, z)) return -1; if (bare(x, z)) return -1; if (RP.Highway) m = RP.Highway.swap(m, x, z); if (y < 1 && RP.Bikeway && m.indexOf('sigpost') !== 0 && RP.Bikeway.on(x, z, 0.1)) return -1; return S.add(m, x, y, z, yaw, s, sy, tint, slot, way); }
     function bare(x, z) { for (var i = 0; i < no.length; i++) if (Math.abs(no[i][0] - x) < no[i][2] && Math.abs(no[i][1] - z) < no[i][2]) return true; return false; }
     // the junctions first: their posts carry the lamps that would stand next to them
-    var near = RP.Roads.N.length ? junctions(t) : [], posts = [];
+    var near = [], posts = [];
+    return C.parts([function () {   // (in parts, a frame each: js/city/city.js)
+    near = RP.Roads.N.length ? junctions(t) : [];
     near.forEach(function (n) { posts = posts.concat(corner(n, add)); });
+    }, function () {
     each(2, function (x, y, z, yaw, v) {
       if (bare(x, z)) return;   // (no lamp, no light)
       var dk = RP.Roads.deck(x, z, 13); if (dk != null && dk > 2.5) { t.stLamps.push(x, dk - 1.2, z, v > 0.5 ? 3 : 0); return; }   // (under a raised road the light hangs from it: a post would come up through its lanes, as it did on the FDR Drive at 23rd Street)
@@ -109,12 +112,14 @@
       for (var i = 0; i < posts.length; i++) { var p = posts[i], d = Math.hypot(p.x - x, p.z - z); if (d < 7) { if (p.big && !p.lamp) { p.lamp = true; add('lampTop', p.x, 0.15, p.z, yaw); t.stLamps.push(p.x + Math.sin(yaw) * 2.28, 9.2, p.z + Math.cos(yaw) * 2.28, v > 0.5 ? 3 : 0); } if (d < 4.5 || p.big) return; } }
       var at = B.beside(x, z); if (!at) { t.stLamps.push(x, 9.2, z, v > 0.5 ? 3 : 0); return; } x = at[0]; z = at[1]; var old = !v && B.old(x, z) || IRONS.some(function (r) { return x > r[0] && z > r[1] && x < r[2] && z < r[3]; }); add(old ? 'crook' : 'lamp', x, y, z, yaw); t.stLamps.push(x + Math.sin(yaw) * (old ? 1.05 : 2.28), old ? 6.55 : 9.2, z + Math.cos(yaw) * (old ? 1.05 : 2.28), old ? 1 : v > 0.5 ? 3 : 0); busy.push([x, z]);
     });
+    }, function () {
     each(1, function (x, y, z, yaw) { for (var A = T[1], n = 0; n < A.length && (A[n] !== x || A[n + 2] !== z); n += 6) if (Math.hypot(A[n] - x, A[n + 2] - z) < 6) return; add('hydrant', x, y, z, yaw); if (hh(x, z, 3) < 0.45) { var s = Math.sin(yaw), c = Math.cos(yaw); [-0.75, 0.75].forEach(function (o) { add('guardpipe', x + c * o + s * 0.1, y, z - s * o + c * 0.1, 0); }); } });
     each(4, function (x, y, z, yaw) { add('basket', x, y, z, yaw + hh(x, z, 1) * 6, 1, 1, P.tint.apply(null, hh(x, z, 2) < 0.7 ? [1, 1, 1] : [0.8, 0.85, 0.9])); });
     each(5, function (x, y, z, yaw) { add('newsstand', x, y, z, yaw, 1, 1, null, Math.floor(hh(x, z, 1) * 8)); });
     each(6, function (x, y, z, yaw) { add('shelter', x, y, z, yaw, 1, 1, null, Math.floor(hh(x, z, 1) * 8)); });
     RP.Subway.put(t, add, word);
     each(8, function (x, y, z, yaw) { add('mailbox', x, y, z, yaw); });
+    }, function () {
     each(9, function (x, y, z, yaw, v) { if (!house(x, z)) return; add('bags' + v % 3, x, y, z, yaw, 0.92 + hh(x, z, 1) * 0.2); });
     each(10, function (x, y, z, yaw, v) { add('news' + v % 3, x, y, z, yaw); });
     each(11, function (x, y, z, yaw) { add('meter', x, y, z, yaw); });
@@ -123,14 +128,21 @@
     each(14, function (x, y, z, yaw, v) { v %= 3; add('planter' + v, x, y, z, yaw); var c = Math.cos(yaw), s = Math.sin(yaw), f = ['bedPink', 'bedWhite', 'bedYellow', 'bedRed'][Math.floor(hh(x, z, 2) * 4)]; if (v === 1) { add('box', x - c * 0.27, y + 0.5, z + s * 0.27, 0, 0.62); add('box', x + c * 0.27, y + 0.5, z - s * 0.27, 1, 0.62); } else { add(hh(x, z, 3) < 0.4 ? 'box' : 'bush', x, y + 0.5, z, yaw, 0.55); add(f, x, y + 0.5, z, yaw, 0.72); } });
     each(15, function (x, y, z, yaw) { add('link', x, y, z, yaw, 1, 1, null, Math.floor(hh(x, z, 1) * 8)); });
     each(16, function (x, y, z, yaw, v) { add('signpole' + v % 3, x, y, z, yaw); });
+    }, function () {
     each(17, function (x, y, z, yaw, v) { add('tank', x, y, z, yaw, 0.88 + v / 255 * 0.3, null, P.tint(0.8 + hh(x, z, 1) * 0.5, 0.8 + hh(x, z, 1) * 0.42, 0.8 + hh(x, z, 1) * 0.36)); });
     each(18, function (x, y, z, yaw, v1, v2) { var w = Math.max(v1, v2, 8) / 10; if (w > 1.4 && hh(x, z, 1) < 0.35 && roofed(x, y, z, 2.6)) add('hvac', x, y, z, yaw, Math.min(1.3, w / 2)); else add('cool', x, y, z, yaw, w, Math.min(w, 2.6)); });
     each(19, function (x, y, z, yaw) { add(hh(x, z, 1) < 0.5 ? 'vent' : 'pipe', x, y, z, yaw, 0.8 + hh(x, z, 2) * 0.6); });
     each(21, function (x, y, z, yaw) { add('stack', x, y, z, yaw, 0.85 + hh(x, z, 2) * 0.3); });
     each(22, function (x, y, z, yaw) { add('dish', x, y, z, yaw); });
-    extras(t, near, add, R); t.gr = []; plazas(t, add); if (RP.Dining) RP.Dining.put(t, add); near.forEach(function (n) { docks(n, t, S, add); }); CANAL.forEach(function (q) { if (q[1] >= t.x0 && q[1] < t.x0 + 256 && q[2] >= t.z0 && q[2] < t.z0 + 256) add(q[0], q[1], q[4] ? 0.65 : 0.15, q[2], q[3], q[4]); }); if (RP.Paint && RP.Paint.posts) RP.Paint.posts(t, function (x, z) { add('flex', x, 0, z, 0); }); boxes(t, near, S, add);
+    }, function () {
+    extras(t, near, add, R); t.gr = [];
+    }, function () {
+    plazas(t, add); if (RP.Dining) RP.Dining.put(t, add); near.forEach(function (n) { docks(n, t, S, add); }); CANAL.forEach(function (q) { if (q[1] >= t.x0 && q[1] < t.x0 + 256 && q[2] >= t.z0 && q[2] < t.z0 + 256) add(q[0], q[1], q[4] ? 0.65 : 0.15, q[2], q[3], q[4]); }); if (RP.Paint && RP.Paint.posts) RP.Paint.posts(t, function (x, z) { add('flex', x, 0, z, 0); }); boxes(t, near, S, add);
+    }, function () {
     B.more.forEach(function (f) { f(t, S); });
+    }, function () {
     P.put('prop ' + t.k, S); RP.Carts.dress(S); if (t.near) solids(t, S, P.sets['tree ' + t.k]); t.stLamps = new Float32Array(RP.Overpass ? RP.Overpass.lamps(t.stLamps) : t.stLamps); nameAt = 0;
+    }]);
   }
   function bike(S, x, y, z, yaw, c, lean) { return S.add('bike', x, y, z, yaw, 1, 1, P.tint(c[0], c[1], c[2]), 2000 + lean, yaw); }
   B.lamps = function (t) { return t.stLamps; };

@@ -85,7 +85,7 @@
   };
   K.ready = function (x, z) { for (var i = -1; i <= 1; i++) for (var j = -1; j <= 1; j++) { var X = x + i * 60, Z = z + j * 60, t = C.at(X, Z); if (C.listed(X, Z) && !(t && t.near)) return false; } return true; };
   K.frame = function (ms) {
-    for (var k in C.tiles) { var t = C.tiles[k]; if (!t.boxes) { if (t.d < NEAR) add(t); } else if (t.d > FAR) del(t); }
+    for (var k in C.tiles) { var t = C.tiles[k]; if (!t.boxes) { if (t.d < NEAR && t.told !== false) add(t); } else if (t.d > FAR) del(t); }
     if (jobs.length) { if (jobs.length > 1) jobs.sort(function (a, b) { return (b.i > 0) - (a.i > 0) || a.t.d - b.t.d; }); work(ms || 1.5); }
     var f = RP.G.focus; if (f && C.at(f.x, f.z) && Math.abs(f.vx || 0) + Math.abs(f.vz || 0) < 16) W.navFocus(f.x, f.z, f.y || 0);
   };

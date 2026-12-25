@@ -54,7 +54,7 @@ New York today, summer. **Mara Quill** and **Jonah Vale** are half-siblings who 
 | Call | What it gives |
 |---|---|
 | `RP.City.at(x, z)` | the tile there, or null if it isn't in yet |
-| `RP.City.on('tile', fn)`, `on('drop', fn)` | told when a tile comes in or goes: `t` has `x0, z0` (its corner), `props`, `txt`, `h`, buildings `bI` (8 bytes each), `bH`, `nb` |
+| `RP.City.on('tile', fn)`, `on('drop', fn)` | told when a tile comes in or goes, far off one listener a frame (`t.told` when all have had it; give back a function to go on in the next frame): `t` has `x0, z0` (its corner), `props`, `txt`, `h`, buildings `bI` (8 bytes each), `bH`, `nb` |
 | `RP.City.on('near', fn)`, `on('far', fn)` | a tile is within 230 m and its walls are in, or no longer: the moment to add and drop the boxes of your own solid things |
 | `RP.City.height(x, z)` | the roof's height there (0 on open ground) · `RP.City.building(x, z)` the one that stands there: `{ k, t, b, style, top }` |
 | `RP.City.floor(x, z)` | the height of the ground people walk on |

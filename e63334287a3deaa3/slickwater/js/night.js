@@ -136,9 +136,10 @@
   N.color = function (seed, wide, o) {   // white LEDs since 2017, the avenues' a little colder; every lamp a little its own
     var a = (seed * 7.31) % 1; if (wide) { o[0] = 1.0; o[1] = 0.89 + 0.05 * a; o[2] = 0.74 + 0.14 * a; } else { o[0] = 1.0; o[1] = 0.82 + 0.07 * a; o[2] = 0.58 + 0.14 * a; } return o;
   };
+  var NONE = { lamps: [], shops: [] };   // (of a tile whose lamps aren't put up yet: js/city/city.js)
   // a tile's lamps and shops, once: [x, z, dx, dz, reach, h, radius, y, r, g, b, seed] · shops (RP.Shopfront.lights): [x0, z0, x1, z1, opens, closes, how white, how strong]
   function of(t) {
-    if (t.night) return t.night; var q4 = t.stLamps, a = (!q4 && t.props && t.props[2]) || [], l = [], s = [], i, c = [0, 0, 0], hw = Math.fround;
+    if (t.night) return t.night; if (t.told === false) return NONE; var q4 = t.stLamps, a = (!q4 && t.props && t.props[2]) || [], l = [], s = [], i, c = [0, 0, 0], hw = Math.fround;
     for (i = 0; i < a.length; i += 6) { var w = a[i + 4] > 0.5 ? 1 : 0, h = N.HEAD[w], sd = Math.abs(Math.sin(a[i] * 12.9898 + a[i + 2] * 78.233) * 43758.5453) % 1, yw = a[i + 3], I = (w ? 1.25 : 1.0) * (0.85 + 0.3 * ((sd * 13.7) % 1)); N.color(sd, w, c); if (sd > 0.985) I = 0; l.push(a[i], a[i + 2], Math.sin(yw), Math.cos(yw), h.reach, h.h, w ? 27 : 22, a[i + 1], c[0] * I, c[1] * I, c[2] * I, sd); }
     // the lamps that stand there (RP.Props.lamps): x, y, z of the light, and 0 side street, 1 crook, 2 park, 3 avenue. A lamp faces the road beside it
     if (q4) for (i = 0; i < q4.length; i += 4) {

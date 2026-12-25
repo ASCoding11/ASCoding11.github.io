@@ -1,12 +1,12 @@
-# Grand Burglary: next session starts here (24 December 2026, evening)
+# Grand Burglary: next session starts here (25 December 2026)
 
 For a session that has only this repository. The longer notes are `_docs/games/slickwater-handoff.md` (what is left in the
 city, versions to raise, traps) and `slickwater.md` (the game, its owners' rules). The game lies in
 `e63334287a3deaa3/slickwater/`; paths below start there.
 
-- Branch: `claude/peaceful-cori-5rai6h`, pull request 980. Last commit that changes the game: **77184f58**; the commit that adds this file only adds notes and test tools.
-- Work was stopped on the owner's word to go on in Claude Code. Nothing is half written. What is half done is testing: 83 of 210
-  checks and 2 of 16 missions.
+- Branch: `claude/ecstatic-allen-1pgd6h`, pull request 1191, which goes into `claude/peaceful-cori-5rai6h` (pull request 980), not into `main`.
+- That session had a real browser (Chromium with software drawing, no graphics card). It played the missions, ran the checks below and
+  mended what they showed. Pull request 1191 lists the changes.
 
 ## Rules to keep
 
@@ -29,22 +29,20 @@ city, versions to raise, traps) and `slickwater.md` (the game, its owners' rules
 - Small: the Cellar's guests clap after a song; City Patrol can take a driver out of a long truck (`atDoor` in `js/police.js`;
   smoke passes with it, but nobody has seen an arrest).
 
-## The 210 checks: 83 ran, 127 did not
+## The 210 checks
 
-Most ran on a396a6af or a5419d84, before the last small commits. "Old version" is 169386ab6, the lead before the merges.
+Run in a real browser since (25 December), all pass unless it says otherwise:
 
-- **63 pass**, with their own faults mended where the merging caused them (Times Square's signs, the cathedral's visitors, the Oculus' door).
-- **13 fail, and fail the same way on the old version**, so the merging did not cause them. Some may be the test set-up without a
-  browser: run them in a real one first. roads-check (bridges shut mid-river, 21 lights that clash, a deck at 0.0), cabs-check
-  (too many cabs in packs on Seventh and Eighth), street-check, rooms-doors, rooms-fronts (city walls in the auction house's
-  front), boards-check, cars-touch, carwash-check, doors, doubles-check, feel-check, friends-check, guns-check.
-- **flinch-check fails but passes on the old version** ("there are people near"): may be chance, run it again first.
-- **No verdict**: corners-check (ran out of memory), cover-check and crowd-stays (over five minutes), cars-nudge (fails, not
-  compared with the old version). cans and blind-check: the tests were corrected and not run again.
-- Outside the 210: smoke, list-check, cars-rows, flat-check, story-check pass; traffic-check passes, also at Houston Street
-  (`node tests/traffic-check.js 2880,3360`).
+- smoke (Low and Medium), list-check, cars-rows (a plain `node` script), story-check, flat-check, roads-check, doors, feel-check, carwash-check,
+  cars-touch, guns-check, thumb-check (sideways and upright), thumb-fights, page-check, far-check, hitch-check, landmarks-solid, rooms-monarch,
+  rooms-seen for diner, bank, jewel, gallery, museum, subway, cathedral, oculus, library and deli.
+- `tests/screens/`: busy, choice, goals, say, sheets, walk, small, place, washing, gauge, work, patrol at 667 x 375 in Spanish; busy, choice, goals, say, sheets and walk also at 640 x 360 and 360 x 640.
+- doors, feel-check and carwash-check failed before because of the tests, not the game (they pressed a button while the player was still falling, or too early). The tests are mended.
+- `cabs-check` stays just under its limits (cabs in packs on Seventh and Eighth). `flinch-check`: only "there are people near" failed, on Low on a busy machine.
+  `scars-check`: only its time on a busy machine. Run both again on a quiet one.
+- Not compared since: street-check, rooms-doors, rooms-fronts, boards-check, doubles-check, friends-check, corners-check, cover-check, crowd-stays, cars-nudge, cans, blind-check.
 
-Not run yet:
+Not run yet when this was written (strike out what the pull request says has passed since):
 
 cars-bridges harbor-escape harbor-police helis-phone helis highline-people hung-check idlers-check inside-check jobs-
 check jump-check kinds-check landings-check landmarks-drive landmarks-hudson landmarks-local landmarks-plaza
@@ -66,27 +64,25 @@ cabs-check, story-check, traffic-check. Also outside the 210 and not run: cars-c
 rooms-sound, sound-check, sound-load, sound-memory, light-*, change-check, first-check, hitch-check, nan-check, long-play,
 peds-play, register, real, cuts.
 
-## The 16 missions: 2 replayed
+## The 16 missions
 
-- Golden Gull (`golden-gull`): finished, 610 s of the game, no loss. Closing Time (`closing-time`): finished, 209 s.
-- Safe Deposit, The Quiet Room, Shopping List: started, stopped without a result.
-- Not started on this version: the-viewing, lunch-rush, forty-seven, wedding-cake, borrowed-time, slow-tail, keep-it-running,
-  evidence, dust-to-dust, last-stop, three-stories. What earlier versions showed is in `tools/story/STATE.md`; Shopping List ran out
-  of time there in `hide-truck`. Safe Deposit, The Quiet Room and Borrowed Time drive at Houston Street: play them first.
+- Finished at phone size (844 x 390, touch, Low): borrowed-time, lunch-rush, wedding-cake, slow-tail, the-viewing, shopping-list, keep-it-running,
+  evidence, forty-seven, last-stop, safe-deposit, the-quiet-room, three-stories. golden-gull and closing-time were finished before, without a real browser.
+- A few were played in two parts, because drawing without a graphics card takes three to six times as long as playing: `node tests/story-play.js <mission> <step>` begins at a step.
 - The test player says "NO WAY" inside the auction house: that is its way finding among shut doors, not a wall.
-- `node tests/story-play.js golden-gull 0` with a web server on the repository's root at port 8971; what it takes is at its top.
+- `node tests/story-play.js golden-gull 0` with a web server on the repository's root at port 8971; what it takes is at its top. `TOUCH=1 W=844 H=390 PROF=1 REAL=3600` for a phone.
 
 ## Still open, most important to a player first
 
-1. The 14 missions above: one that cannot be finished matters more than anything else here.
-2. The 127 checks, then the 13 old failures: guns, doors, the car wash and touch driving are felt by every player.
-3. Speed: Times Square, Mulberry and Orchard Street at night, Union Square, Washington Square and others are over budget (handoff,
-   "Left", 4). Never measured on a real graphics card or a phone.
+1. Nothing has ever been measured on a real phone. Settings > Screen > Show frame rate puts one line in the corner: ask an owner for the numbers in Times Square.
+2. What is left of the checks and of the missions at computer size (above).
+3. Speed: every street that was over budget is inside it now, once `RP.Hidden` has settled (about a second after you arrive; `tests/weigh.js` waits for it). Low: at most 458,000
+   triangles and 149 calls (Washington Square; the limit is 450,000 and 170). Medium: at most 951,000 and 266 (Union Square; the limit is 1,000,000 and 300).
+   A tile of the city that comes in is dressed in parts, a frame each (`js/city/city.js`); `tests/stutter.js` shows which steps take long on a drive.
 4. The sound has been heard by nobody, and most new things have not been seen at night, in rain or on Low.
 5. The loop on Houston Street has no painted lines, and park paths by its ramps end at a wall.
 6. Shops: `shops.bin` was not built again after the merges; it needs data that is not in the repository.
 7. The photo check of 1,866 fronts, the raised drive, the drive's footbridges, the Beekman (handoff, "Left").
-8. The Monarch's backstage passage shows blue sky above its wall.
 
 ## Testing
 

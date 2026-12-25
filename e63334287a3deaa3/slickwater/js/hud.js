@@ -135,7 +135,7 @@
   function prefs() { var S = RP.settings, b = document.body; b.setAttribute('data-hud', S.hud || 'full'); b.setAttribute('data-sub', S.subSize || 'm'); b.classList.toggle('bare', S.subBack === false); H._way = H._spd = null; if (H.el.objective) H._rects = null; }
   // the canvases' own pixels, and the corners the goal's marker steps round
   function fit(cv) { var w = parseFloat(getComputedStyle(cv).width) || 160, h = parseFloat(getComputedStyle(cv).height) || 120, k = (RP.uiScale || 1) * Math.min(2, window.devicePixelRatio || 1); w = Math.round(w * k); h = Math.round(h * k); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } return k; }
-  function measure() { H._rects = null; snug(); H.mmK = fit(H.el.minimap); H.spK = fit(H.el.speed); H._spd = null; patch.s = 0; }
+  function measure() { H._rects = null; snug(); H.mmK = fit(H.el.minimap); H.spK = fit(H.el.speed); H._spd = null; patch.s = 0; next = null; }
   // a mission starts (or starts again): nothing of the last one stays on screen
   H.reset = function () { H.countT = 0; if (H.el.count) H.el.count.classList.remove('on');
     var e = H.el;
@@ -564,11 +564,20 @@
   // The city round you is painted north up on a sheet larger than the dial (js/map.js: RP.Plan) and only painted again when you come near
   // its edge or drive so fast that the view widens; each picture turns the sheet under the dial.
   var patch = { cv: document.createElement('canvas'), x: 0, z: 0, s: 0, half: 0, stamp: -1, t: 0 };
+  // (a new sheet is 20 to 60 ms of drawing: it is begun before it is needed and drawn on a second canvas in eight strips, one a frame. Only when there is no time for that, after a jump, all at once)
   function sheet(at, s, half, dt) {
-    var q = patch, N = RP.touch ? 512 : 896, far = Math.max(Math.abs(at.x - q.x), Math.abs(at.z - q.z)); q.t += dt;
-    if (q.s && far + half * 1.05 < q.half && s / q.s < 1.12 && s / q.s > 0.6 && (q.stamp === RP.Plan.stamp || q.t < 0.7)) return q; q.t = 0;
-    if (q.cv.width !== N) q.cv.width = q.cv.height = N; q.s = Math.min(s, N / 2 / (half * 1.3)); q.half = N / 2 / q.s; q.x = at.x; q.z = at.z; q.stamp = RP.Plan.stamp; var c = q.cv.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = RP.Plan.INK[0]; c.fillRect(0, 0, N, N); c.setTransform(q.s, 0, 0, q.s, N / 2 - q.x * q.s, N / 2 - q.z * q.s);
-    RP.Plan.draw(c, q.x - q.half, q.z - q.half, q.x + q.half, q.z + q.half, q.s); return q;
+    var q = patch, far = Math.max(Math.abs(at.x - q.x), Math.abs(at.z - q.z)), old = q.stamp !== RP.Plan.stamp; q.t += dt;
+    var must = !(q.s && far + half * 1.02 < q.half && s / q.s < 1.2 && s / q.s > 0.55);
+    if (!must && !next && !(far + half * 1.02 < q.half * 0.95 && s / q.s < 1.12 && s / q.s > 0.6) || !must && !next && old && q.t > 0.7) next = lay(blank, at, s, half);
+    if (must) { if (!next || !(Math.max(Math.abs(at.x - next.x), Math.abs(at.z - next.z)) + half * 1.02 < next.half && s / next.s < 1.2)) next = lay(blank, at, s, half); while (next.row < 8) strip(next); }
+    else if (next && next.row < 8) strip(next);
+    if (next && next.row > 7) { blank = patch; patch = next; next = null; patch.t = 0; } return patch;
+  }
+  var blank = { cv: document.createElement('canvas'), x: 0, z: 0, s: 0, half: 0, stamp: -1, t: 0 }, next = null;
+  function lay(q, at, s, half) { var N = RP.touch ? 512 : 896; if (q.cv.width !== N) q.cv.width = q.cv.height = N; q.s = Math.min(s, N / 2 / (half * 1.3)); q.half = N / 2 / q.s; q.x = at.x; q.z = at.z; q.stamp = RP.Plan.stamp; q.row = 0; return q; }
+  function strip(q) {
+    var N = q.cv.width, h = N / 8, c = q.cv.getContext('2d'), z = q.z - q.half + q.row * h / q.s; c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.beginPath(); c.rect(0, q.row * h, N, h); c.clip(); c.fillStyle = RP.Plan.INK[0]; c.fillRect(0, q.row * h, N, h);
+    c.setTransform(q.s, 0, 0, q.s, N / 2 - q.x * q.s, N / 2 - q.z * q.s); RP.Plan.draw(c, q.x - q.half, z - 2 / q.s, q.x + q.half, z + (h + 2) / q.s, q.s); c.restore(); q.row++;
   }
   // ticks of the ring between two angles: n of them, the first k in one colour, up to l in the second, the rest in the third
   function ticks(c, C, r0, r1, a0, a1, n, k, l, w, A, B, D) {

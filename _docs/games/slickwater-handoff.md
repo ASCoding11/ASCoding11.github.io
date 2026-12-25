@@ -43,10 +43,9 @@ the loop itself, and the park paths by the ramps end at the wall.
    parts' corrections, then `tools/city/fixes.py`, `node tools/city/over.js`, `tools/landmarks/near.js`,
    `tools/city/seenbin.py`, and raise `LOOKS` in `js/city/city.js`. What was judged
    so far is in `tools/photos/checked.txt` on the branches of East Side (271 houses), Villages (144) and Midtown East (127).
-4. Speed. Over budget on Medium (900,000 triangles, 300 calls): Times Square, Mulberry and Orchard Street at 20:00, Union Square,
-   Tenth Avenue's seats, Washington Square, City Hall Park, Grand Central. On Low: about (1330,4600), Orchard, Mott at Canal.
-   Ideas: skip empty roof meshes, one mesh for all near walls and one for all near roofs (about 46 calls), leave out bridges that
-   houses hide, make `js/city/beyond.js` lighter, find Union Square's 167,000 triangles without a name.
+4. Speed. The streets that were over budget were counted too early: what the houses hide (`RP.Hidden`) is left out only about a second after you arrive.
+   Counted after that all are inside it (numbers in `slickwater-next.md`), Washington Square on Low by 2 % over. Still worth doing: skip empty roof meshes,
+   one mesh for all near walls and one for all near roofs (about 46 calls), make `js/city/beyond.js` lighter.
 5. The drive, stage C: footbridges at East 10th, East 6th, Delancey, Corlears Hook, East 51st and 53rd; the East 48th Street
    ramp; sign gantries; concrete road East 25th to 27th; a city-side wall East 51st to 53rd (`('un', 'con', 1, '858:-11 895:-11
    918:-11 965:-11')` in `LINES`). Stage D: the meadow East 38th to 41st, now bare concrete.

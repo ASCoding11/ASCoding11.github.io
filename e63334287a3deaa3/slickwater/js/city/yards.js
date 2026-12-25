@@ -288,12 +288,13 @@
     var A = ASPH[t.k], g = t.ground && t.ground.geometry; if (!g) return; var D = g.attributes.aP.data.array, i, j, n = 0;
     // what is left between the walk and what stands on a lot is flags in New York, not tar (the parking lots, yards and sites bring their own ground)
     for (i = 0; i < D.length; i += 6) if (D[i + 3] >> 8 === 3) { D[i + 3] = 256 + (D[i + 3] & 255); n++; }
-    (A || []).forEach(function (p) {
+    var at = 0; return function go() { if (A && at < A.length) one(A[at++]); if (A && at < A.length) return go; if (n) g.attributes.aP.data.needsUpdate = true; return null; };   // (one of them a frame: js/city/city.js)
+    function one(p) {
       var P = [], b = [1e9, 1e9, -1e9, -1e9], K = p[0]; for (i = 1; i < p.length; i += 2) { P.push([p[i] / 4, p[i + 1] / 4]); b = [Math.min(b[0], p[i] / 4), Math.min(b[1], p[i + 1] / 4), Math.max(b[2], p[i] / 4), Math.max(b[3], p[i + 1] / 4)]; }
       function inside(x, z, m) { if (x < b[0] - m || z < b[1] - m || x > b[2] + m || z > b[3] + m) return false; var c = false, k, l; for (k = 0, l = P.length - 1; k < P.length; l = k++) { var a = P[k], e = P[l]; if (a[1] > z !== e[1] > z && x < (e[0] - a[0]) * (z - a[1]) / (e[1] - a[1]) + a[0]) c = !c; if (m) { var dx = e[0] - a[0], dz = e[1] - a[1], u = Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / (dx * dx + dz * dz || 1))); if (Math.hypot(a[0] + dx * u - x, a[1] + dz * u - z) < m) return true; } } return c; }
       for (i = 0; i < D.length; i += 6) if ((D[i + 3] >> 8 === 4 || D[i + 3] >> 8 === 10) && inside(D[i] / 64 + 128, D[i + 2] / 64 + 128, 0.45)) { D[i + 3] = K * 256 + (D[i + 3] & 255); n++; }
       for (j = Math.max(0, b[1] * 2 | 0); j < Math.min(512, b[3] * 2 + 1); j++) for (i = Math.max(0, b[0] * 2 | 0); i < Math.min(512, b[2] * 2 + 1); i++) if (t.kinds[j * 512 + i] === 4 && inside((i + 0.5) / 2, (j + 0.5) / 2, 0)) t.kinds[j * 512 + i] = K === 7 ? 10 : 6;   // (as high as it was: a car park's own class lies at the road's level)
-    }); if (n) g.attributes.aP.data.needsUpdate = true;
+    }
   }
   // A school yard as the flights show it: [what, x, z ...] in the world's metres, angles in degrees (tools/yards/schools.json). s a painted piece, o a disc, O a circle, * a star, f a turf field, r a running loop
   // round it, k a small court's lines, c a parked car, g w j b p h: climber, swings, springer, bench, sprinkler, hoop

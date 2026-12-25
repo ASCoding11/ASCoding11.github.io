@@ -10,6 +10,8 @@
  *   C.building(x, z)  { k: the tile it belongs to, t: that tile if it is in, b: its number in it, style, top } of the building that stands there, or null
  *   C.on('tile', fn)  called with each tile as it comes in; 'drop' as it goes. 'near' when the player has come close enough (230 m) for
  *                     its walls to be put in (collide.js), which is the time to add boxes for its lamps and trees; 'far' when they go again
+ *                     (far off the 'tile' listeners get a frame or more each, in their order, and one tile after the other: t.told once all have had it. One with much to do gives
+ *                     back a function with the rest of it, or C.parts([fn, fn ...]))
  *   C.SEA             how high the rivers and the harbour stand
  *   C.cut(id, x, z, r)  the buildings whose middle is within r metres are left out from now on (a hand-made one stands there).
  *                     Before the tile comes in if you can: a tile that is already in is fetched again. C.uncut(id)
@@ -23,7 +25,8 @@
   var REACH = { low: [420, 90], medium: [900, 200], high: [1400, 320] };
   C.TILE = TILE;
   C.on = function (n, f) { subs[n].push(f); };
-  C.tell = function (n, t) { for (var i = 0; i < subs[n].length; i++) try { subs[n][i](t); } catch (e) { if (RP.sys.errors.length < 60) RP.sys.errors.push('city.' + n + ': ' + (e && e.stack || e)); console.error('[city.' + n + ']', e); } };
+  function call(n, i, t) { try { return subs[n][i](t); } catch (e) { if (RP.sys.errors.length < 60) RP.sys.errors.push('city.' + n + ': ' + (e && e.stack || e)); console.error('[city.' + n + ']', e); } }
+  C.tell = function (n, t) { for (var i = 0; i < subs[n].length; i++) call(n, i, t); };
   C.listed = function (x, z) { return !!list[C.key(x, z)]; };   // (a tile that isn't is open water)
   C.key = function (x, z) { return Math.floor(x / TILE) + '_' + Math.floor(z / TILE); };
   // (asked thousands of times a frame, so the tiles are also kept in a flat list, 64 by 64 round the middle of the map)
@@ -99,7 +102,7 @@
     if (asked[k] !== m.id) return; delete asked[k];
     if (m.error) { C.failed = (C.failed || 0) + 1; list[k].wait = performance.now() + 4000; console.warn('tile', k, m.error); return; }
     if (C.tiles[k]) drop(C.tiles[k]);   // (fetched again, for a cut)
-    var q = list[k], t = { k: k, tx: q[0], tz: q[1], x0: q[0] * TILE, z0: q[1] * TILE, h: m.h, hf: m.hf, own: m.own, from: m.from, kinds: m.kinds, props: m.props, txt: m.txt, nb: m.nb, bI: m.bI, bC: m.bC, bH: m.bH, tops: m.tops, real: m.real, low: m.low, lowEnd: m.lowEnd, painted: m.painted, wallBuf: m.walls, meshes: [] };
+    var q = list[k], t = { k: k, tx: q[0], tz: q[1], x0: q[0] * TILE, z0: q[1] * TILE, h: m.h, hf: m.hf, own: m.own, from: m.from, kinds: m.kinds, props: m.props, txt: m.txt, nb: m.nb, bI: m.bI, bC: m.bC, bH: m.bH, tops: m.tops, real: m.real, low: m.low, lowEnd: m.lowEnd, painted: m.painted, wallBuf: m.walls, meshes: [], told: false };
     var cx = t.x0 + TILE / 2, cz = t.z0 + TILE / 2, top = 4, i; for (i = 0; i < m.bH.length; i++) if (m.bH[i] / 64 > top) top = m.bH[i] / 64;
     t.top = top; var tall = new T.Box3(new T.Vector3(-170, -3, -170), new T.Vector3(170, top + 3, 170)), flat = new T.Box3(new T.Vector3(-170, -3, -170), new T.Vector3(170, 1, 170));
     var g = t.group = new T.Group(); g.position.set(cx, 0, cz); g.updateMatrix(); g.matrixAutoUpdate = false; g.name = 'tile ' + k;
@@ -109,9 +112,20 @@
     if (m.ground.n) t.ground = add(RP.Ground.ground(m.ground, flat));
     if (m.marks.n) t.marks = add(RP.Ground.marks(m.marks, flat));
     C.root.add(g); g.updateMatrixWorld(true); C.tiles[k] = t; FLAT[slot(t.tx, t.tz)] = t; C.count++;
-    C.tell('tile', t);
+    // trees, street furniture, yards, paint and the rest of them take 30 to 100 ms for a tile: far off one or two of them a frame, so driving doesn't stutter; near you, behind a dark
+    // picture and while loading all at once. What is told counts as missing until then, and nothing of it is 'near' before (collide.js waits for t.told)
+    var f = RP.G.focus; t.d = f ? dist(k, f.x, f.z) : 0; news.push({ t: t, i: 0 }); if (!f || !RP.G.running || RP.G.loading || RP.Landmarks && RP.Landmarks.now || C.count < 9 || t.d < 150) while (news.length) one();
   }
+  var news = [];
+  // (a 'tile' listener with much to do may give back a function with the rest of it: called until it gives nothing back. C.parts([fn, fn ...]) makes one of a list)
+  C.parts = function (l) { var i = 0; return function go() { l[i++](); return i < l.length ? go : null; }; };
+  function one() {
+    var q = news[0]; if (q.more) { try { q.more = q.more(); } catch (e) { q.more = null; if (RP.sys.errors.length < 60) RP.sys.errors.push('city.tile: ' + (e && e.stack || e)); console.error('[city.tile]', e); } } else if (q.i < subs.tile.length) { q.more = call('tile', q.i++, q.t); if (typeof q.more !== 'function') q.more = null; }
+    if (!q.more && q.i >= subs.tile.length) { q.t.told = true; news.splice(news.indexOf(q), 1); if (RP.Night && RP.Night.stale) RP.Night.stale(); }
+  }
+  function tellOn(ms) { for (var end = performance.now() + ms; news.length; ) { one(); if (performance.now() > end) return; } }
   function drop(t) {
+    while (news.some(function (q) { return q.t === t; })) one();
     C.tell('drop', t);
     C.root.remove(t.group); t.meshes.forEach(function (o) { var g = o.geometry; g.deleteAttribute('position'); g.index = o === t.walls ? null : g.index; g.dispose(); }); delete C.tiles[t.k]; FLAT[slot(t.tx, t.tz)] = null; C.count--;
   }
@@ -129,7 +143,7 @@
     }
     best.sort(function (a, b) { return a[0] - b[0]; });
     for (i = 0; i < best.length && nAsk < (C.count < 9 ? 6 : 3); i++) ask(best[i][1]);
-    C.missing = best.length + nAsk; C.nearMissing = best.filter(function (b) { return b[2] < 200; }).length;
+    C.missing = best.length + nAsk + news.length; C.nearMissing = best.filter(function (b) { return b[2] < 200; }).length + news.filter(function (q) { return q.t.d < 200; }).length;
     for (k in asked) if (dist(k, x, z) < 200) C.nearMissing++;
   };
   // how much of the city right round the focus is there, 0 to 1 (for the loading screen)
@@ -140,6 +154,6 @@
   var _v = { x: 0, z: 0 };
   RP.sys.add('city', {
     order: 10, load: C.init,
-    frame: function (dt) { var f = RP.G.focus; if (!f) return; _v.x = f.vx || 0; _v.z = f.vz || 0; C.focus(f, _v); RP.CityLight.update(f, C.heights, dt); }
+    frame: function (dt) { var f = RP.G.focus; if (!f) return; _v.x = f.vx || 0; _v.z = f.vz || 0; if (news.length) tellOn(RP.G.loading ? 40 : 2); C.focus(f, _v); RP.CityLight.update(f, C.heights, dt); }
   });
 })();

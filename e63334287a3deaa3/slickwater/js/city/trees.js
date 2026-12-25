@@ -215,19 +215,19 @@
   // a tree in the way of something you use, a step aside: by its place in whole metres
   var NUDGE = { '24,3420': [1.5, -2], '24,3419': [1.5, -2] };   // (the fire ladder of the houses on Bleecker Street, landmarks' rows516)
   function tile(t) {
-    var S = P.set(), A = t.props[0], i, C = RP.City;
-    if (A) for (i = 0; i < A.length; i += 6) {
+    var S = P.set(), A = t.props[0] || [], i = 0, C = RP.City;
+    return function go() { for (var n = 0; n < 40 && i < A.length; n++, i += 6) tree(i); if (i < A.length) return go; done(); return null; };   // (forty at a time: js/city/city.js)
+    function tree(i) {
       var x = A[i], z = A[i + 2], v1 = A[i + 4], q8 = Math.floor(v1 / 8) - 1, k = q8 < 0 ? Math.min(5, v1) : v1 % 8, dbh = clamp(A[i + 5] / 5 * 0.0254, 0.07, 1.1), g = C.kind(x, z), H = q8 < 0 ? F.height(k, dbh) : 1.5 + (q8 & 127) / 4, wide = q8 < 0 ? 0 : 0.8 + (q8 >> 7) / 8, r = hh(x, z, 9), paved = g < 4 || g === 6, c = paved ? F.curb(x, z) : null;
       if (c && c.d < 1.05) { x -= Math.sin(c.yaw) * (1.05 - c.d); z -= Math.cos(c.yaw) * (1.05 - c.d); }   // (the census is a little rough: a tree stands a metre behind the curb)
       var mv = NUDGE[Math.round(x) + ',' + Math.round(z)]; if (mv) { x += mv[0]; z += mv[1]; }
-      if (F.no(x, z)) continue; F.addTree(S, F.kinds[k] || 'elm', x, paved ? 0.15 : Math.max(0.1, C.floor(x, z) - (RP.Overpass ? RP.Overpass.at(x, z) : 0)), z, A[i + 3], H, 1, '', wide); if (!paved || q8 >= 0 && !c) continue;
+      if (F.no(x, z)) return; F.addTree(S, F.kinds[k] || 'elm', x, paved ? 0.15 : Math.max(0.1, C.floor(x, z) - (RP.Overpass ? RP.Overpass.at(x, z) : 0)), z, A[i + 3], H, 1, '', wide); if (!paved || q8 >= 0 && !c) return;
       var yaw = c ? c.yaw : A[i + 3], y = 0.15, L = r > 0.75 ? 1.5 : 1.12, dx = Math.sin(yaw), dz = Math.cos(yaw); S.add(r > 0.9 ? 'pitBig' : 'pit', x, y, z, yaw, 1);
       var q = hh(x, z, 5); if (q < 0.42) S.add(q < 0.3 ? 'guard' : 'guardHoop', x, y, z, yaw, 1);
       if (q < 0.36) { var f = hh(x, z, 6), nm = f < 0.2 ? 'bedPink' : f < 0.36 ? 'bedWhite' : f < 0.48 ? 'bedYellow' : f < 0.58 ? 'bedRed' : f < 0.8 ? 'ivybed' : 'tuft'; [[-0.42, 0.55], [-0.42, -0.55], [0.42, 0.55], [0.42, -0.55]].forEach(function (o, n) { if (nm === 'tuft' || hh(x, z, 20 + n) < 0.85) S.add(nm, x + o[0] * dx + o[1] * dz * 1.0, y + 0.02, z + o[0] * dz - o[1] * dx, yaw + Math.PI / 2 * (nm === 'tuft' ? n * 1.3 : 1) + Math.PI / 2, 0.95); }); }
       else if (hh(x, z, 7) < 0.4) for (var n = 0; n < 4; n++) S.add('tuft', x + (hh(x, z, 30 + n) - 0.5) * 1.1, y + 0.01, z + (hh(x, z, 40 + n) - 0.5) * 1.1, n * 2.1, 0.45 + 0.4 * hh(x, z, 50 + n));
     }
-    if (RP.Park) RP.Park.trees(t, S);
-    P.put('tree ' + t.k, S); P.farPut(t.k, S); if (RP.Medians) RP.Medians.put(t);
+    function done() { if (RP.Park) RP.Park.trees(t, S); P.put('tree ' + t.k, S); P.farPut(t.k, S); if (RP.Medians) RP.Medians.put(t); }
   }
   // the pit: earth a little below the paving in a rim of steel or stone, and its guard: low iron hoops, or rails with pickets
   function pits() {
