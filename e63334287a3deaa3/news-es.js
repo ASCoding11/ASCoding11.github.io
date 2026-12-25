@@ -7,6 +7,12 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Solo games wait for you": "Las partidas en solitario te esperan",
+    "Phones": "Móviles",
+    "Take a call or answer a text mid-game: 17 games now open their pause menu when you leave the app, so you pick up right where you were.": "Contesta una llamada o un mensaje a mitad de partida: 17 juegos abren ahora su menú de pausa cuando sales de la app, y sigues justo donde estabas.",
+    "Match clocks stop too. Before, a few minutes away from Boostball, Shell Crackers, Sky Duel, Rumble Karts or Chromaflage practice could end the match.": "Los relojes también se paran. Antes, unos minutos fuera de Boostball, Shell Crackers, Sky Duel, Rumble Karts o la práctica de Chromaflage podían acabar la partida.",
+    "Pausing Shell Crackers practice or a solo Sky Duel match now really stops the clock.": "Pausar la práctica de Shell Crackers o una partida en solitario de Sky Duel ahora sí para el reloj.",
+    "Online matches carry on as before.": "Las partidas en línea siguen como antes.",
     "Tower Defense: a bigger island on sideways phones": "Tower Defense: una isla más grande en horizontal",
     "Tower Defense": "Tower Defense",
     "The card about the tower you picked no longer covers the tiles you build on.": "La tarjeta de la torre elegida ya no tapa las casillas donde construyes.",
