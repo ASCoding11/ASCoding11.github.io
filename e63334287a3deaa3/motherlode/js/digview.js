@@ -26,7 +26,7 @@
 
     // ---------------------------------------------------------------- where everything goes
     function layout() {
-      W = innerWidth; H = innerHeight; dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      W = innerWidth; H = innerHeight; dpr = Math.min(h.sharp ? h.sharp() : 2, window.devicePixelRatio || 1); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
       var top = q('#digTop'), side = W > H * 1.05, y0, x0, s, left, foot = parseFloat(getComputedStyle(el).paddingBottom) || 0;
       top.style.top = '';
       if (side) {

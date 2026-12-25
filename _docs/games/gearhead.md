@@ -613,3 +613,14 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
   - `core.redeemed` / `core.redeem(id, fn)`: once per id; the last 200 are kept and saved.
   - The page sets `window.Gearhead = { core, save, setPerks, ... }` and fires the `document` event `tycoon:ready`
     (`{ detail: { game: 'gearhead', core } }`) once the save is loaded.
+
+**Interruptions (24 December 2026).** Lost graphics: saved, and the page is loaded again (`T.watchGL`,
+`_docs/site/tycoon.md`), because the reflections are painted only once. A race and its clock wait while the menu is open.
+Out of a car the camera goes back to where it was before you got in on a phone (`cam.walk`), not to 9 m. Moving a volume
+slider ends a mute made with M. No blurred glass behind the boxes on a touch screen.
+
+**Upright phones (25 December 2026).** The goal box sits over the thumbs, and on every phone but the tallest it lay over you
+and over the car. The camera now moves the picture up (`cam.lift`, `setViewOffset`) until what you steer stands clear of the
+box (`boxTop`, measured in `placeBox`), at most 24% of the height. While driving upright, and always under 500 px high, the
+box shows the goal alone: the line about the next pad waits. `node e63334287a3deaa3/tycoon-phone-test.js gearhead clear`
+checks four sizes.

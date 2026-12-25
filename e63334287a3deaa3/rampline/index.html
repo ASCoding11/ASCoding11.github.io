@@ -226,8 +226,10 @@ body.replay #hud,body.replay #touch{display:none!important}
 @media (max-height:440px){#edSelBar{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 104px)}#rvGraph{height:56px}}
 /* ---------- touch controls (only on touch screens) ---------- */
 #touch{display:none;position:absolute;inset:0;pointer-events:none;font-family:var(--f-d)}
-body.touch.racing #touch{display:block}
+body.touch.racing:not(.pad) #touch{display:block}   /* playing with a controller: no buttons in the way, until a finger touches the screen */
 .tb{position:absolute;pointer-events:auto;touch-action:none;border:3px solid var(--ink);background:rgba(251,250,246,.86);color:var(--ink);font:400 15px var(--f-d);box-shadow:0 4px 0 var(--ink);padding:0;-webkit-user-select:none;user-select:none;display:flex;align-items:center;justify-content:center}
+.tb::before{content:'';position:absolute;inset:-14px -4px -20px;border-radius:inherit}   /* a thumb that lands beside them still counts */
+#tL::before{left:-16px}#tR::before,#tGas::before{right:-16px}
 .tb.on{background:var(--sun);transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
 .tb svg{width:34px;height:34px}
 #tL,#tR{bottom:calc(18px + env(safe-area-inset-bottom,0px));width:80px;height:80px;border-radius:22px}
@@ -235,7 +237,7 @@ body.touch.racing #touch{display:block}
 #tR{left:calc(104px + env(safe-area-inset-left,0px))}
 #tGas{right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));width:96px;height:96px;border-radius:50%;background:rgba(61,220,151,.92)}
 #tBrk{right:calc(122px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));width:72px;height:72px;border-radius:50%;background:rgba(255,122,89,.92);color:#fff}
-body.touch #hint,body.touch .kbonly{display:none}
+body.touch:not(.pad) #hint,body.touch .kbonly:not(#hint){display:none}
 body:not(.touch) .touchonly{display:none}
 body.touch.racing #speed{bottom:calc(126px + env(safe-area-inset-bottom,0px))}
 body.touch #hudBtns .ib{width:44px;height:44px}
@@ -282,7 +284,7 @@ body.touch #edHelp{display:none}
     <div id="hudBtns"><button class="ib touchonly" id="hCp" type="button" aria-label="Back to the last checkpoint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4"/><path d="M6 4h11l-2.5 4L17 12H6"/></svg></button><button class="ib touchonly" id="hRestart" type="button" aria-label="Restart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></svg></button><button class="ib" id="hCam" type="button" aria-label="Change camera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h3l2-3h8l2 3h3v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg></button><button class="ib" id="hMute" type="button" aria-label="Sound on or off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="muteWave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path id="muteX" d="m16 9 6 6m0-6-6 6" hidden/></svg></button><button class="ib" id="hPause" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button></div>
     <div id="banner"></div>
     <div id="speed">0<small>KM/H</small></div>
-    <div id="hint" class="kbonly"><span><kbd data-kb="gas" data-kb-short>W</kbd> go</span><span><kbd data-kb="brake" data-kb-short>S</kbd> brake</span><span><kbd data-kb="left right" data-kb-short data-kb-sep=" ">A D</kbd> steer</span><span><kbd data-kb="airbrake" data-kb-short>Space</kbd> air brake</span><span><kbd data-kb="restart" data-kb-short>R</kbd> restart</span><span><kbd data-kb="checkpoint" data-kb-short>Backspace</kbd> checkpoint</span><span><kbd data-kb="camera" data-kb-short>C</kbd> camera</span></div>
+    <div id="hint" class="kbonly"><span><kbd data-kb="gas" data-pad-name="rt" data-kb-short>W</kbd> go</span><span><kbd data-kb="brake" data-pad-name="lt" data-kb-short>S</kbd> brake</span><span><kbd data-kb="left right" data-pad-name="stick" data-kb-short data-kb-sep=" ">A D</kbd> steer</span><span><kbd data-kb="airbrake" data-pad-name="rb" data-kb-short>Space</kbd> air brake</span><span><kbd data-kb="restart" data-pad-name="y" data-kb-short>R</kbd> restart</span><span><kbd data-kb="checkpoint" data-pad-name="b" data-kb-short>Backspace</kbd> checkpoint</span><span><kbd data-kb="camera" data-pad-name="lb" data-kb-short>C</kbd> camera</span></div>
   </div>
 
   <div id="touch" aria-hidden="true">
@@ -363,6 +365,7 @@ body.touch #edHelp{display:none}
             <li><b>Ghosts and boards</b>: your best run drives beside you. Every track has an online top 10, checked by driving each run again; tick up to 10 ghosts to race, and watch any run in the replay viewer.</li>
             <li><b>Track builder</b>: snap pieces together, test drive, share the code, or publish it under Community with its own top 10.</li>
             <li class="kbonly"><b>Keys</b>: W / ↑ go, S / ↓ brake, A D or ← → steer, Space air brake, R or Enter restart, Backspace back to the checkpoint, C camera, M sound, Esc pause. Change them under Controls.</li>
+            <li id="padHelp"><b>Controller</b>: <kbd>RT</kbd> go, <kbd>LT</kbd> brake, left stick steer, <kbd>RB</kbd> air brake, <kbd>Y</kbd> restart, <kbd>B</kbd> back to the checkpoint, <kbd>LB</kbd> camera, <kbd>Menu</kbd> pause.</li>
             <li id="touchNote" hidden><b>Touch</b>: arrows bottom left steer, GO and BRAKE bottom right (BRAKE in the air is the air brake). Top right: back to the checkpoint (flag), restart, camera, sound and pause.</li>
           </ul>
         </details>
@@ -422,6 +425,7 @@ body.touch #edHelp{display:none}
     <div class="card">
       <h2 id="pauseTitle">Paused</h2>
       <p class="sub" id="pauseSub"></p>
+      <div data-pad-list hidden></div>
       <div class="stack">
         <button class="btn big mint" id="resume" type="button">Resume</button>
         <div class="row" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="btn alt" id="pRestart" type="button">Restart</button><button class="btn alt" id="pCp" type="button">Checkpoint</button></div>
@@ -463,6 +467,7 @@ body.touch #edHelp{display:none}
 <script src="../modelkit.js"></script> <!-- the cars, trees and rocks (see README) -->
 <script src="../carkit.js"></script>
 <script src="../keybinds.js"></script>
+<script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
 <script>
 // ==CORE==
 // Everything that isn't drawing: pieces, track building, the car physics, share codes, ghosts and the checking bot.
@@ -1867,7 +1872,7 @@ function ghostsPose(k,a,dt){
     if(g.lab){g.lab.position.set(ps.p[0]+ps.u[0]*2.2,ps.p[1]+ps.u[1]*2.2,ps.p[2]+ps.u[2]*2.2);g.lab.visible=vis&&g.lab.position.distanceTo(camera.position)>12}}
 }
 function ghostsHide(){for(const g of G.ghosts){if(g.obj)g.obj.grp.visible=false;if(g.lab)g.lab.visible=false}}
-function anyDrive(){return !!G.auto||KB.held('gas',keys)||KB.held('brake',keys)||KB.held('left',keys)||KB.held('right',keys)||tIn.g||tIn.b||tIn.l||tIn.r}
+function anyDrive(){return !!G.auto||KB.held('gas',keys)||KB.held('brake',keys)||KB.held('left',keys)||KB.held('right',keys)||tIn.g||tIn.b||tIn.l||tIn.r||padIn.gas>0||padIn.brake>0||PAD.on&&Math.abs(padX())>.2}
 
 // ---------- environments ----------
 // Three looks of our own, chosen per track (builder: Look): a green summer valley, a snowy pass and a desert canyon.
@@ -1929,14 +1934,38 @@ const KB=Keybinds.create({
   ],
   classes:{button:'btn alt',primary:'btn'}
 });
+// controllers (../controls.js), read at the top of every frame. A run is recorded as key presses (its ghost and its place
+// on a board are checked by driving it again), so the stick presses the same two keys, just often enough that the car's
+// wheel stays where the stick is. It chooses every second step; after PAD_MAX changes in one run it only presses fully.
+const padIn={x:0,l:false,r:false,gas:0,brake:0,airbrake:0,key:0,n:0},PAD_MAX=5000;
+const PAD=Controls.pad({
+  playing:()=>G.mode==='race'&&!G.overlay,
+  move:x=>{padIn.x=x},
+  buttons:{rt:'gas',a:'gas',lt:'brake',x:'brake',rb:'airbrake',b:'checkpoint',y:'restart',lb:'camera',left:'l',right:'r'},
+  press:(k,on)=>{if(k==='l'||k==='r')padIn[k]=on;else if(k in padIn)padIn[k]=Math.max(0,padIn[k]+(on?1:-1));else if(on)k==='restart'?restart(false):k==='camera'?cycleCam():G.wantCp=true},
+  labels:{move:'Steer',gas:'Accelerate',brake:'Brake',airbrake:'Air brake',checkpoint:'Back to checkpoint',restart:'Restart',camera:'Change camera'},
+  pause:()=>{if(G.car&&G.car.fin<0)showPause()},resume,
+  back:()=>{if(G.overlay==='results'){const b=$('resBtns').lastElementChild;if(b)b.click();return}return false},
+  first:'#resume,#resBtns button,#playBtn',table:'#padHelp kbd',
+  change:on=>{if(on)initAudio()}
+});
+const padX=()=>padIn.l!==padIn.r?(padIn.r?1:-1):padIn.x;
+function padSteer(car){
+  const x=-padX(),a=Math.abs(x);let k=0; // + is left, as in car.steer
+  if(car.step%2&&a>.02&&a<.95)return padIn.key;
+  if(a>=.95||padIn.n>PAD_MAX&&a>.5||padIn.n<=PAD_MAX&&a>.02&&car.steer*Math.sign(x)<a-.02)k=x>0?4:8;
+  if(k!==padIn.key){padIn.key=k;padIn.n++}
+  return k;
+}
 function readInput(){
   if(G.auto){const r=G.auto;return r.i<r.rec.length?r.rec[r.i++]:2}
   let i=0;
-  if(KB.held('gas',keys)||tIn.g)i|=1;
-  if(KB.held('brake',keys)||tIn.b)i|=2;
+  if(KB.held('gas',keys)||tIn.g||padIn.gas>0)i|=1;
+  if(KB.held('brake',keys)||tIn.b||padIn.brake>0)i|=2;
   if(KB.held('left',keys)||tIn.l)i|=4;
   if(KB.held('right',keys)||tIn.r)i|=8;
-  if(KB.held('airbrake',keys))i|=32;
+  if(KB.held('airbrake',keys)||padIn.airbrake>0)i|=32;
+  if(PAD.on)i|=padSteer(G.car);
   if(G.wantCp){i|=16;G.wantCp=false}
   return i;
 }
@@ -1983,7 +2012,7 @@ function startRace(track,key,builtin,test,comm){
 // the camera is already in its chase spot, and the clock starts with your first drive key (G.wait).
 function restart(){
   const t0=performance.now();
-  const B=G.B;G.car=RL.newCar(B);G.rec=[];G.acc=0;G.finShown=false;G.wantCp=false;G.wait=true;G.res=null;G.splits=[];
+  const B=G.B;G.car=RL.newCar(B);G.rec=[];padIn.key=padIn.n=0;G.acc=0;G.finShown=false;G.wantCp=false;G.wait=true;G.res=null;G.splits=[];
   G.pb=G.key?bestOf(G.key):null;
   // the ghost: your best run's inputs, driven again by the same physics
   G.gcar=null;G.grec=null;
@@ -2165,6 +2194,7 @@ function frame(now){
   update(dt);
 }
 function update(dt){
+  PAD.poll();
   const t0=performance.now();
   if(G.mode==='race')updateRace(dt);
   else if(G.mode==='edit')updateEditor(dt);
@@ -2253,14 +2283,17 @@ addEventListener('keydown',e=>{
   else if(c==='KeyP')showPause();
 });
 addEventListener('keyup',e=>{keys[e.code]=false});
-function releaseAll(){for(const k in keys)keys[k]=false;tIn.l=tIn.r=tIn.g=tIn.b=false;document.querySelectorAll('.tb.on').forEach(b=>b.classList.remove('on'))}
-addEventListener('blur',()=>{releaseAll();if(G.mode==='race'&&!G.overlay&&G.car&&G.car.fin<0)showPause()});
+function releaseAll(){for(const k in keys)keys[k]=false;steerOff();tIn.g=tIn.b=false;document.querySelectorAll('.tb.on').forEach(b=>b.classList.remove('on'))}
+Controls.letGo(releaseAll);
+addEventListener('blur',()=>{if(G.mode==='race'&&!G.overlay&&G.car&&G.car.fin<0)showPause()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){releaseAll();if(G.mode==='race'&&!G.overlay&&G.car&&G.car.fin<0)showPause()}});
 function toggleMute(){set.mute=!set.mute;if(set.mute===false&&set.vol<=0)set.vol=.5;saveSet();applyVol();syncVol()}
 
 // ---------- touch ----------
 // On a touch screen the words name no keys: the buttons beside them do the same.
-const noKeys=t=>touchUI?t.replace(/ \([A-Z]\)/g,'').replace('Press R','Retry'):t;
+const noKeys=t=>touchUI||PAD.on?t.replace(/ \([A-Z]\)/g,'').replace('Press R','Retry'):t;
+// the arrows are one pad: a thumb may slide from one to the other
+const steerOff=Controls.pair($('tL'),$('tR'),v=>{tIn.l=v<0;tIn.r=v>0;if(v)initAudio()});
 function setTouchUI(on){touchUI=on;document.body.classList.toggle('touch',on);$('touchNote').hidden=!on}
 addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&!touchUI)setTouchUI(true)},true);
 {
@@ -2268,8 +2301,6 @@ addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&!touchUI)setTouch
     el.addEventListener('pointerdown',e=>{e.preventDefault();initAudio();ids.add(e.pointerId);try{el.setPointerCapture(e.pointerId)}catch(_){}el.classList.add('on');down()});
     const fin=e=>{if(!ids.delete(e.pointerId))return;if(!ids.size){el.classList.remove('on');if(up)up()}};
     el.addEventListener('pointerup',fin);el.addEventListener('pointercancel',fin);el.addEventListener('lostpointercapture',fin);el.addEventListener('contextmenu',e=>e.preventDefault())};
-  btn('tL',()=>{tIn.l=true},()=>{tIn.l=false});
-  btn('tR',()=>{tIn.r=true},()=>{tIn.r=false});
   btn('tGas',()=>{tIn.g=true},()=>{tIn.g=false});
   btn('tBrk',()=>{tIn.b=true},()=>{tIn.b=false});
 }

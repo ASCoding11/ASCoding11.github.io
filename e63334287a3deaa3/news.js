@@ -117,6 +117,49 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.220.2', title: 'Updraft: climbers move like real people', kind: 'fix',
+     tags: ['Updraft'], items: [
+      'Running, sprinting, long leaps and hard landings now use real people\'s moves, recorded with motion capture.',
+      'Shoes grip the ground instead of sliding, and you hear each step as the foot lands.',
+      'Long falls look the part: arms windmilling and legs running on nothing.']},
+    {date: '2026-12-24', version: '2.220.1', title: 'Boostball: bots that play as a team', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'Bots line up their shots, finish open goals and leave one car back to defend.',
+      'Rookie is gentler, Pro is a real match and All-Star is the toughest yet.',
+      'Bots no longer get stuck on the goal posts.']},
+    {date: '2026-12-24', version: '2.220', title: 'Geometry Run: play with a controller', kind: 'feature',
+     tags: ['Geometry Run'], items: [
+      'Jump on the beat with a face button or a trigger; the top one restarts',
+      'Pause while holding jump and your next press counts again',
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.219', title: 'Flip Rider: play with a controller', kind: 'feature',
+     tags: ['Flip Rider'], items: [
+      'Any face button or trigger is your gas and your backflip',
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.218', title: 'Rampline: play with a controller', kind: 'feature',
+     tags: ['Rampline'], items: [
+      'The car\'s wheel follows your stick, for gentle turns as well as hard ones',
+      'On phones, one thumb slides between the two arrows without lifting',
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.217', title: 'Sloped: play with a controller', kind: 'feature',
+     tags: ['Sloped'], items: [
+      'The stick steers as finely as a dragged thumb',
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.216', title: 'Asteroid Run: play with a controller', kind: 'feature',
+     tags: ['Asteroid Run'], items: [
+      'On phones, one thumb slides between the two arrows without lifting',
+      'Leave while your runner is falling and the next try waits for you, paused',
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'Keys no longer stick when you switch tabs or use a Cmd shortcut']},
     {date: '2026-12-24', version: '2.215.1', title: 'Sudoku: cells with notes can be picked again', kind: 'fix',
      tags: ['Sudoku'], items: [
       'Tapping right on a pencil note now picks its cell. Before, the next number could say “Pick a cell first”.']},

@@ -25,6 +25,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'You': 'Tú', 'Guest': 'Invitado',
   'Steer with the pointer · hold click or {k} to boost': 'Dirige con el puntero · mantén clic o {k} para turbo',
   'Steer with the pointer · hold click or {k} to boost · Esc to pause': 'Dirige con el puntero · mantén clic o {k} para turbo · Esc para pausa',
+  'Steer with the left stick · hold {k} to boost': 'Dirige con el stick izquierdo · mantén {k} para turbo', 'Steer': 'Dirigir',
   'Drag to steer · hold Boost to speed up': 'Arrastra para dirigir · mantén Turbo para acelerar', 'Pause': 'Pausa',
   'Finding an arena…': 'Buscando una arena…', 'Still signing in…': 'Todavía iniciando sesión…',
   "Couldn't reach the game database. If you're on a school or work network it may be blocking it; try another network, or play Practice.": 'No se pudo llegar a la base de datos del juego. Si estás en la red de la escuela o del trabajo, puede estar bloqueada; prueba otra red o juega Práctica.',

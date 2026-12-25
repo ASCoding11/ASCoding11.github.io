@@ -123,11 +123,11 @@ h2{font-family:var(--f-d);font-weight:900;font-size:22px;margin:0;letter-spacing
 #hint{position:absolute;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:14px;font-weight:700;font-size:15px;color:var(--tx);white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.8);transition:opacity .6s}
 #hint kbd{font:inherit;font-weight:700;background:rgba(10,7,30,.65);border:1px solid var(--line);border-radius:4px;padding:1px 6px}
 #hint.gone{opacity:0}
-body.touch #hint .kb,body:not(.touch) #hint .tc{display:none}
+body.touch:not(.pad) #hint .kb,body:not(.touch) #hint .tc,body.pad #hint .tc{display:none}
 #halves{position:absolute;inset:auto 0 max(12px,env(safe-area-inset-bottom)) 0;display:flex;justify-content:space-between;padding:0 max(14px,env(safe-area-inset-left));pointer-events:none}
 #halves i{width:58px;height:58px;border-radius:50%;background:rgba(10,7,30,.4);border:2px solid rgba(43,228,255,.45);display:grid;place-items:center;font-style:normal;font-weight:900;font-size:22px;color:rgba(230,250,255,.85);transition:background .1s}
 #halves i.on{background:rgba(43,228,255,.4)}
-body:not(.halves) #halves{display:none}
+body:not(.halves) #halves,body.pad #halves{display:none}
 body.touch .kbonly,body:not(.touch) .tconly{display:none!important}
 #flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 65%,rgba(255,210,150,.9),rgba(255,63,176,.5) 60%,rgba(40,10,60,0));opacity:0;pointer-events:none}
 
@@ -168,7 +168,7 @@ body.touch .kbonly,body:not(.touch) .tconly{display:none!important}
     <button id="tP" type="button" aria-label="Pause">❚❚</button>
     <div id="banner"><b></b><span></span></div>
     <div id="pops" data-noi18n></div>
-    <div id="hint"><span class="kb"><kbd data-kb="left right" data-kb-short data-kb-sep=" ">A D</kbd> steer</span><span class="kb"><kbd>Esc</kbd> pause</span><span class="tc" id="tcHint">Drag left and right to steer</span></div>
+    <div id="hint"><span class="kb"><kbd data-kb="left right" data-pad-name="stick" data-kb-short data-kb-sep=" ">A D</kbd> steer</span><span class="kb"><kbd data-pad-name="menu">Esc</kbd> pause</span><span class="tc" id="tcHint">Drag left and right to steer</span></div>
     <div id="halves" aria-hidden="true"><i id="hL">‹</i><i id="hR">›</i></div>
   </div>
 
@@ -198,7 +198,7 @@ body.touch .kbonly,body:not(.touch) .tconly{display:none!important}
     <div class="card">
       <h2>How to play</h2>
       <ol>
-        <li><b>The ball drops by itself</b> down a steep skyway, faster the steeper it gets. You only steer: <span class="kbonly">A and D or the arrow keys</span><span class="tconly">drag left and right anywhere</span>.</li>
+        <li><b>The ball drops by itself</b> down a steep skyway, faster the steeper it gets. You only steer: <span class="kbonly">A and D or the arrow keys</span><span class="tconly">drag left and right anywhere</span>. A controller works too.</li>
         <li><b>It's heavy.</b> Steering pushes it, it doesn't snap. Curves pull it outward unless the deck leans in.</li>
         <li><b>Stay on the deck.</b> Cyan edges are drops. Go over one, or touch anything striped in hot amber, and the run is over. Magenta rails are safe walls.</li>
         <li><b>Pink shards and close calls</b> raise your multiplier. Cyan chevrons fling you faster; amber bars brake you.</li>
@@ -239,6 +239,7 @@ body.touch .kbonly,body:not(.touch) .tconly{display:none!important}
     <div class="card">
       <h2>Paused</h2>
       <p class="cause" id="pauseSub"></p>
+      <div data-pad-list hidden></div>
       <div class="stack">
         <button class="btn gold big" id="resume" type="button">Resume</button>
         <button class="btn" id="restartBtn" type="button">Restart</button>
@@ -271,6 +272,7 @@ body.touch .kbonly,body:not(.touch) .tconly{display:none!important}
 <script src="skyway.js"></script>
 <script src="city.js"></script>
 <script src="../keybinds.js"></script>
+<script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
 <script>
 'use strict';
 // ==CORE==
@@ -1881,10 +1883,25 @@ const KB = Keybinds.create({
   classes: { button: 'btn sm', primary: 'btn gold sm' }
 });
 // steering input: keys, mouse, touch drag, screen halves or tilt all become one number from -1 to 1
+// controllers (../controls.js): the stick steers as finely as a dragged thumb
+const padIn = { x: 0, l: false, r: false };
+const PAD = Controls.pad({
+  playing: () => G.mode === 'run' && !G.paused && !overlayNow,
+  move: x => { padIn.x = x; },
+  buttons: { a: 'go', y: 'again', left: 'l', right: 'r' },
+  press: (k, on) => { if (k === 'l' || k === 'r') padIn[k] = on; else if (on && (G.over ? G.deadT > 0.15 : k === 'again')) restart(); },
+  labels: { move: 'Steer', again: 'Again' },
+  pause: showPause,
+  resume: () => { if (overlayNow === 'pause') resume(); },
+  back: () => { if (G.mode === 'menu' && overlayNow === 'menu') return; return false; },
+  first: '#resume,#again,#setDone,#howGo,#runBtn',
+  change: on => { if (on) AU.init(); }
+});
 const IN = { drag: null, halves: new Map(), mouseX: null, mouseT: 0, tilt: null, tilt0: null, tiltOn: false, lastKey: 0 };
 function steerInput() {
   let x = 0; const kl = KB.held('left', keys), kr = KB.held('right', keys);
   if (kl || kr) { x = (kr ? 1 : 0) - (kl ? 1 : 0); if (kl && kr) x = IN.lastKey; return x * Math.min(1, set.sens); }
+  if (PAD.on) return padIn.l !== padIn.r ? (padIn.r ? 1 : -1) * Math.min(1, set.sens) : clampN(padIn.x * set.sens, -1, 1);
   if (IN.drag) { const w = Math.min(innerWidth, innerHeight) * 0.17; return clampN((IN.drag.x - IN.drag.x0) / w * set.sens, -1, 1); }
   if (IN.halves.size) { let last = null; for (const v of IN.halves.values()) last = v; return last * Math.min(1, set.sens); }
   if (set.tilt && IN.tilt != null && IN.tilt0 != null) return clampN((IN.tilt - IN.tilt0) / 20 * set.sens, -1, 1);
@@ -1936,7 +1953,7 @@ function showOver() {
   $('oDist').innerHTML = NUM(G.runD) + '<small> m</small>'; $('oScore').textContent = NUM(G.runScore); $('oGems').textContent = NUM(G.gemsRun);
   $('oBest').textContent = fmtM(G.daily ? dailyBest().bestD : save.od.bestD); $('oNew').hidden = !G.newBest;
   const u = $('oUnlock'); u.hidden = !G.opened.length; if (G.opened.length) { u.textContent = TX('New ball: {n}', { n: G.opened.map(b => b.name).join(', ') }); AU.play('unlock'); }
-  $('oKey').textContent = touchUI ? TX('Tap Again to go straight back in') : TX('Space, Enter or R: again · Esc: title');
+  $('oKey').textContent = PAD.on ? '' : touchUI ? TX('Tap Again to go straight back in') : TX('Space, Enter or R: again · Esc: title');
   showOverlay('over'); $('again').focus({ preventScroll: true });
 }
 
@@ -2114,6 +2131,7 @@ function frame(now) {
   if (!G.manual) stepFrame(now);
 }
 function stepFrame(now) {
+  PAD.poll();
   let dt = (now - last) / 1000; last = now; if (!(dt > 0)) dt = 0; if (dt > 0.1) dt = 0.1;
   if (G.st && !G.paused && !G.freeze) {
     acc += dt; let n = 0;
@@ -2232,7 +2250,8 @@ addEventListener('keydown', e => {
   if (G.mode === 'menu' && overlayNow === 'menu' && (c === 'Enter' || c === 'Space') && document.activeElement === document.body) { e.preventDefault(); startRun(false); }
 });
 addEventListener('keyup', e => keys.delete(e.code));
-addEventListener('blur', () => { keys.clear(); IN.drag = null; IN.halves.clear(); if (G.mode === 'run' && !G.over) showPause(); });
+Controls.letGo(() => { keys.clear(); IN.drag = null; IN.halves.clear(); halvesUi(); });
+addEventListener('blur', () => { if (G.mode === 'run' && !G.over) showPause(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden && G.mode === 'run' && !G.over) showPause(); });
 // mouse and touch on the view
 canvas.addEventListener('pointerdown', e => {
