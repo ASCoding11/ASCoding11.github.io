@@ -17,6 +17,7 @@ viewer written for the site draws it. Nothing in the repo needs the plugin any m
 
     node .claude/scripts/gen_code_map.mjs            make it again, seal it and save it
     node .claude/scripts/gen_code_map.mjs --check    say whether the saved map is behind the code, and where
+    node .claude/scripts/gen_code_map.mjs --again    save it even if nothing on it changed: a new date and line count
     node .claude/scripts/gen_code_map.mjs --print    print the map as plain JSON and save nothing
 
 Plain Node, nothing to install, about a second. It writes two files in `codemap/`, to commit together:
@@ -51,6 +52,12 @@ tour, which is written by hand. Everything else comes from the code:
   `groupOf` in `code_map.json` puts a file somewhere else by name (the Shop and looks group is made that way). A file
   nothing loads lands in "Not loaded by anything found", which shows only when it has something in it.
 - **Games and pages.** Every other page in the repo, with the shared files it loads and its name from `README.md`.
+- **Lines of code written so far** (Arjun, December 2026): one line beside the title, and in the admin page's line above
+  the frame. It counts every `.html`, `.js`, `.mjs`, `.css` and `.py` file in the whole repo, games, tools and tests
+  included, without the outside libraries or Deepword's built answer data (`code` and `notCode` in `code_map.json`: `lib/`,
+  `*.min.js`, `colyseus.js`, `deepword/bank/`).
+  It is the count on the day the map was made, and a changed count alone doesn't make the map "behind": `--again`
+  saves a fresh one.
 
 A new shared script appears on the map by itself the next time the map is made, once git tracks it (`git add`): the
 script reads only tracked files. The tour doesn't: a step whose file

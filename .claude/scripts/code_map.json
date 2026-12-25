@@ -149,5 +149,18 @@
   },
   "says": {
     "sw.js": "keeps for offline"
-  }
+  },
+  "code": [
+    "**.html",
+    "**.js",
+    "**.mjs",
+    "**.css",
+    "**.py"
+  ],
+  "notCode": [
+    "lib/**",
+    "**.min.js",
+    "e63334287a3deaa3/colyseus.js",
+    "e63334287a3deaa3/deepword/bank/**"
+  ]
 }

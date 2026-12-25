@@ -26,10 +26,16 @@ test('the map can be made from the repo as it is, and holds together', async () 
   assert.ok(has('e63334287a3deaa3/social.js', 'e63334287a3deaa3/adminkey.js'), 'social.js seals with adminkey.js');
   assert.ok(has('e63334287a3deaa3/wallet.js', 'functions/api/wallet/index.js', 'calls'), 'wallet.js calls the wallet function');
   assert.ok(m.places.filter(p => p.loads.includes('e63334287a3deaa3/stats.js')).length > 30, 'most games load stats.js');
+  // the count of lines of code: the whole repo's, so far more than the files on the map hold, and no outside library in it
+  assert.ok(Number.isInteger(m.code.lines) && m.code.lines > m.files.reduce((n, f) => n + f.lines, 0) && m.code.files > m.files.length + m.places.length / 2, JSON.stringify(m.code));
 });
 
 test('the script reads tags, lists and paths in code, and not the pieces of an address', async () => {
-  const { refsIn, apiCallsIn, givesIn, readIndex, openingWords, codeOnly } = await gen();
+  const { refsIn, apiCallsIn, givesIn, readIndex, openingWords, codeOnly, countLines, buildMap } = await gen();
+  assert.deepEqual(['', 'a', 'a\n', 'a\nb', 'a\nb\n', '\n\n'].map(s => countLines(Buffer.from(s))), [0, 1, 1, 2, 2, 2]);
+  const made = { 'a.js': 'x\ny\n', 'b/c.html': '<p>\n</p>', 'lib/big.js': '1\n2\n3\n4\n', 'd.min.js': 'z\n', 'notes.md': 'words\n' };
+  const small = buildMap({ files: Object.keys(made), read: f => made[f], bytes: f => Buffer.from(made[f]), config: { files: ['a.js'], groups: [{ id: 'site', name: 'Every page', about: '' }], code: ['**.js', '**.html'], notCode: ['lib/**', '**.min.js'] } });
+  assert.deepEqual(small.code, { lines: 4, files: 2 }, 'outside libraries and files that are not code stay out of the count');
   const page = refsIn('a/index.html', '<link rel="stylesheet" href="/site.css?v=2"><link rel="icon" href="/i.png"><script src="../kit.js"></script><div data-looks="../lookfx.js locker.js"></div><a href="/about/">x</a>');
   assert.deepEqual(page.map(r => r.how + ' ' + r.ref), ['loads /site.css?v=2', 'loads ../kit.js', 'links to /about/', 'loads when needed ../lookfx.js', 'loads when needed locker.js']);
   const js = refsIn('a/x.js', "var BASE = '/a/'; s.src = BASE + 'late.js'; p === BASE + d + '/index.html'; location.replace('/a/'); import('./m.js'); fetch('/data/list.json')");
@@ -109,8 +115,9 @@ test('the viewer finds a file by its name or its notes, and a game by its name',
 
 test('the admin page says what the map shows, and says so when the saved map is an older kind', async () => {
   const mapLine = new Function('return ' + fn(ADMIN, 'function mapLine'))(), m = await map();
-  assert.match(mapLine({ ...m, made: '2026-12-25', gaps: [] }), new RegExp('^\u2713 Your own code map, complete: the ' + m.files.length + ' files the pages and games share, as they were on December 25, 2026\\.'));
-  assert.match(mapLine({ ...m, gaps: ['a', 'b'] }), /^Your own code map, with 2 things to tidy/); assert.match(mapLine({ ...m, gaps: ['a'] }), /with 1 thing to tidy/);   // no tick: the line stays plain, not green
+  assert.match(mapLine({ ...m, made: '2026-12-25', gaps: [], code: { lines: 1234567, files: 9 } }), new RegExp('^\u2713 Your own code map, complete\\. 1,234,567 lines of code written so far\\. The map: the ' + m.files.length + ' files the pages and games share, as they were on December 25, 2026\\.'));
+  assert.match(mapLine({ ...m, made: '2026-12-25', gaps: [], code: undefined }), /^\u2713 Your own code map, complete\. The map: the /);   // a map saved before the count was added
+  assert.match(mapLine({ ...m, gaps: ['a', 'b'] }), /^Your own code map, with 2 things to tidy \(its opening panel says what\)\. /); assert.match(mapLine({ ...m, gaps: ['a'] }), /with 1 thing to tidy/);   // no tick: the line stays plain, not green
   assert.match(src(ADMIN), /note\.style\.color=note\.textContent\.charAt\(0\)==='\\u2713'\?'var\(--up\)'/);
   assert.match(mapLine({ project: { analyzedAt: '2026-12-25' }, nodes: [] }), /older kind/); assert.match(mapLine(null), /older kind/);
   assert.match(src(ADMIN), /f\.src='codemap\/'/);

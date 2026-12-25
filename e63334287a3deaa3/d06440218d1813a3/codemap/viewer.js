@@ -86,6 +86,7 @@
       links: [{ from: 'home.html', to: 'kit/signin.js', how: 'loads' }, { from: 'home.html', to: 'lobby.html', how: 'links to' }, { from: 'lobby.html', to: 'kit/signin.js', how: 'loads' }, { from: 'lobby.html', to: 'kit/scores.js', how: 'loads' },
         { from: 'kit/scores.js', to: 'kit/signin.js', how: 'uses', what: ['window.Who'] }, { from: 'kit/scores.js', to: 'kit/words.js', how: 'loads when needed' }, { from: 'kit/shop.js', to: 'server/wallet.js', how: 'calls', what: ['/api/wallet'] }, { from: 'server/wallet.js', to: 'server/lib.js', how: 'imports' }],
       places: [{ id: 'games/pong/index.html', at: 'games/pong/', name: 'Pong (made up)', kind: 'game', notes: '', loads: ['kit/scores.js', 'kit/signin.js'] }, { id: 'games/maze/index.html', at: 'games/maze/', name: 'Maze (made up)', kind: 'game', notes: '', loads: ['kit/shop.js', 'kit/signin.js'] }],
+      code: { lines: 12345, files: 10 },
       tour: [{ file: 'home.html', title: 'A first step', text: 'A tour step chooses a file and says something about it.' }, { file: 'kit/scores.js', title: 'A second step', text: 'Next and Back move through the steps.' }], gaps: []
     };
   }
@@ -109,6 +110,7 @@
     $('wait').hidden = true; $('app').hidden = false;
     $('sum').textContent = plural(map.files.length, 'file') + ' · ' + plural(map.links.length, 'link') + ' · as of ' + day(map.made);
     if (note) { $('flag').textContent = note; $('flag').hidden = false; }
+    if (map.code && map.code.lines) { $('loc').textContent = map.code.lines.toLocaleString('en-US') + ' lines of code written so far'; $('loc').hidden = false; }
     // The mark beside the title: complete when the script found nothing to tidy (no tour step or named file gone missing).
     var gaps = (map.gaps || []).length, done = $('done'); sampleMap = !!note;
     done.textContent = gaps ? plural(gaps, 'thing') + ' to tidy' : '\u2713 Complete';   // (the sample shows the mark as the real map does; its amber bar says it is made up)

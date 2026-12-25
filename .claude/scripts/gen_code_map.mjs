@@ -2,6 +2,7 @@
 // The admin page's Code map, made from this repo itself. Notes: _docs/site/code-map.md
 //   node .claude/scripts/gen_code_map.mjs            make the map again, seal it to the admin key and save it
 //   node .claude/scripts/gen_code_map.mjs --check    say whether the saved map is behind the code (exit code 1 if it is)
+//   node .claude/scripts/gen_code_map.mjs --again    make and save it even if nothing on it changed (a new date and line count)
 //   node .claude/scripts/gen_code_map.mjs --print    print the map as plain JSON and save nothing
 // What goes on the map, the groups and the tour are in code_map.json, next to this file. Everything else is read from
 // the code: which file loads which, which calls a server function, which uses what another one hands the page, and
@@ -129,6 +130,9 @@ export function apiCallsIn(text) {
   return [...out];
 }
 
+// How many lines a file has, from its bytes: one for each line end, and one more for a last line without one.
+export function countLines(buf) { let n = 0; for (let i = 0; i < buf.length; i++) if (buf[i] === 10) n++; return buf.length && buf[buf.length - 1] !== 10 ? n + 1 : n; }
+
 // What a script hands the rest of the page: window.Something = ...
 export function givesIn(text) {
   const out = new Set();
@@ -137,7 +141,7 @@ export function givesIn(text) {
 }
 
 // ---------- the map ----------
-export function buildMap({ root = ROOT, config, files = repoFiles(root), read = f => fs.readFileSync(path.join(root, f), 'utf8'), today = new Date().toISOString().slice(0, 10), commit = '' } = {}) {
+export function buildMap({ root = ROOT, config, files = repoFiles(root), read = f => fs.readFileSync(path.join(root, f), 'utf8'), bytes = f => fs.readFileSync(path.join(root, f)), today = new Date().toISOString().slice(0, 10), commit = '' } = {}) {
   config = config || JSON.parse(fs.readFileSync(path.join(HERE, 'code_map.json'), 'utf8'));
   const all = new Set(files), onMap = matcher(config.files), leftOut = matcher(config.leaveOut), noPlace = matcher(config.notPlaces);
   const index = all.has('README.md') ? readIndex(read('README.md')) : readIndex('');
@@ -263,8 +267,11 @@ export function buildMap({ root = ROOT, config, files = repoFiles(root), read = 
     }),
     links: [...links.values()].sort((a, b) => a.from < b.from ? -1 : a.from > b.from ? 1 : a.to < b.to ? -1 : 1).map(l => l.what ? { ...l, what: l.what.sort() } : l),
     places: places.map(p => ({ id: p.id, at: p.at, name: p.name, kind: p.kind, notes: p.notes, loads: p.loads })).sort((a, b) => a.id < b.id ? -1 : 1),
-    tour: [], gaps: []
+    code: { lines: 0, files: 0 }, tour: [], gaps: []
   };
+  // How much code the whole repo holds: every page, script, style and tool, without the outside libraries (code_map.json: code, notCode).
+  const isCode = matcher(config.code), notCode = matcher(config.notCode);
+  for (const f of files) if (isCode(f) && !notCode(f)) { out.code.lines += countLines(bytes(f)); out.code.files++; }
   // The tour: written by hand in code_map.json. A step whose file has gone is left out and listed in gaps.
   const have = new Set(mapped), fill = s => s.replace(/\{(\w+)\}/g, (_, k) => ({ files: mapped.length, links: out.links.length, places: places.length, games: places.filter(p => p.kind === 'game').length }[k] ?? '{' + k + '}'));
   for (const s of config.tour || []) {
@@ -310,7 +317,7 @@ export async function seal(map, adminKeySource) {
 
 // ---------- run ----------
 async function main() {
-  const args = process.argv.slice(2), known = ['--check', '--print'];
+  const args = process.argv.slice(2), known = ['--check', '--print', '--again'];
   for (const a of args) if (!known.includes(a)) { console.error('No such option: ' + a + '\nSee the top of this file.'); process.exit(2); }
   let commit = ''; try { commit = execFileSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim(); } catch (e) { /* not a git checkout: the map just doesn't say */ }
   const map = buildMap({ commit }), stampFile = path.join(ROOT, OUT, 'stamp.json'), mapFile = path.join(ROOT, OUT, 'map.txt');
@@ -330,12 +337,12 @@ async function main() {
     if (fine) { console.log(`The saved map (${saved.made}) matches the code: ${stamp.files} files, ${stamp.links} links.`); return; }
     console.log(`The saved map (${saved.made}) is behind:`); say(d); other(); console.log('Run node .claude/scripts/gen_code_map.mjs to make it again.'); process.exit(1);
   }
-  if (fine) { console.log(`Nothing to do: the saved map (${saved.made}) already matches the code.`); return; }
+  if (fine && !args.includes('--again')) { console.log(`Nothing to do: the saved map (${saved.made}) already matches the code. (--again saves it anyway, with today's date and line count.)`); return; }
   const sealed = await seal(map, adminKey);
   stamp.box = boxMark(sealed);
   fs.writeFileSync(mapFile, sealed + '\n');
   fs.writeFileSync(stampFile, JSON.stringify(stamp, null, 1) + '\n');
-  console.log(`Saved the map: ${stamp.files} files in ${map.groups.filter(g => map.files.some(f => f.group === g.id)).length} groups, ${stamp.links} links, ${stamp.places} games and pages, a tour of ${map.tour.length} steps.`);
+  console.log(`Saved the map: ${stamp.files} files in ${map.groups.filter(g => map.files.some(f => f.group === g.id)).length} groups, ${stamp.links} links, ${stamp.places} games and pages, a tour of ${map.tour.length} steps. ${map.code.lines.toLocaleString('en-US')} lines of code in ${map.code.files.toLocaleString('en-US')} files.`);
   if (saved) { say(d); other(); }
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main().catch(e => { console.error(e.stack || e); process.exit(2); });
