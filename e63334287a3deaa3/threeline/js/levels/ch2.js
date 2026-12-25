@@ -16,7 +16,7 @@
         return [
           { at: function () { var p = K.clearOn(r0, -2 * 98, -2 * 78); p.yaw = .8; return p; }, go: function* () {
             yield* K.talk(['c2_a1', 'c2_a2', 'c2_a3', 'c2_a4', 'c2_a5', 'c2_a6'], { shots: { c2_a1: { pos: new V3(r0.x - 12, r0.y + 5, r0.z - 14), at: new V3(r0.x + 14, r0.y + 1, r0.z + 26), fov: 55 }, c2_a3: 'keep', c2_a5: 'keep' } }); TL.Hud.tip('{trick} turns over in the air. Tricks mend you and fill your own move', 8);
-            TL.say('c2_b1'); TL.say('c2_b2'); TL.say('c2_b3'); yield* K.course(K.route(-2, -2, 'NENEE', { y: 25, wave: 6 }), { r: 7, time: 70, text: 'Deliver the soup', fail: 'The soup went cold' }); K.last.left && TL.Hud.toast('Still warm'); TL.say('c2_b4'); yield 2.5; } },
+            TL.say('c2_b1'); TL.say('c2_b2'); TL.say('c2_b3'); yield* K.course(K.route(-2, -2, 'NENEE', { y: 25, wave: 6 }), { r: 7, time: 70, add: 2, text: 'Deliver the soup', fail: 'The soup went cold' }); K.last.left && TL.Hud.toast('Still warm'); TL.say('c2_b4'); yield 2.5; } },
           { at: function () { return K.clearOn(fr); }, go: function* () {
             TL.say('c2_c1'); TL.say('c2_c2'); if (Math.hypot(G.player.c.x - fr.x, G.player.c.z - fr.z) > 16) yield* K.reach({ x: fr.x, y: fr.y + 1, z: fr.z }, 10, 'Find who is taking the lights', { stand: true }); TL.say('c2_c3', { now: 1 }); TL.say('c2_c4'); TL.Hud.tip('Dez hits harder at speed. Hold {sprint}, swing in, and {fire}', 9); yield* K.fight(K.area(fr), 'glow', [['hand', 'hand', 'thrower'], ['hand', 'hand', 'hand', 'thrower'], ['heavy', 'heavy', 'thrower']]); TL.say('c2_c5'); yield 1.6; } },
           { at: function () { return K.clearOn(fr); }, go: function* () {
