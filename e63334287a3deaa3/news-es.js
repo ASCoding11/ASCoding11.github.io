@@ -7,6 +7,22 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Golf Tour: tee off much sooner": "Golf Tour: sal a jugar mucho antes",
+    "Golf Tour": "Golf Tour",
+    "On a slow phone the menu is up in about a third of the time, and you tee off about seven seconds sooner.": "En un teléfono lento, el menú aparece en un tercio del tiempo y empiezas a jugar unos siete segundos antes.",
+    "The next hole gets ready while you line up your shots, so walking to it no longer freezes the game.": "El siguiente hoyo se prepara mientras apuntas tus golpes, así que pasar a él ya no congela el juego.",
+    "Pausing rests your phone instead of drawing the course behind the menu.": "Al pausar, tu teléfono descansa en vez de seguir dibujando el campo detrás del menú.",
+    "Boostball: a clear view in the goal": "Boostball: vista despejada en la portería",
+    "Boostball": "Boostball",
+    "The camera slides round the goalposts, so nothing hides your car when you defend.": "La cámara rodea los postes, así que nada tapa tu coche cuando defiendes.",
+    "Boostball: clearer to see, better to hear": "Boostball: se ve más claro y suena mejor",
+    "Name tags keep out of the ball's way and stop piling up.": "Los nombres dejan libre el balón y ya no se amontonan.",
+    "A faraway ball gets a small marker, so you never lose it.": "Un balón lejano lleva una pequeña marca para que nunca lo pierdas.",
+    "Sounds come from the side they happen on, and you can hear a rival driving up.": "Los sonidos vienen del lado donde ocurren, y oyes acercarse a un rival.",
+    "The crowd rises for shots and saves, and the last ten seconds tick down in red.": "El público se anima con los tiros y las paradas, y los últimos diez segundos suenan en rojo.",
+    "Change the volume from the pause menu on a computer.": "Cambia el volumen desde el menú de pausa en una computadora.",
+    "Switching tabs pauses a match against bots and silences the engine.": "Cambiar de pestaña pausa el partido contra bots y calla el motor.",
+    "Boostball": "Boostball",
     "Boostball online: matches that survive a bad signal": "Boostball en línea: partidos que aguantan la mala señal",
     "Boostball": "Boostball",
     "Everyone's clock now matches, so nobody gets away early at kickoff.": "Todos los relojes van a la par: nadie sale antes en el saque.",

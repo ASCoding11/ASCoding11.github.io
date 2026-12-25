@@ -41,7 +41,7 @@ export const GAMES = {
   'pitchside': { play: ['#tPlay', '#sGo'], pause: '#pauseB', restart: ['#pQuit', '#tPlay', '#sGo'], again: ['#oAgain', '#sGo'], wide: true },
   'fastbreak': { play: ['#tPlay', '#sGo'], pause: '#pauseB', restart: ['#pQuit', '#tPlay', '#sGo'], again: ['#oAgain', '#sGo'], wide: true },
   'putterby': { play: ['#solo'], pause: '#bMenu', restart: null },
-  'fairwild': { play: ['#tNew', '#sGo'], pause: '#bMenu', restart: ['#pQuit', '#tNew', '#sGo'], wide: true },
+  'fairwild': { play: ['#tNew', '#sGo'], pause: '#bMenu', restart: ['#pQuit', '#tNew', '#sGo'], wide: true, clock: 'skyU.uTime.value' },
   'kerfuffle': { play: ['#practice'], pause: '#tPause', restart: ['#leave', '#practice'], again: ['#again'], wide: true },
   'lunge-line': { play: ['#mBot'], pause: '#pauseBtn', restart: ['#pQuit', '#mBot'], again: ['#again'], wide: true },
   'bunkfall': { play: ['#bSolo'], pause: '#bPause', restart: ['#bQuit', '#bSolo'], again: ['#bAgain'], wide: true },
