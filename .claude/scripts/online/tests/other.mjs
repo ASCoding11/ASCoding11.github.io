@@ -23,7 +23,10 @@ const GAMES = {
 export async function page(lab, g, o = {}) {
   const p = await lab.player({ ...o, patch: GAMES[g].patch }); p.g = GAMES[g];
   if (o.clock) await p.ctx.addInitScript(ms => { const now = Date.now; Date.now = () => now() + ms; }, o.clock);
-  await p.open(p.g.url); return p;
+  await p.open(p.g.url);
+  // Hype Cycle Exchange shows its start screen before the sign-in is through, and Join only says "wait a moment" until then
+  if (g === 'hce') await until(() => p.eval(() => !!(window.__hce && __hce.uid)), 20000);
+  return p;
 }
 export const st = (p, f = 'state') => p.eval(([h, f]) => { const v = window[h][f]; return v === undefined ? null : JSON.parse(JSON.stringify(typeof v === 'function' ? v() : v)); }, [p.g.hook, f]);
 export const press = (p, re) => p.eval(s => { const b = [...document.querySelectorAll('button')].find(b => new RegExp(s, 'i').test(b.textContent) && b.getClientRects().length && !b.disabled); if (b) b.click(); return !!b; }, re);
