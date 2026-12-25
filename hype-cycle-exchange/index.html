@@ -822,15 +822,13 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
 
   function showNotice(text){ const n = $("notice"); n.textContent = text; n.hidden = !text; }
 
-  if (!window.firebase || String(FIREBASE_CONFIG.apiKey).startsWith("PASTE")){
-    showNotice("Setup isn't finished: paste your Firebase settings into FIREBASE_CONFIG near the top of index.html. See README.md for the steps.");
-    return;
-  }
+  // Only the class games need Firebase. The Daily Challenge doesn't, so the page carries on without it (some school networks block it).
+  const setUp = !String(FIREBASE_CONFIG.apiKey).startsWith("PASTE"), linked = setUp && !!(window.firebase && firebase.auth && firebase.firestore);
+  if (linked) firebase.initializeApp(FIREBASE_CONFIG);
+  const auth = linked ? firebase.auth() : null, fs = linked ? firebase.firestore() : null;
 
-  firebase.initializeApp(FIREBASE_CONFIG);
-  const auth = firebase.auth(), fs = firebase.firestore();
-
-  let uid = null, code = null, isHost = false;
+  let uid = null, code = null, isHost = false, apart = ""; // apart: why the class games can't be reached, "" when they can
+  const NOT_YET = "Not connected to the class games yet. Wait a moment and try again.";
   let state = null, players = [], me = null, revealed = {};
   let unsubs = [], busy = false, resetArmed = false;
 
@@ -1273,7 +1271,7 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
   /* ---------- shared with daily.js ---------- */
   window.HCE = {money, pct, SFX, toast, tradeFx, why, lineChart,
     hideAll(){ $("landing").hidden = true; $("game").hidden = true; $("clockBox").hidden = true; showNotice(""); },
-    showMenu(){ if (code) showGame(); else showLanding(); render && state && render(); }};
+    showMenu(){ if (code) showGame(); else { showLanding(); if (apart) showNotice(apart); resume(); } render && state && render(); }};
 
   /* ---------- views ---------- */
   function showLanding(){
@@ -1869,6 +1867,7 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
     ev.preventDefault();
     const c = $("joinCode").value.trim().toUpperCase(), name = $("joinName").value.trim().slice(0, 28);
     if (!c || !name) return;
+    if (!uid){ say("joinMsg", NOT_YET, "err"); return; }
     say("joinMsg", "Joining…");
     try {
       const g = await fs.collection("games").doc(c).get();
@@ -1876,8 +1875,7 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
       const pref = fs.collection("games").doc(c).collection("players").doc(uid);
       const existing = await pref.get();
       if (!existing.exists) await pref.set({name, cash: START_CASH, pos: {}, lots: {}, lossBank: 0, taxPaid: 0, trades: 0, joinedAt: Date.now()});
-      code = c; store.set("hce.code", c); say("joinMsg", "");
-      subscribe();
+      say("joinMsg", ""); enter(c);
     } catch (e){ say("joinMsg", "Couldn't join. Check your internet connection and try again.", "err"); }
   });
 
@@ -1912,6 +1910,7 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
         if (!ok) throw new Error("securities");
       }
     } catch (e){ say("hostFormMsg", "That file isn't a valid rounds.json. Use the rounds.json that came with the game.", "err"); return; }
+    if (!uid){ say("hostFormMsg", NOT_YET, "err"); return; }
     say("hostFormMsg", "Creating game…");
     try {
       let c = newCode();
@@ -1928,8 +1927,7 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
       rounds.forEach((r, i) => batch.set(ref.collection("secret").doc("r" + (i + 1)), {n: i + 1, title: r.title, macro: r.macro, moves: r.moves, prices: r.prices, stats: r.stats || null, order: r.order || null, briefing: r.briefing || null}));
       if (data.reveal) batch.set(ref.collection("secret").doc("meta"), data.reveal);
       await batch.commit();
-      code = c; store.set("hce.code", c); say("hostFormMsg", "");
-      subscribe();
+      say("hostFormMsg", ""); enter(c);
     } catch (e){ say("hostFormMsg", "Couldn't create the game. Check that the Firestore rules from firestore.rules are published.", "err"); }
   });
 
@@ -2038,33 +2036,56 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
   });
 
   /* ---------- boot ---------- */
-  showNotice("Connecting…");
-  auth.onAuthStateChanged(async u => {
-    if (!u) return;
-    uid = u.uid; showNotice("");
-    if (window.HCEDaily && window.HCEDaily.isOpen()){ showLanding(); return; } // playing the daily; stay there
-    const saved = store.get("hce.code");
-    if (saved){
-      try {
-        const g = await fs.collection("games").doc(saved).get();
-        if (g.exists){ code = saved; subscribe(); return; }
-      } catch (e){}
-      store.del("hce.code");
-    }
-    showLanding();
-  });
-  // School Wi-Fi drops the first try now and then, so keep trying quietly. (If it never works for anyone, check that
-  // Anonymous sign-in is on in Firebase: Security → Authentication → Sign-in method.)
-  let tries = 0, again = 0;
-  function signIn(){
-    clearTimeout(again); if (uid) return;
-    auth.signInAnonymously().catch(() => {
-      showNotice("Can't reach the game right now. Check your internet connection; if you're on a school or work network it may be blocking the game, so try another one. This page keeps trying by itself.");
-      again = setTimeout(signIn, Math.min(60, 5 * 2 ** tries++) * 1000);
-    });
+  // The start screen waits for the sign-in, so a player who is in a class game goes straight back to it. When the class games can't be
+  // reached it opens anyway, with the reason above it: the Daily Challenge works without them.
+  const onDaily = () => !!window.HCEDaily && window.HCEDaily.isOpen();
+  function cantReach(text){
+    apart = text;
+    if (onDaily()) return; // no word about class games over the Daily; showMenu says it afterwards
+    showNotice(text);
+    if (!code && $("landing").hidden) showLanding();
   }
-  addEventListener("online", signIn);
-  signIn();
+  function enter(c){ code = c; store.set("hce.code", c); apart = ""; showNotice(""); subscribe(); }
+  // Back into the class game this player was in: once signed in, and again when the Daily closes. Not once they have started on Join or Host.
+  let looking = false, choosing = false;
+  ["joinForm", "hostForm"].forEach(f => ["input", "submit"].forEach(e => $(f).addEventListener(e, () => { choosing = true; })));
+  async function resume(){
+    const saved = store.get("hce.code");
+    if (!uid || !saved || code || looking || choosing) return;
+    looking = true;
+    let g = null; try { g = await fs.collection("games").doc(saved).get(); } catch (e){}
+    looking = false; apart = "";
+    if (code || onDaily()) return; // the code is kept: closing the Daily comes back here
+    showNotice("");
+    if (g && g.exists && !choosing){ enter(saved); return; }
+    if ($("landing").hidden) showLanding();
+    if (g && !g.exists) store.del("hce.code");
+    else if (!g) showNotice("Couldn't get back into your class game " + saved + ". Check your internet connection, then reload this page to try again.");
+  }
+  if (!linked) cantReach(setUp ? "The class games didn't load, so you can't join or host one right now. The Daily Challenge still works. If you're on a school or work network it may be blocking them: try another one, then reload this page."
+    : "Setup isn't finished: paste your Firebase settings into FIREBASE_CONFIG near the top of index.html. See README.md for the steps. The Daily Challenge works without them.");
+  else {
+    showNotice("Connecting…");
+    setTimeout(() => { if (!apart && (!uid || looking)) cantReach("Still connecting to the class games. You can play the Daily Challenge while you wait."); }, 3000);
+    auth.onAuthStateChanged(u => {
+      if (!u) return;
+      uid = u.uid; apart = ""; showNotice("");
+      if (code || onDaily()) return; // playing already; stay there
+      if (store.get("hce.code") && !choosing) resume(); else if ($("landing").hidden) showLanding();
+    });
+    // School Wi-Fi drops the first try now and then, so keep trying quietly. (If it never works for anyone, check that
+    // Anonymous sign-in is on in Firebase: Security → Authentication → Sign-in method.)
+    let tries = 0, again = 0;
+    const signIn = () => {
+      clearTimeout(again); if (uid) return;
+      auth.signInAnonymously().catch(() => {
+        cantReach("Can't reach the class games right now, so you can't join or host one yet. The Daily Challenge still works. Check your internet connection; if you're on a school or work network it may be blocking them, so try another one. This page keeps trying by itself.");
+        again = setTimeout(signIn, Math.min(60, 5 * 2 ** tries++) * 1000);
+      });
+    };
+    addEventListener("online", signIn);
+    signIn();
+  }
 })();
 </script>
 <script src="daily.js"></script>
