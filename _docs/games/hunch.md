@@ -8,8 +8,8 @@ answers (common, school-safe, no plurals) and 6,334 more allowed guesses (8,353 
 checked by a script (five letters a–z, no repeats, every answer also a guess, a blocklist for rude words). `ANSWERS`
 is already in daily order (a fixed seeded shuffle): day n after 1 November 2026 (puzzle #n+1, from the player's
 local date) uses `ANSWERS[n % length]`, so new answers must be **appended** to keep past days unchanged. Scoring
-marks greens first, then yellows only for as many copies as the answer has left. Hard mode (Settings, only before a
-game's first guess) makes every green stay put and every found letter be reused; High contrast swaps green/yellow
+marks greens first, then yellows only for as many copies as the answer has left. Hard mode (Settings, before a
+game's first guess, or once it is over: then it is about the next one) makes every green stay put and every found letter be reused; High contrast swaps green/yellow
 for orange/blue. Unlimited mode picks random answers and never touches daily stats; a half-done one is kept, and one
 that is over is not brought back (a new one starts). Storage: the shared daily record
 `daily:hunch` (`{ v:1, days:{YYYYMMDD:{done,win,score,tries,time,hard?}}, played, wins, streak, maxStreak, last,
