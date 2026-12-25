@@ -1,0 +1,17 @@
+{
+  "kind": "fix",
+  "title": "Hunch and Fourcast: Unlimited always has a puzzle ready",
+  "tags": [
+    "Hunch",
+    "Fourcast"
+  ],
+  "items": [
+    "Come back to Unlimited after finishing a puzzle and a new one is waiting. Before, the old board came back and no key did anything."
+  ],
+  "es": {
+    "Hunch and Fourcast: Unlimited always has a puzzle ready": "Hunch y Fourcast: Unlimited siempre tiene un puzle listo",
+    "Come back to Unlimited after finishing a puzzle and a new one is waiting. Before, the old board came back and no key did anything.": "Vuelve a Unlimited después de terminar un puzle y te espera uno nuevo. Antes volvía el tablero viejo y ninguna tecla hacía nada.",
+    "Hunch": "Hunch",
+    "Fourcast": "Fourcast"
+  }
+}

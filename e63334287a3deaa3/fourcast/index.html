@@ -361,7 +361,9 @@ function startDaily(){
 function startFree(fresh){
   G.mode='free';G.cur='';G.busy=false;
   const p=!fresh&&ls.get(SLUG+':free',null);
-  if(p&&Array.isArray(p.a)&&p.a.length===BOARDS&&p.a.every(w=>VALID.has(w))&&Array.isArray(p.g)){G.ans=p.a;G.guesses=p.g.filter(w=>VALID.has(w)).slice(0,ROWS);G.hard=!!p.hard;G.freeN=+p.n||0}
+  // a puzzle that is over isn't brought back: it would be a board on which no key does anything
+  const over=p&&Array.isArray(p.a)&&Array.isArray(p.g)&&(p.g.length>=ROWS||p.a.every(w=>p.g.indexOf(w)>=0));
+  if(p&&!over&&Array.isArray(p.a)&&p.a.length===BOARDS&&p.a.every(w=>VALID.has(w))&&Array.isArray(p.g)){G.ans=p.a;G.guesses=p.g.filter(w=>VALID.has(w)).slice(0,ROWS);G.hard=!!p.hard;G.freeN=+p.n||0}
   else{
     const a=[];while(a.length<BOARDS){const w=ANSWERS[Math.floor(Math.random()*ANSWERS.length)];if(a.indexOf(w)<0)a.push(w)}
     G.ans=a;G.guesses=[];G.hard=S.hard;G.freeN=(p&&+p.n||ls.get(SLUG+':free',{}).n||0)+1;saveProgress();
