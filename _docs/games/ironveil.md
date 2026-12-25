@@ -1378,7 +1378,8 @@ two rounds of the M1, while the gun is still coming up from a run, or down and u
 wanting to fire stops a run (`W.shooting`, read by `js/player.js`), which goes on by itself when the thumb is still pushed
 forward half a second later. Until then Fire did nothing at all while you ran. Aim is a button you press once, so it is easily
 left on: since 25 December 2026 the left thumb pushed far forward for a quarter of a second puts it away and you run (`off` in
-`I.poll`, `js/input.js`); an Aim pressed while you already run stays on. **Aim help** (`aimHelp`, `js/player.js`,
+`I.poll`, `js/input.js`); an Aim pressed while you already run stays on. Fire on a gun without a round
+left for it brings up the other gun, if that has any (`js/weapon.js`; it used to click and no more). **Aim help** (`aimHelp`, `js/player.js`,
 numbers in `MO.TUNE.help`; Settings > Aim help, on to begin with, shown only on touch screens; saved as `help`): the look
 is half as fast while the middle of the view is on a man, not for a quick swipe; the view goes half the way with him as he
 or you move, only while a thumb is busy; and pressing Aim within about 6 degrees of him brings the sights to his edge. It
