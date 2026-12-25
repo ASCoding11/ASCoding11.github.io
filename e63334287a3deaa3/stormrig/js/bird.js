@@ -225,7 +225,7 @@
     }
     function finish(at, d, up) {
       F.ring(at.x, at.y, at.z, .3, 4.6, .42, [.86, .9, .98], { n: d, a: .5, look: 1 }); F.sparks(at.x, at.y, at.z, d.x * .4, up ? 1 : -.7, d.z * .4, 26, { speed: 15 }); F.arcs(at.x, at.y, at.z, 2.2, 3); S.flare = 1; Cam.punch(-3); A().play('jetKick', { vol: .7, rate: .85 }); A().play('landH', { vol: .5, rate: 1.2 });
-      if (grounded()) { F.ring(P.pos.x, P.pos.y + .1, P.pos.z, .5, 3.6, .4, [.6, .57, .52], { look: 1, a: .5 }); F.puff(P.pos.x, P.pos.y + .1, P.pos.z, 7, { s0: .4, s1: 2.2, speed: 3.4, col: [.42, .4, .37], area: .4 }); }
+      if (grounded()) { F.ring(P.pos.x, P.pos.y + .1, P.pos.z, .5, 3.6, .4, [.6, .57, .52], { look: 1, a: .5 }); F.puff(P.pos.x, P.pos.y + .1, P.pos.z, 6, { s0: .3, s1: 1.4, speed: 4.6, a: .45, col: [.42, .4, .37], area: .6 }); }
     }
     // A fist on something that moves (a gunboat makes eleven metres a second): whoever stopped dead there was run over by her cabin. They come off it backwards and up, and go along with it
     function recoil(f, d, k) { if (grounded() || !f.grip) { P.vel.multiplyScalar(.12); return; } P.vel.set(-d.x, 0, -d.z).normalize().multiplyScalar(k); P.vel.y = 2.6 + k * .3; if (S.hump) { P.vel.multiplyScalar(.3); P.vel.y = 10; } if (f.vel) { P.vel.x += f.vel.x; P.vel.z += f.vel.z; } S.liftT = S.hump ? .34 : .16; S.hump = 0; }   // (from astern the cabin is at their back: up, then)
