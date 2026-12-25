@@ -144,6 +144,8 @@
   // changes or hides under a thumb can't stick.
   var touch = { stick: null, look: null, held: {}, aim: false }, tEl = {};
   function setTouchAim(on) { if (touch.aim !== on) { touch.aim = on; if (tEl.aim) tEl.aim.classList.toggle('on', on); } }
+  // the radio's button lies where the left thumb steers, under the layer for the thumbs: a drag from there steers, a short tap is the next station (it did nothing at all before)
+  function overRadio(t) { var b = document.getElementById('radioBtn'); return !!b && document.elementsFromPoint(t.clientX, t.clientY).indexOf(b) >= 0 && getComputedStyle(b).opacity > 0.1; }
   function dropTouches() {
     for (var id in touch.held) touch.held[id].el.classList.remove('on');
     touch.held = {}; touch.stick = touch.look = null; setTouchAim(false);
@@ -162,7 +164,7 @@
           else { touch.held[t.identifier] = { act: act, el: b }; tapped[act] = true; b.classList.add('on'); look = act === 'fire'; }
           if (RP.haptic) RP.haptic('tick');
         } else if (t.clientX < window.innerWidth * 0.42 && !touch.stick) {
-          touch.stick = { id: t.identifier, x0: t.clientX, y0: t.clientY, x: t.clientX, y: t.clientY }; look = false;
+          touch.stick = { id: t.identifier, x0: t.clientX, y0: t.clientY, x: t.clientX, y: t.clientY, at: performance.now(), radio: overRadio(t) }; look = false;
           tEl.stick.style.left = (t.clientX - 60) + 'px'; tEl.stick.style.top = (t.clientY - 60) + 'px'; tEl.stick.classList.add('on');
         }
         if (look && !touch.look) touch.look = { id: t.identifier, x: t.clientX, y: t.clientY };
@@ -188,7 +190,7 @@
     function end(e) {
       for (var i = 0; i < e.changedTouches.length; i++) {
         var t = e.changedTouches[i], h = touch.held[t.identifier];
-        if (touch.stick && t.identifier === touch.stick.id) { touch.stick = null; tEl.stick.classList.remove('on', 'run'); tEl.knob.style.transform = ''; }
+        if (touch.stick && t.identifier === touch.stick.id) { if (e.type === 'touchend' && touch.stick.radio && performance.now() - touch.stick.at < 400 && Math.hypot(t.clientX - touch.stick.x0, t.clientY - touch.stick.y0) < 12) { tapped.radio = true; if (RP.haptic) RP.haptic('tick'); } touch.stick = null; tEl.stick.classList.remove('on', 'run'); tEl.knob.style.transform = ''; }
         if (touch.look && t.identifier === touch.look.id) touch.look = null;
         if (h) { h.el.classList.remove('on'); delete touch.held[t.identifier]; }
       }

@@ -25,7 +25,7 @@
   // Walter wrote down where to honk: said in the last street before City Hall (js/story/m01.js), where a thumb or a hand looks for the button
   var hooted = false; RP.on('horn', function () { hooted = true; });
   Hi.add('horn', { on: 'car', keys: ['horn'], pad: [10], t: 'Honk', touch: 'Honk: the button with the speaker, left of Brake', wait: 0.3, when: function (p, v) { var c = RP.Run.cur; return !!c && c.def.id === 'borrowed-time' && c.def.steps[c.step].id === 'hall' && Math.hypot(v.pos.x - 813, v.pos.z - 5215) < 230; }, done: function () { return hooted; } });
-  Hi.add('radio', { on: 'car', keys: ['radio'], pad: [13], t: 'Radio: next station', wait: 25, when: function (p, v) { return !v.ty.water && speed(v) > 5 && !RP.Run.cur; }, done: function () { return RP.In.down('radio'); } });
+  Hi.add('radio', { on: 'car', keys: ['radio'], pad: [13], t: 'Radio: next station', touch: 'Tap the radio for the next station', wait: 25, when: function (p, v) { return !v.ty.water && speed(v) > 5 && !RP.Run.cur; }, done: function () { return !!RP.Radio && !!RP.Radio.turned; } });
   Hi.add('switch', { keys: ['switch'], pad: ['switch'], t: 'Change over: Mara or Jonah', wait: 30, when: function () { return RP.HUD.maySwap(); }, done: function () { return swapped; } });
   var swapped = false; RP.on('switched', function () { swapped = true; });
   Hi.add('move', { on: 'foot', keys: ['up', 'left', 'down', 'right'], pad: ['Left stick'], t: 'Move', touch: 'Left thumb: move. Right thumb: look', wait: 5, when: function () { return moved < 1; }, done: function () { return moved >= 1; } });

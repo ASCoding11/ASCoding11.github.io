@@ -14,8 +14,9 @@ const look = name => ev(name => {
   });
   if (RP.touch) document.querySelectorAll('button, select, a.btn, input:not([type=checkbox])').forEach(e => { if (!vis(e) || e.closest('#touch')) return; const r = e.getBoundingClientRect(); if (r.width && r.bottom > 0 && r.top < h && (r.height < 36 || r.width < 36)) out.push('small: ' + (e.id || e.textContent.trim().slice(0, 20)) + ' ' + Math.round(r.width) + 'x' + Math.round(r.height)); });
   document.querySelectorAll('.screen:not([hidden]), .sheet').forEach(e => { if (!vis(e)) return; if (e.scrollHeight > e.clientHeight + 3 && !/auto|scroll/.test(getComputedStyle(e).overflowY)) out.push('more than fits: ' + (e.id || e.className) + ' ' + e.scrollHeight + ' in ' + e.clientHeight); });
-  return [...new Set(out)];
+  REACH().forEach(s => out.push('no finger reaches ' + s)); return [...new Set(out)];
 }, name);
+await p.addScriptTag({ url: 'tests/screens/reach-in.js' });
 let bad = 0; const see = async name => { await p.waitForTimeout(500); const L = await look(name); bad += L.length; log(name + ': ' + (L.length ? '' : 'fine')); L.slice(0, 14).forEach(s => log('   ' + s)); await shot(name); };
 const click = async s => ev(s => { const e = document.querySelector(s); if (!e) return false; e.click(); return true; }, s);
 await see('title');
