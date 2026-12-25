@@ -18,10 +18,24 @@ Nothing is for sale.
   in Node; its tuning is all in `CC.PH` and the trick tables under it. `levels.js` has the level builder
   (`CC.Builder`), the four levels and their goals (`CC.LEVELS`: After Hours, Block Party, Loading Bay, Overlook
   Park) and the lesson yard. `bots.js` has the bots (they press the same buttons as a player) and `CC.Duel`, the
-  trick duel's rules. `gfx.js` (window.CG) draws it: `ink()` is the halftone print shader every surface uses,
-  `CG.INKS` each level's colours, `CG.CREW`, `CG.DECKS` and `CG.FITS` what can be earned (`need` = goals done).
-  `audio.js` (window.CA) makes the sounds and four tunes. `main.js` is input, camera, goals, screens and online
+  trick duel's rules. The drawing is window.CG, in five files: `look.js` (light, surfaces, sky, picture), `gfx.js`
+  (the places and what stands in them, dust and sparks), `crew.js` (`CG.CREW`, `CG.DECKS` and `CG.FITS`, what can be
+  earned, `need` = goals done; the board, the skaters' clothes; `body.js` shapes the people), `rider.js` (how a skater
+  moves) and `art.js` (paint, wear, signs, people). `audio.js` (window.CA) makes the sounds and four tunes: hits are
+  worked out as the rings and bursts the real thing makes, rolling and grinding are noise read faster as you go faster,
+  through filters for what is under the wheels (`SURF`; triangles and ledges carry their material as `m`), and `CA.place`
+  gives each level its own air and echo. Every `CA.fx` name is listed at its top. Low graphics get a short echo. `main.js` is input, camera, goals, screens and online
   play; `es.js` the Spanish (trick and gap names stay in English on purpose).
+- **The look** (December 2026, an owner's call: as real as Powder Flip, in place of the halftone print). Everything is made
+  in code, in `look.js`. `LIGHT` has each place's sun, sky, haze and film settings, all in one table. `MATS` is one small
+  program for each surface (metres it covers, how deep its bumps are, the code); `bake` paints it once on the graphics
+  card into two pictures, colour with roughness and bumps with shade. `CG.warm` starts all of a place's programs together so
+  the driver compiles them side by side: a new surface must be in `MATS`, or loading gets slower. `CG.lit` is the one way
+  into the light: it gives any material the place's shadow, lamps, haze and, on Low, the film finish, so nothing is drawn
+  with a plain material. The sky is painted once for each place and is also what the haze fades to and what shiny things
+  reflect. The sun's shadow of a place is drawn once (`S.bake`, after everything still is in); only things marked
+  `userData.live` are in the small moving shadow round the skater. High adds soft shade in corners, glow, a slight blur
+  at the edges at speed and film grain. Low has none of those and no bumps, but the same light and colours.
 - **Skating.** The world is triangles plus rails. Transitions (`kind 1`) have a coping rail; going over it straight
   up is "vert" air, which is held to the coping's line so you always come back down on the ramp, unless Up is held
   to cross it. Balance on rails, lips and manuals is an upside-down pendulum that gets harder with time. A combo is
@@ -87,6 +101,13 @@ Nothing is for sale.
   to, and skipped when off screen), Block Party's shops, balconies, fire escapes and signs (`WALLS`, `SIGNS`),
   leaves, dust and birds (`AIR`), the board's trail and the speed streaks (off for people who ask for reduced
   motion). `CG.level` calls `CG.dress`.
+- **Weight** (December 2026). Steering is a lean: `tw` is the turn the board is really making, and it goes after the keys
+  at `PH.lean` and back at `PH.unlean`, slower the faster you roll. Carving scrubs a little speed (`PH.carve`), braking
+  builds up (`brk`), a push swells and tails off over the stroke, hard landings cost a little speed, and rough ground
+  costs more between pushes (`ROUGH`, from the surface name `levels.js` puts on each triangle as `m`; sound uses it too).
+  The numbers were set so bots score as they did before.
+- **Camera** (`camera` in `main.js`): low and close behind, wider with speed. It leans with `tw`, sinks on a landing (`C.dip`)
+  and moves a little like a hand holds it; none of that for people who ask for reduced motion.
 - **Walls**: `senseWall` in `core.js` bends a rolling skater away from walls too tall to skate (over 1.7 m), more
   when they steer away and not when they steer in. Ledges, rails and ramps never count, so lines that use them are
   unchanged. Hitting a wall in the air keeps about half the speed or more.
