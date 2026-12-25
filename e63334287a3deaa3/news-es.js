@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Hotspot: nothing covers your keys any more": "Hotspot: ya nada tapa tus teclas",
+    "Hotspot": "Hotspot",
+    "The Leaderboard and Ranked buttons no longer sit on the letter keys, the guess box or the far-to-near colour key.": "Los botones de la Tabla de posiciones y de Con ranking ya no quedan encima de las letras, del cuadro para adivinar ni de la escala de colores de lejos a cerca.",
+    "The Leaderboard is now the trophy at the top, and the Ranked switch is in Statistics.": "La Tabla de posiciones ahora es el trofeo de arriba, y el interruptor Con ranking está en Estadísticas.",
     "Backrooms Escape: into the maze much faster": "Backrooms Escape: entra al laberinto mucho más rápido",
     "Backrooms Escape": "Backrooms Escape",
     "The menu opens in a few seconds on a slow phone, and its buttons work straight away.": "El menú se abre en pocos segundos en un teléfono lento y sus botones funcionan al instante.",
