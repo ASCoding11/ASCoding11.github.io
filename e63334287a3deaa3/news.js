@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.188.33', title: 'Hype Cycle Exchange: see why a trade was refused', kind: 'fix',
+     tags: ['Hype Cycle Exchange'], items: [
+      'On a phone, the reason now shows right under the Buy or Sell button you tapped',
+      'Joining a class game on a phone opens at the top, with the news and the tabs in view']},
     {date: '2026-12-24', version: '2.188.32', title: 'Trivium: the whole question fits on a phone', kind: 'fix',
      tags: ['Trivium'], items: [
       'Played sideways, the question, all four answers and the Next button now fit on one screen.',

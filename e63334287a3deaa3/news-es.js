@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Hype Cycle Exchange: see why a trade was refused": "Hype Cycle Exchange: mira por qué se rechazó una operación",
+    "Hype Cycle Exchange": "Hype Cycle Exchange",
+    "On a phone, the reason now shows right under the Buy or Sell button you tapped": "En el móvil, el motivo aparece justo debajo del botón de comprar o vender que tocaste",
+    "Joining a class game on a phone opens at the top, with the news and the tabs in view": "Al unirte a una partida de clase en el móvil, se abre desde arriba, con las noticias y las pestañas a la vista",
     "Trivium: the whole question fits on a phone": "Trivium: la pregunta entera cabe en el móvil",
     "Trivium": "Trivium",
     "Played sideways, the question, all four answers and the Next button now fit on one screen.": "En horizontal, la pregunta, las cuatro respuestas y el botón Siguiente ahora caben en una pantalla.",
