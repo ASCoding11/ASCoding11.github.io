@@ -1316,6 +1316,7 @@
     // things: a build, helper or area you can pay for now; else an upgrade that is cheap next to the next of those, or
     // that is all there is within a few minutes' saving (once a new camp would double your sales that is the better thing
     // to do, and dear upgrades only put the next big one off); else the next build, helper or area to save for.
+    var SMALL = 0.07;   // (0.3 until 25 December 2026: the small ones queued up in front of the next build, $5.6K of them between the Oak Forest and the $1.5K workshop. Every new thing came later, and the camp earned less for it too)
     function cheapest() {
       var key = null, up = null;
       D.PADS.forEach(function (p) {
@@ -1334,7 +1335,7 @@
     function pickAim() {
       var c = cheapest(), key = c.key, up = c.up;
       if (key && key.left <= S.cash) return key.p;
-      if (up && (!key || up.left <= key.left * 0.3 || up.left < key.left && core.farOff(key.left) && core.legacyBoost() < 1)) return up.p;
+      if (up && (!key || up.left <= key.left * SMALL || up.left < key.left && core.farOff(key.left) && core.legacyBoost() < 1)) return up.p;
       return key ? key.p : null;
     }
     core.aim = function () {
