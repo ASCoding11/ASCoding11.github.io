@@ -508,6 +508,15 @@
   T.cmdKey = function (fn) {
     ['keydown', 'keyup'].forEach(function (k) { root.addEventListener(k, function (e) { if (e.key === 'Meta' || e.key === 'OS') fn(); }, true); });
   };
+  /* Which letter was pressed. `used` holds the letters the game reads ('wasde'). A letter it does not read counts by its place, named as on
+     a US keyboard: W, A, S and D stay side by side on a French keyboard (where they are Z, Q, S and D) and on a Russian one, and a Mac's
+     Option, which turns W into another sign, cannot leave a walking key down. Every other key comes back as e.key, in small letters. */
+  T.letter = function (e, used) {
+    var k = String(e.key || '').toLowerCase(), at = /^Key([A-Z])$/.exec(e.code || '');
+    if (k.length === 1 && used.indexOf(k) >= 0) return k;
+    at = at ? at[1].toLowerCase() : '';
+    return at && used.indexOf(at) >= 0 ? at : k;
+  };
   /* How much a wheel event zooms (over 1 = further away). A mouse's notch is about 10%, as ever; a trackpad sends dozens of tiny steps a
      second, so each one counts for its size, and a pinch (ctrlKey) for more. */
   T.zoomBy = function (e) {

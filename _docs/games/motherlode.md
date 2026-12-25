@@ -131,7 +131,8 @@ three bones are one of each.
 through stone, and a crackling rock blows a hole; nobody shows where the bone's seven pieces are, but the lamp gets
 warmer the nearer you are (`D.DIG.lamp`), and "Right beside it!" means one of the four squares next to the digger,
 which light up. In the mine and in the dig a letter with Cmd or Ctrl is left to the browser, and Cmd lets go
-of a held key (`T.combo`, `T.cmdKey` in `tycoon.js`).
+of a held key (`T.combo`, `T.cmdKey` in `tycoon.js`). WASD keep their places on other keyboards and work with Caps
+Lock (`T.letter`; W and S scroll the mine).
 
 **To clean:** the bone sits in a block of sand and slower mud; hold and rub, and a brush follows the finger, never
 faster than `D.DIG.clean.speed`; hard lumps want three taps, a glowing one blows its surroundings clean, and each of
