@@ -242,25 +242,36 @@
       }
       return false;
     }
-    function label(ids, sep, join, max) {
+    function label(ids, sep, join, max, nm) {   // nm: how to write one key's name (the hints below pass their own)
+      nm = nm || String;
       ids = Array.isArray(ids) ? ids : String(ids).split(/[\s,]+/).filter(Boolean);
       const lists = ids.map(id => max > 0 ? keysOf(id).slice(0, max) : keysOf(id));
-      if (lists.length === 1) return lists[0].map(keyName).join(sep == null ? ' / ' : sep) || 'unbound';
+      if (lists.length === 1) return lists[0].map(c => nm(keyName(c))).join(sep == null ? ' / ' : sep) || nm('unbound');
       const n = Math.max(0, ...lists.map(l => l.length)), parts = [];
       for (let i = 0; i < n; i++) {
-        const p = lists.map(l => l[i]).filter(Boolean).map(keyName);
+        const p = lists.map(l => l[i]).filter(Boolean).map(c => nm(keyName(c)));
         if (p.length) parts.push(p.join(join == null ? ' ' : join));
       }
-      return parts.join(sep == null ? ' / ' : sep) || 'unbound';
+      return parts.join(sep == null ? ' / ' : sep) || nm('unbound');
     }
-    function short(id) { const k = keysOf(id)[0]; return k ? keyName(k) : 'unbound'; }
+    function short(id, nm) { const k = keysOf(id)[0]; return (nm || String)(k ? keyName(k) : 'unbound'); }
     function hints(root) {
       const els = (root || document).querySelectorAll('[data-kb]');
       for (const el of els) {
-        const ids = el.getAttribute('data-kb');
-        let t = el.hasAttribute('data-kb-short') ? ids.split(/[\s,]+/).filter(Boolean).map(short).join(el.getAttribute('data-kb-join') == null ? ' ' : el.getAttribute('data-kb-join'))
-          : label(ids, el.getAttribute('data-kb-sep'), el.getAttribute('data-kb-join'), +el.getAttribute('data-kb-max') || 0);
-        if (el.getAttribute('data-kb-case') === 'upper') t = t.toUpperCase();
+        const ids = el.getAttribute('data-kb'), sep = el.getAttribute('data-kb-sep'), join = el.getAttribute('data-kb-join');
+        const max = +el.getAttribute('data-kb-max') || 0, upper = el.getAttribute('data-kb-case') === 'upper';
+        const text = nm => {
+          const x = el.hasAttribute('data-kb-short') ? ids.split(/[\s,]+/).filter(Boolean).map(id => short(id, nm)).join(join == null ? ' ' : join)
+            : label(ids, sep, join, max, nm);
+          return upper ? x.toUpperCase() : x;
+        };
+        let t = text();
+        // lang.js translates a hint that is one key name ("SPACE"), or that a game's dictionary has whole. Joined keys
+        // ("LEFT CLICK · E") match neither, so each key is put in the page's language before they're joined.
+        if (tr(t) === t && !el.closest('[data-noi18n]')) t = text(n => {
+          const up = upper ? n.toUpperCase() : n, x = tr(up);
+          return x !== up ? x : tr(n);
+        });
         if (el.textContent !== t) el.textContent = t;
       }
     }
@@ -490,7 +501,7 @@
     addEventListener('storage', e => { if (e.key === storeKey) { load(); changed(false); } });
     layoutWaiters.push(() => { renderAll(); hints(); for (const f of listeners) { try { f(); } catch (err) {} } });
     // English / Español switched (lang.js): redo the aria-labels built here (the rest of the panel switches by itself)
-    document.addEventListener('backroom:lang', () => { renderAll(); setMsg(''); });
+    document.addEventListener('backroom:lang', () => { renderAll(); hints(); setMsg(''); });
 
     load();
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => hints());
