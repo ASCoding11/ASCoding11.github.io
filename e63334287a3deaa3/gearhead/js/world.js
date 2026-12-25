@@ -273,16 +273,22 @@
       var tm = new THREE.InstancedMesh(trunkG, std(0xa0623a, 0.9), spots.length);
       var round = spots.filter(function (s) { return !s[3]; }), pine = spots.filter(function (s) { return s[3]; });
       var pink = round.filter(function (s, i) { return i % 5 === 2; }); round = round.filter(function (s, i) { return i % 5 !== 2; });
-      var cm = new THREE.InstancedMesh(crownG, leafM, round.length), pm = new THREE.InstancedMesh(pineG, leafM, pine.length);
-      var km = new THREE.InstancedMesh(pinkG, leafM, pink.length), ik = 0;
+      // the ones you can walk up to (near the lots) wear the full clumped top of M.tree; the rest keep the plain one, which is a tenth of the triangles
+      function closeBy(s) { return !lo && LOTS.some(function (l) { return s[0] > l[0] - NEAR && s[0] < l[2] + NEAR && s[1] > l[1] - NEAR && s[1] < l[3] + NEAR; }); }
+      var NEAR = 24, tops = [];
+      [[round, crownG, 0], [pine, pineG, 1], [pink, pinkG, 3]].forEach(function (k) {
+        var near = k[0].filter(closeBy), far = k[0].filter(function (s) { return near.indexOf(s) < 0; });
+        if (near.length) tops.push([near, new THREE.InstancedMesh(M.treeTop(k[2]), leafM, near.length)]);
+        if (far.length) tops.push([far, new THREE.InstancedMesh(k[1], leafM, far.length)]);
+      });
       var m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3(), ps = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
-      var ir = 0, ip = 0;
+      function stand(s) { q.setFromAxisAngle(up, s[0] * 13.1); sc.set(s[2], s[2], s[2]); ps.set(s[0], 0, s[1]); return m4.compose(ps, q, sc); }
+      tops.forEach(function (t) { t[0].forEach(function (s, i) { t[1].setMatrixAt(i, stand(s)); }); });
       spots.forEach(function (s, i) {
-        q.setFromAxisAngle(up, s[0] * 13.1); sc.set(s[2], s[2], s[2]); ps.set(s[0], 0, s[1]); m4.compose(ps, q, sc);
-        tm.setMatrixAt(i, m4); if (s[3]) pm.setMatrixAt(ip++, m4); else if (pink.indexOf(s) >= 0) km.setMatrixAt(ik++, m4); else cm.setMatrixAt(ir++, m4);
+        tm.setMatrixAt(i, stand(s));
         circles.push({ x: s[0], z: s[1], r: 0.5 * s[2] }); crowns.push([s[0], 3.6 * s[2], s[1], 1.9 * s[2] + 0.4]);
       });
-      [tm, cm, pm, km].forEach(function (m) { m.castShadow = true; m.receiveShadow = false; root.add(m); });
+      [tm].concat(tops.map(function (t) { return t[1]; })).forEach(function (m) { m.castShadow = true; m.receiveShadow = false; root.add(m); });
       // blob shadows under the trees
       var bg = new THREE.PlaneGeometry(1, 1); bg.rotateX(-Math.PI / 2);
       var bm = new THREE.InstancedMesh(bg, M.blob(1, 1).material, spots.length);
