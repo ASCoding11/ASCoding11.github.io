@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "The Halloway speaks Spanish": "El Halloway habla español",
+    "The posters, signs, notes and labels in the booth are now in Spanish when you play in Spanish": "Los carteles, letreros, notas y etiquetas de la cabina ahora salen en español cuando juegas en español",
+    "Marsh’s first-night note on the desk can be read in Spanish too": "La nota de Marsh sobre el escritorio también se puede leer en español",
     "Deepword: 840 more everyday answers count": "Deepword: ya cuentan 840 respuestas normales más",
     "Deepword": "Deepword",
     "We typed 20,000 normal guesses into 340 of the biggest questions, then added the fair ones they refused.": "Escribimos 20 000 respuestas normales en 340 de las preguntas más grandes y añadimos las justas que rechazaban.",

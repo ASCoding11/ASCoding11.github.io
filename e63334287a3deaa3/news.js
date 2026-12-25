@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.37', title: 'The Halloway speaks Spanish', kind: 'fix',
+     tags: ['Stringwatch'], items: [
+      'The posters, signs, notes and labels in the booth are now in Spanish when you play in Spanish',
+      'Marsh’s first-night note on the desk can be read in Spanish too']},
     {date: '2026-12-25', version: '2.233.36', title: 'Deepword: 840 more everyday answers count', kind: 'fix',
      tags: ['Deepword'], items: [
       'We typed 20,000 normal guesses into 340 of the biggest questions, then added the fair ones they refused.',
