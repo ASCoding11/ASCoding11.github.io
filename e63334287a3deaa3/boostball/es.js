@@ -81,6 +81,7 @@
     'Boost is unlimited in free play · <b>CAM</b> switches ball cam': 'En juego libre el turbo es ilimitado · <b>CÁM</b> cambia la cámara de pelota',
     'Public lobby': 'Sala pública', 'Public lobby · the match keeps going': 'Sala pública · el partido sigue', 'Room {c}': 'Sala {c}', 'You joined {c}': 'Entraste a {c}',
     'Waiting for players · share the invite link from the pause menu': 'Esperando jugadores · comparte la invitación desde el menú de pausa',
+    'Lost the connection. Trying to get back…': 'Se perdió la conexión. Intentando volver…',
     'Starting the next match…': 'Empezando el próximo partido…', 'The next match starts in a few seconds.': 'El próximo partido empieza en unos segundos.',
     'You joined while your team was losing, so this loss costs you no Elo.': 'Entraste cuando tu equipo iba perdiendo, así que esta derrota no te quita Elo.',
     'Finding a lobby…': 'Buscando una sala…', 'Copy this link: {u}': 'Copia este enlace: {u}', 'You': 'Tú', 'Player': 'Jugador', 'Someone': 'Alguien', 'Bot': 'Bot',
