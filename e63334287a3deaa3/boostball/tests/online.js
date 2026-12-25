@@ -80,6 +80,12 @@ const TESTS = {
     await hit(b); await sleep(400); l.net.cut(a, { notice: 300 }); await sleep(3500); await shoot(b, 1); await sleep(900); check(l.round().g === 1, '(a goal while the line is down)', l.round().g); await sleep(l.round().ko - Date.now() + 700); await hit(a, 0, 30); await a.evaluate(() => { __bb.ball.pos.set(0, 4, 106); __bb.ball.vel.set(0, 0, 0); }); l.net.mend(a); await sleep(4000);
     const q = await l.all(() => [Math.round(__bb.ball.pos.x), Math.round(__bb.ball.pos.z), __bb.R.g]); check(l.round().g === 1, 'nor one after a kickoff it never saw', l.round().g); check(Math.hypot(q[0][0] - q[1][0], q[0][1] - q[1][1]) < 4 && q[0][2] === 1, 'and both see the same ball', q); clean(l); await l.stop();
   },
+  // The same when the server sees the line go at once and clears the player away (the others then have the ball straight away).
+  async away() {
+    const l = await room({ net: { deadMs: 300 } }), [a, b] = await enter(l, ['anna', 'bert'], { sz: 1, bots: false }); await kickoff(l); await hit(a, -30, 0); await sleep(500); l.net.cut(a, { notice: 300 }); for (let i = 0; i < 3; i++) { await sleep(700); await hit(a, -30, 20); }
+    await b.evaluate(() => { __bb.ball.pos.set(45, 1.83, -40); __bb.ball.vel.set(0, 0, 0); }); await sleep(2500); l.net.mend(a); await sleep(3500);
+    const p = await l.all(() => [Math.round(__bb.ball.pos.x), Math.round(__bb.ball.pos.z), __bb.owner]); check(p.every((q) => q.join() === '45,-40,bert'), 'cleared away and back: the ball stays where the others have it', p); clean(l); await l.stop();
+  },
   // A computer's clock is put right by six seconds in the middle of play.
   async step() {
     const l = await room(), [a, b] = await enter(l, ['anna', 'bert'], { sz: 1, bots: false }); await kickoff(l); await a.evaluate(() => { const n = __bb.Net; n.offset = n.want = n.want + 6000; n.clk = null; n.clkT = performance.now() + 1e6; }); await sleep(800); await a.evaluate(() => { const n = __bb.Net; n.offset = n.want = n.want - 6000; __bb.placeCar(__bb.me, 50, 50, 0); }); await sleep(1300);
