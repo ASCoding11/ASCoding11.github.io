@@ -106,11 +106,12 @@ board: "Top player in Stackfall (Sand): <name>, with 90,000 pts. Whoever is firs
 least 1,000 pts).", or that it is unclaimed (each sentence its own text node, so lang.js can translate it). A new
 game in `GAMES` gets a badge by these defaults with no other change. `BackRoomBoards` exports `topBoards`, `topName`
 and `gameTops`. `topsOf(nodes, now)` does the same from raw nodes for the admin page. It signs in through party.js
-(`window.Party`). Every node is untrusted and checked before it's shown: at most 3,000 players shown and 8,000
+(`window.Party`). Every node is untrusted and checked before it's shown: at most 20,000 players counted (`MAX_NODES`; past it, whoever
+sorts last by account ID drops off, even in first place) and 8,000
 characters a node; a node that can't be read is skipped by itself, so the rest still show (`take`; `aisles.js`,
 `school.js`, `climb.js` and `hot.js` do the same); nodes from the future, from before the boards started (`EPOCH`, 21 October 2026) or not updated
 for 180 days are skipped (the timestamp is checked first, so a stale node costs one comparison and doesn't count
-toward the 3,000; entries are never removed from the database, so every view still downloads them all); play time
+toward the 20,000; entries are never removed from the database, so every view still downloads them all); play time
 can't exceed 24 hours for every day since `EPOCH` (a node claiming more is skipped); running counts can't exceed a
 rate per second played in that game (`rate` in `GAMES`, e.g. half a kill a second), and each stat has a range (Elo
 100–3000, Updraft height up to 1005 m and a summit no quicker than 2 minutes, a Spire tower no quicker than 20 s and
