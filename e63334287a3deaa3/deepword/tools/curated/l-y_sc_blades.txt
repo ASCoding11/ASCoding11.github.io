@@ -220,12 +220,12 @@ Angle grinder
 Tile saw
 Oscillating tool
 Leatherman
-Canoe paddle
+Canoe paddle|paddle
 Paddleboard paddle
 Ping pong paddle
 Cricket bat
 Golf club
-Wiper blade
+Wiper blade|windscreen wiper
 Squeegee
 Hand fan
 Folding fan
@@ -241,7 +241,7 @@ Handheld vacuum
 Heat gun
 Hand dryer
 Fan heater
-Convection oven
+Convection oven|fan oven
 Wine fridge
 Mini fridge
 Humidifier
@@ -260,7 +260,7 @@ Stealth bomber
 Air Force One
 Rubber band plane
 Hand blender
-Mixer
+Mixer|food mixer
 Cake knife
 Pie server
 Plastic knife
@@ -562,3 +562,13 @@ Merlin helicopter
 Puma helicopter
 Dauphin helicopter
 Ecureuil|AStar
+Extractor fan
+electric razor|shaver
+ice skates|skate
+pencil sharpener|sharpener
+vacuum|hoover
+stove hood|cooker hood|extractor hood
+rowing oar|oar
+refrigerator|fridge
+plow|plough
+sled|sledge

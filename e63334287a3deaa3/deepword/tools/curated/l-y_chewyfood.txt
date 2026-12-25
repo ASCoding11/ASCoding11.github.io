@@ -43,3 +43,22 @@ dates
 nougat
 udon
 turkish delight
+
+[add]
+Chewits
+Wine gums
+Black Jacks
+Refreshers
+Hubba Bubba
+Flapjack
+Toffee|toffees|chewy toffee
+Toffee apple
+Fruit Winders|winders
+Strawberry laces|laces
+Milk bottles
+Dolly Mixtures|dolly mixture
+Drumstick lolly|drumstick
+Chewy sweets
+Crusts|crust|bread crusts|pizza crusts
+Haribo Maoam|maoam
+granola bar|cereal bar

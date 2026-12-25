@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
+<script src="/e63334287a3deaa3/earlytap.js"></script> <!-- taps on the menu count while the page loads (see README) -->
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
 <script src="es.js"></script> <!-- Lokop's Spanish words -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -3787,7 +3788,12 @@ function howHTML() {
     (document.body.classList.contains('touch') ? '<li><b>On a touch screen:</b> the arrows on the left move. On the right: ▲ and ▼ move your sword up and down (hold ▼ to crouch; it also rolls while running and picks up swords), the arrow jumps, and the blade attacks.</li>' : '') +
     '</ul>' + keysTable();
 }
-function closeHelp() { $('help').hidden = true; if (G.running && G.scene === 'game') { show('game'); } else show(G.scene || 'menu'); }
+function closeHelp() {
+  $('help').hidden = true;
+  if (G.running && !$('pause').hidden) return;                       // opened over the pause panel: back to it, still paused
+  if (G.running) { G.paused = false; G.last = performance.now(); }   // as "Got it" does
+  show(G.scene || 'menu');
+}
 
 // ---------------------------------------------------------------------
 // Menu wiring

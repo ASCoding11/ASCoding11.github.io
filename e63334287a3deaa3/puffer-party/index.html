@@ -895,8 +895,10 @@ const NAME_KEY='pufferparty:name';
 function loadName(){try{for(const k of [NAME_KEY,'deepword-name']){const v=localStorage.getItem(k);if(v!=null&&v!=='')return cleanName(v.charAt(0)==='"'?JSON.parse(v):v)}}catch(e){}return ''}
 let myName=loadName(),myColor=colorFor(myName||'x');
 function saveName(){myName=cleanName($('name').value);try{localStorage.setItem(NAME_KEY,myName)}catch(e){}myColor=colorFor(myName||'x')}
+let holdAt=0; // see unhold()
 const SCREENS=['menu','lobby','game','over','help'];
 function show(name){
+  if(name!=='help')unhold();
   for(const s of SCREENS)$(s).hidden=s!==name&&!(name==='help'&&s===G.helpUnder);
   if(name!=='help')G.scene=name;
   const inGame=name!=='menu'&&!(name==='help'&&G.helpUnder==='menu');
@@ -918,7 +920,7 @@ function withTimeout(p,ms,msg){let t;return Promise.race([p,new Promise((_,rej)=
 function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('Could not load '+src));document.head.appendChild(s)})}
 const Net={
   ready:false,uid:null,db:null,offset:0,room:null,refs:null,isPublic:false,solo:false,j:0,others:new Map(),hbT:0,rsStr:'',loaded:false,beat:0,
-  now(){return Date.now()+this.offset},
+  now(){return holdAt||Date.now()+this.offset}, // holdAt: alone, the clock stands still while How to play is open
   async init(){
     if(this.ready)return;
     if(!window.firebase||!firebase.database){
@@ -2015,9 +2017,12 @@ document.addEventListener('visibilitychange',()=>{
   G.hidden=document.hidden;
   if(G.hidden){G.hiddenAt=Date.now();return}
   last=performance.now();
-  if(Net.solo&&B.rs&&G.hiddenAt){const d=Date.now()-G.hiddenAt,o=copy(B.rs);o.t0+=d;if(o.bt)o.bt+=d;if(o.as)o.as+=d;B.rs=o}
+  if(!holdAt&&G.hiddenAt)shiftSolo(Date.now()-G.hiddenAt); // with How to play open, unhold() moves the clocks on
   G.hiddenAt=0;
 });
+// Alone against the bots there's nobody to keep waiting: How to play stops the fuse, and closing it moves the clocks on by the time it was open.
+function shiftSolo(d){if(!Net.solo||!B.rs)return;const o=copy(B.rs);o.t0+=d;if(o.bt)o.bt+=d;if(o.as)o.as+=d;B.rs=o}
+function unhold(){if(!holdAt)return;const from=holdAt;holdAt=0;shiftSolo(Net.now()-from)}
 
 // ---- keys, help, phones ----
 addEventListener('keydown',e=>{
@@ -2025,11 +2030,11 @@ addEventListener('keydown',e=>{
   if(e.key==='Escape'&&!$('help').hidden){closeHelp();return}
   if(typing)return;
   if(e.key==='m'||e.key==='M')setMuted(!muted);
-  if(G.scene==='game'&&myTurn()&&e.key.length===1&&!e.ctrlKey&&!e.metaKey&&!e.altKey)focusInput($('ans')); // typing anywhere goes into the box
+  if(G.scene==='game'&&!holdAt&&myTurn()&&e.key.length===1&&!e.ctrlKey&&!e.metaKey&&!e.altKey)focusInput($('ans')); // typing anywhere goes into the box
 });
 $('mute').addEventListener('click',()=>{ac();setMuted(!muted)});
-function openHelp(){G.helpUnder=G.scene;$('help').hidden=false;$('helpBtn').hidden=true}
-function closeHelp(){$('help').hidden=true;$('helpBtn').hidden=false;if(G.scene==='game'&&myTurn())focusInput($('ans'))}
+function openHelp(){G.helpUnder=G.scene;$('help').hidden=false;$('helpBtn').hidden=true;if(Net.solo&&G.scene==='game'){holdAt=Net.now();$('ans').blur()}}
+function closeHelp(){unhold();$('help').hidden=true;$('helpBtn').hidden=false;if(G.scene==='game'&&myTurn())focusInput($('ans'))}
 $('helpBtn').addEventListener('click',openHelp);$('helpClose').addEventListener('click',closeHelp);
 $('name').addEventListener('change',saveName);
 if(matchMedia('(pointer: coarse)').matches)document.body.classList.add('touch');

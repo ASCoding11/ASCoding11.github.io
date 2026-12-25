@@ -45,3 +45,14 @@ kelp
 slime mold
 bamboo
 plankton
+
+[add]
+Weed
+Herb
+Microbe|microorganism
+Archaea
+Nettle
+Hornwort
+Horsetail
+banana tree|banana
+protozoa|protist

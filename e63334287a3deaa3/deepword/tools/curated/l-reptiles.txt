@@ -283,6 +283,7 @@ Kronosaurus
 Tylosaurus
 Sarcosuchus|supercroc
 Deinosuchus
+Tree snake
 
 [drop]
 # Group names and scientific classes, not reptiles, and one stray phrase.
@@ -296,5 +297,3 @@ typical sea turtles
 typical tortoises
 crurotarsans
 leptotyphlopid
-
-[show]

@@ -7,7 +7,9 @@ the student's browser under `prompted:v1`). Students add schools with a plan and
 to pull out each prompt with its word or character limit and whether it's optional (`parsePrompts` in the page),
 write drafts with a live count, save and restore versions, and start new essays from existing drafts. A reuse map
 groups similar prompts across schools by kind (Why us, academic interest, community, and so on). Backups download as
-JSON; all drafts download as one .txt. Once there's a school the page drops its intro and leads with the overview
+JSON; all drafts download as one .txt. Restoring one is in "Your data", and also on the start screen while there are no
+schools (`#heroRestore`), so a student on a new computer can bring their work over; both use the same file picker and
+`restoreMsg` puts any problem next to the button that was pressed. Once there's a school the page drops its intro and leads with the overview
 (`body.in-use`); a school's prompts can be folded away (`shut`, and submitted schools start folded); example schools
 carry `sample` so "Clear the example" removes only them. `tidy` checks saved data and backups before they're shown,
 two tabs are put together field by field (`takeIn` and `weave`, on the `storage` event and again before each save) against

@@ -35,6 +35,7 @@ iced tea
 sandwich
 slim jim
 --- 30
+Chocolate
 
 [gem]
 taquitos
@@ -359,7 +360,7 @@ Freddo
 fruit pastilles
 wine gums
 jelly babies
-Polo mints
+Polo mints|polo
 Coffee Crisp
 Caramilk
 Mr. Big
@@ -383,3 +384,22 @@ cereal cup
 pudding cup
 Jell-O cup
 Snack Pack
+Chocolate|chocolate bar|chocolate bars
+Pie
+Greggs
+Peperami|pepperami
+Fruit
+Bread
+Flapjack
+Burger
+Beer|beers|lager
+chips|crisps
+candy|sweets
+gum|chewing gum
+donuts|doughnut
+popsicles|ice lolly
+mixed nuts|nuts
+pork rinds|pork scratchings
+slushie|slush puppy
+mints|soft mints
+coffee|costa coffee|costa

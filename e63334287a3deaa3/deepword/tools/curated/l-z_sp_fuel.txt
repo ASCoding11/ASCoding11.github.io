@@ -119,6 +119,7 @@ Carrots
 Capri Sun
 Hummus
 Waffles
+Lucozade
 
 [lure]
 Pickle juice
@@ -500,3 +501,9 @@ Pesto pasta|pesto
 Fish tacos|fish taco|shrimp tacos
 Asparagus|asparagas|grilled asparagus
 Pre-game meal|pregame meal|team dinner|team meal|lunch|dinner|supper|post game meal
+Squash|cordial
+Jelly babies
+Salt tablets|salt tablet
+Champagne
+Beer
+Orange slices|orange segments

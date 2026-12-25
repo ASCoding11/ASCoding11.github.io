@@ -30,6 +30,7 @@ Granville Island Market
 Union Square Greenmarket
 Chatuchak
 West Side Market
+Petticoat Lane
 
 [gem]
 Damnoen Saduak Floating Market
@@ -75,7 +76,7 @@ Manchester Arndale Market|arndale market
 Afflecks
 Leeds Kirkgate Market|kirkgate market
 Sheffield Moor Market|moor market
-Birmingham Bull Ring Market|bull ring market
+Birmingham Bull Ring Market|bull ring market|Bullring|Bull Ring
 Rag Market
 Great Northern Market
 Grainger Market
@@ -93,7 +94,7 @@ Stockbridge Market
 Barras Market|the barras
 Inverness Victorian Market
 Belfast St Georges Market|st georges market
-Cork English Market
+Cork English Market|English Market
 Galway Market
 Temple Bar Food Market
 Moore Street Market
@@ -307,7 +308,7 @@ Toi Market
 Owino Market|st balikuddembe market
 Nakasero Market
 Kigali Kimironko Market|kimironko market
-Kejetia Market
+Kejetia Market|Kejetia
 Makola
 Balogun Market
 Lekki Arts and Crafts Market|lekki market
@@ -500,7 +501,7 @@ Oedo Antique Market
 Boroichi|setagaya boro ichi
 Chandni Chowk Delhi
 Dilli Haat
-Sarojini Nagar Market|sarojini market
+Sarojini Nagar Market|sarojini market|Sarojini Nagar
 Lajpat Nagar Market
 Janpath Market|janpath
 Karol Bagh
@@ -770,6 +771,16 @@ Mercado Publico de Porto Alegre
 Feira de Caruaru
 Mercado de Sao Jose Recife
 Mercado 4 Asuncion|mercado cuatro
+La Rambla|Las Ramblas
+Electric Avenue
+Shambles Market
+Marrakech souks|Marrakech souk
+Brick Lane Market|Brick Lane
+Albert Cuyp Market|Albert Cuyp
+Otavalo Market|Otavalo
+Ben Thanh Market|Ben Thanh
+Spitalfields|Old Spitalfields
+Ridley Road Market|Ridley Road
 
 [drop]
 african carbon market

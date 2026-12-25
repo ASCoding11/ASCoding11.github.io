@@ -414,6 +414,10 @@ in the belfry watches the square, not the stairs (a soldier with `perch` in `ene
 a floor the path grid knows nothing about, turns, looks and fights, but never walks). The belfry's sill is thin and
 0.85 m above the floor: standing at an arch you see the square, the main street both ways and the mouths of the
 streets south; kneeling leaves only your eyes over it, and lying down hides you.
+Six men hold the way in: a patrol in the back street, two at the courtyard gate, one walking the courtyard, one inside
+the tower and the lookout. Until 25 December 2026 none of them was there: `skipPost` is asked before `onBegin` sets the
+first phase, and it left out the part "behind you" (a mission's `skipPost` must read a missing phase as the first one).
+`tests/play.js` now counts the men each mission begins with.
 
 **The watch:** Marcel (a civilian rig, kind `c` in `enemy.js`: a long belted brown overcoat, a beret and a satchel,
 nothing in his hands, his arms swinging as he walks and over his head when he is pinned down) walks a set route
@@ -429,6 +433,13 @@ elsewhere they keep closing in. With hunters near, he runs to the nearest place 
 kneels there; with none near, he walks on, hurrying once they know him. His health (`MO.TUNE.courier`: a rifle hit
 takes 6.5 of his 100, a submachine-gun round 3.2, before the Difficulty setting, and it comes back after 7 s without
 a hit) is a bar under the objective, and if he dies the mission fails.
+
+The belfry is not out of reach (25 December 2026, test: `tests/stairs.js`): during the watch, whoever is after you comes
+up the stairs (`comeUp`, `WAY`, with `enemy.js`'s `climb`, as at The Battery), one man at a time, called out as he steps
+onto the first flight, about seven to twelve seconds before he fires; then he goes round the bell till he sees you. The next is sent
+nine seconds after he is down. Nobody is sent while Marcel is under fire or under 55 health, so they fill the gaps
+between the waves; leave the belfry, or let the shelling start, and he turns round. Until then they ran round the foot of
+the tower for as long as you stayed up there.
 
 **Getting out:** once he is out of the square, whoever is left comes for you, and five seconds later mortar bombs
 fall round the tower (a falling whistle, `incoming` in `audio.js`, then the burst); the roof is hit after about 8 s
@@ -898,7 +909,10 @@ parts, bare steel, oiled walnut, webbing and leather, on three texture families 
 `gunwood` and `gunweb`), worn bright on every edge that sticks out and dark with old oil and dirt in every recess,
 both worked out from the built shape by `finish()` (long triangles split to 12 mm, then the curvature along each
 edge and how much of the gun lies within 3 cm round each point, from a grid of 2.5 mm cells; the vertex colour
-carries brightness, wear and depth; about a second a gun at load), with slotted screws, domed pin heads, sling
+carries brightness, wear and depth; about a second a gun at load; corners at the same spot share their wear, up to
+the sharpest edge of their own triangle, or a bevel's bright line comes and goes like stitching, test: `sights.js`;
+a scratch is never drawn thinner than the texture's own dots, or it turns into a row of dashes: `sw` in `gunmetal`
+and `gunwood`, which are 1024 across on High, `px`), with slotted screws, domed pin heads, sling
 swivels and a sling on each gun hanging in a loose curve below the hands (webbing on the Thompson and the M1,
 leather with a brass hook on the M1903), the M1's clip latch, safety and handguard ferrule, and the M1903's grasping
 grooves and cross bolts: about 55,000 triangles a gun with the hands; the rifle is drawn round the Thompson's two
@@ -1313,6 +1327,12 @@ drawn exactly as before. A hedge is the same shape on every quality (both its sh
 and so is each of a bush's masses (each has a stream of its own): Low builds coarser hedge bodies and banks, fewer
 leaf cards, and three of a bush's ring of masses, a little bigger. They cost about 4 to 8% more triangles a frame on
 Low and 6 to 15% on High, with the same number of draw calls.
+
+**The words on the picture read on anything (25 December 2026).** Every word of the HUD has a dark rim (`--shadow`,
+`index.html`), the quieter ones are a solid grey (`--dim` on `#hud`), and the bars, pips and diamonds have a thin dark
+edge. Before, white over lit snow or a dusk sky was as good as gone, because a see-through white shows its own shadow.
+Check a change here on a nearly white picture. On a computer, a goal's marker that would lie on a radio line stands just
+over it (`layout` and `H.update`, `hud.js`; test: `tests/lines.js`). Warzone has the same rim, but its markers stay put.
 
 **Words at the foot of the picture on a computer (25 December 2026; test: `tests/lines.js`).** A radio line is up to three lines long and grows upward; the notice
 (`#h-msg`, "Stop the runner...") and the prompt (`#h-prompt`) stand at 70% and 62% of the height, or, in a low window, just above where a third line would be, because at 960x540

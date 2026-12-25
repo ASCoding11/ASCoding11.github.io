@@ -47,7 +47,7 @@ name plates
 [add]
 Locker
 Gym bag|duffel bag|duffle bag
-Sports bag
+Sports bag|kit bag
 Hockey bag
 Equipment bag
 Bat bag
@@ -388,7 +388,7 @@ Khakis
 Dress shoes
 Boots
 Sandals
-Slides
+Slides|sliders
 Crocs
 Bra
 Boxers
@@ -811,3 +811,15 @@ Party hats
 Birthday cake
 Goggles for champagne
 Plastic sheeting
+Pants
+Talc|talcum powder
+Deep Heat
+Drinks|drink
+deodorant|Lynx
+uniforms|kit|dirty kit
+hooks|pegs
+massage table|physio table
+jewelry|jewellery
+comb|brush
+snacks|oranges
+trash can|Bin|rubbish bin

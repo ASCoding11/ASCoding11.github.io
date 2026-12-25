@@ -1,4 +1,5 @@
 // Poopdle: a word ladder down to POOP, one letter at a time
+import { night, nightBreaks, ownBreaks, TAB, WEST } from './_daily.mjs';
 const type = async (t, w) => { for (const c of w) { if (t.touch) await t.press(`#kb [data-k=${c}]`); else await t.key(c, 17); } if (t.touch) await t.press('#kb .go'); else await t.key('Enter', 17); await t.run(200); };
 const quick = async (t, w) => { await t.eval(w => __pd.type(w), w); await t.run(100); }; // the same, by the hook
 const path = t => t.eval(() => { const s = __pd.st; return __pd.L.path(s.words.at(-1), s.target).slice(1); });
@@ -20,6 +21,7 @@ export default {
   toSave: async t => { await quick(t, (await path(t))[0]); await t.press('.seg button:nth-child(1)'); await t.run(200); }, saves: ['poopdle:day', 'poopdle:free', 'daily:poopdle'], saved: () => [document.querySelector('#ladder').textContent, localStorage['daily:poopdle'], JSON.parse(localStorage['poopdle:free'] || '{}').words],
 
   rules: {
+    ...night('poopdle', { at: () => [__pd.st.day, !!__pd.st.done], did: () => [__pd.st.words, __pd.st.moves], part: async t => type(t, (await path(t))[0]), win: finish }),
     'the Ranked switch is in the statistics, and stays there': async t => {
       const mode = () => t.eval(() => localStorage['ranked:v1'] || '{}'); await t.press('#statsBtn'); await t.press('.modal #brlb-ranked button:nth-child(2)'); t.same(await mode(), '{"poopdle":0}', 'the choice after pressing Unranked in the statistics'); await t.press('.modal .x');
       t.check(!await t.seen('#brlb-open'), 'the Leaderboard row stayed on the screen after the statistics closed'); await t.press('#statsBtn'); await t.press('.modal #brlb-ranked button:nth-child(1)'); t.same(await mode(), '{}', 'the choice after pressing Ranked the second time the statistics are open');
@@ -43,10 +45,14 @@ export default {
     },
   },
   breaks: [
+    ...nightBreaks(),
+    ...ownBreaks('Daily.due(st.day, st.done, ', 'st.t0'),
+    { name: 'an old tab saves over the new day\'s puzzle', find: 's.day > st.day && s.day <= today()) return;', put: 'false) return;', test: TAB },
+    { name: 'today\'s puzzle is not kept after one from a day still to come', find: 's.day > st.day && s.day <= today()) return;', put: 's.day > st.day) return;', test: WEST },
     { name: 'the Ranked switch is nowhere to be found', find: "openModal.querySelector('.box').appendChild(lb); lb.hidden = false;", put: '', test: 'the Ranked switch is in the statistics, and stays there' },
     { name: 'the switch is lost once the statistics close', find: 'lb.hidden = true; document.body.appendChild(lb);', put: 'lb.hidden = true;', test: 'the Ranked switch is in the statistics, and stays there' },
     { name: 'a finished day starts again', find: 's.done = !!o.done; s.win = !!o.win;', put: '', test: 'a ladder in par wins, and today counts once' },
-    { name: 'wins are not counted', find: 'if (res.win) { o.wins++;', put: 'if (res.win) {', test: 'a ladder in par wins, and today counts once' },
+    { name: 'wins are not counted', find: 'if (res.win) o.wins++;', put: '', test: 'a ladder in par wins, and today counts once' },
     { name: 'any word goes', find: "if (!L.isWord(w)) {", put: 'if (false) {', test: 'a step is a real word with one letter changed' },
     { name: 'two letters may change', find: 'if (d !== 1) {', put: 'if (d > 2) {', test: 'a step is a real word with one letter changed' },
     { name: 'undo gives the move back', find: 'st.words.pop();', put: 'st.words.pop(); st.moves--;', test: 'undo goes back a word, but the move still counts' },

@@ -46,6 +46,7 @@ Barcelona El Prat
 Rome Fiumicino
 Beijing Capital
 Stansted
+Manchester
 
 [gem]
 Suvarnabhumi
@@ -276,14 +277,14 @@ Curitiba|Afonso Pena|curitiba afonso pena
 Florianopolis|Hercilio Luz|florianopolis hercilio luz
 Belem|Val de Cans|belem val de cans
 Natal|Sao Goncalo do Amarante|natal sao goncalo
-London City
+London City|City Airport
 Birmingham|Birmingham Airport|bhx
 Bristol|Bristol Airport
 Glasgow|Glasgow Airport|gla
 Aberdeen|Aberdeen International
 Belfast|Belfast International
 Newcastle|Newcastle International
-Liverpool John Lennon|Liverpool John Lennon Airport
+Liverpool John Lennon|Liverpool John Lennon Airport|Liverpool|John Lennon
 East Midlands|East Midlands Airport
 Leeds Bradford|Leeds Bradford Airport
 Cardiff|Cardiff Airport
@@ -364,7 +365,7 @@ Seville|Seville San Pablo
 Bilbao|Bilbao Airport
 Palma de Mallorca|palma|Palma de Mallorca Airport|son sant joan
 Ibiza|Ibiza Airport
-Tenerife South|Tenerife Sur|reina sofia
+Tenerife South|Tenerife Sur|reina sofia|Tenerife
 Tenerife North
 Gran Canaria|Gran Canaria Airport|gando
 Lanzarote|Lanzarote Cesar Manrique
@@ -778,7 +779,7 @@ heathrow|London Heathrow|lhr
 gatwick|London Gatwick|lgw
 stansted|London Stansted|stn
 luton|London Luton|ltn
-London Southend
+London Southend|Southend
 manchester|Manchester Airport|man
 edinburgh|Edinburgh Airport|edi
 Glasgow Prestwick|prestwick
@@ -1313,3 +1314,7 @@ Palmerston North
 Tauranga
 Invercargill
 New Plymouth
+Hartsfield-Jackson|Hartsfield
+Rome Fiumicino|Rome
+Dallas/Fort Worth|Dallas
+Oslo Gardermoen|Oslo

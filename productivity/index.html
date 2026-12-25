@@ -42,13 +42,21 @@
     <p class="kicker">Tools that save time</p>
     <h1>Productivity</h1>
     <p class="intro">Tools we build to get work done faster. Like our web development projects, they run right in the browser, with nothing to install.</p>
+    <nav class="jump" aria-label="On this page">
+      <ul class="related">
+        <li><a href="#docket"><b>Docket</b><span>Turns Canvas assignments into a study plan</span></a></li>
+        <li><a href="#prompted"><b>Prompted</b><span>Keeps track of college supplemental essays</span></a></li>
+        <li><a href="#canvas-wrapped"><b>Canvas Wrapped</b><span>Your school year in Canvas, played back as a story</span></a></li>
+        <li><a href="#handwriting"><b>Handwriting Typewriter</b><span>Photograph your handwriting, then type in it</span></a></li>
+      </ul>
+    </nav>
   </header>
 
   <!-- To add a tool, copy a whole <article class="project"> ... </article> block inside the stack and change
-       the text, image and links. Also add it to the Productivity list on the home page (../index.html). -->
+       the text, image, links and id. Add a link to that id in the jump list above, and add the tool to the Productivity list on the home page (../index.html). -->
   <section aria-label="All tools">
     <div class="stack">
-    <article class="project">
+    <article class="project" id="docket">
       <a class="shot" href="../docket/" aria-label="Open Docket">
         <img fetchpriority="high" src="../docket/preview.jpg" srcset="../docket/preview-1280.webp 1280w, ../docket/preview-1920.webp 1920w" sizes="(max-width:900px) max(calc(100vw - 32px), 384px), 1200px" alt="Docket's weekly plan: study sessions for each class fitted around soccer practice, a club meeting and family dinner, with the week's total work and each day's load." width="1920" height="1200">
       </a>
@@ -79,7 +87,7 @@
       <div class="step"><span class="n">02</span><h4>Tell it your time</h4><p>Add your calendar, practices and clubs, and the hours you're willing to study each day.</p></div>
       <div class="step"><span class="n">03</span><h4>Follow the plan</h4><p>Check off sessions as you go. Docket re-plans around whatever's left.</p></div>
     </div>
-    <article class="project">
+    <article class="project" id="prompted">
       <a class="shot" href="../prompted/" aria-label="Open Prompted">
         <img src="../prompted/preview.jpg" srcset="../prompted/preview-1280.webp 1280w, ../prompted/preview-1920.webp 1920w" sizes="(max-width:900px) max(calc(100vw - 32px), 384px), 1200px" alt="Prompted's overview: essays still to write sorted by deadline, each with a word count against its limit, beside a deadline timeline showing how far along each college is." width="1920" height="1200" loading="lazy">
       </a>
@@ -111,7 +119,7 @@
       <div class="step"><span class="n">02</span><h4>Get the prompts</h4><p>Pick from the top 50 with your intended major, or paste any school's supplement page.</p></div>
       <div class="step"><span class="n">03</span><h4>Write and reuse</h4><p>Draft with a live word count, then start similar prompts from essays you've already written.</p></div>
     </div>
-    <article class="project">
+    <article class="project" id="canvas-wrapped">
       <a class="shot" href="../canvas-wrapped/" aria-label="Open Canvas Wrapped">
         <img src="../canvas-wrapped/preview.jpg" srcset="../canvas-wrapped/preview-1280.webp 1280w, ../canvas-wrapped/preview-1920.webp 1920w" sizes="(max-width:900px) max(calc(100vw - 32px), 384px), 1200px" alt="Canvas Wrapped's opening page: a big title on yellow beside three cards showing a peak hour of 11 PM, a closest call of 2 minutes and the result The Night Shift." width="1920" height="1200" loading="lazy">
       </a>
@@ -134,7 +142,7 @@
         <p class="note">Free. No account needed. Your grades stay on your own device.</p>
       </div>
     </article>
-    <article class="project">
+    <article class="project" id="handwriting">
       <a class="shot" href="../handwriting/" aria-label="Open Handwriting Typewriter">
         <img src="../handwriting/preview.jpg" srcset="../handwriting/preview-1280.webp 1280w, ../handwriting/preview-1920.webp 1920w" sizes="(max-width:900px) max(calc(100vw - 32px), 384px), 1200px" alt="Handwriting Typewriter: a letter typed in blue handwriting on lined paper, beside controls for the paper, ink, size and spacing." width="1920" height="1200" loading="lazy">
       </a>

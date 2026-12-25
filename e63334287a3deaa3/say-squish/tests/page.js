@@ -36,6 +36,15 @@ const ff = (p, cond) => p.evaluate(c => { const f = new Function('M', 'S', 'retu
     await p.keyboard.press('Space'); const hop = await p.waitForFunction(n => __sq.S.ps[0].st.hops > n, k0[3], { timeout: 1500 }).catch(() => 0); ok(went && hop, 'keys work too', [k0, await at()]); await p.keyboard.up(key); await still(false);
   }
   if (part === 'computer') {
+    { /* in the Dark: the lights are off while you play and back on in the photo */
+      const p = await open({ viewport: { width: 1200, height: 800 }, hasTouch: false, isMobile: false });
+      const glow = () => p.evaluate(() => { const c = document.getElementById('view'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let s = 0, n = 0; for (let i = 0; i < d.length; i += 404) { s += d[i] + d[i + 1] + d[i + 2]; n += 3; } return Math.round(s / n); });
+      const at = f => p.waitForFunction(f, null, { timeout: 15000, polling: 25 }).catch(() => 0), G = {};
+      for (const tw of ['', 'dark']) {
+        await p.evaluate(tw => __sq.begin({ seed: 52, seats: __sq.cast([{ name: 'Ann', look: 0 }], 5), skill: .5, plan: [{ kind: 'hide', tw, dbl: false }] }), tw); await p.waitForTimeout(700); await p.click('#ready');
+        ok(await at(() => __sq.S && __sq.S.ph === 'go' && __sq.S.t < __sq.S.len - 1), (tw || 'lit') + ' round starts'); G[tw + 'go'] = await glow();
+        ok(await at(() => __sq.S.ph === 'show'), (tw || 'lit') + ' round is photographed'); await p.waitForTimeout(1100); G[tw + 'pic'] = await glow(); }
+      ok(G.darkgo < G.go * .6, 'the stage is dark while you play (' + G.darkgo + ' against ' + G.go + ')'); ok(G.darkgo > 8, 'but not black'); ok(G.darkpic > G.darkgo * 1.4, 'the flash lights the photo (' + G.darkpic + ' against ' + G.darkgo + ', lit round ' + G.pic + ')'); await p.close(); }
     const p = await open({ viewport: { width: 1440, height: 900 }, hasTouch: false, isMobile: false }), page = () => p.evaluate(() => __sq.page); await p.click('#goSolo'); await p.click('#quick'); await p.keyboard.press('Space'); await p.waitForTimeout(250); ok(await page() === 'intro', 'a Space straight away doesn\'t skip the card'); await p.waitForTimeout(600);
     await p.keyboard.press('Space'); ok(await p.waitForFunction(() => __sq.S && __sq.S.ph === 'go', null, { timeout: 9000 }).catch(() => 0), 'Space on the card starts the round'); ok(/Arrow keys/.test(await p.textContent('#hintTxt')), 'the hint is about keys'); if (SHOTS) await p.screenshot({ path: SHOTS + '/computer.png' });
     const h = await p.evaluate(() => __sq.S.ps[0].st.hops), x = await p.evaluate(() => __sq.S.ps[0].x), way = x > 0 ? 'ArrowLeft' : 'ArrowRight'; await p.keyboard.down(way); ok(await p.waitForFunction(x => Math.abs(__sq.S.ps[0].x - x) > 0.25, x, { timeout: 2500 }).catch(() => 0), 'arrow keys move'); await p.keyboard.press('Space'); ok(await p.waitForFunction(h => __sq.S.ps[0].st.hops > h, h, { timeout: 2500 }).catch(() => 0), 'Space hops'); await p.keyboard.up(way);

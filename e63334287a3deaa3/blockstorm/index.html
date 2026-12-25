@@ -507,6 +507,8 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem('blockstorm_' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem('blockstorm_' + k, JSON.stringify(v)); } catch (e) { } }
 };
+// A loadout nobody has renamed is shown in the page's language; the saved name stays as it is.
+const loLabel = l => /^(Starter|Loadout( [234])?)$/.test(l.name) ? TX(l.name) : l.name;
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('on'), 1600); }
 function hsl(h, s, l) { return new THREE.Color().setHSL(h, s, l); }
 
@@ -3551,7 +3553,7 @@ function onGunAct(e) {
   const id = b.dataset.id, def = gunDef(id); sUI();
   if (b.dataset.act === 'get') { claimGun(id); toast(`${def.name} added to your guns`); }
   if (b.dataset.act === 'up') { const o = profile.owned[id]; if (o.level < MAX_LEVEL) { o.level++; saveProfile(); toast(`${def.name} upgraded to Lv${o.level}`); } }
-  if (b.dataset.act === 'equip') { profile.loadouts[profile.active].guns[TYPES[def.type].slot] = id; saveProfile(); toast(`Equipped in ${profile.loadouts[profile.active].name}`); }
+  if (b.dataset.act === 'equip') { profile.loadouts[profile.active].guns[TYPES[def.type].slot] = id; saveProfile(); toast(TX('Equipped in {l}', { l: loLabel(profile.loadouts[profile.active]) })); }
   if (b.dataset.act === 'pick') { profile.loadouts[loTab].guns[pickSlot] = id; saveProfile(); pickSlot = null; }
   if (b.dataset.act === 'set') {
     const set = DAILY.sets[+b.dataset.i];
@@ -3649,7 +3651,7 @@ function renderLoadouts() {
   <div class="lo-tabs">${profile.loadouts.map((l, i) => `<button data-lo="${i}" class="${i === loTab ? 'on' : ''}">${esc(l.name)}${i === profile.active ? '<span class="act">ACTIVE</span>' : ''}</button>`).join('')}</div>
   <div class="panel">
     <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-bottom:14px">
-      <div class="field" style="min-width:0;flex:1 1 200px"><label for="loName">Loadout name</label><input id="loName" maxlength="18" value="${esc(lo.name)}"></div>
+      <div class="field" style="min-width:0;flex:1 1 200px"><label for="loName">Loadout name</label><input id="loName" maxlength="18" value="${esc(loLabel(lo))}"></div>
       ${loTab === profile.active ? '<button class="btn gray" disabled>Active</button>' : '<button class="btn green" id="loActive">Use this loadout</button>'}
     </div>
     <div class="slots">${SLOTS.map(s => {
@@ -3670,7 +3672,7 @@ function renderLoadouts() {
   document.querySelectorAll('[data-lo]').forEach(b => b.onclick = () => { loTab = +b.dataset.lo; pickSlot = null; renderLoadouts(); });
   document.querySelectorAll('[data-slot]').forEach(b => b.onclick = () => { pickSlot = b.dataset.slot; renderLoadouts(); setTimeout(() => { const p = $('.picker'); if (p) p.scrollIntoView({ behavior: 'smooth' }); }, 30); });
   $('#loName').oninput = e => { lo.name = e.target.value.slice(0, 18) || 'Loadout'; saveProfile(); };
-  if ($('#loActive')) $('#loActive').onclick = () => { profile.active = loTab; saveProfile(); renderLoadouts(); toast(`${lo.name} is now active`); };
+  if ($('#loActive')) $('#loActive').onclick = () => { profile.active = loTab; saveProfile(); renderLoadouts(); toast(TX('{n} is now active', { n: loLabel(lo) })); };
   if ($('#pickGrid')) $('#pickGrid').onclick = onGunAct;
   if ($('#slotClear')) $('#slotClear').onclick = () => { lo.guns[pickSlot] = null; pickSlot = null; saveProfile(); renderLoadouts(); };
   if ($('#pickClose')) $('#pickClose').onclick = () => { pickSlot = null; renderLoadouts(); };

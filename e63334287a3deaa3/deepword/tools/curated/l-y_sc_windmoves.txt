@@ -55,7 +55,7 @@ Thistle down
 Milkweed seeds
 Dandelion seeds
 Dandelion clock
-Cherry blossoms
+Cherry blossoms|blossom
 Pine cones
 Petals
 Pollen cloud
@@ -467,7 +467,7 @@ Wheelbarrow
 Cart
 Trolley
 Grocery cart
-Trash bin
+Trash bin|bin|dustbin
 Wheelie bin
 Dumpster lid
 Garbage can
@@ -612,7 +612,7 @@ Bell
 Wind bell
 Bamboo wind chimes
 Sail shade
-Roof tiles
+Roof tiles|slates
 Roofing
 Tin roof
 Corrugated iron
@@ -974,3 +974,7 @@ Comb-over
 Fluffy hair
 Afro
 Mullet
+Crisp packet|chip packet|packet of crisps
+sailboat|sailing boat
+laundry on the line|clothes on the line
+plastic bag|carrier bag
