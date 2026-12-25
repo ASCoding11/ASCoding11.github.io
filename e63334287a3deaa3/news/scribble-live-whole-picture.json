@@ -1,0 +1,15 @@
+{
+  "kind": "fix",
+  "title": "Scribble Live: see the whole drawing while you type",
+  "tags": [
+    "Scribble Live"
+  ],
+  "items": [
+    "Sideways on a phone, the bottom of the drawing was cut off when the keyboard opened. Now all of it shows."
+  ],
+  "es": {
+    "Scribble Live: see the whole drawing while you type": "Scribble Live: ves todo el dibujo mientras escribes",
+    "Scribble Live": "Scribble Live",
+    "Sideways on a phone, the bottom of the drawing was cut off when the keyboard opened. Now all of it shows.": "En horizontal en el móvil, la parte de abajo del dibujo se cortaba al abrir el teclado. Ahora se ve entero."
+  }
+}
