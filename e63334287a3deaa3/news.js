@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.91', title: 'Battle Royale: crawling, picking up and healing look right', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Knocked down in Duos or Trios, you now drop to your knees and crawl on your hands and knees.',
+      'Picking up a team-mate, you kneel down beside them.',
+      'Shield drinks go to your mouth, and with a Bandage or Medkit you patch yourself up.']},
     {date: '2026-12-25', version: '2.233.90', title: 'Battle Royale: online bots find the stairs too', kind: 'fix',
      tags: ['Battle Royale'], items: [
       'Bots in online Duos and Trios now use stairs, doors and balconies, the way practice bots already do.',

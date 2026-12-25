@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Battle Royale: crawling, picking up and healing look right": "Battle Royale: arrastrarse, levantar a alguien y curarse ya se ven bien",
+    "Battle Royale": "Battle Royale",
+    "Knocked down in Duos or Trios, you now drop to your knees and crawl on your hands and knees.": "Si te derriban en Dúos o Tríos, ahora caes de rodillas y te arrastras a gatas.",
+    "Picking up a team-mate, you kneel down beside them.": "Al levantar a un compañero, te arrodillas a su lado.",
+    "Shield drinks go to your mouth, and with a Bandage or Medkit you patch yourself up.": "Las bebidas de escudo van a la boca, y con una Venda o un Botiquín te curas las heridas.",
     "Battle Royale: online bots find the stairs too": "Battle Royale: los bots en línea también encuentran las escaleras",
     "Battle Royale": "Battle Royale",
     "Bots in online Duos and Trios now use stairs, doors and balconies, the way practice bots already do.": "Los bots de Dúos y Tríos en línea ahora usan escaleras, puertas y balcones, como ya hacían los bots de práctica.",
