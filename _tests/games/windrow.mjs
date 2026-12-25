@@ -41,6 +41,10 @@ export default {
       await t.page.mouse.down(); await t.run(1500); await t.page.mouse.up(); const c = await info(t); await t.run(400); t.check(c.left < b.left && a.left - c.left <= (a.left - b.left) * 6 + 6, `holding the button took ${b.left - c.left} leaves, one click took ${a.left - b.left}`); await t.page.mouse.down(); await t.run(400); const d = await info(t); await t.run(1200); t.same((await info(t)).left, d.left, 'leaves left after holding the button longer'); await t.page.mouse.up();
       await atBin(t); const e = await info(t); t.same(e.prompt, 'Empty your sack', 'the prompt at the bin'); await t.key('e'); const f = await info(t); t.same([f.bag, +f.acorns.toFixed(4)], [0, +e.units.toFixed(4)], 'the sack and the acorns after emptying it'); t.check(e.units > 0, 'nothing was in the sack');
     },
+    'every glove has its shape once play starts': async t => {
+      await t.press('#playBtn'); await t.run(300); const n = await t.eval(() => WR.HANDS.map(h => { const g = h.mesh.geometry, c = g.attributes.position.count; return [h.pose, c, ...(g.morphAttributes.position || []).map(a => a.count === c)]; }));
+      t.check(n.length > 3 && n.every(h => h[1] > 50 && !h.includes(false)), `gloves and sleeves with no shape: ${JSON.stringify(n)}`); t.check(n.some(h => h.length === 4), 'no glove can close');
+    },
     'a full sack takes no more, and pays a fifth extra': async t => {
       await t.press('#playBtn'); await t.eval(() => { const s = WR.test.state(); s.seen.intro = 1; s.bagFill = 30; s.bagUnits[WR.YARD] = 20; WR.test.p.pitch = -0.9; }); await t.run(300); const a = await info(t); await grab(t); const b = await info(t); t.same([b.left, b.bag], [a.left, 30], 'leaves on the ground and in a full sack after a click'); t.same(await t.text('#hint'), 'Your sack is full: empty it in the bin', 'the hint');
       await atBin(t); await grab(t); const c = await info(t); t.same([c.bag, c.acorns], [0, 24], 'the sack and the acorns after a click at the bin (20, and a fifth more)');
@@ -107,6 +111,7 @@ export default {
     { name: 'the story picked last is forgotten', file: 'js/game.js', find: 'localStorage.setItem(WR.STORY_KEY, id);', put: '', test: STORY },
     { name: 'nothing is saved', file: 'js/game.js', find: 'try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}\n    dirty = false;', put: 'dirty = false;' },
     { name: 'the pause does not stop the garden', file: 'js/game.js', find: 'function playing() { return inGame && !ov.length; }', put: 'function playing() { return inGame; }' },
+    { name: 'the picking glove is never shaped', file: 'js/hands.js', find: 'JOBS.push(function () { closing(g, open);', put: 'JOBS.push(function () {', test: 'every glove has its shape once play starts' },
     { name: 'a file is missing', find: 'js/hands.js', put: 'js/hand.js' },
   ],
 };

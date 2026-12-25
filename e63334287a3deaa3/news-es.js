@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Leaf Sweep: your picking glove is back": "Leaf Sweep: vuelve tu guante de recoger",
+    "Leaf Sweep": "Leaf Sweep",
+    "For a short while the glove that picks up leaves was missing and only its sleeve showed. It's back on your hand.": "Durante un rato faltó el guante que recoge las hojas y solo se veía la manga. Ya vuelve a estar en tu mano.",
     "Leaf Sweep: watch every handful drop into your sack": "Leaf Sweep: mira cómo cae cada puñado en tu saco",
     "Leaf Sweep": "Leaf Sweep",
     "Your glove now reaches down, closes on the leaves and carries them over to your sack.": "Ahora tu guante baja, se cierra sobre las hojas y las lleva hasta tu saco.",

@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.230.53', title: 'Leaf Sweep: your picking glove is back', kind: 'fix',
+     tags: ['Leaf Sweep'], items: [
+      'For a short while the glove that picks up leaves was missing and only its sleeve showed. It\'s back on your hand.']},
     {date: '2026-12-25', version: '2.230.52', title: 'Leaf Sweep: watch every handful drop into your sack', kind: 'fix',
      tags: ['Leaf Sweep'], items: [
       'Your glove now reaches down, closes on the leaves and carries them over to your sack.',

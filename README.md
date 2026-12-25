@@ -159,6 +159,7 @@ What each part of the site is, in the order it was written.
 - **Search engines** [notes](_docs/site/search-engines.md): which pages are indexed and which are not
 - `play/` [notes](_docs/site/play.md): the public Games pages, made so Google can see the site's games
 - `logo/` [notes](_docs/site/logo.md): the ASCoding logo in two versions that differ only in one colour
+- `lib/engine/` [notes](_docs/site/engine-tools.md): physics, paths and crowds, lighter models, noise and effects for new high-end 3D games
 - `.claude/skills/` [notes](_docs/site/claude-skills.md): skills that Claude Code picks up by itself when working in this repo
 - `.claude/agents/` [notes](_docs/site/claude-agents.md): one Claude Code subagent per game, named after the game's current display name
 - `e63334287a3deaa3/index.html` [notes](_docs/site/back-room-page.md): the Back Room page (with `games.css`)

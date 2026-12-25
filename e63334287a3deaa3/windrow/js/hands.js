@@ -115,9 +115,18 @@
     return [new THREE.BufferAttribute(P, 3), new THREE.BufferAttribute(N, 3)];
   }
   var CLOSING = null;
+  // (it copies the open glove, so its shape is a job of its own, done after that one; until then it is empty, morph targets and all)
   function grabber() {
-    var m = hand('open', 1), g = CLOSING; if (!g) { g = CLOSING = new THREE.BufferGeometry(); for (var k in m.geometry.attributes) g.setAttribute(k, m.geometry.attributes[k]); var A = bend(g, 0.95), B = bend(g, 1.9); g.morphAttributes = { position: [A[0], B[0]], normal: [A[1], B[1]] }; }
+    var m = hand('open', 1), open = m.geometry, g = CLOSING;
+    if (!g) {
+      g = CLOSING = new THREE.BufferGeometry(); closing(g, open);
+      JOBS.push(function () { closing(g, open); g.boundingBox = g.boundingSphere = null; }); if (late) WR.fillHands();
+    }
     m.geometry = g; m.updateMorphTargets(); m.close = function (t) { var I = m.morphTargetInfluences; if (I) { I[0] = t < 0.5 ? t * 2 : 2 - t * 2; I[1] = t < 0.5 ? 0 : t * 2 - 1; } }; return m;
+  }
+  function closing(g, open) {
+    for (var k in open.attributes) g.setAttribute(k, open.attributes[k]);
+    var A = bend(g, 0.95), B = bend(g, 1.9); g.morphAttributes = { position: [A[0], B[0]], normal: [A[1], B[1]] };
   }
   // a tube along +z, from z to z + len
   function tube(b, x, y, z, r0, r1, len, color, seg) { b.rod(x, y, z, x, y, z + len, r0, r1, color, seg || 12); }

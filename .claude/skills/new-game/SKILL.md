@@ -41,7 +41,8 @@ style, its shapes, surfaces and light, and check every model against them.
   or copy its points, textures or animation.
 - No asset packs, model generators or `.glb` / `.gltf` / `.fbx` / `.obj` files, even free or CC0 ones. This overrides
   the general skills that suggest them (`create-game-assets`, `threejs-gltf-loading`).
-- What is fine to use: three.js, and this repo's own shared code (`modelkit.js`, `carkit.js`, `scenery.js`,
+- What is fine to use: three.js, the engine tools in `lib/engine/` (physics, paths, noise; see the `engine-tools` skill,
+  and use it for every new high-end 3D game), and this repo's own shared code (`modelkit.js`, `carkit.js`, `scenery.js`,
   `motionkit/`, `netsmooth.js`). MotionKit's recorded moves are already in the repo and credited.
 - Older games with downloaded art keep it until an owner asks for a replacement. Don't add more to them.
 - If something truly can't be made in code (a famous painting, say), ask the owner before using a file.
