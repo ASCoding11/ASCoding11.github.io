@@ -106,6 +106,10 @@ Sizes to look at for a phone held sideways: 844 x 390, and with the browser's ba
 `goals.js` with `TOUCH=1 LANG=es` find what lies on something else or leaves the screen. Under 322 px high Sneak and the swap in a car have places of their own (`game.css`), and under 345 px the
 buttons nobody needs in a talk step aside for the answers.
 
+A phone with a notch: `NOTCH=50,50,21,0` (left, right, bottom, top) with W=812 H=325 (the tightest), `NOTCH=59,59,21,0` with W=852 H=343, upright `NOTCH=0,0,34,59` with W=393 H=852. The size rules in
+`game.css` count the whole screen, so `spared()` in `js/main.js` moves every one of them by what the notch and the home bar take, and keeps those four numbers in `RP.notch` (the arrow to the goal keeps
+off them, `js/hud.js`). Write a rule as if there were no notch, and put `env(safe-area-inset-...)` into places and heights as before. `tests/screens/notch.js` checks both.
+
 Without one, as it was done here: `tools/lead/nobrowser/run.sh` (read its top). `playwright/` there is a stand-in that loads the
 page in Node with jsdom, a canvas package and headless `gl`, so tests run the real game code without drawing; `GL=1` draws the 3D
 view into pictures, without the panels over it. Two or three at once are enough: more ran out of memory at 15 GB, and a test killed

@@ -29,6 +29,6 @@ for (const [b, n, back] of [['#pClothes', 'clothes', '#wearDone'], ['#pCars', 'c
 await ev(async () => { RP.Menu.map(); await RP.Atlas.load(); await RP.Atlas.near(); }); await see('map');
 await ev(() => { RP.Map.choose(RP.Atlas.find('flatiron', 0, 0)[0], true, 1.7); }); await see('mapcard'); await ev(() => { document.getElementById('mapWay').click(); }); await see('mapway');
 await ev(() => { const f = document.getElementById('mapFind'); f.value = 'park'; f.dispatchEvent(new Event('input')); }); await see('mapfind'); await click('#mapBack'); await ev(() => { RP.Game.pause(false); __RP__.step(3); });
-for (const a of [null, 'mail', 'people', 'jobs', 'news', 'bank', 'gear', 'radio', 'camera']) { await ev(a => { RP.Phone.close(); __RP__.step(3); RP.Phone.open(a); __RP__.step(6); }, a); await see('phone ' + (a || 'home')); }
+for (const a of [null, 'mail', 'people', 'jobs', 'news', 'bank', 'gear', 'radio', 'camera']) { await ev(a => { RP.Phone.close(); __RP__.step(3); RP.Phone.open(a); __RP__.step(6); }, a); await p.waitForFunction(() => { const t = document.getElementById('tel'); return !t.getAnimations().length && t.getBoundingClientRect().bottom <= innerHeight; }, null, { timeout: 6000 }).catch(() => {}); await see('phone ' + (a || 'home')); }
 await ev(() => { RP.Phone.close(); __RP__.step(3); });
 ok(W0.join(' ') + ': ' + bad + ' things to look at', !bad);

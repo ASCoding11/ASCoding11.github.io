@@ -485,7 +485,8 @@
       if (KEEP[i] === 'subs') { var a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (var j = 0; j < e.children.length; j++) { var q = e.children[j].getBoundingClientRect(); a = Math.min(a, q.left); b = Math.min(b, q.top); c = Math.max(c, q.right); d = Math.max(d, q.bottom); } B[n++] = a; B[n++] = b; B[n++] = c; B[n++] = sh; continue; }   // (never under them)
       var r = e.getBoundingClientRect(); if (!r.height) continue; B[n++] = r.left; B[n++] = r.top; B[n++] = r.right; B[n++] = r.bottom;
     }
-    if (RP.touch) { var bk = 214 * (parseFloat(getComputedStyle(document.body).getPropertyValue('--k')) || 1); B[n++] = sw - bk; B[n++] = sh - bk; B[n++] = sw; B[n++] = sh; }   // the thumb's buttons
+    var N = RP.notch || {}; if (RP.touch) { var bk = 214 * (parseFloat(getComputedStyle(document.body).getPropertyValue('--k')) || 1); B[n++] = sw - bk - (N.r || 0); B[n++] = sh - bk - (N.b || 0); B[n++] = sw; B[n++] = sh; }   // the thumb's buttons
+    [[0, 0, N.l, sh], [sw - N.r, 0, sw, sh], [0, 0, sw, N.t], [0, sh - N.b, sw, sh]].forEach(function (q) { if (q[2] > q[0] && q[3] > q[1]) for (var i = 0; i < 4; i++) B[n++] = q[i]; });   // the notch, the home bar
     B.length = n; return B;
   }
   function free(L, x, y, up, dn, sd) { for (var i = 0; i < L.length; i += 4) if (x + sd > L[i] && x - sd < L[i + 2] && y + dn > L[i + 1] && y - up < L[i + 3]) return false; return true; }

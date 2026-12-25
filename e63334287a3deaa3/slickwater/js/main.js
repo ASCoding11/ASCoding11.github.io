@@ -134,6 +134,16 @@
   // one size rule for the HUD and the weapon wheel: drawn for a 900 px tall window, larger on taller ones
   function uiScale() { RP.uiScale = RP.touch ? 1 : M.clamp(window.innerHeight / 900, 1, 1.6); document.documentElement.style.setProperty('--ui', RP.uiScale.toFixed(3)); }
   uiScale(); window.addEventListener('resize', uiScale);
+  // The size rules of game.css (@media with max-height and the like) count the whole screen, but a notch and the home bar take their part: an iPhone 812 px wide on its side has 712 left.
+  // So the rules move by what is taken, and again when that changes (the phone is turned). Nothing happens where nothing is taken
+  var spy = null, taken = '0 0', sizes = null;
+  function spared() {
+    if (!spy) { spy = document.createElement('i'); spy.style.cssText = 'position:fixed;visibility:hidden;pointer-events:none;width:0;height:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)'; document.body.appendChild(spy); }
+    var c = getComputedStyle(spy), n = function (a) { return parseFloat(c['padding' + a]) || 0; }, N = RP.notch = { l: n('Left'), r: n('Right'), t: n('Top'), b: n('Bottom') }, x = Math.round(N.l + N.r), y = Math.round(N.t + N.b); if (x + ' ' + y === taken) return; taken = x + ' ' + y;
+    if (!sizes) { sizes = []; [].forEach.call(document.styleSheets, function (f) { if (/game\.css/.test(f.href || '')) try { [].forEach.call(f.cssRules, function (r) { if (r.media && /(width|height):/.test(r.media.mediaText.replace(/\s/g, ''))) sizes.push([r, r.media.mediaText]); }); } catch (e) {} }); }
+    sizes.forEach(function (q) { q[0].media.mediaText = q[1].replace(/((?:min|max)-(width|height)\s*:\s*)([\d.]+)px/g, function (_, k, d, v) { return k + (+v + (d === 'width' ? x : y)) + 'px'; }); });
+  }
+  spared(); window.addEventListener('resize', function () { spared(); setTimeout(spared, 150); setTimeout(spared, 500); });
   function lockPointer() { if (!RP.touch && $('view').requestPointerLock) try { var q = $('view').requestPointerLock(); if (q && q.catch) q.catch(function () {}); } catch (e) {} }
   function unlockPointer() { if (document.pointerLockElement) document.exitPointerLock(); }
   function sound() { RP.Audio.hold(document.hidden || !G.running || G.paused || !!halted); }

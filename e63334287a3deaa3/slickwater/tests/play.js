@@ -4,6 +4,7 @@
  *   node tests/play.js tests/smoke.js                       the quick check of everything: start, walk, run, shoot, take a car, drive
  *   OUT=/tmp/shots/a_ W=960 H=540 node tests/play.js my.js  pictures go to /tmp/shots/a_<name>.jpg
  *   TOUCH=1 W=844 H=390 …  a phone on its side · Q=low|medium|high · LIVE=1 the game's own loop runs too (slow here) · PORT=8972 · LANG=es
+ *   NOTCH=59,59,21,0  what an iPhone with a notch keeps free on its left, right, bottom and top (with W=852 H=343; upright 0,0,34,59)
  *
  *   WS=$(cat ws)  uses a browser that is already open (tests/browser.js), which keeps the shaders it has built: a second script is ready much sooner
  *   INIT=file.js  runs in the page before anything else does (a counter, a stand-in)
@@ -17,6 +18,7 @@ const { chromium } = require('playwright'), fs = require('fs'), E = process.env,
 (async () => {
   const b = E.WS ? await chromium.connect(E.WS) : await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--enable-angle-features=enableParallelCompileAndLink'] }), touch = !!E.TOUCH, bad = [], errs = [], t0 = Date.now();
   const c = await b.newContext({ viewport: { width: +(E.W || 960), height: +(E.H || 540) }, hasTouch: touch, isMobile: touch }), p = await c.newPage();
+  if (E.NOTCH) { const [left, right, bottom, top] = E.NOTCH.split(',').map(Number); await (await c.newCDPSession(p)).send('Emulation.setSafeAreaInsetsOverride', { insets: { left, right, bottom: bottom || 0, top: top || 0 } }); }
   p.on('pageerror', e => { errs.push('PAGE ' + e.stack); if (errs.length === 200) { console.log([...new Set(errs)].slice(0, 6).join('\n') + '\nFAILED: the page breaks in every picture'); process.exit(1); } }); p.on('requestfailed', r => errs.push('FAILED ' + r.url())); p.on('response', r => { if (r.status() >= 400) errs.push(r.status() + ' ' + r.url()); });
   p.on('console', m => { if (m.type() === 'error' || m.type() === 'warning' && !/GPU stall|GL Driver Message|swiftshader|deprecat/i.test(m.text())) errs.push(m.type() + ' ' + m.text().slice(0, 600)); });
   if (E.LANG === 'es') await p.addInitScript(() => localStorage.setItem('lang:v1', 'es')); if (E.INIT) await p.addInitScript({ path: E.INIT });
