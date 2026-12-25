@@ -209,7 +209,9 @@ for (const game of HOSTS) test(`${game}: joining that fails later doesn't end th
   await a.reload(); if (!ok(await reopened(a), 'the page did not open again')) return;
   a.line.stall(); await join(a, 'ZZQX', a.name, 300);
   if (!ok(await botGame(a), 'no game against the computer: ' + JSON.stringify(await look(a)))) return;
-  await sleep(26000); ok(await inBot(a), 'thrown out of the game against the computer: ' + JSON.stringify([await look(a), await says(a)]));
+  // (Nobody is playing, so the computer may have won by then: the end of that match is as good as the match.)
+  const playedOut = v => !!v && v.over && Math.max(...v.score) > 0;
+  await sleep(26000); ok(await inBot(a) || playedOut(await look(a)), 'thrown out of the game against the computer: ' + JSON.stringify([await look(a), await says(a)]));
 });
 // What was already decided, or as good as, when the host's page went: it counts after the reload too, once.
 const HELD = {
