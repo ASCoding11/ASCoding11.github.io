@@ -12,7 +12,7 @@ wall, prop, colour and its scenery; then `story-gull.js`, `story-brook.js` and `
 stories), the drawing kit (`surfaces.js`, `parts.js`, `plants.js`, `places.js`; see **The look** below), `world.js`
 (the engine: it builds whichever story's plan is active, its collision grid and everything that stands still),
 `leaves.js` (the leaf simulation and its drawing), `audio.js` (every sound, made in code), `hands.js` (gloves,
-sleeves and the motor housing the blower and the vacuum share), `grab.js` (the gloves sweeping leaves up and pouring them into the sack), `models.js` (sack, rake,
+sleeves and the motor housing the blower and the vacuum share), `grab.js` (the right hand sweeping leaves up and tipping them into the sack), `models.js` (sack, rake,
 blower, finder beams) and
 `game.js` (player, tools, money, HUD, menus, saving, the frame loop); `es.js` is its Spanish. Everything is drawn
 and textured in code; nothing is downloaded.
@@ -39,23 +39,22 @@ twice the leaves. Steady hands (`hold`, which kept grabbing while the button was
 `up.hold` stays in the save but is always 0, and a save that had it gets its 120 acorns back once on loading (with a
 notice when play starts).
 
-**What a grab looks like** (`grab.js`, `vm.grab`; December 2026, made two-handed the same month after Arjun asked for a
-better pick-up animation, not a better glove): both gloves go down to either side of the circle, sweep its leaves
-together into a heap, cup it, lift it (a few slip off, copies only), and pour it into the sack over the left hand. The
-sack sinks out of the way, comes up to meet them and dips under the load, the heap in its mouth rises once they have
-landed, and the left glove takes hold of the edge again. About 1.3 s for one click, in parts (`LONG`, `REACH` to `BACK`).
-It is only a picture: the leaves are taken at the click and count within 0.35 s (it was 0.24 s with one hand).
-`scoop` and `step` in `leaves.js` slide them along the ground between the gloves (`vm.grab.target`: the middle, the
-sideways direction and how far apart the gloves are; `lift` once they have left the ground), and `onGone` in `game.js`
-hands each one to `vm.grab.arrive` with where it lay, so it carries on from there in its own shape and colour (up to 80,
-30 with plain shapes). No click waits for the picture: while the gloves gather, another click adds a sweep and the heap
-grows (up to `GATHER`), while they carry it hurries them, and later it drops what is left and starts again. A handful
-of a few leaves is drawn higher and bigger (`few`), or the gloves would hide it. The gloves close with two morph
-targets (`grabber(side)` in `hands.js`); a look that swaps their shape must keep `morphAttributes` (`parts` in
-`locker.js`). Between grabs the left hand is a fist of its own (`vm.lh`) on the sack: `vm.lhold` moves it, so the
-change from the open glove happens halfway back, where nobody sees it. On a tall phone screen the hands and
-sack stand farther off and closer together, so that both are in the picture. `Leaves.coming()` is what is on its way
-into the sack, so quick clicks can't overfill it. A story's tool still sends leaves to `ctx.bag` with `X.toBag`.
+**What a grab looks like** (`grab.js`, `vm.grab`; December 2026): **one hand picks up, always the right one; the left
+keeps hold of the sack.** Arjun asked for a better pick-up animation, and turned down a version that scooped with both
+hands. The glove goes down to the right of the circle, sweeps its leaves across into a heap, turns palm up under it,
+lifts it (a few slip off, copies only), and turns over above the sack. The sack comes up to meet it and dips under the
+load, and the heap in its mouth rises once they have landed. About 1.2 s for one click, in parts (`LONG`, `REACH` to
+`BACK`). It is only a picture: the leaves are taken at the click and count within 0.35 s. `scoop` and `step` in
+`leaves.js` slide them along the ground ahead of the glove (`vm.grab.target`: the middle of the circle, the sideways
+direction, how far to the side the glove (`s`) and the heap (`e`) are; `lift` once it has left the ground), and `onGone`
+in `game.js` hands each one to `vm.grab.arrive` with where it lay, so it carries on from there in its own shape and
+colour (up to 52, 24 with plain shapes). No click waits for the picture: while the glove sweeps, another click adds a
+sweep and the heap grows (up to `GATHER`), while it carries it hurries, and later it drops what is left and starts
+again. A handful of a few leaves is drawn bigger and turned towards you (`few`), or you would hardly see it. The glove closes with two morph
+targets (`grabber` in `hands.js`); a look that swaps its shape must keep `morphAttributes` (`parts` in `locker.js`). On
+a tall phone screen the hands and sack stand farther off and closer together, so that both are in the picture.
+`Leaves.coming()` is what is on its way into the sack, so quick clicks can't overfill it. A story's tool still sends
+leaves to `ctx.bag` with `X.toBag`.
 
 **Bins:** with anything in the sack, standing within `BIN_R` (3.2 m) of a bin's middle (it is 1.4 m across) shows
 the prompt (`#hPrompt`: the Use key, E, and "Empty your sack"; on touch the gold `#tAct` button instead); Use or
