@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Sloped: quicker to start and quiet on pause": "Sloped: arranca antes y se calla en pausa",
+    "Sloped": "Sloped",
+    "The menu shows up much sooner and answers while the city is still being built.": "El menú aparece mucho antes y responde mientras la ciudad todavía se construye.",
+    "While paused, the game stops drawing and turns its sound off, so your computer can rest.": "En pausa, el juego deja de dibujar y apaga el sonido, así tu ordenador descansa.",
     "Updraft: the last English signs now speak Spanish": "Updraft: los últimos carteles en inglés ya están en español",
     "Updraft": "Updraft",
     "In Spanish, the sign at 3,000 m and the name shown for a climber without one are now in Spanish too.": "En español, el cartel de los 3000 m y el nombre que aparece para un escalador sin nombre ahora también están en español.",
