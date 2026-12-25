@@ -23,7 +23,7 @@
   }
   // a square's own walls: there while it is drawn by itself (all of them twice would be 8 MB)
   function stand(s) { s.walls = RP.Facade.mesh(new ArrayBuffer(s.src.length * 4), s.box); s.walls.castShadow = s.walls.receiveShadow = false; s.group.add(s.walls); s.walls.updateMatrixWorld(true); s.dirty = true; }
-  function lift(s) { s.group.remove(s.walls); s.walls.geometry.dispose(); s.walls = null; }
+  function lift(s) { var g = s.walls.geometry; s.group.remove(s.walls); g.index = null; g.deleteAttribute('position'); g.dispose(); s.walls = null; }   // (those two belong to every wall in the city)
   // which of its buildings to draw now; true when that is not what it was
   function pick(s) {
     var here = [], b, k, c, q, cut = [], n = 0, ni = 0, ch = false;

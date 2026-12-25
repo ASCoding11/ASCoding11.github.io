@@ -216,7 +216,7 @@ body.driving #tFire{--s:56px;--x:126px;--y:130px} body.driving #tAim{--x:196px;-
 #tUse{position:absolute;right:calc(244px*var(--k) + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));max-width:240px;min-height:46px;padding:8px 20px;border-radius:3px;border:0;box-shadow:inset 4px 0 var(--lamp);background:rgba(12,17,22,.84);color:#fff;font:600 16px/1.15 var(--f);text-shadow:0 1px 2px rgba(8,11,15,.9);display:none} #tUse.show{display:block} #tUse.on{background:rgba(255,154,60,.5)}
 #tUse[data-hold]{background:linear-gradient(90deg,rgba(255,154,60,.6) calc(var(--h,0)*100%),rgba(12,17,22,.84) 0)} #tUse[data-hold]::before{content:attr(data-hold);display:block;margin-bottom:3px;font:600 13px/1 var(--f);color:var(--chalk)}   /* (has to be kept down: it says so and fills) */
 /* a very low window on a computer: a smaller title over the map, clear of the objective */
-@media (max-height:520px){ body:not(.touch) #card b{font-size:34px} }
+@media (max-height:520px){ body:not(.touch) #card b{font-size:34px} body:not(.touch) #minimap{width:150px;height:150px} }   /* (and a smaller map, or the name of the place lies under it) */
 /* sideways: map, then objective and the next turn top left; patrol and money beside the weapon; one stack between the two thumbs (choices,
    talk, and under them the contextual button) */
 body.touch{--m:12px} body.touch #hud{--m:12px;gap:7px;padding:0 calc(250px*var(--k) + env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) calc(min(200px,24vw) + env(safe-area-inset-left))}

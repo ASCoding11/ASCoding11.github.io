@@ -193,9 +193,9 @@
     // what stops people floating; with them it is the darkening where a body meets the ground, and it still shows
     // when someone stands in a building's shade
     var bg = new T.PlaneGeometry(1, 1); bg.rotateX(-Math.PI / 2);
-    F.blobMat = new T.MeshBasicMaterial({ map: RP.tex.blob, color: 0x000000, transparent: true, opacity: R.q.shadow ? 0.3 : 0.5, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 });
+    F.blobMat = new T.MeshBasicMaterial({ map: RP.tex.blob, color: 0x000000, transparent: true, opacity: R.q.shadow ? 0.3 : 0.5, toneMapped: false, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 });
     F.blobs = new T.InstancedMesh(bg, F.blobMat, 72); F.blobs.count = 0; F.blobs.frustumCulled = false; F.blobs.renderOrder = 1; R.scene.add(F.blobs);
-    F.underMat = new T.MeshBasicMaterial({ map: underTex(), color: 0x000000, transparent: true, opacity: 0.72, depthWrite: false, fog: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
+    F.underMat = new T.MeshBasicMaterial({ map: underTex(), color: 0x000000, transparent: true, opacity: 0.72, toneMapped: false, depthWrite: false, fog: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
     F.under = new T.InstancedMesh(bg, F.underMat, 40); F.under.count = 0; F.under.frustumCulled = false; F.under.renderOrder = 1; R.scene.add(F.under);
   };
 

@@ -317,7 +317,10 @@
         '  float c1 = clamp(abs(dot(geometryNormal, geometryViewDir)), 0.0, 1.0), fr = 0.04 + 0.96 * pow(1.0 - c1, 5.0), kind = vCol.a, al;',
         '  if (kind > 22.5) { gl_FragColor = vec4(0.0, 0.0, 0.0, vPos.w * vPos.w); }',
         '  else { al = kind > 21.5 ? 0.62 : kind > 20.5 ? 0.06 : vSurf.y; vec3 sp = totalSpecular + vec3(0.0); vec3 body = totalDiffuse * al; al = al + (1.0 - al) * fr; if (kind > 21.5) body *= 1.5; gl_FragColor = vec4(body + sp, clamp(al, 0.0, 1.0)); }'].join('\n'))
-        .replace('float metalnessFactor = vSurf.y;', 'float metalnessFactor = 0.0;').replace('#include <premultiplied_alpha_fragment>', '');
+        .replace('float metalnessFactor = vSurf.y;', 'float metalnessFactor = 0.0;').replace('#include <premultiplied_alpha_fragment>', '')
+        // (what is added is the glass's own share only: Low's tone curve lifts black to a dark blue and the haze lies over all of a thing, so both go by how much it hides. Unshared, the shade under a car shone violet at night)
+        .replace('#include <tonemapping_fragment>', '#include <tonemapping_fragment>\n#if defined( TONE_MAPPING )\n  gl_FragColor.rgb = kind > 22.5 ? vec3(0.0) : max(gl_FragColor.rgb - toneMapping(vec3(0.0)) * (1.0 - gl_FragColor.a), 0.0);\n#endif')
+        .replace('#include <fog_fragment>', T.ShaderChunk.fog_fragment.replace('fCol, hazeOver', 'fCol * gl_FragColor.a, hazeOver'));
       if (solo) { Object.assign(sh.uniforms, solo); sh.vertexShader = 'uniform int uRow;\n' + sh.vertexShader.replace('int(getIndirectIndex(gl_DrawID))', 'uRow'); sh.fragmentShader = CUT + sh.fragmentShader.replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n if (inDoor(vPos.xyz) != uPart) discard;'); }
     };
     m.customProgramCacheKey = function () { return 'gbcar-' + (clear ? 'c' : 'o') + (solo ? 's' : '') + RP.R.qname; }; return m;

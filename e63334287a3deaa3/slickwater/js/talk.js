@@ -176,7 +176,7 @@
   T.scene = function () { var K = RP.Story; return !!(K && K.locked && T.run && !T.choice); };
   T.step = function (dt) {
     T.t += dt; var r = T.run, n = T.now, c = T.choice;
-    if (n && n.of === r && n.t > 0.35 && T.scene() && RP.In && RP.In.pressed && RP.In.pressed('interact')) T.skip();
+    if (n && n.of === r && n.t > 0.35 && T.scene() && RP.In && RP.In.take && RP.In.take('interact')) T.skip();   // (taken, last of all: after the last line you are free, and the same press would open a car in the next step of the same picture)
     if (n) { n.t += dt; if (n.t < n.len) return; T.now = null; RP.emit('line', null); RP.emit('speech', false); }
     if (T.hold > 0) { T.hold -= dt; return; }
     if (c) { if (c.time) { c.left -= dt; if (c.left <= 0) T.pick(c.def); } return; }
