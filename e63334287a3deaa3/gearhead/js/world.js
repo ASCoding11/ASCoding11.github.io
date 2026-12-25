@@ -307,11 +307,11 @@
     // a low fence round the back of the lot with a way through to the headquarters and the track (L.BACKGATE), and hedges at the
     // front with gaps for the driveway. Knee-high, so a jump takes you over (low)
     (function () {
-      var fm = std(0xffffff, 0.7), hm = std(0x2fc25a, 0.9), G = L.BACKGATE;
+      var fm = std(0xffffff, 0.7), G = L.BACKGATE;
       [[-72, -48, G[0], -47.4], [G[1], -48, 72, -47.4]].forEach(function (f) { var o = mesh(box(f[2] - f[0], 0.85, 0.3), fm, (f[0] + f[2]) / 2, 0.425, (f[1] + f[3]) / 2); scen.add(o); boxes.push({ x0: f[0], z0: f[1], x1: f[2], z1: f[3], h: 0.85, low: true }); });
       G.forEach(function (x) { scen.add(mesh(box(0.7, 1.5, 0.7), std(0xff3d5e, 0.6), x, 0.75, -47.7)); scen.add(mesh(new THREE.SphereGeometry(0.42, 10, 8), std(0xffd21f, 0.6), x, 1.75, -47.7)); boxes.push({ x0: x - 0.35, z0: -48.05, x1: x + 0.35, z1: -47.35, h: 2 }); });
       var path = mesh(box(G[1] - G[0] - 0.8, 0.1, 8), std(0xffc99a, 0.9), (G[0] + G[1]) / 2, 0.03, -52, false); path.receiveShadow = true; scen.add(path);
-      [[-72, 38, 15.6, 39], [31.9, 38, 72, 39]].forEach(function (f) { var o = mesh(box(f[2] - f[0], 0.75, 1.0), hm, (f[0] + f[2]) / 2, 0.375, (f[1] + f[3]) / 2); scen.add(o); boxes.push({ x0: f[0], z0: f[1] - 0.2, x1: f[2], z1: f[3] + 0.2, h: 0.75, low: true }); });
+      [[-72, 38, 15.6, 39], [31.9, 38, 72, 39]].forEach(function (f) { var o = M.hedge(f[2] - f[0], 1, 0.75, lo ? 1.6 : 0.42); o.position.set((f[0] + f[2]) / 2, 0, (f[1] + f[3]) / 2); scen.add(o); boxes.push({ x0: f[0], z0: f[1] - 0.2, x1: f[2], z1: f[3] + 0.2, h: 0.75, low: true }); });
     })();
 
     // the lot: a pale walkway round the edge, painted lanes, planters with trees and lamps
