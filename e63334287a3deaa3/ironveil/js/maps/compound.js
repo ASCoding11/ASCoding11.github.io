@@ -19,7 +19,7 @@
   const MO = window.MO, PR = MO.props;
   const WHO = 'Cpl. Dunning', FX0 = -30, FX1 = 32, FZ0 = -40, FZ1 = 14, TOWER = { x: -24, z: 8 }, CLOCK = 150, BACK = 90;      // s: how long the enemy's guns take to be called, and the least you get when you come back in with them being called
   const NESTS = [{ x: -7, z: 18.6, face: 0 }, { x: 2, z: -30, face: 0 }];      // machine-gun nests: the gate road, the yard
-  const WOODS = [{ x: -67, z: -40 }, { x: -66, z: -20 }, { x: -29, z: -73 }, { x: -4, z: -73 }];      // where the patrol that cuts you off comes from (the two nearest that are 38 m or more from you: EN.wave)
+  const WOODS = [{ x: -63, z: -44 }, { x: -63, z: -20 }, { x: -29, z: -73 }, { x: -4, z: -73 }];      // where the patrol that cuts you off comes from (the two nearest that are 38 m or more from you: EN.wave)
   let shells = [];                                                              // what is falling on the compound; not part of the saved state
   /* the alarm: the radio starts calling the guns, and your own two come in from the treeline */
   const alarm = (M, st) => { st.called = true; st.clockOn = true; st.clock = CLOCK;
@@ -130,7 +130,7 @@
         { k: 'r', x: 21, z: -24.5, face: -0.6 },
         { k: 'r', x: -8, z: 36, path: [[-8, 36], [-18, 26], [-2, 25]] }, { k: 's', x: 26, z: 24, path: [[26, 24], [46, 0], [46, -30]] }
       ];
-      L.gates = [{ x: roadX(74), z: 74 }, { x: 58, z: -10 }, { x: 40, z: -72 }, { x: -58, z: 12 }, { x: -10, z: -72 }];
+      L.woods = WOODS; L.gates = [{ x: roadX(74), z: 74 }, { x: 58, z: -10 }, { x: 40, z: -72 }, { x: -58, z: 12 }, { x: -10, z: -72 }];
 
       // --- December 2026: winter (mood 'snow'), and the yard full of what the last raid left: a lorry still burning, a
       //     staff car burnt out by the gate, a tank knocked out on the road in, craters, sandbags thrown up round the yard,

@@ -349,7 +349,9 @@ The bunker's doorway is 2 m wide so the path grid has a free cell in it: soldier
 Once the alarm is raised Hale and Marsh run in from the road to join you; with both targets down
 the enemy shells his own compound: the shells fall round you until you are through the fence, then behind you, and a
 patrol of four (`WOODS`) comes in from the trees to cut you off, once (`st.cut`; 25 December 2026, test:
-`tests/woods.js`; until then the last 150 m were 41 s of running with nobody in sight). The generator is optional: blowing it
+`tests/woods.js`; until then the last 150 m were 41 s of running with nobody in sight). Every spot they start at must be
+open ground with a way to you, 1.5 m to each side as well: the two in the west wood stood inside the map's edge hedge (x below -61
+is hedge, below -65 nobody can get out), so two of the four men never moved. `tests/routes.js` now checks this on every map, with `L.woods` and `L.gates`. The generator is optional: blowing it
 kills the floodlights and the sweeping searchlight. The searchlight spots you if you stand in its beam for about
 half a second. Once the compound is alerted the radio calls the artillery: a 2:30 clock under the objective; if it
 runs out, a barrage lands on you and the mission fails. The clock stands still while a charge burns on the
