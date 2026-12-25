@@ -7,6 +7,21 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Sumo Duel: the Tournament fits a sideways phone": "Sumo Duel: el Torneo cabe en el móvil en horizontal",
+    "Sumo Duel": "Sumo Duel",
+    "Your record, the next wrestler and the bout button now show together, with no scrolling.": "Tu balance, el próximo luchador y el botón del asalto ahora se ven juntos, sin deslizar.",
+    "After a bout the panel opens on your new score.": "Después de un asalto, el panel se abre en tu nuevo resultado.",
+    "Sandspike: names and Rematch stay in full view on phones": "Sandspike: los nombres y la Revancha siempre a la vista en el teléfono",
+    "Sandspike": "Sandspike",
+    "Hold your phone upright and every name sits right over its score, even at match point": "Con el teléfono vertical, cada nombre va justo encima de sus puntos, incluso en el punto de partido",
+    "Turn it sideways and Rematch, Change players and Menu are always there when a match ends": "De lado, Revancha, Cambiar jugadores y Menú siempre están ahí al terminar un partido",
+    "The beach now fills the whole screen on the widest phones": "La playa ahora llena toda la pantalla en los teléfonos más anchos",
+    "Escapade: play with a controller": "Escapade: juega con un control",
+    "Escapade": "Escapade",
+    "Plug in an Xbox, PlayStation or Nintendo controller and play, menus included": "Conecta un control de Xbox, PlayStation o Nintendo y juega, también en los menús",
+    "The pause menu lists every button by the name on your own controller": "El menú de pausa muestra cada botón con el nombre que lleva en tu control",
+    "On phones, a thumb that lands just beside the stick still moves you": "En el móvil, un pulgar que cae justo al lado de la palanca también te mueve",
+    "Keys no longer stick after a Cmd shortcut on a Mac": "Las teclas ya no se quedan pulsadas después de un atajo con Cmd en un Mac",
     "Turbo Trail: one gold medal is counted properly": "Turbo Trail: una sola medalla de oro se cuenta bien",
     "Turbo Trail": "Turbo Trail",
     "The end card now says \"1 gold medal\" when you have just one.": "La tarjeta final ahora dice \"1 medalla de oro\" cuando solo tienes una.",
