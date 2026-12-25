@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.204.2', title: 'Smash Dudes: clear of the notch', kind: 'fix',
+     tags: ['Smash Dudes'], items: [
+      'The menu keeps clear of the notch when you hold your phone sideways.']},
     {date: '2026-12-24', version: '2.204.1', title: 'Showdown: clear of the notch', kind: 'fix',
      tags: ['Showdown'], items: [
       'The menu and the top bar, with its Leave button, keep clear of the notch when you hold your phone sideways.']},

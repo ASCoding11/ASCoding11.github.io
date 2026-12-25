@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Smash Dudes: clear of the notch": "Smash Dudes: lejos de la muesca",
+    "Smash Dudes": "Smash Dudes",
+    "The menu keeps clear of the notch when you hold your phone sideways.": "El menú queda lejos de la muesca cuando giras el móvil.",
     "Showdown: clear of the notch": "Showdown: lejos de la muesca",
     "Showdown": "Showdown",
     "The menu and the top bar, with its Leave button, keep clear of the notch when you hold your phone sideways.": "El menú y la barra de arriba, con su botón de salir, quedan lejos de la muesca cuando giras el móvil.",
