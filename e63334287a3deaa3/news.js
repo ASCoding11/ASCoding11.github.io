@@ -117,6 +117,14 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.214', title: 'Updraft: a camera that keeps up on phones, and a climber who really jumps', kind: 'feature',
+     cover: 'Better on phones', tags: ['Updraft'], items: [
+      'On a phone the camera now follows you round every bend, so your thumb is free to jump. You can switch it off in Settings.',
+      'Slide the thumb that\'s on Jump or Slow to look around while you hold it.',
+      'Long falls look down, so you can spot something to land on.',
+      'A pale ring shows where you\'ll land, even on the dark stone past the gate.',
+      'Your climber pushes off, tucks and reaches for the landing, and leans into turns.',
+      'A gold number shows how far it is to the next zone, and big messages stay off your climber.']},
     {date: '2026-12-24', version: '2.213.3', title: 'Phone instructions for phone players', kind: 'fix',
      tags: ['Phones'], items: [
       'Battle Royale, Backrooms, Props vs Hunters and Updraft now list the buttons on your screen, not keyboard keys.',

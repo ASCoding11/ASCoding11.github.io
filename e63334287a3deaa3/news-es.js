@@ -7,6 +7,15 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Updraft: a camera that keeps up on phones, and a climber who really jumps": "Updraft: una cámara que te sigue en el teléfono y un escalador que salta de verdad",
+    "Better on phones": "Mejor en el teléfono",
+    "On a phone the camera now follows you round every bend, so your thumb is free to jump. You can switch it off in Settings.": "En el teléfono la cámara ahora te sigue en cada curva, así tu pulgar queda libre para saltar. Puedes apagarla en Configuración.",
+    "Slide the thumb that's on Jump or Slow to look around while you hold it.": "Desliza el pulgar que está en Saltar o Lento para mirar alrededor sin soltarlo.",
+    "Long falls look down, so you can spot something to land on.": "En las caídas largas la cámara mira hacia abajo, para que veas dónde aterrizar.",
+    "A pale ring shows where you'll land, even on the dark stone past the gate.": "Un aro claro muestra dónde vas a caer, incluso en la piedra oscura al otro lado de la puerta.",
+    "Your climber pushes off, tucks and reaches for the landing, and leans into turns.": "Tu escalador se impulsa, se encoge y estira las piernas al aterrizar, y se inclina en las curvas.",
+    "A gold number shows how far it is to the next zone, and big messages stay off your climber.": "Un número dorado muestra cuánto falta para la próxima zona, y los mensajes grandes ya no tapan a tu escalador.",
+    "Updraft": "Updraft",
     "Phone instructions for phone players": "Instrucciones de móvil para quien juega en móvil",
     "Phones": "Móviles",
     "Battle Royale, Backrooms, Props vs Hunters and Updraft now list the buttons on your screen, not keyboard keys.": "Battle Royale, Backrooms, Props vs Hunters y Updraft ahora muestran los botones de tu pantalla, no teclas.",
