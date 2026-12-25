@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.230.36', title: 'Melon Merge: how to drop, in full', kind: 'fix',
+     tags: ['Melon Merge'], items: [
+      'On phones the first tip shows whole in Spanish: drag to aim, lift your finger to drop.']},
     {date: '2026-12-25', version: '2.230.35', title: 'Boostball: the menu in Spanish fits', kind: 'fix',
      tags: ['Boostball'], items: [
       'Training, Free play and Tutorial show their whole name on every phone, in Spanish too.']},
