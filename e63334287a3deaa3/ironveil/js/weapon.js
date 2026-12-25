@@ -114,13 +114,14 @@
     ST[i].M = m; m.root.visible = false; MO.R.camera.add(m.root); ST[i].lBase = m.lhand.position.clone(); ST[i].rBase = m.rhand.position.clone(); ST[i].magBase = m.mag.position.clone(); m.id = i; if (MO.looks) MO.looks.dress();
   }
   /* the two guns this mission gives (indices into GUNS, the first in the hands) */
-  function loadout(lo) {
+  function pickTwo(lo) {
     const q = MO.params && MO.params.get('guns'); if (q) lo = q.split(',').map(Number);
-    lo = (lo || [0, 1]).filter((i, k, a) => GUNS[i] && a.indexOf(i) === k).slice(0, 2); if (!lo.length) lo = [0, 1];
-    LO = lo; LO.forEach(build);
+    lo = (lo || [0, 1]).filter((i, k, a) => GUNS[i] && a.indexOf(i) === k).slice(0, 2); return lo.length ? lo : [0, 1];
   }
+  function loadout(lo) { LO = pickTwo(lo); LO.forEach(build); }
   W.models = () => ST.map((s) => s.M).filter(Boolean);      // (the Locker: js/looks.js)
   const missionGuns = () => MO.missions && MO.missions.current && MO.missions.current.guns;
+  W.ahead = () => pickTwo(missionGuns()).map((i) => () => build(i));      // (the two models one at a time, for the start-up: init then finds them made)
   W.init = () => {
     loadout(missionGuns());
     // a faint fill that only the gun's camera sees, so the hands and receiver keep their form in the dark
