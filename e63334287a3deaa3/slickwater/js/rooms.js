@@ -415,11 +415,11 @@
       var a = r.at(q.x, 0, q.z), b = { x: a.x, z: a.z, y0: q.y0 + r.fl, y1: q.y1 + r.fl, hx: q.hx + 0.004, hz: q.hz + 0.004, yaw: q.yaw + r.yaw, mat: q.mat, cover: !!q.cover, see: !!q.see, kind: q.kind || 'room', room: r.id }; if (b.y0 < 0.3) b.y0 = -0.5; else if (b.y1 - b.y0 < 0.62) b.deck = true; r.boxes.push(RP.W.addBox(b)); if (q.part) r.partL[q.part - 1].boxes.push([b, q]); });
     r.partL.forEach(function (p) { p.ready(); }); r.st = 'in'; houses(r); if (RP.W.nav) RP.W.navStale = true; if (r.def.use) r.def.use(r); RP.emit('roomin', r.id);
   }
-  function go(r) {
+  function go(r) {   // (all its pictures and lists are let go: what a left room still holds adds up, there are 198. tests/rooms-left.js)
     r.token = null; if (r.st === 'in') { r.lost = 0; r.partL.forEach(function (p) { p.gone(); }); if (r.def.leave) r.def.leave(r); if (r.def.landmark) fold(r, false); RP.W.drop(r.boxes); shutHouses(r); r.hole = false; mendBox(r); tiles(r).forEach(cutTile); RP.emit('roomout', r.id); }
     if (r.root) { R.scene.remove(r.root); r.root = null; } (r.geos || []).forEach(function (g) { g.dispose(); }); (r.mats || []).forEach(function (m) { m.dispose(); }); (r.tex || []).forEach(function (t) { t.dispose(); });
     if (r.took) { r.head.surf.forEach(function (s) { pools.s.give(s[0]); }); r.head.sheets.forEach(function (s) { pools.p.give(s); }); r.took = false; }
-    letGo(r); r.geos = r.mats = r.tex = r.meshes = null; r.vol = r.env = null; r.partL = []; r.parts = {}; r.walls = []; r.st = 'far'; if (volOf === r) volOf = null;
+    letGo(r); r.boxes = []; r.geos = r.mats = r.tex = r.meshes = r.shell = r.gm = r.mix = null; r.vol = r.env = r.envT = null; r.partL = []; r.parts = {}; r.walls = []; r.st = 'far'; if (volOf === r) volOf = null;
   }
 
   // ------------------------------------------------------------------ how bright it is

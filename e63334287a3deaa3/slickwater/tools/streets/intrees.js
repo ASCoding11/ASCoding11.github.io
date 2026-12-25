@@ -23,6 +23,6 @@ const { chromium } = require('playwright'), fs = require('fs'), path = require('
     r.forEach(t => bad.set(Math.round(t[1]) + ',' + Math.round(t[2]), t)); if (++n % 20 === 0) console.log(n, 'places', bad.size, 'trees in walls', ((Date.now() - t0) / 1000).toFixed(0) + ' s');
   }
   const l = [...bad.keys()].sort((a, c) => a.split(',')[1] - c.split(',')[1] || a.split(',')[0] - c.split(',')[0]);
-  fs.writeFileSync(path.join(__dirname, '../../js/city/notrees.js'), '// Trees that would stand inside a wall, by their place in whole metres (written by tools/streets/intrees.js; js/city/trees.js leaves them out)\nRP.Flora.NOT = {}; (\'' + l.join(' ') + '\').split(\' \').forEach(function (k) { RP.Flora.NOT[k] = 1; });\n');
+  fs.writeFileSync(path.join(__dirname, '../../js/city/notrees.js'), '// Trees that would stand inside a wall, by their place in whole metres (written by tools/streets/intrees.js; js/city/trees.js leaves them out)\n(\'' + l.join(' ') + '\').split(\' \').forEach(function (k) { RP.Flora.NOT[k] = 1; });\n');
   console.log('done', n, 'places', l.length, 'trees left out'); await b.close();
 })();

@@ -31,10 +31,10 @@
 
   // The broad phase: 8 m cells, 32 by 32 of them to a block of 256 m (a tile of the city), blocks made when something stands in
   // them. A lookup is two array reads, and an empty part of the city costs nothing.
-  var BLK = new Array(4096);
+  var BLK = new Array(4096), empty = [];   // (empty: the lists of cells nothing stands in any more, for the next cell that needs one. Left where they were they became a hundred thousand on a tour of the city)
   function block(gx, gz) { var i = gx >> 5, j = gz >> 5; return i < -24 || i > 39 || j < -32 || j > 31 ? -1 : (j + 32) * 64 + i + 24; }
   function cellList(gx, gz) { var k = block(gx, gz), b = k < 0 ? undefined : BLK[k]; return b ? b[((gz & 31) << 5) | (gx & 31)] : undefined; }
-  function cellMake(gx, gz) { var k = block(gx, gz); if (k < 0) return null; var b = BLK[k] || (BLK[k] = new Array(1024).fill(undefined)), i = ((gz & 31) << 5) | (gx & 31); return b[i] || (b[i] = []); }
+  function cellMake(gx, gz) { var k = block(gx, gz); if (k < 0) return null; var b = BLK[k] || (BLK[k] = new Array(1024).fill(undefined)), i = ((gz & 31) << 5) | (gx & 31); return b[i] || (b[i] = empty.pop() || []); }
   W.reset = function (bounds) {
     W.boxes = []; W.bounds = bounds;   // {x0, z0, x1, z1}
     BLK = new Array(4096);
@@ -66,7 +66,7 @@
     }
   }
   function lift(b) {
-    for (var gx = b._gx0; gx <= b._gx1; gx++) for (var gz = b._gz0; gz <= b._gz1; gz++) { var l = cellList(gx, gz), i = l ? l.indexOf(b) : -1; if (i >= 0) { l[i] = l[l.length - 1]; l.pop(); } }
+    for (var gx = b._gx0; gx <= b._gx1; gx++) for (var gz = b._gz0; gz <= b._gz1; gz++) { var l = cellList(gx, gz), i = l ? l.indexOf(b) : -1; if (i >= 0) { l[i] = l[l.length - 1]; l.pop(); if (!l.length) { BLK[block(gx, gz)][((gz & 31) << 5) | (gx & 31)] = undefined; if (empty.length < 500) empty.push(l); } } }
   }
   // (the old way to move a box: W.grid['gx,gz'] reads and writes a cell's list. New code: W.shift)
   W.grid = new Proxy({}, {

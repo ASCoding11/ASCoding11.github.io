@@ -109,7 +109,7 @@
     o = o || {}; var P = T.S[key] ? T.S[key].prio : 1, r = { key: key, o: o, prio: o.prio == null ? P : o.prio, i: 0, up: [], done: false, stop: function () { end(r, true); } };
     if (!r.prio && T.busy(0)) { r.done = true; return r; }                    // a shout never waits for its turn
     r.sc = choose(key); if (!r.sc) { r.done = true; if (o.then) o.then(false); return r; }
-    r.L = r.sc.L;
+    r.L = r.sc.L; if (!T.bufs[lang() + '/' + r.sc.of]) T.ready(r.sc.of);
     if (!T.run) T.run = r; else if (r.prio > T.run.prio) { cut(); if (T.run.prio) T.wait.unshift(T.run); else close(T.run); T.run = r; } else { T.wait.push(r); T.wait.sort(function (a, b) { return b.prio - a.prio; }); }
     return r;
   };
@@ -214,10 +214,13 @@
   // A mission's lines are one mp3 of frames that are all alike (voice.py: 24 kbit/s, 24 kHz: 72 bytes for 24 ms, and no header), kept as it came, 1 to 2 MB. Each line is
   // cut out and unpacked when it is said: unpacked whole, a mission would be 90 MB.
   var FB = 72, FT = 0.024, LATE = 1105 / 24000;
+  // ALWAYS: asked for when a game starts, and kept. SOON: kept too, but asked for by who says them (sights.js in a car, cards.js before the first card): 2 MB that not everybody hears.
+  var ALWAYS = ['any', 'calls', 'errands', 'sights', 'orders', 'boxes'], SOON = ['ways', 'road', 'cards'], late = [];
   T.ready = function (mission) {
-    var g = lang(), id = g + '/' + mission; if (T.bufs[id]) return T.bufs[id].p;
-    var rec = T.bufs[id] = { b: null }, base = 'assets/story/voice/', list = T.voices[g] || (T.voices[g] = fetch(base + g + '.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }));
-    return (rec.p = list.then(function (V) { var v = V[mission], A = RP.Audio; if (!v || !A || !A.ctx) { if (v) delete T.bufs[id]; return false; } var n = 0; for (var h in v.at) n += v.at[h][0];   /* (where every line begins, added up: a new recording gets a new address, so nobody hears an old file with new places) */ return fetch(base + v.file + '?v=' + Math.round(n * 10)).then(function (r) { return r.arrayBuffer(); }).then(function (b) { rec.b = b; rec.at = v.at; return true; }); }).catch(function (e) { console.warn('[talk] voices of ' + mission + ': ' + e); return false; }));
+    var g = lang(), id = g + '/' + mission; if (ALWAYS.concat(SOON).indexOf(mission) < 0) { late = late.filter(function (k) { return k !== id; }).concat(id); while (late.length > 3) delete T.bufs[late.shift()]; }   // (the three last stories: a megabyte each, fetched again when one is played again)
+    if (T.bufs[id]) return T.bufs[id].p;
+    var rec = T.bufs[id] = { b: null }, base = 'assets/story/voice/', list = T.voices[g] || (T.voices[g] = fetch(base + g + '.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw r.status; return r.json(); }).catch(function (e) { delete T.voices[g]; throw e; }));   // (what a weak signal lost is asked for again by the next scene: T.play)
+    return (rec.p = list.then(function (V) { var v = V[mission], A = RP.Audio; if (!v || !A || !A.ctx) { if (v) delete T.bufs[id]; return false; } var n = 0; for (var h in v.at) n += v.at[h][0];   /* (where every line begins, added up: a new recording gets a new address, so nobody hears an old file with new places) */ return fetch(base + v.file + '?v=' + Math.round(n * 10)).then(function (r) { if (!r.ok) throw r.status; return r.arrayBuffer(); }).then(function (b) { rec.b = b; rec.at = v.at; return true; }); }).catch(function (e) { console.warn('[talk] voices of ' + mission + ': ' + e); if (T.bufs[id] === rec) delete T.bufs[id]; return false; }));
   };
   function voice(mission, l) { var r = T.bufs[lang() + '/' + mission], a = r && r.b && r.at[T.hash(l.who, l.en)]; return a && RP.settings.voices !== false ? { b: r.b, from: a[0], dur: a[1] } : null; }
   function sound(v, l) {
@@ -237,5 +240,5 @@
     if (!(r && r.prio && T.now)) { T.bark('crash'); return; }
     T.run = null; T.bark('crash'); var w = T.run; T.run = r; if (!w) return; cut(); T.run = w; T.wait.unshift(r); T.hold = 0.35;      // (nobody is interrupted unless there is something to say)
   });
-  RP.sys.add('talk', { order: 85, start: function () { RP.after(8, function () { ['any', 'calls', 'errands', 'sights', 'orders', 'boxes'].forEach(T.ready); }); }, clear: function () { T.hush(); T.as = {}; T.flags = {}; }, step: T.step, frame: function () { pad(); var c = T.choice; if (c && c.time && el && el.style.display === 'block') el.firstChild.firstChild.style.width = Math.max(0, c.left / c.time * 100) + '%'; } });
+  RP.sys.add('talk', { order: 85, start: function () { RP.after(8, function () { ALWAYS.forEach(T.ready); }); }, clear: function () { T.hush(); T.as = {}; T.flags = {}; }, step: T.step, frame: function () { pad(); var c = T.choice; if (c && c.time && el && el.style.display === 'block') el.firstChild.firstChild.style.width = Math.max(0, c.left / c.time * 100) + '%'; } });
 })();

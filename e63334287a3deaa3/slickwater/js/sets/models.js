@@ -174,8 +174,8 @@
     if (o.rack) [1, -1].forEach(function (s) { bar(T, [s * 0.6, o.roof + 0.05, 0.1], [s * 0.6, o.roof + 0.05, -1.7], 0.018, 5, BLACK, 'dull'); });
   }
   function carDef(name, build, solid, rad) {
-    var made = null; function make() { return made = made || [0, 1, 2].map(function (d) { var B = new P.Geo(), T = new P.Geo(); build(d, B, T); return [B, T]; }); }
-    Y.jobs.push(make); [0, 1].forEach(function (w) { Y.jobs.push(function () { P.model(name + (w ? '+' : ''), { levels: make().map(function (e) { return e[w]; }), lines: [20, 62, 230], rad: rad || 3, cy: 0.8, cast: 2 }); }); }); SO[name] = solid;
+    var made = null, left = 2; function make() { return made = made || [0, 1, 2].map(function (d) { var B = new P.Geo(), T = new P.Geo(); build(d, B, T); return [B, T]; }); }
+    Y.jobs.push(make); [0, 1].forEach(function (w) { Y.jobs.push(function () { P.model(name + (w ? '+' : ''), { levels: make().map(function (e) { return e[w]; }), lines: [20, 62, 230], rad: rad || 3, cy: 0.8, cast: 2 }); if (!--left) made = null; /* (its numbers are in the pool now: six megabytes for all of them) */ }); }); SO[name] = solid;
   }
   Y.CARS.forEach(function (k) { carDef(k, function (d, B, T) { car(k, d, B, T); }, { hx: CARS[k].W / 2 - 0.04, hz: CARS[k].L / 2 - 0.06, h: k === 'van' ? 2.3 : k === 'wagon' ? 1.7 : k === 'pickup' ? 1.5 : 1.35, mat: 'car', cover: true, under: true }); });
   // a taxi's roof sign and a tow lorry's gear stand on the plain ones

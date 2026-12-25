@@ -534,7 +534,7 @@
   function close(o) { return R.qname === 'low' ? o.near * 0.6 : o.near; }   // metres from which its close work is there (on Low nearer: fewer to build and to draw)
   function leave(q) {
     if (job && (job.q === q || q.list.indexOf(job.o) >= 0)) { job.k.free(); job = null; }
-    q.list.forEach(function (o) { away(o); if (o.i != null && o.i < MAXN - 1) { near(o.i, false); free.push(o.i); } o.i = null; o.on = false; o.boxes = o.cityRoofs = o.tops = o.low = null; });
+    q.list.forEach(function (o) { away(o); if (o.i != null && o.i < MAXN - 1) { near(o.i, false); free.push(o.i); } o.i = null; o.on = false; o.boxes = o.hit = o.cityRoofs = o.tops = o.low = null; });
     if (q.mesh) { drop(q.mesh); q.mesh = null; } q.cells.forEach(function (c) { if (c.in) RP.W.drop(c.in); L.cells.splice(L.cells.indexOf(c), 1); }); q.cells = []; q.state = 0;
   }
   // true while a landmark near here is still to come; all: or the close pieces of one that is near enough for them
