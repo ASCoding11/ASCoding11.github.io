@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "The sign-in reminder waits until you've played": "El aviso para iniciar sesión espera hasta que hayas jugado",
+    "The sign-in reminder no longer pops up when you arrive. It waits until you've played something.": "El aviso para iniciar sesión ya no aparece al llegar. Espera hasta que hayas jugado algo.",
+    "A new Jump to the games button at the top of the games page skips straight down to the games.": "Un nuevo botón Ir a los juegos, arriba en la página de juegos, baja directo a los juegos.",
     "Canvas Wrapped: a longer story, and results you can share": "Canvas Wrapped: una historia más larga y resultados para compartir",
     "Canvas Wrapped now runs 16 slides: your homework bedtime, your day of the week, the course awards, the phases of your year, your top word and the genre your year would be.": "Canvas Wrapped ahora tiene 16 pantallas: tu hora de terminar la tarea, tu día de la semana, los premios de tus cursos, las etapas de tu año, tu palabra más repetida y el género que sería tu año.",
     "You pick what goes on the Canvas Wrapped picture: your name, your courses and your average each have their own tick box.": "Tú eliges qué sale en la imagen de Canvas Wrapped: tu nombre, tus cursos y tu promedio tienen cada uno su casilla.",

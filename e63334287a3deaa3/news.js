@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.232.1', title: 'The sign-in reminder waits until you\'ve played', kind: 'fix',
+     items: [
+      'The sign-in reminder no longer pops up when you arrive. It waits until you\'ve played something.',
+      'A new Jump to the games button at the top of the games page skips straight down to the games.']},
     {date: '2026-12-25', version: '2.232', title: 'Canvas Wrapped: a longer story, and results you can share', kind: 'feature',
      items: [
       'Canvas Wrapped now runs 16 slides: your homework bedtime, your day of the week, the course awards, the phases of your year, your top word and the genre your year would be.',
