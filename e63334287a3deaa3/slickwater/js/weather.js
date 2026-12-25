@@ -90,6 +90,8 @@
     }
     for (k in S) { var t = S[k], A = t.signs; if (!A || Math.abs(t.x - c.x) > 170 || Math.abs(t.z - c.z) > 170) continue; for (i = 0; i < A.length; i += 20) if (A[i + 7] > 1.5 && Math.abs(A[i] - c.x) < H + 4 && Math.abs(A[i + 2] - c.z) < H + 4) {
       sn = Math.sin(A[i + 3]); cs = Math.cos(A[i + 3]); slab(A[i], A[i + 2], sn, cs, -A[i + 4] / 2, A[i + 4] / 2, 0, A[i + 6], A[i + 1] + A[i + 5], A[i + 1] + 0.2); edge(A[i], A[i + 2], sn, cs, -A[i + 4] / 2, A[i + 4] / 2, A[i + 6], A[i + 1]); } }
+    var D = RP.Collide && RP.Collide.decks || [], b;   // under a viaduct or a bridge it is dry, too
+    for (i = 0; i < D.length; i++) { b = D[i]; if (b.kind !== 'deck' || b.y0 < 2 || Math.abs(b.x - c.x) > H + b.r || Math.abs(b.z - c.z) > H + b.r) continue; slab(b.x, b.z, b.s, b.c, -b.hx, b.hx, -b.hz, b.hz, b.ramp[0], b.ramp[1]); }
     covT.needsUpdate = true; covU.uCov.value.set(covX, covZ, 1); covAt = time;
   }
   W.cover = function (x, z) { var i = Math.floor((x - covX) / CC), j = Math.floor((z - covZ) / CC), o = (j * CN + i) * 4; return i < 0 || j < 0 || i >= CN || j >= CN || !covU.uCov.value.z ? null : { solid: cov[o] / 8, top: cov[o + 1] / 8, under: cov[o + 2] / 8 }; };
