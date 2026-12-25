@@ -7,6 +7,20 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Stringwatch: play with a controller": "Stringwatch: juega con un control",
+    "Stringwatch": "Stringwatch",
+    "The triggers light the two doorways and the bumpers drop their shutters": "Los gatillos iluminan las dos puertas y los botones de arriba bajan sus persianas",
+    "Lights and the crank no longer stay on after a Cmd shortcut on a Mac": "Las luces y la manivela ya no se quedan activas después de un atajo con Cmd en un Mac",
+    "Russian and Greek keyboards work, and so do the camera numbers on a French one": "Funcionan los teclados rusos y griegos, y los números de las cámaras en uno francés",
+    "Plug in an Xbox, PlayStation or Nintendo controller and play, menus included": "Conecta un control de Xbox, PlayStation o Nintendo y juega, también en los menús",
+    "The pause menu lists every button by the name on your own controller": "El menú de pausa muestra cada botón con el nombre que lleva en tu control",
+    "Boostball: a camera that keeps up, buttons that always answer": "Boostball: una cámara que te sigue y botones que siempre responden",
+    "Boostball": "Boostball",
+    "Your car and the ball both stay on screen under a high ball.": "Tu coche y el balón se ven a la vez cuando el balón va alto.",
+    "On phones, Cam and Pause now work while your other thumb drives.": "En el móvil, CÁM y Pausa ya funcionan mientras conduces con el otro pulgar.",
+    "Slide your thumb from Boost to Jump without lifting it.": "Desliza el pulgar de TURBO a SALTO sin levantarlo.",
+    "Quick double taps always flip, even on a slow phone.": "El doble toque rápido siempre hace la voltereta, incluso en un móvil lento.",
+    "The camera stays inside the arena when you're demolished.": "La cámara se queda dentro del estadio cuando te destruyen.",
     "See the whole Daedalus controller": "Mira el mando Daedalus completo",
     "The Engineering page now shows the full Daedalus drawing on computers instead of cutting the controller in half.": "La página de ingeniería ahora muestra el dibujo completo de Daedalus en computadoras en vez de cortar el mando por la mitad.",
     "Backrooms Escape: play with a controller": "Backrooms Escape: juega con un control",

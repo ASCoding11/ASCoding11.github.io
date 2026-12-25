@@ -117,6 +117,20 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.225', title: 'Stringwatch: play with a controller', kind: 'feature',
+     tags: ['Stringwatch'], items: [
+      'The triggers light the two doorways and the bumpers drop their shutters',
+      'Lights and the crank no longer stay on after a Cmd shortcut on a Mac',
+      'Russian and Greek keyboards work, and so do the camera numbers on a French one',
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller']},
+    {date: '2026-12-24', version: '2.224.2', title: 'Boostball: a camera that keeps up, buttons that always answer', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'Your car and the ball both stay on screen under a high ball.',
+      'On phones, Cam and Pause now work while your other thumb drives.',
+      'Slide your thumb from Boost to Jump without lifting it.',
+      'Quick double taps always flip, even on a slow phone.',
+      'The camera stays inside the arena when you\'re demolished.']},
     {date: '2026-12-24', version: '2.224.1', title: 'See the whole Daedalus controller', kind: 'fix',
      items: [
       'The Engineering page now shows the full Daedalus drawing on computers instead of cutting the controller in half.']},
