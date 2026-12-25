@@ -2902,7 +2902,7 @@ var FIREBASE_CONFIG = {
   appId: '1:910009166464:web:cb0f8872c8f06749fc9465'
 };
 var FIREBASE_SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
-var NAME_KEY = 'ringout:name', FRESH = 8000, SEND_MS = 50;
+var NAME_KEY = 'ringout:name', FRESH = 8000, AWAY_MS = 3000, WAIT_MS = 45000, SEND_MS = 50;
 var NET_BLOCKED = 'Couldn’t reach the game server. A school or work network may be blocking it; try another network, or play the bot.';
 // Both browsers have to know the same rules. Each node says which it knows (rv); the host starts the match with the newest
 // both know (hs.rv), and a page from before rules 2 says nothing and gets rules 1, exactly as it always played. New
@@ -2920,7 +2920,8 @@ if (!myName) myName = 'Wrestler' + Math.floor(100 + Math.random() * 900);
 var NET = {
   ready: false, uid: null, db: null, offset: 0, room: null, refs: null, j: 0, on: false,
   opp: null, amHost: false, hs: null, mid: 0, rd: 0, inN: [0, 0, 0, 0, 0], lastIn: '', lastSent: 0, pubT: 0, tickT: 0,
-  evq: [], evn: 0, gIn: null, gSeen: [0, 0], pend: [0, 0], snaps: [], lag: null, evIn: [], evLast: 0, oppGoneT: 0,
+  evq: [], evn: 0, gIn: null, gSeen: [0, 0], pend: [0, 0], snaps: [], lag: null, evIn: [], evLast: 0,
+  all: {}, mate: '', mateN: '', hereAt: 0, wait: 0, waitS: 0,      // everyone here; the other wrestler of this match, and their connection (see matchTick)
   now: function () { return Date.now() + this.offset; },
   init: function () {
     var self = this;
@@ -2962,7 +2963,7 @@ var NET = {
       if (n >= 2) throw new Error('That room already has two wrestlers in it. Try another code.');
       var ref = self.db.ref('rooms/' + room);
       self.room = room; self.on = true; self.opp = null; self.amHost = false; self.hs = null; self.mid = 0; self.rd = 0;
-      self.j = self.now(); self.evq = []; self.evn = 0;
+      self.j = self.now(); self.evq = []; self.evn = 0; self.all = {}; self.mate = ''; self.wait = 0;
       self.refs = { players: ref.child('players'), me: ref.child('players/' + self.uid) };
       return withTimeout(self.refs.me.set(self.node()), 10000, NET_BLOCKED).catch(function (e) {
         self.on = false; self.refs = null;
@@ -2973,7 +2974,7 @@ var NET = {
       if (window.NetKeep) r.keep = NetKeep.hold(r.me); else r.me.onDisconnect().remove();
       var up = function (s) { if (s.key !== self.uid) onNode(s.key, s.val()); };
       r.players.on('child_added', up); r.players.on('child_changed', up);
-      r.players.on('child_removed', function (s) { if (self.opp && self.opp.uid === s.key) self.opp = null; });
+      r.players.on('child_removed', function (s) { delete self.all[s.key]; if (self.opp && self.opp.uid === s.key) self.opp = null; });
       clearInterval(self.pubT); clearInterval(self.tickT);
       self.pubT = setInterval(function () { self.publish(); }, SEND_MS);
       self.tickT = setInterval(function () { netTick(); }, 250);
@@ -2982,31 +2983,40 @@ var NET = {
   },
   publish: function (force) {
     if (!this.on || !this.refs) return;
-    var playing = G.cfg && G.cfg.mode === 'online' && !G.demo && G.S && !G.S.over;
+    var playing = inNet() && G.S && !G.S.over && !this.wait;
     var o = this.node(), key = JSON.stringify(o, function (k, v) { return k === 'ts' ? undefined : v; }), t = performance.now();
     // about 20 a second while a match is on (the host always; the guest when its input changes), else once a second
     if (!force && t - this.lastSent < (playing && (this.amHost || key !== this.lastKey) ? SEND_MS - 5 : 1000)) return;
     this.lastKey = key; this.lastSent = t;
     this.refs.me.set(o).catch(function () {});
   },
-  leave: function () {
+  leave: function (closing) {
     clearInterval(this.pubT); clearInterval(this.tickT);
-    if (this.refs) { var r = this.refs; try { if (r.keep) r.keep(); r.players.off(); r.me.onDisconnect().cancel(); r.me.remove(); } catch (e) {} }
+    // bye: left on purpose, so the other page ends the match at once. A page that is closing may be reloading: that one is waited for (see matchTick).
+    if (this.refs) { var r = this.refs; try { if (r.keep) r.keep(); r.players.off(); r.me.onDisconnect().cancel(); if (!closing && inNet()) r.me.update({ bye: 1 }).catch(function () {}); r.me.remove(); } catch (e) {} }
     this.refs = null; this.room = null; this.on = false; this.opp = null; this.amHost = false; this.hs = null;
-    try { if (/^#rg-/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    if (!closing) try { if (/^#rg-/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
   }
 };
+function inNet() { return !!(NET.on && G.cfg && G.cfg.mode === 'online' && !G.demo); }
 function onNode(uid, v) {
   if (!v || typeof v !== 'object') return;
+  NET.all[uid] = { ts: +v.ts || 0, j: +v.j || +v.ts || 0 };
+  if (inNet()) {
+    if (uid !== NET.mate) return;                           // a match is between two: somebody else in the room can't touch it
+    if (v.bye) { toast(TX('Your opponent left the room.'), 3000); NET.rd = 0; showLobby(); return; }
+  }
   var ts = +v.ts || 0, o = NET.opp && NET.opp.uid === uid ? NET.opp : { uid: uid, lag: NetSmooth.lag() };
   if (NET.opp && NET.opp.uid !== uid && NET.now() - NET.opp.ts < FRESH) return;   // a third browser: not part of this match
   o.n = cleanName(v.n) || 'Guest'; o.ch = clamp(v.ch | 0, 0, CH.length - 1); o.j = +v.j || ts; o.ts = ts; o.rd = v.rd ? 1 : 0; o.mid = +v.mid || 0; o.rv = v.rv === 2 ? 2 : 1;
-  o.hs = v.hs && typeof v.hs === 'object' ? v.hs : null; o.lk = typeof v.lk === 'string' ? v.lk.slice(0, 24) : '';
+  o.hs = v.hs && typeof v.hs === 'object' ? v.hs : null; o.s = Array.isArray(v.s); o.lk = typeof v.lk === 'string' ? v.lk.slice(0, 24) : '';
   NET.opp = o;
   if (NET.amHost && Array.isArray(v.in)) {                  // the guest's stick and buttons
     var a = v.in;
     NET.gIn = { mx: clamp(+a[0] || 0, -1, 1), my: clamp(+a[1] || 0, -1, 1), br: a[2] ? 1 : 0 };
     o.inS = a[3] | 0; o.inS2 = a[4] | 0;
+    if (o.inS < NET.gSeen[0]) NET.gSeen[0] = o.inS;         // their page was reloaded: its counts start again
+    if (o.inS2 < NET.gSeen[1]) NET.gSeen[1] = o.inS2;
     if ((a[3] | 0) > NET.gSeen[0]) { NET.pend[0] = 1; NET.gSeen[0] = a[3] | 0; }
     if ((a[4] | 0) > NET.gSeen[1]) { NET.pend[1] = 1; NET.gSeen[1] = a[4] | 0; }
   }
@@ -3057,7 +3067,8 @@ function guestFrame() {
 }
 // the guest's stick and buttons, for the host's next steps
 function hostGuestIn() {
-  var g = NET.gIn || { mx: 0, my: 0, br: 0 };
+  // nothing heard for a moment (they send at least once a second): stand still instead of walking on in the last direction
+  var g = NET.gIn && NET.opp && NET.now() - NET.opp.ts < 1600 ? NET.gIn : { mx: 0, my: 0, br: 0 };
   var I = { mx: g.mx, my: g.my, br: g.br, shP: NET.pend[0], ssP: NET.pend[1] };
   NET.pend[0] = NET.pend[1] = 0;
   return I;
@@ -3070,28 +3081,48 @@ function guestSendIn() {
 // the host keeps the room: who's ready, when a match starts, and what happens when someone leaves
 function netTick() {
   if (!NET.on) return;
-  var o = oppHere(), was = NET.amHost;
-  NET.amHost = !o || NET.j < o.j || (NET.j === o.j && NET.uid < o.uid);
-  var online = G.cfg && G.cfg.mode === 'online' && !G.demo;
-  if (online && !o && (G.mode === 'play' || G.mode === 'pause' || G.mode === 'over')) {
-    toast(TX('Your opponent left the room.'), 3000); NET.rd = 0; showLobby();
+  if (inNet()) matchTick();
+  var o = oppHere(), was = NET.amHost, online = inNet(), first = 0;
+  if (!online) {                                            // (during a match the seats are fixed)
+    NET.amHost = !o || NET.j < o.j || (NET.j === o.j && NET.uid < o.uid);
+    // two at most: if two people were quicker (or came back to their seats), say so instead of waiting for ever
+    for (var k in NET.all) { var q = NET.all[k]; if (NET.now() - q.ts < FRESH && (q.j < NET.j || (q.j === NET.j && k < NET.uid))) first++; }
+    if (first > 1 && G.mode === 'lobby') { leaveOnline(); setNetMsg(TX('That room already has two wrestlers in it. Try another code.'), true); return; }
   }
   if (NET.amHost) {
     if (!was || !NET.hs) NET.hs = { ph: 'lobby', mid: NET.mid || 0, ring: save.ring, first: save.first };
     var hs = NET.hs;
     if (hs.ph === 'lobby') {
       hs.ring = save.ring; hs.first = save.first;
-      if (o && o.rd && NET.rd && o.mid === hs.mid && G.mode === 'lobby') {
+      if (o && o.rd && NET.rd && (o.mid === hs.mid || !o.mid) && G.mode === 'lobby') {      // (0: somebody new here since our last match)
         hs.ph = 'play'; hs.mid = Math.floor(NET.now() / 100) % 1e9; hs.seed = (Math.random() * 4294967296) >>> 0;
         hs.ch = [save.c1, o.ch]; hs.n = [myName, o.n]; hs.g = o.uid; hs.rv = Math.min(RV, o.rv || 1);
         beginOnline(hs);
       }
-    } else if (hs.ph === 'play' && (!online || (G.S && G.S.over) || !o)) hs.ph = 'lobby';
+    } else if (hs.ph === 'play' && (!online || (G.S && G.S.over))) hs.ph = 'lobby';
   } else if (o && o.hs && o.hs.ph === 'play' && o.hs.g === NET.uid && o.hs.mid !== NET.mid && G.mode === 'lobby') beginOnline(o.hs);
   if (G.mode === 'lobby') drawLobby();
 }
+// During a match the seats are fixed. If the other player's updates stop, the match waits for them (up to WAIT_MS) and goes
+// on with the same score when they are back: their page may only have lost its signal, or be reloading. Each page does this
+// by itself, so it also works when the connection that went was ours.
+function matchTick() {
+  var o = NET.opp, t = performance.now(), S = G.S, live = !!o && NET.now() - o.ts < AWAY_MS;
+  if (live && (S.over || (NET.amHost ? o.mid === NET.mid : o.s && o.hs && o.hs.mid === NET.mid))) {
+    NET.hereAt = t;
+    if (NET.wait) { NET.wait = 0; o.lag = NetSmooth.lag(); NET.snaps = []; if (!S.over) G.intro = 1; toast(TX('{n} is back', { n: NET.mateN }), 1400); }
+    return;
+  }
+  if (live && !NET.amHost && t - NET.hereAt > 1500) { toast(TX('This match can’t go on. You can start a new one here.'), 3200); NET.rd = 0; showLobby(); return; }   // the host is back, but without the match
+  if (!NET.wait && o && t - NET.hereAt < AWAY_MS) return;
+  if (!NET.wait) { NET.wait = t; NET.waitS = 0; }
+  if (t - NET.wait > WAIT_MS) { toast(TX('The connection was gone too long, so the match is over.'), 3200); NET.rd = 0; showLobby(); return; }
+  var s = Math.ceil((WAIT_MS - t + NET.wait) / 1000);
+  if (s !== NET.waitS) { NET.waitS = s; toast(TX('Waiting for {n} to come back… {s}', { n: NET.mateN, s: s }), 1500); }
+}
 function beginOnline(hs) {
   var host = NET.amHost;
+  NET.mate = NET.opp ? NET.opp.uid : ''; NET.mateN = NET.opp ? NET.opp.n : 'Guest'; NET.hereAt = performance.now(); NET.wait = 0;
   NET.mid = hs.mid; NET.rd = 0; NET.snaps = []; NET.evIn = []; NET.evLast = 0; NET.evq = []; NET.evn = 0; NET.pend = [0, 0]; NET.gIn = null;
   if (NET.opp) { NET.opp.lag = NetSmooth.lag(); NET.gSeen = [NET.opp.inS || 0, NET.opp.inS2 || 0]; }
   NET.inN = [0, 0, 0, NET.inN[3], NET.inN[4]];
@@ -3120,7 +3151,7 @@ function hostEvents(evs) {
 function showLobby() {
   if (!NET.on) { showMenu(); return; }
   if (!G.demo) newDemo();
-  G.cfg = null; G.mode = 'lobby'; showOnly('lobby'); bodyMode(true, false); touchOff();
+  G.cfg = null; NET.wait = 0; G.mode = 'lobby'; showOnly('lobby'); bodyMode(true, false); touchOff();
   $('lobLink').value = location.origin + '/#' + NET.room;
   drawLobby(true);
 }
@@ -3180,7 +3211,10 @@ $('joinRoom').addEventListener('click', joinOnline);
 $('onGo').addEventListener('click', function () { $('room').focus(); });
 $('room').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); joinOnline(); } });
 $('name').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); $('room').focus(); } });
-addEventListener('pagehide', function () { if (NET.on) NET.leave(); });
+// A page the browser kept and shows again (Back or Forward) has left its room: load it afresh, so it can go back in.
+var hidOut = false;
+addEventListener('pagehide', function () { if (NET.on) { hidOut = true; NET.leave(true); } });
+addEventListener('pageshow', function (e) { if (e.persisted && hidOut) location.reload(); });
 // An invite opens this page with #rg-<code>: fill in the room and point at the join button.
 (function () {
   var inv = /^#rg-([a-z0-9-]{1,17})$/.exec(location.hash);
@@ -3189,14 +3223,17 @@ addEventListener('pagehide', function () { if (NET.on) NET.leave(); });
 
 // ---------------------------------------------------------------- the loop
 var lastNow = 0, slowT = 0, slowN = 0;
-function frame(now) {
-  requestAnimationFrame(frame);
-  var dt = lastNow ? Math.min(0.1, (now - lastNow) / 1000) : 1 / 60; lastNow = now;
+function frame(now) { requestAnimationFrame(frame); tick(now, 40); }
+// A hidden tab gets no frames: the host keeps an online match running on a timer, or it would stop for both.
+setInterval(function () { if (document.hidden && inNet() && NET.amHost) tick(performance.now(), 150); }, 100);
+function tick(now, most) {
+  var dt = lastNow ? Math.min(most > 40 ? 1.2 : 0.1, (now - lastNow) / 1000) : 1 / 60; lastNow = now;
   if (TEST && G.speed) dt *= G.speed;
   G.T += dt;
   pollPads();
   // online, the match goes on while the pause screen is up (the other player is still playing)
-  var S = G.S, onl = !G.demo && G.cfg && G.cfg.mode === 'online', run = S && !G.frozen && (G.mode === 'play' || G.mode === 'over' || G.demo || (onl && G.mode === 'pause'));
+  var S = G.S, onl = !G.demo && G.cfg && G.cfg.mode === 'online', run = S && !G.frozen && (G.mode === 'play' || G.mode === 'over' || G.demo || (onl && (G.mode === 'pause' || G.mode === 'help')));
+  if (onl && NET.wait && !S.over) run = false;                // the other player's connection is gone: the match waits (matchTick)
   if (run && G.intro > 0) { G.intro -= dt; run = false; }
   var rate = S && S.slow > 0 ? 0.35 : 1;
   if (run || CO.id) coachStep(dt);
@@ -3207,13 +3244,13 @@ function frame(now) {
     animUpdate(dt * rate);
   } else if (run) {
     G.acc += dt * rate; var n = 0;
-    while (G.acc >= DT && n < 40) {
+    while (G.acc >= DT && n < most) {
       var i0 = G.demo ? null : inputFor(0), i1 = G.demo ? null : onl ? hostGuestIn() : inputFor(1);
       R.step(S, i0, i1); clearEdges();
       if (S.ev.length) { onEvents(S.ev); if (onl) hostEvents(S.ev); S.ev.length = 0; }
       G.acc -= DT; n++;
     }
-    if (n >= 40) G.acc = 0;
+    if (n >= most) G.acc = 0;
     animUpdate(dt * rate);
   }
   if (run && S.over) {

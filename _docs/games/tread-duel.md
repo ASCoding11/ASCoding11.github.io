@@ -76,12 +76,12 @@ page's invite chain and in party.js's `GAMES` with `max: 2`; loads `gamechat.js`
 room holds two people (a third is turned away); whoever has been in it longest (smallest `j`) is the host and drives
 the orange tank (seat 0), the other the blue one (seat 1). The room screen lists both, lets the host change the
 arena, rounds and pickups (the menu's own `.opts` controls, moved in) and press Start; Rematch on the results is the
-host's too, and either player leaving sends the other back to the room screen. Each player's node
+host's too, and a player who leaves sends the other back to the room screen. Each player's node
 `rooms/td-<code>/players/<uid>` carries `n`, `c` (the seat colour), `x`, `z`, `h` (always 0) and `ts` (the shared
-rules require all six), `j`, and: from the host, `m` (`{ id, ph: 'lobby'|'play', ar, tg, pk, sd }`, the match and
-its seed) and, during a match, `s`, the world (`mid`, round, arena index, phase, score, round time, over/winner, the
+rules require all six), `j`, and: from the host, `m` (`{ id, gu, ph: 'lobby'|'play', ar, tg, pk, sd }`, the match, its
+guest and its seed) and, during a match, `s`, the world (`mid`, round, arena index, phase, score, round time, over/winner, the
 host's tank, alive/item/shield/rush for both, shells, mines, pickups, broken crate cells, the results table numbers,
-`fq` the last guest shot it took, and `e`, the last 2 s of core events with a sequence number and time); from the
+`fq` and `uq` the last guest shot and pickup use it took (a guest who reloaded counts on from there), and `e`, the last 2 s of core events with a sequence number and time); from the
 guest, `g` (`mid`, its round, its own tank, and its recent shots `f` [seq, x, y, angle, time] and pickup uses `u`).
 
 **Who decides what**: the host's browser runs the match in the core exactly as offline, with the guest's tank marked
@@ -99,6 +99,17 @@ host by about that much. Updates go about 20 times a second while a match is on;
 running on a timer. Online games don't touch the save, the record or stats.js. The core's online additions (`ext` in
 `stepTank`, `control()` shared by `step()` and `drive()`, `FIRE_CD` and `RUSHV` exported) leave offline play step
 for step the same.
+
+**A lost connection doesn't end a match** (`matchTick()`, December 2026). The two seats are fixed until it is over
+(`ON.opp`, `ON.host`). When the other page hasn't been heard for 3 s (`AWAY_MS`), the match stands still on both
+screens with a countdown, and goes on with the same score once they are back. A guest who reloads and presses Play
+again gets the same match back too; the host's page holds it, so a host who reloads ends it. After 45 s (`WAIT_MS`),
+or at once when the other player leaves on purpose (`bye: 1` in their node just before it goes; a closed tab can't
+be told from a reload, so that one is waited for), you are back in the lobby. Somebody else who comes into the room
+meanwhile can't take a seat or touch the match, and is told the room is full. A page from before December 2026 still
+ends the match by itself after a few seconds, and sends no `bye`. The page leaves its room when it is put away
+(`pagehide`) but keeps the room in the address; if the browser shows that same page again (Back, Forward), it loads
+itself afresh (`pageshow`), so the player can go back in.
 
 **Saved in this browser only**: `tread-duel:save` (`{ v: 1, lvl, arena (-1 for Mixed), target, picks, rec: { easy,
 normal, hard, expert: [wins, losses] }, run, best, help, lastMode }`), `tread-duel:mute`, keys under

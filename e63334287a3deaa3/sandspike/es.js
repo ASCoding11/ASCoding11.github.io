@@ -24,6 +24,8 @@
     'That room already has two players. Try another code.': 'Esa sala ya tiene dos jugadores. Prueba otro código.',
     'Online · first to {n} · you\'re on the {s}': 'En línea · a {n} · juegas a la {s}', 'left': 'izquierda', 'right': 'derecha',
     '{n} wants a rematch.': '{n} quiere la revancha.', 'Asked {n} for a rematch.': 'Le pediste la revancha a {n}.', '{n} left the room.': '{n} salió de la sala.',
+    'Waiting for {n} to come back… {s}': 'Esperando a que vuelva {n}… {s}', '{n} is back': '{n} ha vuelto',
+    'The connection was gone too long, so the match is over.': 'La conexión se perdió demasiado tiempo y el partido terminó.', 'This match can’t go on. You can start a new one here.': 'Este partido no puede seguir. Puedes empezar otro aquí.',
     'Ask for a rematch': 'Pedir la revancha', 'Back to the room': 'Volver a la sala', 'Back to the match': 'Volver al partido',
     'The match carries on while this is open.': 'El partido sigue mientras esto está abierto.',
     'Bot level': 'Nivel del bot', 'Easy': 'Fácil', 'Normal': 'Normal', 'Hard': 'Difícil', 'Expert': 'Experto', 'Play': 'Jugar',

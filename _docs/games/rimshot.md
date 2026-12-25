@@ -326,9 +326,18 @@ with a local relay and a simulated network (60 ms + up to 20 ms each way): from 
 baller moving on its own screen went from about 500 ms to about 55 ms (about 1 s to 55 ms at 120 ms + up to 80 ms),
 the host sees the guest about 200 ms after the press (two trips through the relay), and the host sends about 10
 KB/s. Online, Esc opens the pause menu but the match runs on (Restart is hidden; Menu leaves the room); Rematch and
-Change ballers go back to the lobby. If the other player's node goes quiet for 8 s the match ends and the lobby says
-they left. If the host's tab is hidden, the match stops for both until it comes back. Online games don't count for
+Change ballers go back to the lobby. A hidden host tab keeps the match running on a timer, and the host lets go of the
+guest's keys when nothing has been heard for 1.5 s. Online games don't count for
 the record against bots or the Leaderboards.
+
+**A lost connection doesn't end a match** (`matchTick()`, December 2026). The two seats are fixed until it is over
+(`NET.mate`, `G.me`). When the other page hasn't been heard for 3 s (`AWAY_MS`), the match stands still on both
+screens with a countdown, and goes on with the same score once they are back. A guest who reloads and presses Play
+again gets the same match back too; the host's page holds it, so a host who reloads ends it. After 45 s (`WAIT_MS`),
+or at once when the other player leaves on purpose (`bye: 1` in their node just before it goes; a closed tab can't
+be told from a reload, so that one is waited for), you are back in the lobby. Somebody else who comes into the room
+meanwhile can't take a seat or touch the match, and is told the room is full. A page from before December 2026 still
+ends the match by itself after a few seconds, and sends no `bye`.
 
 **House rules online**: each node also carries `rv` (`RULES_V`, now 3); the host adds `to, one, make, foul` to `cf`
 and `m` only when the other player's node has 2 or more (`roomRules()`), so with a copy of the page from before them

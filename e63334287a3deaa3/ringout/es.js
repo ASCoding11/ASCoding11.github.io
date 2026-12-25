@@ -132,7 +132,9 @@
     'Nobody else here yet. Send a friend the link, or the code {r}.': 'Todavía no hay nadie más. Mándale a un amigo el enlace o el código {r}.',
     'Waiting for {n} to be ready…': 'Esperando a que {n} esté listo…', 'Joining room {r}…': 'Entrando a la sala {r}…',
     'You were invited to room {r}. Press Play in room to join.': 'Te invitaron a la sala {r}. Pulsa Jugar en la sala para entrar.',
-    'Your opponent left the room.': 'Tu rival salió de la sala.', 'You are {p}': 'Eres {p}', 'Rematch (ready)': 'Revancha (listo)', 'Still playing': 'La partida sigue',
+    'Your opponent left the room.': 'Tu rival salió de la sala.', 'Waiting for {n} to come back… {s}': 'Esperando a que vuelva {n}… {s}', '{n} is back': '{n} ha vuelto',
+    'The connection was gone too long, so the match is over.': 'La conexión se perdió demasiado tiempo y el combate terminó.', 'This match can’t go on. You can start a new one here.': 'Este combate no puede seguir. Puedes empezar otro aquí.',
+    'You are {p}': 'Eres {p}', 'Rematch (ready)': 'Revancha (listo)', 'Still playing': 'La partida sigue',
     'Couldn\u2019t reach the game server. A school or work network may be blocking it; try another network, or play the bot.': 'No se pudo conectar con el servidor del juego. Puede que la red de la escuela o del trabajo lo bloquee; prueba otra red o juega contra el bot.',
     'That room already has two wrestlers in it. Try another code.': 'Esa sala ya tiene dos luchadores. Prueba otro código.',
     // controls panel (../keybinds.js)

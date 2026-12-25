@@ -153,9 +153,21 @@ host's player is drawn on the guest the same way. Corrections to the ball ease o
 served by `step()`), `S.mirror` (`point()` only sets phase `'wait'`), and `hit`, `serve` and `ballStep` are
 exported; offline, 200 bot matches run headless give identical results before and after. Online there's no
 slow-motion beat (the host's clock has to keep pace), the pause screen doesn't stop the match (Menu there leaves the
-room), a hidden host tab keeps running on a timer, and if the other player leaves you go back to the room. Online
+room), a hidden host tab keeps running on a timer. Online
 matches don't count for the Leaderboards or the record against the bot. Touch controls and both players' keys work
-online as they do against the bot. gamechat.js is loaded for party chat.
+online as they do against the bot. gamechat.js is loaded for party chat. `hs.g` names the match's guest; the host takes
+touches only from them, and only ones their player could make (`fairTouch()`: on their side, the ball where it was, within reach).
+
+**A lost connection doesn't end a match** (`matchTick()`, December 2026). The two seats are fixed until it is over
+(`N.mate`, `N.seat`). When the other page hasn't been heard for 3 s (`AWAY_MS`), the match stands still on both
+screens with a countdown, and goes on with the same score once they are back. A guest who reloads and presses Play
+again gets the same match back too; the host's page holds it, so a host who reloads ends it. After 45 s (`WAIT_MS`),
+or at once when the other player leaves on purpose (`bye: 1` in their node just before it goes; a closed tab can't
+be told from a reload, so that one is waited for), you are back in the lobby. Somebody else who comes into the room
+meanwhile can't take a seat or touch the match, and is told the room is full. A page from before December 2026 still
+ends the match by itself after a few seconds, and sends no `bye`. The page leaves its room when it is put away
+(`pagehide`) but keeps the room in the address; if the browser shows that same page again (Back, Forward), it loads
+itself afresh (`pageshow`), so the player can go back in.
 
 **Looks** (`sandspike/locker.js`, the shared Locker, fetched only for someone who may see it): 60 outfits, balls,
 beaches, spike effects and celebrations, drawn with `look2d.js` through the `LKS` hooks in `index.html` (all null

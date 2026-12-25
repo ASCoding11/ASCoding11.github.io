@@ -99,6 +99,8 @@
     'Invite link copied.': 'Enlace de invitación copiado.', 'Invite link: {u}': 'Enlace de invitación: {u}', 'Online: {a} vs {b}': 'En línea: {a} contra {b}',
     'Joining rs-{c}…': 'Entrando a rs-{c}…', 'That room already has two players. Try another code.': 'Esa sala ya tiene dos jugadores. Prueba otro código.',
     'The game server turned the room down ({e}).': 'El servidor del juego rechazó la sala ({e}).', 'Your opponent left the room.': 'Tu rival salió de la sala.',
+    'Waiting for {n} to come back… {s}': 'Esperando a que vuelva {n}… {s}', '{n} is back': '{n} ha vuelto',
+    'The connection was gone too long, so the match is over.': 'La conexión se perdió demasiado tiempo y el partido terminó.', 'This match can’t go on. You can start a new one here.': 'Este partido no puede seguir. Puedes empezar otro aquí.',
     'You were invited to room rs-{c}. Press Play in room to join.': 'Te invitaron a la sala rs-{c}. Pulsa Jugar en la sala para entrar.',
     'Couldn’t reach the game server. If you’re on a school or work network it may be blocking it; try another network, or play the bot.': 'No se pudo conectar con el servidor del juego. Si estás en una red de escuela o de trabajo, puede que lo bloquee; prueba otra red o juega contra el bot.',
     'One hoop, one minute, one-on-one streetball. Play a bot, a friend on the same keyboard, or a friend online.': 'Un aro, un minuto, básquet callejero uno contra uno. Juega contra un bot, contra un amigo en el mismo teclado o contra un amigo en línea.',

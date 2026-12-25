@@ -169,13 +169,23 @@ trip plus netsmooth's delay, roughly a quarter to two fifths of a second on good
 Wi-Fi). The lobby (`#lobby`) shows both players, a wrestler picker (‹ ›, saved as `c1` like the menu's pick), Ready,
 the invite link with Copy link, and the host's ring and match length (set on the menu). The host starts the match
 when both are ready; after it, Rematch (ready) goes back to the lobby already ready. Pause doesn't stop an online
-match (the screen says Still playing; Menu becomes Leave room), and if the other player leaves or goes quiet for 8 s
-you're sent back to the lobby. Online results don't change your record against the bots or the stats. Sumo Duel is
+match (the screen says Still playing; Menu becomes Leave room), and neither does How to play. Online results don't change your record against the bots or the stats. Sumo Duel is
 also listed in party.js (up to 2), social.js, playingnow.js, hot.js and the phone page's invite list, and loads
 gamechat.js. Tested with two Playwright Chromium windows in one live room (keyboard, and a phone guest using the
 touch stick and buttons upright and sideways): moves, shoves, three ring-outs and the result agree on both screens,
-and rematch and leaving work. If the host's tab is hidden its browser stops drawing and the match stalls until it's
-back.
+and rematch and leaving work. A hidden host tab keeps the match running on a timer. The host lets go of the guest's
+stick when nothing has been heard for 1.6 s, so a wrestler whose player has no signal stands still instead of walking on.
+
+**A lost connection doesn't end a match** (`matchTick()`, December 2026). The two seats are fixed until it is over
+(`NET.mate`, `NET.amHost`). When the other page hasn't been heard for 3 s (`AWAY_MS`), the match stands still on both
+screens with a countdown, and goes on with the same score once they are back. A guest who reloads and presses Play
+again gets the same match back too; the host's page holds it, so a host who reloads ends it. After 45 s (`WAIT_MS`),
+or at once when the other player leaves on purpose (`bye: 1` in their node just before it goes; a closed tab can't
+be told from a reload, so that one is waited for), you are back in the lobby. Somebody else who comes into the room
+meanwhile can't take a seat or touch the match, and is told the room is full. A page from before December 2026 still
+ends the match by itself after a few seconds, and sends no `bye`. The page leaves its room when it is put away
+(`pagehide`) but keeps the room in the address; if the browser shows that same page again (Back, Forward), it loads
+itself afresh (`pageshow`), so the player can go back in.
 
 **Saved in this browser only**: `ringout:save` (`{ v: 1, lvl, first, ring, c1, c2, rec: { easy, normal, hard,
 expert: [wins, losses] }, streak, best, help, lastMode }`), `ringout:career` (new with rules 2: `{ v: 1, t: {

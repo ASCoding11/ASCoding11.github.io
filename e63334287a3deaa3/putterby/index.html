@@ -1244,7 +1244,7 @@ function loadScript(src){return new Promise((res,rej)=>{const s=document.createE
 function setMsg(t,err){const m=$('netMsg'),was=m.textContent;m.textContent=t||'';m.classList.toggle('err',!!err);
   if(t&&t!==was&&document.body.classList.contains('touch')&&!$('menu').hidden&&m.getBoundingClientRect().bottom>innerHeight-20)m.scrollIntoView({block:'center',behavior:'smooth'})}   // phones: it can be below the screen, and the button looked dead
 const Net={
-  ready:false,uid:null,db:null,offset:0,room:null,refs:null,isPublic:false,j:0,others:new Map(),hbT:0,lastPos:'',rsStr:'',loaded:false,pubT:0,
+  ready:false,uid:null,db:null,offset:0,room:null,refs:null,isPublic:false,j:0,others:new Map(),hbT:0,lastPos:'',rsStr:'',loaded:false,pubT:0,up:true,upAt:0,wokeAt:0,tickAt:0,
   now(){return Date.now()+this.offset},
   async init(){
     if(this.ready)return;
@@ -1260,6 +1260,7 @@ const Net={
     this.uid=firebase.auth().currentUser.uid;this.db=(window.NetRelay?NetRelay.database(firebase.database(),window.RELAY_ROOMS):firebase.database());
     await new Promise(res=>{setTimeout(res,3000);this.db.ref('.info/serverTimeOffset').once('value',s=>{this.offset=s.val()||0;res()})});
     this.db.ref('.info/serverTimeOffset').on('value',s=>{this.offset=s.val()||0});
+    this.db.ref('.info/connected').on('value',s=>{const v=!!s.val();if(v&&!this.up)this.upAt=Date.now();this.up=v});
     this.ready=true;
   },
   base(){const lk=LOOK.wire&&LOOK.wire();return{...(lk?{lk}:{}),n:myName||'Golfer',c:myColor,x:r2(ball.x),z:r2(ball.z),h:0,y:r2(ball.y),ts:Math.round(this.now()),j:this.j,r:G.rid||0,ho:G.holeIdx,s:G.strokes,hd:G.hd,sc:cardStr()}},
@@ -1281,7 +1282,7 @@ const Net={
     const players=this.refs.players;players.once('value',()=>{if(this.refs&&this.refs.players===players)this.loaded=true});
     try{history.replaceState(null,'','#'+room)}catch(e){}
   },
-  upd(o){if(!this.refs)return;o.ts=Math.round(this.now());this.hbT=performance.now();this.refs.me.update(o).catch(()=>{})},
+  upd(o){if(!this.refs)return;keepRound();o.ts=Math.round(this.now());this.hbT=performance.now();this.refs.me.update(o).catch(()=>{})},
   pubBall(force){
     if(!this.refs)return;const t=performance.now();
     const s=[r2(ball.x),r2(ball.y),r2(ball.z),G.holeIdx,G.strokes].join(',');
@@ -1289,10 +1290,15 @@ const Net={
   },
   pubRS(rs){const s=JSON.stringify(rs);if(s===this.rsStr)return;this.rsStr=s;this.upd({rs:s,he:G.he})},
   live(uid){const o=this.others.get(uid);return !!o&&this.now()-o.ts<LIVE_MS},
+  // Do we know who is here? Not while our own connection is down, nor just after it came back or the phone was unlocked, until
+  // everyone we know of has been heard again (10 s at most). A page that took itself for the only one left used to take over the
+  // round, and pulled everybody back to its own hole when it returned.
+  sure(){const t=Date.now();if(this.tickAt&&t-this.tickAt>4000)this.wokeAt=t;this.tickAt=t;if(!this.up)return false;
+    if(t-Math.max(this.wokeAt,this.upAt)>10000)return true;for(const k of this.others.keys())if(!this.live(k))return false;return true},
   elect(){let best=this.uid,bh=G.host?G.he:0,bj=this.j;for(const [k,v] of this.others){if(!this.live(k))continue;const he=v.rs?v.he:0;if(he>bh||(he===bh&&(v.j<bj||(v.j===bj&&k<best)))){best=k;bh=he;bj=v.j}}return best},
   leave(){
     if(this.refs){const r=this.refs;try{r.players.off();r.me.onDisconnect().cancel();r.me.remove()}catch(e){}}
-    this.refs=null;this.room=null;this.others.clear();this.rsStr='';this.loaded=false;G.host=false;G.hostUid='';G.lastRS=null;G.rsSeen='';G.he=0;G.maxHe=0;
+    this.refs=null;this.room=null;this.others.clear();this.rsStr='';this.loaded=false;this.tickAt=0;G.host=false;G.hostUid='';G.lastRS=null;G.rsSeen='';G.he=0;G.maxHe=0;
   }
 };
 // The round comes from another player's browser, so only sane values are taken. Returns a clean copy, or null.
@@ -1335,7 +1341,7 @@ function participants(){const a=[{uid:Net.uid,hd:G.hd,r:G.rid}];for(const [k,o] 
 function setRS(rs){G.rs=rs;G.lastRS=rs;applyRS(rs);Net.pubRS(rs)}
 function startRound(){if(!G.host)return;setRS({id:1+Math.floor(Math.random()*999999999),ph:'play',ho:0,t0:Math.round(Net.now()),ne:0})}
 function hostTick(){
-  if(!Net.refs||!Net.loaded)return;
+  if(!Net.refs||!Net.loaded||!Net.sure())return;
   const h=Net.elect();
   if(h!==G.hostUid){G.hostUid=h;const was=G.host;G.host=h===Net.uid;
     if(G.host&&!was){G.he=G.maxHe+1;setRS(G.lastRS||{id:0,ph:'lobby',ho:0,t0:Math.round(Net.now()),ne:0})}
@@ -1347,15 +1353,28 @@ function hostTick(){
   else if(rs.ph==='inter'&&t>=rs.ne){if(rs.ho>=HOLES-1)setRS(Object.assign({},rs,{ph:'over',ne:Math.round(t+OVER_MS)}));else setRS(Object.assign({},rs,{ph:'play',ho:rs.ho+1,t0:Math.round(t),ne:0}))}
   else if(rs.ph==='over'&&Net.isPublic&&t>=rs.ne)startRound();
 }
+// This tab keeps our card for the round, so a reload brings you back with it (and with the shots of the hole you were on).
+let keptRound='';
+function keepRound(){
+  if(!G.rid||!Net.room)return;const s=JSON.stringify({room:Net.room,id:G.rid,card:G.card,hd:G.hd,at:G.inAt,ho:G.holeIdx,s:G.strokes});
+  if(s!==keptRound)try{sessionStorage.setItem('putterby:round',keptRound=s)}catch(e){}
+}
+function roundKept(id){try{const k=JSON.parse(sessionStorage.getItem('putterby:round'));return k&&k.room===Net.room&&k.id===id&&Array.isArray(k.card)?k:null}catch(e){return null}}
+// Holes everybody else finished while we were away (no signal, a locked phone) are picked up, like one the time ran out on.
+function pickUpMissed(to){let n=0;for(let i=G.inAt;i<to;i++)if(G.card[i]==null){G.card[i]=PICKUP;n++}if(!n)return;G.hd=Math.max(G.hd,to-1);banner('Picked up: '+PICKUP,n===1?'You missed a hole':'You missed '+n+' holes',2200);Net.upd({sc:cardStr(),hd:G.hd})}
 function applyRS(rs){
   G.rs=rs;
   if(rs.ph==='lobby'){if(G.mode==='online'){G.rid=0;G.card=Array(HOLES).fill(null);G.hd=-1;G.state='idle';hideCard();show('lobby');renderLobby()}return}
-  if(rs.id!==G.rid){G.rid=rs.id;G.card=Array(HOLES).fill(null);G.hd=-1;G.overShown=0;G.holeRid=-1;hideCard()}
+  let k=null;
+  if(rs.id!==G.rid){k=roundKept(rs.id);G.rid=rs.id;G.card=k?parseCard(k.card.map(v=>v==null?'':v).join(',')):Array(HOLES).fill(null);G.hd=k?clamp(k.hd|0,-1,HOLES-1):-1;G.inAt=k?clamp(k.at|0,0,HOLES):rs.ho+(rs.ph==='play'?0:1);G.overShown=0;G.holeRid=-1;hideCard()}
   if(rs.ph==='play'){
-    if(G.holeIdx!==rs.ho||G.holeRid!==rs.id){G.holeIdx=rs.ho;G.holeRid=rs.id;loadHole(prepHole(COURSE[rs.ho]));if(!G.cardOpen)show(null);Net.pubBall(true);Net.upd({sc:cardStr(),hd:G.hd,r:G.rid})}
+    if(G.holeIdx!==rs.ho||G.holeRid!==rs.id){G.holeIdx=rs.ho;G.holeRid=rs.id;loadHole(prepHole(COURSE[rs.ho]));if(!G.cardOpen)show(null);pickUpMissed(rs.ho);
+      if(G.card[rs.ho]!=null)G.state='done';else if(k&&k.ho===rs.ho&&k.s>0){G.strokes=clamp(k.s|0,0,MAX_SHOTS);nextPutt()}
+      Net.pubBall(true);Net.upd({sc:cardStr(),hd:G.hd,r:G.rid})}
   }else{
     // the hole closed before I finished it (time ran out): picked up
     if(G.holeRid===rs.id&&G.holeIdx===rs.ho&&G.hd<rs.ho&&(G.state==='aim'||G.state==='roll')){G.card[rs.ho]=PICKUP;G.hd=rs.ho;G.state='done';banner('Time’s up','Picked up: '+PICKUP,1800);Net.upd({sc:cardStr(),hd:G.hd})}
+    pickUpMissed(rs.ho+1);
     if(rs.ph==='over'&&G.overShown!==rs.id){G.overShown=rs.id;G.state='over';
       const me=totals(G.card);if(me.k===HOLES){stat('min','card9',me.s);const rows=cardRows().map(r=>Object.assign(r,totals(r.card))).filter(r=>r.k===HOLES);if(rows.length>=2&&me.s===Math.min(...rows.map(r=>r.s)))stat('add','wins',1)}
       setTimeout(()=>{if(G.rs&&G.rs.ph==='over'&&G.mode==='online')showCard(true)},1200)}

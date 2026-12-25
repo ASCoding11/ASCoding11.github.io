@@ -251,9 +251,12 @@ the mini-map) and from the host `m`, the match as JSON (`{ id, course, mode, dif
 stats (everyone's upgrades count) or Even field (`round.even`: every level reads 0). Everyone plays the same holes
 with the same winds and pins (from `seed`) at their own pace, so late joiners start from hole 1. Nothing moves in
 real time (other balls only show where they stopped), so there is no `netsmooth.js`. A live leaderboard (`#lb`,
-under the hole card) shows the top four, and the end screen shows the standings; once everyone still in the room has
+under the hole card) shows the top four, and the end screen shows the standings; once everyone still in the match has
 finished, the winner gets `XP_WIN` (split evenly by a tie for first, which is nobody's win) and everyone gets
-`XP_BEAT` per player they beat. Match rounds are never written to `fairwild:round`, so a saved solo round is kept,
+`XP_BEAT` per player they beat. A player who finished stays in the standings after leaving, one whose connection is gone
+is waited for a minute (`MP.seen`, `GONE_MS`), and one who gave up is out at once. The tab keeps your card for the match
+(`fairwild:match` in sessionStorage), so after a reload Carry on in the room takes you back to your hole and shot. A host
+who was away takes on a newer match (`t`) started meanwhile. Match rounds are never written to `fairwild:round`, so a saved solo round is kept,
 and don't set a best score. Under WebDriver the 3D drawing starves the page's timers in a software renderer, so a
 test that signs in should stub `__fw.renderer.render` while it waits.
 
