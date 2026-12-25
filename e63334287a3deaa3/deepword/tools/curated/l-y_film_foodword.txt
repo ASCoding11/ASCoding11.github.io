@@ -25,6 +25,7 @@ The Apple Dumpling Gang
 Bean
 Mr. Bean's Holiday
 It's the Great Pumpkin, Charlie Brown
+The Mighty Ducks
 
 [gem]
 Duck Soup
@@ -32,14 +33,14 @@ Eat Drink Man Woman
 Babette's Feast
 
 [add]
-American Pie
+American Pie|american pie 1
 American Pie 2
 American Pie Presents Band Camp
 American Pie Presents Beta House
 American Pie Presents Girls' Rules
 Pineapple Express
-Harold and Kumar Go to White Castle
-A Clockwork Orange
+Harold and Kumar Go to White Castle|harold and kumar
+A Clockwork Orange|clockwork orange
 Like Water for Chocolate
 The Chocolate War
 Soul Food
@@ -48,7 +49,7 @@ Super Size Me
 Super Size Me 2 Holy Chicken
 Coffee and Cigarettes
 Tea with Mussolini
-The Cider House Rules
+The Cider House Rules|cider house
 Bottle Shock
 Blood and Wine
 Days of Wine and Roses
@@ -63,7 +64,7 @@ Candyman Farewell to the Flesh
 Candyman Day of the Dead
 Hard Candy
 Honey Boy
-A Fish Called Wanda
+A Fish Called Wanda|fish called wanda
 Rumble Fish
 Salmon Fishing in the Yemen
 Jiro Dreams of Sushi
@@ -89,11 +90,11 @@ Killer Tomatoes Strike Back
 Killer Tomatoes Eat France
 Beetlejuice
 Beetlejuice Beetlejuice
-My Blueberry Nights
+My Blueberry Nights|blueberry nights
 Huckleberry Finn
 The Adventures of Huckleberry Finn
 Bitter Rice
-A Raisin in the Sun
+A Raisin in the Sun|raisin in the sun
 Rosemary's Baby
 Seabiscuit
 The Peanut Butter Solution
@@ -141,7 +142,7 @@ Banana Split
 The Cherry Orchard
 Peach Girl
 Watermelon Man
-What's Eating Gilbert Grape
+What's Eating Gilbert Grape|gilbert grape
 Pumpkin
 Pie in the Sky
 Layer Cake
@@ -181,7 +182,7 @@ Vodka Lemon
 Margarita with a Straw
 Ice Cream Man
 The Ice Cream Truck
-Children of the Corn
+Children of the Corn|children of corn
 Children of the Corn IV The Gathering
 Children of the Corn V Fields of Terror
 Children of the Corn Revelation
@@ -210,7 +211,7 @@ Pork Chop Hill
 Lamb
 Clambake
 The Squid and the Whale
-My Octopus Teacher
+My Octopus Teacher|octopus teacher
 The Eel
 Feast
 The Banquet
@@ -240,8 +241,56 @@ Sugarbaby
 Tortilla Flat
 The Wild Pear Tree
 Saltburn
-Muffin Top A Love Story
+Muffin Top A Love Story|muffin top
 King Corn
 That Sugar Film
 Wallace and Gromit A Matter of Loaf and Death|A Matter of Loaf and Death
 Ginger and Rosa
+The Mighty Ducks|mighty ducks|mighty duck
+Howard the Duck
+Where the Crawdads Sing|crawdads
+Cherry
+My Life as a Zucchini|my life as a courgette|courgette
+Jonah: A VeggieTales Movie|veggietales movie|veggie tales|jonah a veggie tales movie
+The Pirates Who Don't Do Anything: A VeggieTales Movie|pirates who dont do anything
+The Nutcracker and the Four Realms|nutcracker and the four realms|the nutcracker|nutcracker
+The Princess and the Pea|princess and the pea
+Flamin' Hot|flaming hot
+The Guernsey Literary and Potato Peel Pie Society|potato peel pie society|guernsey literary|potato peel pie
+Snack Shack
+Paprika
+Foodfight!|food fight
+The Turkey Bowl|turkey bowl
+Turkey Hollow|jim hensons turkey hollow
+Candy Land: The Great Lollipop Adventure|candyland|candy land
+The Coca-Cola Kid|coca cola kid
+The Buttercream Gang|buttercream gang
+The Banana Splits Movie
+The Truffle Hunters|truffle hunters
+Tea with the Dames|nothing like a dame
+The Ploughman's Lunch
+Champagne Problems
+Honeyland
+My Darling Clementine
+Pizza
+Fat Pizza
+Beer for My Horses
+Duck Duck Goose
+Underwater
+D2: The Mighty Ducks|d2|mighty ducks 2
+Food, Inc. 2
+Cloudy with a Chance of Meatballs|cloudy with a chance|meatballs movie
+Charlie and the Chocolate Factory|charlie the chocolate factory|chocolate factory|charlie and the chocolate|charlie chocolate factory
+James and the Giant Peach|the giant peach|giant peach|james and the peach
+Ratatouille|ratatui
+Bean|mr bean|mr bean the movie|mr bean movie
+Glass Onion A Knives Out Mystery|knives out glass onion
+Strawberry Shortcake: The Sweet Dreams Movie|strawberry shortcake
+An American Pickle|american pickle
+Unfrosted|unfrosted the pop tart story
+Dinner for Schmucks|dinner with schmucks
+Maya the Bee: The Honey Games|the honey games|honey games
+Sgt. Pepper's Lonely Hearts Club Band|sgt pepper|sergeant pepper
+Fried Green Tomatoes|green tomatoes
+Guess Who's Coming to Dinner|look whos coming to dinner
+The Grapes of Wrath|grape of wrath

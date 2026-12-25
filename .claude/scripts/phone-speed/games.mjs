@@ -17,7 +17,7 @@ export const GAMES = {
   'drop-zone': { play: ['#play'], pause: '#tPause', restart: ['#leave', '#play'], again: ['#again'], wide: true },
   'blockstorm': { play: ['#btnSolo'], pause: '#tPause', restart: ['#btnQuit', '#btnSolo'], again: ['#btnAgain'], wide: true },
   'sky-duel': { play: ['#solo'], pause: '#tMenu', restart: ['#leave', '#solo'], again: ['#again'], wide: true },
-  'longhunt': { play: ['[data-go="hunts"]', '[data-go^="brief:"]', '[data-go^="start:"]'], pause: '#pauseb', restart: ['[data-go="again"]'], again: ['[data-go="again"]', '[data-go^="start:"]'], wide: true },
+  'longhunt': { play: ['[data-go="hunts"]', '[data-go^="brief:"]', '[data-go^="start:"]'], pause: '#pauseb', restart: ['[data-go="again"]'], again: ['[data-go="again"]', '[data-go^="start:"]'], wide: true, clock: '__lh.H.t' },
   'updraft': { play: ['#play'], pause: '#tMenu', restart: ['#restartBtn', '#confirmYes'], wide: true, clock: '__up.run.t' },
   'tumble-trials': { play: ['#solo'], pause: '#tMenu', restart: ['#leave', '#solo'], wide: true },
   'turbo-trail': { play: ['#playBtn'], pause: '#tPause', restart: ['#restartRunBtn'], again: ['#resAgain'], wide: true },

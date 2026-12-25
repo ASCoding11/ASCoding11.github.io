@@ -36,6 +36,11 @@ washers
 knife throwing
 archery tag
 --- 30
+hunting
+dodgeball
+Beer pong
+Soccer
+Ice hockey
 
 [lure]
 tiddlywinks
@@ -80,7 +85,6 @@ Laser Biathlon
 Laser Run
 Underwater Target Shooting
 Five Pin Bowling
-Candlestick Bowling
 Skee-Ball
 Pool
 English Billiards
@@ -137,7 +141,6 @@ Blowgun
 Atlatl
 Fly casting
 Cowboy mounted shooting
-Control line flying
 Accuracy landing
 Crokicurl
 Bavarian curling
@@ -212,7 +215,6 @@ russian pyramid
 casting sport
 biathlon summer
 tenpin bowling
-kegeln
 10m air rifle
 10m air pistol
 Rapid fire pistol
@@ -313,3 +315,55 @@ dart
 bocce ball
 bean bag toss
 ladder toss
+crocket
+football golf
+paintballing
+hunting
+Deer hunting
+Duck hunting
+Bird hunting
+Boar hunting
+Turkey hunting
+Elk hunting
+Bear hunting
+Deer stalking
+Wildfowling
+Pigeon shooting
+Spearfishing
+Beer pong
+dodgeball
+Boomerang throwing
+Jousting
+Snowball Fighting
+Snowball throwing
+Pinball
+Blind archery
+Blind bowls
+Traditional archery
+Trick shooting
+Whirlyball
+conkers
+Carpetball
+Flickerball
+korfball
+Korbball
+Ringball
+Cestoball
+Beach netball
+Wheelchair netball
+Wheelchair bowls
+Walking basketball
+Slamball
+Streetball
+Horse
+Knockout basketball
+Tetrathlon
+Nerf war
+Soccer
+Ice hockey
+Fencing
+Lacrosse
+Water polo
+Field hockey
+Team handball
+laser quest

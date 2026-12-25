@@ -658,6 +658,23 @@ muk|muck
 meowscarada|miaoscarada|masquerade
 milotic|meloticc
 Mamoswine|mammoth swine
+pikachu|peekachu
+psyduck|side duck
+froakie|froakey|frokey
+starmie|starmy
+kadabra|cadabra
+koffing|coffing|coughing
+wailord|whalelord|whale lord
+Flaaffy|flaffy
+Slakoth|slackoth
+Azurill|azuril
+Pupitar|pupitarr
+umbreon|umbrian
+scyther|sither
+machamp|macho champ
+yveltal|evoltal|yvetel
+xerneas|zerneas
+sylveon|silvion
 
 [drop]
 # A glitch placeholder, not a Pokemon.

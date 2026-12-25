@@ -32,6 +32,37 @@ Pon de Replay
 Only Girl (In the World)
 Always Remember Us This Way
 Million Reasons
+Rude Boy
+LoveGame
+--- 30
+Judas
+Bloody Mary
+Love the Way You Lie
+The Monster
+What's My Name?
+Man Down
+Unfaithful
+Rehab
+Russian Roulette
+Needed Me
+Love on the Brain
+Kiss It Better
+California King Bed
+Live Your Life
+Run This Town
+Wild Thoughts
+Stupid Love
+Hold My Hand
+I'll Never Love Again
+Disease
+Pour It Up
+Hard
+Talk That Talk
+Joanne
+Artpop
+G.U.Y.
+Perfect Illusion
+The Cure
 
 [gem]
 You and I
@@ -131,7 +162,7 @@ Push Up on Me
 Breakin Dishes|breaking dishes
 Say It
 Sell Me Candy
-Lemme Get That
+Lemme Get That|let me get that
 Rehab
 Question Existing
 Good Girl Gone Bad
@@ -160,3 +191,66 @@ Goodnight Gotham
 Shy Ronnie
 Bad
 Just Stand Up
+Baby, It's Cold Outside|baby its cold outside
+Bang Bang (My Baby Shot Me Down)|bang bang
+Big Girl Now
+Can't Stop the High
+Chromatica I
+Chromatica III
+Don't Let Me Be Misunderstood
+Dope
+Firefly
+Gimme Shelter
+Glamorous Life
+I Don't Know What Love Is
+I Like It Rough
+I Want Your Love
+Kill for Love
+Let's Do It (Let's Fall in Love)|lets do it
+Love Me Right
+Make Her Say
+Orange Colored Sky|orange coloured sky
+Shape of a Woman
+Stache
+That's Entertainment
+To Love Somebody
+We're Doing a Sequel
+White Christmas
+Your Song
+Birthday Cake
+Pour It Up
+Numba 1 (Tide Is High)|numba 1|number 1
+The Hotness|hotness
+The Last Time
+Livin' a Lie|living a lie
+Famous
+Stranded (Haiti Mon Amour)|stranded
+Shy Ronnie 2: Ronnie & Clyde|ronnie and clyde
+Who Ya Gonna Run To
+Throw Your Hands Up
+Should I?
+First Time
+Hypnotized
+Haunted
+Cry
+Counterfeit
+Hole in My Head
+A Child Is Born
+It Just Don't Feel Like Xmas (Without You)|it just dont feel like christmas
+Diamonds|diamonds in the sky
+We Found Love|we found love in a hopeless place
+Don't Stop the Music|please dont stop the music
+Work|work work work
+Always Remember Us This Way|always remember us
+Million Reasons|a million reasons
+FourFiveSeconds|four five|45 seconds|4 5 seconds
+Rockstar 101|rockstar
+How Bad Do U Want Me|how bad do you want me
+Eh, Eh (Nothing Else I Can Say)|nothing else i can say
+If It's Lovin' that You Want|if its loving that you want
+Loveeeeeee Song|love song
+Love Without Tragedy / Mother Mary|mother mary|love without tragedy
+Cheers|cheers drink to that
+Bad Romance|bad romans
+Alejandro|alehandro|alexandro
+Paparazzi|paparatzi|papparatzi

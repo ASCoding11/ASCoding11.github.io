@@ -35,6 +35,16 @@ Peppa Pig
 The Casagrandes
 Ni Hao, Kai-Lan
 --- 30
+Teenage Mutant Ninja Turtles
+Legend of Korra
+Yo Gabba Gabba
+Max and Ruby
+Doug
+CatDog
+The Ren & Stimpy Show
+Invader Zim
+Double Dare
+Are You Afraid of the Dark
 
 [gem]
 Rocko's Modern Life
@@ -49,7 +59,7 @@ Glitch Techs
 Dorg Van Dango
 Pelswick
 Romeo!|romeo
-H2O: Just Add Water|h2o just add water
+H2O: Just Add Water|h2o just add water|h2o
 Grachi
 Isa TKM
 Kally's Mashup|kallys mashup
@@ -65,7 +75,7 @@ Get the Picture
 What Would You Do?|what would you do
 Make the Grade
 Global Guts
-Slime Time Live
+Slime Time Live|slime time
 Webheads
 Scaredy Camp
 Sports Theater with Shaquille O'Neal
@@ -89,7 +99,7 @@ Tickety Toc
 Ricky Zoom
 Toot and Puddle
 Muppet Babies
-David the Gnome
+David the Gnome|the world of david the gnome|world of david the gnome
 The Elephant Show|elephant show
 Fred Penner's Place
 Today's Special
@@ -121,20 +131,6 @@ The Tomorrow People
 Roundhouse
 Teenage Mutant Ninja Turtles (2012)|tmnt 2012
 Rugrats (2021)
-Hey Arnold! The Jungle Movie
-Drake and Josh Go Hollywood
-Spectacular!
-Fred: The Movie
-Rags
-Jinxed
-Splitting Adam
-One Crazy Cruise
-Liar, Liar, Vampire
-Swindle
-Santa Hunters
-Nicky Deuce
-Gym Teacher: The Movie
-A Fairly Odd Movie: Grow Up, Timmy Turner!
 The Jimmy Timmy Power Hour|jimmy timmy power hour
 Shelby Woo
 Mr. Wizard's World|mr wizards world
@@ -142,3 +138,74 @@ Count Duckula
 Danger Mouse
 Inspector Gadget
 Rated A for Awesome
+Pinky Malinky
+44 Cats
+Becca's Bunch
+Deer Squad
+Miffy's Adventures Big and Small|miffy
+Lego Jurassic World: Legend of Isla Nublar|lego jurassic world|legend of isla nublar
+The Fairly OddParents: Fairly Odder|fairly odder|fairly odd parents fairly odder
+Double Dare 2000
+The Dude Perfect Show|dude perfect
+Legendary Dudas
+NFL Slimetime|nfl slime time|nick nfl slimetime
+Pocoyo
+Hey Duggee
+64 Zoo Lane
+Julius Jr.
+Digby Dragon
+Unicorn Academy
+Shining Time Station
+Rubbadubbers
+Holly Hobbie & Friends|holly hobbie
+The Upside Down Show
+Martin Mystery
+Digimon Fusion
+The Bureau of Magical Things|bureau of magical things
+Regal Academy
+ALVINNN!!! and the Chipmunks|alvin and the chipmunks|alvinnn
+Livewire
+Don't Just Sit There!
+Belle and Sebastian
+The Mysterious Cities of Gold|mysterious cities of gold
+Maya the Bee
+Noozles
+The Third Eye
+Drake & Josh|drake josh
+PAW Patrol|patrol paw|puppy patrol
+Dora the Explorer|dora explorer|dora la exploradora
+Avatar: The Last Airbender|avatar last airbender|airbender
+The Fairly OddParents|a fairly odd movie|odd parents
+Go, Diego, Go!|diego|go diego
+Blaze and the Monster Machines|blaze|blaze monster machines|blaze and monster machines
+The Wild Thornberrys|wild thornberries|the wild thornberries
+Clarissa Explains It All|clarissa
+The Secret World of Alex Mack|alex mack
+The Adventures of Pete & Pete|pete and pete|pete & pete
+That Girl Lay Lay|lay lay
+All That|all that reboot
+Kung Fu Panda: Legends of Awesomeness|kung fu panda|legends of awesomeness
+El Tigre: The Adventures of Manny Rivera|el tigre
+Ni Hao, Kai-Lan|kai lan|kailan
+Baby Shark's Big Show!|baby shark|baby shark big show
+The Tiny Chef Show|tiny chef
+Power Rangers Samurai|power rangers|power ranger
+Zokie of Planet Ruby|zokie
+Yo Gabba Gabba!|yo gaba gaba|gabba gabba
+Hey Arnold!|the jungle movie
+Fred The Show|fred
+Teenage Mutant Ninja Turtles|teenage ninja turtles|mutant ninja turtles|teenage mutant turtles
+The Mystery Files of Shelby Woo|shelby woo mysteries
+Wonder Pets|the wonder pets save the day
+The Loud House|the loud family
+Star Trek: Prodigy|prodigy
+Santiago of the Seas|santiago
+Butterbean's Café|butterbeans|butterbean
+The Haunted Hathaways|hathaways
+Nella the Princess Knight|nella
+Rusty Rivets|rusty
+Jimmy Neutron|the adventures of jimmy neutron
+Rubble & Crew|rubble
+
+[drop]
+ripping friends

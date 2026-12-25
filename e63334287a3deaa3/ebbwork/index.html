@@ -33,7 +33,7 @@
 }
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;overflow:hidden;background:var(--ink);color:var(--tx);font-family:var(--f-b);font-weight:500;-webkit-font-smoothing:antialiased}
-body{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+body{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
 [hidden]{display:none!important}
 #app{position:fixed;inset:0;overflow:hidden}
 #view{display:block;width:100%;height:100%;touch-action:none;outline:none}
@@ -43,6 +43,7 @@ button:disabled{opacity:.45;cursor:default}
 h1,h2,h3{font-family:var(--f-d);font-weight:700;letter-spacing:.02em;margin:0;text-transform:uppercase}
 
 /* ---------- panels ---------- */
+.overlay,.gear,.load{touch-action:pan-y}
 .overlay{position:absolute;inset:0;overflow:auto;display:flex;align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));background:rgba(10,15,17,.58)}
 .overlay.solid{background:radial-gradient(120% 90% at 50% 100%,#5b4a2e 0%,#2b3a44 45%,#12191d 100%)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;width:min(520px,100%);margin:auto;box-shadow:0 18px 50px rgba(0,0,0,.4)}
@@ -168,6 +169,8 @@ button.gi{min-height:64px}
 #touch{display:none;position:absolute;inset:0;pointer-events:none;font-family:var(--f-d)}
 body.touch #touch{display:block}
 body.touch .kbonly{display:none!important}
+body.pad #touch,body.pad .keys,body.pad #hot button em{display:none!important}
+[data-pad-list]{margin:10px 0}
 body:not(.touch) .tonly{display:none!important}
 #stick{position:absolute;width:118px;height:118px;border-radius:50%;border:2px solid rgba(255,255,255,.3);background:rgba(14,20,23,.25);left:calc(26px + env(safe-area-inset-left,0px));bottom:calc(30px + env(safe-area-inset-bottom,0px))}
 #stick i{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;background:rgba(255,255,255,.55)}
@@ -180,7 +183,7 @@ body:not(.touch) .tonly{display:none!important}
 #tRot{width:50px;height:50px;right:calc(180px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));font-size:11px;letter-spacing:0}
 body.touch #hot{bottom:auto;top:calc(56px + env(safe-area-inset-top,0px));max-width:calc(100vw - 12px)}
 body.touch #hot button{flex:0 1 auto;min-width:34px;width:50px;height:48px}
-body.touch #hot{width:max-content}
+body.touch #hot{width:max-content;gap:3px}
 body.touch #hot button em{display:none}
 body.touch #hot.one button{flex:none;width:auto;height:38px}
 body.touch #inflow{top:calc(112px + env(safe-area-inset-top,0px))}
@@ -192,7 +195,8 @@ body.touch #say{bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:ca
   body.touch #say{bottom:calc(196px + env(safe-area-inset-bottom,0px));width:max-content;max-width:88vw;font-size:17px}
   /* the prompt sits over the crosshair, so a long instruction under it can never cover what the button does */
   body.touch #prompt{top:auto;bottom:calc(50% + 24px);width:max-content}
-  body.touch #stick{bottom:calc(46px + env(safe-area-inset-bottom,0px))}
+  body.touch #stick{left:calc(14px + env(safe-area-inset-left,0px));bottom:calc(46px + env(safe-area-inset-bottom,0px))}
+  #tRot{right:calc(174px + env(safe-area-inset-right,0px))}
   body.touch #story{max-width:calc(56vw - 20px)}
 }
 @media (orientation:landscape) and (max-height:440px){
@@ -291,6 +295,7 @@ body.touch .card>.row.end{position:sticky;bottom:calc(-1*max(14px,env(safe-area-
   <div id="pause" class="overlay" hidden>
     <div class="card" style="width:min(340px,100%)">
       <h2>Paused</h2>
+      <div data-pad-list hidden></div>
       <div class="row" style="margin-top:14px;flex-direction:column;align-items:stretch">
         <button class="btn big" id="bResume">Back to work</button>
         <button class="btn alt" id="bJournal2">Journal</button>
@@ -319,8 +324,9 @@ body.touch .card>.row.end{position:sticky;bottom:calc(-1*max(14px,env(safe-area-
     <div class="card">
       <h2>How to play</h2>
       <p>Each place is flooded for a reason. Find it, fix it, and get the water down to the green mark.</p>
+      <div data-pad-list hidden></div>
       <div class="keys kbonly">
-        <b><kbd data-noi18n>W</kbd><kbd data-noi18n>A</kbd><kbd data-noi18n>S</kbd><kbd data-noi18n>D</kbd></b><span>Walk</span>
+        <b><kbd data-noi18n>WASD</kbd></b><span>Walk</span>
         <b>Mouse</b><span>Look</span>
         <b>Left click</b><span>Use your tool</span>
         <b><kbd data-noi18n>E</kbd></b><span>Hold to turn a tap</span>
@@ -361,6 +367,7 @@ body.touch .card>.row.end{position:sticky;bottom:calc(-1*max(14px,env(safe-area-
 
 <script src="/lib/three/r187/three.min.js"></script>
 <script src="../autores.js"></script>
+<script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
 <script src="../modelkit.js"></script>
 <script src="../carkit.js"></script>
 <script src="core.js"></script>
@@ -373,6 +380,7 @@ body.touch .card>.row.end{position:sticky;bottom:calc(-1*max(14px,env(safe-area-
 <script src="stories/tide.js"></script>
 <script src="stories/thaw.js"></script>
 <script src="stories/night.js"></script>
+<script src="../keepsave.js"></script> <!-- an old tab never saves over a newer one -->
 <script src="game.js"></script>
 </body>
 </html>

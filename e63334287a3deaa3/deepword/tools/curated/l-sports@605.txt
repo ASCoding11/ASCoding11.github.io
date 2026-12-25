@@ -62,5 +62,4 @@ tang soo do
 
 [drop]
 triathlon sprint
-tumbling gymnastics
-tabletop shuffleboard
+road cycling

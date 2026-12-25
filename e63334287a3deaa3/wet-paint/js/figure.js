@@ -913,11 +913,21 @@
   function foot(p, S, x, y, z, pitch, yaw, held) { var q = p['ft' + S]; q.x = x; q.y = y; q.z = z; q.pitch = pitch; q.yaw = yaw; q.held = held; q.bow = 0; p.feet = 1; }
   // roll(): the ankle of a foot that is tipped over its heel (pitch > 0) or its toes (pitch < 0) while that edge stays put: [up, forward]
   var RL = [0, 0]; function roll(m, pitch) { var c = Math.cos(pitch), s = Math.sin(pitch), e = pitch > 0 ? m.heel : -m.toe * 0.92; RL[0] = m.ankleY * c + e * s; RL[1] = e * c - m.ankleY * s - e; return RL; }
+  // The run's shape is a real one's: MotionKit's `runGame`, measured (radians; lengths in leg lengths) and drawn a little smaller for short legs.
+  // RUN.arm, .el: the left upper arm against the chest (+ behind) and its elbow, twelve times a cycle from its foot coming down; .y, .z, .pitch: a
+  // foot from leaving the floor (0) to landing (8): how much higher, how far from half way between (it trails, then whips through), how it tips
+  var RUN = { arm: [1.01, 0.64, 0.23, -0.04, -0.25, -0.38, -0.38, 0.2, 0.79, 0.98, 1.05, 1.06], el: [1.39, 1.42, 1.48, 1.54, 1.6, 1.63, 1.64, 1.64, 1.64, 1.6, 1.49, 1.4],
+    y: [0, 0.3, 0.4, 0.44, 0.36, 0.3, 0.28, 0.15, 0], z: [0, -0.36, -0.51, -0.5, -0.12, 0.23, 0.37, 0.27, 0], pitch: [-1, -1.31, -1.45, -1.57, -1.3, -0.4, 0.2, 0.3, 0.05] };
+  // curve(): a smooth line through a table; u from 0 to 1, going round (loop) or from end to end
+  function curve(T, u, loop) {
+    var n = T.length, x = loop ? (u - Math.floor(u)) * n : clamp(u, 0, 1) * (n - 1), i = Math.floor(x), k = x - i, q = function (j) { return T[loop ? (j + n) % n : clamp(j, 0, n - 1)]; }, a = q(i - 1), b = q(i), c = q(i + 1), d = q(i + 2);
+    return b + 0.5 * k * (c - a + k * (2 * a - 5 * b + 4 * c - d + k * (3 * (b - c) + d - a)));
+  }
   // stride(): walking and running, for a round body. The ground a cycle covers follows from the speed (f.pace), and a foot on the floor moves back
   // exactly as fast as the body goes forward, so it never slides. u = how far each foot is through its cycle: heel down at 0, toes off at D
   function stride(p, t, g, f, run) {
     var m = f.m, U = (m.thighLen + m.shinLen) / 0.51, v = f.pace, L, D, front, w, i, TA = TAU * f.ph, c, s2, k;
-    if (run) { L = 1.86 * Math.pow(v / 3.3, 0.55) * U; D = 0.31; front = 0.36; } else { L = 1.0 * g.step * Math.pow(v / 1.3, 0.55) * U; D = clamp(0.6 - 0.05 * (v - 1.3), 0.5, 0.64); front = 0.47; }
+    if (run) { L = 1.86 * Math.pow(v / 3.3, 0.55) * U; D = 0.28; front = 0.4; } else { L = 1.0 * g.step * Math.pow(v / 1.3, 0.55) * U; D = clamp(0.6 - 0.05 * (v - 1.3), 0.5, 0.64); front = 0.47; }
     f.ph += f.dt * v / L; if (f.ph > 1e4) f.ph -= 1e4; var a = f.ph * TAU, up = run ? 0.05 : 0.38, off = run ? 1.0 : 0.8, wide = run ? 0.55 : 0.78, liftK = clamp(v / (run ? 3.3 : 1.3), 0.35, 1.25);
     up *= Math.min(1, liftK); off *= Math.min(1, liftK);
     ['L', 'R'].forEach(function (S, i) {
@@ -926,22 +936,32 @@
         h = u / D; pitch = h < 0.2 ? up * (1 - smooth(h / 0.2)) : h > 0.5 ? -off * Math.pow((h - 0.5) / 0.5, 1.7) : 0;
         q = roll(m, pitch); foot(p, S, x, q[0], L * D * front - L * u + q[1], pitch, yaw, 1); return;
       }
-      h = (u - D) / (1 - D); q = roll(m, -off); var y0 = q[0], z0 = L * D * (front - 1) + q[1]; q = roll(m, up); var y1 = q[0], z1 = L * D * front + q[1], h2 = h * h, h3 = h2 * h, T = -L * (1 - D) * (run ? 0.55 : 0.5);
+      h = (u - D) / (1 - D); q = roll(m, -off); var y0 = q[0], z0 = L * D * (front - 1) + q[1]; q = roll(m, up); var y1 = q[0], z1 = L * D * front + q[1], h2 = h * h, h3 = h2 * h, T = -L * (1 - D) * 0.5;
       z = (2 * h3 - 3 * h2 + 1) * z0 + (h3 - 2 * h2 + h) * T + (3 * h2 - 2 * h3) * z1 + (h3 - h2) * T;
-      k = run ? Math.sin(PI * Math.pow(h, 0.72)) * 0.2 : Math.sin(PI * Math.pow(h, 0.8)) * 0.055; y = lerp(y0, y1, smooth(h)) + (k + g.bounce) * liftK * Math.sin(PI * h);
-      pitch = lerp(-off - (run ? 0.45 : 0.15) * Math.sin(PI * Math.min(1, h * 1.6)), up, smooth((h - 0.12) / 0.75));
+      if (run) {                                       // the heel comes up behind, the knee drives through, the shin reaches out
+        k = m.thighLen + m.shinLen; z = lerp(z0, z1, h) + curve(RUN.z, h) * 0.42 * k * liftK; y = lerp(y0, y1, smooth(h)) + curve(RUN.y, h) * 0.85 * k * liftK; pitch = curve(RUN.pitch, h) * Math.min(1, liftK);
+        foot(p, S, x, y, z, pitch, yaw, 0); return;
+      }
+      k = Math.sin(PI * Math.pow(h, 0.8)) * 0.055; y = lerp(y0, y1, smooth(h)) + (k + g.bounce) * liftK * Math.sin(PI * h);
+      pitch = lerp(-off - 0.15 * Math.sin(PI * Math.min(1, h * 1.6)), up, smooth((h - 0.12) / 0.75));
       foot(p, S, x, y, z, pitch, yaw, 0);
     });
     c = Math.cos(a); s2 = Math.cos(a - TAU * D / 2);       // c: which leg is in front; s2: which one the weight is on (+ the left)
     k = Math.cos(2 * (a - TAU * (run ? (D + 0.5) / 2 : D / 2)));      // up in the air between two steps of a run; over the standing leg of a walk
-    p.high = m.hipY * (run ? 0.935 : 0.985) + (run ? 0.034 : 0.009 + g.bounce) * k * liftK;
-    p.px = g.sway * s2 * (run ? 0.5 : 1); p.hips[1] = -g.twist * c * (run ? 1.7 : 1); p.hips[2] = g.drop * s2 * (run ? 0.8 : 1); p.hips[0] = run ? 0.1 + g.lean : 0.02 + g.lean * 0.6;
-    p.spine[2] = -g.drop * s2 * 2; p.chest[2] = -g.drop * s2 * 0.9; p.spine[1] = g.twist * c * (run ? 1.6 : 0.9); p.chest[1] = g.twist * c * (run ? 2.3 : 1.5); p.spine[0] = run ? 0.06 : g.lean * 0.8;
-    p.head[1] = -p.hips[1] - p.spine[1] - p.chest[1]; p.head[0] = (run ? -0.11 : -0.02) - g.lean * 0.6 + g.headBob * Math.cos(2 * a - 0.6); p.head[2] = g.drop * s2 * 0.35;
-    // the arms go against the legs, a touch late, and the elbow folds on the way forward and opens on the way back
-    var A = g.armSwing * (run ? 1.55 : 1) * Math.pow(liftK, 0.7), la = Math.cos(a - 0.3), lb = Math.cos(a - 0.75), e = run ? 1.45 : g.elbow, es = run ? 0.28 : 0.3 + g.elbow * 0.5;
-    A = run ? clamp(A, 0.7, 0.95) : A; var wideL = g.armOut + (run ? 0.1 + 0.14 * Math.max(0, la) : 0), wideR = g.armOut + (run ? 0.1 + 0.14 * Math.max(0, -la) : 0);
-    arm(p, 'L', A * la - (run ? 0.0 : 0.08), run ? -0.42 : -0.12, wideL, e + es * (0.5 - 0.5 * lb), 0.1 * lb); arm(p, 'R', -A * la - (run ? 0.0 : 0.08), run ? -0.42 : -0.12, wideR, e + es * (0.5 + 0.5 * lb), -0.1 * lb);
+    p.high = m.hipY * (run ? 0.94 : 0.985) + (run ? 0.048 : 0.009 + g.bounce) * k * liftK;
+    p.px = g.sway * s2 * (run ? 0.5 : 1); p.hips[1] = -g.twist * c * (run ? 1.7 : 1); p.hips[2] = g.drop * s2 * (run ? 0.8 : 1); p.hips[0] = run ? 0.21 + g.lean : 0.02 + g.lean * 0.6;
+    p.spine[2] = -g.drop * s2 * 2; p.chest[2] = -g.drop * s2 * 0.9; p.spine[1] = g.twist * c * (run ? 2.2 : 0.9); p.chest[1] = g.twist * c * (run ? 3.4 : 1.5); p.spine[0] = run ? 0.08 : g.lean * 0.8;
+    p.head[1] = -p.hips[1] - p.spine[1] - p.chest[1]; p.head[0] = (run ? -0.2 : -0.02) - g.lean * 0.6 + g.headBob * Math.cos(2 * a - 0.6); p.head[2] = g.drop * s2 * 0.35;
+    // the arms go against the legs, a touch late, and the elbow folds on the way forward and opens on the way back. Running, the elbow is driven back
+    // behind and the fist comes no higher than the chest
+    if (run) ['L', 'R'].forEach(function (S, i) {
+      var u = f.ph + i * 0.5, r = curve(RUN.arm, u, true), b = clamp((r + 0.38) / 1.44, 0, 1), A = clamp(g.armSwing * 2.3, 0.75, 1.1) * Math.pow(liftK, 0.7);
+      arm(p, S, (r - 0.3) * A + 0.32, lerp(-0.5, -0.15, b), g.armOut + 0.08 + 0.16 * b, curve(RUN.el, u, true), 0.08 * (1 - 2 * b));
+    });
+    else {
+      var A = g.armSwing * Math.pow(liftK, 0.7), la = Math.cos(a - 0.3), lb = Math.cos(a - 0.75), e = g.elbow, es = 0.3 + g.elbow * 0.5;
+      arm(p, 'L', A * la - 0.08, -0.12, g.armOut, e + es * (0.5 - 0.5 * lb), 0.1 * lb); arm(p, 'R', -A * la - 0.08, -0.12, g.armOut, e + es * (0.5 + 0.5 * lb), -0.1 * lb);
+    }
     if (g.arms === 'bag') arm(p, 'L', -0.1, -0.35, g.armOut, 1.45);
     if (run) { p.smile = 0; p.open = 0.3; p.browY = 0.5; }
   }

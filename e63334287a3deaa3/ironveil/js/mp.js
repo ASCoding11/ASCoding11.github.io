@@ -111,13 +111,32 @@
   /* LEAVES BY DAY. The campaign's leaves are painted for the night (the mass inside a crown nearly black, so a tree is a shape against the sky);
      under a day's sky that made every crown a black boulder from below. On the day map they are lighter, and some of the light comes through them,
      and they do not glint (the wet shine that suits the moon made every leaf towards the sun a white one). */
-  function dayLeaves() { for (const [n, k, thru] of [['leaves', 5, 1], ['hedge', 2, 0.5], ['leafcard', 1.4, 0.7]]) { const m = MO.mat(n), was = m.onBeforeCompile, key = m.customProgramCacheKey;
-    m.onBeforeCompile = (sh, R) => { was(sh, R); sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb *= ' + k.toFixed(2) + ';')
+  /* The masses inside a crown and a hedge were smooth balls to look at, by day: now each is broken into clumps of leaves, dark deep between them, and in a
+     tree with gaps, so the sky and the leaves behind show through from below (25 December 2026). A hedge has no gaps: nobody sees through one, as before. */
+  const LEAFY = `{ float q1 = vn3(vWP * 4.3), q2 = vn3(vWP * 11.0 + 5.0), qh = q1 * 0.5 + q2 * 0.5; HOLES float qk = 1.0 - smoothstep(GAP - 0.3, GAP, qh);
+    diffuseColor.rgb *= (0.3 + 1.15 * qk) * mix(vec3(1.0), vec3(1.18, 1.02, 0.7), q2 * q2); }`;
+  function dayLeaves() { for (const [n, k, thru, gap] of [['leaves', 5, 1, 0.56], ['hedge', 2, 0.5, 0.66], ['leafcard', 1.4, 0.7, 0]]) { const m = MO.mat(n), was = m.onBeforeCompile, key = m.customProgramCacheKey;
+    m.onBeforeCompile = (sh, R) => { was(sh, R); sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb *= ' + k.toFixed(2) + ';' + (gap ? LEAFY.replace('HOLES', n === 'leaves' ? 'if (qh > GAP) discard;' : '').replace(/GAP/g, gap.toFixed(2)) : ''))
       .replace('vec3 totalDiffuse =', 'reflectedLight.indirectDiffuse += diffuseColor.rgb * vec3(0.95, 1.0, 0.55) * ' + thru.toFixed(2) + ';\n reflectedLight.directSpecular *= 0.15;\n vec3 totalDiffuse ='); }; m.customProgramCacheKey = () => key() + '-day-' + n; } }
+  /* GRASS BY DAY. The campaign's grass is one dark green, right for the night; under a day's sky it was a lawn. Here it is a grazed field: big patches greener and
+     drier, straw showing through, bare trodden spots, and at your feet the light and dark of the blades (fading out with distance, where they are finer than a pixel). */
+  const LIE = 'float a2 = vn3(vec3(g * 0.21, 3.0)), a3 = vn3(vec3(g * 0.9, 7.0)); alb *= 0.78 + 0.44 * (a2 * 0.6 + a3 * 0.4);';      // (the ground's own two noises, kept to be used again)
+  const FIELD = `if (gr > 0.01) { float a1 = vn2(g * 0.043 + 3.0), a4 = vn2(g * 3.1);
+      vec3 fg = alb * vec3(1.0, 0.92, 0.72); float fl = dot(fg, vec3(0.3, 0.6, 0.1)), dry = smoothstep(0.3, 0.75, a1 * 0.55 + a2 * 0.3 + a3 * 0.15);
+      fg = mix(fg, vec3(1.22, 1.07, 0.42) * fl, 0.12 + 0.55 * dry); fg *= 0.6 + 0.34 * a2 + 0.3 * a3 + 0.26 * a4;
+      fg = mix(fg, vec3(0.105, 0.085, 0.045), smoothstep(0.55, 0.85, a3 * 0.6 + a4 * 0.4) * 0.4 * dry);
+      fg = mix(fg, vec3(0.062, 0.049, 0.034), smoothstep(0.74, 0.86, a2 * 0.5 + a3 * 0.3 + a4 * 0.2) * 0.8);
+      if (dist < 26.0) fg *= mix(0.42 + 1.16 * (vn2(vec2(g.x * 31.0 + a4 * 5.0, g.y * 11.0)) * 0.55 + vn2(vec2(g.x * 13.0, g.y * 37.0 + a4 * 5.0)) * 0.45), 1.0, smoothstep(6.0, 26.0, dist));
+      alb = mix(alb, fg, gr); }`;
+  function dayGround() { const m = MO.ground.mesh.material, was = m.onBeforeCompile, key = m.customProgramCacheKey, at = 'alb *= 0.78 + 0.44 * (vn3(vec3(g * 0.21, 3.0)) * 0.6 + vn3(vec3(g * 0.9, 7.0)) * 0.4);';
+    m.onBeforeCompile = (sh, R) => { was(sh, R); sh.fragmentShader = sh.fragmentShader.replace(at, LIE + FIELD); }; m.customProgramCacheKey = () => key() + '-day'; }
+  /* THE GUN BY DAY. Its steel is painted a cold blue-black for moonlight, and a day's blue sky on top of that made it navy. By day the steel itself is a warm
+     near-black, so what you see is dark steel with the sky's blue in it. (A Locker camo has its own colours: gunmodel.js skinMat.) */
+  let steel = false; const dayGun = () => { if (!MO.matInfo('gun_blue').gun) return; steel = true; for (const [n, c] of [['gun_blue', 0x322d27], ['gun_dark', 0x2a2621]]) MO.mat(n).color.copy(MO.lin(c)); };      // (once the gun is built, which is after the map: MP.update)
   MP.def = () => {
     if (def) return def; const base = MO.missions.byId[MAPS[MAP].base];
     def = Object.assign({}, base, { id: 'versus', num: 0, title: 'WWII Frontline: Warzone', line: 'Team Deathmatch.', exitHold: true, mood: MAPS[MAP].mood || base.mood,
-      build: (b, L, rnd) => { if (MAPS[MAP].mood === 'day') dayLeaves(); base.build(b, L, rnd); L.posts = []; L.gates = []; if (MAP === 'crossroads') L.targets = []; },      // the hamlet's guns and nests stay as cover; no soldiers, and no tanks at the crossroads
+      build: (b, L, rnd) => { if (MAPS[MAP].mood === 'day') { dayLeaves(); dayGround(); } base.build(b, L, rnd); L.posts = []; L.gates = []; if (MAP === 'crossroads') L.targets = []; },      // the hamlet's guns and nests stay as cover; no soldiers, and no tanks at the crossroads
       objective: () => ({ title: round && round.md ? 'Strongpoints' : 'Team Deathmatch' }), marks: () => [], update: null, onBegin: null, onBlow: null, intro: null });
     return def;
   };
@@ -541,6 +560,7 @@
   MP.leaveMatch = () => { if (MP.hold) MP.hold.hide(); if (MP.bots) MP.bots.clear(); stopPrac(); clearPups(); $('intro').classList.remove('on'); MP.menu = false; respawnT = 0; protectT = 0; MO.player.god = false; $('mp-dead').classList.remove('on'); $('mp-board').classList.remove('on'); if (Net.refs) { MP.state = 'lobby'; Net.upd({ rid: '', s: null, e: null }); Net.evs = []; } else MP.state = 'join'; };
 
   MP.update = (dt) => {
+    if (!steel && MAPS[MAP].mood === 'day') dayGun();
     const P = MO.player, W = MO.weapon, now = performance.now(), rdt = clockT ? Math.min(1, (now - clockT) / 1000) : dt; clockT = now;
     if (MP.state !== 'match') { if (MP.state === 'lobby' && now - (MP.drawn || 0) > 1000) { lobby(); tailor(); } return; }
     // the others: each one in the match has a soldier here once the room has said where he is; yours are posed here, theirs by enemy.js

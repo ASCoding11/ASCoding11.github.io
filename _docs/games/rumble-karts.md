@@ -116,3 +116,5 @@ name Gun Game stay as they are.
 **Leave on a touch screen (December 2026):** in a match the first tap turns Leave red and says "Tap again" for 3 seconds; only a second
 tap leaves. It leaves at once when a round's results are on screen, and always on a computer (Esc too). Sideways, the big message
 (`#banner`) is at most the screen's width less 370 px, so it stays between the stick and Leave.
+`cleanRound` checks the shared round record (whole id, real times, no end later than a round from now) and `hn` holds what
+a hit event may do; `bumpRound` starts the next round when the stored end is impossible.

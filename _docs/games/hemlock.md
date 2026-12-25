@@ -138,6 +138,10 @@ other goes to the lobby, a second and a half after they first hear of each other
 change never gives way. Someone who fell and went back to the lobby is no longer in the match (`inMatch`) and is never
 made its host; `phone-check.js freeze`.
 
+**One Join at a time (December 2026).** `Net.join` queues: only the newest request goes through, and it waits until the one
+before it has let go of the line. Join twice joins once, a corrected code wins over the mistyped one, and starting a match
+alone drops a Join still on its way (`Net.unjoin`), which used to end that match when it got there.
+
 **Small print the player sees:** at most two messages at a time (`UI.msg`), beside the character rather than over
 them; what is said about the player themselves says "You" (`YOU` in `js/match.js`, in both languages: a new way to
 die needs a line in `HOW` and one in `YOU`); a button that can do nothing says why; the Eat key trusts what the

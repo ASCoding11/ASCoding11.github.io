@@ -205,7 +205,7 @@ Knur and Spell
 Trap Ball
 Town Ball
 Vintage Base Ball
-Brannbal
+Brännboll
 Baseball5
 Fastpitch Softball
 Slowpitch Softball
@@ -230,9 +230,7 @@ Cuju
 Kemari
 Marn Grook
 International Rules Football
-Irish Road Bowling
 Jeu de Paume
-Court Tennis
 Lawn Tennis
 Hardball Squash
 Eton Fives
@@ -247,7 +245,6 @@ Snow Polo
 Yak Polo
 Segway Polo
 Camel Polo
-Cycle Polo
 Hardcourt Bike Polo
 Grass Volleyball
 Park Volleyball
@@ -460,7 +457,6 @@ Tamboreu
 five a side football
 squash 57
 tenpin bowling
-kegeln
 Women's football
 Robot soccer
 Powerchair hockey
@@ -534,9 +530,7 @@ Boule bretonne
 Krulbol
 Cnapan
 hardcourt tennis
-rackets sport
-jai alai cesta punta
-softball slowpitch
+jai alai
 womens cricket
 artistic billiards
 straight pool
@@ -547,8 +541,6 @@ footbag net
 freestyle footbag
 dek hockey
 rinkball
-bandy rink
-candlestick bowling
 flyball
 unicycle hockey
 basket ball
@@ -569,3 +561,10 @@ aussie rules
 unihockey
 bocce ball
 roundnet
+gaelic
+hurley
+sepak
+corfball
+crocket
+padel tennis
+paddle

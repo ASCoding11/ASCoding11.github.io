@@ -11,7 +11,7 @@
  * Actor (1 unit = 1 m, feet at the origin, facing +Z, +X is the character's left):
  *   a.root  a.drive({speed, dir, strafe, ready, stealth, sprint, turnRate, accel})  a.setIdle(name|null, fade)
  *   a.setUpper('holdRifle'|'sprintRifle'|'aimIdle'|null)  a.playUpper('fire')  a.playFull(clip, {speed, fade, hold, loop})
- *   a.move(name, {speed, side, w})  a.setAim(pitch, yaw)  a.hold(weapon|null)  a.flinch(dx, dz, k)  a.die({...})
+ *   a.move(name, {speed, side, w})  a.setAim(pitch, yaw)  a.hold(weapon|null)  a.flinch(dx, dz, k) (the way he is pushed)  a.die({...})
  *   a.layer(name) -> { w, to, rate, pose, mask }          a.tilt (Quaternion about the hips)   a.after(dt) last words
  *   a.handAt = { l: {p, w, pole, q}, r: {...} }           world points the hands reach for
  *   a.update(dt)
@@ -20,7 +20,7 @@
   'use strict';
   var T = THREE, M = SR.M, A = SR.Anim, D = Math.PI / 180;
   var C = SR.Chars = { info: { loaded: false, errors: [], bytes: 0 }, lod: [12, 30], live: [] }; SR.on('levelClear', function () { C.live.length = 0; });   // live: everybody there is
-  var ASSETS = 'assets/people/', VERSION = SR.ASSET_V, ANIM_VERSION = '2';
+  var ASSETS = 'assets/people/', VERSION = SR.ASSET_V, ANIM_VERSION = '3';
   var TEMPLATES = {};
 
   // ------------------------------------------------------------------ who is who (made by tools/people, one file each)
@@ -276,6 +276,13 @@
     { F: ['crouchF', 'crouchRun'], B: ['crouchB'], L: ['crouchL'], R: ['crouchR'] }
   ];
   var GAIT_F = { F: ['walkF', 'runF', 'sprint'], B: GAIT[0].B, L: GAIT[0].L, R: GAIT[0].R };
+  // Some have a way of walking of their own (tools/moves: MotionKit's captures on this skeleton): at ease, then with a weapon up. The big
+  // ones roll from foot to foot and run low and wide; Vane walks as if the quay were hers; and every second Wrecker of a kind strolls and
+  // runs upright where the others march and lean, so five of them coming together are five people and not one man five times.
+  var WAYS = {
+    heavy: [['walkHeavy', 'runHeavy'], ['aimF', 'runHeavy']], easy: [['walkCool', 'aimRun', 'runUp', 'sprint'], ['aimF', 'aimRun', 'runUp', 'sprint']], sure: [['walkSure', 'runF', 'sprint']]
+  }, WAY = { stoker: ['heavy'], foreman: ['easy'], hand: [null, 'easy'], lampman: ['easy', null], vane: ['sure'] }, turnOf = {};
+  function gaitOf(way, fem) { var w = WAYS[way], g = fem ? [GAIT_F, GAIT[1], GAIT[2]] : GAIT; return w ? g.map(function (s, i) { return w[i] ? { F: w[i], B: s.B, L: s.L, R: s.R } : s; }) : g; }
   // how much faster than captured the feet may go before the steps get longer instead: forward, back and to the sides;
   // and the speed (m/s on the agent) past which sidesteps cannot keep up, standing and crouched
   var RATE = { F: 1.3, B: 1.6, L: 1.5, R: 1.5 }, LAT = [2.6, 2.3];
@@ -295,9 +302,11 @@
     }
     out.push(A.clips[names[0]], 1);
   }
-  // how people stand about: the agent and the guards square and still, guests one of these each; and what each may do
+  // how people stand about: most square and still, the men of STANDS one of these each, in turn (not the lampmen: the lamp goes where the head goes,
+  // and in the mine that beam is how anybody can tell what they see); and what each may do
   // now and then while standing with nothing else to do (one-shots that start and end in the plain idle)
   var IDLES = { m: ['idle', 'wait', 'scuff'], f: ['idleF', 'waitF', 'idleF'] };
+  var STANDS = { hand: 1, foreman: 1, stoker: 1 };
   var HABITS = { player: ['brush1', 'neck', 'brush2', 'look'], guard: ['look'] };
   // what someone talking, listening or on the phone does (setIdle('chat'))
   var CHAT = { m: ['talk', 'talk2', 'listen', 'phone', 'text'], f: ['talkF', 'talkF2', 'textF'] };
@@ -369,8 +378,8 @@
     hit: function () { return Math.random() < 0.5 ? 'hitChest' : 'hitHead'; }
   };
   // upper: the upper-body layers (aiming, strikes) still play over it; keep: the hands stay on the gun; wMax: how much
-  // of it shows; seat: hips at the height a car seat puts them
-  var FULL_META = { sitIdle: { upper: true, keep: true, seat: true }, hit: { keep: true, wMax: 0.8 } };
+  // of it shows; seat: hips at the height a car seat puts them; over: laid over whatever he is doing (A.over; both jolts begin at the blow and end standing), so that he does not drop his guard
+  var FULL_META = { sitIdle: { upper: true, keep: true, seat: true }, hit: { keep: true, wMax: 1.5, over: true }, stagger: { keep: true }, stumble: { keep: true } };
 
   // Copying a body takes two or three milliseconds, and the Wreckers come five at a time. So a few wait ready (never drawn, never moved), and
   // whenever one is taken another is made some frames later. C.spares({ hand: 5 }) says how many; the kinds a level has nobody of are forgotten
@@ -403,8 +412,8 @@
     this._seatH = 0.63 * this.hs * 1.04 / this.sc;
     this.st = { speed: 0, dir: 0, strafe: 0, stealth: 0, sprint: 0, turnRate: 0, accel: 0 };
     var sex = this.sex = def.fem ? 'f' : 'm';
-    this._gait = def.fem ? [GAIT_F, GAIT[1], GAIT[2]] : GAIT;
-    this.phase = Math.random(); this._idleN = def.fem ? 'idleF' : 'idle'; this._idleT = Math.random() * 15; this._still = 0; this._habitN = 0;
+    var ways = WAY[name], nth = turnOf[name] = (turnOf[name] || 0) + 1; this.walkAs(ways ? ways[nth % ways.length] : null);
+    this.phase = Math.random(); this._idleN = def.fem ? 'idleF' : STANDS[name] ? IDLES.m[nth % 3] : 'idle'; this._idleT = Math.random() * 15; this._still = 0; this._habitN = 0;
     this._ov = null; this._ovs = []; this._setW = [1, 0, 0];
     this._cw = 0; this._sw = 0; this._rw = 0; this._spw = 0; this._mW = 0; this._sec = 'F'; this._secW = { F: 1, L: 0, R: 0, B: 0 }; this._warp = 0; this._k = 1; this._rate = 1; this._fast = false; this._gl = [];
     this._lean = 0; this._pitchLean = 0; this._breath = Math.random() * 6;
@@ -413,7 +422,7 @@
     this._upperName = null; this._upFade = 0.2;
     this._mode = { shoulder: 0, low: 0, port: 0, pAim: 0, pLow: 0, reload: 0, blind: 0, hand: 1 };
     this._we = { shoulder: 0, low: 0, port: 0, pAim: 0, pLow: 0, reload: 0, blind: 0, hand: 1, reach: 0, butt: 0 };
-    this._flinch = new T.Vector3(); this._fl = 0; this._kickT = 9; this._kickK = 1; this._kick = 0; this._bolt = -1; this._boltSp = 1;
+    this._jx = { x: 0, v: 0 }; this._jz = { x: 0, v: 0 }; this._nx = { x: 0, v: 0 }; this._nz = { x: 0, v: 0 }; this._fl = 0; this._kickT = 9; this._kickK = 1; this._kick = 0; this._bolt = -1; this._boltSp = 1;
     this.layers = {}; this._ll = []; this.tilt = new T.Quaternion(); this.tiltH = 0.95; this.shift = new T.Vector3(); this.handAt = null; this._rm = { l: {}, r: {} }; this.after = null;
     this.visibleFlag = true; this.rag = null;
     // which way the face looks in the head bone's own frame, from the rest pose (looking along the body's forward)
@@ -429,6 +438,8 @@
   }
   var AP = Actor.prototype;
   AP.bone = function (n) { return this.bones[n]; };
+  // whose legs these are: 'heavy', 'easy', 'sure', or null for everybody's
+  AP.walkAs = function (way) { this._gait = gaitOf(way, this.sex === 'f'); return this; };
   AP.drive = function (st) { for (var k in st) this.st[k] = st[k]; return this; };
 
   // what the hands do with the weapon (see the header); fade: seconds to change over
@@ -444,10 +455,10 @@
   AP.playFull = function (name, o) {
     o = o || {};
     var cn = FULL_ALIAS[name] ? FULL_ALIAS[name]() : name, c = A.clips[cn]; if (!c) return 0;
-    var fade = o.fade == null ? 0.15 : o.fade, sp = o.speed || 1, meta = FULL_META[name] || {}, wm = meta.wMax || 1;
+    var fade = o.fade == null ? 0.15 : o.fade, sp = o.speed || 1, meta = FULL_META[name] || {}, wm = (meta.wMax || 1) * (o.w || 1);
     this.fulls.forEach(function (f) { f.target = 0; f.rate = 1 / Math.max(0.01, fade); });
     this.fulls.push({ name: name, c: c, t: o.start || 0, speed: sp, w: fade === 0 ? wm : 0, target: wm, rate: wm / Math.max(0.01, fade), hold: !!o.hold, loop: !!o.loop,
-      outFade: o.outFade || 0.25, upper: !!meta.upper, keep: !!meta.keep, ph: meta.seat ? this._seatH : null });
+      outFade: o.outFade || 0.25, upper: !!meta.upper, keep: !!meta.keep, ph: meta.seat ? this._seatH : null, ref: meta.over ? c.calm || (c.calm = A.sample(c, c.dur, A.pose())) : null });
     this.fullName = name;
     return c.dur / sp;
   };
@@ -489,10 +500,16 @@
   AP.moveOf = function (name) { for (var i = 0; i < this.moves.length; i++) if (this.moves[i].name === name) return this.moves[i]; return null; };
   AP.setAim = function (p, y) { this.aimPT = p; this.aimYT = y; };
   AP.flinch = function (fx, fz, k) {
-    // hit FROM direction (world): bend away from it
+    // pushed along (fx, fz), in the world: the chest goes with it and swings back, and the head follows a moment later
     var yaw = this.root.rotation.y, c = Math.cos(yaw), s = Math.sin(yaw);
     var lx = fx * c - fz * s, lz = fx * s + fz * c;
-    this._flinch.set(lx, 0, lz).normalize().multiplyScalar(Math.min(1, k)); this._fl = 1; if (this.face) this.face.jolt(.5 + .5 * k);
+    var l = Math.hypot(lx, lz); if (l < 1e-4) return; l = Math.min(1.3, k) * 9.5 / l; this._jx.v = M.clamp(this._jx.v + lx * l, -12, 12); this._jz.v = M.clamp(this._jz.v + lz * l, -12, 12); this._fl = 1; if (this.face) this.face.jolt(.5 + .5 * k);
+  };
+  // struck by something travelling along (dx, dz), in the world. big: enough to take him off his balance, though not off his feet: he goes
+  // back on his heels, or on down the way he was facing if it came from behind. Anything less is a jolt on top of whatever he is doing
+  AP.struck = function (dx, dz, k, big) {
+    var yaw = this.root.rotation.y, f = (dx * Math.sin(yaw) + dz * Math.cos(yaw)) / (Math.hypot(dx, dz) || 1); this.flinch(dx, dz, big && Math.abs(f) > 0.4 ? k * 0.5 : k);
+    if (big && f < -0.4) this.playFull('stagger', { fade: 0.06, speed: 1.2, outFade: 0.22 }); else if (big && f > 0.4) this.playFull('stumble', { fade: 0.06, speed: 1.9, outFade: 0.2 }); else if (f < 0.4) this.playFull('hit', { fade: 0.05, speed: 1.2, outFade: 0.12, w: f < -0.4 ? 1 : 0.5 });
   };
   // whose eyes are meant: a man, the player (or their pos), a point, or a function giving one of these. false: nobody
   C.headOf = function (t, out) {
@@ -878,7 +895,7 @@
     for (i = 0; i < this.fulls.length; i++) {
       var f = this.fulls[i]; if (f.w < 0.001) continue;
       A.sample(f.c, f.t, T1); if (f.ph != null) T1.p[2] = f.ph;
-      A.mix(P, T1, f.w);
+      if (f.ref) A.over(P, T1, f.ref, f.w); else A.mix(P, T1, f.w);
     }
     // the poses of the air and the suits
     for (i = 0; i < this._ll.length; i++) {
@@ -945,6 +962,7 @@
   var _pv = new T.Vector3(), _hv = new T.Vector3(), _wv = new T.Vector3(), _pq = new T.Quaternion(), _rq = new T.Quaternion();
   var AXL = new T.Vector3(), AXF = new T.Vector3();
   var AY = [['spine_01', 0.18], ['spine_02', 0.22], ['spine_03', 0.3], ['neck_01', 0.12], ['Head', 0.18]];
+  var JOLT = [['spine_01', 0.4], ['spine_02', 0.35], ['spine_03', 0.25]];
   var APW = [['spine_01', 0.15], ['spine_02', 0.2], ['spine_03', 0.35], ['neck_01', 0.12], ['Head', 0.18]];
   AP._post = function (dt) {
     var b = this.bones; if (!b.spine_03 || !b.upperarm_r) return;
@@ -988,12 +1006,13 @@
       var br = Math.sin(this._breath * 1.6) * 0.012 * (1 - mW) * free * Math.max(aimNow, this._cw);   // (the standing idles breathe on their own)
       if (lod === 0 && Math.abs(br) > 1e-4) rotWorld(b.spine_03, _q.setFromAxisAngle(AXL, -br));
     }
-    // flinch
+    // a blow still going through him: the whole back takes it, and the head, which weighs what it does, comes after
     if (this._fl > 0) {
-      this._fl = Math.max(0, this._fl - dt * 5);
-      var kf = Math.sin(this._fl * Math.PI) * 0.35, fv = this._flinch;
-      rotWorld(b.spine_02, _q.setFromAxisAngle(AXL, -fv.z * kf)); rotWorld(b.spine_02, _q.setFromAxisAngle(AXF, fv.x * kf));
-      if (b.Head) rotWorld(b.Head, _q.setFromAxisAngle(AXL, -fv.z * kf * 0.8));
+      var jx = this._jx, jz = this._jz, nx = this._nx, nz = this._nz, jn = Math.max(1, Math.ceil(dt * 60)), jd = dt / jn;
+      if (dt > 0) for (i = 0; i < jn; i++) { M.spring(jx, 0, 14, 0.42, jd); M.spring(jz, 0, 14, 0.42, jd); M.spring(nx, jx.x, 15, 0.38, jd); M.spring(nz, jz.x, 15, 0.38, jd); }
+      if (Math.abs(jx.x) + Math.abs(jz.x) + Math.abs(nx.x) + Math.abs(nz.x) + (Math.abs(jx.v) + Math.abs(jz.v)) * 0.05 < 0.004) { this._fl = 0; jx.x = jx.v = jz.x = jz.v = nx.x = nx.v = nz.x = nz.v = 0; }
+      for (i = 0; i < JOLT.length; i++) { rotWorld(b[JOLT[i][0]], _q.setFromAxisAngle(AXL, jz.x * JOLT[i][1])); rotWorld(b[JOLT[i][0]], _q.setFromAxisAngle(AXF, -jx.x * JOLT[i][1])); }
+      if (b.Head && lod < 2) { var nf = M.clamp(nz.x - jz.x, -0.5, 0.5) * 0.6, ns = M.clamp(nx.x - jx.x, -0.5, 0.5) * 0.6; rotWorld(b.neck_01, _q.setFromAxisAngle(AXL, nf)); rotWorld(b.neck_01, _q.setFromAxisAngle(AXF, -ns)); rotWorld(b.Head, _q.setFromAxisAngle(AXL, nf)); rotWorld(b.Head, _q.setFromAxisAngle(AXF, -ns)); }
     }
     if (this.flex) this.flex(dt);   // (whoever owns this body turns some bones further: how the flyer's limbs swing on, bird.js)
     // aim offset over the spine, neck and head
@@ -1029,6 +1048,7 @@
     this._strikes(dt);
     if (lod < 2 || this.held && this._d < 45) this._hands(dt); else this._handsFar();   // (a gun is held as it should be as far as anybody is shot at from)
     if (this.handAt && lod < 2) this._reachOut(dt);
+    if (lod < 2 && this.moveOf('getUp')) this._palms();
     this._quickest(dt);
     if (lod === 0) this._fingers(dt);
     this._fit();
@@ -1047,10 +1067,11 @@
     var on = !(!SR.W || !b.foot_l || this.noFootIK || free < 0.3 || this.airborne || this.moveOf('climb') || this.moveOf('mantle')), kd = this._ikd;
     this._ikw = this._snap || this._ikw == null ? (on ? 1 : 0) : M.approach(this._ikw, on ? 1 : 0, 9, dt); var iw = M.smooth(this._ikw);
     if (!on) {
-      this._fd = null; this._lk = null; if (iw < 0.01 || !kd) { if (!this.tread || !b.foot_l) return; iw = 0; }
+      var lies = !this.tread && !!b.foot_l && !!this.moveOf('getUp');
+      this._fd = null; this._lk = null; if (iw < 0.01 || !kd) { if (!(this.tread || lies) || !b.foot_l) return; iw = 0; }
       for (i = 0; i < 2; i++) { s = FS[i]; b['foot_' + s].getWorldPosition(_ft[s]); b['foot_' + s].getWorldQuaternion(_fq[s]); if (iw) { _ft[s].addScaledVector(kd[s], iw); _fq[s].premultiply(_fdq.identity().slerp(kd['q' + s], iw)); } }
-      if (!iw) { if (this._above()) this._legsTo(); return; }
-      if (this.tread) this._above(); b.pelvis.getWorldPosition(_v).addScaledVector(kd.p, iw); b.pelvis.parent.worldToLocal(_v); b.pelvis.position.copy(_v); b.pelvis.updateMatrixWorld(true);
+      if (!iw) { if (this._above()) this._legsTo(lies ? 0 : null); return; }
+      if (this.tread || lies) this._above(); b.pelvis.getWorldPosition(_v).addScaledVector(kd.p, iw); b.pelvis.parent.worldToLocal(_v); b.pelvis.position.copy(_v); b.pelvis.updateMatrixWorld(true);
       this._legsTo(); return;
     }
     var mW = this._mW, snap = this._snap;
@@ -1128,6 +1149,7 @@
     // a landing dips
     for (i = 0; i < this.moves.length; i++) { var m = this.moves[i]; if (m.def.proc === 'land') { var lt = m.t / m.dur; drop -= 0.2 * m.w * (lt < 0.2 ? M.smooth(lt / 0.2) : 1 - M.smooth((lt - 0.2) / 0.8)) * (m.fadeOut ? 1 - m.fadeT / m.fadeOut : 1); } }
     if (this.sink) drop -= this.sink; if (this.sway) { hx += AXL.x * this.sway * free; hz += AXL.z * this.sway * free; }   // a weight coming down on a leg, and moving over it (kettle.js)
+    if (this._fl > 0) { var px = this._jx.x * 0.16 * free, pz = this._jz.x * 0.16 * free; hx += AXL.x * px + AXF.x * pz; hz += AXL.z * px + AXF.z * pz; }   // (knocked: the hips go with the chest, over feet that stay)
     drop *= free; drop = Math.max(-0.45, drop);
     if (iw < 0.999) { drop *= iw; hx *= iw; hz *= iw; for (i = 0; i < 2; i++) { s = FS[i]; _ft[s].lerpVectors(_f0[s], _ft[s], iw); _fdq.copy(_f0q[s]).slerp(_fq[s], iw); _fq[s].copy(_fdq); } changed = true; }
     if (!kd) kd = this._ikd = { l: new T.Vector3(), r: new T.Vector3(), p: new T.Vector3(), ql: new T.Quaternion(), qr: new T.Quaternion() };
@@ -1136,7 +1158,7 @@
     if (this._above()) changed = true;
     if (changed) this._legsTo();
   };
-  // no toe and no heel under the floor, whatever is being mixed (a.tread: also while the pose has the legs to itself, as in a hard landing); true if a foot had to come up
+  // no toe and no heel under the floor, whatever is being mixed (a.tread: also while the pose has the legs to itself, as in a hard landing, and getting up off the ground); true if a foot had to come up
   AP._above = function () {
     for (var b = this.bones, fd = this._fd, i = 0, up = false; i < 2; i++) {
       var s = FS[i], ft = b['foot_' + s], bl = b['ball_' + s]; if (!bl) return false;
@@ -1145,14 +1167,23 @@
     }
     return up;
   };
-  // both legs bent so that the feet are at _ft, turned as in _fq
-  AP._legsTo = function () {
+  // pushing himself up off the ground: no hand goes into it
+  AP._palms = function () {
+    for (var b = this.bones, y0 = this.root.position.y, hs = this.hs, i = 0; i < 2; i++) {
+      var s = FS[i], up = b['upperarm_' + s], lo = b['lowerarm_' + s], hd = b['hand_' + s], kn = b['middle_01_' + s]; if (!hd) return;
+      hd.getWorldPosition(_v2); var n = y0 + 0.045 * hs - _v2.y; if (kn) n = Math.max(n, y0 + 0.025 * hs - kn.getWorldPosition(_v).y); if (n < 0.002) continue;
+      _v2.y += n; hd.getWorldQuaternion(_fdq); lo.getWorldPosition(_fk); _v.subVectors(_fk, up.getWorldPosition(_v)).normalize(); _fk.addScaledVector(_v, 0.3); _fk.y = Math.max(_fk.y, y0 + 0.08); ikPole(up, lo, hd, _v2, _fk, 1); setWorldQ(hd, _fdq);
+    }
+  };
+  // both legs bent so that the feet are at _ft, turned as in _fq (fwd: how far the knees are turned to the front; none for somebody on the ground)
+  AP._legsTo = function (fwd) {
+    if (fwd == null) fwd = 0.35;
     for (var b = this.bones, i = 0, s; i < 2; i++) {
       s = FS[i]; var th = b['thigh_' + s], cf = b['calf_' + s], ft = b['foot_' + s];
       // the knee keeps the way it was bending (out to the side in a wide crouch), turned a little forward
       th.getWorldPosition(_v); ft.getWorldPosition(_v2); _v.add(_v2).multiplyScalar(0.5);
       cf.getWorldPosition(_fk); _v2.subVectors(_fk, _v); if (_v2.lengthSq() < 1e-6) _v2.set(0, 0, 0);
-      _v2.normalize().addScaledVector(AXF, 0.35).normalize(); _fk.addScaledVector(_v2, 0.5);
+      _v2.normalize().addScaledVector(AXF, fwd).normalize(); _fk.addScaledVector(_v2, 0.5);
       ikPole(th, cf, ft, _ft[s], _fk, 1);
       setWorldQ(ft, _fq[s]);
     }

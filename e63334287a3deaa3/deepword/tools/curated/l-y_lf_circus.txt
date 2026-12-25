@@ -35,6 +35,67 @@ Strongman
 Fire breather
 Seals
 --- 30
+Pie in the face
+Bearded lady
+Tickets
+Hot dogs
+Candy apples
+Bleachers
+Seats
+Ropes
+Ladder
+Net
+Trampoline
+Swings
+Hula hoops
+Human pyramid
+Fire
+Motorcycle
+Bicycle
+Globe of death
+Tiny car
+Rainbow wig
+Mime
+Gymnast
+Dancers
+Band
+Drum
+Camels
+Zebras
+Giraffe
+Dogs
+Kids
+Poop
+Rides
+Games
+Laughter
+Lights
+Balloon animals
+Face paint
+Ice cream
+Soda
+Candy
+Big cats
+Elephant ride
+Pony ride
+Funnel cake
+Nachos
+Snow cones
+Fireworks
+Birds
+Stuffed animals
+Prizes
+Spotlight
+Cages
+Ringling Bros. and Barnum & Bailey
+Cirque du soleil
+Circus performers
+Animal trainer
+Sparkly costumes
+Food
+contortionist
+sword swallower
+Center ring
 
 [lure]
 Whip
@@ -45,15 +106,12 @@ Dancing bear
 
 [gem]
 Calliope
-Contortionist
 Knife thrower
-Sword swallower
 Squirting flower
 Bed of nails
 
 [add]
 Trapeze artist
-Flying trapeze
 Catcher
 Aerialist
 Tightrope|high wire|tightwire
@@ -63,7 +121,7 @@ Safety net
 Unicyclist
 Stilt walker
 Clown shoes
-Clown horn|bicycle horn
+Clown horn|bicycle horn|horn|honking horn
 Rubber chicken
 Seltzer bottle
 Confetti
@@ -79,8 +137,6 @@ Fire eater
 Fire dancer
 Fire hoop
 Human cannonball
-Cannon blast
-Net catch
 Teeterboard
 Russian swing
 Russian bar
@@ -90,43 +146,36 @@ German wheel
 Rola bola
 Hand balancer
 Handstand canes
-Contortion
 Banquine
 Korean plank
 Trampoline wall
 Trick riders
 Bareback rider
-Equestrian act
+Equestrian act|horse show|horse act|horse tricks|horse riding
 Liberty horses
 White horses
-Ponies parade
-Performing dogs
-Dog act
+Performing dogs|dog act|dog show|dog tricks
 Cat act
-Tiger act
 Lion cage
 Big cats
-Elephant act
+Elephant act|elephant tricks|elephants doing tricks
 Elephant parade
 Elephant stand
 Bear on a bike
 Bears on unicycles
-Seal balancing a ball
+Seal balancing a ball|seal with a ball|seal with a ball on its nose
 Sea lions
-Horse show
 Camel ride
 Pony ride
 Elephant ride
 Petting zoo
 Menagerie
-Sideshow
-Freak show
+Sideshow|freak show|freakshow|side show
 Strongwoman
 Weightlifter
-Barbells
+Barbells|weights|dumbbell|dumbbells|barbell
 Iron jaw act
 Hair hanging
-Sword swallowing
 Knife throwing board
 Spinning wheel target
 Dart wheel
@@ -144,7 +193,6 @@ Illusionist
 Levitation
 Disappearing act
 Magic wand
-Top hat and tails
 Ringmaster's whip
 Ringmaster's coat|red coat
 Megaphone
@@ -162,36 +210,28 @@ Bandstand
 Circus music
 Entry of the Gladiators
 Big top
-Circus tent
-Tent poles
-Tent stakes
+Tent poles|poles|pole
+Tent stakes|stakes|tent pegs
 Guy ropes
-Striped tent
-Circus ring|ring
+Striped tent|stripes|red and white tent|red and white stripes|striped top
+Circus ring|ring|sawdust ring
 Three rings
-Sawdust ring
 Ring curb
 Backstage
 Dressing room
-Big top lights
 Spotlight operator
 Fog machine
 Strobe lights
-Disco ball
 Laser show
 Clown alley
-Clown college
-Hobo clown
+Hobo clown|tramp clown|tramp
 Whiteface clown
 Auguste clown
-Tramp clown
 Sad clown
-Scary clown
+Scary clown|creepy clowns|creepy clown|evil clown|killer clown
 Jester
 Harlequin
 Pierrot
-Rodeo clown
-Clown bike
 Tiny bicycle
 High wheel bike|penny-farthing
 Tandem bike
@@ -201,24 +241,20 @@ Daredevil jump
 Ramp
 Ring of fire
 Flaming hoop
-Hoop jump
-Jumping through hoops
-Pyramid
-Stunts
+Jumping through hoops|hoop jump
+Stunts|tricks|stunt|tricks and stunts
 Somersaults
-Backflips
+Backflips|flips|flip|back flip
 Cartwheels
 Tumbling mat
 Crash mat
-Springboard jump
 Pole climbing
 Rope climb
 Aerial straps
 Aerial rope|corde lisse
 Spanish web
-Lyra
 Aerial cube
-Trapeze bar
+Trapeze bar|trapeze swing
 Rigging
 Pulleys
 Swinging ladder
@@ -226,7 +262,7 @@ Spinning act
 Wheel of fortune
 Fortune teller tent
 Crystal ball
-Tarot cards
+Tarot cards|tarot
 Palm reader
 Carnival games
 Duck pond game
@@ -242,7 +278,6 @@ Popcorn machine
 Popcorn stand
 Peanut vendor
 Cotton candy machine
-Candy floss
 Kettle corn
 Churros
 Elephant ears
@@ -251,7 +286,7 @@ Fried Oreos
 Hamburgers
 French fries
 Sno-cone
-Slushie
+Slushie|slushy
 Ice cream cone
 Candy stand
 Lollipops
@@ -263,20 +298,17 @@ Coffee
 Concession stand
 Food truck
 Souvenir stand
-Souvenir program
 Toy sword
 Light-up sword
-Spinning light toy
 Clown nose souvenir
 Balloon animals
 Balloon artist
 Face painter
 Caricature artist
 Usher
-Security guard
-Ticket line
+Security guard|security
+Ticket line|line|lines|queue
 Long line
-Parking lot
 Crowd
 Audience
 Families
@@ -293,40 +325,36 @@ Volunteers from the audience
 Audience participation
 Intermission
 Finale
-Opening parade
-Grand parade
+Grand parade|opening parade
 Spec parade
 Circus wagon
-Circus parade
+Circus parade|parade
 Calliope wagon
 Bandwagon
 Cage wagon
 Animal trucks
-Big rigs
-Circus trucks
-Circus flyer
+Circus trucks|big rigs|truck|trucks|lorry
+Circus flyer|flyers
 Banner line
 Midway
 Fairground
 Carousel
 Ferris wheel
-Funhouse mirror
-House of mirrors
+Funhouse mirror|mirrors|mirror|funny mirror
+House of mirrors|mirror maze
 Hay bales
 Feed buckets
-Animal handlers
+Animal handlers|handler|handlers
 Zookeeper
-Veterinarian
+Veterinarian|vet|vets
 Grooms
 Roustabouts
 Riggers
 Stagehands
-Circus performers
-Circus family
-Circus kids
+Circus performers|performers|performer|entertainers
 Circus director
 Ringmaster's hat
-Tailcoat
+Tailcoat|top hat and tails
 Boots
 Sequins
 Rhinestones
@@ -338,11 +366,8 @@ Plumes
 Masks
 Makeup
 Greasepaint
-Tears painted on
-Star painted on
 Clown smile
-Oversized pants
-Baggy pants
+Baggy pants|oversized pants|big pants|clown pants
 Patched clothes
 Plaid jacket
 Giant bow tie
@@ -351,8 +376,6 @@ Squeaky horn
 Pratfalls
 Slapstick
 Banana peel
-Custard pie
-Bucket of water
 Ladder gag
 Exploding car
 Firecracker
@@ -361,22 +384,17 @@ Cannonball
 Explosion
 Ticket stub
 Wristband
-Reserved seats
-Ringside seats
-Box seats
+Ringside seats|reserved seats|front row seats
 Grandstand
 Arena
 Bow
 Curtain call
 Bouquet
-Monkey act
 Chimp on a bike
 Dancing horse
-Zebra act
-Kangaroo boxing
 Ostrich
 Emu
-Pig race
+Pig race|racing pigs|pig races
 Geese
 Cats
 Cockatoos
@@ -384,7 +402,6 @@ Macaws
 Pigeons
 Hippo
 Rhino
-Bear act
 Polar bears
 Snake handler
 Python
@@ -400,7 +417,6 @@ Liger
 Baby elephant
 Trunk
 Water squirting elephant
-Peanuts for elephants
 Mahout
 Elephant trainer
 Lion tamer's chair
@@ -409,26 +425,18 @@ Pedestals
 Tubs
 Balls
 Beach balls
-Big ball
 Rolling globe
-Balance ball
+Balance ball|big ball|giant ball
 Barrels
 Hats
 Hat juggling
-Plate spinning
 Ball spinning
-Bubbles show
 Bubble artist
 Puppet show
 Marionettes
 Shadow puppets
-Mime act
-Invisible wall
-Pantomime
-Comedian
-Comedy act
+Comedian|comedy act|comedy
 Ventriloquist dummy
-Tall stilts
 Giant puppet
 Circus dog
 Jack Russell terrier
@@ -440,63 +448,122 @@ Clown firefighters
 Burning house gag
 Clown cops
 Clown band
-Fake bucket
-Spinning bow tie
-Trick flower
 Joy buzzer
-Fake mustache
-Painted eyebrows
-Rubber gloves
-Ringling Bros. and Barnum & Bailey|ringling bros
-Big Apple Circus
-Circus Vargas
-Moscow State Circus
-Cirque du Soleil tent
-Zippos Circus
-Circus Oz
-Shrine Circus
-Kelly Miller Circus
-Carson & Barnes
-Cole Bros. Circus
-Garden Bros. Circus
+Ringling Bros. and Barnum & Bailey|ringling bros|ringling brothers|barnum and bailey|barnum|ringling|barnum bailey
 Circus peanuts
 Animal crackers
-Clown cupcakes
-Exit sign
-Fire extinguisher
 First aid station
-Restrooms
+Restrooms|bathroom|bathrooms|toilets
 Porta-potty
-Generator
-Power cables
 Floodlights
 Searchlight
 Camera flashes
 Video screen
 Jumbotron
-Fire breathing torch
 Torches
 Fire batons
 Fire fans
 Fire staff
 Flaming swords
-Glass walking
-Broken glass
-Nails
+Glass walking|broken glass|walking on glass
 Ladder of swords
 Human blockhead
 Snake charmer's flute
 Basket of snakes
 Rope trick
-Escape tank
-Water tank
+Water tank|escape tank
 Locked trunk
 Chains
 Padlocks
-Ropes and pulleys
-Trick bicycles
-Bicycle act
-Teeter-totter
-Mini cars
-Motorcycle globe
 Wall of death
+Trapeze|flying trapeze|trapeze artists
+Contortionist|contortion|contortionists
+Sword swallower|sword swallowing|sword eater
+Tigers|tiger act
+Bears|bear act
+Zebras|zebra act
+Monkeys|monkey act
+Lights|big top lights
+Pie in the face|custard pie|pies|pie|cream pie
+Water bucket|bucket of water|bucket|buckets
+Stilts|tall stilts|man on stilts|people on stilts|person on stilts|stilt walkers|stilt man
+Bubbles|bubbles show|bubble show
+Mime|mime act|pantomime|mimes
+Squirting flower|trick flower|water flower|flower that squirts water|squirt flower
+Flaming torches|fire breathing torch|fire torch
+Bicycle|bicycle act|trick bicycles|clown bike|tricycle act
+Seesaw|teeter totter
+Tiny car|mini cars|small car|mini car|little car
+Globe of death|motorcycle globe|motorcycles in a cage|motorcycle in a cage|cage of death|metal ball with motorcycles
+Aerial hoop|lyra
+Springboard|springboard jump
+Human pyramid|pyramid
+Music|dance music
+Cirque du soleil|cirque du soleil tent|cirque du soleil performers|cirque de soleil|cirque
+Giant|tall man|tall person
+Cotton candy|candy floss|candyfloss|fairy floss
+Light-up toys|light up wands|spinning light toy|toys|toy
+Program|souvenir program|programme
+Ringmaster|ringleader|ring leader|mc|emcee|host|master of ceremonies
+Juggler|juggling|people juggling
+Cannon|man shot out of a cannon|human canon ball|canon|cannon man
+Red nose|clown nose|clown noses
+Magician|magic|magic tricks|magic show
+Bleachers|stands|bleacher seats
+Cages|animal cages|animal cage
+Animal trainer|trainer|trainers|animal tamer
+Glow sticks|light sticks
+Trailers|caravan|caravans
+Spinning plates|plates
+Whip|bullwhip|bull whip
+Candy apples|toffee apple|toffee apples|candied apples
+Soda|pop|fizzy drinks|coke
+Crying kid|crying baby
+Laughter|laughing|laughs
+Fire|flames|flame
+Curtain|red curtain
+Ticket booth|box office|ticket office|ticket stand
+Trash|garbage|litter
+Strongman|muscle man|strongest man|strong men|weight lifter
+Tightrope walker|wire|wires|tight rope walker|person walking on a rope|tight rope
+Trampoline|trampolines
+Lion tamer|lion tamer with a whip|tamer
+Acrobats|acrobatics|acrobat show
+Clowns|clown show|clowning
+Peanuts|bag of peanuts|roasted peanuts
+Popcorn|bag of popcorn
+Tent|circus tents|big tents
+Fire breather|fire breathing|fire breathers|fire eating|fire act
+Tricycle|tiny tricycle
+Swords|sword|knives|knife
+Whistle|ringmasters whistle
+Ballerina|ballet dancer
+Peanut shells|peanut shell
+T-shirts|t shirts|tshirt
+Kangaroo|kangaroos|boxing kangaroo|kangaroo boxing
+Bozo the Clown|bozo
+Elephant on a ball|elephant standing on a ball|elephant balancing on a ball
+Protesters|protestors|animal rights protesters|peta
+Food|snacks|junk food
+Cracker Jack|cracker jacks
+Photographer
+Speakers|speaker|loudspeaker
+Donkey|donkeys
+Mustache|moustache|fake mustache|curly mustache|handlebar mustache
+Caramel corn|caramel popcorn
+Apes|ape
+Tent|circus tent|big circus tent
+Plate spinner|plate spinning
+
+[drop]
+pies
+motorcycles in a cage
+mirror maze
+dance music
+cirque du soleil performers
+tall man
+small person
+light up wands
+parade
+ringling brothers
+barnum and bailey

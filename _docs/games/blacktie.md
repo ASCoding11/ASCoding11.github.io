@@ -148,7 +148,8 @@ they work on the move; the kick and the swing take the whole body. Motion captur
 one-handed weapon is steered at the wrist from wind-up through contact to follow-through (`WD`, `_wristAim`). The
 gun whip (yours and the guards') is a wound-up swing from the hip across the head (`slash`), and with a long gun in
 the hands a butt strike (`gunButt`), played at the speed that lands it when the blow lands. The stomp has no clip:
-the heel is driven down onto the body lying there by leg IK with the hips going over it. A move with `wind` is drawn
+the heel is driven down onto the body lying there by leg IK with the hips going over it, the arms coming up with the
+knee and thrown down with the heel (they only play bare-handed). A move with `wind` is drawn
 back first (`COCK`, `_coil`: the fist behind the jaw or by the hip, that shoulder turned away, the hips down), so a
 guard's blow can be read from behind your own shoulder. The takedown is a clip for two (`tools/anims/pair.py`): the
 attacker's place behind the other man at each moment is in the clip (`path`), and `stepTakedown` in `player.js` puts

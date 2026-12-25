@@ -79,6 +79,7 @@ people" until it opens, except its notes file and README line.
 - [ ] When it opens to everyone: a card in `e63334287a3deaa3/index.html`, `<meta name="robots" content="index,follow">`, a canonical link to its ascoding11.com address and an entry in `sitemap.xml` (secret, preview and archived games stay `noindex` and out of the sitemap; see Games in `CLAUDE.md`).
 - [ ] Add its name (lower case, dashes) and its folder to the `GO` list at the top of `404.html`, so its own address, ascoding11.com/<name>, opens it: the address bar shows it while the game is open (see `_docs/site/typed-game-addresses.md`). Check with `node .claude/scripts/address_check.mjs`.
 - [ ] Load the shop inside the game: `<script src="/e63334287a3deaa3/gameshop.js" data-game="<folder>" defer></script>` (see `_docs/site/gameshop.md` for where its button goes). Looks are only ever won by chance, in drops, never picked and bought; a game that draws its own looks asks `GameShop` which ones the player has. `shop/tests/gameshop.test.mjs` fails for a game with a card and no tag.
+- [ ] Add its folder to `OWN` in `e63334287a3deaa3/keepsave.js`, with how its storage keys start, so an old tab never saves over a newer one (see `_docs/site/keepsave.md`).
 - [ ] If the game shows ads, follow the existing `AD_SLOT` pattern and leave `AD_SLOT` empty; Arjun fills it in, and load `/adrefresh.js` in the `<head>`. Mark in-game touch buttons that aren't inside `#touch` with `data-no-ad-refresh`, so tapping them during play never reloads an ad.
 
 ### Telling people

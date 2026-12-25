@@ -35,10 +35,97 @@ lemonade
 smoothie
 refresher
 --- 30
+decaf
+milk
+pumpkin spice latte
+peppermint mocha
+white chocolate mocha
+vanilla latte
+caramel latte
+iced matcha
+iced chai
+drip coffee
+green tea
+black tea
+herbal tea
+iced tea
+frappe
+juice
+soda
+banana bread
+lemon loaf
+coffee cake
+cinnamon roll
+danish
+avocado toast
+egg bites
+oatmeal
+yogurt parfait
+sandwich
+wrap
+salad
+soup
+toast
+cheesecake
+cake
+oat milk
+almond milk
+whipped cream
+coffee beans
+mug
+gift card
+bubble tea
+chocolate milk
+milkshake
+chocolate croissant
+pie
+cupcakes
+bread
+macarons
+caramel frappe
+mocha frappe
+mocha frappuccino
+caramel frappuccino
+vanilla bean frappuccino
+strawberry frappuccino
+iced americano
+iced mocha
+iced caramel macchiato
+pour over
+french press
+espresso shot
+earl grey
+peppermint tea
+fruit cup
+banana
+chips
+granola bar
+breakfast burrito
+hash brown
+grilled cheese
+dark roast
+caramel syrup
+vanilla syrup
+creamer
+sugar
+hot water
+shaken espresso
+strawberry acai refresher
+dragon drink
+chocolate chip cookies
+sugar cookies
+english muffin
+bacon
+hazelnut latte
+dirty chai
+apple juice
+protein shake
+steamer
+quiche
+flat white
 
 [gem]
 cortado
-flat white
 affogato
 biscotti
 london fog
@@ -49,7 +136,7 @@ Cinnamon dolce latte
 Toffee nut latte
 Hazelnut latte
 Honey oat latte
-Shaken espresso|iced shaken espresso|brown sugar oatmilk shaken espresso
+Shaken espresso|iced shaken espresso|brown sugar oatmilk shaken espresso|brown sugar shaken espresso|brown sugar oat milk shaken espresso|iced brown sugar shaken espresso
 Cold foam
 Vanilla sweet cream cold brew|sweet cream cold brew
 Salted caramel cold brew
@@ -64,14 +151,13 @@ Strawberry frappuccino|strawberry creme frappuccino
 Vanilla bean frappuccino
 Dragon drink
 Mango dragonfruit refresher
-Strawberry acai refresher
+Strawberry acai refresher|strawberry acai
 Paradise drink
 Passion tango tea|iced passion tango tea
 Arnold Palmer
 Chai latte|chai tea latte
 Golden milk|turmeric latte
 Rose latte
-Honey lavender latte
 Maple latte
 Pistachio latte
 Chestnut praline latte
@@ -105,7 +191,7 @@ Einspanner
 Wiener melange
 House blend|coffee of the day
 Dark roast
-Blonde roast
+Blonde roast|light roast
 Medium roast
 Single origin
 Coffee flight
@@ -117,16 +203,16 @@ Rooibos
 Hibiscus tea
 Lemon ginger tea
 Sencha
-Genmaicha
+Genmaicha|brown rice green tea|hyeonmi nokcha
 Hojicha latte
 Yerba mate
-Medicine ball|honey citrus mint tea
+Medicine ball|honey citrus mint tea|medicine ball tea
 Apple juice
-Milkshake
+Milkshake|shake
 Frozen lemonade
 Sparkling lemonade
 Protein shake
-Energy drink
+Energy drink|red bull
 Coconut water
 Babyccino
 White hot chocolate
@@ -136,8 +222,8 @@ Peppermint hot chocolate
 Horchata latte
 Horchata
 Agua fresca
-Vanilla syrup
-Caramel syrup
+Vanilla syrup|vanilla|syrup|flavored syrup|flavor shot
+Caramel syrup|caramel|pump of caramel
 Hazelnut syrup
 Sugar-free vanilla|sugar free vanilla
 Caramel drizzle
@@ -145,7 +231,7 @@ Cinnamon powder
 Honey
 Soy milk
 Coconut milk
-Half and half
+Half and half|half n half
 Heavy cream
 Skim milk|nonfat milk
 Whole milk
@@ -162,7 +248,6 @@ BLT
 Tuna melt
 Croque monsieur
 Croque madame
-Cream cheese bagel|bagel with cream cheese
 Cinnamon raisin bagel
 Corn muffin
 Morning glory muffin
@@ -187,20 +272,20 @@ Pancakes
 French toast
 Crepe
 Acai bowl
-Fruit cup|fruit salad
+Fruit cup|fruit salad|fruit|cup of fruit
 Banana
 Apple
 Protein box
 Cheese plate
-Chips
+Chips|bag of chips
 Popcorn
 Trail mix
-Granola bar
+Granola bar|kind bar
 Protein bar
 Energy balls
 Rice Krispie treat
 Lemon bar
-Millionaire shortbread|caramel slice
+Millionaire shortbread|caramel slice|millionaires shortbread
 Nanaimo bar
 Florentine
 Alfajores
@@ -220,31 +305,24 @@ Welsh cakes
 Eccles cake
 Chelsea bun
 Hot cross bun
-Travel mug
-Reusable cup
+Reusable cup|travel mug
 Bag of coffee
 Cookie butter latte
-Oatmilk latte
-Iced oatmilk latte
-Iced white mocha
+Oatmilk latte|iced oatmilk latte|oat milk latte|oat latte
 Iced vanilla latte
-Iced chai latte
 Dirty matcha
 Strawberry matcha
-Iced tea lemonade
+Iced tea lemonade|lemonade and iced tea|lemonade iced tea
 Green tea lemonade
 Peach tea
 Raspberry tea
-Mint tea
-Fresh mint tea
+Mint tea|maghrebi mint tea|atay|algerian mint tea|moroccan mint tea|touareg tea|fresh mint tea
 Jasmine green tea
 Lemon water
 Hot water
-Cup of ice
+Cup of ice|ice|ice water
 Sparkling espresso
-Affogato float
-Coffee float
-Coffee milkshake
+Coffee milkshake|coffee float
 Espresso brownie
 Coffee ice cream
 Gelato
@@ -271,7 +349,192 @@ Gluten-free muffin|gluten free muffin
 Keto bar
 Chia pudding
 Overnight oats
+Caramel frappe|carmel frappe|caramel frappé
+Mocha frappe|mocha frappé
+Soy latte|soy milk latte
+Almond milk latte|almond latte
+Coconut latte|coconut milk latte
+Honey latte|honey cinnamon latte
+Cinnamon latte|cinnamon roll latte
+Creamer|cream|coffee creamer
+Sugar|sugar packets|sugar packet
+Ice cream|scoop of ice cream
+Marocchino|caffe marocchino
+Beignet|beignets
+Malasada|malasadas
+Toastie|cheese toastie|ham and cheese toastie
+Flapjack|flapjacks
+Victoria sponge|victoria sponge cake
+Black eye|shot in the dark
+Double double
+Timbits
+Ham and cheese sandwich|ham sandwich|ham and cheese
+Bacon sandwich|bacon roll|bacon butty
+Croissant sandwich|egg and cheese croissant|breakfast croissant
+Chocolate covered espresso beans|espresso beans
+Chocolate bar|chocolate|candy bar
+String cheese|cheese stick
+Black sesame latte
+Blueberry matcha|blueberry matcha latte
+Banana bread latte
+S'mores latte|smores latte
+Tiramisu latte
+Coconut matcha|coconut cloud matcha
+Iced espresso
+Iced cortado
+Iced hot chocolate|frozen hot chocolate
+Berry refresher
+Peach refresher|peach green tea
+Blended coffee|coffee smoothie|ice blended
+Pumpkin loaf|pumpkin spice bread
+Pumpkin scone|pumpkin spice scone
+Vanilla bean scone|vanilla scone
+Cookies and cream frappuccino|oreo frappuccino|oreo frappe
+Matcha frappuccino|matcha frappe|green tea frappuccino
+Bacon gouda sandwich|bacon and gouda|bacon gouda egg sandwich
+Turkey bacon sandwich|turkey bacon egg white sandwich
+Orange cranberry muffin|cranberry muffin
+Banana muffin|banana nut muffin
+Double chocolate muffin|chocolate muffin
+Egg wrap|breakfast wrap
+earl grey|earl grey tea
+americano|caffe americano|cafe americano
+macchiato|caffe macchiato|carmel macchiato|macchiatos
+matcha|matcha tea
+chai|masala chai|karak|spiced tea|chai tea
+iced chai|iced chai latte
+bagel|cream cheese bagel
+espresso shot|doppio espresso|shot of espresso|double espresso|doppio|espresso double shot
+vietnamese iced coffee|vietnamese coffee
+frappuccino|bottled frappuccino
+frappe|frappe coffee|cafe frappe
+affogato|affogato float
+lavender latte|honey lavender latte
+iced coffee|bottled iced coffee
+white chocolate mocha|iced white mocha|white mocha|white chocolate latte
+coffee|cup of coffee|regular coffee|cofee|coffees|cup of joe
+hot coffee|coffee black|hot black coffee
+decaf|decaf coffee|decaffeinated coffee
+tea|hot tea|cup of tea
+water|bottled water|bottle of water|water bottle
+nitro cold brew|nitro|nitro coffee
+cold brew|cold brew coffee
+espresso|short black|expresso
+mocha|mocha latte|cafe mocha|caffe mocha|mochaccino|mocachino
+steamer|hot milk|warm milk
+soda|coke|pop|coca cola|sprite
+breakfast burrito|burrito
+coffee beans|beans|bag of beans
+refresher|starbucks refresher|refreshers
+cake|slice of cake|cake slice|piece of cake
+yogurt parfait|yogurt|yoghurt
+Cuban espresso|cuban coffee|cuban cafe
+cafe con leche|con leche
+cafe au lait|cafe misto|misto|caffe misto
+pastry|danish pastry
+breakfast sandwich|bacon egg cheese|egg and cheese sandwich|breakfast sandwhich
+grilled cheese|grilled cheese sandwich
+sandwich|sandwiches|deli sandwich
+donut|doughnut
 
 [drop]
 health effects of tea
 etymology of tea
+dalgona coffee|christian
+oatmeal|porage
+green tea|theae folium
+green tea|lek te
+green tea|liuk chha
+green tea|cameliae sinesis folium
+black tea|red tea
+kangra tea
+wuyi tea
+high mountain tea
+yingdehong tea
+jin jun mei tea
+canned tea
+rougui tea
+si da ming cong tea
+powdered tea
+ruanzhi tea
+shui jin gui tea
+jin xuan tea
+insect tea
+jin suo chi tea
+bai jiguan tea
+sikkim tea
+golden monkey tea
+soder tea
+jaekseol tea
+qilan tea
+jin fo tea
+tieluohan tea
+tubho tea
+fo shou tea
+huang mei gui tea
+bu zhi chun tea
+taking tea
+instant cappuccino
+instant tea
+instant iced coffee
+instant latte
+instant mocha
+pinhead gunpowder
+gunpowder tea
+gunpowder green tea
+hojicha powder drink
+terebinth coffee
+paraguayan tea
+mongolian tea
+compressed tea
+noon chai
+nepal tea
+dongfang meiren tea
+burmese milk tea
+caravan tea
+vietnamese lotus tea
+yazdi coffee
+dried lime tea
+ginseng coffee
+sagada coffee
+benguet coffee
+beaten coffee
+coffee jelly drink
+tung ting tea
+rize tea
+nilgiri tea
+butter tea
+barley coffee
+yunnan black tea
+egg muffin cups
+dutch fried egg sandwich
+pancake wrapped sausage
+sausage wrapped in a pancake
+bagel with whitefish
+drop scones
+oatmeal drink
+egg and potato burrito
+carne asada burrito
+turkish bagel
+bagel spread
+peameal bacon sandwich
+pita bread
+garlic bread
+breadsticks
+garlic knots
+ice cream cake
+milk coffee
+bottled tea
+earl grey tea
+caffe americano
+caffe macchiato
+matcha tea
+masala chai
+doppio espresso
+vietnamese coffee
+maghrebi mint tea
+bottled frappuccino
+frappe coffee
+brown rice green tea
+bottled iced coffee
+lemonade and iced tea

@@ -1093,7 +1093,7 @@ function showDailyResults(){
     catch(e){ $("shareMsg").textContent = share; }
   };
   $("toPractice").onclick = startPractice;
-  $("toMenu").onclick = () => show("landing");
+  $("toMenu").onclick = () => { practiceChips(); show("landing"); };
 }
 $("dailyGo").onclick = () => { const rec = dailyRec(todayStr()); if (rec && rec.results && rec.results.length >= 5){ solo = null; showDailyResults(); } else startDaily(); };
 $("practiceGo").onclick = startPractice;
@@ -1104,9 +1104,13 @@ $("soloNext").onclick = () => {
   else { solo.i++; nextPractice(); renderSolo(); }
   toProblem();
 };
-$("soloQuit").onclick = () => { if (soloPad) soloPad.destroy(); show("landing"); };
-tierChips($("practiceTiers"), practiceSel, sel => store.set("boxed.practiceTiers", JSON.stringify(sel)));
-topicChips($("practiceTopics"), practiceTop, sel => store.set("boxed.practiceTopics", JSON.stringify(sel)));
+$("soloQuit").onclick = () => { if (soloPad) soloPad.destroy(); practiceChips(); show("landing"); };
+// the menu's buttons for Practice; drawn again on the way back, because the same lists can be changed during Practice
+function practiceChips(){
+  tierChips($("practiceTiers"), practiceSel, sel => store.set("boxed.practiceTiers", JSON.stringify(sel)));
+  topicChips($("practiceTopics"), practiceTop, sel => store.set("boxed.practiceTopics", JSON.stringify(sel)));
+}
+practiceChips();
 
 /* =====================================================================
    LIVE GAME (Firebase). Uses the same Firestore rules as Hype Cycle
@@ -1174,6 +1178,20 @@ $("hostForm").addEventListener("submit", async e => {
   busy = false;
 });
 
+/* The game document is written by the host's browser: every number in it has to be a number before it's drawn. */
+const num0 = v => typeof v === "number" && isFinite(v) ? v : 0;
+const nums = o => Object.fromEntries(Object.entries(o && typeof o === "object" ? o : {}).map(([k, v]) => [k, num0(v)]));
+const own = (o, k) => Object.prototype.hasOwnProperty.call(o, String(k));
+function cleanState(s){
+  s.round = num0(s.round); s.total = num0(s.total);
+  const c = s.current;
+  if (c && !(own(CBYID, c.c) && own(TBYID, c.tier) && Number.isInteger(c.n) && typeof c.k === "string")) s.current = null;
+  const sc = s.scores && typeof s.scores === "object" ? s.scores : {}; s.scores = {};
+  for (const id in sc){ const x = sc[id] || {}; s.scores[id] = {pts: num0(x.pts), right: num0(x.right), firsts: num0(x.firsts), streak: num0(x.streak), name: typeof x.name === "string" ? x.name : ""}; }
+  const r = s.reveal;
+  if (r && typeof r === "object"){ r.gains = nums(r.gains); r.counts = nums(r.counts); r.of = num0(r.of); r.firstBonus = num0(r.firstBonus); if (r.fastest) r.fastest.ms = num0(r.fastest.ms); } else s.reveal = null;
+  return s;
+}
 function enterGame(c){
   unsubs.forEach(u => u()); unsubs = [];
   code = c; state = null; players = []; padKey = null; sheetKey = null;
@@ -1181,7 +1199,7 @@ function enterGame(c){
   show("game");
   unsubs.push(gameRef().onSnapshot(s => {
     if (!s.exists){ leave("This game was deleted."); return; }
-    state = s.data({serverTimestamps: "estimate"});
+    state = cleanState(s.data({serverTimestamps: "estimate"}));
     isHost = state.hostUid === uid;
     render();
   }, () => leave("Lost access to this game.")));
@@ -1234,7 +1252,7 @@ function grade(){
     const a = p.ans && p.ans[cur.k];
     let ok = false;
     if (a && a.v != null){
-      const ta = ms(a.t);
+      const ta = a.t && a.t.toMillis ? ms(a.t) : 0;   // only the server's own clock counts
       if (ta && ta <= cutoff){
         answered++;
         counts[a.v] = (counts[a.v] || 0) + 1;

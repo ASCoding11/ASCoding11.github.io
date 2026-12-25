@@ -35,6 +35,8 @@ Fast X
 The Italian Job
 The Fate of the Furious
 --- 30
+Seabiscuit
+Secretariat
 
 [gem]
 Grand Prix
@@ -48,7 +50,7 @@ Herbie Goes to Monte Carlo
 
 [add]
 Fast & Furious (2009)|Fast and Furious 2009|Fast and Furious 4
-F9|Fast 9|F9 The Fast Saga
+F9|Fast 9|F9 The Fast Saga|fast and furious 9
 The Fast and the Furious (1954)|Fast and the Furious 1954
 Super Speedway
 The Racers
@@ -58,7 +60,7 @@ Biker Boyz
 Turbo Charged Prelude
 Wangan Midnight
 Why We Ride
-Faster (MotoGP documentary)|Faster MotoGP
+Faster (MotoGP documentary)|Faster MotoGP|faster
 Road (Dunlop documentary)|Road 2014
 American Flyers
 The Program
@@ -116,3 +118,47 @@ Pegasus (2019)|Pegasus Fei Chi Ren Sheng
 Pegasus 2
 Manta, Manta|Manta Manta
 Running on Empty (1982)|Running on Empty
+Wreck-It Ralph|wreck it ralph|sugar rush
+It's a Mad, Mad, Mad, Mad World|its a mad mad mad mad world|mad mad mad mad world|mad mad world
+Overcomer
+Running (1979)|running
+Marathon (2005)|marathon
+Slaying the Badger
+Tour de Pharmacy
+Race the Sun
+The First Saturday in May|first saturday in may
+Bite the Bullet
+The Flying Scotsman|flying scotsman
+The Jericho Mile|jericho mile
+Wind|wind 1992
+Morning Light
+Maiden|maiden 2018
+The Mercy
+Deep Water (2006)|deep water
+Zatopek
+The Great Alaskan Race|great alaskan race
+The Dukes of Hazzard|dukes of hazzard
+Fast & Furious 6|fast 6|furious 6
+Fast Five|fast 5|fast and furious 5
+The Fate of the Furious|fast 8|f8|fast and furious 8|furious 8
+Furious 7|fast and furious 7
+Fast X|fast 10|fast and furious 10
+2 Fast 2 Furious|fast and furious 2|2 fast
+Tokyo Drift|fast and furious 3|fast and furious tokyo drift
+Cars|cars movie|lightning mcqueen|cars 1|pixar cars
+F1|formula 1|formula one
+Rush|rush 2013
+Star Wars: The Phantom Menace|star wars episode 1|star wars|pod racing
+McFarland, USA|mcfarland
+Seabiscuit|seabuiscuit|sea biscuit
+Closer to the Edge|tt closer to the edge
+Talladega Nights|ricky bobby|tallageda nights|taladega nights
+Gone in 60 Seconds|gone in 60
+
+[drop]
+ronin
+transporter
+getaway
+monster trucks
+overdrive
+bullitt

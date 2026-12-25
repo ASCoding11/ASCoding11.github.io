@@ -46,4 +46,3 @@ pushball
 pair skating
 
 [drop]
-pairs skating

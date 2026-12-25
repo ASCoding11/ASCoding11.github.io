@@ -38,7 +38,7 @@
 }
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;overflow:hidden;background:var(--night)}
-body{color:var(--bone);font-family:var(--body);font-size:16px;line-height:1.45;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+body{touch-action:none;color:var(--bone);font-family:var(--body);font-size:16px;line-height:1.45;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
 [hidden]{display:none!important}
 #gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:default;opacity:0;transition:opacity .7s}
 #gl.on{opacity:1}
@@ -88,7 +88,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--brass);outline-offs
 .cb:disabled{opacity:.35;cursor:default}
 .cb kbd{position:absolute;top:3px;right:4px;font-family:var(--body);font-size:11px;color:var(--ash);font-weight:400}
 .cb.on kbd,.cb.lit kbd{color:inherit;opacity:.7}
-body.touch .cb kbd{display:none}
+body.touch:not(.pad) .cb kbd{display:none}
+body.pad .cb kbd{font-size:14px;line-height:1;color:var(--bone)}
 #bCams{min-width:150px;height:56px;flex-direction:row;gap:10px;font-size:15px}
 #bCams.on{background:linear-gradient(#1f4a30,#0f2618);border-color:var(--phos);color:#dfffe9}
 .mid{align-self:flex-end}
@@ -109,7 +110,7 @@ body.touch .cb kbd{display:none}
 #camOff{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-size:22px;color:var(--phos);letter-spacing:2px}
 
 /* Screens */
-.scr{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:calc(56px + var(--sat)) 16px calc(16px + var(--sab));overflow:auto;background:radial-gradient(90% 80% at 50% 40%,rgba(13,8,9,.35),rgba(13,8,9,.92))}
+.scr{touch-action:pan-y;position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:calc(56px + var(--sat)) 16px calc(16px + var(--sab));overflow:auto;background:radial-gradient(90% 80% at 50% 40%,rgba(13,8,9,.35),rgba(13,8,9,.92))}
 .card{width:min(560px,100%);background:var(--plate);border:1px solid var(--edge);border-radius:2px;padding:22px 22px 20px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
 .card h2{font-family:var(--display);font-weight:400;font-size:30px;margin:0 0 6px;color:var(--brass);letter-spacing:1px}
 .card p{margin:0 0 12px;color:var(--bone);font-size:15px}
@@ -145,7 +146,7 @@ kbd.k{display:inline-block;min-width:28px;padding:2px 7px;border:1px solid var(-
 .toggles label{display:flex;gap:6px;align-items:center;cursor:pointer}
 
 /* Phones */
-body.touch .kbonly{display:none!important}
+body.touch:not(.pad) .kbonly,body.pad .keys{display:none!important}
 .touchonly{display:none!important}
 body.touch .touchonly{display:revert!important}
 @media (max-width:760px),(max-height:520px){
@@ -246,17 +247,17 @@ body.touch.cams #bCams{height:56px;min-width:150px}
 
 <div id="ctl" hidden>
   <div class="grp">
-    <button class="cb" id="bLL" type="button" aria-label="Left hall light (hold)"><kbd>A</kbd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Light</button>
-    <button class="cb" id="bDL" type="button" aria-label="Left shutter"><kbd>Q</kbd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18"/><path d="M4 8h16M4 12h16M4 16h16"/></svg>Shutter</button>
+    <button class="cb" id="bLL" type="button" aria-label="Left hall light (hold)"><kbd data-pad-name="lt">A</kbd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Light</button>
+    <button class="cb" id="bDL" type="button" aria-label="Left shutter"><kbd data-pad-name="lb">Q</kbd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18"/><path d="M4 8h16M4 12h16M4 16h16"/></svg>Shutter</button>
   </div>
   <div class="grp mid">
-    <button class="cb" id="bV" type="button" aria-label="Vent cover"><kbd>W</kbd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12"/><path d="M7 9v6M11 9v6M15 9v6M19 9v6" stroke-width="1.6"/></svg>Vent</button>
-    <button class="cb" id="bCrank" type="button" aria-label="Crank the generator (hold)"><kbd>C</kbd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="14" r="5"/><path d="M9 14l7-7h4"/><circle cx="20" cy="7" r="1.5" fill="currentColor"/></svg>Crank</button>
-    <button class="cb" id="bCams" type="button" aria-label="Cameras"><kbd>S</kbd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="12" rx="1"/><path d="M8 21h8M12 17v4"/><circle cx="12" cy="11" r="2.5"/></svg><span id="camsT">Cameras</span></button>
+    <button class="cb" id="bV" type="button" aria-label="Vent cover"><kbd data-pad-name="y">W</kbd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12"/><path d="M7 9v6M11 9v6M15 9v6M19 9v6" stroke-width="1.6"/></svg>Vent</button>
+    <button class="cb" id="bCrank" type="button" aria-label="Crank the generator (hold)"><kbd data-pad-name="x">C</kbd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="14" r="5"/><path d="M9 14l7-7h4"/><circle cx="20" cy="7" r="1.5" fill="currentColor"/></svg>Crank</button>
+    <button class="cb" id="bCams" type="button" aria-label="Cameras"><kbd data-pad-name="a">S</kbd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="12" rx="1"/><path d="M8 21h8M12 17v4"/><circle cx="12" cy="11" r="2.5"/></svg><span id="camsT">Cameras</span></button>
   </div>
   <div class="grp">
-    <button class="cb" id="bDR" type="button" aria-label="Right shutter"><kbd>E</kbd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18"/><path d="M4 8h16M4 12h16M4 16h16"/></svg>Shutter</button>
-    <button class="cb" id="bLR" type="button" aria-label="Right hall light (hold)"><kbd>D</kbd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Light</button>
+    <button class="cb" id="bDR" type="button" aria-label="Right shutter"><kbd data-pad-name="rb">E</kbd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18"/><path d="M4 8h16M4 12h16M4 16h16"/></svg>Shutter</button>
+    <button class="cb" id="bLR" type="button" aria-label="Right hall light (hold)"><kbd data-pad-name="rt">D</kbd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Light</button>
   </div>
 </div>
 
@@ -291,6 +292,7 @@ body.touch.cams #bCams{height:56px;min-width:150px}
   <div class="card">
     <h2>Paused</h2>
     <p class="sub">The clock has stopped. So have they.</p>
+    <div data-pad-list hidden></div>
     <button class="big" id="bResume" type="button">Back to the booth</button>
     <div class="row">
       <button class="sec" id="bRestart" type="button">Restart night</button>
@@ -316,6 +318,7 @@ body.touch.cams #bCams{height:56px;min-width:150px}
     <h2>How to play</h2>
     <p>Survive from 12 AM to 6 AM (about four and a half minutes). Four puppets roam the theatre. Each comes for you a different way. Everything you switch on drains the battery, so use only what you need.</p>
     <h3>The booth</h3>
+    <div data-pad-list hidden></div>
     <div class="keys kbonly">
       <span><kbd class="k">A</kbd> <kbd class="k">D</kbd></span><span>Hold to light the left or right doorway</span>
       <span><kbd class="k">Q</kbd> <kbd class="k">E</kbd></span><span>Drop or raise the left or right shutter</span>
@@ -348,6 +351,7 @@ body.touch.cams #bCams{height:56px;min-width:150px}
 
 <script src="/lib/three/r187/three.min.js"></script>
 <script src="../autores.js"></script>
+<script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
 <script src="surfaces.js"></script>
 <script src="kit.js"></script>
 <script src="art.js"></script>
@@ -447,7 +451,7 @@ var V3 = new THREE.Vector3();
 function setPose(P, name, tilt) {
   var j = P.j, k;
   ['sa', 'sb', 'ea', 'eb', 'hipa', 'hipb', 'kna', 'knb', 'spine', 'neck', 'head'].forEach(function (n) { j[n].rotation.set(0, 0, 0); });
-  tilt = tilt || 0;
+  tilt = tilt || 0; if (P.sw) P.sw.o.fill(0);
   switch (name) {
     case 'reach': j.sa.rotation.set(-1.35, 0, .12); j.sb.rotation.set(-1.25, 0, -.12); j.ea.rotation.x = -.2; j.eb.rotation.x = -.35; j.head.rotation.set(.1, 0, tilt); break;
     case 'lunge': j.sa.rotation.set(-1.6, 0, .6); j.sb.rotation.set(-1.6, 0, -.6); j.ea.rotation.x = -.5; j.eb.rotation.x = -.5; j.spine.rotation.x = .25; j.head.rotation.set(-.1, 0, .25); break;
@@ -466,6 +470,27 @@ function setPose(P, name, tilt) {
   k = Math.max(dA, dB); P.root.position.y = k - .92;
   P.pose = name; P.tilt = tilt;
 }
+/* Limbs on strings: when a puppet steps, turns, stops or lunges, its arms, legs and neck lag behind, swing and settle, each at
+   its own speed. That is worked out from how the puppet itself moves and added on top of its pose. A limb: its joint, how far
+   out to the side it hangs, how fast it swings (radians a second), how much of the pull it feels, and how far it may bend. */
+var LIMBS = [['sa', .2, 5, 1, -9, 9], ['sb', -.2, 5, 1, -9, 9], ['ea', .22, 7.5, 1.2, -9, .02], ['eb', -.22, 7.5, 1.2, -9, .02], ['hipa', .09, 5.5, .5, -9, 9], ['hipb', -.09, 5.5, .5, -9, 9], ['kna', .09, 8, .6, 0, 9], ['knb', -.09, 8, .6, 0, 9], ['neck', 0, 9, .5, -9, 9]];
+function lim(v, m) { return v < -m ? -m : v > m ? m : v; }
+function swing(P, dt) {
+  var g = P.g, w = P.sw, r = g.rotation.y, x = g.position.x, z = g.position.z, h = Math.max(.004, Math.min(dt, .05)), n = LIMBS.length, m = S.mode === 'scare' ? n - 1 : n, i, k;   // (in a jumpscare the neck stays stiff: the face comes first)
+  if (!w || w.at !== P.where) w = P.sw = { at: P.where, x: x, z: z, r: r, vx: 0, vz: 0, vr: 0, ax: 0, az: 0, ar: 0, a: new Float32Array(n * 2), v: new Float32Array(n * 2), o: new Float32Array(n * 2) };
+  var vx = (x - w.x) / h, vz = (z - w.z) / h, vr = lim((r - w.r) / h, 9), e = Math.min(1, h * 30); w.x = x; w.z = z; w.r = r;
+  w.ax += (lim((vx - w.vx) / h, 30) - w.ax) * e; w.az += (lim((vz - w.vz) / h, 30) - w.az) * e; w.ar += (lim((vr - w.vr) / h, 60) - w.ar) * e; w.vx = vx; w.vz = vz; w.vr = vr;
+  var sn = Math.sin(r), cs = Math.cos(r), fwd = w.ax * sn + w.az * cs, out = w.ax * cs - w.az * sn, steps = Math.ceil(h * 90), d = h / steps;
+  for (i = 0; i < m; i++) {
+    var L = LIMBS[i], j = P.j[L[0]].rotation, q = L[2], fx = (fwd - w.ar * L[1]) * L[3], fz = -(out - vr * vr * L[1]) * L[3], a = i * 2, b = a + 1;
+    for (k = 0; k < steps; k++) { w.v[a] += (fx - q * q * w.a[a] - .3 * q * w.v[a]) * d; w.a[a] = lim(w.a[a] + w.v[a] * d, .9); w.v[b] += (fz - q * q * w.a[b] - .3 * q * w.v[b]) * d; w.a[b] = lim(w.a[b] + w.v[b] * d, .7); }
+    var bx = j.x - w.o[a], ox = Math.max(L[4], Math.min(L[5], bx + w.a[a])) - bx; if ((L[4] > -9 && bx < L[4]) || (L[5] < 9 && bx > L[5])) ox = 0; j.x = bx + ox; j.z += w.a[b] - w.o[b]; w.o[a] = ox; w.o[b] = w.a[b];
+  }
+}
+// somebody up there pulls a string
+function pluck(P, i, x, z) { if (P.sw) { P.sw.v[i * 2] += x; P.sw.v[i * 2 + 1] += z; } }
+// a string pulled up quickly, held, and let go: 0 to 1 over one turn of u
+function pull(u, up, held, drop) { u -= Math.floor(u); return u < up ? ease(u / up) : u < held ? 1 : u < held + drop ? 1 - ease((u - held) / drop) : 0; }
 var ATT = ['head', 'ha', 'hb', 'kna', 'knb'];
 function stringsUpdate(P) {
   P.g.updateMatrixWorld(true);
@@ -610,7 +635,7 @@ function camOf(l) { var r = l.split(':')[0]; for (var i = 1; i < CAMS.length; i+
 function place(id) {
   var P = CAST[id], l = id === 'prom' ? loc(TH.prom) : loc(TH[id]), parts = l.split(':');
   if (P.g.parent) P.g.parent.remove(P.g);
-  P.where = null; P.act = ''; P.age = 0; P.lean = 0; P.eyeMat.emissiveIntensity = .25;
+  P.where = null; P.sw = null; P.act = ''; P.age = 0; P.lean = 0; P.eyeMat.emissiveIntensity = .25;
   if (S.out && id === 'vell') return;   // during the outage Vell is placed by the outage itself
   var r = ROOMS[parts[0]], slot = null, sc = null;
   if (r && r.slots[id === 'prom' ? parts[1] : (parts[1] === 'far' || parts[1] === 'near') ? parts[1] : id]) { slot = r.slots[id === 'prom' ? parts[1] : (parts[1] === 'far' || parts[1] === 'near') ? parts[1] : id]; sc = r.scene; }
@@ -634,23 +659,28 @@ function act(k, P, dt, now) {
   var u = P.lean, inn = ease(P.age / .9), t = now * .001 + P.phase;
   if (P.act === 'run') { P.eyeMat.emissiveIntensity = 1.2;   // the Prompter drags himself up the hall on his arms, and stops at a shutter
     var go = 1 - Math.max(0, th.run) / th.run0, c = P.age * 5.2, x = RUN0 + (4.25 - RUN0) * go; if (shut) x = Math.max(x, 4.5);
-    setPose(P, 'crouch', P.tilt); P.g.position.x = side * x; P.g.rotation.y = P.turn + Math.sin(c) * .12;
-    j.sa.rotation.x = -1.5 + Math.sin(c) * .75; j.sb.rotation.x = -1.5 - Math.sin(c) * .75; j.ea.rotation.x = -.25 - .3 * Math.max(0, Math.cos(c)); j.eb.rotation.x = -.25 - .3 * Math.max(0, -Math.cos(c));
+    // one arm reaches out fast while the other pulls, and each pull drags him on a little
+    var arm = function (sh, el, u) { u -= Math.floor(u); var f = u < .35 ? ease(u / .35) : 1 - (u - .35) / .65; sh.rotation.x = -.7 - 1.6 * f; el.rotation.x = -.15 - (u < .35 ? .95 * Math.sin(Math.PI * u / .35) : 0); };
+    setPose(P, 'crouch', P.tilt); P.g.position.x = side * (x + (go < 1 && !shut ? .11 * Math.sin(c * 2) : 0)); P.g.rotation.y = P.turn + Math.sin(c) * .14;
+    arm(j.sa, j.ea, c / Math.PI / 2); arm(j.sb, j.eb, c / Math.PI / 2 + .5);
     j.spine.rotation.x = .95; j.spine.rotation.z = Math.sin(c) * .1; j.head.rotation.x = -.8; if (j.jaw) j.jaw.rotation.x = .2 + .15 * Math.sin(c * 2); return;
   }
   if (k === 'gully') {   // up out of the duct, then his face in the opening
     setPose(P, 'peek', P.tilt); P.g.position.y = 1.42 - .4 * (1 - inn) + .02 * Math.sin(t * 2.2); P.g.position.z = -4.42 + .2 * u; P.eyeMat.emissiveIntensity = .25 + 2.4 * u; j.head.rotation.z = P.tilt + .16 * Math.sin(t * 1.3) + .1 * u * q * Math.sin(t * 31);
     j.ea.rotation.x = -.5 + .12 * Math.sin(t * 3.1); j.eb.rotation.x = -.5 + .12 * Math.sin(t * 2.7 + 1); if (j.jaw) j.jaw.rotation.x = .2 + .35 * u; return;
   }
-  var walk = (1 - inn) * Math.sin(P.age * 13) * .5; P.g.position.x = side * (4.55 + 1.15 * (1 - inn) - .2 * u); P.eyeMat.emissiveIntensity = .25 + 2.4 * u;
+  P.g.position.x = side * (4.55 + 1.15 * (1 - inn) - .2 * u); P.eyeMat.emissiveIntensity = .25 + 2.4 * u;
   if (k === 'pir') {   // a music box: she turns a notch at a time, and stops dead, facing you
     setPose(P, u > .45 ? 'reach' : 'dance', P.tilt); var n = P.age * 2.6, f = Math.floor(n) + ease((n % 1) * 2.4), a = f * .42 % (Math.PI * 2); if (u > 0 && a > Math.PI) a -= Math.PI * 2;
     P.g.rotation.y = P.turn + a * (1 - u); j.head.rotation.z = P.tilt + u * .35;
   } else {   // Vell: sways, beckons, then bends down to your height
     setPose(P, 'reach', P.tilt); P.g.rotation.y = P.turn; j.spine.rotation.x = .3 * u; j.spine.rotation.z = .04 * Math.sin(t * 1.1); j.head.rotation.x = .1 - .25 * u; j.head.rotation.z = P.tilt * (1 - u) + .4 * u + .05 * Math.sin(t * .9);
-    j.ea.rotation.x = -.2 - .22 * (1 + Math.sin(t * 2.4)) * (1 - u); j.sb.rotation.z = -.12 - .25 * u; j.sa.rotation.z = .12 + .25 * u; if (j.jaw) j.jaw.rotation.x = .14 + .4 * u + .05 * Math.sin(t * 5) * u;
+    j.ea.rotation.x = -.2 - .75 * pull(t * .42, .2, .42, .12) * (1 - u); j.sb.rotation.z = -.12 - .25 * u; j.sa.rotation.z = .12 + .25 * u; if (j.jaw) j.jaw.rotation.x = .14 + .4 * u + .05 * Math.sin(t * 5) * u;
   }
-  if (inn < 1) { j.hipa.rotation.x += walk; j.hipb.rotation.x -= walk; j.kna.rotation.x += Math.max(0, -walk); j.knb.rotation.x += Math.max(0, walk); P.root.rotation.x = 0; }
+  if (P.age < .95) {   // up to the door as a puppet walks: a string lifts one knee, lets it fall, then the other
+    var st = P.age / .48, la = pull(st * .5, .16, .24, .14) * (st < 1 ? 1 : 0), lb = pull(st * .5 + .5, .16, .24, .14) * (st >= 1 && st < 2 ? 1 : 0);
+    j.hipa.rotation.x -= .95 * la; j.kna.rotation.x += 1.25 * la; j.hipb.rotation.x -= .95 * lb; j.knb.rotation.x += 1.25 * lb; P.root.position.y += .035 * (la + lb); P.root.rotation.x = 0;
+  }
 }
 function curtains() {
   var r = ROOMS.prompt, o = TH.prom && TH.prom.st >= 0 ? [0, .45, 1, 1][Math.min(3, TH.prom.st)] : 0;
@@ -694,7 +724,7 @@ var mapBtns = [];
   for (var i = 1; i < CAMS.length; i++) {
     var b = document.createElement('button'); b.type = 'button'; b.className = 'mb'; b.textContent = i; b.style.left = CAMS[i].x + '%'; b.style.top = CAMS[i].y + '%';
     b.setAttribute('aria-label', 'CAM ' + i + ' ' + CAMS[i].name); b.title = CAMS[i].name;
-    (function (n) { b.addEventListener('click', function () { selCam(n); }); })(i);
+    (function (n) { tapBtn(b, function () { selCam(n); }); })(i);
     $('map').appendChild(b); mapBtns[i] = b;
   }
   var y = document.createElement('span'); y.className = 'you'; y.textContent = 'YOU'; y.style.left = '50%'; y.style.top = '91.5%'; $('map').appendChild(y);
@@ -793,7 +823,7 @@ function caught(id) {
   if (S.mode !== 'play') return;
   S.mode = 'scare'; S.cause = id; S.scareT = 0; cams(false); S.crank = false; S.lightL = S.lightR = false;
   var P = CAST[id]; if (P.g.parent) P.g.parent.remove(P.g);
-  office.add(P.g); setPose(P, 'lunge', 0); P.g.rotation.set(0, 0, 0);
+  office.add(P.g); P.where = office; P.sw = null; setPose(P, 'lunge', 0); P.g.rotation.set(0, 0, 0);
   S.yaw = 0; cam.rotation.set(0, 0, 0);
   P.eyeMat.emissiveIntensity = 1.1;
   SFX.scare(); S.shake = reduce ? 0 : 1; buzz(350); cueT = .001;
@@ -946,8 +976,8 @@ function frame(dt, now) {
   }
   // look
   if (S.mode === 'play' && !S.cams) {
-    var v = lookKeys;
-    if (!TOUCH && mouseIn && !drag) { var e = (mouseX - .5) * 2, dz = .45; if (Math.abs(e) > dz) v += -Math.sign(e) * ((Math.abs(e) - dz) / (1 - dz)) * 1.4; }
+    var v = lookKeys - padLook * 1.4; if (padLook) S.aiming = false;
+    if (!TOUCH && mouseIn && !drag && !PAD.on) { var e = (mouseX - .5) * 2, dz = .45; if (Math.abs(e) > dz) v += -Math.sign(e) * ((Math.abs(e) - dz) / (1 - dz)) * 1.4; }
     S.yaw += v * 1.6 * dt;
     if (S.aiming) {
       if (!S.lightL && !S.lightR) S.aimT -= dt; if (S.aimT < 0) S.aim = 0;
@@ -985,8 +1015,8 @@ function frame(dt, now) {
     var P = CAST[k]; if (P.where !== drawScene || S.mode === 'scare') return;
     if (P.act && S.mode === 'play' && !S.out) act(k, P, dt, now);
     P.root.rotation.z = Math.sin(now * .0007 + P.phase) * .02; P.j.head.rotation.y = Math.sin(now * .0004 + P.phase) * .12;
-    if (!reduce && !P.act && Math.random() < .004) P.j.head.rotation.z = P.tilt + rnd(-.3, .3);
-    stringsUpdate(P); gaze(P, S.cams ? ROOMS[CAMS[S.cam].key].cam : cam);
+    if (!reduce && !P.act && Math.random() < .004) { P.j.head.rotation.z = P.tilt + rnd(-.3, .3); pluck(P, Math.floor(rnd(0, 4)), -rnd(1.5, 3.5), rnd(-1.5, 1.5)); }
+    swing(P, dt); stringsUpdate(P); gaze(P, S.cams ? ROOMS[CAMS[S.cam].key].cam : cam);
     var x = P.g.position.x; P.strings.material.opacity = S.cams ? .55 : S.out ? .07 : Math.abs(x) < 3.6 ? .35 : .1 + .8 * Math.min(1, x < 0 ? kL : kR);   // no light, no strings
   });
   // jumpscare
@@ -997,7 +1027,7 @@ function frame(dt, now) {
     P.g.position.set(0, cam.position.y - hy + (S.cause === 'gully' ? .25 : 0), cam.position.z - dist);
     if (S.cause === 'gully') P.g.position.y = cam.position.y - hy * .95;
     if (!reduce) { P.g.rotation.z = Math.sin(S.scareT * 70) * .04; P.j.head.rotation.z = Math.sin(S.scareT * 40) * .3; if (P.j.jaw) P.j.jaw.rotation.x = .32 + .26 * Math.sin(S.scareT * 46); }
-    stringsUpdate(P); gaze(P, cam); P.strings.material.opacity = .6;
+    swing(P, dt); stringsUpdate(P); gaze(P, cam); P.strings.material.opacity = .6;
     if (S.scareT > 1.15 && !$('fade').classList.contains('on')) $('fade').classList.add('on');
     if (S.scareT > 1.6) { lights(true); P.eyeMat.emissiveIntensity = .25; lose(); }
   }
@@ -1027,18 +1057,19 @@ function frame(dt, now) {
   if (cueT > 0 && S.mode !== 'paused') { cueT -= dt; if (cueT <= 0) $('cue').classList.remove('on'); }
   if (toastT > 0) { toastT -= dt; if (toastT <= 0) $('toast').classList.remove('on'); }
 }
-var last = performance.now(), acc = 0, STEP = 1 / 60, running = true;
+var last = performance.now(), acc = 0, STEP = 1 / 60, running = true, raf = 0;
 function loop(now) {
   if (!running) return;
-  requestAnimationFrame(loop);
+  raf = requestAnimationFrame(loop); PAD.poll();
   var dt = Math.min(.1, (now - last) / 1000); last = now;
   if (S.mode === 'play') { acc += dt; while (acc >= STEP) { step(STEP); acc -= STEP; } } else acc = 0;
   frame(dt, now);
 }
-requestAnimationFrame(loop);
+raf = requestAnimationFrame(loop);
 document.addEventListener('visibilitychange', function () {
   if (document.hidden) { running = false; pause(); if (AU.ctx) AU.ctx.suspend(); }
-  else { running = true; last = performance.now(); requestAnimationFrame(loop); if (AU.ctx && S.mode === 'play') AU.ctx.resume(); }
+  else { running = true; last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);   // the frame asked for before leaving still comes: without the cancel, two loops run
+    if (AU.ctx && S.mode === 'play') AU.ctx.resume(); }
 });
 window.addEventListener('blur', function () { if (!TEST) pause(); });
 
@@ -1089,7 +1120,6 @@ $('bHelp').addEventListener('click', function () { if (S.mode === 'play') pause(
 $('bHelpClose').addEventListener('click', function () { help(false); });
 $('bSound').addEventListener('click', function () { audio(); setMute(!AU.muted); });
 $('bPause').addEventListener('click', pause);
-$('lightsUp').addEventListener('click', lightsUp);
 
 /* ---------- controls ---------- */
 function hold(id, fn) {
@@ -1104,7 +1134,7 @@ hold('bCrank', function (on) { crank(on); });
 // A phone sends no click for a second finger, so with a thumb holding Light the shutter did nothing. A touch acts as it lands,
 // and the click that may follow it is skipped; a mouse or the keyboard still clicks.
 function tapBtn(id, fn) {
-  var el = $(id), skip = 0;
+  var el = id.nodeType ? id : $(id), skip = 0;
   el.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'touch' || el.disabled) return; skip = 1; audio(); fn(); });
   ['pointerup', 'pointercancel'].forEach(function (n) { el.addEventListener(n, function () { setTimeout(function () { skip = 0; }, 400); }); });
   el.addEventListener('click', function () { if (skip) { skip = 0; return; } fn(); });
@@ -1113,10 +1143,42 @@ tapBtn('bDL', function () { door(-1); });
 tapBtn('bDR', function () { door(1); });
 tapBtn('bV', function () { vent(); });
 tapBtn('bCams', function () { cams(); });
+tapBtn('lightsUp', lightsUp);
 var KEYS = {};
+// The letter printed on the key, as the buttons on the screen name it. A keyboard with other letters (Russian, Greek) goes by the key's place, and so do the numbers (a French one types & for 1).
+function keyOf(e) {
+  var d = /^(?:Digit|Numpad)(\d)$/.exec(e.code), l = /^Key(\w)$/.exec(e.code); if (d) return d[1];
+  return e.key.length > 1 ? e.key : l && !/^[a-z]$/i.test(e.key) ? l[1].toLowerCase() : e.key.toLowerCase();
+}
+Controls.letGo(function () { KEYS = {}; lookKeys = 0; light(-1, false); light(1, false); crank(false); });
+// controllers (../controls.js), read at the top of every frame. The triggers and bumpers are the two doorways
+var padLook = 0;
+function camAt(dx, dy) {   // the camera nearest in that direction on the map
+  var c = CAMS[S.cam], best = 0, bd = 1e9;
+  for (var i = 1; i < CAMS.length; i++) { var x = CAMS[i].x - c.x, y = CAMS[i].y - c.y, a = x * dx + y * dy, o = Math.abs(x * dy - y * dx); if (i !== S.cam && a > 3 && a > o * .4 && a + o * 2 < bd) { bd = a + o * 2; best = i; } }
+  if (best) selCam(best);
+}
+var flick = false;
+var PAD = Controls.pad({
+  playing: function () { return S.mode === 'play'; },
+  move: function (x, y) { var m = Math.max(Math.abs(x), Math.abs(y)); padLook = S.cams ? 0 : x; if (S.cams && m > .6 && !flick) { flick = true; if (Math.abs(x) > Math.abs(y)) camAt(Math.sign(x), 0); else camAt(0, Math.sign(y)); } if (m < .35) flick = false; },
+  look: function (x, y, dt) { if (!S.cams) { S.aiming = false; S.yaw -= x * 2.6 * dt; } },
+  buttons: { lt: 'litL', rt: 'litR', lb: 'shutL', rb: 'shutR', y: 'vent', x: 'crank', a: 'cams', b: 'flash', up: 'up', down: 'down', left: 'left', right: 'right' },
+  press: function (k, on) {
+    if (k === 'litL') light(-1, on); else if (k === 'litR') light(1, on); else if (k === 'crank') crank(on);
+    else if (!on) return;
+    else if (k === 'shutL') door(-1); else if (k === 'shutR') door(1); else if (k === 'vent') vent(); else if (k === 'cams') cams(); else if (k === 'flash') { if (S.cam === 8) lightsUp(); else cams(false); }
+    else if (S.cams) camAt(k === 'left' ? -1 : k === 'right' ? 1 : 0, k === 'up' ? -1 : k === 'down' ? 1 : 0);
+  },
+  labels: { move: 'Look, or pick a camera', litL: 'Left light (hold)', litR: 'Right light (hold)', shutL: 'Left shutter', shutR: 'Right shutter', vent: 'Vent cover', crank: 'Crank (hold)', cams: 'Cameras', flash: 'Lights up (CAM 8)' },
+  pause: pause, resume: resume,
+  back: function () { if (!$('help').hidden) help(false); else if (S.mode === 'paused') resume(); else if (S.mode === 'menu') return false; else menu(); },
+  first: '#bHelpClose,#bResume,#bClockIn,#bNext,#bStart',
+  change: function (on) { document.querySelector('#lightsUp span').textContent = '(' + (on ? PAD.name('b') : 'L') + ')'; if (on) audio(); }
+});
 window.addEventListener('keydown', function (e) {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
-  var k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+  var k = keyOf(e);
   if (k === 'Escape' || k === 'p') { if (!$('help').hidden) help(false); else if (S.mode === 'play') pause(); else if (S.mode === 'paused') resume(); e.preventDefault(); return; }
   if (k === 'm') { audio(); setMute(!AU.muted); return; }
   if (S.mode !== 'play') return;
@@ -1132,7 +1194,7 @@ window.addEventListener('keydown', function (e) {
   lookKeys = (KEYS.l || 0) - (KEYS.r || 0);
 });
 window.addEventListener('keyup', function (e) {
-  var k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+  var k = keyOf(e);
   if (k === 'a') light(-1, false); else if (k === 'd') light(1, false); else if (k === 'c') crank(false);
   else if (k === 'ArrowLeft') KEYS.l = 0; else if (k === 'ArrowRight') KEYS.r = 0;
   lookKeys = (KEYS.l || 0) - (KEYS.r || 0);

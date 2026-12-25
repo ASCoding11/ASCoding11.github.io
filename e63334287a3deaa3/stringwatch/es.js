@@ -22,6 +22,7 @@
     // HUD and controls
     'Power': 'Energía', 'Power use': 'Consumo', 'Light': 'Luz', 'Shutter': 'Persiana', 'Vent': 'Rejilla', 'Crank': 'Manivela', 'Cameras': 'Cámaras',
     'Left hall light (hold)': 'Luz del pasillo izquierdo (mantener)', 'Right hall light (hold)': 'Luz del pasillo derecho (mantener)',
+    'Look, or pick a camera': 'Mirar o elegir cámara', 'Left light (hold)': 'Luz izquierda (mantener)', 'Right light (hold)': 'Luz derecha (mantener)', 'Crank (hold)': 'Manivela (mantener)', 'Lights up (CAM 8)': 'Luces (CAM 8)',
     'Left shutter': 'Persiana izquierda', 'Right shutter': 'Persiana derecha', 'Vent cover': 'Tapa de la rejilla', 'Crank the generator (hold)': 'Gira la manivela del generador (mantener)',
     'Camera map': 'Mapa de cámaras', 'NO SIGNAL': 'SIN SEÑAL', 'Lights up': 'Luces', '(L)': '(L)',
     '12 AM': '12 AM', 'Stage': 'Escenario', 'Stalls': 'Platea', 'West Hall': 'Pasillo oeste', 'East Hall': 'Pasillo este', 'Dressing Room': 'Camerino',

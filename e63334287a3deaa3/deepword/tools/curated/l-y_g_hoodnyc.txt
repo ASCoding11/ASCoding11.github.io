@@ -35,6 +35,21 @@ Canarsie
 Sheepshead Bay
 Cobble Hill
 --- 30
+Midwood
+Sunnyside
+Howard Beach
+Ridgewood
+Carroll Gardens
+Borough Park
+Rockaway Beach
+Gravesend
+Corona
+Elmhurst
+Woodside
+East New York
+Ozone Park
+Clinton Hill
+Rego Park
 
 [gem]
 Gowanus
@@ -171,3 +186,18 @@ Brighton Heights
 South Ozone Park
 Prospect Park South
 Broadway Junction
+Long Island City|lic
+Prospect Lefferts Gardens|plg|prospect lefferts|lefferts gardens
+Greenwood Heights|greenwood
+Greenpoint|little poland
+Bedford-Stuyvesant|bedstuy|bed stuyvesant
+Spuyten Duyvil|spuyten dyvil|spuyten devil
+Throgs Neck|throgs
+Sheepshead Bay|sheephead bay|sheepshead
+Gowanus|gowannus
+Canarsie|carnarsie
+
+[drop]
+brooklyn gowanus and red hook
+weeksville heritage center
+flagstaff fort

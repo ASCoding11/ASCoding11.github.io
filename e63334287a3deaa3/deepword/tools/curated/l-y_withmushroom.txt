@@ -29,6 +29,49 @@ miso soup
 mushroom sauce
 quiche
 philly cheesesteak
+chicken and mushroom pie
+mushroom ravioli
+mushroom lasagna
+lo mein
+pho
+--- 30
+tom yum
+garlic mushrooms
+mushrooms on toast
+chicken with mushrooms
+full english breakfast
+mushroom tacos
+mushroom curry
+mushroom dumplings
+mushroom
+truffle
+mushroom fried rice
+udon
+mushroom casserole
+tuna casserole
+supreme pizza
+pepperoni and mushroom pizza
+salisbury steak
+wild rice soup
+mushroom stroganoff
+mushroom quesadilla
+mushroom salad
+beef stew
+chicken pot pie
+pot roast
+beef bourguignon
+truffle fries
+mushroom chow mein
+sukiyaki
+bibimbap
+grilled portobello
+mushroom roll
+mushroom spring rolls
+smothered pork chops
+mushroom jerky
+mushroom alfredo
+frittata
+mushroom and egg
 
 [gem]
 beef wellington
@@ -40,11 +83,11 @@ huitlacoche quesadilla
 [add]
 Mushroom gravy
 Chicken a la king
-Pepperoni and mushroom pizza
+Pepperoni and mushroom pizza|sausage and mushroom pizza|pepperoni mushroom pizza
 Veggie pizza
 Cream of mushroom soup
 Pork chops with mushroom gravy
-Smothered pork chops
+Smothered pork chops|pork chops
 Mushroom and leek pie
 Steak and mushroom pie
 Steak diane
@@ -56,13 +99,12 @@ King ranch chicken|king ranch casserole
 Tater tot hotdish|tater tot casserole
 Pork chop casserole
 Chicken and rice casserole
-Creamy mushroom chicken
 Chicken madeira
 Chicken diane
 Chicken forestiere
 Pork marsala
 Pasta boscaiola|penne boscaiola
-Mushroom alfredo
+Mushroom alfredo|fettuccine alfredo with mushrooms
 Mushroom carbonara
 Mushroom pasta
 Mushroom tortellini
@@ -72,24 +114,20 @@ Mushroom pilaf
 Takikomi gohan|kinoko gohan
 Matsutake gohan
 Matsutake soup
-Yaki udon
 Nabe
 Shabu shabu
 Chawanmushi
 Teriyaki mushrooms
-Butter mushrooms
 Doenjang jjigae
 Beoseot jeongol
-Mushroom bulgogi
+Mushroom bulgogi|bulgogi
 Moo shu pork
-Mushroom potstickers
 Lo mai gai
 Zongzi
 Claypot rice
 Steamed fish with shiitake
 Braised abalone with mushrooms
 Buddha jumps over the wall
-Mushroom chicken soup
 Larb hed|mushroom larb
 Cha gio
 Banh cuon
@@ -101,7 +139,7 @@ Mushroom paneer|paneer mushroom
 Palak mushroom
 Mushroom butter masala
 Mushroom xacuti
-Mushroom samosa
+Mushroom samosa|mushroom puff
 Mushroom pakora
 Mushroom dosa
 Mushroom paratha
@@ -128,9 +166,7 @@ Pizza capricciosa
 Pizza quattro stagioni
 Porcini ravioli
 Mushroom agnolotti
-Champinones al ajillo
 Setas a la plancha
-Croquetas de setas
 Paella de setas
 Arroz con setas
 Mushroom pasty
@@ -144,8 +180,6 @@ Mushroom flatbread
 Mushroom pizza
 White pizza with mushrooms
 Mushroom grilled cheese
-Mushroom sandwich
-Mushroom steak
 Portobello fajitas|mushroom fajitas
 Mushroom shawarma
 Mushroom gyro
@@ -158,7 +192,7 @@ Mushroom meatballs
 Mushroom walnut meat
 Mushroom bolognese
 Mushroom chili
-Mushroom pot pie
+Mushroom pot pie|pot pie
 Mushroom shepherds pie
 Mushroom lentil loaf
 Mushroom rendang
@@ -172,7 +206,6 @@ Mushroom grits
 Mushroom soup dumplings
 Mushroom chips
 Mushroom cream sauce
-Mushroom wine sauce
 Chasseur sauce|hunter sauce
 Marsala sauce
 Diane sauce
@@ -189,15 +222,12 @@ Truffle mashed potatoes
 Truffle hot sauce
 Truffle mayo
 Truffle egg toast
-Mushroom crostini
 Mushroom souffle
 Mushroom terrine
 Mushroom mousse
 Mushroom arancini
-Mushroom spring rolls
-Mushroom egg rolls
+Mushroom spring rolls|mushroom egg rolls|spring rolls|egg rolls|eggrolls
 Mushroom wontons
-Mushroom gyoza
 Mushroom momos
 Mushroom bao
 Mushroom pozole
@@ -205,9 +235,7 @@ Mushroom ceviche
 Mushroom tostadas
 Huitlacoche tacos
 Mushroom omelette
-Steak with mushroom sauce
 Pork tenderloin with mushrooms
-Chicken with mushroom cream sauce
 Beef tips and mushrooms
 Liver and onions with mushrooms
 Meatloaf with mushroom gravy
@@ -218,46 +246,31 @@ Veal with mushrooms
 Rabbit with mushrooms
 Pheasant with mushrooms
 Mushroom risotto cakes
-Mushroom polenta
 Mushroom and spinach lasagna
 Mushroom stuffed shells
 Mushroom manicotti
 Mushroom penne
-Mushroom spaghetti
 Mushroom linguine
-Mushroom fettuccine
-Mushroom pappardelle
+Mushroom fettuccine|fettuccine ai funghi|fettuccine with mushrooms
+Mushroom pappardelle|pappardelle ai funghi
 Mushroom mac and cheese
 Mushroom quinoa
 Mushroom barley risotto
 Mushroom wild rice
-Mushroom rice
-Mushroom soup with barley
+Mushroom rice|riz aux champignons|black mushroom rice
 Shiitake soup
-Mushroom miso soup
-Mushroom pho
-Mushroom ramen
-Mushroom udon
 Mushroom soba
 Mushroom yakisoba
-Mushroom stir fry
 Mushroom curry noodles
-Mushroom and tofu stir fry
 Mapo mushrooms
 Kung pao mushrooms
-Mushroom chow mein
-Mushroom lo mein
-Mushroom egg foo young
-Mushroom hot and sour soup
+Mushroom chow mein|chow mein
 Mushroom wonton soup
-Mushroom tom yum
 Mushroom green curry
 Mushroom red curry
 Mushroom massaman
 Mushroom pad thai
 Mushroom fried noodles
-Mushroom bibimbap
-Mushroom japchae
 Mushroom kimbap
 Mushroom jjigae
 Mushroom tempura udon
@@ -266,8 +279,6 @@ Mushroom sushi
 Grilled shiitake
 Grilled king oyster mushrooms
 Grilled mushrooms
-Mushroom kabobs
-Mushroom burger patty
 Mushroom sliders
 Mushroom sausage roll
 Mushroom dip
@@ -279,12 +290,11 @@ Mushroom baked potato
 Mushroom hash
 Mushroom breakfast sandwich
 Mushroom shakshuka
-Mushroom eggs
-Mushroom toastie
+Mushroom toastie|cheese and mushroom toastie
 Mushroom wrap
 Mushroom burrito
-Mushroom enchiladas
-Mushroom tamales
+Mushroom enchiladas|enchiladas de hongos
+Mushroom tamales|tamales de hongos
 Mushroom grain bowl
 Mushroom buddha bowl
 Mushroom blini
@@ -297,7 +307,6 @@ Mushroom chettinad
 Mushroom kurma
 Mushroom jalfrezi
 Mushroom tikka masala
-Mushroom kebab
 Mushroom roll
 Mushroom kathi roll
 Mushroom puff pastry
@@ -307,3 +316,158 @@ Mushroom pelmeni
 Mushroom vareniki
 Mushroom piroshki
 Mushroom kulebyaka
+Chicken pot pie
+Beef stew|stew
+Pot roast
+Steak and ale pie|beef and ale pie
+Stromboli
+Army stew|budae jjigae
+Veggie burger|vegetable burger
+Chicken lettuce wraps|lettuce wraps
+Beef barley soup
+Cottage pie|shepherds pie
+Chicken and mushroom soup|chicken mushroom soup
+Mushroom cream cheese
+mushroom soup|zuppa di funghi|creme de champignons|veloute de champignons|sopa de hongos|sopa de setas|caldo de hongos|sopa de hongos silvestres|mushroom chicken soup|cream of mushroom|mushroom soups|creamy mushroom soup
+stuffed mushrooms|champignons farcis|funghi ripieni|fried stuffed mushrooms
+mushroom risotto|risotto ai funghi|risotto ai porcini|risotto ai funghi porcini
+fried mushrooms|fried mushrooms with ranch|deep fried mushrooms|breaded mushrooms
+mushroom burger|mushroom burger patty
+Mushroom|edible mushroom|edible fungi|edible mushrooms|mushrooms as food|sliced mushrooms|canned mushrooms|fresh mushrooms|mushroom caps|mushroom medley|champignons de paris|field mushrooms|chestnut mushrooms
+Enoki|enoki mushrooms
+quiche|mushroom quiche|quiche aux champignons
+miso soup|mushroom miso soup
+ramen|mushroom ramen
+pho|mushroom pho
+udon|mushroom udon|yaki udon
+lo mein|mushroom lo mein
+egg foo young|mushroom egg foo young|mushroom foo young
+hot and sour soup|mushroom hot and sour soup
+tom yum|mushroom tom yum|mushroom yum
+bibimbap|mushroom bibimbap
+japchae|mushroom japchae
+hot pot|mushroom hot pot|yunnan mushroom hot pot
+stir fry|mushroom stir fry|stir fried mushrooms|mushroom and tofu stir fry
+spaghetti|mushroom spaghetti
+kebabs|mushroom kabobs|mushroom kebab|mushroom skewer|shish kabob|shish kebab|vegetable kabobs|skewers|veggie skewers
+pizza|pizza ai funghi|mushroom and cheese pizza|mushrooms on pizza
+steak and mushrooms|steak with mushroom sauce|mushroom steak|steak mushrooms|mushrooms on steak|mushroom and steak
+chicken marsala|pollo alla marsala|chicken marsella
+mushroom lasagna|lasagne ai funghi
+mushroom bruschetta|bruschetta ai funghi|mushroom crostini
+Tagliatelle ai funghi|tagliatelle with porcini|tagliatelle ai funghi porcini
+duxelles|mushroom duxelles
+Mushroom and egg|egg and mushrooms|mushroom eggs
+mushroom and barley salad|barley and mushroom salad
+matar mushroom|mushroom matar
+polenta with mushrooms|mushroom polenta|polenta e funghi
+mushroom barley soup|mushroom soup with barley
+mushrooms on toast|mushroom toast
+mushroom tacos|tacos de hongos|tacos de champinones
+mushroom quesadilla|quesadillas de hongos
+garlic mushrooms|mushrooms and garlic|champinones al ajillo
+Mushroom tart|tarte aux champignons
+Champignons a la grecque|mushroom a la grecque
+Portobello sandwich|mushroom sandwich
+chicken with mushrooms|steamed chicken with mushrooms|creamy mushroom chicken|chicken with mushroom cream sauce|chicken and mushrooms|mushroom chicken|chicken mushroom
+mushroom sauce|mushroom cream|mushroom cream sauce|mushroom wine sauce
+Mushroom pie|mushroom pastry
+croquettes|croquetas de setas
+Mushroom roll|shiitake roll|shiitake maki
+sauteed mushrooms|funghi trifolati|butter mushrooms|mushrooms and onions|saut ed mushrooms|pan fried mushrooms
+mushroom dumplings|mushroom potstickers|mushroom gyoza|dumplings|potstickers
+omelette|omelet|omelets|mushroom omelet|mushroom and cheese omelette
+beef stroganoff|beef stroganof|stroganof|mushroom stroganoff beef
+green bean casserole|greenbean casserole
+mushroom vol-au-vent|vol au vent|vol au vents
+full english breakfast|english breakfast|fry up|full english|cooked breakfast
+beef bourguignon|beef burgundy|boeuf bourguignon
+tuna casserole|tuna noodle casserole
+chicken tetrazzini|tetrazzini
+Mushroom fried rice|fried rice
+mushroom pierogi|pierogi|pierogies|perogies
+philly cheesesteak|cheesesteak|cheese steak|philly
+gravy|brown gravy with mushrooms
+
+[drop]
+raspberry truffle
+3 musketeers truffle crisp
+hersheys kisses mint truffle
+mushroom cookies
+zabaglione marsala
+hot and sour noodle
+hot and sour fish
+hot and sour stew
+hot and sour dressing
+hot and sour shredded potatoes
+hot and sour glass noodles
+hot and sour cabbage
+orange mushrooms
+apricot mushroom
+mushroom 65
+orange peel mushroom
+puffball mushroom
+zuppa di funghi
+creme de champignons
+veloute de champignons
+sopa de hongos
+sopa de hongos silvestres
+champignons farcis
+funghi ripieni
+fried stuffed mushrooms
+risotto ai funghi
+risotto ai porcini
+risotto ai funghi porcini
+fried mushrooms with ranch
+deep fried mushrooms
+breaded mushrooms
+edible mushroom
+sliced mushrooms
+canned mushrooms
+fresh mushrooms
+mushroom caps
+mushroom medley
+champignons de paris
+field mushrooms
+chestnut mushrooms
+enoki mushrooms
+mushroom quiche
+quiche aux champignons
+mushroom foo young
+mushroom yum
+mushroom hot pot
+yunnan mushroom hot pot
+stir fried mushrooms
+mushroom skewer
+pizza ai funghi
+pollo alla marsala
+lasagne ai funghi
+bruschetta ai funghi
+fettuccine ai funghi
+fettuccine with mushrooms
+tagliatelle with porcini
+tagliatelle ai funghi porcini
+pappardelle ai funghi
+mushroom duxelles
+egg and mushrooms
+barley and mushroom salad
+mushroom matar
+polenta e funghi
+riz aux champignons
+black mushroom rice
+mushroom toast
+tacos de hongos
+quesadillas de hongos
+enchiladas de hongos
+tamales de hongos
+mushrooms and garlic
+tarte aux champignons
+mushroom a la grecque
+steamed chicken with mushrooms
+mushroom puff
+mushroom cream
+mushroom pastry
+empanadas
+shiitake roll
+shiitake maki
+funghi trifolati

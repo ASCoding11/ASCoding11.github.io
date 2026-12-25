@@ -26,7 +26,9 @@
 
   function read() {
     var a = [];
-    try { a = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { a = []; }
+    var raw = null;
+    try { raw = localStorage.getItem(KEY); a = JSON.parse(raw || '[]'); }
+    catch (e) { a = []; if (raw) try { localStorage.setItem(KEY + ':unread', raw); } catch (e2) {} }   // damaged: keep a copy before the next star replaces it
     if (!Array.isArray(a)) a = [];
     var out = [];
     a.forEach(function (id) { if (typeof id === 'string' && ID_RE.test(id) && out.indexOf(id) < 0) out.push(id); });

@@ -74,6 +74,7 @@ button:disabled{opacity:.5;cursor:default}
 #hint{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);font:700 14px var(--f-u);color:var(--ink-2);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 14px;white-space:nowrap;max-width:calc(100% - 330px);overflow:hidden;text-overflow:ellipsis;transition:opacity .6s}
 #hint:empty{display:none}
 #boostBtn{position:absolute;right:calc(158px + var(--nr));bottom:calc(30px + env(safe-area-inset-bottom,0px));width:84px;height:84px;border-radius:50%;border:2px solid rgba(255,255,255,.25);background:rgba(255,95,162,.78);font:700 15px var(--f-d);letter-spacing:.06em;pointer-events:auto;touch-action:none;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.pad #boostBtn,.pad #pauseBtn{display:none}   /* a controller is in use: a finger brings them back */
 #boostBtn.on{background:rgba(255,95,162,1);transform:scale(.95)}
 #mute{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:calc(236px + var(--nr));width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font:700 16px var(--f-d);color:var(--ink-2)}
 #mute.off{color:var(--ink-3);text-decoration:line-through}
@@ -286,6 +287,7 @@ details.how[open] summary::before{content:'– '}
     <div class="inner">
       <div class="kicker"><span><b>❚❚</b> Paused</span><span id="pauseRoom"></span></div>
       <p class="lede" id="pauseMsg"></p>
+      <div data-pad-list hidden></div>
       <div class="row"><button class="cta" id="resume" type="button">Resume</button><button class="ghost" id="copyInvite" type="button" hidden>Copy invite link</button><button class="ghost" id="keysPause" type="button">Controls</button><button class="ghost" id="leave" type="button">Leave</button></div>
       <p class="msg" id="inviteMsg"></p>
       <div style="margin-top:12px" data-lang-toggle></div>
@@ -311,6 +313,7 @@ details.how[open] summary::before{content:'– '}
 </div>
 
 <script src="../keybinds.js"></script>
+<script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
 <script src="../netsmooth.js"></script>
 <script src="../events.js"></script>
 <script src="../colyseus.js"></script> <!-- the game relay: online rooms go through it (see README) -->
@@ -806,6 +809,7 @@ const input={ax:0,ay:0,aim:null,boost:false,keys:0,kb:false};
 function moveLocal(s,dt){
   if(s===player){
     if(input.keys){s.th=s.h+input.keys*1.2;input.kb=true}
+    else if(input.kb)s.th=s.h;              // let go of the turn keys: straight on, not back to where the pointer happens to be
     else if(input.aim!=null)s.th=input.aim;
     s.boostWant=input.boost;
   }
@@ -1313,7 +1317,7 @@ function beginOnline(){
   clearWorld(strHash(Net.room));
   mode='online';
   saveProfile();hideMenus();showHud();spawnPlayer();
-  hint(touchUI?TOUCH_HINT:'Steer with the pointer · hold click or '+KB.short('boost')+' to boost');
+  hint(padHint()||(touchUI?TOUCH_HINT:'Steer with the pointer · hold click or '+KB.short('boost')+' to boost'));
 }
 async function joinPrivate(){
   initAudio();
@@ -1377,7 +1381,7 @@ function startPractice(){
   clearWorld((Math.random()*4294967296)>>>0);
   const d=DIFFS[diffKey];for(let i=0;i<d.bots;i++)spawnBot(d);
   hideMenus();showHud();spawnPlayer();
-  hint(touchUI?TOUCH_HINT:'Steer with the pointer · hold click or '+KB.short('boost')+' to boost · Esc to pause');
+  hint(padHint()||(touchUI?TOUCH_HINT:'Steer with the pointer · hold click or '+KB.short('boost')+' to boost · Esc to pause'));
 }
 function again(){
   $('end').hidden=true;
@@ -1422,19 +1426,32 @@ $('diffSeg').addEventListener('click',e=>{const b=e.target.closest('button[data-
 // =====================================================================
 //  Input
 // =====================================================================
-let touchUI=matchMedia('(pointer:coarse)').matches,steerId=null;
+let touchUI=matchMedia('(pointer:coarse)').matches;
+const fingers=[];   // on the arena, newest last: that one steers, and when it lifts the one before it goes on
 function setTouch(){touchUI=true;$('app').classList.add('touch')}
 if(touchUI)setTouch();
 function headScreen(){return player?[(player.x-cam.x)*cam.z+W/2,(player.y-cam.y)*cam.z+H/2]:[W/2,H/2]}
 function aimAt(cx,cy){const r=cv.getBoundingClientRect(),[hx,hy]=headScreen();const a=Math.atan2(cy-r.top-hy,cx-r.left-hx);input.aim=a;aimA=a;input.kb=false}
-cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.pointerId===steerId)aimAt(e.clientX,e.clientY)});
+cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.pointerId===fingers[fingers.length-1])aimAt(e.clientX,e.clientY)});
 cv.addEventListener('pointerdown',e=>{
   initAudio();
   if(e.pointerType==='mouse'){aimAt(e.clientX,e.clientY);if(state==='playing'&&e.button===0)input.boost=true}
-  else{setTouch();$('boostBtn').hidden=$('pauseBtn').hidden=$('hud').hidden;steerId=e.pointerId;aimAt(e.clientX,e.clientY);try{cv.setPointerCapture(e.pointerId)}catch(_){}}
+  else{setTouch();$('boostBtn').hidden=$('pauseBtn').hidden=$('hud').hidden;fingers.push(e.pointerId);aimAt(e.clientX,e.clientY);try{cv.setPointerCapture(e.pointerId)}catch(_){}}
 });
-addEventListener('pointerup',e=>{if(e.pointerType==='mouse')input.boost=false;if(e.pointerId===steerId)steerId=null});
-addEventListener('blur',()=>{input.boost=false;input.keys=0});
+for(const ev of ['pointerup','pointercancel'])addEventListener(ev,e=>{if(e.pointerType==='mouse')input.boost=false;const i=fingers.indexOf(e.pointerId);if(i>=0)fingers.splice(i,1)});
+Controls.letGo(()=>{input.boost=false;held.clear();keyTurn()});
+addEventListener('blur',()=>{if(mode==='practice'&&state==='playing'&&!paused)openPause()});
+// controllers (../controls.js), read at the top of every frame
+const PAD=Controls.pad({
+  playing:()=>(state==='playing'||state==='dead')&&$('pause').hidden&&$('end').hidden,
+  move(x,y){if(x||y){input.aim=aimA=Math.atan2(y,x);input.kb=false}},
+  buttons:{a:'boost',rt:'boost',lt:'boost',rb:'boost',left:'left',right:'right'},
+  press(k,on){if(k==='boost')input.boost=on;else{if(on)held.add(k[0]);else held.delete(k[0]);keyTurn()}},
+  labels:{move:'Steer',boost:'Boost',left:'Turn left',right:'Turn right'},
+  pause:openPause,resume:closePause,back(){if($('end').hidden)return false;toMenu()},
+  first:'#resume,#again,#quick',change(on){if(on)initAudio()}
+});
+function padHint(){return PAD.on?LT('Steer with the left stick · hold {k} to boost',{k:PAD.name('a')}):''}
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 const bb=$('boostBtn');
 bb.addEventListener('pointerdown',e=>{e.preventDefault();input.boost=true;bb.classList.add('on');try{bb.setPointerCapture(e.pointerId)}catch(_){}});
@@ -1496,7 +1513,7 @@ $('name').addEventListener('change',saveProfile);
 // =====================================================================
 let last=performance.now(),lastFrame=performance.now();
 function frame(t){
-  lastFrame=performance.now();const raw=Math.max(0,(t-last)/1000);last=t;
+  PAD.poll();lastFrame=performance.now();const raw=Math.max(0,(t-last)/1000);last=t;
   const dt=Math.min(.05,raw);
   try{
     if(!paused){
@@ -1563,7 +1580,7 @@ function wrSync(){
 addEventListener('DOMContentLoaded',()=>{wrSync();if(CAPTAINS)CAPTAINS.onChange(wrSync)});
 
 // For automated tests only (Playwright sets navigator.webdriver): a way to reach the arena from outside.
-if(navigator.webdriver)window.__coil={snakes,bots,cam,Net,get mode(){return mode},kill:s=>killLocal(s,null),get player(){return player},
+if(navigator.webdriver)window.__coil={snakes,bots,cam,Net,input,fingers,get mode(){return mode},kill:s=>killLocal(s,null),get player(){return player},
   get WR(){return WR},lookOf,wardrobeOn,get myLook(){return myLook},setLook(v){store.set('look',v);wrSync()},startPractice,get ctx(){return ctx},Net};
 
 // boot

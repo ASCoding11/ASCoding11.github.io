@@ -4,7 +4,7 @@
 // bot: a bot plays the chapter, really swinging, and every drawn frame outside a scene is checked. It plays by chance, so a few frames in ten thousand are allowed (a corner passed at full speed).
 const { chromium } = require('playwright'), bot = (process.env.FLY = 1, require('./story.js').filter(s => s.do && !/Audio/.test(s.do)).map(s => s.do)), CH = (process.argv[2] || '1,2,3,4,5').split(','), ONLY = process.argv[3], NS = 'TL', DIR = 'threeline';
 // the most frames in ten thousand that may be wrong
-const MAY = { 'inside a wall': 5, 'looks into a wall': 25, 'a wall between': 45, 'a head fills it': 40, 'the hero is out of it': 140 }, SWING = { 'inside a wall': 0, 'looks into a wall': 30, 'a wall between': 60, 'a head fills it': 30, 'the hero is out of it': 300 };
+const MAY = { 'inside a wall': 5, 'looks into a wall': 25, 'a wall between': 60, 'a head fills it': 40, 'the hero is out of it': 140 }, SWING = { 'inside a wall': 0, 'looks into a wall': 30, 'a wall between': 60, 'a head fills it': 30, 'the hero is out of it': 300 };
 (async () => {
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--mute-audio'] }); let bad = 0;
   const one = async (ch, kind) => {

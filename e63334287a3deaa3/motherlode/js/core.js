@@ -150,6 +150,7 @@
       .slice(0, 8).map(function (b) { return { id: b.id.slice(0, 24), m: Math.min(10, pos(b.m)), t: Math.min(7 * 86400, pos(b.t)) }; });
     if (Array.isArray(o.redeemed)) S.redeemed = o.redeemed.filter(function (x) { return typeof x === 'string'; }).slice(-200);
     if (o.set && typeof o.set === 'object') S.set = JSON.parse(JSON.stringify(o.set));
+    ['sfx', 'music'].forEach(function (k) { if (S.set[k] != null) S.set[k] = Math.max(0, Math.min(1, +S.set[k] || 0)); });
     S.jobs = Daily.clean(o.jobs); S.dig = Dig.clean(o.dig);
     var H = D.HELP;
     if (o.fore && typeof o.fore === 'object') { S.fore.L = int(o.fore.L, 0, H.fore.max, 0); S.fore.on = o.fore.on !== false; S.fore.mode = MODES.indexOf(o.fore.mode) >= 0 ? o.fore.mode : 'half'; }
@@ -295,7 +296,7 @@
     // the "$/s" on the counter is what the mine makes now: not what it made while you were away, nor a time skip
     function earn(cash, m, why) {
       cash = pos(cash); if (!cash) return 0;
-      S.cash += cash; S.runEarn += cash; S.starEarn += cash; S.totalEarn += cash; if (why !== 'away' && why !== 'skip' && why !== 'vein') ringAcc += cash;
+      S.cash += cash; S.runEarn += cash; S.starEarn += cash; S.totalEarn += cash; if (why !== 'away' && why !== 'skip' && why !== 'vein' && why !== 'bone') ringAcc += cash;
       return cash;
     }
 
@@ -927,6 +928,7 @@
       return { sec: sec, cash: cash, cap: cap, capped: capped, boost: on };
     };
     core.earnVein = function (m, sec) { return sec > 0 ? earn(core.cashFor(sec, true), m, 'vein') : 0; };
+    core.earnBone = function (sec) { return earn(Math.max(core.cashFor(sec, true), core.headCash()), S.cur, 'bone'); };   // (right after a cash-in nothing earns yet)
     core.touch = seen;
     core.setPerks = function (p) { p = p || {}; PERKS.forEach(function (k) { perks[k] = !!p[k]; }); emit({ k: 'perks', perks: perks }); return perks; };
     core.addBoost = function (id, mult, seconds) {

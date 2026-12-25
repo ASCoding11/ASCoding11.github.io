@@ -29,15 +29,35 @@ Butterfree
 Slim
 Ray
 Beedrill
-Archie
 Grouchy Ladybug
+Mosquito
+Black widow
+Ladybug
+Bumblebee
+--- 30
+Absolem
+Tarantula
+Firefly
+Praying mantis
+Spider from Spider Man
+Honeybee
+Monarch butterfly
+Mr. Grasshopper
+Archy
+Spider-Man
+Ant-Man
+Wasp
+Daddy longlegs
+Dragonfly
+Cockroach
+Murder hornet
+Rosie the black widow
 
 [gem]
 Shelob
 Zorak
 Ungoliant
 Evinrude
-Archy
 Gregor Samsa
 Chester Cricket
 Boris
@@ -84,11 +104,11 @@ Zoc
 Hova
 Kreela
 Fugax
-Ladybug|james and the giant peach ladybug|miss ladybug
+Ladybug|james and the giant peach ladybug|miss ladybug|ladybird
 Glowworm
 Silkworm
 Earthworm|mr earthworm
-Absolem|blue caterpillar|alices caterpillar|hookah smoking caterpillar
+Absolem|blue caterpillar|alices caterpillar|hookah smoking caterpillar|caterpillar|caterpillar from alice in wonderland|alice in wonderland caterpillar
 Bread and butterfly
 Rocking horse fly
 Joey|joey the cockroach
@@ -137,13 +157,12 @@ Zinger
 Centipede arcade|centipede
 Galaga bugs|galaga
 Mothman
-Lord of the Flies|beelzebub
 Spider Grandmother
 Charlie Ant|the ant from the ant and the aardvark
 Atom Ant
 Twiddlebugs
 Grace Hopper's moth|first computer bug|harvard mark ii moth
-Goliath birdeater
+Goliath birdeater|goliath tarantula
 Black widow
 Brown recluse
 Tarantula
@@ -196,7 +215,6 @@ Ant-thony|anthony the ant
 Spider from Spider Man|radioactive spider
 Bug from Bug!
 Superworm
-Spider pig
 Kumonga
 Battra
 Kamacuras
@@ -238,8 +256,7 @@ Wolf spider
 Orb weaver
 Garden spider
 Golden silk orb weaver
-Camel spider
-Sun spider
+Camel spider|sun spider
 Whip scorpion
 Emperor scorpion
 Deathstalker scorpion
@@ -260,3 +277,38 @@ Damselfly
 Mayfly
 Earwig
 Silk moth
+Spider-Man|spiderman|spidey|peter parker|miles morales
+Ant-Man|antman
+Cootie Bug|cootie
+The Fly|brundlefly|seth brundle
+Charmy Bee|charmy
+Zipper
+Muffet
+Gaston the Ladybird|gaston|ladybird from ben and holly
+The Ants Go Marching ants|ants go marching|the ants go marching|the ants go marching one by one
+Axl the tarantula|axl|axel|home alone spider|home alone tarantula|spider in home alone|spider from home alone
+Joro spider
+Very Hungry Caterpillar|hungry caterpillar|eric carle caterpillar
+Mr. Grasshopper|grasshopper
+Barry|barry bee|bee movie|bee from bee movie|bee movie bee|barry b
+Honey Nut Cheerios Bee|honey bee cheerios|honeybee cheerios|bee from cheerios|cheerios bee|buzz the bee|honey nut bee
+Little Miss Muffet's spider|little miss muffet|little miss muffet spider|miss muffets spider
+Charlotte|charlotte from charlottes web|charlottes web|charlottes web spider|charlotte a cavatica|charlotte the spider
+Flik|flick|bugs life ant|ant from bugs life|ant from a bugs life|bugs life|a bugs life
+Ray|ray the firefly|princess and the frog firefly
+Miss Spider|james and the giant peach spider
+Lucas the Spider|lucas
+Gregor Samsa|gregor|metamorphosis bug|kafkas bug
+Itsy Bitsy Spider|itsy bitsy|itsy bitsy spidey|eensy weensy spider|incey wincey|incey wincey spider|incy wincy|incy wincy spider
+Jiminy Cricket|jiminy|pinocchio cricket|cricket from pinocchio|jimmy cricket|jimminy cricket
+Aragog|harry potter spider|spider from harry potter|hagrids spider
+Francis|francis the ladybug|ladybug from a bugs life
+Heimlich|caterpillar from a bugs life|bugs life caterpillar
+Hopper|grasshopper from a bugs life|bugs life grasshopper
+Shelob|lord of the rings spider|spider from lord of the rings
+Antz's Z|antz|ant from antz|ants from antz
+Archy|archie
+
+[drop]
+incy wincy spider
+archie

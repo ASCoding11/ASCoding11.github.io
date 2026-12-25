@@ -99,6 +99,16 @@ bones to dig up; another turns up every 6 hours, played or not, and they wait, s
 and there is no streak, countdown, fuel or way to fail. 42 bones, seven to a creature: a triceratops, a stegosaurus,
 a mammoth, an elasmosaurus, a T. rex and a dragon, about ten days of them.
 
+**Then twice more, of gold and of crystal** (`D.DIG.rounds`, `core.dig.round()`): until December 2026 the dig was over
+for good around day 12, just when little else asks for a hand. Now the whole herd comes up again, of gold and then of
+crystal, 126 bones and about a month in all, and each takes the place of the old bone on the skeleton. A bone of gold is
++2% for good and 10 minutes of income at once, one of crystal +3% and 15 minutes. Nothing is asked twice the same way:
+each round moves every bone on to a job it has not asked for yet (dig, clean, fit, dig), in a patch, block or break of its
+own, with the harder numbers of a creature further down the list (`MLDig.rules`). The save is still one count (`dig.n`,
+`dig.o`, now up to 126), so a save with all 42 goes straight on, the first bone of gold at most six hours later. The cave
+and the menu count the round (`3/42`), not all 126. Whoever brings them all up builds about a third more Headframe
+floors in a month (17 a day, 12 to 13 without; scripted players), and it does not run away.
+
 **Three jobs, never the same one twice in a row** (`jobs` in `D.DIG.list`, `MLDig.job(n)`; `test.js` checks the
 order across all 42, so keep to it when adding a creature): *dig* it out, *clean* it, *fit* it together; the first
 three bones are one of each.
@@ -114,19 +124,21 @@ the seven bands falls clean by itself once nearly done.
 
 **To fit:** the bone's drawing is cut into seven pieces (`Dig.cuts`, from the drawing and the bone's number in
 `D.DIG.cuts`, the same on every screen), and its outline shows the cracks; tap a piece to turn it, drag it to its
-place; a wrong place costs nothing, and after two tries the right one glows.
+place (on touch it floats above the finger, and either of the two on the place will do); a wrong place costs nothing,
+and after two tries the right one glows.
 
 **No piece looks like another**, or like itself the wrong way round, so nothing that seems to fit is refused:
-`test.js` draws all 14 bones with a small canvas of its own (`testpen.js`), compares every two pieces in every turn,
+`test.js` draws all 42 bones to fit with a small canvas of its own (`testpen.js`), compares every two pieces in every turn,
 and names the ones that are 75% or more the same shape. A new bone to fit, or one drawn differently, needs a number
 in `D.DIG.cuts` that passes; try some until one does. All three have keys too (arrows, Space, Enter), get harder
 from creature to creature (`mud`, `lump`, `blast`, `turned`) and fill the same seven bits of the save (`dig.b`); a
 save with tunnels in it is always a bone to dig, so bones begun before the other jobs existed end the way they
-began. A bone takes about a minute, and is +1% on every sale for good (`core.dig.mult()`, in `saleMult`), +42% in
-all. Helpers, managers and time away never dig. The patch of bone n is the same for everybody (`MLDig.site(n)`),
+began. A bone takes about a minute, and is +1% on every sale for good (`core.dig.mult()`, in `saleMult`), +42% for
+the first round and +252% for all three. Helpers, managers and time away never dig. The patch of bone n is the same for everybody (`MLDig.site(n)`),
 half-dug tunnels are saved, and the mine goes on selling, quietly, behind it (`QUIET` in `game.js`). The dig opens
-from the second line of the goal box, the cave, and the menu. New bones only go at the end of `D.DIG.list`, each
-with a drawing in `bones.js` and its Spanish in `es.js`.
+from the second line of the goal box, the cave, and the menu. For more
+bones add a round at the end of `D.DIG.rounds` (its colours in `SKIN` in `bones.js`, numbers for its bones to fit in
+`D.DIG.cuts`), never a creature to `D.DIG.list`: the count in every save goes by six creatures a round.
 
 **The Golden Headframe** (`D.TOWER`, `S.tower`) is the goal that never runs out: it opens with the last mine, each
 floor is +10% on every sale for good and every fifth one +75% (`core.towerAdd`, worked out from the number of floors,
@@ -178,9 +190,9 @@ the Foreman, the break room and the Supervisor; then 14 for after the first cash
 an endless "Earn $X in all" goal ("Cash in for Stars" is never the big line: the box names the cheapest thing left
 to build and in which mine, `goalNow` in `game.js`, and once cashing in is worth it that is the second line,
 `starLine`, so somebody who never does it is not stuck), and once every shaft is built the next floor of the Golden
-Headframe; Auto-Run counts as done the goals to hire things it replaces, `core.goalCount`; 64 trophies: the first 32
+Headframe; Auto-Run counts as done the goals to hire things it replaces, `core.goalCount`; 69 trophies: the first 32
 (including
-Rise and shine, Full crew, Clipboard king and Autopilot) pay 2% each for good; the other 32 (`sec` in `D.TROPHIES`,
+Rise and shine, Full crew, Clipboard king and Autopilot) pay 2% each for good; the other 37 (`sec` in `D.TROPHIES`,
 December 2026) are for day 4 and on, when a visit is often only building up again: things you do and collect that a
 cash-in does not take away (slackers woken, taps, bones, Stars, floors of the Golden Headframe). They pay 10 minutes
 of income once, not 2%: at 2% each the whole game was a day and a half shorter. Several won at one moment (an old

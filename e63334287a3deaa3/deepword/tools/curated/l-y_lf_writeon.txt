@@ -35,6 +35,71 @@ Cast
 Window
 Canvas
 --- 30
+Letter
+Newspaper
+Magazine
+Check
+Test
+Homework
+Shoes
+Hat
+Car
+Floor
+Door
+Mirror
+Fabric
+Binder
+Calendar
+Planner
+Dry erase board
+Street
+Paper bag
+Paper plate
+Concrete
+Driveway
+Face
+Leg
+Balloon
+Plate
+Mug
+Clipboard
+Textbook
+Map
+Stone tablet
+Fence
+Metal
+Plastic
+Tape
+Label
+Backpack
+Jeans
+Locker
+Snow
+Dirt
+Laptop
+Egg
+Pumpkin
+Photo
+Ticket
+Sign
+Back
+Foot
+Nails
+Forehead
+Stomach
+Legal pad
+Slate
+Money
+Sketchbook
+Contract
+Paper towel
+Bathroom wall
+School desk
+Scroll
+Toilet paper
+Person
+Lined paper
+sand
 
 [lure]
 Stone
@@ -46,7 +111,6 @@ Smartboard
 [gem]
 Papyrus
 Fogged-up mirror
-Sand
 Cake
 Cast on a broken arm
 Clay tablet
@@ -81,12 +145,12 @@ Attendance sheet
 Worksheet
 Scantron|answer sheet|bubble sheet
 Blue book|exam blue book
-Exercise book
+Exercise book|jotter
 Copybook
 Workbook
 Activity book
 Puzzle book
-Crossword
+Crossword|crossword puzzle
 Sudoku
 Word search
 Mad Libs
@@ -145,14 +209,14 @@ Ceiling
 Table|tabletop
 Picnic table
 Chair
-Pillowcase
+Pillowcase|pillow
 Lunchbox
 Water bottle
 Tumbler
 Wine glass
 Bottle
-Soda can
-Tin can
+Soda can|can
+Tin can|tin
 Solo cup|plastic cup
 Styrofoam cup
 Gourd
@@ -186,7 +250,7 @@ Sweatshirt
 Tote bag
 Lab coat
 Apron
-Prescription pad
+Prescription pad|prescription
 Order pad|guest check|order book
 Bowling score sheet
 Baseball bat
@@ -202,8 +266,8 @@ Vinyl record|record sleeve
 Album cover
 CD
 DVD
-Cassette label|cassette tape
-Floppy disk label
+Cassette label|cassette tape|cassette
+Floppy disk label|floppy disk
 Concert program|program
 Playbill
 Ticket stub
@@ -223,12 +287,12 @@ Shipping container
 Pallet
 Crate
 Barrel
-Plank|wooden board
+Plank|wooden board|wood board|board of wood|wood plank
 Cork board|corkboard
-Chalkboard wall|chalkboard paint
+Chalkboard wall|chalkboard paint|blackboard paint
 Sandwich board|a-frame sign|chalkboard sign
 Lightboard|light board
-Transparency|overhead transparency
+Transparency|overhead transparency|overhead projector
 Acetate
 Laminated sheet|laminated paper
 Sheet protector
@@ -243,15 +307,15 @@ Tanzaku|tanabata wish strip
 Bamboo slips
 Birch bark letter
 Oracle bone
-Animal hide|hide
+Animal hide|hide|animal skin|animal skins
 Deerskin
 Buffalo hide
 Linen
 Dollar bill
-Beach ball
+Beach ball|ball
 Paddle
 Clothespin
-Popsicle stick|craft stick
+Popsicle stick|craft stick|lolly stick|lollipop stick
 Tongue depressor
 Paint stirrer|paint stick
 Terracotta pot|clay pot|flower pot
@@ -267,7 +331,7 @@ Back of a receipt
 Back of an envelope
 iPad
 Drawing tablet|graphics tablet|wacom
-Touchscreen
+Touchscreen|screen
 reMarkable|e ink tablet
 Chromebook
 Notion
@@ -285,7 +349,7 @@ Wattpad
 Substack
 Medium
 Forum
-Wiki
+Wiki|wikipedia
 Jamboard|online whiteboard
 Miro
 Comment section
@@ -317,7 +381,6 @@ Music staff paper|manuscript paper
 Score pad|scorepad
 Golf scorecard
 Yahtzee score card
-Bingo dauber card
 Tally sheet
 Chore chart
 Sticker chart|reward chart
@@ -325,14 +388,11 @@ Family calendar
 Fridge magnet whiteboard|magnetic whiteboard
 Chalk slate
 Hornbook
-Abacus card
 Cardboard sign|protest sign
 Picket sign
 Poster tube
 Corrugated plastic|coroplast
 Vinyl banner
-Window chalk marker|window markers
-Car paint|car marker
 Light-up board|led writing board
 Magic slate|wunder slate
 Water drawing mat|aquadoodle
@@ -342,7 +402,6 @@ Scroll paper
 Gold leaf
 Copper plate
 Tin foil
-Wax seal
 Candle wax
 Soap bar
 Bar of chocolate
@@ -357,3 +416,70 @@ Peanut shell
 Popcorn bag
 Cereal bowl
 Ice cream cone
+Jacket|denim jacket|jean jacket
+Bus|school bus
+Building|buildings
+Marble|granite
+VHS tape
+Person|people|human|a person|your friend|a friend
+Essay|report|book report
+Christmas list|wish list
+Cave wall|cave|cave walls
+Pyramid|pyramids
+Socks|sock
+Coaster|beer mat|beermat
+Matchbook|matchbox
+Bible|the bible
+Tarp
+Paper|computer paper|page|pages|piece of paper|blank paper|white paper|a4 paper|a4|regular paper
+Whiteboard|board|whiteboard wall|whiteboard table|white boards
+Notebook|note book|jotter pad
+Skin|body|your body|human skin
+Arm|my arm|your arm|arms
+Hand|my hand
+Kindle Scribe|kindle
+Clay tablet|clay
+Dirt|ground|the ground
+Dirty car window|dusty car|dusty window
+Cast|a cast|plaster cast|plaster|leg cast|arm cast|broken leg cast
+Cast on a broken arm|broken arm
+File folder|file|files
+Bathroom stall|toilet stall|toilet door
+Wall|graffiti wall|graffiti
+Train|subway|subway train
+Tombstone|headstone|grave
+Sign|yard sign|street sign
+Paper bag|bag
+Photo|back of a photo|picture|back of a picture|photograph
+Easel pad|easel
+Stomach|belly|tummy
+Invitation|wedding invitation
+To-do list|list
+Scratch paper|scrap paper|scrap of paper
+Word document|microsoft word|word doc|ms word
+Facebook wall|facebook
+Band-Aid|bandage|plaster strip
+Face mask|mask
+Eraser|rubber
+Glass jar|jar
+Sketchbook|drawing pad|drawing book|art book
+Form|medical form|application|job application|forms|paperwork
+Fogged-up mirror|steamed up window|steamy window|steamy mirror|fogged up window
+Grain of rice|rice
+Dry erase board|dry erase
+Notepad|note|notes|note paper|writing pad|pad|pad of paper
+Notes app|phone notes
+Test|quiz
+Homework|homework sheet
+Homework|assignment
+Shoes|white shoes
+Money|dollar|bank note
+Letter|love letter
+Sidewalk|side walk
+Construction paper|colored paper|coloured paper|card paper
+
+[drop]
+rolling paper roll
+quilling
+phone notes
+masking tape on a cup

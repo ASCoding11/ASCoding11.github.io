@@ -162,7 +162,6 @@ Snow Polo
 Yak Polo
 Segway Polo
 Camel Polo
-Cycle Polo
 Hardcourt Bike Polo
 Intercrosse
 Field Lacrosse
@@ -193,11 +192,9 @@ Teamgym
 Rowing Eights
 Gig Rowing
 Surfboat Racing
-Brannbal
 Over the Line
 Town Ball
 Vintage Base Ball
-Bandy Rink
 Para Ice Hockey
 Goaltimate
 Double Disc Court
@@ -363,9 +360,7 @@ Rarajipari
 Pelota purepecha
 Chaza
 Escaramuza
-kayak polo
 grass volleyball
-softball slowpitch
 corkball
 beach cricket
 tape ball cricket
@@ -525,3 +520,14 @@ rounder
 t ball
 octopush
 murderball
+nrl
+gaelic
+hurley
+sepak
+corfball
+beach football
+sit volleyball
+laser quest
+paintballing
+walking soccer
+sandball

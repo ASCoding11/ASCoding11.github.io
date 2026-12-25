@@ -63,13 +63,6 @@ yerevan
 baku
 ankara
 
-[lure]
-# Reykjavik and Ljubljana are the list's own lures: the two "clever" European capitals pay 30 here.
-
-[deep]
-# Nothing to write: the microstate capitals, Podgorica, Chisinau, Pristina and the six territory capitals are deep
-# because no said line names them.
-
 [gem]
 # Montenegro, Moldova, Kosovo and three of the microstates.
 podgorica
@@ -146,5 +139,4 @@ tiraspol
 longyearbyen
 sukhumi
 tskhinvali
-
-[drop]
+oslow
