@@ -117,6 +117,14 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.11', title: 'Melon Merge: calmer with reduced motion', kind: 'fix',
+     tags: ['Melon Merge'], items: [
+      'If your device is set to reduce motion, the box no longer shakes or flashes on big merges.']},
+    {date: '2026-12-25', version: '2.233.10', title: 'Tower Defense: quicker to start', kind: 'fix',
+     tags: ['Tower Defense'], items: [
+      'The menu now answers while the island is still being built behind it.',
+      'Play solo on the map shown behind the menu starts without building the island a second time.',
+      'A paused solo game stops redrawing the board, so your computer can rest.']},
     {date: '2026-12-25', version: '2.233.9', title: 'Handwriting Typewriter keeps your accents and symbols', kind: 'fix',
      tags: ['Handwriting Typewriter'], items: [
       'Accents show up now, so café and résumé look right.',
