@@ -8,6 +8,10 @@ city, versions to raise, traps) and `slickwater.md` (the game, its owners' rules
 - That session had a real browser (Chromium with software drawing, no graphics card). It played the missions, ran the checks below and
   mended what they showed. Pull request 1191 lists the changes.
 
+- **On a phone, before it is on the site:** Cloudflare puts every push of the branch at `https://claude-ecstatic-allen-1pgd6h.ascoding11-github-io.pages.dev`. Open the admin page at that address (not on
+  ascoding11.com: the preview flag and the save belong to one address), unlock it and press Grand Burglary (preview). Loaded from there on 25 December into the first mission without an error. Its scripts come as
+  6.9 MB there (Cloudflare packs less tightly than `gzip -9`, 5.9), half of them the landmarks.
+
 ## Rules to keep
 
 - Pull request 980 does not go into `main` without an owner's yes. The question of the older outside art (77 people models,
@@ -42,24 +46,25 @@ Run in a real browser since (25 December), all pass unless it says otherwise:
   `scars-check`: only its time on a busy machine. Run both again on a quiet one.
 - Later the same day also: cars-bridges, harbor-escape, harbor-police, helis, helis-phone, highline-people,
   hung-check, idlers-check, inside-check, jobs-check, jump-check, kinds-check, landings-check, landmarks-drive,
-  landmarks-hudson, landmarks-plaza, landmarks-un, landmarks-walks, lanes-check, ledge-check, lots-check,
-  marina-check, move-check, packs-check, pad-check, parks-check, patrol-up-check, people-check, pier42-check,
-  places-check, play-check, railcut-check, railing-check, ramps-check, reach-check, rhythm-check, riders, river-check,
-  roof-check, roofdoor-check, roofs, roofs-check, rooms-auction, rooms-bank, rooms-cellar, rooms-chromediner,
-  rooms-church, rooms-clock, rooms-clockhotel, rooms-concourse, rooms-cost, rooms-counter, rooms-daisys, rooms-flat,
-  rooms-gallery, rooms-home, rooms-jewel, rooms-longshelf, rooms-map, rooms-monarch, rooms-nine, rooms-office,
-  rooms-penthouse, rooms-pier, rooms-quiet, rooms-rob, rooms-seaport, rooms-shops, rooms-shut, rooms-sit,
-  rooms-stacks, rooms-station, rooms-subway, rooms-tower, rooms-up, rooms-upstairs, saddle-check, schools-check,
-  shore-check, sights-check, slab-check, slips-check, spots-check, stand, stops, story-cards, stranger-park,
-  street-shot, stuck-check, swim-check, switch-check, terminal-check, terminal-drive, through-check, thumb-check,
-  thumb-fights, tight-check, traffic-play, transit, trunks, trunks-check, units, villages-escape, villages-garden,
-  villages-greens, wayout-check, wedding-check, weigh, window-check, yards-check.
+  landmarks-hudson, landmarks-local, landmarks-plaza, landmarks-un, landmarks-walks, lanes-check, ledge-check,
+  lots-check, marina-check, move-check, packs-check, pad-check, parks-check, patrol-up-check, people-check,
+  pier42-check, places-check, play-check, railcut-check, railing-check, ramps-check, reach-check, rhythm-check,
+  riders, river-check, roof-check, roofdoor-check, roofs, roofs-check, rooms-auction, rooms-bank, rooms-cellar,
+  rooms-chromediner, rooms-church, rooms-clear, rooms-clock, rooms-clockhotel, rooms-concourse, rooms-corner,
+  rooms-cost, rooms-counter, rooms-daisys, rooms-flat, rooms-gallery, rooms-home, rooms-jewel, rooms-longshelf,
+  rooms-map, rooms-monarch, rooms-nine, rooms-office, rooms-penthouse, rooms-pier, rooms-quiet, rooms-rob,
+  rooms-seaport, rooms-shops, rooms-shut, rooms-sit, rooms-stacks, rooms-station, rooms-subway, rooms-tower, rooms-up,
+  rooms-upstairs, saddle-check, schools-check, shore-check, sights-check, slab-check, slips-check, spots-check, stand,
+  stops, story-cards, stranger-park, street-shot, stuck-check, swim-check, switch-check, terminal-check,
+  terminal-drive, through-check, thumb-check, thumb-fights, tight-check, traffic-play, transit, trunks, trunks-check,
+  units, villages-escape, villages-garden, villages-greens, wayout-check, wedding-check, weigh, window-check,
+  yards-check.
 - Not compared since: street-check, rooms-doors, rooms-fronts, boards-check, doubles-check, friends-check, corners-check, cover-check, crowd-stays, cars-nudge, cans, blind-check.
 
 Not run yet when this was written (strike out what the pull request says has passed since):
 
-landmarks-local mission-fights outings-check panes-check plazas-check police-play rooftops-check rooms-clear
-rooms-corner scars-check shapes-check spots-play switchyard-check tables-check under-check view-check walk-check
+mission-fights outings-check panes-check plazas-check police-play rooftops-check scars-check shapes-check spots-play
+switchyard-check tables-check under-check view-check walk-check
 
 Plain-node tests (run with `node`, not through `tests/play.js`): list-check, cars-rows, flat-check, roads-check, bump-check,
 cabs-check, story-check, traffic-check. Also outside the 210 and not run: cars-check, streets-check, shops-check, rooms-check,
