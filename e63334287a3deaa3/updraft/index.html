@@ -174,6 +174,7 @@ details[open] summary::before{content:'− '}
 body.touch #touch{display:block}
 #tLook{position:absolute;inset:0;pointer-events:auto;touch-action:none}
 #tStick{position:absolute;left:calc(22px + env(safe-area-inset-left,0px));bottom:calc(22px + env(safe-area-inset-bottom,0px));width:128px;height:128px;border-radius:50%;background:rgba(10,16,32,.32);border:2px solid rgba(255,255,255,.45);pointer-events:auto;touch-action:none}
+#tStick::before{content:'';position:absolute;inset:-26px;border-radius:50%}   /* a thumb that lands beside it still counts */
 #tStick i{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 2px 8px rgba(0,0,0,.35)}
 .tb{position:absolute;pointer-events:auto;touch-action:none;border-radius:50%;border:2px solid rgba(255,255,255,.6);background:rgba(10,16,32,.42);color:#fff;font:800 13px var(--f);letter-spacing:.04em;text-transform:uppercase;padding:0;display:flex;align-items:center;justify-content:center;-webkit-user-select:none;user-select:none}
 .tb.on{background:rgba(255,179,71,.85);color:#2a1405;border-color:#fff}
@@ -355,6 +356,7 @@ body.touch #spec{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
         <button class="btn go big" id="resume" type="button">Keep climbing</button>
         <button class="btn" id="copyInvite" type="button" hidden>Copy invite link</button>
         <p class="msg" id="inviteMsg"></p>
+        <div data-pad-list hidden></div>
         <div class="menu-btns" style="margin-top:0">
           <button class="btn" id="keysPause" type="button">Controls</button>
           <button class="btn" id="setPause" type="button">Settings</button>
@@ -418,6 +420,7 @@ body.touch #spec{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
 <script src="pieces.js"></script>
 <script src="climber.js"></script>
 <script src="../keybinds.js"></script>
+<script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
 <script src="../netsmooth.js"></script>
 <script>
 /*CORE-START*/
@@ -3359,15 +3362,15 @@ function updateSecrets(dt){
     const lv=M.ecab.leaves;lv.ef[0].position.x=-.31-f*.6;lv.ef[1].position.x=.31+f*.6;lv.eb[0].position.x=-.31-b*.6;lv.eb[1].position.x=.31+b*.6;
     M.ecab.position.y=ecabY;
   }
-  // the lift and the elevator: hold the lift key (or Jump on a touch screen) for a second on the spot
-  const spot=liftSpot(),hold=!!spot&&(KB.held('lift',keys)||isTouch&&!!tAct.jump);
+  // the lift and the elevator: hold the lift key (or Jump on a touch screen or a controller) for a second on the spot
+  const spot=liftSpot(),hold=!!spot&&(KB.held('lift',keys)||(isTouch||PAD.on)&&!!tAct.jump);
   if(spot!==liftHoldK){liftHoldK=spot;liftHoldT=0}
   liftHoldT=hold?liftHoldT+dt:0;
   if(hold&&liftHoldT>=LIFT_HOLD){liftHoldT=0;startRide(spot)}
   // prompt
-  const hk=spot&&!ride?'hold|'+isTouch:'';
+  const hk=spot&&!ride?'hold|'+(PAD.on?PAD.name('a'):isTouch):'';
   if(hk!==secretMesh.prompt){secretMesh.prompt=hk;$('doorHint').hidden=!hk;
-    if(hk)$('doorHint').innerHTML=isTouch?'Hold <kbd>Jump</kbd>':'Hold <kbd>'+esc(KB.short('lift'))+'</kbd>'}
+    if(hk)$('doorHint').innerHTML=PAD.on?'Hold <kbd>'+PAD.name('a')+'</kbd>':isTouch?'Hold <kbd>Jump</kbd>':'Hold <kbd>'+esc(KB.short('lift'))+'</kbd>'}
   if(hk){const f=Math.round(clamp(liftHoldT/LIFT_HOLD,0,1)*100);$('doorHint').style.background=f?'linear-gradient(90deg,rgba(255,179,71,.35) '+f+'%,rgba(10,16,32,.7) '+f+'%)':''}
   else if($('doorHint').style.background)$('doorHint').style.background='';
 }
@@ -3427,6 +3430,7 @@ const KB=Keybinds.create({
 });
 const keys={},tAct={};const tMove={on:false,x:0,y:0};let tSprint=false;
 const held=id=>!!tAct[id]||KB.held(id,keys);
+const toggleSprint=()=>{tSprint=!tSprint;$('tSprint').classList.toggle('on',tSprint)};
 const inp={x:0,z:0,sprint:false,jump:false};
 function readInput(){
   inp.x=inp.z=0;inp.sprint=false;inp.jump=false;
@@ -3458,7 +3462,7 @@ addEventListener('keydown',e=>{
   if(KB.is('zoomIn',c))zoom(-1);else if(KB.is('zoomOut',c))zoom(1);
 });
 addEventListener('keyup',e=>{keys[e.code]=false});
-addEventListener('blur',()=>{for(const k in keys)keys[k]=false;for(const k in tAct)tAct[k]=false});
+Controls.letGo(()=>{for(const k in keys)keys[k]=false;for(const k in tAct)tAct[k]=false});
 // Zooming in past the closest third-person view goes to first person; zooming out of first person comes back.
 // (A short pause after a switch, so one flick of a trackpad doesn't switch twice.)
 function zoom(d){
@@ -3482,9 +3486,28 @@ canvas.addEventListener('pointerdown',e=>{
   if(G.spec&&document.pointerLockElement){cycleSpec(1);return}
   if(!document.pointerLockElement)requestLock();
 });
-function requestLock(){if(isTouch||document.pointerLockElement||G.mode!=='play'||TEST)return;try{const p=canvas.requestPointerLock();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+function requestLock(){if(isTouch||PAD.on||document.pointerLockElement||G.mode!=='play'||TEST)return;try{const p=canvas.requestPointerLock();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
 function setTouchUI(on){isTouch=on;document.body.classList.toggle('touch',on);$('touchNote').hidden=!on}
 addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&!isTouch)setTouchUI(true)},true);
+// Controllers (../controls.js): the left stick is the touch stick, and the buttons feed the same places as the touch buttons
+const PAD=Controls.pad({
+  playing:()=>G.mode==='play'&&!G.paused&&$('win').hidden&&$('settings').hidden&&$('confirm').hidden&&!KB.busy(),
+  move:(x,y)=>{tMove.x=x;tMove.y=y;tMove.on=!!(x||y)},
+  look:(x,y,dt)=>look(x,y*.68,3.4*dt),
+  buttons:{a:'jump',rt:'sprint',ls:'run',lt:'slowmo',b:'stop',y:'view',lb:'zoomOut',rb:'zoomIn'},
+  labels:{jump:'Jump',sprint:'Sprint',run:'Sprint (on or off)',slowmo:'Slow motion',view:'First / third person',zoomOut:'Camera farther',zoomIn:'Camera closer'},
+  press:(a,on)=>{
+    if(on)initAudio();
+    if(G.spec){if(on&&a==='stop')stopSpectate();else if(on&&(a==='jump'||a==='zoomIn'))cycleSpec(1);return}
+    if(a==='jump'||a==='sprint'||a==='slowmo')tAct[a]=on;
+    else if(!on)return;
+    else if(a==='run')toggleSprint();else if(a==='view')toggleView();else if(a==='zoomIn')zoom(-1);else if(a==='zoomOut')zoom(1);
+  },
+  pause:()=>showPause(),
+  resume:()=>{if($('settings').hidden&&$('confirm').hidden&&$('win').hidden&&!KB.busy())resume()},
+  first:'#setDone,#confirmNo,#winStay,#resume,#play',
+  change:on=>{if(on)unlock();else if(tSprint&&!isTouch)toggleSprint()}
+});
 // touch: a stick, drag anywhere else to look (pinch to zoom), Jump (hold for full height), Sprint (toggle), Slow (hold), pause
 (function(){
   const lk=$('tLook'),pts=new Map();let pinch=0,tapT=0,tapMoved=0;
@@ -3503,7 +3526,7 @@ addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&!isTouch)setTouch
   st.addEventListener('pointerup',sEnd);st.addEventListener('pointercancel',sEnd);
   const btn=(id,down,up)=>{const el=$(id);el.addEventListener('pointerdown',e=>{e.preventDefault();initAudio();try{el.setPointerCapture(e.pointerId)}catch(_){}down(el)});const f=()=>up&&up(el);el.addEventListener('pointerup',f);el.addEventListener('pointercancel',f);el.addEventListener('contextmenu',e=>e.preventDefault())};
   btn('tJump',el=>{tAct.jump=true;el.classList.add('on')},el=>{tAct.jump=false;el.classList.remove('on')});
-  btn('tSprint',el=>{tSprint=!tSprint;el.classList.toggle('on',tSprint)});
+  btn('tSprint',()=>toggleSprint());
   btn('tSlow',el=>{tAct.slowmo=true;el.classList.add('on')},el=>{tAct.slowmo=false;el.classList.remove('on')});
   btn('tView',()=>{if(G.mode==='play'&&!G.paused&&!G.spec)toggleView()});
   btn('tMenu',()=>{for(const k in tAct)tAct[k]=false;if(G.spec){stopSpectate();return}if(G.mode==='play'&&!G.paused)showPause()});
@@ -3700,9 +3723,10 @@ function updateHud(dt){
   $('barFill').style.height=clamp(y/BAR*100,0,100)+'%';$('barBest').style.bottom=clamp(run.maxY/BAR*100,0,100)+'%';
   // hints
   let h='';
-  if(!isTouch){h=G.spec?'<span><kbd>'+esc(KB.short('next'))+'</kbd> or click: next climber</span><span><kbd>Esc</kbd> stop watching</span>':'<span><kbd>'+esc(['forward','left','back','right'].map(a=>KB.short(a)).join(' '))+'</kbd> move</span><span><kbd>'+esc(KB.short('jump'))+'</kbd> jump</span><span><kbd>'+esc(KB.short('sprint'))+'</kbd> sprint</span><span><kbd>'+esc(KB.short('slowmo'))+'</kbd> slow-mo in the air</span><span><kbd>'+esc(KB.short('view'))+'</kbd> '+(view==='fp'?'third':'first')+' person</span><span><kbd>Wheel</kbd> zoom</span><span><kbd>'+esc(KB.short('restart'))+'</kbd> hold to restart</span><span><kbd>Esc</kbd> pause</span>'}
+  if(PAD.on)h=G.spec?'<span><kbd>'+PAD.name('a')+'</kbd> next climber</span><span><kbd>'+PAD.name('b')+'</kbd> stop watching</span>':'';
+  else if(!isTouch){h=G.spec?'<span><kbd>'+esc(KB.short('next'))+'</kbd> or click: next climber</span><span><kbd>Esc</kbd> stop watching</span>':'<span><kbd>'+esc(['forward','left','back','right'].map(a=>KB.short(a)).join(' '))+'</kbd> move</span><span><kbd>'+esc(KB.short('jump'))+'</kbd> jump</span><span><kbd>'+esc(KB.short('sprint'))+'</kbd> sprint</span><span><kbd>'+esc(KB.short('slowmo'))+'</kbd> slow-mo in the air</span><span><kbd>'+esc(KB.short('view'))+'</kbd> '+(view==='fp'?'third':'first')+' person</span><span><kbd>Wheel</kbd> zoom</span><span><kbd>'+esc(KB.short('restart'))+'</kbd> hold to restart</span><span><kbd>Esc</kbd> pause</span>'}
   if(hudCache.hint!==h){hudCache.hint=h;$('hint').innerHTML=h}
-  setHidden('lockHint',isTouch||TEST||!!document.pointerLockElement||G.paused||!$('win').hidden);
+  setHidden('lockHint',isTouch||PAD.on||TEST||!!document.pointerLockElement||G.paused||!$('win').hidden);
   setHidden('fpDot',isTouch||!fpOn()||G.paused||!$('win').hidden||!$('settings').hidden||KB.busy());
   setHidden('restartHold',G.hold<.15);if(G.hold>=.15){$('holdArc').setAttribute('stroke-dashoffset',String(170*(1-clamp(G.hold/1.2,0,1))))}
   // spectating
@@ -4092,6 +4116,7 @@ function tick(dt){
 }
 function frame(t){
   const dt=Math.min(.05,Math.max(0,(t-last)/1000));last=t;
+  PAD.poll();   // before the step, so a press counts in this very frame
   try{tick(dt);if(!G.noRender)renderAll()}catch(err){console.error(err)}
   requestAnimationFrame(frame);
 }
