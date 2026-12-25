@@ -1,0 +1,21 @@
+{
+  "kind": "fix",
+  "title": "Pitchside: a much faster start",
+  "tags": [
+    "Pitchside"
+  ],
+  "items": [
+    "The menu is up in well under a second on a computer, instead of a second and a half or more, and the stadium is built behind it.",
+    "Once the stadium is up, Kick off starts at once if you keep the two clubs from the menu, and so does Play again.",
+    "Each picture takes less work to draw, so matches run smoother on slower computers.",
+    "The game needs less memory, and a paused match rests."
+  ],
+  "es": {
+    "Pitchside: a much faster start": "Pitchside: empieza mucho antes",
+    "Pitchside": "Pitchside",
+    "The menu is up in well under a second on a computer, instead of a second and a half or more, and the stadium is built behind it.": "El menú aparece en bastante menos de un segundo en el ordenador, en vez de un segundo y medio o más, y el estadio se construye detrás.",
+    "Once the stadium is up, Kick off starts at once if you keep the two clubs from the menu, and so does Play again.": "Cuando el estadio está listo, el partido empieza al instante si mantienes los dos clubes del menú, y también al jugar otra vez.",
+    "Each picture takes less work to draw, so matches run smoother on slower computers.": "Dibujar cada imagen cuesta menos trabajo, así que los partidos van más fluidos en ordenadores lentos.",
+    "The game needs less memory, and a paused match rests.": "El juego necesita menos memoria, y un partido en pausa descansa."
+  }
+}

@@ -123,6 +123,31 @@ player or goal, that is out of the picture. The default camera is a lower, close
 wide one (saved as `cam: 'wide'`). The scene has no fog: it misfired on some frames and washed out the far half of
 the pitch.
 
+**Loading**: the menu is plain HTML and shows before the scripts are in; a small script under it fills in the sound
+and the record and remembers a button pressed that early (`early`), which is pressed again at the end of the main
+script. Behind it `building()` makes the officials, 22 men and the grass in steps of about 10 ms (`run()`, `STAGE`),
+waits up to 1.5 s for the lettering, gets every shader ready one by one (`shaders()`) and draws each thing once onto
+a picture of 4 dots nobody sees (`drawOnce()`); only then does `arrive()` start the match behind the menu. Kick off
+before that, or with other clubs, waits behind the loading screen (`kickOff()`). Tests don't wait: `startGame()`
+calls `finish()`, which makes the rest at once. Anything new that is drawn in a match should be in the scene when
+`drawOnce()` runs, or its first showing is a hitch. Both waits for the graphics chip end after about a
+second, so one that never answers can't keep a player out (and the tests' own clock can't run out first).
+
+**What is kept**: the men stay for the next match (`spare`, `fits()`, `manFor()`, which puts one back as he was on
+the day he was made, so anything new that a match changes on a man has to be reset there); men and kits of clubs no
+longer playing are thrown away in `newPlayers()`. The grass is painted again only when the home club or the look's
+mowing changes (`setPitch()`, `cut()`). `send()` gives a kit or the grass to the graphics chip and empties its
+canvas (they were 110 MB, held twice), so nothing may draw on that canvas later: paint a new one, as `repaint()`
+does when the lettering comes late or the browser loses its graphics. Only the game's own kits and grass go
+premultiplied (`solid`); some of a look's shirts glow where the picture is see-through and would come out dark. The
+Locker has its own renderer, so it asks `kitTex()` for a copy that keeps its canvas (`fine`).
+
+**Drawing order**: the pitch, the ground around it and the sky are drawn last (`renderOrder` 1 to 3), only where
+nothing covers them, which saves about a fifth of a picture. A paused match is drawn twice and then not at all;
+whatever changes the picture while it is paused has to call `stir()` (clicks, keys, a resize and new looks do). Not
+solved: on a computer that draws without a graphics card, at the lowest sharpness, the far part of the grass now and
+then shows as flat green for a moment. It did that before too, and lowering the ground under the pitch doesn't cure it.
+
 **Difficulty** (`DIFFS`: Amateur, Pro, World Class) changes only the computer's team: pace, thinking time, tackling,
 shooting, passing, marking, reading passes, its keeper and how many close you down. Your AI teammates and keeper use
 `MINE`.
