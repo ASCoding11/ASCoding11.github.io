@@ -117,6 +117,14 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.230.11', title: 'Boostball online: matches that survive a bad signal', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'Everyone\'s clock now matches, so nobody gets away early at kickoff.',
+      'Lost your signal for a moment? You come back to the right score, ball and car.',
+      'Friends who join at the same moment are split onto two teams.',
+      'If the player running the match leaves, the bots and the ball carry on.',
+      'Bots in online rooms play as smart as Pro bots in practice.',
+      'Head-on clashes keep the ball in play online too.']},
     {date: '2026-12-24', version: '2.230.10', title: 'Battle Royale: weapon names fit in small windows too', kind: 'fix',
      tags: ['Battle Royale'], items: [
       'Crowbar and Shotgun now show in full in the hotbar, even when the game\'s window is small on a computer.']},
