@@ -1,0 +1,19 @@
+{
+  "kind": "fix",
+  "title": "The Docket reads your own homework list",
+  "tags": [
+    "Docket"
+  ],
+  "items": [
+    "Type or paste your own homework list in the Docket, one per line, like “Math p. 112 due Friday”, and it finds the dates.",
+    "It reads today, tomorrow, weekday names and dates like 1/12 at 11:59pm.",
+    "A line with no date is pointed out instead of going missing."
+  ],
+  "es": {
+    "The Docket reads your own homework list": "El Docket lee tu propia lista de tareas",
+    "Docket": "Docket",
+    "Type or paste your own homework list in the Docket, one per line, like “Math p. 112 due Friday”, and it finds the dates.": "Escribe o pega tu propia lista de tareas en el Docket, una por línea, como “Math p. 112 due Friday”, y encuentra las fechas.",
+    "It reads today, tomorrow, weekday names and dates like 1/12 at 11:59pm.": "Entiende hoy, mañana, los días de la semana y fechas como 1/12 a las 11:59pm, escritas en inglés.",
+    "A line with no date is pointed out instead of going missing.": "Si una línea no tiene fecha, te lo dice en vez de perderla."
+  }
+}
