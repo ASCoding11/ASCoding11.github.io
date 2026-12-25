@@ -114,6 +114,8 @@ details[open] summary::before{content:'− '}
 #altBox{position:absolute;left:calc(18px + env(safe-area-inset-left,0px));top:calc(14px + env(safe-area-inset-top,0px));line-height:1}
 #alt{font-weight:900;font-size:58px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 #alt small{font-size:26px;font-weight:700;margin-left:3px;opacity:.85}
+.zl{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 9px}
+#zoneUp{font-weight:800;font-size:13px;color:#ffc56b;white-space:nowrap;font-variant-numeric:tabular-nums}
 #zoneName{display:block;margin-top:6px;font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
 #runStats{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .chip{background:rgba(10,16,32,.55);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:5px 9px;font-weight:700;font-size:13px;font-variant-numeric:tabular-nums;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);text-shadow:none}
@@ -172,6 +174,7 @@ details[open] summary::before{content:'− '}
 
 /* ---------- touch controls (touch screens only) ---------- */
 #touch{display:none;position:absolute;inset:0;pointer-events:none}
+body:not(.touch) .tonly{display:none}
 body.touch #touch{display:block}
 #tLook{position:absolute;inset:0;pointer-events:auto;touch-action:none}
 #tStick{position:absolute;left:calc(22px + env(safe-area-inset-left,0px));bottom:calc(22px + env(safe-area-inset-bottom,0px));width:128px;height:128px;border-radius:50%;background:rgba(10,16,32,.32);border:2px solid rgba(255,255,255,.45);pointer-events:auto;touch-action:none}
@@ -195,6 +198,7 @@ body.touch .menu-btns{grid-template-columns:1fr}
 body.touch #alt{font-size:38px}
 body.touch #alt small{font-size:18px}
 body.touch #zoneName{font-size:10.5px;margin-top:4px}
+body.touch #zoneUp{font-size:11.5px}
 body.touch #runStats{margin-top:6px;gap:5px}
 body.touch .chip{font-size:11.5px;padding:3px 7px}
 body.touch .chip i{font-size:9.5px}
@@ -221,8 +225,10 @@ body.touch #spec{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
   body.touch #tSlow{width:56px;height:56px;right:calc(114px + env(safe-area-inset-right,0px));bottom:calc(86px + env(safe-area-inset-bottom,0px))}
   body.touch #tView{width:46px;height:46px;right:calc(39px + env(safe-area-inset-right,0px));bottom:calc(108px + env(safe-area-inset-bottom,0px))}
   body.touch #tView svg{width:23px;height:23px}
-  body.touch #toast{top:18%}
-  body.touch #toast b{font-size:26px}
+  /* height, chips, message and board side by side along the top, with nothing on anything */
+  body.touch #altBox{max-width:30vw}
+  body.touch #runStats{flex-direction:column;align-items:flex-start;gap:4px;margin-top:4px}
+  body.touch #board{min-width:0;width:min(150px,22vw)}
 }
 @media (orientation:portrait){
   body.touch #altBox{max-width:46vw}
@@ -232,8 +238,30 @@ body.touch #spec{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
   body.touch #bar{top:calc(214px + env(safe-area-inset-top,0px));height:min(24vh,190px)}
   body.touch #toast{top:max(28%,182px);width:min(74vw,560px)}   /* two lines of words end above the climber's head */
 }
+@media (orientation:portrait) and (max-height:700px){
+  body.touch #board li:nth-child(n+5){display:none}
+  body.touch #toast{top:max(28%,176px);width:84vw}
+  body.touch #toast b{font-size:24px}
+  body.touch #toast span{font-size:14px;margin-top:2px}
+  body.touch #feed{max-width:calc(50vw - 56px)}
+  body.touch #feed div{font-size:12px;padding:4px 8px}   /* a column beside the climber, not across them */
+}
+@media (orientation:portrait) and (max-width:350px){
+  body.touch #tStick{width:112px;height:112px;left:calc(14px + env(safe-area-inset-left,0px))}   /* clear of Slow and Sprint */
+  body.touch #tStick i{width:48px;height:48px;margin:-24px 0 0 -24px}
+}
 @media (orientation:landscape){
-  body.touch #toast{top:37%;width:min(42vw,420px)}
+  body.touch #toast{top:max(calc(10px + env(safe-area-inset-top,0px)),5%);width:min(38vw,420px)}   /* in the sky: lower down it lay across the climber's head */
+  body.touch #toast span{margin-top:0}
+}
+@media (orientation:landscape) and (max-height:420px){
+  body.touch #toast{width:32vw}
+  body.touch #toast b{font-size:24px}
+  body.touch #toast span{font-size:13px}
+  body.touch #feed div{font-size:12.5px}
+}
+@media (orientation:landscape) and (max-width:620px){
+  body.touch #feed div:not(:last-child){display:none}
 }
 /* the menu on small screens */
 @media (max-width:560px){
@@ -268,7 +296,7 @@ body.touch #spec{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
   <div id="hud" hidden>
     <div id="altBox" class="sh">
       <div id="alt"><span id="altN">0</span><small>m</small></div>
-      <span id="zoneName">Scrapyard Streets</span>
+      <span class="zl"><span id="zoneName">Scrapyard Streets</span><span id="zoneUp"></span></span>
       <div id="runStats">
         <span class="chip"><i>Run</i><span id="runBest">0 m</span></span>
         <span class="chip"><i>Best</i><span id="pbH">0 m</span></span>
@@ -318,7 +346,7 @@ body.touch #spec{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
             <button class="btn" id="keysMenu" type="button">Controls</button>
             <button class="btn" id="setMenu" type="button">Settings</button>
           </div>
-          <p class="note" id="touchNote" hidden>On a phone: left stick to move, drag anywhere else to look. Hold Slow while you're in the air to steer in slow motion. The eye button switches to first person. Turn it sideways for the best view.</p>
+          <p class="note" id="touchNote" hidden>On a phone: left stick to move, and the camera follows you. Drag anywhere else to look, even with the thumb that's on Jump. Hold Slow in the air to steer in slow motion. The eye button switches to first person.</p>
         </div>
         <div class="card" style="margin-top:14px">
           <div class="label" style="margin-top:0">Climb with friends</div>
@@ -386,6 +414,7 @@ body.touch #spec{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
       <label class="setting"><span>Music</span><input type="range" id="mus" min="0" max="1" step="0.05"><output id="musOut"></output></label>
       <div class="setting"><span>Quality</span><div class="seg" id="gfxSeg"><button type="button" data-q="low">Fast</button><button type="button" data-q="high">Pretty</button></div></div>
       <div class="setting"><span>Invert look</span><div class="seg" id="invSeg"><button type="button" data-v="0">Off</button><button type="button" data-v="1">On</button></div></div>
+      <div class="setting tonly"><span>Camera follows you</span><div class="seg" id="folSeg"><button type="button" data-v="1">On</button><button type="button" data-v="0">Off</button></div></div>
       <div class="setting"><span>Screen</span><button class="btn sm" id="fsBtn" type="button">Full screen</button></div>
       <div class="setting"><span>Language</span><div data-lang-toggle></div></div>
       <div class="setting" id="perkRow" hidden title="Every height reward in Gear for free. Off: earn them by climbing, like everyone else."><span>Owner perks</span><div class="seg" id="perkSeg"><button type="button" data-v="1">On</button><button type="button" data-v="0">Off</button></div></div>
@@ -2608,7 +2637,11 @@ function buildScenery(){
   // a plaza round the tower's base
   const pz=new THREE.Mesh(new THREE.PlaneGeometry(110,110),new THREE.MeshLambertMaterial({map:T.paving,color:0xe4ddd2}));T.paving.repeat.set(28,28);pz.rotation.x=-Math.PI/2;pz.position.y=.02;DR[0].add(pz);
   // hills on the horizon (no fog on them, they're tinted like the haze instead)
-  const hm=new THREE.MeshBasicMaterial({color:0x8fa7c2,fog:false,vertexColors:true,toneMapped:false});hills=hm;const ring=new THREE.Mesh(PCS.hillsG(),hm);ring.frustumCulled=false;DR[0].add(ring);hillMeshes.push(ring);
+  const hm=new THREE.MeshBasicMaterial({color:0x8fa7c2,fog:false,vertexColors:true,toneMapped:false});hills=hm;
+  // their feet fade into the haze the ground is lost in: they ended in a hard straight line, like a strip of card
+  hm.onBeforeCompile=sh=>{sh.uniforms.haze={value:scene.fog.color};sh.vertexShader='varying float vHill;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvHill=position.y;');
+    sh.fragmentShader='uniform vec3 haze;varying float vHill;\n'+sh.fragmentShader.replace('#include <encodings_fragment>','#include <encodings_fragment>\ngl_FragColor.rgb=mix(haze,gl_FragColor.rgb,smoothstep(-20.,150.,vHill));')};
+  const ring=new THREE.Mesh(PCS.hillsG(),hm);ring.frustumCulled=false;DR[0].add(ring);hillMeshes.push(ring);
   PCS.city(sb);
   const sea=new THREE.Mesh(new THREE.PlaneGeometry(9000,9000),new THREE.MeshBasicMaterial({map:T.cloudsea,transparent:true,opacity:0,depthWrite:false,fog:false,color:0xffffff,toneMapped:false}));T.cloudsea.repeat.set(14,14);sea.rotation.x=-Math.PI/2;sea.position.y=330;sea.renderOrder=-5;DR[0].add(sea);
   // Far out, the sea takes the colour the sky has in that direction (the sky shader's sums for below the horizon,
@@ -2867,17 +2900,19 @@ function makeAvatar(color){
 // free what one climber's shadow or name tag made (figures share their shapes, which stay)
 function freeMesh(m){if(!m)return;if(m.material.map&&m.material.map!==shadowTex)m.material.map.dispose();m.material.dispose();if(m.geometry&&!m.isSprite)m.geometry.dispose()}
 function setAvatarColor(A,color){A.color=color;const g=CLIMB.everyday(color);for(const m of A.skin)m.geometry=g[m.userData.bone].lam}
-const POSE_KEYS=['hy','sp','sz','nk','aLx','aLz','eL','aRx','aRz','eR','lLx','kL','lRx','kR','lLz','lRz'];
+const POSE_KEYS=['ln','bk','hy','sp','sz','nk','aLx','aLz','eL','aRx','aRz','eR','lLx','kL','lRx','kR','lLz','lRz'];
 // st: {spd, gnd, vy, landT, impact, stun, mantle, slide, sprint, t}
 function poseAvatar(A,st,dt){
-  const T={hy:0,sp:0,sz:0,nk:0,aLx:0,aLz:.12,eL:-.25,aRx:0,aRz:-.12,eR:-.25,lLx:0,kL:.05,lRx:0,kR:.05,lLz:0,lRz:0};
+  const T={ln:st.lean||0,bk:st.bank||0,hy:0,sp:0,sz:0,nk:0,aLx:0,aLz:.12,eL:-.25,aRx:0,aRz:-.12,eR:-.25,lLx:0,kL:.05,lRx:0,kR:.05,lLz:0,lRz:0};
   const t=st.t,spd=st.spd;
   if(st.climb){const s=Math.sin(t*7);T.aLx=-2.6+s*.4;T.aRx=-2.6-s*.4;T.eL=T.eR=-.55;T.lLx=-.9+s*.45;T.lRx=-.9-s*.45;T.kL=1.5-s*.35;T.kR=1.5+s*.35;T.sp=.12;T.nk=-.35;T.hy=-.04}   // up a ladder
   else if(st.mantle){T.aLx=T.aRx=-2.7;T.eL=T.eR=-.5;T.lLx=-1.1;T.kL=1.4;T.lRx=-.4;T.kR=.9;T.sp=.35;T.hy=-.05}
   else if(st.slide){T.hy=-.3;T.sp=-.25;T.lLx=-.9;T.kL=1.5;T.lRx=.3;T.kR=1;T.aLz=1.1;T.aRz=-1.1;T.aLx=-.4;T.aRx=-.4}
   else if(!st.gnd){
-    if(st.vy>.5){const k=clamp(st.vy/C.JUMP,0,1);T.lLx=-1*k-.2;T.kL=1.3*k+.2;T.lRx=.35;T.kR=.6;T.aLx=-1.4-.8*k;T.aRx=-1.1;T.eL=T.eR=-.4;T.sp=.08}
-    else if(st.vy>-10){T.lLx=-.6;T.kL=.9;T.lRx=.15;T.kR=.5;T.aLx=-1.2;T.aRx=-.9;T.aLz=.5;T.aRz=-.5;T.eL=T.eR=-.5;T.sp=.05}
+    // a jump in three parts: off the back foot with the arms thrown up, gathered up at the top, then the legs reach
+    // down for the landing with the arms out
+    if(st.vy>.5){const k=clamp(st.vy/C.JUMP,0,1);T.lLx=-1.15*k-.75*(1-k);T.kL=1.45*k+1.15*(1-k);T.lRx=.62*k-.3*(1-k);T.kR=.12*k+1.05*(1-k);T.aLx=-2.5*k-.9*(1-k);T.aRx=-1.9*k-.7*(1-k);T.aLz=.2+.35*(1-k);T.aRz=-.2-.35*(1-k);T.eL=T.eR=-.35-.35*(1-k);T.sp=.16-.08*k;T.nk=-.18*k}
+    else if(st.vy>-10){const q=clamp(-st.vy/8,0,1);T.lLx=-.75+.1*q;T.kL=1.15-.95*q;T.lRx=-.3+.45*q;T.kR=1.05-.7*q;T.aLx=-.9+.7*q;T.aRx=-.7+.6*q;T.aLz=.7+.8*q;T.aRz=-.7-.8*q;T.eL=T.eR=-.7+.4*q;T.sp=.16+.08*q;T.nk=.22*q}
     else{const w=Math.sin(t*14),w2=Math.cos(t*11);T.aLx=-2.3+w*.5;T.aRx=-2.3-w*.5;T.aLz=1+w2*.3;T.aRz=-1-w2*.3;T.eL=T.eR=-.6;T.lLx=-.5+w*.35;T.lRx=.2-w*.35;T.kL=.7;T.kR=.9;T.lLz=.18;T.lRz=-.18;T.sp=-.15}
   }else if(st.stun>0){const k=clamp(st.stun/.6,0,1);T.hy=-.42*k;T.sp=.7*k;T.lLx=-1.2*k;T.kL=2*k;T.lRx=-.7*k;T.kR=1.7*k;T.aLx=-1.2*k;T.aRx=-1.3*k;T.eL=T.eR=-.3;T.nk=-.3*k}
   else if(spd>.35){
@@ -2886,15 +2921,23 @@ function poseAvatar(A,st,dt){
     T.aLx=-s*amp*.9;T.aRx=s*amp*.9;T.eL=T.eR=run?-1.4:-.55;T.sp=run?.32:.08;T.hy=-Math.abs(c)*(run?.06:.035)+(run?-.03:0);T.nk=run?-.2:-.04;
   }else{const b=Math.sin(t*1.8);T.sp=.02+b*.012;T.aLz=.12+b*.02;T.aRz=-.12-b*.02;T.nk=Math.sin(t*.37)*.08}
   if(st.gnd&&st.landT<.22&&!st.stun){const k=(1-st.landT/.22)*clamp(st.impact/14,0,1);T.hy-=.22*k;T.kL+=.9*k;T.kR+=.9*k;T.lLx-=.45*k;T.lRx-=.45*k;T.sp+=.25*k}
-  const k=1-Math.exp(-dt*(st.gnd?16:10)),cu=A.cur;
+  const k=1-Math.exp(-dt*(st.gnd?16:14)),cu=A.cur;
   for(const key of POSE_KEYS){const v=cu[key]==null?T[key]:cu[key];cu[key]=v+(T[key]-v)*k}
+  A.body.rotation.x=cu.ln;A.body.rotation.z=cu.bk;
   A.hips.position.y=.88+cu.hy;A.spine.rotation.x=cu.sp;A.neck.rotation.x=cu.nk;
   A.aL.rotation.set(cu.aLx,0,cu.aLz);A.aR.rotation.set(cu.aRx,0,cu.aRz);A.eL.rotation.x=cu.eL;A.eR.rotation.x=cu.eR;
   A.lL.rotation.set(cu.lLx,0,cu.lLz);A.lR.rotation.set(cu.lRx,0,cu.lRz);A.kL.rotation.x=cu.kL;A.kR.rotation.x=cu.kR;
 }
-// a soft round shadow under each climber, on whatever is below them
+// a soft round shadow under each climber, on whatever is below them. Yours has a pale rim while you're in the air: the
+// shadow is how you judge a landing, and on the dark stone past the gate a dark spot alone couldn't be seen.
 const shadowTex=(()=>{const c=cnv(64,64),x=c.getContext('2d'),g=x.createRadialGradient(32,32,2,32,32,30);g.addColorStop(0,'rgba(0,0,0,.55)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
 function makeShadow(){const m=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}));m.rotation.x=-Math.PI/2;m.renderOrder=2;scene.add(m);return m}
+const rimTex=(()=>{const c=cnv(128,128),x=c.getContext('2d');x.strokeStyle='rgba(0,0,0,.45)';x.lineWidth=11;x.beginPath();x.arc(64,64,50,0,7);x.stroke();x.strokeStyle='rgba(255,255,255,.95)';x.lineWidth=5;x.beginPath();x.arc(64,64,50,0,7);x.stroke();return new THREE.CanvasTexture(c)})();
+function makeRim(){const m=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:rimTex,transparent:true,opacity:0,depthWrite:false,fog:false,polygonOffset:true,polygonOffsetFactor:-3}));m.rotation.x=-Math.PI/2;m.renderOrder=3;m.visible=false;scene.add(m);return m}
+function placeRim(m,sh,y,air,dt){
+  m.userData.k=clamp((m.userData.k||0)+(air?dt*6:-dt*9),0,1);const k=m.userData.k*(sh.visible?1:0);m.visible=k>.02;if(!m.visible)return;
+  const d=Math.max(0,y-sh.position.y);m.position.set(sh.position.x,sh.position.y+.01,sh.position.z);m.scale.setScalar(.72+Math.min(d,10)*.035);m.material.opacity=k*clamp(1.05-d/30,.3,.8);
+}
 function placeShadow(sh,x,y,z){const s=U.support(W,x,z,y-60,y+.05);if(!s){sh.visible=false;return}const d=y-s[0];sh.visible=d<40;sh.position.set(x,s[0]+.03,z);const k=clamp(1-d/22,.25,1);sh.scale.set(.95*k+.2,.95*k+.2,1);sh.material.opacity=.9*k}
 function makeTag(name,color){
   const c=cnv(256,64),x=c.getContext('2d');x.font='700 30px Outfit, Arial, sans-serif';const w=Math.min(250,x.measureText(name).width+30);
@@ -2920,7 +2963,7 @@ const run={t:0,falls:0,jumps:0,maxY:0,fin:0,mile:0,zone:0,u:0,top:0,cp:0};
 const best=(b=>({h:num(b.h,0,0,TOP3+5),time:num(b.time,0,0,1e7),wins:num(b.wins,0,0,1e6)|0,t2:num(b.t2,0,0,1e7),w2:num(b.w2,0,0,1e6)|0,t3:num(b.t3,0,0,1e7),w3:num(b.w3,0,0,1e6)|0}))(Object(store.get('best',{})));
 // Has this browser reached the Crown, on any run, before or since the gate was there? Then it may start at the gate.
 const crownReached=()=>best.t2>0||best.w2>0||best.h>=TOP-5||run.fin>0||run.cp>0;
-const myAv=makeAvatar(myColor);scene.add(myAv.root);const myShadow=makeShadow();
+const myAv=makeAvatar(myColor);scene.add(myAv.root);const myShadow=makeShadow(),myRim=makeRim();
 // Is a body standing at (x, y, z) inside something solid (say, a saved spot after the course changed)?
 const _iq=[];
 function insideAt(x,y,z){
@@ -3066,6 +3109,22 @@ function updateFp(dt){
   // the third-person camera picks up from here when you switch back
   camPivot.set(b.x,b.y+1.45,b.z);
   myAv.root.visible=false;
+}
+// On a touch screen one thumb both jumps and looks, and the route turns a little at every platform. So there the camera
+// helps: running, it comes round behind you (never in the air, where it would bend a jump, and never against your own
+// drag); in a long fall it looks down, to show what might catch you, and back up once you've landed. Settings has a switch.
+let followOn=!!store.get('follow',1);const fol={t:-9,v:0,p:null,up:0};
+function followCam(dt){
+  if(!followOn||!isTouch||PAD.on||view==='fp'||G.mode!=='play'||G.paused||G.spec||ride||G.gear){fol.v=0;fol.p=null;fol.up=0;return}
+  const mine=clock-fol.t<.7;let w=0;
+  if(me.gnd&&tMove.on&&!mine&&!(me.stun>0)&&(inp.x||inp.z)){
+    const d=angDiff(Math.atan2(inp.x,inp.z),camYaw),a=Math.abs(d);   // up to 10° off is left alone, and so is running at the camera
+    if(a>.17)w=Math.sign(d)*Math.min(1.5,(a-.17)*2.2)*clamp(2.2-a,0,1)*Math.min(1,Math.hypot(inp.x,inp.z));
+  }
+  fol.v+=(w-fol.v)*(1-Math.exp(-dt*(me.gnd?7:16)));camYaw+=fol.v*dt;
+  if(mine){fol.p=null;fol.up=0;return}
+  if(!me.gnd&&!me.mantle&&me.vy<-11){if(fol.p==null)fol.p=camPitch;fol.up=0;if(camPitch<.95)camPitch+=(.95-camPitch)*(1-Math.exp(-dt*2.6))}
+  else if(fol.p!=null&&(me.gnd||me.vy>-2)){fol.up+=dt;if(fol.up>.35){camPitch+=(fol.p-camPitch)*(1-Math.exp(-dt*3.2));if(Math.abs(camPitch-fol.p)<.01)fol.p=null}}
 }
 // the camera for this frame: first person, or the orbiting one
 function updateView(dt,fdt){if(G.gear&&GEAR){GEAR.cam(dt);return}if(fpOn())updateFp(dt);else if(ride&&(ride.kind==='lift'||ride.kind==='elev')&&G.mode!=='menu'&&!G.spec)rideCamera(dt);else updateCamera(dt,fdt)}
@@ -3322,7 +3381,7 @@ function curveAt(ph,s){
 // how far over the climber is turned while tumbling up the updraft (three slow somersaults, upright again to land)
 function tumbleAngle(){if(!ride||ride.kind!=='gust')return 0;const ph=ride.ph[ride.i],k=clamp((ride.t/ph.dur-.06)/.76,0,1);return Math.PI*6*k*k*(3-2*k)}
 // turn a figure head over heels round its hips (0: upright)
-function setTumble(A,a){A.body.rotation.x=a;A.body.position.set(0,.9-.9*Math.cos(a),-.9*Math.sin(a))}
+function setTumble(A,a){if(a)A.body.rotation.x=a;A.body.position.set(0,.9-.9*Math.cos(a),-.9*Math.sin(a))}
 // one physics step of a ride (in place of U.step): the body follows the plan
 function rideStep(dt){
   const r=ride,ph=r.ph[r.i];r.t+=dt;
@@ -3489,7 +3548,7 @@ document.addEventListener('mousemove',e=>{
   if(document.pointerLockElement!==canvas)return;
   look(e.movementX,e.movementY,.0022);
 });
-function look(dx,dy,k){if(!isFinite(dx)||!isFinite(dy))return;const l=pitchLim();camYaw-=dx*k*sens;camPitch=clamp(camPitch+(invY?-dy:dy)*k*sens,l[0],l[1])}
+function look(dx,dy,k){if(!isFinite(dx)||!isFinite(dy))return;if(dx||dy)fol.t=clock;const l=pitchLim();camYaw-=dx*k*sens;camPitch=clamp(camPitch+(invY?-dy:dy)*k*sens,l[0],l[1])}
 canvas.addEventListener('pointerdown',e=>{
   initAudio();
   if(G.mode!=='play'||e.pointerType==='touch')return;
@@ -3534,10 +3593,13 @@ const PAD=Controls.pad({
   st.addEventListener('pointermove',e=>{if(e.pointerId===sid)mv(e)});
   const sEnd=e=>{if(e.pointerId!==sid)return;sid=null;tMove.on=false;tMove.x=tMove.y=0;knob.style.transform=''};
   st.addEventListener('pointerup',sEnd);st.addEventListener('pointercancel',sEnd);
-  const btn=(id,down,up)=>{const el=$(id);el.addEventListener('pointerdown',e=>{e.preventDefault();initAudio();try{el.setPointerCapture(e.pointerId)}catch(_){}down(el)});const f=()=>up&&up(el);el.addEventListener('pointerup',f);el.addEventListener('pointercancel',f);el.addEventListener('contextmenu',e=>e.preventDefault())};
-  btn('tJump',el=>{tAct.jump=true;el.classList.add('on')},el=>{tAct.jump=false;el.classList.remove('on')});
+  // (Jump and Slow: slide the thumb that holds them and it looks round too)
+  const btn=(id,down,up,drag)=>{const el=$(id);let at=null,far=0;el.addEventListener('pointerdown',e=>{e.preventDefault();initAudio();try{el.setPointerCapture(e.pointerId)}catch(_){}at=[e.pointerId,e.clientX,e.clientY];far=0;down(el)});const f=()=>{at=null;up&&up(el)};
+    if(drag)el.addEventListener('pointermove',e=>{if(!at||e.pointerId!==at[0])return;const dx=e.clientX-at[1],dy=e.clientY-at[2];at[1]=e.clientX;at[2]=e.clientY;far+=Math.hypot(dx,dy);if(far>14)look(dx,dy,.0058)});
+    el.addEventListener('pointerup',f);el.addEventListener('pointercancel',f);el.addEventListener('contextmenu',e=>e.preventDefault())};
+  btn('tJump',el=>{tAct.jump=true;el.classList.add('on')},el=>{tAct.jump=false;el.classList.remove('on')},true);
   btn('tSprint',()=>toggleSprint());
-  btn('tSlow',el=>{tAct.slowmo=true;el.classList.add('on')},el=>{tAct.slowmo=false;el.classList.remove('on')});
+  btn('tSlow',el=>{tAct.slowmo=true;el.classList.add('on')},el=>{tAct.slowmo=false;el.classList.remove('on')},true);
   btn('tView',()=>{if(G.mode==='play'&&!G.paused&&!G.spec)toggleView()});
   btn('tMenu',()=>{for(const k in tAct)tAct[k]=false;if(G.spec){stopSpectate();return}if(G.mode==='play'&&!G.paused)showPause()});
 })();
@@ -3597,13 +3659,13 @@ function onEvent(e){
   const k=e[0];
   if(k==='jump'){sfx('jump',e[1]);if(me.y>2199&&me.y<2600)sfx('lowjump');run.jumps=me.jumps}
   else if(k==='land'){if(e[1]>4){sfx('land',e[1],e[2]);G.fpDip=Math.max(G.fpDip||0,clamp(e[1]*.009,.04,.16))}if(e[1]>9)puff(me.x,me.y,me.z,Math.min(14,Math.round(e[1]/2)),me.gnd&&me.gnd.surf==='grass'?0xa8d08d:0xe8e2d8)}
-  else if(k==='hard'){sfx('hard',e[1],e[2]);G.shake=1;G.fpDip=Math.max(G.fpDip||0,.26);puff(me.x,me.y,me.z,18,0xe8e2d8,1.6)}
+  else if(k==='hard'){sfx('hard',e[1],e[2]);buzz(70);G.shake=1;G.fpDip=Math.max(G.fpDip||0,.26);puff(me.x,me.y,me.z,18,0xe8e2d8,1.6)}
   else if(k==='fall'){run.falls=me.falls;const d=Math.round(e[1]);if(d>=15){toast('Fell '+d+' m',me.gnd&&me.gnd===U.GROUND||me.y<1?'All the way back to the street. Up you go.':'from '+Math.round(me.y+d)+' m',2.6)}}
-  else if(k==='cannon'){sfx('cannon');puff(me.x,me.y,me.z,16,0xd8d0c0,2.2);G.shake=Math.max(G.shake,.5)}
+  else if(k==='cannon'){sfx('cannon');buzz(35);puff(me.x,me.y,me.z,16,0xd8d0c0,2.2);G.shake=Math.max(G.shake,.5)}
   else if(k==='bounce'){sfx('bounce');if(e[1]&&e[1].kind==='launch')sfx('bounce');puff(me.x,me.y,me.z,8,0xffffff,1.2)}
   else if(k==='crack'){sfx('crack')}
   else if(k==='warp'){sfx('warp');puff(e[1].x,e[1].y1,e[1].z,12,0xbfffff,1.6);puff(me.x,me.y,me.z,14,0xbfffff,1.8)}
-  else if(k==='knock'){sfx('knock');G.shake=Math.max(G.shake,.8)}
+  else if(k==='knock'){sfx('knock');buzz(45);G.shake=Math.max(G.shake,.8)}
   else if(k==='mantle'){sfx('mantle')}
   else if(k==='bonk'){sfx('bonk')}
 }
@@ -3727,6 +3789,7 @@ function updateHud(dt){
   const y=Math.max(0,me.y);
   setText('altN',String(Math.floor(y)));
   setText('zoneName',U.ZONES[U.zoneAt(y)].name);
+  {const i=U.zoneAt(y),n=U.ZONES[i+1],top=n&&i!==9?n.y0:i===9?TOP:TOP3;setText('zoneUp','↑ '+Math.max(0,Math.ceil(top-y))+' m')}   // what's left of this zone
   setText('runBest',Math.floor(run.maxY)+' m');setText('pbH',Math.floor(Math.max(best.h,run.maxY))+' m');
   // through the gate the clock is the far side's own, from the gate
   setText('clock',U.dimAt(me.y)?fmtT(run.top||run.u):fmtT(run.fin||run.t));
@@ -3887,6 +3950,7 @@ function updateOthers(dt){
     // only climbers on the side of the gate being drawn (their dot on the height bar stays either way)
     if(U.dimAt(e.y)!==VD){o.av.root.visible=o.tag.visible=o.sh.visible=false;continue}
     const A=ANIM[e.a]||ANIM[0];const st={spd:A.spd!=null?(A.gnd?Math.max(A.spd*.5,e.spd):0):0,gnd:!!A.gnd||A.stun,vy:A.vy||0,landT:9,impact:0,stun:A.stun||0,mantle:!!A.mantle,slide:!!A.slide,sprint:!!A.sprint,climb:!!A.climb,t};
+    if(st.gnd&&e.spd>1){const w=clamp(-angDiff(e.yaw,o.yw==null?e.yaw:o.yw)/Math.max(dt,1e-3)*e.spd*.012,-.2,.2);o.bk=(o.bk||0)+(w-(o.bk||0))*(1-Math.exp(-dt*9));st.bank=o.bk}else o.bk=0;o.yw=e.yaw;
     o.av.ph+=dt*e.spd*(st.sprint?1.35:1.9);
     poseAvatar(o.av,st,dt);
     if(A.tumble){o.tum=(o.tum||0)+dt*3.4;setTumble(o.av,o.tum)}else if(o.tum){o.tum=0;setTumble(o.av,0)}
@@ -3970,6 +4034,7 @@ function syncSettings(){
   $('sens').value=sens;$('sensOut').textContent=sens.toFixed(2);$('vol').value=volume;$('volOut').textContent=Math.round(volume*100);$('mus').value=music;$('musOut').textContent=Math.round(music*100);
   for(const b of $('gfxSeg').children)b.setAttribute('aria-pressed',String(b.dataset.q===gfx));
   for(const b of $('invSeg').children)b.setAttribute('aria-pressed',String(b.dataset.v===(invY?'1':'0')));
+  for(const b of $('folSeg').children)b.setAttribute('aria-pressed',String(b.dataset.v===(followOn?'1':'0')));
   $('fsBtn').textContent=document.fullscreenElement?'Leave full screen':'Full screen';
   perkSync();
 }
@@ -3981,6 +4046,7 @@ $('sens').oninput=()=>{sens=+$('sens').value;store.set('sens',sens);syncSettings
 $('vol').oninput=()=>{volume=+$('vol').value;store.set('vol',volume);if(master)master.gain.value=volume;syncSettings()};
 $('mus').oninput=()=>{music=+$('mus').value;store.set('mus',music);if(musBus)musBus.gain.value=music*.55;syncSettings()};
 $('gfxSeg').onclick=e=>{const q=e.target.dataset&&e.target.dataset.q;if(!q)return;gfx=q;store.set('gfx',q);applyQuality();syncSettings()};
+$('folSeg').onclick=e=>{const v=e.target.dataset&&e.target.dataset.v;if(v==null)return;followOn=v==='1';store.set('follow',followOn?1:0);syncSettings()};
 $('invSeg').onclick=e=>{const v=e.target.dataset&&e.target.dataset.v;if(v==null)return;invY=v==='1';store.set('inv',invY?1:0);syncSettings()};
 $('fsBtn').onclick=()=>{try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}setTimeout(syncSettings,300)};
 function applyQuality(){renderer.setPixelRatio(Math.min(devicePixelRatio||1,gfx==='high'?2:1.1));resize()}
@@ -4079,11 +4145,13 @@ function updateMovers(far){const cy=camera.position.y,lim=(far||900)+40;for(cons
   if(c.kind==='blink'){const b=c.blink,u=U.blinkU(c,W.t),left=(b.on-u)*b.T;if(!c.gone&&left<.7)m.g.visible=Math.floor(left*14)%2===0;const back=(1-u)*b.T;c._ghost.material.opacity=c.gone?(back<1?.45+.5*(1-back):.3):.12}
   if(c.kind==='fragile'){const cr=c.touchT>=0&&!c.gone?(W.t-c.touchT):0;m.g.position.x+=cr?Math.sin(W.t*60)*.04*cr:0;m.g.scale.setScalar(cr>.7?1-(cr-.7)*.6:1)}}
 }
-let last=performance.now(),clock=0,myClock=0;
+let last=performance.now(),clock=0,myClock=0;const bodyLean={f:0,b:0,v:0,y:0};
 const slowFx=$('slowFx'),tSlowEl=$('tSlow');let slowShown=-1,slowIdle=null,slowSpec=null;
+const CALM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);let fallK=0;
+const buzz=ms=>{if(isTouch&&!PAD.on&&!G.bot&&navigator.vibrate)try{navigator.vibrate(ms)}catch(e){}};
 // how slow motion looks: a slightly narrower view and darker edges (and a little less colour on computers)
-function slowLook(){
-  const k=slowAmount(),fov=62-5*k;
+function slowLook(dt){
+  const k=slowAmount();fallK+=((!me.gnd&&!me.mantle&&!ride&&G.mode==='play'&&!G.spec&&!CALM?clamp((-me.vy-13)/22,0,1):0)-fallK)*(1-Math.exp(-dt*5));if(fallK<.002)fallK=0;const fov=62-5*k+8*fallK;   // narrower in slow motion, wider as a fall gets fast
   if(Math.abs(camera.fov-fov)>1e-3){camera.fov=fov;camera.updateProjectionMatrix()}
   const q=Math.round(k*50)/50;
   if(q!==slowShown){slowShown=q;slowFx.style.opacity=String(q);canvas.style.filter=q>0&&!isTouch?'saturate('+(1-.4*q).toFixed(2)+')':''}
@@ -4111,11 +4179,15 @@ function tick(dt){
   const st={spd:Math.hypot(me.vx,me.vz),gnd:!!me.gnd||!!me.slide&&false,vy:me.vy,landT:me.landT,impact:me.impact,stun:Math.max(0,me.stun),mantle:!!me.mantle,slide:!!me.slide,sprint:inp.sprint,t:myClock};
   if(ride&&ride.kind==='gust')st.vy=-20;   // tumbling up the updraft: arms and legs flung out
   const vp=viewPos();
+  // leaning into it: forward as you speed up, back as you stop, over to the inside of a turn (only how it looks)
+  {const L=bodyLean,q=1-Math.exp(-ds*9),d=Math.max(ds,1e-3),go=me.gnd&&!me.slide&&!me.stun&&!me.mantle&&!ride;
+    L.f+=((go?clamp((st.spd-L.v)/d*.012,-.16,.16):0)-L.f)*q;L.b+=((go&&st.spd>1?clamp(-angDiff(me.yaw,L.y)/d*st.spd*.012,-.2,.2):0)-L.b)*q;L.v=st.spd;L.y=me.yaw;st.lean=L.f;st.bank=L.b}
   myAv.ph+=ds*st.spd*(st.sprint?1.35:1.9);poseAvatar(myAv,st,ds);setTumble(myAv,tumbleAngle());myAv.root.position.set(vp.x,vp.y,vp.z);myAv.root.rotation.y=me.yaw;
-  placeShadow(myShadow,vp.x,vp.y,vp.z);if(ride)myShadow.visible=false;
+  placeShadow(myShadow,vp.x,vp.y,vp.z);if(ride)myShadow.visible=false;placeRim(myRim,myShadow,vp.y,!me.gnd&&!me.mantle&&!ride&&G.mode==='play'&&!G.spec,ds);
   updateOthers(dt);if(GEAR)GEAR.frame(dt);netTick(dt);updateSecrets(dt);
-  slowLook();
+  slowLook(dt);
   applyDim();
+  followCam(dt);
   updateView(dt,ds);
   const far=atmosphere();updateChunks(far);updateMovers(far);if(VD)farSide(dt,camera.position.y);updateGates(dt);gateOverlays(dt);
   for(const f of fanFx){f.g.rotation.y+=dt*14;const p=f.pts.geometry.attributes.position;for(let i=0;i<p.count;i++){let y=p.getY(i)+dt*7;if(y>f.f.y1)y=f.f.y0;p.setY(i,y)}p.needsUpdate=true}
@@ -4175,7 +4247,7 @@ if(TEST)window.__up={U,C,course,W,PATH,G,run,best,keys,tAct,tMove,KB,Net,onNode,
   resume(){G.manual=false;last=performance.now()},
   teleport(i,dy){const c=PATH[i];ride=null;me=U.Body(c.x,c.y1+(dy||0)+.01,c.z);me.gnd=dy?null:c;camPivot.set(me.x,me.y+1.45,me.z);return me},
   bot(on,from){G.bot=on?U.Bot(course):null;if(G.bot){G.bot.i=(from==null?0:from)+1;G.bot.lastT=wt}return G.bot},
-  setView,toggleView,fpOn,get view(){return view},eyeBase,rayHit,myAv,myShadow,zoom,look,updateView,
+  setView,toggleView,fpOn,myRim,fol,TOP,get view(){return view},eyeBase,rayHit,myAv,myShadow,zoom,look,updateView,
   newRun,enterGame,toMenu,showPause,resume2:resume,startSpectate,cycleSpec,stopSpectate,joinPrivate,quickMatch,
   render(){applyDim();updateView(.1);atmosphere();updateChunks(scene.fog.far);updateMovers(scene.fog.far);if(VD)farSide(.016,camera.position.y);updateGates(.1);updateSecrets(.1);renderAll()},
   // the secrets: start a ride by hand, see which door is near, follow the ride
