@@ -92,6 +92,13 @@ poor as any first one. An officer stays back while there is somebody to send. Me
 left alone. A mission file may have `press()`: while it says true they all run in as before. Rail Yard has one at the truck, which waits while
 men are about: hanging back let it drive off, so a straight sprint to it on Regular worked 12 times in 12 (`tests/yard.js`; 1 in 12 without the roles, 12 in 30 now).
 
+**Nobody hangs back to shoot at your squad (25 December 2026; test: the end of `tests/flank.js`).** A man on his way to you stopped as soon as he saw one
+of yours, and stayed for as long as he saw him. Where your squad hits a quarter as often on purpose (`lean`), two of them could shoot at each other
+for a minute and a half, and an officer behind them waited for that man to go in first. On The Crossroads the first attack so took 99 to 121 s, with
+nobody in sight for up to 84 s of it, and The Bridge's hold had gaps of up to 110 s. Now he stops for 4 to 7 s (`mate.stop`) and goes on for 5 to 8
+(`mate.go`) before he stops for another, and an officer does not wait for somebody who went in more than 20 s ago (`over`, `flank.js`). The first
+attack takes 34 to 49 s. A slow test player finished The Crossroads in 319 to 325 s (307 to 401) and The Bridge in 226 to 239 s (277 to 407), hurt no more than before.
+
 **When they have lost you (25 December 2026; test: `tests/search.js`).** Campaign only (`FL.lost` and `FL.look` in `js/flank.js`, numbers in
 `MO.flank.W`). A man who reached the place where he last saw you and has not seen you for 14 s used to stand there for 7 s with the others and
 then go back to his post. Now each looks round for 14 to 21 s: he walks with his weapon up from one place to another 4 to 15 m from there, nearest and out of his
