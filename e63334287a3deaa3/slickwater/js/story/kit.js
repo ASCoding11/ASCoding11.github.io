@@ -321,7 +321,7 @@ for (i = n - 2; i >= 0; i -= 2) { q = Math.hypot(crumbs[i] - x, crumbs[i + 1] - 
     if (k) shade.style.background = k > 0 ? 'radial-gradient(circle at 50% 55%,rgba(4,8,20,.72),rgba(2,4,10,.98) 70%)' : '#fff6dc'; shade.style.opacity = String(Math.min(1, Math.abs(k)));
   };
   // a cut to a room: dark, there, wait until the room stands (its spots are only known then), fn, light
-  var blind = null; function cover(on) { if (typeof document === 'undefined' || !document.body || !document.body.appendChild || !blind && !on) return; if (!blind) { blind = document.createElement('div'); blind.style.cssText = 'position:fixed;inset:0;z-index:5;pointer-events:none;background:#000;transition:opacity .3s'; document.body.appendChild(blind); } blind.style.opacity = on ? '1' : '0'; }
+  var blind = null; function cover(on) { if (typeof document === 'undefined' || !document.body || !document.body.appendChild || !blind && !on) return; if (!blind) { blind = document.createElement('div'); blind.style.cssText = 'position:fixed;inset:0;z-index:5;pointer-events:none;background:#000;transition:opacity .3s'; document.body.appendChild(blind); } blind.style.opacity = on ? '1' : '0'; if (document.body.classList) document.body.classList.toggle('blind', !!on); }
   K.room = function (id, fn) {
     var mm = K.now; K.fade(function () { if (K.now !== mm) return; var R = RP.Rooms; cover(true); trip(K.curb(id), function () { if (!R || !R.all || !R.all[id] || R.ready(id)) { cover(false); return fn(); } K.going = { room: id, t: 0, fn: fn, mm: mm }; }); });
   };

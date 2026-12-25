@@ -492,3 +492,5 @@ body.touch #touch :is(#tFire,#tAim,#tJump,#tCover,#tReload,#tMelee,#tThrow,#tSte
   body.touch #hint{left:var(--l);translate:none;top:auto;max-width:calc(50vw - 22px);bottom:calc(214px*var(--k) + env(safe-area-inset-bottom))} body.touch:has(#hint.on) #speed{opacity:0}
 }
 @media (orientation:portrait) and (max-width:400px){ body.touch #clues{gap:3px} body.touch #clues span{width:22px;height:26px;padding:3px} body.touch #clues svg{width:16px;height:16px} body.touch #patrol.on~#alert>:first-child{display:none} }   /* (six things known and the guards' bars in one row) */
+/* a cut to a room that is still being built is black: no buttons on it but the pause */
+body.touch.blind #touch :is(button,.tb):not(#tPause){opacity:0!important;visibility:hidden} body.blind :is(#br,#prompt,#minimap,#speed){opacity:0!important}
