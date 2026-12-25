@@ -53,6 +53,10 @@
       if (!I.locked) { I.lock(); return; } if (e.button === 0 || (e.button === 2 && e.ctrlKey && mac())) I.fire = I.fireP = true; else if (e.button === 2) mouseAim = true; });
     addEventListener('mouseup', (e) => { if (e.button === 0 || e.ctrlKey) I.fire = false; if (e.button === 2) { mouseAim = false; if (e.ctrlKey && mac()) I.fire = false; } });
     canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+    // The mouse's thumb buttons go back and forward a page, Control and the wheel zoom the page and two fingers sideways go back on a Mac: not while you play
+    for (const type of ['mousedown', 'mouseup', 'auxclick']) addEventListener(type, (e) => { if (I.active && e.button > 2) e.preventDefault(); });
+    addEventListener('wheel', (e) => { if (I.active && e.cancelable) e.preventDefault(); }, { passive: false });
+    for (const type of ['gesturestart', 'gesturechange']) addEventListener(type, (e) => { if (I.active && !MO.touch) e.preventDefault(); });      // (Safari's own pinch on a Mac)
     // The wheel swaps guns. One swipe on a trackpad glides on for a second or more and is still one swipe, and so is one spin of a wheel: the next one
     // counts after a short quiet, or when it turns round, or when the glide, which only ever dies down, picks up again (an event that comes late holds
     // several, so it does not count as that). Shift turns the wheel sideways on some computers. In Warzone it is once every 350 ms, as it was.

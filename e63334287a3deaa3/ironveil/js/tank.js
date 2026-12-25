@@ -17,6 +17,7 @@
     traverse: 0.38, elevRate: 0.25, elev: [-0.14, 0.33],    // the turret's turning rate and the gun's (rad/s); how far the gun goes down and up (rad)
     sight: 85, look: 0.25, memory: 11, heard: 60,           // m it sees you at (less crouched or prone); s between looks; s it remembers where it saw you; m it hears your shots
     first: 3.2, reload: [7.5, 2], aligned: 0.035,           // s with you in sight before the first shell; s to load the next (plus up to the second number); rad off target it may fire at
+    warn: 2.6,                                              // m the first shell at a place always keeps from you (it was only aimed wide, so on a standing man one in 28 of these warnings was a death, one in 12 on Veteran)
     spread: [5.5, 3, 1.6, 1], moved: 3,                     // m off target for each shell at the same place (the first is a warning: run); m you must move for it to start again
     blast: [7.5, 150, 8],                                   // a shell: m it hurts you within, how much right at it (falling off with the square of the distance), m it reaches soldiers
     mg: { burst: [6, 6], gap: [1.3, 1.1], cyc: 0.09, dmg: 9, arc: 0.5, range: 75, first: 1.2,     // the machine guns: rounds a burst (and up to so many more), s between bursts (plus up to), s between rounds, damage a hit, how far the hull gun turns (rad either side), m, s it must see you first
@@ -163,7 +164,10 @@
     tk.m.turret.updateMatrixWorld(true); V.set(0.42, 0.95, -0.5).applyMatrix4(tk.m.turret.matrixWorld);
     const d = Math.hypot(P.pos.x - V.x, P.pos.z - V.z), range = TK.sight * (P.proneK > 0.5 ? 0.45 : P.crouchK > 0.5 ? 0.7 : 1) * (1 + 0.5 * (P.noise || 0));
     if (d < range) { const e = P.pos.y + P.eye, k = MO.lerp(1, 0.35, P.proneK);
-      tk.sees = MO.phys.los(V.x, V.y, V.z, P.pos.x, e - 0.15 * k, P.pos.z) || MO.phys.los(V.x, V.y, V.z, P.pos.x, e - 0.6 * k, P.pos.z); }
+      // its own colliders reach up to the cupola: they don't count, or it would be blind to whoever stands in front of its gun
+      for (const b of tk.box) b.dead = true;
+      tk.sees = MO.phys.los(V.x, V.y, V.z, P.pos.x, e - 0.15 * k, P.pos.z) || MO.phys.los(V.x, V.y, V.z, P.pos.x, e - 0.6 * k, P.pos.z);
+      for (const b of tk.box) b.dead = false; }
     if (tk.sees) { tk.kx = P.pos.x; tk.ky = P.pos.y; tk.kz = P.pos.z; tk.seenT = MO.time; tk.spot += TK.look; if (!tk.saw) { tk.saw = true; tk.mgT = TK.mg.first; } }
     else { tk.spot = Math.max(0, tk.spot - TK.look * 0.5);
       // the infantry with it shout where you are
@@ -195,11 +199,16 @@
     m.group.updateMatrixWorld(true); MZ.set(0, 0, 3.78).applyMatrix4(m.barrel.matrixWorld); DIR.set(0, 0, 1).transformDirection(m.barrel.matrixWorld);
     if (Math.hypot(tk.kx - tk.lx, tk.kz - tk.lz) > TK.moved) tk.n = 0;
     tk.lx = tk.kx; tk.lz = tk.kz;
-    const e = TK.spread[Math.min(tk.n, TK.spread.length - 1)] / (MO.diffK || 1), a = Math.random() * PI * 2, r = e * Math.sqrt(Math.random()); tk.n++;
-    const tx = tk.kx + Math.cos(a) * r, tz = tk.kz + Math.sin(a) * r, ty = tk.ky + 0.4;
-    let dx = tx - MZ.x, dy = ty - MZ.y, dz = tz - MZ.z; const l = Math.hypot(dx, dy, dz); dx /= l; dy /= l; dz /= l;
-    let ix = tx, iy = MO.phys.floor(tx, ty + 0.4, tz, 0.1), iz = tz;
-    if (MO.phys.ray(MZ.x, MZ.y, MZ.z, dx, dy, dz, l, HIT, true)) { ix = HIT.x - dx * 0.3; iy = HIT.y - dy * 0.3; iz = HIT.z - dz * 0.3; }
+    const e = TK.spread[Math.min(tk.n, TK.spread.length - 1)] / (MO.diffK || 1), near = tk.n ? 0 : TK.warn; tk.n++;
+    // where it comes down. The first one is only a warning: when it would burst too near (on the wall at your back, say) it looks for another spot, and takes the farthest it found
+    let l = 0, ix = 0, iy = 0, iz = 0, far = -1;
+    for (let i = 0; i < 10 && far < near; i++) {
+      const a = Math.random() * PI * 2, r = Math.sqrt(near * near + (e * e - near * near) * Math.random()), tx = tk.kx + Math.cos(a) * r, tz = tk.kz + Math.sin(a) * r, ty = tk.ky + 0.4;
+      let dx = tx - MZ.x, dy = ty - MZ.y, dz = tz - MZ.z; const q = Math.hypot(dx, dy, dz); dx /= q; dy /= q; dz /= q;
+      let x = tx, y = MO.phys.floor(tx, ty + 0.4, tz, 0.1), z = tz;
+      if (MO.phys.ray(MZ.x, MZ.y, MZ.z, dx, dy, dz, q, HIT, true)) { x = HIT.x - dx * 0.3; y = HIT.y - dy * 0.3; z = HIT.z - dz * 0.3; }
+      const d = Math.hypot(x - tk.kx, z - tk.kz) + 1e-3; if (d > far) { far = d; l = q; ix = x; iy = y; iz = z; }
+    }
     tk.shells.push({ x: ix, y: iy, z: iz, t: l / 750 });
     // the shot: a tongue of flame and two jets from the muzzle brake, a ring of smoke, dust thrown up under the gun
     F.light(MZ.x, MZ.y, MZ.z, [1, 0.6, 0.28], 40, 34, 0.14);

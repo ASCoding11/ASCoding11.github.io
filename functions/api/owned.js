@@ -5,14 +5,17 @@
 // draw a skin someone hasn't got (their own page can be edited to wear anything; this answer can't).
 // Returns { v: 1, players: { <uid>: '*' (a captain: owns everything) | [item ids] }, give: [item ids anyone may wear] }.
 // The item ids are the server wallet's (wallets/{uid}.owned, gifts included) plus the item shop's skus
-// (entitlements/{uid}.items). A wallet below zero (a refund or chargeback took back mangos already spent) counts as
+// (entitlements/{uid}.items). Only things others can see being worn: passes (functions/_passes.js) and tycoon perks (ty:…)
+// are left out, so nobody can look up who paid for one. A wallet below zero (a refund or chargeback took back mangos already spent) counts as
 // owning nothing until it is topped up. An unknown uid owns nothing. Nothing else about a player (balance, history,
 // notices) is ever sent. Cached at Cloudflare's edge for 60 s per set of uids (sorted, so the order doesn't matter),
 // and limited per address per instance, so it can't be used to run up Firestore reads.
 import { cors, json, googleUser, ownedItems, underLimit, googleToken, FS, DOCS } from '../_lib.js';
 import { CATALOG, UID_RE, isCaptain, decFields } from '../_wallet.js';
+import { passOf } from '../_passes.js';
 
 export const MAX_UIDS = 24;
+const shown = id => !passOf(id) && !id.startsWith('ty:');
 const GIVE = Object.keys(CATALOG.ITEMS).filter(id => CATALOG.ITEMS[id][3]);
 const PUBLIC_HEADERS = { 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'public, max-age=60, s-maxage=60' };
 
@@ -61,7 +64,7 @@ async function publicOwned({ request, env, waitUntil }, url) {
       const w = (got[u] || {}).wallets, e = (got[u] || {}).entitlements, ids = [];
       if (w && !(typeof w.balance === 'number' && w.balance < 0) && w.owned && typeof w.owned === 'object') ids.push(...Object.keys(w.owned));
       if (e && e.items && typeof e.items === 'object') ids.push(...Object.keys(e.items));
-      players[u] = [...new Set(ids)].sort();
+      players[u] = [...new Set(ids)].filter(shown).sort();
     }
   }
   const res = new Response(JSON.stringify({ v: 1, players, give: GIVE }), { status: 200, headers: Object.assign({ 'Content-Type': 'application/json' }, PUBLIC_HEADERS) });

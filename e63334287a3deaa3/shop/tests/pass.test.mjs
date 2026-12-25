@@ -73,7 +73,7 @@ const tests = [
     assert.equal(doc('orders/' + s.id).amount, 399);
     assert.equal((await ask(ALICE, LIVE)).data.owned, true, 'never sold twice');
     const pub = await (await ownedApi.onRequestGet({ request: new Request('https://ascoding11.com/api/owned?uids=' + ALICE), env: LIVE })).json();
-    assert.ok(pub.players[ALICE].includes(SKU));
+    assert.deepEqual(pub.players[ALICE], [], 'who paid for a pass is nobody else\'s to look up');
     await hook('charge.refunded', { payment_intent: s.payment_intent, amount: 399, amount_refunded: 399 }, LIVE);
     assert.equal(doc('entitlements/' + ALICE).items[SKU], undefined); assert.equal(doc('orders/' + s.id).status, 'refunded');
     await ask(ALICE, LIVE); const s2 = paid('b');
