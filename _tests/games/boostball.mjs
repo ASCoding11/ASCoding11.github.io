@@ -29,6 +29,12 @@ export default {
         t.check(words.length === 5 && (words[2][0].toUpperCase() === 'ENTRENAMIENTO') === (lang === 'es'), `the menu is not in “${lang}”: ${words[2][0]}`); t.same(words.filter(w => w[1] < 3), [], 'buttons whose words run past their edge, and by how much');
       }
     },
+    'the free play hint for touch is all in Spanish': async t => {
+      await t.eval(() => localStorage.setItem('lang:v1', 'es')); await t.load(true);
+      await t.eval(() => document.body.dispatchEvent(new PointerEvent('pointerdown', { pointerType: 'touch', bubbles: true })));
+      await t.press('#freeplay'); await t.needs(() => /CÁM/.test(document.querySelector('#hint').textContent), 9000, 'no free play hint');
+      t.same(await t.text('#hint'), 'En juego libre el turbo es ilimitado · CÁM cambia la cámara de pelota', 'the hint');
+    },
     'a goal is yours, and a lead when time is up wins': async t => {
       await one(t); await shoot(t, 1); t.same(await t.eval(() => [__bb.R.sb, __bb.R.so, __bb.me.stats.g, document.querySelector('#sBlue').textContent, document.querySelector('#sOrange').textContent]), [1, 0, 1, '1', '0'], 'the score, your goals and the scoreboard after your goal');
       await timeUp(t); await ended(t); t.same(await t.text('#endTitle'), 'Victory!', 'the end'); t.check(/ 1 – 0 /.test(await t.text('#endSub')), 'the score at the end: ' + await t.text('#endSub'));
@@ -68,6 +74,7 @@ export default {
   },
   breaks: [
     { name: 'three buttons squeezed into one row', find: '.solo2 .btn{flex:1 1 auto;min-width:max-content;', put: '.split.solo2{flex-wrap:nowrap}.solo2 .btn{flex:1 1 auto;min-width:0;', test: 'the menu buttons hold their words, in English and Spanish', size: 'phone' },
+    { name: 'half the free play hint left in English', file: 'es.js', find: "'Boost is unlimited in free play ·': 'En juego libre el turbo es ilimitado ·',", put: '', test: 'the free play hint for touch is all in Spanish' },
     { name: 'the scorer gets nothing', find: 'sc.stats.g++;', put: '', test: 'a goal is yours, and a lead when time is up wins' },
     { name: 'blue and orange swapped at the end', find: 'const win=R.sb>R.so?0:1', put: 'const win=R.sb>R.so?1:0', test: 'the ball in your own net loses' },
     { name: 'no overtime', find: 'else if(R.sb===R.so)overtimeKick(now);', put: 'else if(false){}', test: 'a draw goes to overtime, and the next goal wins' },

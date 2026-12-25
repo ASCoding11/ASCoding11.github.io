@@ -1,0 +1,15 @@
+{
+  "kind": "fix",
+  "title": "Boostball: the free play hint on touch screens is all in Spanish",
+  "tags": [
+    "Boostball"
+  ],
+  "items": [
+    "With the site in Spanish, the free play hint about boost and the ball camera was half in English on touch screens. Now it's all in Spanish."
+  ],
+  "es": {
+    "Boostball: the free play hint on touch screens is all in Spanish": "Boostball: la pista del juego libre en pantallas táctiles, toda en español",
+    "Boostball": "Boostball",
+    "With the site in Spanish, the free play hint about boost and the ball camera was half in English on touch screens. Now it's all in Spanish.": "Con el sitio en español, la pista del juego libre sobre el turbo y la cámara de pelota salía mitad en inglés en pantallas táctiles. Ahora está toda en español."
+  }
+}
