@@ -83,3 +83,8 @@ Czech Republic|Czechia|Czech Republic national baseball team
 China|China national baseball team
 Brazil|Brazil national baseball team
 South Africa|South Africa national baseball team
+LSU Tigers
+Vanderbilt Commodores|Vanderbilt
+Toledo Mud Hens|Mud Hens
+Albuquerque Isotopes|Isotopes
+Durham Bulls|Bulls

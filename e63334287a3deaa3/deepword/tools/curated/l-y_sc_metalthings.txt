@@ -30,6 +30,7 @@ sink
 refrigerator
 aluminum foil
 watch
+Needle
 
 [gem]
 manhole cover
@@ -131,7 +132,7 @@ crash barrier
 cattle grid
 gate latch
 wrought iron fence
-iron railings
+iron railings|railings
 metal bars
 prison bars
 jail cell
@@ -342,3 +343,10 @@ Forth Bridge
 Ironbridge
 Unisphere
 Spire of Dublin
+Needle
+Shed|metal shed
+tin can|tin|can
+pin|drawing pin
+zipper|zip
+baking sheet|baking tray
+trash can|bin|metal bin

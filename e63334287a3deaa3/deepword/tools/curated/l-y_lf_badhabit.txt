@@ -37,6 +37,7 @@ Chewing on pencils
 --- 30
 Drinking too much
 Leaving the lights on
+Scrolling
 
 [lure]
 Doomscrolling
@@ -922,3 +923,4 @@ Picking at your skin|picking skin
 Drinking too much|Drinking
 Phone at the dinner table|Phone at the table
 Leaving the lights on|Leaving lights on
+Scrolling|scrolling on your phone|doom scrolling

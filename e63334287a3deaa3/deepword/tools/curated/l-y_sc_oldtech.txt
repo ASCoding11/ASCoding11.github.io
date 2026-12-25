@@ -453,7 +453,7 @@ Manual cash register
 Credit card imprinter
 Knuckle buster
 Carbon copy
-Checkbook
+Checkbook|cheque book
 Paper checks
 Check register
 Passbook savings
@@ -704,7 +704,7 @@ Sad iron
 Mangle
 Clothes wringer
 Washtub
-Twin tub washing machine
+Twin tub washing machine|twin tub
 Laundry tub
 Carpet beater
 Sewing machine treadle|Treadle sewing machine
@@ -762,3 +762,12 @@ Hand scanner
 Fax scanner
 Scantron machine
 Answering machine cassette
+Teletext|Ceefax
+radio|wireless
+answering machine|answerphone
+VCR|video recorder|video player
+VHS tape|video tape
+payphone|phone box|telephone box
+rotary phone|dial phone
+paper map|road map
+cassette tape|cassette

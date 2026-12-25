@@ -35,6 +35,8 @@ Curious George
 Chicken Little
 Golden goose
 --- 30
+Unicorn
+Dragon
 
 [gem]
 Dormouse
@@ -725,3 +727,8 @@ Paper bag princess dragon
 Room on the broom dragon
 Mouse called Wolf
 Whittington's cat
+Mockingbird
+Unicorn
+Dragon
+Three Blind Mice|blind mice
+Billy Goats Gruff|billy goat

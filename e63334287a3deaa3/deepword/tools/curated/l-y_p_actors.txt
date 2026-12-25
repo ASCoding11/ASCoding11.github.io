@@ -35,6 +35,15 @@ Selena Gomez
 Jennifer Aniston
 Chris Evans
 --- 30
+Michael Caine
+Meryl Streep
+Denzel Washington
+Maggie Smith
+Cillian Murphy
+Pedro Pascal
+David Jason
+Florence Pugh
+James Corden
 
 [gem]
 Audrey Hepburn
@@ -43,3 +52,14 @@ Sidney Poitier
 Katharine Hepburn
 Buster Keaton
 Rita Moreno
+
+[add]
+Michael Caine
+Meryl Streep
+Denzel Washington
+Maggie Smith
+Cillian Murphy
+Pedro Pascal
+David Jason
+James Corden
+Florence Pugh

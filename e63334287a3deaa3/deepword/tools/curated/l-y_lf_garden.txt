@@ -35,6 +35,12 @@ Birds
 Ladybug
 Herbs
 --- 30
+Slide
+Trampoline
+Paddling pool
+Apple tree
+Fox
+Sandpit
 
 [lure]
 Scarecrow
@@ -49,3 +55,18 @@ Sundial
 Trellis
 Earwig
 Bird bath
+
+[add]
+Slide
+Trampoline
+Paddling pool|kiddie pool
+Apple tree
+Fox
+Sandpit|sandbox
+Goal posts|football goal
+Deck|decking
+Bird feeder|bird table
+Wheelie bin|bin|dustbin
+Pruning shears|shears
+Rock garden|rockery
+Doghouse|Kennel|dog kennel

@@ -35,6 +35,8 @@ chili powder
 figs
 freeze dried candy
 --- 30
+Angel Delight
+Pot noodle
 
 [gem]
 sun-dried tomatoes
@@ -77,7 +79,7 @@ Baobab powder
 Bird's custard|birds custard
 Freeze dried coffee
 Meringue powder
-Gelatin powder
+Gelatin powder|gelatine
 Agar powder
 Xanthan gum
 Arrowroot powder
@@ -194,7 +196,7 @@ Psyllium husk
 Ensure powder
 Benefiber
 Miso soup packets
-Cup a Soup|cup-a-soup
+Cup a Soup|cup-a-soup|packet soup
 Knorr soup mix
 Lipton noodle soup
 Loose leaf tea
@@ -339,9 +341,21 @@ Chicken bouillon powder
 Beef bouillon
 Vegetable bouillon
 Maggi cubes
-Oxo cubes
+Oxo cubes|stock cube|oxo
 Sazon packets
 Accent seasoning|msg
+Bisto
+Angel Delight
+Pot noodle
+Super noodles
+Dried beans
+black pepper|pepper
+gravy mix|gravy granules
+Powdered jelly|jelly crystals
+potato flakes|smash
+dried herbs|herbs
+cornstarch|Cornflour
+baking soda|bicarb|bicarbonate of soda
 
 [drop]
 avocado and chilli flakes

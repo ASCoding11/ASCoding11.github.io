@@ -1493,6 +1493,7 @@ Teknaf
 Tulsipur
 Tangalle
 Carlsbad
+Sanaa|Sana
 
 [drop]
 # Cities filed under another city's name, which are not a spelling of it.

@@ -35,6 +35,9 @@ Us Weekly
 Scholastic News
 The Guardian
 --- 30
+The Sunday Times
+The Beano
+Cosmopolitan
 
 [gem]
 Popular Mechanics
@@ -43,3 +46,26 @@ Ranger Rick
 Mad
 TV Guide
 Saturday Evening Post
+
+[add]
+The Sunday Times|Sunday Times
+The i|i newspaper
+Racing Post
+The Beano|Beano
+The Dandy|Dandy
+Heat
+Closer
+Take a Break
+Woman's Own
+Woman's Weekly
+TV Times
+What's on TV
+Match of the Day
+Shoot
+Auto Trader
+The Big Issue|Big Issue
+Horse & Hound|Horse and Hound
+Country Life
+Cosmopolitan|Cosmo
+Daily Mail|the Mail
+Financial Times|FT

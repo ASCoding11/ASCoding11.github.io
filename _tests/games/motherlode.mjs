@@ -92,8 +92,15 @@ export default {
         row.remove(); return r.join();
       }), 'true,true,false,false,true', 'stopped: pinch, sideways, up and down, a row with room, the same row at its end');
     } },
+    'past the end of the goals the box says when cashing in is worth it, also with the dig never opened': { sizes: ['computer'], test: async t => {
+      await t.eval(() => { const c = Motherlode.core; c.S.goal = MLData.GOALS.length + 14; c.S.troph.m3 = 1; c.dig.tick(2); });
+      await t.needs(() => /^The dig/.test(document.querySelector('#gTwo span').textContent) && !Motherlode.core.starReady(), 5000, 'the dig has the second line while cashing in is not worth it');
+      await t.eval(() => { const c = Motherlode.core; c.S.starEarn = 1e30; c.S.runEarn = Math.max(c.S.runEarn, 1e30); });
+      await t.needs(() => Motherlode.core.starReady() && /^Cash in for Stars/.test(document.querySelector('#gTwo span').textContent), 5000, 'then "Cash in for Stars" takes it');
+    } },
   },
   breaks: [
+    { name: 'the dig hides the cash-in line', file: 'js/game.js', find: "!digSeen && !core.goal().endless && secondLine() === 'dig'", put: "!digSeen && secondLine() === 'dig'", test: 'past the end of the goals the box says when cashing in is worth it, also with the dig never opened' },
     { name: 'WASD only by letter', file: '../tycoon.js', find: "return at && used.indexOf(at) >= 0 ? at : k;", put: 'return k;', test: 'WASD work by place on other keyboards, with Caps Lock and with Option' },
     { name: 'a Cmd shortcut acts in the game', file: 'js/game.js', find: "if (T.combo(e)) return;", put: '', test: 'a Cmd shortcut does nothing in the game, and no key sticks after it' },
     { name: 'a key sticks in the dig after Cmd', file: 'js/digview.js', find: 'window.Tycoon.cmdKey(function () { keys = []; jv.key(null); });', put: '', test: 'a Cmd shortcut does nothing in the game, and no key sticks after it' },

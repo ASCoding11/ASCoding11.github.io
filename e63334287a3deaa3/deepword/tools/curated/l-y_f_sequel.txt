@@ -239,7 +239,7 @@ Evil Dead Rise
 Meet the Fockers
 Little Fockers
 Focker-In-Law|Focker In Law
-The Hangover Part II|Hangover 2
+The Hangover Part II|Hangover 2|Hangover Part 2
 The Hangover Part III|Hangover 3
 Austin Powers in Goldmember|Goldmember
 Hot Shots! Part Deux|Hot Shots Part Deux
@@ -275,7 +275,7 @@ The Great Muppet Caper
 Muppets from Space
 Muppet Treasure Island
 The Muppet Christmas Carol
-The Godfather Part II|Godfather 2
+The Godfather Part II|Godfather 2|Godfather Part 2
 The Godfather Part III|Godfather 3
 Before Sunset
 Before Midnight
@@ -440,6 +440,11 @@ The Bad News Bears Go to Japan
 Slap Shot 2: Breaking the Ice
 Teen Wolf Too
 The Cutting Edge: Going for the Gold
+Terminator 2: Judgment Day|Terminator 2
+The Lost World: Jurassic Park|The Lost World|Jurassic Park 2
+Mamma Mia! Here We Go Again|Mamma Mia 2
+Avengers: Infinity War|Infinity War
+Avengers: Endgame|Endgame
 
 [drop]
 juror 2

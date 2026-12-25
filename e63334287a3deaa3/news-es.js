@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Deepword: 690 more everyday answers count": "Deepword: ya cuentan 690 respuestas normales más",
+    "Deepword": "Deepword",
+    "Another 340 of the biggest questions got the same check: we typed 20,000 normal guesses, then added the fair ones they refused.": "Otras 340 de las preguntas más grandes pasaron la misma revisión: escribimos 20 000 respuestas normales y añadimos las justas que rechazaban.",
+    "New ones include The Greatest Showman for a family movie, Luke Littler for a young star and Sausage and mash for a school lunch.": "Entre las nuevas están The Greatest Showman como película familiar, Luke Littler como estrella joven y Sausage and mash como comida del colegio.",
+    "More British words count too, like a car's bonnet, a glove box, suncream and a programme at a game.": "También cuentan más palabras británicas, como el bonnet de un coche, glove box, suncream y el programme de un partido.",
+    "Map rotation in Spanish": "Rotación de mapas en español",
+    "In Spanish, the \"Rotate\" map choice in Props vs Hunters' match settings now says \"Rotar\", like the maps next to it.": "En español, la opción de mapa \"Rotate\" de los ajustes de partida de Props vs Hunters ahora dice \"Rotar\", como los mapas de al lado.",
     "Key hints in Spanish": "Teclas en español",
     "In Spanish, key hints that list more than one key now read all the way through: \"CLIC IZQ. · E\" in Props vs Hunters, \"Espacio · E\" in Sandspike, and the same in Gridpop, Melon Merge and Rimshot.": "En español, las indicaciones con más de una tecla ya se leen enteras: \"CLIC IZQ. · E\" en Props vs Hunters, \"Espacio · E\" en Sandspike, y lo mismo en Gridpop, Melon Merge y Rimshot.",
     "Hotspot: screen readers name the globe in Spanish": "Hotspot: los lectores de pantalla nombran el globo en español",

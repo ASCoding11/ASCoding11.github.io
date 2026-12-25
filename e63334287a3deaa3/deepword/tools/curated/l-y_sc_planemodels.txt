@@ -45,3 +45,10 @@ Piper Cub
 Antonov An-225
 Bell X-1
 DC-3
+
+[add]
+Boeing 747|jumbo
+Eurofighter Typhoon|Eurofighter
+Messerschmitt Bf 109|Messerschmitt
+MiG-29|MiG
+VC-25|Air Force One

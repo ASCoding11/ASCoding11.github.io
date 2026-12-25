@@ -35,6 +35,7 @@ Headphones
 Snacks
 Medicine
 --- 30
+Pain reliever
 
 [lure]
 Checkbook
@@ -129,7 +130,7 @@ Tylenol
 Advil|ibuprofen
 Midol
 Excedrin
-Pain reliever|painkillers
+Pain reliever|painkillers|paracetamol
 Headache pills
 Tums
 Pepto bismol
@@ -813,3 +814,15 @@ Rock
 Pine cone
 Acorn
 Shell
+Phone|mobile|mobile phone
+Candy|sweets|polos
+Pads|sanitary towels
+ID|driving licence
+Hair tie|bobble|hair bobble
+Headphones|earphones
+Diaper|Nappy
+Pacifier|Dummy
+Flashlight|Torch
+Sunscreen|Sun cream
+Band-Aids|plasters|plaster
+Bobby pins|kirby grips|kirby grip|hair grips

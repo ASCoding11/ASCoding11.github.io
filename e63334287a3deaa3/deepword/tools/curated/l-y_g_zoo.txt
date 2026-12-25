@@ -45,3 +45,18 @@ Skansen
 Point Defiance Zoo
 Whipsnade
 Singapore Zoo
+
+[add]
+Chessington World of Adventures|Chessington Zoo|Chessington
+Emerald Park|Tayto Park
+Flamingo Land
+Twycross Zoo|Twycross
+Marwell Zoo|Marwell
+Blair Drummond Safari and Adventure Park|Blair Drummond
+Knowsley Safari Park|Knowsley
+Woburn Safari Park|Woburn
+Howletts Wild Animal Park|Howletts
+Port Lympne Wild Animal Park|Port Lympne
+Drusillas Zoo Park|Drusillas
+South Lakes Safari Zoo|South Lakes
+National Marine Aquarium|Plymouth Aquarium

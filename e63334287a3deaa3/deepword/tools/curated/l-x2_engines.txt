@@ -2057,3 +2057,8 @@ Hanford B Reactor
 Oak Ridge reactor
 Obninsk nuclear plant
 Natural nuclear reactor|oklo
+Car engine|petrol motor|internal combustion
+Rotary engine|rotary
+Steam engine|steam
+Coal power plant|coal power station
+Four-stroke|4 stroke
