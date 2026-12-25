@@ -186,7 +186,7 @@
     const el = typeof sel === 'string' ? P.reach(sel) : sel; if (!el) return false;
     if (P.seen(el) === 'off') el.scrollIntoView({ block: 'center' });
     const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
-    const a = touch('start', 7, x, y); const b = touch('end', 7, x, y); if (a !== false && b !== false && el.isConnected) el.click(); return true;
+    const a = touch('start', 7, x, y); const b = touch('end', 7, x, y); if (a !== false && b !== false && P.seen(el) === true) el.click(); return true;   // (no click if the touch itself brought something up over it, as on a phone)
   };
   document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href]'); if (a && P.bot) e.preventDefault(); }, true);
   window.open = () => null;
