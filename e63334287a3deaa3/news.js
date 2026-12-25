@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.205.3', title: 'Showdown: every shown card can be read', kind: 'fix',
+     tags: ['Showdown'], items: [
+      'Sideways on a phone, cards shown at the end sit beside each player\'s name, so two players on one side no longer hide each other\'s.',
+      '"Your turn" no longer covers who won.']},
     {date: '2026-12-24', version: '2.205.2', title: 'Quick taps don\'t zoom the games', kind: 'fix',
      tags: ['Phones'], items: [
       'On an iPhone, two quick taps on a button no longer zoom the whole page in. You can still pinch to zoom.',

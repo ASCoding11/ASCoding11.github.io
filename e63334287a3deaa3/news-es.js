@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Showdown: every shown card can be read": "Showdown: se leen todas las cartas mostradas",
+    "Showdown": "Showdown",
+    "Sideways on a phone, cards shown at the end sit beside each player's name, so two players on one side no longer hide each other's.": "En horizontal en el móvil, las cartas que se muestran al final van junto al nombre de cada jugador, así que dos jugadores del mismo lado ya no se las tapan.",
+    "\"Your turn\" no longer covers who won.": "«Te toca» ya no tapa quién ganó.",
     "Quick taps don't zoom the games": "Los toques rápidos no amplían los juegos",
     "Phones": "Móviles",
     "On an iPhone, two quick taps on a button no longer zoom the whole page in. You can still pinch to zoom.": "En un iPhone, dos toques rápidos en un botón ya no amplían toda la página. Puedes seguir ampliando con dos dedos.",
