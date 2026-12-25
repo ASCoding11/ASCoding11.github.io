@@ -117,6 +117,15 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.203.1', title: 'Slither Snake: clear of the notch', kind: 'fix',
+     tags: ['Slither Snake'], items: [
+      'The leaderboard, map, Boost and your length keep clear of the notch when you hold your phone sideways.']},
+    {date: '2026-12-24', version: '2.203', title: 'Tank Duel: the menus by controller too', kind: 'feature',
+     tags: ['Tank Duel'], items: [
+      'The menus work with a controller too, and unplugging it pauses',
+      'The pause menu names the buttons on your own Xbox, PlayStation or Nintendo controller',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
     {date: '2026-12-24', version: '2.202.4', title: 'Deepword: more right answers count', kind: 'fix',
      tags: ['Deepword'], items: [
       '212 questions with short answer lists now take about 2,500 more right answers, and thousands more spellings and typos.',

@@ -7,6 +7,15 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Slither Snake: clear of the notch": "Slither Snake: lejos de la muesca",
+    "Slither Snake": "Slither Snake",
+    "The leaderboard, map, Boost and your length keep clear of the notch when you hold your phone sideways.": "La clasificación, el mapa, el turbo y tu longitud quedan lejos de la muesca cuando giras el móvil.",
+    "Tank Duel: the menus by controller too": "Tank Duel: también los menús con el control",
+    "Tank Duel": "Tank Duel",
+    "The menus work with a controller too, and unplugging it pauses": "Los menús también se manejan con el control, y si se desconecta, el juego se pausa",
+    "The pause menu names the buttons on your own Xbox, PlayStation or Nintendo controller": "El menú de pausa nombra los botones de tu propio control de Xbox, PlayStation o Nintendo",
+    "On phones, a thumb that lands just beside the stick still moves you": "En el móvil, un pulgar que cae justo al lado de la palanca también te mueve",
+    "Keys no longer stick after a Cmd shortcut on a Mac": "Las teclas ya no se quedan pulsadas después de un atajo con Cmd en un Mac",
     "Deepword: more right answers count": "Deepword: cuentan más respuestas correctas",
     "Deepword": "Deepword",
     "212 questions with short answer lists now take about 2,500 more right answers, and thousands more spellings and typos.": "212 preguntas con listas cortas aceptan ahora unas 2500 respuestas correctas más, y miles de formas de escribirlas y erratas.",
