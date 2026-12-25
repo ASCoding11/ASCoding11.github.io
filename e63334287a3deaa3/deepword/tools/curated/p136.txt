@@ -62,6 +62,32 @@ sugar pie
 fried pie
 lemon pie
 beef pot pie
+Vegetable pot pie
+Boysenberry pie
+Maple pie
+Plum pie
+Pineapple pie
+Mango pie
+Cobbler
+Cheesecake pie
+Walnut pie
+icebox pie
+Smores pie
+Squash pie
+Steak and ale pie
+Brownie pie
+Cheeseburger
+Chicken and mushroom pie
+Raisin pie
+Grape pie
+Vanilla cream
+huckleberry pie
+Jello
+Cheese and onion pie
+Toll House pie
+Coffee
+Honey
+Orange
 
 [lure]
 # The answers people reach for to be funny or clever: the one with pepperoni, the French egg one, the
@@ -88,8 +114,6 @@ vinegar pie
 derby pie
 pastilla
 black bottom pie
-
-[deep]
 
 [add]
 # ---- the data's doubles folded in, and more spellings for answers the list already has
@@ -128,7 +152,7 @@ grasshopper|grasshopper pie|grasshopper pies|mint grasshopper pie|creme de menth
 peanut butter|peanut butter pie|peanutbutter pie|peanut butter cream pie|peanut butter cup pie|reeses pie|reeses peanut butter pie|peanut butter chocolate pie|pb pie|peanut butter pies|amish peanut butter pie
 cream pie|cream pies|creme pie
 fish pie|fish pies|fishermans pie|fisherman s pie|seafood pie|smoked fish pie|haddock pie|cod pie
-steak and kidney|steak and kidney pie|kidney pie|steak kidney pie|steak n kidney pie|steak and kidney pudding|kate and sidney|beefsteak and kidney pie
+steak and kidney|steak and kidney pie|kidney pie|steak kidney pie|steak n kidney pie|kate and sidney|beefsteak and kidney pie
 whoopie pie|whoopie pies|whoopee pie|whoopy pie|woopie pie|gob|gobs
 moon pie|moon pies|moonpie|moonpies|wagon wheel
 pizza pie|pizza pies|pizza pye|deep dish pizza|chicago deep dish|pie pizza
@@ -151,67 +175,67 @@ bean pie|navy bean pie|muslim bean pie|bean pies|white bean pie
 vinegar pie|vinegar|desperation pie|vinegar pies
 tourtiere|tourtière|quebec meat pie|french canadian meat pie|tourtiere du lac saint jean|canadian meat pie|toutiere|tourtiere pie
 # ---- more sweet pies
-Lemon pie|lemon|lemon cream pie|lemon custard pie|lemon pies|lemon curd pie|lemon sponge pie|lemon buttermilk pie
-Dutch apple|dutch apple pie|apple crumb pie|apple crumble pie|appeltaart|apple crumb|french apple pie|dutch apple crumb pie|apple streusel pie
-Oreo pie|oreo|cookies and cream pie|oreo cream pie|oreo cookie pie|cookies n cream pie|oreo pies|oreo cheesecake pie
-Ice cream pie|ice cream|icecream pie|mile high pie|frozen pie|ice cream pies|mile high ice cream pie|frozen ice cream pie
-Caramel pie|caramel|dulce de leche pie|caramel cream pie|salted caramel pie|caramel pies
+Lemon pie|lemon|lemon cream pie|lemon custard pie|lemon pies|lemon curd pie|lemon sponge pie|lemon buttermilk pie|lemon sponge|lemon cream|lemon curd|lemon pudding pie|cream cheese lemon|cream cheese lemon pie
+Dutch apple|dutch apple pie|apple crumb pie|apple crumble pie|appeltaart|apple crumb|french apple pie|dutch apple crumb pie|apple streusel pie|dutch crumb pie|caramel apple crumble pie|apple crumble|apple crisp|apple streusel|dutch|french apple|apple crisp pie
+Oreo pie|oreo|cookies and cream pie|oreo cream pie|oreo cookie pie|cookies n cream pie|oreo pies|oreo cheesecake pie|cookies and cream|oreo cream|oreos|oreo cookie|cookies and creme
+Ice cream pie|ice cream|icecream pie|mile high pie|frozen pie|ice cream pies|mile high ice cream pie|frozen ice cream pie|frozen|ice cream cake pie
+Caramel pie|caramel|dulce de leche pie|caramel cream pie|salted caramel pie|caramel pies|caramel cream|dulce de leche|salted caramel
 Apricot pie|apricot|apricot pies|fresh apricot pie
 Pear pie|pear|pear pies|pear and ginger pie|pear crumb pie
 Plum pie|plum|plum pies|damson pie|plumb pie|italian plum pie
 Pineapple pie|pineapple|pineapple cream pie|pineapple pies|pineapple coconut pie
-Mango pie|mango|mango cream pie|mango pies|mango float pie
-Grape pie|grape|concord grape pie|grape pies|naples grape pie
+Mango pie|mango|mango cream pie|mango pies|mango float pie|mango cream|mango custard|mango custard pie
+Grape pie|grape|concord grape pie|grape pies|naples grape pie|concord grape|green grape|green grape pie
 Raisin pie|raisin|funeral pie|raisin pies|amish raisin pie|raisin cream pie
 Sour cream raisin pie|sour cream raisin|sour cream and raisin pie|raisin sour cream pie
-Rhubarb custard pie|rhubarb custard|rhubarb cream pie|rhubarb custard pies
+Rhubarb custard pie|rhubarb custard|rhubarb cream pie|rhubarb custard pies|rhubarb cream
 Boysenberry pie|boysenberry|boysenberry pies|knotts boysenberry pie
 Marionberry pie|marionberry|marion berry pie|oregon marionberry pie
 Olallieberry pie|olallieberry|ollalieberry pie|olallie berry pie
 Mulberry pie|mulberry|mulberry pies
 Elderberry pie|elderberry|elderberry pies
 Saskatoon berry pie|saskatoon pie|saskatoon berry|saskatoon|juneberry pie|serviceberry pie|juneberry
-Blackcurrant pie|blackcurrant|black currant pie|currant pie|red currant pie
+Blackcurrant pie|blackcurrant|black currant pie|currant pie|red currant pie|currant|redcurrant pie|currants
 Bilberry pie|bilberry|blabarspaj|blåbärspaj|whortleberry pie|mustikkapiirakka
 Apple and blackberry pie|apple and blackberry|blackberry and apple pie|blackberry and apple|blackberry apple pie|apple blackberry pie
-Mock apple pie|mock apple|ritz cracker pie|ritz mock apple pie|cracker pie
-Squash pie|squash|butternut squash pie|winter squash pie|squash pies
+Mock apple pie|mock apple|ritz cracker pie|ritz mock apple pie|cracker pie|ritz cracker|cracker|soda cracker|soda cracker pie|ritz
+Squash pie|squash|butternut squash pie|winter squash pie|squash pies|butternut squash|acorn squash|acorn squash pie|hubbard squash|hubbard squash pie|spaghetti squash|spaghetti squash pie
 Coconut custard pie|coconut custard|coconut custard pies|impossible coconut pie
 Shaker lemon pie|shaker lemon|ohio lemon pie|shaker lemon pies|whole lemon pie
 Atlantic Beach pie|atlantic beach|atlantic beach lemon pie|north carolina lemon pie|saltine crust lemon pie
 Sour orange pie|sour orange|florida sour orange pie|seville orange pie
-Derby pie|kentucky derby pie|chocolate pecan pie|chocolate walnut pie|chocolate nut pie|derby|pegasus pie|kentucky pie|chocolate bourbon pecan pie
+Derby pie|kentucky derby pie|chocolate pecan pie|chocolate walnut pie|chocolate nut pie|derby|pegasus pie|kentucky pie|chocolate bourbon pecan pie|chocolate pecan|chocolate bourbon pecan|chocolate fudge pecan|chocolate fudge pecan pie|kentucky bourbon|kentucky bourbon pie|bourbon|bourbon pie|kentucky|bourbon pecan chocolate pie
 Black bottom pie|black bottom|blackbottom pie|black bottom pies
-Fudge pie|fudge|chocolate fudge pie|hot fudge pie|fudge pies|tennessee fudge pie
-Brownie pie|brownie|fudge brownie pie|brownie pies|brownie bottom pie
+Fudge pie|fudge|chocolate fudge pie|hot fudge pie|fudge pies|tennessee fudge pie|hot fudge
+Brownie pie|brownie|fudge brownie pie|brownie pies|brownie bottom pie|fudge brownie|brownie bottom|brownie batter pie
 German chocolate pie|german chocolate|german chocolate pies|german sweet chocolate pie
-Smores pie|s mores pie|smores|s more pie|smore pie
-Toll House pie|chocolate chip pie|chocolate chip cookie pie|tollhouse pie|cookie pie|toll house cookie pie|chocolate chip pies
-Candy bar pie|snickers pie|candy bar|snickers|candy pie|butterfinger pie|heath bar pie|twix pie
+Smores pie|s mores pie|smores|s more pie|smore pie|smores pies|s mores
+Toll House pie|chocolate chip pie|chocolate chip cookie pie|tollhouse pie|cookie pie|toll house cookie pie|chocolate chip pies|chocolate chip|chocolate chip cookie|cookie|cookies
+Candy bar pie|snickers pie|candy bar|snickers|candy pie|butterfinger pie|heath bar pie|twix pie|butterfinger|twix|heath bar|kit kat|kit kat pie|m and m|m and m pie
 Turtle pie|turtle|turtle pies|chocolate caramel pecan pie|turtle ice cream pie
-Hershey pie|hershey bar pie|hersheys pie|hershey sundae pie|hersheys sundae pie
+Hershey pie|hershey bar pie|hersheys pie|hershey sundae pie|hersheys sundae pie|hersheys chocolate|hersheys chocolate pie|milk chocolate pie
 Buckeye pie|buckeye|ohio buckeye pie
-Angel pie|chocolate angel pie|lemon angel pie|angel pies|meringue crust pie
+Angel pie|chocolate angel pie|lemon angel pie|angel pies|meringue crust pie|angel
 Bob Andy pie|bob andy|amish bob andy pie
 Transparent pie|transparent|kentucky transparent pie|transparent tarts
 Osgood pie|osgood|oh so good pie
 Marlborough pie|marlborough|marlborough pudding pie
 Sawdust pie|sawdust|amish sawdust pie
 Oatmeal pie|oatmeal|amish oatmeal pie|oatmeal pies|poor mans pecan pie
-Maple pie|maple|maple cream pie|maple syrup pie|tarte au sirop d erable|maple sugar pie|maple custard pie
-Walnut pie|walnut|maple walnut pie|walnut pies|black walnut pie
+Maple pie|maple|maple cream pie|maple syrup pie|tarte au sirop d erable|maple sugar pie|maple custard pie|maple syrup|maple cream
+Walnut pie|walnut|maple walnut pie|walnut pies|black walnut pie|black walnut|maple walnut|nut|nut pie|mixed nut pie
 Peanut pie|peanut|virginia peanut pie|peanut pies|salted peanut pie
 Ricotta pie|ricotta|italian ricotta pie|sweet ricotta pie|easter ricotta pie|ricotta pies
 Pastiera|pastiera napoletana|neapolitan easter pie|italian wheat pie|grain pie|pizza grana|easter wheat pie
 Crostata|crostata di marmellata|italian jam pie|crostate|jam crostata|crostata di ricotta
-Millionaire pie|millionaire|millionaires pie|million dollar pie|millionaire pies
+Millionaire pie|millionaire|millionaires pie|million dollar pie|millionaire pies|million dollar|millionaire s pie
 Possum pie|possum|arkansas possum pie
 Flapper pie|flapper|prairie flapper pie|wafer pie
 Nesselrode pie|nesselrode|nesselrode pies
 Funny cake pie|funny cake|funny pie|pennsylvania dutch funny cake
 Montgomery pie|montgomery|pennsylvania dutch montgomery pie
-Eggnog pie|eggnog|egg nog pie|eggnog custard pie|eggnog cream pie
-Peppermint pie|peppermint|candy cane pie|peppermint ice cream pie|peppermint cream pie
+Eggnog pie|eggnog|egg nog pie|eggnog custard pie|eggnog cream pie|eggnog cream
+Peppermint pie|peppermint|candy cane pie|peppermint ice cream pie|peppermint cream pie|candy cane|chocolate peppermint pie
 Haupia pie|chocolate haupia pie|haupia|hawaiian coconut pie|haupia pies
 Buko pie|buko|filipino coconut pie|young coconut pie|laguna buko pie|buco pie
 Egg pie|filipino egg pie|egg pies|pinoy egg pie
@@ -220,45 +244,45 @@ Melktert|milk tart|melk tert|south african milk tart|milktart
 Vlaai|limburgse vlaai|limburg pie|vlaaien|rijstevlaai|kersenvlaai
 Slab pie|slab pies|slab apple pie|apple slab|sheet pan pie
 # ---- savoury pies
-Quiche|quiche lorraine|quiches|keesh|spinach quiche|ham and cheese quiche|quiche lorainne
-Turkey pot pie|turkey pie|turkey potpie|turkey pot pies|leftover turkey pot pie|turkey and ham pie
-Beef pot pie|beef potpie|beef pot pies|steak pot pie|beef and vegetable pie
-Vegetable pot pie|veggie pot pie|vegetable pie|veggie pie|vegetarian pot pie|vegetable pot pies|veg pie
-Steak and ale pie|steak and ale|steak and guinness pie|beef and ale pie|steak and guinness|beef and guinness pie|steak and stout pie|steak ale pie
+Quiche|quiche lorraine|quiches|keesh|spinach quiche|ham and cheese quiche|quiche lorainne|quiche pie|broccoli quiche|bacon quiche
+Turkey pot pie|turkey pie|turkey potpie|turkey pot pies|leftover turkey pot pie|turkey and ham pie|turkey|turkey and ham
+Beef pot pie|beef potpie|beef pot pies|steak pot pie|beef and vegetable pie|beef and vegetable
+Vegetable pot pie|veggie pot pie|vegetable pie|veggie pie|vegetarian pot pie|vegetable pot pies|veg pie|vegetable|mixed vegetable|mixed vegetable pie
+Steak and ale pie|steak and ale|steak and guinness pie|beef and ale pie|steak and guinness|beef and guinness pie|steak and stout pie|steak ale pie|beef and ale|beef and guinness|guinness pie|beef and stout|beef and stout pie|guinness|irish pie|guiness pie|steak and guiness
 Chicken and mushroom pie|chicken and mushroom|chicken mushroom pie|chicken n mushroom pie|chicken and mushroom pies
 Chicken and leek pie|chicken and leek|chicken leek pie|chicken ham and leek pie|chicken and leek pies
 Steak and cheese pie|steak and cheese|steak n cheese pie
-Bacon and egg pie|bacon and egg|egg and bacon pie|bacon egg pie|bacon n egg pie
+Bacon and egg pie|bacon and egg|egg and bacon pie|bacon egg pie|bacon n egg pie|egg and bacon|bacon pie|bacon|egg
 Pepper steak pie|pepper steak|peppered steak pie|steak and pepper pie
-Curry pie|chicken curry pie|curried chicken pie|beef curry pie|curry pies|chicken tikka pie|balti pie|chicken balti pie
-Scotch pie|scotch pies|mutton pie|scottish mutton pie|football pie|scots pie
+Curry pie|chicken curry pie|curried chicken pie|beef curry pie|curry pies|chicken tikka pie|balti pie|chicken balti pie|chicken balti|chicken tikka|chicken curry
+Scotch pie|scotch pies|mutton pie|scottish mutton pie|football pie|scots pie|mutton
 Cumberland pie|cumberland|cumberland pies
-Stargazy pie|stargazey pie|stargazy|star gazy pie|starry gazey pie|stargazing pie|stargazy pies
-Gala pie|gala|pork and egg pie|grosvenor pie
-Game pie|game|venison pie|game pies|raised game pie|pheasant pie
-Rabbit pie|rabbit|rabbit pies|bunny pie
-Pigeon pie|pigeon|squab pie|pigeon pies
+Stargazy pie|stargazey pie|stargazy|star gazy pie|starry gazey pie|stargazing pie|stargazy pies|fish head pie|stargazer pie
+Gala pie|gala|pork and egg pie|grosvenor pie|pork and egg|pork pie with egg|pork pie with egg pie
+Game pie|game|venison pie|game pies|raised game pie|pheasant pie|venison|pheasant|venison pasty|venison pasty pie|venison and red wine|venison and red wine pie|venison and juniper pie|chicken and game|chicken and game pie
+Rabbit pie|rabbit|rabbit pies|bunny pie|rabbit and bacon|rabbit and bacon pie|rabbit and leek pie
+Pigeon pie|pigeon|squab pie|pigeon pies|four and twenty blackbirds|blackbird pie|blackbird|blackbirds|crow pie
 Butter pie|butter|lancashire butter pie|potato and onion pie|friday pie|catholic pie
-Cheese and onion pie|cheese and onion|cheese onion pie|cheese and potato pie|lancashire cheese and onion pie|cheese pie
+Cheese and onion pie|cheese and onion|cheese onion pie|cheese and potato pie|lancashire cheese and onion pie|cheese pie|cheese|cheese and potato|potato and onion
 Homity pie|homity|homity pies|devon homity pie
-Corned beef pie|corned beef|corned beef and potato pie|corned beef plate pie|corn beef pie
+Corned beef pie|corned beef|corned beef and potato pie|corned beef plate pie|corn beef pie|corned beef and potato
 Eel pie|eel|eel pies|eel pie and mash
 Woolton pie|woolton|lord woolton pie|wartime vegetable pie
 Fidget pie|fidget|shropshire fidget pie|fitchett pie|huntingdon fidget pie
-Pasty|cornish pasty|pasties|cornish pasties|upper peninsula pasty|yooper pasty|cornish pastie
+Pasty|cornish pasty|pasties|cornish pasties|upper peninsula pasty|yooper pasty|cornish pastie|meat pasty|pastie
 Bridie|forfar bridie|bridies|forfar bridies|scotch bridie
 Macaroni pie|macaroni|mac and cheese pie|scottish macaroni pie|trinidad macaroni pie|bajan macaroni pie|macaroni pies
 Pie floater|floater|adelaide pie floater|pea floater
 Cipaille|cipâte|sea pie|six pates|cipate|six-pâtes|cipaille pie
 Salmon pie|salmon|pate au saumon|pâté au saumon|salmon pies|quebec salmon pie
 Natchitoches meat pie|natchitoches|louisiana meat pie|natchitoches meat pies
-Crawfish pie|crawfish|crayfish pie|crawfish pies|cajun crawfish pie
+Crawfish pie|crawfish|crayfish pie|crawfish pies|cajun crawfish pie|crayfish
 Oyster pie|oyster|oyster pies|scalloped oyster pie
 Clam pie|clam|clam pies|long island clam pie|new haven clam pie
 Lobster pie|lobster|lobster pies|new england lobster pie|lobster pot pie
-Tamale pie|tamale|tamal pie|tamale pies
+Tamale pie|tamale|tamal pie|tamale pies|tamale pot pie
 Frito pie|frito|fritos pie|frito chili pie|walking taco pie
-Pastel de choclo|pastel de choclo chileno|chilean corn pie|corn pie|pastel de elote
+Pastel de choclo|pastel de choclo chileno|chilean corn pie|corn pie|pastel de elote|corn|pastel de choclo pie
 Pastel de papa|pastel de papas|argentine potato pie|pastel de carne
 Pastelon|pastelón|plantain pie|pastelon de platano|puerto rican plantain pie|pinon
 Empanada gallega|galician pie|empanada gallega de atun|galician empanada|empanada|empanadas
@@ -284,14 +308,13 @@ Green tomato pie|green tomato|green tomato mincemeat pie|sweet green tomato pie
 Mince and cheese pie|mince and cheese|mince n cheese pie|mince cheese pie|mince and cheese pies
 
 # ---- third pass
-Cranberry apple|cranberry apple pie
 Salted caramel apple|salted caramel apple pie
 Bourbon apple|bourbon apple pie
 Pear ginger|pear ginger pie
 Pear cranberry|pear cranberry pie
 Quince|quince pie
 Fig|fig pie
-Date|date pie
+Date|date pie|date nut pie
 Persimmon|persimmon pie
 Pawpaw|pawpaw pie
 Guava|guava pie
@@ -304,40 +327,33 @@ Grapefruit|grapefruit pie
 Tangerine|tangerine pie
 Blood orange|blood orange pie
 Yuzu|yuzu pie
-Lemon sponge|lemon sponge pie
-Lemon cream|lemon cream pie
-Lemon icebox|lemon icebox pie
 Margarita|margarita pie
 Pina colada|pina colada pie
 Mojito|mojito pie
 Daiquiri|daiquiri pie
 Lemonade|lemonade pie
 Pink lemonade|pink lemonade pie
-Cherry cream cheese|cherry cream cheese pie
+Cherry cream cheese|cherry cream cheese pie|cherry cream|cherry cream pie
 Cherry berry|cherry berry pie
-Four berry|four berry pie
 Cranberry orange|cranberry orange pie
 Cranberry walnut|cranberry walnut pie
 Cranberry pecan|cranberry pecan pie
 Blueberry cream cheese|blueberry cream cheese pie
 Blueberry lemon|blueberry lemon pie
-Blueberry peach|blueberry peach pie
 Peach melba|peach melba pie
 Peach raspberry|peach raspberry pie
-Peach blueberry|peach blueberry pie
+Peach blueberry|peach blueberry pie|blueberry peach|blueberry peach pie
 Nectarine|nectarine pie
 Apricot almond|apricot almond pie
 Plum frangipane|plum frangipane pie
 Damson|damson pie
 Greengage|greengage pie
-Sour cherry|sour cherry pie
 Lingonberry|lingonberry pie
 Cloudberry|cloudberry pie
 Cherry almond|cherry almond pie
 Strawberry banana|strawberry banana pie
 Strawberry cream cheese|strawberry cream cheese pie
 Strawberry lemonade|strawberry lemonade pie
-Raspberry cream|raspberry cream pie
 Black raspberry|black raspberry pie
 Dewberry|dewberry pie
 Loganberry|loganberry pie
@@ -345,290 +361,165 @@ Tayberry|tayberry pie
 Thimbleberry|thimbleberry pie
 Salmonberry|salmonberry pie
 Chokecherry|chokecherry pie
-Wild blackberry|wild blackberry pie
 Red currant|red currant pie
-Concord grape|concord grape pie
 Muscadine|muscadine pie
 Scuppernong|scuppernong pie
-Rhubarb cream|rhubarb cream pie
 Watermelon|watermelon pie
 Cantaloupe|cantaloupe pie
 Honeydew|honeydew pie
 Melon|melon pie
-Mango cream|mango cream pie
 Banana split|banana split pie
 Bananas foster|bananas foster pie
-Coconut cream cheese|coconut cream cheese pie
-Coconut macaroon|coconut macaroon pie
-Toasted coconut|toasted coconut pie
-Chocolate chip|chocolate chip pie
-Chocolate chip cookie|chocolate chip cookie pie
-Chocolate peanut butter|chocolate peanut butter pie
-Chocolate pecan|chocolate pecan pie
-Chocolate bourbon pecan|chocolate bourbon pecan pie
+Coconut cream cheese
 Chocolate coconut|chocolate coconut pie
 Chocolate raspberry|chocolate raspberry pie
 Chocolate cherry|chocolate cherry pie
 Chocolate hazelnut|chocolate hazelnut pie|nutella|nutella pie
 Mocha|mocha pie
-Coffee|coffee pie
-Espresso|espresso pie
+Coffee|coffee pie|coffee cream|coffee cream pie|espresso|espresso pie
 Tiramisu|tiramisu pie
-Cookies and cream|cookies and cream pie
 Mint chocolate chip|mint chocolate chip pie
 Rocky road|rocky road pie
-Butterfinger|butterfinger pie
-Kit Kat|kit kat pie
-Twix|twix pie
-Heath bar|heath bar pie
-M&M|m&m pie
-Reese's cup|reese's cup pie
-Hershey's chocolate|hershey's chocolate pie
-Chocolate meringue|chocolate meringue pie
-Chocolate fudge pecan|chocolate fudge pecan pie
-Fudge brownie|fudge brownie pie
-Brownie bottom|brownie bottom pie
 Cream cheese|cream cheese pie
-Pumpkin chiffon|pumpkin chiffon pie
 Pumpkin pecan|pumpkin pecan pie
-Lime chiffon|lime chiffon pie
-Strawberry chiffon|strawberry chiffon pie
-Raspberry chiffon|raspberry chiffon pie
 Bavarian cream|bavarian cream pie
-Vanilla cream|vanilla cream pie
-Vanilla custard|vanilla custard pie
+Vanilla cream|vanilla cream pie|vanilla custard|vanilla custard pie|vanilla pudding pie|vanilla|vanilla pie
 Butter cream|butter cream pie
-Butterscotch cream|butterscotch cream pie
-Caramel cream|caramel cream pie
-Dulce de leche|dulce de leche pie
-Salted caramel|salted caramel pie
 Toffee|toffee pie
 Honey|honey pie
 Brown sugar|brown sugar pie
-Maple syrup|maple syrup pie
-Maple walnut|maple walnut pie
-Maple cream|maple cream pie
-Molasses|molasses pie
 Sorghum|sorghum pie
-Bourbon|bourbon pie
-Kentucky bourbon|kentucky bourbon pie
-Pecan praline|pecan praline pie
-Praline|praline pie
-Pistachio|pistachio pie
-Pistachio cream|pistachio cream pie
+Pecan praline|pecan praline pie|praline|praline pie
+Pistachio|pistachio pie|pistachio cream|pistachio cream pie|pistachio pudding pie
 Hazelnut|hazelnut pie
 Almond|almond pie
 Macadamia nut|macadamia nut pie
 Cashew|cashew pie
-Black walnut|black walnut pie
 Peanut butter banana|peanut butter banana pie
 Peanut butter chocolate chip|peanut butter chocolate chip pie
 Marshmallow|marshmallow pie
 Fluffernutter|fluffernutter pie
 Rice Krispie
 Sweet corn|sweet corn pie
-Corn|corn pie
 Carrot|carrot pie
 Parsnip|parsnip pie
 Zucchini|zucchini pie
-Butternut squash|butternut squash pie
-Acorn squash|acorn squash pie
-Spaghetti squash|spaghetti squash pie
 Beet|beet pie
 Cushaw|cushaw pie
-Hubbard squash|hubbard squash pie
-Potato|potato pie
-Mashed potato|mashed potato pie
-Bean|bean pie
-Navy bean|navy bean pie
-Pinto bean|pinto bean pie
-Black bean|black bean pie
+Potato|potato pie|mashed potato|mashed potato pie|potatoes
 Chickpea|chickpea pie
 Lentil|lentil pie
-Sweet bean|sweet bean pie
 Rice|rice pie
 Tapioca|tapioca pie
-Eggnog cream|eggnog cream pie
 Gingerbread|gingerbread pie
 Snickerdoodle|snickerdoodle pie
 Cinnamon roll|cinnamon roll pie
 Apple butter|apple butter pie
 Pumpkin butter|pumpkin butter pie
 Pear butter|pear butter pie
-Lemon curd|lemon curd pie
 Lime curd|lime curd pie
-Blackberry jam|blackberry jam pie
 Pecan cream cheese|pecan cream cheese pie
 Sweet cheese|sweet cheese pie
 Cottage cheese|cottage cheese pie
-Cheese|cheese pie
 Mozzarella|mozzarella pie
-Spinach and feta|spinach and feta pie
-Spinach and ricotta|spinach and ricotta pie
-Leek|leek pie
+Leek|leek pie|cheese and leek|cheese and leek pie|leeks
 Mushroom|mushroom pie
 Mushroom and leek|mushroom and leek pie
-Cheese and potato|cheese and potato pie
-Potato and onion|potato and onion pie
-Cheese and leek|cheese and leek pie
 Cheese and bacon|cheese and bacon pie
 Ham and cheese|ham and cheese pie
 Ham and leek|ham and leek pie
 Ham and egg|ham and egg pie
-Egg and bacon|egg and bacon pie
 Sausage|sausage pie
 Sausage and egg|sausage and egg pie
 Sausage and apple|sausage and apple pie
 Pork and apple|pork and apple pie
 Pork and leek|pork and leek pie
-Pork and egg|pork and egg pie
 Pork and cranberry|pork and cranberry pie
-Beef and ale|beef and ale pie
-Beef and Guinness|beef and guinness pie|guinness pie
-Beef and mushroom|beef and mushroom pie
-Beef and onion|beef and onion pie
-Beef and potato|beef and potato pie
-Beef and stout|beef and stout pie
-Beef and vegetable|beef and vegetable pie
 Beef bourguignon|beef bourguignon pie
 Beef stew|beef stew pie
-Steak and potato|steak and potato pie
-Steak and onion|steak and onion pie
-Chunky steak|chunky steak pie
-Minced steak|minced steak pie
-Chicken|chicken pie
 Chicken and bacon|chicken and bacon pie
 Chicken and ham|chicken and ham pie
 Chicken and asparagus|chicken and asparagus pie
 Chicken and broccoli|chicken and broccoli pie
-Chicken balti|chicken balti pie
-Chicken tikka|chicken tikka pie
-Chicken curry|chicken curry pie
 Butter chicken|butter chicken pie
 Thai chicken|thai chicken pie
-Turkey|turkey pie
-Turkey and ham|turkey and ham pie
 Turkey and cranberry|turkey and cranberry pie
 Duck|duck pie
 Goose|goose pie
-Venison|venison pie
-Rabbit and bacon|rabbit and bacon pie
-Pheasant|pheasant pie
 Partridge|partridge pie
 Quail|quail pie
 Lamb|lamb pie
 Lamb and mint|lamb and mint pie
 Lamb and rosemary|lamb and rosemary pie
-Mutton|mutton pie
-Kidney|kidney pie
 Liver|liver pie
 Haggis|haggis pie
-Chili|chili pie
-Chili con carne|chili con carne pie
-Taco|taco pie
+Chili|chili pie|chili con carne|chili con carne pie|chilli pie|chili cheese pie
+Taco|taco pie|taco pies
 Enchilada|enchilada pie
-Vegetable|vegetable pie
 Vegan|vegan pie
 Lentil cottage|lentil cottage pie
 Root vegetable|root vegetable pie
-Mixed vegetable|mixed vegetable pie
 Ratatouille|ratatouille pie
-Tomato and basil|tomato and basil pie
-Tomato and cheese|tomato and cheese pie
-Fresh tomato|fresh tomato pie
 Tuna|tuna pie
 Tuna and sweetcorn|tuna and sweetcorn pie
 Salmon and broccoli|salmon and broccoli pie
 Crab|crab pie
-Shrimp|shrimp pie
-Prawn|prawn pie
+Shrimp|shrimp pie|prawn|prawn pie
 Scallop|scallop pie
 Mussel|mussel pie
-Seafood|seafood pie
-Crayfish|crayfish pie
-Cod|cod pie
-Haddock|haddock pie
 Kipper|kipper pie
 Sardine|sardine pie
 Mackerel|mackerel pie
 Smoked salmon|smoked salmon pie
 Fish and leek|fish and leek pie
-Cheeseburger|cheeseburger pie
-Hamburger|hamburger pie
+Cheeseburger|cheeseburger pie|bacon cheeseburger|bacon cheeseburger pie|impossible cheeseburger|impossible cheeseburger pie|hamburger|hamburger pie|cheeseburger pot pie
 Sloppy joe|sloppy joe pie
 Meatball|meatball pie
-Bacon cheeseburger|bacon cheeseburger pie
 Breakfast|breakfast pie
 Hash brown|hash brown pie
-Impossible pie
-Impossible cheeseburger|impossible cheeseburger pie
+Impossible pie|impossible
 Sweet and sour|sweet and sour pie
-Mince and onion|mince and onion pie
-Mince and potato|mince and potato pie
-Corned beef and potato|corned beef and potato pie
-Cheese and tomato|cheese and tomato pie
 Raised pie
 Picnic pie
 Veal and ham|veal and ham pie
-Chicken and game|chicken and game pie
 Wild boar|wild boar pie
 Kangaroo|kangaroo pie
 Emu|emu pie
-Venison and red wine|venison and red wine pie
 Moose|moose pie
 Elk|elk pie
 Bison|bison pie
 Buffalo|buffalo pie
-Pork pie with egg|pork pie with egg pie
-Bacon pie
-Cheddar apple|cheddar apple pie
-Apple cheddar|apple cheddar pie
-Cherry crumb|cherry crumb pie
+Apple cheddar|apple cheddar pie|cheddar apple|cheddar apple pie
 Blueberry crumb|blueberry crumb pie
 Peach crumb|peach crumb pie
 Pear crumb|pear crumb pie
 Rhubarb crumb|rhubarb crumb pie
-Coffee cream|coffee cream pie
-Cream cheese lemon|cream cheese lemon pie
-Jello|jello pie
-Strawberry jello|strawberry jello pie
+Jello|jello pie|jell o pie|strawberry jello|strawberry jello pie
 Pretzel|pretzel pie
-Ritz cracker|ritz cracker pie
 Graham cracker|graham cracker pie
-Cracker|cracker pie
-Soda cracker|soda cracker pie
 Mock cherry|mock cherry pie
 Mock pecan|mock pecan pie
 Mock lemon|mock lemon pie
-Green grape|green grape pie
 Grape jelly|grape jelly pie
-Cider|cider pie
-Apple cider|apple cider pie
-Cider vinegar|cider vinegar pie
-Water|water pie
+Apple cider|apple cider pie|cider|cider pie
+Water|water pie|water pies|depression water pie
 Tar heel|tar heel pie
 Avocado|avocado pie
 Matcha|matcha pie
 Ube|ube pie
 Black sesame|black sesame pie
 Red bean|red bean pie
-Mango custard|mango custard pie
 Calamansi|calamansi pie
-Sweet potato custard|sweet potato custard pie
 Purple sweet potato|purple sweet potato pie
 Cassava|cassava pie
-Yam|yam pie
 Breadfruit|breadfruit pie
 Pandan|pandan pie
 Durian|durian pie
 Jackfruit|jackfruit pie
-Condensed milk|condensed milk pie
-Evaporated milk|evaporated milk pie
-Orange creamsicle|orange creamsicle pie|creamsicle|creamsicle pie
-Dreamsicle|dreamsicle pie
+Condensed milk|condensed milk pie|evaporated milk|evaporated milk pie
+Orange creamsicle|orange creamsicle pie|creamsicle|creamsicle pie|dreamsicle|dreamsicle pie
 Lemon blueberry|lemon blueberry pie
 Tutti frutti|tutti frutti pie
-Summer berry|summer berry pie
 
 Kreatopita|kreatopita pie
 Kotopita|kotopita pie
@@ -658,38 +549,28 @@ Leek and potato pie
 Chicken and chorizo pie
 Chicken and sweetcorn pie
 Chicken and tarragon pie
-Chicken and gravy pie
 Rag pie
 Rook pie
 Squirrel pie
 Groundhog pie
 Muskrat pie
-Venison pasty|venison pasty pie
-Pot pie with biscuits|pot pie with biscuits pie
-Cheeseburger pot pie
 Sausage and mash pie
 Bangers and mash pie
 Full English pie
 Lasagna pie
 Spaghetti pie
-Tamale pot pie
 Cornbread pie
 Chicken enchilada pie
 Buffalo chicken pie
 Philly cheesesteak pie
 Moussaka pie
 Lamb and apricot pie
-Kidney and onion pie
 Liver and bacon pie
-Rabbit and leek pie
 Chicken liver pie
 Veal pie
 Duck and cherry pie
-Venison and juniper pie
 Salmon and dill pie
-Smoked haddock pie
 Crab and sweetcorn pie
-Prawn and fish pie
 Clam chowder pie
 Conch pie
 Samosa pie
@@ -700,13 +581,11 @@ Arepa pie
 Chicken pie Brazilian|chicken pie brazilian pie|empadão|empadão pie|empadao|empadao pie
 Empadinha|empadinha pie
 Torta salgada|torta salgada pie
-Pastel de choclo pie
 Eggplant pie
 Artichoke pie
 Asparagus pie
 Broccoli pie
 Cauliflower pie
-Cheese and spinach pie
 Feta pie
 Goat cheese pie
 Blue cheese pie
@@ -724,27 +603,18 @@ Vegetable cobbler pie
 Quorn pie
 Tofu pie
 Tempeh pie
-Cherry pie filling pie
 Chocolate orange pie
 Chocolate mint pie
-White chocolate pie
+White chocolate pie|white chocolate
 White chocolate raspberry pie
-Milk chocolate pie
-Dark chocolate pie
 Chocolate banana pie
 Chocolate pumpkin pie
 Chocolate caramel pie
 Chocolate pretzel pie
 Potato chip pie
 Kool-Aid pie
-Jell-O pie
 Cool Whip pie
 Pudding pie
-Vanilla pudding pie
-Butterscotch pudding pie
-Pistachio pudding pie
-Lemon pudding pie
-Coconut pudding pie
 Strawberry pretzel pie
 Watergate pie
 Ambrosia pie
@@ -753,14 +623,10 @@ Hummingbird pie
 Carrot cake pie
 Red velvet pie
 Cookie dough pie
-Brownie batter pie
 Apple fritter pie
 Apple dumpling pie
-Caramel apple crumble pie
-Sour cream apple pie
-Apple sour cream pie
+Sour cream apple pie|apple sour cream pie
 Swedish apple pie
-Dutch crumb pie
 Apple rhubarb pie
 Apple pear pie
 Apple raspberry pie
@@ -769,7 +635,6 @@ Apple quince pie
 Pear and almond pie
 Pear and chocolate pie
 Fig and walnut pie
-Date nut pie
 Plum and almond pie
 Peach and plum pie
 Apricot and cherry pie
@@ -781,8 +646,7 @@ Strawberry and raspberry pie
 Strawberry kiwi pie
 Kiwi lime pie
 Mango lime pie
-Lime coconut pie
-Coconut lime pie
+Lime coconut pie|coconut lime pie
 Passion fruit meringue pie
 Grapefruit meringue pie
 Orange meringue pie
@@ -795,6 +659,86 @@ Vanilla meringue pie
 Pineapple meringue pie
 Banana meringue pie
 Coffee meringue pie
+Treacle tart|treacle|treacle pie|treacle tarts
+Butter tart|butter tarts|canadian butter tart
+Bakewell tart|bakewell|cherry bakewell
+Fruit tart|fresh fruit tart|tart|pie tart
+Cobbler|peach cobbler|apple cobbler|cherry cobbler|blackberry cobbler
+Cheesecake pie|cheesecake|strawberry cheesecake|cherry cheesecake|blueberry cheesecake|key lime cheesecake|new york cheesecake
+Humble pie|umble pie
+Crack pie|milk bar pie|momofuku crack pie
+Eskimo Pie|edys pie
+Tarte Tatin|tatin|tart tatin|upside down apple pie
+Crumb pie|crumb topped pie|streusel pie|crumble pie|crumble
+Lattice pie|lattice|lattice crust pie|lattice top pie
+Meringue pie|meringue|mile high meringue pie
+Whipped cream pie|whipped cream|cool whip
+Deep dish pie|deep dish
+Mini pie|mini pies|mini fruit pie|bite size pies
+Pie pops|pie pop|pie on a stick
+Galette|fruit galette|apple galette|rustic pie|free form pie|galettes
+Spinach artichoke pie|spinach and artichoke pie
+Beef stroganoff pie|stroganoff pie
+Peeps pie|peeps
+Blue raspberry pie|blue raspberry
+Black forest pie|black forest
+Dirt pie|dirt|worms and dirt pie|worm pie|dirt and worms
+Caramel pecan pie|caramel pecan
+Amaretto pie|amaretto
+Irish cream pie|irish cream|baileys pie|baileys irish cream pie
+Hawaiian pie|hawaiian
+Steak and egg pie|steak and eggs pie|steak and egg
+Ham pot pie|ham pie|ham
+Beef Wellington pie|beef wellington
+Cherry meringue pie|cherry meringue
+cherry|sour cherry|cherry pie filling pie|cherry crumb|cherry crumb pie|cherries|cherry pie filling|chery|cherrie
+blackberry|wild blackberry|wild blackberry pie|blackberry jam|blackberry jam pie|blackberries|blackberry cream pie
+icebox pie|lemon icebox|no bake|no bake cheesecake pie
+mixed berry pie|four berry|summer berry|summer berry pie|blackberry raspberry pie|very berry pie|triple berry pies|3 berry pie|razzle berry
+raspberry|raspberry cream|raspberries
+chiffon pie|pumpkin chiffon|lime chiffon|lime chiffon pie|strawberry chiffon|raspberry chiffon|raspberry chiffon pie
+peanut butter|reeses cup|reeses cup pie|chocolate peanut butter|chocolate peanut butter pie|reeses|pb
+chocolate cream|chocolate meringue|dark chocolate pie
+butterscotch pie|butterscotch cream|butterscotch pudding pie
+shoofly|molasses
+bean pie|bean|navy bean|pinto bean|pinto bean pie|black bean|black bean pie|sweet bean|sweet bean pie
+spinach pie|spinach and feta|spinach and ricotta|spinach and ricotta pie|cheese and spinach pie
+meat pie|beef and onion|mince and onion|mince and onion pie|mince and potato|mince and potato pie|beef and potato|beef and potato pie|meat|mincemeat and potato pie|beef|minced beef
+steak pie|steak and onion|chunky steak|minced steak|minced steak pie|steak and potato|steak and potato pie|beef and mushroom|beef and mushroom pie
+chicken pot pie|chicken|pot pie with biscuits|pot pie with biscuits pie|chicken and gravy pie|chicken potpies|pot pies|marie callenders pot pie|marie callender pie|chiken pot pie
+steak and kidney|kidney|kidney and onion pie|kate and sydney pie|steak and kidneys
+fish pie|seafood|cod|haddock|smoked haddock pie|prawn and fish pie|fish|fishermans
+tomato pie|fresh tomato|fresh tomato pie|tomato and basil|tomato and basil pie|tomato and cheese|tomato and cheese pie|cheese and tomato|cheese and tomato pie
+vinegar pie|cider vinegar|cider vinegar pie
+sweet potato|yam|sweet potato custard|sweet potato custard pie
+coconut cream|toasted coconut|toasted coconut pie|coconut pudding pie|coconut macaroon|coconut macaroon pie|coconut creams|cocunut cream pie|coconut cream meringue pie
+cranberry pie|cranberry apple|apple cranberry|cranberries
+mince|minse
+fruit pie|hostess|fresh fruit|mixed fruit pie
+cottage pie|cottage
+pork pie|pork|pork pies melton mowbray
+mud pie|mud|dirt mud pie
+french silk|silk|chocolate french silk
+whoopie pie|whoopie|woopie
+apple|apple caramel|caramel apple|apple pie with ice cream|apple pie and ice cream|apple lattice pie|apples|green apple|warm apple pie|homemade apple|aple|appel
+cream pie|cream|cream filled pie
+grasshopper|mint|mint pie|chocolate mint|mint chocolate
+pecan|bourbon pecan|peecan pie|butter pecan|pecans|pecon|peacan|pacan
+sugar pie|amish|amish sugar cream pie|sugar cream pies
+mississippi mud|mississippi|missisippi mud|mississipi mud
+pumpkin|pumkin|pumpkin roll pie|pumpkin cream pie|pumpkins|pumpkin spice|punpkin pie|thanksgiving pie
+key lime|key limes|keylime pies|lime cream pie
+lemon meringue|lemon meringues|lemon maringue|lemon marang pie
+shepherds pie|sheppards|sheperds|shepards|shepperds pie|shepherd
+strawberry rhubarb|strawberry ruhbarb|ruhbarb pie|ruhbarb|rhubard pie|strawberry rhubard
+banana cream|bananas|banana creme pies|bannana cream pie|banana pudding
+blueberry|blueberries|bluberry
+peach|peaches|peech|peache
+strawberry|strawberries|strawberry shortcake pie|strawberry cream|strawberry and cream pie
+gooseberry pie|gooseberries
+custard|custards|egg tart|egg tarts|custard tarts|custerd|custurd
+pizza pie|pepperoni pizza pie|pizza pi|cheese pizza pie|pepperoni pizza|pizza hut pie
+moon pie|marshmallow pie moon|moon pies chocolate
 
 [drop]
 # The same pie as a hand-written answer: its "... pie" name moves there as a spelling.
@@ -824,3 +768,4 @@ grasshopper pie
 banoffee pie
 chess pie
 shoofly pie
+coconut cream|coconut cream cheese

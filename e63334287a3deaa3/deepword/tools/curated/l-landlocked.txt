@@ -125,3 +125,10 @@ kosovo|kosova|kossovo
 south sudan|southern sudan
 laos|loas
 serbia|srbija
+austria|ostria
+hungary|ungary
+paraguay|paragwai
+kazakhstan|cazakhstan
+uganda|yuganda
+zambia|sambia
+andorra|endorra

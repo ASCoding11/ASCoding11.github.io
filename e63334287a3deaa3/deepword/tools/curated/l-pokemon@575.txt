@@ -81,10 +81,6 @@ bibarel
 taillow
 linoone
 
-[lure]
-
-[deep]
-
 [gem]
 # The heart-shaped fish and the invisible chameleon from the list, then the dinosaur that grows bananas under its
 # chin, the deep-sea fish with a lamp, the pig that dances with pearls, the anteater made of fire, the fish with
@@ -121,3 +117,7 @@ gastly
 unown
 # One of the list's lures, in here only under its Japanese name (Sonansu).
 wobbuffet
+caterpie
+ponyta
+marill
+scizor

@@ -35,6 +35,124 @@ Water bottle
 Jacket
 Earrings
 --- 30
+Mind
+Patience
+Glove
+Scissors
+Tape
+Coins
+Buttons
+Cables
+Glue
+Playing cards
+Dice
+Marbles
+Gift cards
+Markers
+Calculator
+Nail clippers
+Lego piece
+Puzzle piece
+USB drive
+SD card
+Old photos
+Tweezers
+Credit card
+ID
+Ticket
+Receipt
+Important papers
+Birth certificate
+Passwords
+Lunchbox
+Backpack
+Notebook
+Folder
+Permission slip
+Library book
+Eraser
+Crayons
+Pen cap
+Ball
+Bike
+Retainer
+Contact lens
+Medicine
+Comb
+Hair clip
+Makeup
+Mittens
+Sweater
+Belt
+Watch
+Necklace
+Engagement ring
+Game pieces
+Cards
+Stuffed animal
+Blanket
+Pacifier
+Kids
+Parents
+Loved ones
+Family members
+Balloon
+Screws
+Needle
+Tools
+Batteries
+Laptop
+Mouse
+Game controller
+Video game
+Wi-fi
+Power
+Bets
+Race
+Argument
+Job
+House
+Car
+Mail
+Phone number
+Reading glasses
+Focus
+Hope
+Faith
+Confidence
+Sleep
+Appetite
+Blood
+Eyelash
+Hearing
+Eyesight
+Vision
+Trust
+Respect
+Heart
+Control
+Train of thought
+Tupperware
+Clothes
+Relationship
+Boyfriend
+Girlfriend
+Cash
+Keychain
+Toothbrush
+Flashlight
+Lighter
+Underwear
+Yo-yo
+Frisbee
+Goggles
+Camera
+Fork
+Dignity
+Dentures
+signal
+concentration
+interest
 
 [lure]
 Chapstick
@@ -58,8 +176,7 @@ Car keys
 House keys
 Spare key
 Keychain
-Key card
-Hotel key card
+Key card|hotel key card|room key
 Garage door opener
 Remote control
 Phone charger
@@ -73,9 +190,7 @@ Apple Watch
 Tablet
 iPad
 Stylus
-Pen lid
 Mechanical pencil
-Calculator cover
 Glasses case
 Contact lens case
 Prescription glasses
@@ -86,7 +201,6 @@ Stud earring
 Bracelet
 Anklet
 Headband
-Hair band
 Barrette
 Hairbrush
 Brush
@@ -110,7 +224,6 @@ Insulin pen
 Cane
 Crutch
 Sneaker
-Left shoe
 Sandal
 Boot
 Rain boots
@@ -125,9 +238,8 @@ Rain jacket
 Raincoat
 Swim goggles
 Swim cap
-Towel
+Towel|pool towel
 Beach towel
-Pool towel
 Sun hat
 Baseball cap
 Visor
@@ -149,7 +261,6 @@ Level
 Allen key
 Fuse
 Light bulb
-Spare change
 Loose change
 Cash
 Twenty dollar bill
@@ -164,7 +275,7 @@ Driver's license
 ID card
 Insurance card
 Health card
-Vaccination card
+Vaccination card|vaccine card
 Passport card
 Boarding pass
 Plane ticket
@@ -173,8 +284,7 @@ Concert ticket
 Movie ticket
 Lottery ticket
 Raffle ticket
-Coat check ticket
-Claim ticket
+Coat check ticket|claim ticket
 Valet ticket
 Parking stub
 Transit card
@@ -187,7 +297,7 @@ Will
 Tax documents
 Bank statement
 Checkbook
-Check
+Check|cheque
 Stamps
 Envelope
 Postcard
@@ -195,8 +305,7 @@ Invitation
 Wedding invitation
 Recipe
 Recipe card
-Instruction manual
-Manual
+Instruction manual|manual|instructions
 Remote batteries
 Battery cover
 Lid
@@ -216,7 +325,6 @@ Suitcase
 Carry-on
 Laptop bag
 Briefcase
-Handbag
 Clutch
 Fanny pack
 Coin purse
@@ -239,14 +347,12 @@ Corkscrew
 Peeler
 Pizza cutter
 Cookie cutter
-Rolling pin
 Oven mitt
 Dish towel
 Tea towel
 Sponge
 Clothespin
 Hanger
-Iron
 Lint roller
 Safety pin
 Thimble
@@ -260,7 +366,6 @@ Stapler
 Staples
 Paper clip
 Rubber band
-Hair elastic
 Notepad
 Notes
 Planner
@@ -272,9 +377,7 @@ Photo
 Photo album
 Memory card
 Flash drive
-Thumb drive
-Hard drive
-External drive
+Hard drive|external drive|external hard drive
 Camera lens cap
 Lens cap
 Tripod
@@ -286,13 +389,11 @@ CD
 Video tape
 Cassette
 Record
-Bookmark ribbon
 Magazine
 Newspaper
 Map
 Directions
 GPS
-Compass needle
 Binoculars
 Fishing rod
 Fishing hook
@@ -307,24 +408,22 @@ Basketball
 Volleyball
 Bouncy ball
 Shuttlecock
-Hockey puck
-Puck
+Puck|hockey puck
 Racket
 Bat
-Mitt
+Mitt|baseball glove|baseball mitt
 Jersey
 Uniform
 Sports bag
 Locker key
-Locker combination
-Combination
+Locker combination|combination
 Padlock key
 Bike lock key
 Bike light
 Bike pump
 Scooter
 Roller skates
-Skates
+Skates|ice skates
 Sled
 Snowboard
 Ski pole
@@ -337,52 +436,40 @@ Toy car
 Hot Wheels
 Teddy bear
 Lovey
-Binky
 Bottle
 Baby bottle
 Baby sock
 Baby shoe
-Bib
-Dummy
 Rattle
-Marker lid
 Chalk
 Pencil sharpener
 Eraser cap
 Gel pen
 Highlighter
-Homework sheet
 Worksheet
 Assignment
 Report card
-Field trip form
 Lunch money
 Milk money
 Lunch ticket
 Hall pass
 Pencil pouch
-Water bottle sticker
 Phone case
 Pop socket|PopSocket
 Screen protector
-Charging cable
 Charging block
-Adapter
-Power adapter
-Plug adapter
+Adapter|power adapter|plug adapter
 Travel adapter
-Earphone tips
+Earphone tips|earbud tips|airpod tips
 Earplug
 Sleep mask
 Pillow
 Neck pillow
-Hair dryer attachment
 Curling iron
 Straightener
 Brush head
 Toothbrush head
 Shaver
-Manicure set
 Perfume
 Cologne
 Sunscreen
@@ -430,20 +517,15 @@ Login
 Email
 Contacts
 Text messages
-Save file
-Game save
+Save file|game save|saved game
 Progress
-Health points
-Hit points
+Health points|hit points|health|hp
 Followers
 Subscribers
-Friends online
 Boyfriend
 Girlfriend
 Partner
-Spouse
-Pet cat
-Pet dog
+Spouse|husband|wife
 Dog
 Cat
 Puppy
@@ -471,7 +553,6 @@ Inches
 Tooth
 Filling
 Crown
-Voice box
 Ability
 Talent
 Skills
@@ -510,12 +591,10 @@ Youth
 Childhood
 Track of time
 Count
-Chapter
-Episode
 Wi-Fi password
 Pass
 Lanyard
-Badge
+Badge|id badge|work badge
 Name tag
 Brooch
 Medal
@@ -536,3 +615,82 @@ Graph paper
 Sharpie
 Candle
 Matchbox
+Pets|pet cat|pet dog|my dog|my cat|their dog|their cat|a pet
+AirPods|earphones|earphone|airpod|headset|ear pods
+Purse|handbag|bag|my bag
+Mind|your mind|my mind|sanity
+Bets|a bet
+Family members|family|a family member
+Parents|mom|mum|dad|their mom
+Way|your way|my way
+ID|license|licence|driving licence|driving license|identification
+Eraser|rubber
+Dentures|false teeth|fake teeth
+USB drive|usb|usb stick|thumb drive|memory stick
+Laptop|computer
+Old photos|pictures|picture|photos
+Bus pass|bus ticket
+Passwords|pin|pin number|pin code|passcode
+Argument|an argument|a fight|a battle
+Election|vote|an election
+Gambling money|gambling|money gambling|money at the casino|casino money
+Train of thought|thought|thoughts
+Their place|place|your place|my place|spot
+Streak|snap streak|snapstreak|a streak
+Game pieces|chess piece|chess pieces|board game piece|board game pieces|monopoly piece|monopoly pieces
+Game controller|controller|xbox controller|ps5 controller|playstation controller
+Golf tees|tee|tees
+Bike|bicycle
+Turtle|tortoise
+Pen cap|pen lid|pen lids|lid of a pen
+Marker cap|marker lid|marker lids
+Hair ties|hair elastic|hair band|hair bands|hair bobble|hair bobbles|scrunchy
+Pacifier|binky|dummy
+Shoes|left shoe
+Homework|homework sheet
+Permission slip|field trip form
+Charger|charging cable|charging cord
+Coins|spare change
+Eyesight|their eyesight
+Hearing|their hearing
+Car in a parking lot|car in the parking lot
+Baby teeth|baby tooth
+Game|a match|a board game
+Umbrella|brolly
+Balloon|a balloon
+Sunglasses|shades
+Tupperware lids|tupperware tops
+Chapstick|chap stick
+Temper|your temper|my temper
+Patience|your patience
+Job|your job
+Kids|children|their kids|a child
+Hope|all hope
+Appetite|their appetite
+Voice|your voice|my voice
+Control|control of the car
+Friends|a friend|friendship|friendships
+Clothes|clothing|shirt|pants|clothes in the laundry
+Underwear|undies
+Relationship|relationships|love
+Freedom|liberty
+Consciousness
+Package|parcel|packages
+Lock|padlock|bike lock
+Leash|dog leash|dog lead
+AirTag|air tag|airtags
+The plot|plot
+Keys|kesy|kyes
+Phone|fone|phoan
+Money|mony
+Socks|soks
+Teeth|teth
+Hair|hiar|hari|hayr
+Jewelry|jewelrie|julery
+Toys|tosy|tyos
+Game|gmae|gaem
+Pets|ptes
+Books|boks
+Pen|pne
+Time|tiem|tmie
+Hat|hatt

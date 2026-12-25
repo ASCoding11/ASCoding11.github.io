@@ -107,9 +107,6 @@ kaddu
 lychee
 mangosteen
 
-[deep]
-
-
 [gem]
 # Real, deep, and a pleasure to remember.
 cloudberry
@@ -120,9 +117,6 @@ tamarillo
 mirabelle
 salmonberry
 callaloo
-
-[add]
-
 
 [drop]
 # These have no double letter. They only pass the filter through a misspelling the list forgives ("bannana",
@@ -156,3 +150,4 @@ holly berry
 mistletoe berry
 winterberry
 snowberry
+turnip

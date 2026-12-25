@@ -35,6 +35,74 @@ Tutor
 Band teacher
 Spanish teacher
 --- 30
+Speech therapist
+Drama teacher
+Cook
+Computer teacher
+Special ed teacher
+Social worker
+Hall monitor
+Choir teacher
+Photographer
+Chaperone
+Athletic director
+Mascot
+Maintenance worker
+Gardener
+Preschool teacher
+First grade teacher
+Second grade teacher
+Third grade teacher
+Fourth grade teacher
+Fifth grade teacher
+High school teacher
+Geography teacher
+Social studies teacher
+Biology teacher
+Chemistry teacher
+Physics teacher
+Shop teacher
+Home ec teacher
+Dance teacher
+Health teacher
+Football coach
+Basketball coach
+Soccer coach
+Student teacher
+Assistant coach
+Lunch monitor
+Office aide
+Admin
+Therapist
+Teaching assistant
+Pta member
+Parent
+Mom
+Dad
+Student
+Headteacher
+Dinner lady
+Caretaker
+Cleaner
+Reading teacher
+Writing teacher
+Language arts teacher
+German teacher
+Interpreter
+Psychologist
+Firefighter visitor
+Lab assistant
+Lifeguard
+Grandparent
+President
+Room mom
+Referee
+Theater teacher
+Handyman
+School doctor
+Sports coach
+Mentor
+Electrician
 
 [lure]
 Occupational therapist
@@ -58,7 +126,7 @@ Homeroom teacher
 
 
 [add]
-Headteacher|head teacher
+Headteacher|head teacher|head of the school
 Head of year
 Head of department
 Deputy head|deputy headteacher
@@ -69,9 +137,7 @@ Head of sixth form
 Head boy
 Head girl
 Prefect
-Class president
-Student council president
-Student council member
+Student council member|student council|class president|student council president
 Hall pass monitor
 Safety patrol
 Line leader
@@ -85,12 +151,9 @@ Pastoral lead
 SENCO
 Special needs coordinator
 Learning support assistant
-Teaching aide
 Paraprofessional|para
 Paraeducator
 Classroom assistant
-Classroom aide
-Instructional aide
 Teacher's assistant
 Cover teacher
 Cover supervisor
@@ -108,7 +171,7 @@ Reading interventionist
 Gifted and talented coordinator
 Enrichment teacher
 Library media specialist
-Library assistant
+Library assistant|librarian assistant|librarian aide|library aide|library helper|librarians assistant
 Library volunteer
 School librarian
 Archivist
@@ -120,7 +183,6 @@ Tech support
 Data manager
 Exams officer
 Exam invigilator|invigilator
-Test proctor
 Admissions officer
 Admissions director
 Enrollment coordinator
@@ -176,7 +238,7 @@ Boiler man
 Gardener's helper
 Groundsman
 Lunch supervisor
-Dinner lady
+Dinner lady|dinner ladies
 Midday supervisor
 Cafeteria worker
 Cafeteria manager
@@ -199,14 +261,10 @@ Transportation director
 Bus mechanic
 Van driver
 Driver
-Lollipop lady
-Lollipop man
-School crossing patrol
 Traffic warden
 Parking attendant
 Drop-off helper
 Car line helper
-Bus captain
 Recess aide
 Field trip chaperone
 Parent volunteer
@@ -228,15 +286,14 @@ PTA secretary
 Room parent helper
 Classroom volunteer
 Lunch volunteer
-Library helper
 Garden volunteer
-Art docent
+Art docent|art docent volunteer
 Science fair judge
 Spelling bee judge
 Spelling bee pronouncer
 Career day speaker
 Guest reader
-Visiting author
+Visiting author|author
 Assembly speaker
 Motivational speaker
 Magician
@@ -248,14 +305,12 @@ Dental hygienist
 Eye doctor
 Optometrist
 Audiologist
-School dentist
+School dentist|dentist who visits|dentist
 Pediatrician
 Vaccination nurse
 Hearing screener
 Vision screener
 Lice checker|nit nurse
-Speech-language pathologist
-Speech pathologist
 Language therapist
 Art therapist
 Music therapist
@@ -288,8 +343,7 @@ Reading tutor
 Writing tutor
 Online tutor
 Private tutor
-Club advisor
-Club sponsor
+Club advisor|club leader|advisor|club sponsor
 Class sponsor
 Student government advisor
 Newspaper advisor
@@ -329,7 +383,6 @@ Strings teacher
 Brass teacher
 Woodwind teacher
 Art director
-Art docent volunteer
 Pottery teacher
 Woodwork teacher
 Metalwork teacher
@@ -350,7 +403,6 @@ Ethics teacher
 Statistics teacher
 Trigonometry teacher
 Precalculus teacher
-Biology lab teacher
 Environmental science teacher
 Astronomy teacher
 Anatomy teacher
@@ -380,9 +432,6 @@ Mandarin teacher
 Sign language interpreter
 Translator
 Bilingual aide
-ELL teacher
-EAL teacher
-ESOL teacher
 PE teacher|physical education teacher
 PE assistant
 Sports coach
@@ -418,52 +467,14 @@ Concession stand worker
 Snack bar volunteer
 Water boy
 Ball boy
-Team captain
-Cheerleader
-Pep squad
-Varsity player
-Freshman
-Sophomore
-Junior
-Senior
-Student
+Student|students|student helper
 Pupil
-Classmate
-Best friend
-New kid
-Class clown
-Teacher's pet
-Valedictorian
-Salutatorian
-Student athlete
-Transfer student
-Foreign exchange student
-Preschooler
-Second grader
-Third grader
-Fourth grader
-Fifth grader
-Sixth grader
-Seventh grader
-Eighth grader
-Ninth grader
-Tenth grader
-Eleventh grader
-Twelfth grader
-High schooler
-Elementary student
-Graduate
-Alumni|alumnus
-Parent
-Mom
+Parent|parents
+Mom|mum|moms
 Dad
 Grandparent
 Guardian
-Babysitter
-Nanny
-Au pair
 Older brother
-Older sister
 Nursery teacher
 Nursery nurse
 Early years teacher
@@ -497,7 +508,6 @@ School governor
 Trustee
 Board of trustees member
 Board president
-Education secretary
 Inspector
 School inspector
 Ofsted inspector
@@ -510,8 +520,6 @@ Education consultant
 Superintendent's assistant
 Assistant superintendent
 District administrator
-Commissioner of education
-Celebrity visitor
 School photographer
 Yearbook editor
 Newspaper editor
@@ -524,35 +532,25 @@ Projectionist
 Printer technician
 Copy room clerk
 Mailroom clerk
-Courier
 Vending machine stocker
 Uniform shop assistant
 School shop worker
 Bookstore clerk
-Book seller
-Ice cream truck driver
-Pest control
 Window cleaner
-Roofer
-Builder
-Construction worker
 Locksmith
 Fire inspector
 Health inspector
-Social services
 Chaplain
 Pastor
 Imam
-Monk
 Youth pastor
 Youth worker
-Boarding school matron|matron
+Boarding school matron|matron|school matron
 Housemaster
 Housemistress
 House captain
-Resident assistant|RA
 Residence director
-Dorm supervisor
+Dorm supervisor|resident assistant|resident advisor
 Night supervisor
 Warden
 Head of house
@@ -601,3 +599,86 @@ Film club leader
 Anime club leader
 Book club leader
 Knitting club leader
+Headmaster|headmistress
+Secretary|office worker|office staff|school office worker
+Admin|administrator|administration
+Police officer|cop|school cop|policeman
+Special ed teacher|sped teacher|special education teacher|special needs teacher
+Teacher's aide|aide|assistant|teaching aide|classroom aide|instructional aide
+School board member|board member|school board
+Pta member|pta|pto|pta parent|pta mom|pto mom
+Recess monitor|recess lady|recess teacher|monitor
+After-care teacher|after school teacher
+IT guy|tech guy|it person|technician|tech person|it
+Maintenance worker|maintenance|maintenance man
+Crossing guard|crossing guard lady|crossing patrol|lollipop lady|lollipop man|school crossing patrol|traffic guard
+Assistant coach|coach assistant
+Athletic trainer|trainer
+Swim teacher|swimming teacher
+Spanish teacher|language teacher|foreign language teacher
+Therapy dog handler|therapy dog|school dog
+Delivery person|delivery man|delivery guy|courier
+Volunteer|helper|volunteers
+Activities director|director
+Drama teacher|theater director|theatre teacher
+House parent|house mother
+Speech therapist|speech pathologist|speech language pathologist
+Proctor|test proctor
+ESL teacher|ell teacher|eal teacher|esol teacher|english teacher for new speakers
+Vision teacher|teacher for the blind
+Biology teacher|biology lab teacher
+Exterminator|pest control
+Math teacher|maths teacher
+Firefighter visitor|firefighter|fireman
+Mail carrier|mailman|postman
+Janitor|janitors
+Tutor|tutors
+Computer teacher|computers teacher
+Cook|cooks|school cook
+Security guard|guard
+Dance teacher|dancing teacher
+Choir teacher|chorus teacher
+First grade teacher|1st grade teacher
+Second grade teacher|2nd grade teacher
+Third grade teacher|3rd grade teacher
+Fourth grade teacher|4th grade teacher
+Fifth grade teacher|5th grade teacher
+Coach|coaches
+School psychologist|school psych
+Groundskeeper|groundkeeper
+Principal|principals
+Bus driver|school bus driver
+Librarian|library teacher|library lady
+Nurse|nurses
+Counselor|counsellor
+Detention teacher|detention supervisor|detention monitor
+Principal|princible|princaple
+Counselor|councilor|counciler
+Coach|coch
+Vice principal|vice princible
+Gym teacher|jim teacher
+English teacher|inglish teacher
+Dean|deen|daen
+
+[drop]
+crush
+exchange student
+kindergartner
+first grader
+middle schooler
+football player
+basketball player
+theater kid
+band kid
+lab partner
+sibling
+librarian aide
+librarians assistant
+librarian assistant
+library aide
+special education teacher
+maintenance man
+dentist who visits
+english teacher for new speakers
+teacher for the blind
+traffic guard

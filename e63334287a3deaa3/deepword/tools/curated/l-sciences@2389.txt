@@ -34,6 +34,13 @@ electromagnetics
 kinetics
 biophysics
 --- 30
+logistics
+Biomechanics
+Macroeconomics
+Microeconomics
+classics
+calisthenics
+metaphysics
 
 [gem]
 hydroponics
@@ -47,14 +54,14 @@ cryogenics
 [add]
 gymnastics
 athletics
-phonics
-ethics
-ceramics
-graphics
+phonics|phonix
+ethics|ethix|effics
+ceramics|seramics|ceramix
+graphics|graphix
 aerobics
-civics
+civics|sivics|civix
 home economics
-kinetics
+kinetics|kinetix
 classics
 acrobatics
 calisthenics|callisthenics
@@ -77,4 +84,6 @@ poetics
 heuristics
 eurhythmics|eurythmics
 rhythmics
+
+[drop]
 mnemonics

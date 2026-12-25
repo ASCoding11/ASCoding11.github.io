@@ -83,8 +83,6 @@ citta del vaticano
 [lure]
 constantinople
 
-[deep]
-
 [gem]
 carcassonne
 coober pedy
@@ -94,10 +92,12 @@ cesky krumlov
 cockburn town
 chiang rai
 
-[add]
-
 [drop]
 los angeles
 dili
 kalgoorlie
 katherine
+singapore
+kuala lumpur
+kuwait city
+kabul

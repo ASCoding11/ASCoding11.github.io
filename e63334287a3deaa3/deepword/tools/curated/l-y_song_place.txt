@@ -32,6 +32,17 @@ I Left My Heart in San Francisco
 American Pie
 God Bless America
 London Boy
+This Is America
+empire state of mind
+--- 30
+london calling
+california love
+chicago
+hollywood
+paris
+walking in memphis
+the devil went down to georgia
+barbados
 
 [gem]
 Istanbul (Not Constantinople)
@@ -43,7 +54,7 @@ Back in the U.S.S.R.
 
 [add]
 # Third pass: more songs with a city, state or country in the title, from jazz standards and country to rock, hip hop, anthems and songs from around the world
-Empire State of Mind
+Empire State of Mind|new york alicia keys|empire state
 Native New Yorker
 Harlem Nocturne
 Carolina in the Pines
@@ -145,7 +156,7 @@ Munich
 Hamburg Song
 Dresden
 Vienna Calling
-Wonderful Copenhagen
+Wonderful Copenhagen|wonderful wonderful copenhagen
 Stockholm Syndrome
 Sweden
 Granada
@@ -324,7 +335,7 @@ Men of Harlech
 Finlandia Hymn
 Nkosi Sikelel iAfrika
 Africa Unite
-Waka Waka This Time for Africa
+Waka Waka This Time for Africa|waka waka
 Jerusalema
 Soweto Blues
 Johannesburg
@@ -384,3 +395,77 @@ En Mi Viejo San Juan
 Cali Pachanguero
 Iowa Stubborn
 Galveston Bay
+This Is America|childish gambino this is america
+God Bless the U.S.A.|god bless the usa|proud to be an american
+Made in America
+Good Morning Baltimore
+Callin' Baton Rouge|calling baton rouge
+Carolina Girls
+Hawaiian Roller Coaster Ride|hawaiian rollercoaster ride
+Canadian Sunset
+The White Cliffs of Dover|white cliffs of dover
+Oxford Town
+Goodnight Saigon
+Charleston|the charleston
+Graceland
+Chelsea Morning
+(I Don't Want to Go to) Chelsea|i dont want to go to chelsea
+Walking in L.A.|walking in la
+Los Angeles
+Compton
+Sacramento
+San Diego
+Montreal
+Seoul
+Ireland
+Iowa
+Japan
+Heaven or Las Vegas
+Ohio (Come Back to Texas)|come back to texas
+Texas in My Rearview Mirror|texas in my rear view mirror
+Tennessee Fan
+Jersey Giant
+Mississippi Mud
+Chattahoochee
+American Honey
+American Teen
+American Kids
+American Made
+Come to Brazil
+America|coming to america
+R.O.C.K. in the U.S.A.|rockin in the usa
+Rivers of Babylon|by the rivers of babylon
+Istanbul (Not Constantinople)|constantinople|istanbul
+Miami|welcome to miami|miami will smith
+Viva Las Vegas|las vegas
+A Foggy Day in London Town|foggy day in london town|foggy day
+I'm Shipping Up to Boston|shipping up to boston
+Africa|toto africa
+Englishman in New York|an englishman in new york|sting englishman in new york
+The Girl from Ipanema|garota de ipanema
+Is This the Way to Amarillo|amarillo
+Party in the U.S.A.|party in the united states|party in usa miley
+Texas Hold 'Em|texas hold em beyonce
+California Gurls|california gurls katy perry|kalifornia gurls
+Born in the U.S.A.|born in usa
+Pompeii|pompay
+Malibu|malaboo
+Waterloo|waterlu
+London Bridge Is Falling Down|london bridge is falling
+New York, New York|new york new york frank sinatra
+I Left My Heart in San Francisco|left my heart in san francisco
+American Pie|miss american pie
+Do You Know the Way to San Jose|san jose|the way to san jose
+O little town of Bethlehem|little town of bethlehem
+
+[drop]
+ce soir la
+il est la
+al di la
+ces gens la
+ella elle la
+al otro lado del rio
+los peces en el rio
+deschide usa crestine
+an englishman in new york
+garota de ipanema

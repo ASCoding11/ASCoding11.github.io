@@ -4,7 +4,8 @@ list: ~470
 #   470 | Name a power of two (2, 4, 8 ... up to about a million)
 # A closed set: 2^0 to 2^20, which is 1 to 1,048,576 (21 numbers, worked out again by doubling). Nothing to add but
 # spellings: the numbers with a thousands comma or space, in words, and written as a power ("2^10" reads as
-# "2 10", so that spelling makes 2^10, 2**10 and "2 to the 10" all count as 1024).
+# "2 10", so that spelling makes 2^10 and 2**10 count as 1024). Only from 2^10 up: "2 5" and the other short ones
+# are out, because a player who types two numbers does not mean a power.
 # Then: node tools/curate.js check ~470
 
 [said]

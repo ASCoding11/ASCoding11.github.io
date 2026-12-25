@@ -91,8 +91,8 @@ Derrick Walton Jr|Derrick Walton|walton
 Matt Williams Jr|matt williams
 Willie Reed|reed
 Vladislav Goldin|goldin
-Giannis Antetokounmpo|giannis|greek freak|the greek freak|antetokounmpo|giannis antetokumpo|yannis|giannis antentokounmpo
-Klay Thompson|klay|clay thompson
+Giannis Antetokounmpo|giannis|greek freak|the greek freak|antetokounmpo|giannis antetokumpo|yannis|giannis antentokounmpo|jannis|giannis adetokunbo
+Klay Thompson|klay|clay thompson|game 6 klay
 Bobby Portis|portis|bobby portis jr
 Tim Hardaway Jr|tim hardaway junior|hardaway jr
 Nick Richards
@@ -132,6 +132,23 @@ Nikola Jović|nikola
 Manute Bol|bol
 Alan Ogg|ogg
 Dwayne Washington|pearl
+LeBron James|bron
+Dwyane Wade|dwain wade
+Chris Bosh|christopher bosh
+Shaquille O'Neal|shaqueal oneal
+Bam Adebayo|bam ado
+Tyler Herro|hero
+Udonis Haslem|adonis haslem
+Andre Iguodala|andre iggy
+Kevin Love|k love|kevin luv
+Terry Rozier|rosier
+Jaime Jaquez Jr|hymie jaquez
+Tim Hardaway|timothy hardaway
+Norman Powell|norm powel
+Victor Oladipo|vic oladipo
+Chris Andersen|chris birdman anderson|chris birdman andersen
+Caleb Martin|kaleb martin
+Andrew Wiggins|maple jordan
 
 [drop]
 david fizdale

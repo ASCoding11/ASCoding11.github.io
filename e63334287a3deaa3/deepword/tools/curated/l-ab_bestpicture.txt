@@ -149,6 +149,10 @@ The Best Years of Our Lives|best years of our life
 On the Waterfront|waterfront
 Lawrence of Arabia|laurence of arabia|lawrance of arabia
 Shakespeare in Love|shakespear in love
+Moonlight|moonlite
+Anora|enora
+Gone with the Wind|gone with wind|gone in the wind
+Everything Everywhere All at Once|everywhere everything all at once
 
 [show]
 the lord of the rings the return of the king|The Lord of the Rings: The Return of the King

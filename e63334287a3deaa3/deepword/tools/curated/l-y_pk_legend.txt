@@ -159,3 +159,21 @@ Latias|lattias
 Entei|entay|ente
 Shaymin|shaman|shamin
 Diancie|diance|dianci
+Mewtwo|muetwo
+Mew|mue
+Rayquaza|raykwaza
+Lugia|loogia
+Ho-Oh|ho oh bird
+Zapdos|sapdos
+Moltres|moltrase
+Kyogre|kaiogre
+Giratina|jiratina
+Celebi|selebi|celebee
+Jirachi|girachi
+Deoxys|dioxis|deoxies
+Suicune|swikune|suekune
+Raikou|riku
+Zacian|zashian
+Koraidon|coraidon
+Yveltal|iveltal
+Lunala|loonala

@@ -105,3 +105,4 @@ swalot
 # 30-point lure nobody could reach for. Out of this prompt.
 wobbuffet
 psyduck
+chikorita

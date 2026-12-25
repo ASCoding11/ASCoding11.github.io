@@ -161,3 +161,15 @@ iowa|iowah
 rhode island|rhodes island|rhode islands|rhoad island
 new hampshire|new hampsher|new hampshier
 west virginia|west verginia
+california|kalifornia
+alaska|elaska
+georgia|jeorgia
+indiana|endiana
+hawaii|awaii
+texas|teksas
+ohio|ohyo
+colorado|kolorado
+iowa|iwoa
+illinois|ilinoy
+utah|youtah
+kentucky|centucky

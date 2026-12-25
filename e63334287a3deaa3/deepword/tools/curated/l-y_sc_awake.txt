@@ -35,6 +35,54 @@ party
 needing to use the bathroom
 heat
 --- 30
+Kids
+Husband
+thinking
+Fear
+test tomorrow
+exercise
+pain
+headache
+fireworks
+siren
+train
+airplane
+rain
+wind
+spider
+ghost
+crush
+YouTube
+TikTok
+Netflix
+social media
+computer
+texting
+books
+friends
+school
+job
+money
+excitement
+Christmas
+cold
+uncomfortable bed
+dark
+bedbugs
+itching
+sadness
+Depression
+stomachache
+chocolate
+insomnia
+Internet
+Movie
+Overthinking
+Red Bull
+birthday tomorrow
+Death
+Studying
+fever
 
 [gem]
 itchy bug bite
@@ -63,13 +111,11 @@ Banging pipes
 Buzzing light
 Humming|humming noise
 Beeping|beeping noise
-Low battery chirp
 Microwave beep
 Washing machine
 Dishwasher
 Dryer
 Vacuum cleaner
-Leaf blower
 Lawn mower
 Snowplow
 Ice cream truck
@@ -80,7 +126,6 @@ Traffic
 Honking|car horn
 Loud muffler
 Bass from a car|car stereo
-Loud neighbors upstairs|footsteps upstairs
 Stomping
 Slamming doors|door slamming
 Shouting|yelling
@@ -106,7 +151,6 @@ Rain on the roof
 Thunder
 Sleet
 Branches scraping the window
-Buzzing mosquito
 Buzzing fly
 Wasp
 Moth
@@ -134,7 +178,6 @@ Concert
 Drum practice
 Piano practice
 Radio
-Alarm clock going off
 Text notification|notifications
 Group chat
 Phone vibrating
@@ -190,13 +233,12 @@ Gas
 Constipation
 Diarrhea
 Bloating
-Period cramps|cramps
+Period cramps|cramps|period
 Hot flashes
 Night sweats
 Chills
 Shivering
 Sweating
-Itchy skin
 Eczema
 Rash
 Hives
@@ -233,11 +275,10 @@ Cast
 Surgery
 Wisdom teeth
 Loose tooth
-Teething
+Teething|teething baby
 Canker sore
 Migraine
-Tinnitus
-Ringing in your ears
+Tinnitus|ringing in your ears
 Vertigo
 Dizziness
 Heart palpitations
@@ -267,14 +308,9 @@ Nurse checking on you
 Pain medicine wearing off
 Steroids
 Decongestant
-Diet pills
 Antidepressants
 Caffeine pills
 Cold medicine
-Nicotine
-Vaping
-Smoking
-Withdrawal
 Sugar rush
 Candy
 Cookies
@@ -297,8 +333,8 @@ Celsius
 Bang energy
 Guarana
 Hot cocoa
-Pizza late at night|late night pizza
-Midnight snack
+Pizza late at night|late night pizza|pizza
+Midnight snack|snacks|snack|eating late|eating
 Garlic
 Curry
 Hot sauce
@@ -315,7 +351,7 @@ Too much screen time
 Worry|worrying
 Anxiety
 Panic attack
-Fear
+Fear|being scared|scared
 Nerves|nervousness
 Dread
 Overthinking
@@ -332,10 +368,9 @@ Anger
 Frustration
 Revenge
 Betrayal
-Love
-Being in love
+Love|being in love
 First date
-Wedding tomorrow
+Wedding tomorrow|wedding
 Proposal
 Big decision
 Job interview
@@ -375,7 +410,7 @@ New city
 Trip tomorrow|early flight
 Packing
 Holiday excitement
-Santa Claus
+Santa Claus|santa
 Tooth fairy
 Easter morning
 Surprise party
@@ -389,7 +424,7 @@ Election results
 War
 Climate change
 World problems
-Life choices
+Life choices|existential crisis|life
 Meaning of life
 Death
 Fear of the dark
@@ -409,7 +444,7 @@ Lost keys
 Forgetting something
 Did I lock the door|unlocked door
 Did I leave the stove on
-Burglars
+Burglars|robber|robbers
 Intruder
 Strange noise downstairs
 Footsteps
@@ -424,17 +459,16 @@ Boogeyman
 Monster under the bed
 Thing in the closet
 Creepy doll
-Horror movie
 True crime
 Scary video
-Scary game
+Scary game|five nights at freddys|fnaf
 Creepypasta
 Spooky podcast
 Thriller
 Cliffhanger ending
 Good book
 Page turner
-Binge watching
+Binge watching|tv show|tv shows
 Series finale
 New episode
 Video game marathon|gaming
@@ -452,7 +486,7 @@ Twitch
 Memes
 Late night TV
 Talk shows
-Sports game on late
+Sports game on late|football game|sports
 World Cup
 Olympics
 Super Bowl
@@ -476,21 +510,20 @@ Soft mattress
 Lumpy pillow
 No pillow
 Too many pillows
-Hot room|hot bedroom
+Hot room|hot bedroom|room temperature|temperature
 Cold room
 Humidity
 Drafty window
 Sticky sheets
-Wet bed
-Bed wetting
+Wet bed|bed wetting
 Itchy blanket
-Heavy blanket
+Heavy blanket|blanket
 No blanket
 Pet on the bed
 Cat walking on you
 Dog licking
 Kids in your bed
-Partner snoring
+Partner snoring|husband snoring|dad snoring
 Partner tossing and turning
 Twin
 Little brother
@@ -550,14 +583,70 @@ On call
 Overtime
 Homework at midnight|all nighter|all-nighter
 Cramming
-Studying
+Studying|study
 Reading
 Writing
 Drawing
 Daydreaming
-Counting sheep
 Nap|napping
 Sleeping in
 Late bedtime
 Oversleeping
 Caffeine
+Kids|children|child|your kids
+Husband|wife|partner|spouse|boyfriend|girlfriend
+Pets|pet
+Internet
+Movie|movies|film
+Depression|mental health
+Politics|election
+ADHD
+Cheese
+cough|sick|sickness|illness
+mosquito|buzzing mosquito
+video games|games
+baby|newborn
+neighbors|noisy neighbors|upstairs neighbors|loud neighbors upstairs
+thinking|brain|mind|your mind
+test tomorrow|test
+nightmares|dreams
+dark|darkness
+itching|itch|itchy|itchy skin
+needing to use the bathroom|needing to pee|peeing|bathroom|bladder|toilet
+hunger|hungry|food
+heat|being hot|hot|hot weather|no ac
+cold|cold weather
+uncomfortable bed|mattress|bed
+siren|police siren
+alarm|alarm clock|alarm clock going off
+smoke detector chirping|smoke alarm|smoke detector|low battery beep|low battery chirp
+dripping faucet|dripping tap|leaky faucet
+creaky floor|creaking
+vacation tomorrow|vacation|trip
+breakup|ex|my ex
+something embarrassing you said|embarrassing memories|memories
+exercise|workout|working out
+texting|texts
+news|world news
+medicine|medication|meds
+light|bright light
+full moon|moon
+sunlight|sun
+time change|daylight savings
+tag in your shirt|itchy tag
+pain|chronic pain
+puppy|new puppy
+scary movie|horror movie
+phone|fone|phon
+nightmares|nitemares
+light|lite
+baby|babie
+music|muzik
+sugar|shuger
+energy drink|inergy drink
+cough|coff|cof
+neighbors|nabors|naybors|neibors
+sibling|syblings
+party|partie
+needing to use the bathroom|need to use the bathrom|need the bathrom
+heat|heet

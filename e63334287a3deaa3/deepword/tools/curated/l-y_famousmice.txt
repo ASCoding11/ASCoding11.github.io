@@ -347,6 +347,10 @@ Chip|chip and dale|chip an dale
 Alvin|alvin the chipmunk|alvin chipmunk
 Geronimo Stilton|geronimo
 Django|remys dad
+Mighty Mouse|mitey mouse|mity mouse
+Jerry|jery
+Pikachu|pikachoo
+Brain|brane
 
 [drop]
 mr toads mole

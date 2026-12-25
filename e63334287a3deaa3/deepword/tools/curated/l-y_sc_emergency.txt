@@ -442,3 +442,8 @@ gas|get gas|buy gas
 bring in outdoor furniture|bring in furniture
 watch the news|listen to news|listen to the news|check the news
 tape the windows|tape windows|tape up windows
+flashlight|flashlite
+water|wotter
+generator|jenerator
+shovel|shuvle
+medicine|medisin|medecin

@@ -64,3 +64,9 @@ kazakhstan|qazaqstan|kazachstan
 mongolia|mongol uls
 north korea|korea
 bhutan|buthan
+ukraine|youkraine
+india|endia
+kazakhstan|cazakhstan
+china|chyna|shina
+russia|rusha
+georgia|jeorgia

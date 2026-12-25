@@ -30,6 +30,18 @@ Go Ahead Eagles
 Sparta Rotterdam
 Marítimo
 Rio Ave
+NAC Breda
+PEC Zwolle
+RKC Waalwijk
+Excelsior Rotterdam
+--- 30
+KV Mechelen
+Oud-Heverlee Leuven
+Royal Charleroi
+FC Volendam
+Heracles Almelo
+Estoril
+Gil Vicente
 
 [gem]
 Willem II
@@ -65,14 +77,14 @@ RKVV Westlandia|Westlandia
 VV Smitshoek|Smitshoek
 SteDoCo
 VV Kloetinge|Kloetinge
-VV Goes
+VV Goes|goes
 Jodan Boys
 Ter Leede
-VV Unitas|Unitas Gorinchem
-VV Dongen
+VV Unitas|Unitas Gorinchem|unitas
+VV Dongen|dongen
 RKSV Groene Ster|Groene Ster
 DOVO Veenendaal|DOVO
-SV Urk
+SV Urk|urk
 VV Urk
 Velocitas Groningen
 VOC Rotterdam|VOC
@@ -81,23 +93,23 @@ Fortuna '54
 Holland Sport
 Alkmaar '54
 Fortuna Vlaardingen
-FC Vlaardingen
+FC Vlaardingen|vlaardingen
 Roda Sport
 Rapid JC
 Sportclub Venlo
-FC Leeuwarden
+FC Leeuwarden|leeuwarden
 GVAV
 FC Omniworld|Omniworld
 VV Spijkenisse|Spijkenisse
 LRC Leerdam
-VV Sliedrecht
+VV Sliedrecht|sliedrecht
 HSC '21|HSC 21 Haaksbergen
 UDI '19
 OJC Rosmalen
-VV Hoogland
+VV Hoogland|hoogland
 Flevo Boys
 VV Genemuiden|Genemuiden
-SVZW Wierden
+SVZW Wierden|wierden
 Excelsior '31|Excelsior 31 Rijssen
 DETO Twenterand
 VV Eemdijk|Eemdijk
@@ -107,11 +119,9 @@ Olympic Charleroi|Royal Olympic Club de Charleroi
 Mandel United
 SK Londerzeel|Londerzeel
 KFC Houtvenne|Houtvenne
-Lyra-Lierse|Lyra Lierse Berlaar
 Sint-Eloois-Winkel Sport
-KVK Westhoek|KVK Ieper
+KVK Westhoek|KVK Ieper|westhoek
 KV Woluwe-Zaventem|Woluwe Zaventem
-Crossing Schaerbeek
 Daring Club Brussels
 Racing Club de Bruxelles
 RFC Huy|Huy
@@ -119,7 +129,7 @@ Durbuy|Royal Durbuy
 Sprimont Comblain|Sprimont
 KSV Bornem|Bornem
 Belisia Bilzen|Bilzen
-Bocholter VV|Bocholt
+Bocholter VV|Bocholt|bocholter
 Overpelt Fabriek
 KFC Winterslag|Winterslag
 Witgoor Sport Dessel
@@ -128,7 +138,6 @@ KFC Eeklo|Eeklo
 KSV Ingelmunster|Ingelmunster
 KFC Izegem|Izegem
 SC Menen|Menen
-Waasland-Beveren|Waasland Beveren
 Red Star Waasland
 Vitoria de Setubal|Vitoria Setubal|Setubal
 SC Angrense|Angrense
@@ -153,7 +162,6 @@ Sacavenense|SU Sacavenense
 Vasco da Gama Sines|Sines
 Ginasio de Tavira
 Mangualde|SC Mangualde
-Sporting da Covilha
 Lusitania Lourosa|Lourosa
 Torres Novas|CD Torres Novas
 Atletico Riachense|Riachense
@@ -161,9 +169,7 @@ Coimbroes|SC Coimbroes
 Berco|SC Berco
 Joane|AD Joane
 Sporting Clube Ideal|Ideal
-Belenenses SAD
 Atletico Malveira|Malveira
-1 de Dezembro
 VV Hollandia|Hollandia
 AFC '34|AFC 34
 VV De Meern|De Meern
@@ -184,11 +190,10 @@ HZVV|HZVV Hoogeveen
 Sneek Wit Zwart
 RVVH
 Wilhelmina '08|Wilhelmina 08
-RKVV Wilhelmina
+RKVV Wilhelmina|wilhelmina
 Velox Utrecht|Velox
 UVS Leiden|UVS
 EDO Haarlem|HFC EDO
-Stormvogels Telstar
 VSV IJmuiden|VSV
 ZFC Zaandam|ZFC
 Koger Football Club|KFC Koog aan de Zaan
@@ -221,14 +226,13 @@ KFC Nijlen|Nijlen
 KFC Zwarte Leeuw|Zwarte Leeuw
 KVK Wijgmaal|Wijgmaal
 KSC Wielsbeke|Wielsbeke
-KVSK United
-RFC Seraing 1922
-RUS Rebecquoise|Rebecq
+KVSK United|united
+RUS Rebecquoise|Rebecq|rebecquoise
 RFC Meux|Meux
 RFC Stockay|Stockay
 Solieres Sport|Solieres
 RRC Hamoir|Hamoir
-RFC Boussu Dour|Boussu Dour Borinage
+RFC Boussu Dour|Boussu Dour Borinage|boussu dour
 RRC Peruwelz|Peruwelz
 KSC Grimbergen|Grimbergen
 KFC Herentals|Herentals
@@ -249,3 +253,283 @@ FC Ferreiras|Ferreiras
 Lusitano VRSA
 Sport Progresso
 GD Fabril|GD CUF|CUF Barreiro
+Ajax|afc ajax|ajax amsterdam|amsterdamsche football club ajax
+Benfica|sl benfica|sport lisboa e benfica|benfica lisbon|slb
+Club Brugge|brugge kv|club brugge kv
+Anderlecht|rsc anderlecht|royal sporting club anderlecht
+Genk|krc genk|koninklijke racing club genk
+Union Saint-Gilloise|royale union saint gilloise|r union saint gilloise|r union st gilloise|royale union st gilloise|union st gilloise|usg|royale union sg|saint gilloise|st gilloise
+Vitesse|sbv vitesse|sbv vitesse arnhem|stichting betaald voetbal vitesse|vitesse arnhem
+Heerenveen|sc heerenveen|sportclub heerenveen
+Groningen|fc groningen|football club groningen
+Marítimo|cs maritimo
+Belenenses|cf os belenenses|os belenenses
+B-SAD|belenenses sad
+Casa Pia|casa pia ac
+Cercle Brugge|cercle brugge ksv
+Famalicão|fc famalicao
+Santa Clara|cd santa clara|santa clara azores
+Telstar|sc telstar|sportclub telstar|telstar vrouwen|stormvogels telstar
+C.F. Estrela da Amadora|clube de futebol estrela da amadora|amadora
+S.C. Covilhã|sporting da covilha|covilha|sporting covilha
+S.C. Lusitânia|lusitania|lusitania fc|lusitania futebol clube lourosa
+Feyenoord|feyenoord rotterdam|feijenoord|feynoord|fyenoord
+NEC Nijmegen|nec|nijmegen
+Vitória de Guimarães|vitoria|vitoria sc|vitoria guimaraes sc|guimaraes
+Sportkring Beveren|waasland beveren|beveren
+K Beerschot VA|k beerschot vac|beerschot vac
+F.C. Felgueiras 1932|fc felgueiras|felgueiras|felgueiras 1932
+K. Beringen|k beringen heusden zolder|beringen|beringen heusden zolder
+RFC Seraing|rfc seraing 1922|seraing|seraing 1922
+S.U. 1º de Dezembro|1 de dezembro
+K.S.C. Lokeren Oost-Vlaanderen|ksc lokeren temse|lokeren oost vlaanderen|lokeren temse
+Royal Excel Mouscron|royal excelsior mouscron|re mouscron|mouscron|excel mouscron
+K. Lyra|lyra lierse|lyra lierse berlaar|lyra
+K.V.V. Crossing Elewijt|crossing schaerbeek|crossing elewijt
+R.F.C. Tournai|rrc tournaisien|tournai
+Lommel|kfc lommel|kfc lommel sk
+Sporting CP|sporting lisboa|sporting clube de portugal|scp
+Porto|fcp|dragoes
+AZ Alkmaar|alkmaar
+FC Twente|twente enschede
+Gent|ghent|aa gent|la gantoise
+Standard Liège|standard|standard de liege|liege
+Go Ahead Eagles|go ahead|gae
+Sparta Rotterdam|sparta
+Willem II|willem 2|willem ii tilburg
+Fortuna Sittard|fortuna
+ADO Den Haag|ado|den haag|the hague
+Heracles Almelo|heracles
+Académica|academica coimbra|academica de coimbra
+RKC Waalwijk|rkc|waalwijk
+PEC Zwolle|zwolle|pec
+Excelsior Rotterdam|excelsior
+Royal Charleroi|charleroi|sporting charleroi
+S.V. Zulte Waregem|zulte|essevee
+VVV-Venlo|vvv|venlo
+Sint-Truidense V.V.|sint truiden|st truiden|stvv|sint truidense
+NAC Breda|nac|breda
+Roda JC Kerkrade|roda|roda jc
+De Graafschap|graafschap
+SC Cambuur|cambuur|cambuur leeuwarden
+FC Emmen|emmen
+FC Volendam|volendam
+KV Oostende|oostende|ostend|kvo
+K.V. Kortrijk|kortrijk
+K.A.S. Eupen|eupen|as eupen
+Oud-Heverlee Leuven|ohl|leuven
+Almere City|almere
+FC Dordrecht|dordrecht
+FC Den Bosch|den bosch
+MVV Maastricht|mvv|maastricht
+HFC Haarlem|haarlem
+F.C. Verbroedering Dender Eendracht Hekelgem|dender|fc dender|fcv dender|verbroedering dender eendracht hekelgem
+TOP Oss|oss|fc oss
+AGOVV Apeldoorn|apeldoorn
+Helmond Sport|helmond
+SC Veendam|veendam|bv veendam
+RWDM Brussels|molenbeek|rwd molenbeek
+Racing White Daring Molenbeek|racing white
+K.S.V. Roeselare|roeselare
+K.S.V. Waregem|waregem
+RAAL La Louvière|la louviere|raal
+R.E. Virton|virton
+SC Eendracht Aalst|aalst|eendracht aalst
+K. Patro Eisden Maasmechelen|patro eisden|patro eisden maasmechelen
+K.M.S.K. Deinze|deinze
+K. Waterschei S.V. Thor Genk|waterschei|waterschei thor|waterschei sv thor genk
+KV Mechelen|mechelen|malines
+R.F.C. de Liège|fc liege|rfc liege
+Rio Ave|rio ave fc
+C.D. Nacional|nacional madeira
+F.C. Paços de Ferreira|pacos ferreira|pacos
+U.D. Leiria|leiria|uniao leiria
+F.C. Arouca|arouca
+CD Tondela|tondela
+S.C. Olhanense|olhanense
+F.C. Vizela|vizela
+F.C. Penafiel|penafiel
+S.C.U. Torreense|torreense
+F.C. Alverca|alverca
+AVS Futebol SAD|avs
+U.D. Oliveirense|oliveirense
+C.D. Mafra|mafra
+S.C. Campomaiorense|campomaiorense
+K. Berchem Sport|berchem|berchem sport
+K.V. Turnhout|turnhout
+Club NXT|club brugge nxt
+Jong Ajax|young ajax
+FC Amsterdam|amsterdam
+Académico de Viseu|viseu|academico viseu
+Atlético Clube de Portugal|atletico cp|atletico portugal
+SV Spakenburg|spakenburg
+VV Katwijk|katwijk
+Koninklijke HFC|hfc
+FC Eindhoven|eindhoven
+C.S. Visé|vise
+R. White Star Bruxelles|white star bruxelles
+K. Tubantia Borgerhout V.K.|tubantia borgerhout vk
+K.S.V. Oudenaarde|oudenaarde
+K. Sint-Niklase S.K.E.|sint niklase ske
+K.S.K. Tongeren|tongeren
+K.F.C. Rhodienne-Verrewinkel|rhodienne verrewinkel
+K.R.C. Gent-Zeehaven|gent zeehaven
+FC Wageningen|wageningen
+K.F.C. Verbroedering Geel|verbroedering geel
+SV Britannia|britannia
+R.F.C. Tilleur-Saint-Nicolas|tilleur saint nicolas
+K. Boom|boom
+K.R.C. Zuid-West-Vlaanderen|zuid west vlaanderen
+K. Rupel Boom|rupel boom
+R.C.S. Verviétois|vervietois
+USV Elinkwijk|elinkwijk
+R. Léopold Uccle Forestoise|leopold uccle forestoise
+K.V.K. Tienen|tienen
+RKSV Centro Dominguito|centro dominguito
+KFC Diest|diest
+SV Limburgia|limburgia
+K. Stade Leuven|stade leuven
+K.S.C. Hasselt|hasselt
+SV Bubali|bubali
+VV Noordwijk|noordwijk
+K.F.C. Dessel Sport|dessel sport
+VV Concordia|concordia
+R. Cappellen|cappellen
+K.S.K. Ronse|ronse
+FC Lisse|lisse
+K.V.V. Belgica Edegem Sport|belgica edegem sport
+FC Hilversum|hilversum
+K.S.K. Heist|heist
+R. Knokke|knokke
+VV Baronie|baronie
+K. Racing Waregem|racing waregem
+K.F.C. Vigor Wuitens Hamme|vigor wuitens hamme
+VV Gemert|gemert
+R.E. Sport's Club|sports club
+R. Uccle Sport|uccle sport
+KVV Coxyde|coxyde
+R. Jet Wavre|jet wavre
+USV Hercules|hercules
+SV Argon|argon
+SC Amersfoort|amersfoort
+K. Diegem Sport|diegem sport
+K.V.V. Thes Sport Tessenderlo|thes sport tessenderlo
+Koninklijke Standaard Wetteren|standaard wetteren
+Hoogstraten VV|hoogstraten
+BVV Barendrecht|barendrecht
+RKSV Sittardia|sittardia
+C.F. União|uniao
+CF Andorinha|andorinha
+F.C. Barreirense|barreirense
+S.C. Freamunde|freamunde
+G.D. Fabril|fabril
+Louletano D.C.|louletano
+A.D. Sanjoanense|sanjoanense
+F.C. Tirsense|tirsense
+G.D. Ribeirão|ribeirao
+F.C. Maia|maia
+S.C. Espinho|espinho
+C.D. Cova da Piedade|cova da piedade
+F.C. Marco|marco
+R.D. Águeda|agueda
+SC Mirandela|mirandela
+A.D. Ovarense|ovarense
+Imortal DC|imortal
+SC Vianense|vianense
+GD Bragança|braganca
+C.D. Montijo|montijo
+CD Operário|operario
+G.C. Alcobaça|alcobaca
+G.D. Tourizense|tourizense
+C.D. Pinhalnovense|pinhalnovense
+A.D. Camacha|camacha
+G.D. Riopele|riopele
+F.C. Oliveira do Hospital|oliveira do hospital
+AD Esposende|esposende
+SC Vila Real|vila real
+SU Sintrense|sintrense
+A.D. Carregado|carregado
+C.F. Os Unidos|os unidos
+G.D. Peniche|peniche
+SC Pombal|pombal
+CA Valdevez|valdevez
+FC Alpendorada|alpendorada
+FC Cesarense|cesarense
+F.C. Pampilhosa|pampilhosa
+A.D. Machico|machico
+AC Vila Meã|vila mea
+F.C. Lixa|lixa
+SC Maria da Fonte|maria da fonte
+U.D. Serra|serra
+S.C. Praiense|praiense
+UD Sousense|sousense
+Moura AC|moura
+Real Sport Clube|real sc|real massama
+Benfica B|benfica b
+FC Porto B|porto b
+Sporting CP B|sporting b
+Jong AZ|jong az alkmaar
+Jong Genk
+Ajax|ajaks|ayax|ajacks|ajx
+Feyenoord|feynord|feyanord
+Club Brugge|bruges
+Anderlecht|anderlet|andelect
+AZ Alkmaar|alkmar|alkmaer|akmaar|alkmaar az
+Genk|gank|genck
+Gent|gant|gent ghent
+Vitória de Guimarães|guimares|guimeraes
+Boavista|boavista porto
+Standard Liège|leige
+Union Saint-Gilloise|union st gillois|union gilloise|royale union
+Heerenveen|sc herenveen
+Groningen|fc gronigen|fc groningan
+Sparta Rotterdam|roterdam
+Rio Ave|rio avenue
+NAC Breda|nac breeda|nac brede|breeda
+Willem II|william ii|willem two|willem|william 2|wilhelm ii
+PEC Zwolle|pec zwole|zwole|pec swolle|pec zwoll
+NEC Nijmegen|nijmegan|nec nijmegan|nijmagen|nimegen|nijmegin
+
+[drop]
+afc ajax
+sl benfica
+brugge kv
+rsc anderlecht
+krc genk
+royale union saint gilloise
+sbv vitesse
+sc heerenveen
+fc groningen
+cs maritimo
+cf os belenenses
+casa pia ac
+cercle brugge ksv
+fc famalicao
+cd santa clara
+sc telstar
+clube de futebol estrela da amadora
+lusitania
+feyenoord rotterdam
+nec
+vitoria
+k beerschot vac
+fc felgueiras
+k beringen heusden zolder
+ksc lokeren temse
+royal excelsior mouscron
+rrc tournaisien
+kfc lommel
+centro social deportivo barber
+rksv centro dominguito
+sv la fama
+sv britannia
+undeba
+cvv willemstad
+vespo
+sv juventus
+sv vitesse
+sv bubali
+sl benfica de macau
+sh benfica
+ferroviario de nova lisboa
+real

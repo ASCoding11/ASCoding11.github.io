@@ -381,7 +381,7 @@ Eastern chanting goshawk
 Gabar goshawk
 African goshawk
 Levant sparrowhawk
-Chinese sparrowhawk
+Chinese sparrowhawk|chinese goshawk
 Japanese sparrowhawk
 Besra
 Crested goshawk
@@ -860,3 +860,8 @@ Rufous-bellied hawk-eagle
 Bicolored sparrowhawk
 Grey-lined hawk
 White-throated hawk
+Bald eagle|american bald eagle|white headed eagle|bald egal
+Black vulture|black vulcher
+Egyptian vulture|egyptian vulcher
+Golden eagle|golden egal
+Red-tailed hawk|red tail

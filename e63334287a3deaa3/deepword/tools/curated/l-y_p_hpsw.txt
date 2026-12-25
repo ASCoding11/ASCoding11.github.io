@@ -35,6 +35,16 @@ David Tennant
 Evanna Lynch
 Matthew Lewis
 --- 30
+billy dee williams
+pedro pascal
+donald glover
+emilia clarke
+keira knightley
+anthony daniels
+felicity jones
+diego luna
+laura dern
+bill nighy
 
 [gem]
 Alec Guinness
@@ -155,3 +165,37 @@ Jon Campling
 Daphne de Beistegui
 Ryan Turner
 Bertie Gilbert
+Pedro Pascal|pedro pascel
+Jeremy Allen White
+Martin Scorsese|martin scorcese|martin scorsesse|scorsese
+Steve Blum
+Stephen McKinley Henderson
+Paul Sun-Hyung Lee
+Brendan Wayne
+Dave Filoni
+Jodie Comer
+Ed Sheeran
+Freddie Prinze Jr.|freddy prinze jr|freddie prinze
+Olivia d'Abo
+Jennifer Hale
+Kate Dickie
+Mark Dodson
+Angelique Perrin
+Rob Knox|robert knox
+Sam Witwer|samuel witwer
+Mads Mikkelsen|mads mikelsen|mads mikkelson
+Hayden Christensen|hayden christianson|anakin actor
+Daniel Radcliffe|dan radcliffe
+Ewan McGregor|you an mcgregor
+Helena Bonham Carter|helena carter|helena bonham
+Robert Pattinson|rob pattinson
+Domhnall Gleeson|domnall gleeson|donal gleeson|domhall gleeson|dohmnall gleeson
+Ralph Fiennes|rafe fiennes
+Carrie Fisher|cary fisher|kerry fisher
+Lupita Nyong'o|lupita
+James Earl Jones|james earl
+Alec Guinness|alec guiness|alec ginness
+Billy Dee Williams|billy d williams|billy dee
+Emma Thompson|emma thomson
+Gwendoline Christie|gwendolyn christie|gwendolin christie
+Simon Pegg|simon peg

@@ -167,6 +167,24 @@ marseille|olympic marseille
 lyon|olympic lyon
 le havre|havre
 lille|lile
+psg|saint germain
+marseille|marsel|marcille|marsay
+lyon|lyone
+lille|lill|leel
+nice|neice|nise|nees
+bordeaux|bordoux|borduex|bourdeux|bordo
+Saint-Étienne|st ettiane
+lens|lense|lenz
+toulouse|tolous|teluse|tolouse fc
+rennes|rens|renn|rennais|rens fc
+reims|reims stade
+auxerre|ausserre|osserre
+metz|mets|mezt|metts
+troyes|troy
+clermont|claremont
+guingamp|gengamp
+sochaux|sosho
+Nîmes|neem
 
 [show]
 # A better name to show for an answer: answer|Shown Name

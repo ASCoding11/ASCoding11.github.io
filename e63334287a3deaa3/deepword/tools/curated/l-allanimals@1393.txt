@@ -42,3 +42,7 @@ ridley turtle
 
 [drop]
 king cobra
+bear
+goat
+polar bear
+husky

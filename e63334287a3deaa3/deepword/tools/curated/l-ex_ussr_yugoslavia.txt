@@ -73,3 +73,9 @@ slovenia|slovenija
 belarus|bielorussia|white russia
 kosovo|kosova
 kyrgyzstan|khirgizstan|khyrgyzstan
+russia|rusha
+ukraine|youkraine
+croatia|kroatia
+kazakhstan|cazakhstan
+georgia|jeorgia
+kosovo|cosovo

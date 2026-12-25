@@ -308,6 +308,9 @@ Hopper|grasshopper from a bugs life|bugs life grasshopper
 Shelob|lord of the rings spider|spider from lord of the rings
 Antz's Z|antz|ant from antz|ants from antz
 Archy|archie
+Charlotte|sharlotte
+Miss Spider|ms spider
+Buzz|buz
 
 [drop]
 incy wincy spider

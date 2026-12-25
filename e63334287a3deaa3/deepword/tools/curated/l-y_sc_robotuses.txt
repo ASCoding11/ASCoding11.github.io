@@ -35,6 +35,58 @@ write
 take over the world
 draw
 --- 30
+swim
+jump
+fly
+climb stairs
+sing
+wash dishes
+do laundry
+fold clothes
+vacuum the floor
+Mop the floor
+Sweep
+take out the trash
+make coffee
+paint a picture
+read a book
+Write code
+teach
+tell jokes
+play video games
+play the piano
+Speak many languages
+translate
+Think
+learn
+Solve problems
+remember things
+move its arms
+beep
+charge itself
+Shut down
+Malfunction
+Follow commands
+pick up objects
+Throw a ball
+open doors
+push buttons
+Shake hands
+wave
+hug
+build houses
+Fix things
+fight fires
+spy
+transform
+Shoot lasers
+save the world
+Kill people
+Destroy things
+Take your job
+Self-destruct
+do a backflip
+Carry heavy loads
 
 [gem]
 milk cows
@@ -48,16 +100,14 @@ feed a cat
 
 
 [add]
-Sweep
+Sweep|sweep the streets
 Mop the floor
-Scrub the toilet
-Clean the bathroom
-Clean the kitchen
+Scrub the toilet|clean toilets|clean the toilet
 Dust
 Wipe tables
-Make the bed
+Make the bed|make beds
 Change sheets
-Tidy up
+Tidy up|organize
 Pick up toys
 Put away dishes
 Load the dishwasher
@@ -66,11 +116,9 @@ Hang laundry
 Sort laundry
 Polish shoes
 Clean shoes
-Wash windows
 Clean solar panels
 Clean ship hulls
 Clean aquariums
-Clean grills
 Shovel snow
 Clear snow
 Rake leaves
@@ -86,15 +134,14 @@ Herd sheep
 Feed animals
 Feed chickens
 Collect eggs
-Clean a barn
 Pollinate flowers
 Monitor crops
 Plant trees
 Fish
-Sort recycling
+Sort recycling|recycle
 Sort mail
 Deliver mail
-Scan barcodes
+Scan barcodes|read barcodes|scan barcodes in a store
 Count inventory
 Pick orders
 Pack orders
@@ -102,17 +149,16 @@ Load trucks
 Unload trucks
 Stack pallets
 Drive a forklift
-Carry boxes
 Lift a car
-Carry heavy loads
-Assemble cars
+Carry heavy loads|carry|carry things|carry boxes
+Assemble cars|assemble|assemble things
 Assemble furniture
 Assemble computers
 Solder circuits
 Make chips
 Make microchips
 Glue parts
-Cut wood
+Cut wood|cut|cut things
 Saw wood
 Sand wood
 Polish metal
@@ -136,11 +182,11 @@ Inspect sewers
 Inspect tanks
 Inspect planes
 Inspect ships
-Test products
+Test products|test
 Check quality
-Measure things
-Weigh things
-Count things
+Measure things|measure
+Weigh things|weigh
+Count things|count
 Carry trays
 Deliver room service
 Deliver medicine
@@ -149,9 +195,8 @@ Deliver pizza
 Deliver letters
 Fetch things
 Bring a drink
-Pour drinks
+Pour drinks|serve drinks
 Pour beer
-Make cocktails
 Make smoothies
 Make ice cream
 Serve ice cream
@@ -164,7 +209,7 @@ Make salads
 Make pancakes
 Flip pancakes
 Fry chicken
-Chop vegetables
+Chop vegetables|chop
 Peel potatoes
 Stir soup
 Decorate cakes
@@ -176,7 +221,7 @@ Toast bread
 Serve customers
 Take payments
 Work a cash register
-Check out groceries
+Check out groceries|check out
 Welcome customers
 Show people around
 Give tours
@@ -189,7 +234,7 @@ Wake you up
 Read the news
 Read stories
 Tell stories
-Play games
+Play games|play
 Play cards
 Play checkers
 Play poker
@@ -216,13 +261,11 @@ Rap
 Beatbox
 Write poems
 Write stories
-Write code
-Program computers
+Write code|code|program|program computers
 Write letters
 Do calligraphy
 Draw portraits
 Sculpt
-Take pictures
 Make videos
 Edit videos
 Do magic tricks
@@ -235,18 +278,18 @@ Do karate
 Do kung fu
 Do a cartwheel
 Do a handstand
-Do push-ups
+Do push-ups|push ups
 Do yoga
 Do somersaults
-Kick a ball
-Throw a ball
-Catch a ball
+Kick a ball|kick
+Throw a ball|throw|throw things
+Catch a ball|catch
 Shoot hoops
 Score a goal
 Race
 Roll
 Crawl
-Hop
+Hop|skip
 Slither
 Fly a plane
 Fly a drone
@@ -270,7 +313,7 @@ Map the ocean floor
 Lay undersea cables
 Repair the space station
 Repair cars
-Fix things
+Fix things|fix|repair|repair things
 Fix machines
 Change a tire
 Charge electric cars
@@ -289,13 +332,13 @@ Chase tornadoes
 Study ice
 Monitor pollution
 Clean the ocean
-Pick up litter
+Pick up litter|pick up trash
 Collect plastic
 Clean beaches
 Clean oil spills
 Fight forest fires
 Spray water
-Rescue people
+Rescue people|save lives|save people
 Carry injured people
 Find people in rubble
 Search collapsed buildings
@@ -307,7 +350,7 @@ Guard a border
 Watch security cameras
 Stop intruders
 Sound an alarm
-Catch criminals
+Catch criminals|police|be a police officer
 Direct traffic
 Hand out tickets
 Hand out flyers
@@ -324,10 +367,7 @@ Remind people to take medicine
 Take temperature
 Check your heart rate
 Check blood pressure
-Do an X-ray
-Do eye surgery
-Do heart surgery
-Do brain surgery
+Do an X-ray|xray
 Stitch wounds
 Give injections
 Give vaccines
@@ -335,7 +375,7 @@ Do physical therapy
 Sterilize tools
 Make medicine
 Mix chemicals
-Run experiments
+Run experiments|experiment|do experiments|science
 Test samples
 Pipette liquids
 Count cells
@@ -347,16 +387,16 @@ Comfort people
 Cheer people up
 Play with kids
 Babysit
-Tutor kids
+Tutor kids|tutor
 Teach coding
 Teach languages
-Grade tests
+Grade tests|mark exams
 Take attendance
 Give a speech
 Host a show
 Read the weather
 Sing a song
-Act in a movie
+Act in a movie|act|star in movies
 Act in a play
 Model clothes
 Make faces
@@ -371,7 +411,7 @@ Salute
 High five
 Fist bump
 Fetch a ball
-Play fetch with a dog
+Play fetch with a dog|play fetch
 Feed a dog
 Walk a cat
 Groom a dog
@@ -397,32 +437,28 @@ Lock the doors
 Open the curtains
 Adjust the thermostat
 Control the TV
-Play your music
-Order things online
-Shop for you
+Order things online|order|order food
+Shop for you|shop
 Write a shopping list
-Do your taxes
-Do the dishes
+Do your taxes|do taxes|taxes
 Count money
 Sort coins
 Trade stocks
-Predict the weather
-See in the dark
-Hear sounds
+Predict the weather|predict
+See in the dark|see
+Hear sounds|hear
 Smell things
 Feel touch
 Sense heat
-Detect motion
-Scan barcodes in a store
-Read barcodes
+Detect motion|detect|sense
 Read license plates
 Recognize voices
 Understand speech
-Speak many languages
+Speak many languages|speak languages
 Mimic voices
-Copy movements
+Copy movements|copy|imitate|copy humans|copy people
 Follow you around
-Follow commands
+Follow commands|follow orders|obey|follow instructions
 Carry your golf clubs
 Carry your shopping
 Map a room
@@ -452,16 +488,14 @@ Work in a team
 Build other robots
 Repair itself
 Fix other robots
-Update itself
-Shut down
-Power down
+Update itself|reboot
+Shut down|turn off|power down
 Turn itself on
-Recharge
 Plug itself in
 Run on batteries
 Run on solar power
-Self-destruct
-Malfunction
+Self-destruct|explode|blow up
+Malfunction|break|glitch|break down
 Short-circuit
 Glow
 Light up
@@ -473,7 +507,6 @@ Buzz
 Roar
 Bark
 Meow
-Speak
 Shout
 Whisper
 Think
@@ -482,7 +515,7 @@ Solve puzzles
 Make decisions
 Calculate
 Store data
-Process data
+Process data|analyze|analyze data
 Send messages
 Send emails
 Make phone calls
@@ -496,24 +529,23 @@ Play hide and seek
 Play tag
 Play catch
 Win a race
-Lose a race
 Play in a band
 Wrestle
 Fight other robots
 Battle in an arena
-Shoot lasers
+Shoot lasers|shoot
 Fire missiles
 Carry weapons
 Protect soldiers
 Carry supplies
 Scout
 Spy on enemies
-Hack computers
+Hack computers|hack
 Guard a house
 Guard a bank
 Work 24 hours a day
 Never get tired
-Work in space
+Work in space|go to space
 Work underwater
 Work in the dark
 Work in extreme heat
@@ -524,21 +556,16 @@ Paint a house
 Wash a plane
 Clean trains
 Clean the streets
-Sweep the streets
-Empty bins
 Collect garbage
 Drive a garbage truck
 Clean a hospital
 Kill germs with UV light
 Make deliveries by drone
-Drop off packages
 Carry mail
-Pull a cart
+Pull a cart|pull|pull things
 Tow a car
-Push a cart
+Push a cart|push|push things
 Push a lawnmower
-Trim grass
-Cut the grass
 Edge the lawn
 Blow leaves
 Clean a chimney
@@ -556,7 +583,6 @@ Make toys
 Make cookies
 Wrap presents
 Write cards
-Mark exams
 Translate signs
 Interpret sign language
 Read braille
@@ -577,17 +603,112 @@ Ride a skateboard
 Ride an elevator
 Use stairs
 Use tools
-Use a hammer
+Use a hammer|hammer
 Use a screwdriver
 Use a wrench
-Pick a lock
+Pick a lock|pick locks
 Tie a knot
 Thread a needle
 Fold paper
 Fold origami
-Stack blocks
+Stack blocks|stack
 Build with Lego
 Solve a sudoku
 Sort socks
 Match socks
 Find lost things
+Ask questions
+Scan|scan things
+Record|record things|record videos
+Make things|manufacture|create|create things
+Farm|farming|work on a farm
+Garden|gardening
+Kill people|kill|kill humans|attack|attack people
+Destroy things|destroy|destroy the world|destruction
+Take your job|take jobs|steal jobs|replace humans|replace workers
+Repeat things|repeat
+Sell things|sell
+Spin|turn|turn around|spin around
+Stand up|stand
+Sit|sit down
+Inspect things|inspect
+Entertain people|entertain
+Diagnose illness|diagnose|diagnose patients
+Rust
+build cars|build|build things
+work in a factory|work
+move its arms|move|move around
+talk|speak
+clean|clean the house|clean house|clean up|clean the kitchen
+play chess|chess
+climb walls|climb
+lift heavy things|lift
+pick up objects|pick up things|grab|hold|pick things up|grab things
+help people|help
+serve food|serve
+deliver packages|deliver
+wash dishes|dishes|do dishes|do the dishes
+do laundry|laundry
+fold clothes|fold laundry|fold
+iron clothes|iron
+mow the lawn|mow lawn|lawn mowing|cut the grass
+paint a picture|paint
+read a book|read
+write|type
+do math|math|maths
+do homework|homework
+film movies|film
+take photos|photograph|take pictures|take a picture
+surgery|do surgery|operate|operate on people|do heart surgery
+cook|make food|cook dinner|cook food
+drill holes|drill
+harvest crops|harvest
+plant seeds|plant
+explore Mars|explore|go to mars
+explore the ocean|deep sea diving
+defuse a bomb|defuse bombs|bomb disposal|disarm bombs
+guard a building|guard
+search and rescue|search|rescue
+fight fires|firefight|put out fires
+take care of old people|care for elderly|take care of people|nurse
+give a massage|massage
+play the piano|play piano
+tell jokes|joke
+do a backflip|backflip|flip
+dance|do the robot|robot dance
+charge itself|charge|recharge
+sort things|sort
+pack boxes|pack|package
+take out the trash|take out trash
+mix drinks|make drinks|bartend|make cocktails
+greet guests|greet people
+feed a cat|feed the cat
+open doors|open the door|close door|open a door
+restock shelves|stock shelves
+climb stairs|go up stairs
+remember things|remember|memorize
+play video games|game|gaming
+compete in battles|battle
+fight|punch
+solve a Rubik's Cube|rubiks cube|do a rubiks cube
+build houses|construction
+3D print|print
+draw blood|take blood
+clean the pool|clean pool
+clean windows|wash windows
+clean|kleen
+talk|tawk
+walk|wawk
+fight|fite|figt
+drive|driv
+clean floors|kleen floors
+write|rite|wright
+mow the lawn|trim grass
+take out the trash|empty bins
+play music|play your music
+deliver packages|drop off packages
+clean|clean the bathroom|clean grills|clean a barn|clean a toilet
+surgery|do brain surgery|do eye surgery|brain surgery|eye surgery
+
+[drop]
+disarm bombs

@@ -209,6 +209,19 @@ Comunicaciones|cremas|los cremas
 Municipal|csd municipal
 Managua FC|managua
 Marathón|marathon honduras
+Chivas|shivas|las chivas
+Pumas|los pumas
+Tigres|uanl|los tigres
+Monterrey|monteray
+Toluca|tuloca
+Santos Laguna|laguna
+León|leone
+Atlas|atlas guadalajara
+Necaxa|nexaca|rayos
+Puebla|club puebla
+Tijuana|tijuana xolos|tiajuna
+Atlético San Luis|san luis potosi
+Juárez|bravos de juarez|bravos juarez
 
 [drop]
 big four

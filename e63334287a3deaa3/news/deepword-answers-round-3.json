@@ -1,0 +1,17 @@
+{
+  "kind": "fix",
+  "title": "Deepword: 5,000 more right answers",
+  "tags": ["Deepword"],
+  "items": [
+    "193 more questions take about 5,000 new answers and 30,000 more spellings: world cities, soccer clubs, songs, movies, candy, animals and more.",
+    "\"An animal with exactly nine letters\" now counts letters only, so \"polar bear\" is right.",
+    "13 questions have clearer wording, like \"Name a brand or company known for a red logo\"."
+  ],
+  "es": {
+    "Deepword: 5,000 more right answers": "Deepword: 5000 respuestas correctas más",
+    "Deepword": "Deepword",
+    "193 more questions take about 5,000 new answers and 30,000 more spellings: world cities, soccer clubs, songs, movies, candy, animals and more.": "Otras 193 preguntas aceptan unas 5000 respuestas nuevas y 30 000 formas más de escribirlas: ciudades del mundo, clubes de fútbol, canciones, películas, dulces, animales y más.",
+    "\"An animal with exactly nine letters\" now counts letters only, so \"polar bear\" is right.": "«Un animal con exactamente nueve letras» ahora cuenta solo las letras, así que «polar bear» es correcta.",
+    "13 questions have clearer wording, like \"Name a brand or company known for a red logo\".": "13 preguntas están escritas con más claridad, como la de nombrar una marca o empresa conocida por su logotipo rojo."
+  }
+}

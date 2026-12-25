@@ -453,3 +453,15 @@ powdered sugar|icing sugar|confectioners sugar
 table salt|sodium chloride
 sea salt|salt crystals
 toilet cleaning tablet|toilet cleaner
+sugar|shuger
+salt|sault
+soap|sope
+Kool-Aid|coolaid|coolade|koolade
+medicine|medisin|medecin
+candy|candie|kandy
+hot chocolate mix|hot coco mix
+honey|hunny
+ice|ise
+Jell-O|gello
+dirt|durt
+aspirin|aspren

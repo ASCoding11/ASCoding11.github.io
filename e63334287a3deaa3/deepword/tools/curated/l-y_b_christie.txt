@@ -306,6 +306,9 @@ The Boscombe Valley Mystery|boscombe valley
 An Autobiography|agatha christies autobiography
 4.50 from Paddington|paddington 450
 The Adventures of Sherlock Holmes|sherlock homes
+Murder on the Orient Express|murder on the orient
+And Then There Were None|and then there was none|and there were none
+The Sign of the Four|sign of 4
 
 [drop]
 agatha christie bibliography

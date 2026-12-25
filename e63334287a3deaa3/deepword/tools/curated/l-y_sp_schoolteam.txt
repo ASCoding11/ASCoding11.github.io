@@ -35,6 +35,22 @@ Huskies
 Titans
 Bobcats
 --- 30
+Gators
+Hornets
+Gamecocks
+Wolverines
+Buckeyes
+Longhorns
+blue devils
+devils
+owls
+badgers
+golden eagles
+yellow jackets
+bruins
+leopards
+chargers
+indians
 
 [gem]
 Banana Slugs
@@ -68,7 +84,6 @@ Black Panthers
 Bobwhites
 Boomers
 Bucks
-Bulldawgs
 Bullets
 Cannoneers
 Captains
@@ -138,7 +153,7 @@ Grenadiers
 Griffons
 Guardians
 Gulls
-Hawkeyes
+Hawkeyes|iowa hawkeyes
 Heat
 Hens
 Heroes
@@ -222,7 +237,6 @@ Scarlet Knights
 Scots
 Scotties
 Sea Dogs
-Sea Gulls
 Sea Lions
 Sea Hawks
 Seahorses
@@ -246,7 +260,6 @@ Suns
 Super Eagles
 Surfers
 Swamp Cats
-Tech
 Tide
 Toppers
 Tomahawks
@@ -293,7 +306,6 @@ Blue Flames
 Blue Jackets
 Blue Lions
 Blue Pride
-Blue Ribbons
 Blue Wave
 Boxers
 Bravehearts
@@ -310,7 +322,6 @@ Chaparrals
 Cherokees
 Chipmunks
 Choctaws
-Clansmen
 Cobblers
 Collegians
 Colonials
@@ -396,7 +407,6 @@ Mountain Lions
 Mudcats
 Mystics
 Ninjas
-Norsemen
 Northmen
 Orcas
 Outlaws
@@ -416,7 +426,6 @@ Purple Raiders
 Purple Riders
 Purple Tigers
 Purple Hurricanes
-Purple Cobras
 Rainbows
 Red Bulls
 Red Eagles
@@ -438,7 +447,7 @@ Screaming Eagles
 Sea Devils
 Sea Kings
 Sea Wolves
-Seagulls
+Seagulls|sea gulls
 Silver Bullets
 Silverhawks
 Skeeters
@@ -502,10 +511,8 @@ Lady Mavs
 Lady Raptors
 Raptors
 Velociraptors
-Thunder Chickens
 Ironclads
-Blue Hawks
-Bluehawks
+Blue Hawks|bluehawks
 Grey Wolves
 Silver Eagles
 Silver Foxes
@@ -550,3 +557,68 @@ Jackalopes
 Wild Horses
 Fillies
 Broncs
+Angels|avenging angels
+Bishops|battling bishops
+Celtics
+Cavemen|cave men
+Goats
+Ghosts|galloping ghosts
+Romans
+Arrows
+Crickets
+Fire Ants|fireants
+Squirrels|fighting squirrels
+Dinos|dinosaurs
+Ragin' Cajuns|ragin cajuns|raging cajuns|cajuns
+Zags|gonzaga|gonzaga bulldogs
+Wild Boars|boars
+Bulldogs|bulldawgs
+Norse|norsemen
+Bees|bumblebees|bumble bees
+Wildcats|cats
+Terrapins|terps|turtles
+Rebels|runnin rebels|running rebels|rebs
+Grizzlies|grizzlys|grizzly
+Buffaloes|buffalos|buffs
+Scorpions|scorpians
+Razorbacks|hawgs
+Hurricanes|canes
+Seminoles|noles
+Longhorns|horns
+Gators|alligators
+Jackrabbits|rabbits|jacks
+Blue Hens|fighting blue hens
+Blue Devils|duke blue devils
+Buckeyes|ohio state buckeyes
+Crimson Tide|alabama crimson tide
+Gators|florida gators
+Bulldogs|georgia bulldogs
+Tigers|lsu tigers|auburn tigers|clemson tigers
+Wolverines|michigan wolverines
+Longhorns|texas longhorns
+Fighting Irish|notre dame fighting irish|notre dame
+Nittany Lions|penn state nittany lions
+Wildcats|kentucky wildcats
+Spartans|michigan state spartans
+Trojans|usc trojans
+Bruins|ucla bruins
+Jayhawks|kansas jayhawks
+Volunteers|tennessee volunteers
+Tar Heels|unc tar heels
+Hurricanes|miami hurricanes
+Seminoles|florida state seminoles
+Sooners|oklahoma sooners
+Badgers|wisconsin badgers
+Cornhuskers|nebraska cornhuskers
+Eagles|boston college eagles
+Golden Eagles|golden eagle
+Eagles|eagals
+Lions|lyons
+Bears|bares
+Knights|nights|knits
+Huskies|huskys|huskeys
+Gators|gaters
+Hornets|hornits
+Yellow Jackets|yellow jakets
+Crusaders|crusadors
+Cavaliers|cavilers|caveliers

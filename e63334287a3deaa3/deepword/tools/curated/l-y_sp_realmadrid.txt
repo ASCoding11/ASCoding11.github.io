@@ -35,6 +35,45 @@ Raphaël Varane
 Antonio Rüdiger
 Ángel Di María
 --- 30
+Xabi Alonso
+Gonzalo Higuaín
+Mesut Özil
+Pepe
+Dani Carvajal
+Isco
+Achraf Hakimi
+Keylor Navas
+Marco Asensio
+Aurélien Tchouaméni
+Éder Militão
+Lucas Vázquez
+Luís Figo
+Álvaro Morata
+Michael Owen
+Sami Khedira
+Dean Huijsen
+Franco Mastantuono
+Brahim Díaz
+Ferland Mendy
+Arjen Robben
+Robinho
+Ruud van Nistelrooy
+Claude Makelélé
+Nacho
+David Alaba
+Wesley Sneijder
+Guti
+Fernando Hierro
+Andriy Lunin
+Gonzalo García García
+Martin Ødegaard
+Joselu
+Ibrahima Konaté
+Bernardo Silva
+Álvaro Carreras
+Marc Cucurella
+Kepa Arrizabalaga
+Théo Hernandez
 
 [gem]
 Alfredo Di Stéfano
@@ -47,47 +86,500 @@ Samuel Eto'o
 
 [add]
 # ---- men's first team
-Achraf Hakimi|hakimi
+Achraf Hakimi|hakimi|achraf
 Robinho
 Fabio Cannavaro|cannavaro
 Christoph Metzelder|metzelder
 Rubén de la Red|ruben de la red
-Sergio Arribas
-Antonio Blanco
-Marvin Park
-Hugo Duro
-Juanmi Latasa
+Sergio Arribas|arribas
+Antonio Blanco|blanco
+Marvin Park|park
+Hugo Duro|duro
+Juanmi Latasa|latasa
 Javi Sánchez
-Mario Martín
-Álvaro Carreras|alvaro carreras
-Carlos Guerini
+Mario Martín|martin
+Álvaro Carreras|alvaro carreras|carreras
+Carlos Guerini|guerini
 Joseíto|joseito
 # ---- Real Madrid women
-Olga Carmona
+Olga Carmona|carmona
 Misa Rodríguez|misa rodriguez
-Athenea del Castillo
-Caroline Weir
-Linda Caicedo
-Signe Bruun
-Esther González|esther gonzalez
-Kosovare Asllani
-Marta Cardona
-Teresa Abelleira|tere abelleira
+Athenea del Castillo|del castillo
+Caroline Weir|weir
+Linda Caicedo|caicedo
+Signe Bruun|bruun
+Esther González|esther gonzalez|gonzalez
+Kosovare Asllani|asllani
+Marta Cardona|cardona
+Teresa Abelleira|tere abelleira|abelleira
 Ivana Andrés|ivana andres
-Kenti Robles
-Maite Oroz
-Claudia Zornoza
-Sandie Toletti
-Melanie Leupolz
-Naomie Feller
+Kenti Robles|robles
+Maite Oroz|oroz
+Claudia Zornoza|zornoza
+Sandie Toletti|toletti
+Melanie Leupolz|leupolz
+Naomie Feller|feller
 Alba Redondo
-María Méndez|maria mendez
-Filippa Angeldahl
-Rocío Gálvez|rocio galvez
+María Méndez|maria mendez|mendez
+Filippa Angeldahl|angeldahl
+Rocío Gálvez|rocio galvez|galvez
 Oihane Hernández|oihane hernandez
 Lucía Rodríguez|lucia rodriguez
-Sofie Svava
-Thaisa Moreno|thaisa
-Lorena Navarro
-Caroline Møller|caroline moller
-Kathellen Sousa|kathellen
+Sofie Svava|svava
+Thaisa Moreno|thaisa|moreno
+Lorena Navarro|navarro
+Caroline Møller|caroline moller|moller
+Kathellen Sousa|kathellen|sousa
+Antonio Alsúa
+Manolín Bueno
+Pablo Olmedo|olmedo
+Eugenio
+Moleiro
+José Mardones|mardones
+Benito Rubiñán|rubinan
+Guillermo Pont|pont
+Juan Verdugo|verdugo
+Nazario Belmar|belmar
+Desiderio Esparza|esparza
+José Montalvo|montalvo
+Pablo Vidal
+Pachuco Prats|prats
+Pedro María Arsuaga|arsuaga
+Miguel Cabrera|cabrera
+José María Querejeta|querejeta
+Macala
+Miguel Pérez
+Alfonso Fraile|fraile
+Ito
+Gonzalo Marzá|marza
+Juan Azcárate|azcarate
+Miche
+Emilín
+José Macanás|macanas
+Esteban Fernández
+Emilio Sánchez
+Rafael Yunta|yunta
+José Luis Borja|borja
+José Becerril|becerril
+Eduardo Anzarda|anzarda
+Alberto Bernardo
+Adolfo Atienza
+José Mariscal|mariscal
+Sánchez Barrios|barrios
+Antonio Ortiz Alonso
+Chato González
+Cholo
+Andrés González
+Heliodoro Castaño|castano
+Juan Antonio Carcelén|carcelen
+Carlos Espí|espi
+Meca
+Juan Gallardo|gallardo
+Pascual Babiloni|babiloni
+Juan Morgado|morgado
+Javier Marcet|marcet
+Adauto Iglesias|iglesias
+Cosme
+Pipi Suárez
+Rafael de Diego|de diego
+José Luis Morales|morales
+Antonio Imbelloni|imbelloni
+Emilio Soto|soto
+Manuel García
+Pantaleón
+Fernando Ortuño|ortuno
+Fermín Gutiérrez
+Julio Suárez
+Manuel Ángel|angel
+Daniel Calleja|calleja
+Mario Duran|duran
+Francisco Espíldora|espildora
+José Navarro
+Toni
+Alfonso Navarro
+Sergio Rodríguez
+Aurelio Campa|campa
+Héctor Ramos
+Jaime Blanco
+Jorge Cestero|cestero
+Pachicho
+Sebastián García
+Juan Bagur|bagur
+Rafael Echarri|echarri
+Cristo González
+David Jiménez|jimenez
+Antonio Gento
+Juan Ignacio Rodríguez
+Antonio Iznata|iznata
+Antonio Vidal
+Adolfo Fernández
+Albert Aguilà|aguila
+Peter González
+Lorenzo Aguado
+Daniel Yáñez
+Fernando Ferrús|ferrus
+Francisco Espina|espina
+Juan Vázquez
+Isidro Brunet|brunet
+Santos Bedoya|bedoya
+Francisco Ballester|ballester
+De la Fuente|la fuente
+Javier Maté|mate
+Juan Alberto Acosta|acosta
+Álex Pérez
+Juanjo Olalla|olalla
+Francisco Sureda|sureda
+Hilario Rodríguez
+Manuel Rocha
+John Fox Watson|watson
+Francisco Juanco|juanco
+György Nemes|nemes
+Antoni Gausí|gausi
+José González
+Juan Cedrés|cedres
+Wilson Jones|jones
+Joaquín García
+Corcuera
+Antonio Robles
+Luis Sorribas|sorribas
+García-Ramos
+Fernando Rovira|rovira
+Gerardo Ortega|ortega
+Casimiro Torres
+Francesc Julià|julia
+López Miró|miro
+Isaac Serrano
+Juan González
+Manuel Bugallo|bugallo
+Juan Canales|canales
+Sánchez Clemente|clemente
+Eusebio Timoneda|timoneda
+Fernando Urdiales|urdiales
+Bernardo Martín
+Geni
+Miguel Hurtado|hurtado
+Leonardo Azcona|azcona
+Márquez
+José María Salmerón|salmeron
+Juan Martos|martos
+Mikel Antía|antia
+Jotha
+Adrián Martín
+Álvaro Fidalgo|fidalgo
+Sergio Santos
+Vinicius Tobias|tobias
+Álvaro Carrillo|carrillo
+Fran González
+Víctor Valdepeñas|valdepenas
+Daniel Mesonero|mesonero
+Álvaro Leiva|leiva
+Manu Serrano
+Ángel Carvajal
+Oscar Naasei|naasei
+Rafael Martín Vázquez|Martín Vázquez
+Isidoro San José|Isidoro
+Mariano García Remón|García Remón
+Francisco García Hernández|García Hernández
+Antonio García Navajas|Antonio García
+José Manuel Ochotorena|José Ochotorena
+Juan Bautista Agüero|Juan Agüero
+Antonio López Herranz|López Herranz
+Ángel Martín González|Ángel Martín
+Víctor Torres Mestre|Víctor Torres
+Francisco Feuillassier|Franchu
+Juan Carlos Mandiá|Juan Mandiá
+Antonio Gómez Pérez|Antonio Gómez
+Jesús Enrique Velasco|Jesús Velasco
+Manuel Sanchís Hontiyuelo|Manuel Sanchís|manuel sanchis|sanchis
+Santiago Bernabéu Yeste|Santiago Bernabéu
+Marcos Alonso Mendoza|Marcos Alonso
+Sergio Canales Madrazo|Sergio Canales
+Amancio Amaro|Amancio
+Jesús Fernández Collado|Jesús Fernández
+Fernando Pacheco Flores|Fernando Pacheco
+Jesús María Pereda|Chus Pereda
+Pablo Gabriel García|Pablo García
+José Emilio Amavisca|José Amavisca
+Miguel Torres Gómez|Miguel Torres
+Javier Balboa|Javi Balboa
+Javier García Portillo|Javier Portillo
+Miguel Ángel González Suárez|Miguel Ángel
+Óscar Rodríguez Arnaiz|Óscar Rodríguez
+Luis García Fernández|Luis García
+José Rodríguez Martínez|José Rodríguez
+Juan Marrero Pérez|Hilario
+Evaristo de Macedo|Evaristo
+Juan Carlos Pérez López|Juan Carlos
+Álvaro Mejía Pérez|Álvaro Mejía
+Gonzalo García García|Gonzalo García
+Daniel García Lara|Dani García
+Agustín Rodríguez Santiago|Agustín
+Fernando Muñoz|Nando
+José Vicente Train|José Vicente
+Francisco Javier Uría|Francisco Uría
+Jaime Lazcano Escolá|Jaime Lazcano
+Luis Marín Sabater|Luis Marín
+Rubén González Rocha|Rubén González
+Sabino Barinaga Alberdi|Sabino Barinaga|barinaga
+Fernando Fernández Escribano|Fernando Fernández
+Fernando Sánchez Cipitria|Fernando Sánchez
+Francisco Javier Aguilar García|Francisco Aguilar
+Jaime Sánchez Fernández|Jaime Sánchez|Jaime
+Alberto Marcos Rey|Alberto Marcos
+Alberto Rivera Pizarro|Alberto Rivera
+Francisco Llorente Gento|Paco Llorente
+Pedro Luis Jaro|Pedro Jaro
+Jesús Ángel Solana|Jesús Solana
+Isidro Sánchez García-Figueras|Isidro Sánchez|isidro
+Andrés Avelino Zapico Junquera|Andrés Junquera
+Antonio Ruiz Cervilla|Antonio Ruiz
+Roberto Juan Martínez|Roberto Martínez
+José Antonio Salguero García|José Antonio Salguero|salguero
+Joaquín Navarro Perona|Joaquín Navarro
+Isidro Díaz González|Isidro Díaz
+José Luis López Peinado|José Luis
+José Antonio Grande|Toni Grande
+Jesús Herrera Alonso|Chus Herrera
+Berasaluce|Javier Berasaluce
+Manuel Alday Marticorena|Manuel Alday
+Carlos Sánchez García|Carlos Sánchez
+Clemente Fernández López|Clemente Fernández
+Juan José Jiménez Collar|Juan José
+Antonio León Amador|Leoncito|Antonio León
+Antonio Bonet Silvestre|Antonio Bonet
+Francisco Bonet Serrano|Paco Bonet
+Kylian Mbappé|donatello|kylian
+Vinícius Júnior|vini|vinicius|junior
+Jude Bellingham|jude|hey jude
+Karim Benzema|benz|big benz
+Zinedine Zidane|zizou
+David Beckham|becks
+Rodrygo|rodrigo goes
+Iker Casillas|san iker|iker
+Trent Alexander-Arnold|trent
+Federico Valverde|fede valverde|fede
+Ronaldo Nazário|el fenomeno|fat ronaldo|brazilian ronaldo
+James Rodríguez|james
+Raúl|raul gonzalez
+Ángel Di María|di maria|fideo
+Alfredo Di Stéfano|di stefano|don alfredo
+Emilio Butragueño|el buitre
+Paco Gento|francisco gento
+Gonzalo Higuaín|pipita
+Mariano Díaz|mariano
+Xabi Alonso|xabi
+Isco|isco alarcon
+Klaas-Jan Huntelaar|the hunter|klaas jan
+Santillana|carlos santillana
+Pirri|jose martinez pirri
+Arda Güler|arda
+Endrick|bobby endrick
+Hugo Sánchez|hugol
+Francisco Pavón|paco pavon
+Ruud van Nistelrooy|van nistelrooy
+Rafael van der Vaart|van der vaart
+Martin Ødegaard|odegaard
+Hamit Altıntop|altintop
+Nico Paz|paz
+Luis del Sol|del sol
+Raúl de Tomás|de tomas
+Pedro de Felipe|de felipe
+Juan Cruz Sol|sol
+Oscar Más|mas
+Louis Hon|hon
+Gerónimo del Campo|del campo
+Marc Cucurella|cucurella
+Yan Diomande|diomande
+Álvaro Benito
+Juanfran Torres|juanfran
+Gonzalo García García|gonzalo
+Rodrygo|rodrigo
+Álex Fernández|fernandez
+Rogelio Domínguez|dominguez
+José María Peña|pena
+Félix Ruiz|ruiz
+José María Vidal|vidal
+José García Castro|castro
+José Llopis Corona|corona
+Joaquín Oliva|oliva
+Kylian Mbappé|mbappay|embappe|killian mbape|mbabe|mpabbe
+Vinícius Júnior|venicius|vini junior|vinny jr|vinicious|vinicuis|vinisius|vinnie jr|vinicus
+Jude Bellingham|billingham
+Toni Kroos|tony cross|croos|toni cruz|tony cruz
+Iker Casillas|casias
+Casemiro|casimero
+Trent Alexander-Arnold|trent alexander|trent arnold
+Thibaut Courtois|courtua
+Federico Valverde|fede valverda
+Endrick|hendrick
+Raúl|roul|rahul
+James Rodríguez|hames rodriguez
+Raphaël Varane|veran
+Antonio Rüdiger|anthony rudiger|roodiger
+Ángel Di María|di mara|dimaria|de maria
+
+[drop]
+marc hagit cucurella
+aleix vidal
+rodrigo
+yan diomandi
+adam szalai
+guillermo varela
+alvaro fernandez
+mohamed sissoko
+mario hermoso canseco
+alfredito olivas
+efrain juarez
+alvaro dominguez
+nene
+renato ibarra
+jose luis caminero
+mutiu adepoju
+igor jovicevic
+alan pulido
+carlos alberto pena
+joaquin caparros
+daniel opare
+dorian babunski
+angel luis rodriguez diaz
+david barral
+david soria
+adrian gonzalez
+juan antonio senor
+ruben sobrino
+sergio sanchez ortega
+marcos alonso pena
+pablo felipe teixeira
+gonzalo bergessio
+luis hernandez rodriguez
+ivan fresneda
+laureano sanabria ruiz
+eero markkanen
+celso ortiz
+bryan rabello
+antoni lima sola
+jorge franco
+jorge pulido
+wilker angel
+dani hernandez
+jordi figueras montel
+federico magallanes
+cristian benavente
+adrian embarba blazquez
+jose angel pozo
+cesar navas
+oscar plano
+corona
+gerardo garcia leon
+david belenguer
+edgar antonio mendez ortega
+derik osede
+jose maria movilla
+jose maria martin bejarano serrano
+juanan
+victor laguardia
+galacticos
+alejandro chumacero
+ruben belima
+borja garcia freire
+miguel angel guerrero
+edwin valencia
+victor perez alonso
+jaime romero
+pablo cesar aguilar el capi azulado
+alberto abalde
+sergio diaz
+samuel saiz
+juan artola
+luis castro
+aleix febas
+iarley
+christian gimenez
+alvarito benito
+antonio rozzi
+gonzalo melero
+adrian dalmau
+juan jose narvaez
+julio alvarez mosquera
+manuel herrera yague
+juanjo camacho
+juan pablo rodriguez
+carlos javier acuna
+jose maria anton
+agostinho
+borja gomez perez
+jose aurelio gay
+ivan gonzalez lopez
+javi guerrero
+quini
+manu barreiro
+lucas ontivero
+ruben pulido
+danilinho
+christopher schorch
+jorge dalessandro
+david bettoni
+maximiliano olivera
+gerardo flores zuniga
+isaac becerra
+lin liangming
+alipio
+felipe flores
+andreas laudrup
+andres prieto
+juan epitie
+david sousa
+mandi
+javi hernandez
+jean carlos silva rocha
+rafael obrador
+sergio aguza
+jose luis capdevil
+juanmi garcia
+matias alustiza
+ye ye
+juan aguilera nunez
+juan eduardo lescano
+sherman cardenas estupinan
+oscar diaz gonzalez
+jose antonio barrios
+emilio alonso larrazabal
+noe acosta
+diego leon
+fernando guerrero
+santiago villafane
+pedro astray lopez
+manuel martinez canales
+andres imperiale
+manu sanchez
+krzysztof krol
+maximiliano estevez
+moha moukhliss
+andres mendieta
+manuel canabal
+jonay hernandez
+cesar gomez
+neider morantes
+gregory thil
+pablo gil
+armando navarrete
+toni moral
+luis costa juan
+juan quero
+javier velayos
+jack harper
+antonio oviedo
+agustin torassa
+jonathan perez olivero
+laszlo kaszas
+cesar jimenez jimenez
+juan jose garcia granero
+ferran ortuno i blasco
+yeray hernandez
+jose antonio rios reina
+rafael wellington
+juan martinez martinez
+jose maria lopez de silva
+pablo nino
+antonio martinez felipe
+juanfran

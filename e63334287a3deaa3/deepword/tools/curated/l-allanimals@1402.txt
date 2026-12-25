@@ -30,3 +30,4 @@ Smallmouth bass
 
 [drop]
 king crab
+fish

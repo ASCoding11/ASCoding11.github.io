@@ -494,6 +494,14 @@ trash can|bin
 carpet sweeper|sweeper
 hand vacuum|handheld vacuum
 maid|cleaning lady
+soap|sope
+broom|brume
+vacuum|vacume
+water|wotter
+towel|towl
+Febreze|fabreeze
+gloves|gluvs
+vinegar|vinager|viniger
 
 [drop]
 fly swatter

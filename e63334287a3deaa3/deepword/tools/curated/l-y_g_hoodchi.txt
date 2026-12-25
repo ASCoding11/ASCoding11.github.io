@@ -35,6 +35,38 @@ Joliet
 Highland Park
 Wilmette
 --- 30
+South Loop
+Ravenswood
+Uptown
+Little Italy
+Little Village
+Humboldt Park
+Magnificent Mile
+Lincoln Square
+Arlington Heights
+Des Plaines
+Orland Park
+Oak Lawn
+Tinley Park
+Bolingbrook
+Elgin
+Waukegan
+Park Ridge
+Glenview
+Northbrook
+Downers Grove
+Wheaton
+Elmhurst
+Hinsdale
+Boystown
+Fulton Market
+Cabrini-Green
+North Side
+West Side
+Berwyn
+Gary
+Austin
+Downtown
 
 [gem]
 Back of the Yards
@@ -66,9 +98,8 @@ Cathedral District
 Dearborn Park
 Museum Campus
 New Eastside
-Prairie District
+Prairie District|prairie avenue|prairie avenue district
 Motor Row
-Grand Crossing
 Park Manor
 Marynook
 Jeffery Manor
@@ -85,7 +116,7 @@ Gresham
 Heart of Chicago
 East Pilsen
 Tri-Taylor|tri taylor
-Medical District
+Medical District|illinois medical district
 East Village
 Smith Park
 West Humboldt Park
@@ -98,13 +129,13 @@ Belmont Terrace
 Schorsch Village
 Union Ridge
 Big Oaks
-Edgebrook
+Edgebrook|old edgebrook|old edgebrook district|old edgebrook historic district
 Peterson Woods
 Gladstone Park
 Old Norwood
 Indian Woods
 Mayfair
-Ravenswood Manor
+Ravenswood Manor|ravenswood manor historic district
 Horner Park
 Irving Woods
 Kilbourn Park
@@ -316,7 +347,7 @@ Packingtown
 Union Stock Yards|stockyards
 Marquette Manor
 Rosedale Park
-Lakewood Balmoral
+Lakewood Balmoral|lakewood balmoral historic district
 Sedgwick
 Astor Street
 Navy Pier
@@ -430,3 +461,79 @@ Ingalls Park
 Fairmont
 Preston Heights
 Lakewood Shores
+Avondale Gardens
+Beverly View
+Brickyard
+Crestline
+East Chatham
+Hanson Park
+Lithuanian Plaza
+Nortown
+Norwood Park East
+Parkview
+River's Edge
+Schorsch Forest View
+South East Ravenswood
+Talley's Corner
+The Gap
+West DePaul
+Wrightwood Neighbors
+Midway
+La Grange|lagrange park
+Parkway Gardens|o block
+DeKalb|de kalb
+Sycamore
+Kankakee
+Kenosha
+Norwood Park|old norwood park
+Beverly|beverly hills
+Greater Grand Crossing|grand crossing
+Ukrainian Village|ukranian village|ukraine village
+Wrigleyville|wrigley
+Humboldt Park|humbolt park
+Joliet|joliette
+Rosemont|rosemount
+Lake Forest|lake forrest
+Orland Park|orland
+Tinley Park|tinley
+Arlington Heights|arlington
+Elk Grove Village|elk grove
+Near North Side|near north
+Near West Side|near west
+Near South Side|near south
+Cabrini-Green|cabrini
+Hyde Park|university of chicago
+Old Town|oldtown
+Norwood Park|norwood park historic district|norwood park historical district
+Sauganash|sauganash historic district
+Lincoln Park|linkin park
+Hyde Park|hid park
+Lakeview|lakevue
+Wrigleyville|rigleyville
+River North|north river
+Schaumburg|shamburg|schomberg
+Logan Square|logan sq|logan
+West Loop|west lupe
+Englewood|inglewood|angelwood
+Skokie|skokey|scokey|skoky
+Aurora|aroura
+Cicero|sisero
+Wilmette|wilmet|willmet
+
+[drop]
+jesus people usa
+north peoria
+chicago
+wrigley rooftops
+chicago lakeview north center
+chicago lincoln park old town
+chicago chatham south shore
+chicago north lincoln
+norwood park historical district
+sauganash historic district
+lakewood balmoral historic district
+ravenswood manor historic district
+old edgebrook district
+illinois medical district
+beverly hills
+prairie avenue district

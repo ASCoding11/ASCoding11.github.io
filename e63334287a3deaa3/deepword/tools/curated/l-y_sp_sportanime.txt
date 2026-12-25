@@ -300,6 +300,10 @@ Eyeshield 21|eyeshield
 Prince of Tennis|tenipuri
 Farewell, My Dear Cramer|cramer
 Bakuten!!|bakuten|backflip anime
+Haikyuu!!|hykyu|high q
+Yuri on Ice|yuri
+Megalo Box|megabox
+Run with the Wind|run with wind
 
 [drop]
 ookiku furikabutte

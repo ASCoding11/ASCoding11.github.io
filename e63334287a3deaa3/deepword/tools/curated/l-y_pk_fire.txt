@@ -146,3 +146,9 @@ Eternatus|eternitus
 Volcanion|volcanian
 Pignite|pig nite
 Torkoal|torcoal|torkol
+Charizard|sharizard
+Charmander|sharmander
+Rayquaza|raykwaza
+Charmeleon|charmillion
+Vulpix|vulpicks
+Dratini|dratinee

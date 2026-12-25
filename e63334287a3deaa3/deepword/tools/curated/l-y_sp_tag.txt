@@ -204,6 +204,8 @@ ghost in the graveyard|ghosts in the graveyard
 red light green light|red light green light tag
 duck duck goose|duck duck grey duck|duck duck gray duck
 monster tag|monster
+flashlight tag|flashlite tag
+stuck in the mud|stuck in mud
 
 [drop]
 bulldozers and builders
