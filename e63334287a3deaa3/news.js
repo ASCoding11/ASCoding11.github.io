@@ -117,6 +117,16 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.191.1', title: 'Trivium opens faster on slow phones', kind: 'fix',
+     tags: ['Trivium'], items: [
+      'The menu shows right away on a slow connection instead of a blank screen',
+      'Tap Play today\'s ten while it loads and it starts as soon as it\'s ready']},
+    {date: '2026-12-24', version: '2.191', title: 'Backrooms 1v1–4v4: play with a controller', kind: 'feature',
+     tags: ['Backrooms 1v1–4v4'], items: [
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
     {date: '2026-12-24', version: '2.190', title: 'Blockstorm: play with a controller', kind: 'feature',
      tags: ['Blockstorm'], items: [
       'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',

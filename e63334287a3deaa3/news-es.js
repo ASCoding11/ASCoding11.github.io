@@ -7,6 +7,16 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Trivium opens faster on slow phones": "Trivium se abre antes en móviles lentos",
+    "Trivium": "Trivium",
+    "The menu shows right away on a slow connection instead of a blank screen": "El menú aparece enseguida con mala conexión, en vez de una pantalla en blanco",
+    "Tap Play today's ten while it loads and it starts as soon as it's ready": "Toca Jugar las diez de hoy mientras carga y empieza en cuanto esté listo",
+    "Backrooms 1v1–4v4: play with a controller": "Backrooms 1v1–4v4: juega con un control",
+    "Backrooms 1v1–4v4": "Backrooms 1v1–4v4",
+    "Plug in an Xbox, PlayStation or Nintendo controller and play, menus included": "Conecta un control de Xbox, PlayStation o Nintendo y juega, también en los menús",
+    "The pause menu lists every button by the name on your own controller": "El menú de pausa muestra cada botón con el nombre que lleva en tu control",
+    "On phones, a thumb that lands just beside the stick still moves you": "En el móvil, un pulgar que cae justo al lado de la palanca también te mueve",
+    "Keys no longer stick after a Cmd shortcut on a Mac": "Las teclas ya no se quedan pulsadas después de un atajo con Cmd en un Mac",
     "Blockstorm: play with a controller": "Blockstorm: juega con un control",
     "Blockstorm": "Blockstorm",
     "Plug in an Xbox, PlayStation or Nintendo controller and play, menus included": "Conecta un control de Xbox, PlayStation o Nintendo y juega, también en los menús",
