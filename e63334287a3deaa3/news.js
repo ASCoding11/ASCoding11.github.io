@@ -117,6 +117,20 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.230.22', title: 'Gridpop: see your rank right after a game', kind: 'fix',
+     tags: ['Gridpop'], items: [
+      'The end card has a Leaderboard button, and on a computer there is a trophy in the top bar.',
+      'The Ranked switch is in the pause card, so nothing covers the key tips or your pieces, and the tips are bigger.']},
+    {date: '2026-12-25', version: '2.230.21', title: 'Hotspot: nothing covers your keys any more', kind: 'fix',
+     tags: ['Hotspot'], items: [
+      'The Leaderboard and Ranked buttons no longer sit on the letter keys, the guess box or the far-to-near colour key.',
+      'The Leaderboard is now the trophy at the top, and the Ranked switch is in Statistics.']},
+    {date: '2026-12-25', version: '2.230.20', title: 'Backrooms Escape: into the maze much faster', kind: 'fix',
+     tags: ['Backrooms Escape'], items: [
+      'The menu opens in a few seconds on a slow phone, and its buttons work straight away.',
+      'Press Enter early and the run starts by itself as soon as your maze is ready, without the long freeze.',
+      'The entity and everything else move at the same speed on slow phones as on fast computers.',
+      'Pausing rests your phone instead of drawing the rooms behind the menu.']},
     {date: '2026-12-25', version: '2.230.19', title: 'Melon Merge: your best score never goes down', kind: 'fix',
      tags: ['Melon Merge'], items: [
       'Press Start over in a great run and its score still counts as your best.',

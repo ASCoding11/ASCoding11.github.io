@@ -5,6 +5,24 @@
 <script src="/e63334287a3deaa3/earlytap.js"></script> <!-- taps on the menu count while the game loads (see README) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Backrooms Escape</title>
+<script>
+// The slow makings (the pictures of the rooms, the skins of the entity and your hand) start now, in three workers, while the rest of
+// the page is still on its way. make.js says what they are; what is finished waits in BRWORK.out until the game puts it on.
+(function () {
+  var touch = matchMedia('(pointer: coarse)').matches || ('ontouchstart' in window && navigator.maxTouchPoints > 0), low = false, all = [];
+  try { low = JSON.parse(localStorage.getItem('bre:settings') || '{}').gfx === 'low'; } catch (e) {}
+  var K = window.BRWORK = { o: { size: touch ? 512 : 1024, coarse: touch || low }, out: {}, lost: false, heard: performance.now(), stop: function () { all.forEach(function (w) { w.terminate(); }); all = []; } };
+  try {
+    // in the order they are needed; each worker takes the next one when it is done
+    var jobs = ['carpet', 'pile', 'paper', 'board', 'noise', 'hand', 'head', 'jaw', 'body'];
+    [0, 1, 2].forEach(function () {
+      var w = new Worker('make.js'), next = function () { if (jobs.length) w.postMessage({ jobs: [jobs.shift()], o: K.o }); else w.terminate(); }; all.push(w);
+      w.onmessage = function (e) { if (!K.out[e.data.job]) K.out[e.data.job] = e.data.out; K.heard = performance.now(); next(); };
+      w.onerror = function () { K.lost = true; }; next();
+    });
+  } catch (e) { K.lost = true; }
+})();
+</script>
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/backrooms-escape/">
 <meta name="referrer" content="no-referrer">
@@ -30,17 +48,20 @@
 html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--paper);font-family:var(--f-m);-webkit-font-smoothing:antialiased}
 body{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
-#view{position:fixed;inset:0;display:block;width:100%;height:100%;touch-action:none;outline:none}
+#view{position:fixed;inset:0;display:block;width:100%;height:100%;touch-action:none;outline:none;opacity:0;transition:opacity .35s}
+body.ready #view{opacity:1}   /* the rooms come up behind the menu once they are made */
+body:not(.ready) .card{backdrop-filter:none;-webkit-backdrop-filter:none}   /* nothing behind it to blur yet */
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--wall);outline-offset:2px}
 /* overlays drawn over the 3D view: vignette (sanity and danger), the flash when it catches you, the noclip fade */
 #vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,rgba(10,6,2,.92) 100%);opacity:.55}
 #red{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 35%,rgba(255,59,47,.55) 100%);opacity:0}
 #flash{position:fixed;inset:0;pointer-events:none;background:#000;opacity:0}
-#grain{position:fixed;inset:0;pointer-events:none;opacity:0;background-size:96px 96px}
+#grain{position:fixed;inset:-96px;pointer-events:none;opacity:0;background-size:96px 96px;will-change:transform}   /* moved, never painted again */
 /* HUD */
 #hud{position:fixed;inset:0;pointer-events:none}
 .plate{background:var(--glass-2);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:6px}
+body.slow .plate{background:rgba(20,17,10,.7);backdrop-filter:none;-webkit-backdrop-filter:none}   /* only where the screen is too slow (see frame) */
 #obj{position:absolute;left:calc(14px + env(safe-area-inset-left));top:calc(12px + env(safe-area-inset-top));padding:9px 13px;max-width:min(380px,62vw)}
 #obj .k{display:block;font:600 11px/1 var(--f-m);letter-spacing:.18em;text-transform:uppercase;color:var(--wall)}
 #obj b{display:block;margin-top:5px;font:700 22px/1.05 var(--f-d);letter-spacing:.02em;text-transform:uppercase}
@@ -84,6 +105,7 @@ h2.bad{color:var(--danger)}h2.good{color:var(--exit)}
 .btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:52px;padding:12px 18px;border-radius:6px;font:700 20px/1 var(--f-d);letter-spacing:.08em;text-transform:uppercase}
 .btn.primary{background:var(--wall);color:var(--ink)}
 .btn.primary:hover{background:#d8c779}
+#play[aria-busy=true]{animation:wait .7s ease-in-out infinite alternate}#play[aria-busy=true] svg{display:none}@keyframes wait{to{opacity:.6}}
 .btn.ghost{border:1px solid var(--line);color:var(--paper);font-size:16px;min-height:44px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .keys{display:grid;grid-template-columns:auto 1fr;gap:7px 12px;align-items:center;margin:16px 0 0;font:500 13px/1.3 var(--f-m);color:var(--ink-2)}
@@ -156,7 +178,7 @@ body.touch #toast{width:max-content}
   body.touch .lab{margin-bottom:5px}body.touch .seg{margin-bottom:10px}body.touch .seg button{padding:8px 6px}
   body.touch .btn{min-height:46px}
 }
-@media (prefers-reduced-motion:reduce){#chase{animation:none}#toast,#note{transition:none}}
+@media (prefers-reduced-motion:reduce){#chase,#play[aria-busy=true]{animation:none}#view{transition:none}#toast,#note{transition:none}}
 @media (pointer:coarse){#gfx{font-size:16px}}   /* under 16 px an iPhone zooms in when you tap the box, and stays zoomed */
 </style>
 </head>
@@ -201,7 +223,7 @@ body.touch #toast{width:max-content}
       <button type="button" data-diff="2" aria-pressed="false">Nightmare<small>Fast. Listens.</small></button>
     </div>
     <p class="best" id="bestL"></p>
-    <button class="btn primary" id="play" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Enter</button>
+    <button class="btn primary" id="play" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span id="playT">Enter</span></button>
     <div data-pad-list hidden></div>
     <div class="keys keys-desk">
       <span><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></span><span>Walk (mouse to look)</span>
@@ -250,6 +272,7 @@ body.touch #toast{width:max-content}
 <script src="/lib/three/r187/three.min.js"></script>
 <script src="../autores.js"></script>
 <script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
+<script src="make.js"></script> <!-- the slow makings: also what the three workers run -->
 <script src="rooms.js"></script>
 <script src="entity.js"></script>
 <script src="things.js"></script>
@@ -266,7 +289,8 @@ body.touch #toast{width:max-content}
  4. Lighting model: fogged, worked out per pixel in rooms.js. Each ceiling panel lights its own cell and the ones round it,
     through the doorways and past the pillars; light bounces off the walls; the flashlight throws real shadows.
  5. Realism: realistic, but worn out: an office in 1990 that nobody has cleaned since.
- The pictures are made in rooms.js (the rooms and the light), entity.js (the entity) and things.js (what you find and carry).
+ Drawn by rooms.js (the rooms and the light), entity.js (the entity) and things.js (what you find and carry); make.js makes the
+ pictures and the skins, in workers.
  6. Type: Oswald (titles, numbers that matter) and IBM Plex Mono (everything else).
  Everything (textures, the entity, the sounds) is made in code. The Backrooms is a public internet legend; nothing here
  is taken from any particular Backrooms game.
@@ -305,6 +329,7 @@ function saveBest() { try { localStorage.setItem('bre:best', JSON.stringify(BEST
 const canvas = $('view');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
 renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.debug.checkShaderErrors = location.hostname === 'localhost'; // asking after every shader makes the browser wait for each in turn
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(PAL.fog);
 scene.fog = new THREE.Fog(PAL.fog, 3.5, 29);
@@ -320,7 +345,7 @@ function resize() {
   cam.fov = BASE_FOV = cam.aspect < 0.8 ? 84 : 72;
   cam.updateProjectionMatrix();
 }
-addEventListener('resize', resize);
+addEventListener('resize', () => { resize(); restT = Math.min(restT, 0.5); });
 resize();
 
 // All the light is worked out in rooms.js (the ceiling panels, what bounces off the walls, and the flashlight), so there are
@@ -452,8 +477,8 @@ function pathTo(fx, fz, tx, tz) {
 }
 
 // ---------- the level: what is solid is decided here; rooms.js builds what you see ----------
-const ROOMS = BE.rooms({ renderer, scene, N, C, H, TH: T, DOOR, small: TOUCH });
-let BOX = [], BUCK = [], level = null, panelLevel = null, roomLevel = null;
+const ROOMS = BE.rooms({ renderer, scene, N, C, H, TH: T, DOOR });
+let BOX = [], BUCK = [], level = null, panelLevel = null, roomLevel = null, unsent = [], FAR = [];
 function addSolid(x0, x1, z0, z1) {
   const b = { x0, x1, z0, z1 };
   BOX.push(b);
@@ -482,11 +507,12 @@ function disposeLevel() {
   level.traverse((o) => { if (o.geometry) o.geometry.dispose(); });
   scene.remove(level); level = null;
 }
-function buildLevel() {
+function* buildLevel() { // (this, dressLevel and runSteps stop at each yield, so the first level is made in small steps behind the menu)
   disposeLevel();
   BOX = []; BUCK = []; for (let i = 0; i < N * N; i++) BUCK.push([]);
   ROOMS.begin();
   for (let z = 0; z < N; z++) for (let x = 0; x < N; x++) {
+    if (!x) yield;
     if (x < N - 1 && Ew[idx(x, z)]) wallSeg(false, (x + 1) * C, z * C, (z + 1) * C, Ew[idx(x, z)]);
     if (z < N - 1 && Sw[idx(x, z)]) wallSeg(true, (z + 1) * C, x * C, (x + 1) * C, Sw[idx(x, z)]);
   }
@@ -497,12 +523,15 @@ function buildLevel() {
   for (const [px, pz] of PILL) { ROOMS.wall(px - 0.4, px + 0.4, pz - 0.4, pz + 0.4); addSolid(px - 0.4, px + 0.4, pz - 0.4, pz + 0.4); }
 }
 // the rest of the level, once it is known where things lie: ceiling, light fittings, sockets, vents (looks only)
-function dressLevel(seed) {
-  level = ROOMS.finish({ seed, wt: wallType, pan: PAN, br: BR, pill: PILL, exit: EXIT.cell, keep: [...tapes, ...waters].map((g) => [g.position.x, g.position.z]) });
+function* dressLevel(seed) {
+  level = yield* ROOMS.finishing({ seed, wt: wallType, pan: PAN, br: BR, pill: PILL, exit: EXIT.cell, keep: [...tapes, ...waters].map((g) => [g.position.x, g.position.z]) });
   panelLevel = new Float32Array(N * N); roomLevel = new Float32Array(N * N);
   for (let i = 0; i < N * N; i++) { panelLevel[i] = PAN[i] === 1 ? 0 : 1; roomLevel[i] = PAN[i] === 1 ? 0 : PAN[i] === 2 ? 0.8 : 1; ROOMS.set(i, roomLevel[i], panelLevel[i]); }
   ROOMS.flush();
-  scene.add(level);
+  scene.add(level); unsent = level.children.slice();
+  // everything small, with the ball round it: past the end of the fog it is exactly the colour of the fog, so draw() leaves it out
+  FAR = []; props.updateMatrixWorld(true); const c = new THREE.Vector3(), add = (m) => { if (!m.material || !m.material.isShaderMaterial) return; const b = m.geometry.boundingSphere || (m.geometry.computeBoundingSphere(), m.geometry.boundingSphere); c.copy(b.center).applyMatrix4(m.matrixWorld); if (b.radius < 20) FAR.push({ m, x: c.x, y: c.y, z: c.z, r: b.radius }); };
+  level.children.forEach(add); props.traverse(add);
 }
 // face: how bright the panel looks (it may flicker hard); room: the light it gives. The room follows slowly and never
 // all the way, so a flickering panel makes its room breathe, not flash
@@ -550,13 +579,14 @@ function lightExit(open) {
   signMat.color.setHex(open ? PAL.exit : PAL.exitDim); EXITDOOR.open(open);
   exitGlow.material.opacity = open ? 0.6 : 0.12; exitWash.material.opacity = open ? 0.55 : 0.10; exitLight.material.opacity = open ? 0.3 : 0;
 }
+props.traverse((o) => { o.updateMatrix(); o.matrixAutoUpdate = false; });
 
 // The entity: far too tall for the rooms (about 2.8 m stooped under a 3 m ceiling). entity.js grows it; here are its bones
 // (legs at the hip, `upper` leaning from the hip over you, arms, a long neck, a head at a wrong angle, a jaw that hangs)
 // and its eyes, which stay outside the light so you can see them in the dark. It faces -z like the camera.
-const HIP = 1.38, LEAN = -0.3, MOUTH = -0.075;          // MOUTH: the mouth line, in the head's space
-const HEAD_POS = new THREE.Vector3(0, 0.5, -0.02), HEAD_ROT = new THREE.Euler(0.85, 0, 0.32);
-const ENT = BE.entity({ HIP, LEAN, MOUTH, headAt: HEAD_POS, coarse: TOUCH || SET.gfx === 'low' });
+const { HIP, MOUTH } = BRMAKE, LEAN = -0.3;             // MOUTH: the mouth line, in the head's space
+const HEAD_POS = new THREE.Vector3(...BRMAKE.HEAD), HEAD_ROT = new THREE.Euler(0.85, 0, 0.32);
+const ENT = BE.entity();
 const ent = ENT.root; scene.add(ent);
 const { legL, legR, kneeL, kneeR, footL, footR, upper, armL, armR, elbowL, elbowR, handL, handR, neck: neckG, head } = ENT.bones, jaw = ENT.jaw;
 upper.rotation.x = LEAN; neckG.rotation.x = -0.55; head.rotation.copy(HEAD_ROT);
@@ -607,16 +637,20 @@ glimpsePose();
 // eyes and a faint grin
 for (const e of [eyeL, eyeR]) { const m = new THREE.Mesh(eyeGeo, new THREE.MeshBasicMaterial({ color: PAL.eye, fog: false })); e.matrixWorld.decompose(m.position, m.quaternion, m.scale); appG.add(m); }
 resetEntPose();
-// Its skin takes a moment to work out, so that is done a few milliseconds a frame while the menu is up, and whatever is
-// left when a run starts is finished then. The glimpse is copied from it once it is whole.
+// Its skins, and your hand's, take a moment to work out (make.js, in a worker), so they are put on as they come, one a frame, and the
+// glimpse is copied from it once it is whole. A run may start before that: it is far off then, the hand comes up when it is
+// there, and if the entity could already be seen the rest is finished on the spot (growEnt).
 let entWhole = false;
-const HELD = BE.held(); HELD.group.visible = false; cam.add(HELD.group);
-function growEnt(ms) {
-  if (entWhole || !ENT.grow(ms) || !HELD.grow(ms)) return; entWhole = true;
-  const p = ent.position.clone(), r = ent.rotation.y; ent.position.set(0, 0, 0); ent.rotation.y = 0; glimpsePose();
-  appG.add(new THREE.Mesh(ENT.ghost(), new THREE.MeshBasicMaterial({ vertexColors: true, fog: false }))); resetEntPose(); ent.position.copy(p); ent.rotation.y = r;
-  renderer.compile(scene, cam);
+const HELD = BE.held(), worn = {}; HELD.group.visible = false; cam.add(HELD.group);
+const appSkin = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ vertexColors: true, fog: false })); appG.add(appSkin);
+function wearSkin() {
+  for (const j of ['hand', 'head', 'jaw', 'body']) { const s = !worn[j] && BRMAKE.get(j); if (!s) continue; worn[j] = true; if (j === 'hand') HELD.wear(s); else ENT.wear(j, s); return; }
+  if (!ENT.whole || G.state === 'caught') return; entWhole = HELD.whole; if (!entWhole || appSkin.userData.made) return;
+  const all = [ent, jaw, eyeL, eyeR, ...Object.values(ENT.bones)], was = all.map((b) => [b.position.clone(), b.rotation.clone(), b.scale.clone()]); // (it may be on its way somewhere)
+  resetEntPose(); ent.position.set(0, 0, 0); ent.rotation.y = 0; glimpsePose(); appSkin.geometry.dispose(); appSkin.geometry = ENT.ghost(); appSkin.userData.made = true;
+  all.forEach((b, i) => { b.position.copy(was[i][0]); b.rotation.copy(was[i][1]); b.scale.copy(was[i][2]); });
 }
+function growEnt() { if (G.state === 'caught') return; for (const j of ['hand', 'head', 'jaw', 'body']) BRMAKE.now(j); while (!entWhole) wearSkin(); }
 
 // ---------- audio (all synthesised) ----------
 const AU = { ctx: null };
@@ -759,9 +793,10 @@ function placeNearWall(cx, cz, r) {
   else { x += (r() - 0.5) * 1.2; z += (r() - 0.5) * 1.2; }
   return [x, z];
 }
-function newRun(seed) {
-  generate(seed);
-  buildLevel();
+function newRun(seed) { const g = runSteps(seed); while (!g.next().done); }
+function* runSteps(seed) {
+  generate(seed); yield;
+  yield* buildLevel();
   const r = rnd, dist = bfs(START[0], START[1]).d;
   // the exit: the border cell farthest (on foot) from the start, on its outer wall
   let best = -1, bc = 0;
@@ -804,7 +839,8 @@ function newRun(seed) {
   for (let i = 0; i < N * N; i++) { const s = dist[i] * (0.6 + r() * 0.4); if (dist[i] >= 12 && s > eb) { eb = s; ec = i; } }
   [EN.x, EN.z] = cellCentre(ec); EN.rx = EN.x; EN.rz = EN.z; EN.state = 'wander'; EN.path = []; EN.pi = 0; EN.repath = 0; EN.sees = false; EN.lost = 0; EN.yaw = 0; EN.stare = 0;
   ent.visible = true; entShadow.visible = true;
-  dressLevel(seed);
+  for (const g of [exitG, ...tapes, ...waters]) { g.updateMatrix(); g.matrixWorldNeedsUpdate = true; } // (they never move after this)
+  yield* dressLevel(seed);
   G.t = 0; G.tapes = 0; G.unlocked = false; G.walked = 0; G.listenCd = 0; G.listenT = 0; G.catchT = 0; G.intro = RM ? 0 : 0.8; G.chaseAmt = 0;
   G.diff = DIFFS[SET.diff] || DIFFS[1];
   G.pulse = 0; G.near = 0; G.evT = 22 + r() * 12; G.humCut = 0; G.lunge = false;
@@ -947,6 +983,7 @@ function setBar(el, key, v, low) {
   el.querySelector('u').style.transform = 'scaleX(' + (q / 100) + ')';
   el.classList.toggle('low', low);
 }
+function shade(id, v) { v = v.toFixed(2); if (hudLast[id] !== v) { hudLast[id] = v; $(id).style.opacity = v; } }
 function hudObjective() {
   const t = $('objT'), s = $('objS');
   if (G.unlocked) { t.textContent = 'Find the exit'; t.className = 'done'; s.textContent = 'All five tapes. Look for the green EXIT sign on an outer wall.'; }
@@ -975,12 +1012,13 @@ document.querySelectorAll('[data-diff]').forEach((b) => b.addEventListener('clic
 }));
 document.querySelectorAll('[data-diff]').forEach((o) => o.setAttribute('aria-pressed', String(+o.dataset.diff === SET.diff)));
 $('sens').value = SET.sens; $('sens').addEventListener('input', (e) => { SET.sens = +e.target.value; saveSet(); });
-$('gfx').value = SET.gfx; $('gfx').addEventListener('change', (e) => { SET.gfx = e.target.value; saveSet(); resize(); BE.setTier(SET.gfx !== 'low', SET.gfx !== 'low' && !TOUCH); });
+$('gfx').value = SET.gfx; $('gfx').addEventListener('change', (e) => { SET.gfx = e.target.value; saveSet(); resize(); restT = Math.min(restT, 0.5); BE.setTier(SET.gfx !== 'low', SET.gfx !== 'low' && !TOUCH); });
 $('gentle').checked = !!SET.gentle; $('gentle').addEventListener('change', (e) => { SET.gentle = e.target.checked; saveSet(); });
 refreshBest();
 let menuSeeded = false;
 function startGame(fresh) {
-  auInit(); growEnt();
+  auInit();
+  if (!ready) { wanted = true; $('play').setAttribute('aria-busy', 'true'); $('playT').textContent = 'Loading…'; if (!TOUCH) lockPointer(); return; } // the run starts by itself once there is a level (getReady); the mouse can only be taken in the press itself
   if (fresh || !menuSeeded) newRun((Math.random() * 2147483647) | 0);
   menuSeeded = false;
   newRunReset();
@@ -1009,7 +1047,7 @@ function resumeGame() {
   if (G.state !== 'pause') return;
   auInit(); G.state = 'play'; show(null); if (!TOUCH) lockPointer();
 }
-document.addEventListener('visibilitychange', () => { if (document.hidden) pauseGame(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) pauseGame(); if (AU.ctx) (document.hidden ? AU.ctx.suspend() : AU.ctx.resume()).catch(() => {}); }); // (and no hum while you are away)
 
 function endGame(won) {
   G.state = won ? 'won' : 'over';
@@ -1101,7 +1139,7 @@ function entUpdate(dt) {
     if (EN.state === 'investigate') { EN.state = 'search'; EN.searchT = 5; }
     EN.searchT -= dt;
     if (EN.searchT <= 0) EN.state = 'wander';
-    else if (Math.random() < 0.02) { EN.tx = EN.x + (Math.random() - 0.5) * 8; EN.tz = EN.z + (Math.random() - 0.5) * 8; EN.repath = 0; }
+    else if (Math.random() < 1 - Math.pow(0.98, dt * 60)) { EN.tx = EN.x + (Math.random() - 0.5) * 8; EN.tz = EN.z + (Math.random() - 0.5) * 8; EN.repath = 0; }
   }
   if (EN.repath <= 0) {
     EN.repath = EN.state === 'chase' || EN.state === 'hunt' ? 0.35 : 1.2;
@@ -1192,10 +1230,11 @@ let grainO = -1;
 function grainUpdate(o) {
   o = Math.round(Math.min(RM ? 0.05 : 0.3, o) * 100) / 100;
   if (o !== grainO) { grainO = o; grainEl.style.opacity = o; }
-  if (!RM && o > 0) grainEl.style.backgroundPosition = (Math.random() * 96 | 0) + 'px ' + (Math.random() * 96 | 0) + 'px';
+  if (!RM && o > 0) grainEl.style.transform = 'translate(' + (Math.random() * 96 | 0) + 'px,' + (Math.random() * 96 | 0) + 'px)';
 }
 const _hv = new THREE.Vector3(), _hf = new THREE.Vector3();
 function caught() {
+  growEnt();
   G.state = 'caught'; G.catchT = 0;
   $('chase').hidden = true; $('touch').hidden = true;
   if (AP.on) apHide(false);
@@ -1229,13 +1268,13 @@ function caughtUpdate(dt) {
     const lookPitch = Math.atan2(head.position.y - P.eye, Math.max(0.2, Math.hypot(head.position.x - P.x, head.position.z - P.z)));
     P.pitch += (lookPitch - P.pitch) * Math.min(1, dt * 14);
     fl.style.opacity = G.catchT < 0.95 ? 0 : 1;
-    $('red').style.opacity = Math.max(0, 0.9 - G.catchT * 0.6).toFixed(2);
+    shade('red', Math.max(0, 0.9 - G.catchT * 0.6));
   } else {
     jaw.rotation.x = -(JAW_SHUT + Math.min(1, G.catchT / 1.2) * 0.3);   // its mouth falls slowly open
     const lookPitch = Math.atan2(2.55 - P.eye, 0.75);
     P.pitch += (lookPitch - P.pitch) * Math.min(1, dt * 9);
     fl.style.opacity = Math.min(1, G.catchT / 0.8);
-    $('red').style.opacity = 0;
+    shade('red', 0);
   }
   grainUpdate(G.lunge ? 0.08 + G.catchT * 0.2 : 0.05);
   applyCamera(dt);
@@ -1260,7 +1299,7 @@ function findCorridor(minK, inView) {
   return best;
 }
 function apTry(dE) {
-  if (EN.state === 'chase' || EN.state === 'hunt' || dE < 18) return false;
+  if (!entWhole || EN.state === 'chase' || EN.state === 'hunt' || dE < 18) return false;
   const cor = findCorridor(3, true);
   if (!cor) return false;
   for (const k of [4, 3, 5]) { // 14 to 22 m away: far enough to doubt, close enough to see
@@ -1427,9 +1466,9 @@ function update(dt) {
   setBar(hudEls.bat, 'bat', P.bat / 100, P.bat < 15);
   // the edges close in with low sanity and as it nears, and throb with the heartbeat (steady with reduced motion)
   const v = Math.min(1, 0.45 + (1 - P.san / 100) * 0.4 + G.near * 0.2 + (RM ? 0 : G.pulse * 0.22));
-  $('vig').style.opacity = v.toFixed(2);
+  shade('vig', v);
   grainUpdate(0.02 + G.near * G.near * 0.16 + (1 - P.san / 100) * 0.06);
-  $('red').style.opacity = (G.chaseAmt * (RM ? 0.4 : 0.55 + Math.sin(G.t * 7) * 0.2)).toFixed(2);
+  shade('red', G.chaseAmt * (RM ? 0.4 : 0.55 + Math.sin(G.t * 7) * 0.2));
   applyCamera(dt);
 }
 function applyCamera(dt) {
@@ -1449,13 +1488,13 @@ function applyCamera(dt) {
 // Looks from the shop (locker.js, fetched only for someone who may wear them): another flashlight, sleeve, watch or keychain in
 // the hand and a camera filter over the picture. Nothing here reads what is worn; lift: the hand is held a little higher to
 // show a sleeve or a watch; still: the Locker is open and draws its own picture; tick(dt): before each frame.
-const LK = window.BackroomsLooks = { renderer, scene, cam, ROOMS, HELD, N, C, H, TH: T, DOOR, grow: () => growEnt(), calm: RM, touch: TOUCH, lift: 0, still: false, tick: null };
+const LK = window.BackroomsLooks = { renderer, scene, cam, ROOMS, HELD, N, C, H, TH: T, DOOR, grow: () => finishNow(), calm: RM, touch: TOUCH, lift: 0, still: false, tick: null };
 // the flashlight in your hand: it lags behind as you turn, rides your steps, sinks when it is off and drops when you are caught
 const HOLD = { yaw: 0, pitch: 0, x: 0, y: 0, down: 1 };
 function holdTorch(dt) {
   const g = HELD.group, on = P.light && P.bat > 0, wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a)), e = Math.min(1, dt * 9);
   g.visible = G.state === 'play' || G.state === 'pause' || G.state === 'caught'; if (!g.visible) { HOLD.down = 1; return; }
-  HOLD.down += ((G.state === 'caught' || G.intro > 0 ? 1 : on ? 0 : 0.2) - HOLD.down) * Math.min(1, dt * (G.state === 'caught' ? 5 : 7));
+  HOLD.down += ((G.state === 'caught' || G.intro > 0 || !HELD.whole ? 1 : on ? 0 : 0.2) - HOLD.down) * Math.min(1, dt * (G.state === 'caught' ? 5 : 7));
   if (!RM && dt > 0) { HOLD.x += (Math.max(-1, Math.min(1, wrap(P.yaw - HOLD.yaw) / dt * 0.25)) - HOLD.x) * e; HOLD.y += (Math.max(-1, Math.min(1, (P.pitch - HOLD.pitch) / dt * 0.25)) - HOLD.y) * e; }
   HOLD.yaw = P.yaw; HOLD.pitch = P.pitch;
   const s = RM ? 0 : Math.min(1, P.speed / 3), half = 0.44 * Math.tan(cam.fov * Math.PI / 360), side = half * cam.aspect, x = Math.min(0.2, side * 0.62);
@@ -1467,12 +1506,11 @@ function holdTorch(dt) {
 // lights: panels flicker, worse near it
 function updateLights(dt) {
   const t = performance.now() / 1000;
-  const dE = ent.visible ? Math.hypot(EN.x - cam.position.x, EN.z - cam.position.z) : 99;
+  const seen = ent.visible, dE = seen ? Math.hypot(EN.x - cam.position.x, EN.z - cam.position.z) : 99;
   let changed = false;
   for (let i = 0; i < N * N; i++) {
     if (PAN[i] === 1) continue;
-    const cx = ((i % N) + 0.5) * C, cz = (((i / N) | 0) + 0.5) * C;
-    const de = ent.visible ? Math.hypot(EN.x - cx, EN.z - cz) : 99;
+    const ex = EN.x - ((i % N) + 0.5) * C, ez = EN.z - (((i / N) | 0) + 0.5) * C, de = seen ? Math.sqrt(ex * ex + ez * ez) : 99;
     let lv = 1, room = 1;
     // forced off by an event, then stuttering back on; dead right around it (it drinks the light); flickering harder
     // the closer it is; steady and dim instead of flickering with reduced motion
@@ -1523,39 +1561,97 @@ const MOTES = RM ? null : BE.motes(TOUCH ? 140 : 260); if (MOTES) scene.add(MOTE
 const TORCH = BE.torch(renderer, scene), _tp = new THREE.Vector3(), _td = new THREE.Vector3();
 BE.U.uFog.value.set((PAL.fog >> 16) / 255, (PAL.fog >> 8 & 255) / 255, (PAL.fog & 255) / 255);
 BE.setTier(SET.gfx !== 'low', SET.gfx !== 'low' && !TOUCH);
+const FLESH = []; ent.traverse((m) => { if (m.material === ENT.skin) FLESH.push(m); });
 function draw() {
   cam.updateMatrixWorld(); BE.U.uEye.value.copy(cam.position); BE.U.uT.value = performance.now() / 1000 % 1000;
   _tp.set(0.17, -0.17, -0.05).applyMatrix4(cam.matrixWorld); _td.set(0, -0.15, -4).applyMatrix4(cam.matrixWorld).sub(_tp).normalize();
   TORCH.aim(_tp, _td); TORCH.power(torch.intensity * 2.2);
   TORCH.shade();
   if (MOTES) { MOTES.visible = SET.gfx !== 'low'; MOTES.userData.px.value = renderer.domElement.height; }
+  const c = cam.position, e = cam.matrixWorld.elements, deep = (x, y, z) => (c.x - x) * e[8] + (c.y - y) * e[9] + (c.z - z) * e[10];
+  for (const f of FAR) f.m.visible = deep(f.x, f.y, f.z) - f.r < 29.2;
+  const d = deep(EN.rx, 1.4, EN.rz), near = G.state === 'caught' || d > -3 && d < 31.5; for (const m of FLESH) m.visible = near; // (behind you, or so deep in the fog that only its eyes show)
+  // a level's shapes go to the graphics card the first time they are drawn: two a frame, or turning round would send half the maze at once
+  const sent = unsent.splice(0, 2); for (const m of sent) { m.frustumCulled = false; m.visible = true; }
   renderer.render(scene, cam);
+  for (const m of sent) m.frustumCulled = true;
 }
-let last = performance.now();
+
+// ---------- getting ready ----------
+// The menu works at once. Behind it, a few milliseconds a frame, the first level is made (it is played as it is when you press Enter),
+// the shaders are built (by the graphics card's own threads), the pictures are put on as the workers finish them, and
+// everything is sent to the graphics card. Enter pressed before that is done waits for it, with longer steps.
+let ready = false, wanted = false, rush = false, hooks = null;
+const WAIT = 1; // yielded when there is nothing to do but wait: for a worker, or for the graphics card
+function* gettingReady() {
+  // every shader, asked for at once (the graphics card builds them side by side); `some` stands in for a level that isn't there yet
+  const some = ROOMS.samples(); scene.add(some); for (const o of scene.children) { renderer.compile(o, cam, scene); yield; }
+  for (const make of BE.later.splice(0)) { make(); yield; } // (things.js: the labels, the tapes, the water, the way out)
+  const w = warming(); let warm = false, at = 0;
+  for (const _ of runSteps((Math.random() * 2147483647) | 0)) { yield; if (!warm && performance.now() - at > 14) { warm = w.next().done; at = performance.now(); } }
+  menuSeeded = true; ent.visible = false; entShadow.visible = false; show('menu');
+  for (const t of [texExit, texGlowTape, texGlowExit, texGlowWater, texShadow, texEye, BE.tPic]) { renderer.initTexture(t); yield; }
+  for (const left = ['carpet', 'pile', 'paper', 'board', 'noise']; left.length;) {
+    if (!warm) warm = w.next().done;
+    const i = left.findIndex((j) => rush ? BRMAKE.now(j) : BRMAKE.get(j)); if (i < 0) { yield WAIT; continue; }
+    const j = left.splice(i, 1)[0]; for (const t of ROOMS.picture(j, BRMAKE.get(j))) { yield; renderer.initTexture(t); }
+  }
+  yield* w; scene.remove(some);
+  if (BE.shadows) { TORCH.aim(cam.position, _td.set(0, 0, -1)); TORCH.power(1); TORCH.shade(); yield; } // the flashlight's shadows have shaders of their own
+  attract(0); updateLights(0); draw();
+  // shown only once the graphics card has caught up: asking for the picture before that would freeze the page until it had
+  const gl = renderer.getContext(), f = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0), t0 = performance.now(); gl.flush();
+  while (!rush && gl.getSyncParameter(f, gl.SYNC_STATUS) !== gl.SIGNALED && performance.now() - t0 < 6000) yield WAIT;
+  gl.deleteSync(f);
+}
+// the first time a graphics card draws with a shader it still has work to do: so once with each, two dots large, one a frame
+function* warming() {
+  const kinds = new Map(); scene.traverse((o) => { if (o.material) kinds.set(o.material.uuid + !!o.isSkinnedMesh, o); });
+  for (const o of kinds.values()) {
+    const p = renderer.properties.get(o.material).currentProgram; while (!rush && p && !p.isReady()) yield WAIT;
+    const was = [o.layers.mask, o.frustumCulled, cam.layers.mask], up = []; for (let q = o; q; q = q.parent) if (!q.visible) { q.visible = true; up.push(q); }
+    o.layers.set(9); cam.layers.set(9); o.frustumCulled = false; renderer.setScissor(0, 0, 2, 2); renderer.setScissorTest(true); renderer.render(scene, cam); renderer.setScissorTest(false);
+    o.layers.mask = was[0]; o.frustumCulled = was[1]; cam.layers.mask = was[2]; for (const q of up) q.visible = false; yield WAIT;
+  }
+}
+const making = gettingReady();
+function getReady(ms) {
+  const end = performance.now() + ms; BRMAKE.help(ms);
+  do { const r = making.next(); if (r.done) { ready = true; break; } if (r.value === WAIT && !rush) return; } while (performance.now() < end);
+  if (!ready) return;
+  document.body.classList.add('ready'); holdRes(false); if (hooks) window.__bre = hooks; $('play').removeAttribute('aria-busy'); $('playT').textContent = 'Enter';
+  if (wanted) startGame(false);
+}
+function finishNow() { rush = true; wanted = false; while (!ready) getReady(1000); growEnt(); } // the Locker wants it all, now
+const holdRes = (on) => { if (window.AutoRes) AutoRes.hold(on); }; holdRes(true); // (autores.js must not judge a page that isn't drawing)
+
+let last = performance.now(), restT = 0, slowT = 0;
 function frame(now) {
   requestAnimationFrame(frame); PAD.poll();
-  const dt = Math.min(0.05, Math.max(0, (now - last) / 1000)); last = now;
-  if (document.hidden || LK.still) return;
+  const dt = Math.min(0.15, Math.max(0, (now - last) / 1000)); last = now;
+  if (document.hidden || LK.still) { restT = Math.min(restT, 0.5); return; } // (draw again afterwards)
+  if (!ready) { getReady(wanted ? 40 : 10); return; }
+  // paused, or on the results card: the picture behind it stands still, so after a moment nothing is drawn (a resize draws again)
+  if (G.state === 'pause' || G.state === 'over' || G.state === 'won') { if (!restT) holdRes(true); restT += dt || 0.001; if (restT > 0.6) return; } else if (restT) { restT = 0; holdRes(false); }
+  if (!entWhole) {
+    BRMAKE.help(6); wearSkin(); const d = Math.hypot(EN.x - P.x, EN.z - P.z); if (G.state === 'play' && (d < 10 || (d < 31 && los(EN.x, EN.z, P.x, P.z)))) growEnt();
+  }
   if (toastTimer > 0) { toastTimer -= dt; if (toastTimer <= 0) $('toast').classList.remove('on'); }
   if (noteTimer > 0) { noteTimer -= dt; if (noteTimer <= 0) $('note').classList.remove('on'); }
-  if (G.state === 'play') update(dt);
-  else if (G.state === 'caught') caughtUpdate(dt);
-  else if (G.state === 'menu') { attract(dt); growEnt(5); }
+  // a slow screen gets its time in steps of at most 0.05 s, so nothing runs slower there than anywhere else
+  for (let n = Math.max(1, Math.ceil(dt / 0.05 - 1e-6)), i = 0, now = G.state; i < n && G.state === now; i++) { if (now === 'play') update(dt / n); else if (now === 'caught') caughtUpdate(dt / n); else if (now === 'menu') attract(dt / n); }
   if (G.state !== 'play' && G.state !== 'caught') grainUpdate(0);
   updateLights(dt);
   updateAudio(dt);
   holdTorch(dt); if (LK.tick) LK.tick(dt);
   BE.PULSE.value = RM ? 1 : 1 + Math.sin(now / 1000 * 3) * 0.3;
   draw();
+  if ((slowT -= dt) <= 0) { slowT = 1; document.body.classList.toggle('slow', !!window.AutoRes && AutoRes.scale <= 0.7); } // blurring what is behind the plates costs a weak graphics chip a lot
 }
-// first level for the title screen (played as it is when you press Enter)
-newRun((Math.random() * 2147483647) | 0);
-menuSeeded = true;
-ent.visible = false; entShadow.visible = false;
 show('menu');
 requestAnimationFrame(frame);
-// hooks for automated checks only
-if (navigator.webdriver) window.__bre = { renderer, scene, BE, info: () => renderer.info.render, G, P, EN, tapes, waters, get EXIT() { return EXIT; }, ENT, ROOMS, HELD, holdTorch, lightExit, growEnt, newRun, startGame, los, pathTo, BOX: () => BOX, PAN: () => PAN, Ew: () => Ew, Sw: () => Sw, N, C, caught, endGame, setState: (s) => { G.state = s; }, show, AP, apTry, blackout, randomEvent, resetEntPose, ent, appG, cam, head, jaw, setTorch, SFX, AU, step: update, draw, toMenu, K };
+// hooks for automated checks only: there once the first level is (getReady)
+if (navigator.webdriver) hooks = { renderer, scene, BE, info: () => renderer.info.render, G, P, EN, tapes, waters, get EXIT() { return EXIT; }, ENT, ROOMS, HELD, holdTorch, lightExit, growEnt, LEVEL: () => level, newRun, startGame, los, pathTo, BOX: () => BOX, PAN: () => PAN, Ew: () => Ew, Sw: () => Sw, N, C, caught, endGame, setState: (s) => { G.state = s; }, show, AP, apTry, blackout, randomEvent, resetEntPose, ent, appG, cam, head, jaw, setTorch, SFX, AU, step: update, draw, toMenu, K };
 })();
 </script>
 <script src="/analytics/tracker.js" data-site="backrooms-escape" defer></script>

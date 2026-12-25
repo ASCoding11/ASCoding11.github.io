@@ -68,13 +68,13 @@ Object.keys(K.F.NATIONS).map(c=>K.F.NATIONS[c][0]).concat(['Greece','Peru','Para
 L.forEach(l=>l.e.forEach(e=>{const t=l.type;if(seen[t][e[1]]){const it=ITEMS[t].find(x=>x.label===e[1]);if(it)e.terms.forEach(x=>{if(it.terms.indexOf(x)<0)it.terms.push(x)});return}seen[t][e[1]]=1;ITEMS[t].push({key:t+':'+e[1],label:e[1],terms:e.terms.slice()})}));
 K.setup({slug:SLUG,name:'Top Bins',kicker:'Name the whole list',distKeys:['0','1','2','3','4','5','6','7','8','9','10'],distLabel:'Entries found',
   how:'<ul><li>Each day there\'s one football list, like the <b>Premier League\'s all-time top scorers</b> or <b>every country that has won the Euros</b>.</li><li>Press <b>Start</b> and name as many entries as you can in <b>'+(SECS/60)+' minutes</b>. Order doesn\'t matter; each right answer drops into its slot.</li><li>Accents and spelling of well-known nicknames don\'t matter ("Mbappe" works). Wrong answers cost nothing.</li><li>Find at least <b>half</b> the list to count as a win and keep your streak.</li><li>Lists only use records that are settled, as of 2025. <b>Unlimited</b> replays random lists without touching your stats.</li></ul>',
-  shareText:()=>shareText()});
+  shareText:()=>shareText(),newDay:()=>{if(mode==='daily')setMode('daily')}});
 let mode='daily',S=null,tick=0,picker=null,lastFound=-1;
-const dayKeyS=()=>SLUG+':day:'+K.today();
+const dayKeyS=()=>SLUG+':day:'+K.day();
 const newState=i=>({i,f:[],t0:0,done:false,el:0});
 function load(){
   clearInterval(tick);
-  if(mode==='daily'){const i=K.dailyIndex(L.length,SLUG),sv=K.store.get(dayKeyS(),null);S=sv&&sv.i===i?sv:newState(i)}
+  if(mode==='daily'){K.openDay();const i=K.dailyIndex(L.length,SLUG),sv=K.store.get(dayKeyS(),null);S=sv&&sv.i===i?sv:newState(i)}
   else S=newState(Math.floor(Math.random()*L.length));
   const l=L[S.i];
   picker=K.picker($('pick'),{items:ITEMS[l.type],placeholder:l.type==='club'?'Name a club…':l.type==='nation'?'Name a country…':'Name a player…',button:'Go',onPick:it=>{guess(it);return true}});

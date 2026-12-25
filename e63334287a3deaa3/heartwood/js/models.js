@@ -129,7 +129,7 @@
   var PICTS = {};
   function pictTex(e) {
     if (PICTS[e]) return PICTS[e];
-    var cv = document.createElement('canvas'); cv.width = cv.height = 128; var x = cv.getContext('2d'); x.font = '92px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(e, 64, 70);
+    var cv = document.createElement('canvas'); cv.width = cv.height = 128; var x = cv.getContext('2d'); if (!(window.TycoonIcons && TycoonIcons.draw(x, e, 64, 64, 104))) { x.font = '92px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(e, 64, 70); }   // (one the set does not have)
     var t = PICTS[e] = new THREE.CanvasTexture(cv); t.anisotropy = 4; if ('colorSpace' in t) t.colorSpace = THREE.SRGBColorSpace; else t.encoding = THREE.sRGBEncoding; return t;
   }
   // pict: a little picture of what it is (an emoji), painted in the middle

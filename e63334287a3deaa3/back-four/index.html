@@ -59,12 +59,12 @@ const PZ=window.FB_BACKFOUR||[];
 const EM=['🟨','🟩','🟦','🟪'];
 K.setup({slug:SLUG,name:'Back Four',kicker:'Find the four links',distKeys:['0','1','2','3','X'],distLabel:'Mistakes',distName:k=>k==='X'?'✗':k,
   how:'<ul><li>Sixteen players hide <b>four groups of four</b>. Each group shares a football link: the same country, a club they all played for, a league they played in, a World Cup they won, the year they were born and so on.</li><li>Select four names and press <b>Submit</b>. If you\'re one name away you\'ll be told.</li><li>You can make <b>'+(MIST-1)+' mistakes</b>; the '+MIST+'th ends the game. Colours go from easiest 🟨 to trickiest 🟪.</li><li>Links come from this game\'s own player list (as of 2025) and each name fits exactly one of the four links in it.</li><li>One puzzle a day for everyone; <b>Unlimited</b> plays random puzzles that don\'t touch your stats.</li></ul>',
-  shareText:()=>shareText()});
+  shareText:()=>shareText(),newDay:()=>{if(mode==='daily')setMode('daily')}});
 let mode='daily',S=null;
-const dayKeyS=()=>SLUG+':day:'+K.today();
+const dayKeyS=()=>SLUG+':day:'+K.day();
 function newState(i,seed){const names=[];PZ[i].forEach(g=>g[1].forEach(n=>names.push(n)));return{i,order:K.shuffle(names,K.rng(seed)),sel:[],solved:[],hist:[],mist:0,done:false,win:false}}
 function load(){
-  if(mode==='daily'){const i=K.dailyIndex(PZ.length,SLUG),sv=K.store.get(dayKeyS(),null);S=sv&&sv.i===i?sv:newState(i,K.hash(K.today()))}
+  if(mode==='daily'){K.openDay();const i=K.dailyIndex(PZ.length,SLUG),sv=K.store.get(dayKeyS(),null);S=sv&&sv.i===i?sv:newState(i,K.hash(K.today()))}
   else{const sv=K.store.get(SLUG+':unlcur',null);S=sv&&!sv.done&&PZ[sv.i]?sv:newState(Math.floor(Math.random()*PZ.length),Math.floor(Math.random()*1e9))}
   render();
 }

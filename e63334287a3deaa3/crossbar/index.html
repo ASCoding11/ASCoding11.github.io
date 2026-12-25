@@ -61,12 +61,12 @@ const K=window.FBK,C=window.FBCAT,$=K.$,esc=K.esc,SLUG='crossbar',LIVES=3,PASS=6
 const G=window.FB_GRIDS||[];
 K.setup({slug:SLUG,name:'Crossbar',kicker:'Fill the grid',distKeys:['0','1','2','3','4','5','6','7','8','9'],distLabel:'Cells filled',
   how:'<ul><li>Each square sits where a <b>row</b> and a <b>column</b> cross. Tap a square and name a player who fits <b>both</b>, for example played for Chelsea <i>and</i> is from France.</li><li>A player can only be used once per grid. You have <b>'+LIVES+' lives</b>: a wrong name costs one, and the square stays open to try again.</li><li>"Played for" counts any first-team spell, loans included. "Played in Spain" means any club in that country\'s league. World Cup and Ballon d\'Or squares count winners up to 2022 and 2025.</li><li>Fill <b>'+PASS+' or more</b> to count as a win and keep your streak. Afterwards, tap any square to see every player in our list who fits; each filled square says how many could have gone there.</li><li>Answers are judged against <b>this game\'s own list</b> of famous players only, so a real player who isn\'t in it won\'t count.</li></ul>',
-  shareText:()=>shareText()});
+  shareText:()=>shareText(),newDay:()=>{if(mode==='daily')setMode('daily')}});
 let mode='daily',S=null,sel=-1;
-const dayKeyS=()=>SLUG+':day:'+K.today();
+const dayKeyS=()=>SLUG+':day:'+K.day();
 const newState=i=>({i,c:[null,null,null,null,null,null,null,null,null],lives:LIVES,done:false});
 function load(){
-  if(mode==='daily'){const i=K.dailyIndex(G.length,SLUG),sv=K.store.get(dayKeyS(),null);S=sv&&sv.i===i?sv:newState(i)}
+  if(mode==='daily'){K.openDay();const i=K.dailyIndex(G.length,SLUG),sv=K.store.get(dayKeyS(),null);S=sv&&sv.i===i?sv:newState(i)}
   else{const sv=K.store.get(SLUG+':unlcur',null);S=sv&&!sv.done&&G[sv.i]?sv:newState(Math.floor(Math.random()*G.length))}
   sel=S.done?-1:S.c.indexOf(null);render();
 }

@@ -7,6 +7,20 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Gridpop: see your rank right after a game": "Gridpop: mira tu puesto justo al terminar",
+    "Gridpop": "Gridpop",
+    "The end card has a Leaderboard button, and on a computer there is a trophy in the top bar.": "La tarjeta final tiene un botón de Tabla de posiciones, y en la computadora hay un trofeo en la barra de arriba.",
+    "The Ranked switch is in the pause card, so nothing covers the key tips or your pieces, and the tips are bigger.": "El interruptor Con ranking está en la tarjeta de pausa, así que nada tapa la ayuda de teclas ni tus piezas, y la ayuda es más grande.",
+    "Hotspot: nothing covers your keys any more": "Hotspot: ya nada tapa tus teclas",
+    "Hotspot": "Hotspot",
+    "The Leaderboard and Ranked buttons no longer sit on the letter keys, the guess box or the far-to-near colour key.": "Los botones de la Tabla de posiciones y de Con ranking ya no quedan encima de las letras, del cuadro para adivinar ni de la escala de colores de lejos a cerca.",
+    "The Leaderboard is now the trophy at the top, and the Ranked switch is in Statistics.": "La Tabla de posiciones ahora es el trofeo de arriba, y el interruptor Con ranking está en Estadísticas.",
+    "Backrooms Escape: into the maze much faster": "Backrooms Escape: entra al laberinto mucho más rápido",
+    "Backrooms Escape": "Backrooms Escape",
+    "The menu opens in a few seconds on a slow phone, and its buttons work straight away.": "El menú se abre en pocos segundos en un teléfono lento y sus botones funcionan al instante.",
+    "Press Enter early and the run starts by itself as soon as your maze is ready, without the long freeze.": "Si tocas Enter antes de tiempo, la partida empieza sola en cuanto tu laberinto está listo, sin quedarse congelada.",
+    "The entity and everything else move at the same speed on slow phones as on fast computers.": "La entidad y todo lo demás se mueven a la misma velocidad en teléfonos lentos que en computadoras rápidas.",
+    "Pausing rests your phone instead of drawing the rooms behind the menu.": "Al pausar, tu teléfono descansa en vez de seguir dibujando las salas detrás del menú.",
     "Melon Merge: your best score never goes down": "Melon Merge: tu mejor puntuación nunca baja",
     "Melon Merge": "Melon Merge",
     "Press Start over in a great run and its score still counts as your best.": "Si empiezas de nuevo en plena gran partida, su puntuación sigue contando como la mejor.",

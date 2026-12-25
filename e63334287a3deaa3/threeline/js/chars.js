@@ -76,22 +76,24 @@
       var m = o.material; if (done.indexOf(m) >= 0) return; done.push(m);
       if (low) { m.normalMap = null; if (jobs.indexOf(m.map) < 0) jobs.push(m.map); }
       m.map.anisotropy = low ? 2 : 6; m.map.encoding = T.sRGBEncoding; if (m.normalMap) m.normalScale.set(1, 1);
-      if (hair) shadeHair(m); else shade(m);
+      if (hair) shadeHair(m); else shade(m, /^(marlow|dez|pip)/.test(name));
     });
     TEMPLATES[name] = root; u._name = name;
     return Promise.all(jobs.map(halve));
   }
 
+  var NOSTAR = { value: new T.Color(0, 0, 0) };
   // How a person is shaded. The mesh carries what each part is made of (`_mat`: skin, gloss, eyeball, cloth that takes a
   // tint). Skin gets a little sheen and a warm edge where the light falls off, so a face does not look like painted
   // plastic; cloth a soft sheen in the sky's colour where it turns away from the eye, so a black suit keeps its shape
   // (lapels, sleeves, the line of the back) instead of being one dark cut-out; shoes, belts and visors their shine.
-  function shade(m) {
+  // star: one of the three. They carry a line of the sky's light round their edges, more of it at night, so that whoever is played stands out from the bricks a street away
+  function shade(m, star) {
     m.metalness = 0; m.roughness = 1; if (!m.userData.tint) m.userData.tint = { value: new T.Color(1, 1, 1) };
     m.onBeforeCompile = function (sh) {
-      sh.uniforms.uRim = TL.R.rimU; sh.uniforms.uTint = m.userData.tint;
+      sh.uniforms.uRim = TL.R.rimU; sh.uniforms.uTint = m.userData.tint; sh.uniforms.uStar = star ? TL.R.starU : NOSTAR;
       sh.vertexShader = 'attribute vec4 _mat; varying vec4 vMat;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vMat = _mat;');
-      sh.fragmentShader = 'uniform vec3 uRim; uniform vec3 uTint; varying vec4 vMat;\n' + sh.fragmentShader
+      sh.fragmentShader = 'uniform vec3 uRim; uniform vec3 uTint; uniform vec3 uStar; varying vec4 vMat;\n' + sh.fragmentShader
         .replace('#include <map_fragment>', '#include <map_fragment>\n diffuseColor.rgb *= mix(vec3(1.0), uTint, vMat.w) * (1.0 - 0.13 * vMat.x);')
         .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = mix(mix(0.95, 0.35, vMat.y * (1.0 - vMat.x)), 0.58, vMat.x); roughnessFactor = mix(roughnessFactor, 0.1, vMat.z);')
         .replace('#include <lights_fragment_end>', [
@@ -102,7 +104,8 @@
           '  float skyK = 0.45 + 0.55 * clamp(dot(normal, normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz)) * 0.5 + 0.5, 0.0, 1.0);',
           // (it fades out again at the very edge: at full strength there it drew a one-pixel pale outline round an arm
           // in front of the chest)
-          '  reflectedLight.indirectSpecular += uRim * pow(1.0 - nv, 2.0) * smoothstep(0.0, 0.45, nv) * skyK * cloth * 0.55; }'].join('\n'))
+          '  reflectedLight.indirectSpecular += uRim * pow(1.0 - nv, 2.0) * smoothstep(0.0, 0.45, nv) * skyK * cloth * 0.55;',
+          '  reflectedLight.indirectSpecular += uStar * (pow(1.0 - nv, 1.7) * smoothstep(0.0, 0.3, nv) + 0.05); }'].join('\n'))
         .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularF90 = mix(0.25, 1.0, max(max(vMat.x, vMat.z), vMat.y));');
     };
     m.customProgramCacheKey = function () { return 'tl-person'; };

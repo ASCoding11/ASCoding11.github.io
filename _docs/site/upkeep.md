@@ -30,7 +30,7 @@ was checked is in the descriptions of the merged upkeep pull requests (titles st
 - Small, tested fixes merge automatically, as `CLAUDE.md` says. If a check fails or there is any doubt, leave the pull request open and say why.
 - Never touch somebody else's branch or pull request.
 
-**The team** is the `agent-team` one, up to four: a quality lead whose checkers look (two browsers at a time at most), a build
+**The team** is the `agent-team` one, up to four, and up to three Haiku checkers: a quality lead whose checkers look (two browsers at a time at most), a build
 lead whose specialists fix, a design lead when something is about looks, and a reviewer who didn't write the fix. Start only those with work to do.
 
 **Report:** one short message in plain words: what was checked, what was fixed, what needs Arjun.
