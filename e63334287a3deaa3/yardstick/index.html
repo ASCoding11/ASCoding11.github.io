@@ -130,7 +130,9 @@
   .lab{padding:4px 8px 5px}.lab b{font-size:14px}.lab .sz{font-size:12.5px}.lab .wh{font-size:11px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   #controls,#result{grid-column:2;grid-row:3;align-self:end}
   #wrap.rev .lab.r{display:none}
-  #pips i{width:14px}
+  #pips{gap:3px}#pips i{width:9px}
+  .lab .wh{-webkit-line-clamp:1}
+  .lab small{font-size:9.5px;line-height:1.2}
   #controls{grid-template-columns:auto 1fr auto;grid-template-areas:"m s p" "l l l";gap:6px}
   #minus{grid-area:m}#size{grid-area:s}#plus{grid-area:p}#lockBtn{grid-area:l;width:100%;padding:8px 14px}
   .nudge{width:40px;height:40px}#size{height:40px}
@@ -142,6 +144,8 @@
   #summary .tot{font-size:40px}
   #galBox{height:150px}
 }
+/* the shortest phones: both cards have to fit above the slider, so they keep only the name and the size */
+@media (max-height:330px) and (min-aspect-ratio:6/5){#pips i{width:7px}#pips{gap:2px}.mode .info{gap:5px}.lab{padding:2px 8px 3px;border-radius:10px}.lab .wh{display:none}.lab b{font-size:13px}.lab .sz{font-size:11.5px;line-height:1.15}#lockBtn{padding:6px 14px}.nudge,#size{height:34px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
