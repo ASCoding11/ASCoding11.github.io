@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.230.4', title: 'Battle Royale: everyone runs, takes a hit and falls like a real person', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Running, jogging and walking follow real footsteps: heels kick up, knees drive through, and planted feet stay put.',
+      'Take a shot and you see it: the body jolts the way the bullet was going, and a head shot throws it back further.',
+      'A heavy hit throws you off your feet, forward or back. A light one and your knees give way, and a runner goes down mid-stride.',
+      'Speed, aim, damage and hit areas are exactly the same as before.']},
     {date: '2026-12-24', version: '2.230.3', title: 'Battle Royale: kinder jumps, and guns fire the same on every phone', kind: 'fix',
      tags: ['Battle Royale'], items: [
       'Press Jump a moment early or just after stepping off an edge and you still jump.',

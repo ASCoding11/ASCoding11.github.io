@@ -7,6 +7,12 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Battle Royale: everyone runs, takes a hit and falls like a real person": "Battle Royale: todos corren, reciben golpes y caen como personas de verdad",
+    "Running, jogging and walking follow real footsteps: heels kick up, knees drive through, and planted feet stay put.": "Correr, trotar y caminar siguen pasos reales: los talones suben, las rodillas empujan y el pie apoyado no resbala.",
+    "Take a shot and you see it: the body jolts the way the bullet was going, and a head shot throws it back further.": "Si recibes un disparo, se nota: el cuerpo se sacude hacia donde iba la bala, y un tiro en la cabeza lo echa más atrás.",
+    "A heavy hit throws you off your feet, forward or back. A light one and your knees give way, and a runner goes down mid-stride.": "Un golpe fuerte te tira al suelo, hacia delante o hacia atrás. Con uno flojo te fallan las rodillas, y quien corre cae en plena carrera.",
+    "Speed, aim, damage and hit areas are exactly the same as before.": "La velocidad, la puntería, el daño y las zonas de impacto son exactamente los mismos de antes.",
+    "Battle Royale": "Battle Royale",
     "Battle Royale: kinder jumps, and guns fire the same on every phone": "Battle Royale: saltos más fáciles y armas igual de rápidas en todos los celulares",
     "Battle Royale": "Battle Royale",
     "Press Jump a moment early or just after stepping off an edge and you still jump.": "Pulsa Salto un instante antes, o justo después de salir de un borde, y saltas igual.",
