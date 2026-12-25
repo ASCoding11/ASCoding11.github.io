@@ -51,3 +51,6 @@ name, and it isn't shown when editing.
 
 **Keyboard place.** `render()` rebuilds the lists, so it puts the focus back on the same button (`keepPlace()`), or that
 school's Edit button, or the overview heading. New buttons inside the lists need `data-act` and `data-id` for this.
+
+**Printing** leaves out the controls and prints the list in dark ink on white. With an essay open, only that essay prints, at
+its full length. The dark theme's colours sit inside `@media screen`, so they never reach the paper.
