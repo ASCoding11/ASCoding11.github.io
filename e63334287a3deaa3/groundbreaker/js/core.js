@@ -21,8 +21,9 @@
       cruise: 48, boost: 138, brake: 20, push: 24, boom: 112,   // push: m/s gained a second with W held
       turn: 2.95, turnFast: 0.74, slide: 5.2, slideFast: 2.1, turnCost: 0.42,   // slide: how fast his way follows his nose
       skimY: 6.5, skimV: 44, breakV: 34, cellCost: 6.5,
-      jab: 15, end: 30, hay: 52, hayT: 0.8, ram: 46, chase: 34, clap: 34, clapR: 24, clapCool: 5, slam: 58, slamR: 12, reach: 9,
-      launch: 46, launchHay: 84, launchChase: 74, dodge: 25, dodgeT: 0.36, dodgeCool: 0.55, rise1: 1.35 },   // rise1: seconds of holding on to get up
+      jab: 15, end: 30, hay: 52, hayT: 0.8, ram: 46, chase: 34, clap: 34, clapR: 24, clapCool: 5, slam: 58, slamR: 12, reach: 9, far: 40,   // far: how far off somebody he looks at can be and still be flown at, fist first (m)
+     
+      launch: 46, knockV: 22, launchHay: 84, launchChase: 74, dodge: 25, dodgeT: 0.36, dodgeCool: 0.55, rise1: 1.35 },   // rise1: seconds of holding on to get up
     noise: { walk: 5, run: 12 }
   };
 

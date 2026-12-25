@@ -433,6 +433,19 @@ async function soundRun(DUR) {
     { const n = await ev(() => [MO.settings.fov, (MO.save.missions.nightdrop || {}).best, document.getElementById('b-cont').hidden]); (n[0] === 80 && n[1] === 3 && n[2] ? pass : fail)('a save from before checkpoints were kept still loads, without Continue: ' + JSON.stringify(n)); }
     const moErrs = await ev(() => MO.errors || []); if (errs.length || moErrs.length) fail('errors: ' + errs.concat(moErrs).slice(0, 3).join(' | ')); await ctx.close(); });
 
+  /* the menu comes first and the mission is built behind it (main.js, boot): the title must be up before the world is, Deploy pressed at once must bring the
+     loading screen back and go on into the mission by itself, and a page with no graphics must say so on top of that menu, with a Reload button */
+  if (menusOnly) for (const broken of [false, true]) await guard(async () => { const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } }), errs = [];
+    await ctx.addInitScript((broken) => { try { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); } catch (e) {} const $ = (id) => document.getElementById(id), got = window.__first = {};
+      if (broken) { const f = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (k) { return /webgl/.test(k) ? null : f.apply(this, arguments); }; }
+      const t = setInterval(() => { if (!$('title') || !$('title').classList.contains('on')) return; clearInterval(t); got.ready = !!window.__ready; got.bar = getComputedStyle(document.querySelector('.t-load')).display; if (broken) return; $('b-deploy').click(); got.boot = $('boot').className; got.left = document.querySelectorAll('.screen.on').length; }, 1); }, broken);
+    const page = await ctx.newPage(); page.on('pageerror', (e) => errs.push(e.message)); await page.goto(BASE + '/e63334287a3deaa3/ironveil/?q=low&unlock=1&nocine=1&m=nightdrop', { waitUntil: 'load' });
+    if (broken) { await page.waitForFunction(() => document.querySelector('#boot-sub .btn'), null, { timeout: 60000 }); const r = await page.evaluate(() => { const b = document.getElementById('boot'), q = document.querySelector('#boot-sub .btn').getBoundingClientRect(); return [b.className, document.querySelectorAll('.screen.on').length, q.width > 0 && document.elementFromPoint(q.x + q.width / 2, q.y + q.height / 2).className]; });
+      (r[0] === '' && r[1] === 0 && r[2] === 'btn go' ? pass : fail)('with no graphics the page says so, with a Reload button on top: ' + JSON.stringify(r)); await ctx.close(); return; }
+    await page.waitForFunction(() => /intro|play/.test(MO.mission.state), null, { timeout: 180000 }); await page.waitForFunction(() => getComputedStyle(document.getElementById('boot')).display === 'none', null, { timeout: 60000 }).catch(() => 0);
+    const f = await page.evaluate(() => Object.assign({ gone: getComputedStyle(document.getElementById('boot')).display === 'none', now: [...document.querySelectorAll('.screen.on')].filter((q) => q.id !== 'intro').map((q) => q.id).join(), load: document.getElementById('title').classList.contains('loading') }, window.__first));
+    (f.ready === false && f.bar === 'block' && f.boot === '' && f.left === 0 && f.gone && !f.now && !f.load && !errs.length ? pass : fail)('the menu is up before the mission is built, and Deploy pressed then loads and goes in by itself: ' + JSON.stringify(f) + errs.slice(0, 2)); await ctx.close(); });
+
   /* the film that opens each mission (cine.js, story.js): played through from the first frame, it must end by itself with
      the mission begun, the gun back in your hands, nothing of the film left in the world and no errors; then, started
      again, one press of Space must go to its slide (a title and at most three lines, the film's things gone from the world, all of it

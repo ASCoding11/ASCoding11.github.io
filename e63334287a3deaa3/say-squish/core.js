@@ -14,6 +14,7 @@
  *   selfie  the frame follows whoever has the phone. Bump them hard to take it, or photobomb.
  *   cake    Grandma naps by her cake. Carry slices to a basket. No countdown: one eye opens, and whoever still moves at the flash loses that nap's cake.
  *   stools  stools drop out of the ceiling, fewer every time. Be on one at the flash. A hop knocks somebody off theirs, and it's yours if you're quick.
+ *           Sitting down, a hop on the spot dodges: whoever is diving at you goes sprawling underneath, and you land on your stool again.
  *   pile    climb on each other: a hop lands on a head and stays there. The higher you stand, the more you get; whoever carries people gets a little too.
  * S.hold: who has the phone (selfie), or three bits for everybody (slot()): cake has a slice (1) and slices in the basket (2, 4); stools sits; pile how high up.
  * tw: a twist on a round, ice or moon. dbl: the last round of a show counts double.
@@ -76,7 +77,7 @@
   var ORDERS = ['jump', 'left', 'right', 'front', 'back', 'huddle', 'spread', 'nosmile', 'grin', 'freeze', 'star'], TWISTS = ['', 'ice', 'moon'], PHASES = ['ready', 'go', 'show', 'over'];
   function halfFor(n) { return 1.45 + 0.11 * n; }
   function stats() { return { hops: 0, flats: 0, got: 0, falls: 0, best: 0, none: 0, star: 0, off: 0 }; }
-  function body(i, x, z) { return { i: i, x: x, y: 0, z: z, vx: 0, vy: 0, vz: 0, mx: 0, mz: 0, hop: false, cd: 0, held: 0, calm: 0, safe: 0, used: false, flat: 0, down: 0, side: 1, off: 0, smile: 0, ouch: 0, air: false, face: 1, sum: 0, st: stats(), ai: null, g: 0, on: -1, ox: 0, oz: 0, sit: false, lock: 0, push: 0, claim: -1, mine: 0, snug: 0 }; }
+  function body(i, x, z) { return { i: i, x: x, y: 0, z: z, vx: 0, vy: 0, vz: 0, mx: 0, mz: 0, hop: false, cd: 0, held: 0, calm: 0, safe: 0, used: false, flat: 0, down: 0, side: 1, off: 0, smile: 0, ouch: 0, air: false, face: 1, sum: 0, st: stats(), ai: null, g: 0, on: -1, ox: 0, oz: 0, sit: false, lock: 0, push: 0, claim: -1, mine: 0, snug: 0, duck: 0 }; }
   function feel(tw, kind) { var f = {}; for (var k in F) f[k] = F[k]; f.glide = f.run; if (kind === 'pile') { f.hop = 8.3; f.lunge = 1.6; f.glide = 2; f.wait = 0.35; } if (tw === 'ice') { f.grip = 2.6; f.stop = 1.1; f.run = 4; f.still = 1.6; } else if (tw === 'moon') { f.fall = 9; f.hop = 5.6; f.lunge = 3.4; f.wait = 0.6; } return f; }
   // o: { kind, n, seed, bots: [skill, or null for a person], shots, tw, dbl, sums }
   function newRound(o) {
@@ -110,7 +111,7 @@
       } else if (S.kind === 'cake') {
         S.len = 3.6 + rand() * 4; S.props = [{ x: 0, z: 3, k: 3, down: 0 }, { x: 0.7 - S.half, z: 0.8, k: 4, down: 0 }, { x: S.half - 0.7, z: 0.8, k: 4, down: 0 }];
       } else if (S.kind === 'stools') {       // fewer every time, down to one
-        var c = clamp(Math.round(n * [0.75, 0.6, 0.5, 0.35, 0][Math.round(S.shot * 4 / Math.max(1, S.shots - 1))] || 0), 1, 6); S.props = []; S.ps.forEach(function (p) { p.g = 0; p.sit = false; p.lock = 0; });
+        var c = clamp(Math.round(n * [0.75, 0.6, 0.5, 0.35, 0][Math.round(S.shot * 4 / Math.max(1, S.shots - 1))] || 0), 1, 6); S.props = []; S.ps.forEach(function (p) { p.g = 0; p.sit = false; p.lock = p.duck = p.mine = p.snug = 0; });
         for (i = 0; i < c; i++) { q = 0; do { x = (rand() * 2 - 1) * (S.half - 0.6); w = 0.4 + rand() * (DEEP - 0.8); q++; } while (q < 40 && S.props.some(function (b) { return Math.hypot(b.x - x, b.z - w) < 1.25; })); S.props.push({ x: x, z: w, k: 5, down: 0 }); }
         S.len = lands(c - 1) + 2.4 + rand() * 0.8;
       } else if (S.kind === 'pile') {         // and everybody off, all over the place
@@ -160,8 +161,8 @@
     if (!p.air) {
       if (p.on < 0 && p.y !== p.g) p.y = p.y > p.g ? Math.max(p.g, p.y - 5 * DT) : Math.min(p.g, p.y + 5 * DT);
       var g = m ? F.grip : p.down > 0 ? Math.min(4, F.stop) : F.stop, tx = mx * F.run * slow, tz = mz * F.run * slow, k = Math.min(1, g * DT); p.vx += (tx - p.vx) * k; p.vz += (tz - p.vz) * k;
-      if (p.hop && !p.cd && p.down <= 0) { p.air = true; p.used = false; p.cd = F.wait + 0.6; p.vy = F.hop * (p.flat > 0 ? 0.6 : 1); if (m) { p.vx = mx * F.lunge; p.vz = mz * F.lunge; } p.on = -1; p.g = 0; p.st.hops++; S.ev.push({ k: 'hop', p: p.i }); }
-    } else { p.vx += (mx * F.glide - p.vx) * Math.min(1, 2 * DT); p.vz += (mz * F.glide - p.vz) * Math.min(1, 2 * DT); p.vy -= F.fall * DT; p.y += p.vy * DT; if (p.y <= 0) { p.y = 0; p.air = false; p.cd = F.wait; S.ev.push({ k: 'land', p: p.i }); } }
+      if (p.hop && !p.cd && p.down <= 0) { p.air = true; p.used = false; p.cd = F.wait + 0.6; p.vy = F.hop * (p.flat > 0 ? 0.6 : 1); if (m) { p.vx = mx * F.lunge; p.vz = mz * F.lunge; } p.duck = p.sit && !m ? 1 : 0; p.on = -1; p.g = 0; p.st.hops++; S.ev.push({ k: 'hop', p: p.i }); }
+    } else { p.vx += (mx * F.glide - p.vx) * Math.min(1, 2 * DT); p.vz += (mz * F.glide - p.vz) * Math.min(1, 2 * DT); p.vy -= F.fall * DT; p.y += p.vy * DT; if (p.y <= 0) { p.y = 0; p.air = false; p.duck = 0; p.cd = F.wait; S.ev.push({ k: 'land', p: p.i }); } }
     p.x += p.vx * DT; p.z += p.vz * DT; if (Math.abs(p.vx) > 0.4) p.face = p.vx < 0 ? -1 : 1;
   }
   function mass(p) { return p.sit ? 8 : p.down > 0 || p.flat > 0 ? 0.6 : p.air ? 1 : Math.hypot(p.mx, p.mz) < 0.12 ? F.heavy : 1; }
@@ -171,12 +172,15 @@
   function rob(S, p, by) {
     if (S.kind === 'selfie') { if (S.hold === p.i && !S.held) give(S, by); }
     else if (S.kind === 'cake') { var v = slot(S, p.i), w = slot(S, by.i); if (v & 1) { put(S, p.i, v & 6); if (!(w & 1) && w < 6) { put(S, by.i, w | 1); S.ev.push({ k: 'slice', p: by.i }); } else S.ev.push({ k: 'splat', p: p.i }); } }
-    else if (S.kind === 'stools' && p.sit) { by.claim = p.seat; by.mine = 0.7; by.lock = 0; off(S, p, 0.9); }       // whoever knocks you off has first go at your stool
+    else if (S.kind === 'stools' && p.sit) { off(S, p, 0.9); if (!by.sit) seat(S, by, p.seat); }       // whoever knocks you off is on your stool at once
   }
-  // just sat down: for half a second whoever jumps at you only bounces off, or the last stool would be empty half the time
-  var SNUG = 0.5; function snug(p) { return p.sit && p.snug > 0; }
+  // just sat down: for half a second whoever jumps at you only bounces off. Back from a dodge it is much shorter, or everybody would hop a second before the flash and nothing more could happen
+  var SNUG = 0.5, DUCK = 0.15; function snug(p) { return p.sit && p.snug > 0; }
+  // p hopped up off their stool, and q goes by underneath. Whoever dived at them finds nobody there, and lies down
+  function dodge(S, p, q) { if (!q.air || q.used || q.duck) return; q.used = true; fell(S, q, p.x - q.x); S.ev.push({ k: 'dodge', p: p.i, by: q.i }); }
   function touch(S, a, b, again) {
     if (a.off || b.off) return; var dx = b.x - a.x, dz = b.z - a.z, d = Math.hypot(dx, dz), min = R * 2 * 0.96; if (d >= min) return;
+    if (a.duck || b.duck) return dodge(S, a.duck ? a : b, a.duck ? b : a);
     var up = a.y > b.y ? a : b, lo = up === a ? b : a; if (up.y > lo.y + high(lo)) return;
     if (S.kind === 'pile' && (up.air && up.vy > 0 || up.y - lo.y > 0.8)) return;     // on the way up, or standing on them
     // a hop from close by is a barge (below). From further off you are already over their head, and come down on it
@@ -219,10 +223,12 @@
     S.props.forEach(function (b, j) {
       if (above(S, j)) return; if (S.ph === 'go' && lands(j) > S.len - S.t - DT * 1.5) S.ps.forEach(function (p) { if (!p.off && !p.safe && gap(p, b) < 0.55 && p.y < 1) { p.flat = F.flat; p.safe = 2.4; p.smile = 0; p.ouch = 0.5; p.vx = p.vz = 0; p.st.flats++; S.ev.push({ k: 'flat', p: p.i, by: -1 }); } });
       var on = null, i, p, d, top = 0.62, owner = -1; for (i = 0; i < S.n; i++) { p = S.ps[i]; if (p.sit && p.seat === j) on = p; if (p.mine > 0 && p.claim === j && p.down <= 0 && !p.off) owner = i; }
-      if (!on) { for (i = 0; i < S.n; i++) { p = S.ps[i]; d = gap(p, b) * (i === owner ? 0.5 : 1); if (owner >= 0 && i !== owner) continue; if (d < top && !p.sit && !p.lock && !p.off && p.down <= 0 && p.flat <= 0 && (!p.air || p.vy < 0 && p.y < 1)) { top = d; on = p; } } if (!on) return; on.sit = true; on.seat = j; on.air = false; on.vy = 0; on.push = -GRIP; on.snug = SNUG; put(S, on.i, 1); S.ev.push({ k: 'sat', p: on.i }); }
-      p = on; if (p.off || p.down > 0 || p.flat > 0) return off(S, p, 0.7); if (p.air) return off(S, p, 0.5); if (pushing(p)) return off(S, p, 0.45); sit(p, b);
+      if (!on) { for (i = 0; i < S.n; i++) { p = S.ps[i]; d = gap(p, b) * (i === owner ? 0.5 : 1); if (owner >= 0 && i !== owner) continue; if (d < top && !p.sit && !p.lock && !p.off && p.down <= 0 && p.flat <= 0 && (!p.air || p.vy < 0 && p.y < 1)) { top = d; on = p; } } if (!on) return; seat(S, on, j); }
+      p = on; if (p.off || p.down > 0 || p.flat > 0) return off(S, p, 0.7); if (p.air) { if (p.duck) { p.claim = j; p.mine = 0.8; } return off(S, p, p.duck ? 0 : 0.5); } if (pushing(p)) return off(S, p, 0.45); sit(p, b);
     });
   }
+  // sitting down gives you your breath back, so you can dodge. After a dodge you have to wait for it
+  function seat(S, p, j) { p.sit = true; p.seat = j; p.air = false; p.vy = 0; p.push = -GRIP; p.snug = p.duck ? DUCK : SNUG; if (!p.duck) p.cd = Math.min(p.cd, 0.2); S.ev.push({ k: 'sat', p: p.i, again: !!p.duck }); p.mine = p.duck = p.lock = 0; put(S, p.i, 1); }
   function sit(p, b) { p.g = SEAT; p.x += (b.x - p.x) * 0.25; p.z += (b.z - p.z) * 0.25; p.vx = p.vz = 0; }
   // ---- Pile Up: standing on somebody's head goes by where everybody is, so there is nothing to keep in step between phones but how high up you are
   var HEAD = TALL * 0.93; function head(q) { return q.flat > 0 ? HEAD * 0.5 : HEAD; }
@@ -259,6 +265,8 @@
     } return false;
   }
   function snap(S) {
+    // coming down on your own stool from a dodge, a tenth of a second late: near enough. And nobody floats above theirs in the photo
+    if (S.kind === 'stools') S.ps.forEach(function (p) { if (p.duck && p.vy < 0 && p.y < 1.3 && !S.ps.some(function (q) { return q.sit && q.seat === p.claim; }) && gap(p, S.props[p.claim]) < 0.62) seat(S, p, p.claim); if (p.sit) p.y = SEAT; });
     var j = judge(S.ps, S.frame, S.props), star = S.kind === 'class' ? onStar(S) : -1, tall = 0; if (S.kind === 'pile') S.ps.forEach(function (p) { tall = Math.max(tall, slot(S, p.i)); }); var rows = S.ps.map(function (p, i) {
       var v = j[i].see < 0.1 ? 0 : j[i].see, pts = 0, st = false, q = v * (0.5 + 0.5 * p.smile);
       if (S.kind === 'hide') { st = !p.off && v < 0.2; pts = p.off || v > 0.8 ? 0 : st ? 100 : Math.round(90 * (1 - v)); }
@@ -345,12 +353,17 @@
     if (!cakeLeft(S) && S.rand() < 0.97) return A.bold > 0.45 ? go(p, A.r * 1.5, 1.4) : STAY; b = S.props[0]; d = gap(p, b); return go(p, b.x + (d > 1.6 ? A.r * 0.9 : 0), b.z - (d > 1.6 ? 0.4 : 0));
   }
   function sitter(S, p, skill, A, left) {
-    if (A.shot !== S.shot) { A.shot = S.shot; A.wait = 0.15 + S.rand() * (1 - 0.7 * skill); A.x = p.x * 0.5; A.z = DEEP / 2 + (S.rand() - 0.5) * 2; A.goal = -1; A.t = 0; A.late = 0.72 + 0.16 * S.rand() + (1 - skill) * S.rand() * 4; }
-    if (p.sit) return STAY; if (S.ph !== 'go' || S.len - S.t < A.wait) return STAY;
-    if (A.t <= 0) { A.t = 0.25 + S.rand() * 0.4 * (1.2 - skill); A.goal = -1; var best = 9, j, i, b, d, o; for (j = 0; j < S.props.length; j++) { b = S.props[j]; if (S.len - S.t < lands(j) - 0.7) continue; o = null; for (i = 0; i < S.n; i++) if (S.ps[i].sit && S.ps[i].seat === j) o = S.ps[i]; d = gap(p, b) + (o ? 1.4 - A.bold : 0) + S.rand() * (1 - skill) + (o && o.safe ? 2 : 0); if (d < best) { best = d; A.goal = j; A.foe = o; } } }
+    var best = 9, j, i, b, d, o;
+    if (A.shot !== S.shot) { A.shot = S.shot; A.wait = 0.15 + S.rand() * (1 - 0.7 * skill); A.x = p.x * 0.5; A.z = DEEP / 2 + (S.rand() - 0.5) * 2; A.goal = -1; A.t = 0; A.duck = S.rand() < skill ? 0.58 + 0.4 * S.rand() : 0; A.late = 0.8 + (2 + 5 * skill) * S.rand(); }
+    if (p.sit) { if (p.cd || S.ph !== 'go') return STAY; for (i = 0; i < S.n; i++) { o = S.ps[i]; if (o === p || !o.air || o.used || o.duck || A.saw === o.st.hops * 8 + i || gap(p, o) > 2.1 || (p.x - o.x) * o.vx + (p.z - o.z) * o.vz < 1) continue; A.saw = o.st.hops * 8 + i; if (left > 0.75 - 0.2 * skill && S.rand() < 0.65 * skill) return { mx: 0, mz: 0, hop: true }; }
+      // the last rush is coming: up they go, to be down again just before the flash
+      if (left < A.duck && left > 0.57) for (i = 0; i < S.n; i++) { o = S.ps[i]; if (o !== p && !o.sit && !o.off && o.down <= 0 && gap(p, o) < 2) return { mx: 0, mz: 0, hop: true }; }
+      return S.rand() < (1 - skill) * 0.0025 ? { mx: 0, mz: 0, hop: true } : STAY; }
+    if (p.duck || S.ph !== 'go' || S.len - S.t < A.wait) return STAY;
+    if (A.t <= 0) { A.t = 0.25 + S.rand() * 0.4 * (1.2 - skill); A.goal = -1; for (j = 0; j < S.props.length; j++) { b = S.props[j]; if (S.len - S.t < lands(j) - 0.7) continue; o = null; for (i = 0; i < S.n; i++) if ((S.ps[i].sit || S.ps[i].duck) && S.ps[i].seat === j) o = S.ps[i]; d = gap(p, b) + (o ? 1.4 - A.bold : 0) + S.rand() * (1 - skill) + (o && o.safe ? 2 : 0); if (d < best) { best = d; A.goal = j; A.foe = o; } } }
     if (A.goal < 0 || !S.props[A.goal]) return Math.hypot(A.x - p.x, A.z - p.z) > 0.3 ? go(p, A.x, A.z) : STAY; b = S.props[A.goal]; d = gap(p, b); if (above(S, A.goal) && d < 0.95) return d < 0.75 ? go(p, 2 * p.x - b.x, 2 * p.z - b.z) : STAY;   // not under it
-    // a taken stool: get close, and jump at them late, when there is no time to get it back
-    if (A.foe && A.foe.sit) { if (left > A.late) return d > 1.5 ? go(p, b.x, b.z) : d < 1.1 ? go(p, 2 * p.x - b.x, 2 * p.z - b.z) : STAY; if (d < 1.9 && d > 0.7 && !p.cd && !A.foe.safe && A.foe.snug < 0.12 + 0.4 * (1 - skill) && S.rand() < 0.1 + 0.3 * skill) return go(p, b.x, b.z, true); } return go(p, b.x, b.z);
+    // a taken stool: get close, and jump at them, some at once and some later
+    if (A.foe && (A.foe.sit || A.foe.duck)) { if (left > A.late) return d > 1.5 ? go(p, b.x, b.z) : d < 1.1 ? go(p, 2 * p.x - b.x, 2 * p.z - b.z) : STAY; if (d < 1.9 && d > 0.7 && !p.cd && !A.foe.safe && !A.foe.duck && A.foe.snug < 0.12 + 0.4 * (1 - skill) && S.rand() < 0.1 + 0.3 * skill) return go(p, b.x, b.z, true); } return go(p, b.x, b.z);
   }
   function climber(S, p, skill, A, left) {
     if (A.shot !== S.shot) { A.shot = S.shot; A.base = S.n === 2 ? (S.shot + S.seed + p.i) % 2 > 0 : S.rand() < 0.3; A.wait = S.rand() * (1.4 - skill); A.quit = S.rand() < 0.2 ? 0.4 + S.rand() * 1.6 : 0; A.r = S.rand() < 0.5 ? -1 : 1; }
@@ -385,7 +398,7 @@
   function solo(S, i, input) {
     var p = S.ps[i], k, q, b; S.ev.length = 0; if (p.off) { p.off = Math.max(0.02, p.off - DT); return; } thumb(p, input); move(S, p); // off the stage: only the runner says when you are back, and where
     for (k = 0; k < S.n; k++) {
-      q = S.ps[k]; if (q === p || q.off) continue; var dx = q.x - p.x, dz = q.z - p.z, d = Math.hypot(dx, dz) || 0.01, min = R * 2 * 0.96; if (d >= min || p.y > q.y + high(q) || q.y > p.y + high(p)) continue; q.sit = S.kind === 'stools' && slot(S, k) > 0; if (S.kind === 'pile' && (p.air && p.vy > 0 || q.air && q.vy > 0 || Math.abs(p.y - q.y) > 0.8)) continue;
+      q = S.ps[k]; if (q === p || q.off) continue; var dx = q.x - p.x, dz = q.z - p.z, d = Math.hypot(dx, dz) || 0.01, min = R * 2 * 0.96; if (d >= min || p.duck || p.y > q.y + high(q) || q.y > p.y + high(p)) continue; q.sit = S.kind === 'stools' && slot(S, k) > 0; if (S.kind === 'pile' && (p.air && p.vy > 0 || q.air && q.vy > 0 || Math.abs(p.y - q.y) > 0.8)) continue;
       if (p.air && !q.air && p.y > 0.45 && S.kind !== 'pile') { if (p.vy > 0) continue; if (p.y < 1 && !p.used && !q.safe) { p.used = true; p.vy = 3.8; continue; } } if (q.air && q.y > 0.45) continue;
       var nx = dx / d, nz = dz / d, w = mass(q) / (mass(p) + mass(q)), rv = p.vx * nx + p.vz * nz - q.vx * nx - q.vz * nz; p.x -= nx * (min - d) * w * 0.8; p.z -= nz * (min - d) * w * 0.8; if (rv <= 0) continue;
       if (p.air && !p.used && rv > 1.8) { p.used = true; p.vx *= 0.35; p.vz *= 0.35; } else { p.vx -= nx * rv * F.push * w * 1.2; p.vz -= nz * rv * F.push * w * 1.2; }
@@ -393,7 +406,12 @@
     for (k = 0; k < S.props.length; k++) { b = S.props[k]; dx = p.x - b.x; dz = p.z - b.z; d = Math.hypot(dx, dz) || 0.01; min = R + ROOM[b.k]; if (b.k < 5 && !b.down && d < min && !(b.k < 3 && p.air && p.y > 0.3)) { p.x += dx / d * (min - d); p.z += dz / d * (min - d); } }
     p.z = clamp(p.z, 0, DEEP); smile(S, p); w = slot(S, i);
     // on a stool, or up on somebody: this phone's guess is good for a third of a second, then it is what the runner says
-    if (S.kind === 'cake') p.load = w & 1; else if (S.kind === 'stools') { if (w && !p.was) p.push = -GRIP; p.was = w; p.sit = w > 0 && !p.air && p.down <= 0 && p.flat <= 0 && !pushing(p); p.g = 0; if (p.sit) S.props.forEach(function (b) { if (gap(p, b) < 0.7) sit(p, b); }); }
+    if (S.kind === 'cake') p.load = w & 1; else if (S.kind === 'stools') {
+      // after a dodge you are back on your stool here a moment before the runner says so (p.home), unless it says you were knocked off
+      if (p.duck && p.vy < 0 && p.y < 1 && S.props.some(function (b) { return gap(p, b) < 0.62; })) { p.air = false; p.vy = p.duck = 0; p.home = 0.6; p.push = -GRIP; } else p.home = p.air || p.down > 0 || p.flat > 0 ? 0 : Math.max(0, (p.home || 0) - DT);
+      // stolen in the middle of a hop: you are down on it now, or your own phone wouldn't let you dodge until the hop is over
+      if (w && !p.was && p.air && !p.duck && S.props.some(function (b) { return gap(p, b) < 1.1; })) { p.air = false; p.vx = p.vy = p.vz = 0; }
+      if (w && !p.was) { if (!p.home) { p.push = -GRIP; p.cd = Math.min(p.cd, 0.2); } p.home = 0; } p.was = w; p.sit = (w > 0 || p.home > 0) && !p.air && p.down <= 0 && p.flat <= 0 && !pushing(p); if (!p.sit) p.home = 0; p.g = 0; if (p.sit) S.props.forEach(function (b) { if (gap(p, b) < 0.7) sit(p, b); }); }
     else if (S.kind === 'pile') {
       for (k = 0; k < S.n; k++) if (k !== i) S.ps[k].on = -1; ride(S, p); p.load = S.ps.some(function (q) { return q !== p && !q.off && !q.air && slot(S, q.i) > w && q.y > p.y + 0.6 && Math.hypot(q.x - p.x, q.z - p.z) < 0.66; }) ? 1 : 0; p.lie = !p.air && p.on >= 0 !== w > 0 ? (p.lie || 0) + DT : 0; if (p.lie > 0.35) { p.lie = 0; if (!w) { p.on = -1; p.air = p.used = true; p.vy = 0; } else { b = null; min = 1.5; for (k = 0; k < S.n; k++) { q = S.ps[k]; d = Math.hypot(q.x - p.x, q.z - p.z); if (k !== i && !q.off && !q.air && slot(S, k) === w - 1 && d < min) { min = d; b = q; } } if (b) { p.on = b.i; p.x = p.ox = b.x; p.z = p.oz = b.z; p.y = b.y + head(b); } } }
     }

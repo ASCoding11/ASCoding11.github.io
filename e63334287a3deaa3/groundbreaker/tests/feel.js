@@ -19,6 +19,7 @@ const { chromium } = require('playwright');
     const floor = GB.W.floor(X, 50, Z).y, fall = () => { at(floor + 40, 'air'); P.vel.y = -40; P.setMode('leap'); run(300, () => P.mode === 'ground'); };
     fall(); out.landing = P.S.hard; tick(); press({ jump: 1, _jump: true }); out.earlyJump = run(60, () => P.mode !== 'ground'); fall(); tick(); press({ _dodge: true }); out.earlyDodge = run(60, () => P.S.dash > 0); fall(); run(8); press({ _fire: true, fire: 1 }); out.earlyPunch = run(60, () => !!P.S.atk);
     at(floor, 'ground'); keys({ y: 1 }); run(30); press({ y: 1, jump: 1, _jump: true }, { y: 1 }); run(5); out.hopT = run(200, () => P.mode === 'ground'); out.hopOn = run(60, () => sp() > 5);
+    at(floor, 'ground'); press({ jump: 1, _jump: true }, {}); run(14); press({ jump: 1, _jump: true }, { jump: 1 }); run(12); keys(); run(120); out.hopStay = P.mode === 'air' ? P.pos.y - floor : 0; at(floor, 'ground'); press({ jump: 1, _jump: true }, {}); out.hopTop = 0; run(60, () => { out.hopTop = Math.max(out.hopTop, P.pos.y - floor); return 0; });
     // fair: a handful of chalk is one blow; thrown, he is not hit again before he can do something about it; whoever is left can always be found
     P.god = false; at(260, 'air'); let hits = 0; GB.on('hurt', () => hits++); const cp = P.cpos.clone(); for (let i = 0; i < 5; i++) GB.Combat.shoot({ p: cp.clone().add(new V(i * .1 - .2, 0, 12)), v: new V(0, 0, -46), dmg: 5, r: .3, life: 2, force: 3 }); run(50); out.volley = hits;
     at(260, 'air'); P.safe = 0; hits = 0; const blow = () => P.hurt(5, { kind: 'palm', from: cp, dir: new V(0, .2, 1).normalize(), at: P.cpos.clone(), force: 42 }); blow(); let when = 0, free = 0; for (let i = 1; i < 240 && hits < 2; i++) { tick(); if (!free && !(P.S.stun > 0)) free = i; blow(); when = i; } out.again = (when - free) * dt;
@@ -26,17 +27,20 @@ const { chromium } = require('playwright');
     at(260, 'air'); keys({ sprint: 1 }); out.noPush = run(400, () => P.vel.length() > 47);
     // told to go to somebody on the ground and hanging in the air over them: he comes down by himself, but not when he is only passing high above
     { let n = 0, on = true; GB.run(function* () { while (on) { yield 0; n++; } }); run(60); on = false; run(2); out.turns = n / 60; }   // (the man on the crane's hook and the bus on the edge are swung by such a loop)
+    G.actors.forEach(f => { if (f.c && f !== P) { f.alive = false; f.gone = true; } }); tick(); G.foes.length = 0;   // (nobody left from before to pull him about)
     const meet = h => { at(floor + h, 'air'); let there = 0; GB.stopScripts(); GB.run(function* () { yield* GB.Stage.reach(new V(X, floor, Z), 4.5, { goal: 'x', land: 1 }); there = 1; }); const t = run(240, () => there); GB.stopScripts(); GB.Hud.unmark('goal'); GB.Hud.goal(null); return t; }; out.settle = meet(1.3); out.above = meet(30);
+    // and with the stick still held, drifting low over them: that puts him down too, or he goes round and round them and is never heard
+    { at(floor + 1, 'air'); let there = 0; GB.run(function* () { yield* GB.Stage.reach(new V(X, floor, Z + 5), 4.5, { goal: 'x', land: 1 }); there = 1; }); keys({ y: 1 }); out.drift = run(60, () => there); keys(); GB.stopScripts(); GB.Hud.unmark('goal'); GB.Hud.goal(null); }
     return out;
   });
   const ok = (k, most, s, u) => { const v = r[k], t = Array.isArray(most) ? v >= most[0] && v <= most[1] : v <= most; if (!t) bad++; console.log(`${t ? 'ok  ' : 'BAD '} ${s}: ${(+v).toFixed(2)} ${u == null ? 's' : u} (${Array.isArray(most) ? most.join(' to ') : 'at most ' + most})`); };
   ok('footGo', .3, 'on foot, to a run'); ok('footStop', .3, 'on foot, to a stop'); ok('footSlide', .8, 'on foot, slides', 'm');
   ok('hoverGo', .45, 'in the air, to full pace'); ok('hoverStop', .6, 'in the air, to a stop'); ok('hoverSlide', [1.5, 4], 'in the air, slides', 'm'); ok('hoverBack', .55, 'in the air, and back the other way');
   ok('takeOff', .15, 'Fly, off the ground'); ok('fly48', .9, 'Fly, to 48 m/s'); ok('fly130', 6, 'Fly, to 130 m/s'); ok('flyStop', 1.3, 'let go at cruise, to a stop'); ok('flySlide', [10, 24], 'let go at cruise, slides', 'm'); ok('turnCruise', 1.05, 'a right angle at cruise'); ok('turnBoost', [1.4, 2.6], 'a right angle flat out');
-  ok('settle', 1.5, 'hanging in the air in front of somebody he must talk to, to the talk'); ok('above', [99, 99], 'but not from 30 m up');
+  ok('settle', 1.5, 'hanging in the air in front of somebody he must talk to, to the talk'); ok('above', [99, 99], 'but not from 30 m up'); ok('drift', 1, 'drifting low over them with the stick held, to the talk');
   ok('turns', [.95, 1.05], 'a script that waits for the next step gets', 'turn a step');
   ok('hop', .1, 'a tap of Jump, off the ground'); ok('up', .3, 'Rise, to 8 m/s'); ok('down', .6, 'Drop, to 30 m/s');
-  ok('landing', [.2, .53], 'a landing at 40 m/s holds him'); ok('earlyJump', .5, 'Jump pressed while landing, off the ground'); ok('earlyDodge', .4, 'Dodge pressed while landing'); ok('earlyPunch', .4, 'Punch tapped while landing'); ok('hopOn', .15, 'after a hop, running again');
+  ok('landing', [.2, .53], 'a landing at 40 m/s holds him'); ok('earlyJump', .5, 'Jump pressed while landing, off the ground'); ok('earlyDodge', .4, 'Dodge pressed while landing'); ok('earlyPunch', .4, 'Punch tapped while landing'); ok('hopOn', .15, 'after a hop, running again'); ok('hopT', 1, 'a tapped jump, up and down again'); ok('hopTop', [1.2, 2.6], 'and as high as'); ok('hopStay', [1.2, 12], 'Jump again in the air: he stays up');
   ok('volley', [1, 1], 'five chalk marks at once hit', 'time'); ok('again', [.4, 1.5], 'thrown, and hit again only this long after he is free'); ok('behind', [1, 1], 'a foe behind him has an arrow', ''); ok('far', [1, 1], 'the last foe, 400 m behind, is marked', ''); ok('farFront', [1, 1], 'the last foe, 400 m ahead, is marked', ''); ok('close', [0, 0], 'one 20 m ahead is not', '');
   r.push = r.fly48 / r.noPush; ok('push', 1, 'pushing forward against not pushing, to 48 m/s', 'of the time');
   await b.close(); console.log(bad ? 'BAD: ' + bad : 'all ok'); process.exitCode = bad ? 1 : 0;

@@ -1735,6 +1735,13 @@ function doJob(c, j, secs) { const w = {}; let t = 0; while (t < secs && !j.d) {
   });
 }
 
+test('on a computer the four buttons at the top stay on one line, and so does the first goal', () => {
+  const h = require('fs').readFileSync(__dirname + '/index.html', 'utf8'), es = require('fs').readFileSync(__dirname + '/es.js', 'utf8');
+  assert.ok(/max-width:1180px\) and \(min-height:501px\)\{\.mb\.adb \.left\{display:none\}\}/.test(h) && /max-width:1399px\) and \(min-height:501px\)\{html\[lang=es\] \.mb\.adb \.left\{display:none\}\}/.test(h) && /max-width:1199px\) and \(min-height:501px\)\{html\[lang=es\] \.mb:not\(\.adb\):not\(\.gem\) svg\{display:none\}\}/.test(h));
+  const g = D.OBJECTIVES.find(o => o.id === 'serve1'), said = es.split("'" + g.text + "': '")[1].split("'")[0];
+  assert.ok(g.text.length <= 28 && said.length <= 28, 'the goal, its $10 and the arrow share 460 px: ' + g.text + ' / ' + said);
+});
+
 test('sideways means wider than high; the smallest phones get one line of tabs and a whole title card', () => {
   const h = require('fs').readFileSync(__dirname + '/index.html', 'utf8');
   // a small phone held upright leaves a page 460 px high: it must not get the sideways goal box

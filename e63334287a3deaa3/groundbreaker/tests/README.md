@@ -13,6 +13,8 @@ Serve the repo (`python3 -m http.server 8000` from its root), then, from the gam
   the end card: no recap missing, nothing left standing, nothing stuck. Four minutes.
 - `node tests/feel.js`: how it handles, in numbers: from each button to the thing happening, how long and how far to stop, how fast he turns, buttons pressed a moment early, and what a fight
   may do to him (a handful of chalk is one blow, nobody hits him while he is thrown, whoever is left is marked). Each has its limit. Ten seconds.
+- `node tests/fight.js`: he gets to whoever he looks at (and not through a wall), blows come from where they look like they come from, fists can meet, somebody
+  beaten is beaten, thrown he goes through walls, and he can be seen through the dust. Ten seconds. `PORT=` compares with another copy.
 - `node tests/moves.js`: how the body moves, in numbers: feet on the ground in a blow, one fist out at a time, the fist there when the blow lands, knees that give on a landing, no limb that jumps
   from one frame to the next, wind-ups of the Tally that can be told apart. Ten seconds. `PORT=` compares with another copy.
 - `node tests/film.js <folder> [moves or all] [side|front|three|back|game]`: a film strip of each move, to be looked at. Numbers miss an ugly pose.
