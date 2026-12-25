@@ -32,7 +32,9 @@ in teal with a sky-blue hat) with friendly faces (`face`) and gloved arms (`arm`
 foreman, rails and the minecart, ores, rock tiles, buildings, buttons; and the optional sprites, see `IMAGES`),
 `js/audio.js` (music and sound made in code, started by the first input; each mine plays the tune in its own key and
 speed, Cinder and Comet in minor: `tune` in `D.MINES`, `MLAudio.tune`; `Tycoon.sound` stops it during an ad, while the
-tab is hidden and once another tab has taken over, and brings it back), `js/game.js` (layout, camera, drawing, juice, the banner, the
+tab is hidden and once another tab has taken over, and brings it back; all of it goes through the shared mixer, `T.mix` in
+`_docs/site/tycoon.md`, where the miners' picks and coins get quieter the faster they come; the tune is a phrase that
+returns, A A B A), `js/game.js` (layout, camera, drawing, juice, the banner, the
 toast queue, panels, the Crew panel, the Stars card, the menu, input, saving, the loop, dev tools), `es.js`
 (Spanish).
 

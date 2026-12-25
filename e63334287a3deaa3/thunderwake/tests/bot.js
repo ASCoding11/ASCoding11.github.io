@@ -12,7 +12,7 @@ window.Bot = (function () {
   }
   function aimAt(p, dt, k) { var C = TW.Cam, e = C.pos, dx = p.x - e.x, dz = p.z - e.z, dy = p.y - e.y; C.yaw = M.dampAngle(C.yaw, Math.atan2(dx, dz), k || 10, dt); C.pitch = M.damp(C.pitch, M.clamp(Math.atan2(dy, Math.hypot(dx, dz)), -.6, .7), k || 10, dt); return Math.abs(M.wrap(Math.atan2(dx, dz) - C.yaw)); }
   window.__bot = function (dt) {
-    var P = TW.G.player, G = TW.G, In = TW.In, f = {}, c, i; B.t += dt; In.fake = f; if (!P || !B.on) return; if (G.cine) { if (B.skip) f.jump = 1; return; } if (P.dead) return; if (B.look && B.look(dt, f)) return; c = P.can; var h = P.flyer(), pulse = B.t % .3 < .15;
+    var P = TW.G.player, G = TW.G, In = TW.In, f = {}, c, i; B.t += dt; In.fake = f; if (!P || !B.on) return; if (G.cine) { if (B.skip) f.jump = B.t % .5 < .2 ? 1 : 0; return; } if (P.dead) return; if (B.look && B.look(dt, f)) return; c = P.can; var h = P.flyer(), pulse = B.t % .3 < .15;
     if (G.level.still) return;
     if (TW.Kit.choice) { if (Math.random() < .03) TW.Kit.choice.pick(B.rude ? 1 : 0); return; }
     var job = TW.Kit.job && TW.Kit.job(), car = TW.Kit.carrying && TW.Kit.carrying(); if (job) { if (job.o.act === 'fire' && job.o.n > 50 && TW.G.foes.some(function (q) { return q.alive && !(q.netT > 0) && q.pos.distanceTo(P.pos) < 3.6; })) { f.dodge = 1; return; } if (Math.abs(job.t - job.every) < .05) f[job.o.act] = 1; return; }

@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Your Google name stays private": "Tu nombre de Google queda en privado",
+    "Privacy": "Privacidad",
+    "The name on your Google account is now locked away with your email the next time you play: other players only get your player name.": "El nombre de tu cuenta de Google queda bajo llave junto con tu correo la próxima vez que juegues: los demás solo ven tu nombre de jugador.",
+    "The privacy policy now says exactly what the games save and who can see it.": "La política de privacidad ahora dice exactamente qué guardan los juegos y quién puede verlo.",
+    "Football puzzles start again for everyone": "Los puzles de fútbol vuelven a abrirse para todos",
+    "Daily football puzzles": "Puzles diarios de fútbol",
+    "If a daily football puzzle opened to an empty page this morning, open it again: it starts now, with your streak as it was.": "Si esta mañana un puzle diario de fútbol se abría en una página vacía, vuelve a abrirlo: ya funciona, con tu racha tal como estaba.",
     "Dark Splash: keep your eyes on the hall": "Dark Splash: no pierdas de vista la sala",
     "Dark Splash": "Dark Splash",
     "With your back to a wall or a pillar you now see what's coming, not a close-up of your own swimmer.": "De espaldas a una pared o una columna ahora ves lo que se acerca, no un primer plano de tu propio nadador.",
