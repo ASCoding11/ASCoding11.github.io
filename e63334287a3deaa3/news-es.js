@@ -7,6 +7,8 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Tower Defense: the tower buttons are described in Spanish": "Tower Defense: los botones de las torres se describen en español",
+    "With the site in Spanish, screen readers now read each tower's name and price in Spanish, and resting the mouse on a tower explains it in Spanish too.": "Con el sitio en español, los lectores de pantalla ahora leen el nombre y el precio de cada torre en español, y al dejar el ratón sobre una torre también se explica en español.",
     "Geometry Run: the level code box is named in Spanish": "Geometry Run: el cuadro del código se nombra en español",
     "With the game in Spanish, a screen reader now names the level code box in Spanish, and says when it is waiting for you to paste a code.": "Con el juego en español, el lector de pantalla ahora nombra en español el cuadro del código del nivel y avisa cuando espera que pegues un código.",
     "Sudoku: the board is named in Spanish": "Sudoku: el tablero se nombra en español",
