@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Hype Cycle Exchange: play the Daily even when class games are down": "Hype Cycle Exchange: juega el reto diario aunque fallen las partidas de clase",
+    "Hype Cycle Exchange": "Hype Cycle Exchange",
+    "The Daily Challenge now opens even when the class games can't be reached, such as on a school network that blocks them. Before, all you got was a message.": "El reto diario ahora se abre aunque no se pueda llegar a las partidas de clase, por ejemplo en una red escolar que las bloquea. Antes solo salía un mensaje.",
+    "If the class games are slow to connect, the start screen shows after 3 seconds, so you can play the Daily while you wait.": "Si las partidas de clase tardan en conectar, la pantalla de inicio aparece a los 3 segundos, así que puedes jugar el reto diario mientras esperas.",
+    "Join and Host now say when they aren't connected yet, and a class game you were in still opens by itself once it can.": "Unirse y Crear ahora avisan cuando todavía no hay conexión, y una partida de clase en la que estabas se abre sola en cuanto se puede.",
     "Shell Crackers: faster on phones": "Shell Crackers: más rápido en el móvil",
     "Phones": "Móviles",
     "The menu opens sooner, and Practice starts on the map you see behind it instead of loading another one.": "El menú se abre antes y Práctica empieza en el mapa que ves detrás, en vez de cargar otro.",
