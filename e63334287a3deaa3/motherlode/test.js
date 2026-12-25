@@ -1186,6 +1186,9 @@ function longGame(perks, seed, days, gold) {   // gold: also cracks the gold vei
   const pay = new Function('floats', 'money', 'floatText', m + 'return payFloat;')(floats, n => '$' + n, (x, y, txt, col, size) => floats.push({ txt, size, t: 0 }));
   pay('truck', 0, 0, 5, 24); floats[0].t = 0.4; pay('truck', 0, 0, 7, 32); pay('s1', 0, 0, 1, 22); ok(floats.length === 2 && floats[0].txt === '+$12' && floats[0].size === 32 && floats[0].t <= 0.1, 'pay: a second sale while the first is still there is added to it');
   floats[0].t = 0.8; pay('truck', 0, 0, 3, 24); ok(floats.length === 3 && floats[2].txt === '+$3', 'pay: once that one has risen, a new one'); floats.length = 0; pay('truck', 0, 0, 4, 24); ok(floats.length === 1 && floats[0].txt === '+$4', 'pay: nor to one that is gone');
+  floats.length = 0; for (let i = 0; i < 7; i++) { pay('lvshaft2', 0, 0, 1, 24, n => '+' + n + ' LV', '#9dff6a'); floats[0].t = 0.2; } ok(floats.length === 1 && floats[0].txt === '+7 LV' && /payFloat\('lv' \+ e\.kind \+ \(e\.i \|\| 0\),[^;]*saysLv/.test(g), 'levels bought in a row at one button are added up in one line');
+  // the banner of a new shaft lies in the rock beside the mine where there is room for it: it covered the very shaft it is about
+  ok(/cine\(L\('New shaft'\)[^\n]*side: true/.test(g) && /var room = o\.side && !LAND \? oxTarget\(\) - EL - 24 : 0, side = room >= 300;/.test(g) && /#cine\.side #cineBox\{width:var\(--cw\)/.test(src), 'a new shaft\'s banner stands beside the mine');
 }
 
 // ---- with a mouse the texts say Click (js/click.js)
