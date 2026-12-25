@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.205.2', title: 'Quick taps don\'t zoom the games', kind: 'fix',
+     tags: ['Phones'], items: [
+      'On an iPhone, two quick taps on a button no longer zoom the whole page in. You can still pinch to zoom.',
+      'Holding a button no longer selects its words.']},
     {date: '2026-12-24', version: '2.205.1', title: 'Text boxes that don\'t zoom the page', kind: 'fix',
      tags: ['Phones'], items: [
       'Tapping a text box no longer zooms the page in and leaves it zoomed on an iPhone: names, room codes, chat, level codes and the trade box in Hype Cycle Exchange.',

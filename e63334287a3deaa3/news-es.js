@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Quick taps don't zoom the games": "Los toques rápidos no amplían los juegos",
+    "Phones": "Móviles",
+    "On an iPhone, two quick taps on a button no longer zoom the whole page in. You can still pinch to zoom.": "En un iPhone, dos toques rápidos en un botón ya no amplían toda la página. Puedes seguir ampliando con dos dedos.",
+    "Holding a button no longer selects its words.": "Mantener pulsado un botón ya no selecciona sus palabras.",
     "Text boxes that don't zoom the page": "Cuadros de texto que no amplían la página",
     "Phones": "Móviles",
     "Tapping a text box no longer zooms the page in and leaves it zoomed on an iPhone: names, room codes, chat, level codes and the trade box in Hype Cycle Exchange.": "Al tocar un cuadro de texto en un iPhone, la página ya no se amplía ni se queda así: nombres, códigos de sala, chat, códigos de nivel y el cuadro de operaciones de Hype Cycle Exchange.",
