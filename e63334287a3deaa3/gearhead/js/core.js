@@ -205,8 +205,8 @@
       return m * Math.pow(D.PERK.hands, core.crewExtra());
     };
     core.saleMult = function () { return (has('hq') ? 1.1 : 1) * core.perkMult() * core.boostMult(tnow()) * core.legacyMult() * core.barn.mult() * core.carMult(); };
-    // your collection: every different car after the Kettle adds D.CAR_BONUS to all income
-    core.carMult = function () { return 1 + D.CAR_BONUS * Math.max(0, core.distinctOwned() - 1); };
+    // your collection: every different car after the Kettle adds D.CAR_BONUS to all income, and those on show in the gallery add more
+    core.carMult = function () { return 1 + D.CAR_BONUS * Math.max(0, core.distinctOwned() - 1) + core.showBonus(); };
     core.repMult = function () { return 1 + 0.1 * fpl('repute'); };
     function listPrice(id) { var p = PAD[id]; return S.oldRun && p.old || S.midRun === 1 && p.mid || (S.midRun === 1 || S.midRun === 2) && p.last || p.cost; }   // (a company from before December 2026 keeps its prices)
     core.cupCost = function () {
@@ -723,6 +723,26 @@
       if (!c || !has('gallery')) return { ok: false, why: 'Build the collector gallery first' };
       if (on && !c.gal && S.cars.filter(function (x) { return x.gal; }).length >= core.gallerySpots()) return { ok: false, why: 'The gallery is full' };
       c.gal = !!on; return { ok: true };
+    };
+    // Each different car on show adds its rarity's `show` points to all income while the gallery stands; a second one of the same car adds
+    // nothing (visitors still pay for it). list: the cars to count, or none for those on show now.
+    core.onShow = function () { return S.cars.filter(function (c) { return c.gal; }).slice(0, core.gallerySpots()); };
+    core.showBonus = function (list) {
+      if (!has('gallery')) return 0;
+      var o = {}, n = 0; (list || core.onShow()).forEach(function (c) { if (!o[c.id]) { o[c.id] = 1; n += D.RARITY[CAR[c.id].rar].show; } });
+      return n / 100;
+    };
+    // the cars that fill the gallery best: one of each, the rarest first and then the dearest, and second ones only in spots left over.
+    // Of two of the same car, the one already on show stays there.
+    core.bestShow = function () {
+      var seen = {}, one = [], more = [], by = function (a, b) { return CAR[b.id].rar - CAR[a.id].rar || CAR[b.id].price - CAR[a.id].price; };
+      S.cars.slice().sort(function (a, b) { return (b.gal ? 1 : 0) - (a.gal ? 1 : 0); }).forEach(function (c) { (seen[c.id] ? more : one).push(c); seen[c.id] = 1; });
+      return one.sort(by).concat(more.sort(by)).slice(0, core.gallerySpots());
+    };
+    core.showGain = function () { return Math.max(0, core.showBonus(core.bestShow()) - core.showBonus()); };   // what core.showBest would add
+    core.showBest = function () {
+      if (!has('gallery')) return { ok: false, why: 'Build the collector gallery first' };
+      var b = core.bestShow(); S.cars.forEach(function (c) { c.gal = b.indexOf(c) >= 0; }); return { ok: true, n: b.length };
     };
     core.founderCar = { uid: 9, id: 'founder', c: Object.assign({}, LOOKS, { paint: 11, finish: 1, wheels: 3, spoiler: 2, stripe: 1 }), gal: false, perk: true };
     core.findCar = function (uid) { return core.allCars().filter(function (c) { return c.uid === uid; })[0] || null; };

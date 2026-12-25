@@ -327,6 +327,17 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **The flier's punch lands when the arm does** (`melee` and `stepLunge` in bird.js; the poses `blowAR`, `blowBR`, `blowCR` in poses.js, drawn back, landed and swung on through; the left's are
   made from the right's). The way there takes at least .11 s, so wind-up, contact and the frozen moment fall on the same step from any distance: `S.blow` counts down to it and on from it. It
   comes round wide and ends across the body, because from behind a straight punch cannot be seen.
+* **The third punch in a row throws them** (`S.combo`, `S.fin` in bird.js; less than 1.05 s between two): half as much damage again, and `h.thrown` says how hard and how steep instead of the `THROW`
+  table in foes.js. `S.mv` is the picture: `up` from the ground (from the hip, and the hero hops with it: `S.hop` is let down when the next blow cuts it short), `ham` in the air (both fists over the head and down, the whole body whipping forward), `low`
+  for anybody who is lying down already, third or not: a step in and down on one knee. Before `low`, the suit threw itself flat on its face after them.
+* **A wall is met with the boots** (`ahead`, `stepWall`, `onWall`; poses `wallO`, `wallL`, `wallP`). Flat into one at more than 34 m/s used to end in an ordinary hover. The legs now come round for it a
+  fifth of a second before (a ray along the flight; `S.wl.t` counts up to the moment and on from it), the knees fold, the hero stays there for `WALL` seconds and is pushed off. Damage and the time
+  without control are the same as before. Looking away from the wall with the flight key still held turns the push into a start at 44 m/s that way. `onWall` moves the drawn body so that the boots stand
+  on the stone, and lets go of that little by little (`S.wo`): dropped at once, somebody who dies there jumps by 37 cm. `S.wl` has to be gone as soon as the flight is, or a hero who brakes just before
+  a wall hangs in the air with the boots out. A push from something that moves (`P.bump`) does none of this.
+* **Speed goes on after a landing** (`touchdown`, `grind`, `hold`; pose `skid`): down softly at more than 12.5 m/s it is a slide with one boot out in front, slower and with a direction held the run simply goes on,
+  and with nothing held `hold` stops it short of any edge (a real step down: a slope of up to 35 degrees is not one). 20 m/s is the most anybody keeps, 9 after a hard landing.
+* **In level flight the eyes are on the horizon**: `cruise` and `boost` bend neck and head back about 60 degrees. With 40 the helmet looked down at the water.
 * **A punch or a dive at something that moves goes along with it** (`recoil`, `under`, `board` in bird.js). A gunboat makes eleven metres a second. Whoever caught her up from astern
   hung a third of a second behind the gun before the fist landed (the lunge waited for a gap that never closed), and whoever stopped dead after the blow was run over by her cabin. Now the
   gap allows for her speed, the hero comes off the blow backwards and up with her speed in it, a dive over water follows the boat it was meant for and ends on her deck and not in the sea
