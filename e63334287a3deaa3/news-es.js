@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Back Four: Enter does what the button says": "Back Four: Enter hace lo que dice el botón",
+    "On the keyboard, Enter on Deselect no longer sends your four names, and Enter on Submit sends them once.": "Con el teclado, Enter en Deselect ya no envía tus cuatro nombres, y Enter en Submit los envía una sola vez.",
+    "Back Four": "Back Four",
     "Top Bins: Leicester City counts as Leicester City": "Top Bins: el Leicester City cuenta como Leicester City",
     "Naming Leicester City on the Premier League champions list filled in Manchester City. Now each club gets its own place.": "Al nombrar al Leicester City en la lista de campeones de la Premier League aparecía el Manchester City. Ahora cada club tiene su propio puesto.",
     "Top Bins": "Top Bins",

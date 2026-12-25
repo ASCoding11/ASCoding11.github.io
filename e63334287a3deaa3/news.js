@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.230.45', title: 'Back Four: Enter does what the button says', kind: 'fix',
+     tags: ['Back Four'], items: [
+      'On the keyboard, Enter on Deselect no longer sends your four names, and Enter on Submit sends them once.']},
     {date: '2026-12-25', version: '2.230.44', title: 'Top Bins: Leicester City counts as Leicester City', kind: 'fix',
      tags: ['Top Bins'], items: [
       'Naming Leicester City on the Premier League champions list filled in Manchester City. Now each club gets its own place.']},
