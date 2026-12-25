@@ -220,6 +220,22 @@ body.nopicks #tUse{display:none}
 @media (max-width:400px){
   .tm .it,.tm .nm{display:none}
   .tm{padding:0 9px}
+  /* upright phone: the names sit over the score dots, so you can tell which side (and colour) is yours */
+  body.touch .tm{flex-direction:column;justify-content:center;gap:5px;padding:0 6px}
+  body.touch .pips{gap:2px}
+  body.touch .pips i:first-child:nth-last-child(n+6),body.touch .pips i:first-child:nth-last-child(n+6)~i{width:6px;height:6px}
+  body.touch #toast{font-size:13px}
+  body.touch .tm.a{align-items:flex-end}body.touch .tm.b{align-items:flex-start}
+  body.touch .tm .nm{display:block;order:-1;max-width:62px;overflow:hidden;text-overflow:ellipsis;font-size:11px;color:var(--ink)}
+}
+/* Phones: the turn-your-phone line under the arena, not over the stick; no 2 Players card to press when there is nothing to play it with */
+body.touch.portrait.playing #toast{bottom:auto;top:var(--ty,60%)}
+body.notwo #twoPlay{display:none}
+body.notwo .mode.two .t{opacity:.6}
+@media (max-height:500px){
+  body.touch #over .panel{padding-bottom:0}
+  body.touch #over .btns{position:sticky;bottom:0;flex-direction:row;margin:4px -22px 0;padding:8px 22px 12px;background:#191b1f}
+  body.touch #menu .mode.net{padding-right:52px}
 }
 @media (max-height:430px){
   .tag,.mode .s,#twoRec,#netOv .panel>p:not(.msg){display:none}
@@ -1314,6 +1330,7 @@ function layout() {
   V.ox = Math.round((V.W - V.T * W) / 2);
   V.oy = Math.round(top + (ah - V.T * (H + PAD)) / 2 + PAD * V.T);
   V.side = side; V.bot = bot;
+  st.setProperty('--ty', Math.round(V.oy + V.T * H + 12) + 'px');
   BG.key = ''; BG.vig = null;
 }
 
@@ -1688,6 +1705,18 @@ function render(dt) {
   }
   drawFX(g, false);
   if (LOOK.over) LOOK.over(g, dt);
+  // on a phone, YOU over your own tank as each round starts (the names in the score bar are small there)
+  if (!G.demo && isTouch() && G.cfg && G.cfg.mode !== '2p' && S.phase !== 'end') {
+    var u0 = S.phase === 'live' ? clamp((3.2 - S.rt) / 0.4, 0, 1) : 1, me = S.P[G.cfg.mode === 'online' ? ON.seat : 0];
+    if (u0 > 0 && me && me.alive) {
+      var fs = Math.max(0.5, 14 / T), ty = me.y - 0.62 - Math.abs(Math.sin(G.T * 4)) * 0.12, tw;
+      g.globalAlpha = u0; g.font = '400 ' + fs + 'px "Lilita One","Arial Black",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+      tw = fs * 0.32; g.lineJoin = 'round'; g.lineWidth = fs * 0.24; g.strokeStyle = 'rgba(0,0,0,.75)'; g.fillStyle = SEAT[me === S.P[0] ? 0 : 1];
+      g.beginPath(); g.moveTo(me.x - tw, ty - tw); g.lineTo(me.x + tw, ty - tw); g.lineTo(me.x, ty); g.closePath(); g.stroke(); g.fill();
+      g.strokeText(TX('You').toUpperCase(), me.x, ty - fs * 0.5); g.fillStyle = '#fff'; g.fillText(TX('You').toUpperCase(), me.x, ty - fs * 0.5);
+      g.globalAlpha = 1;
+    }
+  }
   // words that float up (round results)
   for (i = 0; i < POPS.length; i++) {
     var P0 = POPS[i], u = P0.t / P0.life;
@@ -1911,7 +1940,7 @@ function padA() {
 
 function setTouch(on) {
   if (isTouch() === on) return;
-  document.body.classList.toggle('touch', on); layout();
+  document.body.classList.toggle('touch', on); layout(); twoOk();
 }
 if (window.matchMedia && matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches) document.body.classList.add('touch');
 addEventListener('pointerdown', function (e) { audio(); if (e.pointerType === 'touch') setTouch(true); }, true);
@@ -1956,7 +1985,21 @@ function newDemo() {
   resetScene();
 }
 function resetScene() { AN = [mkAnim(), mkAnim()]; FX.length = 0; POPS.length = 0; TRAILS = {}; G.acc = 0; G.overT = 0; V.shake = 0; HC = {}; clearEdges(); BG.key = ''; clearMarks(); }
-function startFromMenu(mode) { startMatch({ mode: mode, lvl: save.lvl, arena: save.arena, target: save.target, picks: !!save.picks }); }
+function botNm(cfg) { return TX('Bot') + (isTouch() && innerWidth <= 400 ? '' : ' · ' + TX(LVN[cfg.lvl])); }
+// 2 Players needs two sets of controls: a phone has them once a key is pressed or two controllers are connected.
+var keySeen = false;
+function twoOk() {
+  var n = 0; try { n = Array.from(navigator.getGamepads()).filter(Boolean).length; } catch (e) {}
+  var ok = !isTouch() || matchMedia('(any-pointer: fine)').matches || keySeen || n > 1;
+  document.body.classList.toggle('notwo', !ok);
+  return ok;
+}
+addEventListener('keydown', function (e) { if (!keySeen && !/INPUT/.test(e.target.tagName || '')) { keySeen = true; twoOk(); } }, true);
+['gamepadconnected', 'gamepaddisconnected'].forEach(function (ev) { addEventListener(ev, twoOk); });
+function startFromMenu(mode) {
+  if (mode === '2p' && !twoOk()) { $('twoNote').animate([{ color: '#ffd166', transform: 'scale(1.06)' }, { color: '#ffd166', transform: 'none' }], 1600); return; }
+  startMatch({ mode: mode, lvl: save.lvl, arena: save.arena, target: save.target, picks: !!save.picks });
+}
 function startMatch(cfg) {
   if (!save.help) { save.help = 1; store(); openHelp(function () { startMatch(cfg); }); return; }
   G.cfg = cfg; G.demo = false; save.lastMode = cfg.mode; store();
@@ -1964,7 +2007,7 @@ function startMatch(cfg) {
   resetScene(); G.res = null;
   G.mode = 'play'; showOnly(null); bodyMode(false, cfg.mode !== '2p');
   document.body.classList.toggle('nopicks', !cfg.picks);
-  setT('nmA', nameOf(0)); setT('nmB', cfg.mode === 'bot' ? TX('Bot') + ' · ' + TX(LVN[cfg.lvl]) : nameOf(1));
+  setT('nmA', nameOf(0)); setT('nmB', cfg.mode === 'bot' ? botNm(cfg) : nameOf(1));
   onEvents(G.S.ev); G.S.ev.length = 0;
   if (isTouch() && V.por && cfg.mode === 'bot') toast(TX('Turn your phone sideways for a bigger arena'), 3200);
 }
@@ -2048,6 +2091,7 @@ function arStep(d) { var n = R.ARENAS.length + 1; save.arena = ((save.arena + 1 
 $('arPrev').addEventListener('click', function () { arStep(-1); });
 $('arNext').addEventListener('click', function () { arStep(1); });
 function refreshMenu() {
+  twoOk();
   var r = save.rec[save.lvl];
   $('botRec').textContent = r[0] + r[1] ? TX('Record vs {l}: {w}–{o}', { l: TX(LVN[save.lvl]), w: r[0], o: r[1] }) : TX('No games against {l} yet', { l: TX(LVN[save.lvl]) });
   $('arName').textContent = save.arena < 0 ? TX('Mixed (new each round)') : TX(R.ARENAS[save.arena].n);
@@ -2067,7 +2111,7 @@ $('pHelp').addEventListener('click', function () { openHelp(); });
 $('pMute').addEventListener('click', function () { audio(); setMute(!muted); });
 $('againBtn').addEventListener('click', again);
 $('oMenu').addEventListener('click', showMenu);
-document.addEventListener('backroom:lang', function () { HC = {}; refreshMenu(); setMute(muted); if (G.cfg && G.mode !== 'menu') { setT('nmA', nameOf(0)); setT('nmB', G.cfg.mode === 'bot' ? TX('Bot') + ' · ' + TX(LVN[G.cfg.lvl]) : nameOf(1)); } LK = ''; if (G.mode === 'lobby') renderLobby(); });
+document.addEventListener('backroom:lang', function () { HC = {}; refreshMenu(); setMute(muted); if (G.cfg && G.mode !== 'menu') { setT('nmA', nameOf(0)); setT('nmB', G.cfg.mode === 'bot' ? botNm(G.cfg) : nameOf(1)); } LK = ''; if (G.mode === 'lobby') renderLobby(); });
 
 // ---------------------------------------------------------------- online (Firebase, rooms/td-<code>)
 // One on one, each player in their own browser. Whoever has been in the room longest is the host and drives the orange
