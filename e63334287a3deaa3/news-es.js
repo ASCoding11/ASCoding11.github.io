@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Small links are easier to tap on phones": "Los enlaces pequeños son más fáciles de tocar en el móvil",
+    "Guide links, Project Daedalus's contents list and Canvas Wrapped's bottom links take a tap a little above or below the words.": "Los enlaces de las guías, el índice de Project Daedalus y los enlaces del pie de Canvas Wrapped responden aunque toques un poco por encima o por debajo.",
+    "The sliders in Harvest Steps are easier to grab with a finger.": "Los controles deslizantes de Harvest Steps se agarran mejor con el dedo.",
     "Bed Battles: play with a controller": "Bed Battles: juega con un control",
     "Bed Battles": "Bed Battles",
     "Plug in an Xbox, PlayStation or Nintendo controller and play, menus included": "Conecta un control de Xbox, PlayStation o Nintendo y juega, también en los menús",

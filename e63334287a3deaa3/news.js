@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.194.1', title: 'Small links are easier to tap on phones', kind: 'fix',
+     items: [
+      'Guide links, Project Daedalus\'s contents list and Canvas Wrapped\'s bottom links take a tap a little above or below the words.',
+      'The sliders in Harvest Steps are easier to grab with a finger.']},
     {date: '2026-12-24', version: '2.194', title: 'Bed Battles: play with a controller', kind: 'feature',
      tags: ['Bed Battles'], items: [
       'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
