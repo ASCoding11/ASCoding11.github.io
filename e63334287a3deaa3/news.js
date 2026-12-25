@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.188.53', title: 'Leaf Sweep: the bin and the shed work better on phones', kind: 'fix',
+     tags: ['Leaf Sweep'], items: [
+      'Empty your sack at any bin, even right beside a locked gate',
+      'The shed keeps its order while you buy, so a second tap buys the same thing',
+      'Close stays in reach and garden names on the map are easier to read']},
     {date: '2026-12-24', version: '2.188.52', title: 'Deepword: “Did you mean” stays in view while you type', kind: 'fix',
      tags: ['Deepword'], items: [
       'Play sideways and the prompt, your answer and any suggestion all fit above the keyboard',

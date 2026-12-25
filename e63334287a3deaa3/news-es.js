@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Leaf Sweep: the bin and the shed work better on phones": "Leaf Sweep: la compostera y el cobertizo van mejor en móviles",
+    "Leaf Sweep": "Leaf Sweep",
+    "Empty your sack at any bin, even right beside a locked gate": "Vacía tu saco en cualquier compostera, incluso al lado de una puerta cerrada",
+    "The shed keeps its order while you buy, so a second tap buys the same thing": "El cobertizo mantiene su orden mientras compras, y un segundo toque compra lo mismo",
+    "Close stays in reach and garden names on the map are easier to read": "Cerrar queda siempre a mano y los nombres del mapa se leen mejor",
     "Deepword: “Did you mean” stays in view while you type": "Deepword: «¿Quisiste decir…?» queda a la vista mientras escribes",
     "Deepword": "Deepword",
     "Play sideways and the prompt, your answer and any suggestion all fit above the keyboard": "Juega en horizontal: la consigna, tu respuesta y las sugerencias caben sobre el teclado",
