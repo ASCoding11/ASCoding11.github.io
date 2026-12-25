@@ -134,6 +134,9 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
     (`nearer`); without that it is hidden and cars float. `M.skirt` is the same shade along the foot of walls, one mesh
     per building and one for all the houses. `M.bake(root, true)` (buildings and scenery) uses `footShade`, which
     darkens walls towards the ground in the shader. Your shadow stays on the ground when you jump.
+  - The business's own buildings: `walls()` puts up the walls and `dress()` gives each a stone foot, a band along the top, posts
+    and framed windows, in a paler shade of its own colour; `roofPlane()` makes a flat roof with a raised edge and vents. Give
+    `walls` the sides to leave out (`'s'`, `'ew'`) rather than removing walls afterwards: their trim would stay behind.
   - A person is one draw (`whole` in `models.js`). The torso, head and limbs in `userData.parts` are posed as ever, but they are
     bones: the shapes under them are folded into one skinned mesh at the end of `M.person`, with each part's colour and glow
     painted on its points, so everything a person wears must be added before that. Anything added later (cup, phone) hangs from a

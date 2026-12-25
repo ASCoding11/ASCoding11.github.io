@@ -1459,6 +1459,15 @@ function doJob(c, j, secs) { const w = {}; let t = 0; while (t < secs && !j.d) {
     const o = {}; W.stand(o, 0, 48); assert.strictEqual(o.floor, 0); W.stand(o, L.DISP[0].x, L.DISP[0].z, 1 / 60); assert.ok(o.floor > 0 && o.floor < 0.06, 'a step up, not a jump'); for (let i = 0; i < 40; i++) W.stand(o, L.DISP[0].x, L.DISP[0].z, 1 / 60); assert.ok(Math.abs(o.floor - 0.12) < 0.001);
   });
 
+  test('buildings: no tree or planter stands in one, the wash stays open at both ends, and trim throws no shadow', () => {
+    const { W, L, THREE: T } = town(), c = mk(); W.sync(c); D.PADS.concat(D.CUP).forEach(p => next(c, p.id)); W.sync(c); for (let i = 0; i < 80; i++) W.update(0.05, c); W.scene.updateMatrixWorld(true);
+    const roofs = W.roofs.map(r => [r, new T.Box3().setFromObject(r)]); assert.ok(roofs.length >= 8);
+    W.leaves().forEach(([x, , z]) => roofs.forEach(([, b]) => assert.ok(!(x > b.min.x && x < b.max.x && z > b.min.z && z < b.max.z), 'a tree at ' + [x, z].map(Math.round) + ' stands in a building')));
+    // a car's width through the middle of the wash, from end to end, brushes aside
+    const ray = new T.Raycaster(new T.Vector3(24, 3.9, -35), new T.Vector3(1, 0, 0), 0, 28), wash = []; W.structs.wash.g.traverse(o => { if (o.isMesh && !W.brushes.includes(o) && o !== W.washCar && !W.roofs.includes(o)) wash.push(o); });
+    [-36.4, -35, -33.6].forEach(z => { ray.ray.origin.z = z; assert.strictEqual(ray.intersectObjects(wash, false).length, 0, 'something in the way at z ' + z); });
+    let trim = 0; W.scene.traverse(o => { if (o.userData.fine) { trim++; assert.ok(!o.castShadow); } }); assert.ok(trim < 60, 'loose trim that was not folded: ' + trim);
+  });
   test('people: each is one shape that follows its own parts, whatever they wear, and it is freed after they go', () => {
     const { GH: G, THREE: T } = town(), M = G.models, V = new T.Vector3();
     const solid = g => { const l = []; g.traverse(o => { if (o.isMesh && !o.userData.blob && !o.userData.ghost) l.push(o); }); return l; };
