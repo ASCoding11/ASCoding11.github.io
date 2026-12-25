@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Geometry Run: play with a controller": "Geometry Run: juega con un control",
+    "Geometry Run": "Geometry Run",
+    "Jump on the beat with a face button or a trigger; the top one restarts": "Salta al ritmo con un botón principal o un gatillo; el de arriba reinicia",
+    "Pause while holding jump and your next press counts again": "Si pausas mientras mantienes el salto, tu siguiente toque vuelve a contar",
+    "Plug in an Xbox, PlayStation or Nintendo controller and play, menus included": "Conecta un control de Xbox, PlayStation o Nintendo y juega, también en los menús",
+    "The pause menu lists every button by the name on your own controller": "El menú de pausa muestra cada botón con el nombre que lleva en tu control",
+    "Keys no longer stick after a Cmd shortcut on a Mac": "Las teclas ya no se quedan pulsadas después de un atajo con Cmd en un Mac",
     "Flip Rider: play with a controller": "Flip Rider: juega con un control",
     "Flip Rider": "Flip Rider",
     "Any face button or trigger is your gas and your backflip": "Cualquier botón principal o gatillo es tu acelerador y tu mortal hacia atrás",

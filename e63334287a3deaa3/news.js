@@ -117,6 +117,13 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.220', title: 'Geometry Run: play with a controller', kind: 'feature',
+     tags: ['Geometry Run'], items: [
+      'Jump on the beat with a face button or a trigger; the top one restarts',
+      'Pause while holding jump and your next press counts again',
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
     {date: '2026-12-24', version: '2.219', title: 'Flip Rider: play with a controller', kind: 'feature',
      tags: ['Flip Rider'], items: [
       'Any face button or trigger is your gas and your backflip',
