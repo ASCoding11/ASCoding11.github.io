@@ -49,6 +49,7 @@ freestyle motocross
 superbike racing
 endurance racing
 dirt track racing
+Spinning
 
 [gem]
 artistic cycling
@@ -97,7 +98,6 @@ powerchair football
 wheelchair curling
 wheelchair fencing
 ice speedway
-cycle polo
 Para Cycling
 Electric Wheelchair Hockey
 Inline Hockey
@@ -145,7 +145,6 @@ Baja Racing
 Rock Crawling
 Mud Bogging
 Truck Pulling
-Drift Racing
 Time Attack
 Gymkhana
 Formula Two
@@ -192,7 +191,6 @@ Banger racing
 Hot rod racing
 Autograss
 Autotesting
-Hillclimbing
 Figure 8 racing
 Legends car racing
 Modified racing
@@ -287,8 +285,7 @@ aquabike
 cross triathlon
 off road triathlon
 winter triathlon
-paracycling
-speedway bikes
+speedway
 ironman
 motorcycle racing
 dirt biking
@@ -391,6 +388,34 @@ monster truck racing
 murderball
 trotting
 road racing
+freestyle bmx
+car drifting
+longboard
+cyclecross
+downhill biking
+Cart racing
+Pinewood derby
+Trail biking
+Spinning
+Circuit racing
+Pumptrack
+Buttboarding
+Dune Bashing
+Desert Racing
+Ice Racing
+Ice Driving
+Slow cycling
+Quadrathlon
+Triathlon relay
+Para Badminton
+Para Table Tennis
+Para Archery
+Wheelchair netball
+Wheelchair bowls
+Balance bike racing
+Freeline skating
+Stunt driving
+street racing
 
 [drop]
 street hockey

@@ -29,6 +29,63 @@ musubi
 malasadas
 bananas
 acai bowl
+kalua pig and cabbage
+tropical fruit
+papaya
+passion fruit
+guava
+--- 30
+star fruit
+dragon fruit
+lychee
+coconut shrimp
+coconut water
+coconut milk
+hawaiian barbecue
+teriyaki chicken
+fried rice
+roast pig
+crab
+lobster
+mochi
+taro
+breadfruit
+kona coffee
+pineapple juice
+pineapple upside down cake
+grilled pineapple
+pineapple fried rice
+macadamia nut cookies
+chocolate covered macadamia nuts
+chicken katsu
+sushi
+ramen
+tuna poke
+squid
+tako poke
+garlic shrimp
+hawaiian ham
+sweet potatoes
+ice cream
+smoothie
+sugarcane
+manapua
+banana bread
+pulled pork
+fish tacos
+avocado
+fruit salad
+tropical fruit salad
+coconut cream pie
+limu
+salmon poke
+banana pancakes
+spam and eggs
+hawaiian burger
+fried chicken
+portuguese sausage
+kalbi ribs
+pog juice
 
 [gem]
 haupia
@@ -44,27 +101,18 @@ Ahi tuna
 Ahi poke
 Spam musubi
 Shoyu chicken
-Garlic shrimp
-Shrimp truck shrimp
-Butter garlic shrimp
+Garlic shrimp|giovannis shrimp|shrimp truck|garlic butter shrimp|north shore shrimp|butter garlic shrimp|spicy garlic shrimp|kahuku shrimp|shrimp truck shrimp
 Mochiko chicken
-Chicken adobo
-Pork adobo
-Kalbi
 Bulgogi
 Meat jun
 Korean chicken
-Teri burger
-Teriyaki burger
-Saimin noodles
+Teri burger|teriyaki burger
 Fried saimin
 Udon
 Somen salad
 Pancit
 Lechon
 Lechon kawali
-Pinakbet
-Dinuguan
 Bibingka
 Halo-halo
 Turon
@@ -76,7 +124,6 @@ Butter mochi
 Mochi ice cream
 Okinawan sweet potato|purple sweet potato
 Okinawan sweet potato pie
-Haupia squares
 Haupia cake
 Coconut cake
 Lilikoi chiffon pie
@@ -88,23 +135,18 @@ Guava juice
 Guava bread
 Mango bread
 Pineapple bread
-Sweet bread|Hawaiian sweet bread
 Portuguese sweet bread|pao doce
 Malasada with haupia filling
-Cream puffs
-Coco puffs
-Liliha Bakery coco puffs
+Coco puffs|liliha bakery coco puffs|cream puffs
 Shave ice with ice cream
 Shave ice with azuki beans
 Azuki beans
-Mochi balls
 Arare|kakimochi
 Rice crackers
 Furikake popcorn
 Hurricane popcorn
 Taro chips
-Maui-style potato chips|Maui chips
-Kettle chips
+Maui-style potato chips|Maui chips|kettle chips|hawaiian kettle chips
 Dried mango
 Dried cuttlefish|dried aku
 Dried squid
@@ -112,16 +154,11 @@ Beef jerky
 Pipi kaula
 Smoked meat
 Kalua pig and cabbage
-Pork laulau
-Chicken laulau
 Pulehu ribs
 Pulehu steak
 Huli huli pork
 Rotisserie chicken
-Chicken teriyaki plate
-Mixed plate
-Mini plate
-Bento
+Bento|bento box
 Musubi bento
 Chicken katsu curry
 Katsu curry
@@ -143,7 +180,6 @@ Shoyu poke
 Spicy ahi poke
 Limu poke
 Inamona poke
-Hawaiian-style poke
 Oyster poke
 Octopus|tako
 Raw fish
@@ -161,26 +197,19 @@ Black cod
 Smoked marlin
 Smoked ahi
 Fish jun
-Crab legs
+Crab legs|crab cakes
 Kona lobster
 Kona kampachi
 Abalone
-Shrimp scampi
-Kahuku shrimp
-Giovanni's shrimp
-Spicy garlic shrimp
 Coconut crab
 Sea urchin|uni
 Wana
 Seaweed
-Ogo
-Haupia pudding
 Taro rolls
 Taro bread
 Taro pancakes
 Taro ice cream
 Taro mochi
-Kulolo bars
 Ulu|breadfruit fries
 Breadfruit chips
 Mamaki tea
@@ -193,11 +222,9 @@ Lilikoi ice cream
 Guava ice cream
 Mango ice cream
 Haupia ice cream
-Dole pineapple
 Maui Gold pineapple
 Sugar loaf pineapple
 White pineapple
-Kona coffee beans
 Maui coffee
 Ka'u coffee
 Molokai coffee
@@ -205,7 +232,6 @@ Hawaiian chocolate
 Big Island honey
 Ohelo berries
 Mountain apple|ohia ai
-Lychee nuts
 Rambutan
 Longan
 Jackfruit
@@ -213,8 +239,6 @@ Soursop
 Mangosteen
 Abiu
 Avocado
-Coconut meat
-Fresh coconut
 Coconut candy
 Candied ginger
 Pickled mango
@@ -230,9 +254,7 @@ Umeboshi
 Ochazuke
 Onigiri
 Spam onigiri
-Spam katsu
 Spam fried noodles
-Spam tempura
 Spam saimin
 Spam and rice
 Spam burger
@@ -249,14 +271,11 @@ Chicken musubi
 Bacon musubi
 Tuna musubi
 Spam egg musubi
-Loco moco with gravy
 Loco moco burger
 Hamburger steak
 Beef stew
 Hawaiian beef stew
-Chili rice
 Chili and rice
-Chili frank
 Oxtail stew
 Pig feet soup
 Chicken papaya soup
@@ -279,22 +298,13 @@ Gau gee
 Pork hash
 Siu mai|shumai
 Char siu|char siu pork
-Char siu bao
-Manapua with char siu
-Baked manapua
 Dim sum
 Jai
-Crack seed candy
-Okinawan donuts
 Pork tofu
 Chili pepper water
 Kiawe honey
-Pineapple chunks
-Pineapple spears
 Pineapple sorbet
 Dole Whip float
-Matsumoto shave ice
-Snow cone
 Mango smoothie
 Pineapple smoothie
 Lilikoi smoothie
@@ -311,60 +321,40 @@ Shrimp tempura
 Fried chicken
 Korean fried chicken
 Mochiko fried chicken
-L&L chicken katsu
-Zippy's chili frank plate
-Teri beef
-Teri chicken
-Teriyaki steak
+Teriyaki steak|teriyaki
 Ribeye steak
 Prime rib
-Hawaiian ribs
 Kalua turkey
-Luau pig
-Imu pork
-Roast pig
-Luau stew
+Roast pig|luau pig|suckling pig|roast pork|imu pork|pig|whole pig|pig roast|luau pork|roasted pig|roasted pork
 Chicken luau
 Lu'au leaves|taro leaves
 Coconut bread
-Coconut cream pie
+Coconut cream pie|coconut pie|coconut custard pie
 Banana cream pie
 Macadamia nut pie
 Macadamia nut brittle
-Macadamia nut candy
 Macadamia nut butter
-Honey roasted macadamia nuts
 Maui onion chips
-Maui onion rings
-Onion rings
-Kalo
 Mochi waffles
-Malasada donuts
 Leonard's malasadas
 Pineapple jam
 Coconut syrup pancakes
 Guava pancakes
-Macadamia pancakes
 Hawaiian sweet rolls
-King's Hawaiian rolls
 Hawaiian bread
-Sweet bread French toast
-Hawaiian French toast
-Spam breakfast
-Portuguese sausage breakfast
+Sweet bread French toast|hawaiian french toast
 Pork and peas
 Garlic rice
 Furikake rice
-Brown rice
 Sticky rice
 Coconut rice pudding
 Haupia mochi
-Tropical fruit salad
+Tropical fruit salad|fruit bowl|tropical fruit bowl
 Fruit salad
 Pineapple boat
 Pineapple salsa
 Mango salsa
-Grilled pineapple
+Grilled pineapple|bbq pineapple|roasted pineapple
 Fried bananas
 Banana lumpia
 Ono tacos
@@ -373,21 +363,154 @@ Poke tacos
 Coconut chicken
 Pineapple chicken
 Hawaiian chicken
-Hawaiian meatballs
 Sweet and sour pork
 Sweet and sour chicken
 Pineapple glazed ham
 Teriyaki meatballs
 Huli huli wings
 Hawaiian kebabs
-Lilikoi butter on toast
 Pancakes
 Kona coffee chocolate
-Chocolate macadamia cookies
-Shortbread cookies
 Big Island Candies
 Senbei
 Mochi crunch
 Haupia cookies
 Pineapple cookies
 Coconut cookies
+Tropical fruit|fruit|fresh fruit|exotic fruit|tropical fruits
+Hula pie
+Puka dog|hawaiian hot dog
+Cone sushi|inari|inari sushi|inarizushi
+Pineapple cake
+Chocolate haupia cream pie|teds bakery pie
+Kalua pork sliders|kalua pork sandwich|pulled pork sliders
+Poi donuts|poi doughnuts|holey grail donuts
+Taro donuts|taro doughnuts
+Coconut pancakes
+Macadamia crusted mahi mahi|macadamia nut crusted mahi mahi|macadamia nut crusted fish
+Yellowfin tuna|yellowfin
+Dried pineapple
+Longanisa
+spam|spam slices|spam spread|deep fried spam|spam fries|spam on a stick|spam fritter|spam tempura|spam katsu|spam sandwich and rice|spam masubi|spam musubis
+poke|hawaiian poke|hawaiian poke salad|hawaiian style poke|poke bowls|poki bowl|hawaiian poke bowl
+tuna poke|ahi poke bowl|tuna poke salad
+salmon poke|salmon poke bowl
+mac salad|hawaiian mac salad|hawaiian macaroni salad|hawaiian potato mac salad
+shaved ice|snow cone|hawaiian shave ice|hawaian shave ice|hawaiian shaved ice|matsumoto shave ice|snow cones|shaved iced|shave ice hawaii
+hawaiian rolls|kings hawaiian rolls|hawaii roll|sweet bread|hawaiian sweet bread
+malasadas|hawaiian malasada|malasada donuts|malasada puffs|leonards|malasada donut|malasadas from leonards
+plate lunch|hawaiian plate lunch|mixed plate|mini plate
+haupia|coconut haupia|haupia squares|haupia pudding|coconut pudding|coconut cake
+saimin|saimin hawaii|saimin noodles|siamin|hawaiian noodles
+dole whip|dole whip swirl
+kona coffee|kona blend|kona coffee beans|hawaiian coffee
+spam and eggs|spam and eggs and rice|spam breakfast|hawaiian breakfast
+spam fried rice|hawaiian fried rice
+lau lau|pork laulau|chicken laulau
+huli huli chicken|huli huli|huli huli sauce|huli chicken|hula chicken
+teriyaki beef|teri beef
+teriyaki chicken|teri chicken|chicken teriyaki plate
+loco moco|loco moco with gravy
+adobo|chicken adobo|pork adobo
+mochi|mochi balls|butter mochi cake
+zippys chili|chili rice|chili frank|zippys chili frank plate|zippys
+pineapple|dole pineapple|pineapple chunks|pineapple spears|fresh pineapple|pinapple|hawaiian pineapple
+portuguese sausage|portuguese sausage breakfast
+chicken katsu|l and l chicken katsu|katsu|katsu chicken
+crack seed|crack seed candy
+macadamia nuts|honey roasted macadamia nuts|macadamia|macadamia nut|mac nut|mac nuts|macademia nuts
+macadamia nut cookies|chocolate macadamia cookies
+chocolate covered macadamia nuts|hawaiian host|chocolate covered macadamias|chocolate macadamia nuts|macadamia chocolates|hawaiian macadamia|macadamia nut candy|macadamia nut chocolate|macadamia nut chocolates|chocolate macadamias
+macadamia nut pancakes|macadamia pancakes
+lychee|lychee nuts
+coconut|coconut meat|fresh coconut|coconuts
+taro|kalo|taro root
+squid luau|luau stew
+honolulu cookie|shortbread cookies
+Lilikoi butter|lilikoi butter on toast
+andagi|sata andagi|okinawan donuts
+manapua|manapua with char siu|baked manapua|char siu bao|pork buns|pork bun|steamed pork buns
+kalbi ribs|kalbi|short ribs|korean short ribs
+kulolo|kulolo bars
+maui onion|maui onion rings
+hawaiian barbecue|hawaiian ribs|bbq|barbecue|barbeque|l and l|hawaiian bbq chicken
+Po'e|ko elepalau
+limu|ogo|seaweed salad
+fish|seafood|fresh fish|grilled fish|fresh seafood
+pork|kahlua pork|kahlua pig|kalua|kalua pork and cabbage
+mahi mahi|mahi|mahimahi
+hawaiian pizza|pineapple pizza|ham and pineapple pizza|ham and pineapple|pineapple and ham pizza
+acai bowl|acai|acai bowls|acia bowl
+lomi lomi salmon|lomi lomi|lomi
+poi|poy|taro poi
+bananas|banana
+papaya|papayas|pawpaw
+shrimp|prawns|grilled shrimp|shrimp plate
+mango|mangoes|mangos|fresh mango
+chi chi dango|chichi dango
+musubi|musubis|rice ball
+Hawaiian ham|ham
+
+[drop]
+shrimp|garlic shrimp
+toast hawaii
+falooda
+khichri
+cellophane noodles
+coconut jam
+curry goat
+otai
+ota ika
+fried plantain
+bhendi fry
+majjige huli
+mitihue
+taioro
+rosette
+croque hawaii
+hawaiian haystacks
+jello poke salad
+pumpkin spice spam
+blue hawaiian
+hawaiian punch
+spam fritter sandwich
+dole whip nachos
+spam slices
+spam spread
+deep fried spam
+spam fries
+spam on a stick
+spam fritter
+hawaiian poke
+hawaiian poke salad
+ahi poke bowl
+tuna poke salad
+salmon poke bowl
+hawaiian mac salad
+hawaiian macaroni salad
+hawaiian potato mac salad
+hawaiian shave ice
+hawaian shave ice
+hawaiian shaved ice
+hawaii roll
+hawaiian malasada
+malasada puffs
+hawaiian plate lunch
+coconut haupia
+coconut pudding
+saimin hawaii
+dole whip swirl
+kona blend
+hawaiian coffee
+spam and eggs and rice
+hawaiian breakfast
+hawaiian fried rice
+huli huli
+suckling pig
+roast pork
+butter mochi cake
+hawaiian host
+hawaiian macadamia
+sata andagi
+hawaiian kettle chips
+ko elepalau

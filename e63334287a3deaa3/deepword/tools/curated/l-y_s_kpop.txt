@@ -32,6 +32,39 @@ My Universe
 Pretty Savage
 Fire
 Stay Gold
+Kill This Love
+Seven
+--- 30
+APT.
+Money
+Solo
+Lalisa
+Flower
+Standing Next to You
+Like Crazy
+Euphoria
+Save Me
+Not Today
+Run BTS
+Yet to Come
+Swim
+Typa Girl
+Sour Candy
+Stay
+Kick It
+Run
+Dope
+Magic Shop
+Epiphany
+Serendipity
+Butterfly
+Anpanman
+Go Go
+Who
+Mantra
+Like Jennie
+Ready for Love
+Hooligan
 
 [gem]
 Boy in Luv
@@ -44,13 +77,13 @@ Really
 [add]
 Kill This Love
 Sour Candy
-Typa Girl
+Typa Girl|type of girl
 So Hot
 Intro O RUL8 2|o rul8 2
 We On
 If I Ruled the World
 Coffee
-Cypher Pt 1|bts cypher pt 1
+Cypher Pt 1|bts cypher pt 1|cypher
 Cypher Pt 2|bts cypher pt 2
 Cypher Pt 3|bts cypher pt 3|cypher pt 3 killer
 Cypher 4|bts cypher 4|cypher pt 4
@@ -97,7 +130,7 @@ Skit
 Born Singer
 Your Eyes Tell
 Dream Glow
-Zero O'Clock
+Zero O'Clock|0000
 Idol ft Nicki Minaj
 Come Back Home
 Christmas Day
@@ -213,7 +246,7 @@ Tonight
 Don't Say You Love Me
 Loser
 Rope It
-You and Me|you & me
+You and Me|you & me|jennie you and me
 ExtraL|extra l
 Love Hangover
 Handlebars
@@ -257,3 +290,45 @@ Your Love
 Hugs and Kisses
 Tears
 Intro What Am I to You
+Body to Body
+Aliens
+No. 29|number 29
+Merry Go Round
+Normal
+Like Animals
+They Don't Know 'Bout Us|they dont know about us
+One More Night
+Please
+Into the Sun
+Come Over
+Go
+Me and My
+Let Go
+Lights
+Where You From
+Would You Turn Off Your Cellphone?|turn off your cellphone
+2nd Grade|second grade
+Outro: Circle Room Cypher|circle room cypher
+Intro: Ringwanderung
+Outro: Crack
+With Seoul
+Perfect Christmas
+DDU-DU DDU-DU|dududu|ddu du|dudu dudu|du du
+Boy with Luv|boy w luv|a boy with luv
+Blood Sweat & Tears|blood sweat tears
+Boombayah|boombaya|bombayah
+Boy in Luv|boy in love
+I Need U|i need you
+Mikrokosmos|microcosmos|microkosmos
+See U Later|see you later
+APT.|rose apt|apartment|apateu
+Set Me Free Pt. 2|set me free
+Answer: Love Myself|love myself
+Airplane Pt. 2|airplane
+We Are Bulletproof Pt. 2|we are bulletproof|bulletproof
+Boyz With Fun|boys with fun|fun boyz
+As If It's Your Last|like its your last|as if its the last
+Dynamite|dinomite|dynomite
+How You Like That|how do you like that
+Permission to Dance|permission 2 dance
+Blood Sweat & Tears|blood sweat and tear

@@ -12,7 +12,6 @@ Box ball
 Blow football
 Paper football|finger football|flick football
 Cannonball diving|cannonball|cannonballing|cannonball contest|splashdiving|manu
-Hoverboarding|hoverboard racing|hoverboard
 Balance boarding|balance board|rola bola|indo board
 Board breaking|breaking boards|brick breaking
 Sleigh racing|sleigh riding|sleigh ride|horse drawn sleigh
@@ -29,7 +28,6 @@ Corgi racing
 Cockroach racing|roach racing
 Cat showing|cat shows|cat show
 Octopus wrestling
-Goat yoga
 Ferret legging
 Birdwatching|birding|bird spotting|twitching
 Crabbing|crab fishing|crab catching
@@ -65,3 +63,16 @@ Team sprint
 Circuit training|circuits|cross training
 Hen racing|chicken racing|hen race
 Duck racing|duck race|duck races
+Nerf war|nerf wars|nerf|nerf battle|nerf gun fight|nerf guns
+Box hockey|nok hockey|knock hockey
+Tip cat|tipcat
+Water sliding|water slide|water slides|waterslide|waterslides|water slide racing
+Belly flop contest|belly flop|belly flops|belly flopping
+Balance bike racing|balance bike|balance bikes|strider racing|strider bike racing
+Freeline skating|freeline skates|freeskates
+Stunt driving|precision driving|car stunts
+Salsa dancing|salsa|salsa dance
+Swing dancing|swing dance
+Sword dancing|sword dance
+Six a side football|six a side|six a side soccer|6 a side football|6 a side
+Softball throw

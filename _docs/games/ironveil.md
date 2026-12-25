@@ -229,7 +229,8 @@ the east end is clear there is a checkpoint behind its sentry box, out of sight 
 machine gun in the north-west nest covers the length of the bridge and can't be flanked, so it is a job for the
 rifle or a grenade. Part two: hold the bridge through three counter-attacks from the west bank (each start is a
 checkpoint; soldiers can only cross by the bridge); ammunition is stacked at the east sandbags (walk up to it, every
-20 s); the last attack brings mortars (a thump, then a bomb where you stood 2.6 s before). When the third attack is
+20 s); the last attack brings mortars (a thump, then a bomb where you stood 2.6 s before; see "Mortar bombs" below).
+When the third attack is
 beaten a tank of ours (plain olive, no markings) comes up the east road and the mission ends where you stand.
 
 **Mission 3, Rail Yard** (`js/maps/railyard.js`; December 2026): the next night, in the rain, a rail yard on the
@@ -1325,6 +1326,12 @@ checked by itself (`CAMPAIGN=1` leaves Warzone out, which halves the time). The 
 lines to the left of the buttons, Hit among them (until 25 December 2026 one long line that ran over Nade, Load, Aim and Jump,
 the buttons you need just then), and sideways under 760 px wide the gun's name is left out: the radio's words ran over it.
 
+**The notch (25 December 2026; test: `phone.js notch`).** What is drawn in play keeps `--gl`, `--gr`, `--gt` and `--gb` from the
+edges, which are at least what the phone keeps for itself (`safe-area-inset-*`); every card (`.card-wrap`: Settings, Controls,
+Missions, Story, the pause menu, the results, Warzone's room and last screen) has it as padding. Until then the cards had
+20 px, or 8 above and below sideways, so on an iPhone held sideways the words in Settings were under the notch and its last
+rows under the bar at the bottom.
+
 **A long goal on a phone (24 December 2026; test: `phone.js words`).** The goal at the top left takes three or four
 lines there. `hud.js` measures where it ends (`--ob`) and the radar, the health bar, the clock, the bar of whoever you
 look after and, upright, the compass and the radio hang from `--ru` (`index.html`), which is never above that; they used
@@ -1366,6 +1373,14 @@ a new line comes up or the screen changes size), and it drew the compass again e
 0.03 degrees or a marker has changed). With the processor slowed four times: 4.0 to 3.4 ms a frame turning, 3.4 to 1.4 standing
 still; with the canvas drawing counted in, about 30% less turning and over 80% less standing still. Tried and dropped: copying
 the ticks from a strip drawn once, faded at the ends with `destination-in`; that costs twice what the blurred ticks do.
+
+**Mortar bombs (25 December 2026; test: `tests/bombs.js`).** One rule in all four missions that drop them near you (Bridge
+at Dawn, The Radio Mast, The Crossroads, The Clocktower): a bomb whistles on its way down (`incoming`), hurts only with a clear
+line from the burst to you, and, from a second and a half before it lands, within 9 m and on your level, has the grenade's
+arrow and the words "Incoming! Get away" (`hud.js` reads the mission's `bombs()`, those in the air). Until then the first two
+only had a thump far off, the bomb came down where you had just been with nothing to say so, and it hurt you through a
+wall. Those that are part of the story (the two on the belfry, the ships' shells at The Battery, which never fall near
+you) have no arrow. A new mission with bombs needs `bombs: () => list` of `{x, z, t}` (`y` if not on the ground).
 
 **Shots from somebody you cannot see (25 December 2026; test: `play.js --numbers`).** A soldier outside your view used to hit
 as often as one in front of you. Now (`fromUnseen`, `js/enemy.js`; numbers in `T.unseen`) his first shot, or his whole first
@@ -2041,3 +2056,9 @@ are clamped to the map and pushed out of solid boxes too (not ramps: each player
 those), so a corner cut between two updates, or a late update carried on, never draws (or lets you shoot) someone
 inside a wall. Shots are rays tested against every solid, ramp surface, the floor and the ceiling before players, so
 they can't pass through walls or builds.
+
+**Small phones (24 December 2026).** The low-screen HUD rules need `orientation:landscape`: the smallest phones held upright are as low. Upright, Hold
+sits under Aim: it lay under Nade, so planting a charge could throw a grenade. The map's words are scaled with the map and
+skipped where two would lie over each other.
+Switching language changes the words on the screen at once, in a versus game too (`MP.relang`). `tests/phone.js buttons`
+looks at the buttons on ten phone shapes in both languages, and at the size of the map's words.

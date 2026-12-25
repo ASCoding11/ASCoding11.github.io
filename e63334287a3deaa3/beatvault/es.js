@@ -21,6 +21,8 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Tap to jump · hold to keep hopping': 'Toca para saltar · mantén para seguir saltando',
   'Space or click to jump · hold to keep hopping': 'Espacio o clic para saltar · mantén para seguir saltando',
   'Practice: checkpoints save themselves; Save point adds one': 'Práctica: los puntos de control se guardan solos; Guardar punto agrega uno',
+  '{k} to jump · hold to keep hopping': '{k} para saltar · mantén para seguir saltando',
+  'Practice: checkpoints save themselves; {a} adds one, {b} removes it': 'Práctica: los puntos de control se guardan solos; {a} agrega uno, {b} lo quita',
   'Practice: checkpoints save themselves; Z adds one, X removes it': 'Práctica: los puntos de control se guardan solos; Z agrega uno, X lo quita',
   'New best: {p}%': 'Nuevo récord: {p}%', 'Land first': 'Primero aterriza', 'Checkpoint': 'Punto de control', 'Checkpoint removed': 'Punto de control quitado',
   'Gold disc!': '¡Disco de oro!', 'Sound on': 'Sonido activado', 'Sound off': 'Sonido desactivado',

@@ -218,7 +218,6 @@ highland games
 tug of war
 wrestling
 Mud Run
-Obstacle Racing
 Cross Country Running
 Road Running
 Half Marathon
@@ -261,7 +260,6 @@ Speedcubing
 Snow Rugby
 Snow Football
 Pond Hockey
-Trampoline gymnastics
 Canoe marathon
 Wildwater canoeing
 Canoe freestyle
@@ -445,7 +443,6 @@ stand up paddleboarding
 five a side football
 touch rugby
 squash 57
-kegeln
 rope skipping
 trampolining
 dancesport
@@ -521,7 +518,7 @@ acro dance
 wheelchair dance
 roller dance
 ice dance
-ice theatre
+Theatre on ice
 solo ice dance
 ice skating
 freestyle wrestling
@@ -531,12 +528,12 @@ submission wrestling
 sport jujitsu
 judo kata
 shotokan karate
-kyokushin karate
+Kyokushin
 enshin karate
 ashihara karate
 full contact karate
 combat jiu jitsu
-savate boxing
+Savate
 bare knuckle boxing
 shoot boxing
 american kickboxing
@@ -566,7 +563,6 @@ trick shot pool
 table hockey
 bubble hockey
 table shuffleboard
-candlestick bowling
 nine pin bowling
 chess960
 blitz chess
@@ -672,7 +668,6 @@ windsurf slalom
 speed sailing
 freestyle kayaking
 surf kayaking
-kayak polo
 kayak cross
 boatercross
 waveski
@@ -691,7 +686,6 @@ jet ski freestyle
 jet surfing
 hydrofoiling
 efoiling
-canyoneering
 big game fishing
 bowfishing
 beach water polo
@@ -800,3 +794,8 @@ artistic swimming
 scuba
 snorkelling
 boogie boarding
+prizefighting
+dive
+hurley
+wakeboard
+walking soccer

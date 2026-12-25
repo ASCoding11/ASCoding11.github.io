@@ -78,8 +78,6 @@ island fox
 # A South American fox that eats crabs on muddy shores.
 crab eating fox
 
-[deep]
-
 [add]
 Northern kit fox
 San Clemente Island fox
@@ -89,9 +87,7 @@ Cozumel fox
 Sacramento Valley red fox
 Caucasian wolf
 Central Asian wolf
-Indian gray wolf
-Persian wolf
-Iranian wolf
+Persian wolf|iranian wolf
 Pakistan wolf
 Chinese wolf
 Korean wolf
@@ -101,9 +97,8 @@ Fraser Island dingo|kgari dingo
 Alpine dingo
 Caucasian jackal
 Himalayan jackal
-Indochinese jackal
+Indochinese jackal|siamese jackal
 Serengeti jackal
-Egyptian jackal
 Somali jackal
 Moroccan jackal
 Algerian wolf
@@ -111,8 +106,6 @@ Atlas fox
 Barbary fox
 Nile fox
 Kashmir fox
-Montane red fox
-Cascade fox
 Newfoundland red fox
 Nova Scotia red fox
 Kodiak fox
@@ -120,7 +113,6 @@ Pribilof Islands arctic fox|pribilof fox
 Commander Islands arctic fox|commander fox
 Iceland arctic fox|icelandic fox
 Greenland arctic fox
-Hokkaido red fox
 Korean red fox
 Mexican gray wolf
 Vancouver Island wolf
@@ -148,7 +140,6 @@ Cynarctus
 Protocyon
 Theriodictis
 Dusicyon
-Falkland wolf|warrah|antarctic wolf|falkland islands fox
 Sardinian dhole
 European dhole
 Cave fox
@@ -158,8 +149,6 @@ West African golden wolf
 Tibetan red fox
 Indian desert fox
 Marble fox
-Asian golden jackal
-Sri Lankan golden jackal
 Mearns's coyote
 Mexican coyote
 Belize coyote
@@ -171,7 +160,6 @@ Lower California coyote
 Mountain coyote
 Northern coyote
 Southeastern coyote
-Texas plains coyote
 Tiburon Island coyote
 # Other names people type.
 wolf|wolfe|she wolf
@@ -195,7 +183,7 @@ african wolf|golden wolf
 ethiopian wolf|abyssinian wolf|simien wolf|ethiopian jackal
 falkland islands wolf|falklands fox
 Ezo red fox|hokkaido fox|ezo fox
-Japanese red fox|japanese fox
+Japanese red fox|japanese fox|hondo fox
 Interior Alaskan wolf|alaskan wolf
 Northwestern wolf|canadian timber wolf|alaskan timber wolf|rocky mountain wolf
 Great Plains wolf|buffalo wolf|plains wolf
@@ -215,16 +203,11 @@ Scandinavian wolf
 Finnish wolf
 Polish wolf
 Balkan wolf
-Alpine wolf
 Irish wolf
 Scottish wolf
 British wolf
-Sea wolf
-Coastal wolf
 Mississippi Valley red wolf
 Austro-Hungarian wolf
-Spanish wolf
-Chanco wolf
 Pleistocene coyote
 San Pedro Martir coyote
 Lower Rio Grande coyote
@@ -260,7 +243,7 @@ North Caucasian fox
 Trans-Caucasian montane fox
 Turkestan fox
 Ussuri fox
-Northern plains fox
+Northern plains fox|royal fox
 Labrador fox
 British Columbian fox
 Kenai Peninsula fox
@@ -275,11 +258,8 @@ Florida gray fox
 Eastern gray fox
 Townsend's gray fox
 Wisconsin gray fox
-Royal fox
-King fox
 Balochistan fox
 Andean wolf
-Maikong
 Ussuri raccoon dog
 Korean raccoon dog
 Chinese raccoon dog
@@ -289,7 +269,6 @@ East African black-backed jackal
 Sundevall's jackal
 Reed wolf
 Persian jackal
-Siamese jackal
 Mountain wolf
 Arno River dog
 Hare-eating coyote
@@ -329,16 +308,10 @@ Nurocyon
 Prototocyon
 Metalopex
 Tweed wolf
-Pampas gray fox
-Indian plains wolf
 Iranian jackal
-Variegated wolf
-Rueppell's sand fox
-Hondo fox
-Burnt fox
-Brant fox
+Brant fox|burnt fox
 Samson fox
-Feral dog
+Feral dog|stray dog|feral dogs
 Prohesperocyon
 Lycaon sekowei
 Lycaon lycaonoides
@@ -356,6 +329,32 @@ Speothos pacivorus
 Vulpes alopecoides
 Vulpes praeglacialis
 Ferrucyon
+Wolfdog|wolf dog hybrid|wolf hybrid
+Carolina dog|american dingo
+Mongolian wolf|wooly wolf|chanco wolf
+Northwestern wolf|canadian wolf
+South American fox|zorro
+gray wolf|canis lupus|lobos
+red fox|vulpes vulpes
+coyote|kiyote|ciyote|coyotee|cyote|kayote
+jackal|jackell|jacal
+fennec fox|fennick fox|fenneck fox|phennec fox
+dingo|dingos|dingoes
+Falkland Islands wolf|falkland wolf|antarctic wolf
+Rüppell's fox|rueppells sand fox
+indian wolf|indian gray wolf|indian plains wolf
+golden jackal|asian golden jackal
+Vancouver Coastal Sea wolf|sea wolf|coastal wolf
+Crab-eating fox|maikong
+iberian wolf|spanish wolf
+Italian wolf|alpine wolf
+Ezo red fox|hokkaido red fox
+Cascade red fox|cascade fox
+pampas fox|pampas gray fox
+Egyptian wolf|egyptian jackal
+Sri Lankan jackal|sri lankan golden jackal
+Rocky Mountain red fox|montane red fox
+Plains coyote|texas plains coyote
 
 [drop]
 # A group name, not an animal.

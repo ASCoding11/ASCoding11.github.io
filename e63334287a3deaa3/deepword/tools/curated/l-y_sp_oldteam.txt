@@ -1,5 +1,5 @@
 list: y_sp_oldteam
-# Name a pro sports team that has moved cities, changed its name or no longer exists
+# Name a pro sports team that used to have another name or city, or is gone now
 
 [said]
 Seattle SuperSonics
@@ -32,6 +32,13 @@ Washington Senators
 Milwaukee Braves
 Kansas City Athletics
 Minnesota North Stars
+Winnipeg Jets
+California Angels
+--- 30
+Kansas City Kings
+Philadelphia Athletics
+New York Giants baseball
+Boston Braves
 
 [gem]
 Decatur Staleys
@@ -142,7 +149,7 @@ Birmingham Barracudas
 Memphis Mad Dogs
 Montreal Concordes
 Edmonton Eskimos
-New York Giants baseball|new york giants
+New York Giants baseball|new york giants|san francisco giants|sf giants
 Boston Bees
 Boston Doves
 Boston Rustlers
@@ -241,7 +248,7 @@ Victoria Cougars
 Vancouver Millionaires
 Kenora Thistles
 Montreal Victorias
-Montreal Impact
+Montreal Impact|cf montreal
 Chicago Sting
 Fort Lauderdale Strikers
 Tulsa Roughnecks
@@ -273,7 +280,7 @@ Colorado Caribous
 Calgary Boomers
 Western New York Flash
 FC Kansas City
-Sky Blue FC
+Sky Blue FC|gotham fc
 Atlanta Beat
 Philadelphia Independence
 magicJack
@@ -297,3 +304,64 @@ Border Reivers
 London Wasps|wasps
 Worcester Warriors
 London Irish
+Winnipeg Jets|jets|winnipeg
+Colorado Rockies|new jersey devils|rockies
+Cleveland Browns|browns|old cleveland browns
+Baltimore Ravens|ravens
+Birmingham Stallions|stallions
+Oakland Raiders|raiders|las vegas raiders|la raiders|vegas raiders
+San Diego Chargers|chargers|los angeles chargers|la chargers
+St. Louis Rams|rams|los angeles rams|la rams
+Houston Oilers|oilers|tennessee titans|titans
+Baltimore Colts|colts|indianapolis colts
+New Jersey Nets|nets|brooklyn nets|jersey nets
+Montreal Expos|washington nationals|nationals
+Oakland Athletics|as|athletics|oakland a s
+Seattle SuperSonics|seattle sonics|super sonics|seattle|oklahoma city thunder|okc thunder|okc|thunder
+Cleveland Indians|guardians|cleveland guardians
+Dallas Texans|kansas city chiefs|chiefs
+New Orleans Jazz|utah jazz|jazz
+Vancouver Grizzlies|memphis grizzlies|grizzlies
+Houston Colt .45s|houston astros|astros|colt 45s
+Minneapolis Lakers|lakers|los angeles lakers|la lakers
+Brooklyn Dodgers|dodgers|la dodgers|los angeles dodgers|brooklyn
+Boston Patriots|new england patriots|patriots
+Quebec Nordiques|quebec|colorado avalanche|avalanche
+Hartford Whalers|hartford|carolina hurricanes|hurricanes
+New Orleans Hornets|new orleans pelicans|pelicans
+Milwaukee Braves|atlanta braves|braves
+Washington Senators|minnesota twins|twins|texas rangers|senators
+Seattle Pilots|milwaukee brewers|brewers
+St. Louis Browns|baltimore orioles|orioles
+Florida Marlins|miami marlins|marlins
+Tampa Bay Devil Rays|tampa bay rays
+California Angels|los angeles angels|la angels|angels
+San Diego Clippers|clippers|la clippers|los angeles clippers
+Kansas City Kings|sacramento kings|kings
+San Diego Rockets|houston rockets|rockets
+St. Louis Hawks|atlanta hawks|hawks
+Syracuse Nationals|philadelphia 76ers|sixers|76ers
+Fort Wayne Pistons|detroit pistons|pistons
+San Francisco Warriors|golden state warriors|warriors
+Washington Bullets|bullets|washington wizards|wizards
+Charlotte Bobcats|charlotte hornets|hornets
+Atlanta Flames|calgary flames|flames
+Minnesota North Stars|dallas stars|minnesota stars
+Arizona Coyotes|utah mammoth
+Mighty Ducks of Anaheim|mighty ducks|anaheim ducks|ducks
+Washington Football Team|washington commanders|commanders
+Phoenix Cardinals|arizona cardinals|st louis cardinals|cardinals
+Decatur Staleys|chicago bears
+New York Titans|new york jets
+Portsmouth Spartans|detroit lions
+New York Highlanders|new york yankees|yankees
+Boston Americans|boston red sox|red sox
+Kansas City Wizards|sporting kc|sporting kansas city
+Dallas Burn|fc dallas
+MetroStars|new york red bulls|ny metrostars
+Tulsa Shock|dallas wings
+San Antonio Silver Stars|las vegas aces
+Orlando Miracle|connecticut sun
+New York Cosmos|cosmos|ny cosmos
+Los Angeles Xtreme|la xtreme
+Ottawa Senators|old ottawa senators

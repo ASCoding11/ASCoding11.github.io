@@ -1,0 +1,49 @@
+// Gridpop: pieces dragged onto an 8 by 8 board
+const place = async (t, slot, r, c) => { const [a, b] = await t.eval(([s, r, c, f]) => [__gp.slotCenter(s), __gp.dropPoint(s, r, c, f)], [slot, r, c, t.touch]); await t.drag(a.x, a.y, b.x, b.y, 200); await t.run(700); };
+// the first piece of the tray that fits somewhere, put there
+const any = async t => { const m = await t.eval(() => { const s = __gp.st; for (let i = 0; i < 3; i++) if (s.tray[i]) for (let r = 7; r >= 0; r--) for (let c = 0; c < 8; c++) if (__gp.canPlace(s.board, __gp.BY_ID[s.tray[i].s], r, c)) return [i, r, c]; }); await place(t, ...m); };
+// a game with these squares taken (a test of row and column) and these pieces in the tray
+const put = (t, taken, tray, o = {}) => t.eval(([f, tray, o]) => { const f2 = (0, eval)('(' + f + ')'), board = []; for (let i = 0; i < 64; i++) board.push(f2(i >> 3, i & 7) ? 1 + i % 3 : 0); __gp.load({ board, tray: tray.map(s => s && { s, c: 5 }), score: 0, combo: 0, miss: 0, moves: 9, ...o }); }, [taken.toString(), tray, o]);
+const board = t => t.eval(() => __gp.st.board.flatMap((x, i) => (x ? [i] : [])));
+// two holes in every row and column, none beside another: once one is filled nothing but a single square fits
+const holes = (r, c) => c !== r && c !== (r + 4) % 8, lose = async t => { await put(t, holes, ['dot', 'sq2', null], { score: 400 }); await place(t, 0, 0, 0); await t.needs(() => !document.querySelector('#overOv').hidden, 4000, 'nothing fits any more, but the game goes on'); };
+
+export default {
+  ready: () => window.__gp && __gp.st,
+  start: t => t.press('#helpGo'),
+  playing: () => __gp.state === 'active' && [...document.querySelectorAll('.ov')].every(e => e.hidden),
+  now: () => [__gp.st.board, __gp.st.moves],
+  play: async t => { for (let i = 0; i < 5; i++) await any(t); t.same(await t.eval(() => __gp.st.moves), 5, 'pieces on the board after dragging five there'); },
+  pause: t => (t.touch ? t.press('#pauseBtn') : t.key('Escape')), paused: () => __gp.state === 'paused', resume: t => t.press('#resumeBtn'),
+  more: any,
+  restart: async t => { await lose(t); await t.fits('the end card'); await t.press('#againBtn'); }, fresh: () => __gp.st.score === 0 && __gp.st.moves === 0 && __gp.st.board.every(x => !x),
+  toSave: async t => { await any(t); await any(t); },
+  saves: ['gridpop:save', 'gridpop:best'], saved: () => [__gp.st.board, __gp.st.tray, __gp.st.score, __gp.best], passing: [/^gridpop:seen/],
+
+  rules: {
+    'a full row and column go together, and a second clear soon after counts double': async t => {
+      await put(t, (r, c) => (r === 0) !== (c === 0) || (r === 4 && c < 7) || (r === 5 && c === 5), ['dot', 'dot', 'dot']);
+      await place(t, 0, 0, 0); t.same([await board(t), await t.eval(() => __gp.st.score)], [[33, 34, 35, 36, 37, 38, 45], 31], 'squares left, and points for one square and two lines');
+      await place(t, 1, 4, 0); await place(t, 2, 4, 7); await t.run(1500); t.same([await board(t), await t.text('#score')], [[45], '53'], 'squares left, and the score on screen after a line at double'); t.same(await t.text('#comboPill'), 'Combo ×2', 'the combo on screen');
+    },
+    'three pieces without a clear end the combo': async t => {
+      await put(t, (r, c) => (r === 0 && c < 7) || (r === 7 && c < 7), ['dot', 'dot', 'dot'], { combo: 1 }); await t.eval(() => __gp.seed(5)); await place(t, 0, 2, 2); await place(t, 1, 3, 5); await t.eval(() => { __gp.load({ ...__gp.st, tray: [{ s: 'dot', c: 1 }, { s: 'dot', c: 2 }, null] }); });
+      await place(t, 0, 5, 1); await place(t, 1, 0, 7); t.same(await t.eval(() => __gp.st.score), 3 + 11, 'three squares, then a line that starts again at one');
+    },
+    'a piece dropped where it does not fit goes back': async t => { await put(t, (r, c) => c < 7 && r < 6, ['sq2', 'sq3', 'dot']); const was = await board(t); await place(t, 0, 1, 2); t.same([await board(t), await t.eval(() => [__gp.st.tray[0]?.s, __gp.st.score])], [was, ['sq2', 0]], 'the board, the piece and the score'); },
+    'when nothing left fits it is over, and the best is kept': async t => {
+      await t.eval(() => localStorage.setItem('gridpop:best', '90')); await t.load(true); await lose(t); t.same([await t.text('#finScore'), await t.text('#finBest'), await t.seen('#newBest')], ['401', '401', true], 'score, best and “new best” on the end card');
+      await t.load(true); t.same([await t.text('#score'), await t.text('#best')], ['0', '401'], 'score and best after opening the game again');
+    },
+  },
+  breaks: [
+    { name: 'lines give half', find: 'n>0?5*n*(n+1):0', put: 'n>0?5*n:0', test: 'a full row and column go together, and a second clear soon after counts double' },
+    { name: 'columns are never full', find: 'if(f)cols.push(c)', put: '', test: 'a full row and column go together, and a second clear soon after counts double' },
+    { name: 'the combo never ends', find: 'if(st.miss>2){st.combo=0;st.miss=0}', put: 'if(st.miss>2)st.miss=2', test: 'three pieces without a clear end the combo' },
+    { name: 'pieces go on top of others', find: 'if(board[(r+k[i])*N+c+k[i+1]])return false;', put: '', test: 'a piece dropped where it does not fit goes back' },
+    { name: 'the game never ends', find: 'const over=!anyFits(st);', put: 'const over=false;', test: 'when nothing left fits it is over, and the best is kept' },
+    { name: 'the best is not kept', find: 'function writeBest(){', put: 'function writeBest(){return;', test: 'when nothing left fits it is over, and the best is kept' },
+    { name: 'the game in progress is not kept', find: "function save(){", put: 'function save(){return;' },
+    { name: 'a finger picks nothing up', find: 'if(drag||!playing()||anyOverlay())return;', put: "if(e.pointerType==='touch'||drag||!playing()||anyOverlay())return;", size: 'phone' },
+  ],
+};

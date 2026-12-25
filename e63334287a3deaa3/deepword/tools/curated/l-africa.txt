@@ -75,9 +75,6 @@ comoros
 sao tome and principe
 equatorial guinea
 
-[deep]
-# Nothing to list: the deep ones have weight 1 or 2 already.
-
 [add]
 # Short forms and nicknames.
 south africa|sa|mzansi|suid afrika|sudafrica
@@ -120,6 +117,21 @@ cape verde|cape verd|cap vert|capo verde
 mauritania|maurtania|mauratania|mauritiana
 burundi|burandi
 Western Sahara|sahrawi republic|sahrawi arab democratic republic|sadr
+Mozambique|mozambeek
+Mauritania|moritania|mauritana
+Lesotho|lesutu
+Zimbabwe|simbabwe
+Ghana|ganha
+Comoros|camoros|commoros|cormoros|komoros
+Seychelles|seychels|seychelle islands|seychelles islands
+Cape Verde|cape verdi|cap verde
+São Tomé and Príncipe|sao tome and princepe|sao tome and principle|principe|sao tomey
+Equatorial Guinea|equatorial guniea|equatorial guinnea
+Guinea-Bissau|guinea bissou|guinea bisseau
+Central African Republic|central african repulic
+Burundi|burindi|barundi|burundy
+Republic of the Congo|congo brazaville
+Madagascar|malagasy republic
 
 [drop]
 # No answer is dropped. Somaliland stays because the list "countries" accepts it too; see [show].

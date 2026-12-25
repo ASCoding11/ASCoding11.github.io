@@ -33,99 +33,228 @@ Brandon Ingram
 Julius Randle
 Robert Horry
 Metta World Peace
+Elgin Baylor
+--- 30
+Marc Gasol
+Rajon Rondo
+JaVale McGee
+Kentavious Caldwell-Pope
+Josh Hart
+Nick Young
+Lou Williams
 
 [gem]
-Elgin Baylor
 George Mikan
 Vlade Divac
 Byron Scott
 Nick Van Exel
-Nick Young
 
 [add]
-Pat Riley
-Bill Bridges
-Stan Love
-Johnny Egan
-Vern Mikkelsen
-Clyde Lovellette
-Whitey Skoog
-Herm Schaefer
+Pat Riley|riley
+Bill Bridges|bridges
+Stan Love|love
+Johnny Egan|egan
+Vern Mikkelsen|mikkelsen
+Clyde Lovellette|lovellette
+Whitey Skoog|myer skoog|skoog
+Herm Schaefer|schaefer
 Boo Ellis
-Karl Malone
-Gary Payton
-Isaiah Rider|j r rider
-Javaris Crittenton
-Ime Udoka
-Josh Powell
-Jordan Clarkson
-Marcelo Huertas
-Brook Lopez
-Andrew Bogut
-Channing Frye
+Karl Malone|the mailman|malone
+Gary Payton|the glove|payton
+Isaiah Rider|j r rider|rider
+Javaris Crittenton|crittenton
+Ime Udoka|udoka
+Josh Powell|powell
+Jordan Clarkson|clarkson|jc
+Marcelo Huertas|huertas
+Brook Lopez|lopez
+Andrew Bogut|bogut
+Channing Frye|frye
 Thomas Bryant
-Tyler Ennis
+Tyler Ennis|ennis
 Corey Brewer
 Gary Payton II
 Thomas Robinson
-Reggie Bullock
-Mike Muscala
-Tyson Chandler
+Reggie Bullock|bullock
+Mike Muscala|muscala
+Tyson Chandler|chandler
 Jemerrio Jones
-Scott Machado
-JaVale McGee
-Dion Waiters
+Scott Machado|machado
+JaVale McGee|javale
+Dion Waiters|waiters
 J.R. Smith|jr smith
-Montrezl Harrell
-Ben McLemore
-Andre Drummond
-Alfonzo McKinnie
-Devontae Cacok
-Malik Monk
-Kendrick Nunn
-Wenyen Gabriel
+Montrezl Harrell|harrell
+Ben McLemore|mclemore
+Andre Drummond|drummond
+Alfonzo McKinnie|mckinnie
+Devontae Cacok|cacok
+Malik Monk|monk
+Kendrick Nunn|nunn
+Wenyen Gabriel|gabriel
 Damian Jones
-Juan Toscano-Anderson
-Troy Brown Jr.
-Patrick Beverley
+Juan Toscano-Anderson|toscano anderson
+Troy Brown Jr.|troy brown
+Patrick Beverley|pat bev|beverley
 Stanley Johnson
 DeAndre Jordan
-Lonnie Walker IV
-Mo Bamba
-Jarred Vanderbilt
+Lonnie Walker IV|lonnie walker
+Mo Bamba|bamba
+Jarred Vanderbilt|vando|vanderbilt
 Malik Beasley
-Gabe Vincent
-Taurean Prince
-Christian Wood
-Cam Reddish
-Jaxson Hayes
+Gabe Vincent|gabe
+Taurean Prince|prince
+Christian Wood|wood
+Cam Reddish|reddish
+Jaxson Hayes|hayes
 Max Christie
-Dalton Knecht
-Spencer Dinwiddie
-Jalen Hood-Schifino
-Dorian Finney-Smith
-Shake Milton
-Jordan Goodwin
-Marcus Smart
-Jake LaRavia
-Adou Thiero
-Maxi Kleber
-Christian Koloko
-Trey Jemison
-Cole Swider
-Scotty Pippen Jr.
-Mac McClung
+Dalton Knecht|dk|knecht
+Spencer Dinwiddie|dinwiddie
+Jalen Hood-Schifino|hood schifino
+Dorian Finney-Smith|finney smith
+Shake Milton|milton
+Jordan Goodwin|goodwin
+Marcus Smart|smart
+Jake LaRavia|laravia
+Adou Thiero|thiero
+Maxi Kleber|kleber
+Christian Koloko|koloko
+Trey Jemison|jemison
+Cole Swider|swider
+Scotty Pippen Jr.|pippen
+Mac McClung|mcclung
 Sterling Brown
-Harry Giles
-Skylar Mays
-Colin Castleton
-Maxwell Lewis
+Harry Giles|giles
+Skylar Mays|mays
+Colin Castleton|castleton
+Maxwell Lewis|lewis
 Chaundee Brown Jr.
 Mason Jones
-Joel Ayayi
-George Lynch
-Ruben Patterson
-Josh Okogie
+George Lynch|lynch
+Ruben Patterson|patterson
 Nick Smith Jr.
-Armel Traore
-Quincy Olivari
+Armel Traore|traore
+Quincy Olivari|olivari
+D. J. Augustin|augustin
+Richard Barnett|barnett
+Billy Ray Bates|bates
+Ed Beach|beach
+Mike Bloom|bloom
+Kobe Bufkin|bufkin
+Don Carlson|carlson
+Bob Carney|carney
+Darren Collison|collison
+Ray Ellefson|ellefson
+Ron Feiereisel|feiereisel
+Alex Fudge|fudge
+Richard Garmaker|garmaker
+Richard Garrett
+Normie Glick|glick
+Steve Hamilton
+Billy Hassett|hassett
+Nigel Hayes-Davis|hayes davis
+Lew Hitch|hitch
+D'Moi Hodge|hodge
+Jim Holstein|holstein
+Ron Horn|horn
+Jay Huff|huff
+McCoy Ingram
+Tony Jaros|jaros
+Johnny Jorgensen|jorgensen
+Luke Kennard|kennard
+Chris Manon|manon
+Nick Mantis|mantis
+David Nwaba|nwaba
+Kevin O'Shea|oshea
+Jim Paxson Sr.|paxson
+Rumeal Robinson
+Matt Ryan|ryan
+Howie Schultz|schultz
+Don Sunderlage|sunderlage
+Drew Timme|timme
+Paul Walther|walther
+Bobby Watson|watson
+Bob Williams
+Dylan Windler|windler
+Wayne Yates|yates
+Carson Cooper
+Quentin Grimes|grimes
+Jaden Hardy
+Arthur Kaluma|kaluma
+Kevon Looney|looney
+Sandro Mamukelashvili|mamukelashvili
+Collin Sexton|sexton
+Matisse Thybulle|thybulle
+Ziaire Williams
+Metta World Peace|metta sandiford artest|artest|metta
+Magic Johnson|magic|earvin johnson
+Wilt Chamberlain|wilt|wilt the stilt
+Rui Hachimura|rui
+D'Angelo Russell|dlo|d lo
+Lonzo Ball|lonzo
+Carmelo Anthony|carmelo|melo
+Russell Westbrook|russ|brodie
+Derek Fisher|fish|d fish
+Mark Madsen|mad dog
+Talen Horton-Tucker|tht
+Kobe Bryant|black mamba|mamba
+Shaquille O'Neal|diesel|the big aristotle|shaquille
+LeBron James|king james|bron|lbj
+Anthony Davis|the brow
+Luka Doncic|luka magic
+Austin Reaves|ar15|hillbilly kobe
+Alex Caruso|bald mamba
+Kareem Abdul-Jabbar|lew alcindor
+Jerry West|the logo
+Dwight Howard|dwight
+Pau Gasol|pau
+Kyle Kuzma|kuz
+Rajon Rondo|playoff rondo
+Elgin Baylor|elgin
+Sasha Vujačić|the machine
+George Mikan|mr basketball
+Brandon Ingram|bi
+Deandre Ayton|dominayton
+Isaiah Thomas|it
+Jordan Hill|j hill
+Caron Butler|tough juice
+Nick Van Exel|van exel
+Jeremy Lin|lin
+Alex Len|len
+Rick Fox|fox
+Tyronn Lue|lue
+Larry Nance Jr.|nance
+Eddie Jones|jones
+Isaac Bonga|bonga
+Sun Yue|yue
+Jim Jackson|jackson
+Steve Mix|mix
+Butch Lee|lee
+Zach Norvell Jr.|norvell
+DJ Mbenga|didier mbenga|mbenga
+Lamar Odom|lamar
+Dennis Rodman|the worm
+
+[drop]
+phil jackson
+demarcus cousins
+k c jones
+bill sharman
+rudy tomjanovich
+mike brown
+ettore messina
+darvin ham
+craig hodges
+quin snyder
+dave meyers
+bernie bickerstaff
+jonathan holmes
+larry smith
+aric holman
+michael frazier ii
+tom hoover
+carlos terry
+clay moser
+metta sandiford artest
+didier mbenga
+Bo Lamar|lamar
+Willie McCarter|the worm

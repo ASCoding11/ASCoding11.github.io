@@ -52,20 +52,12 @@ eswatini
 vanuatu
 solomon islands
 
-[lure]
-# None: in a closed set the clever picks (Madagascar, Fiji, Ecuador, Lesotho) sit where they really fall above.
-
 [gem]
 # Three small countries a keen player can land on: islands off Mozambique, a young country across the sea from Darwin, and
 # nine low coral islands in the South Pacific.
 comoros
 east timor
 tuvalu
-
-[deep]
-# Nothing to write: the four other seldom-said answers are weight 2, so they are deep (90) without a line. They
-# are Gabon and the Republic of the Congo (the two that only just qualify: the Equator runs through both),
-# Burundi (Rwanda's quieter twin) and Nauru (the smallest island republic, half a degree south of the line).
 
 [add]
 # Short forms, nicknames, older names and the Maori name.
@@ -85,8 +77,27 @@ tuvalu|tuvalo|tovalu|tuvulu
 burundi|burindi|barundi|burundy|burandi
 gabon|gabone|gabbon|gaban
 east timor|east timore|timor este|e timor
-
-[drop]
+Cook Islands|cook island
+Niue|niue island
+mozambique|mozambeek
+malawi|nyasaland
+lesotho|basutoland|lesutu
+botswana|bechuanaland
+zambia|northern rhodesia
+zimbabwe|southern rhodesia|simbabwe
+tanzania|tanganyika
+namibia|south west africa|southwest africa
+tuvalu|ellice islands|tuvula|tavalu
+vanuatu|new hebrides|vanuatoo
+nauru|naoero
+tonga|friendly islands
+comoros|comoras|commoros|cormoros
+seychelles|seychels|seychelle islands|seychelles islands
+east timor|east tymor|timor lest
+republic of the congo|congo brazaville
+DR Congo|belgian congo
+madagascar|malagasy republic
+gabon|gaboon
 
 [show]
 # Two Congos are right here; say which one the plain word was read as.

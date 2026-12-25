@@ -25,6 +25,7 @@
     'Jump, bail out of the Drifter, open the glider': 'Saltar, tirarte del Drifter, abrir el planeador',
     'Shoot, place a build, use a heal': 'Disparar, colocar una construcción, usar una cura',
     'Hold to aim / scope': 'Mantén para apuntar / usar la mira',
+    'STICK': 'PALANCA', 'DRAG': 'ARRASTRA', 'FIRE': 'FUEGO', 'AIM': 'MIRA', 'JUMP': 'SALTO', 'RELOAD': 'RECARGA', 'OPEN': 'ABRIR', 'NEXT ▸': 'SIGUIENTE ▸', 'Right side of the screen: look around': 'Lado derecho de la pantalla: mirar alrededor', 'Tap to aim, tap again to stop': 'Toca para apuntar, toca otra vez para dejar de hacerlo',
     'Item slots (or the mouse wheel)': 'Casillas de objetos (o la rueda del mouse)',
     'Crowbar: hit trees, rocks and walls for scrap': 'Palanca: golpea árboles, rocas y paredes para sacar chatarra',
     'Build mode on and off (shows the build pieces)': 'Modo construcción sí o no (muestra las piezas)',

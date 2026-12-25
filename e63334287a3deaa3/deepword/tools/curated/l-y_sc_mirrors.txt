@@ -32,6 +32,38 @@ mall
 vanity
 medicine cabinet
 Snow White's castle
+mirror
+taxi
+--- 30
+van
+SUV
+police car
+scooter
+boat
+RV
+jewelry box
+dresser
+wardrobe
+locker room
+changing room
+living room
+hallway
+Beauty salon
+nail salon
+carnival
+amusement park
+mirror maze
+haunted house
+airport
+Airplane
+Target
+Sephora
+restaurant bathroom
+Public restroom
+handbag
+Makeup palette
+school bus
+locker
 
 [gem]
 periscope
@@ -45,7 +77,7 @@ James Webb Space Telescope
 
 [add]
 Hair salon
-Beauty salon
+Beauty salon|hairdresser|hairdressers
 Spa
 Tanning salon
 Tattoo parlor
@@ -67,7 +99,7 @@ Bar
 Saloon
 Pub
 Diner
-Nightclub
+Nightclub|club
 Powder room
 Master bathroom
 Guest bathroom
@@ -85,9 +117,9 @@ Mirrored closet door
 Medicine chest
 Makeup bag
 Makeup kit
-Eyeshadow palette
+Eyeshadow palette|eye shadow|eyeshadow
 Powder compact
-Blush compact
+Blush compact|blush
 Makeup palette
 Lipstick case
 Vanity case
@@ -121,7 +153,7 @@ Hatchback
 Streetcar|trolley
 Tram
 Subway train
-Train bathroom
+Train bathroom|train|train toilet
 Submarine
 Tank
 Car door
@@ -140,7 +172,7 @@ Giant Magellan Telescope
 Observatory
 DSLR camera
 Barcode scanner
-Flatbed scanner
+Flatbed scanner|scanner
 Overhead projector
 Searchlight
 Solar furnace
@@ -225,7 +257,7 @@ Infinity mirror
 Infinity cube
 Chandelier
 Fairground
-Funfair
+Funfair|fair
 Circus
 Magic show
 Theater
@@ -236,7 +268,7 @@ Roller rink
 Elevator lobby
 Apartment lobby
 Office bathroom
-Public restroom
+Public restroom|public bathroom|restroom|public toilet|toilet|toilets
 Stadium bathroom
 Hospital bathroom
 Rest stop
@@ -293,7 +325,6 @@ Mirror house
 Mirrored sunglasses
 Welding helmet
 Astronaut visor
-Dentist office
 Orthodontist
 Makeup artist kit
 Theater makeup kit
@@ -424,9 +455,8 @@ Backstage dressing room
 Broadway dressing room
 Train station bathroom
 Ferry
-Cruise ship
+Cruise ship|ship
 Cruise ship bathroom
-Airplane lavatory
 Gas station convenience store
 Pharmacy
 Drugstore
@@ -435,7 +465,6 @@ Supermarket
 Casino ceiling
 Elevator ceiling
 Funhouse
-Spook house
 Mirror tunnel
 Infinity room
 Ford F-150
@@ -456,3 +485,27 @@ Cadillac
 Corvette
 Mustang
 Model T
+Airplane|plane|aeroplane
+Jet Ski
+Sighting compass|compass
+airplane bathroom|airplane lavatory|plane bathroom|plane toilet
+haunted house|spook house
+dentist|dentist office
+medicine cabinet|cabinet
+barber shop|barbers|barber
+clothing store|clothes shop|shop
+hallway|hall
+elevator|lift
+fun house|house of mirrors
+Palace of Versailles|versailles
+Hogwarts|harry potter
+bike|bicycle
+truck|lorry
+copy machine|photocopier|copier
+laser printer|printer
+restaurant bathroom|restaurant
+driveway corner|driveway
+convenience store corner|convenience store|corner shop
+telescope|space telescope
+James Webb Space Telescope|james webb telescope
+mirror maze|maze

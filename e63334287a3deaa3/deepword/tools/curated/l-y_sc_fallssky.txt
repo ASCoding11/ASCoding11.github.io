@@ -1,5 +1,5 @@
 list: y_sc_fallssky
-# Name something that falls from the sky
+# Name something that falls from the sky or from above
 
 [said]
 rain
@@ -35,6 +35,43 @@ sun
 apple
 ufo
 --- 30
+Fireball
+Bombs
+Missiles
+hailstone
+raindrop
+Falling star
+money
+helicopter
+rocket
+paper airplane
+hot air balloon
+meatballs
+cats and dogs
+Bird droppings
+bugs
+pine cone
+coconut
+fruit
+rainstorm
+aliens
+angel
+Superman
+comet
+space rock
+drizzle
+freezing rain
+acid rain
+blizzard
+Petals
+seeds
+Insects
+Sunlight
+Tornado
+cow in a tornado
+Space debris
+Raining men
+umbrella
 
 [gem]
 Skylab
@@ -49,14 +86,13 @@ confetti
 [add]
 Fireball
 Bolide
-Space debris
+Space debris|debris
 Rocket stage
 Booster
 Spent rocket stage
 Satellite debris
 Tiangong 1
 Mir space station
-Skylab debris
 Starlink satellite
 Sputnik
 Re entry capsule|reentry capsule
@@ -86,15 +122,14 @@ Moon rock
 Mars rock
 Halley's comet debris
 Brimstone
-Manna
+Manna|manna from heaven
 Fire and brimstone
 Locust swarm
 Blood rain
 Red rain
 Fish rain|raining fish
-Raining frogs
-Raining spiders
-Raining worms
+Raining spiders|spiders
+Raining worms|worms
 Raining jellyfish
 Sleet pellets
 Ice pellets
@@ -103,7 +138,6 @@ Soft hail
 Diamond dust
 Ice crystals
 Ice needles
-Black ice rain
 Freezing drizzle
 Sun shower
 Spitting rain
@@ -137,7 +171,7 @@ Water bombs
 Water from a firefighting plane
 Crop dusting spray
 Pesticide
-Bird droppings|bird poop
+Bird droppings|bird poop|pigeon poop|seagull poop|poop
 Bird poo
 Down feathers
 Bird nest
@@ -170,16 +204,12 @@ Ballooning spiders
 Gossamer
 Spider silk
 Tree frogs
-Lizards
 Iguanas falling from trees|falling iguanas
 Tortoise dropped by an eagle
 Shellfish dropped by gulls
 Clams dropped by seagulls
 Fish dropped by an osprey
 Snakes from trees
-Sloth
-Koala
-Monkey
 Mangoes
 Durian
 Breadfruit
@@ -213,7 +243,7 @@ Blizzard snow
 Lake effect snow
 Graupel pellets
 Rain drops
-Water droplets
+Water droplets|droplets|water drops
 Mist droplets
 Pollen grains
 Spores
@@ -269,8 +299,6 @@ Glider pilot
 Model rocket
 Model airplane
 Toy parachute
-Paper plane
-Kite string
 Spear
 Javelin throw
 Shot put
@@ -337,17 +365,12 @@ Mud rain
 Volcanic glass
 Pele's hair
 Pele's tears
-Hailstone the size of a baseball
-Kids' toys from a balcony
 Plums
-Apples from a tree
 Pears
 Figs
 Hedge apples
 Osage oranges
 Pinecone bomb
-Bread crumbs
-Seeds for birds
 Petals at a wedding
 Rice at a wedding
 Rose petals
@@ -357,10 +380,7 @@ Fake snow
 Bubble snow
 Cannon confetti
 Streamer cannon
-Money gun cash
 Sky diver
-Witch on a broom
-Mary Poppins umbrella
 Peter Pan
 Tinker Bell
 Fairy dust
@@ -372,7 +392,6 @@ Phaethon
 Bellerophon
 Vulcan
 Hephaestus
-Mjolnir
 Zeus's thunderbolt
 Lightning from Zeus
 Death Star debris
@@ -380,7 +399,6 @@ Spaceship
 Flying saucer
 Alien spaceship
 Alien pods
-Meteor in Minecraft
 Fireballs in Mario
 Thwomp
 Bob omb
@@ -388,12 +406,10 @@ Super Mario star
 Loot crate
 Fortnite battle bus
 Apex Legends drop
-Tetris pieces
 Puyo Puyo
 Candy Crush candies
 Raining men
 Raining cats and dogs
-Raining sideways
 Pennies from heaven song
 Stars fell on Alabama
 Sky lanterns
@@ -403,29 +419,20 @@ Flying lantern
 Paper lanterns
 Parachuting cat
 Pigs that fly
-Cow from a tornado
 Sharknado sharks
-Twister cow
 Dorothy
 Toto
 Ruby slippers
-House from the sky
 Food from Cloudy with a Chance of Meatballs
 Jelly beans
-Gumballs
 Hamburgers
 Pancakes
 Spaghetti
 Cheeseburgers
 Hot dogs
 Donuts
-Gummy bears
-Marshmallows
 Chocolate rain
-Popcorn
-Fish from a pelican
 Hail of bullets
-Hail of arrows
 Snow from a tree branch
 Clumps of snow
 Snow bombs
@@ -434,3 +441,33 @@ Ice from a plane wing
 Seeded rain
 Artificial rain
 Silver iodide
+Sunlight|sunshine|sunbeams
+Tornado|twister
+Nuclear bomb|nuke|atomic bomb|atom bomb
+Cannonball
+cow in a tornado|twister cow|cow from a tornado
+Dorothy's house|house from the sky
+Mary Poppins's umbrella|mary poppins umbrella
+Tetris blocks|tetris pieces|tetris
+Skylab|skylab debris
+witch|witch on a broom
+paper airplane|paper plane
+Thor's hammer|mjolnir
+frogs|raining frogs
+paratrooper|soldiers|soldier
+space rock|rock|rocks|stones|stone
+rainstorm|storm|thunderstorm
+birds|dead birds
+skydiver|person|people
+
+[drop]
+pie
+cloud
+rainbow
+whiteout
+toast
+pig
+creeper
+coal
+snow globe snow
+humpty dumpty

@@ -330,3 +330,6 @@ Language switch in Settings and the pause menu; prop names are translated on eac
 on the right (Menu, Scores, Skip wait); at 180 px it covered Skip wait. If a button is added there, move the box too. Fire,
 Lock/Turn and Skip wait have dark text (white on teal or orange was 2.5:1), and the menu's map, bot and rule buttons are
 38 px high on a touch screen.
+
+**Two controls lists (December 2026):** Controls has one list for a touch screen (`dl.keys.tOnly`, the names on the buttons) and one for keys
+(`dl.keys.kbOnly`), and the first line of How to play has both versions too. When a control changes, change both.

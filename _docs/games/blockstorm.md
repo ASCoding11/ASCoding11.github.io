@@ -102,3 +102,5 @@ set, bot and loadout names stay as they are.
 start screen drops its headline so Quick match is on the first screen, and the result hides the podium and keeps its
 buttons stuck to the bottom of the panel. `setNetMsg()` scrolls its message into view on touch. Ligatures are off for the
 whole page, because Pixelify Sans joins fl and fi into something like an A.
+
+**The scoreboard button on a touch screen (December 2026)** is a small bar chart drawn as SVG. It said TAB, a key a phone doesn't have.

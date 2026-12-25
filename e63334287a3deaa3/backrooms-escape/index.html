@@ -28,7 +28,7 @@
 }
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--paper);font-family:var(--f-m);-webkit-font-smoothing:antialiased}
-body{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+body{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 #view{position:fixed;inset:0;display:block;width:100%;height:100%;touch-action:none;outline:none}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
@@ -68,7 +68,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 #note .k{display:flex;gap:8px;align-items:center;font:600 11px/1 var(--f-m);letter-spacing:.16em;text-transform:uppercase;color:var(--tape)}
 #note p{margin:6px 0 0;font:500 14px/1.45 var(--f-m);color:var(--paper)}
 /* Screens */
-.scr{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:calc(18px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 40%,rgba(20,17,10,.35),rgba(20,17,10,.88));overflow:auto}
+.scr{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:calc(18px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 40%,rgba(20,17,10,.35),rgba(20,17,10,.88));overflow:auto;touch-action:pan-y}
 .card{width:min(560px,100%);margin:auto;background:var(--glass);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:8px;padding:24px 24px 20px}
 .ttl{margin:0;font:700 clamp(42px,8.4vw,70px)/.9 var(--f-d);letter-spacing:.02em;text-transform:uppercase;color:var(--wall)}
 .ttl span{display:block;font-size:.42em;letter-spacing:.42em;color:var(--paper);margin-top:6px}
@@ -88,7 +88,8 @@ h2.bad{color:var(--danger)}h2.good{color:var(--exit)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .keys{display:grid;grid-template-columns:auto 1fr;gap:7px 12px;align-items:center;margin:16px 0 0;font:500 13px/1.3 var(--f-m);color:var(--ink-2)}
 kbd{display:inline-block;min-width:24px;padding:3px 6px;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;font:600 12px/1 var(--f-m);color:var(--paper);text-align:center;background:rgba(243,234,208,.06)}
-.keys-touch{display:none}body.touch .keys-touch{display:grid}body.touch .keys-desk{display:none}
+.keys-touch{display:none}body.touch .keys-touch{display:grid}body.touch .keys-desk,body.pad .keys,body.pad #touch{display:none!important}
+[data-pad-list]{margin:14px 0 0}
 details.set{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
 details.set summary{cursor:pointer;font:600 12px/1 var(--f-m);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);list-style:none}
 details.set summary::-webkit-details-marker{display:none}
@@ -201,6 +202,7 @@ body.touch #toast{width:max-content}
     </div>
     <p class="best" id="bestL"></p>
     <button class="btn primary" id="play" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Enter</button>
+    <div data-pad-list hidden></div>
     <div class="keys keys-desk">
       <span><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></span><span>Walk (mouse to look)</span>
       <span><kbd>Shift</kbd></span><span>Run. Loud, and you tire fast</span>
@@ -228,6 +230,7 @@ body.touch #toast{width:max-content}
   <div class="card">
     <h2>Paused</h2>
     <p class="lede" id="pauseL">The hum is still there.</p>
+    <div data-pad-list hidden style="margin:0 0 14px"></div>
     <button class="btn primary" id="resume" type="button">Resume</button>
     <div class="row"><button class="btn ghost" id="restart" type="button">New map</button><button class="btn ghost" id="quit" type="button">Title screen</button></div>
   </div>
@@ -246,6 +249,7 @@ body.touch #toast{width:max-content}
 
 <script src="/lib/three/r187/three.min.js"></script>
 <script src="../autores.js"></script>
+<script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
 <script src="rooms.js"></script>
 <script src="entity.js"></script>
 <script src="things.js"></script>
@@ -852,18 +856,39 @@ addEventListener('keydown', (e) => {
   if (e.repeat) { if (/^(Space|ArrowUp|ArrowDown)$/.test(e.code)) e.preventDefault(); return; }
   K[e.code] = true;
   if (G.state === 'play') {
-    if (e.code === 'KeyF') { P.light = !P.light; setTorch(); tone(1400, 0.03, 0.05, 'square'); }
+    if (e.code === 'KeyF') flipLight();
     if (e.code === 'KeyQ') doListen();
-    if (e.code === 'KeyC') P.crouch = !P.crouch;
+    if (e.code === 'KeyC') setCrouch(!P.crouch);
     if (e.code === 'KeyP') pauseGame();
     if (/^(Space|ArrowUp|ArrowDown|ControlLeft)$/.test(e.code)) e.preventDefault();
   } else if (G.state === 'pause' && (e.code === 'KeyP')) resumeGame();
 });
 addEventListener('keyup', (e) => { K[e.code] = false; });
-addEventListener('blur', () => { for (const k in K) K[k] = false; });
+const flipLight = () => { P.light = !P.light; setTorch(); tone(1400, 0.03, 0.05, 'square'); };
+const setCrouch = (on) => { P.crouch = on; $('tCrouch').classList.toggle('on', on); };
+Controls.letGo(() => { for (const k in K) K[k] = false; });
+addEventListener('blur', () => { if (!TOUCH) pauseGame(); });
+// controllers (../controls.js), read at the top of every frame. RT runs while held; pressing the left stick runs until it rests
+let padX = 0, padY = 0, padRun = false, padJog = false;
+const PAD = Controls.pad({
+  playing: () => G.state === 'play',
+  move(x, y) { padX = x; padY = y; if (!x && !y) padJog = false; },
+  look(x, y, dt) { look(x * 3.4 * dt, y * 2.3 * dt, 1); },
+  buttons: { rt: 'run', ls: 'jog', b: 'crouch', x: 'light', a: 'listen' },
+  press(k, on) {
+    if (k === 'run') { padRun = on; if (on) setCrouch(false); }
+    else if (!on) return;
+    else if (k === 'jog') { padJog = !padJog; if (padJog) setCrouch(false); }
+    else if (k === 'crouch') setCrouch(!P.crouch); else if (k === 'light') flipLight(); else doListen();
+  },
+  labels: { run: 'Run (hold)', jog: 'Run until you stop', crouch: 'Crouch', light: 'Flashlight', listen: 'Listen for the next tape' },
+  pause: () => pauseGame(), resume: () => resumeGame(), back() { if (G.state === 'pause') resumeGame(); else if (G.state === 'menu') return false; else toMenu(); },
+  first: '#resume,#again,#play',
+  change(on) { hudObjective(); if (on) { auInit(); if (document.pointerLockElement) document.exitPointerLock(); } }
+});
 document.addEventListener('pointerlockchange', () => {
   locked = document.pointerLockElement === canvas;
-  if (!locked && G.state === 'play' && !TOUCH) pauseGame();
+  if (!locked && G.state === 'play' && !TOUCH && !PAD.on) pauseGame();
 });
 document.addEventListener('mousemove', (e) => {
   if (!locked || G.state !== 'play') return;
@@ -874,7 +899,7 @@ function look(dx, dy, k) {
   P.yaw -= dx * s; P.pitch = Math.max(-1.35, Math.min(1.35, P.pitch - dy * s));
 }
 canvas.addEventListener('click', () => { if (G.state === 'play' && !TOUCH && !locked) lockPointer(); });
-function lockPointer() { try { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
+function lockPointer() { if (PAD.on) return; try { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
 // touch: a stick on the left, drag to look anywhere else
 const stick = { id: null, ox: 0, oy: 0, x: 0, y: 0 }, lookT = { id: null, x: 0, y: 0 };
 const stickEl = $('stick'), knob = stickEl.firstElementChild;
@@ -890,8 +915,8 @@ $('stickZone').addEventListener('pointermove', (e) => {
   if (d > m) { dx *= m / d; dy *= m / d; }
   stick.x = dx / m; stick.y = dy / m; knob.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
 });
-function stickEnd(e) { if (e.pointerId !== stick.id) return; stick.id = null; stick.x = stick.y = 0; stickEl.style.display = 'none'; }
-$('stickZone').addEventListener('pointerup', stickEnd); $('stickZone').addEventListener('pointercancel', stickEnd);
+function stickEnd(e) { if (e && e.pointerId !== stick.id) return; stick.id = null; stick.x = stick.y = 0; stickEl.style.display = 'none'; }
+$('stickZone').addEventListener('pointerup', stickEnd); $('stickZone').addEventListener('pointercancel', stickEnd); $('stickZone').addEventListener('lostpointercapture', stickEnd);
 canvas.addEventListener('pointerdown', (e) => {
   if (e.pointerType !== 'touch' || lookT.id !== null) return;
   lookT.id = e.pointerId; lookT.x = e.clientX; lookT.y = e.clientY; try { canvas.setPointerCapture(e.pointerId); } catch (er) {}
@@ -901,12 +926,15 @@ canvas.addEventListener('pointermove', (e) => {
   look(e.clientX - lookT.x, e.clientY - lookT.y, 0.0052); lookT.x = e.clientX; lookT.y = e.clientY;
 });
 function lookEnd(e) { if (e.pointerId === lookT.id) lookT.id = null; }
-canvas.addEventListener('pointerup', lookEnd); canvas.addEventListener('pointercancel', lookEnd);
-const tRun = $('tRun');
-tRun.addEventListener('pointerdown', (e) => { e.preventDefault(); P.touchRun = true; tRun.classList.add('on'); });
-['pointerup', 'pointercancel', 'pointerleave'].forEach((ev) => tRun.addEventListener(ev, () => { P.touchRun = false; tRun.classList.remove('on'); }));
-$('tCrouch').addEventListener('pointerdown', (e) => { e.preventDefault(); P.crouch = !P.crouch; });
-$('tLight').addEventListener('pointerdown', (e) => { e.preventDefault(); P.light = !P.light; setTorch(); tone(1400, 0.03, 0.05, 'square'); });
+canvas.addEventListener('pointerup', lookEnd); canvas.addEventListener('pointercancel', lookEnd); canvas.addEventListener('lostpointercapture', lookEnd);
+// Run lasts until the thumb lifts, wherever it slides to, and sliding it looks around (or you could not turn while you run away)
+const tRun = $('tRun'), runT = { id: null, x: 0, y: 0 };
+tRun.addEventListener('pointerdown', (e) => { e.preventDefault(); if (runT.id !== null) return; runT.id = e.pointerId; runT.x = e.clientX; runT.y = e.clientY; try { tRun.setPointerCapture(e.pointerId); } catch (er) {} P.touchRun = true; setCrouch(false); tRun.classList.add('on'); });
+tRun.addEventListener('pointermove', (e) => { if (e.pointerId !== runT.id || G.state !== 'play') return; look(e.clientX - runT.x, e.clientY - runT.y, 0.0052); runT.x = e.clientX; runT.y = e.clientY; });
+function runEnd(e) { if (e && e.pointerId !== runT.id) return; runT.id = null; P.touchRun = false; tRun.classList.remove('on'); }
+['pointerup', 'pointercancel', 'lostpointercapture'].forEach((ev) => tRun.addEventListener(ev, runEnd));
+$('tCrouch').addEventListener('pointerdown', (e) => { e.preventDefault(); setCrouch(!P.crouch); });
+$('tLight').addEventListener('pointerdown', (e) => { e.preventDefault(); flipLight(); });
 $('tListen').addEventListener('pointerdown', (e) => { e.preventDefault(); doListen(); });
 $('tPause').addEventListener('click', () => pauseGame());
 
@@ -922,7 +950,7 @@ function setBar(el, key, v, low) {
 function hudObjective() {
   const t = $('objT'), s = $('objS');
   if (G.unlocked) { t.textContent = 'Find the exit'; t.className = 'done'; s.textContent = 'All five tapes. Look for the green EXIT sign on an outer wall.'; }
-  else { t.textContent = 'Tapes ' + G.tapes + ' / ' + TAPES; t.className = ''; s.textContent = G.tapes ? 'Keep going. Listen (Q) points to the next one.' : 'Find the five tapes. Something else is down here.'; }
+  else { t.textContent = 'Tapes ' + G.tapes + ' / ' + TAPES; t.className = ''; s.textContent = G.tapes ? 'Keep going. Listen (' + (PAD.on ? PAD.name('a') : 'Q') + ') points to the next one.' : 'Find the five tapes. Something else is down here.'; }
   $('tCrouch').classList.toggle('on', P.crouch);
 }
 let toastTimer = 0, noteTimer = 0;
@@ -935,7 +963,7 @@ function setTorch() {
 
 // ---------- screens ----------
 const screens = { menu: $('menu'), pause: $('pause'), over: $('over') };
-function show(name) { for (const k in screens) screens[k].hidden = k !== name; $('hud').hidden = !(G.state === 'play' || G.state === 'pause' || G.state === 'caught'); $('touch').hidden = !(TOUCH && G.state === 'play'); }
+function show(name) { if (G.state !== 'play') { stickEnd(); runEnd(); lookT.id = null; } for (const k in screens) screens[k].hidden = k !== name; $('hud').hidden = !(G.state === 'play' || G.state === 'pause' || G.state === 'caught'); $('touch').hidden = !(TOUCH && G.state === 'play'); }
 function refreshBest() {
   const b = BEST[SET.diff];
   $('bestL').textContent = b ? 'Your best escape on ' + DIFFS[SET.diff].name + ': ' + fmt(b) : 'No escapes yet on ' + DIFFS[SET.diff].name + '.';
@@ -1290,9 +1318,10 @@ function update(dt) {
   if (K.KeyW || K.ArrowUp) iz += 1; if (K.KeyS || K.ArrowDown) iz -= 1;
   if (K.KeyD || K.ArrowRight) ix += 1; if (K.KeyA || K.ArrowLeft) ix -= 1;
   if (stick.id !== null) { ix += stick.x; iz -= stick.y; }
+  ix += padX; iz -= padY;
   const il = Math.hypot(ix, iz); if (il > 1) { ix /= il; iz /= il; }
   const crouch = P.crouch || K.ControlLeft;
-  const wantRun = (K.ShiftLeft || K.ShiftRight || P.touchRun) && il > 0.2 && !crouch;
+  const wantRun = (K.ShiftLeft || K.ShiftRight || P.touchRun || padRun || padJog) && il > 0.2 && !crouch;
   if (P.sta < 0.02) P.tired = true; if (P.tired && P.sta > 0.35) P.tired = false;
   const run = wantRun && !P.tired;
   P.sta = Math.max(0, Math.min(1, P.sta + (run ? -dt / 6 : dt / (il > 0.2 ? 7 : 4.5))));
@@ -1504,7 +1533,7 @@ function draw() {
 }
 let last = performance.now();
 function frame(now) {
-  requestAnimationFrame(frame);
+  requestAnimationFrame(frame); PAD.poll();
   const dt = Math.min(0.05, Math.max(0, (now - last) / 1000)); last = now;
   if (document.hidden || LK.still) return;
   if (toastTimer > 0) { toastTimer -= dt; if (toastTimer <= 0) $('toast').classList.remove('on'); }

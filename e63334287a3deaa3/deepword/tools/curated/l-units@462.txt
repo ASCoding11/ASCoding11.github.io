@@ -27,6 +27,25 @@ astronomical unit
 angstrom
 hand
 cubit
+Decimetre
+step
+Pace
+football field
+block
+Finger
+rod
+chain
+Hectometre
+Decametre
+--- 30
+Link
+Pole
+Thou
+Megametre
+Picometre
+Light-second
+Mil
+Car length
 
 [gem]
 # Real lengths a few players will know: the MIT student, the grain of barley, the army's kilometre, the cloth
@@ -63,7 +82,6 @@ Millimetre
 Kilometre
 Hubble length
 Beard second
-Barn megaparsec
 Cun
 German mile
 Swedish mile
@@ -249,7 +267,7 @@ mondopoint
 pixel
 kenning
 spat
-Hair's breadth|hairs breadth|hairsbreadth|hairbreadth
+Hair's breadth|hairs breadth|hairsbreadth|hairbreadth|hair width|hair
 Stone's throw|stones throw
 Bowshot
 City block|block
@@ -409,7 +427,7 @@ Kush (cubit)|kush
 Nindan
 Beru
 Shusi
-Arm's length|arms length
+Arm's length|arms length|arm length|arm lengths
 Linear yard
 Kaki (Malay foot)|kaki
 Dangkal
@@ -428,3 +446,12 @@ nmi
 us survey rods
 parallax second
 au
+Stride|strides
+Head
+Rem
+ft
+yd
+nm
+
+[drop]
+hanegada

@@ -1,4 +1,4 @@
-prompt: 537 | Name an animated movie that starts with T
+prompt: 537 | Name an animated movie that starts with T, not counting "The"
 # List "animatedfilms", filter ^t (a leading "The" does not count). The filter also lets a film through on a
 # subtitle or nickname that starts with T, so the ones whose real title starts with another letter are dropped below.
 # Kept on purpose: Totoro (Tonari no Totoro), Tintin, and the two films whose full titles begin "Tim Burton's".
@@ -53,8 +53,6 @@ tad the lost explorer
 treasure planet
 titan ae
 
-[deep]
-
 [gem]
 # A French cycling caper, three strangers and a baby in Tokyo, a film thirty years in the making, a moon princess,
 # Ghibli's dragons, Tokyo street kids, Don Bluth's gentle troll and Donald Duck's trip to Latin America.
@@ -68,6 +66,7 @@ troll in central park
 the three caballeros
 
 [add]
+A Turtle's Tale: Sammy's Adventures
 
 [drop]
 # Through the filter only on a subtitle or nickname: the film's own title starts with another letter.

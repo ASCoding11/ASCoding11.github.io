@@ -102,9 +102,6 @@ langlock
 meteolojinx recanto
 tergeo
 
-[deep]
-# Nothing to write: every hand-written answer of weight 3 or more is on the said list.
-
 [add]
 # ---- more spellings and plain-English names for spells the list already has
 expelliarmus|expeliarmus|expelliamus|disarming charm|disarming spell|expeliamus|expelliarmis|expeliarmis
@@ -242,7 +239,7 @@ Stretching Jinx
 Taboo|the taboo
 Hair-Thickening Charm|hair thickening charm
 Gripping Charm
-Slug-Vomiting Charm|slugulus eructo|eat slugs
+Slug-Vomiting Charm|slugulus eructo|eat slugs|slug spell|slugs
 # ---- incantations from the films
 Arania Exumai
 Alarte Ascendare
@@ -437,7 +434,23 @@ Revelio
 Finite
 rennervate|ennervate|enervate
 Oculus Reparo
-
-[drop]
-
-[show]
+lumos|loomos|luminos|light spell|wand light
+nox|knox
+accio|axio|accio broom|accio firebolt|accio dittany|aksio|asio
+arresto momentum|arresto
+alohomora|unlocking spell|allohomora
+incendio|fire spell
+aguamenti|water spell|agua menti
+reducio|shrinking spell
+episkey|episkie|episky
+riddikulus|boggart spell|ridikulous
+reparo|oculus|repair spell
+petrificus totalus|petrificus totalis|petrificus totalous
+wingardium leviosa|wingardium leviousa|wingardian leviosa|windgardium|floating spell
+expelliarmus|expelliarmos|expeleeyarmus|spelliarmus
+expecto patronum|expecto|expecto patronium|expectro patronum
+avada kedavra|avada kedabra|avada|kedavra|avadacadabra|death spell|death curse
+sectumsempra|sectem sempra
+crucio|crusio|croosio
+imperio|empirio
+obliviate|oblivious|memory spell

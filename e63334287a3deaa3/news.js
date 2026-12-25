@@ -117,6 +117,139 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.225.1', title: 'Boostball: head-on clashes keep the ball in play', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'Meet a bot head on and the ball pops up between you instead of flying to the roof.']},
+    {date: '2026-12-24', version: '2.225', title: 'Stringwatch: play with a controller', kind: 'feature',
+     tags: ['Stringwatch'], items: [
+      'The triggers light the two doorways and the bumpers drop their shutters',
+      'Lights and the crank no longer stay on after a Cmd shortcut on a Mac',
+      'Russian and Greek keyboards work, and so do the camera numbers on a French one',
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller']},
+    {date: '2026-12-24', version: '2.224.2', title: 'Boostball: a camera that keeps up, buttons that always answer', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'Your car and the ball both stay on screen under a high ball.',
+      'On phones, Cam and Pause now work while your other thumb drives.',
+      'Slide your thumb from Boost to Jump without lifting it.',
+      'Quick double taps always flip, even on a slow phone.',
+      'The camera stays inside the arena when you\'re demolished.']},
+    {date: '2026-12-24', version: '2.224.1', title: 'See the whole Daedalus controller', kind: 'fix',
+     items: [
+      'The Engineering page now shows the full Daedalus drawing on computers instead of cutting the controller in half.']},
+    {date: '2026-12-24', version: '2.224', title: 'Backrooms Escape: play with a controller', kind: 'feature',
+     tags: ['Backrooms Escape'], items: [
+      'On phones, slide your thumb on Run to look around while you run',
+      'On phones, Crouch lights up while you crouch, and Run stands you up',
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.223.2', title: 'Whole pictures on the Games page', kind: 'fix',
+     items: [
+      'Every card on the public Games page shows the whole screenshot instead of a narrow slice, and each game\'s page has a sharp picture on computers.']},
+    {date: '2026-12-24', version: '2.223.1', title: 'Stringwatch stays smooth after a break', kind: 'fix',
+     tags: ['Stringwatch'], items: [
+      'Leaving the game and coming back no longer makes it slower each time. Your phone stays cooler too, as nothing is drawn twice.']},
+    {date: '2026-12-24', version: '2.223', title: 'Dark Splash: play with a controller', kind: 'feature',
+     tags: ['Dark Splash'], items: [
+      'Playing alone, the pause menu now really stops the monster',
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'Keys no longer stick when you switch tabs or use a Cmd shortcut']},
+    {date: '2026-12-24', version: '2.222.3', title: 'Stringwatch: the puppets hang from their strings', kind: 'fix',
+     tags: ['Stringwatch'], items: [
+      'Arms and legs swing late and settle when a puppet steps, turns or lunges.',
+      'Vell walks up with his knees pulled by strings, and the Prompter drags himself along arm by arm.',
+      'On the cameras, somebody sometimes plucks a string.']},
+    {date: '2026-12-24', version: '2.222.2', title: 'Your progress is safer when you switch devices or share a computer', kind: 'fix',
+     items: [
+      'Signing in on a second device keeps whichever save is further on, instead of the newest one.',
+      'Start as a guest, then sign in: your ratings come with you.',
+      'If this device runs out of storage, your account save waits and tells you instead of losing anything.',
+      'Prompted open in two tabs keeps what you wrote in both.']},
+    {date: '2026-12-24', version: '2.222.1', title: 'Deepword: 3,000 more right answers', kind: 'fix',
+     tags: ['Deepword'], items: [
+      '203 more questions take about 3,000 new answers and 18,000 more spellings: Olympic cities, cat breeds, donuts, soccer clubs, movie titles and more.',
+      'Answers listed twice are now one answer, so every way of typing it gives the same points.',
+      '23 questions have clearer wording, like "Name a brand of milk, yogurt, cheese, butter or cream".']},
+    {date: '2026-12-24', version: '2.222', title: 'Halfsky: play with a controller', kind: 'feature',
+     tags: ['Halfsky'], items: [
+      'One thumb or trigger for the moon, the other for the sun',
+      'Leave right after a crash and the next attempt waits for you',
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.221', title: 'Slither Snake: play with a controller', kind: 'feature',
+     tags: ['Slither Snake'], items: [
+      'Turn with A and D and the snake keeps the direction you gave it, instead of swinging back to the mouse',
+      'Switching windows pauses practice',
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller']},
+    {date: '2026-12-24', version: '2.220.2', title: 'Updraft: climbers move like real people', kind: 'fix',
+     tags: ['Updraft'], items: [
+      'Running, sprinting, long leaps and hard landings now use real people\'s moves, recorded with motion capture.',
+      'Shoes grip the ground instead of sliding, and you hear each step as the foot lands.',
+      'Long falls look the part: arms windmilling and legs running on nothing.']},
+    {date: '2026-12-24', version: '2.220.1', title: 'Boostball: bots that play as a team', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'Bots line up their shots, finish open goals and leave one car back to defend.',
+      'Rookie is gentler, Pro is a real match and All-Star is the toughest yet.',
+      'Bots no longer get stuck on the goal posts.']},
+    {date: '2026-12-24', version: '2.220', title: 'Geometry Run: play with a controller', kind: 'feature',
+     tags: ['Geometry Run'], items: [
+      'Jump on the beat with a face button or a trigger; the top one restarts',
+      'Pause while holding jump and your next press counts again',
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.219', title: 'Flip Rider: play with a controller', kind: 'feature',
+     tags: ['Flip Rider'], items: [
+      'Any face button or trigger is your gas and your backflip',
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.218', title: 'Rampline: play with a controller', kind: 'feature',
+     tags: ['Rampline'], items: [
+      'The car\'s wheel follows your stick, for gentle turns as well as hard ones',
+      'On phones, one thumb slides between the two arrows without lifting',
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.217', title: 'Sloped: play with a controller', kind: 'feature',
+     tags: ['Sloped'], items: [
+      'The stick steers as finely as a dragged thumb',
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.216', title: 'Asteroid Run: play with a controller', kind: 'feature',
+     tags: ['Asteroid Run'], items: [
+      'On phones, one thumb slides between the two arrows without lifting',
+      'Leave while your runner is falling and the next try waits for you, paused',
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'Keys no longer stick when you switch tabs or use a Cmd shortcut']},
+    {date: '2026-12-24', version: '2.215.1', title: 'Sudoku: cells with notes can be picked again', kind: 'fix',
+     tags: ['Sudoku'], items: [
+      'Tapping right on a pencil note now picks its cell. Before, the next number could say “Pick a cell first”.']},
+    {date: '2026-12-24', version: '2.215', title: 'Pitchside: the menus by controller too', kind: 'feature',
+     tags: ['Pitchside'], items: [
+      'The box of controls, the hints and the pause menu name the buttons on your own Xbox, PlayStation or Nintendo controller',
+      'The menus work with a controller too, and unplugging it pauses',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.214', title: 'Updraft: a camera that keeps up on phones, and a climber who really jumps', kind: 'feature',
+     cover: 'Better on phones', tags: ['Updraft'], items: [
+      'On a phone the camera now follows you round every bend, so your thumb is free to jump. You can switch it off in Settings.',
+      'Slide the thumb that\'s on Jump or Slow to look around while you hold it.',
+      'Long falls look down, so you can spot something to land on.',
+      'A pale ring shows where you\'ll land, even on the dark stone past the gate.',
+      'Your climber pushes off, tucks and reaches for the landing, and leans into turns.',
+      'A gold number shows how far it is to the next zone, and big messages stay off your climber.']},
+    {date: '2026-12-24', version: '2.213.3', title: 'Phone instructions for phone players', kind: 'fix',
+     tags: ['Phones'], items: [
+      'Battle Royale, Backrooms, Props vs Hunters and Updraft now list the buttons on your screen, not keyboard keys.',
+      'Golf Tour, Dark Splash and Yardstick say tap where they said click or press a key.',
+      'The TAB button in Blockstorm and Shell Crackers is now a scoreboard icon, and Showdown\'s buttons drop their key letters.']},
     {date: '2026-12-24', version: '2.213.2', title: 'Rumble Karts: no more leaving by accident', kind: 'fix',
      tags: ['Phones'], items: [
       'On a phone, Leave sits near your thumb and ended the match on one tap. Now it asks for a second tap.',

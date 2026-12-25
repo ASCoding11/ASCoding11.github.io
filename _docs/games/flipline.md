@@ -218,6 +218,9 @@ a low-pass on the music that opens up with speed. **Board**: `BackRoomStats.max(
 and hold anywhere), Restart (R), Pause (Esc, P). The lean actions and the two round touch buttons were removed in
 1.54; bindings saved for them are simply ignored. On the title screen, Space or pressing the city outside the menu
 card starts Endless at once. Restart is instant; after a crash a press of the gas goes again.
+Controllers go through [controls.js](../site/controls.md) (`PAD`): A, B, X, a trigger or RB is the gas, Y restarts. The
+browser gives no time for a controller's press, so it counts from halfway through the last frame (`padT`), as close as
+a key's own time stamp on average. Its test is `_tests/controls/flipline.mjs`.
 
 **Looks** (`flipline/locker.js`, the shared Locker, fetched only for someone who may see it): 51 bikes, riders,
 trails, cities and landing effects, drawn with `look2d.js` through the `LOOK` hooks in `index.html` (all null for

@@ -1,7 +1,7 @@
 list: equator_tropics
 # Curated answers for the list "equator_tropics" (bank file l-equator_tropics.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
-#   353 | Name a country crossed by the Equator or one of the Tropics
+#   353 | Name a country that the Equator, the Tropic of Cancer or the Tropic of Capricorn runs through
 # One answer per line, in any spelling the list accepts (node tools/curate.js show equator_tropics prints them).
 # Then: node tools/curate.js check equator_tropics
 
@@ -57,10 +57,6 @@ sao tome and principe
 kiribati
 mauritania
 
-[deep]
-# Nothing to list: Chad and Oman (the Tropic of Cancer crosses both) are deep already. With the three gems that
-# is 5 of the 39.
-
 [add]
 # Other names for a country the list has: older and local names, short forms, and slips in the deep names.
 congo|zaire
@@ -69,9 +65,21 @@ india|bharat
 kiribati|kiribas|kirabas|kirbati|kiribatti|kirribati
 sao tome and principe|sao tome e principe|sao tome and princepe|sao tome and principle|sao tomey
 mauritania|mauretania|mauritana
-
-[drop]
-# Nothing here came from data.
+Western Sahara|sahrawi republic|sahrawi arab democratic republic|w sahara
+mozambique|mozambeek
+mauritania|moritania|mauratania|maurtania
+botswana|bechuanaland
+namibia|south west africa|southwest africa
+kiribati|gilbert islands|kirabiti|kiribate
+taiwan|formosa|chinese taipei|tawain
+sao tome and principe|sao tome principe|principe
+chile|republic of chile
+DR Congo|belgian congo
+australia|down under
+south africa|sa
+madagascar|malagasy republic|madagaskar|madagasker
+bahamas|bahama islands
+chad|tchad
 
 [show]
 # Two Congos are on this list, so the bigger one is shown under the name that tells them apart.

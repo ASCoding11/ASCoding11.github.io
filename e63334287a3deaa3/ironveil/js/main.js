@@ -183,6 +183,8 @@
     document.querySelectorAll('.btn').forEach((b) => b.addEventListener('pointerenter', () => { if (MO.audio.ready) MO.audio.play('ui_hover', { vol: 0.4 }); }));
     document.addEventListener('visibilitychange', () => { if (document.hidden && (M.state === 'play' || M.state === 'intro')) pause(true); });      // (the sound stops and starts by itself, on every screen: audio.js)
     MO.on('touch', () => { keyLists(); $('p-tip').hidden = canFull || !MO.touch; $('s-keys-row').hidden = !!MO.touch; $('s-help-row').hidden = !MO.touch || !!MO.mp; $('s-vibe-row').hidden = !(MO.touch && navigator.vibrate); });      // (input.js: from fingers to the mouse and keys, or back)
+    // the words this file and the HUD write themselves: again when the language is changed
+    document.addEventListener('backroom:lang', () => { titleText(MO.missions.current); keyLists(); fullText(); MO.hud.resetMap(); if (M.state !== 'title' && !MO.mp) M.objective(); if (!MO.mp && M.state === 'pause') $('p-obj').textContent = MO.T(MO.missions.current.title) + ': ' + MO.T(MO.missions.current.objective(M).title); const lk = $('b-locker'); if (lk) lk.textContent = MO.T('Locker'); if (MO.mp) MO.mp.relang(); });
     if (MO.mp) MO.mp.ui({ show: show, pause: pause, toTitle: toTitle, mark: () => { last = performance.now(); } });
     if (window.BackRoomLang && BackRoomLang.apply) BackRoomLang.apply(document.body);
   }

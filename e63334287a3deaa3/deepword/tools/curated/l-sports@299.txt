@@ -58,6 +58,9 @@ aquathlon
 cave diving
 canyoning
 wing foiling
+Boating
+Water tubing
+Powerboating
 
 [lure]
 underwater hockey
@@ -118,7 +121,6 @@ flyboarding
 bog snorkelling
 surf ski
 canyoning
-beach volleyball
 ice canoeing
 ice fishing
 Offshore Powerboat Racing
@@ -233,7 +235,6 @@ Water ski jumping
 Banana boating
 Cliff jumping
 Tombstoning
-Canyoneering
 SUP racing
 SUP polo
 SUP surfing
@@ -281,7 +282,6 @@ para rowing
 para triathlon
 personal watercraft racing
 rowing eights
-kayak polo
 deep water soloing
 triathlon sprint
 cross triathlon
@@ -395,3 +395,31 @@ artistic swimming
 scuba
 snorkelling
 freediving
+dive
+wakeboard
+Boating
+Water tubing
+Canoe racing
+Cannonball diving
+Belly flop contest
+Crabbing
+Catfish fishing
+Powerboating
+Sprint kayak
+Tandem kayaking
+Team sailing
+Whitewater canoeing
+Windsurf racing
+Wing foil racing
+Blind sailing
+Octopus wrestling
+Surf boat rowing
+Death diving
+Quadrathlon
+modern pentathlon
+Tetrathlon
+Triathlon relay
+Water sliding
+
+[drop]
+beach volleyball

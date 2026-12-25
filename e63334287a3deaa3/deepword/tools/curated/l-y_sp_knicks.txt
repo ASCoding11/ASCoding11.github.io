@@ -35,9 +35,12 @@ Obi Toppin
 Stephon Marbury
 Evan Fournier
 --- 30
+Iman Shumpert
+Earl Monroe
+Raymond Felton
+Precious Achiuwa
 
 [gem]
-Earl Monroe
 Bernard King
 Phil Jackson
 Dave DeBusschere
@@ -48,57 +51,164 @@ Charles Oakley
 
 [add]
 # Batch 44: Knicks players the list was missing, from the 1940s to 2025
-Tracy McGrady
-Mike Sweetney
-Patrick Ewing Jr
-Doc Rivers
-Louis Orr
-Len Elmore
-Johnny Egan
+Tracy McGrady|t mac|tmac|mcgrady
+Mike Sweetney|michael sweetney|sweetney
+Doc Rivers|rivers
+Louis Orr|orr
+Len Elmore|elmore
+Johnny Egan|egan
 Al Butler
 Tom Stith
-Ossie Schectman
-Brandon Jennings
-Justin Holiday
-Willy Hernangomez|Guillermo Hernangomez
-Mindaugas Kuzminskas
-Marshall Plumlee
+Ossie Schectman|schectman
+Brandon Jennings|jennings
+Justin Holiday|holiday
+Willy Hernangomez|Guillermo Hernangomez|hernangomez
+Mindaugas Kuzminskas|kuzminskas
+Marshall Plumlee|plumlee
 Chasson Randle
-Jarrett Jack
-Michael Beasley
-Doug McDermott
-Ramon Sessions
+Jarrett Jack|jack
+Michael Beasley|beasley
+Doug McDermott|mcdermott
+Ramon Sessions|sessions
 Troy Williams
-Enes Kanter|Enes Freedom|Enes Kanter Freedom
-John Jenkins
-Bobby Portis
-Maurice Harkless|Moe Harkless
-Theo Pinson
+Enes Kanter|Enes Freedom|Enes Kanter Freedom|kanter
+John Jenkins|jenkins
+Bobby Portis|portis
+Maurice Harkless|Moe Harkless|harkless
+Theo Pinson|pinson
 Austin Rivers
-Alec Burks
+Alec Burks|burks
 Nerlens Noel
 Jared Harper
-Norvel Pelle
-Quentin Grimes
+Norvel Pelle|pelle
+Quentin Grimes|grimes
 Jericho Sims
-Cam Reddish
-Ryan Arcidiacono
-Svi Mykhailiuk
+Cam Reddish|reddish
+Ryan Arcidiacono|arcidiacono
+Svi Mykhailiuk|mykhailiuk
 DaQuan Jeffries
-Trevor Keels
-Duane Washington Jr
-Precious Achiuwa
+Trevor Keels|keels
+Precious Achiuwa|precious|achiuwa
 Jacob Toppin
 Charlie Brown Jr
-Shake Milton
-Mamadi Diakite
-Cameron Payne
-Landry Shamet
-Ariel Hukporti
-Tyler Kolek
-Pacome Dadiet
-Kevin McCullar Jr
+Shake Milton|milton
+Mamadi Diakite|diakite
+Cameron Payne|payne
+Landry Shamet|shamet|landry
+Ariel Hukporti|hukporti
+Tyler Kolek|kolek
+Pacome Dadiet|dadiet
+Kevin McCullar Jr|mccullar
 Delon Wright
-Jordan Clarkson
-Guerschon Yabusele
+Jordan Clarkson|clarkson
+Guerschon Yabusele|yabusele|the dancing bear
 Chris Smith
+Jose Alvarado|alvarado
+Richard Atha|atha
+Richard Barnett|barnett
+Richard Bunt|bunt
+Richard Garmaker|garmaker
+Richard Garrett|garrett
+Richard Holub|holub
+Richard McGuire
+Richard Murphy|murphy
+Richard Shrider|shrider
+Richard Surhoff|surhoff
+Richard Van Arsdale|van arsdale
+MarJon Beauchamp|beauchamp
+Mohamed Diawara|diawara
+Tosan Evbuomwan|evbuomwan
+Malachi Flynn|flynn
+Billy Garrett Jr.
+Tyler Hall|hall
+Danuel House Jr.
+Feron Hunt|hunt
+Trey Jemison|jemison
+Dillon Jones
+Doug Kistler|kistler
+Wesley Matthews|wes matthews|matthews
+Matt Mooney|mooney
+John Murphy
+Dennis Scott|scott
+Wayne Selden Jr.|selden
+Dmytro Skapintsev|skapintsev
+Jeremy Sochan|sochan
+P. J. Tucker
+Ime Udoka|udoka
+Anton Watson|watson
+James White
+Dylan Windler|windler
+Jaden Akins
+Andre Drummond|drummond
+Dalton Knecht|knecht
+James Wiseman|wiseman
+Carmelo Anthony|carmelo
+OG Anunoby|og|anunobi
+Mitchell Robinson|mitch robinson|mitch
+Miles McBride|deuce mcbride|deuce
+RJ Barrett|rj|maple mamba
+Immanuel Quickley|iq
+Derrick Rose|d rose|drose
+Jeremy Lin|linsanity|lin
+Amar'e Stoudemire|amare|stat|amare stoudamire
+Walt Frazier|clyde
+Larry Johnson|lj|grandmama
+Stephon Marbury|starbury
+Penny Hardaway|penny
+Kevin Knox II|knox
+Kemba Walker|kemba
+Obi Toppin|obi
+Karl-Anthony Towns|karl towns
+Mikal Bridges|mikal
+Charles Oakley|oak|oak tree
+Allan Houston|h20
+Willis Reed|the captain
+Earl Monroe|the pearl|earl the pearl monroe
+Kristaps Porzingis|kp|the unicorn|zinger
+JR Smith|jr
+Nate Robinson|kryptonate
+Isaiah Hartenstein|ihart
+Donte DiVincenzo|the big ragu
+Baron Davis|baron
+Rasheed Wallace|sheed
+Eddy Curry|eddy
+Iman Shumpert|shump
+Marcus Morris Sr.|mook
+Dikembe Mutombo|dikembe
+Jamal Crawford|j crossover
+Tim Hardaway Jr.|tim hardaway
+Jerry Lucas|dr memory
+David Lee|lee
+Keith Van Horn|van horn
+Quincy Acy|acy
+Don May|may
+Metta World Peace|ron artest|metta sandiford artest|artest|peace|metta
+Lou Amundson|louis amundson|amundson
+Bill Bradley|dollar bill
+
+[drop]
+don nelson
+jerryd bayless
+red holzman
+cuttino mobley
+don chaney
+alvydas pazdrazdis
+ivan rabb
+jamel artis
+andrew levane
+chris hunter
+cliff robinson
+kevin restani
+jack kayil
+ted manakas
+robert hawkins
+joshua longstaff
+jean prioleau
+calvin thompson
+john strickland
+mike bantom
+metta sandiford artest
+louis amundson
+Bill Cartwright|dollar bill
+Marcus Landry|landry
+Jim Barnett|barnett

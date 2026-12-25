@@ -13,7 +13,8 @@
 
   var TICK_MS = 5000;             // how often engaged time is counted
   var IDLE_MS = 2 * 60 * 1000;    // no input for 2 min = not engaged
-  var FLUSH_MS = 30000;           // how often engaged time is saved
+  var FLUSH_MS = 30000;           // how often engaged time is saved for the first 2 minutes; then every 2 minutes, because
+                                  // each save is one of the day's free database writes, shared with wallets and feedback
   var SESSION_GAP_MS = 30 * 60 * 1000;
 
   if (location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
@@ -105,7 +106,8 @@
       keepalive);
   }
 
-  setInterval(function () { flush(false); }, FLUSH_MS);
+  var turns = 0;
+  setInterval(function () { turns++; if (turns <= 4 || turns % 4 === 0) flush(false); }, FLUSH_MS);
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'hidden') flush(true);
     else lastInput = Date.now();

@@ -87,6 +87,7 @@ summary::before{content:'+ ';color:var(--hunt)}
 details[open] summary::before{content:'− '}
 .keys{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin:10px 0 0;font-size:13.5px}
 .keys div{display:flex;gap:8px;align-items:baseline}
+body:not(.touch) .tOnly{display:none!important}   /* and .kbOnly further down: buttons on a touch screen, keys on a computer */
 .keys dt{font-weight:900;min-width:64px;font-size:11.5px;background:var(--ink);color:var(--paper);border-radius:6px;padding:1px 6px;text-align:center;flex:0 0 auto}
 .keys dd{margin:0;font-weight:700}
 .setting{display:flex;align-items:center;gap:12px;margin:10px 0 0;font-weight:800;font-size:14px}
@@ -421,7 +422,8 @@ body.touch #banner span{font-size:14px}
         <details open>
           <summary>How to play</summary>
           <ol class="how">
-            <li><b>Props</b> get 30 seconds to hide while the hunters wait in a locked room. Aim at any object and click to <b>become</b> it, then park yourself where it looks at home.</li>
+            <li class="kbOnly"><b>Props</b> get 30 seconds to hide while the hunters wait in a locked room. Aim at any object and click to <b>become</b> it, then park yourself where it looks at home.</li>
+            <li class="tOnly"><b>Props</b> get 30 seconds to hide while the hunters wait in a locked room. Aim at any object and tap <b>Become</b>, then park yourself where it looks at home.</li>
             <li><b>Lock rotation</b> to keep facing the way the real ones do while you look around. Keep still: moving gives you away.</li>
             <li><b>Size matters:</b> a small object is harder to spot, but it moves a lot slower, has less health, and a shot that only just misses it still counts. A big one is quicker and tougher.</li>
             <li>Every few seconds every prop lets out a <b>ping</b>, so the hunters can hear roughly where you are. Pings come faster in the last minute.</li>
@@ -431,7 +433,20 @@ body.touch #banner span{font-size:14px}
         </details>
         <details>
           <summary>Controls</summary>
-          <dl class="keys">
+          <dl class="keys tOnly">
+            <div><dt>Stick</dt><dd>Move</dd></div>
+            <div><dt>Drag</dt><dd>Look</dd></div>
+            <div><dt>Jump</dt><dd>Jump</dd></div>
+            <div><dt>Become</dt><dd>Prop: become it</dd></div>
+            <div><dt>Lock</dt><dd>Prop: lock rotation</dd></div>
+            <div><dt>Turn ↻</dt><dd>Prop: turn</dd></div>
+            <div><dt>Line up</dt><dd>Prop: line up</dd></div>
+            <div><dt>Fire</dt><dd>Hunter: shoot</dd></div>
+            <div><dt>Aim</dt><dd>Hunter: aim</dd></div>
+            <div><dt>Reload</dt><dd>Hunter: reload</dd></div>
+            <div><dt>Prev</dt><dd>Watch someone else</dd></div>
+          </dl>
+          <dl class="keys kbOnly">
             <div><dt data-kb="forward left back right" data-kb-short data-kb-join="" data-kb-case="upper">WASD</dt><dd>Move</dd></div>
             <div><dt>MOUSE</dt><dd>Look</dd></div>
             <div><dt data-kb="jump" data-kb-short data-kb-case="upper">SPACE</dt><dd>Jump</dd></div>

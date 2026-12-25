@@ -35,6 +35,41 @@ Animal
 Slug
 Teacher's pet
 --- 30
+cat
+cougar
+Puppy
+Peacock
+Eagle
+owl
+Ape
+Bull
+Lion
+Social butterfly
+Weasel
+Sloth
+Duck
+Vulture
+Hog
+Leech
+Parasite
+Bunny
+Chick
+Stallion
+Scaredy-cat
+Hyena
+Gorilla
+Elephant
+Mole
+Bug
+Kid
+cuckoo
+Ugly duckling
+Skunk
+Hawk
+Swine
+Underdog
+Top dog
+Runt
 
 [gem]
 Eager beaver
@@ -58,7 +93,6 @@ snow bunny
 gym bunny
 beach bunny
 ski bunny
-dust bunny
 honey bunny
 mama bear
 grizzly bear
@@ -70,28 +104,24 @@ top cat
 hep cat
 fraidy cat
 pussycat
-kitty
+kitty|kitty cat
 tomcat
-cat's pajamas
-cat's meow
 sitting duck
 dead duck
 odd bird
-wise owl
+wise owl|wise old owl
 owl
 old bat
 crow
 culture vulture
 gannet
-cuckoo
-loon
+cuckoo|cuckoo bird
+loon|loony bird
 chicken little
 mother hen
-hen pecked husband|henpecked
 young buck
 bull in a china shop
 mooncalf
-milch cow
 jackass
 zebra
 giraffe
@@ -162,16 +192,15 @@ octopus
 crabby
 lobster
 barnacle
-slippery eel
+slippery eel|eel
 guppy
 goldfish
 sucker
 bottom feeder
-old trout
+old trout|trout
 urchin
 street urchin
 sponge
-piggy
 pig-headed|pigheaded
 male chauvinist pig
 road hog
@@ -183,11 +212,9 @@ cub
 cub reporter
 cub scout
 tiger dad
-tiger mother
 puma
 hellcat
-cat
-kitty cat
+cat|catty
 church mouse
 mouse potato
 rink rat
@@ -237,19 +264,17 @@ one-trick pony
 thoroughbred
 clotheshorse|clothes horse
 packhorse|pack horse
-iron horse
 political animal
 critter
 varmint
 vermin
 rodent
 beastie
-wild animal
 lounge lizard
 dragon lady
 lemming
 bird dog
-rabbit
+rabbit|silly rabbit
 mudlark
 vulture capitalist
 fishwife
@@ -272,4 +297,30 @@ daddy longlegs
 Energizer Bunny
 lost lamb
 sacrificial lamb
-she-bear
+Lark|morning lark
+Mad dog
+Dragon
+Possum
+Stray
+Runt|runt of the litter
+Creature
+Fledgling
+Social animal
+Fox|sly fox|foxy|sly as a fox
+Bat|blind as a bat|batty
+Deer in the headlights|deer in headlights
+Mule|stubborn as a mule|stubborn mule
+Big fish|big fish in a small pond
+Kid|kiddo
+Cat lady|crazy cat lady
+Dog|dawg|big dog
+Lamb|little lamb
+Pig|greedy pig|piggy
+Ox|dumb ox|strong as an ox
+Busy bee|busy as a bee
+Sheep|sheepish
+Squirrel|squirrelly
+Bull|bullheaded|bull headed
+Animal|wild animal
+Tiger mom|tiger mother
+Bear|she bear

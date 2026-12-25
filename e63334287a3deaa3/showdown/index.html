@@ -201,6 +201,7 @@ button:disabled{opacity:.45;cursor:default}
 .ab.raise{background:linear-gradient(180deg,#e2bd66,#b98d34);border-color:#f3d48b;color:#2a1b02}
 .ab.raise:hover{background:linear-gradient(180deg,#ebc874,#c59a3e)}
 .ab kbd{font:700 10px var(--f-u);opacity:.55;margin-left:4px}
+@media (hover:none){.ab kbd{display:none}}   /* no keys to press on a phone */
 .sizer{display:flex;gap:6px;align-items:center;width:min(760px,100%);flex-wrap:wrap;justify-content:center}
 .sizer button{height:32px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.05);cursor:pointer;font:700 13px var(--f-u);color:var(--ink-2);white-space:nowrap}
 .sizer button:hover{background:rgba(255,255,255,.12);color:var(--ink)}
@@ -1310,7 +1311,7 @@ function onNode(uid,v){
   if(o.ch&&o.ch!==G.seenCh.get(uid)){const first=!G.seenCh.has(uid);G.seenCh.set(uid,o.ch);if(!first||performance.now()-G.joinedAt>3000)gotChat(uid,o.n,o.ch.split('|').slice(1).join('|'))}
   // the dealer's table
   if(o.tb&&(uid===G.hostUid||!G.hostUid)&&!G.host){
-    let p=null;try{p=JSON.parse(o.tb)}catch(e){}
+    let p=null;try{p=cleanTable(JSON.parse(o.tb))}catch(e){}
     if(p&&p.seats&&(!G.S||p.v!==G.S.v||p.id!==G.S.id||G.Sfrom!==uid)){G.lastPub=p;G.Sfrom=uid;setState(p)}
     if(o.hc&&o.hc!==G.lastHc){G.lastHc=o.hc;openHole(o.pk,o.hc)}
   }
@@ -1343,6 +1344,16 @@ async function openHole(hostPk,hc){
     if(G.S&&G.S.id>id)return;
     G.hole=cards;G.holeId=id;render();
   }catch(e){}
+}
+// The table comes from another player's page: rebuilt from plain numbers and short text before anything uses it.
+function cleanTable(p){
+  if(!p||typeof p!=='object'||!Array.isArray(p.seats)||!p.set||typeof p.set!=='object')return null;
+  const n=(v,d=0)=>typeof v==='number'&&Number.isFinite(v)?clamp(v,-1e13,1e13):d,s=(v,k)=>typeof v==='string'?v.slice(0,k):'',o=p.set,bk={};
+  if(p.bk&&typeof p.bk==='object')for(const k of Object.keys(p.bk).slice(-200))if(k!=='__proto__'&&Array.isArray(p.bk[k]))bk[k]=[n(p.bk[k][0]),n(p.bk[k][1])];
+  return{v:n(p.v),id:n(p.id)|0,ph:s(p.ph,8),st:clamp(n(p.st)|0,0,4),set:{seats:clamp(n(o.seats,6)|0,2,MAXS),sb:clamp(n(o.sb,10),1,1e6),bb:clamp(n(o.bb,20),1,1e6),stack:clamp(n(o.stack,2000),1,1e9),timer:clamp(n(o.timer,30),0,600),bots:clamp(n(o.bots)|0,0,9),diff:clamp(n(o.diff,2)|0,0,9)},
+    btn:n(p.btn,-1),sb:n(p.sb,-1),bb:n(p.bb,-1),bd:s(p.bd,20),pot:n(p.pot),cb:n(p.cb),mr:n(p.mr),turn:n(p.turn,-1),dl:n(p.dl),q:n(p.q),msg:s(p.msg,120),ro:p.ro?1:0,
+    seats:Array.from({length:MAXS},(_,i)=>{const e=p.seats[i];return e&&typeof e==='object'?{u:s(e.u,128),n:s(e.n,24),av:n(e.av),s:n(e.s),b:n(e.b),t:n(e.t),f:e.f?1:0,a:e.a?1:0,i:e.i?1:0,o:e.o?1:0,bot:clamp(n(e.bot)|0,0,9),l:s(e.l,12),sh:s(e.sh,8),w:n(e.w),y:n(e.y),h:s(e.h,40),c:s(e.c,20),cr:e.cr?1:0,g:e.g?1:0}:null}),
+    log:Array.isArray(p.log)?p.log.slice(-30).map(t=>s(t,160)):[],win:Array.isArray(p.win)?p.win.slice(0,20).filter(Array.isArray).map(w=>[clamp(n(w[0])|0,0,MAXS-1),n(w[1]),s(w[2],40)]):null,pots:Array.isArray(p.pots)?p.pots.slice(0,10).map(a=>n(a)):null,bk};
 }
 function setState(p){G.S=p;if(G.holeId!==p.id&&G.mode==='online'&&!G.host)G.hole=null;render()}
 

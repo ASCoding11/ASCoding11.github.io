@@ -102,7 +102,7 @@ Park Volleyball
 Indoor Netball
 Fast5 Netball
 Jeu de Paume
-Court Tennis
+real tennis
 Lawn Tennis
 Hardcourt Tennis
 Hardball Squash
@@ -204,7 +204,6 @@ langdi
 surr
 rebote
 wheelchair football
-Tennis doubles
 sepak
 corfball
 padel tennis
@@ -218,7 +217,6 @@ Indoor football
 Knockout basketball
 Around the world
 King of the court
-Wheelchair badminton
 Wheelchair netball
 Walking basketball
 Walking tennis
@@ -240,6 +238,7 @@ bocce ball
 five a side
 murderball
 wall ball
+jai alai cesta punta
 
 [drop]
 unicycling

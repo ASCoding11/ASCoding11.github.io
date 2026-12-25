@@ -16,6 +16,11 @@ after 0.62 s with the music back at the top. Original art: round sun and moon ba
 from the seam (jumping into them is the danger, so the rule there is "don't jump"); each level has its own day and
 night colours (`THEMES`).
 
+**Controls (December 2026):** controllers go through [controls.js](../site/controls.md) (`PAD`): Y, LT, LB or up on the D-pad is the
+moon; A, RT, RB or down is the sun; View restarts. A lane is held while any key, finger or button holds it (`laneHeld`).
+The browser gives a controller's press no time stamp, so it counts from halfway through the last frame (`padT`). Leaving
+the game right after a crash pauses too: the next attempt waits. The test is `_tests/controls/halfsky.mjs`.
+
 **Code:** the first inline script is the rules module `HS` between `// ==CORE==` and `// ==/CORE==` (no DOM, no
 clocks, no `Math.random`, so Node can load that slice): a fixed 240 steps a second; presses are time-stamped and
 applied at the step they fall in. Units are lane units: each lane is `LH` = 6 high, the runner box `R` = 0.8,

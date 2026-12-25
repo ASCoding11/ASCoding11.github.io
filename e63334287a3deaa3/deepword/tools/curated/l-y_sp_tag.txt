@@ -35,6 +35,7 @@ cat and mouse
 ghost in the graveyard
 hospital tag
 --- 30
+Forty forty
 
 [gem]
 marco polo
@@ -44,17 +45,13 @@ candlestick tag
 fox and hounds
 
 [add]
-Chasey
 Tiggy|tig tag
-He
 Tiggy touchwood|touch wood|touchwood tag
 Off ground touch|off ground
-Tag you're it
 Help tag
 Cave tag
 Pac-Man|pacman
 Gorilla Tag
-Infection
 Bacteria tag
 Snake tag
 Caterpillar tag
@@ -62,7 +59,7 @@ Dragon's tail|catch the dragon's tail
 Fox in the henhouse
 Hare and hounds|hounds and hare
 Run sheep run
-Squirrels in trees
+Squirrels in trees|squirrel tag
 Hunters and rabbits
 Blind man's buff
 Aankh micholi
@@ -89,11 +86,9 @@ La ere
 Chapadas
 Polis y cacos
 Tag rugby|rugby tag
-Chain gang
 Lifesaver tag
 Sardines
-Mr Wolf
-Grandmother's footsteps|granny's footsteps
+Grandmother's footsteps|granny's footsteps|grandmas footsteps|statues
 Sticky glue
 Spud
 Cat and rat
@@ -103,7 +98,6 @@ Rattlesnake tag
 Chicken tag
 Monster in the middle
 Pirates and sailors
-Bulldog bulldog
 Fishy fishy cross my ocean|fishy fishy
 Cross the river
 Crocodile river
@@ -113,10 +107,8 @@ Sharks and mermaids
 Trolls and fairies
 Knights and dragons
 Wizard tag
-Zombie apocalypse
-Infected
 Tunnel ball tag
-Hot lava|floor is lava|the floor is lava
+Hot lava|floor is lava|the floor is lava|ground is lava|the ground is lava|lava
 Ghost tag
 Bubble tag
 Magnet tag
@@ -133,13 +125,10 @@ Tic tac tag
 Nine lives tag
 Last one standing tag
 Speed tag
-Chasing
 Catch me if you can
 Run and catch
 Catch and kiss
 Dead man's tag
-Chain chase
-Blob chase
 Kickball tag
 Soccer tag
 Basketball tag
@@ -151,7 +140,91 @@ Sled tag
 Trampoline tag
 Water gun tag
 Nerf tag|nerf war
-Paintball
-Airsoft
 Dead by Daylight
 Fall Guys tag|tail tag fall guys
+Food tag|candy tag
+Nose and toe tag|nose and toes tag
+Knee tag|knee tap|knee slap
+Heads or tails tag|heads or tails
+Sprinkler tag
+Assassin|assassins|senior assassin|killer
+Humans vs zombies|humans versus zombies|hvz
+Fugitive
+Forty forty|40 40|forty forty home|40 40 home|block 123|block 1 2 3|pom pom home|tracker
+Tickle monster|tickle tag|tickle chase
+Fire and ice|ice and fire|fire and ice tag
+Drop the handkerchief|handkerchief drop|drop the hanky|drop the hankie
+Predator and prey|predator prey|predator
+Turkey tag
+Kill the carrier|kill the man with the ball|muckle
+Wolf tag|werewolf tag
+Back to back tag
+builders and bulldozers|bulldozers and builders
+pom-pom pull-away|pom pom
+tag|Tiggy
+what time is it mr fox|whats the time mister wolf|what time is it mister wolf|mr wolf|whats the time mr fox|mr fox
+kiss chase|kiss tag|kissing tag|kiss and chase
+tail grab|dragon tail
+amoeba tag|amoeba
+tv tag|movie tag|television tag|tv show tag
+Off-ground tag|high ground tag|tiggy off the ground|tag off the ground|off the ground tag
+squat tag|tiggy bob down|bob down tig|bob down
+dracula tag|dracula
+crocodile crocodile|crocodile
+swimming pool tag|swimming tag
+sharks and minnows|sharks and fishes|sharks and fish|minnows|shark and minnow
+jailbreak|jail tag|prison break|prison tag
+cops and robbers|cops n robbers|cops and robbers tag|cops and robbers chase|police and robbers
+toilet tag|toilet
+freeze tag|frozen tag|frozen|freeze and unfreeze|lock and key|freeze chase
+steal the bacon|snatch the bacon
+flag tag|belt tag
+lion and gazelle|lions and gazelles
+hawk and chickens|hawk and chicks
+british bulldog|bulldog bulldog|bulldogs charge|bulldog tag|bulldog tig|bulldogs|british bulldogs
+tag|it|he|chasey|chasing|tag youre it|youre it|tig|tick|tip|tig tag|chasie
+zombie tag|infection|infected|zombie apocalypse
+octopus tag|octopus octopus
+shadow tag|shadow chase
+chain tag|chain chase|chain gang
+blob tag|blob chase
+everybody's it|everybody it|everybodys it tag|everyone is it
+kick the can|kick the can tag
+manhunt|manhunt tag|man hunt|the hunt
+Catchers|catching|catch
+marco polo|marco polo tag
+flashlight tag|flash light tag|flashlight
+laser tag|lazer tag
+hide and seek tag|hide and go seek tag
+ball tag|tennis ball tag
+elbow tag|link tag
+ghost in the graveyard|ghosts in the graveyard
+red light green light|red light green light tag
+duck duck goose|duck duck grey duck|duck duck gray duck
+monster tag|monster
+
+[drop]
+bulldozers and builders
+paper fortune tellers
+heads and catches
+catch and throw
+high catches
+throw and catch
+clapping catch
+bounce and catch
+baseball catch
+catch
+king of the ring
+bulldogs charge
+bulldog tag
+bulldog tig
+it
+tig
+tick
+octopus octopus
+shadow chase
+cops and robbers chase
+freeze and unfreeze
+everybody it
+kick the can tag
+manhunt tag

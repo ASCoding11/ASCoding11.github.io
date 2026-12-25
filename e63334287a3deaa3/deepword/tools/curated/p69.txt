@@ -54,6 +54,7 @@ common bottlenose dolphin
 oceanic dolphin
 southern long-finned pilot whale
 southern sei whale
+North Atlantic right whale
 
 [lure]
 # The "unicorn of the sea" feels like a rare pick, but it is one of the first whales people name.
@@ -72,17 +73,13 @@ brydes whale
 pygmy right whale
 omuras whale
 
-[deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
-
 [add]
 # Missing whales
 Pygmy killer whale|pigmy killer whale|feresa
 Cuvier's beaked whale|cuviers beaked whale|goose-beaked whale|cuvier's whale|cuvier beaked whale|ziphius
 # Well-known fossil whales (the data has Basilosaurus only under its translated name, King Lizard)
 King Lizard|basilosaurus
-Livyatan|livyatan melvillei|leviathan melvillei
+Livyatan|livyatan melvillei|leviathan melvillei|leviathan whale
 Dorudon
 Ambulocetus
 Pakicetus
@@ -95,7 +92,7 @@ narwhal|sea unicorn|unicorn of the sea
 killer whale|killer
 gray whale|gray
 fin whale|fin|razorback whale
-right whale|right|atlantic right whale
+right whale|right
 north pacific right whale|pacific right whale
 sei whale|sei|rudolphis rorqual
 pilot whale|pilot
@@ -135,7 +132,7 @@ Zygophyseter
 Aulophyseter
 Orycterocetus
 Scaldicetus
-Llanocetus
+Llanocetus|llanos whale
 Mystacodon
 Coronodon
 Fucaia
@@ -316,7 +313,7 @@ Eden's whale|edens whale
 Dwarf minke whale
 Common minke whale|north atlantic minke whale|northern minke whale
 North Pacific minke whale
-North Atlantic right whale
+North Atlantic right whale|northern right whale|atlantic right whale|north atlantic right
 North Atlantic humpback whale
 Western Pacific gray whale|western gray whale|korean gray whale
 Eastern Pacific gray whale|california gray whale
@@ -326,7 +323,6 @@ Spitsbergen bowhead
 Dwarf spinner dolphin
 Central American spinner dolphin
 Gray's spinner dolphin|hawaiian spinner dolphin
-Long-snouted spinner dolphin
 Lahille's bottlenose dolphin|lahilles bottlenose dolphin
 Mesoplodont|mesoplodon|mesoplodont beaked whale
 Spotted dolphin|stenella
@@ -361,6 +357,17 @@ melon headed whale|peponocephala
 baiji|lipotes
 right whale|eubalaena
 harbour porpoise|herring hog|puffing pig
+humpback|hunchback whale|hump back whale|humpback wale
+blue whale|great blue whale|giant blue whale
+minke whale|common minke|dwarf minke
+Antarctic minke whale|antarctic minke|southern minke|southern minke whale
+Ginkgo-toothed beaked whale|ginkgo toothed whale|ginkgo beaked whale
+beluga|balooga|balooga whale|baloga whale|beluga wale
+narwhal|narwal whale|narwhal whale
+southern right whale|southern right
+killer whale|orka|killerwhale|orca killer whale
+Spinner dolphin|long snouted spinner dolphin
+Irrawaddy dolphin|snubfin dolphins
 
 [drop]
 # Cuvier's beaked whale is its own whale (added above), not a spelling of the family name
@@ -370,6 +377,10 @@ beaked whale|goose beaked whale
 Chinese River Dolphin
 Ganges Dolphin
 Common porpoises
+llanos whale
+right whale|north atlantic right whale
+right whale|northern right whale
+snubfin dolphins
 
 [show]
 King Lizard|Basilosaurus
