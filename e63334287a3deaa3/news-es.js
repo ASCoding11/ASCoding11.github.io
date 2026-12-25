@@ -7,6 +7,18 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Turbo Trail: your best full run, in Spanish too": "Turbo Trail: tu mejor carrera completa, también en español",
+    "With the game in Spanish, the best time under Full run on the start screen now reads in Spanish.": "Con el juego en español, el mejor tiempo de la carrera completa en la pantalla de inicio ahora se lee en español.",
+    "Geometry Run: Spanish label for screen readers": "Geometry Run: etiqueta en español para lectores de pantalla",
+    "In Spanish, screen readers now name the Geometry Run stage in Spanish.": "En español, los lectores de pantalla ahora nombran el escenario de Geometry Run en español.",
+    "Boostball in Spanish: goals, saves and quick chat": "Boostball en español: goles, atajadas y chat rápido",
+    "In Spanish, the goal card, the match feed and quick chat now speak to you in Spanish, even if you have not picked a name.": "En español, la tarjeta de gol, los avisos del partido y el chat rápido ahora te hablan en español, aunque no hayas elegido un nombre.",
+    "The controls list and the car colour labels are in Spanish too.": "La lista de controles y las etiquetas de los colores del auto también están en español.",
+    "Escapade: faster to load and lighter to run": "Escapade: carga más rápido y pesa menos al jugar",
+    "Escapade": "Escapade",
+    "Opens sooner, with less of a wait while the first level gets ready.": "Se abre antes, con menos espera mientras se prepara el primer nivel.",
+    "Shadows and sky are drawn with much less work, and look the same.": "Las sombras y el cielo se dibujan con mucho menos esfuerzo y se ven igual.",
+    "Pausing a solo game now rests your computer.": "Al pausar una partida en solitario, tu ordenador ahora descansa.",
     "Fastbreak: a much faster start": "Fastbreak: arranca mucho más rápido",
     "Fastbreak": "Fastbreak",
     "The menu is up in well under a second on a computer, instead of more than one, and the arena is built behind it.": "En el ordenador, el menú aparece en bastante menos de un segundo, en lugar de más de uno, y la cancha se construye detrás.",

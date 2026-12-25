@@ -56,6 +56,22 @@ export default {
       for (const [x, z] of [[-20, 6], [12, 0], [0, 12], [0, -12]]) { await at(t, x, z); await t.eval(() => Heartwood.world.snap()); await t.run(300); }
       t.same(await S(t, () => window.__links), 0, 'shaders built after pressing play');
     } },
+    'every area\'s ground fades out over its neighbours instead of stopping at a straight line': { sizes: ['computer'], test: async t => {
+      await t.press('#play'); await t.run(500);
+      const r = await t.eval(() => { const s = Heartwood.world.scene, bad = []; let n = 0; HW.DATA.AREAS.forEach(a => { const m = s.getObjectByName('rim-' + a.id), g = s.getObjectByName('ground-' + a.id); if (!m || !g) { bad.push(a.id + ' has no rim'); return; } n++;
+        const c = m.geometry.attributes.color, q = m.geometry.attributes.position, wide = []; for (let i = 0; i < c.count; i += 4) { if (c.getW(i) !== 1 || c.getW(i + 3) !== 0) bad.push(a.id + ' does not fade'); wide.push(Math.hypot(q.getX(i + 3) - q.getX(i), q.getZ(i + 3) - q.getZ(i))); }
+        if (Math.min(...wide) < 1 || Math.max(...wide) - Math.min(...wide) < 0.5) bad.push(a.id + ' has an even or thin rim'); if (m.position.y !== g.position.y || g.position.y <= -0.02) bad.push(a.id + ' lies at the wrong height'); }); return { n, bad: [...new Set(bad)].join() }; });
+      t.same(r, { n: 6, bad: '' }, 'areas with a soft rim');
+      const seen = await t.eval(() => ['low', 'high'].map(q => { Heartwood.world.setQuality(q); return HW.DATA.AREAS.filter(a => Heartwood.world.scene.getObjectByName('rim-' + a.id).visible).length; }).join());
+      t.same(seen, '0,6', 'soft rims drawn on low and on high quality');
+    } },
+    'every forklift shares the same three shapes, however often the crew is built again': { sizes: ['computer'], test: async t => {
+      await t.press('#play'); await t.run(300);
+      const forks = () => S(t, () => { const seen = new Set(); let n = 0; Heartwood.world.scene.traverse(o => { if (o.userData.seat && o.userData.light) { n++; o.userData.body.children.concat(o.userData.back.children).forEach(m => { if (m.isMesh) seen.add(m.geometry.uuid); }); } }); return { n, ids: [...seen].sort().join() }; });
+      await t.eval(() => { const c = Heartwood.core; ['trees1', 'forest', 'workshop', 'cashier', 'hills'].forEach(k => { c.S.pads[k] = { lv: 1, paid: 0 }; }); c.S.pads.fork = { lv: 2, paid: 0 }; c.S.stats.sold = 1; c.load(c.save()); Heartwood.world.resetPeople(); }); await t.run(500);
+      const a = await forks(); await t.eval(() => { Heartwood.world.resetPeople(); }); await t.run(500); const b = await forks();
+      t.same(a.n, 2, 'forklifts in the yard'); t.same(a.ids.split(',').length, 3, 'shapes for ' + a.n + ' forklifts'); t.same(b, a, 'the same forklifts and shapes after the crew is built again');
+    } },
     'a trackpad pinch or sideways swipe over the page stays in the game': { sizes: ['computer'], test: async t => {
       await t.press('#play'); await t.run(300);
       t.same(await t.eval(() => {
@@ -67,6 +83,8 @@ export default {
     } },
   },
   breaks: [
+    { name: 'an area stops at a straight line', file: 'js/world.js', find: 'rim.name = \'rim-\' + a.id; scene.add(rim);', put: 'scene.add(rim);', test: 'every area\'s ground fades out over its neighbours instead of stopping at a straight line' },
+    { name: 'every forklift makes its own shapes', file: 'js/yard.js', find: 'FORK = FORK || forkShapes();', put: 'FORK = forkShapes();', test: 'every forklift shares the same three shapes, however often the crew is built again' },
     { name: 'a trackpad swipe leaves the game', file: 'js/game.js', find: ' T.trackpad();', put: '', test: 'a trackpad pinch or sideways swipe over the page stays in the game' },
     { name: 'nothing is made ready before play', file: 'js/game.js', find: '\n  T.warm(THREE, renderer, W.scene, W.camera);', put: '', test: 'walking round for the first time never stops the picture' },
     { name: 'the shadow of a pile is not made ready', file: '../tycoon.js', find: ', new THREE.InstancedMesh(geo, new THREE.MeshBasicMaterial(), 1)]', put: ']', test: 'walking round for the first time never stops the picture' },

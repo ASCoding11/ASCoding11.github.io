@@ -117,6 +117,21 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.49', title: 'Turbo Trail: your best full run, in Spanish too', kind: 'fix',
+     tags: ['Turbo Trail'], items: [
+      'With the game in Spanish, the best time under Full run on the start screen now reads in Spanish.']},
+    {date: '2026-12-25', version: '2.233.48', title: 'Geometry Run: Spanish label for screen readers', kind: 'fix',
+     tags: ['Geometry Run'], items: [
+      'In Spanish, screen readers now name the Geometry Run stage in Spanish.']},
+    {date: '2026-12-25', version: '2.233.47', title: 'Boostball in Spanish: goals, saves and quick chat', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'In Spanish, the goal card, the match feed and quick chat now speak to you in Spanish, even if you have not picked a name.',
+      'The controls list and the car colour labels are in Spanish too.']},
+    {date: '2026-12-25', version: '2.233.46', title: 'Escapade: faster to load and lighter to run', kind: 'fix',
+     tags: ['Escapade'], items: [
+      'Opens sooner, with less of a wait while the first level gets ready.',
+      'Shadows and sky are drawn with much less work, and look the same.',
+      'Pausing a solo game now rests your computer.']},
     {date: '2026-12-25', version: '2.233.45', title: 'Fastbreak: a much faster start', kind: 'fix',
      tags: ['Fastbreak'], items: [
       'The menu is up in well under a second on a computer, instead of more than one, and the arena is built behind it.',
