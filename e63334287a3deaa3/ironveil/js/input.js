@@ -63,7 +63,11 @@
       else if (was && I.active) I.pauseP = true; });
     if (MO.canTouch) { touch(); watch(); }
   };
-  I.lock = () => { if (MO.touch) return; try { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (e) {} };
+  /* A browser that has just let the mouse go on the player's Esc does not give it back for more than a second. Resume pressed sooner than that left you
+     in the fight with a loose mouse, and the first click only caught it. So a refusal is asked again, for 2.5 seconds, while the game still wants it */
+  let until = 0, again = 0; const ask = () => { try { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (e) {} };
+  I.lock = () => { if (MO.touch) return; until = performance.now() + 2500; ask(); };
+  document.addEventListener('pointerlockerror', () => { clearTimeout(again); if (performance.now() < until) again = setTimeout(() => { if (I.active && !I.locked && !MO.touch) ask(); }, 150); });
   let selfExit = false;      // the game itself asked the browser to let the mouse go; the change it reports next is not the player's Esc
   I.unlock = () => { try { if (document.pointerLockElement) { selfExit = true; document.exitPointerLock(); } } catch (e) {} };
   /* called once per frame before the game reads the state */
