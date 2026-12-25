@@ -1,0 +1,13 @@
+{
+  "kind": "fix",
+  "title": "Battle Royale: practice bots play fair on fast screens",
+  "tags": ["Battle Royale"],
+  "items": [
+    "On screens that refresh 120 times a second, like newer phones, hurt practice bots threw up walls twice as readily. Now they build at the same pace on every screen."
+  ],
+  "es": {
+    "Battle Royale: practice bots play fair on fast screens": "Battle Royale: los bots de práctica juegan limpio en pantallas rápidas",
+    "Battle Royale": "Battle Royale",
+    "On screens that refresh 120 times a second, like newer phones, hurt practice bots threw up walls twice as readily. Now they build at the same pace on every screen.": "En pantallas que se actualizan 120 veces por segundo, como las de los teléfonos más nuevos, los bots de práctica heridos levantaban muros con el doble de facilidad. Ahora construyen al mismo ritmo en cualquier pantalla."
+  }
+}
