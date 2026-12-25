@@ -475,7 +475,9 @@ smoke drifting out to sea, the barrel running back and forward, and, if you are 
 going out (`gal` on their lights) and dust coming down from the ceiling. After the alarm a gun fires only while a
 man is still in its casemate. If they see you before the guns go, the alarm sounds and help comes up the road, round
 the west end of the bank or in at the gallery's doors; the first gun to go wakes the whole battery anyway
-(`M.alarm`), and after each gun more men come down the gallery from both doors. With the fourth, men come up the
+(`M.alarm`), and after each gun more men come down the gallery from both doors. The last gun, whichever you
+left for last, is guarded: three men come in at its end of the gallery when you are within 24 m of it (`st.guard`, 25 December 2026;
+test: `tests/pauses.js`), where there used to be nobody at all. With the fourth, men come up the
 road and out of the trench line's east end, and there is a man on the post's roof (`perch`). Up the stair, and fire
 the red flare from its box on the roof (`flareBox`: an `instant` target 4.5 m up, `y0`, whose `foot` is the walkable
 spot at the foot of the stair, which `__mo.reach()` checks instead of a spot round the target). The flare climbs
@@ -539,7 +541,8 @@ down to the barricade with Abbott and Reyes (the first attack starts when you ge
 during it, when you have not fired or thrown anything for 15 s, your own men hit a quarter as often, because they
 used to beat that attack without you), and the
 attack comes up the street and through the gardens and the orchard either side. When it is beaten (a checkpoint)
-there is a breath, with ammunition behind the barricade, then a second attack by the east road under mortar fire
+there is a breath, with ammunition behind the barricade (they set off after 8 s, or as soon as you are loaded, restocked and healed,
+`st.off`; `st.sent` is when it is announced, 25 December 2026), then a second attack by the east road under mortar fire
 (`mortar()`: a whistle, then a burst 1.15 s later on open ground 8 to 22 m from you, every 2.6 to 5.4 s). When that
 is beaten (a checkpoint), the first tank comes up the south road, stops at the hedgehogs and shells the barricade,
 with three men posted round it and a few more coming up behind: you go round through the gardens to the west and set
