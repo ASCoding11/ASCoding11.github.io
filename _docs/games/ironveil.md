@@ -603,7 +603,14 @@ searchlight, into a magenta and green checkerboard); `R.warm()` builds every sha
 every shape and texture on the graphics card, behind the loading screen and behind the fade at each deploy, so the
 first shot, blast or soldier, or the first look round, does not stall a frame (it draws one frame with everything
 shown, in view or not: until December 2026 only what was in view went up then, and the rest the first time it turned
-into view); each preset also says how often the shadow map is redrawn, `shadowEvery`, how far from you a figure
+into view). Since 25 December 2026 the loading screen first asks for all of them at once (`R.ask()`) and waits until
+the graphics driver has them (`R.built()`, 12 s at most), so a driver that can builds several side by side while the
+screen goes on moving; and each camera asks only for what it draws. Before, the whole world was also built as the
+gun's camera would see it, 33 shaders of 73 that nothing ever used, and loading took about 2 s longer in the cloud
+workspace. **Anything first made in a fight must be made once behind the loading screen too**, or the picture stops
+while its shader is built: `MO.jobs.show` (the grenade a grenadier holds up, which used to stop it just when you had a
+second to shoot him) and `MO.enemies.prime` (the ammunition pouch) do that in `main.js`. Test: `tests/warm.js`
+(`Q=high` or `medium` for the other presets), which names whatever was built late. Each preset also says how often the shadow map is redrawn, `shadowEvery`, how far from you a figure
 still casts a shadow, `figShadow`, within how many metres of you a soldier is drawn in full detail, `figFine` (14 on
 High, 9 on Medium, further when you aim), beyond how many he is drawn thinned, `figThin` (25 on Low, 36 on Medium,
 50 on High), and how sharp a texture stays when seen at a slant, `aniso` (the colour, then the relief and roughness:
