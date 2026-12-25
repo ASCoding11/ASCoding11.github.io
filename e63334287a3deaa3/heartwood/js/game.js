@@ -162,8 +162,10 @@
   }
 
   // ---------------------------------------------------------------- HUD helpers
+  // the little pictures: written as emoji in the texts here, drawn by ../tycoon-icons.js. PLANK has no emoji
+  var pic = TycoonIcons.html, PLANK = '\uE001'; TycoonIcons.page();
   function toast(html, big) {
-    var el = document.createElement('div'); el.className = 'toast' + (big ? ' big' : ''); el.innerHTML = html;
+    var el = document.createElement('div'); el.className = 'toast' + (big ? ' big' : ''); el.innerHTML = pic(html);
     var box = $('toasts'); box.appendChild(el);
     while (box.children.length > 3) box.removeChild(box.firstChild);
     setTimeout(function () { el.classList.add('out'); }, big ? 2600 : 2000);
@@ -248,7 +250,7 @@
   var TUT = [
     { ico: '🌲', txt: 'Walk up to a tree' },
     { ico: '🪚', txt: 'Bring the logs to the sawmill' },
-    { ico: '🪵', txt: 'Pick up the planks' },
+    { ico: PLANK, txt: 'Pick up the planks' },
     { ico: '🛒', txt: 'Stand at the counter to serve customers' },
     { ico: '💰', txt: 'Collect your money' },
     { ico: '⭐', txt: 'Go to the yellow pad' }
@@ -299,21 +301,21 @@
     else if (what === 'order') { l = '📦 ' + t('Order for {w}', { w: t(D.ORDER.who[o.w]) }) + (o.pay > 0 ? ': +' + money(core.orderPay()) : ''); r = (o.k ? JOB[o.k] + ' ' : '') + Math.min(o.got, o.n) + '/' + o.n + (o.secs && o.t < o.secs ? ' · ' + T.time(o.secs - o.t) : ''); }
     else if (what === 'far') l = farLine();
     else if (what === 'then') l = then;
-    if (gTwoK !== l + '|' + r) { gTwoK = l + '|' + r; $('gTwo').hidden = !l; $('gTwo').innerHTML = '<span>' + esc(l) + '</span>' + (r ? '<b>' + esc(r) + '</b>' : ''); }
+    if (gTwoK !== l + '|' + r) { gTwoK = l + '|' + r; $('gTwo').hidden = !l; $('gTwo').innerHTML = pic('<span>' + esc(l) + '</span>' + (r ? '<b>' + esc(r) + '</b>' : '')); }
     TycoonJobs.line(jobLn, core.jobs, what !== 'job');
     var bl = what === 'badge' ? core.badges.near() : null, bk = bl ? bl.b.id + bl.n + '/' + bl.to + lang() : '';
-    if (bk !== bgLnK) { bgLnK = bk; $('bgLn').hidden = !bl; $('bgLn').innerHTML = bl ? '<i aria-hidden="true">🏅</i><span>' + esc(t(bl.b.text)) + '</span><b>' + esc(shortN(bl.n) + '/' + shortN(bl.to)) + '</b>' : ''; }
+    if (bk !== bgLnK) { bgLnK = bk; $('bgLn').hidden = !bl; $('bgLn').innerHTML = bl ? '<i aria-hidden="true">' + pic('🏅') + '</i><span>' + esc(t(bl.b.text)) + '</span><b>' + esc(shortN(bl.n) + '/' + shortN(bl.to)) + '</b>' : ''; }
     var key = [ico, txt, sub, bar >= 0 ? Math.round(bar * 100) : -1, lang()].join('|');
     if (key !== goalKey) {
       goalKey = key;
-      $('gIco').textContent = ico; $('gTxt').textContent = txt; $('gSub').textContent = sub;
+      $('gIco').innerHTML = pic(ico); $('gTxt').textContent = txt; $('gSub').textContent = sub;
       $('gBar').hidden = bar < 0 && !sub; $('gBar').classList.toggle('plain', bar < 0); $('gBar').firstChild.style.width = Math.max(0, Math.round(bar * 100)) + '%';
     }
     if (s.tut !== lastTut) { lastTut = s.tut; var g = $('goal'); g.classList.remove('done'); void g.offsetWidth; g.classList.add('done'); A.milestone(); }
   }
 
   // the picture of each kind of job at the treehouse (house.js)
-  var JOB = { log: '🪵', wood: '🪵', plank: '🪚', furn: '🪑', nail: '🔨', paint: '🖌️' };
+  var JOB = { log: '🪵', wood: '🪵', plank: PLANK, furn: '🪑', nail: '🔨', paint: '🖌️' };
   // A NEW CAMP IS THE BETTER MOVE (core.campTime: at least double and the next big thing more than eight minutes away, or x1.5 and over an hour): the box
   // says so and points to the star. Only words: nothing pops up, and they wait while there is anything you can pay for. Somebody who
   // was asked and said "Not yet" in this camp has them once a visit at most, for a minute, and then the next pad is back. Who never
@@ -365,7 +367,7 @@
       // measure again only when its size may have changed (a new class or a different length of text)
       var mk = cls + '|' + html.length;
       if (!labelMeas[id] || labelMeas[id].key !== mk) labelMeas[id] = { key: mk };
-      labelKeys[id] = cls + html; el.className = cls; el.innerHTML = html;
+      labelKeys[id] = cls + html; el.className = cls; el.innerHTML = pic(html);
     }
     var sx = Math.round(p.x), sy = Math.round(p.y);
     el.style.left = sx + 'px'; el.style.top = sy + 'px';
@@ -461,7 +463,7 @@
     zoneLabel('z-sell', t('Serve'), D.MARKET.sell[0], 0.1, D.MARKET.sell[1] + 1.55);
     // the counter: the ring fills while a customer is served; the front customer's order (a thought bubble when you
     // have none of it); how much stock waits on the shelf
-    var need = core.shopNeed(), ICON = { plank: '🪵', furn: '🪑' };
+    var need = core.shopNeed(), ICON = { plank: PLANK, furn: '🪑' };
     if (need && need.ok) {
       var fc = core.C[0], fp = W.customerPos(fc.id) || fc, nothing = need.have === 0;
       // a swatch of the wood they want (none once they'll take any wood); no count: they buy whatever you have of it,
@@ -544,12 +546,12 @@
     if (core.boat.gift()) edge(D.BOAT.drop[0], D.BOAT.drop[1], '🎁'); else if (second === 'boat') edge(D.BOAT.drop[0], D.BOAT.drop[1], '⛵');
     if (W.fresh) edge(W.fresh.x, W.fresh.z, '🎁');
     if (starred) edge(D.LEGACY.zone[0], D.LEGACY.zone[1], '⭐');
-    function edge(x, z, pic) {
+    function edge(x, z, to) {
       var p = W.toScreen(x, 1, z);
       if (p.x > NOTCH.l + m && p.x < cw - NOTCH.r - m && p.y > m + 50 && p.y < ch - m) return;
       var el = edgeEls[ei];
       if (!el) { el = edgeEls[ei] = document.createElement('div'); el.className = 'edgeA'; el.innerHTML = '<i></i><span></span>'; $('labels').appendChild(el); }
-      if (el.lastChild.textContent !== pic) { el.lastChild.textContent = pic; el.className = 'edgeA' + (pic === '💤' ? '' : pic === '⭐' ? ' home star' : ' home'); }
+      if (el._to !== to) { el._to = to; el.lastChild.innerHTML = pic(to); el.className = 'edgeA' + (to === '💤' ? '' : to === '⭐' ? ' home star' : ' home'); }
       var cx = cw / 2, cy = ch / 2, dx = p.x - cx, dy = p.y - cy, half = cw / 2 - m - (dx < 0 ? NOTCH.l : NOTCH.r), k = Math.min(half / Math.max(1, Math.abs(dx)), (ch / 2 - m - 26) / Math.max(1, Math.abs(dy)));
       // two places on the same side (the landing and the star are neighbours): their arrows go side by side
       var ax = cx + dx * k, ay = cy + dy * k, side = Math.abs(dx * k) > half - 2, step = (side ? ay > cy : ax > cx) ? -46 : 46;
@@ -612,12 +614,12 @@
         // Short of cash: the button still works while the shop is open, and offers to buy the difference (instant buy).
         var extra = r.done && isHire && core.canExtra(r.pad) && av && nx ? '<button class="btn cMore" type="button" data-more="1" data-no-ad-refresh>' + esc(t('+1 helper')) + ' <span class="chip">' + esc(TycoonShop.price(nx)) + '</span></button>' : '';
         var quick = !r.done && !r.can && r.vis && av;
-        h += '<div class="cPad"><div class="cTop"><b>' + esc(r.name) + '</b><span class="cLv">' + esc(lvTxt) + '</span>' +
+        h += '<div class="cPad"><div class="cTop"><b>' + esc(r.name) + '</b><span class="cLv">' + pic(esc(lvTxt)) + '</span>' +
           (r.done ? '<span class="cMax">' + esc(t('MAX')) + '</span>' + extra : '<button class="btn cBuy' + (r.can ? ' can' : '') + (quick ? ' quick' : '') + '" type="button" data-buy="' + r.pad + '"' + ((r.can || quick) && r.vis ? '' : ' disabled') + ' data-no-ad-refresh>' + esc(isHire ? t('Hire') : r.lv || r.pad !== 'coffee' ? t('Upgrade') : t('Build')) + ' · ' + esc(r.cost) + '</button>') + '</div>' + (r.does ? '<small class="cDs">' + esc(r.does) + '</small>' : '');
         key.push(r.pad, r.lv, r.can, r.vis, r.cost, r.max, free);
         r.helpers.forEach(function (i) {
           var hh = core.H[i], st = core.helperStatus(hh), ro = ROLE[hh.role === 'op' ? hh.st0 : hh.role] || ROLE.carry, slack = !!BUB[st] && st !== 'break';
-          h += '<div class="cHelp' + (slack ? ' slack' : '') + '"><span class="cIco">' + ro[0] + '</span><span>' + esc(t(ro[1])) + ' #' + (hh.n + 1) + '</span><span class="cSt">' + (BUB[st] || '') + ' ' + esc(t(STAT[st] || 'Walking')) + '</span></div>';
+          h += '<div class="cHelp' + (slack ? ' slack' : '') + '"><span class="cIco">' + pic(ro[0]) + '</span><span>' + esc(t(ro[1])) + ' #' + (hh.n + 1) + '</span><span class="cSt">' + pic(BUB[st] || '') + ' ' + esc(t(STAT[st] || 'Walking')) + '</span></div>';
           key.push(i, st);
         });
         h += '</div>';
@@ -679,7 +681,7 @@
     $('bgTop').textContent = t('Every new level pays cash and 1% more on every sale, for good. All your badges: +{p}% now', { p: core.badges.total() });
     var h = bgOrder.map(function (id) {
       var x = by[id], end = x.to > 1e8;
-      return '<div class="bdg l' + tier(x.lv) + '"><i aria-hidden="true">' + x.b.ico + '</i><div><div class="bdgT"><b>' + esc(t(x.b.name)) + '</b><span>' + (x.lv ? esc(t('Lv {n}', { n: x.lv })) : '') + '</span></div>' +
+      return '<div class="bdg l' + tier(x.lv) + '"><i aria-hidden="true">' + pic(x.b.ico) + '</i><div><div class="bdgT"><b>' + esc(t(x.b.name)) + '</b><span>' + (x.lv ? esc(t('Lv {n}', { n: x.lv })) : '') + '</span></div>' +
         '<div class="bdgB"><em style="width:' + Math.round((end ? 1 : x.k) * 100) + '%"></em></div><small><span>' + esc(t(x.b.text)) + '</span><b>' + esc(end ? '✓ ' + shortN(x.n) : shortN(x.n) + '/' + shortN(x.to)) + '</b></small></div></div>';
     }).join('');
     if (!live || !bgB.patch(h)) bgB.redraw(function () { $('bgBody').innerHTML = h; });
@@ -797,10 +799,10 @@
     if (box.hidden !== !pickFor) { box.hidden = !pickFor; document.body.classList.toggle('pks', !!pickFor); hudN = 0; $('keys').classList.toggle('off', !!pickFor || !$('padBtn').hidden || !$('buyNow').hidden || !$('getCash').hidden); }
     $('pkI').style.transform = 'scaleX(' + left.toFixed(3) + ')'; pickFn = list.map(function (q) { return q[3]; });
     if (key !== pickKey) {
-      pickKey = key; if (key) { $('pkT').textContent = head; [0, 1, 2].forEach(function (n) { var b = $('pk' + n), q = list[n]; b.hidden = !q; if (q) { b.children[1].textContent = q[0]; b.children[2].textContent = q[1]; b.children[3].textContent = q[2]; } }); hudN = 0; }
+      pickKey = key; if (key) { $('pkT').textContent = head; [0, 1, 2].forEach(function (n) { var b = $('pk' + n), q = list[n]; b.hidden = !q; if (q) { b.children[1].innerHTML = pic(esc(q[0])); b.children[2].textContent = q[1]; b.children[3].textContent = q[2]; } }); hudN = 0; }
     }
     // a log run: how many you caught, and what is new this time
-    var rk = run ? run.got + '/' + run.of + lang() : ''; if (rk !== runKey) { runKey = rk; $('runBox').hidden = !run; hudN = 0; if (run) { $('rbT').textContent = '🪵 ' + run.got + ' / ' + run.of; $('rbS').textContent = runName(run.lv); } }
+    var rk = run ? run.got + '/' + run.of + lang() : ''; if (rk !== runKey) { runKey = rk; $('runBox').hidden = !run; hudN = 0; if (run) { $('rbT').innerHTML = pic('🪵 ') + run.got + ' / ' + run.of; $('rbS').textContent = runName(run.lv); } }
   }
   var runKey = '';
   // what comes down the river this time; 'New:' only the first time
@@ -843,7 +845,7 @@
       boostKey = key; var h = '';
       // one chip: the boosts multiply together, so show the total and the time the first one has left
       var m = 1, tl = Infinity; for (b in s.boosts) { m *= s.boosts[b].mult; tl = Math.min(tl, s.boosts[b].t); }
-      if (m > 1) h = '<div class="bchip">⚡ ' + esc(t('{x}x sales', { x: Math.round(m * 10) / 10 })) + ' · ' + esc(T.time(tl)) + '</div>';
+      if (m > 1) h = '<div class="bchip">' + pic('⚡ ') + esc(t('{x}x sales', { x: Math.round(m * 10) / 10 })) + ' · ' + esc(T.time(tl)) + '</div>';
       $('boosts').innerHTML = h;
     }
   }
@@ -1082,11 +1084,11 @@
     if (s.prestiges > 0) h += '<p class="note">' + esc(t('Camp {n}. This camp: {a}. The one before: {b}.', { n: s.prestiges + 1, a: T.time(s.runT), b: T.time(s.lastT) })) + '</p>';
     $('lgBody').innerHTML = h;
     $('lgGoRow').hidden = g < 1 || !$('lgAsk').hidden;
-    var u = '<div class="lgHead"><b>' + esc(t('Legacy upgrades')) + '</b><span class="seeds">🌱 ' + esc(T.fmt(s.seeds)) + '</span></div>';
+    var u = '<div class="lgHead"><b>' + esc(t('Legacy upgrades')) + '</b><span class="seeds">' + pic('🌱 ') + esc(T.fmt(s.seeds)) + '</span></div>';
     D.LUP.forEach(function (up) {
       var lv = core.lup(up.id), c = core.lupCost(up.id), max = lv >= up.max, can = !max && s.seeds >= c;
       u += '<div class="lgUp"><div class="lgUpT"><b>' + esc(t(up.name)) + '</b><small>' + esc(t('Lv {n}', { n: lv })) + '/' + up.max + '</small><span>' + esc(lupDesc(up)) + '</span></div>' +
-        (max ? '<span class="cMax">' + esc(t('MAX')) + '</span>' : '<button class="btn cBuy' + (can ? ' can' : '') + '" type="button" data-lup="' + up.id + '"' + (can ? '' : ' disabled') + ' data-no-ad-refresh>🌱 ' + esc(T.fmt(c)) + '</button>') + '</div>';
+        (max ? '<span class="cMax">' + esc(t('MAX')) + '</span>' : '<button class="btn cBuy' + (can ? ' can' : '') + '" type="button" data-lup="' + up.id + '"' + (can ? '' : ' disabled') + ' data-no-ad-refresh>' + pic('🌱 ') + esc(T.fmt(c)) + '</button>') + '</div>';
     });
     u += '<p class="note">' + esc(t('Every Legacy point you earn is also a seed. Spending seeds never lowers your Legacy.')) + '</p>';
     if (!lgM.patch(u)) lgM.redraw(function () { $('lgUps').innerHTML = u; });
@@ -1148,7 +1150,7 @@
     $('hlIntro').textContent = t('Floor {n} is ready. Choose one: they stay until you start a new camp.', { n: who.length + 1 });
     var html = D.MAKERS.map(function (m) {
       var home = who.indexOf(m.id) >= 0, fact = home ? t('Lives here') : mkFact(m.id, f[m.id]);
-      return '<button class="mk' + (home ? ' home' : '') + '" type="button" data-mk="' + m.id + '" aria-pressed="' + (mkPick === m.id) + '"' + (home ? ' disabled' : '') + ' data-no-ad-refresh><span class="mkI" aria-hidden="true">' + MKI[m.id] + '</span><span class="mkT"><b>' + esc(t(m.name)) + '</b><span>' + esc(t(m.desc, { v: Math.round(m.per * 100) })) + '</span>' + (fact ? '<small>' + esc(fact) + '</small>' : '') + '</span></button>';
+      return '<button class="mk' + (home ? ' home' : '') + '" type="button" data-mk="' + m.id + '" aria-pressed="' + (mkPick === m.id) + '"' + (home ? ' disabled' : '') + ' data-no-ad-refresh><span class="mkI" aria-hidden="true">' + pic(MKI[m.id]) + '</span><span class="mkT"><b>' + esc(t(m.name)) + '</b><span>' + esc(t(m.desc, { v: Math.round(m.per * 100) })) + '</span>' + (fact ? '<small>' + esc(fact) + '</small>' : '') + '</span></button>';
     }).join('');
     if (!hallB.patch(html)) hallB.redraw(function () { $('hlBody').innerHTML = html; });
     $('hlGo').disabled = !mkPick;
