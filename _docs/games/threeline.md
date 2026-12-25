@@ -84,6 +84,11 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
   habit: a captured clip, for which the top half of the stance makes way (without that, no hand reached the sleeve it should brush).
   Lengths and sizes are new each time, nothing swings on a clock. It is gone within a third of a second of setting off. Guards and
   bosses have no `actor.stand` and stand as before.
+- **Squaring up** (December 2026; `js/stand.js`, `tests/moves.js`, `tests/film.js` strips `square` and `circle`): with an enemy near, each
+  hero has a guard of their own, where all three used to share one: Marlow broad and low with open hands (`guardMarlow`), Dez side-on
+  with the front hand loose (`guardDez`), Pip small and springy with both fists by her cheeks (`guardPip`). The numbers are `guard` in
+  `way.stand` in `js/hero.js`; `fist` is how far the hands close, through `actor.fists`. A blow takes the guard to nothing at once and
+  it comes back after; it is off in the air, at a run, on a line and while aiming, and gone a fifth of a second after nobody is left.
 - **Blows that land** (December 2026; `tests/moves.js`): whoever is hit is knocked by the blow itself (`HITS` in `js/chars.js`: back,
   head and hips are weights on springs, each kind of blow its own way, over feet that stay), so a new blow needs a line there, one in
   `REACH` (`js/fight.js`: how near it wants to be; without it the fists stopped half a metre short) and `strikeAt` puts it on the face or the

@@ -44,3 +44,8 @@ given a date. A line with no date is never dropped quietly: it goes in `skipped`
 signs of a Canvas or Classroom page (`PAGE_LINE`: points, "available until", "posted", `|`) skips this and goes to the
 Canvas reader, which must keep giving the same titles and dates as before. Saved items are the same as other pasted
 ones (`ext: 'paste-…'`), so pasting a list twice doesn't add it twice.
+
+**Times that look wrong are said out loud.** An activity or study hours that end before they start still run past
+midnight, as before, but the message after adding says so ("it runs until 5pm the next day") and the hours table shows
+"the next day" under the end time as soon as it's changed (`nextDay`; the table isn't redrawn while the cursor is in
+it). A task added with a due date that has gone by says it counts as overdue.
