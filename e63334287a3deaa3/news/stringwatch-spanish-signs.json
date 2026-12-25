@@ -1,0 +1,16 @@
+{
+  "kind": "fix",
+  "title": "The Halloway speaks Spanish",
+  "tags": [
+    "Stringwatch"
+  ],
+  "items": [
+    "The posters, signs, notes and labels in the booth are now in Spanish when you play in Spanish",
+    "Marsh’s first-night note on the desk can be read in Spanish too"
+  ],
+  "es": {
+    "The Halloway speaks Spanish": "El Halloway habla español",
+    "The posters, signs, notes and labels in the booth are now in Spanish when you play in Spanish": "Los carteles, letreros, notas y etiquetas de la cabina ahora salen en español cuando juegas en español",
+    "Marsh’s first-night note on the desk can be read in Spanish too": "La nota de Marsh sobre el escritorio también se puede leer en español"
+  }
+}
