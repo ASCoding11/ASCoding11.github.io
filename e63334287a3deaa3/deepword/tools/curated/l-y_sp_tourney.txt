@@ -45,3 +45,21 @@ Halle Open
 Walker Cup
 Paris Masters
 Dubai Desert Classic
+
+[add]
+Scottish Open
+Alfred Dunhill Links Championship|Dunhill|Dunhill Links
+World Match Play|World Matchplay
+Eastbourne International|Eastbourne
+Monte-Carlo Masters|Monte Carlo
+Italian Open|Rome Open|Rome
+Cincinnati Open|Cincinnati
+Shanghai Masters|Shanghai
+Halle Open|Halle
+Barcelona Open|Barcelona
+Dubai Tennis Championships|Dubai
+Qatar Open|Qatar
+Arnold Palmer Invitational|Arnold Palmer
+Memorial Tournament|Memorial
+Waste Management Phoenix Open|Waste Management
+tennis at the Summer Olympics|Olympics

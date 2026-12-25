@@ -35,6 +35,8 @@ Area 51
 crime scene
 mountain
 --- 30
+Forensic lab
+vet's office
 
 [gem]
 weather station
@@ -45,3 +47,23 @@ power plant
 wind tunnel
 planetarium
 pharmacy
+
+[drop]
+FBI|forensics lab
+
+[add]
+Research station
+Forensic lab|crime lab|forensics lab
+Tech company
+Met Office
+Porton Down
+Kew Gardens
+Sellafield
+Sewage works|water works|waterworks
+weather station|weather centre
+Jodrell Bank Observatory|Jodrell Bank
+school|school lab|sixth form
+doctor's office|GP surgery|surgery
+pharmacy|chemist|chemists
+vet's office|vet clinic|vet|vets|veterinary clinic
+power plant|nuclear plant

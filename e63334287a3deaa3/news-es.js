@@ -7,6 +7,15 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Deepword: 840 more everyday answers count": "Deepword: ya cuentan 840 respuestas normales más",
+    "Deepword": "Deepword",
+    "We typed 20,000 normal guesses into 340 of the biggest questions, then added the fair ones they refused.": "Escribimos 20 000 respuestas normales en 340 de las preguntas más grandes y añadimos las justas que rechazaban.",
+    "New ones include The Shawshank Redemption for a 1990s movie, Baked beans in the microwave and Blackpool for a vacation.": "Entre las nuevas están The Shawshank Redemption como película de los 90, Baked beans en el microondas y Blackpool para irse de vacaciones.",
+    "More British words count too, like wellies, a boot on a car and washing up liquid.": "También cuentan más palabras británicas, como wellies, el boot de un coche y washing up liquid.",
+    "Battle Royale: ramp rushes cost half the scrap": "Battle Royale: subir con rampas cuesta la mitad de chatarra",
+    "Battle Royale": "Battle Royale",
+    "Run up your own ramps and each level now costs one ramp. Before, the game slipped in a second one you didn't need.": "Sube corriendo por tus propias rampas y cada nivel cuesta una sola. Antes el juego colaba una segunda que no necesitabas.",
+    "Ramps on hills start at your feet far more often, instead of hanging out of reach.": "En las colinas, las rampas empiezan a tus pies muchas más veces, en vez de quedar colgadas fuera de tu alcance.",
     "Long Hunt counts one star properly": "Long Hunt cuenta bien una estrella",
     "A locked place that needs one more star now says “1 more star”, not “1 more stars”.": "Un lugar cerrado al que le falta una estrella ahora dice «1 estrella más», no «1 estrellas más».",
     "Long Hunt": "Long Hunt",

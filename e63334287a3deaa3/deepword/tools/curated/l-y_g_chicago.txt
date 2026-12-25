@@ -45,7 +45,7 @@ Oriental Institute
 
 [add]
 cloud gate
-centennial wheel
+centennial wheel|ferris wheel
 navy pier ferris wheel
 lurie garden
 bp bridge
@@ -329,3 +329,7 @@ ace hotel chicago
 soho house chicago
 chicago athletic association hotel
 the robey
+Route 66
+John Hancock Center|John Hancock
+The Bean|Bean sculpture|the Bean sculpture
+Willis Tower|Willis

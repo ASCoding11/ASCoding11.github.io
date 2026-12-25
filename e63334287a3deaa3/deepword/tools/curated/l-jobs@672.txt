@@ -115,6 +115,10 @@ school counselor
 store owner
 business owner
 car salesman
+School teacher
+Brain surgeon
+Rocket scientist
+Heart surgeon
 
 [lure]
 chimney sweep

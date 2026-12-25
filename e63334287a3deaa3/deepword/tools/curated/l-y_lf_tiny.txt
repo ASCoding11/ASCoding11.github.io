@@ -63,3 +63,8 @@ elephant beetle
 actaeon beetle
 giant water bug
 oriental lemon emigrant
+
+[add]
+Stud earring|earring stud
+Period|full stop
+Seed|pip

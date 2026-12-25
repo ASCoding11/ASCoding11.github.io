@@ -245,7 +245,7 @@ Mercury Labs
 Lord Technologies
 Vought International
 Buster Beaver's
-Duff Brewery
+Duff Brewery|Duff|Duff Beer
 Moe's Family Feedbag
 Leftorium
 Noiseland Arcade
@@ -414,9 +414,18 @@ Mendl's
 Hotel Transylvania
 Pritchett's Closets and Blinds
 Trotters Independent Trading|trotters independent traders
-Nag's Head pub
+Nag's Head pub|Nag's Head|The Nag's Head
 Woolpack
 Roy's Rolls
 Underworld factory
 Bettabuy
 Firman's Freezers
+Soylent Corporation|Soylent
+Arkwright's|Arkwrights|Arkwright's shop
+Walley World|Wally World
+Aunt Wainwright's|Aunt Wainwright
+The Kabin|Kabin
+Cafe Nervosa|Café Nervosa
+Cyberdyne Systems|Cyberdyne
+Krusty Krab|Crusty Crab
+Nakatomi Corporation|Nakatomi

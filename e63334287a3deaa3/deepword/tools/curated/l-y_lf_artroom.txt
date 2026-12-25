@@ -59,7 +59,7 @@ Filbert brush
 Liner brush
 Detail brush
 Sponge brush
-Water cup
+Water cup|water pot
 Watercolor paper
 Drawing paper
 Newsprint
@@ -257,7 +257,7 @@ Friendship bracelet
 Macrame
 Paper weaving
 Pom-pom maker
-Ball of yarn
+Ball of yarn|wool
 Sequins
 Rhinestones
 Gems
@@ -667,3 +667,4 @@ Hama beads
 Bead tray
 Bead loom
 Pegboard
+Erasers|rubber|rubbers

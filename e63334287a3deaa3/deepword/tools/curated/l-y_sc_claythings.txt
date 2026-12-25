@@ -246,7 +246,7 @@ Udu
 Ghatam
 Djembe|clay djembe
 Darbuka|doumbek|tabla drum
-Clay bell
+Clay bell|bell
 Clay rattle
 Xun
 Ocarina pendant
@@ -823,3 +823,7 @@ Clay smoker
 Kamado grill|big green egg|kamado
 Clay barbecue
 Clay grill
+Crock pot|crockpot
+cuneiform tablet|tablet
+dinner set|dinner service
+brick|bricks|house bricks

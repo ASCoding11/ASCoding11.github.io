@@ -274,7 +274,7 @@ Shore plover
 Chatham Island warbler
 Cormorant
 Shag
-Gull
+Gull|seagull
 Tern
 Fulmar
 Gannet
@@ -823,3 +823,8 @@ Striated thornbill
 Crimson rosella
 White-eared honeyeater
 Yellow-faced honeyeater
+Galapagos penguin|galapagos
+Yellow-eyed penguin|yellow eyed
+Snares penguin|snares
+Fiordland penguin|fiordland
+Erect-crested penguin|erect crested

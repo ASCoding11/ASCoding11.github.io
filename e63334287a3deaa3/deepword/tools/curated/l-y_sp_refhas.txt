@@ -951,3 +951,5 @@ Helmet camera
 Action camera|GoPro
 Chest camera
 Referee view camera
+cleats|boots
+watch|goal line watch

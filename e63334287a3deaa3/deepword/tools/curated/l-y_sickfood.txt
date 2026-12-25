@@ -35,6 +35,8 @@ yogurt
 fruit
 oatmeal
 --- 30
+Grapes
+Lemonade
 
 [gem]
 congee
@@ -260,3 +262,11 @@ Slippery elm
 Marshmallow root tea
 Throat coat tea
 Plain crackers
+Grapes
+Squash
+Lemonade
+Semolina
+Weetabix
+Plain biscuits|plain biscuit
+water|Hot water
+popsicles|Ice lolly|ice lollies

@@ -92,6 +92,7 @@ couples
 signs
 spilled popcorn
 parking lot
+Ice lolly
 
 [lure]
 # The "clever" picks lots of people reach for.
@@ -1610,3 +1611,8 @@ Overture
 Entr acte
 Exit music
 Opening crawl
+Ice lolly|ice lollies
+Kia Ora
+Poppets
+Tango Ice Blast|Ice Blast
+usher|usherette

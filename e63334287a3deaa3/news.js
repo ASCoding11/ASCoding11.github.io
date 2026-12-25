@@ -117,6 +117,15 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.36', title: 'Deepword: 840 more everyday answers count', kind: 'fix',
+     tags: ['Deepword'], items: [
+      'We typed 20,000 normal guesses into 340 of the biggest questions, then added the fair ones they refused.',
+      'New ones include The Shawshank Redemption for a 1990s movie, Baked beans in the microwave and Blackpool for a vacation.',
+      'More British words count too, like wellies, a boot on a car and washing up liquid.']},
+    {date: '2026-12-25', version: '2.233.35', title: 'Battle Royale: ramp rushes cost half the scrap', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Run up your own ramps and each level now costs one ramp. Before, the game slipped in a second one you didn\'t need.',
+      'Ramps on hills start at your feet far more often, instead of hanging out of reach.']},
     {date: '2026-12-25', version: '2.233.34', title: 'Long Hunt counts one star properly', kind: 'fix',
      tags: ['Long Hunt'], items: [
       'A locked place that needs one more star now says “1 more star”, not “1 more stars”.']},
