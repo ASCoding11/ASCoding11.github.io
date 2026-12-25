@@ -4,7 +4,8 @@ const KIND = process.env.KIND || 'saloon';
 await ev(async k => { await __RP__.start('new'); if (RP.Run.cur) RP.Run.quit(); await __RP__.go(1010, 1700, 0); __RP__.sim(60); if (!RP.Clock) return; RP.Clock.set(13);
   const p = RP.G.player, at = RP.Roads.snap(p.pos.x + 6, p.pos.z + 30), v = RP.Vehicles.spawn(k, at.x, at.z, at.yaw, '#2c5f9e'); window.__v = v; v.keep = true;   // (on the road: beside it a house's wall may stand where the door has to go)
   v.pos.y = RP.W.ground(v.pos.x, v.pos.z, p.pos.y + 1).y; __RP__.step(20, 1 / 60);
-  const o = new THREE.Vector3(); RP.Vehicles.door(v, o); p.pos.copy(o); p.pos.x += 0.5; p.yaw = -1.57; window.__cam = [3.6, 1.7, -2.6, 0, 0.9, 0.3];
+  const o = new THREE.Vector3(); RP.Vehicles.door(v, o); p.pos.copy(o); p.pos.x += 0.5; p.yaw = -1.57; for (let i = 0; i < 90 && (i < 3 || p.state !== 'move' || p.st < 0.35); i++) __RP__.step(1, 1 / 60);   // (nobody gets in while still in the air, nor in the first 0.3 s on their feet)
+  window.__cam = [3.6, 1.7, -2.6, 0, 0.9, 0.3];
   RP.sys.add('doorcam', { order: 41.9, frame() { const C = RP.R.camera, q = window.__cam, w = window.__v; if (!q) return; const c = Math.cos(w.yaw), s = Math.sin(w.yaw), at = (x, y, z) => new THREE.Vector3(w.pos.x + x * c + z * s, w.pos.y + y, w.pos.z - x * s + z * c); C.position.copy(at(q[0], q[1], q[2])); C.lookAt(at(q[3], q[4], q[5])); C.updateMatrixWorld(); } });
   window.__plays = []; const A = RP.Audio, f = A.play; A.play = function (n) { window.__plays.push(n); return f.apply(this, arguments); }; const m = A.mech; A.mech = function (n) { window.__plays.push('mech ' + n); return m.apply(this, arguments); }; }, KIND);
 const run = async (what, n) => { const L = []; for (let i = 0; i < n; i++) { L.push(await ev(() => { __RP__.step(3, 1 / 60); return [+RP.Doors.open.toFixed(2), RP.R.stats.calls]; })); if (i % 4 === 2) await shot(what + i); } log(what, JSON.stringify(L)); return L.map(q => q[0]); };
