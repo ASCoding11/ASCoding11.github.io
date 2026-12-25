@@ -310,7 +310,8 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
   - A glowing chevron trail on the ground and the arrow chip (`#guide`, inside the box, on the line it is about)
     lead to whatever the objective needs. The arrow only goes to a pad you can pay for (`padPlace`): when the rest
     of the money lies in the register it goes there, in the first minutes to a car you can fix ("Waiting area, $650:
-    fix cars, $280 to go"), and otherwise nowhere. For selling it goes to the buyer waiting at a car, not to the
+    fix cars, $280 to go"; `fixBay`: the one you stand at, else one you began, else the nearest), and otherwise
+    nowhere. For selling it goes to the buyer waiting at a car, not to the
     dealer desk (`sellPlace`).
 
     **The words and the arrow never name two different things**: when the objective is about a place, both do;

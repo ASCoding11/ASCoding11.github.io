@@ -844,17 +844,23 @@
   }
   /* Where the arrow goes for the building the box names: to its pad once you can pay for it; to the register when the rest of the money
      lies in there; and in the first minutes to a car you can fix (what: 'pay', 'till', 'fix'). Otherwise nowhere: there is nothing to do at a pad you can't pay for. */
+  // which car to fix: the one you stand at, else one you have begun, else the nearest. (It was always the first bay, so the arrow sent
+  // you away from the car you were working on.) ok: which bays count
+  function fixBay(ok) {
+    var at = mine(), rank = function (b) { return ('bay:' + b.i === at ? 0 : b.cust.me > 0 ? 1 : 2) * 1000 + Math.hypot(L.BAYS[b.i].x - P.x, L.BAYS[b.i].z - P.z); };
+    return core.bayList().filter(function (b) { return b.cust && ok(b); }).sort(function (p, q) { return rank(p) - rank(q); })[0] || null;
+  }
   function padPlace() {
     var c = core.padCost(aim.pad), p = world.pads[aim.pad];
     if (S.cash >= c) return p && p.g.visible ? { what: 'pay', at: p } : null;
     if (S.cash + S.till >= c && !core.perks.auto) return { what: 'till', at: L.REGPAD };
-    var b = core.settled() ? null : core.bayList().filter(function (x) { return x.cust && !x.staffed; })[0];
+    var b = core.settled() ? null : fixBay(function (x) { return !x.staffed; });
     return b ? { what: 'fix', at: L.BAYS[b.i] } : null;
   }
   // the place of the job on the second line, while you are on foot (behind the wheel only the parts have one)
   function jobPlace() {
     var j = core.jobs.line(), d = j && j.i && core.jobs.def(j.i); if (!d || P.mode === 'drive') return null;
-    if (d.on === 'fix') { var b = core.bayList().filter(function (x) { return x.cust; })[0]; return L.BAYS[b ? b.i : 0]; }
+    if (d.on === 'fix') { var b = fixBay(function () { return true; }); return L.BAYS[b ? b.i : 0]; }
     if (d.on === 'stage') return { x: L.RESTO.x, z: L.RESTO.z + 2 };
     if (d.on === 'race') return L.RACES[j.i === 'ridge' ? 'ridge' : 'sprint'].start;
     if (d.on === 'gift') return core.gift && world.giftAt ? world.giftAt : null;
@@ -893,7 +899,7 @@
     else if (jb) { t = dp; guideFor = 'job'; }
     else if (second === 'barn' && barnNew()) { t = world.barnDoor; guideFor = 'barn'; gb = null; }   // just opened: the arrow goes there first
     else if (o) {
-      if (o.id === 'serve1' || o.id === 'serve10' || o.id === 'combo' || o.id === 'lucky') { var bl = core.bayList().filter(function (b) { return b.cust && !b.staffed && (o.id !== 'lucky' || b.cust.lucky); })[0]; if (bl) t = L.BAYS[bl.i]; }
+      if (o.id === 'serve1' || o.id === 'serve10' || o.id === 'combo' || o.id === 'lucky') { var bl = fixBay(function (b) { return !b.staffed && (o.id !== 'lucky' || b.cust.lucky); }); if (bl) t = L.BAYS[bl.i]; }
       if (o.id === 'gift') t = core.gift && world.giftAt ? world.giftAt : null;
       if (o.id === 'drive') t = P.mode === 'drive' ? null : CARX.s;
       if (o.id === 'collect') t = L.REGPAD;
