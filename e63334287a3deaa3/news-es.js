@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Geometry Run: the level editor's buttons are all reachable on phones": "Geometry Run: todos los botones del editor de niveles se alcanzan en el móvil",
+    "Geometry Run": "Geometry Run",
+    "With the phone upright, the zoom buttons no longer cover Share code: they moved above the pieces.": "Con el móvil en vertical, los botones de zoom ya no tapan el de compartir código: ahora están encima de las piezas.",
+    "With the phone sideways, the first levels and their Play buttons show as soon as you open the game.": "Con el móvil en horizontal, los primeros niveles y sus botones de jugar se ven nada más abrir el juego.",
     "Rampline: words that match your phone's buttons": "Rampline: textos que coinciden con los botones del móvil",
     "Rampline": "Rampline",
     "On phones, the track builder and the results screen no longer tell you to press keyboard keys.": "En el móvil, el creador de pistas y la pantalla de resultados ya no te piden pulsar teclas.",

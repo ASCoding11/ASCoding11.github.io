@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.194.3', title: 'Geometry Run: the level editor\'s buttons are all reachable on phones', kind: 'fix',
+     tags: ['Geometry Run'], items: [
+      'With the phone upright, the zoom buttons no longer cover Share code: they moved above the pieces.',
+      'With the phone sideways, the first levels and their Play buttons show as soon as you open the game.']},
     {date: '2026-12-24', version: '2.194.2', title: 'Rampline: words that match your phone\'s buttons', kind: 'fix',
      tags: ['Rampline'], items: [
       'On phones, the track builder and the results screen no longer tell you to press keyboard keys.',
