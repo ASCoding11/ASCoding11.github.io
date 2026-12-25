@@ -127,6 +127,7 @@
 
   // ------------------------------------------------------------------ matches
   G.startSolo = function (name) {
+    if (joining) { HK.Net.unjoin(); joins++; joining = ''; document.getElementById('menuErr').textContent = ''; }      // (still connecting to a room: never mind that, or it would end this match when it got there)
     M.net = null; M.mode = 'solo'; G.paused = false; G.hush();
     const seed = HK.params.has('seed') ? +HK.params.get('seed') : (Math.random() * 1e9) | 0;
     const n = HK.params.has('bots') ? clamp(+HK.params.get('bots'), 0, 11) : 11;
@@ -173,12 +174,14 @@
     document.getElementById('sleep').classList.remove('on');
     UI.show('menu');
   };
+  let joining = '', joins = 0;      // the room being joined
   G.joinRoom = function (name, code) {
     const err = document.getElementById('menuErr');
     code = String(code || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 12);
     if (!code) { err.textContent = HK.t('Type a room code first (anything you like), then share it.'); return; }
-    err.textContent = HK.t('Connecting…');
-    HK.Net.join(name, code).then(() => { err.textContent = ''; }, e => { err.textContent = e && e.message ? HK.t(e.message) : HK.t('Could not connect.'); });
+    err.textContent = HK.t('Connecting…'); if (joining === code) return;      // (pressed twice)
+    const mine = ++joins; joining = code; const say = s => { if (mine === joins) { joining = ''; err.textContent = s; } };
+    HK.Net.join(name, code).then(() => say(''), e => say(e && e.message ? HK.t(e.message) : HK.t('Could not connect.')));
   };
   G.startOnline = function (bots) { HK.Net.hostStart(bots); };
   // no sound while a solo match is paused (online it goes on behind the pause screen) or the page is out of sight
