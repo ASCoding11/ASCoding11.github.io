@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.204.4', title: 'The site: clear of the notch', kind: 'fix',
+     tags: ['Phones'], items: [
+      'The home page, the Back Room, the other pages and My replays keep clear of the notch when you hold your phone sideways.']},
     {date: '2026-12-24', version: '2.204.3', title: 'Hype Cycle Exchange: clear of the notch', kind: 'fix',
      tags: ['Hype Cycle Exchange'], items: [
       'Prices and buttons keep clear of the notch when you hold your phone sideways.']},
