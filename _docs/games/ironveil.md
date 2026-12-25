@@ -1528,6 +1528,14 @@ left you in the fight with a loose mouse until you clicked, and that click was n
 150 ms after a refusal, for 2.5 s, while the game still wants the mouse. Warzone's menu has it too. A made-up Esc from a test never starts
 the browser's pause, so the test acts the refusal itself.
 
+**Cmd on a Mac (25 December 2026; test: `tests/keys.js`).** A Mac does not tell a page that a letter came up while Cmd
+was held, so W let go with a thumb on Cmd stayed down and you walked on by yourself until you pressed W again (Enter
+fired on in the same way). Now every key except Control, Shift, Option and Caps Lock is let go when Cmd comes up; one
+that is still held goes on repeating, and that takes it up again. Cmd and a letter is left to the browser and does
+nothing in the game (Cmd and C used to crouch as well); only Cmd and an arrow is held back, as before, so it does not
+leave the page in a fight.
+Tested with sent key events, not on a real Mac. Shared with Warzone.
+
 **Where an attack comes from (25 December 2026; test: `tests/attacks.js`).** While you hold The Bridge and The Crossroads a red "Enemy
 attack" marker stands on the side the men come in on, in the view, on the compass and on the round map: only while that attack is on,
 and with no distance, because it is where to look and not where to go. A mission adds one to its `marks` with `M.foeSide(x, z, on)`

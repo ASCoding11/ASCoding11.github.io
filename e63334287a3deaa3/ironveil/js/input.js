@@ -15,11 +15,16 @@
   let canvas, aimToggle = false, mouseAim = false, capsOn = false, wAt = -9, wRun = false;      // wAt: when W was last pressed (s); wRun: W was pressed twice within WTAP and is still held
   const WTAP = 0.3;
   const mac = () => MO.settings.keys === 'mac';
+  /* A Mac doesn't tell a page that a letter came up while Cmd was held, and the key would stay down for good. So when Cmd comes up, every key but
+     the ones a Mac does tell about is let go; one that is still held goes on repeating, and that takes it up again. */
+  const MODS = /^(Meta|Control|Shift|Alt|CapsLock)/, loose = {};
+  const cmdUp = () => { if (keys.Enter) I.fire = false; for (const k in keys) if (keys[k] && !MODS.test(k)) { keys[k] = false; loose[k] = true; } wRun = false; };
   I.init = (cv) => {
     canvas = cv;
     addEventListener('keydown', (e) => {
       if (e.code === 'CapsLock') capsOn = e.getModifierState ? e.getModifierState('CapsLock') : !capsOn;
-      if (e.repeat) return; keys[e.code] = true;
+      if (e.metaKey && !MODS.test(e.code)) { loose[e.code] = true; if (I.active && e.code.startsWith('Arrow')) e.preventDefault(); return; }      // (Cmd and a letter is for the browser)
+      if (e.repeat) { if (loose[e.code]) { keys[e.code] = true; loose[e.code] = false; } return; } keys[e.code] = true; loose[e.code] = false;
       if (!I.active) return;
       if (e.code === 'KeyW') { const t = performance.now() / 1000; wRun = t - wAt < WTAP; wAt = t; }
       if (e.code === 'Space') { I.jumpP = true; e.preventDefault(); }
@@ -37,8 +42,8 @@
       if (e.code === 'Enter') { I.fire = true; if (!e.repeat) I.fireP = true; }
       if (e.code.startsWith('Arrow') || e.code === 'Tab' || (mac() && e.ctrlKey)) e.preventDefault();
     });
-    addEventListener('keyup', (e) => { keys[e.code] = false; if (e.code === 'KeyW') wRun = false; if (e.code === 'Enter') I.fire = false; if (e.code === 'CapsLock') capsOn = e.getModifierState ? e.getModifierState('CapsLock') : false; });
-    addEventListener('blur', () => { for (const k in keys) keys[k] = false; wRun = false; I.aim = false; mouseAim = false; aimToggle = false; I.drop(); });      // (aimToggle: the Aim button goes out too)
+    addEventListener('keyup', (e) => { if (e.code.startsWith('Meta')) cmdUp(); keys[e.code] = loose[e.code] = false; if (e.code === 'KeyW') wRun = false; if (e.code === 'Enter') I.fire = false; if (e.code === 'CapsLock') capsOn = e.getModifierState ? e.getModifierState('CapsLock') : false; });
+    addEventListener('blur', () => { for (const k in keys) keys[k] = loose[k] = false; wRun = false; I.aim = false; mouseAim = false; aimToggle = false; I.drop(); });      // (aimToggle: the Aim button goes out too)
     canvas.addEventListener('mousedown', (e) => { if (!I.active || MO.touch && !I.locked && e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents) return;
       if (!I.locked) { I.lock(); return; } if (e.button === 0 || (e.button === 2 && e.ctrlKey && mac())) I.fire = I.fireP = true; else if (e.button === 2) mouseAim = true; });
     addEventListener('mouseup', (e) => { if (e.button === 0 || e.ctrlKey) I.fire = false; if (e.button === 2) { mouseAim = false; if (e.ctrlKey && mac()) I.fire = false; } });
