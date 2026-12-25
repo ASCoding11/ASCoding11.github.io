@@ -3,7 +3,7 @@
 // sound: leaving the app, pausing, restarting and quitting · call: an iPhone stops the sound by itself and only gives it back at a touch (made up here: a
 // computer never does it) · lost: the phone takes the graphics back · notch: the corners and the home bar · buttons: every control has one ·
 // size: a window without a size · fault: something breaks in every step. The parts run side by side, each in a browser page of its own.
-const { chromium } = require('playwright'), path = require('path'), ORIGIN = 'http://127.0.0.1:' + (process.env.PORT || 8000), PAGE = ORIGIN + '/e63334287a3deaa3/groundbreaker/', OUT = process.argv[2] && process.argv[2] !== '-' ? process.argv[2] : null;
+const { chromium } = require('playwright'), path = require('path'), ORIGIN = 'http://127.0.0.1:' + (process.env.PORT || 8000), PAGE = ORIGIN + '/e63334287a3deaa3/groundbreaker/', OUT = process.argv[2] && process.argv[2] !== '-' ? process.argv[2] : null; if (OUT && !/[\\/]/.test(OUT)) { console.log('The first word is a folder for pictures, given as a path, or - for none.'); process.exit(2); }
 const T0 = Date.now(), sleep = t => new Promise(r => setTimeout(r, t)); let bad = 0;
 
 (async () => {

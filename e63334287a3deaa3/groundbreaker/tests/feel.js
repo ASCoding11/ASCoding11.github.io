@@ -1,0 +1,38 @@
+// How it handles, in numbers: how long from the button to the thing happening, how long and how far to stop, how fast she turns, and how fair a fight is.
+//   node tests/feel.js        PORT=... for another copy of the site, to compare before and after
+// Each line has the most (or least) it may be: quick to answer, and heavy enough to be felt.
+const { chromium } = require('playwright');
+(async () => {
+  const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--mute-audio'] }), p = await (await b.newContext({ viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true })).newPage(); let bad = 0; p.on('pageerror', e => { bad++; console.log('BAD  ' + e.message.slice(0, 200)); }); await p.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort());
+  await p.goto(`http://127.0.0.1:${process.env.PORT || 8000}/e63334287a3deaa3/groundbreaker/?test&ch=yard&q=low`, { waitUntil: 'load' }); await p.waitForFunction('window.GB&&GB.G&&GB.G.running&&GB.G.player', null, { timeout: 90000 });
+  const r = await p.evaluate(() => {
+    const G = GB.G, P = G.player, M = GB.Main, dt = 1 / 60, out = {}, V = THREE.Vector3; GB.R.draw = d => GB.emit('drawn', d); for (const k of ['fly', 'boost', 'leap', 'punch', 'hay', 'chase', 'clap', 'dodge', 'slam', 'grab']) P.can[k] = true; G.foes.slice().forEach(f => { f.alive = false; }); G.foes.length = 0; P.skill = 1; P.god = true; GB.stopScripts(); G.cine = false; GB.Cam.cine = null; P.frozen = false;
+    const X = P.pos.x, Z = P.pos.z, A = P.auto = {}, tick = () => { GB.In.update(dt); M.tick(dt); }, keys = o => { for (const k in A) delete A[k]; Object.assign(A, o || {}); }, press = (o, then) => { keys(o); for (let i = 0; i < 40; i++) { tick(); if (!Object.keys(A).some(k => k[0] === '_' && A[k])) break; } keys(then); }, run = (n, f) => { for (let i = 1; i <= n; i++) { tick(); if (f && f(i)) return i * dt; } return f ? 99 : n * dt; }, sp = () => Math.hypot(P.vel.x, P.vel.z), at = (h, mode) => { keys(); P.place(X, h, Z, 0); P.hp = P.hpMax; GB.Cam.snap(0, 0); if (P.drop) P.drop(); P.vel.set(0, 0, 0); P.setMode && P.setMode(mode); P.spd = 0; run(30); };
+    out.modes = !!P.setMode;
+    at(GB.W.floor(X, 50, Z).y, 'ground'); keys({ y: 1 }); out.footGo = run(120, () => sp() > 5); let q = P.pos.clone(); keys(); out.footStop = run(120, () => sp() < .3); out.footSlide = P.pos.distanceTo(q);
+    at(260, 'air'); keys({ y: 1 }); out.hoverGo = run(240, () => sp() > 10.8); run(60); q = P.pos.clone(); keys(); out.hoverStop = run(240, () => sp() < 1.5); out.hoverSlide = P.pos.distanceTo(q); at(260, 'air'); keys({ y: 1 }); run(90); keys({ y: -1 }); out.hoverBack = run(240, () => P.vel.z < -8);
+    at(260, 'air'); keys({ sprint: 1, y: 1 }); out.fly48 = run(400, () => P.vel.length() > 47); out.fly130 = out.fly48 + run(600, () => P.vel.length() > 130); at(260, 'air'); keys({ sprint: 1 }); run(180); out.cruise = P.vel.length(); q = P.pos.clone(); keys(); out.flyStop = run(400, () => sp() < 5); out.flySlide = P.pos.distanceTo(q);
+    const turn = (n, o) => { at(300, 'air'); keys(o); run(n); GB.Cam.yaw = Math.PI / 2; GB.Cam.dirs(); return run(400, () => Math.atan2(P.vel.x, P.vel.z) > 1.35); }; out.turnCruise = turn(180, { sprint: 1 }); out.turnBoost = turn(500, { sprint: 1, y: 1 });
+    at(GB.W.floor(X, 50, Z).y, 'ground'); keys({ jump: 1, _jump: true }); tick(); keys(); out.hop = dt + run(60, () => P.mode !== 'ground'); at(GB.W.floor(X, 50, Z).y, 'ground'); keys({ sprint: 1 }); out.takeOff = run(60, () => P.mode === 'fly');
+    out.up = (() => { at(260, 'air'); keys({ jump: 1 }); return run(120, () => P.vel.y > 8); })(); out.down = (() => { at(200, 'air'); keys({ crouch: 1 }); return run(120, () => P.vel.y < -30); })();
+    // pressed a moment too early: still landing, or not ready yet
+    const floor = GB.W.floor(X, 50, Z).y, fall = () => { at(floor + 40, 'air'); P.vel.y = -40; P.setMode('leap'); run(300, () => P.mode === 'ground'); };
+    fall(); out.landing = P.S.hard; tick(); press({ jump: 1, _jump: true }); out.earlyJump = run(60, () => P.mode !== 'ground'); fall(); tick(); press({ _dodge: true }); out.earlyDodge = run(60, () => P.S.dash > 0); fall(); run(8); press({ _fire: true, fire: 1 }); out.earlyPunch = run(60, () => !!P.S.atk);
+    at(floor, 'ground'); keys({ y: 1 }); run(30); press({ y: 1, jump: 1, _jump: true }, { y: 1 }); run(5); out.hopT = run(200, () => P.mode === 'ground'); out.hopOn = run(60, () => sp() > 5);
+    // fair: a handful of chalk is one blow; thrown, she is not hit again before she can do something about it; whoever is left can always be found
+    P.god = false; at(260, 'air'); let hits = 0; GB.on('hurt', () => hits++); const cp = P.cpos.clone(); for (let i = 0; i < 5; i++) GB.Combat.shoot({ p: cp.clone().add(new V(i * .1 - .2, 0, 12)), v: new V(0, 0, -46), dmg: 5, r: .3, life: 2, force: 3 }); run(50); out.volley = hits;
+    at(260, 'air'); P.safe = 0; hits = 0; const blow = () => P.hurt(5, { kind: 'palm', from: cp, dir: new V(0, .2, 1).normalize(), at: P.cpos.clone(), force: 42 }); blow(); let when = 0, free = 0; for (let i = 1; i < 240 && hits < 2; i++) { tick(); if (!free && !(P.S.stun > 0)) free = i; blow(); when = i; } out.again = (when - free) * dt;
+    P.god = true; at(260, 'air'); const f = GB.Foe('clerk', { x: X, y: 262, z: Z - 70, hold: 1 }), see = z => { f.place(X, 262, Z + z, 0); f.set('idle'); run(3); GB.Hud.on = true; GB.Hud.frame(dt); }; see(-70); out.behind = GB.Hud.arrows; see(-400); out.far = GB.Hud.far === f ? 1 : 0; see(400); out.farFront = GB.Hud.far === f ? 1 : 0; see(20); out.close = GB.Hud.far ? 1 : 0; f.die();
+    at(260, 'air'); keys({ sprint: 1 }); out.noPush = run(400, () => P.vel.length() > 47);
+    return out;
+  });
+  const ok = (k, most, s, u) => { const v = r[k], t = Array.isArray(most) ? v >= most[0] && v <= most[1] : v <= most; if (!t) bad++; console.log(`${t ? 'ok  ' : 'BAD '} ${s}: ${(+v).toFixed(2)} ${u == null ? 's' : u} (${Array.isArray(most) ? most.join(' to ') : 'at most ' + most})`); };
+  ok('footGo', .3, 'on foot, to a run'); ok('footStop', .3, 'on foot, to a stop'); ok('footSlide', .8, 'on foot, slides', 'm');
+  ok('hoverGo', .45, 'in the air, to full pace'); ok('hoverStop', .6, 'in the air, to a stop'); ok('hoverSlide', [1.5, 4], 'in the air, slides', 'm'); ok('hoverBack', .55, 'in the air, and back the other way');
+  ok('takeOff', .15, 'Fly, off the ground'); ok('fly48', .9, 'Fly, to 48 m/s'); ok('fly130', 6, 'Fly, to 130 m/s'); ok('flyStop', 1.3, 'let go at cruise, to a stop'); ok('flySlide', [10, 24], 'let go at cruise, slides', 'm'); ok('turnCruise', 1.05, 'a right angle at cruise'); ok('turnBoost', [1.4, 2.6], 'a right angle flat out');
+  ok('hop', .1, 'a tap of Jump, off the ground'); ok('up', .3, 'Rise, to 8 m/s'); ok('down', .6, 'Drop, to 30 m/s');
+  ok('landing', [.2, .53], 'a landing at 40 m/s holds her'); ok('earlyJump', .5, 'Jump pressed while landing, off the ground'); ok('earlyDodge', .4, 'Dodge pressed while landing'); ok('earlyPunch', .4, 'Punch tapped while landing'); ok('hopOn', .15, 'after a hop, running again');
+  ok('volley', [1, 1], 'five chalk marks at once hit', 'time'); ok('again', [.4, 1.5], 'thrown, and hit again only this long after she is free'); ok('behind', [1, 1], 'a foe behind her has an arrow', ''); ok('far', [1, 1], 'the last foe, 400 m behind, is marked', ''); ok('farFront', [1, 1], 'the last foe, 400 m ahead, is marked', ''); ok('close', [0, 0], 'one 20 m ahead is not', '');
+  r.push = r.fly48 / r.noPush; ok('push', 1, 'pushing forward against not pushing, to 48 m/s', 'of the time');
+  await b.close(); console.log(bad ? 'BAD: ' + bad : 'all ok'); process.exitCode = bad ? 1 : 0;
+})();

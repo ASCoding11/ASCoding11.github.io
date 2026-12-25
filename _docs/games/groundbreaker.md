@@ -29,6 +29,12 @@ why) before changing it.
   word on where it is every frame: off every wall, nothing between it and her (a lamp post may pass), under a bridge and not
   on top of it. With a wall at her back there is no room behind her, so it goes to where her head is and she is not drawn
   (`P.actor.root.visible`; a scene that hides her must use `actor.setVisible`, which the camera respects).
+- **How it handles** (December 2026; `TUNING.hero` in `js/core.js`, `js/hero.js`; `tests/feel.js` has a limit for each):
+  quick to answer, heavy to stop. Full pace in the air in under half a second, cruise in under a second, about 20 m to
+  stop from cruise. Jump, Dodge and Punch pressed while she is still landing or finishing a blow are kept until she can.
+- **Fights are fair** (December 2026): a handful of chalk counts as one blow, somebody who has been thrown is not hit
+  again until half a second after they can move, foes far away come back faster the farther they are, and a foe out of
+  the picture has an arrow. When nobody is near, the nearest one left is marked with its distance (`foes` in `js/hud.js`).
 - **Speed** (December 2026; `tests/speed.js`): every shader is made while a chapter loads. Whatever a chapter makes
   later (a foe, a sign, a ring) puts a tiny one of its own in `R.early`, or the game freezes for a moment when it first
   appears. The ground, the sea and the sky are drawn last (`renderOrder` 4, 5, 6; the stars in chapter 4 are 7), so only
