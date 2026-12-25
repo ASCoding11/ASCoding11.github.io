@@ -12,7 +12,7 @@
      labels: {jump: 'Jump', fire: 'Fire'},                // words for the list of buttons, in English (lang.js puts them in Spanish)
      pause: () => {},                                     // Menu button while playing, and when the controller is unplugged
      resume: () => {},                                    // Menu button while paused (left out: nothing)
-     back: () => {},                                      // B in a menu (left out: resume, and if that does nothing, the Esc key is sent)
+     back: () => {},                                      // B in a menu (left out: resume, and if that does nothing, the Esc key is sent; return false to send it too)
      first: '#play, #resume',                             // what a menu starts on: the first of these that can be seen
      change: on => {}                                     // the player picked up the controller, or put it down for keys, mouse or touch
    });
@@ -157,7 +157,7 @@
       }
       const r = stick(g.axes[2], g.axes[3]); if (r[1]) { const b = at && scroller(at) || document.scrollingElement; if (b) b.scrollTop += r[1] * 900 * dt; }
       if (hit.a && at) { const e = at; e.click(); }
-      else if (hit.b) { if (cfg.back) call(cfg.back); else { call(cfg.resume); if (!call(cfg.playing)) esc(); } }
+      else if (hit.b) { if (cfg.back) { if (call(cfg.back) === false) esc(); } else { call(cfg.resume); if (!call(cfg.playing)) esc(); } }
       else if (hit.menu) call(cfg.resume);
     }
 
