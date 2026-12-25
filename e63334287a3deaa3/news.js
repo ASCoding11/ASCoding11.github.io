@@ -117,6 +117,16 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.210.6', title: 'Buttons answer your finger', kind: 'fix',
+     tags: ['Phones'], items: [
+      'In every game, a button dims while you press it. In 53 of them most buttons showed nothing before.',
+      'A button no longer stays lit after you tap it, as if it were still chosen.',
+      'Dragging down in the middle of a game no longer reloads the page.',
+      'On an iPhone turned sideways, Safari no longer enlarges the game\'s text.',
+      'Dark games no longer sit between white bars in a phone\'s browser.']},
+    {date: '2026-12-24', version: '2.210.5', title: 'Docket and Prompted open their windows smoothly', kind: 'fix',
+     items: [
+      'Prompted\'s windows, Docket\'s session pop-up and the messages in both slide in quickly instead of snapping onto the screen, and close right away.']},
     {date: '2026-12-24', version: '2.210.4', title: 'Colours that are easier to tap', kind: 'fix',
      tags: ['Phones'], items: [
       'In Escapade, Turbo Trail and Spire the ten colours fit on one row on a phone, and a tap just above or below a dot counts.',

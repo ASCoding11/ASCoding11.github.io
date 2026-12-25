@@ -7,6 +7,15 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Buttons answer your finger": "Los botones responden a tu dedo",
+    "Phones": "Móviles",
+    "In every game, a button dims while you press it. In 53 of them most buttons showed nothing before.": "En todos los juegos, un botón se oscurece mientras lo pulsas. En 53 de ellos la mayoría no mostraba nada.",
+    "A button no longer stays lit after you tap it, as if it were still chosen.": "Un botón ya no se queda encendido después de tocarlo, como si siguiera elegido.",
+    "Dragging down in the middle of a game no longer reloads the page.": "Arrastrar hacia abajo en mitad de una partida ya no recarga la página.",
+    "On an iPhone turned sideways, Safari no longer enlarges the game's text.": "En un iPhone de lado, Safari ya no agranda el texto del juego.",
+    "Dark games no longer sit between white bars in a phone's browser.": "Los juegos oscuros ya no quedan entre barras blancas en el navegador del móvil.",
+    "Docket and Prompted open their windows smoothly": "Docket y Prompted abren sus ventanas con suavidad",
+    "Prompted's windows, Docket's session pop-up and the messages in both slide in quickly instead of snapping onto the screen, and close right away.": "Las ventanas de Prompted, el aviso de sesión de Docket y los mensajes de ambos entran con rapidez en vez de aparecer de golpe, y se cierran al instante.",
     "Colours that are easier to tap": "Colores más fáciles de tocar",
     "Phones": "Móviles",
     "In Escapade, Turbo Trail and Spire the ten colours fit on one row on a phone, and a tap just above or below a dot counts.": "En Escapade, Turbo Trail y Spire los diez colores caben en una fila en el móvil, y un toque justo encima o debajo de un punto cuenta.",
