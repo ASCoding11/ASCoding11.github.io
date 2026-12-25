@@ -1,0 +1,11 @@
+{
+  "kind": "fix",
+  "title": "Aisles in Spanish",
+  "items": [
+    "Playing in Spanish? The Aisles window, invites and Aisle leaderboards are now all in Spanish too, down to the names of the colors and emblems."
+  ],
+  "es": {
+    "Aisles in Spanish": "Los Aisles, en español",
+    "Playing in Spanish? The Aisles window, invites and Aisle leaderboards are now all in Spanish too, down to the names of the colors and emblems.": "¿Jugás en español? La ventana de los Aisles, las invitaciones y las tablas de posiciones de los Aisles ahora también están en español, hasta los nombres de los colores y los emblemas."
+  }
+}
