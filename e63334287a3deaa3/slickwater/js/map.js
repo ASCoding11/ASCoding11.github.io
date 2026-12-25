@@ -134,7 +134,7 @@
   Mp.go = function (x, z, s) { to = slide = null; view.x = x - (w > 760 ? 165 * ui() : 0) / (s || view.s); view.z = z; if (s) view.s = s; limits(); ask(); };
   Mp.open = function (id) {
     cv = $('mapView'); c = cv.getContext('2d'); size(); pick = null; clearFind(); At.load().then(function () { ask(); say(); }, function () {}); Mp.centre(); help(); At.only = null; chips(); list(); say(); $('map').style.setProperty('--top', $('mapTop').offsetHeight + 'px'); if (document.activeElement === $('mapFind')) $('mapBack').focus({ focusVisible: false }); if (id && K.all[id]) choose(K.all[id], true);
-    if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('600 13px "Hanken Grotesk"'), document.fonts.load('600 20px Jost')]).then(ask, function () {});
+    if (document.fonts && document.fonts.load) new Promise(function (ok) { var l = document.getElementById('letters'); if (l && l.media !== 'all') l.addEventListener('load', ok); else ok(); }).then(function () { return Promise.all([document.fonts.load('600 13px "Hanken Grotesk"'), document.fonts.load('600 20px Jost')]); }).then(ask, function () {});
   };
   function size() { var k = Math.min(2, window.devicePixelRatio || 1); w = window.innerWidth; h = window.innerHeight; cv.width = Math.round(w * k); cv.height = Math.round(h * k); cv.k = k; }
   function shown() { return !!cv && !$('map').hidden; } Mp.shown = shown;

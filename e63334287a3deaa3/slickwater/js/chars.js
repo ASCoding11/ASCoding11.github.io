@@ -1354,7 +1354,7 @@
     if (this._kick > 0.01) { _wv.copy(AXL).applyAxisAngle(UP, this.aimY); rotWorld(b.spine_03, _q.setFromAxisAngle(_wv, -0.035 * this._kick * (we.shoulder + we.pAim))); }
     // cover, firing blind over the top: the head down behind it
     if (we.blind > 0.01 && b.Head) { rotWorld(b.spine_01, _q.setFromAxisAngle(AXL, 0.15 * we.blind)); rotWorld(b.neck_01, _q.setFromAxisAngle(AXL, 0.3 * we.blind)); }
-    if (lod === 0 || lod === 1 && (this.isPlayer || this._camD < 9 || RP.R && RP.R.q && RP.R.q.shadow)) this._legs(dt, free); else this._fd = this._lk = null;   // (on Low too for you and whoever is close: without it everybody slid along the pavement)
+    if (lod === 0 || lod === 1 && (this.isPlayer || this._camD < 16 || RP.R && RP.R.q && RP.R.q.shadow)) this._legs(dt, free); else this._fd = this._lk = null;   // (on Low too for you and whoever is close: without it everybody slid along the pavement)
     this._strikes(dt);
     if (lod < 2) this._hands(dt); else this._handsFar();
     this._phone();
