@@ -95,6 +95,7 @@
   {
     "ou found it": "a lo encontraste",
     "Every ASCoding game in one place, plus daily puzzles that change at midnight.": "Todos los juegos de ASCoding en un solo lugar, más puzles diarios que cambian a medianoche.",
+    "Jump to the games ↓": "Ir a los juegos ↓",
     "On a phone? Open the phone version →": "¿En el celular? Abre la versión para celular →",
     "Every game, made for touch, and you can add it to your home screen.": "Todos los juegos, hechos para pantallas táctiles, y puedes agregarla a tu pantalla de inicio.",
     "🎬 My replays →": "🎬 Mis repeticiones →",
