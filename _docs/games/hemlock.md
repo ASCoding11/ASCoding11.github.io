@@ -89,6 +89,34 @@ one that is not in `HK.TITLES` is ignored (`phone-check.js titles`). Kept in `lo
 `phone-check.js goals`; the two "top five" goals also want 300 m walked and three things found or used in the match
 (`G.over`), so sitting it out earns nothing; titles already earned stay.
 
+**How the bots decide:** about four times a second `think` in `js/ai.js` first gathers what the bot knows (`sense`,
+into one reused object) and then asks a list of named branches from the top, most pressing first, until one takes it
+(`tree`; the branch's name is kept in `ai.branch`). The branch sets `ai.state`, and `AI.botStep` carries that out every
+step. The order of the list matters more than anything in it.
+- `js/brain.js` is the small behaviour tree underneath. It is built once and shared by all bots, so a node keeps
+  nothing about a bot in itself: that goes in `c.ai` (new fields belong in `AI.initBot`, which also runs when a page
+  takes the bots over from a host who left). The rules for tidying up after a branch are at the top of the file.
+- Moving the old chain of ifs into the tree changed nothing by itself: played with the same dice, it matched one of
+  the old game's own runs exactly in nine of nine; that game doesn't always repeat itself. In a rerun with a fresh page
+  for each, it matched in all seven matches where the old game repeated itself, and one of its two runs in the
+  other two. (Why the game doesn't always repeat is not known: don't count on the same dice giving the same match.)
+- `js/choose.js` weighs up two things from plain numbers, without looking at the world: which foe matters most
+  (`Choose.foe`) and whether to fight, flee, hide, patch, watch or leave them (`Choose.act`). The levels, the kinds of
+  contender and the fairness rules (`letBe`, `HK.LEVELS`, `AI.gentle`) stay in `js/ai.js` and are asked first. Its own
+  numbers are in `Choose.T`, those for what a bot remembers in `MIND` in `js/ai.js`; tune beginners there, never in
+  `HK.LEVELS`.
+- **What a bot knows must be fair.** Someone it isn't at odds with it has to see or hear (`see`). Whoever it is
+  fighting or running from it follows all round but not through rocks and trunks (`track`), and for about a second
+  after losing sight of them. Then it walks to where it last knew them to be, never to where they are, looks to both
+  sides, and gives up. Whoever it loses, in a fight, a flight or any other way and whether or not it goes to look, it
+  remembers as lost at that moment (`lostId`, `lostUntil`): for a minute the signs it follows when roaming don't lead
+  to them (unless only two are left, or it finds them first). A boar or a pack after it comes before the looking. Its
+  head and guard follow the same rule (`lookFor` and `wary` in `js/rig.js`, on every page, from the bushes and the
+  clear view alone).
+- **Two states only the abler ones use** (none on Easy): `patch`, winding a bandage on in sight of a foe who is far
+  enough off, dropped if they come; and `watch`, keeping low about a dozen metres from two others fighting, one watcher
+  to a fight, for ten seconds at most and not again for twenty.
+
 **Measuring how hard it is:** `node e63334287a3deaa3/hemlock/tests/play-measure.js duel|stand|match|sleep|idle
 [levels] [how many]` plays whole solo matches with a clumsy stand-in for a person, through the real controls and
 much faster than real time (`GAME=<folder>` measures another copy of the site, for before and after; `HZ=30` plays

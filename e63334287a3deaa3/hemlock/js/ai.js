@@ -29,6 +29,23 @@
   const onTree = (o, tt) => !!o && o.alive && ((o.climb && o.climb.tree === tt) || perchOf(o) === tt);
 
   // ------------------------------------------------------------------ bots
+  // What a bot keeps track of, and for how long (distances in metres, times in seconds). What it makes of it: choose.js.
+  const MIND = {
+    // whoever I am fighting, running from or watching (track): all round me, but not through things
+    AT_HAND: 3.5, IN_TREES: 15, DAY: 45, NIGHT: 28, IN_BUSH: 9,
+    GRACE: [0.5, 0.7],                    // how long I still know where someone is once out of sight: this, and this much more for the ablest
+    // whoever got away: go and look where I last knew them to be
+    LOST: 30, WALK: [4, 8], LOOK: [1.5, 5], // no further than this; time for the walk (metres a second, at most this long); then a look about: this, and this much more for the ablest
+    FORGET: 60,                           // lost them, however it happened: the signs don't lead to that one again for so long
+    // the others
+    ON_THEM: 15, BUSY: [8, 6], HIT: 4000, HIT_ME: 8000,      // a bot this near counts as on them; how near two are who are fighting each other; how long (ms) a blow counts
+    GANG: 12, SURE: 12,                   // foes this near count as being on me together; nearer than this I always look, however little they matter
+    // a bandage in sight of a foe
+    PATCH: [5, 6, 0.6], PATCH_BACK: 12,   // given up after; not again for; finish it if this little is left. Backs away from anyone nearer than this
+    PATCH_FACE: [2, 1, 16],               // dropped it as they came on: keep facing them this long at most, while they come faster than this (m/s) and are nearer than this
+    // watching two others fight
+    WATCH: [5, 5], WATCH_CD: 20, WATCH_HP: 35, WATCH_AT: [10, 15], WATCH_BUSH: [8, 8, 16], WATCH_BEAT: 1.2
+  };
   // Not every bot knows how to live through every danger (the less able, the likelier it doesn't): one that doesn't
   // carries on with what it was doing until that danger hurts it, or is plainly about to (a herd a couple of seconds
   // off), and runs like the rest from then on. Decided once per bot and danger. They all know to keep out from under a
@@ -80,7 +97,11 @@
   AI.initBot = function (c, skill) {
     c.ai = { skill: skill == null ? 0.25 + Math.random() * 0.65 : skill, state: 'roam', think: Math.random() * 0.3, target: null, gx: 0, gz: 0, hasGoal: false, item: null, pickT: 0,
       strafe: Math.random() < 0.5 ? 1 : -1, strafeT: 0, atkCd: 0.4 + Math.random(), guardAt: -1, guardUntil: -1, seenSeq: -1, backT: 0, avoidT: 0, avoidDir: 0, stuckT: 0, lastX: 0, lastZ: 0,
-      fleeT: 0, rush: Math.random() < 0.22, greed: Math.random(), drawT: -1, shootCd: 0, clock: 0, probe: 0, run: false, napT: 0, aim: new THREE.Vector3(), side: 1, sideT: 0, toWall: false };
+      fleeT: 0, rush: Math.random() < 0.22, greed: Math.random(), drawT: -1, shootCd: 0, clock: 0, probe: 0, run: false, napT: 0, aim: new THREE.Vector3(), side: 1, sideT: 0, toWall: false,
+      bt: HK.Brain.memory(), branch: '',      // (which branch of the tree is running: brain.js; and its name, for tests)
+      knewT: -1e9, knewX: 0, knewZ: 0, knewYaw: 0, blind: false, lostId: null, lostUntil: -1e9, lookYaw: 0, lookAt: 0,      // where I last knew whoever I was after to be; whoever I lost and gave up
+      patchAt: 0, patchHit: 0, patchSeq: -1, patchCd: -1e9, dropAt: -1e9, backOk: false, watchOn: false, watchT: 0, watchCd: -1e9, watchHit: 0, watchOther: null, watchBush: null,
+      pick: '', reach: 0, nearD: 1e9, nearId: null };      // (for tests: what choose.js said, the range it was given, and the nearest foe known)
   };
   function bestSlot(c) {
     let best = -1, br = 0;
@@ -143,266 +164,498 @@
     if (c.hunger < 60) { for (const s of c.slots()) if (s && HK.ITEMS[s.type].kind === 'food' && !HK.Match.toxic[s.type]) { c.consume('food', s.type); return true; } }
     return false;
   }
-  function think(c, t) {
-    const ai = c.ai, M = HK.Match, night = HK.Sky.night > 0.5;
+  // ---- what a bot knows this time it thinks (the blackboard) ----
+  // One object for all of them, filled afresh each time: only one bot thinks at a time. Nothing in it outlasts the
+  // thought; what a bot remembers is in c.ai.
+  const bb = { c: null, ai: null, t: 0, night: false,
+    tgt: null, td: 1e9, heard: false,                 // who to mind, how far off, and whether only heard
+    saw: false,                                       // there was somebody, whatever letGo made of them since
+    busy: false, gang: 1, gone: false,                // they are fighting somebody else; how many foes are on me; whoever I was after is out of sight and hearing
+    myR: 0,                                           // the best weapon I have
+    zone: null, dz0: 0, dz1: 0, mustMove: false,      // the wall: how far I am from the middle of this ring and the next, and whether to get going
+    treeOk: false,                                    // up a tree is a choice at the moment
+    bush: null, other: null };                        // the bush judge() found to hide in; who the foe is fighting
+  // While I am at it with someone (fighting, running, hiding, watching...) I keep looking round for them, whichever way I
+  // face, but no longer through rocks and trunks: 1 if I know where they are, 0 if not.
+  const ENGAGED = { fight: 1, flee: 1, patch: 1, watch: 1, hide: 1, tree: 1, perch: 1, down: 1 };
+  function track(c, o, night) {
+    const d = dist2(c, o);
+    if (o.concealed) return d < MIND.IN_BUSH ? 1 : 0;
+    if (d < MIND.AT_HAND || d < earshot(o)) return 1;
+    if (d < MIND.IN_TREES && (perchOf(c) || perchOf(o))) return 1;
+    return d < (night ? MIND.NIGHT : MIND.DAY) && W.clear(c.eye, o.eye, 0) ? 1 : 0;
+  }
+  // what each of M.chars is up to with the others, by their place in it: how many bots (not me) are on them, and whether
+  // they plainly have their hands full with somebody other than me
+  const crowd = [], busy = [];
+  function count(c) {
+    const l = HK.Match.chars, now = HK.now();
+    for (let i = 0; i < l.length; i++) { const o = l[i]; crowd[i] = 0; busy[i] = o.lastHitBy != null && o.lastHitBy !== c.id && now - o.lastHitT < MIND.HIT; }
+    for (let i = 0; i < l.length; i++) {
+      const p = l[i], o = p !== c && p.alive && p.ai && p.ai.state === 'fight' ? p.ai.target : null;
+      if (!o || !o.isChar || !o.alive) continue;
+      const j = l.indexOf(o), d = dist2(p, o);
+      if (j < 0) continue;
+      if (d < MIND.ON_THEM) crowd[j]++;
+      if (d < MIND.BUSY[1]) busy[j] = true;
+      if (o !== c && d < MIND.BUSY[0]) busy[i] = true;
+    }
+  }
+  // Who to mind: fills in b.tgt, b.td and b.heard (nobody: null, 1e9, false), b.busy, b.gang and b.gone. ai.target is
+  // still whoever it was last time. choose.js says how much each is worth my attention.
+  const foe = HK.Choose.newFoe();
+  function chooseTarget(b) {
+    const { c, ai, t, night } = b, M = HK.Match, l = M.chars, cur = ai.target, at = cur && cur.isChar ? l.indexOf(cur) : -1;
+    let tgt = null, td = 1e9, how = 0, ti = -1, best = 0, near = 0;
+    b.gone = false; ai.nearD = 1e9; ai.nearId = null;
+    count(c);
+    foe.myRank = Math.max(rankOf(c.item), bestRank(c)); foe.skill = ai.skill; foe.animal = false;
+    // (whoever I am after first, so that nobody else is looked at who couldn't be worth more)
+    for (let n = at < 0 ? 0 : -1; n < l.length; n++) {
+      const i = n < 0 ? at : n, o = l[i];
+      if (n === at || o === c || !o.alive || !o.present) continue;
+      const d = dist2(c, o);
+      if (letBe(c, o, d, t)) continue;
+      foe.d = d; foe.sees = true; foe.hp01 = o.hp / 100; foe.rank = rankOf(o.item); foe.hitMe = c.lastHitBy === o.id && HK.now() - c.lastHitT < MIND.HIT_ME;
+      foe.busy = busy[i]; foe.crowd = crowd[i]; foe.person = !o.ai; foe.current = o === cur;
+      let score = HK.Choose.foe(foe);
+      if (score <= best && d >= MIND.SURE) continue;
+      let k = 0;      // 1 seen, 2 only heard, 3 out of sight this very moment
+      if (o === cur && ENGAGED[ai.state]) { k = track(c, o, night); if (!k && !o.concealed && t - ai.knewT < MIND.GRACE[0] + MIND.GRACE[1] * ai.skill) k = 3; }
+      else k = see(c, o, night);
+      if (!k) { if (o === cur) b.gone = true; continue; }
+      if (d < ai.nearD) { ai.nearD = d; ai.nearId = o.id; }
+      if (d < MIND.GANG && !busy[i]) near++;
+      if (k === 2) { foe.sees = false; score = HK.Choose.foe(foe); }
+      if (score > best) { best = score; tgt = o; td = d; how = k; ti = i; }
+    }
+    // beasts: only one that is after me and close
+    foe.animal = true; foe.sees = true; foe.hitMe = foe.busy = foe.person = false; foe.crowd = 0;
+    for (const a of M.animals) {
+      if (!a.alive || a.kind === 'deer' || !a.ai || a.ai.target !== c) continue;
+      const d = dist2(c, a);
+      if (d < MIND.GANG) near++;
+      if (d >= 7) continue;
+      if (d < ai.nearD) { ai.nearD = d; ai.nearId = a.id; }
+      foe.d = d; foe.hp01 = a.hp / 100; foe.rank = 3; foe.current = a === cur;
+      const score = HK.Choose.foe(foe);
+      if (score > best) { best = score; tgt = a; td = d; how = 1; ti = -1; }
+    }
+    b.tgt = tgt; b.td = td; b.heard = how === 2; b.busy = ti >= 0 && busy[ti];
+    b.gang = Math.max(1, tgt && td < MIND.GANG && !b.busy ? near : near + 1);
+    if (tgt && tgt.isChar) {
+      if (how !== 3) ai.knewT = t;
+      const v = tgt.vel;
+      ai.knewX = tgt.pos.x; ai.knewZ = tgt.pos.z;
+      ai.knewYaw = v && Math.hypot(v.x, v.z) > 1 ? Math.atan2(v.x, v.z) : Math.atan2(tgt.pos.x - c.pos.x, tgt.pos.z - c.pos.z);
+    }
+  }
+  // Whoever I was after is out of sight and hearing: walk to where I last knew them to be and look about, then give it
+  // up. (Never to where they really are by now.)
+  function lookFor(b, lost) {
+    const { c, ai, t, zone } = b, d = Math.hypot(ai.knewX - c.pos.x, ai.knewZ - c.pos.z);
+    if ((ai.state !== 'fight' && ai.state !== 'watch') || d >= MIND.LOST) return;
+    if (lost.concealed) {
+      // gone to ground in a bush: up toward it, and a look about. A step too close, or them moving, and they are found.
+      const a = Math.atan2(c.pos.z - ai.knewZ, c.pos.x - ai.knewX), r = Math.random() < 0.35 ? 0 : 4.5 + Math.random() * 2.5;
+      ai.gx = ai.knewX + Math.cos(a) * r; ai.gz = ai.knewZ + Math.sin(a) * r;
+      ai.searchT = t + (5 + Math.random() * 4) * (1 - 0.4 * AI.gentle(c)); ai.lookYaw = Math.atan2(ai.knewX - c.pos.x, ai.knewZ - c.pos.z);
+    } else {
+      if (Math.hypot(ai.knewX - zone.x, ai.knewZ - zone.z) > zone.r - 5 || W.waterDepth(ai.knewX, ai.knewZ) > 0.7 || HK.Arena.unsafe(ai.knewX, ai.knewZ, t, 3)) return;
+      ai.gx = ai.knewX; ai.gz = ai.knewZ;
+      ai.searchT = t + Math.min(MIND.WALK[1], d / MIND.WALK[0]) + MIND.LOOK[0] + MIND.LOOK[1] * ai.skill; ai.lookYaw = ai.knewYaw;
+    }
+    ai.hasGoal = true; ai.item = null; ai.state = 'search'; ai.lookAt = ai.clock;
+  }
+  function sense(b, c, t) {
+    const ai = c.ai, M = HK.Match;
+    b.c = c; b.ai = ai; b.t = t; b.night = HK.Sky.night > 0.5; b.bush = null;
     // hold the best weapon
     if (c.act.type === 'idle') {
       const cls = Rig.clsOf(c.item);
-      const b = bestSlot(c);
-      if (b >= 0 && b !== c.sel && !(ai.state === 'fight' && cls !== 'bow') && !((ai.state === 'perch' || (ai.state === 'fight' && ai.target && ai.target.isChar && perchOf(ai.target))) && cls === 'bow' && c.arrowsN > 0)) c.select(b);
+      const s = bestSlot(c);
+      if (s >= 0 && s !== c.sel && !(ai.state === 'fight' && cls !== 'bow') && !((ai.state === 'perch' || (ai.state === 'fight' && ai.target && ai.target.isChar && perchOf(ai.target))) && cls === 'bow' && c.arrowsN > 0)) c.select(s);
     }
-    // who can I see?
-    let tgt = null, td = 1e9, heard = false;
-    for (const o of M.chars) {
-      if (o === c || !o.alive || !o.present) continue;
-      const d = dist2(c, o);
-      if (d >= td) continue;
-      if (letBe(c, o, d, t)) continue;
-      const how = o === ai.target ? (d < (o.concealed ? 9 : 45) ? 1 : 0) : see(c, o, night);
-      if (how) { td = d; tgt = o; heard = how === 2; }
-    }
-    for (const a of M.animals) {
-      if (!a.alive || a.kind === 'deer') continue;
-      const d = dist2(c, a);
-      if (a.ai && a.ai.target === c && d < 7 && d < td) { td = d; tgt = a; heard = false; }
-    }
-    // whoever I was after has just gone to ground in a bush: walk up toward where they went and look about, then give it
-    // up. A step too close, or them moving, and they are found.
-    const lost = ai.target;
-    if (!tgt && lost && lost.isChar && lost.alive && lost.concealed && ai.state === 'fight' && dist2(c, lost) < 30) {
-      const a = Math.atan2(c.pos.z - lost.pos.z, c.pos.x - lost.pos.x), r = Math.random() < 0.35 ? 0 : 4.5 + Math.random() * 2.5;
-      ai.gx = lost.pos.x + Math.cos(a) * r; ai.gz = lost.pos.z + Math.sin(a) * r; ai.hasGoal = true; ai.item = null;
-      ai.state = 'search'; ai.searchT = t + 5 + Math.random() * 4; ai.lookYaw = Math.atan2(lost.pos.x - c.pos.x, lost.pos.z - c.pos.z);
-    }
+    const zone = b.zone = M.zone || M.zoneAt(Math.max(0, t)), was = ai.target;
+    ai.pick = '';
+    chooseTarget(b);
+    const tgt = b.tgt;
+    b.saw = !!tgt;
+    // lost: remembered at once, whether or not I go and look, or have someone else to mind (or roam's signs would lead to
+    // where they really are)
+    if (b.gone && ENGAGED[ai.state]) { ai.lostId = was.id; ai.lostUntil = t + MIND.FORGET; }
+    else if (tgt && tgt.id === ai.lostId) ai.lostId = null;
+    if (!tgt && b.gone) lookFor(b, was);
+    ai.blind = !tgt && ai.state === 'flee' && (b.gone || ai.blind);      // running from someone I can no longer see
     ai.target = tgt;
     if (tgt && tgt.isChar && ai.state === 'fight') ai.foughtAt = t;
-    if (heard && tgt.isLocal && !HK.heardTold && t > 60) {      // (not in the opening rush, when everyone runs)
+    if (b.heard && tgt.isLocal && !HK.heardTold && t > 60) {      // (not in the opening rush, when everyone runs)
       HK.heardTold = true; HK.emit('msg', HK.t('They heard you coming. Running is heard a long way off; crouch to creep up on someone.'), 'bad'); }
-    const myR = Math.max(rankOf(c.item), bestRank(c));
-    const zone = M.zone || M.zoneAt(Math.max(0, t));
-    const dz0 = Math.hypot(c.pos.x - zone.x, c.pos.z - zone.z), dz1 = Math.hypot(c.pos.x - zone.nx, c.pos.z - zone.nz);
+    b.myR = Math.max(rankOf(c.item), bestRank(c));
+    b.dz0 = Math.hypot(c.pos.x - zone.x, c.pos.z - zone.z); b.dz1 = Math.hypot(c.pos.x - zone.nx, c.pos.z - zone.nz);
     // how close to the wall is too close: less when the ring is small, or the last few would never dare fight in it
     const edge = Math.min(10, zone.r * 0.3), edgeN = Math.min(8, zone.nr * 0.3);
-    const mustMove = dz0 > zone.r - edge || (dz1 > zone.nr - edgeN && (zone.shrinking || zone.nextIn < 45));
-    const goIn = () => {
-      const a = Math.atan2(c.pos.z - zone.nz, c.pos.x - zone.nx), rr = zone.nr * 0.5;
-      ai.gx = zone.nx + Math.cos(a) * rr; ai.gz = zone.nz + Math.sin(a) * rr; ai.hasGoal = true; ai.state = 'zone'; ai.item = null; ai.toWall = true;
-    };
-    // on a tree's branches outside any tree plan (a fight up there is over): the perch plan takes over, and it climbs
-    // down when the coast is clear rather than stepping off
+    b.mustMove = b.dz0 > zone.r - edge || (b.dz1 > zone.nr - edgeN && (zone.shrinking || zone.nextIn < 45));
+    b.treeOk = !b.mustMove && !(t < ai.treeCd);
+  }
+
+  // ---- what a bot can set out to do, most pressing first ----
+  // Each says RUN (this is what I'm about: ai.state is set, and botStep carries it out), DONE (done, all in one go) or
+  // FAIL (not now: on to the next). brain.js has the rules.
+  const { FAIL, DONE, RUN, act, when, note, first, all, cooldown } = HK.Brain;
+  // set out for this tree, this bush or a spot well inside the next ring
+  function toTree(b, tr, why, at) { const ai = b.ai; ai.state = 'tree'; ai.tree = tr; ai.treeAt = at; ai.treeWhy = why; ai.item = null; ai.hasGoal = false; return RUN; }
+  function toBush(b, bush, why) { const ai = b.ai; ai.state = 'hide'; ai.hideWhy = why; ai.bush = bush; ai.hideAt = ai.seenAt = b.t; ai.item = null; ai.hasGoal = false; return RUN; }
+  function goIn(b) {
+    const { c, ai, zone } = b, a = Math.atan2(c.pos.z - zone.nz, c.pos.x - zone.nx), rr = zone.nr * 0.5;
+    ai.gx = zone.nx + Math.cos(a) * rr; ai.gz = zone.nz + Math.sin(a) * rr; ai.hasGoal = true; ai.state = 'zone'; ai.item = null; ai.toWall = true;
+    return RUN;
+  }
+  // on a tree's branches outside any tree plan (a fight up there is over): the perch plan takes over, and it climbs
+  // down when the coast is clear rather than stepping off
+  function stranded(b) {
+    const { c, ai, t } = b;
     if (c.onPlat && !c.climb && ai.state !== 'tree' && ai.state !== 'perch' && ai.state !== 'down') {
       const tt = perchOf(c);
       if (tt && !(ai.state === 'fight' && ai.target && onTree(ai.target, tt))) { ai.tree = tt; ai.state = 'perch'; ai.perchAt = ai.calmAt = t; ai.treeWhy = ai.treeWhy || 'pack'; ai.hasGoal = false; ai.item = null; }
     }
-    // up a tree (or on the way up or down one): that plan stands until it is done, unless the wall, the arena or hunger
-    // says otherwise, or someone climbs up after me
-    if (ai.state === 'tree' || ai.state === 'perch' || ai.state === 'down') {
-      const tr = ai.tree, leave = c.inFog || dz0 > zone.r - Math.min(5, zone.r * 0.2) || mustMove || !tr || treeHot(c, tr, t);
-      if (ai.state === 'tree' && (leave || t - ai.treeAt > 10 || (ai.treeWhy === 'after' && !onTree(ai.quarry, tr)))) {
-        // (and no other tree for a while: it stood at the foot of one going back and forth between "up" and "never mind")
-        ai.state = c.climb ? 'down' : 'roam'; ai.hasGoal = false; ai.treeCd = t + 12; return;
-      }
-      if (ai.state === 'perch') {
-        // something below that would have me the moment I touch the ground: anything still after me, a boar close
-        // by, wolves within the distance they would smell me at (hounds on the hunt from much further)
-        let waiting = false;
-        for (const a of M.animals) {
-          if (!a.alive || !a.ai || a.kind === 'deer') continue;
-          const d = dist2(c, a), hunt = a.ai.hunt > 0 && t < a.ai.hunt;
-          if (a.ai.target === c ? d < 30 : a.kind === 'boar' ? d < 17 : d < (hunt ? 100 : night ? 40 : 16)) { waiting = true; break; }
-        }
-        if (tgt && tgt.isChar && td < 12) waiting = true;
-        if (waiting) ai.calmAt = t;
-        // someone coming up this tree after me, or already up here: fight them from the branches
-        for (const o of M.chars) if (o !== c && o.present && onTree(o, tr)) { if (c.sleeping) c.wake(); ai.target = o; ai.state = 'fight'; return; }
-        const sleepy = ai.treeWhy === 'sleep';
-        if (leave || c.hunger < 22 || t - ai.perchAt > (sleepy ? 240 : 70) || t - ai.calmAt > (sleepy ? (night && c.rest < 92 ? 1e9 : 3) : 6)) {
-          if (c.sleeping) c.wake();
-          ai.state = 'down'; return;
-        }
-        if (!c.sleeping && c.act.type === 'idle') {
-          if (tend(c)) return;
-          if (night && c.rest < 55 && !waiting) { c.sleep(); ai.napT = 25 + Math.random() * 25; }
-        }
-      }
-      return;
+  }
+  // up a tree (or on the way up or down one): that plan stands until it is done, unless the wall, the arena or hunger
+  // says otherwise, or someone climbs up after me
+  function treePlan(b) {
+    const { c, ai, t, night, tgt, zone } = b, M = HK.Match;
+    if (ai.state !== 'tree' && ai.state !== 'perch' && ai.state !== 'down') return FAIL;
+    const tr = ai.tree, leave = c.inFog || b.dz0 > zone.r - Math.min(5, zone.r * 0.2) || b.mustMove || !tr || treeHot(c, tr, t);
+    if (ai.state === 'tree' && (leave || t - ai.treeAt > 10 || (ai.treeWhy === 'after' && !onTree(ai.quarry, tr)))) {
+      // (and no other tree for a while: it stood at the foot of one going back and forth between "up" and "never mind")
+      ai.state = c.climb ? 'down' : 'roam'; ai.hasGoal = false; ai.treeCd = t + 12; return RUN;
     }
-    // the fog comes first: caught in it (or about to be), nothing else matters unless someone is right on top of me
-    if ((c.inFog || dz0 > zone.r - Math.min(5, zone.r * 0.2)) && (!tgt || td > 3)) { goIn(); return; }
-    // the arena's own dangers (arena.js): out from under a storm, off the vents, away from the fire, under a tree from
-    // the crows. Only someone right on top of me matters more.
-    let hz = HK.Arena.threat(c, t, zone);
+    if (ai.state === 'perch') {
+      // something below that would have me the moment I touch the ground: anything still after me, a boar close
+      // by, wolves within the distance they would smell me at (hounds on the hunt from much further)
+      let waiting = false;
+      for (const a of M.animals) {
+        if (!a.alive || !a.ai || a.kind === 'deer') continue;
+        const d = dist2(c, a), hunt = a.ai.hunt > 0 && t < a.ai.hunt;
+        if (a.ai.target === c ? d < 30 : a.kind === 'boar' ? d < 17 : d < (hunt ? 100 : night ? 40 : 16)) { waiting = true; break; }
+      }
+      if (tgt && tgt.isChar && b.td < 12) waiting = true;
+      if (waiting) ai.calmAt = t;
+      // someone coming up this tree after me, or already up here: fight them from the branches
+      for (const o of M.chars) if (o !== c && o.present && onTree(o, tr)) { if (c.sleeping) c.wake(); ai.target = o; ai.state = 'fight'; return RUN; }
+      const sleepy = ai.treeWhy === 'sleep';
+      if (leave || c.hunger < 22 || t - ai.perchAt > (sleepy ? 240 : 70) || t - ai.calmAt > (sleepy ? (night && c.rest < 92 ? 1e9 : 3) : 6)) {
+        if (c.sleeping) c.wake();
+        ai.state = 'down'; return RUN;
+      }
+      if (!c.sleeping && c.act.type === 'idle') {
+        if (tend(c)) return RUN;
+        if (night && c.rest < 55 && !waiting) { c.sleep(); ai.napT = 25 + Math.random() * 25; }
+      }
+    }
+    return RUN;
+  }
+  // the fog comes first: caught in it (or about to be), nothing else matters unless someone is right on top of me
+  function fog(b) {
+    const { c, zone } = b;
+    return (c.inFog || b.dz0 > zone.r - Math.min(5, zone.r * 0.2)) && (!b.tgt || b.td > 3) ? goIn(b) : FAIL;
+  }
+  // the arena's own dangers (arena.js): out from under a storm, off the vents, away from the fire, under a tree from
+  // the crows. Only someone right on top of me matters more.
+  function danger(b) {
+    const { c, ai, t, tgt, td } = b;
+    let hz = HK.Arena.threat(c, t, b.zone);
     if (hz && !heeds(c, ai, hz.e, t)) hz = null;
     ai.hzIn = !!hz;
     if (hz && (!tgt || td > 3.2)) {
-      if (!hz.hold) { ai.gx = hz.gx; ai.gz = hz.gz; ai.gNear = hz.near; ai.hasGoal = true; ai.state = 'zone'; ai.item = null; return; }
-      if (!tgt || td > 12) { ai.state = 'zone'; ai.hasGoal = false; ai.item = null; return; }
+      if (!hz.hold) { ai.gx = hz.gx; ai.gz = hz.gz; ai.gNear = hz.near; ai.hasGoal = true; ai.state = 'zone'; ai.item = null; return RUN; }
+      if (!tgt || td > 12) { ai.state = 'zone'; ai.hasGoal = false; ai.item = null; return RUN; }
     }
-    // crouched in a thick bush (or on the way to one): keep still and let them pass. Out again when the wall or the arena
-    // says so, when found, when hungry, or once nobody has been in sight for a while; and anyone who walks right up to
-    // the bush without knowing I'm in it gets a blade first.
-    // (Or, at night, to sleep in one.)
-    if (ai.state === 'hide') {
-      const b = ai.bush, there = b && Math.hypot(b.x - c.pos.x, b.z - c.pos.z) < b.s * 0.6, nap = ai.hideWhy === 'sleep', lurk = ai.hideWhy === 'lurk';
-      if (tgt) ai.seenAt = t;
-      const unaware = tgt && tgt.isChar && tgt.ai ? tgt.ai.target !== c : tgt && tgt.isChar;
-      if (!b || mustMove || c.hunger < 18 || t - ai.hideAt > 45 || (!nap && !lurk && !tgt && t - ai.seenAt > 9) || (!there && t - ai.hideAt > (nap || lurk ? 20 : 9)) || !!HK.Arena.unsafe(b.x, b.z, t, 3)) { ai.state = 'roam'; ai.hasGoal = false; ai.bush = null; }
-      else if (tgt && td < 3.2 && (!unaware || myR >= 2)) { ai.state = 'fight'; ai.bush = null; return; }
-      else {
-        if (there && c.act.type === 'idle' && (!tgt || td > 9)) {
-          if (tend(c)) return;
-          if (nap && !tgt) { c.sleep(); ai.napT = 14 + Math.random() * 14; ai.state = 'roam'; ai.hasGoal = false; ai.bush = null; }
-        }
-        return;
-      }
+    return FAIL;
+  }
+  // crouched in a thick bush (or on the way to one): keep still and let them pass. Out again when the wall or the arena
+  // says so, when found, when hungry, or once nobody has been in sight for a while; and anyone who walks right up to
+  // the bush without knowing I'm in it gets a blade first.
+  // (Or, at night, to sleep in one.)
+  function hidden(b) {
+    const { c, ai, t, tgt, td } = b;
+    if (ai.state !== 'hide') return FAIL;
+    const bush = ai.bush, there = bush && Math.hypot(bush.x - c.pos.x, bush.z - c.pos.z) < bush.s * 0.6, nap = ai.hideWhy === 'sleep', lurk = ai.hideWhy === 'lurk';
+    if (tgt) ai.seenAt = t;
+    const unaware = tgt && tgt.isChar && tgt.ai ? tgt.ai.target !== c : tgt && tgt.isChar;
+    if (!bush || b.mustMove || c.hunger < 18 || t - ai.hideAt > 45 || (!nap && !lurk && !tgt && t - ai.seenAt > 9) || (!there && t - ai.hideAt > (nap || lurk ? 20 : 9)) || !!HK.Arena.unsafe(bush.x, bush.z, t, 3)) { ai.state = 'roam'; ai.hasGoal = false; ai.bush = null; return FAIL; }
+    if (tgt && td < 3.2 && (!unaware || b.myR >= 2)) { ai.state = 'fight'; ai.bush = null; return RUN; }
+    if (there && c.act.type === 'idle' && (!tgt || td > 9)) {
+      if (tend(c)) return RUN;
+      if (nap && !tgt) { c.sleep(); ai.napT = 14 + Math.random() * 14; ai.state = 'roam'; ai.hasGoal = false; ai.bush = null; return DONE; }
     }
-    if (ai.state === 'search') {
-      if (tgt || t > ai.searchT || mustMove) { ai.state = 'roam'; ai.hasGoal = false; }       // found them (what follows takes over), or gave it up
-      else return;
+    return RUN;
+  }
+  function searching(b) {
+    const ai = b.ai;
+    if (ai.state !== 'search') return FAIL;
+    if (b.saw || b.t > ai.searchT || b.mustMove) {       // found them (what follows takes over), or gave it up
+      if (!b.saw) ai.lostUntil = b.t + MIND.FORGET;
+      ai.state = 'roam'; ai.hasGoal = false; return FAIL;
     }
+    return RUN;
+  }
+  // who I am better off not following: nobody to mind, from here on down
+  function letGo(b) {
+    const { c, ai, tgt, zone } = b, M = HK.Match;
     // (one who keeps to the water doesn't follow anyone away from it, unless there is nowhere else to be)
-    if (tgt && tgt.isChar && kind(c) === 'wader' && zone.r > 60 && td > 4 && M.aliveCount() > 3) { const s = shore(c.pos.x, c.pos.z); if (s && s.d > LEASH && s.d < LEASH + 45) { ai.target = tgt = null; td = 1e9; if (ai.state === 'fight') { ai.state = 'roam'; ai.hasGoal = false; } } }
+    if (tgt && tgt.isChar && kind(c) === 'wader' && zone.r > 60 && b.td > 4 && M.aliveCount() > 3) { const s = shore(c.pos.x, c.pos.z); if (s && s.d > LEASH && s.d < LEASH + 45) { ai.target = b.tgt = null; b.td = 1e9; if (ai.state === 'fight') { ai.state = 'roam'; ai.hasGoal = false; } return; } }
     // don't follow anyone out into the fog
-    if (tgt && Math.hypot(tgt.pos.x - zone.x, tgt.pos.z - zone.z) > zone.r - 2 && td > 3) { ai.target = tgt = null; td = 1e9; }
-    // a pack (or a boar) on my heels and a tree close by: up it, out of their reach
-    const treeOk = !mustMove && !(t < ai.treeCd);
-    if (treeOk && !c.climb && c.grounded && !c.onPlat && c.stamina > 22 && t > 5) {
-      let n = 0, boar = false;
-      for (const a of M.animals) {
-        if (!a.alive || !a.ai || a.ai.target !== c || a.kind === 'deer' || dist2(c, a) > 20) continue;
-        const st = a.ai.state;
-        if (st !== 'chase' && st !== 'bite' && st !== 'alert' && st !== 'charge') continue;
-        n++; if (a.kind === 'boar') boar = true;
-      }
-      if (n >= 2 || (n === 1 && (myR < 3 || c.hp < 55 || (boar && myR < 4)))) {
-        const tr = W.nearestTree(c.pos.x, c.pos.z, n >= 2 ? 14 : 9);
-        if (tr && tr.perchY - tr.y > 2 && !treeHot(c, tr, t) && Math.hypot(tr.x - zone.x, tr.z - zone.z) < zone.r - 6) {
-          ai.state = 'tree'; ai.tree = tr; ai.treeAt = t; ai.treeWhy = 'pack'; ai.item = null; ai.hasGoal = false; return;
-        }
-      }
+    if (tgt && Math.hypot(tgt.pos.x - zone.x, tgt.pos.z - zone.z) > zone.r - 2 && b.td > 3) { ai.target = b.tgt = null; b.td = 1e9; }
+  }
+  // a pack (or a boar) on my heels and a tree close by: up it, out of their reach
+  function chased(b) {
+    const { c, t, zone, myR } = b;
+    if (!(b.treeOk && !c.climb && c.grounded && !c.onPlat && c.stamina > 22 && t > 5)) return FAIL;
+    let n = 0, boar = false;
+    for (const a of HK.Match.animals) {
+      if (!a.alive || !a.ai || a.ai.target !== c || a.kind === 'deer' || dist2(c, a) > 20) continue;
+      const st = a.ai.state;
+      if (st !== 'chase' && st !== 'bite' && st !== 'alert' && st !== 'charge') continue;
+      n++; if (a.kind === 'boar') boar = true;
     }
-    // a boar that has noticed me: get out of its way unless well armed (it loses interest once you are gone)
-    for (const a of M.animals) {
+    if (n >= 2 || (n === 1 && (myR < 3 || c.hp < 55 || (boar && myR < 4)))) {
+      const tr = W.nearestTree(c.pos.x, c.pos.z, n >= 2 ? 14 : 9);
+      if (tr && tr.perchY - tr.y > 2 && !treeHot(c, tr, t) && Math.hypot(tr.x - zone.x, tr.z - zone.z) < zone.r - 6) return toTree(b, tr, 'pack', t);
+    }
+    return FAIL;
+  }
+  // a boar that has noticed me: get out of its way unless well armed (it loses interest once you are gone)
+  function boar(b) {
+    const { c, ai } = b;
+    for (const a of HK.Match.animals) {
       if (!a.alive || a.kind !== 'boar' || a.ai.target !== c || a.ai.state === 'roam') continue;
-      if (dist2(c, a) < 16 && (myR < 4 || c.hp < 60)) { ai.target = a; ai.state = 'flee'; ai.fleeT = 5; return; }
+      if (dist2(c, a) < 16 && (b.myR < 4 || c.hp < 60)) { ai.target = a; ai.state = 'flee'; ai.fleeT = 5; return RUN; }
     }
-    // empty-handed: a weapon lying nearby matters more than a fistfight (unless someone is right on top of me)
-    if (myR < 2 && (!tgt || td > 3.2)) {
-      const far = t < 30 ? (ai.rush ? 50 : 16) : 34;
-      let bw = null, bsc = 0;
-      for (const it of Items.list.values()) {
-        const d = HK.ITEMS[it.type];
-        if (d.kind !== 'weapon' || it.state === 1 || (it.type === 'bow' && c.arrowsN <= 0 && myR > 0)) continue;
-        const dd = Math.hypot(it.pos.x - c.pos.x, it.pos.z - c.pos.z);
-        if (dd > far || HK.Arena.unsafe(it.pos.x, it.pos.z, t, 3)) continue;
-        const sc = (d.rank + 1) / (1 + dd / 8);
-        if (sc > bsc) { bsc = sc; bw = it; }
+    return FAIL;
+  }
+  // empty-handed: a weapon lying nearby matters more than a fistfight (unless someone is right on top of me)
+  const unarmed = b => b.myR < 2 && (!b.tgt || b.td > 3.2);
+  function armUp(b) {
+    const { c, ai, t, myR } = b;
+    const far = t < 30 ? (ai.rush ? 50 : 16) : 34;
+    let bw = null, bsc = 0;
+    for (const it of Items.list.values()) {
+      const d = HK.ITEMS[it.type];
+      if (d.kind !== 'weapon' || it.state === 1 || (it.type === 'bow' && c.arrowsN <= 0 && myR > 0)) continue;
+      const dd = Math.hypot(it.pos.x - c.pos.x, it.pos.z - c.pos.z);
+      if (dd > far || HK.Arena.unsafe(it.pos.x, it.pos.z, t, 3)) continue;
+      const sc = (d.rank + 1) / (1 + dd / 8);
+      if (sc > bsc) { bsc = sc; bw = it; }
+    }
+    if (!bw) return FAIL;
+    ai.item = bw; ai.state = 'loot'; return RUN;
+  }
+  // outward, away from the ring, at least this far from the middle
+  function outward(b, least) {
+    const { c, ai } = b;
+    ai.fled = true;
+    const a = Math.atan2(c.pos.z, c.pos.x) + (Math.random() - 0.5) * 1.2, d = least + Math.random() * 90;
+    ai.gx = Math.cos(a) * d; ai.gz = Math.sin(a) * d; ai.hasGoal = true; ai.state = 'scatter'; ai.item = null; ai.fleeT = 0;
+    return RUN;
+  }
+  // nothing in reach at the start: get away from the ring before the armed ones turn round
+  function bolt(b) {
+    const { ai, t } = b;
+    if (t < 30 && !ai.fled) return outward(b, 120);
+    return ai.state === 'scatter' && t < 45 && (!b.tgt || b.td > 6) ? RUN : FAIL;
+  }
+  // armed, and not one of those who fight over the middle: away from it for now, to see what else the forest has
+  function scatter(b) {
+    const { ai, t, tgt, td } = b;
+    if (b.myR < 2 || (tgt && td <= 5)) return FAIL;
+    if (t < 25 && !ai.rush && !ai.fled) return outward(b, 90);
+    return ai.state === 'scatter' && ai.hasGoal && t < 40 ? RUN : FAIL;
+  }
+  // someone up a tree, out of reach of a blade: a bow still reaches them; otherwise go up after them if I'm the
+  // better armed and fit for it, or leave them be (they come down sooner or later)
+  function treed(b) {
+    const { c, ai, t, tgt } = b;
+    if (!(tgt && tgt.isChar && b.td < 25 && !c.climb && !perchOf(c))) return FAIL;
+    const tt = perchOf(tgt);
+    if (!tt) return FAIL;
+    const bow = c.arrowsN > 0 ? c.belt.findIndex(s => s && s.type === 'bow') : -1;
+    if (bow >= 0) { if (c.sel !== bow && c.act.type === 'idle') c.select(bow); ai.state = 'fight'; return RUN; }
+    if (b.treeOk && c.hp > 40 && c.stamina > 30 && b.myR >= Math.max(2, rankOf(tgt.item)) && tt.perchY - tt.y > 2 && !treeHot(c, tt, t)) { ai.quarry = tgt; return toTree(b, tt, 'after', t); }
+    ai.target = b.tgt = null; b.td = 1e9;
+    if (ai.state === 'fight') ai.state = 'roam';
+    return FAIL;
+  }
+  // a bandage I put on in sight of a foe, still going (one from a quiet moment isn't mine to drop)
+  const patching = c => c.act.type === 'use' && c.act.seq === c.ai.patchSeq;
+  function dropPatch(c, t) { if (patching(c)) { C.idle(c); c.ai.patchCd = t + MIND.PATCH[1]; c.ai.dropAt = t; } c.ai.patchSeq = -1; }
+  function endWatch(ai, t) { if (ai.watchOn) { ai.watchOn = false; ai.watchCd = t + MIND.WATCH_CD; } }
+  // who someone is fighting, as far as anyone can see (not me)
+  function against(c, o) {
+    const p = o.ai && o.ai.state === 'fight' ? o.ai.target : null;
+    if (p && p.isChar && p !== c && p.alive) return p;
+    for (const q of HK.Match.chars) if (q !== c && q !== o && q.alive && ((q.ai && q.ai.state === 'fight' && q.ai.target === o) || (q.id === o.lastHitBy && HK.now() - o.lastHitT < MIND.HIT))) return q;
+    return null;
+  }
+  const weak = o => !o || !o.alive || o.hp < MIND.WATCH_HP;
+  // may I hang back and watch these two? Not while someone is after me or one of them has just hit me, nor if another bot is watching them already
+  // (or whoever wins would have all of us on them at once)
+  function mayWatch(b, other) {
+    const { c, ai, t, tgt } = b;
+    if (t < ai.watchCd || b.mustMove || weak(tgt) || weak(other)) return false;
+    if ((c.lastHitBy === tgt.id || c.lastHitBy === other.id) && HK.now() - c.lastHitT < MIND.HIT_ME) return false;
+    for (const p of HK.Match.chars) {
+      if (p === c || !p.alive || !p.ai) continue;
+      if (p.ai.state === 'fight' && p.ai.target === c) return false;
+      if (p.ai.state === 'watch' && (p.ai.target === tgt || p.ai.watchOther === tgt)) return false;
+    }
+    return true;
+  }
+  // What to do about whoever I mind (b.tgt, never null here): 'hide' (and b.bush: which bush), 'flee', 'fight', 'patch',
+  // 'watch' (and b.other: who the other one is), or 'leave' to carry on with something else. The rules here say what is
+  // allowed and what today's plain rule would be; choose.js weighs it up. It only judges; engage() acts on it.
+  const plan = HK.Choose.newAct(), scores = HK.Choose.newOut();
+  function judge(b) {
+    const { c, ai, t, night, tgt, td, myR, zone } = b;
+    const tr = tgt.isChar ? rankOf(tgt.item) : 3;
+    const two = tgt.isChar && HK.Match.aliveCount() < 3;            // (the last two don't run from each other for being hurt)
+    const scared = (myR < 2 && tgt.isAnimal) || (myR === 0 && tr >= 2) || (c.hp < 34 && tgt.hp > c.hp + 12 && !two) || (tgt.isChar && tr - myR >= 3 && tgt.hp >= c.hp) || (c.hp < 48 && tgt.isChar && tgt.hp > 70 && !hasType(c, 'bandage') && td > 5 && !two);
+    // how far away a fight is worth starting: everything in the scramble at the start and once the wall is tight,
+    // otherwise only what is close (and bare hands only fight back)
+    const late = zone.r < 130;
+    // (in the scramble at the start, the empty-handed running off are let go: there is gear to grab)
+    // (and for the first 40 seconds most only fight whoever is in their way, so the match isn't half over by then)
+    // (and after a minute without a fight, someone further off will do, or the middle of the match goes quiet)
+    const hunts = kind(c) === 'hunter' && tgt.isChar && !two ? (night ? 0.35 : fit(c) ? (AI.gentle(c) > 0 ? 1.7 : 2.4) : 1) : shy(c) && tgt.isChar && !two && !late && c.lastHitBy !== tgt.id ? (kind(c) === 'lurker' ? 0.8 : 0.6) : 1;
+    const quiet = hunts >= 1 && t > 60 && t - (ai.foughtAt || 0) > (two ? 45 : c.hp >= 55 ? 60 : 110);
+    const reach = (tgt.isAnimal ? 8 : myR >= 2 ? (late || quiet ? 28 : t < 40 ? lv().brawl[tr >= 2 && ai.rush ? 1 : 0] : c.hp >= 55 ? 17 : 9) : t < 40 ? Math.min(4.5, lv().brawl[0]) : 4.5) * (tgt.isChar && !tgt.ai ? 1 - 0.35 * AI.gentle(c) : 1) * (t > 40 ? hunts : 1);
+    const myBow = c.item === 'bow' && c.arrowsN > 0, foeBow = tgt.isChar && tgt.item === 'bow';
+    // a bandage already begun: a blow ends it, and so does it dragging on
+    if (ai.state === 'patch' && (c.lastHitT !== ai.patchHit || t - ai.patchAt > MIND.PATCH[0])) { dropPatch(c, t); ai.patchCd = t + MIND.PATCH[1]; }
+    // a thick bush close by and not toward them, when it is one to hide in
+    const f = plan, hideReady = !(t < ai.hideCd);
+    f.bush = -1;
+    if (hideReady && td > 9 && tgt.isChar && (c.hp < 62 || foeBow)) {
+      const h = W.bushNear(c.pos.x, c.pos.z, ai.skill > 0.5 ? 18 : 13, W.HIDE_S);
+      if (h && Math.hypot(h.x - tgt.pos.x, h.z - tgt.pos.z) > Math.max(10, td) && Math.hypot(h.x - zone.nx, h.z - zone.nz) < zone.nr - 8 && !HK.Arena.unsafe(h.x, h.z, t, 3)) { b.bush = h; f.bush = Math.hypot(h.x - c.pos.x, h.z - c.pos.z); }
+    }
+    // two others at it: may I watch, and for how much longer?
+    b.other = null; f.watchReady = false;
+    if (b.busy) {
+      const on = ai.state === 'watch';
+      // (my eye may move from one of them to the other: then it is the first who is the other one now)
+      if (on && ai.watchOther === tgt) { ai.watchOther = against(c, tgt); ai.watchBush = null; }
+      b.other = on ? ai.watchOther : against(c, tgt);
+      if (on && (t > ai.watchT || c.lastHitT !== ai.watchHit || !mayWatch(b, b.other))) endWatch(ai, t);
+      f.watchReady = mayWatch(b, b.other);
+    }
+    // (every one of them, every time: the next bot uses the same object)
+    f.d = td; f.hp01 = c.hp / 100; f.foeHp01 = tgt.hp / 100; f.rank = myR; f.foeRank = tr;
+    f.stamina01 = c.stamina / 100; f.foeStamina01 = tgt.isChar && tgt.stamina < 12 ? 0.1 : 0.8;      // (anyone can see when they are winded, not how near it they are)
+    f.bandage = c.hp < 60 && !(t < ai.patchCd) && hasType(c, 'bandage'); f.patchTime = patching(c) ? Math.max(0, c.act.dur - c.act.t) : 2.2;
+    f.closing = tgt.vel ? ((c.pos.x - tgt.pos.x) * tgt.vel.x + (c.pos.z - tgt.pos.z) * tgt.vel.z) / Math.max(0.1, td) : 0;
+    f.foeBow = foeBow; f.myBow = myBow; f.hideReady = hideReady; f.foeBusy = b.busy; f.gang = b.gang; f.animal = !tgt.isChar; f.lastTwo = two;
+    f.night = night; f.late = late; f.engage = reach > 0 || !myBow ? reach : 0.01; f.scaredOld = scared; f.skill = ai.skill;      // (0.01: nobody to walk up to yet, but a bow may shoot)
+    f.last = ai.state === 'fight' || ai.state === 'flee' || ai.state === 'patch' || ai.state === 'watch' ? ai.state : 'leave';
+    ai.reach = f.engage;
+    return ai.pick = HK.Choose.act(f, scores);
+  }
+  function engage(b) {
+    const { c, ai, t, tgt } = b;
+    // (they went out of sight with my bandage half on: all the better, on with it)
+    if (!tgt) return ai.state === 'patch' && patching(c) ? RUN : FAIL;
+    const what = judge(b), was = ai.state;
+    if (was === 'patch' && what !== 'patch') {
+      if (patching(c) && c.act.dur - c.act.t <= MIND.PATCH[2] && b.td > 2.6) return RUN;      // as good as done
+      dropPatch(c, t);
+    }
+    if (what !== 'watch') endWatch(ai, t);
+    // (dropped the bandage because they are coming, though they aren't near enough to fight yet: no turning my back on
+    // them, to walk off or to make for a bush in full view)
+    if (was === 'patch' && (what === 'leave' || what === 'hide') && t - ai.dropAt < MIND.PATCH_FACE[0] && plan.closing > MIND.PATCH_FACE[1] && b.td < MIND.PATCH_FACE[2]) return RUN;
+    if (what === 'hide') { ai.hideCd = t + 40; return toBush(b, b.bush, 'flee'); }
+    if (what === 'flee') { ai.state = 'flee'; ai.fleeT = 6; return RUN; }
+    if (what === 'fight') {
+      if (was === 'watch') { ai.throwCd = Math.max(ai.throwCd || 0, MIND.WATCH_BEAT); ai.shootCd = Math.max(ai.shootCd, MIND.WATCH_BEAT); }      // (they get to hear me coming first)
+      ai.state = 'fight'; return RUN;
+    }
+    if (what === 'patch') {
+      if (was !== 'patch') { ai.state = 'patch'; ai.patchAt = t; ai.patchHit = c.lastHitT; ai.item = null; ai.hasGoal = false; }
+      if (c.act.type === 'idle' && c.consume('heal')) { ai.patchSeq = c.act.seq; ai.patchAt = t; }
+      return RUN;
+    }
+    if (what === 'watch') {
+      if (!ai.watchOn) {
+        ai.watchOn = true; ai.state = 'watch'; ai.watchT = t + MIND.WATCH[0] + Math.random() * MIND.WATCH[1]; ai.watchHit = c.lastHitT; ai.watchOther = b.other; ai.item = null; ai.hasGoal = false;
+        const h = W.bushNear(c.pos.x, c.pos.z, MIND.WATCH_BUSH[0], W.HIDE_S), d = h ? Math.hypot(h.x - tgt.pos.x, h.z - tgt.pos.z) : 0;
+        ai.watchBush = h && d > MIND.WATCH_BUSH[1] && d < MIND.WATCH_BUSH[2] && !HK.Arena.unsafe(h.x, h.z, t, 3) ? h : null;
       }
-      if (bw) { ai.item = bw; ai.state = 'loot'; return; }
-      // nothing in reach at the start: get away from the ring before the armed ones turn round
-      if (t < 30 && !ai.fled) {
-        ai.fled = true;
-        const a = Math.atan2(c.pos.z, c.pos.x) + (Math.random() - 0.5) * 1.2, d = 120 + Math.random() * 90;
-        ai.gx = Math.cos(a) * d; ai.gz = Math.sin(a) * d; ai.hasGoal = true; ai.state = 'scatter'; ai.item = null; ai.fleeT = 0;
-        return;
-      }
-      if (ai.state === 'scatter' && t < 45 && (!tgt || td > 6)) return;
+      return RUN;
     }
-    // armed, and not one of those who fight over the middle: away from it for now, to see what else the forest has
-    if (t < 25 && myR >= 2 && !ai.rush && !ai.fled && (!tgt || td > 5)) {
-      ai.fled = true;
-      const a = Math.atan2(c.pos.z, c.pos.x) + (Math.random() - 0.5) * 1.2, d = 90 + Math.random() * 90;
-      ai.gx = Math.cos(a) * d; ai.gz = Math.sin(a) * d; ai.hasGoal = true; ai.state = 'scatter'; ai.item = null; ai.fleeT = 0;
-      return;
+    return FAIL;
+  }
+  // (dropped for something else, more pressing or less: the bandage, if one is on its way, and the watching)
+  function letItBe(b) { dropPatch(b.c, b.t); endWatch(b.ai, b.t); }
+  // still getting away from whoever it was, in sight or not
+  const running = b => b.ai.state === 'flee' && b.ai.fleeT > 0 ? RUN : FAIL;
+  // quiet moment: patch up, eat, sleep
+  const quietly = b => b.c.act.type === 'idle' && (!b.tgt || b.td > 30);
+  const patchUp = b => tend(b.c) ? DONE : FAIL;
+  function sleep(b) {
+    const { c, ai, t, zone } = b;
+    if (!(b.night && c.rest < 38 && !b.tgt && c.grounded && t > 30 && !b.mustMove && (zone.nextIn > 70 || b.dz1 < zone.nr - 12))) return FAIL;
+    // safer up a tree, out of the wolves' reach, if there is one near
+    const tr = b.treeOk && !c.onPlat && c.stamina > 30 && HK.Match.aliveCount() > 3 && W.nearestTree(c.pos.x, c.pos.z, 22);
+    if (tr && tr.perchY - tr.y > 2 && !HK.Arena.unsafe(tr.x, tr.z, t, 4)) return toTree(b, tr, 'sleep', t);
+    // or inside a thick bush, out of sight of anyone passing
+    const h = W.bushNear(c.pos.x, c.pos.z, 18, W.HIDE_S);
+    if (h && Math.hypot(h.x - c.pos.x, h.z - c.pos.z) > h.s * 0.6 && !HK.Arena.unsafe(h.x, h.z, t, 4)) return toBush(b, h, 'sleep');
+    c.sleep(); ai.napT = 14 + Math.random() * 14; return DONE;
+  }
+  // a look up into the trees now and then: whoever has gone up one near here is found, if I'm fit to go up after them
+  // (most often of all, the Easy ones used to walk by underneath all match)
+  function lookUp(b) {
+    const { c, ai, t } = b;
+    if (!(t > (ai.lookUpAt || (ai.lookUpAt = t + 10 + Math.random() * 25)))) return FAIL;
+    ai.lookUpAt = t + 18 + Math.random() * 22;
+    if (b.treeOk && !c.climb && c.grounded && !c.onPlat && c.hp > 45 && c.stamina > 35 && b.myR >= 1 && t > 75) for (const o of HK.Match.chars) {
+      const tt = o !== c && o.alive && o.present && dist2(c, o) < 28 ? perchOf(o) : null;
+      if (!tt || tt.perchY - tt.y <= 2 || treeHot(c, tt, t) || letBe(c, o, 3, t) || !W.clear(c.eye, o.eye, 0)) continue;
+      ai.quarry = o; return toTree(b, tt, 'after', t + 8);
     }
-    if (myR >= 2 && ai.state === 'scatter' && ai.hasGoal && t < 40 && (!tgt || td > 5)) return;
-    // someone up a tree, out of reach of a blade: a bow still reaches them; otherwise go up after them if I'm the
-    // better armed and fit for it, or leave them be (they come down sooner or later)
-    if (tgt && tgt.isChar && td < 25 && !c.climb && !perchOf(c)) {
-      const tt = perchOf(tgt);
-      if (tt) {
-        const bow = c.arrowsN > 0 ? c.belt.findIndex(s => s && s.type === 'bow') : -1;
-        if (bow >= 0) { if (c.sel !== bow && c.act.type === 'idle') c.select(bow); ai.state = 'fight'; return; }
-        if (treeOk && c.hp > 40 && c.stamina > 30 && myR >= Math.max(2, rankOf(tgt.item)) && tt.perchY - tt.y > 2 && !treeHot(c, tt, t)) {
-          ai.state = 'tree'; ai.tree = tt; ai.treeAt = t; ai.treeWhy = 'after'; ai.quarry = tgt; ai.item = null; ai.hasGoal = false; return;
-        }
-        ai.target = tgt = null; td = 1e9;
-        if (ai.state === 'fight') ai.state = 'roam';
-      }
-    }
-    if (tgt) {
-      const tr = tgt.isChar ? rankOf(tgt.item) : 3;
-      const two = tgt.isChar && M.aliveCount() < 3;            // (the last two don't run from each other for being hurt)
-      const scared = (myR < 2 && tgt.isAnimal) || (myR === 0 && tr >= 2) || (c.hp < 34 && tgt.hp > c.hp + 12 && !two) || (tgt.isChar && tr - myR >= 3 && tgt.hp >= c.hp) || (c.hp < 48 && tgt.isChar && tgt.hp > 70 && !hasType(c, 'bandage') && td > 5 && !two);
-      if (scared && td < 24 && td > 2.6) {
-        // hurt, with a thick bush close by and not toward them: into it and keep still, rather than run (only worth it
-        // with a few steps' start, and not every time)
-        if (td > 9 && c.hp < 62 && tgt.isChar && !(t < ai.hideCd)) {
-          const b = W.bushNear(c.pos.x, c.pos.z, 13, W.HIDE_S);
-          if (b && Math.hypot(b.x - tgt.pos.x, b.z - tgt.pos.z) > Math.max(10, td) && Math.hypot(b.x - zone.nx, b.z - zone.nz) < zone.nr - 8 && !HK.Arena.unsafe(b.x, b.z, t, 3)) {
-            ai.state = 'hide'; ai.hideWhy = 'flee'; ai.bush = b; ai.hideAt = ai.seenAt = t; ai.hideCd = t + 40; ai.item = null; ai.hasGoal = false; return;
-          }
-        }
-        ai.state = 'flee'; ai.fleeT = 6; return;
-      }
-      // how far away a fight is worth starting: everything in the scramble at the start and once the wall is tight,
-      // otherwise only what is close (and bare hands only fight back)
-      const late = zone.r < 130;
-      // (in the scramble at the start, the empty-handed running off are let go: there is gear to grab)
-      // (and for the first 40 seconds most only fight whoever is in their way, so the match isn't half over by then)
-      // (and after a minute without a fight, someone further off will do, or the middle of the match goes quiet)
-      const hunts = kind(c) === 'hunter' && tgt.isChar && !two ? (night ? 0.35 : fit(c) ? (AI.gentle(c) > 0 ? 1.7 : 2.4) : 1) : shy(c) && tgt.isChar && !two && !late && c.lastHitBy !== tgt.id ? (kind(c) === 'lurker' ? 0.8 : 0.6) : 1;
-      const quiet = hunts >= 1 && t > 60 && t - (ai.foughtAt || 0) > (two ? 45 : c.hp >= 55 ? 60 : 110);
-      const engage = (tgt.isAnimal ? 8 : myR >= 2 ? (late || quiet ? 28 : t < 40 ? lv().brawl[tr >= 2 && ai.rush ? 1 : 0] : c.hp >= 55 ? 17 : 9) : t < 40 ? Math.min(4.5, lv().brawl[0]) : 4.5) * (tgt.isChar && !tgt.ai ? 1 - 0.35 * AI.gentle(c) : 1) * (t > 40 ? hunts : 1);
-      if (td < (scared ? Math.min(9, engage) : engage) || (c.item === 'bow' && c.arrowsN > 0 && td < 55 && (late || c.hp >= 55))) { ai.state = 'fight'; return; }
-    }
-    if (ai.state === 'flee' && ai.fleeT > 0) return;
-    // quiet moment: patch up, eat, sleep
-    if (c.act.type === 'idle' && (!tgt || td > 30)) {
-      if (tend(c)) return;
-      if (night && c.rest < 38 && !tgt && c.grounded && t > 30 && !mustMove && (zone.nextIn > 70 || dz1 < zone.nr - 12)) {
-        // safer up a tree, out of the wolves' reach, if there is one near
-        const tr = treeOk && !c.onPlat && c.stamina > 30 && M.aliveCount() > 3 && W.nearestTree(c.pos.x, c.pos.z, 22);
-        if (tr && tr.perchY - tr.y > 2 && !HK.Arena.unsafe(tr.x, tr.z, t, 4)) { ai.state = 'tree'; ai.tree = tr; ai.treeAt = t; ai.treeWhy = 'sleep'; ai.item = null; ai.hasGoal = false; return; }
-        // or inside a thick bush, out of sight of anyone passing
-        const b = W.bushNear(c.pos.x, c.pos.z, 18, W.HIDE_S);
-        if (b && Math.hypot(b.x - c.pos.x, b.z - c.pos.z) > b.s * 0.6 && !HK.Arena.unsafe(b.x, b.z, t, 4)) { ai.state = 'hide'; ai.hideWhy = 'sleep'; ai.bush = b; ai.hideAt = ai.seenAt = t; ai.item = null; ai.hasGoal = false; return; }
-        c.sleep(); ai.napT = 14 + Math.random() * 14; return;
-      }
-    }
-    // a look up into the trees now and then: whoever has gone up one near here is found, if I'm fit to go up after them
-    // (most often of all, the Easy ones used to walk by underneath all match)
-    if (t > (ai.lookUpAt || (ai.lookUpAt = t + 10 + Math.random() * 25))) {
-      ai.lookUpAt = t + 18 + Math.random() * 22;
-      if (treeOk && !c.climb && c.grounded && !c.onPlat && c.hp > 45 && c.stamina > 35 && myR >= 1 && t > 75) for (const o of M.chars) {
-        const tt = o !== c && o.alive && o.present && dist2(c, o) < 28 ? perchOf(o) : null;
-        if (!tt || tt.perchY - tt.y <= 2 || treeHot(c, tt, t) || letBe(c, o, 3, t) || !W.clear(c.eye, o.eye, 0)) continue;
-        ai.state = 'tree'; ai.tree = tt; ai.treeAt = t + 8; ai.treeWhy = 'after'; ai.quarry = o; ai.item = null; ai.hasGoal = false; return;
-      }
-    }
-    // heading inside the fog wall: keep going until well inside, not just over the line
-    if (mustMove) ai.toWall = true; else if (dz1 < zone.nr * 0.72 || zone.nr > 290) ai.toWall = false;
-    if (ai.toWall) { goIn(); return; }
-    // a supply crate on its way down not far off (arena.js): be there when it opens, unless too hurt (or too timid) to
-    // fight for it. Waiting a few steps off until it lands; once it is down, what it threw out is ordinary loot.
+    return FAIL;
+  }
+  // heading inside the fog wall: keep going until well inside, not just over the line
+  function wall(b) {
+    const { ai, zone } = b;
+    if (b.mustMove) ai.toWall = true; else if (b.dz1 < zone.nr * 0.72 || zone.nr > 290) ai.toWall = false;
+    return ai.toWall ? goIn(b) : FAIL;
+  }
+  // a supply crate on its way down not far off (arena.js): be there when it opens, unless too hurt (or too timid) to
+  // fight for it. Waiting a few steps off until it lands; once it is down, what it threw out is ordinary loot.
+  function crate(b) {
+    const { c, ai, t, zone } = b;
     const keeps = kind(c) === 'keeper', gift = HK.Arena.gift(c.pos.x, c.pos.z, t, keeps ? 90 : 30);
-    if (gift && c.hp > (keeps ? 34 : 50) && !c.poison && c.hunger > 25 && (keeps || ai.greed > 0.25) && Math.hypot(gift.x - zone.nx, gift.z - zone.nz) < zone.nr - 6) {
-      const d = Math.hypot(gift.x - c.pos.x, gift.z - c.pos.z), down = t >= gift.ts + 0.6;
-      if (d < (keeps ? 1e3 : 70 + 70 * ai.greed) && d > (down ? 13 : 8.2)) {
-        const a = Math.atan2(c.pos.z - gift.z, c.pos.x - gift.x);
-        ai.gx = gift.x + Math.cos(a) * (down ? 3 : 5.2); ai.gz = gift.z + Math.sin(a) * (down ? 3 : 5.2);
-        ai.hasGoal = true; ai.state = 'drop'; ai.wait = false; ai.item = null; return;
-      }
-      // (waiting for it: slowly round where it will land, rather than stood there; and one who keeps it stays on after
-      // taking what it wants)
-      let more = false;
-      if (down && keeps && d <= 13) for (const it of Items.list.values()) if (Math.hypot(it.pos.x - gift.x, it.pos.z - gift.z) < 9 && wantItem(c, it, false) > 3) more = true;
-      if ((!down && d <= 8.2) || (down && keeps && d <= 13 && !more)) {
-        if (!ai.hasGoal || !ai.wait) { const a = Math.atan2(c.pos.z - gift.z, c.pos.x - gift.x) + ai.strafe * 0.8; ai.gx = gift.x + Math.cos(a) * 5.4; ai.gz = gift.z + Math.sin(a) * 5.4; ai.hasGoal = true; }
-        ai.state = 'drop'; ai.wait = true; ai.item = null; return;
-      }
+    if (!(gift && c.hp > (keeps ? 34 : 50) && !c.poison && c.hunger > 25 && (keeps || ai.greed > 0.25) && Math.hypot(gift.x - zone.nx, gift.z - zone.nz) < zone.nr - 6)) return FAIL;
+    const d = Math.hypot(gift.x - c.pos.x, gift.z - c.pos.z), down = t >= gift.ts + 0.6;
+    if (d < (keeps ? 1e3 : 70 + 70 * ai.greed) && d > (down ? 13 : 8.2)) {
+      const a = Math.atan2(c.pos.z - gift.z, c.pos.x - gift.x);
+      ai.gx = gift.x + Math.cos(a) * (down ? 3 : 5.2); ai.gz = gift.z + Math.sin(a) * (down ? 3 : 5.2);
+      ai.hasGoal = true; ai.state = 'drop'; ai.wait = false; ai.item = null; return RUN;
     }
-    // something worth picking up? (never outside the wall, or where the wall is about to be)
+    // (waiting for it: slowly round where it will land, rather than stood there; and one who keeps it stays on after
+    // taking what it wants)
+    let more = false;
+    if (down && keeps && d <= 13) for (const it of Items.list.values()) if (Math.hypot(it.pos.x - gift.x, it.pos.z - gift.z) < 9 && wantItem(c, it, false) > 3) more = true;
+    if ((!down && d <= 8.2) || (down && keeps && d <= 13 && !more)) {
+      if (!ai.hasGoal || !ai.wait) { const a = Math.atan2(c.pos.z - gift.z, c.pos.x - gift.x) + ai.strafe * 0.8; ai.gx = gift.x + Math.cos(a) * 5.4; ai.gz = gift.z + Math.sin(a) * 5.4; ai.hasGoal = true; }
+      ai.state = 'drop'; ai.wait = true; ai.item = null; return RUN;
+    }
+    return FAIL;
+  }
+  // something worth picking up? (never outside the wall, or where the wall is about to be)
+  function loot(b) {
+    const { c, ai, t, zone } = b;
     const hungry = c.hunger < 48, range = t < 25 ? (ai.rush ? 46 : 15) : (hungry ? 90 : 30);
     let bi = null, bs = 0.45;
     for (const it of Items.list.values()) {
@@ -415,22 +668,30 @@
       if (s2 > bs) { bs = s2; bi = it; }
     }
     ai.item = bi;
-    if (bi) { ai.state = 'loot'; return; }
-    // one who lies in wait: into a thick bush near here, if there is one
-    if (kind(c) === 'lurker' && t > 45 && !(t < ai.lurkCd) && M.aliveCount() > 2 && c.hunger > 25 && zone.nextIn > 20) {
-      const b = W.bushNear(c.pos.x, c.pos.z, 26, W.HIDE_S); ai.lurkCd = t + 14;
-      if (b && Math.hypot(b.x - zone.nx, b.z - zone.nz) < zone.nr - 8 && !HK.Arena.unsafe(b.x, b.z, t, 4)) { ai.state = 'hide'; ai.hideWhy = 'lurk'; ai.bush = b; ai.hideAt = ai.seenAt = t; ai.lurkCd = t + 125; ai.item = null; ai.hasGoal = false; return; }
-    }
+    if (!bi) return FAIL;
+    ai.state = 'loot'; return RUN;
+  }
+  // one who lies in wait: into a thick bush near here, if there is one
+  function lurk(b) {
+    const { c, ai, t, zone } = b;
+    if (!(kind(c) === 'lurker' && t > 45 && HK.Match.aliveCount() > 2 && c.hunger > 25 && zone.nextIn > 20)) return FAIL;
+    const h = W.bushNear(c.pos.x, c.pos.z, 26, W.HIDE_S); ai.lurkCd = t + 14;
+    if (!(h && Math.hypot(h.x - zone.nx, h.z - zone.nz) < zone.nr - 8 && !HK.Arena.unsafe(h.x, h.z, t, 4))) return FAIL;
+    ai.lurkCd = t + 125; return toBush(b, h, 'lurk');
+  }
+  // nothing else to do: on to somewhere new
+  function roam(b) {
+    const { c, ai, t, night, zone } = b, M = HK.Match;
     if (ai.state !== 'roam' || !ai.hasGoal || Math.hypot(ai.gx - c.pos.x, ai.gz - c.pos.z) < 4) {
       ai.state = 'roam'; ai.hasGoal = false;
       // no fight for a while: go by the signs people leave (smoke, tracks, a call), which bring you to within a few
-      // tens of metres of one of the three nearest, not to them. It keeps the middle of the match from going quiet, and
+      // tens of metres of one of the three nearest, not to them (nor to one I have lost of late). It keeps the middle of the match from going quiet, and
       // the last two or three from walking past each other for minutes.
       let sign = null;
       const last = M.aliveCount() <= 3;
       const hu = kind(c) === 'hunter' && !last ? (night ? 1e9 : fit(c) ? 6 : 45) : 0, keen = hu === 6;      // (a hunter fit to hunt: after the nearest, and close on their heels)
       if (t > 60 && t - (ai.foughtAt || 0) > (last ? 45 : hu || (c.hp >= 55 ? 45 : 90)) && !((kind(c) === 'wader' || shy(c)) && !last)) {
-        const near = M.chars.filter(o => o !== c && o.alive && o.present && !o.concealed && (o.ai || !AI.gentle(c) || M.aliveCount() < 3 || o.aloneT > 60)).sort((p, q) => dist2(c, p) - dist2(c, q));
+        const near = M.chars.filter(o => o !== c && o.alive && o.present && !o.concealed && (o.ai || !AI.gentle(c) || M.aliveCount() < 3 || o.aloneT > 60) && !(o.id === ai.lostId && t < ai.lostUntil && M.aliveCount() > 2)).sort((p, q) => dist2(c, p) - dist2(c, q));
         sign = near[Math.floor(Math.random() * Math.min(keen ? 1 : 3, near.length))] || null;
       }
       for (let k = 0; k < 8; k++) {
@@ -456,7 +717,32 @@
         if (!HK.Arena.unsafe(gx, gz, t, 3)) { ai.gx = gx; ai.gz = gz; ai.hasGoal = true; }
       }
     }
+    return RUN;
   }
+
+  const tree = first(
+    note(stranded),
+    act('tree plan', treePlan),
+    act('fog', fog),
+    act('danger', danger),
+    act('hidden', hidden),
+    note(letGo),
+    act('chased', chased),
+    act('boar', boar),
+    act('searching', searching),      // (below the beasts: one after me won't wait while I look about)
+    all(when(unarmed), first(act('arm up', armUp), act('bolt', bolt))),
+    act('scatter', scatter),
+    act('treed', treed),
+    act('engage', engage, letItBe),
+    act('running', running),
+    all(when(quietly), first(act('patch up', patchUp), act('sleep', sleep))),
+    act('look up', lookUp),
+    act('wall', wall),
+    act('crate', crate),
+    act('loot', loot),
+    cooldown('lurkCd', act('lurk', lurk)),
+    act('roam', roam));
+  function think(c, t) { sense(bb, c, t); HK.Brain.run(tree, bb); }
   function travel(c, gx, gz, dt, run) {
     const ai = c.ai, inp = c.inp, dx = gx - c.pos.x, dz = gz - c.pos.z, d = Math.hypot(dx, dz);
     let yaw = Math.atan2(dx, dz);
@@ -607,6 +893,17 @@
       }
     }
   }
+  // facing them, a step back at a time, as long as the way behind is dry, open, level and inside the ring; true if so
+  function backAway(c, t) {
+    const ai = c.ai, zn = HK.Match.zone;
+    if ((ai.probe++) % 5 === 0) {
+      const fx = -Math.sin(c.yaw), fz = -Math.cos(c.yaw), x = c.pos.x + fx * 2.5, z = c.pos.z + fz * 2.5, up = W.h(x, z) - c.pos.y;
+      ai.backOk = !(W.ray(c.pos.x, c.pos.y + 0.9, c.pos.z, fx, 0, fz, 2.4, 0.35, 0.4) < 2.4 && W.rayKind !== 'ground') && W.waterDepth(x, z) < 0.5 && Math.abs(up) < 1.7 &&
+        !(zn && Math.hypot(x - zn.x, z - zn.z) > zn.r - 5) && !HK.Arena.unsafe(x, z, t, 3);
+    }
+    if (ai.backOk) c.inp.mz = -1;
+    return ai.backOk;
+  }
   AI.botStep = function (c, dt, t) {
     const ai = c.ai, inp = c.inp, M = HK.Match;
     ai.clock += dt;
@@ -695,17 +992,37 @@
     }
     else if (ai.state === 'flee') {
       ai.fleeT -= dt;
-      const o = ai.target;
-      if (!o || !o.alive || ai.fleeT <= 0 || dist2(c, o) > 45) { ai.state = 'roam'; ai.hasGoal = false; }
-      else if (dist2(c, o) < 2.4) ai.state = 'fight';
+      // (out of sight: on, away from where they were last)
+      const o = ai.target, fx = o ? o.pos.x : ai.knewX, fz = o ? o.pos.z : ai.knewZ, fd = Math.hypot(c.pos.x - fx, c.pos.z - fz);
+      if (!(o ? o.alive : ai.blind) || ai.fleeT <= 0 || fd > 45) {
+        // (got away: that is losing them too. If they are in plain view after all, sense() takes it back)
+        if (o ? o.alive && o.isChar : ai.blind) { if (o) ai.lostId = o.id; ai.lostUntil = HK.Match.time() + MIND.FORGET; }
+        ai.state = 'roam'; ai.hasGoal = false;
+      }
+      else if (o && fd < 2.4) ai.state = 'fight';
       else {
-        let ax = c.pos.x - o.pos.x, az = c.pos.z - o.pos.z;
+        let ax = c.pos.x - fx, az = c.pos.z - fz;
         const l = Math.hypot(ax, az) || 1, zn = M.zone;
         ax /= l; az /= l;
         // away from them, but bending back inside the wall rather than out into the fog
         if (zn && Math.hypot(c.pos.x + ax * 22 - zn.x, c.pos.z + az * 22 - zn.z) > zn.r - 12) { const cl = Math.hypot(zn.x - c.pos.x, zn.z - c.pos.z) || 1; ax += (zn.x - c.pos.x) / cl * 1.6; az += (zn.z - c.pos.z) / cl * 1.6; }
         travel(c, c.pos.x + ax * 20, c.pos.z + az * 20, dt, true);
       }
+    } else if (ai.state === 'patch') {
+      // winding a bandage on in sight of them: eyes on them, backing off if they are near or on their way
+      const o = ai.target, x = o ? o.pos.x : ai.knewX, z = o ? o.pos.z : ai.knewZ, dx = c.pos.x - x, dz = c.pos.z - z, d = Math.hypot(dx, dz);
+      inp.yaw = Math.atan2(-dx, -dz);
+      if (!((d < MIND.PATCH_BACK || (o && o.vel && dx * o.vel.x + dz * o.vel.z > d)) && backAway(c, t))) inp.crouch = true;
+    } else if (ai.state === 'watch') {
+      // two others at it: keep low and still, a dozen metres off or in a bush, and let them wear each other down
+      const o = ai.target;
+      if (!o) { ai.state = 'roam'; return; }
+      const d = dist2(c, o), b = ai.watchBush, bd = b ? Math.hypot(b.x - c.pos.x, b.z - c.pos.z) : 0;
+      if (b && (d < 7 || d > MIND.WATCH_BUSH[2] + 2)) ai.watchBush = null;      // (they have moved: no use any more)
+      if (ai.watchBush && bd > 0.35) { travel(c, b.x, b.z, dt, false); inp.crouch = bd < 2.6; return; }
+      if (!ai.watchBush && d > MIND.WATCH_AT[1]) { travel(c, o.pos.x, o.pos.z, dt, false); return; }
+      inp.yaw = Math.atan2(o.pos.x - c.pos.x, o.pos.z - c.pos.z);
+      if (ai.watchBush || d > MIND.WATCH_AT[0] || !backAway(c, t)) inp.crouch = true;
     } else if (ai.state === 'loot') {
       const it = ai.item;
       if (!it || !Items.get(it.id)) { ai.item = null; ai.state = 'roam'; }
@@ -715,9 +1032,9 @@
         if (d < 1.5 && ai.pickT <= 0) { ai.pickT = 0.4; M.tryPickup(c, it); }
       }
     } else if (ai.state === 'search' && !ai.hasGoal) {
-      inp.yaw = ai.lookYaw + Math.sin(ai.clock * 0.8) * 1.2;          // stood where they were last seen, looking about
+      inp.yaw = ai.lookYaw + Math.sin((ai.clock - ai.lookAt) * 1.6) * 1.2;      // stood where they were last seen, looking to one side and then the other
     } else if (ai.hasGoal) {
-      if (travel(c, ai.gx, ai.gz, dt, ai.state === 'zone' || ai.state === 'scatter' || (ai.state === 'drop' && !ai.wait)) < (ai.hzIn && ai.gNear || 2.5)) { ai.hasGoal = false; inp.mz = 0; if (ai.state === 'scatter') ai.state = 'roam'; }
+      if (travel(c, ai.gx, ai.gz, dt, ai.state === 'zone' || ai.state === 'scatter' || (ai.state === 'drop' && !ai.wait)) < (ai.hzIn && ai.gNear || 2.5)) { ai.hasGoal = false; inp.mz = 0; if (ai.state === 'scatter') ai.state = 'roam'; else if (ai.state === 'search') ai.lookAt = ai.clock; }
     }
   };
 
