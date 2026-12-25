@@ -108,9 +108,9 @@
   if (state.pos && !WR.solidAt(state.pos.x, state.pos.z)) { p.x = state.pos.x; p.z = state.pos.z; p.yaw = state.pos.yaw || 0; }
   function resize() { var w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight; renderer.setSize(w, h, false); camera.aspect = vm.cam.aspect = w / h; camera.fov = w < h ? 84 : 72; camera.updateProjectionMatrix(); vm.cam.updateProjectionMatrix(); needRender = true; }
   var needRender = true;
-  function onGone(ar, w, how, idx) {
+  function onGone(ar, w, how, idx, glove) {   // (glove: picked up by hand, so it is in the glove now, on its way to the sack)
     dirty = true;
-    if (how === 'bag') { state.bagUnits[ar] += w; state.bagFill += leaves.fill[ar]; Au.pick(); bagDirty = true; }
+    if (how === 'bag') { if (glove && tool === 0) vm.grab.arrive(leaves.look(idx)); state.bagUnits[ar] += w; state.bagFill += leaves.fill[ar]; Au.pick(); bagDirty = true; }
     else if (how === 'net') { var nt = state.nets[idx]; nt.n++; nt.u[ar] += w; Au.pick(); }
     else if (how === 'chute') { pay(w, 1); Au.chute(); var c = WR.CHUTES[idx]; if (Math.random() < .3 && c) fx.spawn(c.x + (Math.random() - .5), .1, c.z + (Math.random() - .5), 0, 1.2, 0, .5, A[ar].pal[0], .16); }
     else { pay(w, 1); if (PLAN.gone) PLAN.gone(ar, how, idx, ctx); }   // a story's own way out of the garden (leaves.X.collect)
@@ -132,7 +132,7 @@
     toast: function (html, big, secs) { toast(html, big, secs); }, say: function (text, secs) { say(text, secs); }, pay: function (units, mult) { return pay(units, mult || 1); },
     isOpen: function (i) { return isOpen(i); }, save: function () { save(); }, changed: function () { dirty = true; }, refresh: function () { hudStatic(); hudT = 0; },
     // how many leaves of the area you are in still fit in the sack
-    room: function () { return Math.max(0, Math.floor((SACK[state.up.sack] - state.bagFill) / leaves.fill[curArea] + 1e-6)); },
+    room: function () { return Math.max(0, Math.floor((SACK[state.up.sack] - state.bagFill - leaves.coming()) / leaves.fill[curArea] + 1e-6)); },
     // open an area for free, as clearing the area with `opens` does
     open: function (ai) { openFree(ai, false); },
     // change the light: as world.setLook (sun, hemi, ambient, fog, sky, far) plus exposure
@@ -324,7 +324,7 @@
       if (fwd.y < -0.05) d = Math.min(maxD, Math.max(0.45, (p.y + p.eye) / -fwd.y * Math.hypot(fwd.x, fwd.z)));
       var tx = p.x + fx2 * d, tz = p.z + fz2 * d;
       vm.ring.visible = true; vm.ring.position.set(tx, 0.04, tz); vm.setRing(reach);
-      var per = leaves.fill[curArea], room = Math.floor((cap - state.bagFill) / per + 1e-6);
+      var per = leaves.fill[curArea], room = Math.floor((cap - state.bagFill - leaves.coming()) / per + 1e-6);
       grabT -= dt;
       if (grabQ && grabT <= 0) {
         grabQ = false; grabT = GRAB_GAP;
@@ -335,14 +335,15 @@
           // the circle always takes at least the one leaf nearest its middle, so the very first grab is never empty-handed
           var last = leaves.alive[curArea] <= 24, took = leaves.scoop(tx, tz, reach, Math.min(room, 400), p.x, p.z, last);
           if (!took) took = leaves.scoop(tx, tz, 0.45, 1, p.x, p.z, last);
-          if (took) { handAnim = 1; Au.grab(Math.min(1, took / 25)); if (!state.seen.intro) { state.seen.intro = 1; hudT = 0; } if (!state.seen.grab && state.bagFill >= cap * 0.5) { state.seen.grab = 1; hudT = 0; } }
+          if (took) { handAnim = 1; vm.grab.start();
+            // crumbs and dust jump where the leaves were
+            for (var cq2 = 0, cn = Math.min(6, 1 + took / 6); cq2 < cn; cq2++) fx.spawn(tx + (Math.random() - .5) * reach * 1.2, .06, tz + (Math.random() - .5) * reach * 1.2, (Math.random() - .5) * .9, .7 + Math.random() * .8, (Math.random() - .5) * .9, .5, A[curArea].pal[(Math.random() * 5) | 0], .07, 0.02);
+            Au.grab(Math.min(1, took / 25)); if (!state.seen.intro) { state.seen.intro = 1; hudT = 0; } if (!state.seen.grab && state.bagFill >= cap * 0.5) { state.seen.grab = 1; hudT = 0; } }
           else Au.miss();
         }
       }
       handAnim = Math.max(0, handAnim - dt * 3);
-      var sw = 0;
-      vm.rh.position.set(0.17 - handAnim * 0.04, -0.19 - (using ? 0.04 : 0) + sw * 0.025 + (raise - 1) * 0.3, -0.5 - (using ? 0.08 : 0) - sw * 0.04);
-      vm.sack.position.y = -0.4 + handAnim * 0.025 + (raise - 1) * 0.3;
+      vm.hands.position.y = Math.sin(p.bob) * 0.008; vm.grab.step(dt, vm.ring.position, camera, raise);
       vm.ring.material.opacity = 0.45 + handAnim * 0.45;
     } else if (tool === 1) {
       // a stroke: reach out with the head lifted, drop it, drag it back along the ground
@@ -381,7 +382,7 @@
       vm.blower.position.set(0.2 + Math.sin(toolT * 47) * 0.004 * blowAnim, -0.27 + (raise - 1) * 0.3 + Math.sin(toolT * 61) * 0.004 * blowAnim, -0.52 + blowAnim * 0.02);
     }
     if (tool !== 2) vm.wind(dt, false);
-    vm.hands.position.y = tool === 0 ? Math.sin(p.bob) * 0.008 : 0;
+    if (tool !== 0) { if (vm.grab.target.on) vm.grab.clear(); vm.hands.position.y = 0; }
   }
   var raked = 0, strokeHits = 0, grabQ = false, grabT = 0;
   function flipRake() {
@@ -452,7 +453,7 @@
     state.bagFill = 0; bagDirty = true; var amt = pay(units, full ? 1.2 : 1); Au.bin(); Au.coin();
     toast(T('+{n} acorns', { n: Math.round(amt) }) + (full ? ' · ' + T('full sack bonus') : ''));
     state.seen.bin = 1; hudStatic(); hudT = 0;
-    vm.refresh(); checkDone(); save();
+    vm.refresh(true); checkDone(); save();
   }
   function unlock(ai) {
     var a = A[ai]; if (state.unlocked[ai] || state.acorns < a.cost) { Au.no(); return false; }
@@ -775,7 +776,7 @@
     if (PLAN.tick) PLAN.tick(dt, ctx);
     keeper(dt);
     holdPrompt(dt);
-    leaves.step(dt, bagPos); fx.step(dt); updateFinder(dt); hud(dt);
+    leaves.step(dt, bagPos, vm.grab.target); fx.step(dt); updateFinder(dt); hud(dt);
     world.gates.forEach(function (G) { if (G.open !== G.target) { G.open += Math.sign(G.target - G.open) * dt * 0.9; if (Math.abs(G.open - G.target) < 0.02) G.open = G.target; world.sun.shadow.needsUpdate = true; } G.leaves.forEach(function (lf) { lf.piv.rotation.y = lf.side * G.open * 1.75; }); });
     Au.frame(dt, leaves.moved, scraping, blowing, state.up.power);
     state.secs += dt; saveT += dt; if (dirty && saveT > 8) save();
