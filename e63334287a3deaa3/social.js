@@ -106,7 +106,8 @@
       'Everyone in the Back Room right now. Tap someone to request a chat (people in your party can message you straight away), invite them to your party or send them a room code, or say hi to the whole cabin.':
         'Todos los que están en The Back Room ahora. Toca a alguien para pedirle un chat (los de tu grupo te pueden escribir directo), invitarlo a tu grupo o mandarle un código de sala, o saluda a toda la cabaña.',
       'Cabin chat': 'Chat de la cabaña', 'Party chat': 'Chat del grupo', 'Badges': 'Insignias', 'Every badge and how to get it': 'Todas las insignias y cómo conseguirlas',
-      'Your name in the Online list': 'Tu nombre en la lista En línea', 'Your seat: a tag that tells people apart when names match': 'Tu asiento: una etiqueta para distinguir a la gente con el mismo nombre',
+      'Your name in the Online list': 'Tu nombre en la lista En línea',
+      'Everyone here can see your name. A nickname is safer than your full name.': 'Todos acá pueden ver tu nombre. Un apodo es más seguro que tu nombre completo.', 'Your seat: a tag that tells people apart when names match': 'Tu asiento: una etiqueta para distinguir a la gente con el mismo nombre',
       'Edit avatar': 'Editar avatar', 'Name tile': 'Placa de nombre', 'Hidden': 'Oculto', 'Close': 'Cerrar', 'Your look and settings': 'Tu aspecto y ajustes',
       'You: {n}. Edit your avatar, name, name tile colour and settings': 'Tú: {n}. Edita tu avatar, nombre, color de placa y ajustes', 'Your card, as everyone else sees it': 'Tu tarjeta, como la ven los demás', 'You': 'Tú',
       'Hide me': 'Ocultarme', 'Show me': 'Mostrarme', 'Let people join my games': 'Dejar que se unan a mis juegos',
@@ -389,6 +390,7 @@
     '.onl input[type=text],.onl-dr input[type=text],.onl-dr select{font:inherit;font-family:var(--body,var(--f-b,sans-serif));font-size:16px;color:var(--ink);background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:7px 10px;min-height:40px;min-width:0}' +
     '.onl input[type=text]:focus,.onl-dr input[type=text]:focus,.onl-dr select:focus{border-color:var(--accent);outline:none}' +
     '.onl-me input[type=text]{width:13ch}' +
+    '.onl-me .onl-hint{flex:1 0 100%;grid-column:1/-1;margin:0;font-size:12.5px;line-height:1.35;color:var(--ink-2)}' +
     '.onl-me input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent);margin:0}' +
     '.onl-seat{font-family:var(--mono,monospace);font-size:13px;font-weight:600;color:var(--accent)}' +
     '.onl-meav{display:inline-flex;flex:none;line-height:0}.onl-meav:empty{display:none}' +
@@ -550,7 +552,9 @@
   var hideLbl = el('label'); var $hide = el('input'); $hide.type = 'checkbox'; hideLbl.append($hide, 'Hide me');
   var joinLbl = el('label'); var $join = el('input'); $join.type = 'checkbox'; joinLbl.append($join, 'Let people join my games');
   joinLbl.title = 'When you’re in an online game, people here can see it and join you (Playing now, and a Join button by your name)';
-  meRow.append($meAv, nameLbl, $seat, $tier, $editAv);
+  // Names are public (the Online list, the leaderboards, rooms), and some players type their whole name: say so by the box.
+  var $nameHint = el('p', 'onl-hint', 'Everyone here can see your name. A nickname is safer than your full name.');
+  meRow.append($meAv, nameLbl, $seat, $tier, $nameHint, $editAv);
   // You: the chip in the top corner and the popover it opens (meRow, ntRow and the two switches live in it).
   var $you = el('div', 'onl-you'); $you.hidden = true;
   var $yb = el('button', 'onl-yb'); $yb.type = 'button'; $yb.setAttribute('aria-haspopup', 'dialog'); $yb.setAttribute('aria-expanded', 'false'); $yb.setAttribute('aria-controls', 'onl-pop');

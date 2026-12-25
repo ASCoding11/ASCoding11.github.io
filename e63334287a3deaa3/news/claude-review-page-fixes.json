@@ -1,0 +1,17 @@
+{
+  "kind": "fix",
+  "title": "A shorter menu and a fuller About page",
+  "items": [
+    "The top menu is shorter: Web Development Projects is now Web Apps, and the Marketplace moved to the home page's footer",
+    "The About page now covers the games, Explore and Canvas Wrapped",
+    "Hype Cycle Exchange: the daily round summary and the ticker now show the same change for each stock",
+    "A note by your name in Online reminds you that everyone can see it"
+  ],
+  "es": {
+    "A shorter menu and a fuller About page": "Un menú más corto y una página Acerca de más completa",
+    "The top menu is shorter: Web Development Projects is now Web Apps, and the Marketplace moved to the home page's footer": "El menú de arriba es más corto: Web Development Projects ahora es Web Apps, y el Marketplace pasó al pie de la página de inicio",
+    "The About page now covers the games, Explore and Canvas Wrapped": "La página Acerca de ahora incluye los juegos, Explore y Canvas Wrapped",
+    "Hype Cycle Exchange: the daily round summary and the ticker now show the same change for each stock": "Hype Cycle Exchange: el resumen de cada ronda diaria y la cinta ahora muestran el mismo cambio para cada acción",
+    "A note by your name in Online reminds you that everyone can see it": "Una nota junto a tu nombre en En línea te recuerda que todos pueden verlo"
+  }
+}
