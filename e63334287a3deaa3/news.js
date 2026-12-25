@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.188.51', title: 'Tumble Trials: see your bean at the start', kind: 'fix',
+     tags: ['Tumble Trials'], items: [
+      'The start arch no longer blocks the view on upright phones when you start from the back rows.']},
     {date: '2026-12-24', version: '2.188.50', title: 'Yardstick: see what to resize on small phones', kind: 'fix',
      tags: ['Yardstick'], items: [
       'The yellow card that names the shape stays above the slider with your phone sideways.']},

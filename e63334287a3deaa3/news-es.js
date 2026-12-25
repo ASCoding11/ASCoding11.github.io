@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Tumble Trials: see your bean at the start": "Tumble Trials: ve a tu frijol en la salida",
+    "Tumble Trials": "Tumble Trials",
+    "The start arch no longer blocks the view on upright phones when you start from the back rows.": "El arco de salida ya no tapa la vista en móviles en vertical si sales desde atrás.",
     "Yardstick: see what to resize on small phones": "Yardstick: ve qué hay que ajustar en móviles pequeños",
     "Yardstick": "Yardstick",
     "The yellow card that names the shape stays above the slider with your phone sideways.": "La tarjeta amarilla con el nombre de la figura queda encima del control con el móvil en horizontal.",
