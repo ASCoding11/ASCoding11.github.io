@@ -36,7 +36,7 @@
     var g = new T.InstancedBufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute([-0.5, -0.5, 0, 0.5, -0.5, 0, 0.5, 0.5, 0, -0.5, 0.5, 0], 3)); g.setIndex([0, 1, 2, 0, 2, 3]);
     PB = new T.InstancedInterleavedBuffer(PD, S); PB.setUsage(T.DynamicDrawUsage);
     for (i = 0; i < 6; i++) g.setAttribute('a' + i, new T.InterleavedBufferAttribute(PB, 4, i * 4)); g.instanceCount = PN;
-    var m = blend(new T.ShaderMaterial({ uniforms: uni({ tMap: { value: F.sheet }, uT: F.time, uSun: { value: new T.Color() }, uAmb: { value: new T.Color() }, uSunV: { value: V(0, 1, 0) }, uWind: { value: V() } }),
+    var m = blend(new T.ShaderMaterial({ uniforms: uni({ tMap: { value: F.sheet }, uT: F.time, uSun: { value: new T.Color() }, uAmb: { value: new T.Color() }, uSunV: { value: V(0, 1, 0) }, uWind: { value: V() }, uClr: { value: F.clr = [new T.Vector4(), new T.Vector4()] } }),
       vertexShader: ['attribute vec4 a0; attribute vec4 a1; attribute vec4 a2; attribute vec4 a3; attribute vec4 a4; attribute vec4 a5;', 'uniform float uT; uniform vec3 uWind; varying vec2 vUv; varying vec4 vC; varying vec4 vK; varying vec3 vD; varying vec2 vR;',
         'void main(){ float t = uT - a0.w, u = t / a1.w; if (t < 0.0 || u >= 1.0) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }',
         ' float tile = mod(a4.w, 16.0), mode = mod(floor(a4.w / 16.0), 4.0), look = floor(a4.w / 64.0);',
@@ -49,11 +49,13 @@
         ' else { vec3 n = normalize(a1.xyz), b = normalize(cross(abs(n.y) > 0.9 ? vec3(1.0, 0.0, 0.0) : vec3(0.0, 1.0, 0.0), n)), w = cross(n, b); vec2 r = vec2(c * q.x - sn * q.y, sn * q.x + c * q.y); mv = viewMatrix * vec4(p + (b * r.x + w * r.y) * s, 1.0); }',
         ' vUv = (vec2(mod(tile, 4.0), 3.0 - floor(tile / 4.0)) + q * 0.97 + 0.5) * 0.25; vR = vec2(c, sn); vD = (vec4(mv.xyz, 0.0) * viewMatrix).xyz; float nearK = smoothstep(0.25, 0.8 + s * 0.45, -mv.z);',
         ' float al = a2.w * min(1.0, a5.x > 0.0 ? t / a5.x : 1.0) * pow(1.0 - u, look > 0.5 ? 1.15 : 1.5); vC = vec4(a2.rgb, al * mix(1.0, nearK, step(0.5, look))); vK = vec4(look, u, a5.w, 0.0); gl_Position = projectionMatrix * mv; }'].join('\n'),
-      fragmentShader: ['uniform sampler2D tMap; uniform vec3 uSun; uniform vec3 uAmb; uniform vec3 uSunV; varying vec2 vUv; varying vec4 vC; varying vec4 vK; varying vec3 vD; varying vec2 vR;', HAZE,
+      fragmentShader: ['uniform sampler2D tMap; uniform vec4 uClr[2]; uniform vec3 uSun; uniform vec3 uAmb; uniform vec3 uSunV; varying vec2 vUv; varying vec4 vC; varying vec4 vK; varying vec3 vD; varying vec2 vR;', HAZE,
+        // what is between the camera and a body (h: its middle, w: how wide a hole) is cut away, edge and all, so nobody fights inside a cloud
+        'float gapAt(vec4 h){ vec3 q = h.xyz - cameraPosition; float L = length(q); if (h.w <= 0.0 || L < 0.5) return 0.0; q /= L; float t = dot(vD, q); if (t < 0.1 || t > L + 0.5) return 0.0; vec3 o = vD - q * t; o.y *= 0.62; return 1.0 - smoothstep(h.w * 0.5, h.w, length(o) * L / t); }',
         'void main(){ vec3 tx = texture2D(tMap, vUv).rgb; float d = tx.r * vC.a; if (d < 0.004) discard; float f = hazeF(vD); vec3 rgb; float a;',
         ' if (vK.x < 0.5) { rgb = vC.rgb * d * (1.0 - f); a = 0.0; }',
         ' else { vec2 n2 = tx.gb * 2.0 - 1.0; n2 = vec2(vR.x * n2.x - vR.y * n2.y, vR.y * n2.x + vR.x * n2.y); float nz = sqrt(max(0.0, 1.0 - dot(n2, n2))); float li = clamp(dot(vec3(n2, nz), uSunV) * 0.6 + 0.4, 0.0, 1.0);',
-        '  if (vK.x < 1.5) { float cut = mix(0.16, 0.66, vK.y * vK.y); if (tx.r < cut) discard; float rim = 1.0 - smoothstep(cut, cut + 0.05, tx.r); float two = smoothstep(0.42, 0.47, li); rgb = vC.rgb * mix(vec3(0.60, 0.55, 0.78), vec3(1.10, 1.06, 1.0), two) * (1.0 - 0.45 * rim); a = min(1.0, vC.a * 1.5); }',
+        '  if (vK.x < 1.5) { float cut = mix(0.16, 0.66, vK.y * vK.y) + 1.05 * max(gapAt(uClr[0]), gapAt(uClr[1])); if (tx.r < cut) discard; float rim = 1.0 - smoothstep(cut, cut + 0.05, tx.r); float two = smoothstep(0.42, 0.47, li); rgb = vC.rgb * mix(vec3(0.60, 0.55, 0.78), vec3(1.10, 1.06, 1.0), two) * (1.0 - 0.45 * rim); a = min(1.0, vC.a * 1.5); }',
         // fire: hot where it is thick and young, then red, then only its smoke
         '  else if (vK.x < 2.5) { float h = clamp(tx.r * 1.25 * (1.0 - vK.y * vK.z) - vK.y * 0.35 + (n2.y * 0.12), 0.0, 1.0); vec3 fire = vec3(7.0, 2.1, 0.42) * h * h + vec3(5.0, 4.2, 2.6) * h * h * h * h; float sm = 1.0 - smoothstep(0.02, 0.5, h); rgb = fire * (1.0 - f) + vC.rgb * (uAmb + uSun * li) * sm; a = mix(0.35, 1.0, sm); rgb *= d; rgb = mix(rgb, hazeC(vD) * a * d, f * sm); gl_FragColor = vec4(rgb, a * d);', OUT, ' return; }',
         '  else { rgb = vC.rgb * (uAmb + uSun * clamp(li * 1.3, 0.0, 1.0)); a = smoothstep(0.3, 0.6, tx.r) * step(0.01, vC.a); } rgb = mix(rgb, hazeC(vD), f) * a; }',
@@ -77,7 +79,7 @@
     RX = new Uint16Array(RV * 3); RG.setIndex(new T.BufferAttribute(RX, 1)); RG.index.setUsage(T.DynamicDrawUsage);
     var m = blend(new T.ShaderMaterial({ side: T.DoubleSide, uniforms: uni({ uT: F.time, uSun: { value: new T.Color() }, uAmb: { value: new T.Color() } }),
       vertexShader: ['attribute vec3 aDir; attribute vec4 aCol; attribute vec4 aSd; varying vec4 vC; varying vec4 vS; varying vec3 vD;', 'void main(){ vec4 mv = viewMatrix * vec4(position, 1.0); vec3 d = mat3(viewMatrix) * aDir; vec3 sd = cross(d, mv.xyz); float l = length(sd); sd = l > 1e-5 ? sd / l : vec3(1.0, 0.0, 0.0);',
-        ' float w = max(aSd.y, -mv.z * 0.0011); mv.xyz += sd * aSd.x * w; vC = aCol; vC.a *= aSd.y / w; vS = aSd; vD = position - cameraPosition; gl_Position = projectionMatrix * mv; }'].join('\n'),
+        ' float w = max(aSd.y, -mv.z * 0.0011); mv.xyz += sd * aSd.x * w; vC = aCol; vC.a *= aSd.y / w * smoothstep(0.7, 3.8, -mv.z); vS = aSd; vD = position - cameraPosition; gl_Position = projectionMatrix * mv; }'].join('\n'),
       fragmentShader: ['uniform float uT; uniform sampler2D tNoise; uniform vec3 uSun; uniform vec3 uAmb; varying vec4 vC; varying vec4 vS; varying vec3 vD;', HAZE,
         'void main(){ float u = abs(vS.x), f = hazeF(vD), a = 0.0; vec3 c;',
         ' if (vS.w < 0.5) { float g = 1.0 - u; g *= g; c = vC.rgb * g * vC.a * (1.0 - f); }',
@@ -222,6 +224,8 @@
     o = o || {}; var c = o.col || [0.5, 0.48, 0.45], sp = o.speed || 1.2, d = o.dir; n = amt(n);
     for (i = 0; i < n; i++) p({ x: x + rnd(-1, 1) * (o.area || 0.1), y: y + rnd(0, 1) * (o.area || 0.1), z: z + rnd(-1, 1) * (o.area || 0.1), vx: rnd(-1, 1) * sp + (d ? d.x : o.vx || 0), vy: rnd(0.1, 1) * sp + (d ? d.y : o.vy || 0), vz: rnd(-1, 1) * sp + (d ? d.z : o.vz || 0), life: rnd(0.7, 1.4) * (o.life || 1), s0: (o.s0 || 0.3) * rnd(0.7, 1.2), s1: (o.s1 || 1.6) * rnd(0.7, 1.3), r: c[0], g: c[1], b: c[2], a: o.a == null ? 0.6 : o.a, drag: o.drag == null ? 2.2 : o.drag, grav: o.grav == null ? -0.4 : o.grav, tile: SMOKE + (Math.random() < 0.5 ? 1 : 0), look: 1, spin: rnd(-0.7, 0.7), fade: o.fade == null ? 0.06 : o.fade, wind: o.wind == null ? 0.6 : o.wind });
   };
+  // a whole drawing for two frames: everything goes to paper or to ink. Only for the biggest blows, never twice within a second, and not when flashes are off
+  var inkT = 0; F.ink = function (s) { if (!GB.settings.flashes || inkT > 0) return false; inkT = 1.1; R.inked.value = 1; R.inkT = s || .05; return true; };
   F.steam = function (x, y, z, d, n, k) { k = k || 1; n = amt(n || 5); for (i = 0; i < n; i++) p({ x: x, y: y, z: z, vx: d.x * rnd(0.6, 1.2) + rnd(-0.6, 0.6) * k, vy: d.y * rnd(0.6, 1.2) + rnd(-0.3, 0.8) * k, vz: d.z * rnd(0.6, 1.2) + rnd(-0.6, 0.6) * k, life: rnd(0.5, 1.2), s0: 0.14 * k, s1: rnd(1.2, 2.4) * k, r: 0.86, g: 0.88, b: 0.9, a: 0.42, drag: 2.6, grav: -1.4, tile: SMOKE + (i & 1), look: 1, spin: rnd(-1, 1), fade: 0.03, wind: 0.7 }); };
   F.chips = function (x, y, z, nx, ny, nz, n, col, o) { o = o || {}; n = amt(n); var fl = GB.W && GB.W.bounds ? GB.W.floor(x, y + 0.5, z).y : -999, sp = o.speed || 6; for (i = 0; i < n; i++) p({ x: x, y: y, z: z, vx: nx * sp * rnd(0.3, 1) + rnd(-1, 1) * sp * 0.45, vy: ny * sp * rnd(0.3, 1) + rnd(0, 1) * sp * 0.5, vz: nz * sp * rnd(0.3, 1) + rnd(-1, 1) * sp * 0.45, life: rnd(0.6, 1.5), s0: rnd(0.05, 0.16) * (o.size || 1), s1: rnd(0.04, 0.12) * (o.size || 1), r: col[0], g: col[1], b: col[2], drag: 0.35, grav: 14, tile: CHIP, look: 3, spin: rnd(-14, 14), floor: fl }); };
   F.ring = function (x, y, z, r0, r1, life, col, o) { o = o || {}; p({ x: x, y: y, z: z, vx: o.n ? o.n.x : 0, vy: o.n ? o.n.y : 0, vz: o.n ? o.n.z : 0, life: life, s0: r0 * 2, s1: r1 * 2, r: col[0], g: col[1], b: col[2], a: o.a == null ? 1 : o.a, tile: o.tile == null ? SHOCK : o.tile, mode: o.n ? 3 : o.face ? 0 : 2, look: o.look || 0, delay: o.delay || 0 }); };
@@ -253,7 +257,7 @@
   F.lists = function () { return { trails: trails.length, bolts: bolts.length, cones: cones.length, halos: halos.length, holds: holds.length }; };
   // dt: the game's own seconds since the last frame (0 when held) · real: the player's
   F.update = function (dt, real) {
-    time += dt; F.time.value = time; if (R.burstT > 0) { R.burstT -= real == null ? dt : real; if (R.burstT <= 0) R.burst.z = 0; } F.fogD.value = R.fog.density;
+    time += dt; F.time.value = time; var rl = real == null ? dt : real; if (inkT > 0) inkT -= rl; if (R.inkT > 0) { R.inkT -= rl; if (R.inkT <= 0) R.inked.value = 0; } if (R.burstT > 0) { R.burstT -= real == null ? dt : real; if (R.burstT <= 0) R.burst.z = 0; } F.fogD.value = R.fog.density;
     rN = 0; rI = 0; GB.emit('ribbons', dt); drawTrails(); drawBolts(dt); drawDarts(dt); RSM.visible = rI > 0; if (rI) { RG.setDrawRange(0, rI); RB.clearUpdateRanges(); RB.addUpdateRange(0, rN * RS); RB.needsUpdate = true; RG.index.clearUpdateRanges(); RG.index.addUpdateRange(0, rI); RG.index.needsUpdate = true; }
     drawCones(); drawHalos(); drawBlobs(); driveLights(dt);
     if (pHi >= 0) { PB.clearUpdateRanges(); if (!pWrap && !GB.test) PB.addUpdateRange(pLo, pHi - pLo + S); PB.needsUpdate = true; pLo = 1e9; pHi = -1; pWrap = false; }

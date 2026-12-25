@@ -27,7 +27,7 @@
   function* aside(P, l) {
     P.frozen = true; if (Math.abs(P.pos.x + 88) > 7 || Math.abs(P.pos.z + 600) > 14 || P.pos.y > 9.4) yield* S.jump({ at: [-88, 8.4, -600, Math.PI], quick: 1 }); P.frozen = false; S.begin('c3b'); A().music('tally'); A().play('toll'); var f = GB.Foe('collector', { x: -88, y: 9.4, z: -611, yaw: 0, hold: 1, hp: 460 }), face = { pos: V(-86.6, 11.0, -608.4), at: function () { return V(f.c.x, f.c.y + .75, f.c.z); }, fov: 34, cut: 1, cutOut: 1 }; P.face = Math.PI;
     function him() { Cam.cine = face; } function her() { S.on(P, f.actor, 0); } him(); yield 1.6; yield* S.talk(['c3_tally1', her, 'c3_rafa6', him, 'c3_tally2', her, 'c3_rafa7', him, 'c3_tally3', her, 'c3_rafa8'], {}, { hold: 1 }); P.face = null; S.end();
-    f.hold = false; f.set('come'); A().heat(1); H().tip('When it glows, get out of the way: {dodge}', 9); H().boss(f, 'Collector'); H().goal('Do not stand aside'); yield function () { return !f.alive; }; H().tip('{grab} picks up a car. Again throws it', 9); P.hp = Math.min(P.hpMax, P.hp + 60); yield 1;
+    f.hold = false; f.set('come'); A().heat(1); H().tip('When it glows: {dodge}, or {fire} just as it comes', 9); H().boss(f, 'Collector'); H().goal('Do not stand aside'); yield function () { return !f.alive; }; H().tip('{grab} picks up a car. Again throws it', 9); P.hp = Math.min(P.hpMax, P.hp + 60); yield 1;
     yield* S.fight([[['clerk', -88, 16, -640, 0], ['clerk', -70, 18, -600, 0], ['clerk', -106, 18, -600, 0], ['clerk', -88, 20, -560, 0]]], { goal: 'Its clerks' }); H().tip(null); yield 1.2;
   }
   // ------------------------------------------------------------------ 3: the account. This one is not meant to be won
