@@ -128,3 +128,5 @@ and there is an EN | ES switch next to Controls. Wardrobe item names come from `
 can't be bought with crystals (no "Unlock now" button; trails say "Coming soon"), runners still unlock free by
 playing, what a save owns stays owned, crystals still add up, and the 15-crystal carry-on inside a run is unchanged;
 set it to `true` to open buying again.
+
+**Reduced motion (December 2026):** when the device asks for less movement (`prefers-reduced-motion`), the camera doesn't shake, the full-screen flash is off and speed strips don't widen the view (`CALM` in `index.html`; drawing only, read once when the page opens). Everyone else sees the game exactly as before.
