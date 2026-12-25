@@ -7,6 +7,8 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Sudoku: the board is named in Spanish": "Sudoku: el tablero se nombra en español",
+    "With the game in Spanish, a screen reader now names the board and the puzzle details in Spanish too.": "Con el juego en español, el lector de pantalla ahora también nombra en español el tablero y los datos del sudoku.",
     "Poopdle: empty rungs read out in Spanish": "Poopdle: los pasos vacíos se leen en español",
     "With the game in Spanish, a screen reader now says an empty step of the ladder in Spanish too.": "Con el juego en español, el lector de pantalla ahora también dice en español los pasos vacíos de la escalera.",
     "Turbo Trail: your best full run, in Spanish too": "Turbo Trail: tu mejor carrera completa, también en español",
