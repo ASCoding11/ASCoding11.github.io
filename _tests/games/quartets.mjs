@@ -40,17 +40,14 @@ export default {
     },
     'everything can be reached on a phone when it is over': { size: 'phone', test: async t => { await solve(t); await t.run(4000); await t.press('.modal .x'); await t.fits('the end'); } },
   },
-  known: [
-    { test: 'Enter submits, whatever was clicked before', has: 'Enter opens it again', bug: 'after How to play or Stats is closed, Enter opens it again instead of submitting' },
-    { test: 'Enter submits, whatever was clicked before', has: 'starts another', bug: 'after a click on Unlimited, Enter throws the puzzle away and starts another' },
-    { test: 'everything can be reached on a phone when it is over', has: 'off the screen', bug: 'on a phone Leaderboard and Ranked are cut off under the finished puzzle, and the page does not scroll' },
-  ],
   breaks: [
+    { name: 'a clicked button keeps the focus, and Enter', file: '../wordplay/kit.js', find: "bar.addEventListener('mousedown', function (e) { e.preventDefault(); });", put: '', test: 'Enter submits, whatever was clicked before' },
+    { name: 'the page does not scroll to the Leaderboard', find: 'overflow-y:auto;background', put: 'background', size: 'phone', test: 'everything can be reached on a phone when it is over' },
     { name: 'a win is not counted', file: '../wordplay/kit.js', find: "store.set('daily:' + slug, o);\n      try", put: 'try', test: 'four groups found win, and count for the day and the streak' },
     { name: 'the streak starts again every day', file: '../wordplay/kit.js', find: 'o.streak > 0) ? o.streak + 1 : 1', put: 'o.streak > 0) ? 1 : 1', test: 'four groups found win, and count for the day and the streak' },
     { name: 'a repeated guess costs a mistake', find: "{ S.toast('Already guessed!'); return; }", put: '{}', test: 'the fourth mistake loses, and a repeated guess is not one' },
     { name: 'unlimited counts for the day', find: "if (st.mode !== 'daily') return;\n  const m", put: 'st.day = K.today(); const m', test: 'an unlimited puzzle does not count for the day' },
     { name: 'the puzzle in progress is not kept', find: "K.store.set(SLUG + ':day', {", put: '(() => {})({' },
-    { name: 'Submit is under the edge of a phone', find: '</head>', put: '<style>#submitBtn{position:relative;top:400px}</style></head>', size: 'phone' },
+    { name: 'Submit is under the edge of a phone', find: '</head>', put: '<style>#submitBtn{position:fixed;top:900px}</style></head>', size: 'phone' },
   ],
 };

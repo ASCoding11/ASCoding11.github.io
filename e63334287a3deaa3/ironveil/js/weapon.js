@@ -322,7 +322,10 @@
       // The gun fires on a clock: each round is due one interval after the last, and what is left of a frame carries over
       // while the trigger is held, so the rate is the same at 30 frames a second as at 144. Nothing is banked while idle.
       if (pull && ready && S.ammo > 0) { let n = 0; while (cool <= 0 && S.ammo > 0 && cyc < 0 && n++ < (G.auto && I.fire ? 4 : 1)) { fire(); tap = 0; } if (cool < -0.05) cool = 0; }
-      else { if (cool < 0) cool = 0; if (pull && can && dryT <= 0 && S.ammo === 0) { dryT = 0.35; tap = 0; A && A.play('dry', { vol: 0.7 }); if (S.reserve > 0) W.startReload(); } }
+      else { if (cool < 0) cool = 0; if (pull && can && dryT <= 0 && S.ammo === 0) { dryT = 0.35; tap = 0; A && A.play('dry', { vol: 0.7 }); if (S.reserve > 0) W.startReload();
+        /* not a round left for it: on a phone the other gun comes up, if it has any (until 25 December 2026 it only clicked, and that
+           a tap on the count changes guns is easily not known). With keys, Q does it, as before; not in Warzone */
+        else if (thumb && LO.length > 1) { const o = 1 - LO.indexOf(cur), q = ST[LO[o]]; if (q.ammo + q.reserve > 0) W.swap(o); } } }
       trig = MO.damp(trig, I.fire && can ? 1 : 0, 30, dt);
     }
     wasFire = I.fire;

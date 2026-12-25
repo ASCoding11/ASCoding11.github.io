@@ -12,12 +12,12 @@
   const KEYS = [
     ['Move', [['W A S D', 'Walk'], ['W W', 'Sprint: tap twice, hold the second'], ['C', 'Crouch (hold)'], ['Space', 'Jump'], ['Mouse', 'Look and aim']]],
     ['Fight', [['Click', 'Swing. Hold it for a heavy cut'], ['Shift', 'Block (hold). Bow: aim'], ['1 2 3 4', 'Choose from your belt'], ['G', 'Throw what you hold'], ['Q', 'Drop it']]],
-    ['Survive', [['E', 'Pick up, climb a tree'], ['R', 'Eat'], ['Tab', 'Bag'], ['L', 'Logbook: what is safe to eat'], ['M', 'Map and fog wall'], ['Z', 'Sleep']]]
+    ['Survive', [['E', 'Pick up, climb a tree'], ['R', 'Eat'], ['Click', 'Bandage or charcoal root: hold it, then click'], ['Tab', 'Bag'], ['L', 'Logbook: what is safe to eat'], ['M', 'Map and fog wall'], ['Z', 'Sleep']]]
   ];
   const TOUCH = [
     ['Move', [['Left stick', 'Walk'], ['Run', 'Sprint (tap)'], ['Duck', 'Crouch (tap)'], ['Jump', 'Jump'], ['Drag right side', 'Look and aim']]],
     ['Fight', [['Hit', 'Swing. Hold it for a heavy cut'], ['Block', 'Block (hold). Bow: aim'], ['Belt', 'Tap a slot to hold it'], ['Throw', 'Throw what you hold']]],
-    ['Survive', [['Use', 'Pick up, climb a tree'], ['Eat', 'Eat'], ['Pack', 'Bag'], ['Log', 'Logbook: what is safe to eat'], ['Map', 'Map and fog wall'], ['Sleep', 'Sleep']]]
+    ['Survive', [['Use', 'Pick up, climb a tree'], ['Eat', 'Eat'], ['Hit', 'Bandage or charcoal root: tap its slot, then Hit'], ['Pack', 'Bag'], ['Log', 'Logbook: what is safe to eat'], ['Map', 'Map and fog wall'], ['Sleep', 'Sleep']]]
   ];
   let mode = '', after = null, t0 = 0, tick = 0;
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');

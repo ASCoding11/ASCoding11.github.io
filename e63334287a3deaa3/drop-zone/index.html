@@ -353,21 +353,33 @@ body.touch .bar .num{font-size:15px;width:30px}
 body.touch .bar .track{height:9px}
 body.touch .slot.scrap{width:64px} body.touch .slot.scrap b{font-size:22px;top:3px;right:4px} body.touch .slot.scrap .pl{left:4px;top:6px;width:16px;height:14px}
 body.touch .slot.on{transform:none}
-body.touch #ammo .wn{display:none} body.touch #ammo b{font-size:20px}
+body.touch .slot.scrap.many b{font-size:18px;top:5px} body.touch .slot.scrap .nm{letter-spacing:0;font-size:9.5px}
+/* the rounds left are on the Reload button, by the thumb */
+body.touch #ammo{display:none}
+#tReload{font-size:9.5px;letter-spacing:.02em;line-height:1.1}
+#tReload b{display:block;font-size:18px;font-weight:800;line-height:1;letter-spacing:0;font-variant-numeric:tabular-nums} #tReload b.low{color:#ff9a8a} #tReload i{font-style:normal;font-size:11px;color:var(--ink-dim)}
+/* building: Wall, Floor and Ramp stand round Place, where Reload, Open and Aim are the rest of the time */
+body.touch #touch .slot.build{display:none;position:absolute;pointer-events:auto;touch-action:none;width:62px;height:62px;border-radius:16px;padding:3px 4px 5px;text-align:center}
+body.touch #hud.building #touch .slot.build{display:flex}
+body.touch #touch .slot.build .ic{width:46px;height:26px;top:17px} body.touch #touch .slot.build .nm{font-size:11px} body.touch #touch .slot.build .am{font-size:11px;top:3px;right:0;left:0}
+body.touch #touch .slot.build.on{border:2px solid var(--sun)}
+body.touch #slotwall{right:calc(50px + env(safe-area-inset-right,0px));bottom:calc(136px + env(safe-area-inset-bottom,0px))}
+body.touch #slotfloor{right:calc(121px + env(safe-area-inset-right,0px));bottom:calc(155px + env(safe-area-inset-bottom,0px))}
+body.touch #slotramp{right:calc(126px + env(safe-area-inset-right,0px));bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+body.touch #hud.building #tReload,body.touch #hud.building #tAim,body.touch #hud.building #tUse{display:none}
+#hud.spec #touch .slot.build,#hud.air #touch .slot.build,#hud.down #touch .slot.build{display:none!important}
 body.touch #info{font-size:11px;padding:1px 6px} body.touch #info b{font-size:15px}
 body.touch #slots{pointer-events:auto;z-index:1;right:auto;left:calc(200px + env(safe-area-inset-left,0px));bottom:auto;top:calc(8px + env(safe-area-inset-top,0px));gap:3px}
-body.touch .slot{width:46px;height:44px;padding:2px 3px}
+body.touch .slot{width:clamp(36px,calc((100vw - 405px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)) / 5),54px);height:44px;padding:2px 3px}
 body.touch .slot .k{display:none}
 body.touch .slot .nm{font-size:10px;letter-spacing:0;text-overflow:clip}
 body.touch .slot .am{font-size:10px;top:1px;right:3px}
 body.touch .slot .ic{width:40px;height:20px;top:11px}
 body.touch .slot.gap{margin-left:6px}
-body.touch #ammo{right:auto;left:calc(200px + env(safe-area-inset-left,0px));bottom:auto;top:calc(56px + env(safe-area-inset-top,0px));font-size:18px}
-body.touch #ammo small{font-size:13px}
 body.touch #mapBox{z-index:1;width:112px;top:calc(8px + env(safe-area-inset-top,0px));right:calc(8px + env(safe-area-inset-right,0px))}
 body.touch #mini{width:112px;height:112px}
 body.touch #stormT{font-size:13px;padding:2px 6px}
-body.touch #feed{right:auto;left:calc(10px + env(safe-area-inset-left,0px));align-items:flex-start;top:calc(60px + env(safe-area-inset-top,0px));font-size:12px;max-width:250px}
+body.touch #feed{right:auto;left:calc(10px + env(safe-area-inset-left,0px));align-items:flex-start;top:calc(60px + env(safe-area-inset-top,0px));font-size:12px;max-width:min(250px,calc(50vw - 112px - env(safe-area-inset-left,0px)))}   /* (as far as the compass) */
 #hint.long{white-space:normal;width:max-content;max-width:min(calc(100% - 24px),720px);text-align:center;line-height:1.35}
 body.touch #hint{bottom:auto;top:calc(86px + env(safe-area-inset-top,0px));font-size:12px}
 body.touch #prompt{font-size:14px;top:calc(50% + 34px)}
@@ -379,23 +391,28 @@ body.touch #placeLbl{font-size:15px}
 body.touch #net{font-size:14px}
 @media (orientation:portrait){
   body.touch #slots{left:50%;transform:translateX(-50%);top:calc(184px + env(safe-area-inset-top,0px))}
-  body.touch .slot{width:36px;height:42px;padding:2px}
-  body.touch .slot .ic{width:34px;height:17px;top:12px}
-  body.touch .slot .nm{font-size:9px}
+  body.touch .slot{width:clamp(38px,calc((100vw - 100px) / 5),54px);height:44px;padding:2px}
   body.touch .slot.gap{margin-left:4px}
-  body.touch .slot.scrap{width:48px} body.touch .slot.scrap b{font-size:17px;right:3px;top:5px} body.touch .slot.scrap .pl{width:10px;height:13px;left:3px}
-  body.touch #ammo{left:50%;transform:translateX(-50%);top:calc(232px + env(safe-area-inset-top,0px))}
   body.touch #feed{top:calc(64px + env(safe-area-inset-top,0px));max-width:calc(100vw - 150px)}
-  body.touch #topc{top:calc(262px + env(safe-area-inset-top,0px))}
+  body.touch #topc{top:calc(236px + env(safe-area-inset-top,0px))}
   body.touch #stormWarn{flex-direction:column;align-items:center;gap:0;text-align:center;font-size:12px}
   body.touch #hint{top:auto;bottom:calc(226px + env(safe-area-inset-bottom,0px))}
   #banner{top:max(41%,330px)}
   #banner .small{font-size:13px;letter-spacing:.08em}
+  body.touch #banner.low{top:calc(50% + 116px);bottom:auto}   /* (under the bar that fills while you use a heal) */
 }
+@media (orientation:portrait) and (max-height:620px){body.touch #banner.low{right:120px} body.touch #banner.low .big{font-size:15px}}
+body.touch #banner.low .big{font-size:20px;text-shadow:0 2px 0 rgba(0,0,0,.45)} body.touch #banner.low .small{font-size:12px;margin-top:2px;letter-spacing:.08em}
+@media (orientation:landscape){body.touch #banner.low{top:auto;bottom:calc(14px + env(safe-area-inset-bottom,0px))}}
+@media (max-width:360px){#tStick{left:calc(8px + env(safe-area-inset-left,0px));width:116px;height:116px}}
 /* short phones held sideways: a smaller map so the buttons on the right fit under it */
 @media (orientation:landscape) and (max-height:420px){
   body.touch #mapBox{width:100px} body.touch #mini{width:100px;height:100px}
   body.touch #info{font-size:10px;padding:0 5px} body.touch #info b{font-size:13px} body.touch #stormT{font-size:11px;padding:1px 5px}
+}
+@media (orientation:landscape) and (max-height:345px){
+  body.touch #mapBox{width:84px;top:calc(4px + env(safe-area-inset-top,0px))} body.touch #mini{width:84px;height:84px} body.touch #info{font-size:9px;gap:2px} body.touch #info b{font-size:11px} body.touch #stormT{font-size:10px}
+  #tFire{bottom:calc(22px + env(safe-area-inset-bottom,0px))} #tReload{bottom:calc(120px + env(safe-area-inset-bottom,0px))} body.touch #slotwall{bottom:calc(120px + env(safe-area-inset-bottom,0px))}
 }
 @media (prefers-reduced-motion:reduce){#banner.show{animation:none} #stormWarn.bad{animation:none}}
 /* Modes (Classic, Creative, Box Fights, Zone Wars): the picker in the menu and the lobby, the mode's bar at the top of the
@@ -587,7 +604,7 @@ body.touch.mbar #topc{top:calc(58px + env(safe-area-inset-top,0px))}
           <button class="ghost-btn" id="keysMenu" type="button">Change keys</button>
         </details>
       </div>
-      <p id="touchNote" class="note" hidden>On a phone? Turn it sideways for the best view. Tap the slots at the top to switch items, tap the scrap count to build, and tap the map to make it big. Aim at something you built and an Edit button appears: hold it, drag another finger over the tiles and let go to cut a door or a window.</p>
+      <p id="touchNote" class="note" hidden>On a phone? Turn it sideways for the best view. Tap the slots at the top to switch items, tap the scrap count to build (the pieces come up by your right thumb), and tap the map to make it big. Aim at something you built and an Edit button appears: hold it, drag another finger over the tiles and let go to cut a door or a window.</p>
     </div>
   </section>
 
@@ -2892,7 +2909,9 @@ function groundAt(x,z,maxY){
 // Backrooms' movement: one axis at a time so you slide along walls, steps of up to STEP, long moves split into 0.25 m
 // pieces so nothing thin is skipped. e.float: gliding or falling, where the game sets the fall speed itself.
 function moveEntity(e,dt){
-  const p=e.pos;e.blocked=false;
+  const p=e.pos;e.blocked=false;const wasG=e.onGround;
+  // (e.sy: how far below or above p.y the body is still drawn after a step up or down: animModel eases it away, and the camera follows)
+  const lift=(to,run)=>{const h=to-p.y;if(Math.abs(h)>1.2*run+.02)e.sy=clamp((e.sy||0)-h,-.65,.65)};
   pushOut(e);
   const sx=p.x,sz=p.z;
   const n=Math.min(24,Math.max(1,Math.ceil(Math.hypot(e.vel.x,e.vel.z)*dt/.25)));
@@ -2906,12 +2925,12 @@ function moveEntity(e,dt){
       // (SLOPE_MAX: a cliff stops a body like a wall) or there is no headroom up there
       {const th=walkH(nx,nz);if(th>p.y+.001){
         if((terrainSlope(nx,nz)>SLOPE_MAX&&th>walkH(p.x,p.z))||solidAt(nx,th,nz)||rampAt(nx,th,nz)){if(ax===0)e.vel.x=0;else e.vel.z=0;e.blocked=true;continue}
-        p.y=th;if(e.vel.y<=0){e.vel.y=0;e.onGround=true}}}
+        if(wasG)lift(th,Math.abs(delta));p.y=th;if(e.vel.y<=0){e.vel.y=0;e.onGround=true}}}
       // onto a ramp's slope: follow it up straight away (in the air too, once you're no longer rising), unless there's no headroom
-      {const g=groundAt(nx,nz,p.y+STEP);if(g>p.y+.001){if(solidAt(nx,g,nz)||rampAt(nx,g,nz)){if(ax===0)e.vel.x=0;else e.vel.z=0;e.blocked=true;continue}if(e.onGround||e.vel.y<=0){p.y=g;e.vel.y=0;e.onGround=true}}}
+      {const g=groundAt(nx,nz,p.y+STEP);if(g>p.y+.001){if(solidAt(nx,g,nz)||rampAt(nx,g,nz)){if(ax===0)e.vel.x=0;else e.vel.z=0;e.blocked=true;continue}if(e.onGround||e.vel.y<=0){if(wasG)lift(g,Math.abs(delta));p.y=g;e.vel.y=0;e.onGround=true}}}
       p.x=nx;p.z=nz;continue}
     const up=s.max[1]-p.y;
-    if(up>0&&up<=STEP&&e.onGround&&!solidAt(nx,s.max[1]+.001,nz)&&!rampAt(nx,s.max[1]+.001,nz)){p.x=nx;p.z=nz;p.y=s.max[1]+.001;continue}
+    if(up>0&&up<=STEP&&e.onGround&&!solidAt(nx,s.max[1]+.001,nz)&&!rampAt(nx,s.max[1]+.001,nz)){p.x=nx;p.z=nz;lift(s.max[1],0);p.y=s.max[1]+.001;continue}
     if(ax===0)e.vel.x=0;else e.vel.z=0;e.blocked=true;
   }
   clampToMap(p);
@@ -2926,7 +2945,7 @@ function moveEntity(e,dt){
         if(ground>p.y&&(solidAt(p.x,ground,p.z)||rampAt(p.x,ground,p.z))){
           if(groundAt(sx,sz,p.y+H)<ground){p.x=sx;p.z=sz;e.vel.x=e.vel.z=0;e.blocked=true}
           ny=p.y;
-        }else ny=ground;
+        }else{ny=ground;if(wasG&&e.onGround&&ground<p.y)lift(ground,Math.hypot(p.x-sx,p.z-sz))}
         e.vel.y=0;e.onGround=true;p.y=ny;break;
       }
       else e.onGround=false;
@@ -4284,7 +4303,8 @@ function syncLimbs(){
     const t=Math.tan(camera.fov*Math.PI/360)/.4245,V=VIEWM;   // (laid out for the AR's 46 degrees; a narrower view shrinks it to match)
     camera.getWorldDirection(_vd);const wr=raycast(arr(camera.position),arr(_vd),1.3,null,false),w=wr.hit?clamp((1.25-wr.t)/.7,0,1):0;   // up against a wall: the gun is pulled back and tipped down rather than poking through it
     vmW+=(w-vmW)*.25;const c=vmW;
-    _p.set(V.x*t,(V.y-.12*q-.06*c)*t,V.z+.06*kk+.16*c);_vq.setFromEuler(_ve.set(V.p+.08*kk-.55*c,V.yaw+.05*q+.25*c,V.r,'YXZ'));_vm.compose(_p,_vq,_s.setScalar(V.s*BS*t));
+    _p.set(Math.min(V.x,.03+.16*camera.aspect)*t,(V.y-.12*q-.06*c)*t,V.z+.06*kk+.16*c);   // (nearer the middle on a tall screen, where the side is out of view)
+    _vq.setFromEuler(_ve.set(V.p+.08*kk-.55*c,V.yaw+.05*q+.25*c,V.r,'YXZ'));_vm.compose(_p,_vq,_s.setScalar(V.s*BS*t));
     vim.setMatrixAt(vim.count++,_lm.multiplyMatrices(camera.matrixWorld,_vm));VMW.copy(_lm);vmAt=performance.now()}
   legIM.count=nl;legIM.visible=nl>0;if(nl){legIM.instanceMatrix.needsUpdate=true;legIM.geometry.attributes.legK.needsUpdate=true}
   fitLegIM.count=nf;fitLegIM.visible=nf>0;if(nf){fitLegIM.instanceMatrix.needsUpdate=true;fitLegIM.geometry.attributes.legK.needsUpdate=true}
@@ -4668,7 +4688,7 @@ function planeDrone(v,f){
 
 /* ---------- game state ---------- */
 let state='menu',paused=false,online=false,practice=false;
-let mode='combat',buildType='wall',lmb=false,buildCd=0,camDist=3.5,camSide=.7,locked=false,fallback=false,everLocked=false;
+let mode='combat',buildType='wall',lmb=false,buildCd=0,camDist=3.5,camSide=.7,camAir=0,locked=false,fallback=false,everLocked=false;
 // MS: the match state this browser follows (the host's, see hostDuties): {id, ph: 'lobby'|'play'|'end', ce: lobby countdown end,
 // sd: seed, t0: when the Drifter sets off (server ms), ro: the roster "uid,uid,b0,b1", nh: humans at the start, wn: winner, we: end time}
 let MS=null,curMatch=0,roster=[],inMatch=false,lobbyShown=false,watchMode=false,specId=null,endShown=0,statsDone=0,myResult=null,matchStartAt=0;
@@ -5252,7 +5272,7 @@ function die(e,killerId,wkey){
   if(e===player)onMyDeath(killerId);
 }
 let myKills=0;
-function gotKill(victim){if(victim&&victim.dummy)return;myKills++;hitmark(false,true);sfxKO();player.kills=myKills;banner(T('{n} DOWN',{n:(victim.name||T('Someone')).toUpperCase()}),T(myKills===1?'{n} knockout':'{n} knockouts',{n:myKills}),1.8);Net.publishSoon()}
+function gotKill(victim){if(victim&&victim.dummy)return;myKills++;hitmark(false,true);sfxKO();player.kills=myKills;banner(T('{n} DOWN',{n:(victim.name||T('Someone')).toUpperCase()}),T(myKills===1?'{n} knockout':'{n} knockouts',{n:myKills}),1.8,true);Net.publishSoon()}
 function killFeed(k,v,w){
   const nm=u=>u===myId()?T('You'):esc(nameOf(u))+(isBotId(u)?'<span class="bt">BOT</span>':'');
   const how=w==='storm'||!k?T(w==='storm'?' · storm':' · fell'):' · '+(WEAP[w]?T(touchUI?WEAP[w].short:WEAP[w].name):w==='cb'?T('Crowbar'):'');   // (the phone's narrow feed has room for the type only)
@@ -7026,8 +7046,9 @@ function hitmark(head,kill){const el=hud.hitm;el.style.color=kill?'#ff4a3a':head
   el.animate([{opacity:1,transform:`scale(${kill?2:head?1.6:1.35})`},{opacity:1,transform:`scale(${kill?1.25:1})`,offset:kill?.3:.4},{opacity:kill?1:.9,transform:`scale(${kill?1.25:1})`,offset:kill?.75:.6},{opacity:0,transform:`scale(${kill?1.15:.95})`}],{duration:kill?620:head?280:210,easing:'cubic-bezier(.2,.8,.3,1)'})}
 function feed(html,cls){const d=document.createElement('div');d.className=cls;d.innerHTML=html;hud.feed.prepend(d);while(hud.feed.children.length>(touchUI?4:6))hud.feed.lastChild.remove();setTimeout(()=>{d.style.opacity='0';setTimeout(()=>d.remove(),700)},6000)}
 function hint2(t,col){const d=document.createElement('div');d.className='info';d.textContent=t;if(col)d.style.color=col;hud.feed.prepend(d);while(hud.feed.children.length>(touchUI?4:6))hud.feed.lastChild.remove();setTimeout(()=>{d.style.opacity='0';setTimeout(()=>d.remove(),700)},2600)}
+// low: in the middle of a fight, so on a phone it is small and clear of the crosshair (body.touch #banner.low)
 // (the slide-in restarts without reading offsetWidth, which made the browser lay out the whole page there and then)
-function banner(big,small,dur){hud.banner.innerHTML=`<div class="big">${esc(big)}</div>${small?`<div class="small">${esc(small)}</div>`:''}`;const was=!hud.banner.hidden;hud.banner.hidden=false;hud.banner.classList.add('show');
+function banner(big,small,dur,low){hud.banner.classList.toggle('low',!!low);hud.banner.innerHTML=`<div class="big">${esc(big)}</div>${small?`<div class="small">${esc(small)}</div>`:''}`;const was=!hud.banner.hidden;hud.banner.hidden=false;hud.banner.classList.add('show');
   if(was&&hud.banner.getAnimations)for(const a of hud.banner.getAnimations())a.currentTime=0;bannerTimer=dur||2}
 function showPlace(n){hud.place.textContent=n;hud.place.classList.add('on');placeT=3}
 const fmtT=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
@@ -7038,7 +7059,8 @@ function slotIcon(el,k){if(el._ik===k)return;el._ik=k;el.querySelector('.ic').st
 function slotLabel(s){if(!s)return[touchUI?'–':T('Empty'),''];const d=WEAP[s.t]||HEALS[s.t];return[T(WEAP[s.t]?d.name:touchUI?d.short:d.name.replace('Shield ','Sh. ')),WEAP[s.t]?s.n+'':'×'+s.n]}
 // a weapon's whole name if it fits its slot, else just its type (so the slot always says what kind of gun it is)
 function fitSlotName(el,it){if(it&&WEAP[it.t]&&el.scrollWidth>el.clientWidth+.5){const sh=WEAP[it.t].short;el.textContent=T(sh);
-  if(el.scrollWidth>el.clientWidth+.5){const k=sh+' (tight)',v=T(k);if(v!==k)el.textContent=v}}}   // (a language whose word for the type is longer has a shorter one for the narrowest slots)
+  if(el.scrollWidth>el.clientWidth+.5){const k=sh+' (tight)',v=T(k);if(v!==k)el.textContent=v}}
+  el.style.fontSize='';const sw=el.scrollWidth,cw=el.clientWidth;if(touchUI&&sw>cw+.5)el.style.fontSize=Math.max(6.5,Math.floor(parseFloat(getComputedStyle(el).fontSize)*cw/sw*10)/10)+'px'}   // (a language whose word for the type is longer has a shorter one for the narrowest slots)
 addEventListener('resize',()=>{lastHud=''});   // the slots change size with the screen: fit the names again
 let tagClock=0;const _tag=new V3(),_tagD=new V3();
 // The line of help while editing: the shape so far, then what to do next. The first time (until your first edit is
@@ -7060,7 +7082,7 @@ function updateHud(dt){
   const key=[Math.ceil(p.hp),Math.ceil(p.sh),p.sel,mode,buildType,p.mats,p.inv.map(x=>x?x.t+x.r+x.n:'-').join(','),p.reloadT>0,w?p.ammo[w.am]:0,p.useT>0,edit?edit.mask:-1,editHold?1:0,editHelp,editRelease].join('|');
   if(key!==lastHud){lastHud=key;
     hud.hpN.textContent=Math.max(0,Math.ceil(p.hp));hud.hpF.style.width=Math.max(0,p.hp)+'%';
-    hud.shN.textContent=Math.ceil(p.sh);hud.shF.style.width=p.sh+'%';if(hud.mats._n!==p.mats){const up=hud.mats._n!=null;hud.mats._n=p.mats;hud.mats.textContent=GM==='cr'?'∞':p.mats;if(up&&!RM&&hud.mats.animate)hud.mats.animate([{transform:'scale(1.35)'},{transform:'scale(1)'}],{duration:280,easing:'ease-out'})}hud.matsBox.classList.toggle('low',p.mats<COST);hud.slots.classList.toggle('building',mode==='build');hudSet(hud.matsNm,'#mn',T(touchUI?(mode==='build'?'Done':'Build'):'Scrap'));   // (the count jumps a little when it changes)
+    hud.shN.textContent=Math.ceil(p.sh);hud.shF.style.width=p.sh+'%';if(hud.mats._n!==p.mats){const up=hud.mats._n!=null;hud.mats._n=p.mats;hud.mats.textContent=GM==='cr'?'∞':p.mats;if(up&&!RM&&hud.mats.animate)hud.mats.animate([{transform:'scale(1.35)'},{transform:'scale(1)'}],{duration:280,easing:'ease-out'})}hud.matsBox.classList.toggle('low',p.mats<COST);hud.slots.classList.toggle('building',mode==='build');$('hud').classList.toggle('building',mode==='build');hud.matsBox.classList.toggle('many',p.mats>99);hudSet(hud.matsNm,'#mn',T(touchUI?(mode==='build'?'Done':'Build'):'Scrap'));   // (the count jumps a little when it changes)
     for(let i=0;i<4;i++){const el=$('slot'+i),it=p.inv[i],[nm,am]=slotLabel(it),ne=el.querySelector('.nm');ne.textContent=nm;el.querySelector('.am').textContent=it&&WEAP[it.t]&&p.sel===i&&p.reloadT>0?T('reload'):am;
       el.querySelector('.rar').style.background=it&&WEAP[it.t]?RARH[it.r|0]:'transparent';slotIcon(el,it?(WEAP[it.t]?it.t:HEALS[it.t]&&HEALS[it.t].sh?'sh':'hp'):'');
       el.classList.toggle('empty',!it);el.classList.toggle('on',mode==='combat'&&p.sel===i);fitSlotName(ne,it)}
@@ -7088,7 +7110,7 @@ function updateHud(dt){
   else if(editAim&&mode==='combat'&&!lobbyShown&&!touchUI)pr=`<kbd>${esc(T(KB.name(KB.keys('edit')[0]||KB.keys('use')[0]||'')))}</kbd>${T(editRelease?'Hold to edit':'Edit')}`;   // the crosshair is on a build of yours
   hud.prompt.hidden=!pr;if(pr&&hud.prompt.innerHTML!==pr)hud.prompt.innerHTML=pr;
   if(touchUI){const u=$('tUse');u.hidden=!tl;if(tl&&u.textContent!==tl)u.textContent=tl;const ed=mode==='edit';
-    hudSet($('tFire'),'#tf',T(ed?'TILE':mode==='build'?'PLACE':(s&&HEALS[s.t]?'USE':!w?'HIT':'FIRE')));hudSet($('tEdit'),'#te',T(ed&&!editHold?'DONE':'EDIT'));hudSet($('tReload'),'#tr',T(ed?'RESET':'RELOAD'));hudSet($('tAim'),'#ta',T(ed?'CANCEL':'AIM'));
+    hudSet($('tFire'),'#tf',T(ed?'TILE':mode==='build'?'PLACE':(s&&HEALS[s.t]?'USE':!w?'HIT':'FIRE')));hudSet($('tEdit'),'#te',T(ed&&!editHold?'DONE':'EDIT'));{const h=ed||!w?T(ed?'RESET':'RELOAD'):`<b${s.n<=Math.max(1,w.mag*.25)?' class="low"':''}>${s.n}<i>/${GM==='cr'?'∞':p.ammo[w.am]}</i></b>${T('RELOAD')}`;if(hudLast.get('#tr')!==h){hudLast.set('#tr',h);$('tReload').innerHTML=h}}hudSet($('tAim'),'#ta',T(ed?'CANCEL':'AIM'));
     const te=$('tEdit'),sh=ed||(!!editAim&&mode==='combat');if(te.hidden===sh)te.hidden=!sh;$('tAim').classList.toggle('on',!!tAct.aim)}
   const ads=isADS(),scoped=!!(ads&&w&&w.fam==='sr');
   if(hudLast.get('scp')!==scoped){hudLast.set('scp',scoped);hud.scope.hidden=!scoped;if(scoped)hud.scopeR.innerHTML=SNIPER_RET}
@@ -7115,7 +7137,7 @@ function updateHud(dt){
   else hudSet(hud.stormT,'#st',stx);
   hud.stormT.classList.toggle('closing',closing);hud.stormT.classList.toggle('mode',GM!=='br'&&!closing);
   // a word when the storm starts to close (once a phase)
-  const sk=inPlay()&&closing?MS.id+':'+S.phase:'';if(sk&&sk!==stormSeen){stormSeen=sk;if(inMatch&&p.alive&&p.st==='ground'){banner(T('STORM CLOSING'),T(outsideStorm(p,S)||Math.hypot(p.pos.x-S.nx,p.pos.z-S.nz)>S.nr?'Follow the marker on the compass to the safe zone':'You\'re inside the next circle'),2.4);sfxStorm()}}
+  const sk=inPlay()&&closing?MS.id+':'+S.phase:'';if(sk&&sk!==stormSeen){stormSeen=sk;if(inMatch&&p.alive&&p.st==='ground'){banner(T('STORM CLOSING'),T(outsideStorm(p,S)||Math.hypot(p.pos.x-S.nx,p.pos.z-S.nz)>S.nr?'Follow the marker on the compass to the safe zone':'You\'re inside the next circle'),2.4,true);sfxStorm()}}
   const out=inPlay()&&p.alive&&inMatch&&p.st!=='bus'&&outsideStorm(p,S);hudSet(hud.tint,'t:opacity',out?'1':'0');
   // compass: which way you (or whoever you're watching) face, and a marker for the middle of the safe zone
   {const me=camTarget()||p,brg=((-me.yaw*180/Math.PI)%360+360)%360,on=playing()&&me.st!=='bus';
@@ -7273,6 +7295,8 @@ function showEnd(final){
   $('end').hidden=false;watchMode=false;hud.banner.hidden=true;bannerTimer=0;
   if(document.pointerLockElement)document.exitPointerLock();
 }
+// a phone that leaves the app comes back to the pause menu, so a call never costs a solo game (online never pauses)
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&matchMedia('(pointer:coarse)').matches&&!online)pauseGame()});
 function pauseGame(){if(state!=='playing'||paused||lobbyShown||toolsOpen||!$('end').hidden)return;
   paused=true;clearInput();$('pause').hidden=false;pauseText();
   if(document.pointerLockElement)document.exitPointerLock()}
@@ -7295,7 +7319,31 @@ function startPractice(){
 }
 
 /* ---------- animation and camera ---------- */
+// One pose gives way to the next (December 2026): poseModel works out what the body should be doing now; whenever that
+// changes kind (feet leaving the ground or touching it, the glider opening, another item in the hands) the legs and the
+// arms go there from where they were last drawn, over about an eighth of a second, instead of being there in the next
+// picture. The held item goes along with the right hand meanwhile. Drawing only.
+const EASE_LEG=.13,EASE_ARM=.16,_zq=new THREE.Quaternion(),_zA=new THREE.Matrix4(),_zB=new THREE.Matrix4();
+function handAt(u,M){const b=u.bones;for(const i of [0,1,3,5])b[i].updateMatrix();return M.multiplyMatrices(b[0].matrix,b[1].matrix).multiply(b[3].matrix).multiply(b[5].matrix)}
 function animModel(e,dt){
+  const m=e.model,u=m.userData;
+  if(!e.present||e.st==='bus'||e.st==='out'||!e.alive){u.z=null;poseModel(e,dt);return}
+  poseModel(e,dt);
+  let z=u.z;const b=u.bones,fresh=!z;if(fresh)z=u.z={l:[0,1].map(()=>new THREE.Quaternion()),l0:[0,1].map(()=>new THREE.Quaternion()),a:[2,3,4,5].map(()=>new THREE.Quaternion()),a0:[2,3,4,5].map(()=>new THREE.Quaternion()),k:[0,0],k0:[0,0],d:0,d0:0,tl:0,ta:0};
+  const drop=m.position.y-e.pos.y-(e.sy||0);
+  if(!fresh){
+    const lk=u.lk!==z.lk,gk=u.gk!==z.gk;
+    if(lk){z.tl=EASE_LEG;for(let i=0;i<2;i++){z.l0[i].copy(z.l[i]);z.k0[i]=z.k[i]}z.d0=z.d}
+    if(gk||lk&&!u.swOn){z.ta=EASE_ARM;for(let i=0;i<4;i++)z.a0[i].copy(z.a[i])}   // (not in the middle of a swing of the crowbar)
+    if(z.tl>0){z.tl-=dt;const t=clamp(z.tl/EASE_LEG,0,1),k=t*t*(3-2*t);for(let i=0;i<2;i++){const L=u.legs[i];L.quaternion.slerp(z.l0[i],k);L.k+=(z.k0[i]-L.k)*k}m.position.y+=(z.d0-drop)*k}
+    if(z.ta>0){z.ta-=dt;const t=clamp(z.ta/EASE_ARM,0,1),k=t*t*(3-2*t),g=u.gun.visible;
+      if(g)handAt(u,_zA).invert();for(let i=0;i<4;i++)b[i+2].quaternion.slerp(z.a0[i],k);
+      if(g){const g_=u.gun;g_.updateMatrix();handAt(u,_zB).multiply(_zA).multiply(g_.matrix).decompose(g_.position,g_.quaternion,g_.scale)}}
+  }
+  z.lk=u.lk;z.gk=u.gk;z.d=m.position.y-e.pos.y-(e.sy||0);
+  for(let i=0;i<2;i++){z.l[i].copy(u.legs[i].quaternion);z.k[i]=u.legs[i].k}for(let i=0;i<4;i++)z.a[i].copy(b[i+2].quaternion);
+}
+function poseModel(e,dt){
   const m=e.model,u=m.userData;
   if(!e.present||e.st==='bus'||e.st==='out'){m.visible=false;u.lst=e.st;return}
   // knocked out: a little hop as they topple over (overshooting a touch and settling), then after a second they shrink
@@ -7306,7 +7354,8 @@ function animModel(e,dt){
     u.glider.visible=false;m.visible=e.dieT<2.2&&sc>0;return}
   if(u.poof||m.scale.x!==BS){u.poof=0;m.scale.setScalar(BS)}
   if(e!==player)m.visible=true;
-  m.position.copy(e.pos);
+  if(e.sy)e.sy=Math.abs(e.sy)<.003?0:e.sy*Math.exp(-dt*13);
+  m.position.copy(e.pos);m.position.y+=e.sy||0;
   // a Practice bot's aim is re-rolled every frame (its error), which made its body and gun shiver while it fought: what
   // is drawn turns toward where it aims over about a tenth of a second instead (drawing only; its shots are unchanged)
   if(e.ai){const k=1-Math.exp(-dt*10);u.ey=u.ey==null?e.yaw:u.ey+wrapAng(e.yaw-u.ey)*k;u.ep=u.ep==null?e.pitch||0:u.ep+((e.pitch||0)-u.ep)*k}else{u.ey=e.yaw;u.ep=e.pitch||0}
@@ -7319,8 +7368,8 @@ function animModel(e,dt){
   // on foot: off the ground (a jump or a drop) and back down: the knees take it, more the harder the landing (u.vyA, the
   // fastest fall since leaving the ground)
   // (others' height is smoothed, so for them only a real jump counts)
-  const hop=e.st==='ground'&&!e.onGround&&(e.local||u.hopT>0||e.vel.y>1.5);if(hop){u.hopT=(u.hopT||0)+dt;u.vyA=Math.min(u.vyA||0,e.vel.y)}
-  else{if(u.hopT>.12&&e.onGround&&e.st==='ground'){u.landA=clamp(-(u.vyA||0)/10,.3,1);u.landT=u.landD=.18+.1*u.landA}u.hopT=0;u.vyA=0}
+  const hop=e.st==='ground'&&!e.onGround&&(e.local||u.hopT>0||e.vel.y>1.5);if(hop){if(!(u.hopT>0)){const x=j=>{const p=((e.walk/(2*Math.PI)+j*.5)%1+1)%1;return p<.5?1-4*p:-Math.cos(2*Math.PI*(p-.5))};u.hj=x(1)>x(0)?1:0}u.hopT=(u.hopT||0)+dt;u.vyA=Math.min(u.vyA||0,e.vel.y)}
+  else{if(u.hopT>.12&&e.onGround&&e.st==='ground'){u.landA=clamp(-(u.vyA||0)/10,.3,1);u.landT=u.landD=.18+.1*u.landA;if(Math.hypot(e.vel.x,e.vel.z)>1)e.walk=2*Math.PI*(1.05-(u.hj|0)*.5)}u.hopT=0;u.vyA=0}
   if(e.glide&&u.lst==='fall'&&!u.gO)gliderOut(e);                                                        // the glider snaps open with a whoosh
   u.lst=e.st;u.fT=(u.fT||0)+dt;
   const jk=air?clamp(u.fT/.55,0,1):1,jumpK=1-jk*jk*(3-2*jk);
@@ -7355,13 +7404,18 @@ function animModel(e,dt){
   // backward or sideways), the knee of the leg moving with the body bends to lift its foot, and the body drops by as much
   // as the straight standing leg would otherwise lift it, so both feet stay on the ground. Falling: legs out and bent at
   // the knee, fluttering; gliding: trailing behind, bent a little.
-  let A=.74*Math.min(1,Math.sqrt(sp/6)),cf=sp>.05?fwd/sp:1,cl=sp>.05?lat/sp:0;
-  if(e.onGround&&sp>.05)e.walk+=dt*sp*Math.PI/(2*LEG_L*Math.sin(Math.max(A,.02)))*(dn?2.5:1);
+  // (the stride's length and direction follow the speed over a twentieth of a second: a bot that starts at once, or a change
+  // of direction, doesn't throw the legs across in one picture)
+  const At=.74*Math.min(1,Math.sqrt(sp/6)),kA=u.lk===1?1-Math.exp(-dt*22):1;u.sA=(u.sA||0)+(At-(u.sA||0))*kA;
+  if(sp>.05){u.cf=u.cf==null?fwd/sp:u.cf+(fwd/sp-u.cf)*kA;u.cl=(u.cl||0)+(lat/sp-(u.cl||0))*kA}
+  let A=u.sA,cf=u.cf==null?1:u.cf,cl=u.cl||0;
+  if(e.onGround&&sp>.05)e.walk+=dt*sp*Math.PI/(2*LEG_L*Math.sin(Math.max(A,.4*At,.02)))*(dn?2.5:1);
   // turning on the spot: small sideways steps, as many as the turn needs, instead of the feet sliding round
   u.tip_=(u.tip_||0)+((e.onGround&&sp<.6&&Math.abs(yr)>.5&&!RM?1:0)-(u.tip_||0))*k8;
   if(u.tip_>.05){e.walk+=dt*Math.min(Math.abs(yr),6)*1.5;A=Math.max(A,.17*u.tip_*Math.min(1,Math.abs(yr)/2));cf=sp>.05?cf*(1-u.tip_):0;cl=sp>.05?cl:Math.sign(yr)*-1}
   const ph=e.walk,L0=u.legs[0],L1=u.legs[1];
   const lt=u.landT>0?(u.landT-=dt,Math.sin(Math.PI*clamp(u.landT/(u.landD||.32),0,1))*(u.landA||1)):0;
+  u.lk=dn?6:e.onGround?1:air?2:hop?3:GS&&u.glk>.01?4:5;   // (which kind of legs: animModel eases from one to the next)
   if(e.onGround){
     // each leg's half-cycle on the ground moves its foot back under the hip at a steady pace (the angle whose sine runs
     // evenly from sin A to -sin A, measured from straight down rather than from the leaning body), so the planted foot stays
@@ -7375,8 +7429,11 @@ function animModel(e,dt){
     L0.rotation.set(((1-jumpK)*-.18+jumpK*.32)*sf+f*(1+dv),0,(-.32*(1-jumpK)-.08*jumpK)*sf-.05*dv,'XYZ');L1.rotation.set(((1-jumpK)*-.18-jumpK*.12)*sf+g*(1+dv),0,(.32*(1-jumpK)+.08*jumpK)*sf+.05*dv,'XYZ');
     L0.k=(1.25*(1-jumpK)+.95*jumpK)*sf+.1*dv+f;L1.k=(1.15*(1-jumpK)+.5*jumpK)*sf+.1*dv-g}
   else if(hop){   // a jump on foot: one knee comes up on the way up, both legs reach down for the ground on the way down
-    const up=clamp(e.vel.y/4,-1,1),t=clamp(u.hopT/.12,0,1),k=t*t*(3-2*t);
-    L0.rotation.set((.2+.62*Math.max(0,up))*k,0,0,'XYZ');L1.rotation.set((-.14+.2*Math.max(0,up))*k,0,0,'XYZ');L0.k=(.25+1.15*Math.max(0,up))*k;L1.k=(.15+.35*Math.max(0,up))*k}
+    // running, it is a stride through the air: the leading leg reaches ahead, the other trails with its knee bent, and they
+    // close as the ground comes up (hs: how fast, as a part of a run; f, s: forward and sideways parts of it)
+    const up=clamp(e.vel.y/4,-1,1),v=Math.hypot(e.vel.x,e.vel.z),hs=Math.min(1,v/SPEED)*(1-.35*Math.max(0,-up)),kh=u.hopT<=dt?1:1-Math.exp(-dt*12),q=Math.max(0,up),a=u.hj?L1:L0,b=u.hj?L0:L1;   // (eased, so running into a wall in the air doesn't drop the legs at once)
+    u.hf=(u.hf||0)+((v>.2?fwd/v*hs:0)-(u.hf||0))*kh;u.hs=(u.hs||0)+((v>.2?lat/v*hs:0)-(u.hs||0))*kh;const f=u.hf,s=u.hs;
+    a.rotation.set(.2+.5*q+.32*f-u.pit,0,.22*s,'XYZ');b.rotation.set(-.12+.2*q-.5*f-u.pit,0,-.22*s,'XYZ');a.k=.25+1.05*q;b.k=.2+.35*q+.55*Math.abs(f)}
   else if(GS&&u.glk>.01)GS.legs(L0,L1,u,now,fl,e.glide);
   else{const gw=e.glide?Math.sin(now*.005)*.06*fl:0,h=Math.min(dt,.033);
     // gliding, the legs hang and trail; they swing like a pendulum out of a turn (u.ls), lagging the bank, and kick slowly
@@ -7556,13 +7613,16 @@ function updateCamera(dt){
     camera.lookAt(_cl.copy(_bp).addScaledVector(f,20).add(_ch.set(0,-4,0)));camDist=3.5;return;
   }
   const f=fwdOf(tgt.yaw,tgt.pitch),r=rightOf(tgt.yaw);
-  const head=_ch.set(tgt.pos.x,tgt.pos.y+(tgt.dn?.75:EYE),tgt.pos.z);   // (down: near the ground)
+  const head=_ch.set(tgt.pos.x,tgt.pos.y+(tgt.sy||0)+(tgt.dn?.75:EYE),tgt.pos.z);   // (down: near the ground)
   const airy=tgt.st==='fall'||tgt.st==='glide';
   // aiming: each weapon has its own distance and shoulder offset (the snipers go to the eye, behind the scope)
   const sw=ads&&w?w.as:.7;camSide+=(sw-camSide)*Math.min(1,dt*12);
-  const side=camSide>.02?raycast(arr(head),arr(r),camSide,null,false):null;const so=airy?0:side&&side.hit?Math.max(0,side.t-.25):camSide;
+  const side=camSide>.02?raycast(arr(head),arr(r),camSide,null,false):null;
+  // (touching down, the camera comes in from its place behind the glider over about a third of a second: camAir)
+  camAir=airy?1:ads||camAir<.01?0:camAir*Math.exp(-dt*7);
+  const so=(1-camAir)*(side&&side.hit?Math.max(0,side.t-.25):camSide);
   const pivot=_cp.copy(head).addScaledVector(r,so);
-  const want=airy?7:ads&&w?w.ad:4,back=_cb.copy(f).negate();
+  const near=ads&&w?w.ad:4,want=near+(7-near)*camAir,back=_cb.copy(f).negate();
   const res=raycast(arr(pivot),arr(back),want,null,false);
   const d=res.hit?Math.min(want,Math.max(.3,res.t-.25)):want;
   camDist=d<camDist?d:camDist+(d-camDist)*Math.min(1,dt*8);
@@ -7639,8 +7699,9 @@ function windFx(dt){
     windIM.setMatrixAt(i,_m4.compose(_wp,_wq,_ws.set(w.w,w.l,w.w)));const f=Math.sin(Math.PI*w.t)*.42*windK*(1+.7*dv);windIM.setColorAt(i,_col.setRGB(f,f,f))}
   windIM.instanceMatrix.needsUpdate=true;windIM.instanceColor.needsUpdate=true}
 /* ---------- main loop ---------- */
-let last=performance.now(),cpuMs=0;
+let last=performance.now(),cpuMs=0,frameN=0;
 function frame(now){
+  frameN++;
   const t0=performance.now();
   const raw=Math.min(1,Math.max(0,(now-last)/1000)),dt=Math.min(.05,raw);last=now;
   const running=state!=='menu'&&(!paused||online);
@@ -7784,7 +7845,8 @@ addEventListener('blur',clearInput);
 // slots along the top as buttons. Only on touch screens.
 let touchUI=matchMedia('(pointer: coarse)').matches&&!matchMedia('(any-pointer: fine)').matches;
 const tMove={on:false,x:0,y:0};
-function setTouchUI(on){touchUI=on;document.body.classList.toggle('touch',on);$('touchNote').hidden=!on;lastHud=''}
+function setTouchUI(on){touchUI=on;document.body.classList.toggle('touch',on);for(const k of BUILDS)$(on?'touch':'slots').appendChild($('slot'+k));   // on a touch screen the three pieces are round Place, by the thumb
+  $('touchNote').hidden=!on;lastHud=''}
 addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&!touchUI)setTouchUI(true)},true);
 const canAct=()=>canLook();
 function touchLook(dx,dy){if(!canAct())return;const k=.0042*sens*(camera.fov/72);player.yaw-=dx*k;player.pitch=clamp(player.pitch-dy*k,-1.45,1.45)}
@@ -7807,8 +7869,9 @@ dragLook($('tLook'));dragLook($('tFire'));
   stick.addEventListener('pointerup',end);stick.addEventListener('pointercancel',end);
 }
 function tButton(el,down,up){
-  el.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();initAudio();el.classList.add('on');down()});
-  const end=()=>{el.classList.remove('on');if(up)up()};
+  let n=0,at=-1;   // (let go before the game has drawn a picture, on a slow phone: the press lasts until it has)
+  el.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();initAudio();el.classList.add('on');n++;at=frameN;down()});
+  const end=()=>{el.classList.remove('on');if(!up)return;if(at!==frameN){up();return}const m=n;requestAnimationFrame(()=>{if(m===n)up()})};
   el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);el.addEventListener('lostpointercapture',end);
   el.addEventListener('contextmenu',e=>e.preventDefault());
 }

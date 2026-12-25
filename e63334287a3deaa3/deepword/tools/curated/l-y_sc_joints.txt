@@ -29,6 +29,17 @@ torso
 ball and socket joint
 hinge joint
 ear
+pinky
+big toe
+lower back
+heel
+pelvis
+--- 30
+index finger
+belly
+ankle joint
+ribs
+Bum
 
 [gem]
 sacroiliac joint
@@ -47,11 +58,9 @@ Proximal radioulnar joint
 Distal radioulnar joint
 Midcarpal joint
 Intercarpal joint
-Trapeziometacarpal joint
+Trapeziometacarpal joint|basal joint
 Distal interphalangeal joint|DIP joint
 Proximal interphalangeal joint|PIP joint
-MCP joint
-MTP joint
 Tibiofemoral joint
 Proximal tibiofibular joint
 Distal tibiofibular joint
@@ -84,7 +93,7 @@ Squamous suture
 Gomphosis
 Syndesmosis
 Synchondrosis
-Inner elbow
+Inner elbow|inside of elbow|inside of your elbow|inside of the elbow
 Antecubital fossa
 Popliteal fossa
 Groin
@@ -97,17 +106,13 @@ Trunk
 Midsection
 Midriff
 Lower spine
-Little finger
-Pointer finger
 Second toe
 Third toe
 Fourth toe
-Little toe
 Thumb knuckle
 Big toe joint
 Coccyx
 Sacrum
-Ball joint
 Patella
 Ankle mortise
 Midfoot
@@ -116,7 +121,6 @@ Hindfoot
 Lumbar vertebrae
 Cervical vertebrae
 Thoracic vertebrae
-Spinal disc
 Incudomalleolar joint
 Incudostapedial joint
 Cricoarytenoid joint
@@ -131,7 +135,6 @@ Jawline
 Fingertip joint
 Hand joints
 Foot joints
-Sacroiliac
 Inguinal fold
 Gluteal fold
 Back of the elbow
@@ -148,20 +151,15 @@ Knee hinge
 Small of the back
 Funny bone
 Inner knee
-Base knuckle
+Base knuckle|first knuckle
 Middle knuckle
 Index finger knuckle
 Elbow bend
 Spinal joints
-Vertebral joints
+Vertebral joints|intervertebral joint
 Bunion joint|first MTP joint
 Carpal joints
 Tarsal joints
-AC joint
-SC joint
-SI joint
-IP joint
-CMC joint
 Synarthrosis
 Amphiarthrosis
 Diarthrosis
@@ -188,3 +186,49 @@ Hip bone
 Pelvic joint
 Shoulder hinge
 Ear ossicles
+Mouth
+Bum|butt|buttocks|backside
+Lips|lip
+knee|nee|knee caps|bent knee
+elbow|elbo|elboe
+wrist|rist
+ankle|anckle|ankel
+hip|hipbone
+shoulder|sholder|sholders
+neck|kneck|nek
+waist|waistline|middle
+knuckles|nuckle|nuckles|knuckel
+spinal column|vertebral column
+jaw|jawbone|jaw bone
+toes|tippy toes|tiptoes|tip toes
+ball and socket joint|ball and socket|ball socket|ball joint
+hinge joint|hinge|hinge joints
+pivot joint|pivot
+vertebrae|vertebra|vertabrae|vertebre
+intervertebral disc|disc|disk|spinal disc
+arch of the foot|arch|foot arch
+ball of the foot|ball of foot
+back of the knee|back of knee|back of your knee
+stomach|tummy|your stomach
+pelvis|pelvic bone
+index finger|pointer finger
+pinky|little finger
+pinky toe|little toe
+sacroiliac joint|sacroiliac|si joint
+acromioclavicular joint|ac joint
+sternoclavicular joint|sc joint
+metacarpophalangeal joint|mcp joint
+metatarsophalangeal joint|mtp joint
+interphalangeal joint|ip joint
+carpometacarpal joint|cmc joint
+elbow joint|arm joint
+knee joint|leg joint
+hip joint|thigh joint
+spinal column|backbone|back bone
+ball and socket joint|socket joint
+
+[drop]
+chin to chest
+torso twist
+toes at the ball
+waistline

@@ -72,7 +72,7 @@ Prince Philip Cup
 Hunter seat
 Lance tent pegging
 Hunt chase
-Mounted fencing
+Mounted fencing|mounted combat
 Equestrian ballet|horse ballet
 Caballo bailador|dancing horse
 Ranch horse showing
@@ -82,7 +82,7 @@ Colt starting competition
 Futurity|cutting futurity
 Reining futurity
 Freestyle reining
-Horsemanship class
+Horsemanship class|horsemanship
 Cross country riding
 Grand prix dressage
 Young horse classes
@@ -99,8 +99,8 @@ Gymkhana
 Cross country jumping
 Combined driving
 Four in hand driving
-Coaching
-Horse ploughing|horse plowing
+Coaching|stagecoach
+Horse ploughing|horse plowing|ploughing|plowing
 Logging with horses|horse logging
 Mounted archery
 Mounted orienteering
@@ -115,7 +115,7 @@ Kok boru
 Ulak tartysh
 Tbourida|fantasia
 Equestrian vaulting
-Modern pentathlon
+Modern pentathlon|pentathlon
 Horseback riding|horse riding
 Pleasure riding
 Tetrathlon
@@ -140,7 +140,7 @@ Appaloosa racing
 Grand Prix show jumping
 Hunter derby
 Freestyle dressage|kur
-Wild horse racing
+Wild horse racing|wild horse race
 Ranch bronc riding
 Pig sticking
 Quadrille riding
@@ -148,10 +148,9 @@ Musical ride
 Draft horse pulling|horse pulling contest
 Pleasure driving
 Long distance riding
-Kentucky Derby
+Kentucky Derby|derby
 Grand National
 Hunt racing
-Point to point racing
 Harness driving
 Ice racing on horseback|horse ice racing
 Show driving
@@ -177,23 +176,17 @@ Doma clasica
 Acoso y derribo
 Charreada
 Coleadero
-Jaripeo
 Paso fino racing
 Turkish cirit|cirit|jereed
-Ice polo
-Horse archery
 Yabusame
 Kisha
-Equestrian endurance|endurance riding race
 Tevis Cup
 Mongol Derby
-Hunting on horseback
 Quarter mile racing
 Match racing
 Claiming race
 Handicap race
 Maiden race
-Hurdling
 Timber racing
 Cross country racing
 Arabian horse showing
@@ -207,3 +200,38 @@ Pairs driving
 Tandem driving
 Unicorn driving
 Shetland pony grand national
+Rejoneo|horseback bullfighting|bullfighting|bull fighting
+Sleigh racing|sleigh riding|sleigh ride
+Stag hunting
+Cattle drive|cattle herding|herding cattle
+Horse diving
+horseback archery|horse archery
+steeplechase|steeplechasing|steeplechase racing
+Point to Point|point to point racing
+hunting|hunt|hunting on horseback
+endurance riding|equestrian endurance|endurance horse racing|endurance racing|endurance riding race
+Hurdle racing|hurdling
+horse racing|racing
+show jumping|horse jumping|stadium jumping|horse jump
+eventing|three day eventing|3 day eventing
+dressage|dressage riding|dressage show
+bronc riding|bronco busting|bronco riding
+carriage driving|horse and cart racing|buggy racing|horse and buggy|wagon racing
+Pony trekking|horse trekking
+skijoring|horse skiing
+Trick riding|stunt riding
+Indian relay|horse relay|relay racing
+equestrian|pony riding|equastrian
+dressage|horse dancing
+eventing|three day event
+equestrian|equestrianism
+team roping|cattle roping
+jousting|medieval jousting
+horse racing|derby racing|triple crown
+
+[drop]
+cowboy action shooting
+trick roping
+steeplechasing
+steeplechase racing
+endurance horse racing

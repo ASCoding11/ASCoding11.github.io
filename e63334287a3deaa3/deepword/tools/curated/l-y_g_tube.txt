@@ -33,14 +33,14 @@ Wimbledon
 Knightsbridge
 Canary Wharf
 Stratford
-Greenwich
+Embankment
 --- 30
+North Greenwich
 
 [gem]
 Mornington Crescent
 Cockfosters
 Elephant & Castle
-Mudchute
 Theydon Bois
 Mansion House
 Barking
@@ -73,3 +73,88 @@ Aylesbury
 St Mary's|St Marys Whitechapel Road
 Tower of London
 King William Street
+New Cross
+New Cross Gate
+Surrey Quays|surrey docks
+Rotherhithe
+Shadwell
+Watford Junction
+Watford High Street
+Drayton Park
+Essex Road
+South Acton
+Bushey
+Carpenders Park
+Headstone Lane
+Southall
+Hayes
+Hanwell
+West Drayton
+Langley
+Slough
+Windsor
+Southend Central|southend
+Leigh-on-Sea
+Shoeburyness
+Waddesdon Road
+King's Cross|kings x|st pancras|saint pancras|kings cross station
+Baker Street|baker st
+Piccadilly Circus|piccadilly|picadilly|piccadily
+Oxford Circus|oxford street|oxford st
+Bond Street|bond st
+Leicester Square|leicester sq|lester square
+Liverpool Street|liverpool st
+Camden Town|camden
+Heathrow|heathrow airport|terminal 5
+South Kensington|south ken
+High Street Kensington|high street ken|high st ken|high st kensington|kensington
+Tottenham Court Road|tottenham court rd
+Hyde Park Corner|hyde park
+Wembley Park|wembley
+Highbury & Islington|highbury|islington
+Elephant & Castle|elephant|elephant and the castle
+High Barnet|barnet
+Harrow-on-the-Hill|harrow
+Ealing Broadway|ealing
+Fulham Broadway|fulham
+Kew Gardens|kew
+Holloway Road|holloway
+Walthamstow Central|walthamstow
+Hendon Central|hendon
+Marylebone|marleybone|marlybone
+St. James's Park|st james park|saint james park
+Sloane Square|sloan square
+Edgware|edgeware
+Edgware Road|edgeware road
+Bow Road|bow
+Hampstead|hampsted
+Bank|bank monument|bank and monument
+Waterloo|waterloo station
+Embankment
+Euston Square
+Shepherd's Bush|sheperds bush|shepards bush
+Highgate
+North Greenwich|greenwich|the o2|o2
+Clapham Common|clapham
+Tooting Broadway|tooting
+
+[drop]
+Charing Cross|embankment
+Euston|euston square
+Archway|highgate
+greenwich
+Shepherd's Bush Market|shepherds bush
+mudchute
+kensington
+paddenswick road
+rylett road
+elm grove
+elm farm
+collingwood road
+cannon hill
+emlyn road
+heathfield terrace
+st katharine docks
+surrey docks north
+millwall
+beckton

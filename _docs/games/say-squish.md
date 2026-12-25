@@ -12,6 +12,7 @@ the same room, held upright (December 2026).
 Everybody is a bean on a photographer's stage. A photo is taken every few seconds, and you score for how much of your
 face is in it. Left thumb moves, HOP jumps. Standing still makes you smile, but smiles go stale. Landing on somebody
 squashes them flat, and hopping into them knocks them over. The last page is the album of every photo, with captions.
+Everybody can put a heart on one photo; the one with the most is the Photo of the Night, big on the saved picture.
 
 ## Rounds
 
@@ -60,6 +61,8 @@ database rules allow it). When it opens to everyone, add `sq` to that list and t
 - Your own bean moves on your phone straight away and is nudged to where the runner has it (`mend`); the others are
   drawn a moment in the past with `../netsmooth.js`. Hops are counted, not sent as "down now", so none gets lost.
 - The runner picks each caption and sends it with the photo, so everybody laughs at the same words.
+- Hearts: each phone writes its own in its node (`f`, "show:round.shot") and counts everybody's itself (`night` in
+  `album.js`; two photos with as many hearts: the funnier one). Nothing is stored. On your own it says "Your favourite".
 - Updates are about 1.6 KB at most with eight people (the relay's limit is 4 KB), 15 a second in a round.
 - If the relay can't be reached it says so and stays on the menu. It does not switch to Firebase by itself: half the
   room would end up somewhere else.

@@ -56,7 +56,6 @@ Kuala Lumpur
 Malaysia
 Baku
 Azerbaijan
-Lusail International Circuit|lusail
 Qatar
 Bahrain International Circuit
 Sakhir
@@ -77,10 +76,8 @@ Morocco
 Casablanca
 Argentina
 Buenos Aires
-Autodromo Oscar Galvez
+Autodromo Oscar Galvez|autodromo oscar y juan galvez
 Mugello
-Nurburg
-TI Circuit Aida|aida
 South Africa
 East London
 Switzerland
@@ -100,45 +97,86 @@ Circuit de Monaco
 Rio de Janeiro
 Bowmanville
 Saint-Jovite
-Indianapolis Motor Speedway
-Valencia Street Circuit
+Indianapolis Motor Speedway|indy
 Pedralbes
 Porto
 Lisbon
 Pescara Circuit
 Liverpool
 Dijon-Prenois
-Reims-Gueux
 Rouen-Les-Essarts
 Charade Circuit
 Bugatti Circuit
-Nivelles-Baulers
-Heusden-Zolder
 Francorchamps
 Hockenheim
 Berlin
 A1-Ring
-Scandinavian Raceway
 Johannesburg
 Midrand
-Riverside International Raceway
 Fuji Speedway
-Okayama International Circuit
-Canadian Tire Motorsport Park|mosport park
-Circuit Mont-Tremblant
-Autodromo Nelson Piquet
 Detroit street circuit
-Adelaide Street Circuit
 Korea International Circuit
-Abu Dhabi Yas Island|yas island
-Kyalami Grand Prix Circuit
 Mexico City Grand Prix
 Sao Paulo Grand Prix
 United States Grand Prix West|us grand prix west
-Grand Prix of Europe
-Losail International Circuit
 Doha
-Riyadh
-Albert Park Circuit
-Melbourne Grand Prix Circuit
 Mogyorod
+European Grand Prix|grand prix of europe|european gp|european|europe
+Yas Marina Circuit|abu dhabi yas island
+Losail|lusail international circuit|losail international circuit
+Albert Park|albert park circuit|melbourne grand prix circuit
+Okayama|okayama international circuit|ti circuit aida
+Kyalami|kyalami grand prix circuit
+Jacarepaguá|autodromo nelson piquet|autodromo internacional nelson piquet|nelson piquet
+Mosport|canadian tire motorsport park
+Mont-Tremblant|circuit mont tremblant
+Reims|reims gueux|circuit de reims gueux
+Nivelles|nivelles baulers
+Zolder|heusden zolder|circuit zolder
+Riverside|riverside international raceway
+Nürburgring|nurburg|the ring
+Anderstorp|scandinavian raceway
+Adelaide|adelaide street circuit
+Valencia|valencia street circuit
+Monaco Grand Prix|monaco gp|monte carlo gp|principality of monaco
+British Grand Prix|british gp|british|uk|silverstone gp
+Miami Grand Prix|miami gp|miami gardens
+Las Vegas Grand Prix|las vegas gp|vegas gp
+Italian Grand Prix|italian gp|italian|monza gp|temple of speed
+Japanese Grand Prix|japanese gp|japanese
+Australian Grand Prix|australian gp
+United States Grand Prix|us gp|usa gp|us|america|austin gp
+Canadian Grand Prix|canadian gp|canadian|montreal gp
+Brazilian Grand Prix|brazilian gp|brazilian|brazil gp|sao paulo gp
+Singapore Grand Prix|singapore gp
+Mexican Grand Prix|mexican gp|mexican|mexico gp|mexico city gp
+Abu Dhabi Grand Prix|abu dhabi gp|uae|emirates
+Spanish Grand Prix|spanish gp|spanish
+Bahrain Grand Prix|bahrain gp
+Belgian Grand Prix|belgian gp|belgian
+Dutch Grand Prix|dutch gp|dutch|holland
+Austrian Grand Prix|austrian gp
+Saudi Arabian Grand Prix|saudi arabian gp|saudi|saudi gp|saudi arabia gp
+Chinese Grand Prix|chinese gp|chinese|china gp
+Azerbaijan Grand Prix|azerbaijan gp|baku gp|azeri
+Qatar Grand Prix|qatar gp
+French Grand Prix|french gp|french
+German Grand Prix|german gp
+Emilia Romagna Grand Prix|emilia romagna gp|imola gp|autodromo enzo e dino ferrari
+Russian Grand Prix|russian gp
+Portuguese Grand Prix|portuguese gp|portuguese
+Turkish Grand Prix|turkish gp|turkish
+Malaysian Grand Prix|malaysian gp
+Korean Grand Prix|korean gp|korean
+Styrian Grand Prix|styrian gp|styrian
+Sakhir Grand Prix|sakhir gp
+Indian Grand Prix|indian gp|indian
+Argentine Grand Prix|argentine gp|argentinian gp|argentinian
+San Marino Grand Prix|san marino gp
+South African Grand Prix|south african gp|south african
+Luxembourg Grand Prix|luxembourg|luxembourg gp
+Swiss Grand Prix|swiss gp|swiss
+Swedish Grand Prix|swedish gp|swedish
+Tuscan Grand Prix|tuscan gp|tuscan
+Circuit of the Americas|circuit of america
+Circuit de Barcelona-Catalunya|barcelona catalunya grand prix|barcelona grand prix|barcelona gp

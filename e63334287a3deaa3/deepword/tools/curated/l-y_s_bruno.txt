@@ -4,31 +4,50 @@ list: y_s_bruno
 [said]
 Uptown Funk
 Just the Way You Are
-Grenade
+Sugar
 --- 3
-The Lazy Song
+Grenade
+Moves Like Jagger
 APT.
 Die with a Smile
 24K Magic
-Treasure
+Girls Like You
 Locked Out of Heaven
-That's What I Like
 --- 10
+The Lazy Song
+That's What I Like
+Treasure
+Memories
+Payphone
+She Will Be Loved
+This Love
+Maps
 When I Was Your Man
 Count on Me
 Marry You
-Leave the Door Open
-Finesse
+One More Night
+Animals
 Talking to the Moon
+Leave the Door Open
 It Will Rain
-Smokin Out the Window
+I Just Might
 Versace on the Floor
+Finesse
+Sunday Morning
+--- 30
+Smokin Out the Window
 Runaway Baby
 Skate
 Billionaire
 Nothin' on You
 Risk It All
-I Just Might
+Harder to Breathe
+Makes Me Wonder
+Misery
+What Lovers Do
+Don't Wanna Know
+Beautiful Mistakes
+Gorilla
 
 [gem]
 Chunk
@@ -57,3 +76,71 @@ One Light
 Lovesick
 Button
 Convince Me Otherwise
+Cha Cha Cha
+God Was Showing Off
+Why You Wanna Fight?|why you wanna fight
+On My Soul
+Something Serious
+Nothing Left
+Dance with Me
+Hideaway
+Yes I Did
+I Like It
+Burn Burn Burn
+Jealousy Problems
+My Love
+California
+Cigarettes
+Ice Cream
+Lost Stars
+Blow
+3D
+Love
+Can't Come Back to Me
+That's Why I Love You
+Come to Brazil
+Wavin' Flag|waving flag
+Heroine
+Figure It Out
+Infatuation
+Is Anybody Out There
+Losing My Mind
+Miss You, Love You|miss you love you
+No Curtain Call
+Ragdoll
+Story
+Take What You Want
+The Air That I Breathe
+The Way I Was
+Until You're Over Me
+Woman
+Pure Imagination
+Lovely Day
+The Way You Look Tonight
+Come Away to the Water
+Kiss
+Three Little Birds
+Uptown Funk|uptown|uptown funk you up
+Just the Way You Are|the way you are|just the way u are
+Grenade|granade
+APT.|apartment|apateu|a p t
+24K Magic|24 karat magic|24 carat magic|twenty four karat magic|24 magic
+Locked Out of Heaven|locked out|locked outta heaven
+That's What I Like|what i like
+When I Was Your Man|i was your man|your man|when i was your men
+Marry You|marry me
+Leave the Door Open|door open|leave the door
+Talking to the Moon|talk to the moon
+Versace on the Floor|versace
+Sugar|suger
+Moves Like Jagger|moves like jager|move like jagger
+Harder to Breathe|harder to breath
+One More Night|just one more night
+Girls Like You|girls like u
+This Summer's Gonna Hurt|this summer|this summers gonna hurt like
+Happy Christmas (War Is Over)|happy christmas|happy xmas
+Won't Go Home Without You|wont go home
+Animals|animal
+Smokin Out the Window|smokin out the windows
+Grenade|catch a grenade
+Marry You|i think i wanna marry you

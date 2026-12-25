@@ -30,6 +30,15 @@ Snake
 Camel pose
 Duck walk
 Fish pose
+Frog pose
+Kangaroo hop
+Dolphin pose
+Penguin walk
+--- 30
+Lion dance
+Elephant walk
+Butterfly kick
+Dragon dance
 
 [gem]
 Upward dog
@@ -52,7 +61,7 @@ Sleeping pigeon
 Flying pigeon
 Bird of paradise|bird of paradise pose
 Horse stance|horse pose|horse riding stance
-Tiger pose
+Tiger pose|tiger
 Gorilla pose
 Seal pose
 Caterpillar pose
@@ -62,7 +71,7 @@ King cobra
 Lion's breath|lions breath
 Cat camel|cat camel stretch
 # Exercises and gym moves.
-Dead bug
+Dead bug|bug|cockroach
 Frog pump|frog pumps
 Frog crunch
 Frog press
@@ -110,7 +119,7 @@ Crane stance
 Tiger claw
 Snake fist
 Eagle claw
-Leopard style|leopard fist
+Leopard style|leopard fist|leopard
 Dragon style
 Crane style
 Dragon claw
@@ -142,14 +151,14 @@ Dragon suplex
 Dragon sleeper
 Dragon screw
 Butterfly suplex
-Octopus hold
+Octopus hold|octopus
 Cobra clutch
 Cobra twist
 Scorpion deathlock
 Snake eyes
 Cattle mutilation
 Liontamer|lion tamer
-Gator roll
+Gator roll|crocodile roll
 Crab ride
 Duck under
 Spider guard
@@ -202,8 +211,8 @@ Monkey fist
 Snake hand
 Tiger mouth
 Macaquinho
-Gazelle
-Bat hang
+Gazelle|gazelle punch
+Bat hang|bat
 Eagle defense
 Tamedog
 Herringbone
@@ -215,7 +224,67 @@ Dog bite
 Golden duck
 Ostrich
 Buzzard
-Crab crawl
 Seal push-up|seal push up
 Shrimp escape
 Goose step
+Buffalo
+Swan Lake
+Jitterbug
+Tarantella
+Turtle freeze
+Leopard crawl
+Salmon ladder
+Jellyfish float|jellyfish
+Downward dog|down dog
+Pigeon pose|pigeon|pigeon stretch
+Butterfly stretch|butterfly pose
+Camel pose|camel
+Fish pose|fish
+Frog pose|frog stretch
+Locust pose|locust
+Dolphin pose|dolphin
+Crane pose|crane
+Peacock pose|peacock
+Turtle pose|turtle
+Sphinx pose|sphinx
+Dragon pose|dragon
+Crab walk|crab|crab position|crab crawl
+Kangaroo hop|kangaroo
+Spider-Man push-up|spiderman
+Spider crawl|spider
+Chicken dance|duck dance|bird dance|birdie song|chicken
+Butterfly|butterfly swim
+Seal walk|seal
+Monkey kung fu|monkey style
+Mantis style|mantis|praying mantis
+Shark pose|shark
+King pigeon pose|king pigeon
+Elephant walk|elephant
+Swan pose|swan
+Crocodile pose|crocodile
+Cow pose|cow
+Cat-cow|cat
+Flamingo stand|flamingo pose
+Rooster pose|rooster
+Cricket pose|cricket
+Grasshopper pose|grasshopper
+Ape walk|ape
+Tiger bend|tiger push up
+Cobra|cobra stretch
+Scorpion kick|scorpion save
+Cat leap|cat hang
+Duck walk|duck
+Stork stand|stork|stork pose
+Bee breath|bumblebee
+Snake|snake pose
+Frog jump|frog leap
+Puppy pose|puppy
+Rabbit pose|rabbit
+Lion pose|lion
+Bear crawl|bear
+Bunny hop|bunny
+Donkey kick|donkey
+Doggy paddle|dog paddle
+
+[drop]
+dog paddle

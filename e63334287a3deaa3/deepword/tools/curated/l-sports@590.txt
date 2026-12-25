@@ -55,8 +55,6 @@ rackets
 [lure]
 underwater hockey
 
-[deep]
-
 [gem]
 shinty
 bandy
@@ -356,5 +354,16 @@ rapier fencing
 devil sticks
 stick pull
 wheelchair fencing
-
-[drop]
+base ball
+soft ball
+lacross
+badmitton
+ping pong
+hockey on grass
+pickle ball
+racketball
+squash rackets
+unihockey
+rounder
+t ball
+wiffle

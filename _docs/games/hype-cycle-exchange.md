@@ -33,3 +33,5 @@ screen there. `why(btn, text)` in `index.html` draws it, the Daily Challenge use
 `window.HCE.why`, and it goes away on the next trade, when the number changes and when the round changes. It is
 hidden on a computer (`.why`, shown only for `pointer:coarse`). Joining a class game on a phone starts at the top of
 the game, not where the Join form was, and the floating "Bought 10 SNAK" stays on the screen.
+
+**The notch:** the page's side padding is at least the phone's own side margins (`safe-area-inset-left/right`).

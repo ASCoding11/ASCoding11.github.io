@@ -118,7 +118,7 @@ hand a few millimetres off line scores 4 to 6 shooting straight and 12 with bank
 bot 12.
 
 **Drawing**: upright screens show the table standing up with P1 at the bottom, wide ones lay it on its side with P1
-on the left (`layout()`, `tableXf()`, `toTable()`); keys and sticks push in screen directions, turned into table
+on the left (`layout()`, `tableXf()`, `toTable()`), clear of the notch and the home bar (`--sat` and the others); keys and sticks push in screen directions, turned into table
 directions to match. The still parts (room, rim, surface, air holes, markings, slots) are painted once per table and
 size into one canvas. Three tables (Classic: cream surface, wooden rim; Ice: a pale rink with skate scratches;
 Sunset: warm in the middle and violet at both ends, with a low banded sun on the centre line), a look only. The
@@ -126,6 +126,9 @@ score is printed faintly in each half of the table; the bar at the top also show
 mode. Juice: sparks and a ring at each hit, scaled to its speed, a tapering streak behind a fast puck (each table's
 own colour, `streak`), a flash of the scorer's colour with the slot lighting up, a small shake on hard hits and
 goals.
+
+**Controllers** go through [controls.js](../site/controls.md) (`PAD`): with two players `PAD.seat` gives each their own, with one `PAD.me` is the
+one in use. The shared script moves through the menus, starting on the mode you played last.
 
 **Smoothness**: the match moves in 1/120 s steps and the puck and mallets are drawn between the last two
 (`setView()`), so they glide on 75, 90 and 144 Hz screens too. **First match**: no help page first; you start with
@@ -201,3 +204,5 @@ the Locker's files. A test hook (`window.__gp`: `start(cfg)`, `cfgFor(mode)`, `G
 `navigator.webdriver` is set. It has Spanish: its words are in `glidepuck/es.js` (lang.js).
 
 **Short screens:** `#lvlSeg` (the four bot levels) shares out the card's width, so Expert isn't cut off sideways.
+
+**The notch:** on short screens `.ov` keeps at least the phone's own side margins (`safe-area-inset-left/right`).

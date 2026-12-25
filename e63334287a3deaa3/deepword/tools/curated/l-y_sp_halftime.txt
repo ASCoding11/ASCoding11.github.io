@@ -1,5 +1,5 @@
 list: y_sp_halftime
-# Name a singer, band or star who has performed at a Super Bowl halftime show or sung the national anthem there
+# Name a singer, band or star who has performed at the Super Bowl (halftime show or before the game)
 
 [said]
 Beyoncé
@@ -35,6 +35,10 @@ Red Hot Chili Peppers
 Paul McCartney
 U2
 --- 30
+Adam Levine
+Chris Martin
+Mick Jagger
+Steven Tyler
 
 [gem]
 Up with People
@@ -99,3 +103,111 @@ Dr. John|dr john
 Hamilton cast
 Phillipa Soo
 Renée Elise Goldsberry|renee elise goldsberry
+Adam Levine
+Chris Martin
+Mick Jagger|jagger
+Keith Richards
+Steven Tyler
+Joe Perry
+Bono
+The Edge
+Anthony Kiedis|kiedis
+Flea
+Roger Daltrey
+Pete Townshend|pete townsend
+Joey Fatone
+Lance Bass
+JC Chasez
+Chris Kirkpatrick
+Nick Carter
+Natalie Maines
+Donnie Wahlberg
+Taboo
+apl.de.ap|apl de ap|apl
+Steven Van Zandt|little steven|stevie van zandt|miami steve
+Clarence Clemons|big man
+Max Weinberg
+Billy Gibbons
+Dan Aykroyd|dan akroyd
+John Goodman
+Jim Belushi|james belushi
+Cirque du Soleil|cirque
+George Burns
+Mickey Rooney
+Lionel Hampton
+Woody Herman
+Anita Bryant
+Mercer Ellington
+Marguerite Piazza
+Vikki Carr
+Tom Sullivan
+Leslie Easterbrook
+The Miami Horns|miami horns
+The Merrymen|merrymen
+Gramacks
+Tops in Blue
+Boston Pops|boston pops orchestra
+Kenny G
+Jasmine Cephas Jones
+Halle Bailey
+Daniel Durant
+Justina Miles
+Warren Snipe|wawa
+Christine Sun Kim
+Sandra Mae Frank
+Rihanna|riri|rhianah|rihana
+Beyoncé|beyonce knowles|queen bey|bey
+Kendrick Lamar|kendrick|k dot|kdot
+Bruno Mars|bruno
+Lady Gaga|gaga
+Michael Jackson|mj|king of pop
+Justin Timberlake|jt|timberlake
+Maroon 5|maroon five
+Eminem|slim shady
+Snoop Dogg|snoop
+Dr. Dre|dre
+Bad Bunny|benito
+Janet Jackson|janet
+Whitney Houston|whitney
+Mary J. Blige|mary j
+50 Cent|fiddy|fifty cent|fiddy cent
+Alicia Keys|alicia
+Red Hot Chili Peppers|rhcp|chili peppers|peppers|the chili peppers
+Paul McCartney|mccartney
+Jennifer Lopez|jenny from the block
+Chris Stapleton|stapleton
+New Kids on the Block|nkotb|new kids
+Missy Elliott|missy|missy elliot
+Bruce Springsteen|springsteen|the boss|bruce
+Britney Spears|britney|brittney spears|brittany spears|brittany
+Christina Aguilera|christina|xtina|christina agulera|christina aguilara
+Enrique Iglesias|enrique
+Boyz II Men|boyz 2 men|boys ii men|boys 2 men|boyz to men|boys to men
+Smokey Robinson|smokey
+Nicki Minaj|nicki|nicky minaj
+CeeLo Green|cee lo|ceelo|cee lo green
+Shania Twain|shania
+Reba McEntire|reba|reba mcintyre
+Lil Jon|lil john
+Ludacris|luda
+Samuel L. Jackson|samuel jackson|uncle sam|sam jackson
+Mustard|dj mustard
+Mariah Carey|mariah
+Aretha Franklin|aretha
+Stevie Wonder|stevie
+Garth Brooks|garth
+Harry Connick Jr|harry connick
+Backstreet Boys|backstreet
+Grambling State marching band|grambling|grambling state|grambling band
+Green Day|greenday
+Tina Turner|tina tuner
+Santana|carlos santana
+Michelle Branch
+Journey|journey band
+Keith Urban|kieth urban
+KISS|kiss band
+Gretchen Wilson
+Charlie Daniels|charlie daniels band
+Joss Stone
+India.Arie|india arie
+Earth, Wind & Fire|earth wind and fire|earth wind fire

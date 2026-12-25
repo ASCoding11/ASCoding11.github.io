@@ -35,6 +35,17 @@ Maltipoo
 Lhasa Apso
 Cairn terrier
 --- 30
+Toy dog
+Sheltie
+Miniature pinscher
+Pomsky
+Cockapoo
+Puggle
+Fox terrier
+Teacup Yorkie
+Teacup Chihuahua
+Morkie
+Border terrier
 
 [gem]
 Affenpinscher
@@ -66,7 +77,7 @@ English Toy Terrier
 Mountain Feist|feist
 Treeing Feist
 Toy Australian Shepherd|toy aussie
-Toy American Eskimo|miniature american eskimo
+Toy American Eskimo|miniature american eskimo|mini american eskimo|mini eskie
 Alaskan Klee Kai|klee kai
 Kromfohrlander
 Danish-Swedish Farmdog|danish swedish farmdog
@@ -115,11 +126,10 @@ Petite Goldendoodle
 Teddy bear dog
 Toy schnauzer
 Japanese Spaniel
-Toy spaniel
+Toy spaniel|spaniel
 Pom
 Yorkie
 Frenchie
-Doxie|wiener dog|sausage dog
 Mini schnauzer
 Min pin|minpin
 Italian Greyhound|iggy
@@ -128,7 +138,7 @@ Dachshund mix
 Jack Russell mix
 Chihuahua mix
 Toy terrier
-Miniature husky
+Miniature husky|mini husky|miniature siberian husky
 Shiba
 Miniature collie|mini sheltie
 Miniature Australian Labradoodle
@@ -149,11 +159,47 @@ Border Jack
 Pocket bully
 Pocket pitbull
 Hairless Chinese crested
-Bichon Havanais
 Belgian Toy Griffon
-Bichon Maltais
 Russkiy Toy|russkiy toy terrier
 Zwergspitz
 Kleinspitz
-Swedish Lapphund
 Mini Bulldog|miniature english bulldog
+Toy dog|toy|toy breed|lap dog|lapdog|purse dog|handbag dog|teacup|teacup dog
+Dachshund|daschund|dashound|dash hound|dachund|wiener|weiner|weenie dog|hot dog|sausage|weiner dog|doxie
+Miniature schnauzer|schnauzer
+Cairn terrier|toto
+Sealyham terrier|sealyham
+Mini Aussie|mini australian shepherd
+Cavalier King Charles spaniel|king charles|king charles cavalier|blenheim
+Chihuahua|chi|tshiwawa|tshwawa|taco bell dog|chiwahwah
+Pomeranian|pomerian
+Boston terrier|boston|bostie
+Toy Mi-Ki|mi-ki|miki
+Teacup Yorkie|mini yorkie|toy yorkie
+Yorkshire terrier|yorkshire
+Westie|west highland terrier|poltallock terrier|poltalloch terrier
+Biewer Terrier|biewer yorkshire terrier
+Havanese|bichon havanais
+Maltese|bichon maltais
+bolognese|bichon bolognese
+Corgi|pembroke welsh corgi
+Bulldog|english bulldog|british bulldog
+
+[drop]
+west highland terrier
+biewer yorkshire terrier
+bichon bolognese
+miniature siberian husky
+pembroke welsh corgi
+australian shepherd
+wirehaired pointing griffon
+kerry beagle
+griffon bleu de gascogne
+griffon fauve de bretagne
+guatemalan dogo
+gull terrier
+gro spitz
+golden sheltie
+standard schnoodle
+sharpull terrier
+Cavalier King Charles spaniel|english toy terrier

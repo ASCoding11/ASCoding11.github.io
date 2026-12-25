@@ -52,6 +52,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--acc-2);outline-offs
 .ib:hover{background:rgba(255,255,255,.12)}
 .ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .ib .off{display:none}
+body.touch .ib{width:42px;height:42px}
 body.muted .ib .on{display:none}
 body.muted .ib .off{display:block}
 #mid{flex:1;min-width:0;display:flex;justify-content:center;pointer-events:none}
@@ -108,6 +109,7 @@ body.oldrules .tm .stb{left:12px}
 .ghost:hover{background:rgba(255,255,255,.12)}
 .small{display:inline-flex;align-items:center;justify-content:center;width:auto;padding:7px 14px;font-size:15px}
 body.touch .kbonly{display:none!important}
+body.pad #pauseKeys{display:none}
 .touchonly{display:none!important}
 body.touch .touchonly{display:revert!important}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:rgba(0,0,0,.18)}
@@ -292,6 +294,7 @@ body.touch .gp{display:none}
 body.touch.playing #touch{display:block}
 #tStick{position:absolute;left:calc(18px + env(safe-area-inset-left));bottom:calc(18px + env(safe-area-inset-bottom));width:150px;height:150px;border-radius:50%;
   border:2px solid rgba(255,255,255,.55);background:radial-gradient(circle,rgba(255,255,255,.06),rgba(14,12,26,.42));pointer-events:auto;touch-action:none}
+#tStick::before{content:'';position:absolute;inset:-26px;border-radius:50%}   /* a thumb that lands beside it still counts */
 #tKnob{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(255,255,255,.82);box-shadow:0 3px 0 rgba(0,0,0,.35);pointer-events:none}
 .tb{position:absolute;pointer-events:auto;touch-action:none;display:flex;align-items:center;justify-content:center;border-radius:50%;border:2px solid rgba(255,255,255,.75);
   background:rgba(14,12,26,.42);color:#fff;font:400 14px var(--f-d);letter-spacing:.04em;padding:0;-webkit-user-select:none;user-select:none;box-shadow:0 3px 0 rgba(0,0,0,.35)}
@@ -399,12 +402,26 @@ html[lang="es"] #tBrace{font-size:12px;letter-spacing:.01em}
   .box th,.box td{padding:2px 6px}
   #banner .t{font-size:40px}
 }
+@media (orientation:landscape) and (max-height:420px){          /* a phone on its side: the bout button in view as the tournament opens */
+  #tourOv .panel{padding:8px 16px 10px}
+  #tourOv .btns{flex-direction:row;position:sticky;bottom:-10px;margin:0 -4px;padding:6px 4px 10px;background:linear-gradient(180deg,rgba(28,23,44,0),#1c172c 8px)}
+  #tourOv .cta{flex:1}
+  #tourOv .row2{flex:1.4}
+  #tourOv .ghost{padding:8px 6px;font-size:14px;white-space:nowrap}
+  .trk{margin-bottom:5px}
+  .days{grid-template-columns:repeat(15,1fr);max-width:520px;margin-bottom:5px}
+  .trec{font-size:30px}
+  .tmsg{margin-bottom:5px}
+  .topp{margin:0;padding:3px 12px}
+  .topp canvas{width:52px;height:52px}
+}
 
 /* Controls panel (../keybinds.js) */
 :root{--kb-bg:var(--panel);--kb-fg:var(--ink);--kb-muted:var(--ink-2);--kb-line:var(--line);--kb-accent:var(--acc);--kb-accent-ink:#3a1600;--kb-warn:#ff8f7a;
   --kb-border:1px solid var(--line);--kb-radius:20px;--kb-key-radius:10px;--kb-key-border:1px solid var(--line);--kb-key-bg:rgba(255,255,255,.08);
   --kb-font:var(--f-u);--kb-font-display:var(--f-d);--kb-font-key:var(--f-u);--kb-key-weight:800;--kb-title-size:28px;--kb-title-track:.02em;--kb-title:var(--acc-2);
   --kb-backdrop:rgba(10,8,20,.62);--kb-blur:5px;--kb-pad:20px 22px 18px;--kb-width:520px}
+@media (pointer:coarse){#name,#room,#lobLink{font-size:16px}}   /* under 16 px an iPhone zooms in when you tap the box, and stays zoomed */
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="ringout" defer></script>
 <script src="/e63334287a3deaa3/gameshop.js" data-game="ringout" data-name="Sumo Duel" data-looks="../look2d.js locker.js" data-locker="#lockBtn" defer></script> <!-- the shop in this game (gameshop.js) -->
@@ -534,6 +551,7 @@ html[lang="es"] #tBrace{font-size:12px;letter-spacing:.01em}
     <div class="panel" role="dialog" aria-modal="true" aria-labelledby="pauseT">
       <h2 id="pauseT">Paused</h2>
       <div class="kb2 kbonly" id="pauseKeys"></div>
+      <div data-pad-list hidden></div>
       <div class="btns">
         <button class="cta" id="resumeBtn" type="button">Resume</button>
         <div class="row2"><button class="ghost" id="pRestart" type="button">Restart</button><button class="ghost" id="pMenu" type="button">Menu</button></div>
@@ -605,6 +623,7 @@ html[lang="es"] #tBrace{font-size:12px;letter-spacing:.01em}
   </dl>
 </template>
 <script src="../keybinds.js"></script>
+<script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
 <script src="../netsmooth.js"></script>
 <script id="core">
 /* Sumo Duel core: the whole match (ring, wrestlers, moves, the edge and the bots) as plain functions on plain objects,
@@ -2262,10 +2281,11 @@ function hud() {
   gripPanels();
 }
 // ---- what the three buttons do in a grip: a small panel naming your keys (on touch, the buttons change their words)
-var GACT = [['shove', 'Throw', 'beats a hard push', 'tShove'], ['brace', 'Dig in (hold)', 'stops a throw', 'tBrace'], ['step', 'Break free', 'let go and hop clear', 'tStep']], PADK = { shove: 'A', brace: 'X', step: 'B' };
+var GACT = [['shove', 'Throw', 'beats a hard push', 'tShove'], ['brace', 'Dig in (hold)', 'stops a throw', 'tBrace'], ['step', 'Break free', 'let go and hop clear', 'tStep']], PADK = { shove: 'a', brace: 'x', step: 'b' };
 var LASTIN = { seat: 0, pad: [false, false] };
+function padName(seat, b) { return (PAD.seat[seat] || PAD).name(b); }   // by the print on that player's own controller
 function keyName(seat, act) {
-  if (LASTIN.pad[seat]) return PADK[act];
+  if (LASTIN.pad[seat]) return padName(seat, PADK[act]);
   if (touchPlay()) { var gp = G.S && G.S.P[G.me || 0].st === 'grip'; return TX(act === 'shove' ? (gp ? 'THROW' : 'SHOVE') : act === 'brace' ? (gp ? 'DIG IN' : 'BRACE') : gp ? 'BREAK' : 'STEP'); }
   return KB.label('p' + (seat + 1) + act, ' / ', ' ', 1);
 }
@@ -2286,7 +2306,7 @@ function gripPanels() {
       for (var a = 0; a < 3; a++) { if (el.children[a]) { var hk = 'gh' + i + a, h = a === hint; if (HC[hk] !== h) { HC[hk] = h; el.children[a].classList.toggle('hot', h); if (touchPlay()) $(GACT[a][3]).classList.toggle('hot', h); } } }
     }
     if (!on) continue;
-    var ks = two ? i : LASTIN.seat, key = [two, ks, LASTIN.pad[ks], KB.label('p' + (ks + 1) + 'shove', '', '', 1), LANGK()].join();
+    var ks = two ? i : LASTIN.seat, key = [two, ks, LASTIN.pad[ks] && padName(ks, 'a'), KB.label('p' + (ks + 1) + 'shove', '', '', 1), LANGK()].join();
     if (HC['gk' + i] === key) continue; HC['gk' + i] = key;
     el.className = 'gp' + (two ? ' g' + (i + 1) : '');
     el.innerHTML = GACT.map(function (q) { return '<span><kbd>' + esc(keyName(ks, q[0])) + '</kbd><b style="font-weight:400">' + esc(TX(q[1])) + '<small>' + esc(TX(q[2])) + '</small></b></span>'; }).join('');
@@ -2466,7 +2486,7 @@ addEventListener('keydown', function (e) {
   if ((code === 'Enter' || code === 'NumpadEnter') && !(e.target && e.target.closest && e.target.closest('button,a,input'))) onEnter();
 });
 addEventListener('keyup', function (e) { delete keys[e.code]; });
-addEventListener('blur', function () { keys = {}; TCH.mx = TCH.my = TCH.br = 0; touchOff(); });
+Controls.letGo(function () { keys = {}; TCH.mx = TCH.my = TCH.br = 0; touchOff(); });
 function seatIn(s) {
   var pre = 'p' + (s + 1), E = EDGE[s], pd = PADS[s];
   var mx = (KB.held(pre + 'right', keys) ? 1 : 0) - (KB.held(pre + 'left', keys) ? 1 : 0), my = (KB.held(pre + 'down', keys) ? 1 : 0) - (KB.held(pre + 'up', keys) ? 1 : 0);
@@ -2487,36 +2507,35 @@ function inputFor(pi) {
 }
 function clearEdges() { EDGE[0] = edge0(); EDGE[1] = edge0(); }
 
-var PADS = [null, null], PADP = [{}, {}];
+// Controllers (../controls.js): the first is P1, the second P2; alone, either one plays. In the menus the shared script moves through the buttons.
+var PADS = [null, null];
+var PAD = Controls.pad({
+  playing: function () { return (G.mode === 'play' || G.mode === 'sel') && !KB.busy(); },
+  players: function () { return G.cfg && G.cfg.mode === '2p' ? 2 : 1; },
+  move: function () {},
+  buttons: { a: 'shove', x: 'brace', lb: 'brace', lt: 'brace', rt: 'brace', b: 'step', rb: 'step' },
+  labels: { shove: 'Shove', brace: 'Brace (hold)', step: 'Sidestep' },
+  pause: function () { pause(); },
+  resume: function () { resume(); },
+  first: '#resumeBtn,#againBtn,#tourFight,#botPlay,#botGo',
+  change: function () { if (G.mode === 'sel') selDraw(); }
+});
 function pollPads() {
-  if (!navigator.getGamepads) return;
-  var list; try { list = navigator.getGamepads() || []; } catch (e) { return; }
-  var n = 0;
-  for (var i = 0; i < list.length && n < 2; i++) {
-    var gp = list[i]; if (!gp || !gp.connected) continue;
-    var bt = gp.buttons, ax = gp.axes[0] || 0, ay = gp.axes[1] || 0;
-    var pr = function (k) { return !!(bt[k] && (bt[k].pressed || bt[k].value > 0.5)); };
-    var mx = Math.abs(ax) > 0.2 ? ax : 0, my = Math.abs(ay) > 0.2 ? ay : 0;
-    if (pr(14)) mx = -1; if (pr(15)) mx = 1; if (pr(12)) my = -1; if (pr(13)) my = 1;
-    var st = { mx: mx, my: my, sh: pr(0), ss: pr(1) || pr(5), br: pr(2) || pr(4) || pr(6) || pr(7), start: pr(9), l: mx < -0.5, r: mx > 0.5 };
-    var pv = PADP[n];
-    PADS[n] = st;
-    if (st.sh || st.ss || st.br || mx || my) { LASTIN.pad[n] = true; if (n === 0) LASTIN.seat = 0; }
-    if (st.sh && !pv.sh) { press(n, 'shove'); if (G.mode !== 'play' && G.mode !== 'sel') padA(); }
-    if (st.ss && !pv.ss) press(n, 'step');
-    if (G.mode === 'sel') { if (st.l && !pv.l) selPress(n, 'left'); if (st.r && !pv.r) selPress(n, 'right'); }
-    if (st.start && !pv.start) { if (G.mode === 'play' || G.mode === 'pause') togglePause(); else onEnter(); }
-    PADP[n] = st; n++;
+  PAD.poll();
+  for (var n = 0; n < 2; n++) {
+    var q = PAD.seat[n], live = q && (G.mode === 'play' || G.mode === 'sel') && !KB.busy();
+    if (!live) { PADS[n] = null; continue; }
+    var mx = q.x, my = q.y, dx = (q.is.right ? 1 : 0) - (q.is.left ? 1 : 0), dy = (q.is.down ? 1 : 0) - (q.is.up ? 1 : 0), side = Math.abs(mx) > 0.5 ? (mx < 0 ? -1 : 1) : 0;
+    if (dx || dy) { mx = dx; my = dy; side = dx; if (dx && dy) { mx *= 0.7071; my *= 0.7071; } }
+    var br = q.is.x || q.is.lb || q.is.lt || q.is.rt ? 1 : 0, moved = side && side !== (PADS[n] ? PADS[n].side : side);
+    PADS[n] = { mx: mx, my: my, br: br, side: side };
+    if (q.hit.a || q.hit.b || q.hit.rb || br || mx || my) { LASTIN.pad[n] = true; if (n === 0) LASTIN.seat = 0; }
+    if (G.mode === 'sel') {
+      if (moved) selPress(n, side < 0 ? 'left' : 'right');
+      if (q.hit.a) selPress(n, 'shove'); else if (q.hit.b) { audio(); showMenu(); return; } else if (q.hit.menu) selGo();
+      if (G.mode !== 'sel') return;
+    } else { if (q.hit.a) press(n, 'shove'); if (q.hit.b || q.hit.rb) press(n, 'step'); }
   }
-  for (; n < 2; n++) { PADS[n] = null; PADP[n] = {}; }
-}
-function padA() {
-  if (G.mode === 'menu') openSel(save.lastMode || 'bot');
-  else if (G.mode === 'over') $('againBtn').click();
-  else if (G.mode === 'tour') $('tourFight').click();
-  else if (G.mode === 'techs') closeTechs();
-  else if (G.mode === 'pause') resume();
-  else if (G.mode === 'help') closeHelp();
 }
 
 function setTouch(on) {
@@ -2655,7 +2674,7 @@ function showOver() {
   });
   showOnly('over');
   if (cfg.mode === 'bot') sfx(w === 0 ? 'win' : 'lose'); else if (cfg.mode === 'online') sfx(w === G.me ? 'win' : 'lose'); else sfx('win');
-  $('againBtn').textContent = TX(cfg.mode === 'online' ? 'Rematch (ready)' : 'Rematch') + (isTouch() ? '' : LASTIN.pad[0] ? ' · A' : ' · R');
+  $('againBtn').textContent = TX(cfg.mode === 'online' ? 'Rematch (ready)' : 'Rematch') + (isTouch() || PAD.on ? '' : ' · R');
   $('oMenu').textContent = TX(cfg.mode === 'online' ? 'Leave room' : 'Menu');
 }
 
@@ -2698,7 +2717,7 @@ function tourBout(won) {
 }
 function showTour(after) {
   var r = after ? G.res : null, t = car.tour, done = !!(r && r.done), res = done ? r.res : t ? t.res : '', w = tally(res), l = res.length - w, day = res.length, k = done ? r.rank0 : car.rank;
-  G.mode = 'tour'; bodyMode(!after, false); showOnly('tourOv');
+  G.mode = 'tour'; bodyMode(!after, false); showOnly('tourOv'); $('tourOv').firstElementChild.scrollTop = 0;
   if (!after && !G.demo) newDemo();
   $('tourRank').innerHTML = esc(TX('Rank')) + ': <b>' + esc(TX(RANKS[car.rank])) + '</b>' + (car.cups ? ' · ' + esc(TX('Cups: {n}', { n: car.cups })) : '');
   $('tourDays').innerHTML = Array.apply(null, Array(DAYS)).map(function (_, i) { return '<i class="' + (res[i] || (i === day ? 'now' : '')) + '">' + (i + 1) + '</i>'; }).join('');
@@ -2721,7 +2740,7 @@ function showTour(after) {
     $('tourON').textContent = TX('Day {n}', { n: day + 1 }) + ': ' + o.n; $('tourOL').textContent = TX(o.tag) + ' · ' + TX('Bot: {l}', { l: TX(LVN[lv]) }) + ' · ' + TX('You are {p}', { p: CH[t.ch].n });
     c.setTransform(2, 0, 0, 2, 0, 0); c.clearRect(0, 0, 64, 64); portrait(c, o, 64, 64, LVC[lv]);
   }
-  $('tourFight').textContent = (done ? TX('New tournament') : day ? TX('Next bout') : TX('First bout')) + (isTouch() ? '' : LASTIN.pad[0] ? ' · A' : ' · Enter');
+  $('tourFight').textContent = (done ? TX('New tournament') : day ? TX('Next bout') : TX('First bout')) + (isTouch() || PAD.on ? '' : ' · Enter');
   $('tourPick').textContent = done ? TX('Techniques') : TX('Change wrestler');
   $('tourLadder').innerHTML = RANKS.map(function (n, i) { return '<span class="' + (i === car.rank ? 'on' : i < car.rank ? 'past' : '') + '">' + esc(TX(n)) + '</span>'; }).join('');
   if (done && w >= 8) { sfx('cheer', true); }
@@ -2862,7 +2881,7 @@ function selDraw() {
     $('slot' + n).classList.toggle('act', SEL.act === s);
   }
   cards.forEach(function (cd, i) { cd.bt.classList.toggle('k1', SEL.pick[0] === i); cd.bt.classList.toggle('k2', SEL.pick[1] === i); cd.bt.querySelector('.b2').textContent = bot ? TX('BOT') : 'P2'; });
-  $('selKeys').textContent = two
+  $('selKeys').textContent = PAD.on && !two ? TX('{a} to pick, {s} to play. {b} goes back.', { a: '← →', s: PAD.name('a'), b: PAD.name('b') }) : two
     ? TX('P1: {a} to pick, {s} when ready. P2: {b} to pick, {t} when ready. Or click a card for each.', { a: KB.label(['p1left', 'p1right'], ' / ', ' ', 1), s: KB.label('p1shove', ' / ', ' ', 1), b: KB.label(['p2left', 'p2right'], ' / ', ' ', 1), t: KB.label('p2shove', ' / ', ' ', 1) })
     : TX('{a} to pick, {s} to play. Or click a card.', { a: KB.label(['p1left', 'p1right'], ' / ', ' ', 1), s: KB.label('p1shove', ' / ', ' ', 1) }) + (bot && !SEL.tour ? ' ' + TX('Click the BOT slot to choose who you face.') : '');
 }

@@ -35,6 +35,32 @@ Steve
 Mr. Game & Watch
 Isabelle
 --- 30
+Charizard
+Mewtwo
+Ganondorf
+Diddy Kong
+Princess Daisy
+Rosalina & Luma
+Bowser Jr.
+Lucario
+Greninja
+Dr. Mario
+Young Link
+Toon Link
+Snake
+Ryu
+Sheik
+King K. Rool
+Sephiroth
+Joker
+Lucas
+Little Mac
+Wii Fit Trainer
+Ken
+Ike
+Roy
+Squirtle
+Zero Suit Samus
 
 [gem]
 Sora
@@ -45,7 +71,7 @@ Ice Climbers
 Duck Hunt
 
 [add]
-Bayonetta
+Bayonetta|bayo
 Alph
 Larry Koopa
 Roy Koopa
@@ -59,3 +85,42 @@ Erdrick
 Solo
 Eight
 Leaf
+Mii Fighter|mii|miis|mii fighters
+The Koopalings|koopalings
+Mario|super mario
+Donkey Kong|donky kong
+Bowser|bowzer|king bowser
+Fox|star fox|starfox
+Jigglypuff|puff|jiggly|jiggly puff
+Captain Falcon|falcon|c falcon|cpt falcon
+King Dedede|ddd|king deedeedee|king ddd
+Mr. Game & Watch|gnw|mr game watch|mister game and watch
+Isabelle|isabel|isabell
+Banjo & Kazooie|banjo|kazooie
+Piranha Plant|pirana plant|plant|parana plant
+R.O.B.|rob the robot|robot
+Sheik|shiek
+Ganondorf|ganon|gannondorf
+Rosalina & Luma|luma
+Bowser Jr.|bowser junior|baby bowser
+Dr. Mario|doctor mario
+Diddy Kong|diddy
+King K. Rool|k rool|king k rule
+Zero Suit Samus|zero suit|zss
+Little Mac|mac
+Wii Fit Trainer|wii fit|wii trainer
+Pyra|pyra and mythra|aegis
+Simon|belmont
+Hero|dragon quest hero
+Steve|minecraft steve
+Pokémon Trainer|red
+Sephiroth|sefiroth
+Villager|male villager
+Robin|male robin|female robin
+Byleth|male byleth|female byleth
+Corrin|female corrin|male corrin
+Lucario|lucaro
+Charizard|charzard
+Pit|kid icarus
+Greninja|greninga
+Mewtwo|mew two|mew 2

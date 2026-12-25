@@ -6,13 +6,13 @@
 <script>/* A game card's picture comes as a WebP copy of its preview.jpg (srcset: preview-640.webp, preview-1280.webp); if a copy is missing, the preview.jpg itself (src) shows instead */document.addEventListener('error',function(e){var i=e.target;if(i&&i.tagName==='IMG'&&i.hasAttribute('srcset')&&i.closest('.br-games')){i.removeAttribute('srcset');i.removeAttribute('sizes')}},true);</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ASCoding – Free Browser Games, Web Apps &amp; Engineering</title>
-<meta name="description" content="ASCoding: 40 free browser games (shooters, racing, obbies, sports, party and puzzle games), plus web applications, productivity tools and engineering projects like the Joukowsky Dynamics flying car.">
+<meta name="description" content="Over 40 free browser games to play solo or with friends: shooters, racing, obbies, sports, party and puzzles. Plus study tools and engineering projects.">
 <link rel="canonical" href="https://ascoding11.github.io/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ASCoding">
 <meta property="og:title" content="ASCoding – Free Browser Games, Web Apps &amp; Engineering">
-<meta property="og:description" content="ASCoding: 40 free browser games (shooters, racing, obbies, sports, party and puzzle games), plus web applications, productivity tools and engineering projects like the Joukowsky Dynamics flying car.">
+<meta property="og:description" content="Over 40 free browser games to play solo or with friends: shooters, racing, obbies, sports, party and puzzles. Plus study tools and engineering projects.">
 <meta property="og:url" content="https://ascoding11.github.io/">
 <meta property="og:image" content="https://ascoding11.github.io/logo/share-card.jpg">
 <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="ASCoding: shots from its egg shooter, racing, basketball, party and car soccer games beside the Docket study planner, above the tiger and phoenix logo">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ASCoding – Free Browser Games, Web Apps &amp; Engineering">
-<meta name="twitter:description" content="ASCoding: 40 free browser games (shooters, racing, obbies, sports, party and puzzle games), plus web applications, productivity tools and engineering projects like the Joukowsky Dynamics flying car.">
+<meta name="twitter:description" content="Over 40 free browser games to play solo or with friends: shooters, racing, obbies, sports, party and puzzles. Plus study tools and engineering projects.">
 <meta name="twitter:image" content="https://ascoding11.github.io/logo/share-card.jpg">
 <meta name="twitter:image:alt" content="ASCoding: shots from its egg shooter, racing, basketball, party and car soccer games beside the Docket study planner, above the tiger and phoenix logo">
 <script type="application/ld+json">
@@ -30,7 +30,7 @@
  "@type": "WebSite",
  "name": "ASCoding",
  "url": "https://ascoding11.github.io/",
- "description": "ASCoding: 40 free browser games (shooters, racing, obbies, sports, party and puzzle games), plus web applications, productivity tools and engineering projects like the Joukowsky Dynamics flying car.",
+ "description": "Over 40 free browser games to play solo or with friends: shooters, racing, obbies, sports, party and puzzles. Plus study tools and engineering projects.",
  "publisher": { "@type": "Organization", "name": "ASCoding", "url": "https://ascoding11.github.io/" },
  "hasPart": [
   { "@type": "CollectionPage", "name": "Web Development Projects", "url": "https://ascoding11.github.io/projects/" },
@@ -143,7 +143,7 @@ body:has(.hero) .wordmark::before{content:"";flex:none;width:36px;height:28px;ma
 :root[data-theme="light"] body:has(.hero) .wordmark::before{background-image:url(logo/as-logo-light-mode.svg)}
 body:has(.hero) .nav{gap:2px}
 body:has(.hero) .nav a{font:500 14px/1 var(--body);text-transform:none;letter-spacing:0;color:var(--ink-2);border:0;border-radius:8px;padding:10px 12px;transition:color .16s,background-color .16s}
-body:has(.hero) .nav a:hover{color:var(--ink);background:var(--panel-2)}
+@media (hover:hover) and (pointer:fine){body:has(.hero) .nav a:hover{color:var(--ink);background:var(--panel-2)}}
 body:has(.hero) .nav a[aria-current="page"]{color:var(--ink);background:transparent;box-shadow:inset 0 -2px 0 var(--ink);border-radius:0}
 /* too narrow for one row: the name, Sign in and the theme button on top, the links under them (as in pages.css) */
 @media (max-width:1100px){
@@ -158,14 +158,14 @@ body:has(.hero) footer{border-top:1px solid var(--line);margin-top:64px;padding-
 @media (pointer:coarse){body:has(.hero) footer a{display:inline-block;padding:13px 2px}}   /* tall enough to tap (as in pages.css) */
 
 .hm-btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:12px 20px;border-radius:12px;font:600 15px/1 var(--body);text-decoration:none;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink);transition:background-color .16s,border-color .16s,transform .16s}
-.hm-btn:hover{border-color:var(--ink-3)}
+@media (hover:hover) and (pointer:fine){.hm-btn:hover{border-color:var(--ink-3)}}
 .hm-btn:active{transform:translateY(1px)}
 .hm-btn.go{background:var(--ink);border-color:var(--ink);color:var(--ground)}
-.hm-btn.go:hover{background:color-mix(in srgb,var(--ink) 86%,var(--ground))}
-.hm-btn .arr{transition:transform .16s var(--ease)}.hm-btn:hover .arr{transform:translateX(3px)}
+@media (hover:hover) and (pointer:fine){.hm-btn.go:hover{background:color-mix(in srgb,var(--ink) 86%,var(--ground))}}
+.hm-btn .arr{transition:transform .16s var(--ease)}@media (hover:hover) and (pointer:fine){.hm-btn:hover .arr{transform:translateX(3px)}}
 .hm-btn svg{width:17px;height:17px;flex:none}
 .hm-link{font:600 14px/1 var(--body);color:var(--ink);text-decoration:none;display:inline-flex;gap:6px;align-items:center;white-space:nowrap;border-bottom:1px solid var(--ink-3);padding-bottom:4px;transition:border-color .16s}
-.hm-link:hover{border-color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.hm-link:hover{border-color:var(--ink)}}
 /* touch: the logo and these links are one line tall, so their tap area reaches past them (nothing moves) */
 @media (pointer:coarse){.hm-link,.wordmark{position:relative}.hm-link::after,.wordmark::after{content:"";position:absolute;inset:-12px -6px}}
 :is(.hm-btn,.hm-link,.tabs button,.apps a,.bento a,.aero-ctl button):focus-visible{outline:2px solid var(--orange-hi);outline-offset:3px}
@@ -201,7 +201,7 @@ header.hero{position:relative;isolation:isolate;border-bottom:0;padding:0;displa
 .app-tip{position:absolute;z-index:6;left:0;top:calc(100% + 12px);width:min(360px,calc(100vw - 32px));padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--panel-2);box-shadow:0 18px 44px rgba(0,0,0,.45);font-size:14.5px;line-height:1.45;color:var(--ink-2)}
 .app-tip b{display:block;color:var(--ink);font-weight:600;margin-bottom:4px}
 .app-tip button{margin-top:12px;min-height:36px;padding:7px 14px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 13.5px/1 var(--body);cursor:pointer}
-.app-tip button:hover{border-color:var(--ink-3)}
+@media (hover:hover) and (pointer:fine){.app-tip button:hover{border-color:var(--ink-3)}}
 
 .aero{position:absolute;z-index:0;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;overflow:hidden;
   background:
@@ -213,7 +213,7 @@ header.hero{position:relative;isolation:isolate;border-bottom:0;padding:0;displa
 .aero-shape{position:absolute;left:0;top:0;padding:0;border:0;background:none;color:inherit;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;will-change:transform;opacity:0;transition:opacity .6s ease-out}
 .aero.on .aero-shape{opacity:1}
 .aero-shape svg{display:block;width:100%;height:100%;overflow:visible;pointer-events:none;transition:transform .2s var(--ease),filter .2s}
-.aero-shape:hover svg{filter:drop-shadow(0 0 14px color-mix(in srgb,var(--ink) 26%,transparent))}
+@media (hover:hover) and (pointer:fine){.aero-shape:hover svg{filter:drop-shadow(0 0 14px color-mix(in srgb,var(--ink) 26%,transparent))}}
 .aero-shape.drag{cursor:grabbing}
 .aero-shape.drag svg{transform:scale(1.04);filter:drop-shadow(0 10px 22px rgba(0,0,0,.55))}
 .aero-shape:focus-visible{outline:2px solid var(--orange-hi);outline-offset:6px;border-radius:8px}
@@ -226,7 +226,7 @@ header.hero{position:relative;isolation:isolate;border-bottom:0;padding:0;displa
 .aero-bar .s{display:none}
 .aero-ctl{margin-left:auto;display:flex;gap:6px;pointer-events:auto}
 .aero-ctl button{display:grid;place-items:center;width:32px;height:32px;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--panel);background:color-mix(in srgb,var(--ground) 70%,transparent);color:var(--ink-2);cursor:pointer;transition:color .16s,border-color .16s}
-.aero-ctl button:hover{color:var(--ink);border-color:var(--ink-3)}
+@media (hover:hover) and (pointer:fine){.aero-ctl button:hover{color:var(--ink);border-color:var(--ink-3)}}
 .aero-ctl svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .aero-ctl [data-act="pause"] .i-play{display:none}
 .aero-ctl [data-act="pause"][aria-pressed="true"] .i-play{display:block}
@@ -258,7 +258,7 @@ section#work{padding-top:clamp(36px,6vh,72px)}
 .tabs[data-on="eng"]{--bub:var(--orange);--bub-ink:#0B0C0E}
 .tabs[data-on="fun"]{--bub:var(--ink);--bub-ink:var(--ground)}
 .tabs button{position:relative;z-index:1;height:100%;min-width:0;padding:0 8px;border:0;border-radius:999px;background:none;font:600 17px/1 var(--head);letter-spacing:-.012em;color:var(--ink-2);white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .25s}
-.tabs button:hover{color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.tabs button:hover{color:var(--ink)}}
 .tabs button[aria-selected="true"]{color:var(--bub-ink)}
 .tabs button .s{display:none}
 .tabs > i{width:1px;height:18px;background:var(--ink-3);opacity:.55;transition:opacity .2s}
@@ -284,9 +284,9 @@ section#work{padding-top:clamp(36px,6vh,72px)}
 .apps .t > span{display:block;margin-top:4px;font-size:14.5px;line-height:1.35}
 .apps .k{font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);border:1px solid var(--line);border-radius:999px;padding:6px 9px}
 .apps .arr{color:var(--ink-3);transition:transform .25s var(--ease),color .2s}
-.apps a.on b,.apps a:hover b{color:var(--ink)}
+.apps a.on b{color:var(--ink)}@media (hover:hover) and (pointer:fine){.apps a:hover b{color:var(--ink)}}
 .apps a.on{padding-left:8px}
-.apps a.on .arr,.apps a:hover .arr{color:var(--ink);transform:translateX(3px)}
+.apps a.on .arr{color:var(--ink);transform:translateX(3px)}@media (hover:hover) and (pointer:fine){.apps a:hover .arr{color:var(--ink);transform:translateX(3px)}}
 .apps a::before{content:"";position:absolute;left:0;top:-1px;width:0;height:2px;background:linear-gradient(90deg,var(--red),var(--orange-hi))}
 .apps a.on::before{width:100%}
 .apps a.on.tick::before{animation:app-tick 5s linear both}
@@ -296,7 +296,7 @@ section#work{padding-top:clamp(36px,6vh,72px)}
 .web-stage::before{content:"";position:absolute;z-index:-1;inset:6% 2% 0 4%;filter:blur(46px);
   background:radial-gradient(58% 70% at 24% 62%,rgba(128,0,0,.62),transparent 70%),radial-gradient(58% 70% at 80% 36%,rgba(231,117,0,.36),transparent 70%)}
 .browser{border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.13);background:#16191D;box-shadow:0 44px 90px -34px rgba(0,0,0,.85);transform:rotateY(-11deg) rotateX(4deg);transform-origin:64% 50%;transition:transform .8s var(--ease)}
-.web-stage:hover .browser{transform:none}
+@media (hover:hover) and (pointer:fine){.web-stage:hover .browser{transform:none}}
 .browser .bar{display:flex;align-items:center;gap:7px;height:38px;padding:0 14px;background:#1B1E23;border-bottom:1px solid rgba(255,255,255,.08)}
 .browser .bar i{flex:none;width:10px;height:10px;border-radius:50%;background:#3A3F47}
 .browser .url{flex:0 1 auto;min-width:0;margin:0 auto;padding:0 14px;height:22px;border-radius:999px;background:#0F1114;color:#A2A8B0;font:500 11.5px/22px var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform:translateX(-22px)}
@@ -325,7 +325,7 @@ section#work{padding-top:clamp(36px,6vh,72px)}
 .bento a{position:relative;isolation:isolate;display:block;overflow:hidden;border-radius:18px;border:1px solid var(--line);background:#070B10;color:#FFFFFF;text-decoration:none}
 .bento .b-jd{grid-column:span 4}.bento .b-td,.bento .b-hs,.bento .b-dd,.bento .b-ar{grid-column:span 2}
 .bento img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1));transition:transform .9s var(--ease)}
-.bento a:hover img{transform:scale(calc(var(--z,1) + .045))}
+@media (hover:hover) and (pointer:fine){.bento a:hover img{transform:scale(calc(var(--z,1) + .045))}}
 /* Each picture is a screenshot of its project's page (1920 x 1200), menus and all. --w --h say how much of it to show
    and --cx --cy where that part's middle is, all as shares of the picture; the picture is then sized so that part
    always covers the tile, whatever the tile's shape, and nothing outside it can show. */
@@ -337,7 +337,7 @@ section#work{padding-top:clamp(36px,6vh,72px)}
   .bento a{container-type:size}
   .bento img{inset:auto;left:50%;top:50%;width:max(100cqw / var(--w),100cqh / var(--h) * 1.6);height:auto;aspect-ratio:1.6;max-width:none;object-fit:fill;
     transform-origin:calc(var(--cx) * 100%) calc(var(--cy) * 100%);transform:translate(calc(var(--cx) * -100%),calc(var(--cy) * -100%)) scale(var(--zh,1))}
-  .bento a:hover img{--zh:1.045;transform:translate(calc(var(--cx) * -100%),calc(var(--cy) * -100%)) scale(var(--zh,1))}
+  @media (hover:hover) and (pointer:fine){.bento a:hover img{--zh:1.045;transform:translate(calc(var(--cx) * -100%),calc(var(--cy) * -100%)) scale(var(--zh,1))}}
 }
 @supports not (width:1cqw){      /* older browsers: a plain centred crop, zoomed past the menus */
   .bento .b-jd img{object-position:50% 44%;transform-origin:70% 50%;--z:1.3}
@@ -354,7 +354,7 @@ section#work{padding-top:clamp(36px,6vh,72px)}
 .bento .b-jd b{font-size:clamp(24px,2.6vw,32px)}
 .bento .cap > span:last-child{font-size:14.5px;line-height:1.35;color:rgba(255,255,255,.76)}
 .bento .go{position:absolute;z-index:1;right:16px;top:16px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(8,9,11,.5);color:#FFFFFF;opacity:0;transform:translate(-4px,4px);transition:opacity .25s,transform .35s var(--ease)}
-.bento a:hover .go,.bento a:focus-visible .go{opacity:1;transform:none}
+.bento a:focus-visible .go{opacity:1;transform:none}@media (hover:hover) and (pointer:fine){.bento a:hover .go{opacity:1;transform:none}}
 .bento .b-ar{background:var(--panel);color:var(--ink)}
 .bento .b-ar::after{display:none}
 .bento .b-ar .tag{color:var(--ink);border-color:var(--line);background:var(--panel-2)}
@@ -391,8 +391,8 @@ section#work{padding-top:clamp(36px,6vh,72px)}
 .sites-list .t > span{display:block;margin-top:4px;font-size:14.5px;line-height:1.35}
 .sites-list .k{font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#A2A8B0;border:1px solid #2A2E35;border-radius:999px;padding:6px 9px}
 .sites-list .arr{color:#A2A8B0;transition:transform .25s var(--ease),color .2s}
-.sites-list a:hover,.sites-list a:focus-visible{padding-left:8px}
-.sites-list a:hover .arr,.sites-list a:focus-visible .arr{color:#F1F2F4;transform:translate(2px,-2px)}
+.sites-list a:focus-visible{padding-left:8px}@media (hover:hover) and (pointer:fine){.sites-list a:hover{padding-left:8px}}
+.sites-list a:focus-visible .arr{color:#F1F2F4;transform:translate(2px,-2px)}@media (hover:hover) and (pointer:fine){.sites-list a:hover .arr{color:#F1F2F4;transform:translate(2px,-2px)}}
 .sites-globe{position:relative;justify-self:end;width:min(100%,460px);aspect-ratio:1}
 .sites-globe::before{content:"";position:absolute;inset:-9%;border-radius:50%;background:radial-gradient(closest-side,rgba(162,168,176,.13) 78%,transparent 100%)}
 .sites-globe canvas{position:relative;display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}
@@ -432,7 +432,7 @@ body:not(:has(.hero)) .hm-give{display:none}
 .hm-film .pic{position:relative;flex:none;width:clamp(128px,17vw,184px);aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#16191D}
 .hm-film .pic img{display:block;width:100%;height:100%;object-fit:cover}
 .hm-film .pic i{position:absolute;left:8px;bottom:8px;width:32px;height:32px;border-radius:50%;background:rgba(8,9,11,.72);color:#F1F2F4;display:grid;place-items:center;transition:background-color .16s}
-.hm-film a:hover .pic i{background:rgba(8,9,11,.92)}
+@media (hover:hover) and (pointer:fine){.hm-film a:hover .pic i{background:rgba(8,9,11,.92)}}
 .hm-film .pic svg{width:14px;height:14px}
 .hm-film b{display:block;font-weight:600;font-size:17px;line-height:1.3}
 .hm-film .sub{display:block;margin-top:3px;font-size:14.5px;line-height:1.4;color:var(--ink-2)}
@@ -448,6 +448,12 @@ body:not(:has(.hero)) .hm-film{display:none}
   .aero canvas,.aero-shape,.aero-shape svg,.tabs.ready .tabs-bubble,.tabs button,.apps a,.apps .arr,.sites-list a,.sites-list .arr,.browser,.browser .view img,.bento img,.bento .go,.hm-btn,.hm-btn .arr{transition:none}
   .js-in .rise{opacity:1;transform:none;transition:none}
 }
+/* touch: a press dims what's under the finger, in place of the browser's grey box; hover looks are only for a mouse (as in pages.css) */
+@media (pointer:coarse){
+  :where(a,button,summary,label,[role="button"]){-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  :where(button,summary,[role="button"]){-webkit-user-select:none;user-select:none}
+  :where(a,button,summary,[role="button"]):active{opacity:.65}
+}
 </style>
 </head>
 <body>
@@ -458,6 +464,7 @@ body:not(:has(.hero)) .hm-film{display:none}
   </div>
   <!-- The hero: the whole first screen. Opening the Back Room here swaps this <header> for the Back Room's own
        (reveal() in the last script below), so it must stay the page's first <header>. install.js wires up #getapp. -->
+  <main>
   <header class="hero">
     <div class="hero-copy">
       <h1 class="hero-title"><span class="hero-logo" aria-hidden="true"></span>ASCoding</h1>
@@ -627,6 +634,7 @@ body:not(:has(.hero)) .hm-film{display:none}
     <p><b>We will donate 10% of our profits</b> to causes like climate change and cancer research, and to infrastructure projects in Indian villages.</p>
     <a class="hm-link" href="outreach/">ASCoding Outreach <span aria-hidden="true">→</span></a>
   </div>
+  </main>
 
   <footer><span>©</span> 2026 ASCoding · <a href="about/">About</a> · <a href="outreach/">Outreach</a> · <a href="contact/">Contact</a> · <a href="privacy.html">Privacy policy</a> · <a href="terms/">Terms</a> · <a href="intro/">Watch the trailer</a></footer>
 </div>
@@ -1574,7 +1582,7 @@ body:not(:has(.hero)) .hm-film{display:none}
     // The Leaderboards (a <script> in the Back Room page's <head>) go under the games and read through party.js.
     var lb=document.createElement('script');lb.src=dir+'leaderboard.js';document.body.appendChild(lb);
     // The Online panel (who else is here, messages, invites) sits under the Party panel and signs in through it.
-    var os=document.createElement('script');os.src=dir+'social.js?v=20261224b';document.body.appendChild(os);
+    var os=document.createElement('script');os.src=dir+'social.js?v=20261225a';document.body.appendChild(os);
     // Aisles (aisles.js): crews of players, their tags by names and the Aisle boards. An Aisle invite (#xj-) waits for it.
     if(/^xj-[0-9a-z]{16}$/.test(room)){try{sessionStorage.setItem('aisle:inv',room.slice(3))}catch(e){}room=''}
     var ai=document.createElement('script');ai.src=dir+'aisles.js';document.body.appendChild(ai);
@@ -1593,7 +1601,7 @@ body:not(:has(.hero)) .hm-film{display:none}
     var inv=room&&document.querySelector('a[data-invite="'+(/^tv-/.test(room)?'tv':/^br-/.test(room)?'br':/^sc-/.test(room)?'sc':/^hm-/.test(room)?'hm':/^cl-/.test(room)?'cl':/^ss-/.test(room)?'ss':/^bb-/.test(room)?'bb':/^qy-/.test(room)?'qy':/^kw-/.test(room)?'kw':/^sd-/.test(room)?'sd':/^cf-/.test(room)?'cf':/^tw-/.test(room)?'tw':/^up-/.test(room)?'up':/^ph-/.test(room)?'ph':/^ko-/.test(room)?'ko':/^dw-/.test(room)?'dw':/^sr-/.test(room)?'sr':/^er-/.test(room)?'er':/^pf-/.test(room)?'pf':/^dz-/.test(room)?'dz':/^gd-/.test(room)?'gd':/^bs-/.test(room)?'bs':/^lh-/.test(room)?'lh':/^bf-/.test(room)?'bf':/^hp-/.test(room)?'hp':/^vq-/.test(room)?'vq':/^qg-/.test(room)?'qg':/^gt-/.test(room)?'gt':/^gr-/.test(room)?'gr':/^qz-/.test(room)?'qz':/^sk-/.test(room)?'sk':/^kf-/.test(room)?'kf':/^rs-/.test(room)?'rs':/^vb-/.test(room)?'vb':/^rg-/.test(room)?'rg':/^gk-/.test(room)?'gk':/^td-/.test(room)?'td':/^pa-/.test(room)?'pa':'')+'"]');
     if(inv){var u=new URL(inv.href,location.href);openGame(u.pathname+'#'+room,'');room=''}
     // The What's new strip (news.js, a <script> in the Back Room page's <head>) sits under the header, above the Party panel.
-    var ns=document.createElement('script');ns.src=dir+'news.js?v=20261225a';document.body.appendChild(ns);
+    var ns=document.createElement('script');ns.src=dir+'news.js?v=20261225b';document.body.appendChild(ns);
     // The sign-in nudge and account save (account-nudge.js, a <script> in the Back Room page's <head>) sit under the What's new strip and need this page's sign-in.
     var an=document.createElement('script');an.src=dir+'account-nudge.js';document.body.appendChild(an);
   }

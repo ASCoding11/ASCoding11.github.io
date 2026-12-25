@@ -49,10 +49,17 @@ place.
 **Leaderboards:** play time through `stats.js`, and `kills`, `kdkills`, `deaths`, `mkills` (most in a match) and
 `wins` (online only, with at least one other real player in the match); the boards are in `leaderboard.js`.
 
-**Touch:** on touch screens a move stick, drag to look, Fire, Jump, Aim, Reload, Swap, Shove, pause and scoreboard
+**Controllers** go through [controls.js](../site/controls.md): sticks move and look, RT fires, LT aims while held, A jumps, X reloads, Y swaps, B
+shoves, View shows the scores. The controller never catches the mouse (`G.noLock` is true while it is in use), and the look speed follows the
+game's own sensitivity setting.
+
+**Touch:** on touch screens a move stick (a thumb that lands up to 26 px beside it counts), drag to look, Fire, Jump, Aim, Reload, Swap, Shove, pause and scoreboard
 buttons, and the gun slots at the top are tap targets; the health, gun and clock readouts move to the top so nothing
 sits under a thumb upright or sideways. The keyboard and mouse controls are the original's. A webdriver-only test
 hook is `window.__bs`.
+
+**Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
+a game. Online play never pauses.
 
 **The look** (rebuilt December 2026 with `../modelkit.js`; looks only: `buildWorld()` still makes every collider,
 spawn point and bot path, in the same order from the same seed, so they are exactly where they were): `fighters.js`

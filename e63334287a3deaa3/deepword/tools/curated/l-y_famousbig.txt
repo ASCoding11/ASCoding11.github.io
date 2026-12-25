@@ -29,6 +29,12 @@ Mr. Snuffleupagus
 Phanpy
 Peaches
 Rocksteady
+Nala
+Scar
+Alex
+Nellie the Elephant
+King Kong
+--- 30
 
 [gem]
 Ganesha
@@ -41,7 +47,7 @@ Big Al
 Sudan
 
 [add]
-Owen|owen the hippo
+Owen|owen the hippo|owen and mzee
 Bertha|bertha the hippo
 Lizzie Hippo
 Henry Hippo
@@ -71,7 +77,7 @@ Mumfie
 Alexander
 Isabelle
 Pompadour
-Emily Elephant
+Emily Elephant|peppa pig elephant
 Edmond Elephant
 Zoe Zebra
 Gerald Giraffe
@@ -117,8 +123,8 @@ Cheezi
 Chungu
 Chief Bogo
 Koko
-King Kong
-Donkey Kong
+King Kong|kong
+Donkey Kong|dk
 Magilla Gorilla
 Kerchak
 Terk
@@ -179,3 +185,43 @@ Tsavo man eaters|man eaters of tsavo
 Ghost and the Darkness
 Funky Kong
 Cranky Kong
+Raja|maligawa raja
+Kala Nag
+Bridget
+Nosey
+King Tusk
+Behemoth
+Henrietta Hippo|henrietta
+Motty
+Rajan
+Castor and Pollux
+Bubbles
+Gloria|gloria the hippo|madagascar hippo
+Fiona|fiona the hippo
+Marty|marty the zebra|madagascar zebra
+Melman|melman the giraffe|madagascar giraffe
+Babar|king babar|babar the elephant
+Dumbo|dumbo the elephant
+Elephant Gerald|gerald the elephant|elephant and piggie
+Tarra|tara
+Oliphaunt|mumakil
+Geoffrey|jeffrey the giraffe|jeffrey|toys r us giraffe
+Rataxes|lord rataxes
+Big Al|big al the elephant
+Hyacinth Hippo|hyacinth
+Manny|ice age mammoth
+Woolly Mammoth|mammoth
+Hungry Hungry Hippos|hungry hippo
+Horton|horton the elephant
+Heffalump|lumpy the heffalump
+Thechikottukavu Ramachandran|thechikotukav ramachandran
+
+[drop]
+babar the elephant
+horton the elephant
+lumpy the heffalump
+thechikotukav ramachandran
+neil
+bane
+Manny|el mencho
+Manny|alias irving

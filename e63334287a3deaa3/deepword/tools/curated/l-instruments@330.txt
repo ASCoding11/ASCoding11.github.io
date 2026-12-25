@@ -875,6 +875,16 @@ Bandoura
 Cobza
 Tambura
 Saraswati vina
+violins
+violas
+mandoline
+sitars
+kotos
+urheen
+chinese lute
+balalaikas
+ud
+hurdygurdy
 [drop]
 # A keytar is a keyboard worn like a guitar: it has no strings.
 keytar

@@ -35,6 +35,7 @@ Worm
 Clam
 Hound
 --- 30
+Catfish
 
 [gem]
 Buffalo
@@ -80,3 +81,12 @@ Chow|chow chow
 Chamois
 Pen
 Mount
+Catfish
+Porpoise
+Snail
+Bunny|bunny hop
+Shepherd
+Cockle
+Leech|leach
+Frog|leapfrog
+Pig|piggyback

@@ -95,8 +95,8 @@ Rothera Time
 Dumont d'Urville Time
 Troll Time
 Morocco Standard Time
-Egypt Standard Time
-Ghana Mean Time
+Egypt Standard Time|egypt time|cairo time
+Ghana Mean Time|ghana time
 Dublin Mean Time
 Amsterdam Time
 Paris Mean Time
@@ -120,9 +120,6 @@ Further-eastern European Time|FET
 Malaya Time
 Hawaii-Aleutian Daylight Time
 Irish Summer Time
-Central African Time
-Mid-European Time|Middle European Time
-Middle European Summer Time
 Atlantic Daylight Time|ADT
 Newfoundland Daylight Time|NDT
 Alaska Daylight Time|AKDT
@@ -142,3 +139,67 @@ Easter Island Summer Time
 Brasilia Summer Time
 Uruguay Summer Time
 Australian Western Daylight Time
+UTC±1|utc 1|gmt 1
+UTC±2|utc 2|gmt 2
+UTC±3|utc 3|gmt 3
+UTC±4|utc 4|gmt 4
+UTC±5|utc 5|gmt 5
+UTC±6|utc 6|gmt 6
+UTC±7|utc 7|gmt 7
+UTC±8|utc 8|gmt 8
+UTC±9|utc 9|gmt 9
+UTC±10|utc 10|gmt 10
+UTC±11|utc 11|gmt 11
+UTC±12|utc 12|gmt 12
+UTC+13|gmt 13
+UTC+14|gmt 14
+Eastern Time|eastern standard|eastern daylight|east coast time|east coast|new york time|nyc time|toronto time|florida time|indiana time|boston time
+Pacific Time|pacific standard|pacific daylight|west coast time|west coast|la time|los angeles time|california time|seattle time|vancouver time
+Central Time|central standard|central daylight|chicago time|texas time|midwest time|mexico city time|saskatchewan time
+Mountain Time|mountain standard|mountain daylight|denver time|colorado time|rocky mountain time|arizona time|arizona|utah time
+Greenwich Mean Time|london time|uk time|british time|greenwich mean
+Coordinated Universal Time|coordinated universal|utc 0|gmt 0
+Hawaii Time|hawaii|hawaiian|hawaii standard
+Alaska Time|alaska|alaskan
+Atlantic Time|atlantic|puerto rico time|bermuda time|halifax time|nova scotia time
+Newfoundland Time|newfoundland
+Central European Time|central european|europe time|european time|paris time|france time|germany time|german time|berlin time|italy time|rome time|spain time|madrid time|poland time|sweden time|norway time|mid european time|middle european time
+Central European Summer Time|middle european summer time
+Eastern European Time|eastern european|greece time|ukraine time|finland time|athens time
+Western European Time|western european|portugal time|lisbon time
+Irish Standard Time|irish time|ireland time|dublin time
+Moscow Time|moscow|russia time|russian time
+Japan Standard Time|japanese time|tokyo
+China Standard Time|chinese time|shanghai time
+Hong Kong Time|hong kong
+Singapore Time|singapore
+Indian Standard Time|indian time|mumbai time|delhi time|kolkata time
+Australian Eastern Time|australian time|australia time|australian|australia|brisbane time|melbourne time|queensland time
+Australian Central Time|adelaide time|darwin time
+New Zealand Time|new zealand|auckland time
+Samoa Time|samoa
+Chamorro Time|guam
+Fiji Time|fiji
+Tonga Time|tonga
+Nepal Time|nepal|kathmandu time
+Zulu Time|zulu
+Brasilia Time|brazil time|brazilian time|rio time|sao paulo time
+Indochina Time|thailand time|vietnam time|cambodia time
+Western Indonesia Time|jakarta time|indonesia time
+Central Indonesia Time|bali time
+Gulf Time|dubai time|persian gulf time|oman time
+Arabia Standard Time|saudi time|saudi arabia time|kuwait time|qatar time|iraq time
+Turkey Time|istanbul time
+Israel Time|israel|jerusalem time
+Iran Time|persian time|tehran time
+Afghanistan Time|afghan time
+Philippine Time|philippines time
+East Africa Time|nairobi time|kenya time|ethiopia time
+West Africa Time|lagos time|nigeria time
+Central Africa Time|central african time|zimbabwe time
+South Africa Standard Time|south africa time|johannesburg time
+Indian Standard Time|india
+China Standard Time|china
+Korea Standard Time|korea|south korea time
+Japan Standard Time|japan
+Australian Eastern Time|australian eastern

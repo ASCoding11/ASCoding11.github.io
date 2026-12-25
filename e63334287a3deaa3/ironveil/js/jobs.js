@@ -66,6 +66,9 @@
     if (!s.nadeM) { const g = s.nadeM = new THREE.Mesh(JB.geo || (JB.geo = new THREE.SphereGeometry(0.06, 10, 8)), JB.mat || (JB.mat = new THREE.MeshStandardMaterial({ color: 0x4a5330, emissive: 0x3a2408, roughness: 0.7 }))); g.position.set(0, -0.08, 0.02); s.b.lHa.add(g); }
     s.nadeM.visible = true; E.set(-2.85, 0, 0.12); Q.setFromEuler(E); s.b.lUp.quaternion.slerp(Q, s.armK); E.set(-0.35, 0, 0); Q.setFromEuler(E); s.b.lFo.quaternion.slerp(Q, s.armK); };
   const E = new THREE.Euler(), Q = new THREE.Quaternion();
+  /* the grenade and the cap on a figure behind the loading screen (main.js), so their shader is there: until 25 December 2026 the first grenade held up
+     stalled the picture for as long as it took to build, just when you had a second to shoot him */
+  JB.show = (s) => { s.windT = 1; s.armK = 1; JB.posed(s); s.windT = 0; JB.cap(s); };
 
   /* a man is down */
   JB.fell = (s) => {

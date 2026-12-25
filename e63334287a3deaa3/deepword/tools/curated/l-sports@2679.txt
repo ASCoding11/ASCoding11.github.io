@@ -31,9 +31,26 @@ wallball
 gaga ball
 sitting volleyball
 table football
+8 ball pool
+touch football
+--- 30
+Canadian football
+bocce ball
+Pinball
+Snowball Fighting
+Indoor football
+walking football
+Arena football
+ball hockey
+ballroom dancing
 
 [gem]
 teqball
 tchoukball
 fistball
 wallyball
+
+[drop]
+synchronized swimming
+softball slowpitch
+ballroom latin

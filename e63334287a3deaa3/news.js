@@ -117,6 +117,359 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.212.1', title: 'Small buttons that are easier to hit', kind: 'fix',
+     tags: ['Phones'], items: [
+      'Dark Splash: the Menu button takes a tap from just beside it, so pausing works first time.',
+      'Chromaflage and Stackfall: the bot, round and sand colour buttons are bigger.']},
+    {date: '2026-12-24', version: '2.212', title: 'Putt Putt: the menus by controller too', kind: 'feature',
+     tags: ['Putt Putt'], items: [
+      'The hint, How to play and the scorecard name the buttons on your own Xbox, PlayStation or Nintendo controller',
+      'The menus work with a controller too, and unplugging it pauses',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.211.3', title: 'Props vs Hunters: Skip wait is back in reach', kind: 'fix',
+     tags: ['Phones'], items: [
+      'On an upright phone, the hunter\'s message covered the Skip wait button. Now you can tap it.',
+      'Fire and Skip wait have dark, clearer text, and the map and bot buttons are taller.']},
+    {date: '2026-12-24', version: '2.211.2', title: 'Battle Royale: smoother running jumps and landings', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Running jumps, landings, gliders and weapon switches flow into each other instead of snapping.',
+      'Stairs and landings no longer jolt the view.']},
+    {date: '2026-12-24', version: '2.211.1', title: 'A clearer top row in Backrooms', kind: 'fix',
+     tags: ['Phones'], items: [
+      'On a sideways phone, your health and shield bars no longer run into the score box.',
+      'SHOTGUN fits inside its box.']},
+    {date: '2026-12-24', version: '2.211', title: 'Sandspike: the menus by controller too', kind: 'feature',
+     tags: ['Sandspike'], items: [
+      'The coach, How to play and the pause menu name the buttons on your own Xbox, PlayStation or Nintendo controller',
+      'The menus work with a controller too, and unplugging it pauses',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.210.6', title: 'Buttons answer your finger', kind: 'fix',
+     tags: ['Phones'], items: [
+      'In every game, a button dims while you press it. In 53 of them most buttons showed nothing before.',
+      'A button no longer stays lit after you tap it, as if it were still chosen.',
+      'Dragging down in the middle of a game no longer reloads the page.',
+      'On an iPhone turned sideways, Safari no longer enlarges the game\'s text.',
+      'Dark games no longer sit between white bars in a phone\'s browser.']},
+    {date: '2026-12-24', version: '2.210.5', title: 'Docket and Prompted open their windows smoothly', kind: 'fix',
+     items: [
+      'Prompted\'s windows, Docket\'s session pop-up and the messages in both slide in quickly instead of snapping onto the screen, and close right away.']},
+    {date: '2026-12-24', version: '2.210.4', title: 'Colours that are easier to tap', kind: 'fix',
+     tags: ['Phones'], items: [
+      'In Escapade, Turbo Trail and Spire the ten colours fit on one row on a phone, and a tap just above or below a dot counts.',
+      'Showdown\'s colour dots are bigger and further apart.']},
+    {date: '2026-12-24', version: '2.210.3', title: 'Dark Splash: find the start at once', kind: 'fix',
+     tags: ['Phones'], items: [
+      'On phones a marker shows where to start a run and how far away it is. The glowing ring was across the pool, lost in the dark.',
+      'Fall in the lobby pool and the hint box tells you how to climb out.']},
+    {date: '2026-12-24', version: '2.210.2', title: 'Solo games wait for you', kind: 'fix',
+     tags: ['Phones'], items: [
+      'Take a call or answer a text mid-game: 17 games now open their pause menu when you leave the app, so you pick up right where you were.',
+      'Match clocks stop too. Before, a few minutes away from Boostball, Shell Crackers, Sky Duel, Rumble Karts or Chromaflage practice could end the match.',
+      'Pausing Shell Crackers practice or a solo Sky Duel match now really stops the clock.',
+      'Online matches carry on as before.']},
+    {date: '2026-12-24', version: '2.210.1', title: 'Tower Defense: a bigger island on sideways phones', kind: 'fix',
+     tags: ['Tower Defense'], items: [
+      'The card about the tower you picked no longer covers the tiles you build on.',
+      'On small phones the island is about twice as big, so its tiles are easier to tap.']},
+    {date: '2026-12-24', version: '2.210', title: 'Rimshot: the menus by controller too', kind: 'feature',
+     tags: ['Rimshot'], items: [
+      'The tips and How to play name the buttons on your own Xbox, PlayStation or Nintendo controller',
+      'The menus work with a controller too, and unplugging it pauses',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.209', title: 'Glidepuck: the menus by controller too', kind: 'feature',
+     tags: ['Glidepuck'], items: [
+      'On phones with a notch, the score no longer covers the top of the table, and the table stays clear of the home bar',
+      'The menus work with a controller too, and unplugging it pauses',
+      'The pause menu names the buttons on your own Xbox, PlayStation or Nintendo controller',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.208', title: 'Fastbreak: the menus by controller too', kind: 'feature',
+     tags: ['Fastbreak'], items: [
+      'The tips, How to play and the buttons over your teammates show what is printed on your own Xbox, PlayStation or Nintendo controller',
+      'The menus work with a controller too, and unplugging it pauses',
+      'On phones, a thumb that lands just beside the stick still moves you']},
+    {date: '2026-12-24', version: '2.207', title: 'Slipstream: see every corner on your phone', kind: 'feature',
+     cover: 'See every corner', tags: ['Slipstream'], items: [
+      'Held upright, the view is wider and turns with the road, so corners stay on the screen.',
+      'BRAKE turns red when it\'s time to brake. Follow it and you\'ll make the corner.',
+      'Cars lean when they brake and turn, and an arrow shows each place you win or lose.',
+      'Tips and lap times no longer cover your car, and the results open at your own row.']},
+    {date: '2026-12-24', version: '2.206.2', title: 'Battle Royale: a clearer phone screen', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Wall, Floor and Ramp pop up around Place, right by your thumb.',
+      'The rounds you have left are on the Reload button, and knockout messages stay off your crosshair.',
+      'Aim a rifle with the phone upright and you can see the rifle.',
+      'A very quick tap on Fire or Jump always counts.']},
+    {date: '2026-12-24', version: '2.206.1', title: 'Scribble Live: see the whole drawing while you type', kind: 'fix',
+     tags: ['Scribble Live'], items: [
+      'Sideways on a phone, the bottom of the drawing was cut off when the keyboard opened. Now all of it shows.']},
+    {date: '2026-12-24', version: '2.206', title: 'Blitzline: the menus by controller too', kind: 'feature',
+     tags: ['Blitzline'], items: [
+      'The buttons over your receivers, the tips and How to play show what is printed on your own Xbox, PlayStation or Nintendo controller',
+      'The menus work with a controller too, and unplugging it pauses',
+      'On phones, a thumb that lands just beside the stick still moves you']},
+    {date: '2026-12-24', version: '2.205.3', title: 'Showdown: every shown card can be read', kind: 'fix',
+     tags: ['Showdown'], items: [
+      'Sideways on a phone, cards shown at the end sit beside each player\'s name, so two players on one side no longer hide each other\'s.',
+      '"Your turn" no longer covers who won.']},
+    {date: '2026-12-24', version: '2.205.2', title: 'Quick taps don\'t zoom the games', kind: 'fix',
+     tags: ['Phones'], items: [
+      'On an iPhone, two quick taps on a button no longer zoom the whole page in. You can still pinch to zoom.',
+      'Holding a button no longer selects its words.']},
+    {date: '2026-12-24', version: '2.205.1', title: 'Text boxes that don\'t zoom the page', kind: 'fix',
+     tags: ['Phones'], items: [
+      'Tapping a text box no longer zooms the page in and leaves it zoomed on an iPhone: names, room codes, chat, level codes and the trade box in Hype Cycle Exchange.',
+      'On small phones the room code box is wide enough to show the whole code in Shell Crackers, Props vs Hunters, Turbo Trail, Escapade and Chromaflage.']},
+    {date: '2026-12-24', version: '2.205', title: 'Lokop: the menus by controller too', kind: 'feature',
+     tags: ['Lokop'], items: [
+      'Phones: the buttons moved clear of the home bar, and the practice list is no longer half hidden beside the notch',
+      'Practice names the buttons on your controller for all 11 moves',
+      'The menus work with a controller too, and unplugging it pauses',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.204.4', title: 'The site: clear of the notch', kind: 'fix',
+     tags: ['Phones'], items: [
+      'The home page, the Back Room, the other pages and My replays keep clear of the notch when you hold your phone sideways.']},
+    {date: '2026-12-24', version: '2.204.3', title: 'Hype Cycle Exchange: clear of the notch', kind: 'fix',
+     tags: ['Hype Cycle Exchange'], items: [
+      'Prices and buttons keep clear of the notch when you hold your phone sideways.']},
+    {date: '2026-12-24', version: '2.204.2', title: 'Smash Dudes: clear of the notch', kind: 'fix',
+     tags: ['Smash Dudes'], items: [
+      'The menu keeps clear of the notch when you hold your phone sideways.']},
+    {date: '2026-12-24', version: '2.204.1', title: 'Showdown: clear of the notch', kind: 'fix',
+     tags: ['Showdown'], items: [
+      'The menu and the top bar, with its Leave button, keep clear of the notch when you hold your phone sideways.']},
+    {date: '2026-12-24', version: '2.204', title: 'Smash Dudes: the menus by controller too', kind: 'feature',
+     tags: ['Smash Dudes'], items: [
+      'The menus work with a controller too, and unplugging it pauses',
+      'Tips and the pause menu name the buttons on your own Xbox, PlayStation or Nintendo controller',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.203.2', title: 'The Marketplace fits your phone, however long the text', kind: 'fix',
+     items: [
+      'Long item names, places and offer notes go onto the next line instead of pushing the page off the side of the screen.',
+      'Item names get two lines on a phone, so you can tell two calculators apart.']},
+    {date: '2026-12-24', version: '2.203.1', title: 'Slither Snake: clear of the notch', kind: 'fix',
+     tags: ['Slither Snake'], items: [
+      'The leaderboard, map, Boost and your length keep clear of the notch when you hold your phone sideways.']},
+    {date: '2026-12-24', version: '2.203', title: 'Tank Duel: the menus by controller too', kind: 'feature',
+     tags: ['Tank Duel'], items: [
+      'The menus work with a controller too, and unplugging it pauses',
+      'The pause menu names the buttons on your own Xbox, PlayStation or Nintendo controller',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.202.4', title: 'Deepword: more right answers count', kind: 'fix',
+     tags: ['Deepword'], items: [
+      '212 questions with short answer lists now take about 2,500 more right answers, and thousands more spellings and typos.',
+      'Wrong answers came out too: a red panda is no longer a country\'s national animal.',
+      '"X, Y or Z" movie and singer questions now rank famous answers for every star they name.',
+      'Four questions have clearer wording, like the Harry Potter one about names ending in Y.']},
+    {date: '2026-12-24', version: '2.202.3', title: 'Glidepuck: clear of the notch', kind: 'fix',
+     tags: ['Glidepuck'], items: [
+      'The menu cards keep clear of the notch when you hold your phone sideways.']},
+    {date: '2026-12-24', version: '2.202.2', title: 'The games page on your phone answers every tap', kind: 'fix',
+     items: [
+      'Buttons, game tiles and What\'s new covers on the phone page and Daily Puzzles dim while you press them.',
+      'On an iPhone turned sideways, text on the site keeps its size.',
+      'In Prompted, the page behind stays put while you scroll the list of schools, and the keyboard\'s Search key puts the keyboard away.']},
+    {date: '2026-12-24', version: '2.202.1', title: 'Gridpop: clear of the notch', kind: 'fix',
+     tags: ['Gridpop'], items: [
+      'The buttons, your score and the pieces keep clear of the notch when you hold your phone sideways.']},
+    {date: '2026-12-24', version: '2.202', title: 'Sumo Duel: the menus by controller too', kind: 'feature',
+     tags: ['Sumo Duel'], items: [
+      'The menus work with a controller too, and unplugging it pauses',
+      'Tips and the pause menu name the buttons on your own Xbox, PlayStation or Nintendo controller',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.201.5', title: 'Deepword: clear of the notch', kind: 'fix',
+     tags: ['Deepword'], items: [
+      'Quit, the clock and the Dive button keep clear of the notch when you hold your phone sideways.',
+      'Messages fit the screen and no longer cover the question.']},
+    {date: '2026-12-24', version: '2.201.4', title: 'Stackfall: clear of the notch', kind: 'fix',
+     tags: ['Stackfall'], items: [
+      'Move, turn and drop buttons keep clear of the notch when you hold your phone sideways.']},
+    {date: '2026-12-24', version: '2.201.3', title: 'Trivium: clear of the notch', kind: 'fix',
+     tags: ['Trivium'], items: [
+      'The questions and answers keep clear of the notch when you hold your phone sideways.']},
+    {date: '2026-12-24', version: '2.201.2', title: 'Docket always shows the due date', kind: 'fix',
+     items: [
+      'A long class name no longer hides an assignment\'s due date, or pushes the page wider than your phone.',
+      'Prompted wraps a long link in a school\'s notes, and Canvas Wrapped a long course name, so you can read all of it.']},
+    {date: '2026-12-24', version: '2.201.1', title: 'Bed Battles has a clear aim on phones', kind: 'fix',
+     tags: ['Bed Battles'], items: [
+      'Carry as many items as you like: the item bar and health no longer cover the crosshair.',
+      'News lines, your resources and the big messages no longer cover each other.',
+      'Hold your phone sideways and Play vs bots is right there on the start card.',
+      'How to play starts with the touch controls.',
+      'The stick and buttons can be seen against clouds too.']},
+    {date: '2026-12-24', version: '2.201', title: 'Slipstream: menus by controller, clearer phone buttons', kind: 'feature',
+     tags: ['Slipstream'], items: [
+      'Pick a race, pause and choose your tyres with an Xbox, PlayStation or Nintendo controller',
+      'Every hint and the pause menu name the buttons on your own controller',
+      'On phones, the wheel and the buttons stay clear of the notch and the home bar, and two fingers no longer zoom the page']},
+    {date: '2026-12-24', version: '2.200.2', title: 'Sumo Duel: the Tournament fits a sideways phone', kind: 'fix',
+     tags: ['Sumo Duel'], items: [
+      'Your record, the next wrestler and the bout button now show together, with no scrolling.',
+      'After a bout the panel opens on your new score.']},
+    {date: '2026-12-24', version: '2.200.1', title: 'Sandspike: names and Rematch stay in full view on phones', kind: 'fix',
+     tags: ['Sandspike'], items: [
+      'Hold your phone upright and every name sits right over its score, even at match point',
+      'Turn it sideways and Rematch, Change players and Menu are always there when a match ends',
+      'The beach now fills the whole screen on the widest phones']},
+    {date: '2026-12-24', version: '2.200', title: 'Escapade: play with a controller', kind: 'feature',
+     tags: ['Escapade'], items: [
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.199.5', title: 'Turbo Trail: one gold medal is counted properly', kind: 'fix',
+     tags: ['Turbo Trail'], items: [
+      'The end card now says "1 gold medal" when you have just one.']},
+    {date: '2026-12-24', version: '2.199.4', title: 'Buttons on the site and the study tools feel quicker to the touch', kind: 'fix',
+     items: [
+      'On a phone, buttons and links on the home page and the study tools now dim the moment you press them, and don\'t stay lit after you let go.',
+      'Two quick taps on a button no longer zoom the page, and the browser\'s own bar matches the page in Light and Dark.']},
+    {date: '2026-12-24', version: '2.199.3', title: 'Halfsky: How to play starts at the top', kind: 'fix',
+     tags: ['Halfsky'], items: [
+      'On a sideways phone, How to play opens at its first line instead of its last.',
+      'Level names on the Level complete card are no longer cut off at the bottom.']},
+    {date: '2026-12-24', version: '2.199.2', title: 'Stringwatch: see who\'s at the door on a phone', kind: 'fix',
+     tags: ['Stringwatch'], items: [
+      'On a phone, hold Light and you turn to the doorway. Before, you had to drag to see it.',
+      'The puppets move now: they step out of the dark, and lean in with their eyes lit when time is nearly up.',
+      'Sound captions say which side the footsteps and the dragging are on, even with the sound off.',
+      'Bigger camera buttons for thumbs, and the result shows the minute you were caught.']},
+    {date: '2026-12-24', version: '2.199.1', title: 'Sloped: the pause card fits a sideways phone', kind: 'fix',
+     tags: ['Sloped'], items: [
+      'With the phone sideways, Quit to title no longer hangs out past the edge of the pause card.']},
+    {date: '2026-12-24', version: '2.199', title: 'Props vs Hunters: play with a controller', kind: 'feature',
+     tags: ['Props vs Hunters'], items: [
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.198.2', title: 'Updraft: messages no longer land on your climber', kind: 'fix',
+     tags: ['Updraft'], items: [
+      'With the phone upright, big messages now sit higher, so you can see your climber while you read them.']},
+    {date: '2026-12-24', version: '2.198.1', title: 'Fastbreak: banners are readable on a sideways phone', kind: 'fix',
+     tags: ['Fastbreak'], items: [
+      'The turbo bar no longer cuts through TIP-OFF, OUT OF BOUNDS and the other big signs.']},
+    {date: '2026-12-24', version: '2.198', title: 'Spire: play with a controller', kind: 'feature',
+     tags: ['Spire'], items: [
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.197.2', title: 'Tank Duel: spot your tank at a glance on a phone', kind: 'fix',
+     tags: ['Tank Duel'], items: [
+      'YOU stands over your own tank as every round starts',
+      'Hold your phone upright and the score bar still says which side is yours',
+      'Rematch is always in sight after a match, even with your phone sideways']},
+    {date: '2026-12-24', version: '2.197.1', title: 'Hunch: the Enter key reads in full on small phones', kind: 'fix',
+     tags: ['Hunch'], items: [
+      'Turn a small phone sideways and every key shows its whole label']},
+    {date: '2026-12-24', version: '2.197', title: 'Turbo Trail: play with a controller', kind: 'feature',
+     tags: ['Turbo Trail'], items: [
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.196.2', title: 'Docket keeps up with a full plan', kind: 'fix',
+     items: [
+      'Ticking off a study session is quicker on phones when you have a lot of assignments.']},
+    {date: '2026-12-24', version: '2.196.1', title: 'Forkful: the Ranked switch fits sideways', kind: 'fix',
+     tags: ['Forkful'], items: [
+      'Pick Ranked or Unranked with your phone on its side',
+      'How to play now covers every goal, up to mate in 4']},
+    {date: '2026-12-24', version: '2.196', title: 'Updraft: play with a controller', kind: 'feature',
+     tags: ['Updraft'], items: [
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.195.4', title: 'Thereabouts: see why a guess was refused', kind: 'fix',
+     tags: ['Thereabouts'], items: [
+      'On a phone held sideways, the reason now moves into view under your guess']},
+    {date: '2026-12-24', version: '2.195.3', title: 'Asteroid Run: a level map you can read on phones', kind: 'fix',
+     tags: ['Asteroid Run'], items: [
+      'With the phone upright, zone names on the level map no longer cover each other or the levels.']},
+    {date: '2026-12-24', version: '2.195.2', title: 'Word puzzles: Enter does what it says', kind: 'fix',
+     tags: ['Quartets', 'Crosslet', 'Sleight'], items: [
+      'After you click Unlimited, How to play or Statistics, Enter submits your answer again instead of pressing that button a second time.',
+      'Crosslet on a phone: the grid no longer opens on top of the clue and the letter keys, and on its side nothing hides under the top bar.',
+      'Quartets on a phone: scroll down to the Leaderboard button when a puzzle is over.']},
+    {date: '2026-12-24', version: '2.195.1', title: 'Flip Rider: the menu fits small phones', kind: 'fix',
+     tags: ['Flip Rider'], items: [
+      'On small phones, Daily run, Challenges and Track editor no longer stick out past the edge of the screen.']},
+    {date: '2026-12-24', version: '2.195', title: 'Tumble Trials: play with a controller', kind: 'feature',
+     tags: ['Tumble Trials'], items: [
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.194.5', title: 'Rimshot: Rematch is right there on a sideways phone', kind: 'fix',
+     tags: ['Rimshot'], items: [
+      'On small phones held sideways, the results now show the score, the stats and every button without scrolling.']},
+    {date: '2026-12-24', version: '2.194.4', title: 'Spire: the first hints no longer cover your climber', kind: 'fix',
+     tags: ['Spire'], items: [
+      'With the phone upright, the opening hints now sit at the top, so you can see your feet and where to land.',
+      'Your dot on the height bar stays under the Pause card.']},
+    {date: '2026-12-24', version: '2.194.3', title: 'Geometry Run: the level editor\'s buttons are all reachable on phones', kind: 'fix',
+     tags: ['Geometry Run'], items: [
+      'With the phone upright, the zoom buttons no longer cover Share code: they moved above the pieces.',
+      'With the phone sideways, the first levels and their Play buttons show as soon as you open the game.']},
+    {date: '2026-12-24', version: '2.194.2', title: 'Rampline: words that match your phone\'s buttons', kind: 'fix',
+     tags: ['Rampline'], items: [
+      'On phones, the track builder and the results screen no longer tell you to press keyboard keys.',
+      'Track builder messages no longer cover the buttons at the top.']},
+    {date: '2026-12-24', version: '2.194.1', title: 'Small links are easier to tap on phones', kind: 'fix',
+     items: [
+      'Guide links, Project Daedalus\'s contents list and Canvas Wrapped\'s bottom links take a tap a little above or below the words.',
+      'The sliders in Harvest Steps are easier to grab with a finger.']},
+    {date: '2026-12-24', version: '2.194', title: 'Bed Battles: play with a controller', kind: 'feature',
+     tags: ['Bed Battles'], items: [
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.193', title: 'Docket and Prompted work with no internet', kind: 'feature',
+     items: [
+      'Open Docket or Prompted once, and they open again on that device with no signal. Tasks and essays you add there are kept.',
+      'Canvas Wrapped\'s sample, Harvest Steps and Project Daedalus open without internet too.']},
+    {date: '2026-12-24', version: '2.192', title: 'Sky Duel: play with a controller', kind: 'feature',
+     tags: ['Sky Duel'], items: [
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.191.4', title: 'Putt Putt: your score is easy to read on small phones', kind: 'fix',
+     tags: ['Putt Putt'], items: [
+      'Your score against par now sits beside the hole\'s name instead of hiding under the Card button.',
+      'On a phone, the menu button asks before it drops a round you have started.',
+      'Quick match and Play in room now show what they are doing on a sideways phone.']},
+    {date: '2026-12-24', version: '2.191.3', title: 'Stackfall: see what every button does on your phone', kind: 'fix',
+     tags: ['Stackfall'], items: [
+      'Controls now shows the buttons on your screen: move, turn, drop and hold',
+      'How to play opens at the start, ready to read']},
+    {date: '2026-12-24', version: '2.191.2', title: 'Sudoku: read the whole hint on your phone', kind: 'fix',
+     tags: ['Sudoku'], items: [
+      'Everyday hints now show the full reason at a glance',
+      'Solve one sideways and your time, the levels and the buttons all stay on the screen']},
+    {date: '2026-12-24', version: '2.191.1', title: 'Trivium opens faster on slow phones', kind: 'fix',
+     tags: ['Trivium'], items: [
+      'The menu shows right away on a slow connection instead of a blank screen',
+      'Tap Play today\'s ten while it loads and it starts as soon as it\'s ready']},
+    {date: '2026-12-24', version: '2.191', title: 'Backrooms 1v1–4v4: play with a controller', kind: 'feature',
+     tags: ['Backrooms 1v1–4v4'], items: [
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.190', title: 'Blockstorm: play with a controller', kind: 'feature',
+     tags: ['Blockstorm'], items: [
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
     {date: '2026-12-24', version: '2.189.4', title: 'Pitchside: How to play now names the phone buttons', kind: 'fix',
      tags: ['Pitchside'], items: [
       'On a phone, How to play explains PASS, THRU, SHOOT and the rest instead of keyboard keys.',
@@ -3013,9 +3366,9 @@
       '.nws-arr{flex:none;display:grid;place-items:center;width:38px;height:38px;padding:0;border:1.5px solid var(--ink,#16201b);border-radius:50%;background:none;color:var(--ink,#16201b);cursor:pointer;',
         'transition:background .15s ease,color .15s ease,opacity .15s ease;-webkit-tap-highlight-color:transparent}',
       '.nws-arr svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}',
-      '.nws-arr:hover:not(:disabled){background:var(--ink,#16201b);color:var(--panel,#fff)}.nws-arr:disabled{opacity:.28;cursor:default}',
+      '@media (hover:hover) and (pointer:fine){.nws-arr:hover:not(:disabled){background:var(--ink,#16201b);color:var(--panel,#fff)}}.nws-arr:disabled{opacity:.28;cursor:default}',
       '.nws-all{flex:none;min-height:38px;margin-left:6px;padding:0;border:0;background:none;color:var(--ink,#16201b);font:600 12px/1 ' + MONO + ';letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;cursor:pointer}',
-      '.nws-all span{padding:2px 0;border-bottom:1.5px solid currentColor}.nws-all:hover span{border-bottom-width:3px}',
+      '.nws-all span{padding:2px 0;border-bottom:1.5px solid currentColor}@media (hover:hover) and (pointer:fine){.nws-all:hover span{border-bottom-width:3px}}',
       '.nws-arr:focus-visible,.nws-all:focus-visible{outline:2px solid var(--nws-g);outline-offset:3px}',
       // ---- The rack ----
       // Covers 3:4, --cw wide (from the block's width: about 290 px on a computer, three quarters of a phone), the lead
@@ -3038,13 +3391,13 @@
         'box-shadow:0 1px 0 rgba(0,0,0,.08),0 22px 30px -22px rgba(0,0,0,.75);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease}',
       '@container nws (min-width:720px){.nws-cv.lead{width:calc(var(--cw) * 2 + var(--gap));aspect-ratio:auto;height:calc(var(--cw) * 4 / 3)}}',
       '.nws-cv > span{display:block}',
-      '.nws-cv:hover{transform:translateY(-5px);box-shadow:0 1px 0 rgba(0,0,0,.08),0 30px 36px -24px rgba(0,0,0,.8)}.nws-cv:active{transform:scale(.985)}',
+      '@media (hover:hover) and (pointer:fine){.nws-cv:hover{transform:translateY(-5px);box-shadow:0 1px 0 rgba(0,0,0,.08),0 30px 36px -24px rgba(0,0,0,.8)}}.nws-cv:active{transform:scale(.985)}',
       '.nws-cv:focus-visible,.nws-br-go:focus-visible{outline:3px solid var(--ink,#16201b);outline-offset:3px}',
       '.nws-ph{position:absolute;inset:0;z-index:0;display:flex!important;gap:3px;background:var(--c2);filter:saturate(1.35) contrast(1.14) brightness(1.03)}',
       '.nws-ph img{display:block;flex:1 1 0;min-width:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;transform:scale(1.16);transform-origin:50% 72%;',
         '-webkit-user-drag:none;transition:transform .9s cubic-bezier(.2,.7,.2,1)}',
-      '.nws-cv:hover .nws-ph img{transform:scale(1.24)}',
-      '@container nws (min-width:720px){.nws-cv.lead .nws-ph img{transform:scale(1.14)}.nws-cv.lead:hover .nws-ph img{transform:scale(1.2)}}',
+      '@media (hover:hover) and (pointer:fine){.nws-cv:hover .nws-ph img{transform:scale(1.24)}}',
+      '@container nws (min-width:720px){.nws-cv.lead .nws-ph img{transform:scale(1.14)}@media (hover:hover) and (pointer:fine){.nws-cv.lead:hover .nws-ph img{transform:scale(1.2)}}}',
       // the lead story's picture drifts slowly closer and back while the rack is on screen
       '@keyframes nws-kb{to{transform:scale(1.07) translate(-1.2%,-1%)}}',
       '.nws-cv.lead .nws-ph{animation:nws-kb 18s ease-in-out infinite alternate}',
@@ -3080,7 +3433,7 @@
       '.nws-read{display:none!important}',
       '.nws-cv.lead .nws-read{display:inline-flex!important;align-items:center;gap:7px;margin-top:12px;padding:7px 11px;border:1.5px solid rgba(255,255,255,.85);border-radius:999px;',
         'font:600 clamp(9px,3.4cqi,11px)/1 ' + MONO + ';letter-spacing:.14em;text-transform:uppercase;transition:background .2s ease,color .2s ease}',
-      '.nws-cv.lead:hover .nws-read{background:#fff;color:#14110a}',
+      '@media (hover:hover) and (pointer:fine){.nws-cv.lead:hover .nws-read{background:#fff;color:#14110a}}',
       '.nws-cv.k-soon .nws-ph{filter:none}',
       // ---- The last slide: In brief ----
       // Always there, always last: the latest small fixes and site-wide changes as a newspaper column on newsprint,
@@ -3095,14 +3448,14 @@
       '.nws .nws-br li{margin:0;padding:0;border-bottom:1px solid rgba(26,23,18,.16)}',
       '.nws-br li button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:baseline;width:100%;padding:.5em 0;border:0;background:none;color:inherit;',
         'font:600 clamp(11.5px,4.6cqi,13.5px)/1.25 ' + BODY + ';text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}',
-      '.nws-br li button:hover .nws-br-h{text-decoration:underline;text-underline-offset:2px}',
+      '@media (hover:hover) and (pointer:fine){.nws-br li button:hover .nws-br-h{text-decoration:underline;text-underline-offset:2px}}',
       '.nws-br li button:focus-visible{outline:2px solid #1A1712;outline-offset:2px}',
       '.nws-br-h{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}',
       '.nws-br-dd{font:600 clamp(7.5px,3.2cqi,9.5px)/1 ' + MONO + ';letter-spacing:.1em;text-transform:uppercase;color:#7A6F5E;white-space:nowrap}',
       '.nws-br-dd.nw{color:var(--nws-red)}',
       '.nws-br-go{flex:none;margin-top:9px;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:8px 12px;border:0;border-radius:2px;background:#1A1712;color:#F3EEE2;',
         'font:600 clamp(9px,3.7cqi,11px)/1 ' + MONO + ';letter-spacing:.12em;text-transform:uppercase;cursor:pointer}',
-      '.nws-br-go:hover{background:var(--nws-red)}',
+      '@media (hover:hover) and (pointer:fine){.nws-br-go:hover{background:var(--nws-red)}}',
       '.nws-br-none{margin:10px 0 0;font:600 13px/1.4 ' + BODY + ';color:#5B5244}',
       // ---- The story: a cover opened ----
       // A dialog over the page: the cover's picture down one side (on top on a phone) and the article beside it: the
@@ -3116,7 +3469,7 @@
       '.nws-x{position:absolute;z-index:6;top:12px;right:12px;display:grid;place-items:center;width:42px;height:42px;padding:0;border:0;border-radius:50%;background:rgba(10,12,16,.62);color:#fff;cursor:pointer;',
         '-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}',
       '.nws-x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}',
-      '.nws-x:hover{background:rgba(10,12,16,.85)}.nws-x:focus-visible{outline:3px solid var(--nws-sun);outline-offset:2px}',
+      '@media (hover:hover) and (pointer:fine){.nws-x:hover{background:rgba(10,12,16,.85)}}.nws-x:focus-visible{outline:3px solid var(--nws-sun);outline-offset:2px}',
       '.nws-st{--c1:#0E1F5B;--c2:#FF5A1F;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);height:100%}',
       '.nws-st-fig{container-type:inline-size;position:relative;overflow:hidden;isolation:isolate;background:var(--c1);color:#fff}',
       '.nws-st-fig > span{display:block}',
@@ -3140,7 +3493,7 @@
       '.nws-st-mh{margin:0 0 8px;font:600 11px/1.3 ' + MONO + ';letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2,#4a5751)}',
       '.nws-st-mi{padding:10px 0;border-bottom:1px solid var(--line,#d3dad2)}.nws-st-mi:last-of-type{border-bottom:0}',
       '.nws-st-ev{margin:4px 0 0;padding:8px 0;border:0;background:none;color:var(--ink,#16201b);font:600 11.5px/1 ' + MONO + ';letter-spacing:.1em;text-transform:uppercase;cursor:pointer}',
-      '.nws-st-ev span{padding-bottom:2px;border-bottom:1.5px solid currentColor}.nws-st-ev:hover span{border-bottom-width:3px}.nws-st-ev:focus-visible{outline:2px solid var(--nws-g);outline-offset:3px}',
+      '.nws-st-ev span{padding-bottom:2px;border-bottom:1.5px solid currentColor}@media (hover:hover) and (pointer:fine){.nws-st-ev:hover span{border-bottom-width:3px}}.nws-st-ev:focus-visible{outline:2px solid var(--nws-g);outline-offset:3px}',
       '.nws-st-mt{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;font:800 21px/1 ' + DISP + ';text-transform:uppercase;letter-spacing:.01em}',
       '.nws-st-mt span{font:600 10.5px/1 ' + MONO + ';letter-spacing:.1em;color:var(--ink-2,#4a5751)}',
       '.nws-dlg .nws-st-mi ul{margin:6px 0 0;padding:0 0 0 18px;color:var(--ink-2,#4a5751);font-size:14.5px}',
@@ -3151,11 +3504,11 @@
       '.nws-play{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:10px 24px 9px 20px;border-radius:4px;background:var(--nws-red);color:#fff;text-decoration:none;',
         'font:800 22px/1 ' + DISP + ';letter-spacing:.05em;text-transform:uppercase;box-shadow:0 12px 22px -14px var(--nws-red);transition:filter .15s ease,transform .15s ease}',
       '.nws-play svg{width:15px;height:15px;fill:currentColor}',
-      '.nws-play:hover{filter:brightness(1.1);transform:translateY(-1px)}.nws-play:active{transform:scale(.97)}',
+      '@media (hover:hover) and (pointer:fine){.nws-play:hover{filter:brightness(1.1);transform:translateY(-1px)}}.nws-play:active{transform:scale(.97)}',
       '.nws-play:focus-visible{outline:3px solid var(--ink,#16201b);outline-offset:3px}',
       '.nws-next,.nws-lnk{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:8px 18px;border:1.5px solid var(--ink,#16201b);border-radius:4px;background:none;color:var(--ink,#16201b);',
         'font:600 12px/1 ' + MONO + ';letter-spacing:.1em;text-transform:uppercase;text-decoration:none;cursor:pointer}',
-      '.nws-next:hover,.nws-lnk:hover{background:var(--ink,#16201b);color:var(--panel,#fff)}',
+      '@media (hover:hover) and (pointer:fine){.nws-next:hover,.nws-lnk:hover{background:var(--ink,#16201b);color:var(--panel,#fff)}}',
       '.nws-next:focus-visible,.nws-lnk:focus-visible{outline:2px solid var(--nws-g);outline-offset:3px}',
       // ---- All updates (the archive) ----
       '.nws-ar{display:flex;flex-direction:column;height:100%}',
@@ -3163,7 +3516,7 @@
       '.nws-ar-hd::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:1px;background:var(--ink,#16201b)}',
       '.nws-ar-t{margin:0;font:800 40px/.82 ' + DISP + ';text-transform:uppercase}',
       '.nws-ar-s{margin:0 0 2px;font:600 11px/1.3 ' + MONO + ';letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2,#4a5751)}',
-      '.nws-ar .nws-x{background:none;color:var(--ink,#16201b);top:14px}.nws-ar .nws-x:hover{background:color-mix(in srgb,var(--ink,#16201b) 10%,transparent)}',
+      '.nws-ar .nws-x{background:none;color:var(--ink,#16201b);top:14px}@media (hover:hover) and (pointer:fine){.nws-ar .nws-x:hover{background:color-mix(in srgb,var(--ink,#16201b) 10%,transparent)}}',
       '.nws-ar-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:12px 26px 22px}',
       '.nws-day{padding:12px 0 2px}',
       '.nws-dlg h3.nws-dh{margin:0 0 9px;font-family:' + MONO + ';font-size:12px;font-weight:600;line-height:1.3;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2,#4a5751)}',
@@ -3183,7 +3536,7 @@
       '.nws-dlg .nws-e li{margin:4px 0;overflow-wrap:anywhere}.nws-dlg .nws-e li::marker{color:var(--kc)}',
       '.nws-acts{display:flex;flex-wrap:wrap;gap:10px;padding-top:6px}',
       '.nws-acts button{font:inherit;font-weight:600;font-size:14px;min-height:42px;padding:6px 18px;border-radius:999px;border:1px solid var(--line,#d3dad2);background:var(--panel-2,#f6f8f4);color:var(--ink,#16201b);cursor:pointer}',
-      '.nws-acts button:hover{border-color:var(--ink-2,#4a5751)}',
+      '@media (hover:hover) and (pointer:fine){.nws-acts button:hover{border-color:var(--ink-2,#4a5751)}}',
       // keywords and game chips (the story and the archive)
       '.nws-dlg .nws-kws{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 8px;padding:0;list-style:none}',
       '.nws-dlg .nws-kws li{margin:0;display:inline-flex;align-items:center;font-size:12px;font-weight:600;line-height:1.15;white-space:nowrap;padding:3px 9px;border-radius:3px;',
@@ -3191,7 +3544,7 @@
       '.nws-e .nws-kws{--kh:var(--kc)}',
       '.nws-chip{--h:#1D6A4B;display:inline-flex;align-items:center;gap:7px;min-height:30px;padding:3px 10px 3px 4px;border-radius:3px;font-weight:600;font-size:13.5px;line-height:1.1;text-decoration:none;white-space:nowrap;',
         'color:var(--ink,#16201b);background:var(--panel-2,#f6f8f4);border:1px solid var(--line,#d3dad2);border-left:3px solid var(--h);transition:border-color .15s ease}',
-      'a.nws-chip:hover{border-color:var(--ink-2,#4a5751);border-left-color:var(--h)}a.nws-chip:focus-visible{outline:2px solid var(--h);outline-offset:2px}',
+      '@media (hover:hover) and (pointer:fine){a.nws-chip:hover{border-color:var(--ink-2,#4a5751);border-left-color:var(--h)}}a.nws-chip:focus-visible{outline:2px solid var(--h);outline-offset:2px}',
       '.nws-th{flex:none;display:inline-grid;place-items:center;width:30px;height:19px;border-radius:2px;background:var(--h) center/cover no-repeat;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}',
       '.nws-play-ic{font-size:7px;line-height:1;width:14px;height:14px;border-radius:50%;display:inline-grid;place-items:center;padding-left:1px;background:color-mix(in srgb,var(--h) 70%,rgba(0,0,0,.5));color:#fff;box-shadow:0 0 0 1.5px rgba(255,255,255,.75)}',
       // the drawings (NEWS_ART), for an update with no picture: flat shapes and hairlines in the page's own colours
@@ -3219,7 +3572,7 @@
         '.nws-st-act{padding:22px 0 12px}.nws-play{min-height:44px;padding:8px 16px 7px 14px;font-size:18px}.nws-lnk{min-height:44px}',
         '.nws-next{width:44px;min-height:44px;padding:0;justify-content:center;font-size:18px}',
         '.nws-next span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.nws-x{top:10px;right:10px;width:36px;height:36px}}',
-      '@media (prefers-reduced-motion:reduce){.nws-cv,.nws-ph,.nws-ph img,.nws-burst,.nws-read,.nws-play{animation:none!important;transition:none!important}.nws-cv:hover{transform:none}}',
+      '@media (prefers-reduced-motion:reduce){.nws-cv,.nws-ph,.nws-ph img,.nws-burst,.nws-read,.nws-play{animation:none!important;transition:none!important}@media (hover:hover) and (pointer:fine){.nws-cv:hover{transform:none}}}',
       // ---- The partner banner (ADS) under the block ----
       '.nws-row{margin:20px 0 0}#home > .nws-row{margin:0 0 18px}',
       '.nws-cols{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.nws-cols > .nws{margin:0}',
@@ -3232,21 +3585,21 @@
       '.nws-ad-in{display:grid;grid-template-columns:minmax(0,1fr);align-items:center}',
       '.nws-ad-pic{display:block;min-width:0;aspect-ratio:960/510;overflow:hidden}',
       '.nws-ad-pic img,.nws-ad-pic svg{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 55%;transition:transform .5s cubic-bezier(.2,.7,.2,1)}',
-      '.nws-ad:hover .nws-ad-pic img{transform:scale(1.03)}',
+      '@media (hover:hover) and (pointer:fine){.nws-ad:hover .nws-ad-pic img{transform:scale(1.03)}}',
       '.nws-ad-tx{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;padding:16px 18px 18px}',
       '.nws-ad-n{font-family:var(--body,var(--f-b,system-ui,sans-serif));font-weight:400;font-size:clamp(28px,5.4cqi,48px);line-height:1;letter-spacing:-.01em;color:var(--ad-ink);overflow-wrap:anywhere}',
       '.nws-ad-n b{font-weight:700}',
       '.nws-ad-l{font-size:15.5px;font-weight:500;line-height:1.4;color:color-mix(in srgb,var(--ad-ink) 82%,var(--ad-bg));max-width:40ch}',
       '.nws-ad-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;margin-top:6px;padding:8px 22px;border-radius:4px;background:var(--ad-btn);color:var(--ad-bi);font-weight:700;font-size:15.5px;line-height:1.1;white-space:nowrap;',
         'box-shadow:0 8px 16px -10px var(--ad-btn);transition:filter .15s ease,transform .15s ease}',
-      '.nws-ad:hover .nws-ad-btn{filter:brightness(1.12);transform:translateY(-1px)}.nws-ad:active .nws-ad-btn{transform:scale(.97)}',
+      '@media (hover:hover) and (pointer:fine){.nws-ad:hover .nws-ad-btn{filter:brightness(1.12);transform:translateY(-1px)}}.nws-ad:active .nws-ad-btn{transform:scale(.97)}',
       '@container nwsad (max-width:519.98px){.nws-ad-btn{align-self:stretch}}',
       // a banner in the page's colours: the page's card shape too (rounder, a hairline border, a pill button, no glow)
       '.nws-ad.nws-ad-th{border-radius:20px;border-color:var(--line,color-mix(in srgb,var(--ad-ink) 18%,var(--ad-bg)));box-shadow:none}',
       '.nws-ad-th::before{height:3px}.nws-ad-th .nws-ad-btn{border-radius:999px;box-shadow:none}',
       '@container nwsad (min-width:520px){.nws-ad-in{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}.nws-ad-tx{padding:22px 28px 24px 8px;gap:10px}.nws-ad-pic{height:100%;aspect-ratio:auto;min-height:220px}}',
       '@container nwsad (min-width:880px){.nws-ad-tx{padding:28px 40px 30px 12px}.nws-ad-l{font-size:17px}}',
-      '@media (prefers-reduced-motion:reduce){.nws-ad-btn,.nws-ad-pic img{transition:none}.nws-ad:hover .nws-ad-pic img{transform:none}}'
+      '@media (prefers-reduced-motion:reduce){.nws-ad-btn,.nws-ad-pic img{transition:none}@media (hover:hover) and (pointer:fine){.nws-ad:hover .nws-ad-pic img{transform:none}}}'
     ].join('');
     document.head.appendChild(css);
 

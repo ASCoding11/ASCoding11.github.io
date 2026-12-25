@@ -603,7 +603,14 @@ searchlight, into a magenta and green checkerboard); `R.warm()` builds every sha
 every shape and texture on the graphics card, behind the loading screen and behind the fade at each deploy, so the
 first shot, blast or soldier, or the first look round, does not stall a frame (it draws one frame with everything
 shown, in view or not: until December 2026 only what was in view went up then, and the rest the first time it turned
-into view); each preset also says how often the shadow map is redrawn, `shadowEvery`, how far from you a figure
+into view). Since 25 December 2026 the loading screen first asks for all of them at once (`R.ask()`) and waits until
+the graphics driver has them (`R.built()`, 12 s at most), so a driver that can builds several side by side while the
+screen goes on moving; and each camera asks only for what it draws. Before, the whole world was also built as the
+gun's camera would see it, 33 shaders of 73 that nothing ever used, and loading took about 2 s longer in the cloud
+workspace. **Anything first made in a fight must be made once behind the loading screen too**, or the picture stops
+while its shader is built: `MO.jobs.show` (the grenade a grenadier holds up, which used to stop it just when you had a
+second to shoot him) and `MO.enemies.prime` (the ammunition pouch) do that in `main.js`. Test: `tests/warm.js`
+(`Q=high` or `medium` for the other presets), which names whatever was built late. Each preset also says how often the shadow map is redrawn, `shadowEvery`, how far from you a figure
 still casts a shadow, `figShadow`, within how many metres of you a soldier is drawn in full detail, `figFine` (14 on
 High, 9 on Medium, further when you aim), beyond how many he is drawn thinned, `figThin` (25 on Low, 36 on Medium,
 50 on High), and how sharp a texture stays when seen at a slant, `aniso` (the colour, then the relief and roughness:
@@ -1313,8 +1320,10 @@ divided by `MO.uiK`.
 
 **Words on a phone:** `.h-msg`, `.h-prompt` and `.h-wave` break over lines there and have places of their own,
 upright, sideways and on the smallest phones; `phone.js words` reads every message, thing to do, hint and red line
-out of the source and checks each in both languages at 390 x 844, 844 x 390 and 568 x 320, so a new one is checked
-by itself (`CAMPAIGN=1` leaves Warzone out, which halves the time).
+out of the source and checks each in both languages at 390 x 844, 844 x 390, 568 x 320 and 667 x 375, so a new one is
+checked by itself (`CAMPAIGN=1` leaves Warzone out, which halves the time). The grenade warning (`#h-nade b`) is two short
+lines to the left of the buttons, Hit among them (until 25 December 2026 one long line that ran over Nade, Load, Aim and Jump,
+the buttons you need just then), and sideways under 760 px wide the gun's name is left out: the radio's words ran over it.
 
 **A long goal on a phone (24 December 2026; test: `phone.js words`).** The goal at the top left takes three or four
 lines there. `hud.js` measures where it ends (`--ob`) and the radar, the health bar, the clock, the bar of whoever you
@@ -1343,6 +1352,13 @@ together afterwards. `I.drop()` (`js/input.js`) lets go of everything held when 
 die, a pause) or you leave: a thumb on the stick or on Fire used to stay there when the phone never said it was lifted.
 A finger that is still down is taken up again at its next move, the stick where it was.
 
+**Ammunition (25 December 2026).** A pouch lies on the floor its man stood on (`EN.drop(x, z, y)`, `enemy.js`); one from a man
+up at a window or in a loft you are not in yourself still lies on the ground, where you can reach it. Eight lie about at most:
+the ninth takes the place of the one furthest from you (there used to be no ninth, so late in a mission nobody dropped any).
+Warzone calls it without a height and keeps the old behaviour. The Clocktower has a box of ammunition in the belfry (`BOX`):
+the rifle has 30 rounds and nobody falls near enough up there to leave you more. At 10 rounds or fewer its marker comes up and
+Dunning says once where it is.
+
 **What the HUD costs (25 December 2026).** `H.update` was the dearest single function in the game's own code, in a fight with fourteen
 men. Two causes, both in `hud.js`: it asked the browser where the compass, the radar and the radio line
 stand every frame, which makes it work the whole layout out on the spot (now `layout()`: five times a second, and at once when
@@ -1367,7 +1383,10 @@ or one death where there were two.
 (`MO.mp`: people fight people there). A press on Fire is kept for 0.3 s (`TAP`, `js/weapon.js`), so one that comes between
 two rounds of the M1, while the gun is still coming up from a run, or down and up within one slow frame is not lost; and
 wanting to fire stops a run (`W.shooting`, read by `js/player.js`), which goes on by itself when the thumb is still pushed
-forward half a second later. Until then Fire did nothing at all while you ran. **Aim help** (`aimHelp`, `js/player.js`,
+forward half a second later. Until then Fire did nothing at all while you ran. Aim is a button you press once, so it is easily
+left on: since 25 December 2026 the left thumb pushed far forward for a quarter of a second puts it away and you run (`off` in
+`I.poll`, `js/input.js`); an Aim pressed while you already run stays on. Fire on a gun without a round
+left for it brings up the other gun, if that has any (`js/weapon.js`; it used to click and no more). **Aim help** (`aimHelp`, `js/player.js`,
 numbers in `MO.TUNE.help`; Settings > Aim help, on to begin with, shown only on touch screens; saved as `help`): the look
 is half as fast while the middle of the view is on a man, not for a quick swipe; the view goes half the way with him as he
 or you move, only while a thumb is busy; and pressing Aim within about 6 degrees of him brings the sights to his edge. It

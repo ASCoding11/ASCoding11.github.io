@@ -28,10 +28,6 @@ angstrom
 hand
 cubit
 
-[lure]
-
-[deep]
-
 [gem]
 # Real lengths a few players will know: the MIT student, the grain of barley, the army's kilometre, the cloth
 # merchant's ell, the hand's span, the smallest length physics allows, and the old Russian verst.
@@ -421,3 +417,14 @@ Phan (Vietnamese unit)|phan
 Gyrd
 Chek (Hong Kong foot)|chek
 Tsun
+metre
+us survey inch
+feet
+lightyears
+international fathom
+fur
+hours walk
+nmi
+us survey rods
+parallax second
+au

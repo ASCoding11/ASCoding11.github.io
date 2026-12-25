@@ -24,12 +24,18 @@ Giraffe
 Condor
 Jaguar
 Camel
-Red panda
 Wolf
 Horse
 Bison
 Moose
 Cow
+Zebra
+Leopard
+Cheetah
+Crocodile
+Falcon
+--- 30
+Springbok
 
 [gem]
 Quetzal
@@ -51,17 +57,17 @@ Double headed eagle
 Formosan black bear
 Korean tiger
 Arabian leopard
-Mouflon
+Mouflon|cyprus mouflon
 Arabian horse
 Karabakh horse
 Przewalski's horse|przewalskis horse|takhi
 Canadian horse
 Fjord horse|norwegian fjord horse
-Irish hare
+Irish hare|hare
 Italian wolf
 Ugandan kob
 Pharaoh hound
-Xoloitzcuintle|xolo|mexican hairless dog
+Xoloitzcuintle|xolo|mexican hairless dog|xoloitzcuintli
 Jindo|korean jindo
 Bulldog|british bulldog
 Chollima
@@ -79,7 +85,7 @@ Rhinoceros hornbill
 Javan hawk eagle
 Siamese fireback
 Grey peacock pheasant
-White wagtail
+White wagtail|wagtail
 Goldcrest
 White tailed eagle
 Steppe eagle
@@ -95,7 +101,7 @@ Spanish imperial eagle
 Bald ibis
 Hilsa
 Galjoen
-Blue marlin
+Blue marlin|marlin
 Yellowfin tuna
 Two spotted ladybird
 turquoise browed motmot|guardabarranco
@@ -119,3 +125,71 @@ Dogo Argentino
 Norwegian elkhound
 Dalmatian
 Peruvian hairless dog
+Hawksbill turtle|sea turtle|turtle
+White-eared bulbul|bulbul
+Palestine sunbird|sunbird
+Merlion
+Polar bear
+Akita|akita inu
+Manatee
+Baltic herring|herring
+European perch|perch
+Black francolin|francolin
+Indus river dolphin
+Mugger crocodile
+Spotted hyena|hyena
+Striped hyena
+Canaan dog
+Grizzled giant squirrel
+Red squirrel|squirrel
+Hedgehog
+Wood mouse
+Black scorpion|scorpion
+Palestine viper
+Panamanian golden frog|golden frog
+Dugong
+Dragon|red dragon|welsh dragon
+Peacock|indian peacock
+Rooster|cockerel|chicken
+Rhinoceros|rhino|white rhino
+Doctor bird|hummingbird
+Cuban trogon|trogon
+Sisserou parrot|parrot
+Saint Vincent amazon|st vincent parrot
+Saint Lucia amazon|st lucia parrot
+Carabao|buffalo
+Philippine eagle|monkey eating eagle|philippine monkey eating eagle
+Green pheasant|pheasant
+Red-crowned crane|crane
+Grey crowned crane|crested crane
+Siberian tiger|amur tiger
+Wolf|iberian wolf
+Lion|asiatic lion|belgian lion
+Fennec fox|fox|fennec
+Red deer|stag
+Partridge|barbary partridge
+Kestrel|common kestrel
+Kingfisher|common kingfisher
+Lapwing|northern lapwing
+Ibex|alpine ibex
+Donkey|catalan donkey
+Clay-colored thrush|clay coloured robin|yiguirro
+Turquoise-browed motmot|motmot|torogoz
+Rufous hornero|ovenbird
+Gazelle|mountain gazelle|dama gazelle
+Pine marten|marten|kuna
+Olm|proteus
+Cheetah|asiatic cheetah
+Elephant|white elephant
+Lynx|eurasian lynx|balkan lynx
+Llama|lama
+Himalayan monal|danphe
+Phoenix
+Leopard|persian leopard
+Andean cock-of-the-rock|andean cock of the rock|cock of the rock|tunki|tunqui
+
+[drop]
+torogoz
+danphe
+draught bull
+red panda

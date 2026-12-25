@@ -24,12 +24,19 @@ russia
 turkey
 poland
 
-[lure]
-
-[deep]
-
 [gem]
 # United States third in 1930, Chile third at home in 1962, Bulgaria fourth in 1994.
 united states
 chile
 bulgaria
+
+[add]
+west germany
+three lions
+yugoslavia
+korea
+usa
+holland
+soviet union
+czechia
+turkiye

@@ -61,12 +61,6 @@ ski mountaineering
 monobob
 ski ballet
 
-[deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
-# None needed: every hand-written answer of weight 3 to 5 is named above. Team pursuit and mass start (weight 1)
-# are deep without a line: few people name a speed skating race.
-
 [add]
 Team sprint|team sprint cross country
 Sprint|cross country sprint|sprint race
@@ -103,8 +97,8 @@ Short track 500m|500m short track
 Short track 1000m
 Short track 1500m
 Short track mixed relay
-Speed skating 500m
-Speed skating 10000m
+Speed skating 500m|500m speed skating
+Speed skating 10000m|10000m speed skating
 Biathlon sprint
 Biathlon mass start
 Nordic combined team
@@ -146,7 +140,7 @@ curling|mixed doubles curling
 ski mountaineering|skimo
 sledding|sled|sledge|sledging|tobogganing|toboggan|sled racing|sliding
 # 2. Events of today's Games that the list is missing.
-Alpine combined|super combined|team combined|alpine combination
+Alpine combined|super combined|team combined|alpine combination|combined
 Parallel giant slalom|parallel slalom|parallel snowboarding|pgs|snowboard slalom
 Relay|relay race|mixed relay|team relay|biathlon relay|short track relay
 # 3. Events the Winter Games once held: a medal event of 1924, then demonstration events.
@@ -159,12 +153,12 @@ Speed skiing
 Sled dog racing|dog sled racing|dogsled racing|dog sled|dogsledding|dog sled race|sled dog race|sled dogs|mushing
 Bandy
 Winter pentathlon
-Ice stock sport|ice stock|bavarian curling
+Ice stock sport|ice stock|bavarian curling|eisstock
 # pass 2: more real answers
-Speed skating 1000m
-Speed skating 1500m
+Speed skating 1000m|1000m speed skating
+Speed skating 1500m|1500m speed skating
 Speed skating 3000m
-Speed skating 5000m
+Speed skating 5000m|5000m speed skating
 Speed skating all-round|allround speed skating
 Short track 3000m relay
 Short track 5000m relay
@@ -284,10 +278,13 @@ Alpine skiing slalom
 Alpine skiing downhill
 Short track speed skating relay
 Mixed team relay short track
-
-[drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
-# None: the list has no data answers.
+curling|mixed curling
+figure skating|skate|skater
+skeleton|cresta run
+luge|lugue|two man luge
+snowboard cross|snowboarding cross
+biathlon|ski shooting|skiing and shooting|ski and shoot|shooting and skiing
+pairs skating|couples skating
 
 [show]
 # A better name to show for an answer: answer|Shown Name

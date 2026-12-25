@@ -36,6 +36,9 @@ the clock runs out; on Whirlwind Dish and Last Spin the low beam (0.08 to 0.58 m
 beam's underside (`HIGH_BEAM_Y`, 1.95 m) is well above a standing bean (1.6 m), so you can stand, run or dive under
 it but not jump into it; the Warm-up Yard is the lobby and menu backdrop and the Crown Stage the podium.
 
+**Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
+a game. Online play never pauses.
+
 **Look (December 2026 clean-up):** every round names a colour mood in `THEMES` (sky, haze, hills, lights, slime);
 the slime is one plane per level (`slime()`) whose material fades it into the mood's haze colour between 14 and 150
 m from the camera (its own fade in `onBeforeCompile`, nearer than the scene fog), so the horizon has no hard edge;
@@ -121,7 +124,9 @@ show's running order, and being knocked out says where you finished. On touch sc
 `body`: a stick, Jump, Dive and Grab buttons and drag-to-look, hidden while you watch or read a results card
 (`noctl`, `cardup`). Name, look, settings, best practice times and stats (shows, crowns, rounds qualified) are saved
 in the browser under `tumble-…`; nothing is stored online between shows. Parties can launch it (its row in `GAMES`
-in `party.js`). A test hook (`window.__ko`, with `advance(seconds)`) exists only when `navigator.webdriver` is set.
+in `party.js`). **Controllers** (`PAD`, through [controls.js](../site/controls.md)): sticks run and look, A jumps, X or RB
+dives, RT or LT grabs, left and right on the D-pad change who you watch. In the online lobby the bean can run about, so View hands
+the sticks to the lobby panel (`padLobby`) and B hands them back. The mouse is not caught while a controller is in use. A test hook (`window.__ko`, with `advance(seconds)`) exists only when `navigator.webdriver` is set.
 
 **Closet (November 2026, hidden: captains only for now):** extra looks worn on top of the look everyone already has:
 10 colours, 6 premium colours (gold, chrome, glow in the dark, see-through jelly, a slow rainbow shift, bubblegum

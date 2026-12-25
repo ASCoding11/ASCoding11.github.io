@@ -9,11 +9,12 @@ Teenage Dream
 California Gurls
 Dark Horse
 Hot n Cold
+I Kissed a Girl
 Last Friday Night (T.G.I.F.)
-Swish Swish
 E.T.
 Wide Awake
 --- 10
+Swish Swish
 Part of Me
 The One That Got Away
 Never Really Over
@@ -28,8 +29,12 @@ Daisies
 Harleys in Hawaii
 Thinking of You
 Waking Up in Vegas
+Bon Appetit
 Small Talk
 Cozy Little Christmas
+Feels
+365
+--- 30
 
 [gem]
 Never Worn White
@@ -39,9 +44,9 @@ Pearl
 Electric
 
 [add]
-Bon Appetit|bon appétit
+Bon Appetit|bon appétit|bon appetite|bone appetit
 Peacock
-Ur So Gay
+Ur So Gay|youre so gay|your so gay
 Use Your Love
 Hackensack
 Search Me
@@ -56,3 +61,36 @@ Piercing
 Box
 I Think I'm Ready|i think im ready
 All the Love
+Has a Heart
+No Tears for New Year's
+Dance with the Devil
+A Cup of Coffee
+Brick by Brick
+I Woke Up
+Immortal Flame
+High on Your Supply
+Legends Never Die
+California Gurls|california girls|cali girls
+Last Friday Night (T.G.I.F.)|tgif|friday night|last friday|friday
+Swish Swish|swish
+E.T.|extraterrestrial|extra terrestrial
+Part of Me|this is the part of me
+The One That Got Away|the one who got away|one who got away
+Chained to the Rhythm|chained|chained to rhythm
+Birthday|happy birthday
+Unconditionally|unconditional love|unconditional
+Woman's World|its a womans world
+Daisies|daisys
+Waking Up in Vegas|wake up in vegas|vegas
+Cozy Little Christmas|cozy christmas
+I Kissed a Girl|kissed a girl|i kissed the girl
+When I'm Gone|im gone
+Starstrukk|starstruck|star struck
+Hey Hey Hey|hey hey|hey hey hey cry
+Bandaids|bandages|band aids
+Teenage Dream|teen dream|teenage dreams
+Dark Horse|black horse
+365|365 zedd
+
+[drop]
+hey hey hey cry

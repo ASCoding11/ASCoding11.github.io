@@ -41,8 +41,6 @@ archery tag
 tiddlywinks
 kubb
 
-[deep]
-
 [gem]
 kyudo
 tejo
@@ -309,5 +307,9 @@ discathon
 Pheasant shooting
 Grouse shooting
 Game shooting
-
-[drop]
+bow and arrow
+disk golf
+dart
+bocce ball
+bean bag toss
+ladder toss

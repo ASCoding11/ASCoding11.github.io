@@ -37,10 +37,6 @@ red potato
 white onion
 sweet onion
 
-[lure]
-
-[deep]
-
 [gem]
 # Underground, real, and a small joy to remember.
 salsify
@@ -784,5 +780,18 @@ Sweet cicely root
 Caraway root
 Soncino chicory root
 Magdeburg chicory root
-
-[drop]
+carrots
+potatoe
+onions
+garlick
+parsnips
+kolrabi
+yam bean
+yuca
+shallots
+chinese water chestnut
+lotus stem
+horse radish
+ginger root
+celery root
+oyster plant

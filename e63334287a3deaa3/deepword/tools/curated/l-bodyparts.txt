@@ -145,8 +145,6 @@ solar plexus
 tear duct
 septum
 
-[deep]
-
 [add]
 # plural spellings that belong to the singular answer
 hip bone|hip bones|coxa|os coxae|coxal bone|innominate bone
@@ -258,7 +256,7 @@ Jowls|jowl
 Voice box|larynx|voicebox
 Vocal cords|vocal chords|vocal cord|vocal folds
 Windpipe|trachea|wind pipe
-Esophagus|oesophagus|food pipe|esophogus
+Esophagus|oesophagus|food pipe|esophogus|esofagus|esophegus
 Epiglottis
 Adenoids|adenoid
 Salivary glands|salivary gland|saliva glands
@@ -267,7 +265,7 @@ Birthmark|birth mark
 Body hair|arm hair|leg hair|chest hair|nose hair
 # ---- trunk
 Sternum|breastbone|breast bone
-Small of the back|lower back|small of your back
+Small of the back|lower back|small of your back|small of back
 Flank|side|flanks|sides
 Groin
 Pelvis|pelvic bone|pelvic girdle|pelvic area
@@ -303,7 +301,7 @@ Phalanges|finger bones|toe bones|phalanx
 Back of the knee|kneepit|knee pit|hollow of the knee|popliteal fossa
 Quads|quadriceps|quad|quadricep|thigh muscle|thigh muscles
 Hip flexors|hip flexor
-Femur|thigh bone|thighbone
+Femur|thigh bone|thighbone|femer|femure
 Tibia|shin bone|shinbone
 Fibula|calf bone
 Toenail|toe nail|toenails|toe nails
@@ -348,7 +346,7 @@ Spinal disc|disc|disk|spinal disk|discs
 Sacrum
 Maxilla|upper jaw
 Metacarpals|hand bones
-Metatarsals|foot bones
+Metatarsals|foot bones|feet bones
 Tarsals|ankle bones|ankle bone
 Stapes|stirrup bone
 Hyoid|hyoid bone
@@ -374,8 +372,8 @@ Calcaneus|heel bone
 Talus
 Scaphoid
 Ilium
-Ischium|sit bones|sit bone|sitting bones
-Malleus|hammer bone
+Ischium|sit bones|sit bone|sitting bones|sitz bones|sitz bone
+Malleus|hammer bone|hammer
 Incus|anvil bone
 Xiphoid process|xiphoid
 # ---- more organs and brain
@@ -463,7 +461,7 @@ Ossicles|ear bones|ear ossicles
 Corner of the eye|inner corner of the eye|canthus|eye corner
 Helix|ear rim|rim of the ear
 Tip of the nose|nose tip
-Tip of the tongue|tongue tip
+Tip of the tongue|tongue tip|tip of tongue
 # ---- named muscles, vessels, nerves, brain parts, tissues and body systems; more outside parts
 Biceps femoris
 Semitendinosus
@@ -504,7 +502,7 @@ Extensor carpi ulnaris
 Palmaris longus
 Flexor digitorum
 Extensor digitorum
-Thenar eminence|thenar muscles
+Thenar eminence|thenar muscles|thenar
 Hypothenar eminence
 Lumbricals
 Interossei
@@ -686,7 +684,7 @@ Floating ribs
 True ribs
 False ribs
 Costal cartilage
-Trapezoid bone
+Trapezoid bone|trapezoid
 Metacarpophalangeal joints
 Interphalangeal joints
 Distal phalanges
@@ -868,7 +866,7 @@ Seminal vesicles
 Vas deferens
 Ovarian follicles
 Endometrium
-Ova|egg cells|ovum
+Ova|egg cells|ovum|eggs
 Umbilical cord
 Amniotic sac
 Upper lip hair
@@ -2189,7 +2187,28 @@ Hyothyroid membrane
 Hypogastric plexus
 Hypopharynx
 Hypophyseal fossa
-
-[drop]
-
-[show]
+Scar
+Wart
+Zits
+Flab
+Umbo
+Ilia
+Tootsies|tootsie
+Tiptoes|tippy toes|tip toes
+Tuchus|tuckus|tookus
+Top teeth|top row of teeth
+tummy|tum tum
+thigh|thy|thies
+Schnozz|schnoz|shnoz|snoz|snoot|schnozzle
+Spinal fluid
+Superficial fascia
+Subcutaneous tissue
+Stretch marks|stretch mark
+sole|sole of foot|sole of your foot|soal
+spine|spine bone
+stomach|stomick|stumick|stomic
+Hiney|heinie
+Fringe
+elbow|elbo
+heel|heal
+heart|hart

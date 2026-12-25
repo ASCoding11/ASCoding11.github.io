@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Prompted – Free Supplemental Essay Tracker for College Applications</title>
-<meta name="description" content="Prompted keeps every college's supplemental essay prompts, word limits, drafts and deadlines in one place, and shows you which prompts overlap so you can reuse your best writing. Free, and it runs entirely in your browser.">
+<meta name="theme-color" content="#1B1D21">
+<title>Prompted – Free College Supplemental Essay Tracker</title>
+<meta name="description" content="Free essay tracker for college applications: every supplemental prompt, word limit, draft and deadline in one place, and which prompts you can reuse.">
 <link rel="canonical" href="https://ascoding11.github.io/prompted/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
@@ -49,8 +50,8 @@ button.btn{cursor:pointer;color:var(--ink)}
 button.btn.primary{color:var(--accent-ink)}
 .btn.sm{min-height:36px;padding:6px 12px;font-size:14px}
 .btn.ghost{background:none;border-color:transparent}
-.btn.ghost:hover{border-color:var(--line)}
-.btn.danger:hover{border-color:var(--down);color:var(--down)}
+@media (hover:hover) and (pointer:fine){.btn.ghost:hover{border-color:var(--line)}}
+@media (hover:hover) and (pointer:fine){.btn.danger:hover{border-color:var(--down);color:var(--down)}}
 .btn:disabled{opacity:.5;cursor:default}
 .muted{color:var(--ink-2)}
 .mono{font-family:var(--mono)}
@@ -94,7 +95,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 .chip.bad{color:var(--down);border-color:var(--down)}
 .dot{width:10px;height:10px;border-radius:50%;flex:0 0 auto;display:inline-block}
 .x{width:36px;height:36px;border-radius:8px;border:1px solid transparent;background:none;cursor:pointer;color:var(--ink-2);font-size:20px;line-height:1;flex:0 0 auto}
-.x:hover{border-color:var(--line);color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.x:hover{border-color:var(--line);color:var(--ink)}}
 
 /* status pills */
 .st{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;color:var(--ink-2)}
@@ -126,8 +127,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 .ul>li{border-bottom:1px solid var(--line)}
 .ul>li:last-child{border-bottom:0}
 .erow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:12px 4px;cursor:pointer;color:var(--ink);border-radius:8px}
-.erow:hover{background:var(--panel-2)}
-.erow .p{font-size:15px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+@media (hover:hover) and (pointer:fine){.erow:hover{background:var(--panel-2)}}
+.erow .p{font-size:15px;overflow:hidden;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .erow .meta{grid-column:2/4;display:flex;gap:8px 12px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--ink-2)}
 .erow .cnt{font-family:var(--mono);font-size:12px;color:var(--ink-2);white-space:nowrap;text-align:right}
 .erow .meter{width:90px}
@@ -150,14 +151,14 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 .school .prog{display:flex;align-items:center;gap:10px;padding:0 20px 12px;font-family:var(--mono);font-size:12px;color:var(--ink-2)}
 .school .prog .meter{flex:1}
 .fold{display:inline-flex;align-items:center;gap:6px;min-height:36px;margin:-6px -8px -6px 0;padding:0 8px;border:0;border-radius:8px;background:none;cursor:pointer;color:var(--ink);font-family:var(--body);font-size:14px;font-weight:600}
-.fold:hover{background:var(--panel-2)}
+@media (hover:hover) and (pointer:fine){.fold:hover{background:var(--panel-2)}}
 .fold svg{transition:transform .18s ease}
 .fold[aria-expanded="true"] svg{transform:rotate(180deg)}
 .school.shut .prog{padding-bottom:18px}
 @media (prefers-reduced-motion:reduce){.fold svg{transition:none}}
 .school .ul{margin:0 16px}
 .school-f{display:flex;gap:8px;flex-wrap:wrap;padding:12px 20px 18px}
-.school .notes{margin:0 20px 12px;font-size:14px;color:var(--ink-2);white-space:pre-wrap}
+.school .notes{margin:0 20px 12px;font-size:14px;color:var(--ink-2);white-space:pre-wrap;overflow-wrap:anywhere}
 
 /* deadlines */
 .dl{list-style:none;margin:0;padding:0}
@@ -189,7 +190,7 @@ dialog::backdrop{background:rgba(10,11,13,.62)}
 .dlg-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
 .dlg-h h3{font-family:var(--display);font-weight:700;font-size:24px;line-height:1.1;letter-spacing:-.025em;margin:0}
 .dlg-h .kick{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 4px}
-.dlg-b{padding:18px 20px;overflow:auto;display:flex;flex-direction:column;gap:14px}
+.dlg-b{padding:18px 20px;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:14px}
 .dlg-f{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;padding:14px 20px;border-top:1px solid var(--line)}
 .dlg-f .left{margin-right:auto}
 @media (max-width:640px){
@@ -231,7 +232,7 @@ details.box>div{padding:0 12px 12px}
 .lib-list{list-style:none;margin:-14px 0 0;padding:0}
 .lib{border-bottom:1px solid var(--line)}
 .lib-h{display:grid;grid-template-columns:auto 40px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 6px;cursor:pointer;border-radius:8px}
-.lib-h:hover{background:var(--panel-2)}
+@media (hover:hover) and (pointer:fine){.lib-h:hover{background:var(--panel-2)}}
 .lib-h input{width:20px;height:20px;margin:0;accent-color:var(--accent)}
 .lib .rk{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--ink-2)}
 .lib .nm{min-width:0}
@@ -240,7 +241,7 @@ details.box>div{padding:0 12px 12px}
 .lib .ld{font-family:var(--mono);font-size:12px;color:var(--ink-2);text-align:right;white-space:nowrap}
 .lib .ld.none{color:var(--up)}
 .lib.on{background:var(--panel-2)}
-.lib.on .lib-h:hover{background:none}
+@media (hover:hover) and (pointer:fine){.lib.on .lib-h:hover{background:none}}
 .lib.added .lib-h{cursor:default;opacity:.55}
 .lib-o{padding:0 6px 12px 36px}
 .lib-o select{background:var(--panel);font-size:14px;min-height:36px;padding:6px 8px}
@@ -249,6 +250,12 @@ details.box>div{padding:0 12px 12px}
 .toast{position:fixed;left:16px;right:16px;bottom:max(20px,env(safe-area-inset-bottom));width:fit-content;margin:0 auto;z-index:60;background:var(--ink);color:var(--ground);border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:14px;max-width:calc(100vw - 32px);font-size:15px;line-height:1.4;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 dialog[open] .toast{bottom:84px}
 .toast button{background:none;border:1px solid currentColor;border-radius:8px;padding:6px 10px;color:inherit;cursor:pointer;font-weight:600;white-space:nowrap}
+/* windows and messages come in with a quick fade and rise, and leave at once */
+@media (prefers-reduced-motion:no-preference){
+  dialog,.toast{transition:opacity .15s ease-out,transform .22s cubic-bezier(.16,1,.3,1)}
+  dialog::backdrop{transition:background-color .18s}
+  @starting-style{dialog[open]{opacity:0;transform:translateY(12px)}dialog[open]::backdrop{background-color:transparent}.toast{opacity:0;transform:translateY(12px)}}
+}
 .how{margin-top:0}
 /* 16px, so an iPhone doesn't zoom the page when you tap in to type (last, to win over the sizes above) */
 @media (pointer:coarse){#edPrompt,#edFrom{font-size:16px}}
@@ -263,6 +270,7 @@ dialog[open] .toast{bottom:84px}
     <a class="wordmark" href="../">ASCoding</a>
     <nav class="nav" aria-label="Site"><a href="../">Home</a><a href="../play/">Games</a><a href="../projects/">Web Development Projects</a><a href="../productivity/" aria-current="page">Productivity</a><a href="../engineering/">Engineering Projects</a><a href="../marketplace/">Marketplace</a></nav>
   </div>
+  <main>
   <header>
     <p class="kicker">Supplemental essay tracker</p>
     <h1>Prompted</h1>
@@ -313,6 +321,7 @@ dialog[open] .toast{bottom:84px}
       </div>
     </section>
   </div>
+  </main>
 
   <footer>© 2026 ASCoding · <a href="../contact/">Contact</a> · <a href="../privacy.html">Privacy policy</a> · <a href="../terms/">Terms</a></footer>
 </div>
@@ -373,7 +382,7 @@ dialog[open] .toast{bottom:84px}
           <label class="f">Major, in your words (optional)<input type="text" id="libMajor" autocomplete="off" placeholder="e.g. Mechanical engineering"></label>
         </div>
         <p class="muted lib-note">Your major decides which school or college prompts you get (Penn Engineering vs. Wharton, Cornell's colleges, Princeton B.S.E. vs. A.B.) and you can change it per school below. Prompts are short summaries of each 2026–27 question, with the real word limits; paste the exact wording when you write. Confirm deadlines on each school's site.</p>
-        <input type="text" id="libQ" placeholder="Search schools" aria-label="Search schools" autocomplete="off">
+        <input type="text" id="libQ" placeholder="Search schools" aria-label="Search schools" autocomplete="off" autocorrect="off" enterkeyhint="search">
       </div>
       <ul class="lib-list" id="libList"></ul>
     </div>
@@ -836,7 +845,7 @@ function renderFound(){
     <input type="checkbox" ${f.on ? 'checked' : ''} aria-label="Include this prompt" data-k="on">
     <textarea data-k="prompt" aria-label="Prompt text" rows="2">${esc(f.prompt)}</textarea>
     <div class="row">
-      <label class="f" style="flex:0 1 96px">Limit<input type="number" min="0" data-k="limit" value="${esc(f.limit)}" placeholder="None"></label>
+      <label class="f" style="flex:0 1 96px">Limit<input type="number" min="0" inputmode="numeric" data-k="limit" value="${esc(f.limit)}" placeholder="None"></label>
       <label class="f" style="flex:0 1 130px">Counted in<select data-k="unit"><option value="words">Words</option><option value="chars">Characters</option></select></label>
       <label class="f">Kind<select data-k="type">${typeOpts}</select></label>
       <label class="f" style="flex:0 1 124px">Required?<select data-k="required"><option value="1">Required</option><option value="0">Optional</option></select></label>
@@ -1132,6 +1141,7 @@ function renderLib(){
   $('#libAdd').disabled = !k; $('#libAdd').textContent = k ? `Add ${k} school${k === 1 ? '' : 's'}` : 'Add schools';
 }
 $('#libQ').addEventListener('input', renderLib);
+$('#libQ').addEventListener('keydown', e => { if (e.key === 'Enter' && matchMedia('(pointer:coarse)').matches) e.target.blur(); });   // the phone keyboard's Search key puts the keyboard away, so the list shows
 $('#libField').addEventListener('change', () => {
   S.major = $('#libField').value; save();
   libSel.forEach((o, id) => { o.college = defaultCollege(libEntry(id), S.major); });
@@ -1248,6 +1258,7 @@ if (location.hash === '#sample') {
   if (!S.schools.length) loadSample();
 }
 </script>
+<script src="/offline.js" data-note="Offline · Prompted still works on this device" defer></script> <!-- opens with no internet once it has been visited (see _docs/site/offline.md) -->
 <script src="/analytics/tracker.js" data-site="prompted" defer></script>
 <script src="/account/account.js" defer></script>
 </body>

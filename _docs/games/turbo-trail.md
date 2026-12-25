@@ -1,5 +1,8 @@
 # Turbo Trail
 
+**Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
+a game. Online play never pauses.
+
 `e63334287a3deaa3/turbo-trail/` · [All notes](../../README.md)
 
 Turbo Trail (Back Room), a speedrun obby: 25 short levels (about 6 to 12 seconds each at gold pace) in five worlds
@@ -63,6 +66,10 @@ look (bevelled edges from a per-face `fe` attribute, as in Spire), moving, blink
 own meshes, scenery is one mesh per level, the sky one shader and particles one point buffer, so a level is about 20
 to 30 draw calls; Pretty graphics adds sun shadows.
 
+**Controllers** (`PAD`, through [controls.js](../site/controls.md)): sticks run and look, A or RT jumps (hold to keep hopping), View restarts the level, a
+click on the right stick is Shift lock, LB and RB zoom. The mouse is not caught
+while a controller is in use.
+
 **The look is blocky on purpose:** box people and simple shapes. Owner decision, December 2026: smooth runners and
 scenery were tried and taken out again, so don't refine the models. (`turbo-trail/props.js` holds the smooth
 scenery; only Tumble Trials uses it now, for its islands.) Leaderboards hooks: `BackRoomStats.min('obby', seconds)`
@@ -70,6 +77,8 @@ for a finished full run (`obby` is already in stats.js's `LOWER` list; stats are
 mix with Spire's), `max('stars', total)`, `add('levels', 1)` at every portal and `add('wins', 1)` for winning a race
 against at least one other runner. Ads follow the `AD_SLOT` pattern (empty). A test hook (`window.__sr`, with
 `advance(seconds)`, `autopilot(on)` and `buildLevel`/`runBot`) exists only when `navigator.webdriver` is set.
+
+**The end card** counts gold medals with a line of its own for exactly one ("1 gold medal so far"), in both languages.
 
 **Spanish:** it loads `../lang.js` and its own words in `turbo-trail/es.js` (level names stay English; signs drawn
 on canvases use `T()` and follow the language when the level is built), with an EN | ES switch next to Controls in
@@ -90,3 +99,6 @@ outfits (each dressed ghost has its own see-through material, as the plain ones 
 vertex-coloured meshes on the runner's own pivots (one draw call fewer than the plain runner), keeping the runner's
 own glow, so the hit box, speed and jump are unchanged. Everyone else's page only adds `captains.js`, as every
 hidden wardrobe does.
+
+**Colour dots on a phone (December 2026):** the ten dots share one row at any width (a grid), and a tap up to 12 px above or
+below a dot counts.

@@ -242,6 +242,7 @@ body.touch #touch{display:block}
 body.touch #keysMenu,body.touch #keysPause{display:none}
 #tLook{position:absolute;inset:0;pointer-events:auto;touch-action:none}
 #tStick{position:absolute;left:calc(26px + env(safe-area-inset-left,0px));bottom:calc(26px + env(safe-area-inset-bottom,0px));width:128px;height:128px;border-radius:50%;background:rgba(0,0,0,.3);border:2px solid rgba(240,232,200,.6);pointer-events:auto;touch-action:none}
+#tStick::before{content:'';position:absolute;inset:-26px;border-radius:50%}   /* a thumb that lands beside it still counts */
 #tStick i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(240,232,200,.85);border:2px solid var(--mustard)}
 .tb{position:absolute;pointer-events:auto;touch-action:none;width:58px;height:58px;border-radius:50%;border:2px solid var(--line);background:var(--panel);color:var(--ink);font:700 13px var(--f-hud);letter-spacing:.08em;padding:0;-webkit-user-select:none;user-select:none}
 .tb.on{border-color:var(--mustard);background:rgba(60,48,14,.9);color:var(--mustard)}
@@ -264,9 +265,9 @@ body.touch .bar .num{font-size:15px;width:30px}
 body.touch .bar .track{height:9px}
 body.touch #slots{pointer-events:auto;z-index:1;right:calc(10px + env(safe-area-inset-right,0px));bottom:auto;top:calc(10px + env(safe-area-inset-top,0px));max-width:none;flex-wrap:nowrap;gap:4px}
 body.touch #pause,body.touch #end{z-index:2}   /* over the gun slots */
-@media (orientation:landscape) and (max-width:700px){body.touch #hud #score{left:calc(184px + env(safe-area-inset-left,0px));transform:scale(.62)}}
+@media (orientation:landscape) and (max-width:900px){body.touch #vitals{width:118px} body.touch #slots .nm{letter-spacing:0} body.touch #hud #score{left:calc(184px + env(safe-area-inset-left,0px));transform:scale(.62)}}
 body.touch .slot{width:44px;height:42px;padding:3px 4px}
-body.touch .slot .k{display:none}
+body.touch .slot .k,body.pad .slot [data-kb]{display:none}
 body.touch .slot .nm{font-size:10px}
 body.touch .slot .am{font-size:10px}
 body.touch .slot.gap{margin-left:6px}
@@ -327,9 +328,9 @@ body.touch #find{left:calc(60px + env(safe-area-inset-left,0px));transform:none;
       <div class="slot" id="slot0"><span class="k" data-kb="rifle" data-kb-short>1</span><span class="nm">Rifle</span><span class="am" id="am0" data-noi18n>30</span></div>
       <div class="slot" id="slot1"><span class="k" data-kb="shotgun" data-kb-short>2</span><span class="nm">Shotgun</span><span class="am" id="am1" data-noi18n>5</span></div>
       <div class="slot" id="slot2"><span class="k" data-kb="sniper" data-kb-short>3</span><span class="nm">Sniper</span><span class="am" id="am2" data-noi18n>4</span></div>
-      <div class="slot build gap" id="slotwall"><span class="k" data-kb="wall" data-kb-short>Q</span><span class="nm">Wall</span><span class="am">∞</span></div>
-      <div class="slot build" id="slotfloor"><span class="k" data-kb="floor" data-kb-short>F</span><span class="nm">Floor</span><span class="am">∞</span></div>
-      <div class="slot build" id="slotramp"><span class="k" data-kb="ramp" data-kb-short>C</span><span class="nm">Ramp</span><span class="am">∞</span></div>
+      <div class="slot build gap" id="slotwall"><span class="k" data-kb="wall" data-kb-short>Q</span><span class="k" data-pad-key="lb" data-noi18n hidden></span><span class="nm">Wall</span><span class="am">∞</span></div>
+      <div class="slot build" id="slotfloor"><span class="k" data-kb="floor" data-kb-short>F</span><span class="k" data-pad-key="b" data-noi18n hidden></span><span class="nm">Floor</span><span class="am">∞</span></div>
+      <div class="slot build" id="slotramp"><span class="k" data-kb="ramp" data-kb-short>C</span><span class="k" data-pad-key="rb" data-noi18n hidden></span><span class="nm">Ramp</span><span class="am">∞</span></div>
     </div>
     <div id="touch" aria-hidden="true">
       <div id="tLook"></div>
@@ -443,6 +444,7 @@ body.touch #find{left:calc(60px + env(safe-area-inset-left,0px));transform:none;
     <div class="menu-inner">
       <div class="osd-line"><span>❚❚ PAUSE</span><span id="pauseRoom"></span></div>
       <p class="lede" id="pauseMsg">The fluorescent hum keeps going without you.</p>
+      <div data-pad-list hidden></div>
       <div class="row"><button class="cta" id="resume" type="button">Resume</button><button class="ghost-btn" id="copyInvite" type="button" hidden>Copy invite link</button><button class="ghost-btn" id="keysPause" type="button">Controls</button><button class="ghost-btn" id="leave" type="button">Leave match</button></div>
       <p class="msg" id="inviteMsg"></p>
       <div data-lang-toggle style="margin:6px 0 10px"></div>
@@ -464,9 +466,10 @@ body.touch #find{left:calc(60px + env(safe-area-inset-left,0px));transform:none;
   </section>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
 <script src="../autores.js"></script>
 <script src="../keybinds.js"></script>
+<script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
 <script src="../netsmooth.js"></script>
 <script src="../events.js"></script>
 <script src="../colyseus.js"></script> <!-- the game relay: online rooms go through it (see README) -->
@@ -1787,6 +1790,8 @@ function endMatch(){
 }
 // "3 kills · 1 death · K/D 3.00"
 function kdLine(k,d){return TX('{k} kill'+(k===1?'':'s')+' · {d} death'+(d===1?'':'s')+' · K/D {r}',{k,d,r:kdStr(k,d)})}
+// a phone that leaves the app comes back to the pause menu, so a call never costs a solo game (online never pauses)
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&matchMedia('(pointer:coarse)').matches&&!online)pauseGame()});
 function pauseGame(){if(state!=='playing'||paused||lobbyShown)return;
   // online and not playing this match (watching): Esc brings the lobby panel back instead
   if(online&&!activeOnline()){watchMode=false;showLobby();return}
@@ -2857,6 +2862,7 @@ function updateCamera(dt){
 let lastHud='';
 // The build hint from the current keys: " · click to place · Shift or 1 for your gun" with the defaults.
 function buildKeysText(){
+  if(PAD.on)return ' · '+TX('{k} to place',{k:PAD.name('rt')})+' · '+TX('{k} for your gun',{k:PAD.name('y')});
   const f=KB.keys('fire')[0],a=KB.keys('aim').find(c=>!/^Mouse/.test(c)),r=KB.keys('rifle')[0];
   const gun=[a,r].filter(Boolean).map(KB.name).join(TX(' or '));
   return (f?' · '+TX('{k} to place',{k:f==='Mouse0'?TX('click'):KB.name(f)}):'')+(gun?' · '+TX('{k} for your gun',{k:gun}):'');
@@ -2864,7 +2870,7 @@ function buildKeysText(){
 // The line of help while editing: the shape so far, then what to do next. The first time (until your first edit is
 // confirmed) it says it all in full.
 function editHintText(kn){
-  const nm=edName(edit.pc.spec.kind,edit.mask),fire=kn('fire')||TX('shoot'),ek=kn('edit')||TX('Edit'),rk=kn('reload')||TX('reload'),ak=KB.keys('aim').map(KB.name)[0]||TX('aim');
+  const nm=edName(edit.pc.spec.kind,edit.mask),fire=kn('fire')||TX('shoot'),ek=kn('edit')||TX('Edit'),rk=kn('reload')||TX('reload'),ak=PAD.on?kn('aim'):KB.keys('aim').map(KB.name)[0]||TX('aim');
   const v={s:nm,f:fire===TX('click')?TX('Click'):fire,e:ek,r:rk,a:ak};
   if(touchUI)return TX(editHold?(editHelp?'{s} · drag over the tiles · let go of Edit':'Keep holding Edit and drag a finger over the tiles you want open, then let go of Edit. Reset makes it whole.')
     :(editHelp?'{s} · tap tiles · Done · Reset':'Tap the tiles you want open (or aim and press Tile), then Done. Reset makes it whole, Cancel leaves it.'),v);
@@ -2884,7 +2890,7 @@ function updateHud(dt){
     for(let i=0;i<3;i++){$('slot'+i).classList.toggle('on',mode==='combat'&&p.wi===i);$('am'+i).textContent=(p.wi===i&&p.reloadT>0)?TX('reload'):p.ammo[i]+' / '+WEAPONS[i].mag}
     for(const t of ['wall','floor','ramp'])$('slot'+t).classList.toggle('on',mode==='build'&&buildType===t);
     // the line of help: a short note (why an edit can't start), the build or edit keys, or "edit this build" while the crosshair is on one of yours
-    const kn=id=>{const c=KB.keys(id)[0];return c?(c==='Mouse0'?TX('click'):KB.name(c)):''};
+    const kn=id=>{if(PAD.on)return PAD.name(PAD_KEY[id]);const c=KB.keys(id)[0];return c?(c==='Mouse0'?TX('click'):KB.name(c)):''};
     const ht=(editNote&&TX(editNote))||(mode==='build'?TX('Build · {t}',{t:TX(buildType)})+(touchUI?' · '+TX('tap Place · tap a gun to fight'):buildKeysText())
       :mode==='edit'?editHintText(kn)
       :editAim&&!touchUI&&kn('edit')?kn('edit')+' · '+TX(editRelease?'hold to edit this build':'edit this build'):'');
@@ -2952,9 +2958,9 @@ function updateHud(dt){
   let netTxt='';
   if(online&&inPlay()){
     const tgt=camTarget();
-    if(tgt&&tgt!==player)netTxt=TX('Watching {n}',{n:tgt.name})+(specCandidates().length>1?' · '+TX(touchUI?'tap Next for the next one':'click for the next one'):'');
+    if(tgt&&tgt!==player)netTxt=TX('Watching {n}',{n:tgt.name})+(specCandidates().length>1?' · '+TX(touchUI?'tap Next for the next one':PAD.on?'{k} for the next one':'click for the next one',{k:PAD.name('a')}):'');
     else if(RD.ph==='cd'&&activeOnline())netTxt=TX('Starting in {n}',{n:Math.max(1,Math.ceil((+RD.pt-Net.now())/1000))});
-    else if(activeOnline()&&player.alive&&!locked&&!fallback&&!touchUI)netTxt=TX('Click to play');
+    else if(activeOnline()&&player.alive&&!locked&&!fallback&&!touchUI&&!PAD.on)netTxt=TX('Click to play');
   }
   hud.net.hidden=!netTxt;if(netTxt&&hud.net.textContent!==netTxt)hud.net.textContent=netTxt;
 }
@@ -3021,6 +3027,7 @@ setupRails();
 let last=performance.now();
 function frame(now){
   const raw=Math.min(1,Math.max(0,(now-last)/1000)),dt=Math.min(.05,raw);last=now;
+  PAD.poll();   // before the step, so a press counts in this very frame
   const running=state==='playing'&&(!paused||online);
   editGuard();
   if(running&&!online){
@@ -3053,7 +3060,7 @@ const view=renderer.domElement;
 // Pointer lock only switches to drag-to-look when a request made straight from a click fails.
 let lockFromClick=false;
 function requestLock(fromClick){
-  if(fallback||locked||touchUI)return;
+  if(fallback||locked||touchUI||PAD.on)return;
   lockFromClick=!!fromClick;
   try{const r=view.requestPointerLock();if(r&&r.catch)r.catch(onLockError)}catch(e){onLockError()}
 }
@@ -3111,7 +3118,7 @@ addEventListener('keydown',e=>{
   pressCode(c,true,e.repeat);
 });
 addEventListener('keyup',e=>releaseCode(e.code));
-addEventListener('blur',clearInput);
+Controls.letGo(clearInput);
 
 // Touch controls. On a touch screen there's no pointer lock: the stick moves, dragging turns the view
 // (including while holding Fire), the slots along the top switch weapons or build pieces, and each button does what its key does.
@@ -3170,7 +3177,37 @@ tButton($('tNext'),()=>{if(isSpectating())cycleSpectate()});
   look.addEventListener('pointercancel',e=>taps.delete(e.pointerId));
 }
 [0,1,2].forEach(i=>tButton($('slot'+i),()=>{if(canAct()){switchWeapon(player,i);mode='combat'}}));
-['wall','floor','ramp'].forEach(t=>tButton($('slot'+t),()=>{if(!canAct())return;if(mode==='build'&&buildType===t)mode='combat';else{mode='build';buildType=t;player.reloadT=0;tAct.aim=false}}));
+function tBuild(t){if(!canAct())return;if(mode==='build'&&buildType===t)mode='combat';else{mode='build';buildType=t;player.reloadT=0;tAct.aim=false}}   // again: back to the gun
+['wall','floor','ramp'].forEach(t=>tButton($('slot'+t),()=>tBuild(t)));
+// Controllers (../controls.js): the sticks and buttons feed the same places as the touch controls. Edit is held like the
+// Edit key, and the right stick sweeps the tiles.
+const PAD_KEY={fire:'rt',aim:'lt',reload:'x',edit:'up'};
+const PAD=Controls.pad({
+  playing:()=>state==='playing'&&!paused&&!lobbyShown,
+  move:(x,y)=>{tMove.on=!!(x||y);tMove.x=x;tMove.y=y},
+  look:(x,y,dt)=>{
+    if(!canAct())return;
+    const k=sens*dt*Math.pow(camera.fov/72,.85)*(mode==='edit'?.55:1);
+    player.yaw-=x*3.4*k;player.pitch=clamp(player.pitch-y*2.3*k,-1.45,1.45);
+  },
+  buttons:{rt:'fire',lt:'aim',a:'jump',x:'reload',y:'gun',lb:'wall',b:'floor',rb:'ramp',up:'edit'},
+  labels:{fire:'Shoot / place build',aim:'Aim / scope',jump:'Jump',reload:'Reload',gun:'Next gun',wall:'Build a wall',floor:'Build a floor',ramp:'Build a ramp',edit:'Edit a build'},
+  press:(a,on)=>{
+    if(!on){if(a==='edit')editKeyUp('pad');else if(a in tAct)tAct[a]=false;return}
+    if(isSpectating()){if(a==='jump'||a==='fire')cycleSpectate();return}
+    if(!canAct())return;initAudio();
+    if(a==='fire'||a==='jump')tAct[a]=true;
+    else if(a==='aim'){if(mode==='edit')closeEdit();else{mode='combat';tAct.aim=true}}
+    else if(a==='reload'){if(mode==='edit')confirmEdit(true);else if(mode==='combat')startReload(player)}
+    else if(a==='gun'){if(mode==='combat')switchWeapon(player,(player.wi+1)%3);mode='combat'}   // (from building: the gun you had)
+    else if(a==='edit')editKey('pad');
+    else tBuild(a);
+  },
+  pause:()=>{if(document.pointerLockElement)document.exitPointerLock();else pauseGame()},
+  resume:()=>{if(paused&&!KB.busy())resumeGame()},
+  first:'#resume,#again,#startMatch,#play',
+  change:()=>{lastHud=''}
+});
 
 /* ---------- menu wiring ---------- */
 function setDiff(d){diffKey=d;for(const b of $('diffSeg').querySelectorAll('button'))b.setAttribute('aria-checked',String(b.dataset.d===d));store.set('diff',d)}

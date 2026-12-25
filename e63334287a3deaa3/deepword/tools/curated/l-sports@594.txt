@@ -26,12 +26,12 @@ gaelic football
 hurling
 box lacrosse
 walking football
+Floor hockey
+Indoor hockey
 
 [lure]
 quidditch
 table football
-
-[deep]
 
 [gem]
 bandy
@@ -49,10 +49,7 @@ calcio storico
 table football
 powerchair football
 beach handball
-gaelic handball
-underwater hockey
 canoe polo
-horseball
 sledge hockey
 Ball Hockey
 Dek Hockey
@@ -60,13 +57,11 @@ Inline Hockey
 Pond Hockey
 Roller Soccer
 Unicycle Hockey
-Underwater Football
 Inner Tube Water Polo
 Snow Football
 Field Lacrosse
 Women's Lacrosse
 Intercrosse
-Bandy Rink
 Drone Soccer
 Deaf Football
 Wheelchair Handball
@@ -118,5 +113,22 @@ tipp-kick
 sectorball
 table hockey
 bubble hockey
+gaelic
+beach football
+walking soccer
+Indoor football
+Crab soccer
+Wheelchair lacrosse
+Human foosball
+football
+lacross
+hockey on grass
+waterpolo
+team handball
+net ball
+unihockey
+quadball
 
 [drop]
+gaelic handball
+underwater hockey

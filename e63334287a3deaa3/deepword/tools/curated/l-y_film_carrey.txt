@@ -2,36 +2,53 @@ list: y_film_carrey
 # Name a movie with Jim Carrey, Robin Williams or Eddie Murphy in it
 
 [said]
+Shrek
 How the Grinch Stole Christmas
-Sonic the Hedgehog
 Aladdin
 --- 3
+Sonic the Hedgehog
 Mrs. Doubtfire
 Jumanji
-Night at the Museum
+Shrek 2
 The Mask
+Mulan
+Night at the Museum
+--- 10
 Dumb and Dumber
 Bruce Almighty
 Liar Liar
---- 10
 Ace Ventura: Pet Detective
-Hook
-Mr. Popper's Penguins
 The Truman Show
 Sonic the Hedgehog 2
+Sonic the Hedgehog 3
+Shrek the Third
+Hook
+Coming to America
+Doctor Dolittle
+The Nutty Professor
+Beverly Hills Cop
+Daddy Day Care
+Happy Feet
+Mr. Popper's Penguins
+The Haunted Mansion
 A Series of Unfortunate Events
+Dead Poets Society
+Norbit
+--- 30
 Yes Man
 Robots
-Sonic the Hedgehog 3
-Happy Feet
 Flubber
 Horton Hears a Who!
 Batman Forever
-Dead Poets Society
 Popeye
 RV
 A Christmas Carol
 Patch Adams
+Good Will Hunting
+Good Morning, Vietnam
+Shrek Forever After
+Eternal Sunshine of the Spotless Mind
+Trading Places
 
 [gem]
 Jack
@@ -42,7 +59,7 @@ August Rush
 
 [add]
 Good Will Hunting
-Good Morning, Vietnam|Good Morning Vietnam
+Good Morning, Vietnam|Good Morning Vietnam|vietnam|good morning viet nam
 The Birdcage|Birdcage
 Insomnia
 One Hour Photo
@@ -64,7 +81,7 @@ House of D
 The Big White
 The Night Listener
 Noel
-License to Wed
+License to Wed|licence to wed
 World's Greatest Dad|Worlds Greatest Dad
 Shrink
 The Butler|Lee Daniels' The Butler
@@ -83,17 +100,52 @@ The Dead Pool
 48 Hrs.|48 Hours|48 Hrs
 Another 48 Hrs.|Another 48 Hours|Another 48 Hrs
 Trading Places
-Beverly Hills Cop
+Beverly Hills Cop|beverly hills cop 1
 Beverly Hills Cop II|Beverly Hills Cop 2
 Beverly Hills Cop III|Beverly Hills Cop 3
-Beverly Hills Cop: Axel F|Axel F
+Beverly Hills Cop: Axel F|Axel F|beverly hills cop 4
 Best Defense
 Eddie Murphy Raw|Raw
 Eddie Murphy Delirious|Delirious
 Harlem Nights
 Vampire in Brooklyn
 Life
-Dolemite Is My Name
+Dolemite Is My Name|dolemite
 You People
 Shrek the Halls
 Scared Shrekless
+Shrek 5|shrek five
+To Wong Foo, Thanks for Everything! Julie Newmar|to wong foo|to wong foo thanks for everything
+The Zero Theorem
+Once Upon a Studio
+Shrek 4-D|shrek 4d
+Donkey's Christmas Shrektacular
+The Aristocrats
+How the Grinch Stole Christmas|how the grinch stole xmas
+Sonic the Hedgehog|sonic|sonic 1|sonic movie|the sonic movie
+Sonic the Hedgehog 4|sonic 4
+Mrs. Doubtfire|doubtfire|miss doubtfire
+Ace Ventura: When Nature Calls|ace ventura 2|when nature calls
+A Series of Unfortunate Events|series of unfortunate events|lemony snicket|lemony snickets
+Horton Hears a Who!|horton|horton hears who
+Dead Poets Society|dead poets|dead poet society
+A Christmas Carol|christmas carol
+Shrek|shreck|shrek 1
+Shrek 2|shreck 2
+Nutty Professor II: The Klumps|the klumps|klumps
+Doctor Dolittle|dr doolittle|doctor doolittle
+Dr. Dolittle 2|dr doolittle 2|doctor doolittle 2|doctor dolittle 2
+Coming 2 America|coming to america 2
+Eternal Sunshine of the Spotless Mind|eternal sunshine
+The Incredible Burt Wonderstone|burt wonderstone
+Night at the Museum|night in the museum|night at the museum 1
+Night at the Museum: Battle of the Smithsonian|battle of the smithsonian|night at the museum 2
+Night at the Museum: Secret of the Tomb|secret of the tomb|night at the museum 3
+Aladdin and the King of Thieves|king of thieves|aladdin 3
+Aladdin|alladin
+Jumanji|jumanji 1
+Dumb and Dumber To|dumb and dumber 2|dumb and dumber two
+Happy Feet Two|happy feet 2
+Flubber|flubba
+Mr. Popper's Penguins|mr poppers|popper penguins
+Fun with Dick and Jane
