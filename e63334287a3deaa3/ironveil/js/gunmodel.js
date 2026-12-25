@@ -99,26 +99,26 @@
      the stock, open pores, dents and pale scratches), gunweb (cotton webbing for a sling). Each texture's u runs along the
      gun (finish(), below), so grain and tool marks run lengthwise on every face. */
   const FAMS = {
-    gunmetal: { tile: 0.6, bump: 0.45, src: `
+    gunmetal: { tile: 0.6, px: 1024, bump: 0.45, src: `
       float n = fbm(uv, vec2(6.0, 4.0), 4), f = fbm(uv + 0.3, vec2(48.0), 3), tool = pn(vec2(uv.x * 4.0, uv.y * 520.0), vec2(4.0, 520.0));
-      vec2 P = uv * 36.0, ip = floor(P), fp = fract(P); float sc = 0.0;
+      vec2 P = uv * 36.0, ip = floor(P), fp = fract(P); float sc = 0.0, sw = max(0.02, fwidth(P.x) * 1.3), sk = sqrt(0.02 / sw);      // (sw: a scratch is never thinner than the texture's own dots, only fainter: they came out as rows of dashes)
       for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) { vec2 g = vec2(float(x), float(y)), c = mod(ip + g, 36.0);
-        vec2 o = vec2(hash(c), hash(c + 5.3)) - 0.5 + g - fp; float a = hash(c + 9.1) * 3.1416, len = 0.25 + 0.65 * hash(c + 1.7);
+        vec2 o = vec2(hash(c), hash(c + 5.3)) - 0.5 + g - fp; float a = hash(c + 9.1) - 0.5, len = 0.25 + 0.65 * hash(c + 1.7), hs = hash(c + 7.7); a *= a * a * 12.6;      // (most lie along the gun, and most are faint: a few deep ones)
         vec2 dr = vec2(cos(a), sin(a)); float al = dot(o, dr), ac = abs(dot(o, vec2(-dr.y, dr.x)));
-        sc = max(sc, step(0.72, hash(c + 3.3)) * smoothstep(0.02, 0.0, ac) * smoothstep(len, len * 0.5, abs(al)) * (0.35 + 0.65 * hash(c + 7.7))); }
+        sc = max(sc, step(0.72, hash(c + 3.3)) * sk * smoothstep(sw, 0.0, ac) * smoothstep(len, len * 0.5, abs(al)) * (0.12 + 0.88 * hs * hs * hs * hs)); }
       vec3 v = voro(uv, vec2(64.0)); float pit = smoothstep(0.09, 0.03, v.x) * step(0.82, v.z), mott = smoothstep(0.38, 0.78, n);
       s.tint = 1.0 - 0.4 * sc; s.alb = vec3(0.55) * (0.74 + 0.4 * n) * (0.93 + 0.12 * tool) * (1.0 - 0.45 * pit) + vec3(0.11) * sc;
       s.alb *= mix(vec3(1.0), vec3(1.12, 0.96, 0.92), mott * 0.6);
       s.m = 1.0; s.r = 0.36 + 0.22 * n + 0.1 * f - 0.16 * sc + 0.3 * pit; s.h = 0.5 + 0.03 * tool + 0.04 * f - 0.1 * sc - 0.25 * pit;` },
-    gunwood: { tile: 0.6, bump: 0.7, src: `
+    gunwood: { tile: 0.6, px: 1024, bump: 0.7, src: `
       float w = fbm(uv, vec2(2.0, 3.0), 4), w2 = fbm(uv + 0.37, vec2(2.0, 8.0), 3);
       float ring = 0.5 + 0.5 * sin((uv.y * 14.0 + w * 2.5 + w2 * 1.5) * 6.2832);
       float grain = pn(vec2(uv.x * 5.0, (uv.y + w * 0.08) * 300.0), vec2(5.0, 300.0)), pore = smoothstep(0.7, 0.92, pn(vec2(uv.x * 150.0, (uv.y + w * 0.08) * 820.0), vec2(150.0, 820.0)));
-      vec2 P = uv * 22.0, ip = floor(P), fp = fract(P); float sc = 0.0;
+      vec2 P = uv * 22.0, ip = floor(P), fp = fract(P); float sc = 0.0, sw = max(0.025, fwidth(P.x) * 1.3), sk = sqrt(0.025 / sw);
       for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) { vec2 g = vec2(float(x), float(y)), c = mod(ip + g, 22.0);
         vec2 o = vec2(hash(c), hash(c + 5.3)) - 0.5 + g - fp; float a = hash(c + 9.1) * 3.1416, len = 0.25 + 0.6 * hash(c + 1.7);
         vec2 dr = vec2(cos(a), sin(a)); float al = dot(o, dr), ac = abs(dot(o, vec2(-dr.y, dr.x)));
-        sc = max(sc, step(0.7, hash(c + 3.3)) * smoothstep(0.025, 0.0, ac) * smoothstep(len, len * 0.5, abs(al)) * (0.4 + 0.6 * hash(c + 7.7))); }
+        sc = max(sc, step(0.7, hash(c + 3.3)) * sk * smoothstep(sw, 0.0, ac) * smoothstep(len, len * 0.5, abs(al)) * (0.4 + 0.6 * hash(c + 7.7))); }
       vec3 v = voro(uv, vec2(26.0)); float dent = smoothstep(0.08, 0.02, v.x) * step(0.93, v.z);
       s.alb = mix(vec3(0.034, 0.018, 0.009), vec3(0.135, 0.07, 0.034), clamp(ring * 0.5 + grain * 0.4 + w * 0.25 - 0.05, 0.0, 1.0)) * (1.0 - 0.35 * pore) * (1.0 - 0.2 * dent);
       s.alb = mix(s.alb, vec3(0.16, 0.1, 0.055), sc * 0.35);
@@ -231,24 +231,31 @@
         const area = 0.5 * Math.hypot(uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx), n = Math.min(4000, 2 + Math.ceil(area / (C * C * 0.3)));
         for (let s = 0; s < n; s++) { let a = rnd(), b = rnd(); if (a + b > 1) { a = 1 - a; b = 1 - b; }
           const i = ((w[t] + ux * a + vx * b - bx) / C) | 0, j = ((w[t + 1] + uy * a + vy * b - by) / C) | 0, k = ((w[t + 2] + uz * a + vz * b - bz) / C) | 0; grid[(k * ny + j) * nx + i] = 1; } } }
-    const seen = new Map(), off = C * 1.8;
+    const seen = new Map(), occA = [], off = C * 1.8;
     for (const q of parts) {
       const g = q.o.geometry, w = q.w, nA = g.attributes.normal.array, col = g.attributes.color.array, uv = g.attributes.uv.array, cnt = w.length / 3, us = UVS[q.o.material.name] || 1, kmax = new Float32Array(cnt), kmin = new Float32Array(cnt);
       for (let t = 0; t < cnt; t += 3) for (let e = 0; e < 3; e++) { const a = t + e, b = t + (e + 1) % 3;      // curvature along each edge: + outward (a bevel), - inward
         const dx = w[b * 3] - w[a * 3], dy = w[b * 3 + 1] - w[a * 3 + 1], dz = w[b * 3 + 2] - w[a * 3 + 2], l2 = dx * dx + dy * dy + dz * dz; if (l2 < 1e-12) continue;
         const k = ((nA[b * 3] - nA[a * 3]) * dx + (nA[b * 3 + 1] - nA[a * 3 + 1]) * dy + (nA[b * 3 + 2] - nA[a * 3 + 2]) * dz) / l2;
         if (k > kmax[a]) kmax[a] = k; if (k > kmax[b]) kmax[b] = k; if (k < kmin[a]) kmin[a] = k; if (k < kmin[b]) kmin[b] = k; }
-      for (let i = 0; i < cnt; i++) {
-        const px = w[i * 3], py = w[i * 3 + 1], pz = w[i * 3 + 2]; let nx0 = nA[i * 3], ny0 = nA[i * 3 + 1], nz0 = nA[i * 3 + 2]; const nl = Math.hypot(nx0, ny0, nz0); if (nl < 1e-6) continue; nx0 /= nl; ny0 /= nl; nz0 /= nl;
-        const key = Math.round(px * 4000) + ',' + Math.round(py * 4000) + ',' + Math.round(pz * 4000) + ',' + Math.round(nx0 * 6) + ',' + Math.round(ny0 * 6) + ',' + Math.round(nz0 * 6);
-        let occ = seen.get(key);
-        if (occ === undefined) { occ = 0;      // look out over the surface: the first cell of the gun met in each direction, nearer counting more
+      /* corners at the same spot that face the same way are one corner: the two triangles across a bevel each saw only some of its edges, so
+         its wear came and went along it, and every ring of the scope looked stitched (25 December 2026) */
+      const id = new Int32Array(cnt).fill(-1);
+      for (let i = 0; i < cnt; i++) { const x = nA[i * 3], y = nA[i * 3 + 1], z = nA[i * 3 + 2], nl = Math.hypot(x, y, z); if (nl < 1e-6) continue;
+        const key = Math.round(w[i * 3] * 4000) + ',' + Math.round(w[i * 3 + 1] * 4000) + ',' + Math.round(w[i * 3 + 2] * 4000) + ',' + Math.round(x / nl * 6) + ',' + Math.round(y / nl * 6) + ',' + Math.round(z / nl * 6);
+        let n = seen.get(key); if (n === undefined) { n = occA.length; occA.push(-1); seen.set(key, n); } id[i] = n; }
+      { const hi = new Float32Array(occA.length); for (let i = 0; i < cnt; i++) if (id[i] >= 0 && kmax[i] > hi[id[i]]) hi[id[i]] = kmax[i]; 
+        for (let t = 0; t < cnt; t += 3) { const m = Math.max(kmax[t], kmax[t + 1], kmax[t + 2]); for (let i = t; i < t + 3; i++) if (id[i] >= 0) kmax[i] = Math.max(kmax[i], Math.min(m, hi[id[i]])); } }      // (no more than its own triangle's sharpest edge: the flat face beside a bevel stays as it was)
+      for (let i = 0; i < cnt; i++) { if (id[i] < 0) continue;
+        const px = w[i * 3], py = w[i * 3 + 1], pz = w[i * 3 + 2]; let nx0 = nA[i * 3], ny0 = nA[i * 3 + 1], nz0 = nA[i * 3 + 2]; const nl = Math.hypot(nx0, ny0, nz0); nx0 /= nl; ny0 /= nl; nz0 /= nl;
+        let occ = occA[id[i]];
+        if (occ < 0) { occ = 0;      // look out over the surface: the first cell of the gun met in each direction, nearer counting more
           let tx = 0, ty = -nz0, tz = ny0; if (Math.abs(nx0) >= 0.9) { tx = nz0; ty = 0; tz = -nx0; } const tl = Math.hypot(tx, ty, tz); tx /= tl; ty /= tl; tz /= tl;
           const qx = ny0 * tz - nz0 * ty, qy = nz0 * tx - nx0 * tz, qz = nx0 * ty - ny0 * tx;
           for (let d = 0; d < AOD.length; d++) { const D = AOD[d], dx = tx * D[0] + qx * D[1] + nx0 * D[2], dy = ty * D[0] + qy * D[1] + ny0 * D[2], dz = tz * D[0] + qz * D[1] + nz0 * D[2];
             for (let s = 0; s < STEPS.length; s++) { const r = STEPS[s] * C, ci = ((px + nx0 * off + dx * r - bx) / C) | 0, cj = ((py + ny0 * off + dy * r - by) / C) | 0, ck = ((pz + nz0 * off + dz * r - bz) / C) | 0;
               if (ci >= 0 && cj >= 0 && ck >= 0 && ci < nx && cj < ny && ck < nz && grid[(ck * ny + cj) * nx + ci]) { occ += 1 - s / STEPS.length; break; } } }
-          seen.set(key, occ); }
+          occA[id[i]] = occ; }
         const depth = Math.max(MO.sat(occ / AOD.length * 1.7), MO.sat((-kmin[i] - 90) / 400) * 0.6), edge = MO.sat((kmax[i] - 60) / 260);
         col[i * 3 + 1] = Math.max(col[i * 3 + 1], edge * (1 - depth)); col[i * 3 + 2] = depth;
         const ax = Math.abs(nx0), ay = Math.abs(ny0), az = Math.abs(nz0);      // u along the gun (z) wherever the face allows
