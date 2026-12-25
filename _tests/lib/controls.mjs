@@ -97,6 +97,7 @@ export const CHECKS = [
     t.check(await t.eval(s.playing), 'it stopped playing by itself'); await pad(t, { menu: 1 }); await t.run(60); await pad(t); t.need(await t.until(s.pause.shown, 1500), 'the Menu button does not pause'); await t.run(200); await t.picture('pad-pause');
     await pad(t, { menu: 1 }); await t.run(60); await pad(t); t.check(await t.until(s.playing, 1500), 'the Menu button does not go on again');
     await pad(t, { menu: 1 }); await t.run(60); await pad(t); await t.until(s.pause.shown, 1500); await t.run(150); await pad(t, { a: 1 }); await t.run(60); await pad(t); t.check(await t.until(s.playing, 1500), 'A on the first button of the pause menu does not go on');
+    await pad(t, { menu: 1 }); await t.run(60); await pad(t); await t.until(s.pause.shown, 1500); await t.run(150); await pad(t, { b: 1 }); await t.run(60); await pad(t); t.check(await t.until(s.playing, 1500), 'B does not close the pause menu');
   } },
   { kind: 'pad', name: 'controller: unplugged', sizes: ['computer'], needs: s => s.pad, run: async (t, s) => {
     await t.eval(() => __pad.plug('ps')); await pad(t, { b: 1 }); await t.run(60); await pad(t); await t.run(60); await s.begin(t, 'pad'); await t.until(s.playing, 8000); await t.run(s.pad.settle || 600);

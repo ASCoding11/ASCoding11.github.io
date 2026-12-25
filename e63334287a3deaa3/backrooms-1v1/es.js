@@ -95,7 +95,7 @@
     'PLACE': 'PONER', 'TILE': 'CASILLA', 'DONE': 'LISTO', 'RESET': 'BORRAR', 'CANCEL': 'CANCELAR',
     // build and edit help line
     'wall': 'pared', 'floor': 'piso', 'ramp': 'rampa', 'Build · {t}': 'Construir · {t}', 'tap Place · tap a gun to fight': 'toca Poner · toca un arma para pelear',
-    'click': 'clic', '{k} to place': '{k} para poner', '{k} for your gun': '{k} para tu arma', ' or ': ' o ',
+    'click': 'clic', 'Next gun': 'Siguiente arma', '{k} for the next one': '{k} para ver al siguiente', '{k} to place': '{k} para poner', '{k} for your gun': '{k} para tu arma', ' or ': ' o ',
     'hold to edit this build': 'mantén para editar esta construcción', 'edit this build': 'editar esta construcción',
     'Editing is off: a player needs to refresh': 'Editar está apagado: un jugador tiene que recargar la página',
     'Aim at a build of yours, up close': 'Apunta de cerca a una construcción tuya', 'That build is the other team’s': 'Esa construcción es del otro equipo',
