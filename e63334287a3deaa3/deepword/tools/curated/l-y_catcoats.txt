@@ -27,6 +27,11 @@ Hairless
 Golden
 Tricolor
 Mackerel tabby
+Tiger
+Silver
+Chocolate
+Tan
+Marmalade
 
 [gem]
 Dilute calico
@@ -40,16 +45,15 @@ Ticked tabby
 
 [add]
 Ginger|ginger cat
-Ginger tabby
-Marmalade
-Gray and white|grey and white
-Orange and white
+Marmalade|marmelade
+Gray and white|grey and white|white and grey|white and gray
+Orange and white|ginger and white|white and orange|creamsicle|white with orange spots
 Red and white
 Cream and white
 Blue and white
 Brown and white
 Tabby and white
-Calico tabby|caliby|tabico
+Calico tabby|caliby|tabico|calibby
 Torbie and white
 Tortico
 Calimanco
@@ -65,7 +69,7 @@ Fawn tabby
 Cameo tabby
 Golden tabby
 Chocolate silver tabby
-Silver spotted tabby
+Silver spotted tabby|silver spotted
 Silver mackerel tabby
 Brown spotted tabby
 Brown mackerel tabby
@@ -80,7 +84,7 @@ Cameo smoke
 Shell cameo
 Shaded cameo
 Red shaded
-Shaded golden
+Shaded golden|golden shaded
 Golden chinchilla
 Silver chinchilla
 Shell tortoiseshell
@@ -113,8 +117,8 @@ Havana
 Amber
 Sunshine
 Seal|seal brown
-Pointed|colorpoint pattern
-Himalayan pattern
+Pointed|colorpoint pattern|point|points|color point|colorpoint
+Himalayan pattern|himalayan
 Burmese pattern
 Tonkinese pattern
 Bicolor van
@@ -131,11 +135,10 @@ Snow white
 Ivory
 Slate
 Silver gray|silver grey
-Smoky gray|smoky grey
-Ash gray|ash grey
+Smoky gray|smoky grey|smokey grey|smokey
+Ash gray|ash grey|ash
 Pewter
 Blue gray|blue grey
-Russian blue color
 Rust
 Russet
 Honey
@@ -143,10 +146,9 @@ Butterscotch
 Biscuit
 Toasted marshmallow
 Glitter
-Rosetted
 Clouded
 Ghost markings|ghost stripes
-Swirl pattern
+Swirl pattern|swirl|swirls|swirly
 Bullseye pattern
 Mascara lines
 Tabby M
@@ -164,7 +166,6 @@ Bandit mask
 Mustache cat
 Dilute
 Shaded smoke
-Golden shaded
 Black golden
 Silver shaded tabby
 Red silver tabby
@@ -184,8 +185,7 @@ Charcoal lynx
 Sorrel silver
 Blue ticked
 Fawn ticked
-Usual
-Wild color
+Wild color|wild
 Black silver
 Cream cameo
 Dark gray|dark grey
@@ -197,3 +197,48 @@ Mahogany
 Cinnamon silver
 Mocha point
 Cocoa
+Salmiak|salty licorice|salty liquorice
+Roan|lykoi
+White spotting|spotting|white spots
+Dark orange|deep orange
+Pale orange|light orange
+Dusky
+Cow pattern|cow|cow print|white with black spots|black spots
+Striped|stripes|stripy|stripey|black stripes|striped cat|grey stripes|orange stripes
+Dilute tortoiseshell|dilute tortie
+Solid|self|all one color
+Tiger|tiger striped|tiger stripe|tiger cat|grey tiger|brown tiger
+Leopard spots|leopard|leopard print
+Cream|blonde|blond
+Orange|yellow|orange cat
+Golden|gold
+Patched tabby|patched
+Calico|patches|patchwork|black white and orange|orange black and white|white black and orange|calico cat
+Spotted|spots|speckled|spotty
+Torbie|torby
+Mask and mantle|mask
+Mackerel tabby|fishbone
+Classic tabby|blotched|blotched tabby
+Tortoiseshell|tortoise|black and orange|orange and black|tortoiseshell cat|tortoise cat|tortoshell
+Tabby|tabbie|taby|tabby cat
+Tricolor|multicolored|multicoloured|multicolor|multi colored
+Ruddy|tawny|usual
+Gloves|white paws|white feet
+Brown tabby|brown and black|black and brown
+Gray tabby|black and grey|grey and black
+Tuxedo|tux|tuxedo cat|white and black|black white|oreo
+Black|black cat|solid black|all black|pure black
+White|white cat|solid white|all white|pure white
+Gray|grey cat
+Blue|blue cat|russian blue color
+Orange tabby|ginger tabby
+Van|van pattern
+Ticked tabby|ticked
+Rosettes|rosetted
+Bengal|bengal cat
+
+[drop]
+color point
+van pattern
+ticked
+blotched tabby

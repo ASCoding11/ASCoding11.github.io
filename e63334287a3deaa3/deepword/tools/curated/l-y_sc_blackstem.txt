@@ -1,5 +1,5 @@
 list: y_sc_blackstem
-# Name a Black scientist, inventor, doctor, engineer or astronaut
+# Name a Black scientist, inventor, doctor, engineer, pilot or astronaut
 
 [said]
 George Washington Carver
@@ -35,20 +35,30 @@ Sarah Boone
 Annie Easley
 Gladys West
 --- 30
+Charles Bolden
+Shirley Ann Jackson
+Mary Seacole
+Norbert Rillieux
+Jerry Lawson
+Stephanie Wilson
+Jessica Watkins
+Valerie Thomas
+Alice Ball
+Thomas L. Jennings
+Mary Eliza Mahoney
+George Speck
+Philip Emeagwali
+Christine Darden
 
 [gem]
-Alice Ball
 Ernest Just
-Shirley Ann Jackson
 Kizzmekia Corbett
-Jerry Lawson
 Otis Boykin
-Christine Darden
 Frederick McKinley Jones
 
 [add]
 Aisha Bowe
-Charles Henry Turner|charles turner
+Charles Henry Turner|charles turner|charles h turner
 Lloyd Hall|lloyd augustus hall
 James Andrew Harris|james a harris
 Henry Sampson|henry t sampson
@@ -109,7 +119,7 @@ Philip Downing
 George T Sampson|george sampson
 Charles Brooks
 Richard Spikes
-John Albert Burr|john burr
+John Albert Burr|john burr|j a burr|john a burr
 John Parker|john p parker
 Henry Blair
 Lewis Temple
@@ -135,7 +145,7 @@ Emery Brown
 Cato Laurencin
 Gary May
 Kenneth Clark
-Mamie Phipps Clark
+Mamie Phipps Clark|mamie clark
 Francis Sumner|francis cecil sumner
 Inez Beverly Prosser
 Thebe Medupe
@@ -145,3 +155,111 @@ Evan Forde
 June Bacon-Bercey|june bacon bercey
 Vance Marchbanks
 Wade Ellis
+David Crosthwait|david nelson crosthwait|crosthwait
+Claudia Alexander
+Walter McAfee|walter s mcafee|mcafee
+Raye Montague|raye jean montague|montague
+Flemmie Kittrell|flemmie pansy kittrell|kittrell
+Ralph Gardner-Chavis|ralph gardner
+William Warrick Cardozo|william cardozo|cardozo
+Donald Hopkins|donald r hopkins|hopkins
+James Derham|james durham|derham
+Osbourn Dorsey|osborn dorsey|dorsey
+Walter Sammons|sammons
+Thomas W. Stewart|thomas stewart
+Joseph Hunter Dickinson|joseph dickinson|joseph h dickinson
+Rufus Stokes
+Willis Johnson
+Robert Flemming|robert f flemming
+Denis Mukwege|dr mukwege|mukwege
+Geoff Palmer|sir geoff palmer
+Anne-Marie Imafidon|imafidon
+Nira Chamberlain
+Tedros Adhanom|tedros|dr tedros|tedros adhanom ghebreyesus
+Eugene Bullard|eugene jacques bullard|bullard
+James Banning|james herman banning|banning
+Cornelius Coffey|coffey
+Jesse L. Brown|jesse brown|jesse leroy brown
+Benjamin O. Davis Jr.|benjamin o davis|benjamin davis|benjamin oliver davis jr
+Daniel "Chappie" James Jr.|chappie james|daniel james|daniel james jr
+Charles McGee|charles e mcgee|mcgee
+Roscoe Brown|roscoe c brown
+William J. Powell|william powell
+Azellia White
+Perry Young|perry h young
+Patrice Washington|patrice clarke washington
+Barrington Irving
+Merryl Tengesdal|tengesdal
+Madeline Swegle|swegle
+Shawna Kimbrell|shawna rochelle kimbrell|kimbrell
+George Washington Carver|washington carver|dr carver|george w carver
+Mae Jemison|dr mae jemison|dr jemison
+Neil deGrasse Tyson|degrasse tyson
+Lewis Latimer|latimer|lewis howard latimer|lewis h latimer|louis latimer
+Elijah McCoy|mccoy|the real mccoy
+Norbert Rillieux|rillieux
+Jan Matzeliger|matzeliger|jan ernst matzeliger
+Philip Emeagwali|emeagwali
+Daniel Hale Williams|daniel williams|dr williams|dr daniel williams
+Patricia Bath|dr patricia bath|dr bath
+Charles Drew|dr charles drew|dr drew
+Ben Carson|dr ben carson|dr carson
+Percy Julian|percy lavon julian|percy l julian|julian|dr julian|dr percy julian
+Madam C. J. Walker|cj walker|c j walker|madame walker
+Benjamin Banneker|banaker|bannaker
+Marie Van Brittan Brown|marie brown|marie van brittan
+Kizzmekia Corbett|kizzmekia corbet|kizzy corbett|corbett
+Ronald McNair|ron mcnair
+Charles Bolden|charlie bolden
+Shirley Ann Jackson|shirley jackson|dr shirley ann jackson
+Marie Maynard Daly|marie daly|marie m daly|daly
+Jerry Lawson|gerald lawson|gerald a lawson
+Robert Satcher|bobby satcher|robert satcher jr
+Louis Tompkins Wright|louis wright|louis t wright
+William Augustus Hinton|william hinton|william a hinton|hinton
+Andrew Jackson Beard|andrew beard
+Joycelyn Elders|jocelyn elders
+Robert Pelham Jr.|robert pelham
+Samuel R. Scottron|samuel scottron|scottron
+William B. Purvis|w b purvis|purvis
+Lloyd Ray|lloyd p ray
+Paul R. Williams|paul williams|paul revere williams
+Vivien Thomas|dr vivien thomas
+Garrett Morgan|garrett a morgan
+Alice Ball|alice augusta ball|ball|alice a ball
+Ernest Just|ernest everett just|just|e e just|ernest e just
+Granville Woods|granville tailer woods|woods
+Sarah Goode|sarah e goode|sarah elisabeth goode|goode
+Jeanette Epps|jeanette j epps|jeanette jo epps|epps
+James West|james edward west
+Sylvester James Gates|jim gates|james gates|s james gates
+Walter Massey|walter e massey|massey|walter eugene massey
+Bessie Blount|bessie blount griffin|bessie virginia blount|griffin
+J. Ernest Wilkins|j ernest wilkins jr|jesse ernest wilkins jr|ernest wilkins|wilkins
+Aprille Ericsson|aprille ericsson jackson|aprille j ericsson|aprille joy ericsson
+George Carruthers|george robert carruthers|george r carruthers|carruthers
+Helen Dickens|helen octavia dickens|dr dickens|helen o dickens
+Bernard Harris|bernard a harris jr|bernard anthony harris jr|bernard harris jr
+Archie Alexander|archibald alexander|archie alphonso alexander|archie a alexander
+Hadiyah-Nicole Green|dr hadiyah nicole green|hadiyah green
+Charles Alfred Anderson Sr.|c alfred anderson
+
+[drop]
+garrett a morgan
+percy lavon julian
+alice augusta ball
+ernest everett just
+granville tailer woods
+sarah e goode
+jeanette j epps
+james edward west
+jim gates
+walter e massey
+bessie blount griffin
+j ernest wilkins jr
+aprille ericsson jackson
+george robert carruthers
+helen octavia dickens
+bernard a harris jr
+archibald alexander
+dr hadiyah nicole green

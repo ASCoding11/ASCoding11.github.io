@@ -35,6 +35,26 @@ ice hotel
 snowdrift
 slushie
 --- 30
+ice cream
+Blizzard
+shaved ice
+black ice
+snow castle
+snow bank
+snow cave
+ice palace
+Ice lolly
+hockey rink
+snow slide
+ice bucket
+snow bunny
+snow dog
+Italian ice
+snowwoman
+ice cave
+South Pole
+The Arctic
+Snowy mountain
 
 [gem]
 Europa
@@ -82,7 +102,7 @@ Ice angel
 Ice eagle
 Ice dome
 Ice window
-Ice church|ice chapel
+Ice church|ice chapel|snow church
 Ice cathedral
 Icehotel|icehotel jukkasjarvi|ice hotel sweden
 Hotel de Glace|quebec ice hotel
@@ -202,7 +222,7 @@ Frozen fountain
 Frozen Niagara Falls
 Frozen sea|frozen ocean
 Frozen pond
-Frozen soap bubble
+Frozen soap bubble|frozen bubble
 Ice covered trees|ice covered branches
 Icy road
 Snow crust|crust
@@ -211,7 +231,7 @@ Powder|powder snow
 Champagne powder
 Packed snow|hardpack
 Corduroy|groomed snow
-Snow windrow|plow ridge
+Snow windrow|plow ridge|snow plow pile
 Snow mound
 Snowcap|snow cap|snowcapped peak
 Icefall
@@ -332,4 +352,68 @@ Blue ice cave
 Ice arch bridge
 Snow arch
 Snow throne
-Snow slide run
+Snow table
+Ice table
+Ice chair|ice seat
+Snow duck
+Snow animal|snow animals
+Snow steps|snow stairs
+Ice column|ice pillar
+Pykrete ship|pykrete|project habakkuk
+Snow Maiden|snegurochka
+Sorbet|sorbay
+Frappe|frappuccino|frappucino
+Frozen yogurt|frozen yoghurt|froyo
+Gelato
+Paleta|paletas|mexican ice pop
+Calippo
+Blizzard|snowstorm|snow storm
+Uranus
+Neptune
+Ice stairs|ice steps
+Sherbet
+South Pole|the south pole
+The Arctic|arctic|arctic circle
+Snowy mountain|mountain top|mountaintop|snow capped mountain|mountain peak
+Freezing rain|frozen rain
+Bomb Pop
+Fab lolly
+Twister lolly
+Frozen drink|frozen drinks
+Ice bath
+snowman|snow people|snow person|snowmans
+Olaf|olof|olaf from frozen
+snowwoman|snow lady|snow girl
+snowball|giant snowball|big snowball|snow boulder|snow balls
+igloo|snow house|ice house|igloo house|iglu|eegloo
+snow fort|snow fortress|snow base
+icicle|ice sickle|ice cicle|ice sicle
+ice skating rink|skating rink|rink|ice skating arena|ice arena|skate rink
+hockey rink|ice hockey rink
+curling sheet|curling rink|curling lane
+bobsled track|bobsleigh track|bobsleigh run
+ski slope|slope|slopes|ski run|piste|ski mountain|ski slopes
+sledding hill|snow hill|snowy hill|sledging hill
+Antarctica|antartic|antarctic
+Greenland's ice sheet|greenland
+ice cap|polar caps|polar cap
+hail|hail stones
+slushie|slush puppy|slush puppie|slushee
+popsicle|ice popsicle
+ice cream|ice cream cone|vanilla ice cream
+ice cube|ice cubes in a drink|cocktail ice|ice for drinks
+ice block|block of ice|big block of ice
+ice swan|swan|swan sculpture
+snow ramp|snowboard ramp|snow jump
+snow rollers|snow doughnut|snow donut
+ice storm coating|ice storm
+ice hotel|ice hotel room|ice room
+ice fishing hole|ice hole
+ice palace|frozen castle|ice queens castle
+Winter Palace of ice|winter palace|empress annas ice palace
+Elsa's castle|arendelle ice palace|elsas ice castle
+snow slide|snow slide run
+
+[drop]
+frozen bubble
+snow globe scene

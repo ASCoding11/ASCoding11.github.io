@@ -79,8 +79,6 @@ kohlrabi
 chayote
 bitter melon
 
-[deep]
-
 [gem]
 # Green, real, and hardly ever said.
 romanesco
@@ -879,5 +877,27 @@ Pegaga
 Kacang panjang
 Kacang botol
 Sayur manis
-
-[drop]
+brocolli
+lettice
+cucmber
+bell pepper
+courgette
+brussel sprouts
+ladies fingers
+swiss chard
+fennel bulb
+belgian endive
+water cress
+chive blossoms
+butter beans
+sea vegetables
+garden sorrel
+pigweed purslane
+curly endive
+savoy
+romanesco broccoli
+baby broccoli
+broccoli rabe
+fiddlehead ferns
+nettle
+mirliton

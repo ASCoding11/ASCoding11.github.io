@@ -35,6 +35,40 @@ Gifts
 Clapping
 Smiles
 --- 30
+Crying mom
+Crying parents
+Children
+Screaming
+Excitement
+Bored people
+Sleeping people
+Shoes
+Fancy clothes
+Seats
+Decorations
+School
+Car
+Siblings
+Graduation party
+Food
+Handshake
+Cheering
+Applause
+Bleachers
+Podium
+Roses
+Happiness
+Joy
+Phones
+Signs
+Certificate
+Money
+Graduation cards
+Aunts and uncles
+Walking across the stage
+Suits
+Scroll
+Dancing
 
 [lure]
 Dean
@@ -58,18 +92,16 @@ Decorated caps
 [add]
 Mortarboard
 Medals
-Medallions
 Kente stole
 Flower lei
 Class motto
 Class gift
-Keynote speech
 Invocation
 Benediction
 Pledge of allegiance
 Academic regalia|regalia
 Ceremonial mace|mace
-University president
+University president|president of the college|college president|school president|president
 Board of trustees
 Registrar
 Faculty marshal|marshals
@@ -83,10 +115,9 @@ Diploma frame
 Tassel charm
 Graduates|graduate
 Seniors
-Commencement
 Photo ops
-Camera flashes
-Video cameras
+Camera flashes|flash photography|flashes
+Video cameras|video|people filming|filming|recording|people recording|camcorder
 iPads
 Selfies
 Streamers
@@ -131,7 +162,6 @@ International flags
 State flag
 Nursing pins
 Velvet tam|tams
-Gold tassels
 School crest
 Academic procession
 Gaudeamus igitur
@@ -140,21 +170,17 @@ Senior video
 Memorial tribute
 Giant checks
 Inspirational quotes
-Advice
 Ties
 Bow ties
 Flip flops
-Big smiles
 Rose petals
 Pom poms
 Graduation gown|gowns
 Diploma holder
-Honor graduates
+Honor graduates|honor students|honor student|honor roll|honour roll|honour students
 Proud parents
 Bagpipers
-Handshakes with the principal
-Hat toss|cap toss
-Name readers
+Name readers|announcer|name reader|someone reading names|emcee
 Hooding ceremony
 Military uniforms
 Program booklets
@@ -165,20 +191,16 @@ Diploma tube
 Graduation photos
 Family photos
 Group photos
-Photo backdrop
 Grad cap cake
 Sheet cake
 Graduation banner
-Lawn signs
 Chalk art
 Car window paint
 Honking
 Picnic blankets
 Lawn chairs
 Coolers
-Shade tents
 Bottled water
-Tears of joy
 Happy dance
 Dancing across the stage
 Celebrities
@@ -187,4 +209,108 @@ Dogs in caps
 Grandmas
 Neighbors
 Former teachers
-Graduation cords|cords
+Crying parents|parents crying|emotional parents|grown men crying
+Children|kids|little kids
+Screaming|yelling|shouting|screaming families|people screaming|people yelling
+Excitement|excited people
+Bored people|boredom|bored kids|bored siblings|bored brother|bored audience|bored families
+Sleeping people|people sleeping|people falling asleep|someone sleeping|someone asleep
+Sadness|sad people|sad friends
+Names|list of names|name list
+Shoes
+Makeup|make up
+Fancy clothes|nice clothes|dressed up people|formal clothes|people dressed up|formal wear
+Aisle
+Seats|seating
+Decorations|decoration
+School|university|college|campus|school building|high school
+Car|cars
+Champagne|toast
+Police officers|police|cops|police man
+Dancing|people dancing
+Stairs|steps
+Ramp
+Donuts
+Grass
+Projector
+Piano
+Tripod
+Kids running around|children running around
+Someone tripping|tripping|falling|someone falling|people tripping
+Backflip|someone doing a backflip|kid doing a backflip
+Waving|people waving|waving to the crowd
+Blank diploma|fake diploma|empty diploma holder|empty diploma
+Empty chairs|empty seats
+Envelopes
+Oh, the Places You'll Go!|dr seuss book
+Relief
+Goodbyes|saying goodbye|farewell
+Jokes
+College sweatshirt|college shirt|college gear
+Sweat|sweaty people|people sweating
+Hair|hairstyles|curled hair
+Backpack
+Trees
+Microphone stand|mic stand
+Proud grandparents|proud grandma
+Proud teachers
+Photo frame|picture frame
+Hot weather|heat
+Family dinner|dinner|lunch|restaurant
+Crying mom|mom crying|moms crying|crying moms|mum crying|crying mum|mother crying|my mom crying|crying mother
+Parents|mom|dad|mum|mother|father|mom and dad|mum and dad|moms and dads|mothers|fathers|proud mom|proud dad
+Family|relatives|loved ones|loud family
+Siblings|brother|sister|brothers and sisters
+Aunts and uncles|aunt|uncle
+Teachers|faculty|staff|school staff|teaching staff
+Students|graduating class|grads|classmates
+Caps|graduation cap|graduation hat|grad cap|gradution cap|square hat|mortar board|graduation caps|morter board
+Caps flying in the air|hat toss|throwing hats|hats in the air|caps in the air|hats being thrown|people throwing hats|throwing hats in the air|throwing caps in the air|flying hats|flying caps
+Honor cords|graduation cords
+Backdrop|photo backdrop
+Happy tears|tears of joy
+Smiles|big smiles|smiling|people smiling|smiling faces
+Tents|shade tent
+Class of 2027 sign|class of 2026|class of 2027|class of 2025
+Tassel turning|moving the tassel|turning the tassel|tassels turning|turn the tassel
+Yard signs|lawn sign
+Speech|keynote speech|people giving speeches|graduation speech|long speeches
+Commencement speaker|guest speaker|keynote speaker|graduation speaker
+Pictures|taking pictures|people taking pictures|people taking photos|parents taking pictures|taking photos|mom taking pictures|photography
+Graduation party|party|grad party|after party
+Happiness|happy people|happy faces|happy parents
+Audience|crowds|lots of people|spectators
+Stage lights|lights|spotlight
+Podium|lectern
+Graduation dress|dress|fancy dress
+High heels|heels
+Name called|calling names|names called|people being called
+Class ring|ring
+Walking across the stage|walking|people walking|walk across the stage|people walking across the stage|walking the stage|people walking on stage
+School banner|banner|school flag|graduation sign
+School mascot|mascot
+Cannon confetti|confetti cannon
+Sleepy grandpa|grandpa asleep|grandpa sleeping|sleeping grandpa
+Clapping|people clapping
+Cheering|people cheering|cheers
+Hugs|people hugging
+Handshake|shaking hands with the principal|people shaking hands
+Crying baby|baby crying|babies crying|screaming baby|crying babies
+Fans|programs used as fans|people fanning themselves|hand fan
+Diploma|diplomma|deploma
+Valedictorian|valevictorian|valadictorian|validictorian
+Salutatorian|saludatorian|salutitorian
+Tassel|gold tassels
+Handshake|handshakes with the principal
+Pomp and Circumstance|graduation song
+Principal|headmaster|head teacher|headteacher|headmistress
+Security guards|security|security guard
+Laughing|laughter
+
+[drop]
+class year sign
+president of the college
+moving the tassel
+school bell
+paper hats
+graduation song

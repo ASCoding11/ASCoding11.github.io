@@ -84,9 +84,6 @@ triestina
 carpi
 piacenza
 
-[deep]
-# None: every hand-written answer of weight 3 to 5 is on the said list.
-
 [add]
 # Real answers the list is missing:   Shown Name|other spelling|other spelling
 # or one more spelling for an answer: existing answer|new spelling
@@ -156,9 +153,11 @@ Legnano
 Casale
 Sampierdarenese
 Liguria|AS Liguria
-
-[drop]
-# None: every answer is hand-written.
+ac milan|milan ac
+monza|monza ac
+atalanta|atlanta
+brescia|union brescia
+ancona|ssc ancona
 
 [show]
 # A better name to show for an answer: answer|Shown Name

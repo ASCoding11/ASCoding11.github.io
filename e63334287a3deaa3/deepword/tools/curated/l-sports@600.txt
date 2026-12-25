@@ -39,13 +39,15 @@ walking netball
 american handball
 wheelchair rugby
 petanque
+Indoor volleyball
+Horse
+Paddleball
+tetherball
 
 [lure]
 sepak takraw
 kabaddi
 jai alai
-
-[deep]
 
 [gem]
 korfball
@@ -93,12 +95,8 @@ jianzi
 roller hockey
 street hockey
 floorball
-roller derby
 boccia
-lawn bowls
 fives
-unicycling
-artistic cycling
 Grass Volleyball
 Park Volleyball
 Indoor Netball
@@ -159,8 +157,6 @@ Padbol
 Squash tennis
 Tennikoit
 Cestoball
-rackets sport
-jai alai cesta punta
 squash 57
 Roll ball
 Wheelchair pickleball
@@ -208,5 +204,44 @@ langdi
 surr
 rebote
 wheelchair football
+Tennis doubles
+sepak
+corfball
+padel tennis
+paddle
+4 square
+seated volleyball
+racquets
+hopscotch
+tetherball
+Indoor football
+Knockout basketball
+Around the world
+King of the court
+Wheelchair badminton
+Wheelchair netball
+Walking basketball
+Walking tennis
+Pickup basketball
+horseshoes
+cornhole
+Crossnet
+Chair volleyball
+basket ball
+badmitton
+team handball
+net ball
+pickle ball
+racketball
+squash rackets
+dodge ball
+kabadi
+bocce ball
+five a side
+murderball
+wall ball
 
 [drop]
+unicycling
+roller derby
+lawn bowls

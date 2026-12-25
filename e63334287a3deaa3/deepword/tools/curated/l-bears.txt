@@ -37,8 +37,6 @@ eurasian brown bear
 florida black bear
 siberian brown bear
 
-[lure]
-
 [gem]
 # Real, fun, and a few players in a hundred could get them.
 # Black bears of south-east Alaska with blue-grey fur.
@@ -56,8 +54,6 @@ Qinling panda
 # The bear that Theodore Roosevelt refused to shoot, which gave us the teddy bear.
 louisiana black bear
 
-[deep]
-
 [add]
 black bear|baribal|north american black bear
 cave bear|european cave bear
@@ -73,21 +69,20 @@ Kenai black bear
 California black bear
 New Mexico black bear
 Eastern black bear
-Dall Island brown bear
-Sitka brown bear
+Dall Island brown bear|ursus arctos dalli
+Sitka brown bear|ursus arctos sitkensis
 Kenai brown bear
 Barren-ground grizzly|tundra grizzly|barren ground grizzly
 Scandinavian brown bear
-Carpathian brown bear
-Pyrenean brown bear
+Carpathian brown bear|carpathian bear
+Pyrenean brown bear|pyrenean bear|ursus arctos pyrenaicus
 Caucasian brown bear
 Dinaric brown bear
 Tian Shan brown bear|tien shan brown bear|tien shan bear
 Ungava brown bear
 Bergman's bear|bergmans bear
 Arctotherium|south american short faced bear
-Arctodus
-Deninger's bear|deningers bear
+Deninger's bear|deningers bear|ursus deningeri
 Auvergne bear|ursus minimus
 Agriotherium
 Indarctos
@@ -119,8 +114,8 @@ Qinling panda|brown panda
 # The data had this as its own answer; it is the hand-written Mexican grizzly (see [drop]).
 mexican grizzly|mexican grizzly bear|nelsons bear
 # Extinct bears the list was missing.
-Florida cave bear
-Etruscan bear
+Florida cave bear|tremarctos floridanus
+Etruscan bear|ursus etruscus
 Dall Island black bear
 West Mexican black bear
 Lesser short-faced bear|arctodus pristinus
@@ -145,59 +140,19 @@ Toklat grizzly
 Alpine brown bear
 Balkan brown bear
 Pamir brown bear
-Tremarctos
-Helarctos
-Melursus
-Tibetan brown bear
-Manchurian black bear
-Gedrosian black bear
 Alaskan grizzly
 Yellowstone grizzly
-Russian brown bear
 Asian brown bear
-Grizzly-polar bear hybrid
-Bruang
-Arctodus simus|giant short faced bear
 Arctotherium angustidens
 Arctotherium bonariense
 Arctotherium wingei
 Arctotherium tarijense
 Arctotherium vetustum
-Ursus spelaeus
-Ursus deningeri
-Ursus etruscus
 Ursus kanivetz
 Ursus savini
 Ursus boeckhi
 Ursus elmensis
 Ailuropoda wulingshanensis
-Ailuropoda melanoleuca
-Ursus arctos
-Ursus americanus
-Ursus maritimus
-Ursus thibetanus
-Helarctos malayanus
-Melursus ursinus
-Tremarctos ornatus
-Tremarctos floridanus
-Ursus arctos horribilis
-Ursus arctos middendorffi
-Ursus arctos beringianus
-Ursus arctos isabellinus
-Ursus arctos pruinosus
-Ursus arctos gobiensis
-Ursus arctos syriacus
-Ursus arctos marsicanus
-Ursus arctos crowtheri
-Ursus arctos nelsoni
-Ursus arctos californicus
-Ursus arctos lasiotus
-Ursus arctos collaris
-Ursus americanus kermodei
-Ursus americanus floridanus
-Ursus americanus luteolus
-Ursus americanus cinnamomum
-Ursus americanus emmonsii
 Cephalogale
 Hemicyon
 Plithocyon
@@ -205,30 +160,13 @@ Phoberocyon
 Dinocyon
 Zaragocyon
 Ailuropoda fovealis
-Euarctos
-Selenarctos
-Ursus arctos pyrenaicus
-Ursus arctos dalli
-Ursus arctos sitkensis
-Ursus arctos gyas
-Ursus arctos alascensis
-Ursus arctos yesoensis
-Ursus thibetanus formosanus
-Ursus thibetanus ussuricus
-Ursus thibetanus gedrosianus
-Ursus thibetanus japonicus
-Ursus thibetanus laniger
-Ursus thibetanus mupinensis
-Melursus ursinus inornatus
-Helarctos malayanus euryspilus
-White black bear
 East Texas black bear
 Alaska black bear
 Great Smoky Mountains black bear
 Adirondack black bear
 Chinese black bear
 Korean black bear
-Mupin black bear
+Mupin black bear|ursus thibetanus mupinensis
 Iranian brown bear
 Turkish brown bear
 Anatolian brown bear
@@ -238,8 +176,45 @@ Slovak brown bear
 Finnish brown bear
 Hindu Kush brown bear
 Mongolian brown bear
-Kodiak grizzly
-Admiralty island brown bear|abc bear
+polar bear|arctic bear|snow bear|ursus maritimus
+black bear|black|ursus americanus|euarctos
+brown bear|brown|ursus arctos
+sun bear|sun|helarctos|helarctos malayanus|helarctos malayanus euryspilus|bruang
+sloth bear|sloth|indian bear|melursus|melursus ursinus
+spectacled bear|spectacled|tremarctos ornatus|tremarctos
+Ussuri brown bear|amur bear|higuma|ezo bear|ursus arctos lasiotus|ursus arctos yesoensis
+Steppe brown bear|steppe bear
+Marsican brown bear|apennine bear|ursus arctos marsicanus
+Himalayan brown bear|red bear|ursus arctos isabellinus
+grolar bear|hybrid bear|prizzly|prizzly bear|grizzly polar bear hybrid
+Cantabrian brown bear|cantabrian bear
+moon bear|ursus thibetanus|selenarctos|ursus thibetanus laniger
+grizzly bear|ursus arctos horribilis
+Kodiak bear|ursus arctos middendorffi|kodiak grizzly
+Kamchatka brown bear|ursus arctos beringianus
+Tibetan blue bear|ursus arctos pruinosus|tibetan brown bear
+Gobi bear|ursus arctos gobiensis
+Syrian brown bear|ursus arctos syriacus
+Atlas bear|ursus arctos crowtheri
+Mexican grizzly|ursus arctos nelsoni
+California grizzly|ursus arctos californicus
+East Siberian brown bear|ursus arctos collaris
+Alaska Peninsula brown bear|ursus arctos gyas|ursus arctos alascensis
+spirit bear|ursus americanus kermodei|white black bear
+Florida black bear|ursus americanus floridanus
+Louisiana black bear|ursus americanus luteolus
+cinnamon bear|ursus americanus cinnamomum
+glacier bear|ursus americanus emmonsii
+cave bear|ursus spelaeus
+panda|ailuropoda melanoleuca
+Formosan black bear|ursus thibetanus formosanus
+Ussuri black bear|ursus thibetanus ussuricus|manchurian black bear
+Balochistan black bear|ursus thibetanus gedrosianus|gedrosian black bear
+Japanese black bear|ursus thibetanus japonicus
+Sri Lankan sloth bear|melursus ursinus inornatus
+Short-faced bear|arctodus|arctodus simus
+ABC Islands bear|admiralty island brown bear|abc bear
+Eurasian brown bear|russian brown bear
 
 [drop]
 Mexican grizzly bear

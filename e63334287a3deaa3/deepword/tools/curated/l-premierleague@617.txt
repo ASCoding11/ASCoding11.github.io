@@ -31,8 +31,7 @@ birmingham city
 bolton wanderers
 sheffield wednesday
 huddersfield town
-
-[lure]
+West Ham
 
 [deep]
 # Gone since 2007 and 2013.
@@ -44,3 +43,38 @@ wigan athletic
 swindon town
 oldham athletic
 bradford city
+
+[add]
+villa
+birmingham
+blackburn
+bolton
+bradford
+cardiff
+charlton
+coventry
+palace
+derby
+huddersfield
+hull
+ipswich
+leeds
+leicester
+luton
+man city
+man united
+newcastle
+norwich
+forest
+oldham
+sheffield utd
+wednesday
+stoke
+swansea
+swindon
+tottenham
+wigan
+wolves
+West Ham
+West Brom
+AFC Bournemouth

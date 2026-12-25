@@ -315,7 +315,7 @@ First zero of the Riemann zeta function
 Gamma of one sixth
 Gamma of three quarters
 Gamma of one fifth
-One half
+One half|half|a half|0 5
 Baxters four coloring constant
 Bloch Landau constant
 Brun constant for cousin primes
@@ -358,7 +358,7 @@ Littlewood Salem Izumi constant
 Grossmans constant
 Koebe quarter constant|koebe constant
 Moving sofa constant|sofa constant
-Gervers sofa constant
+Gervers sofa constant|gervers constant
 Mosers worm constant
 Lebesgue universal covering constant
 Kepler packing density|pi over root 18
@@ -423,9 +423,12 @@ Fifth root of 2
 Pi over 8
 Four pi
 Universal hyperbolic constant
+Pi|3 142|3 1416|3 1415926|3 14159265|3 141|the number pi|number pi
+e|2 71|2 72|2 7183|the number e|number e|euler|eulers|oilers number
+Golden ratio|1 62|1 61|1 6180|fibonacci ratio
+Square root of 2|1 41|1 4142|1 41421
+Wallis's|wallis constant|wallis
 
 [drop]
 # The data's bare "TREE" is the hand-written TREE(3) again: that one keeps the answer and takes the spelling.
 tree
-
-[show]

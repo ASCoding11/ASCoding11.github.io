@@ -59,8 +59,6 @@ kin ball
 rhythmic gymnastics ball
 quaffle
 
-[deep]
-
 [add]
 Callaway Chrome Soft X
 Srixon Z Star XV
@@ -855,3 +853,18 @@ hand stitched ball
 machine stitched ball
 pigs bladder ball|pig bladder|bladder ball
 bladder football
+basket ball
+tennis balls
+volley ball
+rugby league ball
+cricket balls
+soft ball
+dodge ball
+kick ball
+squash balls
+racketball
+tether ball
+playground ball
+paint ball
+shot
+t ball

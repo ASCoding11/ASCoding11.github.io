@@ -94,10 +94,6 @@ north carolina courage
 Minnesota Frost
 Boston Fleet
 
-[deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
-
 [add]
 # Real answers the list is missing:   Shown Name|other spelling|other spelling
 # or one more spelling for an answer: existing answer|new spelling
@@ -121,8 +117,8 @@ Atletico Ottawa
 Vancouver FC
 # National Lacrosse League (box lacrosse).
 Georgia Swarm|swarm
-Toronto Rock
-Saskatchewan Rush
+Toronto Rock|rock
+Saskatchewan Rush|rush
 Colorado Mammoth
 # Unrivaled (women's 3-on-3 basketball in Miami). The Lunar Owls and Laces end in S.
 Rose BC|rose
@@ -166,7 +162,6 @@ st louis city|saint louis city|st louis city sc
 Altoona Curve
 Bowie Baysox
 Wichita Wind Surge
-Columbus Clingstones
 Greenville Drive
 Winston-Salem Dash
 Beloit Sky Carp
@@ -177,12 +172,11 @@ Salem Red Sox
 Pawtucket Red Sox|paw sox
 Fort Myers Miracle
 York Revolution
-Sugar Land Skeeters
 # AHL hockey.
-Hartford Wolf Pack
+Hartford Wolf Pack|wolf pack
 Iowa Wild
 Laval Rocket
-Manitoba Moose
+Manitoba Moose|moose
 Ontario Reign
 San Jose Barracuda
 Syracuse Crunch
@@ -202,8 +196,8 @@ Augusta Lynx
 Pee Dee Pride
 Macon Whoopee
 # NBA G League.
-Birmingham Squadron
-Capital City Go-Go
+Birmingham Squadron|squadron
+Capital City Go-Go|go go
 Cleveland Charge
 Canton Charge
 Grand Rapids Gold
@@ -216,7 +210,7 @@ Osceola Magic
 Lakeland Magic
 Raptors 905
 Sioux Falls Skyforce
-Wisconsin Herd
+Wisconsin Herd|herd
 Rip City Remix
 Idaho Stampede
 Bakersfield Jam
@@ -233,21 +227,21 @@ Birmingham Legion FC
 Charleston Battery
 Detroit City FC
 El Paso Locomotive FC
-FC Tulsa
+FC Tulsa|tulsa
 Hartford Athletic
 Indy Eleven
 Lexington SC
 Loudoun United FC
-Louisville City FC
+Louisville City FC|louisville city
 Memphis 901 FC
 Miami FC
 Monterey Bay FC
 New Mexico United
 North Carolina FC
 Orange County SC
-Phoenix Rising FC
+Phoenix Rising FC|phoenix rising
 Rhode Island FC
-Sacramento Republic FC
+Sacramento Republic FC|sacramento republic|republic
 San Antonio FC
 Sporting JAX
 Brooklyn FC
@@ -329,7 +323,7 @@ San Diego Legion
 Rugby New York
 MI New York
 Grand Rapids Rise
-Atlanta Vibe
+Atlanta Vibe|vibe
 Columbus Fury
 Indy Ignite
 San Diego Mojo
@@ -352,8 +346,6 @@ Northern Colorado Owlz|orem owlz
 Missoula Osprey
 Trenton Thunder
 Salt Lake Buzz
-Denver Zephyrs
-New Orleans Zephyrs
 Reno Silver Sox
 Colorado Springs Sky Sox
 Ottawa Lynx
@@ -384,7 +376,7 @@ Brampton Beast
 Connecticut Whale
 Florida Flame
 Grand Rapids Drive
-G League Ignite
+G League Ignite|ignite
 Green Bay Blizzard
 San Diego Strike Force
 Fishers Freight
@@ -402,9 +394,14 @@ Jacksonville Armada FC
 Rayo OKC
 FC Edmonton
 Santa Fe Fuego
-
-[drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
-
-[show]
-# A better name to show for an answer: answer|Shown Name
+Jacksonville Icemen|icemen
+Peoria Rivermen|rivermen
+Fayetteville Marksmen|marksmen
+FC Supra du Québec|supra|fc supra|supra du quebec
+thunder|okc
+philadelphia union|philly union
+heat|heat miami
+liberty|ny liberty
+orlando pride|pride orlando
+avalanche|avalance
+lightning|lightening

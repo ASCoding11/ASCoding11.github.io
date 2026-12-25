@@ -35,6 +35,63 @@ vanilla chai
 vanilla sugar
 vanilla cold brew
 --- 30
+root beer float
+Vanilla
+ice cream sandwich
+vanilla cheesecake
+vanilla cream soda
+vanilla frozen yogurt
+vanilla gelato
+vanilla iced coffee
+vanilla smoothie
+vanilla pancakes
+vanilla tea latte
+Vanilla vodka
+vanilla whipped cream
+vanilla buttercream
+vanilla pound cake
+vanilla fudge
+vanilla special k
+vanilla mousse
+vanilla muffin
+vanilla pepsi
+Sundae
+vanilla chex
+vanilla swiss almond
+vanilla waffle
+vanilla greek yogurt
+vanilla oatmeal
+Vanilla sponge cake
+vanilla slice
+vanilla candy
+McFlurry
+vanilla ice cream bar
+vanilla cream puff
+vanilla popsicle
+sugar cookies
+vanilla birthday cake
+vanilla cappuccino
+custard creams
+white chocolate
+Twinkie
+Banana split
+Vanilla frappe
+vanilla bean ice cream
+vanilla soy milk
+vanilla oat milk
+vanilla ice cream float
+vanilla marshmallow
+vanilla granola
+vanilla eclair
+angel food cake
+Vanilla glazed donut
+drumstick
+vanilla rice pudding
+white cake
+yellow cake
+vanilla shortbread
+Magnum Classic
+vanilla caramel
 
 [gem]
 vanilla bean paste
@@ -48,7 +105,7 @@ madagascar vanilla
 [add]
 vanilla bean ice cream
 vanilla ice cream cake
-vanilla ice cream float|ice cream float
+vanilla ice cream float|ice cream float|vanilla float|coke float|coke floats
 vanilla Italian soda
 vanilla bean lemonade
 vanilla seltzer
@@ -56,7 +113,7 @@ vanilla protein bar
 vanilla protein powder|vanilla whey
 vanilla shortcake
 vanilla bean panna cotta
-vanilla rice pudding|rice pudding
+vanilla rice pudding|rice pudding|vanilla rice
 vanilla tapioca pudding|tapioca pudding
 banana pudding
 vanilla bread pudding
@@ -78,11 +135,11 @@ clafoutis
 pots de creme
 vanilla semifreddo
 baked Alaska
-Neapolitan ice cream
+Neapolitan ice cream|neopolitan ice cream|neapolitan
 arctic roll
-Viennetta
+Viennetta|vienetta
 choc ice
-Magnum Classic
+Magnum Classic|magnum|vanilla magnum
 Klondike bar
 Eskimo Pie
 Dove Bar vanilla
@@ -93,17 +150,17 @@ Mr Whippy
 Mister Softee
 Carvel
 Dairy Queen cone|dq vanilla cone
-Dairy Queen Blizzard|blizzard
-McFlurry
+Dairy Queen Blizzard|blizzard|vanilla blizzard
+McFlurry|mc flurry|oreo mcflurry
 McDonalds vanilla cone
 Chick fil A Icedream|icedream
 Culvers vanilla custard|frozen custard
 Shake Shack vanilla shake
 In N Out vanilla shake
 Baskin Robbins vanilla
-Breyers Natural Vanilla
-Haagen Dazs vanilla
-Ben and Jerrys vanilla
+Breyers Natural Vanilla|breyers|breyers vanilla
+Haagen Dazs vanilla|haagen dazs
+Ben and Jerrys vanilla|ben and jerrys
 Blue Bell Homemade Vanilla
 Tillamook vanilla bean
 Halo Top vanilla bean
@@ -112,7 +169,7 @@ Dreyers vanilla|edys vanilla
 Turkey Hill vanilla bean
 egg cream|vanilla egg cream
 Starbucks vanilla sweet cream cold brew|vanilla sweet cream cold brew
-vanilla sweet cream
+vanilla sweet cream|sweet cream
 Dunkin French vanilla swirl
 Coffee mate French vanilla
 International Delight French vanilla
@@ -120,12 +177,10 @@ Dr Pepper cream soda
 A and W cream soda
 IBC cream soda
 cream soda
-Pepsi Wild Cherry and Cream
 vanilla Dr Pepper
 Bird's custard|birds custard powder
 Ambrosia custard
-Jell O vanilla pudding
-Snack Pack vanilla pudding
+Snack Pack vanilla pudding|snack pack|vanilla snack pack
 Nilla wafers
 Vienna Fingers
 custard creams
@@ -159,19 +214,17 @@ SlimFast vanilla
 Boost vanilla
 PediaSure vanilla
 vanilla meal replacement shake
-vanilla poundcake ice cream
 vanilla bean frozen custard
 vanilla shake
-vanilla malted milkshake
+vanilla malted milkshake|malt
 vanilla cream cheese frosting
 vanilla cream filling
-vanilla cupcake frosting
 vanilla cake mix
 vanilla muffin mix
 vanilla pudding mix
-vanilla instant pudding
+vanilla instant pudding|instant pudding
 vanilla wafer pie crust
-vanilla cream pie
+vanilla cream pie|vanilla pie
 vanilla custard pie
 vanilla bean pie
 vanilla bean cheesecake
@@ -200,22 +253,18 @@ vanilla coffee
 vanilla coffee beans|french vanilla coffee
 vanilla hazelnut coffee
 vanilla matcha
-vanilla chai tea
 vanilla green tea
 vanilla Earl Grey|earl grey creme
-vanilla bubble tea|vanilla milk tea
+vanilla bubble tea|vanilla milk tea|bubble tea
 vanilla boba
-vanilla frappe smoothie
 vanilla ice cream soda
-vanilla float
 vanilla snow cone
 vanilla shaved ice
 vanilla slushie
-vanilla popsicle
+vanilla popsicle|popsicle|ice lolly
 vanilla fudge bar
 vanilla push pop
-vanilla mochi|vanilla mochi ice cream
-vanilla ice cream mochi
+vanilla mochi|vanilla mochi ice cream|vanilla ice cream mochi
 vanilla gelato bar
 vanilla kulfi
 vanilla froyo bar
@@ -223,7 +272,7 @@ vanilla sorbet
 vanilla nougat
 vanilla marshmallow fluff
 vanilla rice krispie treats
-vanilla candy
+vanilla candy|vanilla sweets
 vanilla caramels
 vanilla jelly beans
 vanilla bean jelly belly
@@ -240,8 +289,7 @@ vanilla bark
 vanilla almond bark
 vanilla candy melts
 vanilla yogurt raisins
-vanilla yogurt pretzels
-vanilla yogurt covered pretzels
+vanilla yogurt pretzels|vanilla yogurt covered pretzels
 vanilla animal crackers
 vanilla graham crackers
 vanilla Teddy Grahams
@@ -250,7 +298,6 @@ vanilla Pop Tarts|frosted vanilla pop tarts
 vanilla toaster strudel
 vanilla waffle cone
 waffle cone
-sugar cone
 vanilla cone dip
 vanilla crumb cake
 vanilla coffee cake
@@ -262,17 +309,17 @@ vanilla pan dulce|pan dulce
 vanilla profiteroles|profiteroles
 vanilla mille feuille|mille feuille
 vanilla napoleon
-vanilla cannoli
+vanilla cannoli|cannoli
 vanilla danish
 vanilla croissant
 vanilla cronut
 vanilla cinnamon roll
 vanilla sweet roll
 vanilla bear claw
-vanilla custard tart|custard tart
+vanilla custard tart|custard tart|vanilla tart
 vanilla fruit tart
 vanilla bean tart
-vanilla trifle
+vanilla trifle|trifle
 vanilla parfait
 vanilla icebox cake
 vanilla whoopie pie
@@ -284,18 +331,14 @@ vanilla thumbprint cookies
 vanilla spritz cookies
 vanilla sables
 vanilla wafer cookies
-vanilla bean macarons
 vanilla meringue kisses
 vanilla pavlova
 vanilla Eton mess
 vanilla ice cream pie
-vanilla mud pie
 poulet a la vanille|vanilla chicken
-vanilla glazed salmon
 vanilla bean butter
 vanilla salt
 vanilla vinaigrette
-vanilla bean syrup
 vanilla maple syrup
 vanilla jam
 vanilla pear jam
@@ -311,13 +354,109 @@ vanilla butter
 vanilla cottage cheese
 vanilla skyr
 vanilla quark
-vanilla custard cups
-vanilla pudding cups
-vanilla kefir smoothie
 vanilla horchata|horchata
 vanilla atole|atole
-champurrado
-vanilla eggnog
+vanilla eggnog|eggnog
 vanilla cocoa
 vanilla white hot chocolate|white hot chocolate
 vanilla bean frosting
+Sundae|ice cream sundae|vanilla sundae|hot fudge sundae
+Banana split
+Cornetto|vanilla cornetto
+Vanilla vodka|absolut vanilla|absolut vanilia
+Vanilla rum
+Crown Royal Vanilla|vanilla whiskey
+Blancmange
+Angel Delight
+Nesquik vanilla|vanilla nesquik
+Marble cake
+vanilla macaron|vanilla bean macarons|macaron|macarons|vanilla macaroon
+vanilla donut|vanilla doughnut|donut|doughnut|donuts
+vanilla pepsi|pepsi vanilla
+vanilla coke|vanilla cola|vannila coke
+vanilla slice|vanilla slice australian|custard slice
+orange vanilla coke|coca cola orange vanilla
+french vanilla cappuccino|french vanilla cappuccino iced
+vanilla latte|iced vanilla latte|starbucks vanilla latte|vanilla lattes
+vanilla frosting|vanilla icing|vanilla cupcake frosting
+vanilla bean paste|vanilla paste
+vanilla chai|vanilla chai tea|vanilla chai latte|chai|chai latte
+vanilla syrup|vanilla bean syrup|vanilla syrup shot|syrup
+vanilla pudding|vanilla pudding cups|jell o vanilla pudding|puddings|vanilla puding
+vanilla custard|vanilla custard cups|custard|vanilla sauce
+vanilla almond milk|almond milk
+vanilla oat milk|oat milk
+vanilla soy milk|soy milk
+vanilla ice cream|icecream|vanilla icecream|vanila ice cream|ice cream vanilla|vanilla bean icecream|french vanilla ice cream|vanilla scoop
+vanilla milkshake|milk shake|shake|milkshakes|vanilla thick shake|vanilla shakes
+vanilla buttercream|buttercream|butter cream|vanilla butter cream
+vanilla cookies|cookie|cookies|vanilla biscuits|vanilla biscuit|biscuits|biscuit
+french vanilla|coffee
+vanilla creamer|coffee creamer|creamer|vanilla coffee creamer
+vanilla bean frappuccino|vanilla frappuccino|frappuccino|vanilla frap|vanilla bean frap|frappucino
+Vanilla frappe|frappe
+vanilla frosty|frosty|wendys frosty|wendys vanilla frosty
+vanilla cone|ice cream cone|mcdonalds ice cream|ice cream cornet|vanilla ice cream cone
+vanilla soft serve|soft serve|soft serve ice cream|whippy ice cream
+vanilla gelato|gelato
+vanilla protein shake|protein shake|protein powder|vanilla protein
+vanilla extract|vanilla essence|vanilla flavouring|vanilla flavoring|vanilla flavor|vanilla powder|imitation vanilla
+vanilla whipped cream|whipped cream|whip cream|chantilly cream
+vanilla cheesecake|cheesecake|cheese cake
+Vanilla sponge cake|sponge cake|sponge|vanilla sponge
+vanilla birthday cake|birthday cake
+vanilla cake|vanilla cakes
+vanilla cupcake|cupcakes|vanilla fairy cakes|vanilla cup cake
+Vanilla cream donut|cream donut|cream filled donut
+vanilla eclair|eclair
+vanilla cream puff|cream puff|cream puffs
+vanilla wafers|wafers|wafer|nilla
+vanilla shortbread|shortbread
+vanilla cream soda|vanilla soda
+vanilla ice cream bar|ice cream bar|ice cream bars
+vanilla cold brew|vanilla cream cold brew|cold brew
+Coke Vanilla Zero|coke zero vanilla|vanilla coke zero
+vanilla pastry cream|pastry cream
+vanilla mousse|mousse
+vanilla almond special k|special k vanilla almond
+vanilla cheerios|cheerios vanilla
+vanilla yogurt|yoghurt|vanilla yoghurt|vanilla yogart
+vanilla greek yogurt|greek yogurt
+vanilla frozen yogurt|frozen yogurt|froyo|vanilla froyo
+vanilla smoothie|smoothie
+vanilla crescents|kipferl
+vanilla cake pop|cake pop|cake pops
+creme brulee|creme brule|cream brulee|creme broulee
+vanilla bean|vanilla pods|vanilla seeds
+vanilla fudge|fudge
+ice cream sandwich|ice cream sandwiches|vanilla ice cream sandwich
+golden oreos|golden oreo
+Vanilla|vannila|vannilla|vanella|venilla|vanillia
+affogato|affagato
+vanilla marshmallow|marshmallow
+
+[drop]
+black vanilla
+ndali estate vanilla bean
+vanilla bean speck
+vanilla frosted
+pear vanilla
+vanilla mint
+vanilla latte donut
+vanilla filled donut
+tahitian vanilla glazed donut
+tahitian vanilla frosted donut
+tahitian vanilla filled donut
+tahitian vanilla cake donut
+tahitian vanilla sprinkle donut
+vanilla doughnut
+pepsi vanilla
+vanilla cola
+vanilla slice australian
+coca cola orange vanilla
+french vanilla cappuccino iced
+iced vanilla latte
+vanilla icing
+vanilla paste
+vanilla chai latte
+vanilla syrup shot

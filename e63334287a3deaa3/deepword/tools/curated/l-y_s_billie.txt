@@ -3,32 +3,51 @@ list: y_s_billie
 
 [said]
 Bad Guy
+Espresso
 Birds of a Feather
-Drivers License
 --- 3
+Drivers License
 Good 4 U
-Lovely
+Please Please Please
 Vampire
+Lovely
 Ocean Eyes
-Everything I Wanted
-Happier Than Ever
-What Was I Made For?
+Taste
 --- 10
+What Was I Made For?
+Happier Than Ever
+Everything I Wanted
+Manchild
 Deja Vu
 Traitor
+Drop Dead
+Feather
 Wildflower
 Bad Idea Right?
+Nonsense
 When the Party's Over
+Lunch
 Therefore I Am
 Brutal
 Get Him Back!
 Happier
-Your Power
+Tears
 Chihiro
+Your Power
+--- 30
 Favorite Crime
 Bellyache
 Idontwannabeyouanymore
 Obsessed
+Juno
+The Cure
+Bury a Friend
+Wish You Were Gay
+You Should See Me in a Crown
+House Tour
+Because I Liked a Boy
+Good Graces
+Lacy
 
 [gem]
 All I Want
@@ -40,8 +59,8 @@ Ballad of a Homeschooled Girl
 [add]
 Bury a Friend
 Wish You Were Gay
-All the Good Girls Go to Hell
-My Strange Addiction
+All the Good Girls Go to Hell|good girls go to hell
+My Strange Addiction|strange addiction
 Everybody Dies
 Fingers Crossed
 She's Broken|shes broken
@@ -63,3 +82,76 @@ Shadows
 Mirage
 Hands
 Don't Want It Back|dont want it back
+Lunch
+Oxytocin
+Juno
+My Way
+Purple
+Expectations
+Cigarette Smoke
+Never Do
+Serena Joy
+Miss This Christmas
+U + Me = <3|u plus me|u me
+The Book of Love
+I Think I Kinda, You Know|i think i kinda you know
+Start of Something New
+Breaking Free
+Bop to the Top
+What I've Been Looking For
+River
+You Never Know
+Even When
+Hotline Bling
+Such a Funny Way
+Couldn't Make It Any Harder
+15 Minutes|fifteen minutes
+Bad Reviews
+Needless to Say
+Don't Worry I'll Make You Worry
+When Did You Get Hot?|when did you get hot
+Bring Your Love
+In My Bed
+I Can't Stop Me
+Take You Back
+Best Thing I Got
+White Flag
+Seamless
+Space
+Right Now
+Too Young
+Two Young Hearts
+Your Love's Like
+Darling I'm a Mess
+Stand Out
+Smile
+Rescue Me
+Clouds
+Fix Me Up
+Blueberries
+First Love
+Tricky
+Lie for Love
+Perfect Song
+How to Go to Confession
+That's Not How This Works
+You're a Mean One, Mr. Grinch|youre a mean one mr grinch
+Drivers License|driving license|driver licence|driving licence
+Good 4 U|good for you|good for u
+Lovely|isnt it lovely
+Happier Than Ever|happy than ever
+Bad Idea Right?|bad idea
+When the Party's Over|the partys over|partys over
+Favorite Crime|my favorite crime
+Jealousy, Jealousy|jealousy
+Ballad of a Homeschooled Girl|homeschooled girl|home schooled girl
+Espresso|expresso|expreso
+Please Please Please|please please|please
+1 Step Forward, 3 Steps Back|one step forward three steps back
+Hope Ur OK|hope youre ok|hope your ok
+You Should See Me in a Crown|crown
+Guess|charli xcx guess|guess featuring billie eilish
+Deja Vu|deja vue
+
+[drop]
+even when the best part

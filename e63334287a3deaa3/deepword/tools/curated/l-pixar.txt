@@ -38,8 +38,6 @@ monsters university
 cars 3
 cars 2
 
-[lure]
-
 [gem]
 # The five that slip people's minds: the second film of all, the two quiet releases of 2015 and 2020, the Buzz
 # spin-off and the 2025 space film.
@@ -48,8 +46,6 @@ the good dinosaur
 onward
 lightyear
 elio
-
-[deep]
 
 [add]
 # ---- spellings only
@@ -84,7 +80,69 @@ lightyear|light year|buzz lightyear movie|lightyear 2022|buzz lightyear
 elemental|elemental 2023|elementals
 elio|elio 2025
 hoppers|hoppers 2026|hopper
-
-[drop]
-
-[show]
+Bao
+Piper
+Lava
+For the Birds
+Luxo Jr.|luxo|luxo junior
+Geri's Game
+Tin Toy
+La Luna
+Boundin'|bounding
+Presto
+Partly Cloudy
+Day & Night|day and night
+Knick Knack
+One Man Band
+Lifted
+Jack-Jack Attack|jack jack
+Mater and the Ghostlight|mater
+Your Friend the Rat
+The Blue Umbrella
+Sanjay's Super Team
+Lou
+Kitbull
+Float
+Purl
+Burrow
+Loop
+Out
+Wind
+Red's Dream
+The Adventures of André & Wally B.|andre and wally b|the adventures of andre and wally b
+Dug's Special Mission
+BURN-E
+Party Central
+Hawaiian Vacation
+Small Fry
+Partysaurus Rex
+George & A.J.|george and aj
+Riley's First Date?|rileys first date
+Auntie Edna
+Carl's Date
+Ciao Alberto
+22 vs. Earth
+Smash and Grab
+Nona
+Twenty Something
+Self
+Lamp Life
+Toy Story of Terror!|toy story of terror
+Toy Story That Time Forgot
+Gatto
+finding nemo|nimo|nemo movie
+inside out|inside and out
+the incredibles|the incredibles movie
+incredibles 2|incredible 2
+monsters inc|monsters|monsters inc the movie
+ratatouille|ratatui|ratatoui|rattatoui|ratatooee
+wall-e|wall e movie|walle movie
+elemental|elements
+turning red|the red panda movie
+a bugs life|bugs|bugs movie|a bugs world
+the good dinosaur|good dinosour
+onward|onwords
+lightyear|buzz
+elio|ellio|eleo|elyo
+luca|lucka
+cars|cars pixar

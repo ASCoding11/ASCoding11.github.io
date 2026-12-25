@@ -33,6 +33,20 @@ Rapidash
 Scorbunny
 Typhlosion
 Fuecoco
+Dragonair
+--- 30
+Salamence
+Dialga
+Palkia
+Latios
+Latias
+Giratina
+Zekrom
+Cinderace
+Incineroar
+Houndoom
+Flygon
+Dragapult
 
 [gem]
 Torkoal
@@ -43,7 +57,7 @@ Druddigon
 Goomy
 
 [add]
-Mega Charizard X
+Mega Charizard X|mega charizard
 Mega Charizard Y
 Mega Blaziken
 Mega Houndoom
@@ -80,3 +94,55 @@ Black Kyurem
 White Kyurem
 Castform Sunny Form|Sunny Castform
 Oricorio Baile Style|Baile Oricorio
+Pombon
+Mega Delphox
+Mega Pyroar
+Mega Heatran
+Mega Scovillain
+Mega Feraligatr
+Mega Drampa
+Mega Zygarde
+Mega Baxcalibur
+Mega Tatsugiri
+Mega Garchomp Z
+Gigantamax Charizard|g max charizard
+Gigantamax Cinderace
+Gigantamax Coalossal
+Gigantamax Centiskorch
+Gigantamax Flapple
+Gigantamax Appletun
+Gigantamax Duraludon
+Dragonair|dragonaire|dragon air
+Dragonite|dragonight|dragon night
+Cyndaquil|sindaquil|cyndaquill
+Gible|gibble
+Entei|ente|entay
+Rayquaza|requaza|raquayza
+Combusken|combuskin
+Blaziken|blazekin
+Ho-Oh|ho ho|hoho
+Incineroar|incineraor|incinaroar
+Braixen|braxien|braxen
+Skeledirge|skeletirge
+Houndoom|hound doom|houndom
+Salamence|salamance
+Flygon|flygone
+Latios|latius
+Latias|lattias
+Dialga|dialgia
+Giratina|gratina|girantina
+Zekrom|zekram
+Kyurem|kurem
+Hydreigon|hidreigon|hydragon|hydrogon
+Deino|dino
+Chandelure|chandelier|chandalure
+Victini|victiny
+Goomy|gooey
+Goodra|gudra
+Zygarde|zigarde
+Kommo-o|komo o|komoo
+Dragapult|dragopult|dragapolt
+Eternatus|eternitus
+Volcanion|volcanian
+Pignite|pig nite
+Torkoal|torcoal|torkol

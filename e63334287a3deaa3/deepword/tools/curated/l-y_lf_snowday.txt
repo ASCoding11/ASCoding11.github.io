@@ -35,6 +35,65 @@ Take pictures
 Cuddle
 Play hockey
 --- 30
+Stay in bed
+Do nothing
+Go for a walk
+Drink tea
+Drink coffee
+Wear pajamas all day
+Build a fort
+Make s'mores
+Invite friends over
+Play cards
+Cook
+Color
+Draw
+Do a puzzle
+Do homework
+Clean your room
+Listen to music
+Play on your phone
+Watch YouTube
+Watch Netflix
+Knit
+Do crafts
+Play with toys
+Play with Legos
+Exercise
+Ice fish
+Cross-country ski
+Make pancakes
+Make chili
+Light the fireplace
+Work from home
+Do online school
+Go on a winter hike
+Do laundry
+Do chores
+Watch the snow fall
+Look out the window
+Use a snow blower
+Plow the driveway
+Salt the sidewalk
+Cancel school
+Make a snow sculpture
+Take a bath
+Order pizza
+Watch Christmas movies
+Slide on the ice
+Slip on ice
+Walk the dog
+Wrap presents
+Dance
+Family time
+Drift the car
+Put on gloves
+Make a snow tunnel
+Help a neighbor shovel
+Play hide and seek
+Paint
+Write
+Have a sleepover
 
 [lure]
 Make soup
@@ -59,7 +118,7 @@ Paint the snow
 [add]
 Make a snow dog
 Make a snow dragon
-Make a snow sculpture
+Make a snow sculpture|snow sculpture|snow sculptures|make snow sculptures|build a snow sculpture|sculpt snow
 Build a snow wall
 Build a snow ramp
 Build a sled jump
@@ -67,17 +126,13 @@ Make a sled run
 Make snow bricks
 Make a snowman army
 Dress up the snowman
-Sled down a hill
 Sled at night
-Go to a ski resort
-Go snowtubing
-Go snowmobiling
+Go to a ski resort|ski resort
 Skate on a frozen pond
-Play pond hockey
 Play broomball
 Make a backyard ice rink
 Go fat biking
-Go on a winter hike
+Go on a winter hike|hike|hiking|winter hike|go hiking|go on a hike|go for a hike|hike in the snow
 Photograph snowflakes
 Make a snow globe
 Look for deer
@@ -92,7 +147,6 @@ Make cupcakes
 Decorate cookies
 Make fudge
 Make caramel corn
-Build a pillow fort
 Build with blocks
 Play with dolls
 Play with action figures
@@ -117,12 +171,10 @@ Play Roblox
 Play Just Dance
 Play Wii Sports
 Play Pokemon
-Have a dance party
-Have a karaoke party
-Have a sleepover
+Have a sleepover|sleepover|slumber party
 Have a pajama party
-Invite friends over
-Go to a friend's house|go to a friends house
+Invite friends over|have friends over|hang out with friends|see friends|play with friends|be with friends|friends|hang with friends
+Go to a friend's house|go to a friends house|go to a friends
 Wait for the school closing announcement
 Watch the school closings on TV
 Refresh the school website
@@ -131,9 +183,9 @@ Sleep in
 Take a nap
 Stay in bed
 Have breakfast in bed
-Eat cereal
+Eat cereal|cereal
 Eat leftovers
-Order pizza
+Order pizza|pizza|eat pizza|make pizza
 Order takeout
 Eat ramen
 Make mac and cheese
@@ -148,11 +200,11 @@ Declutter
 Sort old photos
 Go through old toys
 Donate clothes
-Do chores
+Do chores|chores|housework|house work|clean up
 Fold laundry
-Work from home
+Work from home|wfh|work|do work
 Answer emails
-Join a Zoom meeting
+Join a Zoom meeting|zoom|zoom call
 Study for a test
 Finish a project
 Read a chapter book
@@ -173,7 +225,7 @@ Watch a documentary
 Watch sports
 Watch the Olympics
 Watch old home videos
-Watch Christmas movies
+Watch Christmas movies|christmas movie|christmas movies|watch a christmas movie|holiday movies
 Watch Disney movies
 Watch Harry Potter
 Watch Home Alone
@@ -193,15 +245,14 @@ Rake snow off the roof
 Scrape the windshield
 Warm up the car
 Put on snow tires
-Stock up on groceries
-Lose power
+Stock up on groceries|get groceries|buy groceries|buy food|grocery shopping|get food
+Lose power|power outage
 Use flashlights
 Light a lantern
 Tell ghost stories
 Roast marshmallows in the fireplace
-Build a fire
 Chop firewood
-Bring in firewood
+Bring in firewood|get firewood|get wood
 Stack wood
 Wear a sweater
 Wear a hoodie
@@ -226,7 +277,6 @@ Brush the dog
 Let the dog play in the snow
 Put a sweater on the dog
 Put booties on the dog
-Make footprints in the snow
 Walk in deep snow
 Jump in a pile of snow
 Bury your friend in snow
@@ -249,9 +299,9 @@ Make ice lanterns
 Spray colored water on the snow
 Write a message in the snow
 Hang Christmas lights
-Decorate the tree
+Decorate the tree|decorate the christmas tree
 Make a gingerbread house
-Bake Christmas cookies
+Bake Christmas cookies|christmas cookies
 Write thank-you notes|write thank you notes
 Plan a party
 Video call friends
@@ -272,16 +322,10 @@ Nap with the cat
 Make a snow lantern
 Make a quinzhee|build a quinzhee
 Make a snow bench
-Have a snowball throwing contest
 Build a snow obstacle course
 Have a sled race
 Pull your little brother on a sled
-Go cross-country skiing
-Make snow footprints in a pattern
 Play fox and geese
-Make snow forts with friends
-Visit a sledding hill
-Snowshoe in the woods
 Watch the plows go by
 Shovel a path for the dog
 Fill a bucket with snow
@@ -303,13 +347,12 @@ Make a fruit smoothie
 Make jello
 Make popsicles from snow
 Learn to play chess
-Do a jigsaw puzzle
 Make a comic book
 Make a stop motion movie
 Build a marble run
 Build a domino run
 Play with a train set
-Play with Hot Wheels
+Play with Hot Wheels|play with cars
 Play with Magna-Tiles
 Paint rocks
 Make a terrarium
@@ -322,3 +365,128 @@ Clean out the fridge
 Bake for the neighbors
 Check on elderly neighbors
 Bring hot chocolate to the snowplow driver
+Drift the car|drifting|donuts in the car|do donuts|doughnuts in the parking lot|do donuts in the car|do donuts in the parking lot|drift
+Celebrate|cheer|jump for joy|be happy
+Pray for more snow|do a snow dance|snow dance
+Party|have a party
+Family time|spend time with family|be with family|talk to family|family|hang out with family|play with family|play with siblings
+Go to the park|park
+Eat ice cream|ice cream
+Eat cookies|cookies
+Get sick|catch a cold|get a cold
+Freeze|get cold|be cold|shiver
+Complain|complain about the cold
+Turn up the heat|turn on the heater|turn on the heat|turn up the heating
+Go to work|work outside|drive to work
+Play soccer in the snow|play soccer|play football|play sports|football in the snow
+Sauna|go in the sauna
+Check the weather|weather
+Have fun|have a good time
+Make snow footprints|make footprints|footprints|walk in fresh snow|step in the snow|leave footprints|make footprints in the snow|footprints in the snow
+Skijoring
+Snowkiting
+Drink|drink something warm|have a warm drink|drink hot drinks
+Make breakfast|eat breakfast|have breakfast|make a hot breakfast
+Bobsled|bobsledding|luge
+Build a snowman|snowman|building snowmen|build snowmen|make snowmen|snowmen|do a snowman|snow man|build a snow man
+Snowball fight|snowballs fight|snowball fights|throwing snowballs at people|snow fight|snow ball fight|snowball war|have snowball fights
+Sled|tobogganing|sledging|go sledging|sledge|go sled riding|sled riding|sleigh ride|toboggan|sled down a hill|go tobogganing
+Play in the snow|play|go play in the snow|go out in the snow|play with snow|have fun in the snow|playing
+Drink hot chocolate|hot cocoa|drink cocoa|drink hot cocoa|make hot chocolate|cocoa|have hot chocolate|make hot cocoa|making hot chocolate|have hot cocoa|hot choclate
+Sleep|stay in bed all day|sleep all day|sleep late|snooze|lie in|have a lie in|nap time
+Ski|ski down a hill|snow skiing
+Make snow angels|make a snow angel|do snow angels
+Watch movies|movie marathon|watch films|watch a film|movie day|movie night
+Stay home|stay in|stay indoors|stay at home|stay in the house|stay warm|keep warm|stay warm inside|staying warm
+Snowboard|snowboarding|go snowboarding|snow boarding|snow board
+Shovel|shovel the sidewalk|clear the driveway|shoveling the sidewalk|shovel the snow|clear snow|shovelling|clean the driveway|shovel the walk|shovel sidewalk|clear the snow|shovel the walkway|clean off the driveway
+Read|read books
+Play video games|play games|games|play xbox|play playstation|game|play on the xbox|video game
+Watch TV|watch shows|watch a show|watch television shows|tv shows
+Build an igloo|igloo|igloo building|build a igloo
+Ice skate|ice skating|go ice skating|skating|skate|iceskating|ice skateing
+Eat snow|eat the snow|eat yellow snow
+Bake|bake a cake|bake cake|baking a cake|make brownies
+Play board games|play a board game|family game night|game night
+Sit by the fire|fire|fireplace|sit by the fireplace|campfire|sit in front of the fire
+Build a snow fort|snow fort|snow forts|build forts in the snow|build snow forts|make snow forts
+Wear a coat|put on a coat|put on warm clothes|wear warm clothes|dress warm|put on a jacket|wear a jacket|bundle up warm|put on snow clothes|wear winter clothes|dress warmly
+Eat|eat food|snacks|eat junk food|food
+Throw snowballs|snowballs|make snowballs|snowball|making snowballs|throw snow|throw a snowball
+Tubing|go tubing|snow tube|go snow tubing|snowtubing|go snowtubing|tube
+Play outside|go outside|go out|be outside|go outdoors
+Take pictures|take photos|photography|photos|take photographs|pictures
+Cuddle|get cozy|snuggle up|cuddles|cosy up|cozy up|get cosy|blankets|blanket|curl up|curl up with a blanket
+Play hockey|hockey|ice hockey|pond hockey|play ice hockey|play pond hockey|play street hockey|street hockey
+Make snow cream|snow cream|make snow ice cream|make snow cones|snow cones|snowcones|make a snow cone|snow cone|make ice cream
+Dig out the car|scrape ice off the car|clean off the car|clean the car|scrape ice|scrape the ice off the car|clear off the car|defrost the car|clean off your car|scrape the windows
+Ride a snowmobile|snowmobiling|go snowmobiling|snow mobile|skidoo|ski doo|snow mobiling
+Catch snowflakes on your tongue|catch snowflakes|catch snow on your tongue|catching snowflakes|snowflakes|eat snowflakes|catch snow
+Paint the snow|snow painting
+Make soup|soup|eat soup|have soup
+Cook|cook food|cook dinner|make food|make lunch
+Play with toys|play with barbies|barbies|dolls
+Play with the dog|play with dogs|play with my dog|play with your dog
+Play cards|play card games|play a card game
+Do nothing|nothing|chill|chill out|lounge|lounge around|laze around|lazy day|rest|hang out|lay around|veg out|sit around|relaxing at home|sit on the couch|lay on the couch|laze
+Build a fort|forts|make a fort|make a pillow fort|build a pillow fort|build forts|make a blanket fort
+Snowshoe|snowshoeing|go snowshoeing|snow shoeing|snow shoe|snowshoe in the woods
+Go for a walk|walk|walk in the snow|walk around|take a walk|go on a walk|walking|go walking|walk outside|walking in the snow|take a walk in the snow
+Follow animal tracks|animal tracks
+Make s'mores|smores|roast marshmallows|roasting marshmallows|toast marshmallows
+Light the fireplace|light a fire|make a fire|build a fire|start a fire|have a fire
+Wear pajamas all day|wear pajamas|pajama day|stay in pajamas|stay in your pajamas|pajamas|wear pyjamas|stay in pyjamas|pjs|wear pjs|stay in pjs|pyjamas|pyjama day
+Make pancakes|pancakes|eat pancakes
+Make chili|chili|eat chili
+Do online school|online school|online learning|virtual school|zoom school|online classes|virtual learning|do online classes
+Drink tea|tea|make tea|hot tea|have tea|make a cup of tea
+Drink coffee|coffee|make coffee|hot coffee|drink hot coffee
+Drink apple cider|apple cider|hot apple cider|drink hot cider|cider
+Have a hot tub in the snow|hot tub|go in the hot tub|sit in the hot tub|jacuzzi|get in the hot tub
+Plow the driveway|plow|plow snow|plow the snow|snow plow|snow plowing|plowing
+Use a snow blower|snowblow|snow blowing|snowblowing|snow blow|snow blower|snowblower
+Ice fish|ice fishing|go ice fishing
+Cross-country ski|cross country skiing|go cross country skiing|nordic skiing
+Help a neighbor shovel|help neighbors|help the neighbours|help your neighbors|help neighbor|help others|help people|shovel the neighbors driveway|help the neighbors
+Make a snow maze|snow maze
+Make a snow tunnel|dig a tunnel|tunnel|snow tunnel|dig tunnels|make tunnels|build a tunnel|tunnels
+Make a snow castle|snow castle|build a snow castle|build a sandcastle
+Make a snow family|snow family|build a snow family
+Make a snow cave|snow cave|build a snow cave
+Watch the snow fall|watch the snow|watch it snow|watching the snow|watch the snow outside|look at the snow|look at snow|admire the snow
+Look out the window|stare out the window
+Salt the sidewalk|salt the driveway|put salt on the driveway|put down salt|throw salt|salt|spread salt
+Slip on ice|slip|fall|slip and fall|fall down|fall on the ice|fall over|slip on the ice
+Slide on the ice|slide|sliding|slide down a hill|slide around|slide down hills
+Play king of the hill|king of the hill
+Wrap presents|wrap gifts
+Decorate the house|decorate|decorate for christmas
+Buy bread and milk|buy milk|get bread and milk|go to the store|go to the grocery store|go shopping|shopping|get milk
+Cancel school|no school|skip school|school|miss school|dont go to school|get off school|not go to school|skip class|day off school|not going to school
+Check if school is canceled|check if school is closed|check the news for school closings|see if school is cancelled|check for school closings|check school closings
+Do homework|catch up on homework|school work|schoolwork|catch up on work
+Lick an icicle|icicles|icicle|eat an icicle|eat ice|lick icicles
+Dance|have a dance party
+Sing|karaoke party|have karaoke|have a karaoke party
+Do a puzzle|do puzzles|do a jigsaw|jigsaws|build a puzzle|jigsaw puzzles|do a jigsaw puzzle
+Drive slowly|drive|drive in the snow|go for a drive|drive carefully
+Play with Legos|play legos|play lego|lego building
+Feed the birds|bird feeding
+Watch Netflix|binge netflix|netflix and chill|watch hulu|watch disney plus
+Binge a show|binge watch|binge watch tv|binge watch shows|binge watching|watch series
+Wear snow pants|put on snow pants
+Put on boots|wear boots|wear snow boots|put on snow boots
+Put on gloves|wear gloves
+Wear a scarf|put on a scarf
+Wear a beanie|wear a hat|put on a hat
+Play on your phone|text on your phone|be on my phone|play on my phone|go on my phone|social media|doom scroll|doomscroll|scroll tiktok|be on the phone|instagram
+Color|colour|colouring|coloring books
+Do crafts|make crafts|crafting|art|do art|craft
+Walk the dog|take the dog out|walk my dog
+Earn money shoveling|make money|make money shoveling
+Play outside|play in the backyard
+Snowball fight|snowball throwing contest
+Make popcorn|eat popcorn
+
+[drop]
+play legos

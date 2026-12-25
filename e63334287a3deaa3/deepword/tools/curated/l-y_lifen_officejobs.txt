@@ -35,6 +35,64 @@ Graphic designer
 Financial advisor
 Real estate agent
 --- 30
+Office worker
+Businessman
+Writer
+Sales representative
+Doctor
+Therapist
+Administrative assistant
+Personal assistant
+Consultant
+Recruiter
+Analyst
+Software developer
+Web designer
+Custodian
+Director
+COO
+Business owner
+Call center worker
+Stockbroker
+Trader
+Phone operator
+File clerk
+Data entry clerk
+Bank teller
+Project manager
+Finance
+Making copies
+Coffee runner
+Social worker
+Psychologist
+Principal
+Investor
+Computers
+Game designer
+Dentist
+Detective
+Travel agent
+Event planner
+Attorney
+Entrepreneur
+Assistant manager
+Team leader
+Translator
+Researcher
+Social media manager
+Mail carrier
+Maintenance worker
+Public relations manager
+Advertiser
+Civil servant
+Politician
+Mayor
+Guidance counselor
+Paperwork
+Emails
+Temp
+Trainer
+Financial analyst
 
 [lure]
 Architect
@@ -54,8 +112,8 @@ Paralegal
 
 [add]
 Actuarial analyst
-Accounts payable clerk
-Accounts receivable clerk
+Accounts payable clerk|accounts payable
+Accounts receivable clerk|accounts receivable
 Billing specialist
 Collections agent
 Debt collector
@@ -83,7 +141,6 @@ Claims processor
 Claims examiner
 Claims analyst
 Insurance clerk
-Loss adjuster
 Credit manager
 Cost estimator
 Quantity surveyor
@@ -95,7 +152,7 @@ Procurement specialist
 Supply chain analyst
 Inventory analyst
 Logistics coordinator
-Dispatcher
+Dispatcher|911 dispatcher|911 operator|police dispatcher
 Freight broker
 Customs broker
 Shipping clerk
@@ -112,7 +169,7 @@ Customer success manager
 Account coordinator
 Client services manager
 Customer service manager
-Help desk technician
+Help desk technician|help desk
 IT support specialist
 Tech support|technical support
 Desktop support technician
@@ -124,7 +181,7 @@ Software architect
 Solutions architect
 Cloud engineer
 DevOps engineer
-QA tester|quality assurance tester
+QA tester|quality assurance tester|tester|game tester|qa
 Quality assurance analyst
 Software tester
 Front end developer
@@ -173,7 +230,7 @@ Document controller
 Data entry operator
 Transcriptionist
 Medical transcriptionist
-Medical coder
+Medical coder|medical coding
 Medical billing specialist
 Medical secretary
 Health information technician
@@ -253,7 +310,7 @@ Mechanical engineer
 Electrical engineer
 CAD technician
 Estimator
-Civil servant
+Civil servant|government worker|government employee|government official
 Bureaucrat
 Government clerk
 County clerk
@@ -272,10 +329,10 @@ Diplomat
 School secretary
 Registrar
 Admissions officer
-Guidance counselor
+Guidance counselor|counselor|counsellor|school counselor
 Financial aid officer
 Academic advisor
-Principal
+Principal|school principal
 Dean
 Medical receptionist
 Medical office assistant
@@ -315,10 +372,7 @@ Sports agent
 Booking agent
 Event coordinator
 Wedding planner
-Investment advisor
 Benefits specialist
-Office secretary
-Clerk typist
 Junior analyst
 Associate
 Senior associate
@@ -365,3 +419,131 @@ Fact checker
 Research assistant
 Archive assistant
 Records officer
+Bank teller|teller
+Doctor
+Dentist
+Nurse
+Businessman|businesswoman|business man|business woman|business person|business
+Game designer|video game designer|game developer|video game developer|game programmer
+Animator
+Content creator|influencer|youtuber
+Finance|finances|finance guy
+Making copies|photocopying|copying|copy boy|copier|photocopier|make copies|copy person|printing
+Shredding|shredder|paper shredder|shred paper
+Tea lady|tea boy
+Coffee runner|coffee|getting coffee|coffee maker|coffee boy|coffee girl|make coffee|barista
+Detective
+FBI agent|cia agent|cia|fbi
+Land surveyor|surveyor
+Fashion designer|fashion
+Computer engineer|computer scientist|computer science
+Computers|computer|working on a computer|computer job|computer work
+Venture capitalist
+Producer|casting director|film producer|music producer
+Private investigator|private detective|private eye
+Strategist
+Professor
+Psychiatrist
+Emails|sending emails|answering emails|email|answer emails
+Meetings|having meetings|going to meetings
+Scheduling|making schedules|scheduling meetings
+Paperwork|doing paperwork|signing papers|sign papers
+Sorting mail|sort mail
+Scientist
+Electrician
+Window washer
+Delivery person|delivery guy
+Police officer|police
+Radio host|podcaster
+Cartoonist
+Stapling|stapling papers|stapler
+Planning|plan
+Governor
+Chef|cook|cafeteria worker
+Boss|bosses|the big boss
+Accountant|company accountant|corporate accountant|accounting|accounts|acountant|accountent
+Secretary|secratary|office secretary|personal secretary|secetary
+Manager|managers|management
+CEO|head of the company|chief
+Receptionist|front desk|front desk clerk|front desk worker|dental receptionist|answering phones|answer phones|desk receptionist|front desk receptionist
+Janitor|cleaning lady|office cleaner|cleaners
+HR|human resource|hr director|human resources director|human resources manager|hr rep|hr person|hr representative
+Clerk|paper pusher|pencil pusher
+Salesman|sales|sales person|salespeople|selling
+Programmer|computer guy|coding|computer programming|programming
+IT|tech guy|tech|it person|it worker|computer support|computer repair|it department|it technician guy
+Telemarketer|telemarketing|telemarketor
+Security guard|security
+Typist|copy typist|typing|typer
+Customer service representative|customer service rep|customer support|customer service agent
+Graphic designer|designer|graphic design|graphics designer
+Real estate agent|realtor|estate agent|real estate
+Vice president|vice pres
+President|presidents
+Mail room clerk|mail room|mail clerk|mailroom|mail person|mail sorter|mail man
+Payroll clerk|payroll
+Journalist|reporter|news reporter|newspaper reporter
+File clerk|filing|filing papers|file papers
+Insurance agent|insurance|insurance salesman|insurance broker agent
+Claims adjuster|insurance adjuster|loss adjuster|insurance assessor
+Personal assistant|pa
+Administrative assistant|admin|admin assistant|administration|office admin
+Team leader|team lead
+Call center worker|call center|call centre|call centre worker|call center operator
+Phone operator|operator|telephone operator
+Purchasing agent|purchasing|purchaser
+Event planner|planner|party planner|party planning
+Cybersecurity analyst|cyber security|cybersecurity|cyber security analyst
+Public relations manager|pr|public relations|pr person|pr rep
+Writer|author|book writer
+Logistics manager|logistics|supply chain manager
+Project manager|coordinator|project management
+Billing clerk|billing|medical billing|biller
+Business owner|owner|company owner|small business owner
+Copy machine repairman|photocopier repairman|printer repairman|copier repair
+City planner|town planner|urban planner
+Drafter|draftsman|drafting
+HR manager|personnel manager
+Maintenance worker|maintenance|maintenance man
+Office worker|desk job|desk worker|employee|worker|office employee|staff|co worker|colleague
+Trader|crypto trader|day trader|stock trader|wall street trader
+Trainer|training manager
+Benefits manager|benefits coordinator
+Analyst|analytics
+Software developer|software designer|software programmer|software
+CIO|chief information officer
+Financial advisor|personal financial advisor|investment advisor|finance advisor|financial adviser
+Researcher|research
+Advertiser|advertising|ads|advertisement
+Translator|translators
+Bookkeeper|book keeper|bookkeeping
+Financial analyst|finance analyst
+Data entry clerk|data entry clerk typist|data
+Intern|interns|internship
+Office clerk|clerk typist
+mortgage broker|mortgage lender|mortgage
+Investor|investing
+Social worker|social work
+Therapist|therapy|counselling
+Lawyer|law|lawyers
+Engineer|engineering
+Architect|architecture
+Banker|banking
+Broker|brokers
+Tax preparer|tax man|tax person|taxes
+Office manager|office management
+Courier|office delivery person
+Spokesperson|spokesman
+
+[drop]
+human resources director
+human resources manager
+personnel manager
+chief information officer
+personal financial advisor
+office cleaner
+personal secretary
+corporate accountant
+company accountant
+insurance assessor
+copy typist

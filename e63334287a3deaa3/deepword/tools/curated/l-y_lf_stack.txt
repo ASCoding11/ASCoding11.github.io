@@ -35,6 +35,63 @@ Cans
 Hats
 Pillows
 --- 30
+Washer and dryer
+Bags
+Food
+Pizza
+Bread
+Sandwiches
+Folders
+Files
+DVDs
+Tables
+Waffles
+Mail
+Blankets
+Shirts
+Shoes
+Trash can
+Suitcase
+Wooden blocks
+Records
+Tupperware
+Mugs
+Glasses
+Pots
+Shoebox
+Notebooks
+Homework
+Toilet paper
+Bunk beds
+Laundry
+Jeans
+People
+Cars
+Buckets
+Pallets
+Cardboard boxes
+Lumber
+Eggs
+Basket
+Cheese slices
+Hamburger patties
+Snow blocks
+Furniture
+Board games
+Video games
+Cupcakes
+Marshmallows
+Stools
+Bottles
+Traffic cones
+Chocolate bars
+Textbooks
+Envelopes
+Gift box
+Weight plates
+Trading cards
+Folding chairs
+Cds
 
 [lure]
 Donuts
@@ -61,7 +118,6 @@ Straw bales
 Burgers
 Sliders
 Lasagna
-Hotcakes|flapjacks
 Cookies
 Rice cakes
 Dollar bills
@@ -72,9 +128,9 @@ Reports
 Essays
 Receipts
 Newspapers
-Comic books
+Comic books|comics|comic
 Manga
-Cassette tapes
+Cassette tapes|cassettes|tapes
 VHS tapes
 Blu-rays
 Floppy disks
@@ -94,10 +150,9 @@ Coffee cups
 Pint glasses
 Ramekins
 Milk crates
-Beer crates
+Beer crates|cases of beer|beer|beer cases
 Beer cans
 Soup cans
-Canned food
 Bottles
 Pebbles
 Planks
@@ -106,12 +161,11 @@ Drywall|sheetrock
 Pavers
 Roof tiles
 Floor tiles
-Rugs
+Rugs|carpets|carpet
 Yoga mats
 Gym mats
 Cushions
 Couch cushions
-Stacking chairs
 Bar stools
 Patio chairs
 Shoe boxes
@@ -120,34 +174,32 @@ Wheels
 Kayaks
 Paddle boards
 Oil drums
-Plant pots
+Plant pots|terracotta pots
 Seed trays
 Crab pots
 Ice cubes
-Snow blocks
+Snow blocks|snow
 Cheese wheels
 Toast
 Cream puffs
-Croquembouche
+Croquembouche|profiteroles
 Donut tower
 Cupcake tower
 Duplo
 Mega Bloks
-Stacking cups|nesting cups
 Tower of Hanoi
 Frisbees
 Helmets
-Hard hats
+Hard hats|hardhats
 T-shirts
-Diapers
+Diapers|nappies
 Paperbacks
 Encyclopedias
 Dictionaries
 Phone books
 Catalogs
 Packages|parcels
-Cardboard boxes
-Birthday presents
+Cardboard boxes|cardboard
 Pokemon cards
 Baseball cards
 Business cards
@@ -159,7 +211,7 @@ Oranges
 Watermelons
 Pumpkins
 Apples
-Silver bars
+Silver bars|silver|silver coins
 Minecraft blocks
 Mahjong tiles
 Storage cubes
@@ -170,8 +222,6 @@ Hamburger buns
 Tortilla chips
 Dumpling steamers|bamboo steamers
 Dim sum baskets
-Wooden pallets
-Sandwich bread
 Pita bread
 Arepas
 Pupusas
@@ -217,4 +267,139 @@ Biscuits
 Pies
 Trophies
 Plaques
-Speed stacks
+Washer and dryer|washer dryer|washing machines|dryer|washer|washing machine
+Bags
+Food
+Chocolate bars|chocolate
+Cheerios|cereal
+Furniture
+Ladders
+Servers|computer servers
+Dumbbells
+Spice jars|spices
+Coats|jackets|jacket|coat
+Pants|trousers
+Socks|sock
+Underwear
+Quesadillas
+Popsicle sticks|lollipop sticks
+Cannonballs|balls
+Comforters|duvets
+Wine bottles|bottles of wine|wine
+Wine racks|wine rack
+Bags of flour|flour bags|flour|bags of rice
+Resumes|applications
+Bills to pay|unpaid bills
+Pencils|crayons
+Erasers|rubbers
+Tacos
+Microwave meals|frozen meals|frozen dinners|tv dinners
+Ramen noodles|instant noodles|cup noodles|ramen
+Hot dog buns|buns
+Bowling pins
+Soccer cones|sports cones
+Babies' toys|baby toys
+Blocks|building blocks|toy blocks|cubes|kids blocks|baby blocks|stacking blocks|cube
+Boxes|big boxes|stack of boxes
+Cups|red cups|stacking cups|nesting cups|cup stacking|speed stacks|cups for cup stacking|sport stacking cups|styrofoam cups
+Plates|dinner plates
+Chairs|stackable chairs|stacking chairs|school chairs
+Paper|sheets of paper|paper sheets|stack of papers|stacks of paper
+Legos|lego bricks|lego blocks
+Pancakes|hotcakes|flapjacks|hotcake|stack of pancakes
+Cards|stack of cards|house of cards|card tower|tarot cards|deck of cards|a deck of cards
+Money|bills|stacks of cash|cash money|stack of money|paper money|hundred dollar bills|bands|racks|notes
+Dishes|dirty dishes
+Wood|log|wood logs|chopped wood|sticks
+Coins|coin|change|loonies
+Jenga blocks|genga|genga blocks|jenga tower|jenga pieces|janga
+Rocks|stone|rock stacking
+Clothes|clothing|folded clothes
+Hay|haystack|bale of hay|hay stack|straw|hay stacks
+Chips|potato chips|crisps
+Oreos|cookie|biscuit tower|chocolate chip cookies
+Cans|tuna cans|cans of soup|canned food|canned goods|cans of food|tins of food|tin cans|cans of beans
+Hats|hat
+Dominoes|domino
+Tires|wheels tires|tyre
+Tetris blocks|tetris
+Shipping containers|containers|shipping crates|freight containers
+Records|vinyl|vinyls|vinyl records
+Board games|games
+Shopping carts|trolleys|shopping trolley|grocery carts
+Glasses|wine glasses|glass|champagne glasses|champagne tower
+People|bodies|kids|humans|children
+Bunk beds|beds|bed
+Bread|sliced bread|bread slices|slices of bread|loaves of bread
+Gold bars|gold|gold bricks|gold bullion
+Ham slices|ham
+Toilet paper|toilet rolls|toilet roll|toilet paper rolls|loo roll|bog roll
+Ice blocks|ice
+Silverware|cutlery|forks|knives
+Post-it notes|post its|post it
+Tests|exams|exam papers
+Garbage bag|trash|garbage|rubbish|garbage bags|bin bags|trash bags
+Russian dolls|nesting dolls|matryoshka|stacking dolls|matryoshka dolls
+Pallets|wooden pallets|wood pallets|pallet
+Gift box|christmas presents|birthday presents|gift|present
+Baking sheets|baking trays|cookie sheets|baking tray
+Sheets|linens|bed sheets|linen
+Sweaters|hoodies|jumpers|sweatshirts|sweater|jumper|hoodie
+Notebooks|notepads|notepad
+Cake layers|cake tiers|layer cake|cake tiers
+Hamburger patties|burger patties|hamburgers|hamburger|burger
+Bricks|bricks and mortar
+Sandwiches|sandwich
+Ice cream scoops|ice cream|scoops of ice cream
+Weight plates|gym weights|weight
+Suitcase|bags of luggage
+Lumber|timber|wood planks
+Mats|yoga mat
+Marshmallows|mallows
+Fruit|fruits
+Stacking rings|baby rings|ring stacker
+Homework|school work|schoolwork
+Files|file|paper files
+Shirts|tee shirts|tshirts|shirt
+Jeans|denim
+Shoebox|boxes of shoes
+Trash can|bins|dustbins
+Cheese slices|cheeses
+Acrobats|circus people
+
+[drop]
+mailbox
+vault
+piggy bank
+coin purse
+contact lens case
+compact
+music box
+trinket box
+teapot
+pitcher
+canteen
+urn
+terrarium
+diaper bag
+makeup bag
+watering can
+test tube
+vial
+cup with a lid
+time capsule
+safe
+wallet
+thermos
+sugar bowl
+stones on a beach
+chips at poker
+rings on fingers
+coupons at checkout
+cake tiers
+bread slices
+toilet paper rolls
+christmas presents
+pop top can
+staples
+cotton balls

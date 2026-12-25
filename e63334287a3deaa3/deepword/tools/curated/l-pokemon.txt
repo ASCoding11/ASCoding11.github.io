@@ -478,8 +478,6 @@ kecleon
 dhelmise
 sigilyph
 
-[deep]
-
 [add]
 # ---- the one species the data only had as its four colour forms
 Squawkabilly|squakabilly
@@ -646,6 +644,20 @@ jolteon|thunders
 cleffa|pii
 heracross|heracros
 magmortar|booburn
+suicune|suicoon|sweecoon
+seel|seal
+shinx|shinks
+shaymin|shaman|shamin
+snom|snome
+Sneasel|sneezel
+spearow|sparrow
+Spiritomb|spirit tomb
+meowth|meow
+mimikyu|mimic you|mimikue
+muk|muck
+meowscarada|miaoscarada|masquerade
+milotic|meloticc
+Mamoswine|mammoth swine
 
 [drop]
 # A glitch placeholder, not a Pokemon.
@@ -855,5 +867,3 @@ Lycanroc Midnight Form
 Lycanroc Dusk Form
 Toxtricity Low Key Form
 Toxtricity Amped Form
-
-[show]

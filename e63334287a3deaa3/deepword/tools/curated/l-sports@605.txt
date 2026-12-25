@@ -37,13 +37,18 @@ tackle football
 --- 30
 team handball
 tough mudder
+tossing the caber
+Tree climbing
+Tightrope walking
+Tap dancing
+target shooting
+Table Hockey
+trotting
 
 [lure]
 teqball
 tiddlywinks
 toe wrestling
-
-[deep]
 
 [gem]
 tchoukball
@@ -55,6 +60,7 @@ tower running
 tractor pulling
 tang soo do
 
-[add]
-
 [drop]
+triathlon sprint
+tumbling gymnastics
+tabletop shuffleboard
