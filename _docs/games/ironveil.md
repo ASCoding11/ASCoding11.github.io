@@ -1313,8 +1313,10 @@ divided by `MO.uiK`.
 
 **Words on a phone:** `.h-msg`, `.h-prompt` and `.h-wave` break over lines there and have places of their own,
 upright, sideways and on the smallest phones; `phone.js words` reads every message, thing to do, hint and red line
-out of the source and checks each in both languages at 390 x 844, 844 x 390 and 568 x 320, so a new one is checked
-by itself (`CAMPAIGN=1` leaves Warzone out, which halves the time).
+out of the source and checks each in both languages at 390 x 844, 844 x 390, 568 x 320 and 667 x 375, so a new one is
+checked by itself (`CAMPAIGN=1` leaves Warzone out, which halves the time). The grenade warning (`#h-nade b`) is two short
+lines to the left of the buttons, Hit among them (until 25 December 2026 one long line that ran over Nade, Load, Aim and Jump,
+the buttons you need just then), and sideways under 760 px wide the gun's name is left out: the radio's words ran over it.
 
 **A long goal on a phone (24 December 2026; test: `phone.js words`).** The goal at the top left takes three or four
 lines there. `hud.js` measures where it ends (`--ob`) and the radar, the health bar, the clock, the bar of whoever you
@@ -1342,6 +1344,13 @@ the phone says it runs but its clock stands still. While it is stopped `play()` 
 together afterwards. `I.drop()` (`js/input.js`) lets go of everything held when the game takes the buttons away (you
 die, a pause) or you leave: a thumb on the stick or on Fire used to stay there when the phone never said it was lifted.
 A finger that is still down is taken up again at its next move, the stick where it was.
+
+**Ammunition (25 December 2026).** A pouch lies on the floor its man stood on (`EN.drop(x, z, y)`, `enemy.js`); one from a man
+up at a window or in a loft you are not in yourself still lies on the ground, where you can reach it. Eight lie about at most:
+the ninth takes the place of the one furthest from you (there used to be no ninth, so late in a mission nobody dropped any).
+Warzone calls it without a height and keeps the old behaviour. The Clocktower has a box of ammunition in the belfry (`BOX`):
+the rifle has 30 rounds and nobody falls near enough up there to leave you more. At 10 rounds or fewer its marker comes up and
+Dunning says once where it is.
 
 **What the HUD costs (25 December 2026).** `H.update` was the dearest single function in the game's own code, in a fight with fourteen
 men. Two causes, both in `hud.js`: it asked the browser where the compass, the radar and the radio line

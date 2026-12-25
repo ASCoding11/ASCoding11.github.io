@@ -43,3 +43,7 @@ travel as `lk` in their own player document (written by itself with merge, never
 live rules in December 2026), the host's screen plays the buzzers of players whose answers have just come in, and
 the winner's own win effect plays at the podium. Solo, the effect plays for seven in ten, a new best, or ten right
 in Survival or Blitz. Test hooks: `__tv` (a solo game, and a contest that never leaves the page).
+
+**Loading:** the question files and Firebase are at the end of the `<body>`, right before the game's script, so a slow phone
+shows the menu first (they were in the `<head>`, and the page stayed blank until all of them had arrived). A new category's
+file goes there too. `earlytap.js` keeps a tap made on the menu in the meantime.

@@ -79,8 +79,12 @@ and Roll, Flare, Missile, Boost and Fire buttons, with the radar, feed and score
 or sideways. Sideways, the status box and the scores panel (which takes its place while open, `#hud.scores`) stay in
 the gap between the throttle and the buttons, and the result's buttons sit beside its title so the table can't push
 them off a short screen. Upright, the status box stays in the cockpit view, because the dials end up behind the
-controls. Missile without a lock says why for a moment (`noLockT`, touch only), and the key list and Change keys are
+controls. Missile without a lock says why for a moment (`noLockT`, touch and controllers), and the key list and Change keys are
 hidden on touch.
+
+**Controllers** (`PAD`, through [controls.js](../site/controls.md)): the left stick is the touch stick (let go, the plane flies straight on), the right
+stick moves the throttle, RT guns, LT boost, A missile, B flare, X next target, LB and RB barrel roll, Y cockpit view, View scores. Invert up/down counts
+here too. The mouse is not caught while a controller is in use.
 
 **Online:** rooms under `rooms/vq-<code>` in the Firebase Realtime Database (same project and rules as the other
 games), up to 8 people (`MAX_ROOM`), invite links `#vq-<code>`. Quick match uses the public rooms `vq-pub-1` to `4`,

@@ -481,5 +481,6 @@ else if(kept)try{play(load(kept))}catch(e){store('cw-data',null)}
 addEventListener('hashchange',()=>{if(/^#canvas=/.test(location.hash)){const h=location.hash.slice(8);history.replaceState(null,'',location.pathname+location.search);arrive(h)}});
 }
 </script>
+<script src="/offline.js" data-note="Offline · reading your Canvas needs internet" defer></script> <!-- opens with no internet once it has been visited (see _docs/site/offline.md) -->
 <script src="/analytics/tracker.js" data-site="canvas-wrapped" defer></script>
 </body></html>

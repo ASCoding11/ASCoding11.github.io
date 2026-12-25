@@ -270,6 +270,7 @@ body.touch #touch{display:block}
 body.touch #hud.scoped #touch,body.touch #hud.scoped #vitals,body.touch #hud.scoped #weapon{z-index:1}
 #tLook{position:absolute;inset:0;pointer-events:auto;touch-action:none}
 #tStick{position:absolute;left:calc(22px + env(safe-area-inset-left,0px));bottom:calc(22px + env(safe-area-inset-bottom,0px));width:128px;height:128px;border-radius:50%;background:#0b102466;border:3px solid #ffffffaa;pointer-events:auto;touch-action:none}
+#tStick::before{content:'';position:absolute;inset:-26px;border-radius:50%}   /* a thumb that lands beside it still counts */
 #tStick i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:10px;background:var(--sun);border:3px solid #fff;box-shadow:inset 0 -5px 0 #c99a00}
 .tb{position:absolute;pointer-events:auto;touch-action:none;width:56px;height:56px;border-radius:10px;border:3px solid #fff;background:#141a3acc;color:#fff;font:8px/1.2 var(--f-display);padding:0;-webkit-user-select:none;user-select:none;box-shadow:inset 0 -5px 0 #0008;text-shadow:0 2px 0 #000a}
 .tb.on{background:var(--sun);color:#221a00;text-shadow:none}
@@ -283,7 +284,7 @@ body.touch #hud.scoped #touch,body.touch #hud.scoped #vitals,body.touch #hud.sco
 #tPause,#tBoard{top:calc(10px + env(safe-area-inset-top,0px));width:44px;height:44px;font-size:9px}
 #tPause{left:calc(10px + env(safe-area-inset-left,0px))}
 #tBoard{left:calc(60px + env(safe-area-inset-left,0px))}
-body.touch #hint,body.touch #board{display:none}
+body.touch #hint,body.touch #board,body.pad #hint{display:none}
 body.touch #minimap{left:calc(10px + env(safe-area-inset-left,0px));top:calc(62px + env(safe-area-inset-top,0px));width:84px;height:84px;border-width:2px}
 body.touch #vitals{left:calc(112px + env(safe-area-inset-left,0px));bottom:auto;top:calc(10px + env(safe-area-inset-top,0px));width:240px;transform:scale(.72);transform-origin:left top}
 body.touch #weapon{right:calc(10px + env(safe-area-inset-right,0px));bottom:auto;top:calc(8px + env(safe-area-inset-top,0px));transform:scale(.66);transform-origin:right top}
@@ -410,6 +411,7 @@ LoadScreen.open({
       <button class="btn green big" id="btnResume">Resume</button>
       <button class="btn gray" id="btnQuit">Leave match</button>
     </div>
+    <div data-pad-list hidden></div>
     <div data-lang-toggle style="margin-top:14px"></div>
   </div>
 </div>
@@ -478,6 +480,7 @@ window.THREE = Object.assign({}, T);
 <script src="fighters.js" defer></script>    <!-- fighters, guns, flags and the storm core -->
 <script src="skyline.js" defer></script>     <!-- the roofs, the bridges, the city and the storm -->
 <script src="../netsmooth.js" defer></script>
+<script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
 <script src="../colyseus.js"></script> <!-- the game relay: online rooms go through it (see README) -->
 <script src="../netrelay.js"></script>
 <script src="../netrelay-config.js"></script>
@@ -2834,7 +2837,7 @@ function quitToMenu() {
   showScreen('main');
 }
 function lockPointer() {
-  if (touchUI) { G.noLock = true; return; }
+  if (touchUI || PAD.on) { G.noLock = true; return; }
   const cv = $('#game');
   try {
     const r = cv.requestPointerLock && cv.requestPointerLock();
@@ -2846,7 +2849,7 @@ function setPaused(v) {
   G.paused = v; $('#pause').hidden = !v;
   G.mouse.l = G.mouse.r = false; G.keys = {}; for (const k in tAct) tAct[k] = false;
   $('#pauseInvite').hidden = !netActive() || NET.isPublic;
-  $('#pauseNote').textContent = netActive() ? 'The match keeps going while you are paused.' : touchUI ? 'Tap Resume to carry on.' : 'Click Resume to grab the mouse again.';
+  $('#pauseNote').textContent = netActive() ? 'The match keeps going while you are paused.' : touchUI || PAD.on ? 'Tap Resume to carry on.' : 'Click Resume to grab the mouse again.';
   if (netActive()) $('#pauseLink').value = inviteLink();
 }
 
@@ -3045,6 +3048,7 @@ setInterval(() => {
 }, 33);
 function frame() {
   requestAnimationFrame(frame);
+  PAD.poll();   // before the step, so a press counts in this very frame
   let dt = Math.min(0.05, clock.getDelta());
   _hiddenLast = performance.now();
   if (G.state === 'play' && (!G.paused || netActive())) {
@@ -3088,6 +3092,7 @@ function bindInput() {
   addEventListener('keydown', e => {
     if (G.state !== 'play') return;
     if (e.code === 'Escape' && G.noLock) { setPaused(!G.paused); return; }
+    if (e.code === 'Escape' && !G.paused && document.pointerLockElement !== cv) { setPaused(true); return; }   // the mouse is not caught yet (after a controller)
     if (G.paused) return;
     G.keys[e.code] = true;
     const p = G.player;
@@ -3100,7 +3105,7 @@ function bindInput() {
     if (e.code === 'Space') e.preventDefault();
   });
   addEventListener('keyup', e => { G.keys[e.code] = false; if (e.code === 'Tab') $('#tabboard').style.display = 'none'; });
-  addEventListener('blur', () => { G.keys = {}; G.mouse.l = G.mouse.r = false; });
+  Controls.letGo(() => { G.keys = {}; G.mouse.l = G.mouse.r = false; $('#tabboard').style.display = 'none'; });
   cv.addEventListener('mousedown', e => {
     if (G.state !== 'play') return;
     if (G.paused) return;
@@ -3144,6 +3149,30 @@ const tMove = { on: false, x: 0, y: 0 }, tAct = { fire: false, jump: false, aim:
 function setTouchUI(on) { touchUI = on; document.body.classList.toggle('touch', on); if (on) G.noLock = true; }
 addEventListener('pointerdown', e => { if (e.pointerType === 'touch' && !touchUI) setTouchUI(true); }, true);
 const canAct = () => G.state === 'play' && !G.paused && G.player && G.player.alive;
+const swapNext = () => { if (!canAct()) return; const p = G.player, n = p.weapons.length; let i = p.cur; for (let k = 0; k < n; k++) { i = (i + 1) % n; if (p.weapons[i]) break; } switchWeapon(p, i); };
+const showBoard = on => { if (on && G.state !== 'play') return; $('#tabboard').style.display = on ? 'block' : 'none'; if (on) hudBoard(); };
+// Controllers (../controls.js): the sticks and buttons feed the same places as the touch controls
+const PAD = Controls.pad({
+  playing: () => G.state === 'play' && !G.paused,
+  move: (x, y) => { tMove.on = !!(x || y); tMove.x = x; tMove.y = y; },
+  look: (x, y, dt) => {
+    if (!canAct()) return;
+    const s = profile.settings.sens * dt * Math.pow(camera.fov / profile.settings.fov, 0.85);
+    G.player.yaw -= x * 3.4 * s; G.player.pitch = clamp(G.player.pitch - y * 2.3 * s, -1.5, 1.5);
+  },
+  buttons: { rt: 'fire', lt: 'aim', a: 'jump', x: 'reload', y: 'swap', b: 'shove', view: 'board' },
+  labels: { fire: 'Fire', aim: 'Aim / zoom', jump: 'Jump', reload: 'Reload', swap: 'Swap gun', shove: 'Shove', board: 'Scoreboard' },
+  press: (a, on) => {
+    if (a === 'board') return showBoard(on);
+    if (a in tAct) tAct[a] = on && !!canAct();
+    if (!on || !canAct()) return; audioInit();
+    if (a === 'fire') G.pressBuf = 0.18; else if (a === 'reload') startReload(G.player); else if (a === 'swap') swapNext(); else if (a === 'shove') tryShove(G.player);
+  },
+  pause: () => { G.noLock = true; setPaused(true); if (document.pointerLockElement) document.exitPointerLock(); },
+  resume: () => { if (G.state === 'play' && G.paused) setPaused(false); },
+  first: '#btnResume,#btnAgain,#btnLobbyStart,#btnSolo',
+  change: on => { if (on) { if (!document.pointerLockElement) G.noLock = true; } else if (!touchUI) G.noLock = false; }   // back to the mouse: the next click catches it
+});
 function bindTouch() {
   const look = (dx, dy) => {
     if (!canAct()) return;
@@ -3181,9 +3210,9 @@ function bindTouch() {
   tButton('#tJump', () => { if (canAct()) tAct.jump = true; }, () => { tAct.jump = false; });
   tButton('#tAim', () => { if (canAct()) tAct.aim = !tAct.aim; }, () => { $('#tAim').classList.toggle('on', !!tAct.aim); });
   tButton('#tReload', () => { if (canAct()) startReload(G.player); });
-  tButton('#tSwap', () => { if (!canAct()) return; const p = G.player, n = p.weapons.length; let i = p.cur; for (let k = 0; k < n; k++) { i = (i + 1) % n; if (p.weapons[i]) break; } switchWeapon(p, i); });
+  tButton('#tSwap', swapNext);
   tButton('#tShove', () => { if (canAct()) tryShove(G.player); });
-  tButton('#tBoard', () => { if (G.state === 'play') { $('#tabboard').style.display = 'block'; hudBoard(); } }, () => { $('#tabboard').style.display = 'none'; });
+  tButton('#tBoard', () => showBoard(true), () => showBoard(false));
   tButton('#tPause', () => { if (G.state === 'play' && !G.paused) setPaused(true); });
   // the gun slots in the HUD are buttons on a touch screen
   $('#slots').addEventListener('pointerdown', e => { const s = e.target.closest('.s'); if (!s || !touchUI || !canAct()) return; e.preventDefault(); switchWeapon(G.player, [...$('#slots').children].indexOf(s)); });

@@ -98,7 +98,7 @@
     'That room is full ({n} players). Try another code.': 'Esa sala está llena ({n} jugadores). Prueba otro código.',
     'The database rules blocked the game ({e}).': 'Las reglas de la base de datos bloquearon el juego ({e}).', "Couldn't read the lobbies ({e}).": 'No se pudieron leer las salas ({e}).',
     // ---- HUD ----
-    'FIRE': 'TIRO', 'JUMP': 'SALTO', 'AIM': 'MIRA', 'RELOAD': 'CARGA', 'SWAP': 'ARMA', 'SHOVE': 'EMPUJE', 'Pause': 'Pausa',
+    'Fire': 'Disparar', 'FIRE': 'TIRO', 'JUMP': 'SALTO', 'AIM': 'MIRA', 'RELOAD': 'CARGA', 'SWAP': 'ARMA', 'SHOVE': 'EMPUJE', 'Pause': 'Pausa',
     'SPAWN SHIELD ACTIVE': 'ESCUDO DE APARICIÓN ACTIVO', 'LOW HEALTH': 'POCA VIDA', 'SHIELD': 'ESCUDO', 'HEALTH': 'VIDA',
     'WASD move · SPACE jump · SHIFT aim · F shove · R reload · 1-4 swap · TAB scores': 'WASD moverse · ESPACIO saltar · SHIFT apuntar · F empujar · R recargar · 1-4 arma · TAB tabla',
     'ELIMINATED': 'ELIMINADO', 'SCOREBOARD': 'TABLA', 'JOINING': 'ENTRANDO', 'Dropping you onto a tower…': 'Te dejamos en una torre…', 'No weapon': 'Sin arma',

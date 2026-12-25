@@ -57,7 +57,8 @@ export class Play {
   async keys(l, ms) { for (const k of l) await this.key(k, ms); }
   async tapAt(x, y) { if (this.touch) await this.page.touchscreen.tap(x, y); else await this.page.mouse.click(x, y); await this.run(50); }
   // fingers: finger('touchStart', [[x, y], ...]) for real multi-touch
-  async finger(type, pts = []) { this.cdp ||= await this.ctx.newCDPSession(this.page); await this.cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts.map(([x, y], id) => ({ x, y, id })) }); }
+  // (a finger that has moved rests for a moment of real time before it is lifted: otherwise the browser may take the end for a flick, and the next tap only stops that)
+  async finger(type, pts = []) { if (type === 'touchEnd' && this.moving) await new Promise(ok => setTimeout(ok, 80)); this.moving = type === 'touchMove'; this.cdp ||= await this.ctx.newCDPSession(this.page); await this.cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts.map(([x, y], id) => ({ x, y, id })) }); }
   async drag(x0, y0, x1, y1, ms = 200) {
     const n = Math.max(3, Math.round(ms / 34)), at = i => [x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n];
     if (this.touch) { await this.finger('touchStart', [at(0)]); for (let i = 1; i <= n; i++) { await this.finger('touchMove', [at(i)]); await this.run(ms / n); } await this.finger('touchEnd'); }

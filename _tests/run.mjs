@@ -68,7 +68,7 @@ async function worker() {
     } else { let t = await once(b, plain, j, j.name); why = t.why; note = t.log.join(', '); }
     // faults that are on the bug list already (`known` in the game's file) are named but don't fail the run: only something new does
     let known = []; if (j.kind !== 'prove') { const K = (specs[j.g].known || []).filter(k => (!k.size || k.size === j.size) && (!k.test || k.test === j.name)); known = K.filter(k => why.some(w => w.includes(k.has))); why = why.filter(w => !K.some(k => w.includes(k.has))); }
-    known.forEach(k => { k.seen = true; }); (specs[j.g].known || []).forEach(k => { if ((!k.size || k.size === j.size) && (!k.test || k.test === j.name)) k.tried = true; });
+    known.forEach(k => { k.seen = true; }); if (!why.length) (specs[j.g].known || []).forEach(k => { if ((!k.size || k.size === j.size) && (!k.test || k.test === j.name)) k.tried = true; });
     results.push({ game: j.g, test: j.name, kind: j.kind, size: j.size, run: j.run, ms: Date.now() - t0, why, note }); done++;
     if (why.length) console.log(`FAIL ${j.g} · ${j.name} (${j.size})${times > 1 ? ' run ' + (j.run + 1) : ''}\n     ${why.slice(0, 8).join('\n     ')}`);
     else if (process.env.LOUD || opt.prove) console.log(`ok   ${j.g} · ${j.name} (${j.size}) ${((Date.now() - t0) / 1000).toFixed(1)} s${note ? '  [' + note + ']' : ''}`);

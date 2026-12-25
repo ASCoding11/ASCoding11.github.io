@@ -142,6 +142,7 @@
     'More coming up the south-west street, and the sergeant from the café!': '¡Vienen más por la calle del suroeste, y el sargento del café!',
     'From the east end of the main street! Keep them off him!': '¡Desde el este de la calle mayor! ¡Que no lleguen a él!',
     'Two more up the south-west street, behind him! Clear them!': '¡Dos más por la calle del suroeste, detrás de él! ¡Quítalos de en medio!',
+    'Low on rounds? There is a box of ammunition in the corner of the belfry.': '¿Te quedan pocas balas? Hay una caja de munición en el rincón del campanario.',
     'He is hit! Keep them off him!': '¡Le han dado! ¡Que no lleguen a él!', 'Marcel is down!': '¡Marcel ha caído!', '{name} is down': '{name} ha caído',
     'He is out of the square. The plans are away.': 'Ha salido de la plaza. Los planos ya van de camino.',
     'Mortars! They know where the shots came from. Get down those stairs, now!': '¡Morteros! Saben de dónde salían los disparos. ¡Baja esas escaleras, ya!',
