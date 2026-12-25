@@ -3,7 +3,7 @@
 if (window.BackRoomLang) BackRoomLang.add({
   // HUD
   'Spire game view': 'Vista del juego Spire', 'of {n}': 'de {n}', 'Time': 'Tiempo', 'Tower': 'Torre',
-  'Finished · Section {a} of {b}': 'Llegaste · Sección {a} de {b}', 'Section {a} of {b}': 'Sección {a} de {b}',
+  'Finished': 'Llegaste', 'Finished · Section {a} of {b}': 'Llegaste · Sección {a} de {b}', 'Section {a} of {b}': 'Sección {a} de {b}',
   'Stage {a} of {b}': 'Etapa {a} de {b}', 'Easy · try {n}': 'Fácil · intento {n}', 'Normal · try {n}': 'Normal · intento {n}', 'Hard · try {n}': 'Difícil · intento {n}',
   'Starts in': 'Empieza en', 'Time left · 2×': 'Queda · 2×', 'Time left': 'Tiempo restante', 'Next tower': 'Próxima torre', 'Joining': 'Entrando', 'This stage': 'Esta etapa',
   'Watching': 'Mirando', 'Watching {n}': 'Mirando a {n}', 'Everyone else is done or gone': 'Los demás ya terminaron o se fueron',
