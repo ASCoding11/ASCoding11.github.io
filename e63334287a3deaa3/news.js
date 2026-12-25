@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.188.55', title: 'Mainstream: quicker to appear, easier to type sideways', kind: 'fix',
+     tags: ['Mainstream'], items: [
+      'The game shows up right away while the prompts load',
+      'Turn your phone sideways and the prompt, the clock and your answer all fit above the keyboard']},
     {date: '2026-12-24', version: '2.188.54', title: 'Backrooms Escape: read every message on your phone', kind: 'fix',
      tags: ['Backrooms Escape'], items: [
       'The tape\'s note no longer covers big messages like the exit unlocking',

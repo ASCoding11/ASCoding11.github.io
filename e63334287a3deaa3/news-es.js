@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Mainstream: quicker to appear, easier to type sideways": "Mainstream: aparece antes y se escribe mejor en horizontal",
+    "Mainstream": "Mainstream",
+    "The game shows up right away while the prompts load": "El juego aparece al instante mientras se cargan las consignas",
+    "Turn your phone sideways and the prompt, the clock and your answer all fit above the keyboard": "Pon el móvil en horizontal: la consigna, el reloj y tu respuesta caben sobre el teclado",
     "Backrooms Escape: read every message on your phone": "Backrooms Escape: lee todos los mensajes en tu móvil",
     "Backrooms Escape": "Backrooms Escape",
     "The tape's note no longer covers big messages like the exit unlocking": "La nota de la cinta ya no tapa mensajes grandes como el de la salida abierta",
