@@ -206,7 +206,7 @@
     this.od = {};                       // what the server does when we drop out: path -> {k, p, v}
     this.had = false;                   // been in this room before (so a new session has to put our entries back)
     this.fails = 0; this.retryAt = 0; this.againT = 0; this.backAt = 0; this.backT = 0;
-    this.heard = 0; this.woke = 0; this.watchT = 0; this.tickAt = 0;
+    this.heard = 0; this.woke = 0; this.watchT = 0; this.seatT = 0; this.tickAt = 0;
   }
   // The entries this page keeps for as long as it is in the room: the ones it asked the server to remove when it
   // drops out (every game does that for its own players/<uid>). path -> value, as this page last had them.
@@ -271,11 +271,17 @@
         };
         room.onMessage('hello', hello);
         room.onMessage('x', function (op) { if (self.room !== room) return; self.heard = Date.now(); self.incoming(op); });
-        room.onDrop(function () { if (self.room === room) setConnected(false); });
+        room.onDrop(function () {
+          if (self.room !== room) return;
+          setConnected(false); clearTimeout(self.seatT);
+          // The server keeps a dropped player's seat for 15 seconds. After that there is nothing to reconnect to: join anew.
+          self.seatT = setTimeout(function () { if (self.room === room && !(room.connection && room.connection.isOpen)) self.cutLoose(room); }, 16000);
+        });
         room.onReconnect(function () { if (self.room === room) setConnected(true); });
         room.onLeave(function () {
           // The server closed the room on us (or reconnecting failed): start fresh on the next read or write.
-          if (self.room === room) self.lost();
+          if (self.room !== room) return;
+          if (room.leaving) { self.room = null; self.joinP = null; self.loaded = false; } else self.lost();
         });
         // In case 'hello' raced the handlers being attached.
         setTimeout(function () { if (!done) room.request('sync', {}).then(hello, function () {}); }, 1500);
@@ -288,6 +294,11 @@
     });
     return this.joinP;
   };
+  // Give up on a connection that is dead or has lost its seat, without waiting for it to close (that can take a minute too).
+  Conn.prototype.cutLoose = function (room) {
+    if (room.reconnection) room.reconnection.enabled = false;
+    this.lost(); try { room.connection.close(); } catch (e) {}
+  };
   Conn.prototype.lost = function () { this.room = null; this.joinP = null; this.loaded = false; this.rejoin(); };
   // Dropped out of a room this page is still using: keep trying until it is back in.
   Conn.prototype.rejoin = function () {
@@ -297,8 +308,7 @@
     this.againT = setTimeout(function () { if (used()) self.join().catch(function () {}); }, Math.max(50, this.retryAt - Date.now() + 20));
   };
   // A connection can die without saying so (a dead spot, a phone changing networks), and the browser may take a minute
-  // to notice. If the server has answered nothing for 7 seconds while a write waits, start a new connection (without
-  // waiting for the old one to close, which can take a minute too).
+  // to notice. If the server has answered nothing for 7 seconds while a write waits, start a new connection.
   Conn.prototype.watch = function () {
     var self = this;
     clearInterval(this.watchT); this.tickAt = Date.now();
@@ -308,7 +318,7 @@
       if (late) { self.woke = t; return; }               // this page was asleep (a locked phone), not the server
       // Just woken up, the old connection is most likely gone: don't give it the full 7 seconds.
       var p = self.pending[0], c = self.room.connection, limit = t - self.woke < 15000 ? 3500 : 7000;
-      if (p && c && c.isOpen && t - Math.max(p.at, self.heard, self.woke) > limit) { self.room.reconnection.enabled = false; self.lost(); try { c.close(); } catch (e) {} }
+      if (p && c && c.isOpen && t - Math.max(p.at, self.heard, self.woke) > limit) self.cutLoose(self.room);
     }, 1500);
   };
   Conn.prototype.incoming = function (op) {
