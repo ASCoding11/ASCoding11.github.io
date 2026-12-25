@@ -6,7 +6,7 @@ Controllers, and keys that never stick, for the Back Room games. A game opts in:
 calls `Controls.pad({...})` (the comment at the top of the file lists every option) and `Controls.letGo(fn)`. Keys and mouse buttons the
 player can change stay in [keybinds.js](keybinds.md). Nothing is saved and nothing goes to Firebase.
 
-**Games that use it** (one pull request each, since December 2026): Shell Crackers.
+**Games that use it** (one pull request each, since December 2026): Shell Crackers, Blockstorm.
 Games with their own older controller code: Boostball, Smash Dudes, Slipstream, Fastbreak, Rimshot, Lokop, Blitzline, Sumo Duel, Tank Duel,
 Glidepuck, Sandspike, Putt Putt, Golf Tour, Pitchside.
 
@@ -29,6 +29,9 @@ shortcut (Cmd+W, Cmd+D) never says it came up, so until then the player kept run
 
 **Touch.** Each game keeps its own touch buttons. What they all have to do is in the test below. A thumb that lands beside the stick has to
 count: give the stick a bigger, invisible `::before` (Shell Crackers has 26 px).
+
+**WASD** anywhere on the page is shown with the letters of the player's own keyboard (ZQSD on a French one), where the browser tells them
+(Chrome and Edge). The keys themselves already go by their place, not their letter.
 
 ## The test
 
