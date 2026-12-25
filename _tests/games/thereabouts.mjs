@@ -17,6 +17,10 @@ export default {
   toSave: t => t.press('.seg button:nth-child(1)'), saves: ['thereabouts:day', 'thereabouts:stats', 'daily:thereabouts'], saved: () => [__tb.st.g, (document.querySelector('.lines') || {}).textContent, localStorage['daily:thereabouts'], localStorage['thereabouts:stats']],
 
   rules: {
+    'How to play is all in Spanish when the game is': async t => {
+      await t.eval(() => localStorage.setItem('lang:v1', 'es')); await t.load(true); await t.press('#helpBtn'); const foot = await t.text('.modal .foot');
+      t.check(foot.startsWith('Un desafío nuevo cada día') && /Las respuestas se revisaron/.test(foot) && !/puzzle|midnight|Unlimited|Answers/.test(foot), `the note under How to play: ${foot}`);
+    },
     'double and half are both 2×, and the day is the average of its three': async t => {
       await t.eval(() => { localStorage['daily:thereabouts'] = JSON.stringify({ v: 1, days: { 20261219: { done: true, win: true, score: 150 } }, played: 2, wins: 2, streak: 2, maxStreak: 2, last: '20261219', dist: {} }); }); await t.load(true);
       const got = []; for (const m of [2, 0.5, 1]) { await times(t, m); got.push(await t.text('.mult'), (await t.text('.vwords b')).split(' · ')[1] || ''); await t.press('#nextBtn'); await t.run(100); }
@@ -37,6 +41,7 @@ export default {
     },
   },
   breaks: [
+    { name: 'the note under How to play stays in English', find: "toString: () => ' <span>' + (DATA", put: "toString: () => ' ' + (DATA", test: 'How to play is all in Spanish when the game is' },
     { name: 'a guess that is too low scores under 1', file: 'core.js', find: 'return Math.max(g / a, a / g);', put: 'return g / a;', test: 'double and half are both 2×, and the day is the average of its three' },
     { name: 'the day is counted again each time', find: 'if (s.last !== st.day) {', put: '{', test: 'double and half are both 2×, and the day is the average of its three' },
     { name: 'k means a million', file: 'core.js', find: 'mul = MULT[m[4]];', put: "mul = m[4] === 'k' ? 1e6 : MULT[m[4]];", test: 'numbers are read the way people write them' },
