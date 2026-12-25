@@ -845,3 +845,11 @@ Comb jelly
 Sponge
 Giant Pacific octopus
 Squid
+Swan
+Frog
+Toad
+Mountain lion|puma
+Desert tortoise|tortoise
+Snowshoe hare|hare
+Sandhill crane|crane
+Caribou|reindeer

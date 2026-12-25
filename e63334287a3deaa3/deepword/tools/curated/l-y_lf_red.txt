@@ -77,7 +77,7 @@ Red bell pepper
 Red pepper flakes
 Pimento
 Roasted red pepper
-Red chili
+Red chili|chilli
 Bird's eye chili
 Habanero
 Ghost pepper
@@ -146,7 +146,7 @@ Cherry lollipop
 Red licorice
 Fireball candy|Atomic Fireball
 Heart-shaped box|heart box
-Red wine
+Red wine|wine
 Sangria
 Bloody Mary
 Campari
@@ -360,10 +360,10 @@ Red roof
 Red door
 Red shutters
 Red front door
-Red phone box|red telephone box
+Red phone box|red telephone box|phone box
 Red postbox|postbox|pillar box
 Red mailbox
-Royal Mail van
+Royal Mail van|post van|postman pat van
 London bus
 Routemaster
 Red double-decker
@@ -760,7 +760,7 @@ Rockets jersey
 Red Wings jersey
 Spain kit
 Red card
-Red shirt
+Red shirt|man united shirt
 Red team
 Team Red
 Red side
@@ -822,3 +822,8 @@ Lilo's dress
 Woody's bandana
 Mr. Krabs
 Peppa Pig's dress
+Double-decker bus|red bus
+Nail polish|nail varnish
+Double-decker bus|bus
+Rudolph's nose|rudolph nose|rudolphs red nose
+Face|face when embarrassed

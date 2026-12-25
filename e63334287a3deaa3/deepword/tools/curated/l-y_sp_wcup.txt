@@ -111,3 +111,5 @@ Lamine Yamal|yamal
 Virgil van Dijk|van dijk
 Ángel Di María|di maria
 Vinícius Júnior|vinicius
+Achraf Hakimi|hakimi|achraf
+Dani Alves|daniel alves

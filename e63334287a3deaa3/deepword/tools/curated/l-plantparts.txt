@@ -104,8 +104,6 @@ helicopter seed
 corm
 catkin
 
-[deep]
-
 [add]
 # plural spellings that belong to the singular answer
 standard|standards
@@ -1073,3 +1071,4 @@ Salt gland
 Nectar gland
 Fruitlet
 Young fruit
+flower|head of the flower

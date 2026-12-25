@@ -120,3 +120,4 @@ Chocolate coffee|coffee chocolate
 lungo espresso|lungo
 decaf coffee|decaf
 red eye coffee|red eye
+Irish coffee

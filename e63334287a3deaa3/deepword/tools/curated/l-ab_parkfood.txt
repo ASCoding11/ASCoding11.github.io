@@ -304,7 +304,7 @@ Matcha soft serve|matcha ice cream|green tea ice cream
 Mangonada|chamango|chamoyada
 # ---- sweets
 Candy|sweets|pick and mix|pick n mix|bag of sweets|gummies|gummy bears|sour candy|candy bar
-Lollipop|giant lollipop|swirl lollipop|whirly pop|sucker|mickey lollipop
+Lollipop|giant lollipop|swirl lollipop|whirly pop|sucker|mickey lollipop|lolly
 Chocolate|chocolate bar|hershey bar|hersheys|hershey kisses
 Rock candy|sugar crystals
 Stick of rock|rock|blackpool rock|seaside rock
@@ -1633,3 +1633,5 @@ Pulled pork slider
 Brisket slider
 Fish taco slider
 Lobster slider
+Hog roast
+Barbecue|bbq

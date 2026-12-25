@@ -40,3 +40,13 @@ Emperor tamarin
 Gelada
 Okapi
 Lionhead rabbit
+
+[add]
+Mandrill
+Nilgai
+Bearded barbet
+Red deer|stag
+Reindeer|caribou
+Wild boar|boar
+Scottish terrier|scottie dog
+De Brazza's monkey|de brazza monkey

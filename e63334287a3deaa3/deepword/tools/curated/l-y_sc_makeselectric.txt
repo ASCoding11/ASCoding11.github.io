@@ -700,4 +700,5 @@ Turbine|turbines
 AAA battery|aaa
 phone battery|phone
 laptop battery|laptop
-static electricity|static
+static electricity
+solar panel|solar|solar power|solar energy

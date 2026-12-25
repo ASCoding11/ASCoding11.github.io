@@ -35,11 +35,38 @@ Carles Puyol
 Franz Beckenbauer
 Cafu
 --- 30
+Bobby Moore
 
 [gem]
 Fabio Cannavaro
 Franco Baresi
-Bobby Moore
 Alexi Lalas
 Nemanja Vidić
 Philipp Lahm
+
+[add]
+Giorgio Chiellini|Chiellini
+Gary Neville
+Ashley Cole
+Sol Campbell
+Vincent Kompany|Kompany
+Dani Alves|daniel alves
+Marquinhos
+Achraf Hakimi|Hakimi|achraf
+Marcel Desailly|Desailly
+Lilian Thuram|Thuram
+Laurent Blanc|Blanc
+Alan Hansen
+Lucio
+Dayot Upamecano|Upamecano
+Kim Min-jae
+Pablo Zabaleta|Zabaleta
+Patrice Evra|Evra
+Branislav Ivanovic|Ivanovic
+Cesar Azpilicueta|Azpilicueta
+Luke Shaw
+Jack Charlton
+Bixente Lizarazu|Lizarazu
+Trent Alexander-Arnold|Trent
+Andrew Robertson|Andy Robertson
+Gabriel Magalhães|Gabriel

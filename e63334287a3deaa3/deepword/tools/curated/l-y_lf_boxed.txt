@@ -55,3 +55,30 @@ Kittens
 Baking soda
 Tea
 Surprise
+
+[drop]
+Plastic wrap|aluminum foil
+Plastic wrap|foil
+Ziploc bags|trash bags
+
+[add]
+Aluminum foil|aluminium foil|tin foil|foil|kitchen foil
+Trash bags|bin bags|garbage bags|bin liners
+Plastic wrap|cling film|clingfilm|cling wrap|saran wrap
+Wine|boxed wine|wine box
+Biscuits
+Ice cream
+Kettle
+Maltesers
+Celebrations
+Quality Street
+Cadbury Heroes|heroes
+After Eights|after eight
+Sneakers|trainers
+Donuts|doughnuts
+Fish sticks|fish fingers
+Laundry detergent|washing powder|soap powder
+Band-Aids|plasters
+Christmas decorations|decorations
+Candy|sweets
+Granola bars|cereal bars

@@ -1354,3 +1354,6 @@ Mister Bones
 IG-88B
 DUM series
 GoBots|Go-Bots
+Metal Mickey
+Conky
+EVE|Eva
