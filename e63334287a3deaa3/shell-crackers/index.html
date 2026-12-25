@@ -1936,7 +1936,7 @@ function makeEntity(o){
     noiseT:-99,   // when it last fired (what a bot hears)
     // what a bot knows (botSense). target/knowP/knowT: who it last saw, where and when; leadP/leadT: somewhere it heard something;
     // lookP/lookT: turn that way until then
-    knowP:o.bot?new V3():null,leadP:o.bot?new V3():null,lookP:o.bot?new V3():null,seenT:-99,knowT:-99,leadT:-99,lookT:-99,
+    knowP:o.bot?new V3():null,leadP:o.bot?new V3():null,lookP:o.bot?new V3():null,hopP:o.bot?new V3():null,hopT:-99,seenT:-99,knowT:-99,leadT:-99,lookT:-99,
     hurtBy:null,hurtT:-99,mind:'roam',scanT:0,aboutT:0,aboutY:0,coverT:-99,coverEnd:0,bombed:false,bombT:-99,pisK:0,ksN:0,pisT:0,nerve:0,prefK:1};
   if(o.model!==false){e.model=makeEgg(e.color,e.name)}
   return e;
@@ -2497,7 +2497,7 @@ const BB=(()=>{
 // BOT CHOICES]
 // A bot's memory starts clean each time it hatches (nerve and prefK, its own character, are kept).
 function botReset(e){
-  e.seenT=e.knowT=e.leadT=e.lookT=e.hurtT=e.coverT=e.bombT=e.noiseT=-99;e.hurtBy=null;e.mind='roam';
+  e.seenT=e.knowT=e.leadT=e.lookT=e.hurtT=e.coverT=e.bombT=e.hopT=e.noiseT=-99;e.hurtBy=null;e.mind='roam';
   e.scanT=e.aboutT=e.coverEnd=e.pisT=0;e.bombed=false;e.pisK=Math.random();
 }
 // A bot knows only what a player standing there could: what is in its view with no wall in the way, the shots and close
@@ -2585,17 +2585,19 @@ function botGo(e,p){
     if(Math.hypot(p.x-e.pos.x,p.z-e.pos.z)<2.5&&Math.abs(p.y-e.pos.y)<2){e.scanT=rand(1,1.8);e.aboutT=0;return}
   }else{const q=P[P.length-1];if(Math.hypot(p.x-q.x,p.z-q.z)<=3)return}   // still on the way to about the right place
   e.path=findPath(e.pos,p);e.pathI=0;e.pathT=1+Math.random()*.6;
-  if(!e.path)botDrop(e);   // nowhere to stand there (a guess inside a wall)
+  if(!e.path){botDrop(e);e.pathT=0;botRoam(e)}   // nowhere to stand there (a guess inside a wall), or no way off this ledge
   else if(!e.path.length){e.scanT=rand(1,1.8);e.aboutT=0}   // as near as it can get
 }
 // Nothing to go on: up to a perch, or across the map (of three spawns the one nearest the middle, so paths cross there).
 function botRoam(e){
   if(e.path&&e.pathI<e.path.length||e.pathT>0)return;
-  const goPerch=perches.length&&Math.random()<(e.loadout==='sunny'||e.loadout==='poacher'?.7:.35);
+  const goPerch=perches.length&&clock-e.hopT>2&&Math.random()<(e.loadout==='sunny'||e.loadout==='poacher'?.7:.35);
   let s=null;
   if(goPerch)s=pick(perches);
   else{let bv=1e9;for(let k=0;k<3;k++){const c=pick(spawns),v=Math.hypot(c.x-SPAN/2,c.z-SPAN/2)+rand(0,25)+(Math.hypot(c.x-e.pos.x,c.z-e.pos.z)<10?1e3:0);if(v<bv){bv=v;s=c}}}
   e.path=findPath(e.pos,s);e.pathI=0;e.pathT=goPerch?6:3;
+  // a few roof ledges can be reached but have no planned way off: head straight for the place and drop down
+  if(!e.path){if(goPerch)e.pathT=.5;else{e.hopP.copy(s);e.hopT=clock+3}}
 }
 // Where to go: the first of these that fits.
 function botPlan(e){
@@ -2648,6 +2650,8 @@ function botThink(e,dt){
   }else if(e.path&&e.pathI<e.path.length){
     const wp=e.path[e.pathI],dx=wp.x-e.pos.x,dz=wp.z-e.pos.z,d=Math.hypot(dx,dz),dy=wp.y-e.pos.y;
     if(d<.45&&Math.abs(dy)<1.6)e.pathI++;else{mx=dx/d;mz=dz/d;if(dy>.65&&e.onGround&&d<1.6)e.vel.y=jumpV()}
+  }else if(e.hopT>clock&&!e.path&&e.mind!=='cover'){
+    const dx=e.hopP.x-e.pos.x,dz=e.hopP.z-e.pos.z,d=Math.hypot(dx,dz);if(d>1){mx=dx/d;mz=dz/d;if(e.onGround&&Math.hypot(e.vel.x,e.vel.z)<1)e.vel.y=jumpV()}   // off a ledge (botRoam), over its wall
   }else if(mapCtf&&e.goalP&&!e.ctfHold&&e.mind!=='cover'){
     const dx=e.goalP.x-e.pos.x,dz=e.goalP.z-e.pos.z,d=Math.hypot(dx,dz);if(d>.3&&d<3){mx=dx/d;mz=dz/d}   // the last step onto a flag or a stand
   }
