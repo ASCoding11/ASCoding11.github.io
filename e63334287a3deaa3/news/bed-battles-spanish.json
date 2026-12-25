@@ -1,0 +1,14 @@
+{
+  "kind": "fix",
+  "title": "Bed Battles now speaks Spanish",
+  "tags": ["Bed Battles"],
+  "items": [
+    "Pick Español and the whole game follows: menu, how to play, the stall, hints, knockout messages and results.",
+    "Switch language in the middle of a match and nothing is lost."
+  ],
+  "es": {
+    "Bed Battles now speaks Spanish": "Bed Battles ya habla español",
+    "Pick Español and the whole game follows: menu, how to play, the stall, hints, knockout messages and results.": "Elige Español y cambia todo el juego: menú, cómo jugar, el puesto, consejos, mensajes de derribo y resultados.",
+    "Switch language in the middle of a match and nothing is lost.": "Cambia de idioma en plena partida sin perder nada."
+  }
+}
