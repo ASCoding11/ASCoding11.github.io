@@ -7,6 +7,12 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Turbo Trail: one gold medal is counted properly": "Turbo Trail: una sola medalla de oro se cuenta bien",
+    "Turbo Trail": "Turbo Trail",
+    "The end card now says \"1 gold medal\" when you have just one.": "La tarjeta final ahora dice \"1 medalla de oro\" cuando solo tienes una.",
+    "Buttons on the site and the study tools feel quicker to the touch": "Los botones del sitio y de las herramientas de estudio responden mejor al tacto",
+    "On a phone, buttons and links on the home page and the study tools now dim the moment you press them, and don't stay lit after you let go.": "En el móvil, los botones y enlaces de la página de inicio y de las herramientas de estudio se atenúan en cuanto los pulsas y no se quedan encendidos al soltarlos.",
+    "Two quick taps on a button no longer zoom the page, and the browser's own bar matches the page in Light and Dark.": "Dos toques rápidos en un botón ya no amplían la página, y la barra del navegador combina con la página en claro y en oscuro.",
     "Halfsky: How to play starts at the top": "Halfsky: Cómo jugar empieza por el principio",
     "Halfsky": "Halfsky",
     "On a sideways phone, How to play opens at its first line instead of its last.": "Con el móvil en horizontal, Cómo jugar se abre en la primera línea y no en la última.",

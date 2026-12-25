@@ -117,6 +117,13 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.199.5', title: 'Turbo Trail: one gold medal is counted properly', kind: 'fix',
+     tags: ['Turbo Trail'], items: [
+      'The end card now says "1 gold medal" when you have just one.']},
+    {date: '2026-12-24', version: '2.199.4', title: 'Buttons on the site and the study tools feel quicker to the touch', kind: 'fix',
+     items: [
+      'On a phone, buttons and links on the home page and the study tools now dim the moment you press them, and don\'t stay lit after you let go.',
+      'Two quick taps on a button no longer zoom the page, and the browser\'s own bar matches the page in Light and Dark.']},
     {date: '2026-12-24', version: '2.199.3', title: 'Halfsky: How to play starts at the top', kind: 'fix',
      tags: ['Halfsky'], items: [
       'On a sideways phone, How to play opens at its first line instead of its last.',
