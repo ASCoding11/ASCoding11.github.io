@@ -9,6 +9,7 @@ function near(a, b, msg) { ok(Math.abs(a - b) <= Math.abs(b) * 1e-9 + 1e-9, msg 
 near(Math.round(T.zoomBy({ deltaY: 100 }) * 100), 110, 'a mouse notch out'); near(Math.round(T.zoomBy({ deltaY: -100 }) * 100), 91, 'a mouse notch in');
 near(Math.round(T.zoomBy({ deltaY: 3, deltaMode: 1 }) * 100), 110, 'a notch counted in lines'); ok(T.zoomBy({ deltaY: 4 }) < 1.01, 'a small trackpad step is small');
 ok(T.zoomBy({ deltaY: 9999 }) < 1.13 && T.zoomBy({}) === 1, 'no jump, however fast'); ok(T.zoomBy({ deltaY: -4, ctrlKey: true }) < 0.97, 'a pinch moves more');
+ok(T.combo({ metaKey: true }) && T.combo({ ctrlKey: true }) && !T.combo({ metaKey: false, ctrlKey: false }), 'a letter with Cmd or Ctrl is the browser\'s');
 
 // formatting
 ok(T.fmt(0) === '0', 'fmt 0');

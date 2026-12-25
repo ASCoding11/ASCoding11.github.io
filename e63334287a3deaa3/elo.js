@@ -236,7 +236,8 @@
   }
   function tr(s) { try { return window.BackRoomLang ? window.BackRoomLang.t(s) : s; } catch (e) { return s; } }
   try { window.BackRoomLang && window.BackRoomLang.add({ 'Unranked match · rating unchanged': 'Partida sin ranking · tu puntaje queda igual',
-    'Ranked match: another player chose Ranked': 'Partida con ranking: otro jugador eligió Con ranking' }); } catch (e) {}
+    'Ranked match: another player chose Ranked': 'Partida con ranking: otro jugador eligió Con ranking',
+    'Ranked rating: {a} → {b}': 'Puntaje con ranking: {a} → {b}' }); } catch (e) {}
 
   // An Unranked player's match has its verdict: stats.js was holding the match's other results (wins, kills…) back, and
   // now files them as ranked (another player's choice made the match ranked) or unranked. See "Held results" there.

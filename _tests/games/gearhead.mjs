@@ -72,6 +72,18 @@ export default {
       t.same(out.join(), '', 'tabs out of sight');
       t.check(await S(t, () => [...document.querySelectorAll('#tabs [data-tab]')].filter(b => b.offsetWidth).length) >= 8, 'too few tabs to tell');
     } },
+    'a Cmd shortcut does nothing in the game, and no key sticks after it': { sizes: ['computer'], test: async t => {
+      await t.press('#play'); await t.run(300);
+      const send = (type, key, code, metaKey) => t.eval(a => { const e = new KeyboardEvent(a[0], { key: a[1], code: a[2], metaKey: !!a[3], bubbles: true, cancelable: true }); document.body.dispatchEvent(e); return e.defaultPrevented; }, [type, key, code, metaKey]);
+      // a Mac: Cmd goes down, a letter goes down, Cmd comes up, and nothing says that the letter was let go
+      const cmd = async (key, code) => { await send('keydown', 'Meta', 'MetaLeft', true); const took = await send('keydown', key, code, true); await send('keyup', 'Meta', 'MetaLeft'); return took; };
+      const where = () => t.eval(() => { const p = Gearhead.P; return [p.x, p.z]; }), walked = async () => { await t.run(300); const a = await where(); await t.run(900); const b = await where(); return +Math.hypot(a[0] - b[0], a[1] - b[1]).toFixed(1); };
+      await cmd('c', 'KeyC'); await t.run(300); t.same(await t.eval(() => document.querySelector('#panel').hidden), true, 'Cmd+C opened nothing');
+      t.same(await cmd('s', 'KeyS'), false, 'Cmd+S was taken from the browser'); t.same(await walked(), 0, 'steps walked alone after Cmd+S');
+      await send('keydown', 'w', 'KeyW'); await t.run(200); await send('keydown', 'Meta', 'MetaLeft', true); await send('keyup', 'Meta', 'MetaLeft'); t.same(await walked(), 0, 'steps walked alone after W and Cmd');
+      await send('keydown', 'w', 'KeyW'); t.check(await walked() > 1, 'W no longer walks'); await send('keyup', 'w', 'KeyW');
+      await send('keydown', 'c', 'KeyC'); await send('keyup', 'c', 'KeyC'); await t.run(300); t.same(await t.eval(() => document.querySelector('#panel').hidden), false, 'C on its own still opens it');
+    } },
     'a trackpad pinch or sideways swipe over the page stays in the game': { sizes: ['computer'], test: async t => {
       await t.press('#play'); await t.run(300);
       t.same(await t.eval(() => {
@@ -90,6 +102,8 @@ export default {
   },
   breaks: [
     { name: 'every wheel step zooms alike', file: 'js/game.js', find: 'cam.dist * T.zoomBy(e)', put: 'cam.dist * (e.deltaY > 0 ? 1.1 : 0.9)', test: 'the mouse wheel zooms the camera by the size of the step' },
+    { name: 'a Cmd shortcut acts in the game', file: 'js/game.js', find: "if (T.combo(e)) return;", put: '', test: 'a Cmd shortcut does nothing in the game, and no key sticks after it' },
+    { name: 'a key sticks after Cmd', file: 'js/game.js', find: "T.cmdKey(function () { keys = {}; eHeld = false; });", put: '', test: 'a Cmd shortcut does nothing in the game, and no key sticks after it' },
     { name: 'a trackpad swipe leaves the game', file: 'js/game.js', find: ' T.trackpad();', put: '', test: 'a trackpad pinch or sideways swipe over the page stays in the game' },
     { name: 'every lucky car draws its own sign', file: 'js/models.js', find: 'if (!signs[key]) {', put: '{', test: 'lucky and VIP cars share one sign each, however many come' },
     { name: 'nothing is made ready before play', file: 'js/game.js', find: '\n  T.warm(THREE, renderer, scene, camera);', put: '', test: 'looking round for the first time never stops the picture' },

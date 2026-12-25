@@ -35,6 +35,7 @@ html,body{height:100%;margin:0;overflow:hidden;background:#070b0a;color:#f2fbfa;
 body{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 #view{position:fixed;inset:0;display:block;width:100%;height:100%;touch-action:none;outline:none}
+#view.up{animation:viewUp .5s ease-out}@keyframes viewUp{from{opacity:0}}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 button:disabled{cursor:default;opacity:.45}
@@ -1425,6 +1426,7 @@ const FOG = 0x18211d, FOG_NEAR = 1, FOG_FAR = 17;
 let gfx = 2;
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const renderer = new THREE.WebGLRenderer({ canvas: $('view'), antialias: true, powerPreference: 'high-performance' });
+renderer.debug.checkShaderErrors = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);   // asking after every shader makes the page wait for it
 renderer.setClearColor(FOG);
 const scene = new THREE.Scene();
 scene.fog = new THREE.Fog(FOG, FOG_NEAR, FOG_FAR);
@@ -1675,7 +1677,7 @@ function signWords(text) {
   return text;
 }
 let PADS = { on: false };   // the controller, once the page has loaded (PAD)
-function padSigns() { keySigns.forEach(s => { s.draw(s.t.image.getContext('2d'), s.t.image.width, s.t.image.height); s.t.needsUpdate = true; }); }
+function padSigns() { dirty = true; keySigns.forEach(s => { s.draw(s.t.image.getContext('2d'), s.t.image.width, s.t.image.height); s.t.needsUpdate = true; }); }
 function signTex(text, o) {
   o = o || {};
   const draw = (g, w, h) => {
@@ -1699,16 +1701,19 @@ function digitTex(n, d) {
 }
 
 // ---- The level as meshes; rebuilt when a run with a new seed or difficulty starts ----
+var dirty = true, resting = false, hushed = false;   // (the loop's: see draw and hushSound)
 let LV = null;   // { group, dyn: [{d, mesh, frame, glow}], planks: [], waters: [], ... }
+const oldMats = [];   // the last level's materials, let go after the new one has been drawn: so their shaders aren't made again
 function boxCenter(b) { return [(b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2, (b.z0 + b.z1) / 2]; }
 function disposeLevel() {
   if (!LV) return;
   scene.remove(LV.group);
-  LV.group.traverse(o => { if (o.geometry && o.geometry !== BOX && !o.geometry.userData.shared) o.geometry.dispose(); if (o.material && o.material.userData && o.material.userData.own) { if (o.material.map) o.material.map.dispose(); o.material.dispose(); } });
+  LV.group.traverse(o => { if (o.geometry && o.geometry !== BOX && !o.geometry.userData.shared) o.geometry.dispose(); if (o.material && o.material.userData && o.material.userData.own) { if (o.material.map) o.material.map.dispose(); oldMats.push(o.material); } });
   LV = null; keySigns = [];
 }
 function ownMat(m) { m.userData.own = 1; return m; }
-function buildLevel(W) {
+function buildLevel(W) { const steps = levelSteps(W, gfx > 0); while (!steps.next().done); return LV; }
+function* levelSteps(W, mists) {
   disposeLevel();
   const G = new THREE.Group(); scene.add(G);
   LV = { group: G, W, dyn: [], planks: [], waters: [], stones: [], valves: [], lights: [], flick: [], mist: [], doors: [], lamps: [], trays: [], keypadLamp: null };
@@ -1764,17 +1769,19 @@ function buildLevel(W) {
     const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.3, 3.6, 12), MAT.dark); hub.position.set(p.cx, p.top - 1.9, p.cz); G.add(hub);
     LV.planks.push({ p, m });
   }
+  yield;
   // the pool floor, the water and the ceiling of each room (and the lobby's little pool)
   const rooms = [W.lobby].concat(W.rooms);
   const near = (R, x, z) => R.boxes.some(b => x > b.x0 - 0.4 && x < b.x1 + 0.4 && z > b.z0 - 0.4 && z < b.z1 + 0.4);
   const deco = { rub: [], flo: [], lad: [], pipe: [], buoy: [] };
   const PANEL = new THREE.PlaneGeometry(2.2, 1.1).rotateX(Math.PI / 2);
   for (const R of rooms) {
+    yield;
     const len = R.z1 - R.z0, cz = (R.z0 + R.z1) / 2;
     const hw = R.hw;
     const fl = new THREE.Mesh(BOX, MAT.floor); fl.position.set(0, FLOOR - 0.1, cz); fl.scale.set(2 * hw, 0.2, len); G.add(fl);
     const ce = new THREE.Mesh(BOX, MAT.ceil); ce.position.set(0, CEIL + 0.1, cz); ce.scale.set(2 * hw + 2, 0.2, len + 0.5); G.add(ce);
-    if (R.i >= 0 && gfx > 0) for (const [y, o, sp] of [[0.3, 0.55, 0.012], [1.3, 0.38, -0.008]]) {
+    if (R.i >= 0 && mists) for (const [y, o, sp] of [[0.3, 0.55, 0.012], [1.3, 0.38, -0.008]]) {
       // low mist lying over the water, drifting
       const mt = MIST_TEX.clone(); mt.needsUpdate = true; mt.repeat.set(hw / 7, len / 7);
       const mm = new THREE.Mesh(new THREE.PlaneGeometry(2 * hw, len).rotateX(-Math.PI / 2), ownMat(new THREE.MeshBasicMaterial({ map: mt, color: 0x4a5a52, transparent: true, opacity: o, depthWrite: false, fog: true })));   // dim grey-green so it reads against the dark
@@ -1820,6 +1827,7 @@ function buildLevel(W) {
       deco.rub.push([x, b.y1, z, rnd()]);
     }
   }
+  yield;
   // all the dressing as a handful of instanced meshes (a few draw calls for the whole level)
   const inst = (geo, mat, list, place) => { if (!list.length) return null; const im = new THREE.InstancedMesh(geo, mat, list.length); const c = new THREE.Color();
     list.forEach((e, i) => { place(e, c); im.setMatrixAt(i, m4); if (c.r + c.g + c.b < 2.99) im.setColorAt(i, c); }); im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; im.frustumCulled = false; G.add(im); return im; };   // (instances spread over the whole level: the base shape's bounds would cull them wrongly)
@@ -1842,6 +1850,7 @@ function buildLevel(W) {
   if (LV.cones) LV.cones.visible = gfx > 0;
   // signs, arrows, stones, valves, numbers, keypad, the exit
   for (const sg of W.signs) {
+    yield;
     const m = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 1.05), ownMat(new THREE.MeshBasicMaterial({ map: signTex(sg.text), color: 0x9d9a8e, fog: true })));
     m.position.set(sg.x, sg.y, sg.z); m.rotation.y = Math.PI; G.add(m);
     const rod = new THREE.Mesh(BOX, MAT.dark); rod.position.set(sg.x, (sg.y + CEIL) / 2 + 0.3, sg.z); rod.scale.set(0.04, CEIL - sg.y - 0.5, 0.04); G.add(rod);
@@ -1861,6 +1870,7 @@ function buildLevel(W) {
     G.add(g); LV.valves.push({ g, wheel, lamp });
   }
   for (const D of W.digits) {
+    yield;
     const tex = digitTex(D.n, D.d), mat = ownMat(new THREE.MeshBasicMaterial({ map: tex, color: 0xcfcbbd, fog: true }));
     // a number on every face of the pillar: front (-z), back, left, right
     const faces = [[0, -0.355, Math.PI], [0, 0.355, 0], [-0.355, 0, -Math.PI / 2], [0.355, 0, Math.PI / 2]];
@@ -1876,6 +1886,7 @@ function buildLevel(W) {
     ex.position.set(R9.cx, CORR_TOP + 3.1, R9.z1 - 0.02); ex.rotation.y = Math.PI; G.add(ex);
     const glow = new THREE.Mesh(new THREE.PlaneGeometry(8, 6), ownMat(new THREE.MeshBasicMaterial({ color: 0xffffff }))); glow.position.set(R9.cx, CORR_TOP + 2, R9.z1 + 6.95); glow.rotation.y = Math.PI; G.add(glow);
   }
+  yield;
   // the doors in each far wall: a dark frame, a lamp and an EXIT sign on every one; the shut ones are barred
   const exitTex = signTex('EXIT', { bg: '#0f6b3f', edge: '#7cf0b0', ink: '#eafff2', clean: 1 }), exitMat = ownMat(new THREE.MeshBasicMaterial({ map: exitTex, fog: true }));
   const lampMat = ownMat(new THREE.MeshBasicMaterial({ color: 0xffd27a, fog: true }));
@@ -1893,6 +1904,7 @@ function buildLevel(W) {
     // each door's lamp lights the way to it (the open one a little warmer and brighter)
     LV.lamps.push({ x: D.x, y: TOP + 4.0, z: z - 0.6, w: D.real ? 1.5 : 1.1, k: 'door', ph: 0, im: null, i: 0, col: D.real ? 0xffcf7a : 0xd8b878, cur: 1 });
   }
+  yield;
   // the lobby: two stalls and the party pad
   const L = W.lobby;
   for (const st of L.stalls) {
@@ -2005,10 +2017,10 @@ function dropSwimmer(S) { scene.remove(S.g); scene.remove(S.blob); S.blob.geomet
 // in the water, and knees that bend the wrong way.
 // (Dark Splash: lit by the working lamps too, with a cold rim so its silhouette still reads against the dark halls)
 function makeMonster() {
-  const M = FIG.monster(); scene.add(M.g);
-  return Object.assign(M, { aL: M.arms[0].sh, aR: M.arms[1].sh, ph: Math.random() * 6, walk: 0, lean: 0, open: 0, x: 0, z: 0, h: 0, y: 0, init: false,
-    st: -1, stT: 0, tw: 1.5, twT: 0, twA: 0, spd: 0, wake: 0 });
+  return dressMonster(FIG.monster());
 }
+const newPose = () => ({ ph: Math.random() * 6, walk: 0, lean: 0, open: 0, x: 0, z: 0, h: 0, y: 0, init: false, st: -1, stT: 0, tw: 1.5, twT: 0, twA: 0, spd: 0, wake: 0 });
+function dressMonster(M) { scene.add(M.g); return Object.assign(M, { aL: M.arms[0].sh, aR: M.arms[1].sh }, newPose()); }
 // st: the monster's state (see monStep); scare: 0..1 when it's right in your face
 function poseMonster(M, x, z, h, st, dt, scare) {
   const t = performance.now() / 1000 + M.ph;
@@ -2296,17 +2308,19 @@ const G = {
   body: newBody(0, TOP, -21), yaw: Math.PI * 0, pitch: -0.12, sel: 0, aiming: false, aimT: 0, eHeld: false, eAct: '', crouch: false, sprintT: false, crouchT: false,
   tpSeen: 0, runG: -1, lastNoise: 0, rings: [], clock: 0, ready: false, panel: '', snaps: [null, null, null, null], scare: null, prevSt: 0, specI: 0,
   sendT: 0, repT: 0, acts: [], ai: 0, banked: { g: -1, n: 0, rv: 0, cl: 0 }, packed: { g: -1, inv: null, used: null }, inAt: 0, paid: 0, reported: -1, ghosts: [], chat: [], chatId: 0, ping: null, pingId: 0,
-  heartT: 0, dripT: 2, toastT: 0, lastValves: 0, lastDoor: 0, lastKb: 0, kpCode: '', noiseShow: 0, noiseLbl: 'Silent', menuT: 0, others: new Map(), monViews: [], lastCp: 0, sawWon: -1
+  heartT: 0, dripT: 2, toastT: 0, lastValves: 0, lastDoor: 0, lastKb: 0, kpCode: '', noiseShow: 0, noiseLbl: 'Silent', menuT: 0, simT: 0, others: new Map(), monViews: [], lastCp: 0, sawWon: -1
 };
 G.V = G.S;
 Object.assign(G, { tipQ: [], tipT: 0, tipGap: 0, tipK: '', pred: null, inp: null, noiseCls: '', moveT: 0, ambT: 8 });
 let ME = null;   // my swimmer mesh
 function ensureWorld(df, seed) {
+  if (warm) finishWarm();   // whatever needs the world now gets all of it
   const k = df + ':' + seed; if (G.Wk === k && G.W) return;
   G.W = buildWorld(df, seed); G.Wk = k; buildLevel(G.W);
-  G.monViews.forEach(m => scene.remove(m.g)); G.monViews = [];
+  // the monster's shape is the same in every world: the one there is goes back to how it started
+  G.monViews.forEach(M => { M.g.visible = false; Object.assign(M, newPose()); });
 }
-ensureWorld(1, 0);
+G.W = buildWorld(1, 0);   // the rules' world at once (it is quick); its meshes, the monster and the shaders behind the menu (warming)
 
 // ---- Online rooms (Firebase Realtime Database, same project and rules as the other games) ----
 // Rooms live under rooms/hp-<code>. Each player writes only their own node players/<uid>, which must always hold
@@ -2526,7 +2540,11 @@ function enterPlay(online) {
   ensureWorld(1, 0);
   const sp = G.W.lobby.spawn; G.body = newBody(sp.x + (Math.random() * 3 - 1.5), sp.y, sp.z); G.yaw = 0; G.pitch = -0.12;   // facing the glowing ring, not the wall
   G.tpSeen = 0; G.runG = -1; G.lastNoise = 0; G.rings.length = 0; G.snaps = [null, null, null, null];
-  if (!ME) ME = makeSwimmer(colorOf(myUid()), true, LK.wire && LK.wire()); else ME.cm.color.set(colorOf(myUid()));
+  if (!ME) {
+    const c = colorOf(myUid()), w = (LK.wire && LK.wire()) || '';
+    if (spare && spare.c === c && spare.w === w) ME = spare.S; else { if (spare) dropSwimmer(spare.S); ME = makeSwimmer(c, true, w); }
+    spare = null;
+  } else ME.cm.color.set(colorOf(myUid()));
   if (!online) { G.host = true; G.S = newState(); G.S.pl.me = newPlayerRec(myName()); G.S.pl.me.pack = parsePack(packStr()); G.S.pl.me.up = upStr(SAVE.up); G.V = G.S; G.hostUid = 'me'; }
   lockPointer();
   renderHotbar(); renderTeam();
@@ -2762,7 +2780,7 @@ const pingList = [];
 function addPing(u, n, k, x, y, z) { for (let i = pingList.length - 1; i >= 0; i--) if (pingList[i].u === u) { pingList[i].el.remove(); pingList.splice(i, 1); } const el = document.createElement('div'); el.className = 'pg' + (k === 3 ? ' danger' : ''); el.textContent = PINGS[k] || 'HERE'; $('tags').appendChild(el); pingList.push({ u, x, y: y + 0.4, z, t: performance.now(), el }); }
 
 // ---- Panels ----
-function closePanels() { ['party', 'shop', 'keypad', 'settings', 'pause', 'nhelp'].forEach(id => $(id).hidden = true); if (G.panel === 'chat') closeChat(); G.panel = ''; lockPointer(); }
+function closePanels() { hushSound(false); ['party', 'shop', 'keypad', 'settings', 'pause', 'nhelp'].forEach(id => $(id).hidden = true); if (G.panel === 'chat') closeChat(); G.panel = ''; lockPointer(); }
 function openPanel(id) { closePanels(); G.panel = id; $(id).hidden = false; if (document.pointerLockElement) document.exitPointerLock(); }
 // a phone that leaves the app comes back to the pause menu, so a call never costs a solo game (online never pauses)
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&matchMedia('(pointer:coarse)').matches&&G.mode === 'play' && !G.online && !G.panel)openPause()});
@@ -2878,7 +2896,7 @@ function openSettings() {
 }
 $('setBtn').onclick = () => { $('settings').hidden = false; openSettings(); G.panel = G.mode === 'play' ? 'settings' : ''; $('menu').hidden = G.mode !== 'menu' ? true : false; };
 $('setClose').onclick = () => { $('settings').hidden = true; if (G.mode === 'play') closePanels(); else G.panel = ''; };
-function applyGfx() { gfx = SET.gfx; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, gfx >= 2 ? 2 : gfx === 1 ? 1.25 : 0.8)); G.fogK = null; drops.visible = gfx > 0; if (LV && LV.cones) LV.cones.visible = gfx > 0; resize(); }
+function applyGfx() { dirty = true; gfx = SET.gfx; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, gfx >= 2 ? 2 : gfx === 1 ? 1.25 : 0.8)); G.fogK = null; drops.visible = gfx > 0; if (LV && LV.cones) LV.cones.visible = gfx > 0; resize(); }
 // results
 $('again').onclick = () => { if (!G.host) { $('resMsg').textContent = 'Waiting for the host…'; return; } $('result').hidden = true; G.panel = ''; hostStartRun(G.S.df); lockPointer(); };
 $('toLobby').onclick = () => {
@@ -2898,16 +2916,16 @@ function showResult() {
   $('resMsg').textContent = V.df === 1 && !hardUnlocked(SAVE) ? 'Beat Normal ' + Math.min(2, SAVE.nw) + '/2 to open Hard.' : '';
 }
 // menu buttons
-$('solo').onclick = () => { audioInit(); saveName(); enterPlay(false); };
-$('quick').onclick = () => { audioInit(); saveName(); goOnline('quick'); };
+$('solo').onclick = () => { audioInit(); saveName(); whenBuilt(() => enterPlay(false)); };
+$('quick').onclick = () => { audioInit(); saveName(); whenBuilt(() => goOnline('quick')); };
 $('joinRoom').onclick = () => {
   audioInit(); saveName();
   let r = $('room').value.trim().toLowerCase().replace(/^#?hp-/, '').replace(/[^a-z0-9-]/g, '').slice(0, 17);
   const typed = r;
   if (!r) { r = String(Math.floor(1000 + Math.random() * 9000)); $('room').value = r; }
-  goOnline('hp-' + r).then(() => window.NetKeep&&NetKeep.alone&&NetKeep.alone(typed, () => Net.refs ? G.others.size : -1));
+  whenBuilt(() => goOnline('hp-' + r).then(() => window.NetKeep&&NetKeep.alone&&NetKeep.alone(typed, () => Net.refs ? G.others.size : -1)));
 };
-$('rejoin').onclick = () => { const L = json(store.get('hushpools:last')); if (L && L.room) { audioInit(); saveName(); goOnline(L.room); } };
+$('rejoin').onclick = () => { const L = json(store.get('hushpools:last')); if (L && L.room) { audioInit(); saveName(); whenBuilt(() => goOnline(L.room)); } };
 function saveName() { const n = myName(); store.set('hushpools:name', n); }
 function renderMenuExtras() {
   $('menuWallet').innerHTML = '<b>' + SAVE.coins + '</b> coins · ' + SAVE.esc + ' escape' + (SAVE.esc === 1 ? '' : 's') + (SAVE.best ? ' · best ' + fmtT(SAVE.best) : '');
@@ -3032,23 +3050,116 @@ function doorCheck() {
 
 // ---- The loop ----
 let last = performance.now(), frameN = 0;
+// Alone, one picture moves the game on by up to MOST seconds, in steps of at most TICK, so a slow computer doesn't run it in slow
+// motion. In a room it is one step of at most TICK, as it always was: what the host is sent and judges stays the same.
+const TICK = 0.05, MOST = 0.15, ticks = dt => Math.max(1, Math.ceil(dt / TICK - 1e-6));
 const tmpV = new THREE.Vector3(), tmpV2 = new THREE.Vector3();
-function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
+function resize() { dirty = true; renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
 addEventListener('resize', resize);
 let attract = null;
 function startAttract() { const S = newState(); S.df = 1; S.seed = 1; S.ph = 'run'; S.mons = spawnMons(G.W, S, 0); attract = { S, t: 0 }; }
 function frame(now) {
   requestAnimationFrame(frame); PAD.poll();
-  const dt = Math.min(0.05, (now - last) / 1000); last = now; frameN++;
+  const dt = Math.min(G.online ? TICK : MOST, (now - last) / 1000); last = now; frameN++;
   U.time.value += dt;
-  if (G.mode === 'menu') { menuFrame(dt); renderer.render(scene, camera); return; }
+  if (warm) { warmFrame(dt); return; }
+  if (tail) tailFrame(dt);
+  if (G.mode === 'menu') { restDrawing(false); menuFrame(dt); draw(); return; }
   if (!halted()) playFrame(dt);
-  renderer.render(scene, camera);
+  // behind the pause menu (alone), in a run or in the lobby: the picture on the screen stays, and is only drawn again if something changes it
+  restDrawing(!G.online && ['pause', 'settings', 'nhelp', 'party'].includes(G.panel) && G.V.ph !== 'won');
+  if (!resting || dirty) draw();
+}
+function draw() { dirty = false; renderer.render(scene, camera); if (oldMats.length) oldMats.splice(0).forEach(m => m.dispose()); }
+function restDrawing(on) {
+  if (on !== resting) { resting = on; if (window.AutoRes) AutoRes.hold(on); }   // pictures not drawn say nothing about how fast this computer draws
+  // the hum and the drips stop behind the pause menu too (not behind Settings or Party, where you listen to what you change)
+  hushSound(on && (G.panel === 'pause' || G.panel === 'nhelp'));
+}
+function hushSound(on) { if (on === hushed) return; hushed = on; if (AU.ctx) { if (on) AU.ctx.suspend(); else AU.ctx.resume(); } }
+for (const ev of ['input', 'change', 'click']) addEventListener(ev, () => { dirty = true; }, true);
+$('view').addEventListener('webglcontextrestored', () => { dirty = true; });
+// a solo game in a tab you can't see is stopped (no frames come), so its sound stops too; the next frame brings it back
+document.addEventListener('visibilitychange', () => { if (document.hidden && G.mode === 'play' && !G.online) hushSound(true); });
+
+// ---- Built behind the menu ----
+// The menu works at once. The level's meshes, the monster, your swimmer and the shaders are made in small steps behind it
+// (about 10 ms a frame; 45 ms once you have pressed a button that needs them), and the picture fades in when they stand.
+const WAIT = {};   // a step that is waiting for the graphics card: no more of them this frame
+let warm = warming(), spare = null, wanted = null, playable = false, tail = null;
+function whenBuilt(fn) { if (!warm) return fn(); const already = wanted; wanted = fn; setMsg('Loading the pools\u2026'); if (!already) soon.port2.postMessage(0); }
+const soon = new MessageChannel();
+soon.port1.onmessage = () => { if (warm && wanted) { warmRun(45); if (warm) soon.port2.postMessage(0); } };
+function* warming() {
+  yield* levelSteps(G.W, true); G.Wk = '1:0';
+  yield;
+  const c = colorOf(myUid()), w = (LK.wire && LK.wire()) || '';
+  spare = { c, w, S: makeSwimmer(c, true, w) }; spare.S.g.visible = spare.S.blob.visible = false;
+  yield;
+  yield* firstDraw(scene);
+  playable = true;   // enough to go in (the lobby has no monster): somebody waiting goes now, the rest follows (tail)
+  const M = yield* FIG.monsterSteps();
+  if (G.monViews.length) return;   // a run already needed one, so it has been made
+  G.monViews.push(dressMonster(M)); M.g.visible = false;
+  yield;
+  yield* firstDraw(M.g);
+}
+// One thing of every kind (and the monster and you, the big shapes) goes to the graphics card one at a time, into a
+// picture 4 dots wide, so the first real picture doesn't stop the page making every shader at once. The rest is sent as it
+// comes into view, as before. Behind the menu, only a couple are sent ahead of the card.
+function* firstDraw(what) {
+  const gl = renderer.getContext(), dot = new THREE.WebGLRenderTarget(4, 4), marks = [];
+  const list = [], mine = []; scene.traverse(o => { if (o.material) list.push(o); }); what.traverse(o => { if (o.material) mine.push(o); });
+  // objects with the same kind share one shader (near enough: a wrong guess only puts two new ones in a lot)
+  const kind = o => { const m = o.material; return [o.type, m.isShaderMaterial ? m.uuid : m.type, !!m.map, m.vertexColors, m.transparent, m.fog, !!m.defines, m.skinning, !!o.instanceColor].join(); };
+  const seen = new Set(), todo = mine.filter(o => { const k = kind(o), first = !seen.has(k); seen.add(k); return first || o.isSkinnedMesh; });
+  const behind = n => { while (marks.length && (gl.isContextLost() || gl.getSyncParameter(marks[0], gl.SYNC_STATUS) === gl.SIGNALED)) gl.deleteSync(marks.shift()); return marks.length > n; };
+  try {
+    for (const one of todo) {
+      while (!wanted && behind(1)) yield WAIT;   // (somebody waiting to play doesn't wait for the card)
+      const was = new Map(), show = (o, v) => { if (!was.has(o)) was.set(o, [o.visible, o.frustumCulled]); o.visible = v; };
+      for (const o of list) show(o, false);
+      show(one, true); one.frustumCulled = false; for (let p = one.parent; p && p !== scene; p = p.parent) show(p, true);
+      try { renderer.setRenderTarget(dot); renderer.render(scene, camera); if (gl.fenceSync) marks.push(gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0)); gl.flush(); }
+      finally { renderer.setRenderTarget(null); for (const [o, [v, f]] of was) { o.visible = v; o.frustumCulled = f; } }
+      yield;
+    }
+    while (!wanted && behind(0)) yield WAIT;
+  } finally { marks.forEach(m => gl.deleteSync(m)); dot.dispose(); }
+}
+function warmRun(ms) {
+  if (window.AutoRes) AutoRes.hold(true);
+  const end = performance.now() + ms;
+  try { do { if (playable && wanted) { tail = warm; warmDone(true); break; } const r = warm.next(); if (r.done) { warmDone(true); break; } if (r.value === WAIT) break; } while (performance.now() < end); }
+  catch (e) { console.error(e); warm = null; G.Wk = ''; ensureWorld(1, 0); warmDone(); }
+}
+// what was left for after the start: a little each picture (2 ms, 6 on a slow computer), once you've been in a second
+function tailFrame(dt) {
+  if (G.mode === 'play' && performance.now() - G.inAt < 1000) return;
+  const end = performance.now() + (dt > 0.03 ? 6 : 2);
+  try { do { const r = tail.next(); if (r.done) { tail = null; break; } if (r.value === WAIT) break; } while (performance.now() < end); }
+  catch (e) { console.error(e); tail = null; }
+}
+function warmFrame(dt) {
+  if (!wanted) warmRun(10);
+  if ((G.menuT += dt) > 1) { G.menuT = 0; renderMenuExtras(); }
+}
+// all of it, now (something asked for the world before it stood)
+function finishWarm() {
+  const steps = warm; warm = null;   // (the drawing by lots is left out: the next picture does it all)
+  if (!G.Wk) { for (let r = steps.next(); !r.done; r = steps.next()) if (G.Wk) break; steps.return(); }
+  warmDone();
+}
+// now: nothing is in the middle of using the world, so the button that was waiting can act at once
+function warmDone(now) {
+  warm = null; dirty = true; $('view').classList.add('up');
+  if (window.AutoRes) AutoRes.hold(false);
+  const fn = wanted; wanted = null; if (fn) { setMsg(''); if (now) fn(); else setTimeout(fn, 0); }
 }
 function menuFrame(dt) {
   if (!attract) startAttract();
   const A = attract; A.t += dt; A.S.t += dt;
-  for (const m of A.S.mons) monStep(A.S, G.W, m, dt);
+  for (let n = ticks(dt), i = 0; i < n; i++) for (const m of A.S.mons) monStep(A.S, G.W, m, Math.min(TICK, dt - i * TICK));
   updateDyn(G.W, A.t, dt, [], A.S);
   const a = A.t * 0.05;
   camera.position.set(Math.sin(a) * 6, 2.6 + Math.sin(a * 0.7) * 0.4, 6 + (A.t * 0.4) % 30);
@@ -3072,8 +3183,17 @@ function inputVec() {
   return { mx: fx * f + rx * s, mz: fz * f + rz * s, l: Math.min(1, l) };
 }
 function playFrame(dt) {
-  const W = G.W, me = myRec();
   if (G.online && Net.refs) { if (frameN % 30 === 0) onlineTick(); }
+  let it = null;
+  for (let n = ticks(dt), i = 0, left = dt; i < n; i++) { const h = Math.min(TICK, left); left -= h; it = playStep(h); }
+  // draw
+  drawWorld(dt, it);
+  drawHud(dt, it);
+}
+// one step of the game
+function playStep(dt) {
+  G.simT += dt;   // seconds played (it stands still when the run does; the speed check reads it)
+  const W = G.W, me = myRec();
   // the host runs the run
   if (G.host) hostFrame(dt);
   const V = G.V;
@@ -3136,9 +3256,7 @@ function playFrame(dt) {
   if (G.online && !G.host && performance.now() - Net.hbT > 1500) Net.upd(nodeBase());
   // things that happened in the run
   runEvents(dt);
-  // draw
-  drawWorld(dt, it);
-  drawHud(dt, it);
+  return it;
 }
 function sendReport() {
   const rep = { x: G.body.x, y: G.body.y, z: G.body.z, my: G.body.my, li: G.body.li, lv: G.body.lv, tp: G.tpSeen };
@@ -3358,7 +3476,7 @@ function drawWorld(dt, it) {
   // thrown things: mine straight away, everyone's from the host
   for (let i = G.ghosts.length - 1; i >= 0; i--) {
     const gh = G.ghosts[i]; gh.age += dt; let end = '';
-    for (let s = 0; s < 3 && (!end || end === 'skip'); s++) end = stepProj(W, gh, dt / 3);
+    for (let s = 0, n = 3 * ticks(dt); s < n && (!end || end === 'skip'); s++) end = stepProj(W, gh, dt / n);
     gh.m.position.set(gh.x, gh.y, gh.z); gh.m.rotation.x += dt * 9;
     if ((end && end !== 'skip') || gh.age > 6) { gh.m.visible = false; G.ghosts.splice(i, 1); }
   }
@@ -3369,7 +3487,7 @@ function drawWorld(dt, it) {
     seen.add(pr.id); let pv = G.projViews.get(pr.id);
     if (!pv) { pv = { m: projMesh(pr.k), x: pr.x, y: pr.y, z: pr.z, vx: pr.vx, vy: pr.vy, vz: pr.vz, k: pr.k, skips: 3, sx: pr.x }; G.projViews.set(pr.id, pv); }
     if (pv.sx !== pr.x || pv.sy !== pr.y) { Object.assign(pv, { x: pr.x, y: pr.y, z: pr.z, vx: pr.vx, vy: pr.vy, vz: pr.vz, sx: pr.x, sy: pr.y }); }
-    stepProj(W, pv, dt); pv.m.position.set(pv.x, pv.y, pv.z);
+    for (let n = ticks(dt), i = 0; i < n; i++) stepProj(W, pv, dt / n); pv.m.position.set(pv.x, pv.y, pv.z);
   }
   for (const [id, pv] of G.projViews) if (!seen.has(id)) { pv.m.visible = false; G.projViews.delete(id); }
   // toys on the floor, flares burning
@@ -3606,7 +3724,7 @@ requestAnimationFrame(t => { last = t; frame(t); });
 // Test hook (automated browsers only)
 // for the Locker: put on what is worn now, and what it needs from the page
 LK.game = { again() { if (ME) { const f = ME.face; dropSwimmer(ME); ME = makeSwimmer(colorOf(myUid()), true, LK.wire()); ME.face = f; if (G.mode !== 'play') ME.g.visible = false; } }, FIG, LAMPU, scene, camera, reduced: REDUCED, myColor: () => colorOf(myUid()), get ME() { return ME; }, get mode() { return G.mode; } };
-if (navigator.webdriver) window.__hp = { poseMonster, G, Net, get ME() { return ME; }, SAVE: () => SAVE, get S() { return G.S; }, get V() { return G.V; }, get W() { return G.W; }, hostStartRun, enterPlay, toMenu, keys, TUNING, stepPlayer, newBody, camera, renderer, scene, setYaw(y, p) { G.yaw = y; if (p != null) G.pitch = p; },
+if (navigator.webdriver) window.__hp = { poseMonster, G, Net, get ME() { return ME; }, SAVE: () => SAVE, get S() { return G.S; }, get V() { return G.V; }, get W() { return warm ? null : G.W; }, hostStartRun, enterPlay, toMenu, keys, TUNING, stepPlayer, newBody, camera, renderer, scene, setYaw(y, p) { G.yaw = y; if (p != null) G.pitch = p; },
   tp(x, y, z) { const li = G.body.li; G.body = newBody(x, y, z); G.body.li = li; const P = G.S.pl[myUid()]; if (P) { P.x = x; P.y = y; P.z = z; P.has = false; P.unsup = 0; } }, jump() { jumpQ = true; }, useItem, pressE, sel(i) { G.sel = i; }, openParty, openShop, buildLevel,
   hold(on) { G.hold = !!on; }, SET, renderNoiseHelp, predictLanding, landNoise };
 </script>
