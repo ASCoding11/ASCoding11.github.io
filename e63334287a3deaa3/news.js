@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.188.52', title: 'Deepword: “Did you mean” stays in view while you type', kind: 'fix',
+     tags: ['Deepword'], items: [
+      'Play sideways and the prompt, your answer and any suggestion all fit above the keyboard',
+      'Upright, your depth and points stay readable with the keyboard open']},
     {date: '2026-12-24', version: '2.188.51', title: 'Tumble Trials: see your bean at the start', kind: 'fix',
      tags: ['Tumble Trials'], items: [
       'The start arch no longer blocks the view on upright phones when you start from the back rows.']},

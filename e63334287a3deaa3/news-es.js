@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Deepword: “Did you mean” stays in view while you type": "Deepword: «¿Quisiste decir…?» queda a la vista mientras escribes",
+    "Deepword": "Deepword",
+    "Play sideways and the prompt, your answer and any suggestion all fit above the keyboard": "Juega en horizontal: la consigna, tu respuesta y las sugerencias caben sobre el teclado",
+    "Upright, your depth and points stay readable with the keyboard open": "En vertical, la profundidad y los puntos se leen bien con el teclado abierto",
     "Tumble Trials: see your bean at the start": "Tumble Trials: ve a tu frijol en la salida",
     "Tumble Trials": "Tumble Trials",
     "The start arch no longer blocks the view on upright phones when you start from the back rows.": "El arco de salida ya no tapa la vista en móviles en vertical si sales desde atrás.",
