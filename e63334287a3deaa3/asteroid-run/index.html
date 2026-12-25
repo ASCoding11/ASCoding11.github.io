@@ -201,6 +201,8 @@ body.halves #tL,body.halves #tR{display:none}
 .tb.on{background:rgba(182,255,59,.55)}
 .tb svg{width:34px;height:34px}
 #tL,#tR{bottom:calc(20px + env(safe-area-inset-bottom,0px));width:84px;height:84px;border-radius:22px}
+#tL::before,#tR::before{content:'';position:absolute;inset:-14px -5px -20px -16px}   /* a thumb that lands beside them still counts */
+#tR::before{inset:-14px -20px -20px -5px}
 #tL{left:calc(16px + env(safe-area-inset-left,0px))}
 #tR{left:calc(110px + env(safe-area-inset-left,0px))}
 #tJ{right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(22px + env(safe-area-inset-bottom,0px));width:100px;height:100px;border-radius:50%;font-size:17px;background:rgba(182,255,59,.8);color:var(--ink)}
@@ -209,7 +211,7 @@ body.halves #tL,body.halves #tR{display:none}
 #tA.ready{background:rgba(63,224,255,.75);color:var(--ink)}
 #halfHint{position:absolute;left:50%;bottom:calc(140px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);font:900 12px var(--f-b);color:#fff;background:rgba(11,13,38,.7);padding:3px 10px;border-radius:9px;white-space:nowrap;pointer-events:none}
 body:not(.halves) #halfHint{display:none}
-body.touch #hint,body.touch .kbonly{display:none}
+body.touch:not(.pad) #hint,body.touch .kbonly:not(#hint){display:none}
 @media (max-width:420px){
   .chars button canvas{width:38px;height:38px}
   .chars button b{font-size:11px}
@@ -229,7 +231,7 @@ body.touch #hint,body.touch .kbonly{display:none}
     <div class="pill" id="abil" hidden><i></i><small>Bridge</small></div>
     <div id="pop"></div>
     <div id="banner"><b></b><span></span></div>
-    <div id="hint" class="kbonly"><span><kbd data-kb="left right" data-kb-short data-kb-sep=" ">A D</kbd> sidestep</span><span><kbd data-kb="jump" data-kb-short>Space</kbd> jump (hold for higher)</span><span id="hintA" hidden><kbd data-kb="ability" data-kb-short>S</kbd> bridge</span><span><kbd data-kb="restart" data-kb-short>R</kbd> restart</span><span><kbd>Esc</kbd> pause</span></div>
+    <div id="hint" class="kbonly"><span><kbd data-kb="left right" data-pad-name="stick" data-kb-short data-kb-sep=" ">A D</kbd> sidestep</span><span><kbd data-kb="jump" data-pad-name="a" data-kb-short>Space</kbd> jump (hold for higher)</span><span id="hintA" hidden><kbd data-kb="ability" data-pad-name="x" data-kb-short>S</kbd> bridge</span><span><kbd data-kb="restart" data-pad-name="y" data-kb-short>R</kbd> restart</span><span><kbd data-pad-name="menu">Esc</kbd> pause</span></div>
   </div>
   <div id="touch" aria-hidden="true">
     <div id="tSteer"></div>
@@ -277,6 +279,7 @@ body.touch #hint,body.touch .kbonly{display:none}
             <li><b>Endless</b>: the tunnel never ends, keeps speeding up and changes zone every few hundred metres. Keep picking up crystals for a streak. Once a run you can spend ◆15 to carry on after a fall. The Daily run is the same tunnel for everyone, all day.</li>
             <li><b>Crystals</b> unlock runners early and buy trails.</li>
             <li class="kbonly"><b>Keys</b>: A / D or the arrow keys sidestep, Space, W or the up arrow jumps, S, the down arrow or Shift is Spool's bridge, R restarts, Esc pauses. Change them under Controls.</li>
+            <li id="padHelp"><b>Controller</b>: the left stick or the D-pad sidesteps, <kbd>A</kbd> or <kbd>RT</kbd> jumps, <kbd>X</kbd> is Spool’s bridge, <kbd>Y</kbd> restarts and <kbd>Menu</kbd> pauses.</li>
             <li id="touchNote" hidden><b>Touch</b>: the arrow buttons (or the two halves of the screen, in Settings) sidestep, the green button jumps (hold it for a bigger jump), the blue button is Spool's bridge, and the top-left button pauses.</li>
           </ul>
         </details>
@@ -299,6 +302,7 @@ body.touch #hint,body.touch .kbonly{display:none}
     <div class="card">
       <h2>Paused</h2>
       <p class="sub" id="pauseSub"></p>
+      <div data-pad-list hidden></div>
       <div class="stack">
         <button class="btn big lime" id="resume" type="button">Resume</button>
         <button class="btn alt" id="restartBtn" type="button">Restart</button>
@@ -336,6 +340,7 @@ body.touch #hint,body.touch .kbonly{display:none}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
 <script src="../autores.js"></script>
 <script src="../keybinds.js"></script>
+<script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
 <script src="../chromaflage/shapes.js"></script> <!-- the shape tools the models are made with -->
 <script src="tiles.js"></script>
 <script src="space.js"></script>
@@ -1173,13 +1178,25 @@ const KB=Keybinds.create({
 });
 const playing=()=>G.mode==='level'||G.mode==='endless';
 const _in={x:0,j:false,a:false};
+// controllers (../controls.js), read at the top of every frame
+const padIn={x:0,l:false,r:false,jump:0,ability:0};
+const PAD=Controls.pad({
+  playing:()=>playing()&&!G.overlay,
+  move:x=>{padIn.x=x<-.36?-1:x>.36?1:0},
+  buttons:{a:'jump',rt:'jump',rb:'jump',up:'jump',x:'ability',b:'ability',lt:'ability',y:'restart',left:'l',right:'r'},
+  press:(k,on)=>{if(k==='restart'){if(on)retry()}else if(k==='l'||k==='r')padIn[k]=on;else padIn[k]=Math.max(0,padIn[k]+(on?1:-1))},
+  table:'#padHelp kbd',labels:{move:'Sidestep',jump:'Jump',ability:'Ability',restart:'Restart'},
+  pause:pauseSoon,resume,
+  first:'#resume,#storyGo,#resBtns button,#lvInfo .btn,#contBtn',
+  change:on=>{if(on)initAudio()}
+});
 function input(){
   if(G.demo)return G.demo.inp;
   if(G.auto)return G.auto.inp;
   let x=0;
-  if(KB.held('left',keys)||tIn.l||tIn.hl>0)x-=1;
-  if(KB.held('right',keys)||tIn.r||tIn.hr>0)x+=1;
-  _in.x=x;_in.j=KB.held('jump',keys)||tIn.j;_in.a=KB.held('ability',keys)||tIn.a;
+  if(KB.held('left',keys)||tIn.l||tIn.hl>0||padIn.l||padIn.x<0)x-=1;
+  if(KB.held('right',keys)||tIn.r||tIn.hr>0||padIn.r||padIn.x>0)x+=1;
+  _in.x=x;_in.j=KB.held('jump',keys)||tIn.j||padIn.jump>0;_in.a=KB.held('ability',keys)||tIn.a||padIn.ability>0;
   return _in;
 }
 
@@ -1309,6 +1326,7 @@ function enterPlay(){
   const h=$('hint');h.classList.remove('gone');clearTimeout(hintTimer);hintTimer=setTimeout(()=>h.classList.add('gone'),4500);
   updateHud(true);
 }
+function retry(){if(G.dying&&G.mode==='endless')return;G.dying=null;restart()}
 function restart(){if(G.mode==='level'){G.tries++;startLevel(G.li,true)}else if(G.mode==='endless'){endEndless(true);startEndless(!!G.daily)}}
 function onDie(){
   sfx.die();
@@ -1356,6 +1374,8 @@ let pausedAt=0;
 function showPause(){if(!playing()||G.overlay||G.dying||G.finAt)return;G.paused=true;showOverlay('pause');
   $('pauseSub').textContent=G.mode==='level'?'Level '+LABEL[G.li]+' · '+LEVELS[G.li].n+' · try '+G.tries:(G.daily?'Daily run':'Endless')+' · '+fmtM(G.s.d)+' so far';
   $('toMap').hidden=G.mode!=='level';pausedAt=performance.now()}
+// you left while falling: the next try starts paused
+function pauseSoon(){showPause();G.wantPause=playing()&&!!G.dying}
 function resume(){if(G.overlay!=='pause')return;G.paused=false;showOverlay(null);G.hold=Math.max(G.hold,.3)}
 // Dispatch's lines when a zone is played for the first time (and from the map)
 let storyGo=null;
@@ -1397,7 +1417,7 @@ function showResults(){
     addBtn(row,'Menu','btn alt',toMenu);
     if(G.cont){const ok=wallet()>=CONT_COST;const cb=addBtn(row,'Continue ◆'+CONT_COST,'btn cyan',continueRun);cb.disabled=!ok;if(!ok)cb.title='Not enough crystals'}
   }
-  $('resKey').textContent=touchUI?'Tap outside the card to retry':'Space or Enter: '+(b.firstChild?TX(b.firstChild.textContent):'')+' · R: retry';
+  $('resKey').textContent=PAD.on?'':touchUI?'Tap outside the card to retry':'Space or Enter: '+(b.firstChild?TX(b.firstChild.textContent):'')+' · R: retry';
   G.resAt=performance.now();showOverlay('results');
 }
 // Endless: one continue per run, for a few crystals, straight from the score
@@ -1552,8 +1572,10 @@ function events(s){
 const _w={};
 function runnerPos(){const s=G.s;AR.wallAt(G.W,s.u,_w,true);return {x:_w.x+_w.nx*s.h,y:_w.y+_w.ny*s.h,z:-s.d,w:_w}}
 function update(dt){
+  PAD.poll();
   const s=G.s;if(!s)return;
   const now=performance.now();
+  if(G.wantPause&&!G.dying){G.wantPause=false;if(!G.overlay)showPause()}
   if(G.dying){
     const D=G.dying;D.t+=dt;
     if(D.t>=D.dur){G.dying=null;
@@ -1657,13 +1679,16 @@ addEventListener('keydown',e=>{
   if(c==='Space'||KB.actionsFor(c).length)e.preventDefault();
   keys[c]=true;if(e.repeat)return;
   if(G.overlay)return;
-  if(KB.is('restart',c)){if(G.dying&&G.mode==='endless')return;G.dying=null;restart()}
+  if(KB.is('restart',c))retry();
 });
 addEventListener('keyup',e=>{keys[e.code]=false});
-addEventListener('blur',()=>{for(const k in keys)keys[k]=false;tIn.l=tIn.r=tIn.j=tIn.a=false;tIn.hl=tIn.hr=0;if(playing()&&!G.overlay&&!G.s.fin&&!G.s.dead&&!G.dying)showPause()});
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing()&&!G.overlay&&!G.s.fin&&!G.s.dead&&!G.dying)showPause()});
+Controls.letGo(()=>{for(const k in keys)keys[k]=false;steerOff();tIn.j=tIn.a=false;tIn.hl=tIn.hr=0});
+addEventListener('blur',()=>{if(playing()&&!G.overlay)pauseSoon()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing()&&!G.overlay)pauseSoon()});
 $('keysMenu').addEventListener('click',()=>KB.open());$('keysPause').addEventListener('click',()=>KB.open());
 
+// the arrows are one pad: a thumb may slide from one to the other
+const steerOff=Controls.pair($('tL'),$('tR'),v=>{tIn.l=v<0;tIn.r=v>0;if(v)initAudio()});
 // touch: arrow buttons (or the screen halves), a jump button and (for Spool) an ability button, only on touch screens
 function setTouchUI(on){touchUI=on;document.body.classList.toggle('touch',on);$('touchNote').hidden=!on;$('tmRow').hidden=!on;applyTm()}
 function applyTm(){document.body.classList.toggle('halves',touchUI&&set.tm==='halves');document.querySelectorAll('#tmSeg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===set.tm)))}
@@ -1673,8 +1698,6 @@ addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&!touchUI)setTouch
     el.addEventListener('pointerdown',e=>{e.preventDefault();initAudio();ids.add(e.pointerId);try{el.setPointerCapture(e.pointerId)}catch(_){}el.classList.add('on');down()});
     const fin=e=>{if(!ids.delete(e.pointerId))return;if(!ids.size){el.classList.remove('on');if(up)up()}};
     el.addEventListener('pointerup',fin);el.addEventListener('pointercancel',fin);el.addEventListener('lostpointercapture',fin);el.addEventListener('contextmenu',e=>e.preventDefault())};
-  btn('tL',()=>{tIn.l=true},()=>{tIn.l=false});
-  btn('tR',()=>{tIn.r=true},()=>{tIn.r=false});
   btn('tJ',()=>{tIn.j=true},()=>{tIn.j=false});
   btn('tA',()=>{tIn.a=true},()=>{tIn.a=false});
   btn('tP',()=>{if(playing()&&!G.overlay)showPause()});
