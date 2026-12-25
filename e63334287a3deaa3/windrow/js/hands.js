@@ -82,16 +82,42 @@
     return badge(P, 0.002, 0.026, skin(P, u, function (x, y, z, nx, ny, nz) { return z > 0.060 ? [CC, LAY.cloth] : dipped(Math.max(x < -0.050 ? step(-0.026, -0.034, z) : step(-0.070, -0.078, z), step(-0.10, -0.45, ny))); }));
   }
   var MADE = {}, SKIN = {}, HANDS = WR.HANDS = [];   // (HANDS: every glove and sleeve made, for locker.js, which dresses them)
+  /* The gloves take a while to shape and are only seen in play, so hand() gives out a mesh with an empty geometry and
+     leaves a job here that fills it (empty, but with every attribute a glove has, so the shaders built under the title are
+     the ones used in play). game.js does them one at a time once the title is up, and whatever is left when
+     play starts; anything that reads a glove's shape (locker.js) calls WR.fillHands() first. one: just the next job.
+     Says whether any are left. Once all are done, a new kind of glove is shaped at once (`late`). */
+  var JOBS = [], late = false;
+  WR.fillHands = function (one) { while (JOBS.length) { JOBS.shift()(); if (one) break; } late = !JOBS.length; return !late; };
   function worn(mesh, pose, side) { HANDS.push({ mesh: mesh, pose: pose, side: side }); return mesh; }
-  function hand(pose, side, mat) {
-    var g = MADE[pose + side], k, t; if (!g) {
-      var o = SKIN[pose] || (SKIN[pose] = (pose === 'grip' ? gripGeo : openGeo)(WR.fine ? 0.0042 : 0.0072)), b = new Builder(), w = pose === 'grip' ? [0.086, 0.0112] : [0.060, 0.0004]; b.raw(o.p, o.n, o.c, o.u, o.l);
+  function shape(g, pose, side) {
+      var k, t, o = SKIN[pose] || (SKIN[pose] = (pose === 'grip' ? gripGeo : openGeo)(WR.fine ? 0.0042 : 0.0072)), b = new Builder(), w = pose === 'grip' ? [0.086, 0.0112] : [0.060, 0.0004]; b.raw(o.p, o.n, o.c, o.u, o.l);
       b.as('cloth'); for (var RN = WR.fine ? 26 : 14, RB = WR.fine ? 0.0056 : 0.0078, k = 0; k < RN; k++) { var a = k / RN * 6.2832; b.rod(Math.cos(a) * 0.0355, w[1] + Math.sin(a) * 0.0345, w[0], Math.cos(a) * 0.0345, w[1] + Math.sin(a) * 0.0335, w[0] + 0.046, RB, RB, k % 2 ? CC : CK, 5); }   // the ribs of the cuff, and the rolled edge it starts with
       for (var ring = [], n = WR.fine ? 28 : 12, k = 0; k <= n; k++) { a = k / n * 6.2832; ring.push([Math.cos(a) * 0.0362, w[1] + Math.sin(a) * 0.0352, w[0]]); } b.pipe(ring, 0.0066, CC, WR.fine ? 8 : 5).as();
       if (side < 0) for (k = 0; k < b.p.length; k += 9) { [b.p, b.n].forEach(function (a) { a[k] = -a[k]; a[k + 3] = -a[k + 3]; a[k + 6] = -a[k + 6]; for (var i = 3; i < 6; i++) { t = a[k + i]; a[k + i] = a[k + i + 3]; a[k + i + 3] = t; } }); for (var i = 3; i < 6; i++) { t = b.c[k + i]; b.c[k + i] = b.c[k + i + 3]; b.c[k + i + 3] = t; } var q = k / 9 * 6; for (i = 2; i < 4; i++) { t = b.u[q + i]; b.u[q + i] = b.u[q + i + 2]; b.u[q + i + 2] = t; } }
-      g = MADE[pose + side] = b.geometry();
-    }
+      var made = b.geometry(), name; for (name in made.attributes) g.setAttribute(name, made.attributes[name]);
+      g.boundingBox = g.boundingSphere = null;
+  }
+  function hand(pose, side, mat) {
+    var g = MADE[pose + side]; if (!g) { g = MADE[pose + side] = new Builder().geometry(); JOBS.push(function () { shape(g, pose, side); }); if (late) WR.fillHands(); }
     return worn(new THREE.Mesh(g, mat || HM), pose, side);
+  }
+  /* An open right glove that can close: glove.close(0..1) curls the fingers down and the thumb in. The bend is worked out
+     once, half way and all the way, as two morph targets, so closing costs the processor nothing. */
+  function bend(g, much) {
+    var p = g.attributes.position.array, n = g.attributes.normal.array, P = new Float32Array(p.length), N = new Float32Array(p.length), Y0 = 0.002, Z0 = -0.024, E = new THREE.Euler(), M = new THREE.Matrix4(), v = new THREE.Vector3();
+    for (var i = 0; i < p.length; i += 3) {
+      var x = p[i], y = p[i + 1], z = p[i + 2], a = n[i], b = n[i + 1], c = n[i + 2], eg = -0.051 - Math.max(0, -0.038 - z) * 0.25, hf = 0.0003 + 0.0052 * step(-0.036, -0.020, z), th = step(eg + hf, eg - hf, x) * step(0.022, -0.016, z), mf = much * (1 - th);   // th: how far this spot is thumb (a clean cut between it and the first finger, a soft one in the web)
+      if (th > 0) { E.set(-0.25 * much * th, -0.42 * much * th, 0.40 * much * th); M.makeRotationFromEuler(E); v.set(x + 0.040, y + 0.004, z - 0.008).applyMatrix4(M); x = v.x - 0.040; y = v.y - 0.004; z = v.z + 0.008; v.set(a, b, c).applyMatrix4(M); a = v.x; b = v.y; c = v.z; }
+      if (z < Z0 && mf > 1e-3) { var K = mf / 0.085, f = Math.min(mf * 1.05, (Z0 - z) * K), past = (Z0 - z) - f / K, s = Math.sin(f), q = Math.cos(f), h = y - Y0; z = Z0 - s / K - q * past - s * h; y = Y0 - (1 - q) / K - s * past + q * h; var b2 = b * q + c * s; c = -b * s + c * q; b = b2; }
+      P[i] = x; P[i + 1] = y; P[i + 2] = z; N[i] = a; N[i + 1] = b; N[i + 2] = c;
+    }
+    return [new THREE.BufferAttribute(P, 3), new THREE.BufferAttribute(N, 3)];
+  }
+  var CLOSING = null;
+  function grabber() {
+    var m = hand('open', 1), g = CLOSING; if (!g) { g = CLOSING = new THREE.BufferGeometry(); for (var k in m.geometry.attributes) g.setAttribute(k, m.geometry.attributes[k]); var A = bend(g, 0.95), B = bend(g, 1.9); g.morphAttributes = { position: [A[0], B[0]], normal: [A[1], B[1]] }; }
+    m.geometry = g; m.updateMorphTargets(); m.close = function (t) { var I = m.morphTargetInfluences; if (I) { I[0] = t < 0.5 ? t * 2 : 2 - t * 2; I[1] = t < 0.5 ? 0 : t * 2 - 1; } }; return m;
   }
   // a tube along +z, from z to z + len
   function tube(b, x, y, z, r0, r1, len, color, seg) { b.rod(x, y, z, x, y, z + len, r0, r1, color, seg || 12); }
@@ -140,5 +166,5 @@
   /* what a story's own tool can be built from: gloves, sleeves, tubes and a Builder whose meshes are lit like the hands.
      Things in vm.scene are drawn on top of the garden like the hands; things in `scene` are out in the garden like the
      rake, and take `out` as their material. */
-  WR.vmKit = { Builder: VB, lin: lin, tube: tube, openGlove: function (side, mat) { return hand('open', side, mat); }, fist: function (side, mat) { return hand('grip', side, mat); }, arm: arm, sleeve: sleeve, shell: shell, smooth: smooth, hold: hold, motor: motor, mat: HM, out: GM, GLOVE: GLOVE, DIP: DIP, CUFF: CUFF, SLEEVE: SLEEVE };
+  WR.vmKit = { Builder: VB, lin: lin, tube: tube, openGlove: function (side, mat) { return hand('open', side, mat); }, grabber: grabber, fist: function (side, mat) { return hand('grip', side, mat); }, arm: arm, sleeve: sleeve, shell: shell, smooth: smooth, hold: hold, motor: motor, mat: HM, out: GM, GLOVE: GLOVE, DIP: DIP, CUFF: CUFF, SLEEVE: SLEEVE };
 })();

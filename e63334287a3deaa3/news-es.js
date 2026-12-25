@@ -7,6 +7,15 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Leaf Sweep: watch every handful drop into your sack": "Leaf Sweep: mira cómo cae cada puñado en tu saco",
+    "Leaf Sweep": "Leaf Sweep",
+    "Your glove now reaches down, closes on the leaves and carries them over to your sack.": "Ahora tu guante baja, se cierra sobre las hojas y las lleva hasta tu saco.",
+    "The very leaves you picked tumble in, and the sack dips and fills up as they land.": "Las mismas hojas que recogiste caen dentro, y el saco se hunde y se llena cuando llegan.",
+    "On a phone held upright you can now see your sack while you gather.": "Con el móvil en vertical, ahora ves tu saco mientras recoges.",
+    "Leaf Sweep: no more slow motion": "Leaf Sweep: se acabó la cámara lenta",
+    "Leaf Sweep": "Leaf Sweep",
+    "On a slow computer, walking and the leaves keep their normal speed instead of going into slow motion.": "En un ordenador lento, al caminar y mover hojas el juego mantiene su velocidad normal en vez de ir a cámara lenta.",
+    "The title menu is ready a little sooner.": "El menú del título está listo un poco antes.",
     "Flood Crew: starts sooner and runs lighter": "Flood Crew: empieza antes y pesa menos",
     "Flood Crew": "Flood Crew",
     "Press Play and you're in the water sooner: your first job is built while the title is up.": "Pulsa Jugar y estarás antes en el agua: tu primer trabajo se construye mientras ves el título.",

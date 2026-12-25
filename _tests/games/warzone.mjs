@@ -8,8 +8,8 @@ const duel = async (t, more) => {
 };
 const stand = t => t.eval(() => { const F = MO.phys; for (let z = -40; z < 40; z += 3) for (let x = -40; x < 40; x += 3) if ([0, -4, -8, -12].every(d => F.walkable(x, z + d) && F.floor(x, 0, z + d, 0.2) === 0) && F.los(x, 1.66, z, x, 1.6, z - 12) && F.los(x, 1.66, z, x, 0.5, z - 12)) {
   window.__pin = setInterval(() => { const P = MO.player, b = MO.mp.bots.list[0]; if (P.alive) { P.pos.set(x, 0, z); P.vel.set(0, 0, 0); } MO.mp.bots.hold = !!b && b.up; if (b && b.up) { b.x = x; b.z = z - 12; b.y = 0; b.yaw = Math.PI; b.safeT = 0; } }, 16); return true; } return false; });
-// aim at his head, and one round
-const shot = async t => { await t.eval(() => { const P = MO.player, s = MO.enemies.list.find(q => q.net && q.alive); if (!s) return; const dx = s.x - P.pos.x, dz = s.z - P.pos.z; P.yaw = Math.atan2(-dx, -dz); P.pitch = Math.atan2(s.y + 1.66 - P.pos.y - P.eye, Math.hypot(dx, dz)); }); await t.page.mouse.down(); await t.run(60); await t.page.mouse.up(); await t.run(600); };
+// aim at his head (or so many metres up him), and one round
+const shot = async (t, up = 1.66) => { await t.eval(up => { const P = MO.player, s = MO.enemies.list.find(q => q.net && q.alive); if (!s) return; const dx = s.x - P.pos.x, dz = s.z - P.pos.z; P.yaw = Math.atan2(-dx, -dz); P.pitch = Math.atan2(s.y + up - P.pos.y - P.eye, Math.hypot(dx, dz)); }, up); await t.page.mouse.down(); await t.run(60); await t.page.mouse.up(); await t.run(600); };
 const score = t => t.eval(() => [document.querySelector('#mp-score .f').textContent, document.querySelector('#mp-score .e').textContent]);
 
 export default {
@@ -50,6 +50,25 @@ export default {
       await t.eval(() => { const p = MO.mp.hold.pts[0], b = MO.mp.bots.list[0]; window.__pin = setInterval(() => { MO.player.pos.x = p.x; MO.player.pos.z = p.z; MO.player.vel.set(0, 0, 0); b.x = p.x + 40; }, 16); }); await t.run(8000);
       const [own, sc] = await t.eval(() => [MO.mp.hold.pts.map(p => p.o === MO.mp.me.tm), MO.mp._.sc()[MO.mp.me.tm]]); t.same(own, [true, false, false], 'the places that are yours after eight seconds in the first'); await t.run(8000); const now = await t.eval(() => MO.mp._.sc()[MO.mp.me.tm]); t.same(now - sc, 2, 'points for eight seconds of holding one place');
     },
+    'in Strongpoints one of theirs in the ring stops you taking it, and a place they hold pays them until you take it back': async t => {
+      await duel(t, () => t.press('#mp-mode')); await t.eval(() => { window.__in = [true, true]; window.__pin = setInterval(() => { const p = MO.mp.hold.pts[0], P = MO.player, b = MO.mp.bots.list[0], [me, he] = __in; P.pos.x = p.x + (me ? 0 : 40); P.pos.z = p.z; P.vel.set(0, 0, 0); b.x = p.x + (he ? 3 : -40); b.z = p.z; b.y = 0; }, 16); });
+      const who = l => t.eval(l => { __in = l; }, l), now = () => t.eval(() => [MO.mp.hold.pts.map(p => (p.o < 0 ? '' : p.o === MO.mp.me.tm ? 'yours' : 'theirs')), [MO.mp._.sc()[MO.mp.me.tm], MO.mp._.sc()[1 - MO.mp.me.tm]]]); await t.run(9000); t.same(await now(), [['', '', ''], [0, 0]], 'whose the places are, and the points, after nine seconds with both of you in the first');
+      await who([false, true]); await t.run(9000); const a = await now(); t.same(a[0], ['theirs', '', ''], 'whose they are after nine seconds of his alone'); await t.run(8000); const b = await now(); t.same([b[1][0], b[1][1] - a[1][1], await score(t)], [0, 2, ['You 0', b[1][1] + ' Them']], 'your points, theirs for eight more seconds, and the score on the screen');
+      await who([true, false]); await t.run(16000); t.same((await now())[0], ['yours', '', ''], 'whose they are after sixteen seconds of yours alone');
+    },
+    'the size, the bots and the rifle you pick in the room are the match you get, and stay picked after the page is opened again': async t => {
+      await room(t, 'rules'); for (const b of ['#mp-sz2', '#mp-bt3', '#mp-r2']) await t.press(b); await t.run(200); const says = await t.text('#mp-size-l'); await t.press('#mp-start'); await t.needs(inMatch, 5000, 'the match never began'); await t.needs(() => MO.mp.bots.list.length > 2, 6000, 'the bots never came in'); await t.key('2', 60); await t.run(1500);
+      const m = await t.eval(() => ({ mates: MO.mp.bots.list.filter(b => b.tm === MO.mp.me.tm).length, foes: MO.mp.bots.list.filter(b => b.tm !== MO.mp.me.tm).length, scope: MO.weapon.scope > 0, lim: document.querySelector('#mp-score i').textContent })); t.same([m.mates, m.foes, m.scope], [1, 2, true], 'bots on your side and on theirs, and a scope on your second gun'); t.check(new RegExp('\\b' + m.lim + '\\b').test(says), `the room said “${says}”, and the match goes to ${m.lim}`);
+      await t.load(true); await room(t, 'rules two'); await t.run(300); t.same(await t.eval(() => ['mp-sz1', 'mp-sz2', 'mp-sz3', 'mp-sz4', 'mp-bt0', 'mp-bt1', 'mp-bt2', 'mp-bt3', 'mp-r1', 'mp-r2'].filter(i => document.getElementById(i).classList.contains('sel'))), ['mp-sz2', 'mp-bt3', 'mp-r2'], 'what is picked in the next room');
+    },
+    'one round to the chest from the scoped rifle brings a man down, and one in the leg does not': async t => {
+      await duel(t, () => t.press('#mp-r2')); t.need(await stand(t), 'no open ground to fight on'); await t.page.mouse.move(683, 384); await t.run(4000); await t.key('2', 60); await t.run(1500); await t.page.mouse.down({ button: 'right' }); await t.run(1200); const men = () => t.eval(() => [MO.mp.me.k, Math.round(MO.mp.bots.list[0].hp)]);
+      t.same(await men(), [0, 100], 'men down and his health at the start'); await shot(t, 0.45); const leg = await men(); t.check(leg[0] === 0 && leg[1] > 0 && leg[1] < 40, 'men down and his health after a round in the leg: ' + leg); await t.eval(() => { MO.mp.bots.list[0].hp = 100; }); await t.run(2000); await shot(t, 1.25); t.same((await men())[0], 1, 'men down after a round to the chest of a whole man'); await t.page.mouse.up({ button: 'right' });
+    },
+    'a match that ends level is a draw: one more in your record, and none more won': async t => {
+      await duel(t); await t.run(3000); await t.eval(() => { const b = MO.mp.bots.list[0]; MO.mp._.botGotMe(b.uid, 60, 'smg', b.x, b.z); MO.mp._.botGotMe(b.uid, 60, 'smg', b.x, b.z); }); await t.run(3000); t.same(await score(t), ['You 0', '1 Them'], 'the score after you went down'); await t.eval(() => { const V = MO.mp._; V.sc()[MO.mp.me.tm] = V.sc()[1 - MO.mp.me.tm]; V.round().t0 -= (V.TV.time - 30) * 1000; });
+      await t.needs(() => MO.mp.state === 'over', 40000, 'the time is up and the match goes on'); await t.run(400); t.same([await t.text('#mp-oh'), await t.eval(() => { const r = JSON.parse(localStorage.getItem('ironveil:mprecord')); return [r.m, r.w, r.k, r.d]; })], ['Draw', [1, 0, 0, 1]], 'the last screen, and matches, wins, men down and falls in your record');
+    },
   },
   online: {
     join: (t, code) => room(t, code),
@@ -73,6 +92,13 @@ export default {
     { name: 'you never come back', file: JS + 'mp.js', find: 'if (respawnT <= 0) comeIn();', put: '', test: 'when they bring you down it is their point, and you are back whole at your own end' },
     { name: 'the clock ends nothing', file: JS + 'mp.js', find: 'if (lasts() - (Net.now() - round.t0) / 1000 > 0 && sc[0]', put: 'if (sc[0]', test: 'the higher side wins when the time is up' },
     { name: 'a place left alone by them is not taken', file: JS + 'mp.js', find: 'take: 7, more: 0.4,', put: 'take: 700, more: 0.4,', test: 'in Strongpoints a place you stand in becomes yours and pays' },
+    { name: 'a ring with both sides in it is taken all the same', file: JS + 'hold.js', find: 'if (a && b) continue;', put: '', test: 'in Strongpoints one of theirs in the ring stops you taking it, and a place they hold pays them until you take it back' },
+    { name: 'a place they hold stays theirs', file: JS + 'hold.js', find: 'if (p.o === 0 && p.c >= 0 || p.o === 1 && p.c <= 0) p.o = -1; if (p.c <= -0.999)', put: 'if (p.o >= 0) continue; if (p.c <= -0.999)', test: 'in Strongpoints one of theirs in the ring stops you taking it, and a place they hold pays them until you take it back' },
+    { name: 'the size of the match is not kept', file: JS + 'mp.js', find: "store('size', String(i));", put: '', test: 'the size, the bots and the rifle you pick in the room are the match you get, and stay picked after the page is opened again' },
+    { name: 'you always carry the plain rifle', file: JS + 'mp.js', find: 'MO.weapon.reset([0, scoped ? 2 : 1]);', put: 'MO.weapon.reset([0, 1]);', test: 'the size, the bots and the rifle you pick in the room are the match you get, and stay picked after the page is opened again' },
+    { name: 'a leg is as good as the chest', file: JS + 'mp.js', find: "if (sc && !head && zone !== 'chest' && zone !== 'gut') dmg = Math.min(dmg, TV.limb);", put: '', test: 'one round to the chest from the scoped rifle brings a man down, and one in the leg does not' },
+    { name: 'the scoped rifle hits no harder than the plain one', file: JS + 'mp.js', find: 'dmg = Math.min(dmg, TV.limb);', put: 'dmg = Math.min(dmg, TV.limb); if (sc) dmg = Math.min(dmg, 85);', test: 'one round to the chest from the scoped rifle brings a man down, and one in the leg does not' },
+    { name: 'a draw is won', file: JS + 'mp.js', find: 'won: sc[me.tm] > sc[1 - me.tm],', put: 'won: sc[me.tm] >= sc[1 - me.tm],', test: 'a match that ends level is a draw: one more in your record, and none more won' },
     { name: 'a hit is not told to the one who is hit', file: JS + 'mp.js', find: "Net.ev({ k: 'h', r: round.id, to: this.net.uid,", put: "Net.ev({ k: 'x', r: round.id, to: this.net.uid,", test: 'online' },
   ],
 };

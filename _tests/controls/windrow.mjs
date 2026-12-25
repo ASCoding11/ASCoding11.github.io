@@ -14,7 +14,7 @@ export default {
   edge: true,   // the first walk ends at a wall after a few metres
   keys: { go: 'KeyW' },
   acts: {
-    grab: { mouse: 'left', touch: '#tUse', pad: 'rt', seen: () => WR.ctx.vm.rh.position.z < -0.55, reset: () => {} },   // the hand reaches out (the leaves then take a quarter of a second to fly into the sack)
+    grab: { mouse: 'left', touch: '#tUse', pad: 'rt', seen: () => WR.ctx.vm.grab.info().t < 0.3, reset: () => {} },   // a grab that took leaves has just started: the glove is on its way down (they reach it within a quarter of a second)
     jump: { key: 'Space', touch: '#tJump', pad: 'a', seen: () => WR.test.p.vy > 1, reset: () => {}, rest: 900 }
   },
   touch: { stick: '#tStick', look: true, buttons: ['#tUse', '#tJump', '#tPause'] },
