@@ -76,8 +76,13 @@ why) before changing it.
   `circle`): Rafa has a stance of his own (`standRafa` in `js/poses.js`) over the captured idle, and near an enemy a boxer's guard
   (`guardRafa`): side-on, knees bent, both fists up by his chin. The numbers are `WAY` in `js/hero.js`. He breathes, moves his weight and
   keeps it there, looks about, and now and then does a habit (a captured clip, for which the top half of the stance makes way). A blow
-  takes the guard to nothing at once and it comes back after; in it he keeps his eyes on the enemy and looks about only when nobody is near; it is off in the air and at a run. Foes and bosses have no `actor.stand`.
+  takes the guard to nothing at once and it comes back after; in it he keeps his eyes on the enemy and looks about only when nobody is near; it is off in the air and at a run. Bosses have no `actor.stand`; the Tally have their own way (next line).
   A pose with bent knees needs its `p` lowered to match, or both feet hang over the street: `tests/moves.js` measures that.
+- **How the Tally hold themselves** (December 2026; `f.way` in `js/foe.js`, `tests/foes.js`, `tests/film.js` strips `foeAir`, `foeGround` and
+  `foeCome`, with `Clerk` or `Big` behind for the other two): each kind has five poses in `js/poses.js`, `<kind>Air`, `Air2`, `Street`, `Street2`
+  and `Fly`. It drifts between the first two (or the street pair) and never repeats, arms and legs on their own time, and leans into `Fly` by how
+  fast it comes at you, on a spring. The collector is upright and patient, the clerk thin and hunched over its sums, the assessor broad with its arms
+  out. A blow winds up from wherever that has got to; when the blow lands is not touched by any of it. Knocked away, they curl up and swing their feet under them. An enemy that starts on the street stays on it, also while it backs away from you; it takes off only to come up after you.
 - `P.place` puts him somewhere without `P.setMode`, so anything a jump switched on must be switched off there too (`S.hop`). Until
   December 2026 a retry in the middle of a jump left the jump pose on for good.
 - **Hitting harder** (December 2026; `tests/fight.js` has a limit for each): Punch at somebody up to 40 m off that he is
