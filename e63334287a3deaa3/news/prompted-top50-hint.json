@@ -1,0 +1,22 @@
+{
+  "kind": "fix",
+  "title": "Prompted spots top 50 schools you type in",
+  "tags": [
+    "Prompted"
+  ],
+  "items": [
+    "Type a top 50 school under Add any other school and Prompted offers its ready-made prompts and deadlines, so you don't have to paste them.",
+    "On a keyboard, saving or adding a school keeps your place in the list."
+  ],
+  "link": {
+    "text": "Open Prompted",
+    "href": "/prompted/"
+  },
+  "es": {
+    "Prompted spots top 50 schools you type in": "Prompted reconoce las 50 mejores universidades al escribirlas",
+    "Prompted": "Prompted",
+    "Open Prompted": "Abrir Prompted",
+    "Type a top 50 school under Add any other school and Prompted offers its ready-made prompts and deadlines, so you don't have to paste them.": "Escribe una de las 50 mejores universidades en «Add any other school» y Prompted te ofrece sus preguntas y fechas límite ya listas, sin tener que pegarlas.",
+    "On a keyboard, saving or adding a school keeps your place in the list.": "Con el teclado, guardar o añadir una universidad mantiene tu lugar en la lista."
+  }
+}
