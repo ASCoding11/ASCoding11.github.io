@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Backrooms Escape plays the difficulty you pick": "Backrooms Escape usa la dificultad que eliges",
+    "Pick Easy or Nightmare on the menu and your first run is on it.": "Elige Fácil o Pesadilla en el menú y tu primera partida será con esa dificultad.",
+    "Before, the first run kept the difficulty from before, and a time could land under the wrong one.": "Antes, la primera partida seguía con la dificultad anterior y un tiempo podía quedar en la equivocada.",
+    "Backrooms Escape": "Backrooms Escape",
     "Sloped: the best-run flag speaks Spanish": "Sloped: la bandera de tu mejor carrera, en español",
     "Sloped": "Sloped",
     "Playing in Spanish? The flag that marks your best run on the track now reads RÉCORD instead of BEST.": "¿Juegas en español? La bandera que marca tu mejor carrera en la pista ahora dice RÉCORD en vez de BEST.",
