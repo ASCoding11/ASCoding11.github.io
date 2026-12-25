@@ -325,3 +325,8 @@ game's own renderer into a small render target (no second WebGL context). A test
 item lists and `figShot`/`toolShot` for contact sheets) and `__ph.wdSync`. It has Spanish: its words, prop names and
 Wardrobe items are in `odd-one-out/es.js` (lang.js; map names and the signs inside the maps stay in English), with a
 Language switch in Settings and the pause menu; prop names are translated on each page when shown, never sent.
+
+**Phone screen, hunter waiting (December 2026):** upright, the "You're a hunter" box starts at 208 px, below the three buttons
+on the right (Menu, Scores, Skip wait); at 180 px it covered Skip wait. If a button is added there, move the box too. Fire,
+Lock/Turn and Skip wait have dark text (white on teal or orange was 2.5:1), and the menu's map, bot and rule buttons are
+38 px high on a touch screen.

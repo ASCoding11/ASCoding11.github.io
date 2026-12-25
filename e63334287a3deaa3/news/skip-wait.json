@@ -1,0 +1,17 @@
+{
+  "kind": "fix",
+  "title": "Props vs Hunters: Skip wait is back in reach",
+  "tags": [
+    "Phones"
+  ],
+  "items": [
+    "On an upright phone, the hunter's message covered the Skip wait button. Now you can tap it.",
+    "Fire and Skip wait have dark, clearer text, and the map and bot buttons are taller."
+  ],
+  "es": {
+    "Props vs Hunters: Skip wait is back in reach": "Props vs Hunters: Saltar espera vuelve a verse",
+    "Phones": "Móviles",
+    "On an upright phone, the hunter's message covered the Skip wait button. Now you can tap it.": "Con el móvil en vertical, el mensaje del cazador tapaba el botón de saltar la espera. Ahora puedes tocarlo.",
+    "Fire and Skip wait have dark, clearer text, and the map and bot buttons are taller.": "Disparar y saltar la espera tienen texto oscuro y más claro, y los botones de mapa y bots son más altos."
+  }
+}
