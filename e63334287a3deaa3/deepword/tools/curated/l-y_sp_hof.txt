@@ -35,6 +35,10 @@ Vince Carter
 Ichiro Suzuki
 Lisa Leslie
 --- 30
+Muhammad Ali
+Wayne Gretzky
+Pele
+Tom Brady
 
 [gem]
 Satchel Paige
@@ -45,3 +49,37 @@ Cheryl Miller
 Yogi Berra
 Rollie Fingers
 Effa Manley
+
+[add]
+Pele
+Tom Brady
+Peyton Manning
+Walter Payton
+Alex Ferguson|Sir Alex Ferguson
+Bobby Charlton
+David Beckham
+Thierry Henry
+Alan Shearer
+Wayne Rooney
+George Best
+Bobby Moore
+Arsene Wenger
+Brian Clough
+Roger Federer
+Carl Lewis
+Jesse Owens
+Michael Phelps
+Don Bradman
+Sachin Tendulkar
+Brian Lara
+Shane Warne
+Michael Schumacher
+Ayrton Senna
+Stanley Matthews
+Gary Lineker
+Brett Favre
+Mario Lemieux
+Bobby Orr
+Gordie Howe
+Serena Williams|Serena
+Lewis Hamilton

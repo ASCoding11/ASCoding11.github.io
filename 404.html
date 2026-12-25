@@ -51,6 +51,7 @@
     college: 'prompted', essays: 'prompted', essay: 'prompted', prompts: 'prompted', market: 'marketplace',
     places: 'explore', help: 'contact', support: 'contact', feedback: 'contact'
   };
+  window.pageWords = PAGES;   // the "Did you mean" line at the bottom checks these too
   if (w === 'puzzles' || w === 'puzzle' || w === 'daily-puzzles' || w === 'dailypuzzles') w = 'daily';
   if (w && Object.prototype.hasOwnProperty.call(PAGES, w)) {
     document.documentElement.style.visibility = 'hidden';
@@ -80,6 +81,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <style>
 .nf-actions{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 0}
+.nf-guess{margin:36px 0 0;font-size:19px;color:var(--ink)}
+.nf-guess a{font-weight:600}
+.nf-guess:not([hidden]) + .nf-where{margin-top:12px}
 .nf-where{margin:36px 0 0;color:var(--ink-2)}
 .nf-where code{font-family:var(--mono);font-size:14px;word-break:break-all;color:var(--ink)}
 </style>
@@ -102,6 +106,7 @@
         <a class="btn" href="/contact/">Report a broken link</a>
       </div>
     </header>
+    <p class="nf-guess" id="nfGuess" role="status" hidden>Did you mean <a id="nfGuessLink" href="/"></a>?</p>
     <p class="nf-where" id="nfWhere" hidden>You asked for <code id="nfPath"></code></p>
   </main>
   <footer>© 2026 ASCoding · <a href="/about/">About</a> · <a href="/outreach/">Outreach</a> · <a href="/contact/">Contact</a> · <a href="/privacy.html">Privacy policy</a></footer>
@@ -111,6 +116,64 @@
 (function () {
   var p = location.pathname + location.search;
   if (p && p !== '/404.html') { document.getElementById('nfPath').textContent = p.slice(0, 200); document.getElementById('nfWhere').hidden = false; }
+})();
+// Did you mean: a mistyped address (/dockett) gets a link to the page it's closest to. It only ever suggests
+// the public pages below, the words in PAGES and the games in play/games.json, so nothing hidden is given away.
+(function () {
+  if (window.goingToGame) return;
+  var NAMES = {
+    docket: 'Docket', prompted: 'Prompted', 'canvas-wrapped': 'Canvas Wrapped', handwriting: 'Handwriting', explore: 'Explore',
+    marketplace: 'Marketplace', productivity: 'Study tools', projects: 'Web Development Projects', play: 'Games', engineering: 'Engineering',
+    about: 'About', contact: 'Contact', outreach: 'Outreach', boxed: 'Boxed', 'hype-cycle-exchange': 'Hype Cycle Exchange',
+    'harvest-steps': 'Harvest Steps', daedalus: 'Daedalus'
+  };
+  var PLACES = { princeton: 'Princeton', chicago: 'Chicago', 'national-mall': 'National Mall', 'statue-of-liberty': 'Statue of Liberty',
+    'eiffel-tower': 'Eiffel Tower', giza: 'Giza', 'taj-mahal': 'Taj Mahal', colosseum: 'Colosseum' };
+  function plain(t) { return t.toLowerCase().replace(/\.html?$/, '').replace(/[^a-z0-9]/g, ''); }
+  // How many letters are wrong, missing, extra or swapped with the one next to them.
+  function apart(a, b) {
+    var d = [], i, j;
+    for (i = 0; i <= a.length; i++) { d[i] = [i]; for (j = 1; j <= b.length; j++) {
+      if (!i) { d[i][j] = j; continue; }
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    } }
+    return d[a.length][b.length];
+  }
+  // The closest one, or nothing when even that is too far off to be a typo.
+  function closest(word, list) {
+    var best = null, most = word.length < 4 ? 0 : word.length < 7 ? 1 : 2;
+    list.forEach(function (x) {
+      var w = plain(x.word), n = apart(word, w);
+      if (n && word.length >= 5 && w.indexOf(word) === 0) n = Math.min(n, 1);
+      if (n <= most && (!best || n < best.n)) best = { n: n, x: x };
+    });
+    return best && best.x;
+  }
+  function show(x) {
+    if (!x) return false;
+    var a = document.getElementById('nfGuessLink');
+    a.textContent = x.name; a.href = x.href;
+    document.getElementById('nfGuess').hidden = false;
+    return true;
+  }
+  var parts;
+  try { parts = decodeURIComponent(location.pathname).split('/').map(plain).filter(Boolean); } catch (e) { return; }
+  if (!parts.length || parts[0] === '404') return;
+  var pages = [], places = [], k;
+  for (k in NAMES) pages.push({ word: k, name: NAMES[k], href: '/' + k + '/' });
+  for (k in window.pageWords || {}) if (NAMES[window.pageWords[k]]) pages.push({ word: k, name: NAMES[window.pageWords[k]], href: '/' + window.pageWords[k] + '/' });
+  for (k in PLACES) places.push({ word: k, name: PLACES[k], href: '/explore/' + k + '/' });
+  var inPlay = parts[0] === 'play' && parts[1];
+  if (parts[0] === 'explore' && parts[1] && show(closest(parts[1], places))) return;
+  if (!inPlay && show(closest(parts[0], pages.concat(places)))) return;
+  fetch('/play/games.json').then(function (r) { return r.json(); }).then(function (d) {
+    var games = [];
+    (Array.isArray(d) ? d : d.games || []).forEach(function (g) {
+      [g.name, g.slug].forEach(function (w) { if (w) games.push({ word: w, name: g.name, href: '/play/' + g.slug + '/' }); });
+    });
+    show(closest(inPlay || parts[0], games)) || (inPlay && show(pages.filter(function (x) { return x.word === 'play'; })[0]));
+  }).catch(function () {});
 })();
 </script>
 <script>

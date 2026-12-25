@@ -127,7 +127,7 @@ Dülmen pony|Dulmen pony
 East Bulgarian
 East Friesian horse
 Estonian Native|Estonian horse
-Eriskay pony
+Eriskay pony|eriskay
 Faroese horse|Faroe pony
 Falabella
 Finnhorse|Finnish horse
@@ -901,3 +901,6 @@ Bedouin Arabian
 Asil Arabian
 Nejdi|Najdi
 Kehilan
+Pinto|piebald|skewbald
+Caspian horse|caspian|caspian pony
+Hackney|hackney pony

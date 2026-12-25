@@ -92,7 +92,7 @@ Letter from the bank
 Letter from school
 Letter from the doctor
 Letter from the dentist
-Appointment reminder
+Appointment reminder|appointment letter|hospital appointment
 Dentist reminder card
 Vet reminder
 Prescription
@@ -183,7 +183,7 @@ Stamp booklet
 Forever stamps
 Postage due notice
 Hold mail notice
-Missed delivery notice
+Missed delivery notice|missed delivery card|sorry you were out card
 Package pickup notice
 Signature required slip
 Small package
@@ -203,7 +203,7 @@ Pizza coupon
 Restaurant coupon
 Takeout menu
 Chinese food menu
-Restaurant menu
+Restaurant menu|menu
 Grand opening flyer
 Lawn care flyer
 Landscaping flyer
@@ -583,7 +583,7 @@ Season schedule
 Concert flyer
 Circus flyer
 Fair flyer
-Event invitation
+Event invitation|wedding invite
 Block party flyer
 Yard sale flyer
 Garage sale flyer
@@ -747,3 +747,17 @@ Toy figure
 Stuffed animal
 Doll
 Board book
+TV licence|tv license|tv licence letter
+Polling card
+Charity bag
+Mail|post
+Pizza menu|takeaway menu
+Bank statement|statement
+Junk mail|adverts
+Delivery slip|delivery note
+Package|parcel|parcels
+Property tax bill|council tax|council tax bill
+Ballot|ballot paper
+Check|cheque|cheques
+Secret note|a note
+Junk mail|rubbish

@@ -35,6 +35,12 @@ the device's own font. Keep each one right after its web font in `--body` and `-
 font is showing, so a box set in `ch` changed width when the font loaded. In IBM Plex Sans 1ch is 0.6em, and in Inter
 Tight 600 it is 0.63em. Pages with other fonts (Canvas Wrapped, Firsthand, Handwriting) keep their own widths.
 
+**Jump list (December 2026):** Web Development Projects and Productivity each have a row of links under the intro
+(`<nav class="jump">`, using the `.related` cards), one for every project on the page, because each page is over three
+screens tall and only the first project showed. Each `<article class="project">` has an `id` the link points to. When you
+add, rename or remove a project there, change its link too. On a screen 640 px wide or less it shows names only, two
+across.
+
 **Small links on touch screens (December 2026):** `pages.css` gives the logo, the trail above the title (`.crumbs a`),
 a game page's type link (`.kicker a`) and the Marketplace's "Rules and fees" fold-out room to tap that can't be seen,
 about 40 px tall, inside `@media (pointer:coarse)`. Links in `.guide` paragraphs, lists and tables get 7 px of unseen

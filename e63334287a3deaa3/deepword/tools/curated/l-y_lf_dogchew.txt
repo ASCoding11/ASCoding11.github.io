@@ -255,7 +255,7 @@ Dress
 Swimsuit
 Sandals
 Crocs
-Rain boots
+Rain boots|wellies
 Cleats
 Ballet slippers
 Shoe insoles
@@ -674,3 +674,9 @@ Fish sticks
 Tuna
 Salmon
 Shrimp
+Stuffed animal|teddy
+Mail|post
+Leash|lead
+Vacuum|hoover
+Treat|jumbone
+Plastic bag|bin bags|bin bag

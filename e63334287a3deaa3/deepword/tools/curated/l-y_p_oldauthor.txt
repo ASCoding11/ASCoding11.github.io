@@ -35,6 +35,7 @@ Leo Tolstoy
 Herman Melville
 Aesop
 --- 30
+Charlotte Brontë
 
 [gem]
 Robert Louis Stevenson
@@ -441,3 +442,5 @@ Albert Camus|camus
 Jean-Paul Sartre|sartre
 Jorge Luis Borges|borges
 Henry Wadsworth Longfellow|longfellow
+Enid Blyton
+Arthur Conan Doyle|Conan Doyle

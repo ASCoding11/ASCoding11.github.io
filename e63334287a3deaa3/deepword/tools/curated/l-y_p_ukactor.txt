@@ -35,10 +35,12 @@ Julie Andrews
 Henry Cavill
 Helena Bonham Carter
 --- 30
+Michael Caine
+Anthony Hopkins
+Colin Firth
 
 [gem]
 Charlie Chaplin
-Michael Caine
 Warwick Davis
 Dev Patel
 Audrey Hepburn
@@ -173,6 +175,8 @@ gwyneth jones
 asif kapadia
 bisola aiyeola
 keean johnson
+danny malcom dyer
 
 [add]
 Theo James
+Danny Malcom Dyer|danny dyer|dyer|danny malcolm dyer|daniel dyer

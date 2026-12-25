@@ -33,6 +33,10 @@ slippers
 tissue
 silk
 towel
+cushion
+--- 30
+duvet
+Cotton wool
 
 [gem]
 chinchilla
@@ -694,3 +698,9 @@ Kiwi skin fuzz
 Baby's hand
 Toddler's cheek
 Grandma's sweater
+Fluff
+Play-Doh|playdough
+sweater|jumper
+tissue|toilet roll|loo roll
+pajamas|pyjamas
+flower petal|petals|petal

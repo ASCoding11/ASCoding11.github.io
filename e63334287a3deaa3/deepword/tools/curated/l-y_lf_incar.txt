@@ -249,7 +249,7 @@ Battery charger
 Shop towels
 Work gloves
 Ice melt
-De-icer spray
+De-icer spray|de-icer|de icer
 Lock de-icer
 Squeegee
 Windshield cover
@@ -639,3 +639,18 @@ Tea
 Juice
 Milk carton
 Chocolate milk
+Parcel shelf
+Gear shift|gear stick|gearstick
+GPS|sat nav|satnav
+Air freshener|magic tree
+Spare tire|spare tyre
+Flashlight|torch
+Water bottle|bottle
+Aux cord|aux cable
+Turn signal|indicator|indicators
+Floor mats|mats
+Fuzzy dice|fluffy dice
+Stroller|pram
+Candy|sweets
+Candy wrappers|wrappers|sweet wrappers
+Air conditioner|air conditioning|air con|aircon

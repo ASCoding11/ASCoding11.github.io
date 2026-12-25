@@ -233,8 +233,6 @@ palio di siena
 barkley marathons
 cheese rolling
 
-[deep]
-
 [add]
 Webb Ellis Cup
 Lombardi Trophy|vince lombardi trophy
@@ -996,7 +994,7 @@ Lance Todd Trophy
 Brownlow Medal|the brownlow|brownlow
 Norm Smith Medal
 Coleman Medal
-Liam MacCarthy Cup|all ireland hurling final|liam mccarthy cup
+Liam MacCarthy Cup|all ireland hurling final|liam mccarthy cup|Liam MacCarthy
 # ---- more team sports
 Netball World Cup
 Super Netball
@@ -2130,3 +2128,5 @@ Red Bull Air Race World Championship
 Schneider Trophy
 Gordon Bennett Cup
 Vanderbilt Cup
+Super League
+world darts championship|PDC World Darts

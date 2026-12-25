@@ -302,6 +302,10 @@ Peruvian penguin
 Philippine mallard
 Panama amazon
 Blue macaw
+Thornbill
+red tailed hawk|redtail
+ring necked parakeet|ringneck
+redbreast|robin red breast
 
 [drop]
 # Group and family names, not birds. Then one stray spelling ("shell" for a Galapagos finch).

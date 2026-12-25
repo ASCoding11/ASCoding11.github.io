@@ -1543,7 +1543,7 @@ First aid kit
 Ice pack
 Sitting out with a note
 Bringing a note
-Forgetting kit
+Forgetting kit|forget your kit
 Changing rooms
 Getting changed for PE
 PE kit
@@ -2105,6 +2105,7 @@ Balloon badminton
 Balloon volleyball game
 Feather races
 Scarf juggling
+rope climb|climb a rope
 
 [show]
 the beep test|The beep test (PACER)

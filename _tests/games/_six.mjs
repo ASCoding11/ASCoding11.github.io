@@ -1,5 +1,5 @@
 // Outline and Unfurl: name the country in six guesses (geo-data/six.js runs both)
-import { seen, fourInARow, WON, LOST, counted, notCounted, help, letters, mode } from './_daily.mjs';
+import { seen, fourInARow, WON, LOST, counted, notCounted, help, letters, mode, night } from './_daily.mjs';
 export const FAR = ['Kenya', 'Peru', 'Japan', 'Norway', 'Chad', 'Cuba', 'Fiji', 'Nepal'];
 // types a country's name the way a player does: all of it and Enter, or on a phone some letters and a tap on the suggestion
 export const say = async (t, name) => {
@@ -23,6 +23,11 @@ export function six(slug, more = {}) {
     toSave: t => mode(t, 'daily'),
     saves: [slug + ':day'], saved: () => document.querySelector('#list').textContent,
     rules: {
+      ...night(slug, {
+        box: 'input[enterkeyhint=go]',
+        at: () => { const { st } = window.__ol || window.__uf; return [st.day, !!st.done]; }, did: () => (window.__ol || window.__uf).st.guesses,
+        part: async t => say(t, (await wrong(t))[0]), win: async t => say(t, (await answer(t)).name),
+      }),
       'a wrong country shows how far off it is, the right one wins': { spec: fourInARow(slug), test: async t => {
         const a = await answer(t), w = (await wrong(t))[0], km = await t.eval(n => { const c = Geo.find(n); return { lat: c.lat, lon: c.lon }; }, w).then(c => far(c, a)); await say(t, w);
         const [n, d, , p] = await t.eval(() => [...document.querySelectorAll('.g')[0].children].map(e => e.textContent)); t.same([n, p], [w, Math.round(100 * (1 - km / 20015)) + '%'], 'the row of a wrong guess'); t.check(Math.abs(d.replace(/\D/g, '') - km) < 2, `${w} is ${d} away on screen, really ${Math.round(km)} km`);
@@ -44,7 +49,7 @@ export function six(slug, more = {}) {
       { name: 'the streak starts again every day', file: '../geo-data/geo.js', find: 'o.streak > 0) ? o.streak + 1 : 1', put: 'o.streak > 0) ? 1 : 1', test: 'a wrong country shows how far off it is, the right one wins' },
       { name: 'the same country counts twice', file: '../geo-data/geo.js', find: 'if (o.used && o.used(c.id)) {', put: 'if (false) {', test: 'six wrong countries lose, the same one twice does not count' },
       { name: 'the guesses never run out', file: '../geo-data/six.js', find: 'else if (st.guesses.length >= MAX) finish(false);', put: '', test: 'six wrong countries lose, the same one twice does not count' },
-      { name: 'the guesses of the day are not kept', file: '../geo-data/six.js', find: "G.store.set(SLUG + ':day', {", put: '(function () {})({' },
+      { name: 'the guesses of the day are not kept', file: '../geo-data/six.js', find: 'G.Daily.put(SLUG, {', put: '(function () {})({' },
       { name: 'unlimited counts for the day', file: '../geo-data/six.js', find: "if (st.mode === 'daily') {\n        G.Daily", put: '{ st.day = G.today(); G.Daily' },
       ...(more.breaks || []),
     ],

@@ -206,7 +206,7 @@ Hug the ball
 Hold the ball up
 Spin the ball
 Ball spike
-Ball under the shirt|thumb sucking|suck thumb
+Ball under the shirt
 Rock the baby|baby rock|rock a baby
 Cradle the ball
 Point to the crowd
@@ -1094,3 +1094,4 @@ Bottle spray
 take off shirt|take shirt off
 pile on|bundle
 corner flag dance|corner flag
+Suck your thumb|thumb sucking|suck thumb|thumb suck

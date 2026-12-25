@@ -35,6 +35,9 @@ Walker Scobell
 Ross Lynch
 JoJo Siwa
 --- 30
+Britney Spears
+Lindsay Lohan
+Jonas Brothers
 
 [gem]
 Shirley Temple
@@ -152,3 +155,8 @@ Margaret O'Brien
 Carl Switzer|Alfalfa
 Darla Hood
 Zachary Gordon
+Jonas Brothers
+Aled Jones
+Charlotte Church
+Tom Holland
+Mary-Kate Olsen|mary kate and ashley|olsen twins

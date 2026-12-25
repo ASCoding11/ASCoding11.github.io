@@ -33,6 +33,8 @@ Eric Dickerson
 Marshall Faulk
 David Montgomery
 De'Von Achane
+Adrian Peterson
+--- 30
 
 [gem]
 Gale Sayers
@@ -44,3 +46,29 @@ Christian Okoye
 
 [drop]
 jack pardee
+
+[add]
+Adrian Peterson
+Joe Mixon
+Kenneth Walker|Kenneth Walker III
+Travis Etienne
+Najee Harris
+Rhamondre Stevenson
+Isiah Pacheco
+Ashton Jeanty
+Chase Brown
+Bucky Irving
+Reggie Bush
+Kareem Hunt
+Miles Sanders
+Rachaad White
+Javonte Williams
+Zach Charbonnet
+Quinshon Judkins
+Omarion Hampton
+Cam Skattebo
+TreVeyon Henderson
+RJ Harvey
+O. J. Simpson|OJ Simpson|OJ
+Ray Rice
+Saquon Barkley|Saquon

@@ -1,6 +1,6 @@
 // Fourcast: four five-letter words at once, in nine guesses
 import { EVE } from './_daily.mjs';
-import { engine, engineKnown, engineBreaks, stats, shared } from './hunch.mjs';
+import { engine, engineBreaks, stats, shared } from './hunch.mjs';
 const wrong = ['crane', 'moist', 'bulky', 'fudge', 'vapid', 'whelp', 'jumbo', 'tryst', 'zonal', 'epoxy', 'quirk', 'sheen', 'abbey', 'cocoa'];
 const type = async (t, w) => { for (const c of [...w, 'Enter']) { if (t.touch) await t.press(c === 'Enter' ? '#kb [data-k=enter]' : `#kb [data-k=${c}]`); else await t.key(c); } await t.run(2500); };
 const quick = async (t, w) => { await t.eval(w => __wg.type(w), w); await t.run(2500); }; // the same, by the hook
@@ -51,10 +51,9 @@ export default {
     },
     ...engine('fourcast', 9, others),
   },
-  known: engineKnown,
   breaks: [
     { name: 'repeats are marked twice', find: "res[i]='near';left[guess[i]]--", put: "res[i]='near'", test: 'letters are marked right, repeats included' },
-    { name: 'wins are not counted', find: 'if(G.win){o.wins++;', put: 'if(G.win){', test: 'all four words win, and today counts once' },
+    { name: 'wins are not counted', find: 'if(G.win)o.wins++;', put: '', test: 'all four words win, and today counts once' },
     { name: 'one word is enough', find: 'boards: 4, rows: 9, offset: 777, minWin: 4', put: 'boards: 1, rows: 9, offset: 777, minWin: 1', test: 'all four words win, and today counts once' },
     { name: 'a loss keeps the streak', find: 'else o.streak=0;', put: '', test: 'nine guesses without all four lose, and end the streak' },
     { name: 'any word goes', find: 'VALID.has(', put: 'VALID.size&&!!(', test: 'a word that is not in the list costs nothing' },

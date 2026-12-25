@@ -547,7 +547,7 @@ Wireless earbuds
 Hearing aid low battery
 Cochlear implant
 Smoke detector in the middle of the night
-Truck reversing
+Truck reversing|reversing lorry|lorry
 Forklift reversing
 Golf buggy
 Airport buggy
@@ -722,3 +722,13 @@ Breast pump
 Bottle warmer
 Baby formula maker
 Sterilizer
+dryer|tumble dryer
+crosswalk|pedestrian crossing|pelican crossing
+electric kettle|kettle
+card reader|card machine
+video game|games console
+cash register|till
+car|horn
+ATM|cash machine|cashpoint
+heart monitor|hospital monitor|hospital machine
+seat belt|seatbelt warning

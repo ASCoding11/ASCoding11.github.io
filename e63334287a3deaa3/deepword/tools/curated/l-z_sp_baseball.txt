@@ -101,6 +101,7 @@ Folding chairs
 Cooler
 Security guard
 Bobblehead
+Infield
 
 [lure]
 On-deck circle
@@ -308,7 +309,7 @@ Kids|children|kid|child|little kids
 Friends|friend
 Babies|baby|toddler
 Celebrities|celebrity|famous people|movie star|movie stars
-Vendors|vendor|food seller|food vendors|hot dog man|peanut vendor|food vendor|beer man
+Vendors|vendor|food seller|food vendors|hot dog man|peanut vendor|food vendor|beer man|hot dog vendor
 Ushers|usher|stewards|steward
 Medic|medics|paramedic|paramedics|doctor|team doctor|first aider|physio|athletic trainer|trainer|physiotherapist
 Scouts|scout|talent scout|college scout

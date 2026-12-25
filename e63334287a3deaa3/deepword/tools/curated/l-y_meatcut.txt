@@ -239,7 +239,7 @@ Ground turkey
 Ground chicken
 Ground veal
 Minced beef|mince
-Stewing beef
+Stewing beef|stewing steak|braising steak
 Beef chunks
 Kabob meat|kebab meat
 Fajita meat
@@ -321,7 +321,7 @@ Lamb cutlet
 Frenched rack
 Lamb rack
 Lamb saddle
-Saddle of lamb
+Saddle of lamb|saddle
 Lamb rump
 Lamb chump chop
 Chump chop
@@ -647,6 +647,9 @@ Beef plate short rib
 Beef topside
 Beef silverside
 Beef blade
+Cutlet
+pork belly|belly
+prime rib|rib of beef
 
 [drop]
 cantonese spare ribs

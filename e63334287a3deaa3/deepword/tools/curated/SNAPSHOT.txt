@@ -603,7 +603,7 @@ lures: frilled lizard, basilisk, gharial, tuatara, thorny devil, titanoboa
 at 70: 66
 gems: flying snake, Tentacled snake, Spider-tailed horned viper, sunbeam snake, Barbados threadsnake, egg eating snake, eyelash viper, rinkhals
 lures: gaboon viper, titanoboa, boomslang
-added: green anaconda, reticulated python, burmese python, russells viper, sea krait, saw scaled viper, rock python, carpet python, lancehead, racer, green mamba, horned viper, green tree python, indian python, ball python, spitting cobra, pit viper, rinkhals, monocled cobra, rainbow boa, indian cobra, mamushi, cape cobra, forest cobra, yellow anaconda, emerald tree boa, egyptian cobra, childrens python, rubber boa, puff adder, woma, eyelash viper, titanoboa, bush viper, rosy boa, boomslang, rhinoceros viper, krait, diamond python, tree boa, keelback, habu, coastal taipan, sand boa, death adder, coachwhip, titan boa, Common krait, Common death adder, Checkered keelback, horned desert viper, Many-banded krait, Spider-tailed horned viper, aspic viper, Caspian cobra, Philippine cobra, Arabian sand boa, Black-necked spitting cobra, Buff striped keelback, Black-banded sea krait, Red-necked Keelback, Southern African rock python, Blood Python, Malayan Krait, Chinese cobra, Amethystine python, Red-headed krait, Black-headed python, Stimson's python, Mozambique spitting cobra, Red spitting cobra, Palestine Viper, Jameson's mamba, Wagler's pit viper, Olive python, Mang Mountain Pit Viper, Equatorial spitting cobra, Hump-nosed pit viper, Western green mamba, Snouted cobra, Desert Cobra, Chinese Moccasin, Blue-lipped sea krait, Malayan Pit Viper, Samar cobra, Siamese spitting cobra, Ottoman Viper, Bolivian Anaconda, Spotted python, Cuban boa, Jamaican boa, Dark Spotted Anaconda, Meadow viper, Javan spitting cobra, Boelen's python, Andaman cobra, Mexican cantil, Lataste's Viper, Dumeril's Boa, Puerto Rican boa, Sahara Sand Viper, Amazon tree boa, bamboo pit viper, Eastern Russell's Viper, Arabian cobra, Dwarf Puff Adder, Javelin sand boa, Dwarf Boas, Calabar python, Arabian horned viper, False cobra, Greater black krait, Round Island burrowing boa, Anchieta's cobra, Borneo python, Horned adder, Sumatran short-tailed python, Egyptian Saw-scaled Viper, Sri Lankan pit viper, Pygmy python, D'Albertis python, Water python, Madagascar Boa, Namaqua dwarf adder, Anchieta's Dwarf Python, Fea's Viper, Coffee Palm Viper, Palestine saw-scaled viper, Persian horned viper, Seoane's Viper, Schokari sand racer, Fea Viper, Desert death adder, Bismarck ringed python, Round Island boa, Caucasian Viper, Nikolsky's Viper, Cyclades blunt-nosed viper, Berg adder, Andaman's Krait, Rough-scaled python, Lesser black krait, Dugite, Bandy-bandy, Urutu, Jararaca, False water cobra, White-lipped pit viper, Mangrove pit viper, Night adder, Zebra spitting cobra, Macklot's python, Central Ranges taipan, Gwardar (+ gwardar), Mole Viper (+ mole viper, variable burrowing asp, burrowing asp), massasauga (+ massasauga, black massasauga, eastern massasauga, western massasauga), gaboon viper (+ gaboon viper, gaboon adder, gabon viper), diamondback (+ diamondback, eastern diamondback, western diamondback), water moccasin (+ water moccasin, water mocassin, water viper), bronzeback (+ bronzeback, daudins bronzeback)
+added: green anaconda, reticulated python, burmese python, russells viper, sea krait, saw scaled viper, rock python, carpet python, lancehead, racer, green mamba, horned viper, green tree python, indian python, ball python, spitting cobra, pit viper, rinkhals, monocled cobra, rainbow boa, indian cobra, mamushi, cape cobra, forest cobra, yellow anaconda, emerald tree boa, egyptian cobra, childrens python, rubber boa, puff adder, woma, eyelash viper, titanoboa, bush viper, rosy boa, boomslang, rhinoceros viper, krait, diamond python, tree boa, keelback, habu, coastal taipan, sand boa, death adder, coachwhip, titan boa, Common krait, Common death adder, Checkered keelback, horned desert viper, Many-banded krait, Spider-tailed horned viper, aspic viper, Caspian cobra, Philippine cobra, Arabian sand boa, Black-necked spitting cobra, Buff striped keelback, Black-banded sea krait, Red-necked Keelback, Southern African rock python, Blood Python, Malayan Krait, Chinese cobra, Amethystine python, Red-headed krait, Black-headed python, Stimson's python, Mozambique spitting cobra, Red spitting cobra, Palestine Viper, Jameson's mamba, Wagler's pit viper, Olive python, Mang Mountain Pit Viper, Equatorial spitting cobra, Hump-nosed pit viper, Western green mamba, Snouted cobra, Desert Cobra, Chinese Moccasin, Blue-lipped sea krait, Malayan Pit Viper, Samar cobra, Siamese spitting cobra, Ottoman Viper, Bolivian Anaconda, Spotted python, Cuban boa, Jamaican boa, Dark Spotted Anaconda, Meadow viper, Javan spitting cobra, Boelen's python, Andaman cobra, Mexican cantil, Lataste's Viper, Dumeril's Boa, Puerto Rican boa, Sahara Sand Viper, Amazon tree boa, bamboo pit viper, Eastern Russell's Viper, Arabian cobra, Dwarf Puff Adder, Javelin sand boa, Dwarf Boas, Calabar python, Arabian horned viper, False cobra, Greater black krait, Round Island burrowing boa, Anchieta's cobra, Borneo python, Horned adder, Sumatran short-tailed python, Egyptian Saw-scaled Viper, Sri Lankan pit viper, Pygmy python, D'Albertis python, Water python, Madagascar Boa, Namaqua dwarf adder, Anchieta's Dwarf Python, Fea's Viper, Coffee Palm Viper, Palestine saw-scaled viper, Persian horned viper, Seoane's Viper, Schokari sand racer, Fea Viper, Desert death adder, Bismarck ringed python, Round Island boa, Caucasian Viper, Nikolsky's Viper, Cyclades blunt-nosed viper, Berg adder, Andaman's Krait, Rough-scaled python, Lesser black krait, Dugite, Bandy-bandy, Urutu, Jararaca, False water cobra, White-lipped pit viper, Mangrove pit viper, Night adder, Zebra spitting cobra, Macklot's python, Central Ranges taipan, Gwardar (+ gwardar), Mole Viper (+ mole viper, variable burrowing asp, burrowing asp), massasauga (+ massasauga, black massasauga, eastern massasauga, western massasauga), gaboon viper (+ gaboon viper, gaboon adder, gabon viper), diamondback (+ diamondback, eastern diamondback, western diamondback), water moccasin (+ water moccasin, water mocassin, water viper), bronzeback (+ bronzeback, daudins bronzeback), boa constrictor (+ boa, boa constricter, red tailed boa), black mamba (+ mamba), rattlesnake (+ rattler)
 dropped: snake, glass lizard, Florida Worm Lizard
 
 == 72 | amphibians | Name an amphibian
@@ -844,7 +844,7 @@ lures: true capybara, temmincks ground pangolin
 1-3: wolf, whale, walrus
 4-10: worm, wombat, woodpecker, wasp, warthog, weasel, wallaby
 11-30: wildebeest, wolverine, whale shark, wild boar, white tiger, Water Buffalo, woodchuck, wren, wolf spider, white rhino, woodlouse, Whippet, Weimaraner, walleye, white shark, wild turkey, wildcat, Woolly mammoth, white lion, wood duck
-at 70: 95
+at 70: 96
 gems: water deer, wryneck, wisent, wallcreeper, Woylie, woma, whydah, wattlebird
 lures: 
 
@@ -1014,6 +1014,7 @@ lures: white castle, nandos, jollibee, taco cabana, cook out, krystal, al baik
 at 70: 122
 gems: egg cream, Ecto Cooler, Morir soñando, Teh tarik, Coffee milk, Butter tea, Milo Dinosaur, Guaraná Jesus
 lures: la croix, kombucha, horchata, shirley temple, eggnog, liquid death, ramune, Baja Blast
+added: Beer, Wine, Champagne, Prosecco, Gin, Whisky, Guinness, Pimm's, Mulled wine
 dropped: Sangría Señorial (soda)
 
 == 122 | italian | Name an Italian dish
@@ -1036,7 +1037,7 @@ lures: elote, pozole, mole, chilaquiles, birria, tres leches, horchata, menudo
 1-3: sushi, ramen, fried rice
 4-10: dumplings, pad thai, curry, pho, orange chicken, noodles, spring rolls
 11-30: egg rolls, teriyaki, kimchi, chow mein, dim sum, general tso's chicken, sweet and sour chicken, bibimbap, butter chicken, tikka masala, miso soup, sashimi, tempura, bulgogi, udon, peking duck, kung pao chicken, wonton soup, korean bbq, biryani
-at 70: 107
+at 70: 110
 gems: khao soi, Mohinga, Jianbing, Luosifen, Bak kut teh, Kottu roti, Chawanmushi, Roujiamo
 lures: takoyaki, xiaolongbao, laksa, rendang, banh mi, tteokbokki, Century egg, Stinky tofu
 
@@ -1916,6 +1917,7 @@ lures: courage the cowardly dog, johnny bravo, Samurai Jack, Rocko, Stimpy, Ren 
 at 70: 100
 gems: Myst, Zork, Puyo Puyo, Sokoban, Ōkami, F-Zero, Punch-Out, Lemmings
 lures: asteroids, frogger, katamari, Dinosaur Game, Club Penguin, Papers, Please, Getting Over It with Bennett Foddy, Q*bert
+added: Championship Manager, Toca Life World
 
 == 233 | gamechars | Name a video game character
 1-3: mario, sonic, pikachu
@@ -2030,7 +2032,7 @@ dropped: Nodens, Sulis, Nehalennia, Salacia, Cloacina, Boann, Sirona, Mama Qucha
 1-3: hamilton, wicked, the lion king
 4-10: les miserables, mamma mia, grease, the phantom of the opera, the sound of music, cats, high school musical
 11-30: annie, the greatest showman, frozen, west side story, six, chicago, hairspray, dear evan hansen, mean girls, matilda, mary poppins, rent, aladdin, the wizard of oz, beauty and the beast, la la land, the book of mormon, legally blonde, moana, into the woods
-at 70: 84
+at 70: 85
 gems: Urinetown, The Drowsy Chaperone, Natasha, Pierre & The Great Comet of 1812, Man of La Mancha, Brigadoon, The Fantasticks, starlight express, Ride the Cyclone
 lures: hadestown, heathers, beetlejuice, come from away, spring awakening, next to normal, sweeney todd, Be More Chill
 
@@ -2046,7 +2048,7 @@ lures: bereal, shazam, flappy bird, vine, musically, myspace, Coolmath Games, Cl
 1-3: lego, barbie, teddy bear
 4-10: hot wheels, doll, stuffed animal, nerf, Ball, action figure, rubiks cube
 11-30: yo-yo, slinky, play-doh, car, puzzle, squishmallow, fidget spinner, blocks, slime, pop it, train set, rc car, jump rope, kite, frisbee, hula hoop, bouncy ball, water gun, mr potato head, marbles
-at 70: 136
+at 70: 137
 gems: view-master, lite-brite, spirograph, stretch armstrong, Sea-Monkeys, Shrinky Dinks, Kendama, Weebles
 lures: jack in the box, etch a sketch, furby, tamagotchi, bey blade, easy bake oven, magic 8 ball, tickle me elmo
 
@@ -2522,6 +2524,7 @@ lures: ice cream scoop, garlic press, mortar and pestle, zester, corkscrew, nutc
 at 70: 79
 gems: plumb bob, spokeshave, Adze, Scythe, Drawknife, calipers, chalk line, awl
 lures: soldering iron, multimeter, pitchfork, stud finder, lathe, jackhammer, blowtorch, anvil
+added: Pincers
 dropped: spackle
 
 == 306 | jobs | Name a job
@@ -2719,6 +2722,7 @@ lures: Agatha, Aphrodite
 at 70: 28
 gems: Schooner, Sampan, Snowcat, Submersible, Sedan chair, Sulky, Sloop
 lures: segway
+added: Street sweeper (+ road sweeper)
 
 == 330 | instruments | Name a musical instrument with strings
 1-3: guitar, violin, piano
@@ -2727,7 +2731,7 @@ lures: segway
 at 70: 30
 gems: Nyckelharpa, Theorbo, Viola da gamba, Kora, Hardanger fiddle, Tromba marina, Morin khuur, Aeolian harp
 lures: hurdy gurdy
-added: Cimbalom, Nyckelharpa, Cuatro, Sarangi, Veena, Tanpura, Tromba marina, Theorbo, Viola da gamba, Charango, Santoor, Rebab, Fortepiano, Clavichord, Clavinet, Autoharp, Virginals, Kora, Violone, Ravanahatha, Lautenwerck, Cümbüş, Ghijak, Kanklės, Stroh violin, Viola organista, Bulbul tarang, Musical bow, Kacapi, Kobyz, Pandura, Sasando, Ütőgardon, Tanbūra, Electric upright bass, Valiha, Kobza, Jetigen, Kokle, Krachappi, Mandobass, Huapanguera, Guitarra latina, Rawap, Romantic guitar, Tarawangsa, Kemane, vielle organisée, Lutar, Moraharpa, Onavillu, Resonator guitar, Bass ukulele, Banjolele, Guitalele, Baritone guitar, Harp guitar, Chapman stick, Guitarron, Vihuela, Requinto, Tres, Tiple, Bandurria, Cavaquinho, Portuguese guitar, Bajo sexto, Cigar box guitar, Diddley bow, Electric sitar, Mandola, Mandocello, Octave mandolin, Cittern, Gittern, Bandura, Domra, Gusli, Tamburica, Saz, Setar, Dutar, Dombra, Komuz, Tanbur, Buzuq, Rubab, Sarod, Surbahar, Dilruba, Ektara, Dotara, Tumbi, Ngoni, Akonting, Krar, Begena, Masenqo, Nyatiti, Adungu, Oud bass, Ruan, Liuqin, Sanxian, Yueqin, Biwa, Dan bau, Dan tranh, Dan nguyet, Khim, Yangqin, Guqin, Gayageum, Geomungo, Qanun, Kantele, Langeleik, Psaltery, Monochord, Aeolian harp, Washtub bass, Berimbau, Kinnor, Electric cello, Electric violin, Baritone violin, Hardanger fiddle, Rebec, Vielle, Crwth, Jouhikko, Gusle, Gadulka, Cretan lyra, Kamancheh, Morin khuur, Igil, Haegeum, Kokyu, Gaohu, Baryton, Viola d'amore, Pochette, Player piano, Prepared piano, Tack piano, Electric harp, Synthesizer guitar, acoustic bass guitar, archtop guitar, jazz guitar, tenor guitar, travel guitar, russian guitar, jarana, jarana jarocha, bandola, laud, timple, braguinha, machete, rajao, viola caipira, viola braguesa, viola amarantina, ukulele bass, plectrum banjo, banjo mandolin, guitjo, banjitar, mandolute, cura saz, tzouras, lavta, Riq, vichitra veena, chitra veena, gottuvadhyam, swarmandal, mandore, vihuela de arco, baroque guitar, baroque violin, violino piccolo, viola pomposa, arpeggione, lirone, lira da braccio, tagelharpa, cajun fiddle, five string violin, electric viola, xalam, gimbri, goje, inanga, bolon, endongo, kundi, marovany, welsh triple harp, wire strung harp, paraguayan harp, arpa llanera, andean harp, chang, angular harp, kugo, konghou, ajaeng, yatga, dan nhi, dan ty ba, dan day, qinqin, byzaanchy, lahuta, sarinda, taus, chikara, kamaicha, rababa, imzad, torban, contrabass balalaika, prim balalaika, brac, bisernica, cuatro venezolano, cuatro puertorriqueno, walaycho, hualaycho, chillador, jaran, barbat, gambus, qanbus, cumbus lute, waldzither, hummel, epinette des vosges, scheitholt, fretless zither, guitar zither, marxophone, ukelin, violin uke, concert grand, square piano, lyre harp, phorminx, barbiton, sambuca, trigon, harpejji, warr guitar, twelve string bass, bandolim, Eight-string guitar, Ten-string guitar, Slide guitar, Six-string bass, Piccolo bass, Parlor guitar, Selmer guitar, Hollow body guitar, Semi-acoustic guitar, Gibson SG, Flying V, Rickenbacker, Jazzmaster, Precision Bass, Jazz Bass, Violin bass, Silent guitar, Electro-acoustic guitar, Lyre guitar, Guitarra de golpe, Leona, Jarana huasteca, Tololoche, Guitarron chileno, Bordonua, Bandola llanera, Bandola andina, Charangon, Mandolina conchera, Viola de cocho, Viola da terra, Viola toeira, Viola beiroa, Viola campanica, Sopranino ukulele, Taropatch, Tahitian ukulele, Kabosy, Ramkie, Guitarra morisca, Chitarra battente, Angelique, Colascione, Mandolino, Mandora, Gallichon, Bandora, Orpharion, English guittar, Citole, Cetera, Halszither, Mandriola, Electric mandolin, Liuto cantabile, Mandolone, Bandolin, Bass balalaika, Alto balalaika, Panduri, Chonguri, Chuniri, Changi, Shurangiz, Divan sazi, Tambora, Laouto, Politiki lyra, Calabrian lira, Lijerica, Gudok, Husle, Suka, Fidel, Vertical viola, Violoncello piccolo, Violoncello da spalla, Tenor viol, Pardessus de viole, Quinton, Lyra viol, Division viol, Viola bastarda, Viola profonda, Violotta, Setesdalsfele, Kontrabasharpa, Silverbasharpa, Clog fiddle, Psalmodikon, Hiiu kannel, Bowed dulcimer, Hackbrett, Santouri, Salterio, Tympanon, Citera, Chromaharp, Akkordolia, Tremoloa, Dolceola, Taishogoto, Benju, Ichigenkin, Nigenkin, Yakumo goto, Wagon, Tonkori, Gottan, Heike biwa, Satsuma biwa, Chikuzen biwa, Gekkin, Bass koto, Dihu, Gehu, Yehu, Sihu, Zhuihu, Leiqin, Huqin, Sanhu, Tiqin, Daguangxian, Erxian, Tuhu, Maguhu, Xiqin, Zhuqin, Xiaoruan, Liuyeqin, Huobosi, Tianqin, Yazheng, Duxianqin, Niujinqin, Bipa, Hyangbipa, Wolgeum, Yanggeum, Daejaeng, Cheolhyeongeum, Ongnyugeum, Sohaegeum, Dan tam, Dan sen, Dan gao, Dan ho, Dan tam thap luc, K'ni, Dan tinh, Saw duang, Saw u, Saw sam sai, Salo, Phin, Sueng, Chakhe, Tro khmer, Tro sau, Tro u, Chapei dang veng, Krapeu, Kse diev, Mi gyaung, Tayaw, Siter, Celempung, Hasapi, Kulcapi, Kudyapi, Hegelung, Octavina, Kolitong, Mohan veena, Sagar veena, Kinnari veena, Nanduni, Pulluvan veena, Yazh, Mayuri, Tar shehnai, Sindhi sarangi, Nepali sarangi, Dhodro banam, Pena, Tuila, Dramyin, Tungna, Piwang, Arbajo, Sursingar, Seni rabab, Kashmiri rabab, Banam, Shertar, Kyl kyak, Topshur, Doshpuluur, Chanzy, Shanz, Ikili, Khuuchir, Pamiri rubab, Kashgar rubab, Joza, Kamanja, Simsimiyya, Kissar, Yayli tambur, Kabak kemane, Karadeniz kemencesi, Cogur, Bulgari, Ahenk, Kamele ngoni, Simbi, Seperewa, Gonje, Riti, Nyanyeru, Kologo, Molo, Garaya, Kontigi, Gurmi, Komsa, Hoddu, Tidinit, Ardin, Tehardent, Endingidi, Orutu, Litungu, Obokano, Zeze, Umuduri, Mvet, Ngombi, Jejy voatavo, Lokanga, Umakhweyana, Uhadi, Ugubhu, Segankuru, Mouth bow, Kalumbu, Chitende, Chipendani, Xitende, Laud cubano, Arpa jarocha, Mexican vihuela, Peruvian harp, Bass banjo, Cello banjo, Banjola, Banjolin, Gourd banjo, Fretless banjo, Six-string banjo, Cross-strung harp, Double harp, Bray harp, Gothic harp, Lap harp, Harp lute, Dital harp, Chelys, Anglo-Saxon lyre, Germanic lyre, Rotte, Lyre of Ur, Clavicytherium, Muselar, Ottavino, Spinettone, Archicembalo, Pedal piano, Tangent piano, Geigenwerk, Long string instrument, NS Stick, Tap guitar, Sitar guitar, GuitarViol, Bowed guitar, Cigar box fiddle, Strumstick, Canjo, Bladder fiddle, Devil's fiddle, Treble violin, Soprano violin, Mezzo violin, Alto violin, Contrabass violin, Electric banjo, Electric ukulele, Electric lap steel, Console steel guitar, MIDI guitar, Earth Harp, Gravikord, Pikasso guitar, Moodswinger, Yaybahar, Harmonic Canon, Adapted viola, Electric grand piano, Benta, Surmandal, Kemence, Sapeh, Kecapi, Rababah, Tumbura, Se zither, Dan kim, Lotar, Oud arbi, Kwitra, Mondol, Mandole, Kuitra, Rebab andalou, Swedish lute, Wandervogel lute, Starosvitska bandura, Lira, Relya, Dulcimer guitar, Bass dulcimer, Banjo dulcimer, Courting dulcimer, Bell harp, Fairy bells, Tremolo zither, Mandolin harp, Zither banjo, Contrabass guitar, Octave guitar, Terz guitar, Alto guitar, Soprano guitar, Brahms guitar, Multi-scale guitar, Headless guitar, Fretless guitar, Harp ukulele, Lap steel ukulele, Resonator ukulele, Resonator mandolin, Resonator banjo, Tricone, Weissenborn, Kona guitar, Slack key guitar, Ki ho'alu, Cuatro bajo, Guitarro, Guitarrico, Guitarra tenor, Guitarra de son, Bandurria filipina, Laud filipino, Vihuela de mano, Viola de arame, Viola de dois coracoes, Viola de dez cordas, Craviola, Violao, Cavaquinho brasileiro, Guitarra baiana, Bandolim brasileiro, Rabeca, Rabel, Rabeca chuleira, Violin corneta, Trumpet violin, Tenor viola, Viola alta, Contrabass viol, Great bass viol, Viola da braccio, Lira da gamba, Hardanger d'amore, Octave violin, Violectra, Zeta violin, Six-string violin, Seven-string violin, Arched harp, Archtop mandolin, Arabic oud, Arpanetta, Arpicordo, Automatic piano, Akkordzither, Angle harp, Apache fiddle, Arpa doppia, Ala bohemica, Aliquot piano, Arababu, Arbab, Electric oud, Electric bouzouki, Electric saz, Electric erhu, Electric dulcimer, Electric twelve-string guitar, English cittern, English violet, Epigonion, Entongoli, Euphonicon, Earth bow, Irish banjo, Italian harpsichord, Octave spinet, Orphica, Oprekelj, Oil can guitar, Ukeke, Umrhubhe, Una Corda piano, Banjo guitar, Banjeaurine, Bandolon, Bamboo zither, Baroque harp, Baroque mandolin, Baroque cello, Baroque viola, Bass cittern, Bass lute, Bass viola da gamba, Bassetto, Bell cittern, Berda, Bhapang, Bow harp, Bowed zither, Bowed piano, Box fiddle, Box zither, Bratsche, Bladder and string, Flemish harpsichord, French harpsichord, German harpsichord, English bentside spinet, Double manual harpsichord, Fretted clavichord, Unfretted clavichord, Pedal clavichord, Pedal harpsichord, Folding harpsichord, Hungarian cimbalom, Concert cimbalom, Chang zither, Indian santoor, Persian santur, Iraqi santur, Salzburg hackbrett, Appenzell hackbrett, Yang chin, Cymbaly, Hammered zither, Fretted dulcimer, Dulcimore, Hog fiddle, Tambourine de Bearn, Nuzha, Rotta, Cruit, Cythara, Sambyke, Pektis, Magadis, Nabla, Jing erhu, Tsugaru shamisen, saung, Fretless bass guitar, Mandolinetto, Pianino, Giraffe piano, Pyramid piano, Claviharp, Symphonia, organistrum, Sanfona, Barrel piano, Nickelodeon, Toy guitar, Mandolin family, Sarangi tar, Electric harpsichord, Electric piano with strings, Steinway grand, Sargija, Ciftelia, Qopuz, Mejorana, Socavon, Guitarrilla, Noordse balk, Gheychak, Bandoura, Cobza, Tambura, Saraswati vina, bass (+ bass guitar, electric bass, bass guitars, base guitar, bas guitar, four string bass, fretless bass, five string bass), guitar (+ guitars, six string, gutar, guitare, gitar, classical guitar, spanish guitar, nylon string guitar, flamenco guitar, twelve string guitar, 12 string guitar, guiter), electric guitar (+ electric guitars, stratocaster, telecaster, les paul, lead guitar, rhythm guitar, e guitar, fender stratocaster, seven string guitar, double neck guitar, elec guitar, electric), ukulele (+ ukelele, uke, ukalele, ukuleles, ukelale, ukulale, ukelaly, soprano ukulele, tenor ukulele, concert ukulele, baritone ukulele, ukalaylee), banjo (+ banjos, five string banjo, tenor banjo, bango, bluegrass banjo), bouzouki (+ irish bouzouki, greek bouzouki, bouzoukis, bazouki), dulcimer (+ hammered dulcimer, mountain dulcimer, appalachian dulcimer, hammer dulcimer, lap dulcimer, dulcimers), double bass (+ upright bass, contrabass, string bass, stand up bass, standup bass, bass fiddle, bass violin, doghouse bass, acoustic bass, bull fiddle, contrabasso), harp (+ pillar harp, harfa, harps, concert harp, pedal harp, celtic harp, lever harp, irish harp, clarsach, folk harp), lyre (+ lyres, lyra, kithara, cithara), piano (+ spinnet, concert grand piano, spinet, pianos, grand piano, upright piano, baby grand, baby grand piano, pianoforte piano, acoustic piano, steinway, paino, spinet piano), acoustic guitar (+ accoustic guitar, steel string guitar, folk guitar, acoustic guitars, dreadnought, acustic guitar, acoustic), steel guitar (+ pedal steel guitar, pedal steel, lap steel, lap steel guitar, hawaiian guitar, lap slide guitar), zither (+ simple chordophone, cither, zithers, concert zither, alpine zither), shamisen (+ samisen, sanshin), guzheng (+ gu zheng, zheng, chinese zither), cello (+ cellos, violoncello, chello, celo), fiddle (+ fiddles, country fiddle, folk fiddle), lute (+ luth, lutes, renaissance lute, baroque lute), harpsichord (+ clavicembalo, clavecin, cembalo, harpsicord, harpsichords, harpsicorde), violin (+ violins, violen, voilin, stradivarius, vilion, violine), viola (+ violas), mandolin (+ mandoline, mandolins, bluegrass mandolin), sitar (+ sitars, sitaar), koto (+ kotos), erhu (+ urheen, chinese two stringed fiddle, er hu, ehru, eruh), pipa (+ chinese lute), balalaika (+ balalaikas), oud (+ ud, arabic lute), hurdy gurdy (+ hurdygurdy, wheel fiddle, vielle a roue, hurdy gurdies, zanfona)
+added: Cimbalom, Nyckelharpa, Cuatro, Sarangi, Veena, Tanpura, Tromba marina, Theorbo, Viola da gamba, Charango, Santoor, Rebab, Fortepiano, Clavichord, Clavinet, Autoharp, Virginals, Kora, Violone, Ravanahatha, Lautenwerck, Cümbüş, Ghijak, Kanklės, Stroh violin, Viola organista, Bulbul tarang, Musical bow, Kacapi, Kobyz, Pandura, Sasando, Ütőgardon, Tanbūra, Electric upright bass, Valiha, Kobza, Jetigen, Kokle, Krachappi, Mandobass, Huapanguera, Guitarra latina, Rawap, Romantic guitar, Tarawangsa, Kemane, vielle organisée, Lutar, Moraharpa, Onavillu, Resonator guitar, Bass ukulele, Banjolele, Guitalele, Baritone guitar, Harp guitar, Chapman stick, Guitarron, Vihuela, Requinto, Tres, Tiple, Bandurria, Cavaquinho, Portuguese guitar, Bajo sexto, Cigar box guitar, Diddley bow, Electric sitar, Mandola, Mandocello, Octave mandolin, Cittern, Gittern, Bandura, Domra, Gusli, Tamburica, Saz, Setar, Dutar, Dombra, Komuz, Tanbur, Buzuq, Rubab, Sarod, Surbahar, Dilruba, Ektara, Dotara, Tumbi, Ngoni, Akonting, Krar, Begena, Masenqo, Nyatiti, Adungu, Oud bass, Ruan, Liuqin, Sanxian, Yueqin, Biwa, Dan bau, Dan tranh, Dan nguyet, Khim, Yangqin, Guqin, Gayageum, Geomungo, Qanun, Kantele, Langeleik, Psaltery, Monochord, Aeolian harp, Washtub bass, Berimbau, Kinnor, Electric cello, Electric violin, Baritone violin, Hardanger fiddle, Rebec, Vielle, Crwth, Jouhikko, Gusle, Gadulka, Cretan lyra, Kamancheh, Morin khuur, Igil, Haegeum, Kokyu, Gaohu, Baryton, Viola d'amore, Pochette, Player piano, Prepared piano, Tack piano, Electric harp, Synthesizer guitar, acoustic bass guitar, archtop guitar, jazz guitar, tenor guitar, travel guitar, russian guitar, jarana, jarana jarocha, bandola, laud, timple, braguinha, machete, rajao, viola caipira, viola braguesa, viola amarantina, ukulele bass, plectrum banjo, banjo mandolin, guitjo, banjitar, mandolute, cura saz, tzouras, lavta, Riq, vichitra veena, chitra veena, gottuvadhyam, swarmandal, mandore, vihuela de arco, baroque guitar, baroque violin, violino piccolo, viola pomposa, arpeggione, lirone, lira da braccio, tagelharpa, cajun fiddle, five string violin, electric viola, xalam, gimbri, goje, inanga, bolon, endongo, kundi, marovany, welsh triple harp, wire strung harp, paraguayan harp, arpa llanera, andean harp, chang, angular harp, kugo, konghou, ajaeng, yatga, dan nhi, dan ty ba, dan day, qinqin, byzaanchy, lahuta, sarinda, taus, chikara, kamaicha, rababa, imzad, torban, contrabass balalaika, prim balalaika, brac, bisernica, cuatro venezolano, cuatro puertorriqueno, walaycho, hualaycho, chillador, jaran, barbat, gambus, qanbus, cumbus lute, waldzither, hummel, epinette des vosges, scheitholt, fretless zither, guitar zither, marxophone, ukelin, violin uke, concert grand, square piano, lyre harp, phorminx, barbiton, sambuca, trigon, harpejji, warr guitar, twelve string bass, bandolim, Eight-string guitar, Ten-string guitar, Slide guitar, Six-string bass, Piccolo bass, Parlor guitar, Selmer guitar, Hollow body guitar, Semi-acoustic guitar, Gibson SG, Flying V, Rickenbacker, Jazzmaster, Precision Bass, Jazz Bass, Violin bass, Silent guitar, Electro-acoustic guitar, Lyre guitar, Guitarra de golpe, Leona, Jarana huasteca, Tololoche, Guitarron chileno, Bordonua, Bandola llanera, Bandola andina, Charangon, Mandolina conchera, Viola de cocho, Viola da terra, Viola toeira, Viola beiroa, Viola campanica, Sopranino ukulele, Taropatch, Tahitian ukulele, Kabosy, Ramkie, Guitarra morisca, Chitarra battente, Angelique, Colascione, Mandolino, Mandora, Gallichon, Bandora, Orpharion, English guittar, Citole, Cetera, Halszither, Mandriola, Electric mandolin, Liuto cantabile, Mandolone, Bandolin, Bass balalaika, Alto balalaika, Panduri, Chonguri, Chuniri, Changi, Shurangiz, Divan sazi, Tambora, Laouto, Politiki lyra, Calabrian lira, Lijerica, Gudok, Husle, Suka, Fidel, Vertical viola, Violoncello piccolo, Violoncello da spalla, Tenor viol, Pardessus de viole, Quinton, Lyra viol, Division viol, Viola bastarda, Viola profonda, Violotta, Setesdalsfele, Kontrabasharpa, Silverbasharpa, Clog fiddle, Psalmodikon, Hiiu kannel, Bowed dulcimer, Hackbrett, Santouri, Salterio, Tympanon, Citera, Chromaharp, Akkordolia, Tremoloa, Dolceola, Taishogoto, Benju, Ichigenkin, Nigenkin, Yakumo goto, Wagon, Tonkori, Gottan, Heike biwa, Satsuma biwa, Chikuzen biwa, Gekkin, Bass koto, Dihu, Gehu, Yehu, Sihu, Zhuihu, Leiqin, Huqin, Sanhu, Tiqin, Daguangxian, Erxian, Tuhu, Maguhu, Xiqin, Zhuqin, Xiaoruan, Liuyeqin, Huobosi, Tianqin, Yazheng, Duxianqin, Niujinqin, Bipa, Hyangbipa, Wolgeum, Yanggeum, Daejaeng, Cheolhyeongeum, Ongnyugeum, Sohaegeum, Dan tam, Dan sen, Dan gao, Dan ho, Dan tam thap luc, K'ni, Dan tinh, Saw duang, Saw u, Saw sam sai, Salo, Phin, Sueng, Chakhe, Tro khmer, Tro sau, Tro u, Chapei dang veng, Krapeu, Kse diev, Mi gyaung, Tayaw, Siter, Celempung, Hasapi, Kulcapi, Kudyapi, Hegelung, Octavina, Kolitong, Mohan veena, Sagar veena, Kinnari veena, Nanduni, Pulluvan veena, Yazh, Mayuri, Tar shehnai, Sindhi sarangi, Nepali sarangi, Dhodro banam, Pena, Tuila, Dramyin, Tungna, Piwang, Arbajo, Sursingar, Seni rabab, Kashmiri rabab, Banam, Shertar, Kyl kyak, Topshur, Doshpuluur, Chanzy, Shanz, Ikili, Khuuchir, Pamiri rubab, Kashgar rubab, Joza, Kamanja, Simsimiyya, Kissar, Yayli tambur, Kabak kemane, Karadeniz kemencesi, Cogur, Bulgari, Ahenk, Kamele ngoni, Simbi, Seperewa, Gonje, Riti, Nyanyeru, Kologo, Molo, Garaya, Kontigi, Gurmi, Komsa, Hoddu, Tidinit, Ardin, Tehardent, Endingidi, Orutu, Litungu, Obokano, Zeze, Umuduri, Mvet, Ngombi, Jejy voatavo, Lokanga, Umakhweyana, Uhadi, Ugubhu, Segankuru, Mouth bow, Kalumbu, Chitende, Chipendani, Xitende, Laud cubano, Arpa jarocha, Mexican vihuela, Peruvian harp, Bass banjo, Cello banjo, Banjola, Banjolin, Gourd banjo, Fretless banjo, Six-string banjo, Cross-strung harp, Double harp, Bray harp, Gothic harp, Lap harp, Harp lute, Dital harp, Chelys, Anglo-Saxon lyre, Germanic lyre, Rotte, Lyre of Ur, Clavicytherium, Muselar, Ottavino, Spinettone, Archicembalo, Pedal piano, Tangent piano, Geigenwerk, Long string instrument, NS Stick, Tap guitar, Sitar guitar, GuitarViol, Bowed guitar, Cigar box fiddle, Strumstick, Canjo, Bladder fiddle, Devil's fiddle, Treble violin, Soprano violin, Mezzo violin, Alto violin, Contrabass violin, Electric banjo, Electric ukulele, Electric lap steel, Console steel guitar, MIDI guitar, Earth Harp, Gravikord, Pikasso guitar, Moodswinger, Yaybahar, Harmonic Canon, Adapted viola, Electric grand piano, Benta, Surmandal, Kemence, Sapeh, Kecapi, Rababah, Tumbura, Se zither, Dan kim, Lotar, Oud arbi, Kwitra, Mondol, Mandole, Kuitra, Rebab andalou, Swedish lute, Wandervogel lute, Starosvitska bandura, Lira, Relya, Dulcimer guitar, Bass dulcimer, Banjo dulcimer, Courting dulcimer, Bell harp, Fairy bells, Tremolo zither, Mandolin harp, Zither banjo, Contrabass guitar, Octave guitar, Terz guitar, Alto guitar, Soprano guitar, Brahms guitar, Multi-scale guitar, Headless guitar, Fretless guitar, Harp ukulele, Lap steel ukulele, Resonator ukulele, Resonator mandolin, Resonator banjo, Tricone, Weissenborn, Kona guitar, Slack key guitar, Ki ho'alu, Cuatro bajo, Guitarro, Guitarrico, Guitarra tenor, Guitarra de son, Bandurria filipina, Laud filipino, Vihuela de mano, Viola de arame, Viola de dois coracoes, Viola de dez cordas, Craviola, Violao, Cavaquinho brasileiro, Guitarra baiana, Bandolim brasileiro, Rabeca, Rabel, Rabeca chuleira, Violin corneta, Trumpet violin, Tenor viola, Viola alta, Contrabass viol, Great bass viol, Viola da braccio, Lira da gamba, Hardanger d'amore, Octave violin, Violectra, Zeta violin, Six-string violin, Seven-string violin, Arched harp, Archtop mandolin, Arabic oud, Arpanetta, Arpicordo, Automatic piano, Akkordzither, Angle harp, Apache fiddle, Arpa doppia, Ala bohemica, Aliquot piano, Arababu, Arbab, Electric oud, Electric bouzouki, Electric saz, Electric erhu, Electric dulcimer, Electric twelve-string guitar, English cittern, English violet, Epigonion, Entongoli, Euphonicon, Earth bow, Irish banjo, Italian harpsichord, Octave spinet, Orphica, Oprekelj, Oil can guitar, Ukeke, Umrhubhe, Una Corda piano, Banjo guitar, Banjeaurine, Bandolon, Bamboo zither, Baroque harp, Baroque mandolin, Baroque cello, Baroque viola, Bass cittern, Bass lute, Bass viola da gamba, Bassetto, Bell cittern, Berda, Bhapang, Bow harp, Bowed zither, Bowed piano, Box fiddle, Box zither, Bratsche, Bladder and string, Flemish harpsichord, French harpsichord, German harpsichord, English bentside spinet, Double manual harpsichord, Fretted clavichord, Unfretted clavichord, Pedal clavichord, Pedal harpsichord, Folding harpsichord, Hungarian cimbalom, Concert cimbalom, Chang zither, Indian santoor, Persian santur, Iraqi santur, Salzburg hackbrett, Appenzell hackbrett, Yang chin, Cymbaly, Hammered zither, Fretted dulcimer, Dulcimore, Hog fiddle, Tambourine de Bearn, Nuzha, Rotta, Cruit, Cythara, Sambyke, Pektis, Magadis, Nabla, Jing erhu, Tsugaru shamisen, saung, Fretless bass guitar, Mandolinetto, Pianino, Giraffe piano, Pyramid piano, Claviharp, Symphonia, organistrum, Sanfona, Barrel piano, Nickelodeon, Toy guitar, Mandolin family, Sarangi tar, Electric harpsichord, Electric piano with strings, Steinway grand, Sargija, Ciftelia, Qopuz, Mejorana, Socavon, Guitarrilla, Noordse balk, Gheychak, Bandoura, Cobza, Tambura, Saraswati vina, bass (+ bass guitar, electric bass, bass guitars, base guitar, bas guitar, four string bass, fretless bass, five string bass), guitar (+ guitars, six string, gutar, guitare, gitar, classical guitar, spanish guitar, nylon string guitar, flamenco guitar, twelve string guitar, 12 string guitar, guiter, twelve string), electric guitar (+ electric guitars, stratocaster, telecaster, les paul, lead guitar, rhythm guitar, e guitar, fender stratocaster, seven string guitar, double neck guitar, elec guitar, electric), ukulele (+ ukelele, uke, ukalele, ukuleles, ukelale, ukulale, ukelaly, soprano ukulele, tenor ukulele, concert ukulele, baritone ukulele, ukalaylee), banjo (+ banjos, five string banjo, tenor banjo, bango, bluegrass banjo), bouzouki (+ irish bouzouki, greek bouzouki, bouzoukis, bazouki), dulcimer (+ hammered dulcimer, mountain dulcimer, appalachian dulcimer, hammer dulcimer, lap dulcimer, dulcimers), double bass (+ upright bass, contrabass, string bass, stand up bass, standup bass, bass fiddle, bass violin, doghouse bass, acoustic bass, bull fiddle, contrabasso), harp (+ pillar harp, harfa, harps, concert harp, pedal harp, celtic harp, lever harp, irish harp, clarsach, folk harp), lyre (+ lyres, lyra, kithara, cithara), piano (+ spinnet, concert grand piano, spinet, pianos, grand piano, upright piano, baby grand, baby grand piano, pianoforte piano, acoustic piano, steinway, paino, spinet piano), acoustic guitar (+ accoustic guitar, steel string guitar, folk guitar, acoustic guitars, dreadnought, acustic guitar, acoustic), steel guitar (+ pedal steel guitar, pedal steel, lap steel, lap steel guitar, hawaiian guitar, lap slide guitar), zither (+ simple chordophone, cither, zithers, concert zither, alpine zither), shamisen (+ samisen, sanshin), guzheng (+ gu zheng, zheng, chinese zither), cello (+ cellos, violoncello, chello, celo), fiddle (+ fiddles, country fiddle, folk fiddle), lute (+ luth, lutes, renaissance lute, baroque lute), harpsichord (+ clavicembalo, clavecin, cembalo, harpsicord, harpsichords, harpsicorde), violin (+ violins, violen, voilin, stradivarius, vilion, violine), viola (+ violas), mandolin (+ mandoline, mandolins, bluegrass mandolin), sitar (+ sitars, sitaar), koto (+ kotos), erhu (+ urheen, chinese two stringed fiddle, er hu, ehru, eruh), pipa (+ chinese lute), balalaika (+ balalaikas), oud (+ ud, arabic lute), hurdy gurdy (+ hurdygurdy, wheel fiddle, vielle a roue, hurdy gurdies, zanfona)
 dropped: keytar
 
 == 331 | instruments | Name an instrument you blow into
@@ -3317,6 +3321,7 @@ dropped: New Delhi, Mount Isa, Mbabane, Gaza City, Uluru, Helsinki, Hanoi, Havan
 at 70: 315
 gems: Truth or Consequences, Luang Prabang, Bandar Seri Begawan, Coober Pedy, Broken Hill, Berwick-upon-Tweed, Lightning Ridge, St Asaph
 lures: Walla Walla, llanfair pg
+added: The Hague (+ hague, hague)
 dropped: Chicago, Detroit, Nashville, Manila, Taipei, Kyoto, Lexington, Shenzhen, Guangzhou, Chongqing, Mecca, Denpasar (Bali), Dili, Albury, Brasília, Kingston, Victoria, Galle, Tianjin, Tainan, Edinburgh, Frisco, Fremont, Fukushima, Lafayette, Daejeon, Mannheim, Temple, Salamanca, Davenport, Abilene, Chiba, Kagoshima, Marquette, Akita, Armenia, Bryan, Suwon, Ulsan, Mission, Inglewood, Kumamoto, Everett, Laval, Casper, Billings, Kitchener, Aomori, Okayama, Vista, Sunnyvale, Bergamo, Baytown, Homestead, Tombstone, Dearborn, Rājkot, Fontana, Cochabamba, Hialeah, Torrance, Livorno, Richardson, Oxnard, Colón, Potosí, Vaughan, Shizuoka, Sarasota, Tétouan, Pontiac, Gyeongju, Visalia, Centennial, Trujillo, Allen, Fullerton, Chico, Yuma, Golden, Maceió, Matsuyama, Pomona, Gaya, Lévis, Bellingham, Markham, Palmdale, Lecce, Redmond, Oshawa, Atlantis, Murfreesboro, Seongnam, Ducheng, Guelph, Toyama, Saguenay, Mesquite, Zadar, Springdale, Sakai, Vallejo, Hoover, Bam, Corinth, Sherbrooke, Page, Antioch, Bamberg, Whittier, Downey, Deadwood, Murrieta, Logroño, Killeen, Miyazaki, Valdivia, Miramar, Oakville, Daman, Nashua, Needles, Olathe, Anyang, Utsunomiya, Cheongju, Rogers, Ansan, Buckeye, University, Keene, Bellflower, Decatur, Shoreline, Spartanburg, Kirkwood, Alhambra, Palestine, Longview, Shawnee, Jaén, Carson, Joplin, Walnut, Takamatsu, Tomé, Danbury, Fukui, Greeley, Gulfport, Appleton, Mantua, Temuco, Abadan, Milton, Somerville, Mito, Barstow, Parkland, Prescott, Homer, Brantford, Merced, Redford, Lawton, Ames, Kodiak, Bethel, Fleet, Pearland, Brookline, Cody, Marietta, Arvada, Kirkland, Uijeongbu, Eagle, Canyon, Bell, Owensboro, Avalon, Kissimmee, Loveland, Gori, Massillon, Crystal, Paramount, Socorro, Marlborough, Ocala, Bekasi, Moore, Longmont, Redlands, Coachella, Minot, Palembang, Semarang, Carrollton, Guernica, Bentonville, Makassar, Corrientes, Batam, Alliance, Zanjan, Pekanbaru, Bogor, Laramie, Yamaguchi, Livonia, Lebanon, Malang, Utqiagvik, Laiyang, Ankang, Hemet, Hannibal, Tasikmalaya, Serang, Hanfeng, Balikpapan, Binzhou, Conroe, Winona, Lewisville, Lingyuan, Dubuque, Calabasas, Resistencia, Madera, Waukesha, Gresham, Gallup, Aqsu, Sarnia, Surakarta, Yuanping, Salta, Tsu, Pasco, Kokomo, Tifton, Wŏnju, Kupang, Lewiston, Nome, Sherman, Manado, Cornwall, Basuo, Mataram, Thornton, Hesperia, Harlingen, Valdosta, Adrian, Stillwater, Newtown, Tanzhou, Encinitas, Largo, Pingyin, Civitavecchia, Sukabumi, Doral, Huocheng, Kendari, Dumai, Rialto, Jinju, Pizhou, Hopkins, Enid, Maebashi, Waltham, Pekalongan, Nacogdoches, Parker, Tantou, Uvalde, Richland, Palangkaraya, Gastonia, Griffin, Lynwood, Changyi, Kediri, Newnan, Yangshuo, Claremont, Tegal, Gimhae, Rocklin, Dengzhou, Asan, Southfield, Blois, Yamagata, Kingman, Lanús, Formosa, Chengzhong, Oruro, Donghai, Huayin, Dongtai, Ica, Changle, Hanford, Tarakan, Mankato, Navotas, Shijie, Hami, Probolinggo, Haverhill, Hirakata, Lubuklinggau, Littleton, Sheridan, Purwokerto, Changzheng, Murmansk, Batu, Williams, Bitung, Muskegon, Bremerton, Unalaska, Sorong, Lorca, Ferguson, Gunpo, Pasuruan, Ypsilanti, Weymouth, Ada, Ternate, Benxi, Coquimbo, Wasilla, Hīt, Greenbelt, Nanchuan, Ma’anshan, Madiun, Noblesville, Huainan, Lhokseumawe, Montebello, Lawrenceville, Southaven, Murray, Newburgh, Bontang, Tianshui, Waxahachie, Gimpo, Englewood, Semnan, Nonthaburi, Danshui, Huixing, Changyuan, Yangcheng, Mahé, Alcorcón, Hutchinson, Deltona, Alabaster, Tarija, Gunsan, Purwakarta, Alton, Lompoc, Pickering, Cianjur, Solvang, Calexico, Ya'an, Chongzuo, Starkville, Wenatchee, Doboj, Daphne, Timmins, Chungju, Panzhihua, Tachikawa, Blitar, Tuskegee, Foxborough, Vincent, Berwyn, Lampang, Lianghu, Guangshui, Weatherford, Leadville, Terrebonne, Icheon, Pengpu, Lianzhou, Sabratha, Colton, Osorno, Honggang, Aiken, Tulare, Elkhart, Ankeny, Īlām, Carbondale, Mojokerto, Eagan, Jeongeup, Payakumbuh, Fuyu, Bemidji, Stephenville, Chaohu, Nauvoo, Cortez, Bessemer, Wuyishan, Gumi, Lufkin, Covina, Glendora, Shenglilu, Léogâne, Bisbee, Cullman, Kislovodsk, Muskogee, Pascagoula, Manokwari, Layton, Statesboro, Nantou, Kati, Galesburg, Titusville, Sumter, Leiyang, Xenia, Magelang, Prattville, Rolla, Gonzales, Sirajganj, Klaten, Wakkanai, Jombang, Holyoke, Ridgecrest, Lecheng, Tahlequah, Azusa, Lumajang, Montrose, Woodbury, Northfield, Longshui, Findlay, Skagway, Guri, Lianhe, Lichuan, Rockwall, Lauderhill, Rexburg, Plattsburgh, Nanbin, Duncan, Himamaylan, Duarte, Tayabas, Elyria, Denison, Ottumwa, Wansheng, Ouray, Shaowu, Phitsanulok, Kettering, Lacey, Chóngfú, Celina, Jeffersonville, Hanam, Bocholt, Bayugan, Bartlesville, Hailun, Goldsboro, McComb, Milledgeville, Murphy, Taibai, Ŭllyul, Vail, Dusit, Valdez, Westfield, Mishawaka, Winnemucca, Brenham, Susanville, Pailou, Goleta, Biddeford, Westland, Ketchum, Shuifu, Hedong, Kotzebue, Chicopee, Chigasaki, Chanhassen, Chanthaburi, Tacheng, Kashima, Bhola, Shuozhou, Yao, Kodaira, Rosemead, Diu, Corsicana, Burnsville, Goshen, Delano, Orillia, Hoeryong, Meriden, Dingxi, Placentia, Wooster, Abbeville, Yunnanyi, Yala, Breckenridge, Rondonópolis, Gimcheon, Sibolga, Pariaman, Bai’anba, Soest, Lloydminster, Kishorganj, Seward, Kingsville, Yangju, Ashtabula, Nandajie, Lengshuitan, Farīdkot, Zhoujiaba, Brookings, Gyeongsan, Gusong, Tagaytay, Ende, Barberton, Welland, Owatonna, Yankton, Zhonggulou, Helong, Marib, Hibbing, Alamosa, Brownwood, Norco, Norderstedt, Edwardsville, Katunayaka, Dacheng, Dazhong, Foley, Degan, Bettendorf, Ardmore, Carpinteria, Blaine, Chowchilla, Attleboro, Ningyang, Nonsan, Belton, Havre, Fujisawa, Vernal, Tochigi, Donghe, Huaiyang, Marana, Paysandú, Benton, Noda, Sedalia, Tuscumbia, Salida, Kokubunji, Cleburne, Tumbes, Gunnison, Dashiqiao, Dixon, Wasco, Langarūd, Burien, Searcy, Americus, Linping, Shakopee, Blackfoot, Linkou, Sonora, Huangmei, Russellville, Alajuela, Sandu, Çeşme, Kusatsu, Maywood, Kenai, Brockville, Coronel, Adelanto, Beidao, Holbrook, Lawndale, Luoding, Ikeda, Hinesville, Huangchuan, Faribault, Beichengqu, Tooele, Baeza, Caidian, Changtu, Yatsushiro, Izumi, Shiguai, Wapakoneta, Imabari, Écija, Haining, Pan’an, Alturas, Yunmen, Papillion, Quillacollo, Saraburi, Shuangfengqiao, Tsushima, Crawfordsville, Yeongju, Wenling, Caohe, Fengkou, Neyagawa, Duoba, Trang, Tailai, Lishi, Taihe, Oakdale, Qiantang, Mengyin, Scottsboro, Homewood, Artesia, Sonsonate, Talavera, Chacao, Lomita, Imaichi, Anoka, Kanchanaburi, Wethersfield, Abaetetuba, Cudahy, Logansport, Altus, Shuangyang, Willmar, Astorga, Songkhla, Reedley, Dongning, Kuroiso, Azaz, Warrensburg, Corcoran, Yaowan, Belvidere, Clearlake, Ödemiş, Wucheng, Bumba, Prachantakham, Tuanbao, Wenshang, Fillmore, Wujiaqu, Chaiyaphum, Uttaradit, Kuna, Emin, Longtan, Indianola, Dashi, Amesbury, Angleton, Kamagaya, Weining, Nantai, Baidi, Clive, Longshi, Gatesville, Melo, Gelan, Changling, Klaeng, Gapyeong, Bayan, Burley, Nanzhou, Pirojpur, Hicksville, Luojing, Qingxichang, Naka, Orly, Wulingyuan, Isehara, Anklam, Xingqiao, Noshiro, Ōi, Ānwén, Vidnoye, Lakeport, Panlong, Phetchabun, Ansonia, Edina, Andover, Juigalpa, Chumphon, Moorhead, Maplewood, Foça, Richfield, Caledonia, Audubon, Millbrook, Monroeville, Fridley, Abinsk, Shoreview, Chaska, Ammon, Champlin, Rosemount, Chubbuck, Skopin, Sartell, Wyszków, Cañete, The Dalles, Bloomingdale, Cancún, Surrey, Naha, Kano, Potsdam, Lübeck, Voronezh, Newmarket, Goiânia, Eindhoven, Kumasi, Oulu, Tamale, Tula, Trondheim, Nagaoka, Maracaibo, Darmstadt, Dunedin, Lens, Würzburg, Saga, Sidon, Haarlem, Kamakura, Dangkao, Matsumoto, Kelowna, Yazd, Arusha, Hakodate, Yokosuka, Zwolle, Bodrum, Thrissur, Brandon, Tabuk, Oldenburg, Penza, Tilburg, Belgorod, Kerman, Puebla, Kirov, Moncton, Lund, Badalona, Qazvin, Ensenada, Asahikawa, Pau, Gap, Lugano, Abbotsford, Kuopio, Roman, Sedan, Thebes, Udupi, Morioka, Frederiksberg, Middelburg, Mascara, Hassan, Marathon, Tiberias, Barquisimeto, Magenta, Bathinda, Nanaimo, Susa, Gujrat, Charlottetown, Dachau, Man, Jaunpur, Lüneburg, Beira, Šiauliai, Latina, Sanandaj, Lalitpur, Coquitlam, Mansoûra, Harrow, Cáceres, Bilāspur, Engels, Marsala, Drama, Nizāmābād, March, Pātan, Nokia, Depok, Antony, Kozan, Adama, Martin, Qom, Otaru, Anand, Ragusa, Takasaki, Oranjestad, Beppu, Posadas, Okazaki, Cimahi, Tivoli, Manzanillo, Police, Ho, Hamm, Greifswald, Paraná, Imus, Morogoro, Dasmariñas, Suzuka, Masan, Tanga, Tomakomai, Bharatpur, Jinja, Nyala, Bawāna, Bacoor, Nadiād, Jālna, Cirebon, Dole, Rudrapur, Jimma, Armavir, Kotor, Ibaraki, Whangarei, Memmingen, Rybnik, Obama, Malolos, Odawara, Braintree, Albi, Bhaktapur, Viborg, Remscheid, Kushiro, Asker, Wismar, Herne, Tŏkch’ŏn, Kurume, Narita, Takarazuka, Brusque, Oaxaca, Kouvola, Butwāl, Iwakuni, Kos, Moshi, Buenavista, Moga, Ise, Santarém, Bo, Hirosaki, Wau, Ambikāpur, Ichinomiya, Kateríni, Obihiro, Leer, Neiva, Massa, Leek, Izumo, Hoshiārpur, Keren, Crema, Capas, Suita, Cascavel, Offenburg, Cuautla, Kotka, Nepalgunj, Lira, Urayasu, Barinas, Norzagaray, Kasugai, Ube, Diadema, Plauen, Salavat, Navoiy, Kempten, Maradi, Linares, Yola, Falmouth, Landau, Palestrina, Jaworzno, Tonalá, Gallipoli, Amberg, Carrefour, Takaoka, Novomoskovsk, Wokingham, Tama, Alofi, Philipsburg, Kangnyŏng, Resende, Rauma, Misato, Ananindeua, Osan, Kangsŏn, Hino, Peristéri, Bergerac, Iida, Dhamār, Kitami, Sado, Kanoya, Sakado, Chust, Freiberg, Sakura, Hanko, Nordhausen, Hwasŏng, Altamira, Saku, Porlamar, Edremit, Yonago, Schleswig, Rovigo, Dimitrovgrad, Kameoka, Zama, Iga, Ueda, Gisborne, Itu, Azimpur, Kamisu, Ōmura, Eastwood, Muroran, Lamía, Isesaki, Vinci, Aprilia, Daisen, Ōbu, Kitakami, Krasnogorsk, Bellagio, Lice, Myeik, Birka, Mihara, Florencia, Airdrie, Kumagaya, Kōka, Stade, Sakata, Mühlhausen, Itami, Kure, Rāmgarh, Mobara, Sarov, Yingge, Ŏrang, Seto, Kadoma, Pavlovo, Asaka, Gyōda, Samch’ŏn, Coari, Falaise, Ryūgasaki, Sandnes, Massy, Fayzabad, Luena, Komaki, Kisarazu, Paro, Kawagoe, Lautoka, Malapatan, Homburg, Amelia, Troitsk, Oyama, Pagbilao, Kasama, Lufeng, Lambayong, Linden, Hannō, Marabá, Ripley, Kidapawan, Kropotkin, Kosti, Menemen, Abiko, Saintes, Dawei, Moulins, Dax, Tsubame, Kasukabe, Şurmān, Angren, Oss, Asiago, Maymana, Belovo, Miki, Tosu, Wa, Gölcük, Uruma, Handa, Dazaifu, Jamālpur, Kirishima, Maricá, Hekinan, Niihama, Iizuka, Ōtawara, Stendal, Kakamigahara, Mérignac, Nagareyama, Arta, Sayama, Lahr, Tenri, Ikoma, Hongwŏn, Nysa, Oktyabrsky, Anan, Mauban, Rho, Diamantina, Ōdate, Subiaco, Feni, Hoorn, Moriya, Valera, Adrar, Ina, Scilla, Brentwood, Deva, Iwata, Tamano, Loreto, Sora, Cárdenas, Bonifacio, Saiki, Quevedo, Tōgane, Nieuwegein, Kawanishi, Kuki, Kiyosu, Koga, Toyokawa, Myŏngch’ŏn, Kaya, Edessa, Toda, Steinbach, Hakusan, Hita, Inuyama, Asahi, Kampen, Bīna, Yanagawa, Iruma, Ardea, Sandefjord, Sanda, Ongjin, Pateros, Maxixe, Slatina, Shinyanga, Kariya, Çubuk, Farah, Acton, Nobeoka, Pizzo, Revda, Frankenthal, Fujimi, Lakshmīpur, Malaybalay, Biga, Nemuro, Buluan, Marino, Afrin, Asadābād, Kinokawa, Fethiye, Creil, Hadano, Rudny, Härnösand, Soma, Marugame, Gruyères, Montero, Sarpsborg, Kasuga, Timon, Rivoli, Hanyū, Hagi, Toki, Mesquita, Sakurai, Murakami, Misawa, Ebina, Kanuma, Mende, Malakoff, Morley, Hamada, Inzai, Köthen, Annaka, Veszprém, Kazo, Camrose, Habikino, Mao, Roeselare, Iglesias, Isahaya, Kakegawa, Barda, Assis, Taourirt, Hidaka, Riberalta, Pilar, Tateyama, Tokoname, Lagarto, Grado, Passos, Tahara, Hanamaki, Narva, Breves, Igarassu, Culemborg, Kani, Deolāli, Corte, Bagneux, Carbonia, Calvi, Ghat, Embu, Ginowan, Toride, Tagawa, Miura, Atar, Susono, Miyako, Hikari, Cecina, Hatta, Leme, Yūki, Skien, Nanao, Midori, Toyooka, Spalding, Laren, Baza, Skive, Aigle, Alaverdi, Towada, Yeadon, Aisai, Gex, Lunel, Astara, Palau, Monbetsu, Chios, Tira, Kuroishi, Uri, Ngozi, Palmi, Chiari, Altena, Pala, Beaucaire, Abingdon, Nyanza, Shipley, Aybak, Portishead, Kameyama, Staveley, Aweil, Bucak, Gosforth, Nagato, Chalatenango, Levanto, Tena, Seaford, Orani, Tiverton, Turek, Cabras, Redon, Gainsborough, Herborn, Garda, Hisor, Iseo, Byumba, Rocha, Coswig, Arbus, Mariental, Oyabe, Köping, Maltby, Louth, Arys, Agdash, Royston, Carterton, Uta, Salyan, Uras, Ossi, Stapleford, Silanus, Olmedo, Siliqua, Monti, Bono, Nidda, Obluchye, Giove, Strongoli, Ati, Kalmar, Vittoria, Shimonoseki, The Hammocks, The Colony, Kurashiki, The Crossings, Hitachi, Longyan, Yuxi, Ishinomaki, Komatsu, Westchester, Kashiwazaki, Tatebayashi, Nishio, Ebetsu, Moriguchi, Kimitsu, McLean, Nanning, Wuxi, Chino, Yantai, Edison, Machida, Zunyi, Nanyang, Mudanjiang, The Acreage, Fukuyama, Wenchang, Yibin, Kashiwa, Nanping, Shiyan, Rizhao, Musashino, Bishan, Onomichi, Nanchong, Sanming, Matsudo, Hiratsuka, Koshigaya, Mishima, Chitose, Chikusei, Shibata, Shimada, Ratchaburi, Nisshin, Fukuroi, Yingtan, Nakatsugawa, Ushiku, Mooka, Honjō, Kashiba, Yachiyo, Ishioka, Ichihara, Tsuruoka, Hatsukaichi, Hashima, Mutsu, Fujioka, Shiroi, Chichibu, Hashimoto, Shimotsuke, Chikuma, Akishima, Kalasin, Miyakojima, Futtsu, Nichinan, Tsuruga, Yachimata, Ishikari, Fussa, Shimla, Dhanbad, Iquitos, Kollam, Rishīkesh, Bidar, Eldoret, Stellenbosch, Elbasan, Nabadwip, Itanagar, Ibagué, Marysville, Gisenyi, Moorpark, Charsadda, Morton, Laconia, Espoo, Livingstone, Pori, Lipetsk, Lae, Kasulu, Seinäjoki, Piranshahr, Sheberghan, Cheshire, Adler, Caguas, Aguadilla, Solingen, Torrent, Vienne, Vernon, Die, Urk, Utena, Granville, Edam, Zwijndrecht, Zeewolde, Vitrolles, Valence, Basseterre, Kaifeng, Taiyuan, Mönchengladbach, Frederick, Bloomington, Oceanside, Kota, Westminster, Fairbanks, Bahawalpur, Muzaffarābād, Weihai, Wuhu, Marshalltown, Champaign, Cremona, Kingsport, Pohang, Zhangjiakou, Pocatello, Texarkana, Arifwala, Kennewick, Hattiesburg, Hsinchu, Fengshan, Liaoyang, Xilinhot, Sihanoukville, Serekunda, Alamogordo, Morgantown, Shahkot, Kalispell, Dosquebradas, Aizuwakamatsu, Robertsonpet, Baubau, Parepare, Higashiosaka, Nawabshah, Farmington, Kamālshahr, Akhisar, Volzhsky, Kristiansand, Muzaffargarh, Cherrapunji, Neili, Higashikurume, Toufen, Errachidia, Taitung, Gwangyang, Izumisano, Dogonbadan, Puli, Miaoli, Birendranagar, Rockledge, Higashiyamato, Najafābād, Ashoknagar, Acireale, Danané, Balanbale, Baladrūz, Higashimurayama, Fujiyoshida, Chinnachowk, Gaalkacyo, Sanyōonoda, Jaitpur, Langtoucun, Antu, Ma'an, Mukandpur, Sakaidechō, Minokamo, Kesennuma, Morristown, Sanzhuang, Manaung, Cwmbran, Radcliffe, Orangevale, Fallbrook, Southlake, Laplace, Sevenoaks, SeaTac, Williamsport, Bergenfield, Grayslake, DeBary, Lemay, Longmeadow, Ledyard, PyeongChang
 
 == 401 | allcities | Name a city with burg or ville in it, or ending in ton
@@ -4128,7 +4133,7 @@ lures: earth pig
 1-3: fox, frog, fish
 4-10: flamingo, falcon, ferret, fly, flea, firefly, Fennec Fox
 11-30: Fawn, foal, fruit bat, flying squirrel, finch, flounder, flying fish, frilled lizard, fire ant, fur seal, fallow deer, field mouse, fiddler crab, French bulldog, fin whale, funnel web spider, fruit fly, flatworm, Filly, florida panther
-at 70: 84
+at 70: 85
 gems: fishing cat, fossa, fangtooth, feathertail glider, flashlight fish, flying snake, fer de lance, flying dragon
 lures: forest giraffe
 dropped: pheasant
@@ -4267,10 +4272,10 @@ dropped: lion, Peking Man, Jack, Wetas & King Crickets
 1-3: arctic fox, polar bear, bengal tiger
 4-10: siberian tiger, african elephant, tasmanian devil, German Shepherd, komodo dragon, siberian husky, arctic wolf
 11-30: Great Dane, guinea pig, galapagos tortoise, african lion, american alligator, nile crocodile, african wild dog, Persian cat, Siamese Cat, arctic hare, French bulldog, Labrador, Chihuahua, Dalmatian, american bison, canada goose, Australian shepherd, egyptian cobra, japanese macaque, american robin
-at 70: 232
+at 70: 233
 gems: andean mountain cat, philippine eagle, Congo peafowl, Egyptian plover, new guinea singing dog, surinam toad
 lures: mexican walking fish
-added: German Shepherd, Great Dane, guinea pig, guinea fowl, Persian cat, Siamese Cat, French bulldog, Labrador, Chihuahua, Dalmatian, Pomeranian, pekingese, Newfoundland, Saint Bernard, Maine Coon, Alaskan malamute, Yorkshire Terrier, irish setter, irish wolfhound, Irish terrier, Irish elk, Scottish terrier, Scottish fold, Russian blue, British shorthair, Abyssinian cat, Boston terrier, Rhodesian ridgeback, West Highland terrier, Bernese mountain dog, Afghan hound, Shetland sheepdog, shetland pony, highland cow, Italian greyhound, English setter, Icelandic horse, syrian hamster, mongolian gerbil, bactrian camel, kodiak bear, gila monster, florida panther, burmese python, muscovy duck, java sparrow, West African lion, south china tiger, barbary macaque, bornean orangutan, malayan tiger, amur leopard, caspian tiger, persian leopard, Bali tiger, Sri Lankan leopard, Chilean flamingo, Panamanian golden frog, philippine eagle, cuban crocodile, cape cobra, surinam toad, iberian lynx, iberian wolf, Iberian ibex, nubian ibex, ethiopian wolf, new guinea singing dog, greenland shark, antarctic krill, wandering spider, polar bear (+ polar bear, polarbear, poler bear, ice bear, white bear, polar bare), pekin duck (+ pekin duck, pekin, peking duck, long island duck), west indian manatee (+ west indian manatee, caribbean manatee, antillean manatee), barbary lion (+ barbary lion, atlas lion, north african lion, berber lion), malayan tapir (+ malayan tapir, asiatic tapir, malay tapir), brazilian tapir (+ brazilian tapir, south american tapir, lowland tapir, maned tapir), Congo peafowl (+ congo peafowl, congo peacock)
+added: German Shepherd, Great Dane, guinea pig, guinea fowl, Persian cat, Siamese Cat, French bulldog, Labrador, Chihuahua, Dalmatian, Pomeranian, pekingese, Newfoundland, Saint Bernard, Maine Coon, Alaskan malamute, Yorkshire Terrier, irish setter, irish wolfhound, Irish terrier, Irish elk, Scottish terrier, Scottish fold, Russian blue, British shorthair, Abyssinian cat, Boston terrier, Rhodesian ridgeback, West Highland terrier, Bernese mountain dog, Afghan hound, Shetland sheepdog, shetland pony, highland cow, Italian greyhound, English setter, Icelandic horse, syrian hamster, mongolian gerbil, bactrian camel, kodiak bear, gila monster, florida panther, burmese python, muscovy duck, java sparrow, West African lion, south china tiger, barbary macaque, bornean orangutan, malayan tiger, amur leopard, caspian tiger, persian leopard, Bali tiger, Sri Lankan leopard, Chilean flamingo, Panamanian golden frog, philippine eagle, cuban crocodile, cape cobra, surinam toad, iberian lynx, iberian wolf, Iberian ibex, nubian ibex, ethiopian wolf, new guinea singing dog, greenland shark, antarctic krill, wandering spider, Guernsey cattle, North African ostrich, Bulldog, Welsh corgi, falkland islands wolf, Peruvian guinea pig, Angus cattle, Norwegian Forest cat, Jersey cattle, hereford, Texas Longhorn, Orkney vole, polar bear (+ polar bear, polarbear, poler bear, ice bear, white bear, polar bare), pekin duck (+ pekin duck, pekin, peking duck, long island duck), west indian manatee (+ west indian manatee, caribbean manatee, antillean manatee), barbary lion (+ barbary lion, atlas lion, north african lion, berber lion), malayan tapir (+ malayan tapir, asiatic tapir, malay tapir), brazilian tapir (+ brazilian tapir, south american tapir, lowland tapir, maned tapir), Congo peafowl (+ congo peafowl, congo peacock)
 
 == 515 | herbs | Name a fresh herb
 1-3: basil, mint, parsley
@@ -4574,6 +4579,7 @@ lures: miniseries, docuseries, variety show, panel show, telenovela, mockumentar
 at 70: 199
 gems: José Carioca, ludwig von drake, Eilonwy, Lampwick, Evinrude, Yen Sid, Humphrey the Bear, Morph
 lures: pete, max goof, oswald the lucky rabbit, kronk, launchpad mcquack, clarabelle cow, Powerline, Chernabog
+added: Chip and Dale, Huey, Dewey and Louie
 
 == 552 | disneychars | Name a Disney character whose name starts with M
 1-3: mickey mouse, minnie mouse, moana
@@ -5811,7 +5817,7 @@ dropped: greyhound, goldendoodle, otterhound, bullmastiff, Maltipoo, Cavapoo, Be
 at 70: 99
 gems: Azawakh, Glen of Imaal Terrier, sealyham terrier, clumber spaniel, Kai Ken, Cirneco dell'Etna, coton de tulear, Entlebucher Mountain Dog
 lures: hungarian puli, tibetan mastiff, Ibizan Hound, Nova Scotia Duck Tolling Retriever, Carolina Dog
-added: Alapaha Blue Blood Bulldog, Alicant Dog, Bavarian Schweisshund, Bichon Havanais, Bichon Maltais, Bichon Tenerife, Black and Tan Virginia Foxhound, Blue Gascony Basset, Bosnian Tornjak, Brazilian Fila, Braque d'Ariege, Braque Saint-Germain, Braque Français, Braque Belge, Chien Français Blanc et Noir, Chien Français Blanc et Orange, Anglo-Français de Petite Vénerie, Canadian cur, Denmark Feist, Fuegian dog, Kanawar Dog, Lobito Herreño, Nootka Dog, Old Croatian Sighthound, Old Danish Pointer, Pachón Navarro, Ramanathapuram mandai dog, Ramanadhapuram Mandai, Sarail Hound, Seskar Seal Dog, Shelburne Terrier, Shikoku Inu, Shropshre Terrier, Slovakian Hound, Slovenský kopov, Smithfield, Targhee Hound), Tripuri Dog, Valdueza, White Greek sheepdog, Gos d'atura aranès, Sealyham, Molossian hound, Lottatore Brindisino, Branchiero siciliano, Dogo Sardesco, Pandikona, Koshi, Double-nosed Andean tiger hound, Waeller, Marxdorfer Wolfshund, Beskydský bundáš, Deltari ilir, Boca-preta sertanejo, Dogue Brasileiro, Rastreador Brasileiro, Original Fila Brasileiro, Donggyeongi, odis, Sabueso Español, Klamath-Indian Dog, Clallam-Indian Dog, African village dog, Common Indian Dog, Berner, Abyssinian sand terrier, Adirondack Pointing Dog, Albanian Mountain Dog, Albanian Wolfdog, Anatolian Greyhound, Appalachian Sighthound, Argentine Pila, Argentine polar dog, Ariège Pointer, Ariégeois, artésien-normand, Artois Hound, Assyrian Mastiff, Auvergne Shepherd, Awa Ken, Bajan Toy Terrier, Basset Artésien Normand, basset d'Artois, Berger de Crau, Berner Niederlaufhund, Black Norrlandshund, Black Slovakian Shepherd, Bohemian Spotted Dog, Borneo dog, Brazilian Bull-mastiff, Briquet de Provence, Briquet Griffon Vendéen, Bruno Jura Hound, Bulgarian Hound, Bulgarian Scenthound, Burgos Pointer, Ca Mè Mallorquí, Ca Rater Mallorquí, Cantabrian Water Dog, Cão de Gado Transmontano, Cão do Barrocal Algarvio, Capheaton Terrier, Carea Castellano Manchego, Chilean Dogo, Chuandong Hound, Circassian Orloff Wolfhound, Colima Dog, Colombian Fino Hound, Córdoba fighting dog, Cyprus Poodle, Czech Mountain Dog, Daitō Inu, Ecuadorian Hairless Dog, Egyptian Hairless Dog, Estonian Hound, Friesian Windhund, Gascon Saintongeois, Glenwherry Collie, Grand Basset Griffon Vendéen, Grand Fauve de Bretagne, Grand Gascon Saintongeois, Grand Griffon Vendéen, Grecian Greyhound, Greek Harehound, Griffon Bleu de Gascogne, Griffon Nivernais, Guatemalan Dogo, Gran Mastín de Borínquen, Hällefors Elkhound, Halden Hound, Illyrian dog, Istrian Coarse-haired Hound, Istrian Shorthaired Hound, Iwate Inu, Juan Fernández Sheepdog, Karadeniz Shepherd Dog, Kazakh Tazy, Kentucky Shell Heap Dog, Kawakami Inu, Königsberger Paukenhund, Korean Mastiff, Kurdistan Greyhound, Laconian, Laconian Hound, Laizhou Hong, Latvian Hound, Liangshan Dog, Lithuanian Hound, Lucernese Hound, Lyme Mastiff, Magyar Agár, Mantiqueira Shepherd, Marquesan Dog, Mexican lapdog, Molossus of Epirus, Moscow Water Dog, Norman Hound, Normand-Poitevin, North Country beagle, Paisley Terrier, Pampas Deerhound, Pastor Garafiano, Pastore della Lessinia e del Lagorai, Patagonian Bearded Greyhound, Patagonian Sheepdog, Perdigueiro Galego, Perro pampa argentino, Petit Basset Griffon Vendéen, Petit Bleu de Gascogne, Petit Gascon Saintongeois, Philippine Forest Dog, Philippines Islands Dog, Piccolo Segugio dell'Appennino, podenco palmero, Podenco Valenciano, Podengo Galego, Poitevin, Polish Hunting Spaniel, Polynesian Dog, Pont-Audemer Spaniel, Posavac Hound, Prague Ratter, Ratonero Murciano, Ratonero Palmero, Ratonero Valenciano, Rize Koyun, Romanian Raven Shepherd Dog, Rothbury Terrier, Russo-European Laika, Saint-Usuge Spaniel, Sarabi dog, Savoy Sheepdog, Schwyz Hound, Schweizer Laufhund, Segugio dell'Appennino, Segugio Maremmano, Serbian sheep dog, Serbian Tricolour Hound, Serbian Yellow Hound, Sila Shepherd, Slovak Rough-haired Pointer, Small Međimurje Dog, South African Mastiff, Sparta Sheepdog, Spino siciliano, St. Domingo Dog, St. Hubert Jura Hound, Svensk vit älghund, Tatra Hound, Terceira Mastiff, Transcaucasian Mountain Dog, Turkmen Alabai, Tuvinskaya ovcharka, Tweed water spaniel, Ukrainian Sheepdog, Villano de Las Encartaciones, Villanuco de Las Encartaciones, West Country Harrier, West Greenland Dog, Westfal Terrier, Wurttemberg Pointer, Yakushima Inu, Zanzibar Greyhound, Zlatiborski ovčar, Český Fousek, Cesky Wire-haired Pointing Griffon, Gończy Polski, Tonya Finosu, Sanshu, Taimyr, Barbado da Terceira, Anatolian Shepherd, Central Asian Shepherd Dog, Greenland Dog, Canadian Eskimo Dog, Icelandic Sheepdog, Polish Lowland Sheepdog, Tatra Shepherd Dog, Polish Hound, Polish Greyhound, Czechoslovakian Wolfdog, Bohemian Shepherd, Cesky Terrier, Slovak Cuvac, Croatian Sheepdog, Serbian Hound, Montenegrin Mountain Hound, Transylvanian Hound, Carpathian Shepherd Dog, Bucovina Shepherd Dog, Bulgarian Shepherd Dog, Karst Shepherd, Šarplaninac, Austrian Pinscher, Austrian Black and Tan Hound, Styrian Coarse-haired Hound, Tyrolean Hound, Alpine Dachsbracke, Westphalian Dachsbracke, Bavarian Mountain Hound, Hanover Hound, Small Münsterländer, Large Münsterländer, Kromfohrländer, eurasier, Saint Miguel Cattle Dog, Beauceron, briard, Berger Picard, Bouvier des Flandres, Bouvier des Ardennes, brussels griffon, Groenendael dog, Tervuren dog, Basset Bleu de Gascogne, Grand Bleu de Gascogne, Blue Picardy Spaniel, Picardy Spaniel, Braque du Bourbonnais, Braque d'Auvergne, Appenzeller Sennenhund, Entlebucher Mountain Dog, Karelian Bear Dog, Lapponian Herder, Yakutian Laika, Moscow Watchdog, East European Shepherd, Armenian Gampr, Georgian Shepherd, Kurdish Mastiff, Canaan Dog, Azawakh, Armant, Africanis, Fila Brasileiro, Brazilian Terrier, dogo argentino, Cimarrón Uruguayo, Chilean Terrier, Peruvian Hairless Dog, coton de tulear, neapolitan mastiff, Bergamasco, Maremmano-Abruzzese Sheepdog, Cirneco dell'Etna, Catalan Sheepdog, Basque Shepherd Dog, Presa Canario, Podenco Canario, Podenco Andaluz, Andalusian Terrier, Ca de Bou, Greek Shepherd, Cretan Hound, Kars dog, Glen of Imaal Terrier, sealyham terrier, Lancashire Heeler, Patterdale Terrier, Cumberland sheepdog, Tenterfield Terrier, Murray River Curly Coated Retriever, New Zealand Heading Dog, Tahitian Dog, Hawaiian Poi Dog, New Guinea singing dog, Thai Ridgeback, Thai Bangkaew Dog, Phu Quoc Ridgeback, Taiwan Dog, Kunming dog, Xiasi Dog, Hokkaido, Kishu, shikoku, Kai Ken, Satsuma Dog, Ryukyu dog, Korean Jindo, Pungsan dog, Jeju dog, Rajapalayam dog, Mudhol Hound, Rampur Greyhound, Kombai dog, Chippiparai, Himalayan Sheepdog, Treeing Tennessee Brindle, Tahltan bear dog, Alpine mastiff, Texas heeler, Mucuchies, Kamchatka Sled Dog, Chukotka sled dog, Faroese Sheepdog, Gotland Hound, Smaland Hound, Dumfriesshire hound, Sardinian Shepherd Dog, Corsican Dog, Sicilian Sheepdog, Macedonian Shepherd Dog, Romanian Mioritic Shepherd Dog, Banjara Hound, Brabanter Bullenbeisser, Bouvier de Roulers, Bouvier de Moerman, Bouvier de Paret, Berger du Languedoc, Baladi Dog, Bagirmi Dog, Blue Bay Shepherd, Sage Mazandarani, Santal Hound, Sardinian Greyhound, Sinhala Hound, Singapore Special, South Russian Steppe Hound, Swinford Bandog, Sealydale Terrier, Alpine Spaniel, Alaskan Noble Companion Dog, American Bandogge, American Bullnese, American Lo-Sze Pugg, Cambodian Razorback, Catahoula Bulldog, Chiribaya Dog, Cheshire Terrier, Cantab Terrier, Dogo Cubano, Chinese Foo Dog, Dalbo Dog, Dhangari Dog, Dorset Olde Tyme Bulldogge, Durbach Mountain Dog, Dutch Tulip Hound, Devon and Somerset Staghound, Elterwater Terrier, English Basset, Florida Cracker Cur, Galway Sheepdog, Havana Silk Dog, Haut-Poitou, Kashmir Sheepdog, Kumaon Mastiff, Kazakh Tobet, Leonese Sheepdog, Mahratta Greyhound, Moscow Dragon, Montaimboeuf, Madagascar Hunting Dog, Norfolk Retriever, Norfolk Heeler, Norfolk Lurcher, Pastore d Oropa, Penn-Marydel Hound, Petersburg Orchid, Redesdale Terrier, Reedwater Terrier, Roseneath Terrier, Russian Salon Dog, Russian Harlequin Hound, Saintongeois, Trumpington Terrier, Vietnamese Dingo, Vikhan Sheepdog, Westerwald Cowdog, Wicklow Terrier, Yorkshire Heeler, Zulu Dog, Siegerland Cowdog, Harz Fox, Pastore Apuano, Mastino Abruzzese, Spino degli Iblei, Cane Lupino del Gigante, Kaikadi, Trigg Hound, July Hound, Ceris, Larye, Griffon de Bresse, Chien de Franche-Comte, Braque de Toulouse, Blue Shag Sheepdog, Mame Shiba, Mino Shiba, Shinshu Shiba, Mikawa Inu, Askal, Avuvi, Hahoawu, Khoikhoi Dog, Toy Trawler Spaniel, Kangal Shepherd Dog (+ kangal shepherd dog, sivas kangal dog, kangal dog, kangal, kangal shepherd, sivas kangal), Caucasian Shepherd Dog (+ caucasian shepherd dog, caucasian mountain dog, caucasian shepherd, caucasian ovcharka, caucasian sheepdog), Estrela Mountain Dog (+ estrela mountain dog, serra da estrela), Rafeiro do Alentejo (+ rafeiro do alentejo, alentejo mastiff, alentejo herder, rafeiro), Castro Laboreiro Dog (+ castro laboreiro dog, cao de castro laboreiro), Dogue de Bordeaux (+ dogue de bordeaux, bordeaux dog, bordeaux mastiff, bordeaux), Laekenois dog (+ laekenois dog, laekenois), Basset Fauve de Bretagne (+ basset fauve de bretagne), Drentse Patrijshond (+ drentse patrijshond, spaniel perdigueiro de drente, perdiguero de drenthe, hollanninpeltopyykoira, drentsche patrijshond), Jämthund (+ jamthund), Norrbottenspets (+ norrbottenspets, pohjanpystykorva), Lagotto Romagnolo (+ lagotto romagnolo, romagna water dog, lagotto, truffle dog), Galgo Español (+ galgo espanol, galgo), Aksaray Malaklisi (+ aksaray malaklisi, aksaray malakl s, malakl karabas, anatolian mastiff, anatolian lion), Kintamani (+ kintamani, kintamani dog), Chongqing dog (+ chongqing dog), Sakhalin husky (+ karafuto ken, karafuto dog, sakhalin laika), St. John's water dog (+ st johns water dog, st johns dog)
+added: Alapaha Blue Blood Bulldog, Alicant Dog, Bavarian Schweisshund, Bichon Havanais, Bichon Maltais, Bichon Tenerife, Black and Tan Virginia Foxhound, Blue Gascony Basset, Bosnian Tornjak, Brazilian Fila, Braque d'Ariege, Braque Saint-Germain, Braque Français, Braque Belge, Chien Français Blanc et Noir, Chien Français Blanc et Orange, Anglo-Français de Petite Vénerie, Canadian cur, Denmark Feist, Fuegian dog, Kanawar Dog, Lobito Herreño, Nootka Dog, Old Croatian Sighthound, Old Danish Pointer, Pachón Navarro, Ramanathapuram mandai dog, Ramanadhapuram Mandai, Sarail Hound, Seskar Seal Dog, Shelburne Terrier, Shikoku Inu, Shropshre Terrier, Slovakian Hound, Slovenský kopov, Smithfield, Targhee Hound), Tripuri Dog, Valdueza, White Greek sheepdog, Gos d'atura aranès, Sealyham, Molossian hound, Lottatore Brindisino, Branchiero siciliano, Dogo Sardesco, Pandikona, Koshi, Double-nosed Andean tiger hound, Waeller, Marxdorfer Wolfshund, Beskydský bundáš, Deltari ilir, Boca-preta sertanejo, Dogue Brasileiro, Rastreador Brasileiro, Original Fila Brasileiro, Donggyeongi, odis, Sabueso Español, Klamath-Indian Dog, Clallam-Indian Dog, African village dog, Common Indian Dog, Berner, Abyssinian sand terrier, Adirondack Pointing Dog, Albanian Mountain Dog, Albanian Wolfdog, Anatolian Greyhound, Appalachian Sighthound, Argentine Pila, Argentine polar dog, Ariège Pointer, Ariégeois, artésien-normand, Artois Hound, Assyrian Mastiff, Auvergne Shepherd, Awa Ken, Bajan Toy Terrier, Basset Artésien Normand, basset d'Artois, Berger de Crau, Berner Niederlaufhund, Black Norrlandshund, Black Slovakian Shepherd, Bohemian Spotted Dog, Borneo dog, Brazilian Bull-mastiff, Briquet de Provence, Briquet Griffon Vendéen, Bruno Jura Hound, Bulgarian Hound, Bulgarian Scenthound, Burgos Pointer, Ca Mè Mallorquí, Ca Rater Mallorquí, Cantabrian Water Dog, Cão de Gado Transmontano, Cão do Barrocal Algarvio, Capheaton Terrier, Carea Castellano Manchego, Chilean Dogo, Chuandong Hound, Circassian Orloff Wolfhound, Colima Dog, Colombian Fino Hound, Córdoba fighting dog, Cyprus Poodle, Czech Mountain Dog, Daitō Inu, Ecuadorian Hairless Dog, Egyptian Hairless Dog, Estonian Hound, Friesian Windhund, Gascon Saintongeois, Glenwherry Collie, Grand Basset Griffon Vendéen, Grand Fauve de Bretagne, Grand Gascon Saintongeois, Grand Griffon Vendéen, Grecian Greyhound, Greek Harehound, Griffon Bleu de Gascogne, Griffon Nivernais, Guatemalan Dogo, Gran Mastín de Borínquen, Hällefors Elkhound, Halden Hound, Illyrian dog, Istrian Coarse-haired Hound, Istrian Shorthaired Hound, Iwate Inu, Juan Fernández Sheepdog, Karadeniz Shepherd Dog, Kazakh Tazy, Kentucky Shell Heap Dog, Kawakami Inu, Königsberger Paukenhund, Korean Mastiff, Kurdistan Greyhound, Laconian, Laconian Hound, Laizhou Hong, Latvian Hound, Liangshan Dog, Lithuanian Hound, Lucernese Hound, Lyme Mastiff, Magyar Agár, Mantiqueira Shepherd, Marquesan Dog, Mexican lapdog, Molossus of Epirus, Moscow Water Dog, Norman Hound, Normand-Poitevin, North Country beagle, Paisley Terrier, Pampas Deerhound, Pastor Garafiano, Pastore della Lessinia e del Lagorai, Patagonian Bearded Greyhound, Patagonian Sheepdog, Perdigueiro Galego, Perro pampa argentino, Petit Basset Griffon Vendéen, Petit Bleu de Gascogne, Petit Gascon Saintongeois, Philippine Forest Dog, Philippines Islands Dog, Piccolo Segugio dell'Appennino, podenco palmero, Podenco Valenciano, Podengo Galego, Poitevin, Polish Hunting Spaniel, Polynesian Dog, Pont-Audemer Spaniel, Posavac Hound, Prague Ratter, Ratonero Murciano, Ratonero Palmero, Ratonero Valenciano, Rize Koyun, Romanian Raven Shepherd Dog, Rothbury Terrier, Russo-European Laika, Saint-Usuge Spaniel, Sarabi dog, Savoy Sheepdog, Schwyz Hound, Schweizer Laufhund, Segugio dell'Appennino, Segugio Maremmano, Serbian sheep dog, Serbian Tricolour Hound, Serbian Yellow Hound, Sila Shepherd, Slovak Rough-haired Pointer, Small Međimurje Dog, South African Mastiff, Sparta Sheepdog, Spino siciliano, St. Domingo Dog, St. Hubert Jura Hound, Svensk vit älghund, Tatra Hound, Terceira Mastiff, Transcaucasian Mountain Dog, Turkmen Alabai, Tuvinskaya ovcharka, Tweed water spaniel, Ukrainian Sheepdog, Villano de Las Encartaciones, Villanuco de Las Encartaciones, West Country Harrier, West Greenland Dog, Westfal Terrier, Wurttemberg Pointer, Yakushima Inu, Zanzibar Greyhound, Zlatiborski ovčar, Český Fousek, Cesky Wire-haired Pointing Griffon, Gończy Polski, Tonya Finosu, Sanshu, Taimyr, Barbado da Terceira, Anatolian Shepherd, Central Asian Shepherd Dog, Greenland Dog, Canadian Eskimo Dog, Icelandic Sheepdog, Polish Lowland Sheepdog, Tatra Shepherd Dog, Polish Hound, Polish Greyhound, Czechoslovakian Wolfdog, Bohemian Shepherd, Cesky Terrier, Slovak Cuvac, Croatian Sheepdog, Serbian Hound, Montenegrin Mountain Hound, Transylvanian Hound, Carpathian Shepherd Dog, Bucovina Shepherd Dog, Bulgarian Shepherd Dog, Karst Shepherd, Šarplaninac, Austrian Pinscher, Austrian Black and Tan Hound, Styrian Coarse-haired Hound, Tyrolean Hound, Alpine Dachsbracke, Westphalian Dachsbracke, Bavarian Mountain Hound, Hanover Hound, Small Münsterländer, Large Münsterländer, Kromfohrländer, eurasier, Saint Miguel Cattle Dog, Beauceron, briard, Berger Picard, Bouvier des Flandres, Bouvier des Ardennes, brussels griffon, Groenendael dog, Tervuren dog, Basset Bleu de Gascogne, Grand Bleu de Gascogne, Blue Picardy Spaniel, Picardy Spaniel, Braque du Bourbonnais, Braque d'Auvergne, Appenzeller Sennenhund, Entlebucher Mountain Dog, Karelian Bear Dog, Lapponian Herder, Yakutian Laika, Moscow Watchdog, East European Shepherd, Armenian Gampr, Georgian Shepherd, Kurdish Mastiff, Canaan Dog, Azawakh, Armant, Africanis, Fila Brasileiro, Brazilian Terrier, dogo argentino, Cimarrón Uruguayo, Chilean Terrier, Peruvian Hairless Dog, coton de tulear, neapolitan mastiff, Bergamasco, Maremmano-Abruzzese Sheepdog, Cirneco dell'Etna, Catalan Sheepdog, Basque Shepherd Dog, Presa Canario, Podenco Canario, Podenco Andaluz, Andalusian Terrier, Ca de Bou, Greek Shepherd, Cretan Hound, Kars dog, Glen of Imaal Terrier, sealyham terrier, Lancashire Heeler, Patterdale Terrier, Cumberland sheepdog, Tenterfield Terrier, Murray River Curly Coated Retriever, New Zealand Heading Dog, Tahitian Dog, Hawaiian Poi Dog, New Guinea singing dog, Thai Ridgeback, Thai Bangkaew Dog, Phu Quoc Ridgeback, Taiwan Dog, Kunming dog, Xiasi Dog, Hokkaido, Kishu, shikoku, Kai Ken, Satsuma Dog, Ryukyu dog, Korean Jindo, Pungsan dog, Jeju dog, Rajapalayam dog, Mudhol Hound, Rampur Greyhound, Kombai dog, Chippiparai, Himalayan Sheepdog, Treeing Tennessee Brindle, Tahltan bear dog, Alpine mastiff, Texas heeler, Mucuchies, Kamchatka Sled Dog, Chukotka sled dog, Faroese Sheepdog, Gotland Hound, Smaland Hound, Dumfriesshire hound, Sardinian Shepherd Dog, Corsican Dog, Sicilian Sheepdog, Macedonian Shepherd Dog, Romanian Mioritic Shepherd Dog, Banjara Hound, Brabanter Bullenbeisser, Bouvier de Roulers, Bouvier de Moerman, Bouvier de Paret, Berger du Languedoc, Baladi Dog, Bagirmi Dog, Blue Bay Shepherd, Sage Mazandarani, Santal Hound, Sardinian Greyhound, Sinhala Hound, Singapore Special, South Russian Steppe Hound, Swinford Bandog, Sealydale Terrier, Alpine Spaniel, Alaskan Noble Companion Dog, American Bandogge, American Bullnese, American Lo-Sze Pugg, Cambodian Razorback, Catahoula Bulldog, Chiribaya Dog, Cheshire Terrier, Cantab Terrier, Dogo Cubano, Chinese Foo Dog, Dalbo Dog, Dhangari Dog, Dorset Olde Tyme Bulldogge, Durbach Mountain Dog, Dutch Tulip Hound, Devon and Somerset Staghound, Elterwater Terrier, English Basset, Florida Cracker Cur, Galway Sheepdog, Havana Silk Dog, Haut-Poitou, Kashmir Sheepdog, Kumaon Mastiff, Kazakh Tobet, Leonese Sheepdog, Mahratta Greyhound, Moscow Dragon, Montaimboeuf, Madagascar Hunting Dog, Norfolk Retriever, Norfolk Heeler, Norfolk Lurcher, Pastore d Oropa, Penn-Marydel Hound, Petersburg Orchid, Redesdale Terrier, Reedwater Terrier, Roseneath Terrier, Russian Salon Dog, Russian Harlequin Hound, Saintongeois, Trumpington Terrier, Vietnamese Dingo, Vikhan Sheepdog, Westerwald Cowdog, Wicklow Terrier, Yorkshire Heeler, Zulu Dog, Siegerland Cowdog, Harz Fox, Pastore Apuano, Mastino Abruzzese, Spino degli Iblei, Cane Lupino del Gigante, Kaikadi, Trigg Hound, July Hound, Ceris, Larye, Griffon de Bresse, Chien de Franche-Comte, Braque de Toulouse, Blue Shag Sheepdog, Mame Shiba, Mino Shiba, Shinshu Shiba, Mikawa Inu, Askal, Avuvi, Hahoawu, Khoikhoi Dog, Toy Trawler Spaniel, Kangal Shepherd Dog (+ kangal shepherd dog, sivas kangal dog, kangal dog, kangal, kangal shepherd, sivas kangal), Caucasian Shepherd Dog (+ caucasian shepherd dog, caucasian mountain dog, caucasian shepherd, caucasian ovcharka, caucasian sheepdog), Estrela Mountain Dog (+ estrela mountain dog, serra da estrela), Rafeiro do Alentejo (+ rafeiro do alentejo, alentejo mastiff, alentejo herder, rafeiro), Castro Laboreiro Dog (+ castro laboreiro dog, cao de castro laboreiro), Dogue de Bordeaux (+ dogue de bordeaux, bordeaux dog, bordeaux mastiff, bordeaux), Laekenois dog (+ laekenois dog, laekenois), Basset Fauve de Bretagne (+ basset fauve de bretagne), Drentse Patrijshond (+ drentse patrijshond, spaniel perdigueiro de drente, perdiguero de drenthe, hollanninpeltopyykoira, drentsche patrijshond), Jämthund (+ jamthund), Norrbottenspets (+ norrbottenspets, pohjanpystykorva), Lagotto Romagnolo (+ lagotto romagnolo, romagna water dog, lagotto, truffle dog), Galgo Español (+ galgo espanol, galgo), Aksaray Malaklisi (+ aksaray malaklisi, aksaray malakl s, malakl karabas, anatolian mastiff, anatolian lion), Kintamani (+ kintamani, kintamani dog), Chongqing dog (+ chongqing dog), Sakhalin husky (+ karafuto ken, karafuto dog, sakhalin laika), St. John's water dog (+ st johns water dog, st johns dog), yorkshire terrier (+ yorkie, yorkie terrier, teacup yorkie, yorky, broken haired scotch terrier), german shepherd (+ schaferhund, deutscher schaferhund, berger allemand, alsatian wolf dog, alsatian dog, gsd, alsatian), corgi (+ corgi, corgie, pembroke, pembroke corgi), Cardigan Welsh Corgi (+ cardigan corgi, cardigan, cardi), scottish terrier (+ scottie, scotty dog, aberdeen terrier, scottie dog, scotch terrier, scotty), west highland terrier (+ westie, poltallock terrier, poltalloch terrier), staffordshire bull terrier (+ staffy, staffie, staffbull), shetland sheepdog (+ sheltie, shelty, miniature collie), springer spaniel (+ springer spaniel)
 dropped: dachshund, doberman, schnauzer, Miniature Schnauzer, Giant Schnauzer, samoyed, shiba inu, papillon, cairn terrier, Pharaoh Hound, basenji, keeshond, Black Spitz, Silky Spitz, Miniature Shar Pei, Oriental Shar Pei, Frenchton, Bordoodle, Goldador, Spitz
 
 == 697 | flightless | Name a bird that cannot fly or barely ever does
@@ -7218,7 +7224,7 @@ lures:
 1-3: JFK, LAX, Heathrow
 4-10: O'Hare, Hartsfield-Jackson, Dubai, Charles de Gaulle, LaGuardia, Dallas/Fort Worth, Newark
 11-30: Denver, Gatwick, Changi, Miami, San Francisco, Schiphol, Frankfurt, Haneda, Narita, Hong Kong, Orlando, Seattle-Tacoma, Logan, Dulles, Reagan National, Toronto Pearson, Las Vegas, Sydney, Incheon, Doha
-at 70: 10
+at 70: 11
 gems: Suvarnabhumi, Soekarno-Hatta, Kansai, Ninoy Aquino, O.R. Tambo, Ben Gurion
 lures: 
 
@@ -7524,7 +7530,7 @@ lures:
 1-3: Salmon, Shrimp, Tuna
 4-10: Lobster, Crab, Cod, Tilapia, Fish sticks, Oyster, Clam
 11-30: Calamari, Scallop, Catfish, Trout, Sushi, Mussel, Halibut, Sardine, Crawfish, Mahi-mahi, Anchovy, Haddock, Octopus, Swordfish, Sea bass, Caviar, Flounder, Eel, Snapper, Mackerel
-at 70: 0
+at 70: 1
 gems: Barnacle, Geoduck, Bombay duck, Opah, Bottarga, Hilsa
 lures: 
 
@@ -7740,7 +7746,7 @@ lures:
 1-3: Cinderella, Ariel, Belle
 4-10: Elsa, Snow White, Moana, Rapunzel, Jasmine, Mulan, Tiana
 11-30: Aurora, Anna, Pocahontas, Merida, Raya, Mirabel, Tinker Bell, Alice, Minnie Mouse, Nala, Esmeralda, Megara, Wendy, Lilo, Jane, Vanellope, Elena, Sofia, Kida, Asha
-at 70: 0
+at 70: 1
 gems: Eilonwy, Olivia Flaversham, Captain Amelia, Nakoma, Faline
 lures: 
 
@@ -7853,7 +7859,7 @@ lures:
 1-3: Scooby-Doo, Snoopy, Garfield
 4-10: Bluey, Clifford, Pluto, Tom, Goofy, Hello Kitty, Lassie
 11-30: Cat in the Hat, Brian Griffin, Odie, Sylvester, Puss in Boots, Marshall, Chase, Bolt, Toto, Cheshire Cat, Beethoven, Air Bud, Lady, Tramp, Bingo, Santa's Little Helper, Simba, Dug, Courage, Marie
-at 70: 0
+at 70: 1
 gems: Asta, Scarface Claw, Dogmatix, Bagpuss, Wishbone, Jonesy
 lures: 
 
@@ -7901,7 +7907,7 @@ lures:
 1-3: Milky Way, Andromeda, Black hole
 4-10: Orion Nebula, Crab Nebula, Sagittarius A*, Pillars of Creation, Supernova, Large Magellanic Cloud, Whirlpool Galaxy
 11-30: Horsehead Nebula, Sombrero Galaxy, Triangulum Galaxy, Quasar, Pulsar, Pleiades, Small Magellanic Cloud, Neutron star, Helix Nebula, Ring Nebula, M87, Carina Nebula, Cat's Eye Nebula, Cartwheel Galaxy, Wormhole, White dwarf, Red giant, Nebula, Galaxy, Cygnus X-1
-at 70: 0
+at 70: 2
 gems: Hoag's Object, Hanny's Voorwerp, Bootes Void, Boomerang Nebula, TON 618, Great Attractor
 lures: 
 
@@ -8037,7 +8043,7 @@ lures:
 == 973 | x2_swim | Name a swimming or diving word
 1-3: Freestyle, Backstroke, Breaststroke
 4-10: Butterfly, Dive, Lane, Goggles, Pool, Lap, Stroke
-11-30: Kick, Relay, Cannonball, Belly flop, Medley, Float, Swim cap, Diving board, Lifeguard, Doggy paddle, Flip turn, Kickboard, Treading water, Deep end, Shallow end, Platform, Starting block
+11-30: Kick, Relay, Cannonball, Belly flop, Medley, Float, Swim cap, Diving board, Lifeguard, Doggy paddle, Flip turn, Kickboard, Treading water, Deep end, Shallow end, Platform, Starting block, Swimsuit
 at 70: 0
 gems: Rip entry, Armstand, Sculling, Pull buoy, Sidestroke
 lures: 
@@ -8054,7 +8060,7 @@ lures:
 1-3: Quarterback, Goalie, Pitcher
 4-10: Point guard, Catcher, Striker, Center, Defender, Shortstop, Midfielder
 11-30: Forward, Linebacker, Wide receiver, First base, Running back, Captain, Small forward, Power forward, Shooting guard, Outfielder, Kicker, Second base, Third base, Winger, Tight end, Guard, Safety, Left field, Right field, Center field
-at 70: 1
+at 70: 3
 gems: Libero, Coxswain, Long snapper, Scrum-half, Skip, Wicketkeeper
 lures: 
 
@@ -8413,7 +8419,7 @@ lures:
 == 1020 | y_g_port | Name a place with "Port" in its name (like Portland or Newport)
 1-3: Portland, Portugal, Newport
 4-10: Port-au-Prince, Bridgeport, Portsmouth, Newport Beach, Newport News, Southport, Rockport
-11-30: Gulfport, Shreveport, Port Arthur, Kennebunkport, Port St. Lucie, Port Moresby, Davenport, Westport, Freeport, Williamsport, Stockport, Kingsport, Bridport, Port Angeles
+11-30: Gulfport, Shreveport, Port Arthur, Kennebunkport, Port St. Lucie, Port Moresby, Davenport, Westport, Freeport, Williamsport, Stockport, Kingsport, Bridport, Port Angeles, Port Talbot
 at 70: 0
 gems: Port Stanley, Port Vila, Portofino, Port Louis, Logansport, Devonport
 lures: 
@@ -8421,9 +8427,9 @@ lures:
 == 1021 | y_g_fort | Name a place with "Fort" in its name
 1-3: Fort Worth, Fort Lauderdale, Fort Myers
 4-10: Fort Knox, Fort Collins, Fort Wayne, Fort Bragg, Fort Smith, Fort Sumter, Fort McHenry
-11-30: Fort Hood, Fort Benning, Fort Ticonderoga, Fort Pierce, Fort McMurray, Fort Lee, Fort Kent, Fort Walton Beach, Fort Mill, Fort Dodge, Fort Bend, Fort Greene
+11-30: Fort Hood, Fort Benning, Fort Ticonderoga, Fort Pierce, Fort McMurray, Fort Lee, Fort Kent, Fort Walton Beach, Fort Mill, Fort Dodge, Fort Bend, Fort Greene, Fort William
 at 70: 0
-gems: Fort Yukon, Fort Lamy, Fort William, Fort Nelson, Fort Jefferson
+gems: Fort Yukon, Fort Lamy, Fort Nelson, Fort Jefferson
 lures: 
 
 == 1022 | y_g_laketown | Name a town or city with "Lake" in its name
@@ -8549,7 +8555,7 @@ lures:
 == 1037 | y_g_foodinplace | Name a place with a food or drink in its name (like Turkey, Hamburg or Orange County)
 1-3: Turkey, Hamburg, Orange County
 4-10: Chile, Sandwich, Orange, Cherry Hill, Grapevine, Sugar Land, Salt Lake City
-11-30: Appleton, Cocoa Beach, Java, Chili, Rice, Corn, Honey Grove, Peachtree City, Lemon Grove, Olive Branch, Strawberry, Frankfurt, Goose Creek, Cheddar, Strawberry Fields, Salmon, Plum, Bacon
+11-30: Appleton, Cocoa Beach, Java, Chili, Rice, Corn, Honey Grove, Peachtree City, Lemon Grove, Olive Branch, Strawberry, Frankfurt, Goose Creek, Cheddar, Strawberry Fields, Salmon, Plum, Bacon, Champagne
 at 70: 0
 gems: Pie Town, Hot Coffee, Burnt Corn, Onion Creek, Cream Ridge, Rice Lake, Two Egg
 lures: 
@@ -8557,7 +8563,7 @@ lures:
 == 1038 | y_g_jobplaces | Name a place with a person's title or job in its name (like Bishop, Baker or Hunter)
 1-3: Fishers, Bishop, Chandler
 4-10: Tyler, Taylor, Marshall, Baker, Hunter, Parker, Mason
-11-30: Bakersfield, Porter, Butler, Cooper City, Draper, Carter Lake, Miller Place, Baker City, Cook, Wheeler, Harpers Ferry, Fishersville, Page, Cardinal, Hunters Creek, Archer City, Parkersburg
+11-30: Bakersfield, Porter, Butler, Cooper City, Draper, Carter Lake, Miller Place, Baker City, Cook, Wheeler, Harpers Ferry, Fishersville, Page, Cardinal, Hunters Creek, Archer City, Parkersburg, Kingston, Queensland
 at 70: 0
 gems: Archer, Bowman, Bishop's Stortford, Captain Cook, Sawyer, Weaverville, Slaterville
 lures: 
@@ -8701,7 +8707,7 @@ lures:
 == 1056 | y_g_valley | Name a valley
 1-3: Death Valley, Silicon Valley, Napa Valley
 4-10: Yosemite Valley, San Fernando Valley, Monument Valley, Valley of the Kings, Shenandoah Valley, Hudson Valley, Loire Valley
-11-30: Simi Valley, Sun Valley, Central Valley, Rift Valley, Indus Valley, Hunter Valley, Lehigh Valley, Jordan Valley, Tennessee Valley, Valley Forge, Willamette Valley, Coachella Valley, Rhine Valley, San Joaquin Valley, Salinas Valley
+11-30: Simi Valley, Sun Valley, Central Valley, Rift Valley, Indus Valley, Hunter Valley, Lehigh Valley, Jordan Valley, Tennessee Valley, Valley Forge, Willamette Valley, Coachella Valley, Rhine Valley, San Joaquin Valley, Salinas Valley, Grand Canyon
 at 70: 0
 gems: Hunza Valley, Glen Coe, Lauterbrunnen Valley, Lamar Valley, Kathmandu Valley, Barossa Valley
 lures: 
@@ -8846,7 +8852,7 @@ lures:
 1-3: Colosseum, Leaning Tower of Pisa, Rome
 4-10: Venice, Vatican, Trevi Fountain, Pompeii, Pantheon, Sistine Chapel, Florence
 11-30: St. Peter's Basilica, Grand Canal, Mount Vesuvius, Milan, Roman Forum, Mount Etna, Milan Cathedral, Spanish Steps, Amalfi Coast, Tuscany, Lake Como, Sicily, Rialto Bridge, Uffizi, Ponte Vecchio, Cinque Terre, St. Mark's Square, Capri, Florence Cathedral, Naples
-at 70: 0
+at 70: 1
 gems: Alberobello, Castel Sant'Angelo, Herculaneum, Matera, Blue Grotto, Villa d'Este, Bocca della Verita
 lures: 
 
@@ -8918,7 +8924,7 @@ lures:
 1-3: Disneyland, Golden Gate Bridge, Hollywood
 4-10: Hollywood Sign, Los Angeles, San Francisco, Yosemite, San Diego, Alcatraz, Universal Studios
 11-30: San Diego Zoo, Santa Monica Pier, Venice Beach, Lake Tahoe, Death Valley, Malibu, Redwood National Park, Joshua Tree, Big Sur, Napa Valley, SeaWorld, Legoland, Six Flags, Sequoia National Park, Hollywood Walk of Fame, Santa Barbara, Palm Springs, Griffith Observatory, Monterey Bay Aquarium, Knott's Berry Farm
-at 70: 0
+at 70: 1
 gems: Glass Beach, Winchester Mystery House, Salvation Mountain, Bodie, Hearst Castle, McWay Falls, Mono Lake
 lures: 
 
@@ -9069,7 +9075,7 @@ lures:
 == 1102 | y_g_market | Name a famous market or shopping street where people sell from stalls
 1-3: Pike Place Market, Grand Bazaar, Chelsea Market
 4-10: Covent Garden, Borough Market, Camden Market, Portobello Road, Quincy Market, Reading Terminal Market, Eastern Market
-11-30: Grand Central Market, Tsukiji, French Market, Fulton Fish Market, La Boqueria, Farmers Market, Spice Bazaar, Findlay Market, Lexington Market, Queen Victoria Market, Khan el-Khalili, St. Lawrence Market, Granville Island Market, Union Square Greenmarket, Chatuchak, West Side Market
+11-30: Grand Central Market, Tsukiji, French Market, Fulton Fish Market, La Boqueria, Farmers Market, Spice Bazaar, Findlay Market, Lexington Market, Queen Victoria Market, Khan el-Khalili, St. Lawrence Market, Granville Island Market, Union Square Greenmarket, Chatuchak, West Side Market, Petticoat Lane
 at 70: 0
 gems: Damnoen Saduak Floating Market, Mercado de San Miguel, Naschmarkt, Smorgasburg, Spitalfields, Ben Thanh Market, Jemaa el-Fnaa, Viktualienmarkt
 lures: 
@@ -9078,7 +9084,7 @@ lures:
 1-3: Statue of Liberty, Mount Rushmore, Christ the Redeemer
 4-10: Lincoln Memorial, Washington Monument, Eiffel Tower, David, Great Sphinx, Stonehenge, The Thinker
 11-30: Jefferson Memorial, Arc de Triomphe, The Little Mermaid, Easter Island Heads, Venus de Milo, Charging Bull, Vietnam Veterans Memorial, Rocky Statue, Nelson's Column, Gateway Arch, Colossus of Rhodes, Statue of Zeus, Cristo Rey, Statue of Unity, Iwo Jima Memorial, Martin Luther King Jr. Memorial, World War II Memorial, Brandenburg Gate, Crazy Horse, Hachiko
-at 70: 0
+at 70: 2
 gems: Manneken Pis, The Motherland Calls, Fearless Girl, Cleopatra's Needle, Merlion, Greyfriars Bobby, Balto, Spring Temple Buddha
 lures: 
 
@@ -9231,7 +9237,7 @@ lures:
 1-3: Miami, New York City, Los Angeles
 4-10: San Francisco, San Diego, Boston, Sydney, Barcelona, Honolulu, Venice
 11-30: Rio de Janeiro, Charleston, Tokyo, Virginia Beach, Seattle, Myrtle Beach, Lisbon, Cancun, Naples, Santa Monica, Tel Aviv, Atlantic City, Athens, Cape Town, Dubai, Nice, Mumbai, Singapore, Hong Kong, Fort Lauderdale
-at 70: 0
+at 70: 6
 gems: Reykjavik, Split, Valparaiso, Mombasa, Galveston, Essaouira, Gdansk, Hobart
 lures: 
 
@@ -9255,7 +9261,7 @@ lures:
 1-3: New York City, Los Angeles, Tokyo
 4-10: London, Chicago, Paris, Mexico City, Beijing, Houston, Shanghai
 11-30: Mumbai, Moscow, Phoenix, Philadelphia, Delhi, Hong Kong, Dallas, Toronto, Berlin, Madrid, Rome, San Diego, San Antonio, Seoul, Cairo, Sydney, Istanbul, Dubai, Barcelona, Rio de Janeiro
-at 70: 0
+at 70: 3
 gems: Surabaya, Chongqing, Kinshasa, Luanda, Belo Horizonte, Chittagong, Omsk, Antananarivo
 lures: 
 
@@ -9359,7 +9365,7 @@ lures:
 1-3: Trees, Cows, Mountains
 4-10: Billboards, Other Cars, Gas Station, Trucks, Road Signs, Houses, Farm
 11-30: Horses, Birds, Clouds, McDonald's, Deer, Roadkill, Cornfield, Rest Stop, Bridge, River, Lake, Police Car, Motorcycle, Sheep, Buildings, License Plate, Hotel, Restaurant, Train, Traffic
-at 70: 0
+at 70: 4
 gems: Water Tower, Weigh Station, Wind Turbine, Hay Bales, Toll Booth, Hitchhiker, Tumbleweed, Grain Silo
 lures: 
 
@@ -9553,7 +9559,7 @@ lures:
 1-3: Houston, Honolulu, Hong Kong
 4-10: Hartford, Hollywood, Helsinki, Hamburg, Havana, Hanoi, Harrisburg
 11-30: Hiroshima, Huntsville, Henderson, Hoboken, Ho Chi Minh City, Hyderabad, Hamilton, Helena, Huntington Beach, Hilo, Halifax, Hattiesburg, Hempstead, Haifa, Hot Springs, Heidelberg, Hershey, Hagerstown, Hialeah, Hangzhou
-at 70: 0
+at 70: 1
 gems: Harare, Harbin, Hobart, Hue, Haarlem, Honiara, Hermosillo, Hebron
 lures: 
 
@@ -9561,7 +9567,7 @@ lures:
 1-3: New York City, New Orleans, Nashville
 4-10: Newark, Naples, New Delhi, Nairobi, Nice, Norfolk, New Haven
 11-30: Nassau, Newport, Napa, Naperville, Nagasaki, Niagara Falls, Newcastle, Nottingham, Norman, Nashua, Newport Beach, Newport News, New Rochelle, Nagoya, Nuremberg, North Las Vegas, Norwalk, Natchez, Nome, Nanjing
-at 70: 0
+at 70: 1
 gems: Naypyidaw, N'Djamena, Niamey, Nouakchott, Nicosia, Nuuk, Nantes, Novosibirsk
 lures: 
 
@@ -9577,7 +9583,7 @@ lures:
 1-3: San Diego, San Francisco, San Antonio
 4-10: San Jose, Santa Monica, Santa Barbara, Santa Fe, Santa Cruz, San Juan, Santa Clara
 11-30: San Bernardino, Santa Ana, San Salvador, San Marino, Santa Rosa, Santa Clarita, San Mateo, San Rafael, Santa Maria, San Luis Obispo, San Marcos, San Angelo, San Clemente, San Fernando, San Gabriel, San Pedro, San Leandro, Santa Claus, San Sebastian, Santa Paula
-at 70: 0
+at 70: 2
 gems: San Pedro Sula, Santa Ynez, San Miguel de Allende, San Andreas, Santa Cruz de la Sierra, San Gimignano, Santa Marta, San Quentin
 lures: 
 
@@ -9800,7 +9806,7 @@ lures:
 == 1192 | y_songbirds | Name a songbird
 1-3: Robin, Cardinal, Blue jay
 4-10: Canary, Sparrow, Finch, Bluebird, Mockingbird, Nightingale, Lark
-11-30: Wren, Chickadee, Goldfinch, Warbler, Oriole, Blackbird, Swallow, Starling, Thrush, Crow, Meadowlark, Red-winged blackbird, Catbird, Bunting, Tanager
+11-30: Wren, Chickadee, Goldfinch, Warbler, Oriole, Blackbird, Swallow, Starling, Thrush, Crow, Meadowlark, Red-winged blackbird, Catbird, Bunting, Tanager, Blue tit, Skylark
 at 70: 0
 gems: Superb lyrebird, Hermit thrush, Blackcap, Bobolink, White-rumped shama, Veery
 lures: 
@@ -9892,7 +9898,7 @@ lures:
 at 70: 2
 gems: Lilac-breasted roller, bufflehead, crossbill, White-faced whistling duck, black legged kittiwake, bar headed goose
 lures: 
-added: great horned owl
+added: great horned owl, Blackhead gull, bluethroat, razorbill, waxwing, redwing, lapwing, wryneck, sharp shinned hawk, Yellowthroat, thick knee, broadbill, tawny frogmouth, Flatbills, Pinkfoot, fantail, pintail, wagtail, pied wagtail, yellow wagtail, goldcrest, firecrest, white eye (+ white eye, wax eye)
 dropped: Tricolored heron, Clay-colored thrush, Many-coloured fruit dove, Bicolored hawk, Unicolored jay, Tricolored blackbird, Cream-colored woodpecker, Andean coot, Many-colored rush tyrant, Clay-colored sparrow, Seven-colored tanager, Flame-colored tanager, Slate-colored hawk, Tricolored parrotfinch, Multicoloured tanager, Chestnut-colored woodpecker, Dull-coloured grassquit, Bicolored wren, Five-colored munia, Ash-colored cuckoo, Unicolored blackbird, Versicolored Emerald, Slate-colored boubou, Versicolored barbet, Many-colored Chaco finch, Slate-coloured grosbeak, Bran-colored flycatcher, Unicolored thrush, Ogea monarch, Fawn-coloured lark, Blood-colored woodpecker, Unicolored antwren, Mouse-coloured tapaculo, Plain-colored tanager, Mouse-colored thistletail, Mouse-colored antshrike, Plain-colored seedeater, Bicolored conebill, Sand-coloured nighthawk, Bicolored flowerpecker, Unicolored tapaculo, Slate-colored solitaire, One-colored becard, Smoke-colored pewee, Slate-colored antbird, Bicolored White-eye, Five-colored barbet, Slate-coloured seedeater, Ash-colored tapaculo, Bicolored antpitta, Mouse-colored tyrannulet, Bicolored scrubwren, Olive-colored white-eye, Bicolored antvireo, Bicolored antbird, Tricolored grebe, Many-colored bushshrike, Boa Nova tapaculo, Tricolored brushfinch, Bicolored babbler, Four-coloured Bush Shrike, Slate-colored fox sparrow, Northern mouse-colored tyrannulet
 
 == 1204 | x2_raptors | Name an eagle, hawk, falcon or vulture that has a color or a place in its name
@@ -9916,7 +9922,7 @@ lures:
 == 1206 | y_beeswasps | Name a bee, wasp or hornet
 1-3: Honeybee, Bumblebee, Hornet
 4-10: Yellow jacket, Queen bee, Killer bee, Wasp, Bee, Carpenter bee, Worker bee
-11-30: Murder hornet, Drone, Paper wasp, Mud dauber, Red wasp, Mason bee, Leafcutter bee, Sweat bee, Ground bee, European hornet, Stingless bee, Bald-faced hornet, Tarantula hawk, Parasitic wasp, African bee, Fig wasp, Digger bee
+11-30: Murder hornet, Drone, Paper wasp, Mud dauber, Red wasp, Mason bee, Leafcutter bee, Sweat bee, Ground bee, European hornet, Stingless bee, Bald-faced hornet, Tarantula hawk, Parasitic wasp, African bee, Fig wasp, Digger bee, Asian hornet
 at 70: 0
 gems: Cicada killer, Orchid bee, Emerald cockroach wasp, Rusty patched bumblebee, Ichneumon wasp, Wool carder bee, Teddy bear bee
 lures: 
@@ -10550,7 +10556,7 @@ lures:
 1-3: Deer, Squirrel, Raccoon
 4-10: Dog, Cow, Cat, Horse, Skunk, Possum, Turtle
 11-30: Rabbit, Bird, Fox, Moose, Bear, Coyote, Snake, Duck, Goose, Armadillo, Turkey, Frog, Crow, Elk, Vulture, Hawk, Sheep, Goat, Kangaroo, Porcupine
-at 70: 0
+at 70: 4
 gems: Roadrunner, Bighorn sheep, Groundhog, Tarantula, Caribou, Cassowary, Camel, Desert tortoise
 lures: 
 
@@ -11381,7 +11387,7 @@ lures:
 == 1389 | y_flatround | Name an animal that is flat or round
 1-3: Stingray, Pufferfish, Flounder
 4-10: Turtle, Starfish, Pig, Hedgehog, Manta ray, Ladybug, Jellyfish
-11-30: Sand dollar, Penguin, Fish, Armadillo, Hippo, Crab, Owl, Hamster, Pill bug, Panda, Bedbug, Seal, Halibut, Guinea pig, Tick, Platypus, Chick
+11-30: Sand dollar, Penguin, Fish, Armadillo, Hippo, Crab, Owl, Hamster, Pill bug, Panda, Bedbug, Seal, Halibut, Guinea pig, Tick, Platypus, Chick, Plaice, Flatfish
 at 70: 0
 gems: Ocean sunfish, Pancake tortoise, Sole, Horseshoe crab, Sea urchin, Flatworm, Discus, Skate
 lures: 
@@ -11485,8 +11491,8 @@ dropped: antelope, thrips
 == 1401 | allanimals | Name an animal whose name ends in D
 1-3: leopard, Bird, toad
 4-10: lizard, cod, hummingbird, squid, mallard, snow leopard, blackbird
-11-30: bluebird, copperhead, monitor lizard, giant squid, Greyhound, dachshund, ladybird, Bloodhound, buzzard, Basset hound, mockingbird, German Shepherd, hammerhead, red winged blackbird, clouded leopard, frilled lizard, lyrebird, secretary bird, Saint Bernard, Australian shepherd
-at 70: 69
+11-30: bluebird, copperhead, monitor lizard, giant squid, Greyhound, dachshund, ladybird, Bloodhound, buzzard, Basset hound, mockingbird, German Shepherd, hammerhead, red winged blackbird, seabird, clouded leopard, frilled lizard, lyrebird, secretary bird, Saint Bernard
+at 70: 71
 gems: Arachnid, Cephalopod, Annelid
 lures: 
 dropped: kinglet, centipede
@@ -11495,7 +11501,7 @@ dropped: kinglet, centipede
 1-3: octopus, walrus, bass
 4-10: hippopotamus, platypus, rhinoceros, Praying mantis, albatross, tyrannosaurus, Stegosaurus
 11-30: largemouth bass, Brontosaurus, colobus, ibis, sea bass, Brachiosaurus, Spinosaurus, Ankylosaurus, slow loris, orchid mantis, blue ringed octopus, daddy longlegs, nautilus, Bull ants, Triceratops, black cockatoos, kissing bugs, thrips, Pug
-at 70: 47
+at 70: 48
 gems: Allosaurus, mimic octopus, Diplodocus, smallmouth bass
 lures: 
 dropped: king crab, fish, Subgenus Chelostomopsis, monkey, rat, frog, owl, wolf, llama, meerkat, hedgehog, bat, guinea pig, bee, moth, mongoose, kingfisher, human, rockfish, sardine, anchovy, flatworm, glass lizard, mudpuppy, tadpole, termite, firefly, Bumblebee, botfly, yellow jacket, army ant, stonefly, driver ant, powderpost beetle, Maskray, Deer botfly, Mantella, No-see-um, Grub
@@ -11521,7 +11527,7 @@ lures:
 1-3: giraffe, gorilla, leopard
 4-10: dolphin, panther, cheetah, penguin, hamster, chicken, sea lion
 11-30: ostrich, octopus, lobster, raccoon, buffalo, peacock, rooster, meerkat, sparrow, pelican, vulture, catfish, warthog, wallaby, mustang, opossum, lioness, tadpole, gazelle, blue jay
-at 70: 160
+at 70: 161
 gems: gerenuk, bittern, wryneck
 lures: ardvark
 dropped: Cobb 500, Ross 308, elephant, monkey, jaguar, alpaca, antelope, impala, squirrel, hedgehog, tortoise, lizard, iguana, mosquito, flamingo, pigeon, walrus, mongoose, coyote, ocelot, cockatoo, pheasant, snowy owl, cicada, baboon, mandrill
@@ -11574,7 +11580,7 @@ dropped: koala, impala, squirrel, pelican, walrus, colossal squid, tarantula
 == 1411 | allanimals | Name an animal with a double P or a double R in its name
 1-3: hippo, parrot, ferret
 4-10: guppy, sparrow, squirrel, grasshopper, copperhead, snapping turtle, Terrier
-11-30: snapper, african grey parrot, Barracuda, grey squirrel, flying squirrel, Whippet, Yorkshire Terrier, Boston terrier, barred owl, skipper, carrion beetle, crappie, pygmy hippo, Scottish terrier, kookaburra, West Highland terrier, Staffordshire bull terrier, Bull terrier, mudpuppy, terrapin
+11-30: snapper, african grey parrot, Barracuda, grey squirrel, flying squirrel, Whippet, Yorkshire Terrier, Boston terrier, barred owl, skipper, carrion beetle, crappie, pygmy hippo, Scottish terrier, puppy, kookaburra, West Highland terrier, Staffordshire bull terrier, Bull terrier, mudpuppy
 at 70: 49
 gems: mudskipper, dipper, whippoorwill, Barrelfish
 lures: steppe pangolin
@@ -11600,7 +11606,7 @@ lures:
 1-3: butterfly, jellyfish, hamster
 4-10: honeybee, peacock, fruit bat, corn snake, fruit fly, butterflyfish, honey badger
 11-30: milk snake, sugar glider, Potato Bug, banana slug, cinnamon bear, lemon shark, coconut crab, nuthatch, egg eating snake, African butter catfish, Honeycreeper, monarch butterfly, Salt marsh harvest mouse, tomato frog, sea cucumber, ladybug, box jellyfish, macaroni penguin, strawberry poison frog, peahen
-at 70: 24
+at 70: 25
 gems: cookiecutter shark, pancake tortoise, nutcracker, banana spider, pea crab, cherry shrimp, olive baboon
 lures: 
 
@@ -11620,6 +11626,7 @@ added: Worker bee, Guide dog, Boxer, boxer crab, Miller moth, Friarbird (+ friar
 at 70: 6
 gems: Four-eyed fish, sixgill shark, Four-toed salamander, eleven spot ladybird, Four-striped grass mouse, six spot burnet, Ten-lined June beetle, four eyed opossum
 lures: 
+added: Twenty-two spot ladybird
 dropped: tenrec, tench, mealworm, Tenkile, Lowland streaked tenrec, Tailless tenrec, Lesser hedgehog tenrec, Tentacled snake, Capped langur, Tenerife blue chaffinch, Greater hedgehog tenrec, Tenerife Lizard, Tropical tent-web spider, Tennessee warbler, Highland streaked tenrec, Web-footed tenrec, Tent-making bat, Large-eared tenrec, Tent tortoise, Indian tent turtle, Fossorial Tenrec, Short-tailed shrew tenrec, Tent caterpillar, Tenasserim lutung, Cowan's shrew tenrec, Canary long-eared bat, Lesser long-tailed shrew tenrec, Dryad shrew tenrec, Komodo rat, Drouhard's shrew tenrec, Serrated tortoise, Dobson's shrew tenrec, Gracile shrew tenrec, Montane shrew tenrec, Greater long-tailed shrew tenrec, Pygmy shrew tenrec, Thomas's shrew tenrec, Shrew-toothed shrew tenrec, Least shrew tenrec, Nasolo's shrew tenrec, Taiva shrew tenrec, Pale shrew tenrec, Talazac's shrew tenrec, Bright Frog, African black shrew, Northern shrew tenrec, Jenkins's shrew tenrec, Tentacled flathead, Major's long-tailed tenrec, Leaf-nosed lizard, Tenerife giant rat, Tent Spider, Tenggara whistler, Tennessee cave salamander, Tenerife gecko, Fourche Mountain salamander, Forest tent caterpillar moth, Ramaswami's Caecilian, Turquoise-crowned hummingbird, Tentacled dragonet, Tennessee dace, Tenerife speckled lizard, Tennessee shiner, Rice tenrec, Tenison's Lanternfish, Tiger pipefish, Tenerife giant tortoise, Tennessee clubtail, Tenerife Robber Frog, Tentacled blenny, Tenasserim white-bellied rat, Brown tent-making bat, Tengellid spiders, Tenchall's False Brook Salamander, Tenggara swiftlet, Little Tennessee River Crayfish, Eastern tent caterpillar, Unspotted Tentiform Leafminer Moth, Dusky snake eel, Tennessee pebblesnail, Western Tentiform Leafminer, Tennessee heelsplitter, Tennessee cave crayfish, Tenant Goby, Nearby pearly mussel, Tennessee darter, Tenggara paradise flycatcher, Panao antpitta, Sonoran Tent Caterpillar, Fat anemone, Tennessee clubshell, Tenggara hill myna, Tentacled Butterfly Ray, Ring-tentacle anemone, Doubleday's Baileya, Pacific Tent Caterpillar, Orange-tufted Oneida, Tenerife Rock Grasshopper, Tennessee Cave Cricket, Southwestern Tent Caterpillar Moth, Tenerife Short-winged Bush-cricket, Tenerife Laurel Bush-cricket, Tenerife Green Bush-cricket, Tenerife Sand Grasshopper, Tenerife Stick Grasshopper, Eastern Tent Caterpillar Moth, Western Tent Caterpillar, Southern Tenerife lizard, Tengmalm's Owl, Tennessee walking horse, Kalahari tent tortoise, Tennessee Rex, Long tentacle sea anemone, Myotonic goat, Tennessee Meat Goat, Hedgehog tenrec, Streaked tenrec, Tent caterpillar moth, Honduran tent bat
 
 == 1417 | allanimals | Name an animal with a size word in its name (like giant, great, little or pygmy)
@@ -11634,10 +11641,10 @@ lures: greater capybara, short tailed wallaby
 1-3: mountain lion, mountain goat, river otter
 4-10: prairie dog, tree frog, house cat, barn owl, desert fox, field mouse, rock dove
 11-30: desert tortoise, barn swallow, timber wolf, garden snake, house mouse, mountain gorilla, house fly, rock lobster, wood duck, forest elephant, river dolphin, harbor seal, swamp rabbit, prairie chicken, sand dollar, Water Buffalo, tree kangaroo, marsh hawk, beach mouse, bush baby
-at 70: 104
+at 70: 110
 gems: rock hyrax, barnyard fowl, Lagoon triggerfish, bush dog, pig, garden eel
 lures: forest giraffe, ground pangolin
-added: pig
+added: pig, sea lion, seahorse, sea otter, sea eagle, sea urchin, moorhen, seagull, sea cucumber, turtle (+ turtle, sea turtle, seaturtle, marine turtle)
 
 == 1419 | allanimals | Name an animal with something from the sky or the weather in its name (like snow leopard or sunfish)
 1-3: snow leopard, starfish, snowy owl
@@ -12014,7 +12021,7 @@ lures:
 == 1465 | y_caribbean | Name a food from the Caribbean or Jamaica
 1-3: jerk chicken, rice and peas, plantains
 4-10: curry goat, oxtail, beef patty, cuban sandwich, mango, coconut, conch fritters
-11-30: coconut shrimp, mofongo, coco bread, roti, tostones, ackee and saltfish, banana, pineapple, jerk pork, callaloo, fried fish, rum cake, black beans, empanadas, lobster
+11-30: coconut shrimp, mofongo, coco bread, roti, tostones, ackee and saltfish, banana, pineapple, jerk pork, callaloo, fried fish, rum cake, black beans, empanadas, lobster, dumplings
 at 70: 0
 gems: doubles, pepperpot, pikliz, bammy, cou cou and flying fish
 lures: 
@@ -12231,7 +12238,7 @@ lures:
 1-3: dasani, aquafina, fiji
 4-10: smartwater, tropicana, minute maid, simply, capri sun, ozarka, evian
 11-30: nestle, arizona, snapple, lipton, poland spring, deer park, motts, juicy juice, ocean spray, sunny d, welch's, hint, essentia, voss, pure leaf, core, brisk, perrier, gold peak, v8
-at 70: 0
+at 70: 8
 gems: mountain valley, icelandic, topo chico, san pellegrino, honest tea, pom, bolthouse, martinelli's
 lures: 
 
@@ -12343,7 +12350,7 @@ lures:
 1-3: blueberry, chocolate chip, buttermilk
 4-10: belgian, eggo, plain, strawberry, banana, chicken and waffles, french toast sticks
 11-30: silver dollar, crepe, cinnamon, potato, pumpkin, pecan, protein, stuffed french toast, birthday cake, red velvet, homemade, mickey mouse, whole wheat, ihop pancakes, mcgriddle, waffle house waffle, pancakes on a stick, brioche, nutella, japanese
-at 70: 0
+at 70: 5
 gems: dutch baby, johnnycake, scallion pancake, swedish, liege, blintz, blini, aebleskiver
 lures: 
 
@@ -12886,7 +12893,7 @@ lures:
 == 1574 | y_withtropical | Name a food or drink with pineapple, mango or other tropical fruit
 1-3: hawaiian pizza, pina colada, mango smoothie
 4-10: dole whip, pineapple juice, mango salsa, pineapple upside down cake, fruit salad, mango sticky rice, mango juice
-11-30: tropical smoothie, mango lassi, mango ice cream, mango boba, dried mango, mango popsicle, pineapple fried rice, mango dragonfruit refresher, passion fruit tea, pineapple chicken, mango chutney, mangonada, mango gummies, acai bowl, sweet and sour chicken, tropical skittles, tacos al pastor
+11-30: tropical smoothie, mango lassi, mango ice cream, mango boba, dried mango, mango popsicle, pineapple fried rice, mango dragonfruit refresher, passion fruit tea, pineapple chicken, mango chutney, mangonada, mango gummies, acai bowl, sweet and sour chicken, tropical skittles, tacos al pastor, Mango, Banana
 at 70: 0
 gems: som tam, mango float, pasteles de guayaba, pineapple tarts, pavlova
 lures: 
@@ -13127,7 +13134,7 @@ lures:
 1-3: popcorn, candy, m&ms
 4-10: soda, nachos, skittles, sour patch kids, hot dog, icee, pretzel
 11-30: milk duds, twizzlers, junior mints, raisinets, reese's pieces, gummy bears, chips, chocolate, water, ice cream, swedish fish, snickers, reese's, kit kat, buncha crunch, cookie dough bites, nerds, mike and ike, whoppers, red vines
-at 70: 0
+at 70: 4
 gems: sno-caps, goobers, bon bons, good and plenty, dots
 lures: 
 
@@ -13135,7 +13142,7 @@ lures:
 1-3: cake, ice cream, pizza
 4-10: cupcakes, chips, soda, candy, juice, cookies, hot dogs
 11-30: water, popcorn, chicken nuggets, burgers, brownies, donuts, chocolate, punch, fruit, lollipops, chicken wings, ice cream cake, pretzels, lemonade, french fries, cheese puffs, sandwiches, tacos, gummy bears, mac and cheese
-at 70: 0
+at 70: 1
 gems: cookie cake, pinata candy, pigs in a blanket, fairy bread, dirt cups
 lures: 
 
@@ -13143,7 +13150,7 @@ lures:
 1-3: sandwiches, chips, fruit
 4-10: watermelon, lemonade, grapes, cookies, strawberries, cheese, water
 11-30: potato salad, crackers, apples, fried chicken, pie, salad, juice, hot dogs, burgers, soda, pasta salad, bread, brownies, cupcakes, iced tea, carrots, popcorn, ham, bagels, hummus
-at 70: 0
+at 70: 2
 gems: deviled eggs, baguette, scotch eggs, three bean salad, pickles
 lures: 
 
@@ -13159,7 +13166,7 @@ lures:
 1-3: waffles, eggs, bacon
 4-10: pancakes, cereal, sausage, orange juice, toast, bagels, muffins
 11-30: fruit, yogurt, milk, hash browns, coffee, french toast, oatmeal, donuts, apple juice, omelette, syrup, croissants, bananas, potatoes, cinnamon rolls, danish, cream cheese, strawberries, butter, biscuits and gravy
-at 70: 0
+at 70: 3
 gems: congee, hard boiled eggs, smoked salmon, english muffin, muesli
 lures: 
 
@@ -13207,7 +13214,7 @@ lures:
 1-3: chips, soda, candy
 4-10: water, gum, slushie, hot dog, snickers, coffee, beef jerky
 11-30: doritos, energy drink, gatorade, donuts, pizza, m&ms, red bull, ice cream, hot cheetos, takis, sunflower seeds, cookies, skittles, pretzels, nachos, peanuts, reese's, iced tea, sandwich, slim jim
-at 70: 0
+at 70: 1
 gems: taquitos, boiled peanuts, pickled eggs, pickle in a bag, boudin, kolache
 lures: 
 
@@ -13231,7 +13238,7 @@ lures:
 1-3: hot dog, popcorn, peanuts
 4-10: nachos, soda, pretzel, pizza, burger, cracker jacks, french fries
 11-30: ice cream, cotton candy, water, chicken tenders, chips, candy, sunflower seeds, lemonade, corn dog, wings, dippin dots, gatorade, ice cream in a helmet, sausage, popsicle, barbecue, tacos, churros, snow cone, hot chocolate
-at 70: 0
+at 70: 2
 gems: garlic fries, dodger dog, bratwurst, fenway frank, crab fries, toasted grasshoppers
 lures: 
 
@@ -13279,7 +13286,7 @@ lures:
 1-3: cookies, ice cream, chips
 4-10: cereal, popcorn, pizza, milk, candy, chocolate, oreos
 11-30: ramen, crackers, cheese, sandwich, fruit, goldfish, toast, doritos, cookies and milk, pickles, grilled cheese, cake, yogurt, mac and cheese, apple, peanut butter, quesadilla, takis, pretzels, water
-at 70: 0
+at 70: 1
 gems: shredded cheese, olives, peanut butter on a spoon, cold fried chicken, warm milk
 lures: 
 
@@ -13287,8 +13294,8 @@ lures:
 1-3: mac and cheese, pizza, chicken noodle soup
 4-10: ice cream, mashed potatoes, grilled cheese, pasta, fried chicken, burger, ramen
 11-30: french fries, chocolate, cookies, chicken nuggets, cake, tomato soup, lasagna, brownies, pancakes, tacos, meatloaf, chicken pot pie, chili, rice, donuts, candy, biscuits and gravy, pie, chips, steak
-at 70: 0
-gems: chicken and dumplings, congee, shepherd's pie, poutine, matzo ball soup, khichdi
+at 70: 6
+gems: chicken and dumplings, congee, poutine, matzo ball soup, khichdi
 lures: 
 
 == 1625 | y_sickfood | Name something people eat or drink when they're sick
@@ -13303,7 +13310,7 @@ lures:
 1-3: chips, hot dogs, burgers
 4-10: mac and cheese, potato salad, cookies, salad, chicken, wings, chili
 11-30: soda, dip, casserole, pasta salad, brownies, beans, coleslaw, deviled eggs, ribs, pulled pork, pizza, water, cake, pie, salsa, meatballs, fruit salad, lasagna, guacamole, brats
-at 70: 0
+at 70: 2
 gems: seven layer dip, ambrosia salad, funeral potatoes, jello salad, buffalo chicken dip, cocktail wieners
 lures: 
 
@@ -13311,8 +13318,8 @@ lures:
 1-3: tea, cookies, cake
 4-10: scones, biscuits, sandwiches, crumpets, cupcakes, sugar, milk
 11-30: honey, macarons, muffins, lemon, water, cucumber sandwiches, donuts, pastries, crackers, croissants, jam, brownies, juice, strawberries, tarts, coffee, lemonade, butter, chocolate, bread
-at 70: 0
-gems: clotted cream, petit fours, victoria sponge, earl grey, madeleines, lemon curd
+at 70: 4
+gems: clotted cream, petit fours, earl grey, madeleines, lemon curd
 lures: 
 
 == 1628 | y_charcuterie | Name something you would put on a cheese, meat and cracker board
@@ -13383,15 +13390,15 @@ lures:
 1-3: burgers, hot dogs, steak
 4-10: chicken, corn, ribs, sausage, vegetables, shrimp, fish
 11-30: kebabs, pork chops, salmon, potatoes, bacon, pineapple, wings, asparagus, brats, zucchini, peppers, onions, bread, cheeseburgers, mushrooms, pizza, brisket, turkey, veggie burgers, grilled cheese
-at 70: 0
-gems: peaches, halloumi, romaine, oysters, tri-tip, yakitori
+at 70: 1
+gems: peaches, romaine, oysters, tri-tip, yakitori
 lures: 
 
 == 1637 | y_cookoutfood | Name a food people bring to a cookout
 1-3: hot dogs, burgers, chips
 4-10: watermelon, ribs, corn, potato salad, chicken, mac and cheese, soda
 11-30: baked beans, coleslaw, lemonade, popsicles, ice cream, steak, pie, pasta salad, cookies, fruit, buns, salad, pulled pork, cake, wings, brownies, sausage, ketchup, macaroni salad, deviled eggs
-at 70: 0
+at 70: 1
 gems: bomb pops, flag cake, brisket, ambrosia, pickles, peach cobbler
 lures: 
 
@@ -13415,7 +13422,7 @@ lures:
 1-3: rice, bread, marshmallows
 4-10: milk, eggs, vanilla ice cream, cauliflower, mashed potatoes, cheese, onion
 11-30: yogurt, white chocolate, potatoes, mozzarella, coconut, cream cheese, sour cream, popcorn, ranch, whipped cream, garlic, mayonnaise, tofu, chicken, mushrooms, alfredo sauce, sugar, salt, bananas, noodles
-at 70: 0
+at 70: 2
 gems: jicama, tapioca pudding, panna cotta, scallops, grits, halloumi
 lures: 
 
@@ -13423,7 +13430,7 @@ lures:
 1-3: chocolate, bread, steak
 4-10: brownies, potatoes, burger, chocolate ice cream, meat, gravy, toast
 11-30: mushrooms, pancakes, cookies, nuts, chicken, coffee, chocolate cake, beans, hot chocolate, chocolate milk, cinnamon, oatmeal, brown rice, bacon, brown sugar, peanut butter, pretzels, waffles, sausage, chocolate chip cookies
-at 70: 0
+at 70: 3
 gems: molasses, pumpernickel, dates, chestnuts, miso, branston pickle
 lures: 
 
@@ -13439,7 +13446,7 @@ lures:
 1-3: strawberry ice cream, cotton candy, strawberry milk
 4-10: bubble gum, pink lemonade, salmon, ham, watermelon, pink starburst, strawberries
 11-30: grapefruit, dragon fruit, frosting, cupcakes, bacon, shrimp, strawberry yogurt, pink donut, peppermint, strawberry milkshake, raspberries, pink drink, guava, cake, candy, hot dog, bologna, peeps, raw chicken, steak
-at 70: 0
+at 70: 2
 gems: pink peppercorns, pink himalayan salt, rhubarb, turkish delight, taramasalata, bakewell tart
 lures: 
 
@@ -13447,8 +13454,8 @@ lures:
 1-3: black beans, olives, oreos
 4-10: black licorice, pepper, blackberries, coffee, burnt toast, coke, dark chocolate
 11-30: grapes, seaweed, raisins, black rice, soy sauce, caviar, black sesame, root beer, dr pepper, black tea, pepsi, squid ink pasta, jelly beans, chocolate, burnt food, prunes, figs, charcoal ice cream, black garlic, chocolate cake
-at 70: 0
-gems: squid ink, huitlacoche, black pudding, black truffles, salmiakki
+at 70: 3
+gems: huitlacoche, black truffles, salmiakki
 lures: 
 
 == 1645 | y_saltyfood | Name a salty food
@@ -13575,8 +13582,8 @@ lures:
 1-3: jello, pudding, flan
 4-10: eggs, jelly, custard, cheesecake, tofu, cake, gummy bears
 11-30: marshmallow, mochi, yogurt, ice cream, cranberry sauce, oysters, mashed potatoes, panna cotta, noodles, steak, souffle, meringue, creme brulee, mousse, pancakes, pie, boba, mozzarella, sour cream, whipped cream
-at 70: 0
-gems: aspic, creme caramel, blancmange, chawanmushi, raindrop cake, grass jelly
+at 70: 1
+gems: aspic, creme caramel, chawanmushi, raindrop cake, grass jelly
 lures: 
 
 == 1661 | y_shellfood | Name a food that comes in a shell, skin, husk or pod
@@ -13663,7 +13670,7 @@ lures:
 1-3: salt, pepper, sprinkles
 4-10: sugar, cheese, parmesan, garlic powder, cinnamon, powdered sugar, seasoning
 11-30: red pepper flakes, paprika, chocolate chips, oregano, hot sauce, bacon bits, parsley, onion powder, sesame seeds, chili powder, tajin, nuts, taco seasoning, lemon pepper, brown sugar, basil, everything bagel seasoning, ranch seasoning, cilantro, croutons
-at 70: 0
+at 70: 1
 gems: furikake, msg, sumac, za'atar, nutritional yeast, old bay, dukkah
 lures: 
 
@@ -14143,16 +14150,16 @@ lures:
 1-3: fast food, diner, cafe
 4-10: buffet, pizza place, steakhouse, mexican, chinese, italian, sushi
 11-30: bakery, food truck, seafood, burger place, ice cream shop, fancy restaurant, barbecue, deli, sandwich shop, indian, cafeteria, drive-thru, sit down, thai, breakfast, food court, family restaurant, greek, japanese, bar and grill
-at 70: 0
-gems: bistro, trattoria, taqueria, automat, brasserie, izakaya, crab shack, pop-up
+at 70: 3
+gems: trattoria, taqueria, automat, brasserie, izakaya, crab shack, pop-up
 lures: 
 
 == 1732 | y_babyfood | Name a food that babies or toddlers eat
 1-3: applesauce, bananas, milk
 4-10: baby food, cheerios, formula, carrots, yogurt, peas, mac and cheese
 11-30: crackers, puffs, mashed potatoes, chicken nuggets, oatmeal, eggs, apples, sweet potatoes, strawberries, breast milk, grapes, blueberries, cookies, bread, rice, fruit, green beans, pasta, avocado, string cheese
-at 70: 0
-gems: teething biscuits, gerber, squash, prunes, rusks, mum-mums
+at 70: 7
+gems: teething biscuits, gerber, squash, prunes, mum-mums
 lures: 
 
 == 1733 | y_fancyfood | Name something to eat at a fancy restaurant or a wedding
@@ -15486,7 +15493,7 @@ lures:
 == 1899 | y_n_james | Name a famous person called James, Jim, Jimmy or Jamie
 1-3: Jimmy Fallon, Jimmy Kimmel, Jim Carrey
 4-10: Jimi Hendrix, James Harden, Jamie Foxx, James Madison, Jimmy Butler, James Brown, Jimmy Carter
-11-30: James Cameron, James Corden, Jimmy Garoppolo, James Earl Jones, Jamie Lee Curtis, Jimmy Page, Jim Parsons, James Dean, James Monroe, Jim Thorpe, James Gunn, James Patterson, James Taylor, Jimmy Stewart, James Naismith, James McAvoy, Jimmy Buffett, James Marsden
+11-30: James Cameron, James Corden, Jimmy Garoppolo, James Earl Jones, Jamie Lee Curtis, Jimmy Page, Jim Parsons, James Dean, James Monroe, Jim Thorpe, James Gunn, James Patterson, James Taylor, Jimmy Stewart, James Naismith, James McAvoy, Jimmy Buffett, James Marsden, James Blunt, Jimmy Carr
 at 70: 0
 gems: James Watt, Jim Henson, James Baldwin, James Joyce, James Cook, Jim Lovell
 lures: 
@@ -15494,9 +15501,9 @@ lures:
 == 1900 | y_n_william | Name a famous person called William, Will, Bill or Billy
 1-3: Will Smith, William Shakespeare, Bill Gates
 4-10: Bill Clinton, Prince William, Billie Eilish, Will Ferrell, Bill Murray, Billy Joel, Bill Nye
-11-30: Willie Nelson, Bill Belichick, Willie Mays, Bill Russell, William Henry Harrison, Billy Ray Cyrus, Billy Idol, Billie Jean King, Billie Holiday, Bill Hader, Will Poulter, William Clark, William McKinley, William Howard Taft, Billy Crystal, William the Conqueror, Bill Withers
+11-30: Willie Nelson, Bill Belichick, Willie Mays, Bill Russell, William Henry Harrison, Billy Ray Cyrus, Billy Idol, Billie Jean King, Billie Holiday, Bill Hader, Will Poulter, William Clark, William McKinley, William Howard Taft, Billy Crystal, William the Conqueror, Bill Withers, William Wallace
 at 70: 0
-gems: William Wordsworth, William Penn, William Wallace, William Blake, Bill Watterson
+gems: William Wordsworth, William Penn, William Blake, Bill Watterson
 lures: 
 
 == 1901 | y_n_george | Name a famous person called George, Georgia or Georgina
@@ -15606,8 +15613,8 @@ lures:
 == 1914 | y_g_oneword | Name a video game with just one word in its title (not counting The)
 1-3: Minecraft, Fortnite, Tetris
 4-10: Roblox, Terraria, Splatoon, Portal, Undertale, Overwatch, Cuphead
-11-30: Snake, Wordle, Kirby, Pong, Minesweeper, Celeste, Asteroids, Frogger, Solitaire, Galaga, Bejeweled, Overcooked, Sims, Subnautica, Spore, Centipede, Uncharted, Deltarune, Factorio
-at 70: 0
+11-30: Snake, Wordle, Kirby, Pong, Minesweeper, Celeste, Asteroids, Frogger, Solitaire, Galaga, Bejeweled, Overcooked, Sims, Subnautica, Spore, Centipede, Uncharted, Deltarune, Factorio, Halo
+at 70: 1
 gems: Lemmings, Myst, Breakout, Joust, Unpacking, Peggle
 lures: 
 
@@ -15688,7 +15695,7 @@ dropped: Crazy Dave
 1-3: jump, run, build
 4-10: fight, race, collect coins, explore, win, level up, craft
 11-30: swim, fly, mine, dodge, hide, respawn, talk to people, farm, trade, fish, lose, swing, climb, crouch, dance, customize your character, save, unlock things, beat a boss, play with friends
-at 70: 0
+at 70: 1
 gems: glitch, grind, double jump, speedrun, camp, button-mash
 lures: 
 
@@ -15791,7 +15798,7 @@ lures:
 == 1937 | y_b_ya | Name a book for teenagers
 1-3: The Hunger Games, Divergent, The Fault in Our Stars
 4-10: Twilight, The Maze Runner, The Outsiders, The Giver, Percy Jackson, Six of Crows, Shadow and Bone
-11-30: City of Bones, Catching Fire, Mockingjay, Heartstopper, To All the Boys I've Loved Before, The Summer I Turned Pretty, One of Us Is Lying, Red Queen, The Selection, The Book Thief, The Princess Diaries, A Good Girl's Guide to Murder, Paper Towns, Uglies
+11-30: City of Bones, Catching Fire, Mockingjay, Heartstopper, To All the Boys I've Loved Before, The Summer I Turned Pretty, One of Us Is Lying, Red Queen, The Selection, The Book Thief, The Princess Diaries, A Good Girl's Guide to Murder, Paper Towns, Uglies, Harry Potter, Diary of a Wimpy Kid
 at 70: 0
 gems: Monster, The Sisterhood of the Traveling Pants, Ender's Game, I Capture the Castle, Hatchet, The Ballad of Songbirds and Snakes
 lures: 
@@ -15800,7 +15807,7 @@ lures:
 1-3: Harry Potter, Percy Jackson & the Olympians, Diary of a Wimpy Kid
 4-10: Dog Man, Captain Underpants, Magic Tree House, Goosebumps, Warriors, The Baby-Sitters Club, Junie B. Jones
 11-30: Wings of Fire, The Hunger Games, Dork Diaries, Big Nate, I Survived, Narnia, Nancy Drew, Magic School Bus, The Bad Guys, A Series of Unfortunate Events, Keeper of the Lost Cities, Geronimo Stilton, Rainbow Magic, The Boxcar Children, The Last Kids on Earth, Little House on the Prairie, Mercy Watson, Elephant & Piggie, Amulet, Ivy + Bean
-at 70: 0
+at 70: 2
 gems: The Hardy Boys, Encyclopedia Brown, Amelia Bedelia, Frog and Toad, Ramona, Sideways Stories from Wayside School
 lures: 
 
@@ -15823,8 +15830,8 @@ lures:
 == 1941 | y_b_manga | Name a manga
 1-3: Naruto, One Piece, Dragon Ball
 4-10: My Hero Academia, Demon Slayer, Jujutsu Kaisen, Bleach, Haikyu!!, Spy × Family, Hunter × Hunter
-11-30: Fullmetal Alchemist, Black Clover, Sailor Moon, One-Punch Man, Pokémon Adventures, Fairy Tail, Blue Lock, Assassination Classroom, The Promised Neverland, Dr. Stone, Dandadan, Yu-Gi-Oh!, Fruits Basket, Ouran High School Host Club, Case Closed, Black Butler, Komi Can't Communicate
-at 70: 0
+11-30: Fullmetal Alchemist, Black Clover, Sailor Moon, One-Punch Man, Pokémon Adventures, Fairy Tail, Blue Lock, Assassination Classroom, The Promised Neverland, Dr. Stone, Dandadan, Yu-Gi-Oh!, Fruits Basket, Ouran High School Host Club, Case Closed, Black Butler, Komi Can't Communicate, Attack on Titan, Death Note, Tokyo Ghoul
+at 70: 1
 gems: Astro Boy, Yotsuba&!, Doraemon, Cardcaptor Sakura, Slam Dunk, The Way of the Househusband
 lures: 
 
@@ -15912,7 +15919,7 @@ lures:
 1-3: William Shakespeare, Mark Twain, Charles Dickens
 4-10: Edgar Allan Poe, Jane Austen, Homer, Emily Dickinson, Dr. Seuss, Roald Dahl, Louisa May Alcott
 11-30: Lewis Carroll, Ernest Hemingway, Harper Lee, Mary Shelley, F. Scott Fitzgerald, J. R. R. Tolkien, Laura Ingalls Wilder, Beatrix Potter, Langston Hughes, C. S. Lewis, Agatha Christie, Robert Frost, Hans Christian Andersen, George Orwell, Arthur Conan Doyle, Walt Whitman, Bram Stoker, Leo Tolstoy, Herman Melville, Aesop
-at 70: 0
+at 70: 1
 gems: Robert Louis Stevenson, Rudyard Kipling, Zora Neale Hurston, Washington Irving, Johanna Spyri, Geoffrey Chaucer
 lures: 
 
@@ -16039,8 +16046,8 @@ lures:
 == 1968 | y_film_two | Name a movie with exactly two words in its title (not counting The)
 1-3: Toy Story, Home Alone, Finding Nemo
 4-10: Mean Girls, Star Wars, Black Panther, Inside Out, Mary Poppins, Jurassic Park, Forrest Gump
-11-30: Top Gun, The Incredibles, Peter Pan, Despicable Me, Iron Man, Space Jam, Ice Age, The Avengers, Happy Feet, King Kong, Robin Hood, Hocus Pocus, The Grinch, Spirited Away, Brother Bear, Bee Movie, Finding Dory, Wonder Woman, Turning Red
-at 70: 0
+11-30: Top Gun, The Incredibles, Peter Pan, Despicable Me, Iron Man, Space Jam, Ice Age, The Avengers, Happy Feet, King Kong, Robin Hood, Hocus Pocus, The Grinch, Spirited Away, Brother Bear, Bee Movie, Finding Dory, Wonder Woman, Turning Red, Die Hard
+at 70: 4
 gems: Galaxy Quest, Citizen Kane, Roman Holiday, October Sky, Duck Soup, Paper Moon
 lures: 
 
@@ -16096,14 +16103,14 @@ lures:
 1-3: Jeopardy!, Wheel of Fortune, Family Feud
 4-10: The Price Is Right, Who Wants to Be a Millionaire, Deal or No Deal, Are You Smarter than a 5th Grader?, Let's Make a Deal, Legends of the Hidden Temple, Double Dare
 11-30: Minute to Win It, Wipeout, Beast Games, Cash Cab, The Floor, American Ninja Warrior, Password, Hollywood Squares, Match Game, The Weakest Link, Pyramid, Name That Tune, Press Your Luck, The Wall, Holey Moley, Supermarket Sweep, 1 vs. 100, Survivor, Takeshi's Castle, Beat Shazam
-at 70: 0
-gems: The Crystal Maze, Countdown, Where in the World Is Carmen Sandiego?, Win, Lose or Draw, Concentration, Fun House
+at 70: 5
+gems: The Crystal Maze, Where in the World Is Carmen Sandiego?, Win, Lose or Draw, Concentration, Fun House
 lures: 
 
 == 1976 | y_tv_real | Name a reality show or talent show
 1-3: Survivor, American Idol, The Voice
 4-10: America's Got Talent, The Masked Singer, Dancing with the Stars, Shark Tank, The Amazing Race, MasterChef, Keeping Up with the Kardashians
-11-30: Big Brother, The Great British Bake Off, Dance Moms, American Ninja Warrior, The X Factor, Chopped, Pawn Stars, Hell's Kitchen, Project Runway, Dancing on Ice, Beast Games, MasterChef Junior, Cake Boss, The Traitors, So You Think You Can Dance, Britain's Got Talent, Lego Masters, Storage Wars
+11-30: Big Brother, The Great British Bake Off, Dance Moms, American Ninja Warrior, The X Factor, Chopped, Pawn Stars, Hell's Kitchen, Project Runway, Dancing on Ice, Beast Games, MasterChef Junior, Cake Boss, The Traitors, So You Think You Can Dance, Britain's Got Talent, Lego Masters, Storage Wars, Strictly Come Dancing, Love Island
 at 70: 0
 gems: World of Dance, The Biggest Loser, MythBusters, Kid Nation, Making the Band, Face Off
 lures: 
@@ -16111,8 +16118,8 @@ lures:
 == 1977 | y_tv_police | Name a TV show about doctors, police or lawyers
 1-3: Grey's Anatomy, 9-1-1, NCIS
 4-10: Law & Order, The Good Doctor, Brooklyn Nine-Nine, House, Chicago Fire, Chicago P.D., Chicago Med
-11-30: CSI: Crime Scene Investigation, Hawaii Five-0, Doc McStuffins, Suits, Blue Bloods, Sherlock, The Rookie, Monk, Psych, Station 19, ER, Scrubs, Bones, High Potential, Elsbeth, The Resident, New Amsterdam, Matlock, Doc
-at 70: 0
+11-30: CSI: Crime Scene Investigation, Hawaii Five-0, Doc McStuffins, Suits, Blue Bloods, Sherlock, The Rookie, Monk, Psych, Station 19, ER, Scrubs, Bones, High Potential, Elsbeth, The Resident, New Amsterdam, Matlock, Doc, Casualty
+at 70: 2
 gems: Columbo, M*A*S*H, Quincy, M.E., Magnum, P.I., Doogie Howser, M.D., Diagnosis: Murder
 lures: 
 
@@ -16151,8 +16158,8 @@ lures:
 == 1982 | y_tv_old | Name a TV show from before 1990
 1-3: The Simpsons, Full House, I Love Lucy
 4-10: Star Trek, The Brady Bunch, Scooby-Doo, Where Are You!, Sesame Street, The Flintstones, Batman, Gilligan's Island
-11-30: Happy Days, Saturday Night Live, The Jetsons, Cheers, Bewitched, Little House on the Prairie, M*A*S*H, The Golden Girls, The Addams Family, The A-Team, Doctor Who, Knight Rider, The Smurfs, Seinfeld, Teenage Mutant Ninja Turtles, The Andy Griffith Show, The Muppet Show, Looney Tunes, Family Matters
-at 70: 0
+11-30: Happy Days, Saturday Night Live, The Jetsons, Cheers, Bewitched, Little House on the Prairie, M*A*S*H, The Golden Girls, The Addams Family, The A-Team, Doctor Who, Knight Rider, The Smurfs, Seinfeld, Teenage Mutant Ninja Turtles, The Andy Griffith Show, The Muppet Show, Looney Tunes, Family Matters, Only Fools and Horses
+at 70: 2
 gems: Mister Ed, Lassie, The Partridge Family, ALF, Punky Brewster, The Twilight Zone
 lures: 
 
@@ -16176,8 +16183,8 @@ lures:
 1-3: Everybody Loves Raymond, Young Sheldon, Jessie
 4-10: Drake & Josh, Hannah Montana, Dora the Explorer, iCarly, Lizzie McGuire, Good Luck Charlie, Everybody Hates Chris
 11-30: That's So Raven, Henry Danger, Phineas and Ferb, George Lopez, Bob the Builder, Tom and Jerry, Sam & Cat, Curious George, Ted Lasso, Hey Arnold!, Arthur, The Suite Life of Zack & Cody, I Love Lucy, Kim Possible, Ben 10, Steven Universe, Danny Phantom, Daniel Tiger's Neighborhood, Sherlock, Sofia the First
-at 70: 0
-gems: Pippi Longstocking, Murphy Brown, Mork & Mindy, Dharma & Greg, Heidi, Girl of the Alps, Postman Pat
+at 70: 5
+gems: Pippi Longstocking, Murphy Brown, Mork & Mindy, Dharma & Greg, Heidi, Girl of the Alps
 lures: 
 
 == 1986 | y_tv_t | Name a TV show that starts with the letter T (not counting The)
@@ -16224,7 +16231,7 @@ lures:
 1-3: MasterChef, Gordon Ramsay, Chopped
 4-10: The Great British Bake Off, Cake Boss, Hell's Kitchen, Diners, Drive-Ins and Dives, Guy Fieri, Cupcake Wars, Iron Chef
 11-30: Kitchen Nightmares, MasterChef Junior, Rachael Ray, Is It Cake?, Top Chef, Nailed It!, Bobby Flay, Kids Baking Championship, Martha Stewart, Beat Bobby Flay, Buddy Valastro, Cutthroat Kitchen, Julia Child, Jamie Oliver, Guy's Grocery Games, Alton Brown, The Pioneer Woman, Giada De Laurentiis, Worst Cooks in America, Good Eats
-at 70: 0
+at 70: 3
 gems: The French Chef, Yan Can Cook, The Galloping Gourmet, Chef's Table, Ugly Delicious, Ina Garten
 lures: 
 
@@ -16232,15 +16239,15 @@ lures:
 1-3: Uptown Funk, Shake It Off, Levitating
 4-10: Can't Stop the Feeling!, Espresso, Party in the U.S.A., Dynamite, Cruel Summer, Old Town Road, Call Me Maybe
 11-30: Blinding Lights, Happy, Despacito, Watermelon Sugar, Cupid Shuffle, Macarena, I Gotta Feeling, Shut Up and Dance, Golden, Party Rock Anthem, YMCA, Gangnam Style, Teenage Dream, California Gurls, As It Was, Single Ladies (Put a Ring on It), Just Dance, Firework, Bad Guy, Don't Start Now
-at 70: 0
-gems: Walking on Sunshine, Dancing in the Street, Summer of '69, Vacation, Under the Boardwalk
+at 70: 2
+gems: Dancing in the Street, Summer of '69, Vacation, Under the Boardwalk
 lures: 
 
 == 1993 | y_song_60s | Name a hit song from the 1960s
 1-3: Hey Jude, Twist and Shout, I Want to Hold Your Hand
 4-10: Yellow Submarine, Here Comes the Sun, My Girl, Respect, Sweet Caroline, Let It Be, Stand by Me
-11-30: I Want You Back, Surfin' U.S.A., Yesterday, What a Wonderful World, Can't Help Falling in Love, Brown Eyed Girl, Build Me Up Buttercup, Ain't No Mountain High Enough, Good Vibrations, The Twist, Oh, Pretty Woman, Sugar, Sugar, I'm a Believer, All You Need Is Love, Fortunate Son, California Dreamin', Space Oddity, I Heard It Through the Grapevine, These Boots Are Made for Walkin'
-at 70: 0
+11-30: I Want You Back, Surfin' U.S.A., Yesterday, What a Wonderful World, Can't Help Falling in Love, Brown Eyed Girl, Build Me Up Buttercup, Ain't No Mountain High Enough, Good Vibrations, The Twist, Oh, Pretty Woman, Sugar, Sugar, I'm a Believer, All You Need Is Love, Fortunate Son, California Dreamin', Space Oddity, I Heard It Through the Grapevine, These Boots Are Made for Walkin', She Loves You
+at 70: 2
 gems: Mony Mony, Happy Together, Runaround Sue, The Locomotion, Be My Baby, Wipe Out
 lures: 
 
@@ -16255,8 +16262,8 @@ lures:
 == 1995 | y_song_80s | Name a hit song from the 1980s
 1-3: Billie Jean, Thriller, Never Gonna Give You Up
 4-10: Don't Stop Believin', Take On Me, Beat It, Eye of the Tiger, Girls Just Want to Have Fun, Livin' on a Prayer, I Wanna Dance with Somebody (Who Loves Me)
-11-30: Sweet Child o' Mine, Africa, Running Up That Hill, Jump, Under Pressure, Every Breath You Take, Purple Rain, Sweet Dreams (Are Made of This), Like a Prayer, Material Girl, Smooth Criminal, Ghostbusters, Wake Me Up Before You Go-Go, Time After Time, Footloose, Celebration, Total Eclipse of the Heart, Man in the Mirror, 9 to 5
-at 70: 0
+11-30: Sweet Child o' Mine, Africa, Running Up That Hill, Jump, Under Pressure, Every Breath You Take, Purple Rain, Sweet Dreams (Are Made of This), Like a Prayer, Material Girl, Smooth Criminal, Ghostbusters, Wake Me Up Before You Go-Go, Time After Time, Footloose, Celebration, Total Eclipse of the Heart, Man in the Mirror, 9 to 5, Like a Virgin
+at 70: 1
 gems: Walk Like an Egyptian, Kokomo, Come On Eileen, 99 Luftballons, Safety Dance, Karma Chameleon
 lures: 
 
@@ -16319,7 +16326,7 @@ lures:
 == 2003 | y_song_weather | Name a song with weather, the sky or a season in its title
 1-3: Here Comes the Sun, Umbrella, Cruel Summer
 4-10: Purple Rain, Rain on Me, Thunder, Let It Snow! Let It Snow! Let It Snow!, Set Fire to the Rain, You Are My Sunshine, Heat Waves
-11-30: Ain't No Sunshine, Walking on Sunshine, September, Thunderstruck, Hot n Cold, Summertime Sadness, A Sky Full of Stars, Counting Stars, Sunflower, Summer of '69, Have You Ever Seen the Rain?, It's Raining Tacos, Mr. Blue Sky, Colors of the Wind, Singin' in the Rain, Frosty the Snowman, Wake Me Up When September Ends, Island in the Sun, Twinkle, Twinkle, Little Star
+11-30: Ain't No Sunshine, Walking on Sunshine, September, Thunderstruck, Hot n Cold, Summertime Sadness, A Sky Full of Stars, Counting Stars, Sunflower, Summer of '69, Have You Ever Seen the Rain?, It's Raining Tacos, Mr. Blue Sky, Colors of the Wind, Singin' in the Rain, Frosty the Snowman, Wake Me Up When September Ends, Island in the Sun, Twinkle, Twinkle, Little Star, Raining Men
 at 70: 0
 gems: Raindrops Keep Fallin' on My Head, Blowin' in the Wind, Riders on the Storm, Autumn Leaves, Rainy Days and Mondays
 lures: 
@@ -16351,7 +16358,7 @@ lures:
 == 2007 | y_song_people | Name a song with "girl", "boy", "baby" or another people word in its title
 1-3: ...Baby One More Time, Barbie Girl, Dancing Queen
 4-10: Uptown Girl, Baby, Single Ladies (Put a Ring on It), Girls Just Want to Have Fun, Baby Shark, My Girl, Man in the Mirror
-11-30: California Gurls, Brown Eyed Girl, Mr. Brightside, Rocket Man, You've Got a Friend in Me, Material Girl, Run the World (Girls), Ice Ice Baby, Girl on Fire, Oh, Pretty Woman, Everybody (Backstreet's Back), Piano Man, Mr. Sandman, Stacy's Mom
+11-30: California Gurls, Brown Eyed Girl, Mr. Brightside, Rocket Man, You've Got a Friend in Me, Material Girl, Run the World (Girls), Ice Ice Baby, Girl on Fire, Oh, Pretty Woman, Everybody (Backstreet's Back), Piano Man, Mr. Sandman, Stacy's Mom, American Boy
 at 70: 0
 gems: The Boy from New York City, Big Girls Don't Cry, Mr. Tambourine Man, Little Drummer Boy, Danny Boy
 lures: 
@@ -16360,7 +16367,7 @@ lures:
 1-3: Espresso, Thriller, Umbrella
 4-10: Firework, Hello, Happy, Baby, Levitating, Dynamite, Royals
 11-30: Golden, Toxic, Roar, Closer, Flowers, Believer, Yellow, Havana, Sorry, Halo, Circles, Unwritten, Radioactive, Imagine, September, Vampire, Africa, Butter, Photograph, Complicated
-at 70: 0
+at 70: 1
 gems: Kokomo, Zombie, Fireflies, Riptide, Respect, Waterloo
 lures: 
 
@@ -16519,16 +16526,16 @@ lures:
 == 2028 | y_p_singm | Name a man who is a famous singer
 1-3: Justin Bieber, Bruno Mars, Ed Sheeran
 4-10: Harry Styles, Michael Jackson, The Weeknd, Drake, Elvis Presley, Post Malone, Shawn Mendes
-11-30: Justin Timberlake, Bad Bunny, Benson Boone, Freddie Mercury, Elton John, Usher, Charlie Puth, Morgan Wallen, John Legend, Nick Jonas, Adam Levine, Luke Combs, Frank Sinatra, Khalid, Jason Derulo, Stevie Wonder, Lewis Capaldi, Prince, Pitbull
-at 70: 0
-gems: George Michael, Michael Bublé, Lionel Richie, Josh Groban, Seal, Jack Johnson
+11-30: Justin Timberlake, Bad Bunny, Benson Boone, Freddie Mercury, Elton John, Usher, Charlie Puth, Morgan Wallen, John Legend, Nick Jonas, Adam Levine, Luke Combs, Frank Sinatra, Khalid, Jason Derulo, Stevie Wonder, Lewis Capaldi, Prince, Pitbull, David Bowie
+at 70: 3
+gems: Michael Bublé, Lionel Richie, Josh Groban, Seal, Jack Johnson
 lures: 
 
 == 2029 | y_p_rapper | Name a rapper
 1-3: Drake, Eminem, Kendrick Lamar
 4-10: Snoop Dogg, Jay-Z, Travis Scott, Cardi B, Nicki Minaj, 50 Cent, Megan Thee Stallion
 11-30: Lil Nas X, Lil Wayne, Post Malone, Tupac Shakur, Ice Cube, The Notorious B.I.G., J. Cole, Tyler, the Creator, Doja Cat, Ice Spice, Lil Baby, Future, Will Smith, Pitbull, Dr. Dre, Jack Harlow, Lil Uzi Vert, LL Cool J, Missy Elliott, Macklemore
-at 70: 0
+at 70: 5
 gems: MC Hammer, Queen Latifah, Vanilla Ice, Salt-N-Pepa, Grandmaster Flash, Sir Mix-a-Lot
 lures: 
 
@@ -16536,7 +16543,7 @@ lures:
 1-3: Dolly Parton, Morgan Wallen, Luke Combs
 4-10: Taylor Swift, Carrie Underwood, Johnny Cash, Blake Shelton, Luke Bryan, Garth Brooks, Chris Stapleton
 11-30: Zach Bryan, Keith Urban, Willie Nelson, Tim McGraw, Shania Twain, Reba McEntire, George Strait, Kane Brown, Lainey Wilson, Miranda Lambert, Jelly Roll, Shaboozey, Faith Hill, Kenny Chesney, Florida Georgia Line, Jason Aldean, Dan + Shay, Lady A, Thomas Rhett, Kacey Musgraves
-at 70: 0
+at 70: 1
 gems: Patsy Cline, Glen Campbell, Conway Twitty, Tanya Tucker, The Judds, Charley Pride
 lures: 
 
@@ -16583,7 +16590,7 @@ lures:
 == 2036 | y_p_boyband | Name a boy band or a girl group
 1-3: One Direction, BTS, Backstreet Boys
 4-10: NSYNC, Blackpink, Spice Girls, Jonas Brothers, Little Mix, Big Time Rush, Fifth Harmony
-11-30: New Kids on the Block, Destiny's Child, The Jackson 5, Stray Kids, 5 Seconds of Summer, Twice, Why Don't We, TLC, NewJeans, The Wanted, Boyz II Men, 98 Degrees, The Supremes, Katseye, Westlife, New Edition, The Cheetah Girls
+11-30: New Kids on the Block, Destiny's Child, The Jackson 5, Stray Kids, 5 Seconds of Summer, Twice, Why Don't We, TLC, NewJeans, The Wanted, Boyz II Men, 98 Degrees, The Supremes, Katseye, Westlife, New Edition, The Cheetah Girls, Take That, Girls Aloud, Pussycat Dolls
 at 70: 0
 gems: The Monkees, The Shirelles, Menudo, S Club 7, Bananarama, En Vogue
 lures: 
@@ -16599,9 +16606,9 @@ lures:
 == 2038 | y_p_onename | Name a singer or star who goes by just one name
 1-3: Beyoncé, Adele, Rihanna
 4-10: Drake, Zendaya, Cher, Madonna, Prince, Shakira, Eminem
-11-30: Lizzo, Usher, Pink, Sia, Lorde, Pitbull, Bono, SZA, Halsey, Kesha, Khalid, Rosé, Lisa, Jennie, Jungkook, Anitta, Tyla, Selena
+11-30: Lizzo, Usher, Pink, Sia, Lorde, Pitbull, Bono, SZA, Halsey, Kesha, Khalid, Rosé, Lisa, Jennie, Jungkook, Anitta, Tyla, Selena, Sting, Elvis
 at 70: 0
-gems: Björk, Enya, Seal, Sting, Moby, Fergie
+gems: Björk, Enya, Seal, Moby, Fergie
 lures: 
 
 == 2039 | y_p_guitar | Name a famous guitarist or bass player
@@ -16639,7 +16646,7 @@ lures:
 == 2043 | y_p_piano | Name someone famous for playing the piano or keyboard
 1-3: Ludwig van Beethoven, Wolfgang Amadeus Mozart, Elton John
 4-10: Billy Joel, Alicia Keys, Stevie Wonder, Ray Charles, Lady Gaga, John Legend, Frédéric Chopin
-11-30: Johann Sebastian Bach, Lang Lang, Liberace, Duke Ellington, Herbie Hancock, Charlie Puth, Jon Batiste, Little Richard, Sara Bareilles, Regina Spektor, Ludovico Einaudi, Scott Joplin, Franz Liszt, Freddie Mercury, Sergei Rachmaninoff, Thelonious Monk
+11-30: Johann Sebastian Bach, Lang Lang, Liberace, Duke Ellington, Herbie Hancock, Charlie Puth, Jon Batiste, Little Richard, Sara Bareilles, Regina Spektor, Ludovico Einaudi, Scott Joplin, Franz Liszt, Freddie Mercury, Sergei Rachmaninoff, Thelonious Monk, Jools Holland
 at 70: 0
 gems: Clara Schumann, Glenn Gould, Vince Guaraldi, Fats Domino, Yuja Wang, Victor Borge
 lures: 
@@ -16712,7 +16719,7 @@ lures:
 1-3: Miley Cyrus, Selena Gomez, Ariana Grande
 4-10: Zendaya, Jenna Ortega, Jennette McCurdy, Miranda Cosgrove, Sabrina Carpenter, Dove Cameron, Olivia Rodrigo
 11-30: Raven-Symoné, Demi Lovato, Hilary Duff, Zac Efron, Justin Timberlake, Josh Peck, Kenan Thompson, Vanessa Hudgens, Cole Sprouse, Dylan Sprouse, Nick Jonas, Joe Jonas, Kevin Jonas, Victoria Justice, Macaulay Culkin, Millie Bobby Brown, Finn Wolfhard, Walker Scobell, Ross Lynch, JoJo Siwa
-at 70: 0
+at 70: 3
 gems: Shirley Temple, Annette Funicello, Judy Garland, Ryan Gosling, Mara Wilson
 lures: 
 
@@ -16727,7 +16734,7 @@ lures:
 == 2054 | y_p_canada | Name a famous person from Canada
 1-3: Justin Bieber, Ryan Reynolds, Drake
 4-10: Jim Carrey, Shawn Mendes, Celine Dion, Wayne Gretzky, Tate McRae, Avril Lavigne, Keanu Reeves
-11-30: The Weeknd, Ryan Gosling, Seth Rogen, Mike Myers, Michael Bublé, Finn Wolfhard, Sidney Crosby, Shania Twain, Connor McDavid, Rachel McAdams, Simu Liu, Alex Trebek, Will Arnett, Michael Cera, John Candy, Lilly Singh, Neil Young, William Shatner
+11-30: The Weeknd, Ryan Gosling, Seth Rogen, Mike Myers, Michael Bublé, Finn Wolfhard, Sidney Crosby, Shania Twain, Connor McDavid, Rachel McAdams, Simu Liu, Alex Trebek, Will Arnett, Michael Cera, John Candy, Lilly Singh, Neil Young, William Shatner, Michael J. Fox
 at 70: 0
 gems: Terry Fox, James Naismith, Alexander Graham Bell, Lucy Maud Montgomery, Chris Hadfield, Dan Aykroyd
 lures: 
@@ -16824,7 +16831,7 @@ lures:
 1-3: Robin, Chewbacca, Luigi
 4-10: Ron Weasley, Hermione Granger, Patrick Star, Dr. Watson, Donkey, Olaf, Samwise Gamgee
 11-30: Piglet, Tails, Tonto, Mushu, Timon, Pumbaa, Scooby-Doo, Bucky Barnes, Barney Rubble, Groot, Rocket Raccoon, Buzz Lightyear, Mater, Genie, Tinker Bell, Jiminy Cricket, Gromit, R2-D2, Goofy, Little John
-at 70: 0
+at 70: 1
 gems: Sancho Panza, Boo-Boo, Short Round, Rufus, Toto, Sebastian
 lures: 
 
@@ -16903,9 +16910,9 @@ lures:
 == 2076 | y_c_duo | Name a famous duo or a group of friends, real or made-up
 1-3: Batman and Robin, SpongeBob and Patrick, Tom and Jerry
 4-10: Mario and Luigi, Bert and Ernie, Woody and Buzz, Phineas and Ferb, Timon and Pumbaa, Harry, Ron and Hermione, Lilo and Stitch
-11-30: Shrek and Donkey, Mickey and Minnie, Chip and Dale, Han Solo and Chewbacca, Scooby and Shaggy, Sherlock Holmes and Watson, The Three Musketeers, Calvin and Hobbes, Frog and Toad, Romeo and Juliet, Friends, Key and Peele, Pooh and Piglet, Mike and Sulley, Elsa and Anna, Hansel and Gretel, Jack and Jill
+11-30: Shrek and Donkey, Mickey and Minnie, Chip and Dale, Han Solo and Chewbacca, Scooby and Shaggy, Sherlock Holmes and Watson, The Three Musketeers, Calvin and Hobbes, Frog and Toad, Romeo and Juliet, Friends, Key and Peele, Pooh and Piglet, Mike and Sulley, Elsa and Anna, Hansel and Gretel, Jack and Jill, Ant and Dec, Wallace and Gromit
 at 70: 0
-gems: Penn and Teller, Abbott and Costello, Wallace and Gromit, The Three Stooges, Lewis and Clark, Statler and Waldorf
+gems: Penn and Teller, Abbott and Costello, The Three Stooges, Lewis and Clark, Statler and Waldorf
 lures: 
 
 == 2077 | y_c_school | Name a made-up school, or a real-sounding school from a show, movie, book or game
@@ -16992,7 +16999,7 @@ lures:
 1-3: Naruto Uzumaki, Goku, Monkey D. Luffy
 4-10: Sasuke Uchiha, Vegeta, Roronoa Zoro, Kakashi Hatake, Sakura Haruno, Gohan, Sanji
 11-30: Nami, Piccolo, Itachi Uchiha, Frieza, Hinata Hyuga, Krillin, Usopp, Trunks, Bulma, Tony Tony Chopper, Gaara, Rock Lee, Cell, Nico Robin, Boruto Uzumaki, Majin Buu, Shanks, Madara Uchiha, Beerus, Jiraiya
-at 70: 0
+at 70: 4
 gems: Shenron, Pakkun, Buggy, Killer Bee, Konohamaru Sarutobi
 lures: 
 
@@ -17056,7 +17063,7 @@ lures:
 1-3: Batman, Bugs Bunny, Bart Simpson
 4-10: Barbie, Bluey, Buzz Lightyear, Bowser, Belle, Black Panther, Bambi
 11-30: Big Bird, Barney, Bilbo Baggins, Boots, Buttercup, Baymax, Black Widow, Bumblebee, Baloo, Bingo, Batgirl, Bert, Bane, Bulbasaur, Beetlejuice, Boo, Boba Fett, Bubbles, Blossom, Ben 10
-at 70: 0
+at 70: 1
 gems: Bullwinkle, Bigfoot, Br'er Rabbit, Betty Boop, Beowulf, Bill Cipher
 lures: 
 
@@ -17080,7 +17087,7 @@ lures:
 1-3: Bad Romance, Baby, Billie Jean
 4-10: Bohemian Rhapsody, Bad Guy, Blinding Lights, Believer, Blank Space, Beat It, Bad Habits
 11-30: Boyfriend, Beautiful, Bang Bang, Butter, Bad Blood, Believe, Birds of a Feather, Break Free, Brown Eyed Girl, Baby Shark, Break My Soul, Brave, Big Yellow Taxi, Be Our Guest, Born This Way, Back in Black, Boom Clap, Bleeding Love, Beautiful Things, Breakaway
-at 70: 0
+at 70: 1
 gems: Blue Suede Shoes, B-I-N-G-O, Build Me Up Buttercup, Born to Run, Blackbird, Bare Necessities
 lures: 
 
@@ -17160,7 +17167,7 @@ lures:
 1-3: marbles, yo-yo, jacks
 4-10: jump rope, doll, hopscotch, spinning top, checkers, Slinky, teddy bear
 11-30: hula hoop, chess, ball, kite, rocking horse, wooden blocks, dominoes, cards, toy soldiers, train set, tag, hide-and-seek, jack-in-the-box, Lincoln Logs, Etch A Sketch, dollhouse, tic-tac-toe, paper dolls, Mr. Potato Head, tiddlywinks
-at 70: 0
+at 70: 1
 gems: whirligig, hoop and stick, cat's cradle, Jacob's ladder, cup and ball, blind man's bluff
 lures: 
 
@@ -17168,8 +17175,8 @@ lures:
 1-3: Tom Holland, Emma Watson, Daniel Radcliffe
 4-10: Benedict Cumberbatch, Tom Hiddleston, Rupert Grint, Daniel Craig, Hugh Grant, Emma Thompson, Helen Mirren
 11-30: Judi Dench, Maggie Smith, Patrick Stewart, Ian McKellen, Millie Bobby Brown, Kate Winslet, Idris Elba, Keira Knightley, Orlando Bloom, Robert Pattinson, Emily Blunt, Hugh Laurie, Christian Bale, Andrew Garfield, Alan Rickman, Sean Connery, Rowan Atkinson, Julie Andrews, Henry Cavill, Helena Bonham Carter
-at 70: 0
-gems: Charlie Chaplin, Michael Caine, Warwick Davis, Dev Patel, Audrey Hepburn, Alec Guinness
+at 70: 3
+gems: Charlie Chaplin, Warwick Davis, Dev Patel, Audrey Hepburn, Alec Guinness
 lures: 
 
 == 2110 | y_p_fashion | Name a famous model, fashion designer or fashion brand
@@ -17263,7 +17270,7 @@ lures:
 == 2121 | y_n_robert | Name a famous person called Robert, Rob, Bob or Bobby
 1-3: Robert Downey Jr., Bob Marley, Robert Pattinson
 4-10: Robert De Niro, Robert Irwin, Bob Dylan, Robert Frost, Robert E. Lee, Bobby Flay, Bob Ross
-11-30: Rob Lowe, Bob Hope, Robert Redford, Rob Gronkowski, Bob Barker, Bobby Orr, Robert F. Kennedy, Rob Schneider, Bob Saget, Robert Griffin III, Robert Louis Stevenson, Bob Iger, Robert Plant, Bobby Bones, Bobby Darin, Bob Newhart, Bobby Fischer, Robert Lewandowski
+11-30: Rob Lowe, Bob Hope, Robert Redford, Rob Gronkowski, Bob Barker, Bobby Orr, Robert F. Kennedy, Rob Schneider, Bob Saget, Robert Griffin III, Robert Louis Stevenson, Bob Iger, Robert Plant, Bobby Bones, Bobby Darin, Bob Newhart, Bobby Fischer, Robert Lewandowski, Robbie Williams
 at 70: 0
 gems: Robert Fulton, Robert the Bruce, Robert Burns, Robert Schumann, Robert Goddard, Robert Boyle
 lures: 
@@ -17336,7 +17343,7 @@ lures:
 1-3: Frozen, Avengers: Endgame, Black Panther
 4-10: Moana, Coco, Inside Out, Avengers: Infinity War, The Hunger Games, Despicable Me, Zootopia
 11-30: Toy Story 3, Star Wars: The Force Awakens, Tangled, Brave, The Avengers, The Lego Movie, Spider-Man: Homecoming, Jurassic World, Minions, Big Hero 6, The Greatest Showman, Frozen II, Wreck-It Ralph, La La Land, Guardians of the Galaxy, Wonder Woman, Captain Marvel, Despicable Me 2, Spider-Man: Into the Spider-Verse, Wonder
-at 70: 0
+at 70: 7
 gems: Hugo, Paddington 2, Hidden Figures, The Secret Life of Walter Mitty, Moonrise Kingdom, Super 8
 lures: 
 
@@ -17360,7 +17367,7 @@ lures:
 1-3: Star Wars, Star Trek, Stranger Things
 4-10: Back to the Future, Avatar, Doctor Who, E.T., Transformers, Dune, Jurassic Park
 11-30: Interstellar, Men in Black, WALL-E, The Mandalorian, The Hunger Games, Guardians of the Galaxy, Ready Player One, The Maze Runner, Planet of the Apes, Ender's Game, Lost in Space, Rick and Morty, A Wrinkle in Time, The Martian, Godzilla, The Hitchhiker's Guide to the Galaxy, Tron, Futurama, Divergent, Project Hail Mary
-at 70: 0
+at 70: 2
 gems: Firefly, Twenty Thousand Leagues Under the Seas, Red Dwarf, Foundation, Thunderbirds
 lures: 
 
@@ -17376,7 +17383,7 @@ lures:
 1-3: Harry Potter and the Sorcerer's Stone, The Lord of the Rings: The Fellowship of the Ring, How to Train Your Dragon
 4-10: Wicked, The Hobbit: An Unexpected Journey, The Chronicles of Narnia: The Lion, the Witch and the Wardrobe, The Wizard of Oz, Maleficent, Frozen, Percy Jackson & the Olympians: The Lightning Thief
 11-30: Shrek, Alice in Wonderland, Twilight, The Princess Bride, Spirited Away, Beauty and the Beast, Peter Pan, Avatar, Fantastic Beasts and Where to Find Them, Raya and the Last Dragon, The NeverEnding Story, Labyrinth, Aladdin, Eragon, Cinderella, Onward, Enchanted, Mary Poppins, Encanto, Pete's Dragon
-at 70: 0
+at 70: 1
 gems: The Dark Crystal, Stardust, Willow, Ladyhawke, The Last Unicorn, The Secret of Roan Inish
 lures: 
 
@@ -17384,16 +17391,16 @@ lures:
 1-3: High School Musical, Grease, Wicked
 4-10: The Greatest Showman, Frozen, Mamma Mia!, Hairspray, The Sound of Music, Moana, Mary Poppins
 11-30: La La Land, Annie, Encanto, The Wizard of Oz, The Lion King, Camp Rock, Hamilton, Beauty and the Beast, The Little Mermaid, KPop Demon Hunters, Aladdin, West Side Story, Matilda the Musical, Descendants, Teen Beach Movie, Les Misérables, Cats, Willy Wonka & the Chocolate Factory, Tangled, Wonka
-at 70: 0
-gems: Oliver!, Singin' in the Rain, Bugsy Malone, The Umbrellas of Cherbourg, Tick, Tick... Boom!, Guys and Dolls
+at 70: 4
+gems: Singin' in the Rain, Bugsy Malone, The Umbrellas of Cherbourg, Tick, Tick... Boom!, Guys and Dolls
 lures: 
 
 == 2137 | y_film_sport | Name a movie about sports
 1-3: Space Jam, Rocky, The Karate Kid
 4-10: The Sandlot, Remember the Titans, The Blind Side, Creed, Cars, Dodgeball: A True Underdog Story, Cool Runnings
 11-30: The Mighty Ducks, Miracle, Happy Gilmore, Air Bud, The Longest Yard, Field of Dreams, Like Mike, 42, Coach Carter, Rudy, Kicking & Screaming, Moneyball, A League of Their Own, Friday Night Lights, Bend It Like Beckham, The Waterboy, Hoosiers, Goal!, King Richard, F1
-at 70: 0
-gems: Eddie the Eagle, Chariots of Fire, Breaking Away, Seabiscuit, Whip It, Soul Surfer
+at 70: 2
+gems: Eddie the Eagle, Breaking Away, Seabiscuit, Whip It, Soul Surfer
 lures: 
 
 == 2138 | y_film_western | Name a western movie or a movie with cowboys in it
@@ -17464,7 +17471,7 @@ lures:
 1-3: High School Musical, Mean Girls, Grease
 4-10: The Breakfast Club, Clueless, Ferris Bueller's Day Off, 10 Things I Hate About You, Twilight, The Princess Diaries, Diary of a Wimpy Kid
 11-30: Freaky Friday, Lemonade Mouth, She's the Man, To All the Boys I've Loved Before, The Kissing Booth, Pitch Perfect, Bring It On, Spider-Man: Homecoming, Napoleon Dynamite, The Karate Kid, Sky High, A Cinderella Story, Footloose, Camp Rock, Love, Simon, The Hunger Games, Wonder, Monsters University, Back to the Future, Descendants
-at 70: 0
+at 70: 1
 gems: Pretty in Pink, Rushmore, October Sky, Gregory's Girl, Brink!, Bend It Like Beckham
 lures: 
 
@@ -17503,7 +17510,7 @@ lures:
 == 2151 | y_film_nyc | Name a movie set in New York City
 1-3: Home Alone 2: Lost in New York, Spider-Man, Elf
 4-10: Ghostbusters, The Avengers, Night at the Museum, King Kong, Madagascar, Men in Black, Annie
-11-30: Enchanted, Teenage Mutant Ninja Turtles, Spider-Man: Homecoming, Big, West Side Story, Miracle on 34th Street, Spider-Man: Into the Spider-Verse, Stuart Little, You've Got Mail, Tootsie, Breakfast at Tiffany's, Godzilla, In the Heights, Soul, The Secret Life of Pets, Doctor Strange, Newsies, Cloverfield, The Smurfs
+11-30: Enchanted, Teenage Mutant Ninja Turtles, Spider-Man: Homecoming, Big, West Side Story, Miracle on 34th Street, Spider-Man: Into the Spider-Verse, Stuart Little, You've Got Mail, Tootsie, Breakfast at Tiffany's, Godzilla, In the Heights, Soul, The Secret Life of Pets, Doctor Strange, Newsies, Cloverfield, The Smurfs, The Wolf of Wall Street
 at 70: 0
 gems: Splash, Harriet the Spy, On the Town, Oliver & Company, Hello, Dolly!, Mr. Popper's Penguins
 lures: 
@@ -17511,16 +17518,16 @@ lures:
 == 2152 | y_film_uk | Name a movie set in London or somewhere else in Britain
 1-3: Harry Potter and the Sorcerer's Stone, Paddington, Mary Poppins
 4-10: Peter Pan, The Parent Trap, Sherlock Holmes, 101 Dalmatians, Cruella, Peter Rabbit, Brave
-11-30: Matilda, Notting Hill, Nanny McPhee, Paddington 2, Chicken Run, Oliver!, Enola Holmes, Spider-Man: Far From Home, Robin Hood, Mary Poppins Returns, Wallace & Gromit: The Curse of the Were-Rabbit, The Sword in the Stone, What a Girl Wants, The Great Mouse Detective, Wonka, Pride & Prejudice, Skyfall, The King's Speech, Christopher Robin
-at 70: 0
+11-30: Matilda, Notting Hill, Nanny McPhee, Paddington 2, Chicken Run, Oliver!, Enola Holmes, Spider-Man: Far From Home, Robin Hood, Mary Poppins Returns, Wallace & Gromit: The Curse of the Were-Rabbit, The Sword in the Stone, What a Girl Wants, The Great Mouse Detective, Wonka, Pride & Prejudice, Skyfall, The King's Speech, Christopher Robin, Love Actually
+at 70: 5
 gems: Bend It Like Beckham, Bedknobs and Broomsticks, My Fair Lady, Millions, The Railway Children, Gregory's Girl
 lures: 
 
 == 2153 | y_film_cali | Name a movie set in California
 1-3: La La Land, Back to the Future, E.T.
 4-10: The Karate Kid, Clueless, Inside Out, San Andreas, Mrs. Doubtfire, Finding Dory, Legally Blonde
-11-30: Big Hero 6, Bumblebee, Ant-Man, Iron Man, The Princess Diaries, Space Jam, Freaky Friday, Who Framed Roger Rabbit, The Parent Trap, Good Burger, Pretty Woman, Barbie, Star Trek IV: The Voyage Home, Bring It On, Singin' in the Rain, Hotel for Dogs, Grease, Herbie Fully Loaded
-at 70: 0
+11-30: Big Hero 6, Bumblebee, Ant-Man, Iron Man, The Princess Diaries, Space Jam, Freaky Friday, Who Framed Roger Rabbit, The Parent Trap, Good Burger, Pretty Woman, Barbie, Star Trek IV: The Voyage Home, Bring It On, Singin' in the Rain, Hotel for Dogs, Grease, Herbie Fully Loaded, Beverly Hills Cop, The Terminator
+at 70: 2
 gems: Bill & Ted's Excellent Adventure, Vertigo, Lords of Dogtown, The Love Bug, Stand and Deliver
 lures: 
 
@@ -17535,8 +17542,8 @@ lures:
 == 2155 | y_film_oscar | Name a movie that won an Oscar
 1-3: Titanic, Frozen, Toy Story 3
 4-10: Black Panther, Forrest Gump, The Lord of the Rings: The Return of the King, Coco, Up, Encanto, Star Wars
-11-30: The Lion King, Finding Nemo, La La Land, Inside Out, Avatar, E.T. the Extra-Terrestrial, Jurassic Park, The Wizard of Oz, Rocky, Spider-Man: Into the Spider-Verse, Soul, The Little Mermaid, Beauty and the Beast, The Incredibles, Aladdin, Wicked, Mary Poppins, The Sound of Music, Shrek
-at 70: 0
+11-30: The Lion King, Finding Nemo, La La Land, Inside Out, Avatar, E.T. the Extra-Terrestrial, Jurassic Park, The Wizard of Oz, Rocky, Spider-Man: Into the Spider-Verse, Soul, The Little Mermaid, Beauty and the Beast, The Incredibles, Aladdin, Wicked, Mary Poppins, The Sound of Music, Shrek, Gladiator
+at 70: 2
 gems: Babe, Wallace & Gromit: The Curse of the Were-Rabbit, Happy Feet, The Red Balloon, Chariots of Fire, Who Framed Roger Rabbit
 lures: 
 
@@ -17607,7 +17614,7 @@ lures:
 == 2164 | y_sc_glassthings | Name something made of glass
 1-3: window, cup, mirror
 4-10: vase, light bulb, bottle, phone screen, jar, table, bowl
-11-30: TV screen, fish tank, door, windshield, marble, plate, snow globe, beaker, test tube, magnifying glass, lamp, ornament, wine glass, stained glass window, pitcher, lens
+11-30: TV screen, fish tank, door, windshield, marble, plate, snow globe, beaker, test tube, magnifying glass, lamp, ornament, wine glass, stained glass window, pitcher, lens, Windscreen, greenhouse
 at 70: 0
 gems: Louvre Pyramid, Cinderella's slipper, crystal ball, hourglass, fiber optic cable, glass eye, paperweight, telescope lens
 lures: 
@@ -17655,7 +17662,7 @@ lures:
 == 2170 | y_sc_magnetic | Name something a magnet would stick to
 1-3: refrigerator, metal, paper clip
 4-10: nail, another magnet, car, locker, screw, steel, whiteboard
-11-30: scissors, can, filing cabinet, knife, fork, spoon, frying pan, hammer, key, pin, iron filings, oven, door, washing machine, nickel, wrench, dishwasher
+11-30: scissors, can, filing cabinet, knife, fork, spoon, frying pan, hammer, key, pin, iron filings, oven, door, washing machine, nickel, wrench, dishwasher, Refrigerator door, safety pin, Needles
 at 70: 0
 gems: cast iron skillet, hematite, ball bearing, train track, cookie tin, bottle cap, compass needle, sewing needle
 lures: 
@@ -17719,8 +17726,8 @@ lures:
 == 2178 | y_sc_soft | Name something soft
 1-3: pillow, blanket, teddy bear
 4-10: bed, cat, bunny, dog, marshmallow, cotton, fur
-11-30: feather, cloud, sweater, cotton candy, carpet, hair, sheep, couch, socks, skin, cotton ball, hoodie, bread, butter, robe, slippers, tissue, silk, towel
-at 70: 0
+11-30: feather, cloud, sweater, cotton candy, carpet, hair, sheep, couch, socks, skin, cotton ball, hoodie, bread, butter, robe, slippers, tissue, silk, towel, cushion
+at 70: 2
 gems: chinchilla, dandelion fluff, baby's cheek, memory foam, moss, lamb's ear, velvet, Squishmallow
 lures: 
 
@@ -17743,7 +17750,7 @@ lures:
 == 2181 | y_sc_bends | Name something that bends
 1-3: paper, knee, elbow
 4-10: arm, leg, straw, wire, rubber, paper clip, plastic
-11-30: finger, pipe cleaner, back, metal, Gumby, light, ruler, tree, cardboard, hose, book, rope, gymnast, snake, phone, spine, toes, neck
+11-30: finger, pipe cleaner, back, metal, Gumby, light, ruler, tree, cardboard, hose, book, rope, gymnast, snake, phone, spine, toes, neck, rubber band
 at 70: 0
 gems: palm tree in a hurricane, river, diving board, crowbar, pole vault pole, hockey stick, bow, elephant's trunk
 lures: 
@@ -17767,8 +17774,8 @@ lures:
 == 2184 | y_sc_bigger | Name something bigger than a house
 1-3: skyscraper, mountain, school
 4-10: mansion, castle, airplane, whale, Earth, Sun, Moon
-11-30: building, stadium, mall, hospital, cruise ship, dinosaur, Empire State Building, ocean, Eiffel Tower, apartment, church, hotel, Statue of Liberty, planet, Titanic, Jupiter, Mount Everest, state
-at 70: 0
+11-30: building, stadium, mall, hospital, cruise ship, dinosaur, Empire State Building, ocean, Eiffel Tower, apartment, church, hotel, Statue of Liberty, planet, Titanic, Jupiter, Mount Everest, state, ship, train
+at 70: 4
 gems: iceberg, Hoover Dam, sequoia tree, hot air balloon, Saturn V rocket, Goodyear Blimp, Great Pyramid, Godzilla
 lures: 
 
@@ -17831,16 +17838,16 @@ lures:
 == 2192 | y_sc_holes | Name something with a hole in it
 1-3: donut, bagel, Swiss cheese
 4-10: sock, button, ring, basketball hoop, straw, golf course, Cheerio
-11-30: tire, hula hoop, ear, nose, colander, jeans, belt, CD, birdhouse, guitar, bucket, bowling ball, pants, sponge, keyhole, tree, flute, net
-at 70: 0
+11-30: tire, hula hoop, ear, nose, colander, jeans, belt, CD, birdhouse, guitar, bucket, bowling ball, pants, sponge, keyhole, tree, flute, net, doughnut, Polo mint
+at 70: 2
 gems: ozone layer, lotus root, salt shaker, tea infuser, Saturn's rings, washer, sieve, cribbage board
 lures: 
 
 == 2193 | y_sc_handles | Name something with a handle
 1-3: door, mug, pan
 4-10: suitcase, bucket, knife, pot, hammer, broom, bike
-11-30: drawer, bag, refrigerator, toilet, shovel, faucet, umbrella, car door, lunch box, basket, shopping cart, axe, toothbrush, sword, hairbrush, wagon, mop, stroller, jug
-at 70: 0
+11-30: drawer, bag, refrigerator, toilet, shovel, faucet, umbrella, car door, lunch box, basket, shopping cart, axe, toothbrush, sword, hairbrush, wagon, mop, stroller, jug, saucepan
+at 70: 3
 gems: gumball machine, accordion, pogo stick, Excalibur, jump rope, pencil sharpener with a crank, Big Dipper
 lures: 
 
@@ -17967,7 +17974,7 @@ lures:
 == 2209 | y_sc_pilots | Name a famous pilot or aviator
 1-3: Amelia Earhart, Wright brothers, Charles Lindbergh
 4-10: Bessie Coleman, Chuck Yeager, Neil Armstrong, Sully, Howard Hughes, Maverick, Tom Cruise
-11-30: Red Baron, John Glenn, Buzz Aldrin, Tuskegee Airmen, Harrison Ford, Snoopy, John Travolta, Sally Ride, George H. W. Bush, Antoine de Saint-Exupery, Yuri Gagarin, Alan Shepard, Louis Bleriot, Jimmy Stewart
+11-30: Red Baron, John Glenn, Buzz Aldrin, Tuskegee Airmen, Harrison Ford, Snoopy, John Travolta, Sally Ride, George H. W. Bush, Antoine de Saint-Exupery, Yuri Gagarin, Alan Shepard, Louis Bleriot, Jimmy Stewart, Amy Johnson
 at 70: 0
 gems: Harriet Quimby, Wiley Post, Eddie Rickenbacker, Douglas Bader, Jacqueline Cochran, Steve Fossett, Beryl Markham
 lures: 
@@ -18275,7 +18282,7 @@ lures:
 == 2244 | y_sc_cameras | Name something with a camera
 1-3: phone, laptop, iPad
 4-10: computer, car, drone, GoPro, doorbell, TV, bank
-11-30: school, store, traffic light, Xbox Kinect, Nintendo Switch, police officer, webcam, satellite, robot, bus, ATM, Polaroid, baby monitor, photographer, airport, smart glasses, helicopter, TV studio
+11-30: school, store, traffic light, Xbox Kinect, Nintendo Switch, police officer, webcam, satellite, robot, bus, ATM, Polaroid, baby monitor, photographer, airport, smart glasses, helicopter, TV studio, CCTV camera
 at 70: 0
 gems: Mars rover, Hubble Space Telescope, endoscope, photo booth, Google Street View car, instant replay, submarine, Space Mountain
 lures: 
@@ -18347,7 +18354,7 @@ lures:
 == 2253 | y_sc_wireless | Name something that sends or receives a wireless signal
 1-3: phone, radio, Wi-Fi router
 4-10: satellite, TV, walkie-talkie, computer, Bluetooth speaker, remote control, cell tower
-11-30: tablet, car, GPS, airplane, drone, Apple Watch, Alexa, garage door opener, game controller, antenna, car keys, baby monitor, wireless mouse, Nintendo Switch, radio station, remote control car, Wii remote, spaceship
+11-30: tablet, car, GPS, airplane, drone, Apple Watch, Alexa, garage door opener, game controller, antenna, car keys, baby monitor, wireless mouse, Nintendo Switch, radio station, remote control car, Wii remote, spaceship, satellite dish
 at 70: 0
 gems: AirTag, International Space Station, tap-to-pay credit card, whale tag, doorbell camera, Mars rover, pager, hotel room key
 lures: 
@@ -18371,7 +18378,7 @@ lures:
 == 2256 | y_sc_timers | Name something that uses a timer or has a clock in it
 1-3: phone, oven, microwave
 4-10: computer, car, stove, kitchen, alarm clock, watch, basketball game
-11-30: classroom, iPad, washing machine, football game, dryer, TV, dishwasher, coffee maker, game show, chess, Alexa, test, track meet, escape room, swim meet, toaster, gym
+11-30: classroom, iPad, washing machine, football game, dryer, TV, dishwasher, coffee maker, game show, chess, Alexa, test, track meet, escape room, swim meet, toaster, gym, stopwatch, kitchen timer, radio
 at 70: 0
 gems: Cinderella's castle, Big Ben, hockey game, traffic light, parking meter, sprinkler system, Jeopardy!, New Year's Eve ball drop
 lures: 
@@ -18387,7 +18394,7 @@ lures:
 == 2258 | y_sc_makeselectric | Name something that makes electricity or stores it
 1-3: battery, solar panel, windmill
 4-10: generator, power plant, lightning, dam, nuclear power plant, sun, water
-11-30: electric eel, power bank, coal, wind, phone battery, car battery, potato, lemon, Benjamin Franklin's kite, Hoover Dam, hamster wheel, static electricity, bike generator, rubbing socks on carpet, thunderstorm, charger, Pikachu, car
+11-30: electric eel, power bank, coal, wind, phone battery, car battery, potato, lemon, Benjamin Franklin's kite, Hoover Dam, hamster wheel, static electricity, bike generator, rubbing socks on carpet, thunderstorm, charger, Pikachu, car, power station, Turbine
 at 70: 0
 gems: Van de Graaff generator, waves, Niagara Falls, hand crank flashlight, exercise bike, geothermal plant, dynamo, capacitor
 lures: 
@@ -18556,7 +18563,7 @@ lures:
 1-3: broken bone, cut, scrape
 4-10: bruise, sprained ankle, concussion, burn, fall, black eye, bloody nose
 11-30: paper cut, torn ACL, stubbed toe, broken nose, splinter, bee sting, car crash, dog bite, broken finger, blister, pulled muscle, sprained wrist, jammed finger, scab, broken toe, headache, sunburn, trip, dislocated shoulder, rug burn
-at 70: 0
+at 70: 2
 gems: whiplash, stepping on a Lego, funny bone hit, frostbite, shin splints, road rash, tennis elbow, brain freeze
 lures: 
 
@@ -18564,7 +18571,7 @@ lures:
 1-3: peanuts, pollen, cats
 4-10: dogs, nuts, bees, milk, shellfish, gluten, dust
 11-30: eggs, grass, shrimp, pets, strawberries, wheat, fish, latex, soy, cashews, penicillin, mold, cheese, flowers, lactose, peanut butter, almonds, poison ivy, crab, perfume
-at 70: 0
+at 70: 1
 gems: red dye, kiwi, sesame, ragweed, nickel, horses, cockroaches, sunscreen
 lures: 
 
@@ -18603,8 +18610,8 @@ lures:
 == 2285 | y_sc_doctorwear | Name something doctors, nurses or scientists wear or carry
 1-3: mask, gloves, lab coat
 4-10: stethoscope, scrubs, goggles, glasses, clipboard, hair net, name tag
-11-30: pen, Crocs, watch, hat, thermometer, apron, shoes, safety glasses, pager, phone, notebook, flashlight, face shield, test tube, medicine, scalpel, beaker, microscope
-at 70: 0
+11-30: pen, Crocs, watch, hat, thermometer, apron, shoes, safety glasses, pager, phone, notebook, flashlight, face shield, test tube, medicine, scalpel, beaker, microscope, white coat, Syringe
+at 70: 2
 gems: clogs, hazmat suit, compression socks, otoscope, shoe covers, lab notebook, reflex hammer, pocket protector
 lures: 
 
@@ -18828,7 +18835,7 @@ lures:
 1-3: rain, sunny, cloudy
 4-10: snow, temperature, storm, hot, cold, windy, humidity
 11-30: thunder, partly cloudy, tornado, degrees, chance of rain, lightning, hurricane, fog, wind, hail, cold front, high, low, thunderstorm, warning, humid, wind chill, radar, drizzle, tomorrow
-at 70: 0
+at 70: 4
 gems: dew point, Doppler, barometric pressure, UV index, jet stream, polar vortex, lake effect snow, isolated showers
 lures: 
 
@@ -18908,7 +18915,7 @@ lures:
 1-3: rock, hammer, shovel
 4-10: pickaxe, diamond, crystal, fossil, gold, magnifying glass, gloves
 11-30: brush, backpack, map, microscope, gems, geode, dirt, granite, quartz, helmet, chisel, boots, bucket, goggles, notebook, compass, flashlight, water, limestone, ruby
-at 70: 0
+at 70: 2
 gems: streak plate, hand lens, sample bags, Mohs hardness scale, vinegar, petrified wood, thunder egg, drill core
 lures: 
 
@@ -18916,7 +18923,7 @@ lures:
 1-3: flowers, rain, birds
 4-10: bees, green grass, butterflies, leaves, warm weather, baby animals, rainbow
 11-30: tulips, daffodils, pollen, robins, cherry blossoms, trees blooming, snow melting, sun, bunnies, eggs, mud, baby birds, ducklings, bugs, caterpillar, frogs, longer days, lambs, worms, nests
-at 70: 0
+at 70: 2
 gems: spring peepers, skunk cabbage, bears waking up, groundhog, spring equinox, crocus, tadpoles, geese flying north
 lures: 
 
@@ -18932,7 +18939,7 @@ lures:
 1-3: snow, trees, goat
 4-10: rocks, hikers, bear, climbers, skiers, snowboarders, ski lift
 11-30: cabin, eagle, mountain lion, cave, ice, waterfall, clouds, trail, flag, grass, deer, wolf, dirt, river, tents, pine trees, Yeti, sheep, ski lodge, cliff
-at 70: 0
+at 70: 2
 gems: marmot, Tibetan prayer flags, edelweiss, Sherpa, cairn, crevasse, cable car, yak
 lures: 
 
@@ -19117,7 +19124,7 @@ lures:
 1-3: swing, door, pendulum
 4-10: grandfather clock, baseball bat, monkey, hammock, tire swing, rope, golf club
 11-30: wrecking ball, arms, tree branch, hammer, Tarzan, gate, saloon doors, porch swing, Spider-Man, tennis racket, tail, windshield wipers, metronome, chandelier, pinata, ax, baby swing, pirate ship ride, trapeze, vine
-at 70: 0
+at 70: 1
 gems: Newton's cradle, wind chimes, cat flap, swing dancer, Foucault pendulum, earrings, hypnotist's watch, Miley Cyrus
 lures: 
 
@@ -19165,7 +19172,7 @@ lures:
 1-3: water, ice cream, food
 4-10: lake, pond, meat, popsicle, fruit, computer, juice
 11-30: pizza, chicken, soda, vegetables, milk, pipes, fingers, river, ice, toes, ice pack, yogurt, blood, bread, phone, berries, screen, person, grapes, windshield
-at 70: 0
+at 70: 1
 gems: Han Solo, Niagara Falls, Ted Williams, wood frog, Elsa's kingdom, cookie dough, bubble, Otter Pop
 lures: 
 
@@ -19317,7 +19324,7 @@ lures:
 1-3: float, spacesuit, sleep
 4-10: eat, helmet, experiments, exercise, freeze-dried food, oxygen, gloves
 11-30: treadmill, spacewalk, look at Earth, water, computer, toilet, sleeping bag, camera, call home, boots, freeze-dried ice cream, Velcro, fix things, tools, radio, microscope, Tang, telescope, robot arm, pajamas
-at 70: 0
+at 70: 2
 gems: exercise bike, recycled water, Canadarm, cupola, talk to schools, plants, tether, jet pack
 lures: 
 
@@ -19550,7 +19557,7 @@ lures:
 1-3: iPhone, iPad, YouTube
 4-10: Facebook, TikTok, Instagram, Snapchat, Apple Watch, iPod, Tesla
 11-30: AirPods, Xbox, Wii, Fortnite, ChatGPT, Netflix Minecraft, Uber, Nintendo Switch, Roblox, drone, hoverboard, PlayStation 5, Alexa, fidget spinner, Twitter, VR headset, Spotify, Pop It, Amazon Prime, Discord
-at 70: 0
+at 70: 1
 gems: Wikipedia, Roomba, Segway, Waymo, Kindle, 3D pen, Google Maps, Crocs
 lures: 
 
@@ -19665,8 +19672,8 @@ lures:
 1-3: Thomas the Tank Engine, Polar Express, Hogwarts Express
 4-10: subway, bullet train, steam train, Amtrak, Lego train, toy train, freight train
 11-30: Orient Express, monorail, coal train, passenger train, Percy, the Little Engine That Could, metro, electric train, Disneyland Railroad, light rail, Dinosaur Train, high-speed train, cargo train, Chattanooga Choo Choo, Acela, Shinkansen, Minecart, Gordon, James, Toby
-at 70: 0
-gems: Snowpiercer, Eurostar, Flying Scotsman, Trans-Siberian Express, Zephyr, Big Boy, TGV, Tom Thumb
+at 70: 1
+gems: Snowpiercer, Eurostar, Trans-Siberian Express, Zephyr, Big Boy, TGV, Tom Thumb
 lures: 
 
 == 2418 | y_sc_engineer | Name a kind of engineer
@@ -19753,7 +19760,7 @@ lures:
 1-3: shower, pool, washing machine
 4-10: toilet, bath, plants, dishwasher, sink, drinking, cooking
 11-30: car wash, sprinkler, fish tank, garden, hose, washing hands, fish, boat, farming, grass, water park, cleaning, brushing teeth, coffee maker, fire truck, hot tub, waterslide, Slip 'N Slide, water balloons, squirt gun
-at 70: 0
+at 70: 1
 gems: hydroelectric dam, golf course, fountain, steam engine, ice rink, rice paddies, power plants, making jeans
 lures: 
 
@@ -19857,7 +19864,7 @@ lures:
 1-3: cup, bucket, bottle
 4-10: bowl, bathtub, pool, sponge, sink, vase, pitcher
 11-30: pot, tank, toilet, fish tank, balloon, hands, mug, jar, hose, lake, barrel, dam, cloud, cactus, ocean, well, Hydro Flask, mouth, camel, pond
-at 70: 0
+at 70: 2
 gems: water tower, canteen, swamp, fire hydrant, coconut, fire truck, birdbath, dog bowl
 lures: 
 
@@ -20016,7 +20023,7 @@ lures:
 == 2461 | y_sp_runback | Name an NFL running back
 1-3: Saquon Barkley, Derrick Henry, Christian McCaffrey
 4-10: Barry Sanders, Walter Payton, Emmitt Smith, Marshawn Lynch, Josh Jacobs, Ezekiel Elliott, Nick Chubb
-11-30: Alvin Kamara, Jonathan Taylor, Austin Ekeler, LaDainian Tomlinson, Bijan Robinson, Jahmyr Gibbs, Dalvin Cook, Aaron Jones, Le'Veon Bell, Jim Brown, Bo Jackson, Breece Hall, Kyren Williams, Todd Gurley, James Cook, Eric Dickerson, Marshall Faulk, David Montgomery, De'Von Achane
+11-30: Alvin Kamara, Jonathan Taylor, Austin Ekeler, LaDainian Tomlinson, Bijan Robinson, Jahmyr Gibbs, Dalvin Cook, Aaron Jones, Le'Veon Bell, Jim Brown, Bo Jackson, Breece Hall, Kyren Williams, Todd Gurley, James Cook, Eric Dickerson, Marshall Faulk, David Montgomery, De'Von Achane, Adrian Peterson
 at 70: 0
 gems: Gale Sayers, Earl Campbell, Franco Harris, Red Grange, Jerome Bettis, Christian Okoye
 lures: 
@@ -20024,7 +20031,7 @@ lures:
 == 2462 | y_sp_defender | Name a famous NFL defensive player
 1-3: JJ Watt, Aaron Donald, TJ Watt
 4-10: Deion Sanders, Myles Garrett, Micah Parsons, Nick Bosa, Von Miller, Troy Polamalu, Richard Sherman
-11-30: Khalil Mack, Luke Kuechly, Jalen Ramsey, Reggie White, Maxx Crosby, Patrick Willis, Sauce Gardner, Ed Reed, Brian Urlacher, Bobby Wagner, Joey Bosa, Fred Warner, Chris Jones, Michael Strahan, Ndamukong Suh, Terrell Suggs, Junior Seau
+11-30: Khalil Mack, Luke Kuechly, Jalen Ramsey, Reggie White, Maxx Crosby, Patrick Willis, Sauce Gardner, Ed Reed, Brian Urlacher, Bobby Wagner, Joey Bosa, Fred Warner, Chris Jones, Michael Strahan, Ndamukong Suh, Terrell Suggs, Junior Seau, Ray Lewis, Lawrence Taylor
 at 70: 0
 gems: Mean Joe Greene, Mike Singletary, Deacon Jones, Jack Lambert, Ronnie Lott, Bruce Smith
 lures: 
@@ -20057,7 +20064,7 @@ lures:
 1-3: Stephen Curry, Magic Johnson, Chris Paul
 4-10: Kyrie Irving, Damian Lillard, Ja Morant, Russell Westbrook, Trae Young, John Wall, Steve Nash
 11-30: Allen Iverson, Luka Doncic, Derrick Rose, LaMelo Ball, Jason Kidd, John Stockton, Tony Parker, Isiah Thomas, De'Aaron Fox, Jalen Brunson, Tyrese Haliburton, Rajon Rondo, Lonzo Ball, Shai Gilgeous-Alexander, Gary Payton, Caitlin Clark, Oscar Robertson, Kyle Lowry, Kemba Walker, Jrue Holiday
-at 70: 0
+at 70: 1
 gems: Bob Cousy, Muggsy Bogues, Walt Frazier, Pete Maravich, Sue Bird, Earl Boykins, Ricky Rubio
 lures: 
 
@@ -20249,8 +20256,8 @@ lures:
 1-3: Virgil van Dijk, Sergio Ramos, Gerard Piqué
 4-10: Marcelo, Trent Alexander-Arnold, Harry Maguire, Thiago Silva, Andrew Robertson, Jordi Alba, Alphonso Davies
 11-30: Antonio Rüdiger, Rúben Dias, William Saliba, John Stones, Kyle Walker, Raphaël Varane, Paolo Maldini, Roberto Carlos, Pepe, João Cancelo, Cristian Romero, Pau Cubarsí, Antonee Robinson, David Alaba, Kalidou Koulibaly, Rio Ferdinand, John Terry, Carles Puyol, Franz Beckenbauer, Cafu
-at 70: 0
-gems: Fabio Cannavaro, Franco Baresi, Bobby Moore, Alexi Lalas, Nemanja Vidić, Philipp Lahm
+at 70: 1
+gems: Fabio Cannavaro, Franco Baresi, Alexi Lalas, Nemanja Vidić, Philipp Lahm
 lures: 
 
 == 2491 | y_sp_soccerw | Name a woman who plays, or played, soccer
@@ -20265,7 +20272,7 @@ lures:
 1-3: Pep Guardiola, José Mourinho, Jürgen Klopp
 4-10: Alex Ferguson, Carlo Ancelotti, Zinedine Zidane, Arsène Wenger, Mikel Arteta, Lionel Scaloni, Mauricio Pochettino
 11-30: Gregg Berhalter, Xavi, Thomas Tuchel, Antonio Conte, Luis Enrique, Diego Simeone, Gareth Southgate, Hansi Flick, Erik ten Hag, Emma Hayes, Jill Ellis, Ruben Amorim, Unai Emery, Xabi Alonso, Frank Lampard, Steven Gerrard, Didier Deschamps, Roberto Mancini, Claudio Ranieri, Sarina Wiegman
-at 70: 0
+at 70: 3
 gems: Johan Cruyff, Brian Clough, Rinus Michels, Bill Shankly, Vicente del Bosque, Bora Milutinović, Ange Postecoglou
 lures: 
 
@@ -20513,7 +20520,7 @@ lures:
 1-3: Lionel Messi, Cristiano Ronaldo, Kylian Mbappé
 4-10: Neymar, Harry Kane, Christian Pulisic, Luka Modrić, Antoine Griezmann, Luis Suárez, Olivier Giroud
 11-30: Emiliano Martínez, Paul Pogba, Son Heung-min, Vinícius Júnior, Kevin De Bruyne, Manuel Neuer, Robert Lewandowski, Tim Howard, James Rodríguez, Julián Álvarez, Jude Bellingham, Thomas Müller, Andrés Iniesta, Clint Dempsey, Mohamed Salah, Guillermo Ochoa, Richarlison, Eden Hazard, Bukayo Saka, Ángel Di María
-at 70: 0
+at 70: 5
 gems: Landon Donovan, Siphiwe Tshabalala, Asamoah Gyan, Mario Götze, Keisuke Honda, Diego Forlán, Keylor Navas, Tim Cahill
 lures: 
 
@@ -20585,15 +20592,15 @@ lures:
 1-3: Lewis Hamilton, Max Verstappen, Charles Leclerc
 4-10: Lando Norris, Carlos Sainz, Daniel Ricciardo, Sebastian Vettel, Michael Schumacher, Ayrton Senna, Fernando Alonso
 11-30: George Russell, Oscar Piastri, Sergio Pérez, Valtteri Bottas, Lance Stroll, Pierre Gasly, Kimi Räikkönen, Mick Schumacher, Yuki Tsunoda, Alex Albon, Niki Lauda, Logan Sargeant, James Hunt, Jenson Button, Kimi Antonelli, Esteban Ocon, Nico Rosberg, Kevin Magnussen, Zhou Guanyu, Franco Colapinto
-at 70: 0
-gems: Juan Manuel Fangio, Alain Prost, Mario Andretti, Damon Hill, Jackie Stewart, Nigel Mansell, Lella Lombardi, Graham Hill
+at 70: 2
+gems: Juan Manuel Fangio, Alain Prost, Mario Andretti, Jackie Stewart, Lella Lombardi, Graham Hill
 lures: 
 
 == 2533 | y_sp_racer | Name a race car driver
 1-3: Dale Earnhardt, Dale Earnhardt Jr, Jeff Gordon
 4-10: Lewis Hamilton, Jimmie Johnson, Danica Patrick, Max Verstappen, Richard Petty, Mario Andretti, Kyle Busch
 11-30: Tony Stewart, Bubba Wallace, Chase Elliott, Michael Schumacher, Ayrton Senna, Joey Logano, Kyle Larson, Denny Hamlin, Charles Leclerc, Lando Norris, Kevin Harvick, Brad Keselowski, Ryan Blaney, Travis Pastrana, Ken Block, Hélio Castroneves, Martin Truex Jr, A. J. Foyt, Daniel Ricciardo, Ross Chastain
-at 70: 0
+at 70: 4
 gems: Rusty Wallace, Janet Guthrie, Wendell Scott, Colin McRae, Paul Newman, Carroll Shelby, Shirley Muldowney, Sébastien Loeb
 lures: 
 
@@ -20641,7 +20648,7 @@ lures:
 1-3: Basketball, Basketball hoop, Balls
 4-10: Bleachers, Volleyball, Mats, Dodgeball, Volleyball net, Students, Gym teacher
 11-30: Weights, Jump rope, Soccer ball, Climbing rope, Coach, Scoreboard, Cones, Football, Locker room, Whistle, Lockers, Treadmill, Sneakers, Hula hoop, Dumbbells, Floor, Rock climbing wall, Water fountain, Basketball court, Basketball players
-at 70: 102
+at 70: 103
 gems: Sit-and-reach box, Pump needle, Ball stuck in the rafters
 lures: Fire extinguisher, Exit sign, Trophy case, Janitor, First aid kit, Fire alarm, Ice pack, Air pump
 
@@ -20649,7 +20656,7 @@ lures: Fire extinguisher, Exit sign, Trophy case, Janitor, First aid kit, Fire a
 1-3: Water, Gatorade, Banana
 4-10: Protein bar, Protein shake, Pasta, Granola bar, Orange slices, Powerade, Chicken
 11-30: Energy drink, Fruit, Pizza, Apple, Sandwich, Spaghetti, Energy bar, Trail mix, Chocolate milk, Burger, Steak, Eggs, Sports drink, Nuts, Rice, Smoothie, Yogurt, Peanut butter and jelly sandwich, Bagel, Oatmeal
-at 70: 84
+at 70: 85
 gems: Mustard, Beet juice, Tart cherry juice
 lures: Pickle juice, Coconut water, Sunflower seeds, Uncrustables, Energy gel, Slushie, Pedialyte, Granola
 
@@ -20689,7 +20696,7 @@ lures: Goal line, VAR screen, Vanishing spray, Ball boy, Stretcher
 1-3: Bat, Baseball, Hot dogs
 4-10: Glove, Players, Bases, Pitcher, Umpire, Fans, Home plate
 11-30: Peanuts, Catcher, Hats, Helmet, Popcorn, Scoreboard, Home run, Dugout, Bleachers, Jerseys, Batter, Grass, Dirt, Cleats, Foul ball, Pitcher's mound, Coach, Soda, Seats, Mascot
-at 70: 66
+at 70: 67
 gems: Pitch clock, Rally cap, Radar gun, Infield drag, Home run sculpture
 lures: On-deck circle, Batting cage, Batting donut, Rosin bag, Eye black, Line-up card
 
@@ -20801,7 +20808,7 @@ lures:
 1-3: Michael Jordan, Babe Ruth, Kobe Bryant
 4-10: Jackie Robinson, Shaquille O'Neal, Magic Johnson, Larry Bird, Derek Jeter, Hank Aaron, Willie Mays
 11-30: Bill Russell, Kareem Abdul-Jabbar, Wilt Chamberlain, Allen Iverson, Tim Duncan, Dirk Nowitzki, Mickey Mantle, Ken Griffey Jr, Lou Gehrig, David Ortiz, Scottie Pippen, Dwyane Wade, Joe DiMaggio, Cal Ripken Jr, Charles Barkley, Sandy Koufax, Yao Ming, Vince Carter, Ichiro Suzuki, Lisa Leslie
-at 70: 0
+at 70: 4
 gems: Satchel Paige, Honus Wagner, Josh Gibson, Dikembe Mutombo, Cheryl Miller, Yogi Berra, Rollie Fingers, Effa Manley
 lures: 
 
@@ -21065,7 +21072,7 @@ lures:
 1-3: Hershey Bears, Chicago Wolves, Toronto Marlies
 4-10: Mighty Ducks, Providence Bruins, Milwaukee Admirals, Ontario Reign, Grand Rapids Griffins, Coachella Valley Firebirds, Rochester Americans
 11-30: Wilkes-Barre/Scranton Penguins, Lehigh Valley Phantoms, San Diego Gulls, Charlotte Checkers, Syracuse Crunch, Texas Stars, Iowa Wild, London Knights, Boston Fleet, Minnesota Frost, Savannah Ghost Pirates, Orlando Solar Bears, CSKA Moscow, Bakersfield Condors, Springfield Thunderbirds, Utah Grizzlies, Manitoba Moose, Henderson Silver Knights, Hartford Wolf Pack, Calgary Hitmen
-at 70: 0
+at 70: 2
 gems: Macon Whoopee, Kalamazoo Wings, Fort Wayne Komets, Medicine Hat Tigers, Flin Flon Bombers, Moose Jaw Warriors, Greenville Swamp Rabbits, Jacksonville Icemen
 lures: 
 
@@ -21209,7 +21216,7 @@ lures:
 1-3: Augusta National, Pebble Beach, St Andrews
 4-10: TPC Sawgrass, Pinehurst, Torrey Pines, Bethpage Black, Pine Valley, Shinnecock Hills, Oakmont
 11-30: Trump National, Whistling Straits, Winged Foot, Cypress Point, Merion, Royal Troon, Royal Liverpool, Topgolf, Riviera, Bay Hill, Kiawah Island, Oak Hill, TPC Scottsdale, Medinah, Royal Birkdale, Congressional, Carnoustie, Bandon Dunes, Muirfield, Turnberry
-at 70: 0
+at 70: 2
 gems: Royal Portrush, Valhalla, Royal County Down, Chambers Bay, Harding Park, Erin Hills, Le Golf National, Spyglass Hill
 lures: 
 
@@ -21289,8 +21296,8 @@ lures:
 1-3: We Will Rock You, Sweet Caroline, Seven Nation Army
 4-10: We Are the Champions, Take Me Out to the Ball Game, The Star-Spangled Banner, Eye of the Tiger, Thunderstruck, Let's go chant, Defense chant
 11-30: YMCA, Crazy Train, Cotton Eye Joe, Waka Waka, Don't Stop Believin', Enter Sandman, Chicken Dance, Ole Ole Ole, Charge, Jump Around, Sirius, Baby Shark, Cha Cha Slide, Turn Down for What, Who Let the Dogs Out, Macarena, Lose Yourself, Space Jam, Welcome to the Jungle, USA chant
-at 70: 0
-gems: Zombie Nation, You'll Never Walk Alone, Mr. Brightside, Song 2, Jump, Rock and Roll All Nite, Mexican Hat Dance, Get Ready for This
+at 70: 3
+gems: Zombie Nation, Mr. Brightside, Song 2, Jump, Rock and Roll All Nite, Mexican Hat Dance, Get Ready for This
 lures: 
 
 == 2621 | y_sp_ficathlete | Name a sportsperson or athlete from a movie, TV show, cartoon, book or game who is not real
@@ -21466,7 +21473,7 @@ lures:
 1-3: swimming, canoeing, archery
 4-10: hiking, kayaking, campfire, capture the flag, arts and crafts, fishing, soccer
 11-30: making s'mores, kickball, horseback riding, basketball, dodgeball, rock climbing, tag, zip lining, ropes course, volleyball, tie dye, friendship bracelets, scavenger hunt, tennis, telling ghost stories, tug of war, sailing, talent show, frisbee, water balloon fight
-at 70: 0
+at 70: 4
 gems: gaga ball, orienteering, color war, lanyard making, trust falls, polar bear plunge
 lures: 
 
@@ -21490,7 +21497,7 @@ lures:
 1-3: dodgeball, basketball, volleyball
 4-10: kickball, badminton, capture the flag, tag, floor hockey, soccer, pickleball
 11-30: knockout, handball, table tennis, four square, wiffle ball, freeze tag, relay race, crab soccer, scooter tag, sharks and minnows, parachute games, tug of war, red light green light, steal the bacon, mat ball, bench ball, doctor dodgeball, indoor cricket, netball, flag football
-at 70: 0
+at 70: 1
 gems: gaga ball, omnikin ball, tchoukball, pin guard, bombardment
 lures: 
 
@@ -21642,7 +21649,7 @@ lures:
 1-3: Serena Williams, Simone Biles, Steph Curry
 4-10: Shaquille O'Neal, Shaun White, Scottie Pippen, Shohei Ohtani, Steve Nash, Saquon Barkley, Scottie Scheffler
 11-30: Steven Gerrard, Sammy Sosa, Shai Gilgeous-Alexander, Sue Bird, Sidney Crosby, Stefon Diggs, Suni Lee, Sam Kerr, Sabrina Ionescu, Shawn Johnson, Sandy Koufax, Steve Young, Sugar Ray Leonard, Sadio Mane, Shaun Alexander, Stan Smith, Stan Musial, Sergio Ramos, Son Heung-min, Sydney McLaughlin
-at 70: 0
+at 70: 1
 gems: Satchel Paige, Steffi Graf, Sloane Stephens, Sebastian Vettel, Shawn Kemp, Stephon Marbury, Seve Ballesteros, Sebastian Coe
 lures: 
 
@@ -21674,7 +21681,7 @@ lures:
 1-3: Babe Ruth, Usain Bolt, Larry Bird
 4-10: Steve Nash, Sue Bird, Sam Kerr, Mia Hamm, Ty Cobb, Muhammad Ali, Laila Ali
 11-30: Jared Goff, Derek Carr, Tony Hawk, Chloe Kim, Michelle Kwan, Grant Hill, Damon Hill, Harry Kane, Patrick Kane, Willie Mays, Luke Shaw, Bruce Lee, Suni Lee, Bobby Orr, Tyson Fury, Kevin Love, Brett Hull, Jason Kidd, Derrick Rose, Rory Best
-at 70: 0
+at 70: 1
 gems: Eileen Gu, John Cena, Randy Moss, Mel Ott, Ernie Els, Bo Nix, Se Ri Pak, Lydia Ko
 lures: 
 
@@ -21966,8 +21973,8 @@ lures:
 1-3: rope, harness, mountain
 4-10: rock, helmet, carabiner, belay, chalk, climb, grip
 11-30: hold, boulder, peak, cliff, ledge, shoes, ice axe, crack, hook, pitch, everest, wall, fall, height, top, anchor, hang, crampons, foothold, base camp
-at 70: 0
-gems: crux, piton, dyno, abseil, crevasse, sherpa, crimp, free solo
+at 70: 1
+gems: crux, piton, dyno, crevasse, sherpa, crimp, free solo
 lures: 
 
 == 2705 | y_sp_fishword | Name a fishing word
@@ -21982,7 +21989,7 @@ lures:
 1-3: pit stop, checkered flag, lap
 4-10: track, tire, helmet, driver, engine, finish line, crash
 11-30: nascar, speed, formula 1, pit crew, gas, flag, steering wheel, turbo, drift, win, brake, start line, pole position, car, yellow flag, gear, spoiler, seat belt, burnout, pace car
-at 70: 0
+at 70: 1
 gems: chicane, slipstream, apex, hairpin, paddock, brickyard, oversteer, drs
 lures: 
 
@@ -22086,7 +22093,7 @@ lures:
 1-3: goal, he shoots he scores, touchdown
 4-10: what a shot, and the crowd goes wild, home run, it's good, what a play, what a goal, foul
 11-30: unbelievable, interception, out of the park, slam dunk, and that's the game, he's open, score, offside, fumble, nothing but net, and it's a goal, strike, down the field, welcome back, close game, three-pointer, overtime, oh my goodness, time out, here we go
-at 70: 0
+at 70: 3
 gems: hail mary, buzzer beater, back to you in the studio, photo finish, top of the ninth, do you believe in miracles, let's go to the replay, by the skin of their teeth
 lures: 
 
@@ -22110,8 +22117,8 @@ lures:
 1-3: golf ball, golf club, hole
 4-10: flag, golf cart, grass, sand, tee, water, golfers
 11-30: trees, green, golf bag, caddie, clubhouse, hats, ducks, polo shirts, golf shoes, hill, rough, putter, divot, gloves, path, driver, people, old people, sprinklers, rake
-at 70: 0
-gems: ball washer, yardage marker, divot tool, gopher, scorecard, fairway, mower, ball marker
+at 70: 2
+gems: ball washer, yardage marker, divot tool, gopher, scorecard, mower, ball marker
 lures: 
 
 == 2723 | y_sp_skatepark | Name something you would see at a skate park
@@ -22134,14 +22141,14 @@ lures:
 1-3: basketball, shoes, soccer ball
 4-10: football, baseball bat, jersey, helmet, tennis racket, baseball, gloves
 11-30: shorts, socks, water bottle, weights, golf clubs, bike, skateboard, hat, shin guards, hockey stick, swimsuit, yoga mat, volleyball, goggles, jump rope, knee pads, tent, tennis balls, running shoes, backpack
-at 70: 0
+at 70: 3
 gems: mouthguard, fishing rod, ball pump, kayak, resistance bands, whistle
 lures: 
 
 == 2726 | y_sp_award | Name a prize or award an athlete or team could win
 1-3: trophy, medal, gold medal
 4-10: ribbon, plaque, certificate, silver medal, bronze medal, ring, belt
-11-30: mvp award, money, jersey, banner, photo, game ball, golden boot, crown, scholarship, shield, signed ball, golden glove, flowers, gold star, patch, rookie of the year, participation trophy, most improved player
+11-30: mvp award, money, jersey, banner, photo, game ball, golden boot, crown, scholarship, shield, signed ball, golden glove, flowers, gold star, patch, rookie of the year, participation trophy, most improved player, world cup
 at 70: 0
 gems: green jacket, laurel wreath, wooden spoon, heisman trophy, ballon d'or, letterman jacket
 lures: 
@@ -22190,7 +22197,7 @@ lures:
 1-3: toe touch, arm circles, butterfly
 4-10: jumping jacks, lunges, splits, hamstring stretch, quad stretch, neck rolls, jogging
 11-30: high knees, downward dog, calf stretch, shoulder stretch, arm stretch, side bends, leg swings, butt kicks, sit and reach, child's pose, triceps stretch, cobra, touch the sky, cat cow, groin stretch, hip circles, torso twist, wrist circles, hurdler stretch, running laps
-at 70: 0
+at 70: 1
 gems: pigeon pose, frankensteins, world's greatest stretch, carioca, figure four stretch, frog stretch
 lures: 
 
@@ -22471,8 +22478,8 @@ lures: Buttercup, Cupcake, Doll, Mon amour, Mi amor, Shorty, Pudding, Big guy
 1-3: The dark, Monsters, Spiders
 4-10: Clowns, Ghosts, The monster under the bed, Snakes, Thunder, Shots, Bugs
 11-30: The dentist, The doctor, Scary movies, Heights, The boogeyman, Dogs, Bears, Zombies, Halloween, Bees, Sharks, The closet, Loud noises, Witches, Strangers, The basement, Dolls, Getting in trouble, Water, Being alone
-at 70: 0
-gems: The vacuum cleaner, An automatic toilet, The bathtub drain, Santa Claus, Being the last one picked, The principal, Their own shadow, Quicksand
+at 70: 1
+gems: An automatic toilet, The bathtub drain, Santa Claus, Being the last one picked, The principal, Their own shadow, Quicksand
 lures: Haunted houses, Pennywise, Mascots, Coyotes, A bad report card, Fireworks, Bullies, Vampires
 
 == 2768 | y_lf_wish | Name something people wish for
@@ -22599,7 +22606,7 @@ lures: Tax forms, Free samples, Report card, Thank-you note, Phone bill, Passpor
 1-3: Seats, People, Pilot
 4-10: Flight attendant, Window, Wings, Food, Seat belt, Luggage, Bathroom
 11-30: Pillow, Tray, TV, Engine, Clouds, Babies, Peanuts, Drinks, Blanket, Emergency exit, Cockpit, Captain, Headphones, Oxygen mask, Barf bag, Pretzels, Food cart, Lights, Wheels, Kids
-at 70: 0
+at 70: 1
 gems: Black box, Safety card, Seat back pocket, Inflatable slide, Tiny soap, Call button, First class curtain, No smoking sign
 lures: Life vest, Overhead bin, Armrest, Ginger ale, Tomato juice, Exit row, Tickets, Carpet
 
@@ -22615,7 +22622,7 @@ lures: Script, Wigs, Masks, Confetti, Wooden floor, Paper moon, Roses, Fake bloo
 1-3: T-shirt, Magnet, Keychain
 4-10: Postcard, Mug, Snow globe, Hat, Stuffed animal, Toys, Necklace
 11-30: Shot glass, Candy, Bracelet, Cup, Sweatshirt, Sticker, Ornament, Pen, Books, Poster, Picture frame, Socks, Pictures, Bag, Card, Pencil, Water bottle, Blanket, Flag, Seashells
-at 70: 0
+at 70: 1
 gems: Squished penny, Name license plate, Snow globe with the city skyline, Bag of rocks, Hermit crab, Collector spoon, Mickey ears, Saltwater taffy
 lures: Patch, Bobblehead, Sunglasses, Coloring book, Miniature Eiffel Tower, Candle, Fudge, Umbrella
 
@@ -22719,7 +22726,7 @@ lures: Billboards, Captions, Diary, Reviews, Greeting card, Graphic novel, Wikip
 1-3: Cup, Glass, Water bottle
 4-10: Mug, Can, Straw, Bowl, Thermos, Water fountain, Juice box
 11-30: Hose, Carton, Wine glass, Hands, Pitcher, Teacup, Sippy cup, Faucet, Stanley cup, Baby bottle, Red Solo cup, Hydro Flask, Styrofoam cup, Canteen, Goblet, Paper cup, Coconut, Plastic cup, Shot glass, Pouch
-at 70: 0
+at 70: 2
 gems: Camelbak, Ladle, The Holy Grail, The Stanley Cup trophy, A boot-shaped glass, Pineapple, Hollowed-out gourd, Crazy straw
 lures: Flask, Champagne glass, Martini glass, River, Travel mug, To-go cup, Milkshake glass, Fishbowl
 
@@ -22759,7 +22766,7 @@ lures: World Cup, Grammy, Court case, Chess, Board game, Science fair, Gift card
 1-3: Shoes, Clothes, Shirts
 4-10: Pants, Drinks, Cups, Socks, Hats, Boxes, Beds
 11-30: Dress, Rings, People, Dogs, Pizza, Underwear, Batteries, Paper, Coffee, TVs, Fries, Diapers, Balls, Bags, Bowls, Cars, Trees, Jackets, Eggs, Bottles
-at 70: 0
+at 70: 1
 gems: Russian nesting dolls, Screwdrivers, Planets, Halloween candy bars, Knitting needles, Bowling balls, Fonts, Measuring spoons
 lures: Ice cream cones, Popcorn at the movies, Leashes, Gloves, Bikes, Belts, Pots and pans, Envelopes
 
@@ -22775,7 +22782,7 @@ lures: Laffy Taffy, Bouquet, Ice cream sandwich, Mints, Chocolate coins, Cupcake
 1-3: Floor, Sidewalk, Grass
 4-10: Ground, Carpet, Dirt, Sand, Road, Stairs, Bridge
 11-30: Gum, Mud, Snow, Leaves, Rocks, Lego, Bugs, Concrete, Ice, Path, Dog poop, Water, Treadmill, Glass, Toes, Wood, Tightrope, Beach, Tile, Scale
-at 70: 0
+at 70: 1
 gems: Eggshells, Hot coals, Stage, A rake, Someone's shadow, A banana peel, Escalator, Piano keys on the floor
 lures: Thumbtack, Mat, Crosswalk, Ladder, Stepping stones, Toy, Roof, Balance beam
 
@@ -22855,7 +22862,7 @@ lures: Disco ball, Lighthouse, Light-up shoes, Embers, Watch
 1-3: Flowers, Chocolate, Jewelry
 4-10: Card, Necklace, Perfume, Candle, Breakfast in bed, Ring, Money
 11-30: Clothes, Earrings, Roses, Hug, Bracelet, Purse, Spa day, Mug, Massage, Picture, Shoes, Makeup, Book, Love, Lotion, Robe, Dinner, A day off, A clean house, Blanket
-at 70: 0
+at 70: 5
 gems: Locket, Orchid, Handprint art, Birthstone ring, Coupon book
 lures: Tulips, Bath bombs, Tea, Drawing
 
@@ -23015,8 +23022,8 @@ lures: Beanbag chair, Snow globe, Trophies, Globe, Dress-up clothes
 1-3: Couch, TV, Table
 4-10: Chair, Lamp, Rug, Remote, Pillow, Blanket, Pictures
 11-30: Fireplace, Books, Plant, Window, Clock, Game console, People, Armchair, Curtains, Toys, Dog, Christmas tree, Speaker, Vase, Painting, Piano, Mirror, Candle, Door, Walls
-at 70: 0
-gems: Ottoman, Chaise longue, Grandfather clock, Mantelpiece, Magazine rack
+at 70: 2
+gems: Chaise longue, Grandfather clock, Mantelpiece, Magazine rack
 lures: Loveseat, Coasters, TV stand, Fish tank, Loose change
 
 == 2836 | y_lf_purse | Name something people carry in a purse
@@ -23079,7 +23086,7 @@ lures: Ironing board, Board games, Jewelry, Safe, Hamper
 1-3: Boxes, Spider, Washing machine
 4-10: Dryer, TV, Couch, Toys, Tools, Stairs, Water heater
 11-30: Furnace, Lights, Christmas decorations, Freezer, Bugs, Furniture, Ghost, Treadmill, Pool table, Dust, Mice, Bed, Food, Pipes, Water, Computer, Monsters, Games, Old clothes, Ping pong table
-at 70: 0
+at 70: 1
 gems: Sump pump, Root cellar, Foosball table, Breaker box, Dehumidifier, Dartboard
 lures: Laundry, Bar, Workbench, Drum set, Mold
 
@@ -23135,8 +23142,8 @@ lures: Tennis court, Ice cream truck, Jungle gym, Kite, Pigeons
 1-3: Cars, People, Buildings
 4-10: Buses, Traffic lights, Taxis, Stop sign, Signs, Trash, Bikes
 11-30: Stores, Sidewalk, Dogs, Street lights, Trash can, Pigeons, Trees, Crosswalk, Fire hydrant, Skyscrapers, Homeless people, Restaurants, Trucks, Food trucks, Police, Rats, Motorcycle, Parking meters, Hot dog stand, Lights
-at 70: 0
-gems: Manhole cover, Street performer, Mailbox, Scaffolding, Parking ticket, Newspaper box
+at 70: 2
+gems: Manhole cover, Street performer, Scaffolding, Parking ticket, Newspaper box
 lures: Potholes, Ambulance, Billboard, Crossing guard, Graffiti
 
 == 2851 | y_lf_construction | Name something you'd see at a construction site
@@ -23271,7 +23278,7 @@ lures: Street musician, Pigeons, Wheelchair ramp, Backpacks, Taxi
 1-3: People, Seats, Driver
 4-10: Windows, Kids, Backpacks, Steering wheel, Trash, Poles, Doors
 11-30: Gum, Phones, Homeless person, Signs, Seat belts, Lights, Button, Radio, Mirror, Camera, Emergency exit, Wheels, Stairs, Books, Money, Map, Ads, Trash can, Luggage, Friends
-at 70: 0
+at 70: 1
 gems: Fare box, Pull cord, Wheelchair ramp, Emergency hammer, Roof hatch, Graffiti
 lures: First aid kit, Tickets, Newspaper, Tourists, Horn, Dog
 
@@ -23295,7 +23302,7 @@ lures: Donuts, Conference room, Fax machine, Name plate, Whiteout
 1-3: Food, Tables, Waiter
 4-10: Chairs, Menu, People, Chef, Plates, Forks, Napkins
 11-30: Drinks, Cups, Kitchen, Spoons, Knives, Water, Salt and pepper, Ketchup, Bathroom, Cash register, Booth, Stove, Money, Bread, Lights, Candles, Host, Bar, Pizza, TV
-at 70: 0
+at 70: 1
 gems: Specials board, Breadsticks, Kids' menu, Maitre d', Reservation book, Lobster tank, Sneeze guard
 lures: Tablecloth, Bill, Salad bar, Fortune cookies, Mints, Hand soap
 
@@ -23311,7 +23318,7 @@ lures: Posters, Cookies, Principal, Microwave, Tacos, Clock
 1-3: Gas, Cars, Gas pump
 4-10: Candy, People, Chips, Drinks, Snacks, Cashier, Bathroom
 11-30: Trucks, Air pump, Gum, Water, Hot dogs, Lottery tickets, Car wash, Coffee, Ice, Money, ATM, Energy drinks, Oil, Slushies, Workers, Trash can, Pizza, Donuts, Sign, Squeegee
-at 70: 0
+at 70: 1
 gems: Free air for tires, Hot dog roller, Propane tanks, Tire gauge, Sunflower seeds, Road map
 lures: Diesel, Windshield wiper fluid, Air fresheners, Sunglasses, Lighters, Antifreeze
 
@@ -23415,7 +23422,7 @@ lures: Shoes, Stuffed animals, Walls, Driveway, Strawberries
 1-3: Trash, Paper, Food
 4-10: Wrappers, Plastic, Napkins, Tissues, Banana peel, Boxes, Bottles
 11-30: Cans, Diapers, Gum, Toys, Old clothes, Apple core, Paper towels, Receipts, Paper plates, Batteries, Homework, Band-Aids, Eggshells, Junk mail, Cups, Chip bag, Broken things, Plastic wrap, Spoiled milk, Toilet paper
-at 70: 0
+at 70: 2
 gems: Coffee grounds, Dryer lint, Expired coupons, Dead flowers, Pencil shavings, Toenail clippings, Moldy bread, A chance
 lures: Tea bags, Straws, Q-tips, Vegetable peels, Packaging
 
@@ -23463,7 +23470,7 @@ lures: Chapstick, Memory, Sunglasses, Passport, Temper
 1-3: Homework, Keys, Phone
 4-10: Lunch, Wallet, Brush teeth, Money, Birthday, Water bottle, Jacket
 11-30: Pencil, Shoes, Chores, Glasses, Charger, Books, Backpack, Umbrella, Feed the dog, Wash hands, Turn off the lights, Take out the trash, Deodorant, Take medicine, Sunscreen, Flush, Make the bed, Lock the door, Passport, Pay bills
-at 70: 0
+at 70: 2
 gems: Turn off the oven, Anniversary, Reusable bags, Password, Change the clocks, Permission slip, Thank-you note
 lures: Turn in homework, Charge their phone, Laptop, Swimsuit, Hat
 
@@ -23575,7 +23582,7 @@ lures: Ice cube, Cheese slice, Microwave, Calculator, Flag, Waffle, Brownie, Cre
 1-3: Paper, Table, Floor
 4-10: Pancake, TV, Desk, Phone, Plate, Pizza, Tire
 11-30: Wall, Computer, Road, Screen, Tortilla, IPad, Whiteboard, Card, CD, Book, Ruler, Picture, Window, Board, Iron, Mirror, Rug, Coin, Kansas, Dollar bill
-at 70: 0
+at 70: 1
 gems: Roadkill, Salt flats, Soda, Manta ray, Flounder, Flat Stanley, Crepe, Plateau
 lures: Frisbee, Cookie, Football field, Ironing board, Sticker, Vinyl record, Cardboard
 
@@ -23871,8 +23878,8 @@ lures: Blacksmith, Horseback riding instructor, Scarecrow maker, Truck driver
 1-3: Lawyer, Judge, Jury
 4-10: Police officer, Defense attorney, Prosecutor, Court reporter, Bailiff, Detective, Sheriff
 11-30: Stenographer, Witness, Security guard, Paralegal, District attorney, Secretary, Clerk, Sketch artist, Criminal lawyer, Divorce lawyer, Probation officer, Supreme Court justice, Private investigator, Legal assistant, Police chief, Correctional officer, FBI agent, Notary, Marshal, Officer
-at 70: 0
-gems: Magistrate, Forensic scientist, Barrister, Arbitrator, Jury consultant, Process server, Attorney general, Court interpreter
+at 70: 2
+gems: Magistrate, Forensic scientist, Arbitrator, Jury consultant, Process server, Attorney general, Court interpreter
 lures: Criminologist, Bail bondsman, Law professor, Parole officer
 
 == 2943 | y_lifen_airjobs | Name a job at an airport or on an airplane (like pilot)
@@ -23999,8 +24006,8 @@ lures: Bridesmaid dress, Princess dress, Quinceañera dress, A-line skirt, Slip 
 1-3: Raincoat, Leather jacket, Winter coat
 4-10: Puffer, Jean jacket, Hoodie, Trench coat, Windbreaker, Fur coat, Parka
 11-30: Letterman jacket, Bomber jacket, Snow jacket, Blazer, Suit jacket, Zip-up, Fleece, Lab coat, Peacoat, Ski jacket, Vest, Poncho, Long coat, Overcoat, Track jacket, Motorcycle jacket, Sports coat, Cardigan, Down jacket, Cape
-at 70: 0
-gems: Anorak, Duster, Tuxedo jacket, Duffle coat, Flight jacket, Tailcoat, Houndstooth coat, Bolero
+at 70: 1
+gems: Duster, Tuxedo jacket, Duffle coat, Flight jacket, Tailcoat, Houndstooth coat, Bolero
 lures: North Face, Starter jacket, Shearling coat, Straitjacket, Life jacket
 
 == 2959 | y_lifen_sportwear | Name something athletes wear to play a sport (like a helmet)
@@ -24191,7 +24198,7 @@ lures: Boudreaux, Broussard, Hebert, Landry, Guidry, Arceneaux
 1-3: Nike, Adidas, Gucci
 4-10: H&M, Gap, Old Navy, Under Armour, Levi's, Shein, Hollister
 11-30: American Eagle, Forever 21, Louis Vuitton, Puma, Champion, Lululemon, Supreme, Zara, Ralph Lauren, Calvin Klein, The North Face, Patagonia, Tommy Hilfiger, Abercrombie, Urban Outfitters, Vans, Carhartt, Lacoste, Hot Topic, Aeropostale
-at 70: 0
+at 70: 6
 gems: Vineyard Vines, Pacsun, Fruit of the Loom, Carter's, J.Crew, Gymboree, Duluth Trading Company, Life is Good
 lures: Converse, Jordan, Essentials, Fashion Nova, Aerie, OshKosh
 
@@ -24231,7 +24238,7 @@ lures: Toys R Us, VTech, LeapFrog, Silly Putty, Labubu, Bakugan, G.I. Joe
 1-3: Delta, Southwest, American
 4-10: United, JetBlue, Spirit, Frontier, Alaska, Allegiant, Hawaiian
 11-30: Emirates, British Airways, Air Canada, Air France, Lufthansa, Virgin Atlantic, Qatar Airways, Etihad, Ryanair, Turkish Airlines, Qantas, Japan Airlines, Korean Air, Pan Am, Singapore Airlines, Breeze, WestJet, Aer Lingus, Air India, KLM
-at 70: 0
+at 70: 2
 gems: Sun Country, TWA, Icelandair, El Al, US Airways, Cathay Pacific, Copa, Air New Zealand
 lures: Virgin America, easyJet, Continental, Northwest, ANA, Swiss, Avelo
 
@@ -24383,8 +24390,8 @@ lures: Dodge Demon, Tesla Roadster, Hellcat, Chrysler 300, Ford GT, Jeep Grand C
 1-3: Honda Civic, Toyota Corolla, Toyota Camry
 4-10: Honda Accord, Toyota Prius, Honda CR-V, Toyota RAV4, Nissan Altima, Toyota Supra, Honda Odyssey
 11-30: Toyota Tacoma, Honda Pilot, Hyundai Elantra, Toyota Sienna, Toyota Highlander, Kia Soul, Nissan Rogue, Hyundai Sonata, Toyota Tundra, Nissan GT-R, Mazda Miata, Toyota 4Runner, Nissan Sentra, Nissan Maxima, Kia Telluride, Subaru Outback, Subaru Forester, Kia Optima, Hyundai Tucson, Subaru WRX
-at 70: 0
-gems: Honda Fit, Honda Insight, Nissan Leaf, Toyota Yaris, Honda Element, Nissan Cube, Acura NSX, Hyundai Veloster
+at 70: 5
+gems: Honda Fit, Honda Insight, Nissan Leaf, Honda Element, Nissan Cube, Acura NSX, Hyundai Veloster
 lures: Toyota Avalon, Nissan Skyline, Kia Rio, Hyundai Accent, Honda Ridgeline, Kia Stinger, Mazda RX-7
 
 == 3007 | boynames | Name a boy's name that starts with A
@@ -24452,7 +24459,7 @@ lures: gertie
 1-3: Juan, Maria, Jose
 4-10: Carlos, Miguel, Diego, Luis, Sofia, Alejandro, Pedro
 11-30: Isabella, Pablo, Camila, Antonio, Jorge, Jesus, Javier, Daniela, Juanita, Valentina, Francisco, Gabriela, Rosa, Fernando, Angel, Ricardo, Manuel, Guadalupe, Eduardo, Lucia
-at 70: 0
+at 70: 1
 gems: Guillermo, Ximena, Dulce, Leocadia, Esperanza, Wilfredo, Consuelo
 lures: Santiago, Mateo, Mercedes, Rodrigo
 
@@ -24524,7 +24531,7 @@ lures: Ludwig, Magnus, Axel, Annika, Gustav, Brunhilde
 1-3: Lily, Daisy, Violet
 4-10: Jasmine, Ivy, Willow, Iris, Holly, Poppy, Hazel
 11-30: Olive, Magnolia, Heather, Rosemary, Dahlia, Petunia, Lavender, Marigold, Basil, Sage, Fern, Juniper, Aspen, Rowan, Flora, Lilac, Cherry, Olivia, Ginger, Laurel
-at 70: 0
+at 70: 1
 gems: Azalea, Zinnia, Linnea, Camellia, Bryony, Primrose, Heath, Yarrow
 lures: Forrest, Ash, Clover, Pansy, Blossom, Bud
 
@@ -24556,7 +24563,7 @@ lures: Angel, Pat, River, Sage, Reese
 1-3: Gertrude, Bertha, Dorothy
 4-10: Mildred, Agnes, Harold, Mabel, Edith, Albert, Ruth
 11-30: Margaret, Betty, Beatrice, Eleanor, Ernest, George, Doris, Henry, Mary, Martha, Archibald, Harriet, Myrtle, Eugene, Herbert, Frank, Howard, Clarence, Walter, Florence
-at 70: 0
+at 70: 2
 gems: Beulah, Wilbur, Hortense, Ebenezer, Cornelius, Winifred, Elmer, Hester
 lures: Olga, Gladys, Ida, Pearl, Stanley, Bernard
 

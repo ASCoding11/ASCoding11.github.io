@@ -243,7 +243,7 @@ Pike push ups
 Wall push up
 Chair dips|bench dips
 Floor dips
-Tricep dips
+Tricep dips|dips
 Floor tricep extension
 Bodyweight skull crusher
 Diamond push ups
@@ -562,3 +562,5 @@ Finger exercises
 Grip squeezes with fist|fist clenches
 Wrist push ups
 Wrist flexes
+marching in place|marching on the spot
+toe touches|touching toes

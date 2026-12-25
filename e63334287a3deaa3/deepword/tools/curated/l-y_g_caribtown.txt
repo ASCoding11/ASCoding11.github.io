@@ -45,3 +45,6 @@ Soufriere
 Christiansted
 Cienfuegos
 Fort-de-France
+
+[add]
+Rodney Bay

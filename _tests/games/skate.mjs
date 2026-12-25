@@ -66,7 +66,7 @@ export default {
     } },
     'a pause stops the clock of a trick duel': async t => {
       await battle(t, 'slam'); const d = () => t.eval(() => { const d = __cc.G.duel.d; return [d.L.me, d.ph, Math.round(d.end - __clk.now)]; }); await t.eval(() => { Object.assign(__cc.G.duel.d, { ph: 'copy', w: 'b0', tr: ['Kickflip'], ok: { b0: 1 }, L: { me: 0, b0: 0 }, end: __clk.now + 9000 }); }); await t.run(500); const [, , a] = await d();
-      await t.key('Escape'); await t.run(20000); await t.press('#pGo'); await t.run(300); const [n, ph, b] = await d(); t.check(n === 0 && ph === 'copy' && b > a - 1500, `${a} ms were left to copy a trick; after a break of 20 s you have ${n} letter, and ${ph === 'copy' ? b + ' ms' : 'the turn is over'}`);
+      await t.key('Escape'); await t.run(20000); await t.press('#pGo'); await t.run(300); const [n, ph, b] = await d(); t.check(n === 0 && ph === 'copy' && b > a - 1500 && b < a, `${a} ms were left to copy a trick; after a break of 20 s you have ${n} letter, and ${ph === 'copy' ? b + ' ms' : 'the turn is over'}`);
     },
   },
   online: {
@@ -78,8 +78,9 @@ export default {
       a.need(await both(12000, async () => await a.seen('#end') && await b.seen('#end')), 'the battle does not end in both windows'); a.same([await a.text('#eT'), await b.text('#eT')], ['You win!', 'You came 2 of 2'], 'the results in the two windows');
     },
   },
-  known: [{ test: 'a pause stops the clock of a trick duel', has: 'ms were left to copy a trick', bug: 'in a trick duel against bots the time to copy or set a trick runs on behind the pause, and costs a letter' }],
   breaks: [
+    { name: 'the duel clock runs behind the pause', file: 'main.js', find: 'q.d.end += Math.max(', put: 'q.d.end += 0 * Math.max(', test: 'a pause stops the clock of a trick duel' },
+    { name: 'a duel turn never runs out', file: 'main.js', find: ' - (live ? dt * 1000 : 0)); q.at = t;', put: '); q.at = t;', test: 'a pause stops the clock of a trick duel' },
     { name: 'landed tricks score nothing', file: 'core.js', find: 'this.score += total;', put: 'this.score += total * 0;', test: 'a flip scores when it lands, and a fall gives nothing' },
     { name: 'any run is the best', file: 'main.js', find: 'best = s.score > old;', put: 'best = true;', test: 'two minutes end the run, and the best score is kept' },
     { name: 'the clock stands still', file: 'main.js', find: 'G.left -= DT;', put: '', test: 'two minutes end the run, and the best score is kept' },

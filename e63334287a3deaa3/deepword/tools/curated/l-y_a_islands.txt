@@ -45,3 +45,16 @@ Tarsier
 Coconut crab
 Hawaiian honeycreeper
 Hutia
+
+[add]
+Tropical fish
+Toucan
+Macaw
+Fruit bat
+Wild boar
+Lemur
+Orangutan
+Agouti
+Tarantula
+Sand fly
+Hawaiian honeycreeper|honeycreeper

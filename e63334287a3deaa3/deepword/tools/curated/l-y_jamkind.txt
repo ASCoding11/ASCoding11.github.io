@@ -343,6 +343,12 @@ Rum Raisin Jam
 Amaretto Peach Jam
 Grand Marnier Marmalade
 Brandy Cherry Jam
+mixed fruit jam|mixed fruit
+forest fruit jam|forest fruits
+summer fruit jam|summer fruits
+strawberry|seedless strawberry
+orange|marmalade shred
+forest fruit jam|fruit of the forest|fruits of the forest
 
 [drop]
 aaruul curd

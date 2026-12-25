@@ -79,7 +79,6 @@ export default {
     },
   },
   known: [
-    { test: CARD, has: 'putts of the second player', bug: 'pass and play: open the card right after your ball drops, and the next player can’t putt until Card is pressed again' },
     { test: LEAVE, has: 'the best on the menu after', bug: 'leave within two seconds of the last putt of a round (four and a half after a hole in one), and the round is not kept' },
   ],
   breaks: [

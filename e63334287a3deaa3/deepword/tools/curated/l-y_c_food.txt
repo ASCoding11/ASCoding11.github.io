@@ -610,3 +610,7 @@ Killer Whale potion
 Blizzard potion
 De Vries' Extract
 Black Blood potion
+Bantha milk|blue milk
+Squishee|kwik e mart squishee
+Three-Course Dinner Chewing Gum|three course dinner gum
+Fizzing Whizzbees|fizzing whizbees

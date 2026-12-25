@@ -44,3 +44,8 @@ frozen butter
 chickpeas
 parsnips
 cinnamon sticks
+
+[add]
+Truffle|truffles
+Paper|documents
+Suet

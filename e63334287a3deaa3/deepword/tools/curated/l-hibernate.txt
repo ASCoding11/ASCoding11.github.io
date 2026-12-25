@@ -510,7 +510,7 @@ leopard slug
 garden slug
 grey field slug
 banana slug
-common carp
+common carp|carp
 carp fish
 crucian carp
 tench

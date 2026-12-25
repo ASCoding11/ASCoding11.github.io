@@ -35,6 +35,7 @@ Sergio Ramos
 Son Heung-min
 Sydney McLaughlin
 --- 30
+Sergio Agüero
 
 [gem]
 Satchel Paige
@@ -56,3 +57,7 @@ serbia mens national football team
 saudi arabia mens national football team
 slovakia mens national football team
 slovenia mens national football team
+
+[add]
+Sergio Agüero|sergio aguero
+Sebastian Coe|seb coe

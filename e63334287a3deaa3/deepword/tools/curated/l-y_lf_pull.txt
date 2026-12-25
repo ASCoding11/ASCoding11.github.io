@@ -669,3 +669,10 @@ Valve stem|Pull a valve stem
 Wiper|Pull a wiper blade
 License plate|Pull a license plate
 Bumper sticker|Pull a bumper sticker
+Caravan
+Sled|sledge
+Plow|plough
+Pants|trousers
+Blanket|duvet
+Dog|dog lead|lead
+Light string|light switch cord|light pull

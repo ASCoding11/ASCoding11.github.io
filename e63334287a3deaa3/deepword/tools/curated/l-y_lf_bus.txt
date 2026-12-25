@@ -35,6 +35,7 @@ Trash can
 Luggage
 Friends
 --- 30
+Bell
 
 [lure]
 First aid kit
@@ -60,7 +61,7 @@ school kids
 little kids
 toddler
 baby in a stroller
-stroller|pram|buggy
+stroller|pushchair|pram|buggy
 twins
 siblings
 brother
@@ -77,7 +78,7 @@ doctor
 firefighter
 soldier
 security guard
-bus inspector|ticket inspector
+bus inspector|ticket inspector|inspector
 fare inspector
 conductor
 substitute driver
@@ -172,7 +173,7 @@ hand straps|straps
 hanging straps
 handrails|handrail
 stanchions
-overhead rail
+overhead rail|rail
 yellow poles
 stop button|stop buttons
 bell
@@ -214,7 +215,7 @@ security camera
 video screen
 next stop display
 route display
-destination sign
+destination sign|destination
 headsign
 route number
 bus number
@@ -363,7 +364,7 @@ cord
 selfie
 camera phone
 bluetooth speaker
-speaker
+speaker|tannoy
 loud music
 music
 earphones
@@ -698,3 +699,15 @@ moth
 mosquito
 ants
 mouse
+Emergency hammer|hammer
+Ads|adverts
+Gum|chewing gum
+Trash|rubbish
+Windshield wipers|wipers
+Card reader|oyster reader|oyster card reader
+Tv screens|screen|screens
+Wheelchair|wheelchair space
+Kids|school children|schoolchildren
+
+[drop]
+Babies|stroller

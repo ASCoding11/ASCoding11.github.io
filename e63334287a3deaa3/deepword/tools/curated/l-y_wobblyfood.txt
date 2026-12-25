@@ -35,11 +35,11 @@ mozzarella
 sour cream
 whipped cream
 --- 30
+blancmange
 
 [gem]
 aspic
 creme caramel
-blancmange
 chawanmushi
 raindrop cake
 grass jelly
@@ -69,3 +69,12 @@ italian meringue
 go to work on an egg
 breaker egg
 separating eggs
+
+[add]
+Trifle|sherry trifle
+gummy bears|jelly sweets
+jello|gelatine|gelatin
+boba|bubble tea
+jello shots|vodka jelly
+aspic|meat jelly
+head cheese|brawn

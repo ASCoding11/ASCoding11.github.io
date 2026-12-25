@@ -249,6 +249,8 @@ svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-widt
 }
 @media (min-aspect-ratio:6/5) and (max-height:540px){
   :root{--top:calc(46px + env(safe-area-inset-top,0px));--gap:6px;--toolh:34px;--padh:max(34px,calc((100vh - var(--top) - 150px) / 3))}
+  /* a phone's 100vh counts the space under its address bar, which pushed the last row of keys off the screen */
+  @supports (height:100dvh){:root{--padh:max(34px,calc((100dvh - var(--top) - 150px) / 3))}}
   #top h1{font-size:19px}.ico{width:33px;height:33px}.back{height:31px}
   #game{padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
   #head{gap:5px}.seg button{padding:5px 10px;font-size:13px}.clock{height:28px;font-size:14px}.meta{font-size:13px}
@@ -474,19 +476,26 @@ function countdown() {
 // days[k].lv holds the seconds for each level finished that day; score = how many of the three you finished.
 const Daily = {
   blank: () => ({ v: 1, days: {}, played: 0, wins: 0, streak: 0, maxStreak: 0, last: '', dist: {} }),
-  load() {
+  // the record as it is saved, made safe to read
+  read() {
     let o = store.get('daily:' + SLUG, null);
     if (!o || typeof o !== 'object' || o.v !== 1) o = Daily.blank();
     ['played', 'wins', 'streak', 'maxStreak'].forEach((f) => { o[f] = Math.max(0, +o[f] || 0); });
     if (!o.days || typeof o.days !== 'object') o.days = {};
     if (!o.dist || typeof o.dist !== 'object') o.dist = {};
-    const t = today(), y = addDays(t, -1);
-    if (o.streak && o.last !== t && o.last !== y) { o.streak = 0; store.set('daily:' + SLUG, o); }
     return o;
   },
+  // the record as it counts today. A streak that ended shows as 0 but is never saved as 0: the last day's puzzle can still be open, and be solved after midnight
+  load() {
+    const o = Daily.read(), t = today();
+    if (o.last !== t && o.last !== addDays(t, -1) && o.last !== addDays(t, 1)) o.streak = 0; // (a day ahead: played in another time zone)
+    return o;
+  },
+  // days solved in a row up to the newest one
+  row(o) { let n = 0, d = o.last; while (o.days[d] && o.days[d].win) { n++; d = addDays(d, -1); } return n; },
   trim(o) { const cut = addDays(today(), -59); Object.keys(o.days).forEach((d) => { if (d < cut) delete o.days[d]; }); },
   begin(k) {
-    const o = Daily.load();
+    const o = Daily.read();
     if (o.days[k]) return o;
     o.days[k] = { done: false, win: false, score: null, tries: null, time: null };
     o.played++; Daily.trim(o); store.set('daily:' + SLUG, o);
@@ -503,10 +512,10 @@ const Daily = {
     const n = before + 1;
     if (!d.done) {
       d.done = true; d.win = true; o.wins++;
-      const prev = o.days[addDays(k, -1)];
-      o.streak = (prev && prev.win && o.streak > 0 && (o.last === addDays(k, -1) || o.last === k)) ? o.streak + 1 : 1;
+      const prev = o.days[addDays(k, -1)], late = o.last > k && o.last <= addDays(today(), 1); // late: a newer day is in already, from another tab
+      if (late) o.streak = Math.max(o.streak, Daily.row(o));
+      else { o.streak = (prev && prev.win && o.streak > 0 && (o.last === addDays(k, -1) || o.last === k)) ? o.streak + 1 : 1; o.last = k; }
       o.maxStreak = Math.max(o.maxStreak, o.streak);
-      if (!o.last || k > o.last) o.last = k;
     }
     if (before) o.dist[before] = Math.max(0, (o.dist[before] || 0) - 1);
     o.dist[n] = (o.dist[n] || 0) + 1;
@@ -614,10 +623,12 @@ function openHelp() {
   modal('How to play', h('div', { html: HOW() + '<p class="foot">' + T('The daily puzzles change at midnight, your time, and are the same for everyone. Unlimited puzzles don\'t count towards your daily stats. Best times only count puzzles finished without hints.') + ' · <a href="/privacy.html">Privacy</a></p>' }));
 }
 let cdTimer = 0;
+// the day of the puzzle on the board: past midnight that can still be yesterday
+function openDay() { return mode === 'daily' && st && st.day || today(); }
 function openStats() {
   const s = Daily.load(), L = lvStats(), pct = s.played ? Math.round(100 * s.wins / s.played) : 0;
   let max = 1; ['1', '2', '3'].forEach((k) => { max = Math.max(max, s.dist[k] || 0); });
-  const dt = s.days[today()], me = dt && dt.score ? String(dt.score) : '';
+  const dt = s.days[openDay()], me = dt && dt.score ? String(dt.score) : '';
   const shareOk = !!shareText();
   const body = h('div', null, [
     h('div', { class: 'st4' }, [
@@ -730,6 +741,7 @@ let st = null, sel = -1, focusDigit = 0, notesMode = false, hintView = null, gen
 const progKey = (m, lv) => SLUG + ':' + (m === 'daily' ? 'day' : 'free') + ':' + lv;
 function save() {
   if (!st) return;
+  if (st.mode === 'daily') { const s = store.get(progKey('daily', st.lv), null); if (s && s.day > st.day && s.day <= today()) return; } // never over a newer day's puzzle, open in another tab
   store.set(progKey(st.mode, st.lv), { day: st.day, seed: st.seed, p: st.p, v: st.v.join(''), n: st.n, hi: st.hi.map(Number).join(''), t: Math.round(st.t), hints: st.hints, miss: st.miss, done: st.done, began: st.began, u: st.u.slice(-300) });
 }
 function fresh(m, lv, day, seed, p) {
@@ -798,11 +810,13 @@ function tick() {
   lastTick = now;
   if (st) { const t = settings.timer ? fmtTime(st.t) : ''; if (timerEl.textContent !== t) timerEl.textContent = t; }
 }
+// The next day's puzzle waits while one is half done, and for a minute after one is finished past midnight, so its ending can be read.
+let endedAt = 0;
 setInterval(() => {
   tick();
   if (st && running() && Math.floor(st.t) % 5 === 0) save();
   const e = $('nextIn'); if (e) e.textContent = T('Next in {t}', { t: countdown() });
-  if (mode === 'daily' && st && st.day && st.day !== today()) { save(); load('daily', level); }
+  if (mode === 'daily' && st && st.day && st.day !== today() && (st.done ? Date.now() - endedAt > 60000 && !document.querySelector('.modal') : !st.began)) { save(); load('daily', level); }
 }, 1000);
 document.addEventListener('visibilitychange', () => { tick(); if (document.visibilityState !== 'visible') save(); });
 window.addEventListener('pagehide', save);
@@ -961,6 +975,7 @@ function checkDone() {
   st.t = Math.max(1, Math.round(st.t));
   st.done = true;
   lastBest = recordLevel(st.lv, st.t, st.hints);
+  endedAt = Date.now();
   if (st.mode === 'daily') Daily.solved(st.day, st.lv, st.t, st.hints);
   save();
   sel = -1; focusDigit = 0;
@@ -971,7 +986,7 @@ function checkDone() {
   if (window.PageWin) setTimeout(PageWin, 500);   // a won win effect (locker.js)
 }
 function shareText() {
-  const day = today(), rec = dayRec(day), n = dayNum(day);
+  const day = openDay(), rec = dayRec(day), n = dayNum(day);
   if (mode === 'free') {
     if (!st || !st.done) return null;
     return NAME + ' ' + T('(unlimited)') + ' ' + T(LVNAME[st.lv]) + ' ✅ ' + fmtTime(st.t) + (st.hints ? ' 💡' + st.hints : '') + '\nascoding11.github.io';
@@ -1016,7 +1031,7 @@ function endCard() {
 let rowKey = '';
 function render() {
   if (!st) return;
-  const rec = mode === 'daily' ? dayRec(today()) || {} : {};
+  const rec = mode === 'daily' ? dayRec(openDay()) || {} : {};
   // the switches above the board (rebuilt only when something on them changes)
   const rk = [mode, level, LEVELS.map((l) => rec[l] != null ? 1 : 0).join(''), st.done, st.hints, settings.check ? st.miss : -1, paused, settings.timer].join('|');
   if (rk !== rowKey) {
@@ -1139,7 +1154,6 @@ document.addEventListener('pointerdown', (e) => {
 }, true);   // before the cell's own listener: that one draws the notes again, and a tapped note is no longer on the board afterwards
 
 // ------------------------------------------------------------------ start
-Daily.load(); // clears a streak that ended before yesterday
 setMode('daily');
 // A new player gets How to play; someone who played it as Ninefold is told once about the new name (ninefold:renamed).
 if (!store.get(SLUG + ':seen', 0)) { store.set(SLUG + ':renamed', 1); setTimeout(openHelp, 250); }
