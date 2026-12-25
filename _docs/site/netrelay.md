@@ -44,10 +44,11 @@ on-disconnect writes: the player's entry is gone. `netrelay.js` then does this b
   chosen differently on every screen. It does the same when the entry goes while the player is there: their old session, which the server gave up on late.
 - Writes that waited go out in the order they were made, without the parts a later write has replaced (`mark`, `current`), so nobody replays a minute of old
   positions and an old round never lands on top of the new one. A whole entry that goes out a second time takes along what was written inside it since.
-- While there is no way in at all, a write waits for the next try: 20 seconds for the page's own entry, 10 for anything else (an old hit or round should not
-  land on what the others did since). One that a later write has replaced is refused at once. What of the own entry never got out (a finish line) is kept
-  and goes out right after the page is back (`keep`, `unsent`).
-- A join that gets no hello within 10 seconds is given up, and so is everything that waited on it: the next try takes it over.
+- While there is no way in, writes wait in one line and go out in order (`wait`): 20 seconds for the page's own entry and for a remove, 10 for anything else
+  (an old hit or round should not land on what the others did since). One that a later write has replaced is refused at once. What of the own entry never
+  got out (a finish line) is kept field by field (`keep`, `unsent`) and goes out once the page is back.
+- A join that gets no hello within 10 seconds is given up and tried again.
+- A write that isn't confirmed yet is shown on top of what the server has, without the parts a later one has replaced (`lay`).
 - `netkeep.js` ([notes](netkeep.md)) shows "Connection lost. Reconnecting…"; `netrelay-config.js` loads it.
 - Closing the tab leaves the room at once (`pagehide`), not after 15 seconds, and a page the browser brings back (Back, or a restored tab) joins again by
   itself (`pageshow`). So a game on the relay must not leave the room itself on `pagehide`: it would come back to a dead room.
@@ -61,4 +62,5 @@ without it, with an older copy of `netrelay.js`.
 **4 KB.** The relay closes the connection on a message of more than 4096 bytes. `netrelay.js` cuts a bigger write into pieces, small fields first, and refuses
 a single field that is too big (`maxMessage`; before December 2026 it was sent again for ever, and that player was cut off several times a second). Keep any
 one field under about 3.5 KB. Tests: `.claude/scripts/online/tests/shared.mjs` (real browsers) and
-`_tests/netrelay.test.js` (quick, with a made-up server).
+`_tests/netrelay.test.js` (quick, with a made-up server; its last test does random writes on a line that keeps breaking. After a change here, run it
+with `SEEDS=5000`; `SEED=<n> SEEDS=1` repeats one that failed and lists its steps).
