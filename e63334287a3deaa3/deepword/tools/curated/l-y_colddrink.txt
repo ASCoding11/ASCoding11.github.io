@@ -287,3 +287,4 @@ Chilled water
 Spring water
 Mineral water
 Seltzer
+slushie|slush puppy

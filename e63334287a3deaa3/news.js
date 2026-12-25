@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.61', title: 'Deepword: 690 more everyday answers count', kind: 'fix',
+     tags: ['Deepword'], items: [
+      'Another 340 of the biggest questions got the same check: we typed 20,000 normal guesses, then added the fair ones they refused.',
+      'New ones include The Greatest Showman for a family movie, Luke Littler for a young star and Sausage and mash for a school lunch.',
+      'More British words count too, like a car\'s bonnet, a glove box, suncream and a programme at a game.']},
     {date: '2026-12-25', version: '2.233.60', title: 'Map rotation in Spanish', kind: 'fix',
      tags: ['Props vs Hunters'], items: [
       'In Spanish, the "Rotate" map choice in Props vs Hunters\' match settings now says "Rotar", like the maps next to it.']},

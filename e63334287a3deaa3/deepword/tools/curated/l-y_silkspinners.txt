@@ -43,3 +43,8 @@ Bagworm
 Funnel-web spider
 Ogre-faced spider
 Sari
+
+[add]
+Spider web|web
+Tie|silk tie
+Daddy longleg spider|daddy longlegs

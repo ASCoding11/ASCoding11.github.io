@@ -35,6 +35,8 @@ Dina Asher-Smith
 Faith Kipyegon
 Sebastian Coe
 --- 30
+Paula Radcliffe
+Kelly Holmes
 
 [gem]
 Emil Zátopek
@@ -45,3 +47,18 @@ Kathrine Switzer
 Kipchoge Keino
 Edwin Moses
 Cathy Freeman
+
+[add]
+Paula Radcliffe|Radcliffe
+Kelly Holmes
+Christine Ohuruogu|Ohuruogu
+Eric Liddell|Liddell
+David Weir
+Jonnie Peacock
+Eilish McColgan
+Liz McColgan
+Kriss Akabusi|Akabusi
+Ann Packer
+Brendan Foster
+Zharnel Hughes
+Matthew Hudson-Smith|Matt Hudson-Smith

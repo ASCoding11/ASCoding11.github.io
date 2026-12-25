@@ -35,6 +35,7 @@ Washing machine
 Coffee maker
 Alarm clock
 --- 30
+String trimmer
 
 [lure]
 Hoodie
@@ -450,7 +451,7 @@ Tile saw
 Wet saw
 Paint sprayer
 Wallpaper steamer
-String trimmer
+String trimmer|strimmer
 Edger
 Lawn edger
 Tiller
@@ -689,3 +690,11 @@ Ticket machine
 Parking meter
 Gas pump
 Charging pad
+Vacuum|hoover
+Curling iron|curling tongs
+Extension cord|extension lead
+Game controller|controller
+Amp|guitar amp
+Coffee maker|coffee machine
+Deep fryer|deep fat fryer
+Oven|cooker

@@ -35,6 +35,7 @@ Splash pad
 Catch
 Dodgeball
 --- 30
+Ball
 
 [lure]
 Spinner
@@ -85,7 +86,7 @@ Knotted rope
 Rock wall
 Bouldering rock
 Climbing boulder
-Climbing tower
+Climbing tower|tower
 Spider web climber
 Rope pyramid
 Climbing pyramid
@@ -843,3 +844,9 @@ Field day
 Sports day
 Fun run
 Color run
+Ball
+Zip line|zip wire
+Cargo net|net|scramble net
+Playhouse|Wendy house
+Soccer goal|goal posts
+Jump rope|skipping rope

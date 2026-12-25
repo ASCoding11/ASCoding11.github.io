@@ -196,6 +196,10 @@ Sheepdog trials
 Barn hunt
 Scent work
 Disc dog
+australian rules football|Australian rules
+bmx racing|BMX
+Speed climbing|climbing
+Snowboard slalom|snowboarding
 
 [drop]
 color run

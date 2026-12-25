@@ -280,7 +280,7 @@ Hacky sack
 Jianzi
 Kick ball
 Dodgeball
-Ultimate frisbee|ultimate
+Ultimate frisbee|ultimate|frisbee
 Rugby
 Rugby sevens
 Australian rules football|aussie rules
@@ -746,6 +746,9 @@ Alcatraz swim
 Catalina Channel swim
 Cook Strait swim
 Polar bear swim
+Diving
+push-ups|press ups
+soccer|football
 
 [drop]
 variable weight apnea

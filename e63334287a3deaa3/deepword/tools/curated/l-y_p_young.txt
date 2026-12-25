@@ -30,6 +30,8 @@ Jacob Tremblay
 McKenna Grace
 Conan Gray
 Ice Spice
+Luke Littler
+Greta Thunberg
 
 [gem]
 Auliʻi Cravalho
@@ -119,3 +121,6 @@ IShowSpeed|i show speed
 YoungBoy Never Broke Again|nba youngboy|youngboy
 Khaby Lame
 Sombr
+Greta Thunberg
+Luke Littler
+Declan McKenna

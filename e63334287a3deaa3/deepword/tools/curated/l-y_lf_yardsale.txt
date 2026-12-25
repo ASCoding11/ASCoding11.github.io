@@ -37,6 +37,8 @@ Dresser
 --- 30
 Silverware
 Knickknacks
+Junk
+Cups
 
 [lure]
 Puzzles with missing pieces
@@ -71,3 +73,5 @@ Silverware|Cutlery
 Knickknacks|Bric-a-brac|bric a brac
 Fishing poles|Fishing rod|fishing rods
 Dishes|China
+Cups|cup
+Junk|clutter
