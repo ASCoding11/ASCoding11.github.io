@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.230.22', title: 'Gridpop: see your rank right after a game', kind: 'fix',
+     tags: ['Gridpop'], items: [
+      'The end card has a Leaderboard button, and on a computer there is a trophy in the top bar.',
+      'The Ranked switch is in the pause card, so nothing covers the key tips or your pieces, and the tips are bigger.']},
     {date: '2026-12-25', version: '2.230.21', title: 'Hotspot: nothing covers your keys any more', kind: 'fix',
      tags: ['Hotspot'], items: [
       'The Leaderboard and Ranked buttons no longer sit on the letter keys, the guess box or the far-to-near colour key.',

@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Gridpop: see your rank right after a game": "Gridpop: mira tu puesto justo al terminar",
+    "Gridpop": "Gridpop",
+    "The end card has a Leaderboard button, and on a computer there is a trophy in the top bar.": "La tarjeta final tiene un botón de Tabla de posiciones, y en la computadora hay un trofeo en la barra de arriba.",
+    "The Ranked switch is in the pause card, so nothing covers the key tips or your pieces, and the tips are bigger.": "El interruptor Con ranking está en la tarjeta de pausa, así que nada tapa la ayuda de teclas ni tus piezas, y la ayuda es más grande.",
     "Hotspot: nothing covers your keys any more": "Hotspot: ya nada tapa tus teclas",
     "Hotspot": "Hotspot",
     "The Leaderboard and Ranked buttons no longer sit on the letter keys, the guess box or the far-to-near colour key.": "Los botones de la Tabla de posiciones y de Con ranking ya no quedan encima de las letras, del cuadro para adivinar ni de la escala de colores de lejos a cerca.",
