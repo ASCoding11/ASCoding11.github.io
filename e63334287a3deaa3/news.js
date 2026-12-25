@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.217', title: 'Sloped: play with a controller', kind: 'feature',
+     tags: ['Sloped'], items: [
+      'The stick steers as finely as a dragged thumb',
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
     {date: '2026-12-24', version: '2.216', title: 'Asteroid Run: play with a controller', kind: 'feature',
      tags: ['Asteroid Run'], items: [
       'On phones, one thumb slides between the two arrows without lifting',

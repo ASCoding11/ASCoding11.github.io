@@ -7,6 +7,12 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Sloped: play with a controller": "Sloped: juega con un control",
+    "Sloped": "Sloped",
+    "The stick steers as finely as a dragged thumb": "La palanca gira con la misma finura que un dedo al arrastrar",
+    "Plug in an Xbox, PlayStation or Nintendo controller and play, menus included": "Conecta un control de Xbox, PlayStation o Nintendo y juega, también en los menús",
+    "The pause menu lists every button by the name on your own controller": "El menú de pausa muestra cada botón con el nombre que lleva en tu control",
+    "Keys no longer stick after a Cmd shortcut on a Mac": "Las teclas ya no se quedan pulsadas después de un atajo con Cmd en un Mac",
     "Asteroid Run: play with a controller": "Asteroid Run: juega con un control",
     "Asteroid Run": "Asteroid Run",
     "On phones, one thumb slides between the two arrows without lifting": "En el móvil, un solo pulgar pasa de una flecha a la otra sin levantarse",
