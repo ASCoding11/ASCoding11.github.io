@@ -73,6 +73,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Public room · the others keep climbing. Your run is saved where you stand.': 'Sala pública · los demás siguen subiendo. Tu partida se guarda donde estás.',
   'Room {r} · the others keep climbing. Your run is saved where you stand.': 'Sala {r} · los demás siguen subiendo. Tu partida se guarda donde estás.',
   'The clock is stopped. Your run is saved where you stand.': 'El reloj está detenido. Tu partida se guarda donde estás.',
+  'The climbers move like real people: motion capture from Microsoft Rocketbox, Quaternius, the CMU Graphics Lab (mocap.cs.cmu.edu) and the 100STYLE dataset by Ian Mason.': 'Los escaladores se mueven como personas reales: captura de movimiento de Microsoft Rocketbox, Quaternius, el CMU Graphics Lab (mocap.cs.cmu.edu) y el conjunto 100STYLE de Ian Mason.',
   'Look speed': 'Velocidad de la cámara', 'Quality': 'Calidad', 'Fast': 'Rápida', 'Pretty': 'Linda', 'Invert look': 'Invertir cámara', 'Camera follows you': 'La cámara te sigue', 'Owner perks': 'Ventajas de dueño', 'Off': 'No', 'On': 'Sí',
   'Screen': 'Pantalla', 'Full screen': 'Pantalla completa', 'Leave full screen': 'Salir de pantalla completa', 'Language': 'Idioma',
   'Start over?': '¿Empezar de nuevo?', "You'll go back to the street with the clock at zero. Your best height and best time stay.": 'Vas a volver a la calle con el reloj en cero. Tu altura récord y tu mejor tiempo se mantienen.',
