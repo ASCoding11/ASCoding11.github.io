@@ -28,10 +28,14 @@
     var qm = /[?&]q=(low|medium|high)/.exec(location.search), name = qm ? qm[1] : TL.settings.quality;
     return Q[name] ? name : TL.touch ? 'low' : 'medium';
   };
+  // How many dots to a point of the page. The table's numbers are for a computer's window; a phone's is so small that .85 of it is a picture 330 dots high, blown up
+  // four times over. So there a number of dots is given and not a share: 620 000, still fewer than a small laptop draws. (../autores.js takes from it where it is too much)
+  function dots() { var n = Math.max(1, window.innerWidth * window.innerHeight), k = TL.touch && R.qname === 'low' ? M.clamp(Math.sqrt(620000 / n), R.q.pr, 1.6) : R.q.pr; return Math.min(window.devicePixelRatio || 1, k); }
   R.init = function (canvas) {
     var name = R.qname = R.pick(); R.q = Q[name];
     var r = R.renderer = new T.WebGLRenderer({ canvas: canvas, antialias: name === 'low' && !TL.touch, powerPreference: 'high-performance', stencil: false, preserveDrawingBuffer: TL.test });
-    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, R.q.pr));
+    r.debug.checkShaderErrors = TL.test;   // asking whether a shader is all right waits until it is built: only the tests want to know
+    r.setPixelRatio(dots());
     R.aniso = Math.min(r.capabilities.getMaxAnisotropy ? r.capabilities.getMaxAnisotropy() : 4, R.q.aniso);
     r.outputEncoding = T.sRGBEncoding; r.toneMapping = T.ACESFilmicToneMapping;
     r.shadowMap.enabled = R.q.shadow > 0; r.shadowMap.type = T.PCFSoftShadowMap; r.info.autoReset = false;
@@ -50,9 +54,10 @@
     var later = function () { R.resize(); setTimeout(R.resize, 150); setTimeout(R.resize, 500); };
     window.addEventListener('resize', later); window.addEventListener('orientationchange', later); if (window.visualViewport) visualViewport.addEventListener('resize', later);
   };
-  R.setQuality = function (name) { TL.settings.quality = name; TL.saveSettings(); location.reload(); };
+  R.setQuality = function (name) { TL.settings.quality = name; TL.saveSettings(); if (R.pick() === R.qname) return; TL.Menu.keep(); location.reload(); };   // (needs a fresh page: it comes back to the save point)
   R.resize = function () {
-    var w = window.innerWidth, h = window.innerHeight; if (w === R.vw && h === R.vh) return;
+    var w = window.innerWidth, h = window.innerHeight; if (w < 2 || h < 2 || w === R.vw && h === R.vh) return;   // (a window that is put away can have no size at all: 0 divided by 0 would end up in everything)
+    var k = dots(); if (Math.abs((R.renderer.__want || k) - k) > .04) R.renderer.setPixelRatio(k);
     R.vw = w; R.vh = h; R.renderer.setSize(w, h, false); R.camera.aspect = w / h; R.camera.updateProjectionMatrix(); TL.emit('resize', w, h);
   };
 
@@ -293,7 +298,7 @@
   }
   var _bs = new T.Vector2();
   R.draw = function (dt) {
-    var r = R.renderer, P = R.post, i; r.info.reset(); R.frame++; R.time += dt; R.flash.multiplyScalar(Math.exp(-dt * 9)); R.cloudU.uCloudT.value += dt; lightning(dt);
+    if (R.lost) return; var r = R.renderer, P = R.post, i; r.info.reset(); R.frame++; R.time += dt; R.flash.multiplyScalar(Math.exp(-dt * 9)); R.cloudU.uCloudT.value += dt; lightning(dt);
     // far rigs and people cast the shadow of their simpler model: R.lodSwap holds functions(before) that swap and swap back
     if (!P) { r.setRenderTarget(null); r.render(R.scene, R.camera); }
     else {
@@ -306,6 +311,8 @@
     }
     R.stats.calls = r.info.render.calls; R.stats.tris = r.info.render.triangles;
   };
+  // the phone gave the graphics back: three.js makes its own things again, but what was drawn into a picture (what shiny things mirror) is gone
+  R.back = function () { R.envRT = null; R.pmrem = new T.PMREMGenerator(R.renderer); if (R.atmos) { R.makeEnv(); R.warm(); } };
   // one frame with every hidden thing shown, so shaders compile behind the loading screen and not mid-fight
   R.warm = function () {
     var hidden = []; R.scene.traverse(function (o) { if (!o.visible && !o.userData.noWarm) { hidden.push(o); o.visible = true; } });
