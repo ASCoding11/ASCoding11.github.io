@@ -438,6 +438,21 @@ and a knockout topples over as before. Against the sine curves it replaced: the 
 instead of 18, a planted foot stays put (it slipped 1.1 cm a picture), and nothing goes under the ground (3 cm
 before); one character costs about 0.001 ms more.
 
+**Winning and being knocked out (December 2026):** when a match is over, whoever has won (each of the winning team in Duos
+and Trios; in Box Fights and Zone Wars only after the last round, `MS.fin`) puts the gun away, leaps with both arms up and
+dances until the lobby (`cheerPose`). The leap and the two dances are motion capture from MotionKit (`jumpHigh`,
+`danceSilly`, `danceChicken`), kept as rows of numbers in `cheer.js`; the match's seed picks the dance, so every screen shows the
+same one. A victory pose from the Locker comes first. `cheerCamera` brings the view round to the front of them, to the side
+with the most room and no team-mate in the way (walled in on all sides it stays behind; far off it cuts), with confetti
+(one instanced mesh, 150 strips, 70 on Fast and touch screens). `camTarget` gives everyone out of the match the winner to look at. The
+end screen waits 4.6 s (`CHEER_END`; 2.8 s when nobody won) and, on a wide screen, stands on the left with the winner beside
+it (`#end.hero`). Meanwhile a winner's controls do nothing but the pause menu, and the rest of the HUD is hidden (`#hud.cheer`).
+Knocked out, half a second on your own fall and then the view turns to whoever did it and closes in on them if they are in sight
+(`killCam`, until 2.9 s), with their name showing through walls; the message says the weapon and the distance, and the end screen
+also what they had left (`gotMe`). In Duos and Trios this is only for a shot that puts you straight out, not for bleeding out.
+Reduced motion: arms up without the leap or dance, no confetti, and the camera cuts. **It is all drawing:** nothing is sent, the
+result, stats and rating are written exactly when they were before, and a page without `cheer.js` simply skips it.
+
 **Where a shot came from (`hitFrom`, `drawFrom`):** each of the last four players who hit you gets a red curve on a ring
 round the crosshair (up is ahead, down is behind you), wider for a harder hit, gone after 1.5 s. It points at the spot the
 shot was fired from and turns as you turn, but doesn't follow the shooter, so it can't be used to track somebody. The storm
