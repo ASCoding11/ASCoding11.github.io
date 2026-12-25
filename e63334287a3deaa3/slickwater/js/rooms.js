@@ -424,6 +424,7 @@
   // the mirror picture and the light grid, mixed from the lamps that are on and the daylight there is. The daylight never stands still, so this is done
   // again only when it has moved by a fiftieth or so, and a slice in each picture: nobody sees which one it came in
   var EX = null, SL = 8, ROWS = 8192 / SL;
+  X.day = function () { return E.uRmD.value.toArray(); };   // (for the tests)
   function levels(r) { var d = E.uRmD.value; return [r.la * X.K.lamp, r.lb * X.K.lamp, d.x, d.y, d.z]; }
   function moved(a, b) { if (!a) return true; for (var i = 0; i < 5; i++) if (Math.abs(a[i] - b[i]) > 0.004 + 0.02 * Math.max(a[i], b[i])) return true; return false; }
   function mixLight(r, all) {
@@ -435,14 +436,17 @@
     if (m.at === SL) { r.envT.needsUpdate = true; r.boxU.value[11] = m.sum / Math.max(1, m.w) * 1.9; }   // (about the light on a middling wall, for how much a spot in shade mirrors)
     return true;
   }
-  var volOf = null, volB = null, vj = null;
+  var volOf = null, volB = null, vj = null, volK = null, TOP = 1;
+  function sq(v) { return v < 0 ? -v * v : v * v; }
   function useVol(r) {   // the grid of the room that is nearest goes on the graphics card: three colours of four numbers each, one of the twelve in a picture
     var u = U.uRm.value; if (!r) { u[7] = 0; volOf = vj = null; return; }
     var n = r.head.vol.n; if (volOf !== r) {   // (where the room lies, at once: its mirrors need that. u[7]: whether the grid is in, for people)
       volOf = r; vj = null; u.set([r.x, r.z, r.c, r.s, r.vlo[0], r.vlo[1], r.vlo[2], 0, r.vhi[0], r.vhi[1], r.vhi[2], 0, n[0] / VX, n[1] / VY, n[2] / (VZ * 3), 0, 1 / VX, 1 / VY, 1 / (VZ * 3), 0].concat(r.side, r.fl - FLOOR)); }
     if (!vj || vj.at === 12) { var v = levels(r); if (vj && !moved(vj.v, v)) return; vj = { v: v, at: 0 }; }
     var N = r.volN, s = r.vol, m = r.head.vol.m / 16129, a = vj.v[0] * m, b = vj.v[1] * m, ch = vj.at / 4 | 0, q = vj.at % 4, dc = vj.v[2 + ch] * m, oa = (ch * 4 + q) * N, ob = ((ch + 3) * 4 + q) * N, od = (24 + q) * N; if (!volB || volB.length < N * 4) volB = new Uint16Array(N * 4);
-    for (var i = 0; i < N; i++) { var A = s[oa + i], B = s[ob + i], C = s[od + i]; volB[i * 4 + q] = half((A < 0 ? -A * A : A * A) * a + (B < 0 ? -B * B : B * B) * b + (C < 0 ? -C * C : C * C) * dc); }
+    // right under a lamp it is many times as bright as anywhere else in a room, and black hair would be blond there: above TOP it only creeps on (volK: what each place keeps of its light)
+    if (!vj.at) { if (!volK || volK.length < N) volK = new Float32Array(N); for (var j = 0; j < N; j++) { var l = 0; for (var c = 0; c < 3; c++) l = Math.max(l, sq(s[c * 4 * N + j]) * a + sq(s[(c + 3) * 4 * N + j]) * b + sq(s[24 * N + j]) * vj.v[2 + c] * m); volK[j] = l > TOP ? (TOP + 0.6 * (1 - Math.exp((TOP - l) / 1.6))) / l : 1; } }
+    for (var i = 0; i < N; i++) volB[i * 4 + q] = half((sq(s[oa + i]) * a + sq(s[ob + i]) * b + sq(s[od + i]) * dc) * volK[i]);
     if (q === 3) withTex(U.tRmVol.value, function (gl, k) { gl.pixelStorei(gl.UNPACK_ALIGNMENT, 2); gl.texSubImage3D(k, 0, 0, 0, ch * VZ, n[0], n[1], n[2], gl.RGBA, gl.HALF_FLOAT, volB.subarray(0, N * 4)); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4); }, R.renderer.getContext().TEXTURE_3D);
     if (++vj.at === 12) u[7] = 1; else if (X.now || RP.G.loading) useVol(r);
   }
