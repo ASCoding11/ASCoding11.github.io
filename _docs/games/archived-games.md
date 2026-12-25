@@ -84,6 +84,8 @@ buying again.
   kart (`WALL`, 15 m from the middle), and nothing else may stand nearer. The N64 look (the default) bakes the karts
   to sprites, uses the plainer scenery and keeps painted strips for barriers. The game writes colours straight to
   the screen, so it sets `MK.linear = false`.
+- **Quarry's saved worlds.** The list is `quarry:worlds` and each world `quarry:w:<id>`. A world that can't be read stays closed (`store.broken`),
+  because opening it would save an empty one over it. Any other value that can't be read is copied to `<key>:bak` first.
 - **Quarry's models (December 2026).** Everything alive in Quarry is made in `quarry/creatures.js`
   (`QuarryModels({ THREE })`, called `Art` in `index.html`): the eleven creatures and the Void Wyrm, the miners,
   your own gloved hand, the helper drone, arrows and other shots, the End crystals and XP orbs. Shapes are boxes
