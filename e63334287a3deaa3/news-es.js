@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Leaf Sweep: no more slow motion": "Leaf Sweep: se acabó la cámara lenta",
+    "Leaf Sweep": "Leaf Sweep",
+    "On a slow computer, walking and the leaves keep their normal speed instead of going into slow motion.": "En un ordenador lento, al caminar y mover hojas el juego mantiene su velocidad normal en vez de ir a cámara lenta.",
+    "The title menu is ready a little sooner.": "El menú del título está listo un poco antes.",
     "Flood Crew: starts sooner and runs lighter": "Flood Crew: empieza antes y pesa menos",
     "Flood Crew": "Flood Crew",
     "Press Play and you're in the water sooner: your first job is built while the title is up.": "Pulsa Jugar y estarás antes en el agua: tu primer trabajo se construye mientras ves el título.",

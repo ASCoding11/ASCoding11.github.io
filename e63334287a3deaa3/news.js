@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.230.51', title: 'Leaf Sweep: no more slow motion', kind: 'fix',
+     tags: ['Leaf Sweep'], items: [
+      'On a slow computer, walking and the leaves keep their normal speed instead of going into slow motion.',
+      'The title menu is ready a little sooner.']},
     {date: '2026-12-25', version: '2.230.50', title: 'Flood Crew: starts sooner and runs lighter', kind: 'fix',
      tags: ['Flood Crew'], items: [
       'Press Play and you\'re in the water sooner: your first job is built while the title is up.',
