@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.188.38', title: 'Chromaflage: the paint tools are up front on phones', kind: 'fix',
+     tags: ['Chromaflage'], items: [
+      'Brush, Pick, Fill all and Undo now sit at the top of the Paint studio, so you can match a wall before time runs out.',
+      'Play again stays in reach on a sideways phone, and Controls lists the touch buttons.',
+      'Connection messages scroll into view instead of hiding below the screen.']},
     {date: '2026-12-24', version: '2.188.37', title: 'Props vs Hunters: you can read the scores again', kind: 'fix',
      tags: ['Props vs Hunters'], items: [
       'Names, finds and points on the Scores panel are dark on cream, on phones and computers.',

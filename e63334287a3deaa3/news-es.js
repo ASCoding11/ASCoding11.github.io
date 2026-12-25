@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Chromaflage: the paint tools are up front on phones": "Chromaflage: las herramientas de pintura van primero en el móvil",
+    "Chromaflage": "Chromaflage",
+    "Brush, Pick, Fill all and Undo now sit at the top of the Paint studio, so you can match a wall before time runs out.": "Pincel, Tomar, Rellenar y Deshacer ahora están arriba en el Taller de pintura, para igualar una pared antes de que acabe el tiempo.",
+    "Play again stays in reach on a sideways phone, and Controls lists the touch buttons.": "Jugar otra vez queda a mano con el móvil en horizontal, y Controles muestra los botones táctiles.",
+    "Connection messages scroll into view instead of hiding below the screen.": "Los mensajes de conexión aparecen a la vista en lugar de quedar debajo de la pantalla.",
     "Props vs Hunters: you can read the scores again": "Props vs Hunters: las puntuaciones se leen otra vez",
     "Props vs Hunters": "Props vs Hunters",
     "Names, finds and points on the Scores panel are dark on cream, on phones and computers.": "Los nombres, hallazgos y puntos del panel de puntuaciones se ven oscuros sobre crema, en móviles y computadoras.",
