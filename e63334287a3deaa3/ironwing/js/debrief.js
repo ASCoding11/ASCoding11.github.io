@@ -83,7 +83,7 @@
     gear: { '*': IW.byTouch('Lower the wheels before you land (G). Or hold L near the deck: auto-land lowers them for you.', 'Lower the wheels before you land: tap Gear. Or hold Land near the deck: auto-land lowers them for you.') },
     hard: { '*': 'Don\'t dive at the deck. Keep ON SLOPE showing, and leave a little throttle on until the wheels touch.' },
     wing: { '*': 'Get your wings level before you touch down. Line up early, two kilometres out, so there is nothing left to correct.' },
-    fast: { '*': 'Slow down earlier. Two kilometres out, bring the throttle down to about a third, and touch down with SPD near 220.' },
+    fast: { '*': 'Slow down earlier. Two kilometres out, bring the throttle down to about a third, and touch down near 220 km/h.' },
     nose: { '*': 'Lift the nose a little just before the wheels touch. The front of the aircraft should come down last.' },
     // ---- what you were guarding
     carrier: { '*': 'Go for the bombers and leave their fighters to your wingmen. Dive bombers come in at sixteen hundred metres: meet them up there, five kilometres out, not down by the ship.' },
