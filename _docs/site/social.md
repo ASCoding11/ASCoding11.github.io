@@ -14,7 +14,7 @@ first two names ("Dbomb, Esaf and 13 more"), which opens it when clicked. **Show
 unread private messages show as a count on Show everyone; open, the list shows everyone at full length (no scroll
 box, on computers and phones). The phone-only cut to the first few people (`PHONE_FEW`) is no longer used.
 
-**Redraws:** the panel's draw runs every time anyone online changes anything (each person's 15-second heartbeat
+**Redraws:** the panel's draw runs every time anyone online changes anything (each person's heartbeat, every 50 seconds,
 included), so the list, your badge row, your name card and the open drawer are only rebuilt when what they'd show
 actually changed (`swapIn` and `drawnSig` compare against what was built last time, ignoring avatar.js's clip-path
 ids, not against the page, because aisles.js and lang.js add to the drawn copy); and while a mouse button or finger
