@@ -20,6 +20,7 @@ Its notes have more detailed points on single areas; read them before touching t
 
 - Folder: `e63334287a3deaa3/wet-paint/`: `CREDITS.md`, `art/`, `basebody.html`, `cast.html`, `index.html`, `js/`, `load.webp`, `locker.css`, `museummodels.html`, `tests/`, `wp.css`
 - Docs: `_docs/games/wet-paint.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
+- Team: `.claude/teams/wet-paint.md` has who takes which part of this game when a job is big enough for a team (the `agent-team` skill).
 - Bots: its computer-controlled characters are on the smart bots plan, `_docs/site/smart-bots.md` (what every game's bots should do, the order the games go in, and what must stay as it is). Read it before changing how they decide.
 
 ## What it uses (detected from the code)

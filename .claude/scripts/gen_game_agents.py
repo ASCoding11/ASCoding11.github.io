@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""Generate one Claude Code subagent per game into .claude/agents/ (run: python3 .claude/scripts/gen_game_agents.py)."""
+"""Generate one Claude Code subagent per game into .claude/agents/, and the game's team plan into .claude/teams/
+(run: python3 .claude/scripts/gen_game_agents.py)."""
 import os, re, sys, glob
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 BR = 'e63334287a3deaa3'
 OUT = os.path.join(ROOT, '.claude', 'agents')
+TEAMS = os.path.join(ROOT, '.claude', 'teams')
 os.makedirs(OUT, exist_ok=True)
+os.makedirs(TEAMS, exist_ok=True)
 
 backroom_html = open(os.path.join(ROOT, BR, 'index.html'), encoding='utf-8').read()
 phone_html = open(os.path.join(ROOT, BR, 'm', 'index.html'), encoding='utf-8').read()
@@ -201,6 +204,190 @@ def agent_slug(name, folder):
     return s or folder
 
 
+# The parts a whole game is made of, for its team plan: (key, title, file names that belong to it, who takes it, skills).
+# A file goes to the first part whose words match the start of its name; the rest stay with the game's own agent.
+PARTS = [
+    ('words', 'Words and Spanish', r'es|lang|i18n|words?|text', 'a `checker` for the Spanish, the game\'s agent for new lines', []),
+    ('shop', 'Shop, locker and looks players pick', r'locker|shop|garage|store|cosmetics', 'a `builder`', ['game-ui-ux']),
+    ('sound', 'Sound and music', r'audio|sound|sfx|music', 'a `builder`', ['audio-design']),
+    ('online', 'Online play', r'net|mp|online|rooms?|relay|lobby', 'a `builder`, and it waits for an owner', []),
+    ('bots', 'Computer-controlled characters', r'ai|bots?|brain|choose|enemy|enemies|squad|flank|nerve|goals|crew|guards?',
+     'a `builder`', ['game-ai', 'ai-behavior-trees-utility-ai']),
+    ('screens', 'Controls, screens and phones', r'hud|ui|menus?|input|controls|touch|keys|title|howto|screens?',
+     'a `builder`', ['game-ui-ux', 'input-systems']),
+    ('levels', 'Levels, places and content', r'levels?|maps?|tracks?|places?|missions|worlds?|arenas?|courses?|stages?|ground|'
+     r'cover|bank|puzzles|data|hunts|animals|cars|isles|circuits', 'a `builder`, under the design lead', ['level-design']),
+    ('looks', 'Looks: models, textures and effects', r'models?|geo|tex|texgen|gfx|fx|looks?|art|body|cast|figure|shapes?|pix|'
+     r'render|post|sky|skyline|flora|fauna|fur|stones|props|scenery|view|draw|ragdoll|glove|arms|wounds|weather|cine|'
+     r'fighters|rider|gear|sleepers|kit|gunmodel|blast|basebody|guardwear|style|css',
+     'a `builder`, under the design lead', ['game-graphics', 'game-models']),
+]
+PART_TITLE = {p[0]: p[1] for p in PARTS}
+STORAGE_KEY = re.compile(r"localStorage\.(?:getItem|setItem)\(\s*['\"]([A-Za-z0-9:_.-]{3,40})['\"]")
+
+
+def split_parts(path):
+    """The game's own files, sorted into PARTS by name: {key: [files]} and the files left over."""
+    found, rest = {}, []
+    base = os.path.join(ROOT, path)
+    for full in sorted(glob.glob(os.path.join(base, '**', '*'), recursive=True)):
+        rel = os.path.relpath(full, base).replace(os.sep, '/')
+        if not os.path.isfile(full) or not rel.endswith(('.js', '.html', '.css', '.json')) or rel.startswith('tests/'):
+            continue
+        if rel.endswith(('.test.js', '-check.js')) or '/tools/' in '/' + rel:
+            continue
+        stem = re.split(r'[-._]', os.path.basename(rel).lower())[0]
+        top = rel.split('/')[0].lower() if '/' in rel else ''
+        # a folder named for a part (bank/, levels/) puts everything in it there; otherwise the file's own name decides
+        word = top if top not in ('', 'js', 'env') and any(re.fullmatch(p[2], top) for p in PARTS) else stem
+        key = next((p[0] for p in PARTS if re.fullmatch(p[2], word)), None)
+        if key:
+            found.setdefault(key, []).append(rel)
+        else:
+            rest.append(rel)
+    return found, rest
+
+
+def name_files(files, limit=8):
+    """A short list of files; a folder with many files is named once."""
+    out = []
+    for f in files:
+        top = f.split('/')[0] + '/' if '/' in f and f.split('/')[0] not in ('js', 'env') else f
+        if top not in out:
+            out.append(top)
+    more = len(out) - limit
+    return ', '.join('`%s`' % f for f in out[:limit]) + (' and %d more' % more if more > 0 else '')
+
+
+def old_teams():
+    """Team plans already written, by the game folder each one names: {path: [file names]}."""
+    out = {}
+    for f in sorted(glob.glob(os.path.join(TEAMS, '*.md'))):
+        m = re.search(r'^`([^`]+)/` · ', open(f, encoding='utf-8').read(), re.M)
+        if m:
+            out.setdefault(m.group(1), []).append(os.path.basename(f))
+    return out
+
+
+def team_plan(name, slug, path, folder, code, prefix, bots, three, uses):
+    """The team plan for one game: its parts, who takes each, the seats, the checks and what waits for an owner."""
+    found, rest = split_parts(path)
+    online = prefix is not None and 'Firebase' in ' '.join(uses)
+    has = {
+        'words': 'words' in found or 'lang.js' in code,
+        'shop': 'shop' in found or 'gameshop.js' in code,
+        'sound': 'sound' in found or 'AudioContext' in code,
+        'online': online,
+        'bots': bots or 'bots' in found,
+        'screens': True,
+        'levels': 'levels' in found or bool(re.search(r'\b(LEVELS|TRACKS|MAPS|COURSES|STAGES|MISSIONS|WORLDS|ARENAS)\b', code)),
+        'looks': True,
+    }
+    tests = sorted(os.path.relpath(f, os.path.join(ROOT, path)).replace(os.sep, '/')
+                   for f in glob.glob(os.path.join(ROOT, path, '**', '*.js'), recursive=True)
+                   if '/tests/' in f.replace(os.sep, '/') or f.endswith(('.test.js', '-check.js')))
+    one_file = sum(len(v) for v in found.values()) + len(rest) <= 4
+    L = ['# %s: team plan' % name, '',
+         '`%s/` · agent `%s` · notes `_docs/games/%s.md` · how teams run: `.claude/skills/agent-team/SKILL.md`' % (path, slug, folder), '',
+         'For the director (the main session), when a job on %s is big enough for a team. It covers the **whole game**: '
+         'rules, looks, levels, sound, online play, controls, words, and the characters the computer plays. Pick the parts '
+         'the job touches and leave the other seats empty. Written by `.claude/scripts/gen_game_agents.py` from the game\'s '
+         'files, so edits here are replaced the next time it runs: change the script, or the game.' % name, '']
+
+    L += ['## The parts of this game', '']
+    own = name_files(rest) if rest else '`index.html`'
+    L += ['- **Rules and structure:** %s. Taken by `%s`, the game\'s own agent, with anything no other part claims.' % (own, slug)]
+    for key, title, _, who, skills in PARTS:
+        if not has[key]:
+            continue
+        files = name_files(found[key]) if key in found else 'inside `index.html`' if one_file else 'spread through the files above'
+        extra = ''
+        if key == 'online' and prefix:
+            extra = ' Rooms under `rooms/%s-<code>`; test with two windows in one private room.' % prefix
+        if key == 'bots' and bots:
+            extra = ' On the smart bots plan, `_docs/site/smart-bots.md`.'
+        if key == 'looks' and not three:
+            title = 'Looks: drawing, layout and effects'
+        L += ['- **%s:** %s. Taken by %s.%s%s' % (title, files, who, extra,
+              (' Skills: %s.' % ', '.join('`%s`' % k for k in skills)) if skills else '')]
+    if three:
+        L += ['- **Speed:** frame rate and load time on a phone and on a slow laptop. Taken by a `builder`. Skills: '
+              '`game-performance`. No more than two browsers at once across the team.']
+    L += ['']
+    if one_file:
+        L += ['Nearly all of it is one file, so two agents can\'t edit at once: the build lead gives `index.html` to one '
+              'builder at a time, or gives each a worktree of their own and joins the parts.', '']
+
+    big = three or online
+    L += ['## Size', '']
+    if big:
+        L += ['- **Up to ten** when the job is a new mode or a major rebuild: %s is %s, which the `agent-team` skill counts '
+              'as intensive. Up to ten Haiku checkers on top.' % (name, ' and '.join(
+                  w for w, on in (('3D', three), ('played live online', online)) if on)),
+              '- **Up to four** for everything else, with up to three checkers.']
+    else:
+        L += ['- **Up to four**, with up to three Haiku checkers. It is neither 3D nor played live online, so it only counts '
+              'as intensive when an owner says so.']
+    L += ['- A small fix, a text change or a question gets no team: `%s` alone.' % slug, '']
+
+    seats = [('Build lead', '`build-lead`', 'Opus', 'the plan, who owns which file, whether a part is good enough to hand on'),
+             ('Quality lead', '`quality-lead`', 'Fable', 'how it is tested, measuring before anything changes, whether it passes'),
+             ('Design lead', '`design-lead`', 'Opus', 'the look, the feel, the levels and the words, when the job changes them'),
+             ('The game', '`%s`' % slug, 'Sonnet', 'rules and structure, and every part without a seat of its own')]
+    order = [('looks', 'Looks'), ('levels', 'Levels and places'), ('online', 'Online play'), ('bots', 'Bots'),
+             ('sound', 'Sound'), ('screens', 'Controls and phones')]
+    taken = [(t, k) for k, t in order if has[k] and (k in found or k in ('online', 'bots') or (k == 'looks' and three))][:4]
+    for t, k in taken:
+        seats.append((t, '`builder`', 'Sonnet', PART_TITLE[k][0].lower() + PART_TITLE[k][1:]))
+    seats.append(('First-time player', '`builder`', 'Sonnet', 'plays it as a beginner on a phone and a laptop, without having seen the work'))
+    seats.append(('Reviewer', '`reviewer`', 'Opus', 'reads the finished change fresh, last, and changes nothing'))
+    L += ['## The seats', '', '| Seat | Agent | Model | Takes |', '|---|---|---|---|']
+    L += ['| %s | %s | %s | %s |' % s for s in (seats if big else seats[:2] + [seats[3], seats[-1]])]
+    L += ['']
+    if big:
+        L += ['For a job of four, keep the build lead, the quality lead, `%s` and the reviewer; the design lead takes the '
+              'reviewer\'s seat when looks, levels or words are the main thing.' % slug, '']
+    else:
+        L += ['The design lead takes the reviewer\'s seat when looks, levels or words are the main thing.', '']
+    checks = ['the notes and `README.md` match the change', 'the rules in `CLAUDE.md` are kept']
+    if has['words']:
+        checks.insert(0, 'every new line has its Spanish')
+    if tests:
+        checks.insert(0, 'the tests below still pass')
+    L += ['Checkers (`checker`, Haiku) carry out checks a lead designed: %s.' % '; '.join(checks), '']
+
+    L += ['## How to check it', '']
+    if tests:
+        in_dir = [t for t in tests if t.startswith('tests/')]
+        named = (['`tests/` (%d files)' % len(in_dir)] if in_dir else []) + ['`%s`' % t for t in tests if t not in in_dir][:6]
+        L += ['- Its own tests: %s. The notes say which run with `node` alone and which need the site served.' % ', '.join(named)]
+    else:
+        L += ['- It has no tests of its own yet. The quality lead writes what proves the change before anyone builds.']
+    L += ['- Serve the repo (`python3 -m http.server` from the root) and open `/%s/` at a laptop size, a phone upright and a '
+          'phone sideways with touch on; no errors in the console.' % path]
+    if online:
+        L += ['- Two windows in one private room: both see each other move smoothly, and a guest joining late sees the same match.']
+    L += ['']
+
+    waits = []
+    if online:
+        waits.append('what is sent between players, rooms and hosts (prefix `%s`)' % prefix)
+    keys = sorted(set(STORAGE_KEY.findall(code)))
+    if keys:
+        waits.append('saved data (%s%s)' % (', '.join('`%s`' % k for k in keys[:5]), ' and more' if len(keys) > 5 else ''))
+    if 'stats.js' in code:
+        waits.append('its stats and leaderboard rows')
+    L += ['## What waits for an owner', '']
+    if waits:
+        L += ['A change to any of these is reviewed with `/code-review`, shown to an owner and merged only on their go-ahead, '
+              'as `CLAUDE.md` says: %s. Everything else merges once it is tested.' % '; '.join(waits), '']
+    else:
+        L += ['Nothing in this game is shared between players or saved in a way the script could see, so a tested change '
+              'merges. If the job adds online play, sign-in or saved progress, that part waits for an owner.', '']
+    L += ['Only the director commits, opens the one pull request and merges. `.claude/agents/%s.md` has what must stay true.' % slug, '']
+    return '\n'.join(L)
+
+
 games = []
 for folder in ['hype-cycle-exchange', 'boxed']:
     games.append((folder, folder, False))
@@ -209,6 +396,7 @@ for d in sorted(os.listdir(os.path.join(ROOT, BR))):
         games.append((d, '%s/%s' % (BR, d), True))
 
 before = old_agents()
+teams_before = old_teams()
 on_plan = smart_bots()
 plan_found = set()
 written, by_hand, renamed = [], [], []
@@ -221,9 +409,10 @@ for folder, path, backroom in games:
     slug = agent_slug(name, folder)
     if folder == 'backrooms-1v1':
         slug = 'backrooms'
-    if folder in BY_HAND or any(hand for _, hand in before.get(path, [])):
-        by_hand.append((slug, name, path))   # somebody rewrote this one by hand: leave it exactly as it is
-        continue
+    hand = folder in BY_HAND or any(h for _, h in before.get(path, []))
+    if hand:
+        by_hand.append((slug, name, path))   # somebody rewrote this agent by hand: leave it exactly as it is
+        slug = ([o[:-3] for o, _ in before.get(path, [])] or [slug])[0]   # and its team plan goes by the name it has
     code = game_code(path)
     archived = folder in ARCHIVED
     preview = bool(text and 'preview, admin page only' in text)
@@ -345,6 +534,8 @@ for folder, path, backroom in games:
     else:
         lines += ['- Public game: full card in `projects/index.html` and an entry in `sitemap.xml`; it also has a tile on the phone page.']
     bots = name.lower() in on_plan
+    lines += ['- Team: `.claude/teams/%s.md` has who takes which part of this game when a job is big enough for a team '
+              '(the `agent-team` skill).' % slug]
     if bots:
         plan_found.add(name.lower())
         lines += ['- Bots: its computer-controlled characters are on the smart bots plan, `_docs/site/smart-bots.md` (what every '
@@ -416,6 +607,13 @@ for folder, path, backroom in games:
     lines += ['When you finish, report what you changed (files and why), how you tested it, and anything you could not '
               'do or that Arjun needs to decide.', '']
 
+    open(os.path.join(TEAMS, slug + '.md'), 'w', encoding='utf-8').write(
+        team_plan(name, slug, path, folder, code, prefix, bots, 'three.js' in ' '.join(uses), uses))
+    for old in teams_before.get(path, []):
+        if old != slug + '.md':
+            os.remove(os.path.join(TEAMS, old))
+    if hand:
+        continue
     fn = os.path.join(OUT, slug + '.md')
     open(fn, 'w', encoding='utf-8').write('\n'.join(lines))
     written.append((slug, name, path, prefix))

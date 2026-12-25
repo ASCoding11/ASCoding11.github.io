@@ -67,7 +67,7 @@ Opus and Fable do the thinking, Sonnet and Haiku do the work that uses the most 
 Agents can't launch other agents. The director launches everyone; after that, leads run their people with `SendMessage`,
 which also wakes an agent that has finished, with its memory intact.
 
-1. **Director:** write the project folder in the scratchpad, `team/<project>/`: `BRIEF.md` (the goal in one sentence, what players
+1. **Director:** for a game, read its team plan first (see Each game's team plan). Write the project folder in the scratchpad, `team/<project>/`: `BRIEF.md` (the goal in one sentence, what players
    will notice, what must not break, who owns which files, limits of the machine) and `TEAM.md` (each role, agent ID,
    files, and who they report to). Tell the owner the plan in one sentence and start.
 2. **Leads first:** launch them with the brief. Each writes its part of the plan: tasks small enough for one agent, the files each
@@ -82,6 +82,26 @@ which also wakes an agent that has finished, with its memory intact.
    Faults go to the build lead, and only the parts that changed are tested again.
 7. **Director:** check the important claims again personally, run the final tests, then commit, open the one pull request and merge under
    the rules in `CLAUDE.md`.
+
+## Each game's team plan
+
+Every game has a team plan, `.claude/teams/<game>.md`, under the same name as its agent (Arjun, December 2026: a team is for
+editing the whole game, not one part of it). It lists the parts that game is made of (rules, looks, levels, sound, online play,
+controls, words, shop, the characters the computer plays) with the files in each, who takes each part, the seats for a job of ten
+and of four, the game's own tests, and what waits for an owner. The director starts `BRIEF.md` and `TEAM.md` from it, keeps the
+seats the job needs and leaves the rest empty. The plans are written by `.claude/scripts/gen_game_agents.py` with the agents, so
+change the script or the game, not the plan.
+
+## As a workflow
+
+`/game-team` (`.claude/workflows/game-team.js`) runs a game's team as a dynamic workflow, where a script holds the order in place
+of messages between agents: `/game-team glidepuck: add a tournament mode`, or with `{"game": ..., "job": ...}`. The game is the
+name of its team plan. The build lead plans from the team plan, the quality lead measures how things are, one specialist builds
+each task (tasks that share a file take turns), the quality lead tests the whole and sends faults back to their own task up to
+twice, and a fresh reviewer reads the change. It returns one report and commits nothing: step 7 below is still the director's.
+A workflow's agents can't message each other, so there are no scores or cuts in it; the director reads the report and the work.
+Use the Agent tool as above when leads need to go back and forth with their people, and the workflow when the job splits cleanly
+into parts. `node .claude/scripts/game_team_check.mjs` checks the script's steps without Claude Code.
 
 ## Scores and cuts
 

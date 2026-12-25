@@ -17,6 +17,7 @@ Its notes have more detailed points on single areas; read them before touching t
 - Folder: `e63334287a3deaa3/ebbwork/`: `STORIES.md`, `core.js`, `es.js`, `game.js`, `hands.js`, `index.html`, `kit.js`, `locker.js`, `models.js`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`, `stories/`, `surfaces.js`, `things.js`
 - Docs: `_docs/games/ebbwork.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and thumbnail `e63334287a3deaa3/m/thumbs/ebbwork.jpg`.
+- Team: `.claude/teams/flood-crew.md` has who takes which part of this game when a job is big enough for a team (the `agent-team` skill).
 
 ## What it uses (detected from the code)
 
