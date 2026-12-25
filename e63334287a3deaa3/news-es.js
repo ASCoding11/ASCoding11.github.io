@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Web Apps loads faster on sharp screens": "Web Apps carga más rápido en pantallas nítidas",
+    "Web Apps": "Web Apps",
+    "On a MacBook or other Retina screen, the Web Apps page is now about a third smaller to download, and looks the same.": "En un MacBook u otra pantalla Retina, la página Web Apps ahora ocupa cerca de un tercio menos de descarga y se ve igual.",
     "Explore's list opens faster on sharp screens": "La lista de Explore abre más rápido en pantallas nítidas",
     "Explore": "Explore",
     "On a MacBook or other Retina screen, the pictures on the Explore page are now about a quarter of the download, and look the same.": "En un MacBook u otra pantalla Retina, las imágenes de la página Explore ahora ocupan cerca de una cuarta parte de la descarga y se ven igual.",
