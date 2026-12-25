@@ -47,6 +47,33 @@ your ball: `MAT.town`), grass and flowers a third, and only what moves is a mesh
 calls a frame with shadows. Phones get plainer shapes (`low`), and so does a computer that had to drop to a blurry
 picture to keep up (`putterby:light`, set from `AutoRes.scale` in `buildHole`).
 
+**Speed (December 2026).** The menu works as soon as the page's script has run; the garden behind it is made afterwards, a
+few milliseconds at a time. Everything in `garden.js` that takes long is a job, a generator that stops often:
+`prepare` (the light in the gloss, asking for the shaders, the pictures, the far hills), `hole` (one hole) and `first`
+(the first hole drawn once into a single dot, a few things at a time, so the graphics card has it all). `GARDEN.run(job,
+ms)` carries on with one, and `run(job, Infinity)` finishes it at once. In `index.html`, `getReady` runs them until
+`ready`; someone who presses Play before that sees "Setting out the garden…" (`#loading`) and can't putt yet
+(`canAim`). `ahead` makes the next hole early: on the menu the first one of the course picked, then the next one
+while a score is up. `buildHole` puts that one up, or makes the hole on the spot if it is another. What must not
+break:
+- the pictures share one list of random numbers (`rt`) and the far hills another, so keep their order; anything that
+  adds shapes between two `yield`s must leave `parts` as it found it;
+- a hole made early was made from its own copy of the hole's numbers, so `show` points its moving parts and bumpers
+  at the copy being played;
+- a new material for the course goes in `MAT` (or in `prepare`'s second argument), or its shader is only made when it
+  is first seen. The copies in `kept` stop three.js throwing shaders away between holes;
+- things are drawn front to back (`LATER`: the hole, the far hills, the lawn, then the sky, pushed to the very back),
+  and shadows are read from a depth picture, which the graphics card blends four dots at a time (`depthToo`; the same
+  soft edge as three.js makes with sixteen). Only one light may cast shadows, or it goes back to the old way;
+- behind the menu and the cards the garden is drawn about 30 times a second (`carded`);
+- the garden fades in with an animation (`#view.up`). A CSS `transition` on the canvas made the page stand still for almost
+  two seconds at the start in the test browser;
+- pressing Play the moment the page opens is not quicker than before (`computer-speed.md` even shows it a little slower, because the
+  speed tool leaves the old version's first picture out of its time). With real pictures drawn, both take about as long; what
+  changed is that the menu answers in half a second and nothing holds the page for seconds;
+- one picture may cover up to 0.15 s of play. It was 0.05, so below 20 pictures a second the ball rolled in slow motion
+  while the gates kept their speed.
+
 **Physics** (`simStep`, 240 steps a second, so a full-power putt moves less than half a ball per step): on the
 ground the ball follows the floor, slopes pull it downhill, rolling friction (`MU`: felt, sand much higher) and a
 little drag slow it; off a ledge or a ramp's lip it flies and lands with a bounce; walls, rails, bumpers (which kick
@@ -123,7 +150,8 @@ on each hole in solo and online rounds, 0 for none yet), `putterby:course` (the 
 round, solo or online; in stats.js's `LOWER`. Back nine and eighteen-hole cards aren't sent: they would need their
 own names in `LOWER` first), `wins` (online rounds with at least two players who played every hole, lowest total;
 ties all count) and `dstreak` (best daily streak). The test hook `window.__qg` (automated browsers only) can step
-the physics, putt, try ghost putts (`trial`) and play a hole by itself (`autoPutt`). To check a change to the holes
+the physics, putt, try ghost putts (`trial`), play a hole by itself (`autoPutt`) and finish the garden at once
+(`settle`; `ready` says whether it is up, `clock` how many seconds the garden has been moving). To check a change to the holes
 or the physics, load the block from `const R=0.1` to the drawing section into node and roll the same shots on the
 old and new page.
 

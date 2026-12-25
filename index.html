@@ -40,6 +40,7 @@
   { "@type": "WebApplication", "name": "Docket", "url": "https://ascoding11.github.io/docket/" },
   { "@type": "WebApplication", "name": "Prompted", "url": "https://ascoding11.github.io/prompted/" },
   { "@type": "WebApplication", "name": "Canvas Wrapped", "url": "https://ascoding11.github.io/canvas-wrapped/" },
+  { "@type": "WebApplication", "name": "Handwriting Typewriter", "url": "https://ascoding11.github.io/handwriting/" },
   { "@type": "CollectionPage", "name": "Explore real places in 3D", "url": "https://ascoding11.github.io/explore/" },
   { "@type": "CollectionPage", "name": "Engineering Projects", "url": "https://ascoding11.github.io/engineering/" },
   { "@type": "WebApplication", "name": "Joukowsky Dynamics", "url": "https://ascoding11.github.io/Joukowsky-Dynamics/" },
@@ -175,7 +176,7 @@ body:has(.hero) footer{border-top:1px solid var(--line);margin-top:64px;padding-
    edge to edge behind them. On narrow or tall screens the wind tunnel becomes a band under the text instead. */
 header.hero{position:relative;isolation:isolate;border-bottom:0;padding:0;display:flex;flex-direction:column;
   min-height:max(540px,calc(100vh - var(--top-h)));min-height:max(540px,calc(100svh - var(--top-h)))}
-.hero-copy{position:relative;z-index:1;width:fit-content;max-width:100%;margin-top:clamp(28px,7vh,72px);pointer-events:none}
+.hero-copy{position:relative;z-index:2;width:fit-content;max-width:100%;margin-top:clamp(28px,7vh,72px);pointer-events:none}
 .hero-title{font:700 clamp(84px,min(15.4vw,31vh),218px)/.86 var(--head);letter-spacing:-.058em;margin:0 0 0 -.05em;text-transform:none;color:var(--ink);
   display:flex;align-items:center;gap:.16em}
 /* The logo, beside the name (above it on narrow or tall screens): the white version on the dark page, the black one
@@ -238,12 +239,33 @@ header.hero{position:relative;isolation:isolate;border-bottom:0;padding:0;displa
   .hero-title{font-size:clamp(56px,min(22.6vw,38vh),200px);display:block}
   .hero-logo{height:.95em;margin:0 0 .12em .04em}
   .hero-sub{font-size:clamp(19px,5.4vw,34px)}
-  .hero-app{align-items:flex-start;flex-direction:column;gap:10px}
+  .hero-app{flex-wrap:wrap;gap:10px}
+  .hero-app p{flex:1 0 100%}
   .hero-app p{max-width:38ch}
   .aero{position:relative;top:auto;bottom:auto;left:auto;width:auto;flex:1 1 auto;min-height:clamp(300px,46vh,480px);margin:22px calc(50% - 50vw) 0}
   .aero-bar{position:absolute;left:0;right:0;bottom:0;padding-bottom:10px}
   .aero-bar .l{display:none}
   .aero-bar .s{display:inline}
+}
+
+/* the row of games along the bottom of the first screen; the wind tunnel stops above it (--play-h) */
+@media (min-width:861px) and (min-aspect-ratio:1/1){header.hero{--play-h:calc(min(1180px,100vw - 48px)/6*.625 + 18px)}.aero{bottom:var(--play-h)}}
+.hero-play{position:relative;z-index:1;order:1;padding-bottom:18px;box-sizing:border-box}
+.hp-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.hp-row a{position:relative;display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--panel);aspect-ratio:8/5;transition:border-color .16s,transform .16s}
+@media (hover:hover) and (pointer:fine){.hp-row a:hover{border-color:var(--ink-2);transform:translateY(-2px)}}
+.hp-row a:focus-visible{outline:2px solid var(--orange-hi);outline-offset:3px}
+.hp-row a[aria-busy]{opacity:.6}
+.hp-row img{display:block;width:100%;height:100%;object-fit:cover}
+.hp-row span{position:absolute;inset:auto 0 0;display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:26px 11px 9px;font:600 14px/1.2 var(--body);color:#fff;background:linear-gradient(transparent,rgba(4,5,7,.86))}
+.hp-row b{font-weight:600}.hp-row i{font:500 12px/1.2 var(--body);color:rgba(255,255,255,.8)}
+@media (max-width:1100px){.hp-row i{display:none}}
+@media (min-width:861px) and (max-height:720px){.aero-bar > i,.aero-bar > span{display:none}}   /* no room for the caption beside the shapes */
+@media (max-width:860px),(max-aspect-ratio:1/1){
+  .hero-play{order:0;margin:22px calc(50% - 50vw) 0;padding:0}
+  .hp-row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:3px max(16px,calc(50vw - 50%));scroll-padding:0 16px}
+  .hp-row::-webkit-scrollbar{display:none}
+  .hp-row a{flex:0 0 min(42vw,220px);scroll-snap-align:start}
 }
 
 /* hero entrance: the copy settles in once, in reading order */
@@ -460,7 +482,7 @@ body:not(:has(.hero)) .hm-film{display:none}
 <div class="wrap">
   <div class="topbar">
     <a class="wordmark" href="./">ASCoding</a>
-    <nav class="nav" aria-label="Site"><a href="./" aria-current="page">Home</a><a href="play/">Games</a><a href="projects/">Web Development Projects</a><a href="productivity/">Productivity</a><a href="engineering/">Engineering Projects</a><a href="marketplace/">Marketplace</a></nav>
+    <nav class="nav" aria-label="Site"><a href="./" aria-current="page">Home</a><a href="play/">Games</a><a href="projects/">Web Apps</a><a href="productivity/">Productivity</a><a href="engineering/">Engineering Projects</a></nav>
   </div>
   <!-- The hero: the whole first screen. Opening the Back Room here swaps this <header> for the Back Room's own
        (reveal() in the last script below), so it must stay the page's first <header>. install.js wires up #getapp. -->
@@ -471,10 +493,23 @@ body:not(:has(.hero)) .hm-film{display:none}
       <!-- "experiments" is the name for the other sites that are on the way; change the word here and in the third tab. -->
       <p class="hero-sub"><b>Engineering</b>, <b>games</b>, <b>productivity</b> &amp; <b>experiments</b>.</p>
       <div class="hero-app">
-        <button type="button" class="hm-btn go" id="getapp"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M4.5 6.8 8 10.2l3.5-3.4M2.5 13.5h11"/></svg>Install app</button>
+        <a class="hm-btn go" href="/play/"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.6v10.8c0 .5.6.8 1 .5l8.3-5.4c.4-.2.4-.8 0-1L5 2.1c-.4-.3-1 0-1 .5Z"/></svg>Play games</a>
+        <button type="button" class="hm-btn" id="getapp"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M4.5 6.8 8 10.2l3.5-3.4M2.5 13.5h11"/></svg>Install app</button>
         <p><span class="in-browser"><b>For offline access, install the app.</b> Everything you've opened keeps working without internet.</span><span class="in-app"><b>You're in the app.</b> Everything you've opened keeps working without internet.</span></p>
       </div>
     </div>
+    <!-- Six games to start with: a click plays the game right here (the last script), and the link itself is its page in
+         play/, for search engines, new tabs and browsers without scripts. -->
+    <nav class="hero-play" aria-label="Games to try">
+      <div class="hp-row">
+        <a href="/play/slipstream/" data-play="slipstream"><img src="/play/img/slipstream.jpg" width="560" height="350" alt="" fetchpriority="low"><span><b>Slipstream</b><i>Racing</i></span></a>
+        <a href="/play/shell-crackers/" data-play="shell-crackers"><img src="/play/img/shell-crackers.jpg" width="560" height="350" alt="" fetchpriority="low"><span><b>Shell Crackers</b><i>Shooter</i></span></a>
+        <a href="/play/bunkfall/" data-play="bunkfall"><img src="/play/img/bunkfall.jpg" width="560" height="350" alt="" fetchpriority="low"><span><b>Bed Battles</b><i>Fighting</i></span></a>
+        <a href="/play/kerfuffle/" data-play="kerfuffle"><img src="/play/img/kerfuffle.jpg" width="560" height="350" alt="" fetchpriority="low"><span><b>Smash Dudes</b><i>Fighting</i></span></a>
+        <a href="/play/blitzline/" data-play="blitzline"><img src="/play/img/blitzline.jpg" width="560" height="350" alt="" fetchpriority="low"><span><b>Blitzline</b><i>Sports</i></span></a>
+        <a href="/play/long-hunt/" data-play="longhunt"><img src="/play/img/long-hunt.jpg" width="560" height="350" alt="" fetchpriority="low"><span><b>Long Hunt</b><i>Shooter</i></span></a>
+      </div>
+    </nav>
     <!-- The wind tunnel: real airflow worked out by the script at the bottom, shown as smoke lines on the canvas. The
          three shapes are buttons, so they can be dragged (or moved with the arrow keys): an F1 car for the games, the
          Tideline satellite for engineering, and a stock chart for the web apps. Each is a plain silhouette in one
@@ -542,7 +577,8 @@ body:not(:has(.hero)) .hm-film{display:none}
               <li><a href="docket/" data-url="ascoding11.com/docket"><span class="n">03</span><span class="t"><b>Docket</b><span>Turns Canvas assignments into a study plan</span></span><span class="k">Planner</span><span class="arr" aria-hidden="true">→</span></a></li>
               <li><a href="prompted/" data-url="ascoding11.com/prompted"><span class="n">04</span><span class="t"><b>Prompted</b><span>Keeps track of college supplemental essays</span></span><span class="k">Essays</span><span class="arr" aria-hidden="true">→</span></a></li>
               <li><a href="canvas-wrapped/" data-url="ascoding11.com/canvas-wrapped"><span class="n">05</span><span class="t"><b>Canvas Wrapped</b><span>Your school year in Canvas, played back as a story</span></span><span class="k">Recap</span><span class="arr" aria-hidden="true">→</span></a></li>
-              <li><a href="explore/" data-url="ascoding11.com/explore"><span class="n">06</span><span class="t"><b>Explore</b><span>Walk around campuses and monuments in 3D</span></span><span class="k">3D</span><span class="arr" aria-hidden="true">→</span></a></li>
+              <li><a href="handwriting/" data-url="ascoding11.com/handwriting"><span class="n">06</span><span class="t"><b>Handwriting Typewriter</b><span>Photograph your handwriting, then type in it</span></span><span class="k">Writing</span><span class="arr" aria-hidden="true">→</span></a></li>
+              <li><a href="explore/" data-url="ascoding11.com/explore"><span class="n">07</span><span class="t"><b>Explore</b><span>Walk around campuses and monuments in 3D</span></span><span class="k">3D</span><span class="arr" aria-hidden="true">→</span></a></li>
             </ol>
             <p class="web-more"><a class="hm-link" href="projects/">All web projects <span aria-hidden="true">→</span></a><a class="hm-link" href="productivity/">Productivity tools <span aria-hidden="true">→</span></a></p>
           </div>
@@ -558,6 +594,7 @@ body:not(:has(.hero)) .hm-film{display:none}
                 <picture><source type="image/webp" data-srcset="docket/preview-1280.webp 1280w, docket/preview-1920.webp 1920w" sizes="(max-width:900px) calc(100vw - 34px), (max-width:1185px) 54vw, 640px"><img data-src="docket/preview.jpg" alt="" style="object-position:center top"></picture>
                 <picture><source type="image/webp" data-srcset="prompted/preview-1280.webp 1280w, prompted/preview-1920.webp 1920w" sizes="(max-width:900px) calc(100vw - 34px), (max-width:1185px) 54vw, 640px"><img data-src="prompted/preview.jpg" alt=""></picture>
                 <picture><source type="image/webp" data-srcset="canvas-wrapped/preview-1280.webp 1280w, canvas-wrapped/preview-1920.webp 1920w" sizes="(max-width:900px) calc(100vw - 34px), (max-width:1185px) 54vw, 640px"><img data-src="canvas-wrapped/preview.jpg" alt=""></picture>
+                <picture><source type="image/webp" data-srcset="handwriting/preview-1280.webp 1280w, handwriting/preview-1920.webp 1920w" sizes="(max-width:900px) calc(100vw - 34px), (max-width:1185px) 54vw, 640px"><img data-src="handwriting/preview.jpg" alt=""></picture>
                 <picture><source type="image/webp" data-srcset="explore/princeton/preview-1280.webp 1280w" sizes="(max-width:900px) calc(100vw - 34px), (max-width:1185px) 54vw, 640px"><img data-src="explore/princeton/preview.jpg" alt=""></picture>
               </div>
             </div>
@@ -636,7 +673,7 @@ body:not(:has(.hero)) .hm-film{display:none}
   </div>
   </main>
 
-  <footer><span>©</span> 2026 ASCoding · <a href="about/">About</a> · <a href="outreach/">Outreach</a> · <a href="contact/">Contact</a> · <a href="privacy.html">Privacy policy</a> · <a href="terms/">Terms</a> · <a href="intro/">Watch the trailer</a></footer>
+  <footer><span>©</span> 2026 ASCoding · <a href="about/">About</a> · <a href="outreach/">Outreach</a> · <a href="contact/">Contact</a> · <a href="marketplace/">Marketplace</a> · <a href="privacy.html">Privacy policy</a> · <a href="terms/">Terms</a> · <a href="intro/">Watch the trailer</a></footer>
 </div>
 <script>
 // ---------- Home page: small things ----------
@@ -1448,8 +1485,8 @@ body:not(:has(.hero)) .hm-film{display:none}
 (function(){
   var f=document.querySelector('footer'),c=f&&f.querySelector('span');if(!c)return;
   var t=[],box=null,miss=0,shown=false,ov=null,base='',room='';
-  // An invite link (home page + #room) is held until the code is entered, and the address is tidied right away.
-  // Backrooms 1v1 rooms start with br-, Shell Crackers rooms with sc-, Trivium contests with tv-, Hail Mary rooms with hm-, Coil rooms with cl-, Slipstream rooms with ss-, Boostball rooms with bb-, Quarry worlds with qy-, Kartwheel rooms with kw-, Showdown tables with sd-, Chromaflage rooms with cf-, Spire rooms with tw-, Updraft rooms with up-, Odd One Out rooms with ph-, Tumble Trials rooms with ko-, Deepword rooms with dw-, Turbo Trail races with sr-, Escapade rooms with er-, Puffer Party rooms with pf-, Driftfall rooms with dz-, Lokop rooms with gd-, Quizstream class codes with qz-, Rimshot rooms with rs-, Patch Attack rooms with pa-; every other room code is a Rumble Karts room.
+  // An invite link (home page + #room) opens its game straight away (openInvite below), and the address is tidied right away.
+  // Backrooms 1v1 rooms start with br-, Shell Crackers rooms with sc-, Trivium contests with tv-, Hail Mary rooms with hm-, Coil rooms with cl-, Slipstream rooms with ss-, Boostball rooms with bb-, Quarry worlds with qy-, Kartwheel rooms with kw-, Showdown tables with sd-, Chromaflage rooms with cf-, Spire rooms with tw-, Updraft rooms with up-, Odd One Out rooms with ph-, Tumble Trials rooms with ko-, Deepword rooms with dw-, Turbo Trail races with sr-, Escapade rooms with er-, Puffer Party rooms with pf-, Driftfall rooms with dz-, Lokop rooms with gd-, the deleted Quizstream's class codes with qz- (they open nothing), Rimshot rooms with rs-, Patch Attack rooms with pa-; every other room code is a Rumble Karts room.
   // Party invites start with pt-: they don't open a game, they join the party in the Back Room's Party panel (party.js).
   // A typed game address (ascoding11.com/slipstream, or /backroom) arrives from 404.html as #play=<word>; see below.
   var play=/^#play=([a-z0-9-]{1,40})$/.exec(location.hash);
@@ -1507,10 +1544,11 @@ body:not(:has(.hero)) .hm-film{display:none}
   // A game's address opened by itself (typed, reloaded or sent by a friend): the Back Room opens here, and then that
   // game in the game layer, as if its card were clicked (on a phone, inside the phone version). The folder's name works
   // too (/drop-zone). /backroom (or /backrooms) opens just the Back Room, and stays in the address bar.
-  if(play){
+  function openPlay(play,failed){
     var pdir='/e63334287a3deaa3/';
     fetch(pdir,{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(html){
-      if(!html||shown)return;
+      if(!html)throw 0;
+      if(shown)return;
       var just=play==='backroom'||play==='backrooms',hit=null;
       function go(){
         if(shown)return;
@@ -1526,8 +1564,50 @@ body:not(:has(.hero)) .hm-film{display:none}
       if(hit)return go();
       // an archived game has no card, but its folder is still there
       return fetch(pdir+play+'/').then(function(r){if(r.ok)hit={path:pdir+play+'/',folder:play,name:'',word:play}},function(){}).then(go);
-    }).catch(function(){});
+    }).catch(function(){if(failed&&!shown)failed()});
   }
+  if(play)openPlay(play);
+  // The game pictures in the hero play their game here, the same way. If that can't load, the link opens as usual.
+  document.querySelectorAll('.hp-row a[data-play]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+      e.preventDefault();
+      if(shown||a.hasAttribute('aria-busy'))return;
+      a.setAttribute('aria-busy','true');
+      openPlay(a.getAttribute('data-play'),function(){location.href=a.href});
+    });
+  });
+  // An invite: the friend sees that it is opening, then the game (or the party) itself. If the games can't be reached,
+  // the invite is kept, with a button to try again.
+  function openInvite(){
+    var dir='/e63334287a3deaa3/',party=/^pt-/.test(room),crew=/^xj-/.test(room),code=room;
+    var note=document.createElement('div'),p=document.createElement('p');
+    note.id='inviteNote';note.setAttribute('role','status');
+    note.style.cssText='position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;text-align:center;background:var(--ground,#08090B);color:var(--ink,#F0F1F4)';
+    p.style.cssText='margin:0;font-size:20px;font-weight:600';
+    p.textContent=party?'Opening your friend\u2019s party\u2026':crew?'Opening your Aisle invite\u2026':'Opening your friend\u2019s game\u2026';
+    note.appendChild(p);document.body.appendChild(note);
+    fetch(dir,{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(html){
+      if(!html)throw 0;
+      if(!shown)reveal(html,dir);
+      note.remove();
+    }).catch(function(){
+      if(shown)return note.remove();
+      p.textContent='The invite couldn\u2019t open. Check your internet connection.';
+      var row=document.createElement('div'),again=document.createElement('button'),home=document.createElement('button');
+      row.style.cssText='display:flex;flex-wrap:wrap;gap:12px;justify-content:center';
+      again.type=home.type='button';again.style.fontFamily=home.style.fontFamily='inherit';again.className='btn primary';home.className='btn';
+      again.textContent='Try again';home.textContent='Go to the home page';
+      again.onclick=function(){location.hash=code};   // the listener below loads the page again with the invite
+      home.onclick=function(){note.remove()};
+      row.append(again,home);note.appendChild(row);again.focus();
+    });
+  }
+  if(room)openInvite();
+  // An invite or a game's address pasted while this page is already open only changes the part after the #, so load it again.
+  window.addEventListener('hashchange',function(){
+    if(!ov&&(/^#play=[a-z0-9-]{1,40}$/.test(location.hash)||/^#[a-z0-9-]{1,20}$/.test(location.hash)))location.reload();
+  });
   // The button in the Games band above the footer opens the hidden page without the code (on a phone, the phone
   // version; with #new, the whole page on a phone too).
   var brBtn=document.getElementById('brOpen');

@@ -1516,7 +1516,7 @@ $('toMenu').onclick=toMenu;
 $('mute').onclick=()=>setMuted(!muted);
 $('copyInvite').addEventListener('click',()=>{
   const url=location.origin+'/#'+Net.room,m=$('inviteMsg');
-  const done=ok=>{m.textContent=ok?'Invite link copied. Your friends open it and enter the code to join.':url};
+  const done=ok=>{m.textContent=ok?'Invite link copied. Your friends open it to join.':url};
   try{navigator.clipboard.writeText(url).then(()=>done(true),()=>done(false))}catch(e){done(false)}
 });
 $('name').addEventListener('change',saveProfile);

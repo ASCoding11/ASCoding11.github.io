@@ -15,11 +15,16 @@
   let canvas, aimToggle = false, mouseAim = false, capsOn = false, wAt = -9, wRun = false;      // wAt: when W was last pressed (s); wRun: W was pressed twice within WTAP and is still held
   const WTAP = 0.3;
   const mac = () => MO.settings.keys === 'mac';
+  /* A Mac doesn't tell a page that a letter came up while Cmd was held, and the key would stay down for good. So when Cmd comes up, every key but
+     the ones a Mac does tell about is let go; one that is still held goes on repeating, and that takes it up again. */
+  const MODS = /^(Meta|Control|Shift|Alt|CapsLock)/, loose = {};
+  const cmdUp = () => { if (keys.Enter) I.fire = false; for (const k in keys) if (keys[k] && !MODS.test(k)) { keys[k] = false; loose[k] = true; } wRun = false; };
   I.init = (cv) => {
     canvas = cv;
     addEventListener('keydown', (e) => {
       if (e.code === 'CapsLock') capsOn = e.getModifierState ? e.getModifierState('CapsLock') : !capsOn;
-      if (e.repeat) return; keys[e.code] = true;
+      if (e.metaKey && !MODS.test(e.code)) { loose[e.code] = true; if (I.active && e.code.startsWith('Arrow')) e.preventDefault(); return; }      // (Cmd and a letter is for the browser)
+      if (e.repeat) { if (loose[e.code]) { keys[e.code] = true; loose[e.code] = false; } return; } keys[e.code] = true; loose[e.code] = false;
       if (!I.active) return;
       if (e.code === 'KeyW') { const t = performance.now() / 1000; wRun = t - wAt < WTAP; wAt = t; }
       if (e.code === 'Space') { I.jumpP = true; e.preventDefault(); }
@@ -37,13 +42,22 @@
       if (e.code === 'Enter') { I.fire = true; if (!e.repeat) I.fireP = true; }
       if (e.code.startsWith('Arrow') || e.code === 'Tab' || (mac() && e.ctrlKey)) e.preventDefault();
     });
-    addEventListener('keyup', (e) => { keys[e.code] = false; if (e.code === 'KeyW') wRun = false; if (e.code === 'Enter') I.fire = false; if (e.code === 'CapsLock') capsOn = e.getModifierState ? e.getModifierState('CapsLock') : false; });
-    addEventListener('blur', () => { for (const k in keys) keys[k] = false; wRun = false; I.aim = false; mouseAim = false; aimToggle = false; I.drop(); });      // (aimToggle: the Aim button goes out too)
+    addEventListener('keyup', (e) => { if (e.code.startsWith('Meta')) cmdUp(); keys[e.code] = loose[e.code] = false; if (e.code === 'KeyW') wRun = false; if (e.code === 'Enter') I.fire = false; if (e.code === 'CapsLock') capsOn = e.getModifierState ? e.getModifierState('CapsLock') : false; });
+    addEventListener('blur', () => { for (const k in keys) keys[k] = loose[k] = false; wRun = false; I.aim = false; mouseAim = false; aimToggle = false; I.drop(); });      // (aimToggle: the Aim button goes out too)
     canvas.addEventListener('mousedown', (e) => { if (!I.active || MO.touch && !I.locked && e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents) return;
       if (!I.locked) { I.lock(); return; } if (e.button === 0 || (e.button === 2 && e.ctrlKey && mac())) I.fire = I.fireP = true; else if (e.button === 2) mouseAim = true; });
     addEventListener('mouseup', (e) => { if (e.button === 0 || e.ctrlKey) I.fire = false; if (e.button === 2) { mouseAim = false; if (e.ctrlKey && mac()) I.fire = false; } });
     canvas.addEventListener('contextmenu', (e) => e.preventDefault());
-    let wheelAt = 0; addEventListener('wheel', (e) => { if (I.active && I.locked && Math.abs(e.deltaY) > 20 && performance.now() - wheelAt > 350) { wheelAt = performance.now(); I.swapP = true; } }, { passive: true });
+    // The wheel swaps guns. One swipe on a trackpad glides on for a second or more and is still one swipe, and so is one spin of a wheel: the next one
+    // counts after a short quiet, or when it turns round, or when the glide, which only ever dies down, picks up again (an event that comes late holds
+    // several, so it does not count as that). Shift turns the wheel sideways on some computers. In Warzone it is once every 350 ms, as it was.
+    let wheelAt = -1e9, swapAt = -1e9, way = 0, fresh = true, top = 0, low = 0;
+    addEventListener('wheel', (e) => { const t = e.timeStamp, y = e.deltaY || (e.shiftKey ? e.deltaX : 0), d = Math.abs(y), on = I.active && I.locked;
+      if (MO.mp) { if (on && Math.abs(e.deltaY) > 20 && t - swapAt > 350) { swapAt = t; I.swapP = true; } return; }
+      if (t - wheelAt > 300 || y && Math.sign(y) !== way) fresh = true;
+      else if (!fresh) { top = Math.max(top, d); if (d > low * 2 + 20 && t - wheelAt < 40) fresh = true; else if (d < top / 2 && t - swapAt > 200) low = Math.min(low, d); }
+      wheelAt = t; if (y) way = Math.sign(y); if (!fresh || d <= 20 || t - swapAt < 600) return;
+      fresh = false; top = d; low = Infinity; if (on) { swapAt = t; I.swapP = true; } }, { passive: true });
     addEventListener('mousemove', (e) => { if (I.locked && I.active) { I.lx += e.movementX || 0; I.ly += e.movementY || 0; } });
     // The mouse was let go. If the player did it (Esc), that is a pause. If the game did it (the death screen, a menu), it is
     // not: the browser reports it a moment later, and on a slow machine that moment can be after you are back in play
@@ -54,7 +68,11 @@
       else if (was && I.active) I.pauseP = true; });
     if (MO.canTouch) { touch(); watch(); }
   };
-  I.lock = () => { if (MO.touch) return; try { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (e) {} };
+  /* A browser that has just let the mouse go on the player's Esc does not give it back for more than a second. Resume pressed sooner than that left you
+     in the fight with a loose mouse, and the first click only caught it. So a refusal is asked again, for 2.5 seconds, while the game still wants it */
+  let until = 0, again = 0; const ask = () => { try { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (e) {} };
+  I.lock = () => { if (MO.touch) return; until = performance.now() + 2500; ask(); };
+  document.addEventListener('pointerlockerror', () => { clearTimeout(again); if (performance.now() < until) again = setTimeout(() => { if (I.active && !I.locked && !MO.touch) ask(); }, 150); });
   let selfExit = false;      // the game itself asked the browser to let the mouse go; the change it reports next is not the player's Esc
   I.unlock = () => { try { if (document.pointerLockElement) { selfExit = true; document.exitPointerLock(); } } catch (e) {} };
   /* called once per frame before the game reads the state */

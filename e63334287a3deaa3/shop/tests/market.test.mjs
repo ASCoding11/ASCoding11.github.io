@@ -336,6 +336,25 @@ test('a listing from before the explicit-words rule is still checked, and the li
   assert.equal(fs.queries.filter(q => q === 'marketListings.status').length, 2);
 });
 
+test('a street address is refused as the rough area, and one already up is hidden from everyone but its seller', async () => {
+  for (const area of ['12 Example St 10001', '4b Sample Avenue', '250 W Sample Rd, Princeton']) {
+    const r = await call('create', SELLER, Object.assign({}, ITEM, { area }));
+    assert.equal(r.status, 400, area); assert.match(r.data.error, /street address/);
+  }
+  for (const area of ['Princeton', 'Chelsea, near 10th Ave and 25th St', '5 min from Nassau St', 'PS 11', 'Avenues New York'])
+    await ok(call('create', SELLER, Object.assign({}, ITEM, { area })));
+  const { id } = await ok(call('create', SELLER, ITEM));
+  assert.equal((await call('edit', SELLER, Object.assign({}, ITEM, { id, area: '12 Example St' }))).status, 400);
+  // posted before the rule: still up, but only its seller sees where
+  fs.docs.get('marketListings/' + id).fields.area = { stringValue: '12 Example St 10001' };
+  resetBoard();
+  assert.equal((await ok(call('listings'))).listings.find(l => l.id === id).area, 'Area hidden');
+  assert.equal((await ok(call('listing?id=' + id, BUYER))).listing.area, 'Area hidden');
+  assert.equal((await ok(call('listing?id=' + id, SELLER))).listing.area, '12 Example St 10001');
+  await ok(call('offer', BUYER, { listing: id, amount: 1500 }));
+  assert.equal((await ok(call('mine', BUYER))).buying[0].item.area, 'Area hidden');
+});
+
 test('limits: calls a minute, listings a day, and the size of what is sent', async () => {
   const now = Date.now, at = now(); Date.now = () => at;   // so the minute can't turn over half way
   try { await limits(); } finally { Date.now = now; }

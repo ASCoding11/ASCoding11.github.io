@@ -52,7 +52,6 @@ Every game on the lists, public, Back Room and daily puzzles.
 - [Mainstream](_docs/games/mainstream.md) `e63334287a3deaa3/mainstream/`: a daily puzzle: Deepword turned upside down, the most common answer wins
 - [Lokop](_docs/games/lunge-line.md) `e63334287a3deaa3/lunge-line/`: an 8-bit side-on sword tug-of-war for two
 - [Slipstream](_docs/games/slipstream.md) `e63334287a3deaa3/slipstream/`: a 3D open-wheel racer with a 22-car grid
-- [Quizstream](_docs/games/quizstream.md) `e63334287a3deaa3/quizstream/`: the class quiz version of Slipstream
 - [Updraft](_docs/games/updraft.md) `e63334287a3deaa3/updraft/`: a third-person climbing game
 - [Asteroid Run](_docs/games/asteroid-run.md) `e63334287a3deaa3/asteroid-run/`: a fast single-player runner through tunnels of tiles floating in space
 - [Sloped](_docs/games/rollaway.md) `e63334287a3deaa3/rollaway/`: an endless single-player downhill runner
@@ -159,6 +158,7 @@ What each part of the site is, in the order it was written.
 - **Search engines** [notes](_docs/site/search-engines.md): which pages are indexed and which are not
 - `play/` [notes](_docs/site/play.md): the public Games pages, made so Google can see the site's games
 - `logo/` [notes](_docs/site/logo.md): the ASCoding logo in two versions that differ only in one colour
+- `lib/engine/` [notes](_docs/site/engine-tools.md): physics, paths and crowds, lighter models, noise and effects for new high-end 3D games
 - `.claude/skills/` [notes](_docs/site/claude-skills.md): skills that Claude Code picks up by itself when working in this repo
 - `.claude/agents/` [notes](_docs/site/claude-agents.md): one Claude Code subagent per game, named after the game's current display name
 - `e63334287a3deaa3/index.html` [notes](_docs/site/back-room-page.md): the Back Room page (with `games.css`)
@@ -223,9 +223,11 @@ What each part of the site is, in the order it was written.
 - `e63334287a3deaa3/door.js` [notes](_docs/site/door.md): the way into the admin page
 - `e63334287a3deaa3/adminkey.js` [notes](_docs/site/adminkey.md): the admin key
 - `e63334287a3deaa3/d06440218d1813a3/` [notes](_docs/site/admin-page.md): the admin page
+- `e63334287a3deaa3/d06440218d1813a3/codemap/` [notes](_docs/site/code-map.md): the admin page's Code map tab, how the shared files fit together
 - `harvest-steps/` [notes](_docs/site/harvest-steps.md): the Harvest Steps workbench
 - `daedalus/` [notes](_docs/site/daedalus.md): Project Daedalus, a build plan for a compact one-stick Bluetooth LE game controller made in a batch of about 30
 - `about/` [notes](_docs/site/about.md): the About page and the guides
+- `hype-cycle-exchange/teachers/` [notes](_docs/games/hype-cycle-exchange.md): the one-page teacher guide to Hype Cycle Exchange, made to print on one sheet
 - `outreach/` [notes](_docs/site/outreach.md): ASCoding Outreach, the page with the owners' promise to donate 10% of the site's profits to causes like climate change and cancer research
 - `terms/` [notes](_docs/site/terms.md): the Terms of use, a plain reading page like About, linked from the footer of every public page next to the privacy policy and from the top of `privacy.html`
 - `contact/` [notes](_docs/site/contact.md): the contact page, linked from the footer of every public page, from About and from the privacy policy
@@ -235,6 +237,7 @@ What each part of the site is, in the order it was written.
 - `docket/` [notes](_docs/site/docket.md): Docket, a study planner for Canvas students
 - `prompted/` [notes](_docs/site/prompted.md): Prompted, a supplemental essay tracker for college applicants
 - `canvas-wrapped/` [notes](_docs/site/canvas-wrapped.md): Canvas Wrapped, a year in review for Canvas students
+- `handwriting/` [notes](_docs/site/handwriting.md): Handwriting Typewriter, photograph your handwriting and type in it
 - `firsthand/` [notes](_docs/site/firsthand.md): two college applications, explained (preview, admin page only)
 - `e63334287a3deaa3/m/` [notes](_docs/site/phone-page.md): the phone version of the Back Room
 - `e63334287a3deaa3/keepsave.js` [notes](_docs/site/keepsave.md): a game left open in an old tab never saves over a newer one, and a game says so when it can't save
@@ -247,16 +250,18 @@ What each part of the site is, in the order it was written.
 
 Too short to need a file of their own:
 
+- `go/`: the small pages behind the games' own addresses, so a link sent in a chat shows the game's name and picture ([notes](_docs/site/typed-game-addresses.md)).
 - `showcase/`: only a short page that sends old links to the home page. It was the landing page for ascoding11.com until December 2026 (owner decision to remove it: both addresses now open straight on the home page; the old page is in the git history). `_redirects` does the same on ascoding11.com.
 - `projects/`: the Web Development Projects page, with a full card for each game
 - `productivity/`: the Productivity page, with a full card for each tool
 - `engineering/`: the Engineering Projects page, with a full card for each engineering project (four workbenches and one build plan, Project Daedalus)
+- `analytics/` [notes](_docs/site/analytics.md): the visit counter and the owner's visitor stats page, and how it stays inside Firebase's free daily reads
 - `account/account.js`: optional Google sign-in, added to every page with the shared top bar. Uses the `rumblekarts` Firebase project (same as the analytics and the Back Room games). Signed-in visitors get a row in Firestore `members/{uid}` (name, email, photo, first/last visit, page count and the analytics visitor IDs of their browsers), which the analytics dashboard shows under Signed-in visitors. The Back Room games reuse a signed-in account instead of switching to an anonymous one.
 - `site.css`: the shared base styles: page layout, the top bar, project cards, steps, buttons and the reading pages (`.guide`), with its own colours (pale green-white, or dark green in dark mode) and tall Big Shoulders Display headings. Those colours and that font show as they are only on the Back Room page, the admin page and the phone page; the home page has its own look on top, and the other public pages load `pages.css` straight after it. Change the public pages' look in `pages.css`, not here.
 - `logo/share-card.jpg`: the link preview, the picture messaging apps and social sites show when someone sends a link to the home page (`og:image` and `twitter:image` in `index.html`; 1200 × 630). Slanted strips of real gameplay and of Docket above the logo and name, in the home page's colours. `.claude/scripts/share_card.js` draws it from the pages' own `preview.jpg` pictures: `node .claude/scripts/share_card.js` from the repo root (needs Playwright); swap a game in `SLATS` at the top, released games only. Apps remember a picture by its address, so give a very different one a new file name. The other public pages keep their own preview pictures.
 - `.githooks/pre-commit`: stops a commit that adds a 3D model file (`.glb`, `.fbx`, `.obj` and so on), because the site's models are built in code. Files already here can still be changed or moved; one an owner approves goes in `.githooks/allowed-models.txt`. Claude Code sessions switch it on when they start (`.claude/settings.json`); by hand it is `git config core.hooksPath .githooks`.
 - `.claude/scripts/health_check.mjs`: opens every game at computer and phone size and lists the ones that don't load, show errors, miss files or are wider than a phone. It serves the checkout itself, changes nothing, and can't test online play. How to run it is at the top of the file; a scheduled task runs it every week.
-- `.claude/scripts/phone-speed/` [notes](_docs/site/phone-speed.md): how fast every public game opens and runs on a slow phone, measured the same way, and the check that fails if a fixed one gets slow or heavy again
+- `.claude/scripts/phone-speed/` [notes](_docs/site/computer-speed.md), [phone numbers](_docs/site/phone-speed.md): how fast every public game opens and runs, measured the same way, and the check that fails if a fixed one gets slow or heavy again
 - `e63334287a3deaa3/scenery.js`: trees, pines, palms, bushes, rocks, sea stacks, mountains and hills made in code, plus `MK.block` (a box with rounded edges for 44 triangles) and `MK.drum` (a cylinder with rounded rims), after `modelkit.js`. Each is one geometry with its colours in the vertices, so a page merges a whole landscape into one draw call; `lite` has about a third of the triangles. Used by Tumble Trials and Updraft so far.
 - `e63334287a3deaa3/tycoon-jobs-test.js`: the checks of today's jobs that are the same in every tycoon game; each game's `test.js` calls it with its own saves and a bot that does the jobs by hand.
 - `joukowsky-dynamics/`: only `preview.jpg` (used by the Engineering cards; the home page shows its WebP copies `preview-1280.webp` and `preview-1920.webp`, see `index.html`) and a redirect page. The Joukowsky Dynamics workbench itself is hosted on the [Joukowsky-Dynamics](https://github.com/ASCoding11/Joukowsky-Dynamics) repo's own GitHub Pages site, https://ascoding11.github.io/Joukowsky-Dynamics/, and the cards link there. Keep it there rather than copying it into this repo, so there is one copy to update.

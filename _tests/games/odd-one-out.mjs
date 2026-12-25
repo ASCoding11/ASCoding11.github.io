@@ -31,7 +31,7 @@ export default {
 
   rules: {
     'the clock stands still behind the pause card': async t => {
-      await t.press('#pracHide'); await t.run(1500); await t.key('Escape'); await t.run(100); const a = await t.text('#clock'); await t.run(8000); const b = await t.text('#clock'); t.check(a === b, `the clock said ${a}, and ${b} eight seconds into the pause`);
+      await t.press('#pracHide'); await t.run(1500); await t.key('Escape'); await t.run(100); const a = await t.text('#clock'); await t.run(8000); await t.eval(() => dispatchEvent(new Event('resize'))); await t.run(100); /* a paused practice game draws nothing until it is asked to */ const b = await t.text('#clock'); t.check(a === b, `the clock said ${a}, and ${b} eight seconds into the pause`);
     },
     'a pause costs no time': async t => {
       const left = () => t.eval(() => { const [m, s] = document.querySelector('#clock').textContent.split(':'); return m * 60 + +s; }); await t.press('#pracHide'); await t.run(1500); const a = await left(); await t.key('Escape'); await t.run(8000); await t.press('#resume'); await t.run(100); const b = await left(); t.check(a > 5 && a - b >= 0 && a - b <= 1, `${a} s left before a pause of 8 s, ${b} s after it`);
@@ -51,7 +51,7 @@ export default {
       t.same(await t.text('#endTitle'), 'PROPS WIN!', 'the title'); t.same(await t.eval(() => [__ph.G.rs.res.pts.me, __ph.G.rs.res.forms.me]), [10 * 12 + 150 + 50, id], 'your points, and what you hid as');
     },
     'a hunter shoots a prop that runs about in front of it': async t => {
-      await t.press('#pracHide'); await t.run(300); await t.key('Enter'); await t.run(300); await t.eval(() => { const h = __ph.ents.get('h0'), m = __ph.me; m.pos.set(h.pos.x + Math.sin(h.yaw) * 4, h.pos.y, h.pos.z + Math.cos(h.yaw) * 4); }); for (let i = 0; i < 12 && !(await t.eval(ended)); i++) { await t.key('a', 600); await t.key('d', 600); }
+      await t.press('#pracHide'); await t.run(300); await t.key('Enter'); await t.run(300); for (let i = 0; i < 12 && !(await t.eval(ended)); i++) { await t.eval(() => { const h = __ph.ents.get('h0'), m = __ph.me; if (m.pos.distanceTo(h.pos) > 6) m.pos.set(h.pos.x + Math.sin(h.yaw) * 4, h.pos.y, h.pos.z + Math.cos(h.yaw) * 4); }); await t.key('a', 600); await t.key('d', 600); }
       t.check(await t.eval(ended), 'fifteen seconds of running about in front of the hunters and nobody found you'); t.same(await t.text('#endTitle'), 'HUNTERS WIN!', 'the title');
     },
   },

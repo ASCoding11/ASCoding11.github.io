@@ -2541,7 +2541,7 @@ function renderChars(){
 $('chars').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;prefs.char=b.dataset.s|0;store.set('char',prefs.char);renderChars();beep(660+prefs.char*40,.08,.1)});
 function copyInvite(msgEl){
   const url=location.origin+'/#'+Net.room;
-  const done=ok=>{msgEl.textContent=ok?'Invite link copied. Friends open it and enter the code to join.':url};
+  const done=ok=>{msgEl.textContent=ok?'Invite link copied. Friends open it to join.':url};
   try{navigator.clipboard.writeText(url).then(()=>done(true),()=>done(false))}catch(e){done(false)}
 }
 $('lbInvite').onclick=()=>copyInvite($('lbMsg'));

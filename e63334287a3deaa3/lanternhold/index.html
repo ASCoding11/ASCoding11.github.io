@@ -26,7 +26,7 @@
 :root{
   --ink:#1d1838;--ink-2:#5c5679;--ink-3:#8f89a8;
   --paper:#fff8ec;--paper-2:#f2e7d3;--line:rgba(29,24,56,.14);
-  --amber:#ffb43d;--amber-2:#f08a1c;--teal:#22b5a5;--coral:#ff6461;--violet:#7a5cff;--mint:#35cf8b;--sky:#5ec8ff;
+  --amber:#ffb43d;--amber-2:#f08a1c;--teal:#22b5a5;--coral:#ff6461;--violet:#7252f7;--mint:#35cf8b;--sky:#5ec8ff;
   --f-d:'Lilita One','Arial Rounded MT Bold','Trebuchet MS',system-ui,sans-serif;
   --f-b:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;
   color-scheme:light;
@@ -160,7 +160,7 @@ input[type=text]:focus{border-color:var(--violet);outline:none}
 .big{height:52px;padding:0 22px;border-radius:15px;font-weight:900;font-size:17px;background:var(--amber);color:#3d2200;box-shadow:0 4px 0 var(--amber-2)}
 .big:hover{filter:brightness(1.05)}
 .big:active{transform:translateY(2px);box-shadow:0 2px 0 var(--amber-2)}
-.big.alt{background:var(--violet);color:#fff;box-shadow:0 4px 0 #5537d6}
+.big.alt{background:var(--violet);color:#fff;box-shadow:0 4px 0 #4f31cf}
 .big.ghost{background:var(--paper-2);color:var(--ink);box-shadow:0 4px 0 #dccdb2}
 .big:disabled{opacity:.55;filter:none}
 .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
@@ -1772,7 +1772,7 @@ $('eQuit').onclick=()=>toMenu();
 // ---- online rooms ----
 function sanitizeRoom(s){return String(s||'').toLowerCase().replace(/^lh-/,'').replace(/[^a-z0-9-]/g,'').slice(0,17)}
 function randomRoom(){const w=['lantern','glow','ember','wick','moth','grove','hold','beacon','torch'];return w[Math.floor(Math.random()*w.length)]+'-'+Math.floor(100+Math.random()*900)}
-function copyInvite(el){const url=location.origin+'/#'+Net.room,done=ok=>{el.textContent=ok?'Invite link copied. Your friend opens it and enters the code to join.':url};try{navigator.clipboard.writeText(url).then(()=>done(true),()=>done(false))}catch(e){done(false)}}
+function copyInvite(el){const url=location.origin+'/#'+Net.room,done=ok=>{el.textContent=ok?'Invite link copied. Your friend opens it to join.':url};try{navigator.clipboard.writeText(url).then(()=>done(true),()=>done(false))}catch(e){done(false)}}
 $('copyInv').onclick=()=>copyInvite($('invMsg'));
 $('friendsBtn').onclick=()=>{initAudio();const box=$('roomBox');box.hidden=!box.hidden;if(!box.hidden&&!$('room').value)$('room').value=store.get('room','')||randomRoom();if(!box.hidden&&!touchUI)$('room').focus()};
 $('soloBtn').onclick=()=>startSolo();

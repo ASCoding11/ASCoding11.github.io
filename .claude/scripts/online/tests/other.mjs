@@ -1,5 +1,5 @@
-// The online games that don't use rooms: Hype Cycle Exchange, Boxed and Trivium (Firestore, games/<code>), the Quizstream
-// class board and the Rampline boards (Realtime Database). Each test opens its own players.
+// The online games that don't use rooms: Hype Cycle Exchange, Boxed and Trivium (Firestore, games/<code>), and the
+// Rampline boards (Realtime Database). Each test opens its own players.
 import { test, sleep, until } from '../test.mjs';
 import { BR, idToken } from '../lab.mjs';
 
@@ -144,20 +144,7 @@ for (const g of ['trivium', 'boxed', 'hce']) for (const old of ['host', 'player'
   await sleep(500); const k = await Promise.all(r.all.map(async p => JSON.stringify(await st(p, 'board')).replace(/,"lk":"[^"]*"/g, ''))); ok(new Set(k.map(x => JSON.stringify(JSON.parse(x).map(y => [y.id, y.pts])))).size === 1, 'different standings: ' + k.join(' / ')); await done(lab, r.all, ok);
 });
 
-// ---- the class board and the boards of tracks (Realtime Database)
-test('Quizstream: the class board has everybody\'s last answer', { players: 0 }, async ({ lab, ok }) => {
-  const enter = async name => { const p = await lab.player({ name }); await p.open(`/${BR}/quizstream/#qz-lens12`); await p.eval(n => { document.getElementById('name').value = n; document.getElementById('join').click(); }, name); ok(await until(() => p.eval(() => !document.getElementById('vSet').hidden), 20000), 'the class link opens nothing'); await p.eval(() => document.getElementById('together').click()); return p; };
-  const a = await enter('Ann'), b = await enter('Ben'), rows = () => b.eval(() => Object.fromEntries([...document.querySelectorAll('#boardRows tr')].map(r => [r.children[1].textContent.replace(' (you)', ''), r.children[2].textContent + '/' + r.children[3].textContent + ' ' + r.children[4].textContent]))), num = (p, o) => p.eval(o => QuizstreamHost.progress({ rc: 0, lv: 1, bp: 0, ...o }), o);
-  for (const p of [a, b]) await until(() => p.eval(() => !!window.QuizstreamHost)); await sleep(2500); await num(a, { ok: 3, no: 1 }); await num(b, { ok: 5, no: 0 }); ok(await until(async () => (await rows()).Ann === '3/1 75%' && (await rows()).Ben === '5/0 100%', 8000), JSON.stringify(await rows()));
-  a.line.cut(); await num(a, { ok: 6, no: 1 }); await sleep(30000); a.line.restore(); ok(await until(async () => (await rows()).Ann === '6/1 86%', 15000), 'after 30 seconds without a signal: ' + JSON.stringify(await rows()));
-  await a.reload(); await until(() => a.eval(() => !document.getElementById('vSet').hidden), 20000); await a.eval(() => document.getElementById('together').click()); await until(() => a.eval(() => !!window.QuizstreamHost)); await sleep(1500); await num(a, { ok: 1, no: 0 }); await sleep(300); await num(a, { ok: 2, no: 0 }); await a.leave(); ok(await until(async () => (await rows()).Ann === '8/1 89%', 6000), 'answered, then closed the page at once: ' + JSON.stringify(await rows()));
-  const z = 'x' + 'z'.repeat(26); await lab.db('PUT', `rooms/qz-lens12/players/${z}`, { n: 'Zed', c: '#fff', x: 0, z: 0, h: 0, ts: Date.now(), ok: 5, no: -4 }, z); await sleep(1000); ok(!/500/.test(JSON.stringify(await rows())), 'more than everything right: ' + JSON.stringify(await rows()));
-});
-test('Quizstream: saving a changed set keeps its maker\'s score', { players: 0 }, async ({ lab, ok }) => {
-  const a = await lab.player({ name: 'Ann' }); await a.open(`/${BR}/quizstream/`); await a.eval(() => { document.getElementById('newSet').click(); document.getElementById('pasteBox').value = 'What is 2 + 2?\n4\n5\n\nWhat is 3 + 3?\n6\n7'; document.getElementById('pasteAdd').click(); document.getElementById('share').click(); });
-  const code = await until(() => a.eval(() => document.getElementById('shareCode').textContent.toLowerCase()), 20000); ok(code, 'no class code'); const mine = async () => Object.values((await lab.db('GET', `rooms/qz-${code}/players`)).v || {})[0] || {}; await a.eval(() => { document.getElementById('name2').value = 'Ann'; document.getElementById('together').click(); }); await until(() => a.eval(() => !!window.QuizstreamHost)); await a.eval(() => QuizstreamHost.progress({ ok: 4, no: 1, rc: 0, lv: 2, bp: 0 })); ok(await until(async () => (await mine()).ok === 4, 8000), 'no score on the board');
-  await a.eval(() => { QuizstreamHost.exit(); document.getElementById('editSet').click(); document.getElementById('setTitle').value = 'Sums'; document.getElementById('share').click(); }); ok(await until(async () => /Sums/.test((await mine()).q || ''), 15000), 'the change was not saved'); ok((await mine()).ok === 4, 'the score is gone after the change');
-});
+// ---- the boards of tracks (Realtime Database)
 test('Rampline: a best driven without a connection gets on the board, and Community is not fetched again and again', { players: 0 }, async ({ lab, ok }) => {
   const go = async name => { const p = await lab.player({ name }); await p.open(`/${BR}/rampline/`); await until(() => p.eval(() => !!window.__rl), 40000); return p; }, a = await go('Ann');
   const sheet = p => p.eval(() => { const R = __rl; R.openSheet({ track: R.builtinTrack(0), key: R.RL.TRACKS[0].id, bi: 0, comm: null }); }), rows = p => p.eval(() => document.querySelectorAll('#sheetBody .board li').length);

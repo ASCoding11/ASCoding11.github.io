@@ -1,6 +1,7 @@
 /* WWII: Frontline: every shader is built behind the loading screen, so nothing in a fight stops the picture while one is made. A mission is started and a small
    fight played by hand (soldiers of each kind, a grenadier's arm up, your own grenade, both guns, aiming, the rifle butt, a blast, the wounded, the dead and
-   what they drop), and no shader may be new after the mission's start. Q=high or medium for the other presets.
+   what they drop), and no shader may be new after the mission's start. Then a man in every loadout is shot: the table of his
+   triangles that a wound needs must be there already. Q=high or medium for the other presets.
      BASE=http://localhost:8765 node e63334287a3deaa3/ironveil/tests/warm.js [mission ...] */
 const { chromium } = require('playwright');
 const HOME = (process.env.BASE || 'http://localhost:8765') + '/e63334287a3deaa3/ironveil/?unlock&nocine&q=' + (process.env.Q || 'low') + '&m=';
@@ -18,14 +19,16 @@ let failed = 0; const check = (ok, s, x) => { if (!ok) failed++; console.log((ok
       const who = (q) => { let w = ''; R.scene.traverse((o) => { for (const m of w ? [] : [].concat(o.material || [])) { const x = R.renderer.properties.get(m); if (x && x.programs && [...x.programs.values()].includes(q)) { const c = []; for (let u = o; u && u !== R.scene; u = u.parent) c.push(u.name || u.type); w = c.join(' < '); } } }); return w || 'a shadow'; };
       const draw = (what) => { R.render(MO.time, 0.016); for (const q of pr) if (!seen.has(q.id)) { seen.add(q.id); late.push(what + ': ' + q.type + ', ' + who(q)); } };
       const press = (k) => { I[k] = true; __mo.step(1); I[k] = false; };
-      __mo.step(60); draw('the start');
+      const cut = MO.wounds.made(), hurt = []; __mo.step(60); draw('the start');
       for (let i = 0; i < 10; i++) { const x = P.pos.x - Math.sin(P.yaw) * 6, z = P.pos.z - Math.cos(P.yaw) * 6, s = MO.enemies.spawn(['r', 's'][i % 2], x, z, {}); men++; draw('a man comes in');
         if (i === 2 || i === 5) { s.windT = MO.time + 5; for (let k = 0; k < 8; k++) MO.jobs.posed(s); draw('a grenade held up'); s.windT = 0; }
         if (i === 3) { press('nadeP'); for (let k = 0; k < 12; k++) { __mo.step(15); draw('your grenade'); } }
         if (i === 4) { press('swapP'); __mo.step(40); draw('the other gun'); I.aim = true; __mo.step(25); draw('aiming'); I.fire = true; __mo.step(8); draw('firing'); I.fire = I.aim = false; }
         if (i === 6) { press('meleeP'); __mo.step(10); draw('the rifle butt'); } if (i === 8) { MO.fx.explosion(x, 0, z, 1); draw('a blast'); __mo.step(10); draw('its smoke'); }
         if (s.alive) s.hit(i % 3 ? 9999 : 20, i % 2 === 0, 1, 0); __mo.step(6); draw('a man hit'); if (s.alive) s.hit(9999, false, 0, 1); __mo.step(20); draw('a man falling'); __mo.step(150); draw('a man down'); }
-      return { n: n, late: late, men: men, errors: MO.errors }; });
-    check(!r.late.length && r.men === 10, id + ': ' + r.n + ' shaders, all there before the fight', r.late); check(!errs.length && !r.errors.length, id + ': no errors', errs.concat(r.errors)); await ctx.close(); }
+      for (const kind of ['r', 's']) for (let ki = 0; ki < MO.gear.KITS[kind].length; ki++) { MO.gear.force = { [kind]: ki }; const s = MO.enemies.spawn(kind, P.pos.x - Math.sin(P.yaw) * 6, P.pos.z - Math.cos(P.yaw) * 6, {}), was = MO.wounds.made(); __mo.step(2); s.hp = 1e6;
+        s.hit(20, false, 0, -1, false, { x: s.x, y: s.y + 1.2, z: s.z, dy: 0, zone: 'chest' }); __mo.step(1); if (!s.wd || !s.wd.mesh) hurt.push(kind + ki + ' shows no wound'); else if (MO.wounds.made() > was) hurt.push(kind + ki); s.remove(); MO.enemies.list.splice(MO.enemies.list.indexOf(s), 1); } MO.gear.force = null;
+      return { cut: cut, hurt: hurt, n: n, late: late, men: men, errors: MO.errors }; });
+    check(!r.late.length && r.men === 10, id + ': ' + r.n + ' shaders, all there before the fight', r.late); check(r.cut > 0 && !r.hurt.length, id + ': a first hit on any loadout finds what it needs (' + r.cut + ' parts ready)', r.hurt); check(!errs.length && !r.errors.length, id + ': no errors', errs.concat(r.errors)); await ctx.close(); }
   await browser.close(); console.log(failed ? failed + ' failed' : 'all passed'); process.exit(failed ? 1 : 0);
 })().catch((e) => { console.log(e); process.exit(1); });

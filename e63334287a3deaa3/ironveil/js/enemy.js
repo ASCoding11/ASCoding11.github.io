@@ -231,14 +231,14 @@
     NAMES.forEach((n) => { const bn = new THREE.Bone(); bn.name = n; bones[n] = bn; list.push(bn); });
     NAMES.forEach((n) => { const p = PARENT[n], j = J[n]; if (p) { bones[p].add(bones[n]); bones[n].position.set(j[0] - J[p][0], j[1] - J[p][1], j[2] - J[p][2]); } else { group.add(bones[n]); bones[n].position.set(j[0], j[1], j[2]); } });
     group.updateMatrixWorld(true); const sk = new THREE.Skeleton(list), kits = MO.gear.KITS[kind], ki = kits ? MO.gear.pick(kind) : 0;
-    const lo = MO.R.Q.name === 'low', add = (key, hide, far) => { const geos = rigs[key], fg = rigs[far || key], tg = thinOf(far || key);
-      for (const mat in geos) { const m = new THREE.SkinnedMesh(geos[mat], MO.mat(mat)); m.userData.fine = geos[mat]; m.userData.plain = fg[mat] || geos[mat]; m.userData.thin = tg[mat] || m.userData.plain; m.castShadow = false; m.receiveShadow = true; m.bind(sk, new THREE.Matrix4()); m.frustumCulled = true; if (hide) m.visible = false; group.add(m); }
+    const lo = MO.R.Q.name === 'low', add = (key, hide, far, spare) => { const geos = rigs[key], fg = rigs[far || key], tg = thinOf(far || key);
+      for (const mat in geos) { const m = new THREE.SkinnedMesh(geos[mat], MO.mat(mat)); m.userData.fine = geos[mat]; m.userData.plain = fg[mat] || geos[mat]; m.userData.thin = tg[mat] || m.userData.plain; if (spare) m.userData.spare = true; m.castShadow = false; m.receiveShadow = true; m.bind(sk, new THREE.Matrix4()); m.frustumCulled = true; if (hide) m.visible = false; group.add(m); }
       const sh = new THREE.SkinnedMesh(shadowGeo[key], shadowMat); sh.castShadow = true; sh.layers.set(2); sh.bind(sk, new THREE.Matrix4()); if (hide) sh.visible = false; group.add(sh); return sh; };
     const sh = add(rig(kind, ki), false, lo ? null : rig(kind, ki, true));
     // The first figure of a kind (the one the loading screen draws while the shaders are built: see main.js) also carries every
     // other loadout of his kind, hidden. The warm-up draws what is hidden too, so every loadout is on the graphics card before play
     // starts, and the first time a man in a new loadout comes round a corner nothing is sent to it.
-    if (kits && !dressed[kind + MO.gear.tag()]) { dressed[kind + MO.gear.tag()] = true; for (let i = 0; i < kits.length; i++) { if (i !== ki) add(rig(kind, i), true); if (!lo) add(rig(kind, i, true), true); } }      // (per season: a winter mission's are the winter ones)
+    if (kits && !dressed[kind + MO.gear.tag()]) { dressed[kind + MO.gear.tag()] = true; for (let i = 0; i < kits.length; i++) { if (i !== ki) add(rig(kind, i), true); if (!lo) add(rig(kind, i, true), true, null, true); } }      // (per season: a winter mission's are the winter ones)
     return { group: group, b: bones, shadow: sh, kit: ki };
   }
 
@@ -300,7 +300,7 @@
     const P = MO.player, px = P.pos.x, pz = P.pos.z, e = P.pos.y + P.eye, k = MO.lerp(1, 0.35, P.proneK);
     for (let i = 0; i < list.length; i++) { const ty = e - list[i] * k; if (MO.phys.los(x, y, z, px, ty, pz)) { if (out) { out.x = px; out.y = ty; out.z = pz; } return true; } }
     return false; };
-  const JO = { aim: false, run: false, face: 0, crouch: false };
+  const JO = { aim: false, run: false, face: 0, crouch: false }, FO = { aim: false, face: 0, crouch: false };
   class Soldier {
     constructor(kind, x, z, o) {
       o = o || {}; this.kind = kind; this.x = x; this.z = z; this.h = o.face || 0; this.hp = T.hp[kind] || T.hp.r; this.alive = true;
@@ -387,7 +387,9 @@
     /* a grenade at a place 9 to 26 m off where you still are, if nothing is in the way of the throw. It is thrown at the floor you stand on
        (until 24 December 2026 at the ground under it, so on The Battery's roof none could ever reach you; Warzone's practice soldiers still do). True: he let it go */
     lob(tx, tz) {
-      const P = MO.player, td = Math.hypot(tx - this.x, tz - this.z); if (!(td > 9 && td < 26 && Math.hypot(P.pos.x - tx, P.pos.z - tz) < 4.5)) return false;
+      const P = MO.player; let td = Math.hypot(tx - this.x, tz - this.z); if (!(td > 9 && td < 26 && Math.hypot(P.pos.x - tx, P.pos.z - tz) < 4.5)) return false;
+      if (!MO.mp) { const a = Math.random() * 6.283, r = 1.5 * Math.sqrt(Math.random()), dx = tx - this.x, dz = tz - this.z;      // two metres long and not exact: a grenade rolls about two more, and you should be able to get away from it
+        tx += dx / td * 2 + Math.cos(a) * r; tz += dz / td * 2 + Math.sin(a) * r; td = Math.hypot(tx - this.x, tz - this.z); }
       const T = MO.clamp(td / 11, 1.0, 1.9), y0 = this.y + 1.6, vx = (tx - this.x) / T, vy = ((MO.mp ? 0 : MO.phys.floor(tx, P.pos.y, tz, 0.2)) + 0.2 - y0) / T + 4.9 * T, vz = (tz - this.z) / T;
       let ax = this.x, ay = y0, az = this.z;        // (a house, a high wall): follow the arc in eight steps
       for (let k = 1; k <= 7; k++) { const t = T * k / 8, bx = this.x + vx * t, by = y0 + vy * t - 4.9 * t * t, bz = this.z + vz * t, l = Math.hypot(bx - ax, by - ay, bz - az);
@@ -432,6 +434,7 @@
       // --- decide where to go
       let tx = this.x, tz = this.z, run = false, face = this.h, wantAim = false; this.wantCrouch = false; this.wantDuck = false;
       const Fo = this.focus, hunt = this.hunting = !!(Fo && Fo.live) && this.state !== 'combat', fd = hunt ? Math.hypot(Fo.x - this.x, Fo.z - this.z) : 0;
+      if (this.seek && (hunt || this.state !== 'alert')) MO.flank.found(this);
       if (hunt) { run = true; this.cover = null;
         if (this.fLos) { this.path = null; wantAim = true; face = Math.atan2(Fo.x - this.x, Fo.z - this.z); this.wantCrouch = this.kind !== 's' && fd > 12; }      // in sight: stop, aim (a rifleman kneels for a long shot)
         else { this.repath -= dt; if (!this.path || this.repath <= 0) this.goTo(Fo.x, Fo.z); if (this.perch !== undefined) face = Math.atan2(Fo.x - this.x, Fo.z - this.z); } }      // out of sight: after him (he moves, so a new route every second or so)
@@ -444,6 +447,7 @@
         else if (this.state === 'alert') { this.searchT -= dt; if (this.searchT <= 0) { this.state = 'idle'; this.aware = 0; } }
       }
       else if (this.state === 'patrol') { if (this.wait > 0) this.wait -= dt; else { const w = this.route[this.ri]; if (Math.hypot(w[0] - this.x, w[1] - this.z) < 0.8) { this.ri = (this.ri + 1) % this.route.length; this.wait = 1.5 + Math.random() * 2; this.path = null; } else if (!this.path) this.goTo(w[0], w[1]); } }
+      else if (this.seek && (FO.face = face, FO.aim = false, MO.flank.look(this, dt, FO))) { face = FO.face; wantAim = FO.aim; }      // (flank.js: he looks for you)
       else if (this.state === 'alert') { if (this.dash) run = true; if (this.perch !== undefined || this.stay) face = Math.atan2(this.seen.x - this.x, this.seen.z - this.z); this.searchT -= dt; if (this.searchT <= 0) { this.state = this.route ? 'patrol' : 'idle'; this.path = null; if (!this.route) this.goTo(this.post.x, this.post.z); this.aware = 0; } else if (!this.path && !this.stay && Math.hypot(this.seen.x - this.x, this.seen.z - this.z) > 2) this.goTo(this.seen.x, this.seen.z); }
       else if (this.state === 'combat') { run = true;
         const back = this.job === 'officer', near = back ? 16 : this.kind === 's' ? 7 : 13, far = back ? 26 : this.kind === 's' ? 15 : 30, cv = this.cover;
@@ -455,7 +459,7 @@
           if (Math.hypot(c.x - this.x, c.z - this.z) > 0.7) { if (!this.path) this.goTo(c.x, c.z); wantAim = this.los; }
           else { this.path = null; c.t -= dt; if (c.t <= 0) { c.up = !c.up; c.t = c.up ? 1.8 + Math.random() * 2.2 : 1.2 + Math.random() * 2; }
             this.wantCrouch = this.wantDuck = !c.up; wantAim = c.up; } }
-        else if (this.los) { wantAim = true; face = Math.atan2(dx, dz); this.strafeT -= dt;
+        else if (this.los) { wantAim = true; face = Math.atan2(dx, dz); this.strafeT -= dt; if (this.role) MO.flank.drop(this, true);
           if (d > far) { this.repath -= dt; if (!this.path || this.repath <= 0) this.goTo(px, pz); }
           else if (d < near * 0.5 && this.kind !== 's') { if (!this.path) { const a = Math.atan2(-dx, -dz) + (Math.random() - 0.5); this.goTo(this.x + Math.sin(a) * 6, this.z + Math.cos(a) * 6); } }
           else if (this.strafeT <= 0) { this.strafeT = 2.5 + Math.random() * 3.5;
@@ -465,7 +469,8 @@
           else if (d <= far && this.path && this.pi >= this.path.length) this.path = null;
           this.wantCrouch = !!this.crouchPick && !this.path && d > 6; }
         else { this.repath -= dt; const ld = Math.hypot(this.seen.x - this.x, this.seen.z - this.z);
-          if (MO.time - this.seen.t > 14 && ld < 4) { this.state = 'alert'; this.searchT = 7; this.path = null; this.aware = 0.5; }
+          if (MO.time - this.seen.t > 14 && ld < 4) { this.state = 'alert'; this.searchT = 7; this.path = null; this.aware = 0.5; if (MO.flank) MO.flank.lost(this); }
+          else if (MO.flank && (FO.face = face, FO.aim = FO.crouch = false, MO.flank.tick(this, dt, ld, FO))) { face = FO.face; wantAim = FO.aim; this.wantCrouch = FO.crouch; }      // (flank.js: one comes in, one goes round, the others watch)
           else if (!this.path || this.repath <= 0) this.goTo(this.seen.x + (Math.random() - 0.5) * 3, this.seen.z + (Math.random() - 0.5) * 3); } }
       else if (this.state === 'idle') { if (Math.hypot(this.post.x - this.x, this.post.z - this.z) < 0.9) { this.path = null; this.dash = false; face = this.post.face + Math.sin(MO.time * 0.25 + this.ph) * 0.5; } else { if (this.dash) run = true; if (!this.path) this.goTo(this.post.x, this.post.z); } }      // (dash: a mission sent him running, there and back to his post)
       // --- on the ground with his legs shot from under him: he stays there, turns to you and, once he is sitting up, fights on
@@ -473,6 +478,8 @@
         if (hunt || this.state === 'combat') { face = hunt ? Math.atan2(Fo.x - this.x, Fo.z - this.z) : Math.atan2(dx, dz); wantAim = (hunt ? this.fLos : this.los) && this.downT > 1.1; } else wantAim = false; }
       // --- his job, if it has something for him to do (jobs.js)
       if (MO.jobs) { JO.aim = wantAim; JO.run = run; JO.face = face; JO.crouch = this.wantCrouch; if (MO.jobs.tick(this, dt, d, JO)) { wantAim = JO.aim; run = JO.run; face = JO.face; this.wantCrouch = JO.crouch; this.wantDuck = false; } }
+      // --- your rounds close by, or a grenade at his feet (nerve.js)
+      if (MO.nerve) { JO.aim = wantAim; JO.run = run; JO.face = face; JO.crouch = this.wantCrouch; if (MO.nerve.tick(this, dt, JO)) { wantAim = JO.aim; run = JO.run; face = JO.face; this.wantCrouch = JO.crouch; this.wantDuck = JO.duck; } }
       // --- one of ours to shoot at instead of you (his mark): he stands, turns to him and aims
       let mk = this.mk, md = 0;
       if (mk && mk.alive && this.state === 'combat' && !(this.onto > MO.time && !this.los) && !this.wantDuck && !(this.downT >= 0 && this.downT <= 1.1)) { md = Math.hypot(mk.x - this.x, mk.z - this.z); if (this.los && P.alive && !this.mkPick && md >= d * T.mate.near) mk = null; } else mk = null;
@@ -481,8 +488,9 @@
       // --- walk the path
       let sp = 0; const ox = this.x, oz = this.z;
       if (stand) { /* stays where he is */ }
-      else if (this.path && this.pi < this.path.length) { const w = this.path[this.pi]; tx = w.x; tz = w.z; const wd = Math.hypot(tx - this.x, tz - this.z); if (wd < 0.45) { this.pi++; } else { sp = (run ? (this.kind === 's' ? 4.3 : 3.7) : 1.35) * (1 - (1 - T.limp.speed) * this.limp); if (!wantAim) face = Math.atan2(tx - this.x, tz - this.z); else sp *= 0.75; } }
+      else if (this.path && this.pi < this.path.length) { const w = this.path[this.pi]; tx = w.x; tz = w.z; const wd = Math.hypot(tx - this.x, tz - this.z); if (wd < 0.45) { this.pi++; } else { sp = (run ? (this.kind === 's' ? 4.3 : 3.7) : 1.35) * (this.quick || 1) * (1 - (1 - T.limp.speed) * this.limp); if (!wantAim) face = Math.atan2(tx - this.x, tz - this.z); else sp *= 0.75; } }
       else if (this.path) this.path = null;
+      if (MO.flank && !this.climb) { const g = MO.flank.steer(this, dt, sp, tx, tz, this.path, this.pi, wantAim); if (g) { tx = g.x; tz = g.z; if (sp > 0 && !wantAim) face = g.h; sp = g.sp; } }      // (flank.js: how he takes a corner, sets off and stops)
       this.speed = MO.damp(this.speed, sp, 8, dt);
       if (this.speed > 0.05) { const wd = Math.hypot(tx - this.x, tz - this.z) || 1; let nx = this.x + (tx - this.x) / wd * this.speed * dt, nz = this.z + (tz - this.z) / wd * this.speed * dt;
         /* the others: kept 0.7 m apart, and one in his way he goes round, on the side he is already nearer to (else to his right: two who
@@ -515,7 +523,7 @@
       if (this.downT >= 0) this.h += MO.clamp(MO.angDiff(this.h, face), -T.down.turn * dt, T.down.turn * dt);      // (sitting, he shuffles round)
       else this.h += MO.angDiff(this.h, face) * Math.min(1, dt * (wantAim ? 9 : 5));
       this.aim = MO.damp(this.aim, wantAim ? 1 : 0, 7, dt); this.crouch = MO.damp(this.crouch, this.wantCrouch ? 1 : 0, 7, dt); this.duck = MO.damp(this.duck, this.wantDuck ? 1 : 0, 8, dt);
-      this.pitch = MO.damp(this.pitch, !wantAim ? 0 : mk ? Math.atan2(mk.fo.ay - (this.y + 1.4 - this.crouch * 0.45 - this.low()), Math.max(1, md)) : hunt ? Math.atan2(Fo.ay - (this.y + 1.4 - this.crouch * 0.45 - this.low()), Math.max(1, fd)) : Math.atan2((P.pos.y + P.eye - 0.3) - (this.y + 1.4 - this.crouch * 0.45 - this.low()), Math.max(1, d)), 8, dt);
+      this.pitch = MO.damp(this.pitch, !wantAim || MO.flank && !hunt && !mk && !this.los ? 0 : mk ? Math.atan2(mk.fo.ay - (this.y + 1.4 - this.crouch * 0.45 - this.low()), Math.max(1, md)) : hunt ? Math.atan2(Fo.ay - (this.y + 1.4 - this.crouch * 0.45 - this.low()), Math.max(1, fd)) : Math.atan2((P.pos.y + P.eye - 0.3) - (this.y + 1.4 - this.crouch * 0.45 - this.low()), Math.max(1, d)), 8, dt);
       // --- shoot
       if (hunt) { if (this.tok) { this.tok = false; EN.tokens--; }
         if (this.fLos && this.aim > 0.8) { this.fireT -= dt;
@@ -618,7 +626,7 @@
           if (go) { F.down = false; F.q = 0; F.x0 = F.ax; F.y0 = F.ay; F.z0 = F.az; F.yaw0 = F.ayaw; F.p0 = F.p; F.dur = MO.clamp(W.step - 0.08 * (Math.abs(ty) - W.turn) - 0.25 * (off - 0.2), 0.14, W.step); F.h = 0.045 + 0.16 * Math.min(0.4, off); } }
         if (!F.down) {
           F.q += G.on ? (u >= bl ? (1 - F.q) * Math.min(1, dt * o.spd / (Math.max(0, 0.985 - u) * o.Lc + dt * o.spd)) : dt / 0.09) : dt / F.dur;
-          if (F.q >= 0.985) { F.down = true; F.x = tx; F.z = tz; F.yaw = tyaw; F.p = tp; } }
+          if (F.q >= 0.985) { F.down = true; F.x = tx; F.z = tz; F.yaw = tyaw; F.p = tp; if (G.on && MO.tread) MO.tread(this, o.spd); } }      // (tread: what you hear of it, flank.js)
         if (F.down) {      // on the ground: flat after the heel, then up on the toe as he goes over it
           let p = tp; if (G.on) { const w = u < bl ? u / bl : 1; p = w < 0.18 ? tp * (1 - w / 0.18) : w > 0.5 ? L(0, L(0.62, 0.72, o.runK), o.fk) * (1 - 0.35 * c) * Math.pow((w - 0.5) / 0.5, 1.6) * (hurt ? 1 - 0.6 * o.lp : 1) : 0; }
           F.p += (p - F.p) * (1 - Math.exp(-dt * (G.on ? 45 : 14))); const q = rolled(F.p); F.ax = F.x + Math.sin(F.yaw) * q[0]; F.az = F.z + Math.cos(F.yaw) * q[0]; F.ay = q[1]; F.ayaw = F.yaw; }
@@ -759,7 +767,7 @@
     s.pitch = MO.damp(s.pitch, pitch || 0, 8, dt); s.flinch = Math.max(0, s.flinch - dt * 4); s.pose(dt, sp, 0);
   };
   EN.gaveUp = 0;      // times a soldier stopped trying to walk somewhere (the tests read it: more than a few means a map has a way the path grid believes in and the world does not allow)
-  EN.clear = () => { if (MO.wounds) MO.wounds.clear(); EN.list.forEach((s) => s.remove()); EN.list.length = 0; EN.extra.forEach((s) => s.remove()); EN.extra.length = 0; EN.tokens = 0; EN.queue.length = 0; EN.kills = 0; EN.alerted = false; EN.nadeAt = 0; EN.glareT = 0; if (MO.jobs) MO.jobs.reset(); drops.forEach((d) => { d.mesh.visible = false; d.on = false; }); };
+  EN.clear = () => { if (MO.wounds) MO.wounds.clear(); EN.list.forEach((s) => s.remove()); EN.list.length = 0; EN.extra.forEach((s) => s.remove()); EN.extra.length = 0; EN.tokens = 0; EN.queue.length = 0; EN.kills = 0; EN.alerted = false; EN.nadeAt = 0; EN.glareT = 0; if (MO.jobs) MO.jobs.reset(); if (MO.flank) MO.flank.reset(); drops.forEach((d) => { d.mesh.visible = false; d.on = false; }); };
   /* in the puddles' mirror the figures near you are drawn in their plainer shape (ground.js) */
   MO.on('reflect', (on) => { for (const l of [EN.list, EN.extra, MO.squad.list]) for (const s of l) if (!s.far && !s.close) for (const m of s.group.children) if (m.userData.fine) m.geometry = on ? m.userData.plain : m.userData.fine; });
   EN.alive = () => { let n = 0; for (const s of EN.list) if (s.alive) n++; return n; };

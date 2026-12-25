@@ -58,7 +58,9 @@ at the top, so you always see your character.
   log run's rules, the same), `badges.js` (the camp badges' rules, the same) and `bank.js` (how the far bank looks: `M.giant(look)` is one giant tree, `HW.makeBank`
   the rest, borrowing particles and sounds from `world.js`) and `gifts.js` (the boat, its landing and the 24
   presents, `M.gift(id)` → `{g, move(t, hit)}`), `HW.lite` (set as the page opens with Low graphics) gives all of
-  them plainer shapes, `world.js` (the scene, a soft checker on the ground per area, rimmed paths, the group plazas
+  them plainer shapes, `world.js` (the scene, the ground of each area: an 8 m tile painted once by `groundMat`, soft patches with blades of grass, snow or
+  small stones; rimmed paths with round ends, all in two draws; flowers in drifts, `BLOOMS`, never on a path or a pad;
+  the group plazas
   and their painted words (re-drawn on `backroom:lang`), item and coin flights (`take(kind, wood)` gives a place
   for one this frame, and `drawItems` draws all of a kind and wood together), customers, the chop and fall
   animation, particles, rings and the three sizes of celebration (`W.celebrate(tier, x, z)`), the camera with its
@@ -168,7 +170,8 @@ at the top, so you always see your character.
   new camp too.
   - Levels are given out from the day the hills first open, so the first quarter of an hour stays as it was; counting
     begins with the first tree. An old save gets all it has earned in one go, with the pay of five at the most
-    (`most`) and one banner.
+    (`most`) and one banner. When the hills open while you play, three or four are due at once: they pay for one, or the
+    first things to buy there would all be paid for before the first maple log.
   - `at` are the first levels, then one every `step`. With the test player that is about 60 levels by day 11, 100 by
     day 27 and 140 by day 45, one or two a visit. Measure again before changing the steps.
   - The card (`#badges`) opens from the crew panel, the settings, B, or a tap on the badge line in the goal box; the
@@ -302,7 +305,14 @@ at the top, so you always see your character.
   bubble over the front customer only (the item and a plank-shaped swatch in the wood's colour, with no number: the
   order size stays hidden and a customer happily buys whatever you have of it, up to their order, so handing over 3
   when they'd take 6 never looks like a failed sale). They take any wood after 4 s without it and switch to the
-  other item after 12 s. Standing on the "Serve" spot serves the front customer one at a time: a ring fills (1 s ×
+  other item after 12 s (`patience`), or after 4 s when you serve them yourself. They start to make up their mind
+  while they stand in line, so they know what they'll take at the front. Until 25 December 2026 each one only began at
+  the front: with a cashier the line stood still for 80% of the time beside a full shelf, so a better till or more
+  customers changed nothing (23 customers in three minutes, now 72 to 81), and the first armful of furniture met a
+  line that had all come for planks. A shorter `patience` sells a little more still, but then following the arrow late
+  in a camp pays hardly more than standing about, so leave it. The workshop opens with 6 pieces made
+  (`D.SHOP.opening`). None of this moves the days the new woods come on.
+  Standing on the "Serve" spot serves the front customer one at a time: a ring fills (1 s ×
   0.9 per Serving speed level), the items fly into their arms from your stack (first) or the stock shelf, coins fly
   from the customer to the register with a till sound and the cash goes on the counter (your own sales float a small
   amount; the cashier's don't), and they walk back down the road carrying their wood. Stepping off pauses it. With

@@ -76,7 +76,7 @@
       f.runIn = dp < 14 ? 0 : Math.max(0, f.runIn - dt);
       if (!Q && dp > 44 && f.runIn <= 0) { const q = room ? [sx, sz] : SQ.near(f.slot); MO.phys.move(tmp, q[0], 0, q[1], 0.3, 1.7); f.x = tmp.x; f.z = tmp.z; f.way = null; }
       f.repathT -= dt; const dg = Math.hypot(gx - f.x, gz - f.z), stay = t && (Q ? dg < 1.5 : dp < 10);
-      if (!stay && dg > stop + 0.6 && (f.repathT <= 0 || !f.way)) { f.repathT = 0.7 + Math.random() * 0.4; f.way = MO.phys.path(f.x, f.z, gx, gz); f.wi = 0; }
+      if (!stay && dg > stop + 0.6 && (f.repathT <= 0 || !f.way && !f.noWay)) { f.repathT = 0.7 + Math.random() * 0.4; f.way = MO.phys.path(f.x, f.z, gx, gz); f.wi = 0; f.noWay = !f.way; }      // (noWay: no way to it: he asks again in a moment, not in every picture)
       let tx = f.x, tz = f.z, sp = 0;
       if (dp < 1.2) { const ax = dp > 0.05 ? f.x - P.pos.x : cy, az = dp > 0.05 ? f.z - P.pos.z : -sy; tx = f.x + ax; tz = f.z + az; sp = 2; }        // you are standing in him: he steps aside (to your right if he is right where you are)
       else if (!stay && f.way && f.wi < f.way.length && dg > stop) { const w = f.way[f.wi]; tx = w.x; tz = w.z; if (Math.hypot(tx - f.x, tz - f.z) < 0.45) f.wi++; sp = Q ? (dg > 9 ? 5.6 : 3.3) : dp > 9 ? 5.6 : P.speed > 4.5 ? 5 : 3.3; }
@@ -84,6 +84,7 @@
       let face = sp > 0.1 ? Math.atan2(tx - f.x, tz - f.z) : f.h, pitch = 0;
       if (t) { face = Math.atan2(t.x - f.x, t.z - f.z); pitch = Math.atan2((t.y + 1.2) - (f.y + 1.4), Math.max(1, Math.hypot(t.x - f.x, t.z - f.z))); }
       else if (sp < 0.1 && dg < 3) face = Q ? Q.face : P.yaw + Math.PI + (f.slot ? -0.5 : 0.5);      // at rest he looks the way you look (or out from his post)
+      { const g = MO.flank && MO.flank.steer(f, dt, sp, tx, tz, f.way, f.wi, !!t); if (g) { tx = g.x; tz = g.z; if (sp > 0 && !t) face = g.h; sp = g.sp; } }
       EN.drive(f, dt, tx, tz, t ? sp * 0.6 : sp, face, !!t, (!!t && sp < 0.1 && (Q ? true : dp < 12)) || (hot && sp < 0.1 && f.hp < TS.hp * TS.hurt), pitch);
       { const R = f.rx; let n = Math.min(8, Math.ceil(dt / 0.008)); const h = dt / n; while (n-- > 0) for (let i = 0; i < 11; i++) { R[12 + i] += (-EN.RK[i] * R[i] - EN.RC[i] * R[12 + i]) * h; R[i] += R[12 + i] * h; } }      // a hit's jolt settles (the same springs as the enemy's: enemy.js)
       f.fo.x = f.x; f.fo.y = f.y; f.fo.z = f.z; f.fo.ay = f.y + 1.2 - f.crouch * 0.4;

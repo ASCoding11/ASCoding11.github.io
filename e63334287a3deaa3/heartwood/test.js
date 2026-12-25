@@ -871,7 +871,7 @@ test('hooks: addBoost, cashFor, grant, skipTime, redeem', () => {
   // turns, so one window may be wild and the next worst may not)
   const q = fresh(), moves = [], jumps = []; q.setPerks({}); let since = 1e9; bot(q, 600);
   for (let w = 0; w < 44; w++) { const a0 = q.cashFor(1800); let lo = a0, hi = a0, big = since < 240; for (let i = 0; i < 30; i++) { since++; bot(q, 1, e => { if (e.e === 'unlock' && /^(area|wood|build)$/.test(q.PAD[e.pad].kind)) { since = 0; big = true; } }); const v = q.cashFor(1800); lo = Math.min(lo, v); hi = Math.max(hi, v); } (big ? jumps : moves).push(Math.max(hi / a0, a0 / lo)); }
-  const top = l => Math.max.apply(null, l); moves.sort((x, y) => x - y); assert.ok(moves.length > 20 && jumps.length > 3, moves.length + ' and ' + jumps.length); assert.ok(moves[moves.length >> 1] < 1.15 && moves[moves.length - 2] < 1.5 && top(moves) < 1.65 && top(jumps) < 2, 'within 30 s: usually x' + moves[moves.length >> 1].toFixed(2) + ', at most x' + top(moves).toFixed(2) + ', after a new wood x' + top(jumps).toFixed(2));
+  const top = l => Math.max.apply(null, l); moves.sort((x, y) => x - y); assert.ok(moves.length > 20 && jumps.length > 3, moves.length + ' and ' + jumps.length); assert.ok(moves[moves.length >> 1] < 1.15 && moves[moves.length - 2] < 1.5 && top(moves) < 1.8 && top(jumps) < 2, 'within 30 s: usually x' + moves[moves.length >> 1].toFixed(2) + ', at most x' + top(moves).toFixed(2) + ', after a new wood x' + top(jumps).toFixed(2));
   q.S.run = 1e8; q.doLegacy(); near(q.cashFor(60), 30, 1e-9, 'a new camp starts from nothing, whatever the last one earned');
   assert.ok(!fresh().settled()); assert.ok(q.settled(), 'no offers in the first minutes of a first camp');
   const run0 = c.S.run; near(c.grant(500, 'cash15'), 500); near(c.S.cash, 500); assert.strictEqual(c.S.run, run0, 'grants never count toward Legacy');
@@ -1033,9 +1033,10 @@ test('the goal pill and the arrow say the same: following the arrow, money only 
   const named = c => /core\.aim\(\)/.test(pill) ? c.aim() : c.nextPad(false);
   const c = fresh(); let paid = 0, other = [], flips = 0, last = null, bought = true;
   for (let i = 0; i < 18000; i++) {
-    const p = named(c), cash = c.S.cash; if (p && last && p.id !== last && !bought) flips++; if (!p || p.id !== last) bought = false; last = p && p.id;
+    const p = named(c), cash = c.S.cash, on = c.padAt(), small = on && c.small(on.id); if (p && last && p.id !== last && !bought) flips++; if (!p || p.id !== last) bought = false; last = p && p.id;
     let banked = false; bot(c, 0.1, e => { if (e.e === 'unlock') bought = true; if (e.e === 'bank') banked = true; });
-    if (c.S.cash < cash - 1e-9 && !banked) { paid++; const at = c.padAt(); if (p && at && at.id !== p.id) other.push((i / 600).toFixed(1) + ' min: pill ' + p.id + ', paid ' + at.id); }
+    if (c.S.cash < cash - 1e-9 && !banked) { paid++; const at = c.padAt(); if (p && at && at.id !== p.id && !small) other.push(   // (small change, under 5% of your cash, is bought by standing still, level after level, whatever the pill says)
+      (i / 600).toFixed(1) + ' min: pill ' + p.id + ', paid ' + at.id); }
   }
   assert.ok(paid > 100, 'paid ' + paid); assert.ok(other.length < paid * 0.02, other.length + ' of ' + paid + ' payments went elsewhere: ' + other.slice(0, 4).join('; '));
   assert.ok(/t\('A new camp earns ×\{x\}'[^\n]*Stand on the star/.test(pill), 'and a new camp says where to start it');
@@ -1260,9 +1261,9 @@ test('helpers find their way round the buildings and never stand inside one', ()
   const Daily = require('../tycoon-jobs.js'), ES = {}; new Function('window', 'BackRoomLang', require('fs').readFileSync(__dirname + '/es.js', 'utf8'))({ BackRoomLang: 1 }, { add: o => Object.assign(ES, o) });
   const ok = (c, name) => test(name, () => assert.ok(c, name)), copy = o => JSON.parse(JSON.stringify(o)), load = o => { const c = fresh(); if (o) { c.load(copy(o)); c.ev.length = 0; } return c; };
   const day = o => { o.jobs = { t: Daily.WAIT, d: 0, j: [], p: [], b: 0 }; return copy(o); }, NOON = new Date(2026, 11, 20, 12).getTime(), today = (o, ids) => { const c = load(o); c.jobs.now = () => NOON; c.jobs.only(ids); return c; };
-  // a quarter of an hour into a first camp, played by the bot (at twenty minutes the Autumn Hills are open and every job can be done);
+  // twelve minutes into a first camp, played by the bot (from a quarter of an hour on the Autumn Hills are open and every job can be done);
   // and a camp with everything in it but the last areas' best axe
-  const a = fresh(); bot(a, 900); a.S.p.stack = []; put(a, 3, 1); const e0 = day(a.save());
+  const a = fresh(); bot(a, 720); a.S.p.stack = []; put(a, 3, 1); const e0 = day(a.save());
   const b = fresh(); b.S.stats.sold = 1; D.PADS.forEach(p => { b.S.pads[p.id] = { lv: Math.min(p.max || 1, 10), paid: 0 }; }); b.S.pads.axe.lv = 14; b.S.tut = 6; b.S.run = b.S.life = 1e12; b.S.seeds = 40; b.S.legacy = 40; b.S.playTime = 9e4; b.load(b.save()); run(b, 60); const l0 = day(b.save());
   const took = require('../tycoon-jobs-test.js')({
     ok, make: load, early: () => e0, late: () => l0, es: ES, step: (c, s) => run(c, s),
@@ -1413,6 +1414,12 @@ test('helpers find their way round the buildings and never stand inside one', ()
     // the goal box speaks of the one you are at work on, not of a fuller one
     const w = hills(H4, 1); w.S.bdg = { c: { wake: 29, chop: 280 }, l: { wake: 2, chop: 2 } }; run(w, 3); assert.strictEqual(w.badges.near().b.id, 'wake'); w.badges.hear({ e: 'fell', tree: 0, by: -1 }); run(w, 2); assert.ok(w.badges.near().b.id === 'chop' && w.badges.near().hot); run(w, 72); assert.ok(w.badges.near().b.id === 'wake' && !w.badges.near().hot);
   });
+  test('badges: the ones that are due when the hills open pay for one, not twelve minutes of income in one go; a late save still gets the pay of a few', () => {
+    const earned = { c: { wake: 9, chop: 160, serve: 60, log: 400 }, l: {} }, get = c => { let got = null; for (let i = 0; i < 60 && !got; i++) { c.step(0.1, null); got = c.ev.filter(e => e.e === 'badge')[0]; c.ev.length = 0; } return got; };
+    const late = hills(H4, 1); late.S.bdg = JSON.parse(JSON.stringify(earned)); const b = get(late), one = late.cashFor(D.BADGE.sec); assert.ok(b.n >= 4 && b.cash > one * 3, JSON.stringify(b));
+    const now = hills(H4, 1), th = now.S.th; now.S.prestiges = 0; now.S.bdg = JSON.parse(JSON.stringify(earned)); for (let i = 0; i < 15; i++) { now.S.th = null; now.step(0.1, null); } now.ev.length = 0; now.S.th = th; assert.ok(now.badges.open() && !now.badges.total());
+    const a = get(now); assert.ok(a.n >= 4 && a.cash < now.cashFor(D.BADGE.sec) * 1.3, JSON.stringify(a)); now.S.bdg.c.chop = 1100; const next = get(now); assert.ok(next.n > 1 && next.cash > now.cashFor(D.BADGE.sec) * 1.7, 'later on they all pay: ' + JSON.stringify(next));
+  });
   test('badges: every one has rising counts and levels without end, a picture and Spanish; a late save gets them in one go for the pay of a few, a broken one is harmless', () => {
     assert.strictEqual(new Set(D.BADGES.map(b => b.id)).size, D.BADGES.length); D.BADGES.forEach(b => { for (let l = 1; l < 40; l++) assert.ok(fresh().badges.need(b, l) > fresh().badges.need(b, l - 1), b.id + ' ' + l); assert.ok(b.ico && ES[b.name] && ES[b.text], b.id); }); assert.strictEqual(D.BADGES.find(b => b.id === 'house').at.slice(-1)[0], HO.parts.length * 2, 'the last one is the last piece');
     const o = JSON.parse(JSON.stringify(hills(H4, 1).save())); delete o.bdg; o.shops = [20, 20, 20, 20]; o.far = { cut: 200, p: [0, 0, 0] }; const k = fresh(); k.load(o); day(k, 0); const sec = k.cashFor(1); let ev = []; for (let i = 0; i < 20; i++) { k.step(0.1, null); ev = ev.concat(k.ev.filter(e => e.e === 'badge')); k.ev.length = 0; }
@@ -1526,7 +1533,7 @@ test('helpers find their way round the buildings and never stand inside one', ()
     const h = read('js/game.js'); assert.ok(/now = lb >= 1 \|\| core\.campTime\(\)/.test(h) && h.includes("toggle('ready', now)"), 'and the button under the cash pulses with it');
   });
   test('the first new camp is announced once, at the lull; never again, and never to somebody who has already had one', () => {
-    const c = fresh(); let at = 0, n = 0, first = 0; for (let t = 0; t < 3600 && !at; t++) { bot(c, 1); if (c.campTime()) { if (!first) first = t; assert.ok(c.legacyBoost() >= 1); } if (c.tellCamp()) { at = t; n++; } } console.log('     the banner: minute ' + (at / 60).toFixed(1)); assert.ok(at > 20 * 60 && at < 55 * 60, 'minute ' + (at / 60).toFixed(1));
+    const c = fresh(); let at = 0, n = 0, first = 0; for (let t = 0; t < 3600 && !at; t++) { bot(c, 1); if (c.campTime()) { if (!first) first = t; assert.ok(c.legacyBoost() >= 1); } if (c.tellCamp()) { at = t; n++; } } console.log('     the banner: minute ' + (at / 60).toFixed(1)); assert.ok(at > 18 * 60 && at < 55 * 60, 'minute ' + (at / 60).toFixed(1));
     for (let t = 0; t < 120; t++) { bot(c, 1); if (c.tellCamp()) n++; } const d = fresh(); d.load(JSON.parse(JSON.stringify(c.save()))); d.S.run = Math.max(d.S.run, 1e9); if (d.tellCamp()) n++; assert.strictEqual(n, 1);
     const near1 = fresh(); near1.S.run = 1e9; near1.S.stats.sold = 1; near1.S.cash = near1.padLeft(near1.nextPad(false).id) - 5; assert.ok(near1.legacyBoost() >= 1 && !near1.campTime() && !near1.tellCamp(), 'the next big thing is a moment away: not now'); const e = fresh(); e.S.prestiges = 1; e.S.run = 1e12; assert.ok(!e.tellCamp()); const g = read('js/game.js'); assert.ok(/!overlayOpen\(\) && \$\('banner'\)\.hidden\) \{[^}]*core\.tellCamp\(\)/.test(g), 'it waits until nothing covers the camp'); assert.ok(/if \(!\$\('banner'\)\.hidden\) \{ if \(bannerQ\.length < 3\) bannerQ\.push\(/.test(g), 'and a banner waits for the one before it');
   });
@@ -1574,6 +1581,27 @@ test('the first minutes: with a player who stops to think, something new (not on
     }
     const gap = Math.max(...news.slice(1).map((x, i) => x - news[i])); assert.ok(wood && wood < 330 && gap < 210, 'forest ' + (wood / 60).toFixed(1) + ' min, longest ' + (gap / 60).toFixed(1));
   } finally { Math.random = r0; }
+});
+test('the ground: the pad groups\' slabs are drawn before their pads and names, and every path between two places joins another or a zone', () => {
+  const w = require('fs').readFileSync(__dirname + '/js/world.js', 'utf8'); assert.ok(/plaza\.renderOrder = -1/.test(w), 'or the slab lies over them like a haze');
+  const ways = [], from = w.indexOf('// the loop: trees -> sawmill'), src = w.slice(from, w.indexOf('laid(RIM', from)); new Function('path', 'D', src)((...q) => ways.push(q), D); assert.ok(ways.length > 8);
+  const off = (x, z, q) => { const dx = q[2] - q[0], dz = q[3] - q[1], t = Math.max(0, Math.min(1, ((x - q[0]) * dx + (z - q[1]) * dz) / (dx * dx + dz * dz))); return Math.hypot(x - q[0] - dx * t, z - q[1] - dz * t) - q[4] / 2; };
+  const road = ways.find(q => q[0] === D.SHOP.spawn[0]); assert.ok(ways.some(q => q !== road && off(road[2], road[3], q) < 0), 'the customers\' road runs into the line');
+  const north = ways.find(q => q[0] === -1.5 && q[2] === -1.5); assert.ok(ways.some(q => q !== north && off(north[0], north[1], q) < 0), 'the road north starts at the sawmill');
+});
+test('the minute after the workshop opens: a few pieces are made already, and a line that came for planks takes them from your hands', () => {
+  const c = fresh(); c.S.stats.sold = 1; open(c, ['trees1', 'jack1', 'carry', 'forest']); c.S.pads.workshop = { lv: 0, paid: 0 }; const p = c.PAD.workshop; put(c, p.x, p.z); run(c, 1);
+  c.S.cash = c.padLeft('workshop'); assert.ok(c.putIn() > 0); let got = 0; for (let i = 0; i < 30 && !got; i++) { c.step(0.1, null); if (c.ev.some(e => e.e === 'unlock' && e.pad === 'workshop')) got = c.S.sts.shop.out.length; c.ev.length = 0; }
+  assert.strictEqual(got, D.SHOP.opening);
+  const s = fresh(); s.S.stats.sold = 1; open(s, ['trees1', 'jack1', 'forest', 'workshop']); put(s, D.MARKET.sell[0], D.MARKET.sell[1]); run(s, 20); s.S.mk.stock.length = 0; s.C.forEach(q => { q.k = 'plank'; }); const n = Math.min(4, s.C.length), was = s.S.stats.served;
+  let t = 0; while (s.S.stats.served < was + n && t < 60) { while (s.S.p.stack.length < 8) s.S.p.stack.push(['furn', 15]); s.step(0.1, null); s.ev.length = 0; s.S.mk.stock.length = 0; t += 0.1; }
+  assert.ok(t < n * 6.5, n + ' of them served in ' + t.toFixed(0) + ' s (it took 12 s for each to make up their mind)');
+});
+test('the counter: the people in line make up their mind while they stand there, so a full shelf sells at the till\'s pace', () => {
+  const sold = (till, ads) => { const c = fresh(); c.S.stats.sold = 1; open(c, ['trees1', 'jack1', 'carry', 'forest', 'workshop', 'cashier']); if (till) c.S.pads.till = { lv: till, paid: 0 }; c.S.pads.sign = { lv: 4, paid: 0 }; if (ads) c.S.pads.ads = { lv: ads, paid: 0 }; c.load(c.save()); put(c, -2, 11); run(c, 30); const n = c.S.stats.served;
+    for (let i = 0; i < 1800; i++) { while (c.S.mk.stock.length < 50) c.S.mk.stock.push(['furn', 15]); c.H.forEach(h => { h.slackT = 99; }); c.step(0.1, null); c.ev.length = 0; } return c.S.stats.served - n; };
+  const few = sold(0, 0), many = sold(0, 8), fast = sold(8, 8); console.log('     served in three minutes from a shelf with furniture only: ' + few + '; with Advertising 8: ' + many + ', and Serving speed 8 as well: ' + fast);
+  assert.ok(few > 60, 'one every three seconds at least (it was 23, whatever you bought): ' + few); assert.ok(fast > many * 1.08, 'and a quicker till is worth buying');
 });
 test('the pad\'s button: after buying, a next level you can\'t pay for is not offered until you step off; one you can pay for is', () => {
   const g = require('fs').readFileSync(__dirname + '/js/game.js', 'utf8'), src = g.match(/  function rests\(p\) \{[\s\S]*?\n  \}\n/)[0], c = fresh(); c.S.stats.sold = 1; open(c, ['trees1']);

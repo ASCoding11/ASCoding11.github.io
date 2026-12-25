@@ -50,8 +50,9 @@ They speak in full sentences, all with one voice, and always say please.
 | Flight | The way he goes lags behind where he points. Turning costs speed. Keeps his momentum **(source: Iron Man VR team)** | cruise 48 m/s, push to 138, sound barrier at 112 | ch 1, badly; well by ch 3 |
 | Skim | Under 6.5 m and fast, the road comes up behind him | from 44 m/s | ch 1 |
 | Going through | Over 34 m/s walls break, and each one costs speed | | ch 1 |
-| Punch | Two jabs and a throw. The world stops for both of them for 2–7 frames, longer for harder blows | 15, 15, 30 | ch 2 |
-| Haymaker | Hold. Sends them through buildings | 52, 84 m/s | ch 2 |
+| Punch | Two jabs and a throw. The world stops for both of them for 2–7 frames, longer for harder blows. Look at somebody further off and he flies at them, fist first | 15, 15, 30; from 40 m | ch 2 |
+| Fist to fist | Punch just as their palm or their reckoning comes: his beats it | ×1.6 | ch 3 |
+| Haymaker | Hold. Sends them through buildings, up or into the street: where he looks | 52, 84 m/s | ch 2 |
 | Go after them | Punch again while they are in the air: up to four, each somewhere else | 34 + 7 each | ch 2 |
 | Clap | Knocks back a crowd, blows out fire | 24 m, every 5 s | ch 2 |
 | Slam | Drop from high up | 58 over 12 m | ch 2 |

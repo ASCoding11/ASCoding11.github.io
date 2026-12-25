@@ -2433,7 +2433,7 @@ var BV = (function () {
   $('tabMine').addEventListener('click', function () { selTab('mine'); renderMine(); });
 
   function pauseGame() {
-    if (GAME.state !== 'play') return;
+    if (GAME.state !== 'play' || GAME.won) return;   // won: the results are on their way, and a pause would lose them
     GAME.state = 'paused'; musicStop(); blurAll();
     $('pause').hidden = false;
     var r = rec(GAME.meta.id);

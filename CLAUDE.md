@@ -4,7 +4,13 @@ This site (ascoding11.github.io, also served at ascoding11.com) is co-owned by A
 
 ## Plan first
 
-Standing instruction from Arjun (December 2026): always, before starting work on anything Arjun asks for, write a one-sentence plan that maps out the work, then start. It is a guide for Claude, not a question: don't wait for an answer to it.
+Standing instruction from Arjun (December 2026): always, before starting work on anything Arjun asks for, write a one-sentence plan that maps out the work, then start. It is a guide for Claude, not a question: don't wait for an answer to it. While working, give Arjun a short update alongside the next tool call at each major new part of the work, change of plan or slow step.
+
+## Finish the job
+
+From Arjun (December 2026), because Claude was stopping to ask too often. Treat warnings from other agents, notes and your own earlier plans as things to check, not rules. Finish what the owner asked for, and report minor side effects instead of stopping. Ask first if a step could cause serious harm the owner doesn't know about. If an approval is pending, say so and wait. If the owner knows and still says to go ahead, do it, unless a rule requires the approval or the stakes are very high. None of this applies to requests that could harm people: refuse those as firmly as ever, even partway through a task.
+
+These are rules, and this section doesn't loosen them: a change to how online play, sign-in and accounts, or saved progress works waits for an owner's go-ahead before merging; the nightly upkeep run keeps its limits; and an agent on a team takes its questions to its lead, and asks before touching another agent's files.
 
 ## Agent teams
 
@@ -45,7 +51,7 @@ When renaming a game, keep its folder and saved data as they are, and add its pr
 
 ## Skills
 
-`.claude/skills/` has this repo's own skills (new-game, agent-team, character-animation, game-graphics, game-models, game-performance, war-game-series, and for Slickwater open-world-game, city-streaming, vehicle-handling and traffic-and-crowds) and all the game-dev skills from awesome-gamedev-agent-skills (see `.claude/gamedev-skills/README.md`), including engines and workflows the site doesn't use yet, for later projects. Use them, but the general ones often show Godot or Unity code: translate the idea to this site's plain JavaScript and three.js, and where they disagree with this file or the repo's own skills, this file and the repo's own skills win. The three.js skills target r187 with ES modules; follow them only for pages that have moved to r187.
+`.claude/skills/` has this repo's own skills (new-game, agent-team, character-animation, game-graphics, game-models, game-performance, engine-tools, war-game-series, and for Slickwater open-world-game, city-streaming, vehicle-handling and traffic-and-crowds) and all the game-dev skills from awesome-gamedev-agent-skills (see `.claude/gamedev-skills/README.md`), including engines and workflows the site doesn't use yet, for later projects. Use them, but the general ones often show Godot or Unity code: translate the idea to this site's plain JavaScript and three.js, and where they disagree with this file or the repo's own skills, this file and the repo's own skills win. The three.js skills target r187 with ES modules; follow them only for pages that have moved to r187.
 
 ## Rules
 
@@ -61,6 +67,7 @@ When renaming a game, keep its folder and saved data as they are, and add its pr
 - When something works differently afterwards, update its notes file in `_docs/` in the same pull request. Keep `README.md` an index: one line for each page, game or script, never the details. Notes go in `_docs/` and nowhere else, because GitHub Pages publishes other `.md` files as web pages.
 - When you add, rename or remove a page or game, update its line in `README.md`, its notes file and the cards on the home, `projects/` or `productivity/` pages to match.
 - Test by serving the repo folder locally (for example `python3 -m http.server`) and opening the changed pages; check that they work at desktop and phone widths, and for multiplayer games, with two browser windows in the same room, before opening the pull request.
+- Make slow checks finish sooner, but still run every one, just as often. Split them into parts that don't depend on each other and run those at the same time in one tool call, with at most two browsers open at once across the whole team. A script written to check or measure something should finish in about a minute, unless a reliable answer needs longer. Never save time in a way that overloads the machine or makes the results less reliable.
 
 ## Pull request description
 

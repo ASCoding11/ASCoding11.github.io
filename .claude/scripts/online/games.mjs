@@ -2,7 +2,7 @@
 //   k room prefix · max people in a room · on 'relay' or 'fb' (Realtime Database) · hook the page's debug object
 //   who where the page keeps the others, when it isn't Net.others: gives [[uid, {n, ts}], ...]
 //   ids the join boxes, when they aren't name / room / joinRoom · pre something to press first
-// Wet Paint, Hunger Trials and WWII Frontline: Warzone are left out: other people test those. Quizstream, Trivium,
+// Wet Paint, Hunger Trials and WWII Frontline: Warzone are left out: other people test those. Trivium,
 // Boxed and Hype Cycle Exchange don't use rooms like these: see tests/other.mjs.
 export const GAMES = {
   'rumble-karts': { n: 'Rumble Karts', k: '', max: 12, on: 'relay', hook: '__rumble', ids: { name: 'inName', room: 'inRoom', join: 'bOnline' } },

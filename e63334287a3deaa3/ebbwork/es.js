@@ -12,6 +12,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Not yet': 'Todavía no',
   'Drive to the job': 'Ir al trabajo',
   'Paused': 'En pausa',
+  'Getting the site ready': 'Preparando el lugar',
   'Back to work': 'Volver al trabajo',
   'Journal': 'Diario',
   'Start this job again': 'Empezar este trabajo de nuevo',

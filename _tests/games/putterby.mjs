@@ -10,7 +10,7 @@ const lastHole = (t, card) => t.eval(card => { const g = __qg; g.G.card = card.c
 const over = t => t.needs(() => !document.querySelector('#cardScreen').hidden, 7000, 'no card after the last hole');
 
 export default {
-  ready: () => window.__qg && __qg.GARDEN, start: t => t.press('#solo'),
+  ready: () => window.__qg && __qg.ready, start: t => t.press('#solo'),
   playing: () => __qg.G.mode === 'solo' && !document.querySelector('#hud').hidden && !__qg.G.cardOpen, now: () => [__qg.G.holeIdx, __qg.G.strokes, __qg.G.state, +__qg.ball.x.toFixed(2), +__qg.ball.z.toFixed(2)],
   play: async t => { await putt(t, 0.4); await still(t); await sink(t); await t.needs(() => __qg.G.holeIdx === 1 && __qg.G.state === 'aim', 6000, 'the next hole never came'); },
   pause: t => (t.touch ? t.press('#bCard') : t.key('Tab')), paused: () => __qg.G.cardOpen, resume: t => (t.touch ? t.press('#cardBtns button') : t.key('Tab')),

@@ -237,7 +237,7 @@
     var form = host.querySelector('form'), inp = host.querySelector('input'), ul = host.querySelector('ul'), msg = host.querySelector('.pmsg');
     inp.placeholder = opts.placeholder || 'Type a player…';
     inp.setAttribute('aria-label', opts.placeholder || 'Player name');
-    var list = [], hi = -1;
+    var list = [], hi = -1, moved = false;
     function score(it, q) {
       var best = 0;
       for (var i = 0; i < it.terms.length; i++) {
@@ -256,7 +256,7 @@
       items.forEach(function (it) { var s = score(it, q); if (s > 0) sc.push([s, it]); });
       sc.sort(function (a, b) { return b[0] - a[0] || (a[1].label < b[1].label ? -1 : 1); });
       list = sc.slice(0, 8).map(function (x) { return x[1]; });
-      hi = list.length ? 0 : -1;
+      hi = list.length ? 0 : -1; moved = false;
       ul.innerHTML = list.map(function (it, i) {
         var used = opts.used && opts.used(it);
         return '<li role="option" data-i="' + i + '"' + (i === hi ? ' class="on"' : '') + (used ? ' class="used"' : '') + '>' + esc(it.label) + (it.sub ? '<small>' + esc(it.sub) + '</small>' : '') + (used ? '<small>already used</small>' : '') + '</li>';
@@ -283,8 +283,8 @@
     inp.addEventListener('blur', function () { setTimeout(function () { ul.hidden = true; inp.setAttribute('aria-expanded', 'false'); }, 150); });
     inp.addEventListener('keydown', function (e) {
       if (ul.hidden || !list.length) return;
-      if (e.key === 'ArrowDown') { e.preventDefault(); hi = (hi + 1) % list.length; mark(); }
-      else if (e.key === 'ArrowUp') { e.preventDefault(); hi = (hi - 1 + list.length) % list.length; mark(); }
+      if (e.key === 'ArrowDown') { e.preventDefault(); hi = (hi + 1) % list.length; moved = true; mark(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); hi = (hi - 1 + list.length) % list.length; moved = true; mark(); }
       else if (e.key === 'Escape') { ul.hidden = true; }
     });
     ul.addEventListener('pointerdown', function (e) { e.preventDefault(); });
@@ -292,6 +292,7 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var q = norm(inp.value); if (!q) return;
+      if (moved && !ul.hidden && list[hi]) return choose(list[hi]); // chosen with the arrow keys: that one, also when a whole name is typed
       var ex = items.filter(function (it) { return it.terms.indexOf(q) >= 0; });
       if (ex.length === 1) return choose(ex[0]);
       var rp = resolvePlayer(q);

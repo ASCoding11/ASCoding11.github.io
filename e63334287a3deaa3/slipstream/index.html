@@ -341,7 +341,6 @@ body.touch #keysMenu,body.touch #keysPause{display:none}
   #teams{grid-template-columns:1fr 1fr}
   .lbopts{grid-template-columns:1fr}
 }
-@media (max-width:560px){.qzRow #room{flex:1 0 100%!important}}   /* Quizstream has a third button in the room row: the code gets its own line */
 @media (max-width:560px){#resTable th:nth-child(4),#resTable td:nth-child(4){display:none}.card{padding:18px 16px 14px}.logo{font-size:38px}}
 @media (max-height:560px){#tower li:nth-child(n+9):not(.me):not(.gap){display:none}}
 
@@ -543,17 +542,8 @@ const $=id=>document.getElementById(id);
 // in the room wears something (see the boot code at the end). Until then COS is null, every `if(COS)` in this file is
 // skipped, and the game is exactly as it was.
 let COS=null;
-// Quizstream (../quizstream/, see README): the class quiz version of this game. That page opens this one with ?quiz=1
-// and ../quizstream/quiz.js is loaded at the end of this script; every hook here is `if(QUIZ)` or `QUIZ_ON`. A right
-// answer evolves the player's own car one era (c.qe, 0 to 9: a 1950s racer, today's car, then three future cars up to a
-// rocket-powered flying car, drawn by quiz.js; a flying car's mesh is lifted off the ground and the cameras follow it), and
-// each era has a higher top speed and more acceleration (c.qv and c.qa, see physics). A bot drives the car while a
-// question is on screen, and because of that nothing from a quiz race counts for the leaderboards, ranked ratings or
-// sponsor challenges. Quiz mode has no boost (no ERS): the car's era is the only extra speed. Quiz races are people only (no bots, like a party race), the other cars are ghosts that can be
-// driven through (no car-to-car contact), and every quiz race is on the Quizstream Speedway, a track only quiz mode
-// has. Without ?quiz=1 nothing is loaded and the game is unchanged.
-const QUIZ_ON=/[?&]quiz=/.test(location.search);let QUIZ=null;
-const QUIZ_V=5;   // bump with every Quizstream change: it is in quiz.js's address (and the Quizstream page's v= for this page), so no browser keeps an old copy
+// Quiz mode (Quizstream, deleted in December 2026) is switched off for good: every `if(QUIZ)` and `QUIZ_ON` below is never true.
+const QUIZ_ON=false,QUIZ=null;
 // Grand Prix weekend and Championship (weekend.js, see README): qualifying, a season, tyres, pit stops, jump starts and
 // flags, for one player. The file is fetched when one of them is opened. Its sessions run in mode 'gp' and have race.gp;
 // every hook here is `if(race.gp)` or reads a number only weekend.js sets on a car (c.tg tyre grip, c.pit in the pit lane,
@@ -670,15 +660,6 @@ const SKIES={
   dusk:{sky:['#2f2a66','#ff9d5c'],fog:'#e9a070',sun:[.8,.35,-.3],sunCol:0xffc08a,hemiI:.7,hill:'#7a4a44'},
   night:{sky:['#02040b','#18223f'],fog:'#121a30',sun:[.25,1,.3],sunCol:0xe6ecff,hemiI:.5,hill:'#121829',night:1}
 };
-// Quizstream only: two long straights joined by two wide half-circle turns, so there is time to read a question.
-if(QUIZ_ON){
-  const LS=1500,R=120,pts=[[0,0],[250,0],[750,0],[1250,0],[LS,0]];
-  for(let k=1;k<8;k++){const a=k*Math.PI/8;pts.push([Math.round(LS+R*Math.sin(a)),Math.round(R-R*Math.cos(a))])}
-  pts.push([LS,2*R],[1250,2*R],[750,2*R],[250,2*R],[0,2*R]);
-  for(let k=1;k<8;k++){const a=k*Math.PI/8;pts.push([Math.round(-R*Math.sin(a)),Math.round(R+R*Math.cos(a))])}
-  FANTASY_TRACKS.push({id:'quiz-speedway',s:'Speedway',n:'Quizstream Speedway',c:'Original',sub:'Two long straights, two turns',line:320,props:'park',hw:9,
-    sunCol:0xffffff,hemiI:.85,hill:'#4d6b5a',sky:['#3d86d6','#cfe6f6'],ground:'#4a8a3a',fog:'#cfe3f2',sun:[.6,1,.35],pts});
-}
 const TRACKS=REAL_TRACKS.map(t=>{
   const f=t.pts.split(',').map(Number),pts=[];for(let i=0;i+1<f.length;i+=2)pts.push([f[i],f[i+1]]);
   return Object.assign({},t,SKIES[t.sky],{pts,sub:t.c,tod:t.sky});
@@ -3317,7 +3298,7 @@ function menuSeg(id,key,num){$(id).addEventListener('click',e=>{const b=e.target
 menuSeg('lapsSeg','laps',1);menuSeg('diffSeg','diff',0);
 function copyInvite(msgEl){
   const url=location.origin+'/#'+Net.room;
-  const done=ok=>{msgEl.textContent=ok?'Invite link copied. Friends open it and enter the code to join.':url};
+  const done=ok=>{msgEl.textContent=ok?'Invite link copied. Friends open it to join.':url};
   try{navigator.clipboard.writeText(url).then(()=>done(true),()=>done(false))}catch(e){done(false)}
 }
 $('lbInvite').onclick=()=>copyInvite($('lbMsg'));
@@ -3489,26 +3470,6 @@ function cosSync(){if(garageOn())cosLoad();if(COS)COS.access()}
 // ../cosmetics.js (120 KB) is fetched once the menu is up and the first circuit is being made, so it holds up neither; for Quizstream never, it has no use for it.
 let cosWanted=!QUIZ_ON;
 function cosFetch(){cosWanted=false;loadScript('/e63334287a3deaa3/cosmetics.js').then(()=>{cosSync();if(CAPTAINS)CAPTAINS.onChange(cosSync);for(const [uid,o] of Net.others)onCosmetics(uid,o.v)}).catch(()=>{})}
-// Quizstream: the quiz layer (questions, boost levels, the class board's numbers) lives in ../quizstream/quiz.js.
-if(QUIZ_ON){
-  $('quick').hidden=true;   // no public lobbies in quiz mode
-  $('solo').hidden=true;document.querySelectorAll('.ghrow,.gpRow,.aidrow').forEach(el=>el.style.display='none');   // no Drive alone or ghosts in quiz mode
-  // no boost: hide the ERS meter, the BOOST tag, the touch BOOST button and the boost key in the key lists
-  // (style.display, not hidden: the page's CSS gives some of these a display of their own)
-  for(const el of [$('ers').querySelector('small'),$('ersBar'),$('boostTag'),$('tbo')])el.style.display='none';
-  document.querySelectorAll('dt[data-kb="boost"],dt[data-kb="pit tyre"]').forEach(dt=>{dt.style.display='none';if(dt.nextElementSibling)dt.nextElementSibling.style.display='none'});
-  document.querySelectorAll('.keys .bk').forEach(e=>{e.textContent='Brake (hold when stopped to reverse)'});   // the button doesn't light up here
-  // the touch list on phones: the same, and there are no ghosts either
-  document.querySelectorAll('.keys.tk dt').forEach(dt=>{if(/^(BOOST|TURBO|👻)$/.test(dt.textContent.trim())){dt.style.display='none';if(dt.nextElementSibling)dt.nextElementSibling.style.display='none'}});
-  $('room').parentNode.classList.add('qzRow');   // quiz.js puts a third button here
-  prefs.track=QUIZ_TRACK;   // not saved: Slipstream itself keeps the track you last picked
-  $('trackSel').hidden=true;$('lbTrackSel').parentNode.hidden=true;$('diffSeg').parentNode.hidden=true;   // one track, no bots
-  loadScript('../quizstream/quiz.js?v='+QUIZ_V).then(()=>{
-    QUIZ=window.SlipstreamQuiz({$,toast,banner,beep,esc,hint,raceT,practiceLobby,joinPrivate,toMenu,resetCar,TRACKS,THREE,MAT,CAR_GEO,TEAMS,WHEEL_COLS,BAND,CARBON,POD,
-      taperGeo,mergeParts,paintGeo,paintCol,M4,helmetMat,bodyGeo,wheelGeo,
-      get race(){return race},get state(){return state},get mode(){return mode},get paused(){return paused},get touch(){return touchUI}});
-  }).catch(e=>console.error(e));
-}
 requestAnimationFrame(frame);
 })();
 </script>

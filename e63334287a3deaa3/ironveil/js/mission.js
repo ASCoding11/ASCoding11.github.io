@@ -36,6 +36,9 @@
       .concat(D().marks ? D().marks(M) : []));       // a mission's own markers (a supply point)
   }
   M.objective = setObjective;
+  /* the side an attack comes from while you hold a place (a mission's marks): red, and with no distance, because it is where to look and not
+     somewhere to go. (Until December 2026 only the radio said it, once, and a player who missed the line was shot from behind.) */
+  M.foeSide = (x, z, on) => ({ x: x, z: z, y: 5, label: T('Enemy attack'), col: '#ff7a5f', foe: true, get hide() { return !on(M.state_()); } });
   /* men down, rounds fired and rounds that hit, over the whole mission: this life's and every one before it (until December 2026 the last
      screen and the grade counted only the last life, so dying wiped out bad shooting) */
   let before = [0, 0, 0], resumed = null, sure = 0; const downs = new Set();      // sure: the men down as the last checkpoint was made. Those after it stand up again when you fall, so they are not counted twice (until 24 December 2026 they were); downs: the posts emptied since, for the few whose men stay down

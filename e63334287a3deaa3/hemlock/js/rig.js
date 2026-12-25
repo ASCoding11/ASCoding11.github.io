@@ -462,14 +462,18 @@
   };
   // is anyone near enough that this contender would have their guard up?
   // where a bot's head turns: to the nearest contender or animal in view, or, standing about with nobody near, a look round
+  // (never to someone hidden in a bush or behind something, or its head would give away what it doesn't know. `mark`: who
+  // it is after, whom it may know about all the same. Only the page that runs the bots has that: everywhere else the
+  // bush and the clear view decide alone)
+  const mark = c => (c.owned && c.ai && c.ai.target) || null;
   function lookFor(c) {
-    const M = HK.Match;
+    const M = HK.Match, after = mark(c);
     let best = 14 * 14, rel = null;
     const chk = o => {
       const dx = o.pos.x - c.pos.x, dz = o.pos.z - c.pos.z, d2 = dx * dx + dz * dz;
-      if (d2 < best && d2 > 0.04) { const r = HK.angDiff(Math.atan2(dx, dz), c.yaw); if (Math.abs(r) < 1.9) { best = d2; rel = r; } }
+      if (d2 < best && d2 > 0.04) { const r = HK.angDiff(Math.atan2(dx, dz), c.yaw); if (Math.abs(r) < 1.9 && (!o.isChar || o === after || HK.World.clear(c.eye, o.eye, 0))) { best = d2; rel = r; } }
     };
-    if (M && M.chars) { for (const o of M.chars) if (o !== c && o.alive && !o.hidden) chk(o); for (const o of M.animals || []) if (o.alive && !o.hidden) chk(o); }
+    if (M && M.chars) { for (const o of M.chars) if (o !== c && o.alive && !o.hidden && (!o.concealed || o === after)) chk(o); for (const o of M.animals || []) if (o.alive && !o.hidden) chk(o); }
     if (rel != null) return clamp(rel, -1.05, 1.05);
     if (c.stillT < 1.2) return 0;
     if (Math.random() < 0.12) return (Math.random() * 2 - 1) * 0.8;
@@ -478,10 +482,11 @@
   function wary(c) {
     const M = HK.Match;
     if (!M || M.phase !== 'play') return false;
+    const after = mark(c);
     for (const o of M.chars) {
-      if (o === c || !o.alive || o.hidden) continue;
+      if (o === c || !o.alive || o.hidden || (c.isBot && o.concealed && o !== after)) continue;
       const dx = o.pos.x - c.pos.x, dz = o.pos.z - c.pos.z;
-      if (dx * dx + dz * dz < 42 && Math.abs(o.pos.y - c.pos.y) < 3) return true;
+      if (dx * dx + dz * dz < 42 && Math.abs(o.pos.y - c.pos.y) < 3 && (!c.isBot || o === after || HK.World.clear(c.eye, o.eye, 0))) return true;
     }
     for (const o of M.animals) {
       if (!o.alive || !HOSTILE[o.kind]) continue;

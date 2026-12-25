@@ -403,3 +403,5 @@ its words are in `rimshot/es.js` (lang.js); the ballers' names stay as they are.
 the rooms fall back to Firebase had ended up inside the comment on the line above it, so if `colyseus.js`,
 `netrelay.js` or `netrelay-config.js` failed to load (a dropped request on bad Wi-Fi) Play in room failed outright;
 it is its own line again, and a two-window test with those three files blocked now joins and plays over Firebase.
+
+**Reduced motion (December 2026):** when the device asks for less movement (`prefers-reduced-motion`), the court doesn't shake and the full-screen arena flash is off (`CALM` in `index.html`; drawing only, read once when the page opens). Everyone else sees the game exactly as before.

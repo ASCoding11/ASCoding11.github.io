@@ -3758,7 +3758,7 @@ $('startShow').onclick=()=>{if(G.host&&G.rs&&G.rs.ph==='lobby')setRS(newShow(G.r
 $('readyBtn').onclick=()=>{G.ready=!G.ready;Net.upd({rd:G.ready?1:0});renderLobby();sfx('ui')};
 for(const [id,k] of [['setMx','mx'],['setLen','len'],['setCol','col']])$(id).onclick=ev=>{const b=ev.target.closest('button');if(b)hostSet(k,+b.dataset.v)};
 $('lobbyMin').onclick=()=>{$('lobby').classList.toggle('min');$('lobbyMin').textContent=$('lobby').classList.contains('min')?'Show':'Hide'};
-const copyInvite=msgEl=>{const url=location.origin+'/#'+Net.room,m=$(msgEl);const done=ok=>{m.textContent=ok?'Invite link copied. Your friend opens it and enters the code to join.':url};try{navigator.clipboard.writeText(url).then(()=>done(true),()=>done(false))}catch(e){done(false)}};
+const copyInvite=msgEl=>{const url=location.origin+'/#'+Net.room,m=$(msgEl);const done=ok=>{m.textContent=ok?'Invite link copied. Your friend opens it to join.':url};try{navigator.clipboard.writeText(url).then(()=>done(true),()=>done(false))}catch(e){done(false)}};
 $('lobbyInvite').onclick=()=>copyInvite('lobbyMsg');$('copyInvite').onclick=()=>copyInvite('inviteMsg');
 $('keysMenu').onclick=()=>KB.open();$('keysPause').onclick=()=>KB.open();
 const setSens=v=>{if(!Number.isFinite(Number(v)))return;sens=sensOk(v);store.set('sens',sens);$('sensOut').textContent=sens.toFixed(2);$('sens').value=sens;$('sens2').value=sens};
