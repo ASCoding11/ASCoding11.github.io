@@ -7,6 +7,18 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Bed Battles has a clear aim on phones": "Bed Battles deja la mira libre en el móvil",
+    "Bed Battles": "Bed Battles",
+    "Carry as many items as you like: the item bar and health no longer cover the crosshair.": "Lleva todos los objetos que quieras: la barra de objetos y la vida ya no tapan la mira.",
+    "News lines, your resources and the big messages no longer cover each other.": "Las noticias, tus recursos y los mensajes grandes ya no se tapan entre sí.",
+    "Hold your phone sideways and Play vs bots is right there on the start card.": "Con el móvil en horizontal, el botón Play vs bots ya se ve en la tarjeta de inicio.",
+    "How to play starts with the touch controls.": "How to play empieza con los controles táctiles.",
+    "The stick and buttons can be seen against clouds too.": "El mando y los botones se ven también delante de las nubes.",
+    "Slipstream: menus by controller, clearer phone buttons": "Slipstream: menús con control y botones más claros en el móvil",
+    "Slipstream": "Slipstream",
+    "Pick a race, pause and choose your tyres with an Xbox, PlayStation or Nintendo controller": "Elige carrera, pausa y escoge tus neumáticos con un control de Xbox, PlayStation o Nintendo",
+    "Every hint and the pause menu name the buttons on your own controller": "Las pistas y el menú de pausa nombran los botones de tu propio control",
+    "On phones, the wheel and the buttons stay clear of the notch and the home bar, and two fingers no longer zoom the page": "En el móvil, el volante y los botones ya no quedan bajo el notch ni la barra de inicio, y dos dedos ya no agrandan la página",
     "Sumo Duel: the Tournament fits a sideways phone": "Sumo Duel: el Torneo cabe en el móvil en horizontal",
     "Sumo Duel": "Sumo Duel",
     "Your record, the next wrestler and the bout button now show together, with no scrolling.": "Tu balance, el próximo luchador y el botón del asalto ahora se ven juntos, sin deslizar.",
