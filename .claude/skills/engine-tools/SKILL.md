@@ -87,7 +87,7 @@ const p = agent.position();
 - `requestMoveTarget` looks only 1 m around the goal. Put the goal through `findClosestPoint` first on hilly ground.
 - The path floor is approximate, so set feet from the real ground height.
 - **Big maps, or walls the game keeps as circles and boxes:** `Engine.pathWorld(Recast, {...})` makes the walkable map one
-  square at a time, only where someone is walking (about 10 ms a square of 48 m), and can make one again when something
+  square at a time, only where someone is walking (about 5 ms a square of 36 m, so ask before a fight starts, not during it), and can make one again when something
   solid moves. What it wants is written above it in `lib/engine/engine.js`; copy from Longspur's `js/paths.js`.
 - Doors and walls that change often: `threeToTileCache`.
 

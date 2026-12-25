@@ -53,7 +53,7 @@ function leave(t) { if (t.body) { world.remove(t.body); t.body = null; } live.de
 loose.shards = function (x, y, z, colour) {
   LS.fx.chips(x, y, z, 6, [0.6, 0.75, 0.62]); if (!world) return; around(x, z, 3); const n = gfx.Q && gfx.Q.name === 'low' ? 3 : 8;
   for (let k = 0; k < n; k++) { let b = bits.length < 48 ? null : bits.shift(); if (b) world.remove(b.body); b = { s: 0.6 + rnd() * 0.9, t: 5 + rnd() * 2, c: colour }; Q.setFromAxisAngle(V.set(rnd() - 0.5, rnd() - 0.5, rnd() - 0.5).normalize(), rnd() * 6);
-    b.body = world.add(shape({ kind: 'bit', s: 1 }), { x: x + (rnd() - 0.5) * 0.06, y: y + (rnd() - 0.5) * 0.2, z: z + (rnd() - 0.5) * 0.06, quaternion: Q, change: (o) => { weigh(o, 0.05, 0.5, 0.3); vec.Set((rnd() - 0.5) * 4, 1 + rnd() * 2.6, (rnd() - 0.5) * 4); o.mLinearVelocity = vec; vec.Set(rnd() * 20 - 10, rnd() * 20 - 10, rnd() * 20 - 10); o.mAngularVelocity = vec; } }); bits.push(b); }
+    b.body = world.add(shape({ kind: 'bit', s: 1 }), { x: x + (rnd() - 0.5) * 0.06, y: y + (rnd() - 0.5) * 0.2, z: z + (rnd() - 0.5) * 0.06, quaternion: Q, change: (o) => { weigh(o, 0.05, 0.5, 0.3); o.mMotionQuality = J.EMotionQuality_LinearCast; vec.Set((rnd() - 0.5) * 4, 1 + rnd() * 2.6, (rnd() - 0.5) * 4); o.mLinearVelocity = vec; vec.Set(rnd() * 20 - 10, rnd() * 20 - 10, rnd() * 20 - 10); o.mAngularVelocity = vec; } }); bits.push(b); }
 };
 function smash(t) { if (t.dead) return; t.dead = true; if (world) leave(t); dirty = true; loose.shards(t.x, t.y, t.z, t.c); LS.emit('sfx', 'glass', 0, t.x, t.y, t.z); }
 
@@ -73,7 +73,9 @@ function solid(t) { // its collider follows it: a circle for a barrel on its end
   let best = null, h = 0; for (const a of [[1, 0, 0], [0, 1, 0], [0, 0, 1]]) { X.set(...a).applyQuaternion(t.q); h += Math.abs(X.y) * t.s / 2; if (!best || Math.abs(X.y) < best[2]) best = [X.x, X.z, Math.abs(X.y)]; }
   const w = t.s / 2 * Math.min(1.2, 0.5 + h / t.s); col.move(t.col, { x, z, hx: w, hz: w, rot: Math.atan2(best[1], best[0]), y0: t.y - h - 0.05, y1: t.y + h });
 }
-function home(t) { t.x = t.hx; t.y = t.hy; t.z = t.hz; t.q.setFromAxisAngle(UP, -t.ha); t.dead = false; t.vx = t.vy = t.vz = 0; }
+// it has come to rest: the paths are worked out again where it was and where it is
+function rested(t) { if (!t.col) return; if (LS.paths) { LS.paths.stale(t.px, t.pz); LS.paths.stale(t.x, t.z); } t.px = t.x; t.pz = t.z; }
+function home(t) { t.x = t.hx; t.y = t.hy; t.z = t.hz; t.q.setFromAxisAngle(UP, -t.ha); t.dead = false; t.vx = t.vy = t.vz = 0; t.px = t.x; t.pz = t.z; }
 
 LS.system({ name: 'loose', order: 31,
   init() {
@@ -86,14 +88,14 @@ LS.system({ name: 'loose', order: 31,
     loose.ready = (window.Engine ? Engine.load('jolt') : Promise.reject(new Error('no engine.js'))).then(({ Jolt }) => { J = Jolt; world = Engine.physicsWorld(J, { gravity: -11, maxBodies: 2048 }); vec = new J.Vec3(0, 0, 0); spot = new J.RVec3(0, 0, 0); loose.on = true; return true; })
       .catch((e) => { console.warn('Longspur: no physics (' + e.message + '); barrels and crates stay put'); return false; });
   },
-  reset() { for (const b of bits) world.remove(b.body); bits.length = 0; for (const t of list) { const moved = Math.hypot(t.x - t.hx, t.y - t.hy, t.z - t.hz) > 0.02 || t.body; if (world) leave(t); home(t); if (moved && t.col) { col.move(t.col, t.at); if (LS.paths) LS.paths.stale(t.x, t.z); } } dirty = true; },
+  reset() { for (const b of bits) world.remove(b.body); bits.length = 0; for (const t of list) { const moved = Math.hypot(t.x - t.hx, t.y - t.hy, t.z - t.hz) > 0.02 || t.body; const px = t.px, pz = t.pz; if (world) leave(t); home(t); if (moved && t.col) { col.move(t.col, t.at); t.px = px; t.pz = pz; rested(t); } } dirty = true; },
   step(dt) {
     if (!world) return; const a = LS.player && LS.player.a; if (a && !a.dead && !a.mount) bump(a, a.r, a.tall, a.mvx, a.mvz, false);
     const H = folk.mounts; for (let i = 0; i < H.length; i++) { const m = H[i]; if (!m.dead && m.v > 0.6) bump(m, m.r, 1.6, Math.sin(m.a) * m.v, Math.cos(m.a) * m.v, true); }
     if (!live.size && !bits.length) return;
     left = world.step(dt) / 60; dirty = true;
     for (let i = bits.length - 1; i >= 0; i--) { bits[i].t -= dt; if (bits[i].t <= 0) { world.remove(bits[i].body); bits.splice(i, 1); } }
-    for (const t of list) { if (!t.body) continue; if (!t.body.IsActive()) { if (live.delete(t)) { t.vx = t.vy = t.vz = 0; if (LS.paths && t.col) LS.paths.stale(t.x, t.z); } continue; } live.add(t);
+    for (const t of list) { if (!t.body) continue; if (!t.body.IsActive()) { if (live.delete(t)) { t.vx = t.vy = t.vz = 0; rested(t); } continue; } live.add(t);
       const p = t.body.GetPosition(), ox = t.x, oz = t.z; t.x = p.GetX(); t.y = p.GetY(); t.z = p.GetZ(); const q = t.body.GetRotation(); t.q.set(q.GetX(), q.GetY(), q.GetZ(), q.GetW()); const v = t.body.GetLinearVelocity(), vx = v.GetX(), vy = v.GetY(), vz = v.GetZ(), jolt = Math.hypot(vx - t.vx, vy - t.vy, vz - t.vz); t.vx = vx; t.vy = vy; t.vz = vz;
       if (t.kind === 'bottle' && jolt > 2.4) { smash(t); continue; } if (jolt > 1.3 && t.kind !== 'bottle' && LS.time.t - (t.said || -9) > 0.16) { t.said = LS.time.t; LS.emit('sfx', 'knock', clamp(jolt / 6, 0.15, 1), t.x, t.y, t.z); if (jolt > 2.5) LS.fx.dust(t.x, t.y - half(t), t.z, 0.8); }
       if (t.y < land.h(t.x, t.z) - 2) { leave(t); t.y = land.h(t.x, t.z) + half(t); }

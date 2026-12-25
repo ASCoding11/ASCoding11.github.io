@@ -83,7 +83,7 @@ life.gang = function (posts, o) {
     const boss = o.boss && i === 0, a = new folk.Actor({ seed: 300 + Math.floor(rnd() * 900), team: 'gang', mask: boss ? 0 : pick(MASK), hat: boss ? '#1f1b18' : pick(['#1f1b18', '#3a2c20', '#4a4038']), vest: boss ? '#5b2f28' : null, hp: boss ? o.boss.hp : 55 + Math.floor(rnd() * 30), name: boss ? o.boss.name : '', holster: 1, body: boss ? 'duster' : null, head: boss ? 'duster' : null }, q.x, q.z, q.a || rnd() * 6);
     a.setGun(boss ? o.boss.gun || 'rifle' : o.guns ? o.guns[i % o.guns.length] : pick(['revolver', 'revolver', 'revolver', 'rifle', 'shot'])); a.data = { state: 'idle', post: { x: q.x, z: q.z, a: q.a || 0 }, k: rnd(), los: rnd() * 0.4, side: rnd() < 0.5 ? 1 : -1, boss, load: 0, aimT: 0.6, think: 0, asleep: o.asleep, skill: o.skill || 1 }; a.brain = gangStep; a.puff = [0.5, 0.45, 0.4];
     if (i >= posts.length - (o.riders || 0)) { const h = new folk.Mount(pick(['bay', 'black', 'chestnut', 'grey']), q.x, q.z, q.a || 0, true); h.owner = 'gang'; a.ride(h); a.data.horse = h; }
-    out.push(a); }); life.gangs.push(out); if (o.alert) { const p = pla(); for (const a of out) rouse(a, p); } return out;
+    out.push(a); }); life.gangs.push(out); if (LS.paths) for (const q of posts) LS.paths.look(q.x - 22, q.z - 22, q.x + 22, q.z + 22); if (o.alert) { const p = pla(); for (const a of out) rouse(a, p); } return out;
 };
 life.left = (list) => { let n = 0; for (const a of list) if (!a.dead && !a.gone) n++; return n; };
 life.clearGang = function () { for (const g of life.gangs) for (const a of g) { if (a.data.horse && !a.data.horse.gone) a.data.horse.remove(); if (!a.gone) a.remove(); } life.gangs.length = 0; firing = 0; };

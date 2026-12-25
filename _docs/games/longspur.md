@@ -61,8 +61,9 @@ each other missing.
 
 **Finding the way** (`js/paths.js`, December 2026): townsfolk and outlaws walk round buildings, fences, rocks and trunks and
 step aside for each other, and outlaws on horses ride round them to reach you; before, everyone walked straight at things.
-It uses Recast from the shared engine tools (`Engine.pathWorld` in `/lib/engine/engine.js`): squares of 48 m, made only
-where someone is walking, about 10 ms each here (the town's are made while the title is up). `life.js` calls
+It uses Recast from the shared engine tools (`Engine.pathWorld` in `/lib/engine/engine.js`): squares of 36 m, made only
+where someone is walking, about 5 ms each here (the town's are made while the title is up, and those round a gang's posts
+when the gang is made, slowly, so a fight doesn't start with a stutter). Horses keep off the porches. `life.js` calls
 `LS.paths.go`, so anything new that walks should too. Wildlife still steers for itself.
 
 **Loose things** (`js/loose.js`, December 2026): the 22 barrels, 44 crates and 44 bottles are no longer part of the
