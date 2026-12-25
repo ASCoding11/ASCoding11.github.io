@@ -424,28 +424,60 @@ var HIGH = !TOUCH;
 renderer.shadowMap.enabled = HIGH;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, TOUCH ? 1.75 : 2));
+renderer.debug.checkShaderErrors = LOCAL;   // asking the driver for its messages stops everything until it has finished
 
 function rnd(a, b) { return a + Math.random() * (b - a); }
 
 /* ---------- the theatre ----------
-   Building it takes a second or so, so it is done a step at a time while the menu is up (SW.work in frame): the pictures,
-   the booth and Vell first, then the canvas fades in, then the other puppets and the camera rooms. startNight finishes
-   whatever is left. */
-SW.hi = HIGH; SW.around(renderer);
-SW.later(function () { return SW.surfaces(renderer, TOUCH); });
-var solid = SW.mat({ env: SW.env, envK: .55 });
-var office = new THREE.Scene(), OF = {}, ready = false;
+   Building it is a second or so of work on a computer and many on a phone, so it is a queue of jobs in short steps (SW.later in kit.js) that
+   work() below goes through a little every frame: what shiny things reflect, the close-up pictures and the booth (THE_BOOTH:
+   all a night needs), Vell, then the canvas fades in behind the title, then the other puppets and the camera rooms. Those go
+   on during a night that starts early; a camera whose room isn't up yet has no signal, and a puppet that turns up at the
+   booth before its turn is finished on the spot (need). The graphics card's programs are asked for well ahead (SW.compile), so
+   nothing waits for them. */
+SW.hi = HIGH;
+var solid = SW.mat({});
+var office = new THREE.Scene(), OF = {}, ready = false, shown = false;   // ready: the booth is built; shown: and can be seen
 // Looks from the shop (locker.js, fetched only for someone who may wear them): it dresses the booth and the camera map's
 // frame, and nothing here reads what is worn. made(): the booth has just been built; tick(dt, now): before each frame.
-var LK = window.StringLooks = { scene: office, OF: OF, mat: solid, renderer: renderer, isMade: function () { return ready; }, calm: function () { return reduce; }, cast: null, made: null, tick: null, warm: null };
+// finish(): build the booth now; redraw(): something changed while nothing was being drawn.
+var LK = window.StringLooks = { scene: office, OF: OF, mat: solid, renderer: renderer, isMade: isReady, finish: boothNow, redraw: function () { same = 0; }, calm: function () { return reduce; }, cast: null, made: null, tick: null, warm: null };
 office.background = new THREE.Color(0x050304); office.fog = new THREE.FogExp2(0x0a0606, .05);
-SW.later(function () { return SW.booth(office, OF, solid, HIGH); });
+function boothNow() { SW.finish.apply(null, THE_BOOTH); }
+function isReady() { return ready; }   // (the graphics card gets nothing else to do before that)
+function show() { shown = true; canvas.classList.add('on'); }
+var building, asked = [];
+var THE_BOOTH = [
+  SW.later(function* () {
+    SW.around(renderer); solid.envMap = SW.env; solid.envMapIntensity = .55; Object.keys(CAST).forEach(function (k) { CAST[k].eyeMat.envMap = SW.env; }); yield;
+    // the booth's lamps come first, then the one material for them, asked for with a crumb that is gone again at once
+    building = SW.booth(office, OF, solid, HIGH, cam.position); building.next();
+    var B = new SW.Batch(); B.box(0, 0, 0, .1, .1, .1, SW.M.dark, { b: 0 }); var crumb = B.mesh(solid, office);
+    office.remove(crumb); asked.push(SW.compile(renderer, crumb, cam, null, office)); crumb.geometry.dispose(); yield; asked.push(SW.compile(renderer, post, postCam));
+  }),
+  SW.later(function () { return SW.surfaces(renderer, TOUCH); }),
+  SW.later(function* () { yield* building; yield* SW.until(function () { return THE_BOOTH[1].done; }); yield* SW.prepare(renderer, office, cam);   // (it can get here while the pictures still wait for the graphics card)
+    yield* SW.until.apply(null, asked); yield* SW.warm(renderer, office, cam);
+    ready = true; lights(true); if (LK.made) LK.made(); })];
 /* A puppet: g its group, root its hips, j its joints (setPose turns them), eyeMat its eyes, which glow faintly (more when
-   the power is out), strings its strings, h how tall it is. */
-var CAST = SW.puppets(solid, SW.env, function* () { ready = true; lights(true); if (LK.made) LK.made(); canvas.classList.add('on'); }), VELL = CAST.vell;
+   the power is out), strings its strings, h how tall it is, job its place in the queue. */
+var CAST = SW.puppets(solid, null, function* () { yield* SW.until(isReady); yield* SW.prepare(renderer, VELL.g, cam, null, office); show(); }), VELL = CAST.vell;
 LK.cast = CAST;
-var ROOMS = SW.rooms(solid, HIGH);
-var cold = Object.keys(ROOMS);   // rooms not drawn yet: each is drawn once, small and unseen, so switching to it never stutters
+// each room is drawn once, small and unseen, as soon as it is built, so switching to it never stutters
+var ROOMS = SW.rooms(solid, HIGH, function* (r) {
+  yield; yield* SW.until(isReady); yield* SW.prepare(renderer, r.scene, r.cam, RT); yield* SW.prepare(renderer, VELL.g, r.cam, RT, r.scene); yield* SW.warm(renderer, r.scene, r.cam, RT);
+});
+function need(P) { if (!P.job.done) SW.finish(P.job); }
+// is there a picture for this camera yet? Not before its room and whoever is in it are built.
+function signal(n) { var r = ROOMS[CAMS[n].key]; return !left || r.job.done && !Object.keys(CAST).some(function (k) { var P = CAST[k]; return P.where === r.scene && !P.job.done; }); }
+function wanted(n) { var r = ROOMS[CAMS[n].key]; if (!r.job.done) return r.job; for (var k in CAST) if (CAST[k].where === r.scene && !CAST[k].job.done) return CAST[k].job; }
+var left = 1, waiting = false;   // jobs left; Clock in was tapped before the booth was ready
+function work(dt) {
+  if (!left || LK.still || S.mode === 'scare') return;
+  var first = S.cams ? wanted(S.cam) : null;   // the camera you are looking at goes first
+  left = SW.work(waiting || first ? 45 : !shown ? 24 : S.mode === 'paused' ? 14 : Math.max(8, Math.min(40, dt * 400 - 20)), first);   // (more where a picture takes long anyway)
+  if (waiting && ready) { waiting = false; $('bClockIn').textContent = T('Clock in'); if (S.mode === 'intro') startNight(S.night); }
+}
 
 var V3 = new THREE.Vector3();
 function setPose(P, name, tilt) {
@@ -476,7 +508,7 @@ function setPose(P, name, tilt) {
 var LIMBS = [['sa', .2, 5, 1, -9, 9], ['sb', -.2, 5, 1, -9, 9], ['ea', .22, 7.5, 1.2, -9, .02], ['eb', -.22, 7.5, 1.2, -9, .02], ['hipa', .09, 5.5, .5, -9, 9], ['hipb', -.09, 5.5, .5, -9, 9], ['kna', .09, 8, .6, 0, 9], ['knb', -.09, 8, .6, 0, 9], ['neck', 0, 9, .5, -9, 9]];
 function lim(v, m) { return v < -m ? -m : v > m ? m : v; }
 function swing(P, dt) {
-  var g = P.g, w = P.sw, r = g.rotation.y, x = g.position.x, z = g.position.z, h = Math.max(.004, Math.min(dt, .05)), n = LIMBS.length, m = S.mode === 'scare' ? n - 1 : n, i, k;   // (in a jumpscare the neck stays stiff: the face comes first)
+  var g = P.g, w = P.sw, r = g.rotation.y, x = g.position.x, z = g.position.z, h = Math.max(.004, dt), n = LIMBS.length, m = S.mode === 'scare' ? n - 1 : n, i, k;   // (in a jumpscare the neck stays stiff: the face comes first)
   if (!w || w.at !== P.where) w = P.sw = { at: P.where, x: x, z: z, r: r, vx: 0, vz: 0, vr: 0, ax: 0, az: 0, ar: 0, a: new Float32Array(n * 2), v: new Float32Array(n * 2), o: new Float32Array(n * 2) };
   var vx = (x - w.x) / h, vz = (z - w.z) / h, vr = lim((r - w.r) / h, 9), e = Math.min(1, h * 30); w.x = x; w.z = z; w.r = r;
   w.ax += (lim((vx - w.vx) / h, 30) - w.ax) * e; w.az += (lim((vz - w.vz) / h, 30) - w.az) * e; w.ar += (lim((vr - w.vr) / h, 60) - w.ar) * e; w.vx = vx; w.vz = vz; w.vr = vr;
@@ -645,7 +677,7 @@ function place(id) {
   if (!slot) return;
   P.g.position.set(slot.p[0], slot.p[1], slot.p[2]); P.g.rotation.set(0, slot.r + rnd(-.15, .15), 0);
   setPose(P, slot.pose, rnd(-.3, .3));
-  if (sc === office) { P.act = parts[0]; P.turn = P.g.rotation.y; }
+  if (sc === office) { need(P); P.act = parts[0]; P.turn = P.g.rotation.y; }
   sc.add(P.g); P.where = sc; stringsUpdate(P);
   if (parts[0] === 'prompt') { var o = { s0: .0, s1: .45, s2: 1, gone: 1 }[parts[1]]; ROOMS.prompt.open = o; }
 }
@@ -700,19 +732,23 @@ function toast(s, t) { $('toast').textContent = s; $('toast').classList.add('on'
 var cueT = 0;
 function cue(s, side, t) { if (!cues && !AU.muted) return; var c = $('cue'); c.firstElementChild.textContent = (side < 0 ? '◂ ' : '') + T(s) + (side > 0 ? ' ▸' : ''); c.className = 'on ' + (side < 0 ? 'l' : side > 0 ? 'r' : 'm'); cueT = t || 2; }
 function usage() { return 1 + S.doorL + S.doorR + S.vent + (S.lightL && !S.out) + (S.lightR && !S.out) + S.cams; }
+var shownHud = -1;
 function hud() {
+  var u = S.out ? 0 : usage(), dis = S.out || S.mode !== 'play', full = S.power >= 99.9, low = S.power < 15;
+  // everything below as one number: called every step, and nearly always the same as the last time
+  var key = [S.doorL, S.doorR, S.vent, S.lightL && !S.out, S.lightR && !S.out, S.crank, S.cams, dis, full, low].reduce(function (k, v) { return k * 2 + (v ? 1 : 0); }, ((Math.min(6, Math.floor(S.t / HOUR)) * 8 + S.night) * 128 + Math.max(0, Math.ceil(S.power))) * 8 + u);
+  if (key === shownHud) return; shownHud = key;
   setT('clockT', T(clockText(Math.min(6, Math.floor(S.t / HOUR)))));
   setT('clockN', S.night === 6 ? T('Encore') : T('Night {n}', { n: S.night }));
   setT('pwv', Math.max(0, Math.ceil(S.power)) + '%');
-  setC($('pw'), 'low', S.power < 15);
-  var u = S.out ? 0 : usage(), pips = $('use').children;
+  setC($('pw'), 'low', low);
+  var pips = $('use').children;
   for (var i = 0; i < pips.length; i++) { setC(pips[i], 'on', i < u); setC(pips[i], 'hot', i < u && u >= 5); }
   setC($('bDL'), 'on', S.doorL); setC($('bDR'), 'on', S.doorR); setC($('bV'), 'on', S.vent);
   setC($('bLL'), 'lit', S.lightL && !S.out); setC($('bLR'), 'lit', S.lightR && !S.out);
   setC($('bCrank'), 'on', S.crank); setC($('bCams'), 'on', S.cams);
-  var dis = S.out || S.mode !== 'play';
   ['bDL', 'bDR', 'bV', 'bLL', 'bLR', 'bCrank', 'bCams'].forEach(function (id) { if ($(id).disabled !== dis) $(id).disabled = dis; });
-  if ($('bCrank').disabled !== (dis || S.power >= 99.9)) $('bCrank').disabled = dis || S.power >= 99.9;
+  if ($('bCrank').disabled !== (dis || full)) $('bCrank').disabled = dis || full;
 }
 function showCams(on) {
   document.body.classList.toggle('cams', !!on); if (TOUCH) $('camsT').textContent = T(on ? 'The booth' : 'Cameras');   // on a touch screen the button says where it takes you
@@ -768,7 +804,7 @@ function lightsUp() {
 
 /* ---------- the night ---------- */
 function startNight(n) {
-  audio(); SW.finish();
+  audio(); if (!ready) boothNow(); show();
   S.night = n; S.t = 0; S.power = 100; S.doorL = S.doorR = S.vent = S.lightL = S.lightR = S.cams = S.crank = false; S.out = false; S.outT = 0; S.scare = null;
   S.yaw = 0; S.yawV = 0; S.aiming = false; S.bang = null; S.shake = 0; S.hour = -1; S.cam = 1; S.flash = 0; S.flashCd = 0; S.cause = null;
   OF.shutL.position.y = OF.shutR.position.y = 2.3; OF.ventCover.position.x = 1.2;
@@ -779,6 +815,9 @@ function startNight(n) {
   if (AU.amb) AU.amb.gain.setTargetAtTime(1, AU.ctx.currentTime, .5);
   if (n === 1) toast(T('Hold Light to check each doorway.'), 5);
 }
+// a night with everything built first (tests and card pictures)
+function allReady(n) { SW.finish(); left = 0; startNight(n); }
+function clockIn() { audio(); if (ready) startNight(S.night); else { waiting = true; $('bClockIn').textContent = T('Opening the booth…'); } }
 function intro(n) {
   S.night = n;
   ['title', 'pause', 'res', 'help'].forEach(function (id) { $(id).hidden = true; });
@@ -822,7 +861,7 @@ function retreat(th, side) {
 function caught(id) {
   if (S.mode !== 'play') return;
   S.mode = 'scare'; S.cause = id; S.scareT = 0; cams(false); S.crank = false; S.lightL = S.lightR = false;
-  var P = CAST[id]; if (P.g.parent) P.g.parent.remove(P.g);
+  var P = CAST[id]; need(P); if (P.g.parent) P.g.parent.remove(P.g);
   office.add(P.g); P.where = office; P.sw = null; setPose(P, 'lunge', 0); P.g.rotation.set(0, 0, 0);
   S.yaw = 0; cam.rotation.set(0, 0, 0);
   P.eyeMat.emissiveIntensity = 1.1;
@@ -840,7 +879,7 @@ function powerOut() {
   Object.keys(CAST).forEach(function (k) { var P = CAST[k]; if (P.g.parent === office) { office.remove(P.g); P.where = null; } });
 }
 function outageVell() {
-  var P = VELL; if (P.g.parent) P.g.parent.remove(P.g);
+  var P = VELL; need(P); if (P.g.parent) P.g.parent.remove(P.g);
   P.g.position.set(-4.3, 0, -1.2); P.g.rotation.set(0, Math.PI / 2, 0); setPose(P, 'stand', .3); office.add(P.g); P.eyeMat.emissiveIntensity = 3; P.where = office; stringsUpdate(P); glance(-1, 99);   // you can't help looking
 }
 function win() {
@@ -951,6 +990,7 @@ function step(dt) {
 /* ---------- drawing ---------- */
 var W = 1, H = 1, YAW = .95, DOORYAW = .75;   // how far the head turns, and where it stops for a doorway
 function resize() {
+  same = 0;
   W = window.innerWidth; H = window.innerHeight;
   renderer.setSize(W, H, false);
   var a = W / H; cam.aspect = a;
@@ -962,18 +1002,12 @@ function resize() {
   if (a < 1) { postMat.uniforms.scale.value.set(1, R / a); postMat.uniforms.mid.value = .69; }
   else { postMat.uniforms.scale.value.set(a > R ? 1 : a / R, a > R ? R / a : 1); postMat.uniforms.mid.value = .5; }
 }
-window.addEventListener('resize', resize); resize();
-function warm(key) {
-  var r = ROOMS[key], P = CAST.pir; r.scene.add(P.g); renderer.setRenderTarget(RT); renderer.render(r.scene, r.cam); renderer.setRenderTarget(null); r.scene.remove(P.g);
-}
+window.addEventListener('resize', resize); resize();   // (also has it drawn again if nothing was moving)
 var lookKeys = 0, mouseX = .5, mouseIn = false, drag = null;
 var tick = 0;
 function frame(dt, now) {
-  if (LK.still) return;   // the Locker is open and draws the booth itself
-  if (S.mode === 'menu' || S.mode === 'intro') {
-    if (!SW.work(7) && cold.length) warm(cold.shift());
-    if (!ready) return;
-  }
+  if (LK.still || !shown) return;   // the Locker is open and draws the booth itself, or there is nothing to see yet
+  var fr = dt * 60;   // what happens now and then by chance happens as often at any number of pictures a second
   // look
   if (S.mode === 'play' && !S.cams) {
     var v = lookKeys - padLook * 1.4; if (padLook) S.aiming = false;
@@ -998,11 +1032,11 @@ function frame(dt, now) {
   }
   OF.tellL.material.emissiveIntensity = S.doorL ? .9 : 0; OF.tellR.material.emissiveIntensity = S.doorR ? .9 : 0;
   var on = !S.out && (S.mode === 'play' || S.mode === 'shot'), idle = S.mode === 'menu' || S.mode === 'intro';   // on the title the left hall light is dying
-  var fl = S.mode === 'play' && Math.random() < .015 && !reduce ? .4 : 1;
+  var fl = S.mode === 'play' && Math.random() < .015 * fr && !reduce ? .4 : 1;
   var kL = S.lightL && on ? fl : idle ? (reduce ? .5 : .5 + .1 * Math.sin(now * .011) * Math.sin(now * .0037) - (Math.sin(now * .0009) > .93 && Math.sin(now * .05) > 0 ? .42 : 0)) : 0, kR = S.lightR && on ? fl : 0;
   OF.lightL.intensity = OF.K.hall * kL; OF.lightR.intensity = OF.K.hall * kR; OF.bulbL.material.emissiveIntensity = 3 * kL; OF.bulbR.material.emissiveIntensity = 3 * kR;
   if (AU.buzz) AU.buzz.gain.setTargetAtTime((S.lightL || S.lightR) && on ? .02 : 0, AU.ctx.currentTime, .02);
-  if (!S.out && S.mode !== 'scare') { var fk = (Math.random() < .01 && !reduce) ? .5 : 1; OF.fill.intensity = OF.K.fill * fk; }
+  if (!S.out && S.mode !== 'scare') { var fk = (Math.random() < .01 * fr && !reduce) ? .5 : 1; OF.fill.intensity = OF.K.fill * fk; }
   OF.blades.rotation.z -= dt * (S.out ? 0 : 14);
   if (S.crank) OF.crank.rotation.y += dt * 12;
   // the wall clock runs from twelve to six, and the dial on the generator is the battery
@@ -1012,10 +1046,10 @@ function frame(dt, now) {
   // puppets breathe a little on their strings (only the ones being drawn)
   var drawScene = S.cams ? ROOMS[CAMS[S.cam].key].scene : office;
   Object.keys(CAST).forEach(function (k) {
-    var P = CAST[k]; if (P.where !== drawScene || S.mode === 'scare') return;
+    var P = CAST[k]; if (P.where !== drawScene || !P.g.visible || S.mode === 'scare') return;
     if (P.act && S.mode === 'play' && !S.out) act(k, P, dt, now);
     P.root.rotation.z = Math.sin(now * .0007 + P.phase) * .02; P.j.head.rotation.y = Math.sin(now * .0004 + P.phase) * .12;
-    if (!reduce && !P.act && Math.random() < .004) { P.j.head.rotation.z = P.tilt + rnd(-.3, .3); pluck(P, Math.floor(rnd(0, 4)), -rnd(1.5, 3.5), rnd(-1.5, 1.5)); }
+    if (!reduce && !P.act && Math.random() < .004 * fr) { P.j.head.rotation.z = P.tilt + rnd(-.3, .3); pluck(P, Math.floor(rnd(0, 4)), -rnd(1.5, 3.5), rnd(-1.5, 1.5)); }
     swing(P, dt); stringsUpdate(P); gaze(P, S.cams ? ROOMS[CAMS[S.cam].key].cam : cam);
     var x = P.g.position.x; P.strings.material.opacity = S.cams ? .55 : S.out ? .07 : Math.abs(x) < 3.6 ? .35 : .1 + .8 * Math.min(1, x < 0 ? kL : kR);   // no light, no strings
   });
@@ -1037,7 +1071,10 @@ function frame(dt, now) {
   var sh = S.shake * S.shake * .05;
   cam.rotation.y = S.yaw + (sh ? rnd(-sh, sh) : 0); cam.rotation.x = .06 + bob + (sh ? rnd(-sh, sh) : 0);
   var U = SW.U, box = drawScene.userData; U.uLo.value.fromArray(box.lo); U.uHi.value.fromArray(box.hi);   // where the room's corners are, for the dark that gathers in them
-  if (S.cams) {
+  var dead = S.cams && !signal(S.cam); if ($('camOff').hidden === dead) $('camOff').hidden = !dead;
+  if (dead) {   // the room isn't built yet: snow
+    postMat.uniforms.time.value = now / 1000; postMat.uniforms.burst.value = S.burst = .9; postMat.uniforms.off.value = 1; renderer.render(post, postCam);
+  } else if (S.cams) {
     var r = ROOMS[CAMS[S.cam].key];
     r.cam.rotation.y = r.baseYaw + Math.sin(now * .00025) * .08;
     if (S.cam === 8 && r.flash) { S.flash = Math.max(0, S.flash - dt * 1.6); r.flash.intensity = r.flashK * (1 + S.flash * 4); }
@@ -1054,22 +1091,35 @@ function frame(dt, now) {
     tick++; if (HIGH) { OF.key.shadow.needsUpdate = !(tick & 1); OF.lightL.shadow.needsUpdate = kL > 0 || tick < 3; OF.lightR.shadow.needsUpdate = kR > 0 || tick < 3; }
     renderer.render(office, cam);
   }
+  notes(dt);
+}
+function notes(dt) {
   if (cueT > 0 && S.mode !== 'paused') { cueT -= dt; if (cueT <= 0) $('cue').classList.remove('on'); }
   if (toastT > 0) { toastT -= dt; if (toastT <= 0) $('toast').classList.remove('on'); }
 }
-var last = performance.now(), acc = 0, STEP = 1 / 60, running = true, raf = 0;
+/* Paused, or a second and a half into a result, the picture behind the card is drawn a last time and left alone, until
+   something changes it: a resize, the tab coming back, a look put on (same = 0). */
+var same = 0, sameT = 0, judging = true, mean = 0;
+function resting() { return !left && (S.mode === 'paused' || (S.mode === 'won' || S.mode === 'lost') && !$('res').hidden); }
+function judge(on) { if (on !== judging) { judging = on; if (window.AutoRes && AutoRes.hold) AutoRes.hold(!on); } }   // while the theatre is still being built, slow pictures say nothing about how fast this phone draws, unless they are very slow
+var last = performance.now(), acc = 0, STEP = 1 / 60, running = true, raf = 0, soon = 0;
+function next() {   // one at a time: a frame asked for before the tab was hidden still comes when it is back
+  cancelAnimationFrame(raf); clearTimeout(soon);
+  if (shown) raf = requestAnimationFrame(loop); else soon = setTimeout(function () { loop(performance.now()); }, 0);   // nothing is drawn yet: no need to wait for the screen
+}
 function loop(now) {
   if (!running) return;
-  raf = requestAnimationFrame(loop); PAD.poll();
-  var dt = Math.min(.1, (now - last) / 1000); last = now;
+  next(); PAD.poll();
+  var dt = Math.min(.15, (now - last) / 1000); last = now;
+  work(dt);
   if (S.mode === 'play') { acc += dt; while (acc >= STEP) { step(STEP); acc -= STEP; } } else acc = 0;
-  frame(dt, now);
+  if (resting()) { sameT += dt; if (++same > 4 && (S.mode === 'paused' || sameT > 1.5)) { judge(false); notes(dt); return; } } else same = sameT = 0;
+  mean += (dt - mean) * .05; judge(!left || S.mode === 'play' && (judging || mean > .06)); frame(dt, now);
 }
-raf = requestAnimationFrame(loop);
+next();
 document.addEventListener('visibilitychange', function () {
   if (document.hidden) { running = false; pause(); if (AU.ctx) AU.ctx.suspend(); }
-  else { running = true; last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);   // the frame asked for before leaving still comes: without the cancel, two loops run
-    if (AU.ctx && S.mode === 'play') AU.ctx.resume(); }
+  else { running = true; same = 0; last = performance.now(); next(); if (AU.ctx && S.mode === 'play') AU.ctx.resume(); }
 });
 window.addEventListener('blur', function () { if (!TEST) pause(); });
 
@@ -1108,7 +1158,7 @@ function pause() {
 }
 function resume() { if (S.mode !== 'paused') return; $('pause').hidden = true; $('help').hidden = true; S.mode = 'play'; last = performance.now(); if (AU.amb) AU.amb.gain.setTargetAtTime(S.out ? 0 : 1, AU.ctx.currentTime, .3); }
 $('bStart').addEventListener('click', function () { audio(); intro(pick); });
-$('bClockIn').addEventListener('click', function () { startNight(S.night); });
+$('bClockIn').addEventListener('click', clockIn);
 $('bResume').addEventListener('click', resume);
 $('bRestart').addEventListener('click', function () { intro(S.night); });
 $('bQuit').addEventListener('click', menu);
@@ -1203,7 +1253,7 @@ canvas.addEventListener('pointermove', function (e) { mouseX = e.clientX / W; mo
 canvas.addEventListener('pointerleave', function () { mouseIn = false; });
 canvas.addEventListener('pointerdown', function (e) { audio(); if (S.mode === 'play' && !S.cams) { drag = { id: e.pointerId, x: e.clientX }; try { canvas.setPointerCapture(e.pointerId); } catch (x) {} } });
 ['pointerup', 'pointercancel'].forEach(function (ev) { canvas.addEventListener(ev, function (e) { if (drag && drag.id === e.pointerId) drag = null; }); });
-document.addEventListener('backroom:lang', function () { buildNights(); hud(); if (S.cams) selCam(S.cam, true); });
+document.addEventListener('backroom:lang', function () { buildNights(); shownHud = -1; hud(); if (S.cams) selCam(S.cam, true); });
 
 /* ---------- start ---------- */
 menu();
@@ -1211,14 +1261,14 @@ if (SHOT) {   // localhost only: set up a scene for a card picture
   setTimeout(function () {
     ['title', 'intro', 'help', 'pause', 'res'].forEach(function (id) { $(id).hidden = true; });
     document.getElementById('bar').style.display = 'none';
-    if (SHOT === 'office') { startNight(3); S.mode = 'shot'; S.yaw = .62; S.lightL = true; S.doorR = true; TH.vell.i = 4; place('vell'); TH.gully.i = 3; place('gully'); S.power = 47; S.t = 160; hud(); $('ctl').hidden = true; $('hud').hidden = true; }
-    if (SHOT === 'cam') { startNight(3); S.cams = true; S.cam = 3; TH.vell.i = 3; place('vell'); showCams(true); S.mode = 'shot'; S.burst = 0; $('ctl').hidden = true; $('hud').hidden = true; $('cam').hidden = true; }
-    if (SHOT === 'cam8') { startNight(3); TH.prom.st = 2; place('prom'); curtains(); S.cams = true; S.cam = 8; showCams(true); S.mode = 'shot'; }
-    if (SHOT === 'hud') { startNight(2); S.t = 100; S.power = 71; S.yaw = .1; S.mode = 'shot'; hud(); }
-    if (SHOT === 'cams') { startNight(4); S.cams = true; S.cam = 4; TH.pir.i = 4; place('pir'); showCams(true); S.mode = 'shot'; }
+    if (SHOT === 'office') { allReady(3); S.mode = 'shot'; S.yaw = .62; S.lightL = true; S.doorR = true; TH.vell.i = 4; place('vell'); TH.gully.i = 3; place('gully'); S.power = 47; S.t = 160; hud(); $('ctl').hidden = true; $('hud').hidden = true; }
+    if (SHOT === 'cam') { allReady(3); S.cams = true; S.cam = 3; TH.vell.i = 3; place('vell'); showCams(true); S.mode = 'shot'; S.burst = 0; $('ctl').hidden = true; $('hud').hidden = true; $('cam').hidden = true; }
+    if (SHOT === 'cam8') { allReady(3); TH.prom.st = 2; place('prom'); curtains(); S.cams = true; S.cam = 8; showCams(true); S.mode = 'shot'; }
+    if (SHOT === 'hud') { allReady(2); S.t = 100; S.power = 71; S.yaw = .1; S.mode = 'shot'; hud(); }
+    if (SHOT === 'cams') { allReady(4); S.cams = true; S.cam = 4; TH.pir.i = 4; place('pir'); showCams(true); S.mode = 'shot'; }
   }, 300);
 }
-if (TEST) window.__sw = { S: S, TH: TH, place: place, caught: caught, step: step, startNight: startNight, ROOMS: ROOMS, CAST: CAST, renderer: renderer, curtains: curtains, OF: OF, cam: cam };
+if (TEST) window.__sw = { get ready() { return ready; }, S: S, TH: TH, place: place, caught: caught, step: step, startNight: allReady, ROOMS: ROOMS, CAST: CAST, renderer: renderer, curtains: curtains, OF: OF, cam: cam };
 })();
 </script>
 <script src="/analytics/tracker.js" data-site="stringwatch" defer></script>

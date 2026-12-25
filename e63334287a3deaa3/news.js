@@ -117,6 +117,54 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.230.7', title: 'Stringwatch: the night starts much sooner', kind: 'fix',
+     tags: ['Stringwatch'], items: [
+      'On a slow phone the night starts in about two thirds of the time, with no long freeze while it loads.',
+      'Tap Clock in early and the night starts by itself as soon as the booth is ready.',
+      'A camera that is still being wired up shows NO SIGNAL for a moment.',
+      'Pausing rests your phone instead of drawing the theatre behind the card.']},
+    {date: '2026-12-24', version: '2.230.6', title: 'Lanternhold: selling a tower pays the full 70%', kind: 'fix',
+     tags: ['Lanternhold'], items: [
+      'Lanternhold: selling a tower gives back the full 70% of what it cost. Some towers paid one gold too little, 118 instead of 119 for a 170-gold tower.']},
+    {date: '2026-12-24', version: '2.230.5', title: 'Battle Royale: every way to play is on the first screen on a computer', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Quick match, Play in room and Practice all show as soon as the menu opens. No more scrolling to find them on a laptop.',
+      'Hotbar names fit their slots: Crowbar and Shotgun are no longer cut off.']},
+    {date: '2026-12-24', version: '2.230.4', title: 'Battle Royale: everyone runs, takes a hit and falls like a real person', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Running, jogging and walking follow real footsteps: heels kick up, knees drive through, and planted feet stay put.',
+      'Take a shot and you see it: the body jolts the way the bullet was going, and a head shot throws it back further.',
+      'A heavy hit throws you off your feet, forward or back. A light one and your knees give way, and a runner goes down mid-stride.',
+      'Speed, aim, damage and hit areas are exactly the same as before.']},
+    {date: '2026-12-24', version: '2.230.3', title: 'Battle Royale: kinder jumps, and guns fire the same on every phone', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Press Jump a moment early or just after stepping off an edge and you still jump.',
+      'Fast guns no longer fire slower on a slow phone: every gun has the same pace on every device.']},
+    {date: '2026-12-24', version: '2.230.2', title: 'Boxed: the menu keeps up with you', kind: 'fix',
+     tags: ['Boxed'], items: [
+      'Change the topics or difficulty during Practice, and the menu shows your new choice when you go back.']},
+    {date: '2026-12-24', version: '2.230.1', title: 'Long Hunt: from the menu to the hide much faster', kind: 'fix',
+     tags: ['Long Hunt'], items: [
+      'The menu opens in about a third of the time it took on a slow phone.',
+      'The valley for a hunt gets ready while you read about it, so Start gets you to the hide sooner.',
+      'The hunt runs at the same speed on slow phones as on fast computers.',
+      'Pausing or reading a page rests your phone instead of drawing the valley behind it.']},
+    {date: '2026-12-24', version: '2.230', title: 'Tower Defense: play with a controller', kind: 'feature',
+     tags: ['Tower Defense'], items: [
+      'Drag a tower from its button straight onto the grass',
+      'On phones, buttons work while your other thumb is on the board',
+      'Held sideways, the wave box no longer hides your gold',
+      'With friends, the +50 gold button always counts and everyone\'s gold is up to date',
+      'On laptops with a touch screen, the mouse shows where a tower goes again after a tap',
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller']},
+    {date: '2026-12-24', version: '2.229', title: 'Leaf Sweep: play with a controller', kind: 'feature',
+     tags: ['Leaf Sweep'], items: [
+      'On laptops with a touch screen, the mouse and keys work again after you tap the screen',
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
     {date: '2026-12-24', version: '2.228', title: 'Flood Crew: play with a controller', kind: 'feature',
      tags: ['Flood Crew'], items: [
       'On phones, slide the thumb that holds Use to aim while you rake or dig',

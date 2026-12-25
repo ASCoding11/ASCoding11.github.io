@@ -32,12 +32,20 @@ why) before changing it.
 - **How it handles** (December 2026; `TUNING.hero` in `js/core.js`, `js/hero.js`; `tests/feel.js` has a limit for each):
   quick to answer, heavy to stop. Full pace in the air in under half a second, cruise in under a second, about 20 m to
   stop from cruise. Jump, Dodge and Punch pressed while she is still landing or finishing a blow are kept until she can.
+- **How bodies move** (December 2026; `tests/moves.js` has a limit for each, `tests/film.js` makes strips to look at):
+  every blow winds up, lands with the hit, carries on past the mark and comes back to a guard. On the ground they are
+  captured moves taken from MotionKit by `tools/moves/bake.js` (`right`, `left`, `haymaker`, `lunge`, and the landings
+  `absorb` and `absorbRun`); in the air they are poses run by `Poses.strike`, hips and back first and the arm after them.
+  In `MOVES` (`js/chars.js`) `hit` is when the game deals the blow, `go` where the wind-up ends, `step` that the clip has
+  its own stride (nothing may hold the feet), `soft` that walking off ends it early. A move fades under the next one; do
+  not drop it. More than .6 m up the legs are left alone, or they kick at a street far below. Each blow of the Tally
+  has a wind-up of its own (`ACTS` in `js/foe.js`), so it can be told what is coming.
 - **Fights are fair** (December 2026): a handful of chalk counts as one blow, somebody who has been thrown is not hit
   again until half a second after they can move, foes far away come back faster the farther they are, and a foe out of
   the picture has an arrow. When nobody is near, the nearest one left is marked with its distance (`foes` in `js/hud.js`).
 - **Speed** (December 2026; `tests/speed.js`): every shader is made while a chapter loads. Whatever a chapter makes
   later (a foe, a sign, a ring) puts a tiny one of its own in `R.early`, or the game freezes for a moment when it first
-  appears. The ground, the sea and the sky are drawn last (`renderOrder` 4, 5, 6; the stars in chapter 4 are 7), so only
+  appears (on a computer its shadow has a shader too: that is made with it). The ground, the sea and the sky are drawn last (`renderOrder` 4, 5, 6; the stars in chapter 4 are 7), so only
   what shows of them is worked out. A foe's plates are cut once a kind and shared (`GB.wear`), and a person, sign or foe
   that leaves lets go of its textures (`dispose`).
 - **Sharpness on a phone** (December 2026; `dots` in `js/render.js`): Low on a phone draws about 620,000 dots whatever the

@@ -142,6 +142,7 @@
   Object.defineProperty(ctx, 'X', { get: function () { return leaves && leaves.X; } });
   Object.defineProperty(ctx, 'tool', { get: function () { return tool; } });
   Object.defineProperty(ctx, 'touch', { get: function () { return touchUI; } });
+  Object.defineProperty(ctx, 'pad', { get: function () { return PAD.on ? { rt: PAD.name('rt'), lt: PAD.name('lt') } : null; } });   // with a controller: what its two tool buttons are called
   Object.defineProperty(ctx, 'area', { get: function () { return curArea; } });
   ctx.redraw = function () { needRender = true; };
   Object.defineProperty(ctx, 'playing', { get: function () { return playing(); } });
@@ -161,7 +162,7 @@
   var keys = new Set(), useHeld = false, actHeld = false, altQ = false, mouseUse = false, touchUse = false, stick = { x: 0, y: 0, id: -1 }, lookId = -1, lookX = 0, lookY = 0, sprintT = false, kneelT = false, wasLocked = false;
   var ov = ['title'], inGame = false, lockedAt = 0;
   function playing() { return inGame && !ov.length; }
-  function setTouch() { if (touchUI) return; touchUI = true; document.body.classList.add('touch'); $('howTouch').hidden = false; hudStatic(); hudT = 0; }
+  function setTouch(off) { off = off === true; if (touchUI !== off) return; touchUI = !off; document.body.classList.toggle('touch', touchUI); $('howTouch').hidden = !touchUI; hudStatic(); hudT = 0; }
   addEventListener('touchstart', setTouch, { passive: true });
   addEventListener('contextmenu', function (e) { if (inGame) e.preventDefault(); });
   addEventListener('keydown', function (e) {
@@ -172,7 +173,7 @@
     if (!playing()) return;
     if (e.code === 'Space' || e.code.indexOf('Arrow') === 0) e.preventDefault();
     if (e.repeat) return;
-    keys.add(e.code);
+    keys.add(e.code); if (touchUI && /^Key[WASD]$/.test(e.code)) setTouch(true);   // a laptop with a touch screen: back to keys and mouse after a tap on it
     if (KB.is('jump', e.code)) jump();
     if (KB.is('use', e.code)) interact();
     if (KB.is('tool1', e.code)) setTool(0); if (KB.is('tool2', e.code)) setTool(1); if (KB.is('tool3', e.code)) setTool(2);
@@ -182,7 +183,8 @@
     if (KB.is('rakeMode', e.code)) { if (tool >= 3) altQ = true; else flipRake(); }
   });
   addEventListener('keyup', function (e) { keys.delete(e.code); });
-  addEventListener('blur', function () { keys.clear(); mouseUse = false; });
+  Controls.letGo(function () { keys.clear(); mouseUse = false; });
+  addEventListener('blur', function () { if (!touchUI) pause(); });
   canvas.addEventListener('mousedown', function (e) {
     if (!playing() || touchUI) return; Au.init();
     if (document.pointerLockElement !== canvas) { lock(); if (e.button === 0) { mouseUse = true; grabQ = true; } return; }
@@ -198,10 +200,10 @@
   });
   canvas.addEventListener('wheel', function (e) { if (playing()) nextTool(e.deltaY > 0 ? 1 : -1); }, { passive: true });
   function look(dx, dy) { var s = state.set.sens; p.yaw -= dx * s; p.pitch -= dy * s * (state.set.inv ? -1 : 1); if (p.pitch > 1.45) p.pitch = 1.45; if (p.pitch < -1.45) p.pitch = -1.45; }
-  function lock() { if (touchUI || !canvas.requestPointerLock) return; try { var r = canvas.requestPointerLock(); if (r && r.catch) r.catch(function () {}); } catch (e) {} }
+  function lock() { if (touchUI || PAD.on || !canvas.requestPointerLock) return; try { var r = canvas.requestPointerLock(); if (r && r.catch) r.catch(function () {}); } catch (e) {} }
   document.addEventListener('pointerlockchange', function () {
     if (document.pointerLockElement === canvas) { wasLocked = true; lockedAt = performance.now(); }
-    else if (wasLocked && playing() && !touchUI) { wasLocked = false; pause(); }
+    else if (wasLocked && playing() && !touchUI && !PAD.on) { wasLocked = false; pause(); }
   });
   // touch: left stick walks, a drag anywhere else looks, Use is held (and still looks while held)
   function bindHold(el, down, up, moveLook) {
@@ -218,7 +220,7 @@
     st.addEventListener('pointermove', function (e) { if (e.pointerId === stick.id) mv(e); });
     function end(e) { if (e.pointerId !== stick.id) return; stick.id = -1; stick.x = stick.y = 0; nub.style.transform = ''; }
     st.addEventListener('pointerup', end); st.addEventListener('pointercancel', end);
-    canvas.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse' || !playing()) return; setTouch(); lookId = e.pointerId; lookX = e.clientX; lookY = e.clientY; try { canvas.setPointerCapture(e.pointerId); } catch (x) {} Au.init(); });
+    canvas.addEventListener('pointerdown', function (e) { if (!playing()) return; if (e.pointerType === 'mouse') { setTouch(true); return; } setTouch(); lookId = e.pointerId; lookX = e.clientX; lookY = e.clientY; try { canvas.setPointerCapture(e.pointerId); } catch (x) {} Au.init(); });
     canvas.addEventListener('pointermove', function (e) { if (e.pointerId !== lookId) return; look((e.clientX - lookX) * 0.0052, (e.clientY - lookY) * 0.0052); lookX = e.clientX; lookY = e.clientY; });
     function lend(e) { if (e.pointerId === lookId) lookId = -1; }
     canvas.addEventListener('pointerup', lend); canvas.addEventListener('pointercancel', lend);
@@ -233,6 +235,28 @@
     bindHold($('tPause'), function () { pause(); });
     Array.prototype.forEach.call(document.querySelectorAll('.slot'), function (b) { b.addEventListener('click', function () { setTool(+b.dataset.tool); b.blur(); }); });
   })();
+  // controllers (../controls.js), read at the top of every frame: what the buttons do is what E, R, the mouse and the rest do
+  var PAD = Controls.pad({
+    playing: playing,
+    move: function (x, y) { stick.x = x; stick.y = y; if (!x && !y && sprintT) { sprintT = false; touchToggles(); } },   // letting go of the stick ends the run
+    look: function (x, y, dt) { look(x * 3.2 * dt, y * 2.2 * dt); },
+    buttons: { rt: 'work', lt: 'mode', x: 'use', a: 'jump', b: 'kneel', ls: 'sprint', lb: 'prev', rb: 'next', y: 'find', view: 'journal' },
+    press: function (k, on) {
+      if (k === 'work') { touchUse = on; if (on) grabQ = true; }
+      else if (k === 'use') { actHeld = on; if (on) interact(); }
+      else if (!on) return;
+      else if (k === 'mode') { if (tool >= 3) altQ = true; else flipRake(); }
+      else if (k === 'jump') jump();
+      else if (k === 'sprint') { sprintT = !!state.rewards.sprint && !sprintT; if (sprintT) kneelT = false; touchToggles(); }
+      else if (k === 'kneel') { kneelT = !!state.rewards.crouch && !kneelT; if (kneelT) sprintT = false; touchToggles(); }
+      else if (k === 'find') toggleFinder(); else if (k === 'journal') open('journal'); else nextTool(k === 'next' ? 1 : -1);
+    },
+    labels: { move: 'Walk', work: 'Grab, rake or blow', mode: 'Rake: pull or push', use: 'Empty sack or open a gate', jump: 'Jump', kneel: 'Kneel (with the knee pads)', sprint: 'Sprint (with the running shoes)', prev: 'Tool before', next: 'Next tool', find: 'Leaf finder', journal: 'Journal and shed' },
+    pause: pause, resume: function () { if (inGame && !KB.busy()) resume(); },
+    back: function () { if (KB.busy() || ov.length < 2 && !inGame) return false; closeTop(); },
+    first: '#playBtn, #resumeBtn, #jSide .btn.buy:not(:disabled), #jClose, #sSens, #hClose, .story.cur, #stClose',
+    change: function (on) { stick.x = stick.y = 0; touchUse = actHeld = false; sprintT = kneelT = false; touchToggles(); if (on) { Au.init(); if (document.pointerLockElement) document.exitPointerLock(); } hudStatic(); hudT = 0; }
+  });
   function touchToggles() { $('tSprint').classList.toggle('on', sprintT); $('tKneel').classList.toggle('on', kneelT); }
 
   /* ---------- player ---------- */
@@ -385,7 +409,7 @@
     if (PLAN.prompts) { var list = PLAN.prompts(ctx) || []; for (i = 0; i < list.length; i++) { var q = list[i]; d = Math.hypot(q.x - p.x, q.z - p.z);
       if (d < (q.r || 2.5) && (!best || d < best.d)) best = { type: 'plan', id: q.id, d: d, ok: q.ok !== false, text: q.text, act: q.act, hold: q.hold || 0 }; } }
     // on touch the one button has to do something if it can: a gate that is only telling you its price never hides a bin in reach
-    if (touchUI && bin && best && best.type === 'gate' && !best.ok) return bin;
+    if ((touchUI || PAD.on) && bin && best && best.type === 'gate' && !best.ok) return bin;
     return best;
   }
   function interact() {
@@ -439,7 +463,7 @@
     state.acorns -= c; state.up[id]++; Au.buy(); acDirty = bagDirty = true; vm.refresh();
     state.seen.shop = 1;
     if (id === 'rake') { tool = state.tool = 1; toolT = 0; say(T('Bought the rake: hold to drag leaves into a pile'), 14); } else if (id === 'blower') { tool = state.tool = 2; toolT = 0; say(T('Bought the blower: hold to push leaves away'), 12); }
-    else if (id === 'rakePush') { state.rakeMode = 'push'; tool = state.tool = 1; toolT = 0; say(touchUI ? T('Rake push: tap Push or Pull to switch') : T('Rake push: press {k} to switch between pull and push', { k: KB.short('rakeMode') }), 12); }
+    else if (id === 'rakePush') { state.rakeMode = 'push'; tool = state.tool = 1; toolT = 0; say(touchUI && !PAD.on ? T('Rake push: tap Push or Pull to switch') : T('Rake push: press {k} to switch between pull and push', { k: modeKey() }), 12); }
     else if (u.bought) u.bought(ctx, state.up[id]);   // a story's own upgrade
     else toast(T(u.name) + ' ✓');
     // an upgrade that gives a story's tool puts it in your hands
@@ -464,7 +488,7 @@
       // an area whose reward is a gate (`opens`: the Front Yard's is Gatehouse Court's) opens it, free
       if (a.opens != null && !state.unlocked[a.opens]) { var o2 = a.opens; state.unlocked[o2] = 1; WR.openGate(o2); world.gates.forEach(function (G) { if (G.def.area === o2) G.target = 1; }); world.refreshSigns(openView()); Au.gate(); say(T('The gate is open: the next garden is waiting'), 12); if (PLAN.onUnlock) PLAN.onUnlock(o2, ctx); }
       if (PLAN.onClear) PLAN.onClear(i, ctx);
-      toast(T('{a} is clear!', { a: T(a.name) }) + '<small>' + T('+{n} acorns', { n: a.bonus }) + ' · ' + T(a.rewardName) + ': ' + T(rewardText(a)) + '</small>', true, 7);
+      toast(T('{a} is clear!', { a: T(a.name) }) + '<small>' + T('+{n} acorns', { n: a.bonus }) + ' · ' + T(a.rewardName) + ': ' + T(rewardText(a), { k: PAD.name(a.reward === 'sprint' ? 'ls' : 'b') }) + '</small>', true, 7);
       Au.fanfare(); vm.refresh(); hudStatic(); save(); celebrate(a);
     }
   }
@@ -473,7 +497,7 @@
     var f = $('flash'); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on');
     for (var k = 0; k < 70; k++) fx.spawn(p.x + (Math.random() - .5) * 7, 2.2 + Math.random() * 2.6, p.z + (Math.random() - .5) * 7, (Math.random() - .5) * 1.5, 1 + Math.random() * 2, (Math.random() - .5) * 1.5, 2.6, ['#ffd24a', '#fff1c4'].concat(a.pal)[k % 7], .26);
   }
-  function rewardText(a) { if (touchUI) { if (a.rewardTouch) return a.rewardTouch; if (a.reward === 'sprint') return 'Tap Run to sprint'; if (a.reward === 'crouch') return 'Tap Kneel: hands gather twice as fast'; } return a.rewardText; }
+  function rewardText(a) { if (PAD.on) { if (a.reward === 'sprint') return 'Press {k} to sprint'; if (a.reward === 'crouch') return 'Press {k} to kneel: hands gather twice as fast'; } if (touchUI) { if (a.rewardTouch) return a.rewardTouch; if (a.reward === 'sprint') return 'Tap Run to sprint'; if (a.reward === 'crouch') return 'Tap Kneel: hands gather twice as fast'; } return a.rewardText; }
 
   /* ---------- leaf finder ---------- */
   var finder = false, findT = 0, near = [], curArea = Math.max(0, WR.areaOf[WR.cellOf(p.x, p.z)]);
@@ -494,7 +518,8 @@
   function say(text, secs) { sayTxt = text; sayT = secs || 8; hudT = 0; }
   function pulse(id) { var el = $(id); if (!el) return; el.classList.remove('pulse'); void el.offsetWidth; el.classList.add('pulse'); }
   function shedOpen() { return state.earned > 0; }
-  function shedKey() { return KB.short('journal'); }
+  function shedKey() { return PAD.on ? PAD.name('view') : KB.short('journal'); }
+  function modeKey() { return PAD.on ? PAD.name('lt') : KB.short('rakeMode'); }
   function hudStatic() {
     var tools = !!(state.up.rake || state.up.blower), xt = tool >= 3 ? XT[tool - 3] : null;
     for (var k = 3; k < NT; k++) if (owns(k)) tools = true;
@@ -506,7 +531,7 @@
     var xAlt = xt && xt.altName ? (typeof xt.altName === 'function' ? xt.altName(state) : xt.altName) : '';
     $('tMode').hidden = !(tool === 1 && state.up.rakePush) && !xAlt; $('tMode').textContent = xAlt ? T(xAlt) : T(state.rakeMode === 'push' ? 'Pull' : 'Push');
     var pushOwned = tool === 1 && state.up.rakePush, xLine = xt && xt.altText ? (typeof xt.altText === 'function' ? xt.altText(state) : xt.altText) : '';
-    $('rakeMode').hidden = !(pushOwned || xLine) || touchUI; if (pushOwned) $('rakeMode').innerHTML = '<kbd>' + KB.short('rakeMode') + '</kbd>' + T(state.rakeMode === 'push' ? 'Rake pushes' : 'Rake pulls'); else if (xLine) $('rakeMode').innerHTML = '<kbd>' + KB.short('rakeMode') + '</kbd>' + T(xLine);
+    $('rakeMode').hidden = !(pushOwned || xLine) || touchUI && !PAD.on; if (pushOwned) $('rakeMode').innerHTML = '<kbd>' + modeKey() + '</kbd>' + T(state.rakeMode === 'push' ? 'Rake pushes' : 'Rake pulls'); else if (xLine) $('rakeMode').innerHTML = '<kbd>' + modeKey() + '</kbd>' + T(xLine);
     $('hShed').hidden = $('tJournal').hidden = !shedOpen(); $('hShedKey').textContent = shedKey();
     $('tFind').hidden = !isOpen(REVEAL);
     $('hArea').hidden = !shedOpen() && !capOpen; $('arName').hidden = false;
@@ -519,11 +544,11 @@
     var cap = SACK[state.up.sack];
     if (sayT > 0) return sayTxt;
     if (state.bagFill >= cap - 0.5) return T('Your sack is full: empty it in the bin');
-    if (!state.seen.grab) return touchUI ? T('Tap Grab to pick up the leaves in the circle') : T('Click to pick up the leaves in the circle');
+    if (!state.seen.grab) return PAD.on ? T('Press {k} to pick up the leaves in the circle', { k: PAD.name('rt') }) : touchUI ? T('Tap Grab to pick up the leaves in the circle') : T('Click to pick up the leaves in the circle');
     if (PLAN.hint) { var ph = PLAN.hint(ctx); if (ph) return ph; }
     if (!shedOpen()) return null;
-    if (!state.seen.shop && state.acorns >= upById('hands').costs[0]) return touchUI ? T('Tap the shed button to spend your acorns') : T('Press {k} to spend your acorns in the shed', { k: shedKey() });
-    if (!state.up.rake && UP.indexOf(upById('rake')) >= 0 && state.acorns >= upById('rake').costs[0]) return touchUI ? T('You can afford the rake: tap the shed button') : T('You can afford the rake: press {k}', { k: shedKey() });
+    if (!state.seen.shop && state.acorns >= upById('hands').costs[0]) return touchUI && !PAD.on ? T('Tap the shed button to spend your acorns') : T('Press {k} to spend your acorns in the shed', { k: shedKey() });
+    if (!state.up.rake && UP.indexOf(upById('rake')) >= 0 && state.acorns >= upById('rake').costs[0]) return touchUI && !PAD.on ? T('You can afford the rake: tap the shed button') : T('You can afford the rake: press {k}', { k: shedKey() });
     return null;
   }
   function hud(dt) {
@@ -543,12 +568,12 @@
     var hp = $('hPrompt'), ta = $('tAct'), hint = $('hint'), cap2 = SACK[state.up.sack];
     // the opening card first; then what you can do right here (a bin or a gate: on touch its own button); else the hint
     var intro = $('intro'), showIntro = inGame && !state.seen.intro && !$('toasts').children.length;   // never on screen with a notification
-    intro.hidden = !showIntro; if (showIntro) { $('introDo').textContent = PLAN.introDo ? T(typeof PLAN.introDo === 'function' ? PLAN.introDo(touchUI) : PLAN.introDo)
+    intro.hidden = !showIntro; if (showIntro) { $('introDo').textContent = PLAN.introDo ? T(typeof PLAN.introDo === 'function' ? PLAN.introDo(touchUI, PAD.on) : PLAN.introDo, { k: PAD.name('rt') })
       // a story that starts with a tool other than the hands in hand (the rake, by default) says so
-      : STORY !== 'main' && tool !== 0 ? (touchUI ? T('Start here: hold {v} to work the leaves at your feet.', { v: $('tUse').textContent }) : T('Start here: hold the left mouse button to work the leaves at your feet.'))
-      : touchUI ? T('Start here: tap Grab to pick up the leaves at your feet.') : T('Start here: click to pick up the leaves at your feet.'); }
+      : STORY !== 'main' && tool !== 0 ? (touchUI || PAD.on ? T('Start here: hold {v} to work the leaves at your feet.', { v: PAD.on ? PAD.name('rt') : $('tUse').textContent }) : T('Start here: hold the left mouse button to work the leaves at your feet.'))
+      : PAD.on ? T('Start here: press {k} to pick up the leaves at your feet.', { k: PAD.name('rt') }) : touchUI ? T('Start here: tap Grab to pick up the leaves at your feet.') : T('Start here: click to pick up the leaves at your feet.'); }
     if (showIntro) { hp.hidden = true; ta.hidden = true; hint.hidden = true; }
-    else if (prompt && (state.seen.intro || !inGame)) { hp.hidden = false; hp.classList.toggle('act', !!prompt.ok); hp.classList.toggle('hold', !!prompt.hold); ta.classList.toggle('hold', !!prompt.hold); hp.innerHTML = (prompt.ok ? '<kbd>' + KB.short('use') + '</kbd>' : '') + prompt.text; ta.hidden = !prompt.ok; if (prompt.ok) ta.textContent = prompt.text; hint.hidden = true; }
+    else if (prompt && (state.seen.intro || !inGame)) { hp.hidden = false; hp.classList.toggle('act', !!prompt.ok); hp.classList.toggle('hold', !!prompt.hold); ta.classList.toggle('hold', !!prompt.hold); hp.innerHTML = (prompt.ok ? '<kbd>' + (PAD.on ? PAD.name('x') : KB.short('use')) + '</kbd>' : '') + prompt.text; ta.hidden = !prompt.ok; if (prompt.ok) ta.textContent = prompt.text; hint.hidden = true; }
     else { hp.hidden = true; ta.hidden = true; var tx = hintText(); hint.hidden = !tx; if (tx && hint.textContent !== tx) { hint.textContent = tx; pulse('hint'); } }
     var needBin = state.bagFill >= cap2 * (state.seen.bin ? 0.985 : 0.6), mk = vm.marker;
     if (needBin) { var best = null, bd = 1e9; WR.BINS.forEach(function (b) { var d = Math.hypot(b.x - p.x, b.z - p.z) + (b.area === curArea ? 0 : 60); if (d < bd) { bd = d; best = b; } }); mk.visible = bd > BIN_R; mk.position.x = best.x; mk.position.z = best.z; } else mk.visible = false;
@@ -759,7 +784,7 @@
     if (playing() && tool !== 1 && !(tool >= 3 && XT[tool - 3].overlay === false)) { renderer.clearDepth(); renderer.render(vm.scene, vm.cam); }
   }
   function frame(now) {
-    requestAnimationFrame(frame);
+    requestAnimationFrame(frame); PAD.poll();
     var ms = now - last, dt = Math.min(0.05, ms / 1000); last = now; frameN++;
     if (document.hidden || dt <= 0) return; WR.surf.tick(now / 1000 % 3600);
     if (WR.onFrame) WR.onFrame(dt);   // looks that move (locker.js)

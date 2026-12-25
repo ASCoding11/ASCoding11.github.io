@@ -11,7 +11,7 @@
     'The Halloway Marionette Theatre · night watch': 'Teatro de Marionetas Halloway · guardia nocturna',
     'The theatre closed in 1962. The puppets never left. Sit in the old projection booth from midnight to six, watch the cameras, drop the shutters, and keep the power on until dawn.':
       'El teatro cerró en 1962. Las marionetas nunca se fueron. Quédate en la vieja cabina de proyección de medianoche a las seis, vigila las cámaras, baja las persianas y mantén la energía hasta el amanecer.',
-    'Pick a night': 'Elige una noche', 'Clock in': 'Fichar', 'Clock in · Night {n}': 'Fichar · Noche {n}', 'Clock in · Encore': 'Fichar · Bis',
+    'Pick a night': 'Elige una noche', 'Clock in': 'Fichar', 'Opening the booth…': 'Abriendo la cabina…', 'Clock in · Night {n}': 'Fichar · Noche {n}', 'Clock in · Encore': 'Fichar · Bis',
     'Encore': 'Bis', 'Night {n}': 'Noche {n}',
     'Calm mode (no shaking or lunges)': 'Modo tranquilo (sin sacudidas ni sustos de cerca)',
     'Sound captions': 'Subtítulos de sonidos', 'Footsteps, close': 'Pasos, cerca', 'Footsteps, far off': 'Pasos, a lo lejos', 'Little bells above': 'Cascabeles arriba', 'Dragging': 'Algo se arrastra', 'Ticking': 'Tictac',

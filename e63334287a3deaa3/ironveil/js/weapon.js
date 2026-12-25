@@ -188,13 +188,15 @@
   W.swap = (k) => { const i = LO[k]; if (i === undefined || i === cur || swT > 0 || !MO.player.alive) return;
     if (cyc >= 0 && cycOpen) S.open = true; W.reloading = false; rl = null; cyc = -1; W.inspT = 0; swTo = i; swT = 0.56; MO.audio && MO.audio.play('cloth', { vol: 0.8 }); };
 
+  /* where a round can go: a cone that opens when moving, in the air and with sustained fire (h), and closes when aiming and crouched. The gap in the crosshair
+     is this same cone (hud.js): until 25 December 2026 it had a sum of its own, which left out crouching, being in the air and most of the gun's own heat */
+  const cone = (h) => { const P = MO.player; return (MO.lerp(G.hip, G.ads, P.aimK) + MO.sat(P.speed / 6) * 0.02 * (1 - 0.6 * P.aimK) + h * MO.lerp(G.heatHip, G.heatAds, P.aimK)) * (P.crouchK > 0.5 ? 0.75 : 1) * (P.grounded ? 1 : 2.2); };
   function fire() {
     const P = MO.player, cam = MO.R.camera, A = MO.audio;
     if (sinceShot > 0.35) { shotI = 0; p0 = P.pitch; owed = 0; drift = 0; patK = 1 + (Math.random() * 2 - 1) * RCL.burst; }
     const pat = (shotI < PAT.length ? PAT[shotI] : PAT[4 + (shotI - 4) % (PAT.length - 4)]) * patK; shotI++;      // where in the burst this round is (this burst's own scale of the path)
     S.ammo--; P.shots++; cool += 60 / G.rpm; heat = Math.min(1, heat + G.heat); sinceShot = 0;
-    // where the round goes: a cone that opens when moving and with sustained fire, and closes when aiming and crouched
-    const spread = (MO.lerp(G.hip, G.ads, P.aimK) + MO.sat(P.speed / 6) * 0.02 * (1 - 0.6 * P.aimK) + heat * MO.lerp(G.heatHip, G.heatAds, P.aimK)) * (P.crouchK > 0.5 ? 0.75 : 1) * (P.grounded ? 1 : 2.2);
+    const spread = cone(heat);
     const a = Math.random() * 6.283, r = Math.sqrt(Math.random()) * spread;
     cam.getWorldDirection(v1); v2.set(0, 1, 0).applyQuaternion(cam.quaternion); v3.crossVectors(v1, v2);
     v1.addScaledVector(v3, Math.cos(a) * r).addScaledVector(v2, Math.sin(a) * r).normalize();
@@ -497,6 +499,6 @@
     root.visible = !MO.R.hideWeapon && W.scopeK < 0.55 && W.stowK < 0.97;      // behind the scope the gun is out of sight
     flashT -= dt; flash.visible = flashT > 0; flashMat.uniforms.uA.value = MO.sat(flashT / 0.05) * (MO.flashK || 1);
     const u = MO.R.mFinal.uniforms; u.uFlash.value = MO.damp(u.uFlash.value, 0, 40, dt);
-    W.spread = (MO.lerp(G.hip, G.ads, aim) + MO.sat(P.speed / 6) * 0.02 + heat * 0.02);
+    W.spread = cone(Math.min(1, heat + G.heat));      // (the next round's)
   };
 })();

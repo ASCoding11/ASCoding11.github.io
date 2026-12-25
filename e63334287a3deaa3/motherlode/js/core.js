@@ -40,7 +40,7 @@
  * STAR POWERS (D.POWERS, S.pow = {id: level}): permanent upgrades bought with Stars. S.stars is every Star ever earned
  * and always counts for income; starsLeft() = S.stars - the price of the power levels owned, so nothing is stored twice.
  * Head Start (cash after cashing in), Loyal Crew (free managers after cashing in), Brighter Stars, Greased Gear (lift and
- * minecart speed), Strong Arm (taps), Night Shift (away hours), Haggler (cheaper shafts and mines).
+ * minecart speed), Strong Arm (taps), Rich Veins (gold veins), Night Shift (away hours), Haggler (cheaper shafts and mines).
  *
  * HOOKS for the shop (tycoon-shop.js): setPerks({x2, auto, speed, storage, offline, lift, mega, crew1, crew2, crew3})
  * (not saved; any other key is ignored),
@@ -296,7 +296,7 @@
     // the "$/s" on the counter is what the mine makes now: not what it made while you were away, nor a time skip
     function earn(cash, m, why) {
       cash = pos(cash); if (!cash) return 0;
-      S.cash += cash; S.runEarn += cash; S.starEarn += cash; S.totalEarn += cash; if (why !== 'away' && why !== 'skip' && why !== 'vein') ringAcc += cash;
+      S.cash += cash; S.runEarn += cash; S.starEarn += cash; S.totalEarn += cash; if (why !== 'away' && why !== 'skip' && why !== 'vein' && why !== 'bone') ringAcc += cash;
       return cash;
     }
 
@@ -927,7 +927,9 @@
       emit({ k: 'away', sec: sec, cash: cash, cap: cap, capped: capped });
       return { sec: sec, cash: cash, cap: cap, capped: capped, boost: on };
     };
-    core.earnVein = function (m, sec) { return sec > 0 ? earn(core.cashFor(sec, true), m, 'vein') : 0; };
+    core.veinSec = function (l) { return D.VEIN.sec * (1 + D.POWERS.vein.add * (l == null ? powL('vein') : l)); };   // what a whole one pays, in seconds of income
+    core.earnVein = function (m, sec) { return sec > 0 ? earn(core.cashFor(sec * core.veinSec() / D.VEIN.sec, true), m, 'vein') : 0; };
+    core.earnBone = function (sec) { return earn(Math.max(core.cashFor(sec, true), core.headCash()), S.cur, 'bone'); };   // (right after a cash-in nothing earns yet)
     core.touch = seen;
     core.setPerks = function (p) { p = p || {}; PERKS.forEach(function (k) { perks[k] = !!p[k]; }); emit({ k: 'perks', perks: perks }); return perks; };
     core.addBoost = function (id, mult, seconds) {

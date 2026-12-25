@@ -117,7 +117,8 @@ keeps the best wave and score (500 a wave, 250 more if nothing touched the ship,
 **The story so far** (`js/story.js`: a prologue and, for each mission, a `before` and an `after` paragraph) shows
 the prologue, both paragraphs of every finished mission and the `before` of the current one; its **Reset the story**
 button takes two presses (the first lights it for four seconds) and erases progress, the films seen and the
-checkpoint, keeping settings and difficulty (`IW.resetStory`).
+checkpoint, keeping settings and difficulty (`IW.resetStory`). Launch, Watch the film and Restart leave the checkpoint
+you had alone: it goes when the mission is won, when that flight reaches one of its own, or with Reset the story.
 
 **Films** (`js/cine.js` plays them, `js/films.js` holds one per mission): a mission opens with a short film the
 first time it is started from its beginning, and again from the briefing's Watch the film button: a chart of the
