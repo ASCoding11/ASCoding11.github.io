@@ -368,6 +368,7 @@ let busy = 0, cover = true;
 function frame(t) {
   requestAnimationFrame(frame); const held = busy > 0; if (held) { if (--busy && !online()) return; busy = 0; last = t; }
   let dt = Math.min(0.1, (t - last) / 1000 || 0); last = t; CG.U.time.value += dt; menuT += dt; const live = G.s && !G.paused;
+  if (G.duel && !NET.room) { const q = G.duel; q.d.end += Math.max(0, t - (q.at || t) - (live ? dt * 1000 : 0)); q.at = t; } // against bots the turn waits while the game does: behind the pause, or with the app away
   if (live && (!screen || G.match)) { G.slow = Math.min(1, G.slow + dt * 1.4); G.acc += dt * G.slow; let n = 0; while (G.acc >= DT && n++ < 14 && G.s) { step(); G.acc -= DT; } if (n >= 14) G.acc = 0; }
   if (G.s) {
     const s = G.s, k = G.paused ? 1 : clamp(G.acc / DT, 0, 1); for (let i = 0; i < 3; i++) Pp[i] = lerp(prevP[i], s.p[i], k); if (G.cardT > 0 && ((G.cardT -= dt) <= 0 || G.count <= 0 && (I.x || I.y || I.ollie || I.flip || I.grab || I.grind)) || screen === '' && !G.cardT && !$('ready').hidden) { G.cardT = 0; $('ready').hidden = true; }
