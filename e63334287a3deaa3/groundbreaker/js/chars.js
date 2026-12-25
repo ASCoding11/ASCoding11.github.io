@@ -872,7 +872,7 @@
         // the capture runs from the last foot leaving the ground to the first one back on it: played by how far along its
         // arc the body is (airU: 0 leaving the ground, 0.5 at the top, 1 back down), so it always fits the jump
         var ju = M.clamp(this.airU == null ? m.t / 0.7 : this.airU, 0, 1); A.sample(m.c, ju * m.c.dur, T1);
-        if (this.hopShape && d.clip === 'hop') { this.hopShape(T2, ju); A.mix(T1, T2, 0.85 * M.smooth(m.t / 0.09)); }
+        if (this.jumpShape) { var jm = this.jumpShape(T2, d.clip, ju); A.mix(T1, T2, 0.85 * M.smooth(m.t / 0.09), jm); }
         A.mix(P, T1, w);
       } else if (d.proc === 'swim') {
         var pt = M.clamp(m.pitch || 0, 0, 1);

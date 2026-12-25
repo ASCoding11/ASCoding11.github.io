@@ -50,8 +50,8 @@
     // knocked away: thrown about by it, never one shape; and then he folds up, swings his feet under him and opens out again
     act.knock.pose = function (T1) { AN.copy(T1, PO.knock); AN.mix(T1, PO.knockB, M.smooth(gust(S.knockT, 4.2)) * M.sat(S.knockT * 5)); };
     var catchL = actor.layer('catch', { rate: 12, pose: function (T1) { var k = 1 - S.catchT / CATCH; AN.copy(T1, PO.knock); AN.mix(T1, PO.tuck, M.smooth(k / .7)); AN.mix(T1, PO.brake, M.smooth((k - .55) / .45)); } });
-    // a jump from standing: the shape goes with how far along its arc he is, laid over the captured hop inside the move (moves are drawn after the layers)
-    actor.hopShape = function (T1, u) { AN.copy(T1, PO.hopRise); AN.mix(T1, PO.hopTop, M.smooth((u - .12) / .34)); AN.mix(T1, PO.hopDown, M.smooth((u - .56) / .32)); };
+    // a small jump: the shape goes with how far along its arc he is, laid over the capture inside the move (moves are drawn after the layers): all of him from standing, only the arms at a run
+    actor.jumpShape = function (T1, clip, u) { var n = clip === 'hop' ? 'hop' : 'run'; AN.copy(T1, PO[n + 'Rise']); AN.mix(T1, PO[n + 'Top'], M.smooth((u - .12) / .34)); AN.mix(T1, PO[n + 'Down'], M.smooth((u - .56) / .32)); return n === 'hop' ? undefined : ARMS; };
     // down, and the way up: one layer that goes through its four poses as he holds on
     var upL = actor.layer('up', { rate: 9, pose: function (T1) { var k = P.riseK * 3; AN.copy(T1, PO.flat); AN.mix(T1, PO.fours, M.smooth(k)); AN.mix(T1, PO.knee, M.smooth(k - 1)); AN.mix(T1, PO.crouchUp, M.smooth(k - 2)); } });
     // a blow in the air: wind-up (slowing as it goes back), then the hips and back turn in first and the arm comes after them, the

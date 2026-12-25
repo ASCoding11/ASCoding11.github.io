@@ -58,9 +58,11 @@ why) before changing it.
   thrown about by it (`Poses.gust`, `knockB`), then folds up and swings the feet under before opening out (`catch` in
   `js/hero.js`, `f.catchT` in `js/foe.js`; looks only, control comes back when it always did). In `js/foe.js` `f.flungT`
   is the game's own countdown to getting up: never use it to time a look, `f.tossT` is for that.
-- **A small jump from standing.** The captured hop barely moves the arms and legs, so `actor.hopShape` (`js/hero.js`) is laid over it
-  by how far along the arc he is: arms thrown up, legs folded at the top, legs reaching for the street. It is mixed in inside the
-  move (`js/chars.js`, `proc: 'jump'`), because a layer can't do it: `actor.layer` poses are drawn first and the moves cover them.
+- **A small jump.** The captured hop barely moves the arms and legs, and the captured running jump holds both arms straight
+  out, so `actor.jumpShape` (`js/hero.js`) is laid over them by how far along the arc he is. From standing: arms thrown up, legs
+  folded at the top, legs reaching for the street. At a run, only the arms: driven like a runner's, then swapped for the next
+  stride. It is mixed in inside the move (`js/chars.js`, `proc: 'jump'`), because a layer can't do it: `actor.layer` poses are
+  drawn first and the moves cover them.
 - **Hitting harder** (December 2026; `tests/fight.js` has a limit for each): Punch at somebody up to 40 m off that he is
   looking at and he is on them in a quarter of a second (`C.far`, `rush` in `js/hero.js`; never through a wall, never at
   a peaceful stray). The big blow goes where he looks: up, down into the street, or away. A punch in the last part of
