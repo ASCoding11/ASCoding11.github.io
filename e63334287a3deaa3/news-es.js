@@ -7,6 +7,8 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Ranked games: your new rating is described in Spanish": "Juegos con ranking: tu nuevo puntaje se describe en español",
+    "With the site in Spanish, the note on your rating after a ranked match now reads \"Puntaje con ranking\" instead of \"Ranked rating\".": "Con el sitio en español, la nota sobre tu puntaje después de una partida con ranking ahora dice \"Puntaje con ranking\" en vez de \"Ranked rating\".",
     "Tower Defense: the tower buttons are described in Spanish": "Tower Defense: los botones de las torres se describen en español",
     "With the site in Spanish, screen readers now read each tower's name and price in Spanish, and resting the mouse on a tower explains it in Spanish too.": "Con el sitio en español, los lectores de pantalla ahora leen el nombre y el precio de cada torre en español, y al dejar el ratón sobre una torre también se explica en español.",
     "Geometry Run: the level code box is named in Spanish": "Geometry Run: el cuadro del código se nombra en español",
