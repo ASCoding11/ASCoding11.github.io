@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Trivium: clear of the notch": "Trivium: lejos de la muesca",
+    "Trivium": "Trivium",
+    "The questions and answers keep clear of the notch when you hold your phone sideways.": "Las preguntas y respuestas quedan lejos de la muesca cuando giras el móvil.",
     "Docket always shows the due date": "Docket siempre muestra la fecha de entrega",
     "A long class name no longer hides an assignment's due date, or pushes the page wider than your phone.": "El nombre largo de una clase ya no oculta la fecha de entrega de una tarea ni hace que la página sea más ancha que tu móvil.",
     "Prompted wraps a long link in a school's notes, and Canvas Wrapped a long course name, so you can read all of it.": "Prompted divide en varias líneas un enlace largo en las notas de una universidad, y Canvas Wrapped el nombre largo de un curso, para que puedas leerlo entero.",
