@@ -3792,7 +3792,7 @@ function initMenu() {
   $('mPrac').onclick = startPractice;
   const opt = store.get('opts', null);
   const OPTS = ['oThr', 'oLowg', 'oBounce', 'oTurbo'];
-  if (opt) for (const k of OPTS) if (k in opt) $(k).checked = !!opt[k];
+  if (opt && typeof opt === 'object') for (const k of OPTS) if (k in opt) $(k).checked = !!opt[k];
   for (const k of OPTS) $(k).addEventListener('change', () => { const o = {}; for (const q of OPTS) o[q] = $(q).checked ? 1 : 0; store.set('opts', o); lobbyDirty = true; });
   $('howBody').innerHTML = howHTML(); $('helpBody').innerHTML = howHTML();
   KB.onChange(() => { $('howBody').innerHTML = howHTML(); $('helpBody').innerHTML = howHTML(); });

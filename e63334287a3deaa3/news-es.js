@@ -7,6 +7,20 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Tank Duel: spot your tank at a glance on a phone": "Tank Duel: encuentra tu tanque al instante en el teléfono",
+    "Tank Duel": "Tank Duel",
+    "YOU stands over your own tank as every round starts": "TÚ aparece sobre tu tanque al empezar cada ronda",
+    "Hold your phone upright and the score bar still says which side is yours": "Con el teléfono vertical, el marcador también te dice cuál es tu lado",
+    "Rematch is always in sight after a match, even with your phone sideways": "Revancha siempre queda a la vista al terminar, incluso con el teléfono de lado",
+    "Hunch: the Enter key reads in full on small phones": "Hunch: la tecla Enter se lee entera en móviles pequeños",
+    "Hunch": "Hunch",
+    "Turn a small phone sideways and every key shows its whole label": "Pon un móvil pequeño en horizontal y cada tecla muestra su nombre completo",
+    "Turbo Trail: play with a controller": "Turbo Trail: juega con un control",
+    "Turbo Trail": "Turbo Trail",
+    "Plug in an Xbox, PlayStation or Nintendo controller and play, menus included": "Conecta un control de Xbox, PlayStation o Nintendo y juega, también en los menús",
+    "The pause menu lists every button by the name on your own controller": "El menú de pausa muestra cada botón con el nombre que lleva en tu control",
+    "On phones, a thumb that lands just beside the stick still moves you": "En el móvil, un pulgar que cae justo al lado de la palanca también te mueve",
+    "Keys no longer stick after a Cmd shortcut on a Mac": "Las teclas ya no se quedan pulsadas después de un atajo con Cmd en un Mac",
     "Docket keeps up with a full plan": "Docket va más rápido con un plan lleno",
     "Ticking off a study session is quicker on phones when you have a lot of assignments.": "Marcar una sesión de estudio como hecha es más rápido en el móvil cuando tienes muchas tareas.",
     "Forkful: the Ranked switch fits sideways": "Forkful: el selector de ranking cabe en horizontal",
