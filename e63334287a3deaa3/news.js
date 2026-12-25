@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.32', title: 'Aisles in Spanish', kind: 'fix',
+     items: [
+      'Playing in Spanish? The Aisles window, invites and Aisle leaderboards are now all in Spanish too, down to the names of the colors and emblems.']},
     {date: '2026-12-25', version: '2.233.31', title: 'Battle Royale: build on roofs, upstairs and through trees', kind: 'fix',
      tags: ['Battle Royale'], items: [
       'Walls now go up on rooftops, upstairs and inside rooms. Before, the game refused nearly every wall you tried up there.',

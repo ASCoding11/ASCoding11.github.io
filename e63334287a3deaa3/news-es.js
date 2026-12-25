@@ -7,6 +7,8 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Aisles in Spanish": "Los Aisles, en español",
+    "Playing in Spanish? The Aisles window, invites and Aisle leaderboards are now all in Spanish too, down to the names of the colors and emblems.": "¿Jugás en español? La ventana de los Aisles, las invitaciones y las tablas de posiciones de los Aisles ahora también están en español, hasta los nombres de los colores y los emblemas.",
     "Battle Royale: build on roofs, upstairs and through trees": "Battle Royale: construye en techos, pisos altos y entre los árboles",
     "Battle Royale": "Battle Royale",
     "Walls now go up on rooftops, upstairs and inside rooms. Before, the game refused nearly every wall you tried up there.": "Ahora puedes poner paredes en los techos, en los pisos altos y dentro de los cuartos. Antes el juego rechazaba casi todas.",
