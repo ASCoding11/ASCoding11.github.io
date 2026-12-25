@@ -43,7 +43,11 @@ best }, told: { tip: 1 }, set: { … } }`.
 **Stats** (stats.js): `add('taken')`, `max('far')` for a heart, head or bird shot, `max('open')`, `max('stars')`,
 `add('hunts')`. **Controls:** mouse look with pointer lock, right click or F scope, left click or Space fire, Shift
 breath, wheel or X and Z zoom, E whistle (animals stop and look), R reload, T heat view (night hunts), P or Esc
-pause; touch buttons (`#touch`) on touch screens, laid out for both ways of holding a phone. A test hook
+pause; touch buttons (`#touch`) on touch screens, laid out for both ways of holding a phone. Controllers go through
+[controls.js](../site/controls.md) (`PAD`): right stick looks, LT holds the scope up (whatever the Scope setting says),
+B puts it up or down, the left stick or the d-pad zooms, RT fires, LB or LS holds the breath, X reloads, A whistles, Y
+is the heat view. A reload lowers the scope, and it comes back only if LT is still held or B had put it up
+(`aim.wasOn`). The first hints have their own words for a controller (`PADTIPS`). A test hook
 (`window.__lh`) exists only when `navigator.webdriver` is set; `window.__lhStop` stops its loop so a script can call
 `step()` and `draw()` itself.
 

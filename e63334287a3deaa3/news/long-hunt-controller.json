@@ -1,0 +1,21 @@
+{
+  "kind": "feature",
+  "title": "Long Hunt: play with a controller",
+  "tags": [
+    "Long Hunt"
+  ],
+  "items": [
+    "Hold the left trigger to raise the scope, and push the left stick to zoom while you aim",
+    "Plug in an Xbox, PlayStation or Nintendo controller and play, menus included",
+    "The pause menu lists every button by the name on your own controller",
+    "Keys no longer stick after a Cmd shortcut on a Mac"
+  ],
+  "es": {
+    "Long Hunt: play with a controller": "Long Hunt: juega con un control",
+    "Long Hunt": "Long Hunt",
+    "Hold the left trigger to raise the scope, and push the left stick to zoom while you aim": "Mantén el gatillo izquierdo para subir la mira y empuja la palanca izquierda para acercar mientras apuntas",
+    "Plug in an Xbox, PlayStation or Nintendo controller and play, menus included": "Conecta un control de Xbox, PlayStation o Nintendo y juega, también en los menús",
+    "The pause menu lists every button by the name on your own controller": "El menú de pausa muestra cada botón con el nombre que lleva en tu control",
+    "Keys no longer stick after a Cmd shortcut on a Mac": "Las teclas ya no se quedan pulsadas después de un atajo con Cmd en un Mac"
+  }
+}
