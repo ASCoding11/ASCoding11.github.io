@@ -203,6 +203,29 @@ came out 100%, 15% and 0%, with 9 to 12% of the kills his own. Somebody who neit
 made weaker, so doing nothing loses on every level (7 to 30 on Easy, 4 to 30 on the others). Change a number there
 and measure all of it again.
 
+**Small teams, and never everybody at once (25 December 2026).** Two things made a loss feel unfair. With places
+empty on your side, a team of two or three was much harder than one of four, because one man short is a bigger share
+of it; and half of a player's falls came with three or more bots shooting at them. `TB.few` takes the other side's
+aim down in small teams (by size: [Team Deathmatch, Strongpoints]; the more friends beside you, the less of it).
+`TB.crowd`: a bot whose person already has two nearer bots of his side on them looks for somebody else first, and
+rests longer between bursts if there is nobody; not within 9 m, and only while all the people are on one side and one of them is playing. Three
+or more shooting at the player as they fell: 50% before, 22% after. The clumsy player's wins on Easy, Regular and
+Hard, before (12 to 24 matches a kind) and after (30 to 60):
+
+| | Before | After |
+|---|---|---|
+| Four a side | 100, 58, 25 | 85, 38, 18 |
+| Four a side, The Hamlet | 75, 33, 8 | 73, 45, 25 |
+| Three a side | 50, 17, 13 | 85, 48, 18 |
+| Two a side | 42, 17, 0 | 73, 53, 18 |
+| Strongpoints, four a side | 75, 50, 33 | 77, 60, 23 |
+| Strongpoints, three a side | not measured | 53, 47, 30 |
+| Strongpoints, two a side | 25, 6, 6 | 65, 57, 35 |
+| Strongpoints, one against one | 33, 21, 0 | 55, 53, 13 |
+
+(The last three were measured at 0.95, 0.77 and 0.7; the numbers in the game are 0.93, 0.8 and 0.65.) A player who
+does nothing still wins none. With people on both sides nothing changed: those bots are at full strength.
+
 **Names.** `private_` in `js/mp.js` refuses a name with seven digits or more in all, or an e-mail or web address,
 says why, and shows such a name from an older page as a plain one; `/namefilter.js`, which 63 pages share, is as it
 was.
