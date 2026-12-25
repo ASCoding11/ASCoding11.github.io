@@ -1328,6 +1328,12 @@ and so is each of a bush's masses (each has a stream of its own): Low builds coa
 leaf cards, and three of a bush's ring of masses, a little bigger. They cost about 4 to 8% more triangles a frame on
 Low and 6 to 15% on High, with the same number of draw calls.
 
+**The words on the picture read on anything (25 December 2026).** Every word of the HUD has a dark rim (`--shadow`,
+`index.html`), the quieter ones are a solid grey (`--dim` on `#hud`), and the bars, pips and diamonds have a thin dark
+edge. Before, white over lit snow or a dusk sky was as good as gone, because a see-through white shows its own shadow.
+Check a change here on a nearly white picture. On a computer, a goal's marker that would lie on a radio line stands just
+over it (`layout` and `H.update`, `hud.js`; test: `tests/lines.js`). Warzone has the same rim, but its markers stay put.
+
 **Words at the foot of the picture on a computer (25 December 2026; test: `tests/lines.js`).** A radio line is up to three lines long and grows upward; the notice
 (`#h-msg`, "Stop the runner...") and the prompt (`#h-prompt`) stand at 70% and 62% of the height, or, in a low window, just above where a third line would be, because at 960x540
 the notice was printed through it. The test reads every radio line, notice and prompt from the source and tries the longest together in eight windows and both languages.
