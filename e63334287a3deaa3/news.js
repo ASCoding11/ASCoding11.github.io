@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.33', title: 'Avis miles in Spanish', kind: 'fix',
+     items: [
+      'Playing in Spanish? The Avis miles window is now all in Spanish too, from the form to the note that says whether your claim was approved.']},
     {date: '2026-12-25', version: '2.233.32', title: 'Aisles in Spanish', kind: 'fix',
      items: [
       'Playing in Spanish? The Aisles window, invites and Aisle leaderboards are now all in Spanish too, down to the names of the colors and emblems.']},
