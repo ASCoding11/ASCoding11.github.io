@@ -20,6 +20,10 @@ export default {
   toSave: async t => { await quick(t, (await path(t))[0]); await t.press('.seg button:nth-child(1)'); await t.run(200); }, saves: ['poopdle:day', 'poopdle:free', 'daily:poopdle'], saved: () => [document.querySelector('#ladder').textContent, localStorage['daily:poopdle'], JSON.parse(localStorage['poopdle:free'] || '{}').words],
 
   rules: {
+    'the Ranked switch is in the statistics, and stays there': async t => {
+      const mode = () => t.eval(() => localStorage['ranked:v1'] || '{}'); await t.press('#statsBtn'); await t.press('.modal #brlb-ranked button:nth-child(2)'); t.same(await mode(), '{"poopdle":0}', 'the choice after pressing Unranked in the statistics'); await t.press('.modal .x');
+      t.check(!await t.seen('#brlb-open'), 'the Leaderboard row stayed on the screen after the statistics closed'); await t.press('#statsBtn'); await t.press('.modal #brlb-ranked button:nth-child(1)'); t.same(await mode(), '{}', 'the choice after pressing Ranked the second time the statistics are open');
+    },
     'a ladder in par wins, and today counts once': async t => {
       await yesterday(t); const par = await t.eval(() => __pd.st.par); t.same((await path(t)).length, par, 'the steps of a shortest ladder'); await finish(t);
       t.same(await t.text('#endBox h2'), 'Par! Perfect ladder', 'the end card'); t.same(await day(t), [4, 4, 4, true, 0], 'the record after a ladder in par'); await t.load(true); t.same(await t.text('#endBox h2'), 'Par! Perfect ladder', 'the end card after opening the game again'); t.same(await day(t), [4, 4, 4, true, 0], 'the record after opening the game again');
@@ -39,6 +43,8 @@ export default {
     },
   },
   breaks: [
+    { name: 'the Ranked switch is nowhere to be found', find: "openModal.querySelector('.box').appendChild(lb); lb.hidden = false;", put: '', test: 'the Ranked switch is in the statistics, and stays there' },
+    { name: 'the switch is lost once the statistics close', find: 'lb.hidden = true; document.body.appendChild(lb);', put: 'lb.hidden = true;', test: 'the Ranked switch is in the statistics, and stays there' },
     { name: 'a finished day starts again', find: 's.done = !!o.done; s.win = !!o.win;', put: '', test: 'a ladder in par wins, and today counts once' },
     { name: 'wins are not counted', find: 'if (res.win) { o.wins++;', put: 'if (res.win) {', test: 'a ladder in par wins, and today counts once' },
     { name: 'any word goes', find: "if (!L.isWord(w)) {", put: 'if (false) {', test: 'a step is a real word with one letter changed' },

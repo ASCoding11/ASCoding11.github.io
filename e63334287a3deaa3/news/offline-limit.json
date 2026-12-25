@@ -1,0 +1,13 @@
+{
+  "kind": "fix",
+  "title": "Offline mode takes less space",
+  "tags": ["Offline"],
+  "items": [
+    "Games you play are still saved to work without internet, but the site now keeps to 300 MB on your device and clears out the ones you haven't opened for the longest."
+  ],
+  "es": {
+    "Offline mode takes less space": "El modo sin conexión ocupa menos",
+    "Offline": "Sin conexión",
+    "Games you play are still saved to work without internet, but the site now keeps to 300 MB on your device and clears out the ones you haven't opened for the longest.": "Los juegos que abres se siguen guardando para funcionar sin internet, pero ahora el sitio se limita a 300 MB en tu dispositivo y borra los que llevas más tiempo sin abrir."
+  }
+}

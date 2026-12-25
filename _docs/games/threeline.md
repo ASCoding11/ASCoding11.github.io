@@ -60,13 +60,19 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
   flying kick is wound up on the way and lands with the blow. Clips from the site's animation engine are baked in by
   `../groundbreaker/tools/moves/bake.js threeline`; raise `ANIM_VERSION` in `js/chars.js` after baking.
 - **Somebody new to it** (December 2026; `tests/newplayer.js` holds the keys a first-timer holds: forward, Shift, a slow hand on the
-  mouse): before, they swung into walls, crept along them and flew past the hoops, 1 to 3 a minute; now 9 to 20. What did it, and has to
+  mouse): before, they swung into walls, crept along them and flew past the hoops, 1 to 3 a minute; now 6 to 20 (it differs by a third from run to run). What did it, and has to
   stay: a wall is only landed on by somebody who means it (`meant` in `toWall`, `js/body.js`), otherwise the swing slides along it; a
   flight bends along a wall ahead (`street`) and turns with each new line toward where the stick points (`way.bend`); from a roof as tall
   as its neighbours a line finds a lower hold instead of a two-second fall (`A.find`, `js/lines.js`); hoops drift to the height the
   player is flying at, and one flown past is let go (`K.course`; `fixed: 1` for a course that must stay where it is). The camera is close
   (4.9 m on a line), stands off the wall being run on, and the three heroes have a thin edge of light (`star` in `R.ATMOS`,
   `uStar` in `js/chars.js`) so that they are found at once against the dark.
+- **Blows that land** (December 2026; `tests/moves.js`): whoever is hit is knocked by the blow itself (`HITS` in `js/chars.js`: back,
+  head and hips are weights on springs, each kind of blow its own way, over feet that stay), so a new blow needs a line there, one in
+  `REACH` (`js/fight.js`: how near it wants to be; without it the fists stopped half a metre short) and `strikeAt` puts it on the face or the
+  ribs. Whoever joins a fight comes over the edge of the roof (`come` in `js/kit.js`, `leap` in `js/foes.js`) and can be hit on the way
+  down but not before he is over it. In a fight the camera stands higher and, left alone, a little round to the side, so the hero's
+  back does not hide who is being hit; it comes down when it has no room. Nothing hangs across the middle of a roof for the same reason.
 - **Enemies find the way round** a building between them and the hero by its corners (`wayRound` in `js/foes.js`; `tests/stuck.js`), and
   a place the story sends you to is never inside one: on a roof with another storey on it use `K.onRoof` (`tests/goals.js`). Both could
   leave chapters 4 and 5 without an end.

@@ -117,6 +117,20 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.230.28', title: 'Poopdle: pick Ranked or Unranked', kind: 'fix',
+     tags: ['Poopdle'], items: [
+      'Open Statistics to choose whether your games count on the Leaderboards. The switch was hidden before.']},
+    {date: '2026-12-25', version: '2.230.27', title: 'Mainstream is easier to read', kind: 'fix',
+     tags: ['Mainstream'], items: [
+      'On a computer the prompt, the answer box and the board are bigger, and the whole board fits on the screen with the Next button.',
+      'The ×1, ×2 and ×3 labels are larger and no longer sit on top of the river.']},
+    {date: '2026-12-25', version: '2.230.26', title: 'Your Google name stays private', kind: 'fix',
+     tags: ['Privacy'], items: [
+      'The name on your Google account is now locked away with your email the next time you play: other players only get your player name.',
+      'The privacy policy now says exactly what the games save and who can see it.']},
+    {date: '2026-12-25', version: '2.230.25', title: 'Football puzzles start again for everyone', kind: 'fix',
+     tags: ['Daily football puzzles'], items: [
+      'If a daily football puzzle opened to an empty page this morning, open it again: it starts now, with your streak as it was.']},
     {date: '2026-12-25', version: '2.230.24', title: 'Dark Splash: keep your eyes on the hall', kind: 'fix',
      tags: ['Dark Splash'], items: [
       'With your back to a wall or a pillar you now see what\'s coming, not a close-up of your own swimmer.']},
