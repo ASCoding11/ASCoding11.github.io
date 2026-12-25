@@ -117,6 +117,14 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.188.14', title: 'Battle Royale: the big map opens on phones', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Tap the small map to see the whole island with every place name, then tap again to close it.',
+      'Scrolling the menu past a slider no longer changes your aim speed.']},
+    {date: '2026-12-24', version: '2.188.13', title: 'The games page opens smoother on phones', kind: 'fix',
+     items: [
+      'The page freezes for about a quarter less time while it opens on a slower phone, so your first scroll or tap answers sooner.',
+      'The row of game types no longer fades its last tab when every tab already fits.']},
     {date: '2026-12-24', version: '2.188.12', title: 'Game sound comes back after you leave the app', kind: 'fix',
      tags: ['Phones'], items: [
       'Answer a message or lock your phone in the middle of a game: the sound is there again when you come back.',

@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Battle Royale: the big map opens on phones": "Battle Royale: el mapa grande se abre en el móvil",
+    "Battle Royale": "Battle Royale",
+    "Tap the small map to see the whole island with every place name, then tap again to close it.": "Toca el mapa pequeño para ver toda la isla con el nombre de cada lugar y toca otra vez para cerrarlo.",
+    "Scrolling the menu past a slider no longer changes your aim speed.": "Desplazar el menú sobre un control deslizante ya no cambia tu velocidad de apuntado.",
+    "The games page opens smoother on phones": "La página de juegos se abre con más fluidez en el teléfono",
+    "The page freezes for about a quarter less time while it opens on a slower phone, so your first scroll or tap answers sooner.": "La página se congela cerca de una cuarta parte menos de tiempo al abrirse en un teléfono lento, así que responde antes a tu primer toque.",
+    "The row of game types no longer fades its last tab when every tab already fits.": "La fila de tipos de juego ya no difumina su última pestaña cuando todas caben.",
     "Game sound comes back after you leave the app": "El sonido de los juegos vuelve después de salir de la app",
     "Phones": "Móviles",
     "Answer a message or lock your phone in the middle of a game: the sound is there again when you come back.": "Contesta un mensaje o bloquea el móvil en plena partida: el sonido sigue ahí cuando vuelves.",
