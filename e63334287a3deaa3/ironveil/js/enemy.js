@@ -387,7 +387,9 @@
     /* a grenade at a place 9 to 26 m off where you still are, if nothing is in the way of the throw. It is thrown at the floor you stand on
        (until 24 December 2026 at the ground under it, so on The Battery's roof none could ever reach you; Warzone's practice soldiers still do). True: he let it go */
     lob(tx, tz) {
-      const P = MO.player, td = Math.hypot(tx - this.x, tz - this.z); if (!(td > 9 && td < 26 && Math.hypot(P.pos.x - tx, P.pos.z - tz) < 4.5)) return false;
+      const P = MO.player; let td = Math.hypot(tx - this.x, tz - this.z); if (!(td > 9 && td < 26 && Math.hypot(P.pos.x - tx, P.pos.z - tz) < 4.5)) return false;
+      if (!MO.mp) { const a = Math.random() * 6.283, r = 1.5 * Math.sqrt(Math.random()), dx = tx - this.x, dz = tz - this.z;      // two metres long and not exact: a grenade rolls about two more, and you should be able to get away from it
+        tx += dx / td * 2 + Math.cos(a) * r; tz += dz / td * 2 + Math.sin(a) * r; td = Math.hypot(tx - this.x, tz - this.z); }
       const T = MO.clamp(td / 11, 1.0, 1.9), y0 = this.y + 1.6, vx = (tx - this.x) / T, vy = ((MO.mp ? 0 : MO.phys.floor(tx, P.pos.y, tz, 0.2)) + 0.2 - y0) / T + 4.9 * T, vz = (tz - this.z) / T;
       let ax = this.x, ay = y0, az = this.z;        // (a house, a high wall): follow the arc in eight steps
       for (let k = 1; k <= 7; k++) { const t = T * k / 8, bx = this.x + vx * t, by = y0 + vy * t - 4.9 * t * t, bz = this.z + vz * t, l = Math.hypot(bx - ax, by - ay, bz - az);
