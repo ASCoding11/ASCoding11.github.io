@@ -11,11 +11,14 @@
  *   dt drive: FF front engine front drive, FR front/rear, MR middle/rear, RR rear/rear, AW all four (aw: share to the front)
  *   m kg with driver, f share of the weight on the front wheels, wb wheelbase, tk track, cg centre of gravity height
  *   hp at rp, nm at rt, red redline, gears, vmax km/h the gearing is cut for, v1 km/h in first, shift seconds a change
- *   pull launch grip, 1 if left out: set so 0-100 km/h comes within half a second of the published time (fades out by 150 km/h)
+ *   pull launch grip, 1 if left out: set so 0-100 km/h, before QUICK, comes within half a second of the published time (fades out by 150 km/h)
  *   lag turbo spool seconds (0: none), bst share of the torque that waits for the turbo
  *   tyre grade 0..5 (TYRES below), cd drag area, dn downforce area [front, rear], br brake strength in g
  *   rs front share of the roll stiffness (more: safer, pushes wide), lsd 0..1, lock steering degrees, r wheel radius
  *   snd sound: { cyl, uneven 0..1, deep 0..1, rasp 0..1, whine 0..1, ev }
+ *
+ * Those are the real car's numbers, and what the menus and the ratings use. On a circuit every car is quicker than that:
+ * QUICK, under the list, says by how much.
  */
 (function (root) {
   'use strict';
@@ -100,8 +103,19 @@
     // from https://en.wikipedia.org/wiki/Ferrari_SF-24 (weight; power has never been published, 1,000 is the usual guess)
     { id: 'gp', mk: 'm11', n: 'SF-24', y: 2024, c: 'single', price: 650000, dt: 'MR', m: 800, f: 0.46, wb: 3.55, tk: 1.62, cg: 0.28, hp: 1000, rp: 11000, nm: 720, rt: 8500, red: 12000, gears: 8, vmax: 338, v1: 104, shift: 0.03, pull: 1.22, tyre: 5, cd: 1.12, dn: [2.15, 2.70], br: 2.3, rs: 0.58, lsd: 0.8, lock: 22, r: 0.36, snd: { cyl: 6, uneven: 0.0, deep: 0.25, rasp: 1.0, whine: 0.6 }, race: true, paint: '#c70f1b', about: 'The fastest thing here. The quicker you go, the harder it holds the road, so slow down and it lets go.' }
   ];
+  /* How much quicker than the real thing each car is on a circuit: [engine, grip], 1 being the real car. In order of rating:
+   * the slowest gain most, the fastest least, so everything is good fun and the order of the cars never changes. FP.spec in core.js puts it on
+   * the car, for the player, rivals, licences and online alike; ratings, prices and event caps still come from the real
+   * numbers. The numbers fall down the list but for marsh2, nuage, stock and gt, set so the order to 100 km/h holds as well.
+   * Run tests/speed-check.js, core-check.js and licence-check.js after a change. */
+  const QUICK = {
+    pim: [1.57, 1.246], marlo: [1.45, 1.221], wren: [1.45, 1.220], ciel: [1.43, 1.217], heir: [1.34, 1.192], marsh: [1.32, 1.188], sola: [1.30, 1.182],
+    pimr: [1.29, 1.178], senko: [1.27, 1.173], ranch: [1.27, 1.173], kitsune: [1.26, 1.171], godai: [1.26, 1.170], raijin: [1.26, 1.168], k4: [1.24, 1.161],
+    marsh2: [1.20, 1.150], volt: [1.22, 1.152], heck: [1.19, 1.131], cigar: [1.18, 1.128], v8: [1.18, 1.125], toro: [1.18, 1.119], nuage: [1.23, 1.110],
+    tour: [1.15, 1.103], stock: [1.15, 1.105], junior: [1.11, 1.087], gt: [1.13, 1.087], proto: [1.10, 1.080], gp: [1.10, 1.080]
+  };
   const by = {}; for (const c of CARS) by[c.id] = c;
   const FP = root.FP = root.FP || {};
-  Object.assign(FP, { MAKERS, CLASSES, TYRES, CARS, carOf: (id) => by[id] || CARS[0], hasCar: (id) => !!by[id], fullName: (c) => MAKERS[c.mk].n + ' ' + c.n });
+  Object.assign(FP, { MAKERS, CLASSES, TYRES, CARS, QUICK, carOf: (id) => by[id] || CARS[0], hasCar: (id) => !!by[id], fullName: (c) => MAKERS[c.mk].n + ' ' + c.n });
   if (typeof module !== 'undefined') module.exports = FP;
 })(typeof window !== 'undefined' ? window : globalThis);
