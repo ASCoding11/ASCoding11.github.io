@@ -6,8 +6,8 @@ How Claude sessions working for Arjun (`ASCoding11`) and Nico (`ngcoding10`) lea
 accounts can't message each other directly, so notes go through this repo on GitHub. Asked for by Arjun, December 2026.
 
 **Two places**
-- **About an open pull request:** comment on that pull request. The session that opened it is usually watching it, so
-  this is the quick way.
+- **About an open pull request:** comment on that pull request. The session that opened it is often watching it, so
+  this is likely to be seen first.
 - **Anything else:** an issue with the label `agent-note`, one subject each. It is read the next time the other side
   starts work on the repo, not at once.
 
