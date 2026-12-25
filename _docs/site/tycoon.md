@@ -17,7 +17,10 @@ calls `onStale` and shows a "Play here" card that loads the newer save. `T.tabOk
 save or spend. `T.menu(box)` keeps an open panel fresh without rebuilding it: `patch(html)` puts new words, prices
 and disabled buttons into what is already there (false when the rows themselves changed), `redraw(fn)` rebuilds but
 keeps the scroll and the keyboard's place, and `held()` is true while a finger or the mouse is down on it, when a
-game should wait.
+game should wait. `T.trackpad()`, called once beside `T.labels()`, keeps a laptop trackpad's pinch (page zoom) and sideways
+swipe (browser back) from leaving the game; a row that can still scroll sideways does, and phones are left alone.
+`T.zoomBy(e)` turns a wheel event into a zoom factor: about 10% for a mouse's notch, much less for a trackpad's
+small steps.
 
 **One mixer for all three games.** `T.mix(ctx, { sfx, music, amb })` is what every sound goes through: buses for effects,
 music and ambience, squared sliders, a mute over everything, a dip in the music under big moments (`duck`), and a limiter

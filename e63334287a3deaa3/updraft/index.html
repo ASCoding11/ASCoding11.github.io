@@ -2977,6 +2977,7 @@ function placeRim(m,sh,y,air,dt){
   const d=Math.max(0,y-sh.position.y);m.position.set(sh.position.x,sh.position.y+.01,sh.position.z);m.scale.setScalar(.72+Math.min(d,10)*.035);m.material.opacity=k*clamp(1.05-d/30,.3,.8);
 }
 function placeShadow(sh,x,y,z){const s=U.support(W,x,z,y-60,y+.05);if(!s){sh.visible=false;return}const d=y-s[0];sh.visible=d<40;sh.position.set(x,s[0]+.03,z);const k=clamp(1-d/22,.25,1);sh.scale.set(.95*k+.2,.95*k+.2,1);sh.material.opacity=.9*k}
+const shownName=n=>n==='Climber'?TX(n):n;   // someone with no name of their own: the stand-in is shown in this player's language
 function makeTag(name,color){
   const c=cnv(256,64),x=c.getContext('2d');x.font='700 30px Outfit, Arial, sans-serif';const w=Math.min(250,x.measureText(name).width+30);
   x.fillStyle='rgba(10,16,32,.7)';x.beginPath();x.roundRect?x.roundRect(128-w/2,8,w,46,14):x.rect(128-w/2,8,w,46);x.fill();x.fillStyle=color;x.fillRect(128-w/2+10,27,8,8);
@@ -3856,7 +3857,7 @@ function renderBoard(){
   const rank=r=>r.k?3e7-r.k:r.y>=DIM_Y?2e7+r.y:r.f?1e7-r.f:r.y;rows.sort((a,b)=>rank(b)-rank(a));
   const key=rows.map(r=>r.id+Math.floor(r.y)+r.f+r.k+r.n).join('|');if(hudCache.board===key)return;hudCache.board=key;
   setText('boardTitle',Net.isPublic?'Public room':'Room '+(Net.room||'up-test').replace(/^up-/,''));setText('boardN',rows.length+'/'+MAX_ROOM);
-  $('boardList').innerHTML=rows.map((r,i)=>'<li class="'+(r.me?'me':'')+'"><span class="r">'+(i+1)+'</span><span class="d" style="background:'+r.c+'"></span><span class="n">'+esc(r.n)+(r.me?' '+TX('(you)'):'')+'</span><span class="h">'+(r.k?'✦ '+fmtT(r.k):r.f&&r.y<DIM_Y?'★ '+fmtT(r.f):Math.floor(Math.max(0,r.y))+' m')+'</span></li>').join('');
+  $('boardList').innerHTML=rows.map((r,i)=>'<li class="'+(r.me?'me':'')+'"><span class="r">'+(i+1)+'</span><span class="d" style="background:'+r.c+'"></span><span class="n">'+esc(shownName(r.n))+(r.me?' '+TX('(you)'):'')+'</span><span class="h">'+(r.k?'✦ '+fmtT(r.k):r.f&&r.y<DIM_Y?'★ '+fmtT(r.f):Math.floor(Math.max(0,r.y))+' m')+'</span></li>').join('');
 }
 
 // =====================================================================
@@ -3947,10 +3948,10 @@ function onNode(uid,v){
     const x0=fin(v.x,-3000,3000),y0=fin(v.y,-5,TOP3+100),z0=fin(v.z,-3000,3000),h0=fin(v.h,-100,100);
     o={n,c,ts,ent:{x:x0,y:y0,z:z0,yaw:h0,tx:x0,ty:y0,tz:z0,tyaw:h0,a:0,spd:0,vy:0,landT:9},av:makeAvatar(c),seen:performance.now(),f:0,
       live(){return Net.now()-this.ts<LIVE_MS&&performance.now()-this.seen<LIVE_MS}};
-    o.sh=makeShadow();scene.add(o.av.root);o.tag=makeTag(n,c);scene.add(o.tag);others.set(uid,o);
-    if(performance.now()-(G.joinedAt||0)>2500){feed(n+' joined');sfx('join')}
+    o.sh=makeShadow();scene.add(o.av.root);o.tag=makeTag(shownName(n),c);scene.add(o.tag);others.set(uid,o);
+    if(performance.now()-(G.joinedAt||0)>2500){feed(shownName(n)+' joined');sfx('join')}
   }
-  if(o.n!==n||o.c!==c){o.n=n;if(o.c!==c){o.c=c;setAvatarColor(o.av,c)}scene.remove(o.tag);freeMesh(o.tag);o.tag=makeTag(n,c);scene.add(o.tag)}
+  if(o.n!==n||o.c!==c){o.n=n;if(o.c!==c){o.c=c;setAvatarColor(o.av,c)}scene.remove(o.tag);freeMesh(o.tag);o.tag=makeTag(shownName(n),c);scene.add(o.tag)}
   o.ts=ts;o.seen=performance.now();
   const e=o.ent;if(isFinite(+v.x)&&isFinite(+v.z)){e.tx=clamp(+v.x,-3000,3000);e.ty=clamp(+v.y||0,-5,TOP3+100);e.tz=clamp(+v.z,-3000,3000)}
   e.tyaw=fin(v.h,-100,100);e.a=v.a|0;
@@ -3965,7 +3966,7 @@ function onNode(uid,v){
   const oc=typeof v.o==='string'&&v.o.length<=16?v.o:'';
   if(oc!==(o.oc||'')){o.oc=oc;const b=fin(v.b,0,TOP+5);if(oc)gearLoad().then(g=>{if(others.get(uid)===o&&o.oc===oc)g.dress(o.av,g.parse(oc,b))}).catch(()=>{});else if(GEAR)GEAR.dress(o.av,null)}
 }
-function onGone(uid){const o=others.get(uid);if(!o)return;feed(o.n+' left');dropOther(uid)}
+function onGone(uid){const o=others.get(uid);if(!o)return;feed(shownName(o.n)+' left');dropOther(uid)}
 function dropOther(uid){const o=others.get(uid);if(!o)return;scene.remove(o.av.root);scene.remove(o.tag);scene.remove(o.sh);freeMesh(o.tag);freeMesh(o.sh);if(o.dot)o.dot.remove();others.delete(uid);if(G.spec===uid)stopSpectate()}
 function clearOthers(){for(const k of [...others.keys()])dropOther(k)}
 const ANIM=[{gnd:1,spd:0},{gnd:1,spd:2.5},{gnd:1,spd:7,sprint:1},{gnd:0,vy:5},{gnd:0,vy:-3},{gnd:0,vy:-20},{mantle:1},{slide:1},{gnd:1,stun:.5},{gnd:1,climb:1},{gnd:0,vy:-20,tumble:1}];   // 9: up a ladder (the back stairs, gone now); 10: tumbling up the updraft
