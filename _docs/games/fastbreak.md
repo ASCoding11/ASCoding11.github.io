@@ -77,7 +77,9 @@ and Lob on offense; Jump, Steal, Turbo, Guard and Switch on defense. On a sidewa
 tall) the turbo bar (`#who`) hides while a banner is up, because it lay across the banner's title, and the banner
 keeps below the scoreboard.
 
-**Controllers** with the standard layout work in the menus and in play (`padPoll()`). **The look** (December 2026):
+**Controllers** go through [controls.js](../site/controls.md) (`PAD`): the buttons change with the moment, so `padPoll()` asks `PAD.me` what was
+pressed, the shared script does the menus, `HINTS` has `{a}` where the player's own controller names the button, and `table` puts those names in
+How to play. **The look** (December 2026):
 colours are converted for the lights (`lin()`). Players are `MK.human` rigs from `../modelkit.js` (one skinned mesh
 each), with a kit texture per team (`kitTex()`: number, name and one of six patterns) and a fixed look per squad
 spot, so a player is the same person every game; `dress()` changes a rig over when someone subs in.
