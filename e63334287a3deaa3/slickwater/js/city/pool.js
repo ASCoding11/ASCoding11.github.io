@@ -435,9 +435,12 @@
     if (!P.farPx) return; names.forEach(function (n, i) { P.models[P.id[n]].far = i; }); farTex(); farMake();
   };
   function farTex() {
-    var d = P.farPx, r = RP.R.renderer, was = [P.farU.tFC.value, P.farU.tFN.value]; P.farPx = null; P.farRows = d.h / d.cell;
+    var d = P.farPx, r = RP.R.renderer; P.farPx = null; P.farRows = d.h / d.cell;
     function tex(l) { var t = new T.DataTexture(l[0], d.w, d.h, T.RGBAFormat); t.mipmaps = l.map(function (a, i) { return { data: a, width: d.w >> i, height: d.h >> i }; }); t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = false; t.needsUpdate = true; r.initTexture(t); t.mipmaps = []; t.image = { data: null, width: d.w, height: d.h }; return t; }
-    P.farU.tFC.value = tex(d.c); P.farU.tFN.value = tex(d.n); was.forEach(function (t) { if (t) t.dispose(); });
+    function there(c, n) { var a = P.farU.tFC.value, b = P.farU.tFN.value; P.farU.tFC.value = c; P.farU.tFN.value = n; if (a) { a.dispose(); b.dispose(); } }
+    // (the full ones packed where the card can read it, 5 MB instead of 20; until then the small ones stay)
+    var pack = d.cell === CELL && RP.Squeeze && RP.Squeeze.can(); if (!pack || !P.farU.tFC.value) there(tex(d.c), tex(d.n)); if (!pack) return;
+    Promise.all([RP.Squeeze.sizes(d.c, d.w, d.h, 'd'), RP.Squeeze.sizes(d.n, d.w, d.h, 'd')]).then(function (t) { r.initTexture(t[0]); r.initTexture(t[1]); there(t[0], t[1]); }, function (e) { console.warn('far trees stay as they are: ' + (e.message || e)); });
   }
   function farMake() {
     var g = new T.InstancedBufferGeometry(), low = P.low; g.setAttribute('position', new T.Float32BufferAttribute([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0], 3)); g.setAttribute('normal', new T.Float32BufferAttribute(new Float32Array(12), 3)); g.setIndex([0, 1, 2, 0, 2, 3]); g.instanceCount = 0;

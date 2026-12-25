@@ -13,7 +13,7 @@
     if (asked) return; asked = true;
     RP.sys.later('roof boards', function () {
       return fetch('assets/screens/roof.webp?v=1').then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(function (b) { var low = RP.R && RP.R.qname === 'low', o = { imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'none' }; if (low) { o.resizeWidth = o.resizeHeight = 1024; o.resizeQuality = 'high'; } return createImageBitmap(b, o); }).then(function (im) {
-        tex.dispose(); tex.image = im; tex.needsUpdate = true;   // (another size: the card needs a new one)
+        tex.dispose(); tex.image = im; tex.needsUpdate = true; if (RP.Squeeze) return RP.Squeeze.settle(tex, 'c');   // (another size: the card needs a new one)
       }).catch(function (e) { console.warn('roof boards', e); });
     }, 5);
   }

@@ -165,7 +165,7 @@
   }
   // The red lights on the tops, so that no plane hits them: every roof above 120 m and every spire has one, the masts' blink slowly. Found
   // once, a mesh at a time: the highest point of each 48 m square, and only if nothing within 48 m stands higher
-  var red, redM, tops = null, todo = null, gone, round, redDone = false;
+  var red, redM, tops = null, todo = null, gone, round, redOf = null, redP = null, redDone = false;
   function top(x, y, z, mast) { var k = Math.floor(x / 48) * 4096 + Math.floor(z / 48), t = tops[k]; if (!t) tops[k] = [x, y, z, mast]; else if (y > t[1]) { t[0] = x; t[1] = y; t[2] = z; t[3] = mast; } }
   function redInit() {
     var g = quadG(), m = glow.material, a = 'vC = vec4(aB.rgb * uK.x * on, big);'; if (m.vertexShader.indexOf(a) < 0) console.warn('red lights');
@@ -181,9 +181,9 @@
     if (!j) {
       var v = [], keep = [];
       Object.keys(tops).forEach(function (k) { var t = tops[k], a, b, o; k = +k; for (a = -1; a < 2; a++) for (b = -1; b < 2; b++) if ((a || b) && (o = tops[k + a * 4096 + b]) && (o[1] > t[1] || o[1] === t[1] && (a > 0 || !a && b > 0)) && Math.hypot(o[0] - t[0], o[2] - t[2]) < 48) return; keep.push(t); v.push(t[0], t[1] + (t[3] ? 0.6 : 2.5), t[2], t[1] > 190 ? Math.abs(Math.sin(t[0] * 12.9898 + t[2] * 78.233)) : -1, 3.4, 0.17, 0.08, t[1] > 190 ? 2.6 : 1.8); });
-      var b = new T.InstancedInterleavedBuffer(new Float32Array(v), 8), g = red.geometry; g.dispose(); g.setAttribute('aA', new T.InterleavedBufferAttribute(b, 4, 0)); g.setAttribute('aB', new T.InterleavedBufferAttribute(b, 4, 4)); g.instanceCount = keep.length; N.reds = keep; tops = todo = null; redDone = true; return;
+      var b = new T.InstancedInterleavedBuffer(new Float32Array(v), 8), g = red.geometry; g.dispose(); g.setAttribute('aA', new T.InterleavedBufferAttribute(b, 4, 0)); g.setAttribute('aB', new T.InterleavedBufferAttribute(b, 4, 4)); g.instanceCount = keep.length; N.reds = keep; tops = todo = redOf = redP = null; redDone = true; return;
     }
-    if (j.length) { var P = j[0].geometry.attributes.position; for (i = j[1]; i < j[2]; i++) if ((y = P.getY(i)) > j[3]) top(P.getX(i), y, P.getZ(i), 1); return; }
+    if (j.length) { if (j[0] !== redOf) { redOf = j[0]; redP = redOf.parent && RP.numbers(redOf.geometry.attributes.position) || []; } var P = redP; for (i = j[1]; i < j[2]; i++) if ((y = P[i * 3 + 1]) > j[3]) top(P[i * 3], y, P[i * 3 + 2], 1); return; }
     var S = j.s; for (i = j.a; i < j.b; i++) if ((y = S.bH[i * 2 + 1] / 64) > 120) {
       var x = S.x + S.bX[i * 2] / 32, z = S.z + S.bX[i * 2 + 1] / 32, n = S.bK[i] >> 12; if (gone[(S.tx + (n & 3)) + '_' + (S.tz + (n >> 2)) + '_' + (S.bK[i] & 4095)]) continue;
       for (n = 0; n < round.length; n++) if (Math.hypot(round[n].x - x, round[n].z - z) < round[n].r) break; if (n === round.length) top(x, y, z, 0);

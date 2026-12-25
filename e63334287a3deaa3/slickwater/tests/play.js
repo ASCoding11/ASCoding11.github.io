@@ -17,7 +17,7 @@ const { chromium } = require('playwright'), fs = require('fs'), E = process.env,
 (async () => {
   const b = E.WS ? await chromium.connect(E.WS) : await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--enable-angle-features=enableParallelCompileAndLink'] }), touch = !!E.TOUCH, bad = [], errs = [], t0 = Date.now();
   const c = await b.newContext({ viewport: { width: +(E.W || 960), height: +(E.H || 540) }, hasTouch: touch, isMobile: touch }), p = await c.newPage();
-  p.on('pageerror', e => errs.push('PAGE ' + e.stack)); p.on('requestfailed', r => errs.push('FAILED ' + r.url())); p.on('response', r => { if (r.status() >= 400) errs.push(r.status() + ' ' + r.url()); });
+  p.on('pageerror', e => { errs.push('PAGE ' + e.stack); if (errs.length === 200) { console.log([...new Set(errs)].slice(0, 6).join('\n') + '\nFAILED: the page breaks in every picture'); process.exit(1); } }); p.on('requestfailed', r => errs.push('FAILED ' + r.url())); p.on('response', r => { if (r.status() >= 400) errs.push(r.status() + ' ' + r.url()); });
   p.on('console', m => { if (m.type() === 'error' || m.type() === 'warning' && !/GPU stall|GL Driver Message|swiftshader|deprecat/i.test(m.text())) errs.push(m.type() + ' ' + m.text().slice(0, 600)); });
   if (E.LANG === 'es') await p.addInitScript(() => localStorage.setItem('lang:v1', 'es')); if (E.INIT) await p.addInitScript({ path: E.INIT });
   await p.goto(`http://localhost:${E.PORT || 8971}/e63334287a3deaa3/slickwater/?test&q=${E.Q || 'medium'}${E.PART ? '&part=' + E.PART : ''}`); const ready = await p.waitForFunction('window.__ready', null, { timeout: 150000 }).then(() => true, () => false);

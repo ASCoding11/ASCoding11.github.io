@@ -161,7 +161,7 @@
       m = new T.Mesh(G, mat); m.name = 'sign ' + s.z; m.castShadow = true; m.receiveShadow = false; m.matrixAutoUpdate = false; RP.R.scene.add(m); made.push({ m: m, x: px, z: pz }); n++;
       feet.forEach(function (q) { RP.W.addBox({ x: px + ax * q[0] + bx * q[1], z: pz + az * q[0] + bz * q[1], y0: 0, y1: 7.6, hx: 0.17, hz: 0.17, yaw: 0, mat: 'metal', kind: 'street' }); });
     });
-    c.fillStyle = '#46524e'; c.fillRect(CW - 6, CH - 6, 6, 6); c.fillStyle = '#85877e'; c.fillRect(CW - 18, CH - 6, 10, 6); tex = new T.Texture(cv); tex.encoding = T.sRGBEncoding; tex.anisotropy = RP.R.aniso || 4; tex.needsUpdate = true; mat.map = mat.emissiveMap = tex; mat.needsUpdate = true;
+    c.fillStyle = '#46524e'; c.fillRect(CW - 6, CH - 6, 6, 6); c.fillStyle = '#85877e'; c.fillRect(CW - 18, CH - 6, 10, 6); tex = new T.Texture(cv); tex.encoding = T.sRGBEncoding; tex.anisotropy = RP.R.aniso || 4; tex.needsUpdate = true; mat.map = mat.emissiveMap = tex; mat.needsUpdate = true; if (RP.Squeeze) RP.Squeeze.settle(tex, 'a');
   }
   H.signs = made; H.SIGNS = SIGNS;
   RP.sys.add('highway', { order: 44, frame: function () {   // (seen from 420 m; at night the lamps under them light the boards)

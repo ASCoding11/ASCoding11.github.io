@@ -51,7 +51,7 @@
     var n = 0, v = 0, ni = 0, g = b.group = new T.Group(), q = HALF + 48; b.list.forEach(function (s) { n += s.src.length / 8; s.v0 = v; v += s.rv.byteLength / 12; ni += s.all.length; });
     var V = new Uint8Array(v * 12), P = new Int16Array(V.buffer); b.list.forEach(function (s) { V.set(new Uint8Array(s.rv), s.v0 * 12); var ox = (s.x - b.x) * 16, oz = (s.z - b.z) * 16; for (var i = s.v0 * 6, e = i + s.rv.byteLength / 2; i < e; i += 6) { P[i] = (P[i] >> 1) + ox; P[i + 2] = (P[i + 2] >> 1) + oz; } s.rv = null; });
     b.box = new T.Box3(new T.Vector3(-q, 0, -q), new T.Vector3(q, 10, q)); g.position.set(b.x, 0, b.z); g.updateMatrix(); g.matrixAutoUpdate = false; g.name = 'far block ' + b.x + '_' + b.z;
-    b.walls = RP.Facade.mesh(new ArrayBuffer(n * 32), b.box); b.roofs = RP.Ground.roofs({ v: V.buffer, i: new Uint32Array(ni), n: v }, b.box.clone()); b.roofs.scale.set(2, 1, 2); b.roofs.updateMatrix();   // (a far roof's corners count in 1/32 m, these in 1/16)
+    b.walls = RP.Facade.mesh(new ArrayBuffer(n * 32), b.box); b.roofs = RP.Ground.roofs({ v: V.buffer, i: new Uint32Array(ni), n: v }, b.box.clone()); RP.upOnly(b.roofs.geometry, ['index', 'position'] /* (every roof shares its position list) */); b.roofs.scale.set(2, 1, 2); b.roofs.updateMatrix();   // (a far roof's corners count in 1/32 m, these in 1/16)
     [b.walls, b.roofs].forEach(function (o) { o.castShadow = o.receiveShadow = o.visible = false; g.add(o); }); C.root.add(g); g.updateMatrixWorld(true);
   }
   // the far ones among its squares into the block, the others back into their own meshes: all in the same frame, so that nothing is ever missing

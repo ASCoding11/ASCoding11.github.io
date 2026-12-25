@@ -113,20 +113,33 @@
     });
   };
 
+  function marks(N) {
+    return picture(DIR + 'marks.webp?v=1').then(function (im) {
+      var d = document.createElement('canvas'), y, px, k, a; d.width = d.height = N; y = d.getContext('2d', { willReadFrequently: true }); y.setTransform(1, 0, 0, -1, 0, N); y.imageSmoothingQuality = 'high'; y.drawImage(im, 0, 0, N, N); px = y.getImageData(0, 0, N, N).data;
+      for (k = 0; k < px.length; k += 4) if (px[k + 3] < 255) { a = Math.pow(px[k + 3] / 255, 1 / 2.2); px[k] *= a; px[k + 1] *= a; px[k + 2] *= a; } d.width = d.height = 1; return new Uint8Array(px.buffer);
+    });
+  }
+  // Low, after the title: the same pictures again, now packed (squeeze.js), in place of those from S.load. 8 MB on the card instead of 30, and lighter to draw: they cover most of the screen
+  S.pack = function () {
+    var old = S.uSA.value, N = old.image.width, A = RP.Squeeze && RP.Squeeze.array(N, N, S.L.length, 'a', { repeat: true, aniso: RP.R.aniso || 4 }), c, x, i = 0; if (!A) return Promise.resolve();
+    c = document.createElement('canvas'); c.width = c.height = N; x = c.getContext('2d', { willReadFrequently: true }); x.setTransform(1, 0, 0, -1, 0, N);
+    function plain(l) { return picture(DIR + l[0] + '.low.webp?v=' + VERSION).then(function (im) { return im.decode ? im.decode().then(function () { return im; }, function () { return im; }) : im; }).then(function (im) { x.drawImage(im, 0, 0, N, N); var p = new Uint8Array(x.getImageData(0, 0, N, N).data.buffer), o; for (o = 0; o < p.length; o += 4) p[o + 3] = p[o + 1]; return p; }); }
+    return new Promise(function (ok) {
+      function end(e) { c.width = c.height = 1; if (e) { console.warn('surfaces stay unpacked: ' + (e.message || e)); A.dispose(); } else { S.uSA.value = A.tex; S.packed = true; old.dispose(); } ok(); }
+      (function one() { if (i >= S.L.length) return end(); var k = i++, l = S.L[k]; (l[0] === 'marks' ? marks(N) : plain(l)).then(function (p) { return A.lay(k, { px: p, w: N, h: N }); }).then(function () { setTimeout(one, 20); }, end); })();
+    });
+  };
+
   // onProgress(done 0..1). Resolves when every layer is on the card.
   S.load = function (onProgress) {
     var q = RP.R.qname, low = q === 'low', N = q === 'high' ? 1024 : 512, small = low || !RP.test, done = 0;   // (tests get the sharp ones at once)
     var A = S.uSA.value = make(N, true), B = low ? null : (S.uSB.value = make(N, false));
-    var c = document.createElement('canvas'); c.width = N; c.height = small ? N : N * 3; if (small && !low) RP.sys.later('surfaces', S.full, 0.95);
+    var c = document.createElement('canvas'); c.width = N; c.height = small ? N : N * 3; if (small) RP.sys.later('surfaces', low ? S.pack : S.full, 0.95);
     var x = c.getContext('2d', { willReadFrequently: true });
     x.setTransform(1, 0, 0, -1, 0, c.height);   // upside down, so a texture's v runs up the picture; the squares come out in reverse order
     var bytes = new Uint8Array(N * N * 4), words = new Uint32Array(bytes.buffer), n2 = N * N;
     return Promise.all(S.L.map(function (l, i) {
-      if (l[0] === 'marks') return picture(DIR + 'marks.webp?v=1').then(function (im) {
-        var d = document.createElement('canvas'), y, px, k, a; d.width = d.height = N; y = d.getContext('2d', { willReadFrequently: true }); y.setTransform(1, 0, 0, -1, 0, N); y.imageSmoothingQuality = 'high'; y.drawImage(im, 0, 0, N, N); px = y.getImageData(0, 0, N, N).data;
-        for (k = 0; k < px.length; k += 4) if (px[k + 3] < 255) { a = Math.pow(px[k + 3] / 255, 1 / 2.2); px[k] *= a; px[k + 1] *= a; px[k + 2] *= a; }
-        put(A, i, N, new Uint8Array(px.buffer)); done++; if (onProgress) onProgress(done / S.L.length);
-      });
+      if (l[0] === 'marks') return marks(N).then(function (px) { put(A, i, N, px); done++; if (onProgress) onProgress(done / S.L.length); });
       return picture(DIR + l[0] + (small ? '.low' : '.' + N) + '.webp?v=' + VERSION).then(function (im) {
         var k, o; if (small) x.drawImage(im, 0, 0, N, N); else x.drawImage(im, 0, 0);
         if (small) {   // no height: how light a texel is stands in for how proud it is

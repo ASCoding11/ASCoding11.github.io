@@ -681,9 +681,9 @@
         var own = [], deep = 0, n; for (n in k) if (typeof k[n] === 'function' && k[n].piece && !Object.prototype.hasOwnProperty.call(k, n)) own.push(n);
         own.forEach(function (n) { var f = k[n]; k[n] = function () {
           if (deep) return f.apply(k, arguments); deep = 1; var v = k.n, x = k.X.length, q = k.ones && k.ones.length, out, a = [1e9, 1e9, 1e9], b = [-1e9, -1e9, -1e9], i, j, t; try { out = f.apply(k, arguments); } finally { deep = 0; } if (k.n === v) return out;
-          for (i = v * 3; i < k.P.length; i += 3) for (j = 0; j < 3; j++) { t = k.P[i + j]; if (t < a[j]) a[j] = t; if (t > b[j]) b[j] = t; } var w = Math.max(b[0] - a[0], b[2] - a[2]), h = b[1] - a[1], T = (k.X.length - x) / 3;
+          for (i = v * 3; i < k.n * 3; i += 3) for (j = 0; j < 3; j++) { t = k.P[i + j]; if (t < a[j]) a[j] = t; if (t > b[j]) b[j] = t; } var w = Math.max(b[0] - a[0], b[2] - a[2]), h = b[1] - a[1], T = (k.X.length - x) / 3;
           var far = (h < 0.3 ? Math.min(b[0] - a[0], b[2] - a[2]) : Math.min(w, h)) > (o.bigger || big || 2) + T / 60; if (near ? !far && (!up || (a[1] > up ? 2 : 1) === near) : far) return out;
-          k.P.length = v * 3; k.N.length = v * 4; k.U.length = v * 2; k.Q.length = v * 4; k.F.length = v * 4; k.X.length = x; k.n = v; if (k.ones) k.ones.length = q; return out;
+          k.X.length = x; k.n = v; if (k.ones) k.ones.length = q; return out;
         }; });
         if (near) k.solid = function () { return k; }; var was = hush; if (near) hush = true; try { shell.call(o, k); } finally { hush = was; own.forEach(function (n) { delete k[n]; }); if (near) delete k.solid; }
       }

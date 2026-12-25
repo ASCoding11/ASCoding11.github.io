@@ -67,32 +67,44 @@
       put(0, s.bay, s.fh, s.w, s.h); put(1, s.sill, s.dep, s.kind, s.span); put(2, s.px, s.py, s.fr, s.n); put(3, q, 1 / l[1], s.rough, s.metal); put(4, s.f0, s.bl, s.lit, s.mw); put(5, s.jw, s.jh, s.grit, s.glow); put(6, 1 / l[2], 1 / l[3], 1 / l[4], 1 / l[5]); put(7, s.bn, s.bh, s.tiny, s.cast);
       col(8, s.wall, 1); col(9, s.sp, 1); col(10, s.mu); col(11, s.gl);
     });
-    var t = tS.value = new T.DataTexture(A, W, H, T.RGBAFormat, T.FloatType); t.minFilter = t.magFilter = T.NearestFilter; t.generateMipmaps = false; t.needsUpdate = true;
+    var t = tS.value = RP.picOnce(new T.DataTexture(A, W, H, T.RGBAFormat, T.FloatType)); t.minFilter = t.magFilter = T.NearestFilter; t.generateMipmaps = false; t.needsUpdate = true;
   }
   L.table = table;
   L.style('cityRoof', { kind: 7, tex: 'tar', wall: '#6b6964' });
 
   // ------------------------------------------------------------------ the kit
+  // Its corners go into lists of plain numbers, n of them in use, that the next kit gets when this one is done with them (K.free). Pushed one by one onto ordinary
+  // lists they were a good part of all that a drive threw away, and clearing that up stopped the picture. (P in full: roofs.js and walls.js cut solid boxes by it)
+  var LISTS = [];
+  function lists(n) { return { fits: n, P: new Float64Array(n * 3), N: new Float32Array(n * 4), U: new Float32Array(n * 2), Q: new Uint16Array(n * 4), F: new Uint8Array(n * 4) }; }
   function Kit(lm, index) {
-    this.lm = lm; this.own = scope(lm && lm.file); this.i = index; this.P = []; this.N = []; this.U = []; this.Q = []; this.F = []; this.X = []; this.n = 0; this.flood = null; this.isFar = 0; this.solids = []; this.m = null; this.seed = 7;
+    this.lm = lm; this.own = scope(lm && lm.file); this.i = index; this.use(LISTS.pop() || lists(4096)); this.X = []; this.n = 0; this.flood = null; this.isFar = 0; this.solids = []; this.m = null; this.seed = 7;
   }
   var K = Kit.prototype;
+  K.use = function (l) { this.fits = l.fits; this.P = l.P; this.N = l.N; this.U = l.U; this.Q = l.Q; this.F = l.F; };
+  K.more = function () { var o = this, l = lists(this.fits * 2); ['P', 'N', 'U', 'Q', 'F'].forEach(function (n) { l[n].set(o[n]); }); this.use(l); };
+  K.free = function () { if (this.P && this.fits <= 65536 && !LISTS.length) LISTS.push({ fits: this.fits, P: this.P, N: this.N, U: this.U, Q: this.Q, F: this.F }); this.P = this.N = this.U = this.Q = this.F = null; };
   K.at = function (x, z, yaw, y) { this.m = x == null ? null : [x, z, Math.cos(yaw || 0), Math.sin(yaw || 0), y || 0]; return this; };
   K.far = function (b) { if (b && this.take) this.take(); this.isFar = b ? 2 : 0; return this; };
   // one corner; nx..: which way it faces
   K.v = function (x, y, z, nx, ny, nz, u, v, s, flag) {
     var m = this.m; if (m) { var a = x * m[2] + z * m[3], b = -x * m[3] + z * m[2]; x = m[0] + a; z = m[1] + b; y += m[4]; a = nx * m[2] + nz * m[3]; nz = -nx * m[3] + nz * m[2]; nx = a; }
-    this.P.push(x, y, z); this.N.push(nx * 127, ny * 127, nz * 127, 0); this.U.push(u, v); this.Q.push(this.own[s].i, this.seed & 255, this.i, flag | this.isFar);
-    var f = this.flood; if (this.top) this.F.push(this.top[0], this.top[1], this.top[2], this.top[3]); else if (f) { var c = f.c || (f.c = RP.col(f[0])), t = Math.max(0, Math.min(1, (y - f[3]) / (f[4] - f[3]))), k = (f[1] + (f[2] - f[1]) * Math.pow(t, f[5] || 0.6)) * 0.25; this.F.push(c.r * 255, c.g * 255, c.b * 255, Math.min(255, k * 255)); } else this.F.push(0, 0, 0, 0);
-    return this.n++;
+    var i = this.n++, i4 = i * 4; if (i >= this.fits) this.more(); var P = this.P, N = this.N, Q = this.Q, F = this.F, f = this.flood, t = this.top;
+    P[i * 3] = x; P[i * 3 + 1] = y; P[i * 3 + 2] = z; N[i4] = nx * 127; N[i4 + 1] = ny * 127; N[i4 + 2] = nz * 127; N[i4 + 3] = 0; this.U[i * 2] = u; this.U[i * 2 + 1] = v; Q[i4] = this.own[s].i; Q[i4 + 1] = this.seed & 255; Q[i4 + 2] = this.i; Q[i4 + 3] = flag | this.isFar;
+    if (t) { F[i4] = t[0]; F[i4 + 1] = t[1]; F[i4 + 2] = t[2]; F[i4 + 3] = t[3]; }
+    else if (f) { var c = f.c || (f.c = RP.col(f[0])), k = (f[1] + (f[2] - f[1]) * Math.pow(Math.max(0, Math.min(1, (y - f[3]) / (f[4] - f[3]))), f[5] || 0.6)) * 0.25; F[i4] = c.r * 255; F[i4 + 1] = c.g * 255; F[i4 + 2] = c.b * 255; F[i4 + 3] = Math.min(255, k * 255); }
+    else F[i4] = F[i4 + 1] = F[i4 + 2] = F[i4 + 3] = 0;
+    return i;
   };
   K.t = function (a, b, c) { this.X.push(a, b, c); };
   K.style = function (s) { var o = this.own[s]; if (!o) throw new Error('no style ' + s); return o; };
 
   // a, b, c, d go round; the first edge is its foot from left to right as seen from outside. u0, v0: where its picture starts
   K.quad = function (a, b, c, d, s, o) {
-    o = o || {}; var e1 = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], e2 = [d[0] - a[0], d[1] - a[1], d[2] - a[2]], n = o.n || norm(cross(e1, e2)), w = Math.hypot(e1[0], e1[1], e1[2]), h = Math.hypot(e2[0], e2[1], e2[2]), u = o.u || 0, v = o.v || 0, f = o.plain ? 1 : 0;
-    var i = this.v(a[0], a[1], a[2], n[0], n[1], n[2], u, v, s, f); this.v(b[0], b[1], b[2], n[0], n[1], n[2], u + w, v, s, f); this.v(c[0], c[1], c[2], n[0], n[1], n[2], u + w, v + h, s, f); this.v(d[0], d[1], d[2], n[0], n[1], n[2], u, v + h, s, f);
+    // (called tens of thousands of times a house: no lists of its own)
+    var ex = b[0] - a[0], ey = b[1] - a[1], ez = b[2] - a[2], gx = d[0] - a[0], gy = d[1] - a[1], gz = d[2] - a[2], w = Math.sqrt(ex * ex + ey * ey + ez * ez), h = Math.sqrt(gx * gx + gy * gy + gz * gz), u = o && o.u || 0, v = o && o.v || 0, f = o && o.plain ? 1 : 0, n = o && o.n, nx, ny, nz;
+    if (n) { nx = n[0]; ny = n[1]; nz = n[2]; } else { nx = ey * gz - ez * gy; ny = ez * gx - ex * gz; nz = ex * gy - ey * gx; var l = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1; nx /= l; ny /= l; nz /= l; }
+    var i = this.v(a[0], a[1], a[2], nx, ny, nz, u, v, s, f); this.v(b[0], b[1], b[2], nx, ny, nz, u + w, v, s, f); this.v(c[0], c[1], c[2], nx, ny, nz, u + w, v + h, s, f); this.v(d[0], d[1], d[2], nx, ny, nz, u, v + h, s, f);
     this.t(i, i + 1, i + 2); this.t(i, i + 2, i + 3); return this;
   };
   function cross(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
@@ -142,10 +154,10 @@
   }
   function topAt(o, x, z, y) {
     var T = o.local ? o.cityRoofs : BIG, best = null, cost = 14, c = RP.City, i, j, k, d;
-    if (!T && o.local) { T = []; for (i = -1; i <= 1; i++) for (j = -1; j <= 1; j++) if ((k = c.tiles[c.key(o.x + i * c.TILE, o.z + j * c.TILE)]) && k.tops) for (d = 0; d < k.tops.length; d += 8) if ((o.cut || []).some(function (q) { return Math.hypot(q[0] - k.tops[d], q[1] - k.tops[d + 1]) < 70; })) for (var n = 0; n < 8; n++) T.push(k.tops[d + n]); o.cityRoofs = T; }
-    if (!T) { var b = c.seen && c.seen['127_127'] || new Uint8Array(0), V = new DataView(b.buffer, b.byteOffset, b.byteLength); T = BIG = []; for (i = 0; i + 11 < b.length; i += 12) T.push(V.getInt16(i, true) / 4, V.getInt16(i + 2, true) / 4, V.getUint16(i + 4, true) / 16, V.getUint16(i + 6, true), b[i + 8], b[i + 9], b[i + 10], b[i + 11]); }
+    if (!T && o.local) { T = []; for (i = -1; i <= 1; i++) for (j = -1; j <= 1; j++) if ((k = c.tiles[c.key(o.x + i * c.TILE, o.z + j * c.TILE)]) && k.tops) for (d = 0; d < k.tops.length; d += 8) { for (var C = o.cut || [], e = 0, tx = k.tops[d], tz = k.tops[d + 1]; e < C.length; e++) if ((C[e][0] - tx) * (C[e][0] - tx) + (C[e][1] - tz) * (C[e][1] - tz) < 4900) break; if (e < C.length) for (var n = 0; n < 8; n++) T.push(k.tops[d + n]); } o.cityRoofs = T = Float32Array.from(T); }
+    if (!T) { var b = c.seen && c.seen['127_127'] || new Uint8Array(0), V = new DataView(b.buffer, b.byteOffset, b.byteLength); T = BIG = []; for (i = 0; i + 11 < b.length; i += 12) T.push(V.getInt16(i, true) / 4, V.getInt16(i + 2, true) / 4, V.getUint16(i + 4, true) / 16, V.getUint16(i + 6, true), b[i + 8], b[i + 9], b[i + 10], b[i + 11]); BIG = T = Float32Array.from(T); }
     // (of the whole island's only those whose reach comes into this square of 64 m: there are thousands, and each roof of ours asks)
-    var N = T === BIG ? near64(x, z) : null, n0 = N ? N.length : T.length / 8, h; for (h = 0; h < n0; h++) { i = N ? N[h] : h * 8; d = Math.max(0, Math.hypot(T[i] - x, T[i + 1] - z) - 0.6 * Math.sqrt(T[i + 3])) + 0.4 * Math.abs(T[i + 2] - y); if (d < cost) { cost = d; best = i; } }
+    var N = T === BIG ? near64(x, z) : null, n0 = N ? N.length : T.length / 8, h; for (h = 0; h < n0; h++) { i = N ? N[h] : h * 8; var qx = T[i] - x, qz = T[i + 1] - z; d = Math.max(0, Math.sqrt(qx * qx + qz * qz) - 0.6 * Math.sqrt(T[i + 3])) + 0.4 * Math.abs(T[i + 2] - y); if (d < cost) { cost = d; best = i; } }
     if (best == null) return null; var cr = T[best + 5], cg = T[best + 6], cb = T[best + 7];
     // (one roof in five was photographed in the shade of a tower, where only the blue sky lights it: a little blue is that, not paint, and goes back to grey; what is really blue is far bluer)
     if (cb > cr + 4 && cb < cr * 1.6) { d = (cr + cg + cb) / 3; cr = Math.round(d * 1.02); cg = Math.round(d); cb = Math.round(d * 0.95); } else if (cr > cg + 5 && cb > cg) cb = Math.round(cg * 0.94);   // (nor is a roof pink: that is red tile in the shade)
@@ -258,7 +270,7 @@
   K.geometry = function (keep) { for (var s = this.made(keep), r; !(r = s.next()).done; ); return r.value; };
   // (a whole square's takes 10 to 40 ms: one list after the other)
   K.made = function* (keep) {
-    var g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(this.P), 3)); yield 0; g.setAttribute('normal', new T.BufferAttribute(new Int8Array(this.N), 4, true)); yield 0; g.setAttribute('uv', new T.BufferAttribute(new Float32Array(this.U), 2)); yield 0; g.setAttribute('aS', new T.BufferAttribute(new Uint16Array(this.Q), 4)); yield 0; g.setAttribute('aL', new T.BufferAttribute(new Uint8Array(this.F), 4, true));
+    var g = new T.BufferGeometry(), n = this.n; g.setAttribute('position', new T.BufferAttribute(new Float32Array(this.P.subarray(0, n * 3)), 3)); g.setAttribute('normal', new T.BufferAttribute(new Int8Array(this.N.subarray(0, n * 4)), 4, true)); yield 0; g.setAttribute('uv', new T.BufferAttribute(this.U.slice(0, n * 2), 2)); g.setAttribute('aS', new T.BufferAttribute(this.Q.slice(0, n * 4), 4)); g.setAttribute('aL', new T.BufferAttribute(this.F.slice(0, n * 4), 4, true));
     yield 0; g.setIndex(new T.BufferAttribute(this.n > 65535 ? new Uint32Array(this.X) : new Uint16Array(this.X), 1)); yield 0; g.computeBoundingBox(); g.computeBoundingSphere(); return RP.upOnly(g, keep);
   };
   L.Kit = Kit;
@@ -268,7 +280,7 @@
   // the pieces of each shell are put in order, thick ones first, and from far only those are drawn: o.many[n] corners are left when everything
   // thinner than THICK[n - 1] metres is gone. A piece is what one call of the kit makes. What stands up against the sky (a mast, a finial) and all of
   // a bridge counts three times, a tall narrow piece (the fins that give a tower its stripes) nearly as much. Strips that go on from one another (a round tower made of narrow ones) are one piece, however narrow each is
-  var THICK = [0.2, 0.35, 0.6, 1, 1.6, 2.5, 4, 6.5], NOT = { v: 1, t: 1, tn: 1, at: 1, far: 1, style: 1, rect: 1, arch: 1, solid: 1, geometry: 1, made: 1, on: 1, side: 1, mass: 1, row: 1, steps: 1, fence: 1, graves: 1, letters: 1, balustrade: 1, hull: 1 }, FLAT = { quad: 4, wall: 1, poly: 2, face: 1, leaf: 2 };
+  var THICK = [0.2, 0.35, 0.6, 1, 1.6, 2.5, 4, 6.5], NOT = { v: 1, t: 1, tn: 1, at: 1, far: 1, style: 1, rect: 1, arch: 1, solid: 1, geometry: 1, made: 1, use: 1, more: 1, free: 1, on: 1, side: 1, mass: 1, row: 1, steps: 1, fence: 1, graves: 1, letters: 1, balustrade: 1, hull: 1 }, FLAT = { quad: 4, wall: 1, poly: 2, face: 1, leaf: 2 };
   // Past the last of those (two miles off on a small screen, three on a large one) the corners that are left are drawn together, all of one cell of a
   // grid to one of them, and what has no breadth then goes: a round tower of two hundred strips is one of twenty (o.low: its triangles)
   var STEP = THICK.concat(7.4), GRID = [1, 2, 3.5, 5.5];
@@ -336,7 +348,7 @@
   var thins = [];
   function thin(m, list) {
     var g = m.geometry, X = g.index.array, n = new T.BufferGeometry(), h = m.userData.thin = { m: m, all: X.slice(), X: X, list: list, near: n, dirty: true }, k; for (k in g.attributes) n.setAttribute(k, g.attributes[k]); n.setIndex(g.index); n.boundingBox = g.boundingBox; n.boundingSphere = g.boundingSphere; n.setDrawRange(0, 0);
-    g.index.setUsage(T.DynamicDrawUsage); list.forEach(function (o) { o.home = h; }); thins.push(h); L.seen++;
+    g.index.setUsage(T.DynamicDrawUsage); RP.onCard(g.attributes.position); list.forEach(function (o) { o.home = h; }); thins.push(h); L.seen++;
   }
   function compose(h) {
     var n = 0, p, i, o, c, l = h.list, near = 0; h.dirty = false;
@@ -458,7 +470,7 @@
 
   // ------------------------------------------------------------------ all of them
   L.add = function (id, o) { if (L.by[id]) console.warn('landmark ' + id + ' twice'); o.id = id; o.file = here(); o.near = o.near || 260; L.list.push(o); L.by[id] = o; return o; };
-  // (of a shell the corners and the triangles stay: tops.js, night.js and compose() read them; and of a detail with o.opens: js/rooms.js opens its front for a room)
+  // (of a shell the corners and the triangles stay, the corners on the card only, RP.numbers: tops.js, night.js and compose() read them; and of a detail with o.opens: js/rooms.js opens its front for a room)
   function mesh(k, cast, keep, made) { var m = new T.Mesh(made || k.geometry(cast && !keep ? null : ['position', 'index']), L.mat); m.matrixAutoUpdate = false; m.receiveShadow = true; m.castShadow = !!cast; L.root.add(m); return m; }
   L.uFar = uFar;
   // a number for the shader's list of who is seen from near; only those with parts for the distance (k.far) need one, taken when the first is drawn; local ones give it back
@@ -502,7 +514,7 @@
     var only = /[?&]lm=([^&]+)/.exec(location.search); only = only && only[1].split(','); (L.before || []).forEach(function (f) { try { f(); } catch (e) { console.error('landmarks', e); } });
     // one mesh for each part of town and each bridge, so what is behind you costs nothing (o.group, o.seen: metres from which it is left out)
     // (screens.js wants to know every screen and shop window before the first picture, and they are named while a shell is built: so each of these is built once now and thrown away)
-    L.list.forEach(function (o) { if (HID.indexOf(o.id) < 0 || o.group || o.seen || only && only.indexOf(o.id) < 0) return; o.local = o.named = true; var k = new Kit(o, 0); try { k.at(); o.shell(k); } catch (e) { console.error('landmark ' + o.id, e); } });
+    L.list.forEach(function (o) { if (HID.indexOf(o.id) < 0 || o.group || o.seen || only && only.indexOf(o.id) < 0) return; o.local = o.named = true; var k = new Kit(o, 0); try { k.at(); o.shell(k); } catch (e) { console.error('landmark ' + o.id, e); } k.free(); });
     var G = {}, C = RP.City; L.shells = []; L.tris = 0; L.squares = {};
     L.list.forEach(function (o, j) {
       o.j = j; if (only && only.indexOf(o.id) < 0) { o.off = true; return; } (o.cut || []).forEach(function (c, n) { var id = 'lm-' + o.id + n; C.cut(id, c[0], c[1], c[2] || 2, c[3]); if (o.local) C.cuts[id].local = true; });
@@ -510,7 +522,7 @@
       var key = o.group || Math.floor(o.x / 2600 + 0.5) + '_' + Math.floor(o.z / 2000), g = G[key] || (G[key] = { seen: 0, list: [] }); g.seen = Math.max(g.seen, o.seen || 1e9); g.list.push(o);
     });
     // (one after the other: the lists of numbers a mesh is made from take six times its own room, 120 MB for all of them together, so each goes as soon as its mesh stands)
-    Object.keys(G).forEach(function (key) { var g = G[key], k = new Kit(null, 0), m; g.list.forEach(function (o) { shell(k, o, o.j); }); if (!k.n) return; m = mesh(k); thin(m, g.list); m.name = 'landmarks ' + key; m.userData.seen = g.seen; L.shells.push(m); L.tris += k.X.length / 3; }); L.shell = L.shells[0]; G = null;
+    Object.keys(G).forEach(function (key) { var g = G[key], k = new Kit(null, 0), m; g.list.forEach(function (o) { shell(k, o, o.j); }); if (!k.n) return; m = mesh(k); thin(m, g.list); m.name = 'landmarks ' + key; m.userData.seen = g.seen; L.shells.push(m); L.tris += k.X.length / 3; k.free(); }); L.shell = L.shells[0]; G = null;
     L.cells = cells(L.list.filter(function (o) { return o.on; }));
     C.on('tile', function (t) { var q = L.squares[t.k]; if (q && !q.state) q.state = 1; }); C.on('drop', function (t) { var q = L.squares[t.k]; if (q) leave(q); });
     for (var key in C.tiles) if (L.squares[key]) L.squares[key].state = 1;
@@ -519,7 +531,7 @@
   var job = null, now = 0, at = { x: 1e9, z: 1e9 };
   function close(o) { return R.qname === 'low' ? o.near * 0.6 : o.near; }   // metres from which its close work is there (on Low nearer: fewer to build and to draw)
   function leave(q) {
-    if (job && (job.q === q || q.list.indexOf(job.o) >= 0)) job = null;
+    if (job && (job.q === q || q.list.indexOf(job.o) >= 0)) { job.k.free(); job = null; }
     q.list.forEach(function (o) { away(o); if (o.i != null && o.i < MAXN - 1) { near(o.i, false); free.push(o.i); } o.i = null; o.on = false; o.boxes = o.cityRoofs = null; });
     if (q.mesh) { drop(q.mesh); q.mesh = null; } q.cells.forEach(function (c) { if (c.in) RP.W.drop(c.in); L.cells.splice(L.cells.indexOf(c), 1); }); q.cells = []; q.state = 0;
   }
@@ -531,10 +543,10 @@
     var o = job.o, k = job.k, q = job.q;
     if (q) {
       if (job.n < q.list.length) { o = q.list[job.n++]; shell(k, o, o.j); return; }
-      if (k.n) { if (!job.steps) job.steps = k.made(['position', 'index']); var made = job.steps.next(); if (!made.done) return; q.mesh = mesh(k, false, false, made.value); thin(q.mesh, q.list); q.mesh.name = 'landmarks at ' + q.k; } q.cells = cells(q.list); L.cells = L.cells.concat(q.cells); q.state = 2; job = null; return;
+      if (k.n) { if (!job.steps) job.steps = k.made(['position', 'index']); var made = job.steps.next(); if (!made.done) return; q.mesh = mesh(k, false, false, made.value); thin(q.mesh, q.list); q.mesh.name = 'landmarks at ' + q.k; } q.cells = cells(q.list); L.cells = L.cells.concat(q.cells); q.state = 2; k.free(); job = null; return;
     }
     if (job.n < job.F.length) { try { k.at(); k.flood = null; job.F[job.n].call(o, k); } catch (e) { console.error('landmark ' + o.id, e); } job.n++; return; }
-    if (k.solids.length && RP.W && RP.W.boxes) o.near_in = k.solids.map(function (b) { return RP.W.addBox(b); }); if (k.n) o.mesh = mesh(k, true, o.opens); else o.detail = null; near(o.i, true); o.dtris = k.X.length / 3; job = null;
+    if (k.solids.length && RP.W && RP.W.boxes) o.near_in = k.solids.map(function (b) { return RP.W.addBox(b); }); if (k.n) o.mesh = mesh(k, true, o.opens); else o.detail = null; near(o.i, true); o.dtris = k.X.length / 3; k.free(); job = null;
   }
   // the landmarks whose own middle lies within r of a place (for whoever asks often: there are thousands)
   var grid = null, nGrid = -1;
@@ -574,7 +586,7 @@
   L.weigh = function (o) {
     var r = { id: o.id, local: !!o.local, shell: 0, detail: 0, ms: 0, error: null }, k; [[o.shell], [].concat(o.detail || [])].forEach(function (F, n) {
       k = new Kit(o, 0); F.forEach(function (fn) { var t = performance.now(); try { k.at(); k.flood = null; fn.call(o, k); } catch (e) { r.error = r.error || String(e && e.stack || e).slice(0, 300); } r.ms = Math.max(r.ms, performance.now() - t); }); r[n ? 'detail' : 'shell'] = k.X.length / 3; if (n) r.solids = k.solids; else { r.top = 0; r.box = [1e9, 1e9, -1e9, -1e9]; for (var j = 0; j + 2 < k.P.length; j += 3) { r.top = Math.max(r.top, k.P[j + 1]); r.box = [Math.min(r.box[0], k.P[j]), Math.min(r.box[1], k.P[j + 2]), Math.max(r.box[2], k.P[j]), Math.max(r.box[3], k.P[j + 2])]; } }
-      for (var i = 0; i < k.P.length; i++) if (!isFinite(k.P[i])) { r.error = r.error || 'a corner that is not a number'; break; }
+      for (var i = 0; i < k.n * 3; i++) if (!isFinite(k.P[i])) { r.error = r.error || 'a corner that is not a number'; break; }
     }); return r;
   };
   RP.sys.add('landmarks', { order: 12, init: L.init, frame: L.frame });
