@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.224.1', title: 'See the whole Daedalus controller', kind: 'fix',
+     items: [
+      'The Engineering page now shows the full Daedalus drawing on computers instead of cutting the controller in half.']},
     {date: '2026-12-24', version: '2.224', title: 'Backrooms Escape: play with a controller', kind: 'feature',
      tags: ['Backrooms Escape'], items: [
       'On phones, slide your thumb on Run to look around while you run',

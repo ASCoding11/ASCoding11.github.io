@@ -7,6 +7,8 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "See the whole Daedalus controller": "Mira el mando Daedalus completo",
+    "The Engineering page now shows the full Daedalus drawing on computers instead of cutting the controller in half.": "La página de ingeniería ahora muestra el dibujo completo de Daedalus en computadoras en vez de cortar el mando por la mitad.",
     "Backrooms Escape: play with a controller": "Backrooms Escape: juega con un control",
     "Backrooms Escape": "Backrooms Escape",
     "On phones, slide your thumb on Run to look around while you run": "En el móvil, desliza el pulgar sobre Correr para mirar alrededor mientras corres",
