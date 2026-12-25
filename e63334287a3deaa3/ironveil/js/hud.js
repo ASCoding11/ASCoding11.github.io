@@ -114,7 +114,7 @@
   function mapKey() {       // the line under the map: what the marks mean and how to close it
     const k = document.getElementById('h-mapk'), part = (cls, text) => { const s = document.createElement('span'), i = document.createElement('i'); i.className = cls; s.appendChild(i); s.appendChild(document.createTextNode(text)); return s; };
     k.textContent = ''; if (!MO.mp) { k.appendChild(part('mk-t', MO.T('Target'))); k.appendChild(part('mk-e', MO.T('Way out'))); } k.appendChild(part('mk-y', MO.T('You'))); if (!MO.touch) k.appendChild(part('mk-p', MO.T('Ping')));      // (nothing on a phone can ping)
-    const cl = document.createElement('span'); cl.className = 'mk-c'; cl.textContent = MO.T(MO.touch ? 'Tap Map to close' : 'M to close'); k.appendChild(cl);
+    const cl = document.createElement('span'); cl.className = 'mk-c'; cl.textContent = MO.input.padOn() ? MO.T('{k} to close', { k: MO.input.padName('up') }) : MO.T(MO.touch ? 'Tap Map to close' : 'M to close'); k.appendChild(cl);
   }
   H.fuse = (t) => { const f = el['h-fuse']; if (t <= 0) { if (last.fu) { last.fu = ''; f.classList.remove('on'); } return; } const s = t.toFixed(1); if (last.fu !== s) { last.fu = s; f.textContent = s; f.classList.add('on'); } };
 
@@ -128,16 +128,16 @@
   const HINTS = [      // in order of urgency. on(c): when it may show; did: what the player does that retires it; keys: rows of [[key caps], label]
     { id: 'hurt', on: (c) => c.hp < Math.min(50, c.cap - 8), text: 'Badly hurt: get behind cover. A few seconds out of fire and most of your health comes back.' },
     { id: 'cap', on: (c) => c.cap < 96 && !c.fight, text: MO.mp || window.IV_MP ? 'You were hurt badly, so you cannot get all your health back this time. Next time you come in it is full again.' : 'You were hurt badly, so you cannot get all your health back for now. The next checkpoint makes it full again.' },
-    { id: 'move', on: (c) => c.t > 1.5 && !c.fight, did: 'move', keys: () => [[['W', 'A', 'S', 'D'], 'Move'], [['Mouse'], 'Look around']], touch: 'Drag on the left of the screen to move, on the right to look around' },
-    { id: 'aim', on: (c) => c.fight, did: 'aim', keys: () => [[[macKeys() ? 'Left Shift' : 'Right click'], 'Hold to aim down the sights'], [['Left click'], 'Fire']], touch: 'Tap Aim to look down the sights, then hold Fire' },
-    { id: 'reload', on: (c) => c.low, did: 'reload', keys: () => [[['R'], 'Reload']], touch: 'Tap Load to reload' },
-    { id: 'melee', on: (c) => c.near, did: 'melee', keys: () => [[['F'], MO.mp ? 'Rifle butt: kills at once from behind' : 'Rifle butt: silent, and it kills at once from behind']], touch: MO.mp || window.IV_MP ? 'Tap Hit for the rifle butt: kills at once from behind' : 'Tap Hit for the rifle butt: silent, and it kills at once from behind' },
-    { id: 'stealth', on: (c) => c.seen && !c.fight, did: 'low', keys: () => [[['C'], 'Crouch'], [['Z'], 'Go prone']], text: 'Stay low and out of the light: they take longer to see you.', touch: 'Tap Duck to crouch. Stay low and out of the light: they take longer to see you.' },
-    { id: 'nade', on: (c) => c.fightT > 12 && c.nades > 0, did: 'nade', keys: () => [[['G'], 'Throw a grenade at men behind cover']], touch: 'Tap Nade to throw a grenade at men behind cover' },
-    { id: 'sprint', on: (c) => c.t > 6 && c.ground && !c.fight, did: 'sprint', keys: () => [[[macKeys() ? 'Left Control' : 'Shift'], 'Hold to sprint'], [['W', 'W'], 'Or double-tap W and keep it held']], touch: 'Push your left thumb far forward to sprint' },
-    { id: 'slide', on: (c) => c.runT > 1.2 && !c.fight, did: 'slide', keys: () => [[['C'], 'While sprinting: slide']], touch: 'Tap Duck while sprinting to slide' },
-    { id: 'map', on: (c) => c.t > 45 && !c.fight, did: 'map', keys: () => [[['M'], 'Map: where to go next']], touch: 'Tap Map to see where to go next' },
-    { id: 'swap', on: (c) => c.t > (MO.mp ? 30 : 80) && !c.fight && !!c.other, did: 'swap', keys: () => [[['Q'], 'Switch weapon (or the mouse wheel)']], touch: 'Tap the ammunition count to switch weapons' }
+    { id: 'move', on: (c) => c.t > 1.5 && !c.fight, did: 'move', pad: [['Left stick', 'Move'], ['Right stick', 'Look around']], keys: () => [[['W', 'A', 'S', 'D'], 'Move'], [['Mouse'], 'Look around']], touch: 'Drag on the left of the screen to move, on the right to look around' },
+    { id: 'aim', on: (c) => c.fight, did: 'aim', pad: [['lt', 'Hold to aim down the sights'], ['rt', 'Fire']], keys: () => [[[macKeys() ? 'Left Shift' : 'Right click'], 'Hold to aim down the sights'], [['Left click'], 'Fire']], touch: 'Tap Aim to look down the sights, then hold Fire' },
+    { id: 'reload', on: (c) => c.low, did: 'reload', pad: [['x', 'Reload']], keys: () => [[['R'], 'Reload']], touch: 'Tap Load to reload' },
+    { id: 'melee', on: (c) => c.near, did: 'melee', pad: [['rs', 'Rifle butt: silent, and it kills at once from behind']], keys: () => [[['F'], MO.mp ? 'Rifle butt: kills at once from behind' : 'Rifle butt: silent, and it kills at once from behind']], touch: MO.mp || window.IV_MP ? 'Tap Hit for the rifle butt: kills at once from behind' : 'Tap Hit for the rifle butt: silent, and it kills at once from behind' },
+    { id: 'stealth', on: (c) => c.seen && !c.fight, did: 'low', pad: [['b', 'Crouch'], ['down', 'Go prone']], keys: () => [[['C'], 'Crouch'], [['Z'], 'Go prone']], text: 'Stay low and out of the light: they take longer to see you.', touch: 'Tap Duck to crouch. Stay low and out of the light: they take longer to see you.' },
+    { id: 'nade', on: (c) => c.fightT > 12 && c.nades > 0, did: 'nade', pad: [['rb', 'Throw a grenade at men behind cover']], keys: () => [[['G'], 'Throw a grenade at men behind cover']], touch: 'Tap Nade to throw a grenade at men behind cover' },
+    { id: 'sprint', on: (c) => c.t > 6 && c.ground && !c.fight, did: 'sprint', pad: [['ls', 'Click to sprint']], keys: () => [[[macKeys() ? 'Left Control' : 'Shift'], 'Hold to sprint'], [['W', 'W'], 'Or double-tap W and keep it held']], touch: 'Push your left thumb far forward to sprint' },
+    { id: 'slide', on: (c) => c.runT > 1.2 && !c.fight, did: 'slide', pad: [['b', 'While sprinting: slide']], keys: () => [[['C'], 'While sprinting: slide']], touch: 'Tap Duck while sprinting to slide' },
+    { id: 'map', on: (c) => c.t > 45 && !c.fight, did: 'map', pad: [['up', 'Map: where to go next']], keys: () => [[['M'], 'Map: where to go next']], touch: 'Tap Map to see where to go next' },
+    { id: 'swap', on: (c) => c.t > (MO.mp ? 30 : 80) && !c.fight && !!c.other, did: 'swap', pad: [['y', 'Switch weapon']], keys: () => [[['Q'], 'Switch weapon (or the mouse wheel)']], touch: 'Tap the ammunition count to switch weapons' }
   ];
   if (MO.mp || window.IV_MP) for (const id of ['stealth', 'map']) HINTS.splice(HINTS.findIndex((h) => h.id === id), 1);      // (Warzone has nobody to sneak past and nowhere to go next)
   const hs = { cur: null, vis: 0, dur: 0, gap: 0, chk: 0, counted: false, doneAt: -1, did: {}, c: { t: 0, fightT: 0, runT: 0 } };
@@ -149,7 +149,8 @@
     const e = hintEl; e.textContent = '';
     if (MO.touch) { const p = document.createElement('p'); p.textContent = MO.T(h.touch || h.text); e.appendChild(p); }
     else {
-      for (const r of h.keys ? h.keys() : []) { const g = document.createElement('b');      // (a grid: the keys in one column, what they do lined up in the next)
+      const rows = MO.input.padOn() && h.pad ? h.pad.map((r) => [[MO.input.padName(r[0])], MO.mp && r[0] === 'rs' ? 'Rifle butt: kills at once from behind' : r[1]]) : h.keys ? h.keys() : [];      // (a controller: its own buttons)
+      for (const r of rows) { const g = document.createElement('b');      // (a grid: the keys in one column, what they do lined up in the next)
         for (const k of r[0]) { const b = document.createElement('kbd'); b.textContent = MO.T(k); g.appendChild(b); }
         const s = document.createElement('span'); s.textContent = MO.T(r[1]); e.appendChild(g); e.appendChild(s); }
       if (h.text) { const p = document.createElement('p'); p.className = 'tx'; p.textContent = MO.T(h.text); e.appendChild(p); }
@@ -273,7 +274,7 @@
     const ad = P.aimK > 0.6 && !W.reloading && P.alive && !W.scope ? 1 : 0; if (last.ad !== ad) { last.ad = ad; const e = document.getElementById('ads'); e.style.opacity = ad; e.classList.toggle('line', !!W.line); }
     // the scope: the mask and reticle fade in as the eye reaches it; under it, how to steady it and how much breath is left
     const zk = Math.round(MO.smoother((W.scopeK - 0.25) / 0.6) * 50) / 50; if (last.zk !== zk) { last.zk = zk; el.scope.style.opacity = zk; el['t-steady'].classList.toggle('show', zk > 0.5); }
-    if (zk > 0) { const hint = W.gasping ? MO.T('Catch your breath') : W.holding ? '' : MO.touch ? MO.T('Hold Steady to hold your breath') : MO.T('Hold {k} to hold your breath', { k: MO.settings.keys === 'mac' ? 'Control' : 'Shift' });
+    if (zk > 0) { const hint = W.gasping ? MO.T('Catch your breath') : W.holding ? '' : MO.touch ? MO.T('Hold Steady to hold your breath') : MO.T('Hold {k} to hold your breath', { k: MO.input.padOn() ? MO.input.padName('ls') : MO.settings.keys === 'mac' ? 'Control' : 'Shift' });
       set('sh', el['sc-hint'], hint); const b = Math.round(W.breath * 100) / 100; if (last.sb !== b) { last.sb = b; el['sc-br'].firstChild.style.transform = 'scaleX(' + b + ')'; }
       if (last.sg !== W.gasping) { last.sg = W.gasping; el['sc-br'].classList.toggle('gasp', W.gasping); } }
     const gk = g | 0; if (last.g !== gk) { last.g = gk; el.ct[0].style.top = (-g - 9) + 'px'; el.ct[1].style.top = g + 'px'; el.ct[2].style.left = (-g - 9) + 'px'; el.ct[3].style.left = g + 'px'; }
