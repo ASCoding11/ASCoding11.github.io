@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Marketplace: listings no longer show street addresses": "Marketplace: los anuncios ya no muestran direcciones",
+    "Marketplace": "Marketplace",
+    "A listing's area can be a town, a neighbourhood or a school, but not a street address.": "La zona de un anuncio puede ser una ciudad, un barrio o una escuela, pero no una dirección.",
+    "A listing that already had an address now shows \"Area hidden\" to everyone but its seller.": "Un anuncio que ya tenía una dirección ahora muestra «Zona oculta» a todos menos a quien lo vende.",
     "Clearer text in 2048, Hotspot, Tower Defense and Quizstream": "Texto más claro en 2048, Hotspot, Tower Defense y Quizstream",
     "2048: the score labels, the mode names and the New game button are easier to read.": "2048: las etiquetas de puntos, los nombres de los modos y el botón de nueva partida se leen mejor.",
     "Hotspot, Tower Defense and Quizstream: faint words and buttons stand out more, on phones and computers.": "Hotspot, Tower Defense y Quizstream: las palabras tenues y los botones destacan más, en el móvil y en el ordenador.",

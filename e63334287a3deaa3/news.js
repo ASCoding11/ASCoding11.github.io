@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.232.6', title: 'Marketplace: listings no longer show street addresses', kind: 'fix',
+     tags: ['Marketplace'], items: [
+      'A listing\'s area can be a town, a neighbourhood or a school, but not a street address.',
+      'A listing that already had an address now shows "Area hidden" to everyone but its seller.']},
     {date: '2026-12-25', version: '2.232.5', title: 'Clearer text in 2048, Hotspot, Tower Defense and Quizstream', kind: 'fix',
      tags: ['2048', 'Hotspot', 'Tower Defense', 'Quizstream'], items: [
       '2048: the score labels, the mode names and the New game button are easier to read.',
