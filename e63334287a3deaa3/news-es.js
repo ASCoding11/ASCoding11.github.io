@@ -7,6 +7,8 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Curb Club: pausing stops the trick duel clock": "Curb Club: la pausa detiene el reloj del duelo de trucos",
+    "Pause a trick duel against bots and the time to set or copy a trick waits for you. It used to keep running, and could cost you a letter.": "Pausa un duelo de trucos contra bots y el tiempo para poner o copiar un truco te espera. Antes seguía corriendo y podía costarte una letra.",
     "Showdown: one hand is one hand": "Showdown: una mano es una mano",
     "After your first practice hand, the menu now says \"1 hand played\" instead of \"1 hands played\".": "Después de tu primera mano de práctica, el menú ahora dice \"1 mano jugada\" en lugar de \"1 manos jugadas\".",
     "Puffer Party: How to play stops the fuse": "Puffer Party: Cómo jugar detiene la mecha",
