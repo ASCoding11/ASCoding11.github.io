@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.219', title: 'Flip Rider: play with a controller', kind: 'feature',
+     tags: ['Flip Rider'], items: [
+      'Any face button or trigger is your gas and your backflip',
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
     {date: '2026-12-24', version: '2.218', title: 'Rampline: play with a controller', kind: 'feature',
      tags: ['Rampline'], items: [
       'The car\'s wheel follows your stick, for gentle turns as well as hard ones',

@@ -7,6 +7,12 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Flip Rider: play with a controller": "Flip Rider: juega con un control",
+    "Flip Rider": "Flip Rider",
+    "Any face button or trigger is your gas and your backflip": "Cualquier botón principal o gatillo es tu acelerador y tu mortal hacia atrás",
+    "Plug in an Xbox, PlayStation or Nintendo controller and play, menus included": "Conecta un control de Xbox, PlayStation o Nintendo y juega, también en los menús",
+    "The pause menu lists every button by the name on your own controller": "El menú de pausa muestra cada botón con el nombre que lleva en tu control",
+    "Keys no longer stick after a Cmd shortcut on a Mac": "Las teclas ya no se quedan pulsadas después de un atajo con Cmd en un Mac",
     "Rampline: play with a controller": "Rampline: juega con un control",
     "Rampline": "Rampline",
     "The car's wheel follows your stick, for gentle turns as well as hard ones": "Las ruedas siguen tu palanca, en las curvas suaves y en las cerradas",
