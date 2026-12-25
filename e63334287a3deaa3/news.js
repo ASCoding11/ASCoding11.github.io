@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.230.31', title: 'Sudoku: pick Ranked or Unranked', kind: 'fix',
+     tags: ['Sudoku'], items: [
+      'Open Statistics to choose whether your puzzles count on the Leaderboards. The switch was hidden before.',
+      'In Spanish, the Statistics card is fully translated and fits small phones.']},
     {date: '2026-12-25', version: '2.230.30', title: 'Leaderboards open faster', kind: 'fix',
      tags: ['Leaderboards'], items: [
       'The leaderboards now open right away when you\'ve looked at them in the last few minutes, in every game and in the Back Room, with your own scores always up to date.']},

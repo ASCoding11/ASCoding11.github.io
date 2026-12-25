@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Sudoku: pick Ranked or Unranked": "Sudoku: elige Con ranking o Sin ranking",
+    "Sudoku": "Sudoku",
+    "Open Statistics to choose whether your puzzles count on the Leaderboards. The switch was hidden before.": "Abre Estadísticas para elegir si tus sudokus cuentan en las Tablas de posiciones. Antes el selector estaba oculto.",
+    "In Spanish, the Statistics card is fully translated and fits small phones.": "En español, la tarjeta de Estadísticas está traducida por completo y cabe en teléfonos pequeños.",
     "Leaderboards open faster": "Las clasificaciones se abren más rápido",
     "Leaderboards": "Clasificaciones",
     "The leaderboards now open right away when you've looked at them in the last few minutes, in every game and in the Back Room, with your own scores always up to date.": "Las clasificaciones ahora se abren al momento si las miraste hace pocos minutos, en cada juego y en la Back Room, con tus puntuaciones siempre al día.",
