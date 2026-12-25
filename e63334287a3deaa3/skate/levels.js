@@ -32,7 +32,7 @@ class Builder {
     o = o || {}; const F = { x, y: 0, z, h }, a = w / 2, b = l / 2, P = (i, j, y) => this.at(F, i * a, y, j * b), dir = (i, j) => { const p = this.at({ x: 0, y: 0, z: 0, h }, i, 0, j); return p; };
     this.face(o.top || mat, [P(-1, -1, y1), P(1, -1, y1), P(1, 1, y1), P(-1, 1, y1)], [0, 1, 0], o.topo || o);
     for (const [i, j] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const c = i ? [[i, -1], [i, 1]] : [[-1, j], [1, j]]; this.face(mat, [P(c[0][0], c[0][1], y0), P(c[1][0], c[1][1], y0), P(c[1][0], c[1][1], y1), P(c[0][0], c[0][1], y1)], dir(i, j), o); }
-    if (o.edge) for (const e of o.edge) { const q = { n: [[-1, 1], [1, 1]], s: [[-1, -1], [1, -1]], e: [[1, -1], [1, 1]], w: [[-1, -1], [-1, 1]] }[e]; this.ledge([P(q[0][0], q[0][1], y1), P(q[1][0], q[1][1], y1)], o.name, o.nocap); }
+    if (o.edge) for (const e of o.edge) { const q = { n: [[-1, 1], [1, 1]], s: [[-1, -1], [1, -1]], e: [[1, -1], [1, 1]], w: [[-1, -1], [-1, 1]] }[e]; const id = this.ledge([P(q[0][0], q[0][1], y1), P(q[1][0], q[1][1], y1)], o.name, o.nocap); this.w.rails[id].m = o.top || mat; }
     return this;
   }
   ledge(pts, name, nocap) { const id = this.w.rail(pts, { kind: 'ledge', name: name || '' }); if (!nocap) this.strip(pts, 0.035, 'edge'); return id; }
