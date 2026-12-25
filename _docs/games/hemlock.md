@@ -91,6 +91,61 @@ one that is not in `HK.TITLES` is ignored (`phone-check.js titles`). Kept in `lo
 `phone-check.js goals`; the two "top five" goals also want 300 m walked and three things found or used in the match
 (`G.over`), so sitting it out earns nothing; titles already earned stay.
 
+**How the bots decide:** about four times a second `think` in `js/ai.js` first gathers what the bot knows (`sense`,
+into one reused object) and then asks a list of named branches from the top, most pressing first, until one takes it
+(`tree`; the branch's name is kept in `ai.branch`). The branch sets `ai.state`, and `AI.botStep` carries that out
+every step. The order of the list matters more than anything in it.
+- `js/brain.js` is the small behaviour tree underneath. It is built once and shared by all bots, so a node keeps
+  nothing about a bot in itself: that goes in `c.ai` (new fields belong in `AI.initBot`, which also runs when a page
+  takes the bots over from a host who left). The rules for tidying up after a branch are at the top of the file.
+- Moving the old chain of ifs into the tree changed nothing by itself: played with the same dice, it matched one of
+  the old game's own runs exactly in nine of nine; that game doesn't always repeat itself. In a rerun with a fresh
+  page for each, it matched in all seven matches where the old game repeated itself, and one of its two runs in the
+  other two. (Why the game doesn't always repeat is not known: don't count on the same dice giving the same match.)
+- `js/choose.js` weighs up two things from plain numbers, without looking at the world: which foe matters most
+  (`Choose.foe`) and whether to fight, flee, hide, patch, watch or leave them (`Choose.act`). The levels, the kinds of
+  contender and the fairness rules (`letBe`, `HK.LEVELS`, `AI.gentle`) stay in `js/ai.js` and are asked first. Its own
+  numbers are in `Choose.T`, those for what a bot remembers in `MIND` in `js/ai.js`; Easy bots (skill under 0.2) keep
+  to the plain rule for fighting and running, so most of `Choose.T` doesn't touch them. What a level gives the people
+  in a match stays in `HK.LEVELS`.
+- **What a bot knows must be fair.** Someone it isn't at odds with it has to see or hear (`see`). Whoever it is
+  already dealing with (fighting, running or hiding from, watching) it follows all round, up to 45 m by day and 28 m
+  by night, but not through rocks and trunks (`track`). Very near, in earshot or up a tree close by it knows of them
+  anyway; someone hidden in a bush only within 9 m. It still knows where they are for half a second to just over a
+  second after losing sight of them. After a fight or a watch it then walks to where it last knew them to be, if that
+  is within 30 m and safe, looks to both sides, and gives up. After running away it doesn't go looking. Whoever it
+  loses, in a fight, a flight or any other way and whether or not it goes to look, it remembers as lost at that moment
+  (`lostId`, `lostUntil`): for a minute the signs it follows when roaming don't lead to them (unless only two are
+  left, or it finds them first). Only the last one lost is remembered, and a search that finds nobody starts the
+  minute again. A boar or a pack after it comes before the looking. Its head and guard follow the same rule (`lookFor`
+  and `wary` in `js/rig.js`, on every page, from the bushes and the clear view; only the page that runs the bots also
+  lets a bot look to and guard against the one it is already after).
+- **Two states only the abler ones use** (none on Easy): `patch`, winding a bandage on, under 60 health, in sight of a
+  foe who is far enough off. It is dropped if they come, unless it is all but done, and the bot then keeps facing them
+  for up to 2 seconds rather than turn its back or run for a bush. And `watch`, keeping low 10 to 15 m from two others
+  fighting, or in a bush close by, one watcher to a fight, for five to ten seconds and not again for twenty. It stops
+  sooner if either is badly hurt or the watcher is hit.
+- **Called by the crows:** the branch `called` (`js/ai.js`) sits after the fog wall and before crates, finds and
+  bushes, so a fight, a danger, a beast or hiding still comes first. A called bot goes right up to where the person
+  really is, since the crows give them away to everybody. It stops looking for whoever it lost, forgets that it had
+  lost this one, gets up from watching a fight and doesn't lie down to sleep; a bandage in sight of a foe it finishes
+  first (a few seconds). For as long as it needn't leave them be (`freed`) it doesn't sit and watch them either, and
+  others already on them don't put it off, as they do any bot that wasn't called (`CROWD` in `Choose.T`): Normal sends
+  two and Hard three on purpose.
+- **Tests:** `node e63334287a3deaa3/hemlock/tests/choose-check.js` checks `choose.js` in plain node, in seconds. `node
+  e63334287a3deaa3/hemlock/tests/brain-check.js scenes|matches|player|duels|cost [levels] [how many]` plays staged
+  scenes and whole matches in a browser (`GAME=<folder>` for another copy, `ONLY=patchrush` for one scene). Run both
+  after changing `ai.js`, `brain.js`, `choose.js`, or `lookFor` and `wary`.
+- **Known, December 2026** (measured before #1185 was merged in): Easy bots bandaged with a foe standing 25 m off in
+  37 of 40 tries (the limit was 88%). In a crowd the bots' own part takes about 22% longer than before, about 0.006 ms
+  a step on the machine used; the whole step showed no measurable rise. A slow phone wasn't measured.
+
+**When the host leaves,** the next page takes the bots over (`becomeHost` in `js/net.js`). It only hears that a bot
+climbs, not which tree, so `upTree` works that out: a bot on the branches stays there, one on the trunk or between the
+two climbs down, and one still on the ground thinks again. Before December 2026 the match froze if a bot was climbing.
+`node e63334287a3deaa3/hemlock/tests/handover-check.js [pair] [part]` plays a handover with two pages and a stand-in
+database (`GAME`, `GAME2`: the old and new copies of the site; the file's top lists the parts).
+
 **Measuring how hard it is:** `node e63334287a3deaa3/hemlock/tests/play-measure.js duel|stand|match|sleep|idle
 [levels] [how many]` plays whole solo matches with a clumsy stand-in for a person, through the real controls and
 much faster than real time (`GAME=<folder>` measures another copy of the site, for before and after; `HZ=30` plays
