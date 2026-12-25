@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Boostball in Spanish: goals, saves and quick chat": "Boostball en español: goles, atajadas y chat rápido",
+    "In Spanish, the goal card, the match feed and quick chat now speak to you in Spanish, even if you have not picked a name.": "En español, la tarjeta de gol, los avisos del partido y el chat rápido ahora te hablan en español, aunque no hayas elegido un nombre.",
+    "The controls list and the car colour labels are in Spanish too.": "La lista de controles y las etiquetas de los colores del auto también están en español.",
     "Escapade: faster to load and lighter to run": "Escapade: carga más rápido y pesa menos al jugar",
     "Escapade": "Escapade",
     "Opens sooner, with less of a wait while the first level gets ready.": "Se abre antes, con menos espera mientras se prepara el primer nivel.",
