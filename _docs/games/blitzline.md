@@ -128,3 +128,9 @@ sets up scenes for pictures.
 
 **Phones held sideways (December 2026):** the hint bar sits at the bottom edge between the stick and the buttons (it used
 to lie across the receivers), and the final screen keeps Play again and Menu stuck to the bottom while the stats scroll.
+
+**Spanish (December 2026):** `es.js` has the game's words for [lang.js](../site/lang.md), which changes them on the page by itself; the
+EN | ES switch is the last line of Game setup. A new message, play name or official's call needs its line there. Lines the game puts
+together from pieces (the down and distance, the hint bar, the call before the snap, the clock) go through `WORDS` in `index.html`,
+which looks the pieces up in `es.js`. Shotgun, Singleback, I-Form, team names and the signs painted in the stadium stay in English. The
+coach's pick label sits on the play's drawing, so keep it to one line. The controller's button list has its own words at the end of `es.js`.

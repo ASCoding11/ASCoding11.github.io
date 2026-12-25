@@ -124,6 +124,15 @@ going, and takes a step to stop. Under 1 jump in 100 m is left (the squad 0 to 1
 a man who turns or brakes now shows. A route a mission sends up a stair (`climb`) is left as it was. Rail Yard's sprint is no easier for it: 6 of 24 on
 Regular with it and without.
 
+**They work the bolt, run dry and reload (25 December 2026; test: `tests/drill.js`).** `js/drill.js`, campaign only, as `nerve.js`; its numbers are
+`MO.TUNE.drill`. A rifleman stood still between his shots and nobody but you ever ran out. Now a rifleman works his bolt after each shot and reloads after
+five; a submachine gun has 28 rounds; your own men have eight and the clip's ping. A man who runs dry in the open runs to cover if there is some near and
+reloads behind it, or kneels where he is (so do the guards posted to wait for you, `sharp`). For those 2.4 to 2.8 seconds he can't shoot, and you see and
+hear it (to 26 m). A man on a machine gun never reloads. What moves is a bone of its own on the weapon, `work` (`enemy.js`; `c.part` in `arms.js` puts the
+magazine or the bolt on it), at rest in Warzone and for everyone who is not reloading; `pose()` asks `MO.drill` where the weapon and each hand go. So that a
+fight stays as hard, he waits less between shots while he has rounds (`pace`): without that a man who only sprints got to Rail Yard's truck in 14 tries of 20
+on Regular; with it in 20 of 60, against 15 of 50 before there were reloads.
+
 **No way there (25 December 2026; test: `tests/routes.js`).** `P.path` (`js/phys.js`, shared with Warzone's bots) used to find out that a place cannot be
 walked to by filling the map, 9000 cells at a time and again through every `P.via`: 5 to 28 ms. A squad man without a route asked again in every picture, so with
 you up a stair, on a stage or behind a fence a step of the game took 33 ms on the crossroads, chateau and clocktower maps, against half a millisecond elsewhere. Now
@@ -1308,6 +1317,8 @@ prints what the scripted player saw (the game's state, health, ammunition, the s
 nearest soldiers), and it waits on the game's state, not on fixed times, so it can run while the machine is busy;
 running two at once is a cheap way to find a fault that only shows on a slow machine. A check that stops (a browser
 that dies, a wait that runs out) counts as a failure and the run goes on.
+A test that draws should stub `Element.prototype.requestPointerLock` (as `tests/drill.js` does): a browser without a screen that holds the pointer sends
+itself mouse moves without end (145,000 in two pictures), and each picture takes 10 seconds instead of half a one. A real computer does not do this.
 
 **Saving:** `localStorage` `ironveil:save` = `{v: 2, settings: {quality, sens, invertY, vol, music, fov, blood,
 keys, autoReload, diff, shake, flash}, missions: {nightdrop: {done, best, time}, radiomast: {...}, bridge: {...}},
