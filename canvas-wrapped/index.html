@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffc52e">
 <title>Canvas Wrapped – Your School Year in Review</title>
 <meta name="description" content="A free year in review for Canvas students: your top courses, peak hour, closest deadline and busiest week, played as a story with a picture to share.">
 <link rel="canonical" href="https://ascoding11.github.io/canvas-wrapped/">
@@ -57,7 +58,7 @@ input,select,textarea{font:16px/1.4 Figtree,system-ui,sans-serif;color:var(--ink
 
 /* landing */
 .site{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;padding:12px max(5vw,16px);font-weight:600;font-size:16px}
-.site a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}.site a:hover{text-decoration:underline;text-underline-offset:4px}
+.site a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}@media (hover:hover) and (pointer:fine){.site a:hover{text-decoration:underline;text-underline-offset:4px}}
 .site b{font-weight:800;font-size:20px;margin-right:auto}
 .privacy footer{grid-column:1/-1;font-size:15px;line-height:2}
 @media (pointer:coarse){.privacy footer a{padding-block:9px}}
@@ -161,7 +162,13 @@ label.ck input{width:22px;height:22px;min-height:0;accent-color:var(--ink)}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px;font-size:13px}.facts div{line-height:1.2}.facts b{font-size:22px}
 label.ck{margin:4px 0}#card{height:auto;max-height:calc(100dvh - 124px)}
 }
-</style></head><body>
+/* touch: a press dims what's under the finger, in place of the browser's grey box; hover looks are only for a mouse */
+@media (pointer:coarse){
+  :where(a,button,summary,label,[role="button"]){-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  :where(button,summary,[role="button"]){-webkit-user-select:none;user-select:none}
+  :where(a,button,summary,[role="button"]):active{opacity:.65}
+}
+</style></head><body ontouchstart="">
 <div id="home">
 <nav class="site" aria-label="Site"><b><a href="../">ASCoding</a></b><a href="../productivity/">Productivity</a><a href="../docket/">Docket</a></nav>
 <main>
