@@ -1,5 +1,6 @@
 // Lokop (lunge-line)
-const start = async (t, how) => { await t.press(how); await t.needs(() => __ll.G.running && __ll.G.S && __ll.G.S.t > 5, 6000, 'the duel did not start'); };
+// (the arena is one of four by chance, and not every spot is dry land in all of them: two at one keyboard always get the same one here)
+const start = async (t, how, arena = how === '#mLocal' && 1) => { if (arena) await t.press(`#arenaSeg [data-v="${arena}"]`); await t.press(how); await t.needs(() => __ll.G.running && __ll.G.S && __ll.G.S.t > 5, 6000, 'the duel did not start'); };
 // nobody plays for the other side any more (without a bot it would take our keys: it gets the second player's), and both stand still
 const calm = async t => { await t.eval(() => { __ll.G.bots = [null, null]; __ll.G.ctrl[1] = 'p2'; }); await t.run(300); await t.needs(() => __ll.G.S.p.every(p => p.s === __ll.C.ST.IDLE), 4000, 'they never stood still'); };
 // two fencers this far apart in the middle stage, swords at these heights (0 low, 1 middle, 2 high); against the bot, it stands still
@@ -63,7 +64,7 @@ export default {
       await t.needs(() => __ll.G.S.p[1].s !== __ll.C.ST.DEAD, 3000, 'the one who was finished never came back'); await kick(0); t.same([(await p(t, 0)).deaths, (await p(t, 1)).kills, (await p(t, 0)).adv], [1, 1, 1], 'deaths of the kicker, touches of the other and who has the run after a kick into a low sword');
     },
     'the length, arena and rules you pick are kept and played': async t => {
-      await t.press('#lenSeg [data-v="5"]'); await t.press('#arenaSeg [data-v="2"]'); await t.eval(() => { const d = document.querySelector('#oThr').closest('details'); if (d) d.open = true; }); await t.press('label:has(#oThr)'); await t.load(true); await start(t, '#mLocal');
+      await t.press('#lenSeg [data-v="5"]'); await t.press('#arenaSeg [data-v="2"]'); await t.eval(() => { const d = document.querySelector('#oThr').closest('details'); if (d) d.open = true; }); await t.press('label:has(#oThr)'); await t.load(true); await start(t, '#mLocal', 0);
       t.same(await t.eval(() => [__ll.G.S.N, __ll.G.S.room, __ll.G.S.cfg.arena]), [5, 2, 2], 'stages, the stage you start in and the arena'); await face(t, 300, 2, 1); await t.key('w'); await t.run(150); await t.key('g'); await t.run(800); t.same([(await p(t, 0)).kills, await t.eval(() => __ll.G.S.p[0].arm)], [0, 1], 'touches and the sword in hand after trying to throw with throwing off');
     },
     'the duel goes on after you close How to play with Escape': async t => {

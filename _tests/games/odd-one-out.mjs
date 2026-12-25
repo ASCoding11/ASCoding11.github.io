@@ -51,7 +51,7 @@ export default {
       t.same(await t.text('#endTitle'), 'PROPS WIN!', 'the title'); t.same(await t.eval(() => [__ph.G.rs.res.pts.me, __ph.G.rs.res.forms.me]), [10 * 12 + 150 + 50, id], 'your points, and what you hid as');
     },
     'a hunter shoots a prop that runs about in front of it': async t => {
-      await t.press('#pracHide'); await t.run(300); await t.key('Enter'); await t.run(300); await t.eval(() => { const h = __ph.ents.get('h0'), m = __ph.me; m.pos.set(h.pos.x + Math.sin(h.yaw) * 4, h.pos.y, h.pos.z + Math.cos(h.yaw) * 4); }); for (let i = 0; i < 12 && !(await t.eval(ended)); i++) { await t.key('a', 600); await t.key('d', 600); }
+      await t.press('#pracHide'); await t.run(300); await t.key('Enter'); await t.run(300); for (let i = 0; i < 12 && !(await t.eval(ended)); i++) { await t.eval(() => { const h = __ph.ents.get('h0'), m = __ph.me; if (m.pos.distanceTo(h.pos) > 6) m.pos.set(h.pos.x + Math.sin(h.yaw) * 4, h.pos.y, h.pos.z + Math.cos(h.yaw) * 4); }); await t.key('a', 600); await t.key('d', 600); }
       t.check(await t.eval(ended), 'fifteen seconds of running about in front of the hunters and nobody found you'); t.same(await t.text('#endTitle'), 'HUNTERS WIN!', 'the title');
     },
   },
