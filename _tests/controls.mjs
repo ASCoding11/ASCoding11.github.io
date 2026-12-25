@@ -20,7 +20,7 @@ const BREAKS = [
 const PAD = fs.readFileSync(path.join(TESTS, 'lib', 'pad.js'), 'utf8'), jobs = [];
 for (const g of list) {
   const s = (await import(path.join(DIR, g + '.mjs'))).default;
-  const own = Object.entries(s.also || {}).map(([name, run]) => ({ kind: 'own', name, sizes: ['computer'], run }));   // a fault only this game had
+  const own = Object.entries(s.also || {}).map(([name, o]) => ({ kind: 'own', name, sizes: o.sizes || ['computer'], run: o.run || o }));   // a fault only this game had
   for (const c of [...CHECKS, ...own]) if ((!opt.only || opt.only === c.kind) && !(s.skip || {})[c.name]) for (const size of c.sizes) if ((!opt.size || opt.size === size) && (!s.sizes || s.sizes.includes(size)) && (!c.needs || c.needs(s))) {
     if (opt.prove) { for (const b of s.breaks || BREAKS) if (b.test === c.name && (b.size || c.sizes[0]) === size) jobs.push({ g, s, c, size, brk: b }); } else jobs.push({ g, s, c, size });
   }
