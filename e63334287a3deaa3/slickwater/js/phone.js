@@ -234,7 +234,7 @@
     if (id === 'map') { P.close(); RP.In.tap('map'); return; } stack = []; P.all = {}; P.page = null; if (id === 'camera') loadPics(); go(id); stack = [];
   }
   function draw() {
-    dirty = false; var h = !P.page, thumbs = !!RP.touch && RP.In.lastDevice !== 'pad'; el.classList.toggle('home', h); el.classList.toggle('thumbs', thumbs);   // (thumbs: the apps stand in rows with their names, and no row is marked) $('tNow').textContent = clock(RP.Clock.h);
+    dirty = false; var h = !P.page, thumbs = !!RP.touch && RP.In.lastDevice !== 'pad'; el.classList.toggle('home', h); el.classList.toggle('thumbs', thumbs); $('tNow').textContent = clock(RP.Clock.h);   // (thumbs: the apps stand in rows with their names, and no row is marked)
     var hint = thumbs ? '<button data-b="back">' + RP.Icons.svg('back') + esc(t(h ? 'Put it away' : 'Back')) + '</button>' : RP.In.lastDevice === 'pad' ? '<kbd>A</kbd><span>' + esc(t('Open')) + '</span><kbd>B</kbd><span>' + esc(t('Back')) + '</span>' : '<kbd>' + esc(t('Click')) + '</kbd><span>' + esc(t('Open')) + '</span><kbd>' + esc(t('Right click')) + '</kbd><span>' + esc(t('Back')) + '</span>'; $('tHelp').innerHTML = hint;
     if (h) {
       var list = apps(), n = list.length; home = (home + n) % n;

@@ -43,7 +43,7 @@
     Object.keys(j.clips).forEach(function (name) { var c = j.clips[name], o = c.off / 2, k, w = c.a.length * 3; for (k = 0; k < c.c.length * 3; k++) track(o++, 1, 1); for (k = 0; k < w; k++) track(o + k, w, c.n); o += w * c.n; for (k = 0; k < 3; k++) track(o + k, 3, c.n); });
     return out.buffer;
   };
-  A.load = function (url, ver, prog) { return A._p || (A._p = get(url, ver, prog).then(function (r) { decode(r[0], r[1]); return A; })); };
+  A.load = function (url, ver, prog) { return A._p || (A._p = get(url, ver, prog).then(function (r) { decode(r[0], r[1]); return A; }).catch(function (e) { A._p = null; throw e; })); };
 
   // more clips of the same kind for the same skeleton, beside those already here; one of the same name takes the old one's place, or with `keep` is left out (js/motion.js)
   A.more = function (url, ver, keep) {

@@ -51,12 +51,14 @@
   };
   // What play needs from its first moment and the title doesn't (people, cars: 4 MB, and nobody walks or drives behind the title): S.soon('people', fn) before S.load. It starts
   // when the title's own files are in, all at once, while the streets are laid; Game.go doesn't let anybody into the city before S.all() is through. S.here(): the share that is
-  // there, 1 for all. What comes later waits for it, so it doesn't take the line away.
+  // there, 1 for all. What comes later waits for it, so it doesn't take the line away. What fails is asked for again: twice more, or with `must` (nobody can be put into the city without
+  // people) until it is there. S.stuck(): something is being asked for again, and Game.go says so instead of staying dark for good.
   var SOON = [], came = 0, all = null, let_in; all = new Promise(function (ok) { let_in = ok; });
-  S.soon = function (name, fn) { SOON.push({ name: name, fn: fn }); };
+  S.soon = function (name, fn, must) { SOON.push({ name: name, fn: fn, must: must, bad: 0 }); }; S.stuck = function () { return SOON.some(function (o) { return o.out; }); };
+  function fetchIt(o) { return Promise.resolve().then(o.fn).then(function () { o.out = false; }, function (e) { console.error('[soon: ' + o.name + ']', e); if (++o.bad > 2 && !o.must) { o.out = false; return; } o.out = true; return new Promise(function (ok) { setTimeout(ok, 3000); }).then(function () { return fetchIt(o); }); }); }
   S.all = function () { return all; }; S.here = function () { return SOON.length ? came / SOON.length : 1; };
   function begin() {
-    Promise.all(SOON.map(function (o) { var t = performance.now(); return Promise.resolve().then(o.fn).catch(function (e) { console.error('[soon: ' + o.name + ']', e); }).then(function () { o.ms = performance.now() - t; came++; }); })).then(function () { came = SOON.length; let_in(); if (open) next(); });
+    Promise.all(SOON.map(function (o) { var t = performance.now(); return fetchIt(o).then(function () { o.ms = performance.now() - t; came++; }); })).then(function () { came = SOON.length; let_in(); if (open) next(); });
     return all;
   }
 

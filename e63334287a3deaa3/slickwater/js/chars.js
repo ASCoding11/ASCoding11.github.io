@@ -117,17 +117,17 @@
   }
   C.load = function (onProgress) {
     if (C._p) return C._p;
-    var files = Object.keys(BODIES).filter(function (n) { return !BODIES[n].late && !BODIES[n].ask; }), seen = {}, totals = { anim: 3.4e5 }; files.push(C.first()); lateOnes(); files.forEach(function (n) { totals[n] = 2.5e5; });
+    var files = Object.keys(BODIES).filter(function (n) { return !BODIES[n].late && !BODIES[n].ask; }), seen = {}, totals = { anim: 3.4e5 }; files.push(C.first()); if (!C._late) lateOnes(); files.forEach(function (n) { totals[n] = 2.5e5; });
     function prog(n, a, b) { seen[n] = a; if (b) totals[n] = b; var x = 0, y = 0; for (var k in totals) { x += Math.min(seen[k] || 0, totals[k]); y += totals[k]; } if (onProgress) onProgress(Math.min(0.99, x / y)); }
-    var got = files.map(function (n) { var f = file(n, prog); f.catch(function () {}); return f; }), moves = A.load(OWN + 'anim.pack', ANIM_VERSION, function (a, b) { prog('anim', a, b); }), roles = A.more(OWN + 'roles.pack', ROLES_VERSION).catch(function (e) { C.info.errors.push(String(e)); }); moves.catch(function () {});   // (what fails is told below)
-    C._p = (window.MeshoptDecoder ? Promise.resolve() : addScript(ASSETS + 'lib/meshopt_decoder.js')).then(function () { return window.MeshoptDecoder && MeshoptDecoder.ready; })
+    var got = files.map(function (n) { if (TEMPLATES[n]) return null; var f = file(n, prog); f.catch(function () {}); return f; }), moves = A.load(OWN + 'anim.pack', ANIM_VERSION, function (a, b) { prog('anim', a, b); }), roles = A.more(OWN + 'roles.pack', ROLES_VERSION).catch(function (e) { C.info.errors.push(String(e)); }); moves.catch(function () {});   // (what fails is told below)
+    C._p = (window.MeshoptDecoder ? Promise.resolve() : RP.retry(function () { return addScript(ASSETS + 'lib/meshopt_decoder.js'); })).then(function () { return window.MeshoptDecoder && MeshoptDecoder.ready; })
       .then(function () {
-        return Promise.all(files.map(function (n, i) { return loadGLB(n, prog, got[i]).then(function (g) { return template(n, g); }); }).concat([moves, roles]));
+        return Promise.all(files.map(function (n, i) { return TEMPLATES[n] || loadGLB(n, prog, got[i]).then(function (g) { return template(n, g); }); }).concat([moves, roles]));
       }).then(function () {
         setupLib();
         C.info.loaded = true; for (var k in seen) C.info.bytes += seen[k];
         return C;
-      }).catch(function (e) { C.info.errors.push(String(e && e.message || e)); throw e; });
+      }).catch(function (e) { C._p = null; C.info.errors.push(String(e && e.message || e)); throw e; });   // (asked again: js/sys.js soon)
     return C._p;
   };
 

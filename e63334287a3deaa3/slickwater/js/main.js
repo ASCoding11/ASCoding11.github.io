@@ -70,7 +70,7 @@
     o = o || {}; if (typeof at === 'string') at = RP.PLACES[at]; var d = at.door, x = d ? d[0] : at.x, z = d ? d[1] : at.z, yaw = d ? d[2] : at.yaw || 0, y = at.y || 0, p = G.player, v = p && p.vehicle;
     if (halted) { halted = false; sound(); } G.loading = true; dark(true, o.first); RP.HUD && RP.In.reset();
     return sleep(RP.test ? 0 : 380).then(function () {
-      if (S.here() === 1) return; look(x, y, z); (function on() { if (S.here() === 1) return; tellHow(5, S.here()); setTimeout(on, 200); })(); return S.all();   // (people and cars: they come behind the title, and somebody was quick)
+      if (S.here() === 1) return; look(x, y, z); (function on() { if (S.here() === 1) return; if (S.stuck() || navigator.onLine === false) $('fadeSay').textContent = said = RP.t('No connection. The game goes on when it is back'); else tellHow(5, S.here()); setTimeout(on, 200); })(); return S.all();   // (people and cars: they come behind the title, and somebody was quick)
     }).then(function () {
       if (o.fresh) begin({ x: x, y: y, z: z, yaw: yaw }, 'retry'); look(x, y, z); return wait(x, z);
     }).then(function () { if (o.wait) tellHow(3); return o.wait && Promise.race([o.wait, sleep(12000)]); }).then(function () {
@@ -231,8 +231,8 @@
     var P = function () { return G.player; }, hit = false;
     RP.on('enter', function (v) { v.used = true; });   // (yours now: nobody tidies it away)
     add('player', { order: 20, step: function (dt) { RP.Player.step(P(), dt); }, frame: function (dt, sdt, on) { if (on && sdt) RP.Player.frame(P(), sdt); } });
-    S.soon('people', function () { return RP.Chars.load(); });
-    add('people', { order: 21, init: function () { RP.Chars.loadLate().then(function () { window.__late = true; }); }, step: function (dt) { RP.AI.step(dt); RP.AI.stepCivs(dt); }, frame: function (dt, sdt, on) { if (on && sdt) RP.AI.frame(sdt); }, clear: function () { RP.Rag.list = []; } });
+    S.soon('people', function () { return RP.Chars.load(); }, true);
+    add('people', { order: 21, init: function () { S.all().then(RP.Chars.loadLate).then(function () { window.__late = true; }); }, step: function (dt) { RP.AI.step(dt); RP.AI.stepCivs(dt); }, frame: function (dt, sdt, on) { if (on && sdt) RP.AI.frame(sdt); }, clear: function () { RP.Rag.list = []; } });
     add('cars', { order: 30, init: function () { if (RP.Cars.finish) RP.Cars.finish(); }, clear: function () { RP.Vehicles.clear(); }, step: function (dt) { RP.Vehicles.update(dt); },
       frame: function (dt) { var t = G.time + (G.running ? 0 : performance.now() / 1000); if (RP.Cars.stream) RP.Cars.stream(R.camera.position, t); } });
     add('fights', { order: 60, init: function () { RP.FX.init(); }, start: function () { RP.Alert.reset(true); }, clear: function () { RP.Items.clear(); RP.Combat.projs.forEach(function (q) { R.scene.remove(q.m); }); RP.Combat.projs = []; RP.Combat.noises = []; RP.FX.smokes = []; },
