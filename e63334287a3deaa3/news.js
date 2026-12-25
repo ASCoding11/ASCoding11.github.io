@@ -117,6 +117,15 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.230.9', title: 'Deepword: 5,000 more right answers', kind: 'fix',
+     tags: ['Deepword'], items: [
+      '193 more questions take about 5,000 new answers and 30,000 more spellings: world cities, soccer clubs, songs, movies, candy, animals and more.',
+      '"An animal with exactly nine letters" now counts letters only, so "polar bear" is right.',
+      '13 questions have clearer wording, like "Name a brand or company known for a red logo".']},
+    {date: '2026-12-24', version: '2.230.8', title: 'Battle Royale: see where a shot came from', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Get hit and a red mark by the crosshair points to where the shot was fired. Below it means behind you.',
+      'A harder hit makes a wider mark, and up to four show at once when a fight gets crowded.']},
     {date: '2026-12-24', version: '2.230.7', title: 'Stringwatch: the night starts much sooner', kind: 'fix',
      tags: ['Stringwatch'], items: [
       'On a slow phone the night starts in about two thirds of the time, with no long freeze while it loads.',
