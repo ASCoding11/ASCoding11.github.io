@@ -85,14 +85,17 @@ peds-play, register, real, cuts.
 3. Speed: every street that was over budget is inside it now, once `RP.Hidden` has settled (about a second after you arrive; `tests/weigh.js` waits for it). Low: at most 458,000
    triangles and 149 calls (Washington Square; the limit is 450,000 and 170). Medium: at most 951,000 and 266 (Union Square; the limit is 1,000,000 and 300).
    A tile of the city that comes in is dressed in parts, a frame each (`js/city/city.js`); `tests/stutter.js` shows which steps take long on a drive.
-4. The sound has been heard by nobody, and most new things have not been seen at night, in rain or on Low.
+4. The sound has been heard by nobody. Sixteen places were looked at at night and in rain on Low at 844 x 390: all right.
 5. The loop on Houston Street has no painted lines, and park paths by its ramps end at a wall.
 6. Shops: `shops.bin` was not built again after the merges; it needs data that is not in the repository.
 7. The download before the title is 9.5 MB (it was 13.6; people and cars come behind the title now, `RP.sys.soon`). 3.6 MB of it, zipped, are 262 landmark scripts, most of that lists of numbers written by tools.
    Two ways, neither begun: landmarks far from where you start come after the title (they register with `once()`, the styles table and `L.init`, so that has to be able to run twice), or the lists
    are packed as text (tried on paper: 1,275 KB become 1,019). Starting the big files together with the scripts was tried and is slower: they push the scripts back.
    After the download, `L.init` in `js/city/landmarks.js` puts up the walls of every landmark that is seen from afar, all at once: about a tenth of the time before the title.
-8. Memory on a long tour of the city at phone size: at most 871 MB (it was 1,054), and it still grows by about 275 MB from the first street to the last.
+8. Memory on a long tour of the city at phone size (`tests/memory-check.js`, forty jumps): at most 923 MB in its last reading, which counts more than the 871 written here before; it was 966 by the
+   same count. The goal of 700 is not met. A room gives back its unpacked file and what only the card needs once it stands (`letGo`, `spare` in `js/rooms.js`), a house's look keeps only
+   what differs from the standard (`L.style`), a shop's colours are one list each (`hex`). Looked at and left: the people's shapes (32 MB; hats, bags and the far crowd are measured on them), the far
+   skyline's lists (15 MB; `runs` in `js/city/facade.js` reads them again whenever the camera moves), people in the distance (11 MB).
 9. The photo check of 1,866 fronts, the raised drive, the drive's footbridges, the Beekman (handoff, "Left").
 
 ## Testing

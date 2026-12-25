@@ -239,6 +239,9 @@
       var n = new DataView(b).getUint32(0, true), h = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))), o = 4 + n, A = {}; h.a.forEach(function (a) { A[a[0]] = [o + a[1], a[2]]; }); return { head: h, buf: b, A: A };
     }) }, c.p.catch(function () { delete cache[name]; }); c.n++; return c.p;
   }
+  // a room that stands needs no more of its pack (5 MB, up to 12) than build() has copied out of it: true when nobody else is still reading there
+  function letGo(r) { var c = r.packed; r.packed = null; if (c && --c.n <= 0 && cache[r.pack] === c) delete cache[r.pack]; return !!c && c.n <= 0; }
+  function spare() { this.array = null; }   // (on the card, and nobody here reads it again. What hangs on glass is looked for among the corners and the index of S, O, P and K: js/scars.js, and 'broke' below)
   function lean(p, k) { return R.qname === 'low' && p.A[k + 'l']; }   // Low draws the shorter list of triangles (tools/rooms/coarse.py)
   // a door, a case, a camera is only drawn while it's in the picture: the ball round it, in its own units
   function ball(b, g, range) { var P = g.attr.aP.array, S = g.attr.aP.itemSize, I = g.idx.array, x = new T.Box3(), v = new T.Vector3(), i; for (i = range[0]; i < range[0] + range[1]; i++) x.expandByPoint(v.set(P[I[i] * S], P[I[i] * S + 1], P[I[i] * S + 2])); b.boundingBox = x; b.boundingSphere = x.getBoundingSphere(new T.Sphere()); }
@@ -270,7 +273,7 @@
     if (!p.A[k][1]) return Promise.resolve(null); var a = p.A[k], stride = names.length + 1, n = a[1] / (stride * 4), src = new Uint32Array(p.buf, a[0], a[1] / 4), g = { attr: {}, idx: null };
     return Promise.all(names.map(function (nm, q) { return job(function () {
       on(); var d = new Uint32Array(q ? n : n * 2), i, j, f = fmt[nm]; if (!q) for (i = 0, j = 0; i < n; i++, j += stride) { d[i * 2] = src[j]; d[i * 2 + 1] = src[j + 1]; } else for (i = 0, j = q + 1; i < n; i++, j += stride) d[i] = src[j];
-      g.attr[nm] = new T.BufferAttribute(new f[0](d.buffer), f[1], f[2]); }, 'geo ' + k + ' ' + nm); }).concat(job(function () { on(); var ia = lean(p, k) ? p.A[k + 'l'] : p.A[k + 'i'], idx = new Uint32Array(p.buf, ia[0], ia[1] / 4), ib = !lean(p, k) && p.A[k + 'l']; if (ib) { var two = new Uint32Array(idx.length + ib[1] / 4); two.set(idx); two.set(new Uint32Array(p.buf, ib[0], ib[1] / 4), g.lo = idx.length); idx = two; } g.idx = new T.BufferAttribute(n < 65536 ? new Uint16Array(idx) : new Uint32Array(idx), 1); }, 'geo ' + k + ' index'))).then(function () { return g; });
+      g.attr[nm] = new T.BufferAttribute(new f[0](d.buffer), f[1], f[2]); if (nm !== 'aP' || k === 'V' || k === 'D') g.attr[nm].onUpload(spare); }, 'geo ' + k + ' ' + nm); }).concat(job(function () { on(); var ia = lean(p, k) ? p.A[k + 'l'] : p.A[k + 'i'], idx = new Uint32Array(p.buf, ia[0], ia[1] / 4), ib = !lean(p, k) && p.A[k + 'l']; if (ib) { var two = new Uint32Array(idx.length + ib[1] / 4); two.set(idx); two.set(new Uint32Array(p.buf, ib[0], ib[1] / 4), g.lo = idx.length); idx = two; } g.idx = new T.BufferAttribute(n < 65536 ? new Uint16Array(idx) : new Uint32Array(idx), 1); if (k === 'V' || k === 'D') g.idx.onUpload(spare); }, 'geo ' + k + ' index'))).then(function () { return g; });
   }
   var FS = { aP: [Int16Array, 4, false], aN: [Int8Array, 4, true], aUV: [Int16Array, 2, false], aLm: [Uint16Array, 2, true], aT: [Uint8Array, 4, true] }, FV = { aP: FS.aP, aN: FS.aN, aUV: FS.aLm, aT: FS.aT, aA: FS.aT, aB: FS.aT };
   // drawn once wherever it is, as soon as it stands (so that the card has it, and not at the first turn of the head), and from then on only while it's in the picture
@@ -294,7 +297,7 @@
   }
   function come(r) {
     r.st = 'coming'; var token = r.token = {}, on = function () { if (r.token !== token) throw 'gone'; }, tP, p, H; if (!pools) mk();
-    r.ok = pack(r.pack).then(function (q) {
+    r.ok = pack(r.pack); r.packed = cache[r.pack]; r.ok = r.ok.then(function (q) {
       on(); p = q; H = r.head = p.head; if (!r.set) { r.x = H.at[0]; r.z = H.at[1]; r.yaw = H.at[2]; r.set = true; } r.c = Math.cos(r.yaw); r.s = Math.sin(r.yaw); r.geos = []; r.mats = []; r.tex = [];
       var su = H.surf.map(function (s) { return pools.s.take(s[0]); }), sh = H.sheets.map(function (s) { return pools.p.take(s); }); r.took = true;
       return Promise.all([strips(r, p, 'lmw', false, on), strips(r, p, 'shw', true, on)].concat(su.map(function (s) { return s.ok; }), sh.map(function (s) { return s.ok; }))).then(function (v) { r.su = su; r.sh = sh; return v; });
@@ -310,7 +313,7 @@
     var lo = H.box[0], hi = H.box[1]; r.bbox = new T.Box3(new T.Vector3().fromArray(lo), new T.Vector3().fromArray(hi)); r.sphere = r.bbox.getBoundingSphere(new T.Sphere());
     // (a room is only drawn while it is in the picture: 40,000 to 150,000 triangles each, and five may stand round you, or 600 m up like the subway. The ball holds the whole shell, the baked box is at most half a metre short of it; its corners are in 1/512 m)
     r.sphere.radius += 0.6; r.ball = new T.Sphere(r.sphere.center.clone().multiplyScalar(512), r.sphere.radius * 512);
-    r.vlo = H.vol.lo; r.vhi = H.vol.hi; var n = H.vol.n, src = new Int8Array(p.buf, p.A.vol[0], p.A.vol[1]), N = n[0] * n[1] * n[2]; r.vol = src; r.volN = N; r.env = new Uint8Array(p.buf, p.A.env[0], p.A.env[1]);
+    r.vlo = H.vol.lo; r.vhi = H.vol.hi; var n = H.vol.n, src = new Int8Array(p.buf, p.A.vol[0], p.A.vol[1]).slice(), N = n[0] * n[1] * n[2]; r.vol = src; r.volN = N; r.env = new Uint8Array(p.buf, p.A.env[0], p.A.env[1]).slice();
     var et = r.envT = new T.DataTexture(new Uint16Array(128 * 64 * 4), 128, 64, T.RGBAFormat, T.HalfFloatType); et.wrapS = T.RepeatWrapping; et.magFilter = T.LinearFilter; et.minFilter = T.LinearMipmapLinearFilter; et.generateMipmaps = true; r.tex.push(et);
     var bx = new Float32Array(12); bx.set([r.vlo[0] - 0.1, r.vlo[1], r.vlo[2] - 0.1, H.lmk[0], r.vhi[0] + 0.1, r.vhi[1] + 0.05, r.vhi[2] + 0.1, H.lmk[1], H.env[0], H.env[1], H.env[2], 1]); r.boxU = { value: bx };
     var su = new Float32Array(160), pu = new Float32Array(160); H.surf.forEach(function (s, i) { su.set([s[2], s[3], s[4], r.su[i].i], i * 4); }); H.sheets.forEach(function (s, i) { pu.set([1, 1, 1, r.sh[i].i], i * 4); });
@@ -336,7 +339,7 @@
     if (H.roof && R.q.shadow) H.roof.p.forEach(function (q) {   // it only casts a shadow: no sun through the seam between wall and ceiling
       var sg = new T.ShapeGeometry(new T.Shape(q.map(function (v) { return new T.Vector2(v[0], v[1]); }))), m = new T.Mesh(sg, new T.MeshBasicMaterial({ colorWrite: false, depthWrite: false, side: T.DoubleSide })); sg.rotateX(Math.PI / 2); m.position.y = H.roof.y; m.castShadow = true; m.kind = 'S'; m.renderOrder = -5; r.geos.push(sg); r.mats.push(m.material); r.meshes.push(m); G.add(m); });
     places(r, H.points); r.out = false; r.shell = r.meshes.filter(function (m) { return m.parent === G && m.onAfterRender === seen; });
-    G.visible = false; r.g = null; R.scene.add(G); G.updateMatrixWorld(true); r.mix = null;
+    G.visible = false; r.g = null; R.scene.add(G); G.updateMatrixWorld(true); r.mix = null; if (letGo(r)) p.buf = null;
   }
   function tiles(r) { var L = []; r.walls.forEach(function (w) { if (L.indexOf(w.t) < 0) L.push(w.t); }); return L; }
   // each of its fronts in the city's walls. A tile may come after its room (a slow line, a jump across town), so what isn't there yet is looked for again
@@ -416,7 +419,7 @@
     r.token = null; if (r.st === 'in') { r.lost = 0; r.partL.forEach(function (p) { p.gone(); }); if (r.def.leave) r.def.leave(r); if (r.def.landmark) fold(r, false); RP.W.drop(r.boxes); shutHouses(r); r.hole = false; mendBox(r); tiles(r).forEach(cutTile); RP.emit('roomout', r.id); }
     if (r.root) { R.scene.remove(r.root); r.root = null; } (r.geos || []).forEach(function (g) { g.dispose(); }); (r.mats || []).forEach(function (m) { m.dispose(); }); (r.tex || []).forEach(function (t) { t.dispose(); });
     if (r.took) { r.head.surf.forEach(function (s) { pools.s.give(s[0]); }); r.head.sheets.forEach(function (s) { pools.p.give(s); }); r.took = false; }
-    var c = cache[r.pack]; if (c && --c.n <= 0) delete cache[r.pack]; r.geos = r.mats = r.tex = r.meshes = null; r.vol = r.env = null; r.partL = []; r.parts = {}; r.walls = []; r.st = 'far'; if (volOf === r) volOf = null;
+    letGo(r); r.geos = r.mats = r.tex = r.meshes = null; r.vol = r.env = null; r.partL = []; r.parts = {}; r.walls = []; r.st = 'far'; if (volOf === r) volOf = null;
   }
 
   // ------------------------------------------------------------------ how bright it is

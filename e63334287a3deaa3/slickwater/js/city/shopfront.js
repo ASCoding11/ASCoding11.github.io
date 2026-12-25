@@ -109,7 +109,8 @@
     d: '.10 0 0 9 0 2 4 | own | black darkgreen maroon brown grey', c: '.30 .85 0 9 0 0 16 | alu | yellow white grey', h: '.45 .60 .90 1.60 2.60 1 2 | brown darkgreen | -', t: '.30 .95 .00 1.40 2.50 0 72 | brass black | black maroon'
   };
   var COL = S.COL = { red: 'b81c22', maroon: '5e1420', white: 'f4f1ea', cream: 'efe3c6', black: '111112', gold: 'd9b25a', green: '16803c', darkgreen: '15392b', seagreen: '1f8a7a', navy: '15264a', blue: '1c57b0', teal: '0f6d72', yellow: 'ffcf1a', mustard: 'c9952a', orange: 'ee6b1c', pink: 'f29cba', purple: '5b2a86', magenta: 'd0217e', lilac: 'd6c3ea', lime: '9ed32f', mint: 'bfe3cf', sage: '9fb09a', brown: '57351f', grey: '7f8387', silver: 'c9ccce', alu: '9a9da0', dark: '232527', bronze: '4a3a2a', brass: 'a8823c' };
-  function hex(n) { var v = parseInt(COL[n] || n, 16); return [v >> 16, v >> 8 & 255, v & 255]; }
+  var HEX = {};   // (one list a colour, for everybody: nobody writes into them)
+  function hex(n) { if (HEX[n]) return HEX[n]; var v = parseInt(COL[n] || n, 16); return HEX[n] = Object.freeze([v >> 16, v >> 8 & 255, v & 255]); }
   for (var fk in FRONTS) { var q = FRONTS[fk].split(' | '); FRONTS[fk] = { p: q[0].split(' ').map(Number), frame: q[1].split(' '), own: q[2].split(' ') }; }
   S.FRONTS = FRONTS;
   var POSH = 'fifth mad soho nolita trib meat gram vil'.split(' '), FINE = { cafe: 'ipmf', bakery: 'pip', rest: 'rirmf', clothes: 'gigs', boutique: 'gsig', shoes: 'gisg', jewelry: 'ssps', cosmetics: 'gisg', furniture: 'igi', sweets: 'pim', bank: 'bs', optician: 'pim', gourmet: 'pip', bar: 'prpmf', books: 'pip', office: 'gab', nails: 'ap', hair: 'pig' };   // (the same looks on dearer streets)

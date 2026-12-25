@@ -53,7 +53,8 @@
   function kin(f) { return f.replace(/-.*$/, '').replace(/(kit|data|s|\d)+$/, ''); }
   function scope(f) { if (!f) return L.S; var m = kin(f); return OWN[f] || (OWN[f] = Object.create(KIN[m] || (KIN[m] = Object.create(L.S)))); }
   L.style = function (name, o, from) {
-    var f = here(), W = scope(f), was = W[name], s = { file: f }, b = from ? W[from] : D, k; for (k in D) s[k] = o[k] == null ? b[k] : o[k]; s.top = o.top ? 1 : 0;
+    var f = here(), W = scope(f), was = W[name], s = Object.create(D), b = from ? W[from] : D, k, v; s.file = f; for (k in D) { v = o[k] == null ? b[k] : o[k]; if (v !== D[k]) s[k] = v; } s.top = o.top ? 1 : 0;   // (12,000 looks: each keeps only what is its own, or they take 11 MB)
+   
     if (was && (!f || was.file === f)) { if (from !== name) { L.same.push(name); console.warn('landmarks: ' + (f || 'one file') + ' has two styles called ' + name); } s.i = was.i; rows[s.i] = s; } else { s.i = rows.length; rows.push(s); }
     if (!f || !L.S[name] || L.S[name].file === f) L.S[name] = s; else { W[name] = s; if (kin(L.S[name].file) !== kin(f) && !Object.prototype.hasOwnProperty.call(KIN[kin(f)], name)) KIN[kin(f)][name] = s; }
     return name;
