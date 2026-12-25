@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Trivium: the whole question fits on a phone": "Trivium: la pregunta entera cabe en el móvil",
+    "Trivium": "Trivium",
+    "Played sideways, the question, all four answers and the Next button now fit on one screen.": "En horizontal, la pregunta, las cuatro respuestas y el botón Siguiente ahora caben en una pantalla.",
+    "After each answer the page moves to the result and the fact by itself.": "Tras cada respuesta, la página se mueve sola hasta el resultado y el dato curioso.",
     "Hotspot: the guess box stays in view on phones": "Hotspot: la casilla se queda a la vista en el móvil",
     "Hotspot": "Hotspot",
     "Using your phone's own keyboard (the abc key) now keeps the guess box, your guesses and the country names in view.": "Si usas el teclado de tu móvil (la tecla abc), la casilla, tus intentos y los nombres de países siguen a la vista.",

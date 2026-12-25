@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.188.32', title: 'Trivium: the whole question fits on a phone', kind: 'fix',
+     tags: ['Trivium'], items: [
+      'Played sideways, the question, all four answers and the Next button now fit on one screen.',
+      'After each answer the page moves to the result and the fact by itself.']},
     {date: '2026-12-24', version: '2.188.31', title: 'Hotspot: the guess box stays in view on phones', kind: 'fix',
      tags: ['Hotspot'], items: [
       'Using your phone\'s own keyboard (the abc key) now keeps the guess box, your guesses and the country names in view.',
