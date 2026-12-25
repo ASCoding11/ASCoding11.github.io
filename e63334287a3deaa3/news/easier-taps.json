@@ -1,0 +1,13 @@
+{
+  "kind": "fix",
+  "title": "Small links are easier to tap on phones",
+  "items": [
+    "Guide links, Project Daedalus's contents list and Canvas Wrapped's bottom links take a tap a little above or below the words.",
+    "The sliders in Harvest Steps are easier to grab with a finger."
+  ],
+  "es": {
+    "Small links are easier to tap on phones": "Los enlaces pequeños son más fáciles de tocar en el móvil",
+    "Guide links, Project Daedalus's contents list and Canvas Wrapped's bottom links take a tap a little above or below the words.": "Los enlaces de las guías, el índice de Project Daedalus y los enlaces del pie de Canvas Wrapped responden aunque toques un poco por encima o por debajo.",
+    "The sliders in Harvest Steps are easier to grab with a finger.": "Los controles deslizantes de Harvest Steps se agarran mejor con el dedo."
+  }
+}
