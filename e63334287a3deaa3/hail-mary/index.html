@@ -1132,7 +1132,7 @@ const KB=Keybinds.create({
   reservedWhy:'calls plays, so it can\'t be bound.',
   classes:{button:'ghost-btn',primary:'cta'}
 });
-const moveKeys=()=>['up','left','down','right'].map(k=>KB.short(k)).join('');
+const moveKeys=()=>['up','left','down','right'].map(KB.short).join('');
 const keys=new Set();
 const ptr={down:false,id:null,px:0,py:0,x0:0,y0:0,t0:0,moved:false,aim:false};
 const edge={juke:0,act:0,sw:0};
