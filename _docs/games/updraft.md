@@ -231,12 +231,12 @@ of their slot).
 
 **Models (December 2026):** nothing here touches `UpCore`, so the course, the jumps and every collider are exactly
 as before. `updraft/pieces.js` (`UpPieces`) draws the world: `collider(c, …)` has a case for each platform `kind`,
-`deco` and `far` the scenery, and its pictures are painted on canvases at load; each top is flat at the collider's
+`deco` and `far` the scenery, and its pictures are painted on canvases when they are first needed; each top is flat at the collider's
 top, and shapes that stick out stay below it. `updraft/climber.js` (`UpClimber`) makes the climber, one coloured
 mesh per joint, and a look in `gear.js` is still a list of parts written for the old figure of boxes and tubes,
 which `fit` moves onto the real body (so a new skin is written the same way as before; `mask: true` marks a face
 part the Space Helmet replaces). To keep the busy first 700 m light, each stretch of the course has a simpler copy
-(`farCopy`, made by `pieces.js`'s `coarse` in idle time) that's drawn once the stretch is more than `FAR_OFF` metres
+(`farCopy`, made by `pieces.js`'s `coarse` a bit each frame) that's drawn once the stretch is more than `FAR_OFF` metres
 above or below the camera (80 on High, 55 otherwise). Triangles in view: about 160,000 on High and 110,000 on a
 phone, up from 64,000. The heat vents' columns of fire are a small shader (`ventFx`).
 
@@ -265,6 +265,18 @@ messages keep to a column on the left. Sideways, big messages are at the top bet
 **The far hills** fade into the haze at their feet (`hm.onBeforeCompile`); they used to end in a hard straight line.
 
 **Tests:** `node _tests/run.mjs updraft` (add `--prove`) and `node _tests/controls.mjs updraft`.
+
+**Starting quickly (December 2026):** the course is worked out in full at once (it's only numbers), but what you see is
+built in stretches of 48 m, the nearest first and the rest over the next frames: `buildChunk` and `makeFar` are
+generators that stop after a few milliseconds and carry on in the next frame (`buildAhead`, with more time per frame
+while you're in the menu), and the fog comes closer while a stretch in view is still missing (`keepAhead`). In
+`pieces.js` a picture is painted when something first needs it (`later`; the two big ones, `cloudsea` and `world`, a
+bit per frame before you're high enough to see them). Taking away scenery that blocks a jump means checking
+every jump, seconds of work on a phone, so the answer is written down in `CLEARED` with a tally of the course it's
+for. If you change the course, the tally no longer fits and the game works it out again on every visit (right, but
+slow): run it in an automated browser and copy `__up.U.cleared` into `CLEARED`. While paused the picture is drawn once and kept.
+A frame takes as many physics steps as its time needs (up to 0.1 s), so the game no longer slows down on a phone that
+draws under 20 pictures a second.
 
 **Spanish:** it loads `../lang.js` and its own words (and Gear's) in `updraft/es.js`; zone names, signs and Gear are
 translated. Text drawn on canvases or built in code uses `TX()` (`T` is the textures here); signs in the world are
