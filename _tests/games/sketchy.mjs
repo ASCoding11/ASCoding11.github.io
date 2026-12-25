@@ -61,9 +61,11 @@ export default {
       await t.page.fill('#room', 'another'); await t.press('#joinRoom'); await t.needs(() => __sk.G.screen === 'game', 9000, 'you can’t get into any other room either');
     },
     'when the artist leaves the turn ends and the game goes on, until you are alone': async t => {
-      await room(t); await friend(t, 'Bo', 1); await friend(t, 'Cy'); await go(t); await theirs(t); t.same(await t.eval(() => __sk.G.rs.dr), 'Bo', 'who draws first'); const w = await word(t); await t.run(3000); await t.db.write([[R + 'Bo', null]], null); await t.run(600);
+      // pressing Leave: the page says so just before its entry goes (without that it may be a lost signal, and the game waits)
+      const bye = async n => { await t.db.write([[R + n + '/bye', 1]], null); await t.db.write([[R + n, null]], null); };
+      await room(t); await friend(t, 'Bo', 1); await friend(t, 'Cy'); await go(t); await theirs(t); t.same(await t.eval(() => __sk.G.rs.dr), 'Bo', 'who draws first'); const w = await word(t); await t.run(3000); await bye('Bo'); await t.run(600);
       t.same(await t.eval(() => [__sk.G.rs.ph, document.querySelector('#ov .w') && document.querySelector('#ov .w').textContent]), ['reveal', w], 'after the artist left: the turn, and the word it was'); await t.needs(() => __sk.G.rs.ph === 'choose', 8000, 'nobody else got a turn'); t.check(await t.eval(() => __sk.G.rs.dr === __sk.Net.uid), 'it is not your turn'); await pick(t);
-      await t.db.write([[R + 'Cy', null]], null); await t.needs(() => __sk.G.rs.ph === 'lobby', 9000, 'everybody left and the game goes on without them'); await t.press('#startBtn'); await t.run(500); t.same(await t.eval(() => __sk.G.rs.ph), 'lobby', 'Start with nobody else there'); await friend(t, 'Di'); await go(t); t.same(await t.eval(() => [__sk.G.rs.rn, __sk.G.rs.ord.length]), [1, 2], 'the round and the players of the next game');
+      await bye('Cy'); await t.needs(() => __sk.G.rs.ph === 'lobby', 9000, 'everybody left and the game goes on without them'); await t.press('#startBtn'); await t.run(500); t.same(await t.eval(() => __sk.G.rs.ph), 'lobby', 'Start with nobody else there'); await friend(t, 'Di'); await go(t); t.same(await t.eval(() => [__sk.G.rs.rn, __sk.G.rs.ord.length]), [1, 2], 'the round and the players of the next game');
     },
     'Play joins the fullest public room that has a place, and it starts by itself': async t => {
       const pub = n => `rooms/sk-pub-${n}/players/`; await friend(t, 'Al', 9e13, pub(1)); for (const n of ['Bo', 'Cy']) await friend(t, n, 9e13, pub(3)); for (let i = 0; i < 12; i++) await friend(t, 'Full' + i, 9e13, pub(4));

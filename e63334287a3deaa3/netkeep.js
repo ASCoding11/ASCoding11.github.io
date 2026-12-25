@@ -227,7 +227,7 @@
       if (!on) return;
       on = false; clearInterval(watchT); clearTimeout(backT);
       me.off('value', seen); conn.off('value', state);
-      delete me.set; delete me.update;
+      me.set = set; me.update = update;
       if (wait) { wait.res(); wait = null; }
       quiet();
     };
