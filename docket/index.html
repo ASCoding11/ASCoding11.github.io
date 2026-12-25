@@ -564,7 +564,7 @@ function ensureCourse(name){
 }
 function guessLevel(n){ return /\b(AP|IB|HL|honou?rs|hon\.?|BC|multivariable|linear algebra|organic|post[- ]?AP|dual[- ]enroll|college)\b/i.test(n) ? 4 : 3; }
 function cName(n){ const c = S.courses[n]; return (c && c.alias) || n || 'No class'; }
-function cCls(n){ const c = S.courses[n]; return 'c' + (c ? c.c : 7); }
+function cCls(n){ const c = S.courses[n]; return 'c' + (c ? +c.c || 0 : 7); }
 function cLevel(n){ const c = S.courses[n]; return c ? c.level : 3; }
 
 /* ---------------------------------------------------------------- estimating */
@@ -1286,20 +1286,20 @@ function renderLists(){
   $('#courseList').innerHTML = names.map(n => `<option value="${esc(n)}">`).join('');
   $('#classList').innerHTML = names.length ? names.map(n => {
     const c = S.courses[n], cnt = S.tasks.filter(t => t.course === n && !t.complete).length;
-    return `<li class="c${c.c}"><span class="swatch"></span><div class="grow"><input type="text" value="${esc(c.alias || '')}" placeholder="${esc(n)}" data-act="alias" data-c="${esc(n)}" aria-label="Short name for ${esc(n)}" style="min-height:36px;padding:4px 8px"><small>${cnt} open · ${c.alias ? esc(n) : 'Type a shorter name if you like'}</small></div>
+    return `<li class="c${+c.c || 0}"><span class="swatch"></span><div class="grow"><input type="text" value="${esc(c.alias || '')}" placeholder="${esc(n)}" data-act="alias" data-c="${esc(n)}" aria-label="Short name for ${esc(n)}" style="min-height:36px;padding:4px 8px"><small>${cnt} open · ${c.alias ? esc(n) : 'Type a shorter name if you like'}</small></div>
       <div class="lvl" role="group" aria-label="How hard is ${esc(n)} for you">${[1, 2, 3, 4, 5].map(k => `<button type="button" aria-pressed="${k === c.level}" data-act="level" data-c="${esc(n)}" data-n="${k}" title="${['', 'Very easy', 'Easy', 'Average', 'Hard', 'Very hard'][k]}">${k}</button>`).join('')}</div></li>`;
   }).join('') : '<li class="muted">No classes yet.</li>';
   const cal = Object.entries(S.calib).filter(([, v]) => Math.abs(v - 1) > 0.08);
   $('#calibBox').innerHTML = cal.length ? `<p style="margin-top:14px"><b>What Docket has learned from you:</b> ${cal.map(([k, v]) => `${TYPES[k].label.toLowerCase()} take you ${v > 1 ? Math.round((v - 1) * 100) + '% longer' : Math.round((1 - v) * 100) + '% less time'} than a typical guess`).join('; ')}. <button class="btn sm ghost" type="button" data-act="resetCalib">Reset</button></p>` : '<p class="muted" style="margin-top:14px;font-size:14px">When you check off a task, Docket asks how long it really took and adjusts future estimates for that kind of work.</p>';
   // activities
-  $('#actList').innerHTML = S.activities.length ? S.activities.map(a => `<li><div class="grow">${esc(a.name)}<small>${a.date ? esc(fmtDay(new Date(a.date + 'T12:00').getTime())) : dayList(a.days)} · ${esc(fmtTime(atTime(Date.now(), a.start)))}–${esc(fmtTime(atTime(Date.now(), a.end)))}${a.end <= a.start ? ' the next day' : ''}</small></div><button class="btn sm ghost" type="button" data-act="editAct" data-id="${a.id}" aria-label="Edit ${esc(a.name)}">Edit</button><button class="x" type="button" data-act="delAct" data-id="${a.id}" aria-label="Remove ${esc(a.name)}">×</button></li>`).join('') : '';
+  $('#actList').innerHTML = S.activities.length ? S.activities.map(a => `<li><div class="grow">${esc(a.name)}<small>${a.date ? esc(fmtDay(new Date(a.date + 'T12:00').getTime())) : dayList(a.days)} · ${esc(fmtTime(atTime(Date.now(), a.start)))}–${esc(fmtTime(atTime(Date.now(), a.end)))}${a.end <= a.start ? ' the next day' : ''}</small></div><button class="btn sm ghost" type="button" data-act="editAct" data-id="${esc(a.id)}" aria-label="Edit ${esc(a.name)}">Edit</button><button class="x" type="button" data-act="delAct" data-id="${esc(a.id)}" aria-label="Remove ${esc(a.name)}">×</button></li>`).join('') : '';
   // calendars
-  $('#calList').innerHTML = S.calendars.map(c => `<li><input type="checkbox" ${c.on ? 'checked' : ''} data-act="calOn" data-id="${c.id}" aria-label="Use ${esc(c.name)}" style="width:20px;height:20px"><div class="grow">${esc(c.name)}<small>${c.count} event${c.count === 1 ? '' : 's'} · added ${esc(fmtDay(c.at))}</small></div><button class="x" type="button" data-act="delCal" data-id="${c.id}" aria-label="Remove ${esc(c.name)}">×</button></li>`).join('');
+  $('#calList').innerHTML = S.calendars.map(c => `<li><input type="checkbox" ${c.on ? 'checked' : ''} data-act="calOn" data-id="${esc(c.id)}" aria-label="Use ${esc(c.name)}" style="width:20px;height:20px"><div class="grow">${esc(c.name)}<small>${+c.count || 0} event${c.count === 1 ? '' : 's'} · added ${esc(fmtDay(c.at))}</small></div><button class="x" type="button" data-act="delCal" data-id="${esc(c.id)}" aria-label="Remove ${esc(c.name)}">×</button></li>`).join('');
   // hours
   const st = S.settings;
   $('#hoursTbl').innerHTML = `<tr><th>Day</th><th>On</th><th>From</th><th>Until</th><th>Max h</th></tr>` + [1, 2, 3, 4, 5, 6, 0].map(i => {
     const d = st.days[i];
-    return `<tr class="${d.on ? '' : 'off'}"><td>${DOW[i]}</td><td><input type="checkbox" ${d.on ? 'checked' : ''} data-act="dayOn" data-i="${i}" aria-label="Study on ${DOW[i]}" style="width:20px;height:20px"></td><td><input type="time" value="${d.start}" data-act="dayStart" data-i="${i}" aria-label="${DOW[i]} start"></td><td><input type="time" value="${d.end}" data-act="dayEnd" data-i="${i}" aria-label="${DOW[i]} end"></td><td><input type="number" min="0.5" max="12" step="0.5" value="${d.max}" data-act="dayMax" data-i="${i}" aria-label="${DOW[i]} max hours"></td></tr>`;
+    return `<tr class="${d.on ? '' : 'off'}"><td>${DOW[i]}</td><td><input type="checkbox" ${d.on ? 'checked' : ''} data-act="dayOn" data-i="${i}" aria-label="Study on ${DOW[i]}" style="width:20px;height:20px"></td><td><input type="time" value="${esc(d.start)}" data-act="dayStart" data-i="${i}" aria-label="${DOW[i]} start"></td><td><input type="time" value="${esc(d.end)}" data-act="dayEnd" data-i="${i}" aria-label="${DOW[i]} end"></td><td><input type="number" min="0.5" max="12" step="0.5" value="${+d.max || 0}" data-act="dayMax" data-i="${i}" aria-label="${DOW[i]} max hours"></td></tr>`;
   }).join('');
   $('#setSession').value = st.session; $('#setBreak').value = st.brk; $('#setBuffer').value = st.buffer; $('#setHorizon').value = st.horizon;
 }
