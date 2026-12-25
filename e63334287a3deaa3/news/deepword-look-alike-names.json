@@ -1,0 +1,17 @@
+{
+  "kind": "fix",
+  "title": "Deepword: look-alike names don't get mixed up",
+  "tags": ["Deepword"],
+  "items": [
+    "Australia no longer counts as Austria, and Iceland no longer counts as Ireland.",
+    "The same goes for about 90 other mix-ups, like basketball for baseball and Frozen for Frozen 2.",
+    "Real typos still count, so \"germny\" is still Germany."
+  ],
+  "es": {
+    "Deepword: look-alike names don't get mixed up": "Deepword: los nombres parecidos ya no se confunden",
+    "Deepword": "Deepword",
+    "Australia no longer counts as Austria, and Iceland no longer counts as Ireland.": "Australia ya no cuenta como Austria, ni Iceland (Islandia) como Ireland (Irlanda).",
+    "The same goes for about 90 other mix-ups, like basketball for baseball and Frozen for Frozen 2.": "Lo mismo pasa con unas 90 confusiones más, como basketball por baseball o Frozen por Frozen 2.",
+    "Real typos still count, so \"germny\" is still Germany.": "Las erratas de verdad siguen contando: \"germny\" sigue siendo Germany."
+  }
+}
