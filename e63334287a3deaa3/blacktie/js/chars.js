@@ -119,6 +119,31 @@
     }).catch(function () {}));
   };
 
+  // The lips are drawn shut but the mesh is open between them, a slot straight through the head: from below or beside
+  // him a thread of the sky behind showed in his mouth. This sews its two edges together (the points are there already;
+  // only triangles are added, facing both ways) on each level of detail, once per body.
+  function closeLips(g) {
+    var P = g.attributes.position, I = g.index, n = I.count, top = 0, i, j, id = {}, at = {}, open = {}, k; for (i = 0; i < P.count; i++) top = Math.max(top, P.getY(i));
+    function key(v) { return id[v] || (at[id[v] = P.getX(v) + ',' + P.getY(v) + ',' + P.getZ(v)] = v, id[v]); }
+    for (i = 0; i < n; i += 3) for (j = 0; j < 3; j++) {   // edges with a triangle on one side only, about where a mouth is
+      var a = I.getX(i + j), b = I.getX(i + (j + 1) % 3); if (P.getY(a) < top * 0.86 || P.getY(a) > top * 0.92 || Math.abs(P.getX(a)) > 0.04 || Math.abs(P.getX(b)) > 0.04) continue;
+      a = key(a); b = key(b); if (a === b) continue; k = a < b ? a + '|' + b : b + '|' + a; open[k] = (open[k] || 0) + 1;
+    }
+    var next = {}, seen = {}; for (k in open) if (open[k] === 1) { var e = k.split('|'); (next[e[0]] = next[e[0]] || []).push(e[1]); (next[e[1]] = next[e[1]] || []).push(e[0]); }
+    function X(q) { return P.getX(at[q]); }
+    // along the open edges from one corner to the other, taking each edge once (where the lips touch, the two ways cross)
+    function way(from, to) { var L = [from], c = from; while (c !== to && L.length < 60) { var N = next[c]; if (!N.length) return null; N.sort(function (a, b) { return X(b) - X(a); }); var d = N.shift(); next[d].splice(next[d].indexOf(c), 1); L.push(c = d); } return c === to ? L : null; }
+    for (var s in next) {
+      if (seen[s]) continue; var part = [s], lo = s, hi = s, y0 = 9, y1 = 0; seen[s] = 1;
+      for (i = 0; i < part.length; i++) { var c = part[i], y = P.getY(at[c]); if (X(c) < X(lo)) lo = c; if (X(c) > X(hi)) hi = c; y0 = Math.min(y0, y); y1 = Math.max(y1, y); next[c].forEach(function (q) { if (!seen[q]) { seen[q] = 1; part.push(q); } }); }
+      if (X(lo) > -0.012 || X(hi) < 0.012 || y1 - y0 > 0.012) continue;   // (not a mouth: that lies across the middle of the face, and flat)
+      var U = way(lo, hi), L = U && way(lo, hi), out = [], u = 0, l = 0; if (!L) continue;
+      while (u < U.length - 1 || l < L.length - 1) {   // the two edges joined like a zip
+        var up = l === L.length - 1 || u < U.length - 1 && X(U[u + 1]) < X(L[l + 1]), p = at[U[u]], q = at[L[l]], w = at[up ? U[++u] : L[++l]]; if (p !== q && w !== p && w !== q) out.push(p, q, w, q, p, w);
+      }
+      var arr = new (P.count > 65535 ? Uint32Array : Uint16Array)(n + out.length); for (i = 0; i < n; i++) arr[i] = I.getX(i); arr.set(out, n); g.setIndex(new T.BufferAttribute(arr, 1)); return;
+    }
+  }
   // the library was baked on a skeleton whose hips stand 0.896 m up; every body scales its hip motion by its own
   var REF_PELVIS = 0.8961;
   function template(name, g) {
@@ -128,7 +153,7 @@
       if (o.isBone && o.name === 'pelvis') u.sc = o.position.z / REF_PELVIS;
       if (!o.isMesh) return;
       var hair = o.name === 'Hair', L = /^LOD(\d)/.exec(o.name);
-      o.castShadow = !hair; o.receiveShadow = true;
+      o.castShadow = !hair; o.receiveShadow = true; if (!hair) closeLips(o.geometry);
       o.userData.lods = hair ? [1, 1, 0] : L ? [0, +(L[1] === '1'), +(L[1] === '2')] : [1, 0, 0];
       // three.js culls a skinned mesh by a sphere of its own, measured once from the first pose it is drawn in: a roll
       // then showed a bald head. One sphere that holds any pose does for every mesh.
