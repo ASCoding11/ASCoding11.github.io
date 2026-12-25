@@ -1,0 +1,92 @@
+/* The Code map's own look: the admin page's colours and type. See viewer.js and _docs/site/code-map.md. */
+:root{color-scheme:dark;--ground:#04070b;--panel:#0a111a;--panel-2:#13202e;--ink:#f1f5f9;--ink-2:#c3cedb;--ink-3:#8494a7;--line:rgba(125,211,252,.24);--accent:#7dd3fc;--accent-ink:#04121c;--up:#86efac;
+  --display:"Big Shoulders Display",Impact,sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:15px/1.5 var(--body)}
+[hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#wait{padding:32px 24px;margin:0;color:var(--ink-2)}
+#app{display:flex;flex-direction:column;height:100%}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.top{display:flex;gap:12px 16px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line)}
+.ttl{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-right:auto}
+h1{font:800 26px/1 var(--display);letter-spacing:.02em;text-transform:uppercase;margin:0}
+#sum{margin:0;font:500 12px/1.4 var(--mono);color:var(--ink-3)}
+#find{position:relative;flex:1 1 240px;max-width:380px}
+#q{width:100%;min-height:38px;padding:7px 12px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+#q::placeholder{color:var(--ink-3)}
+#hits{position:absolute;z-index:5;left:0;right:0;top:calc(100% + 4px);margin:0;padding:6px;list-style:none;background:var(--panel-2);border:1px solid var(--line);border-radius:10px;max-height:60vh;overflow:auto;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+#hits .none{padding:8px 10px;color:var(--ink-2)}
+.sm{font:600 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 12px;min-height:38px;cursor:pointer}
+.sm:hover{color:var(--ink);border-color:var(--ink-2)}
+.sm[disabled]{opacity:.5;cursor:default}
+.sm.go{color:var(--accent-ink);background:var(--accent);border-color:var(--accent)}
+#flag{margin:0;padding:8px 16px;background:#3b2f0b;color:#fde68a;font-size:13px}
+
+main{flex:1;min-height:0;display:flex}
+#board{flex:1;min-width:0;overflow:auto;padding:12px}
+#panel{flex:none;width:340px;overflow:auto;padding:16px;border-left:1px solid var(--line);background:var(--panel)}
+@media (max-width:760px){main{flex-direction:column}#board{flex:1 1 55%}#panel{width:auto;flex:1 1 45%;border-left:0;border-top:1px solid var(--line)}}
+
+/* ---- the board ---- */
+svg{display:block}
+.block rect{fill:rgba(19,32,46,.55);stroke:var(--line)}
+.bt{font:700 15px var(--display);letter-spacing:.06em;text-transform:uppercase;fill:var(--ink)}
+.bn{font:500 11px var(--mono);fill:var(--ink-3)}
+.card{cursor:pointer;outline:none}
+.cb{fill:#0d1722;stroke:rgba(195,206,219,.22)}
+.ct{font:500 12px var(--mono);fill:var(--ink)}
+.cn{font:500 10px var(--mono);fill:var(--ink-3)}
+.cs{fill:var(--g)}
+.card:hover .cb{stroke:var(--ink-2)}
+.card.dim{opacity:.3}
+.card.on .cb{fill:var(--accent);stroke:var(--accent)}
+.card.on .ct,.card.on .cn{fill:var(--accent-ink)}
+.card.on .cs{fill:var(--accent-ink)}
+.card.out .cb,.card.both .cb{stroke:var(--accent);stroke-width:1.5}
+.card.in .cb{stroke:var(--up);stroke-width:1.5;stroke-dasharray:4 3}
+.card.hit .cb{stroke:#fde68a;stroke-width:1.5}
+/* the keyboard's ring comes last, so a lit or dimmed card shows it too */
+.card:focus-visible{opacity:1}
+.card:focus-visible .cb{stroke:#fff;stroke-width:2.5;stroke-dasharray:none}
+#panel h2:focus{outline:none}
+.w{fill:none;stroke-width:1.4;opacity:.8;pointer-events:none}
+.w.out{stroke:var(--accent)}
+.w.in{stroke:var(--up);stroke-dasharray:4 3}
+
+/* one colour to a group: the stripe on a card, the dot in a list */
+.g-pages{--g:#7dd3fc}.g-site{--g:#a5b4fc}.g-backroom{--g:#86efac}.g-games{--g:#fcd34d}.g-shop{--g:#f9a8d4}.g-server{--g:#fdba74}.g-admin{--g:#c4b5fd}.g-loose{--g:#94a3b8}.g-kit{--g:#fcd34d}
+
+/* ---- the panel ---- */
+#panel h2{font:600 19px/1.25 var(--body);margin:0 0 4px;overflow-wrap:anywhere}
+#panel h3,#panel summary{font:600 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin:0 0 6px}
+#panel summary{cursor:pointer;padding:6px 0;min-height:32px}
+.lead{margin:8px 0;color:var(--ink-2)}
+.small{margin:6px 0;color:var(--ink-3);font-size:13px}
+.path{margin:0 0 8px;font:500 12px/1.5 var(--mono);color:var(--ink-3);overflow-wrap:anywhere}
+.own{margin:0;padding-left:10px;border-left:2px solid var(--line);color:var(--ink-2);font-size:14px}
+.chip{display:inline-block;margin:0 0 8px;padding:2px 8px;border:1px solid var(--g,var(--line));border-radius:99px;font:600 11px/1.6 var(--mono);letter-spacing:.04em;color:var(--g,var(--ink-2))}
+.sec{margin:16px 0 0}
+.legend{display:flex;gap:16px;margin:16px 0 0;font:500 11px var(--mono);color:var(--ink-3)}
+.legend span::before{content:"";display:inline-block;width:22px;margin-right:6px;vertical-align:middle;border-top:2px solid var(--accent)}
+.legend .li::before{border-top:2px dashed var(--up)}
+.rows,.tags,.key{list-style:none;margin:0;padding:0}
+.row{display:flex;flex-direction:column;align-items:flex-start;gap:1px;width:100%;min-height:38px;padding:6px 8px 6px 12px;margin:0 0 4px;text-align:left;background:var(--panel-2);border:1px solid transparent;border-left:3px solid var(--g,var(--ink-3));border-radius:6px;cursor:pointer}
+.row:hover{border-color:var(--ink-3);border-left-color:var(--g,var(--ink-3))}
+.rl{font:500 13px/1.3 var(--mono);overflow-wrap:anywhere}
+.rx{font-size:12px;line-height:1.3;color:var(--ink-3);overflow-wrap:anywhere}
+.tags{display:flex;flex-wrap:wrap;gap:4px}
+.tag{padding:3px 8px;min-height:28px;background:none;border:1px solid var(--line);border-radius:99px;font-size:12px;color:var(--ink-2);cursor:pointer}
+.tag:hover{color:var(--ink);border-color:var(--ink-2)}
+.key li{margin:10px 0 0;padding-left:10px;border-left:3px solid var(--g)}
+.key b{display:block;font-weight:600}
+.key span{color:var(--ink-3);font-size:13px}
+.more{display:flex;gap:16px;flex-wrap:wrap;margin:18px 0 0}
+.ext{color:var(--accent);font-size:13px}
+.tourbox{margin:0 0 16px;padding:12px;background:var(--panel-2);border:1px solid var(--accent);border-radius:10px}
+.step{margin:0 0 4px;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.tb{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+@media (prefers-reduced-motion:no-preference){.card .cb{transition:stroke .12s}}

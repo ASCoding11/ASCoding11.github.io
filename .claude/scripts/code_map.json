@@ -1,0 +1,153 @@
+{
+  "repo": "https://github.com/ASCoding11/ASCoding11.github.io",
+  "files": [
+    "index.html",
+    "404.html",
+    "offline.html",
+    "*.js",
+    "*.css",
+    "account/*.js",
+    "analytics/*.js",
+    "e63334287a3deaa3/index.html",
+    "e63334287a3deaa3/m/index.html",
+    "e63334287a3deaa3/daily/index.html",
+    "e63334287a3deaa3/*.js",
+    "e63334287a3deaa3/*.css",
+    "e63334287a3deaa3/d06440218d1813a3/index.html",
+    "e63334287a3deaa3/d06440218d1813a3/*.js",
+    "functions/**.js",
+    "lib/engine/engine.js"
+  ],
+  "leaveOut": [
+    "e63334287a3deaa3/*-test.js"
+  ],
+  "notPlaces": [
+    "_tests/**",
+    ".claude/**",
+    ".github/**",
+    "lib/**",
+    "go/**",
+    "e63334287a3deaa3/d06440218d1813a3/codemap/**"
+  ],
+  "groups": [
+    {
+      "id": "pages",
+      "name": "Pages",
+      "about": "The pages people open: the home page, the Back Room and its phone and daily versions, the admin page and the two pages for when something is missing."
+    },
+    {
+      "id": "site",
+      "name": "Every page",
+      "about": "Scripts and looks from the top folder that pages all over the site load: the top bar and sign-in, the theme, offline mode, the visit counter."
+    },
+    {
+      "id": "backroom",
+      "name": "The Back Room page",
+      "about": "What the Back Room page is built from: its tabs, panels, search, What's new, the Online box and the shop."
+    },
+    {
+      "id": "games",
+      "name": "Inside the games",
+      "about": "Shared scripts the games themselves load: controls, online play, leaderboards and saves, the shop inside a game, looks and 3D parts."
+    },
+    {
+      "id": "shop",
+      "name": "Shop and looks",
+      "about": "The emerald wallet, the shop, skins and the Locker: what players buy, own and wear, on the Back Room page and inside the games."
+    },
+    {
+      "id": "server",
+      "name": "The server",
+      "about": "The functions Cloudflare runs for the site (functions/): the wallet, the shop, prices and the marketplace. Files starting with _ are shared by the others."
+    },
+    {
+      "id": "admin",
+      "name": "The admin page",
+      "about": "The way in to the admin page, its key, and the scripts only it loads."
+    },
+    {
+      "id": "loose",
+      "name": "Not loaded by anything found",
+      "about": "Files nothing else on the map loads by a path the script could read. Often a file loaded by a name built in code, or one no longer used."
+    }
+  ],
+  "groupOf": {
+    "e63334287a3deaa3/door.js": "admin",
+    "e63334287a3deaa3/adminkey.js": "admin",
+    "e63334287a3deaa3/wallet.js": "shop",
+    "e63334287a3deaa3/cosmetics.js": "shop",
+    "e63334287a3deaa3/gameshop.js": "shop",
+    "e63334287a3deaa3/owned.js": "shop",
+    "e63334287a3deaa3/outfits.js": "shop",
+    "e63334287a3deaa3/captains.js": "shop",
+    "e63334287a3deaa3/lockerkit.js": "shop",
+    "e63334287a3deaa3/pagelooks.js": "shop",
+    "e63334287a3deaa3/sportlooks.js": "shop",
+    "e63334287a3deaa3/tycoon-shop.js": "shop",
+    "e63334287a3deaa3/tycoon-looks.js": "shop",
+    "e63334287a3deaa3/tycoon-ads.js": "shop",
+    "store.js": "shop",
+    "e63334287a3deaa3/lookfx.js": "shop",
+    "e63334287a3deaa3/look2d.js": "shop",
+    "e63334287a3deaa3/soundback.js": "games"
+  },
+  "tour": [
+    {
+      "file": "index.html",
+      "title": "Start at the front door",
+      "text": "The home page is where a visitor lands. Like every page on the site it is one plain file with no build step, so everything it needs is either inside it or in one of the {out} files it points to. Those are the lines you see now."
+    },
+    {
+      "file": "account/account.js",
+      "title": "Signing in",
+      "text": "account.js adds the top bar and the optional Google sign-in. It hands the page window.SiteAccount, which is how other scripts know who is playing. {in} files on this map load it or use that, and so do {here} games and pages."
+    },
+    {
+      "file": "e63334287a3deaa3/index.html",
+      "title": "The Back Room page",
+      "text": "The page that lists the games. It is built from many small scripts, {out} links in all: most panels on it (Online, Party, What's new, the Leaderboards) are a script of their own in the group called The Back Room page."
+    },
+    {
+      "file": "e63334287a3deaa3/lang.js",
+      "title": "One switch that everything follows",
+      "text": "lang.js keeps the choice of English or Spanish for the Back Room. It is picked once and every Back Room page and game follows it, which is why so much points here: {in} files on the map and {here} games and pages. A change to it reaches nearly everything."
+    },
+    {
+      "file": "e63334287a3deaa3/stats.js",
+      "title": "What a game reports back",
+      "text": "stats.js records play time and personal bests for the Leaderboards. {here} games and pages load it. It brings in the other files it needs only when it needs them: its lines show which."
+    },
+    {
+      "file": "e63334287a3deaa3/netrelay.js",
+      "title": "Playing together",
+      "text": "netrelay.js lets an online game send its room traffic through the game relay instead of the database, without the game's own network code being rewritten. It works with colyseus.js and netrelay-config.js, and {here} games load it."
+    },
+    {
+      "file": "e63334287a3deaa3/gameshop.js",
+      "title": "The shop inside a game",
+      "text": "gameshop.js puts a Shop button in a game's menu and opens the site's one shop over the game. The wallet is the same in every game, so this file leans on the rest of the Shop and looks group, and asks the server what players own."
+    },
+    {
+      "file": "functions/_wallet.js",
+      "title": "The server keeps the wallet",
+      "text": "Everything under The server runs on Cloudflare, never in the browser. _wallet.js holds the balance and what each player owns; pages only ask for them. The functions in api/wallet/ each import it, which is the fan of lines coming in."
+    },
+    {
+      "file": "e63334287a3deaa3/adminkey.js",
+      "title": "The admin key",
+      "text": "adminkey.js holds the public half of the admin key and the helper that seals things to it. Any page can seal; only the two admin codes open. Reports, the cabin chat log and feedback are sealed this way, and so is this map."
+    }
+  ],
+  "labels": {
+    "index.html": "Home page",
+    "e63334287a3deaa3/index.html": "Back Room page",
+    "e63334287a3deaa3/m/index.html": "Back Room, phone page",
+    "e63334287a3deaa3/daily/index.html": "Daily Puzzles page",
+    "e63334287a3deaa3/d06440218d1813a3/index.html": "Admin page",
+    "404.html": "Page not found (404)",
+    "offline.html": "Offline page"
+  },
+  "says": {
+    "sw.js": "keeps for offline"
+  }
+}
