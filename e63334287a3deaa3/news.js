@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.78', title: 'Pause a Trivium game', kind: 'fix',
+     tags: ['Trivium'], items: [
+      'Playing alone against the clock? A Pause button stops it and covers the question until you carry on.',
+      'Switch to another app mid-question and the game pauses by itself, Blitz included.']},
     {date: '2026-12-25', version: '2.233.77', title: 'Curb Club: pausing stops the trick duel clock', kind: 'fix',
      tags: ['Curb Club'], items: [
       'Pause a trick duel against bots and the time to set or copy a trick waits for you. It used to keep running, and could cost you a letter.']},

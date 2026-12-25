@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Trivium": "Trivium",
+    "Pause a Trivium game": "Pausa en Trivium",
+    "Playing alone against the clock? A Pause button stops it and covers the question until you carry on.": "¿Juegas solo contra el reloj? El botón Pausa lo detiene y tapa la pregunta hasta que sigas.",
+    "Switch to another app mid-question and the game pauses by itself, Blitz included.": "Si cambias de aplicación en plena pregunta, la partida se pausa sola, también en Blitz.",
     "Curb Club: pausing stops the trick duel clock": "Curb Club: la pausa detiene el reloj del duelo de trucos",
     "Pause a trick duel against bots and the time to set or copy a trick waits for you. It used to keep running, and could cost you a letter.": "Pausa un duelo de trucos contra bots y el tiempo para poner o copiar un truco te espera. Antes seguía corriendo y podía costarte una letra.",
     "Showdown: one hand is one hand": "Showdown: una mano es una mano",
