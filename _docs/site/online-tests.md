@@ -14,7 +14,7 @@ sign-in. Anything else gets a 404, and the run lists it as blocked.
 node .claude/scripts/online/run.mjs                    every online game through the same bad days (45 minutes with SLOTS=3)
 node .claude/scripts/online/run.mjs spire coil         only these; STEPS=drop30,host picks the steps, OUT=file.json saves it all
 node .claude/scripts/online/test.mjs                   the tests in tests/: one for each fault that was fixed
-node .claude/scripts/online/test.mjs shared "tab"      only the file "shared", and in it the tests with "tab" in the title
+node .claude/scripts/online/test.mjs shared "tab"      only the file "shared", and in it the tests with "tab" in the title (big or small letters)
 OLD=<folder> node .claude/scripts/online/test.mjs ...  also the tests of an old open page with a new one (a git worktree of the version before)
 SITE_ROOT=<folder> node ...                            tests another copy of the site: a new test should fail on the copy from before its fix
 ```
