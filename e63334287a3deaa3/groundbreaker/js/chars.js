@@ -320,6 +320,9 @@
   // of it shows; seat: hips at the height a car seat puts them
   var FULL_META = { sitIdle: { upper: true, keep: true, seat: true }, hit: { keep: true, wMax: 0.8 } };
 
+  function sameBones(a, b) {
+    if (!a || !b || a.bones.length !== b.bones.length) return false; for (var i = 0; i < a.bones.length; i++) { if (a.bones[i] !== b.bones[i]) return false; for (var j = 0, p = a.boneInverses[i].elements, q = b.boneInverses[i].elements; j < 16; j++) if (Math.abs(p[j] - q[j]) > 1e-6) return false; } return true;
+  }
   // ------------------------------------------------------------------ the actor
   function Actor(kind, opts) {
     opts = opts || {};
@@ -328,10 +331,12 @@
     this.root = new T.Group();
     var model = this.model = T.SkeletonUtils.clone(tpl);
     this.root.add(model);
-    var bones = this.bones = {}, meshes = this.meshes = [], mats = {};
+    var bones = this.bones = {}, meshes = this.meshes = [], mats = this._own = {}, sks = this._sks = [];
     var self = this; model.traverse(function (o) {
       if (o.isBone) bones[o.name] = o;
       if (!o.isMesh) return;
+      // body, hair and the simpler bodies hang on the same bones: one skeleton for all of them is worked out and sent to the graphics once, not once each
+      sks.some(function (s) { if (!sameBones(s, o.skeleton)) return false; o.skeleton = s; return true; }) || o.skeleton && sks.push(o.skeleton);
       meshes.push(o); o.visible = !!o.userData.lods[0]; if (def.hero || opts.own) { var k0 = o.material.uuid; o.material = mats[k0] || (mats[k0] = GB.Ink.person(o.material, o.name === 'Hair')); if (o.name !== 'Hair') self.mat = o.material; }
     });
     this.lodLevel = 0;
@@ -1425,7 +1430,7 @@
   AP.head = function (out) { return worldPos(this.bones.Head, out || new T.Vector3()); };
   AP.chest = function (out) { return worldPos(this.bones.spine_03, out || new T.Vector3()); };
   AP.pelvis = function (out) { return worldPos(this.bones.pelvis, out || new T.Vector3()); };
-  AP.dispose = function () { if (this.root.parent) this.root.parent.remove(this.root); };
+  AP.dispose = function () { if (this.root.parent) this.root.parent.remove(this.root); this._sks.forEach(function (s) { s.dispose(); }); if (this.plates) this.plates.skeleton.dispose(); for (var k in this._own) this._own[k].dispose(); };
 
   // a hand's own directions (in its bone's frame): along the fingers, across the knuckles to the index, out of the palm
   function palmOf(body, side) {

@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/e63334287a3deaa3/earlytap.js"></script> <!-- taps on the menu count while the game loads (see README) -->
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Bed Battles</title>
@@ -116,6 +117,8 @@ button:disabled{cursor:default;opacity:.5}
 #touch{position:fixed;inset:0;pointer-events:none}
 body:not(.touch) #touch{display:none}
 #hud[hidden]~#touch{display:none}
+/* without this the browser takes a moving thumb as a scroll, cancels the touch, and the stick lets go after a step */
+#touch *{touch-action:none}
 #stick{position:absolute;left:calc(20px + env(safe-area-inset-left));bottom:calc(24px + env(safe-area-inset-bottom));width:132px;height:132px;border-radius:50%;background:rgba(255,246,234,.16);border:2px solid rgba(255,246,234,.4);pointer-events:auto}
 #knob{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(255,246,234,.75);box-shadow:0 3px 10px rgba(0,0,0,.25)}
 #tbtns{position:absolute;right:calc(16px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));width:190px;height:170px;pointer-events:none}

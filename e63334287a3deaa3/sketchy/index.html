@@ -250,7 +250,9 @@ body.land #wordHint{display:none}
 body.land .barBtns .lbl{display:none}
 body.land #main{grid-template-columns:128px var(--sw,auto) minmax(0,1fr);gap:6px;padding-top:0}
 body.land #stageBox{flex:1}
-body.land #pal{grid-template-columns:repeat(13,15px);grid-auto-rows:15px;gap:1px;padding:3px}
+body.land #pal{grid-template-columns:repeat(13,clamp(15px,2.9vw,24px));grid-auto-rows:clamp(15px,2.9vw,22px);gap:1px;padding:3px}
+@media (max-height:480px){.menuIn .logo{font-size:34px;margin:0}.menuIn .tag{display:none}#menu{padding-top:8px}}
+@media (max-height:480px) and (min-width:560px){.menuIn{width:min(700px,100%);max-width:none}.menuIn .btn.big{font-size:18px;padding:9px 10px}.menuIn .panel:first-of-type{width:100%;max-width:none;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 14px;align-items:center}.menuIn .panel:first-of-type>*{margin:0}.menuIn .panel:first-of-type .avPick{grid-column:1;grid-row:2 / span 3}.menuIn .panel:first-of-type #name{grid-column:1;grid-row:1}.menuIn .panel:first-of-type #quick{grid-column:2;grid-row:1}.menuIn .panel:first-of-type #create{grid-column:2;grid-row:2}.menuIn .panel:first-of-type .joinRow{grid-column:2;grid-row:3}.menuIn .panel:first-of-type .msg{grid-column:2;grid-row:4}}
 body.land .tgrp{padding:3px}
 body.land .tb{width:30px;height:30px}
 body.land .tb svg{width:18px;height:18px}
@@ -1358,9 +1360,20 @@ function copyInvite(){
 // =====================================================================
 //  Layout: the picture is always 4:3, as big as fits
 // =====================================================================
+// The phone's own keyboard: on Android it makes the page shorter (an upright phone then looks "sideways"), on an iPhone it only
+// covers it. Either way the game keeps its upright layout and fits into the part you can still see.
+let kbW=0,kbH=0;
+function seenBox(){
+  const vv=window.visualViewport,e=document.activeElement,typing=!!(e&&/^(INPUT|TEXTAREA)$/.test(e.tagName))&&matchMedia('(pointer: coarse)').matches;
+  if(!typing||innerWidth!==kbW){kbW=innerWidth;kbH=innerHeight}
+  const over=typing&&vv&&vv.height<innerHeight-60&&vv.scale<1.05,g=$('game').style;
+  g.height=over?Math.round(vv.height)+'px':'';g.top=over?Math.round(vv.offsetTop)+'px':'';g.bottom=over?'auto':'';
+  return{h:over?Math.round(vv.height):innerHeight,full:typing?Math.max(kbH,innerHeight):innerHeight};
+}
 function layout(){
-  const w=innerWidth,h=innerHeight;
-  const mode=w>=900&&h>=560?'wide':w>h?'land':'tall';
+  const w=innerWidth,{h,full}=seenBox();
+  const mode=w>=900&&h>=560?'wide':w>full?'land':'tall';
+  document.body.classList.toggle('kb',h<full-60);
   document.body.classList.toggle('tall',mode==='tall');document.body.classList.toggle('land',mode==='land');
   const st=$('stage'),box=$('stageBox');
   if(mode==='land'){
@@ -1387,6 +1400,8 @@ function layout(){
   if(LOOK.layout)LOOK.layout(mode);
 }
 addEventListener('resize',()=>{layout();schedUI()});
+if(window.visualViewport)for(const n of ['resize','scroll'])visualViewport.addEventListener(n,()=>layout());
+$('chatIn').addEventListener('focus',()=>layout());$('chatIn').addEventListener('blur',()=>setTimeout(layout,60));
 if(window.ResizeObserver)new ResizeObserver(()=>layout()).observe($('stageBox'));
 
 // =====================================================================
@@ -1421,7 +1436,8 @@ requestAnimationFrame(frame);
 // =====================================================================
 //  Menu and rooms
 // =====================================================================
-function setMsg(t,err){const m=$('netMsg');m.textContent=t;m.classList.toggle('err',!!err)}
+function setMsg(t,err){const m=$('netMsg'),was=m.textContent;m.textContent=t;m.classList.toggle('err',!!err);
+  if(t&&t!==was&&matchMedia('(pointer: coarse)').matches&&!$('menu').hidden&&m.getBoundingClientRect().bottom>innerHeight-8)m.scrollIntoView({block:'center',behavior:'smooth'})}   // phones: it can be below the screen
 function sanitizeRoom(s){return String(s||'').toLowerCase().replace(/^.*#/,'').replace(/^sk-/,'').replace(/[^a-z0-9-]/g,'').slice(0,17)}
 function randomRoom(){return pick(['doodle','crayon','sketch','pencil','marker','paint','brush','scribble'])+'-'+Math.floor(100+Math.random()*900)}
 function busy(on){for(const id of ['quick','create','joinRoom'])$(id).disabled=on}

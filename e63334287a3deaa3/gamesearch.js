@@ -607,15 +607,15 @@
   document.addEventListener('backroom:lang', function () { stale(); setTimeout(function () { stale(); allSig = ''; drawAll(); if (q.value) run(); }, 0); });
 
   // The bar of game types sticks just under the box (kit.css reads --gs-above from their shared parent).
-  function above() { var p = wrap.parentNode; if (p && p.style) p.style.setProperty('--gs-above', Math.ceil(wrap.offsetHeight) + 'px'); }
+  function above() { var p = wrap.parentNode; var h = Math.ceil(wrap.offsetHeight) + 'px'; if (p && p.style && p.style.getPropertyValue('--gs-above') !== h) p.style.setProperty('--gs-above', h); }
   // Picking a tab while there's text in the box: the tab was asked for, so the search makes way for it.
   function tabPicked() { if (q.value) clear(true); }
   var navWired = null;
   function wireNav() { var nav = navEl(); if (!nav || nav === navWired) return; navWired = nav; nav.addEventListener('click', function (e) { if (e.target.closest('[role="tab"]')) tabPicked(); }); nav.addEventListener('brtabs:change', tabPicked); }
   function start() {
     if (!place()) { setTimeout(start, 200); return; }
-    above(); wireNav(); drawAll();
-    if (window.ResizeObserver) new ResizeObserver(above).observe(wrap);
+    wireNav(); drawAll();
+    if (window.ResizeObserver) new ResizeObserver(above).observe(wrap); else above();   // it calls above() itself before the first picture
     // Keep the box in front of the row of game types if Edit layout moves it, and redraw the All tab and re-run a search
     // when the phone page's lists are rebuilt or new cards arrive.
     // Only what happens outside the box counts (its own suggestions changing must not start another pass), and only

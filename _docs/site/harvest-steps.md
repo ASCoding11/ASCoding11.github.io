@@ -19,3 +19,9 @@ visitor (6, 60 or 400 for coverage A, B or C) are estimates. Nothing is stored. 
 on narrow screens the panel moves under the 3D view. Its `preview.jpg` has two WebP copies beside it,
 `preview-1280.webp` and `preview-1920.webp`, which the home page shows (see `index.html`): make them again if the
 picture is retaken.
+
+**Opening fast (December 2026):** the 3D library is loaded just before the page's own script at the end of the body
+(with a low-priority `preload` in the head), not in the head, so a phone shows the page while it downloads. Readouts
+written on every frame go through `say(id, text)`, which only touches the page when the words change (so nothing else
+should set those elements), numbers through `fmt()`, which keeps its formatters, and the 3D view isn't drawn while
+it's scrolled off the screen (`stageSeen`).

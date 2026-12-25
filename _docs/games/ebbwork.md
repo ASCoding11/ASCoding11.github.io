@@ -479,3 +479,9 @@ boots are one smooth skin from `hands.js` (`EWHands.skin`, `limb`, `lump`), and 
 clothes printed from one 1024 × 1024 picture per outfit (`cloth`: a strip each for body, arm, leg and what goes over
 them, drawn in metres), laid on by a second set of picture coordinates (`uv1`) because `MK.join` keeps none. Skirts,
 aprons and the cape are cut short on the sitting one.
+
+**Phones (December 2026):** upright, the prompt ("Hold Do: shut the tap") sits above the crosshair and the instruction box
+below it, so neither can cover the other. With no tool in hand (the depot) Use does what Do does, or says to walk up to the
+job board. The yard's bucket step changes to "Tip it out by the drain" once the bucket is full. On touch every card's
+buttons (`.card>.row.end`) stay at the bottom of the screen while the card scrolls, the pause menu is in two columns
+sideways, and the tool buttons drop their keyboard numbers. All of it hangs on `body.touch`.

@@ -164,7 +164,8 @@
     Run.open(k.id, k.cp, k.roam);
   }
   function sound() { RP.Audio.hold(document.hidden || !G.running || G.paused); }
-  document.addEventListener('visibilitychange', function () { sound(); if (!document.hidden && !$('missions').hidden && RP.Day.stale()) listMissions(); });   // (a new day since the list was made)
+  // whoever comes back to the page (a call, another app) finds the game paused, not in the middle of a fight
+  document.addEventListener('visibilitychange', function () { if (document.hidden && !G.paused) pause(true); sound(); if (!document.hidden && !$('missions').hidden && RP.Day.stale()) listMissions(); });   // (a new day since the list was made)
   function stepMission(dt) {
     var mm = G.mission; if (!mm || G.over) return;
     var s = mm.def.steps[mm.step]; adrift(mm, dt);
@@ -209,7 +210,7 @@
   // Quiet help on Easy and Normal: fall at the same checkpoint again and again, and their hits hurt a little less each
   // time. Not in a job, whose medals are the same for everyone
   Run.falls = { at: '', n: 0 };
-  Run.mercy = function () { var m = G.mission; return !m || m.def.job || RP.settings.difficulty === 'hard' || Run.falls.at !== m.id + ':' + (Run.cp || 0) ? 1 : 1 - 0.12 * Math.min(4, Run.falls.n); };
+  Run.mercy = function () { var m = G.mission; return !m || m.def.job || RP.settings.difficulty === 'hard' || Run.falls.at !== m.id + ':' + (Run.cp || 0) ? 1 : 1 - 0.2 * Math.min(3, Run.falls.n); };
   RP.on('playerDead', function () { var at = G.mission.id + ':' + (Run.cp || 0); Run.falls = { at: at, n: Run.falls.at === at ? Run.falls.n + 1 : 1 }; RP.after(2.6, function () { fell(); }); });
   // the end of a try for another reason than a fall: a moment to see it happen, then the results with what went wrong
   Run.lose = function (title, why) {
@@ -227,7 +228,8 @@
   }
   function finish(won, title, why) {
     if (G.over) return;
-    G.over = true; if (won) { forget(); Run.falls = { at: '', n: 0 }; }
+    G.over = true; if (won) { if (G.player) G.player.godT = 1;   // (nobody falls between the win and its last shot)
+      forget(); Run.falls = { at: '', n: 0 }; }
     var mm = G.mission, d = mm.def;
     if (!won && d.job && Run.cp && Run.cpS) { Run.cpS.time = G.time; keep(); }   // (a job is against the clock: trying again from a checkpoint does not give the time back)
     if (won) {
@@ -558,6 +560,14 @@
     try {
       R.init(canvas);
     } catch (e) { L.fail('This device could not start 3D graphics (WebGL).'); return; }
+    // the graphics are gone (R.watchLoss): the game waits. If they don't come back by themselves within a few seconds of somebody looking, only a reload helps
+    var gone = 0;
+    R.watchLoss(canvas, function (lost) {
+      clearInterval(gone); if (!lost) { if ($('glost').classList.contains('on')) $('glost').classList.remove('on'); return; }
+      if (!G.paused) pause(true);
+      var t = 0; gone = setInterval(function () { if (document.hidden || (t += 0.5) < 6) return; clearInterval(gone); $('glost').classList.add('on'); try { $('glostGo').focus({ preventScroll: true }); } catch (e) {} }, 500);
+    });
+    $('glostGo').onclick = function () { location.reload(); };
     RP.buildTextures();
     RP.In.init(canvas);
     RP.HUD.init();

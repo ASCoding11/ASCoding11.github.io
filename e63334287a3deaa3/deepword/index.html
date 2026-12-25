@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/e63334287a3deaa3/earlytap.js"></script> <!-- taps on the menu count while the game loads (see README) -->
 <script src="/e63334287a3deaa3/lang.js"></script>
 <script src="/e63334287a3deaa3/deepword/es.js"></script>
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
@@ -480,6 +481,31 @@ li.open>.rhead .chev{transform:rotate(90deg)}
   #over .big,#lobby .big{font-size:34px!important;margin:2px 0}
   .plist{margin:10px 0}
 }
+/* a dive on an upright phone with the keyboard up: Quit, depth, points and the round buttons share one row, and a long prompt leaves room for the line under the box */
+@media (max-height:460px) and (max-width:600px) and (pointer:coarse){
+  #dive{padding-top:calc(50px + env(safe-area-inset-top,0px))}
+  #dive .hud{left:96px;right:96px;gap:6px;justify-content:space-between}
+  #dive .hbox{min-width:0;padding:4px 8px 3px}
+  #dive .hbox small,#dive .hprog{display:none}
+  #dive .pwrap{gap:6px}
+  #dive .pcard{padding:8px 14px 7px}
+  #dive .pq{font-size:22px;margin:5px 0 0}
+  #dive .ans{padding:5px 10px 4px}
+  #dive .air{margin-top:4px}
+  #dive .hint{margin-top:6px;font-size:20px}
+}
+/* the keyboard leaves only a sliver (a phone on its side, a very small one upright): the prompt, the box and what the
+   game said about the answer, nothing else. The class is set by low() from the part of the page you can see. */
+.low[data-scene=dive] #top,.low #dive .hud,.low #dive .cicon,.low #dive .pcat,.low #pEn{display:none}
+.low #dive{padding-top:calc(4px + var(--vt,0px));padding-bottom:0}
+.low #dive .pwrap{gap:4px}
+.low #dive .pcard{padding:5px 12px 4px}
+.low #dive .pq{font-size:19px;line-height:1.05;margin:0}
+.low #dive .ans{padding:3px 10px 2px;font-size:22px}
+.low #dive .ansrow .cta,.low #dive .clock{font-size:22px}
+.low #dive .air{height:3px;margin-top:3px}
+.low #dive .hint{margin-top:4px;font-size:19px}
+.low #dive .hint .sugg{padding:3px 10px 2px;font-size:19px}
 </style>
 </head>
 <body>
@@ -2294,6 +2320,13 @@ function paintProgress(){
   Array.prototype.forEach.call(el.children,(c,i)=>{const got=i<D.pts.length;c.className=got?'got':i===D.i?'now':'';c.style.setProperty('--c',got&&D.pts[i]>0?tierOf(D.rs[i]!=null?D.rs[i]:D.pts[i]).c:'#3a4a6c')});
 }
 function focusInput(inp){try{inp.focus({preventScroll:true})}catch(e){}}
+// A phone's keyboard can leave a sliver of the page (.low in the styles above). An iPhone's covers the page without
+// making it shorter, so this goes by the part you can see, and by how far that part has moved down (--vt).
+(function(){
+  const vv=window.visualViewport;if(!vv||!matchMedia('(pointer:coarse)').matches)return;
+  function low(){const h=vv.height*vv.scale,a=$('app');a.classList.toggle('low',h<=220||(h<=300&&innerWidth<=600));a.style.setProperty('--vt',Math.max(0,Math.round(vv.offsetTop))+'px')}
+  vv.addEventListener('resize',low);vv.addEventListener('scroll',low);low();
+})();
 // While someone types, the game says nothing about the answer: no tick, no colour, no "not on the list". They find
 // out when they send it. Typing only clears what was said about the last try. (Dive and Brawl both use this.)
 function clearCheck(inp,hint){inp.className='ans';hint.className='hint';hint.textContent=''}

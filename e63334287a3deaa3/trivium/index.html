@@ -303,7 +303,23 @@ html.rails .rail.r{right:max(8px,calc(50% - 590px - 176px))}
   .after .btn{width:100%}
   .qtext{margin-bottom:16px}
   .qr{display:none}
+  .hud{gap:10px}
+  .hud .grow{display:none}
+  .hud .timer{margin-left:auto;min-width:2.4em}
 }
+/* a sideways phone: the question, all four answers and what comes after them on one screen */
+@media (max-height:480px){
+  .hud{padding:6px 0;gap:8px 12px}
+  .qcard{margin-top:8px}
+  .qmeta{margin-bottom:5px}
+  .qtext{font-size:20px;margin-bottom:9px}
+  .answers{gap:8px}
+  .ans{min-height:50px;padding:7px 12px;font-size:16px}
+  .after{margin-top:10px;gap:8px 14px;align-items:center}
+  .after .btn{padding-top:10px;padding-bottom:10px}
+}
+/* phones: a page long enough for each question to start at its own top (toQuestion) */
+@media (max-width:600px),(max-height:480px){#solo{min-height:100vh;min-height:100dvh}#soloAfter{scroll-margin-bottom:12px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="trivium" defer></script>
@@ -765,8 +781,14 @@ function nextSolo(){
   box.onclick = e => { const b = e.target.closest(".ans"); if (b && !b.disabled) answerSolo(+b.dataset.i); };
   $("soloAfter").hidden = true;
   renderSoloHud();
+  toQuestion();
   soloTimer = setInterval(soloTick, 100); soloTick();
 }
+// On a phone the page moves by itself: to the question when it starts, and to Next and the fact once it is answered.
+const phoneSize = () => matchMedia("(max-width:600px),(max-height:480px)").matches;
+const glide = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+function toQuestion(){ if (phoneSize()) $("solo").scrollIntoView({block: "start"}); }
+function toAfter(){ if (phoneSize()) $("soloAfter").scrollIntoView({behavior: glide, block: "nearest"}); }
 function renderSoloHud(){
   const m = solo.mode;
   $("soloProg").textContent = m === "daily" || m === "quick" ? "Question " + Math.min(solo.answered ? solo.i : solo.i + 1, solo.items.length) + " of " + solo.items.length : m === "survival" ? solo.right + " right" : solo.right + " right";
@@ -838,6 +860,7 @@ function answerSolo(v){
   $("soloNext").textContent = last ? "See results ›" : "Next ›";
   $("soloAfter").hidden = false;
   $("soloNext").focus({preventScroll: true});
+  toAfter();
 }
 $("soloNext").onclick = () => { if (solo && solo.answered) nextSolo(); };
 $("soloQuit").onclick = () => { clearInterval(soloTimer); if (solo && solo.mode !== "daily" && solo.results.length) finishSolo(); else { solo = null; show("landing"); } };

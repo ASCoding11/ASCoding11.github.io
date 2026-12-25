@@ -14,21 +14,24 @@
     fly:    { side: 0, up: 1.25, back: 5.6, fov: 70, h: .95 }, boost: { side: 0, up: 1.0, back: 5.0, fov: 92, h: .95 }, chase: { side: .3, up: .9, back: 6.5, fov: 84, h: .95 },
     slam:   { side: .2, up: 1.4, back: 7.0, fov: 80, h: .9 }, down: { side: .7, up: -.15, back: 2.6, fov: 46, h: .55 }
   };
-  C.mode = 'foot'; var cur = Object.assign({}, MODE.foot), lag = { x: { x: 0, v: 0 }, y: { x: 0, v: 0 }, z: { x: 0, v: 0 } }, kp = { x: 0, v: 0 }, ky = { x: 0, v: 0 }, kf = { x: 0, v: 0 }, kz = { x: 0, v: 0 }, roll = 0, noiseT = 0, dNow = 4, eul = new T.Euler(0, 0, 0, 'YXZ'), hold = 0;
+  C.mode = 'foot'; var cur = Object.assign({}, MODE.foot), lag = { x: { x: 0, v: 0 }, y: { x: 0, v: 0 }, z: { x: 0, v: 0 } }, kp = { x: 0, v: 0 }, ky = { x: 0, v: 0 }, kf = { x: 0, v: 0 }, kz = { x: 0, v: 0 }, roll = 0, noiseT = 0, dNow = 4, shut = 0, near = 1, tc = new V3(), _t = {}, thin = false, eul = new T.Euler(0, 0, 0, 'YXZ'), hold = 0;
   C.kick = function (p, y, z) { var k = GB.settings.shake ? 1 : .35; kp.v += p * k * 14; ky.v += (y || 0) * k * 14; kz.v += (z || 0) * k * 10; };
   C.punch = function (deg) { kf.v += deg * (GB.settings.shake ? 11 : 5); };                          // the lens jumps wider (or narrower), and settles
   C.shake = function (k) { C.trauma = Math.min(1, C.trauma + k); };
   C.quake = function (p, r) { var d = C.pos.distanceTo(p); C.shake(M.sat(1.25 - d / (r * 7)) * M.clamp(r / 7, .25, .9)); };
   C.snap = function (yaw, pitch) { if (yaw != null) C.yaw = yaw; if (pitch != null) C.pitch = pitch; lag.x.x = lag.y.x = lag.z.x = lag.x.v = lag.y.v = lag.z.v = 0; hold = 1; roll = 0; };
   C.dirs = function () { var cp = Math.cos(C.pitch); C.fwd.set(Math.sin(C.yaw) * cp, Math.sin(C.pitch), Math.cos(C.yaw) * cp); C.right.set(-Math.cos(C.yaw), 0, Math.sin(C.yaw)); C.up.crossVectors(C.right, C.fwd); };
-  C.turn = function (look) { if (!C.free) return; var k = C.look; C.yaw = M.wrap(C.yaw - look.x * k); C.pitch = M.clamp(C.pitch - look.y * k, -1.45, 1.40); C.dirs(); };
+  // face(p): the view swings round to a place by itself (GB.Hud.where), unless the player looks somewhere
+  var to = null, toT = 0; C.face = function (p) { to = p; toT = .9; };
+  C.turn = function (look) { if (!C.free) return; if (Math.abs(look.x) + Math.abs(look.y) > .004) to = null; var k = C.look; C.yaw = M.wrap(C.yaw - look.x * k); C.pitch = M.clamp(C.pitch - look.y * k, -1.45, 1.40); C.dirs(); };
   // cine: { pos, at (Vector3s or functions), fov, roll, ease } takes the camera over until C.cine = null
   var want = new V3(), at = new V3(), tmp = new V3(), q = new T.Quaternion(), camQ = new T.Quaternion(), m4 = new T.Matrix4(), UP = new V3(0, 1, 0), cinK = 0, cinP = new V3(), cinQ = new T.Quaternion(), pivS = new V3(), pv = new V3(), velS = new V3();
   // the camera never ends up inside a big machine either (f.big: tells which of its parts are in the way)
   function clear(o, d, t) { for (var i = 0, L = GB.G.foes; i < L.length; i++) { var f = L[i]; if (!f.big) continue; var h = f.trace(o, d, t, .35, f.big); if (h && h.t < t) t = h.t; } return t; }
   // P: { cpos: the body's middle drawn this frame, v: its speed (m/s), bank, fast 0..1, mode }
   C.frame = function (dt, P) {
-    var cam = R.camera, mo = MODE[C.mode] || MODE.foot, k = hold ? 1 : 1 - Math.exp(-dt * (C.mode === 'chase' || C.mode === 'slam' ? 8 : 4.2)); for (var n in cur) cur[n] += (mo[n] - cur[n]) * k; if (C.mode === 'down') C.pitch = M.damp(C.pitch, M.clamp(C.pitch, -.34, -.12), 3, dt); C.dirs();
+    var cam = R.camera, mo = MODE[C.mode] || MODE.foot, k = hold ? 1 : 1 - Math.exp(-dt * (C.mode === 'chase' || C.mode === 'slam' ? 8 : 4.2)); for (var n in cur) cur[n] += (mo[n] - cur[n]) * k; if (C.mode === 'down') C.pitch = M.damp(C.pitch, M.clamp(C.pitch, -.34, -.12), 3, dt);
+    if (to && dt > 0) { toT -= dt; tmp.subVectors(to, P.cpos); var tl = Math.hypot(tmp.x, tmp.z); if (toT <= 0 || C.cine || !C.free) to = null; else { if (tl > .5) C.yaw = M.dampAngle(C.yaw, Math.atan2(tmp.x, tmp.z), 9, dt); C.pitch = M.damp(C.pitch, M.clamp(Math.atan2(tmp.y, tl), -1.1, 1), 9, dt); } } C.dirs();
     // the pivot trails the body by what the body's speed asks: ahead when it surges, close when it stops
     tmp.copy(P.v); if (hold) velS.copy(tmp); pv.subVectors(tmp, velS); velS.lerp(tmp, 1 - Math.exp(-dt * 3.2)); var L = P.lagK == null ? .022 : P.lagK;
     if (dt > 0) { M.spring(lag.x, -pv.x * L * 2.2, 9, .9, dt); M.spring(lag.y, -pv.y * L * 1.7, 9, .9, dt); M.spring(lag.z, -pv.z * L * 2.2, 9, .9, dt); M.spring(kp, 0, 15, .55, dt); M.spring(ky, 0, 15, .55, dt); M.spring(kf, 0, 8, .8, dt); M.spring(kz, 0, 11, .5, dt); }
@@ -40,7 +43,11 @@
     var back = cur.back * (C.distK || 1), d = back; tmp.copy(C.fwd).negate(); var h1 = GB.W.ray(want.x, want.y, want.z, tmp.x, tmp.y, tmp.z, back + .3), nearest = M.lerp(1.3, .4, M.sat(want.distanceTo(at) / .7)); if (h1) d = h1.t - .36; d = clear(want, tmp, Math.min(d, back)); if (d < nearest) d = h1 ? Math.min(nearest, Math.max(d, h1.t - .2)) : nearest;
     dNow = hold ? d : d < dNow ? M.damp(dNow, d, 28, dt) : M.damp(dNow, d, 5, dt); if (h1) dNow = Math.min(dNow, Math.max(.1, h1.t - .22)); C.dist = dNow;   // it eases in, but never through a wall
     C.pos.copy(want).addScaledVector(tmp, dNow);
-    if (!GB.W.cave) { var g = GB.W.floor(C.pos.x, C.pos.y + 2, C.pos.z).y + .35; if (C.pos.y < g) C.pos.y = g; }
+    // the last word. Along a wall the way back can be clear and the corner of the picture still in the brick: stand off it. Then never on the other side of something
+    // from her for more than a moment (a lamp post going by is no reason to jump), and never under the ground (but under a bridge, not on top of it)
+    if (GB.W.touch(tc.copy(C.pos), .42, _t).n) C.pos.lerp(tc, hold ? 1 : Math.min(1, dt * 20 + .3)); tmp.subVectors(C.pos, at); var fl = tmp.length(), hf = fl > .3 ? GB.W.ray(at.x, at.y, at.z, tmp.x /= fl, tmp.y /= fl, tmp.z /= fl, fl - .05) : null; shut = hf ? shut + dt : 0;
+    if (hf && GB.W.touch(tc.copy(C.pos), .05, _t).n) near = Math.max(.1, hf.t - .3) / fl; else near = shut > (hf && hf.box && !hf.box.bld ? .15 : .03) ? M.damp(near, Math.max(.1, hf.t - .3) / fl, 14, dt) : M.damp(near, 1, 5, dt); if (hold) near = 1; if (near < .995) { C.pos.copy(at).addScaledVector(tmp, fl * near); if (hf && GB.W.touch(tc.copy(C.pos), .1, _t).n) C.pos.copy(at).addScaledVector(tmp, fl * (near = Math.max(.1, hf.t - .3) / fl)); } if (GB.W.touch(tc.copy(C.pos), .16, _t).n) C.pos.copy(tc);
+    if (!GB.W.cave) { var g = GB.W.floor(C.pos.x, C.pos.y + .1, C.pos.z).y + .35; if (C.pos.y < g) C.pos.y = g; }
     // shake: noise on the angles, never the place; the square of trauma, so small knocks stay small
     C.trauma = Math.max(0, C.trauma - dt * 1.15); noiseT += dt * 24; var s = C.trauma * C.trauma * (GB.settings.shake ? 1 : .2), fast = (P.fast || 0) * (GB.settings.shake ? 1 : .2), nx = M.noise2(noiseT, 1) - .5, ny = M.noise2(noiseT, 9) - .5, nz = M.noise2(noiseT, 17) - .5;
     roll = hold ? 0 : M.damp(roll, (P.bank || 0) * .2, 5, dt); eul.set(-C.pitch - kp.x + (nx * .11 * s + nx * .006 * fast), C.yaw + Math.PI + ky.x + ny * .11 * s + ny * .006 * fast, roll + kz.x + nz * .12 * s); eul.x = C.pitch + kp.x + nx * .11 * s + nx * .006 * fast; camQ.setFromEuler(eul);
@@ -51,6 +58,8 @@
     } else {
       if (cinK > 0 && C.cut) cinK = 0; if (cinK > 0) { cinK = Math.max(0, cinK - dt / .7); var u2 = M.smooth(cinK); cam.position.lerpVectors(C.pos, cinP, u2); cam.quaternion.slerpQuaternions(camQ, C._cq, u2); fov = M.lerp(fov, C._cf, u2); } else { cam.position.copy(C.pos); cam.quaternion.copy(camQ); }
     }
+    // with a wall at her back the camera is where her head is, or beside it with only a shoulder in the picture: then she is not drawn, and you look out past where she stands
+    if (P.actor) { tc.copy(P.cpos); tc.y += .3; tc.sub(cam.position); var hd = tc.length(); thin = !C.cine && cinK <= 0 && (hd < (thin ? 1.25 : .95) || hd < (thin ? 1.8 : 1.5) && tc.dot(C.fwd) < hd * (thin ? .8 : .7)); P.actor.root.visible = P.actor.visibleFlag !== false && !thin; }
     var asp = cam.aspect; if (asp < 1) fov = Math.min(100, 2 * Math.atan(Math.tan(fov * Math.PI / 360) * Math.min(1.45, 1.05 / asp)) * 180 / Math.PI);   // an upright phone sees taller, not narrower
     if (Math.abs(cam.fov - fov) > .01) { cam.fov = fov; cam.updateProjectionMatrix(); } cam.updateMatrixWorld(); hold = 0;
     if (R.post) { var u3 = R.post.fin.uniforms.uSpeed.value; tmp.copy(P.v); if (tmp.lengthSq() > 100 && !C.cine) { tmp.normalize().multiplyScalar(100).add(cam.position).project(cam); if (!(u3.x + u3.y > -9)) u3.x = u3.y = .5; if (tmp.z < 1 && isFinite(tmp.x + tmp.y)) { u3.x = M.damp(u3.x, M.clamp(tmp.x * .5 + .5, .25, .75), 6, dt); u3.y = M.damp(u3.y, M.clamp(tmp.y * .5 + .5, .25, .75), 6, dt); } } }

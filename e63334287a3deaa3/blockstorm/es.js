@@ -61,7 +61,7 @@
     'Common · Lv{n}': 'Común · Nv{n}', 'Rare · Lv{n}': 'Rara · Nv{n}', 'Epic · Lv{n}': 'Épica · Nv{n}', 'Legendary · Lv{n}': 'Legendaria · Nv{n}', 'Mythic · Lv{n}': 'Mítica · Nv{n}',
     '{n} · +1 kill': '{n} · +1 baja', '{n} · {k} streak': '{n} · racha de {k}',
     // ---- settings ----
-    'SETTINGS': 'CONFIGURACIÓN', 'Mouse sensitivity ·': 'Sensibilidad del mouse ·', 'Field of view ·': 'Campo de visión ·', 'Volume ·': 'Volumen ·',
+    'SETTINGS': 'CONFIGURACIÓN', 'Mouse sensitivity ·': 'Sensibilidad del mouse ·', 'Look sensitivity ·': 'Sensibilidad de la cámara ·', 'Field of view ·': 'Campo de visión ·', 'Volume ·': 'Volumen ·',
     'Bots in your matches': 'Bots en tus partidas', 'No bots': 'Sin bots', 'Medium bots': 'Bots medios', 'Hard bots': 'Bots difíciles', 'Extreme bots': 'Bots extremos',
     'Match length': 'Duración de la partida', '{n} minutes': '{n} minutos', 'Bots in the match': 'Bots en la partida', '{n} bots': '{n} bots',
     'Graphics': 'Gráficos', 'Fast (lower resolution, less rain)': 'Rápido (menos resolución, menos lluvia)', 'Balanced': 'Equilibrado', 'Sharp (high-DPI)': 'Nítido (alta definición)',

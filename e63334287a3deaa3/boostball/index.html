@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/e63334287a3deaa3/earlytap.js"></script> <!-- taps on the menu count while the game loads (see README) -->
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
 <script src="es.js"></script>
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
@@ -70,6 +71,7 @@ h2{font-family:var(--f-d);font-weight:400;font-style:italic;font-size:34px;margi
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .label{font-family:var(--f-d);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);margin:18px 0 8px}
 .roomrow{display:flex;gap:10px;margin-top:12px}
+@media (max-width:430px){.roomrow .btn{font-size:14px;padding:11px 14px}}   /* leave the room code some width */
 .prefix{flex:1;display:flex;align-items:center;border:1px solid var(--line);border-radius:8px;background:rgba(0,0,0,.3);padding:0 12px;min-width:0}
 .prefix span{font-family:var(--f-d);color:var(--ink-2);font-size:16px}
 .prefix input,.field input{flex:1;min-width:0;font:inherit;font-size:19px;font-weight:700;color:var(--ink);background:none;border:0;outline:0;padding:10px 2px}
@@ -140,7 +142,8 @@ details[open] summary::before{content:"– "}
 .tbl th:first-child,.tbl td:first-child{text-align:left}
 .tbl td{padding:5px 8px;text-align:right;font-variant-numeric:tabular-nums;border-top:1px solid var(--line)}
 /* seven columns on a narrow phone: tighter cells and smaller headings so the table still fits */
-@media (max-width:520px){.tbl{font-size:13px}.tbl th,.tbl td{padding:4px 3px}.tbl th{font-size:9.5px;letter-spacing:0}.tbl td:first-child{max-width:118px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+@media (max-width:520px){.tbl{font-size:13px}.tbl th,.tbl td{padding:4px 3px}.tbl th{font-size:9.5px;letter-spacing:0}.tbl td:first-child{max-width:118px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tbl td:first-child:has(.mvp){white-space:normal}.tbl .mvp{display:inline-block;margin-left:4px}}   /* the tag drops to a second line instead of being cut */
 .tbl.t0 td{background:rgba(var(--t0-rgb),.1)} .tbl.t1 td{background:rgba(var(--t1-rgb),.1)}
 .tbl tr.me td{color:#fff;font-weight:700}
 .tbl .mvp{font-family:var(--f-d);font-size:10px;letter-spacing:.08em;background:#ffd34a;color:#2a1a00;border-radius:3px;padding:1px 4px;margin-left:6px;vertical-align:2px}
@@ -204,6 +207,17 @@ body.touch #boost b{font-size:30px}
 body.touch #boost span{bottom:16px}
 body.touch #speed,body.touch #camTag{display:none}
 body.touch #hint{bottom:auto;top:calc(max(10px,env(safe-area-inset-top)) + 70px)}
+/* On touch the messages go down the left, under the pause button: on the right they lay over the score and the boost dial. */
+body.touch #feed{top:calc(max(12px,env(safe-area-inset-top)) + 54px);right:auto;left:max(12px,env(safe-area-inset-left));align-items:flex-start;max-width:min(46vw,300px)}
+body.touch #feed div:nth-child(n+4){display:none}
+/* A sideways phone has no room for the dial above the Boost button, so it goes up into the corner and shrinks to fit. */
+@media (max-height:420px){
+  body.touch #boost{top:max(6px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));width:auto;height:calc(100% - 242px);min-height:56px;max-height:96px;aspect-ratio:1}
+}
+@media (max-height:336px){
+  body.touch #boost b{font-size:20px;padding-bottom:0}
+  body.touch #boost span,body.touch #feed div:nth-child(n+3){display:none}
+}
 /* Phones held upright are narrow: a smaller stick, and the buttons stacked in two columns so Drift clears it. */
 @media (max-width:500px){
   #stick{left:max(16px,env(safe-area-inset-left));width:130px;height:130px}
@@ -211,6 +225,7 @@ body.touch #hint{bottom:auto;top:calc(max(10px,env(safe-area-inset-top)) + 70px)
   #tBoost{right:max(20px,env(safe-area-inset-right));bottom:max(136px,env(safe-area-inset-bottom))}
   #tDrift{right:max(118px,env(safe-area-inset-right));bottom:max(32px,env(safe-area-inset-bottom))}
   #tCam{right:max(121px,env(safe-area-inset-right));bottom:max(112px,env(safe-area-inset-bottom))}
+  body.touch #feed{max-width:calc(100vw - 136px)}   /* up to the dial */
 }
 body.free #scorebar .sc{display:none}
 @media (max-width:640px){#scorebar .sc{font-size:26px;min-width:48px}#clock{font-size:22px;min-width:82px;padding-top:4px}#tnames{top:calc(max(10px,env(safe-area-inset-top)) + 36px)}}
@@ -268,6 +283,11 @@ body.touch .sb-b button{padding:8px 14px}
   .split.solo2{gap:8px}.solo2 .btn{font-size:13.5px;padding:12px 9px}
   body.touch #hint{top:calc(max(10px,env(safe-area-inset-top)) + 168px)} /* under the boost gauge, not beside it: there is no room */
 }
+@media (max-width:500px){
+  body.solo.touch #feed{top:max(190px,calc(env(safe-area-inset-top) + 190px))}
+  body.touch #waitNote{top:calc(max(10px,env(safe-area-inset-top)) + 280px);width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box;white-space:normal;text-align:center}
+}
+@media (max-width:640px) and (max-height:420px){body.touch #hint{top:calc(max(10px,env(safe-area-inset-top)) + 60px);left:calc(50% - 76px);max-width:calc(100vw - 292px)}}   /* a small phone sideways: not over the car or under Cam */
 body.solo.touch #hint{display:none}
 @media (max-height:480px){body.solo #banner{top:46%}#soloBar p{font-size:14px}}
 

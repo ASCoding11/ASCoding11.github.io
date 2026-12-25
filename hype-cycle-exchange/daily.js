@@ -382,17 +382,17 @@
   }
 
   /* ---------- actions ---------- */
-  function say(t, kind){ const el = $("dMsg"); el.textContent = t; el.className = "msg" + (kind ? " " + kind : ""); }
+  function say(t, kind, btn){ const el = $("dMsg"); el.textContent = t; el.className = "msg" + (kind ? " " + kind : ""); if (H.why) H.why(btn, t); }
   function trade(t, dir, btn){
     if (S.phase !== "trade") return;
     const q = Math.floor(Number($("dQty").value));
-    if (!(q >= 1)){ say("Enter a whole number of shares, 1 or more.", "err"); return; }
+    if (!(q >= 1)){ say("Enter a whole number of shares, 1 or more.", "err", btn); return; }
     const p = prices(), px = p[t]; if (!(px > 0)) return;
     const held = S.pos[t] || 0, next = held + dir * q, cash = S.cash - dir * q * px;
-    if (cash < -.005){ say("Not enough cash. You can buy up to " + Math.floor(S.cash / px) + " shares of " + t + ".", "err"); return; }
+    if (cash < -.005){ say("Not enough cash. You can buy up to " + Math.floor(S.cash / px) + " shares of " + t + ".", "err", btn); return; }
     const trial = {...S.pos, [t]: next}, eq = value(p);
     const sx = G.secs.reduce((a, s) => a + Math.max(0, -(trial[s.t] || 0)) * p[s.t], 0);
-    if (sx > eq + .005){ say("That short is too big. Your shorts can't be worth more than your whole portfolio.", "err"); return; }
+    if (sx > eq + .005){ say("That short is too big. Your shorts can't be worth more than your whole portfolio.", "err", btn); return; }
     S.cash = r2(cash); if (next) S.pos[t] = next; else delete S.pos[t]; S.trades++;
     const verb = dir > 0 ? (held < 0 ? "Covered" : "Bought") : (held > 0 && next >= 0 ? "Sold" : "Shorted");
     say(verb + " " + q + " " + t + " at $" + px.toFixed(2) + ".", "ok");

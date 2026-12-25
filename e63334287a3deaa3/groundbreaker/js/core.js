@@ -17,9 +17,9 @@
     // Ines. m/s and seconds. Nothing here is instant: speed is built, and spent by turning, stopping and going through things
     hero: { hp: 200, radius: 0.42, regenDelay: 5, regen: 16,
       leap0: 13, leap: 58, leapT: 0.95,                     // a tap, a full wind-up, and how long that takes
-      hover: 12, rise: 10, sink: 13, hoverK: 2.4, stop: 1.55,   // stop: how hard she can stop. Not very
+      hover: 12, rise: 10, sink: 13, hoverK: 3.5, stop: 1.7,   // stop: how hard she can stop. Not very
       cruise: 48, boost: 138, brake: 20, push: 24, boom: 112,   // push: m/s gained a second with W held
-      turn: 2.3, turnFast: 0.72, slide: 5.2, slideFast: 2.1, turnCost: 0.42,   // slide: how fast her way follows her nose
+      turn: 2.95, turnFast: 0.74, slide: 5.2, slideFast: 2.1, turnCost: 0.42,   // slide: how fast her way follows her nose
       skimY: 6.5, skimV: 44, breakV: 34, cellCost: 6.5,
       jab: 15, end: 30, hay: 52, hayT: 0.8, ram: 46, chase: 34, clap: 34, clapR: 24, clapCool: 5, slam: 58, slamR: 12, reach: 9,
       launch: 46, launchHay: 84, launchChase: 74, dodge: 25, dodgeT: 0.36, dodgeCool: 0.55, rise1: 1.35 },   // rise1: seconds of holding on to get up

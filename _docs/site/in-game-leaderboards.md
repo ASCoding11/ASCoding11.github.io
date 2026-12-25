@@ -22,3 +22,7 @@ or press. A game's stats.js tag can override it: `data-board="off"`, a corner (`
 `bl`), or `data-board-in="<css selector>"` to put it inside a chosen element. A new game with a `#menu` needs
 nothing. The button is added inside frames too (the home page, phone page and party layer all open games in an
 iframe, which is how most people play); only the hidden stats sidecar frame has no stats.js of its own.
+
+**On a phone, `data-board-touch="<css selector>"`** puts the button and the Ranked switch inside that element (the end of a
+pause or start card) instead of floating in the corner. 2048, Gridpop, Melon Merge and Stackfall use it: their boards and
+buttons reach the corner, so the pills covered tiles and the Play button. On a computer nothing changes.

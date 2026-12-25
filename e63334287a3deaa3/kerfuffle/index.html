@@ -177,7 +177,9 @@ table.res tr.me td{background:rgba(46,230,255,.1)}
 .kb-panel .kb-label{font-weight:600}
 .kb-panel .cta{font-size:20px}
 .kb-panel .ghost{font-size:15px}
-body.touch .nokeys{display:none}
+body.touch .nokeys,body.touch .keys dt[data-kb]{display:none}   /* a phone has named buttons, not keys */
+body.touch .keys{grid-template-columns:1fr}
+body.touch .keys .tt{order:-1}
 @media (max-width:760px){
   .menu{background:rgba(11,13,26,.9)}
   .inner{margin:0 auto}
@@ -269,9 +271,9 @@ body.touch .nokeys{display:none}
             <dt data-kb="grb" data-kb-short data-kb-case="upper">U</dt><dd>Grab: goes straight through a shield, but an attack beats it and a miss leaves you open. While you hold on, Attack or Grab hits them and a direction throws them forward, back, up or down. Shield and Attack together grab too</dd>
             <dt data-kb="sup" data-kb-short data-kb-case="upper">O</dt><dd>Super, once your bar under your damage is full. It fills as you hit and get hit</dd>
             <dt class="nokeys" data-kb="left2 right2 up2 down2 atk2 spc2 shd2 smh2 grb2" data-kb-short data-kb-sep=" " data-kb-case="upper">← → ↑ ↓ , . / ; [</dt><dd class="nokeys">Player 2 (or a second set of keys when you play alone)</dd>
-            <dt>TOUCH</dt><dd>Stick under your left thumb, buttons under your right. Grab beats a shield</dd>
+            <dt class="tt">TOUCH</dt><dd class="tt">Stick under your left thumb, buttons under your right. Grab beats a shield</dd>
             <dt>GAMEPAD</dt><dd>A jump, X attack, B special, Y or the right stick smash, shoulders shield, left trigger grab, right trigger super</dd>
-            <dt>ESC</dt><dd>Pause</dd>
+            <dt class="nokeys">ESC</dt><dd class="nokeys">Pause</dd>
           </dl>
           <div class="row nokeys" style="margin-top:12px"><button class="ghost" id="keysMenu" type="button">Change keys</button></div>
           <p class="msg">The number by your name is the damage you have taken. The higher it is, the further each hit sends you. Fly off any side of the screen and you lose a life. Grab the corner of the stage to pull yourself back up.</p>
@@ -1322,7 +1324,7 @@ function stepFx(){
 //  Drawing. Everything is drawn in code on one canvas: no image files.
 // =====================================================================
 const cv=$('view');let ctx=cv.getContext('2d');
-let W=0,H=0,DPR=1,VY=0,VH=0,PADX=0,touchUI=matchMedia('(pointer:coarse)').matches;
+let W=0,H=0,DPR=1,VY=0,VH=0,PADL=0,PADR=0,CX=0,touchUI=matchMedia('(pointer:coarse)').matches;
 const cam={x:0,y:-150,z:.6};
 // Quality steps down by itself when frames take too long (see the loop): pixel ratio cap and how many particles.
 const QUAL={lvl:0,dpr:[2,1.5,1,.8],parts:[360,240,150,110],detail:[1,1,0,0],
@@ -1337,12 +1339,15 @@ function resize(){
   const portrait=touchUI&&H>W*1.05;
   VY=0;VH=portrait?Math.max(240,H-250):H;
   document.body.classList.toggle('portrait',portrait);
-  PADX=touchUI&&!portrait?Math.min(170,W*.19):0;   // sideways on a phone: keep the fight between the thumbs
+  // sideways on a phone: keep the fight between the stick and the nearest buttons (Super and Smash)
+  const sup=touchUI&&!portrait?parseFloat(getComputedStyle($('tSup')).right)||174:0;
+  PADL=sup&&sup-174+146;PADR=sup&&sup+58+8;
   bgCache.key='';
 }
 function camUpdate(snap){
   const B=stage.bl;let l=1e9,r=-1e9,t=1e9,b=-1e9,n=0;
-  const narrow=W<VH*.8,mx=narrow?120:200;   // an upright phone is narrow: frame tighter so fighters aren't tiny
+  const pad=mode==='attract'?0:PADL+PADR;CX=pad&&(PADL-PADR)/2;   // the middle of the space the buttons leave, from the middle of the screen
+  const narrow=W<VH*.8,mx=narrow||pad?120:200;   // a phone has little room: frame tighter so fighters aren't tiny
   for(const f of fighters){
     if(!active(f))continue;n++;
     const fx=clamp(f.x,B.l+80,B.r-80),fy=clamp(f.y,B.t+120,B.b-60);
@@ -1350,10 +1355,10 @@ function camUpdate(snap){
   }
   if(!n){l=-440;r=440;t=-420;b=140}
   // keep a good part of the stage in the picture so you can always tell where you are
-  const keep=narrow?.3:.5;l=Math.min(l,stage.l*keep);r=Math.max(r,stage.r*keep);b=Math.max(b,60);t=Math.min(t,-300);
+  const keep=narrow||pad?.3:.5;l=Math.min(l,stage.l*keep);r=Math.max(r,stage.r*keep);b=Math.max(b,60);t=Math.min(t,-300);
   // the score panels cover a band (bottom on computers, top on phones): frame the fight in what's left
   const u=clamp(Math.min(W/900,H/560),.62,1.8),hud=mode==='attract'||!fighters.length?0:touchUI?-(50*u+12+safeT):(68*u+16+safeB),vh=VH-Math.abs(hud);
-  let z=clamp(Math.min((W-PADX*2)/(r-l),vh/(b-t)),Math.min(W/(narrow?1500:2300),vh/1350),Math.min(W/(narrow?720:950),vh/600));
+  let z=clamp(Math.min((W-pad)/(r-l),vh/(b-t)),Math.min(W/(narrow?1500:pad?2600:2300),vh/1350),Math.min(W/(narrow?720:950),vh/600));
   let tx=(l+r)/2,ty=(t+b)/2+hud/2/z;
   if(cine){const k=clamp(cine.t/30,0,1)*.75;tx=lerp(tx,cine.x,k);ty=lerp(ty,cine.y,k);z*=1+.55*k}
   const k=snap?1:.1;
@@ -1362,7 +1367,7 @@ function camUpdate(snap){
 const rr=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};   // steady "random" number for decoration n
 function worldTf(){
   const z=cam.z,s=shake*shake*.04,sx=s?rand(-s,s):0,sy=s?rand(-s,s):0;
-  ctx.setTransform(DPR*z,0,0,DPR*z,DPR*(W/2-cam.x*z+sx),DPR*(VY+VH/2-cam.y*z+sy));
+  ctx.setTransform(DPR*z,0,0,DPR*z,DPR*(W/2+CX-cam.x*z+sx),DPR*(VY+VH/2-cam.y*z+sy));
 }
 const oval=(x,y,rx,ry,rot)=>{ctx.beginPath();ctx.ellipse(x,y,Math.max(.01,rx),Math.max(.01,ry),rot||0,0,TAU)};
 function rrect(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
@@ -2309,7 +2314,7 @@ function drawHud(t){
   // fighters off the edge of the screen get a bubble pointing at them
   if(mode!=='attract')for(const f of fighters){
     if(!active(f)||f.state==='respawn')continue;
-    const sx=W/2+(f.x-cam.x)*cam.z,sy=VY+VH/2+(f.y-f.C.hh/2-cam.y)*cam.z;
+    const sx=W/2+CX+(f.x-cam.x)*cam.z,sy=VY+VH/2+(f.y-f.C.hh/2-cam.y)*cam.z;
     if(sx>-10&&sx<W+10&&sy>-10&&sy<VY+VH+10)continue;
     const bx=clamp(sx,36,W-36),by=clamp(sy,36+VY,VY+VH-36),a=Math.atan2(sy-by,sx-bx);
     ctx.fillStyle=f.col;ctx.beginPath();ctx.moveTo(bx+Math.cos(a)*36,by+Math.sin(a)*36);ctx.lineTo(bx+Math.cos(a+.5)*23,by+Math.sin(a+.5)*23);ctx.lineTo(bx+Math.cos(a-.5)*23,by+Math.sin(a-.5)*23);ctx.closePath();ctx.fill();

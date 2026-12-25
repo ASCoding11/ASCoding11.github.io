@@ -97,7 +97,7 @@
         [['enforcer', -6, -52], ['shotgunner', -2, -50], ['enforcer', 4, -54], ['sentry', -9, -58], ['marksman', 27.5, -36, 13, 29.6, -15.6]],   // (the marksman: behind the north terrace's balustrade or between two of the porch's columns, whichever you are not beside)
         [['elite', 28, -14, 13], ['elite', 28, -26, 13], ['gunner', 31.2, -20, 13], ['elite', 20, -12, 9.5]]
       ];
-      if (RP.settings.difficulty !== 'hard') { m.waves[1].splice(0, 1, ['sentry', -6, -52]); m.waves[2].splice(3, 1, ['enforcer', 20, -12, 9.5]); }   // (a little less in the second and third fights, where nearly all falls were)
+      if (RP.settings.difficulty !== 'hard') { m.waves[1].splice(0, 1, ['sentry', -6, -52]); m.waves[2].splice(1, 3, ['enforcer', 20, -12, 9.5], ['gunner', 31.2, -20, 13], ['elite', 28, -26, 13]); }   // (a little less in the second and third fights, where nearly all falls were: and one of the elite at a time in the last)
       m.waves[0].late = 3; m.waves[1].late = m.waves[2].late = 2; m.waves[1].gap = RP.settings.difficulty === 'hard' ? 14 : 24; m.waves[2].gap = 22;   // (the fights build up: the second half of them comes `gap` s after the first, or once the first are nearly all down)
       // with you up at the porch already, they come for it across the square instead
       m.waves[2].alt = [['elite', 8, -12, 5], ['elite', 8, -30, 5], ['gunner', 1, -21, 5], ['elite', -4, -28, 5]]; m.waves[2].alt.late = 2; m.waves[2].alt.gap = 22;
@@ -136,13 +136,20 @@
     RP.Alert.set(Math.max(RP.Alert.level, 2 + i));
   }
   // a breath between two fights: time to reload, heal and find a place before the next men come
-  function nextWave(m, i) { m.next = { i: i, t: m.from === i + 1 ? 2.5 : 5 }; }
+  // (9 s off Hard: long enough for all of your health to come back, and with your armour shot away there is a vest near you to run for)
+  var VESTS = [[-14.4, -10, 5], [9, -38.4, 5], [10.4, -6, 5]];
+  function nextWave(m, i) {
+    var again = m.from === i + 1, hard = RP.settings.difficulty === 'hard', P = RP.G.player; m.next = { i: i, t: again ? 2.5 : hard ? 5 : 9 }; if (again || hard || P.armour > 50) return;
+    var v = VESTS.map(function (q) { return [q, Math.hypot(q[0] - P.pos.x, q[1] - P.pos.z)]; }).sort(function (a, b) { return a[1] - b[1]; })[0][0]; pickup('armour', v[0], v[1], v[2]);
+    RP.emit('sub', 'Radio: More of them on the way. There is a vest near you, the blue mark on your map.', 5);
+  }
   // they run in from somewhere you can't see, the marksman to a post of his own (one of two: never the one beside you)
   function comes(w) {
     var P = RP.G.player.pos, far = w[4] == null ? 1 : Math.hypot(w[1] - P.x, w[2] - P.z) - Math.hypot(w[4] - P.x, w[5] - P.z), other = w[4] != null && (Math.abs(far) > 12 ? far < 0 : Math.random() < 0.5);
     var g = RP.AI.arrive(w[0], { x: other ? w[4] : w[1], z: other ? w[5] : w[2], y: w[3] }, { post: w[0] === 'marksman' });
     // off Hard they aim less well in the second and third fights, the marksman least: he shoots over every wall in the square
-    if (RP.settings.difficulty !== 'hard' && RP.G.mission.step > 1) g.ty = Object.assign({}, g.ty, w[0] === 'marksman' ? { acc: 0.35, react: 1.6 } : { acc: g.ty.acc * 0.65 });
+    if (RP.settings.difficulty !== 'hard' && RP.G.mission.step > 1) g.ty = Object.assign({}, g.ty, w[0] === 'marksman' ? { acc: 0.35, react: 1.6 } : { acc: g.ty.acc * (RP.G.mission.step > 2 ? 0.5 : 0.65) });
+    if (RP.settings.difficulty !== 'hard' && w[0] === 'marksman') g.snipe = { t: M.lerp(2.2, 3, Math.random()) };   // (time to find a wall once he is at his post)
     return g;
   }
   // done when they are all down; how many are left stands under the objective, and the marker leads to the last two

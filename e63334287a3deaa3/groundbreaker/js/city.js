@@ -52,6 +52,8 @@
     return mat;
   };
 
+  GB.R.early.push(function () { var b = new Buf(); b.box(0, 0, 0, 1, 1, 1, [1, 1, 1], 0); var m = new T.Mesh(b.geo(), C.mat()); m.receiveShadow = true; return m; });
+
   // ------------------------------------------------------------------ writing triangles
   function Buf() { this.p = []; this.n = []; this.f = []; this.c = []; this.i = []; }
   // four corners counted round, a normal, the wall coordinates of each corner, style and kind

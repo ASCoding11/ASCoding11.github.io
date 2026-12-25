@@ -53,6 +53,7 @@
   N.init = function (el) {
     host = el; if (!host || !SR.touch) return; host.innerHTML = '<div id="tStick"><div id="tKnob"></div></div>';
     for (var s in SETS) sets[s] = SETS[s].map(function (d) { return button(d); }); sets.top = TOP.map(function (d) { return button(d, true); }); for (s in sets) sets[s].forEach(function (b) { host.appendChild(b.el); });
+    SR.on('lang', function () { for (var s in sets) sets[s].forEach(function (b) { b.el.setAttribute('aria-label', SR.t(b.d[2] || (b.d[0] === 'pause' ? 'Pause' : 'Show the way'))); if (b.text) b.text.textContent = SR.t(b.lab); }); });
     place(); window.addEventListener('resize', place); window.addEventListener('orientationchange', function () { setTimeout(place, 250); });
   };
   function want(P) { if (!P) return ''; if (SR.Build && SR.Build.cur) return 'job'; if (G.cine) return N.skip === false ? '' : 'cine'; if (P.dead) return ''; return SETS[P.kind] ? P.kind : ''; }

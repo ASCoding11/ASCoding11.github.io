@@ -129,9 +129,14 @@ from the second line of the goal box, the cave, and the menu. New bones only go 
 with a drawing in `bones.js` and its Spanish in `es.js`.
 
 **The Golden Headframe** (`D.TOWER`, `S.tower`) is the goal that never runs out: it opens with the last mine, each
-floor is +10% on every sale for good and costs 1.25 times the last (from $5e52), it stays when cashing in, it stands
-beside the warehouse (`A.tower`: six floors drawn, the flag says how many there are), and it is bought from the sign
-under a finished mine or its card in Mines.
+floor is +10% on every sale for good and every fifth one +75% (`core.towerAdd`, worked out from the number of floors,
+nothing else is saved), a floor costs 1.25 times the last (from $5e52), it stays when cashing in, and it is bought from
+the sign under a finished mine or its card in Mines. The goal box, the sign and the card say when the +75% comes. With
++10% alone (until December 2026) it died out: four floors a visit on day 10, one every second visit on day 13, and
+slower from there. Now it is one to nine a visit until day 43 at least, with a cash-in every three or four days. Mind both
+ends when changing it: +50% dies out too, only later, and x2 runs away, because Stars come on top (50 floors a visit
+within a week). It stands beside the warehouse (`A.tower`: up to six storeys drawn, the flag says how many floors there
+are): from the sixth on each floor paints one storey in the next colour, and the fifth of them finishes it.
 
 **Managers** are all bought: each shaft its own (`mult·60·9^i`), the lift operator (`mult·100`) and the minecart
 driver (`mult·150`); every manager has a timed power (Dig Rush, Express, Hustle: ×2 speed for 30 s, 3 min cooldown).
@@ -326,7 +331,7 @@ Only the player's presses count, never a manager, a hired hand, the foreman or t
 minutes** of x2, as an ad does, and all three a tenth of the Stars the next cash-in would give, at least 1 (what
 longer boosts do to the pace is at the top of `js/jobs.js`).
 
-**Tests:** `node e63334287a3deaa3/motherlode/test.js` (527 checks, including gold veins, what a cash-in gives, keeps and says,
+**Tests:** `node e63334287a3deaa3/motherlode/test.js` (530 checks, including gold veins, what a cash-in gives, keeps and says,
 the Foreman's four rules in the very situations that used to go wrong, today's jobs, the dig (when bones come, the
 order of its three jobs, that every bone can be done, how long one takes, the save), a finished mine's 25%, the goal
 box and where toasts go, a tune per mine, every bone drawn, a save's age through the real `Tycoon.store`, boosts

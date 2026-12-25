@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/e63334287a3deaa3/earlytap.js"></script> <!-- taps on the menu count while the game loads (see README) -->
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
 <script src="es.js"></script> <!-- Stringwatch's Spanish words -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -162,10 +163,12 @@ body.touch .touchonly{display:revert!important}
 @media (max-height:520px){
   #map{width:230px;height:200px;bottom:calc(72px + var(--sab))}
   #map .mb{width:42px;height:30px;font-size:14px}
-  #camTag{top:calc(48px + var(--sat));left:auto;right:max(160px,var(--sar))}
+  #camTag{top:calc(122px + var(--sat))}
   #clock,#pw{top:calc(48px + var(--sat))}
+  #pw{right:auto;left:calc(100px + max(12px,var(--sal)))}   /* beside the clock: on the right the camera map covered it */
   #lightsUp{left:auto;right:calc(240px + var(--sar));transform:none}
 }
+@media (max-height:330px){#map{height:178px}}
 /* Upright phone: the three middle buttons get their own row above the door buttons */
 @media (max-aspect-ratio:1/1) and (max-width:760px){
   #ctl{flex-wrap:wrap}
@@ -174,6 +177,7 @@ body.touch .touchonly{display:revert!important}
   #lightsUp{bottom:calc(360px + var(--sab))}
   .card h2{font-size:26px}
   #title h2{font-size:36px}
+  #toast{top:calc(118px + var(--sat));width:max-content;max-width:88vw}   /* under the clock and the power, not over them */
 }
 @media (prefers-reduced-motion:reduce){#pw.low #pwv,#rec{animation:none}}
 </style>
@@ -1013,10 +1017,18 @@ function hold(id, fn) {
 hold('bLL', function (on) { light(-1, on); });
 hold('bLR', function (on) { light(1, on); });
 hold('bCrank', function (on) { crank(on); });
-$('bDL').addEventListener('click', function () { door(-1); });
-$('bDR').addEventListener('click', function () { door(1); });
-$('bV').addEventListener('click', vent);
-$('bCams').addEventListener('click', function () { cams(); });
+// A phone sends no click for a second finger, so with a thumb holding Light the shutter did nothing. A touch acts as it lands,
+// and the click that may follow it is skipped; a mouse or the keyboard still clicks.
+function tapBtn(id, fn) {
+  var el = $(id), skip = 0;
+  el.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'touch' || el.disabled) return; skip = 1; audio(); fn(); });
+  ['pointerup', 'pointercancel'].forEach(function (n) { el.addEventListener(n, function () { setTimeout(function () { skip = 0; }, 400); }); });
+  el.addEventListener('click', function () { if (skip) { skip = 0; return; } fn(); });
+}
+tapBtn('bDL', function () { door(-1); });
+tapBtn('bDR', function () { door(1); });
+tapBtn('bV', function () { vent(); });
+tapBtn('bCams', function () { cams(); });
 var KEYS = {};
 window.addEventListener('keydown', function (e) {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
