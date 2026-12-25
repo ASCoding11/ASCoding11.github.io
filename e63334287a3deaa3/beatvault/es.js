@@ -59,6 +59,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Copy this code and send it to a friend. They paste it under Made here → Paste a code.': 'Copia este código y mándaselo a alguien. Lo pega en Hechos acá → Pegar un código.',
   'Paste a level code someone shared with you.': 'Pega el código de un nivel que te compartieron.',
   'That code is damaged: part of it is missing or changed.': 'Ese código está dañado: le falta una parte o cambió.',
+  'Geometry Run stage': 'Escenario de Geometry Run',
   "That doesn't look like a Geometry Run level code.": 'Eso no parece un código de nivel de Geometry Run.',
   // editor
   'My level': 'Mi nivel', '‹ Levels': '‹ Niveles', 'Level name': 'Nombre del nivel', 'Song': 'Canción', 'Starting form': 'Forma inicial',
