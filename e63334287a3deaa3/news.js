@@ -117,6 +117,13 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.9', title: 'Handwriting Typewriter keeps your accents and symbols', kind: 'fix',
+     tags: ['Handwriting Typewriter'], items: [
+      'Accents show up now, so café and résumé look right.',
+      'Math and symbols work too: x², ½, ×, ÷, brackets and arrows, drawn to match your handwriting.',
+      'Typing stays quick in long essays.',
+      'If a character can\'t be drawn, the page tells you which one.',
+      'You can add your own $ % + = / * and # under My letters.']},
     {date: '2026-12-25', version: '2.233.8', title: 'Lokop: calmer with reduced motion', kind: 'fix',
      tags: ['Lokop'], items: [
       'If your device is set to reduce motion, the screen no longer shakes or flashes on hits and parries.']},

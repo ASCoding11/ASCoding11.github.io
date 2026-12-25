@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Handwriting Typewriter keeps your accents and symbols": "Handwriting Typewriter conserva tus acentos y símbolos",
+    "Handwriting Typewriter": "Handwriting Typewriter",
+    "Accents show up now, so café and résumé look right.": "Los acentos ya aparecen, así que café y résumé se ven bien.",
+    "Math and symbols work too: x², ½, ×, ÷, brackets and arrows, drawn to match your handwriting.": "También funcionan las matemáticas y los símbolos: x², ½, ×, ÷, corchetes y flechas, dibujados a juego con tu letra.",
+    "Typing stays quick in long essays.": "Escribir sigue siendo rápido en ensayos largos.",
+    "If a character can't be drawn, the page tells you which one.": "Si un carácter no se puede dibujar, la página te dice cuál es.",
+    "You can add your own $ % + = / * and # under My letters.": "Puedes añadir tus propios $ % + = / * y # en My letters.",
     "Lokop: calmer with reduced motion": "Lokop: más calma con movimiento reducido",
     "If your device is set to reduce motion, the screen no longer shakes or flashes on hits and parries.": "Si tu dispositivo está configurado para reducir el movimiento, la pantalla ya no tiembla ni destella con los golpes y las paradas.",
     "Lokop": "Lokop",
