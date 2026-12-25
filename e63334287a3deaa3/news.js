@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.193', title: 'Docket and Prompted work with no internet', kind: 'feature',
+     items: [
+      'Open Docket or Prompted once, and they open again on that device with no signal. Tasks and essays you add there are kept.',
+      'Canvas Wrapped\'s sample, Harvest Steps and Project Daedalus open without internet too.']},
     {date: '2026-12-24', version: '2.192', title: 'Sky Duel: play with a controller', kind: 'feature',
      tags: ['Sky Duel'], items: [
       'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',

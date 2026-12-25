@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Docket and Prompted work with no internet": "Docket y Prompted funcionan sin internet",
+    "Open Docket or Prompted once, and they open again on that device with no signal. Tasks and essays you add there are kept.": "Abre Docket o Prompted una vez y se volverán a abrir en ese dispositivo sin señal. Las tareas y los ensayos que añadas se guardan.",
+    "Canvas Wrapped's sample, Harvest Steps and Project Daedalus open without internet too.": "La muestra de Canvas Wrapped, Harvest Steps y Project Daedalus también se abren sin internet.",
     "Sky Duel: play with a controller": "Sky Duel: juega con un control",
     "Sky Duel": "Sky Duel",
     "Plug in an Xbox, PlayStation or Nintendo controller and play, menus included": "Conecta un control de Xbox, PlayStation o Nintendo y juega, también en los menús",
