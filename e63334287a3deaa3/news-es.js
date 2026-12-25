@@ -7,6 +7,12 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Long Hunt: from the menu to the hide much faster": "Long Hunt: del menú al puesto mucho más rápido",
+    "Long Hunt": "Long Hunt",
+    "The menu opens in about a third of the time it took on a slow phone.": "El menú se abre en un tercio del tiempo que tardaba en un teléfono lento.",
+    "The valley for a hunt gets ready while you read about it, so Start gets you to the hide sooner.": "El valle de cada cacería se prepara mientras lees sobre ella, así que al tocar Empezar llegas antes al puesto.",
+    "The hunt runs at the same speed on slow phones as on fast computers.": "La cacería va a la misma velocidad en teléfonos lentos que en computadoras rápidas.",
+    "Pausing or reading a page rests your phone instead of drawing the valley behind it.": "Al pausar o leer una página, tu teléfono descansa en vez de dibujar el valle de fondo.",
     "Tower Defense: play with a controller": "Tower Defense: juega con un control",
     "Tower Defense": "Tower Defense",
     "Drag a tower from its button straight onto the grass": "Arrastra una torre desde su botón directo al pasto",

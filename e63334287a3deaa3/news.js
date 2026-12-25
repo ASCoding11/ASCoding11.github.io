@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.230.1', title: 'Long Hunt: from the menu to the hide much faster', kind: 'fix',
+     tags: ['Long Hunt'], items: [
+      'The menu opens in about a third of the time it took on a slow phone.',
+      'The valley for a hunt gets ready while you read about it, so Start gets you to the hide sooner.',
+      'The hunt runs at the same speed on slow phones as on fast computers.',
+      'Pausing or reading a page rests your phone instead of drawing the valley behind it.']},
     {date: '2026-12-24', version: '2.230', title: 'Tower Defense: play with a controller', kind: 'feature',
      tags: ['Tower Defense'], items: [
       'Drag a tower from its button straight onto the grass',
