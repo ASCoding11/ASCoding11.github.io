@@ -587,7 +587,7 @@
   // builds one by itself and throws it away: { shell, detail: triangles, top: metres, box: [x0, z0, x1, z1] of the shell, ms: the slowest piece, error }; tests/landmarks-each.js asks it of all
   L.weigh = function (o) {
     var r = { id: o.id, local: !!o.local, shell: 0, detail: 0, ms: 0, error: null }, k; [[o.shell], [].concat(o.detail || [])].forEach(function (F, n) {
-      k = new Kit(o, 0); F.forEach(function (fn) { var t = performance.now(); try { k.at(); k.flood = null; fn.call(o, k); } catch (e) { r.error = r.error || String(e && e.stack || e).slice(0, 300); } r.ms = Math.max(r.ms, performance.now() - t); }); r[n ? 'detail' : 'shell'] = k.X.length / 3; if (n) r.solids = k.solids; else { r.top = 0; r.box = [1e9, 1e9, -1e9, -1e9]; for (var j = 0; j + 2 < k.P.length; j += 3) { r.top = Math.max(r.top, k.P[j + 1]); r.box = [Math.min(r.box[0], k.P[j]), Math.min(r.box[1], k.P[j + 2]), Math.max(r.box[2], k.P[j]), Math.max(r.box[3], k.P[j + 2])]; } }
+      k = new Kit(o, 0); F.forEach(function (fn) { var t = performance.now(); try { k.at(); k.flood = null; fn.call(o, k); } catch (e) { r.error = r.error || String(e && e.stack || e).slice(0, 300); } r.ms = Math.max(r.ms, performance.now() - t); }); r[n ? 'detail' : 'shell'] = k.X.length / 3; if (n) r.solids = k.solids; else { r.top = 0; r.box = [1e9, 1e9, -1e9, -1e9]; for (var j = 0; j < k.n * 3; j += 3) { r.top = Math.max(r.top, k.P[j + 1]); r.box = [Math.min(r.box[0], k.P[j]), Math.min(r.box[1], k.P[j + 2]), Math.max(r.box[2], k.P[j]), Math.max(r.box[3], k.P[j + 2])]; } }
       for (var i = 0; i < k.n * 3; i++) if (!isFinite(k.P[i])) { r.error = r.error || 'a corner that is not a number'; break; }
     }); return r;
   };

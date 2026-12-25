@@ -93,13 +93,14 @@
     if (y.kit) { for (var id in y.kit.inv) { var k = y.kit.inv[id]; RP.Player.give(p, id, 0); if (p.inv[id]) { p.inv[id].mag = +k[0] || 0; p.inv[id].reserve = +k[1] || 0; if (k[2]) p.inv[id].mods = k[2]; } } if (p.inv[y.kit.cur]) RP.Player.equip(p, y.kit.cur, true); }
     p.armour = M.clamp(+y.armour || 0, 0, TU.maxArmour); RP.Cam.reset(p); G.running = true; G.paused = false; S.run('start', how); return p;
   }
+  Game.told = function () { try { sessionStorage.removeItem('slickwater:why'); } catch (e) {} if (RP.Report) RP.Report.told = true; };   // you play again: the title needn't say any more why the page went away
   Game.play = function (how) {
     RP.Audio.init(); var y = you(), first = RP.missions.order[0], go; if (how === 'new') { if (saved()) RP.save.cash = 0; ['x', 'z'].forEach(function (k) { y[k] = null; }); y.kit = null; y.hp = 100; y.armour = 0; y.who = 'jonah'; RP.save.story = null; RP.part('story', { done: {}, cur: null }); y.h = 12.5; }
     if (y.x != null && shut(y.x, y.z)) { var g = RP.PLACES.garage, gd = g.door; y.x = gd ? gd[0] : g.x; y.z = gd ? gd[1] : g.z; y.y = null; y.yaw = gd ? gd[2] : 0; }
     var at = y.x == null ? RP.PLACES[first && RP.missions.list[first].at] || RP.PLACES.garage : { x: y.x, y: y.y, z: y.z, yaw: y.yaw }, cur = (RP.save.story || {}).cur; if (cur && !RP.missions.list[cur.id]) cur = null; go = cur || y.x == null && first && { id: first, step: 0 };
     var back = how !== 'new' && RP.Run.saved(); if (back) { at = back.cp; if (isFinite(back.cp.h)) y.h = back.cp.h; }   // (in the middle of a job: from its last checkpoint, as after 'Try again')
     RP.Clock.set(y.h); showScreen(null); $('hud').hidden = false; G.running = true; G.paused = false; if (!RP.test) lockPointer(); RP.Run.fresh();
-    try { sessionStorage.removeItem('slickwater:why'); } catch (e) {} if (RP.Report) RP.Report.told = true; return Game.go(at, { fresh: true, first: true, warm: !warmed, wait: go && RP.Run.cast(go.id), then: function (p) { if (how === 'load') p.hp = M.clamp(+y.hp || 100, 40, TU.maxHealth); sound(); if (back) RP.Run.resume(back); else if (go) RP.Run.start(go.id, go.step || 0); else RP.emit('alert', RP.Alert.level); } });
+    Game.told(); return Game.go(at, { fresh: true, first: true, warm: !warmed, wait: go && RP.Run.cast(go.id), then: function (p) { if (how === 'load') p.hp = M.clamp(+y.hp || 100, 40, TU.maxHealth); sound(); if (back) RP.Run.resume(back); else if (go) RP.Run.start(go.id, go.step || 0); else RP.emit('alert', RP.Alert.level); } });
   };
   var warmed = false;
   // the people the game will open with (nothing else took as long after New game), fetched while you read the title

@@ -117,7 +117,7 @@
     if (m.roofs.n) t.roofs = add(RP.Ground.roofs(m.roofs, tall));
     if (m.ground.n) t.ground = add(RP.Ground.ground(m.ground, flat));
     if (m.marks.n) t.marks = add(RP.Ground.marks(m.marks, flat));
-    C.root.add(g); g.updateMatrixWorld(true); C.tiles[k] = t; FLAT[slot(t.tx, t.tz)] = t; C.count++;
+    C.root.add(g); g.updateMatrixWorld(true); C.tiles[k] = t; FLAT[slot(t.tx, t.tz)] = t; C.count++; if (RP.Far && RP.Far.tile) RP.Far.tile(t);
     // trees, street furniture, yards, paint and the rest of them take 30 to 100 ms for a tile: far off one or two of them a frame, so driving doesn't stutter; near you, behind a dark
     // picture and while loading all at once. What is told counts as missing until then, and nothing of it is 'near' before (collide.js waits for t.told)
     var f = RP.G.focus; t.d = f ? dist(k, f.x, f.z) : 0; news.push({ t: t, tell: C.teller('tile', t) }); if (!f || !RP.G.running || RP.G.loading || RP.Landmarks && RP.Landmarks.now || C.count < 9 || t.d < 150) while (news.length) one();

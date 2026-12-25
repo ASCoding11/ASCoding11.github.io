@@ -58,20 +58,21 @@
   function put(b) {
     if (!b.walls) build(b); var A = b.walls.geometry.getAttribute('aSeg').data.array, dst = new Uint32Array(A.buffer), i16 = new Int16Array(A.buffer), u8 = new Uint8Array(A.buffer), I = b.roofs.geometry.index.array, n = 0, ni = 0, x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9, y1 = 4;
     b.list.forEach(function (s) {
-      s.far = s.want; if (!s.far) { if (!s.walls) stand(s); if (s.dirty) fill(s); return; } if (s.walls) lift(s); s.fresh = false; if (!s.nw) return; write(s, dst, n, I, ni, s.v0);
+      s.far = s.want; if (!s.far) { if (!s.walls) stand(s); if (s.dirty) fill(s); return; } if (s.walls) lift(s); s.fresh = s.soon = false; if (!s.nw) return; write(s, dst, n, I, ni, s.v0);
       for (var i = n, ox = (s.x - b.x) * 16, oz = (s.z - b.z) * 16; i < n + s.nw; i++) { var o = i * 16; i16[o] = (i16[o] >> 1) + ox; i16[o + 1] = (i16[o + 1] >> 1) + oz; i16[o + 2] = (i16[o + 2] >> 1) + ox; i16[o + 3] = (i16[o + 3] >> 1) + oz; u8[i * 32 + 29] |= 8; }
       n += s.nw; ni += s.ni; x0 = Math.min(x0, s.x - b.x - 560); x1 = Math.max(x1, s.x - b.x + 560); z0 = Math.min(z0, s.z - b.z - 560); z1 = Math.max(z1, s.z - b.z + 560); y1 = Math.max(y1, s.top);
     });
     b.nw = n; b.ni = ni; b.t = clock; if (n) { b.box.min.set(x0, 0, z0); b.box.max.set(x1, y1, z1); b.box.getBoundingSphere(b.walls.geometry.boundingSphere); var R2 = b.roofs.geometry; R2.boundingBox.min.set(x0 / 2, 0, z0 / 2); R2.boundingBox.max.set(x1 / 2, y1, z1 / 2); R2.boundingBox.getBoundingSphere(R2.boundingSphere); } sent(b.walls, b.roofs, n, ni);
   }
   function at(tx, tz) { for (var i = 0; i < X.list.length; i++) { var s = X.list[i]; if (tx >= s.tx && tz >= s.tz && tx < s.tx + 4 && tz < s.tz + 4) return s; } return null; }
-  function changed(t) { var s = at(t.tx, t.tz); if (s) s.now = true; }
+  function changed(t) { var s = at(t.tx, t.tz); if (s) s.now = s.soon = true; }
+  X.tile = changed;   // (js/city/city.js calls it the moment a tile stands, before all the rest is told: else its houses are there twice meanwhile)
   X.again = function () { X.list.forEach(function (s) { s.now = true; }); };   // (a building was cut)
 
   var cutKey = -1;
   RP.sys.add('far', {
     order: 13,
-    init: function () { LOW = LOWS[R.qname] || LOWS.medium; C.on('tile', changed); C.on('drop', changed); },
+    init: function () { LOW = LOWS[R.qname] || LOWS.medium; C.on('drop', changed); },
     frame: function (dt) {
       var c = R.camera.position, i, s, n = 0, k; if (!asked) { if (C.count && !C.missing || !C.missing && (alone += dt || 0) > 4) {   // (out on the water there are no tiles to wait for)
         asked = true; C.work({ far: new URL('assets/city/far.bin?v=' + VERSION, document.baseURI).href, seen: C.seen }, add); } return; }
@@ -84,8 +85,8 @@
         s.want = X.joined && d > (s.far ? JOIN - 150 : JOIN); if (!s.far && s.dirty && !s.want) fill(s);
         X.walls += s.nw;
       }
-      // one block a frame: first where a square comes or goes, then where something in it changed (at most every other second)
-      var best = null, one; for (i = 0; i < B.length; i++) { var b = B[i], l = b.list, w = 0; for (k = 0; k < l.length; k++) { one = l[k]; if (one.want !== one.far) w = 3; else if (one.far && one.fresh && w < 2) w = clock - b.t > 2 ? 2 : 0; } if (w && (!best || w > best.w)) { best = b; b.w = w; } } if (best) put(best);
+      // one block a frame: first where a square comes or goes, then where something in it changed (at most every other second; four times a second where a tile came or went)
+      var best = null, one; for (i = 0; i < B.length; i++) { var b = B[i], l = b.list, w = 0; for (k = 0; k < l.length; k++) { one = l[k]; if (one.want !== one.far) w = 3; else if (one.far && one.fresh && w < 2) w = Math.max(w, clock - b.t > (one.soon ? 0.25 : 2) ? 2 : 0); } if (w && (!best || w > best.w)) { best = b; b.w = w; } } if (best) put(best);
       for (i = 0; i < X.list.length; i++) { s = X.list[i]; if (!s.far && s.dirty) fill(s); if (s.walls) s.walls.visible = s.nw > 0; s.roofs.visible = !s.far && c.y > 9 && s.ni > 0; }
       for (i = 0; i < B.length; i++) if (B[i].walls) { B[i].walls.visible = B[i].nw > 0; B[i].roofs.visible = c.y > 9 && B[i].ni > 0; }
     }

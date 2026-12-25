@@ -91,7 +91,7 @@
     $('jobMedals').innerHTML = (d.medals || []).map(function (m) { var w = RP.t(m.text), k = w.indexOf(': '), won = wonOf(id, m); return '<li' + (won ? ' class="on"' : '') + '>' + medal(won) + '<span><b>' + esc(k > 0 ? w.slice(0, k) : w) + '</b>' + (k > 0 ? ' ' + esc(w.charAt(k + 2).toUpperCase() + w.slice(k + 3)) : won ? '' : ' ' + esc(RP.t('Find out'))) + '</span></li>'; }).join('');
   }
   function playJob() {
-    var id = picked, at = id && RP.Run.place(RP.missions.list[id].at); if (!at) return; RP.Audio.init(); if (!G.running) { G.running = true; RP.Clock.set(Game().hour()); }
+    var id = picked, at = id && RP.Run.place(RP.missions.list[id].at); if (!at) return; RP.Audio.init(); Game().told(); if (!G.running) { G.running = true; RP.Clock.set(Game().hour()); }
     showScreen(null); G.paused = false; Game().lock(); Game().go(at, { fresh: true, wait: RP.Run.cast(id), then: function () { Game().sound(); RP.Run.start(id, 0); } });
   }
   // the title's dial turns until the number of the line you are on stands under the mark

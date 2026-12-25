@@ -90,7 +90,7 @@
   R.fail = function (why) { var mm = R.cur; if (!mm || G.over) return; G.over = true; R.why = why; RP.emit('mission', mm.id, 'fail', why); RP.after(1.1, function () { RP.Game.lost(why, mm.def); }); };
   // from the last checkpoint: the same mission starts again there, with what you carried
   R.retry = function () {
-    var c = R.cp, mm = R.cur, id = c ? c.id : mm && mm.id; if (!id) return; tidy('retry');
+    var c = R.cp, mm = R.cur, id = c ? c.id : mm && mm.id; if (!id) return; tidy('retry'); if (c) { S.cur = { id: id, step: c.step, cp: c }; RP.writeSave(); }   // (kept while the place loads: the page may go away just then)
     RP.Game.go(c || door(L[id].at) || G.player.pos, { fresh: true, then: function () { R.resume({ id: id, step: c ? c.step : 0, cp: c }); } });
   };
   // o: { id, step, cp } as the save has it (story.cur). You stand there already (Game.go): your health, what you carried and the time you had taken, then the step begins. First whoever it was: the two may have changed over since, and each has pockets of their own. Saves from before 25 December 2026 have no cp
