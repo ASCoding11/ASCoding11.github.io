@@ -2750,6 +2750,7 @@ const Net={
     this.j=Math.round(this.now());
     try{await withTimeout(this.refs.me.set(this.base()),10000,NET_BLOCKED)}
     catch(e){this.refs=null;throw new Error(e.message===NET_BLOCKED?NET_BLOCKED:'The database rules blocked the game ('+(e.code||e.message||'permission denied')+'). They need to allow rooms/'+PREFIX+'-… the same way they allow Rumble Karts rooms.')}
+    this.ackT=performance.now();
     if (window.NetKeep) this.refs.keep = NetKeep.hold(this.refs.me); else this.refs.me.onDisconnect().remove();
     const up=s=>{if(s.key!==this.uid)onNode(s.key,s.val())};
     this.refs.players.on('child_added',up);this.refs.players.on('child_changed',up);
@@ -2758,7 +2759,11 @@ const Net={
     clearInterval(this.beat);this.beat=setInterval(()=>{if(!this.refs)return;if(performance.now()-this.hbT>3000)this.upd({});if(G.hidden)onlineTick()},1000); // keeps ts fresh, and the host's rounds moving, even in a hidden tab
     try{if(!isPublic)history.replaceState(null,'','#'+room)}catch(e){}
   },
-  upd(o){if(!this.refs)return;o.ts=Math.round(this.now());this.hbT=performance.now();this.refs.me.update(o).catch(()=>{})},
+  // In touch: the database has answered something this page sent in the last 8 s. Without that it can't tell who is really
+  // still there, so it neither picks a host nor runs the round: it would play on alone and bring that round back with it.
+  ackT:0,sentAt(p){const t=performance.now(),a=()=>{this.ackT=Math.max(this.ackT,t)};p.then(a,a)},
+  inTouch(){return !this.others.size||performance.now()-this.ackT<8000},
+  upd(o){if(!this.refs)return;o.ts=Math.round(this.now());this.hbT=performance.now();this.sentAt(this.refs.me.update(o))},
   pubRS(rs){const s=JSON.stringify(rs);if(s===this.rsStr)return;this.rsStr=s;this.upd({rs:s,he:B.he})},
   live(uid){const o=this.others.get(uid);return !!o&&this.now()-o.ts<LIVE_MS},
   // Host: the live player with the highest host number (he) that carries a round state, else whoever has been here longest.
@@ -2769,7 +2774,8 @@ const Net={
   },
   leave(){
     clearInterval(this.beat);
-    if(this.refs){const r=this.refs;try{if(r.keep)r.keep();r.players.off();r.me.onDisconnect().cancel();r.me.remove()}catch(e){}}
+    // bye: gone for good, so the others needn't wait to see if we come back
+    if(this.refs){const r=this.refs;try{if(r.keep)r.keep();r.players.off();r.me.update({bye:1}).catch(()=>{});r.me.remove();r.me.onDisconnect().cancel()}catch(e){}}
     this.refs=null;this.room=null;this.others.clear();this.rsStr='';this.loaded=false;
     try{if(/^#dw-/.test(location.hash))history.replaceState(null,'',location.pathname)}catch(e){}
   }
@@ -2801,9 +2807,10 @@ function onNode(uid,v){
   if(!v||typeof v!=='object')return;
   const prev=Net.others.get(uid);
   const o={n:cleanName(v.n)||'Diver',c:hexOk(v.c)?v.c:'#888888',j:+v.j||+v.ts||0,ts:+v.ts||0,he:(typeof v.he==='number'&&isFinite(v.he)&&v.he>=0&&v.he<1e6)?v.he|0:0,rs:typeof v.rs==='string'&&v.rs.length<20000?v.rs:'',rsOk:false,a:typeof v.a==='string'?v.a.slice(0,80):'',rm:(typeof v.rm==='number'&&isFinite(v.rm))?v.rm|0:-1,lk:typeof v.lk==='string'?v.lk.slice(0,60):'',em:+v.em||0};
+  o.aAt=prev&&prev.a===o.a?prev.aAt:Net.now();   // when their answer got here
   if(o.rs){if(prev&&prev.rs===o.rs)o.rsOk=prev.rsOk;else{let p=null;try{p=JSON.parse(o.rs)}catch(e){}o.parsed=cleanRS(p);o.rsOk=!!o.parsed}}
   if(o.rsOk&&!o.parsed&&prev)o.parsed=prev.parsed;
-  Net.others.set(uid,o);
+  Net.others.set(uid,o);if(v.bye)B.bye.add(uid);else B.bye.delete(uid);
   if(o.rsOk&&o.he>B.maxHe)B.maxHe=o.he;
   if(!prev&&B.on&&performance.now()-B.joinedAt>2500&&Net.now()-o.ts<LIVE_MS)toast(o.n+' joined',1400);
   if(o.rsOk&&!B.host&&(uid===B.hostUid||!B.hostUid)&&o.rs!==B.rsSeen){B.rsSeen=o.rs;B.lastRS=o.parsed;applyRS(o.parsed)}
@@ -2821,8 +2828,8 @@ function onNodeGone(uid){Net.others.delete(uid);if(uid===B.hostUid)B.hostUid=nul
 //  Each human writes their answer in their own node: a = "<id>.<rn>|<text>|<t>" (t: their server-time stamp).
 // =====================================================================
 const BOT_NAMES=['Bubbles','Puffy','Spike','Captain Gill','Finnegan','Bloat','Nemo-ish','Pufferoo','Sir Inflates','Gulp','Squish','Fugu'];
-const B={on:false,host:false,hostUid:null,he:0,maxHe:0,rs:null,lastRS:null,rsSeen:'',joinedAt:0,dirty:true,myAns:'',myAnsRound:'',sent:'',bots:{},judgeAt:0,rid:-1,rn:-1,ph:'',seenRes:'',
-  reset(){Object.assign(this,{on:false,host:false,hostUid:null,he:0,maxHe:0,rs:null,lastRS:null,rsSeen:'',dirty:true,myAns:'',myAnsRound:'',sent:'',bots:{},judgeAt:0,rid:-1,rn:-1,ph:'',seenRes:''})}
+const B={on:false,host:false,hostUid:null,he:0,maxHe:0,rs:null,lastRS:null,rsSeen:'',joinedAt:0,dirty:true,myAns:'',myAnsRound:'',sent:'',bots:{},judgeAt:0,rid:-1,rn:-1,ph:'',seenRes:'',away:new Map(),bye:new Set(),
+  reset(){Object.assign(this,{away:new Map(),bye:new Set(),on:false,host:false,hostUid:null,he:0,maxHe:0,rs:null,lastRS:null,rsSeen:'',dirty:true,myAns:'',myAnsRound:'',sent:'',bots:{},judgeAt:0,rid:-1,rn:-1,ph:'',seenRes:''})}
 };
 // A party launch (party.js, Play together) opens a room named p + 6 characters from party.js's own alphabet. Those
 // rooms are for the party's people only: the bots box is off and locked there, whoever hosts.
@@ -2865,22 +2872,30 @@ function nameOf(id){if(id===Net.uid)return myName||'Diver';const o=Net.others.ge
 function colorOf(id){if(id===Net.uid)return myColor;const o=Net.others.get(id);if(o)return o.c;const rs=B.rs;if(rs&&rs.bots[id])return rs.bots[id].c;return '#888888'}
 const isBot=id=>/^b\d$/.test(id);
 function present(id){return id===Net.uid||Net.live(id)||(B.rs&&!!B.rs.bots[id])}
+// A locked phone, a dropped line or a reload is away, not gone: whoever is away stays in the match for AWAY_MS (a round
+// they don't answer is one puff, as for anyone). Somebody who pressed Leave is gone at once.
+const AWAY_MS=15000;
+function gone(id){
+  if(present(id)){B.away.delete(id);return false}
+  if(!B.away.has(id))B.away.set(id,performance.now());
+  return B.bye.has(id)||performance.now()-B.away.get(id)>AWAY_MS;
+}
 function lobbyRS(prev){return{id:prev?prev.id:0,rn:0,ph:'lobby',t0:Net.now(),dur:0,pl:[],pf:{},out:[],el:{},res:{},nm:{},pr:null,win:null,bots:{},bd:{},set:prev?prev.set:{bots:1},as:0,ans:{}}}
 function setRS(rs){B.rs=rs;if(B.host)Net.pubRS(rs);applyRS(rs)}
 function onlineTick(){
   if(!Net.refs||!B.on)return;
-  if(!Net.loaded||performance.now()-B.joinedAt<1800)return;
+  if(!Net.loaded||performance.now()-B.joinedAt<1800||!Net.inTouch())return;
   const h=Net.elect();
   if(h!==B.hostUid){B.hostUid=h;if(h===Net.uid)becomeHost();else if(B.host)stopHost();B.dirty=true}
   if(B.host)hostTick();
   if(B.dirty){B.dirty=false;if(G.scene==='lobby')renderLobby();if(G.scene==='brawl')renderFish()}
 }
 function becomeHost(){
-  B.host=true;B.he=B.maxHe+1;B.maxHe=B.he;
+  B.host=true;B.he=B.maxHe+1;B.maxHe=B.he;B.away.clear();B.judgeAt=0;
   const base=B.lastRS?Object.assign({},B.lastRS):lobbyRS(null);
   base.set={bots:$('botsChk').checked&&!partyRoom()?1:0};
   if(B.lastRS&&B.rs&&B.rs.id===base.id&&base.ph!=='lobby')toast('You\'re the host now',1600);
-  Net.rsStr='';setRS(base);
+  Net.rsStr='';setRS(base);if(base.ph==='round'&&base.pr)planBots(base);
 }
 function stopHost(){B.host=false;B.he=0;Net.rsStr='';Net.upd({rs:'',he:0})}
 
@@ -2917,6 +2932,7 @@ function pickBrawlPrompt(rs){
 // ---- host: the clock, bots and judging ----
 function hostTick(){
   const rs=B.rs;if(!rs)return;const t=Net.now();
+  for(const u of rs.pl)gone(u);   // keeps count of how long each has been away
   if(rs.ph==='lobby'){
     const n=liveIds().length;
     if(Net.isPublic){if(n>=2){if(!rs.as)setRS(Object.assign({},rs,{as:t+15000}));else if(t>=rs.as)startMatch()}else if(rs.as)setRS(Object.assign({},rs,{as:0}))}
@@ -2926,7 +2942,7 @@ function hostTick(){
   if(rs.ph==='round'){
     botsTick(rs,t);
     const alive=rs.pl.filter(u=>rs.out.indexOf(u)<0);
-    const answered=alive.every(u=>isBot(u)?!!B.bots[u]&&B.bots[u].done:(u===Net.uid?!!B.myAns:(Net.others.get(u)&&parseAns(Net.others.get(u).a,rs))!=null||!present(u)));
+    const answered=alive.every(u=>isBot(u)?!!B.bots[u]&&B.bots[u].done:(u===Net.uid?!!B.myAns:(Net.others.get(u)&&parseAns(Net.others.get(u).a,rs))!=null||gone(u)));
     // show who has answered
     const ans={};for(const u of alive)if(!isBot(u)&&(u===Net.uid?!!B.myAns:Net.others.get(u)&&parseAns(Net.others.get(u).a,rs)))ans[u]=1;
     const bd={};for(const u of alive)if(isBot(u)&&B.bots[u]&&B.bots[u].done)bd[u]=1;
@@ -2936,7 +2952,7 @@ function hostTick(){
     if(t>=end||(B.judgeAt&&t>=B.judgeAt)){B.judgeAt=0;judgeRound(rs)}
     return;
   }
-  if(rs.ph==='reveal'){if(t>=rs.t0+rs.dur){const alive=rs.pl.filter(u=>rs.out.indexOf(u)<0&&present(u));if(alive.length<=1)endMatch(rs,alive[0]||null);else beginCount(rs)}return}
+  if(rs.ph==='reveal'){if(t>=rs.t0+rs.dur){const alive=rs.pl.filter(u=>rs.out.indexOf(u)<0&&!gone(u));if(alive.length<=1)endMatch(rs,alive[0]||null);else beginCount(rs)}return}
   if(rs.ph==='over'){
     // A guest's rematch button writes rm = the finished match's id into their own node.
     let asked=false;for(const [k,v] of Net.others)if(v.rm===rs.id&&Net.live(k))asked=true;
@@ -2962,14 +2978,16 @@ function startRound(rs){
   const used=(rs.used||[]).concat([pr.q]).slice(-40);
   B.bots={};B.judgeAt=0;
   const n=Object.assign({},rs,{rn,ph:'round',t0:Net.now(),dur,pr,res:{},bd:{},ans:{},used});
-  // bots decide now what they'll do
-  const p=makePrompt(pr),ents=entriesOf(p);
+  planBots(n);setRS(n);
+}
+// bots decide now what they'll do (and again when somebody else takes the round over: the last host had their answers)
+function planBots(n){
+  B.bots={};const rn=n.rn,dur=n.dur,p=makePrompt(n.pr),ents=entriesOf(p);
   for(const u of n.pl){if(!isBot(u)||n.out.indexOf(u)>=0)continue;
     const fail=Math.random()<.1+rn*.02;
     let a='';const known=ents.filter(e=>e.core);if(!fail&&known.length){const bag=[];for(const e of known)for(let i=0;i<e.w*e.w;i++)bag.push(e);a=pick(bag).al[0]} // bots stick to the hand-written answers
     B.bots[u]={a,t:n.t0+rand(1500,Math.min(dur*.85,dur-800)),done:false};
   }
-  setRS(n);
 }
 function botsTick(rs,t){for(const u in B.bots){const b=B.bots[u];if(!b.done&&t>=b.t)b.done=true}}
 function parseAns(str,rs){ // "<id>.<rn>|<text>|<t>" for this round, or null
@@ -2997,7 +3015,7 @@ function judgeRound(rs){
     if(rs.out.indexOf(u)>=0)continue;
     if(isBot(u)){const b=B.bots[u];if(b&&b.done&&b.a)subs[u]={a:b.a,t:b.t}}
     else if(u===Net.uid){if(B.myAns)subs[u]={a:norm(B.myAns),t:B.myAnsT}}
-    else{const o=Net.others.get(u);if(!present(u))subs[u]={a:'',t:0,left:true};else if(o){const pa=parseAns(o.a,rs);if(pa)subs[u]=pa}}
+    else{const o=Net.others.get(u);if(gone(u))subs[u]={a:'',t:0,left:true};else if(o){const pa=parseAns(o.a,rs);if(pa){pa.t=Math.max(pa.t,o.aAt-3000);subs[u]=pa}}}   // who was first is their own clock's word, up to 3 s before it got here
   }
   const j=judge(rs,subs,Net.now());
   const popped=j.out.length-rs.out.length;
@@ -3190,7 +3208,7 @@ function renderLobby(){
   $('startBrawl').disabled=!canStart;$('startBrawl').hidden=Net.isPublic;
   let msg;
   if(Net.isPublic)msg=rs&&rs.as?'Starting in '+Math.max(0,Math.ceil((rs.as-Net.now())/1000))+'…':n>=2?'Starting soon…':'Waiting for one more player. Bots fill the rest.';
-  else if(B.host)msg=n>=2||bots?'Press Start when everyone is in.'+(n<4&&bots?' Bots fill the room to 4.':''):party?'Waiting for your party to join.':'Waiting for a friend, or tick the bots box.';
+  else if(B.host)msg=n<2&&bots?'Nobody else is in this room yet. Press Start to play the bots, or send friends the invite link.':n>=2?'Press Start when everyone is in.'+(n<4&&bots?' Bots fill the room to 4.':''):party?'Waiting for your party to join.':'Waiting for a friend, or tick the bots box.';
   else msg='Waiting for the host to start.';
   $('lbMsg').textContent=msg;
   $('copyInv').hidden=Net.isPublic;

@@ -821,15 +821,20 @@ const Net={
     this.j=Math.round(this.now());
     try{await withTimeout(this.refs.me.set(this.base()),10000,NET_BLOCKED)}
     catch(e){this.refs=null;throw new Error(e.message===NET_BLOCKED?NET_BLOCKED:'The database turned the game down ('+(e.code||e.message||'permission denied')+').')}
+    this.ackT=performance.now();
     if (window.NetKeep) this.refs.keep = NetKeep.hold(this.refs.me); else this.refs.me.onDisconnect().remove();
     const up=s=>{if(s.key!==this.uid&&isId(s.key))onNode(s.key,s.val())};
     this.refs.players.on('child_added',up);this.refs.players.on('child_changed',up);
     this.refs.players.on('child_removed',s=>{if(s.key!==this.uid)onNodeGone(s.key)});
     const players=this.refs.players;players.once('value',()=>{if(this.refs&&this.refs.players===players){this.loaded=true;tick()}});
   },
-  upd(o){if(!this.refs)return;o.ts=Math.round(this.now());this.hbT=performance.now();this.refs.me.update(o).catch(()=>{})},
-  leave(){
-    if(this.refs){const r=this.refs;try{if(r.keep)r.keep();r.players.off();r.me.onDisconnect().cancel();r.me.remove()}catch(e){}}
+  // In touch: the database has answered something this page sent in the last 8 s. Without that it can't tell who is really
+  // still there, so it neither picks a host nor runs the round: it would play on alone and bring that round back with it.
+  ackT:0,sentAt(p){const t=performance.now(),a=()=>{this.ackT=Math.max(this.ackT,t)};p.then(a,a)},
+  inTouch(){return !this.nodes.size||performance.now()-this.ackT<8000},
+  upd(o){if(!this.refs)return;o.ts=Math.round(this.now());this.hbT=performance.now();this.sentAt(this.refs.me.update(o))},
+  leave(bye){   // bye: they pressed Leave, so the others needn't wait to see if they come back
+    if(this.refs){const r=this.refs;try{if(r.keep)r.keep();r.players.off();if(bye)r.me.update({bye:1}).catch(()=>{});r.me.remove();r.me.onDisconnect().cancel()}catch(e){}}
     this.refs=null;this.nodes.clear();this.loaded=false;
   }
 };
@@ -864,7 +869,7 @@ function cleanRS(o){
 function newLobby(pub){return{id:1,ph:'lobby',pub:pub?1:0,set:Object.assign({},DEF_SET,{tp:[]}),sd:1,dk:0,rn:0,tn:0,dr:'',ord:[],oi:0,t0:0,ends:0,as:0,aw:'',wr:'',sc:{},gd:{},lt:{},kk:[],msg:0,hv:0}}
 
 const G={screen:'menu',room:null,isPublic:false,host:false,he:0,rs:null,hostUid:null,myGuessTn:-1,lastTn:-1,lastPh:'',seenMsg:new Map(),
-  mySeq:0,myMsgs:[],names:new Map(),avs:new Map(),muted:new Set(),myVk:'',myVt:'',lastTickSec:-1,sentWp:-1,sendRate:[],lastSent:'',seenGk:new Map(),seenVk:new Map(),seenVt:new Map(),roundShown:-1};
+  mySeq:0,myMsgs:[],names:new Map(),avs:new Map(),muted:new Set(),myVk:'',myVt:'',lastTickSec:-1,sentWp:-1,sendRate:[],lastSent:'',seenGk:new Map(),seenVk:new Map(),seenVt:new Map(),roundShown:-1,maxHe:0,away:new Map(),bye:new Set(),dr:null};
 let myAv=store.get('av',null)==null?-1:int(+store.get('av',''),0,1199,-1);if(myAv<0){myAv=Math.floor(Math.random()*12)*100+Math.floor(Math.random()*10)*10+Math.floor(Math.random()*10);store.set('av',myAv)}
 function myName(){return cleanName(store.get('name','')||'')}
 
@@ -875,6 +880,20 @@ function liveIds(){
   out.sort((a,b)=>a.j-b.j||(a.uid<b.uid?-1:1));
   return out;
 }
+// A locked phone, a dropped line or a reload is away, not gone: the game waits AWAY_MS for them before it goes on (or
+// ends) without them. Somebody who pressed Leave, or was voted out, is gone at once.
+const AWAY_MS=15000;
+function gone(uid){
+  if(isLive(uid)){G.away.delete(uid);return false}
+  if(!G.away.has(uid))G.away.set(uid,performance.now());
+  return G.bye.has(uid)||!!G.rs&&G.rs.kk.indexOf(uid)>=0||performance.now()-G.away.get(uid)>AWAY_MS;
+}
+function tooFew(rs,live){return live.length+Object.keys(rs.sc).filter(u=>!isLive(u)&&!gone(u)).length<2}
+// The artist: gone as above, or back on a freshly opened page, which no longer has this turn's word and picture.
+// Every page notes when this turn's artist joined (applyRS), so whoever is the host next can tell.
+const artistJ=rs=>rs.dr===Net.uid?Net.j:(Net.nodes.get(rs.dr)||{}).j||0;
+function noteArtist(rs){const d=G.dr;if(!d||d.tn!==rs.tn||d.ph!==rs.ph||rs.ph==='choose'||!d.j)G.dr={tn:rs.tn,ph:rs.ph,j:artistJ(rs)}}
+function artistGone(rs){noteArtist(rs);const j=artistJ(rs);return gone(rs.dr)||rs.ph==='draw'&&!!j&&j!==G.dr.j}
 const isLive=uid=>uid===Net.uid?!!Net.refs:(()=>{const v=Net.nodes.get(uid);return !!v&&Net.now()-v.ts<LIVE_MS&&(!G.rs||G.rs.kk.indexOf(uid)<0)})();
 const nameOf=uid=>uid===Net.uid?myName():(Net.nodes.get(uid)||{}).n||G.names.get(uid)||'Someone';
 const avOf=uid=>uid===Net.uid?myAv:(Net.nodes.has(uid)?Net.nodes.get(uid).av:(G.avs.get(uid)||0));
@@ -928,8 +947,8 @@ function hostTick(){
       }
       break;
     case'choose':{
-      if(live.length<2){toLobby(rs,1);ch=true;break}
-      if(!liveSet.has(rs.dr)){nextTurn(rs,live,now);ch=true;break}
+      if(tooFew(rs,live)){toLobby(rs,1);ch=true;break}
+      if(artistGone(rs)||now>=rs.ends&&!liveSet.has(rs.dr)){nextTurn(rs,live,now);ch=true;break}
       const n=rs.dr===Net.uid?null:Net.nodes.get(rs.dr);
       const picked=rs.dr===Net.uid?(G.myWord&&G.myWord.tn===rs.tn):(n&&n.wp&&+n.wp.split('|')[0]===rs.tn);
       if(picked||now>=rs.ends){
@@ -939,10 +958,11 @@ function hostTick(){
       break;}
     case'draw':{
       const T=rs.set.t*1000;
-      for(const p of live){if(p.uid===rs.dr||p.uid in rs.gd)continue;const ms=gkOf(p.uid,rs.tn);if(ms>=0){rs.gd[p.uid]=Math.min(ms,T);ch=true}}
+      // when they guessed is what their page says, but no more than 4 s before it got here
+      for(const p of live){if(p.uid===rs.dr||p.uid in rs.gd)continue;const ms=gkOf(p.uid,rs.tn);if(ms>=0){rs.gd[p.uid]=Math.round(clamp(ms,Math.min(T,now-rs.t0-4000),T));ch=true}}
       const others=live.filter(p=>p.uid!==rs.dr);
-      const allIn=others.length>0&&others.every(p=>p.uid in rs.gd);
-      if(!liveSet.has(rs.dr)||allIn||now>=rs.ends||live.length<2){endTurn(rs,others,now);if(!liveSet.has(rs.dr))rs.msg=2;ch=true}
+      const allIn=others.length>0&&others.every(p=>p.uid in rs.gd),ag=artistGone(rs);
+      if(ag||allIn||now>=rs.ends||tooFew(rs,live)){endTurn(rs,others,now);if(ag)rs.msg=2;ch=true}
       break;}
     case'reveal':if(now>=rs.ends){nextTurn(rs,live,now);ch=true}break;
     case'over':if(now>=rs.ends){toLobby(rs,0);ch=true}break;
@@ -958,7 +978,7 @@ function startGame(rs,live,now){
 }
 function nextTurn(rs,live,now){
   const liveSet=new Set(live.map(p=>p.uid));
-  if(live.length<2){toLobby(rs,1);return}
+  if(tooFew(rs,live)){toLobby(rs,1);return}
   let oi=rs.oi+1;
   while(oi<rs.ord.length&&!liveSet.has(rs.ord[oi]))oi++;
   if(oi>=rs.ord.length){
@@ -989,6 +1009,7 @@ function hostSet(k,v){
 // ---------- what every player does with the state ----------
 function onNode(uid,raw){
   const v=cleanNode(raw);if(!v){onNodeGone(uid);return}
+  if(raw.bye)G.bye.add(uid);else G.bye.delete(uid);if(v.he>G.maxHe)G.maxHe=v.he;
   const had=Net.nodes.has(uid),old=Net.nodes.get(uid);
   Net.nodes.set(uid,v);G.names.set(uid,v.n);G.avs.set(uid,v.av);
   if(!had&&Net.loaded&&Net.now()-v.ts<LIVE_MS){sysLine('<b>'+esc(v.n)+'</b> joined the room','b');SFX.join()}
@@ -1019,7 +1040,7 @@ function checkGuesses(){
 function applyRS(){
   const rs=curRS();if(!rs)return;
   // what was last applied, kept apart from G.rs: the host changes its own state object in place
-  const prev=G.seen;G.rs=rs;G.seen={tn:rs.tn,ph:rs.ph,msg:rs.msg};
+  const prev=G.seen;G.rs=rs;G.seen={tn:rs.tn,ph:rs.ph,msg:rs.msg};if(rs.dr)noteArtist(rs);
   if(rs.kk.indexOf(Net.uid)>=0){kicked();return}
   if(prev&&prev.ph==='lobby'&&rs.ph!=='lobby'){G.seenGk.clear();sysLine('The game has started!','b')}
   if(!prev||prev.tn!==rs.tn){
@@ -1411,12 +1432,12 @@ if(window.ResizeObserver)new ResizeObserver(()=>layout()).observe($('stageBox'))
 function tick(){
   if(G.screen!=='game'||!Net.refs)return;
   if(performance.now()-Net.hbT>2500)Net.upd({});
-  if(Net.loaded){
+  if(Net.loaded&&Net.inTouch()){
     const h=elect();
     if(h!==G.hostUid){G.hostUid=h;schedUI()}
     if(h===Net.uid&&!G.host){
       // taking over (first in an empty room, or the host left): carry on from the last state seen
-      G.host=true;let mx=0;for(const [,v] of Net.nodes)mx=Math.max(mx,v.he);G.he=mx+1;
+      G.host=true;G.he=++G.maxHe;G.away.clear();
       G.rs=G.rs||newLobby(G.isPublic);G.rs.pub=G.isPublic?1:G.rs.pub;pubRS();
     }else if(h!==Net.uid&&G.host){G.host=false;Net.upd({rs:null,he:0});applyRS()}
     if(G.host)hostTick();else applyRS();
@@ -1447,7 +1468,7 @@ async function goOnline(room,isPublic){
   saveName();if(!store.get('name','')){const n='Artist '+Math.floor(10+Math.random()*90);store.set('name',n);$('name').value=n}
   try{const k=+sessionStorage.getItem('sketchy:kicked:'+room)||0;if(Date.now()-k<15*60000)throw new Error('You were removed from that room. Try another one.')}catch(e){if(e.message&&/removed/.test(e.message))throw e}
   await Net.init();
-  G.room=room;G.isPublic=isPublic;G.host=false;G.he=0;G.rs=null;G.hostUid=null;G.myGuessTn=-1;G.myWord=null;G.wordMemo=null;G.seenMsg.clear();G.myMsgs=[];G.mySeq=0;G.myVk='';G.myVt='';G.seenGk.clear();G.seen=null;
+  G.room=room;G.isPublic=isPublic;G.host=false;G.he=0;G.rs=null;G.hostUid=null;G.myGuessTn=-1;G.myWord=null;G.wordMemo=null;G.seenMsg.clear();G.myMsgs=[];G.mySeq=0;G.myVk='';G.myVt='';G.seenGk.clear();G.seen=null;G.maxHe=0;G.away.clear();G.bye.clear();G.dr=null;
   ovKey='';$('log').textContent='';$('players').dataset.k='';
   await Net.join(room);
   try{history.replaceState(null,'','#'+room)}catch(e){}
@@ -1456,7 +1477,7 @@ async function goOnline(room,isPublic){
   sysLine(isPublic?'You joined a public room. Have fun, and be nice!':'You\'re in room <b>'+esc(room.replace(/^sk-/,''))+'</b>. Copy the invite link to bring friends.','b');
 }
 function leaveRoom(){
-  Net.leave();G.screen='menu';G.rs=null;G.host=false;G.hostUid=null;
+  Net.leave(true);G.screen='menu';G.rs=null;G.host=false;G.hostUid=null;
   $('game').hidden=true;$('menu').hidden=false;$('pmenu').hidden=true;
   try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
 }
@@ -1514,7 +1535,10 @@ addEventListener('keydown',e=>{
   if(k==='b'){Pen.tool='brush';drawToolState()}else if(k==='f'){Pen.tool='fill';drawToolState()}else if(k==='e'){Pen.tool='eraser';drawToolState()}
   else if(/^[1-5]$/.test(k)){Pen.size=+k-1;drawToolState()}
 });
-addEventListener('beforeunload',()=>{if(Net.refs)Net.leave()});
+let leftRoom=false;
+addEventListener('beforeunload',()=>{if(Net.refs){leftRoom=true;Net.leave()}});
+// A page the browser kept and shows again (Back, Forward) has left its room: open it afresh, with the room filled in.
+addEventListener('pageshow',e=>{if(e.persisted&&leftRoom)location.reload()});
 buildTools();layout();
 
 // An invite opens this page with #sk-<code>: fill in the room and point at Join.

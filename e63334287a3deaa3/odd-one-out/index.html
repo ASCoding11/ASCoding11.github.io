@@ -3808,7 +3808,7 @@ const G={
   mode:'menu',pmode:null,rs:null,role:'free',rid:-1,ph:'',paused:false,host:false,diff:clamp(+store.get('diff',2)|0,1,3),pracMap:clamp(+store.get('pmap',0)|0,0,MAPS.length-1),
   nm:new Map(),lock:false,rotOff:0,tfCd:0,ammo:25,reloadT:0,shootCd:0,spread:0,aim:false,hits:{},wrong:0,shotSeq:0,hdStr:'',
   target:null,pingIdx:0,pingTimes:[],specId:null,endShown:'',seenEl:{},hitSeen:new Map(),lastTick:-1,hurry:false,
-  hostUid:null,he:0,maxHe:0,lastRS:null,rsSeen:'',joinedAt:0,intentUnlock:false,hfSeen:{},boardHeld:false,
+  hostUid:null,he:0,maxHe:0,lastRS:null,rsSeen:'',joinedAt:0,intentUnlock:false,hfSeen:{},boardHeld:false,away:new Map(),bye:new Set(),
 };
 const MAG=25,DMG=12,FIRE_CD=.11,RELOAD=1.7,TF_CD=3,TF_RANGE=7;
 function now(){return G.mode==='online'?Net.now():Date.now()+(G.tOff||0)}
@@ -3821,8 +3821,17 @@ function roleOf(id,rs){
 }
 const teamOf=r=>r==='hunter'||r==='dead'?'h':r==='prop'||r==='out'?'p':r==='free'?'p':'';
 function present(id){if(G.mode==='practice')return ents.has(id);if(id===Net.uid)return true;return Net.live(id)}
-function aliveProps(rs){return rs.pr.filter(u=>!(rs.el&&rs.el[u])&&present(u))}
-function aliveHunters(rs){return rs.hu.filter(u=>!(rs.el&&rs.el[u])&&present(u))}
+// A locked phone, a dropped line or a reload is away, not gone: the round waits AWAY_MS for them before it counts them
+// out. Somebody who pressed Leave is gone at once.
+const AWAY_MS=15000;
+function gone(id){
+  if(present(id)){G.away.delete(id);return false}
+  if(G.mode!=='online')return true;
+  if(!G.away.has(id))G.away.set(id,performance.now());
+  return G.bye.has(id)||performance.now()-G.away.get(id)>AWAY_MS;
+}
+function aliveProps(rs){return rs.pr.filter(u=>!(rs.el&&rs.el[u])&&!gone(u))}
+function aliveHunters(rs){return rs.hu.filter(u=>!(rs.el&&rs.el[u])&&!gone(u))}
 function phaseLeft(){const rs=G.rs;if(!rs||!rs.dur)return 0;return(rs.t0+rs.dur-now())/1000}
 function maxHpOf(id,rs){rs=rs||G.rs;if(rs&&rs.hu.indexOf(id)>=0)return 100;const e=ents.get(id);const t=e&&e.form||PT[DEFAULT_FORM];return rs&&rs.set&&rs.set.hps===0?100:t.hp}
 function hpOf(id,rs){rs=rs||G.rs;const f=rs&&rs.hf?rs.hf[id]||0:0;return Math.max(0,Math.round((1-f)*maxHpOf(id,rs)))}
@@ -3870,6 +3879,7 @@ function hostLobby(rs,t){
 function hostTick(){
   const rs=G.rs;if(!rs)return;const t=now();
   if(G.mode==='online'&&G.rsDirty&&Net.rsDue(rs)){G.rsDirty=false;Net.pubRS(rs)}
+  for(const u of rs.hu.concat(rs.pr))gone(u);   // keeps count of how long each has been away
   if(rs.ph==='lobby'){
     if(G.mode==='online')hostLobby(rs,t);
     return;
@@ -3886,7 +3896,7 @@ function hostTick(){
     return;
   }
   if(rs.ph==='end'&&G.mode==='online'&&t>=rs.t0+rs.dur){
-    if(liveIds().length<2){setRS(lobbyRS(rs));return}
+    if(liveIds().length<2){if(rs.hu.concat(rs.pr).every(u=>u===Net.uid||gone(u)))setRS(lobbyRS(rs));return}
     if(rs.rn<rs.set.rounds)setRS(newRound(rs,false));else setRS(Object.assign({},rs,{ph:'over',t0:t,dur:15000}));
     return;
   }
@@ -3909,7 +3919,7 @@ function hostOOB(rs){
 function endRound(rs,win){
   const pts={},sc=Object.assign({},rs.sc||{}),surv={},huntS=Math.min(rs.set.hunt,Math.max(0,(now()-rs.t0)/1000));
   for(const u of rs.hu)pts[u]=100*((rs.k&&rs.k[u])||0)+(win==='hunters'?50:0);
-  for(const u of rs.pr){const el=rs.el&&rs.el[u],s=el?el[1]:huntS;surv[u]=Math.round(s);pts[u]=10*Math.floor(s/15)+(!el&&present(u)?150:0)+(win==='props'?50:0)}
+  for(const u of rs.pr){const el=rs.el&&rs.el[u],s=el?el[1]:huntS;surv[u]=Math.round(s);pts[u]=10*Math.floor(s/15)+(!el&&!gone(u)?150:0)+(win==='props'?50:0)}
   for(const u in pts)sc[u]=(sc[u]||0)+pts[u];
   const names={};for(const u of rs.hu.concat(rs.pr))names[u]=nameOf(u);
   const forms={};for(const u of rs.pr){const e=ents.get(u);if(e&&e.form)forms[u]=e.form.id}
@@ -3917,15 +3927,20 @@ function endRound(rs,win){
 }
 // Hits arrive as running totals per hunter: {round, hits per target, wrong shots}. The host adds what's new.
 function hostHits(by,str){
-  const rs=G.rs;if(!rs||rs.ph!=='hunt'||typeof str!=='string')return;
+  const rs=G.rs;if(!rs||rs.ph!=='hunt'||typeof str!=='string'||str.length>4000)return;
   const f=str.split('|');if(+f[0]!==rs.id)return;
-  const seen=G.hitSeen.get(by)||{rid:rs.id,t:{},w:0,s:f[3]};if(seen.rid!==rs.id||seen.s!==f[3]){seen.rid=rs.id;seen.s=f[3];seen.t={};seen.w=0}G.hitSeen.set(by,seen);
+  const seen=G.hitSeen.get(by)||{rid:rs.id,t:{},w:0,s:f[3],past:0,n:0};
+  // past: the shots from before a reload in this round, which still count towards what one rifle can fire
+  if(seen.rid!==rs.id){seen.rid=rs.id;seen.s=f[3];seen.t={};seen.w=seen.past=seen.n=0}
+  else if(seen.s!==f[3]){seen.s=f[3];seen.t={};seen.w=0;seen.past=(seen.past||0)+(seen.n||0);seen.n=0}
+  G.hitSeen.set(by,seen);
   if(roleOf(by,rs)!=='hunter')return;
   const hf=Object.assign({},rs.hf),el=Object.assign({},rs.el),k=Object.assign({},rs.k);let changed=false;
   const elapsed=(now()-rs.t0)/1000,cap=elapsed*10+MAG+5;let total=0;
   const pairs=(f[1]||'').split(',').filter(Boolean).map(p=>p.split(':'));
-  for(const [,n] of pairs)total+=+n||0;total+=+f[2]||0;
-  if(total>cap)return; // more shots than the rifle can fire: ignore
+  for(const n of pairs.map(p=>p[1]).concat(f[2]||'0')){if(!/^\d{1,6}$/.test(n))return;total+=+n}
+  if(total+(seen.past||0)>cap)return; // more shots than the rifle can fire: ignore
+  seen.n=total;
   const shooter=ents.get(by);
   for(const [u,n0] of pairs){
     const n=+n0||0,d=n-(seen.t[u]||0);if(d<=0)continue;seen.t[u]=n;
@@ -4409,6 +4424,7 @@ const Net={
     this.j=Math.round(this.now());
     try{await withTimeout(this.refs.me.set(this.base()),10000,NET_BLOCKED)}
     catch(e){this.refs=null;throw new Error(e.message===NET_BLOCKED?NET_BLOCKED:'The database rules blocked the game ('+(e.code||e.message||'permission denied')+'). They need to allow rooms/ph-… the same way they allow Rumble Karts rooms.')}
+    this.ackT=performance.now();
     if (window.NetKeep) this.refs.keep = NetKeep.hold(this.refs.me); else this.refs.me.onDisconnect().remove();
     const up=s=>{if(s.key!==this.uid)onNode(s.key,s.val())};
     this.refs.players.on('child_added',up);this.refs.players.on('child_changed',up);
@@ -4417,7 +4433,11 @@ const Net={
     const players=this.refs.players;players.once('value',()=>{if(this.refs&&this.refs.players===players)this.loaded=true});
     try{if(!isPublic)history.replaceState(null,'','#'+room)}catch(e){}
   },
-  upd(o){if(!this.refs)return;o.ts=Math.round(this.now());this.hbT=performance.now();this.refs.me.update(o).catch(()=>{})},
+  // In touch: the database has answered something this page sent in the last 8 s. Without that it can't tell who is really
+  // still there, so it neither picks a host nor runs the round: it would play on alone and bring that round back with it.
+  ackT:0,sentAt(p){const t=performance.now(),a=()=>{this.ackT=Math.max(this.ackT,t)};p.then(a,a)},
+  inTouch(){return !this.others.size||performance.now()-this.ackT<8000},
+  upd(o){if(!this.refs)return;o.ts=Math.round(this.now());this.hbT=performance.now();this.sentAt(this.refs.me.update(o))},
   pubPos(){
     if(!this.refs||!me)return;const e=me;
     const s=[r2(e.pos.x),r2(e.pos.y),r2(e.pos.z),r3(e.yaw),r2(e.aimPitch||0)].join(',');
@@ -4436,8 +4456,8 @@ const Net={
     for(const [k,v] of this.others){if(!this.live(k))continue;const he=v.rs?v.he:0;if(he>bh||(he===bh&&(v.j<bj||(v.j===bj&&k<best)))){best=k;bh=he;bj=v.j}}
     return best;
   },
-  leave(){
-    if(this.refs){const r=this.refs;try{if(r.keep)r.keep();r.players.off();r.me.onDisconnect().cancel();r.me.remove()}catch(e){}}
+  leave(bye){   // bye: they pressed Leave, so the others needn't wait to see if they come back
+    if(this.refs){const r=this.refs;try{if(r.keep)r.keep();r.players.off();if(bye)r.me.update({bye:1}).catch(()=>{});r.me.remove();r.me.onDisconnect().cancel()}catch(e){}}
     this.refs=null;this.room=null;this.others.clear();this.rsStr='';this.loaded=false;
   }
 };
@@ -4469,6 +4489,7 @@ function sanitizeRS(p){
 }
 function onNode(uid,v){
   if(!v||typeof v!=='object')return;
+  if(v.bye)G.bye.add(uid);else G.bye.delete(uid);
   const o={n:cleanName(v.n)||'Player',c:/^#[0-9a-f]{6}$/i.test(v.c)?v.c:'#ff7a1a',j:+v.j||+v.ts||0,ts:Math.min(+v.ts||0,Net.now()+5000),rs:typeof v.rs==='string'?v.rs:'',he:Math.min(Math.max(+v.he||0,0),1e9),hd:typeof v.hd==='string'?v.hd:'',rd:finN(v.rd)?v.rd:0};
   const prev=Net.others.get(uid);
   Net.others.set(uid,o);G.nm.set(uid,o.n);
@@ -4545,13 +4566,13 @@ function updateRemotes(dt){
 }
 function onlineTick(){
   if(!Net.refs)return;
-  if(!Net.loaded||performance.now()-G.joinedAt<1800)return;
+  if(!Net.loaded||performance.now()-G.joinedAt<1800||!Net.inTouch())return;
   const h=Net.elect();
   if(h!==G.hostUid){G.hostUid=h;if(h===Net.uid)becomeHost();else if(G.host)stopHost();renderLobby()}
   if(G.host)hostTick();
 }
 function becomeHost(){
-  G.host=true;G.he=G.maxHe+1;G.maxHe=G.he;
+  G.host=true;G.he=G.maxHe+1;G.maxHe=G.he;G.away.clear();
   // treat every hit already reported as counted, so taking over doesn't count them twice
   G.hitSeen=new Map();
   for(const [k,o] of Net.others){if(!o.hd)continue;const f=o.hd.split('|'),t={};for(const p of (f[1]||'').split(',').filter(Boolean)){const q=p.split(':');t[q[0]]=+q[1]||0}G.hitSeen.set(k,{rid:+f[0],t,w:+f[2]||0,s:f[3]})}
@@ -4761,7 +4782,7 @@ function enterGame(){
   for(const k in hudCache)delete hudCache[k];hudDirty();requestLock();
 }
 function toMenu(){
-  if(Net.refs)Net.leave();G.host=false;
+  if(Net.refs)Net.leave(true);G.host=false;
   if(document.pointerLockElement){G.intentUnlock=true;document.exitPointerLock();setTimeout(()=>G.intentUnlock=false,300)}
   try{if(/^#ph-/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)}catch(e){}
   setupAttract();showAd('adMenu');
@@ -5023,7 +5044,10 @@ setInterval(syncReady,250);
 tButton('tReady',practiceReady);
 document.addEventListener('pointerdown',()=>initAudio(),{once:true});
 if(touchUI)setTouchUI(true);
-addEventListener('pagehide',()=>{if(Net.refs)Net.leave()});
+let leftRoom=false;
+addEventListener('pagehide',()=>{if(Net.refs){leftRoom=true;Net.leave()}});
+// A page the browser kept and shows again (Back, Forward) has left its room: open it afresh, with the room filled in.
+addEventListener('pageshow',e=>{if(e.persisted&&leftRoom)location.reload()});
 // A tab in the background gets no animation frames, so the main loop stops. Keep this player in the room with a slow
 // timer instead (browsers still run it about once a second) and, if it's the host, keep the round moving and the hits
 // counted; otherwise after LIVE_MS everyone else would count it as gone and the round would stall until a new host took over.

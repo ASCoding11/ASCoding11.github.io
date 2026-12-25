@@ -1177,6 +1177,7 @@ function knockOut(f){
   if(netOn())Net.send({type:'ko',v:f.id,k:by,x:Math.round(f.x),y:Math.round(f.y),sd:side});
   f.vx=f.vy=0;f.dmg=0;f.trail.length=0;f.frz=0;f.frzV=null;
   if(f.stocks<=0){setState(f,'dead');f.outT=matchT}else setState(f,'ko');
+  if(f.me&&netOn())keepMine();
 }
 function koFx(f,side,by){
   const b=stage.bl,x=clamp(f.x,b.l,b.r),y=clamp(f.y,b.t,b.b);
@@ -2572,13 +2573,13 @@ function botThink(f,i){
 // =====================================================================
 //  A match
 // =====================================================================
-let matchId=0,matchKos=0,myFighter=null,lastCfg=null,myName='',myChar=0,winner=null,cdShown=9;
+let matchId=0,began=0,startStocks=3,matchKos=0,myFighter=null,lastCfg=null,myName='',myChar=0,winner=null,cdShown=9;
 const prefs=Object.assign({ch:0,ch2:1,np:1,cpu:1,diff:'normal',stocks:3,stage:-1,room:''},store.get('prefs',{})||{});
 function setupMatch(cfg){
   stage=buildStage(cfg.stage);fighters=[];projs=[];parts=[];rings=[];blasts=[];feed=[];bolts=[];matchKos=0;frameNo=0;winner=null;cdShown=9;cine=null;flash=0;
   cfg.list.forEach((o,k)=>{const f=newFighter(Object.assign({slot:k,x:stage.sp[k%4],stocks:cfg.stocks},o));f.sup=findSupport(f.x,0,null);fighters.push(f)});
   myFighter=fighters.find(f=>f.me)||null;
-  timeLimit=cfg.time;phase='count';t0=cfg.t0||0;matchT=-3.2;slowmo=0;endTimer=0;shake=0;banner.life=0;movePlats(0);movePlats(0);camUpdate(true);
+  startStocks=cfg.stocks;timeLimit=cfg.time;phase='count';t0=cfg.t0||0;matchT=-3.2;slowmo=0;endTimer=0;shake=0;banner.life=0;movePlats(0);movePlats(0);camUpdate(true);
 }
 function startLocal(){
   initAudio();saveProfile();
@@ -2609,7 +2610,7 @@ function step(){
     else if(n!==cdShown&&n<=3&&n>0){cdShown=n;say(String(n),40,'#fff');sfx('beep')}
   }
   for(const f of fighters){
-    if(f.remote){if(!f.gone&&frameNo%30===0&&!Net.fresh(f.owner)){f.gone=true;f.state='dead';f.outT=matchT}if(!f.gone)sampleRemote(f)}else stepFighter(f);
+    if(f.remote){if(!f.gone&&frameNo%30===0&&!Net.near(f.owner)){f.gone=true;f.state='dead';f.outT=matchT}if(!f.gone)sampleRemote(f)}else stepFighter(f);
     if(f.state==='hit')f.spin+=.24;else f.spin=0;
   }
   if(mode==='attract'&&frameNo%600===0)for(const f of fighters)f.meter=Math.min(100,f.meter+20);
@@ -2659,7 +2660,7 @@ function showResults(){
 function withTimeout(p,ms,msg){let t;return Promise.race([p,new Promise((_,rej)=>{t=setTimeout(()=>rej(new Error(msg)),ms)})]).finally(()=>clearTimeout(t))}
 const NET_BLOCKED='Couldn\'t reach the game database. If you\'re on a school or work network it may be blocking it; try another network, or play against the computer.';
 function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('Could not load '+src));document.head.appendChild(s)})}
-const MAX_HUMANS=4,SEND_MS=70,FRESH=8000;
+const MAX_HUMANS=4,SEND_MS=70,FRESH=8000,AWAY=12000;   // AWAY: how long a fighter waits for a phone that locked, dropped or reloaded
 const r1=v=>Math.round(v*10)/10;
 function pack(f){
   return [f.id,Math.round(f.x),Math.round(f.y),r1(f.vx),r1(f.vy),f.face,SCI[f.state],f.move?f.move.ix:-1,f.mf,Math.round(f.dmg),f.stocks,Math.round(f.shieldHP),
@@ -2667,7 +2668,13 @@ function pack(f){
 }
 const Net={
   ready:false,uid:null,db:null,offset:0,room:null,refs:null,isPublic:false,j:0,seen:new Set(),pubTimer:0,tickTimer:0,
-  others:new Map(),host:null,amHost:false,myHs:null,lastHs:null,lastKey:'',lastSent:0,
+  others:new Map(),host:null,amHost:false,myHs:null,lastHs:null,lastKey:'',lastSent:0,sentO:null,loaded:false,
+  // In touch: the database has answered something this page sent in the last 4 s (it sends at least one a second). Without
+  // that it can't tell who is really still there, so it doesn't run the room: it would finish the match on its own and
+  // bring that back with it. lost: it was out of touch; heard: the newest room state another player's node carried.
+  ackT:0,lost:false,heard:null,heardAt:new Map(),myEv:new Set(),
+  sentAt(p){const t=performance.now(),a=()=>{this.ackT=Math.max(this.ackT,t)};p.then(a,a)},
+  inTouch(){return !this.others.size||performance.now()-this.ackT<4000},
   now(){return Date.now()+this.offset},
   async init(){
     if(this.ready)return;
@@ -2688,13 +2695,14 @@ const Net={
     this.ready=true;
   },
   fresh(uid){if(uid===this.uid)return true;const v=this.others.get(uid);return !!v&&this.now()-v.ts<FRESH},
+  near(uid){return uid===this.uid||this.now()-(this.heardAt.get(uid)||0)<AWAY},
   humans(){const a=[{uid:this.uid,n:myName||'Guest',ch:myChar,j:this.j}];for(const [k,v] of this.others)if(this.now()-v.ts<FRESH)a.push({uid:k,n:v.n,ch:v.ch,j:v.j,lk:v.lk});return a.sort((p,q)=>p.j-q.j||(p.uid<q.uid?-1:1))},
   stateOf(){
     // The shared rooms rules only accept a player node that has n, c, x, z, h and ts (c a colour, x z h numbers, 0 here):
     // without c and h every write is refused, so nobody could get into a room.
     const o={n:myName||'Guest',c:CHARS[myChar].col,x:0,z:0,h:0,ts:Math.round(this.now()),ch:myChar,j:this.j};
     const lk=LKS.wire&&LKS.wire();if(lk)o.lk=lk;   // the looks worn (locker.js), only when there are any
-    if(this.amHost&&this.myHs)o.hs=this.myHs;
+    if(this.amHost&&this.myHs&&!this.lost&&this.inTouch())o.hs=this.myHs;
     if(matchId&&phase!=='menu'){const a=[];for(const f of fighters)if(!f.remote)a.push(pack(f));if(a.length){o.f=a;o.fm=matchId}}
     return o;
   },
@@ -2708,17 +2716,21 @@ const Net={
     const others=await withTimeout(this.count(room),10000,NET_BLOCKED);
     if(others>=MAX_HUMANS)throw new Error('That room is full ('+MAX_HUMANS+' players). Try another code.');
     const roomRef=this.db.ref('rooms/'+room);
-    this.room=room;this.isPublic=!!isPublic;this.seen.clear();this.others.clear();this.amHost=false;this.host=null;this.myHs=null;this.lastHs=null;
+    this.room=room;this.isPublic=!!isPublic;this.seen.clear();this.others.clear();this.amHost=false;this.host=null;this.myHs=null;this.lastHs=null;this.sentO=null;this.loaded=false;this.lost=false;this.heard=null;this.heardAt.clear();
     this.refs={room:roomRef,players:roomRef.child('players'),events:roomRef.child('events'),me:roomRef.child('players/'+this.uid)};
     this.j=this.now();online=true;matchId=0;
     try{await withTimeout(this.refs.me.set(this.stateOf()),10000,NET_BLOCKED)}
     catch(e){online=false;this.refs=null;throw new Error(e.message===NET_BLOCKED?NET_BLOCKED:'The database rules blocked the game. They need to allow rooms/kf-… the same way they allow Rumble Karts rooms.')}
+    this.ackT=performance.now();
     if (window.NetKeep) this.refs.keep = NetKeep.hold(this.refs.me); else this.refs.me.onDisconnect().remove();
     const joinT=this.now(),r=this.refs;
     const up=s=>{if(s.key!==this.uid)onPlayerNode(s.key,s.val())};
     r.players.on('child_added',up);r.players.on('child_changed',up);
     r.players.on('child_removed',s=>{this.others.delete(s.key)});
-    r.events.on('child_added',s=>{const e=s.val();if(!e||typeof e.t!=='number'||e.t<joinT-1500||e.by===this.uid||this.seen.has(s.key))return;this.seen.add(s.key);if(this.seen.size>3000)this.seen.delete(this.seen.values().next().value);onEvent(e)});
+    r.players.once('value',()=>{if(this.refs===r)this.loaded=true});   // nobody is the host before they've seen who else is here
+    r.events.on('child_added',s=>{const e=s.val();
+      if(e&&e.t<joinT-20000){s.ref.remove().catch(()=>{});return}   // left behind by a page that closed
+      if(!e||typeof e.t!=='number'||e.t<joinT-1500||e.by===this.uid||this.seen.has(s.key))return;this.seen.add(s.key);if(this.seen.size>3000)this.seen.delete(this.seen.values().next().value);onEvent(e)});
     clearInterval(this.pubTimer);clearInterval(this.tickTimer);
     this.pubTimer=setInterval(()=>this.publish(),SEND_MS);
     this.tickTimer=setInterval(()=>this.tick(),250);
@@ -2730,13 +2742,21 @@ const Net={
     const s=this.stateOf(),key=JSON.stringify(s,(k,v)=>k==='ts'?undefined:v),t=performance.now();
     if(!force&&key===this.lastKey&&t-this.lastSent<1000)return;
     this.lastKey=key;this.lastSent=t;
-    this.refs.me.set(s).catch(()=>{});
+    // only what changed goes out; the whole entry just the first time (netkeep.js puts it back whole after a drop)
+    const was=this.sentO;this.sentO=JSON.parse(JSON.stringify(s));
+    if(!was||!this.refs.keep){this.sentAt(this.refs.me.set(s));return}
+    const o={};for(const k in s)if(JSON.stringify(s[k])!==JSON.stringify(was[k]))o[k]=s[k];
+    for(const k in was)if(!(k in s))o[k]=null;
+    this.sentAt(this.refs.me.update(o));
   },
   // The player who has been in the room longest is the host.
   tick(){
-    if(!online||!this.refs)return;
+    if(!online||!this.refs||!this.loaded)return;
+    if(!this.inTouch()){if(!this.lost){this.lost=true;this.heard=null}return}
+    // back in touch: if somebody else ran the room meanwhile, their state is the one to carry on from, not ours
+    if(this.lost){this.lost=false;if(this.heard){this.lastHs=this.heard;this.myHs=null}}
     const h=this.humans()[0].uid,was=this.amHost;this.host=h;this.amHost=h===this.uid;
-    if(this.amHost){if(!was||!this.myHs)this.myHs=this.lastHs?JSON.parse(JSON.stringify(this.lastHs)):{ph:'lobby',mid:0,at:0};hostTick()}
+    if(this.amHost){const hs=this.lastHs||this.heard;if(!was||!this.myHs)this.myHs=hs?JSON.parse(JSON.stringify(hs)):{ph:'lobby',mid:0,at:0};hostTick()}
     else this.myHs=null;
     syncRoom();
   },
@@ -2744,12 +2764,15 @@ const Net={
     if(!online||!this.refs)return;
     const ref=this.refs.events.push();this.seen.add(ref.key);
     const data=JSON.parse(JSON.stringify(e));data.by=this.uid;data.m=matchId;data.t=firebase.database.ServerValue.TIMESTAMP;
-    ref.set(data).catch(()=>{});
-    setTimeout(()=>ref.remove().catch(()=>{}),5000);
+    ref.set(data).catch(()=>{});this.myEv.add(ref);
+    setTimeout(()=>{if(this.myEv.delete(ref))ref.remove().catch(()=>{})},5000);
   },
-  leave(){
+  leave(bye){
     clearInterval(this.pubTimer);clearInterval(this.tickTimer);
-    if(this.refs){const r=this.refs;try{if(r.keep)r.keep();r.players.off();r.events.off();r.me.onDisconnect().cancel();r.me.remove()}catch(e){}}
+    // bye: gone for good, so the others needn't wait to see if we come back
+    if(this.refs){const r=this.refs;try{if(r.keep)r.keep();r.players.off();r.events.off();
+      const ev={};for(const q of this.myEv)ev[q.key]=null;if(this.myEv.size)r.events.update(ev).catch(()=>{});this.myEv.clear();   // in one message: a page that closes may not get to send more
+      if(bye)r.me.update({bye:1}).catch(()=>{});r.me.remove();r.me.onDisconnect().cancel()}catch(e){}}
     this.refs=null;this.room=null;online=false;this.amHost=false;this.host=null;this.myHs=null;this.lastHs=null;this.others.clear();
     try{if(/^#kf-/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)}catch(e){}
   }
@@ -2758,6 +2781,7 @@ function onPlayerNode(uid,v){
   if(!v||typeof v!=='object')return;
   const ts=+v.ts||0;
   Net.others.set(uid,{n:cleanName(v.n)||'Guest',ch:clamp(v.ch|0,0,CHARS.length-1),j:+v.j||ts,ts,lk:typeof v.lk==='string'?v.lk.slice(0,24):'',hs:v.hs&&typeof v.hs==='object'?v.hs:null});
+  Net.heardAt.set(uid,v.bye?0:ts);if(v.hs&&typeof v.hs==='object')Net.heard=v.hs;
   if(!matchId||v.fm!==matchId||!v.f)return;
   const list=Array.isArray(v.f)?v.f:Object.values(v.f);
   for(const a of list.slice(0,4)){
@@ -2765,7 +2789,7 @@ function onPlayerNode(uid,v){
     const f=fById(a[0]);if(!f||!f.remote||f.owner!==uid)continue;
     if(!f.lag_)f.lag_=NetSmooth.lag();
     if(f.lag_.note(ts,Net.now())){f.snaps.push({t:ts,x:+a[1]||0,y:+a[2]||0,a});if(f.snaps.length>24)f.snaps.shift()}
-    f.seenT=Net.now();
+    f.seenT=Net.now();if(f.gone){f.gone=false;f.state='idle';f.st=0;f.outT=-1}   // back after all
   }
 }
 const samp={x:0,y:0};
@@ -2790,6 +2814,9 @@ function sampleRemote(f){
 }
 function onEvent(e){
   if(e.m!==matchId)return;
+  // everybody speaks only for their own fighters (and, if they host, the computers they started)
+  const owns=id=>{const f=fById(String(id));return !!f&&f.owner===e.by};
+  if(e.type==='h'||e.type==='g'?!owns(e.a):e.type==='p'?!owns(e.o):e.type==='ko'?!owns(e.v):!fighters.some(f=>f.owner===e.by))return;
   if(e.type==='h'){
     const o=fById(String(e.v));if(!o||o.remote)return;
     const d=clamp(+e.d||0,0,45),a=fById(String(e.a)),r=applyHit(o,{d,an:+e.an||0,b:clamp(+e.b||0,0,12),g:clamp(+e.g||0,0,2),dir:e.dir<0?-1:1,fz:clamp(+e.fz||0,0,90),pm:e.pm?1:0,thrown:e.thrown?1:0,pr:e.pr?1:0},String(e.a));
@@ -2805,9 +2832,9 @@ function onEvent(e){
     if(applyGrab(o,String(e.a))&&a)grabFx(a,o,sh);
   }else if(e.type==='pr'){
     const f=fById(String(e.v));if(f&&!f.remote)f.hitlag=Math.max(f.hitlag,20);
-  }else if(e.type==='x'){for(const p of projs)if(p.id===e.id)p.life=0}
+  }else if(e.type==='x'){for(const p of projs)if(p.id===e.id&&owns(p.own))p.life=0}
   else if(e.type==='ko'){
-    const f=fById(String(e.v));if(!f||!f.remote)return;
+    const f=fById(String(e.v));if(!f||!f.remote||(f.koN=(f.koN||0)+1)>startStocks)return;   // nobody is knocked out more often than they had lives
     const sx=f.x,sy=f.y;f.x=+e.x||0;f.y=+e.y||0;koFx(f,clamp(e.sd|0,0,3),e.k?String(e.k):null);f.x=sx;f.y=sy;
   }
 }
@@ -2819,7 +2846,8 @@ function hostTick(){
     if(Net.isPublic){if(!hs.at)hs.at=now+10000;if(now>=hs.at)startOnline()}else hs.at=0;
   }else if(hs.ph==='play'){
     if(now>hs.t0+3000&&matchId===hs.mid){
-      const alive=fighters.filter(f=>f.state!=='dead'&&Net.fresh(f.owner)&&(!f.remote||f.seenT||now<hs.t0+9000));
+      // 9 s to be seen in the fight, from its start or from when this page came into it (a page that has just come back knows nobody yet)
+      const alive=fighters.filter(f=>f.state!=='dead'&&Net.near(f.owner)&&(!f.remote||f.seenT||now<Math.max(hs.t0,began)+9000));
       const timeUp=now>hs.t0+hs.tl*1000;
       if(alive.length<=1||timeUp){const w=pickWinner(alive);hs.ph='end';hs.win=w?w.id:'';hs.tu=timeUp&&alive.length>1?1:0;hs.te=now}
     }
@@ -2849,6 +2877,14 @@ function syncRoom(){
   }
   if(!$('lobby').hidden)renderLobby(hs);
 }
+// My own lives, damage and score in the match, kept for this tab: a reload comes back to the same fight, not to a fresh fighter.
+function keepMine(){const f=myFighter;if(!f||!matchId)return;try{sessionStorage.setItem('kerfuffle:mine',JSON.stringify([Net.room,matchId,f.stocks,f.dmg,f.kos,f.falls,f.dealt,f.outT]))}catch(e){}}
+function recallMine(hs){
+  let a=null;try{a=JSON.parse(sessionStorage.getItem('kerfuffle:mine')||'null')}catch(e){}
+  const f=myFighter;if(!f||!Array.isArray(a)||a[0]!==Net.room||a[1]!==hs.mid)return;
+  f.stocks=clamp(a[2]|0,0,f.stocks);f.dmg=clamp(+a[3]||0,0,999);f.kos=a[4]|0;f.falls=a[5]|0;f.dealt=+a[6]||0;
+  if(!f.stocks){setState(f,'dead');f.outT=+a[7]||0}
+}
 function beginOnlineMatch(hs){
   const ro=Array.isArray(hs.ro)?hs.ro:Object.values(hs.ro||{}),list=[];
   for(const r of ro.slice(0,4)){
@@ -2857,9 +2893,9 @@ function beginOnlineMatch(hs){
     list.push(o);
   }
   if(!list.length)return;
-  matchId=hs.mid;mode='online';spectating=!list.some(o=>o.me);
+  matchId=hs.mid;began=Net.now();mode='online';spectating=!list.some(o=>o.me);
   setupMatch({stage:clamp(hs.st|0,0,STAGES.length-1),stocks:clamp(hs.sk|0,1,9),time:hs.tl||240,list,t0:+hs.t0||Net.now()});
-  matchT=(Net.now()-t0)/1000;
+  matchT=(Net.now()-t0)/1000;recallMine(hs);
   showGame();
   if(spectating)hint(LT('A match is on. You\'re in the next one.'),60000);
   Net.publish(true);
@@ -2891,8 +2927,14 @@ async function quickMatch(){
   }catch(err){Net.leave();setMsg(err.message||String(err),true)}
   finally{busy(false)}
 }
+async function goBack(room){
+  busy(true);setMsg('Joining '+room+'…');
+  try{await Net.joinRoom(room,/^kf-pub-/.test(room));setMsg('');enterRoom()}
+  catch(err){Net.leave();setMsg(err.message||String(err),true)}
+  finally{busy(false)}
+}
 function enterRoom(){$('menu').hidden=true;showLobby();Net.tick()}
-function leaveRoom(){Net.leave();matchId=0;toMenu()}
+function leaveRoom(){Net.leave(true);matchId=0;toMenu()}
 
 // =====================================================================
 //  Menus
@@ -3083,7 +3125,10 @@ let supShown=false;
 setInterval(()=>{const now=performance.now();if(online&&now-lastRaf>400){const dt=Math.min(300,now-lastT);lastT=now;run(dt,20)}},250);
 addEventListener('resize',resize);
 if(window.visualViewport)visualViewport.addEventListener('resize',resize);
-addEventListener('pagehide',()=>{if(online)Net.leave()});
+let leftIn='';
+addEventListener('pagehide',()=>{if(online){leftIn=Net.room;keepMine();Net.leave()}});
+// A page the browser kept and shows again (Back, Forward) has left its room: open it afresh and go straight back in (goBack).
+addEventListener('pageshow',e=>{if(!e.persisted||!leftIn)return;try{sessionStorage.setItem('kerfuffle:back',leftIn);if(!/-pub-/.test(leftIn))history.replaceState(null,'','#'+leftIn)}catch(x){}location.reload()});
 
 // for the Locker (locker.js): the game's own drawing, for its looks and its previews. on(c, fn) draws on another canvas for a moment
 window.SmashLooks={LOOK:LKS,CHARS,STAGES,PCOL,P,Net,prefs,get ctx(){return ctx},get fighters(){return fighters},get mode(){return mode},get spectating(){return spectating},get detail(){return FD},fById,newFighter,drawFighterBody,on(c,fn){const m=ctx;ctx=c;try{fn()}finally{ctx=m;FIT=null}},
@@ -3099,6 +3144,7 @@ resize();buildPickers();wireSettings();setMuted(muted);toMenu();
 // An invite opens this page with #kf-<code>: fill in the room and point at the join button.
 const inv=/^#kf-([a-z0-9-]{1,17})$/.exec(location.hash);
 if(inv&&!/^pub-/.test(inv[1])){$('room').value=inv[1];setMsg('You were invited to room kf-'+inv[1]+'. Press Play in room to join.');$('joinRoom').classList.replace('ghost','cta');$('quick').classList.replace('cta','ghost')}
+try{const r=sessionStorage.getItem('kerfuffle:back')||'';sessionStorage.removeItem('kerfuffle:back');if(/^kf-[a-z0-9-]{1,17}$/.test(r))goBack(r)}catch(e){}
 requestAnimationFrame(frame);
 })();
 </script>

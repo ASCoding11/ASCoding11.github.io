@@ -1124,6 +1124,7 @@ const Net={
     this.j=Math.round(this.now());
     try{await withTimeout(this.refs.me.set(this.node()),10000,NET_BLOCKED)}
     catch(e){this.refs=null;throw new Error(e.message===NET_BLOCKED?NET_BLOCKED:'The database rules blocked the game ('+(e.code||e.message||'permission denied')+'). They need to allow rooms/sd-… the same way they allow Rumble Karts rooms.')}
+    this.ackT=performance.now();
     if (window.NetKeep) this.refs.keep = NetKeep.hold(this.refs.me); else this.refs.me.onDisconnect().remove();
     const up=s=>{if(s.key!==this.uid)onNode(s.key,s.val())};
     this.refs.players.on('child_added',up);this.refs.players.on('child_changed',up);
@@ -1131,8 +1132,17 @@ const Net={
     try{if(!isPublic)history.replaceState(null,'','#'+room)}catch(e){}
   },
   dirty(){if(!this.refs||this.pubT)return;this.pubT=setTimeout(()=>{this.pubT=0;this.publish()},40)},
-  publish(){if(!this.refs)return;this.hbT=performance.now();this.refs.me.set(this.node()).catch(()=>{})},
-  heartbeat(){if(this.refs&&performance.now()-this.hbT>HB_MS)this.publish()},
+  // In touch: the database has answered something this page sent in the last 8 s. Without that it can't tell who is really
+  // still there, so it neither picks a host nor runs the round: it would play on alone and bring that round back with it.
+  ackT:0,sentAt(p){const t=performance.now(),a=()=>{this.ackT=Math.max(this.ackT,t)};p.then(a,a)},
+  inTouch(){return !this.others.size||performance.now()-this.ackT<8000},
+  publish(){if(!this.refs)return;this.hbT=performance.now();this.sentAt(this.refs.me.set(this.node()))},
+  // between changes only the time goes out, not the whole table again (netkeep.js puts the entry back if it was lost)
+  heartbeat(){
+    if(!this.refs||performance.now()-this.hbT<=HB_MS)return;
+    if(!this.refs.keep){this.publish();return}
+    this.hbT=performance.now();this.sentAt(this.refs.me.update({ts:Math.round(this.now())}));
+  },
   live(uid){const o=this.others.get(uid);return !!o&&this.now()-o.ts<LIVE_MS},
   // The dealer is the live player with the newest dealer number (he); with no dealer yet, whoever
   // has been here longest. A dealer who drops out and comes back finds a newer one and steps down.
@@ -1146,7 +1156,8 @@ const Net={
   },
   leave(){
     clearTimeout(this.pubT);this.pubT=0;
-    if(this.refs){const r=this.refs;try{if(r.keep)r.keep();r.players.off();r.me.onDisconnect().cancel();r.me.remove()}catch(e){}}
+    // bye: gone for good, so the table needn't wait to see if we come back
+    if(this.refs){const r=this.refs;try{if(r.keep)r.keep();r.players.off();r.me.update({bye:1}).catch(()=>{});r.me.remove();r.me.onDisconnect().cancel()}catch(e){}}
     this.refs=null;this.room=null;this.others.clear();this.tb='';this.hc='';
   }
 };
@@ -1161,7 +1172,7 @@ const prefs=Object.assign({seats:6,diff:2,depth:100,timer:30,bots:1},store.get('
 const G={
   mode:'attract',he:0,maxHe:0,roomSet:null,seenSit:new Map(),E:null,S:null,me:'me',host:false,hole:null,holeId:-1,lastPub:null,lastHc:'',hostUid:null,
   coach:store.get('coach',false),four:store.get('four',false),side:false,tab:'log',preCF:false,sent:-1,sentT:0,
-  logs:new Map(),chat:[],seenCh:new Map(),seenAc:new Map(),seenRb:new Map(),loop:0
+  logs:new Map(),chat:[],seenCh:new Map(),seenAc:new Map(),seenRb:new Map(),away:new Map(),bye:new Set(),loop:0
 };
 function mySeat(){const S=G.S;if(!S)return -1;return S.seats.findIndex(s=>s&&s.u===G.me)}
 function tableSet(){return{seats:prefs.seats,sb:10,bb:20,stack:20*prefs.depth,timer:prefs.timer,bots:prefs.bots,diff:prefs.diff}}
@@ -1242,7 +1253,7 @@ async function goOnline(room,isPublic,set){
   if(isPartyRoom(room))set=Object.assign({},set,{bots:0});
   await Net.join(room,isPublic);
   G.mode='online';G.me=Net.uid;G.host=false;G.E=null;G.S=null;G.hole=null;G.holeId=-1;G.lastPub=null;G.lastHc='';G.hostUid=null;
-  G.roomSet=Object.assign({},set);G.logs.clear();G.chat=[];G.seenCh.clear();G.seenAc.clear();G.seenRb.clear();G.seenSit.clear();G.he=0;G.maxHe=0;G.sent=-1;G.Sfrom=null;G.preCF=false;G.joinedAt=performance.now();
+  G.roomSet=Object.assign({},set);G.logs.clear();G.chat=[];G.seenCh.clear();G.seenAc.clear();G.seenRb.clear();G.seenSit.clear();G.away.clear();G.bye.clear();G.he=0;G.maxHe=0;G.sent=-1;G.Sfrom=null;G.preCF=false;G.joinedAt=performance.now();
   enterTable(isPublic?'Public table '+room.slice(-1):'Room '+room);
   $('bInvite').hidden=isPublic;
   startLoop(onlineTick);
@@ -1252,27 +1263,35 @@ function onlineTick(){
   if(!Net.refs)return;
   Net.heartbeat();
   // wait a moment after joining so we see who's already here before electing a dealer
-  if(performance.now()-G.joinedAt<1500)return;
+  if(performance.now()-G.joinedAt<1500||!Net.inTouch())return;
   const h=Net.elect();
-  if(h!==G.hostUid){G.hostUid=h;if(h===Net.uid)becomeHost();else if(G.host)stopHost()}
+  if(h!==G.hostUid){G.hostUid=h;if(h===Net.uid){const first=!G.lastPub;becomeHost();
+    if(first&&!Net.others.size&&!Net.isPublic&&!isPartyRoom(Net.room))toast('Nobody else is at this table yet',4000)}else if(G.host)stopHost()}
   if(G.host&&G.E){
     const E=G.E;
     E.seatHuman(Net.uid,myName||'Player',myAv);
-    for(const [uid,o] of Net.others){
-      if(Net.live(uid))E.seatHuman(uid,o.n,o.av);
-      else if(E.seatOf(uid)>=0||E.queue.some(q=>q.u===uid))E.markGone(uid);
-    }
+    for(const [uid,o] of Net.others)if(Net.live(uid))E.seatHuman(uid,o.n,o.av);
+    // everyone with a seat or in the queue, not just those still in the room: the last dealer may be the one who left
+    for(const u of E.seats.filter(s=>s&&!s.bot).concat(E.queue).map(s=>s.u))if(u!==Net.uid&&gone(u))E.markGone(u);
     E.tick();
   }
   if(!G.S&&!G.host)$('tmsg').textContent='Joining the table…';
   // an action the dealer never picked up can be sent again
   if(G.sent>=0&&G.S&&G.sent===G.S.q&&performance.now()-G.sentT>4000){G.sent=-1;renderActions(true)}
 }
+// A locked phone, a dropped line or a reload is away, not gone: they keep their seat, their cards and their time to act
+// for AWAY_MS. Somebody who pressed Leave is gone at once.
+const AWAY_MS=15000;
+function gone(u){
+  if(Net.live(u)){G.away.delete(u);return false}
+  if(!G.away.has(u))G.away.set(u,performance.now());
+  return G.bye.has(u)||performance.now()-G.away.get(u)>AWAY_MS;
+}
 function becomeHost(){
-  G.host=true;G.he=G.maxHe+1;G.maxHe=G.he;
+  G.host=true;G.he=G.maxHe+1;G.maxHe=G.he;G.away.clear();
   const prev=G.lastPub;
   const E=prev&&prev.seats?Table.fromPub(prev,()=>Net.now()):new Table(G.roomSet,()=>Net.now());
-  useEngine(E);G.sealedId=-1;
+  useEngine(E);G.sealedId='';
   if(isPartyRoom(Net.room)&&E.set.bots){E.set=Object.assign({},E.set,{bots:0});for(const s of E.seats)if(s&&s.bot)s.kick=1}
   E.seatHuman(Net.uid,myName||'Player',myAv);
   for(const [uid,o] of Net.others)if(Net.live(uid)){G.seenAc.set(uid,o.ac);G.seenRb.set(uid,o.rb);G.seenSit.set(uid,o.sit);E.seatHuman(uid,o.n,o.av)}
@@ -1281,20 +1300,42 @@ function becomeHost(){
 function stopHost(){G.host=false;G.E=null;G.he=0;Net.tb='';Net.hc='';Net.dirty()}
 // Hole cards go into the dealer's node sealed to each player's key.
 async function sealHoles(){
-  const E=G.E;if(!E||E.id===G.sealedId||!BETTING.includes(E.ph))return;
-  const id=E.id;G.sealedId=id;
+  const E=G.E;if(!E||!BETTING.includes(E.ph))return;
+  // again when somebody at the table has a new key: they reloaded, and can't open what was sealed to the old one
+  const id=E.id,key=id+'|'+E.seats.map((s,i)=>s&&!s.bot&&E.holes[i]&&(Net.others.get(s.u)||{}).pk||'').join('|');
+  if(key===G.sealedId)return;G.sealedId=key;
   const parts=[];
   for(let i=0;i<MAXS;i++){
     const s=E.seats[i],h=E.holes[i];if(!s||!h||s.bot||s.u===Net.uid)continue;
     const o=Net.others.get(s.u);if(!o||!o.pk)continue;
     try{parts.push(s.u+':'+await Keys.seal(o.pk,id+':'+cardsStr(h)))}catch(e){}
   }
-  if(G.E===E&&E.id===id){Net.hc=id+'|'+parts.join('|');Net.dirty()}
+  if(G.E===E&&E.id===id&&G.sealedId===key){Net.hc=id+'|'+parts.join('|');Net.dirty()}
+}
+// A table from another player's page is rebuilt from the fields this page uses, each one a number in range, cards or
+// short plain text, before any of it is shown or carried on from.
+function cleanTb(p){
+  const ob=o=>!!o&&typeof o==='object'&&!Array.isArray(o),nu=(v,a,b,d)=>typeof v==='number'&&isFinite(v)?clamp(Math.round(v),a,b):d,big=v=>nu(v,0,1e12,0),
+    fl=v=>v?1:0,tx=(v,n)=>typeof v==='string'?v.replace(/[<>\u0000-\u001f]/g,'').slice(0,n):'',cd=v=>cardsStr(strCards(v)),id=v=>typeof v==='string'&&/^(?!__)[\w-]{1,64}$/.test(v)?v:'';
+  if(!ob(p)||!Array.isArray(p.seats)||!ob(p.set)||!['wait','show'].concat(BETTING).includes(p.ph))return null;
+  const S=p.set,o={v:nu(p.v,0,1e12,0),id:nu(p.id,0,1e9,0),ph:p.ph,st:nu(p.st,0,3,0),
+    set:{seats:nu(S.seats,2,MAXS,6),sb:nu(S.sb,1,1e6,10),bb:nu(S.bb,1,1e6,20),stack:nu(S.stack,1,1e9,2000),timer:nu(S.timer,0,600,30),bots:fl(S.bots),diff:nu(S.diff,1,3,2)},
+    btn:nu(p.btn,-1,MAXS-1,-1),sb:nu(p.sb,-1,MAXS-1,-1),bb:nu(p.bb,-1,MAXS-1,-1),bd:cd(p.bd),pot:big(p.pot),cb:big(p.cb),mr:big(p.mr),turn:nu(p.turn,-1,MAXS-1,-1),
+    dl:nu(p.dl,0,1e15,0),q:nu(p.q,0,1e12,0),msg:tx(p.msg,80),ro:fl(p.ro),seats:[],log:Array.isArray(p.log)?p.log.slice(-40).map(t=>tx(t,300)):[],win:null,pots:null,bk:{}};
+  for(let i=0;i<MAXS;i++){const s=p.seats[i],u=ob(s)?id(s.u):'';
+    o.seats.push(u&&!o.seats.some(x=>x&&x.u===u)?{u,n:cleanName(s.n)||'Player',av:nu(s.av,0,AVC.length-1,0),s:big(s.s),b:big(s.b),t:big(s.t),f:fl(s.f),a:fl(s.a),i:fl(s.i),o:fl(s.o),bot:nu(s.bot,0,3,0),
+      l:tx(s.l,12),sh:cd(s.sh),w:big(s.w),y:big(s.y),h:tx(s.h,60),c:cd(s.c),cr:fl(s.cr),g:fl(s.g)}:null)}
+  if(o.turn>=0&&!o.seats[o.turn])o.turn=-1;
+  if(Array.isArray(p.win))o.win=p.win.slice(0,MAXS).filter(w=>Array.isArray(w)&&Number.isInteger(w[0])&&o.seats[w[0]]).map(w=>[w[0],big(w[1]),tx(w[2],60)]);
+  if(Array.isArray(p.pots))o.pots=p.pots.slice(0,MAXS).map(big);
+  if(ob(p.bk))for(const u of Object.keys(p.bk).slice(0,64))if(id(u)&&Array.isArray(p.bk[u]))o.bk[u]=[big(p.bk[u][0]),big(p.bk[u][1])];
+  return o;
 }
 function onNode(uid,v){
   if(!v||typeof v!=='object')return;
   const o={n:cleanName(v.n)||'Player',av:clamp(v.av|0,0,AVC.length-1),j:+v.j||+v.ts||0,ts:+v.ts||0,pk:typeof v.pk==='string'?v.pk:'',
-    sit:typeof v.sit==='string'?v.sit:'0:1',rb:+v.rb||0,ac:typeof v.ac==='string'?v.ac:'',ch:typeof v.ch==='string'?v.ch:'',tb:typeof v.tb==='string'?v.tb:'',hc:typeof v.hc==='string'?v.hc:'',he:+v.he||0};
+    sit:typeof v.sit==='string'?v.sit:'0:1',rb:+v.rb||0,ac:typeof v.ac==='string'?v.ac:'',ch:typeof v.ch==='string'?v.ch:'',tb:typeof v.tb==='string'?v.tb:'',hc:typeof v.hc==='string'?v.hc:'',he:Math.min(Math.max(+v.he||0,0),1e9)};
+  if(v.bye)G.bye.add(uid);else G.bye.delete(uid);
   // cz: what they wear from the Wardrobe (wardrobe.js); older pages never read it
   o.cz=typeof v.cz==='string'&&v.cz.length<=16?v.cz:'';const czWas=(Net.others.get(uid)||{}).cz||'';
   Net.others.set(uid,o);
@@ -1304,8 +1345,8 @@ function onNode(uid,v){
   if(o.ch&&o.ch!==G.seenCh.get(uid)){const first=!G.seenCh.has(uid);G.seenCh.set(uid,o.ch);if(!first||performance.now()-G.joinedAt>3000)gotChat(uid,o.n,o.ch.split('|').slice(1).join('|'))}
   // the dealer's table
   if(o.tb&&(uid===G.hostUid||!G.hostUid)&&!G.host){
-    let p=null;try{p=JSON.parse(o.tb)}catch(e){}
-    if(p&&p.seats&&(!G.S||p.v!==G.S.v||p.id!==G.S.id||G.Sfrom!==uid)){G.lastPub=p;G.Sfrom=uid;setState(p)}
+    let p=null;try{p=cleanTb(JSON.parse(o.tb))}catch(e){}
+    if(p&&(!G.S||p.v!==G.S.v||p.id!==G.S.id||G.Sfrom!==uid)){G.lastPub=p;G.Sfrom=uid;setState(p)}
     if(o.hc&&o.hc!==G.lastHc){G.lastHc=o.hc;openHole(o.pk,o.hc)}
   }
   // requests from players, handled by the dealer
@@ -1320,11 +1361,11 @@ function onNode(uid,v){
       if(o.sit!==G.seenSit.get(uid)){const first=!G.seenSit.has(uid);G.seenSit.set(uid,o.sit);if(!first)E.setSitOut(i,o.sit.split(':')[1]==='0')}
     }else{G.seenAc.set(uid,o.ac);G.seenRb.set(uid,o.rb);G.seenSit.set(uid,o.sit)}
     if(Net.live(uid))E.seatHuman(uid,o.n,o.av);
+    sealHoles();
   }
 }
 function onNodeGone(uid){
   Net.others.delete(uid);
-  if(G.host&&G.E)G.E.markGone(uid);
   if(uid===G.hostUid)G.hostUid=null;
 }
 async function openHole(hostPk,hc){
@@ -1619,11 +1660,11 @@ function animate(P,S){
   }
 }
 let toastT=0;
-function toast(t){const e=$('toast');const r=table.getBoundingClientRect(),cw=parseFloat($('app').style.getPropertyValue('--cw'))||50;
+function toast(t,ms){const e=$('toast');const r=table.getBoundingClientRect(),cw=parseFloat($('app').style.getPropertyValue('--cw'))||50;
   // with the bar docked on the right (phone sideways) the note goes above the buttons, so it never covers your cards
   if($('app').classList.contains('dock')){const a=$('actions').getBoundingClientRect();e.style.top=(a.top+8)+'px';e.style.left=(a.left+a.width/2)+'px'}
   else{e.style.top=(r.top+r.height/2+cw*1.2)+'px';e.style.left=(r.left+r.width/2)+'px'}
-  e.textContent=t;e.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>{e.style.opacity=0},1600)}
+  e.textContent=t;e.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>{e.style.opacity=0},ms||1600)}
 // the timer ring on whoever is acting
 function ringLoop(){
   const S=G.S;

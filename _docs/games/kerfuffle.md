@@ -89,7 +89,7 @@ use their Super and get back to the stage are in `DIFFS`), two players on one ke
 `kf-pub-1…4` for Quick match, invite links `#kf-<code>` through the home page; four people to a room; the page
 already asks for `NetRelay` if it is loaded, but it does not load the relay files and `kf` is not in
 `netrelay-config.js`).Each browser runs its own fighter and writes it to its own node `players/<uid>` about 14 times
-a second: `n` name, `c` the fighter's colour, `x`, `z` and `h` (always 0; with `n`, `c` and `ts` these are the six
+a second (after the first time, only the fields that changed): `n` name, `c` the fighter's colour, `x`, `z` and `h` (always 0; with `n`, `c` and `ts` these are the six
 fields the shared rooms rules require, and without them every write is refused, so nobody can get into a room), `ch`
 fighter, `j` when it joined, `ts`, and during a match `fm` (the match id) and `f`, one short array per fighter it
 runs (`pack`: id, position, speed, facing, state, move number and frame, damage, lives, shield, flags (bit 64:
@@ -102,7 +102,8 @@ removed after 5 s: `h` a hit with its damage, angle and launch numbers and `fz`,
 from a thrown thing; `g` a grab; `pr` a parry, which freezes the attacker; `p` a thrown thing, by its number in
 `PROJ_LIST` with its speed; `x` a thrown thing gone; `ko` a knockout with who gets the credit in `k`, since `by` on
 every event is the sender); the victim's own browser applies it (`applyHit`, `applyGrab`), so a shield, parry or
-dodge on the victim's screen always counts, and the values are clamped on arrival. A grab waits up to 36 frames for
+dodge on the victim's screen always counts, and the values are clamped on arrival. An event counts only for a fighter
+its sender runs. Events left by a page that closed are removed by the next one to join. A grab waits up to 36 frames for
 the one caught to show up as `held` before letting go (the round trip through the database and the smoothing delay),
 and someone held is drawn in the holder's hands on every screen (`heldPlace` in `sampleRemote`) rather than a moment
 behind them; nothing about grabs changed what is sent, so players on an older copy of the page can still grab and be
@@ -114,8 +115,15 @@ level), `t0` when the match starts on the server clock (so the countdown, moving
 everywhere), `tl` time limit, `ro` the line-up (`[id, fighter, name, owner]`; computer players are run by the host
 and sent in the host's `f`), and at the end `win`. The host starts the match from the room screen (in a public room
 it starts by itself 10 seconds after the room opens, with one computer player if you are alone), decides when it is
-over (one fighter left, or time up; a fighter whose owner has left counts as out), shows results for 9 seconds and
+over (one fighter left, or time up; a fighter whose owner has left counts as out, 12 s after they were last heard from
+(`Net.near`), and is back in if they come back), shows results for 9 seconds and
 returns everyone to the room. If the host leaves, the next longest-standing player takes over with the same `hs`.
+A page runs the room only while it is in touch with the database (`Net.inTouch`: something it sent was answered in the
+last 4 s), and a host who comes back carries on from the state the others are in, not its own (`lost`, `heard`). **Leave**
+writes `bye: 1` just before the entry goes, so nobody waits for that player. Your own lives, damage and score in the match
+are kept in `sessionStorage` (`kerfuffle:mine`), so a reload comes back to the same fight. A page the browser puts aside
+(`pagehide`) leaves its room; shown again (`pageshow`), it reloads and joins the same room by itself (`kerfuffle:back`,
+`goBack`).
 Someone who joins during a match watches it and is in the next one. In a party room (`p` + 6 characters, from
 party.js) with two or more people, no computer players are added. In a hidden tab the game keeps stepping from a
 timer, so a host's computer players and your own fighter don't freeze for everyone else.

@@ -251,7 +251,11 @@ an answer and later ones are duplicates; blank, invalid or duplicate puffs you, 
 left would pop at once nobody does). Rounds start at 10 s and lose 0.5 s a round down to 6 s. Guests rebuild every
 round state with `cleanRS` (known fields only, ids checked, numbers clamped, the prompt's list must exist and its
 filter must pass `safeRe`), so a new field must be added there too; names and answers are only ever set as text. A
-background tab keeps its node fresh, and if it's the host keeps the rounds moving, with a one-second timer.
+background tab keeps its node fresh, and if it's the host keeps the rounds moving, with a one-second timer. A page picks
+a host and runs the rounds only while it is in touch with the database (`Net.inTouch`: something it sent was answered
+in the last 8 s). Somebody whose phone locks, drops or reloads is in the match for another 15 s (`gone`, `AWAY_MS`): a
+round they miss is one puff, as for anyone. **Leave** writes `bye: 1` just before the entry goes, and that counts at
+once. A new host plans the bots' answers again for a round it takes over (`planBots`). The time in `a` is the sender's own; the host takes it as at most 3 s before the answer reached it (`aAt`).
 Leaderboards hooks: `BackRoomStats.max('depth', …)`, `add('dives', 1)` (finished Daily Dives) and
 `add('brawlwins', 1)`.
 

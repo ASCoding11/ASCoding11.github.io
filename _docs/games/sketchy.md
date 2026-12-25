@@ -62,7 +62,12 @@ they guessed it, `vk` who they vote to kick, `vt` `<turn>:<1|-1>` thumbs, and fo
 as `gt` (its turn) and `g0`…`g7`, pieces of up to 3,800 characters. The host also writes `rs`, the room state as
 JSON (phase, settings, deck seed, round, turn, artist, turn order, end time, scores, who guessed when, last turn's
 points, kicked players), and `he`, its term; when the host leaves, the player there longest carries on from the last
-state with a higher term. Guests rebuild every state with `cleanRS` and every node with `cleanNode` (known fields
+state with a higher term. A page picks a host and runs the game only while it is in touch with the database
+(`Net.inTouch`: something it sent was answered in the last 8 s). When the artist, or the only other player, locks their
+phone or drops, the game waits 15 s for them (`gone`, `AWAY_MS`); **Leave** writes `bye: 1` just before the entry goes,
+and that counts at once. An artist who reloads while drawing no longer has the word or the picture, so their turn
+ends (`artistGone`); one who reloads while still choosing a word carries on. A page the browser puts aside and shows
+again (Back, Forward) reloads, with its room filled in on the menu. The time in `gk` is the guesser's own; the host takes it as at most 4 s before the guess reached it. Guests rebuild every state with `cleanRS` and every node with `cleanNode` (known fields
 only, ids checked, numbers clamped), so a new field must be added there. Nothing is kept after a room empties (each
 node goes on disconnect); it keeps only the name, face, last room code and sound setting in this browser (`sketchy:`
 keys).

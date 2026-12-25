@@ -951,6 +951,7 @@ const Net={
     this.j=Math.round(this.now());
     try{await withTimeout(this.refs.me.set(this.base()),10000,NET_BLOCKED)}
     catch(e){this.refs=null;throw new Error(e.message===NET_BLOCKED?NET_BLOCKED:'The database rules blocked the game ('+(e.code||e.message||'permission denied')+'). They need to allow rooms/'+PREFIX+'-… the same way they allow Rumble Karts rooms.')}
+    this.ackT=performance.now();
     if (window.NetKeep) this.refs.keep = NetKeep.hold(this.refs.me); else this.refs.me.onDisconnect().remove();
     const up=s=>{if(s.key!==this.uid)onNode(s.key,s.val())};
     this.refs.players.on('child_added',up);this.refs.players.on('child_changed',up);
@@ -960,7 +961,11 @@ const Net={
     try{if(!isPublic)history.replaceState(null,'','#'+room)}catch(e){}
   },
   startSolo(){this.leave();this.solo=true;this.uid='me';this.offset=0;this.loaded=true;this.isPublic=false;this.room=null},
-  upd(o){if(!this.refs)return;o.ts=Math.round(this.now());this.hbT=performance.now();this.refs.me.update(o).catch(()=>{})},
+  // In touch: the database has answered something this page sent in the last 8 s. Without that it can't tell who is really
+  // still there, so it neither picks a host nor runs the round: it would play on alone and bring that round back with it.
+  ackT:0,sentAt(p){const t=performance.now(),a=()=>{this.ackT=Math.max(this.ackT,t)};p.then(a,a)},
+  inTouch(){return !this.others.size||performance.now()-this.ackT<8000},
+  upd(o){if(!this.refs)return;o.ts=Math.round(this.now());this.hbT=performance.now();this.sentAt(this.refs.me.update(o))},
   pubRS(rs){if(!this.refs)return;const s=JSON.stringify(rs);if(s===this.rsStr)return;this.rsStr=s;this.upd({rs:s,he:B.he})},
   live(uid){const o=this.others.get(uid);return !!o&&this.now()-o.ts<LIVE_MS},
   // Host: the live player with the highest host number (he) that carries a valid round state, else whoever has been here longest.
@@ -971,7 +976,8 @@ const Net={
   },
   leave(){
     clearInterval(this.beat);
-    if(this.refs){const r=this.refs;try{if(r.keep)r.keep();r.players.off();r.me.onDisconnect().cancel();r.me.remove()}catch(e){}}
+    // bye: gone for good, so the others needn't wait to see if we come back
+    if(this.refs){const r=this.refs;try{if(r.keep)r.keep();r.players.off();r.me.update({bye:1}).catch(()=>{});r.me.remove();r.me.onDisconnect().cancel()}catch(e){}}
     this.refs=null;this.room=null;this.others.clear();this.rsStr='';this.loaded=false;this.solo=false;
     try{if(/^#pf-/.test(location.hash))history.replaceState(null,'',location.pathname)}catch(e){}
   }
@@ -1038,7 +1044,7 @@ function onNode(uid,v){
   if(o.rs){if(prev&&prev.rs===o.rs){o.rsOk=prev.rsOk;o.parsed=prev.parsed}else{let p=null;try{p=JSON.parse(o.rs)}catch(e){}o.parsed=cleanRS(p);o.rsOk=!!o.parsed}}
   // cz: what they wear from the Wardrobe (wardrobe.js); older pages never read it
   o.cz=typeof v.cz==='string'&&v.cz.length<=20?v.cz:'';if(!WD&&/[1-9]/.test(o.cz))wdLoad();
-  Net.others.set(uid,o);
+  Net.others.set(uid,o);if(v.bye)B.bye.add(uid);else B.bye.delete(uid);
   if(o.rsOk&&o.he>B.maxHe)B.maxHe=o.he;
   if(!prev&&B.on&&performance.now()-B.joinedAt>2500&&Net.now()-o.ts<LIVE_MS)toast(LT('{n} joined',{n:o.n}),1400);
   if(o.rsOk&&!B.host&&(uid===B.hostUid||!B.hostUid)&&o.rs!==B.rsSeen){B.rsSeen=o.rs;B.lastRS=o.parsed;applyRS(o.parsed)}
@@ -1047,14 +1053,22 @@ function onNode(uid,v){
 function onNodeGone(uid){const o=Net.others.get(uid);Net.others.delete(uid);if(uid===B.hostUid)B.hostUid=null;if(o&&B.on&&G.scene!=='menu')toast(LT('{n} left',{n:o.n}),1400);B.dirty=true}
 
 const BOT_NAMES=['Bubbles','Spike','Captain Gill','Finn','Pufferoo','Sir Inflates','Gulp','Squish','Prickles','Coral','Blowie','Barnacle'];
-const B={on:false,host:false,hostUid:null,he:0,maxHe:0,rs:null,lastRS:null,rsSeen:'',joinedAt:0,dirty:true,done:new Set(),k:0,pend:null,rid:-1,tn:-1,ph:'',cs:-1,counted:new Set(),overSeen:-1,tySent:'',tyT:0,tyTimer:0,
-  reset(){Object.assign(this,{on:false,host:false,hostUid:null,he:0,maxHe:0,rs:null,lastRS:null,rsSeen:'',dirty:true,done:new Set(),pend:null,rid:-1,tn:-1,ph:'',cs:-1,overSeen:-1,tySent:''})}
+const B={on:false,host:false,hostUid:null,he:0,maxHe:0,rs:null,lastRS:null,rsSeen:'',joinedAt:0,dirty:true,done:new Set(),k:0,pend:null,rid:-1,tn:-1,ph:'',cs:-1,counted:new Set(),overSeen:-1,tySent:'',tyT:0,tyTimer:0,away:new Map(),bye:new Set(),
+  reset(){Object.assign(this,{away:new Map(),bye:new Set(),on:false,host:false,hostUid:null,he:0,maxHe:0,rs:null,lastRS:null,rsSeen:'',dirty:true,done:new Set(),pend:null,rid:-1,tn:-1,ph:'',cs:-1,overSeen:-1,tySent:''})}
 };
 const isBot=id=>/^b\d{1,2}$/.test(id);
 function liveIds(){if(Net.solo)return [Net.uid];const a=[Net.uid];for(const k of Net.others.keys())if(Net.live(k))a.push(k);return a}
 function nameOf(id){if(id===Net.uid)return myName||'Player';const rs=B.rs;if(rs&&rs.bots[id])return rs.bots[id].n;const o=Net.others.get(id);if(o)return o.n;if(rs&&rs.nm[id])return rs.nm[id];return 'Player'}
 function colorOf(id){if(id===Net.uid)return myColor;const rs=B.rs;if(rs&&rs.bots[id])return rs.bots[id].c;const o=Net.others.get(id);if(o)return o.c;if(rs&&rs.co&&rs.co[id])return rs.co[id];return '#888888'}
 function present(id){return id===Net.uid||isBot(id)&&!!(B.rs&&B.rs.bots[id])||(!Net.solo&&Net.live(id))}
+// A locked phone, a dropped line or a reload is away, not gone: whoever is away keeps their lives for AWAY_MS (their turn
+// still runs out, and costs one). Somebody who pressed Leave is gone at once.
+const AWAY_MS=15000;
+function gone(id){
+  if(present(id)){B.away.delete(id);return false}
+  if(!B.away.has(id))B.away.set(id,performance.now());
+  return B.bye.has(id)||performance.now()-B.away.get(id)>AWAY_MS;
+}
 function lobbyRS(prev){return{id:prev?prev.id:0,ph:'lobby',t0:Net.now(),dur:0,pl:[],lv:{},out:[],el:{},nm:{},co:{},bots:{},set:prev?prev.set:{bots:1},as:0,tn:0,cur:null,rd:1,ra:0,ck:null,cc:0,cn:10,cs:0,used:[],uc:[],last:null,pop:null,sc:{},st:{},bs:{},dp:{},dn:{},nk:null,ba:'',bt:0,eo:0,win:null}}
 function setRS(rs){B.rs=rs;if(B.host)Net.pubRS(rs);applyRS(rs)}
 
@@ -1153,14 +1167,14 @@ function parseTy(str,rs){if(typeof str!=='string')return null;const f=str.split(
 function onlineTick(){
   if(!B.on)return;
   if(Net.solo){if(B.host)hostTick();return}
-  if(!Net.refs||!Net.loaded||performance.now()-B.joinedAt<1800)return;
+  if(!Net.refs||!Net.loaded||performance.now()-B.joinedAt<1800||!Net.inTouch())return;
   const h=Net.elect();
   if(h!==B.hostUid){B.hostUid=h;if(h===Net.uid)becomeHost();else if(B.host)stopHost();B.dirty=true}
   if(B.host)hostTick();
   if(B.dirty){B.dirty=false;if(G.scene==='lobby')renderLobby();if(G.scene==='game'&&B.rs)renderSeats(B.rs)}
 }
 function becomeHost(){
-  B.host=true;B.he=B.maxHe+1;B.maxHe=B.he;B.done=new Set();
+  B.host=true;B.he=B.maxHe+1;B.maxHe=B.he;B.done=new Set();B.away.clear();
   const base=B.lastRS?copy(B.lastRS):lobbyRS(null);
   if(base.ph==='lobby')base.set={bots:$('botsChk').checked&&!partyRoom()?1:0};
   if(B.lastRS&&base.ph!=='lobby'&&base.ph!=='over')toast('You\'re the host now',1600);
@@ -1173,11 +1187,12 @@ function hostTick(){
     if(Net.isPublic){const n=liveIds().length;if(n>=2){if(!rs.as)setRS(Object.assign(copy(rs),{as:t+15000}));else if(t>=rs.as)startMatch()}else if(rs.as)setRS(Object.assign(copy(rs),{as:0}))}
     return;
   }
-  if(rs.ph==='count'||rs.ph==='turn'){const d=dropLeavers(rs,present,t);if(d){setRS(d);return}}
+  for(const u of rs.pl)gone(u);   // keeps count of how long each has been away
+  if(rs.ph==='count'||rs.ph==='turn'){const d=dropLeavers(rs,u=>!gone(u),t);if(d){setRS(d);return}}
   if(rs.ph==='count'){if(t>=rs.t0+rs.dur){const o=copy(rs);beginTurn(o,o.cur,t,0);setRS(o)}return}
   if(rs.ph==='turn'){
     const u=rs.cur;
-    if(!present(u)){setRS(popTurn(rs,t,true));return}
+    if(gone(u)){setRS(popTurn(rs,t,true));return}
     if(isBot(u)){if(rs.ba&&t>=rs.bt){const j=judgeAttempt(rs,rs.ba,rs.bt);if(j.w==='ok'){setRS(acceptAnswer(rs,u,j.e,t));return}}}
     else if(u!==Net.uid){
       const o=Net.others.get(u),pa=o&&parseAttempt(o.a,rs);
@@ -1190,6 +1205,8 @@ function hostTick(){
           if(j.w==='ok'){setRS(acceptAnswer(rs,u,j.e,t));return}
           setRS(Object.assign(copy(rs),{nk:{u,tn:rs.tn,k:pa.k,w:j.w}}));return}}
     }
+    else if(B.pend&&B.pend.tn===rs.tn){   // sent to the last host, who left before answering: it's ours to judge now
+      const j=judgeAttempt(rs,B.pend.a,B.pend.at);B.pend=null;if(j.w==='ok'){setRS(acceptAnswer(rs,u,j.e,t));return}}
     if(t>=rs.t0+rs.dur+POP_LAG)setRS(popTurn(rs,t,false));
     return;
   }
@@ -1235,7 +1252,7 @@ function submit(){
   }
   if(j.w!=='ok')return;
   if(B.host){const n=acceptAnswer(rs,Net.uid,j.e,t);if(n)setRS(n);return}
-  B.k++;B.pend={tn:rs.tn,k:B.k,t:performance.now()};
+  B.k++;B.pend={tn:rs.tn,k:B.k,t:performance.now(),a:raw,at:t};
   inp.className='ans ok';hint('✓ '+j.e.raw+' · sending…','ok');
   const tg=tierTag(rarity(c,j.e));if(tg)$('hint').appendChild(tg);
   Net.upd({a:rs.id+'.'+rs.tn+'.'+B.k+'|'+norm(raw).slice(0,40)+'|'+Math.round(t)});
@@ -1473,7 +1490,7 @@ function renderLobby(){
   $('startGame').disabled=!canStart;$('startGame').hidden=Net.isPublic&&n>=2;
   let msg;
   if(Net.isPublic)msg=rs&&rs.as?'Starting in '+Math.max(0,Math.ceil((rs.as-Net.now())/1000))+'…':n>=2?'Starting soon…':'Waiting for another player, or press Start to play the bots now.';
-  else if(B.host)msg=n>=2||bots?'Press Start when everyone is in.'+(n<4&&bots?' Bots fill the ring to 4.':''):party?'Waiting for your party to join.':'Waiting for a friend, or tick the bots box.';
+  else if(B.host)msg=n<2&&bots?'Nobody else is in this room yet. Press Start to play the bots, or send friends the invite link.':n>=2?'Press Start when everyone is in.'+(n<4&&bots?' Bots fill the ring to 4.':''):party?'Waiting for your party to join.':'Waiting for a friend, or tick the bots box.';
   else msg='Waiting for the host to start.';
   setText('lbMsg',msg);
   $('copyInv').hidden=Net.isPublic;
