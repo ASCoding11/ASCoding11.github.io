@@ -7,6 +7,22 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Hunch: the Hard mode switch works after a word": "Hunch: el interruptor de Hard mode funciona al acabar una palabra",
+    "Turn Hard mode on or off once your word is over, and the switch shows what your next word will use.": "Activa o desactiva Hard mode cuando termines tu palabra, y el interruptor muestra lo que usará la siguiente.",
+    "Hunch": "Hunch",
+    "Hunch and Fourcast: Unlimited always has a puzzle ready": "Hunch y Fourcast: Unlimited siempre tiene un puzle listo",
+    "Come back to Unlimited after finishing a puzzle and a new one is waiting. Before, the old board came back and no key did anything.": "Vuelve a Unlimited después de terminar un puzle y te espera uno nuevo. Antes volvía el tablero viejo y ninguna tecla hacía nada.",
+    "Hunch": "Hunch",
+    "Fourcast": "Fourcast",
+    "Back Four: Enter does what the button says": "Back Four: Enter hace lo que dice el botón",
+    "On the keyboard, Enter on Deselect no longer sends your four names, and Enter on Submit sends them once.": "Con el teclado, Enter en Deselect ya no envía tus cuatro nombres, y Enter en Submit los envía una sola vez.",
+    "Back Four": "Back Four",
+    "Top Bins: Leicester City counts as Leicester City": "Top Bins: el Leicester City cuenta como Leicester City",
+    "Naming Leicester City on the Premier League champions list filled in Manchester City. Now each club gets its own place.": "Al nombrar al Leicester City en la lista de campeones de la Premier League aparecía el Manchester City. Ahora cada club tiene su propio puesto.",
+    "Top Bins": "Top Bins",
+    "Football puzzles: the arrow keys pick the right player": "Puzles de fútbol: las flechas eligen al jugador correcto",
+    "Choose a name with the arrow keys and press Enter, and that player is your guess. Before, typing “Ronaldo” always guessed Cristiano Ronaldo.": "Elige un nombre con las flechas y pulsa Enter, y ese jugador es tu intento. Antes, al escribir “Ronaldo” siempre salía Cristiano Ronaldo.",
+    "Football puzzles": "Football puzzles",
     "Geometry Run: the results always come": "Geometry Run: los resultados siempre llegan",
     "Pausing right after you finish a level no longer freezes the game. The results come up every time.": "Pausar justo después de terminar un nivel ya no congela el juego. Los resultados aparecen siempre.",
     "Geometry Run": "Geometry Run",

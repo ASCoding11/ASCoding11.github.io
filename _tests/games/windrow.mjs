@@ -4,6 +4,23 @@ const info = t => t.eval(() => { const i = WR.test.info(), s = WR.test.state(); 
 const atBin = async t => { await stand(t, 1.2, 18.2); await t.run(400); }, use = t => (t.touch ? t.press('#tAct') : t.key('e'));
 // look down at this leaf from a step away
 const lookAt = (t, i) => t.eval(i => { const p = WR.test.p, X = WR.test.ctx.X; p.pitch = -1.1; p.yaw = 0; p.x = X.px[i]; p.z = X.pz[i] + p.eye / Math.tan(1.1); p.vx = p.vz = 0; }, i);
+// a player who has had their first acorns, in Gatehouse Court with its gate open and this many acorns
+const inCourt = async (t, acorns) => { await t.press('#playBtn'); await t.eval(n => { const s = WR.test.state(); s.seen.intro = 1; s.earned = 60; WR.test.ctx.open(0); s.acorns = n; }, acorns); await t.run(300); };
+// this share of a garden's leaves gone (they pay as at a grate), and what is owned afterwards
+const cleared = async (t, area, share, acorns) => { await t.eval(([a, share, n]) => { const X = WR.test.ctx.X, from = X.firstOf[a], all = X.counts[a]; for (let i = from; i < from + all && WR.test.ctx.leaves.share(a) < share; i++) X.collect(i, 'test'); if (n != null) WR.test.state().acorns = n; }, [area, share, acorns]); await t.run(300); };
+const acorns = t => t.eval(() => Math.round(WR.test.state().acorns * 100) / 100), isOpen = (t, a) => t.eval(a => !!WR.test.state().unlocked[a], a);
+// in the shed: buy this, and what it cost by its button
+const buy = async (t, id) => { await t.key('Tab'); const price = await t.eval(id => +document.querySelector(`[data-buy=${id}]`).textContent, id), had = await acorns(t); await t.press(`[data-buy=${id}]`); t.same(await acorns(t), had - price, `acorns after buying “${id}” for ${price}`); await t.key('Tab'); await t.page.mouse.move(683, 384); await t.run(300); };
+// stand here, looking north and this far down
+const face = async (t, x, z, pitch) => { await stand(t, x, z); await t.eval(pitch => { WR.test.p.yaw = 0; WR.test.p.pitch = pitch; }, pitch); await t.run(300); };
+// from here, looking this far down, the blower for so long: leaves right in front of you before and after
+const blow = async (t, x, z, pitch, ms) => {
+  const ahead = () => t.eval(() => { const X = WR.test.ctx.X, p = WR.test.p, a = X.firstOf[0]; let n = 0; for (let i = a; i < a + X.counts[0]; i++) if (X.st[i] !== X.DEAD && Math.abs(X.px[i] - p.x) < .5 && X.pz[i] < p.z - 1.5 && X.pz[i] > p.z - 3) n++; return n; });
+  await face(t, x, z, pitch); const a = await ahead(); await t.page.mouse.down(); await t.run(ms); await t.page.mouse.up(); await t.run(1500); return [a, await ahead()];
+};
+// the title, Stories, this one: the page opens again with it
+const story = async (t, id) => { await t.press('#storiesBtn'); const again = t.page.waitForEvent('load'); await t.page.click(`[data-story=${id}]`); await t.run(500).catch(() => {}); await again; await t.load(true); t.same(await t.eval(() => WR.test.story()), id, 'the story that opened'); };
+const GATE = 'a gate needs half of the garden before it and its price, and opens by itself when nothing is left to earn', SHED = 'a bigger sack holds more, bigger handfuls pick up more, and rich compost pays more', BLOW = 'the blower drives leaves along, and a yellow grate pays for them at once', FEET = 'the blower moves the leaves you look at, near ones too', STORY = 'another story is another garden with a save of its own';
 
 export default {
   ready: () => window.WR && WR.test,
@@ -41,13 +58,53 @@ export default {
       await atBin(t); await use(t); await t.run(500); t.same(await t.eval(() => { const s = WR.test.state(); return [s.done[WR.YARD], s.unlocked[0], Math.round(s.acorns * 100) / 100]; }), [1, 1, 150], 'yard clear, next garden open, acorns (the yard’s 120 and 30 for finishing)');
       await t.load(true); t.same(await t.eval(() => { const s = WR.test.state(); return [s.done[WR.YARD], s.unlocked[0], Math.round(s.acorns), WR.test.info().alive[WR.YARD]]; }), [1, 1, 150, 0], 'after opening the game again'); await t.press('#playBtn'); await stand(t, 0, 17.2); await t.run(1500); await t.key('w', 900); t.check(await t.eval(() => WR.test.p.z < 15.5), 'the open gate can’t be walked through');
     },
+    [GATE]: async t => {
+      const [price, dearer] = await t.eval(() => [WR.AREAS[1].cost, WR.AREAS[2].cost]); await inCourt(t, 0); await stand(t, 0, 1.2); await t.eval(() => { WR.test.p.yaw = 0; });
+      const tries = async (share, n, words, opens) => { await cleared(t, 0, share, n); await t.key('e'); await t.run(300); t.same(await isOpen(t, 1), opens, `the gate to the next garden after E, with ${words}`); };
+      await tries(.4, price + 5, 'the price but less than half of the court clear', false); await tries(.55, price - 1, 'half of the court clear but one acorn too few', false); await tries(.55, price + 5, 'both', true); t.same(await acorns(t), 5, 'the acorns left'); await t.run(1500); await t.key('w', 1200); t.check(await t.eval(() => WR.test.p.z < -1.5), 'the gate that was paid for can’t be walked through');
+      await t.load(true); t.same([await isOpen(t, 1), await acorns(t)], [true, 5], 'the gate open, and the acorns, after opening the game again');
+      // every leaf that can be reached is gone: with the price of the next gate it stays the player's choice, without it the gate opens
+      await t.press('#playBtn'); for (const a of [5, 0, 1]) await cleared(t, a, 1); await t.run(500); t.same(await t.eval(() => [5, 0, 1].map(a => WR.test.state().done[a])), [1, 1, 1], 'the three gardens clear'); const shut = await t.eval(() => WR.AREAS.map((a, i) => i).filter(i => !WR.test.state().unlocked[i]));
+      await t.eval(n => { WR.test.state().acorns = n; }, dearer); await t.run(5000); t.same(await t.eval(l => l.filter(i => WR.test.state().unlocked[i]), shut), [], 'gates that opened by themselves with the price in hand'); await t.eval(() => { WR.test.state().acorns = 10; }); await t.run(3000); t.same(await t.eval(l => l.filter(i => WR.test.state().unlocked[i]), shut), [2], 'gates that opened by themselves with ten acorns and nothing left to earn'); t.same(await acorns(t), 10, 'acorns after that');
+    },
+    [SHED]: async t => {
+      await inCourt(t, 1000); const click = async z => { let n = 0; for (const x of [-2, 0, 2]) { await face(t, x, z, -.9); const a = await info(t); await grab(t); n += a.left - (await info(t)).left; } return n; };
+      const room = async () => +(await t.text('#bagN')).split('/')[1], few = await click(21), small = await room(); await buy(t, 'hands'); await buy(t, 'hands'); const more = await click(19); t.check(few > 0 && more > few * 2, `three clicks picked up ${few} leaves, with two steps of bigger handfuls ${more}`);
+      await buy(t, 'sack'); const big = await room(); t.check(big > small, `the sack held ${small}, a bigger one ${big}`); await t.eval(n => { WR.test.state().bagFill = n; }, small); await face(t, -1, 22.2, -.9); await grab(t); t.check((await info(t)).bag > small, 'the bigger sack takes no more than the first');
+      const pays = async () => { await t.eval(() => { const s = WR.test.state(); s.bagFill = 10; s.bagUnits.fill(0); s.bagUnits[WR.YARD] = 20; }); await atBin(t); const a = await acorns(t); await t.key('e'); return await acorns(t) - a; }, plain = await pays(); await buy(t, 'rake'); await buy(t, 'value'); const rich = await pays(); t.check(plain > 0 && rich > plain * 1.1, `the same sack paid ${plain.toFixed(1)}, with rich compost ${rich.toFixed(1)}`);
+      const up = () => t.eval(() => { const s = WR.test.state(); return [s.up.hands, s.up.sack, s.up.value, Math.round(s.acorns)]; }), had = await up(); t.same(had.slice(0, 3), [2, 1, 1], 'steps bought'); await t.load(true); t.same(await up(), had, 'the same after opening the game again');
+    },
+    [BLOW]: async t => {
+      await inCourt(t, 1000); await buy(t, 'blower'); t.same(await t.eval(() => WR.test.state().tool), 2, 'the tool in hand after buying the blower');
+      const court = async () => { const i = await info(t); return [i.alive[0], i.bag, i.acorns]; }, a = await court(), [near, left] = await blow(t, -4, 13, -.15, 1500); t.check(near > 10 && left < near / 2, `leaves in front of the blower: ${near}, and after a second and a half ${left}`); t.same(await court(), a, 'leaves in the court, the sack and the acorns after blowing leaves along');
+      const at = await t.eval(() => { const c = WR.CHUTES.find(c => c.kind === 'chute' && WR.areaOf[WR.cellOf(c.x, c.z)] === 0); return c && [c.x, c.z]; }); t.need(at, 'no grate in the court'); await blow(t, at[0], at[1] + 4.4, -.15, 3000); const b = await court(); t.check(b[0] < a[0] - 5, `${a[0] - b[0]} leaves went down the grate in front of the blower`); t.check(b[1] === 0 && b[2] > a[2], `the sack holds ${b[1]}, and they paid ${(b[2] - a[2]).toFixed(2)} acorns`);
+    },
+    [FEET]: async t => { await inCourt(t, 1000); await buy(t, 'blower'); const [near, left] = await blow(t, -4, 13, -.6, 1500); t.check(near > 10 && left < near * .8, `looking down at the leaves two metres away, the blower moves none of them: ${near} before, ${left} after`); },
+    [STORY]: async t => {
+      t.same(await t.seen('#storiesBtn'), false, 'whether Stories is there before the yard is clear'); await inCourt(t, 40); await t.eval(() => { WR.test.state().done[WR.YARD] = 1; WR.test.save(); }); await t.load(true); const main = () => t.eval(() => { const s = WR.test.state(); return [s.acorns, s.done, s.unlocked, s.bagFill, WR.test.info().alive]; }), was = await main();
+      await story(t, 'farm'); t.same(await t.eval(() => [WR.test.state().acorns, WR.test.state().up.rake, WR.test.state().tool]), [0, 1, 1], 'acorns, rakes and the tool in hand in a new story'); await t.press('#playBtn'); await t.key('1'); await t.eval(() => { WR.test.p.pitch = -.9; }); await t.run(200); for (let i = 0; i < 3; i++) await grab(t); const farm = () => t.eval(() => { const s = WR.test.state(); return [s.acorns, s.bagFill, WR.test.info().alive]; });
+      await t.key('Escape'); await t.press('#pTitle'); const had = await farm(); t.check(had[1] > 0, 'nothing was picked up in the new story'); await story(t, 'main'); t.same(await main(), was, 'the Walled Gardens after another story'); await story(t, 'farm'); t.same(await farm(), had, 'the other story after the Walled Gardens'); await t.load(); t.same([await t.eval(() => WR.test.story()), await farm()], ['farm', had], 'the story that opens from the plain address, and what is in it');
+    },
   },
+  known: [{ test: FEET, has: 'the blower moves none of them', bug: 'looking down more than about 19 degrees, at anything nearer than 4.5 m, a new blower moves no leaf at all' }],
   breaks: [
     { name: 'the bin pays nothing', file: 'js/game.js', find: 'var amt = pay(units, full ? 1.2 : 1);', put: 'var amt = 0;', test: 'one handful a click, and the bin pays for it' },
     { name: 'holding the button keeps grabbing', file: 'js/game.js', find: 'if (grabQ && grabT <= 0) {', put: 'if ((grabQ || mouseUse) && grabT <= 0) {', test: 'one handful a click, and the bin pays for it' },
     { name: 'the sack is never full', file: 'js/game.js', find: 'room = Math.floor((cap - state.bagFill) / per + 1e-6);', put: 'room = 99;', test: 'a full sack takes no more, and pays a fifth extra' },
     { name: 'the shed charges nothing', file: 'js/game.js', find: 'state.acorns -= c; state.up[id]++;', put: 'state.up[id]++;', test: 'the shed sells the rake for 50 acorns, for good' },
     { name: 'the next gate stays shut', file: 'js/game.js', find: 'var o2 = a.opens; state.unlocked[o2] = 1; WR.openGate(o2);', put: 'var o2 = a.opens;', test: 'the last leaf clears the yard, pays 30 and opens the next garden' },
+    { name: 'a gate asks for nothing of the garden before it', file: 'js/game.js', find: 'a.need && leaves.share(a.need[0]) < a.need[1]', put: 'false', test: GATE },
+    { name: 'a gate opens for too few acorns', file: 'js/game.js', find: 'state.acorns < a.cost', put: 'false', test: GATE },
+    { name: 'a gate costs nothing', file: 'js/game.js', find: 'state.acorns -= a.cost; state.unlocked[ai] = 1;', put: 'state.unlocked[ai] = 1;', test: GATE },
+    { name: 'a player with nothing left to earn is stuck', file: 'js/game.js', find: 'openFree(best, true);', put: '', test: GATE },
+    { name: 'gates open by themselves for a player who can pay', file: 'js/game.js', find: 'if ((a.cost || 0) <= state.acorns) return;', put: '', test: GATE },
+    { name: 'bigger handfuls pick up no more', file: 'js/game.js', find: 'var reach = GRAB_R[state.up.hands]', put: 'var reach = GRAB_R[0]', test: SHED },
+    { name: 'a bigger sack holds no more', file: 'js/game.js', find: 'cap = SACK[state.up.sack];\n    bagPos', put: 'cap = SACK[0];\n    bagPos', test: SHED },
+    { name: 'rich compost pays the same', file: 'js/game.js', find: '(1 + 0.15 * state.up.value)', put: '1', test: SHED },
+    { name: 'the blower has no wind', file: 'js/leaves.js', find: 'this.blow = function (ox, oy, oz, dx, dy, dz, range, half, power, dt) {', put: 'this.blow = function () { return 0;', test: BLOW },
+    { name: 'a grate pays nothing', file: 'js/game.js', find: "how === 'chute') { pay(w, 1);", put: "how === 'chute') {", test: BLOW },
+    { name: 'the stories share one save', file: 'js/world.js', find: "'windrow:v1:' + id", put: "'windrow:v1'", test: STORY },
+    { name: 'the story picked last is forgotten', file: 'js/game.js', find: 'localStorage.setItem(WR.STORY_KEY, id);', put: '', test: STORY },
     { name: 'nothing is saved', file: 'js/game.js', find: 'try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}\n    dirty = false;', put: 'dirty = false;' },
     { name: 'the pause does not stop the garden', file: 'js/game.js', find: 'function playing() { return inGame && !ov.length; }', put: 'function playing() { return inGame; }' },
     { name: 'a file is missing', find: 'js/hands.js', put: 'js/hand.js' },
