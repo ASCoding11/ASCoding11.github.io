@@ -181,7 +181,7 @@
 
     // ---- caught: marched back to the bench, or, on the run with the last part, once more from where it lay. Nothing already built is lost
     function caught(m) {
-      if (busy || P.unseen && !hidden) return; busy = true; if (hidden) unhide(); P.frozen = true; P.face = Math.atan2(m.pos.x - P.pos.x, m.pos.z - P.pos.z); G.cine = true; var n = caughtN++, ran = L.alarm; say('x_bgot' + (1 + n % 2), { now: 1 }); snd('grab'); Cam.shake(.4); P.actor.flinch(0, 1, .8);
+      if (busy || P.unseen && !hidden) return; busy = true; if (hidden) unhide(); P.frozen = true; P.face = Math.atan2(m.pos.x - P.pos.x, m.pos.z - P.pos.z); G.cine = true; var n = caughtN++, ran = L.alarm; say('x_bgot' + (1 + n % 2), { now: 1 }); snd('grab'); Cam.shake(.4); P.actor.flinch(m.pos.x - P.pos.x, m.pos.z - P.pos.z, .6);
       SR.run(function* () {
         yield .35; yield SR.fade(1, .55); if (SR.Audio) SR.Audio.heat(0); L.alarm = false; P.rush = 0; P.crouch = false; P.face = null; reset();
         if (ran) { theft.back(null); P.place(26.4, null, -6.6, 2.6); Cam.snap(2.6, -.1); SR.Guard.calm = true; } else { if (theft) theft.back(P.pos); if (slung) letDown(P.pos); P.place(-11.0, null, 2.6, -HPI); Cam.snap(-HPI + .4, -.1); SR.Way.face(); }

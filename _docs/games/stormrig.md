@@ -32,7 +32,10 @@ lines or music. Nobody is killed: people are knocked out cold. No swearing or se
   `lines.js` (who speaks, every spoken line), `es.js` (Spanish), and `js/levels/` (`mine.js` chapter 1, `boil.js` and
   `crown.js` chapter 2, `coast.js` chapter 3 and what every chapter outdoors shares, `harbour.js` chapter 4, `eye.js`
   chapter 5, `patrol.js`, and `opening.js`, the flight a new game begins with). People move with Agent 00X's library
-  of real motion capture; it was built before the shared `motionkit/` and doesn't use it. Groundbreaker and Threeline
+  of real motion capture. The shared `motionkit/` is made from the same captures (compared move by move in December 2026:
+  the same within a degree or two, so its engine would add nothing), but its walks with character are not in there: five of
+  them, set with sliders in `tools/moves/moves.json`, are baked into the library, so stokers, foremen, deckhands and Vane each
+  walk their own way (`WAY` in `js/chars.js`). Groundbreaker and Threeline
   began as copies of this engine, so a fix in one doesn't reach the others.
 - **Saved** in localStorage only: `stormrig:save` (chapter and save point reached, best times, patrol lamps, paint)
   and `stormrig:settings`, which are not in the account's list yet, and changed keys in `keybinds:stormrig`.
