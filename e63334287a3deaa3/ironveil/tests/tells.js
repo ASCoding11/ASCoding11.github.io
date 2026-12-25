@@ -11,6 +11,7 @@ let bad = 0; const check = (ok, name, x) => { if (!ok) bad++; console.log((ok ? 
   await p.evaluate(() => { for (let i = 0; i < 120 && MO.mission.state !== 'play'; i++) __mo.step(5); MO.player.god = true;
     const EN = MO.enemies, P = MO.player, ph = MO.phys, V = THREE.Vector3;
     let best = null; for (let i = 0; i < 4000 && !(best && best.r >= 14); i++) { const x = P.pos.x + (Math.random() - 0.5) * 60, z = P.pos.z + (Math.random() - 0.5) * 60; let r = 14; for (let k = 0; k < 24; k++) { const a = k / 24 * 6.283; let q = 0; while (q < 14 && ph.walkable(x + Math.sin(a) * q, z + Math.cos(a) * q)) q += 0.5; r = Math.min(r, q); } if (!best || r > best.r) best = { x, z, r }; }
+    MO.mission.update = () => {};      // (the mission sends men of its own, who raise the alarm)
     window.N = { at: best, clear() { EN.clear(); EN.queue.length = 0; MO.squad.list.forEach((f) => { f.shootT = 99; f.x = P.pos.x; }); MO.actions.reset(); },
       step(n) { for (let i = 0; i < n; i++) { MO.squad.list.forEach((f) => { f.shootT = 99; }); __mo.step(1); } },
       you(x, z, low) { __mo.tp(best.x + x, best.z + z, 0); P.pitch = 0; P.vel.set(0, 0, 0); P.crouchK = low ? 1 : 0; },
