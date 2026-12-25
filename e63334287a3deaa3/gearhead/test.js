@@ -884,7 +884,26 @@ test('next step: the arrow only leads to the goal\'s own pad or one on the way t
   c = mk(); buildAll(c, 'staff'); c.S.obj = at('ridge'); assert.strictEqual(c.aim().why, 'first');
   c.S.obj = at('train'); c.S.cash = 0; let a0 = c.aim(); assert.ok(a0.why === 'next' && a0.ready === false && a0.pad === 'valet', JSON.stringify(a0)); c.S.cash = 1e5; a0 = c.aim(); assert.ok(a0.why === 'next' && a0.ready === true);
   c.S.obj = at('aurora'); c.S.cash = 1e9; assert.strictEqual(c.aim().pad, c.nextGoal().id, 'the pad the bar names');
-  ['Costs {m}: step on its pad', 'Costs {m}, ready in {t}', 'Costs {m}, {l} to go', 'First: {p}, {m}', 'First: {p}, {m}, ready in {t}', 'Next: {p}, {m}', 'Next: {p}, {m}, ready in {t}', 'Next: {p}, {m}, {l} to go', 'Next: {p}, {m}, at reputation level {n}', 'Needs reputation level {n}, then {m}'].forEach(k => { assert.ok(src('js/game.js').includes("'" + k + "'"), k); assert.ok(spanish[k], 'no Spanish: ' + k); });
+  ['Costs {m}', 'First: {p}, {m}', 'Next: {p}, {m}', 'step on its pad', 'empty the register', 'ready in {t}', '{l} to go', 'Next: {p}, {m}, at reputation level {n}', 'Needs reputation level {n}, then {m}'].forEach(k => { assert.ok(src('js/game.js').includes("'" + k + "'"), k); assert.ok(spanish[k], 'no Spanish: ' + k); });
+});
+
+test('goal box: the name and price of the next building stay put while you save up; only the few words at the end change', () => {
+  const g = src('js/game.js'), i = g.indexOf('  function nextWords() {'), code = g.slice(i, g.indexOf('  function goalBox(goal) {', i)), PAD = Object.fromEntries(D.PADS.map(p => [p.id, p]));
+  const tr = (t, v) => t.replace(/\{(\w+)\}/g, (m, k) => (v && v[k] != null ? v[k] : m)), c = mk(); let aim = c.aim();
+  const soon = g.split('\n').find(l => l.startsWith('  function soon(s)')), say = new Function('core', 'S', 'PAD', 'D', 'tr', 'money', 'box', 'var aim = box.aim;' + soon + code + 'return nextWords();'), w = () => say(c, c.S, PAD, D, tr, n => '$' + Math.round(n), { aim });
+  const id = aim.pad, cost = c.padCost(id), seen = new Set(), st = [];
+  for (const [cash, till] of [[0, 0], [cost / 2, 0], [cost / 2, cost], [cost, 0]]) { c.S.cash = cash; c.S.till = till; const q = w(); seen.add(q.tx); st.push(q.st); assert.ok(q.st.length <= 20, 'too long for the end of the line: ' + q.st); assert.strictEqual(!!q.can, cash >= cost); }
+  assert.strictEqual(seen.size, 1, [...seen].join(' / ')); assert.deepStrictEqual(st, ['$' + cost + ' to go', '$' + Math.round(cost / 2) + ' to go', 'empty the register', 'step on its pad']);
+  c.S.cash = 0; c.S.till = 0; c.S.staff.mechanic = 1; c.timeTo = () => 50; assert.strictEqual(w().st, 'ready in 50 s', 'with a mechanic it comes in by itself: say when'); c.timeTo = () => Infinity; assert.strictEqual(w().st, '$' + cost + ' to go');
+  aim = null; assert.strictEqual(w().pct, 1);
+});
+
+test('goal box: the tick goes on the goal you finished, not on the race that was only suggested', () => {
+  const g = src('js/game.js'), i = g.indexOf('  function drawObjectives(won) {'), code = g.slice(i, g.indexOf('\n  }\n', i) + 4), el = { objList: {}, obj: {} };
+  const draw = new Function('core', 'D', 'S', '$', 'money', 'carsOf', 'esc', 'goalText', 'tr', code + 'return drawObjectives;');
+  const c = mk(); buildAll(c, 'expand'); c.S.obj = D.OBJECTIVES.findIndex(o => o.id === 'sprint'); c.ev = []; for (let k = 0; k < 15; k++) c.step(0.1); const e = c.ev.filter(q => q.t === 'obj')[0]; assert.strictEqual(e && e.id, 'expand');
+  draw(c, D, c.S, id => el[id], n => '$' + n, () => '', x => x, o => o.text, x => x)(e); assert.ok(el.objList.innerHTML.includes('Build the garage expansion') && el.objList.innerHTML.includes('+$' + e.cash), el.objList.innerHTML);
+  assert.ok(/function objDone\(e\) \{\s*drawObjectives\(e\);/.test(g));
 });
 
 test('a new company is worth it at x2, or at x1.5 once the next building is hours away; it does not come and go with every sale', () => {

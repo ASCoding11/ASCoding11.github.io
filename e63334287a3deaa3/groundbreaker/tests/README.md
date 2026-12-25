@@ -9,6 +9,8 @@ Serve the repo (`python3 -m http.server 8000` from its root), then, from the gam
 - `node tests/speed.js [chapters] [phone|computer] [seconds between]`: a bot plays the chapters while the script time, the picture and the memory are measured every few seconds;
   it names the slowest moments, and fails if a shader is made in play or if leaving a chapter leaves anything behind. `PORT=` points it at another copy of the site, to compare before and after.
 - `node tests/lead.js`: the lead, who is built in code: no holes, every point held by the right bones, how many triangles, how long he takes to build, and what his face, his suit and the crack do. A few seconds.
+- `node tests/skip.js [chapter]`: one press ends a scene and leaves what matters on a slide. Its rules by hand, then every scene of every chapter skipped as soon as it can be, to
+  the end card: no recap missing, nothing left standing, nothing stuck. Four minutes.
 - `node tests/feel.js`: how it handles, in numbers: from each button to the thing happening, how long and how far to stop, how fast he turns, buttons pressed a moment early, and what a fight
   may do to him (a handful of chalk is one blow, nobody hits him while he is thrown, whoever is left is marked). Each has its limit. Ten seconds.
 - `node tests/moves.js`: how the body moves, in numbers: feet on the ground in a blow, one fist out at a time, the fist there when the blow lands, knees that give on a landing, no limb that jumps

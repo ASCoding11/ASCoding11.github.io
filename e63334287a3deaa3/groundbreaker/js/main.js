@@ -17,8 +17,8 @@
   GB.after = function (t, f) { return GB.run(function* () { yield t; f(); }, 'after'); };
   function stepScripts(dt) {
     for (var i = 0; i < scripts.length; i++) {
-      var s = scripts[i], n = 0; if (s.done) continue;
-      while (n++ < 20) { var w = s.w; if (typeof w === 'number') { w -= dt; s.w = w; if (w > 0) break; dt = dt; } else if (typeof w === 'function') { if (!w(dt)) break; } else if (w && w.done === false) break; var r; try { r = s.g.next(w); } catch (e) { s.done = true; if (s.tag !== 'after') H.stuck = true; throw e; } if (r.done) { s.done = true; break; } s.w = r.value == null ? 0 : r.value; if (typeof s.w === 'number' && s.w <= 0) s.w = 1e-6; }
+      var s = scripts[i], n = 0, used = false; if (s.done) continue;
+      while (n++ < 20) { var w = s.w; if (typeof w === 'number') { if (used) break; if (G.skipping && s.tag === 'story') w = s.w = 0; else used = true; w -= dt; s.w = w; if (w > 1e-5) break; } else if (typeof w === 'function') { if (!w(dt)) break; } else if (w && w.done === false) break; var r; try { r = s.g.next(w); } catch (e) { s.done = true; if (s.tag !== 'after') H.stuck = true; throw e; } if (r.done) { s.done = true; break; } s.w = r.value == null ? 0 : r.value; if (typeof s.w === 'number' && s.w <= 0) s.w = 1e-6; }
     }
     scripts = scripts.filter(function (s) { return !s.done; });
   }
@@ -33,10 +33,12 @@
   function tick(real) {
     var L = G.level, In = GB.In; if (In.take('pause')) GB.emit('pauseKey'); if (In.take('objective') && L && G.running && !G.paused && !G.cine) GB.Hud.where(); if (GB.Menu && GB.Menu.frame) GB.Menu.frame(real); if (GB.Touch) GB.Touch.update(); if (!L || !G.running) { In.clearEdges(); return; }
     // slow motion eases back by itself; a hitstop all but stops the world for a few frames
-    var sc = 1; if (G.paused) sc = 0; else { if (G.slowT > 0) { G.slowT -= real; var u = M.sat(G.slowT / Math.min(.35, G.slowD)); sc = M.lerp(1, G.slowK, M.smooth(u)); } if (G.hit > 0) { G.hit -= real; sc *= .04; } } G.scale = sc;
-    var dt = real * sc; if (!G.paused) { GB.Cam.turn(In.look); acc += dt; var n = 0; while (acc >= STEP && n++ < 8) { step(STEP); acc -= STEP; In.clearEdges(); } if (n > 8) acc = 0; }
+    var sc = 1, still = G.paused || G.slide && G.slide.hold; if (still) sc = 0; else { if (G.slowT > 0) { G.slowT -= real; var u = M.sat(G.slowT / Math.min(.35, G.slowD)); sc = M.lerp(1, G.slowK, M.smooth(u)); } if (G.hit > 0) { G.hit -= real; sc *= .04; } } G.scale = sc;
+    var dt = real * sc; if (!still) { GB.Cam.turn(In.look); acc += dt; var n = 0; while (acc >= STEP && n++ < 8) { step(STEP); acc -= STEP; In.clearEdges(); } if (n > 8) acc = 0; if (G.skipping) rush(); }
     draw(acc / STEP, dt, real);
   }
+  // the rest of a skipped scene, with nobody looking
+  function rush() { var n = 0, t0 = performance.now(); while (G.skipping && n++ < 60 && performance.now() - t0 < 20) { step(STEP); GB.FX.update(STEP, STEP); GB.In.clearEdges(); } }
   function step(dt) {
     var L = G.level, i, l; G.time += dt; if (G.player) { if (GB.Use) GB.Use.step(dt, G.player); G.player.step(dt); } for (l = G.actors, i = 0; i < l.length; i++) if (l[i].step && !l[i].gone) l[i].step(dt); if (l.some(gone)) { l.forEach(function (a) { if (a.gone && a.dispose) a.dispose(); }); G.actors = l.filter(kept); G.foes = G.foes.filter(kept); }
     GB.Combat.step(dt); GB.City.step(dt); GB.Bits.step(dt); if (GB.Rag) { GB.Rag.keep(); GB.Rag.update(dt); } stepScripts(dt); GB.Stage.step(dt); if (L.step) L.step(dt);
@@ -64,6 +66,6 @@
   function pause() { return new Promise(function (ok) { setTimeout(ok, 30); }); }
   H.pause = function (on) { G.paused = on; if (!on) { GB.In.reset(); GB.In.lock(); } GB.emit('pause', on); };
   // the picture to black and back (0..1 over seconds of real time)
-  GB.fade = function (to, dur) { var u = R.post && R.post.fin.uniforms.uFade, el = document.getElementById('fade'), f = { done: false }, from = H.fadeV || 0, t = 0; if (H._fade) H._fade(); H._fade = GB.on('drawn', function (real) { t += real; var k = Math.min(1, t / (dur || .5)); H.fadeV = from + (to - from) * k; if (el) el.style.opacity = H.fadeV; if (k >= 1) { f.done = true; if (H._fade) { H._fade(); H._fade = null; } } }); return f; };
+  GB.fade = function (to, dur) { var u = R.post && R.post.fin.uniforms.uFade, el = document.getElementById('fade'), f = { done: false }, from = H.fadeV || 0, t = 0; if (H._fade) H._fade(); H._fade = GB.on('drawn', function (real) { t += real; var k = G.skipping ? 1 : Math.min(1, t / (dur || .5)); H.fadeV = from + (to - from) * k; if (el) el.style.opacity = H.fadeV; if (k >= 1) { f.done = true; if (H._fade) { H._fade(); H._fade = null; } } }); return f; };
   var d0 = R.draw; R.draw = function (dt) { GB.emit('drawn', dt); d0(dt); };
 })();

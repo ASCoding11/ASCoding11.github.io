@@ -4,7 +4,7 @@ A story action game in five chapters. Rafa Castellan, 19, gets his grandmother's
 
 What was asked for: the *feel* of a bright superhero world where blows have weight, powers come late, flying is learned by falling and the strongest, best-loved hero turns out to be the problem. Nothing is taken from any show or comic: not a name, a costume, a look, a plot turn, a scene or a line. If something here reads as somebody else's, change it.
 
-The owner asked for two things in December 2026: a lead who looks like the hero of a comic book, and less story between the fights. So the lead is Rafa (he was a 17-year-old girl in a windbreaker before), and a scene says what it must in a few short lines. Keep it that way: when a scene grows, cut.
+The owner asked for two things in December 2026: a lead who looks like the hero of a comic book, and less story between the fights. So the lead is Rafa (he was a 17-year-old girl in a windbreaker before), and a scene says what it must in a few short lines. Keep it that way: when a scene grows, cut. And nobody has to sit through one: a press of Space ends it and leaves two lines on a slide with what matters (`js/recaps.js`), so a scene can never hide the one thing a player must know.
 
 Marked **(source)**: from the reading listed at the end. Everything else is our own decision.
 
