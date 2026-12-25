@@ -85,7 +85,7 @@
 
   // ------------------------------------------------------------------ a round
   var KINDS = { class: { shots: 6, show: 3.6 }, hide: { shots: 5, show: 3.6 }, orders: { shots: 7, show: 2.8 }, selfie: { shots: 7, show: 3 }, cake: { shots: 5, show: 3.2 }, stools: { shots: 5, show: 3 }, pile: { shots: 5, show: 3.4 }, pie: { shots: 5, show: 3.4 }, ball: { shots: 5, show: 3.4 }, scarf: { shots: 5, show: 3.4 }, ducks: { shots: 5, show: 3.4 }, fans: { shots: 5, show: 3.6 }, sneeze: { shots: 5, show: 3.4 } }, NAMES = Object.keys(KINDS), STAR = 0.62;
-  var ORDERS = ['jump', 'left', 'right', 'front', 'back', 'huddle', 'spread', 'nosmile', 'grin', 'freeze', 'star'], TWISTS = ['', 'ice', 'moon', 'wind'], PHASES = ['ready', 'go', 'show', 'over'];
+  var ORDERS = ['jump', 'left', 'right', 'front', 'back', 'huddle', 'spread', 'nosmile', 'grin', 'freeze', 'star'], TWISTS = ['', 'ice', 'moon', 'wind', 'dark'], PHASES = ['ready', 'go', 'show', 'over'];
   function halfFor(n) { return 1.45 + 0.11 * n; }
   function stats() { return { hops: 0, flats: 0, got: 0, falls: 0, best: 0, none: 0, star: 0, off: 0 }; }
   function body(i, x, z) { return { i: i, x: x, y: 0, z: z, vx: 0, vy: 0, vz: 0, mx: 0, mz: 0, hop: false, cd: 0, held: 0, calm: 0, safe: 0, used: false, flat: 0, down: 0, side: 1, off: 0, smile: 0, ouch: 0, air: false, face: 1, sum: 0, st: stats(), ai: null, g: 0, on: -1, ox: 0, oz: 0, sit: false, lock: 0, push: 0, claim: -1, mine: 0, snug: 0, duck: 0, goo: 0, by: -1, arm: 0 }; }
@@ -152,7 +152,7 @@
     if (S.tw !== 'wind' || S.ph !== 'go') return 0; if (t == null) t = S.t; var rand = rng(S.seed + S.shot * 97 + 23); rand(); var a = S.len - 0.9 - rand() * 0.7, b = 1.15 + rand() * 0.5, w = WIND, e = Math.max(a - 1.1, b + w.warn), early = a - e > 0.65;   // a short photo has no room for the first one: the second always gets its warning
     if (t <= b) return Math.min(1, (b - t) / w.up); if (early && t <= a && t > e) return Math.min(1, (a - t) / w.up, (t - e) / w.up); return t < b + w.warn ? -1 + (t - b) / w.warn : early && t > a && t < a + w.warn ? -1 + (t - a) / w.warn : 0;
   }
-  function place(p) { return p.tw && p.tw !== 'wind' ? p.tw : p.kind || 'class'; }       // where a round is: ice and the moon are places of their own, the wind blows wherever the round already is
+  function place(p) { return p.tw === 'ice' || p.tw === 'moon' ? p.tw : p.kind || 'class'; }       // where a round is: ice and the moon are places of their own, the wind blows and the lights go out wherever the round already is
   function blow(S, p, t) { var g = p.sit || p.on >= 0 ? 0 : Math.max(0, gust(S, t)); return g && fan(S) * g * WIND.v * (p.air ? WIND.air : p.flat > 0 || p.down > 0 ? WIND.low : 1); }
   function drift(S, p) { var x = 0, t; for (t = Math.min(S.t, 1.7); t > 0; t -= 0.1) x += blow(S, p, t) * Math.min(t, 0.1); return x; }   // how far the last gust, or what is left of it, will carry somebody who stands still
   // ---- stools. When number j hits the floor (seconds into the shot), and how high up it is now (99: not to be seen yet; its shadow is, 0.8 s before)
