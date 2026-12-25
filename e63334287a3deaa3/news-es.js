@@ -7,6 +7,15 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Flip Rider: the menu fits small phones": "Flip Rider: el menú cabe en móviles pequeños",
+    "Flip Rider": "Flip Rider",
+    "On small phones, Daily run, Challenges and Track editor no longer stick out past the edge of the screen.": "En móviles pequeños, Carrera del día, Desafíos y Editor de pistas ya no se salen de la pantalla.",
+    "Tumble Trials: play with a controller": "Tumble Trials: juega con un control",
+    "Tumble Trials": "Tumble Trials",
+    "Plug in an Xbox, PlayStation or Nintendo controller and play, menus included": "Conecta un control de Xbox, PlayStation o Nintendo y juega, también en los menús",
+    "The pause menu lists every button by the name on your own controller": "El menú de pausa muestra cada botón con el nombre que lleva en tu control",
+    "On phones, a thumb that lands just beside the stick still moves you": "En el móvil, un pulgar que cae justo al lado de la palanca también te mueve",
+    "Keys no longer stick after a Cmd shortcut on a Mac": "Las teclas ya no se quedan pulsadas después de un atajo con Cmd en un Mac",
     "Rimshot: Rematch is right there on a sideways phone": "Rimshot: Revancha está a mano con el móvil en horizontal",
     "Rimshot": "Rimshot",
     "On small phones held sideways, the results now show the score, the stats and every button without scrolling.": "En móviles pequeños en horizontal, los resultados muestran el marcador, las estadísticas y todos los botones sin deslizar.",

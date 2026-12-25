@@ -117,6 +117,15 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.195.1', title: 'Flip Rider: the menu fits small phones', kind: 'fix',
+     tags: ['Flip Rider'], items: [
+      'On small phones, Daily run, Challenges and Track editor no longer stick out past the edge of the screen.']},
+    {date: '2026-12-24', version: '2.195', title: 'Tumble Trials: play with a controller', kind: 'feature',
+     tags: ['Tumble Trials'], items: [
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
     {date: '2026-12-24', version: '2.194.5', title: 'Rimshot: Rematch is right there on a sideways phone', kind: 'fix',
      tags: ['Rimshot'], items: [
       'On small phones held sideways, the results now show the score, the stats and every button without scrolling.']},
