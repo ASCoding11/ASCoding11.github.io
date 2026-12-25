@@ -37,7 +37,7 @@ the game, not where the Join form was, and the floating "Bought 10 SNAK" stays o
 **Online** (December 2026; Trivium, Boxed and Hype Cycle Exchange do these the same way, so change one and look at the
 others):
 - **The clock.** `endsAt` is the host's own time. Every other screen works out how far its own clock is from the host's when
-  trading opens while it watches (`setClock`, `gap`; the host's "+1 minute" is not measured). A page opened in the middle of
+  trading opens while it watches (`setClock`, `gap`; the host's "+1 minute" is not measured, except when it opens closed trading again: then for that one minute). A page opened in the middle of
   trading doesn't know yet: it shows `--:--` at the end and closes nothing by itself, the host's screen does.
 - **A trade counts in its own round or not at all.** `saveTrade` checks in a transaction that the same round is still
   trading, so a trade made without a signal fails and says so. If the database won't allow that check, the trade is saved the

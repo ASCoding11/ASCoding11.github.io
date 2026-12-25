@@ -860,7 +860,9 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
     // moved, but not by the host's "+1 minute": trading was opened with no signal, and has its full time from now (openBtn)
     const opened = !was || was.phase !== "trading", moved = !opened && (state.endsAt - was.endsAt) % 60000 !== 0;
     if (!opened && !moved) return;
-    const g = Date.now() - (state.endsAt - state.tradeSeconds * 1000);
+    // "+1 minute" pressed just as trading closed: it opens again for that minute, not for a whole round
+    const more = was && was.phase === "locked" && was.round === state.round;
+    const g = Date.now() - (state.endsAt - (more ? 60 : state.tradeSeconds) * 1000);
     if (was && steady) gaps = gaps.concat(g).slice(-3);
     gap = gaps.length ? Math.min(...gaps) : Math.min(0, g);
   }
@@ -1900,7 +1902,7 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
      list live in the lobby; after that they listen to their own account, and fetch the list again when trading closes and for
      the podium. (A trade doesn't change what an account is worth, so the standings only move with the prices.) */
   let listAll = null, stopList = null, listOld = false, asking = false; // listOld: others may have traded since we got the list
-  function gotList(q){ players = q.docs.map(readPlayer); listOld = false; mine(); checkAccounts(); }
+  function gotList(q){ players = q.docs.map(readPlayer); listOld = !listAll && !!state && state.phase === "trading"; mine(); checkAccounts(); }
   function mine(){ if (!busy) me = players.find(p => p.id === uid) || null; render(); }
   function freshList(then){
     if (listAll) return then && then();

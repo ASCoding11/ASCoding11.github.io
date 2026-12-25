@@ -1142,12 +1142,12 @@ async function grade(){
   if (!state || state.phase !== "question" || !state.current || state.current.k !== cur.k) return;
   if (!list){ setTimeout(() => { if (gradingK === cur.k) gradingK = null; }, 1000); return; } // no connection: again in a second
   const opened = ms(state.openedAt), limit = (state.limit || 20) * 1000, cutoff = opened + limit + 1500, right = rightIndex(cur);
-  const counts = [0, 0, 0, 0], gains = {}, scores = {...(state.scores || {})};
+  const counts = [0, 0, 0, 0], gains = {}, scores = {...(state.scores || {})}, letGo = {};
   let fastest = null, answered = 0;
   list.forEach(p => {
     const a = picked(p, cur.k), s = scores[p.id] || {pts: 0, right: 0, streak: 0, best: 0};
     let ok = false, g = 0;
-    missed[p.id] = a ? 0 : (missed[p.id] || 0) + 1;
+    letGo[p.id] = a ? 0 : (missed[p.id] || 0) + 1;
     if (a){
       const ta = a.t && a.t.toMillis ? ms(a.t) : 0;   // only the server's own clock counts
       if (ta && ta <= cutoff){
@@ -1166,7 +1166,7 @@ async function grade(){
     if (g) gains[p.id] = g;
   });
   hostUpdate({phase: "reveal", reveal: {k: cur.k, right, counts, gains, fastest, answered, of: list.length, at: Date.now(), f: (QBY[cur.id] || {}).f || ""}, scores})
-    .then(ok => { if (!ok) gradingK = null; });
+    .then(ok => { if (ok) missed = letGo; else gradingK = null; });   // (not saved: graded again, and a missed question counts once)
 }
 function resetGame(){ gradingK = null; hostUpdate({phase: "lobby", round: 0, current: null, used: [], scores: {}, reveal: null, endsAt: 0}, "Reset. Everyone is back in the lobby."); }
 function renderHostButtons(){

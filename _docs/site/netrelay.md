@@ -43,7 +43,10 @@ on-disconnect writes: the player's entry is gone. `netrelay.js` then does this b
   removal again. Without this a game that only sends what changed came back with no name, colour or join time, and hosts were
   chosen differently on every screen. It does the same when the entry goes while the player is there: their old session, which the server gave up on late.
 - Writes that waited go out in the order they were made, without the parts a later write has replaced (`mark`, `current`), so nobody replays a minute of old
-  positions and an old round never lands on top of the new one.
+  positions and an old round never lands on top of the new one. A whole entry that goes out a second time takes along what was written inside it since.
+- What of the page's own entry could not be sent at all (a finish line crossed while there was no way in) goes out right after it is back (`keep`, `unsent`).
+  Other paths (a round, an event) are tried for 20 seconds and then given up: the caller's promise says so.
+- A join that gets no hello within 10 seconds is given up, and so is everything that waited on it: the next try takes it over.
 - `netkeep.js` ([notes](netkeep.md)) shows "Connection lost. Reconnecting…"; `netrelay-config.js` loads it.
 - Closing the tab leaves the room at once (`pagehide`), not after 15 seconds, and a page the browser brings back (Back, or a restored tab) joins again by
   itself (`pageshow`). So a game on the relay must not leave the room itself on `pagehide`: it would come back to a dead room.
@@ -56,4 +59,5 @@ without it, with an older copy of `netrelay.js`.
 
 **4 KB.** The relay closes the connection on a message of more than 4096 bytes. `netrelay.js` cuts a bigger write into pieces, small fields first, and refuses
 a single field that is too big (`maxMessage`; before December 2026 it was sent again for ever, and that player was cut off several times a second). Keep any
-one field under about 3.5 KB. Tests: `.claude/scripts/online/tests/shared.mjs`.
+one field under about 3.5 KB. Tests: `.claude/scripts/online/tests/shared.mjs` (real browsers) and
+`_tests/netrelay.test.js` (quick, with a made-up server).

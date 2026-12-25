@@ -1319,12 +1319,12 @@ async function grade(){
   if (!state || state.phase !== "closed" || !state.current || state.current.k !== cur.k) return;
   if (!list) return say("hostCtlMsg", "That didn't save. Check your connection and try again.", "err");
   const cutoff = Math.min(opened + (state.limit || t.secs) * 1000 + 2000, state.closedAt ? ms(state.closedAt) + 1500 : Infinity);
-  const counts = {}, gains = {}, scores = {...(state.scores || {})};
+  const counts = {}, gains = {}, scores = {...(state.scores || {})}, letGo = {};
   let fastest = null, answered = 0;
   list.forEach(p => {
     const a = picked(p, cur.k);
     let ok = false;
-    missed[p.id] = a ? 0 : (missed[p.id] || 0) + 1;
+    letGo[p.id] = a ? 0 : (missed[p.id] || 0) + 1;
     if (a){
       const ta = a.t && a.t.toMillis ? ms(a.t) : 0;   // only the server's own clock counts
       if (ta && ta <= cutoff){
@@ -1351,7 +1351,7 @@ async function grade(){
     scores[fastest.id].firsts += 1;
     fastest.bonus = firstBonus;
   }
-  hostUpdate({phase: "reveal", reveal: {k: cur.k, counts, gains, fastest, firstBonus, answered, of: list.length}, scores});
+  hostUpdate({phase: "reveal", reveal: {k: cur.k, counts, gains, fastest, firstBonus, answered, of: list.length}, scores}).then(ok => { if (ok) missed = letGo; });   // (not saved: pressed again, and a missed problem counts once)
 }
 function resetGame(){
   hostUpdate({phase: "lobby", round: 0, current: null, used: [], scores: {}, reveal: null, endsAt: 0}, "Game reset. Everyone is still in the lobby.");

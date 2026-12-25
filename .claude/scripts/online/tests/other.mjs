@@ -111,6 +111,22 @@ test('Hype Cycle Exchange: a trade counts in its own round or not at all, whatev
   const b = await S.get(`games/${r.code}/players/${r.b.uid}`); ok(!b.pos.DMI, 'a trade from the last round went in at the old price, after the new one was out'); ok(!await st(r.b, 'busy') && /closed before|didn't go through/.test(await text(r.b, '#tradeMsg')), 'Ben is told: ' + await text(r.b, '#tradeMsg'));
   ok(await open(r, 2), 'year 2'); await r.a.reload(); ok(await until(async () => (await st(r.a, 'me') || {}).cash === 7000, 15000), 'Ann\'s account after a reload: ' + JSON.stringify(await st(r.a, 'me'))); ok(await trade(r.a, 'DMI', 50, 'sell') && await said(r.a, /Sold 50/), 'Ann can\'t sell after a reload'); await done(lab, r.all, ok);
 });
+test('Hype Cycle Exchange: a reload in the middle of trading, then one minute more', FS, async ({ lab, ok }) => {
+  const S = store(lab), r = await room(lab, 'hce'); ok(await open(r, 1), 'trading never opened'); await r.a.reload(); ok(await until(async () => (await st(r.a, 'players') || []).length === 2, 15000), 'Ann is not back'); await sleep(1500);
+  ok(await trade(r.b, 'DMI', 100) && await said(r.b, /Bought 100/), 'Ben can\'t trade'); await press(r.h, '^Close trading'); ok(await phase(r.a, 'locked', 9000), 'trading never closed'); await sleep(1500);
+  await S.patch('games/' + r.code, { phase: 'trading', endsAt: Date.now() + 60000 }, (await st(r.h)).hostUid); ok(await phase(r.a, 'trading', 9000), 'no minute more'); await sleep(1500); const t = await text(r.a, '#timer'); ok(/0?0:5\d/.test(t), 'one minute more, on Ann\'s screen: ' + t);
+  await press(r.h, '^Close trading'); await phase(r.h, 'locked'); await sleep(500); await press(r.h, '^Reveal Year 1'); ok(await phase(r.a, 'revealed', 9000), 'no results'); await sleep(2500);
+  const k = await Promise.all(r.all.map(async p => JSON.stringify((await st(p, 'ranked')).map(x => [x.id || x.name, x.eq])))); ok(k[0] === k[1] && k[1] === k[2], 'different standings: ' + k.join(' / ')); await done(lab, r.all, ok);
+});
+for (const g of ['trivium', 'boxed']) test(`${g}: results that didn't save the first time count a missed question once`, FS, async ({ lab, ok }) => {
+  const r = await room(lab, g), answer = async () => { await sleep(3300); ok(g === 'boxed' ? await lock(r.a, 'A') : await tap(r.a, 0), 'Ann could not answer'); };
+  await next(r); await answer(); const lim = (await st(r.h)).limit;
+  await r.h.eval(() => { const D = firebase.firestore.DocumentReference.prototype, f = D.update; window.__no = 0; D.update = function (o) { if (o && o.phase === 'reveal' && !window.__no) { window.__no++; return Promise.reject(Object.assign(new Error('x'), { code: 'unavailable' })); } return f.apply(this, arguments); }; });
+  if (g === 'boxed') { await press(r.h, '^Close'); await phase(r.h, 'closed'); await sleep(800); await press(r.h, '^Reveal'); await sleep(2000); await press(r.h, '^Reveal'); } else await timeUp(r, lim);
+  ok(await phase(r.h, 'reveal', 9000), 'no results'); ok(await r.h.eval(() => window.__no) === 1, 'the save did not fail'); await sleep(1000); await next(r); await answer(); const half = (await st(r.h)).limit * 500;
+  await sleep(half + 1500 - 3300); ok((await st(r.h)).phase === 'question', 'Ben let one question go by and got half the time for the next'); await done(lab, r.all, ok);
+});
+const timeUp = (r, lim) => until(async () => (await st(r.h)).phase !== 'question', (lim + 8) * 1000);
 test('Hype Cycle Exchange: a code from another game, and what a class of 30 reads', FS, async ({ lab, ok }) => {
   const t = await page(lab, 'trivium', { name: 'Host' }), code = await host(t), a = await page(lab, 'hce', { name: 'Ann' }); await join(a, code).catch(() => {}); ok(/another game, Trivium/.test(await text(a, '#joinMsg')) && !(await st(t, 'players')).length, 'a Trivium code opens in Hype Cycle Exchange'); await done(lab, [t, a], ok);
   const S = store(lab), r = await room(lab, 'hce'), acct = (i, n) => ({ name: 'P' + i, cash: 10000 - 20 * n, pos: n ? { DMI: n } : {}, lots: n ? { DMI: [{ q: n, px: 20, r: 0 }] } : {}, lossBank: 0, taxPaid: 0, trades: n, joinedAt: 5 + i }), us = await crowd(S, r.code, 28, i => acct(i, 0)); await until(async () => (await st(r.a, 'players')).length === 30); await sleep(500);
