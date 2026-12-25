@@ -61,7 +61,7 @@ export default {
     { name: 'the way out never opens', file: 'js/mission.js', find: 'if (exitOn && !def.exitHold &&', put: 'if (false &&', test: 'a charge on the radio and one on the mast, then the treeline, finish the mission' },
     { name: 'Try again starts the mission over', file: 'js/main.js', find: "on('b-retry', () => deploy(true));", put: "on('b-retry', () => deploy(false));", test: 'falling brings you back in at your last charge, also when the page is opened again' },
     { name: 'a checkpoint is not kept for the next visit', file: 'js/mission.js', find: 'tl: Object.values(M.tally()) }; MO.store();', put: 'tl: Object.values(M.tally()) };', test: 'falling brings you back in at your last charge, also when the page is opened again' },
-    { name: 'a reload takes nothing from the pouch', file: 'js/weapon.js', find: 'S.reserve -= n; W.reloading = false;', put: 'W.reloading = false;', test: 'a shot in the head kills, every shot costs a round, and R fills the magazine from the pouch' },
+    { name: 'a reload takes nothing from the pouch', file: 'js/weapon.js', find: 'S.ammo += n; S.reserve -= n; }', put: 'S.ammo += n; }', test: 'a shot in the head kills, every shot costs a round, and R fills the magazine from the pouch' },
     { name: 'a finished mission is not marked done', file: 'js/mission.js', find: 'sv.done = true;', put: '', test: 'holding the cross to the end clears the first mission and opens the second' },
   ],
 };
