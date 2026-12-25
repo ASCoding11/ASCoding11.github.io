@@ -214,23 +214,23 @@ const shared = {}; function bakeShared() { // noise for stains that never repeat
 }
 
 const surfs = {};
-/* A material for ground and walls. o: { tint, side, key, and lit's GLSL hooks }. Colour comes from the picture and big soft stains laid over
+/* A material for ground and walls. o: { tint, side, key, and lit's GLSL hooks; prog: the name of the code, when several keys share it }. Colour comes from the picture and big soft stains laid over
    the whole place, so no two metres match. */
 CG.surf = function (name, o) {
   o = o || {}; const id = name + JSON.stringify([o.tint, o.side, o.key, LOW]); if (surfs[id]) return surfs[id];
   const t = bake(name), low = LOW, metal = METAL[name], glow = GLOW[name], g = GRAIN[name] || 0.12, m = new T.MeshStandardMaterial({ vertexColors: true, color: o.tint || '#ffffff', roughness: 1, metalness: 0, side: o.side || T.FrontSide });
-  const uni = { tA: { value: t.a }, tB: { value: t.b }, uTile: { value: 1 / t.S } };
+  const uni = { tA: { value: t.a }, tB: { value: t.b }, uTile: { value: 1 / t.S }, uGm: { value: new T.Vector2(g, name === 'corr' ? 0.35 : name === 'steel' ? 0.85 : low ? 0.7 : -1) } }; // uGm: how grainy, and how much of a metal (-1: the picture says). Settings, not code, so surfaces share one program
   lit(m, {
-    key: 'surf' + (metal ? 'M' : '') + (glow ? 'G' : '') + g + (o.key || ''), uni: Object.assign(uni, o.uni || {}), near: o.near,
+    key: 'surf' + (metal ? 'M' : '') + (glow ? 'G' : '') + (o.prog || o.key || ''), uni: Object.assign(uni, o.uni || {}), near: o.near,
     vdecl: 'varying vec2 vSt;\n' + (o.vdecl || ''), vert: 'vSt = uv;' + (o.vert || ''),
-    fdecl: 'varying vec2 vSt; uniform sampler2D tA, tB; uniform float uTile; vec4 sA, sB; vec3 nzA; float grn;\n' + (o.fdecl || ''),
+    fdecl: 'varying vec2 vSt; uniform sampler2D tA, tB; uniform float uTile; uniform vec2 uGm; vec4 sA, sB; vec3 nzA; float grn;\n' + (o.fdecl || ''),
     color: `sA = texture2D(tA, vSt * uTile); sB = ${low ? 'vec4(0.5, 0.5, 1.0, 0.0)' : 'texture2D(tB, vSt * uTile)'};
       vec2 wq = abs(vWN.y) > 0.5 ? vWP.xz : vec2(vWP.x + vWP.z, vWP.y * 1.6); vec4 z1 = texture2D(uNz, wq / 19.0), z2 = texture2D(uNz, wq.yx / 7.3 + 0.3); nzA = vec3(z1.r, z2.g, z1.b); grn = texture2D(uGr, vSt * 1.9).r;
-      diffuseColor.rgb *= sA.rgb * sA.rgb; diffuseColor.rgb *= mix(0.80, 1.16, smoothstep(0.25, 0.75, z1.r * 0.6 + z2.g * 0.4)); diffuseColor.rgb *= mix(vec3(1.0), vec3(1.04, 0.99, 0.93), (z2.r - 0.5) * 1.4); diffuseColor.rgb *= 1.0 + (grn - 0.5) * ${g.toFixed(2)};
+      diffuseColor.rgb *= sA.rgb * sA.rgb; diffuseColor.rgb *= mix(0.80, 1.16, smoothstep(0.25, 0.75, z1.r * 0.6 + z2.g * 0.4)); diffuseColor.rgb *= mix(vec3(1.0), vec3(1.04, 0.99, 0.93), (z2.r - 0.5) * 1.4); diffuseColor.rgb *= 1.0 + (grn - 0.5) * uGm.x;
       ${o.color || ''}`,
-    rough: `roughnessFactor = clamp(sA.a + (nzA.y - 0.5) * 0.22, 0.06, 1.0); ${metal ? 'metalnessFactor = ' + (name === 'corr' ? '0.35' : name === 'steel' ? '0.85' : low ? '0.7' : 'sB.a') + ';' : ''} ${glow ? 'metalnessFactor = 0.0;' : ''} ${o.rough || ''}`,
+    rough: `roughnessFactor = clamp(sA.a + (nzA.y - 0.5) * 0.22, 0.06, 1.0); ${metal ? 'metalnessFactor = uGm.y < 0.0 ? sB.a : uGm.y;' : ''} ${glow ? 'metalnessFactor = 0.0;' : ''} ${o.rough || ''}`,
     normal: low ? (o.normal || '') : `{ vec3 dp1 = dFdx(-vViewPosition), dp2 = dFdy(-vViewPosition); vec2 d1 = dFdx(vSt), d2 = dFdy(vSt); vec3 p2 = cross(dp2, normal), p1 = cross(normal, dp1), tt = p2 * d1.x + p1 * d2.x, bb = p2 * d1.y + p1 * d2.y; float iv = inversesqrt(max(max(dot(tt, tt), dot(bb, bb)), 1e-12)); vec2 nm = sB.xy * 2.0 - 1.0;
-      vec2 gd = vec2(texture2D(uGr, vSt * 1.9 + vec2(0.004, 0.0)).r - grn, texture2D(uGr, vSt * 1.9 + vec2(0.0, 0.004)).r - grn) * ${(g * 0.9).toFixed(2)}; nm -= gd; normal = normalize(tt * iv * nm.x + bb * iv * nm.y + normal * sqrt(max(0.05, 1.0 - dot(nm, nm)))); } ${o.normal || ''}`,
+      vec2 gd = vec2(texture2D(uGr, vSt * 1.9 + vec2(0.004, 0.0)).r - grn, texture2D(uGr, vSt * 1.9 + vec2(0.0, 0.004)).r - grn) * uGm.x * 0.9; nm -= gd; normal = normalize(tt * iv * nm.x + bb * iv * nm.y + normal * sqrt(max(0.05, 1.0 - dot(nm, nm)))); } ${o.normal || ''}`,
     emis: (glow && !low ? 'totalEmissiveRadiance += vec3(1.0, 0.72, 0.42) * sB.a * sB.a * 1.5 * smoothstep(0.0, 0.3, sA.r);' : '') + (o.emis || ''), ao: low ? '' : 'ccAo *= sB.b;', light: o.light
   });
   return (surfs[id] = m);
@@ -270,7 +270,7 @@ const DOME = { v: 'varying vec3 vD; void main() { vD = position; gl_Position = p
 
 // ---------- the stage ----------
 CG.stage = function (canvas, q) {
-  const low = LOW = q === 'low', R = RD = new T.WebGLRenderer({ canvas, antialias: low, powerPreference: 'high-performance' }); R.outputEncoding = T.sRGBEncoding; R.toneMapping = T.NoToneMapping; R.shadowMap.enabled = true; R.shadowMap.type = low ? T.PCFShadowMap : T.PCFShadowMap; R.shadowMap.autoUpdate = false; R.info.autoReset = false;
+  const low = LOW = q === 'low', R = RD = new T.WebGLRenderer({ canvas, antialias: low, powerPreference: 'high-performance' }); R.outputEncoding = T.sRGBEncoding; R.toneMapping = T.NoToneMapping; R.shadowMap.enabled = true; R.shadowMap.type = low ? T.PCFShadowMap : T.PCFShadowMap; R.shadowMap.autoUpdate = false; R.info.autoReset = false; R.debug.checkShaderErrors = /^(localhost|127\.|192\.168)/.test(location.hostname); // asking about each program makes loading wait for it, so only while testing
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(62, 1, 0.12, 900), sun = new T.DirectionalLight(0xffffff, 1); scene.add(sun, sun.target); sun.castShadow = true; const ms = low ? 1024 : 2048; sun.shadow.mapSize.set(ms, ms); const e = low ? 9 : 11; Object.assign(sun.shadow.camera, { left: -e, right: e, top: e, bottom: -e, near: 1, far: 90 }); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.012; sun.shadow.radius = 1.6;
   const S = { R, scene, cam, sun, low, e, ms, dir: new T.Vector3(0, 1, 0), world: null, frame: 0, lamps: [] };
   bakeShared();

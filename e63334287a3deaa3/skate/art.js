@@ -163,12 +163,12 @@ function painter(S, B) {
   };
   const done = (G) => {
     for (const m in out) {
-      const t = TAKES[m], low = S.low, mt = CG.surf(m, { tint: (CG.TINT[B.id] || {})[m], key: 'art' + B.id + m, uni: { uArt: { value: sh.t } }, vdecl: 'attribute vec4 aQ, aK; attribute vec3 aC; varying vec4 vQ, vK; varying vec3 vC;', vert: 'vQ = aQ; vK = aK; vC = aC;',
-        fdecl: 'uniform sampler2D uArt; varying vec4 vQ, vK; varying vec3 vC; float aPaint, aIron;\n' + READ,
+      const t = TAKES[m], low = S.low, mt = CG.surf(m, { tint: (CG.TINT[B.id] || {})[m], key: 'art' + B.id + m, prog: 'art', uni: { uArt: { value: sh.t }, uTk: { value: new T.Vector3(t[0], t[1], 1 / (m === 'asphalt' ? 0.34 : 0.55)) } }, vdecl: 'attribute vec4 aQ, aK; attribute vec3 aC; varying vec4 vQ, vK; varying vec3 vC;', vert: 'vQ = aQ; vK = aK; vC = aC;',
+        fdecl: 'uniform sampler2D uArt; uniform vec3 uTk; varying vec4 vQ, vK; varying vec3 vC; float aPaint, aIron;\n' + READ,
         // paint goes first where stones stand up, along cracks, and in long scuffs; what is left has faded and holds dust
         color: `{ vec4 pt = ccPic(uArt, vQ.xy); vec2 q = abs(vWN.y) > 0.5 ? vWP.xz : vec2(vWP.x + vWP.z, vWP.y); vec4 p1 = texture2D(uNz, q * 0.23 + vK.w), p2 = texture2D(uNz, q * 1.31), p3 = texture2D(uGr, q * 0.71); float gl = dot(sA.rgb, vec3(0.3333)), paint = step(vK.z, 0.5), spray = step(abs(vK.z - 1.0), 0.5), iron = step(2.5, vK.z);
-          float w = p1.r * 0.42 + p2.b * 0.26 + p3.g * 0.16 + grn * 0.16 - p3.b * 0.10; float keep = smoothstep(vK.x - 0.085, vK.x + 0.075, w); keep = mix(mix(1.0, keep, 0.55 + 0.45 * paint), 1.0, iron); keep *= mix(1.0, smoothstep(${t[0].toFixed(2)}, ${t[1].toFixed(2)}, gl), 1.0 - iron);
-          vec3 pc = pt.rgb * vC; float lm = dot(pc, vec3(0.3, 0.6, 0.1)); pc = mix(pc, vec3(lm), 0.10 * paint); pc *= mix(1.0, 0.74 + 0.52 * p2.r, 0.8) * mix(1.0, clamp(gl * ${(1 / (m === 'asphalt' ? 0.34 : 0.55)).toFixed(2)}, 0.55, 1.3), 0.5 * (1.0 - iron)) * (0.90 + 0.20 * grn); pc = mix(pc, #6d6154, 0.20 * p1.g * paint);
+          float w = p1.r * 0.42 + p2.b * 0.26 + p3.g * 0.16 + grn * 0.16 - p3.b * 0.10; float keep = smoothstep(vK.x - 0.085, vK.x + 0.075, w); keep = mix(mix(1.0, keep, 0.55 + 0.45 * paint), 1.0, iron); keep *= mix(1.0, smoothstep(uTk.x, uTk.y, gl), 1.0 - iron);
+          vec3 pc = pt.rgb * vC; float lm = dot(pc, vec3(0.3, 0.6, 0.1)); pc = mix(pc, vec3(lm), 0.10 * paint); pc *= mix(1.0, 0.74 + 0.52 * p2.r, 0.8) * mix(1.0, clamp(gl * uTk.z, 0.55, 1.3), 0.5 * (1.0 - iron)) * (0.90 + 0.20 * grn); pc = mix(pc, #6d6154, 0.20 * p1.g * paint);
           diffuseColor.rgb = pc; diffuseColor.a = clamp(pt.a, 0.0, 1.0) * keep * vK.y; aPaint = 1.0 - iron; aIron = iron; if (diffuseColor.a < 0.012) discard; }`,
         rough: 'roughnessFactor = mix(clamp(roughnessFactor * 0.35 + 0.42 + 0.1 * grn, 0.3, 0.95), 0.46 + 0.3 * grn, aIron); metalnessFactor = 0.45 * aIron;' });
       mt.transparent = true; mt.depthWrite = false; mt.polygonOffset = true; mt.polygonOffsetFactor = -1.5; mt.polygonOffsetUnits = -3; const g = out[m].geo(), q = new T.Mesh(g, mt); q.name = 'paint ' + m; q.receiveShadow = true; q.renderOrder = 1; G.add(q);
