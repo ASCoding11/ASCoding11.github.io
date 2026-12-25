@@ -73,7 +73,9 @@ if (import.meta.filename === process.argv[1]) {
   const srv = await serve(ROOT); let failed = 0;
   for (const n of list) {
     let now, bad;
-    try { now = await weigh(GAMES[n], srv.port); if (!set) { bad = judge(now, budgets[n]); if (bad.length) { now = await weigh(GAMES[n], srv.port); bad = judge(now, budgets[n]); } } } catch (e) { bad = [String(e.message || e).split('\n')[0]]; }
+    // The thumbs wander, so no two runs see quite the same: limits come from the highest of three runs, and a game fails only on what is over its limit three times running
+    const mix = (a, b, f) => { if (!a) return b; const o = { ...a, ...b }; for (const k in WHAT) if (a[k] !== undefined && b[k] !== undefined) o[k] = f(a[k], b[k]); return o; };
+    try { for (let i = 0; i < 3; i++) { now = mix(now, await weigh(GAMES[n], srv.port), set ? Math.max : Math.min); if (!set && !(bad = judge(now, budgets[n])).length) break; } } catch (e) { bad = [String(e.message || e).split('\n')[0]]; }
     if (set && !bad) { const b = {}; for (const k in WHAT) if (now[k] !== undefined) b[k] = ['opening', 'frame', 'garbage'].includes(k) ? r2(now[k] * WHAT[k][1] + WHAT[k][2]) : Math.ceil(now[k] * WHAT[k][1] + WHAT[k][2]); budgets[n] = b; bad = judge(now, b); fs.writeFileSync(FILE, '{\n' + Object.keys(budgets).sort().map(k => ` ${JSON.stringify(k)}: ${JSON.stringify(budgets[k])}`).join(',\n') + '\n}\n'); }
     if (bad.length) { failed++; console.log(`FAIL ${n}\n  ` + bad.join('\n  ')); } else console.log(`ok   ${n}`); if (now) console.log('  ' + JSON.stringify(now));
   }
