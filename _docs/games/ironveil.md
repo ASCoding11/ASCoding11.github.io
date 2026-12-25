@@ -943,7 +943,13 @@ own (`F.gunSmoke`) on layer 1, so the gun's camera draws it and it rises from th
 aimed, none from a short burst. The muzzle flash (25 December 2026, `burn` in `weapon.js`) is new every shot: tongues
 of uneven length round a small white-hot core, and a ragged flame thrown forward, orange at the edges; aimed it is
 0.7 of the size (not in Warzone), and a few grey puffs follow it (`F.shotSmoke`, five for a rifle, two for the
-Thompson). Until then it was a round yellow glow that covered what you shot at. Test: `tests/shot.js`. From 7 to 8 December 2026 a comment had swallowed the climb and the sideways path,
+Thompson). Until then it was a round yellow glow that covered what you shot at. Test: `tests/shot.js`. A soldier's
+flash (25 December 2026, `F.flash` in `fx.js`, `EN.flash` and `showShot` in `enemy.js`; the campaign's enemies, your
+squad and the tank's machine guns; Warzone's players have none yet, only the light) is the same kind of fire at the end
+of his barrel, drawn once he is posed, with a little smoke; past 12 m it swells to 0.9 m so it is as easy to see as the
+round yellow ball it replaced, which hung in front of his chest; your own men had no flash at all. Only what you see
+moved to the muzzle (flash, light, smoke, the tracer's start): the round is still traced from where `shoot()` always
+traced it. Test: `tests/flash.js`. From 7 to 8 December 2026 a comment had swallowed the climb and the sideways path,
 so the view only kicked and came back. The M1 plays the M1903's report (the same .30-06 round) with its action
 cycling after it, and the Thompson's shot has a heavier low end. A hit you score ticks in your ears as the marker
 shows (`hitmark`, higher for the head; `killmark`, a heavier double tick, on a kill). Getting hit flinches the view
