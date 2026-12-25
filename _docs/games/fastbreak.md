@@ -73,7 +73,9 @@ still load, and both sizes share one record).
 
 **Stats** (stats.js): `add('wins')` and `max('beat', 1 to 3)` for a win, `add('threes')` and `add('dunks')` for
 yours. **On touch screens**: a stick and six buttons whose names follow the moment: Shoot, Pass, Turbo, Move, Pick
-and Lob on offense; Jump, Steal, Turbo, Guard and Switch on defense.
+and Lob on offense; Jump, Steal, Turbo, Guard and Switch on defense. On a sideways phone (under 500 px
+tall) the turbo bar (`#who`) hides while a banner is up, because it lay across the banner's title, and the banner
+keeps below the scoreboard.
 
 **Controllers** with the standard layout work in the menus and in play (`padPoll()`). **The look** (December 2026):
 colours are converted for the lights (`lin()`). Players are `MK.human` rigs from `../modelkit.js` (one skinned mesh
