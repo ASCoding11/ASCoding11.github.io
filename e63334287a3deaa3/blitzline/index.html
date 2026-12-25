@@ -214,12 +214,14 @@ body.touch #touch{display:block}
   #ask{top:56%;padding:10px 14px 12px}#ask b{font-size:24px}#ask p{margin:4px 0 9px}#askB button{min-height:50px}#coin{width:44px;height:44px;font-size:22px;margin-bottom:6px}
 }
 body.touch #hint{top:calc(100px + env(safe-area-inset-top));bottom:auto}
+/* sideways it lay across the receivers: down at the bottom edge instead, between the stick and the buttons */
+@media (max-height:500px){body.touch #hint{top:auto;bottom:calc(4px + env(safe-area-inset-bottom));padding:3px 12px;font-size:12.5px}}
 body.touch #stam{top:calc(91px + env(safe-area-inset-top));bottom:auto}
 body.calling #hint{display:none}
-@media (max-height:500px){body.touch #banner.on~#hint{visibility:hidden}} /* they share the same strip on a sideways phone */
 body.touch .fork,body:not(.touch) .fort{display:none}
 @media (max-width:380px){#stick{width:104px;height:104px;left:12px}#tb{right:12px}#tb.three{gap:6px}#tb.three .tbtn{width:54px;height:54px;font-size:12px}#tb.three .tbtn.big{width:60px;height:60px}}
-@media (max-height:340px){body.touch #hint{top:calc(96px + env(safe-area-inset-top));padding:2px 10px;font-size:12px}}
+/* the final screen sideways: the score on one line with the result, and the buttons always in view under the stats */
+@media (max-height:500px){#over .tw{padding-bottom:0}#oT{font-size:26px!important}#over .final{font-size:40px;margin:0}#over .col{position:sticky;bottom:0;flex-direction:row;justify-content:center;background:linear-gradient(transparent,rgba(6,12,20,.94) 26%);padding:18px 0 10px;margin:0 auto}#over .col .btn{width:auto;min-width:150px}}
 body.paused #hud,body.paused #hud *,body.paused #kick{visibility:hidden}
 @media (max-width:760px){#help,#setup{padding-top:calc(62px + env(safe-area-inset-top))}}
 @media (max-width:560px) and (orientation:portrait){body.touch #kick{bottom:calc(180px + env(safe-area-inset-bottom))}}

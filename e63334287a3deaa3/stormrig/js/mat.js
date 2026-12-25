@@ -28,6 +28,8 @@
       var t = new T.DataArrayTexture(out, s, s, n); t.format = T.RGBAFormat; t.type = T.UnsignedByteType; t.wrapS = t.wrapT = T.RepeatWrapping; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.anisotropy = R.q.aniso || 4; t.needsUpdate = true; t.onUpdate = function () { t.image.data = null; t.onUpdate = null; }; if (prog) prog(.5); return t; }); }
     return got = Promise.all([arr('world.alb.webp'), arr('world.nr.webp')]).then(function (a) { U.tAlb.value = a[0]; U.tNR.value = a[1]; });
   };
+  // the graphics were lost and are back: these two are thrown out of memory once they are on the card (onUpdate above), so they are read again
+  Mt.again = function () { if (!got) return Promise.resolve(); return got.then(function () { var was = [U.tAlb.value, U.tNR.value]; got = null; return Mt.load().then(function () { was.forEach(function (t) { if (t) t.dispose(); }); }); }); };
   var HEAD = ['uniform highp sampler2DArray tAlb; uniform highp sampler2DArray tNR; uniform sampler2D tNoise; uniform float uWetW; uniform float uGlowK; uniform float uTime; uniform vec2 uRock;',
     'vec3 lin(vec3 c){ return c * (c * (c * 0.305306011 + 0.682171111) + 0.012522878); }',
     // bump a normal by a tile\'s slope, from how position and tile move across the screen

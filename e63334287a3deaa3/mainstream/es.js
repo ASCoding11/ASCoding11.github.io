@@ -29,7 +29,7 @@ window.BackRoomLang && BackRoomLang.add({
     'Your run: {a} of {b} prompts answered. Places so far: {c}.': 'Tu partida: {a} de {b} consignas respondidas. Puestos hasta ahora: {c}.',
     'Your run: not started. The river widens as later prompts are worth more.': 'Tu partida: sin empezar. El río se ensancha porque las últimas consignas valen más.', '{n} seconds left': 'Quedan {n} segundos',
     // the run
-    'pts': 'pts', "The prompts didn't load": 'Las consignas no cargaron', 'Check your connection and reload the page.': 'Revisa tu conexión y recarga la página.',
+    'pts': 'pts', 'Loading the prompts…': 'Cargando las consignas…', "The prompts didn't load": 'Las consignas no cargaron', 'Check your connection and reload the page.': 'Revisa tu conexión y recarga la página.',
     'Carry on': 'Seguir', "Start today's run": 'Empezar la partida de hoy', 'Start a practice run': 'Empezar una práctica', 'Daily run': 'Partida diaria', 'Practice run': 'Práctica',
     '{n} prompts · {s} s each': '{n} consignas · {s} s cada una', 'Prompt {a} of {b} is next': 'Sigue la consigna {a} de {b}', 'What would most people say?': '¿Qué diría la mayoría?',
     'You left in the middle of a prompt. Its clock picks up with <b>{n} seconds</b> left.': 'Te fuiste en el medio de una consigna. Su reloj sigue con <b>{n} segundos</b>.',

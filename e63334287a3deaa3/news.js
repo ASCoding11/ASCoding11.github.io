@@ -117,6 +117,79 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.188.54', title: 'Backrooms Escape: read every message on your phone', kind: 'fix',
+     tags: ['Backrooms Escape'], items: [
+      'The tape\'s note no longer covers big messages like the exit unlocking',
+      'Listen points to the next tape without hiding your light bar',
+      'Hold your phone sideways and Enter is right there']},
+    {date: '2026-12-24', version: '2.188.53', title: 'Leaf Sweep: the bin and the shed work better on phones', kind: 'fix',
+     tags: ['Leaf Sweep'], items: [
+      'Empty your sack at any bin, even right beside a locked gate',
+      'The shed keeps its order while you buy, so a second tap buys the same thing',
+      'Close stays in reach and garden names on the map are easier to read']},
+    {date: '2026-12-24', version: '2.188.52', title: 'Deepword: “Did you mean” stays in view while you type', kind: 'fix',
+     tags: ['Deepword'], items: [
+      'Play sideways and the prompt, your answer and any suggestion all fit above the keyboard',
+      'Upright, your depth and points stay readable with the keyboard open']},
+    {date: '2026-12-24', version: '2.188.51', title: 'Tumble Trials: see your bean at the start', kind: 'fix',
+     tags: ['Tumble Trials'], items: [
+      'The start arch no longer blocks the view on upright phones when you start from the back rows.']},
+    {date: '2026-12-24', version: '2.188.50', title: 'Yardstick: see what to resize on small phones', kind: 'fix',
+     tags: ['Yardstick'], items: [
+      'The yellow card that names the shape stays above the slider with your phone sideways.']},
+    {date: '2026-12-24', version: '2.188.49', title: 'Glidepuck: pick Expert with your phone sideways', kind: 'fix',
+     tags: ['Glidepuck'], items: [
+      'All four bot levels fit on the button row now. Expert used to be cut off.']},
+    {date: '2026-12-24', version: '2.188.48', title: 'Blitzline: see your receivers on a sideways phone', kind: 'fix',
+     tags: ['Blitzline'], items: [
+      'The passing tip moved to the bottom edge, so you can see who is open.',
+      'Play again is in view as soon as the game ends.']},
+    {date: '2026-12-24', version: '2.188.47', title: 'The home page uses less data', kind: 'fix',
+     items: [
+      'Project pictures load when you scroll to them, so tapping straight through to the games no longer downloads all of them first.']},
+    {date: '2026-12-24', version: '2.188.46', title: 'Slipstream: a clear view of your car on phones', kind: 'fix',
+     tags: ['Slipstream'], items: [
+      'The speed panel no longer sits on top of your car when you play upright.',
+      'The start lights, ghost time and steering tip each have their own spot.',
+      'Start race stays in reach, and the controls list shows your touch buttons.']},
+    {date: '2026-12-24', version: '2.188.45', title: 'Lokop: tournaments you can always play on a phone', kind: 'fix',
+     tags: ['Lokop'], items: [
+      'A tournament on a phone is now you against the bots, so you never get stuck in a match nobody can control',
+      'Pause shows what each button on your screen does',
+      'Turn your phone sideways and every way to play is right there on the menu']},
+    {date: '2026-12-24', version: '2.188.44', title: 'Golf Tour: your phone now talks you through the swing', kind: 'fix',
+     tags: ['Golf Tour'], items: [
+      'Every swing and putt tells you when to tap: start, power at the gold mark, strike on the white line',
+      'Hold your phone upright and the ball stands clear above the caddie\'s advice',
+      'Tee off and Play this again stay in sight, and the title fits a sideways phone']},
+    {date: '2026-12-24', version: '2.188.43', title: 'The games page uses less data on phones', kind: 'fix',
+     items: [
+      'Opening it now loads less than half as much in pictures. The rest load as you get near the games, so switching tabs is still instant.']},
+    {date: '2026-12-24', version: '2.188.42', title: 'Flood Crew is clearer on phones', kind: 'fix',
+     tags: ['Flood Crew'], items: [
+      'Instructions no longer cover what the buttons do',
+      'Use now works at the depot, and tells you where to go',
+      'Go, Done and Leave the job stay on screen with your phone sideways']},
+    {date: '2026-12-24', version: '2.188.41', title: 'Puffer Party: see the category while you type', kind: 'fix',
+     tags: ['Puffer Party'], items: [
+      'Hold your phone sideways and the category, your air and the answer box all stay above the keyboard.',
+      'Rematch stays in view under a long result list.']},
+    {date: '2026-12-24', version: '2.188.40', title: 'Smash Dudes: no more fighting behind the buttons', kind: 'fix',
+     tags: ['Smash Dudes'], items: [
+      'Hold your phone sideways and the camera now keeps the fight between your thumbs, even at the edge of the stage',
+      'How to play on a phone now explains the buttons on your screen, not keyboard keys']},
+    {date: '2026-12-24', version: '2.188.39', title: 'The way back is easier to tap', kind: 'fix',
+     items: [
+      'On phones, the small Home and Productivity links above a page\'s title now react to a tap anywhere near them.']},
+    {date: '2026-12-24', version: '2.188.38', title: 'Chromaflage: the paint tools are up front on phones', kind: 'fix',
+     tags: ['Chromaflage'], items: [
+      'Brush, Pick, Fill all and Undo now sit at the top of the Paint studio, so you can match a wall before time runs out.',
+      'Play again stays in reach on a sideways phone, and Controls lists the touch buttons.',
+      'Connection messages scroll into view instead of hiding below the screen.']},
+    {date: '2026-12-24', version: '2.188.37', title: 'Props vs Hunters: you can read the scores again', kind: 'fix',
+     tags: ['Props vs Hunters'], items: [
+      'Names, finds and points on the Scores panel are dark on cream, on phones and computers.',
+      'Play again stays in reach on a sideways phone, and connection messages scroll into view.']},
     {date: '2026-12-24', version: '2.188.36', title: 'Showdown: every card can be read at the showdown', kind: 'fix',
      tags: ['Showdown'], items: [
       'Cards at the top of the table no longer hide behind the name plates.',

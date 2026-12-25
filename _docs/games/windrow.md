@@ -339,3 +339,9 @@ it. A rake keeps its width and the places of its tines, a blower its pipe length
 gardens' own, and a theme puts things on the walls only, never on the ground, so no look makes the last leaf easier
 or harder to find. Gull Point, the mill and Ashby Green have weather of their own (`OWN_SKY`), so there a theme
 brings its decorations and not its light.
+
+**Phones (December 2026), all behind `touchUI` or `body.touch`:** a gate that can only tell you its price never hides a bin
+in reach (`findPrompt`), because on touch the one button is the only way to empty the sack. The shed's list keeps the order
+it opened with (`shedOrder`) until it is closed, so a second tap in the same place buys the same thing. The journal's tabs,
+purse and Close stay on one line at the top while the list scrolls (400 px or less: the purse is an acorn and a number), and
+`drawMap` writes the garden names at about 11 px, on two lines when a garden is narrow.

@@ -410,7 +410,9 @@ a charge on its engine deck from behind. That starts the fall-back: more armour 
 through the square to the farm, under mortar fire and with an attack following (Abbott's and Reyes's posts move to
 the farm's west and east gates). Once you are in the yard (a checkpoint) the farm's west side is attacked, and when
 that is beaten, or after 80 s, the second tank comes in by the east road, turns up the north road and stops in the
-lane mouth (a checkpoint), firing down the lane into the yard. You go out through the farmhouse's back door and
+lane mouth (a checkpoint), firing down the lane into the yard. It is forty seconds on the road, so two riflemen come ahead
+of it over the fields to the west (`st.scouts`; not when you come back in at that checkpoint, where the tank has already
+stopped); until 25 December 2026 there was nothing to do but wait. You go out through the farmhouse's back door and
 round by the fields to the north road, and set a charge on that one too; then the relief column's two lorries are on
 the north road (`L.relief`), and you go and meet them. Each tank's own checkpoint (`cp` on its target) is for after
 it blows.

@@ -689,12 +689,12 @@ test('progress: pads built, cars collected, the next pad filling with cash', () 
   // everything built: the next Grand Cup
   c.S.cash = c.cupCost() / 4; g = c.nextGoal(); assert.strictEqual(g.id, 'cup'); assert.strictEqual(g.n, 1); near(g.pct, 0.25);
 });
-test('Grand Cups: after the last building, each adds a tenth to all income for good, and founding keeps them', () => {
+test('Grand Cups: after the last building, each adds a fifth to all income for good, and founding keeps them', () => {
   const c = mk(); buildAll(c, 'giga'); assert.strictEqual(c.padState('cup'), 'hidden'); assert.strictEqual(c.buy('cup').ok, false);
   buildAll(c); assert.strictEqual(c.padState('cup'), 'open'); c.S.cash = 0; assert.strictEqual(c.buy('cup').ok, false);
   const m = c.saleMult(), c1 = c.cupCost(); assert.ok(c1 > D.PADS.find(p => p.id === 'arena').cost); c.S.cash = c1; assert.ok(c.buy('cup').ok); assert.ok(c.S.cash < 1); near(c.saleMult(), m * (1 + D.CUP.per)); near(c.cupCost(), D.CUP.first[1], 1e-6);
   assert.ok(c.ev.some(e => e.t === 'cup' && e.n === 1)); assert.strictEqual(c.padState('cup'), 'open', 'there is always a next one'); assert.ok(!c.S.built.cup);
-  c.S.life = 1e24; assert.ok(c.prestige().ok); assert.strictEqual(c.S.cups, 1); near(c.legacyMult(), (1 + D.LEGACY * c.S.fpAll) * 1.1); assert.strictEqual(c.padState('cup'), 'hidden');
+  c.S.life = 1e24; assert.ok(c.prestige().ok); assert.strictEqual(c.S.cups, 1); near(c.legacyMult(), (1 + D.LEGACY * c.S.fpAll) * 1.2); assert.strictEqual(c.padState('cup'), 'hidden');
   assert.strictEqual(makeCore(JSON.parse(JSON.stringify(c.S))).S.cups, 1);
 });
 
@@ -887,13 +887,21 @@ test('next step: the arrow only leads to the goal\'s own pad or one on the way t
   ['Costs {m}: step on its pad', 'Costs {m}, ready in {t}', 'Costs {m}, {l} to go', 'First: {p}, {m}', 'First: {p}, {m}, ready in {t}', 'Next: {p}, {m}', 'Next: {p}, {m}, ready in {t}', 'Next: {p}, {m}, {l} to go', 'Next: {p}, {m}, at reputation level {n}', 'Needs reputation level {n}, then {m}'].forEach(k => { assert.ok(src('js/game.js').includes("'" + k + "'"), k); assert.ok(spanish[k], 'no Spanish: ' + k); });
 });
 
+test('a new company is worth it at x2, or at x1.5 once the next building is hours away; it does not come and go with every sale', () => {
+  const c = mk(); buildAll(c, 'museum'); c.S.fpAll = 100; c.S.cash = 0; c.S.till = 0; const life = x => { c.S.life = 1e6 * Math.pow((x * 3 - 1) / D.LEGACY / 10, 5) * 1.0001; near(c.foundInfo().gain, x, 0.02); };
+  let left = 0; c.timeTo = () => left; const at = m => { left = m * 60; return c.foundInfo().worth; }, M = D.STALL.mins;
+  life(1.7); assert.ok(!at(M - 5)); assert.ok(at(M + 5)); assert.ok(at(M * 0.6), 'said once, it stays'); assert.ok(!at(M * 0.4), 'until it is half as far away'); assert.ok(!at(M * 0.6)); assert.ok(at(M + 5));
+  c.S.built.giga = 1; assert.ok(!at(M * 0.6), 'or that one is built'); assert.ok(!at(Infinity), 'a lot that makes nothing yet has not stopped');
+  life(1.4); assert.ok(!at(M * 50), 'too little to start again for'); life(2.05); assert.ok(at(1), 'at x2 always');
+});
 test('Grand Cups: about one a visit, each with a name and a colour of its own; a company begun under the old prices never pays more than they were', () => {
   const at = (n, mid) => { const c = mk(); c.S.cups = n; c.S.midRun = mid || 0; return c.cupCost(); };
-  for (let n = 0; n < 60; n++) assert.ok(at(n + 1) > at(n) * 1.15 && at(n + 1) < at(n) * 3, 'cup ' + (n + 2));
+  for (let n = 0; n < 60; n++) assert.ok(at(n + 1) > at(n) * 1.09 && at(n + 1) < at(n) * 3, 'cup ' + (n + 2));
   const was = { 1: 400e18, 2: 5600e18, 3: 11200e18 }; for (const m in was) for (let n = 0; n < 60; n++) assert.ok(at(n, +m) <= was[m] * Math.pow(1.4, n) * 1.0001, m + ' ' + n);
   // the saves: version 4 in the middle of a company keeps them, its next company has the new ones
   [0, 1, 2].forEach(m => { const S = sanitize({ bal: 4, midRun: m, cups: 7 }); assert.strictEqual(S.midRun, m || 3); const again = sanitize(JSON.parse(JSON.stringify(S))); assert.strictEqual(again.midRun, m || 3); });
   const old = mk({ v: VERSION, bal: 4, cups: 7, life: 1e24, cycle: 1e24 }); near(old.cupCost(), 11200e18 * Math.pow(1.4, 7), 1e-6); assert.strictEqual(old.padCost('arena'), mk().padCost('arena'), 'only the cups'); assert.ok(old.prestige().ok); assert.strictEqual(old.S.midRun, 0); near(old.cupCost(), D.CUP.cost * Math.pow(D.CUP.g, 3), 1e-6);
+  [D.CUP.desc, spanish[D.CUP.desc]].forEach(t => assert.ok(t.includes('+' + Math.round(D.CUP.per * 100) + '%'), t));
   assert.ok(D.CUPS.length === 12 && new Set(D.CUPS.map(c => c.c)).size === 12); D.CUPS.forEach(c => assert.ok(spanish[c.name], c.name));
 });
 test('objectives go on to the end of the game: each can be done without a pass, those done early go by without a word, and the late ones pay five minutes', () => {

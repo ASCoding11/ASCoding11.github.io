@@ -297,7 +297,11 @@ data and room state don't depend on any of this.
 near-black navy with two small steps cut from each corner (`--cut`), aqua marks depth and the main buttons, pink the
 current prompt, the points and the send button, and faint scan lines (`#scan`) lie over everything. The menu and the
 results are open pages over the water, with no card. The answer box sits right under the question, so a phone's
-keyboard never covers it.
+keyboard never covers it. With the keyboard up on a phone (`pointer:coarse` only), an upright dive puts
+Quit, the depth, the points and the round buttons in one row, and a sliver (220 px or less, or 300 on an upright
+phone) shows only the prompt, the box and the line under it, so "isn't on the list" and "Did you mean" are always in
+view: `low()` sets the class `.low` on `#app` from `visualViewport`, because an iPhone's keyboard covers the page
+without making it shorter.
 
 **Sending an answer:** nothing on screen says whether an answer counts until it is sent (Dive and Brawl;
 `clearCheck` only clears the last message while typing); a wrong one can be tried again while there is air. The

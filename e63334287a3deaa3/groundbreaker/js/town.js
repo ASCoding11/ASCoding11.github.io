@@ -46,6 +46,7 @@
         '  else { if (abs(rx) > 5.0 && abs(rz) > 5.0) col = pave; } } }',
         'float sd = vWp.z - uSea; if (sd < 60.0 && sd > -200.0) { vec3 sand = mix(vec3(0.90, 0.76, 0.50), vec3(0.96, 0.84, 0.60), step(0.5, rn(vWp.xz * vec2(0.08, 0.3)))); if (!town || sd < 0.0) col = mix(sand, sand * 0.72, smoothstep(6.0, -4.0, sd)); }',
         'diffuseColor.rgb = col;'].join('\n') });
-    var g = new T.PlaneGeometry(S * 2, S * 2, 1, 1); g.rotateX(-Math.PI / 2); var me = new T.Mesh(g, m); me.receiveShadow = true; me.position.set(o.cx || 0, 0, o.cz || 0); root.add(me); return me;
+    var g = new T.PlaneGeometry(S * 2, S * 2, 1, 1); g.rotateX(-Math.PI / 2); var me = new T.Mesh(g, m); me.receiveShadow = true; me.renderOrder = 4;   // after what stands on it: most of it is hidden
+    me.position.set(o.cx || 0, 0, o.cz || 0); root.add(me); return me;
   };
 })();

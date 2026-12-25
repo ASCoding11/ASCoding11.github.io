@@ -1134,10 +1134,16 @@
     // Loyal crew: the first mechanic and the cashier are on the books from the first minute (their pads count as built)
     function startCrew() { S.staff.mechanic = Math.max(1, S.staff.mechanic); S.staff.cashier = Math.max(1, S.staff.cashier); S.built.mech1 = 1; S.built.cashier = 1; }
     /* What founding now would do, for the Founder tab and the HUD prompt: the points, the income bonus before and
-       after, and whether it is worth it yet (D.WORTH). */
+       after, and whether it is worth it yet: D.WORTH, or already D.STALL.worth when this company has stopped (core.stalled). */
+    var stuck = '';   // the building this company got stuck on: said once, it stays said until that is bought or half as far away, so the button does not come and go
+    core.stalled = function () {
+      var b = core.nextBuild(), k = b ? b.id + S.cups : '', t = b ? core.timeTo(core.padCost(b.id)) : 0;
+      if (!(t < Infinity && t > D.STALL.mins * (stuck === k ? 30 : 60))) k = '';   // (Infinity: it makes nothing yet)
+      return !!(stuck = k);
+    };
     core.foundInfo = function () {
       var g = core.prestigeGain(), a = core.legacyMult(), b = core.legacyMult(g), need = core.foundNeed();
-      return { fp: g, mins: D.BACK[Math.min(S.cycleN, D.BACK.length - 1)], ok: g >= D.FOUND_MIN, now: a, after: b, gain: b / a, worth: g >= D.FOUND_MIN && b / a >= D.WORTH, great: g >= D.FOUND_MIN && b / a >= D.WORTH * 1.5, need: need, pct: need > 0 ? S.life / (S.life + need) : 1 };
+      return { fp: g, mins: D.BACK[Math.min(S.cycleN, D.BACK.length - 1)], ok: g >= D.FOUND_MIN, now: a, after: b, gain: b / a, worth: g >= D.FOUND_MIN && (b / a >= D.WORTH || b / a >= D.STALL.worth && core.stalled()), great: g >= D.FOUND_MIN && b / a >= D.WORTH * 1.5, need: need, pct: need > 0 ? S.life / (S.life + need) : 1 };
     };
     /* A big building (or a Grand Cup) you can pay for now, or within D.FIRST seconds: it goes before a new company, which would take
        it away just as you get there. Its id and whether you have the money, or null. game.js keeps "New company ready" back for it. */

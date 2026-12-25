@@ -158,3 +158,6 @@ names stay English, the show's calls, round descriptions, lobby and results are 
 code uses `TRN()` (`TX` is the textures here); the results stamp shows `data-stamp-label` (the stamp's translation)
 while `data-stamp` keeps the English value the CSS keys on. Nothing translated is sent to the room. EN | ES switch
 in Settings and the pause card.
+
+**Start arch:** `arch(..., clear)` makes it a mesh of its own (the finish arch is baked in with the trim). On an upright
+phone it hides while the camera is within 6.5 of it, because from the back rows it covered the bean.

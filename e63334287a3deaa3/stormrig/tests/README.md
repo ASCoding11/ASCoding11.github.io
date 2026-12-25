@@ -16,6 +16,8 @@ triangles, and what it looks like. What they cannot: frame rate on a real laptop
   opens a new game, `SEED=7` throws the same dice every time (one chapter at a time: two versions with the same rules then print the same `SAME` lines, so a change meant only
   for the eye can be proved to be one), `HOOK=file.js` loads a script of your own into the page (to count or log something for a whole chapter). Run it before every change that touches the game itself.
 * `camera.js` counts how often the camera jumps or sticks to the player's back, goal by goal: `HOOK=tests/camera.js PORT=8080 node tests/whole.js 2 2 low`.
+* `thumbs.js` says when a tip asks for a button that is not on a phone's screen: `PHONE=1 HOOK=tests/thumbs.js PORT=8080 node tests/whole.js 1 5 low`
+  should print no `NO BUTTON` lines. The bot needs no buttons, so chapter 2 could not be finished on a phone and `whole.js` alone never said so. Run it after touching a tip or `P.can`.
 * `hitch.js` finds what makes the picture stop for a moment: shaders built and big things sent to the card while playing, and slow steps.
   `HOOK=tests/hitch.js PORT=8080 node tests/whole.js 1 5 medium` should print no `PROGRAM` lines. Run it after adding a model, a material or a scene.
 * `steps.js` finds what stutters on a fast screen or in slow motion because it is drawn only where the last step left it:
