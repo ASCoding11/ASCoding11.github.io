@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Leaf Sweep: play with a controller": "Leaf Sweep: juega con un control",
+    "Leaf Sweep": "Leaf Sweep",
+    "On laptops with a touch screen, the mouse and keys work again after you tap the screen": "En portátiles con pantalla táctil, el mouse y las teclas vuelven a funcionar después de tocar la pantalla",
+    "Plug in an Xbox, PlayStation or Nintendo controller and play, menus included": "Conecta un control de Xbox, PlayStation o Nintendo y juega, también en los menús",
+    "The pause menu lists every button by the name on your own controller": "El menú de pausa muestra cada botón con el nombre que lleva en tu control",
+    "On phones, a thumb that lands just beside the stick still moves you": "En el móvil, un pulgar que cae justo al lado de la palanca también te mueve",
+    "Keys no longer stick after a Cmd shortcut on a Mac": "Las teclas ya no se quedan pulsadas después de un atajo con Cmd en un Mac",
     "Flood Crew: play with a controller": "Flood Crew: juega con un control",
     "Flood Crew": "Flood Crew",
     "On phones, slide the thumb that holds Use to aim while you rake or dig": "En el móvil, desliza el pulgar que mantiene Usar para apuntar mientras rastrillas o cavas",

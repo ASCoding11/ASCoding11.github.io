@@ -117,6 +117,13 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.229', title: 'Leaf Sweep: play with a controller', kind: 'feature',
+     tags: ['Leaf Sweep'], items: [
+      'On laptops with a touch screen, the mouse and keys work again after you tap the screen',
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
     {date: '2026-12-24', version: '2.228', title: 'Flood Crew: play with a controller', kind: 'feature',
      tags: ['Flood Crew'], items: [
       'On phones, slide the thumb that holds Use to aim while you rake or dig',
