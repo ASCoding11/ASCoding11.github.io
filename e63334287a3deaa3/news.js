@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.80', title: 'Sudoku\'s number keys fit sideways', kind: 'fix',
+     tags: ['Sudoku'], items: [
+      'Play Sudoku with your phone sideways and every row of number keys stays on the screen, even with the browser\'s address bar showing.']},
     {date: '2026-12-25', version: '2.233.79', title: 'Pause a Deepword practice dive', kind: 'fix',
      tags: ['Deepword'], items: [
       'Practice dives have a Pause button now. Your air holds until you carry on.',

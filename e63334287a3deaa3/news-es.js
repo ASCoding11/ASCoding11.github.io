@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Sudoku's number keys fit sideways": "Las teclas de Sudoku caben con el teléfono de lado",
+    "Sudoku": "Sudoku",
+    "Play Sudoku with your phone sideways and every row of number keys stays on the screen, even with the browser's address bar showing.": "Juega Sudoku con el teléfono de lado y todas las filas de números se quedan en la pantalla, aunque se vea la barra de direcciones del navegador.",
     "Deepword": "Deepword",
     "Pause a Deepword practice dive": "Pausa la práctica en Deepword",
     "Practice dives have a Pause button now. Your air holds until you carry on.": "Los buceos de práctica ya tienen un botón Pausa. Tu aire se detiene hasta que sigas.",
