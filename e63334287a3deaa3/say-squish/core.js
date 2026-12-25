@@ -76,7 +76,7 @@
 
   // ------------------------------------------------------------------ a round
   var KINDS = { class: { shots: 6, show: 3.6 }, hide: { shots: 5, show: 3.6 }, orders: { shots: 7, show: 2.8 }, selfie: { shots: 7, show: 3 }, cake: { shots: 5, show: 3.2 }, stools: { shots: 5, show: 3 }, pile: { shots: 5, show: 3.4 }, pie: { shots: 5, show: 3.4 } }, NAMES = Object.keys(KINDS), STAR = 0.62;
-  var ORDERS = ['jump', 'left', 'right', 'front', 'back', 'huddle', 'spread', 'nosmile', 'grin', 'freeze', 'star'], TWISTS = ['', 'ice', 'moon'], PHASES = ['ready', 'go', 'show', 'over'];
+  var ORDERS = ['jump', 'left', 'right', 'front', 'back', 'huddle', 'spread', 'nosmile', 'grin', 'freeze', 'star'], TWISTS = ['', 'ice', 'moon', 'wind'], PHASES = ['ready', 'go', 'show', 'over'];
   function halfFor(n) { return 1.45 + 0.11 * n; }
   function stats() { return { hops: 0, flats: 0, got: 0, falls: 0, best: 0, none: 0, star: 0, off: 0 }; }
   function body(i, x, z) { return { i: i, x: x, y: 0, z: z, vx: 0, vy: 0, vz: 0, mx: 0, mz: 0, hop: false, cd: 0, held: 0, calm: 0, safe: 0, used: false, flat: 0, down: 0, side: 1, off: 0, smile: 0, ouch: 0, air: false, face: 1, sum: 0, st: stats(), ai: null, g: 0, on: -1, ox: 0, oz: 0, sit: false, lock: 0, push: 0, claim: -1, mine: 0, snug: 0, duck: 0, goo: 0, by: -1, arm: 0 }; }
@@ -130,6 +130,17 @@
     if (S.ph === 'show' || S.ph === 'over') return { eye: 1, wake: true, stir: false }; if (S.ph !== 'go') return { eye: 0, wake: false, stir: false }; if (S.t < WAKE) return { eye: clamp((WAKE - S.t) / 0.25, 0, 1) * (S.t < 0.12 ? 1 : 0.55), wake: true, stir: false };
     var rand = rng(S.seed + S.shot * 97 + 5), a = rand(), at = WAKE + 1.3 + rand() * Math.max(0, S.len - WAKE - 3), d = at - S.t, on = a < 0.6 && S.len > 5 && d >= 0 && d < 0.6; return { eye: on ? 0.4 * Math.min(1, d / 0.15, (0.6 - d) / 0.15) : 0, wake: false, stir: on };
   }
+  // ---- the wind twist: a big fan at one side. It blows once early on, and again right through the photo. Like the nap it comes from the seed and the clock, so
+  // every phone sees the same gusts and nothing about them is sent. It carries people along rather than changing how fast they walk: a pose still counts as standing still
+  var WIND = { v: 1.1, air: 1.5, low: 0.3, up: 0.35, warn: 0.8 };
+  function fan(S) { return S.shot % 2 ? -1 : 1; }                                       // which way it blows: 1 is to the right. By the photo's number alone, so a photo knows it too
+  function gust(S, t) {                                                                 // how hard with t seconds to go, 0 to 1; below 0 while the fan is only speeding up
+    if (S.tw !== 'wind' || S.ph !== 'go') return 0; if (t == null) t = S.t; var rand = rng(S.seed + S.shot * 97 + 23); rand(); var a = S.len - 0.9 - rand() * 0.7, b = 1.15 + rand() * 0.5, w = WIND, e = Math.max(a - 1.1, b + w.warn), early = a - e > 0.65;   // a short photo has no room for the first one: the second always gets its warning
+    if (t <= b) return Math.min(1, (b - t) / w.up); if (early && t <= a && t > e) return Math.min(1, (a - t) / w.up, (t - e) / w.up); return t < b + w.warn ? -1 + (t - b) / w.warn : early && t > a && t < a + w.warn ? -1 + (t - a) / w.warn : 0;
+  }
+  function place(p) { return p.tw && p.tw !== 'wind' ? p.tw : p.kind || 'class'; }       // where a round is: ice and the moon are places of their own, the wind blows wherever the round already is
+  function blow(S, p, t) { var g = p.sit || p.on >= 0 ? 0 : Math.max(0, gust(S, t)); return g && fan(S) * g * WIND.v * (p.air ? WIND.air : p.flat > 0 || p.down > 0 ? WIND.low : 1); }
+  function drift(S, p) { var x = 0, t; for (t = Math.min(S.t, 1.7); t > 0; t -= 0.1) x += blow(S, p, t) * Math.min(t, 0.1); return x; }   // how far the last gust, or what is left of it, will carry somebody who stands still
   // ---- stools. When number j hits the floor (seconds into the shot), and how high up it is now (99: not to be seen yet; its shadow is, 0.8 s before)
   var SEAT = 0.44; function lands(j) { return 0.95 + j * 0.42; }
   function above(S, j) { if (S.ph === 'show' || S.ph === 'over') return 0; if (S.ph !== 'go') return 99; var d = lands(j) - (S.len - S.t); return d <= 0 ? 0 : d > 0.42 ? 99 : 12 * d + 14 * d * d; }
@@ -168,7 +179,7 @@
       var g = m ? F.grip : p.down > 0 ? Math.min(4, F.stop) : F.stop, tx = mx * F.run * slow, tz = mz * F.run * slow, k = Math.min(1, g * DT); p.vx += (tx - p.vx) * k; p.vz += (tz - p.vz) * k;
       if (p.hop && !p.cd && p.down <= 0) { p.air = true; p.used = false; p.cd = F.wait + 0.6; p.vy = F.hop * (p.flat > 0 ? 0.6 : 1); if (m) { p.vx = mx * F.lunge; p.vz = mz * F.lunge; } p.duck = p.sit && !m ? 1 : 0; p.on = -1; p.g = 0; p.st.hops++; S.ev.push({ k: 'hop', p: p.i }); }
     } else { p.vx += (mx * F.glide - p.vx) * Math.min(1, 2 * DT); p.vz += (mz * F.glide - p.vz) * Math.min(1, 2 * DT); p.vy -= F.fall * DT; p.y += p.vy * DT; if (p.y <= 0) { p.y = 0; p.air = false; p.duck = 0; p.cd = S.kind === 'pie' ? PIE.wait : F.wait; S.ev.push({ k: 'land', p: p.i }); } }
-    p.x += p.vx * DT; p.z += p.vz * DT; if (Math.abs(p.vx) > 0.4) p.face = p.vx < 0 ? -1 : 1;
+    p.x += p.vx * DT; p.z += p.vz * DT; if (S.tw === 'wind') p.x += blow(S, p) * DT; if (Math.abs(p.vx) > 0.4) p.face = p.vx < 0 ? -1 : 1;
   }
   function mass(p) { return p.sit ? 8 : p.down > 0 || p.flat > 0 ? 0.6 : p.air ? 1 : Math.hypot(p.mx, p.mz) < 0.12 ? F.heavy : 1; }
   function high(p) { return TALL * (p.flat > 0 ? 0.5 : p.down > 0 ? 0.6 : 1); }
@@ -383,7 +394,15 @@
     if (left > A.keep && !spare) return away(S, p);
     return d > 1 ? inside(S, p, best.x, best.z) : inside(S, p, p.x + (p.x - best.x), p.z + A.side * 0.4);
   }
+  // in the wind the good ones choose a place for where they will end up, not for where they are
   function think(S, p, skill) {
+    if (S.tw !== 'wind' || S.ph !== 'go' || p.off) return plan(S, p, skill); var k = clamp(skill * 1.25, 0, 1), d = drift(S, p) * k, g = blow(S, p) * k / F.run, to = S.to, star = S.star, o;
+    // a good place in the picture is one to be carried to, so to them the picture is further upwind than it is
+    if (S.kind === 'class' || S.kind === 'orders') { S.now = null; S.to = { x: to.x - d, y: to.y, w: to.w, h: to.h }; if (star) S.star = { x: star.x - d, z: star.z }; o = plan(S, p, skill); S.to = to; S.star = star; S.now = null; return o; }
+    o = plan(S, p, skill); if (o.mx || o.mz || S.kind === 'hide' && g) return { mx: clamp(o.mx - g, -1, 1), mz: o.mz, hop: o.hop };     // after something: lean into it
+    return k > 0.6 && (p.x + d) * fan(S) > S.half - 0.1 ? { mx: -fan(S), mz: 0, hop: false } : o;                                        // about to be blown off
+  }
+  function plan(S, p, skill) {
     var A = p.ai; if (!A) A = p.ai = { t: S.rand() * 0.4, x: p.x, z: p.z, hop: 0, bold: S.rand(), late: 0.45 + S.rand() * 0.6, shot: -1 };
     var left = S.ph === 'go' ? S.t : 9, i, q, a, ex, e; A.t -= DT; A.hop = Math.max(0, A.hop - DT);
     if (S.kind === 'orders') return obey(S, p, skill, A, left); if (S.kind === 'cake') return thief(S, p, skill, A); if (S.kind === 'stools') return sitter(S, p, skill, A, left); if (S.kind === 'pile') return climber(S, p, skill, A, left); if (S.kind === 'pie') return thrower(S, p, skill, A, left);
@@ -513,6 +532,6 @@
     }
   }
 
-  G.SQ = { HZ: HZ, DT: DT, R: R, DEEP: DEEP, RISE: RISE, F: F, TALL: TALL, WIDE: WIDE, PEAR: PEAR, FACE: FACE, CUT: CUT, STAR: STAR, SEAT: SEAT, HEAD: HEAD, PIE: PIE, GONE: GONE, pieAt: pieAt, target: target, pied: pied, restock: restock, WAKE: WAKE, BITS: BITS, slot: slot, nap: nap, above: above, lands: lands, froze: froze, cakeLeft: cakeLeft, KINDS: KINDS, NAMES: NAMES, ORDERS: ORDERS, TWISTS: TWISTS, clamp: clamp, rng: rng, project: project, scaleAt: scaleAt, outline: outline, faceAt: faceAt, inBody: inBody, cutout: cutout, judge: judge, look: look, newRound: newRound, step: step, think: think, told: told, obeyed: obeyed, onStar: onStar, snap: snap, stats: stats, pack: pack, unpack: unpack, solo: solo };
+  G.SQ = { WIND: WIND, fan: fan, place: place, gust: gust, HZ: HZ, DT: DT, R: R, DEEP: DEEP, RISE: RISE, F: F, TALL: TALL, WIDE: WIDE, PEAR: PEAR, FACE: FACE, CUT: CUT, STAR: STAR, SEAT: SEAT, HEAD: HEAD, PIE: PIE, GONE: GONE, pieAt: pieAt, target: target, pied: pied, restock: restock, WAKE: WAKE, BITS: BITS, slot: slot, nap: nap, above: above, lands: lands, froze: froze, cakeLeft: cakeLeft, KINDS: KINDS, NAMES: NAMES, ORDERS: ORDERS, TWISTS: TWISTS, clamp: clamp, rng: rng, project: project, scaleAt: scaleAt, outline: outline, faceAt: faceAt, inBody: inBody, cutout: cutout, judge: judge, look: look, newRound: newRound, step: step, think: think, told: told, obeyed: obeyed, onStar: onStar, snap: snap, stats: stats, pack: pack, unpack: unpack, solo: solo };
   if (typeof module === 'object' && module.exports) module.exports = G.SQ;
 })(typeof window === 'object' ? window : globalThis);

@@ -85,7 +85,7 @@
     var u = o.s * U, w = o.w * U, h = o.h * U, i, line = Math.max(1.6, u * 0.045), j = p.jig || 0;
     c.save(); c.translate(x, y); c.rotate(-o.a); c.lineJoin = c.lineCap = 'round'; c.strokeStyle = L.d; c.lineWidth = line;
     // jelly: jig is a little spring the page keeps for each person; it bulges the bottom and never changes the outline the rules use by more than a hair
-    var m = p.m || G.SQMove.still(p, [p], 0), f; c.fillStyle = L.d;
+    var m = p.m || G.SQMove.still(p, [p], 0), f; if (p.gale) { m = blown(m, p.gale, t + (p.i || 0) * 0.7, p.tray || p.pie); c.transform(1, 0, p.gale * 0.07, 1, -p.gale * 0.07 * h, 0); } c.fillStyle = L.d;
     for (i = 0; i < 2; i++) { f = m.feet[i]; c.lineWidth = u * 0.12; c.beginPath(); c.moveTo((i ? 1 : -1) * w * 0.42, h * 0.72); c.lineTo(f.x * u, f.y * u - u * 0.03); c.stroke(); ell(c, f.x * u, f.y * u, u * 0.14, u * 0.085, f.r); c.fill(); } c.lineWidth = line;
     // far arm behind the body, near arm in front
     function arm(s) {
@@ -247,6 +247,43 @@
   // soft: for a photo any size will do, so a photo never has to paint a new room (at a photo's scale one would be 4000 pixels wide)
   function roomFor(U, half, kind, soft) { if (soft) { for (var j = 0; j < rooms.length; j++) if (rooms[j].half === half && rooms[j].kind === kind && rooms[j].U > 44) return rooms[j]; U = clamp(U, 45, 100); } for (var i = 0; i < rooms.length; i++) if (Math.abs(rooms[i].U - U) < 0.01 && rooms[i].half === half && rooms[i].kind === kind) return rooms[i]; var r = room(U, half, kind); rooms.push(r); if (rooms.length > 4) rooms.shift(); return r; }
 
+  // The wind twist. gale() is how hard it blows across the picture right now, below 0 to the left; a photo is always taken in the middle of a gust.
+  // V.air is the fan itself (a = where the blades are, s = how fast they turn, g = the wind, t = when it was last drawn): the game makes it once, because V is copied for every frame.
+  function gale(V, t) {
+    var A = V.air || (V.air = {}); if (V.photo) { A.a = 0.4; A.s = 1; return SQ.fan(V); } var S = V.S, g = S ? SQ.gust(S) : 0, dt = clamp(t - (A.t || t), 0, 0.1), k = Math.min(1, dt * 9); A.t = t;
+    A.g = (A.g || 0) + (Math.max(0, g) - (A.g || 0)) * k; A.s = (A.s || 0) + ((g < 0 ? 0.35 + 0.5 * (1 + g) : g > 0 ? 1 : 0.06) - (A.s || 0)) * k * 0.6; A.a = ((A.a || 0) + A.s * dt * 26) % TAU; return S ? SQ.fan(S) * A.g : 0;
+  }
+  // a big fan on a stand at the side it blows from; dir 1 = blows to the right, a = where the blades are, s = how fast they turn, g = how hard it blows
+  function blower(c, x, y, u, dir, a, s, g, t) {
+    var R = u * 0.74, i, q, k, l = Math.max(1.6, u * 0.04); c.save(); c.translate(x, y); ell(c, 0, 0, u * 0.62, u * 0.14); c.fillStyle = C.shade; c.fill(); c.scale(dir, 1); c.lineJoin = c.lineCap = 'round'; c.strokeStyle = C.ink;
+    function bar(x0, y0, x1, y1, w, f) { c.beginPath(); c.moveTo(x0 * u, y0 * u); c.lineTo(x1 * u, y1 * u); c.lineWidth = w * u + l * 2; c.strokeStyle = C.ink; c.stroke(); c.lineWidth = w * u; c.strokeStyle = f; c.stroke(); }
+    bar(-0.42, -0.04, 0, -0.42, 0.09, C.slateD); bar(0.42, -0.04, 0, -0.42, 0.09, C.slateD); bar(0, -0.42, 0, -1.2, 0.13, C.slate); c.translate(0, -1.62 * u); c.translate(Math.sin(t * 47) * u * 0.012 * s, 0); c.lineWidth = l;
+    rr(c, -u * 0.46, -u * 0.24, u * 0.5, u * 0.48, u * 0.14); c.fillStyle = C.go; c.fill(); c.strokeStyle = C.ink; c.stroke();
+    c.save(); c.scale(0.72, 1); ell(c, 0, 0, R, R); c.fillStyle = 'rgba(43,33,64,.42)'; c.fill();
+    for (k = s > 0.3 ? 2 : 0; k >= 0; k--) { c.globalAlpha = k ? 0.28 : s > 0.3 ? 0.75 : 1; for (i = 0; i < 4; i++) { c.save(); c.rotate(a + i * TAU / 4 - k * 0.3); c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(R * 0.1, -R * 0.5, R * 0.2, -R * 0.95, R * 0.42, -R * 0.78); c.bezierCurveTo(R * 0.62, -R * 0.55, R * 0.3, -R * 0.12, 0, 0); c.fillStyle = C.star; c.fill(); if (!k) { c.lineWidth = l * 0.7; c.stroke(); } c.restore(); } } c.globalAlpha = 1;
+    c.strokeStyle = C.white; c.lineWidth = l * 0.6; for (i = 0; i < 12; i++) { q = i * TAU / 12; c.beginPath(); c.moveTo(Math.cos(q) * R * 0.2, Math.sin(q) * R * 0.2); c.lineTo(Math.cos(q) * R, Math.sin(q) * R); c.stroke(); } ell(c, 0, 0, R * 0.62, R * 0.62); c.stroke();
+    ell(c, 0, 0, R, R); c.strokeStyle = C.ink; c.lineWidth = u * 0.12 + l; c.stroke(); c.strokeStyle = C.slateL; c.lineWidth = u * 0.1 - l * 0.6; c.stroke(); ell(c, 0, 0, R * 0.2, R * 0.2); c.fillStyle = C.go; c.fill(); c.strokeStyle = C.ink; c.lineWidth = l; c.stroke(); c.restore();
+    // ribbons: they hang when it is still, twitch when it starts up and stream out when it blows
+    [[-0.38, C.go], [0.05, C.white], [0.44, C.star]].forEach(function (r, n) {
+      var bx = u * 0.5, by = r[0] * u, w = Math.min(1, g + (s > 0.3 && g < 0.1 ? 0.18 : 0)), j, d; for (j = 0; j < 2; j++) { c.beginPath(); c.moveTo(bx, by); for (i = 1; i <= 6; i++) { d = i / 6 * u * 0.95; c.lineTo(bx + d * w, by + d * (1 - w) * 0.75 + Math.sin(i * 1.5 - t * 21 + n * 2) * u * 0.055 * w * (i / 3)); } c.strokeStyle = j ? r[1] : C.ink; c.lineWidth = j ? u * 0.07 : u * 0.07 + l * 1.6; c.stroke(); }
+    }); c.restore();
+  }
+  // the wind itself: long curls and a few leaves, half of them behind everybody (part 0) and half in front (part 1)
+  function gusts(c, V, X, Y, U, t, g, part) {
+    var d = g < 0 ? -1 : 1, i, k, x, y, w = (V.half + 1.2) * 2, a = Math.abs(g); if (a < 0.05) return; c.save(); c.lineCap = c.lineJoin = 'round';
+    for (i = part; i < 10; i += 2) {
+      k = (t * (0.75 + 0.07 * (i % 4)) + i * 0.377) % 1; x = X(d * (k - 0.5) * w); y = Y(0.35 + (i * 0.618 % 1) * 2.5); c.globalAlpha = a * Math.sin(k * Math.PI) * (part ? 0.75 : 0.9);
+      if (i % 3 === 2) { c.save(); c.translate(x, y + Math.sin(t * 6 + i) * U * 0.16); c.rotate(t * 7 * d + i); ell(c, 0, 0, U * 0.12, U * 0.055); c.fillStyle = i % 2 ? C.star : C.go; c.fill(); c.strokeStyle = C.ink; c.lineWidth = U * 0.02; c.stroke(); c.restore(); continue; }
+      c.beginPath(); c.moveTo(x - d * U * 1.15, y + U * 0.05); c.quadraticCurveTo(x - d * U * 0.5, y - U * 0.1, x, y); if (i % 4 < 2) c.bezierCurveTo(x + d * U * 0.26, y + U * 0.02, x + d * U * 0.24, y - U * 0.26, x + d * U * 0.05, y - U * 0.18);
+      c.strokeStyle = C.slate; c.lineWidth = U * 0.075; c.stroke(); c.strokeStyle = C.white; c.lineWidth = U * 0.045; c.stroke();
+    } c.restore();
+  }
+  // somebody in it: hat and arms go with the wind (a copy, because the springs in move.js go on from their own)
+  function blown(m, g, t, keep) {
+    var a = Math.abs(g); return { feet: m.feet, hat: { lift: m.hat.lift + 0.03 * a, lean: clamp(m.hat.lean * (1 - a * 0.6) + g * 0.62 + Math.sin(t * 31) * 0.07 * a, -0.85, 0.85), tall: m.hat.tall * (1 + 0.12 * a) },
+      hands: m.hands.map(function (q, i) { return q.v || keep ? q : { x: q.x + g * 0.2, y: q.y - a * 0.06 + Math.sin(t * 27 + i * 2) * 0.035 * a, e: q.e, v: q.v }; }) };
+  }
+
   // the part of the floor an order talks about
   function zone(c, V, X, Y, U, t) {
     var h = V.half, D = SQ.DEEP, o = V.order, b = o === 'left' ? [-h - 0.2, -h * 0.3, 0, D] : o === 'right' ? [h * 0.3, h + 0.2, 0, D] : o === 'front' ? [-h - 0.2, h + 0.2, 0, 1.15] : o === 'back' ? [-h - 0.2, h + 0.2, D - 1.15, D] : null; if (!b) return; c.beginPath();
@@ -254,9 +291,10 @@
   }
   // V: { ps, looks, half, kind, tw, star: {x, z} or null, order (while it counts), props, hold, phone, photo }. o: { x: what the middle looks at (units), y: screen y of the front edge, U, W, H, t }
   function scene(c, V, o) {
-    var U = o.U, r = roomFor(U, V.half, V.tw || V.kind || 'class', V.photo || o.soft), rs = U / r.U, cx = o.W / 2, X = function (v) { return cx + (v - o.x) * U; }, Y = function (v) { return o.y - v * U; }, p, q, k; if (Math.abs(rs - 1) < 0.001) c.drawImage(r.c, Math.round(X(0) - r.mid), Math.round(o.y - r.base)); else c.drawImage(r.c, X(0) - r.mid * rs, o.y - r.base * rs, r.c.width * rs, r.c.height * rs);
+    var U = o.U, r = roomFor(U, V.half, SQ.place(V), V.photo || o.soft), rs = U / r.U, cx = o.W / 2, X = function (v) { return cx + (v - o.x) * U; }, Y = function (v) { return o.y - v * U; }, p, q, k; if (Math.abs(rs - 1) < 0.001) c.drawImage(r.c, Math.round(X(0) - r.mid), Math.round(o.y - r.base)); else c.drawImage(r.c, X(0) - r.mid * rs, o.y - r.base * rs, r.c.width * rs, r.c.height * rs);
     // a wide screen shows more than the painting: its outermost bit goes on to the edge
     k = X(0) - r.mid * rs; q = k + r.c.width * rs; if (k > 0) c.drawImage(r.c, 0, 0, 2, r.c.height, 0, o.y - r.base * rs, k + 1, r.c.height * rs); if (q < (o.all || o.W)) c.drawImage(r.c, r.c.width - 2, 0, 2, r.c.height, q - 1, o.y - r.base * rs, (o.all || o.W) - q + 2, r.c.height * rs);
+    var wind = 0; if (V.tw === 'wind') { wind = gale(V, o.t); k = SQ.fan(V.photo ? V : V.S || V); q = SQ.project(-k * (V.half + 0.15), 0, SQ.DEEP + 0.35); blower(c, X(q.x), Y(q.y), U * q.s * 1.15, k, V.air.a, V.air.s, Math.abs(wind), o.t); gusts(c, V, X, Y, U, o.t, wind, 0); }
     if (V.order) zone(c, V, X, Y, U, o.t); poses(V); var pile = V.kind === 'pile', left = 0; if (V.kind === 'cake' && V.props && V.props[0] && V.props[0].k === 3) { q = SQ.project(0, 0, SQ.DEEP + 0.3); granny(c, X(q.x), Y(q.y), U * q.s, V.eye || 0, o.t, V.photo); left = SQ.cakeLeft({ n: V.ps.length, hold: V.bits }) / SQ.cakeLeft({ n: V.ps.length, hold: 0 }); }
     // where the next stool lands
     if (V.kind === 'stools') (V.props || []).forEach(function (b) { if (!(b.due > 0 && b.due < 0.95)) return; q = SQ.project(b.x, 0, b.z); k = U * q.s * (0.5 + 0.45 * b.due); ell(c, X(q.x), Y(q.y), k, k * 0.42); c.fillStyle = 'rgba(255,194,46,.55)'; c.fill(); c.strokeStyle = C.ink; c.lineWidth = U * 0.09; c.stroke(); c.strokeStyle = C.star; c.lineWidth = U * 0.055; c.stroke(); });
@@ -266,9 +304,10 @@
     if (V.phone) { q = SQ.project(V.phone.x, 0.35, V.phone.z); c.strokeStyle = C.star; c.lineWidth = U * 0.06; k = 0.5 + 0.12 * Math.sin(o.t * 6); ell(c, X(q.x), Y(q.y - 0.35 * q.s), U * k, U * k * 0.4); c.stroke(); handset(c, X(q.x), Y(q.y) - Math.sin(o.t * 4) * U * 0.06, U * 1.2, Math.sin(o.t * 3) * 0.3); }
     order.forEach(function (e) {
       if (e[1] >= 100) { p = V.props[e[1] - 100]; if (p.k === 6) { if (p.x < SQ.GONE) flying(c, p, X, Y, U); return; } q = SQ.project(p.x, p.up || 0, p.z); if (p.k === 4 && V.kind === 'pie') trolley(c, X(q.x), Y(q.y), U * q.s, !p.down, o.t); else if (p.k < 3) board(c, p, X(q.x), Y(q.y), U); else if (p.k === 3) table(c, X(q.x), Y(q.y), U * q.s, left); else if (p.k === 4) basket(c, X(q.x), Y(q.y), U * q.s); else if (!(p.up > 20)) stool(c, X(q.x), Y(q.y), U * q.s); return; }
-      var i = e[1], held = V.hold === i; p = V.ps[i]; q = SQ.outline(p); if (V.photo) p.m = G.SQMove.still(p, V.ps, V.shot); else if (V.give && !q.a) { k = clamp(-(p.jig || 0) * 0.15, -0.12, 0.12) * V.give; q.y += q.h * k; q.h *= 1 + k; q.w /= 1 + k; } person(c, LOOKS[V.looks[i] % LOOKS.length], p, q, X(q.x), Y(q.y), U, o.t);
+      var i = e[1], held = V.hold === i; p = V.ps[i]; q = SQ.outline(p); if (V.photo) p.m = G.SQMove.still(p, V.ps, V.shot); else if (V.give && !q.a) { k = clamp(-(p.jig || 0) * 0.15, -0.12, 0.12) * V.give; q.y += q.h * k; q.h *= 1 + k; q.w /= 1 + k; } p.gale = wind; person(c, LOOKS[V.looks[i] % LOOKS.length], p, q, X(q.x), Y(q.y), U, o.t);
       if (held && !V.photo) stick(c, X(q.x) + (q.w + 0.14 * q.s) * U, Y(q.y) - 0.02 * U, U * q.s);
     });
+    if (wind) gusts(c, V, X, Y, U, o.t, wind, 1);
     // evidence: whoever Grandma caught is ringed on the photo
     V.ps.forEach(function (p) { if (!V.photo || !p.shock || p.off) return; q = SQ.outline(p); c.lineCap = 'round'; for (var i = 0; i < 2; i++) { c.strokeStyle = i ? C.star : C.ink; c.lineWidth = U * (i ? 0.075 : 0.15); c.beginPath(); c.ellipse(X(q.x), Y(q.y), (q.w + 0.3 * q.s) * U, (q.h + 0.24 * q.s) * U, -0.08, -1.2, TAU - 0.95); c.stroke(); } });
     // in a selfie the arm holding the phone reaches out of the bottom of the picture

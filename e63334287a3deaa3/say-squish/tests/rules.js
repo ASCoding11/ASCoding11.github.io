@@ -14,17 +14,21 @@ if (want('shows')) {
     ok(M.secs < 5 * 75 + 30, n + ' play: five rounds in about five minutes', M.secs);
   }
   const a = play({ seed: 9, seats: seats(6), rounds: 3 }), b = play({ seed: 9, seats: seats(6), rounds: 3 }); ok(a.sums.join() === b.sums.join() && Sh.packPic(a.pics[7]) === Sh.packPic(b.pics[7]), 'the same show twice is the same', [a.sums, b.sums]);
-  { const K = SQ.NAMES.length; let odd = '', seenAll = 0; for (let s = 0; s < 60; s++) {
+  { const K = SQ.NAMES.length; let odd = '', seenAll = 0, gales = 0; const WINDY = ['class', 'hide', 'selfie', 'cake', 'stools', 'pie']; for (let s = 0; s < 60; s++) {
     const a = Sh.plan(s, 5), had = a.map(p => p.kind), b = Sh.plan(s + 500, 5, had), n = Math.min(5, K), first = new Set(had).size, both = new Set(had.concat(b.map(p => p.kind))).size; if (both === K) seenAll++;
-    if (a[0].kind !== 'class' || a[0].shots !== 3 || first !== n || a.length !== 5 || b.length !== 5 || new Set(b.map(p => p.kind)).size !== n) odd = odd || ['kinds', a, b]; for (const l of [a, b]) if (l.some((p, i) => p.dbl !== (i === 4) || p.tw && i < Math.min(4, K))) odd = odd || ['double', l]; if (K > 5 && had.includes(b[0].kind)) odd = odd || ['starts with something old', had, b]; const c = Sh.plan(s, 1, had); if (c.length !== 1 || c[0].dbl) odd = odd || c; }
-    ok(!odd, 'a first show starts with a short class photo, every round is another kind, the last one counts double', odd); ok(seenAll === 60, 'nobody needs more than two shows to see all ' + K + ' kinds', seenAll); }
+    if (a[0].kind !== 'class' || a[0].shots !== 3 || first !== n || a.length !== 5 || b.length !== 5 || new Set(b.map(p => p.kind)).size !== n) odd = odd || ['kinds', a, b]; for (const l of [a, b]) if (l.some((p, i) => p.dbl !== (i === 4) || p.tw && i < Math.min(4, K) && !(l === b && p.tw === 'wind') || p.tw === 'wind' && !WINDY.includes(p.kind))) odd = odd || ['double', l]; { const g = b.slice(1, 4).filter(p => p.tw).length; if (g !== 1) odd = odd || ['one gale in the middle', b]; gales += g; } if (K > 5 && had.includes(b[0].kind)) odd = odd || ['starts with something old', had, b]; const c = Sh.plan(s, 1, had); if (c.length !== 1 || c[0].dbl) odd = odd || c; }
+    ok(!odd, 'a first show starts with a short class photo, every round is another kind, the last one counts double', odd); ok(seenAll === 60, 'nobody needs more than two shows to see all ' + K + ' kinds', seenAll); ok(gales === 60, 'the big fan is in the middle of every show after the first', gales); }
+  { const W8 = SQ.WIND; let bad8 = '', sum = {}, twice = 0, all8 = 0; for (const kind of ['class', 'hide', 'selfie', 'cake', 'stools', 'pie']) { let off = [0, 0]; for (const [k, tw] of ['', 'wind'].entries()) for (let r = 0; r < 24; r++) { const S = SQ.newRound({ kind, tw, n: 6, shots: 5, seed: r * 37 + 6, bots: [.4, .4, .4, .4, .4, .4] }); let blew = 0, warned = 0, shot = -1, n = 0; while (S.ph !== 'over' && n++ < 9000) {
+      if (S.shot !== shot) { if (tw && shot >= 0 && (blew < 1 || blew > 2 || warned !== blew)) bad8 = bad8 || [kind, 'gusts', blew, warned]; if (tw && shot >= 0) twice += blew === 2, all8++; shot = S.shot; blew = warned = 0; } const was = SQ.gust(S); SQ.step(S, null); const g = SQ.gust(S); if (S.shot === shot && S.ph === 'go') { if (was >= 0 && g < 0) warned++; if (was <= 0 && g > 0) blew++; } if (!tw && g) bad8 = bad8 || [kind, 'wind without the fan'];
+      S.ev.forEach(q => { if (q.k === 'off') off[k]++; }); } } sum[kind] = off.map(v => +(v / 24 / 5).toFixed(2)); if (sum[kind][1] > Math.max(1.2, sum[kind][0] + 1)) bad8 = bad8 || [kind, 'too many blown off', sum[kind]]; }
+    ok(!bad8 && W8.warn >= 0.5 && twice > all8 * 0.75, 'the fan blows right through every photo, once before that when there is time, always with a warning, and not too many go over the edge ' + JSON.stringify(sum), bad8 || [twice, all8]); }
   // people drop out for a bot and come back
   const M = Sh.make({ seed: 3, seats: seats(4, 4), rounds: 1 }); let k = 0; while (M.ph !== 'end') { if (k++ === 600) M.seats[2].bot = true; if (k === 1500) M.seats[2].bot = false; Sh.step(M, [null, null, null, null], true); } ok(M.sums.length === 4, 'a seat goes to a bot and back');
 }
 if (want('text')) {
   let big = 0, bigS = 0, bigP = 0, wrong = '';
   for (const kind of SQ.NAMES) for (const tw of SQ.TWISTS) { const M = play({ seed: 77, seats: seats(8, 8).map(s => ({ ...s, uid: 'x'.repeat(28), name: 'W'.repeat(12), bot: true })), plan: [{ kind, tw, dbl: true }] }, null, M => {
-    if (M.S && M.S.tick % 23 === 0) { const t = SQ.pack(M.S), U = SQ.unpack(t); big = Math.max(big, t.length); if (!U || SQ.pack(U) !== t) wrong = wrong || kind + ' round ' + t; } });
+    if (M.S && M.S.tick % 23 === 0) { const t = SQ.pack(M.S), U = SQ.unpack(t); big = Math.max(big, t.length); if (!U || SQ.pack(U) !== t) wrong = wrong || kind + ' round ' + t; else if (SQ.fan(U) !== SQ.fan(M.S) || Math.abs(SQ.gust(U) - SQ.gust(M.S)) > 0.12) wrong = wrong || kind + ' wind ' + SQ.gust(M.S) + ' ' + SQ.gust(U); } });
     const s = Sh.packShow(M), u = Sh.unpackShow(s); bigS = Math.max(bigS, s.length); if (!u || Sh.packShow(u) !== s) wrong = wrong || 'show ' + s; for (const p of M.pics) { const t = Sh.packPic(p), q = Sh.unpackPic(t); bigP = Math.max(bigP, t.length); if (!q || Sh.packPic(q) !== t) wrong = wrong || 'photo ' + t; } }
   ok(!wrong, 'a round, a show and a photo come back from text exactly as they went', wrong); ok(big + bigS + bigP + 400 < 3500, 'all of it in one update stays under the relay\'s 4 KB (round ' + big + ', show ' + bigS + ', photo ' + bigP + ')');
   // carrying on from the text, as a phone that takes over does
@@ -101,7 +105,7 @@ if (want('words')) {
 }
 if (want('moves')) {
   // whole rounds with bots at 60 and at 30 pictures a second
-  for (const [tw, every] of [['', 1], ['', 2], ['moon', 1], ['ice', 1]]) {
+  for (const [tw, every] of [['', 1], ['', 2], ['moon', 1], ['ice', 1], ['wind', 1]]) {
     const V = { ps: [], tw }; let slide = 0, steps = 0, odd = '', drag = 0, planted = 0, far = 0, high = 0, n = 0, us = 0;
     play({ seed: 77, seats: seats(8), plan: [{ kind: 'class', tw, dbl: false }] }, null, M => {
       if (!M.S || M.ph !== 'play') return; if (V.S !== M.S) { V.S = M.S; V.ps = M.S.ps; } if (++n % every) return;
