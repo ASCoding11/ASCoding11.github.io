@@ -7,6 +7,8 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Play from the home page": "Juega desde la página de inicio",
+    "The home page now has a Play games button and six game pictures: tap one and it starts right there.": "La página de inicio ahora tiene un botón para jugar y seis imágenes de juegos: toca una y empieza ahí mismo.",
     "Invite links open the game straight away": "Los enlaces de invitación abren el juego al instante",
     "Send a friend your invite link and they land right in your game or party, with no button to find first.": "Manda tu enlace de invitación y tu amigo entra directo en tu partida o grupo, sin buscar ningún botón.",
     "Leaf Sweep: your picking glove is back": "Leaf Sweep: vuelve tu guante de recoger",
