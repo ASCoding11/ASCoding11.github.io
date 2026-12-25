@@ -27,5 +27,5 @@ the internet is back. Bump `VERSION` in `sw.js` only to wipe every device's save
 **On the study tools** the script tag has `data-note="Offline · …"`, that tool's own words for the note, and the note fades
 after 6 seconds, because it sits where Docket and Prompted show their own messages (Undo). Before these pages had the
 script, someone who only ever opened Docket got the browser's error page with no signal. Docket and Prompted keep
-everything in the browser, so adding tasks and essays offline works and stays. Firsthand is left out: it reads and sends
-stories online.
+everything in the browser, so adding tasks and essays offline works and stays. Firsthand doesn't have it yet, as it is still
+an admin-only preview: add it when that page opens to everyone.
