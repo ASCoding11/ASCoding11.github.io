@@ -3,7 +3,7 @@ const choose = async (t, seg, label) => t.press(`${seg} button:nth-child(${1 + a
 const aim = t => t.needs(() => __fw.GS.mode === 'aim', 15000, 'it is not our shot');
 // past the look round the hole, to the first shot
 const tee = async t => { await t.needs(() => /fly|aim/.test(__fw.GS.mode), 15000, 'no hole'); if (await t.eval(() => __fw.GS.mode === 'fly')) { if (t.touch) { const [x, y] = await t.mid('#view'); await t.tapAt(x, y); } else await t.key(' '); } await aim(t); };
-const start = async (t, holes, { fmt, course } = {}) => { await t.press('#tNew'); if (course) await choose(t, '#courseList', course); await choose(t, '#segHoles', holes); if (fmt) await choose(t, '#segFmt', fmt); await t.press('#sGo'); await tee(t); };
+const start = async (t, holes, { fmt, course, players, rounds } = {}) => { await t.press(rounds ? '#tTour' : '#tNew'); if (course) await choose(t, '#courseList', course); await choose(t, '#segHoles', holes); if (players) await choose(t, '#segPlayers', players); if (fmt) await choose(t, '#segFmt', fmt); if (rounds) await choose(t, '#segRounds', rounds); await t.press('#sGo'); await tee(t); };
 // three holes, on low graphics (a hole is built faster)
 const quick = async (t, o) => { await t.eval(() => { __fw.SET.gfx = 'low'; }); await start(t, 'Quick 3', o); };
 const press = t => t.touch ? t.press('#swingBtn') : t.key(' ');
@@ -48,6 +48,27 @@ export default {
       await quick(t, { fmt: 'Match' }); const won = async words => { const { par } = await G(t); await t.eval(p => { Object.assign(__fw.GS.round.opp, { h: p, st: [...Array(p).keys()].map(i => i < p - 1 ? [90 / (i + 1), 'on the fairway'] : [0, 'in']) }); }, par); await tap(t, par - 1); t.same(await t.text('#bnT'), words, 'the words after one stroke fewer'); };
       await won('Hole won'); await tee(t); await won('Hole won'); await t.needs(() => !document.querySelector('#end').hidden, 6000, 'two up with one to play, and the match goes on'); t.same(await t.text('#endT'), 'You win 2 & 1', 'the result');
     },
+    'in Stableford a birdie is three points, and a double bogey ends the hole for none': async t => {
+      const points = async () => (await t.text('#bnS')).match(/\d+/g).slice(0, 2).map(Number); await quick(t, { fmt: 'Stableford' }); await t.eval(() => { __fw.GS.round.holes.length = 2; }); const a = await G(t); await tap(t, a.par - 1); t.same(await points(), [3, 3], 'points for the hole and the round after a birdie'); await tee(t);
+      const b = await G(t); await lie(t, b.par + 1, { d: 5 }); await swing(t, 0.2); await rest(t); const g = await G(t); t.same([g.mode, g.scores], ['done', [a.par - 1, b.par + 2]], 'the hole and the card after a putt for bogey that stops short'); t.same(await points(), [0, 3], 'points for the hole and the round'); await t.needs(() => !document.querySelector('#end').hidden, 6000, 'no results after the last hole'); t.check(/^3 /.test(await t.text('#endT')), 'three points, and it says “' + await t.text('#endT') + '”');
+    },
+    'two on one computer: whoever is farther away plays, each on their own card, and the better one has the next tee': async t => {
+      const L = () => t.eval(() => { const { GS } = __fw, l = GS.round.local; return { who: l.cur, n: GS.strokes, tee: GS.ball.x === 0 && GS.ball.z === 0, cards: l.ps.map(p => p.sc) }; }), turn = async (who, words) => { await t.needs(w => __fw.GS.mode === 'aim' && __fw.GS.round.local.cur === w, 8000, words, who); return L(); };
+      await quick(t, { players: '2' }); t.same(await L(), { who: 0, n: 0, tee: true, cards: [[], []] }, 'the start'); await lie(t, 1, { d: 5 }); await swing(t, 0.2); await rest(t); t.same(await turn(1, 'the second player never got to tee off'), { who: 1, n: 0, tee: true, cards: [[], []] }, 'the turn of the second player');
+      await lie(t, 1, { d: 9 }); await swing(t, 0.1); await rest(t); t.same((await turn(1, 'the second player is farther away, and it is not their shot')).n, 2, 'their strokes'); await tap(t, 3); const back = await turn(0, 'the second player is in, and the first never gets to finish'); t.same([back.n, back.tee, back.cards], [2, false, [[], [3]]], 'the strokes and the ball of the first player, and the cards');
+      await tap(t, 4); const end = await L(); t.same([end.cards, end.who], [[[4], [3]], 1], 'the cards, and who tees off first on the next hole');
+    },
+    'an upgrade costs its price, makes the ball go farther, and is still there next time': { spec: { flags: { 'fairwild:career': JSON.stringify({ v: 1, xp: 60, earned: 60, lv: {} }) } }, test: async t => {
+      const at = () => t.eval(() => ({ xp: __fw.CAR.xp, pow: __fw.CAR.lv.pow, far: __fw.effCarry(__fw.CLUBS[0], 1) })), b = '[data-up="pow"]'; await t.press('#tShop'); const was = await at(), price = +(await t.text(b)).match(/\d+/)[0]; await t.press(b); const now = await at(); t.same([now.xp, now.pow], [was.xp - price, was.pow + 1], `XP and level after buying Power for ${price}`); t.check(now.far > was.far * 1.005, `the driver carries ${now.far.toFixed(1)}, before it ${was.far.toFixed(1)}`);
+      t.check(+(await t.text(b)).match(/\d+/)[0] > now.xp && await t.eval(b => document.querySelector(b).disabled, b), `with ${now.xp} XP left the next one can be bought: ${await t.text(b)}`); await t.load(true); t.same(await at(), now, 'XP, level and carry once the game is opened again');
+    } },
+    'a tournament goes on with its second round, and the lowest total wins it': async t => {
+      // (two holes in one behind us, and the hole we stand on is the last one)
+      const done = async () => { const { par } = await G(t); await tap(t, par); await t.needs(() => !document.querySelector('#end').hidden, 6000, 'no results after the last hole'); return par; }, saved = k => t.eval(k => JSON.parse(localStorage['fairwild:' + k] || 'null'), k);
+      await quick(t, { rounds: '2 rounds' }); await t.eval(() => { const r = __fw.GS.round; r.holes.reverse(); r.i = 2; r.scores = [1, 1]; }); const par = await done(), next = await saved('round'); t.need(next && next.tour, 'no second round to go on with'); t.same([next.i, next.scores, next.tour.rd, next.tour.me], [0, [], 1, [[1, 1, par]]], 'the round that is saved: hole, card, rounds played and their cards');
+      await t.eval(n => { localStorage['fairwild:round'] = JSON.stringify({ ...n, i: 2, scores: [1, 1] }); }, next); await t.load(true); await t.press('#tResume'); await tee(t); await done(); const T = await t.eval(() => ({ win: __fw.GS.round.tour.win, prize: __fw.GS.endInfo.prize })); t.check(T.win === -1 && T.prize > 0, `we are far ahead of everyone, and the winner is number ${T.win}, the prize ${T.prize} XP`);
+      const { played, wins, best } = await saved('tours'); t.same([played, wins, best], [1, 1, 1], 'tournaments played, won, and the best place'); t.same(await saved('round'), null, 'the round to go on with after the last one');
+    },
   },
   online: {
     join: async (t, room) => { await t.press('#tOnline'); await t.page.fill('#name', t.uid.slice(0, 8)); await t.page.fill('#room', room); await t.press('#onGo'); await t.needs(() => !document.querySelector('#onLobby').hidden, 20000, 'could not get into the room: ' + await t.text('#netMsg')); },
@@ -63,6 +84,16 @@ export default {
     { name: 'the ball goes back to the tee', find: 'ball: GS.strokes ? { x: GS.ball.x, z: GS.ball.z } : null', put: 'ball: null', test: 'a round goes on from the same shot' },
     { name: 'the points are not saved', find: 'CAR.earned += n; saveCareer();', put: 'CAR.earned += n;', test: 'the last hole ends the round, and its points are kept' },
     { name: 'the higher score wins the hole', find: 'const w = Math.sign(o.h - GS.strokes); r.mr.push(w);', put: 'const w = Math.sign(GS.strokes - o.h); r.mr.push(w);', test: 'match play is won hole by hole' },
+    { name: 'every hole gives a point too many', find: 'Math.max(0, 2 - (s - par))', put: 'Math.max(0, 3 - (s - par))', test: 'in Stableford a birdie is three points, and a double bogey ends the hole for none' },
+    { name: 'nobody picks up in Stableford', find: "(GS.round.fmt === 'sf' ? 2 : 5)", put: '5', test: 'in Stableford a birdie is three points, and a double bogey ends the hole for none' },
+    { name: 'the nearer one plays', find: 'if (d > bd + 0.01) { bd = d; best = i; }', put: 'if (d < bd || bd < 0) { bd = d; best = i; }', test: 'two on one computer: whoever is farther away plays, each on their own card, and the better one has the next tee' },
+    { name: 'both write on one card', find: 'r.prev = p.prev || null; r.scores = p.sc;', put: 'r.prev = p.prev || null; L.ps[i].sc = r.scores;', test: 'two on one computer: whoever is farther away plays, each on their own card, and the better one has the next tee' },
+    { name: 'the first player always tees off first', find: 'L.order = prevOrder.slice().sort(', put: 'prevOrder.slice().sort(', test: 'two on one computer: whoever is farther away plays, each on their own card, and the better one has the next tee' },
+    { name: 'upgrades are free', find: 'if (!isCaptain()) CAR.xp -= cost;', put: '', test: 'an upgrade costs its price, makes the ball go farther, and is still there next time' },
+    { name: 'upgrades are not saved', find: 'CAR.lv[id]++; saveCareer();', put: 'CAR.lv[id]++;', test: 'an upgrade costs its price, makes the ball go farther, and is still there next time' },
+    { name: 'Power does nothing', find: "(1 + 0.015 * LV('pow')) * ", put: '', test: 'an upgrade costs its price, makes the ball go farther, and is still there next time' },
+    { name: 'the next round is not saved', find: "if (!TEST || QS.get('save')) store.set('round', e.next); return; }", put: 'return; }', test: 'a tournament goes on with its second round, and the lowest total wins it' },
+    { name: 'tournaments are not counted', find: "t.played++; if (me.p === 1) t.wins++;", put: '', test: 'a tournament goes on with its second round, and the lowest total wins it' },
     { name: 'the others never hear your score', find: "sc: r ? r.scores.join(',') : ''", put: "sc: ''", test: 'online' },
     { name: 'the pause does not stop the ball', find: "if (!GS.paused) {\n    if (m === 'fly')", put: "if (true) {\n    if (m === 'fly')" },
   ],
