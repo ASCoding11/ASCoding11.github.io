@@ -59,6 +59,14 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
   behind a comment in `H.draw`, and film strips of somebody running straight ahead did not show it, so film `turn` and `bend` too. Each hero has a chain of four blows of their own (`STY` in `js/fight.js`), and a
   flying kick is wound up on the way and lands with the blow. Clips from the site's animation engine are baked in by
   `../groundbreaker/tools/moves/bake.js threeline`; raise `ANIM_VERSION` in `js/chars.js` after baking.
+- **Somebody new to it** (December 2026; `tests/newplayer.js` holds the keys a first-timer holds: forward, Shift, a slow hand on the
+  mouse): before, they swung into walls, crept along them and flew past the hoops, 1 to 3 a minute; now 9 to 20. What did it, and has to
+  stay: a wall is only landed on by somebody who means it (`meant` in `toWall`, `js/body.js`), otherwise the swing slides along it; a
+  flight bends along a wall ahead (`street`) and turns with each new line toward where the stick points (`way.bend`); from a roof as tall
+  as its neighbours a line finds a lower hold instead of a two-second fall (`A.find`, `js/lines.js`); hoops drift to the height the
+  player is flying at, and one flown past is let go (`K.course`; `fixed: 1` for a course that must stay where it is). The camera is close
+  (4.9 m on a line), stands off the wall being run on, and the three heroes have a thin edge of light (`star` in `R.ATMOS`,
+  `uStar` in `js/chars.js`) so that they are found at once against the dark.
 - **Enemies find the way round** a building between them and the hero by its corners (`wayRound` in `js/foes.js`; `tests/stuck.js`), and
   a place the story sends you to is never inside one: on a roof with another storey on it use `K.onRoof` (`tests/goals.js`). Both could
   leave chapters 4 and 5 without an end.
