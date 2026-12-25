@@ -20,6 +20,7 @@
  *            marked KNOWN and counted apart, and the program still ends as failed.
  * GAME=<folder> is the copy of the site the old page comes from, GAME2=<folder> the new one (both this one if left out).
  * TIMES=3 plays each that often, with other dice; AFTER=60 watches that many seconds (26, a climber 14);
+ * COST=1 also keeps, in OUT, how many frames there were after the takeover and the time spent in the step, the bots and the bodies;
  * TREE=1 has the climber on the second tallest of the trees used; OUT=<file.json> keeps everything seen; CHROME=<path> runs it in that browser. One browser, two pages, in real time: about a
  * minute for each `stand`, less for `climb`. Every "which" has the same dice, so the same forest and the same match.
  *
@@ -135,7 +136,12 @@ function inPage() {
     // the memory of a bot as this version makes it, to hold the taken over ones against
     H.fresh = () => { const c = { id: 'x' }; init(c, 0.5); return Object.keys(c.ai); };
     let steps = 0, tried = 0; const step = M.step; M.step = function (dt) { tried++; H.tried = tried; step.call(M, dt); steps++; };      // (tried: also the ones that fail halfway, as the bots before the fault have moved by then)
-    H.timer = setInterval(() => { if (!H.took) return; H.log.push({ t: (Date.now() - H.took) / 1000, steps, tried, phase: M.phase, b: H.look(), bad: bots().filter(c => ![c.pos.x, c.pos.y, c.pos.z, c.yaw, c.hp].concat(c.alive && c.ai ? [c.ai.gx, c.ai.gz, c.ai.skill] : []).every(N)).map(c => c.id) }); }, 100);
+    // COST=1: from the takeover on, how many frames, and the time spent in the whole step, in the bots and in posing the bodies (one inside another: not to be added up)
+    const cost = { frames: 0, step: 0, bots: 0, solve: 0 }; if (H.cost) {
+      for (const [o, k, n] of [[M, 'step', 'step'], [AI, 'botStep', 'bots'], [HK.Rig, 'solve', 'solve']]) { const was = o[k]; o[k] = function () { if (!H.took) return was.apply(this, arguments); const a = performance.now(); try { return was.apply(this, arguments); } finally { cost[n] += performance.now() - a; } }; }
+      const f = () => { if (H.took) cost.frames++; requestAnimationFrame(f); }; requestAnimationFrame(f);
+    }
+    H.timer = setInterval(() => { if (!H.took) return; H.log.push({ t: (Date.now() - H.took) / 1000, steps, tried, cost: H.cost ? Object.assign({}, cost) : undefined, phase: M.phase, b: H.look(), bad: bots().filter(c => ![c.pos.x, c.pos.y, c.pos.z, c.yaw, c.hp].concat(c.alive && c.ai ? [c.ai.gx, c.ai.gz, c.ai.skill] : []).every(N)).map(c => c.id) }); }, 100);
   };
   // is every bot's memory whole (nothing missing that a new one has, nothing undefined, no number that isn't one)?
   H.memory = () => { const keys = H.fresh(), out = []; const odd = (v, at, d) => { if (v === undefined || typeof v === 'number' && Number.isNaN(v)) out.push(at + '=' + v); else if (d < 2 && v && typeof v === 'object' && !v.isChar && !v.isAnimal && /^(Object|Array|Vector3)$/.test(v.constructor && v.constructor.name)) for (const k of Object.keys(v)) odd(v[k], at + '.' + k, d + 1); };
@@ -176,7 +182,7 @@ async function run(b, sides, pair, part, dice) {
     if (part === 'climbstart') { await a.waitForFunction('HO.cast.climb.climb', null, { polling: 'raf', timeout: 8000 }); await g.waitForFunction('HO.cast.climb.climb', null, { polling: 'raf', timeout: 3000 }); } else await wait(1100);      // (the moment the other page hears of it: bots far from people are sent only every 0.6 s)
     if (part === 'climbair') await g.evaluate(f => { HO.air = f; }, [0.1, 0.5, 0.9][dice % 3]);
     if (put && part !== 'climbair') await g.evaluate(q => { HO.put = q; }, [part, way4]);
-    await g.evaluate(() => HO.watch());
+    await g.evaluate(c => { HO.cost = c; HO.watch(); }, !!process.env.COST);
     const last = await a.evaluate(() => { const o = { b: HO.look(), head: HO.head(), wire: HO.wire }; __HK__.manual(true); o.at = HO.at; return o; });      // (stopped on the spot, so this is the last the others can know)
     out.wire = wireOf(last.wire); const L = last.b, was = { fight: L.fightA.st === 'fight' || L.fightB.st === 'fight', patch: L.patch.act === 'use', search: L.search.st === 'search', sleep: L.sleep.sleeping, hide: L.hide.hide, perch: L.perch.plat, treesleep: L.treesleep.plat && L.treesleep.sleeping, dead: !L.dead.alive };
     if (climb) was.climb = L.climb.climb; if (part === 'climbstart') for (const k of Object.keys(was)) if (!/climb|dead/.test(k)) delete was[k];
