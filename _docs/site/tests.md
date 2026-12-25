@@ -18,15 +18,15 @@ node _tests/run.mjs                 every game that has a test
 node _tests/run.mjs spire coil      only these
 node _tests/run.mjs --changed       only the games this branch touches; all of them if it changes a script games share
 node _tests/run.mjs spire --times=10    each test ten times: they must all end the same way
-node _tests/run.mjs spire --prove       breaks the game on purpose (in memory, nothing on disk): its tests have to notice
+node _tests/run.mjs spire --prove       breaks the game on purpose (in memory, nothing on disk): its tests have to notice (--prove="part of a name": one)
 node _tests/run.mjs --list          every game and what tests it has
 ```
 
 More options are at the top of `run.mjs` (`--only=shared`, `--rule="…"`, `--size=phone`, `--workers`, `--part`, `SHOTS=folder`).
 
 **What every game is tested for** (`lib/shared.mjs`), on a computer screen (1366 × 768) and an iPhone 13: it opens, starts, is played
-for a few seconds with simple input, pauses, stands still while paused, comes back, survives the player leaving the app for a moment,
-starts over, and still has its saves after the page is opened again. It fails on an error in the script or the console, a missing file, a
+for a few seconds with simple input, pauses, stands still while paused, comes back, survives the player leaving the app three times
+(without one more game loop each time), starts over, and still has its saves after the page is opened again. It fails on an error in the script or the console, a missing file, a
 blank or frozen screen, a button or box off the screen, a page or panel that scrolls sideways, and a save that is gone or lower than it was.
 
 **What a game's own tests check** (`rules` in `games/<folder>.mjs`): winning, losing, scoring and saving by its own rules. `online`: two

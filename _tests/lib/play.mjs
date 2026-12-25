@@ -37,10 +37,10 @@ export class Play {
     const at = new URL(this.page.url()).pathname, want = new URL(this.url).pathname; this.need(at === want, 'it went to ' + at + ' instead of opening');
     const t0 = Date.now(), ready = this.spec.ready || (() => true); let ok = false;
     while (!(ok = await this.until(ready, 100)) && Date.now() - t0 < (this.why.length ? 10000 : 90000)) await new Promise(r => setTimeout(r, 5));
-    this.need(ok, 'it never finished loading'); await this.run(this.spec.settle || 500); await this.eval(() => __clk.settle());
+    if (!ok) this.need(false, 'it never finished loading (' + await this.eval(() => `${document.readyState}, ${Math.round(__clk.now)} ms of its own time, ${__clk.frames} frames, on their way: ${__clk.coming.join(' ') || 'nothing'}`).catch(e => String(e).slice(0, 80)) + ')'); await this.run(this.spec.settle || 500); await this.eval(() => __clk.settle());
     if (this.spec.opened) await this.spec.opened(this);
   }
-  close() { return this.ctx.close().catch(() => {}); }
+  close() { return this.ctx && this.ctx.close().catch(() => {}); }
 
   // ---- looking and doing
   eval(f, a) { return this.page.evaluate(f, a); }
