@@ -7,6 +7,8 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Leaderboards: the title inside each game is in Spanish": "Tablas de posiciones: el título dentro de cada juego está en español",
+    "With the site in Spanish, the leaderboard you open inside a game now has its title in Spanish too.": "Con el sitio en español, la tabla de posiciones que abres dentro de un juego ahora también tiene el título en español.",
     "Chromaflage: the map menu is fully in Spanish": "Chromaflage: el menú de mapas está todo en español",
     "With the game in Spanish, the first choice in the map menu now reads \"Rotación diaria\" instead of \"Daily rotation\".": "Con el juego en español, la primera opción del menú de mapas ahora dice \"Rotación diaria\" en vez de \"Daily rotation\".",
     "Ranked games: your new rating is described in Spanish": "Juegos con ranking: tu nuevo puntaje se describe en español",
