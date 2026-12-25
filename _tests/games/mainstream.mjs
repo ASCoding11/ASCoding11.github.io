@@ -18,6 +18,11 @@ export default {
   saves: ['mainstream:day'], saved: () => [__ms.st.picks.map(p => p.q), __ms.st.res.map(r => r.r), __ms.total()],
 
   rules: {
+    'the labels stand clear of the river, and the board and Next fit on the screen': async t => {
+      await t.press('#go'); const at = await t.eval(() => { const b = q => document.querySelector(q).getBoundingClientRect(); return [b('#reach').top - b('#river').bottom, parseFloat(getComputedStyle(document.querySelector('#reach b')).fontSize)]; });
+      t.check(at[0] >= 0, `the ×1 ×2 ×3 labels start ${-at[0]} px up inside the river`); t.check(at[1] >= (t.touch ? 12 : 15), `the ×1 ×2 ×3 labels are ${at[1]} px`);
+      await say(t, (await board(t))[1]); await t.run(500); if (!t.touch) { const [low, more] = await t.eval(() => { const w = document.querySelector('#wrap'); return [innerHeight - document.querySelector('#next').getBoundingClientRect().bottom, w.scrollHeight - w.clientHeight]; }); t.check(low >= 0 && more < 2, `with the board up there are ${more} px to scroll and Next is ${low} px from the bottom`); }
+    },
     'the more common the answer the more it scores, and later prompts count double and triple': async t => {
       await t.press('#go'); const b = await board(t); await say(t, b[0].toLowerCase()); t.same(await said(t), ['Top answer', '+100'], 'the top answer to prompt 1'); await next(t);
       await say(t, 'xzxzxz'); t.check(await t.eval(asking) && /isn't an answer/.test(await t.text('#msg')), 'an answer that is not one should be turned down, with another try: ' + await t.text('#msg')); await say(t, (await board(t))[9]); t.same(await said(t), ['#10 on the board', '+16'], 'the tenth answer to prompt 2'); await next(t); await t.press('#pass'); t.same(await said(t), ['Passed', '+0'], 'passing prompt 3'); await next(t);
@@ -33,6 +38,8 @@ export default {
     },
   },
   breaks: [
+    { name: 'the labels sit on the river again', find: '#reach{display:flex;gap:3px;margin-top:2px;', put: '#reach{display:flex;gap:3px;margin-top:-4px;', test: 'the labels stand clear of the river, and the board and Next fit on the screen' },
+    { name: 'the board needs a scroll on a computer', find: ',(min-width:900px) and (min-height:640px) and (max-height:859px){', put: '{', test: 'the labels stand clear of the river, and the board and Next fit on the screen' },
     { name: 'the last prompts count double, not triple', find: 'const MULT = [1, 1, 1, 2, 2, 2, 2, 3, 3, 3];', put: 'const MULT = [1, 1, 1, 2, 2, 2, 2, 2, 2, 2];', test: 'the more common the answer the more it scores, and later prompts count double and triple' },
     { name: 'the day is not written down', find: 'K.Daily.finish(SLUG, st.day, {', put: '(() => {})(SLUG, st.day, {', test: 'a perfect day keeps the streak, and counts once' },
     { name: 'any score keeps the streak', find: '{ win: t >= PASS, score', put: '{ win: true, score', test: 'a poor day ends the streak, and practice changes nothing' },
