@@ -11,5 +11,6 @@
  "blitzline": {"kb":490,"requests":22,"opening":132.67,"stall":86.5,"frame":0.82,"calls":95,"tris":253575,"c2d":15,"gradients":2,"uploads":8485,"garbage":105.05,"paused":2,"hidden":0,"timersHidden":9,"memory":292,"grows":7,"restarts":7},
  "rollaway": {"kb":391,"requests":22,"opening":269.78,"stall":109.93,"frame":0.55,"calls":99,"tris":141272,"c2d":15,"gradients":2,"uploads":5000,"garbage":98.28,"paused":2,"hidden":0,"timersHidden":8,"memory":77,"grows":7,"restarts":7},
  "fastbreak": {"kb":450,"requests":21,"opening":148.66,"stall":92.92,"frame":0.48,"calls":34,"tris":184178,"c2d":15,"gradients":2,"uploads":6584,"garbage":77.49,"paused":2,"hidden":0,"timersHidden":9,"memory":166,"grows":7,"restarts":7},
- "escapade": {"kb":577,"requests":31,"opening":199.01,"stall":110.65,"frame":0.48,"calls":109,"tris":12357,"c2d":15,"gradients":2,"uploads":5000,"garbage":57.71,"paused":2,"hidden":0,"timersHidden":11,"memory":55,"grows":7,"restarts":7}
+ "escapade": {"kb":577,"requests":31,"opening":199.01,"stall":110.65,"frame":0.48,"calls":109,"tris":12357,"c2d":15,"gradients":2,"uploads":5000,"garbage":57.71,"paused":2,"hidden":0,"timersHidden":11,"memory":55,"grows":7,"restarts":7},
+ "hush-pools": {"kb":557,"requests":31,"opening":300.84,"stall":67.94,"frame":0.7,"calls":120,"tris":123764,"c2d":15,"gradients":2,"uploads":5282,"garbage":94.4,"paused":2,"hidden":0,"timersHidden":12,"memory":68,"grows":11,"restarts":7}
 }

@@ -53,7 +53,7 @@ export const GAMES = {
   'lanternhold': { play: ['#soloBtn'], pause: '#bMenu', restart: ['#pRestart'], again: ['#eMain'], wide: true, clock: '__lh.G.simT' },
   'windrow': { play: ['#playBtn'], pause: '#tPause', restart: ['#pTitle', '#playBtn'], wide: true, clock: 'WR.test.state().secs' },
   'ebbwork': { play: ['#bStart'], pause: '#bPause', restart: ["js:__ew.start('yard')"], again: ['#bAgain'], wide: true, clock: '__ew.world.t' },   // (the first job has no restart button)
-  'hush-pools': { play: ['#solo'], pause: '#menuBtn', restart: ['#leave', '#solo'], again: ['#again'], wide: true },
+  'hush-pools': { play: ['#solo'], pause: '#menuBtn', restart: ['#leave', '#solo'], again: ['#again'], clock: '__hp.G.simT', wide: true },
   'stringwatch': { play: ['#bStart', '#bClockIn'], pause: '#bPause', restart: ['#bRestart'], again: ['#bAgain', '#bClockIn'], wide: true, clock: '__sw.S.t' },
   'backrooms-escape': { play: ['#play'], pause: '#tPause', restart: ['#restart'], again: ['#again'], wide: true, clock: '__bre.G.t' },
   'trivium': { play: ['#quickGo'], pause: null, restart: ['#soloQuit', '#quickGo'], again: ['#againBtn'], thumbs: keys },
