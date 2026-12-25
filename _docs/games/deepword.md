@@ -326,3 +326,6 @@ fish of whoever is out (a bot's shows the player's own). In a Brawl a player's o
 wear, checked by `kit.parse`) and `em` (the time of their last emote); neither is read by the rules, and only
 someone with the Locker sees them. The code between the `answers and scoring` markers doesn't know about any of
 this. `kitlooks.test.mjs` checks that a dive scores the same whatever is worn.
+
+**The notch and messages on phones:** `#top`, `.screen` and the sideways `.hud` keep at least the phone's own side margins
+(`safe-area-inset-left/right`). `#toast` wraps on phones and, during a dive, sits at the bottom instead of over the question.
