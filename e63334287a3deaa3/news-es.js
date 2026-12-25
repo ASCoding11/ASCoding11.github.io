@@ -7,6 +7,8 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Poopdle: empty rungs read out in Spanish": "Poopdle: los pasos vacíos se leen en español",
+    "With the game in Spanish, a screen reader now says an empty step of the ladder in Spanish too.": "Con el juego en español, el lector de pantalla ahora también dice en español los pasos vacíos de la escalera.",
     "Turbo Trail: your best full run, in Spanish too": "Turbo Trail: tu mejor carrera completa, también en español",
     "With the game in Spanish, the best time under Full run on the start screen now reads in Spanish.": "Con el juego en español, el mejor tiempo de la carrera completa en la pantalla de inicio ahora se lee en español.",
     "Geometry Run: Spanish label for screen readers": "Geometry Run: etiqueta en español para lectores de pantalla",

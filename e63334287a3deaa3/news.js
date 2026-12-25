@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.50', title: 'Poopdle: empty rungs read out in Spanish', kind: 'fix',
+     tags: ['Poopdle'], items: [
+      'With the game in Spanish, a screen reader now says an empty step of the ladder in Spanish too.']},
     {date: '2026-12-25', version: '2.233.49', title: 'Turbo Trail: your best full run, in Spanish too', kind: 'fix',
      tags: ['Turbo Trail'], items: [
       'With the game in Spanish, the best time under Full run on the start screen now reads in Spanish.']},
