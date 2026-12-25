@@ -141,6 +141,7 @@ body:not(.touch) .bar .num{width:66px}   /* (100 is wider than 58 and ran into t
 #hitm::after{transform:rotate(-45deg)}
 #hint{position:absolute;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#ffe0a8;background:var(--panel);padding:4px 12px;white-space:nowrap;border-radius:4px}
 #prompt{position:absolute;left:50%;top:calc(50% + 46px);transform:translateX(-50%);font-size:17px;font-weight:700;letter-spacing:.04em;background:var(--panel);padding:4px 12px;border-radius:4px;white-space:nowrap}
+#hud #prompt.low{top:66%}
 #prompt kbd{font:inherit;color:var(--sun);border:1px solid var(--sun);padding:0 5px;border-radius:3px;margin-right:6px}
 #reload{position:absolute;left:50%;top:calc(50% + 32px);transform:translateX(-50%);width:120px;height:4px;background:rgba(0,0,0,.5)}
 #reload i{display:block;height:100%;background:var(--sun);width:0}
@@ -3048,6 +3049,9 @@ function rayRamp(o,d,r,maxT){
 function hitboxes(e){const p=e.pos,b=e.hbx||(e.hbx=[{head:true,min:[0,0,0],max:[0,0,0]},{head:false,min:[0,0,0],max:[0,0,0]}]),h=b[0],c=b[1];
   if(e.dn){const fx=-Math.sin(e.yaw),fz=-Math.cos(e.yaw),bx=p.x+fx*.7,bz=p.z+fz*.7,hx=p.x+fx*1.35,hz=p.z+fz*1.35;   // down (Duos and Trios): lying face down along the heading
     h.min[0]=hx-.25;h.min[1]=p.y;h.min[2]=hz-.25;h.max[0]=hx+.25;h.max[1]=p.y+.6;h.max[2]=hz+.25;c.min[0]=bx-.5;c.min[1]=p.y;c.min[2]=bz-.5;c.max[0]=bx+.5;c.max[1]=p.y+.55;c.max[2]=bz+.5;return b}
+  // (kneeling by somebody to pick them up, on this machine only: they are seen lower and further ahead, so that is where they are)
+  if(!online&&e.model&&e.model.userData.rk>0){const q=sm01(e.model.userData.rk),fx=-Math.sin(e.yaw)*q,fz=-Math.cos(e.yaw)*q,hx=p.x+fx*.81,hz=p.z+fz*.81,bx=p.x+fx*.3,bz=p.z+fz*.3,w=.335+.15*q;
+    h.min[0]=hx-.225;h.min[1]=p.y+1.2-.5*q;h.min[2]=hz-.225;h.max[0]=hx+.225;h.max[1]=p.y+1.67-.52*q;h.max[2]=hz+.225;c.min[0]=bx-w;c.min[1]=p.y;c.min[2]=bz-w;c.max[0]=bx+w;c.max[1]=p.y+1.2-.22*q;c.max[2]=bz+w;return b}
   h.min[0]=p.x-.225;h.min[1]=p.y+1.2;h.min[2]=p.z-.225;h.max[0]=p.x+.225;h.max[1]=p.y+1.67;h.max[2]=p.z+.225;   // head (was 0.28 either way, 1.5 to 2.08)
   c.min[0]=p.x-.335;c.min[1]=p.y;c.min[2]=p.z-.335;c.max[0]=p.x+.335;c.max[1]=p.y+1.2;c.max[2]=p.z+.335;return b}   // body (was 0.42 either way, up to 1.5)
 // Walks the hash cells the ray crosses (nearest first) and stops once the best hit is nearer than the next cell.
@@ -4380,7 +4384,7 @@ function syncLimbs(){
    (round), then x (up), then z (out to the side). The crowbar's pitch runs on past straight up (pi/2) to point back, so
    the swing's arc is one number going down. 0 is the pose the body is drawn in, both arms forward holding a weapon,
    which every weapon, aim, reload, pump and bolt still uses, so the hands stay on every grip. */
-const POSE_N=20,LEG_L=.76,HAND0=ARM_H[1];
+const POSE_N=20,HAND0=ARM_H[1];
 const pose=(o)=>{const P=new Array(POSE_N).fill(0);P[16]=HAND0[0];P[17]=HAND0[1];P[18]=HAND0[2];
   P[0]=o.lean||0;P[1]=o.turn||0;P[14]=o.roll||0;if(o.L){P[2]=o.L[0];P[3]=o.L[1];P[4]=o.L[2];P[12]=o.L[3]}if(o.R){P[5]=o.R[0];P[6]=o.R[1];P[7]=o.R[2];P[13]=o.R[3]}
   if(o.h){P[16]=o.h[0];P[17]=o.h[1];P[18]=o.h[2];P[19]=1}P[8]=o.bp!=null?o.bp:2.72;P[11]=o.by!=null?o.by:.1;P[15]=o.lw||0;P[9]=o.sl||0;P[10]=o.sr||0;return P};
@@ -4752,7 +4756,7 @@ function planeDrone(v,f){
 
 /* ---------- game state ---------- */
 let state='menu',paused=false,online=false,practice=false;
-let mode='combat',buildType='wall',lmb=false,buildCd=0,camDist=3.5,camSide=.7,camAir=0,locked=false,fallback=false,everLocked=false;
+let mode='combat',buildType='wall',lmb=false,buildCd=0,camDist=3.5,camSide=.7,camAir=0,camLow=0,camOn=null,locked=false,fallback=false,everLocked=false;
 // MS: the match state this browser follows (the host's, see hostDuties): {id, ph: 'lobby'|'play'|'end', ce: lobby countdown end,
 // sd: seed, t0: when the Drifter sets off (server ms), ro: the roster "uid,uid,b0,b1", nh: humans at the start, wn: winner, we: end time}
 let MS=null,curMatch=0,roster=[],inMatch=false,lobbyShown=false,watchMode=false,specId=null,endShown=0,statsDone=0,myResult=null,matchStartAt=0;
@@ -7356,7 +7360,7 @@ function updateHud(dt){
     else{const it=reach.it,nm=itemLabel(it.t,it.r)+(it.n>1&&!WEAP[it.t]?' ×'+it.n:'');const take=canTake(p,it);pr=k+T(take?'Take {x}':'Swap for {x}',{x:`<span style="color:${WEAP[it.t]?RARH[it.r|0]:'inherit'}">${esc(nm)}</span>`});tl=T(take?'TAKE':'SWAP')}
   }
   else if(editAim&&mode==='combat'&&!lobbyShown&&!touchUI)pr=`<kbd>${esc(T(KB.name(KB.keys('edit')[0]||KB.keys('use')[0]||'')))}</kbd>${T(editRelease?'Hold to edit':'Edit')}`;   // the crosshair is on a build of yours
-  hud.prompt.hidden=!pr;if(pr&&hud.prompt.innerHTML!==pr)hud.prompt.innerHTML=pr;
+  hud.prompt.classList.toggle('low',!!p.dn);hud.prompt.hidden=!pr;if(pr&&hud.prompt.innerHTML!==pr)hud.prompt.innerHTML=pr;   // (low: below you, not across you, as you crawl)
   if(touchUI){const u=$('tUse');u.hidden=!tl;if(tl&&u.textContent!==tl)u.textContent=tl;const ed=mode==='edit';
     hudSet($('tFire'),'#tf',T(ed?'TILE':mode==='build'?'PLACE':(s&&HEALS[s.t]?'USE':!w?'HIT':'FIRE')));hudSet($('tEdit'),'#te',T(ed&&!editHold?'DONE':'EDIT'));{const h=ed||!w?T(ed?'RESET':'RELOAD'):`<b${s.n<=Math.max(1,w.mag*.25)?' class="low"':''}>${s.n}<i>/${GM==='cr'?'∞':p.ammo[w.am]}</i></b>${T('RELOAD')}`;if(hudLast.get('#tr')!==h){hudLast.set('#tr',h);$('tReload').innerHTML=h}}hudSet($('tAim'),'#ta',T(ed?'CANCEL':'AIM'));
     const te=$('tEdit'),sh=ed||(!!editAim&&mode==='combat');if(te.hidden===sh)te.hidden=!sh;$('tAim').classList.toggle('on',!!tAct.aim)}
@@ -7603,6 +7607,54 @@ function legTo(L,x,f,h,pit,turn){
   let D=Math.sqrt(x*x+f*f+h*h);if(D>LEG_U){const q=LEG_U/D;x*=q;f*=q;h*=q;D=LEG_U}
   const K=Math.max(KNEE_0,Math.acos(clamp((D*D-THIGH*THIGH-SHIN*SHIN)/(2*THIGH*SHIN),-1,1))),r=THIGH+SHIN*Math.cos(K),c=Math.asin(clamp(x/r,-1,1));
   L.quaternion.setFromEuler(_le.set(Math.atan2(f,h)+Math.atan2(SHIN*Math.sin(K),r*Math.cos(c))-THIGH_0,-turn,c,'YXZ')).premultiply(_lq.setFromAxisAngle(AX_X,-pit));L.k=K-KNEE_0}
+// Down in Duos and Trios, and picking somebody up (December 2026; drawing only: hitboxes has where a shot can hit them). Going down,
+// the knees give first (u.dk 0 to .5), then the body comes down on its hands (to 1), and getting up is the same backward. They
+// crawl on hands and knees, left hand with right knee: each stays where it came down while the body goes over it and swings
+// forward low over the ground, for the way that hand or knee really goes, so turning on the spot moves the hands sideways and nothing
+// slides. Whoever picks somebody up is on one knee with both hands on them (u.rk). In the figure's own units, on flat ground:
+// lowBody puts the hips at H and leans the body by L.pit, L.o is how far the figure is lifted for that; L.tilt lays it along a slope.
+// CRAWL_L: the way of one round of all four, .8 m. crawlAt: where a hand or knee is (_cw: along the way, and how far lifted) at p of
+// its round, on the ground for the first d of it; it leaves and comes down at the speed of the ground, so neither end of it skids.
+const CRAWL_L=1,LOW_H=.5,LOW_B=.45,LOW_P=[new V3(-.7,-.5,.2),new V3(.7,-.5,.2)],_lq2=new THREE.Quaternion(),_cw=[0,0],sm01=q=>{q=clamp(q,0,1);return q*q*(3-2*q)};
+function crawlAt(p,d){p-=Math.floor(p);const s=CRAWL_L*d;if(p<d){_cw[0]=s*(.5-p/d);_cw[1]=0}else{const q=(p-d)/(1-d),h=q*q*(3-2*q);_cw[0]=s*(h-.5)+CRAWL_L*(1-d)*(h-q);_cw[1]=Math.sin(Math.PI*q)}return _cw}
+function lowBody(e,u,dt,ey,yr,fwd,lat,flat){
+  const m=e.model,L=u.lo||(u.lo={pit:0,o:0,tilt:0,am:0,ys:0,hf:0,hx:0,hw:0,kf:0,kx:0,b:0,hb:0,kn:[0,0,0,0],kl:[0,0]}),rk=u.dk>0?0:sm01(u.rk),k=sm01(Math.max(u.dk/.5,u.rk||0)),b=L.b=sm01((u.dk-.35)/.65),g=e.onGround?1:0;
+  // how fast the hands (1.1 m ahead of where they stand) and the knees go over the ground, a turn included
+  L.ys+=(clamp(yr,-4,4)*g-L.ys)*(1-Math.exp(-dt*12));const hx=lat*g-L.ys*1.13,kx=lat*g-L.ys*.66,f=fwd*g,S=Math.hypot(f,Math.abs(hx)>Math.abs(kx)?hx:kx),q=1-Math.exp(-dt*12);
+  L.am+=((S>.08&&!flat?Math.min(1,Math.sqrt(S/1.4))*(1-.25*Math.min(1,Math.abs(kx)/S)):0)-L.am)*q;   // (shorter steps sideways: a knee can only go so far out)
+  if(S>.08){L.hf+=(f/S-L.hf)*q;L.hx+=(hx/S-L.hx)*q;L.hw+=(L.ys*.25/S-L.hw)*q;L.kf+=(f/S-L.kf)*q;L.kx+=(kx/S-L.kx)*q;e.walk+=dt*2*Math.PI*Math.min(3.4,S/(CRAWL_L*BS*Math.max(L.am,.3)))}
+  const ph=e.walk/(2*Math.PI),t=RM?0:performance.now()*.001,br=Math.sin(t*3.6)*b*(1-flat);   // (out of breath)
+  // a slope under them: the land or a floor a metre ahead
+  let ti=0;if(b>0&&g){const x=e.pos.x-Math.sin(ey)*1.1,z=e.pos.z-Math.cos(ey)*1.1,d=groundAt(x,z,e.pos.y+.8)-groundAt(e.pos.x,e.pos.z,e.pos.y+.3);if(Math.abs(d)<.8)ti=Math.atan(d/1.1)}
+  L.tilt+=(ti*b-L.tilt)*(1-Math.exp(-dt*9));
+  let kd=0;for(let j=0;j<2;j++){crawlAt(ph+(j?0:.5),.5);const f=L.kn[2*j]=.02+_cw[0]*L.am*(L.kf+(j?L.hw:-L.hw)*.42),x=L.kn[2*j+1]=_cw[0]*L.am*L.kx+(j?1:-1)*(.13-.05*Math.min(1,Math.abs(L.kx))*L.am+.08*_cw[1]*L.am);kd=Math.max(kd,THIGH*THIGH-f*f-x*x);L.kl[j]=_cw[1]*L.am}
+  L.hb+=(Math.max(0,Math.sqrt(kd)+.075-LOW_B)-L.hb)*(1-Math.exp(-dt*24));   // (the hips ride over the lower knee)
+  const pit=L.pit=u.pit*(1-k)-.3*k-1.17*b-.03*flat-.14*rk,H=LEG_U*Math.cos(u.pit)*(1-k)+LOW_H*k-(LOW_H-LOW_B-L.hb*(1-flat))*b+.012*br-.23*flat,o=L.o=H-LEG_U*Math.cos(pit),sw=Math.sin(ph*2*Math.PI)*L.am*b;
+  m.rotation.set(pit+L.tilt,ey,u.roll*(1-k),'YXZ');const n=o*BS*Math.sin(L.tilt);m.position.y+=o*BS*Math.cos(L.tilt);m.position.x+=Math.sin(ey)*n;m.position.z+=Math.cos(ey)*n;
+  for(let j=0;j<2;j++){const l=u.legs[j];let x=(j?.04:-.04)*k,ff,hh,kf=0,kx=0;
+    if(u.rk>0&&!(u.dk>0)){ff=j?-.42:.3;hh=j?H-.06:H}   // (picking up: the right knee down, the left foot ahead)
+    else{kf=L.kn[2*j];kx=x+L.kn[2*j+1];ff=-.435;hh=H-.06}   // (the knees apart, and further on the way forward, to clear the ground)
+    ff*=k;hh=LEG_U*(1-k)+hh*k;if(flat){ff+=((j?-.83:-.8)-ff)*flat;hh+=(.13-hh)*flat;x+=(j?.1:-.1)*flat}
+    legTo(l,x,ff,hh,pit,0);
+    // on hands and knees it is the knee that is put in its place, the shin lying behind it
+    const w=u.dk>0?b*(1-flat):0;if(w>0){const c=Math.asin(clamp(kx/THIGH,-.82,.82)),a=Math.asin(clamp(kf/(THIGH*Math.cos(c)),-.9,.9));
+      l.quaternion.slerp(_lq2.setFromEuler(_le.set(a-THIGH_0,0,c,'YXZ')).premultiply(_lq.setFromAxisAngle(AX_X,-pit)),w);l.k+=(a+1.5+.2*L.kl[j]-KNEE_0-l.k)*w}}
+  u.hipT=-sw*.12;return L}
+// whom e is seen picking up (null: nobody). Online, a person in your team is taken to be doing it while they stand still by somebody
+// of the team who is down, facing them, for half a second, with no shot in the last two (nothing is sent about it), and the other teams' bots stay up, because what a shot can hit stands.
+function kneelBy(e,sp,dt){const u=e.model.userData,was=u.kw||0;u.kw=Math.min(0,was+dt);if(online&&e!==player&&teamOf(sqId(e))!==teamOf(myId()))return null;
+  if(e.revT!==u.rvT){u.rvT=e.revT;u.rvA=.15}else u.rvA=(u.rvA||0)-dt;if(e.revT>0&&u.rvA>0)return e.revId;   // (it has to be going on: a bot called away in the middle keeps what it had)
+  if(e===player||e.bot||!online||sp>.35||e.useT>0)return null;if(e.kick>0){u.kw=-1.5;return null}const m=sqDownMate(e);if(!m)return null;
+  const dx=m.pos.x-e.pos.x,dz=m.pos.z-e.pos.z;if(-Math.sin(e.yaw)*dx-Math.cos(e.yaw)*dz<.5*Math.hypot(dx,dz))return null;
+  u.kw=was+dt;return was>.5?sqId(m):null}
+// the hands: on the ground under the shoulders, or on whoever is being picked up (their back)
+function lowArms(e,u,flat){
+  const L=u.lo,c=Math.cos(L.pit),s=Math.sin(L.pit),ph=e.walk/(2*Math.PI),sf=-1.38*s,rv=!(u.dk>0),w=rv?sm01(u.lh?u.rk:(u.rk-.5)*2):sm01(u.lh?(u.dk-.2)/.55:(u.dk-.45)/.4);
+  let mf=sf+.42,mx=0,my=.5;if(rv){const a=u.rv?entById(u.rv):null;if(a){const y=e.yaw,dx=a.pos.x-Math.sin(a.yaw)*.85-e.pos.x,dz=a.pos.z-Math.cos(a.yaw)*.85-e.pos.z,f=(-dx*Math.sin(y)-dz*Math.cos(y))/BS,r=(dx*Math.cos(y)-dz*Math.sin(y))/BS;if(f>.3){const q=Math.min(1,(sf+.62)/f);mf=f*q;mx=r*q;my=(a.pos.y-e.pos.y)/BS+.62}}}
+  for(let k=0;k<2;k++){let F,X,Y;
+    if(rv){F=mf+(k?.06:-.06);X=mx+(k?.13:-.13);Y=my}
+    else{crawlAt(ph+k*.5,.6);const q=_cw[0]*L.am;F=sf+.07+q*(L.hf+(k?L.hw:-L.hw))+.3*flat;X=(k?.31:-.31)+q*L.hx+(k?.14:-.14)*flat;Y=.07+_cw[1]*.15*L.am}
+    Y-=L.o;_ht.set(X,Y*c-F*s,-Y*s-F*c);armIK(u,k,_ht,LOW_P[k],w)}}
 // Being hit and falling (MotionKit's `hitChest`, `knockback` and `ko`). FLINCH: how much of the push is left, every .047 s. A
 // fall is every dt seconds: p the body's pitch (forward positive), h the hips' height (1 standing, 0 on the ground), each leg's
 // foot from its hip (lf, rf forward, lh, rh down, in lengths of the leg), and each arm's swing forward, out to the side and bend.
@@ -7625,18 +7677,20 @@ function fallPose(e,u,t,sc){
   const m=e.model;let F=u.fall;
   if(!F||t<F.t){
     const H=u.hit,on=H&&performance.now()-H.at<700,sy=Math.sin(e.yaw),cy=Math.cos(e.yaw),hard=on&&(H.sum>=40||H.head),vx=e.vel.x,vz=e.vel.z,v=Math.hypot(vx,vz),run=!hard&&v>2.5,x=run?vx/v:on?H.x:sy,z=run?vz/v:on?H.z:cy,f=-x*sy-z*cy,s=x*cy-z*sy;
-    F=u.fall={A:FALLS[hard?'back':'limp'],lie:u.lk===6,way:f>.3?-1:1,wait:on&&H.cb?SWING_HIT/1000:0,x:0,z:0,dy:0,vy:0,q:[0,1].map(i=>u.legs[i].quaternion.clone()),k:[u.legs[0].k,u.legs[1].k],a:[0,1,2,3,4,5].map(i=>u.bones[i].quaternion.clone()),pit:u.pit,y:m.position.y-e.pos.y};
+    F=u.fall={A:FALLS[hard?'back':'limp'],lie:u.lk===6,dk:u.dk,way:f>.3?-1:1,wait:on&&H.cb?SWING_HIT/1000:0,x:0,z:0,dy:0,vy:0,q:[0,1].map(i=>u.legs[i].quaternion.clone()),k:[u.legs[0].k,u.legs[1].k],a:[0,1,2,3,4,5].map(i=>u.bones[i].quaternion.clone()),pit:m.rotation.x};
+    _fv.set(0,LEG_U*BS,0).applyEuler(m.rotation).add(m.position).sub(e.pos);F.hx=_fv.x;F.hy=_fv.y;F.hz=_fv.z;   // (where the hips are as it begins: ahead of the feet when they were kneeling, and low, so the fall is taken up from there)
+    F.sk=0;if(u.rk>0){const h=F.A.h;let i=0;while(i<h.length-1&&h[i]>F.hy/(BS*LEG_U)+.05)i++;F.sk=i*F.A.dt*.6}
     F.turn=F.way>0?Math.atan2(-s,-f):Math.atan2(s,f);F.turn=clamp(F.turn,-1.2,1.2)*-1;   // (the front, or the back, toward where it came from)
     const y=e.pos.y,c=(e.onGround?hard?.2:.13:.3)*Math.min(1,7/(v||1));let D=hard?.8:run?0:.2,X=x*D+vx*c,Z=z*D+vz*c;D=Math.hypot(X,Z);
     if(D>.01){X/=D;Z/=D;const r=raycast([e.pos.x,y+.6,e.pos.z],[X,0,Z],D+.9,e,false),go=Math.min(D,Math.max(0,r.t-.9));F.x=X*go;F.z=Z*go}
     F.dy=groundAt(e.pos.x+F.x,e.pos.z+F.z,y+.6)-y;if(!e.onGround){F.air=1;F.vy=Math.min(0,e.vel.y);if(F.dy>0)F.x=F.z=F.dy=0}else if(Math.abs(F.dy)>.35)F.x=F.z=F.dy=0;
     u.hit=null;u.fp=null}
   F.t=t;t-=F.wait;if(t<0)return;   // (a crowbar's blow lands a moment after the press)
-  u.gun.visible=false;if(F.lie){m.scale.setScalar(BS*sc);return}
-  const A=F.A,q=Math.min(t/A.dt,A.p.length-1-1e-6)/(A.p.length-1),at=T=>tabCR(T,q),w=1-clamp(t/.12,0,1),b=w*w*(3-2*w),go=1-(1-clamp(t/.5,0,1))**2,L=BS*LEG_U,dy=F.air?Math.max(F.dy,F.vy*t-G*t*t/2):F.dy*go;
-  const pit=-(at(A.p)*F.way)*(1-b)+F.pit*b,yaw=e.yaw+F.turn*go,h0=at(A.h),lie=(F.way>0?.36:.2)*Math.sin(pit)**2,hh=(h0+lie*clamp(1-h0,0,1))*(1-b)+(1+F.y/L)*b;
+  u.gun.visible=false;if(F.lie){const q=sm01(t/.4);m.position.copy(e.pos);u.dk=Math.min(1,F.dk+t/.25);lowBody(e,u,.016,e.yaw,0,0,0,q);const pf=u.pf;pf.fill(0);posePut(u,pf);lowArms(e,u,q);m.scale.setScalar(BS*sc);return}   // (was down already: the arms and knees give way)
+  const A=F.A,q=Math.min((t+F.sk)/A.dt,A.p.length-1-1e-6)/(A.p.length-1),at=T=>tabCR(T,q),w=1-clamp(t/(F.sk>0?.24:.12),0,1),b=w*w*(3-2*w),go=1-(1-clamp(t/.5,0,1))**2,L=BS*LEG_U,dy=F.air?Math.max(F.dy,F.vy*t-G*t*t/2):F.dy*go;
+  const pit=-(at(A.p)*F.way)*(1-b)+F.pit*b,yaw=e.yaw+F.turn*go,h0=at(A.h),lie=(F.way>0?.36:.2)*Math.sin(pit)**2,hh=(h0+lie*clamp(1-h0,0,1))*(1-b)+F.hy/L*b;
   m.rotation.set(pit,yaw,u.roll*b,'YXZ');m.scale.setScalar(BS*sc);
-  _fv.set(0,.86*BS*sc,0).applyQuaternion(_fq.setFromEuler(m.rotation));m.position.set(e.pos.x+F.x*go-_fv.x,e.pos.y+dy+hh*L-_fv.y,e.pos.z+F.z*go-_fv.z);
+  _fv.set(0,.86*BS*sc,0).applyQuaternion(_fq.setFromEuler(m.rotation));m.position.set(e.pos.x+F.x*go+F.hx*b-_fv.x,e.pos.y+dy+hh*L-_fv.y,e.pos.z+F.z*go+F.hz*b-_fv.z);
   for(let i=0;i<2;i++){const l=u.legs[i],f=at(i?A.rf:A.lf)*F.way,h=hh-Math.max(0,h0-at(i?A.rh:A.lh));legTo(l,0,f*LEG_U,h*LEG_U,pit,0);if(b>0){l.quaternion.slerp(F.q[i],b);l.k+=(F.k[i]-l.k)*b}}
   const pf=u.pf;pf.fill(0);pf[2]=at(A.al)-1.57;pf[4]=-at(A.ol);pf[12]=at(A.el);pf[5]=at(A.ar)-1.57;pf[7]=at(A.or);pf[13]=at(A.er);u.hipT=0;
   posePut(u,pf);if(b>0)for(let i=0;i<6;i++)u.bones[i].quaternion.slerp(F.a[i],b)}
@@ -7762,14 +7816,14 @@ function animModel(e,dt){
 }
 function poseModel(e,dt){
   const m=e.model,u=m.userData;
-  if(!e.present||e.st==='bus'||e.st==='out'){m.visible=false;u.lst=e.st;return}
+  if(!e.present||e.st==='bus'||e.st==='out'){m.visible=false;u.lst=e.st;u.dk=u.rk=0;return}
   // knocked out: they fall (fallPose), then after a second they shrink away into a puff (reduced motion: they just topple and
   // stay until they go)
   if(!e.alive){e.dieT+=dt;const t=e.dieT,sc=RM||t<1.15?1:Math.max(0,1-(t-1.15)/.2);
     if(RM){m.rotation.set(0,e.yaw,Math.min(1.5,t*5));m.position.set(e.pos.x,e.pos.y+Math.min(.25,t),e.pos.z)}else fallPose(e,u,t,Math.max(.001,sc));
     if(sc<.4&&!u.poof){u.poof=1;if(m.visible&&e.pos.distanceToSquared(camera.position)<1600)for(let i=0;i<9;i++)bit(_p.set(e.pos.x,e.pos.y+.5,e.pos.z).add(rv(.7)),rv(1.4,1.5),i%3?0xf2f2ee:e.hex||0xffffff,.14+Math.random()*.08,.6,-1.2)}
     u.glider.visible=false;m.visible=e.dieT<2.2&&sc>0;return}
-  if(u.poof||m.scale.x!==BS){u.poof=0;m.scale.setScalar(BS)}
+  if(u.poof||m.scale.x!==BS){u.poof=0;u.dk=u.rk=0;m.scale.setScalar(BS)}
   u.fall=null;
   if(e!==player)m.visible=true;
   if(e.sy)e.sy=Math.abs(e.sy)<.003?0:e.sy*Math.exp(-dt*13);
@@ -7778,7 +7832,7 @@ function poseModel(e,dt){
   // is drawn turns toward where it aims over about a tenth of a second instead (drawing only; its shots are unchanged)
   if(e.ai){const k=1-Math.exp(-dt*10);u.ey=u.ey==null?e.yaw:u.ey+wrapAng(e.yaw-u.ey)*k;u.ep=u.ep==null?e.pitch||0:u.ep+((e.pitch||0)-u.ep)*k}else{u.ey=e.yaw;u.ep=e.pitch||0}
   const ey=u.ey;
-  const dn=!!e.dn,air=e.st==='fall'||dn,far=camera.position.distanceTo(e.pos)>70,now=performance.now(),k8=1-Math.exp(-dt*8),fl=RM?0:1;
+  const dn=!!e.dn,air=e.st==='fall',far=camera.position.distanceTo(e.pos)>70,now=performance.now(),k8=1-Math.exp(-dt*8),fl=RM?0:1;
   if(MS&&MS.ph==='end'){const c=cheerT(e);if(c>=0&&!(LX&&e.lxo&&e.lxo.v)){cheerPose(e,u,c);return}}   // the winner celebrates (a victory pose from the Locker comes first)
   const GS=LX&&e.lxo&&e.lxo.g?LX.gstyle(e.lxo.g):null;   // a Locker glider's own way of being held (locker-extra.js); null: the standard glider
   // just out of the Drifter: start from the jump (upright, arms up, knees tucked) and spread into the skydive (fT)
@@ -7798,6 +7852,8 @@ function poseModel(e,dt){
   const yr=dt>0?wrapAng(ey-(u.py==null?ey:u.py))/dt:0;u.py=ey;
   const sy=Math.sin(ey),cy=Math.cos(ey),lat=e.vel.x*cy-e.vel.z*sy,fwd=-e.vel.x*sy-e.vel.z*cy;
   const sp=e.onGround?Math.hypot(e.vel.x,e.vel.z):0,rk=Math.min(1,sp/SPEED);
+  u.dk=clamp((u.dk||0)+(dn?dt/.55:-dt/.45),0,1);const by=SQ&&!dn&&e.st==='ground'&&sp<2?kneelBy(e,sp,dt):null;if(by)u.rv=by;
+  u.rk=clamp((u.rk||0)+(by?dt:-dt)/.3,0,1);const lo=u.dk>0||u.rk>0,lh=dn||!!by||u.dk>.45||u.rk>.5;u.lh=dn||by?1:0;   // (lh: the hands are busy with it; getting up they take the weapon again halfway) down, or on one knee by somebody who is (lowBody)
   // diving (looking well down) tips the skydive head-first with the arms swept back; looking ahead it is the spread-out
   // slow fall (dv, from the pitch everyone already sends; the fall itself is the same speed either way)
   u.dv=(u.dv||0)+((air?clamp((-(e.pitch||0)-.3)/.55,0,1):0)-(u.dv||0))*(1-Math.exp(-dt*4));
@@ -7806,7 +7862,7 @@ function poseModel(e,dt){
   const ptg=air?-1.38-.62*u.dv+1.1*jumpK:e.glide?(GS?GS.pit:-.3):-.09*rk*Math.sign(fwd+.01)*Math.min(1,Math.abs(fwd)/(sp+.01)+.2)-(RM?0:clamp(u.acc*.006,-.07,.09));
   u.pit+=(ptg-u.pit)*(air?1-Math.exp(-dt*5):k8);
   u.roll+=((RM?0:e.glide?clamp(yr*.2-lat*.035,-.42,.42):air?clamp(yr*.22-lat*.02,-.35,.35):e.onGround?clamp(yr*rk*.05,-.1,.1):0)-u.roll)*k8;
-  m.rotation.set(u.pit,ey,u.roll,'YXZ');if(GS&&u.glk>.01)GS.body(m,u,dt,fl);if(dn)m.position.y+=.22;   // (down in Duos or Trios: lying face down on the ground)
+  m.rotation.set(u.pit,ey,u.roll,'YXZ');if(GS&&u.glk>.01)GS.body(m,u,dt,fl);
   // the glider unfolds over about a fifth of a second when it opens and folds away as you land
   // (a spring, a little under-damped on the way out so it snaps open past its size and settles; folding is quicker and
   // doesn't bounce). The side panels fold down against the struts while it is closed, flex in the air and load up: the
@@ -7817,11 +7873,10 @@ function poseModel(e,dt){
   else if(gl.visible){gl.position.set(0,GLIDE_Y,0);gl.scale.set(.08+.92*go,.4+.6*ge,.3+.7*go);gl.rotation.set(-u.pit*.8,0,u.roll*.55);
     const gb=u.gb,fold=(1-ge)*1.35,fx=fl*(.035*Math.sin(now*.012+e.yaw)+.02*Math.sin(now*.029)),ld=u.roll*.38;
     if(gb){gb[1].rotation.z=fold-.06-fx+ld;gb[2].rotation.z=-fold+.06+fx+ld;gb[0].rotation.x=fl*.03*Math.sin(now*.007)}}
-  u.legs[0].visible=u.legs[1].visible=!far;u.gun.visible=!far&&!air&&!e.glide&&u.glk<.35;   // (not while the glider is opening or open; it comes back as the glider folds away)
+  u.legs[0].visible=u.legs[1].visible=!far;u.gun.visible=!far&&!air&&!lh&&!e.glide&&u.glk<.35;   // (not while the glider is opening or open; it comes back as the glider folds away)
   // ---- legs. On the ground the feet go round as real ones do (GAIT), and each stride is as long as the ground it covers, so
   // a planted foot doesn't slide (LEG_U: hip to sole, in the body's units). The legs turn toward the way the body is moving, as far as
-  // hips do (u.lt_), and step sideways or backward for the rest of it. Down in Duos or Trios they crawl: A is how far a leg
-  // swings, at most 0.74 rad. Falling: legs out and bent at the knee, fluttering; gliding: trailing behind, bent a little.
+  // hips do (u.lt_), and step sideways or backward for the rest of it (A: how far a leg swings turning on the spot). Falling: legs out and bent at the knee, fluttering; gliding: trailing behind, bent a little.
   // (the stride's length and direction follow the speed over a twentieth of a second: a bot that starts at once, or a change
   // of direction, doesn't throw the legs across in one picture)
   const At=.74*Math.min(1,Math.sqrt(sp/6)),kA=u.lk===1?1-Math.exp(-dt*22):1;u.sA=(u.sA||0)+(At-(u.sA||0))*kA;
@@ -7831,26 +7886,19 @@ function poseModel(e,dt){
   u.gv=(u.gv||0)+(sp-(u.gv||0))*kA;const bk=u.bk_=cf<(u.bk_?-.1:-.3)?1:0,gn=Math.hypot(cf,cl)||1;
   {const th=bk?Math.atan2(-cl,-cf):Math.atan2(cl,cf);u.lt_=(u.lt_||0)+((RM||sp<.05?(u.lt_||0)*(sp<.05?0:1):clamp(th,-.8,.8))*(1-(u.tip_||0))-(u.lt_||0))*(1-Math.exp(-dt*11));u.bw=(u.bw||0)+(bk-(u.bw||0))*k8}
   const lc=Math.cos(u.lt_),ls=Math.sin(u.lt_),gF=(cf*lc+cl*ls)/gn,gX=(cl*lc-cf*ls)/gn,gs=gaitMix(Math.max(u.gv,.4*sp)),short=(1-.2*u.bw)*(1-.4*Math.abs(gX));let am=Math.min(1,Math.sqrt(Math.max(u.gv,.4*sp)/1.4))*short;
-  if(e.onGround&&sp>.05)e.walk+=dn?dt*sp*Math.PI/(2*LEG_L*Math.sin(Math.max(A,.4*At,.02)))*2.5:dt*sp*2*Math.PI*gs.d/((gs.a-gs.b)*LEG_U*BS*Math.max(am,.15));
+  if(e.onGround&&sp>.05&&!lo)e.walk+=dt*sp*2*Math.PI*gs.d/((gs.a-gs.b)*LEG_U*BS*Math.max(am,.15));
   am=Math.min(1,Math.sqrt(u.gv/1.4))*short;
   // turning on the spot: small sideways steps, as many as the turn needs, instead of the feet sliding round
   u.tip_=(u.tip_||0)+((e.onGround&&sp<.6&&Math.abs(yr)>.5&&!RM?1:0)-(u.tip_||0))*k8;
-  if(u.tip_>.05){e.walk+=dt*Math.min(Math.abs(yr),6)*1.5;A=Math.max(A,.17*u.tip_*Math.min(1,Math.abs(yr)/2));am=Math.max(am,.4*u.tip_*Math.min(1,Math.abs(yr)/2));cf=sp>.05?cf*(1-u.tip_):0;cl=sp>.05?cl:Math.sign(yr)*-1}
+  if(u.tip_>.05&&!lo){e.walk+=dt*Math.min(Math.abs(yr),6)*1.5;A=Math.max(A,.17*u.tip_*Math.min(1,Math.abs(yr)/2));am=Math.max(am,.4*u.tip_*Math.min(1,Math.abs(yr)/2));cf=sp>.05?cf*(1-u.tip_):0;cl=sp>.05?cl:Math.sign(yr)*-1}
   const ph=e.walk,L0=u.legs[0],L1=u.legs[1];
   const lt=u.landT>0?(u.landT-=dt,Math.sin(Math.PI*clamp(u.landT/(u.landD||.32),0,1))*(u.landA||1)):0;
-  u.lk=dn?6:e.onGround?1:air?2:hop?3:GS&&u.glk>.01?4:5;   // (which kind of legs: animModel eases from one to the next)
-  if(e.onGround&&!dn){
+  u.lk=u.dk>0?6:lo?8:e.onGround?1:air?2:hop?3:GS&&u.glk>.01?4:5;   // (which kind of legs: animModel eases from one to the next)
+  if(lo)lowBody(e,u,dt,ey,yr,fwd,lat,0);
+  else if(e.onGround){
     const p0=((ph/(2*Math.PI))%1+1)%1,tp=u.tip_>.05&&sp<.6,fF=tp?0:gF,fX=tp?cl:gX,dr=(am>.01?gaitTab('h',p0*2%1,1)*am*LEG_U:0)+lt*.13;
     for(let j=0;j<2;j++){const f=gaitLeg((p0+j*.5)%1),x=f[0]*am*LEG_U;legTo(j?L1:L0,x*fX,x*fF,LEG_U-dr-f[1]*am*(1-.45*u.bw)*LEG_U,u.pit,u.lt_)}
     m.position.y-=dr*BS}
-  else if(e.onGround){
-    // (crawling) each leg's half-cycle on the ground moves its foot back under the hip at a steady pace (the angle whose sine runs
-    // evenly from sin A to -sin A, measured from straight down rather than from the leaning body), so the planted foot stays
-    // put; the other half swings it forward again with the knee bent
-    const on=A>.05?1:0,kb=(.15+.95*rk)*on,st=(.03+.07*rk)*on,sA=Math.sin(A);let drop=0;
-    for(let j=0;j<2;j++){const L=j?L1:L0,p=((ph/(2*Math.PI)+j*.5)%1+1)%1,x=p<.5?1-4*p:-Math.cos(2*Math.PI*(p-.5)),a=Math.asin(clamp(x*sA,-1,1));
-      L.rotation.set(a*cf+lt*.35-u.pit,0,a*cl,'XYZ');L.k=st+(p<.5?0:kb*Math.sin(2*Math.PI*(p-.5)))+lt*.75;if(p<.5)drop=.9*(1-Math.cos(a))}
-    m.position.y-=(drop+lt*.09)*BS}
   else if(air){const f=Math.sin(now*.017)*.07*fl,g=Math.sin(now*.021+1)*.07*fl;
     const dv=u.dv*(1-jumpK),sf=1-dv;
     L0.rotation.set(((1-jumpK)*-.18+jumpK*.32)*sf+f*(1+dv),0,(-.32*(1-jumpK)-.08*jumpK)*sf-.05*dv,'XYZ');L1.rotation.set(((1-jumpK)*-.18-jumpK*.12)*sf+g*(1+dv),0,(.32*(1-jumpK)+.08*jumpK)*sf+.05*dv,'XYZ');
@@ -7872,7 +7920,7 @@ function poseModel(e,dt){
   // a bot's, or another player's shot event, so it agrees with the hit), and the hands put on the glider's handles or the
   // crowbar's handle (armIK)
   if(far&&!u.gun.visible&&u.pfar)return;u.pfar=far;   // past 70 m the arms keep their last pose
-  const cb=u.gk==='cb'&&!air&&!e.glide,gh=!air&&!e.glide&&WEAP[u.gk]?GHOLD[famOf(u.gk)==='pi'?'one':'two']:null,hh=!air&&!e.glide&&HHOLD.w[u.gk]?HHOLD:null,
+  const cb=u.gk==='cb'&&!air&&!lh&&!e.glide,gh=!air&&!lh&&!e.glide&&WEAP[u.gk]?GHOLD[famOf(u.gk)==='pi'?'one':'two']:null,hh=!air&&!lh&&!e.glide&&HHOLD.w[u.gk]?HHOLD:null,
     tg=air?POSES.fall:e.glide?(GS?GS.pose:POSES.glide):cb?POSES.cb:gh?(gh.one&&e.aimK>.5?gh.PA:gh.P):hh?hh.P:POSES.rest,pb=u.pb,k12=1-Math.exp(-dt*(air?7:12));
   for(let i=0;i<POSE_N;i++)pb[i]+=(tg[i]-pb[i])*k12;
   u.cbw=(u.cbw||0)+((cb||gh&&gh.one?1:0)-(u.cbw||0))*k12;   // (the arms free to swing when running: the crowbar's left arm, and the pistol's)
@@ -7882,15 +7930,15 @@ function poseModel(e,dt){
   // the clothes flutter in the air (flutVS): hardest in a dive, gently under the glider
   u.fa=(u.fa||0)+((RM?0:air?.75+.5*u.dv:e.glide?.4*ge:0)-(u.fa||0))*k8;u.bones[6].position.x=u.fa<.01?0:u.fa;
   if(air&&fl){const t=now*.001;pf[2]+=Math.sin(t*19)*.05;pf[5]+=Math.sin(t*17+2)*.05;pf[12]+=Math.sin(t*23+1)*.08;pf[13]+=Math.sin(t*21)*.08;pf[14]+=Math.sin(t*13)*.03}   // the air shaking the arms
-  u.hipT=0;
-  if(e.onGround&&!dn&&sp>.05){
+  if(!lo)u.hipT=0;
+  if(e.onGround&&!lo&&sp>.05){
     // running (GAIT): the chest turns against the hips, a rifle's less than a free one, and leans in more the faster; with the
     // crowbar or a pistol out the left arm swings against the left leg with its elbow bent (backward, everything the other way)
     const p=((ph/(2*Math.PI))%1+1)%1,v=Math.min(1,am/.8),f=v*cf,a=u.cbw*v,mid=GX.g.am+(GX.n.am-GX.g.am)*GX.k,hy=gaitTab('hy',p,1);
     u.hipT=hy*f;pf[1]+=(gaitTab('cy',p,1)*(.35+.45*u.cbw)-hy)*f;pf[14]+=gaitTab('cr',p,1)*(.3+.4*u.cbw)*f;pf[0]-=(.05+.13*u.cbw)*rk*cf;
     if(a>.01){pf[2]+=(mid+(gaitTab('al',p,1)-mid)*cf-1.57-pf[2])*a;pf[12]+=(gaitTab('el',p,1)-pf[12])*a;pf[4]-=.14*rk*a}}
-  else if(e.onGround&&sp>.05){const c=Math.sin(ph),s=Math.cos(ph)*Math.min(1,A/.5);   // (crawling)
-    u.hipT=s*.14*cf;pf[1]-=s*(.22*u.cbw+.12*(1-u.cbw))*cf;pf[0]-=(.05+.09*u.cbw)*rk*cf;pf[14]+=c*.03*rk}
+  else if(u.rk>0&&!(u.dk>0))pf[0]-=.4*sm01(u.rk)+(RM?0:.05*Math.sin(now*.0055)*sm01(u.rk));   // (picking up: bent over them, pressing down)
+  else if(lo&&!RM){const k=u.lo.b*u.lo.am*Math.sin(e.walk);pf[1]+=k*.2;pf[0]+=u.lo.b*.02*Math.sin(now*.0036)}   // (crawling: the shoulders turn against the hips; and out of breath)
   if(u.fp){   // just been hit (hurtFx)
     u.ft+=dt;const t=u.ft,q=t<.04?0:(t-.04)/.047,k=t<0?0:t<.04?t/.04:q<7?FLINCH[q|0]+(FLINCH[(q|0)+1]-FLINCH[q|0])*(q%1):0;
     for(let i=0;i<3;i++)u.fv[i]=t<.04?u.f0[i]+(u.fp[i]-u.f0[i])*k:u.fp[i]*k;
@@ -7914,7 +7962,8 @@ function poseModel(e,dt){
   if(dip&&e.onGround){m.position.y-=dip*.045*BS;L0.k+=dip*.22;L1.k+=dip*.3;L0.rotation.x+=dip*.1;L1.rotation.x+=dip*.12}
   u.po.set(pf);
   if(LX&&(e.lxo||e.lxForce))LX.emote(e,u,pf,m,now);   // an emote or a victory pose from the Locker's extras (locker-extra.js)
-  posePut(u,pf);
+  if(hh){const q=healAt(e,u,k8);if(u.hd)pf[0]+=(.2+.03*HL.b)*q;else{pf[0]-=.17*q;pf[1]+=.09*HL.s*q}}else u.hk=0;   // a heal: the head back to drink, or bent over a wound (healAt)
+  posePut(u,pf);if(lh)lowArms(e,u,0);
   if(u.glk>.01&&!u.gun.visible){u.glider.updateMatrix();const w=ge*(e.glide?1:clamp(u.glk*2-.6,0,1));for(let k=0;k<2;k++){const h=GS?GS.hands[k]:null;if(GS&&!h)continue;if(h)_ht.set(h[0],h[1],h[2]);else _ht.set(k?.48:-.48,0,0);_ht.applyMatrix4(u.glider.matrix);armIK(u,k,_ht,GS&&GS.pole?GS.pole[k]:GLIDE_POLE[k],w)}}
   // ---- the held item. A weapon sits with its grip in the right hand (HOLD), turned a little toward where the
   // crosshair is, and tips up and down with the aim; everything else here is added on top and turns about the hand.
@@ -7971,14 +8020,22 @@ function poseModel(e,dt){
   // just taken out: it swings up from below
   if(u.sw>0){u.sw=Math.max(0,u.sw-dt*4.5);if(!RM){const q=u.sw*u.sw;y-=q*.3;rx-=q*.9}}
   g.rotation.set(rx,ry,rz,'YXZ');_gh.set(0,0,.12).applyQuaternion(g.quaternion);g.position.set(x-_gh.x,y-_gh.y,z+.12-_gh.z);   // turned about the hand, which stays put
-  if(hh){u.hk=(u.hk||0)+((e.useT>0?1:0)-(u.hk||0))*k8;const q=u.hk;   // a heal: in both hands before the chest, lifted toward the face while it's used
-    x=hh.h[0]-.05*q;y=hh.h[1]+.13*q-(u.sw>0&&!RM?u.sw*u.sw*.3:0);z=hh.h[2]-.12+.1*q;rx=-.25*q;ry=0;rz=RM?0:Math.sin(now*.011)*.14*q;
-    g.rotation.set(rx,ry,rz,'YXZ');_gh.set(0,0,.12).applyQuaternion(g.quaternion);g.position.set(x-_gh.x,y-_gh.y,z+.12-_gh.z)}
+  if(hh){const q=u.hk,b1=u.bones[1],up=u.sw>0&&!RM?u.sw*u.sw*.3:0;
+    // a heal: before the chest in both hands, and in use a bottle's neck to the mouth, tipped further the emptier it gets, or the box
+    // lower down, in the left hand
+    let th=0;_healC.set(hh.h[0],hh.h[1]-up,hh.h[2]-.22);
+    if(u.hd){th=(.95+.7*HL.p+.06*HL.b)*q;b1.updateMatrix();_ht.set(0,1.7-SPINE_Y,-.25).applyMatrix4(b1.matrix);_ht.y-=.26*Math.cos(th);_ht.z-=.26*Math.sin(th);_healC.lerp(_ht,q)}
+    else{th=.3*q;_healC.lerp(_ht.set(-.1,1.05,-.46),q)}
+    g.rotation.set(th,0,0,'YXZ');g.position.set(_healC.x,_healC.y-.1*Math.sin(th),_healC.z+.1*Math.cos(th))}
   if((!H&&!hh)||!g.visible){heldFollow(u);return}
   // with the hands on it: the weapon goes with the hips (so the chest's lean and sway don't tip the aim), then each hand
   // reaches for its place on it: the right for the grip, the left for the front (to the magazine during a reload)
   const b=u.bones;b[0].updateMatrix();g.updateMatrix();_hm.multiplyMatrices(b[0].matrix,g.matrix).decompose(g.position,g.quaternion,g.scale);g.updateMatrix();
-  if(hh){const w=hh.w[gk];_ht.set(w,-.02,-.1).applyMatrix4(g.matrix);armIK(u,1,_ht,GH_POLE[1],1);_ht.set(-w,-.02,-.1).applyMatrix4(g.matrix);armIK(u,0,_ht,GH_POLE[0],1);return}
+  if(hh){const w=hh.w[gk],q=u.hk;_ht.set(w,-.02,-.1).applyMatrix4(g.matrix);
+    if(!u.hd&&q>.01){   // the right hand: into the box, to the wound, two presses, and back
+      _healD.set(.04,.16-.07*HL.b,-.1).applyMatrix4(g.matrix);b[1].updateMatrix();_healW.set(HL.s>0?-.22:.13,(HL.s>0?1.42:1.13)-SPINE_Y,-.29+.035*HL.b).applyMatrix4(b[1].matrix).applyMatrix4(b[0].matrix);
+      _healD.lerp(_healW,HL.g);_healD.z-=.12*Math.sin(Math.PI*HL.g);_ht.lerp(_healD,q)}
+    armIK(u,1,_ht,GH_POLE[1],1);_ht.set(-w,-.02,-.1).applyMatrix4(g.matrix);armIK(u,0,_ht,GH_POLE[0],u.hd===1?1-q:1);return}
   _ht.set(0,0,.12).applyMatrix4(g.matrix);armIK(u,1,_ht,GH_POLE[1],1);
   if(H.one){if(ak>.01)armIK(u,0,_ht.set(-.045,-.07,.16).applyMatrix4(g.matrix),GH_POLE[0],ak)}
   else{const rl=e.reloadT>0?Math.min(1,(1-e.reloadT/Math.max(.1,wReload(WEAP[gk],0)))*6,e.reloadT*4):0;
@@ -7989,8 +8046,18 @@ function poseModel(e,dt){
 const GHOLD={two:{P:pose({turn:-.7,lean:-.03,sl:.22}),h:[.44,1.42,-.28],f:.3,ff:{sm:.17}},one:{one:true,P:pose({turn:-.18,L:[-1.3,.35,-.12,.4]}),PA:pose({turn:-.42,sl:.18}),h:[.3,1.44,-.42],f:0}};   // PA: aiming a pistol (you only: aiming isn't sent), the left hand comes up under the grip
 const GH_POLE=[new V3(-.5,-1,.15),new V3(.7,-1,.25)];
 // Heals (audit, November 2026): held in both hands in front of the chest, one on each side of the box or bottle (w: how far
-// out from its middle), instead of on the straight arms the body is drawn with; lifted toward the face while being used.
-const HHOLD={P:pose({lean:.03}),h:[.08,1.2,-.36],w:{hp:.18,sh:.12}};
+// out from its middle), instead of on the straight arms the body is drawn with. Used (December 2026), by you and your own
+// machine's bots (others' aren't sent): the Fizz is drunk from one hand, the Jug from both with a breath halfway; with a bandage
+// or medkit the right hand goes from the box to the chest and the belly by turns and presses there. healAt works out where it has got
+// to, u.hk is how far into it they are (eased, so stopping half-way is smooth too) and u.hd what it is: 1 Fizz, 2 Jug, 0 the box.
+// HL: p how much of it is gone, b a swallow or a press, g the hand on its way from the box (0) to the wound (1), s which wound.
+const HHOLD={P:pose({lean:.03,L:[-1.42,.4,-.14,.35]}),h:[.08,1.2,-.36],w:{hp:.18,sh:.12}},HL={p:0,b:0,g:0,s:1},_healC=new V3(),_healD=new V3(),_healW=new V3();
+function healAt(e,u,k){const it=e.useT>0?e.inv[e.useSlot]:null,H=it&&HEALS[it.t];let to=0;HL.p=HL.b=0;
+  if(H){const T=H.use,t=T-e.useT;u.hd=it.t==='sf'?1:it.t==='sj'?2:0;to=sm01(e.useT/.3);HL.p=t/T;
+    if(u.hd){if(u.hd===2)to*=1-.6*(1-sm01(Math.abs(HL.p-.52)/.09));HL.b=RM||t<.35?0:.5-.5*Math.cos((t-.35)*12.6)}
+    else{const n=Math.round(T/1.22),c=HL.p*n,i=Math.min(n-1,Math.floor(c)),q=c-i;HL.s=i%2?-1:1;HL.g=sm01((q-.24)/.24)*(1-sm01((q-.84)/.16));HL.b=RM?0:q<.24?Math.sin(Math.PI*q/.24):q<.48||q>.84?0:Math.sin(Math.PI*(q-.48)/.18)**2}u.hp=HL.p;u.hs=HL.s;u.hg=HL.g}
+  else{HL.p=u.hp||0;HL.s=u.hs||1;HL.g=u.hg||0}
+  return u.hk=(u.hk||0)+(to-(u.hk||0))*k}
 function posePut(u,P){const b=u.bones;b[0].rotation.y=u.hipT||0;b[1].rotation.set(P[0],P[1],P[14]);
   for(let k=0;k<2;k++){_pe.set(P[2+3*k],P[3+3*k],P[4+3*k],'ZXY');b[2+k].quaternion.setFromEuler(_pe);b[2+k].position.x=ARM_P[k][0]+P[9+k];b[4+k].quaternion.setFromAxisAngle(ARM_AX[k],P[12+k])}}
 // carries the held item along with the right hand (hips x chest x upper arm x forearm, the elbow's rest place undone); at
@@ -8054,7 +8121,8 @@ function updateCamera(dt){
     camera.lookAt(_cl.copy(_bp).addScaledVector(f,20).add(_ch.set(0,-4,0)));camDist=3.5;return;
   }
   const f=fwdOf(vy,vp),r=rightOf(vy);
-  const head=_ch.set(tgt.pos.x,tgt.pos.y+(tgt.sy||0)+(tgt.dn?.75:EYE),tgt.pos.z);   // (down: near the ground)
+  camLow=camOn===tgt?clamp(camLow+(tgt.dn?dt/.5:-dt/.5),0,1):tgt.dn?1:0;camOn=tgt;
+  const head=_ch.set(tgt.pos.x,tgt.pos.y+(tgt.sy||0)+EYE-(EYE-.75)*sm01(camLow),tgt.pos.z);   // (down: near the ground)
   const airy=tgt.st==='fall'||tgt.st==='glide';
   // aiming: each weapon has its own distance and shoulder offset (the snipers go to the eye, behind the scope)
   const sw=ads&&w?w.as:.7;camSide+=(sw-camSide)*Math.min(1,dt*12);
