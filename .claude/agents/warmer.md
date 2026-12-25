@@ -22,6 +22,7 @@ Its notes have more detailed points on single areas; read them before touching t
 - Folder: `e63334287a3deaa3/warmer/`: `es.js`, `index.html`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`
 - Docs: `_docs/games/warmer.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Shared files: `e63334287a3deaa3/sem-data/` (also used by nearword). A change there affects those games too, so check them as well or keep the change backwards compatible.
+- Team: `.claude/teams/warmer.md` has who takes which part of this game when a job is big enough for a team (the `agent-team` skill).
 
 ## What it uses (detected from the code)
 

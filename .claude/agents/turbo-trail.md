@@ -18,6 +18,7 @@ Its notes have more detailed points on single areas; read them before touching t
 - Docs: `_docs/games/turbo-trail.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Card: `e63334287a3deaa3/index.html` (Play button `href="/e63334287a3deaa3/turbo-trail/"` with `data-invite="sr"`).
 - Phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and thumbnail `e63334287a3deaa3/m/thumbs/turbo-trail.jpg`.
+- Team: `.claude/teams/turbo-trail.md` has who takes which part of this game when a job is big enough for a team (the `agent-team` skill).
 
 ## What it uses (detected from the code)
 
