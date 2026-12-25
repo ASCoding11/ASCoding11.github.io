@@ -108,7 +108,7 @@
   if (state.pos && !WR.solidAt(state.pos.x, state.pos.z)) { p.x = state.pos.x; p.z = state.pos.z; p.yaw = state.pos.yaw || 0; }
   function resize() { var w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight; renderer.setSize(w, h, false); camera.aspect = vm.cam.aspect = w / h; camera.fov = w < h ? 84 : 72; camera.updateProjectionMatrix(); vm.cam.updateProjectionMatrix(); needRender = true; }
   var needRender = true;
-  function onGone(ar, w, how, idx, glove) {   // (glove: picked up by hand, so it is on the heap between the gloves now, on its way to the sack)
+  function onGone(ar, w, how, idx, glove) {   // (glove: picked up by hand, so it is on the heap by the glove now, on its way to the sack)
     dirty = true;
     if (how === 'bag') { if (glove && tool === 0) vm.grab.arrive(leaves.look(idx), leaves.X.px[idx], leaves.X.py[idx], leaves.X.pz[idx]); state.bagUnits[ar] += w; state.bagFill += leaves.fill[ar]; Au.pick(); bagDirty = true; }
     else if (how === 'net') { var nt = state.nets[idx]; nt.n++; nt.u[ar] += w; Au.pick(); }

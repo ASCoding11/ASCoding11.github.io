@@ -1,13 +1,14 @@
-/* Leaf Sweep: picking leaves up by hand, as you see it. A click sends both gloves down to either side of the circle; they
-   sweep its leaves together into a heap, cup it, lift it (a few always fall off), swing it over and pour it into the
-   sack, which dips with the weight while the heap in its mouth rises. The left glove then takes hold of the sack again.
-   Only the picture is here: which leaves are taken, and when they count, is game.js and leaves.js.
-   - leaves.js slides the taken leaves along the ground between the gloves (`target`: where the gloves are, as a spot in the
-     garden and how far apart) and says when each has arrived; from there on it is one of the POOL below, drawn in front of
-     the camera with the gloves, in the same shape, colour and place. It rides on the heap until the heap is poured.
-   - a click while the gloves are still gathering adds to the heap with another sweep, a click while they carry it hurries
-     them up, and a click later on drops what is left into the sack and goes straight back down. So quick clicking looks
-     like quick gathering and never waits for the picture. */
+/* Leaf Sweep: picking leaves up by hand, as you see it. The left hand holds the sack; a click sends the right one down to
+   the far side of the circle. It sweeps the leaves across into a heap, scoops the heap onto its palm, lifts it (a few
+   always slip off), swings it over and turns over above the sack, which dips with the weight while the heap in its mouth
+   rises. Only the picture is here: which leaves are taken, and when they count, is game.js and leaves.js.
+   - leaves.js slides the taken leaves along the ground ahead of the glove (`target`: the middle of the circle, and how far
+     to its side the glove and the heap are) and says when each has arrived; from there on it is one of the POOL below,
+     drawn in front of the camera with the glove, in the same shape, colour and place. It rides on the heap until the
+     heap is tipped out.
+   - a click while the glove is still sweeping adds another sweep, a click while it carries the heap hurries it up, and a
+     click later on drops what is left into the sack and goes straight back down. So quick clicking looks like quick
+     gathering and never waits for the picture. */
 (function () {
   'use strict';
   var WR = window.WR, KIT = WR.vmKit;
@@ -16,25 +17,22 @@
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function ease(t) { return t * t * (3 - 2 * t); }
 
-  // the parts of a grab, and how long each takes (s). GATHER: the longest quick clicks can keep the gloves on the ground
-  var REST = 0, REACH = 1, SWEEP = 2, CARRY = 3, POUR = 4, BACK = 5, LONG = [0, 0.12, 0.24, 0.30, 0.29, 0.32], GATHER = 0.85;
+  // the parts of a grab, and how long each takes (s). GATHER: the longest quick clicks can keep the glove on the ground
+  var REST = 0, REACH = 1, SWEEP = 2, CARRY = 3, POUR = 4, BACK = 5, LONG = [0, 0.12, 0.23, 0.30, 0.26, 0.26], GATHER = 0.80;
   // the most leaves drawn in the heap, and in all (the rest of a very big handful is not drawn: the heap hides it)
-  var HOLD = WR.fine ? 80 : 30, POOL = HOLD * 2 + 24, PTS = 9, GRAV = -3.4;
+  var HOLD = WR.fine ? 52 : 24, POOL = HOLD * 2 + 24, PTS = 9, GRAV = -3.4;
 
-  /* o: vm (its hands, rh, ra, lo, la, lh in lhold, lArm, sack and cam), look: what to call with how full the sack should look (0 to
-     1), mouth(out): the middle of the sack's mouth in the space of vm.hands. */
+  /* o: vm (its hands, rh, ra, sack and cam), look: what to call with how full the sack should look (0 to 1), mouth(out):
+     the middle of the sack's mouth in the space of vm.hands. */
   WR.buildGrab = function (o) {
-    var vm = o.vm, G = {}, t = 9, ph = REST, pt = 0, rate = 1, gathered = 0, held = 0, due = 0, loose = 0, thrown = 0, shown = -1, want = 0, waitT = 0, work = 0, shut = 0;
-    function glove(side, mesh, arm) { return { side: side, m: mesh, a: arm, p: V3(0, -0.5, -0.5), q: new THREE.Quaternion(), fp: V3(), fq: new THREE.Quaternion(), tp: V3(), tq: new THREE.Quaternion(), fs: 0, shut: 0, elbow: V3() }; }
-    var R = glove(1, vm.rh, vm.ra), F = glove(-1, vm.lo, vm.la), BOTH = [R, F];
-    var heap = V3(), roll = new THREE.Quaternion(), gap = 0.1, wide = 0.12, rest = V3(), at = V3(), over = V3(), mid = V3(), bag = V3(), wrist = V3(), v = V3(), w = V3(), mouth = V3(), FWD = V3(0, 0, 1), eye = null, deep = 0.8;
-    function tip(a, b) { roll.setFromEuler(EU.set(0, a, b, 'YXZ')); }   // the heap turned (towards the sack) and tipped (over its edge)
-    var EU = new THREE.Euler(), restQ = new THREE.Quaternion().setFromEuler(new THREE.Euler(0.78, 0.42, -0.2)), qa = new THREE.Quaternion(), ma = new THREE.Matrix4(), mb = new THREE.Matrix4(), ONE = V3(1, 1, 1);
-    // how the right glove is held (the left one is its mirror image): edge down with the palm in to sweep, then under the heap
-    function both(q) { return [q, new THREE.Quaternion(q.x, -q.y, -q.z, q.w)]; }
-    var sweepQ = both(Q(-0.42, 0.34, -1.20)), cupQ = both(Q(-0.10, 0.42, -2.05));
-    var dip = 0, dipV = 0, lean = 0;                     // the sack: how far it has sunk under a load, and how far it comes up to meet the gloves (below 0: out of their way)
-    var target = G.target = { on: false, lift: false, x: 0, y: 0, z: 0, rx: 1, rz: 0, s: 1 };
+    var vm = o.vm, G = {}, t = 9, ph = REST, pt = 0, rate = 1, gathered = 0, again = false, held = 0, due = 0, loose = 0, thrown = 0, shown = -1, want = 0, waitT = 0, shut = 0, fromShut = 0, off = 0.04;
+    var pos = V3(0.17, -0.19, -0.50), quat = new THREE.Quaternion(), from = V3(), fromQ = new THREE.Quaternion(), to = V3(), toQ = new THREE.Quaternion(), spot = V3();
+    var heap = V3(), roll = new THREE.Quaternion(), wide = 0.12, rest = V3(), at = V3(), over = V3(), mid = V3(), bag = V3(), elbow = V3(), wrist = V3(), v = V3(), mouth = V3(), FWD = V3(0, 0, 1), eye = null, deep = 0.8;
+    function tip(a, b) { roll.setFromEuler(EU.set(0, a, b, 'YXZ')); }   // the heap turned (towards the sack) and tipped (out of the hand)
+    // how the glove is held: at rest, on edge with the palm in to sweep, palm up under the heap, the same over the sack, and turned over
+    var EU = new THREE.Euler(), qa = new THREE.Quaternion(), restQ = new THREE.Quaternion().setFromEuler(new THREE.Euler(0.78, 0.42, -0.2)), sweepQ = Q(-0.45, 0.30, -1.15), cupQ = Q(0.05, 0.45, -2.60), overQ = Q(0.05, 0.85, -2.55), pourQ = Q(-0.30, 0.95, -0.95);
+    var dip = 0, dipV = 0, lean = 0;                     // the sack: how far it has sunk under a load, and how far it comes up to meet the glove
+    var target = G.target = { on: false, lift: false, x: 0, y: 0, z: 0, rx: 1, rz: 0, s: 1, e: 0 };
 
     /* the leaves on the heap and in the air: each a card of 3 by 3 points, folded along its middle and curled */
     var P = new Float32Array(POOL * PTS * 3), N = new Float32Array(POOL * PTS * 3), C = new Float32Array(POOL * PTS * 3), U = new Float32Array(POOL * PTS * 2), I = [], L = [], k, i, j;
@@ -59,26 +57,26 @@
       l.q.set(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).normalize(); l.ax.set(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).normalize(); return l;
     }
     // how wide a heap of n leaves is, and where the n-th leaf lies on it: a mound, from the middle out and up
-    function broad(n) { return 0.030 + 0.0125 * Math.sqrt(n); }
-    function few() { return clamp(1.2 - due / 12, 0, 1); }   // a small handful (1: a leaf or two) lies higher, over the fingers, or the gloves would hide it
-    function seat(n, out) { var a = n * 2.39996, f = Math.sqrt((n * 7 % 16 + 0.5) / 16), r = broad(n); return out.set(Math.cos(a) * f * r * 1.05, -0.020 + (1 - f * f) * r * 0.85 + 0.030 * few(), Math.sin(a) * f * r * 0.9 - 0.012); }
-    // a spot in the garden as a spot in front of the gloves' own camera, as deep in as the gloves reach
+    function broad(n) { return 0.026 + 0.0096 * Math.sqrt(n); }
+    function few() { return clamp(1.2 - due / 12, 0, 1); }   // 1 for a leaf or two: drawn a little bigger and brighter and turned towards you, or you would hardly see them
+    function seat(n, out) { var a = n * 2.39996, f = Math.sqrt((n * 7 % 16 + 0.5) / 16), r = broad(n); return out.set(Math.cos(a) * f * r * 1.05, -0.020 + (1 - f * f) * r * 0.85, Math.sin(a) * f * r * 0.9 - 0.012); }
+    // a spot in the garden as a spot in front of the glove's own camera, as deep in as the glove reaches
     function near(x, y, z, out) { var th = Math.tan(vm.cam.fov * Math.PI / 360); out.set(x, y, z).project(eye); return out.set(out.x * th * vm.cam.aspect * deep, out.y * th * deep, -deep).sub(vm.hands.position); }
 
     // a leaf (look: { shape, r, g, b }) that lay at x, y, z has been swept up
     G.arrive = function (look, x, y, z) {
-      waitT = 1.6; if (held >= HOLD) return; var n = held, l = make((0.038 + Math.random() * 0.016) * (1 + 0.5 * few()), look, 1.15 + 0.45 * Math.min(1, n / 12)); if (!l) return;
+      waitT = 1.6; if (held >= HOLD) return; var n = held, l = make((0.038 + Math.random() * 0.016) * (1 + 0.35 * few()), look, 1.15 + 0.35 * few() + 0.45 * Math.min(1, n / 12)); if (!l) return;
       if (eye) near(x, y, z, l.p); else l.p.copy(heap); l.look = look;
       if (ph === REST || ph > CARRY) { toss(l); loose++; return; }   // (the heap has been poured already: straight in after it)
       l.on = 1; l.o = seat(n, V3(0, 0, 0)); l.o.x += (Math.random() - 0.5) * 0.012; l.o.z += (Math.random() - 0.5) * 0.012; l.k = 20 + Math.random() * 34; l.late = clamp(0.5 + l.o.x / broad(n) * 0.5, 0, 1) * 0.12 + Math.random() * 0.05;
-      l.r = new THREE.Quaternion().setFromUnitVectors(V3(0, 1, 0), v.set(l.o.x * 1.5 + (Math.random() - 0.5) * 0.04, 0.05, l.o.z * 1.5 + (Math.random() - 0.5) * 0.04).normalize()).multiply(new THREE.Quaternion().setFromAxisAngle(V3(0, 1, 0), Math.random() * 6.283)); held++;
+      l.r = new THREE.Quaternion().setFromUnitVectors(V3(0, 1, 0), v.set(l.o.x * 1.5 + (Math.random() - 0.5) * 0.04, 0.05, l.o.z * 1.5 + 0.02 + 0.05 * few() + (Math.random() - 0.5) * 0.04).normalize()).multiply(new THREE.Quaternion().setFromAxisAngle(V3(0, 1, 0), Math.random() * 6.283)); held++;
     };
     // a leaf on the heap follows it a little late, each by its own amount, so the heap stirs as it moves
     function ride(l, dt) { var k = 1 - Math.exp(-l.k * dt); v.copy(l.o).applyQuaternion(roll).add(heap); l.p.lerp(v, k); l.q.slerp(qa.multiplyQuaternions(roll, l.r), k); }
     // let leaf l fall: so that it comes down inside the mouth of the sack
     function toss(l) {
       o.mouth(mouth); var a = Math.random() * 6.283, r = Math.sqrt(Math.random()) * 0.066 * mouth.r / 0.118, T = 0.19 + Math.random() * 0.13 + mouth.distanceTo(l.p) * 0.16;
-      v.set(mouth.x - 0.012 + Math.cos(a) * r, mouth.y - 0.045, mouth.z - 0.010 + Math.sin(a) * r); l.v.set((v.x - l.p.x) / T, (v.y - l.p.y) / T - GRAV * T / 2, (v.z - l.p.z) / T); l.on = 2; l.t = 0; l.life = T; l.sp = 5 + Math.random() * 9;
+      v.set(mouth.x - 0.034 + Math.cos(a) * r * 0.8, mouth.y - 0.045, mouth.z - 0.010 + Math.sin(a) * r); l.v.set((v.x - l.p.x) / T, (v.y - l.p.y) / T - GRAV * T / 2, (v.z - l.p.z) / T); l.on = 2; l.t = 0; l.life = T; l.sp = 5 + Math.random() * 9;
     }
     function drop(l) { if (!thrown) thrown = held; toss(l); loose++; held--; }
     function dropAll() { L.forEach(function (l) { if (l.on === 1) drop(l); }); held = 0; }
@@ -97,22 +95,20 @@
       }
     }
 
-    function go(to) { ph = to; pt = 0; BOTH.forEach(function (h) { h.fp.copy(h.p); h.fq.copy(h.q); h.fs = h.shut; }); }
+    function go(part) { ph = part; pt = 0; from.copy(pos); fromQ.copy(quat); fromShut = shut; }
     // a grab has started: it took so many leaves
     G.start = function (took) {
       t = 0; waitT = 1.6;
       if (ph === CARRY) { rate = 1.7; due = held + took; return; }
-      if (ph === REACH || ph === SWEEP) { due += took; if (ph === SWEEP && gathered < GATHER && due < HOLD * 1.6) go(REACH); return; }
-      if (ph === REST) rim(F); if (held) dropAll(); rate = 1; gathered = 0; due = took; go(REACH);
+      if (ph === REACH || ph === SWEEP) { due += took; again = ph === SWEEP && gathered < GATHER && due < HOLD * 1.6; return; }
+      if (held) dropAll(); rate = 1; gathered = 0; again = false; due = took; go(REACH);
     };
     // how full the sack is now. The heap follows once the leaves on their way have dropped in (now: at once)
     G.fill = function (f, now) { want = f; if (now || shown < 0 || f < shown) { if (now || shown < 0) shown = f; waitT = 0; o.look(shown); } };
-    G.clear = function () { L.forEach(function (l, k) { if (l.on) hide(l, k); }); held = loose = thrown = due = 0; t = 9; ph = REST; work = 0; target.on = false; geo.attributes.position.needsUpdate = true; mesh.visible = false; };
+    G.clear = function () { L.forEach(function (l, k) { if (l.on) hide(l, k); }); held = loose = thrown = due = 0; t = 9; ph = REST; again = false; target.on = false; geo.attributes.position.needsUpdate = true; mesh.visible = false; };
 
-    // the left glove on the edge of the sack, where the fist (lh) that holds it is drawn between grabs
-    function rim(h) { h.tp.copy(vm.lh.position).applyQuaternion(vm.sack.quaternion).add(vm.sack.position); h.tq.multiplyQuaternions(vm.sack.quaternion, vm.lh.quaternion); if (ph === REST) { h.p.copy(h.tp); h.q.copy(h.tq); h.shut = 0.8; } }
-    // a glove at its side of the heap; qs: how both are held, and how far towards qs2
-    function beside(h, g, qs, qs2, m) { var i = h.side > 0 ? 0 : 1; h.tp.set(h.side * g, -0.020 - (0.022 + 0.026 * few()) * m, 0.035).applyQuaternion(roll).add(heap); qa.copy(qs[i]); if (m > 0) qa.slerp(qs2[i], m); h.tq.multiplyQuaternions(roll, qa); }
+    // the glove where the heap at p lies in front of its palm, d away from the middle of the hand
+    function palm(p, q, d) { toQ.copy(q); to.set(0, d, 0.035).applyQuaternion(q).add(p); }
 
     /* every frame the hands are out. ring: where the circle is (a spot in the garden) and wideRing its radius, camera: the
        garden's camera, raise: 0 to 1 as the hands come up */
@@ -120,38 +116,34 @@
       var cam = vm.cam, th = Math.tan(cam.fov * Math.PI / 360), asp = cam.aspect, n = clamp((1.2 - asp) / 0.65, 0, 1), low = (raise - 1) * 0.3, u, m; t += dt; eye = camera; deep = 0.80 + 0.16 * n;
       // on a tall, narrow screen the hands and the sack stand farther off and closer together, or they would be out of the picture
       rest.set(0.17 - 0.005 * n, -0.19 - 0.20 * n + low, -0.50 - 0.34 * n); bag.set(-0.28 + 0.155 * n, -0.40 - 0.12 * n + low, -0.56 - 0.36 * n);
-      // the circle, as a spot in front of the hands' own camera, and how far apart the gloves start there
+      // the circle, as a spot in front of the hands' own camera, and how far to its side the glove starts
       camera.updateMatrixWorld(); v.copy(ring).project(camera); var seen = v.z < 1, far = camera.position.distanceTo(ring), scale = deep * th / (far * Math.tan(camera.fov * Math.PI / 360));
-      at.set((seen ? clamp(v.x, -0.7, 0.7) : 0) * th * asp * deep, (seen ? clamp(v.y, -0.80, 0.35) : -0.8) * th * deep + 0.012, -deep); wide = clamp(wideRing * scale + 0.03, 0.105, Math.min(0.34, th * asp * deep * 0.80));
+      at.set((seen ? clamp(v.x, -0.7, 0.7) : 0) * th * asp * deep, (seen ? clamp(v.y, -0.80, 0.35) : -0.8) * th * deep + 0.012, -deep); wide = clamp(wideRing * scale + 0.03, 0.105, Math.min(0.32, th * asp * deep * 0.70));
       // on to the next part
-      if (ph !== REST) { pt += dt * (ph >= CARRY ? rate : 1); if (ph <= SWEEP) gathered += dt; if (pt >= LONG[ph]) { var left = pt - LONG[ph]; if (ph === POUR && held) dropAll(); if (ph === BACK) { ph = REST; } else { go(ph + 1); if (ph === CARRY) spill(); if (ph === BACK) rate = 1; } pt = Math.min(left, LONG[ph]); } }
+      if (ph !== REST) { pt += dt * (ph >= CARRY ? rate : 1); if (ph <= SWEEP) gathered += dt; if (pt >= LONG[ph]) { var left = pt - LONG[ph]; if (ph === POUR && held) dropAll(); if (ph === BACK) ph = REST; else if (ph === SWEEP && again) { again = false; go(REACH); } else { go(ph + 1); if (ph === CARRY) spill(); if (ph === BACK) rate = 1; } pt = Math.min(left, LONG[ph]); } }
       u = ph === REST ? 0 : pt / LONG[ph];
-      // the sack: it sinks out of the way, comes up to meet the heap, and bobs on a spring when leaves land in it
-      dipV += (-dip * 260 - dipV * 17) * dt; dip = clamp(dip + dipV * dt, -0.05, 0.03); var meet = ph === REACH || ph === SWEEP ? -0.7 : ph === CARRY || ph === POUR ? 1 : 0; lean += (meet - lean) * Math.min(1, dt * 11);
-      vm.sack.position.set(bag.x + lean * (0.045 - 0.030 * n), bag.y + dip + lean * 0.035, bag.z); vm.sack.rotation.set(lean * 0.07, 0, -lean * 0.13 + dip * 1.2); vm.sack.updateMatrix(); o.mouth(mouth);
-      over.set(mouth.x + 0.125, mouth.y + 0.125, mouth.z - 0.050);
-      // where the heap is, how it is tipped, and how far apart the gloves are
-      var full = broad(Math.min(HOLD, Math.max(held, due))) * 0.66 + 0.034; roll.set(0, 0, 0, 1); shut = 0.12;
-      if (ph === REACH) { heap.copy(at); gap = wide; u = 1 - Math.pow(1 - u, 2); beside(R, gap, sweepQ, cupQ, 0); beside(F, gap, sweepQ, cupQ, 0); }
-      else if (ph === SWEEP) { heap.copy(at); m = ease(clamp(u * 1.12, 0, 1)); gap = wide + (full - wide) * m; m = ease(clamp((u - 0.62) / 0.38, 0, 1)); shut = 0.12 + 0.20 * m; beside(R, gap, sweepQ, cupQ, m); beside(F, gap, sweepQ, cupQ, m); }
-      else if (ph === CARRY) { m = ease(u); mid.addVectors(at, over).multiplyScalar(0.5); mid.y = Math.max(at.y, over.y) + 0.07; mid.z += 0.10; heap.copy(at).multiplyScalar((1 - m) * (1 - m)).addScaledVector(mid, 2 * m * (1 - m)).addScaledVector(over, m * m); tip(0.75 * m, 0.25 * m * m); gap = full; shut = 0.32; beside(R, gap, sweepQ, cupQ, 1); beside(F, gap, sweepQ, cupQ, 1); }
-      else if (ph === POUR) { m = ease(clamp(u * 1.8, 0, 1)); heap.copy(over); heap.x -= 0.02 * m; heap.y += 0.03 * m + 0.008 * Math.sin(u * 26) * (1 - u); tip(0.75 + 0.15 * m, 0.25 + 0.60 * m); gap = full; shut = 0.32 * (1 - m); beside(R, gap, sweepQ, cupQ, 1); beside(F, gap, sweepQ, cupQ, 1); L.forEach(function (l) { if (l.on === 1 && pt > l.late) drop(l); }); }
-      else { u = ease(u); R.tp.copy(rest); R.tq.copy(restQ); rim(F); shut = 0; }
-      BOTH.forEach(function (h) {
-        var s = h === F && (ph === BACK || ph === REST) ? 0.8 : shut;
-        if (ph === REACH || ph === BACK) { h.p.lerpVectors(h.fp, h.tp, u); h.p.y += Math.sin(u * Math.PI) * (ph === REACH ? 0.030 : 0.035); h.q.slerpQuaternions(h.fq, h.tq, u); h.shut = h.fs + (s - h.fs) * u; } else { h.p.copy(h.tp); h.q.copy(h.tq); h.shut = s; }
-        h.m.position.copy(h.p); h.m.quaternion.copy(h.q); h.m.close(h.shut);
-      });
-      // the forearms, from each glove's cuff to its elbow. Between grabs the left one is the fist on the sack
-      work += ((ph === REST || ph === BACK ? 0 : 1) - work) * Math.min(1, dt * 14); R.elbow.set(0.44 - 0.09 * n, -0.76 - 0.10 * n + low, -0.34 - 0.28 * n);
-      F.elbow.set(-0.21, -0.56 - 0.10 * n + low, -0.04).lerp(v.set(0.08, -0.80 - 0.10 * n + low, -0.30 - 0.28 * n), work);
-      BOTH.forEach(function (h) { wrist.set(0, -0.001, 0.094 + (h === F && ph === BACK ? 0.018 * u : 0)).applyQuaternion(h.q).add(h.p); v.copy(h.elbow).sub(wrist); var l = v.length(); h.a.position.copy(wrist); h.a.quaternion.setFromUnitVectors(FWD, v.multiplyScalar(1 / l)); h.a.scale.set(0.84, 0.84, l); });
-      // (on its way back the left glove closes, and from half way it is that fist, which ends up just where it is held)
-      var fist = ph === REST || (ph === BACK && u > 0.5); vm.la.visible = !(vm.lArm.visible = ph === REST); vm.lo.visible = !(vm.lh.visible = fist); vm.lhold.matrix.identity();
-      if (fist && ph === BACK) { vm.lh.updateMatrix(); v.set(0, 0, -0.052 * (1 - u)).applyQuaternion(F.q).add(F.p); vm.lhold.matrix.copy(vm.sack.matrix).invert().multiply(ma.compose(v, F.q, ONE)).multiply(mb.copy(vm.lh.matrix).invert()); }
-      vm.lhold.matrixWorldNeedsUpdate = true;
-      // where the taken leaves go: in between the gloves along the ground, or up after them once they have lifted off
-      target.on = true; target.lift = ph === REST || ph > SWEEP; v.set(1, 0, 0).applyQuaternion(camera.quaternion); m = Math.hypot(v.x, v.z) || 1; target.rx = v.x / m; target.rz = v.z / m; target.s = Math.max(0.05, (gap - 0.03) / scale); target.x = ring.x; target.y = ring.y; target.z = ring.z;
+      // the sack: it comes up to meet the heap, and bobs on a spring when leaves land in it
+      dipV += (-dip * 260 - dipV * 17) * dt; dip = clamp(dip + dipV * dt, -0.05, 0.03); var meet = ph === CARRY || ph === POUR ? 1 : 0; lean += (meet - lean) * Math.min(1, dt * 11);
+      vm.sack.position.set(bag.x + lean * 0.016, bag.y + dip + lean * 0.026, bag.z); vm.sack.rotation.set(lean * 0.07, 0, -lean * 0.13 + dip * 1.2); vm.sack.updateMatrix(); o.mouth(mouth);
+      over.set(mouth.x + 0.025, mouth.y + 0.145, mouth.z - 0.030);
+      // where the heap is and how it is tipped, and the glove by it. end: where the sweeps end, a little past the middle
+      var full = broad(Math.min(HOLD, Math.max(held, due))) * 0.55 + 0.018, end = -wide * 0.22, side = wide, close = 0.10; roll.set(0, 0, 0, 1);
+      if (ph === REACH || ph === SWEEP) {
+        m = ph === SWEEP ? ease(u) : 0; side = wide + (end - wide) * m; heap.copy(at); heap.x += end; spot.copy(at); spot.x += side; spot.y -= 0.030 * Math.sin(m * Math.PI); spot.z += 0.05 * Math.sin(m * Math.PI);
+        u = ph === SWEEP ? ease(clamp((u - 0.6) / 0.4, 0, 1)) : 0; close = 0.10 + 0.25 * u; qa.slerpQuaternions(sweepQ, cupQ, 0.25 * u); off = full; palm(spot, qa, off);
+      }
+      else if (ph === CARRY) {
+        m = ease(u); mid.copy(at); mid.x += end; v.copy(mid); mid.add(over).multiplyScalar(0.5); mid.y = Math.max(at.y, over.y) + 0.05; mid.z += 0.10; heap.copy(v).multiplyScalar((1 - m) * (1 - m)).addScaledVector(mid, 2 * m * (1 - m)).addScaledVector(over, m * m); tip(0.45 * m, 0);
+        var under = ease(clamp(u / 0.42, 0, 1)); qa.slerpQuaternions(sweepQ, cupQ, 0.25 + 0.75 * under); qa.slerp(overQ, m); close = 0.35 + 0.10 * under; off = full + (0.036 + 0.014 * few() - full) * under; palm(heap, qa, off);
+      }
+      else if (ph === POUR) { m = ease(clamp(u * 1.5, 0, 1)); heap.copy(over); heap.x -= 0.015 * m; heap.y += 0.020 * m + 0.007 * Math.sin(u * 24) * (1 - u); tip(0.45, 1.10 * m); qa.slerpQuaternions(overQ, pourQ, m); close = 0.45 * (1 - m); palm(heap, qa, off); L.forEach(function (l) { if (l.on === 1 && pt > 0.03 + l.late) drop(l); }); }
+      else { to.copy(rest); toQ.copy(restQ); close = 0; }
+      if (ph === REACH || ph === BACK) { u = ph === REACH ? 1 - Math.pow(1 - u, 2) : ease(u); pos.lerpVectors(from, to, u); pos.y += Math.sin(u * Math.PI) * (held ? 0.05 : 0.025); quat.slerpQuaternions(fromQ, toQ, u); shut = fromShut + (close - fromShut) * u; } else { pos.copy(to); quat.copy(toQ); shut = close; }
+      vm.rh.position.copy(pos); vm.rh.quaternion.copy(quat); vm.rh.close(shut);
+      // the forearm, from the glove's cuff to the elbow
+      elbow.set(0.44 - 0.09 * n, -0.76 - 0.10 * n + low, -0.34 - 0.28 * n); wrist.set(0, -0.001, 0.094).applyQuaternion(quat).add(pos); v.copy(elbow).sub(wrist); m = v.length(); vm.ra.position.copy(wrist); vm.ra.quaternion.setFromUnitVectors(FWD, v.multiplyScalar(1 / m)); vm.ra.scale.set(0.84, 0.84, m);
+      // where the taken leaves go: along the ground ahead of the glove, or up after it once it has lifted off
+      target.on = true; target.lift = ph === REST || ph > SWEEP; v.set(1, 0, 0).applyQuaternion(camera.quaternion); m = Math.hypot(v.x, v.z) || 1; target.rx = v.x / m; target.rz = v.z / m; target.s = side / scale; target.e = end / scale; target.x = ring.x; target.y = ring.y; target.z = ring.z;
       if (target.lift) { v.copy(ph === REST || ph === BACK ? mouth : heap).add(vm.hands.position); v.set(v.x / (-v.z * th * asp), v.y / (-v.z * th), 0.5).unproject(camera).sub(camera.position).normalize().multiplyScalar(Math.max(0.7, far * 0.6)).add(camera.position); target.x = v.x; target.y = Math.max(0.06, v.y); target.z = v.z; }
       // the leaves
       var any = false; loose = 0;
@@ -164,7 +156,7 @@
       waitT -= dt; if (shown !== want && ((!held && !loose && (ph === REST || ph > CARRY)) || waitT <= 0)) { shown += (want - shown) * Math.min(1, dt * 13); if (Math.abs(want - shown) < 0.002) shown = want; o.look(shown); }
     };
     var qs = new THREE.Quaternion(); function fromAxis(l, dt) { qs.setFromAxisAngle(l.ax, l.sp * dt); l.q.premultiply(qs); }
-    R.p.set(0.17, -0.19, -0.50); R.q.copy(restQ);
+    quat.copy(restQ);
     G.info = function () { return { t: t, held: held, loose: loose, shown: shown, want: want, dip: dip, shut: shut, part: ph }; };   // for the test scripts
     return G;
   };
