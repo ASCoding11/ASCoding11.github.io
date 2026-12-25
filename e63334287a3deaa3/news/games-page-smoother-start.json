@@ -1,0 +1,11 @@
+{
+  "kind": "fix",
+  "title": "The games page opens smoother on phones",
+  "items": [
+    "What's new and the rows of games do less work while the page opens, so it stops freezing sooner and your first taps get through."
+  ],
+  "es": {
+    "The games page opens smoother on phones": "La página de juegos abre más fluida en el móvil",
+    "What's new and the rows of games do less work while the page opens, so it stops freezing sooner and your first taps get through.": "Las novedades y las filas de juegos trabajan menos mientras se abre la página, así que deja de congelarse antes y responde a tus primeros toques."
+  }
+}

@@ -409,6 +409,7 @@
     return (narrow ? 'n' : 'w') + (maxes || evGrids().map(evMax)).join(',');
   }
   function evenAll() {
+    if (evRaf) { cancelAnimationFrame(evRaf); evRaf = 0; }   // this does the waiting one's work
     var gs = evGrids(), maxes = gs.map(evMax);
     evSig = evSignature(maxes);
     gs.map(function (g, i) { return evenPlan(g, maxes[i]); }).forEach(function (o) { if (o) evenApply(o); });
@@ -443,9 +444,13 @@
       s.cards.forEach(function (c) { var w = map[c.key] || ''; if (w || phone || c.e.hasAttribute('data-lay-sz')) setSize(c.e, w); });
     });
     sizeOn = any;
-    sizeSig = layoutSig();
+    if (any || editing) sizeSig = layoutSig();   // only read while there are sizes, or the editor is open (it sets its own)
     evenAll();
   }
+  // The same, once, just before the next picture is drawn: reading the page's styles the moment each panel arrives made
+  // the browser work them out again for every panel (five times while the page opens, 0.4 s on a slow phone).
+  var sizesRaf = 0;
+  function sizesSoon() { if (!sizesRaf) sizesRaf = requestAnimationFrame(function () { sizesRaf = 0; applySizes(readSize()); }); }
   // Only when a grid's number of columns (or the phone/computer card rules) changes: a phone's address bar
   // showing and hiding fires resize all the time.
   function layoutSig() {
@@ -634,7 +639,7 @@
     arrange(wrap, seq, lists);
   }
 
-  function sync() {
+  function sync(soon) {   // soon: the order now, the card sizes and even rows with the next picture
     if (!games && !lists) return;
     var saved = readSaved();
     if (saved || on) {
@@ -642,10 +647,10 @@
       apply(resolve(saved, presentIds(b)));
       if (editing) refreshEditor(b);
     }
-    applySizes(readSize());
+    if (soon) sizesSoon(); else applySizes(readSize());
   }
   function observe() {
-    if (!obs) obs = new MutationObserver(function (ms) { if (!ms.every(peekOnly)) sync(); });
+    if (!obs) obs = new MutationObserver(function (ms) { if (!ms.every(peekOnly)) sync(true); });
     obs.observe(wrap, { childList: true });
     obs.observe(phone ? lists : games, { childList: true });
   }
