@@ -1,0 +1,17 @@
+{
+  "kind": "fix",
+  "title": "Sudoku: read the whole hint on your phone",
+  "tags": [
+    "Sudoku"
+  ],
+  "items": [
+    "Everyday hints now show the full reason at a glance",
+    "Solve one sideways and your time, the levels and the buttons all stay on the screen"
+  ],
+  "es": {
+    "Sudoku: read the whole hint on your phone": "Sudoku: lee la pista entera en el móvil",
+    "Sudoku": "Sudoku",
+    "Everyday hints now show the full reason at a glance": "Las pistas de cada día muestran el motivo completo de un vistazo",
+    "Solve one sideways and your time, the levels and the buttons all stay on the screen": "Resuelve uno en horizontal: tu tiempo, los niveles y los botones quedan en la pantalla"
+  }
+}
