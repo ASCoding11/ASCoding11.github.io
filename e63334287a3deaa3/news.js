@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.196.2', title: 'Docket keeps up with a full plan', kind: 'fix',
+     items: [
+      'Ticking off a study session is quicker on phones when you have a lot of assignments.']},
     {date: '2026-12-24', version: '2.196.1', title: 'Forkful: the Ranked switch fits sideways', kind: 'fix',
      tags: ['Forkful'], items: [
       'Pick Ranked or Unranked with your phone on its side',

@@ -7,6 +7,8 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Docket keeps up with a full plan": "Docket va más rápido con un plan lleno",
+    "Ticking off a study session is quicker on phones when you have a lot of assignments.": "Marcar una sesión de estudio como hecha es más rápido en el móvil cuando tienes muchas tareas.",
     "Forkful: the Ranked switch fits sideways": "Forkful: el selector de ranking cabe en horizontal",
     "Forkful": "Forkful",
     "Pick Ranked or Unranked with your phone on its side": "Elige con ranking o sin ranking con el móvil en horizontal",
