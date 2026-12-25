@@ -5507,7 +5507,38 @@ function playerBuildSpec(type){
     if(pitch>.55)return landFit({kind:'floor',x:cx,z:cz,L:lvl+1});
     return landFit({kind:'floor',x:ax,z:az,L:Math.max(1,lvl)});
   }
-  return landFit({kind:'ramp',x:ax,z:az,L:Math.round(p.y/4),dir},p.y<=terrainH(p.x,p.z)+.06);
+  // going up a ramp already: the next one joins its top (December 2026: low on a ramp your height rounded down, so every step up also
+  // built a ramp a level too low, at double the scrap)
+  const on=rampUnderfoot(p,cx,cz,dir);if(on>=0){const d=DV[dir],n=(p.x-cx*4-2)*d[0]+(p.z-cz*4-2)*d[1]>=-.4?1:0;return {kind:'ramp',x:cx+d[0]*n,z:cz+d[1]*n,L:on+n,dir}}   // (n: not before you are 1.6 m up it, so one click is one ramp)
+  const land=p.y<=terrainH(p.x,p.z)+.06,r=landFit({kind:'ramp',x:ax,z:az,L:Math.round(p.y/4),dir},land);
+  return land&&!rampMeets(r,p)?rampNear(r,p):r;
+}
+// the level of the ramp climbing towards dir that you are on (or just above, in a jump) in cell cx,cz, or -1
+function rampUnderfoot(p,cx,cz,dir){
+  const d=DV[dir],up=(p.x-cx*4-2)*d[0]+(p.z-cz*4-2)*d[1]+2.15;
+  for(let L=Math.max(0,Math.floor((p.y-up-1.6)/4)),n=0;n<2;L++,n++){const pc=pieces.get(pieceKey({kind:'ramp',x:cx,z:cz,L,dir})),h=p.y-L*4-up;if(pc&&pc.spec.dir===dir&&h>-.4&&h<1.7)return L}
+  return -1;
+}
+// Standing on the bare ground at p and walking the way ramp r climbs, do you end up on it? Not if its foot is more than a step above the
+// land in front of it, if it is over your head, or if a cliff is in the way.
+function rampMeets(r,p){
+  const d=DV[r.dir],t0=(r.x*4+2-p.x)*d[0]+(r.z*4+2-p.z)*d[1]-2;let y=p.y;
+  for(let t=0;t<t0+4;t+=.125){
+    const x=p.x+d[0]*t,z=p.z+d[1]*t,h=terrainH(x,z);
+    if(t>=t0-R){const s=r.L*4+.15+Math.max(0,t-t0);if(s>y+(t?STEP:H+R+RT))return false;if(s>h)return true}   // (t 0: one that lands on your body lifts you onto it)
+    if(t&&h>y&&terrainSlope(x,z)>SLOPE_MAX)return false;
+    y=h;
+  }
+  return false;
+}
+// On a rise the lowest ramp the land allows may hang out of reach, because the one below it would be buried (December 2026: it was one in
+// twelve). Then you get one near it that you can walk onto: the one leading up to its foot, or else the next one up the hill. This only
+// picks which piece you place: what may stand (specValid) is the same for everyone.
+function rampNear(r,p){
+  const d=DV[r.dir],at=(n,L)=>({kind:'ramp',x:r.x+d[0]*n,z:r.z+d[1]*n,L,dir:r.dir}),up=at(-1,r.L-1);
+  if(pieces.has(pieceKey(up)))return r;
+  for(const a of [up,at(1,r.L-1),at(1,r.L)])if(a.L>=0&&rampMeets(a,p)&&(pieces.has(pieceKey(a))||specValid(a)))return a;   // (one already there: not a second ramp over your head)
+  return r;
 }
 /* ---------- editing builds (Backrooms' edit, on Battle Royale's pieces) ----------
    Aim at a build of yours (Battle Royale has no teams, so "yours" is the ones you placed) from within EDIT_RANGE and press
@@ -8382,7 +8413,7 @@ setSens(sens);
 setTimeout(()=>{if(!mapBg)buildMapBg()},400);
 
 // Test hook for automated browser tests only (navigator.webdriver is set by Playwright and similar tools).
-if(navigator.webdriver)window.__dz={get state(){return state},get online(){return online},get MS(){return MS},set MS(v){MS=v},get curMatch(){return curMatch},get roster(){return roster},get inMatch(){return inMatch},
+if(navigator.webdriver)window.__dz={rampMeets,get state(){return state},get online(){return online},get MS(){return MS},set MS(v){MS=v},get curMatch(){return curMatch},get roster(){return roster},get inMatch(){return inMatch},
   get mode(){return mode},set mode(v){mode=v},get buildType(){return buildType},set buildType(v){buildType=v},get myKills(){return myKills},get specId(){return specId},get lobbyShown(){return lobbyShown},get cpuMs(){return cpuMs},get busLine(){return busLine},get storm(){return storm},
   Net,player,remotes,bots,items,itemList,chests,pieces,places,statics,ramps,renderer,scene,camera,tAct,keys,STORM,WEAP,HEALS,
   matchT,stormAt,busPos,aliveIds,hostStart,hostDuties,startPractice,toMenu,goOnline,joinPrivate,quickMatch,interact,selectSlot,takeItem,playerShoot,useHeld,tryBuild,specValid,playerBuildSpec,
