@@ -17,6 +17,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   // how to play
   'The ball drops by itself': 'La bola cae sola', ' down a steep skyway, faster the steeper it gets. You only steer: ': ' por una autopista aérea empinada, más rápido cuanto más empinada. Tú solo giras: ',
   'down a steep skyway, faster the steeper it gets. You only steer:': 'por una autopista aérea empinada, más rápido cuanto más empinada. Tú solo giras:',
+  '. A controller works too.': '. También sirve un control.', 'Steer': 'Girar',
   'A and D or the arrow keys': 'A y D o las flechas', 'drag left and right anywhere': 'arrastra a izquierda y derecha en cualquier parte',
   "It's heavy.": 'Es pesada.', "Steering pushes it, it doesn't snap. Curves pull it outward unless the deck leans in.": 'Girar la empuja, no la teletransporta. Las curvas la tiran hacia afuera, salvo que el piso esté peraltado.',
   'Stay on the deck.': 'No te salgas de la pista.', 'Cyan edges are drops. Go over one, or touch anything striped in hot amber, and the run is over. Magenta rails are safe walls.': 'Los bordes cian son caídas. Si pasas uno o tocas algo con rayas ámbar, se acaba la carrera. Las barandas magenta son paredes seguras.',
