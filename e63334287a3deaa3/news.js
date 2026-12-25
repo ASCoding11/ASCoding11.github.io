@@ -117,6 +117,13 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.222', title: 'Halfsky: play with a controller', kind: 'feature',
+     tags: ['Halfsky'], items: [
+      'One thumb or trigger for the moon, the other for the sun',
+      'Leave right after a crash and the next attempt waits for you',
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
     {date: '2026-12-24', version: '2.221', title: 'Slither Snake: play with a controller', kind: 'feature',
      tags: ['Slither Snake'], items: [
       'Turn with A and D and the snake keeps the direction you gave it, instead of swinging back to the mouse',

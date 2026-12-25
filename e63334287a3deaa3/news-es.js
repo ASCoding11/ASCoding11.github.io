@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Halfsky: play with a controller": "Halfsky: juega con un control",
+    "Halfsky": "Halfsky",
+    "One thumb or trigger for the moon, the other for the sun": "Un pulgar o gatillo para la luna y el otro para el sol",
+    "Leave right after a crash and the next attempt waits for you": "Si sales justo después de chocar, el siguiente intento te espera",
+    "Plug in an Xbox, PlayStation or Nintendo controller and play, menus included": "Conecta un control de Xbox, PlayStation o Nintendo y juega, también en los menús",
+    "The pause menu lists every button by the name on your own controller": "El menú de pausa muestra cada botón con el nombre que lleva en tu control",
+    "Keys no longer stick after a Cmd shortcut on a Mac": "Las teclas ya no se quedan pulsadas después de un atajo con Cmd en un Mac",
     "Slither Snake: play with a controller": "Slither Snake: juega con un control",
     "Slither Snake": "Slither Snake",
     "Turn with A and D and the snake keeps the direction you gave it, instead of swinging back to the mouse": "Gira con A y D y la serpiente mantiene tu dirección en vez de volver hacia el ratón",
