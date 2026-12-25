@@ -600,7 +600,7 @@ the door the old way, breaks what is in it, and the look begins just inside. Bot
 check used to be flat, and a roof over a chest was no roof). A bot sticks to the loot it
 is going for unless something else is a good deal nearer, and with the storm about to move it stays well inside the next circle:
 both used to have it turning round on the spot. Over whole matches of 11 bots, the time spent stuck went from 24% (8 matches) to
-about 0.2% (18 matches). They also find more guns, so practice is a bit harder. Online, the bots of Duos, Trios and the other modes
+about 0.2% (26 matches; none at all in the last 8). They also find more guns, so practice is a bit harder. Online, the bots of Duos, Trios and the other modes
 still find their way as before: changing that needs an owner's go-ahead.
 
 **Maps:** `buildMapBg` draws the minimap and the big map from the land itself: sea by depth, sand, grass that pales
