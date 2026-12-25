@@ -38,7 +38,7 @@ the fonts or the language change. Each game always gets the same two colours (`P
 cover uses the entry's own `img` instead when it isn't a phone thumbnail (a teaser's poster), the phone thumbnail
 when a `preview.jpg` is missing, and a `NEWS_ART` drawing when there's no picture at all. The phone page and the
 home page's copy load the same `preview.jpg` files as the Back Room page's cards (the first two covers at once, the
-rest when scrolled to).
+rest when scrolled to); phones and ordinary screens get the smaller `preview-1280.webp` copy (see faster-opens.md).
 
 **In brief**, always the last slide: the newest `BRIEFS` (8) entries that aren't any cover's story, as a newspaper
 column on newsprint, as many lines as fit whole, each opening its own story, and Every update (the full list).

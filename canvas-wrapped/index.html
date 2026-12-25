@@ -80,6 +80,9 @@ input,select,textarea{font:16px/1.4 Figtree,system-ui,sans-serif;color:var(--ink
 .steps h3{font-size:26px}
 .steps li>.row{margin-top:auto}
 #mark{background:var(--red);cursor:grab;font-size:18px}
+/* a phone or tablet can't do the steps, so it gets a button that sends the page's address on */
+#tocomp{display:none;margin-top:18px}#sendmsg:not(:empty){margin-top:10px}
+@media (hover:none) and (pointer:coarse){#tocomp{display:block}}
 textarea{height:88px;resize:vertical}
 .steps li:nth-child(3) .alt,.steps li:nth-child(3) :focus-visible{outline-color:#fff}
 #drop.over{box-shadow:inset 0 0 0 5px var(--yel)}
@@ -126,7 +129,7 @@ pre{overflow:auto;max-height:340px;background:#08291f;padding:16px;border-radius
 .facts{display:flex;flex-wrap:wrap;gap:16px 44px;margin-top:24px}
 .facts div{max-width:220px;line-height:1.3}.facts b{font:400 40px/1 var(--big);display:block}
 #nav{position:absolute;z-index:2;inset:auto 0 0;padding:14px max(3vw,14px);display:flex;justify-content:space-between;pointer-events:none}
-#nav button{pointer-events:auto}
+#nav{background:linear-gradient(transparent,var(--sb,transparent) 55%)}#nav button{pointer-events:auto}
 #card{display:block;height:min(66vh,680px);max-width:100%;object-fit:contain;margin:auto;border-radius:18px}
 label.ck{display:flex;gap:10px;align-items:center;font-weight:600;min-height:44px;margin:10px 0}
 label.ck input{width:22px;height:22px;min-height:0;accent-color:var(--ink)}
@@ -140,6 +143,22 @@ label.ck input{width:22px;height:22px;min-height:0;accent-color:var(--ink)}
 .hero{min-height:0}.fan{height:340px}.fan{height:270px!important}.fan>div{width:40%;max-width:170px;margin:-120px 0 0 -20%;padding:12px;font-size:14px;border-radius:16px}
 .fan b{font-size:clamp(25px,7.6vw,36px)}.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;font-size:15px}.facts b{font-size:28px}.s svg.w{max-height:27vh}
 .s>div{grid-template-columns:minmax(0,1fr)}.s svg{max-height:40vh}#card{height:auto;max-height:50vh}
+/* the story on an upright phone: tighter, so a slide fits between the top row and the buttons */
+.s{padding:100px max(6vw,20px) 80px}.s>div{gap:18px}.s p{margin-top:10px;line-height:1.4}.s h2{font-size:clamp(30px,8.4vw,38px)}.s .n{font-size:clamp(84px,24vw,110px)}.s .n.t{font-size:clamp(50px,15.5vw,74px)}
+.list{gap:9px}.list i{font-size:24px}.list em{font-size:20px}.list u{height:10px}.wk{height:min(34dvh,300px)}
+}
+@media(max-width:760px) and (max-height:700px){.s svg,.s svg.w{max-height:31dvh}#card{max-height:42dvh}.facts{margin-top:14px}}
+/* the story on a phone held sideways: one slim row on top, the words on the left and the picture on the right */
+@media(max-height:500px) and (min-width:500px){
+#bar{display:flex;align-items:center;gap:14px;padding-block:8px}#tools{display:contents}#segs{order:1;flex:1}#period{order:0;flex:none}#close{order:2;flex:none}
+#nav{padding-block:8px}
+.s{padding:60px max(4vw,20px) 60px}.s>div{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px clamp(20px,4vw,48px)}
+.s h2{font-size:26px}.s:first-child h2{font-size:clamp(30px,5.6vw,46px)!important}.s .n{font-size:92px}.s .n.t{font-size:52px}.s p{font-size:15px;line-height:1.35;margin-top:8px}
+.s svg,.s svg.w{max-height:calc(100dvh - 124px)}.s text{font-size:18px}
+.list{gap:5px}.list li{gap:1px 10px;font-size:15px}.list i{font-size:19px}.list em{font-size:17px}.list u{height:7px}.list small{font-size:12px}.list span{-webkit-line-clamp:1}.list li:has(small) span{-webkit-line-clamp:2}
+.wk{height:calc(100dvh - 256px)}.mo{margin-top:4px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px;font-size:13px}.facts div{line-height:1.2}.facts b{font-size:22px}
+label.ck{margin:4px 0}#card{height:auto;max-height:calc(100dvh - 124px)}
 }
 </style></head><body>
 <div id="home">
@@ -159,6 +178,7 @@ label.ck input{width:22px;height:22px;min-height:0;accent-color:var(--ink)}
 <section class="steps band" id="connect"><div class="in">
  <h2>Plug in your Canvas</h2>
  <p>Do this on a computer. It takes about a minute, with no password and no access token.</p>
+ <div id="tocomp"><button id="sendlink">Send the link to my computer</button><p id="sendmsg" class="msg" role="status"></p></div>
  <ol>
  <li><h3>Save the button</h3><p>Drag this onto your bookmarks bar. If the bar is hidden, press Ctrl+Shift+B, or Cmd+Shift+B on a Mac.</p>
   <a class="btn" id="mark" draggable="true">Wrap my Canvas</a>
@@ -390,7 +410,7 @@ const rail=$('rail'),still=matchMedia('(prefers-reduced-motion:reduce)').matches
 const goTo=(i,smooth=true)=>{i=Math.max(0,Math.min(rail.children.length-1,i));rail.scrollTo({left:i*rail.clientWidth,behavior:smooth&&!still?'smooth':'instant'});mark(i)};
 function mark(i){cur=i;[...rail.children].forEach((s,k)=>{const on=k===i;if(on&&!s.classList.contains('on')){const n=s.querySelector('[data-n]');if(n&&!still)count(n)}s.classList.toggle('on',on);s.inert=!on});
   [...$('segs').children].forEach((b,k)=>{b.classList.toggle('done',k<=i);b.setAttribute('aria-current',k===i)});
-  const f=rail.children[i].style.getPropertyValue('--f');$('bar').style.color=f;$('prev').disabled=!i;$('next').hidden=i===rail.children.length-1}
+  const f=rail.children[i].style.getPropertyValue('--f');$('bar').style.color=f;$('nav').style.setProperty('--sb',rail.children[i].style.getPropertyValue('--b'));$('prev').disabled=!i;$('next').hidden=i===rail.children.length-1}
 function count(n){const v=+n.dataset.n,t0=performance.now();const f=t=>{const k=Math.min(1,Math.max(0,(t-t0)/900));n.textContent=Math.round(v*(1-(1-k)**3)).toLocaleString();k<1&&requestAnimationFrame(f)};requestAnimationFrame(f)}
 const draw=async()=>{const me=o,c=await card(me,$('grade').checked);if(me!==o)return;cardC=c;$('card').src=c.toDataURL('image/png')};
 function build(){
@@ -413,6 +433,13 @@ addEventListener('keydown',e=>{if($('story').hidden||e.target.tagName==='SELECT'
 const src='('+String(collector).replace('__PAGE__',location.origin+location.pathname)+')()',href='javascript:'+encodeURIComponent(src);
 $('mark').href=href;$('code').textContent=src;
 $('mark').onclick=e=>{e.preventDefault();$('markmsg').textContent='Drag it up to your bookmarks bar, then click it in Canvas.'};
+// Only ever the page's own address: a story's data can be in the part after #, and must not be sent on.
+$('sendlink').onclick=async()=>{
+ const url=location.origin+location.pathname,say=$('sendmsg');
+ if(navigator.share)try{await navigator.share({title:'Canvas Wrapped',url});return}catch(e){if(e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(url);say.textContent='Link copied. Paste it in a message or email to yourself, then open it on your computer.'}
+ catch(e){say.textContent='On your computer, open '+url.replace(/^https?:\/\//,'')}
+};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(href);$('copy').textContent='Copied'}catch(e){$('copy').textContent='Copying was blocked'}};
 $('go').onclick=e=>{e.preventDefault();$('connect').scrollIntoView({behavior:still?'auto':'smooth'})};
 const school=()=>{let v=$('school').value.trim().replace(/^https?:\/\//i,'').split(/[/?#\s]/)[0];if(v&&!v.includes('.'))v+='.instructure.com';const ok=/^[a-z0-9.-]+\.[a-z]{2,}$/i.test(v);$('open').hidden=!ok;if(ok)$('open').href='https://'+v;store('cw-school',$('school').value,'localStorage')};

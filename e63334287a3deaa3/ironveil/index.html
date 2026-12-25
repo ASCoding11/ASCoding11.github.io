@@ -98,7 +98,7 @@ body:not(.touch) #hud,body:not(.touch) #radio{zoom:var(--ui,1)}
 .h-obj small{display:none}
 .h-obj b{display:block;font-family:var(--f-ui);font-weight:600;font-size:clamp(17px,2.1vw,22px);letter-spacing:.07em;line-height:1.08;text-transform:uppercase}
 .h-obj span{display:flex;align-items:center;gap:6px;font-family:var(--f-text);font-weight:600;font-size:14px;letter-spacing:.1em;color:var(--dim);margin-top:4px;text-transform:uppercase}
-.h-obj i{display:inline-block;width:9px;height:9px;border:1px solid var(--ink);opacity:.8;transform:rotate(45deg);margin:0 2px}.h-obj i.on{background:var(--brass);border-color:var(--brass)}
+.h-obj i{display:inline-block;flex:none;width:9px;height:9px;border:1px solid var(--ink);opacity:.8;transform:rotate(45deg);margin:0 2px}.h-obj i.on{background:var(--brass);border-color:var(--brass)}
 .h-clock{position:absolute;left:var(--gl);top:calc(var(--gt) + 78px);font-family:var(--f-num);font-weight:600;font-size:26px;line-height:1;letter-spacing:.06em;color:var(--danger);opacity:0;transition:opacity .3s}.h-clock.on{opacity:1}
 .h-esc{position:absolute;left:var(--gl);top:calc(var(--gt) + 78px);width:min(190px,34vw);opacity:0;transition:opacity .4s;text-shadow:var(--shadow)}.h-esc.on{opacity:1}
 .h-esc small{font-family:var(--f-ui);font-weight:500;font-size:12px;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
@@ -231,11 +231,13 @@ body.touch #h-nade b{font-size:16px;white-space:nowrap;padding:3px 10px;top:62px
 #t-board{display:none;right:calc(var(--gr) + 100px);top:var(--gt);width:42px;height:42px;border-radius:6px;font-size:11px;letter-spacing:.02em}body.mp.touch #t-board{display:block}@media (max-width:599px) and (min-height:461px){#t-board{right:var(--gr);top:calc(var(--gt) + 250px)}}
 #t-steady{left:calc(var(--gl) + 18px);bottom:calc(var(--gb) + 168px);width:72px;height:72px;display:none;border-color:var(--brass);color:var(--brass)}#t-steady.show{display:block}
 /* touch screens: ammunition top right, the radar under the objective, health under the radar, the radio's band below */
-body.touch{--rs:112px}
+/* --rt: how far down the radar starts; --ob: where the objective above it ends (hud.js measures it: a long one takes three or four lines on a small phone), so the radar, the
+   health bar, the clock and the bar of whoever you look after always stand below its last line */
+body.touch{--rs:112px;--rt:62px;--ru:max(calc(var(--gt) + var(--rt)),calc(var(--ob,0px) + 8px))}
 body.touch .h-ammo{bottom:auto;top:calc(var(--gt) + 50px)}body.touch .h-ammo b{font-size:42px}body.touch .h-ammo em{font-size:20px}body.touch .h-ammo .pips{display:none}
-body.touch #h-radar{bottom:auto;top:calc(var(--gt) + 62px)}
-body.touch .h-hp{bottom:auto;top:calc(var(--gt) + 68px + var(--rs))}
-body.touch .h-clock,body.touch .h-esc{left:calc(var(--gl) + var(--rs) + 14px);top:calc(var(--gt) + 64px)}
+body.touch #h-radar{bottom:auto;top:var(--ru)}
+body.touch .h-hp{bottom:auto;top:calc(var(--ru) + 6px + var(--rs))}
+body.touch .h-clock,body.touch .h-esc{left:calc(var(--gl) + var(--rs) + 14px);top:calc(var(--ru) + 2px)}
 body.touch #radio{bottom:auto;top:calc(var(--gt) + 110px);width:min(560px,60vw)}
 body.touch #radio.on{padding:5px 12px 6px;background:rgba(9,11,13,.62)}
 body.touch .h-prompt kbd{display:none}
@@ -337,11 +339,10 @@ body.touch .t-keys{display:none}@media (max-height:720px){.t-keys{display:none}}
 @media (max-width:640px){
   .t-btns{gap:8px}.t-foot{display:none}
   .h-obj{max-width:calc(100vw - 150px)}.h-obj b{font-size:16px}
-  #compass{width:46vw;top:calc(var(--gt) + 62px)}.h-alert{top:calc(var(--gt) + 124px)}
-  body.touch{--rs:88px}
+  #compass{width:46vw;top:calc(var(--ru,calc(var(--gt) + 64px)) - 2px)}.h-alert{top:calc(var(--ru,calc(var(--gt) + 64px)) + 60px)}
+  body.touch{--rs:88px;--rt:64px}
   body.touch .h-ammo{top:calc(var(--gt) + 52px)}body.touch .h-ammo b{font-size:34px}body.touch .h-ammo em{font-size:17px}body.touch .h-ammo small{display:none}body.touch .h-ammo #h-nd{display:none}
-  body.touch #h-radar{top:calc(var(--gt) + 64px)}body.touch .h-hp{top:calc(var(--gt) + 160px)}
-  body.touch #radio{top:calc(var(--gt) + 176px);width:88vw}body.touch #h-hint{top:calc(var(--gt) + 176px);width:88vw}
+  body.touch #radio,body.touch #h-hint{top:calc(var(--ru) + var(--rs) + 24px);width:88vw}
   .h-clock,body.touch .h-clock{left:auto;right:var(--gr);top:calc(var(--gt) + 134px);font-size:20px;text-align:right}
   .h-esc,body.touch .h-esc{left:auto;right:var(--gr);top:calc(var(--gt) + 134px);width:110px;text-align:right}
   .h-wave{top:max(36%,calc(var(--gt) + 250px))}body.touch:not(.mp) #intro{padding-bottom:calc(var(--gb) + 252px)}
@@ -356,11 +357,10 @@ body.touch .t-keys{display:none}@media (max-height:720px){.t-keys{display:none}}
 @media (orientation:portrait) and (max-width:640px){.poster{left:0;right:0;top:0;bottom:auto;width:100%;height:auto;max-width:none;-webkit-mask-image:linear-gradient(0deg,transparent 0,#000 30%);mask-image:linear-gradient(0deg,transparent 0,#000 30%)}#boot .b-col{top:auto;bottom:calc(var(--gb) + 190px);transform:none}}
 @media (max-height:460px){
   #t-nade{right:calc(var(--gr) + 250px);bottom:calc(var(--gb) + 70px);width:50px;height:50px}
-  .h-obj{max-width:calc(28vw - 20px)}.h-obj b{font-size:15px}.h-clock{top:calc(var(--gt) + 84px);font-size:20px}.h-esc{top:calc(var(--gt) + 84px);width:min(150px,26vw)}
-  body.touch{--rs:84px}
-  body.touch #h-radar{top:calc(var(--gt) + 58px)}body.touch .h-hp{top:calc(var(--gt) + 148px)}
-  body.touch .h-clock,body.touch .h-esc{right:auto;text-align:left;left:calc(var(--gl) + var(--rs) + 12px);top:calc(var(--gt) + 60px)}
-  body.touch #radio{top:calc(var(--gt) + 98px);width:min(570px,64vw)}body.touch #radio.on{padding:3px 10px 4px;background:rgba(9,11,13,.5)}body.touch #radio span{font-size:14px;line-height:1.3}body.touch #radio b{font-size:11px}      /* (clear of the crosshair and what you are aiming at) */
+  .h-obj{max-width:calc(28vw - 20px)}.h-obj b{font-size:15px}.h-obj span{flex-wrap:wrap;gap:2px 6px}.h-clock{top:calc(var(--gt) + 84px);font-size:20px}.h-esc{top:calc(var(--gt) + 84px);width:min(150px,26vw)}
+  body.touch{--rs:84px;--rt:58px}
+  body.touch .h-clock,body.touch .h-esc{right:auto;text-align:left;left:calc(var(--gl) + var(--rs) + 12px);top:calc(var(--ru) + 2px)}
+  body.touch #radio{top:max(calc(var(--gt) + 98px),calc(var(--ob,0px) + 6px));width:min(570px,64vw)}body.touch #radio.on{padding:3px 10px 4px;background:rgba(9,11,13,.5)}body.touch #radio span{font-size:14px;line-height:1.3}body.touch #radio b{font-size:11px}      /* (clear of the crosshair and what you are aiming at) */
   .t-logo{font-size:clamp(30px,10vh,48px)}.n-head{font-size:clamp(24px,8vh,36px)}.t-tag{margin-top:6px}.t-menu{margin-top:12px;gap:2px}.t-menu .btn{height:32px;font-size:13px}.t-foot,.t-keys{display:none}.t-line,.t-desc{font-size:14px;margin-top:8px;min-height:0}.t-col{margin-top:0}
   /* a phone held sideways (its browser's bars can leave only 330 px): the bars two by two, the way in on its own row when there is only one */
   #title .t-col{width:min(520px,60vw)}#t-menu{display:grid;grid-template-columns:1fr 1fr}#t-menu .btn{height:38px;font-size:12px;letter-spacing:.2em;padding:0 10px}#b-cont[hidden]+#b-deploy{grid-column:1/-1}
@@ -384,11 +384,11 @@ body.touch .t-keys{display:none}@media (max-height:720px){.t-keys{display:none}}
 /* a very low window (the smallest phones sideways, or a phone's browser with its bars): the bars three by three, so the name above them and the last bar are both on the screen */
 @media (max-height:360px){#title .t-col{width:min(520px,78vw)}#t-menu{grid-template-columns:repeat(3,1fr);margin-top:8px}#t-menu .btn{height:40px;font-size:11.5px;letter-spacing:.1em;padding:0 6px}#title .t-line,#title .t-desc{font-size:13px;line-height:1.3;margin-top:6px}}
 /* the smallest phones sideways: what you can do, and its button, to the left of the buttons under your right thumb */
-@media (max-height:460px) and (max-width:700px){#compass{width:42vw}body.touch #t-use{left:auto;margin:0;right:calc(var(--gr) + 314px);top:auto;bottom:calc(var(--gb) + 48px)}
+@media (max-height:460px) and (max-width:700px){#compass{width:42vw}.h-obj b{font-size:13px;letter-spacing:.04em}.h-obj span{font-size:12px;letter-spacing:.04em;gap:2px 3px;flex-wrap:wrap;margin-right:-8px}.h-obj i{width:7px;height:7px;margin:0 1px}body.touch #t-use{left:auto;margin:0;right:calc(var(--gr) + 314px);top:auto;bottom:calc(var(--gb) + 48px)}
   body.touch .h-prompt{left:auto;right:calc(var(--gr) + 304px);transform:none;top:auto;bottom:calc(var(--gb) + 95px);gap:3px}body.touch .h-prompt span{font-size:11.5px;line-height:14px;letter-spacing:0;max-width:calc(100vw - 420px)}body.touch .h-prompt u{width:120px}body.touch .h-msg{font-size:13px;line-height:16px}body.touch .h-wave{font-size:17px;letter-spacing:.06em}body.touch #h-hint{top:calc(var(--gt) + 77px)!important;width:324px!important;box-sizing:border-box;padding:4px 8px}body.touch #h-hint p{font-size:12.5px;line-height:15px;letter-spacing:0}
   /* and nothing on the crosshair: Nade and Duck stood in the middle of the picture, right under it, and the radio's words ran over it. Duck goes below Fire, Nade above Load, Hit (there only when a man is close) low in the middle, and the radio moves up into the red words' place while there are none */
   body.touch #t-crouch{right:calc(var(--gr) + 31px);bottom:calc(var(--gb) + 4px)}#t-jump{bottom:calc(var(--gb) + 8px)}#t-aim{bottom:calc(var(--gb) + 76px)}body.touch #t-reload{right:calc(var(--gr) + 178px);bottom:calc(var(--gb) + 30px)}body.touch #t-nade{right:calc(var(--gr) + 182px);bottom:calc(var(--gb) + 98px)}body.touch #t-hit{right:calc(var(--gr) + 242px);bottom:calc(var(--gb) + 40px)}
-  body.touch #radio{top:calc(var(--gt) + 78px);width:min(350px,62vw);line-height:15px}body.touch #radio span{font-size:12.5px;line-height:15px}body.touch #hud:has(#h-wave.on,#h-esc.on,#h-clock.on)~#radio{top:calc(var(--gt) + 98px)}}
+  body.touch #radio{top:calc(var(--gt) + 78px);left:calc(var(--gl) + 28vw - 8px);transform:none;width:calc(100vw - var(--gl) - var(--gr) - 28vw - 78px);line-height:15px}body.touch #radio span{font-size:12.5px;line-height:15px}body.touch #hud:has(#h-wave.on,#h-esc.on,#h-clock.on)~#radio{top:calc(var(--gt) + 98px)}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 </style>
 </head>
@@ -516,6 +516,7 @@ body.touch .t-keys{display:none}@media (max-height:720px){.t-keys{display:none}}
     <label class="row"><span>Difficulty</span><select id="s-diff"><option value="recruit">Recruit: they miss more, hits hurt less</option><option value="regular">Regular</option><option value="veteran">Veteran: they shoot straighter, hits hurt more</option></select></label>
     <label class="row"><span>Brightness</span><input type="range" id="s-bright" min="0.6" max="1.6" step="0.05"></label>
     <label class="row"><span>Look speed</span><input type="range" id="s-sens" min="0.3" max="2.5" step="0.05"></label>
+    <label class="row" id="s-help-row" hidden><span>Aim help</span><input type="checkbox" id="s-help"></label>
     <label class="row"><span>Field of view</span><input type="range" id="s-fov" min="60" max="95" step="1"></label>
     <label class="row"><span>Volume</span><input type="range" id="s-vol" min="0" max="1" step="0.05"></label>
     <label class="row"><span>Music</span><input type="range" id="s-mus" min="0" max="1" step="0.05"></label>

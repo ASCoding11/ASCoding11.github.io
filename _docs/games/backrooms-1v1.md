@@ -212,3 +212,7 @@ while an effect plays. During Turkey Week an outfit with its own hat hides the p
 **Spanish** (lang.js): its words are in `backrooms-1v1/es.js`, text it puts together (banners, lobby, help line,
 results) goes through `TX()`, HUD parts that change during play are `data-noi18n`, and only team and room keys go
 over the network, never words.
+
+**Phones held sideways (December 2026):** under 520 px tall the start screen is two columns, the title and name
+(`.m-head`, which is `display:contents` everywhere else) on the left and the ways into a match on the right, and the
+result is packed so Rematch and Menu fit. The pause and result screens sit above the gun slots.

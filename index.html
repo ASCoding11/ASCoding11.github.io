@@ -115,7 +115,7 @@
    behind the hero, script at the bottom). */
 :root:has(.hero){
   color-scheme:dark;
-  --ground:#08090B; --panel:#0F1114; --panel-2:#16191D; --ink:#F1F2F4; --ink-2:#A2A8B0; --ink-3:#6C727A; --line:#22262C;
+  --ground:#08090B; --panel:#0F1114; --panel-2:#16191D; --ink:#F1F2F4; --ink-2:#A2A8B0; --ink-3:#787E86; --line:#22262C;
   --maroon:#800000; --orange:#E77500; --red:#E0353D; --orange-hi:#F58025;
   --accent:#F58025; --accent-ink:#0B0C0E; --head:"Inter Tight",var(--body);
   --wind:#C4CAD3; --wind-slow:#D2242D; --wind-fast:#F58025; --wind-a:.66; --wind-w:1.15;   /* the smoke lines (read by the script) */
@@ -127,13 +127,14 @@
 }
 :root[data-theme="light"]:has(.hero){
   color-scheme:light;
-  --ground:#F4F4F1; --panel:#FFFFFF; --panel-2:#ECECE8; --ink:#101214; --ink-2:#565B62; --ink-3:#8A8F95; --line:#DEDED9;
+  --ground:#F4F4F1; --panel:#FFFFFF; --panel-2:#ECECE8; --ink:#101214; --ink-2:#565B62; --ink-3:#6A6F76; --line:#DEDED9;
   --red:#A3121B; --orange-hi:#D96C00;
   --accent:#B45309; --accent-ink:#FFFFFF;
   --wind:#60666F; --wind-slow:#8E0B12; --wind-fast:#E77500; --wind-a:.62; --wind-w:1.1;
   --shape:#15171A;
 }
-@media (max-width:700px){:root:has(.hero){--top-h:112px}}
+@media (max-width:1100px){:root:has(.hero){--top-h:117px}}
+@media (max-width:1100px) and (max-height:500px){:root:has(.hero){--top-h:95px}}
 body:has(.hero){background:var(--ground);-webkit-font-smoothing:antialiased}
 body:has(.hero) .wrap{max-width:1180px}
 body:has(.hero) .topbar{border-bottom:1px solid transparent;padding:16px 0}
@@ -144,9 +145,17 @@ body:has(.hero) .nav{gap:2px}
 body:has(.hero) .nav a{font:500 14px/1 var(--body);text-transform:none;letter-spacing:0;color:var(--ink-2);border:0;border-radius:8px;padding:10px 12px;transition:color .16s,background-color .16s}
 body:has(.hero) .nav a:hover{color:var(--ink);background:var(--panel-2)}
 body:has(.hero) .nav a[aria-current="page"]{color:var(--ink);background:transparent;box-shadow:inset 0 -2px 0 var(--ink);border-radius:0}
-@media (max-width:700px){body:has(.hero) .nav{gap:0;margin-left:-6px}body:has(.hero) .nav a{padding:10px 6px;font-size:13.5px}}
+/* too narrow for one row: the name, Sign in and the theme button on top, the links under them (as in pages.css) */
+@media (max-width:1100px){
+  body:has(.hero) .topbar .nav{order:2;flex-basis:100%;margin-left:-12px}
+  body:has(.hero) .topbar :is(#acct,[data-theme-switch]){order:1}
+  body:has(.hero) .topbar .nav + :is(#acct,[data-theme-switch]){margin-left:auto}
+}
+@media (max-width:1100px) and (max-height:500px){body:has(.hero) .topbar{padding:8px 0;row-gap:2px}}
+@media (max-width:740px){body:has(.hero) .nav{gap:0}body:has(.hero) .topbar .nav{margin-left:-6px}body:has(.hero) .nav a{padding:10px 6px;font-size:13.5px}}
 body:has(.hero) #acct button{font:500 14px/1.2 var(--body);text-transform:none;letter-spacing:0;border-radius:8px;color:var(--ink)}
 body:has(.hero) footer{border-top:1px solid var(--line);margin-top:64px;padding-top:22px}
+@media (pointer:coarse){body:has(.hero) footer a{display:inline-block;padding:13px 2px}}   /* tall enough to tap (as in pages.css) */
 
 .hm-btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:12px 20px;border-radius:12px;font:600 15px/1 var(--body);text-decoration:none;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink);transition:background-color .16s,border-color .16s,transform .16s}
 .hm-btn:hover{border-color:var(--ink-3)}
@@ -157,6 +166,8 @@ body:has(.hero) footer{border-top:1px solid var(--line);margin-top:64px;padding-
 .hm-btn svg{width:17px;height:17px;flex:none}
 .hm-link{font:600 14px/1 var(--body);color:var(--ink);text-decoration:none;display:inline-flex;gap:6px;align-items:center;white-space:nowrap;border-bottom:1px solid var(--ink-3);padding-bottom:4px;transition:border-color .16s}
 .hm-link:hover{border-color:var(--ink)}
+/* touch: the logo and these links are one line tall, so their tap area reaches past them (nothing moves) */
+@media (pointer:coarse){.hm-link,.wordmark{position:relative}.hm-link::after,.wordmark::after{content:"";position:absolute;inset:-12px -6px}}
 :is(.hm-btn,.hm-link,.tabs button,.apps a,.bento a,.aero-ctl button):focus-visible{outline:2px solid var(--orange-hi);outline-offset:3px}
 
 /* ---------- hero: the whole first screen ----------
@@ -556,10 +567,10 @@ body:not(:has(.hero)) .hm-film{display:none}
           <a class="hm-link" href="engineering/">See all engineering <span aria-hidden="true">→</span></a>
         </div>
         <div class="bento">
-          <a class="b-jd" href="https://ascoding11.github.io/Joukowsky-Dynamics/"><picture><source type="image/webp" srcset="joukowsky-dynamics/preview-1280.webp 1280w, joukowsky-dynamics/preview-1920.webp 1920w" sizes="(max-width:560px) 162vw, (max-width:900px) 150vw, (max-width:1210px) 92vw, 1120px"><img src="joukowsky-dynamics/preview.jpg" alt="" loading="lazy"></picture><span class="go" aria-hidden="true">↗</span><span class="cap"><span class="tag">Flying car</span><b>Joukowsky Dynamics</b><span>Wheels that swing up into ducted rotors</span></span></a>
-          <a class="b-td" href="https://ascoding11.github.io/Joukowsky-Dynamics/satellite/"><picture><source type="image/webp" srcset="tideline/preview-1280.webp 1280w, tideline/preview-1920.webp 1920w" sizes="(max-width:560px) 125vw, (max-width:900px) 70vw, (max-width:1220px) 63vw, 770px"><img src="tideline/preview.jpg" alt="" loading="lazy"></picture><span class="go" aria-hidden="true">↗</span><span class="cap"><span class="tag">Satellite</span><b>Tideline</b><span>Radar for ports and shipping lanes</span></span></a>
-          <a class="b-hs" href="harvest-steps/"><picture><source type="image/webp" srcset="harvest-steps/preview-1280.webp 1280w, harvest-steps/preview-1920.webp 1920w" sizes="(max-width:560px) 149vw, (max-width:900px) 83vw, (max-width:990px) 446px, (max-width:1200px) 46vw, 550px"><img src="harvest-steps/preview.jpg" alt="" loading="lazy"></picture><span class="go" aria-hidden="true">↗</span><span class="cap"><span class="tag">Energy</span><b>Harvest Steps</b><span>Footstep-powered floor mat</span></span></a>
-          <a class="b-dd" href="daedalus/"><picture><source type="image/webp" srcset="daedalus/preview-1280.webp 1280w, daedalus/preview-1920.webp 1920w" sizes="(max-width:560px) 145vw, (max-width:900px) 80vw, (max-width:990px) 432px, (max-width:1200px) 45vw, 535px"><img src="daedalus/preview.jpg" alt="" loading="lazy"></picture><span class="go" aria-hidden="true">↗</span><span class="cap"><span class="tag">Hardware</span><b>Project Daedalus</b><span>One-stick Bluetooth controller</span></span></a>
+          <a class="b-jd" href="https://ascoding11.github.io/Joukowsky-Dynamics/"><picture><source type="image/webp" media="(max-width:560px)" srcset="joukowsky-dynamics/preview-1280.webp"><source type="image/webp" srcset="joukowsky-dynamics/preview-1280.webp 1280w, joukowsky-dynamics/preview-1920.webp 1920w" sizes="(max-width:560px) 162vw, (max-width:900px) 150vw, (max-width:1210px) 92vw, 1120px"><img src="joukowsky-dynamics/preview.jpg" alt="" loading="lazy"></picture><span class="go" aria-hidden="true">↗</span><span class="cap"><span class="tag">Flying car</span><b>Joukowsky Dynamics</b><span>Wheels that swing up into ducted rotors</span></span></a>
+          <a class="b-td" href="https://ascoding11.github.io/Joukowsky-Dynamics/satellite/"><picture><source type="image/webp" media="(max-width:900px)" srcset="tideline/preview-1280.webp"><source type="image/webp" srcset="tideline/preview-1280.webp 1280w, tideline/preview-1920.webp 1920w" sizes="(max-width:560px) 125vw, (max-width:900px) 70vw, (max-width:1220px) 63vw, 770px"><img src="tideline/preview.jpg" alt="" loading="lazy"></picture><span class="go" aria-hidden="true">↗</span><span class="cap"><span class="tag">Satellite</span><b>Tideline</b><span>Radar for ports and shipping lanes</span></span></a>
+          <a class="b-hs" href="harvest-steps/"><picture><source type="image/webp" media="(max-width:900px)" srcset="harvest-steps/preview-1280.webp"><source type="image/webp" srcset="harvest-steps/preview-1280.webp 1280w, harvest-steps/preview-1920.webp 1920w" sizes="(max-width:560px) 149vw, (max-width:900px) 83vw, (max-width:990px) 446px, (max-width:1200px) 46vw, 550px"><img src="harvest-steps/preview.jpg" alt="" loading="lazy"></picture><span class="go" aria-hidden="true">↗</span><span class="cap"><span class="tag">Energy</span><b>Harvest Steps</b><span>Footstep-powered floor mat</span></span></a>
+          <a class="b-dd" href="daedalus/"><picture><source type="image/webp" media="(max-width:900px)" srcset="daedalus/preview-1280.webp"><source type="image/webp" srcset="daedalus/preview-1280.webp 1280w, daedalus/preview-1920.webp 1920w" sizes="(max-width:560px) 145vw, (max-width:900px) 80vw, (max-width:990px) 432px, (max-width:1200px) 45vw, 535px"><img src="daedalus/preview.jpg" alt="" loading="lazy"></picture><span class="go" aria-hidden="true">↗</span><span class="cap"><span class="tag">Hardware</span><b>Project Daedalus</b><span>One-stick Bluetooth controller</span></span></a>
           <a class="b-ar" href="https://ascoding11.github.io/applied-robotics/">
             <svg class="sch" viewBox="0 0 240 110" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 34V66M38 42V58M38 50H68M68 50L90 38M96 50H112l5-9 10 18 10-18 10 18 10-18 5 9H180M212 50H228V96H14V50H30"/><circle cx="196" cy="50" r="16"/><path d="M188 57V43l8 9 8-9V57"/><circle cx="68" cy="50" r="2.4" fill="currentColor"/><circle cx="96" cy="50" r="2.4" fill="currentColor"/><path d="M120 96v8M112 104h16M115 108h10"/></svg>
             <span class="go" aria-hidden="true">↗</span><span class="cap"><span class="tag">Robotics</span><b>Applied Robotics</b><span>Circuit sheets for a two-wheel rover</span></span></a>
@@ -594,7 +605,7 @@ body:not(:has(.hero)) .hm-film{display:none}
   <div class="br-door rise">
     <div>
       <h2>Games</h2>
-      <p>Looking for the games? They're through here. Or <a href="play/">browse all 43 games</a> with how to play, controls and tips for each.</p>
+      <p>Looking for the games? They're through here. Or <a href="play/">browse every game</a> with how to play, controls and tips for each.</p>
     </div>
     <button type="button" class="hm-btn go" id="brOpen">Take me to the games <span class="arr" aria-hidden="true">→</span></button>
   </div>
@@ -1542,7 +1553,7 @@ body:not(:has(.hero)) .hm-film{display:none}
     shown=true;base=dir;history.pushState({br:1},'',location.href);window.scrollTo(0,0);
     try{window.dispatchEvent(new Event('home:gone'))}catch(e){}   // the home page's own scripts stop (the wind tunnel, the globe)
     var door=document.querySelector('.br-door');if(door)door.style.display='none';
-    var lg=document.createElement('script');lg.src=dir+'lang.js';lg.onload=function(){function es(){if(window.__brEs)return;window.__brEs=1;var e=document.createElement('script');e.src=dir+'es.js';document.body.appendChild(e)}if(BackRoomLang.get()==='es')es();document.addEventListener('backroom:lang',function(e){if(e.detail&&e.detail.lang==='es')es()})};document.body.appendChild(lg);   /* English / Español (lang.js), then the Back Room page's Spanish words (es.js), only while Spanish is on */ var fv=document.createElement('script');fv.src=dir+'favorites.js';document.body.appendChild(fv);   /* the stars on the games and the Favorites tab (favorites.js) */ var nw=document.createElement('script');nw.src=dir+'newest.js';document.body.appendChild(nw);   /* the New tab: the ten newest games (newest.js) */ var ar=document.createElement('script');ar.src=dir+'archive.js';document.body.appendChild(ar);   /* the Archive tab: the archived games (archive.js) */ var ly=document.createElement('script');ly.src=dir+'layout.js?v=20261223b';document.body.appendChild(ly);var gq=document.createElement('script');gq.src=dir+'gamesearch.js?v=20261223b';document.body.appendChild(gq);   /* the game search box (gamesearch.js) */ try{var lw=localStorage.getItem('layout:v1')&&document.querySelector('.br-games');if(lw){lw=lw.parentNode;lw.style.visibility='hidden';setTimeout(function(){lw.style.visibility=''},2500)}}catch(e){} // Edit layout (layout.js): the player's own order of the Back Room's blocks; hidden until a saved order is applied
+    var lg=document.createElement('script');lg.src=dir+'lang.js';lg.onload=function(){function es(){if(window.__brEs)return;window.__brEs=1;var e=document.createElement('script');e.src=dir+'es.js';document.body.appendChild(e)}if(BackRoomLang.get()==='es')es();document.addEventListener('backroom:lang',function(e){if(e.detail&&e.detail.lang==='es')es()})};document.body.appendChild(lg);   /* English / Español (lang.js), then the Back Room page's Spanish words (es.js), only while Spanish is on */ var fv=document.createElement('script');fv.src=dir+'favorites.js';document.body.appendChild(fv);   /* the stars on the games and the Favorites tab (favorites.js) */ var nw=document.createElement('script');nw.src=dir+'newest.js';document.body.appendChild(nw);   /* the New tab: the ten newest games (newest.js) */ var ar=document.createElement('script');ar.src=dir+'archive.js';document.body.appendChild(ar);   /* the Archive tab: the archived games (archive.js) */ var ly=document.createElement('script');ly.src=dir+'layout.js?v=20261224b';document.body.appendChild(ly);var gq=document.createElement('script');gq.src=dir+'gamesearch.js?v=20261224a';document.body.appendChild(gq);   /* the game search box (gamesearch.js) */ try{var lw=localStorage.getItem('layout:v1')&&document.querySelector('.br-games');if(lw){lw=lw.parentNode;lw.style.visibility='hidden';setTimeout(function(){lw.style.visibility=''},2500)}}catch(e){} // Edit layout (layout.js): the player's own order of the Back Room's blocks; hidden until a saved order is applied
     var av=document.createElement('script');av.src=dir+'avatar.js';document.body.appendChild(av); // avatars and status tiers by names (avatar.js, miles.js)
     var mi=document.createElement('script');mi.src=dir+'miles.js';document.body.appendChild(mi);
     // The feedback box (a <script> in the Back Room page's <head>, which this page doesn't run) also lives in the Back Room folder.
@@ -1556,7 +1567,7 @@ body:not(:has(.hero)) .hm-film{display:none}
     // The Leaderboards (a <script> in the Back Room page's <head>) go under the games and read through party.js.
     var lb=document.createElement('script');lb.src=dir+'leaderboard.js';document.body.appendChild(lb);
     // The Online panel (who else is here, messages, invites) sits under the Party panel and signs in through it.
-    var os=document.createElement('script');os.src=dir+'social.js?v=20261210';document.body.appendChild(os);
+    var os=document.createElement('script');os.src=dir+'social.js?v=20261224b';document.body.appendChild(os);
     // Aisles (aisles.js): crews of players, their tags by names and the Aisle boards. An Aisle invite (#xj-) waits for it.
     if(/^xj-[0-9a-z]{16}$/.test(room)){try{sessionStorage.setItem('aisle:inv',room.slice(3))}catch(e){}room=''}
     var ai=document.createElement('script');ai.src=dir+'aisles.js';document.body.appendChild(ai);
@@ -1565,7 +1576,7 @@ body:not(:has(.hero)) .hm-film{display:none}
     var ht=document.createElement('script');ht.src=dir+'hot.js';document.body.appendChild(ht); // Hot right now (hot.js)
     // The seasonal look (seasons.js) is only for the Back Room, so the home page loads it once the Back Room is open.
     // It waits for games.css (which brings the Back Room's colours, pages.css), since it works out its tint from the page's colours.
-    var se=document.createElement('script');se.src=dir+'seasons.js?v=20261224a';
+    var se=document.createElement('script');se.src=dir+'seasons.js?v=20261225a';
     var gcss=document.querySelector('section.br-games link[rel="stylesheet"]'),seGo=function(){if(!se.isConnected)document.body.appendChild(se)};
     if(gcss&&!gcss.sheet){gcss.addEventListener('load',seGo);gcss.addEventListener('error',seGo);setTimeout(seGo,4000)}else seGo();
     // The Turkey Week switch (events.js) is a button in the Back Room's header, which was copied in above; this fills it in.
@@ -1575,7 +1586,7 @@ body:not(:has(.hero)) .hm-film{display:none}
     var inv=room&&document.querySelector('a[data-invite="'+(/^tv-/.test(room)?'tv':/^br-/.test(room)?'br':/^sc-/.test(room)?'sc':/^hm-/.test(room)?'hm':/^cl-/.test(room)?'cl':/^ss-/.test(room)?'ss':/^bb-/.test(room)?'bb':/^qy-/.test(room)?'qy':/^kw-/.test(room)?'kw':/^sd-/.test(room)?'sd':/^cf-/.test(room)?'cf':/^tw-/.test(room)?'tw':/^up-/.test(room)?'up':/^ph-/.test(room)?'ph':/^ko-/.test(room)?'ko':/^dw-/.test(room)?'dw':/^sr-/.test(room)?'sr':/^er-/.test(room)?'er':/^pf-/.test(room)?'pf':/^dz-/.test(room)?'dz':/^gd-/.test(room)?'gd':/^bs-/.test(room)?'bs':/^lh-/.test(room)?'lh':/^bf-/.test(room)?'bf':/^hp-/.test(room)?'hp':/^vq-/.test(room)?'vq':/^qg-/.test(room)?'qg':/^gt-/.test(room)?'gt':/^gr-/.test(room)?'gr':/^qz-/.test(room)?'qz':/^sk-/.test(room)?'sk':/^kf-/.test(room)?'kf':/^rs-/.test(room)?'rs':/^vb-/.test(room)?'vb':/^rg-/.test(room)?'rg':/^gk-/.test(room)?'gk':/^td-/.test(room)?'td':/^pa-/.test(room)?'pa':'')+'"]');
     if(inv){var u=new URL(inv.href,location.href);openGame(u.pathname+'#'+room,'');room=''}
     // The What's new strip (news.js, a <script> in the Back Room page's <head>) sits under the header, above the Party panel.
-    var ns=document.createElement('script');ns.src=dir+'news.js?v=20261210b';document.body.appendChild(ns);
+    var ns=document.createElement('script');ns.src=dir+'news.js?v=20261224b';document.body.appendChild(ns);
     // The sign-in nudge and account save (account-nudge.js, a <script> in the Back Room page's <head>) sit under the What's new strip and need this page's sign-in.
     var an=document.createElement('script');an.src=dir+'account-nudge.js';document.body.appendChild(an);
   }

@@ -1,7 +1,8 @@
 /*
  * Idle Woodshop Tycoon sound, all made in code with Web Audio (no files). Starts on the first click or key (browsers need one).
  * Two volumes, sound effects and music, and one mute over both. The music is a bouncy loop: a soft pad and a plucked tune on a major pentatonic
- * scale, a new phrase picked each time so it never repeats exactly. Birds and wind play under it.
+ * scale, a new phrase picked each time so it never repeats exactly. Birds and wind play under it. tycoon.js (T.sound) stops it while the
+ * page is away and brings it back; nothing is lined up meanwhile (live), so it never comes back as a burst of old sounds.
  * The little pops: pop(n) when something lands on your stack (higher as it grows), drop() when it goes into a machine,
  * jingle(n) for each coin of a payout (climbing), whoosh() for things flying, tick(k) while cash runs into a pad, till()
  * for a sale, tada() when a pad builds something, fanfare() for a new area or wood, legacy() for a new camp.
@@ -9,10 +10,10 @@
 (function () {
   'use strict';
   var HW = window.HW = window.HW || {};
-  var ctx = null, sfx = null, mus = null, amb = null, noiseBuf = null, sfxV = 0.8, musV = 0.45, sawNode = null, started = false, out = null, muted = false;
+  var ctx = null, sfx = null, mus = null, amb = null, noiseBuf = null, sfxV = 0.8, musV = 0.45, sawNode = null, born = 0, out = null, muted = false;
   function now() { return ctx.currentTime; }
   function init() {
-    if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
+    if (ctx) return;
     var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
     try { ctx = new AC(); } catch (e) { return; }
     var master = ctx.createDynamicsCompressor(); out = ctx.createGain(); out.gain.value = muted ? 0 : 1; master.connect(out); out.connect(ctx.destination);
@@ -21,8 +22,10 @@
     amb = ctx.createGain(); amb.gain.value = sfxV * 0.35; amb.connect(master);
     noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
     var d = noiseBuf.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-    startMusic(); startAmbience(); started = true;
+    startMusic(); startAmbience(); born = Date.now();
   }
+  // it plays now, or is just waking up from the very first tap
+  function live() { return !!ctx && (ctx.state === 'running' || Date.now() - born < 1500); }
   function env(g, t, a, peak, dec) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + dec); }
   function noise(dest, t, dur, type, freq, q, peak, a) {
     var s = ctx.createBufferSource(); s.buffer = noiseBuf; s.loop = true;
@@ -38,19 +41,20 @@
   var A = HW.Audio = {
     init: init,
     ready: function () { return !!ctx; },
+    ctx: function () { return ctx; },
     setSfx: function (v) { sfxV = v; if (sfx) { sfx.gain.value = v; amb.gain.value = v * 0.35; } },
     setMusic: function (v) { musV = v; if (mus) mus.gain.setTargetAtTime(v * 0.5, now(), 0.3); },
     setMute: function (m) { muted = !!m; if (out) out.gain.setTargetAtTime(muted ? 0 : 1, now(), 0.02); },
     // an axe in wood: a dull knock and a woody crack; a distance (0 = here) makes far chops quieter
     chop: function (far) {
-      if (!ctx) return; var t = now(), v = 1 / (1 + (far || 0) * 0.15);
+      if (!live()) return; var t = now(), v = 1 / (1 + (far || 0) * 0.15);
       tone(sfx, t, 140 + Math.random() * 30, 0.12, 'triangle', 0.5 * v, 0.002, 70);
       noise(sfx, t, 0.09, 'bandpass', 1800 + Math.random() * 600, 2.5, 0.35 * v);
     },
     // a chainsaw: a buzz that runs while held (on/off)
     saw: function (on) {
       if (!ctx) return;
-      if (on && !sawNode) {
+      if (on && !sawNode && live()) {
         var o = ctx.createOscillator(), o2 = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain(), lfo = ctx.createOscillator(), lg = ctx.createGain();
         o.type = 'sawtooth'; o.frequency.value = 92; o2.type = 'square'; o2.frequency.value = 184.5; f.type = 'lowpass'; f.frequency.value = 1400; g.gain.value = 0;
         lfo.frequency.value = 22; lg.gain.value = 9; lfo.connect(lg); lg.connect(o.frequency);
@@ -63,9 +67,9 @@
       }
     },
     sawBite: function () { if (sawNode) { sawNode.o.frequency.setTargetAtTime(70, now(), 0.02); sawNode.o.frequency.setTargetAtTime(92, now() + 0.12, 0.05); } },
-    knock: function () { if (!ctx) return; var t = now(); tone(sfx, t, 420 + Math.random() * 40, 0.06, 'triangle', 0.3, 0.002, 210); noise(sfx, t, 0.04, 'bandpass', 2600, 3, 0.2); },   // a hammer on a nail
+    knock: function () { if (!live()) return; var t = now(); tone(sfx, t, 420 + Math.random() * 40, 0.06, 'triangle', 0.3, 0.002, 210); noise(sfx, t, 0.04, 'bandpass', 2600, 3, 0.2); },   // a hammer on a nail
     creak: function () {
-      if (!ctx) return; var t = now();
+      if (!live()) return; var t = now();
       var o = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter(); o.type = 'sawtooth'; o.frequency.setValueAtTime(80, t); o.frequency.linearRampToValueAtTime(55, t + 0.9);
       f.type = 'bandpass'; f.frequency.value = 600; f.Q.value = 6; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.18, t + 0.2); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.0);
       o.connect(f); f.connect(g); g.connect(sfx); o.start(t); o.stop(t + 1.1);
@@ -73,23 +77,23 @@
     },
     // a tree hitting the ground: low thump, rumble and a leafy rustle; bigger trees are deeper
     thud: function (size, far) {
-      if (!ctx) return; var t = now(), v = 1 / (1 + (far || 0) * 0.08), s = Math.min(2, (size || 6) / 6);
+      if (!live()) return; var t = now(), v = 1 / (1 + (far || 0) * 0.08), s = Math.min(2, (size || 6) / 6);
       tone(sfx, t, 70 / Math.sqrt(s), 0.5 * s, 'sine', 0.8 * v, 0.004, 35 / s);
       noise(sfx, t, 0.6 * s, 'lowpass', 300, 0.7, 0.5 * v, 0.01);
       noise(sfx, t + 0.02, 0.8, 'bandpass', 3500, 0.8, 0.12 * v, 0.05);
     },
-    coin: function (big) { if (!ctx) return; var t = now(); tone(sfx, t, 1318, 0.18, 'triangle', 0.18); tone(sfx, t + 0.07, 1760, big ? 0.4 : 0.22, 'triangle', 0.16); },
-    buy: function () { if (!ctx) return; var t = now(); tone(sfx, t, 523, 0.08, 'square', 0.06); tone(sfx, t + 0.05, 784, 0.12, 'triangle', 0.12); },
-    pick: function () { if (!ctx) return; var t = now(); tone(sfx, t, 220, 0.08, 'triangle', 0.25, 0.003, 160); noise(sfx, t, 0.06, 'bandpass', 900, 2, 0.15); },
-    deny: function () { if (!ctx) return; tone(sfx, now(), 180, 0.15, 'square', 0.05, 0.005, 140); },
-    milestone: function () { if (!ctx) return; var t = now(); [523, 659, 784, 1046].forEach(function (f, i) { tone(sfx, t + i * 0.09, f, 0.35, 'triangle', 0.16); }); },
-    build: function () { if (!ctx) return; var t = now(); for (var i = 0; i < 4; i++) { tone(sfx, t + i * 0.12, 160 + i * 10, 0.08, 'triangle', 0.3, 0.002, 90); noise(sfx, t + i * 0.12, 0.06, 'bandpass', 1500, 2, 0.15); } },
-    ui: function () { if (!ctx) return; tone(sfx, now(), 660, 0.05, 'sine', 0.06); },
-    rare: function () { if (!ctx) return; var t = now(); [784, 988, 1175, 1568, 1976].forEach(function (f, i) { tone(sfx, t + i * 0.07, f, 0.5, 'sine', 0.12); }); },
-    pop: function (n) { if (!ctx) return; var t = now(), f = 420 * Math.pow(2, Math.min(24, n || 0) / 24); tone(sfx, t, f, 0.07, 'triangle', 0.16, 0.002, f * 1.5); },
+    coin: function (big) { if (!live()) return; var t = now(); tone(sfx, t, 1318, 0.18, 'triangle', 0.18); tone(sfx, t + 0.07, 1760, big ? 0.4 : 0.22, 'triangle', 0.16); },
+    buy: function () { if (!live()) return; var t = now(); tone(sfx, t, 523, 0.08, 'square', 0.06); tone(sfx, t + 0.05, 784, 0.12, 'triangle', 0.12); },
+    pick: function () { if (!live()) return; var t = now(); tone(sfx, t, 220, 0.08, 'triangle', 0.25, 0.003, 160); noise(sfx, t, 0.06, 'bandpass', 900, 2, 0.15); },
+    deny: function () { if (!live()) return; tone(sfx, now(), 180, 0.15, 'square', 0.05, 0.005, 140); },
+    milestone: function () { if (!live()) return; var t = now(); [523, 659, 784, 1046].forEach(function (f, i) { tone(sfx, t + i * 0.09, f, 0.35, 'triangle', 0.16); }); },
+    build: function () { if (!live()) return; var t = now(); for (var i = 0; i < 4; i++) { tone(sfx, t + i * 0.12, 160 + i * 10, 0.08, 'triangle', 0.3, 0.002, 90); noise(sfx, t + i * 0.12, 0.06, 'bandpass', 1500, 2, 0.15); } },
+    ui: function () { if (!live()) return; tone(sfx, now(), 660, 0.05, 'sine', 0.06); },
+    rare: function () { if (!live()) return; var t = now(); [784, 988, 1175, 1568, 1976].forEach(function (f, i) { tone(sfx, t + i * 0.07, f, 0.5, 'sine', 0.12); }); },
+    pop: function (n) { if (!live()) return; var t = now(), f = 420 * Math.pow(2, Math.min(24, n || 0) / 24); tone(sfx, t, f, 0.07, 'triangle', 0.16, 0.002, f * 1.5); },
     // a present from the river boat, touched (gifts.js): each has its own little sound
     toy: function (id) {
-      if (!ctx) return; var t = now();
+      if (!live()) return; var t = now();
       function run(notes, gap, dur, type, v) { notes.forEach(function (f, i) { tone(sfx, t + i * gap, f, dur, type, v); }); }
       switch (id) {
         case 'bell': [0, 0.22, 0.44].forEach(function (d) { tone(sfx, t + d, 988, 0.7, 'triangle', 0.16); tone(sfx, t + d, 2217, 0.4, 'sine', 0.06); }); break;
@@ -107,36 +111,35 @@
         default: run([659, 988], 0.07, 0.14, 'triangle', 0.16);
       }
     },
-    horn: function () { if (!ctx) return; var t = now(); [0, 0.34].forEach(function (d, i) { tone(sfx, t + d, 196, i ? 0.6 : 0.22, 'sawtooth', 0.06, 0.03); tone(sfx, t + d, 294, i ? 0.6 : 0.22, 'triangle', 0.12, 0.03); }); },
-    drop: function () { if (!ctx) return; var t = now(); tone(sfx, t, 300, 0.06, 'triangle', 0.14, 0.002, 180); noise(sfx, t, 0.04, 'bandpass', 1200, 2, 0.08); },
-    jingle: function (n) { if (!ctx) return; var t = now(), f = 1046 * Math.pow(2, Math.min(18, n || 0) / 12); tone(sfx, t, f, 0.12, 'triangle', 0.1); tone(sfx, t + 0.04, f * 1.5, 0.16, 'sine', 0.07); },
-    whoosh: function () { if (!ctx) return; var t = now(), f = noise(sfx, t, 0.22, 'bandpass', 600, 1.5, 0.12, 0.05); f.frequency.exponentialRampToValueAtTime(2400, t + 0.2); },
-    tada: function () { if (!ctx) return; var t = now(); [523, 659, 784, 1046, 1318].forEach(function (f, i) { tone(sfx, t + i * 0.07, f, 0.4, 'triangle', 0.15); tone(sfx, t + i * 0.07, f * 2, 0.25, 'sine', 0.04); }); noise(sfx, t + 0.3, 0.5, 'highpass', 5000, 0.5, 0.06, 0.01); },
+    horn: function () { if (!live()) return; var t = now(); [0, 0.34].forEach(function (d, i) { tone(sfx, t + d, 196, i ? 0.6 : 0.22, 'sawtooth', 0.06, 0.03); tone(sfx, t + d, 294, i ? 0.6 : 0.22, 'triangle', 0.12, 0.03); }); },
+    drop: function () { if (!live()) return; var t = now(); tone(sfx, t, 300, 0.06, 'triangle', 0.14, 0.002, 180); noise(sfx, t, 0.04, 'bandpass', 1200, 2, 0.08); },
+    jingle: function (n) { if (!live()) return; var t = now(), f = 1046 * Math.pow(2, Math.min(18, n || 0) / 12); tone(sfx, t, f, 0.12, 'triangle', 0.1); tone(sfx, t + 0.04, f * 1.5, 0.16, 'sine', 0.07); },
+    whoosh: function () { if (!live()) return; var t = now(), f = noise(sfx, t, 0.22, 'bandpass', 600, 1.5, 0.12, 0.05); f.frequency.exponentialRampToValueAtTime(2400, t + 0.2); },
+    tada: function () { if (!live()) return; var t = now(); [523, 659, 784, 1046, 1318].forEach(function (f, i) { tone(sfx, t + i * 0.07, f, 0.4, 'triangle', 0.15); tone(sfx, t + i * 0.07, f * 2, 0.25, 'sine', 0.04); }); noise(sfx, t + 0.3, 0.5, 'highpass', 5000, 0.5, 0.06, 0.01); },
     // a helper woken up: a bright two-note "hup!" and a little sparkle
-    wake: function () { if (!ctx) return; var t = now(); tone(sfx, t, 587, 0.08, 'square', 0.07); tone(sfx, t + 0.07, 880, 0.18, 'triangle', 0.16); tone(sfx, t + 0.14, 1318, 0.2, 'sine', 0.08); },
+    wake: function () { if (!live()) return; var t = now(); tone(sfx, t, 587, 0.08, 'square', 0.07); tone(sfx, t + 0.07, 880, 0.18, 'triangle', 0.16); tone(sfx, t + 0.14, 1318, 0.2, 'sine', 0.08); },
     // a helper dozing off: a slow falling snore
-    snore: function () { if (!ctx) return; var t = now(); tone(sfx, t, 140, 0.5, 'sawtooth', 0.025, 0.15, 95); noise(sfx, t, 0.45, 'lowpass', 500, 1, 0.04, 0.15); },
-    full: function () { if (!ctx) return; var t = now(); tone(sfx, t, 392, 0.09, 'square', 0.05); tone(sfx, t + 0.1, 330, 0.12, 'square', 0.05); },
+    snore: function () { if (!live()) return; var t = now(); tone(sfx, t, 140, 0.5, 'sawtooth', 0.025, 0.15, 95); noise(sfx, t, 0.45, 'lowpass', 500, 1, 0.04, 0.15); },
+    full: function () { if (!live()) return; var t = now(); tone(sfx, t, 392, 0.09, 'square', 0.05); tone(sfx, t + 0.1, 330, 0.12, 'square', 0.05); },
     // cash running into a pad: a soft tick that climbs as the pad fills (k: 0..1)
-    tick: function (k) { if (!ctx) return; var t = now(), f = 520 * Math.pow(2, Math.max(0, Math.min(1, k || 0))); tone(sfx, t, f, 0.05, 'triangle', 0.07, 0.002, f * 1.2); },
+    tick: function (k) { if (!live()) return; var t = now(), f = 520 * Math.pow(2, Math.max(0, Math.min(1, k || 0))); tone(sfx, t, f, 0.05, 'triangle', 0.07, 0.002, f * 1.2); },
     // a sale rung up at the counter: a bright little "ka-ching"; a distance makes it quieter
-    till: function (far) { if (!ctx) return; var t = now(), v = 1 / (1 + (far || 0) * 0.2); noise(sfx, t, 0.03, 'highpass', 4000, 1, 0.1 * v); tone(sfx, t + 0.03, 1568, 0.1, 'triangle', 0.1 * v); tone(sfx, t + 0.1, 2093, 0.3, 'triangle', 0.11 * v); tone(sfx, t + 0.1, 3136, 0.25, 'sine', 0.04 * v); },
+    till: function (far) { if (!live()) return; var t = now(), v = 1 / (1 + (far || 0) * 0.2); noise(sfx, t, 0.03, 'highpass', 4000, 1, 0.1 * v); tone(sfx, t + 0.03, 1568, 0.1, 'triangle', 0.1 * v); tone(sfx, t + 0.1, 2093, 0.3, 'triangle', 0.11 * v); tone(sfx, t + 0.1, 3136, 0.25, 'sine', 0.04 * v); },
     // something big opened (a new area, a new wood): a rising run that lands on a wide chord
     fanfare: function () {
-      if (!ctx) return; var t = now();
+      if (!live()) return; var t = now();
       [392, 523, 659, 784].forEach(function (f, i) { tone(sfx, t + i * 0.09, f, 0.22, 'triangle', 0.15); });
       [523, 659, 784, 1046, 1318].forEach(function (f) { tone(sfx, t + 0.4, f, 0.9, 'triangle', 0.1); tone(sfx, t + 0.4, f * 2, 0.6, 'sine', 0.025); });
       noise(sfx, t + 0.4, 0.8, 'highpass', 5000, 0.5, 0.07, 0.01); tone(sfx, t + 0.4, 131, 0.7, 'sine', 0.3, 0.01, 98);
     },
     // a new camp (Legacy): a long shimmer climbing two octaves, then a warm chord
     legacy: function () {
-      if (!ctx) return; var t = now();
+      if (!live()) return; var t = now();
       for (var i = 0; i < 12; i++) tone(sfx, t + i * 0.06, 392 * Math.pow(2, [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26][i] / 12), 0.5, 'sine', 0.09);
       [392, 494, 587, 784, 988].forEach(function (f) { tone(sfx, t + 0.85, f, 1.6, 'triangle', 0.09); });
       var f = noise(sfx, t, 0.9, 'bandpass', 800, 1.2, 0.1, 0.3); f.frequency.exponentialRampToValueAtTime(6000, t + 0.85);
       tone(sfx, t + 0.85, 98, 1.2, 'sine', 0.3, 0.02, 65);
-    },
-    suspend: function (off) { if (!ctx) return; if (off) ctx.suspend(); else ctx.resume(); }
+    }
   };
 
   // ---- music: a soft pad that drifts between four chords, and a plucked tune over it
@@ -183,7 +186,7 @@
     (function bird() {
       if (!ctx) return;
       var t = now() + 0.1, n = 2 + Math.floor(Math.random() * 4), base = 2600 + Math.random() * 1400;
-      for (var i = 0; i < n; i++) tone(amb, t + i * 0.13, base * (1 + Math.random() * 0.1), 0.09, 'sine', 0.06, 0.01, base * 1.35);
+      if (live()) for (var i = 0; i < n; i++) tone(amb, t + i * 0.13, base * (1 + Math.random() * 0.1), 0.09, 'sine', 0.06, 0.01, base * 1.35);
       setTimeout(bird, 3000 + Math.random() * 7000);
     })();
   }

@@ -1178,11 +1178,12 @@
   };
 
   function init() {
-    if (ctx) { if (!paused && ctx.state === 'suspended') ctx.resume(); return; }
+    if (ctx) { wake(); return; }
     const AC = W.AudioContext || W.webkitAudioContext;
     if (!AC) return;
     try { ctx = new AC({ latencyHint: 'interactive' }); } catch (e) { try { ctx = new AC(); } catch (e2) { ctx = null; return; } }
     if (ctx.state === 'suspended') ctx.resume();
+    watch();
     // buses -> trim -> gentle compressor (it adds about 3 dB of its own to anything under its threshold) -> make-up -> tanh soft clip -> master volume
     const trim = ctx.createGain(); trim.gain.value = MIX_IN;
     const comp = ctx.createDynamicsCompressor();
@@ -1293,7 +1294,7 @@
   }
 
   function play(name, o) {
-    if (!ctx || paused) return;
+    if (!ctx || paused || away || (ran && ctx.state !== 'running')) return;      // (the sound is stopped: whatever happens meanwhile must not all go off together when it comes back)
     if (name.length > 5 && name.charCodeAt(4) === 95 && name.slice(0, 5) === 'step_' && MO.mood && MO.mood.snow && MO.weather && MO.weather.snowAt) { const P = MO.player.pos; if (MO.weather.snowAt(P.x, P.y, P.z, 1)) name = 'step_snow'; }      // your steps in snow crunch
     const d = defs[name];
     if (!d || d.internal || !d.bufs.length) return;                // not built yet: say nothing
@@ -1414,10 +1415,27 @@
     }
   }
 
-  function pause(on) {
-    paused = !!on;
-    if (!ctx) return;
-    if (paused) { if (ctx.state === 'running') ctx.suspend(); } else if (ctx.state !== 'running') ctx.resume();
+  /* Stopping and coming back. Two reasons for silence: the game is paused, or its page is out of sight (another app, another
+     tab, the phone locked), whatever screen the game is on. A phone also stops the sound by itself (a call, an alarm, another
+     app's sound: iPhones call that state 'interrupted'), does not always start it again, and may only allow it at a touch. So it
+     is asked for again when the state changes, when the page comes back, and at every touch, click or key until it runs. */
+  let away = false, ran = false, asked = 0;
+  function pause(on) { paused = !!on; if (paused) hush(); else wake(); }
+  function leave(on) { away = !!on; if (away) hush(); else wake(); }
+  function hush() { if (ctx && ctx.state === 'running') quiet(ctx.suspend()); }
+  const quiet = (p) => { if (p && p.catch) p.catch(() => {}); return p; };      // (a phone that says no is asked again at the next touch)
+  function wake() { if (ctx && !paused && !away && ctx.state !== 'running') quiet(ctx.resume()); }
+  /* some iPhones come back saying 'running' with the sound's clock stopped: then off and on again */
+  function check() { clearTimeout(asked); if (!ctx || paused || away) return; const t = ctx.currentTime;
+    asked = setTimeout(() => { if (ctx.state === 'running' && ctx.currentTime === t && !paused && !away) quiet(ctx.suspend()).then(wake, wake); }, 500); }
+  function watch() {
+    if (ctx.startRendering) return;      // (the sound check: play.js --sound renders to a file, stopping as it goes)
+    ctx.addEventListener('statechange', () => { if (ctx.state === 'running') { ran = true; if (paused || away) hush(); } else wake(); });
+    if (ctx.state === 'running') ran = true;
+    const back = () => { leave(document.hidden); check(); };
+    document.addEventListener('visibilitychange', back); W.addEventListener('pageshow', back); W.addEventListener('focus', () => { if (!document.hidden) back(); });
+    for (const e of ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown']) W.addEventListener(e, wake, true);      // (a touch counts as leave to play sound only once the finger is lifted, a mouse when it goes down)
+    leave(document.hidden);
   }
 
   if (MO.on) MO.on('thunder', () => play('thunder', { delay: 1 + Math.random() * 2 }));

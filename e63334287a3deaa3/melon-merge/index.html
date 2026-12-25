@@ -93,7 +93,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 .escore small{display:block;font:800 11px var(--f-u);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
 .escore b{display:block;font:700 clamp(40px,9vw,56px)/1.05 var(--f-d);color:#ffe9c7;text-shadow:0 3px 0 #b4482d;font-variant-numeric:tabular-nums}
 .escore.best b{color:var(--gold);text-shadow:0 3px 0 #a3501b,0 0 24px rgba(255,209,102,.5)}
-@media (max-height:420px){#parade{display:none}.escore{margin-top:8px;padding:6px 14px 8px}.escore b{font-size:34px}#eArt{width:64px;height:64px}}
+@media (max-height:420px){#parade{display:none}#ovStart{align-items:flex-start;padding-top:6px}#ovStart .inner{width:min(560px,100%);margin:0 auto;padding:12px 20px}#ovStart .title{font-size:36px;margin:2px 0}#ovStart .lede{font-size:14.5px;line-height:1.35;margin:4px 0 10px}#ovStart .foot{display:none}.escore{margin-top:8px;padding:6px 14px 8px}.escore b{font-size:34px}#eArt{width:64px;height:64px}}
 .grid4 div{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
 .grid4 b{display:block;font:700 24px/1.1 var(--f-d);font-variant-numeric:tabular-nums}
 .grid4 small{font:800 11px var(--f-u);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
@@ -120,7 +120,7 @@ html:not(.touch) .touch-only{display:none!important}
 .kb-panel .kb-label{font-weight:700}
 .kb-panel .cta,.kb-panel .ghost{font-size:16px}
 </style>
-<script src="/e63334287a3deaa3/stats.js" data-game="melon-merge" defer></script>
+<script src="/e63334287a3deaa3/stats.js" data-game="melon-merge" data-board-touch="#ovPause .inner" defer></script>
 </head>
 <body>
 <div id="app">

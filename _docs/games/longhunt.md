@@ -61,3 +61,7 @@ before. The animals on a finish or a blanket are this game's own models seen fro
 **Nothing it draws changes a shot:** the scope's inside and its marks never change, the trail is drawn only in the
 bullet camera, and nothing in it calls `Math.random`, so the same seed is the same hunt. Workshop parts still change
 the rifle's shape; a finish only covers its wood.
+
+**Recoil spring:** `stepAim()` moves it in steps of a 40th of a second or less. In one long step (a phone under about 21
+frames a second) it swung wider and wider and the scope ended up in the sky. Held sideways, the result's buttons (`.res
+.go`) stick to the bottom of the screen.

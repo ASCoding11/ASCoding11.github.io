@@ -360,10 +360,11 @@
       if (tot >= T.limp.at) this.clutchT = MO.time + 1.4 + Math.random() * 0.6;
       if (tot >= T.down.at && this.downT < 0 && !this.hold && this.perch === undefined) { this.downT = 0; this.path = null; this.cover = null; this.nade = 0; this.svx = this.svz = 0; MO.audio && MO.audio.play('cloth', { x: this.x, y: 0.5, z: this.z, vol: 1 }); }
     }
-    /* a grenade at a place 9 to 26 m off where you still are, if nothing is in the way of the throw. True: he let it go */
+    /* a grenade at a place 9 to 26 m off where you still are, if nothing is in the way of the throw. It is thrown at the floor you stand on
+       (until 24 December 2026 at the ground under it, so on The Battery's roof none could ever reach you; Warzone's practice soldiers still do). True: he let it go */
     lob(tx, tz) {
       const P = MO.player, td = Math.hypot(tx - this.x, tz - this.z); if (!(td > 9 && td < 26 && Math.hypot(P.pos.x - tx, P.pos.z - tz) < 4.5)) return false;
-      const T = MO.clamp(td / 11, 1.0, 1.9), y0 = this.y + 1.6, vx = (tx - this.x) / T, vy = (0.2 - y0) / T + 4.9 * T, vz = (tz - this.z) / T;
+      const T = MO.clamp(td / 11, 1.0, 1.9), y0 = this.y + 1.6, vx = (tx - this.x) / T, vy = ((MO.mp ? 0 : MO.phys.floor(tx, P.pos.y, tz, 0.2)) + 0.2 - y0) / T + 4.9 * T, vz = (tz - this.z) / T;
       let ax = this.x, ay = y0, az = this.z;        // (a house, a high wall): follow the arc in eight steps
       for (let k = 1; k <= 7; k++) { const t = T * k / 8, bx = this.x + vx * t, by = y0 + vy * t - 4.9 * t * t, bz = this.z + vz * t, l = Math.hypot(bx - ax, by - ay, bz - az);
         if (MO.phys.ray(ax, ay, az, (bx - ax) / l, (by - ay) / l, (bz - az) / l, l, hit, true)) { this.noLosT = 0.8; this.windT = 0; return false; } ax = bx; ay = by; az = bz; }        // try again in a moment, from wherever he is by then
@@ -451,7 +452,7 @@
       // --- one of ours to shoot at instead of you (his mark): he stands, turns to him and aims
       let mk = this.mk, md = 0;
       if (mk && mk.alive && this.state === 'combat' && !(this.onto > MO.time && !this.los) && !this.wantDuck && !(this.downT >= 0 && this.downT <= 1.1)) { md = Math.hypot(mk.x - this.x, mk.z - this.z); if (this.los && P.alive && !this.mkPick && md >= d * T.mate.near) mk = null; } else mk = null;
-      const stand = !!mk && !this.los;       // (he was on his way to where he last saw you: he stops to fire, and keeps his route for afterwards)
+      const stand = !!mk && !this.los && !this.climb;       // (he was on his way to where he last saw you: he stops to fire, and keeps his route for afterwards; a man sent up a stair to you keeps going)
       if (mk) { wantAim = true; face = Math.atan2(mk.x - this.x, mk.z - this.z); }
       // --- walk the path
       let sp = 0; const ox = this.x, oz = this.z;

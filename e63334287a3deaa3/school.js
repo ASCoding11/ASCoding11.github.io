@@ -360,6 +360,7 @@
     '.sch-acts button.go{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}' +
     '.sch-acts button:disabled{opacity:.6;cursor:default}' +
     '.sch-msg{font-size:13px;color:var(--ink-2)}.sch-msg.err{color:#c0392b}' +
+    '@media (pointer:coarse){.sch-find input,.sch-form input{font-size:16px}}' +   // an iPhone zooms the page into anything smaller
     '@media (max-width:600px){.sch{padding:12px 14px}.sch-opts{width:100%}.sch-opt{flex:1 1 140px}}';
   document.head.appendChild(css);
 

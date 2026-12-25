@@ -339,6 +339,8 @@
   /* Objectives: a checklist, one at a time (the HUD shows it with the next two). Checked by core.js (OBJ there);
      cash is the reward, paid the moment it is ticked (core.objCash: from D.OBJ_FROM on never less than D.OBJ_SECS seconds of what the shop earns). The early ones come every few seconds on purpose. The save holds
      the place in this list (S.obj), so moving one needs a step in core.js sanitize (S.objV says which order it counts in). */
+  // OBJ_GONE: a goal that only asks you to try something (no pad of its own) goes by, unpaid, once this many pads that come later in the list stand
+  D.OBJ_GONE = 4;
   D.OBJ_SECS = 10; D.OBJ_FROM = 'contract';   // (the goals before that one pay their own figure: the first quarter of an hour is tuned to it)
   D.OBJECTIVES = [
     { id: 'serve1', text: 'Fix your first car (hold E at the bay)', touch: 'Fix your first car (hold USE at the bay)', cash: 10 },

@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
-<link rel="stylesheet" href="/e63334287a3deaa3/kit.css?v=20261223a"> <!-- the Back Room's colours, the bar of tabs and the covers (see kit.css) -->
+<link rel="stylesheet" href="/e63334287a3deaa3/kit.css?v=20261225a"> <!-- the Back Room's colours, the bar of tabs and the covers (see kit.css) -->
 <script src="/e63334287a3deaa3/stats.js" data-game="daily" defer></script>
 <style>
 /* Daily Puzzles: every daily puzzle on one page, with today's status read from each game's daily:<slug> record, in
@@ -68,7 +68,7 @@ h1{margin:0;font:700 clamp(40px,6.4vw,72px)/.95 var(--head);letter-spacing:-.045
 @media (hover:hover){.cv:hover{transform:translateY(-3px);border-color:var(--ink-3)}}
 .cv-body{flex:1;display:flex;flex-direction:column;gap:10px;padding:12px 15px 14px;min-width:0}
 .cv-n{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}   /* the name is on the cover */
-.cv-body .bl{font-size:14px;line-height:1.42;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cv-body .bl{font-size:14px;line-height:1.42;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .st{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:auto}
 .chip{display:inline-flex;align-items:center;gap:6px;font:500 10.5px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;padding:5px 8px;border-radius:999px;border:1px solid var(--line);color:var(--ink-2)}
 .chip.todo::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ink-3)}
@@ -193,7 +193,7 @@ h1{margin:0;font:700 clamp(40px,6.4vw,72px)/.95 var(--head);letter-spacing:-.045
   <p class="foot">Your results stay in this browser. Each puzzle has its own stats and share button. · <a href="/privacy.html">Privacy</a></p>
 </div>
 
-<script src="/e63334287a3deaa3/tabs.js?v=20261217c"></script> <!-- the bar of tabs (kit.css has its look) -->
+<script src="/e63334287a3deaa3/tabs.js?v=20261224b"></script> <!-- the bar of tabs (kit.css has its look) -->
 <script>
 (function(){
 'use strict';
@@ -471,6 +471,6 @@ if(navigator.webdriver)window.__dh={DAILY_GAMES,RETIRED,CATS,render,readRec,stat
 })();
 </script>
 <script src="/analytics/tracker.js" data-site="daily" defer></script>
-<script src="/e63334287a3deaa3/seasons.js" defer></script>
+<script src="/e63334287a3deaa3/seasons.js?v=20261225a" defer></script>
 </body>
 </html>

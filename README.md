@@ -108,6 +108,7 @@ Open only from the admin page.
 - [Threeline](_docs/games/threeline.md) `e63334287a3deaa3/threeline/`: a single-player third-person story action game in five chapters
 - [Stormrig](_docs/games/stormrig.md) `e63334287a3deaa3/stormrig/`: a single-player third-person story action game in five chapters and a Patrol mode
 - [Swaphop](_docs/games/swaphop.md) `e63334287a3deaa3/swaphop/`: a short blocky obby where every jump swaps which blocks are solid
+- [Say Squish!](_docs/games/say-squish.md) `e63334287a3deaa3/say-squish/`: a party game for phones: squeeze into the group photo, for 2 to 8 by link or alone with bots
 - [Wet Paint](_docs/games/wet-paint.md) `e63334287a3deaa3/wet-paint/`: a museum heist: paint fakes and swap them, or play the guard *(long: search it)*
 - [Road Rascals](_docs/games/roadhop.md) `e63334287a3deaa3/roadhop/`: a road-crossing hopper for one player, two on one keyboard, or up to 8 online
 - [Powder Flip](_docs/games/ski.md) `e63334287a3deaa3/ski/`: a single-player freestyle ski game
@@ -197,6 +198,8 @@ What each part of the site is, in the order it was written.
 - `e63334287a3deaa3/flex.js` [notes](_docs/site/flex.md): the rank-up share card
 - `e63334287a3deaa3/netrelay.js` [notes](_docs/site/netrelay.md): the game relay for online games (with `colyseus.js` and `netrelay-config.js`)
 - `e63334287a3deaa3/netsmooth.js` [notes](_docs/site/netsmooth.md): smooth movement for other players in the online games
+- `e63334287a3deaa3/soundback.js` [notes](_docs/site/soundback.md): game sound that comes back after a player leaves the app and returns
+- `e63334287a3deaa3/earlytap.js` [notes](_docs/site/earlytap.md): taps on a game's menu count while the game is still loading
 - `e63334287a3deaa3/autores.js` [notes](_docs/site/autores.md): automatic resolution for the 3D games, so they stay smooth on school laptops
 - `e63334287a3deaa3/loadscreen.js` [notes](_docs/site/loadscreen.md): the shared loading screen for the big games
 - `e63334287a3deaa3/lockerkit.js` [notes](_docs/site/lockerkit.md): the shared Locker for a game's looks

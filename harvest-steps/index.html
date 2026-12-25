@@ -16,6 +16,7 @@
 <meta property="og:image:width" content="1920">
 <meta property="og:image:height" content="1200">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="script" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" fetchpriority="low">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
@@ -34,7 +35,7 @@ button,select,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--holo);outline-offset:2px}
 
 .top{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;padding:14px 28px;border-bottom:1px solid var(--line)}
-.brand b{display:block;font-family:var(--sans);font-weight:600;letter-spacing:.14em;font-size:17px}
+.brand h1{margin:0;font-family:var(--sans);font-weight:600;letter-spacing:.14em;font-size:17px}
 .brand span{display:block;font-family:var(--mono);color:var(--holo);font-size:11px;letter-spacing:.32em}
 .brand small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--ink-2);margin-top:2px}
 .crumb{justify-self:center;font-family:var(--mono);font-size:13px;letter-spacing:.08em;color:var(--ink-2);text-align:center}
@@ -211,15 +212,16 @@ pre{background:#030d11;border:1px solid var(--line);border-radius:8px;padding:14
   .hint{display:none}
 }
 @media (prefers-reduced-motion: reduce){ .tab,.seq button{transition:none} }
+/* 16px, so an iPhone doesn't zoom the page when you tap a menu */
+@media (pointer:coarse){select{font-size:16px!important}}
 </style>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <link rel="icon" href="/icons/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 </head>
 <body>
 <header class="top">
-  <div class="brand"><b>HARVEST STEPS</b><span>FOOTSTEP POWER</span><small>CONCEPT ENGINEERING</small></div>
+  <div class="brand"><h1>HARVEST STEPS</h1><span>FOOTSTEP POWER</span><small>CONCEPT ENGINEERING</small></div>
   <div class="crumb"><a href="../engineering/">← Engineering projects</a><b>HARVEST MAT</b> / KINETIC FLOOR TILE FOR THE UNION SQUARE GREENMARKET</div>
   <div class="rev">● CONCEPT STUDY <span>REV 01</span></div>
 </header>
@@ -611,13 +613,20 @@ void loop() {
   <span>CONCEPT DESIGN · NOT FIELD-TESTED</span>
 </footer>
 
+<!-- After the page's text and panels, so a slow phone shows them while the 3D library is still on its way (fetched early by the preload in the head). -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (function(){
 'use strict';
 const $ = id => document.getElementById(id);
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const ease = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
-const fmt = (v, d = 0) => v.toLocaleString('en-US', {minimumFractionDigits: d, maximumFractionDigits: d});
+// One formatter per number of decimals, kept: making a new one for every number, on every frame, was the page's slowest part.
+const fmts = {};
+const fmt = (v, d = 0) => (fmts[d] || (fmts[d] = new Intl.NumberFormat('en-US', {minimumFractionDigits: d, maximumFractionDigits: d}))).format(v);
+// For readouts written on every frame: only touches the page when the words change.
+const said = {};
+const say = (id, t) => { if (said[id] !== t) { said[id] = t; $(id).textContent = t; } };
 
 /* ---------------- Physics model (shared by every tab) ---------------- */
 const P = {mass: 70, travel: 6, eDrive: 0.85, eGen: 0.75, eElec: 0.85, visitors: 60000, spv: 60, price: 0.29};
@@ -855,20 +864,20 @@ function updateSequence(t) {
   const contact = t >= 1.0 && t < 4.6;
   let force = 0; if (contact) { const k = (t - 1.0) / 3.6; force = P.mass * 9.81 * (k < 0.15 ? 1.15 * ease(k / 0.15) : k < 0.85 ? 1.0 + 0.15 * Math.max(0, 1 - (k - 0.15) / 0.1) : 1 - ease((k - 0.85) / 0.15)); }
   const eFrac = lookup(cumW, t) / cumW[N_SAMP];
-  $('tTravel').textContent = (P.travel * p).toFixed(1) + ' mm';
-  $('tForce').textContent = fmt(force) + ' N';
-  $('tRpm').textContent = fmt(o * 760) + ' rpm';
-  $('tClutch').textContent = (t >= 1.0 && t < 3.2) ? 'DRIVING' : 'FREE';
-  $('tEnergy').textContent = (m.elec * eFrac).toFixed(2) + ' J';
-  $('tBus').textContent = t > 5.2 && t < 6.6 ? '24.0 V ▲' : '24.0 V';
-  $('tWalker').textContent = P.mass + ' kg';
+  say('tTravel', (P.travel * p).toFixed(1) + ' mm');
+  say('tForce', fmt(force) + ' N');
+  say('tRpm', fmt(o * 760) + ' rpm');
+  say('tClutch', (t >= 1.0 && t < 3.2) ? 'DRIVING' : 'FREE');
+  say('tEnergy', (m.elec * eFrac).toFixed(2) + ' J');
+  say('tBus', t > 5.2 && t < 6.6 ? '24.0 V ▲' : '24.0 V');
+  say('tWalker', P.mass + ' kg');
   let cur = 0; SEQ.forEach((s, i) => { if (t >= s.t) cur = i; });
   [...seqEl.children].forEach((li, i) => li.classList.toggle('on', i === cur));
   setCaption('T+' + t.toFixed(1), SEQ[cur].name, SEQ[cur].d);
-  $('clock').textContent = t.toFixed(1) + ' / ' + DUR.toFixed(1) + ' s';
+  say('clock', t.toFixed(1) + ' / ' + DUR.toFixed(1) + ' s');
   $('scrub').value = Math.round(t / DUR * 1000);
 }
-function setCaption(code, title, text) { $('capCode').textContent = code; $('capTitle').textContent = title; $('capText').textContent = text; }
+function setCaption(code, title, text) { say('capCode', code); say('capTitle', title); say('capText', text); }
 
 /* ---------------- Blueprint ---------------- */
 let explode = 0.65, selected = null;
@@ -1024,9 +1033,9 @@ function updateMarketCounters() {
   const h = mT / M_DUR * 10, frac = arrived(h), m = model(), vis = P.visitors * frac, steps = vis * P.spv, kwh = steps * m.elec / 3.6e6;
   const hh = 8 + Math.floor(h), mm = Math.floor((h % 1) * 60);
   const clockTxt = (hh > 12 ? hh - 12 : hh) + ':' + String(mm).padStart(2, '0') + (hh >= 12 ? ' pm' : ' am');
-  $('mTime').textContent = clockTxt; $('mShoppers').textContent = fmt(vis); $('mSteps').textContent = fmt(steps);
-  $('mEnergy').textContent = kwh.toFixed(2) + ' kWh'; $('mPhones').textContent = fmt(kwh * 1000 / PHONE_WH); $('mValue').textContent = '$' + (kwh * P.price).toFixed(2);
-  $('mClock').textContent = clockTxt + ' / 6:00 pm'; $('mScrub').value = Math.round(mT / M_DUR * 1000);
+  say('mTime', clockTxt); say('mShoppers', fmt(vis)); say('mSteps', fmt(steps));
+  say('mEnergy', kwh.toFixed(2) + ' kWh'); say('mPhones', fmt(kwh * 1000 / PHONE_WH)); say('mValue', '$' + (kwh * P.price).toFixed(2));
+  say('mClock', clockTxt + ' / 6:00 pm'); $('mScrub').value = Math.round(mT / M_DUR * 1000);
   if (tab === 'market') setCaption('MARKET DAY · ' + clockTxt.toUpperCase(), 'Scenario ' + ({6: 'A', 60: 'B', 400: 'C'})[P.spv] + ': ' + kwh.toFixed(2) + ' kWh so far', 'Schematic, not to scale. Mat positions to be set by a day of hand counts.');
 }
 
@@ -1111,6 +1120,9 @@ function resize() {
   if (tab === 'physics') drawChart();
 }
 window.addEventListener('resize', resize);
+// Scrolled past the 3D view (a phone's panels sit under it): the clock and readouts carry on, the drawing waits.
+let stageSeen = true;
+if (window.IntersectionObserver) new IntersectionObserver(es => { stageSeen = es[es.length - 1].isIntersecting; }).observe(stage);
 let last = performance.now();
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
@@ -1124,7 +1136,7 @@ function frame(now) {
     if (mPlaying) { mT += dt * mSpeed; if (mT >= M_DUR) mT = 0; }
     updateMarket(mT, dt);
   }
-  if (tab === 'sequence' || tab === 'blueprint' || tab === 'market') { applyCam(dt); renderer.render(scene, camera); }
+  if (tab === 'sequence' || tab === 'blueprint' || tab === 'market') { applyCam(dt); if (stageSeen) renderer.render(scene, camera); }
   requestAnimationFrame(frame);
 }
 buildMats(); refreshPhysics(); select(null);

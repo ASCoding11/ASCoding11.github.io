@@ -325,6 +325,52 @@ async function shopTests() {
   }
 }
 
+// ---- sound that comes back, and turning the phone: tycoon.js in a page made of plain objects, with its own clock
+{
+  const vm = require('vm'), src = require('fs').readFileSync(__dirname + '/tycoon.js', 'utf8');
+  function page(o) {
+    let now = 0; const due = [], on = {}, add = to => (k, f) => { (on[to + k] = on[to + k] || []).push(f); };
+    const win = { innerWidth: 390, innerHeight: 664, addEventListener: add('w:'), document: { hidden: false, addEventListener: add('d:') }, visualViewport: { addEventListener: add('v:') } };
+    vm.runInContext(src, vm.createContext({ window: win, setTimeout: (f, ms) => { const t = { at: now + ms, f }; due.push(t); return t; }, clearTimeout: t => { const i = due.indexOf(t); if (i >= 0) due.splice(i, 1); } }));
+    const P = { win, T: win.Tycoon, fire: k => (on[k] || []).forEach(f => f({})), ctx: null, made: 0, quiet: false, log: [],
+      go: ms => { const end = now + ms; for (;;) { due.sort((a, b) => a.at - b.at); if (!due.length || due[0].at > end) break; const t = due.shift(); if (P.ctx && P.ctx.state === 'running' && !P.ctx.froze) P.ctx.currentTime += (t.at - now) / 1000; now = t.at; t.f(); } if (P.ctx && P.ctx.state === 'running' && !P.ctx.froze) P.ctx.currentTime += (end - now) / 1000; now = end; } };
+    const act = { then(f) { f(); return act; }, catch() { return act; } };
+    P.start = () => { P.made++; P.ctx = { state: o && o.born || 'running', currentTime: 0, froze: false, refuse: false,
+      suspend() { P.log.push('suspend'); if (this.state !== 'interrupted') this.state = 'suspended'; return act; }, resume() { P.log.push('resume'); if (!this.refuse) { this.state = 'running'; this.froze = false; } return act; } }; };
+    P.snd = P.T.sound({ ctx: () => P.ctx, start: P.start, quiet: () => P.quiet }); return P;
+  }
+  let p = page(); p.fire('d:visibilitychange'); p.go(3000); ok(!p.made, 'sound: nothing starts before a tap');
+  p.fire('w:pointerdown'); p.fire('w:pointerup'); p.fire('w:click'); ok(p.made === 1 && p.ctx.state === 'running', 'sound: the first tap starts it, once');
+  p.win.document.hidden = true; p.fire('d:visibilitychange'); ok(p.ctx.state === 'suspended', 'sound: it stops while the page is hidden'); p.go(5000); p.fire('w:pointerdown'); ok(p.ctx.state === 'suspended', 'sound: and stays stopped');
+  p.win.document.hidden = false; p.fire('d:visibilitychange'); ok(p.ctx.state === 'running', 'sound: it is back when the page is');
+  // an iPhone's "interrupted": a call, Siri, another app. Asked too early it says no; it is asked again, and inside the next tap
+  p.ctx.state = 'interrupted'; p.ctx.refuse = true; p.fire('d:visibilitychange'); p.go(200); ok(p.ctx.state === 'interrupted', 'sound: too early'); p.ctx.refuse = false; p.go(200); ok(p.ctx.state === 'running', 'sound: asked again a moment later');
+  p.ctx.state = 'interrupted'; p.ctx.refuse = true; p.fire('w:focus'); p.go(9000); p.ctx.refuse = false; p.fire('w:touchend'); ok(p.ctx.state === 'running', 'sound: and at the next tap');
+  // it says it runs and its clock stands still
+  p.go(2000); p.ctx.froze = true; p.log.length = 0; p.fire('w:focus'); p.go(1000); ok(p.log.join().startsWith('suspend,resume') && !p.ctx.froze, 'sound: one that only says it runs is started again (' + p.log + ')');
+  p.go(3000); p.log.length = 0; for (let i = 0; i < 30; i++) { p.fire('w:pointerdown'); p.go(50); p.fire('w:pointerup'); p.fire('w:click'); p.go(200); } ok(!p.log.length, 'sound: tapping away never touches one that is fine');
+  p.quiet = true; p.snd.check(); ok(p.ctx.state === 'suspended', 'sound: quiet while an ad plays'); p.fire('w:click'); ok(p.ctx.state === 'suspended', 'sound: a tap on the ad does not start it'); p.quiet = false; p.snd.check(); ok(p.ctx.state === 'running', 'sound: and back after it');
+  p.T.stale = true; p.snd.check(); p.fire('w:pointerdown'); ok(p.ctx.state === 'suspended', 'sound: a tab that was taken over stays quiet');
+  for (const g of ['motherlode', 'heartwood', 'gearhead']) { const G = require('fs').readFileSync(__dirname + '/' + g + '/js/game.js', 'utf8'), A = require('fs').readFileSync(__dirname + '/' + g + '/js/audio.js', 'utf8');
+    ok(/T\.sound\(\{ ctx: \w+\.ctx, start: \w+\.\w+, quiet:/.test(G) && !/ctx\.(resume|suspend)\(/.test(A), g + ': its sound is looked after by tycoon.js'); ok(/T\.onSize\(/.test(G) && !/addEventListener\('resize'/.test(G), g + ': so is turning the phone'); }
+
+  // turning: the first resize still has the old height, the right one comes without a word
+  p = page(); const sizes = []; p.T.onSize(() => sizes.push(p.win.innerWidth + 'x' + p.win.innerHeight)); p.win.innerWidth = 844; p.fire('w:resize'); p.go(250); p.win.innerHeight = 342; p.go(3000); ok(sizes.join() === '844x664,844x342', 'turning: looked at again until the size is right (' + sizes + ')');
+  p.fire('w:orientationchange'); p.go(3000); p.fire('v:resize'); ok(sizes.length === 2, 'turning: nothing is drawn again for the same size');
+  ok(p.T.low(), 'low: a phone sideways'); p.win.innerWidth = 320; p.win.innerHeight = 460; ok(!p.T.low(), 'low: not a short phone held upright'); p.win.innerWidth = 1366; p.win.innerHeight = 700; ok(!p.T.low(), 'low: not a laptop');
+}
+
+// hidden things are not placed; the ones that show are always where three.js would have put them (one number stands for a matrix)
+{ const T = require('./tycoon.js'), M = v => ({ v: v || 0, copy(m) { this.v = m.v; }, multiplyMatrices(a, b) { this.v = a.v + b.v; } });
+  class O3 { constructor(x) { this.x = x || 0; this.visible = this.matrixAutoUpdate = this.matrixWorldAutoUpdate = true; this.matrix = M(); this.matrixWorld = M(); this.children = []; this.parent = null; this.n = 0; }
+    add(o) { o.parent = this; this.children.push(o); return o; } updateMatrix() { this.n++; this.matrix.v = this.x; this.matrixWorldNeedsUpdate = true; } updateMatrixWorld() { throw new Error('three.js did it itself'); } }
+  class Scene extends O3 {} class Cam extends O3 { updateMatrixWorld(force) { this.own = force; } }
+  const s = new Scene(), a = s.add(new O3(5)), b = a.add(new O3(2)), c = b.add(new O3(1)), cam = s.add(new Cam(3)), still = b.add(new O3(4)); still.matrixAutoUpdate = false; still.matrix.v = 4; T.skipHidden(s); s.updateMatrixWorld();
+  ok(c.matrixWorld.v === 8 && still.matrixWorld.v === 11 && cam.own === true, 'hidden: what shows is placed, a camera in its own way');
+  b.visible = false; a.x = 50; const was = c.n; s.updateMatrixWorld(); ok(a.matrixWorld.v === 50 && c.n === was, 'hidden: what is hidden costs nothing');
+  b.visible = true; s.updateMatrixWorld(); ok(c.matrixWorld.v === 53 && still.matrixWorld.v === 56, 'hidden: and it is in its new place in the frame it comes back');
+  for (const f of ['heartwood/js/world.js', 'gearhead/js/game.js']) ok(/skipHidden\(scene\)/.test(require('fs').readFileSync(__dirname + '/' + f, 'utf8')), 'hidden: ' + f); }
+
 shopTests().catch(e => { fails++; n++; console.log('FAIL shop tests threw', e); }).then(() => {
 console.log(fails ? fails + ' of ' + n + ' tycoon tests failed' : 'all ' + n + ' tycoon tests passed');
 process.exit(fails ? 1 : 0);

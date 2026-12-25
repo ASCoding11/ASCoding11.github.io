@@ -35,7 +35,7 @@
  * miners alone add nothing whenever something else is the slowest part of a mine.
  *
  * THE GOLDEN HEADFRAME (D.TOWER, S.tower = its floors): the goal that never runs out, open once every mine is. Each floor is
- * +10% on every sale, for good: it is never reset by cashing in.
+ * +10% on every sale, every fifth one +75% (towerAdd), for good: it is never reset by cashing in.
  *
  * STAR POWERS (D.POWERS, S.pow = {id: level}): permanent upgrades bought with Stars. S.stars is every Star ever earned
  * and always counts for income; starsLeft() = S.stars - the price of the power levels owned, so nothing is stored twice.
@@ -58,7 +58,7 @@
   var T = root.Tycoon || (typeof require === 'function' ? require('../../tycoon.js') : null);
   var D = root.MLData || (typeof require === 'function' ? require('./data.js') : null);
   var Daily = root.TycoonJobs || (typeof require === 'function' ? require('../../tycoon-jobs.js') : null), Jobs = root.MLJobs || (typeof require === 'function' ? require('./jobs.js') : null);
-  var Dig = root.MLDig || (typeof require === 'function' ? require('./dig.js') : null);
+  var Dig = root.MLDig || (typeof require === 'function' ? require('./dig.js') : null), Vein = root.MLVein || (typeof require === 'function' ? require('./vein.js') : null);
   var PERKS = ['x2', 'auto', 'speed', 'storage', 'offline', 'lift', 'mega', 'crew1', 'crew2', 'crew3'];
   var TRIP = 2 * D.SHAFT.walk + D.SHAFT.dig;
 
@@ -261,7 +261,7 @@
     // a mine finished once (all shafts built) pays D.FULL more itself, and all the others D.FULL_ALL more for each such mine, for good
     function fullMult(m) { var n = 0, k; for (k in S.full) if (k !== MD(m).id) n++; return (S.full[MD(m).id] ? 1 + D.FULL : 1) * (1 + D.FULL_ALL * n); }
     core.isFull = function (m) { return !!S.full[MD(m).id]; };
-    function towerMult() { return Math.pow(1 + D.TOWER.per, S.tower); }
+    function towerMult() { var b = Math.floor(S.tower / D.TOWER.step); return Math.pow(1 + D.TOWER.per, S.tower - b) * Math.pow(1 + D.TOWER.big, b); }
 
     // Steady rate of one mine's chain, $ of ore a second before saleMult. all: count every part as running (as if it
     // had a manager); otherwise only parts with a manager (or everything with Auto-Run) count.
@@ -295,7 +295,7 @@
     // the "$/s" on the counter is what the mine makes now: not what it made while you were away, nor a time skip
     function earn(cash, m, why) {
       cash = pos(cash); if (!cash) return 0;
-      S.cash += cash; S.runEarn += cash; S.starEarn += cash; S.totalEarn += cash; if (why !== 'away' && why !== 'skip') ringAcc += cash;
+      S.cash += cash; S.runEarn += cash; S.starEarn += cash; S.totalEarn += cash; if (why !== 'away' && why !== 'skip' && why !== 'vein') ringAcc += cash;
       return cash;
     }
 
@@ -547,7 +547,7 @@
       if (S.fore.L > 0 && S.fore.on) { foreT += dt; if (foreT >= D.HELP.fore.every[S.fore.L - 1]) { foreT = 0; foremanAct(); } }
       if (S.plan.L > 0 && S.plan.on) { planT += dt; if (planT >= 0.5) { planT = 0; plannerAct(); } }
       if (S.boosts.length) useBoosts(dt);
-      core.jobs.tick(dt); core.dig.tick(dt);
+      core.jobs.tick(dt); core.dig.tick(dt); core.vein.tick(dt);
       ringT += dt;
       if (ringT >= 1) { ring.push(ringAcc); ringAcc = 0; ringT -= 1; if (ring.length > 10) ring.shift(); }
       checkT += dt;
@@ -697,6 +697,8 @@
     core.mineCost = function (m) { return MD(m) ? (S.oldRun === 1 && MD(m).old || S.oldRun === 2 && MD(m).mid || MD(m).cost) * dealMult() : 0; };
     // The Golden Headframe: the next floor's price (0 until every mine is open, or at the very top), and buying it.
     core.towerOpen = function () { return S.tower > 0 || S.mines.every(function (M) { return M.open; }); };
+    core.towerAdd = function (n) { return n % D.TOWER.step ? D.TOWER.per : D.TOWER.big; };   // what floor n adds to every sale
+    core.towerNext = function () { var n = S.tower + 1, b = core.towerAdd(n) > D.TOWER.per; return { kind: 'tower', text: b ? 'Headframe {n}, +{p}%: {c}' : 'Headframe floor {n}: {c}', n: n, c: core.towerCost(), p: Math.round(core.towerAdd(n) * 100) }; };   // the goal box's words
     core.towerCost = function () { return core.towerOpen() && S.tower < D.TOWER.max ? T.cost(D.TOWER.c0, D.TOWER.g, S.tower + 1) : 0; };
     core.buyTower = function () {
       var c = core.towerCost(); if (!c || S.cash < c) return false;
@@ -813,7 +815,7 @@
     // full the bar is; buyTower pays the reward).
     core.goal = function () {
       if (S.goal < D.GOALS.length) return D.GOALS[S.goal];
-      var tc = core.towerCost(); if (tc && (S.tower > 0 || S.mines.every(function (M, m) { return M.shafts.length >= D.MINES[m].shafts; }))) return { id: 'tower' + S.tower, text: 'Headframe floor {n}: {c}', kind: 'tower', n: S.tower + 1, c: tc, at: Math.min(1, S.cash / tc), pay: 60, min: 0, endless: true };
+      var tc = core.towerCost(); if (tc && (S.tower > 0 || S.mines.every(function (M, m) { return M.shafts.length >= D.MINES[m].shafts; }))) return Object.assign(core.towerNext(), { id: 'tower' + S.tower, at: Math.min(1, S.cash / tc), pay: 60, min: 0, endless: true });
       var k = S.goal - D.GOALS.length;
       return { id: 'earn' + k, text: 'Earn {c} in all', kind: 'earn', n: earnGoal(k), pay: 60, min: 0, endless: true };
     };
@@ -924,6 +926,7 @@
       emit({ k: 'away', sec: sec, cash: cash, cap: cap, capped: capped });
       return { sec: sec, cash: cash, cap: cap, capped: capped, boost: on };
     };
+    core.earnVein = function (m, sec) { return sec > 0 ? earn(core.cashFor(sec, true), m, 'vein') : 0; };
     core.touch = seen;
     core.setPerks = function (p) { p = p || {}; PERKS.forEach(function (k) { perks[k] = !!p[k]; }); emit({ k: 'perks', perks: perks }); return perks; };
     core.addBoost = function (id, mult, seconds) {
@@ -958,6 +961,7 @@
     Object.defineProperty(core, 'redeemed', { get: function () { return S.redeemed.slice(); } });
     core.jobs = Jobs(core, Daily, emit);   // the three jobs a day; they listen to the events above
     core.dig = Dig(core, emit);            // the dig under the mine
+    core.vein = Vein(core, emit);          // the gold veins
     core.save = function () { S.glen = D.GOALS.length; S.gid = S.goal < D.GOALS.length ? D.GOALS[S.goal].id : ''; return S; };
     return core;
   }

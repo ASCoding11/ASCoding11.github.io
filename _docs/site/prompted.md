@@ -23,3 +23,7 @@ has two WebP copies beside it, `preview-1280.webp` and `preview-1920.webp`, whic
 **Deadlines:** when a date in `schools.js` turns out to be wrong, correct it there and add the old date to its
 `fixes` list: `tidy()` in the page then corrects the copies already saved in students' browsers and tells them
 (`sayFixed`).
+
+**Phones:** the Add schools search (`.lib-top`) sticks to the top of the dialog only on tall, wide screens: on an
+upright phone and on anything up to 560 px high (a phone held sideways) it scrolls away with the list, or it would
+cover it. Every box you type in is 16px on touch screens, so an iPhone does not zoom the page.

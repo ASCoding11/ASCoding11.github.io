@@ -221,7 +221,11 @@ at the top, so you always see your character.
   the box stays low enough to leave the words of the pad you stand at clear.
 - **The arrow** (`core.goal`) stays with what it said until you get there, it is no use any more, or something that
   matters more comes up (a pad you can finish, money to collect, a slacker); a full machine calls you back only once
-  it has room for 8, and with a line at the counter and 5 pieces on the shelf it keeps you serving.
+  it has room for 8, and with a line at the counter and 5 pieces on the shelf it keeps you serving, until there is a cashier.
+  From then on it takes turns: when you have sold what you carried it leads to the trees for an armful (`woods` in
+  `plan`), then to the machines, then back to the counter. Until December 2026 it kept a player with a full shelf at the
+  counter for good, 99% of a late visit. In ten minutes on saves of days 5, 7 and 11 somebody who follows it makes x1.9,
+  x2.1 and x1.4 of what doing nothing brings (x1.6, x1.4 and x1.1 before); the days the areas open are the same.
 - **Labels.** Kept few on purpose. The pad you stand at also says what its next level does ("Your axe hits 45%
   harder"), as do the rows of the Crew panel: `DOES` in `game.js` has a line for every kind of pad (a new kind needs
   one, in both languages) and `core.adds(id)` works out the numbers. Every pad has a picture painted on it (`PICT`
@@ -374,7 +378,11 @@ at the top, so you always see your character.
   with the ad button under them. Bottom: the walking hint, and `#act`, one column for whatever you can do where you
   stand (the pad's button, which also rings the log run's bell; the seeds and the two orders to choose from,
   `#picks`; the count of a log run; Buy now / Get cash), which pushes the hint aside and sits above the goal pill on
-  a phone. A drag that starts on one of its buttons still walks (`tappable`).
+  a phone. A drag that starts on one of its buttons still walks (`tappable`), and a second finger on the picture never
+  takes the walk over. Sideways (wider than high and at most 520 px high, never the height alone) a banner hangs in
+  the gap between the cash and the buttons; under 300 px high (an iPhone SE) there is a smaller goal box and every
+  card's main button is in sight without scrolling. Edge arrows and bubbles keep clear of the notch (`NOTCH`) and of
+  the HUD boxes. Checked from 412×785 down to 320×460 upright and from 932×382 down to 568×268 sideways.
 - **Shop.** The gem Shop button (`#bShop`, `data-tycoon-shop`), the "+" by the cash, and Buy now / Get cash show
   only when `TycoonShop.available()` says so (see "Tycoon perks" under `cosmetics.js`). **Buy now:** standing on a
   pad you can't afford, `TycoonShop.quickOffer(short)` picks the smallest cash product that covers it and one small

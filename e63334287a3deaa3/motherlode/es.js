@@ -248,10 +248,11 @@
     'Crystal echo: every 10th sale pays 3 times as much.': 'Eco de cristal: una de cada 10 ventas paga 3 veces más.', 'Echo x{n}!': '¡Eco x{n}!',
     // the Golden Headframe
     'Golden Headframe': 'Torre Dorada', 'GOLDEN HEADFRAME': 'TORRE DORADA', 'Floor {n}: all income +{p}%, for good': 'Piso {n}: +{p}% de ingresos, para siempre', 'Golden Headframe: floor {n}': 'Torre Dorada: piso {n}',
-    'Headframe floor {n}: {c}': 'Torre, piso {n}: {c}', 'Floor {n}': 'Piso {n}', 'All income +{p}%, for good. It stays when you cash in.': '+{p}% de ingresos, para siempre. Se queda cuando canjeas.',
+    'Headframe floor {n}: {c}': 'Torre, piso {n}: {c}', 'Headframe {n}, +{p}%: {c}': 'Torre {n}, +{p}%: {c}', 'Floor {n}: income +{p}%. Floor {k}: +{q}%': 'Piso {n}: +{p}% ingresos. Piso {k}: +{q}%', 'Floor {n}': 'Piso {n}', 'All income +{p}%, for good. It stays when you cash in.': '+{p}% de ingresos, para siempre. Se queda cuando canjeas.',
     'Build floor {n} for {c}': 'Construir el piso {n} por {c}', 'Open every mine first': 'Primero abre todas las minas', 'Now: income x{x}': 'Ahora: ingresos x{x}',
-    'Every floor is +{p}% on all income, for good. It never runs out, and it stays when you cash in.': 'Cada piso suma +{p}% a todos los ingresos, para siempre. Nunca se acaba y se queda cuando canjeas.',
+    'Every floor is +{p}% on all income, and every {k}th is +{q}%, for good. It never runs out, and it stays when you cash in.': 'Cada piso suma +{p}% a todos los ingresos y cada {k}.º, +{q}%, para siempre. Nunca se acaba y se queda cuando canjeas.',
     // today's jobs (js/jobs.js; the words every tycoon game shares are in ../tycoon-jobs.js)
+    'Shaft {n} hit gold!': '¡Oro en el pozo {n}!', 'Tap the gold to crack it open. The bright spot counts three times.': 'Toca el oro para abrirlo. El punto brillante vale por tres.', 'Crack it open: it pays {n} minutes of income.': 'Ábrelo: paga {n} minutos de ingresos.',
     'Crack {n} crystals': 'Rompe {n} cristales', 'A crystal glows in the rock of one of your shafts. Tap it until it breaks, then find the next one.': 'Un cristal brilla en la roca de uno de tus pozos. Tócalo hasta que se rompa y busca el siguiente.',
     'Crack {n} crystals in {m}': 'Rompe {n} cristales en {m}', 'Go to that mine and look for the crystal glowing in the rock. Tap it until it breaks.': 'Ve a esa mina y busca el cristal que brilla en la roca. Tócalo hasta que se rompa.',
     'Crack {n} crystals in a row': 'Rompe {n} cristales seguidos', 'Break each one within {s} seconds of the last. Too slow and the count starts again.': 'Rompe cada uno antes de {s} segundos desde el anterior. Si tardas más, la cuenta vuelve a empezar.',

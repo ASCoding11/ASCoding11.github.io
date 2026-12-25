@@ -395,6 +395,7 @@
     '.onl-meav{display:inline-flex;flex:none;line-height:0}.onl-meav:empty{display:none}' +
     '.onl-tier{display:inline-flex;align-items:center;gap:6px;min-width:0;font-size:13px;color:var(--ink-2)}.onl-tier:empty{display:none}' +
     '.onl-find{margin:0 0 8px}.onl-find input{width:100%;box-sizing:border-box;min-height:38px;padding:7px 12px;border-radius:10px;border:1px solid var(--line,#2a3442);background:var(--panel-2,rgba(255,255,255,.04));color:inherit;font:inherit;font-size:15px}' +
+    '@media (pointer:coarse){.onl-find input{font-size:16px}}' +   // an iPhone zooms the page into anything smaller
     '.onl-nomatch{margin:4px 2px;font-size:14px;color:var(--ink-2,#9aa4b2);grid-column:1/-1}' +
     '.onl-more{grid-column:1/-1}.onl-more .onl-b{width:100%}' +
     '.onl-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;max-height:252px;overflow:auto}' +
@@ -609,7 +610,8 @@
     var after = party || head;
     if (after && after.parentNode) after.parentNode.insertBefore(sec, after.nextSibling); else document.body.appendChild(sec);
     // The phone page spaces its panels with a bottom margin instead of section padding.
-    if (party) { var mb = getComputedStyle(party).marginBottom; if (parseFloat(mb) > 0) { sec.style.paddingTop = '0'; sec.style.marginBottom = mb; } }
+    // Asked just before the next picture is drawn: asking right away has the whole page's styles worked out an extra time.
+    if (party) requestAnimationFrame(function () { var mb = getComputedStyle(party).marginBottom; if (parseFloat(mb) > 0) { sec.style.paddingTop = '0'; sec.style.marginBottom = mb; } });
   }
   place();
   function say(t, err) { $msg.textContent = t || ''; $msg.classList.toggle('err', !!err); }

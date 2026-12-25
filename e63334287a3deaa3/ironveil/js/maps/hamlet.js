@@ -210,6 +210,7 @@
       planes = [0, 1, 2].map((i) => ({ g: PR.plane(S), t: 3 + i * 7, on: false, hit: false, vy: 0, x: 0, z: 0, y: 0, dx: 0, dz: 1 }));
     },
     exitLabel: 'Rally',
+    lean: () => (MO.mission.state_().holding ? 0.25 : 1),      // (squad.js: the last hold is not won by standing still)
     marks: (M) => [{ x: SUP.x + 0.4, z: SUP.z, y: 1.7, label: MO.T('Ammunition'), opt: true, get hide() { return !M.state_().holding; } }],
     objective: (M) => (M.done < 3 ? { title: ['Spike the gun in the farmyard', 'Spike the gun in the orchard', 'Spike the gun by the church'][M.done], count: 'Guns', done: M.done, total: 3 }
       : { title: M.state_().holding ? 'Hold the rally point' : 'Reach the rally point' }),
