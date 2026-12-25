@@ -146,10 +146,12 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
     design studio, engine plant, wind tunnel, motor museum, gigaplant and, last, the Grand Arena (stands with a
     crowd, a gate with two towers and a gold cup over the sign).
   - **Grand Cups** (`D.CUP`), the goal that never runs out: once the Grand Arena stands, its pad sells the next cup:
-    four that lead up (`first`), then 500ac x 1.18 a cup, about one a visit (until `D.BAL` 5 it was 11.2ac x 1.4, six
+    four that lead up (`first`), then 500ac x 1.1 a cup, about one a visit (until `D.BAL` 5 it was 11.2ac x 1.4, six
     in one visit; a company begun under those prices keeps whichever is lower, `was` and `S.midRun` 3). Each has a
-    name and a colour (`D.CUPS`, twelve, then again as II, III). Each adds 10% to all income for good and is kept when
-    you found a new company (`S.cups`); the arena's board and trophies count them.
+    name and a colour (`D.CUPS`, twelve, then again as II, III). Each adds 20% to all income for good and is kept when
+    you found a new company (`S.cups`); the arena's board and trophies count them. Until 25 December 2026 a cup added
+    10% and cost 1.18 times the last: the bot below won 11 in 20 days, with every other visit empty; now 16 to 18 in 20 days
+    and 60 in 42, and never more than three visits in a row without one or a new building.
   - Departments:
     - Service: bays and jobs.
     - Restoration: 5 stages, each buys its parts when it starts. Keep the car or send it to the showroom. Do every
@@ -322,7 +324,7 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
       the dot is about has one too. Cars, Dealer, Contracts, Awards and Settings are panel tabs behind Menu.
     - Under the cash card, a gold "New company: x1.6 income" chip (`#found`; players never read "found", which
       children take for "discovered") appears once founding a new company is worth it (`core.foundInfo().worth`: the
-      bonus would at least double, `D.WORTH`, or everything is built); it glows deeper orange when the jump is x3 or
+      bonus would at least double, `D.WORTH`, or grow by half once this company has stopped, `D.STALL`); it glows deeper orange when the jump is x3 or
       more, opens the Founder tab, hides at the wheel, and a one-time "New company ready" banner announces it.
     - The Business panel has "Where the money comes from": one bar per department (Garage, Dealership, Collector
       gallery, Parts works, then each division) with its income a second and share (`core.incomeBy`, a slow
@@ -387,6 +389,13 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
     the arena comes on day 3.3. What each pass is worth is in `shop/PRICING.md`; measure again after changing a
     cost, a division or a pass.
 
+    The figures above are from before 25 December 2026, when the game began to suggest a new company to one that has
+    stopped (`D.STALL`, below) and the cups changed. The same bot since then, two seeds: arena on day 11 (a day later,
+    since it starts again sooner), 13 companies in 20 days instead of 9, all income x5,400 to x5,800 instead of x2,250, and visits
+    with no new building or cup down from 13 to 5 of 60. It earns as much as before after 7 to 24 minutes of play in
+    most companies and 36 in the slowest, so `D.BACK` still holds. With every pass: arena day 2.7, cups in a burst of
+    up to 23 a visit at first, one or none a visit from day 13 on.
+
 - **Founder Points** (prestige).
   - Points come from everything ever earned: `10 x (lifetime earnings / $1M)^0.2` in all (`D.FOUND_POW`), and
     founding gives what you don't have yet (`core.prestigeGain`): 10 at $1M (the least you can found with), 63 at
@@ -406,9 +415,10 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
     two buildings further on than the last. The "Start a new company" objective comes right after reputation 5, when
     the first one is due.
   - The Founder tab leads with a card: the points you would get, "All income x1.0 → x1.6", a line saying whether it
-    is worth it yet and about how many minutes of play it takes until you earn as much as now (`D.BACK`, measured
-    with the bot below: 15 for the second company, 25 to 45 for later ones), and the "Start it" button. The new
-    company starts by itself after the reload, with no title card. Founding plays a short ceremony (the points count
+    is worth it yet (from x2, or from x1.5 once the next building is over two hours of income away: `D.STALL`,
+    `core.stalled`, which holds on until that is built or half as far away, so the button does not come and go) and
+    about how many minutes of play it takes until you earn as much as now (`D.BACK`, measured with the bot above: 15
+    for the second company, 25 to 45 for later ones), and the "Start it" button. The new company starts by itself after the reload, with no title card. Founding plays a short ceremony (the points count
     up, the new bonus, confetti), then reloads the page so the lot is rebuilt from nothing, and the new company
     opens with a "Company 2 · All income x1.6" banner.
   - Founder upgrades (9): starting capital, service revenue, cheaper construction, faster restoration, reputation,
