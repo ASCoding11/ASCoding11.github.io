@@ -117,6 +117,15 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.198.1', title: 'Fastbreak: banners are readable on a sideways phone', kind: 'fix',
+     tags: ['Fastbreak'], items: [
+      'The turbo bar no longer cuts through TIP-OFF, OUT OF BOUNDS and the other big signs.']},
+    {date: '2026-12-24', version: '2.198', title: 'Spire: play with a controller', kind: 'feature',
+     tags: ['Spire'], items: [
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
     {date: '2026-12-24', version: '2.197.2', title: 'Tank Duel: spot your tank at a glance on a phone', kind: 'fix',
      tags: ['Tank Duel'], items: [
       'YOU stands over your own tank as every round starts',

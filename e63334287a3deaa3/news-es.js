@@ -7,6 +7,15 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Fastbreak: banners are readable on a sideways phone": "Fastbreak: los carteles se leen con el móvil en horizontal",
+    "Fastbreak": "Fastbreak",
+    "The turbo bar no longer cuts through TIP-OFF, OUT OF BOUNDS and the other big signs.": "La barra de turbo ya no tapa TIP-OFF, OUT OF BOUNDS ni los demás carteles grandes.",
+    "Spire: play with a controller": "Spire: juega con un control",
+    "Spire": "Spire",
+    "Plug in an Xbox, PlayStation or Nintendo controller and play, menus included": "Conecta un control de Xbox, PlayStation o Nintendo y juega, también en los menús",
+    "The pause menu lists every button by the name on your own controller": "El menú de pausa muestra cada botón con el nombre que lleva en tu control",
+    "On phones, a thumb that lands just beside the stick still moves you": "En el móvil, un pulgar que cae justo al lado de la palanca también te mueve",
+    "Keys no longer stick after a Cmd shortcut on a Mac": "Las teclas ya no se quedan pulsadas después de un atajo con Cmd en un Mac",
     "Tank Duel: spot your tank at a glance on a phone": "Tank Duel: encuentra tu tanque al instante en el teléfono",
     "Tank Duel": "Tank Duel",
     "YOU stands over your own tank as every round starts": "TÚ aparece sobre tu tanque al empezar cada ronda",
