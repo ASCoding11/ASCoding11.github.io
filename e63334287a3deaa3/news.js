@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.230.16', title: 'Games tell you when your browser can\'t save', kind: 'fix',
+     items: [
+      'If your browser\'s storage is full or blocked, a short note at the top of the game says your progress isn\'t being saved, so you find out right away.']},
     {date: '2026-12-25', version: '2.230.15', title: 'Battle Royale: the scrap count is clear in small windows', kind: 'fix',
      tags: ['Battle Royale'], items: [
       'Three-digit scrap no longer covers its picture when the game\'s window is small on a computer.']},

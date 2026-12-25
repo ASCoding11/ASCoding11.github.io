@@ -7,6 +7,8 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Games tell you when your browser can't save": "Los juegos te avisan cuando tu navegador no puede guardar",
+    "If your browser's storage is full or blocked, a short note at the top of the game says your progress isn't being saved, so you find out right away.": "Si el almacenamiento de tu navegador está lleno o bloqueado, un aviso corto en la parte de arriba del juego dice que tu progreso no se está guardando, para que lo sepas al momento.",
     "Battle Royale: the scrap count is clear in small windows": "Battle Royale: la cuenta de chatarra se lee bien en ventanas pequeñas",
     "Battle Royale": "Battle Royale",
     "Three-digit scrap no longer covers its picture when the game's window is small on a computer.": "Una cuenta de chatarra de tres cifras ya no tapa su dibujo cuando la ventana del juego es pequeña en la computadora.",
