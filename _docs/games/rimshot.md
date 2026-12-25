@@ -336,11 +336,16 @@ the record against bots or the Leaderboards.
 **A lost connection doesn't end a match** (`matchTick()`, December 2026). The two seats are fixed until it is over
 (`NET.mate`, `G.me`). When the other page hasn't been heard for 3 s (`AWAY_MS`), the match stands still on both
 screens with a countdown, and goes on with the same score once they are back. A guest who reloads and presses Play
-again gets the same match back too; the host's page holds it, so a host who reloads ends it. After 45 s (`WAIT_MS`),
-or at once when the other player leaves on purpose (`bye: 1` in their node just before it goes; a closed tab can't
-be told from a reload, so that one is waited for), you are back in the lobby. Somebody else who comes into the room
-meanwhile can't take a seat or touch the match, and is told the room is full. A page from before December 2026 still
-ends the match by itself after a few seconds, and sends no `bye`.
+again gets the same match back too. So does the host, whose page holds the match: it takes the match along over the
+reload (`carryMatch()`, `carried()`, `backToMatch()`, see `NetKeep.carry` in `_docs/site/netkeep.md`) and has it in the
+first thing it writes to the room, because a guest who sees the host without the match goes back to the lobby. The
+possession that was on starts again with the same score and clock (`R.resume()`); a free throw that was due still comes,
+and a match that was already won, or whose clock had run out, ends. A guest on a page from before December 2026 may be
+in the lobby by then; a new match can start there. After 45 s (`WAIT_MS`), or at once when the other player leaves on
+purpose (`bye: 1` in their node just before it goes; a closed tab can't be told from a reload, so that one is waited
+for), you are back in the lobby. Somebody else who comes into the room meanwhile can't take a seat or touch the match,
+and is told the room is full. A page from before December 2026 still ends the match by itself after a few seconds, and
+sends no `bye`.
 
 **House rules online**: each node also carries `rv` (`RULES_V`, now 3); the host adds `to, one, make, foul` to `cf`
 and `m` only when the other player's node has 2 or more (`roomRules()`), so with a copy of the page from before them

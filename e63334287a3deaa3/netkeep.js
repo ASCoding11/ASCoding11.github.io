@@ -1,7 +1,7 @@
 /*
  * netkeep.js: keeps a player in their online room through a bad connection, and tells them when it is gone.
  *
- * Three parts:
+ * Four parts:
  *
  *   NetKeep.line(up)          The "Connection lost. Reconnecting…" notice. netrelay.js calls it for every game on the
  *                             game relay (netrelay-config.js loads this file); hold() calls it for the others.
@@ -13,6 +13,11 @@
  *                             by the games that say nothing themselves. typed: the room's code; one that wasn't typed by
  *                             hand on this visit (made up by the game, filled in, from an invite) can't be a wrong one, and
  *                             then nothing is said. n(): how many others are in the room, or -1 when this page has left it.
+ *   NetKeep.carry(room, uid, match), NetKeep.carried(room, uid)
+ *                             For games where one page runs the match for both: takes the match through a reload of that
+ *                             page. carry() when the page goes (pagehide); carried() when it joins again, which gives the
+ *                             match back if it is the same room and player and not too long ago, or null; carry() with
+ *                             nothing once it has been used. It is kept with the tab, so a closed tab takes it along.
  *
  * Why hold() is needed: when a connection drops, Firebase removes the player's entry (that is what onDisconnect does),
  * and it does so only once per connection. A game that isn't told comes back without its name, colour and join time, or
@@ -233,5 +238,14 @@
     };
   }
 
-  G.NetKeep = { line: line, quiet: quiet, hold: hold, alone: alone };
+  var CARRY = 'netkeep-match', CARRY_MS = 60000;      // longer than anybody waits for a player who is gone
+  function carry(room, uid, match) {
+    try { if (match) sessionStorage.setItem(CARRY, JSON.stringify({ room: room, uid: uid, at: Date.now(), match: match })); else sessionStorage.removeItem(CARRY); } catch (e) {}
+  }
+  function carried(room, uid) {
+    var r = null; try { r = JSON.parse(sessionStorage.getItem(CARRY)); } catch (e) {}
+    return isObj(r) && isObj(r.match) && r.room === room && r.uid === uid && Math.abs(Date.now() - r.at) < CARRY_MS ? r.match : null;
+  }
+
+  G.NetKeep = { line: line, quiet: quiet, hold: hold, alone: alone, carry: carry, carried: carried };
 })(typeof window !== 'undefined' ? window : globalThis);

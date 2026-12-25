@@ -1036,7 +1036,7 @@ body.pad #pauseKeys{display:none}
   // ---------- exports ----------
   root.SSCore = {
     DT: DT, C: C, BR: BR, GB: GB, GP: GP, CHARS: CHARS, BOTS: BOTS, SWING: SWING,
-    newMatch: newMatch, step: step, predict: predict, rnd: rnd, canTouch: canTouch,
+    newMatch: newMatch, setupServe: setupServe, step: step, predict: predict, rnd: rnd, canTouch: canTouch,
     hit: hit, serve: serve, ballStep: ballStep           // for the online host, to apply the guest's touches
   };
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -3245,22 +3245,26 @@ function netInit() {
 }
 function netCount(room) {
   return N.db.ref('rooms/' + room + '/players').once('value').then(function (s) {
+    N.found = s.val() || {};
     var n = 0; s.forEach(function (c) { var v = c.val(); if (c.key !== N.uid && v && nowMs() - (+v.ts || 0) < 10000) n++; }); return n;
   });
 }
 function netJoin(room) {
   return netInit().then(function () { return withTimeout(netCount(room), 10000, NET_BLOCKED); }).then(function (n) {
-    if (n >= 2) throw new Error('That room already has two players. Try another code.');
+    var back = carried(room);                                 // (this page was loaded again in the middle of a match it ran)
+    if (n >= 2 && !back) throw new Error('That room already has two players. Try another code.');
     var rr = N.db.ref('rooms/' + room);
     N.room = room; N.others = {}; N.seen = {}; N.amHost = false; N.host = null; N.hs = null; N.mid = 0; N.opp = null;
+    N.refs = null; N.j = nowMs(); N.on = true;
+    if (back) backToMatch(back);                              // before the first write: a guest who sees the host without the match goes to the lobby
     N.refs = { players: rr.child('players'), events: rr.child('events'), me: rr.child('players/' + N.uid) };
-    N.j = nowMs(); N.on = true;
     return withTimeout(N.refs.me.set(nodeOf()), 10000, NET_BLOCKED).catch(function (e) {
       N.on = false; N.refs = null;
       throw new Error(e.message === NET_BLOCKED ? NET_BLOCKED : 'The database rules blocked the game. They need to allow rooms/vb-… the same way they allow the other games\' rooms.');
     });
   }).then(function () {
     var r = N.refs, joinT = nowMs();
+    if (window.NetKeep && NetKeep.carry) NetKeep.carry();
     if (window.NetKeep) r.keep = NetKeep.hold(r.me); else r.me.onDisconnect().remove();
     var up = function (s) { if (s.key !== N.uid) onNode(s.key, s.val()); };
     r.players.on('child_added', up); r.players.on('child_changed', up);
@@ -3397,6 +3401,29 @@ function startOnline(hs) {
   sfx('whistle');
   netPublish(true);
 }
+// The host's page runs the match for both. When it is loaded again it takes the match along, and goes on with it once it is in
+// the room again (netJoin), if the other player is still waiting in that match. The rally that was on starts again.
+var CARRY_P = ['pts', 'kills', 'aces', 'digs', 'errs', 'spikes', 'blocks'];
+function carryMatch() {
+  var S = G.S, pd = !!N.pend;                                 // (pd: a point that the other player's touch may still undo)
+  if (!window.NetKeep || !NetKeep.carry || !N.amHost || !N.hs || !G.online || !N.mid || !S || (S.over && !pd)) return;
+  NetKeep.carry(N.room, N.uid, { j: N.j, hs: N.hs, opp: N.mate, sc: shownScore(), sv: S.phase === 'dead' && !pd ? S.nextServer : S.server,
+    rn: S.rallyN, hid: S.ball.hid, t: S.t, lg: S.longest, q: N.seq, log: N.log, st: S.P.map(function (p) { return CARRY_P.map(function (k) { return p[k]; }); }) });
+}
+function carried(room) {
+  var c = window.NetKeep && NetKeep.carried ? NetKeep.carried(room, N.uid) : null, v = c && N.found[c.opp];
+  return v && !v.bye && v.g && +v.g.m === c.hs.mid && nowMs() - (+v.ts || 0) < FRESH ? c : null;
+}
+function backToMatch(c) {
+  var S;
+  N.j = c.j; N.host = N.uid; N.amHost = true; N.hs = c.hs;
+  G.online = false; onNode(c.opp, N.found[c.opp]);            // who they are
+  N.opp = humans().filter(function (h) { return h.uid === c.opp; })[0];
+  startOnline(c.hs); S = G.S;
+  S.score = c.sc; S.longest = c.lg; S.t = c.t; S.ball.hid = c.hid + 1; N.seq = c.q; N.log = c.log;
+  c.st.forEach(function (a, i) { CARRY_P.forEach(function (k, q) { S.P[i][k] = a[q]; }); });
+  S.rallyN = c.rn; R.setupServe(S, c.sv);                     // a new rally, one on from the last
+}
 function hostStart() {
   if (!N.amHost || !N.opp || (G.online && N.wait)) return;
   N.hs = { ph: 'play', g: N.opp.uid, mid: ((Math.random() * 1e9) | 0) + 1, c: [save.c1, N.opp.ch], to: save.to, bch: save.beach, seed: (Math.random() * 4294967296) >>> 0 };
@@ -3466,7 +3493,7 @@ function doJoin(code) {
   setNetMsg(TX('Joining {r}…', { r: PRE + code }));
   if (N.on) netLeave();
   var slow = setTimeout(function () { if (N.busy) setNetMsg(TX('Still connecting…')); }, 8000);
-  netJoin(PRE + code).then(function () { setNetMsg(''); toLobby(); }, function (err) { netLeave(); setNetMsg(TX(err && err.message || String(err)), true); })
+  netJoin(PRE + code).then(function () { setNetMsg(''); if (!G.online) toLobby(); }, function (err) { netLeave(); if (G.mode === 'play') showMenu(); setNetMsg(TX(err && err.message || String(err)), true); })
     .then(function () { clearTimeout(slow); N.busy = false; ['joinRoom', 'netPlay'].forEach(function (id) { $(id).disabled = false; }); });
 }
 $('joinRoom').addEventListener('click', function () { audio(); doJoin($('room').value); });
@@ -3485,7 +3512,7 @@ $('room').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.
 })();
 // A page the browser kept and shows again (Back or Forward) has left its room: load it afresh, so it can go back in.
 var hidOut = false;
-addEventListener('pagehide', function () { if (N.on) { hidOut = true; netLeave(true); } });
+addEventListener('pagehide', function () { if (N.on) { hidOut = true; carryMatch(); netLeave(true); } });
 addEventListener('pageshow', function (e) { if (e.persisted && hidOut) location.reload(); });
 
 // ---------------- during a match

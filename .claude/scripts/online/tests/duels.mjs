@@ -117,6 +117,59 @@ for (const game of NAMES) test(`${game}: the match goes on for the guest while t
 });
 // The same tab after a reload (openGame would be a new tab, without what this one keeps).
 const reopened = p => until(() => p.eval(j => { const e = document.getElementById(j); return !!e && !e.disabled; }, p.ids.join), 45000);
+// One page runs the match for both. When that page is loaded again (in the same tab) it brings the match back with it.
+const HOSTS = ['glidepuck', 'rimshot', 'ringout', 'sandspike', 'tread-duel'];
+for (const game of HOSTS) test(`${game}: a host who reloads is back in the same match`, { game, players: 2 }, async ({ ps: [a, b], code, ok }) => {
+  await begin(a, b); ok(await plays(a, b), 'the host never saw the guest play before the reload'); const was = await look(a);
+  for (const again of ['', ' the second time']) {
+    await a.reload(); if (!ok(await reopened(a), 'the host\'s page did not open again') || !ok(await join(a, code), 'the host could not come back in' + again)) return;
+    if (!ok(await until(async () => { const x = await look(a), y = await look(b); return same(x, y) && kept(was, x); }, 15000), 'after the host\'s reload the match is not the same' + again + ': ' + await both(a, b))) return;
+    ok((await look(a)).seat === was.seat, 'the host came back in the other seat');
+    await sleep(2500); ok(await plays(a, b), 'the host no longer takes the guest\'s moves after the reload' + again);
+    const t = await look(b); ok(await until(async () => { const x = await look(b); return x.on && x.t !== t.t; }, 4000), 'the match stands still for the guest after the reload' + again);
+  }
+  await press(a, 'pMenu'); ok(await until(() => inLobby(b), 4000), 'the host left on purpose, and the guest still waits in the match: ' + JSON.stringify(await look(b)));
+});
+// A page from before ends the match by itself once it sees that the host is gone; after a quick reload it may not have.
+for (const game of HOSTS) test(`${game}: a host who reloads can start again with a guest on a page from before`, { game, players: 2, roots: ['new', 'old'] }, async ({ ps: [a, b], code, ok }) => {
+  await begin(a, b); await sleep(1500); await a.reload();
+  if (!ok(await reopened(a), 'the host\'s page did not open again') || !ok(await join(a, code), 'the host could not come back in')) return;
+  await sleep(2500); if (same(await look(a), await look(b))) return;
+  if (!ok(await inLobby(a) && await inLobby(b), 'not both in the match and not both in the lobby: ' + await both(a, b))) return;
+  const two = (await look(a)).seat === 0 ? [a, b] : [b, a];
+  await begin(...two); ok(same(await look(a), await look(b)), 'they could not start a new match: ' + await both(a, b));
+});
+// The last point is in, but the game hasn't called the match yet (it stands still here until the reload).
+const LAST = {
+  rimshot: S => { S.score = [9, 4]; S.clock = 0; S.buzz = true; S.phase = 'dead'; S.pt = -60; S.next = 1; },
+  ringout: S => { S.score = [S.first, 1]; S.phase = 'point'; S.pt = -60; S.lastOut = 1; },
+  'tread-duel': S => { S.score = [S.target, 1]; S.phase = 'end'; S.pt = -60; },
+};
+for (const game of Object.keys(LAST)) test(`${game}: a host who reloads right after the winning point: the match ends for both, with the same winner`, { game, players: 2 }, async ({ ps: [a, b], code, ok }) => {
+  await begin(a, b);
+  await a.page.evaluate(`(${LAST[game]})(window.${DUEL[game].hook}.G.S)`); await sleep(400);
+  const end = p => p.eval(h => { const S = window[h].G.S; return S && S.over ? S.winner + ' ' + S.score : ''; }, DUEL[game].hook), was = (await look(a)).score;
+  await a.reload();
+  if (!ok(await reopened(a), 'the host\'s page did not open again') || !ok(await join(a, code), 'the host could not come back in')) return;
+  ok(await until(async () => await end(a) === '0 ' + was && await end(b) === '0 ' + was, 9000), `the match was won by the host with ${was}; host: "${await end(a)}", guest: "${await end(b)}" ` + await both(a, b));
+});
+test('rimshot: a host who reloads after a foul: the free throw still comes', { game: 'rimshot', players: 2 }, async ({ ps: [a, b], code, ok }) => {
+  for (const when of ['before it', 'during it']) {
+    if (when === 'before it') await begin(a, b);
+    await a.eval(() => { const S = window.__rs.G.S; S.phase = 'dead'; S.pt = -60; S.next = 0; S.foul = { by: 0, on: 1 }; S.ft = null; }); await sleep(300);
+    if (when === 'during it') { await a.eval(() => { window.__rs.G.S.pt = 60; }); await sleep(300); }
+    await a.reload();
+    if (!ok(await reopened(a), 'the host\'s page did not open again') || !ok(await join(a, code), 'the host could not come back in')) return;
+    const ft = p => p.eval(() => { const S = window.__rs.G.S; return !!S && S.phase === 'ft' && S.poss; });
+    ok(await until(async () => await ft(a) === 1 && await ft(b) === 1, 6000), 'reload ' + when + ': no free throw for the guest; ' + await both(a, b));
+  }
+});
+for (const game of HOSTS) test(`${game}: a host who comes back after the guest has left the match starts in the lobby`, { game, players: 2 }, async ({ ps: [a, b], code, ok }) => {
+  await begin(a, b); await a.reload(); await press(b, 'pMenu');
+  if (!ok(await reopened(a), 'the host\'s page did not open again') || !ok(await join(a, code), 'the host could not come back in')) return;
+  await sleep(2500); ok(await inLobby(a), 'the guest has left, and the host is in a match alone: ' + JSON.stringify(await look(a)));
+});
+
 // These three leave their room when the page is put away. The browser may keep that page and show it again (Back, Forward).
 for (const game of ['tread-duel', 'ringout', 'sandspike']) test(`${game}: a page the browser kept and shows again gets back into its match`, { game, players: 2 }, async ({ ps: [a, b], code, ok }) => {
   await begin(a, b); const was = await look(a), kept1 = await b.eval(() => window.__kept = 1);

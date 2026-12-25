@@ -20,6 +20,11 @@ Keeps a player in their online room through a bad connection, and tells them whe
   ghosts), puts the entry back whole when it was removed or only bits of it are there, keeps one newest state while there is no connection instead
   of a queue of old positions, and opens a new connection when Firebase has answered nothing for 12 seconds. While there is no connection it starts
   Firebase's tries afresh every 8 seconds at first (they get up to half a minute apart by themselves), so players are back within seconds of the signal.
+- **`NetKeep.carry(room, uid, match)`** and **`NetKeep.carried(room, uid)`**: a match that only the host's page knows,
+  taken along over a reload. The five duels (Tank Duel, Glidepuck, Sumo Duel, Sandspike, Rimshot) call `carry()` on `pagehide`
+  in the middle of a match and `carried()` when they join. It is kept in `sessionStorage`, so only the same tab gets it
+  back, only in the same room as the same player, and only for a minute (`CARRY_MS`). `carry()` with nothing takes it
+  away: the games do that once they are in a room. The game itself checks that the other player is still in that match.
 - **`hold()` also sends less.** The duels write their whole entry 20 times a second, and most of it is the same as the last time. Of a `me.set()` or
   `me.update()` only what differs from the entry in Firebase goes out, as one update by path (`{ ts, 's/ball/x': … }`), a part whole where that is shorter.
   A list item by item too: Firebase hands a list in an update to the others with a number in front of every item, twice as long as it was sent. The entry

@@ -989,7 +989,7 @@ table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
   }
 
   var api = { DT: DT, SUB: SUB, C: C, BOTS: BOTS, RIVALS: RIVALS, DRILLS: DRILLS, HUMAN: HUMAN, PUCK_MAX: PUCK_MAX, STALL_WARN: STALL_WARN, STALL_T: STALL_T, GOAL_T: GOAL_T,
-    newMatch: newMatch, newDrill: newDrill, tally: tally, swing: swing, step: step, movePuck: movePuck, moveMallet: moveMallet, hitMallet: hitMallet, sideOf: sideOf };
+    newMatch: newMatch, newDrill: newDrill, serve: serve, tally: tally, swing: swing, step: step, movePuck: movePuck, moveMallet: moveMallet, hitMallet: hitMallet, sideOf: sideOf };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.GPCore = api;
 })(typeof window !== 'undefined' ? window : this);
@@ -1797,19 +1797,23 @@ var Net = {
   },
   count: async function (room) {
     var sn = await this.db.ref('rooms/' + room + '/players').once('value'), n = 0, now = this.now(), me = this.uid;
+    this.found = sn.val() || {};
     sn.forEach(function (c) { var v = c.val(); if (c.key !== me && v && now - (+v.ts || 0) < 10000) n++; });
     return n;
   },
   join: async function (room) {
     await this.init();
     var n = await withTimeout(this.count(room), 10000, NET_BLOCKED);
-    if (n >= 2) throw new Error(TX('That room already has two players. Try another code.'));
+    var back = carried(room);           // the match this page ran before it was loaded again
+    if (n >= 2 && !back) throw new Error(TX('That room already has two players. Try another code.'));
     var ref = this.db.ref('rooms/' + room);
     this.room = room; this.others = {}; this.lastKey = ''; this.claim = null;
     this.refs = { players: ref.child('players'), me: ref.child('players/' + this.uid) };
     this.j = Math.round(this.now()); ON.on = true; ON.mid = 0; ON.rd = 0;
+    if (back) backToMatch(back);        // before the first write: the guest's page ends the match when it sees us without it
     try { await withTimeout(this.refs.me.set(this.stateOf()), 10000, NET_BLOCKED); }
     catch (e) { ON.on = false; this.refs = null; throw new Error(e.message === NET_BLOCKED ? NET_BLOCKED : TX('The database rules blocked the game ({e}).', { e: e.code || e.message })); }
+    if (window.NetKeep && NetKeep.carry) NetKeep.carry();
     if (window.NetKeep) this.refs.keep = NetKeep.hold(this.refs.me); else this.refs.me.onDisconnect().remove();
     var self = this, up = function (sn) { if (sn.key !== self.uid) onNode(sn.key, sn.val()); };
     this.refs.players.on('child_added', up); this.refs.players.on('child_changed', up);
@@ -1905,6 +1909,31 @@ function matchTick() {
   if (s !== ON.waitS) { ON.waitS = s; toast(TX('Waiting for {n} to come back… {s}', { n: ON.oppName, s: s }), 1500); }
 }
 function matchOff(why) { ON.mid = 0; ON.rd = 0; ON.wait = 0; showLobby(); toast(why, 3200); }
+// The host's page is loaded again in the middle of a match: it takes the match with it (netkeep.js) and brings it back when it
+// joins the same room while the guest is still waiting there. The puck is served again on the side it was on.
+var CARRY_P = ['goals', 'shots', 'hits', 'saves', 'top', 'sog', 'banks', 'own', 'av', 'an'];
+function carryMatch() {
+  var S = G.S, q = ON.ser;
+  if (!window.NetKeep || !NetKeep.carry || !netGame() || ON.seat !== 0 || (S.over && !(q && !q.done))) return;
+  NetKeep.carry(Net.room, Net.uid, { j: Net.j, mid: ON.mid, opp: ON.oppUid, n: ON.oppName, to: S.to, sc: S.score, lv: S.live, over: S.over ? 1 : 0, w: S.winner,
+    sv: S.phase === 'goal' ? S.next : S.puck.y * R.sideOf(0) > 0 ? 0 : 1, st: S.P.map(function (p) { return CARRY_P.map(function (k) { return p[k]; }); }),
+    ser: q, toss: ON.toss, hc: ON.lastCid, ev: ON.evN });
+}
+function carried(room) {
+  var c = window.NetKeep && NetKeep.carried ? NetKeep.carried(room, Net.uid) : null, v = c && Net.found[c.opp];
+  return v && num(v.mid) === c.mid && Net.now() - num(v.ts) < FRESH ? c : null;
+}
+function backToMatch(c) {
+  Net.j = c.j; ON.ser = c.ser; ON.toss = c.toss;
+  netStart(c.mid, c.to, 0, { uid: c.opp, n: c.n });
+  var S = G.S;
+  S.score = c.sc; S.live = c.lv; ON.hc = ON.lastCid = c.hc; ON.evN = c.ev;
+  c.st.forEach(function (a, i) { CARRY_P.forEach(function (k, n) { S.P[i][k] = a[n]; }); });
+  if (c.over) { S.over = true; S.phase = 'over'; S.winner = c.w; ON.ser.at = performance.now(); }     // between two games: the next one starts by itself
+  else { S.ev = []; R.serve(S, c.sv); }
+}
+window.addEventListener('pagehide', carryMatch);
+window.addEventListener('pageshow', function (e) { if (e.persisted && window.NetKeep && NetKeep.carry) NetKeep.carry(); });     // the page itself came back
 // A best of 3, 5 or 7 online is a run of ordinary matches: the host starts the next game (a new match id) by itself 4 s
 // after the last one, and tells the guest how the match stands in g.sr. A guest whose page is older than this just sees
 // each game end and the next one start.
@@ -2063,8 +2092,8 @@ async function joinPrivate() {
   try { localStorage.setItem(NAME_KEY, myName); } catch (e) {}
   var code = sanitizeRoom($('room').value) || randomRoom(); $('room').value = code;
   $('joinRoom').disabled = true; setNetMsg(TX('Joining gk-{c}…', { c: code }));
-  try { Net.leave(); await Net.join('gk-' + code); setNetMsg(''); showLobby(); Net.tick(); }
-  catch (err) { Net.leave(); setNetMsg(TX(err && err.message || String(err)), true); }
+  try { Net.leave(); await Net.join('gk-' + code); setNetMsg(''); if (!netGame()) showLobby(); Net.tick(); }
+  catch (err) { Net.leave(); if (G.mode === 'play') showMenu(); setNetMsg(TX(err && err.message || String(err)), true); }
   finally { $('joinRoom').disabled = false; }
 }
 function showLobby() {

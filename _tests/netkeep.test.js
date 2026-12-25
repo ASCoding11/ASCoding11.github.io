@@ -289,3 +289,22 @@ test('"Nobody else is here" is only for a code typed by hand', () => {
   type(code, 'pabcdef', 'text');
   assert.ok(!alone('pabcdef'), 'a party\'s room');
 });
+
+test('a match taken along over a reload: the same tab, room and player, for a minute', () => {
+  const kept = {}, page = (store, at) => {
+    const w = { sessionStorage: store, console, setTimeout, clearTimeout, setInterval, clearInterval, Date: { now: () => at } }; w.window = w;
+    vm.runInNewContext(CODE, w); return w.NetKeep;
+  };
+  const store = { getItem: k => k in kept ? kept[k] : null, setItem: (k, v) => { kept[k] = String(v); }, removeItem: k => { delete kept[k]; } };
+  const back = (at, room = 'td-ABCD', uid = 'ann', s = store) => { const m = page(s, at).carried(room, uid); return m && JSON.parse(JSON.stringify(m)); };
+  assert.equal(back(1e6), null, 'there was nothing to take along');
+  page(store, 1e6).carry('td-ABCD', 'ann', { sc: [2, 1] });
+  assert.deepEqual(back(1e6 + 3000), { sc: [2, 1] });
+  assert.equal(back(1e6 + 3000, 'td-WXYZ'), null, 'another room'); assert.equal(back(1e6 + 3000, 'td-ABCD', 'ben'), null, 'another player');
+  assert.equal(back(1e6 + 61000), null, 'over a minute old'); assert.equal(back(1e6 - 61000), null, 'the clock was put back');
+  page(store, 1e6 + 3000).carry(); assert.equal(back(1e6 + 3000), null, 'it was taken away');
+  for (const bad of ['', '{', 'null', '7', '[]', '{"room":"td-ABCD","uid":"ann","at":1000000}', '{"room":"td-ABCD","uid":"ann","at":1000000,"match":5}']) { kept['netkeep-match'] = bad; assert.equal(back(1e6), null, bad); }
+  // A browser that lets no page keep anything: the match ends with the reload, as before, and nothing breaks.
+  const shut = { getItem() { throw new Error('no'); }, setItem() { throw new Error('no'); }, removeItem() { throw new Error('no'); } };
+  page(shut, 1e6).carry('td-ABCD', 'ann', { sc: [1, 0] }); page(shut, 1e6).carry(); assert.equal(back(1e6, 'td-ABCD', 'ann', shut), null);
+});

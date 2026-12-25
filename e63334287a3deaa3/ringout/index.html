@@ -2981,10 +2981,13 @@ var NET = {
     }).then(function (snap) {
       var n = 0, t = self.now();
       snap.forEach(function (c) { var v = c.val(); if (c.key !== self.uid && v && t - (+v.ts || 0) < FRESH) n++; });
-      if (n >= 2) throw new Error('That room already has two wrestlers in it. Try another code.');
+      self.found = snap.val() || {};
+      var back = carried(room);                               // (this page was loaded again in the middle of a match it ran)
+      if (n >= 2 && !back) throw new Error('That room already has two wrestlers in it. Try another code.');
       var ref = self.db.ref('rooms/' + room);
       self.room = room; self.on = true; self.opp = null; self.amHost = false; self.hs = null; self.mid = 0; self.rd = 0;
       self.j = self.now(); self.evq = []; self.evn = 0; self.all = {}; self.mate = ''; self.wait = 0;
+      if (back) backToMatch(back);                            // before the first write: a guest who sees the host without the match goes to the lobby
       self.refs = { players: ref.child('players'), me: ref.child('players/' + self.uid) };
       return withTimeout(self.refs.me.set(self.node()), 10000, NET_BLOCKED).catch(function (e) {
         self.on = false; self.refs = null;
@@ -2992,6 +2995,7 @@ var NET = {
       });
     }).then(function () {
       var r = self.refs;
+      if (window.NetKeep && NetKeep.carry) NetKeep.carry();
       if (window.NetKeep) r.keep = NetKeep.hold(r.me); else r.me.onDisconnect().remove();
       var up = function (s) { if (s.key !== self.uid) onNode(s.key, s.val()); };
       r.players.on('child_added', up); r.players.on('child_changed', up);
@@ -3160,6 +3164,29 @@ function beginOnline(hs) {
     esc(TX('You are {p}', { p: 'P' + (G.me + 1) + ' · ' + CH[c[G.me]].n }) + ' · ' + TX('First to {n}', { n: cfg.first }) + ' · ' + TX(RINGS[cfg.ring].n)) + '</div>', 2200);
   NET.publish(true);
 }
+// The host's page runs the match for both. When it is loaded again it takes the match along, and goes on with it once it is in
+// the room again (NET.join), if the other player is still waiting in that match. The bout that was on starts again.
+var CARRY_P = ['bouts', 'shoves', 'landed', 'bounced', 'dodges', 'saves', 'outs', 'grips', 'throws', 'falls'];
+function carryMatch() {
+  var S = G.S;
+  if (!window.NetKeep || !NetKeep.carry || !NET.amHost || !NET.hs || !inNet() || !S || S.over) return;
+  NetKeep.carry(NET.room, NET.uid, { j: NET.j, hs: NET.hs, opp: NET.mate, sc: S.score, bout: S.bout + (S.phase === 'point' ? 1 : 0), evq: NET.evq, evn: NET.evn,
+    st: S.P.map(function (p) { return CARRY_P.map(function (k) { return p[k]; }); }) });
+}
+function carried(room) {
+  var c = window.NetKeep && NetKeep.carried ? NetKeep.carried(room, NET.uid) : null, v = c && NET.found[c.opp];
+  return v && !v.bye && +v.mid === c.hs.mid && NET.now() - (+v.ts || 0) < FRESH ? c : null;
+}
+function backToMatch(c) {
+  var S, w;
+  NET.j = c.j; NET.amHost = true; NET.hs = c.hs;
+  G.cfg = null; onNode(c.opp, NET.found[c.opp]);              // who they are
+  beginOnline(c.hs); S = G.S;                                 // (a new match is at the start of a bout)
+  S.score = c.sc; S.bout = c.bout; NET.evq = c.evq; NET.evn = c.evn;
+  c.st.forEach(function (a, i) { CARRY_P.forEach(function (k, q) { S.P[i][k] = a[q]; }); });
+  w = S.score[0] >= S.first ? 0 : S.score[1] >= S.first ? 1 : -1;
+  if (w >= 0) { S.bout--; S.phase = 'point'; S.pt = 99; S.lastOut = 1 - w; }      // the last point was already won
+}
 // the host: hand this step's events to the guest (the last few, numbered, so none is missed or played twice)
 function hostEvents(evs) {
   for (var i = 0; i < evs.length; i++) {
@@ -3224,7 +3251,7 @@ function joinOnline() {
   if (!code) { code = ['sumo', 'shove', 'brace', 'ring', 'mat', 'push', 'heave', 'clinch'][(Math.random() * 8) | 0] + '-' + Math.floor(100 + Math.random() * 900); $('room').value = code; }
   joining = true; $('joinRoom').disabled = true; setNetMsg(TX('Joining room {r}…', { r: code }));
   NET.leave();
-  NET.join('rg-' + code).then(function () { setNetMsg(''); netTick(); showLobby(); }, function (err) { NET.leave(); setNetMsg(TX(err && err.message || String(err)), true); })
+  NET.join('rg-' + code).then(function () { setNetMsg(''); netTick(); if (!inNet()) showLobby(); }, function (err) { NET.leave(); if (G.mode === 'play') showMenu(); setNetMsg(TX(err && err.message || String(err)), true); })
     .then(function () { joining = false; $('joinRoom').disabled = false; });
 }
 $('name').value = myName;
@@ -3234,7 +3261,7 @@ $('room').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.
 $('name').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); $('room').focus(); } });
 // A page the browser kept and shows again (Back or Forward) has left its room: load it afresh, so it can go back in.
 var hidOut = false;
-addEventListener('pagehide', function () { if (NET.on) { hidOut = true; NET.leave(true); } });
+addEventListener('pagehide', function () { if (NET.on) { hidOut = true; carryMatch(); NET.leave(true); } });
 addEventListener('pageshow', function (e) { if (e.persisted && hidOut) location.reload(); });
 // An invite opens this page with #rg-<code>: fill in the room and point at the join button.
 (function () {

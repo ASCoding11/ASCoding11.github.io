@@ -1150,7 +1150,7 @@ body.notwo .mode.two .t{opacity:.6}
   root.TDCore = {
     DT: DT, W: W, H: H, TR: TR, SR: SR, MUZ: MUZ, SV: SV, MAXB: MAXB, MAXS: MAXS, MINE_R: MINE_R, MINE_ARM: MINE_ARM, RUSH_T: RUSH_T,
     ROUND_T: ROUND_T, READY_T: READY_T, END_T: END_T, ARENAS: ARENAS, PARSED: PARSED, BOTS: BOTS, KINDS: KINDS,
-    FIRE_CD: FIRE_CD, RUSHV: RUSHV, newMatch: newMatch, step: step, drive: drive, shellPath: shellPath, cast: cast, rnd: rnd, tankSolid: tankSolid, shellSolid: shellSolid
+    FIRE_CD: FIRE_CD, RUSHV: RUSHV, newMatch: newMatch, newRound: newRound, step: step, drive: drive, shellPath: shellPath, cast: cast, rnd: rnd, tankSolid: tankSolid, shellSolid: shellSolid
   };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
@@ -2182,23 +2182,27 @@ var Net = {
   count: function (room) {
     var self = this;
     return this.db.ref('rooms/' + room + '/players').once('value').then(function (s) {
-      var n = 0; s.forEach(function (c) { var v = c.val(); if (c.key !== self.uid && v && self.now() - (+v.ts || 0) < 10000) n++; }); return n;
+      var n = 0; self.found = s.val() || {};
+      s.forEach(function (c) { var v = c.val(); if (c.key !== self.uid && v && self.now() - (+v.ts || 0) < 10000) n++; }); return n;
     });
   },
   join: function (room) {
     var self = this;
     return this.init().then(function () { return withTimeout(self.count(room), 10000, TX(NET_BLOCKED)); }).then(function (n) {
-      if (n >= 2) throw new Error(TX('That room already has two players. Try another code.'));
+      var back = carried(room);
+      if (n >= 2 && !back) throw new Error(TX('That room already has two players. Try another code.'));
       var r = self.db.ref('rooms/' + room);
-      self.refs = { players: r.child('players'), me: r.child('players/' + self.uid) };
-      self.others = {}; self.j = Math.round(self.now()); self.lastKey = '';
+      self.refs = null; self.others = {}; self.j = Math.round(self.now()); self.lastKey = '';
       ON.on = true; ON.room = room; ON.host = false; ON.hostUid = ''; ON.opp = ''; ON.mid = 0; ON.m = null; ON.hLag = null; ON.gLag = null;
+      if (back) backToMatch(back);        // before the first write: a room whose host has no match sends the other player to the lobby
+      self.refs = { players: r.child('players'), me: r.child('players/' + self.uid) };
       return withTimeout(self.refs.me.set(stateOf()), 10000, TX(NET_BLOCKED)).catch(function (e) {
         ON.on = false; self.refs = null;
         throw e && e.message === TX(NET_BLOCKED) ? e : new Error(TX('The game server turned the room down ({e}).', { e: (e && (e.code || e.message)) || '?' }));
       });
     }).then(function () {
       var R2 = self.refs;
+      if (window.NetKeep && NetKeep.carry) NetKeep.carry();
       if (window.NetKeep) R2.keep = NetKeep.hold(R2.me); else R2.me.onDisconnect().remove();
       var up = function (s) { if (s.key !== self.uid) onNode(s.key, s.val()); };
       R2.players.on('child_added', up); R2.players.on('child_changed', up);
@@ -2489,6 +2493,27 @@ function startOnline(m) {
   if (isTouch() && V.por) toast(TX('Turn your phone sideways for a bigger arena'), 3200);
   Net.publish(true);
 }
+// The host's page runs the match for both. When it is loaded again it takes the match along, and goes on with it once it is in
+// the room again (Net.join), if the other player is still waiting in that match. The round that was on starts again.
+function carryMatch() {
+  var S = G.S;
+  if (!window.NetKeep || !NetKeep.carry || !ON.host || !inOnline() || S.over) return;
+  NetKeep.carry(ON.room, Net.uid, { j: Net.j, opp: ON.opp, n: ON.oppName, m: ON.m, rd: S.round, sc: S.score, dr: S.draws, mix: S.mixStart,
+    st: [S.P[0].st, S.P[1].st], evq: ON.evq, fq: ON.fq, uq: ON.uq });
+}
+function carried(room) {
+  var c = window.NetKeep && NetKeep.carried ? NetKeep.carried(room, Net.uid) : null, v = c && Net.found[c.opp];
+  return v && v.g && v.g.mid === c.m.id && Net.now() - (+v.ts || 0) < FRESH ? c : null;
+}
+function backToMatch(c) {
+  var S;
+  Net.j = c.j; ON.host = true; ON.hostUid = Net.uid; ON.seat = 0; ON.opp = c.opp; ON.oppName = c.n; ON.m = c.m;
+  startOnline(c.m); S = G.S;
+  S.score = c.sc; S.draws = c.dr; S.round = c.rd; S.P[0].st = c.st[0]; S.P[1].st = c.st[1];
+  S.mixStart = (c.mix + R.ARENAS.length - 1) % R.ARENAS.length;      // the round gets a new number, in the arena it was in
+  if (Math.max(S.score[0], S.score[1]) >= S.target) { S.phase = 'end'; S.pt = 99; } else R.newRound(S);
+  ON.evq = c.evq; ON.fq = c.fq; ON.uq = c.uq;
+}
 function hostStart() {
   if (!ON.on || !ON.host || !ON.opp || ON.wait) return;
   ON.m = { gu: ON.opp, id: Math.floor(Net.now() / 100) % 1e9 + 1, ph: 'play', ar: save.arena, tg: save.target, pk: save.picks ? 1 : 0, sd: (Math.random() * 4294967296) >>> 0 };
@@ -2511,7 +2536,7 @@ function joinRoom() {
   $('room').value = code;
   $('joinRoom').disabled = true; netMsg(TX('Joining td-{c}…', { c: code }));
   Net.leave();
-  Net.join('td-' + code).then(function () { netMsg(''); netRoles(); toLobby(); }, function (err) { Net.leave(); netMsg(err && err.message || String(err), true); })
+  Net.join('td-' + code).then(function () { netMsg(''); if (!inOnline()) { netRoles(); toLobby(); } }, function (err) { Net.leave(); if (G.mode === 'play') { showMenu(); openNet(); } netMsg(err && err.message || String(err), true); })
     .then(function () { $('joinRoom').disabled = false; });
 }
 var OPTS = document.querySelector('#menu .opts'), MFOOT = document.querySelector('#menu .foot');
@@ -2572,7 +2597,7 @@ $('lobCopy').addEventListener('click', copyInvite);
 $('lobLeave').addEventListener('click', leaveRoom);
 // A page the browser kept and shows again (Back or Forward) has left its room: load it afresh, so it can go back in.
 var hidOut = false;
-addEventListener('pagehide', function () { if (ON.on) { hidOut = true; Net.leave(true); } });
+addEventListener('pagehide', function () { if (ON.on) { hidOut = true; carryMatch(); Net.leave(true); } });
 addEventListener('pageshow', function (e) { if (e.persisted && hidOut) location.reload(); });
 
 // ---------------------------------------------------------------- the loop

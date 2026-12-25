@@ -744,6 +744,7 @@ body.touch.playing #touch{display:block}
 <script src="../keybinds.js"></script>
 <script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
 <script src="../netsmooth.js"></script>
+<script src="../netkeep.js" defer></script>
 <script id="core">
 /* Rimshot core: the whole match (court, ball physics, rules and the bots) as plain functions on plain objects, with no
    DOM, no clocks and no Math.random, so the page draws it and node can run it headless for bot-vs-bot balance runs.
@@ -967,6 +968,10 @@ body.touch.playing #touch{display:block}
     if (S.sudden && S.winner >= 0) return finish(S);
     setCheck(S, nxt, false);
   }
+
+  // The match goes on from saved numbers (a host's page that was loaded again): the possession that was on starts over,
+  // with the free throw still to come if there was a foul, or the match ends if it was already decided.
+  function resume(S, nxt) { S.ev.length = 0; endOrCheck(S, nxt); }
 
   // first to S.to, by two or more
   function toWon(S) { return !!S.to && Math.max(S.score[0], S.score[1]) >= S.to && Math.abs(S.score[0] - S.score[1]) >= 2; }
@@ -1942,7 +1947,7 @@ body.touch.playing #touch{display:block}
   root.RSCore = {
     DT: DT, C: C, BR: BR, GP: GP, GB: GB, CHARS: CHARS, HEROES: HEROES, POW: POW, jvOf: jvOf, pwOn: pwOn, BUDGET: BUDGET, ST_MIN: ST_MIN, ST_MAX: ST_MAX, MK_MAX: MK_MAX, MK_SJ: MK_SJ, BOTS: BOTS, SHOT_CLOCK: SHOT_CLOCK, CHECK_T: CHECK_T, MADE_T: MADE_T, GOOD: GOOD, SHOT: SHOT,
     FT_T: FT_T, gwOf: gwOf, toWon: toWon,
-    newMatch: newMatch, step: step, contest: contest, blockBox: blockBox, behind: behind, stunned: stunned, rnd: rnd, reachOf: reachOf
+    newMatch: newMatch, resume: resume, step: step, contest: contest, blockBox: blockBox, behind: behind, stunned: stunned, rnd: rnd, reachOf: reachOf
   };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
@@ -4921,9 +4926,12 @@ function joinRoom() {
     return withTimeout(NET.db.ref('rooms/' + room + '/players').once('value'), 10000, NET_BLOCKED);
   }).then(function (sn) {
     var n = 0; sn.forEach(function (c) { if (c.key !== NET.uid && fresh(c.val())) n++; });
-    if (n >= 2) throw new Error(TX('That room already has two players. Try another code.'));
+    NET.found = sn.val() || {};
+    var back = carried(room);                    // (this page was loaded again in the middle of a match it ran)
+    if (n >= 2 && !back) throw new Error(TX('That room already has two players. Try another code.'));
     var ref = NET.db.ref('rooms/' + room);
     NET.room = room; NET.others = {}; NET.amHost = false; NET.host = null; NET.rd = 0; NET.m = null; NET.mid = 0; NET.j = Math.round(netNow());
+    if (back) backToMatch(back);                 // before the first write: a guest who sees the host without the match goes to the lobby
     NET.refs = { players: ref.child('players'), me: ref.child('players/' + NET.uid) };
     return withTimeout(NET.refs.me.set(nodeOf()), 10000, NET_BLOCKED).catch(function (e) {
       NET.refs = null; throw e.message === NET_BLOCKED ? e : new Error(TX('The game server turned the room down ({e}).', { e: e.code || e.message }));
@@ -4936,10 +4944,37 @@ function joinRoom() {
     NET.fullAt = 0; NET.pubT = setInterval(netPulse, NET.relay ? SEND_RELAY_MS : SEND_MS);
     NET.tickT = setInterval(netTick, 250);
     try { history.replaceState(null, '', '#' + NET.room); } catch (e) {}
-    netMsg('netMsg', ''); openLobby(); netTick();
-  }).catch(function (err) { netLeave(); netMsg('netMsg', err && err.message || String(err), true); })
+    if (window.NetKeep && NetKeep.carry) NetKeep.carry();
+    netMsg('netMsg', ''); if (!isNet()) openLobby(); netTick();
+  }).catch(function (err) { netLeave(); if (G.mode === 'play') openNet(); netMsg('netMsg', err && err.message || String(err), true); })
     .then(function () { $('joinRoom').disabled = false; });
 }
+// The host's page runs the match for both. When it is loaded again it takes the match along, and goes on with it once it is
+// in the room again (joinRoom), if the other player is still waiting in that match. The possession that was on starts over.
+var CARRY_S = ['seed', 't', 'live', 'clock', 'gold', 'goldDone', 'sudden', 'buzz', 'winner'], CARRY_P = STATS.concat(STATS2, ['heat', 'hot', 'pwT']);
+function carryMatch() {
+  var S = G.S;
+  if (!window.NetKeep || !NetKeep.carry || !NET.refs || !NET.amHost || !NET.m || !isNet() || G.me !== 0 || S.over) return;
+  var f = S.phase === 'ft' && S.ft ? { on: S.ft.i, by: 1 - S.ft.i } : S.foul;      // a free throw still to come
+  NetKeep.carry(NET.room, NET.uid, { j: NET.j, m: NET.m, seq: NET.seq, sc: S.score, foul: f ? { on: f.on, by: f.by } : null,
+    nxt: S.phase === 'made' || S.phase === 'dead' ? S.next : S.poss, s: CARRY_S.map(function (k) { return S[k]; }),
+    st: S.P.map(function (p) { return CARRY_P.map(function (k) { return p[k]; }); }) });
+}
+function carried(room) {
+  var c = window.NetKeep && NetKeep.carried ? NetKeep.carried(room, NET.uid) : null, v = c && NET.found[c.m.gu];
+  return v && !v.bye && +v.mi === c.m.id && fresh(v) ? c : null;
+}
+function backToMatch(c) {
+  NET.j = c.j; NET.amHost = true; NET.m = c.m;
+  G.cfg = null; onNode(c.m.gu, NET.found[c.m.gu]);      // who they are
+  netBegin(c.m, 0); NET.seq = c.seq;
+  var S = G.S; S.score = c.sc; S.foul = c.foul;
+  CARRY_S.forEach(function (k, q) { S[k] = c.s[q]; });
+  c.st.forEach(function (a, i) { CARRY_P.forEach(function (k, q) { S.P[i][k] = a[q]; }); });
+  R.resume(S, c.nxt);
+}
+addEventListener('pagehide', function () { carryMatch(); });
+addEventListener('pageshow', function (e) { if (e.persisted && window.NetKeep && NetKeep.carry) NetKeep.carry(); });      // (the same page again: it still has the match)
 function netLeave() {
   clearInterval(NET.pubT); clearInterval(NET.tickT);
   // bye: left on purpose, so the other page ends the match at once instead of waiting for us (see matchTick)

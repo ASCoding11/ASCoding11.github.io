@@ -105,8 +105,11 @@ for step the same.
 **A lost connection doesn't end a match** (`matchTick()`, December 2026). The two seats are fixed until it is over
 (`ON.opp`, `ON.host`). When the other page hasn't been heard for 3 s (`AWAY_MS`), the match stands still on both
 screens with a countdown, and goes on with the same score once they are back. A guest who reloads and presses Play
-again gets the same match back too; the host's page holds it, so a host who reloads ends it. After 45 s (`WAIT_MS`),
-or at once when the other player leaves on purpose (`bye: 1` in their node just before it goes; a closed tab can't
+again gets the same match back too. So does the host, whose page holds the match: it takes the match along over the
+reload (`carryMatch()`, `carried()`, `backToMatch()`, see `NetKeep.carry` in `_docs/site/netkeep.md`) and has it in the
+very first thing it writes, because a guest who sees the host without a match goes to the lobby. The round that was on
+starts again. A guest on a page from before December 2026 may be in the lobby by then; a new match can start there. After
+45 s (`WAIT_MS`), or at once when the other player leaves on purpose (`bye: 1` in their node just before it goes; a closed tab can't
 be told from a reload, so that one is waited for), you are back in the lobby. Somebody else who comes into the room
 meanwhile can't take a seat or touch the match, and is told the room is full. A page from before December 2026 still
 ends the match by itself after a few seconds, and sends no `bye`. The page leaves its room when it is put away
