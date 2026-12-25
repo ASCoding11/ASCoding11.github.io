@@ -299,6 +299,24 @@
   // paid when the work leads to something and for `max` seconds at most, so whoever works earns about 1.3 to 1.5 times what somebody does
   // who only stands there, in a grown camp too (measured: 1.07 to 1.23 without it)
   D.HAND = { share: 0.33, max: 20, rest: 40 };   // rest: standing at the counter counts for so long after your last step
+  // CAMP BADGES (js/badges.js): twelve things to count, each with levels without end: the first at the counts in `at`, then one every
+  // `step`. per: what a level adds to every sale for good; sec: seconds of income it pays at once, and `most` of them if many come at
+  // once; near: how far along the goal box starts to speak of it (never of the `late` ones, which go by the day or the camp).
+  D.BADGE = { per: 0.01, sec: 180, most: 5, near: 0.85 };
+  D.BADGES = [
+    { id: 'chop',  ico: '🪓', name: 'Timber!',         text: 'Trees you felled',             at: [50, 150, 300, 600, 1000, 1500], step: 600 },
+    { id: 'log',   ico: '🪵', name: 'Log hauler',      text: 'Logs you brought in', at: [100, 300, 600, 1200, 2000, 3000], step: 1200 },
+    { id: 'serve', ico: '🛎️', name: 'Good service',    text: 'Customers you served',         at: [50, 150, 300, 600, 1000, 1500, 2200], step: 1200 },
+    { id: 'order', ico: '📦', name: 'Big orders',      text: 'Big orders finished',          at: [5, 15, 30, 50, 75], step: 30 },
+    { id: 'wake',  ico: '⏰', name: 'Rise and shine',  text: 'Helpers you woke up',          at: [5, 15, 30, 50, 80], step: 40 },
+    { id: 'job',   ico: '📋', name: 'Job well done',   text: "Today's jobs done",            at: [3, 9, 18, 30], step: 12, late: 1 },
+    { id: 'house', ico: '🏠', name: 'House builder',   text: 'Treehouse pieces built',       at: [3, 8, 13, 22, 28, 33, 38, 44], step: 1e9, late: 1 },
+    { id: 'boat',  ico: '⛵', name: 'All aboard',      text: 'Boats you loaded',             at: [2, 6, 12, 24], step: 12 },
+    { id: 'giant', ico: '🌳', name: 'Giant feller',    text: 'Giant trees cut',              at: [3, 10, 25, 50], step: 30 },
+    { id: 'catch', ico: '🌊', name: 'River catcher',   text: 'Logs caught in the river',     at: [30, 100, 250, 500, 900, 1400], step: 600 },
+    { id: 'camp',  ico: '⭐', name: 'Fresh start',     text: 'New camps started',            at: [1, 3, 6, 10, 15], step: 5, late: 1 },
+    { id: 'lodge', ico: '🏨', name: 'Lodge keeper',    text: 'Great Lodge parts built',      at: [1, 6, 12, 18, 24], step: 6, late: 1 }
+  ];
   D.INC = 300;            // S.inc, the average income: over how many seconds of play
   D.BAL = 3;              // the price list saves are stamped with (core.js oldPrices)
 
