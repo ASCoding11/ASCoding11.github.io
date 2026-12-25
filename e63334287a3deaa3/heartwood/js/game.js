@@ -289,7 +289,7 @@
     else if (what === 'house') { l = '🏠 ' + t(h.over ? 'Make over: {p}' : 'Treehouse: {p}', { p: t(h.name) }); r = JOB[h.job] + ' ' + (h.job === 'paint' && !h.sp ? t('Pick a paint') : (h.job === 'wood' ? t(D.SPECIES[h.sp].name) + ' ' : '') + h.got + '/' + h.of); }
     else if (what === 'boat') {
       var bg = core.boat.gift(), bw = core.boat.wish().filter(function (w) { return w.got < w.of; })[0];
-      l = bg ? '🎁 ' + t('A present from {w}', { w: t(core.boat.who()) }) : '⛵ ' + t('Boat for {w}', { w: t(core.boat.who()) });
+      l = bg ? '🎁 ' + t(core.boat.more() ? 'A chest from {w}' : 'A present from {w}', { w: t(core.boat.who()) }) : '⛵ ' + t('Boat for {w}', { w: t(core.boat.who()) });
       if (bw) r = JOB[bw.k] + ' ' + (bw.sp ? t(D.SPECIES[bw.sp].name) + ' ' : '') + bw.got + '/' + bw.of;
     }
     else if (what === 'order') { l = '📦 ' + t('Order for {w}', { w: t(D.ORDER.who[o.w]) }) + (o.pay > 0 ? ': +' + money(core.orderPay()) : ''); r = (o.k ? JOB[o.k] + ' ' : '') + Math.min(o.got, o.n) + '/' + o.n + (o.secs && o.t < o.secs ? ' · ' + T.time(o.secs - o.t) : ''); }
@@ -482,8 +482,8 @@
     if (core.house.zip() && !(s.p.ride > 0)) zoneLabel('z-zip', t('Zip line'), HO.ride[0], 0.1, HO.ride[1] + 0.9); else hideLabel('z-zip');
     // the river boat's landing: what it still takes, a present to pick up, or when it is back
     var bw = core.boat.wish(), BD = D.BOAT.drop, ba = core.boat.away();
-    if (core.boat.gift()) { zoneLabel('z-boat', t('Take your present!'), BD[0], 0.1, BD[1] + 1.9); label('gift', 'beacon', '<i></i>', BD[0], 1.7, BD[1], -1); }
-    else { hideLabel('gift'); if (bw.length) zoneLabel('z-boat', '⛵ ' + bw.map(function (w) { return w.got >= w.of ? '✓ ' + thing(w) : thing(w) + ' ' + w.got + '/' + w.of; }).join(' · '), BD[0], 0.1, BD[1] + 1.9); else if (ba > 0) zoneLabel('z-boat', '⛵ ' + t('Back with a present in {n} min', { n: Math.ceil(ba / 60) }), BD[0], 0.1, BD[1] + 1.9); else hideLabel('z-boat'); }
+    if (core.boat.gift()) { zoneLabel('z-boat', t(core.boat.more() ? 'Take your chest!' : 'Take your present!'), BD[0], 0.1, BD[1] + 1.9); label('gift', 'beacon', '<i></i>', BD[0], 1.7, BD[1], -1); }
+    else { hideLabel('gift'); if (bw.length) zoneLabel('z-boat', '⛵ ' + bw.map(function (w) { return w.got >= w.of ? '✓ ' + thing(w) : thing(w) + ' ' + w.got + '/' + w.of; }).join(' · '), BD[0], 0.1, BD[1] + 1.9); else if (ba > 0) zoneLabel('z-boat', '⛵ ' + t(core.boat.more() ? 'Back with a chest in {n} min' : 'Back with a present in {n} min', { n: Math.ceil(ba / 60) }), BD[0], 0.1, BD[1] + 1.9); else hideLabel('z-boat'); }
     // over the river: what grows on each plot, the tree you are chopping, and the bell of the log run
     D.FAR.plots.forEach(function (pt, i) {
       var V = core.river, q = V.open() ? V.plot(i) : null, ripe = q && !(q.left > 0);
@@ -900,11 +900,15 @@
       }
       // the river boat (boat.js)
       case 'boatNew': news.push(function () { banner(t('A boat on the river!'), t('It waits at the landing in the Autumn Hills. Fill it and it brings your camp a present'), '', 5); }); break;
+      case 'boatMore': news.push(function () { banner(t('The boat trades now!'), t('Every load brings a chest of cash and a flag. All {n} flags: every sale pays {p}% more, for good', { n: D.ORDER.who.length, p: Math.round(D.BOAT.more.per * 100) }), '', 5.5); }); break;
       case 'boatNo':
         if (!started || overlayOpen()) { news.push(function () { handle(e); }); break; }
         toast('⛵ ' + esc(t('The boat takes {w}', { w: e.wish.filter(function (w) { return w.got < w.of; }).map(thing).join(' + ') }))); A.deny(); break;
-      case 'boatOff': toast('⛵ ' + esc(t('All aboard! It comes back with a present from {w}', { w: t(e.who) })), true); buzz(40); save(); break;
-      case 'boatIn': news.push(function () { toast('🎁 ' + esc(t('The boat is back with a present from {w}!', { w: t(e.who) })), true); }); save(); break;
+      case 'boatOff': toast('⛵ ' + esc(t(core.boat.more() ? 'All aboard! It comes back with a chest from {w}' : 'All aboard! It comes back with a present from {w}', { w: t(e.who) })), true); buzz(40); save(); break;
+      case 'boatIn': news.push(function () { toast('🎁 ' + esc(t(core.boat.more() ? 'The boat is back with a chest from {w}!' : 'The boat is back with a present from {w}!', { w: t(e.who) })), true); }); save(); break;
+      case 'chest':
+        banner(e.all ? t('All {n} flags are up!', { n: e.of }) : t('A chest from {w}', { w: t(e.who) }), '+' + money(e.cash) + ' · ' + (e.all ? t('Every sale pays {p}% more, for good', { p: Math.round(D.BOAT.more.per * 100) }) : t('Flags: {a} of {b}', { a: e.flags, b: e.of })), '', e.all ? 6 : 3.5);
+        buzz(60); save(); break;
       case 'gift':
         banner(t('Your present: {n}', { n: t(e.name) }), t(e.all ? 'That was the last one! With all your presents, every sale pays {p}% more, for good' : 'Go and see it! With your presents, every sale pays {p}% more, for good', { p: Math.round((core.boat.mult() - 1) * 100) }), '', e.all ? 6 : 4);
         buzz(60); save(); break;
