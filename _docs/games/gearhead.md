@@ -317,16 +317,18 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
 - **Easy start and the HUD.**
   - A glowing chevron trail on the ground and the arrow chip (`#guide`, inside the box, on the line it is about)
     lead to whatever the objective needs. The arrow only goes to a pad you can pay for (`padPlace`): when the rest
-    of the money lies in the register it goes there, in the first minutes to a car you can fix ("Waiting area, $650:
-    fix cars, $280 to go"; `fixBay`: the one you stand at, else one you began, else the nearest), and otherwise
+    of the money lies in the register it goes there (🪙), in the first minutes to a car you can fix (🔧;
+    `fixBay`: the one you stand at, else one you began, else the nearest), and otherwise
     nowhere. For selling it goes to the buyer waiting at a car, not to the
     dealer desk (`sellPlace`).
 
     **The words and the arrow never name two different things**: when the objective is about a place, both do;
-    otherwise `core.aim()` picks the pad for both, and the box's second line says why it is that one: "Costs $45K,
-    $33K to go", "First: Waiting area, $650" (something on the way to the goal's pad has to stand first, the
+    otherwise `core.aim()` picks the pad for both, and the box's second line says why it is that one: "Costs $45K",
+    "First: Waiting area, $650" (something on the way to the goal's pad has to stand first, the
     cheapest open one), "Needs reputation level 5. Meanwhile: ..." or, for goals with no pad, "Next: Glass luxury
-    showroom, $900K, ready in 12 min": the next build (`core.nextBuild`: the first you can pay for, else the
+    showroom, $900K". Those words stay the same while you save up; at the right end of the line are the few that change
+    (`nextWords`: "$33K to go", "ready in 12 min" once a mechanic earns it without you, "empty the register", "step on its
+    pad"). It was one sentence that changed its shape every few steps, and wrapped. The next build (`core.nextBuild`: the first you can pay for, else the
     cheapest open one, else the next that waits for a reputation level, else the next Grand Cup) is always named
     with its price, and while you save for it with the time that takes at the present income (`core.timeTo`). The
     arrow goes there once you can pay. A race is only a suggestion: it has the arrow while there is no pad you can
