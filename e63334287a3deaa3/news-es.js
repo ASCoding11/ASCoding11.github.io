@@ -7,6 +7,8 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Putt Putt in Spanish": "Putt Putt en español",
+    "The whole game reads in Spanish now: menus, how to play, tips, shot power, scorecards, the daily hole and online rooms.": "Todo el juego ya está en español: los menús, cómo se juega, los consejos, la fuerza del golpe, las tarjetas, el hoyo del día y las salas en línea.",
     "Battle Royale: practice bots find the stairs": "Battle Royale: los bots de práctica encuentran las escaleras",
     "Battle Royale": "Battle Royale",
     "Practice bots now use stairs, doors and balconies to reach loot and get out, instead of getting stuck against a wall.": "Los bots de práctica ahora usan escaleras, puertas y balcones para llegar al botín y salir, en vez de quedarse atascados contra una pared.",
