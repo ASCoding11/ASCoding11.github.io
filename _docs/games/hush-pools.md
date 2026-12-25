@@ -159,6 +159,10 @@ rope reach once you've owned that item). **stats.js:** `add('escapes')`, `min('f
 only), `add('revives')`, `add('rooms')` and `add('hard')`; the Leaderboards show Elo, Fastest escape, Escapes and
 Rescues (see elo.js for how a co-op escape is rated).
 
+**Finding the start ring on a phone (December 2026):** the ring is 17 m from where you start, across the lobby pool, so touch
+screens get a "START HERE" marker over it with the distance (`place('go', …)`), and the ring glows through the fog. In the
+pool, the hint box says how to climb out: push the stick at the edge and tap JUMP. Computers are as they were.
+
 **Touch:** shown only on touch screens (`body.touch`): a stick on the left, drag anywhere else to look, and Jump, E,
 Throw (hold to aim), Run, Creep and Ping buttons; the HUD rearranges itself for an upright or sideways phone.
 
