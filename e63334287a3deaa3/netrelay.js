@@ -200,7 +200,7 @@
   // Connected, for a page in more than one room: none of the rooms it still uses is lost.
   function wire(answered) {
     var any = !!answered, out = false;
-    for (var k in conns) { var c = conns[k]; if (c.up) any = true; else if (c.had && c.used()) out = true; }
+    for (var k in conns) { var c = conns[k]; if (c.up) any = true; else if (c.had && (hasAny(c.od) || c.listeners.length)) out = true; }     // (not one it has left, that only has its goodbye to send)
     if (out || any) setConnected(!out);
   }
   function hasAny(o) { for (var k in o) return true; return false; }
@@ -243,9 +243,10 @@
     this.flying = [];                   // ends the wait for each request that is out, when its connection is given up on
     this.waiting = [];                  // writes that wait until we are back in, see wait
     this.od = {};                       // what the server does when we drop out: path -> {k, p, v}
+    this.ours = {};                     // the entries that were ever ours: still known after onDisconnect().cancel()
     this.up = false;                    // in the room, and the line is open as far as we know
     this.had = false;                   // been in this room before (so a new session has to put our entries back)
-    this.fails = 0; this.slow = 0; this.retryAt = 0; this.againT = 0; this.backAt = 0; this.backT = 0;
+    this.fails = 0; this.retryAt = 0; this.againT = 0; this.backAt = 0; this.backT = 0;
     this.heard = 0; this.woke = 0; this.watchT = 0; this.seatT = 0; this.tickAt = 0;
   }
   // The entries this page keeps for as long as it is in the room: the ones it asked the server to remove when it
@@ -306,17 +307,20 @@
     // While there is no signal, try again now and then instead of on every position update.
     if (this.had && Date.now() < this.retryAt) return Promise.reject(noLine());
     clearTimeout(this.idleT); clearTimeout(this.againT); this.againT = 0;
-    // A request can hang for minutes on a dead line, so give up on it and let the next try begin. The next ones get longer, for
-    // somebody whose line is just very slow, and so does the first, which nothing repeats.
-    var limit = 10000 * Math.min(3, 1 + this.slow + (this.had ? 0 : 1));
+    // A request can hang for minutes on a dead line, and take long on a slow one. So every 5 seconds another one goes out beside
+    // it, and the first that gets in counts. After 20 seconds, or when one fails, this round of tries is over.
     var joinP = this.joinP = new Promise(function (res, rej) {
-      var late = false, t = setTimeout(function () { late = true; self.slow++; rej(noLine()); }, limit);
-      token().then(function (tok) {
-        if (late) return;
-        return getClient().joinOrCreate('relay', { room: self.key, token: tok }).then(function (room) {
-          clearTimeout(t); if (late) room.leave(true).catch(function () {}); else res(room);
-        });
-      }).catch(function (e) { clearTimeout(t); rej(e); });
+      var over = false, next = 0, end = function (fn, v) { if (over) return; over = true; clearTimeout(next); clearTimeout(all); fn(v); };
+      var all = setTimeout(function () { end(rej, noLine()); }, 20000);
+      (function go() {
+        next = setTimeout(go, 5000);
+        token().then(function (tok) {
+          if (over) return;
+          return getClient().joinOrCreate('relay', { room: self.key, token: tok }).then(function (room) {
+            if (over) room.leave(true).catch(function () {}); else end(res, room);
+          });
+        }).catch(function (e) { end(rej, e); });
+      })();
     }).then(function (room) {
       // given up on meanwhile (the page was put away and shown again): the next try has it
       if (self.joinP !== joinP) { room.leave(true).catch(function () {}); throw noLine(); }
@@ -326,10 +330,10 @@
       return new Promise(function (res, rej) {
         var done = false, again = self.had;
         // In, but the line died before the server said hello: nothing else would ever end this wait, or the writes behind it.
-        setTimeout(function () { if (done) return; done = true; if (self.room === room) self.cutLoose(room); rej(noLine()); }, limit);
+        setTimeout(function () { if (done) return; done = true; if (self.room === room) self.cutLoose(room); rej(noLine()); }, 10000);
         var hello = function (m) {
           if (self.room !== room) return;
-          var mine = self.mine(), there = copy(m.tree); self.heard = Date.now(); self.fails = self.slow = 0; self.retryAt = 0; self.had = true;
+          var mine = self.mine(), there = copy(m.tree); self.heard = Date.now(); self.fails = 0; self.retryAt = 0; self.had = true;
           self.tree = m.tree || null;
           // Joined before the clock was known (a slow line): the server's hello says the time too, near enough.
           if (!timed && typeof m.now === 'number') { offset = Math.round(m.now - Date.now()); fireInfo(); syncTime(); }
@@ -382,7 +386,7 @@
     this.lost(); try { room.connection.close(); } catch (e) {}
   };
   Conn.prototype.used = function () { return hasAny(this.od) || this.listeners.length > 0 || this.waiting.length > 0; };
-  Conn.prototype.lost = function () { this.room = null; this.joinP = null; this.loaded = this.up = false; if (this.endOpen) this.endOpen(); this.flying.splice(0).forEach(function (f) { f(); }); this.rejoin(); };
+  Conn.prototype.lost = function () { this.room = null; this.joinP = null; this.loaded = this.up = false; wire(); if (this.endOpen) this.endOpen(); this.flying.splice(0).forEach(function (f) { f(); }); this.rejoin(); };
   // Dropped out of a room this page is still using: keep trying until it is back in.
   Conn.prototype.rejoin = function () {
     var self = this;
@@ -538,9 +542,9 @@
     for (var n = 0; n <= segs.length; n++) { var f = this.fresh[segs.slice(0, n).join('/')]; if (f > id && !this.goes(f)) return true; }
     return false;
   };
-  // Is write number f a remove that hasn't gone out yet? Then what was written before it still goes first: games say "I quit"
-  // right before they take their entry out.
-  Conn.prototype.goes = function (f) { return this.pending.some(function (j) { return j.id === f && j.op.o === 'r' && !j.out; }); };
+  // Is write number f a remove of our own entry that hasn't gone out yet? Then what was written before it still goes first: games
+  // say "I quit" right before they take their entry out. (Not for anything else: an event that was taken back is not sent late.)
+  Conn.prototype.goes = function (f) { var self = this; return this.pending.some(function (j) { return j.id === f && j.op.o === 'r' && !j.out && self.ours[j.op.p]; }); };
   Conn.prototype.inside = function (segs, id) { var self = this, at = segs.length ? segs.join('/') + '/' : ''; return Object.keys(this.fresh).filter(function (p) { return self.fresh[p] > id && p !== '' && p.indexOf(at) === 0; }); };
   // An unconfirmed write of ours, on top of what the server has: without what a later one of ours has replaced since.
   Conn.prototype.lay = function (job) {
@@ -722,8 +726,8 @@
         return fetch(httpBase() + '/peek?room=' + encodeURIComponent(self._segs[1]) + '&path=' + encodeURIComponent(self._rel()), { headers: { Authorization: 'Bearer ' + tok }, cache: 'no-store' });
       }).then(function (r) { if (!r.ok) throw errOf(r.status === 401 ? 'permission_denied' : 'Relay error ' + r.status); return r.json(); }).then(function (j) { return j.v; });
     };
-    var read = c.had && !c.loaded      // on the way back in: whichever gets through first
-      ? new Promise(function (res, rej) { var n = 2, no = function (e) { if (!--n) rej(e); }; peek().then(res, no); c.wait({ id: ++c.seq, ask: true, at: Date.now() }).then(here).then(res, no); })
+    var read = c.had && !c.loaded      // on the way back in: whichever gets through first, for 20 seconds
+      ? new Promise(function (res, rej) { peek().then(res, function () {}); c.wait({ id: ++c.seq, ask: true, at: Date.now() }).then(here).then(res, rej); })
       : c.loaded || c.joinP ? (c.joinP || Promise.resolve()).then(here) : peek();
     return read.then(function (v) {
       v = copy(v);
@@ -753,7 +757,7 @@
   };
   R.onDisconnect = function () {
     var c = this._c(), p = this._rel();
-    function od(k, v) { if (k === 'c') { Object.keys(c.od).forEach(function (x) { if (!p || x === p || x.indexOf(p + '/') === 0) { delete c.od[x]; delete c.gone[x]; } }); if (G.NetKeep && !hasAny(c.od)) G.NetKeep.quiet(); } else c.od[p] = { k: k, p: p, v: v }; return c.ask('od', { k: k, p: p, v: v }).then(function () {}); }
+    function od(k, v) { if (k === 'c') { Object.keys(c.od).forEach(function (x) { if (!p || x === p || x.indexOf(p + '/') === 0) { delete c.od[x]; delete c.gone[x]; } }); if (G.NetKeep && !hasAny(c.od)) G.NetKeep.quiet(); } else { c.od[p] = { k: k, p: p, v: v }; if (k === 'r') c.ours[p] = true; } return c.ask('od', { k: k, p: p, v: v }).then(function () {}); }
     return {
       set: function (v, cb) { return done(od('s', v), cb); },
       update: function (v, cb) { return done(od('u', v), cb); },
@@ -858,12 +862,13 @@
     // must still work without it, for a browser with an older copy of this file: give Net  ok: Infinity, heard() {}, asOf() { return its own clock }  to begin with.
     keepUp: function (net, o) {
       o = o || {};
-      var clock = o.clock || function () { return net.now(); }, slack = o.slack || 2500, backAt = 0, last = 0;
+      var clock = o.clock || function () { return net.now(); }, slack = o.slack || 2500, backAt = 0, last = performance.now();
       net.ok = Math.ceil(clock());
       net.heard = function (t) {
         // back after a gap: wait until everyone's news has come in too
         var n = performance.now(), now = clock(); if (net.ok > now) net.ok = Math.min(t, now);      // the clock has been put right
-        if (t - net.ok > 3500) { if (!backAt || n - last > 3500) backAt = n; last = n; if (n - backAt < 1500) return; }
+        if (backAt ? n - last > 8000 : n - last > 3500 || t - net.ok > 3500) backAt = n;
+        last = n; if (backAt && n - backAt < 1500) return;
         backAt = 0; if (t > net.ok) net.ok = t;
       };
       net.asOf = function () { return Math.min(clock(), net.ok + slack); };

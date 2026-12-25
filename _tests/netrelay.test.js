@@ -6,7 +6,7 @@ const fs = require('fs'), path = require('path');
 const SRC = fs.readFileSync(path.join(__dirname, '../e63334287a3deaa3/netrelay.js'), 'utf8');
 
 // S.tree is what the server has. S.mode: 'up', 'refuse' (no new connection gets through), 'mute' (it takes the connection, but nothing more arrives),
-// 'deaf' (it does what it is asked, and the answer gets lost).
+// 'deaf' (it does what it is asked, and the answer gets lost), 'hang' (a new connection is neither made nor refused).
 function start(t) {
   t.mock.timers.enable({ apis: ['setTimeout', 'setInterval', 'Date'], now: 1e12 });
   const S = { tree: null, mode: 'up', rooms: [], got: [] }, split = p => String(p || '').split('/').filter(Boolean);
@@ -27,9 +27,9 @@ function start(t) {
     }
     leave() { this.connection.isOpen = false; return Promise.resolve(); }
   }
-  const was = globalThis.fetch; globalThis.fetch = u => S.mode !== 'up' && !S.web ? Promise.reject(new Error('no signal')) : Promise.resolve({ ok: true, json: () => Promise.resolve(/\/peek/.test(u) ? { v: structuredClone(at(new URL(u).searchParams.get('path'))) } : { now: Date.now() }) }); t.after(() => { globalThis.fetch = was; });
+  const was = globalThis.fetch; globalThis.fetch = u => S.mode === 'hang' || S.webHangs ? new Promise(() => {}) : S.mode !== 'up' && !S.web ? Promise.reject(new Error('no signal')) : Promise.resolve({ ok: true, json: () => Promise.resolve(/\/peek/.test(u) ? { v: structuredClone(at(new URL(u).searchParams.get('path'))) } : { now: Date.now() }) }); t.after(() => { globalThis.fetch = was; });
   S.page = {}; S.joinTakes = 0;
-  const win = { addEventListener: (k, f) => { S.page[k] = f; }, removeEventListener: () => {}, Colyseus: { Client: class { async joinOrCreate() { if (S.joinTakes) await new Promise(r => setTimeout(r, S.joinTakes)); if (S.mode === 'refuse') throw new Error('no signal'); return new Room(); } } } };
+  const win = { addEventListener: (k, f) => { S.page[k] = f; }, removeEventListener: () => {}, Colyseus: { Client: class { async joinOrCreate() { if (S.joinTakes) await new Promise(r => setTimeout(r, S.joinTakes)); if (S.mode === 'hang') await new Promise(() => {}); if (S.mode === 'refuse') throw new Error('no signal'); return new Room(); } } } };
   S.win = win; new Function('window', 'performance', SRC)(win, { now: () => Date.now() }); S.keepUp = win.NetRelay.keepUp; win.NetRelay.config({ url: 'ws://relay.test', getToken: () => S.token ? S.token() : 'x' });
   S.db = win.NetRelay.database(null, () => true); S.conn = () => win.NetRelay._conns.r1;
   const settle = () => new Promise(r => setImmediate(r)); S.wait = async ms => { for (let i = 0; i <= ms; i += 50) { await settle(); t.mock.timers.tick(50); } await settle(); };
@@ -280,6 +280,34 @@ test('two rooms: the line counts as lost while a room in use is, not for one tha
 test('a page that is only there to change the round does not leave in the middle of it', async t => {
   const S = start(t), round = S.db.ref('rooms/r1/round'); round.transaction(() => ({ id: 1 })).catch(() => {}); await S.wait(5000); const r = S.rooms.at(-1), ask = r.request.bind(r); let n = 0;
   r.request = (k, m) => { if (k === 'cas') n++; return ask(k, m).then(async a => { await new Promise(f => setTimeout(f, 6000)); return a; }); }; round.transaction(v => ({ id: v.id + 1 })).catch(() => {}); await S.wait(4000); assert.ok(r.connection.isOpen, 'it left'); await S.wait(20000); assert.strictEqual(n, 1); assert.deepStrictEqual(S.tree.round, { id: 2 });
+});
+test('leaving one room on a dead line and joining another: the page knows that it is connected', async t => {
+  const S = start(t); await S.enter(); let line = null; S.db.ref('.info/connected').on('value', v => { line = v.val(); }); S.mode = 'hang'; S.kick(); await S.wait(33000); assert.strictEqual(line, false);
+  S.me.onDisconnect().cancel().catch(() => {}); S.me.remove().catch(() => {}); S.mode = 'up'; const me2 = S.db.ref('rooms/r2/players/me'); me2.set({ n: 'Ben' }).catch(() => {}); me2.onDisconnect().remove().catch(() => {}); await S.wait(1000); assert.strictEqual(line, true);
+  await S.wait(30000); assert.strictEqual(line, true);
+});
+test('a first join that hangs: the next tap gets in once the line is good', async t => {
+  const S = start(t); S.mode = 'hang'; S.me.set({ n: 'Ben' }).catch(() => {}); await S.wait(11500); S.mode = 'up'; let ok = false; S.me.set({ n: 'Ben' }).then(() => { ok = true; }, () => {}); await S.wait(5000); assert.ok(ok);
+});
+test('a try to get back in that hangs does not hold up the next one, and a hit from then arrives', async t => {
+  const S = start(t); await S.enter(); S.mode = 'hang'; S.kick(); await S.wait(12000); S.mode = 'up'; S.db.ref('rooms/r1/events/e1').set({ hit: 1 }).catch(() => {}); await S.wait(5500); assert.deepStrictEqual(S.tree.events, { e1: { hit: 1 } });
+  await S.wait(20000); assert.strictEqual(S.rooms.filter(r => r.connection.isOpen).length, 1);
+});
+for (const kept of [false, true]) test('keepUp: back after an outage (' + (kept ? 'the same connection' : 'a new one') + ') it waits for the others, whatever comes in first', async t => {
+  const S = start(t); await S.enter(); const N = { now: () => Date.now() }; S.keepUp(N); let on = true; const say = () => { const at = Date.now(); S.me.update({ x: at % 1000, ts: at }).then(() => N.heard(at), () => {}); };
+  for (let i = 0; i < 20; i++) { say(); await S.wait(50); } assert.ok(Date.now() - N.ok < 400); if (kept) drop(S); else { S.mode = 'refuse'; S.kick(); } for (let i = 0; i < 100; i++) { say(); await S.wait(50); }
+  S.mode = 'up'; if (kept) back(S); let t0 = 0, t1 = 0; for (let i = 0; i < 90 && !t1; i++) { say(); await S.wait(50); if (!t0 && S.rooms.at(-1).connection.isOpen) t0 = Date.now(); if (Date.now() - N.ok < 500) t1 = Date.now(); }
+  assert.ok(t1 - t0 >= 1300 && t1 - t0 < 3000, `it trusts itself after ${t1 - t0} ms`);
+});
+test('keepUp: a page that writes only every five seconds still keeps up', async t => {
+  const S = start(t); const N = { now: () => Date.now() }; S.keepUp(N); for (let i = 0; i < 12; i++) { await S.wait(5000); N.heard(Date.now()); assert.ok(Date.now() - N.ok < 11000); }
+});
+test('an event that was taken back while there was no line is not sent late', async t => {
+  const S = start(t); await S.enter(); S.mode = 'refuse'; S.kick(); const e = S.db.ref('rooms/r1/events/e1'); e.set({ type: 'demo', t: { '.sv': 'timestamp' } }).catch(() => {}); await S.wait(6000); e.remove().catch(() => {}); await S.wait(3000); S.mode = 'up'; await S.wait(8000);
+  assert.ok(!S.got.some(o => o.v && o.v.type === 'demo')); assert.strictEqual(S.tree.players.me.n, 'Ben');
+});
+test('reading once on a dead line ends after 20 seconds', async t => {
+  const S = start(t); await S.enter(); S.webHangs = true; S.mode = 'refuse'; S.kick(); await S.wait(2000); let said = ''; S.db.ref('rooms/r1/players').once('value').catch(e => { said = e.message; }); await S.wait(21000); assert.match(said, /^Lost the connection/);
 });
 // Random writes on a line that keeps breaking in every way there is. Once it is up again, the server has exactly what the
 // player's own page last wrote, whatever got lost, came twice or arrived late. SEEDS=2000 tries more of them.
