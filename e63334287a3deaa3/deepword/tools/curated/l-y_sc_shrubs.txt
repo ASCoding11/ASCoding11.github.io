@@ -341,10 +341,11 @@ privet hedge
 laurel hedge
 beech hedge
 hornbeam hedge
-leyland cypress hedge
+leyland cypress hedge|leylandii
 yew hedge
 holly hedge
 hawthorn hedge
+barberry|berberis
 
 [drop]
 blue cohosh

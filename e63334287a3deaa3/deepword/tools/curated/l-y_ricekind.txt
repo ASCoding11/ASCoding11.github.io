@@ -35,6 +35,7 @@ purple
 puffed
 medium grain
 --- 30
+Boiled rice
 
 [gem]
 arborio
@@ -113,3 +114,12 @@ yassa with rice
 curry goat and rice
 spam and eggs and rice
 steak and rice
+
+[add]
+Boiled rice|plain boiled rice
+Special fried rice
+Mushroom rice
+Flaked rice
+Ground rice
+Instant rice|microwave rice
+Parboiled rice|easy cook

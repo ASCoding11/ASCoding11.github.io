@@ -532,7 +532,7 @@ Stronghold
 Walled city
 Castle town
 Dungeon keeper
-Torture rack|the rack
+Torture rack|the rack|torture
 Thumbscrew
 Executioner
 Gallows
@@ -718,3 +718,4 @@ Royal family
 Heir
 Arming sword
 Knightly virtues
+Maypole

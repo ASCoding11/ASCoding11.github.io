@@ -35,6 +35,7 @@ Stilt walkers
 Giant balloons
 Jugglers
 --- 30
+Stalls
 
 [lure]
 Feathers
@@ -48,3 +49,16 @@ Drum major
 Calliope
 Cartwheels
 Grand marshal
+
+[add]
+Stalls|stall
+Morris dancers|morris men
+Brownies
+Coconut shy
+Tombola
+Baton twirlers|majorettes
+Parade queen|queen|carnival queen
+Fire truck|fire engine
+Duck pond game|hook a duck
+Candy apples|toffee apples|toffee apple
+Cotton candy|candy floss

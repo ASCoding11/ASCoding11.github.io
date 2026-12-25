@@ -35,6 +35,7 @@ Stan Berenstain
 Tui T. Sutherland
 Stephenie Meyer
 --- 30
+Holly Jackson
 
 [gem]
 Laura Ingalls Wilder
@@ -43,3 +44,9 @@ Tomie dePaola
 Astrid Lindgren
 Jason Reynolds
 Ezra Jack Keats
+
+[add]
+Holly Jackson
+Charlie Higson
+Sam Copeland
+Greg James

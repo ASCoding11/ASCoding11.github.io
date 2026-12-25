@@ -35,6 +35,7 @@ Paw Patrol
 Rainbow
 Glow in the dark
 --- 30
+Fancy dress
 
 [lure]
 Ninja
@@ -55,3 +56,10 @@ Tea party
 Ugly sweater party
 Pajama party
 Under the stars
+
+[add]
+Fancy dress
+Casino night|casino
+Cartoon characters|cartoons|cartoon
+Glow in the dark|glow
+Dance|School disco

@@ -35,6 +35,7 @@ Tom's
 Gillette
 Oral-B
 --- 30
+Alberto Balsam
 
 [lure]
 Listerine
@@ -601,3 +602,5 @@ Dove Dry Shampoo
 Not Your Mother's Dry Shampoo
 Bumble and Bumble Pret-a-Powder
 Kitsch Shampoo Bar
+Alberto Balsam|Alberto Balsalm
+Johnson's|baby johnson

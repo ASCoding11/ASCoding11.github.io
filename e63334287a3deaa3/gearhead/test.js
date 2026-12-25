@@ -1711,6 +1711,14 @@ function doJob(c, j, secs) { const w = {}; let t = 0; while (t < secs && !j.d) {
     const c = mk(); buildAll(c); c.S.rep = 1e9; for (let i = 0; i < 4000; i++) { c.clock.t += 500; c.step(0.5); c.S.cust.forEach(x => assert.ok(!D.CARS.find(y => y.id === x.model).late, x.model)); }
     const src = require('fs').readFileSync(__dirname + '/js/models.js', 'utf8'), es = require('fs').readFileSync(__dirname + '/es.js', 'utf8'); FOR.filter(x => x.late).forEach(x => { assert.ok(new RegExp('\\b' + x.body + ': \\{ L: ').test(src), x.body); assert.ok(es.includes("'" + x.cat + "':"), x.cat); });
   });
+  test('cars: customers bring a mix of cars at every level, half of them the best your name brings in, in no more shapes than before', () => {
+    let seed = 11; const rnd = () => { seed = seed * 16807 % 2147483647; return seed / 2147483647; }, tier = id => D.CARS.find(x => x.id === id).tier;
+    for (let l = 1; l <= 10; l++) {
+      const c = makeCore(null, { random: rnd }), kinds = {}, looks = {}, top = Math.max(1, Math.floor(l / 2)), most = Math.max(1, Math.ceil(l / 1.5)); let best = 0; const N = 1500; c.S.rep = D.REP_LEVELS[l - 1];
+      for (let i = 0; i < N; i++) { c.S.cust.length = 0; c.S.arriveT = 0; c.S.rep = D.REP_LEVELS[l - 1]; c.step(0.01); const x = c.S.cust[0]; kinds[x.model] = 1; looks[x.model + x.col] = 1; assert.ok(tier(x.model) <= most, x.model + ' at level ' + l); if (tier(x.model) >= top) best++; }
+      assert.ok(Object.keys(kinds).length >= [3, 6, 6, 9, 12, 12, 13, 14, 14, 15][l - 1], l + ': ' + Object.keys(kinds)); assert.ok(best / N > 0.5, l + ': ' + best); assert.ok(Object.keys(looks).length <= 60, l + ': ' + Object.keys(looks).length);
+    }
+  });
   test('old saves: a company from before the collection keeps the prices of its last buildings until it founds; nothing it owns is lost', () => {
     const old = { v: VERSION, bal: 2, cash: 5e13, life: 3e14, cycle: 1e14, rep: 1e6, fpAll: 300, cycleN: 3, built: { hypershow: 1, tower: 1, estate: 1, marina: 1, valley: 1, studio: 1 }, cars: [{ uid: 11, id: 'kettle' }, { uid: 12, id: 'apex' }, { uid: 13, id: 'vortexa' }], stock: [{ uid: 14, id: 'apex' }] };
     const c = mk(JSON.parse(JSON.stringify(old))); assert.strictEqual(c.padCost('plant'), 200e12); assert.strictEqual(c.S.cars.length, 3); assert.strictEqual(c.S.stock.length, 1); assert.ok(c.trade('apex') && c.trade('vortexa')); near(c.divisionBase('plant'), 1e15 / 200000, 1e-9, 'and it pays what it paid');

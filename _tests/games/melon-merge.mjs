@@ -2,8 +2,8 @@
 const at = (t, x) => t.eval(x => { const r = document.querySelector('#cv').getBoundingClientRect(), L = __mm.L; return [r.left + L.ox + x * L.s, r.top + r.height * 0.6]; }, x);
 // a fruit let go above x (0 to 520 across the jar)
 const drop = async (t, x, stage) => { if (stage) await t.eval(s => { __mm.G.cur = s; }, stage); const [px, py] = await at(t, x); if (t.touch) { const [q] = await at(t, 260); await t.drag(q, py, px, py, 120); } else { await t.page.mouse.move(px, py); await t.run(34); await t.tapAt(px, py); } };
-// a jar with more fruit in it than fits under the red line
-const heap = t => t.eval(() => { const S = __mm.G.sim; S.reset(); S.noMerge = true; for (let i = 0; i < 45; i++) S.add(5, 60 + (i % 5) * 97 + (i % 2) * 5, 660 - Math.floor(i / 5) * 95); });
+// a jar with more fruit in it than fits under the red line (keep: on top of what is in it)
+const heap = (t, keep) => t.eval(keep => { const S = __mm.G.sim; if (!keep) S.reset(); S.noMerge = true; for (let i = 0; i < 45; i++) S.add(5, 60 + (i % 5) * 97 + (i % 2) * 5, 660 - Math.floor(i / 5) * 95); }, keep);
 const end = async t => { await t.needs(() => !document.querySelector('#ovOver').hidden, 8000, 'the fruit is over the red line, but the game goes on'); await t.eval(() => { __mm.G.sim.noMerge = false; }); };
 const score = (t, n) => t.eval(n => { __mm.G.sim.score = n; }, n);
 
@@ -48,6 +48,24 @@ export default {
       await t.press('#play'); await drop(t, 200); await score(t, 900); await t.eval(() => { const S = window.BackRoomStats || (window.BackRoomStats = {}); window.__sent = []; S.max = (k, v) => __sent.push([k, v]); }); await t.press('#bRestart'); await t.press('#confirmYes'); t.same(await t.eval(() => __sent), [['score', 900]], 'what the leaderboard gets from starting over at 900');
       await heap(t); await score(t, 70); await end(t); await t.eval(() => __clk.away(true)); await t.run(300); await t.eval(() => __clk.away(false)); await t.run(100); await t.press('#again'); t.same(await t.eval(() => __sent.slice(1)), [['score', 70]], 'what it gets from a game that ended, then a look away and a new one'); await t.load(true); t.same(await t.text('#bestStart'), '900', 'the best after starting over at 900 without leaving the app');
     },
+    'the fruit shown next is the one you get, after a moment, and only the five smallest ever come': async t => {
+      await t.press('#play'); const hand = () => t.eval(() => [__mm.G.cur, __mm.G.nxt, __mm.G.sim.units && __mm.G.sim.nextId]);
+      for (const x of [60, 460, 260, 160]) { const [, next, n] = await hand(); await drop(t, x); await drop(t, 520 - x); t.same((await t.eval(() => __mm.G.sim.bodies.filter(b => b.entering).length)), 1, 'fruit in the air after two clicks in a row'); await t.run(500); t.same((await hand())[0], next, 'the fruit you hold, next to the one that was shown as the next'); await t.run(500); }
+      t.same(await t.eval(() => [...new Set(Array.from({ length: 300 }, () => __mm.pick()))].sort((a, b) => a - b)), [1, 2, 3, 4, 5], 'the sizes that come in three hundred');
+    },
+    'the arrow keys aim as far as the glass, and Space drops': async t => {
+      await t.key('Enter'); await t.needs(() => __mm.state === 'active', 1000, 'Enter did not start the game'); await t.eval(() => { __mm.G.cur = 5; __mm.G.nxt = 1; }); const last = () => t.eval(() => { const b = __mm.G.sim.bodies.slice(-1)[0]; return b ? Math.round(b.x) : null; });
+      await t.key('ArrowLeft', 900); await t.key(' '); const a = await last(); t.check(a >= 46 && a <= 50, `a persimmon (47 across the middle) let go at the left wall is at ${a}`); await t.run(600); await t.key('ArrowRight', 500); await t.run(300); await t.key(' '); const b = await last(); t.check(b > 330 && b < 400, `half a second to the right of the left wall the next one is let go at ${b}`);
+    },
+    'the end card names the biggest fruit and counts the merges, of that jar only': async t => {
+      const card = async () => [await t.text('#eScore'), await t.text('#eMerges'), await t.text('#eBig')], name = k => t.eval(k => document.querySelectorAll('#ptsList b')[k - 2].textContent, k);
+      await t.press('#play'); await t.eval(() => { const S = __mm.G.sim; S.add(7, 80, 654); S.add(7, 212, 654); S.add(1, 420, 703); S.add(1, 454, 703); }); await t.run(700); await heap(t, true); await end(t); t.same(await card(), ['39', '2', await name(8)], 'score, merges and biggest after two pears and two cherries joined');
+      await t.press('#again'); await heap(t, true); await end(t); t.same(await card(), ['0', '0', await name(5)], 'the same after a second jar with nothing joined');
+    },
+    'a pile that sinks under the red line in time goes on, and the time starts again': async t => {
+      await t.press('#play'); await heap(t); await t.run(1000); t.same(await t.eval(() => [__mm.state, __mm.G.sim.crowd < 0]), ['active', true], 'the game, and whether fruit is over the line, after a second'); await t.eval(() => { const l = __mm.G.sim.bodies.slice().sort((a, b) => b.y - a.y); for (const b of l.slice(0, 10)) b.alive = false; }); await t.run(900); t.same(await t.eval(() => [__mm.state, __mm.G.sim.crowd > 0]), ['active', true], 'the game, and whether all fruit is under the line, with ten gone from the bottom');
+      await t.eval(() => { const S = __mm.G.sim; for (const b of S.bodies) b.y -= 190; for (let i = 0; i < 10; i++) S.add(5, 60 + (i % 5) * 97, 660 - Math.floor(i / 5) * 95); }); await t.run(1000); t.same(await t.eval(() => [__mm.state, __mm.G.sim.crowd < 0]), ['active', true], 'the game, and whether fruit is over the line, a second after it is up again'); await end(t);
+    },
   },
   breaks: [
     { name: 'the hint is held to one line', find: 'text-align:center;text-wrap:balance;pointer-events:none;', put: 'white-space:nowrap;overflow:hidden;pointer-events:none;', test: 'the line that says how to drop shows whole, in English and Spanish', size: 'phone' },
@@ -62,5 +80,13 @@ export default {
     { name: 'Start over forgets the best', find: 'saveBest();   // Start over ends a jar too', put: '', test: 'the best is still there after Start over' },
     { name: 'the pause does not stop the fruit', find: "if(G.state==='active')setState('paused');\n", put: "if(G.state==='active'){setState('paused');const go=setInterval(()=>G.state==='paused'?G.sim.step():clearInterval(go),8)}\n" },
     { name: 'letting go drops nothing', find: "if(G.state!=='active')return;\n  G.aimX=clampAim(toWorldX(e.clientX),G.cur||1);\n  tryDrop();", put: '', size: 'phone' },
+    { name: 'another fruit comes than the one shown', find: 'G.cur=G.nxt;G.nxt=pick()', put: 'G.cur=pick();G.nxt=pick()', test: 'the fruit shown next is the one you get, after a moment, and only the five smallest ever come' },
+    { name: 'fruit as fast as you can click', find: 'COOLDOWN=0.4', put: 'COOLDOWN=0.01', test: 'the fruit shown next is the one you get, after a moment, and only the five smallest ever come' },
+    { name: 'apples come too', find: 'Math.min(4,Math.floor(rng()*5))', put: 'Math.min(5,Math.floor(rng()*6))', test: 'the fruit shown next is the one you get, after a moment, and only the five smallest ever come' },
+    { name: 'the aim goes on past the glass', find: 'return Math.max(r,Math.min(CW-r,x))}', put: 'return x}', test: 'the arrow keys aim as far as the glass, and Space drops' },
+    { name: 'the aim goes on after the key is let go', find: "if(KB.is('right',c))held.delete('r');", put: '', test: 'the arrow keys aim as far as the glass, and Space drops' },
+    { name: 'merges are not counted', find: 'S.score+=SCORES[k+1];S.merges++;', put: 'S.score+=SCORES[k+1];', test: 'the end card names the biggest fruit and counts the merges, of that jar only' },
+    { name: 'the biggest of the jar before stays', find: 'S.firstMelon=false;S.maxStage=0;', put: 'S.firstMelon=false;', test: 'the end card names the biggest fruit and counts the merges, of that jar only' },
+    { name: 'time over the line adds up', find: 'else b.overT=0;', put: '', test: 'a pile that sinks under the red line in time goes on, and the time starts again' },
   ],
 };

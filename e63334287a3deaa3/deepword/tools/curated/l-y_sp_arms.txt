@@ -35,6 +35,7 @@ bent-over rows
 lateral raises
 throwing a ball
 --- 30
+Punching
 
 [gem]
 skull crushers
@@ -266,6 +267,9 @@ Arm over arm pull
 Truck pull
 Rope sled pull
 Hand over hand rope pull
+Punching
+rock climbing|climbing
+jump rope|skipping
 
 [drop]
 knee to chest

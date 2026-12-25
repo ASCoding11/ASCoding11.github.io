@@ -35,6 +35,11 @@ Nagasaki
 Super Nintendo World
 Ghibli Museum
 --- 30
+Cherry blossoms
+Shinkansen
+Onsen
+Sumo
+Torii gates
 
 [gem]
 Rabbit Island
@@ -44,3 +49,20 @@ Matsumoto Castle
 Kenroku-en
 Aoshima
 Hashima
+
+[add]
+Cherry blossoms|cherry blossom|sakura|cherry blossom festival
+Onsen|hot springs|hot spring
+Torii gates|torii gate|torii
+teamLab|teamLab Planets
+Shinkansen|bullet train
+Pokemon Center
+Sumo|sumo wrestling
+Sanrio Puroland|Hello Kitty land
+Universal Studios Japan|Universal Studios
+Hiroshima Peace Memorial|Peace Memorial
+Jigokudani Monkey Park|snow monkeys
+Super Nintendo World|Nintendo World
+Great Buddha of Kamakura|Great Buddha
+Tokyo Disneyland|Disneyland
+Mount Fuji|Fujiyama

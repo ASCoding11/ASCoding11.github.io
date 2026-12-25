@@ -114,7 +114,7 @@ Sick kid
 Sick pet
 Kid threw up
 Kid missed the bus
-Had to take the kids to school
+Had to take the kids to school|school run
 School drop off
 Daycare drop off
 Car line|drop off line
@@ -132,11 +132,11 @@ Had to take out the trash
 Had to feed the dog
 Had to let the dog out
 Dog escaped
-Cat escaped
+Cat escaped|cat got out
 Pet emergency
 Chickens got out
 Cows on the road
-Sheep on the road
+Sheep on the road|sheep in the road
 Horse on the road
 Moose on the road
 Animal on the road
@@ -185,7 +185,7 @@ Wide load
 Funeral procession
 Motorcade
 Presidential motorcade
-Train crossing
+Train crossing|level crossing
 Freight train
 Waited for a train
 Railroad crossing
@@ -221,7 +221,7 @@ Map was wrong
 No signal
 Phone lost signal
 Gps died
-Dead phone
+Dead phone|phone died
 Cracked my phone
 Dropped my phone in the toilet
 Dropped my phone
@@ -244,7 +244,7 @@ Forgot my lunch money
 Forgot my gym clothes
 Forgot my instrument
 Forgot my project
-Had to go back for something
+Had to go back for something|had to go back
 Went back for my phone
 Left the stove on
 Left the iron on
@@ -360,7 +360,7 @@ Security line
 Line at the bank
 Line at the store
 Grocery shopping
-Stopped for gas
+Stopped for gas|petrol
 Stopped for coffee
 Stopped for breakfast
 Drive thru was slow
@@ -470,7 +470,7 @@ Jury summons
 Immigration office
 Passport office
 Picking up a package
-Signing for a delivery
+Signing for a delivery|delivery
 Delivery came late
 Repairman was late
 Cable guy
@@ -728,3 +728,12 @@ Trunk wouldn't close
 Window wouldn't roll up
 Car alarm
 Keyfob died
+Boiler broke|the boiler broke
+Shower was broken|shower broke
+Lost my keys|lost keys
+My dog ate my homework|dog ate it
+Couldn't find my shoes|could not find shoes
+Ran out of gas|ran out of petrol
+Red lights|traffic lights
+Power went out|power cut
+Train was late|Train was delayed|train delayed
