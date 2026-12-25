@@ -2,7 +2,7 @@
      BASE=http://localhost:8765 node e63334287a3deaa3/ironveil/tests/phone.js [machines] [play] [thumbs] [leave] [words] [pages] [warzone]      (no word: all of it; SHOTS=<folder> takes pictures; CAMPAIGN=1 leaves Warzone's words out)
    machines  a phone, a tablet, a laptop with a touch screen, a plain computer: who gets the buttons and who gets the mouse, and changing over
    play      sideways: Duck while sprinting slides; Aim goes out when you leave the page
-   thumbs    shooting on glass: no press on Fire is lost, Fire stops a run, and the aim help does what it says and no more
+   thumbs    shooting on glass: no press on Fire is lost, Fire stops a run, running puts Aim away, and the aim help does what it says and no more
    leave     another app, a call: the sound stops and comes back on every screen, and no thumb is left on the stick or on Fire (dying too)
    words     every line the game can put on the screen, English and Spanish, on three phones: whole, and over nothing
    pages     everything that opens is opened by a tap and shut again by a tap on something that is on the screen without scrolling. warzone: the same there */
@@ -77,7 +77,11 @@ const SIZES = [[390, 844], [844, 390], [568, 320]];
     let n = await shots(); await quick(); await sleep(70); await quick(); await sleep(900); let m = await shots(); check(m - n === 2, 'two quick presses, two rounds', m - n);
     n = await shots(); const jam = p.evaluate(() => { const t = performance.now(); while (performance.now() - t < 400); }); await sleep(60); await quick(); await jam; await sleep(700); m = await shots(); check(m - n === 1, 'a press that comes and goes within one slow frame still fires', m - n);
     await p.fingers('touchStart', [[150, 250]]); for (let y = 240; y >= 130; y -= 22) await p.fingers('touchMove', [[150, y]]); const ran = await until(p, () => MO.player.sprintK > 0.7, 9000); n = await shots();
-    await p.fingers('touchStart', [[150, 130], [f.x, f.y]]); await sleep(60); await p.lift(1, f.x, f.y); await sleep(300); m = await shots(); const again = await until(p, () => MO.player.sprintK > 0.7, 5000); check(ran && m - n === 1 && again, 'a tap on Fire while running: you fire, and run on', [ran, m - n, again]); await p.fingers('touchEnd', []); await p.context().close(); }
+    await p.fingers('touchStart', [[150, 130], [f.x, f.y]]); await sleep(60); await p.lift(1, f.x, f.y); await sleep(300); m = await shots(); const again = await until(p, () => MO.player.sprintK > 0.7, 5000); check(ran && m - n === 1 && again, 'a tap on Fire while running: you fire, and run on', [ran, m - n, again]);
+    /* Aim, a button you press once: running puts it away, but not when you pressed it while you ran */
+    const a = await spot(p, 't-aim'), run = async (y0) => { for (let y = y0; y >= 130; y -= 22) await p.fingers('touchMove', [[150, y]]); }, aims = () => p.evaluate(() => MO.input.aim);
+    await p.fingers('touchStart', [[150, 130], [a.x, a.y]]); await p.lift(1, a.x, a.y); await sleep(1200); const kept = await aims(); await p.fingers('touchMove', [[150, 215]]); await sleep(900); const walk = await aims(); await run(200); const gone = await until(p, () => !MO.input.aim && MO.player.sprintK > 0.7, 9000);
+    check(kept && walk && gone, 'Aim pressed while you run stays on, and while you walk; pushing on to run again puts it away, and you run', [kept, walk, gone]); await p.fingers('touchEnd', []); await p.context().close(); }
 
   if (want('leave')) { console.log('Leaving the game and coming back');
     const p = await open({ ctx: { viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true } });
