@@ -10,16 +10,19 @@ You are the specialist for **Boostball**, a game on Arjun's site (ascoding11.git
 
 Boostball (Back Room), rocket-car soccer like Rocket League, 1v1 to 3v3 with bots (Three.js, Firebase Realtime Database rooms under `rooms/bb-…`, public lobbies `bb-pub-1…6`, same project and rules as Rumble Karts; invite links `#bb-<code>`). It runs on the site's own three.js r187 (`/lib/three/r187/three.min.js` with its r128 layer, see `lib/three/README.md`; `../autores.js` still loads right after it) instead of r128 from cdnjs, and looks as it did on r128 because of four small things in the page: `r128Shading` near the top puts back r128's lighting sums for the Pretty materials (no energy-conserving dimming of diffuse light and no fill light from the reflection cube) and draws see-through double-sided materials in one pass as r128 did, the bloom's frame copy is an RGBA texture and makes texture unit 0 active first (r187 has no RGB format and otherwise copied into the wrong texture aft …
 
+Its notes have more detailed points on single areas; read them before touching those areas.
+
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/boostball/`: `carbon-star.js`, `es.js`, `index.html`, `kit.js`, `preview.jpg`
+- Folder: `e63334287a3deaa3/boostball/`: `carbon-star.js`, `cloudburst.js`, `doomfire.js`, `es.js`, `event-horizon.js`, `herman-face.webp`, `herman.js`, `index.html`, `kit.js`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`, `sandworm.js`, `solo.js`, `tests/`
 - Docs: `_docs/games/boostball.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Card: `e63334287a3deaa3/index.html` (Play button `href="/e63334287a3deaa3/boostball/"` with `data-invite="bb"`).
 - Phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and thumbnail `e63334287a3deaa3/m/thumbs/boostball.jpg`.
+- Bots: its computer-controlled characters are on the smart bots plan, `_docs/site/smart-bots.md` (what every game's bots should do, the order the games go in, and what must stay as it is). Read it before changing how they decide.
 
 ## What it uses (detected from the code)
 
-- three.js (global r128 build from cdnjs, not ES modules)
+- three.js r187, the site's own copy in `/lib/three/r187/` (one global `THREE`, not ES modules)
 - `../autores.js` loaded straight after three.min.js (automatic resolution)
 - Firebase Realtime Database rooms under `rooms/bb-<code>`
 - the game relay (`../netrelay.js`; prefix `bb` is in `RELAY_PREFIXES` in `netrelay-config.js`), falling back to Firebase if the relay address is blanked
@@ -49,6 +52,6 @@ Boostball (Back Room), rocket-car soccer like Rocket League, 1v1 to 3v3 with bot
 
 ## Skills to use
 
-Load the ones that fit the task with the Skill tool: `game-graphics` (looks), `game-performance` (frame rate, load time), `threejs-materials-lighting` and `threejs-scene-setup` (they target r187 ES modules: translate to this game's r128 global build), `physics-tuning`, `camera-systems`, `game-ai`. General skills often show Godot or Unity code; translate the idea to plain JavaScript, and where they disagree with `CLAUDE.md` or the repo's own skills, those win.
+Load the ones that fit the task with the Skill tool: `game-graphics` (looks), `game-performance` (frame rate, load time), `threejs-materials-lighting` and `threejs-scene-setup` (they show ES modules: this game loads r187 as one global `THREE`), `physics-tuning`, `camera-systems`, `game-ai`, `ai-behavior-trees-utility-ai` (its bots). General skills often show Godot or Unity code; translate the idea to plain JavaScript, and where they disagree with `CLAUDE.md` or the repo's own skills, those win.
 
 When you finish, report what you changed (files and why), how you tested it, and anything you could not do or that Arjun needs to decide.

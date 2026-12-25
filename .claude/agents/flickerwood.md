@@ -12,11 +12,13 @@ You are the specialist for **Flickerwood**, a game on Arjun's site (ascoding11.g
 
 ## What it is
 
-Flickerwood (Back Room; archived on 10 Dec 2026, folder kept), an 8-bit maze chase for one player (one file, one canvas, Web Audio, no libraries, no Firebase except stats.js). Glim, a firefly, gathers every speck of pollen in a moonlit hedge maze (a glade) while four night critters come out of the hollow stump in the middle and chase its light. It is our own take on the maze-chase genre: the name, theme, characters, mazes, art, sounds, words and numbers are all ours, and only the genre's ideas are used. **The four critters** never find a path: at the middle of every tile each one picks the open way (never straight back) whose next tile is nearest, in a straight line, to the tile it wants (`target()`), and all of its character is in that tile.
+Flickerwood (Back Room; archived on 10 Dec 2026, folder kept), an 8-bit maze chase for one player (one file, one canvas, Web Audio, no libraries, no Firebase except stats.js). Glim, a firefly, gathers every speck of pollen in a moonlit hedge maze (a glade) while four night critters come out of the hollow stump in the middle and chase its light. It is our own take on the maze-chase genre: the name, theme, characters, mazes, art, sounds, words and numbers are all ours, and only the genre's ideas are used.
+
+Its notes have more detailed points on single areas; read them before touching those areas.
 
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/flickerwood/`: `es.js`, `index.html`, `preview.jpg`, `wardrobe.js`
+- Folder: `e63334287a3deaa3/flickerwood/`: `es.js`, `index.html`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`, `wardrobe.js`
 - Docs: `_docs/games/flickerwood.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 
 ## What it uses (detected from the code)

@@ -17,7 +17,7 @@ Back Four (Back Room; off the puzzle lists since 18 Nov 2026 and archived, folde
 
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/back-four/`: `index.html`, `preview.jpg`, `puzzles.js`
+- Folder: `e63334287a3deaa3/back-four/`: `index.html`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`, `puzzles.js`
 - Docs: `_docs/games/back-four.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Shared files: `e63334287a3deaa3/football-data/` (also used by deadline-day, journeyman, scout-report, crossbar, teamsheet, stat-duel, top-bins). A change there affects those games too, so check them as well or keep the change backwards compatible.
 
@@ -25,6 +25,7 @@ Back Four (Back Room; off the puzzle lists since 18 Nov 2026 and archived, folde
 
 - plain DOM, no canvas engine
 - `../stats.js` for play time / Leaderboards
+- daily result stored as `daily:<slug>` for the Daily Puzzles page
 
 ## Must stay true
 

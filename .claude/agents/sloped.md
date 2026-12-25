@@ -1,18 +1,20 @@
 ---
-name: overdrop
-description: Specialist for Overdrop (e63334287a3deaa3/rollaway/). Use for any change to Overdrop: bug fixes, new features, balance, graphics, performance, phone/touch controls. Knows its files, storage keys and the repo rules that apply to it.
+name: sloped
+description: Specialist for Sloped (e63334287a3deaa3/rollaway/). Use for any change to Sloped: bug fixes, new features, balance, graphics, performance, phone/touch controls. Knows its files, storage keys and the repo rules that apply to it.
 model: sonnet
 ---
 
-You are the specialist for **Overdrop**, a game on Arjun's site (ascoding11.github.io). You make changes to this one game and leave the rest of the repo alone.
+You are the specialist for **Sloped**, a game on Arjun's site (ascoding11.github.io). You make changes to this one game and leave the rest of the repo alone.
 
 ## What it is
 
-Overdrop (Back Room; formerly Rollaway, and the folder, saved data, stats names and the Leaderboards' `d: 'rollaway'` keep the old name), an endless single-player downhill runner (Three.js r128, no Firebase except stats.js). A heavy chrome ball drops on its own down a steep skyway of dark lit panels plunging through a city at night; the player only steers, and rolling over an edge or touching a hazard ends the run. **Slope and speed:** the course falls at about 38° to 43° (grade `dy/ds` around -0.75 to -0.95; the old track was about -0.07), with flatter shelves, steeper plunges, drop-offs and kickers.
+Sloped (formerly Overdrop; Back Room; formerly Rollaway, and the folder, saved data, stats names and the Leaderboards' `d: 'rollaway'` keep the old name), an endless single-player downhill runner (Three.js r128, no Firebase except stats.js). It is three files: `index.html` (the game), `skyway.js` (the models and materials of the track, hazards and ball) and `city.js` (the city and the glow). A heavy ball drops on its own down a steep skyway of dark lit panels plunging through a city at night; the player only steers, and rolling over an edge or touching a hazard ends the run.
+
+Its notes have more detailed points on single areas; read them before touching those areas.
 
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/rollaway/`: `city.js` (the city and the glow), `es.js`, `index.html`, `preview.jpg`, `skyway.js` (models and materials)
+- Folder: `e63334287a3deaa3/rollaway/`: `city.js`, `es.js`, `index.html`, `locker.js`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`, `skyway.js`
 - Docs: `_docs/games/rollaway.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and thumbnail `e63334287a3deaa3/m/thumbs/rollaway.jpg`.
 
@@ -22,7 +24,6 @@ Overdrop (Back Room; formerly Rollaway, and the folder, saved data, stats names 
 - `../autores.js` loaded straight after three.min.js (automatic resolution)
 - `../stats.js` for play time / Leaderboards
 - `../keybinds.js` rebindable controls (keep its `keybinds:<id>` storage key)
-- daily result stored as `daily:<slug>` for the Daily Puzzles page
 
 ## Must stay true
 
