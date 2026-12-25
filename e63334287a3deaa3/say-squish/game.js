@@ -154,7 +154,7 @@
   function say(who, t, small) { put($('sayWho'), who); var k = t + (small || ''); if ($('sayWhat').__k !== k) { $('sayWhat').__k = k; $('sayWhat').textContent = t; if (small) $('sayWhat').append(el('small', '', small)); $('say').classList.toggle('big', !!small); if (!small) $('say').classList.remove('big'); again($('say'), 'pop'); } }
   function chips() { var S = M.S; $('chips').replaceChildren(); V.chips = V.looks.map(function (l, i) { var e = el('div', 'chip' + (i === me ? ' me' : '')), k = document.createElement('canvas'), b = el('span', '', '0'); k.width = 92; k.height = 74; D.portrait(k.getContext('2d'), l, 46, 104, 70, { smile: 0.7 }); e.append(k, b); e.title = V.names[i]; $('chips').append(e); return { e: e, b: b }; }); scores(S); }
   function scores(S) { if (!V || !V.chips || !S) return; var top = Math.max.apply(null, S.ps.map(function (p) { return p.sum; })); V.chips.forEach(function (q, i) { put(q.b, String(S.ps[i].sum)); q.e.classList.toggle('top', top > 0 && S.ps[i].sum === top); }); }
-  function word(t, p, col) { if (fx.filter(function (q) { return q.k === 'w'; }).length > 1) return; fx.push({ k: 'w', t: t, x: p.x, y: p.y + 1.5, z: p.z, a: 0, life: 0.7, r: (Math.random() - 0.5) * 0.4, c: col || C.paper }); }
+  function word(t, p, col, dx) { if (fx.filter(function (q) { return q.k === 'w'; }).length > 1) return; fx.push({ k: 'w', t: t, x: p.x + (dx || 0), y: p.y + 1.5, z: p.z, a: 0, life: 0.7, r: (Math.random() - 0.5) * 0.4, c: col || C.paper }); }
   function puff(p, n, col) { for (var i = 0; i < n; i++) { var a = Math.random() * 6.28; fx.push({ k: 'p', x: p.x, y: p.y + 0.06, z: p.z, vx: Math.cos(a) * 1.6, vy: 0.6 + Math.random(), vz: Math.sin(a) * 0.8, a: 0, life: 0.35 + Math.random() * 0.25, c: col || C.paper, r: 0.06 + Math.random() * 0.08 }); } }
   function event(e) {
     if (!V || !M || !M.S || V.S !== M.S) return;
@@ -175,7 +175,7 @@
     else if (e.k === 'dodge') { var who = S.ps[e.by]; p.vj -= 4; Snd.play('dodge', mine ? 1 : 0.55); if (who) { puff(who, 7); word('MISSED!', who, e.p === me ? C.star : C.paper); } if (mine) { shake = Math.max(shake, 0.4); Snd.shake(e.p === me ? 20 : 45); } }
     else if (e.k === 'up') { p.vj += 8; if (S.ps[e.by]) S.ps[e.by].vj += 8; var lv = Math.max(1, Math.round(p.y / SQ.HEAD)); Snd.play('up', mine ? 1 : 0.45, 1 + 0.16 * (lv - 1)); if (mine) Snd.shake(15); if (lv > 1 || mine) word(lv > 1 ? lv + ' UP!' : 'HUP!', p, C.star); }
     else if (e.k === 'duck') { Snd.play('quack', mine ? 1 : 0.4, 1 + 0.07 * Math.min(e.v - 1, 7)); if (mine) { Snd.shake(12); word(e.v > 1 ? e.v + ' DUCKS!' : 'QUACK!', p, C.star); } }
-    else if (e.k === 'caught') { Snd.play('gasp', mine || e.q === me ? 1 : 0.35); word('CAUGHT!', p, mine ? '#ff9a8a' : C.paper); if (mine) Snd.shake(30); }
+    else if (e.k === 'caught') { Snd.play('gasp', mine || e.q === me ? 1 : 0.35); word('CAUGHT!', p, mine ? '#ff9a8a' : C.paper, p.x < V.S.ps[e.q].x ? -0.6 : 0.6); if (mine) Snd.shake(30); glare(e.q, p); }
     else if (e.k === 'spill') { Snd.play('spill', mine ? 1 : 0.6); puff(p, 6); if (mine || e.v > 2) word(e.v > 1 ? e.v + ' LOOSE!' : 'LOOSE!', p, C.star); }
     else if (e.k === 'board') { Snd.play('board', mine ? 1 : 0.5); var b = S.props[e.b]; if (b) { b.fall = 0; puff(b, 7, '#e8d2a4'); } if (e.p === 0) M.boards = (M.boards | 0) + 1; } else if (e.k === 'phone') { Snd.play('phone', mine ? 1 : 0.5); if (mine) word('MINE!', p, C.star); }
   }
@@ -235,7 +235,10 @@
     now.forEach(function (n, i) { if (n > was[i]) event({ k: 'duck', p: i, v: n }); else if (n < was[i]) event({ k: 'spill', p: i, v: was[i] - n }); });
   }
   // the same for a fan who hung about too long
+  // whoever has just spotted their fan glares at them for a moment. Only drawn here, never sent
+  function glare(i, fan) { if (!V.cross) V.cross = {}; var p = V.S.ps[i]; V.cross[i] = { t: performance.now() + 1100, side: fan.x < p.x ? -1 : 1 }; if (!calm) p.vj += 7; }
   function mob(S) {
+    S.ps.forEach(function (p, i) { var c = V.cross && V.cross[i]; p.cross = c && S.ph === 'go' && c.t > performance.now() ? c.side : 0; });
     // a friend's own player runs ahead of the host here, but only the host counts how long they hung about
     var own = mode === 'net' && !Net.host && me >= 0 && Net.newest && Net.newest.S.ps[me]; if (own && S.kind === 'fans') S.ps[me].held = own.held;
     var was = V.lurk, now = S.ps.map(function (p, i) { return SQ.caught(S, i); }); V.lurk = now; if (!was || mode !== 'net' || Net.host || S.ph !== 'go') return;
