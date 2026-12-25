@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.209', title: 'Glidepuck: the menus by controller too', kind: 'feature',
+     tags: ['Glidepuck'], items: [
+      'On phones with a notch, the score no longer covers the top of the table, and the table stays clear of the home bar',
+      'The menus work with a controller too, and unplugging it pauses',
+      'The pause menu names the buttons on your own Xbox, PlayStation or Nintendo controller',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
     {date: '2026-12-24', version: '2.208', title: 'Fastbreak: the menus by controller too', kind: 'feature',
      tags: ['Fastbreak'], items: [
       'The tips, How to play and the buttons over your teammates show what is printed on your own Xbox, PlayStation or Nintendo controller',

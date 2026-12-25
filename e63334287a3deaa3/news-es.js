@@ -7,6 +7,12 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Glidepuck: the menus by controller too": "Glidepuck: también los menús con el control",
+    "Glidepuck": "Glidepuck",
+    "On phones with a notch, the score no longer covers the top of the table, and the table stays clear of the home bar": "En móviles con muesca, el marcador ya no tapa la parte de arriba de la mesa, y la mesa no llega a la barra de inicio",
+    "The menus work with a controller too, and unplugging it pauses": "Los menús también se manejan con el control, y si se desconecta, el juego se pausa",
+    "The pause menu names the buttons on your own Xbox, PlayStation or Nintendo controller": "El menú de pausa nombra los botones de tu propio control de Xbox, PlayStation o Nintendo",
+    "Keys no longer stick after a Cmd shortcut on a Mac": "Las teclas ya no se quedan pulsadas después de un atajo con Cmd en un Mac",
     "Fastbreak: the menus by controller too": "Fastbreak: también los menús con el control",
     "Fastbreak": "Fastbreak",
     "The tips, How to play and the buttons over your teammates show what is printed on your own Xbox, PlayStation or Nintendo controller": "Las pistas, Cómo se juega y los botones sobre tus compañeros muestran lo que pone en tu propio control de Xbox, PlayStation o Nintendo",
