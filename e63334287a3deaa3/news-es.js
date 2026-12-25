@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Deepword: 3,000 more right answers": "Deepword: 3000 respuestas correctas más",
+    "Deepword": "Deepword",
+    "203 more questions take about 3,000 new answers and 18,000 more spellings: Olympic cities, cat breeds, donuts, soccer clubs, movie titles and more.": "Otras 203 preguntas aceptan unas 3000 respuestas nuevas y 18 000 formas más de escribirlas: ciudades olímpicas, razas de gato, donas, clubes de fútbol, títulos de películas y más.",
+    "Answers listed twice are now one answer, so every way of typing it gives the same points.": "Las respuestas repetidas ahora son una sola, así que cualquier forma de escribirla da los mismos puntos.",
+    "23 questions have clearer wording, like \"Name a brand of milk, yogurt, cheese, butter or cream\".": "23 preguntas están escritas con más claridad, como la de nombrar una marca de leche, yogur, queso, mantequilla o crema.",
     "Halfsky: play with a controller": "Halfsky: juega con un control",
     "Halfsky": "Halfsky",
     "One thumb or trigger for the moon, the other for the sun": "Un pulgar o gatillo para la luna y el otro para el sol",
