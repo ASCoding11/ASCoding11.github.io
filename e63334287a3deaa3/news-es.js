@@ -7,6 +7,8 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Putt Putt: no more stuck turns": "Putt Putt: adiós a los turnos trabados",
+    "Pass and play: look at the scorecard right after your ball drops, and the next player can still putt when it's their turn": "Por turnos: mira la tarjeta justo después de embocar y el siguiente jugador igual podrá tirar cuando le toque",
     "Golf Tour speaks Spanish": "Golf Tour ya habla español",
     "Golf Tour": "Golf Tour",
     "Set the site to Spanish and Golf Tour follows: menus, how to play, your caddie, scorecards and results.": "Pon el sitio en español y Golf Tour también cambia: menús, cómo jugar, tu caddie, tarjetas y resultados.",
