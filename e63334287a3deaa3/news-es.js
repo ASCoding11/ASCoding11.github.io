@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Tap Play early and it still counts": "Toca Jugar antes de tiempo y cuenta",
+    "Phones": "Teléfonos",
+    "On a slow connection, tap a menu button the moment you see it: 2048, Slither Snake, Rimshot, Smash Dudes, Lokop, Sumo Duel and Sandspike now remember the tap and start by themselves.": "Con una conexión lenta, toca un botón del menú en cuanto lo veas: 2048, Slither Snake, Rimshot, Smash Dudes, Lokop, Sumo Duel y Sandspike ahora recuerdan el toque y empiezan solos.",
+    "Geometry Run, Glidepuck, Tank Duel, Melon Merge, Hunch, Stackfall and the phone page do the same.": "Geometry Run, Glidepuck, Tank Duel, Melon Merge, Hunch, Stackfall y la página para teléfonos hacen lo mismo.",
+    "A small note tells you the game is still loading, so you know your tap was heard.": "Un pequeño aviso te dice que el juego sigue cargando, así sabes que tu toque contó.",
     "Mistyped addresses: the Page not found screen now suggests the right page": "Direcciones mal escritas: la pantalla de página no encontrada ahora sugiere la correcta",
     "Type /dockett by mistake and it offers you Docket. It works for the study tools, the Explore places and the public games.": "Escribe /dockett por error y te ofrece Docket. Funciona con las herramientas de estudio, los lugares de Explore y los juegos públicos.",
     "Prompted: bring your essays to a new computer": "Prompted: lleva tus ensayos a otra computadora",
