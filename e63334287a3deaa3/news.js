@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.12', title: 'Tower Defense: calmer with reduced motion', kind: 'fix',
+     tags: ['Tower Defense'], items: [
+      'If your device is set to reduce motion, the map no longer shakes, and the menu view stays still.']},
     {date: '2026-12-25', version: '2.233.11', title: 'Melon Merge: calmer with reduced motion', kind: 'fix',
      tags: ['Melon Merge'], items: [
       'If your device is set to reduce motion, the box no longer shakes or flashes on big merges.']},
