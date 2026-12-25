@@ -134,7 +134,6 @@
     views: [[-1, 2.0, 5, 1, 1.6, 40], [-15, 2.4, -25, -34, 1.2, -30], [12, 1.9, 22, 34, 1.6, 36]],
     paint: paint, par: [540, 780],
     exitLabel: 'Relief column', exitTitle: 'Meet the relief column on the north road',
-    via: [[0, 0], [0, BAR], [-26.5, 10], [26.5, 10], [0, -25], [-16, -25], [26.5, -25], [-16, -44], [0, -48], [-10, 40], [10, 40]],
     mapNotes: [[0, -1, 'Square'], [0, BAR - 1.5, 'Barricade'], [BK.x, BK.z, 'Bakery'], [-29, -30, 'Farm'], [-28, 28, 'Gardens'], [32, 33, 'Orchard']],
     build: (b, L, rnd) => {
       // --- the terraces along the four roads, fronts 6 m out from each road's centre line (houses about 6 m wide)

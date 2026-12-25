@@ -28,7 +28,7 @@
     for (const t of L.targets) { const k = PR.target[t.kind](t); t.group = k.group; t.k = k; k.group.position.set(t.x, t.y0 || 0, t.z); k.group.rotation.y = t.ry || 0; S.add(k.group);
       t.box = { minX: t.x - k.r, maxX: t.x + k.r, minY: 0, maxY: k.h, minZ: t.z - k.r, maxZ: t.z + k.r, tag: 'metal' }; if (k.r > 0) P.add([t.box]); t.my = t.my || k.my || 2.3; }
     if (def.after) def.after(L, S);
-    P.buildNav(); P.via = def.via || null;
+    P.buildNav();
     // practical lights: a small fixed pool of point lights that moves to the lamps nearest the player, so the cost
     // per pixel stays the same however many lamps the map has (fewer on low quality)
     L.lights = []; L.lightN = R.Q.name === 'low' ? 4 : R.Q.name === 'medium' ? 6 : 8; L.lightT = -9;

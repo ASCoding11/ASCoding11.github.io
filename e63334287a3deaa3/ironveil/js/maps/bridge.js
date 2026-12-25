@@ -56,7 +56,7 @@
     line: 'The only bridge for miles that will carry a tank, and it is wired to blow. Cut the wires, then hold the bridge through three counter-attacks.',
     views: [[-25, 1.75, 9, 0, 2.4, -7], [18, 1.7, 1.3, -12, 1.3, -0.6], [-1.5, 1.5, -29, 3, 1.7, -15]],
     paint: paint, reeds: (x, z) => { if (Math.abs(z) < 4.5) return 0; const d = Math.abs(x - riverX(z)) - RW; return d > -1.5 && d < 0.9 ? 1 - Math.abs(d + 0.3) / 1.3 : 0; },
-    par: [540, 780], via: [[-4.75, 0]],      // the one way across, for the path search
+    par: [540, 780],
     mapNotes: [[10, -22, 'Mill'], [13, 8, 'Checkpoint'], [-31, -18, 'Inn'], [-37, 20, 'Orchard'], [-47, -25, 'Barn'], [-5, 40, 'River'], [50, 71, 'Start']],
     build: (b, L, rnd) => {
       // --- the river: its edges, stones along both banks, willows (the reeds are grown with the grass: see reeds below)
