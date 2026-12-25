@@ -7,6 +7,18 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Fastbreak: the menus by controller too": "Fastbreak: también los menús con el control",
+    "Fastbreak": "Fastbreak",
+    "The tips, How to play and the buttons over your teammates show what is printed on your own Xbox, PlayStation or Nintendo controller": "Las pistas, Cómo se juega y los botones sobre tus compañeros muestran lo que pone en tu propio control de Xbox, PlayStation o Nintendo",
+    "The menus work with a controller too, and unplugging it pauses": "Los menús también se manejan con el control, y si se desconecta, el juego se pausa",
+    "On phones, a thumb that lands just beside the stick still moves you": "En el móvil, un pulgar que cae justo al lado de la palanca también te mueve",
+    "Slipstream: see every corner on your phone": "Slipstream: ve cada curva en tu teléfono",
+    "See every corner": "Ve cada curva",
+    "Slipstream": "Slipstream",
+    "Held upright, the view is wider and turns with the road, so corners stay on the screen.": "Con el teléfono en vertical, la vista es más amplia y gira con la pista: las curvas ya no se salen de la pantalla.",
+    "BRAKE turns red when it's time to brake. Follow it and you'll make the corner.": "FRENO se pone rojo cuando toca frenar. Síguelo y tomarás bien la curva.",
+    "Cars lean when they brake and turn, and an arrow shows each place you win or lose.": "Los autos se inclinan al frenar y girar, y una flecha muestra cada puesto que ganas o pierdes.",
+    "Tips and lap times no longer cover your car, and the results open at your own row.": "Los avisos y los tiempos ya no tapan tu auto, y los resultados se abren en tu propia fila.",
     "Battle Royale: a clearer phone screen": "Battle Royale: una pantalla más clara en el celular",
     "Battle Royale": "Battle Royale",
     "Wall, Floor and Ramp pop up around Place, right by your thumb.": "Pared, Piso y Rampa aparecen alrededor de Poner, junto a tu pulgar.",

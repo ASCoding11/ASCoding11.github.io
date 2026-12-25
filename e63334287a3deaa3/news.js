@@ -117,6 +117,17 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.208', title: 'Fastbreak: the menus by controller too', kind: 'feature',
+     tags: ['Fastbreak'], items: [
+      'The tips, How to play and the buttons over your teammates show what is printed on your own Xbox, PlayStation or Nintendo controller',
+      'The menus work with a controller too, and unplugging it pauses',
+      'On phones, a thumb that lands just beside the stick still moves you']},
+    {date: '2026-12-24', version: '2.207', title: 'Slipstream: see every corner on your phone', kind: 'feature',
+     cover: 'See every corner', tags: ['Slipstream'], items: [
+      'Held upright, the view is wider and turns with the road, so corners stay on the screen.',
+      'BRAKE turns red when it\'s time to brake. Follow it and you\'ll make the corner.',
+      'Cars lean when they brake and turn, and an arrow shows each place you win or lose.',
+      'Tips and lap times no longer cover your car, and the results open at your own row.']},
     {date: '2026-12-24', version: '2.206.2', title: 'Battle Royale: a clearer phone screen', kind: 'fix',
      tags: ['Battle Royale'], items: [
       'Wall, Floor and Ramp pop up around Place, right by your thumb.',
