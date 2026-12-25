@@ -1,0 +1,22 @@
+{
+  "kind": "feature",
+  "title": "New tool: type in your own handwriting",
+  "tags": [
+    "Handwriting Typewriter"
+  ],
+  "link": {
+    "text": "Open Handwriting Typewriter",
+    "href": "/handwriting/"
+  },
+  "items": [
+    "Photograph your handwriting once, then everything you type comes out in it.",
+    "Save a page as a PDF or picture, or turn your letters into a font."
+  ],
+  "es": {
+    "New tool: type in your own handwriting": "Nueva herramienta: escribe con tu propia letra",
+    "Handwriting Typewriter": "Handwriting Typewriter",
+    "Open Handwriting Typewriter": "Abrir Handwriting Typewriter",
+    "Photograph your handwriting once, then everything you type comes out in it.": "Haz una foto de tu letra una vez y todo lo que teclees saldrá con ella.",
+    "Save a page as a PDF or picture, or turn your letters into a font.": "Guarda la página como PDF o imagen, o convierte tu letra en una fuente."
+  }
+}
