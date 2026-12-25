@@ -1,0 +1,17 @@
+{
+  "kind": "fix",
+  "title": "Shell Crackers: a clearer screen on phones",
+  "tags": [
+    "Shell Crackers"
+  ],
+  "items": [
+    "The Controls list now shows your touch buttons instead of keyboard keys.",
+    "Held sideways, the kill feed stays clear of Reload and Bomb, and Play again is in view after a match."
+  ],
+  "es": {
+    "Shell Crackers: a clearer screen on phones": "Shell Crackers: una pantalla más clara en el móvil",
+    "Shell Crackers": "Shell Crackers",
+    "The Controls list now shows your touch buttons instead of keyboard keys.": "La lista de controles ahora muestra tus botones táctiles en vez de teclas.",
+    "Held sideways, the kill feed stays clear of Reload and Bomb, and Play again is in view after a match.": "En horizontal, los avisos ya no tapan Recargar ni Bomba, y Jugar otra vez queda a la vista tras la partida."
+  }
+}
