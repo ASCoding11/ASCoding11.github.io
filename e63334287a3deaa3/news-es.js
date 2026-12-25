@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Glidepuck: pick Expert with your phone sideways": "Glidepuck: elige Experto con el móvil en horizontal",
+    "Glidepuck": "Glidepuck",
+    "All four bot levels fit on the button row now. Expert used to be cut off.": "Los cuatro niveles de bot caben en la fila. Antes Experto quedaba cortado.",
     "Blitzline: see your receivers on a sideways phone": "Blitzline: ve a tus receptores con el móvil en horizontal",
     "Blitzline": "Blitzline",
     "The passing tip moved to the bottom edge, so you can see who is open.": "El consejo de pase pasó al borde inferior, así ves quién está libre.",

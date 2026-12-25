@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.188.49', title: 'Glidepuck: pick Expert with your phone sideways', kind: 'fix',
+     tags: ['Glidepuck'], items: [
+      'All four bot levels fit on the button row now. Expert used to be cut off.']},
     {date: '2026-12-24', version: '2.188.48', title: 'Blitzline: see your receivers on a sideways phone', kind: 'fix',
      tags: ['Blitzline'], items: [
       'The passing tip moved to the bottom edge, so you can see who is open.',
