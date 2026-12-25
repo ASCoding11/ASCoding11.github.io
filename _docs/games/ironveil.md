@@ -1345,6 +1345,13 @@ together afterwards. `I.drop()` (`js/input.js`) lets go of everything held when 
 die, a pause) or you leave: a thumb on the stick or on Fire used to stay there when the phone never said it was lifted.
 A finger that is still down is taken up again at its next move, the stick where it was.
 
+**Ammunition (25 December 2026).** A pouch lies on the floor its man stood on (`EN.drop(x, z, y)`, `enemy.js`); one from a man
+up at a window or in a loft you are not in yourself still lies on the ground, where you can reach it. Eight lie about at most:
+the ninth takes the place of the one furthest from you (there used to be no ninth, so late in a mission nobody dropped any).
+Warzone calls it without a height and keeps the old behaviour. The Clocktower has a box of ammunition in the belfry (`BOX`):
+the rifle has 30 rounds and nobody falls near enough up there to leave you more. At 10 rounds or fewer its marker comes up and
+Dunning says once where it is.
+
 **What the HUD costs (25 December 2026).** `H.update` was the dearest single function in the game's own code, in a fight with fourteen
 men. Two causes, both in `hud.js`: it asked the browser where the compass, the radar and the radio line
 stand every frame, which makes it work the whole layout out on the spot (now `layout()`: five times a second, and at once when
