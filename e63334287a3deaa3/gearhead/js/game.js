@@ -754,8 +754,10 @@
     return tr(fi && foundUp ? o.ready : touchUI() && o.touch ? o.touch : o.text, { c: c ? CAR[c.id].name : '', n: fi ? fmtX(fi.gain) : '' });
   }
   function carsOf(o) { var n = o.cars || o.n || (o.id === 'aurora' ? 12 : 0); return n ? Math.min(n, o.k ? core.objCount(o) : core.distinctOwned()) + '/' + n : ''; }
-  function drawObjectives() {
-    var o = core.objective(), bit = !o ? '' : o.cash && !o.k ? '+' + money(core.objCash(o)) : carsOf(o);
+  // won: the goal just finished (an event of the core), ticked. It need not be the one on show: a race is only a suggestion, and
+  // building the garage expansion used to put the tick on "try the Town Sprint"
+  function drawObjectives(won) {
+    var o = won ? D.OBJECTIVES.filter(function (q) { return q.id === won.id; })[0] : core.objective(), bit = !o ? '' : o.cash && !o.k ? '+' + money(won ? won.cash : core.objCash(o)) : carsOf(o);
     $('objList').innerHTML = o ? '<div class="o cur"><i></i><span>' + esc(goalText(o)) + '</span>' + (bit ? '<b>' + bit + '</b>' : '') + '</div>' : '';
     $('obj').title = tr('Next step') + ' ' + Math.min(S.obj + 1, D.OBJECTIVES.length) + ' / ' + D.OBJECTIVES.length;
   }
@@ -820,7 +822,7 @@
     offLimits = [$('obj'), document.querySelector('.tl-bar')].filter(function (e) { return e && e.offsetWidth; }).map(function (e) { return e.getBoundingClientRect(); }).sort(function (p, q) { return p.top - q.top; });
   }
   function objDone(e) {
-    var row = $('objList').querySelector('.o.cur');
+    drawObjectives(e); var row = $('objList').querySelector('.o.cur');
     Au.sfx('tick'); buzz(30);
     if (row) { row.classList.add('done'); row.querySelector('i').textContent = '✓'; }
     $('obj').classList.remove('flash'); void $('obj').offsetWidth; $('obj').classList.add('flash');
