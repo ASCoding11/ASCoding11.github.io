@@ -37,25 +37,31 @@
         ['wood','L',1582,1712,3,{deep:22,n:50}], ['hedge','R',1614,1722,1.5,{h:1.9}], ['poles','R',1620,1720,3.5], ['marshal','L',1722,null,1],
         ['bank','L',1740,1900,1,{crowd:.6,net:1}], ['wood','L',1740,1900,20,{deep:12,n:26}], ['flags','L',1830,1905,.6], ['poles','R',1810,1890,1.2], ['lorries','R',1808,1860,6]
       ],
-      // the church and its cottages, two balloons [x, height, z, colour, colour]
-      church: [-120, 430], balloons: [[430, 75, -290, '#b8322a', '#efe4c6'], [800, 120, -100, '#2b55a0', '#eeeee8']]
+      // the church and its cottages, a windmill and a farm, each at the end of a straight; four balloons [x, height, z, colour, colour]
+      church: [-372, 137, 0.98, 0.19], windmill: [-45, -43], farm: [-192, -265, 0, 1],
+      balloons: [[430, 75, -290, '#b8322a', '#efe4c6'], [800, 120, -100, '#2b55a0', '#eeeee8'], [-560, 95, 40, '#d99a26', '#7a2f5c'], [-300, 70, -480, '#3f8a4c', '#efe4c6']],
+      // [how far round the lap, landmark]: the woods open here, so it is seen from the road
+      views: [[0.46, 'church'], [0.675, 'church'], [0.5, 'windmill'], [0.825, 'farm']]
     },
     aldermoor: {
       scattered: 0.45,
       lines: [
         ['boards','L',70,480,0], ['flags','L',72,282,.6], ['wood','R',320,480,10,{deep:26,n:20}], ['wood','R',4070,4260,10,{deep:26,n:20}], ['lorries','R',62,200,8], ['marquee','R',215,300,8,{n:3}], ['poles','R',310,470,1.2], ['row','L',90,480,8,{tree:'ash',every:13}],
         ['marshal','L',488,null,1], ['bank','L',500,604,1,{crowd:0.78,net:1}], ['screen','L',560,null,19], ['tower','L',612,null,2], ['poles','R',610,680,1.2], ['marshal','L',674,null,1],
-        ['bank','L',690,830,1,{crowd:0.63,net:1}], ['wood','L',572,840,20,{deep:14,n:40}], ['wood','R',826,1120,3,{deep:26,n:44}], ['tractor','R',1130,null,3], ['wood','L',1120,1280,3,{deep:26,n:36}],
+        ['bank','L',690,830,1,{crowd:0.63,net:1}], ['wood','L',572,840,20,{deep:14,n:30}], ['wood','R',826,1120,3,{deep:26,n:35}], ['tractor','R',1130,null,3], ['wood','L',1120,1280,3,{deep:26,n:28}],
         ['tower','L',1290,null,2], ['wood','L',1310,1560,3,{deep:32,n:48}], ['marshal','L',1572,null,1], ['bank','L',1585,1720,1,{crowd:0.53,net:1}], ['wood','L',1580,1724,20,{deep:14,n:10}],
         ['poles','R',1720,1840,1.2], ['row','L',1728,1830,5,{tree:'ash',every:15}], ['bank','R',1840,1980,1,{crowd:0.45,net:1}], ['wood','R',1836,1990,20,{deep:14,n:18}], ['tower','R',1990,null,2],
         ['bank','L',2032,2104,1,{crowd:0.63,net:1}], ['screen','L',2070,null,19], ['row','L',2112,2218,4,{tree:'birch',every:9}], ['wood','L',2286,2400,3,{deep:20,n:20}],
-        ['cars','R',2404,2564,2,{rows:3,rise:3.4}], ['wood','R',2404,2566,41,{deep:12,n:20}], ['wood','R',2590,2825,3,{deep:30,n:54}], ['marshal','L',2838,null,1], ['bank','L',2850,2968,1,{crowd:0.43,net:1}], ['wood','L',2846,2972,20,{deep:14,n:16}],
+        ['cars','R',2404,2564,2,{rows:3,rise:3.4}], ['wood','R',2404,2566,41,{deep:12,n:20}], ['wood','R',2590,2825,3,{deep:30,n:44}], ['marshal','L',2838,null,1], ['bank','L',2850,2968,1,{crowd:0.43,net:1}], ['wood','L',2846,2972,20,{deep:14,n:16}],
         ['hedge','R',2968,3064,1.5,{h:2}], ['poles','R',2975,3060,3.5], ['marshal','L',3060,null,1], ['bank','L',3074,3180,1,{crowd:0.68,net:1}], ['wood','L',3070,3184,20,{deep:14,n:20}],
         ['row','L',3190,3350,5,{tree:'ash',every:14}], ['poles','R',3180,3350,1.2], ['wood','L',3362,3580,3,{deep:24,n:52}], ['wood','R',3590,3735,3,{deep:26,n:42}], ['poles','L',3730,3790,1.2],
         ['marshal','L',3786,null,1], ['bank','L',3796,3912,1,{crowd:0.43,net:1}], ['wood','L',3792,3914,20,{deep:14,n:20}], ['tower','L',3920,null,2], ['wood','L',3932,4024,3,{deep:22,n:24}],
         ['hedge','L',4034,4240,1.5,{h:2}], ['row','L',4040,4230,4,{tree:'ash',every:13}], ['poles','R',4040,4250,1.2]
       ],
-      airship: [60, 90, -640], crests: 1
+      // [x, height, z, size, which way it points]
+      airship: [640, 110, -330, 2, 1.2], crests: 1,
+      castle: [-100, 135, 0.1, 1], church: [-638, 535, 0.79, -0.61], engine: [762, 282, -0.73, -0.69], farm: [-498, -592, -0.48, 0.88],
+      views: [[0.53, 'castle'], [0.4, 'castle'], [0.67, 'church'], [0.232, 'engine'], [0.9, 'farm']]
     },
     tern: {
       lines: [
@@ -211,6 +217,10 @@
   const lines = (w) => (LAYOUT[w.t.def.id] || { lines: [] }).lines;
   // how far back each word reaches from where it starts, for keeping the ground
   const DEPTH = { bank: (o) => 17, wood: (o) => o.deep, row: () => 5, hedge: () => 2, cars: (o) => (o.rows || 1) * 12 - 6 + (o.rise ? 8 : 0), awnings: (o) => (o.rows || 1) * 8, lorries: () => 4, homes: (o) => (o.rows || 1) * 10, vans: () => 6, marquee: () => 12, bales: (o) => o.deep, tower: () => 4, tractor: () => 5, screen: () => 6, marshal: () => 4, poles: () => 1, flags: () => 1 };
+  // the ground each landmark keeps to itself, metres round its middle
+  const SPACE = { church: 40, windmill: 13, farm: 30, castle: 32, engine: 17 };
+  // is a spot within `r` metres of a line of sight to a landmark?
+  const inView = (w, x, z, r) => w.gaps.some(([x0, z0, x1, z1]) => { const a = x1 - x0, b = z1 - z0, u = clamp(((x - x0) * a + (z - z0) * b) / (a * a + b * b), 0, 1); return Math.hypot(x0 + a * u - x, z0 + b * u - z) < r; });
   function plan(w) {
     const t = w.t, n = t.n;
     w.boardZones = [];
@@ -221,7 +231,9 @@
       const deep = DEPTH[what](o || {}), a = to == null ? from - 3 : from, b = to == null ? from + 3 : to, wd = sd > 0 ? t.wl : t.wr, rad = clamp(deep / 2, 2, 6);
       for (let s = a; s <= b + 0.1; s += rad * 1.4) { const i = Math.round(s / t.ds) % n; for (let d = off + Math.min(rad, deep / 2); d <= off + deep; d += rad * 1.4) { const p = w.at(i, (wd[i] + d) * sd); w.solids.push([p[0], p[2], rad]); } }
     }
-    const church = (LAYOUT[t.def.id] || {}).church; if (church) w.solids.push([church[0], church[1], 40]);
+    const lay = LAYOUT[t.def.id] || {}; w.gaps = []; w.marks = [];
+    for (const k in SPACE) if (lay[k]) { w.solids.push([lay[k][0], lay[k][1], SPACE[k]]); w.marks.push([lay[k][0], lay[k][1], SPACE[k]]); }
+    for (const [u, k] of lay.views || []) { const i = Math.round(u * n) % n, x = t.px[i], z = t.pz[i], [a, b] = lay[k], m = Math.ceil(Math.hypot(a - x, b - z) / 12); w.gaps.push([x, z, a, b]); for (let q = 0; q < m; q++) w.solids.push([lerp(x, a, q / m), lerp(z, b, q / m), 9]); }
     const E = LAYOUT[t.def.id] || {}; // nothing may stand between the road at `sight` and the chapel
     // the red gate stands free: no tree from the barrier to 14 m behind it
     if (t.def.id === 'momiji') for (let s2 = 1746; s2 <= 1770; s2 += 6) { const i = Math.round(s2 / t.ds) % n; for (const d of [5, 11]) { const lat = t.wl[i] + d; w.solids.push([t.px[i] + t.tz[i] * lat, t.pz[i] - t.tx[i] * lat, 5]); } }
@@ -395,7 +407,7 @@
        * starts 20 m back or more stands behind a bank or a car park and is the skyline, so its trees are tall */
       wood(sd, from, to, off, o, r) {
         const kinds = L.trees || { main: ['oak', 'oak', 'oak', 'ash', 'ash'], edge: 'hawthorn', light: 'birch' }, far = off >= 20, front = Math.max(Math.round(o.n / (low ? 6 : 3)), Math.round((to - from) / (low ? 9 : 7))), main = () => pick(r, kinds.main);
-        const tree = (s, back, kind, size, shade) => { const i = I(s), p = ground(i, sd, back); if (clear(p[0], p[2], 2)) w.plant(p[0], p[2], i, false, r, { kind, size: far && kind !== 'hawthorn' && kinds.main[0] === 'oak' ? (12 + r() * 5) / w.tall[kind] : size, shade, y: p[1] - 0.25 }); };
+        const tree = (s, back, kind, size, shade) => { const i = I(s), p = ground(i, sd, back); if (clear(p[0], p[2], 2) && !inView(w, p[0], p[2], 8)) w.plant(p[0], p[2], i, false, r, { kind, size: far && kind !== 'hawthorn' && kinds.main[0] === 'oak' ? (12 + r() * 5) / w.tall[kind] : size, shade, y: p[1] - 0.25 }); };
         for (let k = 0; k < front; k++) tree(from + (k + 0.5 + (r() - 0.5) * 0.4) * (to - from) / front, off + 0.8 + r() * 3.2, r() < 0.2 && kinds.light === 'birch' ? 'birch' : main(), 0.78 + r() * 0.3, k % 3 === 0);
         let left = Math.max(0, Math.round((o.n - front) * (low ? 0.4 : 1))); const clumps = Math.max(1, Math.round(left / 8)), each = left / clumps;
         for (let c = 0; c < clumps && left > 0; c++) {
@@ -410,7 +422,7 @@
       },
       row(sd, from, to, off, o, r) {
         for (let s = from; s <= to; s += o.every * (0.67 + r() * 0.66)) {
-          const i = I(s), p = ground(i, sd, off + 2); if (!clear(p[0], p[2], 1.5)) continue;
+          const i = I(s), p = ground(i, sd, off + 2); if (!clear(p[0], p[2], 1.5) || inView(w, p[0], p[2], 7)) continue;
           w.plant(p[0], p[2], i, false, r, { kind: o.tree, size: 0.75 + r() * 0.5, shade: 1, y: p[1] - 0.2 });
           // long soft bands of shade across the road from a row on the sun's side; never more than a third darker
           if (o.shade && !low) shadeAcross(i, s, sd);
@@ -918,8 +930,9 @@
       const nearest = (x, z) => { let m = 1e12, y = 0; for (const p of w.pts) { const d = (p[0] - x) * (p[0] - x) + (p[1] - z) * (p[1] - z); if (d < m) { m = d; y = p[2]; } } return [Math.sqrt(m), y]; };
       const strip = (x, z, f, hi, c) => {
         if (w.pl.sea && (w.pl.sea(x, z) > -20 || w.pl.sea(x - f[0] * 160, z - f[1] * 160) > -20)) return;
-        // lower in front of the church, so its tower stays in view
-        if (L.church && Math.hypot(x - L.church[0], z - L.church[1]) < 110) hi = Math.min(hi, 7);
+        // lower round a landmark and along the lines of sight to it, so it stays in view
+        for (const [a, b, q] of w.marks) { const d = Math.hypot(x - a, z - b); if (d < q + 12) return; if (d < q + 70) hi = Math.min(hi, 7); }
+        if (inView(w, x, z, 46)) hi = Math.min(hi, 5);
         const rx = -f[1] * 40, rz = f[0] * 40, a = [x - rx, w.foot(x - rx, z - rz) - 1.5, z - rz], b = [x + rx, w.foot(x + rx, z + rz) - 1.5, z + rz];
         if (w.pl.peaks && (Math.max(a[1], b[1]) + hi > 104 || Math.abs(a[1] - b[1]) > 9)) return;
         if (L.chapel && Math.hypot(x - L.chapel[0], z - L.chapel[1]) < 130) return;
@@ -953,20 +966,59 @@
     }
     function landmarks() {
       const h = F.heap, r = MK.rand(64), stone = C('#a89f8c'), slate = C('#4a5058');
+      const house = (d, hx, hz, wd, dp, hi, wall, roof, rise = 2.4) => { const hy = w.foot(hx, hz) - 0.5, Q = local([hx, hy, hz], d); h.box(hx, hy - 1.5, hz, wd, hi + 1.5, dp, d, wall, wall); for (const q of [1, -1]) h.quad(Q(-wd - 0.3, hi - 0.2, q * (dp + 0.4)), Q(wd + 0.3, hi - 0.2, q * (dp + 0.4)), Q(wd + 0.3, hi + rise, 0), Q(-wd - 0.3, hi + rise, 0), roof, [d[0] * q * 0.6, 0.8, d[1] * q * 0.6]); for (const q of [1, -1]) h.quad(Q(q * wd, hi, dp), Q(q * wd, hi, -dp), Q(q * wd, hi + rise - 0.1, 0), Q(q * wd, hi + rise - 0.1, 0), wall, [-d[1] * q, 0, d[0] * q]); return Q; };
+      const panes = (Q, d, wd, dp) => { for (let u = -wd + 1; u < wd - 0.8; u += 2.2) h.quad(Q(u, 1.3, dp + 0.03), Q(u + 0.9, 1.3, dp + 0.03), Q(u + 0.9, 2.6, dp + 0.03), Q(u, 2.6, dp + 0.03), C('#33404c'), [d[0], 0, d[1]]); };
+      const cottage = (d, hx, hz) => { const wd = 3.5 + r() * 1.5; panes(house(d, hx, hz, wd, 3, 3.6 + r(), C(pick(r, ['#d9d2bd', '#b5654a', '#c9b893'])), C(pick(r, ['#6d4a3c', '#4a5058', '#8a4a38']))), d, wd, 3); };
+      // a round tower: [height, radius] rings from the foot up, a colour for each length between them
+      const round = (x, y, z, rings, cols, seg = 10) => { for (let j = 0; j < rings.length - 1; j++) for (let k = 0; k < seg; k++) { const P = (q, [yy, rr]) => [x + Math.cos(q / seg * TAU) * rr, y + yy, z + Math.sin(q / seg * TAU) * rr], m = (k + 0.5) / seg * TAU, [a, b] = [rings[j], rings[j + 1]]; h.quad(P(k, a), P(k + 1, a), P(k + 1, b), P(k, b), cols[j], [Math.cos(m), (a[1] - b[1]) / Math.max(0.1, b[0] - a[0]), Math.sin(m)]); } };
+      const unit = ([, , a, b]) => { const l = Math.hypot(a, b); return [a / l, b / l]; };
       if (L.church) {
-        const [x, z] = L.church, y = w.foot(x, z) - 0.6, d = [0, -1], P = local([x, y, z], d);
+        const [x, z] = L.church, y = w.foot(x, z) - 0.6, d = unit(L.church), P = local([x, y, z], d);
         h.box(x, y, z, 2.5, 16, 2.5, d, stone, stone);
         const tip = P(0, 24, 0), E = [P(-2.7, 16, -2.7), P(2.7, 16, -2.7), P(2.7, 16, 2.7), P(-2.7, 16, 2.7)];
         for (let k = 0; k < 4; k++) { const a = E[k], b = E[(k + 1) % 4], mx = (a[0] + b[0]) / 2 - x, mz = (a[2] + b[2]) / 2 - z, l = Math.hypot(mx, mz); h.quad(a, b, tip, tip, slate, [mx / l * 0.9, 0.35, mz / l * 0.9]); }
         for (const [a, c] of [[0, 2.52], [0, -2.52], [2.52, 0], [-2.52, 0]]) { const nn = [-d[1] * Math.sign(a) + d[0] * Math.sign(c), 0, d[0] * Math.sign(a) + d[1] * Math.sign(c)], q = a ? [[a, -0.6], [a, 0.6]] : [[-0.6, c], [0.6, c]]; h.quad(P(q[0][0], 11.5, q[0][1]), P(q[1][0], 11.5, q[1][1]), P(q[1][0], 13.8, q[1][1]), P(q[0][0], 13.8, q[0][1]), C('#26292e'), nn); }
-        const house = (hx, hz, wd, dp, hi, wall, roof) => { const hy = w.foot(hx, hz) - 0.5, Q = local([hx, hy, hz], d); h.box(hx, hy, hz, wd, hi, dp, d, wall, wall); for (const q of [1, -1]) h.quad(Q(-wd - 0.3, hi - 0.2, q * (dp + 0.4)), Q(wd + 0.3, hi - 0.2, q * (dp + 0.4)), Q(wd + 0.3, hi + 2.4, 0), Q(-wd - 0.3, hi + 2.4, 0), roof, [d[0] * q * 0.6, 0.8, d[1] * q * 0.6]); for (const q of [1, -1]) h.quad(Q(q * wd, hi, dp), Q(q * wd, hi, -dp), Q(q * wd, hi + 2.3, 0), Q(q * wd, hi + 2.3, 0), wall, [-d[1] * q, 0, d[0] * q]); for (let u = -wd + 1; u < wd - 0.8; u += 2.2) h.quad(Q(u, 1.3, dp + 0.03), Q(u + 0.9, 1.3, dp + 0.03), Q(u + 0.9, 2.6, dp + 0.03), Q(u, 2.6, dp + 0.03), C('#33404c'), [d[0], 0, d[1]]); };
-        house(x + 8, z, 5.5, 3.5, 6, stone, slate);
-        for (const [dx, dz] of [[-16, -6], [-26, 8], [22, -10], [32, 5], [-9, -20]]) house(x + dx, z + dz, 3.5 + r() * 1.5, 3, 3.6 + r(), C(pick(r, ['#d9d2bd', '#b5654a', '#c9b893'])), C(pick(r, ['#6d4a3c', '#4a5058', '#8a4a38'])));
+        const nave = P(8, 0, 0); panes(house(d, nave[0], nave[2], 5.5, 3.5, 6, stone, slate), d, 5.5, 3.5);
+        for (const [dx, dz] of [[-16, -6], [-26, 8], [22, -10], [32, 5], [-9, -20]]) { const p = P(dx, 0, -dz); cottage(d, p[0], p[2]); }
       }
-      if (L.airship) { const [x, y, z] = L.airship, white2 = C('#eceae4'), band = C('#2b55a0'), K = 1.4, R = [0.3, 3, 4.6, 5.4, 5.5, 5.1, 4.1, 2.6, 0.3].map((v) => v * K), seg = 12, at = (a, b, c) => [x + a * K, y + b * K, z + c * K];
-        for (let j = 0; j < R.length - 1; j++) for (let k = 0; k < seg; k++) { const P = (jj, kk) => [x + (jj * 5 - 20) * K, y + Math.sin(kk / seg * TAU) * R[jj], z + Math.cos(kk / seg * TAU) * R[jj]], a = (k + 0.5) / seg * TAU; h.quad(P(j, k), P(j + 1, k), P(j + 1, k + 1), P(j, k + 1), k === 0 || k === 5 ? band : white2, [(j - 3.5) / 8, Math.sin(a), Math.cos(a)]); }
-        for (const [dy, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) h.quad(at(-20, dy, dz), at(-16.5, dy * 2.2, dz * 2.2), at(-19, dy * 4.2, dz * 4.2), at(-21, dy * 4, dz * 4), band, [0, dz ? 1 : 0, dy ? 1 : 0]);
-        h.box(x + 1, y - 9.4, z, 1.7, 2.2, 5.6, [1, 0], C('#33363b')); }
+      if (L.farm) { // a red barn with white-framed doors, a long shed, the farmhouse and two silos
+        const [x, z] = L.farm, d = unit(L.farm), P = local([x, 0, z], d), at = (a, b) => { const p = P(a, 0, b); return [p[0], p[2]]; }, steel = C('#b9c2bf'), pale = C('#d5dbd8');
+        const Q = house(d, ...at(0, 0), 9, 6, 6, C('#7d3a2c'), C('#55504c'), 4.6), nn = [d[0], 0, d[1]];
+        h.quad(Q(-2.6, 0, 6.05), Q(2.6, 0, 6.05), Q(2.6, 5, 6.05), Q(-2.6, 5, 6.05), C('#e6e0d2'), nn); h.quad(Q(-2.1, 0, 6.1), Q(2.1, 0, 6.1), Q(2.1, 4.5, 6.1), Q(-2.1, 4.5, 6.1), C('#3a2320'), nn);
+        house(d, ...at(-18, -5), 7, 4, 3.4, C('#8d8f86'), C('#6f7a72'), 1.6); cottage(d, ...at(20, 4));
+        for (const [a, b, hi] of [[-10.5, -8, 15], [-4.5, -9.5, 13]]) { const [sx, sz] = at(a, b); round(sx, w.foot(sx, sz) - 1, sz, [[0, 2.7], [hi * 0.45, 2.7], [hi * 0.5, 2.7], [hi, 2.7], [hi + 1.6, 1.7], [hi + 2.2, 0.1]], [steel, pale, steel, pale, pale]); }
+      }
+      if (L.windmill) { // a white tower mill; its sails turn with the wind
+        const [x, z] = L.windmill, y = w.foot(x, z) - 1, a = Math.atan2(0.53, 0.85) + 0.35, f = [Math.sin(a), Math.cos(a)], P = local([x, y, z], f), white2 = C('#e9e6dc'), dark2 = C('#3b3f42'), cream = C('#d8cfb8');
+        round(x, y, z, [[0, 4.6], [2.2, 4.3], [16, 2.9], [16.5, 3.3], [18.4, 2.7], [20, 0.1]], [C('#8b6a55'), white2, dark2, dark2, dark2]);
+        for (const yy of [6, 11]) { const o = lerp(4.4, 2.95, yy / 16) + 0.05; h.quad(P(-0.6, yy, o), P(0.6, yy, o), P(0.6, yy + 1.7, o - 0.16), P(-0.6, yy + 1.7, o - 0.16), dark2, [f[0], 0, f[1]]); }
+        h.quad(P(-0.9, 1, 4.6), P(0.9, 1, 4.6), P(0.9, 3.4, 4.35), P(-0.9, 3.4, 4.35), C('#2f5a46'), [f[0], 0, f[1]]);
+        const sails = new kit.Heap(), nn = [0, 0, 1], two = w.M.solid.clone(); two.side = T.DoubleSide; w.own.push(two);
+        for (let k = 0; k < 4; k++) { const c = Math.cos(k * PI / 2), sn = Math.sin(k * PI / 2), S = (u, v, o = 0) => [c * u - sn * v, sn * u + c * v, o]; sails.quad(S(0.2, -0.22, 0.05), S(11.6, -0.14, 0.05), S(11.6, 0.14, 0.05), S(0.2, 0.22, 0.05), dark2, nn); sails.quad(S(2.4, 0.14), S(11.4, 0.14), S(11.4, 2.1), S(2.4, 2.1), cream, nn); for (let u = 2.4; u < 11.5; u += 1.8) sails.quad(S(u - 0.07, 0.1, 0.04), S(u + 0.07, 0.1, 0.04), S(u + 0.07, 2.15, 0.04), S(u - 0.07, 2.15, 0.04), dark2, nn); }
+        const m = sails.mesh(two), hub = P(0, 17.4, 4); m.matrixAutoUpdate = true; m.position.set(hub[0], hub[1], hub[2]); m.rotation.order = 'YXZ'; m.rotation.set(0, a, 0.4); w.scene.add(m); w.own.push(m.geometry); (w.spin = w.spin || []).push(m);
+        const back = P(0, 17.1, 2.2); h.box(back[0], back[1], back[2], 0.3, 0.6, 1.9, f, dark2);
+      }
+      if (L.castle) { // a ruined keep with one tall turret, broken walls either side and the stump of a round tower
+        const [x, z] = L.castle, d = unit(L.castle), P = local([x, 0, z], d), wall = C('#9a927f'), wall2 = C('#877f6e'), hole = C('#2a2a28'), y = w.foot(x, z) - 2.5, nn = (a, b) => [-d[1] * a + d[0] * b, 0, d[0] * a + d[1] * b];
+        const block = (a, b, wd, dp, foot, hi, col) => { const p = P(a, 0, b); h.box(p[0], foot, p[2], wd, hi, dp, d, col, wall); };
+        block(0, 0, 7, 7, y, 21, wall); block(-6.2, -6.2, 2.4, 2.4, y, 28, wall2); for (const [a, b] of [[-7.9, -7.9], [-4.5, -7.9], [-7.9, -4.5], [-4.5, -4.5]]) block(a, b, 0.7, 0.7, y + 28, 1.5, wall2);
+        for (let u = -5.6; u < 7; u += 3.5) for (const q of [1, -1]) { if (r() < 0.75) block(u, q * 6.5, 0.9, 0.5, y + 21, 1.2 + r() * 0.5, wall); if (r() < 0.75) block(q * 6.5, u, 0.5, 0.9, y + 21, 1.2 + r() * 0.5, wall); }
+        for (const q of [1, -1]) for (const [u, v, hh] of [[-3.4, 6, 3], [3.2, 6, 3], [0, 12, 3.4], [-3.6, 15.5, 2.2], [3.8, 16, 2.2]]) { const F1 = (a, yy) => { const p = P(a, 0, q * 7.05); return [p[0], y + yy, p[2]]; }, F2 = (a, yy) => { const p = P(q * 7.05, 0, a); return [p[0], y + yy, p[2]]; }; h.quad(F1(u - 0.6, v), F1(u + 0.6, v), F1(u + 0.6, v + hh), F1(u - 0.6, v + hh), hole, nn(0, q)); h.quad(F2(u - 0.6, v), F2(u + 0.6, v), F2(u + 0.6, v + hh), F2(u - 0.6, v + hh), hole, nn(q, 0)); }
+        for (const [a, b, wd, dp, hi] of [[-11, 6, 4, 1, 9], [-18, 6.4, 3, 1, 6.5], [-23, 6, 2, 1, 3.5], [11.5, 6, 4.5, 1, 8], [19, 5.6, 3, 1, 10.5], [24, 2, 1, 5, 7], [24, -7, 1, 3.4, 4]]) { const p = P(a, 0, b); block(a, b, wd, dp, w.foot(p[0], p[2]) - 2, hi + 2, r() < 0.5 ? wall : wall2); }
+        const p = P(-27, 0, 3), fy = w.foot(p[0], p[2]) - 2; round(p[0], fy, p[2], [[0, 4.4], [12, 4]], [wall2], 9); for (const [k, hi] of [[1, 3], [2, 5], [3, 2.5], [6, 1.5]]) { const a = (k + 0.5) / 9 * TAU, b = [p[0] + Math.cos(a) * 3.6, p[2] + Math.sin(a) * 3.6]; h.box(b[0], fy + 11.8, b[1], 1.3, hi, 0.4, [Math.cos(a), Math.sin(a)], wall2, wall); }
+        const top = P(-6.2, 0, -6.2); h.box(top[0], y + 28, top[2], 0.1, 7, 0.1, d, C('#d0d3d6')); h.quad([top[0], y + 32.6, top[2]], [top[0] - d[1] * 4, y + 32.3, top[2] + d[0] * 4], [top[0] - d[1] * 4, y + 34.5, top[2] + d[0] * 4], [top[0], y + 34.8, top[2]], C('#b8322a'), nn(0, 1));
+      }
+      if (L.engine) { // the shell of an old mine's engine house and its tall chimney
+        const [x, z] = L.engine, d = unit(L.engine), wall = C('#8f8778'), brick = C('#8a4f3a'), hole = C('#26292a'), Q = house(d, x, z, 4.2, 6, 13, wall, C('#5a5a58'), 3.2), nn = [d[0], 0, d[1]];
+        for (const [v, hh] of [[1, 4.5], [8, 3.4]]) h.quad(Q(-1.1, v, 6.05), Q(1.1, v, 6.05), Q(1.1, v + hh, 6.05), Q(-1.1, v + hh, 6.05), hole, nn);
+        for (const q of [1, -1]) for (const v of [2, 8]) h.quad(Q(q * 4.25, v, -1), Q(q * 4.25, v, 1), Q(q * 4.25, v + 3, 1), Q(q * 4.25, v + 3, -1), hole, [-d[1] * q, 0, d[0] * q]);
+        const c = Q(9.5, 0, -2); round(c[0], w.foot(c[0], c[2]) - 2, c[2], [[0, 2.7], [17, 2.1], [29, 1.7], [29.4, 2.1], [30.6, 2]], [wall, brick, brick, brick], 9);
+        const low2 = Q(-9, 0, 1); house(d, low2[0], low2[2], 4, 3.4, 4, wall, C('#5a5a58'), 1.8);
+      }
+      if (L.airship) { const [x, y, z, K, turn] = L.airship, ca = Math.cos(turn), sa = Math.sin(turn), V = (u, v, o) => [u * ca - o * sa, v, u * sa + o * ca], X = (u, v, o) => { const p = V(u, v, o); return [x + p[0], y + p[1], z + p[2]]; }, white2 = C('#eceae4'), band = C('#2b55a0'), R = [0.3, 3, 4.6, 5.4, 5.5, 5.1, 4.1, 2.6, 0.3].map((v) => v * K), seg = 12, at = (a, b, c) => X(a * K, b * K, c * K);
+        for (let j = 0; j < R.length - 1; j++) for (let k = 0; k < seg; k++) { const P = (jj, kk) => X((jj * 5 - 20) * K, Math.sin(kk / seg * TAU) * R[jj], Math.cos(kk / seg * TAU) * R[jj]), a = (k + 0.5) / seg * TAU; h.quad(P(j, k), P(j + 1, k), P(j + 1, k + 1), P(j, k + 1), k === 0 || k === 5 ? band : white2, V((j - 3.5) / 8, Math.sin(a), Math.cos(a))); }
+        for (const [dy, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) h.quad(at(-20, dy, dz), at(-16.5, dy * 2.2, dz * 2.2), at(-19, dy * 4.2, dz * 4.2), at(-21, dy * 4, dz * 4), band, V(0, dz ? 1 : 0, dy ? 1 : 0));
+        const g = X(0.7 * K, -6.7 * K, 0); h.box(g[0], g[1], g[2], 1.2 * K, 1.6 * K, 4 * K, [ca, sa], C('#33363b')); }
       for (const [x, y, z, a, b] of L.balloons || []) {
         const prof = [[1.2, 4], [4.2, 7], [7.6, 11], [9, 15], [8.4, 19], [6, 23], [3, 25.4], [0.01, 26]], seg = 12, ca = rgb(a), cb = rgb(b);
         for (let k = 0; k < seg; k++) for (let j = 0; j < prof.length - 1; j++) { const P = (kk, jj) => [x + Math.cos(kk / seg * TAU) * prof[jj][0], y + prof[jj][1], z + Math.sin(kk / seg * TAU) * prof[jj][0]], m = (k + 0.5) / seg * TAU; h.quad(P(k, j), P(k + 1, j), P(k + 1, j + 1), P(k, j + 1), k % 2 ? ca : cb, [Math.cos(m), (j - 2.5) / 4, Math.sin(m)]); }

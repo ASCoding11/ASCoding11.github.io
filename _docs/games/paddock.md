@@ -41,7 +41,17 @@ money.
   `marshal`, `cars`, `cliff` and so on), and each circuit has its own landmarks. Nothing may stand on the road, verge or
   run-off, over 1.1 m close behind the barrier inside a bend, or in front of a braking board. It has its own random
   numbers, so adding something moves nothing else. `js/audio.js` reads the same tables for where people murmur and
-  bridges whoosh. Meridian Quay is nearly at the drawing budget (see `DESIGN.md`); save there before adding.
+  bridges whoosh.
+- **Landmarks you can see from the car.** Larkfield has a church, a windmill, a farm and balloons; Aldermoor a castle, a
+  church village, an old engine house, a farm and an airship. A landmark in `LAYOUT` is `[x, z, facing x, facing z]`, and
+  `views` lists the places on the lap (as a share of it) that must see it: trees, hedges and hills keep out of that line
+  (`inView`), and `SPACE` is the room kept clear round each kind. Move a landmark and its `views` have to be checked again.
+- **Drawing budget** (`DESIGN.md`): Medium has room everywhere, Aldermoor is the heaviest at 144,000 of 180,000 triangles.
+  Low is nearly full at Aldermoor and Meridian Quay (80,000). On Low the road and grass are cut in 4 m slices except in
+  bends tighter than 45 m (`step` in `js/world.js`); that is what keeps it there.
+- **Banks under the road.** The drawn land is pushed below any lower road near by, so where the lap climbs past itself the
+  edge of the verge used to hang in the air with sky under it (up to 15 m at Passo Corvo). `banks()` in `js/world.js`
+  closes every gap over 1.5 m with a slope of grass, or rock on the mountain, and keeps it off other roads.
 - **Feeling of speed.** The lens opens from 4 m/s while the camera moves in, and wind and tyre roar grow from low speed,
   so the slowest car feels quick too. With reduced motion the lens stays still and nothing shakes or sways.
 - **Driving help.** Steering, braking, anti-lock, traction, stability, gears and racing line are all on at the start
