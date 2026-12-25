@@ -409,7 +409,7 @@
     // ---- prompts
     if (RP.touch) {
       cls(document.body, 'held', p.locked);   // (a scene holds you: the buttons that would do nothing go; js/talk.js moves it along)
-      if (p.locked) useButton('interact', RP.Talk && RP.Talk.scene() ? t('Next') : ''); else if (p.tdTarget) useButton('fire', t('Takedown')); else if (H.interact) useButton('interact', H.interact, RP.Use.best && RP.Use.best.hold); else if (p.vehicle) useButton('enter', t('Get out')); else useButton('', '');   // (while a scene holds you it would do nothing)
+      if (p.locked) useButton('interact', RP.Talk && RP.Talk.scene() ? t('Next') : RP.Rob && RP.Rob.on ? t('Leave') : ''); else if (p.tdTarget) useButton('fire', t('Takedown')); else if (H.interact) useButton('interact', H.interact, RP.Use.best && RP.Use.best.hold); else if (p.vehicle) useButton('enter', t('Get out')); else useButton('', '');   // (while a scene holds you it would do nothing)
       // with bare hands or a bat the big button hits, and shows it; the small one beside it would be the same (keeping low it is a whistle). At the wheel neither does anything
       if (H._fist !== !!d.melee) { H._fist = !!d.melee; H.tb.tFire.innerHTML = H.icon(d.melee ? 'melee' : 'fire') + (d.melee ? '<i>' + t('Hit') + '</i>' : ''); H.tb.tFire.setAttribute('aria-label', t(d.melee ? 'Hit' : 'Fire')); }
       cls(H.tb.tMelee, 'hide', d.melee && !p.stealth && p.state !== 'cover'); cls(H.tb.tFire, 'hide', d.melee && !!p.vehicle); cls(H.tb.tAim, 'hide', d.melee && !!p.vehicle);

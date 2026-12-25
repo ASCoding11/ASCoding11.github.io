@@ -1,12 +1,13 @@
 // "Next" in a scene (js/talk.js) moves the talk along and does nothing else: it opens no car door, and the press on the last line isn't used again
 // once you are free. And whoever sits in a car during a scene, or the count before a race, doesn't drive off (js/vehicles.js, stepDriver).
-// W=480 H=270 Q=low node tests/play.js tests/next-check.js
+// W=480 H=270 Q=low TOUCH=1 node tests/play.js tests/next-check.js
 const st = () => ev(() => { const p = RP.G.player, T = RP.Talk; return { car: !!p.vehicle, v: p.vehicle ? Math.abs(p.vehicle.v) : 0, x: p.pos.x, z: p.pos.z, locked: !!p.locked, scene: T.scene(), line: T.now && T.now.t > 0.36 ? T.now.i + ' ' + T.now.t.toFixed(2) : '', run: !!T.run, n: window.__skip || 0 }; });
 const tap = (dt, key) => ev(([dt, key]) => { RP.In.lastDevice = 'touch'; __RP__.press(key, true); __RP__.step(1, dt); __RP__.press(key, false); __RP__.step(1, dt); }, [dt, key || 'interact']);
 await ev(() => { RP.R.renderer.setPixelRatio(0.4); const s = RP.Talk.skip; RP.Talk.skip = function () { window.__skip = (window.__skip || 0) + 1; return s.apply(this, arguments); }; });
 // the first scene of the game, at 30 pictures a second (two steps in each)
 await ev(async () => { await __RP__.start('new'); RP.Events.off = true; }); for (let i = 0; i < 40 && !(await st()).scene; i++) await ev(() => __RP__.step(10, 1 / 30));
 let a = await st(); log(JSON.stringify(a)); ok('a scene holds you in the car', a.scene && a.car && a.locked);
+if (await ev(() => RP.touch)) { const s = await ev(() => { const q = RP.G.player.pos; RP.Story.shot({ x: q.x + 4, y: q.y + 2, z: q.z + 4 }, { x: q.x, y: q.y + 1, z: q.z }, 50); __RP__.step(2); const c = n => getComputedStyle(document.getElementById(n)).visibility, r = [document.body.classList.contains('shot'), c('tUse'), c('tStick'), document.getElementById('tUse').textContent]; RP.Story.shot(null); return r; }); log(JSON.stringify(s)); ok('a filmed scene keeps the Next button', s[0] && s[1] === 'visible' && s[2] === 'hidden' && !!s[3]); }
 let n = 0; for (let i = 0; i < 30; i++) { await ev(() => __RP__.step(14, 1 / 30)); a = await st(); if (!a.scene) break; await tap(1 / 30); n++; a = await st(); if (!a.car) break; }
 a = await st(); log(n + ' presses, ' + a.n + ' lines skipped'); ok('Next moved it along', a.n > 1); ok('and you are still in the car', a.car);
 // the wheel and the way out are dead while it holds you

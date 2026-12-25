@@ -27,16 +27,7 @@
   var A = RP.Anim = { clips: {}, bones: [], idx: {}, NB: 0, bytes: 0 };
   var NB = 0;
 
-  function getBin(url, prog) { var one = function () { return bin(url, prog); }; return RP.retry ? RP.retry(one) : one(); }
-  function bin(url, prog) {
-    return new Promise(function (res, rej) {
-      var x = new XMLHttpRequest(); x.open('GET', url); x.responseType = 'arraybuffer';
-      x.onprogress = function (e) { if (prog) prog(e.loaded, e.lengthComputable ? e.total : 0); };
-      x.onload = function () { if (x.status >= 200 && x.status < 300) res(x.response); else rej(new Error(url + ' ' + x.status)); };
-      x.onerror = function () { rej(new Error(url)); };
-      x.send();
-    });
-  }
+  function getBin(url, prog) { return fetch(url, { progress: prog }).then(function (r) { if (!r.ok) throw new Error(url + ' ' + r.status); return r.arrayBuffer(); }); }   // (progress: js/again.js)
   // A library is <url>.json (which clips, and where each begins) and its numbers: <url>.bin as they are, or <url>.pack, the same ones at two fifths of the size
   // (tools/people/pack.js; asked for by name: 'assets/people/roles.pack')
   function get(url, ver, prog) {

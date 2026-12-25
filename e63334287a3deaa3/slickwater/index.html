@@ -212,6 +212,7 @@ if (!window.SW_LOCKED) LoadScreen.open({
     <label for="sWm">Arrows on the road</label><select id="sWm" name="wayMarks"><option value="turns">At turns</option><option value="all">All the way</option><option value="off">Off</option></select>
     <label for="sUn">Distances</label><select id="sUn" name="units"><option value="auto">Automatic</option><option value="mi">Miles</option><option value="km">Kilometres</option></select>
     <label for="sFp">Show frame rate</label><input id="sFp" type="checkbox" name="fps">
+    <label for="btnReport">How it runs here</label><button class="btn" id="btnReport" type="button">Show</button>
   </div>
   <div class="set" data-s="controls" hidden>
     <label for="sS">Look speed</label><input id="sS" type="range" name="sens" min="0.3" max="2.5" step="0.05">
@@ -234,8 +235,14 @@ if (!window.SW_LOCKED) LoadScreen.open({
 
 <div class="screen" id="credits" hidden><div class="sheet tall">
   <h2>Credits</h2>
-  <div class="body" id="credBody" tabindex="0" data-noi18n></div>
+  <div class="body papers" id="credBody" tabindex="0" data-noi18n></div>
   <div class="row"><button class="btn primary" id="credBack">Back</button></div>
+</div></div>
+
+<div class="screen" id="report" hidden><div class="sheet tall">
+  <h2>How it runs here</h2>
+  <div class="body papers" id="repBody" tabindex="0" data-noi18n></div>
+  <div class="row"><button class="btn primary" id="repBack">Back</button><button class="btn" id="repCopy">Copy</button></div>
 </div></div>
 
 <div class="screen" id="controls" hidden><div class="sheet tall">

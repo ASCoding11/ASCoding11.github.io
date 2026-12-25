@@ -58,7 +58,7 @@ players find it under Credits in Settings.
 cur: { id, step }, flags }, you (where you are, health, guns), two (the other one of the pair), cars, garage, rooms,
 wear, phone, radio, hints }`, every part's own corner through `RP.part(name, defaults)`; the first version's fields
 (`missions`, `orders`, `gold`, `left`, `settings`, its `garage`) stay in it untouched, so its saves load;
-`slickwater:settings` has the settings and changed keys, `slickwater:note` whether the first note was read. Spanish
+`slickwater:settings` has the settings and changed keys, `slickwater:note` whether the first note was read. `slickwater:runs` is how well it ran here, this time and the time before (Settings, Screen, How it runs here); it is never sent anywhere. Spanish
 is in `js/es/<part>.js`, one entry for every string.
 
 **The first version** (an invented port city, eight jobs) is still playable from the title (`old/`, with its own

@@ -32,7 +32,7 @@
     if (el.tagName === 'SELECT') { var n = M.clamp(el.selectedIndex + d, 0, el.options.length - 1); if (n !== el.selectedIndex) { el.selectedIndex = n; el.dispatchEvent(new Event('change', { bubbles: true })); } return true; }
     if (el.type === 'range') { if (d > 0) el.stepUp(); else el.stepDown(); el.dispatchEvent(new Event('change', { bubbles: true })); return true; } return false;
   }
-  function goBack() { var scr = curScreen(), b = scr && scr.querySelector('#wearDone, #carDone, #photoDone, #missionsBack, #credBack, #setBack, #ctlBack, #mapBack, #subDone, #pResume, #noteOk'); if (b) b.click(); }
+  function goBack() { var scr = curScreen(), b = scr && scr.querySelector('#wearDone, #carDone, #photoDone, #missionsBack, #credBack, #repBack, #setBack, #ctlBack, #mapBack, #subDone, #pResume, #noteOk'); if (b) b.click(); }
   var mp = { dir: '', t: 0, a: false, b: false, x: false, y: false };
   function menuPad(dt) {
     if (RP.Photo && RP.Photo.on) { mp.b = true; return; }   // (js/photo.js reads the controller itself)
@@ -111,6 +111,8 @@
     $('noteOk').onclick = function () { try { localStorage.setItem('slickwater:note', '2'); } catch (e) {} showScreen('title'); };
     if (RP.touch) { $('tPause').addEventListener('click', function () { Game().pause(true); }); $('tMap').addEventListener('click', function () { openMap(null); }); }
     $('btnCredits').onclick = function () { RP.Credits.draw(); showScreen('credits'); $('credBody').scrollTop = 0; }; $('credBack').onclick = function () { showScreen('settings'); $('btnCredits').focus(); };
+    $('btnReport').onclick = function () { RP.Report.draw(); $('repCopy').textContent = RP.t('Copy'); showScreen('report'); }; $('repBack').onclick = function () { showScreen('settings'); $('btnReport').focus(); };
+    $('repCopy').onclick = function () { var b = this; if (navigator.clipboard) navigator.clipboard.writeText(RP.Report.text()).then(function () { b.textContent = RP.t('Copied'); }, function () { b.textContent = RP.t('Take a picture instead'); }); else b.textContent = RP.t('Take a picture instead'); };
     $('setBack').onclick = function () { RP.saveSettings(); if (qWant && qWant !== RP.R.qname) { if (G.running) Game().keep(); RP.R.setQuality(qWant); return; } showScreen(setFrom); };
   }
   // the controls of the device in hand first, the others a tab away

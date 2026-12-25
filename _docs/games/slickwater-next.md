@@ -67,14 +67,14 @@ peds-play, register, real, cuts.
 ## The 16 missions
 
 - All 16 are finished at phone size (844 x 390, touch, Low). golden-gull and closing-time were finished before, the last without a real browser.
-- At computer size (1366 x 620, in Spanish): lunch-rush, shopping-list, safe-deposit, the-quiet-room and the-viewing so far. The pictures were looked at, nothing is cut off.
+- At computer size (1366 x 620, in Spanish): lunch-rush, shopping-list, wedding-cake, safe-deposit, the-quiet-room and the-viewing so far. The pictures were looked at, nothing is cut off.
 - A few were played in two parts, because drawing without a graphics card takes three to six times as long as playing: `node tests/story-play.js <mission> <step>` begins at a step.
 - The test player says "NO WAY" inside the auction house: that is its way finding among shut doors, not a wall.
 - `node tests/story-play.js golden-gull 0` with a web server on the repository's root at port 8971; what it takes is at its top. `TOUCH=1 W=844 H=390 PROF=1 REAL=3600` for a phone.
 
 ## Still open, most important to a player first
 
-1. Nothing has ever been measured on a real phone. Settings > Screen > Show frame rate puts one line in the corner: ask an owner for the numbers in Times Square.
+1. Nothing has ever been measured on a real phone. Settings > Screen > How it runs here (`js/report.js`) keeps the numbers while somebody plays: ask an owner to play half an hour, Times Square included, and send a picture of that page. It says as well whether the browser threw the page out.
 2. What is left of the checks and of the missions at computer size (above).
 3. Speed: every street that was over budget is inside it now, once `RP.Hidden` has settled (about a second after you arrive; `tests/weigh.js` waits for it). Low: at most 458,000
    triangles and 149 calls (Washington Square; the limit is 450,000 and 170). Medium: at most 951,000 and 266 (Union Square; the limit is 1,000,000 and 300).

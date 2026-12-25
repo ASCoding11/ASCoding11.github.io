@@ -216,7 +216,7 @@
     // E: what lies there first, then what can be done here (RP.Use); getting into a car is F, the player's own
     RP.on('interact', function () { hit = true; });
     add('use', { order: 75, step: function (dt) {
-      var p = P(), h = hit || !!(p.vehicle && RP.In.pressed('interact')); hit = false; if (!p.alive || p.locked) return; if (RP.Items.near) { if (h) RP.Items.interact(p); return; }
+      var p = P(), h = hit || !!(p.vehicle && RP.In.pressed('interact')); hit = false; if (!p.alive || p.locked) return; if (RP.Items.near) { RP.Use.best = null; RP.Use.held = 0; if (h) RP.Items.interact(p); return; }
       RP.Use.step(p, dt, RP.In.down('interact'), h); if (RP.Use.best) RP.HUD.interact = RP.t(RP.Use.best.label);
     } });
     add('hud', { order: 90, init: function () { RP.HUD.init(); purse(); }, frame: function (dt, sdt, on) { if (!on) RP.HUD.warmIcons(); else if (sdt) RP.HUD.update(dt, P()); } });
@@ -236,6 +236,7 @@
   // (the screen while it loads is the Back Room's own, ../loadscreen.js: the download fills its first part by itself)
   Game.boot = function () {
     var canvas = $('view'), L = window.LoadScreen || { step: function () {}, part: function () {}, fail: function () {}, done: sleep, painted: sleep }, t0 = performance.now();
+    if (typeof DecompressionStream !== 'function') { L.fail('This browser is too old for the game. Update it (an iPhone needs iOS 16.4 or newer), then try again.'); return; }   // (every tile, room and car comes packed)
     try { R.init(canvas); } catch (e) { console.error(e); L.fail('This device could not start 3D graphics (WebGL).'); return; }
     // the graphics card gives up (no room left, its driver starts anew): what was on it is gone, and the page keeps no copies. Save (pagehide, below) and start again, one quality
     // lower if that happened a moment ago as well
@@ -254,7 +255,7 @@
     }).then(function () {
       return wait(focus.x, focus.z, function () { L.part(0.9 * RP.City.share()); });   // (the last tenth: the famous houses' fronts, and the first picture)
     }).then(function () {
-      setTimeout(early, 200); G.loading = false; RP.buildMs = performance.now() - t0; var seen = false; try { seen = localStorage.getItem('slickwater:note') === '2'; } catch (e) {}
+      setTimeout(early, 200); G.loading = false; RP.readyMs = performance.now(); RP.buildMs = RP.readyMs - t0; var seen = false; try { seen = localStorage.getItem('slickwater:note') === '2'; } catch (e) {}
       showScreen(seen || RP.test ? 'title' : 'note'); var up = L.done(); if (!RP.test) { S.rest(); return up; } if ($('ls')) $('ls').style.display = 'none';
     }).then(function () { window.__ready = true; }).catch(function (e) { console.error(e); L.fail('The game stopped while it was starting.'); });
   };

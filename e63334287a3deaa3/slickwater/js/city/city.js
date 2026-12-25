@@ -20,7 +20,7 @@
 (function () {
   'use strict';
   var T = THREE, R = RP.R, C = RP.City = { tiles: {}, count: 0, root: null };
-  var DIR = 'assets/city/', TILE = 256, VERSION = 10, WORK = 23, LOOKS = 12, list = {}, asked = {}, nAsk = 0, W = null, subs = { tile: [], drop: [], near: [], far: [] }, ids = 0, wait = {}, OVER = {}, SEEN = C.seen = {}, GROWN = {}, WOOD = 1;   // (SEEN: materials put right after the tiles were made, tools/city/seenbin.py; GROWN: the real trees, tools/city/treesbin.py)
+  var DIR = 'assets/city/', TILE = 256, VERSION = 10, WORK = 24, LOOKS = 12, list = {}, asked = {}, nAsk = 0, W = null, subs = { tile: [], drop: [], near: [], far: [] }, ids = 0, wait = {}, OVER = {}, SEEN = C.seen = {}, GROWN = {}, WOOD = 1;   // (SEEN: materials put right after the tiles were made, tools/city/seenbin.py; GROWN: the real trees, tools/city/treesbin.py)
   // how far whole tiles reach, and how far road paint is drawn (m), by quality
   var REACH = { low: [420, 90], medium: [900, 200], high: [1400, 320] };
   C.TILE = TILE;
@@ -82,7 +82,7 @@
 
   C.init = function () {
     C.root = new T.Group(); C.root.name = 'city'; C.root.matrixAutoUpdate = false; R.scene.add(C.root); C.reach = REACH[R.qname] || REACH.medium;
-    W = [0, 1].map(function () { var w = new Worker('js/city/worker.js?v=' + WORK); w.onmessage = done; w.onerror = function (e) { if (!e.message && window.LoadScreen) LoadScreen.fail('Part of the game did not arrive. Check your connection, then try again.'); }; return w; });
+    W = [0, 1].map(function () { var w = new Worker('js/city/worker.js?v=' + WORK); w.onmessage = done; w.onerror = function () { if (window.LoadScreen) LoadScreen.fail('Part of the game did not arrive. Check your connection, then try again.'); }; return w; });
     return Promise.all([fetch(DIR + 'tiles.json?v=' + VERSION).then(function (r) { return r.json(); }), new Promise(function (ok) { wait[0] = ok; W[0].postMessage({ id: 0, file: new URL(DIR + 'over.bin?v=' + VERSION, document.baseURI).href }); }),
       new Promise(function (ok) { wait[++ids] = function (m) { delete wait[m.id]; ok(m.buf); }; W[1].postMessage({ id: ids, file: new URL(DIR + 'seen.bin?v=' + LOOKS, document.baseURI).href }); }),
       new Promise(function (ok) { wait[++ids] = function (m) { delete wait[m.id]; ok(m.buf); }; W[1].postMessage({ id: ids, file: new URL(DIR + 'trees.bin?v=' + WOOD, document.baseURI).href }); })]).then(function (q) {

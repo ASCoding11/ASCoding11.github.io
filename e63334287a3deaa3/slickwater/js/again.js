@@ -3,6 +3,7 @@
  * after the title and more on every drive, and one of them missing was a room whose door stayed shut or a park that never came, until the page was loaded anew.
  *
  *   fetch('assets/…')            as ever, everywhere (workers bring this file in themselves): tried again by itself. A 404 is an answer and comes back at once.
+ *   fetch('assets/…', { progress: function (bytes, of) {} })      tells how far it is
  *   RP.retry(function () { return a promise; })      the same for anything else that may be tried twice
  *   RP.picture(url)              -> promise of an <img> that is there
  *
@@ -28,11 +29,15 @@
     return real.call(G, url, Object.assign({}, opt, { signal: c.signal })).then(function (r) {
       last = Date.now(); if (r.status >= 500 || r.status === 429) throw new Error(url + ' ' + r.status); if (!r.ok || !r.body) return r;
       var rd = r.body.getReader(), L = [], n = 0; return rd.read().then(function more(q) {
-        last = Date.now(); if (!q.done) { L.push(q.value); n += q.value.length; return rd.read().then(more); }
+        last = Date.now(); if (!q.done) { L.push(q.value); n += q.value.length; if (opt && opt.progress) opt.progress(n, +r.headers.get('Content-Length') || 0); return rd.read().then(more); }
         var b = L[0], o = 0; if (L.length !== 1) { b = new Uint8Array(n); L.forEach(function (p) { b.set(p, o); o += p.length; }); } return new Response(b, { status: r.status, headers: { 'Content-Type': r.headers.get('Content-Type') || '' } });
       });
     }).then(function (r) { open.delete(c); return r; }, function (e) { open.delete(c); throw e; });
   }
   if (real) G.fetch = function (url, opt) { return typeof url === 'string' && /(^|\/slickwater\/|\.\.\/)assets\//.test(url) && !(opt && (opt.method || opt.signal)) ? RP.retry(function () { return whole(url, opt); }) : real.apply(G, arguments); };
-  RP.picture = function (url) { return RP.retry(function () { return new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { no(new Error(url)); }; i.src = url; }); }); };
+  RP.picture = function (url) {
+    return G.fetch(url).then(function (r) { if (!r.ok) throw new Error(url + ' ' + r.status); return r.blob(); }).then(function (b) {
+      return new Promise(function (ok, no) { var i = new Image(), u = URL.createObjectURL(b), end = function (f, v) { return function () { URL.revokeObjectURL(u); f(v); }; }; i.onload = end(ok, i); i.onerror = end(no, new Error(url)); i.src = u; });
+    });
+  };
 })(self);

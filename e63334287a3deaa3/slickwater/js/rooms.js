@@ -62,10 +62,13 @@
     P.init = function () { if (P.uA.value) return; P.A = packed(size, 'c'); P.uA.value = P.A ? P.A.tex : make(size, true); if (nsize) { P.B = packed(nsize, 'd'); P.uB.value = P.B ? P.B.tex : make(nsize, false); } };
     function lay(A, t, i, N, url, nm) { return A ? A.lay(i, { url: url }) : bmp(url).then(function (b) { return job(function () { put(t, i, N, b); }, nm); }); }
     P.take = function (name) {   // → { i: its layer, ok: a promise }
-      var s = P.slot[name]; if (s && s.bad && !s.use) { free.push(s.i); delete P.slot[name]; s = null; } if (!s) {
-        if (!free.length) { var old = null; for (var k in P.slot) if (!P.slot[k].use && (!old || P.slot[k].at < P.slot[old].at)) old = k; if (!old) throw new Error('rooms: no room for picture ' + name); free.push(P.slot[old].i); delete P.slot[old]; }
-        s = P.slot[name] = { i: free.pop(), use: 0 }; var u = DIR + 'tex/' + kind + name + '.';
-        s.ok = Promise.all([lay(P.A, P.uA.value, s.i, size, u + size + '.webp?v=' + VERSION, 'picture'), nsize ? lay(P.B, P.uB.value, s.i, nsize, u + nsize + '.nr.webp?v=' + VERSION, 'relief') : 0]); s.ok.catch(function () { s.bad = true; });
+      var s = P.slot[name]; if (!s) {
+        if (!free.length) { var old = null, age = function (k) { return P.slot[k].at + (P.slot[k].wait ? 1e9 : 0); }; for (var k in P.slot) if (!P.slot[k].use && (!old || age(k) < age(old))) old = k;   /* (one still on its way last: it would land in the new one's place) */ if (!old) throw new Error('rooms: no room for picture ' + name); free.push(P.slot[old].i); delete P.slot[old]; }
+        s = P.slot[name] = { i: free.pop(), use: 0, bad: true };
+      }
+      if (s.bad) {   // (new, or lost on the way the last time, whoever else is waiting for it)
+        var u = DIR + 'tex/' + kind + name + '.'; s.bad = false; s.wait = true;
+        s.ok = Promise.all([lay(P.A, P.uA.value, s.i, size, u + size + '.webp?v=' + VERSION, 'picture'), nsize ? lay(P.B, P.uB.value, s.i, nsize, u + nsize + '.nr.webp?v=' + VERSION, 'relief') : 0]); s.ok.then(function () { s.wait = false; }, function () { s.wait = false; s.bad = true; });
       }
       s.use++; s.at = ++stamp; return s;
     };

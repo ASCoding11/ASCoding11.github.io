@@ -630,6 +630,7 @@
       photo
       roofads
       credits
+      report
       here
       hints
       page

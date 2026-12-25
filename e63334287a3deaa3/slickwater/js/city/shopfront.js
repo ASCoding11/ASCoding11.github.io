@@ -191,7 +191,7 @@
     }); };
     return function (i) { return one(i).then(function () { r.state.activeTexture(gl.TEXTURE0); r.state.bindTexture(gl.TEXTURE_2D_ARRAY, r.properties.get(t).__webglTexture); gl.generateMipmap(gl.TEXTURE_2D_ARRAY); r.state.unbindTexture(); U.tSigns.value = t; }); };   // (a sheet that isn't there yet is empty: plain boards)
   }
-  function bytes(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u); if (typeof DecompressionStream === 'function') return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); return new Promise(function (ok, no) { var s = document.createElement('script'); s.src = 'js/city/inflate.js'; s.onload = ok; s.onerror = no; document.head.appendChild(s); }).then(function () { return r.arrayBuffer(); }).then(function (b) { return self.inflateGzip(new Uint8Array(b)).buffer; }); }); }
+  function bytes(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }); }
   S.data = function () { return bytes('assets/city/shops.bin?v=' + VERSION).then(read).catch(function (e) { console.warn('shops', e); }); };   // which shops there are: before the first tile
   // the lettering and the goods: after the title, plain boards until then. Each sheet is a job of its own, so that other parts' pictures come in between
   S.load = function () {

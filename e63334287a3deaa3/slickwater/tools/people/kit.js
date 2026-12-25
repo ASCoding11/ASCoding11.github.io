@@ -82,8 +82,7 @@ function write(clips, out) {
 
 // ------------------------------------------------------------------ the libraries as the game reads them, and their numbers
 async function library(more, raw) {
-  const g = globalThis; g.RP = {}; g.fetch = u => Promise.resolve({ ok: true, json: () => JSON.parse(fs.readFileSync(u.split('?')[0])) });
-  g.XMLHttpRequest = function () { this.open = (a, u) => { this.u = u.split('?')[0]; }; this.send = () => { const b = fs.readFileSync(this.u); this.status = 200; this.response = b.buffer.slice(b.byteOffset, b.byteOffset + b.length); setImmediate(this.onload); }; };
+  const g = globalThis; g.RP = {}; g.fetch = u => Promise.resolve({ ok: true, json: () => JSON.parse(fs.readFileSync(u.split('?')[0])), arrayBuffer: () => { const b = fs.readFileSync(u.split('?')[0]); return b.buffer.slice(b.byteOffset, b.byteOffset + b.length); } });
   (0, eval)(fs.readFileSync(ME + 'js/anim.js', 'utf8')); const A = g.RP.Anim; await A.load(H + 'blacktie/assets/anim', '1'); for (const f of [ME + 'assets/people/moves', !raw && ME + 'assets/people/roles'].concat(more || [])) if (f && fs.existsSync(f + '.pack')) await A.more(f + '.pack', '1'); else if (f && fs.existsSync(f + '.bin')) await A.more(f, '1'); return A;
 }
 function joints(A, pose) { const G = {}, X = {}; rig.names.forEach((n, k) => { const i = A.idx[n], q = i !== undefined ? [0, 1, 2, 3].map(c => pose.q[i * 4 + c]) : rig.Q[k], p = rig.parents[k], t = n === 'pelvis' ? Array.from(pose.p) : rig.T[k]; if (p < 0) { G[n] = q; X[n] = t; return; } const P = rig.names[p]; G[n] = m.qn(m.qm([], G[P], q)); X[n] = m.qrot([], G[P], t).map((x, c) => x + X[P][c]); }); return { G, X }; }
