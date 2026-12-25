@@ -875,7 +875,7 @@ const store={
 function readBest(){const v=Number(store.get(STORE_BEST));return Number.isFinite(v)&&v>0?Math.min(Math.floor(v),1e9):0}
 const G={
   state:'ready',sim:makeSim(),rng:mulberry32((Date.now()^(Math.random()*1e9))>>>0),queue:null,
-  cur:0,nxt:0,aimX:CW/2,cool:0,acc:0,best:readBest(),newBest:false,
+  cur:0,nxt:0,aimX:CW/2,cool:0,acc:0,best:readBest(),newBest:false,sent:0,
   endT:0,popT:0,glowId:0,glowT:0,shake:0,flash:0,danger:0,hintT:0,bannerT:0,
   prevOverlay:null,keyAim:0,lastInput:'mouse',dropFlash:0,scoreShown:-1,bestShown:-1,
   clk:0,nxtSeen:0,nxtT:-9   // clk: seconds of un-paused time, for the drawing-only animations below
@@ -889,8 +889,9 @@ function clampAim(x,stage){const r=RADII[stage||1]+1;return Math.max(r,Math.min(
 
 function newGame(seed){
   if(seed!=null){G.rng=mulberry32(seed);}
+  saveBest();   // Start over ends a jar too
   G.sim.reset();
-  G.cur=pick();G.nxt=pick();G.cool=0;G.acc=0;G.newBest=false;
+  G.cur=pick();G.nxt=pick();G.cool=0;G.acc=0;G.newBest=false;G.sent=0;
   G.endT=0;G.popT=0;G.glowId=0;G.glowT=0;G.shake=0;G.flash=0;G.danger=0;G.evR=0;
   clearFx();
   G.aimX=clampAim(G.aimX,G.cur);
@@ -941,11 +942,13 @@ function closeHelp(){
   else if(G.state==='over')$('ovOver').hidden=false;
   G.prevOverlay=null;
 }
-function saveBest(){if(G.sim.score>G.best){G.best=G.sim.score;G.newBest=true}store.set(STORE_BEST,G.best)}
+// the best never goes down: whenever a jar ends or the page is left, and never over a better one already in this browser
+function saveBest(){const kept=readBest();if(kept>G.best)G.best=kept;if(G.sim.score>G.best){G.best=G.sim.score;G.newBest=true}if(G.best>kept)store.set(STORE_BEST,G.best);
+  if(G.sim.score>G.sent){G.sent=G.sim.score;if(window.BackRoomStats){try{BackRoomStats.max('score',G.sim.score)}catch(e){}}}   // the leaderboard hears of a jar's score once: Ranked may be switched after it ends
+}
 function startGameOver(){
   setState('resolving');G.endT=0;G.popT=0;G.armed=false;G.bannerT=0;$('banner').hidden=true;hideHint();
   saveBest();sfxOver();G.shake=Math.max(G.shake,6);
-  if(window.BackRoomStats){try{BackRoomStats.max('score',G.sim.score)}catch(e){}}
 }
 function finishGameOver(){
   setState('over');
@@ -1479,10 +1482,10 @@ function frame(now){
 function startLoop(){if(!raf){lastT=performance.now();raf=requestAnimationFrame(frame)}}
 function stopLoop(){if(raf){cancelAnimationFrame(raf);raf=0}}
 document.addEventListener('visibilitychange',()=>{
-  if(document.hidden){if(G.state==='active')pauseWith('pause');if(G.sim.score>G.best)store.set(STORE_BEST,G.sim.score);stopLoop()}
+  if(document.hidden){if(G.state==='active')pauseWith('pause');saveBest();stopLoop()}
   else startLoop();
 });
-addEventListener('pagehide',()=>{if(G.sim.score>G.best)store.set(STORE_BEST,G.sim.score)});
+addEventListener('pagehide',saveBest);
 
 /* =====================================================================
    Input: pointer / finger aims, click or lift drops. Keys through ../keybinds.js.
