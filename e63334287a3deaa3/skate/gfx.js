@@ -33,6 +33,7 @@ CG.ringMat = null;
 
 // ---------- a level ----------
 CG.level = function (S, B) {
+  S.B = B; // the skaters fall against the real level
   if (S.world) { S.scene.remove(S.world); S.world.traverse((o) => { if (o.geometry && !o.geometry.keep) o.geometry.dispose(); }); }
   const K = INKS[B.id], G = S.world = new T.Group(), tint = TINT[B.id] || {}; S.K = K; S.B = B; S.scene.add(G); S.light(B.id, B);
   for (const name in B.mesh) {
