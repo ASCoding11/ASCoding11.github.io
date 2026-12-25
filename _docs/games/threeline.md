@@ -89,6 +89,8 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
   with the front hand loose (`guardDez`), Pip small and springy with both fists by her cheeks (`guardPip`). The numbers are `guard` in
   `way.stand` in `js/hero.js`; `fist` is how far the hands close, through `actor.fists`. A blow takes the guard to nothing at once and
   it comes back after; it is off in the air, at a run, on a line and while aiming, and gone a fifth of a second after nobody is left.
+  A pose with bent knees needs its `p` lowered to match, or both feet hang over the street: `tests/moves.js` measures that. He looks about him
+  only when nobody is near: in the guard his eyes stay on the enemy (within 15 degrees, measured there too).
 - **Blows that land** (December 2026; `tests/moves.js`): whoever is hit is knocked by the blow itself (`HITS` in `js/chars.js`: back,
   head and hips are weights on springs, each kind of blow its own way, over feet that stay), so a new blow needs a line there, one in
   `REACH` (`js/fight.js`: how near it wants to be; without it the fists stopped half a metre short) and `strikeAt` puts it on the face or the

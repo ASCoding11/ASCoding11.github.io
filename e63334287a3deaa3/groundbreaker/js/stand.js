@@ -24,10 +24,11 @@
     var fight = ['lower', 'upper'].map(function (k) { var l = actor.layer(k === 'lower' ? 'guard' : 'guardTop', { pose: GB.Poses.P[E.pose], rate: 99, to: 0, mask: GB.Chars.MASK[k] }); l.smooth = false; return l; });
 
     // ready: facing an enemy 0..1, go: how far he is walking 0..1, hit: how much of him a blow, a dodge or a stumble has
+    // (he looks about him only when there is nobody to face: in his guard his eyes stay on them)
     S.frame = function (dt, ease, look, ready, go, hit) {
       S.s = M.approach(S.s, ease, ease > S.s ? 1.8 : 7, dt); S.g = M.approach(S.g, ready, ready > S.g ? 5 : 7, dt);
       var g = M.smooth(S.g) * (1 - hit); fight[0].w = fight[0].to = g * (1 - go) * E.full; fight[1].w = fight[1].to = g * (1 - .35 * go) * E.full;
-      g *= 1 - go; S.w = Math.max(S.s, g); K = g > S.s ? E : W; ease = Math.max(ease, ready * (1 - go) * (1 - hit)); lookW = M.approach(lookW, ease * look, look && ease ? 2 : 5, dt); busy = M.approach(busy, look ? 0 : 1, look ? 1.1 : 2, dt);
+      g *= 1 - go; S.w = Math.max(S.s, g); K = g > S.s ? E : W; ease = Math.max(ease, ready * (1 - go) * (1 - hit)); var eyes = ease * look * (1 - .88 * S.g); lookW = M.approach(lookW, eyes, eyes > lookW ? 2 : 6, dt); busy = M.approach(busy, look ? 0 : 1, look ? 1.1 : 2, dt);
       own[0].w = own[0].to = M.smooth(S.s) * W.full; own[1].w = own[1].to = own[0].w * (1 - .9 * M.smooth(busy));
       bu += dt / bl; if (bu >= 1) { bu -= 1; bl = K.air[0] * (.88 + Math.random() * .3); bd0 = bd; bd = K.air[1] * (.75 + Math.random() * .5); }
       S.air = breath(bu) * M.lerp(bd0, bd, M.sat(bu / .3));
