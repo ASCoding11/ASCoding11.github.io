@@ -1,0 +1,11 @@
+{
+  "kind": "fix",
+  "title": "See the whole Daedalus controller",
+  "items": [
+    "The Engineering page now shows the full Daedalus drawing on computers instead of cutting the controller in half."
+  ],
+  "es": {
+    "See the whole Daedalus controller": "Mira el mando Daedalus completo",
+    "The Engineering page now shows the full Daedalus drawing on computers instead of cutting the controller in half.": "La página de ingeniería ahora muestra el dibujo completo de Daedalus en computadoras en vez de cortar el mando por la mitad."
+  }
+}
