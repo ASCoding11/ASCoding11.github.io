@@ -9,8 +9,9 @@ Keeps a player in their online room through a bad connection, and tells them whe
   ([notes](netrelay.md)); nothing to do in the game.
 - **Nobody else here**, `NetKeep.alone(typed, n)`: a wrong code opens an empty room, and the player used to stand there alone without a word. Now the same
   notice says "Nobody else is here yet. Check the room code with your friends, or wait for them here.", after 3 seconds alone, for 12 seconds or until
-  somebody comes in. `typed` is what the player typed, or `''` when the game made the code up; `n()` is how many others are in the room, or -1
-  once this page has left. Nothing is said in public rooms (`pub-…`) or for a party's code, and "Connection lost" goes first. Called right after joining a
+  somebody comes in. `typed` is the room's code; `n()` is how many others are in the room, or -1 once this page has left. It only speaks up for a code
+  typed by hand on this visit, which it sees for itself: many games fill the box in (made up, or the last one used) or have a Create button, and there
+  the player has nothing to check. So a game can pass whatever code it joined. Nothing is said in public rooms (`pub-…`) or for a party's code, and "Connection lost" goes first. Called right after joining a
   typed code by Slipstream, Slither Snake, Spire, Turbo Trail, Tumble Trials, Escapade, Updraft, Putt Putt, Shell Crackers, Backrooms 1v1–4v4, Battle Royale,
   Blockstorm, Sky Duel, Bed Battles, Dark Splash, Patch Attack and Curb Club. The other online games already say it in their own lobby or waiting screen.
 - **`NetKeep.hold(me)`**, for the games whose rooms are straight on Firebase: Showdown, Props vs Hunters, Deepword, Puffer Party, Scribble Live, Smash Dudes, Glidepuck,
@@ -23,7 +24,8 @@ Keeps a player in their online room through a bad connection, and tells them whe
   `me.update()` only what differs from the entry in Firebase goes out, as one update by path (`{ ts, 's/ball/x': … }`), a part whole where that is shorter.
   A list item by item too: Firebase hands a list in an update to the others with a number in front of every item, twice as long as it was sent. The entry
   everybody reads is the same as before. It goes whole after joining, after a lost connection, when it was removed, and when the rules refuse the short form
-  (three refusals with the entry there, and that page stops trying). A match in KB a minute, up from the host and down to the guest, before and after:
+  (three times refused short and taken as the game gave it, and that page stops trying). A refused write never sends its own old values again: if the entry went out
+  whole since, that has it or something newer; if not, the newest goes. Before this was so, a hit from before a lost connection could undo a later one. A match in KB a minute, up from the host and down to the guest, before and after:
   Glidepuck 725/730 and 227/226, Tank Duel 874/1243 and 219/422, Sumo Duel 1130/1137 and 248/246, Sandspike 1065/1543 and 237/461 (a page also
   gets its own writes back, which is the rest of what the guest gets). `_tests/netkeep.test.js` writes ten thousand random entries and compares;
   `tests/duels.mjs` measures a real match and fails above 400 up or 600 down. So a game can go on writing its whole entry; leave out what nobody reads.

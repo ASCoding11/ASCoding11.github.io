@@ -58,3 +58,14 @@ for (const game of ['spire', 'tumble-trials', 'turbo-trail', 'escapade', 'updraf
     const b = await come('Ben', code); ok(await until(() => alone(b), 8000, 200), 'Ben is alone and is not told');
     const c = await come('Cat', code); ok(await until(async () => !await alone(b), 5000, 200), 'still there after Cat came in'); ok(!await until(() => alone(c), 5000, 200), 'said to Cat, who is not alone');
   });
+// The code came from the game (its Create button, or a box it fills in itself, also on the next visit): there is nothing to check.
+for (const [game, make] of [['blockstorm', 'btnCreate'], ['backrooms-1v1', 'joinRoom'], ['bunkfall', 'bNewCode'], ['drop-zone', 'joinRoom']])
+  test(`${game}: a code you never typed is not called wrong`, { game, players: 0 }, async ({ lab, ok }) => {
+    const p = await newPlayer(lab, game, { name: 'Ann' }); await openGame(p, game);
+    const go = async (when, make) => {
+      await p.eval(([id, n, b, j]) => { const e = document.getElementById(id); if (e) { e.value = n; e.dispatchEvent(new Event('input', { bubbles: true })); } document.getElementById(b).click(); if (b === 'bNewCode') document.getElementById(j).click(); }, [p.ids.name, 'Ann', make, p.ids.join]);
+      ok(await until(async () => (await view(p)).in, 25000), `${when}: no room: ` + (await says(p)).join(' / '));
+      ok(!await until(() => alone(p), 7000, 200), `${when}: told to check a code that nobody typed`);
+    };
+    await go('first visit', make); await p.reload(); await openGame(p, game); await go('next visit', p.ids.join);
+  });

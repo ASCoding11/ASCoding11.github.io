@@ -20,28 +20,35 @@ function read(v) {
   for (const k of ks) o[k] = read(v[k]);
   return o;
 }
-// One entry of a Firebase room, as the browser's library shows it: a write is seen by the page at once.
+// One entry of a Firebase room, as the browser's library shows it: a write is seen by the page at once, and stays on top of
+// what the server has until the server answers. The server answers at once too, unless r.slow is set: then r.answer() does.
 function room(rules) {
-  const r = { v: null, writes: [], up: true, seen: [], conn: [] };
-  const tell = () => r.seen.slice().forEach(f => f({ val: () => read(r.v) }));
-  const write = (kind, next, v) => {
-    const old = r.v;                                 // what the server has: a refused write leaves it so
-    r.writes.push({ kind, v: JSON.parse(JSON.stringify(v)) });
-    r.v = kept(next); tell();
-    if (!rules || rules(kind, v, r.v)) return Promise.resolve();
-    r.v = old; tell();
-    return Promise.reject(new Error('PERMISSION_DENIED'));
+  const r = { v: null, writes: [], up: true, slow: false, sending: [], seen: [], conn: [], clock: 1e6, timers: [] };       // v: what the server has
+  const copy = v => JSON.parse(JSON.stringify(v === undefined ? null : v));
+  const tell = () => { const v = r.sending.reduce((v, w) => kept(w.turn(v)), r.v); r.seen.slice().forEach(f => f({ val: () => read(copy(v)) })); };
+  const write = (kind, v, turn) => new Promise((ok, no) => {
+    r.writes.push({ kind, v });
+    r.sending.push({ kind, v, turn, ok, no }); tell();
+    if (!r.slow) r.answer();
+  });
+  r.answer = () => {
+    const w = r.sending.shift(), next = kept(w.turn(r.v));
+    if (!rules || rules(w.kind, w.v, next)) { r.v = next; w.ok(); }
+    else { tell(); w.no(new Error('PERMISSION_DENIED')); }
   };
   class Ref {
-    set(v) { return write('set', JSON.parse(JSON.stringify(v)), v); }
+    set(v) { v = copy(v); return write('set', v, () => v); }
     update(v) {
-      const next = JSON.parse(JSON.stringify(r.v || {}));
-      for (const k in v) {
-        const at = k.split('/'), end = at.pop();
-        let o = next; for (const a of at) o = obj(o[a]) ? o[a] : (o[a] = {});
-        o[end] = JSON.parse(JSON.stringify(v[k] === undefined ? null : v[k]));
-      }
-      return write('update', next, v);
+      v = Object.fromEntries(Object.entries(v).map(([k, x]) => [k, copy(x)]));
+      return write('update', v, was => {
+        const next = copy(was || {});
+        for (const k in v) {
+          const at = k.split('/'), end = at.pop();
+          let o = next; for (const a of at) o = obj(o[a]) ? o[a] : (o[a] = {});
+          o[end] = v[k];
+        }
+        return next;
+      });
     }
     on(kind, f) { r.seen.push(f); if (r.v) tell(); return f; }
     off(kind, f) { r.seen = r.seen.filter(g => g !== f); }
@@ -49,15 +56,19 @@ function room(rules) {
     get root() { return { child: () => ({ on: (k, f) => { r.conn.push(f); f({ val: () => r.up }); return f; }, off() {} }) }; }
   }
   r.me = new Ref();
-  r.line = up => { r.up = up; r.conn.forEach(f => f({ val: () => up })); };
+  r.line = up => { r.up = up; r.conn.forEach(f => f({ val: () => up })); if (up) tell(); };
   r.gone = () => { r.v = null; tell(); };
-  const G = { setTimeout, clearTimeout, setInterval: () => 0, clearInterval() {}, Promise, JSON, Object, Array, Date, Math, String,
+  r.wait = ms => { r.clock += ms; const due = r.timers.filter(t => t.at <= r.clock); r.timers = r.timers.filter(t => t.at > r.clock); due.forEach(t => t.f()); };
+  const G = { setTimeout: (f, ms) => { r.timers.push({ f, at: r.clock + (ms || 0) }); return f; }, clearTimeout: f => { r.timers = r.timers.filter(t => t.f !== f); },
+    setInterval: () => 0, clearInterval() {}, Promise, JSON, Object, Array, Date: { now: () => r.clock }, Math, String,
     firebase: { database: Object.assign(() => ({ goOffline() {}, goOnline() {} }), { ServerValue: { TIMESTAMP: { '.sv': 'timestamp' } } }) } };
   G.window = G; vm.runInNewContext(CODE, G);
   r.keep = () => G.NetKeep.hold(r.me);
   r.size = () => JSON.stringify(r.writes[r.writes.length - 1].v).length;
   return r;
 }
+const answers = () => new Promise(setImmediate);      // until everything waiting for an answer has heard it
+const site = (kind, v, after) => ['n', 'c', 'x', 'z', 'h', 'ts'].every(k => k in (after || {}));     // as the site's rules have it
 const base = () => ({ n: 'Ann', c: '#ff0000', x: 0, z: 0, h: 0, j: 5, ts: 1 });
 
 test('only what changed goes out', () => {
@@ -116,7 +127,7 @@ test('if the rules refuse the short form, the game\'s own goes out instead', asy
 });
 
 test('refused because the entry had just gone: whole at once, and short again afterwards', async () => {
-  const r = room((kind, v, after) => ['n', 'c', 'x', 'z', 'h', 'ts'].every(k => k in (after || {})));     // as the site's rules have it
+  const r = room(site);
   const v = base();
   r.me.set(v); r.keep();
   for (let i = 0; i < 8; i++) {
@@ -153,4 +164,115 @@ test('ten thousand random writes leave the entry as if each had gone out whole',
     sent += r.size(); whole += JSON.stringify(want).length;
   }
   assert.ok(sent < whole, 'it sent more than the whole entries');
+});
+
+test('a refused write never brings back what is older than the entry that went back', async () => {
+  const r = room(site); r.me.set(Object.assign(base(), { hp: 100 })); r.keep();
+  r.slow = true;
+  const late = r.me.update({ hp: 60, ts: 2 });       // on its way when the line goes, and only then answered
+  r.line(false); r.v = null;
+  r.me.update({ hp: 20, ts: 3 });
+  r.line(true);
+  assert.strictEqual(r.writes[r.writes.length - 1].v.hp, 20);
+  while (r.sending.length) { r.answer(); await answers(); }
+  await late;
+  assert.strictEqual(r.v.hp, 20);
+  assert.strictEqual(r.writes.length, 3);
+});
+
+test('taken away with many writes on their way: no burst of whole entries, and short again afterwards', async () => {
+  for (const kind of ['set', 'update']) {
+    const r = room(site), v = Object.assign(base(), { m: [1, 2, 3, 4, 5, 6] }); r.me.set(v); r.keep();
+    const part = o => { Object.assign(v, o); return r.me[kind](kind === 'set' ? v : o); };
+    r.wait(5000);
+    r.slow = true;
+    for (let i = 0; i < 6; i++) part({ x: i + 1, ts: i + 2 });
+    r.v = null;                                    // the server takes it away before it gets to them
+    r.answer(); await answers(); r.wait(0);
+    while (r.sending.length) { r.answer(); await answers(); r.wait(0); }
+    r.wait(2000); while (r.sending.length) { r.answer(); await answers(); }
+    assert.strictEqual(r.v.x, 6, kind);
+    assert.ok(r.writes.slice(1).filter(w => w.kind === 'set').length <= 2, kind + ': a burst of whole entries');
+    part({ x: 9, ts: 99 });
+    assert.deepStrictEqual(r.writes[r.writes.length - 1], { kind: 'update', v: { x: 9, ts: 99 } });
+  }
+});
+
+test('taken away with one item of a list on its way: the whole list goes back', async () => {
+  const r = room(site); r.me.set(Object.assign(base(), { in: [0, 1, 0, 0.5, 9] })); r.keep();
+  r.slow = true;
+  r.me.update({ in: [1, 1, 0, 0.5, 9], ts: 2 });
+  assert.deepStrictEqual(r.writes[1].v, { 'in/0': 1, ts: 2 });
+  r.gone(); r.wait(2000);
+  assert.strictEqual(r.writes[2].kind, 'set');
+  assert.deepStrictEqual(r.writes[2].v.in, [1, 1, 0, 0.5, 9]);
+  while (r.sending.length) { r.answer(); await answers(); }
+  assert.deepStrictEqual(read(r.v).in, [1, 1, 0, 0.5, 9]);
+});
+
+test('rules that refuse only the short form: found out by a game that sends parts too, and only by proof', async () => {
+  const r = room((kind, v) => !Object.keys(v).some(k => k.includes('/')));
+  r.me.set(Object.assign(base(), { g: { a: 1, b: 2, c: 'a long enough word' } })); r.keep();
+  for (let i = 2; i < 9; i++) { await r.me.update({ g: { a: i, b: 2, c: 'a long enough word' }, ts: i }); assert.strictEqual(r.v.g.a, i); }
+  assert.ok(!r.writes.slice(-3).some(w => 'g/a' in w.v), 'it goes on trying what is refused');
+});
+
+test('three hundred matches on a bad line: nothing older comes back, and all of it arrives', async () => {
+  for (let seed = 1; seed <= 300; seed++) {
+    let s = seed; const rnd = n => { s = (s * 48271) % 2147483647; return (s >> 4) % n; };
+    let top = 0;
+    const r = room((kind, v, after) => {
+      if (!site(kind, v, after)) return false;
+      assert.ok(after.no >= top, `seed ${seed}: went back from ${top} to ${after.no}`); top = after.no;
+      return true;
+    });
+    const kind = seed % 3;                         // a game that sends all of it, one that sends parts, one that does both
+    let want = Object.assign(base(), { no: 0, m: [0, 0, 0, 0] }); r.me.set(want); r.keep(); r.slow = true;
+    const send = no => {
+      const o = { no, ts: no + 2 };
+      if (rnd(2)) o.m = want.m.map(x => rnd(3) ? x : rnd(9));
+      if (rnd(3) === 0) o['f' + rnd(3)] = [null, rnd(5), { a: rnd(3), b: [rnd(3), rnd(3)] }][rnd(3)];
+      want = Object.fromEntries(Object.entries(Object.assign({}, want, o)).filter(([, v]) => v !== null));
+      (kind === 0 || kind === 2 && rnd(2) ? r.me.set(want) : r.me.update(o)).catch(() => {});
+    };
+    for (let i = 1; i <= 60; i++) {
+      send(i);
+      const c = rnd(20);
+      if (c === 0) { r.line(!r.up); if (!r.up && rnd(2)) r.v = null; }
+      else if (c === 1 && r.up) r.gone();           // our own old connection, noticed late
+      else if (c < 12 && r.up) for (let n = rnd(4); n > 0 && r.sending.length; n--) { r.answer(); if (rnd(2)) await answers(); }
+      r.wait(rnd(300));
+    }
+    if (!r.up) r.line(true);
+    for (let i = 0; i < 4; i++) { while (r.sending.length) { r.answer(); await answers(); } r.wait(1500); await answers(); }
+    const flat = v => { const o = kept(v); delete o.ts; return o; };
+    assert.deepStrictEqual(flat(r.v), flat(want), 'seed ' + seed);
+  }
+});
+
+test('"Nobody else is here" is only for a code typed by hand', () => {
+  let every = null, hear = null;
+  const box = () => ({ style: {}, setAttribute() {}, parentNode: null }), body = Object.assign(box(), { appendChild(e) { e.parentNode = body; }, removeChild(e) { e.parentNode = null; } });
+  const said = [], el = Object.defineProperty(box(), 'textContent', { set(w) { said.push(w); } });
+  const G = { setTimeout: () => 0, clearTimeout() {}, setInterval: f => { every = f; return 1; }, clearInterval() { every = null; }, String, Object, JSON, Math, Date,
+    document: { body, createElement: () => el, addEventListener: (kind, f) => { if (kind === 'input') hear = f; } } };
+  G.window = G; vm.runInNewContext(CODE, G);
+  const type = (target, value, type) => { target.value = value; target.type = type; hear({ target }); };
+  const alone = (code, others) => { said.length = 0; G.NetKeep.alone(code, () => others || 0); for (let i = 0; i < 20 && every; i++) every(); return said.length > 0; };
+  const name = {}, code = {};
+  assert.ok(!alone('k3f9q'), 'a code nobody typed');
+  type(name, 'Ann', 'text');
+  assert.ok(!alone('k3f9q'), 'only a name was typed');
+  type(code, 'wrong-room', 'text');
+  assert.ok(alone('WRONGROOM')); assert.ok(alone('wrong'), 'cut short by the game');
+  assert.ok(!alone('wrongroom', 1), 'somebody is there');
+  type(code, 'br-damp-482', 'text');
+  assert.ok(alone('damp-482'), 'the game leaves its prefix out');
+  assert.ok(!alone('k3f9q'), 'Create, after typing something else');
+  type(code, '', 'text');
+  assert.ok(!alone('wrongroom'), 'wiped out again');
+  type(code, 'k3f9q', 'password');
+  assert.ok(!alone('k3f9q'), 'a password is not kept');
+  type(code, 'pabcdef', 'text');
+  assert.ok(!alone('pabcdef'), 'a party\'s room');
 });

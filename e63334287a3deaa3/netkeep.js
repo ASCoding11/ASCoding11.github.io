@@ -10,8 +10,9 @@
  *                             call that when leaving the room, before me.remove().
  *   NetKeep.alone(typed, n)   "Nobody else is here yet. Check the room code…", for somebody who typed a wrong one: any code
  *                             opens a room, so they would wait in an empty one without a word. Called right after joining,
- *                             by the games that say nothing themselves. typed: what the player typed ('' when the game made
- *                             the code up). n(): how many others are in the room, or -1 when this page has left it.
+ *                             by the games that say nothing themselves. typed: the room's code; one that wasn't typed by
+ *                             hand on this visit (made up by the game, filled in, from an invite) can't be a wrong one, and
+ *                             then nothing is said. n(): how many others are in the room, or -1 when this page has left it.
  *
  * Why hold() is needed: when a connection drops, Firebase removes the player's entry (that is what onDisconnect does),
  * and it does so only once per connection. A game that isn't told comes back without its name, colour and join time, or
@@ -67,11 +68,21 @@
   // After three seconds alone, for twelve seconds, or until somebody comes in. Not for public rooms, where nobody typed a
   // code, nor for a party's (party.js makes those), where the others are on their way.
   var aloneT = 0, lonely = false, NO_CODE = /^((ctf-)?pub-|p[a-hjkmnp-z2-9]{6}$)/;
+  // The last few things typed on this page, box by box. A game may cut a code short, write it in capitals or leave its own
+  // prefix out ("br-damp-482").
+  var typedIn = [], plain = function (v) { return String(v || '').toLowerCase().replace(/[^a-z0-9]/g, ''); };
+  if (G.document && G.document.addEventListener) G.document.addEventListener('input', function (e) {
+    var t = e.target;
+    if (!t || typeof t.value !== 'string' || t.type === 'password') return;
+    typedIn = typedIn.filter(function (b) { return b.t !== t; }).slice(-7);
+    typedIn.push({ t: t, v: plain(t.value) });
+  }, true);
+  function byHand(code) { code = plain(code); return !!code && typedIn.some(function (b) { return b.v.indexOf(code) >= 0; }); }
   function together() { clearInterval(aloneT); if (lonely) { lonely = false; hide(); } }
   function alone(typed, n) {
     together();
     typed = String(typed || '').trim().toLowerCase();
-    if (!typed || NO_CODE.test(typed)) return;
+    if (NO_CODE.test(typed) || !byHand(typed)) return;
     var s = 0;
     aloneT = setInterval(function () {
       var c; try { c = n(); } catch (e) { c = -1; }
@@ -122,40 +133,53 @@
     var backAt = 0, backT = 0, sent = 0, kicks = 0, kickAt = 0, offAt = 0, offs = 0, watchT = 0, tickAt = Date.now();
     var set = me.set, update = me.update;
     var was = null;                  // the entry as Firebase has it now; null when it isn't whole, and then a write has to be
-    var newest = null, refused = 0;  // the last entry given to me.set(); how many writes of only the changes the rules refused
+    var newest = null;               // the newest the game gave of everything it writes
+    var era = 0;                     // how many times the entry went out whole
+    var refused = 0;                 // how many writes were refused as only the changes and taken as the game gave them
     function whole(v) { return isObj(v) && !!last && CORE.every(function (k) { return !(k in last) || (k in v); }); }
     function stamp(v) { if ('ts' in v) v.ts = G.firebase.database.ServerValue.TIMESTAMP; return v; }
 
     // Each write that is still waiting for Firebase's answer; none answered for a while means a dead connection.
     function track(p) { if (!sent) sent = Date.now(); p.then(function () { sent = 0; kicks = 0; if (on && online) line(true); }, function () { sent = 0; }); return p; }
-    function put(v) { last = v; return track(set.call(me, stamp(mix(v, {})))); }
+    function entire(v) { era++; return set.call(me, v); }
+    function put(v) { last = v; return track(entire(stamp(mix(v, {})))); }
     function later(v, whole) {
       if (!wait) { wait = { v: last || {} }; wait.p = new Promise(function (res, rej) { wait.res = res; wait.rej = rej; }); wait.p.catch(function () {}); }
       wait.v = whole ? mix(v, {}) : mix(wait.v, v);
       return wait.p;
     }
     function answer(p, cb) { if (typeof cb === 'function') p.then(function () { cb(null); }, function (e) { cb(e); }); return p; }
-    // Writes only the changes. Null when it has to go as the game gave it. Refused, as it is when the entry has just been
-    // taken away: as the game gave it after all. Refused with the entry there, three times: these rules don't take it, so no more.
-    // was comes from Firebase, never from the game: the game may go on changing the very objects it gave us.
-    function less(v, all, asGiven) {
+    // Writes only the changes. Null when it has to go as the game gave it. was comes from Firebase, never from the game: the
+    // game may go on changing the very objects it gave us.
+    // An answer takes a moment, and several writes can be on their way when the entry is taken away; all of them are refused
+    // then. So a refused one never sends its own old values again. If the entry went out whole since, it is in there, or
+    // something newer is. If not, the newest goes: whole, at once or with back(). Refused with the entry still there: the
+    // newest of what it held, as the game gave it. Three times taken that way: these rules don't take the short form, no more.
+    function less(v, all) {
       if (!was || refused > 2) return null;
-      var d = diff(was, v, all, '', {});
+      var d = diff(was, v, all, '', {}), at = era;
       if (!Object.keys(d).length) return null;
-      return update.call(me, d).catch(function (e) { if (was) refused++; was = null; if (!on || !online) throw e; return asGiven(); });
+      return update.call(me, d).catch(function (e) {
+        if (!on || !online) throw e;
+        if (at !== era || !was && !all) return;
+        var there = !!was, o = {}, k;
+        if (!all) for (k in v) o[k] = k in newest ? newest[k] : null;
+        return (all ? entire(newest) : update.call(me, o)).then(function () { if (there) refused++; });
+      });
     }
     me.set = function (v, cb) {
       if (!on || !isObj(v)) return track(set.call(me, v, cb));
       if (!online) return answer(later(v, true), cb);
       newest = last = mix(v, {});
-      var p = less(v, true, function () { return set.call(me, newest); });
-      return p ? answer(track(p), cb) : track(set.call(me, v, cb));
+      var p = less(v, true);
+      return answer(track(p || entire(v)), cb);
     };
     me.update = function (v, cb) {
       if (!on || !isObj(v)) return track(update.call(me, v, cb));
       if (!online) return answer(later(v, false), cb);
-      var p = less(v, false, function () { return update.call(me, v); });
-      return p ? answer(track(p), cb) : track(update.call(me, v, cb));
+      newest = mix(newest || {}, v);
+      if (!was && last) last = mix(last, v);         // for back(), which is about to put it whole again
+      return answer(track(less(v, false) || update.call(me, v)), cb);
     };
 
     function back() {
@@ -171,9 +195,9 @@
       if (!on || !online) return;
       if (!last ? isObj(v) : whole(v)) { last = was = v; return; }
       was = null;
-      // Our entry was taken away, or only bits of it came back: usually our own old connection, noticed late.
+      // Our entry was taken away, or only bits of it are there: usually our own old connection, noticed late. The bits are
+      // our own writes that have no answer yet. last has them already, and has them whole: a bit can be one item of a list.
       if (!last) return;
-      if (isObj(v)) last = mix(last, v);
       clearTimeout(backT); backT = setTimeout(function () { if (on && online) back(); }, Math.max(0, backAt + 1000 - Date.now()));
     });
     var state = conn.on('value', function (s) {
