@@ -214,19 +214,19 @@ body.touch .dmg i{top:-110px}
 #tTop{position:absolute;left:calc(8px + env(safe-area-inset-left,0px));top:calc(8px + env(safe-area-inset-top,0px));display:flex;gap:6px}
 #tTop button{min-width:56px;height:38px;padding:0 10px;font-size:13px}
 @media (max-width:379px){#tbtns{grid-template-columns:repeat(3,48px);grid-template-rows:50px 62px}#thr{width:36px;left:calc(144px + env(safe-area-inset-left,0px))}}
-body.touch #hint,body.touch #clickPlay,body.touch #reticle{display:none}
+body.touch #hint,body.touch #clickPlay,body.touch #reticle,body.touch #ctlKeys,body.touch #keysBtn2{display:none}   /* no keys to list or change on a phone */
 body.touch #radar{left:calc(8px + env(safe-area-inset-left,0px));bottom:auto;top:calc(54px + env(safe-area-inset-top,0px));width:92px;height:92px}
 body.touch #feed{top:calc(60px + env(safe-area-inset-top,0px));font-size:12.5px}
 body.touch #top{padding:3px 9px;gap:7px}
 body.touch #top b{font-size:19px}body.touch #top #clock{font-size:15px;min-width:44px}
-body.touch #status{width:300px;max-width:calc(100vw - 420px);bottom:calc(14px + env(safe-area-inset-bottom,0px));padding:5px 8px;gap:3px}
+body.touch #status{width:300px;max-width:calc(100vw - 400px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));padding:5px 8px;gap:3px;grid-template-columns:minmax(0,1fr)}
+body.touch #strip #mslS,body.touch #strip #flS{display:none}   /* the Missile and Flare buttons show their own counts */
 body.touch #warn{top:19%;font-size:16px}
 body.touch #banner{top:calc(56px + env(safe-area-inset-top,0px))}
 @media (orientation:portrait){
-  /* beside the radar at the top: above the buttons it covered your own plane */
-  body.touch #status{left:calc(108px + env(safe-area-inset-left,0px));right:calc(8px + env(safe-area-inset-right,0px));top:calc(56px + env(safe-area-inset-top,0px));bottom:auto;width:auto;max-width:none;transform:none;grid-template-columns:minmax(0,1fr)}
+  /* beside the radar at the top: above the buttons it covered your own plane. It stays in the cockpit view too, where the dials end up behind the controls */
+  body.touch #hud #status{display:grid;left:calc(108px + env(safe-area-inset-left,0px));right:calc(8px + env(safe-area-inset-right,0px));top:calc(56px + env(safe-area-inset-top,0px));bottom:auto;width:auto;max-width:none;transform:none}
   body.touch #strip{font-size:11.5px;gap:0 14px;flex-wrap:wrap;justify-content:flex-start}
-  body.touch #strip #mslS,body.touch #strip #flS{display:none}   /* the Missile and Flare buttons show their own counts */
   body.touch #feed{top:calc(150px + env(safe-area-inset-top,0px))}
   body.touch #top{left:auto;right:calc(8px + env(safe-area-inset-right,0px));transform:none}
   body.touch #feed div:nth-last-child(n+4){display:none}
@@ -235,10 +235,21 @@ body.touch #banner{top:calc(56px + env(safe-area-inset-top,0px))}
 }
 @media (orientation:landscape){
   body.touch #banner{font-size:18px;white-space:normal;width:max-content;max-width:calc(100vw - 400px)}
+  /* the scores fit between the stick and the buttons, in place of the status box */
+  body.touch #board{top:calc(54px + env(safe-area-inset-top,0px));transform:translateX(-50%);width:min(440px,calc(100vw - 396px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)));padding:6px 10px}
+  body.touch #board table{font-size:13px}body.touch #board td{padding:2px 4px}body.touch #board th{letter-spacing:.04em}
+  body.touch #board td:first-child{width:100%;max-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  body.touch #hud.scores #status{opacity:0}
 }
 @media (orientation:landscape) and (max-height:520px){
   body.touch #warn{top:28%}
   .card{padding:14px 16px}
+  /* the result's buttons sit beside the title, so a long table never pushes them off the screen */
+  body.touch #end .card{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px}
+  body.touch #end .card>*{grid-column:1/-1}
+  body.touch #end #endTitle,body.touch #end #endSub{grid-column:1}
+  body.touch #end .row{grid-column:2;grid-row:1/span 2;margin:0!important;flex-wrap:nowrap}
+  body.touch #end td{padding:4px 6px}
 }
 @media (prefers-reduced-motion:reduce){#warn div{animation:none}}
 </style>
@@ -1735,7 +1746,7 @@ function playerInput(dt){
   me.aimH=me.h+clamp(wrapA(me.aimH-me.h),-1.15,1.15);me.aimP=clamp(me.aimP,-1.25,1.25);
   c.fire=KB.held('fire',keys)||touch.fire;c.boost=KB.held('boost',keys)||touch.boost;
 }
-let tgtT=0,lockBeep=0;
+let tgtT=0,lockBeep=0,noLockT=0;
 function updateTarget(dt){
   const me=G.me;if(!me||!me.alive){if(me)me.lock.t=0;return}
   let tg=G.tgt;
@@ -1760,7 +1771,7 @@ function nextTarget(){
   for(const o of G.ents.values())if(o.alive&&enemies(me,o)){T1.copy(o.pos).sub(me.pos);a.push([me.fwd.angleTo(T1),o])}
   if(!a.length)return;a.sort((x,y)=>x[0]-y[0]);const i=a.findIndex(q=>q[1]===G.tgt);G.tgt=a[(i+1)%a.length][1];G.tgtManual=true;me.lock.t=0;sfx('click');
 }
-function tryMissile(){const me=G.me;if(!me||!me.alive)return;if(me.msl>0&&me.lock.t>=LOCK_T&&G.tgt&&me.lock.id===G.tgt.id&&G.tgt.alive)fireMissile(me,G.tgt);else sfx('nolock')}
+function tryMissile(){const me=G.me;if(!me||!me.alive)return;if(me.msl>0&&me.lock.t>=LOCK_T&&G.tgt&&me.lock.id===G.tgt.id&&G.tgt.alive){noLockT=0;fireMissile(me,G.tgt)}else{sfx('nolock');if(touchUI)noLockT=G.time+1.6}}
 
 // =====================================================================
 //  Camera
@@ -2191,13 +2202,14 @@ function updateHud(dt){
     else if(avoidGround(me,me.h,me.p,.55).hit&&me.fwd.y<.15)w.push(['PULL UP',0]);
     if(me.outT>0)w.push(['TURN BACK '+Math.ceil(8-me.outT),0]);
     if(me.jam)w.push(['Guns overheated',1]);
+    if(G.time<noLockT)w.push([me.msl>0?'No lock yet: aim at an enemy':'No missiles left',1]);
     if(me.pos.y>CEIL)w.push(['Thin air: the engine is fading',1]);
     if(G.paused)w.push(['Autopilot',1]);
   }else if(me&&!me.out&&G.phase==='play'&&rs&&now>=rs.t0)w.push(['Back in the air in '+Math.max(1,Math.ceil(me.respT)),1]);
   else if(me&&me.out&&G.phase==='play')w.push(['Watching: you fly in the next match',1]);
   const key=w.map(q=>q[0]).join('|');const we=$('warn');
   if(we.dataset.k!==key){we.dataset.k=key;we.textContent='';for(const q of w){const d=document.createElement('div');d.textContent=TX(q[0]);if(q[1])d.className='soft';we.appendChild(d)}}
-  if($('board').hidden===!!G.board)$('board').hidden=!G.board;if(G.board)$('boardT').innerHTML=tableHTML();
+  if($('board').hidden===!!G.board){$('board').hidden=!G.board;$('hud').classList.toggle('scores',!!G.board)}if(G.board)$('boardT').innerHTML=tableHTML();
   drawRadar();
   if(G.phase==='end'&&G.online)endButtons();
 }

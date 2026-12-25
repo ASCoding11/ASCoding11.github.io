@@ -76,7 +76,11 @@ Ace) hunt the human at once, so the bots fight each other too; solo starts on Ro
 **Controls:** the mouse aims and the plane follows (pointer lock), with rebindable keys through `keybinds.js` (saved
 as `keybinds:sky-duel`; the arrow keys and A/D steer without a mouse); on touch screens a stick, a throttle slider
 and Roll, Flare, Missile, Boost and Fire buttons, with the radar, feed and score moved so nothing overlaps upright
-or sideways.
+or sideways. Sideways, the status box and the scores panel (which takes its place while open, `#hud.scores`) stay in
+the gap between the throttle and the buttons, and the result's buttons sit beside its title so the table can't push
+them off a short screen. Upright, the status box stays in the cockpit view, because the dials end up behind the
+controls. Missile without a lock says why for a moment (`noLockT`, touch only), and the key list and Change keys are
+hidden on touch.
 
 **Online:** rooms under `rooms/vq-<code>` in the Firebase Realtime Database (same project and rules as the other
 games), up to 8 people (`MAX_ROOM`), invite links `#vq-<code>`. Quick match uses the public rooms `vq-pub-1` to `4`,

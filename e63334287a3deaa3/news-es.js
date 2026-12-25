@@ -7,6 +7,18 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Scrolling past a slider no longer changes it on phones": "Al deslizar la página ya no se mueven los controles en móviles",
+    "All games": "All games",
+    "Swipe a menu from the sensitivity or volume slider and your setting stays the same": "Desliza un menú desde el control de sensibilidad o volumen y tu ajuste no cambia",
+    "Sky Duel: a clearer cockpit and scores on phones": "Sky Duel: cabina y puntos más claros en el teléfono",
+    "Sky Duel": "Sky Duel",
+    "Upright cockpit view keeps your hull, boost and guns in sight": "Con el teléfono vertical, la vista de cabina ya muestra tu casco, turbo y armas",
+    "Sideways, the scores, status box and Fly again button are no longer hidden or covered": "Con el teléfono de lado, los puntos, el estado del avión y el botón Volar de nuevo ya no quedan tapados",
+    "Tap Missile too early and the game tells you why it won't launch": "Toca Misil antes de tiempo y el juego te dice por qué no sale",
+    "Mainstream: quicker to appear, easier to type sideways": "Mainstream: aparece antes y se escribe mejor en horizontal",
+    "Mainstream": "Mainstream",
+    "The game shows up right away while the prompts load": "El juego aparece al instante mientras se cargan las consignas",
+    "Turn your phone sideways and the prompt, the clock and your answer all fit above the keyboard": "Pon el móvil en horizontal: la consigna, el reloj y tu respuesta caben sobre el teclado",
     "Backrooms Escape: read every message on your phone": "Backrooms Escape: lee todos los mensajes en tu móvil",
     "Backrooms Escape": "Backrooms Escape",
     "The tape's note no longer covers big messages like the exit unlocking": "La nota de la cinta ya no tapa mensajes grandes como el de la salida abierta",

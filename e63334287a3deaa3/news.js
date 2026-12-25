@@ -117,6 +117,18 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.188.57', title: 'Scrolling past a slider no longer changes it on phones', kind: 'fix',
+     tags: ['All games'], items: [
+      'Swipe a menu from the sensitivity or volume slider and your setting stays the same']},
+    {date: '2026-12-24', version: '2.188.56', title: 'Sky Duel: a clearer cockpit and scores on phones', kind: 'fix',
+     tags: ['Sky Duel'], items: [
+      'Upright cockpit view keeps your hull, boost and guns in sight',
+      'Sideways, the scores, status box and Fly again button are no longer hidden or covered',
+      'Tap Missile too early and the game tells you why it won\'t launch']},
+    {date: '2026-12-24', version: '2.188.55', title: 'Mainstream: quicker to appear, easier to type sideways', kind: 'fix',
+     tags: ['Mainstream'], items: [
+      'The game shows up right away while the prompts load',
+      'Turn your phone sideways and the prompt, the clock and your answer all fit above the keyboard']},
     {date: '2026-12-24', version: '2.188.54', title: 'Backrooms Escape: read every message on your phone', kind: 'fix',
      tags: ['Backrooms Escape'], items: [
       'The tape\'s note no longer covers big messages like the exit unlocking',
