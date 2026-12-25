@@ -34,12 +34,17 @@ top golf
 kwik cricket
 indoor cricket
 soft tennis
+Marbles
+Airsoft
+--- 30
+Pinball
+Beer pong
+wallball
+croquet
 
 [lure]
 foosball
 hacky sack
-
-[deep]
 
 [gem]
 hurling
@@ -89,12 +94,9 @@ beach tennis
 real tennis
 soft tennis
 frescobol
-chinlone
-sepak takraw
 hacky sack
 footbag net
 croquet
-footgolf
 mini golf
 billiards
 table football
@@ -103,7 +105,6 @@ floorball
 bandy
 shinny
 box lacrosse
-crossminton
 English Billiards
 Three Cushion Billiards
 Bar Billiards
@@ -116,11 +117,7 @@ Bat and Trap
 Knur and Spell
 Town Ball
 Vintage Base Ball
-Brannbal
 Baseball5
-Fastpitch Softball
-Slowpitch Softball
-Over the Line
 Corkball
 Cricket Sixes
 T20 Cricket
@@ -146,7 +143,6 @@ Women's Lacrosse
 Intercrosse
 Polocrosse
 Horse Polo
-Snow Polo
 Hardcourt Bike Polo
 Golf Putting
 Long Drive Golf
@@ -156,14 +152,12 @@ Adventure Golf
 Ice Golf
 Snow Golf
 Rink Hockey
-Bandy Rink
 Skee-Ball
 Rink bandy
 Ice cricket
 Poc fada
 Composite rules shinty hurling
 Frisian handball
-Pallapugno
 Tamburello
 Balle pelote
 Llargues
@@ -238,8 +232,6 @@ para table tennis
 electric wheelchair hockey
 dek hockey
 unicycle hockey
-rackets sport
-jai alai cesta punta
 trap ball
 old cat
 brannboll
@@ -285,5 +277,28 @@ squash tennis
 pelota purepecha
 squash 57
 rebote
+padel tennis
+paddle
+paintballing
+petanque
+Swingball
+Juggling
+Kendama
+Beer pong
+Golf simulator
+Jokari
+Marble racing
+Blow football
+Flyball
+Woodsball
+Gelsoft
+Klootschieten
+base ball
+lacross
+ping pong
+wall ball
 
 [drop]
+footgolf
+sepak takraw
+crossminton

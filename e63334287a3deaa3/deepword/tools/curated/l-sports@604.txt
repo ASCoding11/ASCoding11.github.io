@@ -44,13 +44,24 @@ bronc riding
 bowhunting
 big air
 bodysurfing
+Backstroke
+Breaststroke
+Butterfly stroke
+Balance beam
+bass fishing
+backpacking
+bow and arrow
+bjj
+Bull fighting
+Boating
+bean bag toss
+Backgammon
+Bare Knuckle Boxing
 
 [lure]
 bossaball
 bog snorkelling
 basque pelota
-
-[deep]
 
 [gem]
 bandy
@@ -62,6 +73,10 @@ bicycle polo
 big wave surfing
 barefoot water skiing
 
-[add]
-
 [drop]
+bandy rink
+brannbal
+biathlon summer
+ballroom latin
+bouldering competition
+bush running

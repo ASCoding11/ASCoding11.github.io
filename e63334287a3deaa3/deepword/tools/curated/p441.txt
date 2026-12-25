@@ -33,6 +33,8 @@ topsoil
 oceanic crust
 continental crust
 subsoil
+Strata
+Cloud layer
 
 [lure]
 # The "clever" picks lots of people reach for: the soft layer the plates ride on and three of the "spheres".
@@ -52,8 +54,6 @@ heaviside layer
 regolith
 humus
 
-[deep]
-
 [add]
 F layer
 F1 layer
@@ -70,7 +70,7 @@ Bow shock
 Magnetotail
 Plasmapause
 Boundary layer|atmospheric boundary layer
-Free troposphere
+Free troposphere|free atmosphere
 Inversion layer|temperature inversion
 Marine layer
 Saharan air layer
@@ -100,7 +100,7 @@ Basement rock|crystalline basement
 Saprolite
 Hardpan
 Caliche
-Clay layer
+Clay layer|clay
 Leaf litter|litter layer|O horizon
 A horizon
 B horizon
@@ -186,7 +186,7 @@ Pedosphere|soil sphere|pedosfere
 Thermopause|thermo pause
 Exobase|exopause|critical level
 Turbopause|homopause
-Homosphere|homosfere
+Homosphere|homosfere|turbosphere
 Heterosphere|heterosfere
 Planetary boundary layer|boundary layer|atmospheric boundary layer|pbl|surface layer|friction layer
 Heaviside layer|kennelly heaviside layer|e layer|e region|kennelly heaviside|heavyside layer
@@ -197,8 +197,19 @@ Sodium layer|mesospheric sodium layer
 Geocorona|geo corona
 Chemosphere|chemosfere
 Neutrosphere
-
-[drop]
+Cloud layer|clouds|cloud cover
+Peat|peat layer
+Noosphere
+Solum
+atmosphere|sky|the sky|air
+crust|ground|the ground|land
+hydrosphere|sea|the sea|water
+bedrock|rock|rocks
+inner core|middle core|center core|inside core
+mantle|middle mantle
+stratosphere|stratisphere|stratusphere
+troposphere|trophosphere|tropisphere
+thermosphere|thermisphere
 
 [show]
 moho|Moho

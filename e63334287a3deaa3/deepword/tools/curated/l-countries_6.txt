@@ -40,19 +40,13 @@ latvia
 # Bhutan is the "clever" pick; in a closed set it sits where it really falls.
 bhutan
 guinea
-
-[lure]
-# None: a closed set (see the note at Bhutan).
+Bosnia
 
 [gem]
 # Three small countries at the far end of the set: nine coral islands, the lake country, the sultan's.
 tuvalu
 malawi
 brunei
-
-[deep]
-# Gambia and Guyana are deep too (90): weight-1 answers that no line above names, so they need no line here.
-# With the three gems that is five of the 32 in the Abyss.
 
 [add]
 # Misspellings the typo rule does not catch. The five deep answers get theirs by hand, because the typo rule
@@ -64,9 +58,13 @@ malawi|malowi|malawai|malawie|malwai|malwi
 brunei|bruni|burnei|brunie|bruney|brunay
 gambia|gambiya|gamiba|gambai
 guyana|guyanna|gyana|guayana|guyania
-
-[drop]
-# Nothing came from data: all 32 answers were written by hand, and every one is right.
-
-[show]
-# No changes.
+Bosnia
+Persia
+Ceylon
+Naoero
+Italia
+Espana
+Polska
+Hellas
+Nippon
+Bharat

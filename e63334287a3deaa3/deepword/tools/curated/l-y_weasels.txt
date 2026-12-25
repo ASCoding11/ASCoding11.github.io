@@ -44,15 +44,10 @@ Short-tailed weasel
 Pine marten
 Stone marten
 Fisher cat
-Sea otter pup
 Northern river otter
 Eurasian badger
 Ratel
-Domestic ferret
-Albino ferret
 Sable ferret
-Kolinsky
-Eversmann's polecat
 Everett's ferret badger
 Indian ferret badger|large-toothed ferret badger
 Teledu
@@ -60,31 +55,60 @@ Mexican badger
 Glutton
 Carcajou
 Skunk bear
-Pekan
 Russian sable
 Barguzin sable
-River wolf
-Chungungo
 Huillin
 Oriental small-clawed otter
 Cape clawless otter
 European otter
 Japanese river otter
-Common weasel
 Bridled weasel
 Tropical weasel
 Sichuan weasel
 Western polecat
-Polecat-ferret
-Clawless otter
+Polecat-ferret|polecat ferret hybrid
 Little grison
 Patagonian hog-nosed skunk
-Hokkaido sable
 Indian smooth-coated otter
 Southern sea otter|California sea otter
 Northern sea otter|Alaskan sea otter
-Hog-nosed badger
-Stinking badger
-Sand badger
-Alpine weasel
-Mephitid
+Ferret|pet ferret|hob|jill|albino ferret|domestic ferret
+European badger|brock
+Otter|baby otter|otter pup
+Skunk|baby skunk|skunk kit
+Stoat|hermelin|white weasel|white ermine
+American badger|north american badger
+Pygmy spotted skunk|pygmy skunk
+Fisher|fisher marten|pekan
+Beech marten|rock marten|rok marten
+Siberian weasel|kolinsky|kolonok
+Steppe polecat|eversmanns polecat
+Least weasel|common weasel
+Giant otter|river wolf
+Marine otter|chungungo
+Hog badger|hog nosed badger
+Asian badger|sand badger
+Stink badger|stinking badger
+Mountain weasel|alpine weasel
+Ezo Sable|hokkaido sable
+Spotted-necked otter|spot necked otter
+Asian small-clawed otter|small clawed otter
+African clawless otter|clawless otter
+Sea otter|sea otter pup
+
+[drop]
+kolonok
+spot necked otter
+small clawed otter
+polecat ferret hybrid
+rok marten
+white ermine
+water ermine
+buff ermine
+bird cherry ermine
+skunk family
+spotted skunk genus
+hog nosed skunk genus
+new world weasels
+ictonyx
+Weasel|weasel genus

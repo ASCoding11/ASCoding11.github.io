@@ -73,3 +73,65 @@ shar pei|Chinese Shar-Pei
 xiasi dog|Guangxi Xiasi
 kunming wolfdog|Kunming dog
 chongqing dog|Chinese Chongqing dog
+Bac Ha dog|bac ha
+Afghan hound|afghan
+Akita|american akita|akita inu
+Korean Mastiff|dosa|korean dosa
+Mongolian Bankhar|mongolian mastiff|bankhar dog|buryat mongolian wolfhound
+Hmong bobtail dog|hmong dog
+Indian pariah dog|indie dog|indian street dog|street dog|pye dog|pariah dog|desi dog|indian native dog|common indian dog
+Aksaray Malaklisi|malakli
+Japanese spitz|nihon spitz|spitz
+Chinese crested|chinese hairless|hairless chinese crested|hairless dog
+Chinese Foo Dog|foo dog|fu dog
+Tibetan mastiff|tibetan
+Kurdish Mastiff|pshdar
+Armenian Gampr|gampr
+Kuchi dog|kuchi|sage koochee
+Chongqing dog|chinese chongqing
+Siberian Laika|laika
+Tarsus çatalburun|catalburun
+Pug|black pug
+Hokkaido|hokkaido ken|ainu
+Shiba Inu|sheba inu
+Chow Chow|chinese chow
+Kombai dog|combai
+Rajapalayam|rajapalayam dog|rajapalayam hound
+Bakharwal|bakharwal dog
+Kangal|kangal shepherd dog|sivas kangal dog|kangal dog|turkish kangal
+Caucasian shepherd|caucasian shepherd dog|caucasian mountain dog|caucasian ovcharka|russian bear dog
+Central Asian shepherd|central asian shepherd dog|central asia ovcharka|alabai|cao|turkmen alabai|alabay
+Pungsan|pungsan dog|poongsan
+Thai Bangkaew|thai bangkaew dog|bangkaew dog|bangkaew
+Tazy|kazakh tazy|middleasian greyhound|central asian tazi|tazi
+Persian mastiff|sarabi dog|sarabi mastiff|iranian mastiff
+Aspin|askal|philippine street dog
+Shikoku|shikoku inu
+Indian spitz|indian husky
+Kombai dog|kombai
+
+[drop]
+combai
+rajapalayam dog
+bakharwal dog
+kangal shepherd dog
+caucasian shepherd dog
+central asian shepherd dog
+turkmen alabai
+pungsan dog
+thai bangkaew dog
+kazakh tazy
+bankhar dog
+sarabi dog
+akita inu
+pye dog
+common indian dog
+askal
+shikoku inu
+indian husky
+seppala siberian sleddog
+miniature siberian husky
+afghan spaniel
+pug zu
+sheltie pug
+Husky|alaskan husky

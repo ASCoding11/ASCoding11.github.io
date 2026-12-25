@@ -81,9 +81,6 @@ rot-weiss essen
 preussen munster
 kickers offenbach
 
-[deep]
-# None: every hand-written answer of weight 3 to 5 is on the said list.
-
 [add]
 # More short names and full names fans type
 bayern munich|fc bayern|fc bayern munich|fc bayern munchen|bayern munchen
@@ -153,14 +150,16 @@ Tennis Borussia Berlin|tennis borussia|tebe
 Fortuna Koln|fortuna köln|fortuna cologne|sc fortuna koln
 Uerdingen|bayer uerdingen|kfc uerdingen|kfc uerdingen 05|bayer 05 uerdingen|krefeld
 Homburg|fc 08 homburg
-Blau-Weiss Berlin|blau-weiß berlin|blau-weiss 90 berlin|blau-weiß 90 berlin
+Blau-Weiss Berlin|blau-weiß berlin|blau-weiss 90 berlin|blau-weiß 90 berlin|blau weiss 1890 berlin
 Stuttgarter Kickers|stuttgart kickers
 Wattenscheid|sg wattenscheid 09|wattenscheid 09
 VfB Leipzig|lokomotive leipzig|lok leipzig
 SSV Ulm|ulm|ssv ulm 1846|ulm 1846
-
-[drop]
-# None: every answer is hand-written.
+borussia dortmund|borussia
+eintracht frankfurt|eintracht
+fortuna dusseldorf|fortuna
+rb leipzig|red bull
+hertha berlin|berlin
 
 [show]
 # A better name to show for an answer: answer|Shown Name

@@ -54,10 +54,6 @@ king john
 the two noble kinsmen
 troilus and cressida
 
-[deep]
-# Nothing to write: Coriolanus, Henry VI, The Two Gentlemen of Verona and Edward III are deep because no said line
-# names them.
-
 [add]
 # ---- short titles, full titles and misspellings
 romeo and juliet|romeo & juliet|romeo juliet|romeo n juliet|romeo|the tragedy of romeo and juliet|romeo and julliet|romeo and juliette|romeo and juilet|romeo + juliet
@@ -102,3 +98,27 @@ Arden of Faversham|arden of feversham|the tragedy of master arden of faversham
 Double Falsehood|double falshood|the distrest lovers
 Love's Labour's Won|loves labors won|loves labour won|loves labor won
 Sir Thomas More|thomas more|the book of sir thomas more
+romeo and juliet|juliet|romeo juliette
+a midsummer nights dream|a midnight summers dream|midnight summers dream|a summer nights dream|a summers night dream
+julius caesar|julius
+much ado about nothing|much adieu about nothing|a lot of ado about nothing|ado about nothing
+twelfth night|twelve nights|twelve night
+antony and cleopatra|cleopatra
+henry v|henry 5th
+henry iv|henry the 4th part 1|henry the 4th part 2|henry 4th
+henry vi|henry 6th
+henry viii|henry 8th
+richard iii|richard 3rd
+richard ii|richard 2nd
+alls well that ends well|alls well that ends
+loves labours lost|loves labour|loves labours
+the taming of the shrew|tame the shrew|taming of the screw|taming the shrews
+the two gentlemen of verona|gentleman of verona|2 gentlemen
+the merry wives of windsor|merry wives of winzor|the wives of windsor
+measure for measure|measure to measure
+macbeth|macbeth play|lady macbeth
+troilus and cressida|troylus and cressida|trolius and cressida
+cymbeline|cymbolene|cimbeline
+pericles|pericules|perecles
+timon of athens|timmon of athens
+coriolanus|corialanus|coriolanos

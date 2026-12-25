@@ -45,3 +45,95 @@ Eritrea
 [add]
 Northern Ireland
 Malta
+cananda
+united mexican states
+nippon
+hindustan
+kingdom of spain
+brasil
+eygpt
+republic of argentina
+republic of kenya
+turkiye
+portugual
+phillipines
+islamic republic of pakistan
+saudiarabia
+iri
+republic of peru
+venezuala
+spore
+malasia
+republic of china
+republic of croatia
+republic of serbia
+slovak republic
+slo
+cypress
+republic of albania
+macedonia
+republic of montenegro
+rks
+moldavia
+azerbajan
+kazakstan
+uzbekstan
+mongola
+nipal
+bangledesh
+srilanka
+kampuchea
+lao
+butan
+maldive
+sultanate of oman
+lebannon
+tunesia
+peoples democratic republic of algeria
+lybia
+ugandah
+ruanda
+zimbabwae
+republic of zambia
+mozambic
+republic of angola
+nambia
+republic of the niger
+murutaane
+republic of malawi
+eritria
+lesoto
+swaziland
+union of the comoros
+eq guinea
+equador
+republic of bolivia
+paraguy
+uraguay
+costarica
+republic of nicaragua
+elsalvador
+guatamala
+belieze
+republic of haiti
+dominican
+barbadoes
+granada
+commonwealth of dominica
+antigua
+republic of fiji
+png
+vut
+kirabati
+republic of palau
+brunai
+tadjikistan
+kyrgystan
+turkmenstan
+vatican
+sanmarino
+lichtenstein
+andora
+sint martin
+turkish republic of north cyprus
+cymru

@@ -42,10 +42,15 @@ steeplechase
 halfpipe
 bmx freestyle
 moguls
-
-[lure]
-
-[deep]
+Acrobatics
+Trapeze
+Hopscotch
+Pogo
+Leapfrog
+Vault
+Floor exercise
+Balance beam
+Uneven bars
 
 [gem]
 fierljeppen
@@ -74,7 +79,6 @@ cheer
 kitesurfing
 wakeboarding
 trampoline
-synchronized skating
 high diving
 acrobatic gymnastics
 freestyle football
@@ -121,7 +125,6 @@ Ski Flying
 Freestyle Skating
 Pairs Skating
 Singles Skating
-Highlining
 Tricklining
 Rabbit Show Jumping
 Hunter Jumper
@@ -224,12 +227,10 @@ Russian bar
 Russian swing
 Slam dunk contest
 WCMX
-Street unicycling
 Monster Jam
 Nitrocross
 Inline figure skating
 Jet ski freestyle
-steeplechase racing
 long jump
 Fahombo
 Luksong tinik
@@ -243,5 +244,24 @@ trials unicycling
 trials riding
 chinese pole
 freestyle bullfighting
+ski jump
+horse jumping
+tumble
+high jumping
+triple jumping
+aerial skiing
+Pancake racing
+Tire flipping
+Tyre flipping
+Death diving
+Cannonball diving
+Puddle jumping
+snow boarding
+ice figure skating
+cheer leading
+bungee
+hurdling
 
 [drop]
+unicycling
+synchronized skating

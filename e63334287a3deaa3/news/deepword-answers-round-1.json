@@ -1,0 +1,19 @@
+{
+  "kind": "fix",
+  "title": "Deepword: more right answers count",
+  "tags": ["Deepword"],
+  "items": [
+    "212 questions with short answer lists now take about 2,500 more right answers, and thousands more spellings and typos.",
+    "Wrong answers came out too: a red panda is no longer a country's national animal.",
+    "\"X, Y or Z\" movie and singer questions now rank famous answers for every star they name.",
+    "Four questions have clearer wording, like the Harry Potter one about names ending in Y."
+  ],
+  "es": {
+    "Deepword: more right answers count": "Deepword: cuentan más respuestas correctas",
+    "Deepword": "Deepword",
+    "212 questions with short answer lists now take about 2,500 more right answers, and thousands more spellings and typos.": "212 preguntas con listas cortas aceptan ahora unas 2500 respuestas correctas más, y miles de formas de escribirlas y erratas.",
+    "Wrong answers came out too: a red panda is no longer a country's national animal.": "También salieron respuestas incorrectas: el panda rojo ya no es el animal nacional de ningún país.",
+    "\"X, Y or Z\" movie and singer questions now rank famous answers for every star they name.": "Las preguntas de películas y cantantes del tipo «X, Y o Z» ahora incluyen respuestas famosas de cada estrella que nombran.",
+    "Four questions have clearer wording, like the Harry Potter one about names ending in Y.": "Cuatro preguntas están escritas con más claridad, como la de Harry Potter sobre nombres que terminan en Y."
+  }
+}

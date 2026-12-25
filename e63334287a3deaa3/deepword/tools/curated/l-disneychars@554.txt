@@ -98,13 +98,6 @@ tod
 copper
 roger rabbit
 
-[lure]
-# None of its own. Kuzco (a talking llama for most of his film) and Dug (his collar does the talking) are let in
-# below and score 70 from the list's said lines. Pete, Max Goof and Launchpad are the list's lures and pay 30.
-
-[deep]
-# Nothing to write: the filter's lesser names (Sir Hiss, Berlioz, Toulouse, Faline) are deep already.
-
 [gem]
 # The glittering crab who sings about himself, Merlin's grumpy owl, the Aristocats' house mouse, the elephant who
 # drills the dawn patrol, the alley cat with the trumpet, the rooster who narrates Robin Hood, Prince John's
@@ -906,5 +899,43 @@ moloculo macawber
 minima de spell
 mona
 mayor baba
-
-[drop]
+mickey
+minnie
+donald
+goofy goof
+daisy
+chip potts
+rescue rangers dale
+uncle scrooge
+black pete
+max
+simbah
+mufassa
+timon berkowitz
+pumba
+iago the parrot
+gus gus
+jaq jaq
+mooshu
+terkina
+chesire cat
+absolem
+jiminy
+timothy
+tiger from winnie the pooh
+eyore
+stich
+robin
+omalley
+judy
+nick
+flash the sloth
+bogo
+benjamin clawhauser
+mister big
+dawn bellwether
+chicken little cluck
+basil of baker street
+professor ratigan
+bianca
+remy the rat

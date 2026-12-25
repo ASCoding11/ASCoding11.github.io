@@ -35,6 +35,47 @@ air fryer
 glass dish
 aluminum pan
 --- 30
+steamer
+tray
+grill
+saute pan
+soup pot
+jelly roll pan
+Half sheet pan
+lasagna pan
+square pan
+deep fryer
+saucepot
+tart pan
+waffle iron
+Pudding basin
+copper pan
+Tart tin
+baking tin
+roaster
+electric skillet
+fondue pot
+egg pan
+milk pan
+omelette pan
+teapot
+coffee pot
+pasta pot
+stainless steel pan
+dish
+9x13 pan
+crepe pan
+donut pan
+silicone mold
+Griddle pan
+Copper pot
+quiche dish
+Hot pot
+Ceramic baking dish
+Egg poacher
+ceramic pan
+jelly mould
+Microwave dish
 
 [gem]
 tagine
@@ -61,7 +102,7 @@ Canele mold|cannele mold
 Tube pan
 Chiffon cake pan
 Cheesecake pan
-Flan pan
+Flan pan|flan dish|flan tin
 Tarte tatin pan
 Pie dish|pie plate
 Deep dish pizza pan
@@ -124,7 +165,7 @@ Tamagoyaki pan|japanese omelette pan
 Egg poacher
 Flat bottom wok
 Carbon steel wok
-Dolsot
+Dolsot|stone bowl|korean stone bowl
 Ttukbaegi
 Donabe
 Sand pot
@@ -145,7 +186,7 @@ Cake ring
 Ring mold
 Mini loaf pan
 Cupcake pan
-Yorkshire pudding tin
+Yorkshire pudding tin|yorkshire pudding tray|yorkshire pudding pan
 Scone pan
 Shortbread pan
 Cornbread skillet
@@ -154,7 +195,6 @@ Cake tin
 Sandwich tin
 Roasting tin
 Baking tray
-Oven tray
 Rimmed baking sheet
 Sizzle platter|sizzling plate
 Fajita skillet
@@ -165,7 +205,7 @@ Patila|pateela
 Kadai|kadhai
 Appachatti|appam pan
 Paniyaram pan|appe pan
-Idli steamer|idli cooker
+Idli steamer|idli cooker|idli maker|idli pan
 Puttu maker
 Dosa tawa
 Uruli
@@ -208,20 +248,20 @@ Splayed saucepan
 Bain-marie|bain marie
 Au gratin dish
 Oval baker
-Ceramic baking dish
+Ceramic baking dish|ceramic dish|ceramic bowl
 Bread cloche
 Baguette pan
 Muffin top pan
 Whoopie pie pan
 Mini bundt pan
 Custard cup
-Creme brulee dish
+Creme brulee dish|creme brulee ramekin
 Pot de creme
 Mini cocotte
 Clafoutis dish
 Cobbler dish
 Crumble dish
-Pudding basin
+Pudding basin|pudding tin|pudding pan
 Dariole mould|dariole mold
 Timbale mould|timbale mold
 Jello mold|gelatin mold
@@ -229,7 +269,7 @@ Flanera|flan mold
 Pressure canner
 Water bath canner
 Asparagus pot
-Tamalera|tamale steamer
+Tamalera|tamale steamer|tamale pot
 Pozole pot
 Paellera
 Greixonera
@@ -243,17 +283,13 @@ Titanium pan
 Cezve|ibrik|turkish coffee pot
 Tetsubin
 Rice pot
-Fry pan
 Sizzler
 Hotel pan
 Gastronorm pan|gastronorm
 Steam table pan
-Disposable aluminum pan|foil pan|foil tray
+Disposable aluminum pan|foil pan|foil tray|disposable pan|foil trays|tin foil pan|aluminium tray|aluminum tray|foil tin
 Cake pop pan
 Bundt tin
-Doughnut tin
-Spring pan
-Wok pan
 Cast iron pan
 Cast iron griddle
 Cast iron dutch oven
@@ -265,5 +301,147 @@ Glass casserole
 Stoneware crock
 Pot roast pan
 Meatloaf pan
-Brownie tin
-Lasagne dish
+Jam pan|preserving pan|maslin pan
+Microwave dish|microwave bowl|microwave safe dish
+Chestnut pan|chestnut roasting pan
+Caldero|caldera
+Jambalaya pot|jambalaya pan
+Bacon pan|bacon tray
+Steak pan
+electric kettle|jug kettle|plug in kettle
+tea kettle|stove top kettle
+saute pan|saute skillet
+tray|oven tray|oven trays|baking trays|metal tray
+omelette pan|omelet pan
+springform pan|spring form tin|spring tin|spring pan
+popover pan|popover tin
+slow cooker pot|slow cooker crock
+tandoor|tandoor oven
+silicone mold|silicone mould
+souffle dish|souffle ramekin
+steamer|steamer pot|steam pot|steamer pan|steam pan|steaming pot
+electric skillet|electric frying pan
+jelly roll pan|swiss roll tin
+wok|wok pan|stir fry wok|wock|woke pan
+donut pan|doughnut tin|doughnut pan|donut tin|doughnut tray
+brownie pan|brownie tin
+lasagna pan|lasagne dish|lasagna dish|lasagne pan|lasagna tray|lasagne tin
+pressure cooker|pressure pot
+stainless steel pan|steel pan
+griddle|pancake griddle|griddle pan flat|flat top griddle|electric griddle
+frying pan|stir fry pan|fry pan|frypan|fryer pan|frying pans|fryingpan|pan for frying|fring pan
+cookie sheet|cookie tray|sheet|cookie pan|baking sheets|cookie sheets|cooky sheet|sheet for cookies
+muffin tin|cupcake tray|muffin tray|muffin tins|cupcake pans|cupcake tins|bun tray|muffin pans|cup cake pan|cupcake maker
+bundt pan|bundt|bundt cake pan|bunt pan|bunt cake pan|fluted pan|fluted tube pan|bundt cake tin
+tagine|tajine|tajin|tagin|tagine pot
+nonstick pan|teflon pan|non stick frying pan|non-stick skillet|teflon|non stick
+fondue pot|fondue|fondu pot|fondue dish
+glass dish|glass pan|glass baking dish|pyrex dish glass|glass bowl|glass tray
+9x13 pan|9x13|13x9|13x9 pan|9 by 13 pan|9x13 dish|9 by 13
+tawa|tava|tawah
+balti dish|balti|balti pan
+braiser|braising pan|braising pot
+waffle iron|waffle maker|waffle pan
+angel food pan|angel food cake pan|angel food tin
+pot|big pot|small pot|pot with lid|medium pot|cooking pots|large cooking pot|deep pot|metal pot
+pan|small pan|large pan|big pan|cooking pan|flat pan|pan with handle|deep pan|metal pan
+roasting pan|oven pan|roast pan|roasting tins|roasting pans|roaster pan|roasting trays
+spider|spider pan|spider skillet
+saucepan|sauspan|sause pan|sausepan|small saucepan
+pizza pan|pizza tin|pizza dish|pizza pans|pizza baking stone
+baking tin|tin|tins|tray bake tin|traybake tin
+casserole dish|ovenproof dish|oven proof dish|oven safe dish|casserole pan|cassarole|caserole dish|casarole dish|casserole pots|oven proof bowl
+popcorn popper|popcorn pot|popcorn pan
+crock pot|croc pot|crok pot|crockpots|crock pots|slow cookers|crackpot
+ramekin|ramikin|rammekin|ramakin|ramekin dish|raminkin
+skillet|skillit|skillets|skilet|skillet pan|iron pan
+cast iron skillet|iron skillet|cast iron frying pan|cast iron pans|iron pot
+cake pan|cake tray|cake dish|cake mould|round pan for cake|cake baking tin|cake pan round
+bread pan|bread mold|bread pans|loaf tins|bread loaf pan|loaf dish
+baking dish|baking dishes|baking bowl|baking pot|baking pan dish
+quiche dish|quiche pan|quiche tin
+dutch oven|dutch ovens|dutch pot|enamel dutch oven
+pie pan|pie dishes|pie pans|pie tins|pie mold|pie case tin
+grill|bbq|barbecue|bbq grill|grill pans
+cowboy wok|discada|plow disc
+double boiler|water bath|double broiler
+bowl|mixing bowl|oven bowl
+jelly mould|jelly molds|jello pan
+stock pot|stock pots|big soup pot|stewpot
+soup pot|soup pan
+chip pan|chip pot|deep fat pan
+
+[drop]
+Boiler|water heater
+Boiler|combi boiler
+dish|dirty dishes
+dish|crockery
+tray|serving trays
+tray|serving tray
+tray|trays
+tray|tea tray
+pan|frypan
+pan|fry pan
+oven
+sharpening stone
+mill stone
+quern stone
+side dish
+winnowing pan
+cookie cutter
+cutlery tray
+silver dish
+utensil pot
+hand stone
+spoon tray
+lifting tray
+house dish
+herb pot
+egg tray
+prep bowl
+spill tray
+sundae dish
+pepper pot
+plastic bowl
+sweet corn tin
+salt crock
+salt pot
+pickle dish
+salad spinner bowl
+sardine tin
+golden syrup tin
+puff pastry sheet
+smoothie bowl
+urn
+coffee urn
+tea urn
+drip pot
+anti griddle
+cache pot
+ice cube tray
+popsicle mold
+smart oven
+pottle
+fermentation crock
+vac pot
+porcelain bowl
+jug kettle
+plug in kettle
+stove top kettle
+saute skillet
+omelet pan
+spring form tin
+spring tin
+popover tin
+slow cooker crock
+tandoor oven
+silicone mould
+souffle ramekin
+steamer pot
+electric frying pan
+swiss roll tin
+stir fry wok
+pressure pot
+steel pan
+pancake griddle
+stir fry pan

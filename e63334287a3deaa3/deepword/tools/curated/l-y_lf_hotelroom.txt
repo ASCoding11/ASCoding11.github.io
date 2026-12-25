@@ -35,6 +35,63 @@ Hangers
 Iron
 Microwave
 --- 30
+Suitcase
+Hair dryer
+Door
+Carpet
+Couch
+Curtain
+Light
+Dresser
+Table
+Trash can
+Sink
+Slippers
+Ice bucket
+Bottled water
+Snacks
+Coffee
+Conditioner
+Picture
+Art
+Cups
+Tissues
+Lotion
+Kettle
+Washcloth
+View
+Menu
+Room service
+Mattress
+Outlet
+Clothes
+Drawers
+Wardrobe
+Maid
+Guest
+Toothbrush
+Toothpaste
+Body wash
+Charger
+Magazine
+Glasses
+Bath mat
+Hand towel
+Plant
+Brochures
+Shower curtain
+Light switch
+Wi-Fi password
+Smoke detector
+Wine
+Vending machine
+Thermostat
+Heater
+Rug
+Blinds
+Shower cap
+Armchair
+Lock
 
 [lure]
 Safe
@@ -63,7 +120,6 @@ Desk lamp
 Floor lamp
 Reading light
 Bedside lamp
-Clock radio
 Bluetooth speaker
 Smart speaker|alexa
 Tablet|ipad
@@ -71,7 +127,7 @@ Smart TV
 HDMI port
 Cable box
 DVD player
-Pay-per-view|pay per view
+Pay-per-view|pay per view|hbo|netflix|movies|cable|cable tv|cable channels
 Movie menu
 Chromecast
 Wireless charger
@@ -91,11 +147,11 @@ Nuts
 M&Ms|m and ms
 Pringles
 Granola bar
-Cookie|warm cookie
+Cookie|warm cookie|biscuits|cookies|biscuit
 Wine
 Champagne
 Beer
-Mini liquor bottles|minis
+Mini liquor bottles|minis|liquor|alcohol|mini alcohol bottles|booze|tiny liquor bottles|vodka|little bottles of alcohol
 Soda
 Sparkling water
 Welcome note|welcome letter
@@ -116,21 +172,21 @@ Book of Mormon
 Teachings of Buddha
 Facial soap
 Mini shampoo
-Travel size toiletries|toiletries
+Travel size toiletries|toiletries|toiletry|bathroom products|travel toiletries|small toiletries
 Amenity kit
 Vanity kit
 Nail file
-Bath salts
+Bath salts|bath bombs|bath bomb
 Bath gel
 Loofah
 Sponge
 Dental kit
-Disposable razor
+Disposable razor|shaving kit
 Hairbrush
 Towel rack
 Heated towel rail|towel warmer
 Disposable slippers
-Laundry list|laundry price list
+Laundry list|laundry price list|laundry form
 Folded toilet paper|toilet paper triangle
 Paper band on the toilet|sanitized for your protection strip
 Wrapped cups
@@ -145,7 +201,7 @@ Hot chocolate packets
 Stirrers
 Sweetener packets
 Napkins
-Cutlery|silverware
+Cutlery|silverware|spoon|spoons|forks|teaspoon
 Bottle opener
 Toaster
 Stove
@@ -158,14 +214,13 @@ Humidifier
 Sheer curtains
 Framed print
 Garment steamer|steamer
-Suitcase stand
+Suitcase stand|suitcase rack
 Shoe rack
 Non-removable hangers|anti theft hangers
 Feather pillows
 Hypoallergenic pillow
 Pillow menu
 Bolster
-Decorative pillow
 Bed runner|bed scarf
 Laminated card
 Wi-Fi card
@@ -208,7 +263,7 @@ Sleep mask|eye mask
 Earplugs
 White noise machine|sound machine
 Pillow spray
-Shoe polish
+Shoe polish|shoe shine|shoe shine kit|shoe cleaner
 Yoga mat
 Peloton
 Dumbbells
@@ -226,17 +281,17 @@ Empty bottles
 Luggage cart|bellhop cart
 Mosquito
 Ant
-Mouse
+Mouse|rat|mice
 Gecko
 Lizard
 Mold
-Stain
-Hair in the drain
+Stain|carpet stain|stains|dirty carpet
+Hair in the drain|hair|hairs
 Forgotten charger
 Lost earring
 Teddy bear
 Room control tablet
-Key card envelope
+Key card envelope|key card sleeve
 Door wedge
 Desk drawer
 Ironing board cover
@@ -251,10 +306,8 @@ Spa menu
 Minibar price list
 Bottle of wine
 Bathroom phone
-Telephone book
 Light dimmer|dimmer switch
 Reading glasses
-Magnifying glass
 Pajamas
 Bath robe hook
 Swimming towel|pool towel
@@ -272,7 +325,7 @@ TV cabinet
 Entertainment center
 Umbrella stand
 Magazine rack
-Bed linens
+Bed linens|bed linen|bedding
 Paper cups
 Lids
 Shower head
@@ -297,13 +350,12 @@ Pen cup
 Letter opener
 Bus schedule
 Shuttle schedule
-Key card sleeve
 Breakfast voucher
 Parking pass
 Valet ticket
 Wristband
 Pool pass
-Vase of flowers|flowers
+Vase of flowers|flowers|vase|fake flowers
 Orchid
 Scented candle|candle
 Reed diffuser|diffuser
@@ -323,28 +375,24 @@ Disinfecting wipes
 Room cleaned seal|door seal
 Room service waiter
 Housekeeping cart
-Bedside table
 Footstool
 Writing desk
 Vanity stool
 Pillow top mattress
 Down comforter
 Bath sheet
-Face towel
 Pool rules sign
 Fire safety card
 Fire exit sign
 Hotel logo
-Hotel notepad
 Coat closet
 Sliding closet door
-Mirror closet door
+Mirror closet door|mirror on the closet
 Wallpaper accent wall|accent wall
 Wood paneling
 Tile floor
 Hardwood floor
 Mosquito net
-Mini sewing kit
 Earbuds
 Headphones
 Book
@@ -355,3 +403,105 @@ Crayons
 Kids' activity book|coloring sheets
 Rubber duck
 Bath toys
+Vacuum|vacuum cleaner|hoover
+Plunger|toilet plunger
+Ghost|ghosts|haunted room
+Hidden camera|hidden cameras|spy camera|secret camera|cameras|camera
+Dead body|a body|corpse
+Trouser press|pants press
+Lobby
+Pool|swimming pool
+Fingerprints
+Germs|bacteria
+Honeymooners|newlyweds|honeymoon couple
+Smell|weird smell|bad smell|smell of smoke|cigarette smell
+Cigarette|ashtray|cigarettes|ash tray
+Money|cash|wallet|loose change
+Underwear|socks|lost underwear
+Shoes
+Business card|business cards
+Hotel rules|rules|list of rules|house rules
+Cleaning supplies|cleaning products
+Perfume|cologne
+Dog
+Purse|handbag
+Baby|crying baby
+Letter
+Bed|king size bed|two beds|queen size bed|comfy bed|big bed
+TV|tv set|telly|flat screen tv|flatscreen
+Towel|bath towel|big towels
+Pillow|fluffy pillows|soft pillows
+Soap|tiny soaps|tiny soap|little soap|mini soap|bars of soap|small soap|wrapped soap|soaps|little soaps|hotel soap
+Shampoo|tiny shampoo|little shampoo|shampoo bottles|tiny shampoo bottles|small shampoo|shampoo and conditioner|little shampoo bottles
+Bathroom|washroom|restroom|ensuite|en suite
+Phone|hotel phone|land line|landline
+Bible|holy bible|gideon bible|gideons bible|bibles
+Fridge|small fridge|tiny fridge
+Coffee maker|coffee pot|coffee machine and pods|coffeemaker
+Sheets|white sheets|clean sheets
+Nightstand|bedside table|night table|side table|end table|bedside drawer
+Key|key cards|hotel key|room card|card|door key
+Air conditioner|aircon|air con|a c
+Hangers|coat hangers|clothes hangers|coat hanger|clothes hanger
+Do not disturb sign|do not disturb|dont disturb sign|door hanger|privacy sign
+Mini bar|mini fridge bar|bar
+Chocolate on the pillow|chocolate|chocolates|chocolate mints|mints on the pillow|pillow chocolate|pillow chocolates
+Hair dryer|blow dryer|hairdryer|blowdryer|hair drier
+Bathtub|bath|tub|bath tub
+Notepad|paper|pen and paper|pens|notebook|pad of paper|note pad|hotel notepad|notepad and pen|pad and pen|hotel pen|hotel paper|writing paper
+Suitcase|bags|bag|suitcases|your luggage|my suitcase
+Bed bugs|bugs|bedbug|insects
+Bottled water|water|water bottle|free water|bottles of water
+Q-tips|cotton buds
+Washcloth|face cloth|flannel|wash cloths|face towel|face flannel
+Sugar packets|sugar|sugar packet
+Creamer|milk|coffee creamer|milk pots
+Wi-Fi password|wifi code|wifi card|wi fi code
+Evacuation map|fire exit map|emergency exit plan|fire exit plan|emergency exit map|fire safety plan|escape route|emergency map
+Art|ugly art|wall art|hotel art|artwork|paintings|bad art
+Vending machine|ice machine|vending machines
+Connecting door|adjoining door
+Phone book|telephone book|yellow pages
+Sofa bed|pull out bed|sleeper sofa
+Throw pillow|decorative pillow|cushions
+Sewing kit|mini sewing kit
+Carpet|ugly carpet|carpeted floor
+Clock|radio alarm clock|clock radio|alarm|digital clock
+Plant|fake plant|fake plants
+Clothes|dirty clothes|dirty laundry
+Maid|cleaner|cleaning lady|maids|room service maid|house keeper
+Guest|visitors|hotel guests|humans
+Dresser|chest of drawers|bureau
+Slippers|hotel slippers
+Bathrobe|dressing gown|robes|bathrobes|white robe
+Room service|room service food|food|breakfast
+Trash can|garbage bin|rubbish bin|waste bin|trash
+Brochures|pamphlet|pamphlets|tourist brochures|leaflets|leaflet|flyers
+Snacks|snack|free snacks
+Curtain|curtins
+Charger|charging cable|phone cord charger
+Safe|safes|locker
+Couch|sofas|couches
+Light|lamp light
+View|sea view|nice view|beach view
+Outlet|plug sockets|plugs|sockets
+Wardrobe|wardrobes
+Sink|wash basin|basin
+Toilet paper|toilet roll|tp|loo roll
+Cups|plastic cup|cup
+Ice bucket|ice buckets|bucket of ice
+Tissues|tissue|kleenex box|box of tissues
+Coffee|tea and coffee|coffee packets
+Kettle|tea kettle|electric kettle
+Comb|combs
+
+[drop]
+adjoining door
+pull out bed
+notepad and pen
+mirror on the closet
+laundry form
+carpet stain
+paint
+doormat
+door hanger

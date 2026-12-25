@@ -1,0 +1,67 @@
+prompt: 278 | Name a sport
+
+[add]
+Water tubing|river tubing|inner tubing
+Boating|boat riding
+Whirlyball|whirly ball
+Carpetball|carpet ball
+Flickerball|flicker ball
+Balloon volleyball
+Chair volleyball
+Box ball
+Blow football
+Paper football|finger football|flick football
+Cannonball diving|cannonball|cannonballing|cannonball contest|splashdiving|manu
+Hoverboarding|hoverboard racing|hoverboard
+Balance boarding|balance board|rola bola|indo board
+Board breaking|breaking boards|brick breaking
+Sleigh racing|sleigh riding|sleigh ride|horse drawn sleigh
+Shovel racing|snow shovel racing
+Glacier hiking|glacier trekking|glacier walking|ice hiking
+Running of the bulls|running with the bulls|bull running|encierro
+Alligator wrestling|gator wrestling|crocodile wrestling
+Alligator hunting|gator hunting|crocodile hunting
+Bird hunting|quail hunting|dove hunting|partridge hunting
+Bear hunting
+Pig wrestling|hog wrestling|greased pig|greased pig catching
+Hamster racing
+Corgi racing
+Cockroach racing|roach racing
+Cat showing|cat shows|cat show
+Octopus wrestling
+Goat yoga
+Ferret legging
+Birdwatching|birding|bird spotting|twitching
+Crabbing|crab fishing|crab catching
+Catfish fishing|catfishing
+British bulldog|bulldog|british bulldogs
+Belly dancing|belly dance
+Boxercise|box fit|boxing fitness
+Barre|barre class|barre workout
+Boot camp|boot camp fitness|fitness boot camp
+Tap dancing|tap dance|tap
+Tae Bo
+Catch|game of catch
+Circuit racing
+Cluster ballooning
+Pinewood derby
+Pumpkin chunking|pumpkin chucking|punkin chunkin|pumpkin throwing|pumpkin tossing
+Paper plane throwing|paper airplane throwing|paper airplanes|paper planes|paper airplane contest|paper aeroplanes
+Poohsticks|pooh sticks
+Pylon racing
+Precision flying
+Wing walking
+Death diving|dods|dodsing|dods diving
+Puddle jumping
+Knockout basketball|knockout|lightning basketball
+Around the world|around the world basketball
+King of the court|king of the court volleyball
+Golf simulator|indoor golf|virtual golf|screen golf|simulator golf
+Jokari
+Marble racing|marble run|marble runs
+Traditional archery|longbow|longbow archery
+Jereed|cirit|jerid
+Team sprint
+Circuit training|circuits|cross training
+Hen racing|chicken racing|hen race
+Duck racing|duck race|duck races

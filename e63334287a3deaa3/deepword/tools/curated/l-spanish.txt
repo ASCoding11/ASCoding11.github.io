@@ -32,18 +32,12 @@ panama
 bolivia
 nicaragua
 
-[lure]
-# None: a closed set. Equatorial Guinea is the quiz-lover's pick, but far too few players know it for a lure.
-
 [gem]
 # 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
 # The only Spanish-speaking country in Africa, and the two small South American neighbours a crowd forgets.
 equatorial guinea
 paraguay
 uruguay
-
-[deep]
-# Nothing else: the three deep members are the gems.
 
 [add]
 # Other names for answers the list has: the country's own name, the initials people use, and the misspellings of
@@ -56,9 +50,6 @@ puerto rico|pr
 equatorial guinea|guinea ecuatorial|equitorial guinea|ecuatorial guinea|equatorial guniea
 paraguay|paraguai|paraquay|parguay
 uruguay|urugay|uruguai|urguay
-
-[drop]
-# Nothing to drop: every answer is hand-written.
-
-[show]
-# Nothing to rename.
+honduras|hondorus
+uruguay|urugway|uroguay
+paraguay|paragway

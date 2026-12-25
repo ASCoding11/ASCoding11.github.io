@@ -38,3 +38,20 @@ quebec|province of quebec
 quebec city|ville de quebec
 newfoundland and labrador|newfoundland & labrador|nfld
 northwest territories|north west territories|northwest territory
+Ontario|on
+Quebec|qc|kebec
+British Columbia|b c
+Alberta|ab
+Manitoba|mb
+Saskatchewan|sk|sask
+Nova Scotia|ns
+New Brunswick|nb
+Newfoundland and Labrador|nl
+Prince Edward Island|pe|prince edward
+Yukon|yt
+Northwest Territories|nt
+Nunavut|nu
+Iqaluit|iqualuit|ikaluit|iqaliut|iqalut|iqaluet|frobisher bay
+Fredericton|frederickton|fredricton|fredrickton|fredericktown
+Charlottetown|charlottown|charlotteton|charlotetown|charlettetown
+Yellowknife|yellownife

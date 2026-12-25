@@ -58,9 +58,6 @@ huesca
 burgos
 albacete
 
-[lure]
-# None: no club here is a "clever" pick that lots of players reach for.
-
 [gem]
 # Real top-division clubs a few fans in a hundred remember, each with a story: the club named after the hero of
 # Greek myth that beat Barcelona at their own ground in 2010, Spain's oldest football club, the club named after
@@ -72,9 +69,6 @@ numancia
 gimnastic
 compostela
 xerez
-
-[deep]
-# None: every hand-written answer of weight 3 to 5 is on the said list.
 
 [add]
 # More short names fans type
@@ -145,10 +139,9 @@ Athletic Club|Athletic Club Bilbao
 real valladolid|real valladolid cf
 hercules|hercules cf
 extremadura|cf extremadura
-
-[drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
-# (none: the list has no data answers)
+burgos|burgos cf
+atletico madrid|athletico
+Hércules|alicante
 
 [show]
 # A better name to show for an answer: answer|Shown Name
