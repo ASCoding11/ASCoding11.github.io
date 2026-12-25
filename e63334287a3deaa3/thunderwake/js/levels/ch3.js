@@ -13,7 +13,11 @@
     function gy(x, z) { return W.ground(x, z, W.terrainH(x, z) + 1.3, 0).y; }
     function put(m, x, z, yaw, y) { m.stop(); m.pos.set(x, y == null ? gy(x, z) : y, z); m.pp.copy(m.pos); m.yaw = m.want = yaw || 0; m.a.root.position.copy(m.pos); m.a.root.rotation.y = m.yaw; return m; }
     function friend(kind, x, z, yaw, o) { return TW.Foes.friend(kind, x, o && o.y != null ? o.y : gy(x, z), z, Object.assign({ yaw: yaw }, o)); }
-    L.build = function () { lv = K.use(L, L.lv); var N = TW.Finds.put; N('c3a', 'stone', -5.2, -68, 1.2); N('c3b', 'stone', 5.3, -51, -1.9); N('c3c', 'stone', -9, 30.5, 2); N('t1', 'chest', 9.6, 37, -2.4, { n: 90 }); N('t2', 'chest', 33, 5.4, -1.57); K.nav(); if (lv.geo && lv.geo.gtable) TW.Props.add('gtable', lv.geo.gtable); };
+    L.build = function () { lv = K.use(L, L.lv); var N = TW.Finds.put; N('c3a', 'stone', -5.2, -68, 1.2); N('c3b', 'stone', 5.3, -51, -1.9); N('c3c', 'stone', -9, 30.5, 2); N('t1', 'chest', 9.6, 37, -2.4, { n: 90 }); N('t2', 'chest', 33, 5.4, -1.57); K.nav(); if (lv.geo && lv.geo.gtable) TW.Props.add('gtable', lv.geo.gtable); cloth(); };
+    // the cloth on the high table was cut level with the planks, and the two flickered through each other: it lies on top of them
+    function cloth() { if (lv.dyn.high) lv.dyn.high.traverse(function (m) { if (!m.isMesh) return; var p = m.geometry.attributes.position, q = v(0, 0, 0), up = [], top = 0; m.updateWorldMatrix(true, false); for (var i = 0; i < p.count; i++) { q.fromBufferAttribute(p, i).applyMatrix4(m.matrixWorld); if (q.y > 1.44 && Math.abs(q.z - 12.1) < .508 && (q.y > 1.68 || q.z < 11.63)) { up.push(i); top = Math.max(top, q.y); } } if (top > 1.72) return; q.setFromMatrixScale(m.matrixWorld); up.forEach(function (n) { p.setY(n, p.getY(n) + .012 / q.y); }); p.needsUpdate = true; }); }
+    // near-white linen by candlelight: at full strength it burns out and the folds go
+    function shade(k) { P.actor.root.traverse(function (m) { if (m.isMesh && m.material && m.material.color) m.material.color.setScalar(k); }); if (veil && veil.mat) veil.mat.color.setScalar(k); }
     L.end = function () { off.forEach(function (f) { if (typeof f === 'function') f(); }); TW.Beasts.clear(); TW.Veil.clear(); };
     L.draw = function (dt) { if (L.each) L.each(dt); };
     L.step = function (dt) { if (L.tick) L.tick(dt); };
@@ -27,9 +31,9 @@
     function crowd() { if (guests.length) return; [[-10.95, -17.2, 1, 'jotun'], [-8.95, -11.2, -1, 'jotunb'], [-10.95, -5.2, 1, 'jotunb'], [10.95, -17.2, -1, 'jotunb'], [10.95, -11.2, -1, 'jotun'], [8.95, -5.2, 1, 'jotun']].forEach(function (g, i) { var m = friend(g[3], g[0], g[1], g[2] * Math.PI / 2, { say: 'guest' + i, y: 0 }); seat(m, g[0], g[1], g[2] * Math.PI / 2, .02, i % 2 ? 'sit' : 'eat'); m.home = g; m.fixed = true; m.watch = function () { return v(0, 2, 12); }; guests.push(m); }); }
     function party() { // everybody in their place at the high table
       crowd(); if (!thrym) { thrym = friend('thrym', TH.x, TH.z, Math.PI, { say: 'thrym', y: HY }); busla = friend('busla', BU.x, BU.z, Math.PI, { say: 'busla', y: HY }); } seat(thrym, TH.x, TH.z, Math.PI, TH.y); seat(busla, BU.x, BU.z, Math.PI, BU.y); seat(modi, MO.x, MO.z, Math.PI, MO.y); thrym.fixed = busla.fixed = modi.fixed = true;
-      P.seat = P.noFeet = P.noShadow = true; P.ride = function () { P.pos.set(BR.x, BR.y, BR.z); P.pp.copy(P.pos); P.yaw = Math.PI; }; P.pose = 'sit'; P.poseRate = 6; P.frozen = true; candles(true);
+      P.seat = P.noFeet = P.noShadow = true; P.ride = function () { P.pos.set(BR.x, BR.y, BR.z); P.pp.copy(P.pos); P.yaw = Math.PI; }; P.pose = 'sit'; P.poseRate = 6; P.frozen = true; candles(true); shade(.6);
     }
-    function rise_() { candles(false); P.ride = null; P.seat = P.noFeet = P.noShadow = false; P.pose = null; P.frozen = false; P.lookYaw = null; [thrym, busla, modi].forEach(function (m) { if (m) { K.unseat(m); m.fixed = false; } }); }
+    function rise_() { candles(false); shade(1); P.ride = null; P.seat = P.noFeet = P.noShadow = false; P.pose = null; P.frozen = false; P.lookYaw = null; [thrym, busla, modi].forEach(function (m) { if (m) { K.unseat(m); m.fixed = false; } }); }
     function hush(b) { K.music(b ? null : 'reception', b ? .4 : 2); }
 
     L.begin = function () {
