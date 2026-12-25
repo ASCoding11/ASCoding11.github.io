@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Quizstream: the room screen fits on phones": "Quizstream: la pantalla de la sala cabe en el móvil",
+    "Quizstream": "Quizstream",
+    "On an upright phone you can see the whole room code, not just its first letter.": "Con el móvil en vertical se ve el código de sala entero, no solo la primera letra.",
+    "If the game can't connect, it no longer tells you to play a Practice that Quizstream doesn't have.": "Si el juego no puede conectarse, ya no te manda a jugar una práctica que Quizstream no tiene.",
     "Boxed: easier to play on a phone": "Boxed: más fácil de jugar en el móvil",
     "Boxed": "Boxed",
     "Every new problem opens at the top, ready to read": "Cada problema nuevo se abre desde el principio, listo para leer",

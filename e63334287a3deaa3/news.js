@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.189.2', title: 'Quizstream: the room screen fits on phones', kind: 'fix',
+     tags: ['Quizstream'], items: [
+      'On an upright phone you can see the whole room code, not just its first letter.',
+      'If the game can\'t connect, it no longer tells you to play a Practice that Quizstream doesn\'t have.']},
     {date: '2026-12-24', version: '2.189.1', title: 'Boxed: easier to play on a phone', kind: 'fix',
      tags: ['Boxed'], items: [
       'Every new problem opens at the top, ready to read',
