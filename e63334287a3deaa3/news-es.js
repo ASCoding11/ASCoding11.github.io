@@ -7,6 +7,15 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Sudoku: cells with notes can be picked again": "Sudoku: las casillas con notas se pueden volver a elegir",
+    "Sudoku": "Sudoku",
+    "Tapping right on a pencil note now picks its cell. Before, the next number could say “Pick a cell first”.": "Al tocar justo encima de una nota ahora se elige su casilla. Antes, el siguiente número podía decir «Pick a cell first».",
+    "Pitchside: the menus by controller too": "Pitchside: también los menús con el control",
+    "Pitchside": "Pitchside",
+    "The box of controls, the hints and the pause menu name the buttons on your own Xbox, PlayStation or Nintendo controller": "El cuadro de controles, las pistas y el menú de pausa nombran los botones de tu propio control de Xbox, PlayStation o Nintendo",
+    "The menus work with a controller too, and unplugging it pauses": "Los menús también se manejan con el control, y si se desconecta, el juego se pausa",
+    "On phones, a thumb that lands just beside the stick still moves you": "En el móvil, un pulgar que cae justo al lado de la palanca también te mueve",
+    "Keys no longer stick after a Cmd shortcut on a Mac": "Las teclas ya no se quedan pulsadas después de un atajo con Cmd en un Mac",
     "Updraft: a camera that keeps up on phones, and a climber who really jumps": "Updraft: una cámara que te sigue en el teléfono y un escalador que salta de verdad",
     "Better on phones": "Mejor en el teléfono",
     "On a phone the camera now follows you round every bend, so your thumb is free to jump. You can switch it off in Settings.": "En el teléfono la cámara ahora te sigue en cada curva, así tu pulgar queda libre para saltar. Puedes apagarla en Configuración.",

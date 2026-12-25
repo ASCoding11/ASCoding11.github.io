@@ -117,6 +117,15 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.215.1', title: 'Sudoku: cells with notes can be picked again', kind: 'fix',
+     tags: ['Sudoku'], items: [
+      'Tapping right on a pencil note now picks its cell. Before, the next number could say “Pick a cell first”.']},
+    {date: '2026-12-24', version: '2.215', title: 'Pitchside: the menus by controller too', kind: 'feature',
+     tags: ['Pitchside'], items: [
+      'The box of controls, the hints and the pause menu name the buttons on your own Xbox, PlayStation or Nintendo controller',
+      'The menus work with a controller too, and unplugging it pauses',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
     {date: '2026-12-24', version: '2.214', title: 'Updraft: a camera that keeps up on phones, and a climber who really jumps', kind: 'feature',
      cover: 'Better on phones', tags: ['Updraft'], items: [
       'On a phone the camera now follows you round every bend, so your thumb is free to jump. You can switch it off in Settings.',
