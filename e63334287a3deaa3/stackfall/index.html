@@ -117,6 +117,12 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offse
 .keys dd{margin:0;color:var(--ink-2)}
 .touchnote{display:none}
 .is-touch .touchnote{display:block}
+/* phones and tablets: the buttons on the screen instead of the list of keys */
+.keys.tkeys{display:none}
+.tkeys dt{display:flex;gap:4px;padding:5px 7px;justify-self:stretch;justify-content:center}
+.tkeys dt svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.tkeys dd{align-self:center}
+@media (pointer:coarse){#how .keys{display:none}#how .tkeys{display:grid}.is-touch .touchnote{display:none}}
 
 /* game over */
 .grid4{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0 18px}
@@ -260,6 +266,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offse
         <dt>ESC / <span data-kb="pause" data-kb-case="upper">P</span></dt><dd>Pause</dd>
         <dt data-kb="mute" data-kb-case="upper">M</dt><dd>Sound on / off</dd>
       </dl>
+      <dl class="keys tkeys" id="tkeys"></dl>
       <p class="howtxt touchnote">On a touch screen, use the buttons: arrows to move, the chevron to soft drop, the round arrows to turn, and Drop to slam the piece down.</p>
       <div class="row" style="margin-top:12px"><button class="cta" id="howClose" type="button">Got it</button><button class="ghost" id="keysHow" type="button">Change keys</button></div>
     </div>
@@ -1139,8 +1146,21 @@ $('modesP').onclick=toModes;$('modesO').onclick=toModes;
 $('pauseBtn').onclick=()=>{if(paused)resume();else pause()};
 $('muteBtn').onclick=()=>{ensureAudio();setMuted(!muted)};
 $('soundMenu').onclick=$('soundPause').onclick=()=>{ensureAudio();setMuted(!muted)};
-$('keysMenu').onclick=$('keysPause').onclick=$('keysHow').onclick=()=>KB.open();
-function openHow(tab){setTab(tab);$('how').hidden=false;$('howClose').focus()}
+// On a phone Controls shows what the buttons on the screen do (the keys are still under Change keys there).
+const COARSE=matchMedia('(pointer:coarse)');
+$('keysMenu').onclick=$('keysPause').onclick=()=>COARSE.matches?openHow(game&&screen==='game'?game.mode:'classic',true):KB.open();
+$('keysHow').onclick=()=>KB.open();
+function openHow(tab,ctl){
+  setTab(tab);$('how').hidden=false;
+  if(!COARSE.matches){$('howClose').focus();return}
+  $('howClose').focus({preventScroll:true});$('how').scrollTop=0; // from the top: focusing the last button would scroll to the end
+  if(ctl)$('tkeys').scrollIntoView({block:'center'});
+}
+for(const [acts,txt] of [['left right','Move (hold to slide)'],['soft','Soft drop'],['hard','Hard drop'],['cw','Rotate clockwise'],['ccw','Rotate counter-clockwise'],['hold','Hold (Classic)']]){
+  const dt=document.createElement('dt'),dd=document.createElement('dd');
+  for(const a of acts.split(' '))dt.append(document.querySelector('#touch [data-a="'+a+'"] svg').cloneNode(true));
+  dd.textContent=txt;$('tkeys').append(dt,dd);
+}
 function closeHow(){$('how').hidden=true}
 function setTab(t){$('tabC').setAttribute('aria-selected',String(t==='classic'));$('tabS').setAttribute('aria-selected',String(t==='sand'));$('howC').hidden=t!=='classic';$('howS').hidden=t!=='sand'}
 $('howMenu').onclick=()=>openHow('classic');$('howPause').onclick=()=>openHow(game?game.mode:'classic');
