@@ -43,6 +43,24 @@ export default {
       await t.press('#pauseBtn'); await t.press('#pauseOv #brlb-ranked button:nth-child(2)'); t.same(await t.eval(() => localStorage['ranked:v1']), '{"gridpop":0}', 'the choice after pressing Unranked in the pause card'); await t.press('#pauseOv #brlb-ranked button:nth-child(1)'); await t.press('#resumeBtn');
       await lose(t); await t.press('#overBoard'); await shut(); t.check(await t.seen('#againBtn'), 'the end card is gone after closing the Leaderboard');
     },
+    'with the keys: a piece moves to the edge and no further, Enter puts it down only where it fits, Escape puts it back': async t => {
+      await put(t, (r, c) => r === 7 && c < 6, ['dot', 'sq2', null]); await t.key('2'); await t.keys([...Array(6).fill('ArrowRight'), ...Array(5).fill('ArrowDown')]); await t.key('Enter'); const at = () => t.eval(() => [__gp.st.board.flatMap((x, i) => (x ? [i] : [])), __gp.st.score, __gp.st.tray.map(p => p && p.s)]);
+      t.same(await at(), [[54, 55], 14, ['dot', null, null]], 'the board, the score and the tray after a square of four in the bottom right corner filled the last row'); await t.run(700);
+      await t.key('Enter'); t.same(await at(), [[54, 55], 14, ['dot', null, null]], 'the same after Enter with the next piece on a taken square'); await t.key('Escape'); t.same(await t.eval(() => [__gp.kb.sel, __gp.state]), [-1, 'active'], 'the piece in hand and the game after Escape'); await t.key('Escape'); t.same(await t.eval(() => __gp.state), 'paused', 'the game after Escape with nothing in hand');
+    },
+    'Restart asks first, and wipes the board but not the best': async t => {
+      const now = () => t.eval(() => [__gp.st.score, __gp.st.board.filter(x => x).length, +document.querySelector('#best').textContent, __gp.state]);
+      await put(t, (r, c) => r === 7 && c < 6, ['dot', 'dot', 'dot'], { score: 250 }); await place(t, 0, 0, 0); t.same(await now(), [251, 7, 251, 'active'], 'score, squares taken, best and the game before Restart'); await t.key('r'); await t.press('#confNo'); t.same(await now(), [251, 7, 251, 'active'], 'the same after Restart and “Keep playing”');
+      await t.key('r'); await t.press('#confYes'); await t.run(300); t.same([await now(), await t.text('#score'), await t.eval(() => __gp.st.tray.filter(p => p).length)], [[0, 0, 251, 'active'], '0', 3], 'the same, the score on screen and the pieces after Restart and “Start over”'); await t.load(true); t.same(await t.eval(() => [__gp.st.score, __gp.st.board.filter(x => x).length, __gp.best]), [0, 0, 251], 'score, squares taken and best when the game is opened again');
+    },
+    'three new pieces come once all three are placed, and not before': async t => {
+      const tray = () => t.eval(() => __gp.st.tray.map(p => p && p.s)); await put(t, () => false, ['dot', 'i2h', 'sq2']); await place(t, 1, 0, 0); t.same(await tray(), ['dot', null, 'sq2'], 'the tray after one piece'); await place(t, 0, 2, 0); t.same(await tray(), [null, null, 'sq2'], 'the tray after two');
+      await t.load(true); t.same(await tray(), [null, null, 'sq2'], 'the tray when the game is opened again'); await place(t, 2, 5, 5); t.same((await tray()).filter(x => x).length, 3, 'pieces in the tray after the third');
+    },
+    'a combo goes on when the game is opened again': async t => {
+      await put(t, (r, c) => (r === 0 || r === 7) && c < 7, ['dot', 'dot', 'dot']); await place(t, 0, 0, 7); await place(t, 1, 3, 3); t.same(await t.eval(() => __gp.st.score), 12, 'the score after one line and a piece more');
+      await t.load(true); await place(t, 2, 7, 7); await t.run(600); t.same([await t.eval(() => __gp.st.score), await t.seen('#comboPill')], [12 + 1 + 20, true], 'the score, and whether the combo is on screen, after a second line, the game opened again in between');
+    },
   },
   breaks: [
     { name: 'lines give half', find: 'n>0?5*n*(n+1):0', put: 'n>0?5*n:0', test: 'a full row and column go together, and a second clear soon after counts double' },
@@ -55,5 +73,12 @@ export default {
     { name: 'the end card cannot open the board', find: "tap(id,()=>{const b=board();if(b)b.click()});", put: '', test: 'the Leaderboard buttons never lie over the key hint, and the board opens from the end card' },
     { name: 'the game in progress is not kept', find: "function save(){", put: 'function save(){return;' },
     { name: 'a finger picks nothing up', find: 'if(drag||!playing()||anyOverlay())return;', put: "if(e.pointerType==='touch'||drag||!playing()||anyOverlay())return;", size: 'phone' },
+    { name: 'the arrows push a piece off the board', find: 'kb.c=Math.max(0,Math.min(N-sh.w,kb.c))', put: '', test: 'with the keys: a piece moves to the edge and no further, Enter puts it down only where it fits, Escape puts it back' },
+    { name: 'Escape pauses with a piece in hand', find: 'if(kb.sel>=0){kb.sel=-1;prevAny=false;dirty=true;return}', put: '', test: 'with the keys: a piece moves to the edge and no further, Enter puts it down only where it fits, Escape puts it back' },
+    { name: 'Restart does not ask', find: 'if(!st||st.moves===0){newGame();return}', put: '{newGame();return}', test: 'Restart asks first, and wipes the board but not the best' },
+    { name: '“Keep playing” starts over', find: "tap('confNo',()=>{$('confirmOv').hidden=true;resume()})", put: "tap('confNo',()=>{$('confirmOv').hidden=true;newGame()})", test: 'Restart asks first, and wipes the board but not the best' },
+    { name: 'a new game forgets the best', find: 'bestAtStart=best;lastReportedScore=0;', put: 'bestAtStart=best=0;lastReportedScore=0;writeBest();', test: 'Restart asks first, and wipes the board but not the best' },
+    { name: 'new pieces after every piece', find: 'if(!st.tray[0]&&!st.tray[1]&&!st.tray[2])', put: 'if(!st.tray[slot])', test: 'three new pieces come once all three are placed, and not before' },
+    { name: 'the combo is not kept with the game', find: 'combo:o.cb', put: 'combo:0', test: 'a combo goes on when the game is opened again' },
   ],
 };
