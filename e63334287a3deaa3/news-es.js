@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Putt Putt: your score is easy to read on small phones": "Putt Putt: tu puntuación se lee bien en móviles pequeños",
+    "Putt Putt": "Putt Putt",
+    "Your score against par now sits beside the hole's name instead of hiding under the Card button.": "Tu puntuación respecto al par ahora está junto al nombre del hoyo en vez de quedar tapada por el botón Card.",
+    "On a phone, the menu button asks before it drops a round you have started.": "En el móvil, el botón de menú pregunta antes de abandonar una ronda empezada.",
+    "Quick match and Play in room now show what they are doing on a sideways phone.": "Quick match y Play in room ahora muestran lo que están haciendo con el móvil en horizontal.",
     "Stackfall: see what every button does on your phone": "Stackfall: mira qué hace cada botón en el móvil",
     "Stackfall": "Stackfall",
     "Controls now shows the buttons on your screen: move, turn, drop and hold": "Controles ahora muestra los botones de tu pantalla: mover, girar, soltar y reservar",

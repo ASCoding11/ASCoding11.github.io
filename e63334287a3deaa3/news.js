@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.191.4', title: 'Putt Putt: your score is easy to read on small phones', kind: 'fix',
+     tags: ['Putt Putt'], items: [
+      'Your score against par now sits beside the hole\'s name instead of hiding under the Card button.',
+      'On a phone, the menu button asks before it drops a round you have started.',
+      'Quick match and Play in room now show what they are doing on a sideways phone.']},
     {date: '2026-12-24', version: '2.191.3', title: 'Stackfall: see what every button does on your phone', kind: 'fix',
      tags: ['Stackfall'], items: [
       'Controls now shows the buttons on your screen: move, turn, drop and hold',
