@@ -160,7 +160,7 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
     ring underneath, lighter ones above and a bright cap, or four zigzag skirts for a pine (`skirt`), in the colours of
     `LEAF3`. `roundCrown()` leaves out the faces buried inside a neighbouring clump. The instanced trees within `NEAR`
     metres of a lot wear the same top (`M.treeTop`) on medium and high; the far ones, and all of them on low, keep the
-    plain shape, which is a tenth of the triangles. `LEAF3` and the colours given to `round3` should stay the same.
+    plain shape: 80 triangles for 653 on a round tree, 48 for 112 on a pine. `LEAF3` and the colours given to `round3` should stay the same.
   - Paint and roads are worked out per screen dot, so they are sharp at any distance (`M.paint`, `M.road` in `models.js`).
     The lot's sheet (`lotPaint` in `world.js`) is drawn as masks, not colours: red is white paint, green yellow paint, both
     together the dark of a hazard stripe, blue the asphalt (a little less blue is an oil stain). Draw new paint with
@@ -396,8 +396,17 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
     skip the garage itself (`old`, `oldNeed`, `mid` and `last` are what a company started before a change of prices
     keeps, see Saved data).
   - The Brand licensing upgrade (opens with the headquarters, $500M x 1.45 a level, 400 levels) adds 5% a level to
-    every division. A performance kit from the parts works sells for $2M (`D.KIT_PRICE`), and a gallery car earns
-    0.3% of its price a second (`D.GALLERY_RATE`).
+    every division. A performance kit from the parts works sells for $2M (`D.KIT_PRICE`), and visitors pay
+    0.3% of a gallery car's price a second (`D.GALLERY_RATE`).
+  - **Cars on show.** Visitors' money is small change (0.03% of all income on day 2, next to nothing by day 11), so
+    the gallery's real worth is its bonus: each different collection car on show adds to **everything you earn** while
+    it stands there, by rarity (`show` in `D.RARITY`): common and uncommon 1%, rare and epic 2%, legendary 3%, exotic
+    4%, mythic 5% (`core.showBonus`, part of `core.carMult`, so of `payMult` and `saleMult`). A second one of the same
+    car and the founder's car add nothing. 6 spots, 12 with the museum tower (`core.gallerySpots`). `core.showBest()`
+    fills the spots with the best cars, one of each first, and never lowers the bonus; it is behind "Show my best cars"
+    in the Cars panel and the E prompt inside the room, and the Cars tab gets a dot when it would add something. The
+    room holds six stands (`L.GALLERY` in `world.js`, `W.galLight(n)` lights one lamp for each car); cars 7 to 12 are
+    only in the panel. A new company takes the cars off show; one click puts them back.
   - Every helper is bought: the first mechanic, the cashier, the second mechanic, the valet, the detailer and the
     foreman with their pads ($100, $500, $900, $4.8K, $14K, $60K), the rest in the Staff panel at
     `base x g^n x 1.18^(helpers you have) x 2.6^(stage - 1)`, so each one costs more of your income than the last as

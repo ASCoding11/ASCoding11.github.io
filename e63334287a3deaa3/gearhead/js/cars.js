@@ -335,7 +335,8 @@
         var k = 'd' + i + keyOf(c); want[k] = 1;
         if (!disp[k]) { var g = M.car(c.id, c.c); var p = L.DISP[i]; g.position.set(p.x, i >= 10 ? 0.27 : i >= 2 && i < 6 ? 0.3 : world.floorAt(p.x, p.z) || 0.12, p.z); g.rotation.y = i < 2 || i >= 6 ? 0.35 : -0.35; root.add(g); disp[k] = g; world.puff(p.x, 0.5, p.z, 8, 0xffffff, 3); }
       });
-      core.allCars().filter(function (c) { return c.gal; }).slice(0, core.gallerySpots()).forEach(function (c, i) {
+      var shown = core.onShow(); world.galLight(Math.min(6, shown.length));
+      shown.forEach(function (c, i) {
         var k = 'g' + i + keyOf(c); want[k] = 1;
         if (!disp[k]) { var g = M.car(c.id, c.c); var p = L.GAL[i]; g.position.set(p.x, (p.y || 0) + 0.3, p.z); g.rotation.y = p.yaw != null ? p.yaw : 0.5; root.add(g); disp[k] = g; }
       });
