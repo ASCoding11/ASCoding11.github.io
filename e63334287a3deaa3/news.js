@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.211.3', title: 'Props vs Hunters: Skip wait is back in reach', kind: 'fix',
+     tags: ['Phones'], items: [
+      'On an upright phone, the hunter\'s message covered the Skip wait button. Now you can tap it.',
+      'Fire and Skip wait have dark, clearer text, and the map and bot buttons are taller.']},
     {date: '2026-12-24', version: '2.211.2', title: 'Battle Royale: smoother running jumps and landings', kind: 'fix',
      tags: ['Battle Royale'], items: [
       'Running jumps, landings, gliders and weapon switches flow into each other instead of snapping.',

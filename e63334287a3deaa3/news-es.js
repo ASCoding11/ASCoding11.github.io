@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Props vs Hunters: Skip wait is back in reach": "Props vs Hunters: Saltar espera vuelve a verse",
+    "Phones": "Móviles",
+    "On an upright phone, the hunter's message covered the Skip wait button. Now you can tap it.": "Con el móvil en vertical, el mensaje del cazador tapaba el botón de saltar la espera. Ahora puedes tocarlo.",
+    "Fire and Skip wait have dark, clearer text, and the map and bot buttons are taller.": "Disparar y saltar la espera tienen texto oscuro y más claro, y los botones de mapa y bots son más altos.",
     "Battle Royale: smoother running jumps and landings": "Battle Royale: saltos en carrera y aterrizajes más fluidos",
     "Battle Royale": "Battle Royale",
     "Running jumps, landings, gliders and weapon switches flow into each other instead of snapping.": "Los saltos en carrera, los aterrizajes, el planeador y los cambios de arma se enlazan con fluidez, sin tirones.",
