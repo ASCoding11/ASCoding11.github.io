@@ -117,6 +117,13 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.230.40', title: 'Blockstorm: a much faster start on phones', kind: 'fix',
+     tags: ['Blockstorm'], items: [
+      'On a phone the menu is up in a few seconds, and the city is built behind it while you choose.',
+      'Matches run smoother on a slow phone, and at full speed instead of in slow motion.',
+      'The shop opens at once and its gun pictures fill in.',
+      'Pausing a solo match rests your phone instead of drawing the storm behind the card.',
+      'Fixed: starting a new match with your thumb still on the stick no longer leaves you with a blank screen.']},
     {date: '2026-12-25', version: '2.230.39', title: 'Backrooms Escape: now in Spanish', kind: 'fix',
      tags: ['Backrooms Escape'], items: [
       'The whole game speaks Spanish: the menu, the hints, the messages and all five tapes. Switch any time under Settings.',
