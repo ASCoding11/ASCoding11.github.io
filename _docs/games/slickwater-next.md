@@ -50,16 +50,16 @@ Run in a real browser since (25 December), all pass unless it says otherwise:
   rooms-gallery, rooms-home, rooms-jewel, rooms-longshelf, rooms-map, rooms-monarch, rooms-nine, rooms-office,
   rooms-penthouse, rooms-pier, rooms-quiet, rooms-rob, rooms-seaport, rooms-shops, rooms-shut, rooms-sit,
   rooms-stacks, rooms-station, rooms-subway, rooms-tower, rooms-up, rooms-upstairs, saddle-check, schools-check,
-  shore-check, stuck-check, switch-check, thumb-check, thumb-fights, tight-check, transit, window-check, yards-check.
+  shore-check, sights-check, slab-check, slips-check, spots-check, stand, stops, story-cards, stranger-park,
+  street-shot, stuck-check, swim-check, switch-check, terminal-check, terminal-drive, through-check, thumb-check,
+  thumb-fights, tight-check, traffic-play, transit, trunks, trunks-check, units, window-check, yards-check.
 - Not compared since: street-check, rooms-doors, rooms-fronts, boards-check, doubles-check, friends-check, corners-check, cover-check, crowd-stays, cars-nudge, cans, blind-check.
 
 Not run yet when this was written (strike out what the pull request says has passed since):
 
 landmarks-local mission-fights outings-check panes-check plazas-check police-play rooftops-check rooms-clear
-rooms-corner scars-check shapes-check sights-check slab-check slips-check spots-check spots-play stand stops
-story-cards stranger-park street-shot swim-check switchyard-check tables-check terminal-check terminal-drive
-through-check traffic-play trunks trunks-check under-check units view-check villages-escape villages-garden
-villages-greens walk-check wayout-check wedding-check weigh
+rooms-corner scars-check shapes-check spots-play switchyard-check tables-check under-check view-check villages-escape
+villages-garden villages-greens walk-check wayout-check wedding-check weigh
 
 Plain-node tests (run with `node`, not through `tests/play.js`): list-check, cars-rows, flat-check, roads-check, bump-check,
 cabs-check, story-check, traffic-check. Also outside the 210 and not run: cars-check, streets-check, shops-check, rooms-check,

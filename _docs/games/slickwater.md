@@ -56,11 +56,14 @@ Center memorial stays quiet (no weapons, no jobs). `js/list.js` names every scri
 players find it under Credits in Settings.
 
 **Storage:** `localStorage` `slickwater:save` = `{ v: 1, done: {}, cash, story: { done: { id: { n, best, medals } },
-cur: { id, step }, flags }, you (where you are, health, guns), two (the other one of the pair), cars, garage, rooms,
+cur: { id, step, cp }, flags }, you (where you are, health, guns), two (the other one of the pair), cars, garage, rooms,
 wear, phone, radio, hints }`, every part's own corner through `RP.part(name, defaults)`; the first version's fields
 (`missions`, `orders`, `gold`, `left`, `settings`, its `garage`) stay in it untouched, so its saves load;
 `slickwater:settings` has the settings and changed keys, `slickwater:note` whether the first note was read. `slickwater:runs` is how well it ran here, this time and the time before (Settings, Screen, How it runs here); it is never sent anywhere. Spanish
 is in `js/es/<part>.js`, one entry for every string.
+`story.cur.cp` (since 25 December 2026; older saves have none and still load) is the last checkpoint of the job you are in: where, health,
+what you carried, the time taken. A phone's browser may load the page anew in the middle of a job; Continue goes on from there, as Try again
+does. `tests/resume-check.js` loads the page anew in all 16.
 
 **The first version** (an invented port city, eight jobs) is still playable from the title (`old/`, with its own
 `DESIGN.md` and tests) until the new one replaces it; its Locker (`locker.js`, `../shop/catalog/slickwater.js`,

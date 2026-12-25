@@ -2,7 +2,7 @@
  * How the game runs on this very phone or computer (Settings, Screen, "How it runs here"): one page an owner can take a picture of. Nothing leaves the device.
  * Counted while somebody plays, not in menus: pictures a second on foot and in a car, pictures that took over a tenth of a second, the slowest places (ten seconds or
  * more), how long loading took, and whether the browser threw the page out (no room left: it loads anew without a word). This time and the time before are kept.
- *   RP.Report.now() · RP.Report.rows() -> [[what, value], …] · RP.Report.draw()
+ *   RP.Report.out(): it did, the last time · RP.Report.now() · RP.Report.rows() -> [[what, value], …] · RP.Report.draw()
  */
 (function () {
   'use strict';
@@ -10,6 +10,7 @@
   function clean() { return { at: Date.now(), on: 0, q: RP.R.qname, load: 0, foot: [0, 0], car: [0, 0], slow: 0, worst: [], lost: 0, again: 0 }; }   // (foot, car: [seconds, pictures])
   function keep(on) { me.on = on ? Date.now() : 0; me.load = Math.round((RP.readyMs || 0) / 100) / 10; me.again = RP.lost ? RP.lost.again : 0; saved = performance.now(); try { localStorage.setItem(KEY, JSON.stringify([me, was])); } catch (e) {} }
   Rp.now = function () { return me; };
+  Rp.out = function () { return !!(was && was.out) && !(me && me.on || Rp.told); };   // the browser threw the page out last time (the title says it, js/menu.js, until you play)
   RP.sys.add('report', {
     order: 990,
     init: function () {
