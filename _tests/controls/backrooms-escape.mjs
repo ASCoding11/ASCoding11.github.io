@@ -37,7 +37,7 @@ export default {
   breaks: [
     { name: 'Cmd leaves a key down', find: 'Controls.letGo(', put: "addEventListener('blur',", test: 'keys' },
     { name: 'a press waits for the next frame', find: 'PAD.poll();', put: '', test: 'controller: plug in and play' },
-    { name: 'pausing with a thumb down leaves the stick dead', find: "if (G.state !== 'play') { stickEnd(); runEnd(); lookT.id = null; }", put: '', test: 'Run looks around, and a pause drops both thumbs' },
+    { name: 'the thumb on Run does not look around', find: 'look(e.clientX - runT.x, e.clientY - runT.y, 0.0052);', put: '', test: 'Run looks around, and a pause drops both thumbs' },
     { name: 'sliding off Run', find: "['pointerup', 'pointercancel', 'lostpointercapture'].forEach((ev) => tRun", put: "['pointerup', 'pointermove'].forEach((ev) => tRun", test: 'Run looks around, and a pause drops both thumbs' }
   ]
 };
