@@ -32,3 +32,11 @@ Graaff-Reinet
 Plettenberg Bay
 Upington
 Magaliesburg
+
+[add]
+Umhlanga|Umhlanga Rocks
+Qonce|King William's Town
+Mafikeng|Mahikeng
+Ballitoville|Ballito
+Grahamstown|Makhanda
+Emalahleni|Witbank

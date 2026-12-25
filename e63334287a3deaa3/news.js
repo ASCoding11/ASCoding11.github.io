@@ -117,6 +117,109 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.82', title: 'Blockstorm loadouts speak Spanish', kind: 'fix',
+     tags: ['Blockstorm', 'Español'], items: [
+      'Playing in Spanish? Your four starting loadouts in Blockstorm now have Spanish names. Any name you typed yourself stays exactly as you wrote it.']},
+    {date: '2026-12-25', version: '2.233.81', title: 'The Light and Dark menu speaks Spanish', kind: 'fix',
+     tags: ['Español'], items: [
+      'With the site in Spanish, the Auto, Light and Dark menu is now fully in Spanish in Boxed, in Hype Cycle Exchange and here in the Back Room.']},
+    {date: '2026-12-25', version: '2.233.80', title: 'Sudoku\'s number keys fit sideways', kind: 'fix',
+     tags: ['Sudoku'], items: [
+      'Play Sudoku with your phone sideways and every row of number keys stays on the screen, even with the browser\'s address bar showing.']},
+    {date: '2026-12-25', version: '2.233.79', title: 'Pause a Deepword practice dive', kind: 'fix',
+     tags: ['Deepword'], items: [
+      'Practice dives have a Pause button now. Your air holds until you carry on.',
+      'Switch to another app mid-question and practice pauses by itself. The Daily Dive still runs on.']},
+    {date: '2026-12-25', version: '2.233.78', title: 'Pause a Trivium game', kind: 'fix',
+     tags: ['Trivium'], items: [
+      'Playing alone against the clock? A Pause button stops it and covers the question until you carry on.',
+      'Switch to another app mid-question and the game pauses by itself, Blitz included.']},
+    {date: '2026-12-25', version: '2.233.77', title: 'Curb Club: pausing stops the trick duel clock', kind: 'fix',
+     tags: ['Curb Club'], items: [
+      'Pause a trick duel against bots and the time to set or copy a trick waits for you. It used to keep running, and could cost you a letter.']},
+    {date: '2026-12-25', version: '2.233.76', title: 'Showdown: one hand is one hand', kind: 'fix',
+     tags: ['Showdown'], items: [
+      'After your first practice hand, the menu now says "1 hand played" instead of "1 hands played".']},
+    {date: '2026-12-25', version: '2.233.75', title: 'Puffer Party: How to play stops the fuse', kind: 'fix',
+     tags: ['Puffer Party'], items: [
+      'Playing the bots on your own? Open How to play in the middle of a turn and the fuse waits. Close it and you have just as much time left as before.']},
+    {date: '2026-12-25', version: '2.233.74', title: 'Lokop: How to play no longer freezes the duel', kind: 'fix',
+     tags: ['Lokop'], items: [
+      'Open How to play in the middle of a duel, close it with Escape or P, and the fight carries on. If you had paused first, you go back to the pause screen.']},
+    {date: '2026-12-25', version: '2.233.73', title: 'Rampline: undo brings back the old look', kind: 'fix',
+     tags: ['Rampline'], items: [
+      'Track builder: try Summer, Snow or Desert, then tap Undo once to get the old look back, with every piece still in place']},
+    {date: '2026-12-25', version: '2.233.72', title: 'Putt Putt: no more stuck turns', kind: 'fix',
+     tags: ['Putt Putt'], items: [
+      'Pass and play: look at the scorecard right after your ball drops, and the next player can still putt when it\'s their turn']},
+    {date: '2026-12-25', version: '2.233.71', title: 'Golf Tour speaks Spanish', kind: 'fix',
+     tags: ['Golf Tour'], items: [
+      'Set the site to Spanish and Golf Tour follows: menus, how to play, your caddie, scorecards and results.']},
+    {date: '2026-12-25', version: '2.233.70', title: 'Deepword: 830 more everyday answers count', kind: 'fix',
+     tags: ['Deepword'], items: [
+      'Another 340 of the biggest questions got the same check: we typed 20,000 normal guesses, then added the fair ones they refused.',
+      'New ones include Die Hard for a movie set in California, Shaun of the Dead for one set in Britain and Sausage rolls for a picnic.',
+      'Hogwarts, Central Perk and other made-up places no longer count as a real place where a movie or show is set.']},
+    {date: '2026-12-25', version: '2.233.69', title: 'Hype Cycle Exchange speaks Spanish', kind: 'fix',
+     tags: ['Hype Cycle Exchange'], items: [
+      'Play Hype Cycle Exchange in Spanish: menus, the Daily Challenge and class games.']},
+    {date: '2026-12-25', version: '2.233.68', title: 'Boxed speaks Spanish', kind: 'fix',
+     tags: ['Boxed'], items: [
+      'Set the site to Spanish and Boxed follows: menus, live games and share cards. The math problems stay in English.']},
+    {date: '2026-12-25', version: '2.233.67', title: 'Dark Splash speaks Spanish', kind: 'fix',
+     tags: ['Dark Splash'], items: [
+      'Set the site to Spanish and Dark Splash follows: menus, stalls, hints, room names and the painted signs in the pools.']},
+    {date: '2026-12-25', version: '2.233.66', title: 'Bed Battles: no more frozen match after a pause', kind: 'fix',
+     tags: ['Bed Battles'], items: [
+      'Pressing the stall key on the pause screen used to freeze your match for good. Now it waits until you\'re back in the game.']},
+    {date: '2026-12-25', version: '2.233.65', title: 'Bed Battles now speaks Spanish', kind: 'fix',
+     tags: ['Bed Battles'], items: [
+      'Pick Español and the whole game follows: menu, how to play, the stall, hints, knockout messages and results.',
+      'Switch language in the middle of a match and nothing is lost.']},
+    {date: '2026-12-25', version: '2.233.64', title: 'Scribble Live now speaks Spanish', kind: 'fix',
+     tags: ['Scribble Live'], items: [
+      'Menus, the lobby, topics, hints and results are all in Spanish when you pick Español. The words you draw and guess stay in English, so friends in both languages can share a room.']},
+    {date: '2026-12-25', version: '2.233.63', title: 'Putt Putt in Spanish', kind: 'fix',
+     tags: ['Putt Putt'], items: [
+      'The whole game reads in Spanish now: menus, how to play, tips, shot power, scorecards, the daily hole and online rooms.']},
+    {date: '2026-12-25', version: '2.233.62', title: 'Battle Royale: practice bots find the stairs', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Practice bots now use stairs, doors and balconies to reach loot and get out, instead of getting stuck against a wall.',
+      'They pick up more guns that way, so practice matches put up a better fight.']},
+    {date: '2026-12-25', version: '2.233.61', title: 'Deepword: 690 more everyday answers count', kind: 'fix',
+     tags: ['Deepword'], items: [
+      'Another 340 of the biggest questions got the same check: we typed 20,000 normal guesses, then added the fair ones they refused.',
+      'New ones include The Greatest Showman for a family movie, Luke Littler for a young star and Sausage and mash for a school lunch.',
+      'More British words count too, like a car\'s bonnet, a glove box, suncream and a programme at a game.']},
+    {date: '2026-12-25', version: '2.233.60', title: 'Map rotation in Spanish', kind: 'fix',
+     tags: ['Props vs Hunters'], items: [
+      'In Spanish, the "Rotate" map choice in Props vs Hunters\' match settings now says "Rotar", like the maps next to it.']},
+    {date: '2026-12-25', version: '2.233.59', title: 'Key hints in Spanish', kind: 'fix',
+     tags: ['Props vs Hunters', 'Sandspike', 'Gridpop', 'Melon Merge'], items: [
+      'In Spanish, key hints that list more than one key now read all the way through: "CLIC IZQ. · E" in Props vs Hunters, "Espacio · E" in Sandspike, and the same in Gridpop, Melon Merge and Rimshot.']},
+    {date: '2026-12-25', version: '2.233.58', title: 'Hotspot: screen readers name the globe in Spanish', kind: 'fix',
+     tags: ['Hotspot'], items: [
+      'With the site in Spanish, a screen reader now calls the globe "Globo terráqueo" instead of "Globe".']},
+    {date: '2026-12-25', version: '2.233.57', title: 'Dark Splash: quicker to open.', kind: 'fix',
+     tags: ['Dark Splash'], items: [
+      'The menu works sooner, and the pool halls are built behind it.',
+      'Playing alone on a slow computer no longer runs in slow motion.',
+      'Pausing on your own now stops the drawing and the hum of the halls.']},
+    {date: '2026-12-25', version: '2.233.56', title: 'Leaderboards: the title inside each game is in Spanish', kind: 'fix',
+     items: [
+      'With the site in Spanish, the leaderboard you open inside a game now has its title in Spanish too.']},
+    {date: '2026-12-25', version: '2.233.55', title: 'Chromaflage: the map menu is fully in Spanish', kind: 'fix',
+     tags: ['Chromaflage'], items: [
+      'With the game in Spanish, the first choice in the map menu now reads "Rotación diaria" instead of "Daily rotation".']},
+    {date: '2026-12-25', version: '2.233.54', title: 'Ranked games: your new rating is described in Spanish', kind: 'fix',
+     tags: ['Battle Royale', 'Props vs Hunters'], items: [
+      'With the site in Spanish, the note on your rating after a ranked match now reads "Puntaje con ranking" instead of "Ranked rating".']},
+    {date: '2026-12-25', version: '2.233.53', title: 'Tower Defense: the tower buttons are described in Spanish', kind: 'fix',
+     tags: ['Tower Defense'], items: [
+      'With the site in Spanish, screen readers now read each tower\'s name and price in Spanish, and resting the mouse on a tower explains it in Spanish too.']},
+    {date: '2026-12-25', version: '2.233.52', title: 'Geometry Run: the level code box is named in Spanish', kind: 'fix',
+     tags: ['Geometry Run'], items: [
+      'With the game in Spanish, a screen reader now names the level code box in Spanish, and says when it is waiting for you to paste a code.']},
     {date: '2026-12-25', version: '2.233.51', title: 'Sudoku: the board is named in Spanish', kind: 'fix',
      tags: ['Sudoku'], items: [
       'With the game in Spanish, a screen reader now names the board and the puzzle details in Spanish too.']},

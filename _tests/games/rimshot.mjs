@@ -13,6 +13,16 @@ const next = t => t.needs(() => __rs.G.S.phase === 'live' || __rs.G.S.over, 6000
 const last = (t, a, b) => t.eval(([a, b]) => { const S = __rs.G.S, o = S.ball; S.score[0] = a; S.score[1] = b; S.clock = 0.2; S.foul = null; o.mode = 'hold'; o.hold = 0; S.P[0].x = 4; S.P[1].x = 1; }, [a, b]);
 const over = t => t.needs(() => !document.querySelector('#over').hidden, 8000, 'no end screen after the buzzer');
 const rec = t => t.eval(() => JSON.parse(localStorage['rimshot:save']).rec);
+const live = t => t.needs(() => __rs.G.S.phase === 'live' && __rs.G.S.ball.mode === 'hold', 8000, 'the ball never came back into play'), leave = async t => { await t.key('Escape'); await t.press('#pMenu'); };
+// player 2 stands with the ball at 10 metres, player 1 right in front of him and reaching in as the ball goes down, until he has it
+const steal = async t => {
+  for (let i = 0; i < 12; i++) {
+    await live(t); if (await t.eval(() => __rs.G.S.ball.hold === 0)) return; await t.eval(() => { const S = __rs.G.S, [p, o] = S.P; o.x = 10; p.x = 10.9; o.vx = p.vx = 0; S.sc = 12; });
+    await t.needs(() => { const S = __rs.G.S, p = S.P[0]; return p.st === 'stand' && p.rec <= 0 && p.face < 0 && S.ball.ph > 0.22 && S.ball.ph < 0.32; }, 4000, 'player 1 never stood ready to reach in'); await t.key('s', 60); await t.run(400);
+  } t.need(false, 'twelve reaches at the ball by the floor, and not one steal');
+};
+const FOUL = 'reaching in on a shooter gives him a free throw worth one, unless Fouls is off', STREET = '1s and 2s, and Make it take it, stay on and change the points and who gets the ball', MINE = 'a baller of your own gets all the points and no more, and is still there later';
+const BACK = 'twelve seconds without a shot lose the ball, and a stolen one has to go back behind the arc', STREAK = 'the best streak in Practice counts jump shots only, and stays when you leave in the pause', LEAVE = 'the best Shootout is kept when you leave in the pause';
 
 export default {
   ready: () => window.__rs,
@@ -61,6 +71,30 @@ export default {
       await t.press('#tourPlay'); t.same(await t.eval(() => [...document.querySelectorAll('#stops .stop')].filter(e => !e.disabled).length), 1, 'stops open at first'); await t.press('#tourStart'); await t.needs(() => __rs.G.S.phase === 'live' && !(__rs.G.intro > 0), 6000, 'the first stop did not start');
       await last(t, 6, 2); await over(t); await t.load(true); await t.press('#tourPlay'); t.same(await t.eval(() => [...document.querySelectorAll('#stops .stop')].filter(e => !e.disabled).length), 2, 'stops open after winning the first');
     },
+    [FOUL]: async t => {
+      const reach = async () => { await put(t, 9); await t.eval(() => { __rs.G.S.P[1].x = 9.7; }); await t.run(50); await t.page.keyboard.down('w'); await t.run(90); await t.page.keyboard.down('ArrowDown'); await t.run(200); await t.page.keyboard.up('ArrowDown'); await t.page.keyboard.up('w'); };
+      await alone(t, 9); await reach(); await t.needs(() => __rs.G.S.phase === 'ft' && __rs.G.S.ft.rdy, 9000, 'no free throw after reaching in on a shooter'); const [a, b] = await score(t); await shoot(t); t.same(await score(t), [a + 1, b], 'the score after the free throw'); await next(t); t.same(await t.eval(() => __rs.G.S.poss), 1, 'who has the ball after it');
+      await leave(t); await t.press('#foulSw'); await alone(t, 9); await reach(); t.check(!await t.until(() => __rs.G.S.phase === 'ft', 4000), 'a free throw with Fouls switched off');
+    },
+    [STREET]: async t => {
+      await t.press('#oneSw'); await t.press('#makeSw'); await t.load(true); t.same(await t.eval(() => ['#oneSw', '#makeSw'].map(q => document.querySelector(q).checked)), [true, true], 'the two switches after opening the game again');
+      await alone(t, 9); await shoot(t); t.same(await score(t), [1, 0], 'after a jump shot from inside the arc'); await next(t); t.same(await t.eval(() => __rs.G.S.poss), 0, 'who has the ball after the basket'); await put(t, 6); await shoot(t); t.same(await score(t), [3, 0], 'after one from behind the arc');
+    },
+    [MINE]: async t => {
+      const now = () => t.eval(() => { const o = {}; for (const k of ['spd', 'jmp', 'sht', 'hnd', 'def', 'phy']) o[k] = document.querySelectorAll(`#mkp_${k} .on`).length; return { o, sum: Object.values(o).reduce((a, b) => a + b), shut: document.querySelector('#mkSave').disabled }; }), [all, fast] = await t.eval(() => [__rs.R.BUDGET, __rs.R.MK_SJ]);
+      await t.press('#botPlay'); await t.press('#selEdit'); await t.page.fill('#mkName', 'Zed'); let q = await now(); for (const k of Object.keys(q.o)) while (await t.eval(k => !document.querySelector('#mka_' + k).disabled, k)) { await t.press('#mka_' + k); q = await now(); t.need(q.sum <= all, `${q.sum} points spent, of ${all}`); t.same(q.shut, q.sum < all, `Save closed with ${q.sum} of ${all} points spent`); }
+      t.same([q.sum, q.o.spd + q.o.jmp], [all, fast], 'the points spent, and speed and jump together, with as much of them as he can get'); await t.press('#mkSave'); t.same(await t.text('#sn1'), 'Zed', 'the baller picked after saving');
+      await t.load(true); await t.press('#botPlay'); t.need(await t.eval(() => { const c = [...document.querySelectorAll('#grid .card')].find(c => c.querySelector('.nm').textContent === 'Zed'); if (c) c.id = 'zed'; return !!c; }), 'Zed is not among the ballers after opening the game again'); await t.press('#zed'); await t.press('#selGo'); await t.run(300); t.same(await t.eval(() => { const c = __rs.G.S.P[0].ch; return [c.n, c.st]; }), ['Zed', q.o], 'the name and skills on the court, after opening the game again');
+    },
+    [BACK]: async t => {
+      await alone(t, 9); await t.run(11500); t.same(await t.eval(() => [__rs.G.S.poss, __rs.G.S.phase]), [0, 'live'], 'who has the ball after eleven and a half seconds'); await t.needs(() => __rs.G.S.poss === 1, 4000, 'the shot clock ran out and player 1 still has the ball');
+      await steal(t); await put(t, 10); await shoot(t); await t.run(100); t.same(await score(t), [0, 0], 'the score after a steal and a basket straight away'); await next(t); await steal(t); await t.page.keyboard.down('a'); await t.needs(() => __rs.G.S.P[0].x < 6.4, 4000, 'player 1 never got behind the arc'); await t.page.keyboard.up('a'); await t.run(300); await put(t, 9); await shoot(t); t.same(await score(t), [2, 0], 'the score when the ball had been behind the arc first');
+    },
+    [STREAK]: async t => {
+      const made = async x => { await live(t); await put(t, x); if (x > 11) { await t.key('w', 60); await t.needs(() => __rs.G.S.ball.made || __rs.G.S.ball.floor, 3000, 'the layup never came down'); } else await shoot(t); }, best = async () => +((await t.text('#prRec')).match(/\d+/) || [0])[0];
+      await pick(t, '#prPlay'); await made(12); await made(9); await made(9); await leave(t); t.same(await best(), 2, 'the best on the menu after a layup and two jump shots'); await t.load(true); t.same(await best(), 2, 'the best after opening the game again'); await pick(t, '#prPlay'); await made(9); await leave(t); t.same(await best(), 2, 'the best after a shorter streak');
+    },
+    [LEAVE]: async t => { await t.press('#pmSeg [data-v="1"]'); await pick(t, '#prPlay'); await put(t, 6); await shoot(t); const n = await t.text('#soS'); t.need(+n > 0, 'the first shot scored nothing'); await leave(t); const says = await t.text('#prRec'); t.check(says.match(/\d+/)?.[0] === n && /best/i.test(says), `left the Shootout in the pause with ${n} points, and the menu says “${says}”`); },
   },
   online: {
     join: async (t, room) => { await t.press('#netPlay'); await t.page.fill('#name', t.uid.slice(0, 8)); await t.page.fill('#room', room); await t.press('#joinRoom'); await t.needs(() => !document.querySelector('#lobby').hidden, 12000, 'could not get into the room: ' + await t.text('#netMsg')); },
@@ -72,6 +106,7 @@ export default {
       await a.eval(() => { const S = __rs.G.S; S.score[0] = 7; S.score[1] = 4; }); await both(800); a.same(await b.eval(() => [+document.querySelector('#scA').textContent, +document.querySelector('#scB').textContent]), [7, 4], 'the score on the guest’s screen');
     },
   },
+  known: [{ test: LEAVE, has: 'left the Shootout in the pause', bug: 'pass your best Shootout, then press Menu or Restart in the pause, or close the page, before the minute is over: the new best is not kept' }],
   breaks: [
     { name: 'a baller is only a nickname', find: "(ch.hero ? TX(POWD[ch.pw]) : bestAt(ch))", put: "(ch.hero ? TX(POWD[ch.pw]) : '')", test: 'picking a baller says in words what each one is good at' },
     { name: 'every basket is worth 2', find: 'S.score[p.i] += pts; p.pts += pts;', put: 'S.score[p.i] += Math.min(pts, 2); p.pts += pts;', test: 'inside the arc is 2, behind it 3, and the other player gets the ball' },
@@ -81,6 +116,20 @@ export default {
     { name: 'one point ahead is enough', find: 'Math.abs(S.score[0] - S.score[1]) >= 2; }', put: 'true; }', test: 'a game to 11 has to be won by two' },
     { name: 'late shots count in the Shootout', find: 'if (!cur.live) {', put: 'if (false) {', test: 'Shootout: late shots are worth nothing, and the best is kept' },
     { name: 'the tour is not saved', find: 'if (goalMet(i)) tour.st[i] |= 2; storeTour(); }', put: 'if (goalMet(i)) tour.st[i] |= 2; }', test: 'winning a stop of the Street Tour opens the next' },
+    { name: 'reaching in on a shooter is free', find: 'if (S.fouls && o && !o.off) hacked(S, p, o, lk);', put: '', test: FOUL },
+    { name: 'a free throw is worth 2', find: "shotBall(S, p, 1, 'ft', q)", put: "shotBall(S, p, 2, 'ft', q)", test: FOUL },
+    { name: 'fouls are called when they are off', find: 'if (S.fouls && o && !o.off)', put: 'if (o && !o.off)', test: FOUL },
+    { name: '1s and 2s changes nothing', find: '(S.one && !ft ? base - 1 : base)', put: 'base', test: STREET },
+    { name: 'the scorer never keeps the ball', find: 'S.next = S.make && counts ? p.i : 1 - p.i;', put: 'S.next = 1 - p.i;', test: STREET },
+    { name: 'the switches are not saved', find: 'save[k] = el.checked ? 1 : 0; store(); audio();', put: 'save[k] = el.checked ? 1 : 0; audio();', test: STREET },
+    { name: 'your own baller is not saved', find: 'try { localStorage.setItem(MK_KEY, JSON.stringify(custom)); } catch (e) {}', put: '', test: MINE },
+    { name: 'your own baller can have speed and jump to spare', find: "&& !((k === 'spd' || k === 'jmp') && st.spd + st.jmp >= R.MK_SJ)", put: '', test: MINE },
+    { name: 'Save is open before the points are spent', find: "$('mkSave').disabled = !!left;", put: '', test: MINE },
+    { name: 'the shot clock never runs out', find: 'if (S.sc <= 0) shotClockOut(S);', put: '', test: BACK },
+    { name: 'a stolen ball counts at once', find: 'p.clr = S.clear && !S.prac && !behind(p.x);', put: 'p.clr = false;', test: BACK },
+    { name: 'layups count in the streak', find: "if (S.prac && (e.kind === 'swish' ||", put: "if (S.prac && (e.kind === 'layup' || e.kind === 'swish' ||", test: STREAK },
+    { name: 'the best streak is not saved', find: 'save.best = G.pr.streak; store();', put: 'save.best = G.pr.streak;', test: STREAK },
+    { name: 'any streak is the best', find: 'if (G.pr.streak > save.best) {', put: 'if (true) {', test: STREAK },
     { name: 'the pause does not stop the match', find: "(net && G.mode === 'pause'));", put: "G.mode === 'pause');" },
     { name: 'the guest’s keys are not sent', find: 'function guestKeys(dt) {', put: 'function guestKeys(dt) { return;', test: 'online' },
   ],

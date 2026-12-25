@@ -5,6 +5,15 @@ const URL = (process.env.BASE || 'http://localhost:8765') + '/e63334287a3deaa3/i
 let failed = 0; const check = (ok, s, x) => { if (!ok) failed++; console.log((ok ? '  ok   ' : '  FAIL ') + s + (ok || x === undefined ? '' : ': ' + JSON.stringify(x))); };
 (async () => {
   const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--use-gl=angle', '--use-angle=swiftshader', '--no-sandbox'] });
+  /* the bright edge along a bevel is one line: a corner worn in one of its triangles is worn in the next (until 25 December 2026 it came and went, and the
+     scope's rings looked stitched). Of the triangles that lie on an edge, how many have a corner left dark that is bright in another such triangle */
+  const seams = (p) => p.evaluate(() => { let n = 0, gaps = 0; MO.weapon.model.root.traverse((o) => { const u = o.isMesh && o.material && o.material.userData; if (!u || !u.gun || !o.geometry.attributes.color) return;
+    const P = o.geometry.attributes.position.array, N = o.geometry.attributes.normal.array, C = o.geometry.attributes.color.array, hi = new Map(), key = (i) => [0, 1, 2].map((k) => Math.round(P[i * 3 + k] * 4000)).concat([0, 1, 2].map((k) => Math.round(N[i * 3 + k] * 6))).join();
+    for (let t = 0; t < P.length / 3; t += 3) if (Math.max(C[t * 3 + 1], C[t * 3 + 4], C[t * 3 + 7]) > 0.6) for (let i = t; i < t + 3; i++) { const k = key(i); hi.set(k, Math.max(hi.get(k) || 0, C[i * 3 + 1])); }
+    for (let t = 0; t < P.length / 3; t += 3) if (Math.max(C[t * 3 + 1], C[t * 3 + 4], C[t * 3 + 7]) > 0.6) { n++; for (let i = t; i < t + 3; i++) if (C[i * 3 + 1] < 0.3 && hi.get(key(i)) > 0.6) { gaps++; break; } } }); return { gun: MO.weapon.name, n, share: +(gaps / n).toFixed(3) }; });
+  const whole = (r) => check(r.n > 200 && r.share < 0.02, r.gun + ': the worn edges are whole lines (' + r.n + ' triangles, ' + (r.share * 100).toFixed(1) + '% broken)', r);
+  { const p = await (await browser.newContext({ viewport: { width: 640, height: 360 } })).newPage(); await p.addInitScript(() => { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); }); await p.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
+    await p.goto(URL + '2,1'); await p.waitForFunction(() => window.__ready, null, { timeout: 300000 }); await p.evaluate(() => __mo.deploy(false)); await p.waitForFunction(() => /intro|play/.test(MO.mission.state), null, { timeout: 60000 }); whole(await seams(p)); await p.context().close(); }
   for (const [w, h, touch] of [[1366, 768, false], [844, 390, true]]) for (const [slot, name] of [[0, 'M1'], [1, 'Thompson']]) {
     const p = await (await browser.newContext({ viewport: { width: w, height: h }, hasTouch: touch, isMobile: touch })).newPage(), errs = []; p.on('pageerror', (e) => errs.push(String(e)));
     await p.addInitScript(() => { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); }); await p.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
@@ -24,6 +33,7 @@ let failed = 0; const check = (ok, s, x) => { if (!ok) failed++; console.log((ok
       else check(/THOMPSON/.test(r.gun) && r.rear[1] > 180 * k, say + 'stands below the point, as before', r);
       if (process.env.SHOTS) { await p.waitForTimeout(1200); await p.screenshot({ path: process.env.SHOTS + '/sights-' + w + '-' + fov + '-' + slot + '.png' }); }
     }
+    if (!touch) whole(await seams(p));
     check(!errs.length, 'no errors', errs); await p.context().close();
   }
   await browser.close(); console.log(failed ? failed + ' failed' : 'all passed'); process.exit(failed ? 1 : 0);

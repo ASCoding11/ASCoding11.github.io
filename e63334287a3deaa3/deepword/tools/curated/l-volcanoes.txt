@@ -120,10 +120,6 @@ Erta Ale
 novarupta
 Laki
 
-[deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
-
 [add]
 # Real answers the list is missing:   Shown Name|other spelling|other spelling
 # or one more spelling for an answer: existing answer|new spelling
@@ -316,6 +312,7 @@ Vaðalda|vadalda
 Karapınar Field|karapinar field|karapinar
 Acıgöl–Nevşehir|acigol nevsehir|acigol
 Roß-Berg|rossberg|ross berg
+Soufrière Hills|Montserrat volcano
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)

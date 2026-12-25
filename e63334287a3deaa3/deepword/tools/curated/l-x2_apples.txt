@@ -897,7 +897,7 @@ Belle de boskoop rouge
 Greensleeves
 Scrumptious apple
 Redsleeves
-Rubens apple
+Rubens apple|rubens
 Civni
 Eden apple
 Salish
@@ -1418,3 +1418,6 @@ Downton nonpareil
 Lady's finger of lancaster
 Minshull crab
 Withington welter
+Worcester Pearmain|worcester
+Cox|orange pippin
+Granny Smith|granny

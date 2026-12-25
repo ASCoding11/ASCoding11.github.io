@@ -100,6 +100,7 @@
     if (!asLib) BackRoomLang.add({ 'Classic': 'Clásico', 'Finished': 'Terminados' });
     BackRoomLang.add({
       'Most miles flown across the Back Room, and the best in each game.': 'Las millas más voladas en The Back Room, y lo mejor de cada juego.',
+      '{game} leaderboard': 'Tabla de posiciones de {game}', // the panel's title inside a game; the name stays as it is
       'Players': 'Jugadores', 'Leaderboard type': 'Tipo de tabla', 'Aisle board': 'Tabla de Aisles', 'Aisle Miles': 'Millas de Aisles', 'Aisle Elo': 'Elo de Aisles', 'Schools': 'Escuelas',
       'Ranked': 'Con ranking', 'Unranked': 'Sin ranking', 'Total': 'Total', 'Match type': 'Tipo de partida',
       'Ranked: scores from ranked play. Badges and titles go by these boards.': 'Con ranking: puntajes de partidas con ranking. Las insignias y los títulos se deciden con estas tablas.',

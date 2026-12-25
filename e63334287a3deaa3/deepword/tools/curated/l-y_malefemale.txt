@@ -180,3 +180,12 @@ sargassum fish
 [add]
 Blackbird
 House sparrow|sparrow
+Chaffinch
+Bullfinch
+Orange tip butterfly|orange tip
+Brimstone butterfly|brimstone
+Glow-worm|glow worm
+Newt
+Hen harrier
+Sparrowhawk
+Deer|stag

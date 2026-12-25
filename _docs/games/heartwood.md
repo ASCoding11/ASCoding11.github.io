@@ -256,6 +256,9 @@ at the top, so you always see your character.
   the test player has the workshop after 9 minutes instead of 12½, the Autumn Hills after 20 instead of over 25, and
   has sold almost twice as much after 40.) It keeps its word: it stays with one pad until that is
   bought, until you can pay for the other and not for this one, or for half a minute.
+- **The goal box keeps clear of the buttons.** It stays in the middle, so its width is the window less twice the row at the
+  top right (`456px` in `#goal`'s `max-width`). A wider row needs a bigger number; `_tests/games/heartwood.mjs` checks
+  it with the Crew button out, which a new camp doesn't have yet.
 - **One box, two lines.** The goal box (`#goal`) is the goal with a bar that carries its own words ("$4.7T to go"),
   and under it one more line, whichever matters now (`secondLine` in `game.js`): a floor of the Makers' House
   waiting for somebody, before all else; the treehouse, the river boat or a job while you are in the middle of it
@@ -490,7 +493,8 @@ at the top, so you always see your character.
   ad, was neither free nor worth it.) The welcome card's "Watch ad: +25%" (`#wAd`, always after "Collect" and
   smaller) shows only when `TycoonAds.ready('away')`, grants a quarter of the away amount (`TycoonAds.AWAY`) through
   `core.grant(amount, 'ad')` and hides. On `tycoon:ad` with `playing`, the game pauses (no steps), mutes and drops
-  input. The keyboard is ignored while `TycoonAds.isOpen()`.
+  input. The keyboard is ignored while `TycoonAds.isOpen()`. A letter with Cmd or Ctrl is left to the
+  browser, and Cmd lets go of every held key (`T.combo`, `T.cmdKey` in `tycoon.js`).
 - **Tests.** `node e63334287a3deaa3/heartwood/test.js` runs 150 tests. They cover:
   - over the river (the way there, seeds, which planting brings a new kind, chopping, every level of the log run,
     time away, a new camp, broken saves) and choosing the next big order (the four sorts, late ones, friends and

@@ -807,3 +807,9 @@ Recording studio
 Studio door
 Dark room
 Photo lab
+Toilet door|toilet|loo
+Bag
+Caravan
+Jewelry box|jewellery box
+Trunk|boot|car boot
+Mailbox|post box

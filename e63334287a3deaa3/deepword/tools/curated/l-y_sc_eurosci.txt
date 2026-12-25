@@ -45,3 +45,14 @@ Dmitri Mendeleev
 Tycho Brahe
 Jacques Cousteau
 Antonie van Leeuwenhoek
+
+[add]
+Gottfried Leibniz|Leibniz
+Gregor Mendel|Mendel
+Georg Ohm|Ohm
+Werner Heisenberg|Heisenberg
+Sigmund Freud|Freud
+Carl Linnaeus|Linnaeus
+Karl Benz|Benz
+Ferdinand von Zeppelin|Zeppelin
+Leonardo da Vinci|da Vinci

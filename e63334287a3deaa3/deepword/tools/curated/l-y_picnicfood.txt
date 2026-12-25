@@ -35,6 +35,8 @@ ham
 bagels
 hummus
 --- 30
+Sausage rolls
+Crisps
 
 [gem]
 deviled eggs
@@ -42,3 +44,33 @@ baguette
 scotch eggs
 three bean salad
 pickles
+
+[add]
+Crisps
+Sausage rolls|sausage roll
+Pork pie|pork pies
+Chicken drumsticks|chicken legs|drumsticks
+Cheese and pineapple|cheese and pineapple sticks
+Cucumber sticks
+Pâté|pate
+Pickled onions
+Flapjacks
+Jelly
+Coffee
+Wine
+Champagne
+Prosecco
+Pimm's|pimms
+Beer
+Cider
+Pasties|pasty
+Samosas|samosa
+sandwiches|sarnies
+sausage|cocktail sausages|sausages on sticks
+carrots|carrot sticks
+tomatoes|cherry tomatoes
+candy|sweets
+hot tea|flask of tea
+soda|fizzy drinks|fizzy drink
+hard boiled eggs|boiled eggs|boiled egg
+yogurt|yoghurt

@@ -35,6 +35,19 @@ cookies
 orange chicken
 chicken tenders
 --- 30
+Sausage and mash
+Sausages
+Cottage pie
+Roast dinner
+Sausage roll
+Pasta bake
+Panini
+Custard
+Sponge pudding
+Semolina
+Flapjack
+Crumble
+jello
 
 [gem]
 bosco sticks
@@ -107,7 +120,7 @@ Chocolate chip cookie
 Oatmeal raisin cookie
 Snickerdoodle
 Peanut butter cookie
-Cake
+Cake|sprinkle cake
 Sheet cake
 Cupcake
 Cinnamon roll
@@ -286,7 +299,7 @@ Rice pilaf
 Buttered noodles
 Egg noodles
 Potato puffs
-Smiley fries
+Smiley fries|potato smiles
 Crinkle fries
 Seasoned fries
 Hash brown patty
@@ -339,7 +352,7 @@ Mac and cheese bites
 Cheese ravioli
 Beef ravioli
 Meat sauce
-Spaghetti with meat sauce
+Spaghetti with meat sauce|spaghetti bolognese|spag bol
 Garlic breadsticks
 Cheesy bread
 Pizza slice
@@ -379,3 +392,31 @@ Steak and cheese
 Popcorn chicken
 Chicken popcorn bites
 Fish tacos with slaw
+Sausage and mash|bangers and mash
+Sausages|sausage
+Cottage pie
+Roast dinner|sunday roast
+Sausage roll
+Pasta bake
+Panini
+Custard|pink custard
+Sponge pudding|sponge and custard
+Semolina
+Tapioca
+Flapjack
+Turkey twizzlers
+Potato waffles
+Quiche
+Toad in the hole
+Liver
+Crumble|apple crumble
+french fries|chips
+fish sticks|fish fingers
+lasagna|lasagne
+baked potato|jacket potato
+corn|Sweetcorn
+mashed potatoes|mash
+mac and cheese|macaroni cheese
+yogurt|Yoghurt
+chicken pot pie|chicken pie
+jello|jelly

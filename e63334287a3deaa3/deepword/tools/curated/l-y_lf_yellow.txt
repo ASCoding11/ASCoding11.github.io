@@ -60,7 +60,7 @@ Hard hat
 Gold
 Gold medal
 Gold coin
-Gold nugget
+Gold nugget|nugget
 Gold leaf
 Gold chain
 Gold watch
@@ -76,7 +76,7 @@ Golden Buzzer
 Golden Fleece
 Golden hour
 Golden Delicious apple
-Golden syrup
+Golden syrup|syrup
 Golden pothos
 Golden pheasant
 Golden lion tamarin
@@ -248,7 +248,7 @@ Straw hat
 Sunglasses lens
 Sunflower seeds
 Sunflower field
-Canola field|rapeseed field
+Canola field|rapeseed field|rapeseed
 Mustard field
 Wheat field
 Hay bale
@@ -645,7 +645,7 @@ Yellow candle
 Beeswax candle
 Tea light
 Yellow road paint
-Double yellow line
+Double yellow line|double yellow lines|yellow lines
 Speed bump
 Curb paint
 Yellow pedestrian crossing sign
@@ -803,3 +803,12 @@ Golden doodle|goldendoodle
 Palomino horse
 Buckskin horse
 Golden Akhal-Teke
+Melon
+Chips
+Yorkshire pudding
+Crisps
+Excavator|jcb
+Traffic light|amber light
+Cheese|cheddar
+Yellow brick road|brick road
+Rain boots|wellies|wellington boots|wellingtons

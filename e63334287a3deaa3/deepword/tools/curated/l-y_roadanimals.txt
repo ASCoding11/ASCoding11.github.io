@@ -35,6 +35,10 @@ Goat
 Kangaroo
 Porcupine
 --- 30
+hedgehog
+badger
+pheasant
+pigeon
 
 [gem]
 Roadrunner
@@ -138,3 +142,15 @@ yellow striped chevrotain
 malabar raven
 himalayan common raven
 patkai common raven
+
+[add]
+Stoat
+Polecat
+Mole|moles
+Buzzard|buzzards
+Red kite
+Kestrel
+Rook|rooks
+Jackdaw|jackdaws
+Partridge
+Slug|slugs

@@ -41,3 +41,9 @@ Magrathea
 Camazotz
 Eternia
 Kepler-452b
+
+[add]
+Vogsphere
+Trenzalore
+Klendathu
+Trisolaris

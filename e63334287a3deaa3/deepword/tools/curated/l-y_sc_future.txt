@@ -98,7 +98,7 @@ Dyson sphere
 Ring world
 Space colony
 O'Neill cylinder
-Mars city
+Mars city|city on mars
 Mars farm
 Mars greenhouse
 Martian tourism
@@ -248,7 +248,7 @@ Grow new teeth
 Regrow limbs
 Regrow hair
 Cure for aging
-Anti aging pill
+Anti aging pill|anti ageing pill
 Fountain of youth
 Reverse aging
 Immortality
@@ -1010,3 +1010,8 @@ Loop tunnels
 Mars tunnels
 Lava tube homes
 Lunar lava tubes
+Holidays on the moon|holiday on the moon|moon holiday
+New vaccines|new vaccine
+universal translator|translator earpiece
+bring back dinosaurs|dinosaurs brought back
+talk to animals|talking to animals

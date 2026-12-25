@@ -35,6 +35,7 @@ American Pie
 Free Bird
 Your Song
 --- 30
+Killer Queen
 
 [gem]
 Kung Fu Fighting
@@ -42,3 +43,13 @@ Crocodile Rock
 Joy to the World
 Play That Funky Music
 Rubber Duckie
+
+[add]
+Bright Eyes
+Knowing Me, Knowing You
+Tiger Feet
+Killer Queen
+Matchstalk Men and Matchstalk Cats and Dogs|Matchstalk Men
+Save Your Kisses for Me
+Long Haired Lover from Liverpool
+Tie a Yellow Ribbon Round the Ole Oak Tree|Tie a Yellow Ribbon

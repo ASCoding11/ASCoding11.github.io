@@ -35,6 +35,7 @@ Cardigan
 Down jacket
 Cape
 --- 30
+anorak
 
 [lure]
 North Face
@@ -44,7 +45,6 @@ Straitjacket
 Life jacket
 
 [gem]
-Anorak
 Duster
 Tuxedo jacket
 Duffle coat
@@ -138,7 +138,7 @@ Kagool
 Pac-a-mac
 Packaway jacket
 Running vest
-Hi-vis jacket|high-vis jacket|hi viz jacket
+Hi-vis jacket|high-vis jacket|hi viz jacket|hi vis
 Reflective jacket
 Safety vest
 Bulletproof vest
@@ -571,3 +571,6 @@ Peplum coat
 Pullover anorak
 Popover jacket
 Inverness coat
+Harrington jacket|harrington
+Barbour jacket|barbour
+Shearling coat|sheepskin

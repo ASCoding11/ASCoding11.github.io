@@ -492,3 +492,9 @@ Grass tip
 Petal tip
 Leaf tip
 Round tip
+buttercream|butter icing
+whipped cream|cream
+sprinkles|vermicelli|sugar strands
+piping tips|piping nozzle|nozzle
+candy|sweets
+sugar pearls|silver balls|edible balls

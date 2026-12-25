@@ -1603,3 +1603,5 @@ Tunnel boring machine
 Rock drill
 Jackhammer chisel
 Ice auger blade
+Blade|knife blade
+Can lid|tin lid

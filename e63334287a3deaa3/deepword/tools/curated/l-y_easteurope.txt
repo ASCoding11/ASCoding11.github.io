@@ -411,6 +411,10 @@ Pernikova chaloupka
 Karlovy Vary wafers
 Prague ham with horseradish
 Olomoucke tvaruzky
+Haluski|halushky
+Rugelach
+chimney cake|trdlo
+kolache cookies|kolaczki
 
 [drop]
 pizza bagel

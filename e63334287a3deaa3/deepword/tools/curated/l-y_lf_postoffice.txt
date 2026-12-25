@@ -35,6 +35,10 @@ Door
 Signs
 Trash can
 --- 30
+Travel money
+Stationery
+Lottery
+Candy
 
 [lure]
 Packing peanuts
@@ -219,7 +223,7 @@ Tracking receipt
 Self-checkout kiosk|automated postal center
 Stamp vending machine
 Coin machine
-ATM
+ATM|cash machine
 Change machine
 Kiosk screen
 Touchscreen
@@ -330,7 +334,7 @@ Mail truck parked
 LLV|long life vehicle
 Next generation delivery vehicle
 Postal van
-Mail van
+Mail van|van
 Delivery van
 Delivery truck
 Semi truck
@@ -357,7 +361,7 @@ Dog warning card
 Customers' kids
 Babies
 Toddlers
-Elderly people
+Elderly people|old people
 Grandparents
 Business people
 Small business owners
@@ -557,7 +561,7 @@ Frozen food
 Cheese
 Coffee
 Tea
-Candy
+Candy|sweets
 Chocolate
 Postal money order
 Gift certificate
@@ -687,3 +691,12 @@ Customer counter
 Lobby counter
 Side counter
 Table
+Travel money|currency|bureau de change|foreign currency
+Stationery
+Lottery|lottery ticket
+Mailman|postman
+Mailbox|post box|letterbox
+Padded envelopes|Jiffy bags
+Forms|driving licence forms
+Line|long queue
+Bags|mail sacks|mail sack|post bags

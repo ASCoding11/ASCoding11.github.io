@@ -622,6 +622,15 @@ Avuvi|ghana street dog
 Hahoawu|togo wetland dog
 Khoikhoi Dog
 Toy Trawler Spaniel
+Yorkie
+Alsatian
+Pembroke corgi
+Cardigan corgi
+Scottie
+Westie
+Staffie
+Sheltie
+Springer spaniel
 
 [drop]
 # The filter passes these, but the name is not a place: a badger dog, a tax collector called Dobermann, a

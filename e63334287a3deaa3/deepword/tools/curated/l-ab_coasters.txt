@@ -613,7 +613,7 @@ Wicker Man
 Galactica
 Rita
 Spinball Whizzer
-Saw – The Ride|saw the ride
+Saw – The Ride|saw the ride|saw
 Swarm|the swarm
 Hyperia
 Avalanche
@@ -2278,3 +2278,4 @@ Speed The Ride
 Roller Coaster New York New York
 Thunder Bolt Coney Island
 Cyclone Coney Island
+Steel Dragon 2000|steel dragon

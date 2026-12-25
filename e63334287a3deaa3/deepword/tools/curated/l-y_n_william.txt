@@ -31,11 +31,11 @@ William Howard Taft
 Billy Crystal
 William the Conqueror
 Bill Withers
+William Wallace
 
 [gem]
 William Wordsworth
 William Penn
-William Wallace
 William Blake
 Bill Watterson
 
@@ -489,6 +489,7 @@ Wilhelm Kempff
 Wilhelm Leibniz|gottfried wilhelm leibniz
 Wilhelm Maybach
 Willi Baumeister
+Billy Butlin
 
 [drop]
 willow smith

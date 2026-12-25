@@ -32,6 +32,11 @@ Singin' in the Rain
 Hotel for Dogs
 Grease
 Herbie Fully Loaded
+Beverly Hills Cop
+The Terminator
+--- 30
+Die Hard
+Pulp Fiction
 
 [gem]
 Bill & Ted's Excellent Adventure
@@ -39,3 +44,31 @@ Vertigo
 Lords of Dogtown
 The Love Bug
 Stand and Deliver
+
+[add]
+Beverly Hills Cop
+Once Upon a Time in Hollywood
+The Rock
+Die Hard
+Speed
+LA Confidential
+Chinatown
+Pulp Fiction
+The Big Lebowski
+Point Break
+The Lost Boys
+The Terminator
+Sideways
+Zodiac
+Dirty Harry
+Bullitt
+The Birds
+Nightcrawler
+Drive
+Training Day
+Boyz n the Hood
+500 Days of Summer
+Licorice Pizza
+Escape from Alcatraz|alcatraz
+Herbie Fully Loaded|herbie
+Bill & Ted's Excellent Adventure|bill and ted

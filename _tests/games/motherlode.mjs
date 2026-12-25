@@ -62,6 +62,27 @@ export default {
       await crew(t); const at = () => S(t, () => { const c = Motherlode.core.S; return [c.mines[0].shafts[0].slk > 0, +c.stats.mined.toFixed(3), c.stats.wakes]; }); await t.run(5000); const work = (await at())[1]; t.check(work > 0, 'he dug nothing in five seconds before he sat down'); await t.eval(() => { Motherlode.core.forceSlack(0, 'shaft', 0); }); await t.run(300); const sat = await at(); t.same([sat[0], sat[2]], [true, 0], 'whether he sits, and how often you woke somebody'); await t.run(7000); t.same(await at(), sat, 'the same and the ore dug, seven seconds later');
       await tap(t, 'miner'); await t.run(100); const up = await at(); t.same([up[0], up[2]], [false, 1], 'whether he sits, and how often you woke somebody, after tapping him'); await t.run(5000); t.check((await at())[1] > sat[1], 'awake, and he still digs nothing');
     },
+    'WASD work by place on other keyboards, with Caps Lock and with Option': { sizes: ['computer'], test: async t => {
+      const send = (type, key, code) => t.eval(a => { document.body.dispatchEvent(new KeyboardEvent(a[0], { key: a[1], code: a[2], bubbles: true, cancelable: true })); }, [type, key, code]);
+      const top = () => t.eval(() => Math.round(Motherlode.toScreen(0, 0).y)), tap = async (key, code) => { const a = await top(); await send('keydown', key, code); await send('keyup', key, code); await t.run(300); return Math.sign(a - await top()); };
+      // a mine deep enough to scroll, seen from its middle
+      await t.eval(() => { const c = Motherlode.core; c.S.cash = 1e12; for (let i = 0; i < 6; i++) c.build(0); }); await t.run(1500); await t.eval(() => Motherlode.scrollTo(300)); await t.run(200);
+      for (const [key, code, way, name] of [['s', 'KeyS', 1, 'S'], ['w', 'KeyW', -1, 'W'], ['S', 'KeyS', 1, 'S with Caps Lock'], ['W', 'KeyW', -1, 'W with Caps Lock'], ['ы', 'KeyS', 1, 'Russian S place'], ['z', 'KeyW', -1, 'French W place']]) t.same(await tap(key, code), way, name + ' scrolls the mine');
+      await t.eval(() => { const c = Motherlode.core; c.S.troph.m3 = 1; c.dig.tick(2); Motherlode.openDig(); }); await t.run(400); const where = () => t.eval(() => { const d = Motherlode.core.dig.digger(); return [d.x, d.y].join(); });
+      const was = await where(); await send('keydown', 'ы', 'KeyS'); await t.run(6000); t.check(await where() !== was, 'the S place does not dig'); await send('keyup', 'ы', 'KeyS'); await t.run(4000); const now = await where(); await t.run(5000); t.same(await where(), now, 'and stops when let go');
+    } },
+    'a Cmd shortcut does nothing in the game, and no key sticks after it': { sizes: ['computer'], test: async t => {
+      const send = (type, key, code, metaKey) => t.eval(a => { const e = new KeyboardEvent(a[0], { key: a[1], code: a[2], metaKey: !!a[3], bubbles: true, cancelable: true }); document.body.dispatchEvent(e); return e.defaultPrevented; }, [type, key, code, metaKey]);
+      // a Mac: Cmd goes down, a letter goes down, Cmd comes up, and nothing says that the letter was let go
+      const cmd = async (key, code) => { await send('keydown', 'Meta', 'MetaLeft', true); const took = await send('keydown', key, code, true); await send('keyup', 'Meta', 'MetaLeft'); return took; };
+      const box = () => t.eval(() => document.querySelector('#modal').hidden), quiet = () => t.eval(() => Motherlode.core.S.mute || document.querySelector('#toasts').textContent.includes('Sound is off'));
+      await cmd('c', 'KeyC'); await t.run(300); t.same(await box(), true, 'Cmd+C opened nothing'); await cmd('m', 'KeyM'); await t.run(300); t.same(!!(await quiet()), false, 'Cmd+M turned the sound off');
+      t.same(await cmd('s', 'KeyS'), false, 'Cmd+S was taken from the browser'); await send('keydown', 'c', 'KeyC'); await send('keyup', 'c', 'KeyC'); await t.run(300); t.same(await box(), false, 'C on its own still opens the crew');
+      // the dig walks on for as long as a key is held
+      await send('keydown', 'Escape', 'Escape'); await t.eval(() => { const c = Motherlode.core; c.S.troph.m3 = 1; c.dig.tick(2); Motherlode.openDig(); }); await t.run(400); const where = () => t.eval(() => { const m = Motherlode.core.dig.digger(); return [m.x, m.y].join(); });
+      await send('keydown', 's', 'KeyS'); await t.run(200); await send('keydown', 'Meta', 'MetaLeft', true); await send('keyup', 'Meta', 'MetaLeft'); await t.run(4000); const was = await where(); await t.run(6000); t.same(await where(), was, 'the digger digs on alone after S and Cmd');
+      await send('keydown', 's', 'KeyS'); await t.run(6000); t.check(await where() !== was, 'S no longer digs'); await send('keyup', 's', 'KeyS');
+    } },
     'a trackpad pinch or sideways swipe over the page stays in the game': { sizes: ['computer'], test: async t => {
       await t.press('#menuBtn'); await t.run(300);
       t.same(await t.eval(() => {
@@ -71,8 +92,31 @@ export default {
         row.remove(); return r.join();
       }), 'true,true,false,false,true', 'stopped: pinch, sideways, up and down, a row with room, the same row at its end');
     } },
+    'past the end of the goals the box says when cashing in is worth it, also with the dig never opened': { sizes: ['computer'], test: async t => {
+      await t.eval(() => { const c = Motherlode.core; c.S.goal = MLData.GOALS.length + 14; c.S.troph.m3 = 1; c.dig.tick(2); });
+      await t.needs(() => /^The dig/.test(document.querySelector('#gTwo span').textContent) && !Motherlode.core.starReady(), 5000, 'the dig has the second line while cashing in is not worth it');
+      await t.eval(() => { const c = Motherlode.core; c.S.starEarn = 1e30; c.S.runEarn = Math.max(c.S.runEarn, 1e30); });
+      await t.needs(() => Motherlode.core.starReady() && /^Cash in for Stars/.test(document.querySelector('#gTwo span').textContent), 5000, 'then "Cash in for Stars" takes it');
+    } },
+    'the words on the lift and minecart buttons stay inside them in a short window': { sizes: ['computer'], test: async t => {
+      await give(t, 1e6); const seen = await t.eval(() => { const A = window.MLArt, p = A.plainText, x = A.text, l = A.L, r = window.__btn = { words: {}, arrows: [] }, W = Motherlode.world, long = { LIFT: 'ASCENSOR', MINECART: 'VAGONETA' };
+        A.L = function (s) { return r.es && long[s] ? long[s] : l.apply(this, arguments); };
+        A.plainText = function (c, s, X, Y, z) { if (/^(LIFT|MINECART|ASCENSOR|VAGONETA)$/.test(s)) { c.save(); c.font = '700 ' + z + 'px Fredoka,ui-rounded,system-ui,sans-serif'; r.words[s] = { x: X, y: Y, w: c.measureText(s).width, z }; c.restore(); } return p.apply(this, arguments); };
+        A.text = function (c, s, X, Y) { if (s === '\u2B06') r.arrows.push([X, Y]); return x.apply(this, arguments); };
+        r.bad = () => Object.keys(r.words).filter(s => { const o = r.words[s], b = /LIFT|ASC/.test(s) ? W.LIFTB : W.YARDB, end = o.x + o.w / 2; return o.x - o.w / 2 < b.x + 5 || end > b.x + b.w - 5 || r.arrows.some(a => a[0] > b.x && a[0] < b.x + b.w && a[1] > b.y && a[1] < b.y + b.h && Math.abs(a[1] - o.y) < 14 && end > a[0] - 7); }); return Object.keys(long).length; });
+      t.same(seen, 2, 'words watched');
+      for (const [w, h] of [[1000, 560], [1100, 620], [1280, 720]]) for (const es of [false, true]) {
+        await t.page.setViewportSize({ width: w, height: h }); await t.eval(on => { __btn.es = on; __btn.words = {}; __btn.arrows = []; Motherlode.scrollTo(-1e4); }, es); await t.run(400); await t.eval(() => { __btn.words = {}; __btn.arrows = []; }); await t.run(100);
+        t.same(await t.eval(() => [Object.keys(__btn.words).length, __btn.bad().join()]), [2, ''], 'words drawn, and the ones off their button or under its arrow, at ' + w + ' by ' + h + (es ? ' in Spanish' : ''));
+      }
+    } },
   },
   breaks: [
+    { name: 'grown letters run off a button', file: 'js/game.js', find: 'if (sm > 13) {', put: 'if (false) {', test: 'the words on the lift and minecart buttons stay inside them in a short window' },
+    { name: 'the dig hides the cash-in line', file: 'js/game.js', find: "!digSeen && !core.goal().endless && secondLine() === 'dig'", put: "!digSeen && secondLine() === 'dig'", test: 'past the end of the goals the box says when cashing in is worth it, also with the dig never opened' },
+    { name: 'WASD only by letter', file: '../tycoon.js', find: "return at && used.indexOf(at) >= 0 ? at : k;", put: 'return k;', test: 'WASD work by place on other keyboards, with Caps Lock and with Option' },
+    { name: 'a Cmd shortcut acts in the game', file: 'js/game.js', find: "if (T.combo(e)) return;", put: '', test: 'a Cmd shortcut does nothing in the game, and no key sticks after it' },
+    { name: 'a key sticks in the dig after Cmd', file: 'js/digview.js', find: 'window.Tycoon.cmdKey(function () { keys = []; jv.key(null); });', put: '', test: 'a Cmd shortcut does nothing in the game, and no key sticks after it' },
     { name: 'a trackpad swipe leaves the game', file: 'js/game.js', find: ' T.trackpad();', put: '', test: 'a trackpad pinch or sideways swipe over the page stays in the game' },
     { name: 'the minecart sells nothing', file: 'js/core.js', find: 'core.tapYard = function (m) { return tapMover(m, \'yard\'); };', put: 'core.tapYard = function (m) { return false; };', test: 'ore pays only once it has been dug, lifted and sold' },
     { name: 'levels are free', file: 'js/core.js', find: 'S.cash -= inf.cost; if (S.cash < 0) S.cash = 0;', put: '', test: 'a level costs its price and digs more' },

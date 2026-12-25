@@ -35,6 +35,12 @@ Singapore
 Hong Kong
 Fort Lauderdale
 --- 30
+Brighton
+Liverpool
+Blackpool
+Plymouth
+Portsmouth
+Southampton
 
 [gem]
 Reykjavik
@@ -45,3 +51,8 @@ Galveston
 Essaouira
 Gdansk
 Hobart
+
+[add]
+Southampton
+Benidorm
+Southend

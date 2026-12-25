@@ -199,7 +199,7 @@
       const verb = 'Hold to set the charge on its engine deck';
       L.targets = [
         { id: 'T1', label: 'Tank', kind: 'tank', x: 0, z: 31.75, route: [[0, 88], [0, 30]], face: PI, reach: 2.6, big: 1.8, verb: verb, cp: { x: -8.5, z: 38.5, yaw: 0 }, onPark: parked },
-        { id: 'T2', label: 'Tank', kind: 'tank', x: -2.75, z: -25, route: [[80, 0], [0.5, 0], [0.5, -25], [-4.5, -25]], face: -PI / 2, reach: 2.6, big: 1.8, verb: verb, cp: { x: 2, z: -36, yaw: PI }, onPark: parked }
+        { id: 'T2', label: 'Tank', kind: 'tank', x: -2.75, z: -25, route: [[80, 0], [0.5, 0], [0.5, -25], [-4.5, -25]], road: 5.4, face: -PI / 2, reach: 2.6, big: 1.8, verb: verb, cp: { x: 2, z: -36, yaw: PI }, onPark: parked }
       ];
       // --- the men with each tank (see spawnPart): behind the first, out of sight of the barricade; round the second's back
       const post = (part, k, x, z, o) => { L.posts.push(Object.assign({ part: part, k: k, x: x, z: z }, o)); };
@@ -261,7 +261,7 @@
       ['Hale', 'Marsh'].forEach((n, k) => { const s = spot(k); MO.squad.add(n, s[0], s[1]); });
       const D = i >= 4 ? DEF.farm : DEF.bar; ['Abbott', 'Reyes'].forEach((n, k) => MO.squad.add(n, D[k].x, D[k].z, false, D[k]));
       if (i === 1) MO.enemies.wave(4, 1, [G_S, G_SE, G_SW]);
-      if (i === 2) { st.sent = 0; st.t = 0; }
+      if (i === 2) { st.sent = st.off = 0; st.t = 0; }
       if (i !== 6) st.scouts = 0;
       if (i === 4) MO.enemies.wave(3, 1, [G_S, G_SE, G_E]);
       if (i === 5) MO.enemies.wave(3, 2, [G_W, G_NW]);
@@ -282,10 +282,12 @@
       // --- the barricade: the first attack when you get there (or soon after anyway), a breath, the second with mortars
       if (ph === 0 && (Math.hypot(p.x, p.z - BAR + 2) < 5.5 || st.t > 45)) { st.phase = 'w1'; st.t = 0; EN.wave(6, 2, [G_S, G_SE, G_SW]); MO.hud.wave(MO.T('Here they come')); M.objective();
         M.say(WHO, 'Here they come: up the street, and through the gardens and the orchard either side. Watch the gaps between the houses.', 5); }
-      if (ph === 1 && st.t > 20 && beaten(st)) { st.phase = 'w2'; st.t = 0; st.sent = 0; M.checkpoint(CP.bar); M.objective();
+      if (ph === 1 && st.t > 20 && beaten(st)) { st.phase = 'w2'; st.t = 0; st.sent = st.off = 0; M.checkpoint(CP.bar); M.objective();
         M.say(WHO, 'That is the first lot. Ammunition is by the wall behind the barricade. They won\'t come the same way twice.', 5); }
       if (ph === 2) {
-        if (!st.sent && st.t > 8) { st.sent = 1; EN.wave(4, 3, [G_E, G_NE, G_SE]);      // (five riflemen until December 2026, when some of them got stuck on the way and now none does)
+        // (they set off when you are set, loaded, restocked and healed, or after 8 s: it takes them a good 10 s to come into sight, and until 25 December 2026 that came on top of the 8)
+        if (!st.off && (st.t > 8 || (st.t > 2 && P.hp >= P.cap - 1 && MO.weapon.ready()))) { st.off = 1; EN.wave(4, 3, [G_E, G_NE, G_SE]); }      // (five riflemen until December 2026, when some of them got stuck on the way and now none does)
+        if (st.off && !st.sent && st.t > 7) { st.sent = 1;
           MO.hud.wave(MO.T('Mortars!')); mortT = 1.5;
           M.say(WHO, 'Mortars! And they are coming round by the east road this time. Don\'t let them into the square behind you.', 5); }
         if (st.sent && st.t > 30 && beaten(st)) tankOne(M, st); }
@@ -294,7 +296,7 @@
         M.say(WHO, ['Reyes', 'Abbott'].every((n) => MO.squad.list.some((f) => f.name === n && f.alive)) ? 'Into the yard and keep your heads down. They will try the west side now. Reyes, Abbott: a gate each.' : 'Into the yard and keep your head down. They will try the west side now.', 5); }
       if (ph === 5 && ((st.t > 30 && beaten(st)) || st.t > 80)) { st.phase = 'tank2'; st.t = 0; M.checkpoint(CP.house); tank(2).tank.go(); M.objective(); MO.hud.wave(MO.T('Tank!'));
         M.say(WHO, 'Another tank, coming in by the east road. Stay out of sight of the lane until it stops.', 5); }
-      // (it is forty seconds on the road, and until 25 December 2026 there was nothing to do but wait for it: two riflemen come ahead of it, over the fields west of the yard)
+      // (it is half a minute on the road, forty seconds before `road` above, and until 25 December 2026 there was nothing to do but wait for it: two riflemen come ahead of it, over the fields west of the yard)
       if (ph === 6 && !st.scouts && st.t > 3) { st.scouts = 1; if (tank(2).tank.state === 'drive') EN.wave(2, 0, [G_W, G_NW]); }
       // --- mortars: the second attack and the fall-back
       if ((ph === 2 && st.sent) || ph === 4) { mortT -= dt; if (mortT <= 0) { mortT = 2.6 + Math.random() * 2.8; mortar(); } }

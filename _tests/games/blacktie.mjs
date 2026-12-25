@@ -22,6 +22,16 @@ const safe = t => t.eval(() => { RP.G.player.godT = 1e9; });
 const shoot = (t, n = 99) => t.eval(n => { const p = RP.G.player, up = RP.G.guards.filter(g => g.alive).slice(0, n); up.forEach(g => g.takeDamage(9999, { from: p, dir: new THREE.Vector3(0, 0, 1), point: g.pos.clone(), bullet: true, weapon: RP.Weapons.DEFS.corsa })); return up.filter(g => !g.alive).length; }, n);
 const row = (t, n) => t.eval(n => document.querySelectorAll('#resRows b')[n].textContent, n);
 
+const HOLD = 'Hold the Square: a wave counts at once when its last man is down, your fall is the end, and the most waves are the best';
+const GUN = 'every shot is a round out of the magazine, R fills it from the pocket, and an ammo case and a longer magazine give more';
+const HURT = 'armour takes its part of a hit to the body, a guard hurts more on Hard, and health comes back with first aid or in peace';
+const CASES = 'Three Cases: in any order, and after a fall you have them still, with your parts and the clock running on';
+// the agent falls; to the results
+const fall = async t => { await t.eval(() => { const p = RP.G.player; p.godT = 0; p.takeDamage(9999, {}); }); await t.needs(title, 9000, 'the agent is dead, and nothing came of it'); };
+// a pickup at the agent's feet, and a moment to take it
+const drop = async (t, kind) => { await t.eval(k => { const p = RP.G.player.pos; window.__it = RP.Run.pickup(k, p.x, p.z, p.y); }, kind); await t.run(300); };
+const taken = t => t.eval(() => !RP.Items.list.includes(__it));
+
 export default {
   limit: 600, // (without a graphics card its first picture takes half a minute, more on a busy machine)
   flags: { 'blacktie:preview': '1', 'blacktie:settings': '{"quality":"low"}' },
@@ -83,6 +93,35 @@ export default {
       await t.eval(() => { const p = RP.G.player; p.godT = 0; p.takeDamage(9999, {}); }); await t.needs(() => !RP.G.player.alive, 500, 'the agent is not down'); await t.needs(() => RP.G.player.alive, 6000, 'the agent does not get up again'); await t.run(300); t.same(await now(), [all - 3, true, 100, true], 'guards standing, the agent up, the health and no results');
       await t.load(true); await menu(t); await t.press('#btnGoOn'); await t.needs(() => RP.G.running, 8000, 'Continue did nothing'); await t.run(300); t.same(await t.eval(() => [RP.G.mission.id, RP.G.guards.filter(g => g.alive).length]), ['free', all - 3], 'the mission and the guards standing after opening the game again'); await safe(t); await shoot(t); await ends(t); t.same([await t.eval(title), await row(t, 0)], ['Mission complete', String(all)], 'the title and the guards down on the results');
     },
+    [HOLD]: async t => {
+      const held = () => t.eval(() => RP.G.mission.held), best = () => t.eval(() => ((JSON.parse(localStorage['blacktie:save'] || '{}').done || {})['job-hold'] || {}).best || 0), things = () => t.eval(() => RP.Items.list.filter(i => /^(ammo|health|armour)$/.test(i.kind) && !i.amount).length);
+      // the next wave: how many men it has
+      const wave = async () => { await safe(t); await t.needs(() => !!RP.G.mission.men, 12000, 'the next wave does not come'); const h = await held(), n = await t.eval(() => RP.G.mission.men.length); t.same(await shoot(t, n - 1), n - 1, 'men down'); await t.run(300); t.same(await held(), h, 'waves held with one man of the wave left'); await shoot(t); await t.needs(h => RP.G.mission.held === h + 1, 1000, 'the last man is down, and the wave does not count', h); return n; };
+      await open(t, 'job-hold'); t.same([await held(), await things()], [0, 0], 'waves held and things to pick up at the start'); const a = await wave(); t.same(await best(), 1, 'the best in the save, in the middle of the job'); t.check(await things() > 0, 'nothing to pick up after the first wave'); await wave(); const c = await wave(); t.check(c > a, `the third wave has ${c} men, the first ${a}`);
+      await fall(t); t.check(await t.eval(title) !== 'Job done', 'a fall is a job done'); const end = [await row(t, 0), await row(t, 1), await row(t, 2)]; t.check(end[0] === '3' && /[a-z]/i.test(end[1]) && /3/.test(end[2]), 'waves, medal and best on the results: ' + end.join(', '));
+      await again(t); t.same(await held(), 0, 'waves held after starting again'); await wave(); await fall(t); const two = [await row(t, 0), await row(t, 1), await row(t, 2)]; t.check(two[0] === '1' && !/[a-z]/i.test(two[1]) && two[2] === end[2], 'waves, medal and best after a run of one wave: ' + two.join(', ')); await t.load(true); await menu(t); await t.press('#btnPlay'); t.check((await t.text('#missionList [data-m=job-hold] .mdone')).includes(end[2]), 'the best is not on the card after opening the game again');
+    },
+    [GUN]: async t => {
+      await open(t, 'free'); await safe(t); const gun = () => t.eval(() => { const g = RP.G.player.inv.corsa; return [g.mag, g.reserve]; }), full = () => t.eval(() => RP.Player.def(RP.G.player).mag), m = t.page.mouse, fire = async n => { for (let i = 0; i < n; i++) { await m.down(); await t.run(80); await m.up(); await t.run(220); } }, load = async () => { await t.key('r'); await t.run(300); await t.needs(() => !RP.G.player.reload, 6000, 'the gun is never loaded'); };
+      const cap = await full(); await t.eval(n => { RP.G.player.inv.corsa = { mag: 5, reserve: n - 3 }; }, cap); await m.move(700, 300); await fire(3); t.same(await gun(), [2, cap - 3], 'rounds in the gun and the pocket after three shots'); await load(); t.same(await gun(), [cap - 1, 0], 'the same after R, with a round too few for a full magazine'); await load(); t.same(await gun(), [cap - 1, 0], 'the same after R with nothing in the pocket');
+      await fire(cap - 1); t.same(await gun(), [0, 0], 'rounds after firing them all'); await fire(1); t.check(await t.eval(() => RP.G.player.cur !== 'corsa'), 'an empty gun stays in the hand'); await drop(t, 'ammo'); const more = (await gun())[1]; t.check(more > 0 && await taken(t), 'an ammo case fills no pocket');
+      await t.eval(() => RP.Player.equip(RP.G.player, 'corsa')); await t.run(900); await drop(t, 'mod:extmag'); const long = await full(); t.check(long > cap && await taken(t), `the magazine holds ${long} with the longer one, ${cap} without`); await load(); t.same(await gun(), [Math.min(long, more), Math.max(0, more - long)], 'rounds after R with the longer magazine');
+    },
+    [HURT]: async t => {
+      // a bullet from a guard, 20 strong: what it takes from the health and from the armour
+      const hit = (region, armour) => t.eval(([region, armour]) => { const p = RP.G.player, from = RP.G.guards.find(g => g.alive); Object.assign(p, { godT: 0, hp: 100, armour }); p.takeDamage(20, { from, dir: new THREE.Vector3(0, 0, 1), region, bullet: true }); const r = [100 - p.hp, armour - p.armour]; p.godT = 1e9; return r.map(v => Math.round(v * 10) / 10); }, [region, armour]);
+      const set = async v => { await t.key('Escape'); await t.press('#pSettings'); await t.eval(v => { const s = document.querySelector('#sD'); s.value = v; s.dispatchEvent(new Event('change', { bubbles: true })); }, v); await t.press('#setBack'); await t.press('#pResume'); await t.run(200); return (await hit('torso', 0))[0]; };
+      await open(t, 'free'); await safe(t); const [n, none] = await hit('torso', 0), [b, vest] = await hit('torso', 50), head = await hit('head', 50); t.check(n > 0 && none === 0, `a hit takes ${n} from the health`); t.check(b < n && vest > 0 && Math.abs(b + vest - n) < 0.2, `with armour a hit takes ${b} from the health and ${vest} from the armour, without ${n}`); t.same(head, [n, 0], 'health and armour a hit to the head takes');
+      const hard = await set('hard'), easy = await set('easy'); t.check(hard > n && n > easy && easy > 0, `the same hit takes ${easy} on Easy, ${n} on Normal and ${hard} on Hard`);
+      const hp = () => t.eval(() => RP.G.player.hp), hurt = v => t.eval(v => { const p = RP.G.player; p.hp = v; p.lastHit = RP.G.time; }, v); await hurt(20); await drop(t, 'health'); const up = await hp(); t.check(up > 20 && up < 100 && await taken(t), `first aid takes the health from 20 to ${up}`); await hurt(100); await drop(t, 'health'); t.check(!await taken(t), 'first aid is used up in full health'); await t.eval(() => { RP.G.player.pos.z += 6; });
+      await hurt(40); await t.run(1500); t.same(await hp(), 40, 'health a second and a half after a hit'); await t.needs(() => RP.G.player.hp === 100, 14000, 'left in peace, the agent does not get better');
+    },
+    [CASES]: async t => {
+      const at = async i => { await t.eval(i => { const c = RP.G.mission.cases[i]; RP.G.player.pos.set(c.x, c.y, c.z); }, i); await t.run(200); }, now = () => t.eval(() => [RP.G.mission.step, RP.G.mission.cases.map(c => +c.got).join('')]), clock = () => t.eval(() => RP.G.time - RP.G.mission.t0), quiet = () => t.eval(() => !!((RP.G.player.inv[RP.G.player.cur] || {}).mods || {}).suppressor);
+      await open(t, 'job-cases'); await safe(t); await drop(t, 'mod:suppressor'); t.check(await quiet(), 'the suppressor is not on the gun'); await at(1); t.same(await now(), [1, '010'], 'the step and the cases after the second one'); await at(2); t.same(await now(), [2, '011'], 'the step and the cases after the third one'); await t.run(6000); await fall(t); const a = await clock(); t.same(await t.text('#resRetry'), 'Retry from checkpoint', 'the button after a fall'); await again(t);
+      t.same([...await now(), await quiet()], [2, '011', true], 'the step, the cases and the suppressor after the fall'); const b = await clock(); t.check(b >= a, `the clock says ${b.toFixed(1)} s after the fall, before it ${a.toFixed(1)}`); await safe(t); await at(0); t.same(await now(), [3, '111'], 'the step and the cases after the first one');
+      await t.eval(() => { const v = RP.Vehicles.list.find(v => v.ty.water && !v.dead), x = v.pos.x + 2.2, z = v.pos.z; RP.G.player.pos.set(x, RP.W.ground(x, z, 3).y, z); }); await t.run(400); await t.key('e'); await ends(t); t.same(await t.eval(title), 'Job done', 'the title after leaving on the launch'); const best = await t.eval(() => RP.save.done['job-cases'].best); t.check(best >= a, `the time of the job is ${best} s, and ${a.toFixed(1)} had gone at the fall`);
+    },
   },
   breaks: [
     { name: 'a won mission is not kept', file: 'js/core.js', find: 'localStorage.setItem(GKEY, JSON.stringify(RP.save));', put: '', test: 'out with the ledger: the mission is won, and stays won' },
@@ -99,6 +138,22 @@ export default {
     { name: 'a wreck drives on', file: 'js/jobs.js', find: 'if (!m.ride || !m.ride.dead) return false;', put: 'return false;', test: 'a road run: the gates in order, only a better time counts, and a wreck ends it' },
     { name: 'a fall in free roam is the end', file: 'js/main.js', find: 'if (G.mission.def.safe) Run.due =', put: 'if (0) Run.due =', test: 'free roam: a fall ends nothing, and the guards who are down stay down' },
     { name: 'the guards you took down are back', file: 'js/main.js', find: 'if (was && was.down) {', put: 'if (0) {', test: 'free roam: a fall ends nothing, and the guards who are down stay down' },
+    { name: 'a wave is held with one man left', file: 'js/jobs.js', find: 'if (m.men && m.men.every(function (g) { return !g.alive; })) {', put: 'if (m.men && m.men.filter(function (g) { return g.alive; }).length < 2) {', test: HOLD },
+    { name: 'the last run is the best', file: 'js/main.js', find: 'd.more ? Math.max(old, v)', put: 'd.more ? v', test: HOLD },
+    { name: 'a wave held is not kept', file: 'js/jobs.js', find: 'RP.Run.record(m.def, m.held);', put: '', test: HOLD },
+    { name: 'every wave is as small as the first', file: 'js/jobs.js', find: 'i < Math.min(8, 2 + n)', put: 'i < 3', test: HOLD },
+    { name: 'a shot costs nothing', file: 'js/player.js', find: 'inv.mag--; p.fireCd = (p.fireCd', put: 'p.fireCd = (p.fireCd', test: GUN },
+    { name: 'R fills the gun out of nowhere', file: 'js/player.js', find: 'inv.mag += take; inv.reserve -= take;', put: 'inv.mag = d.mag;', test: GUN },
+    { name: 'an ammo case is empty', file: 'js/items.js', find: 'p.inv[id].reserve + Math.ceil(d.mag * 2)', put: 'p.inv[id].reserve', test: GUN },
+    { name: 'the longer magazine holds no more', file: 'js/weapons.js', find: 'd.mag = Math.round(base.mag * 1.5);', put: '', test: GUN },
+    { name: 'armour is worth nothing', file: 'js/player.js', find: "if (p.armour > 0 && info && info.region === 'torso' && !info.fall) {", put: 'if (0) {', test: HURT },
+    { name: 'every difficulty hurts the same', file: 'js/player.js', find: 'amt *= RP.diff().dmgTaken * RP.Run.mercy();', put: 'amt *= RP.Run.mercy();', test: HURT },
+    { name: 'first aid does not help', file: 'js/items.js', find: 'p.hp = Math.min(TU.maxHealth, p.hp + 50);', put: '', test: HURT },
+    { name: 'health never comes back by itself', file: 'js/player.js', find: 'if (p.hp < upTo && RP.G.time - p.lastHit >', put: 'if (0 && RP.G.time - p.lastHit >', test: HURT },
+    { name: 'a fall loses the cases', file: 'js/jobs.js', find: 'm.own.got[i] = 1;', put: '', test: CASES },
+    { name: 'a fall gives the time back', file: 'js/main.js', find: 'Run.cpS.time = G.time; keep();', put: '', test: CASES },
+    { name: 'a fall loses the suppressor', file: 'js/main.js', find: 'Run.cpKit.mods[w] = Object.assign({}, G.player.inv[w].mods);', put: '{}', test: CASES },
+    { name: 'two cases are enough', file: 'js/jobs.js', find: 'return m.got >= n;', put: 'return m.got >= Math.min(n, 2);', test: CASES },
     { name: 'pause does not stop the game', file: 'js/main.js', find: 'G.paused = on; sound();', put: 'G.paused = false; sound();' },
     { name: 'settings are not kept', file: 'js/core.js', find: 'try { localStorage.setItem(SKEY, JSON.stringify(RP.settings)); } catch (e) {}', put: '' },
   ],

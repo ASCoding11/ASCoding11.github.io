@@ -176,7 +176,7 @@ Ticket window
 Will call
 Box office
 Mobile tickets
-Program sellers
+Program sellers|programme seller
 Beer vendors
 Beer
 Hot pretzels
@@ -186,7 +186,7 @@ Funnel cake
 Corn dogs
 Bratwurst
 Sausages
-Pies
+Pies|pie stall
 Meat pies
 Kebabs
 Tacos
@@ -461,7 +461,7 @@ Field boxes
 Loge seats
 Mezzanine
 Balcony
-Grandstand
+Grandstand|stands|stand
 Pavilion
 Upper tier
 Lower tier
@@ -673,3 +673,16 @@ Ice packs
 Athletic tape
 Braces
 Crutches
+fans|people
+ads|adverts|advertising
+t-shirts|shirts
+burgers|burger van
+food|food stalls
+team store|club shop
+parking lot|car park
+press box|commentary box
+box seats|vip box|executive box
+first aid station|first aid
+loudspeakers|tannoy
+programs|programmes|programme
+tv cameras|camera crew|cameraman

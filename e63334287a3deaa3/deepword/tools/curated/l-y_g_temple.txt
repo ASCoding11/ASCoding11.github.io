@@ -45,3 +45,13 @@ Wat Rong Khun
 Prambanan
 Dohany Street Synagogue
 Nasir al-Mulk Mosque
+
+[add]
+Wat Pho
+Sanctuary of Lourdes|lourdes
+Sanctuary of Fatima|fatima
+Itsukushima Shrine|itsukushima
+Great Mosque of Mecca|mecca
+Tirumala Venkateswara Temple|tirupati
+Kashi Vishwanath Temple|kashi vishwanath
+Prophet's Mosque|the prophets mosque|al masjid an nabawi|masjid nabawi|masjid an nabawi

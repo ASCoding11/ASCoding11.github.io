@@ -32,7 +32,7 @@ export default {
     'the better hand takes what both put in, and no more': async t => {
       await duel(t, 'AsAh', 'KsKh', '2c7d9hJc3d', 100); await allIn(t); t.same(await chips(t), [2100, 0], 'chips after aces beat kings, who had only 100');
       t.check(/wins \(200\) with Pair of Aces/.test(await t.eval(() => __sd.G.S.log.join('\n'))), 'the log does not say who won and with what'); t.same(await t.eval(() => JSON.parse(localStorage['sd:pstats'] || '{}')), { h: 1, big: 100 }, 'hands played and the biggest pot won');
-      await menu(t); await t.load(true); t.check((await t.text('#foot')).startsWith('Practice: 1 hands played, biggest pot won 100'), 'the menu after opening the game again: ' + await t.text('#foot'));
+      await menu(t); await t.load(true); t.check((await t.text('#foot')).startsWith('Practice: 1 hand played, biggest pot won 100'), 'the menu after opening the game again: ' + await t.text('#foot'));
     },
     'losing everything offers a rebuy': async t => {
       await duel(t, '7c2d', 'AsAh', 'Kc9d8h4c3d', 5000); await t.eval(() => { const E = __sd.G.E, b = E.seats.find(s => s && s.bot), act = E.act; E.act = function (i, k, a) { return act.call(this, i, this.seats[i] === b ? 'c' : k, a); }; });   // the bot calls
