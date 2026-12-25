@@ -212,7 +212,11 @@ nearest of them. Once the alarm is raised Hale and Marsh run in from the road to
 the enemy shells his own compound, so the run to the treeline is under fire. The generator is optional: blowing it
 kills the floodlights and the sweeping searchlight. The searchlight spots you if you stand in its beam for about
 half a second. Once the compound is alerted the radio calls the artillery: a 2:30 clock under the objective; if it
-runs out, a barrage lands on you and the mission fails. Since December 2026 it is the winter map (mood `snow`: see
+runs out, a barrage lands on you and the mission fails. The clock stands still while a charge burns on the
+transmitter, and coming back in gives at least 90 s of it (`BACK`; 45 s before 24 December 2026). The barrage is
+never carried over a checkpoint: until that day, blowing the mast as the barrage began saved a checkpoint that ended a
+second after every retry, for good, and `onBegin` also mends a save already caught in it (test: `play.js radiomast`).
+Since December 2026 it is the winter map (mood `snow`: see
 The worn world below), its yard crowded with a burning lorry, a burnt car, sandbags and craters, a knocked-out tank
 on the road in, and trees down in the woods.
 
