@@ -25,6 +25,13 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
   own.
 - **Saved** in localStorage only: `threeline:save` (chapter reached, save point, best times) and
   `threeline:settings`. Neither is in the account's list yet.
+- **The place in the story** (December 2026; `placed`, `begun`, `ended` in `menu.js`, `tests/saves.js`): `cpc` and `cp` are
+  where Continue goes, and only the story's own run moves them: Continue, Begin, Start again, the chapter it is in, and the
+  furthest one while it is unfinished (once the story is done, whatever was played last). Every other chapter keeps its own place in `at`, so playing an older one again takes
+  nothing away, and the Chapters list, Next chapter and Continue ask whether to carry on or start over when a chapter has one. Nothing is written before a run's first save
+  point, so a wrong tap loses nothing. `ct` and `tm` are the seconds up to those places: a best time counts the whole run, also
+  over a reload. `at`, `ct` and `tm` were added to the old format; a save without them opens where it did, and gives no best
+  time for the run it was in the middle of.
 - **Rules worth keeping:** a line never holds to thin air; the tremble before a blow is the cue to dodge, so every
   attack needs one; a fall off a fighting roof brings you back up (`ringStep` in `kit.js`), and whoever else falls off one is out and
   counted (`P.fell` in `foes.js`; `tests/stuck.js`), or the fight could not end; Ctrl is never a control.
