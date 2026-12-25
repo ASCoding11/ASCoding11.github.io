@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.230.56', title: 'Game links show the game', kind: 'fix',
+     items: [
+      'Copy a game\'s address into a chat and it now shows the game\'s name and picture.']},
+    {date: '2026-12-25', version: '2.230.55', title: 'Play from the home page', kind: 'fix',
+     items: [
+      'The home page now has a Play games button and six game pictures: tap one and it starts right there.']},
     {date: '2026-12-25', version: '2.230.54', title: 'Invite links open the game straight away', kind: 'fix',
      items: [
       'Send a friend your invite link and they land right in your game or party, with no button to find first.']},

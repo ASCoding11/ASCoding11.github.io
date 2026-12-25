@@ -247,6 +247,7 @@ What each part of the site is, in the order it was written.
 
 Too short to need a file of their own:
 
+- `go/`: the small pages behind the games' own addresses, so a link sent in a chat shows the game's name and picture ([notes](_docs/site/typed-game-addresses.md)).
 - `showcase/`: only a short page that sends old links to the home page. It was the landing page for ascoding11.com until December 2026 (owner decision to remove it: both addresses now open straight on the home page; the old page is in the git history). `_redirects` does the same on ascoding11.com.
 - `projects/`: the Web Development Projects page, with a full card for each game
 - `productivity/`: the Productivity page, with a full card for each tool
