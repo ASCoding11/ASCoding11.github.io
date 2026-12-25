@@ -571,7 +571,7 @@ one still standing, and ends with the results screen when they are all down.
 (`Run.start(id, Run.cp)`) takes back the time, kills, shots, hits, takedowns and "unseen" it had there (`Run.cpS`),
 so best times and the Ghost rating stay true. The guards who were down stay down, and no team that has already come
 comes twice (`down` and `groups` in `Run.cpS`; notes without them still work). Every try lost at the same checkpoint
-of a mission takes 12 % off the harm done to you, four times at most, never on Hard and never in a job (`Run.mercy`;
+of a mission takes 20 % off the harm done to you, three times at most, never on Hard and never in a job (`Run.mercy`;
 nothing on screen says so). The last checkpoint also waits in the tab (`sessionStorage` `blacktie:run`), so after a
 reload, or new graphics, the title offers Continue; quitting or finishing clears it.
 
