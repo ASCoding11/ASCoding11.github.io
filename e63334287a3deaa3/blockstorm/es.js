@@ -33,6 +33,7 @@
     'Player': 'Jugador',
     // ---- loadouts ----
     'In matches everyone starts with the same Common guns. Kills during the match unlock better guns: Rare at {a}, Epic at {b}, Legendary at {c}, Mythic at {d}.': 'En las partidas todos empiezan con las mismas armas Comunes. Las bajas durante la partida desbloquean mejores armas: Raras con {a}, Épicas con {b}, Legendarias con {c}, Míticas con {d}.',
+    'Starter': 'Inicial', 'Loadout': 'Equipo', 'Loadout 2': 'Equipo 2', 'Loadout 3': 'Equipo 3', 'Loadout 4': 'Equipo 4',
     'ACTIVE': 'ACTIVO', 'Loadout name': 'Nombre del equipo', 'Active': 'Activo', 'Use this loadout': 'Usar este equipo',
     '{k} · PRIMARY': '{k} · PRINCIPAL', '{k} · BACKUP': '{k} · RESPALDO', '{k} · SNIPER': '{k} · FRANCO', '{k} · HEAVY': '{k} · PESADA',
     'Empty. Tap to pick a gun.': 'Vacío. Toca para elegir un arma.', 'AR · SMG · Shotgun · Plasma': 'Rifle · Subfusil · Escopeta · Plasma',

@@ -22,6 +22,19 @@ if (window.BackRoomLang) BackRoomLang.add({
   'while you play, and every answer links to the full solutions there. If the AoPS Wiki isn\'t answering, AIME problems load from public datasets on': 'mientras juegas, y cada respuesta enlaza a las soluciones completas allí. Si la AoPS Wiki no responde, los problemas de AIME se cargan desde datos públicos de',
   'instead, and only when their answer matches the official key.': ', y solo cuando su respuesta coincide con la clave oficial.',
 
+  // the theme button at the top (theme.js)
+  'Colour theme': 'Tema de colores',
+  'Auto': 'Auto',
+  'Light': 'Claro',
+  'Dark': 'Oscuro',
+  'dark on this page': 'oscuro en esta página',
+  'light on this page': 'claro en esta página',
+  'follows this device': 'sigue a este dispositivo',
+  'Theme: Light': 'Tema: Claro',
+  'Theme: Dark': 'Tema: Oscuro',
+  'Theme: Auto (dark on this page)': 'Tema: Auto (oscuro en esta página)',
+  'Theme: Auto (light on this page)': 'Tema: Auto (claro en esta página)',
+  'Theme: Auto (follows this device)': 'Tema: Auto (sigue a este dispositivo)',
   // topics
   'Algebra': 'Álgebra', 'Geometry': 'Geometría', 'Number Theory': 'Teoría de números', 'Counting & Probability': 'Conteo y probabilidad',
 
