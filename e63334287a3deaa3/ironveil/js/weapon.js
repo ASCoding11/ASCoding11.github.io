@@ -229,7 +229,8 @@
     // his reaction and his fall), the blood and the marks, and takes a rifle round on through him into a man behind; through:
     // it came out of the last man it struck and goes on to the wall or the ground behind him (d)
     let through = false;
-    if (eh) { P.hits++; through = MO.wounds.bullet(eh, ox, oy, oz, v1.x, v1.y, v1.z, d, G); }
+    if (eh) { P.hits++; const man = eh.e, at = eh.t; through = MO.wounds.bullet(eh, ox, oy, oz, v1.x, v1.y, v1.z, d, G); if (MO.nerve) MO.nerve.crack(ox, oy, oz, v1, through ? d : at, man, G); }
+    else if (MO.nerve) MO.nerve.crack(ox, oy, oz, v1, d, null, G);      // (the men it passes close to: nerve.js)
     if (wh && (!eh || through)) { tag = hit.box ? hit.box.tag : MO.ground.at(hit.x, hit.z).kind;
       MO.fx.impact(hit.x, hit.y, hit.z, hit.nx, hit.ny, hit.nz, tag, v1);      // (v1: the way the round was going, so sparks and chips glance off the right way)
       const sn = tag === 'puddle' ? 'hit_water' : tag === 'metal' ? 'hit_metal' : tag === 'wood' ? 'hit_wood' : (tag === 'stone' ? 'hit_stone' : 'hit_dirt');

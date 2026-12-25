@@ -69,6 +69,17 @@ for Warzone, and `enemy.js` works without it). `MIX` says which mission has whic
 officer has the only cap, the grenadier the only gas mask and the only grenades. `EN.fetch(gates, then)` in a
 mission sends a man running for help instead of calling a wave at once; if he is stopped, `then` never runs.
 
+**Rounds that miss, and grenades (25 December 2026; test: `tests/nerve.js`).** `js/nerve.js`, campaign only (index.html does not
+load it for Warzone; `enemy.js`, `weapon.js` and `actions.js` work without it); its numbers are `MO.nerve.N`. Until then a round past a man's
+ear changed nothing and he stood by a grenade until it went off. Now each of your rounds within 1.1 m of a man who is in the fight wears on
+his nerve (`NV.crack`, called from `fire()`): two from the M1903, three from the M1 or about six from the Thompson and he ducks for about a
+second, or makes for cover if he stood in the open, and his next shot is a poor one. Then he holds out for 2 to 4 s whatever comes, so
+nobody can be kept down for good. A man on a machine gun ducks too, which gives you time to cross. A man who sees a grenade land within
+6.5 m, or hears it within 2.2, runs from it after about a second (later when he did not know about you; one in five in a fight does not
+notice), and round a corner if there is one. A man on a machine gun, on a perch or sitting with his legs shot stays. Of five men within
+4.2 m a grenade killed 56% before and kills about 30% now, with half the rest hurt and all of them out in the open; of men who do not
+know about you, about 46%. Keep it so: a grenade everybody runs from is no use.
+
 **Walking round corners and each other (December 2026).** `PHYS.gridClear` (`js/phys.js`, shared with Warzone's
 bots) checks a straight line for the man's middle and both shoulders (0.32 m) and never cuts the corner of a cell,
 so a route can't shave a wall he would catch on. In the campaign two men in each other's way step round one another,
