@@ -97,3 +97,4 @@ fixed the run says so, and the line comes out.
   damaged storage, shared computers, guests signing in. `_tests/devices.js` is the pretend devices, clock and account.
 - `_tests/online-input.test.js`: what another player's page can send into a room is turned into plain numbers and short text first.
 - `_tests/elo.test.js`: what a rating counts and what it refuses to count.
+- `_tests/keepsave.test.js`: an old tab of a game never saves over a newer one, Quizstream keeps what was typed, and Dark Splash gives packed items back (see [keepsave.js](keepsave.md)).

@@ -103,6 +103,7 @@
   var GAME = LIB ? '' : (me0 && me0.getAttribute('data-game')) || '';
   if (!LIB && !/^[a-z0-9-]{1,30}$/.test(GAME)) GAME = ((/\/e63334287a3deaa3\/([a-z0-9-]{1,30})\//.exec(location.pathname)) || [])[1] || '';
   if (!LIB && !GAME) return;
+  if (!LIB && !window.BackRoomKeep) { var ks = document.createElement('script'); ks.src = '/e63334287a3deaa3/keepsave.js'; document.head.appendChild(ks); }   // an old tab of a game never saves over a newer one
 
   var KEY = 'lbs:v2', OLD_KEY = 'lbs:v1', DEV_KEY = 'lbs:dev', TAB_KEY = 'lbs:tab', PATH = 'rooms/lb-all/players', GE_KEY = 'lbs:ge';
   var BASE = (me0 && me0.src ? new URL(me0.src, location.href).pathname : '/e63334287a3deaa3/stats.js').replace(/[^/]*$/, '');
