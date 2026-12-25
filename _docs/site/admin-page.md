@@ -16,7 +16,7 @@ in that browser (no Google sign-in), so **the lock on the saved chat and feedbac
 anyone signed in can download the documents, and only the two codes open them. Once in, it says "Welcome, <name>"
 (the saved Online name, else a party or game name, else it asks once and keeps the answer in localStorage
 `bra:name`). The page is dark, with a slowly flickering field of light-blue binary digits on one canvas (about eight
-small updates a second, paused while the tab is hidden, and still with reduced motion). Seven tabs:
+small updates a second, paused while the tab is hidden, and still with reduced motion). Eight tabs:
 
 - **Stats**, from the Leaderboards' data: one read of `rooms/lb-all/players` in the Realtime Database (the nodes
   `stats.js` publishes from inside every Back Room game; readable by anyone signed in, so **no rules to add**),
@@ -161,6 +161,9 @@ small updates a second, paused while the tab is hidden, and still with reduced m
   prices ($0.29 to $49.99, `LADDER`), so the 28-mango duplicate refund stays below every price. Nobody is charged
   until `PAYMENTS.enabled` is on. `node e63334287a3deaa3/shop/tests/pricing.test.mjs` tests the tab against the real
   server code (see the tests' headers).
+- **Motion Lab** (`motion-lab/`, see [its notes](motion-lab.md)): the owners' animation playground, the page itself in
+  a frame as wide as the window. It loads the first time the tab is opened, keeps the same saved settings as
+  ascoding11.com/motion-lab, and has Full screen and Open on its own above it.
 - **College** (`d06440218d1813a3/college.js`): where Nico and Arjun fill in Firsthand (`firsthand/`, below) and read
   what people send from it. Five parts: each person's application (at a glance, activities with the Common App's
   limits, honors, essays, what it does well), the common questions, the requests, and a "Before it goes live"

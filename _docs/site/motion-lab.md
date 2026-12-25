@@ -5,7 +5,7 @@
 `e63334287a3deaa3/motion-lab/` and `e63334287a3deaa3/motionkit/`: **Motion Lab**, the owners' animation playground,
 and **MotionKit**, the engine under it, made to be shared by every game with people or creatures in it (three.js
 r187 with `../autores.js`; no Firebase, no ads, no account). It is a tool, not a game: `noindex`, no Back Room card,
-phone row, sitemap or What's new entry. It opens from the admin page's "Motion Lab" card or
+phone row, sitemap or What's new entry. It opens from the admin page's **Motion Lab tab** (this page in a frame) or
 ascoding11.com/motion-lab (its own line in `404.html`, since it has no card for the home page to open); anyone with
 the address can use it.
 
@@ -19,6 +19,11 @@ the address can use it.
   example. How to use all of it: `.claude/skills/character-animation/`.
 - **Slider and move names are kept for good:** games and shared links hold them. Add new ones, never rename or
   re-scale old ones.
+- **Bodies:** the standard one is `dummy`, a grey test dummy with yellow joints; `figure.js` draws it and every other
+  drawn body in code. The realistic people in `motionkit/people/` are Microsoft Rocketbox avatars (MIT).
+- **Reset** (or Shift R) puts everything back to the start in any mode, and Undo brings it back; saved characters
+  stay. In Play, R only puts everyone back in their places.
+- **Used by games:** Swaphop and Longspur load `motionkit/`, so open both after changing the engine or its clips.
 - **Saved** in localStorage only: `motionlab` (this browser's settings and saved characters).
 - **Licences:** the moves come from the 100STYLE dataset (CC BY 4.0), the CMU motion capture database, Quaternius
   (CC0) and Microsoft Rocketbox (MIT). `motionkit/CREDITS.md` has to stay with the files, and the page's Share box

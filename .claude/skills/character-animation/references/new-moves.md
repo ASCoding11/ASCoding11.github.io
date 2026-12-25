@@ -32,7 +32,7 @@ them to `motionkit/CREDITS.md`. Clips from Mixamo may be used in a game but not 
 What captures need: cut late and end early, make the loop meet itself, put feet on the floor, take the drift out of the travel, and mark `go` and `hit` from the hand's or foot's reach, not by eye.
 
 ## Check it
-1. `node motionkit/tools/sheet.js` from the side **and** the front, on `hero`, on the widest body (`brute`) and on the smallest (`chibi`).
+1. `node motionkit/tools/sheet.js` from the side **and** the front, on `dummy`, on the widest body (`brute`) and on the smallest (`chibi`).
 2. `node motionkit/tools/audit.js yourMove --all`
 3. Sliders at 0 and 100: `snap`, `load`, `exaggerate`, `gravity`. A move that breaks at 100 has a pose too close to a joint's limit.
 4. `node --test tests/motionkit.test.mjs` in the engine's own repo: every move goes through the same checks.
