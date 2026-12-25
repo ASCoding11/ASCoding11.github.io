@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.230.34', title: 'Yardstick: tidier answers', kind: 'fix',
+     tags: ['Yardstick'], items: [
+      'Your size and the real size each get their own line in the results on a phone, with the unit beside the number.',
+      'The fact after each round no longer says the height twice.']},
     {date: '2026-12-25', version: '2.230.33', title: 'Rimshot: know what your baller is good at', kind: 'fix',
      tags: ['Rimshot'], items: [
       'Pick a baller and his two best skills show in words, on phones too.',

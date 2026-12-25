@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Yardstick: tidier answers": "Yardstick: respuestas más claras",
+    "Yardstick": "Yardstick",
+    "Your size and the real size each get their own line in the results on a phone, with the unit beside the number.": "En el teléfono, tu tamaño y el tamaño real tienen cada uno su propia línea en los resultados, con la unidad junto al número.",
+    "The fact after each round no longer says the height twice.": "El dato después de cada ronda ya no repite la altura.",
     "Rimshot: know what your baller is good at": "Rimshot: mira en qué destaca tu jugador",
     "Rimshot": "Rimshot",
     "Pick a baller and his two best skills show in words, on phones too.": "Elige a un jugador y verás en palabras sus dos mejores habilidades, también en el teléfono.",
