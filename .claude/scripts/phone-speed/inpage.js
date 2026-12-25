@@ -8,6 +8,22 @@
     st: setTimeout.bind(window), ct: clearTimeout.bind(window) };
   P.realNow = R.now;
 
+  // ---- workers: the browser can only slow down the page's own thread, so an answer from a worker is held back for as long as
+  // a processor this many times slower would still be busy with it. The worker itself says how long it was busy.
+  const CPU = 1, Work = window.Worker;
+  if (Work && CPU > 1) window.Worker = class Worker extends Work {
+    constructor(url, o) {
+      super(URL.createObjectURL(new Blob([`(() => { let t = 0; const post = self.postMessage.bind(self); addEventListener('message', () => { t = performance.now(); });
+        self.postMessage = (m, ...a) => { const n = performance.now(); post({ busy: n - t, m }, ...a); t = n; }; })(); importScripts(${JSON.stringify(new URL(url, location.href).href)});`])), o);
+      this.due = R.now();
+      super.addEventListener('message', e => {
+        if (e.late) return; e.stopImmediatePropagation(); this.due += e.data.busy * CPU;
+        R.st(() => { const m = new MessageEvent('message', { data: e.data.m, ports: [...e.ports] }); m.late = true; this.dispatchEvent(m); }, Math.max(0, this.due - R.now()));
+      });
+    }
+    postMessage(...a) { this.due = Math.max(this.due, R.now()); super.postMessage(...a); }
+  };
+
   // ---- the clock: real until P.fast(), then every frame is exactly 1/60 s of game time and runs as soon as the last one is done
   let fast = false, vnow = 0, epoch = 0, ids = 1;
   const timers = new Map(), rafs = new Map();
