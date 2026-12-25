@@ -35,12 +35,17 @@ export default {
       const w = await across(t); await t.press('#helpBtn'); await t.press('.modal .x'); await letters(t, w[0][0]); await t.key('Enter'); t.check(!await t.seen('.modal'), 'after closing How to play, Enter opens it again');
       await t.load(true); await mode(t, 'free'); await letters(t, 'a'); await t.key('Enter'); t.same(await t.eval(() => __cl.st.L.join('')), 'A', 'after a click on Unlimited, a letter and Enter, the grid');
     },
+    'on a phone on its side nothing is under the bar at the top or the Leaderboard row': { size: 'sideways', test: async t => {
+      const [bar, switches, keys, row] = await t.eval(() => [document.querySelector('#top').getBoundingClientRect().bottom, document.querySelector('.mode').getBoundingClientRect().top, document.querySelector('.kb').getBoundingClientRect().bottom, Math.min(...[...document.querySelectorAll('button')].filter(b => /Leaderboard|Ranked/.test(b.textContent)).map(b => b.getBoundingClientRect().top))].map(Math.round));
+      t.check(row > 0 && switches >= bar && keys <= row, `the bar ends at ${bar}, Daily / Unlimited starts at ${switches}, the keys end at ${keys}, the Leaderboard row starts at ${row}`);
+    } },
     'on a phone the grid leaves the clue and the keys free': { size: 'phone', test: async t => {
       const [bar, grid, keys] = await t.eval(() => ['#clueBar', '#grid', '.kb'].map(s => { const b = document.querySelector(s).getBoundingClientRect(); return [Math.round(b.top), Math.round(b.bottom)]; })); t.check(grid[0] >= bar[1] && grid[1] <= keys[0], `the grid (${grid}) is over the clue (${bar}) or the keys (${keys})`);
     } },
     'everything can be reached on a phone when it is over': { size: 'phone', test: async t => { await solve(t); await t.run(4000); await t.press('.modal .x'); await t.fits('the end'); } },
   },
   breaks: [
+    { name: 'sideways the switch slips under the bar', find: 'justify-content:safe center;gap:5px', put: 'justify-content:center', size: 'sideways', test: 'on a phone on its side nothing is under the bar at the top or the Leaderboard row' },
     { name: 'the grid is not measured again', find: "new ResizeObserver(layout).observe($('gridBox'))", put: '0', size: 'phone', test: 'on a phone the grid leaves the clue and the keys free' },
     { name: 'a full grid is never looked at', find: 'if (correct()) win();', put: '', test: 'a full, right grid wins, and its time counts' },
     { name: 'the best time is not kept', find: "K.store.set(SLUG + ':best',", put: '(() => {})(', test: 'a full, right grid wins, and its time counts' },

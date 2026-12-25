@@ -4,7 +4,7 @@
   "tags": ["Quartets", "Crosslet", "Sleight"],
   "items": [
     "After you click Unlimited, How to play or Statistics, Enter submits your answer again instead of pressing that button a second time.",
-    "Crosslet on a phone: the grid no longer opens on top of the clue and the letter keys.",
+    "Crosslet on a phone: the grid no longer opens on top of the clue and the letter keys, and on its side nothing hides under the top bar.",
     "Quartets on a phone: scroll down to the Leaderboard button when a puzzle is over."
   ],
   "es": {
@@ -13,7 +13,7 @@
     "Crosslet": "Crosslet",
     "Sleight": "Sleight",
     "After you click Unlimited, How to play or Statistics, Enter submits your answer again instead of pressing that button a second time.": "Después de hacer clic en Unlimited, How to play o Statistics, Intro vuelve a enviar tu respuesta en vez de pulsar otra vez ese botón.",
-    "Crosslet on a phone: the grid no longer opens on top of the clue and the letter keys.": "Crosslet en el móvil: la cuadrícula ya no se abre encima de la pista y de las teclas.",
+    "Crosslet on a phone: the grid no longer opens on top of the clue and the letter keys, and on its side nothing hides under the top bar.": "Crosslet en el móvil: la cuadrícula ya no se abre encima de la pista y de las teclas, y en horizontal nada queda bajo la barra de arriba.",
     "Quartets on a phone: scroll down to the Leaderboard button when a puzzle is over.": "Quartets en el móvil: baja hasta el botón Leaderboard cuando termina el puzle."
   }
 }

@@ -68,10 +68,11 @@ body.wide #lists{display:flex;flex-direction:column;flex:1}
 /* sideways phones: grid on the left; tools, clue and keyboard on the right */
 body.sideways #wrap{max-width:none;flex-direction:row;gap:12px;padding:6px 12px 6px}
 body.sideways #main{flex:0 0 min(50vw,calc(100vh - var(--top) - 14px))}
-body.sideways #side{flex:1 1 auto;justify-content:center}
-body.sideways #clueBar{min-height:46px}
+body.sideways #side{flex:1 1 auto;justify-content:safe center;gap:5px}
+body.sideways #clueBar{min-height:38px;padding-top:0;padding-bottom:0}
 body.sideways #clueTxt{font-size:14px}
-body.sideways .kb button{height:34px}
+body.sideways .kb{gap:3px}
+body.sideways .kb button{height:29px}
 </style>
 </head>
 <body>
