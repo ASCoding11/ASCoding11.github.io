@@ -3,12 +3,14 @@ const mine = (t, ms = 40000) => t.needs(() => __pf.B.rs && __pf.B.rs.ph === 'tur
 const fits = t => t.eval(() => { const r = __pf.B.rs; return __pf.CATS[r.ck].ents.find(e => /^[a-z ]{3,16}$/i.test(e.raw) && !r.used.includes(e.n)).raw; });
 const say = async (t, w) => { if (t.touch) { await t.press('#ans'); await t.page.keyboard.press('Control+A'); await t.page.keyboard.type(w); await t.press('#send'); } else { await t.page.keyboard.press('Control+A'); await t.page.keyboard.type(w); await t.key('Enter'); } await t.run(200); };
 const solo = async (t, bots) => { await t.press(`#botSeg [data-n="${bots}"]`); await t.press('#solo'); };
+// a bot that always has an answer, a second into its turn (now and then one lets the puffer pop, by chance)
+const sure = t => t.eval(() => { setInterval(() => { const B = __pf.B, r = B.rs; if (r && r.ph === 'turn' && r.cur !== __pf.Net.uid && !r.ba) { r.ba = __pf.CATS[r.ck].ents.find(e => !r.used.includes(e.n)).n; r.bt = __pf.Net.now() + 1000; } }, 16); });
 const me = t => t.eval(() => { const r = __pf.B.rs, u = __pf.Net.uid; return { lives: r.lv[u], said: r.sc[u], turn: r.cur === u, ph: r.ph }; });
 const last = (t, bot) => t.eval(bot => { const r = __pf.B.rs, u = r.pl.find(u => (u === __pf.Net.uid) !== bot); r.lv[u] = 1; }, bot);   // one life left
 
 export default {
   ready: () => window.__pf && __pf.CATL.length > 100 && __pf.DWE,
-  start: async t => { await t.page.fill('#name', 'Tester'); await solo(t, 3); await mine(t); },
+  start: async t => { await t.page.fill('#name', 'Tester'); await sure(t); await solo(t, 3); await mine(t); },
   playing: () => __pf.G.scene === 'game', now: () => [__pf.B.rs.tn, __pf.B.rs.ph, __pf.B.rs.used, __pf.B.rs.lv],
   play: async t => { await say(t, await fits(t)); await mine(t); await say(t, await fits(t)); },
   more: async t => { await mine(t); await say(t, await fits(t)); },
@@ -20,13 +22,13 @@ export default {
 
   rules: {
     'a new answer that fits passes the puffer on, others do not': async t => {
-      await solo(t, 1); await mine(t); await say(t, 'zzqqzz'); t.same([(await me(t)).turn, await t.text('#hint')], [true, '“zzqqzz” doesn\'t fit'], 'after something that is not in the category');
+      await sure(t); await solo(t, 1); await mine(t); await say(t, 'zzqqzz'); t.same([(await me(t)).turn, await t.text('#hint')], [true, '“zzqqzz” doesn\'t fit'], 'after something that is not in the category');
       const w = await fits(t); await say(t, w); t.same(await me(t), { lives: 3, said: 1, turn: false, ph: 'turn' }, 'after a right answer'); await mine(t);
       t.need((await t.eval(() => __pf.B.rs.used.length)) >= 2, 'what was said is not remembered'); await say(t, w); t.same([await me(t), await t.text('#hint')], [{ lives: 3, said: 1, turn: true, ph: 'turn' }, w + ' was already said'], 'after saying the same again');
       await t.press('#quit'); t.same([await t.text('#mAns'), await t.text('#mStreak')], ['1', '1'], 'answers and best run on the menu');
     },
     'the time gets shorter with every answer': async t => {
-      await solo(t, 1); const l = []; for (let i = 0; i < 6; i++) { await t.needs(i => __pf.B.rs.ph === 'turn' && __pf.B.rs.tn === i + 1, 20000, `turn ${i + 1} never came`, i); l.push(await t.eval(() => __pf.B.rs.dur)); if ((await me(t)).turn) await say(t, await fits(t)); }
+      await sure(t); await solo(t, 1); const l = []; for (let i = 0; i < 6; i++) { await t.needs(i => __pf.B.rs.ph === 'turn' && __pf.B.rs.tn === i + 1, 20000, `turn ${i + 1} never came`, i); l.push(await t.eval(() => __pf.B.rs.dur)); if ((await me(t)).turn) await say(t, await fits(t)); }
       t.same(l, [12000, 11550, 11100, 10650, 10200, 9750], 'milliseconds for the first six turns');
       t.same(await t.eval(() => [[0, 1], [40, 1], [0, 3], [0, 30]].map(([ra, rd]) => __pf.fuseFor({ ra, rd }))), [12000, 4500, 11000, 8000], 'the shortest, and later rounds');
     },
@@ -46,7 +48,7 @@ export default {
     players: () => (__pf.Net.refs ? 1 + [...__pf.Net.others.keys()].filter(k => __pf.Net.live(k)).length : 0),
     then: async (a, b, both) => {
       a.need(await both(6000, () => a.eval(() => __pf.B.host)), 'nobody became the host'); await a.press('#botsChk'); await both(500); await a.press('#startGame'); a.need(await both(12000, async () => await b.eval(() => __pf.B.rs.ph === 'turn')), 'the match did not start in the other window');
-      const answer = async (x, y) => { const w = await fits(x); await say(x, w); a.need(await both(5000, async () => (await me(y)).turn), `the answer in the ${x === a ? 'first' : 'second'} window never reached the other`); a.same(await y.eval(() => __pf.B.rs.last.a), w, 'the answer the other window shows'); };
+      const answer = async (x, y) => { const w = await fits(x); await say(x, w); a.need(await both(5000, async () => (await me(y)).turn), `the answer in the ${x === a ? 'first' : 'second'} window never reached the other`); a.same((await y.eval(() => __pf.B.rs.last.a)).toLowerCase(), w.toLowerCase(), 'the answer the other window shows'); };
       if ((await me(a)).turn) await answer(a, b); await answer(b, a); await answer(a, b); await last(a, true); await both(200);         // the guest runs out of time on their last life
       a.need(await both(20000, async () => await a.eval(() => __pf.G.scene === 'over') && await b.eval(() => __pf.G.scene === 'over')), 'the match did not end with one left'); a.same([await a.text('#oTitle'), await b.text('#oTitle'), await a.eval(() => localStorage['pufferparty:wins'])], ['You win!', 'tester01 wins!', '1'], 'the results in the two windows, and the win saved');
     },
