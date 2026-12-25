@@ -429,7 +429,7 @@
       { x: BOX.x, z: BOX.z, y: BELL + 1, label: MO.T('Ammunition'), opt: true, get hide() { return M.state_().phase !== 'watch' || !M.state_().low; } },
       { x: SUP.x + 0.4, z: SUP.z, y: 1.7, label: MO.T('Ammunition'), opt: true, get hide() { return M.state_().phase !== 'escape'; } }
     ],
-    skipPost: (p, st) => (p.part === 'in' && st.phase !== 'in' && st.phase !== 'climb') || (!!p.wave && ((st.wave || 0) >= p.wave || st.phase === 'shelled' || st.phase === 'escape')),
+    skipPost: (p, st) => (p.part === 'in' && !!st.phase && st.phase !== 'in' && st.phase !== 'climb') || (!!p.wave && ((st.wave || 0) >= p.wave || st.phase === 'shelled' || st.phase === 'escape')),      // (from the top there is no phase yet when the men are posted: until 25 December 2026 that left out all six on the way in, the lookout too)
     intro: (M) => { M.say(WHO, 'Get into the clock tower from the courtyard behind it, and up to the belfry. From there you can see every street Marcel has to use.', 6); },
     onBegin: (M, st) => {
       const L = MO.level, P = MO.player; shells.length = 0; bellT = -1; smokeT = 0; L.bell.rotation.set(0, 0, 0); L.mg.s = null; CR.s = null; CR.live = false; CR.x = CR.z = 0;
