@@ -106,6 +106,16 @@ loudness range of `play.js --sound` fell from about 5.6 to 5.0 LU, and with the 
 `audio.js` `play()` also looks whether something solid stands between you and a placed sound, once, as it starts: a step then loses most of its
 top and 40% of its level, a gun 30%, a blast 15%. Warzone has neither (`MO.mp`), since what you hear of other players there is part of the match.
 
+**What an explosion looks like (25 December 2026; test: `tests/blast.js`).** `js/blast.js`, campaign only: `F.explosion` (`fx.js`) hands the
+look to `MO.fx.burst` when that file is there and keeps the shake, the buzz and the white burst on snow. Warzone does not load it and shows the
+older one, since how much smoke hides you is part of a match. The old one was a soft yellow ball for half a second, a glowing ring and one even grey
+puff above the grass. Now: a flash of two or three frames, fire that is smoke a tenth of a second later, earth thrown up in spikes and falling back,
+dust running out along the ground, a dirty cloud that stops at once and leaves on the wind, and thin haze to about 6 s. From size 1.2 up (a
+charge, a fuel wagon) there is a fireball for about a second and a black column. The earth takes its colour from the ground (`N.earth`; snow, stone, mud), and
+nothing is thrown up by one more than 1.6 m in the air. Damage and what men can see are as they were. The puffs are one pool (420; 240 on low) drawn back to
+front in one call; their billows come from a 128-texel texture made at the start. Three at once cost no more to draw than three of the
+old ones. Numbers are in `MO.fx.B`: `sky` is above 1 because the ground also gets the sky's reflection, and without it the smoke is black beside it.
+
 **Walking round corners and each other (December 2026).** `PHYS.gridClear` (`js/phys.js`, shared with Warzone's
 bots) checks a straight line for the man's middle and both shoulders (0.32 m) and never cuts the corner of a cell,
 so a route can't shave a wall he would catch on. In the campaign two men in each other's way step round one another,

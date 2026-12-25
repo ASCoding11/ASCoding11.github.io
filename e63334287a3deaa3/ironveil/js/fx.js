@@ -287,9 +287,11 @@
   MO.on('hurt', (n) => F.jolt(0.1 + n / 90));
   F.explosion = (x, y, z, s) => {
     s = s || 1; const pd = Math.hypot(x - MO.player.pos.x, z - MO.player.pos.z);
-    F.light(x, y + 1.2, z, [1, 0.6, 0.25], 60 * s, 42 * s, 0.7); F.shake = Math.max(F.shake, 1.2 * s * MO.sat(1.4 - pd / 40)); MO.buzz(320, MO.sat(1.2 * s * (1.2 - pd / 40)));
+    const own = !!F.burst && F.burst(x, y, z, s);      // (blast.js: the campaign's; the rest of this is what Warzone shows)
+    if (!own) F.light(x, y + 1.2, z, [1, 0.6, 0.25], 60 * s, 42 * s, 0.7); F.shake = Math.max(F.shake, 1.2 * s * MO.sat(1.4 - pd / 40)); MO.buzz(320, MO.sat(1.2 * s * (1.2 - pd / 40)));
     F.blast(s * MO.sat(1.15 - pd / 32));      // the shudder: hard up close, nothing past about 35 m
     if (MO.weather && MO.weather.blast) MO.weather.blast(x, z, s);      // on snow, a white burst round the dark one (weather.js)
+    if (own) return;
     for (let i = 0; i < 26; i++) add.add({ x: x + rr(1), y: y + 0.4 + R01() * 1.2, z: z + rr(1), vx: rr(9) * s, vy: (2 + R01() * 8) * s, vz: rr(9) * s, life: 0.35 + R01() * 0.5, size: (0.9 + R01() * 1.4) * s, grow: 3.5, r: 7, g: 3.2, b: 0.8, a: 1, drag: 3.5 });
     for (let i = 0; i < 70; i++) add.add({ x: x, y: y + 0.6, z: z, vx: rr(34) * s, vy: (3 + R01() * 20) * s, vz: rr(34) * s, life: 0.7 + R01() * 1.3, size: 0.05 + R01() * 0.05, r: 5, g: 2.4, b: 0.6, kind: 1, grav: 13, drag: 0.8 });
     for (let i = 0; i < 30; i++) smoke.add({ x: x + rr(1.6), y: y + 0.5 + R01() * 1.6, z: z + rr(1.6), vx: rr(5) * s, vy: (1.5 + R01() * 5) * s, vz: rr(5) * s, life: 2.5 + R01() * 3.5, size: (1.1 + R01() * 1.2) * s, grow: 1.5, r: 0.06, g: 0.055, b: 0.055, a: 0.75, drag: 1.4, grav: -0.5, spin: rr(0.8), fade: 1 });
