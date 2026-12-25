@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.197.2', title: 'Tank Duel: spot your tank at a glance on a phone', kind: 'fix',
+     tags: ['Tank Duel'], items: [
+      'YOU stands over your own tank as every round starts',
+      'Hold your phone upright and the score bar still says which side is yours',
+      'Rematch is always in sight after a match, even with your phone sideways']},
     {date: '2026-12-24', version: '2.197.1', title: 'Hunch: the Enter key reads in full on small phones', kind: 'fix',
      tags: ['Hunch'], items: [
       'Turn a small phone sideways and every key shows its whole label']},

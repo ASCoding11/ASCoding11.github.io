@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Tank Duel: spot your tank at a glance on a phone": "Tank Duel: encuentra tu tanque al instante en el teléfono",
+    "Tank Duel": "Tank Duel",
+    "YOU stands over your own tank as every round starts": "TÚ aparece sobre tu tanque al empezar cada ronda",
+    "Hold your phone upright and the score bar still says which side is yours": "Con el teléfono vertical, el marcador también te dice cuál es tu lado",
+    "Rematch is always in sight after a match, even with your phone sideways": "Revancha siempre queda a la vista al terminar, incluso con el teléfono de lado",
     "Hunch: the Enter key reads in full on small phones": "Hunch: la tecla Enter se lee entera en móviles pequeños",
     "Hunch": "Hunch",
     "Turn a small phone sideways and every key shows its whole label": "Pon un móvil pequeño en horizontal y cada tecla muestra su nombre completo",
