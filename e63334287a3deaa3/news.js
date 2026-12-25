@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.230.32', title: 'Deepword: wrong answers are out', kind: 'fix',
+     tags: ['Deepword'], items: [
+      'We read 50,000 of the answers in 2,000 questions and took out what doesn\'t fit: bays under "an ocean or a sea", birds under "sharp teeth", plays under "a novel" and thousands more.',
+      'Letter questions are stricter: "elephant" no longer counts as an animal with exactly seven letters.',
+      'Everyday answers some questions still refused now count, like The Matrix, Kurt Cobain and a wolf at the zoo.',
+      'About 260 answers that showed up cut off or garbled have their right names back.']},
     {date: '2026-12-25', version: '2.230.31', title: 'Sudoku: pick Ranked or Unranked', kind: 'fix',
      tags: ['Sudoku'], items: [
       'Open Statistics to choose whether your puzzles count on the Leaderboards. The switch was hidden before.',

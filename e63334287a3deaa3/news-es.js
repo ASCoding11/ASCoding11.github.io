@@ -7,6 +7,12 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Deepword: wrong answers are out": "Deepword: fuera las respuestas equivocadas",
+    "Deepword": "Deepword",
+    "We read 50,000 of the answers in 2,000 questions and took out what doesn't fit: bays under \"an ocean or a sea\", birds under \"sharp teeth\", plays under \"a novel\" and thousands more.": "Leímos 50 000 respuestas de 2000 preguntas y quitamos lo que no encaja: bahías en «un océano o un mar», aves en «dientes afilados», obras de teatro en «una novela» y miles más.",
+    "Letter questions are stricter: \"elephant\" no longer counts as an animal with exactly seven letters.": "Las preguntas de letras son más estrictas: «elephant» ya no cuenta como un animal con exactamente siete letras.",
+    "Everyday answers some questions still refused now count, like The Matrix, Kurt Cobain and a wolf at the zoo.": "Ya cuentan respuestas de lo más normales que algunas preguntas rechazaban, como The Matrix, Kurt Cobain o un lobo en el zoológico.",
+    "About 260 answers that showed up cut off or garbled have their right names back.": "Unas 260 respuestas que salían cortadas o mal escritas vuelven a mostrar su nombre correcto.",
     "Sudoku: pick Ranked or Unranked": "Sudoku: elige Con ranking o Sin ranking",
     "Sudoku": "Sudoku",
     "Open Statistics to choose whether your puzzles count on the Leaderboards. The switch was hidden before.": "Abre Estadísticas para elegir si tus sudokus cuentan en las Tablas de posiciones. Antes el selector estaba oculto.",
