@@ -39,6 +39,7 @@
   // whatever page held the sound back (pause, a fault), the way on from it brings the sound back too
   function sound() { if (SR.Audio && SR.Audio.hold) SR.Audio.hold(document.hidden); }
   N.title = function () {
+    if (SR.R.stale()) return location.reload();   // (another quality was chosen while a chapter was running: R.setQuality)
     home(true); busy = true; sound(); SR.hush(); if (SR.Hud) { SR.Hud.show(false); SR.Hud.clear(); } SR.In.unlock(); G.paused = false; if (!document.body.classList.contains('boot')) curtain(1); var go = function () { busy = false; curtain(0); draw(); setTimeout(function () { document.body.classList.remove('boot'); }, 700); };
     if (SR.Levels.title) SR.Main.start(SR.Levels.title(), {}, bar).then(function () { G.cine = true; go(); }).catch(oops); else { SR.Main.clear(); go(); }
     function draw() {
@@ -94,6 +95,11 @@
   // tried: back at a save point after a failure. The scenes that were already seen from here (N.seen) pass by at once
   N.retry = function () { N.tried = 1; N.play(N.id, N.cp || 0, N.fresh); };
   function oops(e) { console.error(e && e.stack || e); busy = false; N.back = null; SR.In.unlock(); if (SR.Wait.up()) return SR.Wait.fail('That did not load. Check the connection and try again.'); curtain(0); var b = h('div', 'pane'); b.appendChild(h('h2', '', txt('That did not load'))); b.appendChild(h('p', '', txt('Check the connection and try again.'))); b.appendChild(btn('Try again', function () { location.reload(); }, 'go')); show('oops', b); }
+  // the graphics have been taken away (R.watchLoss): the game waits. Not back some seconds after somebody looks at the page: only a reload helps
+  var wait = 0; N.lost = function (on) {
+    clearInterval(wait); if (!on) { if (N.at === 'gone') { if (G.level) N.pause(); else N.title2(); } return; } if (G.running && !N.at) N.pause(); var t = 0;
+    wait = setInterval(function () { if (document.hidden || (t += .5) < 6) return; clearInterval(wait); var b = h('div', 'pane'); b.appendChild(h('h2', '', txt('The picture is gone'))); b.appendChild(h('p', '', txt('Your device took the graphics back while the game was away. The last save point still holds.'))); b.appendChild(btn('Reload', function () { location.reload(); }, 'go')); N.back = null; show('gone', b); }, 500);
+  };
   // the game has broken down and can't go on by itself (main.js counts the faults)
   N.jammed = function () {
     if (N.at || busy) return; SR.Main.pause(true); SR.In.unlock(); if (SR.Audio && SR.Audio.hold) SR.Audio.hold(true); var b = h('div', 'pane'); b.appendChild(h('h2', '', txt('Something has jammed'))); b.appendChild(h('p', '', txt('A fault in the game, not yours. The last save point still holds.')));
@@ -116,7 +122,7 @@
       else if (s.length === 4) { i = h('input'); i.type = 'range'; i.min = s[2]; i.max = s[3]; i.step = .01; i.value = st[s[0]]; i.addEventListener('input', function () { st[s[0]] = +i.value; done(s[0]); }); } else { i = h('input'); i.type = 'checkbox'; i.checked = !!st[s[0]]; i.addEventListener('change', function () { st[s[0]] = i.checked; done(s[0]); }); } r.appendChild(i); f.appendChild(r); });
     var lg = h('div', 'row', '<span>' + txt('Language') + '</span><div data-lang-toggle></div>'); f.appendChild(lg); b.appendChild(f); b.appendChild(btn('Back', back, 'back')); N.back = back; show('set', b); N.redo = function () { N.settings(back, true); }; if (window.BackRoomLang && BackRoomLang.apply) BackRoomLang.apply(lg);
     if (lang && !SR.touch) setTimeout(function () { var q = lg.querySelector('[aria-checked=true]'); if (q) q.focus({ preventScroll: true }); }, 60);
-    function done(k) { SR.saveSettings(); if (SR.Audio && SR.Audio.setVolume) SR.Audio.setVolume(); if (k === 'quality' && SR.R.setQuality) SR.R.setQuality(st.quality); }
+    function done(k) { SR.saveSettings(); if (SR.Audio && SR.Audio.setVolume) SR.Audio.setVolume(); if (k === 'quality') { SR.R.setQuality(st.quality); var w = f.querySelector('.wait') || f.appendChild(h('p', 'now wait')); w.textContent = SR.R.stale() ? SR.t('The new graphics start when you are back at the title.') : ''; } }
   };
   // the Controls page: one suit at a time, the one in use first, with what every move is good for. On a keyboard there is the way to other keys as well (SR.In.keys)
   var CTL = [

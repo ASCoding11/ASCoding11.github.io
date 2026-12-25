@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/e63334287a3deaa3/earlytap.js"></script> <!-- taps on the menu count while the game loads (see README) -->
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
 <script src="es.js"></script> <!-- Battle Royale's own Spanish words -->
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
@@ -363,7 +364,7 @@ body.touch .slot .ic{width:40px;height:20px;top:11px}
 body.touch .slot.gap{margin-left:6px}
 body.touch #ammo{right:auto;left:calc(200px + env(safe-area-inset-left,0px));bottom:auto;top:calc(56px + env(safe-area-inset-top,0px));font-size:18px}
 body.touch #ammo small{font-size:13px}
-body.touch #mapBox{width:112px;top:calc(8px + env(safe-area-inset-top,0px));right:calc(8px + env(safe-area-inset-right,0px))}
+body.touch #mapBox{z-index:1;width:112px;top:calc(8px + env(safe-area-inset-top,0px));right:calc(8px + env(safe-area-inset-right,0px))}
 body.touch #mini{width:112px;height:112px}
 body.touch #stormT{font-size:13px;padding:2px 6px}
 body.touch #feed{right:auto;left:calc(10px + env(safe-area-inset-left,0px));align-items:flex-start;top:calc(60px + env(safe-area-inset-top,0px));font-size:12px;max-width:250px}
@@ -410,6 +411,8 @@ body.touch #net{font-size:14px}
 .mode-opts>span{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim)}
 .mode-opts>span.nobots{font-size:13px;letter-spacing:0;text-transform:none;font-weight:600}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+#tlRar{flex-wrap:wrap}
+input[type=range]{touch-action:pan-y}   /* a thumb scrolling the menu across a slider scrolls, it doesn't change the setting */
 .seg button{background:transparent;border:0;border-left:1px solid var(--line);padding:5px 10px;font:700 15px var(--f-hud);color:var(--ink);cursor:pointer;letter-spacing:.03em}
 .seg button:first-child{border-left:0}
 .seg button[aria-pressed="true"]{background:var(--sun);color:#2a1b00}
@@ -7832,6 +7835,11 @@ tButton($('matsBox'),()=>{if(canAct())toggleBuild()});
 BUILDS.forEach(t=>tButton($('slot'+t),()=>{if(!canAct()||player.st!=='ground')return;if(mode==='build'&&buildType===t)mode='combat';else{mode='build';buildType=t;player.reloadT=0;player.useT=0;tAct.aim=false}lastHud=''}));
 mini.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();setBigMap(!bigMap)});
 $('bigmap').addEventListener('pointerdown',e=>{e.preventDefault();setBigMap(false)});
+// a thumb that lands on a slider while scrolling the menu: the scroll takes the touch over (pointercancel), so the setting goes back
+document.querySelectorAll('input[type=range]').forEach(r=>{let was=null;
+  r.addEventListener('pointerdown',e=>{was=e.pointerType==='touch'?r.value:null});
+  r.addEventListener('pointercancel',()=>{if(was===null)return;const v=was;was=null;setTimeout(()=>{r.value=v;r.dispatchEvent(new Event('input',{bubbles:true}))},0)});
+  r.addEventListener('pointerup',()=>{was=null})});
 
 /* ---------- menu wiring ---------- */
 function setMsg(t,err){const m=$('netMsg');m.textContent=t;m.classList.toggle('err',!!err)}

@@ -116,7 +116,9 @@ and invite links are unchanged. Nothing is stored online between rounds; your na
 settings are saved in the browser under `chroma-…`. Parties can launch it (its row in `GAMES` in `party.js`). On
 touch screens the page adds `touch` to `body`, and the `body.touch` rules at the end of the stylesheet place the
 HUD, the lobby card and the paint studio for phones held upright or sideways (keep them clear of the stick and
-buttons when adding HUD pieces). The lobby card and the paint studio scroll an inner box (`.lb-body`, `.st-body`)
+buttons when adding HUD pieces). On phones the studio shows its tools above the colour square: a swipe on the square
+picks a colour and can't scroll, so anything below it is hard to reach. The Controls lists are swapped for the touch
+buttons. The lobby card and the paint studio scroll an inner box (`.lb-body`, `.st-body`)
 instead of the card itself, because Chrome can leave a blank patch in the 3D view under a scrolling box with a solid
 background. Effects (`splat`, `pellet`, `confetti`, `puff`, all under `fxRoot`) are drawn only on each player's own
 computer and are hidden from the practice bot's eyes (`perceive` hides `fxRoot`), so they can be restyled without

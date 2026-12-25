@@ -227,3 +227,8 @@ EN | ES switch).
 **Quizstream** (`../quizstream/`, the next entry) is this game opened with `?quiz=1`: only then it loads
 `../quizstream/quiz.js`, and the hooks for it (`QUIZ_ON`, `if(QUIZ)`, the car's `qb` in `physics`) do nothing
 otherwise.
+
+**Phones (December 2026):** nothing sits in the middle of the screen in a race but the start lights and the notes. Upright, the
+speed panel is small and sits above the steering pad (it used to cover your own car) and the lights are beside the map.
+Sideways, the ghost's time is under the timing tower and the first hint is at the bottom edge. The controls lists have a
+touch copy (`.keys.tk`), and Start race (`#readyRow`) stays at the bottom of the practice lobby.

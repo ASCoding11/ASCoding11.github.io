@@ -243,7 +243,7 @@
       { x: 0, z: BAR - 1, y: 1.6, label: MO.T('Barricade'), get hide() { return phase(M.state_()) !== 0; } },
       { x: FY.x1, z: -25, y: 1.8, label: MO.T('Farm'), get hide() { return phase(M.state_()) !== 4; } }
     ].concat(SUP.map((s) => ({ x: s.x, z: s.z, y: 1.1, label: MO.T('Ammunition'), opt: true, get hide() { const i = phase(M.state_()); return i < s.ph[0] || i > s.ph[1]; } }))),
-    lean: () => (MO.mission.state_().phase === 'w1' ? 0.25 : 1),      // (squad.js: in the first attack your men hold on without you, but the fight is yours to win. Later on you leave them for the tanks)
+    lean: () => (['w1', 'hold'].includes(MO.mission.state_().phase) ? 0.25 : 1),      // (squad.js: in the first attack and in the yard's last hold your men hold on without you, but the fight is yours to win. In between you leave them for the tanks)
     skipPost: () => true,      // (the posts are only the tanks' men, put out by spawnPart)
     intro: (M) => { M.say(WHO, 'This crossroads is the only road north their armour can use. We hold it until the relief column gets here.', 6);
       M.say(WHO, 'They will come up the south road first. Get down to the barricade with Abbott and Reyes.', 5.5); },
@@ -261,6 +261,7 @@
       const D = i >= 4 ? DEF.farm : DEF.bar; ['Abbott', 'Reyes'].forEach((n, k) => MO.squad.add(n, D[k].x, D[k].z, false, D[k]));
       if (i === 1) MO.enemies.wave(4, 1, [G_S, G_SE, G_SW]);
       if (i === 2) { st.sent = 0; st.t = 0; }
+      if (i !== 6) st.scouts = 0;
       if (i === 4) MO.enemies.wave(3, 1, [G_S, G_SE, G_E]);
       if (i === 5) MO.enemies.wave(3, 2, [G_W, G_NW]);
     },
@@ -292,6 +293,8 @@
         M.say(WHO, ['Reyes', 'Abbott'].every((n) => MO.squad.list.some((f) => f.name === n && f.alive)) ? 'Into the yard and keep your heads down. They will try the west side now. Reyes, Abbott: a gate each.' : 'Into the yard and keep your head down. They will try the west side now.', 5); }
       if (ph === 5 && ((st.t > 30 && beaten(st)) || st.t > 80)) { st.phase = 'tank2'; st.t = 0; M.checkpoint(CP.house); tank(2).tank.go(); M.objective(); MO.hud.wave(MO.T('Tank!'));
         M.say(WHO, 'Another tank, coming in by the east road. Stay out of sight of the lane until it stops.', 5); }
+      // (it is forty seconds on the road, and until 25 December 2026 there was nothing to do but wait for it: two riflemen come ahead of it, over the fields west of the yard)
+      if (ph === 6 && !st.scouts && st.t > 3) { st.scouts = 1; if (tank(2).tank.state === 'drive') EN.wave(2, 0, [G_W, G_NW]); }
       // --- mortars: the second attack and the fall-back
       if ((ph === 2 && st.sent) || ph === 4) { mortT -= dt; if (mortT <= 0) { mortT = 2.6 + Math.random() * 2.8; mortar(); } }
       for (let i = bombs.length - 1; i >= 0; i--) { const q = bombs[i]; q.t -= dt; if (q.t <= 0) { bombs.splice(i, 1); burst(q); } }

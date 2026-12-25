@@ -70,7 +70,10 @@ in the page's language with `T()` and marked `data-noi18n`, so they never flash 
   Unlimited or New puzzle; when all three daily puzzles are done it counts down to the next ones. Statistics no
   longer opens by itself after a daily puzzle. With reduced motion there is no wash or wave. The hint card opens
   under the board on an upright screen (scrolling, with Got it kept in view) and at the foot of the side column on a
-  wide one, so it never covers the board.
+  wide one, so it never covers the board. On a phone held upright (`pointer:coarse`) Got it sits beside
+  the card's heading, so a one-step reason fits without scrolling. On a phone on its side the finish card is made
+  smaller so the column stays as tall as the board; at 320 px of height or less it drops its third button (Unlimited is
+  also in the switch above).
 - **Looks:** `locker.js` (see `pagelooks.js`) draws themes, number fonts and win effects (`PageWin()`, half a second
   after the last number, so the page's own wave is seen too). A theme sets the page's own colour names (`--ground`,
   `--cell`, `--mine`…) in a sheet of its own and paints the backdrop; it is shown whatever Light or Dark is set to

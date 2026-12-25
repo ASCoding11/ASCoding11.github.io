@@ -166,6 +166,8 @@ input,select{font:inherit;color:inherit;background:var(--panel-2);border:1px sol
 .aime-col .bub{width:34px;height:24px;font-size:13px}
 .aime-type{max-width:180px}
 .aime-type input{font-family:var(--serif);font-size:22px;letter-spacing:.2em}
+@media (pointer:coarse){.aime{align-items:flex-end}} /* phones: the typing box sits right above Check, so both fit over the keyboard */
+@media (pointer:coarse){#solo{overflow-anchor:none}} /* phones: text that loads late must not push the top of the problem off the screen */
 
 /* landing modes */
 .modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -933,6 +935,23 @@ function makePad(el, kind, onChange){
   return {get: () => val, set, lock(on){ locked = on; inp.disabled = on; cols.forEach(c => c.bs.forEach(b => b.disabled = on)); }, mark(){}, destroy(){}};
 }
 
+/* ---------------- Phones: next problem and the number keyboard ---------------- */
+const PHONE = matchMedia("(pointer:coarse)");
+function toProblem(){ if (PHONE.matches) (solo.mode === "daily" ? $("solo") : $("soloSheet")).scrollIntoView(); }
+// While an AIME answer is being typed, keep the button under it (Check answer, or Lock in answer) above the keyboard.
+function aboveKeys(){
+  const a = document.activeElement, vv = window.visualViewport;
+  if (!PHONE.matches || !vv || !a || !a.closest || !a.closest(".aime-type")) return;
+  const b = a.closest("#soloPad") ? $("soloCheck") : $("lockBtn"), low = b.getBoundingClientRect().bottom + 10 - (vv.offsetTop + vv.height);
+  if (low > 0) window.scrollBy(0, low);
+}
+if (window.visualViewport) visualViewport.addEventListener("resize", () => setTimeout(aboveKeys, 60));
+document.addEventListener("focusin", () => setTimeout(aboveKeys, 350));
+$("soloPad").addEventListener("keydown", e => { // Enter in the typing box checks the answer
+  if (!PHONE.matches || e.key !== "Enter" || !e.target.closest(".aime-type") || $("soloCheck").disabled) return;
+  e.preventDefault(); soloAnswer(false);
+});
+
 /* ---------------- Tier chips ---------------- */
 function tierChips(el, selected, onChange){ chipRow(el, TIERS, selected, onChange, (a, b) => a - b); }
 function topicChips(el, selected, onChange){ chipRow(el, TOPICS, selected, onChange, (a, b) => TOPIC_IDS.indexOf(a) - TOPIC_IDS.indexOf(b)); }
@@ -1083,6 +1102,7 @@ $("soloSkip").onclick = () => soloAnswer(true);
 $("soloNext").onclick = () => {
   if (solo.mode === "daily"){ if (solo.i >= 4) return showDailyResults(); solo.i++; renderSolo(); }
   else { solo.i++; nextPractice(); renderSolo(); }
+  toProblem();
 };
 $("soloQuit").onclick = () => { if (soloPad) soloPad.destroy(); show("landing"); };
 tierChips($("practiceTiers"), practiceSel, sel => store.set("boxed.practiceTiers", JSON.stringify(sel)));

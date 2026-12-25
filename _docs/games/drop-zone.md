@@ -174,7 +174,9 @@ phases toward seeded centres, each pulled toward the middle if it would fall at 
 Drifter sets off; the last closes to nothing about 4¾ minutes in), and damage outside (health only) grows from 1 to
 15 a second. The Drifter's line starts and ends 230 m either side of a point within 37 m of the middle, so it's
 always over the sea at both ends. The minimap (tap it, or M, for the big map with place names) shows the circle, the
-next one (dashed), the Drifter's line with a little plane on it, and you.
+next one (dashed), the Drifter's line with a little plane on it, and you. On phones `#mapBox` needs its `z-index:1`:
+without it the look layer (`#tLook`) lies on top and takes the tap. Menu sliders put their value back when a touch
+turns into a scroll (`pointercancel`).
 
 **Rooms and matches:** each player writes only their own node `rooms/dz-<code>/players/<uid>`: `n, c, x, z, h, ts`
 always (as the shared rules expect), plus `y`, `p` (pitch), `hp`, `sh`, `st` (state: `l` lobby, `b` on the Drifter,

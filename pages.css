@@ -31,13 +31,13 @@
 }
 :root:not([data-theme="light"]){
   color-scheme:dark;
-  --ground:#08090B; --panel:#0F1114; --panel-2:#16191D; --ink:#F1F2F4; --ink-2:#A2A8B0; --ink-3:#6C727A; --line:#22262C;
+  --ground:#08090B; --panel:#0F1114; --panel-2:#16191D; --ink:#F1F2F4; --ink-2:#A2A8B0; --ink-3:#787E86; --line:#22262C;
   --accent:#F58025; --accent-ink:#0B0C0E; --up:#4CC98A; --down:#F2796C; --tape:#16191D; --tape-ink:#C9CED5;
   --lift:none;
 }
 :root[data-theme="light"]{
   color-scheme:light;
-  --ground:#F4F4F1; --panel:#FFFFFF; --panel-2:#ECECE8; --ink:#101214; --ink-2:#565B62; --ink-3:#8A8F95; --line:#DEDED9;
+  --ground:#F4F4F1; --panel:#FFFFFF; --panel-2:#ECECE8; --ink:#101214; --ink-2:#565B62; --ink-3:#6A6F76; --line:#DEDED9;
   --red:#A3121B; --orange-hi:#D96C00;
   --accent:#B45309; --accent-ink:#FFFFFF; --up:#0B7A43; --down:#B42318; --tape:#16181B; --tape-ink:#D9DDE2;
   --lift:none;
@@ -101,7 +101,10 @@ h1{font:700 clamp(46px,7.2vw,96px)/.96 var(--head);letter-spacing:-.04em;text-tr
 .crumbs{font:500 12px/1.4 var(--mono);letter-spacing:.03em;color:var(--ink-3);margin:0 0 14px}
 .crumbs a{color:var(--ink-2);text-decoration:none}
 .crumbs a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+/* Fingers: the trail above the title (the way back), a game page's type and a fold-out's title are small words, so each gets unseen room around it. */
+@media (pointer:coarse){.crumbs a,.kicker a{position:relative}.crumbs a::after,.kicker a::after{content:"";position:absolute;inset:-14px -7px}.rules summary{padding-block:11px;margin-block:-11px}}
 @media (max-width:480px){h1{font-size:clamp(36px,11vw,52px)}}
+@media (max-width:340px){.guide p a,.guide li a{overflow-wrap:anywhere}}   /* a long address wraps rather than push the page wider than a very narrow phone */
 
 /* ---------- sections, project cards and steps ---------- */
 h2{font:600 clamp(26px,3vw,36px)/1.1 var(--head);letter-spacing:-.03em;text-transform:none;margin:0 0 18px;text-wrap:balance}

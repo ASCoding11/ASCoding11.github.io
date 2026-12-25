@@ -648,6 +648,8 @@ function crew(c, m) { const cash = c.S.cash; c.S.cash = 1e300; c.hire(m || 0, 's
   w.S.cash = D.TOWER.c0 * 0.99; ok(!w.buyTower(), 'and costs what it says'); w.S.cash = D.TOWER.c0; const s1 = w.saleMult(); let te = null; w.on(e => { if (e.k === 'tower') te = e; });
   ok(w.buyTower() && w.S.tower === 1 && w.S.cash === 0 && te.L === 1 && near(w.saleMult(), s1 * (1 + D.TOWER.per)) && near(w.towerCost(), D.TOWER.c0 * D.TOWER.g), 'a floor is +10% on every sale, and the next one costs more');
   ok(w.goal().kind === 'tower' && w.goal().n === 2 && w.goal().c === w.towerCost(), 'the next floor is the goal from then on');
+  { const g = [], a = w.S.tower, b = w.saleMult(); for (let f = 2; f <= 10; f++) { const s = w.saleMult(), said = w.goal(); w.S.cash = w.towerCost(); w.buyTower(); g.push(Math.round((w.saleMult() / s - 1) * 100) === said.p && said.n === f && said.p === (f % 5 ? 10 : 75) && /\+\{p\}%/.test(said.text) === !(f % 5)); }
+    ok(g.length === 9 && g.every(Boolean) && near(w.towerMult(), Math.pow(1.1, 8) * 1.75 * 1.75), 'every fifth floor is +75% in place of +10%, and the goal says so before you pay'); w.S.tower = a; ok(near(w.saleMult(), b), 'worked out from the floors alone: nothing new is saved'); }
   w.S.starEarn = 1e53; w.prestige(); ok(w.S.tower === 1 && w.S.mines.slice(1).every(M => !M.open) && w.towerOpen(), 'cashing in keeps the floors');
   const back = MLCore.create(JSON.parse(JSON.stringify(w.save()))); ok(back.S.tower === 1 && near(back.saleMult(), w.saleMult()) && MLCore.create({ tower: 1e9 }).S.tower === D.TOWER.max && MLCore.create({ tower: 'x' }).S.tower === 0, 'and so does the save');
 }
@@ -720,6 +722,7 @@ function longGame(perks, seed, days, gold) {   // gold: also cracks the gold vei
   ok(Object.values(f.share).filter(x => x > 0.9).length >= 4, 'within five minutes of play a new mine earns over 90% of the money, four times in five at the least: the ones before are small change');   // (one that opens just before a visit ends has had hardly any of them)
   ok(f.legs.length >= 10 && f.legs.every(x => x >= 1.45 && x < 8), 'each cash-in multiplies income by about 1.5 or more: a clear step, never a leap to the end');
   ok(f.tower.length >= 1 && f.tower[0] > f.built, 'and then the Golden Headframe');
+  { const per = [], from = Math.ceil(f.tower[0]); for (let d = from; d < 16; d++) per.push(f.tower.filter(x => x >= d && x < d + 1).length); console.log('floors a day from day ' + from + ': ' + per.join(', ')); ok(per.length >= 3 && per.slice(-2).reduce((a, b) => a + b) >= 10 && per.every(x => x <= 25), 'its floors keep coming, day after day, and never in a flood'); }
   // (three players who hesitate, each differently: one alone is up to a day off, by where the last visit falls)
   // 2.7 days until December 2026; a finished mine's +25% brings the last shaft one visit closer (2.3), since passes finish mines sooner
   ok(allB >= 2.3 && allB <= f.built / 2.8, 'every pass: at least twice as fast, and still days, not an afternoon');
@@ -728,7 +731,7 @@ function longGame(perks, seed, days, gold) {   // gold: also cracks the gold vei
 // ---- every goal and every number, from $1 to the end of what a number can be, reads as a real amount
 {
   const T = globalThis.Tycoon || require('../tycoon.js'), bad = t => /\$0(?![.\d])|NaN|Infinity|undefined|\{[a-z]\}/.test(t);
-  const say = g => g.text.replace('{c}', T.money(g.c || g.n)).replace('{n}', g.n);
+  const say = g => g.text.replace('{c}', T.money(g.c || g.n)).replace('{n}', g.n).replace('{p}', g.p);
   let last = '', wrong = [], n = 0;
   const c = fresh();
   for (let i = 0; i <= D.GOALS.length + 1000; i++) {                      // the list, then far past the last "Earn $X"

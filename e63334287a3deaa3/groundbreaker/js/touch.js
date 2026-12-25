@@ -8,11 +8,15 @@
   N.init = function (r) {
     if (!GB.touch || root) return; root = r; r.innerHTML = '<div id="tStick"><i id="tKnob"></i></div>'; L.forEach(function (d) { var b = document.createElement('button'); b.type = 'button'; b.className = 'tb hide'; b.setAttribute('data-act', d[0]); b.setAttribute('data-no-ad-refresh', ''); if (d[0] === 'sprint') b.setAttribute('data-latch', ''); b.textContent = GB.t(d[1]); b.style.cssText = 'width:' + d[4] + 'px;height:' + d[4] + 'px;right:calc(' + d[2] + 'px + env(safe-area-inset-right));bottom:calc(' + d[3] + 'px + env(safe-area-inset-bottom))'; r.appendChild(b); el[d[0]] = b; });
     var p = document.createElement('button'); p.type = 'button'; p.className = 'tb pz'; p.setAttribute('data-act', 'pause'); p.setAttribute('data-no-ad-refresh', ''); p.setAttribute('aria-label', GB.t('Pause')); p.innerHTML = '<b></b><b></b>'; r.appendChild(p); el.pause = p; var s = document.createElement('button'); s.type = 'button'; s.className = 'tb skip hide'; s.setAttribute('data-act', 'jump'); s.setAttribute('data-no-ad-refresh', ''); s.textContent = GB.t('Next'); r.appendChild(s); el.skip = s;
+    var w = document.createElement('button'); w.type = 'button'; w.className = 'tb wh hide'; w.setAttribute('data-act', 'objective'); w.setAttribute('data-no-ad-refresh', ''); w.textContent = GB.t(w._l = 'Where'); r.appendChild(w); el.objective = w; L.forEach(function (d) { el[d[0]]._l = d[1]; });
   };
   function vis(a, on, label) { var b = el[a]; if (b._on !== on) { b._on = on; b.classList.toggle('hide', !on); } if (label && b._l !== label) { b._l = label; b.textContent = GB.t(label); } }
+  // what a button says now, so that the words on the screen use the same one
+  N.says = function (a) { return el[a] ? el[a]._l : null; };
   N.update = function () {
     var P = GB.G.player; if (!root || !P) return; var c = P.can, st = GB.Hud.strain(), cine = GB.G.cine && !st, down = P.mode === 'down', on = !cine && !st && !down && !P.frozen, air = !P.grounded() && P.mode !== 'leap'; if (cine || down || st) GB.In.unlatch('sprint');
-    vis('skip', !!cine); vis('fire', on && !!c.punch); vis('jump', on || !!st, st ? 'Brace' : c.leap ? 'Leap' : 'Jump'); vis('sprint', on, c.fly ? 'Fly' : 'Run'); vis('clap', on && !!c.clap); vis('aim', on && !!c.grab, P.held ? 'Throw' : 'Grab'); vis('crouch', on && !!c.fly && air); vis('dodge', on && !!c.dodge); vis('use', !!st || down && !P.stay || on && !!GB.Use.near, st ? 'Hold' : down ? 'Get up' : 'Use'); root.classList.toggle('cine', cine); root.classList.toggle('big', !!st || down);
+    vis('skip', !!cine); vis('objective', on && GB.Hud.goes()); vis('fire', on && !!c.punch); vis('jump', on || !!st, st ? 'Brace' : air && c.fly ? 'Rise' : 'Jump'); vis('sprint', on, c.fly ? 'Fly' : 'Run'); vis('clap', on && !!c.clap); vis('aim', on && !!c.grab, P.held ? 'Throw' : 'Grab'); vis('crouch', on && !!c.fly && air); vis('dodge', on && !!c.dodge); vis('use', !!st || down && !P.stay || on && !!GB.Use.near, st ? 'Hold' : down ? 'Get up' : 'Use'); root.classList.toggle('cine', cine); root.classList.toggle('big', !!st || down);
   };
+  GB.on('lang', function () { for (var a in el) if (el[a]._l) el[a].textContent = GB.t(el[a]._l); if (el.skip) el.skip.textContent = GB.t('Next'); });
   if (GB.touch) { var t = document.getElementById('touch'); if (t) N.init(t); }
 })();

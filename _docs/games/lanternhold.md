@@ -93,3 +93,6 @@ that player builds or upgrades, seen by everyone, from the same particle pool). 
 unchanged, and a page draws the usual look for numbers it doesn't know. The test hook `window.__lh` adds `WD` (with
 `wear(slot, n)`), `wardOn`, `wdLoad`, `wearOf`, `towerViews`, `towerMesh`, `wx`, `wz` and `world`. Its words and
 item names are in `lanternhold/es.js`.
+
+**Phones:** the tower buttons have no room for names, so tapping one puts the tower's name and what it does above the how-to
+line (`startPlacing()`), before you pay for it.

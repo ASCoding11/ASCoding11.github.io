@@ -130,7 +130,8 @@
     if (party && party.parentNode) party.parentNode.insertBefore(sec, party);
     else if (head && head.parentNode) head.parentNode.insertBefore(sec, head.nextSibling); else document.body.appendChild(sec);
     // The phone page spaces its panels with a bottom margin instead of section padding.
-    if (party) { var mb = getComputedStyle(party).marginBottom; if (parseFloat(mb) > 0) { sec.style.paddingTop = '0'; sec.style.marginBottom = mb; } }
+    // Asked just before the next picture is drawn: asking right away has the whole page's styles worked out an extra time.
+    if (party) requestAnimationFrame(function () { var mb = getComputedStyle(party).marginBottom; if (parseFloat(mb) > 0) { sec.style.paddingTop = '0'; sec.style.marginBottom = mb; } });
   }
 
   // ---------------- State ----------------

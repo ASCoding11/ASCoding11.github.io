@@ -185,3 +185,8 @@ landing spots, also kept outside the repo.
 **The shop is open** (`SHOP_OPEN = true` above `buyUpgrade`): it was closed in 1.65.1 with the cosmetic shops and
 reopened straight after, because equipment and upgrades are how you progress here. `false` closes it again
 (`buyItem` and `buyUpgrade` refuse and the buttons say "Coming soon"; what a save owns is kept).
+
+**Phones (December 2026):** the stick rests in the corner (`#stick`) and jumps to the thumb (`.held`). The level's signs
+name keys, and `signTex()` swaps them for the touch buttons on a phone; only the picture changes, so every browser still
+builds the same level. The keypad shows the numbers you snapped (`#kpHave`, touch only) and is two columns sideways. In
+the lobby you start facing the glowing ring.

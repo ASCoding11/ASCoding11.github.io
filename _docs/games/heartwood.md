@@ -221,7 +221,11 @@ at the top, so you always see your character.
   the box stays low enough to leave the words of the pad you stand at clear.
 - **The arrow** (`core.goal`) stays with what it said until you get there, it is no use any more, or something that
   matters more comes up (a pad you can finish, money to collect, a slacker); a full machine calls you back only once
-  it has room for 8, and with a line at the counter and 5 pieces on the shelf it keeps you serving.
+  it has room for 8, and with a line at the counter and 5 pieces on the shelf it keeps you serving, until there is a cashier.
+  From then on it takes turns: when you have sold what you carried it leads to the trees for an armful (`woods` in
+  `plan`), then to the machines, then back to the counter. Until December 2026 it kept a player with a full shelf at the
+  counter for good, 99% of a late visit. In ten minutes on saves of days 5, 7 and 11 somebody who follows it makes x1.9,
+  x2.1 and x1.4 of what doing nothing brings (x1.6, x1.4 and x1.1 before); the days the areas open are the same.
 - **Labels.** Kept few on purpose. The pad you stand at also says what its next level does ("Your axe hits 45%
   harder"), as do the rows of the Crew panel: `DOES` in `game.js` has a line for every kind of pad (a new kind needs
   one, in both languages) and `core.adds(id)` works out the numbers. Every pad has a picture painted on it (`PICT`
@@ -324,9 +328,13 @@ at the top, so you always see your character.
   with a golden sprout and a turning gem, south-west of the meadow) and its star zone appear once a camp is a
   quarter of the way to $1M, or for good after the first Legacy. A chip under the cash box shows the way there
   ("Legacy 72%"), then "New camp: +N%" (pulsing once a new camp would at least double sales,
-  `core.legacyBoost() ≥ 1`), and opens the card; when the next key pad is more than eight minutes of income away
-  (`core.campTime`), a new camp would at least double sales and there is no pad you can pay for within 20 seconds
-  (`core.affords`), the goal box says "A new camp earns ×3.6 / You keep your treehouse and presents. Stand on the
+  `core.legacyBoost() ≥ 1`, or it is time for one), and opens the card. It is time (`core.campTime`) when a new camp
+  would at least double sales and the next key pad is more than eight minutes of income away, or when it is worth x1.5
+  and that pad is over an hour away (`worth`, `stall` in `D.LEGACY`). The second half is from 25 December 2026: a
+  scripted player who does the hand work and starts a camp when the game says so used to sit at x1.8 for days (two
+  things or fewer to buy in 25 to 30 of 72 visits, 12 to 16 of them in a row; now 10 to 13, at most 7 in a row), and
+  opened Ember Canyon on day 17 to 19 (now 14 to 15). If it is time and there is no pad you can pay for within 20
+  seconds (`core.affords`), the goal box says "A new camp earns ×3.6 / You keep your treehouse and presents. Stand on the
   star" instead (`campLine` in `game.js`), with a purple ⭐ arrow to the star. It is never a pop-up. After a "Not
   yet" in this camp (`core.stays`, `tips` 8) it is quiet for the rest of the visit, and shows for one minute once a
   visit from then on. The very first time in a game a banner says so too, once, at four minutes already

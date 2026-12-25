@@ -68,3 +68,9 @@ as the snow. For testing: `?season=fall|sunset|holiday|winter|none` in the addre
 holidays, `winter` without), or `BackRoomSeasons.set('winter')` in the console (`set()` alone goes back to the
 date); `BackRoomSeasons.seasonFor(date)` is the date rule and `BackRoomSeasons.bench(n)` returns milliseconds per
 frame.
+
+**Grey text on a seasonal background (December 2026):** the greys (`--ink-2`, `--ink-3`) were picked for the everyday
+background, and on winter's light blue they fell under 4.5:1, the usual line for easy-to-read small text. `tint()` now
+moves each one towards `--ink` just until it reads well on both the tinted `--ground` and `--panel` (6:1 for
+`--ink-2`, 4.5:1 for `--ink-3`), and leaves it alone where it already does. The everyday `--ink-3` itself (kit.css,
+pages.css, the home page) is a shade stronger too, for the same reason.

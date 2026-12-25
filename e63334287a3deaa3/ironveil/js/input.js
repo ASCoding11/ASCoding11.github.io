@@ -71,12 +71,12 @@
       I.use = K('KeyE'); I.status = K('Tab') || capsOn;
     }
   };
-  I.endFrame = () => { I.lx = 0; I.ly = 0; I.jumpP = false; I.reloadP = false; I.pauseP = false; I.slideP = false; I.meleeP = false; I.nadeP = false; I.inspectP = false; I.mapP = false; I.pingP = false; I.swapP = false; I.slotP = 0; };
+  I.endFrame = () => { I.lx = 0; I.ly = 0; I.fireP = false; I.jumpP = false; I.reloadP = false; I.pauseP = false; I.slideP = false; I.meleeP = false; I.nadeP = false; I.inspectP = false; I.mapP = false; I.pingP = false; I.swapP = false; I.slotP = 0; };
   I.reset = () => { I.drop(); I.aim = false; mouseAim = false; I.crouch = false; I.prone = false; I.status = false; aimToggle = false; I.endFrame(); };
   /* everything that is held is let go of: the game takes the buttons away (you die, it pauses) or you leave it, and a phone does not always
      say that the fingers went. Until December 2026 a thumb that was on the stick or on Fire then could stay there: you came back
      walking and firing by yourself, and the left thumb looked round. A finger still down is taken up again when it moves. */
-  I.drop = () => { I.fire = false; I.use = false; I.steady = false; I.sprint = false; if (MO.canTouch) { letGo(); document.querySelectorAll('#touch .tb.on').forEach((e) => e.classList.remove('on')); } };
+  I.drop = () => { I.fire = I.fireP = false; I.use = false; I.steady = false; I.sprint = false; if (MO.canTouch) { letGo(); document.querySelectorAll('#touch .tb.on').forEach((e) => e.classList.remove('on')); } };
 
   /* A device that can be touched and also has a mouse or a keyboard: whichever is used last is what the game is played with. The buttons go when
      the mouse moves or a key is pressed, and come back at a touch. Not while a finger is down, not for typing a name (a phone's own
@@ -99,7 +99,7 @@
       const end = (e) => { el.classList.remove('on'); if (up) up(e); }; el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end); };
     // the fire button also looks while you hold it, so you can track a target with the same thumb
     let fx = 0, fy = 0;
-    btn('t-fire', (e) => { I.fire = true; fx = e.clientX; fy = e.clientY; }, () => { I.fire = false; });
+    btn('t-fire', (e) => { I.fire = I.fireP = true; fx = e.clientX; fy = e.clientY; }, () => { I.fire = false; });
     document.getElementById('t-fire').addEventListener('pointermove', (e) => { if (I.fire) { I.lx += (e.clientX - fx) * 2.2; I.ly += (e.clientY - fy) * 2.2; fx = e.clientX; fy = e.clientY; } });
     btn('t-aim', () => { aimToggle = !aimToggle; I.aim = aimToggle; });
     btn('t-reload', () => { I.reloadP = true; }); btn('t-jump', () => { I.jumpP = true; });

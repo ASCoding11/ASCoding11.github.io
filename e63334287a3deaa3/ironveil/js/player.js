@@ -108,6 +108,37 @@
     MO.audio && MO.audio.play('land', { vol: 0.35 }); bounce.v -= 0.5; nod.v -= 0.25; P.noise = Math.max(P.noise, 0.4);
     return false;
   }
+  /* Aim help, on a touch screen only (24 December 2026; Settings > Aim help; never in Warzone, where you fight people). A thumb on glass is far
+     coarser than a mouse, so with a soldier in sight near the middle of the view: the look slows down as it passes over him (slow; not for a
+     quick swipe past); the view goes part of the way with him as he or you move, only while a thumb is busy (follow); and pressing Aim with him
+     nearly in the middle brings the sights to his edge, not to his head (snap; a quick swipe ends it). It never fires, never sees through a wall
+     or a hedge and never looks for anyone further off than range. Returns how fast the look may turn (1: as ever). */
+  const HELP = (MO.TUNE = MO.TUNE || {}).help = { cone: 0.065, slow: 0.5, follow: 0.5, snap: 0.1, snapT: 0.24, range: 45 };
+  const hp = { s: null, next: 0, yaw: 0, pitch: 0, busy: 0, snap: 0, aim: false }, ha = { yaw: 0, pitch: 0, ex: 0, ey: 0, e: 0 };
+  function offTo(s) {      // where he is from your eye, and how far the middle of the view is outside his outline: ex, ey (radians, 0: on him), e the two together
+    const k = 1 - s.crouch * 0.3, dx = (s.cx === undefined ? s.x : (s.x + s.cx) / 2) - P.pos.x, dz = (s.cz === undefined ? s.z : (s.z + s.cz) / 2) - P.pos.z, d = Math.max(0.5, Math.hypot(dx, dz)), eye = P.pos.y + P.eye;
+    const top = s.hy === undefined ? s.y + 1.66 * k : s.hy, hip = Math.min(s.y + 0.75 * k, top - 0.3);      // (his head and body where they are drawn, as EN.rayHit has them)
+    ha.d = d; ha.yaw = Math.atan2(-dx, -dz); ha.pitch = Math.atan2((top + hip) / 2 - eye, d);
+    const x = MO.angDiff(P.yaw, ha.yaw), w = Math.atan2(0.2, d), hi = Math.atan2(top + 0.06 - eye, d), lo = Math.atan2(hip - eye, d);
+    ha.ex = Math.abs(x) > w ? x - Math.sign(x) * w : 0; ha.ey = P.pitch > hi ? hi - P.pitch : P.pitch < lo ? lo - P.pitch : 0; ha.e = Math.hypot(ha.ex, ha.ey); return ha;
+  }
+  function aimHelp(dt, zoom) {
+    const I = MO.input, W = MO.weapon, press = I.aim && !hp.aim, v = Math.hypot(I.lx, I.ly) / 2.2 / Math.max(dt, 1e-3); hp.aim = I.aim;      // (v: the thumb's speed over the glass, pixels a second)
+    if (MO.settings.help === false || P.sprintK > 0.5 || man) { hp.s = null; hp.snap = 0; return 1; }
+    hp.busy = v > 1 || I.fire || Math.hypot(I.mx, I.my) > 0.1 ? 0.3 : hp.busy - dt;
+    const cone = HELP.cone * Math.max(zoom, 0.2), was = hp.s;
+    if ((hp.next -= dt) <= 0 || press || was && !was.alive) { hp.next = 0.1; hp.s = null; let best = press ? HELP.snap : cone, b2 = null, bs = null;      // who: the nearest to the middle of the view whom you can see
+      for (const s of MO.enemies.list) { if (!s.alive) continue; const o = offTo(s); if (o.d < 1.2 || o.d > HELP.range || o.e >= best) continue; best = o.e; b2 = bs; bs = s; }
+      const eye = P.pos.y + P.eye, seen = (s) => MO.phys.los(P.pos.x, eye, P.pos.z, s.hx === undefined ? s.x : s.hx, s.hy === undefined ? s.y + 1.5 * (1 - s.crouch * 0.3) : s.hy, s.hz === undefined ? s.z : s.hz); hp.s = bs && seen(bs) ? bs : b2 && seen(b2) ? b2 : null; }
+    const s = hp.s; if (!s) { hp.snap = 0; return 1; }
+    let o = offTo(s); const near = 1 - MO.sat(o.e / cone), cap = 1.4 * dt;
+    if (s === was && hp.busy > 0) { const k = HELP.follow * near * (I.aim || I.fire ? 1 : 0.5);
+      P.yaw += MO.clamp(MO.angDiff(hp.yaw, o.yaw) * k, -cap, cap); P.pitch += MO.clamp((o.pitch - hp.pitch) * k, -cap, cap); }
+    hp.yaw = o.yaw; hp.pitch = o.pitch;
+    if (press) hp.snap = o.e < HELP.snap && !W.reloading ? HELP.snapT : 0;
+    if (hp.snap > 0) { hp.snap -= dt; if (v > 700) hp.snap = 0; o = offTo(s); const k = 1 - Math.exp(-16 * dt); P.yaw += o.ex * k; P.pitch += o.ey * k; }
+    return 1 - HELP.slow * near * (1 - MO.sat((v - 500) / 900));
+  }
   P.update = (dt) => {
     const I = MO.input, S = MO.settings, cam = MO.R.camera;
     if (P.alive) {
@@ -115,7 +146,7 @@
       // crosses the sights at the same rate), times 0.8 to steady it. This follows the Field of view setting.
       const W = MO.weapon, adsFov = aimFov(S.fov, W.zoom), adsK = 0.8 * Math.tan(adsFov * Math.PI / 360) / Math.tan(S.fov * Math.PI / 360);      // (a gun with its own zoom, the M1 rifle, narrows it more)
       // behind a scope the view is W.scope times narrower, so the same rule gives 0.8 / W.scope
-      const sens = 0.0021 * S.sens * MO.lerp(1 - (1 - adsK) * P.aimK, W.scope ? 0.8 / W.scope : 1, W.scopeK || 0);
+      const zoomK = MO.lerp(1 - (1 - adsK) * P.aimK, W.scope ? 0.8 / W.scope : 1, W.scopeK || 0), sens = 0.0021 * S.sens * zoomK * (MO.touch && !MO.mp ? aimHelp(dt, zoomK) : 1);
       P.yaw -= I.lx * sens; P.pitch = MO.clamp(P.pitch - I.ly * sens * (S.invertY ? -1 : 1), -1.45, 1.45);
       // climb or vault (above): Jump at something too high to step onto, or forward into an edge while in the air
       if (!man && P.proneK < 0.5 && rollT <= 0 && (I.jumpP || (!P.grounded && I.my > 0.5 && P.vel.y < 2.5))) {
@@ -135,7 +166,7 @@
       const rolling = rollT > 0; if (rolling) { rollT -= dt; if (rollT <= 0) { rollT = 0; if (!MO.phys.blocked(P.pos.x, P.pos.y, P.pos.z, RAD * 0.8, 1.75)) I.crouch = false; } }
       let wantCrouch = I.crouch || sliding || wantProne || rolling || !!man; if (!wantCrouch && P.crouchK > 0.5 && MO.phys.blocked(P.pos.x, P.pos.y, P.pos.z, RAD * 0.8, 1.75)) wantCrouch = true;
       P.crouchK = MO.damp(P.crouchK, wantCrouch ? 1 : 0, sliding ? 20 : 12, dt);
-      const moving = Math.hypot(I.mx, I.my) > 0.1, sprint = I.sprint && I.my > 0.5 && !wantProne && !sliding && !I.aim && P.grounded && !rolling && !man;
+      const moving = Math.hypot(I.mx, I.my) > 0.1, sprint = I.sprint && I.my > 0.5 && !wantProne && !sliding && !I.aim && !W.shooting && P.grounded && !rolling && !man;
       if (sprint) { I.crouch = false; I.prone = false; }
       P.sprintK = MO.damp(P.sprintK, sprint && moving ? 1 : 0, 10, dt); P.aimK = MO.damp(P.aimK, I.aim && !sprint && !rolling && !man && !MO.weapon.reloading && !(MO.weapon.stowK > 0.02) ? (MO.weapon.busy ? 0.3 : 1) : 0, MO.weapon.adsRate || 14, dt);      // (working a bolt takes the gun half down)
       const max = P.proneK > 0.5 ? PRONE : wantCrouch ? CROUCH : I.aim ? AIM : sprint ? RUN : WALK;

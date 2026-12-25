@@ -173,7 +173,8 @@ against hunter bots that notice movement, things out of place and pings (and now
 Settings, name and keys are saved only in the browser (`oddone-…` and `keybinds:odd-one-out`). Parties can launch it
 (its row in `GAMES` in `party.js`). On touch screens the page adds `touch` to `body`; the `body.touch` rules near
 the end of the stylesheet place the HUD for phones upright or sideways (the touch buttons keep their places in their
-grid by hiding with `visibility`, see `updateTouch`). A test hook (`window.__ph`, with `advance(seconds)` to run the
+grid by hiding with `visibility`, see `updateTouch`). `#board` sits in the HUD, whose text is white, so it sets its own
+dark text. On a screen under 480 px tall the result's buttons stick to the bottom while the table scrolls. A test hook (`window.__ph`, with `advance(seconds)` to run the
 game without drawing) exists only when `navigator.webdriver` is set.
 
 **Where players may stand:** the `kit` helpers tag what they build (`kind`: `floor`, `wall`, `fence`, `ceil`;

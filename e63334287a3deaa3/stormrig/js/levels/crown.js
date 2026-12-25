@@ -85,13 +85,14 @@
       var own = P.step; P.step = function (dt) { own.call(P, dt); if (fl && fl.m === 'fall') P.v.set(0, fl.v, 0); };
       // they shoot back. It does not break the rig, but every shell that finds it knocks some of the storm out of it, and the rig down
       guns.forEach(function (g) { g.o.hush = false; g.o.sure = 1.6; g.fireT = M.rnd(.3, 1.6); if (g.o.speed < 13) { g.o.speed = 13; g.route = round(g.pos.x, g.pos.z, FLEET[guns.indexOf(g)][2]); g.ri = 0; } }); P.hurt = function (d, h) { if (!fl || fl.m !== 'fall' || G.cine || hitT > 0) return; hitT = 1.1; fl.v -= 5; lan.k = Math.max(0, lan.k - .03); Cam.shake(.5); R.hurt = Math.min(1, R.hurt + .3); P.actor.flinch(h && h.dir ? h.dir.x : 0, h && h.dir ? h.dir.z : 1, 1.4); snd('hurt', { vol: .7 }); SR.haptic('hurt', .5); F.sparks(P.cpos.x, P.cpos.y, P.cpos.z, 0, 1, 0, 10, { speed: 9 }); SR.emit('hurt', d, h); };
+      P.can.punch = true;   // (the button a phone lets it go with)
       if (SR.Audio) SR.Audio.music('fly', .4);
     }
     function left() { return guns.filter(function (g) { return g.alive; }).length; }
     function* letGo() {
       SR.Hud.tip('Hold {fire}. Sweep it across the gunboats', 9, function () { return !left(); }); var t = 0, dry = 0, n = -1; guns.forEach(function (g, i) { SR.Hud.mark('g' + i, function () { return SR.Hud.seen(g, 'c'); }, { kind: 'foe', up: 3 }); });
       yield function (dt) { hitT -= dt; if (left() !== n) { n = left(); SR.Hud.goal('Let it go', { n: guns.length - n, of: guns.length }); } guns.forEach(function (g, i) { if (!g.alive) SR.Hud.unmark('g' + i); }); if (!n) t += dt; if (lan.k <= 0) dry += dt; return fl.y < 30 || t > .75 || dry > .8; };
-      downed = guns.length - left(); SR.Hud.goal(null); SR.Hud.tip(null); guns.forEach(function (g, i) { SR.Hud.unmark('g' + i); g.o.hush = true; }); lan.open = false;
+      downed = guns.length - left(); SR.Hud.goal(null); SR.Hud.tip(null); guns.forEach(function (g, i) { SR.Hud.unmark('g' + i); g.o.hush = true; }); lan.open = false; P.can.punch = false;
     }
     function lance(dt) {
       var on = lan.open && lan.k > 0 && (SR.In.down('fire') || SR.In.down('aim') || SR.In.down('beam')) && !G.cine, a = P.suit.fist.r; if (on && !lan.on) { lan.used = true; lan.d.copy(Cam.fwd); snd('lightningNear'); snd('beamFire', { rate: 1.2 }); Cam.punch(9); Cam.kick(.05); SR.hitstop(.04); SR.haptic('boom'); if (SR.settings.flashes) R.flash.set(.02, .026, .04); lan.hum = SR.Audio && SR.Audio.loop('beamLoop'); if (lan.hum) lan.hum.set(.9, 1.35); }
