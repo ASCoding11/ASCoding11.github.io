@@ -546,13 +546,14 @@ Every browser has the same land, so everyone agrees which pieces are allowed and
 
 **Builds on roofs, indoors and upstairs (December 2026, map version 7):** a skirt used to run from any raised wall down to
 the bare land. On a roof that went through the whole building, so 99% of rooftop walls and every upstairs one were refused,
-and a second-storey wall sealed the door cut in the wall below it. Now a wall has no skirt when there is a wall one level
-below it (`skirtAbove` gives it back if that one breaks), when a whole storey fits between its foot and the land, or when
-it stands on a floor, roof or boulder of the island (`mapFoot`, which asks the island as it was built, not with parts shot
-away, so every browser agrees). What stops a wall or a ramp is only what stands between 1.5 m (`LOW`) and 3.65 m above its
-foot: it may cross a crate or a roof's edge, and its top may run into a ceiling. Nothing up to 1.3 m across (a trunk, a
-post) stops any build. A building's own walls still do. Walls are drawn 2 cm low so their tops don't show through the floor
-above. A page on version 6 doesn't share matches with one on 7.
+and a second-storey wall sealed the door cut in the wall below it. Now only the lowest wall the land allows has a skirt: none
+where a wall could stand one level below (`skirtOf`, foot `LOW`, 1.5 m, or more above the land). That asks the land and never
+what is built, so a broken lower wall leaves a hole and a late joiner gets the same builds. A wall is stopped only by what
+stands between 1.5 m and 3.65 m above its foot and more than 0.3 m from its ends: it may cross a crate or a roof's edge, run
+into a ceiling and end inside a building's outer wall. A ramp may go over something low that stays under its slope
+(`rampClears`), not over a crate that would block its foot. Nothing up to 1.3 m across (a trunk, a post) stops any build. A
+building's own walls still do. Walls are drawn 2 cm low so their tops don't show through the floor above. A page on version 6
+doesn't share matches with one on 7.
 
 **Bots on the land:** `buildNav()` cuts the island into 4 m cells and closes the ones that are cliff, inside a
 building, or filled by a boulder, the dam's wall or the foot of a stair; when the straight line to a goal crosses a
