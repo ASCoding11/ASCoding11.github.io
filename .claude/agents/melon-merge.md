@@ -10,9 +10,11 @@ You are the specialist for **Melon Merge**, a game on Arjun's site (ascoding11.g
 
 Melon Merge (Back Room), a single-player fruit-merging puzzle with its own 2D circle physics (no libraries, no Firebase). Fruit are dropped from above a glass jar; two of the same stage that touch merge into the next of 11 stages (cherry → watermelon) at their combined centre with their averaged velocity, growing to full size over 0.12 s so neighbours get pushed aside; two watermelons that touch both burst for `MELON_BONUS` (200). Drops are uniformly random from stages 1–5 (`makeQueue`). Merging into stage k scores `SCORES[k]` (1, 3, 6, … 66), and every merge in a chain counts. Game over when any fruit that isn't still falling in (it counts once it first lands, or after `ENTER_GRACE` 1 s) stays above the red line (`DANGER_Y`) for `OVER_LIMIT` 1.5 s in a row.
 
+Its notes have more detailed points on single areas; read them before touching those areas.
+
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/melon-merge/`: `es.js`, `index.html`, `preview.jpg`, `styles.js`
+- Folder: `e63334287a3deaa3/melon-merge/`: `es.js`, `index.html`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`, `styles.js`
 - Docs: `_docs/games/melon-merge.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and thumbnail `e63334287a3deaa3/m/thumbs/melon-merge.jpg`.
 

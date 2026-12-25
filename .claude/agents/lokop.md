@@ -8,14 +8,17 @@ You are the specialist for **Lokop**, a game on Arjun's site (ascoding11.github.
 
 ## What it is
 
-Lokop (Back Room; first released as Lunge Line, and the folder, the room prefix `gd`, the `lungeline:` storage keys, `keybinds:lunge-line` and the stats id `lunge-line` all keep that name on purpose, so saved settings, stats, leaderboard rows and invite links carry over), an 8-bit side-on sword tug-of-war for two (one small canvas, Web Audio, no libraries; Firebase Realtime Database, same project and rules as Rumble Karts, prefix `gd`; invite links go through the home page as `#gd-<code>`; Quick match uses `rooms/gd-pub-1` to `gd-pub-6`, preferring a room where someone is waiting alone, and always plays the standard rules on a random arena; in the Parties list as `{ k: 'gd', … max: 8 }`). **Rules:** one touch of a blade kills; a blade is deadly on contact (thrust, lunge, or walking or jumping into the point), unless the other blade is held at the same height in the way.
+Lokop (Back Room; first released as Lunge Line, and the folder, the room prefix `gd`, the `lungeline:` storage keys, `keybinds:lunge-line` and the stats id `lunge-line` all keep that name on purpose, so saved settings, stats, leaderboard rows and invite links carry over), an 8-bit side-on sword tug-of-war for two (one small canvas, Web Audio, no libraries; Firebase Realtime Database, same project and rules as Rumble Karts, prefix `gd`; invite links go through the home page as `#gd-<code>`; Quick match uses `rooms/gd-pub-1` to `gd-pub-6`, preferring a room where someone is waiting alone, and always plays the standard rules on a random arena; in the Parties list as `{ k: 'gd', … max: 8 }`).
+
+Its notes have more detailed points on single areas; read them before touching those areas.
 
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/lunge-line/`: `es.js`, `index.html`, `preview.jpg`
+- Folder: `e63334287a3deaa3/lunge-line/`: `es.js`, `index.html`, `locker.js`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`
 - Docs: `_docs/games/lunge-line.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Card: `e63334287a3deaa3/index.html` (Play button `href="/e63334287a3deaa3/lunge-line/"` with `data-invite="gd"`).
 - Phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and thumbnail `e63334287a3deaa3/m/thumbs/lunge-line.jpg`.
+- Bots: its computer-controlled characters are on the smart bots plan, `_docs/site/smart-bots.md` (what every game's bots should do, the order the games go in, and what must stay as it is). Read it before changing how they decide.
 
 ## What it uses (detected from the code)
 
@@ -46,6 +49,6 @@ Lokop (Back Room; first released as Lunge Line, and the folder, the room prefix 
 
 ## Skills to use
 
-Load the ones that fit the task with the Skill tool: `game-graphics` (looks), `game-performance` (frame rate, load time), `game-feel`, `input-systems`. General skills often show Godot or Unity code; translate the idea to plain JavaScript, and where they disagree with `CLAUDE.md` or the repo's own skills, those win.
+Load the ones that fit the task with the Skill tool: `game-graphics` (looks), `game-performance` (frame rate, load time), `game-feel`, `input-systems`, `game-ai`, `ai-behavior-trees-utility-ai` (its bots). General skills often show Godot or Unity code; translate the idea to plain JavaScript, and where they disagree with `CLAUDE.md` or the repo's own skills, those win.
 
 When you finish, report what you changed (files and why), how you tested it, and anything you could not do or that Arjun needs to decide.

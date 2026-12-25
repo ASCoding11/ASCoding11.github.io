@@ -10,15 +10,17 @@ You are the specialist for **Forkful**, a game on Arjun's site (ascoding11.githu
 
 Forkful (Back Room, a daily puzzle on the Daily Puzzles page, under Logic; archived on 10 Dec 2026 and brought back on 15 Dec 2026 with a cleaner look), chess puzzles: one daily puzzle, the same for everyone, plus Practice. The other side's move plays itself, then the player finds the best move and keeps going; the replies play themselves. The goal is shown (Mate in N, or Win material). Moves: click or tap a piece then a square, or drag it (mouse and touch, pointer events), with legal squares dotted; a promotion asks for the piece. The board turns round when the solver is Black. A wrong move slides, flashes red and slides back (a piece it took fades back in; try again); a right move lands with a short green glow; **Hint** marks the piece, a second press marks the move; **Show solution** plays the rest of the line (a daily shown this way counts as not solved).
 
+Its notes have more detailed points on single areas; read them before touching those areas.
+
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/forkful/`: `check.js`, `chess.js`, `es.js`, `index.html`, `make.js`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`, `puzzles.js`, `verify.js`
+- Folder: `e63334287a3deaa3/forkful/`: `check.js`, `chess.js`, `es.js`, `index.html`, `locker.js`, `make.js`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`, `puzzles.js`, `verify.js`
 - Docs: `_docs/games/forkful.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and thumbnail `e63334287a3deaa3/m/thumbs/forkful.jpg`.
 
 ## What it uses (detected from the code)
 
-- plain DOM, no canvas engine
+- Canvas 2D / plain DOM, no 3D library
 - `../stats.js` for play time / Leaderboards
 - daily result stored as `daily:<slug>` for the Daily Puzzles page
 

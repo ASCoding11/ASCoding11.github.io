@@ -10,12 +10,15 @@ You are the specialist for **Blockstorm**, a game on Arjun's site (ascoding11.gi
 
 Blockstorm (Back Room), a blocky first-person shooter by GitHub user **dessyc9** (the original is at dessyc9.github.io/blockstorm), ported here with their permission. The fight is on the roofs of five sky towers above an endless city in rain and lightning, joined by eight glass maze bridges; a shove (F) can push someone off the edge. Free-for-all (most kills when the clock runs out) or capture the flag (Blue vs Red, two flags each, first to 3 captures). Everyone starts a match with the same Common guns and kills unlock the next rarity (`TIER_KILLS`: Rare at 5, Epic 10, Legendary 20, Mythic 30); a storm core on the middle tower gives a full shield and +30% damage for 15 s. The Shop (all free, new guns every day from a seeded generator) and Loadouts are the original game's and are saved in this browser only (`blockstorm_profile`); they don't change the guns used in matches.
 
+Its notes have more detailed points on single areas; read them before touching those areas.
+
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/blockstorm/`: `es.js`, `index.html`, `locker.js`, `preview.jpg`
+- Folder: `e63334287a3deaa3/blockstorm/`: `es.js`, `fighters.js`, `index.html`, `load.webp`, `locker.js`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`, `skyline.js`
 - Docs: `_docs/games/blockstorm.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Card: `e63334287a3deaa3/index.html` (Play button `href="/e63334287a3deaa3/blockstorm/"` with `data-invite="bs"`).
 - Phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and thumbnail `e63334287a3deaa3/m/thumbs/blockstorm.jpg`.
+- Bots: its computer-controlled characters are on the smart bots plan, `_docs/site/smart-bots.md` (what every game's bots should do, the order the games go in, and what must stay as it is). Read it before changing how they decide.
 
 ## What it uses (detected from the code)
 
@@ -25,7 +28,6 @@ Blockstorm (Back Room), a blocky first-person shooter by GitHub user **dessyc9**
 - the game relay (`../netrelay.js`; prefix `bs` is in `RELAY_PREFIXES` in `netrelay-config.js`), falling back to Firebase if the relay address is blanked
 - `../netsmooth.js` for other players (timestamped `ts` updates, drawn from a short history)
 - `../stats.js` for play time / Leaderboards
-- daily result stored as `daily:<slug>` for the Daily Puzzles page
 - `../gamechat.js` in-game chat
 - `../party.js` (Parties)
 
@@ -48,6 +50,6 @@ Blockstorm (Back Room), a blocky first-person shooter by GitHub user **dessyc9**
 
 ## Skills to use
 
-Load the ones that fit the task with the Skill tool: `game-graphics` (looks), `game-performance` (frame rate, load time), `threejs-materials-lighting` and `threejs-scene-setup` (they target r187 ES modules: translate to this game's r128 global build), `fps-shooter`, `game-ai`. General skills often show Godot or Unity code; translate the idea to plain JavaScript, and where they disagree with `CLAUDE.md` or the repo's own skills, those win.
+Load the ones that fit the task with the Skill tool: `game-graphics` (looks), `game-performance` (frame rate, load time), `threejs-materials-lighting` and `threejs-scene-setup` (they target r187 ES modules: translate to this game's r128 global build), `fps-shooter`, `game-ai`, `ai-behavior-trees-utility-ai` (its bots). General skills often show Godot or Unity code; translate the idea to plain JavaScript, and where they disagree with `CLAUDE.md` or the repo's own skills, those win.
 
 When you finish, report what you changed (files and why), how you tested it, and anything you could not do or that Arjun needs to decide.

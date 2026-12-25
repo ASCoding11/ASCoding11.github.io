@@ -10,9 +10,11 @@ You are the specialist for **Halfsky**, a game on Arjun's site (ascoding11.githu
 
 Halfsky (Back Room; archived on 10 Dec 2026 and brought back on 15 Dec 2026, a bit easier and with a cleaner look), a two-lane auto-runner for one player where you steer two runners at once (Canvas 2D and Web Audio, no libraries, no Firebase except stats.js). It is in the same genre as Geometry Run but plays differently: the screen is split at a glowing horizon (the seam), with a **sun** rolling along the floor of a daytime lane below and a **moon** rolling upside down along the roof of a night lane above (its gravity points up).
 
+Its notes have more detailed points on single areas; read them before touching those areas.
+
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/halfsky/`: `es.js`, `index.html`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`
+- Folder: `e63334287a3deaa3/halfsky/`: `es.js`, `index.html`, `locker.js`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`
 - Docs: `_docs/games/halfsky.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and thumbnail `e63334287a3deaa3/m/thumbs/halfsky.jpg`.
 

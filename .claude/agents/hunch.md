@@ -10,15 +10,17 @@ You are the specialist for **Hunch**, a game on Arjun's site (ascoding11.github.
 
 Hunch (Back Room, a daily puzzle on the Daily Puzzles page), a five-letter word guess in six tries, like Wordle. No libraries, no network: `words.js` holds `window.WORDS5 = { ANSWERS, GUESSES }` as space-separated strings, 2,019 answers (common, school-safe, no plurals) and 6,334 more allowed guesses (8,353 in all), written for the site and checked by a script (five letters a–z, no repeats, every answer also a guess, a blocklist for rude words). `ANSWERS` is already in daily order (a fixed seeded shuffle): day n after 1 November 2026 (puzzle #n+1, from the player's local date) uses `ANSWERS[n % length]`, so new answers must be **appended** to keep past days unchanged. Scoring marks greens first, then yellows only for as many copies as the answer has left.
 
+Its notes have more detailed points on single areas; read them before touching those areas.
+
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/hunch/`: `es.js`, `index.html`, `preview.jpg`, `words.js`
+- Folder: `e63334287a3deaa3/hunch/`: `es.js`, `index.html`, `locker.js`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`, `words.js`
 - Docs: `_docs/games/hunch.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and thumbnail `e63334287a3deaa3/m/thumbs/hunch.jpg`.
 
 ## What it uses (detected from the code)
 
-- plain DOM, no canvas engine
+- Canvas 2D / plain DOM, no 3D library
 - `../stats.js` for play time / Leaderboards
 - daily result stored as `daily:<slug>` for the Daily Puzzles page
 

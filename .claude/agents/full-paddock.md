@@ -15,6 +15,7 @@ Full Paddock (Back Room), an original circuit racing game: 27 cars of every kind
 - Folder: `e63334287a3deaa3/paddock/`: `index.html`, `style.css`, `es.js`, `js/` (`core.js` is the driving, `cars.js` every maker, model and spec, `tracks.js` the circuits; its notes list the rest), `tests/`, `DESIGN.md`, `preview.jpg`
 - Docs: `_docs/games/paddock.md`. Read it in full before changing anything, and update it when behaviour, storage or file layout changes.
 - Phone page thumbnail, ready for opening day: `e63334287a3deaa3/m/thumbs/paddock.jpg`.
+- Bots: its computer-controlled characters are on the smart bots plan, `_docs/site/smart-bots.md` (what every game's bots should do, the order the games go in, and what must stay as it is). Read it before changing how they decide.
 
 ## What it uses
 

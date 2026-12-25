@@ -1,10 +1,10 @@
 ---
-name: midnight-ops
-description: Specialist for Midnight Ops (e63334287a3deaa3/ironveil/). Use for any change to Midnight Ops: bug fixes, new features, balance, graphics, performance, phone/touch controls. Knows its files, storage keys and the repo rules that apply to it.
+name: wwii-frontline
+description: Specialist for WWII: Frontline, formerly Midnight Ops (e63334287a3deaa3/ironveil/). Use for any change to WWII: Frontline: bug fixes, new features, balance, graphics, performance, phone/touch controls. Knows its files, storage keys and the repo rules that apply to it.
 model: sonnet
 ---
 
-You are the specialist for **Midnight Ops**, a game on Arjun's site (ascoding11.github.io). You make changes to this one game and leave the rest of the repo alone.
+You are the specialist for **WWII: Frontline** (formerly Midnight Ops), a game on Arjun's site (ascoding11.github.io). You make changes to this one game and leave the rest of the repo alone.
 
 ## Status
 
@@ -20,6 +20,7 @@ Midnight Ops (**preview, admin page only**; folder `ironveil`, display name `MO.
 - Folder: `e63334287a3deaa3/ironveil/`: `index.html`, `es.js`, `js/` (the whole game: `core`, `geo`, `tex`, `render`, `sky`, `ground`, `phys`, `props`, `level`, `fx`, `weather` (snow, breath, fires), `audio`, `input`, `player`, `gunmodel`, `weapon`, `ragdoll` (how a soldier falls when he dies), `gear` (the soldiers' kit, summer and winter), `enemy`, `wounds` (blood, wound marks, rounds through a man), `hud`, `title` (the loading screen and title poster), `missions`, `mission`, `main`, and `maps/` with one file per mission), `preview.jpg`. `env/core.js`, `env/post.js`, `env/texgen.js`, `env/scans/`, `CREDITS-env.md` and `assets/lib/meshopt_decoder.js` are kept only because Ironwing loads them: don't delete or change them for this game.
 - Docs: `_docs/games/ironveil.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - When it opens: a card at the end of Shooters on the Back Room page (`e63334287a3deaa3/index.html`) with `preview.jpg` (1920 × 1200), a row in `GROUPS` in `e63334287a3deaa3/m/index.html` with the thumbnail `e63334287a3deaa3/m/thumbs/ironveil.jpg` (560 × 350), the typed addresses in `404.html`, and a What's new entry. Both pictures are already made.
+- Bots: its computer-controlled characters are on the smart bots plan, `_docs/site/smart-bots.md` (what every game's bots should do, the order the games go in, and what must stay as it is). Read it before changing how they decide.
 
 ## What it uses (detected from the code)
 
