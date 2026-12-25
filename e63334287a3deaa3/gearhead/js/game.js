@@ -781,8 +781,9 @@
     var js = core.jobs.today().map(function (j) { return j.i + j.n; }).join('|'); if (js !== jobSeen) { if (jobSeen) jobAt = performance.now(); jobSeen = js; }
     var job = !!core.jobs.line(), a = aim && aim.pad ? core.padCost(aim.pad) : 0;
     if (job && (performance.now() - jobAt < 60000 || (P.mode === 'drive' && core.jobs.drop()))) return 'job';
-    if (barnNew()) return 'barn';   // the barn has just opened and you have not been in: that first, for a minute and a half
-    if (core.barn.crates() > 0 && !(a && S.cash + core.income() * 60 >= a) && !(job && barnMute > 90)) return 'barn';   // crates wait: say so, for a minute and a half of a visit if one of today's jobs waits too
+    var o = core.objective(), told = !!o && o.k === 'barn';   // the goal over it is about the barn already: not twice
+    if (!told && barnNew()) return 'barn';   // the barn has just opened and you have not been in: that first, for a minute and a half
+    if (!told && core.barn.crates() > 0 && !(a && S.cash + core.income() * 60 >= a) && !(job && barnMute > 90)) return 'barn';   // crates wait: say so, for a minute and a half of a visit if one of today's jobs waits too
     if (aim && (!job || (a && S.cash + core.income() * 60 >= a))) return 'pad';
     return job ? 'job' : S.obj >= core.objLate ? 'pad' : '';
   }
@@ -796,7 +797,7 @@
     var a = aim; if (!a) return { tx: tr('Everything built!'), st: '', pct: 1 };
     var id = a.pad && a.why !== 'rep' ? a.pad : a.id, c = core.padCost(id), can = S.cash >= c, t = can || !(S.staff.mechanic > 0) ? '' : soon(core.timeTo(c)), v = { p: tr(PAD[id].name), n: a.n || a.lvl, m: money(c), l: money(c - S.cash), t: t }, w = Math.min(1, S.cash / c);
     if (a.why === 'rep' || !a.pad) { var r = Math.min(1, S.rep / D.REP_LEVELS[a.lvl - 1]); return { tx: tr(a.why === 'rep' ? 'Needs reputation level {n}, then {m}' : 'Next: {p}, {m}, at reputation level {n}', v), st: Math.floor(r * 100) + '%', pct: r }; }
-    return { tx: tr(a.why === 'goal' ? 'Costs {m}' : a.why === 'first' ? 'First: {p}, {m}' : 'Next: {p}, {m}', v), pct: w, can: can,
+    return { tx: tr(a.why === 'goal' ? 'Costs {m}' : a.why === 'first' ? 'First: {p}, {m}' : 'Next: {p}, {m}', v), pct: w, can: can, go: a.why === 'goal' ? '' : tr('Ready to buy: {p}, {m}', v),
       st: can ? tr('step on its pad') : S.cash + S.till >= c && !core.perks.auto ? tr('empty the register') : t ? tr('ready in {t}', v) : tr('{l} to go', v) };
   }
   function goalBox(goal) {
@@ -812,7 +813,7 @@
       $('goal').classList.toggle('full', !!nw.can);
     }
     // the second line is about something else (or there is none): the next building stays in sight, small
-    var nw2 = !race.run && !objBusy && aim && (bn || !pad) ? nextWords() : null, nx = nw2 ? nw2.tx + (nw2.st && !nw2.can ? ' \u00B7 ' + nw2.st : '') : ''; $('gNext').hidden = !nx; $('gNext').classList.toggle('can', !!(nw2 && nw2.can)); if (nx && $('gnX').textContent !== nx) $('gnX').textContent = nx;
+    var nw2 = !race.run && !objBusy && aim && (bn || !pad) ? nextWords() : null, nx = nw2 ? (nw2.can && nw2.go || nw2.tx) + (nw2.st && !(nw2.can && nw2.go) ? ' \u00B7 ' + nw2.st : '') : ''; $('gNext').hidden = !nx; $('gNext').classList.toggle('can', !!(nw2 && nw2.can)); if (nx && $('gnX').textContent !== nx) $('gnX').textContent = nx;
     // the arrow goes to the line it is about: the pad's, the job's, or else the goal's (a gift box brings its own sign)
     var gEl = $('guide'), home = race.run ? $('objRow') : (guideFor === 'pad' || guideFor === 'barn') && pad ? $('gRow') : guideFor === 'job' && job ? $('jRow') : $('objList').hidden && pad ? $('gRow') : $('objRow');
     if (gEl.parentNode !== home) home.appendChild(gEl);
