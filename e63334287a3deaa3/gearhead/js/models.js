@@ -30,8 +30,33 @@
   M.toon = function (opts, more) {
     var m = new THREE.MeshToonMaterial(Object.assign({ gradientMap: grad }, opts || {}));
     m.onBeforeCompile = function (s) { s.fragmentShader = s.fragmentShader.replace('#include <lights_fragment_begin>', LIT); if (more) more(s); };
-    m.customProgramCacheKey = function () { return more ? 'toonFoot' : 'toon'; };
+    m.customProgramCacheKey = function () { return 'toon' + (more || ''); };
     return m;
+  };
+  /* ROADS AND PAINT. A picture of a line goes soft when you stand on it, so lines are worked out for each dot on the screen
+     and are sharp at any distance. Both materials go on a flat PlaneGeometry in metres.
+     M.road(wide, dashed): plum asphalt, a white line along each side, yellow dashes down the middle.
+     M.paint(map): the lot's sheet. Its picture is three masks and no colours: red white paint, green yellow paint, red and
+     green together the dark of a hazard stripe; blue the asphalt (0 none, 1 clean, a little less an oil stain). */
+  var GROUND = 'varying vec2 vPv;\nfloat gh(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }\nfloat gn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(gh(i), gh(i + vec2(1.0, 0.0)), f.x), mix(gh(i + vec2(0.0, 1.0)), gh(i + vec2(1.0, 1.0)), f.x), f.y); }\n' +
+    'float band(float d, float half_, float w){ return clamp((half_ - d) / w + 0.5, 0.0, 1.0) * min(1.0, half_ * 2.0 / w); }\nfloat edge(float v, float at){ float w = clamp(fwidth(v) * 0.75, 0.001, 0.5); return smoothstep(at - w * at * 2.0, at + w * (1.0 - at) * 2.0, v); }\n' +
+    'vec3 grain(vec3 c, vec2 p){ float w = max(fwidth(p.x), fwidth(p.y)); return c * (1.0 + (gn(p * 0.45) - 0.5) * 0.10 + (gn(p * 7.0) - 0.5) * 0.08 * (1.0 - smoothstep(0.03, 0.16, w))); }\n';
+  function ground(s, code) {
+    s.vertexShader = 'varying vec2 vPv;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vPv = position.xy;');
+    s.fragmentShader = GROUND + s.fragmentShader.replace('#include <map_fragment>', code);
+  }
+  M.road = function (wide, dashed) {
+    var u = { value: new THREE.Vector2(wide / 2, dashed ? 1 : 0) };
+    function road(s) {
+      s.uniforms.uRoad = u; s.fragmentShader = 'uniform vec2 uRoad;\n' + s.fragmentShader;
+      ground(s, 'float fx = fwidth(vPv.x), fy = fwidth(vPv.y);\n vec3 rc = grain(vec3(0.353, 0.322, 0.439), vPv);\n rc = mix(rc, vec3(1.0), band(abs(uRoad.x - abs(vPv.x) - 0.6), 0.2, fx));\n rc = mix(rc, vec3(1.0, 0.824, 0.122), uRoad.y * band(abs(vPv.x), 0.2, fx) * band(abs(fract(vPv.y / 7.0) - 0.5) * 7.0, 1.9, fy));\n diffuseColor.rgb = rc;');
+    }
+    return M.toon({ polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 }, road);
+  };
+  M.paint = function (map) {
+    return M.toon({ map: map, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -3 }, function sheet(s) {
+      ground(s, 'vec3 pm = texture2D(map, vMapUv).rgb;\n float pw = edge(pm.r, 0.5), py = edge(pm.g, 0.5);\n vec3 pc = grain(vec3(0.561, 0.525, 0.675), vPv) * mix(vec3(0.62, 0.6, 0.7), vec3(1.0), smoothstep(0.45, 1.0, pm.b));\n pc = mix(mix(pc, vec3(1.0), pw), mix(vec3(1.0, 0.824, 0.122), vec3(0.227, 0.2, 0.345), pw), py);\n diffuseColor.rgb = pc; diffuseColor.a = edge(pm.b, 0.25);');
+    });
   };
   function std(col, rough, metal, extra) {
     if ((metal || 0) >= 0.5) return pbr(col, rough, metal, extra);

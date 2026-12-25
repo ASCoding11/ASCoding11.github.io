@@ -135,6 +135,10 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
     (`nearer`); without that it is hidden and cars float. `M.skirt` is the same shade along the foot of walls, one mesh
     per building and one for all the houses. `M.bake(root, true)` (buildings and scenery) uses `footShade`, which
     darkens walls towards the ground in the shader. Your shadow stays on the ground when you jump.
+  - Paint and roads are worked out per screen dot, so they are sharp at any distance (`M.paint`, `M.road` in `models.js`).
+    The lot's sheet (`lotPaint` in `world.js`) is drawn as masks, not colours: red is white paint, green yellow paint, both
+    together the dark of a hazard stripe, blue the asphalt (a little less blue is an oil stain). Draw new paint with
+    `put('lighter', WHITE)` or `YELLOW`.
   - Shadows: the sun's shadow map covers 48 m each way, 24 m ahead of the camera, and moves in whole dots (`sunOver`), or
     shadow edges crawl as you walk. `M.toon` does not ask it about faces turned away from the sun: that made stripes.
   - Floors: `slab(g, w, d, y, ...)` takes the height of its TOP and lists it in `W.floors`. `W.floorAt(x, z)` is the
