@@ -28,3 +28,6 @@ it's scrolled off the screen (`stageSeen`).
 
 **Fingers:** on touch screens the sliders take a tap in a 38 px tall strip (they were 16 px), and so does the link back to
 Engineering projects. Computers are unchanged.
+
+**Links in the header line** (`.crumb a`) are underlined all the time, because they sit next to plain text and colour alone
+does not tell them apart. Hover makes the line thicker.

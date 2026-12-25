@@ -1,0 +1,11 @@
+{
+  "kind": "fix",
+  "title": "Daedalus: whiteboard lists are readable in Light mode",
+  "items": [
+    "The bullet points on the dark whiteboard were dark text on a dark board. They are light now, like the rest of the writing on it."
+  ],
+  "es": {
+    "Daedalus: whiteboard lists are readable in Light mode": "Daedalus: las listas de la pizarra se leen bien en modo claro",
+    "The bullet points on the dark whiteboard were dark text on a dark board. They are light now, like the rest of the writing on it.": "Los puntos de la pizarra oscura eran texto oscuro sobre fondo oscuro. Ahora son claros, como el resto de lo escrito en ella."
+  }
+}
