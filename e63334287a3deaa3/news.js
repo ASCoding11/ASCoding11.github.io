@@ -117,6 +117,25 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.43', title: 'Sloped: quicker to start and quiet on pause', kind: 'fix',
+     tags: ['Sloped'], items: [
+      'The menu shows up much sooner and answers while the city is still being built.',
+      'While paused, the game stops drawing and turns its sound off, so your computer can rest.']},
+    {date: '2026-12-25', version: '2.233.42', title: 'Updraft: the last English signs now speak Spanish', kind: 'fix',
+     tags: ['Updraft'], items: [
+      'In Spanish, the sign at 3,000 m and the name shown for a climber without one are now in Spanish too.']},
+    {date: '2026-12-25', version: '2.233.41', title: 'Battle Royale: winners celebrate', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Win a match and the camera swings round to your face while you leap, dance and get showered in confetti.',
+      'Lost the last fight? You get to watch the winner\'s dance too.',
+      'When you\'re knocked out, the view turns to whoever got you and tells you their weapon and how far away they were. In Classic, Duos and Trios the end screen also says how much health they had left.']},
+    {date: '2026-12-25', version: '2.233.40', title: 'Backrooms Escape plays the difficulty you pick', kind: 'fix',
+     tags: ['Backrooms Escape'], items: [
+      'Pick Easy or Nightmare on the menu and your first run is on it.',
+      'Before, the first run kept the difficulty from before, and a time could land under the wrong one.']},
+    {date: '2026-12-25', version: '2.233.39', title: 'Sloped: the best-run flag speaks Spanish', kind: 'fix',
+     tags: ['Sloped'], items: [
+      'Playing in Spanish? The flag that marks your best run on the track now reads RÉCORD instead of BEST.']},
     {date: '2026-12-25', version: '2.233.38', title: 'Every sign in Spanish', kind: 'fix',
      tags: ['Flood Crew'], items: [
       'Play Flood Crew in Spanish and the signs on every job are in Spanish too, from the stop tap to the names over the shops.',

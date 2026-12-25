@@ -54,6 +54,12 @@ there were other rounds.
   look after (`odd`). Teams come from the round's seed (`sides`) and last the whole round; the ball goes back to the middle after each photo. A boot that
   reaches the side wall stops there instead of bouncing home (`hot`), or a good boot would lose you the photo. Being good at it counts for a lot with 2
   or 3 players and for little from 4 up.
+- **One Scarf** (`scarf`): two people are tied together by one long scarf and trip everybody else with it. It has to be tight (over 1.15 between
+  the two) and moving across somebody's shins, or them into it; hopping gets you over. Whoever is caught lies wound up for 3.4 s, less if they
+  keep pressing hop. The photo pays 60 for being on your own feet and 80 more for each person your scarf has on the floor, the same to both
+  ends. You get a new partner every photo until you've had everyone; the odd one out, and both people when there are only 2, have a coat
+  stand on the other end. Standing there holding an end isn't enough: after 1.5 s without moving or hopping that end gets nothing for a catch, and
+  the bots go for people who stand still. The numbers are in `SCARF`. Being good at it counts most with 2 to 4 players.
 - **on Ice**, **on the Moon** and **in a Gale** are twists (`TWISTS`), in the last round of a show and in solo jobs. Ice and the Moon only
   go with the photo rounds (Class Photo, Hide, Selfie). The fan (`'wind'`) goes with every kind in `WINDY` in `show.js`: not Pile Up, where nobody
   could stay up, nor Do as You're Told, where too many went over the edge. From the second show on, one round in the middle has it too.
@@ -75,10 +81,11 @@ Measured over 120 stool photos online: a friend gets a seat as often as whoever 
 down on a stool they stole as soon as the runner says so: while it let the hop finish first, they couldn't dodge and got 26 to 45.
 When another phone takes a Pie Fight over, `heal` in `core.js` makes a fair guess at what isn't sent: how far each pie has flown, how long a trolley has been
 empty and how much cream is left. Who threw the cream isn't sent either, so a thrower can lose the 30 points for a face hit just before that.
-In a Beach Ball the ball's speed isn't sent, so it stops dead at that moment.
+In a Beach Ball the ball's speed isn't sent, so it stops dead at that moment. In One Scarf, who wound somebody up and which ends were awake isn't sent either: a friend's phone works out
+  whose scarf it was from where everybody stands (`SQ.catcher`), and counts both ends as awake.
 `KINDS`, `ORDERS` and `TWISTS` are sent as their place in the list: **only ever add at the end**.
 
-Alone, there are eighteen jobs with three ticks each (`JOBS` in `show.js`), a quick show, or any one round. Three jobs
+Alone, there are nineteen jobs with three ticks each (`JOBS` in `show.js`), a quick show, or any one round. Three jobs
 are open at a time: a job opens when fewer than three before it have no tick.
 
 ## Files
@@ -140,8 +147,8 @@ code), `saysquish:had` (the kinds of round played, the latest last). Nothing is 
 - `node e63334287a3deaa3/say-squish/tests/rules.js shows|text|fair|words|moves|kinds`: no browser. Run it after any change to the
   rules, the bots or the jobs. `fair` checks that standing still and hopping about both lose, in every kind. `moves` checks that feet don't slide and that a photo is the same on every phone. `kinds` checks the
   rules of the last five rounds: slices add up, one bean to a stool, a dodge in time, too early and with the thumb held, nobody stands on nothing,
-  each pie rule by itself, 30 pie fights that another phone takes over, and the ball's rules one by one.
+  each pie rule by itself, 30 pie fights that another phone takes over, and the ball's and the scarf's rules one by one.
 - With the repo served on port 8962 and `NODE_PATH=$(npm root -g)`: `tests/page.js gate|solo|jobs|sizes|computer` (the gate,
-  real touches, saving, every screen at nine sizes, a round with only the keyboard) and `tests/online.js play|kinds|hand|pie|ball|dodge|late|away|again|full|direct|down` (real
+  real touches, saving, every screen at nine sizes, a round with only the keyboard) and `tests/online.js play|kinds|hand|pie|ball|scarf|dodge|late|away|again|full|direct|down` (real
   browsers in a real room, up to eight). `DESK=1` gives both of them computer windows (not `sizes`). Most parts take under a minute,
   `hand` about two and a half and `kinds` about three and a half; run two at a time.

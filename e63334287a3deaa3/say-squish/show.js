@@ -22,7 +22,8 @@
     stools: { n: 'Take a Seat', go: 'Be sitting down when it flashes.', tip: 'Hop at people to steal a stool. Seated? Hop to dodge.' },
     pile: { n: 'Pile Up', go: 'Hop onto somebody\'s head. Then higher.', tip: 'Carrying people scores a bit too.' },
     pie: { n: 'Pie Fight', go: 'Grab a pie. Throw it. Keep your own face clean.', tip: 'Every creamy face in the photo pays whoever threw it.' },
-    ball: { n: 'Beach Ball', go: 'Two teams, two towels. Boot the ball onto theirs.', tip: 'Whoever has the ball at the flash gets no photo. Stay on your own towel to score.' }
+    ball: { n: 'Beach Ball', go: 'Two teams, two towels. Boot the ball onto theirs.', tip: 'Whoever has the ball at the flash gets no photo. Stay on your own towel to score.' },
+    scarf: { n: 'One Scarf', go: 'Two of you, one scarf. Trip everybody else.', tip: 'Walk apart to pull it tight. Hop over the other scarves. Tangled? Keep hopping to get loose.' }
   };
   var TW = { ice: { n: 'on Ice', tip: 'The floor is very, very slippery.' }, moon: { n: 'on the Moon', tip: 'Hops go on for ages up here.' },
     wind: { n: 'in a Gale', tip: 'A big fan blows everybody along. It swaps sides every photo.' } };
@@ -33,7 +34,7 @@
   // A first show of five also takes three of the four kinds that are furthest from a class photo (FAR), one of them straight after it, so nobody goes home thinking it is all one game.
   // The last round counts double, and most of the time it has a twist: the big fan, or ice or the moon for the kinds in SLIDE. From your second show on, one round
   // in the middle has the fan too. WINDY: the kinds the fan works in (nobody stays on a pile in a gale, and too many fall off in Do as You're Told). LONG: how many photos a round takes in a show, so none lasts much over 40 seconds.
-  var LONG = { class: 4, hide: 4, orders: 5, selfie: 5, cake: 4, stools: 5, pile: 4, pie: 5, ball: 5 }, FAR = ['cake', 'stools', 'pile', 'pie', 'ball'], SLIDE = ['class', 'hide', 'selfie'], WINDY = ['class', 'hide', 'selfie', 'cake', 'stools', 'pie'];
+  var LONG = { class: 4, hide: 4, orders: 5, selfie: 5, cake: 4, stools: 5, pile: 4, pie: 5, ball: 5, scarf: 5 }, FAR = ['cake', 'stools', 'pile', 'pie', 'ball', 'scarf'], SLIDE = ['class', 'hide', 'selfie'], WINDY = ['class', 'hide', 'selfie', 'cake', 'stools', 'pie'];
   function twist(k, rand) { var l = SLIDE.indexOf(k) >= 0 ? ['ice', 'moon', 'wind', ''] : WINDY.indexOf(k) >= 0 ? ['wind', ''] : ['']; return l[Math.floor(rand() * l.length)]; }
   function shuffle(l, rand) { for (var i = l.length - 1, k, a; i > 0; i--) { k = Math.floor(rand() * (i + 1)); a = l[i]; l[i] = l[k]; l[k] = a; } return l; }
   function plan(seed, rounds, had) {
@@ -99,10 +100,10 @@
     function lim(v) { return SQ.clamp(v, -900, 900) / 100; }
     var p = { kind: SQ.NAMES[h[0]], r: h[1], s: h[2], shots: h[3], order: SQ.ORDERS[h[4]] || '', hold: h[5], frame: { x: lim(h[6]), y: lim(h[7]), w: SQ.clamp(h[8] / 100, 0.5, 9), h: SQ.clamp(h[9] / 100, 0.5, 9) }, star: h[11] < 0 ? null : { x: lim(h[10]), z: lim(h[11]) }, tw: SQ.TWISTS[h[12]] || '', half: SQ.clamp(h[13] / 100, 1, 4), at: [], rows: [], props: [] };
     l.forEach(function (q) { var v = q.split(',').map(f36); p.at.push({ x: lim(v[0]), y: lim(v[1]), z: lim(v[2]), flat: v[3] / 100, down: v[4] / 100, side: v[5] < 0 ? -1 : 1, off: v[6] ? 1 : 0, smile: SQ.clamp(v[7] / 50, 0, 1), held: v[8] / 20, ouch: v[9] / 50, air: !!v[10], vx: v[11] / 10, face: 1 }); p.rows.push({ see: SQ.clamp(v[12] / 100, 0, 1), out: v[13] / 100, by: v[14] | 0, smile: SQ.clamp(v[7] / 50, 0, 1), star: !!v[15], pts: v[16] | 0 }); });
-    if (a[2]) a[2].split(';').slice(0, 12).forEach(function (q) { var v = q.split(',').map(f36); p.props.push({ x: lim(v[0]), z: lim(v[1]), k: SQ.clamp(v[2], 0, 7), down: v[2] === 6 ? v[3] / 100 : v[3] }); }); if (a[3]) { var w = a[3].split(','), v = w.slice(1).map(f36); if (/^[a-z]{1,8}$/.test(w[0]) && v[1] < l.length && v[2] < l.length) p.cap = { k: w[0], i: v[0] | 0, a: v[1] | 0, b: v[2] | 0, v: SQ.clamp(v[3], -99, 99) / 10 }; } return p;
+    if (a[2]) a[2].split(';').slice(0, 12).forEach(function (q) { var v = q.split(',').map(f36); p.props.push({ x: lim(v[0]), z: lim(v[1]), k: SQ.clamp(v[2], 0, 8), down: v[2] === 6 ? v[3] / 100 : v[3] }); }); if (a[3]) { var w = a[3].split(','), v = w.slice(1).map(f36); if (/^[a-z]{1,8}$/.test(w[0]) && v[1] < l.length && v[2] < l.length) p.cap = { k: w[0], i: v[0] | 0, a: v[1] | 0, b: v[2] | 0, v: SQ.clamp(v[3], -99, 99) / 10 }; } return p;
   }
 
-  // ------------------------------------------------------------------ on your own: eighteen jobs, three ticks each. need: half (finish in the top half), win, and one of its own
+  // ------------------------------------------------------------------ on your own: nineteen jobs, three ticks each. need: half (finish in the top half), win, and one of its own
   // want(M): how far you are, of `of`
   function pics(M, f) { return M.pics.filter(function (p) { return f(p.rows[0], p.at[0], p); }).length; }
   var JOBS = [
@@ -123,7 +124,8 @@
     { n: 'Cheerleading trials', by: 'Nobody brought a mat', kind: 'pile', seats: 6, skill: 0.35, own: 'Be the highest in 2 photos', of: 2, want: function (M) { return pics(M, function (r) { return r.star; }); } },
     { n: 'The baker\'s birthday', by: 'Nobody has eaten a single slice', kind: 'pie', seats: 5, skill: 0.4, own: 'Clean face in 3 photos', of: 3, want: function (M) { return pics(M, function (r) { return r.see > 0.6 && r.by < 0; }); } },
     { n: 'Kite club reunion', by: 'Somebody left the big fan plugged in', kind: 'class', tw: 'wind', seats: 5, skill: 0.4, own: 'Stay on the stage all round', of: 1, want: function (M) { return M.ph === 'end' && !M.st[0].off ? 1 : 0; } },
-    { n: 'Seaside postcards', by: 'Two towels, one ball, no referee', kind: 'ball', seats: 6, skill: 0.4, own: 'Send the ball over last in 2 photos', of: 2, want: function (M) { return pics(M, function (r) { return r.star; }); } }
+    { n: 'Seaside postcards', by: 'Two towels, one ball, no referee', kind: 'ball', seats: 6, skill: 0.4, own: 'Send the ball over last in 2 photos', of: 2, want: function (M) { return pics(M, function (r) { return r.star; }); } },
+    { n: 'The cloakroom queue', by: 'Two to a scarf, nobody looking down', kind: 'scarf', seats: 6, skill: 0.4, own: 'Catch the most people in 2 photos', of: 2, want: function (M) { return pics(M, function (r) { return r.star; }); } }
   ];
   function ticks(M, job) { var r = ranks(M).filter(function (q) { return q.i === 0; })[0].rank; return [r <= Math.ceil(job.seats / 2), job.want(M) >= job.of, r === 1]; }
 

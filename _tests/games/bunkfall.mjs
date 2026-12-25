@@ -10,6 +10,8 @@ const stats = t => t.eval(() => { const s = JSON.stringify(localStorage['lbs:v2'
 // in front of something, looking at it
 const lookAt = (t, x, y, z, from) => t.eval(([x, y, z, from]) => { const m = __bunk.me; __bunk.tp(...from); const dx = x - from[0], dz = z - from[2], dy = y - (from[1] + 1.55); __bunk.look(Math.atan2(-dx, -dz), Math.atan2(dy, Math.hypot(dx, dz))); m.shield = 0; }, [x, y, z, from]);
 
+const STALL = 'the stall key does not get you stuck behind a pause';
+
 export default {
   ready: () => window.__bunk,
   start,
@@ -47,6 +49,25 @@ export default {
       const bots = () => t.eval(() => [...__bunk.ents.values()].map(e => [e.pos.x.toFixed(1), e.pos.z.toFixed(1)].join()).join(' '));
       await start(t); const b0 = await bots(); await t.run(8000); t.check(await bots() !== b0, 'the bots never moved in the first 8 s'); const s = await t.eval(() => __bunk.matchSec()); await esc(t); await t.needs(() => __bunk.G.paused, 1000, 'it did not pause'); await t.run(300); const b1 = await bots(); await t.run(4000); t.same(await bots(), b1, 'where the bots are after 4 s behind the pause screen'); await t.press('#bResume'); t.check(await t.eval(() => __bunk.matchSec()) < s + 1, 'the match clock went on while the game was paused');
     },
+    'at sunrise the team with the most knockouts wins, and a tie is a draw': async t => {
+      const late = async kills => { await still(t); await t.eval(k => { __bunk.me.kills = k; __bunk.skip(717 - __bunk.matchSec()); }, kills); await t.run(1500); t.need(await t.eval(() => __bunk.G.mode === 'play'), 'the match was over before 12:00'); await t.eval(() => { __bunk.skip(2); }); await over(t); return t.text('#oTitle'); };
+      await start(t); t.same(await late(1), 'Your team wins!', 'the results at 12:00, everybody still in and one knockout for you'); await t.press('#bAgain'); await t.needs(() => __bunk.G.mode === 'play' && __bunk.matchSec() > 0.5, 8000, 'the next match did not start'); t.same(await late(0), 'Draw at sunrise', 'the results at 12:00 when nobody did anything');
+    },
+    'a knockout costs what you carry but not your gear, and the other one gets the copper': async t => {
+      await start(t); await still(t); await t.eval(() => { const e = [...__bunk.ents.values()].find(e => e.team === 1); Object.assign(e, { kind: 'bot', ai: null, hp: 2, shield: 0 }); e.cur.cu = 7; e.pos.set(56.5, 18.01, 50); e.vel.set(0, 0, 0); __bunk.me.cur.cu = 0; window.__one = e; }); await lookAt(t, 56.5, 19, 50, [56.5, 18.01, 52]); await t.page.mouse.move(683, 384); await t.page.mouse.down(); await t.run(120); await t.page.mouse.up();
+      t.same(await t.eval(() => [__one.alive, __one.out, __one.cur.cu]), [false, false, 0], 'the one you hit: alive, out for good, and its copper'); t.same((await me(t)).cu, 7, 'your copper after knocking out someone who had 7');
+      await t.eval(() => { const s = __BF.TEAMS[0].stall; __one.kind = 'dummy'; __bunk.tp(s[0] - 2, 18.01, s[1]); __bunk.give('cu', 60); }); await t.key('e'); for (const id of ['armor', 'blade', 'felt']) await t.press(`#sgrid [data-id=${id}]`); await t.key('e'); const had = await t.eval(() => { const m = __bunk.me; return [m.armor, m.blade, m.inv.felt > 0, m.cur.cu > 0]; }); t.same(had, [1, 1, true, true], 'armour, blade, felt and copper after shopping');
+      await t.eval(() => __bunk.tp(56, -30, 30)); await t.needs(() => !__bunk.me.alive, 1000, 'falling into the clouds did nothing'); await t.needs(() => __bunk.me.alive, 6000, 'you never woke up'); t.same(await t.eval(() => { const m = __bunk.me; return [m.armor, m.blade, m.inv.felt, m.cur.cu]; }), [1, 1, 0, 0], 'armour, blade, felt and copper after waking up');
+    },
+    'Duos goes on while your team-mate is still in, and the choice stays': async t => {
+      await t.press('#segSize [data-v="2"]'); await t.press('#segDiff [data-v="2"]'); await start(t); await still(t); t.same(await t.eval(() => [__bunk.ents.size, [...__bunk.ents.values()].filter(e => e.team === 0).length, __bunk.G.R.diff]), [8, 2, 2], 'sleepers, sleepers in your team, and how good the bots are (2: Hard)');
+      await t.eval(() => { __bunk.skip(5); __bunk.G.beds[0] = 0; __bunk.tp(56, -30, 30); }); await t.needs(() => __bunk.me.out, 1000, 'a fall without a bed was not final'); await t.run(1500); t.need(await t.eval(() => __bunk.G.mode === 'play'), 'the match ended while your team-mate was still in');
+      await t.eval(() => { const e = [...__bunk.ents.values()].find(e => e.team === 0 && e !== __bunk.me); e.alive = false; e.out = true; }); await over(t); t.same(await t.text('#oTitle'), 'Knocked out', 'the results after both went out'); await t.load(true); t.same(await t.eval(() => [...document.querySelectorAll('#segSize .on, #segDiff .on')].map(b => b.dataset.v)), ['2', '2'], 'the choices after opening the game again');
+    },
+    [STALL]: async t => {
+      await start(t); await still(t); await t.eval(() => { const s = __BF.TEAMS[0].stall; __bunk.tp(s[0] - 2, 18.01, s[1]); }); await t.run(300); await esc(t); await t.needs(() => __bunk.G.paused, 1000, 'it did not pause'); await t.key('e'); if (await t.seen('#bShopX')) await t.press('#bShopX');
+      t.check(await t.eval(() => !__bunk.G.paused || !document.querySelector('#sPause').hidden), 'the game stands still with nothing on screen to go on');
+    },
   },
   online: {
     join: async (t, room) => { await t.page.fill('#iName', t.uid.slice(0, 8)); await t.press('#bOnline'); await t.page.fill('#iRoom', room); await t.press('#bJoin'); await t.needs(() => !document.querySelector('#sLobby').hidden, 15000, 'could not get into the room: ' + await t.text('#onMsg')); },
@@ -58,6 +79,7 @@ export default {
       await a.eval(() => { __bunk.setBlock(56, 18, 40, 5); }); await both(800); a.same(await b.eval(() => __bunk.get(56, 18, 40)), 5, 'a block placed in one window, in the other');
     },
   },
+  known: [{ test: STALL, has: 'the game stands still', bug: 'paused beside your stall, E opens it over the pause; close it, and the game stays frozen with no way on' }],
   breaks: [
     { name: 'the pause does not stop the clock', find: 'if (G.paused) stopped = stopped || t; else', put: '', test: 'a pause stops the match clock and the bots' },
     { name: 'nobody wakes up', find: 'if (fin) e.out = true; else', put: 'e.out = true;', test: 'you wake up again only while your bed stands' },
@@ -67,6 +89,12 @@ export default {
     { name: 'the stall gives credit', find: "if (e.cur[p[0]] < p[1]) return 'poor';", put: '', test: 'the stall sells for copper, and only if you have it' },
     { name: 'the bell breaks nothing', find: "if (G.beds[t]) breakBed(t, 'bell');", put: '', test: 'the morning bell at 9:00 breaks every bed' },
     { name: 'the pause does not stop the match', find: 'if (!(G.solo && G.paused)) {', put: 'if (true) {', test: 'a pause stops the match clock and the bots' },
+    { name: 'sunrise never comes', find: 'if (ms >= SUN_S) {', put: 'if (false) {', test: 'at sunrise the team with the most knockouts wins, and a tie is a draw' },
+    { name: 'knockouts do not count at sunrise', find: 'b.up - a.up || b.ko - a.ko', put: 'b.up - a.up || a.ko - b.ko', test: 'at sunrise the team with the most knockouts wins, and a tie is a draw' },
+    { name: 'the copper of a knockout is lost', find: 'if (simLocal(k)) { k.cur.cu += ev.cu || 0;', put: 'if (simLocal(k)) {', test: 'a knockout costs what you carry but not your gear, and the other one gets the copper' },
+    { name: 'a knockout takes your gear too', find: 'e.alive = false; e.hp = 0;\n', put: 'e.alive = false; e.hp = 0; e.blade = e.armor = 0;\n', test: 'a knockout costs what you carry but not your gear, and the other one gets the copper' },
+    { name: 'a team is out when one of it is', find: 'return mem.some(e => !e.out);', put: 'return mem.every(e => !e.out);', test: 'Duos goes on while your team-mate is still in, and the choice stays' },
+    { name: 'Solos or Duos is not remembered', find: "store.set('size', S.size);", put: '', test: 'Duos goes on while your team-mate is still in, and the choice stays' },
     { name: 'blocks are not sent', find: 'if (!fromNet) Net.writeBlock(x, y, z, t);', put: '', test: 'online' },
   ],
 };

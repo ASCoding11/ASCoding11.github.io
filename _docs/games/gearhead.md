@@ -616,8 +616,9 @@ level 4 each kind comes in four of the ten colours (`pickColour`), so a long vis
   - Checked upright from 412 x 785 down to 320 x 460 (what Safari leaves of an iPhone SE) and sideways from 932 x 382
     down to 568 x 268 with nothing overlapping, on foot and driving (the Reset button sits a little higher so it
     clears Gas). "Sideways" is wider than high and at most 500 px high, never the height alone. The panel's tabs wrap
-    to a second row where they don't fit; beside the Customize car, on screens under 300 px high and on phones up to
-    374 px wide they scroll on one line with a chevron at the edge. The speedometer stands on a dark plate.
+    to a second row where they don't fit, beside the Customize car on a computer too (a mouse can't swipe a row).
+    On a phone, beside the Customize car, on screens under 300 px high and up to 374 px wide, they scroll on one line
+    with a chevron at the edge. The speedometer stands on a dark plate.
     The start card has the EN / ES switch.
   - `letGo()` lets go of the stick, the look finger and every button when the page is left, hidden or shows an ad.
 - **Layout notes.**
