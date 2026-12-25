@@ -1386,10 +1386,13 @@
     // 10 points at $1M, then growing slower than the camp does (D.LEGACY.pow), so a new camp is a help, not a skip
     core.legacyGain = function () { return S.run >= D.LEGACY.unit ? Math.max(Math.floor(10 * Math.pow(S.run / D.LEGACY.unit, D.LEGACY.pow) + 1e-9), S.lg0) : 0; };
     // time for a new camp: it would at least double your sales, and the next big thing is more than eight minutes away (or
-    // `min`). tellCamp says it once, in the very first camp (S.tips bit 2), at four minutes already, for the banner. stays: this player was asked and said "Not yet" in this
+    // `min`); or it is worth x1.5 and that is more than an hour away, so this camp has come to a stop (D.LEGACY.worth, stall). tellCamp says it once, in the very first camp (S.tips bit 2), at four minutes already, for the banner. stays: this player was asked and said "Not yet" in this
     // camp (bit 8): from then on the page says it once a visit at most (game.js campLine)
     core.stays = function (on) { if (on) S.tips |= 8; return !!(S.tips & 8); };
-    core.campTime = function (min) { if (core.legacyBoost() < 1) return false; var b = core.nextPad(false); return !b || core.farOff(core.padLeft(b.id), min || 8); };
+    core.campTime = function (min) {
+      var L = D.LEGACY, g = core.legacyBoost(); if (g < L.worth) return false;
+      var b = core.nextPad(false); return !b || core.farOff(core.padLeft(b.id), g >= 1 ? min || L.far : L.stall);
+    };
     // something you can pay for now, or in a few seconds, is waiting, however small: then nobody talks about a new camp
     core.affords = function () { var p = core.cheapPad(); return !!p && core.padLeft(p.id) - S.cash <= core.income() * 20; };
     // Legacy means something: a quarter of the way to the first point, or after one (the star spot and the button show)

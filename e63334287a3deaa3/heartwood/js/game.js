@@ -307,7 +307,7 @@
 
   // the picture of each kind of job at the treehouse (house.js)
   var JOB = { log: '🪵', wood: '🪵', plank: '🪚', furn: '🪑', nail: '🔨', paint: '🖌️' };
-  // A NEW CAMP IS THE BETTER MOVE (core.campTime: at least double, and the next big thing more than eight minutes away): the box
+  // A NEW CAMP IS THE BETTER MOVE (core.campTime: at least double and the next big thing more than eight minutes away, or x1.5 and over an hour): the box
   // says so and points to the star. Only words: nothing pops up, and they wait while there is anything you can pay for. Somebody who
   // was asked and said "Not yet" in this camp has them once a visit at most, for a minute, and then the next pad is back. Who never
   // answered has them for three minutes a visit; then the next pad is back too and the new camp is only the second line
@@ -795,12 +795,12 @@
     var c = money(cashShown);
     if (c !== cashKey) { cashKey = c; $('cash').textContent = c; }
     // the Legacy button under your cash: how far the first one is, then what a new camp would add, pulsing once that
-    // is at least double; with nothing to gain yet it opens the upgrades
-    var lg = core.legacyGain(), lb = core.legacyBoost(), on = W.legacyOn(), ck = [on, lg, Math.round(lb * 20), s.legacy, Math.floor(s.run / D.LEGACY.unit * 100), lang()].join('|');
+    // is at least double or the game says it is time; with nothing to gain yet it opens the upgrades
+    var lg = core.legacyGain(), lb = core.legacyBoost(), on = W.legacyOn(), now = lb >= 1 || core.campTime(), ck = [on, lg, now, Math.round(lb * 20), s.legacy, Math.floor(s.run / D.LEGACY.unit * 100), lang()].join('|');
     if (ck !== chipKey) {
       chipKey = ck; var ch = $('lgChip'); ch.hidden = !on;
       if (on) {
-        ch.classList.toggle('ready', lb >= 1); ch.classList.toggle('some', lg >= 1);
+        ch.classList.toggle('ready', now); ch.classList.toggle('some', lg >= 1);
         $('lgChipT').textContent = lg >= 1 ? t('New camp: ×{x}', { x: mult(1 + lb) }) : s.legacy > 0 ? t('Legacy {n}', { n: T.fmt(s.legacy) }) : t('Legacy {p}%', { p: Math.min(99, Math.floor(s.run / D.LEGACY.unit * 100)) });
       }
     }
