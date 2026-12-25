@@ -57,7 +57,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offse
 #muteBtn.muted .off{display:block}
 
 /* touch controls: two groups (move | actions), each a 2 x 2 grid */
-#touch{position:absolute;inset:0;pointer-events:none}
+#touch{position:absolute;inset:0;pointer-events:none;padding:0 env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)}   /* the padding is only read by computeLayout and placeTouch: how far the notch reaches in */
 #touch .tg{position:absolute;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:8px;pointer-events:none}
 #touch button{pointer-events:auto;touch-action:none;border-radius:16px;border:1px solid rgba(255,255,255,.16);background:rgba(28,38,72,.82);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:700 12px var(--f-u);letter-spacing:.08em;text-transform:uppercase;padding:0;box-shadow:0 4px 0 rgba(0,0,0,.35);-webkit-user-select:none;user-select:none}
 #touch button svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
@@ -615,6 +615,7 @@ const PIECE_RGB=[null,[62,224,198],[255,200,64],[224,100,216],[150,220,70],[255,
 let WR=null;
 function tileFn(c,s,rgb,t){if(!(WR&&WR.tile(c,s,rgb,t,drawTile)))drawTile(c,s,rgb)}
 let VW=0,VH=0,DPR=1,LY=null,isTouch=false;
+const notch=()=>{const c=getComputedStyle($('touch')),n=v=>Math.max(10,parseFloat(v)||0);return[n(c.paddingLeft),n(c.paddingRight)]};   // the touch buttons' distance from each side
 const tiles=[],ghosts=[],sandTiles=[],sandGhosts=[],dangerLines=[],LANE=[],SLANE=[];let whiteTile=null,boardBg=null,backdrop=null,beam=null,WPAD=3;
 function css(rgb,a){return 'rgba('+rgb[0]+','+rgb[1]+','+rgb[2]+','+(a==null?1:a)+')'}
 function shadeRgb(rgb,f){return [Math.max(0,Math.min(255,Math.round(rgb[0]*f))),Math.max(0,Math.min(255,Math.round(rgb[1]*f))),Math.max(0,Math.min(255,Math.round(rgb[2]*f)))]}
@@ -731,7 +732,7 @@ function computeLayout(){
   let ax=10,ay=50,aw=VW-20,ah=VH-60,ctrl=null;
   if(isTouch){
     if(VH>=VW){const ch=Math.round(Math.min(186,Math.max(128,VH*0.2)));ctrl={kind:'bottom',h:ch};ax=6;aw=VW-12;ay=46;ah=VH-46-ch-14}
-    else{const cw=Math.round(Math.min(220,Math.max(150,VW*0.21)));ctrl={kind:'sides',w:cw};ax=cw;aw=VW-2*cw;ay=6;ah=VH-12}
+    else{const cw=Math.round(Math.min(220,Math.max(150,VW*0.21)));const[nl,nr]=notch();ctrl={kind:'sides',w:cw};ax=cw+nl-10;aw=VW-2*cw-nl-nr+20;ay=6;ah=VH-12}
   }
   const UH=20.6,cw=Math.min(aw/21.4,ah/UH),cn=Math.min(aw/14.8,ah/UH);
   const narrow=cn>cw*1.08,cell=Math.max(6,Math.floor(narrow?cn:cw));
@@ -763,9 +764,9 @@ function placeTouch(){
     Object.assign(tl.style,{left:'8px',right:'',bottom:safeB+'px',top:'',width:w+'px',height:h+'px'});
     Object.assign(tr.style,{left:'',right:'8px',bottom:safeB+'px',top:'',width:w+'px',height:h+'px'});
   }else{
-    const w=LY.ctrl.w-18,h=Math.min(176,VH-60);
-    Object.assign(tl.style,{left:'10px',right:'',bottom:safeB+'px',top:'',width:w+'px',height:h+'px'});
-    Object.assign(tr.style,{left:'',right:'10px',bottom:safeB+'px',top:'',width:w+'px',height:h+'px'});
+    const w=LY.ctrl.w-18,h=Math.min(176,VH-60),[nl,nr]=notch();
+    Object.assign(tl.style,{left:nl+'px',right:'',bottom:safeB+'px',top:'',width:w+'px',height:h+'px'});
+    Object.assign(tr.style,{left:'',right:nr+'px',bottom:safeB+'px',top:'',width:w+'px',height:h+'px'});
   }
 }
 function resize(){
