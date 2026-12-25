@@ -275,6 +275,7 @@ body.touch #teach{bottom:auto;top:calc(300px + env(safe-area-inset-top));max-wid
   .panel{padding:16px}
 }
 @media (prefers-reduced-motion:reduce){#toast,#noise .bar i,#teach{transition:none}#alarm.on{animation-duration:.01s;opacity:1}}
+@media (pointer:coarse){#chatbox input,#sGfx{font-size:16px}}   /* under 16 px an iPhone zooms in when you tap the box, and stays zoomed */
 </style>
 </head>
 <body>

@@ -374,6 +374,8 @@ body.touch #ksH{max-width:210px}
   html.rails body{position:fixed;top:0;bottom:0;left:var(--rail);right:var(--rail);width:auto;height:auto;margin:0;transform:translateZ(0);overflow:visible}
   html.rails .rail{display:flex}
 }
+@media (pointer:coarse){.sel{font-size:16px}}   /* under 16 px an iPhone zooms in when you tap the box, and stays zoomed */
+@media (max-width:400px){.roomrow{flex-wrap:wrap}.roomrow .prefix{flex:1 1 100%}.roomrow .btn{flex:1}}   /* small phones: the room code gets a line of its own, so all of it shows */
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="shell-crackers" defer></script>
 <script src="/e63334287a3deaa3/cosmetics.js" defer></script> <!-- switched off (see README): kit.js is only fetched when something needs it -->
