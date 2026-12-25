@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Boostball: bots that play as a team": "Boostball: bots que juegan en equipo",
+    "Boostball": "Boostball",
+    "Bots line up their shots, finish open goals and leave one car back to defend.": "Los bots preparan sus tiros, marcan a puerta vacía y dejan un coche atrás para defender.",
+    "Rookie is gentler, Pro is a real match and All-Star is the toughest yet.": "Novato es más suave, Pro da pelea y Estrella es el más duro hasta ahora.",
+    "Bots no longer get stuck on the goal posts.": "Los bots ya no se quedan atascados en los postes de la portería.",
     "Geometry Run: play with a controller": "Geometry Run: juega con un control",
     "Geometry Run": "Geometry Run",
     "Jump on the beat with a face button or a trigger; the top one restarts": "Salta al ritmo con un botón principal o un gatillo; el de arriba reinicia",

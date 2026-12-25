@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.220.1', title: 'Boostball: bots that play as a team', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'Bots line up their shots, finish open goals and leave one car back to defend.',
+      'Rookie is gentler, Pro is a real match and All-Star is the toughest yet.',
+      'Bots no longer get stuck on the goal posts.']},
     {date: '2026-12-24', version: '2.220', title: 'Geometry Run: play with a controller', kind: 'feature',
      tags: ['Geometry Run'], items: [
       'Jump on the beat with a face button or a trigger; the top one restarts',
