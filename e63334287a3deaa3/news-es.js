@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Home page: move the wind tunnel shapes right up to the words": "Página de inicio: lleva las figuras del túnel de viento hasta las palabras",
+    "The satellite, the car and the chart can now go into the open space beside the buttons and under the name. An invisible box used to stop them well short of it.": "El satélite, el coche y la gráfica ya pueden entrar en el espacio libre junto a los botones y bajo el nombre. Antes una caja invisible los frenaba mucho antes.",
+    "Home page: the most played games and the newest ones, up front": "Página de inicio: los juegos más jugados y los más nuevos, en primer plano",
+    "The six games on the home page are now the four most played (Slipstream, Shell Crackers, Updraft and Chromaflage) and the two newest (Long Hunt and Blitzline).": "Los seis juegos de la página de inicio son ahora los cuatro más jugados (Slipstream, Shell Crackers, Updraft y Chromaflage) y los dos más nuevos (Long Hunt y Blitzline).",
     "Rimshot: calmer with reduced motion": "Rimshot: más calma con movimiento reducido",
     "If your device is set to reduce motion, the arena no longer shakes or flashes on big shots.": "Si tu dispositivo está configurado para reducir el movimiento, la cancha ya no tiembla ni destella con los grandes tiros.",
     "Rimshot": "Rimshot",

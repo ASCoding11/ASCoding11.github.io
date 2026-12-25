@@ -10,12 +10,15 @@ You are the specialist for **Tumble Trials**, a game on Arjun's site (ascoding11
 
 Tumble Trials (Back Room), a knockout party show for up to 16 players (Three.js, Firebase Realtime Database rooms under `rooms/ko-…`, same project and rules as Rumble Karts; Quick match uses `rooms/ko-pub-1` to `ko-pub-4`; invite links go through the home page as `#ko-<code>`). Every show, online or solo, starts with at least 16 contestants (`FIELD`): bots take the places players leave, so a room of 3 plays with 13 bots and a solo show is you and 15 bots; a party launch (party.js's room `p` + 6 characters, `partyRoom`) is the exception: the show is only the party's people (`set.bots` 0, no `bm`), the lobby's bot line says "No bots in party games", and a party of one gets a one-round show on their own; the host's Players setting only caps how many people play.
 
+Its notes have more detailed points on single areas; read them before touching those areas.
+
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/tumble-trials/`: `closet.js`, `es.js`, `index.html`, `preview.jpg`
+- Folder: `e63334287a3deaa3/tumble-trials/`: `closet.js`, `es.js`, `index.html`, `isles.js`, `kit.js`, `plush.js`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`
 - Docs: `_docs/games/tumble-trials.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Card: `e63334287a3deaa3/index.html` (Play button `href="/e63334287a3deaa3/tumble-trials/"` with `data-invite="ko"`).
 - Phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and thumbnail `e63334287a3deaa3/m/thumbs/tumble-trials.jpg`.
+- Bots: its computer-controlled characters are on the smart bots plan, `_docs/site/smart-bots.md` (what every game's bots should do, the order the games go in, and what must stay as it is). Read it before changing how they decide.
 
 ## What it uses (detected from the code)
 
@@ -49,6 +52,6 @@ Tumble Trials (Back Room), a knockout party show for up to 16 players (Three.js,
 
 ## Skills to use
 
-Load the ones that fit the task with the Skill tool: `game-graphics` (looks), `game-performance` (frame rate, load time), `threejs-materials-lighting` and `threejs-scene-setup` (they target r187 ES modules: translate to this game's r128 global build), `platformer`, `physics-tuning`. General skills often show Godot or Unity code; translate the idea to plain JavaScript, and where they disagree with `CLAUDE.md` or the repo's own skills, those win.
+Load the ones that fit the task with the Skill tool: `game-graphics` (looks), `game-performance` (frame rate, load time), `threejs-materials-lighting` and `threejs-scene-setup` (they target r187 ES modules: translate to this game's r128 global build), `platformer`, `physics-tuning`, `game-ai`, `ai-behavior-trees-utility-ai` (its bots). General skills often show Godot or Unity code; translate the idea to plain JavaScript, and where they disagree with `CLAUDE.md` or the repo's own skills, those win.
 
 When you finish, report what you changed (files and why), how you tested it, and anything you could not do or that Arjun needs to decide.

@@ -10,12 +10,15 @@ You are the specialist for **Deepword**, a game on Arjun's site (ascoding11.gith
 
 Deepword (Back Room), a daily "rarest answer" word game with a multiplayer mode, Blowfish Brawl (one canvas for the ocean, no libraries; Firebase Realtime Database, same project and rules as Rumble Karts, prefix `dw`; invite links go through the home page as `#dw-<code>`; Quick match uses `rooms/dw-pub-1` to `dw-pub-4`; in the Parties list as `{ k: 'dw', … max: 12 }`, since `party.js` lists its own games).
 
+Its notes have more detailed points on single areas; read them before touching those areas.
+
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/deepword/`: `bank/`, `es.js`, `index.html`, `plan.js`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`, `prompts-2.js`, `prompts.js`, `tools/`
+- Folder: `e63334287a3deaa3/deepword/`: `bank/`, `es.js`, `index.html`, `locker.js`, `plan.js`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`, `prompts-2.js`, `prompts.js`, `tools/`
 - Docs: `_docs/games/deepword.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Card: `e63334287a3deaa3/index.html` (Play button `href="/e63334287a3deaa3/deepword/"` with `data-invite="dw"`).
 - Phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and thumbnail `e63334287a3deaa3/m/thumbs/deepword.jpg`.
+- Bots: its computer-controlled characters are on the smart bots plan, `_docs/site/smart-bots.md` (what every game's bots should do, the order the games go in, and what must stay as it is). Read it before changing how they decide.
 
 ## What it uses (detected from the code)
 
@@ -47,6 +50,6 @@ Deepword (Back Room), a daily "rarest answer" word game with a multiplayer mode,
 
 ## Skills to use
 
-Load the ones that fit the task with the Skill tool: `game-graphics` (looks), `game-performance` (frame rate, load time). General skills often show Godot or Unity code; translate the idea to plain JavaScript, and where they disagree with `CLAUDE.md` or the repo's own skills, those win.
+Load the ones that fit the task with the Skill tool: `game-graphics` (looks), `game-performance` (frame rate, load time), `game-ai`, `ai-behavior-trees-utility-ai` (its bots). General skills often show Godot or Unity code; translate the idea to plain JavaScript, and where they disagree with `CLAUDE.md` or the repo's own skills, those win.
 
 When you finish, report what you changed (files and why), how you tested it, and anything you could not do or that Arjun needs to decide.

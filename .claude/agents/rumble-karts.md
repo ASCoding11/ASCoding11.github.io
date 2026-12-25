@@ -10,12 +10,15 @@ You are the specialist for **Rumble Karts**, a game on Arjun's site (ascoding11.
 
 Rumble Karts (Back Room), a 3D kart-battle game for up to 12 players (Three.js, Firebase Realtime Database rooms under `rooms/<code>` with no prefix, so any invite code without a two-letter game prefix opens it; same project and rules as the other Back Room games). There is no Quick match: the menu's room code (a random word-number by default, or an invite's) is the room. Rooms hold up to 12 karts (`MAX_ROOM`): a full code says "Room is full"; the plain code `lobby` spreads to `lobby-2` … `lobby-6`. Modes: Classic (most wrecks in 3 minutes), Gun Game (level up through all 14 weapons; the ladder is `GG_LADDER`) and Zone.
 
+Its notes have more detailed points on single areas; read them before touching those areas.
+
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/rumble-karts/`: `es.js`, `garage.js`, `index.html`, `preview.jpg`
+- Folder: `e63334287a3deaa3/rumble-karts/`: `es.js`, `garage.js`, `index.html`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`, `props.js`
 - Docs: `_docs/games/rumble-karts.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Card: `e63334287a3deaa3/index.html` (Play button `href="/e63334287a3deaa3/rumble-karts/"` with `data-invite=""`).
 - Phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and thumbnail `e63334287a3deaa3/m/thumbs/rumble-karts.jpg`.
+- Bots: its computer-controlled characters are on the smart bots plan, `_docs/site/smart-bots.md` (what every game's bots should do, the order the games go in, and what must stay as it is). Read it before changing how they decide.
 
 ## What it uses (detected from the code)
 
@@ -47,6 +50,6 @@ Rumble Karts (Back Room), a 3D kart-battle game for up to 12 players (Three.js, 
 
 ## Skills to use
 
-Load the ones that fit the task with the Skill tool: `game-graphics` (looks), `game-performance` (frame rate, load time), `threejs-materials-lighting` and `threejs-scene-setup` (they target r187 ES modules: translate to this game's r128 global build), `camera-systems`, `game-feel`, `physics-tuning`. General skills often show Godot or Unity code; translate the idea to plain JavaScript, and where they disagree with `CLAUDE.md` or the repo's own skills, those win.
+Load the ones that fit the task with the Skill tool: `game-graphics` (looks), `game-performance` (frame rate, load time), `threejs-materials-lighting` and `threejs-scene-setup` (they target r187 ES modules: translate to this game's r128 global build), `camera-systems`, `game-feel`, `physics-tuning`, `game-ai`, `ai-behavior-trees-utility-ai` (its bots). General skills often show Godot or Unity code; translate the idea to plain JavaScript, and where they disagree with `CLAUDE.md` or the repo's own skills, those win.
 
 When you finish, report what you changed (files and why), how you tested it, and anything you could not do or that Arjun needs to decide.
