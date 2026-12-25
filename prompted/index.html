@@ -250,6 +250,12 @@ details.box>div{padding:0 12px 12px}
 .toast{position:fixed;left:16px;right:16px;bottom:max(20px,env(safe-area-inset-bottom));width:fit-content;margin:0 auto;z-index:60;background:var(--ink);color:var(--ground);border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:14px;max-width:calc(100vw - 32px);font-size:15px;line-height:1.4;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 dialog[open] .toast{bottom:84px}
 .toast button{background:none;border:1px solid currentColor;border-radius:8px;padding:6px 10px;color:inherit;cursor:pointer;font-weight:600;white-space:nowrap}
+/* windows and messages come in with a quick fade and rise, and leave at once */
+@media (prefers-reduced-motion:no-preference){
+  dialog,.toast{transition:opacity .15s ease-out,transform .22s cubic-bezier(.16,1,.3,1)}
+  dialog::backdrop{transition:background-color .18s}
+  @starting-style{dialog[open]{opacity:0;transform:translateY(12px)}dialog[open]::backdrop{background-color:transparent}.toast{opacity:0;transform:translateY(12px)}}
+}
 .how{margin-top:0}
 /* 16px, so an iPhone doesn't zoom the page when you tap in to type (last, to win over the sizes above) */
 @media (pointer:coarse){#edPrompt,#edFrom{font-size:16px}}
