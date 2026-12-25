@@ -29,6 +29,8 @@ Water Under the Bridge
 Oh My God
 Chasing Pavements
 Be the One
+IDGAF
+I Drink Wine
 
 [gem]
 Hometown Glory
@@ -45,7 +47,7 @@ Good in Bed
 Prisoner
 If Only
 Real Groove
-I Drink Wine
+I Drink Wine|drink wine
 Many Shades of Black
 Need You Now
 Hiding My Heart
@@ -54,3 +56,35 @@ If It Hadn't Been for Love
 Why Do You Love Me
 Can't Be Together
 Wild Wild West
+I Can't Make You Love Me
+My Yvonne
+Every Glance
+Be Divine
+My Love
+Love Is Religion
+High, Wild & Free|high wild and free
+For Julian
+Two Hearts
+Can They Hear Us
+Oye Mi Amor
+Levitating|levitate|levitation
+Someone like You|somebody like you
+Don't Start Now|start now|dont start
+Easy on Me|go easy on me
+Set Fire to the Rain|fire to the rain|set fire|set the fire to the rain
+Dance the Night|dance the night away
+Rumour Has It|rumors|rumours|rumors has it
+Rolling in the Deep|roll in the deep|rolling in deep
+Make You Feel My Love|to make you feel my love
+Oh My God|omg
+Turning Tables|turn the tables
+Million Years Ago|a million years ago
+Chasing Pavements|chasing payments
+Blow Your Mind (Mwah)|mwah|blow your mind
+Un Día (One Day)|un dia|one day
+Hello|hello from the other side|hello its me
+
+[drop]
+blow your mind
+un dia
+hometown glory best for last

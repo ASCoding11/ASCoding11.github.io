@@ -82,8 +82,6 @@ underwater hockey
 obstacle course racing
 white water rafting
 
-[deep]
-
 [gem]
 fistball
 cyclocross
@@ -769,5 +767,36 @@ Ferreting
 Pheasant shooting
 Grouse shooting
 Game shooting
-
-[drop]
+basket ball
+gridiron
+golfing
+volley ball
+swim
+ruggers
+lacross
+badmitton
+ping pong
+biking
+jogging
+karatee
+tae kwon do
+hockey on grass
+waterpolo
+pickle ball
+ice figure skating
+triathalon
+marathon running
+dodge ball
+ultimate
+aussie rules
+dart
+e sports
+kayak
+canoe
+sailboarding
+waterskiing
+cheer leading
+artistic swimming
+scuba
+snorkelling
+boogie boarding

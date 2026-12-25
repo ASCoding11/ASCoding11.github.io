@@ -329,7 +329,7 @@
   }
   function board(m, dt) {
     var tl = m.tl, c = tl.nora, v = tl.boat && !tl.boat.dead ? tl.boat : launch(16); tl.berth = null; if (c.mode === 'aboard') return; if (v && far(c.pos, G.player.pos) < 14 && flat(c.pos, v.pos) < 15) tl.berth = v;
-    if (v && !tl.open) { if (G.player.vehicle === v) { ashore(m, v); if (!(G.time < tl.chainT)) { tl.chainT = G.time + 6; RP.emit('sub', 'Radio: It is on its chain. Let Nora see to the lock.', 4, true); } } if (tl.berth && !tl.after && (c.mode === 'come' || c.mode === 'wait') && flat(c.pos, shore(v, c)) < 0.9) { c.mode = 'lock'; c.path = null; once(m, 'lock', function () { say('Nora: A chain, and a lock with four figures. Give me a minute. I am good with figures.', 4); radio(m, 4.2, 'Radio: They have seen the launch. Keep them off her until it opens.', 4, true); }); aim(m, 'Keep them away from Nora', 'She is opening the lock on the launch. Stop anybody who comes for her.'); } return; }
+    if (v && !tl.open) { if (G.player.vehicle === v) { ashore(m, v); if (!(G.time < tl.chainT)) { tl.chainT = G.time + 6; RP.emit('sub', 'Radio: It is on its chain. Let Nora see to the lock.', 4, true); } } if (tl.berth && !tl.after && (c.mode === 'come' || c.mode === 'wait') && flat(c.pos, shore(v, c)) < 0.9) { c.mode = 'lock'; tl.lockAt = v; c.path = null; once(m, 'lock', function () { say('Nora: A chain, and a lock with four figures. Give me a minute. I am good with figures.', 4); radio(m, 4.2, 'Radio: They have seen the launch. Keep them off her until it opens.', 4, true); }); aim(m, 'Keep them away from Nora', 'She is opening the lock on the launch. Stop anybody who comes for her.'); } return; }
     if (v && G.player.vehicle === v && (c.mode === 'held' || c.mode === 'hide')) ashore(m, v);
     if (!v || c.mode !== 'come' && c.mode !== 'wait' || tl.after && (G.player.vehicle !== v || far(tl.after.pos, c.pos) < 3)) return;   // (with you at the wheel she jumps, whoever is behind her)
     var by = flat(c.pos, v.pos), sh = shore(v, c); tl.byT = by < 5.2 ? (tl.byT || 0) + dt : 0;   // (from the edge; from where she is if she can't get there)
@@ -337,7 +337,7 @@
   }
   // four figures, one after another. It stops while she is chased or held, and goes on from where it was
   function lock(m, c, dt) {
-    var tl = m.tl, v = tl.berth || launch(20); if (!v || tl.after) { c.mode = 'come'; c.path = null; return; } halt(c, dt); c.low = true; look(c, v.pos, dt); aside(c, G.player, dt); tl.lock = (tl.lock || 0) + dt; tl.slack = tl.idle = 0;
+    var tl = m.tl, v = tl.lockAt && !tl.lockAt.dead ? tl.lockAt : tl.berth || launch(20); if (!v || tl.after)   /* (her launch, however far you are: you go after the man with the lamp) */ { c.mode = 'come'; c.path = null; return; } halt(c, dt); c.low = true; look(c, v.pos, dt); aside(c, G.player, dt); tl.lock = (tl.lock || 0) + dt; tl.slack = tl.idle = 0;
     tl.sent = tl.sent || 0; if (tl.sent < COMERS.length && tl.lock > COMERS[tl.sent] && send(m)) tl.sent++; tl.lamps = tl.lamps || 0; if (tl.lamps < LAMPS.length && tl.lock > LAMPS[tl.lamps] && !tl.lampMan && lampMan(m)) tl.lamps++;
     if (tl.lock > LOCK * 0.5) once(m, 'half', function () { say('Nora: Two of them. The third is sticking.', 2.4); });
     if (tl.lock > LOCK) { tl.open = true; c.mode = 'come'; c.path = null; RP.Audio.ui('ok'); say('Nora: Open. It was his birthday. It is always his birthday.', 3.4); aim(m, 'Get Nora aboard the launch', m.def.steps[5].sub); }

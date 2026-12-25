@@ -227,6 +227,47 @@
   }
   // Not the shop's, but this is the one file every game loads: sound that comes back after leaving the app.
   var snd = document.createElement('script'); snd.src = BASE + 'soundback.js'; document.head.appendChild(snd);
+  // Also for every game, on touch screens. First in the head and :where(), so any rule a game has of its own wins:
+  //  - two quick taps no longer zoom the page in on an iPhone (pinching still does), and holding a button doesn't pick up its words
+  //  - dragging down in a game doesn't pull the page to refresh, which would end it
+  //  - a button dims under the finger, in place of the browser's grey flash
+  //  - iPhones and iPads: Safari doesn't blow the text up when the phone turns sideways (Android's own text setting is left alone)
+  var tap = document.createElement('style'); tap.textContent = '@media (pointer:coarse){:where(html){touch-action:manipulation;-webkit-tap-highlight-color:transparent}:where(html,body){overscroll-behavior-y:none}' +
+    ':where(button,[role=button]){-webkit-user-select:none;user-select:none}:where(button,[role=button],a.btn):where(:active:not(:disabled)){filter:brightness(.82)}' +
+    '@supports (-webkit-touch-callout:none){:where(html){-webkit-text-size-adjust:100%}}}'; document.head.prepend(tap);
+  // A finger can't hover, so phones leave a button's mouse-over look on after a tap, as if it were still chosen. With no mouse
+  // those looks are taken out: here, once the page is read, and from any style a script adds later.
+  if (window.matchMedia && matchMedia('(hover:none)').matches) {
+    var noHover = function (box) {
+      for (var i = box.cssRules.length - 1; i >= 0; i--) {
+        var r = box.cssRules[i], s = r.selectorText;
+        if (!s) { if (r.cssRules) noHover(r); continue; }
+        if (s.indexOf(':hover') < 0 || /:not\([^)]*:hover/.test(s)) continue;
+        var keep = s.split(/,(?![^(]*\))/).filter(function (x) { return x.indexOf(':hover') < 0; });
+        if (keep.length) r.selectorText = keep.join(','); else box.deleteRule(i);
+      }
+    };
+    var sweep = function (el) { if (el && el.sheet && !el._nh) try { noHover(el.sheet); el._nh = 1; } catch (e) {} };   // (a sheet from another site can't be read)
+    var sweepAll = function () { document.querySelectorAll('style,link[rel=stylesheet]').forEach(sweep); };
+    sweepAll(); document.addEventListener('DOMContentLoaded', sweepAll); window.addEventListener('load', sweepAll);
+    if (window.MutationObserver) new MutationObserver(function (l) { l.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeName === 'STYLE') sweep(n); }); }); }).observe(document.head, { childList: true });
+  }
+  // The bar around a phone's browser takes the game's own background (the one on html) when the game doesn't name a colour,
+  // so a dark game isn't framed in white.
+  document.addEventListener('DOMContentLoaded', function () {
+    var c = getComputedStyle(document.documentElement).backgroundColor, m;
+    if (document.querySelector('meta[name="theme-color"]') || !/^rgb\(/.test(c)) return;
+    m = document.createElement('meta'); m.name = 'theme-color'; m.content = c; document.head.appendChild(m);
+  });
+  // Also for every game: a thumb that starts on a slider and scrolls the page moves the slider first, so sensitivity or volume
+  // changed without the player knowing. When the browser takes the touch over to scroll, the slider goes back.
+  var held = null, heldAt = '';
+  function slider(e) { var r = e.target; return r && r.type === 'range' && e.pointerType === 'touch' ? r : null; }
+  window.addEventListener('pointerdown', function (e) { held = slider(e); if (held) heldAt = held.value; }, true);
+  window.addEventListener('pointercancel', function (e) {
+    var r = slider(e); if (!r || r !== held || r.value === heldAt) return;
+    r.value = heldAt; r.dispatchEvent(new Event('input', { bubbles: true }));
+  }, true);
   // captains.js is only fetched here once the game itself has loaded.
   if (K()) start(); else if (document.readyState === 'complete') boot(); else window.addEventListener('load', boot);
 })();

@@ -91,3 +91,9 @@ picture is retaken. No ads on this page, and nothing is stored. Its parts:
   near the top is static SVG: its body outline is generated from `outline_right` (lines and arcs through the same
   tangent points as `rounded_polygon` in the model, at 5 px per mm with X = 380 + 5x and Y = 215 − 5y), and the
   buttons are placed by hand at the same scale; if `P` changes, redraw both. `preview.jpg` shows the same drawing.
+
+  **On touch screens (December 2026):** a `@media (pointer:coarse)` block at the end of the workbench's styles makes
+  its buttons, part list, sliders and drop-down lists 36 to 44 px tall, and its lists 16 px text, so an iPhone doesn't
+  zoom the page when one is opened. Computers don't get it. The workbench stays dark in Light mode, so its links use
+  the dark theme's orange there. The contents list has a few pixels more between its lines, and Show the code takes a
+  tap above and below its words.

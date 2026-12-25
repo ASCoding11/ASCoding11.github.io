@@ -51,10 +51,6 @@ hebe
 eris
 asclepius
 
-[lure]
-
-[deep]
-
 [gem]
 # Real gods a few players will know: the gentle west wind, the shape-changing old man of the sea, Ares's son
 # Fear, the mother of Apollo and Artemis, the goddess of harmony, the queen of the sea, and the Titaness of justice.
@@ -704,3 +700,22 @@ Pegaeae
 Crinaeae
 Eleionomae
 Seilenoi
+dias
+posidon
+athina
+apollon
+erycina
+deo
+hephaestos
+histia vesta
+kore
+cupid
+gaea
+kronos
+rheia
+ouranos
+helius
+erigeneia
+hecat
+rhamnusia
+nine muses

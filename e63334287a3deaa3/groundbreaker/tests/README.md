@@ -6,6 +6,12 @@ Serve the repo (`python3 -m http.server 8000` from its root), then, from the gam
 - `tests/whole.js` as the steps: a bot plays a chapter from its first second to its end card. It has the same moves as a player but not the same hands, so it shows that a chapter *can* be finished, not that it is fair or fun.
 - `node tests/page.js [picture folder or -] [parts]`: the real page with its own clock, by real touches, about half a minute. What a phone does to a game that
   is being played: leaving the app, a call that stops the sound, the graphics taken away, a notch, a button for every control, a window without a size, a fault.
+- `node tests/speed.js [chapters] [phone|computer] [seconds between]`: a bot plays the chapters while the script time, the picture and the memory are measured every few seconds;
+  it names the slowest moments, and fails if a shader is made in play or if leaving a chapter leaves anything behind. `PORT=` points it at another copy of the site, to compare before and after.
+- `node tests/feel.js`: how it handles, in numbers: from each button to the thing happening, how long and how far to stop, how fast she turns, buttons pressed a moment early, and what a fight
+  may do to her (a handful of chalk is one blow, nobody hits her while she is thrown, whoever is left is marked). Each has its limit. Ten seconds.
+- `node tests/camera.js [chapters] [walls|bot]`: she is stood against walls, on roofs and in the air and the view is swung all the way round, then a bot plays; every frame the camera must
+  be outside every wall, look into none, have nothing between it and her, and have her in the picture (or not draw her, when it is where her head is). About two minutes.
 - `tests/cost.js` as the steps: draw calls, triangles and script time a step.
 - `node tests/es.js`: every string has its Spanish. Run it after changing any words.
 - `python3 tests/sheet.py <prefix> <columns> <width> <names>`: puts pictures side by side.

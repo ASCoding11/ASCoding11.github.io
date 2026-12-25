@@ -106,7 +106,7 @@ const FIREBASE_CONFIG = {
 }
 *{box-sizing:border-box}
 html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;padding-inline:16px;padding-block:0 56px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:0 56px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 ::selection{background:rgba(245,128,37,.32)}
 [hidden]{display:none!important}
 .wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
@@ -223,6 +223,8 @@ input[type=file]:hover::file-selector-button{border-color:var(--ink-3)}
 .msg{min-height:22px;font-size:14px}
 .msg.err{color:var(--down)}
 .msg.ok{color:var(--up)}
+.why{display:none}
+@media (pointer:coarse){.why{display:block;scroll-margin-bottom:12px;font:500 14px/1.4 var(--body);color:var(--down)}} /* phones: why a trade was refused, right under the button that was tapped */
 
 /* account */
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -523,6 +525,7 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
   .toast{animation:toastOut .3s ease-in 3.6s forwards}
   button,button:active:not(:disabled){transition:none;transform:none}
 }
+@media (pointer:coarse){#joinCode,#joinName,#durSel,#qty{font-size:16px}}   /* under 16 px an iPhone zooms in when you tap the box, and stays zoomed */
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1712937102765568"
      crossorigin="anonymous"></script>
@@ -1243,6 +1246,7 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
     const r = btn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
     const f = document.createElement("div"); f.className = "fly " + kind; f.textContent = text;
     f.style.left = x + "px"; f.style.top = y + "px"; document.body.appendChild(f);
+    const half = f.offsetWidth * 0.575 + 6; f.style.left = Math.min(Math.max(x, half), innerWidth - half) + "px"; // keep it on the screen
     setTimeout(() => f.remove(), 1400);
     const colors = kind === "buy" ? ["var(--up)", "#FFD66B", "var(--accent)"] : ["var(--down)", "#FFD66B", "var(--warn)"];
     for (let i = 0; i < 12; i++){
@@ -1255,10 +1259,19 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
     }
   }
 
+  // A phone shows only a few rows of the list, so the message under it is far off the screen: say it at the button too.
+  function why(btn, text){
+    document.querySelectorAll(".why").forEach(e => e.remove());
+    if (!btn || !text) return;
+    const w = document.createElement("div"); w.className = "hint why"; w.textContent = text; w.setAttribute("aria-hidden", "true"); // the message box already reads it out
+    btn.parentNode.appendChild(w); w.scrollIntoView({block: "nearest"}); // does nothing on a computer, where it is hidden
+  }
+  document.addEventListener("input", () => why());
+
   $("mpJump").addEventListener("click", () => { $("mpSection").scrollIntoView({behavior: "smooth"}); setTimeout(() => $("joinCode").focus({preventScroll: true}), 400); });
 
   /* ---------- shared with daily.js ---------- */
-  window.HCE = {money, pct, SFX, toast, tradeFx, lineChart,
+  window.HCE = {money, pct, SFX, toast, tradeFx, why, lineChart,
     hideAll(){ $("landing").hidden = true; $("game").hidden = true; $("clockBox").hidden = true; showNotice(""); },
     showMenu(){ if (code) showGame(); else showLanding(); render && state && render(); }};
 
@@ -1272,7 +1285,9 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
   }
   function showGame(){
     if (window.HCEDaily && window.HCEDaily.isOpen()) return;
+    const first = $("game").hidden;
     $("landing").hidden = true; $("game").hidden = false; $("clockBox").hidden = false;
+    if (first && matchMedia("(pointer:coarse)").matches) window.scrollTo(0, 0); // phones: the Join form is far down the page, the game starts at the top
     $("marketPanel").hidden = false; $("accountPanel").hidden = isHost;
     document.body.classList.toggle("hosting", isHost);
   }
@@ -1813,6 +1828,7 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
       if (old && d.phase === "final" && pseq && pseq !== oseq) playPodium();
       if (old){
         const N = totalRounds();
+        if (d.phase !== old.phase) why();
         if (d.phase === "trading" && old.phase !== "trading"){ toast("TRADING OPEN", rOf(Math.min(d.round + 1, N), N) + ". The clock is running!"); SFX.start(); }
         else if (d.phase === "revealed" && d.round > old.round){ toast(periods() ? rlabel(d.round).toUpperCase() : "YEAR " + d.round, "Results are in. Check the News tab for every story."); SFX.reveal(); }
         if (old.phase === "trading" && d.phase === "locked" && old.endsAt > Date.now() + 400 && tick.endKey !== old.endsAt){ tick.endKey = old.endsAt; SFX.end(); }
@@ -1920,25 +1936,26 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
   /* ---------- trading ---------- */
   async function trade(t, side, btn){
     if (!me || !code) return;
+    const no = text => { say("tradeMsg", text, "err"); why(btn, text); };
     const qty = Math.floor(Number($("qty").value));
-    if (!(qty >= 1)){ say("tradeMsg", "Enter a whole number of shares, 1 or more.", "err"); return; }
-    if (!tradingOpen()){ say("tradeMsg", "Trading is closed. Wait for the host to open the next round.", "err"); return; }
+    if (!(qty >= 1)){ no("Enter a whole number of shares, 1 or more."); return; }
+    if (!tradingOpen()){ no("Trading is closed. Wait for the host to open the next round."); return; }
     const p = state.prices[t];
-    if (preIPO(t)){ say("tradeMsg", labelOf(t) + " isn't public yet. It lists in " + rn(secOf(t).ipo) + ".", "err"); return; }
-    if (!(p > 0)){ say("tradeMsg", labelOf(t) + " is bankrupt and can't be traded.", "err"); return; }
+    if (preIPO(t)){ no(labelOf(t) + " isn't public yet. It lists in " + rn(secOf(t).ipo) + "."); return; }
+    if (!(p > 0)){ no(labelOf(t) + " is bankrupt and can't be traded."); return; }
     const mePos = posOf(me), held = mePos[t] || 0;
     if (side === "sell" && !shortingOn() && qty > Math.max(0, held)){
-      say("tradeMsg", held > 0 ? "Short selling is off in this game. You can sell up to the " + held + " shares of " + labelOf(t) + " you own." : "Short selling is off in this game, so you can only sell shares you own.", "err"); return;
+      no(held > 0 ? "Short selling is off in this game. You can sell up to the " + held + " shares of " + labelOf(t) + " you own." : "Short selling is off in this game, so you can only sell shares you own."); return;
     }
     const res = applyTrade(me, t, side, qty, p);
     const next = res.pos[t] || 0;
     const eq = equityOf(me.cash, mePos, state.prices);
-    if (res.cash < -0.005){ say("tradeMsg", "Not enough cash. You can buy up to " + Math.floor(me.cash / p) + " shares of " + labelOf(t) + ".", "err"); return; }
+    if (res.cash < -0.005){ no("Not enough cash. You can buy up to " + Math.floor(me.cash / p) + " shares of " + labelOf(t) + "."); return; }
     if (shortExposure(res.pos, state.prices) > eq + 0.005){
       const room = Math.max(0, held) + Math.max(0, Math.floor((eq - shortExposure(mePos, state.prices)) / p));
-      say("tradeMsg", "That short is too big for your account. You can sell up to " + room + " shares of " + labelOf(t) + ".", "err"); return;
+      no("That short is too big for your account. You can sell up to " + room + " shares of " + labelOf(t) + "."); return;
     }
-    busy = true; render();
+    busy = true; why(); render();
     const body = {name: me.name, cash: res.cash, pos: res.pos, lots: res.lots, lossBank: res.lossBank, taxPaid: r2((me.taxPaid || 0) + res.tax),
       trades: (me.trades || 0) + 1, joinedAt: me.joinedAt || Date.now(), updatedAt: Date.now()};
     try {
@@ -1952,7 +1969,7 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
       say("tradeMsg", verb + " " + qty + " " + labelOf(t) + " at $" + p.toFixed(2) + "." + extra, "ok");
       tradeFx(btn, verb + " " + qty + " " + labelOf(t), side === "buy" ? "buy" : "sell", $("row-" + t));
       if (side === "buy") SFX.buy(); else SFX.sell();
-    } catch (e){ say("tradeMsg", "The trade didn't go through. Check your connection and try again.", "err"); }
+    } catch (e){ no("The trade didn't go through. Check your connection and try again."); }
     finally { busy = false; render(); }
   }
   $("qty").addEventListener("input", render);

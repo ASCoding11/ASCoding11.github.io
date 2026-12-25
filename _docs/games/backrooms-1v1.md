@@ -30,6 +30,9 @@ for 10 s (a closed tab removes its node at once). A team with nobody left in the
 anyone. Players who join mid-match wait in the lobby or watch until the next one, and dead players watch a living
 teammate (click, or tap Next on a touch screen, for the next one).
 
+**Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
+a game. Online play never pauses.
+
 **Find tags:** once a round's fight has run for 1 minute 30 seconds (`FIND_AT`), every 15 seconds (`FIND_EVERY`) a
 name tag shows over every living player for 2 seconds (`FIND_SHOW`), through walls, with how far away they are, so
 players who can't find each other can; it pops in white, holds in the team colour and blinks out (a plain fade with
@@ -142,10 +145,15 @@ move, jump, shoot / place, aim (Shift and right click), the three guns, reload, 
 each), Edit (G), the arrow keys that look around when the mouse can't be locked, and pause (P; Esc is fixed).
 Clicking to watch the next teammate stays on the left mouse button, and the mouse wheel still switches guns. On
 touch screens it has a move stick, drag-to-look, Fire/Place, Jump, Aim, Reload, Edit and pause buttons, with the
-weapon and build slots as buttons along the top; while you watch, those give way to a Next button, and the lobby,
+weapon and build slots as buttons along the top (a thumb up to 26 px beside the stick counts); while you watch, those give way to a Next button, and the lobby,
 pause and results screens are plain buttons that fit a phone either way up. Each browser is trusted for its own
 health and hits, so it isn't cheat-proof. A test hook (`window.__br`) exists only when `navigator.webdriver` is set
 (its `findShift` moves the find-tag clock forward so a test need not wait a minute and a half).
+
+**Controllers** (`PAD`, through [controls.js](../site/controls.md)): RT shoots or places, LT aims while held (and cancels an edit), A jumps, X reloads
+(or resets an edit), LB wall, B floor, RB ramp (the same one again goes back to the gun), Y the gun you had, then the next one. D-pad up is Edit: held, the
+right stick sweeps the tiles, slower than normal looking, and letting go confirms. A or RT watches the next teammate when you are out. The
+hint line and the build slots show the names on the player's own controller. The mouse is never caught while a controller is in use.
 
 **The look is blocky on purpose:** box people, box guns and plain rooms. Owner decision, December 2026: a more
 detailed version (rounded suits, fitted-out rooms) was tried for a day and taken out again, so don't refine the
@@ -216,3 +224,6 @@ over the network, never words.
 **Phones held sideways (December 2026):** under 520 px tall the start screen is two columns, the title and name
 (`.m-head`, which is `display:contents` everywhere else) on the left and the ways into a match on the right, and the
 result is packed so Rematch and Menu fit. The pause and result screens sit above the gun slots.
+
+**Sideways phones, the top row (December 2026):** up to 900 px wide the health bars are 118 px (they end at 178 px, the score box
+starts at 184) and the slot names have no letter spacing, so SHOTGUN fits its 44 px box. Keep both if the row changes.

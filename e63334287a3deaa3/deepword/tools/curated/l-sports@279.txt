@@ -66,8 +66,6 @@ teqball
 bossaball
 goalball
 
-[deep]
-
 [gem]
 korfball
 fistball
@@ -553,5 +551,21 @@ bandy rink
 candlestick bowling
 flyball
 unicycle hockey
-
-[drop]
+basket ball
+base ball
+gridiron
+ruggers
+soft ball
+lacross
+ping pong
+team handball
+net ball
+pickle ball
+racketball
+squash rackets
+dodge ball
+kick ball
+aussie rules
+unihockey
+bocce ball
+roundnet

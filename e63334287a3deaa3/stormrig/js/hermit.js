@@ -16,7 +16,7 @@
   function Hermit(x, z, o) {
     o = o || {}; Mc.call(this, 'hermit', { scale: o.scale || 1.5, lod: 60, dirt: .75 }); var me = this, s = this.scale; this.kind = 'hermit'; this.o = o; this.hush = !!o.hush; this.hpMax = this.hp = LOSE * SR.diff().hp; this.r = 2.4 * s; this.bound = 5.2 * s; this.phase = 0; this.phases = 3; this.floorAt = function (px, pz) { return W.ground(px, pz, me.pos.y + 1.5, .5).y; };
     this.pos.set(x, W.ground(x, z, 1e3, 0).y, z); this.pp.copy(this.pos); this.yaw = this.pyaw = o.yaw || 0; this.mode = this.hush ? 'sleep' : 'stalk'; this.mt = 0; this.cool = 1.4; this.behind = 0; this.fwd = 0; this.rate = 0; this.open = 0; this.openTo = 0; this.expo = false; this.pit = this.rol = 0; this.liftTo = 0; this.tuck = 0; this.eye = 0; this.rage = 0; this.rings = []; this.nb = 0; this.nbAt = 0; this.front = 0; this.leans = 0; this.jit = 0;
-    this.part('shell', { k: 0 }); this.part('body', { k: 0 }); this.heart = this.part('heart', { weak: 1.5, k: 1, ghost: true }); this.arms = {}; ['l', 'r'].forEach(function (d) { var k = d === 'l' ? 1 : -1; me.part('arm_' + d, { k: 0 }); me.part('fore_' + d, { k: 0 }); me.arms[d] = { side: k, rest: new V3(1.5 * k, 1.5, 3.35), p: new V3(1.5 * k, 1.5, 3.35), to: new V3(1.5 * k, 1.5, 3.35), rate: 5, jaw: .3, jawTo: .3 }; });
+    this.part('shell', { k: 0 }); this.part('body', { k: 0 }); this.heart = this.part('heart', { weak: 1.5, k: 1, ghost: true }); this.arms = {}; ['l', 'r'].forEach(function (d) { var k = d === 'l' ? 1 : -1; me.part('arm_' + d, { k: 0 }); me.part('fore_' + d, { k: 0 }); me.arms[d] = { side: k, rest: new V3(1.5 * k, 1.5, 3.35), p: new V3(1.5 * k, 1.5, 3.35), to: new V3(1.5 * k, 1.5, 3.35), rate: 5, go: 5, jaw: .3, jawTo: .3 }; });
     this.legs = LEG.map(function (n, i) { var k = n[1] === 'l' ? 1 : -1, tip = new V3().fromArray(me.by['tibia' + n].def.tip), piv = me.by['coxa' + n].def.pivot, L; tip.x *= 1.02; L = me.leg(i < 3 ? 0 : 1, function (out) { me.toWorld(out.copy(tip)); out.x += me.vel.x * .16; out.z += me.vel.z * .16; out.y = me.floorAt(out.x, out.z); }, function (px, pz) { return me.floorAt(px, pz); }); L.n = n; L.side = k; L.tip = tip; L.piv = piv; L.a0 = Math.atan2(tip.x - piv.x, tip.z - piv.z); L.hp = L.max = 182 * SR.diff().hp; L.alive = true; L.shown = L.foot.clone();
       L.lo = me.part('tibia' + n, { name: 'leg' + n, weak: 1, k: 1 }); L.lo.leg = L; L.lo.half.x += .12; L.lo.half.z += .2; L.hi = me.part('femur' + n, { name: 'thigh' + n, k: 1 }); L.hi.leg = L; return L; });
     this.live = this.legs.slice(); var U = this.mat.userData.u; U.uGlow.value[0].set(1, .42, .10, 2.2); this.U = U; this.halo = F.halo({ pos: new V3(), s: 2.2, far: .02, col: [5, 1.7, .35], k: 0, flick: .2 }); this.lampH = F.halo({ pos: new V3(), s: .8, far: .014, col: [4, 2.6, 1], k: 1 }); this.beam = F.cone({ pos: this.lampH.pos, dir: new V3(0, 0, 1), len: 17, spread: .26, col: [1.7, 1.15, .5], k: .5 }); this.t = 0; this.stepTo(0); this.legs.forEach(function (L) { me.soft(L, 'foot'); }); for (var q in this.arms) this.soft(this.arms[q], 'p jaw'); this.soft(this, 'tilt open eye'); this.soft(this, 'b', true); this.big = function (p) { return p.name === 'shell' || p.name === 'body'; };
@@ -24,7 +24,8 @@
   Hermit.prototype = Object.create(MP); SR.Hermit = function (x, z, o) { return new Hermit(x, z, o); }; var HP = Hermit.prototype;
   HP.wake = function () { this.hush = false; this.go('stalk'); this.cool = .9; };
   HP.go = function (m) { this.mode = m; this.mt = 0; this.struck = false; };
-  HP.stepTo = function () { this.legs.forEach(function (L) { L.home(L.foot); L.u = 1; }); };
+  // every foot goes to where it belongs, in a step (now: at once)
+  HP.stepTo = function (now) { this.legs.forEach(function (L) { if (now) { L.home(L.foot); L.u = 1; return; } L.from.copy(L.foot); L.home(L.to); L.u = 0; }); };
   function claw(a, x, y, z, rate, jaw) { a.to.set(x * a.side, y, z); a.rate = rate || 6; if (jaw != null) a.jawTo = jaw; }
   function rest(h, rate) { for (var k in h.arms) { var a = h.arms[k]; a.to.copy(a.rest); a.to.y += Math.sin(h.t * 1.9 + a.side) * .07; a.rate = rate || 5; a.jawTo = .25 + .2 * Math.max(0, Math.sin(h.t * 2.6 + a.side * 2)); } }
 
@@ -113,7 +114,8 @@
     // the feet
     var folded = this.tuck > .5 || this.free || this.mode === 'down' || this.mode === 'dead'; if (!folded && this.live.length) this.walk(this.live, dt, { stride: .9 * this.scale * (this.spd > 3.5 ? 1.15 : 1), dur: M.clamp(.40 - .035 * Math.abs(this.spd) - .03 * Math.abs(this.rate), .20, .42), lift: .55 * this.scale, down: function (l) { me.foot(l); } });
     for (i = 0; i < 6; i++) { L = this.legs[i]; if (!L.alive) continue; if (folded) { if (this.mode === 'down' || this.mode === 'dead') { a1.copy(L.tip); a1.x *= 1.16; a1.z *= 1.12; this.toWorld(a1); a1.y = this.floorAt(a1.x, a1.z); } else if (this.free) { a1.copy(L.tip); a1.y = .35 + .3 * Math.sin(this.t * 30 + i * 2); this.toWorld(a1); } else { a1.set(L.side * 1.75, .55, L.tip.z * .62); this.toWorld(a1); a1.y += this.lift; } L.foot.lerp(a1, 1 - Math.exp(-13 * dt)); L.u = 1; } }
-    for (var k in this.arms) { var a = this.arms[k]; a.p.lerp(a.to, 1 - Math.exp(-a.rate * dt)); a.jaw = M.damp(a.jaw, a.jawTo, 16, dt); }
+    // (a.go: how fast an arm is going. Tonnes of iron get under way before they strike)
+    for (var k in this.arms) { var a = this.arms[k]; a.go += (a.rate - a.go) * (1 - Math.exp(-17 * dt)); a.p.lerp(a.to, 1 - Math.exp(-a.go * dt)); a.jaw = M.damp(a.jaw, a.jawTo, 16, dt); }
     // the shock along the floor
     for (i = this.rings.length - 1; i >= 0; i--) { var r = this.rings[i]; r.r += 15 * dt; for (var q = 0, qn = 1 + r.r / 3; q < qn; q++) { var an = Math.random() * 6.283, ca = Math.cos(an), sa = Math.sin(an); a3.set(ca * 6, 1.4, sa * 6); F.puff(r.p.x + ca * r.r, r.p.y + .1, r.p.z + sa * r.r, 1, { s0: .35, s1: 1.3, speed: .8, dir: a3, a: .55, life: .55, col: [.42, .36, .29] }); }   // the dust it throws up runs with it
        if (P && !r.hit) { var pd = Math.hypot(P.pos.x - r.p.x, P.pos.z - r.p.z); if (Math.abs(pd - r.r) < .7) { r.hit = true; if (P.height < .4) this.whack(P, r.dmg * (1 - .5 * r.r / r.max), r.p, 7, 4); else { SR.emit('hopped'); } } } if (r.r > r.max) this.rings.splice(i, 1); }
@@ -205,10 +207,10 @@
   };
   HP.draw = function (al, dt) { if (!this.gone) { this.lead(G.player, dt); this.render(al, dt); } };
   HP.pose = function (al, dt) {
-    var by = this.by, i, L, U = this.U, P = G.player; this.inv.copy(this.group.matrixWorld).invert();
+    var by = this.by, i, L, e = 0, U = this.U, P = G.player; this.inv.copy(this.group.matrixWorld).invert();
     for (i = 0; i < 6; i++) {
       L = this.legs[i]; var cx = by['coxa' + L.n]; if (!L.alive) { var fm = by['femur' + L.n]; fm.rot.setFromAxisAngle(a0.set(0, 0, 1), -L.side * (.75 + .12 * Math.sin(this.t * 9 + i))); if (Math.random() < dt * 5 && this.alive) { this.pt('femur' + L.n, a1.fromArray(fm.def.tip), a2); F.sparks(a2.x, a2.y, a2.z, 0, -1, 0, 3, { speed: 4 }); } continue; }
-      L.shown.lerp(L.foot, 1 - Math.exp(-40 * dt)); if (L.u >= 1 && !this.slide) L.shown.copy(L.foot); a1.copy(L.shown).applyMatrix4(this.inv); cx.turn = M.clamp(M.wrap(Math.atan2(a1.x - L.piv.x, a1.z - L.piv.z) - L.a0), -.75, .75); a2.set(L.side * .55, 1, 0).transformDirection(this.group.matrixWorld); this.reach('femur' + L.n, 'tibia' + L.n, L.shown, a2);
+      L.shown.lerp(L.foot, 1 - Math.exp(-40 * dt)); if (L.u >= 1 && !this.slide && (e = L.shown.distanceToSquared(L.foot)) < .004 || e > 40) L.shown.copy(L.foot); a1.copy(L.shown).applyMatrix4(this.inv); cx.turn = M.clamp(M.wrap(Math.atan2(a1.x - L.piv.x, a1.z - L.piv.z) - L.a0), -.75, .75); a2.set(L.side * .55, 1, 0).transformDirection(this.group.matrixWorld); this.reach('femur' + L.n, 'tibia' + L.n, L.shown, a2);
     }
     for (var k in this.arms) { var a = this.arms[k]; a1.copy(a.p).applyMatrix4(this.group.matrixWorld); a2.set(a.side * .9, 1, -.1).transformDirection(this.group.matrixWorld); this.reach('arm_' + k, 'fore_' + k, a1, a2); by['jawu_' + k].turn = -a.jaw * .55; by['jawd_' + k].turn = a.jaw * .42; }
     by.door_l.turn = 1.9 * this.open + (this.open > .5 ? Math.sin(this.t * 13) * .03 : 0); by.door_r.turn = 1.9 * this.open + (this.open > .5 ? Math.sin(this.t * 11 + 1) * .03 : 0); by.eyes.turn = M.damp(by.eyes.turn, P && this.alive ? M.clamp(this.b, -.7, .7) : 0, 5, dt);

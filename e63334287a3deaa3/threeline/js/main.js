@@ -18,25 +18,27 @@
   function stepScripts(dt) {
     for (var i = 0; i < scripts.length; i++) {
       var s = scripts[i], n = 0, used = false; if (s.done) continue;
-      while (n++ < 20) { var w = s.w; if (typeof w === 'number') { if (used) break; used = true; w -= dt; s.w = w; if (w > 1e-5) break; } else if (typeof w === 'function') { if (!w(dt)) break; } else if (w && w.done === false) break; var r = s.g.next(w); if (r.done) { s.done = true; break; } s.w = r.value == null ? 0 : r.value; if (typeof s.w === 'number' && s.w <= 0) s.w = 1e-6; }
+      while (n++ < 20) { var w = s.w; if (typeof w === 'number') { if (used) break; used = true; w -= dt; s.w = w; if (w > 1e-5) break; } else if (typeof w === 'function') { if (!w(dt)) break; } else if (w && w.done === false) break; var r; try { r = s.g.next(w); } catch (e) { s.done = true; if (s.tag !== 'after') H.stuck = true; throw e; } if (r.done) { s.done = true; break; } s.w = r.value == null ? 0 : r.value; if (typeof s.w === 'number' && s.w <= 0) s.w = 1e-6; }
     }
     scripts = scripts.filter(function (s) { return !s.done; });
   }
 
   // ------------------------------------------------------------------ the loop
-  var last = 0, acc = 0, raf = 0, hudT = 0;
+  // A fault in the middle of play: mostly the next picture goes well again and nobody notices. If none does for a second, or if it was a chapter's own
+  // script that broke (H.stuck: the story would never go on), a page comes up that leads back to the last save point (TL.Menu.jammed)
+  var last = 0, acc = 0, raf = 0, hudT = 0, jam = 0;
   function frame(now) {
-    raf = requestAnimationFrame(frame); var t0 = performance.now(), real = Math.min(.1, (now - last) / 1000 || 0); last = now; if (document.hidden) return; H.real = real; H.fps = M.damp(H.fps, 1 / Math.max(.001, real), 2, real); TL.In.update(real); tick(real); H.ms = M.damp(H.ms, performance.now() - t0, 3, real);
+    raf = requestAnimationFrame(frame); var t0 = performance.now(), real = Math.min(.1, (now - last) / 1000 || 0); last = now; if (document.hidden) return; H.real = real; H.fps = M.damp(H.fps, 1 / Math.max(.001, real), 2, real); var ok = false; try { TL.In.update(real); tick(real); ok = true; } finally { jam = ok && !H.stuck ? Math.max(0, jam - real) : jam + real; if (jam > 1.1) TL.Menu.jammed(); } H.ms = M.damp(H.ms, performance.now() - t0, 3, real);
   }
   function tick(real) {
-    var L = G.level, In = TL.In; if (In.take('pause')) TL.emit('pauseKey'); if (TL.Menu && TL.Menu.frame) TL.Menu.frame(real); if (!L || !G.running) { In.clearEdges(); return; }
+    var L = G.level, In = TL.In; if (In.take('pause')) TL.emit('pauseKey'); if (In.take('objective') && L && G.running && !G.paused && !G.cine) TL.Hud.where(); if (TL.Menu && TL.Menu.frame) TL.Menu.frame(real); if (!L || !G.running) { In.clearEdges(); return; }
     // slow motion eases back by itself; a hitstop all but stops the world for a few frames
     var sc = 1; if (G.paused) sc = 0; else { if (G.slowT > 0) { G.slowT -= real; var u = M.sat(G.slowT / Math.min(.35, G.slowD)); sc = M.lerp(1, G.slowK, M.smooth(u)); } if (G.hit > 0) { G.hit -= real; sc *= .04; } } G.scale = sc;
     var dt = real * sc; if (!G.paused) { TL.Cam.turn(In.look); acc += dt; var n = 0; while (acc >= STEP && n++ < 8) { step(STEP); acc -= STEP; In.clearEdges(); } if (n > 8) acc = 0; }
     draw(acc / STEP, dt, real);
   }
   function step(dt) {
-    var L = G.level, i, l; G.time += dt; if (G.player) G.player.step(dt); for (l = G.actors, i = 0; i < l.length; i++) if (l[i].step && !l[i].gone) l[i].step(dt); if (l.some(gone)) { G.actors = l.filter(kept); G.foes = G.foes.filter(kept); }
+    var L = G.level, i, l; G.time += dt; if (G.player) G.player.step(dt); for (l = G.actors, i = 0; i < l.length; i++) if (l[i].step && !l[i].gone) l[i].step(dt); if (l.some(gone)) { l.forEach(function (a) { if (a.gone && a.dispose) a.dispose(); }); G.actors = l.filter(kept); G.foes = G.foes.filter(kept); }
     if (TL.Kit) TL.Kit.step(dt); if (TL.Foes) TL.Foes.stepLoose(dt); if (TL.Rag) { TL.Rag.keep(); TL.Rag.update(dt); } stepScripts(dt); if (L.step) L.step(dt);
   }
   function gone(a) { return a.gone; } function kept(a) { return !a.gone; }
@@ -49,8 +51,8 @@
 
   // ------------------------------------------------------------------ levels
   H.clear = function () {
-    var L = G.level; G.running = false; TL.stopScripts(); scripts = []; if (L && L.end) L.end(); G.actors.forEach(function (a) { if (a.dispose) a.dispose(); }); if (G.player) G.player.dispose(); G.player = null; G.actors = []; G.foes = []; G.allies = []; if (L && L.root) { R.scene.remove(L.root); L.root.traverse(function (o) { if (o.isMesh || o.isPoints) { if (o.geometry && !o.geometry.userData.keep) o.geometry.dispose(); var m = o.material; if (m && !m.userData.keep) (Array.isArray(m) ? m : [m]).forEach(function (x) { x.dispose(); }); } }); }
-    G.level = null; if (TL.Foes) TL.Foes.clearLoose(); if (TL.Kit) TL.Kit.clear(); if (TL.Street) TL.Street.clear(); TL.City.clear(); TL.FX.clear(); if (TL.Water) TL.Water.clear(); R.setVolume(null); TL.Cam.cine = null; TL.Cam.camMode = null; TL.Cam.trauma = 0; TL.Cam.sideK = null; TL.Cam.distK = 1; R.speed = R.charge = R.low = R.hurt = 0; if (TL.Audio) TL.Audio.clear(); if (R.post) R.post.fin.uniforms.uFade.value = 0;
+    var L = G.level; G.running = false; H.stuck = false; jam = 0; TL.stopScripts(); scripts = []; if (L && L.end) L.end(); G.actors.forEach(function (a) { if (a.dispose) a.dispose(); }); if (G.player) G.player.dispose(); G.player = null; G.actors = []; G.foes = []; G.allies = []; if (L && L.root) { R.scene.remove(L.root); L.root.traverse(function (o) { if (o.isMesh || o.isPoints) { if (o.geometry && !o.geometry.userData.keep) o.geometry.dispose(); var m = o.material; if (m && !m.userData.keep) (Array.isArray(m) ? m : [m]).forEach(function (x) { x.dispose(); }); } }); }
+    G.level = null; if (TL.Foes) TL.Foes.clearLoose(); if (TL.Kit) TL.Kit.clear(); if (TL.Street) TL.Street.clear(); TL.City.clear(); TL.FX.clear(); if (TL.Water) TL.Water.clear(); TL.Cam.cine = null; TL.Cam.camMode = null; TL.Cam.trauma = 0; TL.Cam.sideK = null; TL.Cam.distK = 1; R.speed = R.charge = R.low = R.hurt = 0; if (TL.Audio) TL.Audio.clear(); if (R.post) R.post.fin.uniforms.uFade.value = 0;
   };
   // start(level, options, progress(0..1)): everything it needs is fetched, it is built, its shaders are made, and it begins
   H.start = function (L, opts, prog) {

@@ -77,6 +77,9 @@ Every pattern is drawn on a canvas by the `P` painters (damask and striped wallp
 tatami, shoji and fusuma, rugs, portraits, landscapes and modern paintings, and so on), from a fixed seed so all
 players get the same map. Every room must keep a ceiling.
 
+**Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
+a game. Online play never pauses. While paused in practice `now()` stands still, so the clock on screen does too.
+
 **What you see is not the boxes** (December 2026): `shapes.js` (`window.CFShapes(THREE)`, whose top comment lists
 everything in it) makes the furniture, mouldings and one-off pieces that are drawn, while the plain boxes stay
 exactly as they were for collisions, bot paths, line of sight, the eyedropper and the bots' paint. So a piece of
@@ -116,7 +119,9 @@ and invite links are unchanged. Nothing is stored online between rounds; your na
 settings are saved in the browser under `chroma-…`. Parties can launch it (its row in `GAMES` in `party.js`). On
 touch screens the page adds `touch` to `body`, and the `body.touch` rules at the end of the stylesheet place the
 HUD, the lobby card and the paint studio for phones held upright or sideways (keep them clear of the stick and
-buttons when adding HUD pieces). The lobby card and the paint studio scroll an inner box (`.lb-body`, `.st-body`)
+buttons when adding HUD pieces). On phones the studio shows its tools above the colour square: a swipe on the square
+picks a colour and can't scroll, so anything below it is hard to reach. The Controls lists are swapped for the touch
+buttons. The lobby card and the paint studio scroll an inner box (`.lb-body`, `.st-body`)
 instead of the card itself, because Chrome can leave a blank patch in the 3D view under a scrolling box with a solid
 background. Effects (`splat`, `pellet`, `confetti`, `puff`, all under `fxRoot`) are drawn only on each player's own
 computer and are hidden from the practice bot's eyes (`perceive` hides `fxRoot`), so they can be restyled without
@@ -161,3 +166,6 @@ geometry per item, one shared material); a tool takes the place of the blaster's
 the page's own blaster stays) and a hat replaces the Turkey Week hat, so dressing up adds one draw call at most. It
 has Spanish: its words are in `chromaflage/es.js` (lang.js; map names and the signs inside the maps stay in
 English), with a Language switch in Settings and the pause menu.
+
+**Choice buttons on a touch screen (December 2026):** bots, hide time, rounds and the other rows are 38 px high (`pointer:coarse`); a mouse
+keeps 29.

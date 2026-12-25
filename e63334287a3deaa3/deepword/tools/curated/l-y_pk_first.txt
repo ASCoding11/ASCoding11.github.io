@@ -35,6 +35,34 @@ Zapdos
 Moltres
 Machamp
 --- 30
+Pidgey
+Geodude
+Vulpix
+Caterpie
+Rattata
+Clefairy
+Alakazam
+Abra
+Haunter
+Arcanine
+Cubone
+Butterfree
+Wartortle
+Ivysaur
+Koffing
+Diglett
+Slowpoke
+Ninetales
+Scyther
+Growlithe
+Oddish
+Gastly
+Pidgeot
+Dragonair
+Zubat
+Ekans
+Kadabra
+Machop
 
 [gem]
 Farfetch'd
@@ -43,3 +71,97 @@ Mr. Mime
 Tangela
 Omanyte
 Lickitung
+
+[add]
+Rattata|ratata|ratatta|ratatata
+Raticate|radicate|raticat
+Pidgey|pidgy|pigey|pidgie
+Pidgeot|pigeot|pidgeott
+Pidgeotto|pigeotto|pidgeoto
+Beedrill|beadrill|bedrill|beedril
+Caterpie|catterpie|caterpi|catapie|caterpy
+Butterfree|butter free|butterfry
+Nidoran♀|nidoran male|nidoran m|nidoran boy|male nidoran
+Nidoran♀|nidoran female|nidoran f|nidoran girl|female nidoran
+Clefairy|clefary|cleffairy|clefery|clefarry
+Ninetales|ninetails|nine tails|nintales|nine tales
+Vulpix|vulpex|volpix|vulpics
+Growlithe|growlith|growlife|growlite
+Arcanine|arcanaine|arkanine|arcanin
+Alakazam|alakazaam|alakazan|alacazam|allakazam
+Gastly|ghastly|gastley
+Electabuzz|electrobuzz|electrabuzz|electabuz
+Exeggutor|executor|exegutor|eggsecutor|exegcutor
+Exeggcute|eggsecute|execute|exegcute|exegute
+Cubone|cubon|qubone|cuebone
+Marowak|marawak|marrowak
+Kangaskhan|kangaskan|kangascon|kangaskahn|kangaskon
+Aerodactyl|aerodactil|aerodactal|areodactyl|aerodactyle|aridactyl
+Koffing|coffing|kofing
+Weezing|wheezing|weazing
+Rhyhorn|rihorn|ryhorn|rhihorn|rhinehorn
+Rhydon|rydon|rhidon|ridon
+Dewgong|dugong|dewgon
+Tentacruel|tentacrule|tentacruell
+Diglett|digglet|diglet|diglette
+Primeape|primape|prime ape
+Poliwhirl|polywhirl|poliwirl
+Poliwag|polywag
+Poliwrath|polywrath|poliwraith
+Victreebel|victory bell|victreebell|victribel|victorybell
+Weepinbell|weeping bell|weepinbel
+Bellsprout|belsprout|bellsprowt
+Magnemite|magnimite|magnamite
+Magneton|magnaton
+Farfetch'd|farfetched|farfetch|far fetched
+Doduo|dodo|doduoh
+Cloyster|cloister|cloyester
+Shellder|shelder
+Drowzee|drowsy|drowzy|drowsee
+Krabby|crabby
+Voltorb|voltorbe|voltorp
+Electrode|electroid
+Lickitung|lickatongue|licitung|likitung|lickitongue|lickytongue
+Jynx|jinx|jinks
+Scyther|scyter|sither|syther|scither
+Pinsir|pincer|pinser|pincir
+Tauros|taurus|toros
+Omanyte|omanite|omenite
+Omastar|omnistar|omestar
+Porygon|polygon|porigon|poligon
+Dratini|dratinni|draitini
+Dragonair|dragonaire|dragon air
+Wartortle|war turtle|warturtle|wartortel
+Ivysaur|ivisaur|ivysore
+Bulbasaur|bulbasore
+Blastoise|blastoys
+Wigglytuff|wigglypuff|wigglytough|wigglytuf
+Gyarados|garydos
+Eevee|evee|eve
+Mewtwo|mew 2
+Dragonite|dragonight|dragon night
+Psyduck|sideduck|siduck|psychduck
+Ponyta|ponita
+Pikachu|pikachoo|pica
+Squirtle|squirtal
+Machoke|machoak
+Horsea|horse sea|horsey
+Goldeen|golden|goldine
+Starmie|starmy
+Staryu|star you|starryu
+Mr. Mime|mister mime|mr mine
+Tangela|tangella
+Golem|golum|gollem
+Oddish|odish
+Golbat|gold bat|goldbat
+Spearow|sparrow|spearrow
+Fearow|farrow|fearrow
+Raichu|raichoo
+Muk|muck
+Seel|seal
+Chansey|chancy|chansy|chancey
+Ditto|dito
+Onix|onyx
+Kabutops|kabutop
+Hitmonlee|hitmanlee|hit mon lee
+Hitmonchan|hitmanchan|hit mon chan

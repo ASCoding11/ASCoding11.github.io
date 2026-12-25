@@ -66,6 +66,11 @@ card at the top.
 records (stats.js), ranked rating (elo.js) and sponsor challenges (garage.js) while `QUIZ_ON`, and Quick race
 (public lobbies) is hidden, so a quiz car never meets ordinary players; play time still counts as Slipstream.
 
+**If the game server can't be reached**, Slipstream's messages end "or play Practice"; `setMsg` drops those words in quiz
+mode, because there is no practice here (the shorter lines have their own Spanish in `slipstream/es.js`). The room row
+gets the class `qzRow`: with the "Class board" button added it holds three things, so on an upright phone the room
+code takes a line of its own. The touch buttons list (`.keys.tk`) leaves out BOOST and the ghost.
+
 **Storage** (Firebase Realtime Database, same project and rules as Rumble Karts, nothing changed in the rules): a
 shared set is in its maker's own node `rooms/qz-<code>/players/<uid>` (`n, c, x, z, h, ts` as the rules require,
 `r: 't'`, `k` the number of pieces and `q` the set as JSON,

@@ -85,7 +85,7 @@
     'Lights out. That will make them jumpy, and half blind.': 'Sin luces. Eso los pondrá nerviosos y medio ciegos.',
     'We heard that from the treeline. Coming in!': 'Lo oímos desde la arboleda. ¡Vamos para allá!', 'They are shelling their own compound to get you. Do not stop.': 'Bombardean su propio recinto para darte. No te detengas.',
     'They are on the set. Calling the guns. You have two and a half minutes.': 'Están en la radio. Llaman a los cañones. Tienes dos minutos y medio.',
-    'Guns called: {t}': 'Cañones pedidos: {t}', 'Incoming!': '¡Obuses!', 'Spotted by the searchlight!': '¡Te vio el reflector!', 'The guns found you.': 'Los cañones te encontraron.',
+    'Guns called: {t}': 'Cañones pedidos: {t}', 'Incoming!': '¡Obuses!', 'Spotted by the searchlight!': '¡Te vio el reflector!', 'The clock ran out and the guns found you. Blow up the transmitter and the clock stops.': 'Se acabó el tiempo y los cañones te encontraron. Vuela el transmisor y el reloj se para.',
     'You go back in from your last charge.': 'Vuelves a entrar desde tu última carga.', 'You go back in from the woods.': 'Vuelves a entrar desde el bosque.',
     'The mast is down and the radio is silent. The guns stay blind until dawn.': 'El mástil cayó y la radio calla. Los cañones siguen ciegos hasta el amanecer.',
     // ---- mission 2, Bridge at Dawn
@@ -142,6 +142,7 @@
     'More coming up the south-west street, and the sergeant from the café!': '¡Vienen más por la calle del suroeste, y el sargento del café!',
     'From the east end of the main street! Keep them off him!': '¡Desde el este de la calle mayor! ¡Que no lleguen a él!',
     'Two more up the south-west street, behind him! Clear them!': '¡Dos más por la calle del suroeste, detrás de él! ¡Quítalos de en medio!',
+    'Low on rounds? There is a box of ammunition in the corner of the belfry.': '¿Te quedan pocas balas? Hay una caja de munición en el rincón del campanario.',
     'He is hit! Keep them off him!': '¡Le han dado! ¡Que no lleguen a él!', 'Marcel is down!': '¡Marcel ha caído!', '{name} is down': '{name} ha caído',
     'He is out of the square. The plans are away.': 'Ha salido de la plaza. Los planos ya van de camino.',
     'Mortars! They know where the shots came from. Get down those stairs, now!': '¡Morteros! Saben de dónde salían los disparos. ¡Baja esas escaleras, ya!',

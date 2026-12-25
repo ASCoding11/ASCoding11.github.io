@@ -81,9 +81,6 @@ gueugnon
 arles-avignon
 gazelec ajaccio
 
-[deep]
-# None: every hand-written answer of weight 3 to 5 is on the said list.
-
 [add]
 FC Nancy|fc nancy 1935
 montpellier|so montpellier|stade olympique montpellier
@@ -140,7 +137,7 @@ Laval|stade lavallois
 Tours|tours fc
 Toulon|sporting toulon|sc toulon|sporting toulon var
 Mulhouse|fc mulhouse
-Racing Paris|racing club de paris|racing club de france|matra racing|racing paris 1
+Racing Paris|racing club de paris|racing club de france|matra racing|racing paris 1|racing
 Rouen|fc rouen
 Châteauroux|la berrichonne|lb chateauroux|berrichonne de chateauroux
 Niort|chamois niortais
@@ -162,9 +159,14 @@ AS Aix|aix|aix-en-provence|aix en provence
 Béziers|as beziers|beziers
 Lyon OU|lyon olympique universitaire
 AS Troyes-Savinienne|troyes-savinienne|troyes savinienne
-
-[drop]
-# None: every answer is hand-written.
+Limoges|limoges football|limoges fc
+SR Colmar|colmar
+RC Roubaix
+AC Avignonnais|avignon foot|avignon football
+marseille|olympic marseille
+lyon|olympic lyon
+le havre|havre
+lille|lile
 
 [show]
 # A better name to show for an answer: answer|Shown Name

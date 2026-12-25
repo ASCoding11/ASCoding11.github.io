@@ -71,6 +71,8 @@
     qx = p.x - kx * p.y; qz = p.z - kz * p.y; SH.forEach(function (s) { s.i0 = slide(s.i0, qx / s.w); s.j0 = slide(s.j0, qz / s.w); s.qx = qx; s.qz = qz; });
   };
 
+  SM.repaint = function () { if (SH) SH.forEach(function (s) { s.have.fill(-1); s.new = true; }); };   // (R.repaint)
+
   // ------------------------------------------------------------------ drawing
   // a box slid down along the rays: does it touch this square?
   function meets(b, x0, z0, x1, z1) {

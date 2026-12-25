@@ -217,8 +217,22 @@
     // Pictures for the tabs next to the open one, fetched while nothing else is happening, so they're ready when you
     // swipe or tap across (the page's own pictures only load once their tab shows). Only once the page itself has
     // finished loading, and never with Data Saver on or on a slow connection: they'd hold up the pictures you can see.
+    // Nor while the bar is more than a screen from the window (nearBy): on the phone page it starts far below, and
+    // half a megabyte of pictures went to people who never scrolled that far or had a game open over the page.
+    var near = !window.IntersectionObserver;
+    function nearBy() {
+      if (near) { later(preload); return; }
+      var io, seen = function (es) {
+        near = es[es.length - 1].isIntersecting;   // where it is now: it can start high up and be pushed down as the page is built
+        if (near) later(preload);
+      };
+      // measured from this page's own window: inside the home page's frame the margin wouldn't count otherwise
+      try { io = new IntersectionObserver(seen, { root: document, rootMargin: '100% 0px' }); }
+      catch (e) { io = new IntersectionObserver(seen, { rootMargin: '100% 0px' }); }
+      io.observe(nav);
+    }
     function preload() {
-      if (drag || busy) return;
+      if (drag || busy || !near) return;
       if (document.readyState !== 'complete') { addEventListener('load', function () { later(preload); }, { once: true }); return; }
       var c = navigator.connection;
       if (c && (c.saveData || /^(slow-2g|2g|3g)$/.test(c.effectiveType || ''))) return;
@@ -366,7 +380,7 @@
         }, 140);
       }, { passive: true });
       nav.addEventListener('brtabs:change', function () { later(preload); });
-      later(preload);
+      nearBy();
     }
     // .gs-stuck while the bar is stuck to the top of the window (kit.css)
     var sq = 0;

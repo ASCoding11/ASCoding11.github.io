@@ -67,7 +67,7 @@
   function counts() {
     var t = now(), c = {};
     Object.keys(raw || {}).forEach(function (u) {
-      var v = raw[u]; if (!v || typeof v.g !== 'string' || !GAMES[v.g]) return;
+      var v = raw[u]; if (!v || typeof v.g !== 'string' || !Object.prototype.hasOwnProperty.call(GAMES, v.g)) return;
       var ts = +v.ts; if (!(ts > t - FRESH)) return;
       var d = GAMES[v.g][0]; c[d] = (c[d] || 0) + 1;
     });

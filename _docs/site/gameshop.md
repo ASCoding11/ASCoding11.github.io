@@ -18,6 +18,20 @@ same in every game.
   `data-locker` is the button "Wear it" presses. The comment at the top of the file lists the rest.
 - **It also fetches `soundback.js`** (see [soundback.md](soundback.md)), because it is the one file every game loads. That has
   nothing to do with the shop and runs for everyone.
+- **And on touch screens it stops a double tap from zooming the page** (iPhone Safari; pinching still zooms) and a long
+  press on a button from picking up its words. It is one small `<style>` put first in the head with `:where()`, so any
+  `touch-action` or `user-select` a game sets itself wins.
+- **The rest of the phone feel is in the same place (December 2026).** The same `<style>` dims a button while it is pressed
+  (`:active`, in place of the browser's grey flash), stops a drag down from pulling the page to refresh in the middle of a
+  game, and on iPhones and iPads keeps Safari from enlarging text sideways (only there, so Android's own text size setting
+  still works). A finger can't hover, so on a device without a mouse the script takes the `:hover` looks out of every
+  stylesheet, also of a `<style>` a script adds later: a button no longer looks chosen after a tap. Never make something
+  open or show only on `:hover`. A computer keeps every rule. A game's own pressed look, or its own
+  `overscroll-behavior`, still wins. A game without a `theme-color` tag gets one from the
+  background on `html`, so the bar around a phone's browser matches it.
+- **And it keeps sliders still while scrolling**, for the same reason: a thumb that lands on a slider and scrolls the page
+  used to change the setting (Chrome moves the slider before it knows it's a scroll). On `pointercancel` the slider gets
+  its value back and an `input` event, so the game hears about it.
 - **Nobody picks the look they get (owners' rule, December 2026).** Everything worn, in every game, comes out of a
   drop, by chance. Buying is still easy (a drop is two taps, from $0.29), getting everything is not. Bought
   directly, because they are not looks: the tycoons' game passes, cash and boosts, and Golf Tour's XP packs (not on

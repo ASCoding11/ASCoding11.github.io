@@ -220,7 +220,12 @@ side of the line the fight is on), Quick match and rooms. Keys are rebindable in
 with F, Space or K, attack with G or L: a key for each on either hand); P or Esc pauses, M mutes. Touch screens get
 left/right on one side and sword up, sword down (hold it to crouch), jump and attack on the other (under the picture
 upright, beside it sideways), hidden once the match is over; local 2P and the tournament's two-person matches need a
-keyboard. Music and sound are chip voices made in the page (pulse waves, triangle and a shift-register noise): a pad
+keyboard or two gamepads. Controllers go through [controls.js](../site/controls.md) (`PAD`): `pollPads` turns each player's own (`PAD.seat`)
+into the same bits as the keys, the shared script does the menus, `pracMoves` names its buttons, and pulling one out pauses. `onePhone()` says when there is only the screen to play on (touch, no mouse, no key pressed
+yet, fewer than two gamepads) and sets `body.phone`: Local 2 players then stays on the menu and says why, a new
+tournament starts with one person and three bots, a list with two people (a saved one too, which is left as it was)
+says so under the names and isn't drawn, and the pause panel and How to play list the touch buttons instead of the
+keys. A phone held sideways shows the five ways to play first, under a small logo. Music and sound are chip voices made in the page (pulse waves, triangle and a shift-register noise): a pad
 arpeggio and bass always, a duel layer that rises as the two close in, a run layer (drums and an arpeggio lead)
 while someone has a clear run, and a bright line in the last two stages. Menus use the Silkscreen and Pixelify Sans
 fonts from Google Fonts (falling back to monospace) and square, hard-shadowed panels; the logo is drawn with the

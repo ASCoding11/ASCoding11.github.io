@@ -6,6 +6,7 @@
   if (SR.test) SR.Main.go = function () {}; else window.LoadScreen.step('Lighting the lamp');
   try { SR.R.init(cv); } catch (e) { fail(e); return; }
   document.body.classList.toggle('touch', SR.touch); SR.Touch.init($('touch')); SR.In.init(cv); SR.Hud.init($('hud')); SR.Menu.init($('screens'));
+  SR.R.watchLoss(cv, SR.Menu.lost);
   function sound() { SR.Audio.init(); } ['pointerdown', 'keydown', 'touchend'].forEach(function (e) { window.addEventListener(e, sound, { passive: true }); });
   document.addEventListener('visibilitychange', function () { if (SR.Audio.ok) SR.Audio.hold(document.hidden || SR.G.paused && /^(pause|ready|set|ctl|jam)$/.test(SR.Menu.at)); });
   window.addEventListener('error', function (e) { __sr.err = (e.error && e.error.stack) || e.message; });

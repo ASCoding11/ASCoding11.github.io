@@ -68,9 +68,11 @@ with Python's Pillow: `im = Image.open(f).convert('RGB')`, then
 `im.save('preview-1920.webp', quality=85, method=6)`). The Engineering
 tiles give a phone the 1280 copy outright (their first `<source media>`; at least two dots per pixel there), because
 their `sizes` alone made it fetch the full-size one. Only the first preview (Hype Cycle Exchange) comes with the
-page: the other three (their addresses in `data-src` and `data-srcset`) and the Engineering pictures load once the
-page has finished loading and the browser has a quiet moment, or at once when a row or the tab bar is pointed at, so
-on a slow connection the first screen gets the connection to itself. *Experiments* lists our other sites (Movi,
+page. The others (their addresses in `data-src` and `data-srcset`) load one ahead of their turn while the preview steps
+along on screen, or all at once when a mouse points at the list. The Engineering pictures load once the page has
+finished loading and the panels are on screen, or at once when the tab bar is pointed at or touched. So on a slow
+connection the first screen gets the connection to itself, and a visitor who taps straight through to Games never
+downloads about 670 KB of project pictures (they all loaded in idle moments until December 2026). *Experiments* lists our other sites (Movi,
 GeoHistory, Where Have You Been?, The Pantry and Avenue & Me) as plain links to their own addresses
 (`ngcoding10.github.io/…` and `avenue-and-me.pages.dev`). They live in their own repos and nothing of them is hosted
 here, so updating one needs no change on this site; to add one, copy a row in `.sites-list`. Avenue & Me only opens

@@ -58,6 +58,9 @@ green/purple, red/teal, yellow/violet or pink/cyan (each pair checked under simu
 everyone sees the host's pick. Settings and garage are saved only in the browser under `boostball-` keys (`teams`,
 `marker`, `gfx`, `name`, `body`, `accent`, …; `kit` only with the garage switch on, see Kit below).
 
+**Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
+a game. Online play never pauses. While paused against bots `nowMs()` stands still, so the scoreboard does too.
+
 **Look:** since December 2026 the three public cars and every wheel come from the shared car maker
 (`../modelkit.js`, then `../carkit.js`, loaded after `autores.js`; `MK.linear=false`, because this page's colours go
 straight to the screen). Comet, Viper and Brick are rounded shapes built in the page by `loft()` (since 24 December
@@ -65,8 +68,25 @@ straight to the screen). Comet, Viper and Brick are rounded shapes built in the 
 painted body, the glass and the roof, `wing` or `bar` the extras, `wheels` says where the wheels are drawn, and
 `carParts(body, gloss)` builds it once and keeps it in `SHARED_G` (which the dispose code skips): one shape per
 material (paint, accent, glass, trim, headlights, tail lights), so the team colour, the accent and the decals still
-go on as separate materials and a car is about 11,600 triangles with its wheels. `JET_Y` is how high the boost
-nozzle at the back sits; the boost flame and its glow start there. All three still fill the one hitbox.
+go on as separate materials and a car is about 11,700 triangles with its wheels. `panel` puts an accent patch on the
+painted roof (Brick). Every body, public or hidden, has a boost nozzle: `jet` is its height and the z of its back
+end, and the flame, its glow, the plain trail and the kit's trails all start there (`m.jet` on a built car).
+
+**What keeps the cars right** (gone over body by body in December 2026; `tests/cars.js` measures all of it): the
+wheel from `../carkit.js` comes with the rim and dark parts of its -x face wound inside out, so the page mirrors the
+good half onto it (`bothFaces`; other games that use `MK.wheel` still have the fault). The team's paint has to
+outweigh the accent colour from every side, or a violet car with yellow accents reads as the yellow team, so roof
+accents are panels, not whole roofs. The boost covers what is behind it instead of adding light to it, because added
+over the bright pitch every team's boost came out white: the flame (`flameGeo`) and its glow are ordinary
+transparent colour, and the last argument of `emit` (`cover`) does the same for the trail's particles, which share one
+draw with the additive ones (the alpha sent is minus for cover). The cars' light glows are tested against the depth
+.6 nearer (`glowNear`) so a bumper or the ground does not cut them in a straight line; a body with two tail lamps
+gives how far out they are as the sixth number of `glow` and gets one low wide glow over both. Bodies with mudguards
+show only `give` (a quarter) of the landing squash, or the tyres come up through them. The front wheels turn .4 rad
+at most when drawn; further, and the body shows through them. Other players' front wheels turn too, worked out from
+how fast the car is turning (`c.tw`) and its speed, the other way round in reverse. Skid marks and their smoke start
+under the body's own rear wheels. Two flat parts must not end at the same height or depth where both can be seen: at
+least .005 apart, or they flicker.
 
 **Hidden garage:** twelve more bodies are finished but not offered yet: Boulder (lifted truck), Glide (aero coupe),
 Pip (little hatch), Sliver (wedge), Growler (long-bonnet coupe), Bounce (open buggy), Gravel (rally hatch), Hauler
@@ -83,10 +103,10 @@ the switch the picker, the saved choice, the bots and what is sent are as before
 
 **The one line that makes them public for everyone is `const GARAGE_PUBLIC=false;`: change it to `true`.** They are
 looks only: nothing in the physics reads `body`, so every body has the one hitbox, weight and handling. Some stand a
-little outside the box, about as far as the first three do (those reach 1.32 to 1.39 forward, up to 1.47 back with
-their rocket nozzle, 0.97 to 1.07 sideways with their mirrors and up to 0.88 up): Rhino's ram and Boulder's bull bar
-reach 1.4, Needle's front wing 1.37, the big tyres 1.02 to 1.05 sideways, Loaf's roof rails 0.94 up; Needle's body
-is much lower and narrower than the box (its wheels and wings fill the corners) and Pip is 0.05 short at each end.
+little outside the box, about as far as the first three do (those reach 1.25 to 1.29 forward, up to 1.37 back with
+their rocket nozzle, 0.94 to 0.96 sideways with their wheels and up to 0.80 up): Rhino's ram and Boulder's bull bar
+reach 1.36 to 1.39, Needle's front wing 1.37, the big tyres 1.0 sideways, Loaf's roof rails 0.86 up (nothing is taller);
+Needle's body is much lower and narrower than the box (its wheels and wings fill the corners).
 Online a body travels as its id (`bd` in the player node, and in the host's `bh` row for bots): a new page draws any
 id it knows whatever its own switch says, an id it does not know draws as Comet (`bodyId`), and a page from before
 this change draws ids above 2 as Brick. So add new bodies at the end and never reorder them. A garage body is a row
@@ -95,7 +115,7 @@ flat panels with soft creases), `k.patch` (a thin skin on a loft's surface, for 
 `k.box`, `k.cyl`, `k.tube` (cages, bull bars), `k.arch` (mudguards), in the materials `k.B` paint, `k.G` glass,
 `k.A` accent, `k.H` and `k.T` lights, or a plain colour number for trim (all trim is one vertex-coloured material,
 so a body is at most six meshes however many colours it has, the same as the first three); `wheels` gives each
-wheel's place, size and width (drawing only) and `glow` where the light glows sit on Pretty. To add one: a row at
+wheel's place, size and width (drawing only), `glow` where the light glows sit on Pretty and `jet` its boost nozzle. To add one: a row at
 the end of `BODY_SHAPES`, a name at the same place in `BODIES`, keep it within about 0.86 wide and 1.3 long from the
 middle, and check its cost against the other garage bodies (16 to 18 draw calls and about 9,300 to 11,500 triangles
 each, the four wheels included).
@@ -615,3 +635,9 @@ the browser can. Pressing Play ends it early. `AutoRes.hold` keeps those busy fr
 - **Draw calls**: the 34 pads are three meshes and six orbs (`padTops`: a used small pad darkens its own stretch of
   the vertex colours), and an ordinary wheel is one mesh (`wheelOne`); kit wheels keep their three parts, each with
   its own material.
+
+**Touch layout of the match screen:** `#feed` (goals, saves, quick chat) goes down the left under the pause button on
+touch, three rows at most (two on a very short screen), because on the right it lay over the score, the clock and the
+boost dial; computers keep it top right. On a sideways phone (`max-height:420px`) the boost dial sits in the top right
+corner and shrinks with the height (`calc(100% - 242px)`), so the Boost button never covers the number. Upright, the
+"Waiting for players" line wraps below the hint, and in the results table the MVP tag may drop to a second line.

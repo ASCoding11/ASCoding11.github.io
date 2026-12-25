@@ -70,8 +70,6 @@ garmisch-partenkirchen
 palisades tahoe
 denver
 
-[deep]
-
 [add]
 # ---- picked to host
 Denver|denver colorado
@@ -281,3 +279,5 @@ Hadleigh
 Élancourt|elancourt
 Vaires-sur-Marne|vaires sur marne
 Pomona
+nagano|nagona
+grenoble|grenobel

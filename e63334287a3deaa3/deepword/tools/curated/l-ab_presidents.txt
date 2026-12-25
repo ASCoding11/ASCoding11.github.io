@@ -47,15 +47,11 @@ harrison
 garfield
 coolidge
 
-[lure]
-
 [gem]
 # The forgotten run before and after the Civil War: real presidents almost nobody can name.
 fillmore
 pierce
 arthur
-
-[deep]
 
 [add]
 # ---- every common way of naming each president, oldest first
@@ -99,6 +95,20 @@ clinton|president clinton|president bill clinton|william jefferson clinton|clint
 obama|barack h obama|barrack obama|barak obama|president obama|obama barack|barack hussein obama|barack hussein obama ii|president barack obama|barack|barrack|barak|barack obama ii|barack obama jr|obamma|barack obamma|obma|barac obama|barck obama|b obama|barry obama|barack h obama ii|barrak obama|barrack hussein obama|brack obama|barock obama
 trump|donald j trump|donald john trump|president trump|president donald trump|the donald|donald|trump donald|donald trump sr|donald j trump sr|d trump|don trump|donald trumph|trumph|donald tromp|tromp|djt|d j trump|donald j|donal trump|donlad trump|donold trump|potus 47|potus 45|45th president|47th president|donald trunp|trunp
 biden|joseph biden|joseph r biden|joe biden jr|president biden|president joe biden|joseph r biden jr|biden joe|joe|joseph robinette biden|joe bidan|bidan|jo biden|joe byden|byden|joey biden|j biden|joseph biden jr|jrb|joe r biden|potus 46|46th president|joe bidden|bidden|joe bieden|bieden
+Lincoln|abraham
+Clinton|bill
+Bush|w|dubya bush|the first bush
+Biden|uncle joe
+Taylor|zachary
+Fillmore|millard
+Pierce|president franklin pearce
+Buchanan|buchannon|james buchannon
+Van Buren|martin
+Hayes|hayse|haze
+Coolidge|coolage|cooliage
+McKinley|mckinlay|mackinly
+Eisenhower|eisenhover|dwight eisenhower ike
+Jefferson|thomas
 
 [drop]
 # "jerry nixon" is not a name anyone uses for Gerald Ford.

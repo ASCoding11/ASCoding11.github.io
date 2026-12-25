@@ -248,8 +248,10 @@ body.touch #edHelp{display:none}
   .card{padding:16px 14px}
   .logo h1{font-size:34px}
   #edName{width:120px}
+  body.touch #edMsg{top:calc(max(8px,env(safe-area-inset-top)) + 92px)}   /* below the second row of buttons */
   #edTop .btn.sm{padding:5px 8px}
 }
+@media (max-width:380px){body.touch #edMsg{top:calc(max(8px,env(safe-area-inset-top)) + 128px)}}   /* three rows there */
 @media (max-width:540px){
   #timer{top:calc(max(12px,env(safe-area-inset-top)) + 52px)}
   #cpBox{top:calc(max(12px,env(safe-area-inset-top)) + 92px)}
@@ -262,6 +264,7 @@ body.touch #edHelp{display:none}
   #edTools{gap:5px}#edTools .ib{width:40px;height:40px}
   #banner{font-size:48px}
 }
+@media (pointer:coarse){#edTheme,input.nm,#mCode,#rvCmp{font-size:16px}}   /* under 16 px an iPhone zooms in when you tap the box, and stays zoomed */
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="rampline" defer></script>
 <script src="/e63334287a3deaa3/avatar.js" defer></script>
@@ -455,7 +458,7 @@ body.touch #edHelp{display:none}
   </section>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
 <script src="../autores.js"></script>
 <script src="../modelkit.js"></script> <!-- the cars, trees and rocks (see README) -->
 <script src="../carkit.js"></script>
@@ -2066,7 +2069,7 @@ function showResults(){
   $('resSub').textContent=(bi>=0?(bi+1)+'. ':'')+(G.track.name||'Untitled')+(G.test?' · test drive':'');
   $('resTime').textContent=fmt(r.ms);
   const d=$('resDelta');
-  if(!r.clean){d.textContent='Not counted: you went back to a checkpoint. Press R for a clean run.';d.className='delta behind'}
+  if(!r.clean){d.textContent=noKeys('Not counted: you went back to a checkpoint. Press R for a clean run.');d.className='delta behind'}
   else if(r.old){const dd=r.ms-r.old.t;d.textContent=fmtD(dd)+' against your best ('+fmt(r.old.t)+')';d.className='delta '+(dd<=0?'ahead':'behind')}
   else{d.textContent=r.valid||bi>=0?'Your first time on this track.':'Times count once the track checks out (one start, one finish, all joined).';d.className='delta'}
   const md=$('resMedals');md.textContent='';
@@ -2077,7 +2080,7 @@ function showResults(){
   const sp=$('resSplits');sp.textContent='';r.sp.forEach((t,k)=>{const s=document.createElement('span');s.textContent='CP'+(k+1)+' '+fmt(t);sp.appendChild(s)});
   const bb=$('resBtns');bb.textContent='';
   const add=(t,c,f)=>{const e=document.createElement('button');e.type='button';e.className='btn '+c;e.textContent=t;e.addEventListener('click',()=>{sfx.click();f()});bb.appendChild(e);return e};
-  add('Retry (R)','big mint',()=>restart(false));
+  add(noKeys('Retry (R)'),'big mint',()=>restart(false));
   if(r.g){const rec=tagRec(RL.decInputs(r.g,72000,2),r.v);if(rec)add('Watch replay','alt',()=>openReplay({B:G.B,key:G.key,name:G.track.name,runs:[{name:'You',rec,col:gar.col,car:gar.car}]}))}
   if(G.test)add('Back to the builder','alt',backToEditor);
   else if(bi>=0&&bi<TRACKS.length-1)add('Next track: '+TRACKS[bi+1].name,'coral',()=>startRace(builtinTrack(bi+1),TRACKS[bi+1].id,bi+1,false));
@@ -2256,6 +2259,8 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){releaseAll
 function toggleMute(){set.mute=!set.mute;if(set.mute===false&&set.vol<=0)set.vol=.5;saveSet();applyVol();syncVol()}
 
 // ---------- touch ----------
+// On a touch screen the words name no keys: the buttons beside them do the same.
+const noKeys=t=>touchUI?t.replace(/ \([A-Z]\)/g,'').replace('Press R','Retry'):t;
 function setTouchUI(on){touchUI=on;document.body.classList.toggle('touch',on);$('touchNote').hidden=!on}
 addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&!touchUI)setTouchUI(true)},true);
 {
@@ -2530,7 +2535,7 @@ function edPlace(){
   if(ED.del){if(ED.hover!=null)edDelete(ED.hover);return}
   if(ED.tool==='sel'&&!ED.paste){edToggleSel(ED.hover,ED.shiftSel);return}
   const list=edCandidates();if(!list)return;
-  if(!edCanPlace(list)){edMsg(ED.paste?'Those pieces don\'t fit there. Move, raise (E) or turn (R) them.':'Something is already there. Raise it (E), turn it (R) or delete the other piece.','err');sfx.del();return}
+  if(!edCanPlace(list)){edMsg(noKeys(ED.paste?'Those pieces don\'t fit there. Move, raise (E) or turn (R) them.':'Something is already there. Raise it (E), turn it (R) or delete the other piece.'),'err');sfx.del();return}
   if(ED.track.pieces.length+list.length>1500){edMsg('That\'s the most pieces a track can have (1500).','err');return}
   if(!ED.paste||!ED.paste.moving)edPush();
   const start=ED.track.pieces.length;ED.track.pieces.push(...list);
@@ -2742,7 +2747,7 @@ const Online={
     await this.init();
     const cached=this.boards[key];if(cached&&Date.now()-cached.at<20000){if(onRow)onRow(cached.rows);return cached.rows}
     const snap=await withTimeout(this.ref('b'+RL.PHYS_V+'-'+key).once('value'),15000);const list=[];
-    snap.forEach(c=>{const v=c.val();if(!v||typeof v!=='object')return;const t=Math.round(+v.t);if(!(t>=3000&&t<=600000))return;
+    snap.forEach(c=>{const v=c.val();if(!v||typeof v!=='object'||typeof v.t!=='number')return;const t=Math.round(v.t);if(!(t>=3000&&t<=600000))return;
       list.push({uid:c.key,n:nf(v.n).slice(0,14)||'Racer',t,k:[0,1,2].includes(v.k)?v.k:0,p:clamp(v.p|0,0,7),lk:lkOf(v.lk),me:c.key===this.uid})});
     if(list.some(e=>e.lk))gxLoad(); // someone on it wears something from the hidden garage: fetch what draws it
     list.sort((a,b)=>a.t-b.t||(a.uid<b.uid?-1:1));

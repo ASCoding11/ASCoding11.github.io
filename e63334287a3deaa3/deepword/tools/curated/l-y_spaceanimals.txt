@@ -51,7 +51,7 @@ Hare|lepus
 Phoenix
 Pegasus|winged horse
 Sea monster|cetus
-Great dog|big dog|canis major
+Great dog|big dog|canis major|dog star|sirius|greater dog
 Great bear|big bear|ursa major
 Owl|noctua
 Reindeer|rangifer
@@ -60,14 +60,13 @@ Tiger|white tiger
 Azure dragon
 Black tortoise
 Vermilion bird
-Serpent|serpens
 Ham|ham the chimp
 Enos
 Belka
 Strelka
 Able|miss able
 Baker|miss baker
-Albert II
+Albert II|albert
 Gordo
 Arabella
 Anita
@@ -102,4 +101,34 @@ Owl cluster
 Whale galaxy
 Mice galaxies
 Dragonfly 44
-Black widow pulsar
+Black widow pulsar|black widow
+Dolphinfish|mahi mahi|dolphin fish
+Guppy
+Ladybug|ladybird|lady bug
+Aphid
+Hornet|oriental hornet
+Emu|emu in the sky
+Llama
+Rotifer
+Nefertiti
+Sam|sam the monkey
+Hector|hector the rat
+Insect|bug
+Mouse|mice
+Roundworm|worm
+Brine shrimp|sea monkey|shrimp
+Oyster toadfish|toadfish
+Rhesus monkey|macaque
+Bird of paradise|bird
+Wild duck cluster|duck
+Swordtail|swordtail fish
+Butterfly|caterpillar
+Golden orb weaver|golden orb spider
+Russian tortoise|horsefield tortoise
+Beetle|flour beetle
+Centaur|sagittarius
+Dog|stray dog
+Chimpanzee|ape
+Water flea|daphnia
+Tardigrade|moss piglet
+Snake|serpent

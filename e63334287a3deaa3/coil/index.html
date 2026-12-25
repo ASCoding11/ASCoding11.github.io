@@ -40,7 +40,7 @@
 html,body{height:100%;margin:0;overflow:hidden;background:var(--night);color:var(--ink)}
 body{font-family:var(--f-u);-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
-#app{position:fixed;inset:0;overflow:hidden;background:var(--night)}
+#app{position:fixed;inset:0;overflow:hidden;background:var(--night);--nl:max(0px,calc(env(safe-area-inset-left,0px) - 12px));--nr:max(0px,calc(env(safe-area-inset-right,0px) - 12px))}   /* --nl, --nr: how much further in things sit beside the notch */
 #view{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
 button{font:inherit;color:inherit}
 button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
@@ -49,7 +49,7 @@ button:disabled{opacity:.5;cursor:default}
 /* HUD */
 #hud{position:absolute;inset:0;pointer-events:none}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-#lb{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:12px;width:212px;padding:10px 12px 8px}
+#lb{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:calc(12px + var(--nr));width:212px;padding:10px 12px 8px}
 #lb h4{margin:0 0 6px;font:600 13px var(--f-d);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
 #lb ol{list-style:none;margin:0;padding:0;font:700 14px/1.55 var(--f-u)}
 #lb li{display:flex;gap:8px;align-items:baseline;white-space:nowrap}
@@ -58,14 +58,14 @@ button:disabled{opacity:.5;cursor:default}
 #lb li .sc{font-variant-numeric:tabular-nums;color:var(--ink-2)}
 #lb li.me .nm,#lb li.me .sc{color:var(--mint)}
 #lb li.gap{height:6px}
-#stats{position:absolute;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:10px 14px;display:flex;gap:18px;align-items:flex-end}
+#stats{position:absolute;left:calc(12px + var(--nl));bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:10px 14px;display:flex;gap:18px;align-items:flex-end}
 #stats .big{font:700 34px/1 var(--f-d);color:var(--mint);font-variant-numeric:tabular-nums}
 #stats small{display:block;font:700 11px var(--f-u);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-top:4px}
 #stats .mid{font:700 18px/1 var(--f-d);font-variant-numeric:tabular-nums}
-#mini{position:absolute;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:132px;height:132px;border-radius:50%;background:rgba(10,15,32,.7);border:1px solid var(--line)}
-#tag{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));left:12px;padding:7px 12px;font:700 13px var(--f-u);color:var(--ink-2);max-width:calc(100% - 260px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mini{position:absolute;right:calc(12px + var(--nr));bottom:calc(12px + env(safe-area-inset-bottom,0px));width:132px;height:132px;border-radius:50%;background:rgba(10,15,32,.7);border:1px solid var(--line)}
+#tag{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));left:calc(12px + var(--nl));padding:7px 12px;font:700 13px var(--f-u);color:var(--ink-2);max-width:calc(100% - 260px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #tag b{color:var(--ink);font-weight:800}
-#feed{position:absolute;top:calc(56px + env(safe-area-inset-top,0px));left:12px;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+#feed{position:absolute;top:calc(56px + env(safe-area-inset-top,0px));left:calc(12px + var(--nl));display:flex;flex-direction:column;gap:4px;align-items:flex-start}
 #feed div{font:700 13px var(--f-u);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:3px 9px;color:var(--ink-2);animation:fin .25s ease-out}
 #feed div b{color:var(--ink)}
 #feed div.mine{border-color:rgba(63,240,182,.5)}
@@ -73,16 +73,18 @@ button:disabled{opacity:.5;cursor:default}
 #toast{position:absolute;left:50%;top:calc(18% + env(safe-area-inset-top,0px));transform:translateX(-50%);font:700 clamp(20px,3.4vw,30px) var(--f-d);color:var(--gold);text-shadow:0 2px 0 rgba(0,0,0,.5),0 0 18px rgba(255,216,74,.4);white-space:nowrap;pointer-events:none;transition:opacity .3s}
 #hint{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);font:700 14px var(--f-u);color:var(--ink-2);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 14px;white-space:nowrap;max-width:calc(100% - 330px);overflow:hidden;text-overflow:ellipsis;transition:opacity .6s}
 #hint:empty{display:none}
-#boostBtn{position:absolute;right:158px;bottom:calc(30px + env(safe-area-inset-bottom,0px));width:84px;height:84px;border-radius:50%;border:2px solid rgba(255,255,255,.25);background:rgba(255,95,162,.78);font:700 15px var(--f-d);letter-spacing:.06em;pointer-events:auto;touch-action:none;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+#boostBtn{position:absolute;right:calc(158px + var(--nr));bottom:calc(30px + env(safe-area-inset-bottom,0px));width:84px;height:84px;border-radius:50%;border:2px solid rgba(255,255,255,.25);background:rgba(255,95,162,.78);font:700 15px var(--f-d);letter-spacing:.06em;pointer-events:auto;touch-action:none;box-shadow:0 6px 20px rgba(0,0,0,.35)}
 #boostBtn.on{background:rgba(255,95,162,1);transform:scale(.95)}
-#mute{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:236px;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font:700 16px var(--f-d);color:var(--ink-2)}
+#mute{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:calc(236px + var(--nr));width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font:700 16px var(--f-d);color:var(--ink-2)}
 #mute.off{color:var(--ink-3);text-decoration:line-through}
+#pauseBtn{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:calc(236px + var(--nr));width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font:700 14px var(--f-d);color:var(--ink-2);pointer-events:auto;touch-action:none}
 
 /* overlays */
 .overlay{position:absolute;inset:0;display:flex;overflow:auto}
 .menu{background:linear-gradient(90deg,rgba(6,9,18,.94) 0%,rgba(6,9,18,.84) 38%,rgba(6,9,18,.2) 72%,transparent 100%);align-items:flex-start}
 .center{background:rgba(6,9,18,.62);align-items:center;justify-content:center}
 .inner{width:min(470px,100%);padding:clamp(20px,4.5vh,48px) clamp(18px,4vw,48px);margin:auto 0}
+.menu .inner{padding-left:max(clamp(18px,4vw,48px),env(safe-area-inset-left,0px))}
 .center .inner{background:var(--panel-2);border:1px solid var(--line);border-radius:20px;margin:auto;width:min(440px,calc(100% - 28px));box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .kicker{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;white-space:nowrap;font:700 12px var(--f-u);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
 .kicker b{color:var(--pink)}
@@ -145,9 +147,9 @@ details.how[open] summary::before{content:'– '}
   #lb{width:160px;padding:8px 10px 6px}
   #lb ol{font-size:12px}
   #lb li:nth-child(n+6):not(.me):not(.gap){display:none}
-  #mute{right:182px}
+  #mute{right:calc(182px + var(--nr))}
   #mini{width:96px;height:96px}
-  #boostBtn{right:118px;width:76px;height:76px}
+  #boostBtn{right:calc(118px + var(--nr));width:76px;height:76px}
   #stats{padding:8px 10px;gap:10px}
   #stats .big{font-size:26px}
   #tag{max-width:calc(100% - 240px)}
@@ -157,6 +159,24 @@ details.how[open] summary::before{content:'– '}
 @media (max-height:480px){
   #lb li:nth-child(n+6):not(.me):not(.gap){display:none}
   #hint{display:none}
+}
+/* touch screens (#app.touch, see setTouch): a pause button over the sound button, the touch hint, and only the rows of How to play that a phone can use */
+.touch #mute{top:calc(62px + env(safe-area-inset-top,0px));width:44px;height:44px}
+.touch #feed{top:calc(64px + env(safe-area-inset-top,0px))}
+.touch #hint{display:block;white-space:normal;text-align:center;border-radius:16px;max-width:calc(100% - 500px)}
+.touch #hint:empty,.tch,.touch .keys .pc{display:none}
+.touch .keys .tch{display:block}
+@media (max-width:760px){
+  .touch #pauseBtn{right:calc(182px + var(--nr))}
+  .touch #tag{white-space:normal;overflow-wrap:anywhere;max-width:calc(100% - 252px);line-height:1.25;padding:6px 10px}
+  .touch #feed{max-width:calc(100% - 252px)}
+  .touch #hint{max-width:calc(100% - 408px)}
+}
+@media (max-width:760px) and (orientation:portrait){.touch #hint{bottom:calc(116px + env(safe-area-inset-bottom,0px));max-width:none;width:max-content} .touch #feed{top:calc(78px + env(safe-area-inset-top,0px))}}
+@media (max-width:760px),(max-height:480px){.touch #keysPause,.touch #keysRow{display:none}}
+@media (max-height:480px){   /* a phone held sideways: the whole result fits, with its buttons */
+  .touch #end .inner{padding:14px 20px} .touch #end .endtitle{font-size:28px}
+  .touch #end .grid4{grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 14px} .touch #end .grid4 div{padding:7px 10px} .touch #end .grid4 b{font-size:21px}
 }
 
 /* Side rails: two tall ads beside the game on wide screens (1180px+). The game area shrinks to sit
@@ -193,6 +213,7 @@ details.how[open] summary::before{content:'– '}
     <div id="hint"></div>
     <div id="toast" data-noi18n></div>
     <button id="boostBtn" type="button" hidden>BOOST</button>
+    <button id="pauseBtn" type="button" aria-label="Pause" title="Pause" hidden>❚❚</button>
   </div>
   <button id="mute" type="button" aria-label="Sound on" title="Sound (M)" hidden>♪</button>
 
@@ -244,14 +265,14 @@ details.how[open] summary::before{content:'– '}
         <details class="how">
           <summary>How to play</summary>
           <dl class="keys">
-            <dt>MOUSE</dt><dd>Your snake follows the pointer</dd>
-            <dt>CLICK / <span data-kb="boost" data-kb-short data-kb-case="upper">SPACE</span></dt><dd>Hold to boost (costs length)</dd>
-            <dt data-kb="left right" data-kb-sep=" · " data-kb-join=" / " data-kb-case="upper">A / D · ← →</dt><dd>Steer with the keyboard</dd>
+            <dt class="pc">MOUSE</dt><dd class="pc">Your snake follows the pointer</dd>
+            <dt class="pc">CLICK / <span data-kb="boost" data-kb-short data-kb-case="upper">SPACE</span></dt><dd class="pc">Hold to boost (costs length)</dd>
+            <dt class="pc" data-kb="left right" data-kb-sep=" · " data-kb-join=" / " data-kb-case="upper">A / D · ← →</dt><dd class="pc">Steer with the keyboard</dd>
             <dt>TOUCH</dt><dd>Drag to steer, hold Boost to speed up</dd>
-            <dt>ESC</dt><dd>Pause, invite link</dd>
-            <dt data-kb="mute" data-kb-case="upper">M</dt><dd>Sound on / off</dd>
+            <dt class="pc">ESC</dt><dt class="tch">❚❚</dt><dd>Pause, invite link</dd>
+            <dt class="pc" data-kb="mute" data-kb-case="upper">M</dt><dd class="pc">Sound on / off</dd>
           </dl>
-          <div class="row" style="margin-top:12px"><button class="ghost" id="keysMenu" type="button">Change keys</button></div>
+          <div class="row" id="keysRow" style="margin-top:12px"><button class="ghost" id="keysMenu" type="button">Change keys</button></div>
           <p class="msg">Run your head into another snake's body and you're out. Get a snake to run into yours and its whole length spills out as food. Stay inside the red ring.</p>
         </details>
       </div>
@@ -646,9 +667,10 @@ function pruneEats(){for(const k of eatMap.keys()){const i=k%4096,e=Math.floor(k
 //  Sound (Web Audio, generated)
 // =====================================================================
 let AC=null,master=null,muted=!!store.get('muted',false),lastEat=0;
+const LOUD=matchMedia('(pointer:coarse)').matches?1.5:.8;   // a phone speaker is small and there is no volume slider here
 function initAudio(){
   if(AC)return;
-  try{AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=muted?0:.8;master.connect(AC.destination)}catch(e){AC=null}
+  try{AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=muted?0:LOUD;master.connect(AC.destination)}catch(e){AC=null}
 }
 function tone(f,dur,type,vol,f2,delay){
   if(!AC||muted)return;
@@ -667,7 +689,7 @@ function sfx(k,v){
   else if(k==='crash'){tone(220,.2,'triangle',.04,80)}
   else if(k==='spawn'){tone(330,.12,'sine',.06,660);tone(660,.14,'sine',.05,990,.08)}
 }
-function setMuted(m){muted=m;store.set('muted',m);if(master)master.gain.value=m?0:.8;$('mute').classList.toggle('off',m);$('mute').setAttribute('aria-label',m?'Sound off':'Sound on')}
+function setMuted(m){muted=m;store.set('muted',m);if(master)master.gain.value=m?0:LOUD;$('mute').classList.toggle('off',m);$('mute').setAttribute('aria-label',m?'Sound off':'Sound on')}
 
 // =====================================================================
 //  Spawning and dying
@@ -1093,7 +1115,7 @@ function addFeed(killer,victim){
   const f=$('feed');f.prepend(el);while(f.children.length>4)f.lastChild.remove();
   setTimeout(()=>el.remove(),5000);
 }
-function showHud(){$('hud').hidden=false;$('mute').hidden=false;$('boostBtn').hidden=!touchUI}
+function showHud(){$('hud').hidden=false;$('mute').hidden=false;$('boostBtn').hidden=$('pauseBtn').hidden=!touchUI}
 
 // =====================================================================
 //  Online (Firebase Realtime Database)
@@ -1274,7 +1296,8 @@ function handleEvent(e){
     addFeed(killer,victim);
   }
 }
-function setMsg(t,err){const m=$('netMsg');m.textContent=t;m.classList.toggle('err',!!err)}
+function setMsg(t,err){const m=$('netMsg'),was=m.textContent;m.textContent=t;m.classList.toggle('err',!!err);
+  if(t&&t!==was&&touchUI&&!$('menu').hidden&&m.getBoundingClientRect().bottom>innerHeight-60)m.scrollIntoView({block:'center',behavior:'smooth'})}   // phones: it can be below the screen, and the button looked dead
 // A party launch (party.js, Play together) opens a room named p + 6 characters from party.js's own alphabet. Those
 // rooms are for the party's people only: the host runs no bots there.
 function isPartyRoom(r){return /^p[a-hjkmnp-z2-9]{6}$/.test(sanitizeRoom(r))}
@@ -1290,7 +1313,7 @@ function beginOnline(){
   clearWorld(strHash(Net.room));
   mode='online';
   saveProfile();hideMenus();showHud();spawnPlayer();
-  hint('Steer with the pointer · hold click or '+KB.short('boost')+' to boost');
+  hint(touchUI?TOUCH_HINT:'Steer with the pointer · hold click or '+KB.short('boost')+' to boost');
 }
 async function joinPrivate(){
   initAudio();
@@ -1337,6 +1360,7 @@ function showAd(id){
 function hideMenus(){$('menu').hidden=true;$('pause').hidden=true;$('end').hidden=true;paused=false}
 function saveProfile(){myName=cleanName($('name').value);store.set('name',myName);store.set('skin',mySkin)}
 let hintTimer=0;
+const TOUCH_HINT='Drag to steer · hold Boost to speed up';
 function hint(t){$('hint').textContent=t;$('hint').style.opacity=1;clearTimeout(hintTimer);hintTimer=setTimeout(()=>{$('hint').style.opacity=0},6000)}
 function setupAttract(){
   online=false;mode='attract';state='menu';paused=false;
@@ -1353,7 +1377,7 @@ function startPractice(){
   clearWorld((Math.random()*4294967296)>>>0);
   const d=DIFFS[diffKey];for(let i=0;i<d.bots;i++)spawnBot(d);
   hideMenus();showHud();spawnPlayer();
-  hint('Steer with the pointer · hold click or '+KB.short('boost')+' to boost · Esc to pause');
+  hint(touchUI?TOUCH_HINT:'Steer with the pointer · hold click or '+KB.short('boost')+' to boost · Esc to pause');
 }
 function again(){
   $('end').hidden=true;
@@ -1365,6 +1389,8 @@ function toMenu(){
   try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
   setupAttract();
 }
+// a phone that leaves the app comes back to the pause menu, so a call never costs a solo game (online never pauses)
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&matchMedia('(pointer:coarse)').matches&&mode==='practice'&&!paused)openPause()});
 function openPause(){
   if(state==='menu'||!$('end').hidden)return;
   paused=mode==='practice';
@@ -1397,13 +1423,15 @@ $('diffSeg').addEventListener('click',e=>{const b=e.target.closest('button[data-
 //  Input
 // =====================================================================
 let touchUI=matchMedia('(pointer:coarse)').matches,steerId=null;
+function setTouch(){touchUI=true;$('app').classList.add('touch')}
+if(touchUI)setTouch();
 function headScreen(){return player?[(player.x-cam.x)*cam.z+W/2,(player.y-cam.y)*cam.z+H/2]:[W/2,H/2]}
 function aimAt(cx,cy){const r=cv.getBoundingClientRect(),[hx,hy]=headScreen();const a=Math.atan2(cy-r.top-hy,cx-r.left-hx);input.aim=a;aimA=a;input.kb=false}
 cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.pointerId===steerId)aimAt(e.clientX,e.clientY)});
 cv.addEventListener('pointerdown',e=>{
   initAudio();
   if(e.pointerType==='mouse'){aimAt(e.clientX,e.clientY);if(state==='playing'&&e.button===0)input.boost=true}
-  else{touchUI=true;$('boostBtn').hidden=$('hud').hidden;steerId=e.pointerId;aimAt(e.clientX,e.clientY);try{cv.setPointerCapture(e.pointerId)}catch(_){}}
+  else{setTouch();$('boostBtn').hidden=$('pauseBtn').hidden=$('hud').hidden;steerId=e.pointerId;aimAt(e.clientX,e.clientY);try{cv.setPointerCapture(e.pointerId)}catch(_){}}
 });
 addEventListener('pointerup',e=>{if(e.pointerType==='mouse')input.boost=false;if(e.pointerId===steerId)steerId=null});
 addEventListener('blur',()=>{input.boost=false;input.keys=0});
@@ -1411,6 +1439,9 @@ cv.addEventListener('contextmenu',e=>e.preventDefault());
 const bb=$('boostBtn');
 bb.addEventListener('pointerdown',e=>{e.preventDefault();input.boost=true;bb.classList.add('on');try{bb.setPointerCapture(e.pointerId)}catch(_){}});
 for(const ev of ['pointerup','pointercancel','lostpointercapture'])bb.addEventListener(ev,()=>{input.boost=false;bb.classList.remove('on')});
+// The pause button is Esc for touch screens. On pointerdown, like Boost: a phone sends no click while the other thumb steers.
+$('pauseBtn').addEventListener('pointerdown',e=>{e.preventDefault();openPause()});
+$('pauseBtn').onclick=openPause;
 // Keys can be changed in the Controls panel (../keybinds.js); saved in this browser as keybinds:coil.
 const KB=Keybinds.create({
   game:'coil',

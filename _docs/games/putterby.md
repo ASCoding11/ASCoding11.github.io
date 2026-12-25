@@ -67,8 +67,9 @@ that crept into a loop could hang at the foot of it for good; now it always roll
 length against 38% of the screen's shorter side, direction from the drag projected onto the ground); drag anywhere
 else turns the camera, the wheel or a pinch zooms, V or View shows the whole hole, Tab, C or Card opens the
 scorecard, arrow keys or A/D/W/S turn and zoom. Holding Space fills the power bar up and down, and letting go putts
-the way the camera faces (`chargeStart`). A controller does the same with A (`tickPad`: left stick aims, right stick
-looks round, triggers zoom, Y is View, X the card, Start the menu; in menus the d-pad moves and A presses).
+the way the camera faces (`chargeStart`). A controller does the same with A, through
+[controls.js](../site/controls.md) (`PAD`, `tickPad`: left stick aims, right stick looks round, triggers zoom, Y is View, X or Menu the card,
+which then has a Leave button, because the browser's own "Leave this round?" box can't be pressed with a controller).
 
 **Aim line** (`putterby:aim`, on until switched off on the menu, on the scorecard or with L): while you aim,
 `tracePutt` rolls a ghost of the ball with the real physics, on a copy of the hole with its moving parts taken off
@@ -99,6 +100,11 @@ hole or after 3 minutes (anyone still putting is picked up), and after the ninth
 rooms start again after 30 s). Someone who joins during a round plays from the hole in progress (or the next one, if
 they arrive between holes) and, missing the earlier holes, isn't ranked. Other balls are drawn from a short history
 of updates (`NetSmooth`), sent at most 10 times a second while the ball moves and every 2 s otherwise.
+
+**On phones:** under 420 px wide the score against par (`#hInfo i`) sits at the top right of the plate, beside the
+hole's name (`#holeBox.tot`), because at the end of the second line it ran under Card; check the longest name,
+Homeward Bound, at 360 px. The menu button asks before it drops a solo round with a putt played (touch screens only;
+pass and play and online ask everywhere). `setMsg` scrolls the menu to its line when that is below the screen.
 
 **Saved in this browser:** `putterby:name` (plain text, the key party.js puts back after a party launch),
 `putterby:color`, `putterby:room`, `putterby:best` (best solo card on the front nine), `putterby:bestBack` and

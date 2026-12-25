@@ -35,6 +35,25 @@ Owl
 Hornet
 Longhorn
 --- 30
+Grizzly
+Wolverine
+Duck
+Oriole
+Seahawk
+Marlin
+Coyote
+Bison
+Razorback
+Bobcat
+Pelican
+Raptor
+Horse
+Leopard
+Dragon
+Cobra
+Deer
+Fox
+Dog
 
 [gem]
 Horned Frog
@@ -47,7 +66,7 @@ Jackrabbit
 Anteater
 
 [add]
-Saber-toothed cat|sabertooth|saber-toothed tiger|sabertooth tiger
+Saber-toothed cat|sabertooth|saber-toothed tiger|sabertooth tiger|sabercat|sabercats
 Thrasher|brown thrasher
 Triceratops
 Parrot
@@ -72,7 +91,7 @@ Timber rattler|timber rattlesnake
 Chukar
 Jackalope
 Striper|striped bass
-Redbird
+Redbird|bird|red bird
 Porcupine
 Swamp rabbit
 Walleye
@@ -92,7 +111,7 @@ Boll weevil
 Chanticleer
 Fighting hawk
 Javelina
-Kangaroo|roo
+Kangaroo|roo|roos|kangaroos|zip|zips
 Lobo
 Mockingbird
 Mountain hawk
@@ -155,3 +174,34 @@ Komodo dragon
 Sand shark
 Cottonmouth|water moccasin
 Killer bee
+Dog|dawg|dawgs|dogs
+Zebra|zebras
+Unicorn|unicorns
+Charger|chargers
+Octopus
+Stormy petrel|stormy petrels|petrel
+Black hawk|blackhawk|blackhawks
+Red Wing|red wings|redwing
+Warthog|warthogs
+Jackal|jackals
+Saint Bernard|st bernard
+Scottish terrier|scottie|scottie dog
+Skeeter|skeeters|mosquito
+Maverick|mavericks|mavs
+Bengal|bengal tiger
+Grizzly|grizzly bear
+Rattler|snake
+Hog|pig
+Horned Frog|frog|frogs
+Bearcat|bearkat|bearkats
+Panther|black panther
+Gorilla|silverback
+Retriever|golden retriever
+Seagull|gull|gulls
+Husky|siberian husky
+Bull|red bull|red bulls
+Dinosaur|t rex|dino
+Turkey|hokie
+
+[drop]
+zip

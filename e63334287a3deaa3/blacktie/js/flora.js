@@ -25,8 +25,8 @@
   // ------------------------------------------------------------------ the pictures
   var CELL = { lemon: 0, olive: 1, pine: 2, cypress: 3, lentisk: 4, ivy: 5, boug: 6, broad: 7, geranium: 8, umbel: 9, grass: 10, straw: 11, frond: 12, broom: 14, rosemary: 15 };
   function rect(c) { var i = CELL[c], x = i % 4 / 4, y = 1 - Math.floor(i / 4) / 4, e = 3 / 2048; return [x + e, y - 0.25 + e, x + (c === 'frond' ? 0.5 : 0.25) - e, y - e]; }
-  var texA = null, texN = null;
-  F.load = function () {
+  var texA = null, texN = null, uA = { value: null }, uN = { value: null };
+  F.load = function () {   // (again when the graphics card has been away: R.repaint)
     var low = RP.R.qname === 'low', N = low ? 1024 : 2048;
     return new Promise(function (res, rej) { var im = new Image(); im.onload = function () { res(im); }; im.onerror = function () { rej(new Error('leaves')); }; im.src = DIR + (low ? 'leaves.low' : 'leaves.2048') + '.webp?v=' + VERSION; }).then(function (im) {
       var c = document.createElement('canvas'); c.width = c.height = N;
@@ -41,7 +41,7 @@
       col = square(low ? 1 : 2);
       for (i = 0; i < n; i++) { px[i * 4] = col[i * 4]; px[i * 4 + 1] = col[i * 4 + 1]; px[i * 4 + 2] = col[i * 4 + 2]; px[i * 4 + 3] = cut[i * 4]; }
       texA = made(px, T.RGBAFormat); texA.encoding = T.sRGBEncoding; RP.R.renderer.initTexture(texA); texA.image = { data: null, width: N, height: N };
-      c.width = c.height = 1;
+      c.width = c.height = 1; uA.value = texA; uN.value = texN;
     });
   };
 
@@ -487,7 +487,7 @@
   var BODY = ['#include <begin_vertex>', '#ifdef USE_INSTANCING', ' transformed = plantWind(position, instanceMatrix);', '#endif', 'vPuv = uv; vFx = vec3(aFx.z * 255.0, aFx.w, aCol.a);'].join('\n');
   F.focU = { value: new T.Vector4(0, 0, -3, 0) }; F.aimU = { value: 0 };
   function material() {
-    var low = RP.R.qname === 'low', S = RP.Scans, uA = { value: texA }, uN = { value: texN };
+    var low = RP.R.qname === 'low', S = RP.Scans;
     var m = F.mat = new T.MeshLambertMaterial({ side: T.DoubleSide, alphaTest: 0.4 });
     if (RP.R.q.msaa) m.alphaToCoverage = true;
     var mb = S.L[S.id.bark], mp = S.L[S.id.palmbark], mn = S.L[S.id.pinebark], v3 = function (l) { return 'vec3(' + l.slice(2, 5).map(function (x) { return x.toFixed(4); }).join(', ') + ')'; };

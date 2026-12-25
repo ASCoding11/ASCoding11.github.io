@@ -42,6 +42,9 @@ and gem numbers are smaller and shorter, a clean landing no longer throws confet
 bike sits further left (`camLead` 0.2 of the width up to 7 m, was 0.17 up to 5 m; the clamp keeps it at least 22% in
 from the left), so much more of the track ahead is in view.
 
+**Small phones** (up to 380 px wide): the menu's six mode buttons get smaller icons, less padding and two equal
+columns, so the right column stays inside the card (it used to stick out past the edge of a 360 px screen).
+
 **Phones held upright** (the phone fix): a portrait screen (`W <= H`) zooms in to `PORTRAIT_PPM` (54 px a metre,
 never further out than the old 15 m view and still at least 14 m tall), so the bike, 1.85 m long, is about 100 px
 long at rest and about 80 px at speed (it was about 40 px); `PZ` is how much closer that is than before, and it is 1

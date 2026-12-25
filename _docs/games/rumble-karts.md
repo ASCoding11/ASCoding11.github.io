@@ -36,6 +36,9 @@ room, mode and sound setting in the browser; the Leaderboards get play time, wre
 touch screens it shows a stick and a Fire button; `window.__rumble` exposes the game's objects for debugging and
 tests.
 
+**Leaving the app (December 2026):** practice has no pause menu, so `Net.now()` stands still while the page is hidden and leaves
+that time out afterwards: the round's clock carries on where it was. Online keeps the server's clock.
+
 **How it is drawn** (looks only; none of it is sent to the room): each map's `look` has a `dome` entry that
 `buildSky` turns into two unlit meshes, a sky dome (a painted fade from deep sky to haze with clouds and the sun,
 which follows the camera) and a ring of far-off hills or mountains (`ridge`: colour, tallest, lowest, and 1 for
@@ -58,6 +61,12 @@ change in `props.js` never changes the game. The game writes its colours straigh
 false. An ordinary explosion (`explodeFX` with the default colours) also sends a ring along the floor and leaves a
 scorch mark for 5 s. On an upright phone the item box and armour bar sit at the bottom right so they clear the
 stick.
+
+**On a touch screen** (`body.touch`, looks only): one notice at a time. The big message (`#banner`) hides the hint, the
+weapon tip, the zone arrow and the next weapon until it goes, and the tip's time only starts then (`tipT` in
+`updateHud`). When a round is over the card sits above the stick and Fire, Leave and Sound move to the bottom left, and
+a sideways phone lists the results in two columns. Sideways, the timer sits at 40% so the wreck messages fit between it
+and the map, and Leave and Sound are under the map.
 
 **Turkey Week** (`../events.js`, November 15 to 21, 2026): **Turkey Week** (`../events.js`, November 15 to 26,
 2026): every kart is drawn as a turkey on wheels (`turkeyParts`, `dressKart`): the usual body (`parts.shellG`) is
@@ -103,3 +112,7 @@ per 1.2 s; older pages ignore it). In practice the bots wear random Garage looks
 banners, the feed, results and the Garage; the banner and objective pointers are translated in the page
 (`data-noi18n`), and bot names, map names, weapon names that are invented, drivers' taunts and the brand-like mode
 name Gun Game stay as they are.
+
+**Leave on a touch screen (December 2026):** in a match the first tap turns Leave red and says "Tap again" for 3 seconds; only a second
+tap leaves. It leaves at once when a round's results are on screen, and always on a computer (Esc too). Sideways, the big message
+(`#banner`) is at most the screen's width less 370 px, so it stays between the stick and Leave.

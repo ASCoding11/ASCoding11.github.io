@@ -179,15 +179,19 @@ body:not(.touch) .tonly{display:none!important}
 #tAct{width:64px;height:64px;right:calc(108px + env(safe-area-inset-right,0px));bottom:calc(90px + env(safe-area-inset-bottom,0px));background:rgba(111,182,216,.7)}
 #tRot{width:50px;height:50px;right:calc(180px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));font-size:11px;letter-spacing:0}
 body.touch #hot{bottom:auto;top:calc(56px + env(safe-area-inset-top,0px));max-width:calc(100vw - 12px)}
-body.touch #hot button{flex:0 1 50px;min-width:34px;width:auto;height:48px}
-body.touch #hot.one button{flex:none;height:38px}
+body.touch #hot button{flex:0 1 auto;min-width:34px;width:50px;height:48px}
+body.touch #hot{width:max-content}
+body.touch #hot button em{display:none}
+body.touch #hot.one button{flex:none;width:auto;height:38px}
 body.touch #inflow{top:calc(112px + env(safe-area-inset-top,0px))}
 body.touch #story{top:calc(110px + env(safe-area-inset-top,0px));left:calc(10px + env(safe-area-inset-left,0px));font-size:13px;padding:5px 11px;max-width:calc(50vw - 20px)}
 body.touch.shud #inflow{left:auto;right:calc(10px + env(safe-area-inset-right,0px));transform:none}
 body.touch #say{bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 420px);font-size:16px;padding:7px 14px}
 @media (orientation:portrait){
   body.touch #bar{left:calc(10px + env(safe-area-inset-left,0px));transform:none;width:calc(100vw - 168px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px))}
-  body.touch #say{bottom:calc(196px + env(safe-area-inset-bottom,0px));max-width:88vw;font-size:17px}
+  body.touch #say{bottom:calc(196px + env(safe-area-inset-bottom,0px));width:max-content;max-width:88vw;font-size:17px}
+  /* the prompt sits over the crosshair, so a long instruction under it can never cover what the button does */
+  body.touch #prompt{top:auto;bottom:calc(50% + 24px);width:max-content}
   body.touch #stick{bottom:calc(46px + env(safe-area-inset-bottom,0px))}
   body.touch #story{max-width:calc(56vw - 20px)}
 }
@@ -195,7 +199,13 @@ body.touch #say{bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:ca
   .card{padding:13px 15px}.card h2{font-size:24px}.gear,.load{max-height:44vh}
   #menu .logo{font-size:64px}#menu .tag{margin:8px auto 12px}
   .stars{font-size:40px;margin:4px 0}
+  body.touch #pause .card{width:min(520px,100%)!important}
+  body.touch #pause .row{display:grid;grid-template-columns:1fr 1fr}
+  body.touch #pause #bResume{grid-column:1/-1}
 }
+/* phones: a card taller than the screen keeps its buttons in view while the rest scrolls behind them */
+body.touch .card>.row.end{position:sticky;bottom:calc(-1*max(14px,env(safe-area-inset-bottom,0px)));z-index:1;background:var(--panel);margin:6px 0 -8px;padding:8px 0 max(12px,env(safe-area-inset-bottom,0px))}
+@media (orientation:landscape) and (max-height:320px){body.touch #say{font-size:14px;padding:5px 12px}}
 @media (max-width:640px){.split{grid-template-columns:1fr}}
 @media (max-width:420px){.card{padding:15px 14px}}
 </style>

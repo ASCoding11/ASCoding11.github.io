@@ -1,5 +1,8 @@
 # Spire
 
+**Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
+a game. Online play never pauses.
+
 `e63334287a3deaa3/spire/` · [All notes](../../README.md)
 
 Spire (Back Room), an obby-style parkour race up a tower stacked from random sections (Three.js, Firebase Realtime
@@ -99,6 +102,13 @@ the default on computers) adds soft sun shadows that follow you, a second cloud 
 `{ k: 'tw', n: 'Spire', d: 'spire', max: 12, nk: 'spire:name' }`), the Online panel offers room invites to it, and
 it's in the feedback box's game list. It was archived for a while (October 2026) and brought back with checkpoints,
 the new sections, coins and hats.
+On an upright phone the first-time coach (`#coach`) sits under the clock, over the sky, so it never covers the climber or
+the next platform; at the top of a tower the label over its name is just "Finished", which fits beside the coins.
+
+**Controllers** (`PAD`, through [controls.js](../site/controls.md)): sticks run and look, A or RT jumps (hold to keep jumping), Y first or third
+person, View goes back to the start or checkpoint, a click on the right stick is Shift lock, LB and RB zoom. While you watch
+others the stick moves over the buttons on the screen. The first-time tips say it in controller words (`.padonly`), and the
+mouse is not caught while a controller is in use.
 
 **Spanish:** it loads `../lang.js` and its own words in `spire/es.js` (sections, worlds, hats and the made-up tower
 names, which es.js builds from the two word lists, so keep it in step if those lists change); canvas signs use
@@ -122,3 +132,6 @@ Everyone else's page only adds `captains.js`, as every hidden wardrobe does.
 **The hat shop is closed for now** (`HAT_SHOP_OPEN = false` above `hatMsg`, the owner's call): the four coin hats
 show "Soon" and can't be bought, hats already in `profile.hats` stay wearable, level hats still unlock by level, and
 coins still add up; set it to `true` to open buying again.
+
+**Colour dots on a phone (December 2026):** the ten dots share one row at any width (a grid), and a tap up to 12 px above or
+below a dot counts.

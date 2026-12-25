@@ -26,3 +26,12 @@ the game's card, in the home page's preview window and on its phone tile
 home page, Web Development Projects, the showcase and the game and its guide, so retake it if the look changes (and
 make its WebP copies, `preview-1280.webp` and `preview-1920.webp`, again: the home page shows those, see
 `index.html`).
+
+**On a phone:** a refused trade (not enough cash, a short that is too big, no number typed) says why right under the
+button that was tapped as well as in the message box below the list, because the box is 500 to 1,000 px off the
+screen there. `why(btn, text)` in `index.html` draws it, the Daily Challenge uses the same one through
+`window.HCE.why`, and it goes away on the next trade, when the number changes and when the round changes. It is
+hidden on a computer (`.why`, shown only for `pointer:coarse`). Joining a class game on a phone starts at the top of
+the game, not where the Join form was, and the floating "Bought 10 SNAK" stays on the screen.
+
+**The notch:** the page's side padding is at least the phone's own side margins (`safe-area-inset-left/right`).

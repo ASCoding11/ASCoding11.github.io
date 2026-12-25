@@ -55,8 +55,10 @@ can intercept or knock it away. The computer's quarterback weighs each receiver'
 and pass interference, accepted or declined automatically by whoever was fouled (`wantFoul`). Not modelled: blocked
 kicks, intentional grounding, facemask, roughing, kick-catch interference and running back a failed two-point try.
 
-**Controls**: keyboard, touch (`setButtons` swaps the buttons with the moment) and a standard gamepad (`pollPad`);
-`HINTS` holds the wording for each. **Drawing**: 22 players cost about the same as the old 16 because linemen,
+**Controls**: keyboard, touch (`setButtons` swaps the buttons with the moment) and a controller through
+[controls.js](../site/controls.md) (`GPAD`, because `PAD` is the field's border). Its buttons change with the moment too, so `pollPad` asks
+`GPAD.me` what was pressed, on the play screen as well; the shared script does the other screens. `HINTS` holds the wording for each, with
+`{a}` where the player's own controller names the button, `iconTex` draws those names over the receivers and `table` puts them in How to play. **Drawing**: 22 players cost about the same as the old 16 because linemen,
 linebackers and the kicker use the low-detail body with half-size kit textures (rigs are built one a frame, `rigQ`).
 
 **Storage**: `localStorage['blitzline:save']` (`mine`, `opp`, `diff`, `len`, `qlen`, `pen`, `rec` wins and losses by
@@ -123,3 +125,6 @@ stands in front of the scorer drawn a step aside; after a win your team celebrat
 three seconds before the results card (a tap or key skips it). `window.__lockers.blitzline` puts looks on in tests.
 A test hook (`window.__bl`) exists only when `navigator.webdriver` is set; `?shot=title|pass|run|call` on localhost
 sets up scenes for pictures.
+
+**Phones held sideways (December 2026):** the hint bar sits at the bottom edge between the stick and the buttons (it used
+to lie across the receivers), and the final screen keeps Play again and Menu stuck to the bottom while the stats scroll.

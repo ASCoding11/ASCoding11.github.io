@@ -26,6 +26,26 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
 - **Saved** in localStorage only: `threeline:save` (chapter reached, save point, best times) and
   `threeline:settings`. Neither is in the account's list yet.
 - **Rules worth keeping:** a line never holds to thin air; the tremble before a blow is the cue to dodge, so every
-  attack needs one; a fall off a fighting roof brings you back up (`ringStep` in `kit.js`); Ctrl is never a control.
+  attack needs one; a fall off a fighting roof brings you back up (`ringStep` in `kit.js`), and whoever else falls off one is out and
+  counted (`P.fell` in `foes.js`; `tests/stuck.js`), or the fight could not end; Ctrl is never a control.
   Voices are computer-made and in English only. After changing a line in `script.js`, change `es.js` and make its
   voice again with `tools/audio/voices.py`. `tests/README.md` says how to play a chapter by script.
+- **On a phone** (December 2026; `tests/page.js` checks all of it on the real page): the sound stops while the page is
+  hidden or paused and comes back by itself or at the next touch (iPhones stop it by themselves for a call: `A.hold`
+  and `back` in `audio.js`). If the phone takes the graphics back the game stops and says so, goes on when they return,
+  and otherwise opens afresh at the last save point (`N.lost` in `menu.js`; `threeline:back` in sessionStorage, read
+  once; choosing another Picture setting uses the same way back). A fault in every step, or in a chapter's own script,
+  brings up a page that leads back to the save point (`N.jammed`). The words on the display (`hud.js`), the marks at
+  its edge and the pages keep clear of the notch, the home bar and the buttons.
+- **Buttons:** each control has one while it does something, and `Touch.says` gives the word on it, which the tips on
+  the screen use too. Jump says Next while people talk; in a fight on the ground Dive becomes Trip (one tap: on a
+  keyboard it is C held and a strike). **Where** (T, or Back on a pad) turns the view to where you are going. After
+  moving a button run `tests/screens.js`, which lists the ones on top of each other.
+- **Picture on phones:** the Low setting there is given a number of dots, not a share of the screen (`dots()` in
+  `render.js`), and `../autores.js` takes from it where it is too much.
+- **Speed and memory** (December 2026; `tests/speed.js`): nearly all of the cost is the one material on the buildings
+  (`js/geo.js`). A face works out only its own kind, and of a wall only the window or only the wall. On Low its light is
+  worked out by `LOW` there instead of by three.js (the sky's light a corner at a time; mirroring only on glass, metal
+  and the ground), so a change to how things are lit has to be looked at on Low too. The far edge of the city and the sky
+  are drawn last (`renderOrder` 4 and 6). Blocks are kept as short typed arrays (`g.take()`), never as the lists they
+  were built in, which held 90 to 200 MB; anything that leaves has its `dispose` called by `Main.tick`.

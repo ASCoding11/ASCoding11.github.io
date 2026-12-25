@@ -57,6 +57,8 @@ oxford street
 regent street
 leicester square
 bond street
+Railroad
+Whitechapel Road
 
 [lure]
 # The square everybody thinks is the clever pick.
@@ -69,8 +71,6 @@ marvin gardens
 the angel islington
 vine street
 fenchurch street station
-
-[deep]
 
 [add]
 # ---- spellings for the US board
@@ -102,13 +102,13 @@ oriental|oriental av|orient avenue
 north carolina|n carolina avenue
 new york|ny avenue|new york ave
 # ---- the British (London) board
-Old Kent Road|old kent rd|kent road
+Old Kent Road|old kent rd|kent road|old kent
 Whitechapel Road|whitechapel|whitechapel rd|white chapel road
-Kings Cross Station|king's cross station|kings cross|king's cross
-The Angel Islington|angel islington|the angel|angel
+Kings Cross Station|king's cross station|kings cross|king's cross|london kings cross|kings cross railway
+The Angel Islington|angel islington|the angel|angel|islington
 Euston Road|euston rd|euston
 Pentonville Road|pentonville rd|pentonville
-Pall Mall|pal mal|pall mall street
+Pall Mall|pal mal|pall mall street|pal mall
 Whitehall|white hall
 Northumberland Avenue|northumberland ave|northumberland
 Marylebone Station|marylebone|marylebone station
@@ -117,9 +117,9 @@ Marlborough Street|marlborough st|great marlborough street|marlborough
 Vine Street|vine st
 Strand|the strand
 Fleet Street|fleet st
-Trafalgar Square|trafalgar sq|trafalgar
+Trafalgar Square|trafalgar sq|trafalgar|trafalger square
 Fenchurch Street Station|fenchurch st station|fenchurch street|fenchurch station|fenchurch
-Leicester Square|leicester sq|lester square|leicester
+Leicester Square|leicester sq|lester square|leicester|leister square
 Coventry Street|coventry st|coventry
 Piccadilly|picadilly|piccadilly circus
 Regent Street|regent st|regents street
@@ -204,3 +204,21 @@ Station Zuid
 Station West
 Station Noord
 Station Oost
+Railroad|railroads|the railroad|train station|station|railway station|railway|trains
+Utilities|utility|the utilities
+Jail|prison
+Free Parking|free park|parking lot|free parking space
+Just Visiting|visiting
+Income Tax|tax|taxes
+Electric Company|electricity|electric works|electric bill
+Water Works|water
+Community Chest|community chance|community
+Go|begin|starting space|go space
+North Carolina|carolina avenue|carolina
+Marvin Gardens|marvins gardens
+Mediterranean|mediteranian avenue|mediteranian
+Connecticut|conneticut avenue|conneticut
+Tennessee|tenessee avenue|tenessee
+Pennsylvania|pencilvania|pensylvania avenue|pensylvania
+Pennsylvania Railroad|pensylvania railroad
+Boardwalk|broadwalk

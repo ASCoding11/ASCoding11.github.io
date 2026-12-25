@@ -14,7 +14,7 @@
     'Play online': 'Jugar en línea', 'Practice vs bots': 'Práctica contra bots', 'Advertisement': 'Publicidad',
     'or arrows to drive ·': 'o flechas para manejar ·', 'use item ·': 'usar objeto ·', 'mute ·': 'silenciar ·', 'leave ·': 'salir ·',
     'Left stick drives · Fire uses your item': 'El stick izquierdo maneja · Disparar usa tu objeto', 'Space': 'Espacio', 'SPACE': 'ESPACIO',
-    'Sound on': 'Sonido sí', 'Sound off': 'Sonido no', 'Sound on / off': 'Sonido sí / no', 'Change keys': 'Cambiar teclas',
+    'Sound on': 'Sonido sí', 'Tap again': 'Otra vez', 'Sound off': 'Sonido no', 'Sound on / off': 'Sonido sí / no', 'Change keys': 'Cambiar teclas',
     'Copy invite link': 'Copiar invitación', 'Link copied': 'Enlace copiado', 'Leave the match': 'Salir de la partida',
     'Just you so far · share the invite link': 'Por ahora solo tú · comparte la invitación',
     'Drive through a ? box to grab a weapon': 'Pasa por una caja ? para agarrar un arma',

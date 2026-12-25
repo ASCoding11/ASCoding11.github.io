@@ -181,6 +181,7 @@ h1 span{display:inline-block}
 .hset{display:grid;grid-template-columns:auto 1fr;gap:7px 10px;align-items:center;margin-top:8px;font-weight:800;font-size:13px}
 .hset .seg button{padding:5px 8px;font-size:12px}
 .hset .seg{justify-self:start}
+@media (pointer:coarse){.seg button{min-height:38px}}   /* a finger needs more than a mouse */
 #lobby.guest .hset .seg,#lobby.guest .hset .sel{pointer-events:none;opacity:.75}
 .sel{border:2.5px solid var(--ink);border-radius:13px;background:#fff;color:var(--ink);font:inherit;font-weight:900;font-size:13px;padding:6px 8px;max-width:100%;min-width:0}
 .hset .sel{justify-self:start;font-size:12px;padding:4px 6px}
@@ -230,6 +231,8 @@ h1 span{display:inline-block}
 
 /* ---------- pause and results ---------- */
 .mini{max-width:600px;width:100%}
+/* sideways phones: Play again and Menu stay at the bottom of the screen while a long result scrolls behind them */
+@media (max-height:480px){#end{padding-bottom:0}#end .row{position:sticky;bottom:0;z-index:1;background:var(--paper);margin:10px -20px 0!important;padding:10px 20px 14px;border-radius:0 0 18px 18px}#end .msg:empty{display:none}}
 .mini h2{font-family:var(--f-d);font-weight:700;font-size:40px;margin:0;line-height:1}
 .mini .sub{font-weight:800;color:var(--ink-2);margin:6px 0 4px}
 .standings{width:100%;border-collapse:collapse;margin:12px 0 4px;font-weight:800;font-size:14px;font-variant-numeric:tabular-nums}
@@ -291,7 +294,7 @@ body.touch #roleBox b,body.touch #leftBox b{font-size:15px}
 body.touch #roleBox,body.touch #leftBox{min-width:74px}
 body.touch #tTop{top:calc(62px + env(safe-area-inset-top,0px));right:12px}
 body.touch #feed{top:calc(62px + env(safe-area-inset-top,0px));left:12px;right:82px;max-width:none;align-items:flex-start;font-size:12px}
-body.touch #feed div{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.touch #feed div{max-width:100%;white-space:normal}
 body.touch #feed div:nth-last-child(n+4){display:none}
 body.touch #eyeMeter{top:calc(62px + env(safe-area-inset-top,0px));left:12px;transform:none}
 body.touch #eyeMeter .bar{width:90px}
@@ -302,6 +305,8 @@ body.touch #ink{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 body.touch #spec{bottom:calc(164px + env(safe-area-inset-bottom,0px));width:max-content;max-width:calc(100% - 24px);white-space:normal;text-align:center}
 body.touch #readyBtn{bottom:calc(200px + env(safe-area-inset-bottom,0px))}
 body.touch #lobby{top:calc(150px + env(safe-area-inset-top,0px));left:12px;right:12px;width:auto;max-height:calc(100% - 314px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+/* the tools come first: below the colour square they were off the screen, and a swipe on the square changes the colour instead of scrolling */
+body.touch #studio h2{order:-2;font-size:18px} body.touch #tools{order:-1;margin:4px 0 0} body.touch #toolsLbl{display:none}
 @media (orientation:portrait){
   body.touch #studio{left:0;right:0;top:auto;bottom:0;width:auto;max-height:52%;border-radius:20px 20px 0 0;border-bottom:0;box-shadow:0 -3px 0 var(--ink)}
 }
@@ -314,6 +319,7 @@ body.touch #lobby{top:calc(150px + env(safe-area-inset-top,0px));left:12px;right
   body.touch #lobby{top:calc(62px + env(safe-area-inset-top,0px));left:calc(12px + env(safe-area-inset-left,0px));right:auto;width:min(300px,40vw);max-height:calc(100% - 72px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
   body.touch #lobby:not([hidden])~#touch #stick{left:calc(min(300px,40vw) + 24px + env(safe-area-inset-left,0px))}
   body.touch #studio{left:auto;right:calc(12px + env(safe-area-inset-right,0px));top:calc(62px + env(safe-area-inset-top,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(300px,45vw);max-height:none;border-radius:22px;border-bottom:2.5px solid var(--ink);box-shadow:0 6px 0 var(--ink)}
+  body.touch .st-body{padding-top:10px} body.touch #studio .label{margin:8px 0 4px} body.touch .sv{height:88px}
   body.touch #studio:not([hidden])~#touch #tTop{top:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));left:calc(12px + env(safe-area-inset-left,0px));right:auto;flex-direction:row}
   body.touch #spec{bottom:calc(92px + env(safe-area-inset-bottom,0px));max-width:calc(100% - 340px)}
   body.touch #readyBtn{top:calc(62px + env(safe-area-inset-top,0px));bottom:auto}
@@ -321,6 +327,8 @@ body.touch #lobby{top:calc(150px + env(safe-area-inset-top,0px));left:12px;right
   body.touch #blind b{font-size:min(14vw,20vh)}
   body.touch #blind p{font-size:15px}
 }
+@media (pointer:coarse){#setMap,#hex,#pracMap{font-size:16px}}   /* under 16 px an iPhone zooms in when you tap the box, and stays zoomed */
+@media (max-width:380px){.roomrow{flex-wrap:wrap}.roomrow .field{flex:1 1 100%}.roomrow .btn{flex:1}}   /* small phones: the room code gets a line of its own, so all of it shows */
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="chromaflage" defer></script>
 <script src="/e63334287a3deaa3/elo.js" data-game="chromaflage" defer></script>
@@ -399,7 +407,7 @@ body.touch #lobby{top:calc(150px + env(safe-area-inset-top,0px));left:12px;right
     <div class="hue" id="hue"><i id="hueKnob"></i></div>
     <div class="hexrow"><div class="field"><span>#</span><input id="hex" maxlength="6" spellcheck="false" autocomplete="off" aria-label="Hex colour"></div></div>
     <div class="recent" id="recent" aria-label="Recent colours"></div>
-    <div class="label">Tools</div>
+    <div class="label" id="toolsLbl">Tools</div>
     <div class="tools" id="tools">
       <button class="tool" type="button" data-t="brush" aria-pressed="true" title="Brush (B)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l6 6-8.5 8.5-6-6z"/><path d="M5.5 12.5C3 13 3 16 2 20c4-1 7-1 7.5-3.5"/></svg>Brush</button>
       <button class="tool" type="button" data-t="pick" aria-pressed="false" title="Eyedropper (I): click anything in the world"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l6 6M17 7l-10 10-4 1 1-4 10-10"/><path d="M13 5l6 6"/></svg>Pick</button>
@@ -566,7 +574,7 @@ body.touch #lobby{top:calc(150px + env(safe-area-inset-top,0px));left:12px;right
   </section>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
 <script src="../autores.js"></script>
 <script src="shapes.js"></script> <!-- the furniture and fittings the maps are drawn with -->
 <script src="../netsmooth.js"></script>
@@ -3447,7 +3455,7 @@ const G={
   ink:10,shootCd:0,trig:false,trigT:false,dryToast:0,shotSeq:0,tgSeq:0,taSeq:0,tm:0,nextTaunt:0,tauntCd:0,specId:null,host:false,
   nm:new Map(),seenTg:new Map(),hostT:0,endShown:-1,seenFd:{},savedPaint:null,intentUnlock:false,paintDirty:false,paintSentT:0,stroking:false,
 };
-function now(){return G.mode==='online'?Net.now():Date.now()}
+function now(){return G.mode==='online'?Net.now():G.paused&&pausedAt?pausedAt:Date.now()}   // paused in practice: the clock on screen stands still too
 const DIFFS={1:{k:1.1,motion:.75,speed:2.6,range:18,hear:12,name:'Easy'},2:{k:1.5,motion:1.15,speed:3.1,range:25,hear:18,name:'Normal'},3:{k:2.6,motion:1.7,speed:3.6,range:34,hear:26,name:'Hard'}};
 // the blaster: one shot every FIRE_GAP seconds, hit or miss; a miss costs one ink, a hit costs nothing; ink trickles
 // back at one shot every INK_REGEN seconds all the time (no reload pause), so a seeker can keep shooting at a hider
@@ -4675,7 +4683,7 @@ function showResults(rs){
   const ids=rs.pl.slice();for(const u of rs.sk)if(ids.indexOf(u)<0)ids.push(u);
   let title=res.win==='hiders'?'Hiders win!':'Seekers win!',sub='';
   if(G.mode==='practice'&&G.pmode==='hide'){const found=rs.fd&&rs.fd.me;title=found?'Spotted!':'You stayed hidden!';sub=found?'The seeker bot found you after '+fmtT(rs.fd.me[1])+'.':'The seeker bot searched for '+fmtT(rs.set.seek)+' and never saw through your paint.'}
-  else if(G.mode==='practice'){const n=Object.keys(rs.fd||{}).length,tot=rs.pl.length-1;title=n===tot?'Found them all!':'Time\'s up';sub='You found '+n+' of '+tot+' bots. The ones you missed are glowing pink.'}
+  else if(G.mode==='practice'){const n=Object.keys(rs.fd||{}).length,tot=rs.pl.length-1;title=n===tot?'Found them all!':'Time\'s up';sub='You found '+n+' of '+tot+' bots.'+(n===tot?'':' The ones you missed are glowing pink.')}
   else{const n=Object.keys(rs.fd||{}).length;sub=(rs.set.mode==='infect'?'Infection':'Classic')+' · '+n+' found'+(res.win==='hiders'?' · '+hidersLeft(rs).length+' stayed hidden':'')}
   $('endTitle').textContent=title;$('endSub').textContent=sub;
   const tb=$('endTable');tb.innerHTML='<tr><th>Player</th><th>Role</th><th>Result</th><th>Round</th><th>Total</th></tr>';
@@ -4804,9 +4812,11 @@ function toMenu(){
   setupAttract();showAd('adMenu');
 }
 let pausedAt=0,pauseShownAt=0;
+// a phone that leaves the app comes back to the pause menu, so a call never costs a solo game (online never pauses)
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&matchMedia('(pointer:coarse)').matches&&G.mode==='practice')showPause()});
 function showPause(){
   if(G.mode==='menu'||G.paused||!$('end').hidden)return;
-  G.paused=true;pausedAt=now();pauseShownAt=performance.now();
+  pausedAt=now();G.paused=true;pauseShownAt=performance.now();
   $('pause').hidden=false;$('copyInvite').hidden=!(G.mode==='online'&&!Net.isPublic);$('toLobby').hidden=!(G.mode==='online'&&G.host&&G.rs&&G.rs.ph!=='lobby');
   $('pauseSub').textContent=G.mode==='practice'?(G.pmode==='hide'?'Hide practice':'Seek practice')+' · '+MAPS[mapIdx].name+' · the clock is stopped':(Net.isPublic?'Public lobby':'Room '+Net.room)+' · '+MAPS[mapIdx].name+' · the round keeps going';
   $('inviteMsg').textContent='';$('sens2').value=sens;$('vol2').value=volume;
@@ -4968,7 +4978,9 @@ function renderMePreview(){
       return'<defs><clipPath id="mpBody">'+sh+'</clipPath></defs><g fill="#1f1b33" stroke="#1f1b33" stroke-width="6" stroke-linejoin="round">'+sh+'</g><g fill="#fffaf1">'+sh+'</g><g clip-path="url(#mpBody)"><path d="M0 50q36-8 72 0v8q-36-8-72 0z" fill="#14b8a6"/><path d="M0 40q36-8 72 0v6q-36-8-72 0z" fill="#ffc83d"/></g><ellipse cx="31.5" cy="19.5" rx="1.9" ry="2.6" fill="#1f1b33"/><ellipse cx="40.5" cy="19.5" rx="1.9" ry="2.6" fill="#1f1b33"/>'})();
   svg.innerHTML=g+body+'</g>';
 }
-function setMsg(t,err){const m=$('netMsg');m.textContent=t;m.classList.toggle('err',!!err)}
+function setMsg(t,err){const m=$('netMsg'),was=m.textContent;m.textContent=t;m.classList.toggle('err',!!err);
+  // phones: the line is below the practice options, so bring it into view or the button looks dead
+  if(t&&(!was||err)&&document.body.classList.contains('touch')&&m.getBoundingClientRect().bottom>innerHeight-8)m.scrollIntoView({block:'center',behavior:'smooth'})}
 function sanitizeRoom(s){return String(s||'').toLowerCase().replace(/^cf-/,'').replace(/[^a-z0-9-]/g,'').slice(0,17)}
 function randomRoom(){return pick(['paint','swatch','hue','tint','blend','smudge','splash','palette','chroma'])+'-'+Math.floor(100+Math.random()*900)}
 function busy(on){for(const id of ['quick','joinRoom','pracHide','pracSeek'])$(id).disabled=on}
@@ -5025,7 +5037,10 @@ $('gfxSeg').onclick=ev=>{const q=ev.target.dataset&&ev.target.dataset.q;if(!q)re
 (function(){const b=document.createElement('button');b.id='readyBtn';b.type='button';b.className='btn teal sm';b.textContent='I\'m hidden, start the search';b.hidden=true;b.onclick=practiceReady;$('hud').appendChild(b);
   const lb=$('leftBox').querySelector('small');lb.id='leftLbl'})();
 document.addEventListener('pointerdown',()=>initAudio(),{once:true});
-if(isTouch){$('touchNote').hidden=false;document.body.classList.add('touch')}
+if(isTouch){$('touchNote').hidden=false;document.body.classList.add('touch');
+  // Controls, for thumbs
+  document.querySelectorAll('.keys').forEach(k=>{k.innerHTML=[['Left thumb','Move'],['Right thumb','Look'],['Jump','Jump'],['Paint','Paint studio'],['Crouch','Crouch'],['Lie','Lie flat'],['Flat','Flatten against a wall'],['Stick','Stick to a wall'],['Squeak','Squeak (bonus point)'],['Tag','Tag (seekers; hold to keep firing)']].map(a=>'<div><dt>'+a[0]+'</dt><dd>'+a[1]+'</dd></div>').join('')});
+  document.querySelectorAll('.setting>span').forEach(s=>{if(s.textContent==='Mouse speed')s.textContent='Look speed'})}
 addEventListener('pagehide',()=>{if(Net.refs)Net.leave()});
 // A tab in the background gets no animation frames, so the main loop stops. Keep this player in the room with a slow
 // timer instead (browsers still run it about once a second) and, if it's the host, keep the round moving and the tag

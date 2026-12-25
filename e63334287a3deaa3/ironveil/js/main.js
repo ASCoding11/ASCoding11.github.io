@@ -21,6 +21,7 @@
   const later = (fn) => new Promise((res, rej) => setTimeout(() => { try { fn(); res(); } catch (e) { rej(e); } }, 30));      // (rej: until December 2026 a step that failed was never heard of, and the page sat at "Building the hamlet" for good)
 
   async function boot() {
+    let figs = [];
     try {
       $('logo').textContent = MO.GAME_NAME; document.title = MO.GAME_NAME;
       const canvas = $('view');
@@ -37,7 +38,9 @@
         // one of each figure stands in front of the camera while the shaders are built, then goes (the programs stay)
         const v = MO.missions.current.views[0], tmp = ['r', 's', 'f'].map((k, i) => MO.enemies.actor(k, v[3] + i * 0.8, v[5])); MO.R.camera.position.set(v[0], v[1], v[2]); MO.R.camera.lookAt(v[3], v[4], v[5]); MO.R.camera.updateMatrixWorld();
         if (MO.R.noCard) { const f = $('t-foot'); f.textContent = MO.T('This browser is drawing without your graphics card, so the game will run slowly. Turn on graphics acceleration in the browser\'s settings, then reload the page.'); f.style.color = 'rgba(232,227,214,.85)'; }
-        MO.R.warm(); tmp.forEach((s) => s.remove()); booted = true; bootStep(1); window.__ready = true;
+        if (MO.jobs) MO.jobs.show(tmp[0]); MO.enemies.prime(); MO.R.ask(); figs = tmp; });
+      for (const t0 = performance.now(); performance.now() - t0 < 12000 && !MO.R.built();) await later(() => {});      // (12 s at most: warm() waits for whatever is left)
+      await later(() => { MO.R.warm(); figs.forEach((s) => s.remove()); booted = true; bootStep(1); window.__ready = true;
         let ok = false; try { ok = localStorage.getItem('ironveil:terms') === '1'; } catch (e) {}
         M.state = 'title'; show(ok ? 'title' : 'note'); $('boot').classList.add('done'); requestAnimationFrame(frame); MO.emit('ready'); });
     } catch (e) { MO.errors.push(String(e && e.stack || e)); const s = $('boot-sub'), b = document.createElement('button'); s.textContent = MO.T('The game could not start on this device. Reload the page to try again; closing other tabs can help.');
@@ -171,6 +174,7 @@
     $('s-shake').value = S.shake || 'full'; $('s-shake').addEventListener('change', (e) => { S.shake = e.target.value; MO.applyFeel(); MO.store(); });
     $('s-hints').checked = S.hints !== false; $('s-hints').addEventListener('change', (e) => { S.hints = e.target.checked; if (S.hints) { MO.save.hintsSeen = {}; MO.hud.resetHints(); } MO.store(); });      // (back on: every hint again)
     $('s-flash').checked = !!S.flash; $('s-flash').addEventListener('change', (e) => { S.flash = e.target.checked; MO.applyFeel(); MO.store(); });
+    $('s-keys-row').hidden = !!MO.touch;      // (a phone has none)
     $('s-help-row').hidden = !MO.touch || !!MO.mp; $('s-help').checked = S.help !== false; $('s-help').addEventListener('change', (e) => { S.help = e.target.checked; MO.store(); });      // (player.js: only for a thumb, and not against people)
     $('s-vibe-row').hidden = !(MO.touch && navigator.vibrate); $('s-vibe').checked = S.vibe !== false; $('s-vibe').addEventListener('change', (e) => { S.vibe = e.target.checked; MO.store(); if (S.vibe) MO.buzz(40); });      // (only where a phone can buzz)
     $('s-keys').addEventListener('change', (e) => { S.keys = e.target.value; MO.store(); keyLists(); MO.input.reset(); });
@@ -178,7 +182,7 @@
     for (const id of ['s-sens', 's-fov', 's-vol', 's-mus', 's-inv', 's-bright']) $(id).addEventListener('change', MO.store);      // kept as soon as it is let go of, not only on Done
     document.querySelectorAll('.btn').forEach((b) => b.addEventListener('pointerenter', () => { if (MO.audio.ready) MO.audio.play('ui_hover', { vol: 0.4 }); }));
     document.addEventListener('visibilitychange', () => { if (document.hidden && (M.state === 'play' || M.state === 'intro')) pause(true); });      // (the sound stops and starts by itself, on every screen: audio.js)
-    MO.on('touch', () => { keyLists(); $('p-tip').hidden = canFull || !MO.touch; $('s-help-row').hidden = !MO.touch || !!MO.mp; $('s-vibe-row').hidden = !(MO.touch && navigator.vibrate); });      // (input.js: from fingers to the mouse and keys, or back)
+    MO.on('touch', () => { keyLists(); $('p-tip').hidden = canFull || !MO.touch; $('s-keys-row').hidden = !!MO.touch; $('s-help-row').hidden = !MO.touch || !!MO.mp; $('s-vibe-row').hidden = !(MO.touch && navigator.vibrate); });      // (input.js: from fingers to the mouse and keys, or back)
     if (MO.mp) MO.mp.ui({ show: show, pause: pause, toTitle: toTitle, mark: () => { last = performance.now(); } });
     if (window.BackRoomLang && BackRoomLang.apply) BackRoomLang.apply(document.body);
   }

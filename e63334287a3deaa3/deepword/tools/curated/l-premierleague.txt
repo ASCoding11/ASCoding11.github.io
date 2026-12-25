@@ -68,8 +68,6 @@ oldham athletic
 barnsley
 wimbledon
 
-[deep]
-
 [add]
 # ---- spellings only
 manchester city|manchester c|man c|citizens|cityzens
@@ -121,3 +119,7 @@ oldham athletic|oldham athletic afc
 swindon town|robins|stfc
 wigan athletic|wafc|latics
 wimbledon|the dons|dons|crazy gang
+middlesbrough|middlesboro|middlesbro
+tottenham hotspur|tottnam|tottnham|tottenam|hotspur|hotspurs
+newcastle united|toon army
+sheffield wednesday|sheffield wed

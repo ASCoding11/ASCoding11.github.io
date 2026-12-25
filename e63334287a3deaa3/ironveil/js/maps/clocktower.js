@@ -19,7 +19,8 @@
   const MO = window.MO, PR = MO.props, PI = Math.PI;
   const WHO = 'Cpl. Dunning', DRV = 'Lucien';
   const T = { x: 0, z: -11.8 }, RISE = 0.25, TREAD = 4 / 12, BELL = 13, SILL = 13.85, ARCH = 16.6, TOP = 17.6, O = 3.8, I = 3.2;
-  const TRUCK = { x: 46, z: -62 }, BAKERY = { x: 22, z: -38.5 }, SUP = { x: 23.4, z: -41.7 };
+  const TRUCK = { x: 46, z: -62 }, BAKERY = { x: 22, z: -38.5 }, SUP = { x: 23.4, z: -41.7 },
+    BOX = { x: 2.7, z: -9.1 };      // the ammunition box in the belfry's corner, behind where you stand to shoot
   const SH = ['paint_blue', 'paint_red', 'paint_olive', 'paint_grey', 'planks_dark', 'paint_blue'];
   const inRect = (x, z, x0, z0, x1, z1, f) => Math.min(MO.smooth(x0 - f, x0, x), MO.smooth(x1 + f, x1, x), MO.smooth(z0 - f, z0, z), MO.smooth(z1 + f, z1, z));
   const PUDDLES = [[-6, 12, 1.8], [10, 5, 1.5], [-15, 19, 1.4], [-40, -2.5, 2.0], [25, -5, 1.8], [44, -2, 1.6], [-20, -29.5, 1.8], [12, -31, 2.0], [40, -28, 1.6],
@@ -146,6 +147,8 @@
       for (const q of [-1, 1]) b.box('planks_dark', 0.16, 2.3, 0.16, s * 1.35, BELL + 0.95, q * 0.5, { ch: 0.02, rx: -q * 0.42, col: 0.55 });
       b.box('planks_dark', 0.26, 0.2, 2.0, s * 1.35, BELL + 0.1, 0, { ch: 0.02, col: 0.55 }); b.col(s * 1.35, BELL + 1.5, 0, 0.26, 3.0, 1.9, 'wood'); }
     b.box('planks_dark', 3.0, 0.3, 0.3, 0, BELL + 3.0, 0, { ch: 0.02, col: 0.6 }); b.col(0, BELL + 1.9, 0, 1.5, 1.1, 1.5, 'metal');
+    PR.crate(b, BOX.x - T.x, BELL, BOX.z - T.z, 0.12, 0.62, 'paint_olive'); b.box('canvas', 0.4, 0.05, 0.2, BOX.x - T.x, BELL + 0.4, BOX.z - T.z, { ch: 0.02, ry: 0.4 });      // (with a bandolier and loose clips on its lid)
+    for (let i = 0; i < 5; i++) b.box('brass', 0.07, 0.03, 0.075, BOX.x - T.x - 0.16 + i * 0.08, BELL + 0.44, BOX.z - T.z + 0.05 - i * 0.03, { ch: 0.006, ry: 0.4 + (i % 2) * 0.5 });
     // lamps: the ground floor and two landings
     for (const q of [[I - 0.08, 2.4, -0.5, -PI / 2], [I - 0.08, 26 * RISE + 2.0, 2.6, -PI / 2], [I - 0.08, 39 * RISE + 2.0, -2.6, -PI / 2], [I - 0.08, 2.6, 2.4, -PI / 2]]) {
       b.box('paint_dark', 0.12, 0.2, 0.12, q[0], q[1] + 0.12, q[2], { ch: 0.01 }); b.sph('glow_warm', 0.06, q[0] - 0.12, q[1], q[2], { seg: 6, seg2: 4 }); b.cyl('paint_dark', 0.12, 0.05, 0.08, q[0] - 0.12, q[1] + 0.08, q[2], { seg: 8 });
@@ -420,6 +423,7 @@
       { x: 0, z: -16.4, y: 2.4, label: MO.T('Tower'), get hide() { return M.state_().phase !== 'in'; } },
       { x: 0, z: -11.8, y: BELL + 1.7, label: MO.T('Belfry'), get hide() { return M.state_().phase !== 'climb'; } },
       { get x() { return CR.x; }, get z() { return CR.z; }, get y() { return CR.y + 2.3; }, label: MO.T('Marcel'), get hide() { return M.state_().phase !== 'watch' || !CR.live || CR.gone; } },
+      { x: BOX.x, z: BOX.z, y: BELL + 1, label: MO.T('Ammunition'), opt: true, get hide() { return M.state_().phase !== 'watch' || !M.state_().low; } },
       { x: SUP.x + 0.4, z: SUP.z, y: 1.7, label: MO.T('Ammunition'), opt: true, get hide() { return M.state_().phase !== 'escape'; } }
     ],
     skipPost: (p, st) => (p.part === 'in' && st.phase !== 'in' && st.phase !== 'climb') || (!!p.wave && ((st.wave || 0) >= p.wave || st.phase === 'shelled' || st.phase === 'escape')),
@@ -441,6 +445,13 @@
       if (st.phase === 'climb' && P.pos.y > BELL - 0.6 && Math.abs(P.pos.x - T.x) < O && Math.abs(P.pos.z - T.z) < O && !EN.list.some((s) => s.alive && s.perch !== undefined)) watch(M, st);      // (in the belfry, arches included)
       // --- the watch: Marcel, and the men sent after him
       if (CR.s) courier(M, dt, st);
+      /* the rifle has 30 rounds and no man falls near enough to leave you any: until 25 December 2026 whoever missed a lot stood up
+         there with a submachine gun, 40 m from the men after Marcel. The marker is there only while the rifle is nearly out */
+      if ((st.phase === 'climb' || st.phase === 'watch') && P.alive && P.pos.y > BELL - 0.6) {
+        if (MO.weapon.scope) st.low = MO.weapon.ammo + MO.weapon.reserve <= 10;
+        if (st.low && !st.lowSaid && st.phase === 'watch') { st.lowSaid = true; M.say(WHO, 'Low on rounds? There is a box of ammunition in the corner of the belfry.', 4); }
+        if (Math.hypot(BOX.x - P.pos.x, BOX.z - P.pos.z) < 1.5 && MO.weapon.restock()) { st.low = false; MO.hud.msg(MO.T('Ammunition restocked')); A.play('mag_in', { vol: 0.7, pitch: 0.85 }); }
+      }
       if (st.phase === 'watch' && st.through) { st.shellIn -= dt; if (st.shellIn <= 0) shelled(M, st); }
       // --- the shells: in front of the tower, then the roof, then the belfry itself
       if (st.phase === 'shelled') {

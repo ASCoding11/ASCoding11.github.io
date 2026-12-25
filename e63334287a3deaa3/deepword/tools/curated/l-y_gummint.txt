@@ -32,9 +32,35 @@ bubble yum
 life savers
 spearmint
 breath savers
-peppermint
-gumball
+polo
+vicks
 --- 30
+junior mints
+york
+andes mints
+luden's
+nicorette
+airwaves
+trebor
+fruit stripe
+lockets
+strepsils
+after eight
+excel
+pez
+ice breakers ice cubes
+soft mints
+listerine strips
+cepacol
+Super Bubble
+smint
+chloraseptic
+mentos gum
+cold-eeze
+smith brothers
+razzles
+Halls Soothers
+Fox's Glacier Mints
 
 [gem]
 chiclets
@@ -64,16 +90,14 @@ Dentyne Pure
 Trident Vibes
 Trident Unicorn
 Trident Senses
-Excel
-Excel Mints
+Excel|excel mints|excel gum
 Bubbaloo
 Gatorgum
-Mentos Pure Fresh
 Ice Breakers Duo
 Ice Breakers Cool Mints
 Ice Breakers Sours
 XyliChew
-Epic Dental|epic xylitol
+Epic Dental|epic xylitol|epic|epic gum
 Peppersmith
 True Gum
 Chewsy
@@ -85,7 +109,7 @@ Habitrol
 Nicoderm gum
 Center Shock
 Love Is
-Big Babol
+Big Babol|babol
 Vivident
 Daygum
 Happydent
@@ -96,7 +120,7 @@ Lotte Green Gum
 Lotte Juicy and Fresh
 Lotte Acuo|acuo
 Lotte Spearmint
-Kiss Mint
+Kiss Mint|lotte kiss mint
 Mintia
 Bubble King
 Dirol
@@ -112,9 +136,7 @@ Project 7 gum|project 7
 Starburst gum
 Fleer
 Bazooka Joe
-Hubba Bubba Max
 Cinnaburst
-Hollywood Chewing Gum
 Adams
 Cadbury Adams
 Mars Wrigley
@@ -127,7 +149,6 @@ Ice Chips
 Simply Mints
 Pur Mints
 Spry Mints
-Tic Tac Freshmints
 Tic Tac Orange
 Mint Mates
 Canada Mints
@@ -135,12 +156,11 @@ Choward's|c howards
 Callard and Bowser
 Wilhelmina Pepermunt|wilhelmina
 King Pepermunt|king peppermints
-Pez
+Pez|pez mints
 Nuttall's Mintoes|mintoes
 Romney's Kendal Mint Cake|romneys
 Quiggin's Kendal Mint Cake
 Fox's Glacier Fruits
-Trebor Softmints
 Extra Strong Mints
 Grether's Pastilles|grethers
 Wick Blau
@@ -157,10 +177,10 @@ Cachou Lajaunie
 Anis de Flavigny
 Pastiglie Leone|leone
 Golia
-Strepsils
-Lockets
+Strepsils|strepsels|strepcils|strepsil|streptsils
+Lockets|locket
 Victory V
-Hacks
+Hacks|hacks blackcurrant
 Olbas Pastilles|olbas
 Meggezones
 Potter's
@@ -184,32 +204,21 @@ Vicks VapoCOOL Drops
 Buckley's
 Comvita
 Wedderspoon
-Manuka Health
+Manuka Health|manuka honey drops|manuka honey lozenges
 Zand
-Mucinex InstaSoothe
+Mucinex InstaSoothe|mucinex|mucinex lozenges
 Halls Defense
 Halls Breezers
-Halls Soothers
+Halls Soothers|soothers|halls soother
 Halls Sugar Free
 Ricola Pearls
 Equate cough drops
 Up and Up cough drops
-Fisherman's Friend Original
 Jila
 Sweet Mint
 Mentos Rainbow
-Mentos Gum Pure Fresh
 Bubble Gum Cigars
-Pine Brothers Softish
-Cepacol Extra Strength
-Chloraseptic Lozenges
-Sucrets Classic
-Cold-Eeze Lozenges
-Zarbee's Cough Soothers
-Burt's Bees Throat Drops
 Ricola Lemon Mint
-Fisherman's Friend Mint
-Hacks Blackcurrant
 Swell Bubble Gum
 Bub's Daddy
 Bubble Jug
@@ -248,5 +257,155 @@ Ga-Jol
 Pecto
 Trident Xtra Care
 Mentos UP2U
-Clorets Fresh
-Lotte Kiss Mint
+Beechies|beech nut|beechnut|beech nut gum|beech-nut gum
+Vivil
+Anta Flu|anta
+Nuud|nuud gum
+Milliways|milliways gum
+Vocalzone|vocalzones
+Dequadin
+Quench Gum|quench
+Skittles gum|hubba bubba skittles|skittles bubble gum
+Zellie's|zellies
+Jawliner|jawline gum|jawliner gum|jaw gum
+Rockjaw
+Viter Energy
+Sencha Naturals|sencha mints
+Newman's Own mints|newmans own|newman's own
+Myntz
+Binaca
+Barkleys|barkley's|barkleys mints
+Honibe
+N'ice
+Throat Coat|traditional medicinals
+Bubble Beeper
+Everest|everest gum
+Bendicks|bendicks bittermints|bittermints
+polo|rowntrees polo|polo mints with hole
+winterfresh|winterfresh gum|winter fresh|winter fresh gum|winterfresh chewing gum
+spearmint|spearmint gum|wrigleys spearmint gum|spearmint chewing gum
+trebor mints|trebor extra strong|extra strong mint|extra strongs|trebor mint
+fisherman's friend|fishermans friend original|fishermans friend mint|fishermen's friend|fisherman friend|fishermans friends|fisher mans friend|fishermens friends
+hubba bubba|hubba bubba max|hubbabubba|huba bubba|hubber bubber|hubble bubble|hubba bubba gum|huba buba|huba bubba gum|hubba hubba
+bubble tape|hubba bubba bubble tape|bubblegum tape|bubble gum tape|tape gum|hubba bubba tape
+mentos gum|mentos pure fresh|mentos gum pure fresh
+chloraseptic|chloraseptic lozenges|cloraseptic|chlorasceptic
+cold-eeze|cold eeze lozenges
+cepacol|cepacol extra strength
+sucrets|sucrets classic
+luden's|ludens cough drops|ludens cherry|luden|ludens throat drops
+ricola|ricola swiss herb drops|ricola honey lemon|ricola cough drops|ricolas|riccola|rickola|ricola lozenges
+halls|halls mentho lyptus|halls cough drops|hall|honey lemon halls|halls cherry|halls mints|hauls|halls menthol|cherry halls|halls honey lemon
+york|york peppermint pattie|peppermint patty|peppermint pattie|york mints|york peppermint patties|york patties|peppermint patties
+after eight|after eight mints|after eight mint chocolate
+burt's bees|burts bees throat drops
+zarbee's|zarbees cough soothers
+teaberry|clarks teaberry
+mastic|mastic gum|mastiha gum|chios gum
+Thrills|thrills gum
+Clorets|clorets fresh
+tic tac|tic tac freshmints|orange tic tacs|mint tic tacs|tic tacks|tik tak|tik tac|tic tak|tick tac|tick tack
+soft mints|trebor softmints
+hollywood|hollywood chewing gum|hollywood gum
+pine bros|pine brothers softish
+andes mints|andes|andies|andes chocolate
+5 gum|five|5 gum cobalt|five gum cobalt|5gum
+listerine strips|listerine|listerine breath strips|breath strips
+nicorette|nicotine gum|nicorette gum
+glee gum|glee
+chiclets|chicklets|chicklet|chiklets|chiclet gum
+smith brothers|smith bros|smith bros cough drops|smith brothers cough drops
+wrigley's|wrigleys gum|wriggleys|wrigglys|riggleys|rigleys|wrigly|wriggley|wrigley gum|wriggly
+extra|extra gum|extra spearmint|extra polar|extra peppermint gum|extra chewing gum|wrigley extra
+orbit|orbit gum|orbits|wrigley orbit|orbit spearmint
+big red|big red cinnamon gum
+juicy fruit|juicy fruit gum|juicyfruit|juice fruit|juicy fruits
+doublemint|doublemint gum|double mint gum|wrigleys double mint|dubble mint
+trident|tridant|trident chewing gum|trident spearmint|trydent
+bubblicious|bubble licious|bubbleicious|bubbalicious|bubblicious gum
+bubble yum|bubble yum gum|bubbalyum|bubble yums
+dubble bubble|double bubble gum|dubble buble
+big league chew|big leage chew|big league|big league chew gum|major league chew|big league gum
+ice breakers|ice breaker|ice breakers mints|ice breakers gum|ice breaker mints
+altoids|altoid|altoids mints|alltoids|altiods|aultoids
+mentos|mentos mint|menthos|mentose|mentos candy
+eclipse|eclipse mints|eclips
+dentyne|dentine|dentyne gum|dentine ice|dentyne ice gum|denteen
+stride|strides
+life savers|life saver mints|lifesavers mints|wintergreen life savers|lifesaver mints
+bazooka|bazooka joe gum|bazooka joes|bazooka gum|bazuka
+Fox's Glacier Mints|foxs|foxes glacier mints|glacier mint
+Uncle Joe's Mint Balls|uncle joe's
+Minties|pascall minties|pascall
+boomer gum|boomer
+malabar gum|malabar
+neuro gum|neuro mints|neurogum
+hint mint|hint
+sour patch kids gum|sour patch gum
+vicks|vicks cough drops|vics|vicks vapo drops
+fruit stripe|fruit stripes|fruit stripe chewing gum|zebra stripe gum
+junior mints|jr mints
+Haviland Thin Mints|thin mints
+polar ice|polar ice gum
+black jack|blackjack|blackjack gum
+breath savers|breath saver|breathsaver
+pep-o-mint|pep o mint life savers
+airwaves|airwave
+Ludens honey licorice|ludens honey
+charms blow pop|charms
+
+[drop]
+big red|big red soda
+mints
+bubble gum
+peppermint
+gumball
+xylitol
+starlight mints
+mint creams
+buttermints
+sour gum
+after dinner mints
+mint humbugs
+mint imperials
+aquafresh
+airborne
+prince polo
+gum wall
+york benimaru
+does your chewing gum lose its flavour
+polo cockta
+bigc extra
+mister york
+jorgito
+functional chewing gum
+charlie halls original fair deal cafe
+york fruits
+terrys york fruits
+toblerone mint
+rowntrees fruit pastilles
+jujyfruits
+mint hot chocolate
+mint mocha
+chocolate mint shake
+citrus mint water
+raisin bran extra
+gum base
+hersheys cookies n mint
+aero mint
+mint chocolate
+life savers gummies
+gum drops
+rowntrees polo
+winterfresh gum
+spearmint gum
+trebor extra strong
+hubba bubba bubble tape
+ludens cough drops
+ricola swiss herb drops
+halls mentho lyptus
+york peppermint pattie
+after eight mints
+clarks teaberry
+mastic gum
+thrills gum

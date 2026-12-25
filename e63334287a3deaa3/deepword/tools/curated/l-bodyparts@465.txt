@@ -47,8 +47,13 @@ jaws
 guts
 pecs
 bust
-
-[lure]
+Core
+Lats
+womb
+Fist
+quad
+side
+Scar
 
 [gem]
 # The back of the neck, the soft end of the ear, the forearm bone on the little-finger side.
@@ -59,5 +64,6 @@ jowl
 pore
 lens
 
-[deep]
-# Nothing to name: womb, pate, side, loin, lats, disc, core and quad are on no said line, so they score 90.
+[drop]
+dna
+loop of henle

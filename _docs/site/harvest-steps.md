@@ -25,3 +25,6 @@ picture is retaken.
 written on every frame go through `say(id, text)`, which only touches the page when the words change (so nothing else
 should set those elements), numbers through `fmt()`, which keeps its formatters, and the 3D view isn't drawn while
 it's scrolled off the screen (`stageSeen`).
+
+**Fingers:** on touch screens the sliders take a tap in a 38 px tall strip (they were 16 px), and so does the link back to
+Engineering projects. Computers are unchanged.

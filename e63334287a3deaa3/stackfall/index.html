@@ -57,7 +57,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offse
 #muteBtn.muted .off{display:block}
 
 /* touch controls: two groups (move | actions), each a 2 x 2 grid */
-#touch{position:absolute;inset:0;pointer-events:none}
+#touch{position:absolute;inset:0;pointer-events:none;padding:0 env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)}   /* the padding is only read by computeLayout and placeTouch: how far the notch reaches in */
 #touch .tg{position:absolute;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:8px;pointer-events:none}
 #touch button{pointer-events:auto;touch-action:none;border-radius:16px;border:1px solid rgba(255,255,255,.16);background:rgba(28,38,72,.82);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:700 12px var(--f-u);letter-spacing:.08em;text-transform:uppercase;padding:0;box-shadow:0 4px 0 rgba(0,0,0,.35);-webkit-user-select:none;user-select:none}
 #touch button svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
@@ -101,6 +101,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offse
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .seg button{background:transparent;border:0;padding:6px 10px;font:700 14px var(--f-d);cursor:pointer;color:var(--ink-2)}
 .seg button[aria-checked="true"]{background:rgba(255,216,74,.18);color:var(--gold)}
+@media (pointer:coarse){.seg button{min-width:40px;min-height:38px}}   /* a finger needs more than a mouse */
 .seglbl{font:800 11px var(--f-u);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-right:6px}
 .mfoot{margin-top:14px}
 
@@ -117,6 +118,12 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offse
 .keys dd{margin:0;color:var(--ink-2)}
 .touchnote{display:none}
 .is-touch .touchnote{display:block}
+/* phones and tablets: the buttons on the screen instead of the list of keys */
+.keys.tkeys{display:none}
+.tkeys dt{display:flex;gap:4px;padding:5px 7px;justify-self:stretch;justify-content:center}
+.tkeys dt svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.tkeys dd{align-self:center}
+@media (pointer:coarse){#how .keys{display:none}#how .tkeys{display:grid}.is-touch .touchnote{display:none}}
 
 /* game over */
 .grid4{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0 18px}
@@ -260,6 +267,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offse
         <dt>ESC / <span data-kb="pause" data-kb-case="upper">P</span></dt><dd>Pause</dd>
         <dt data-kb="mute" data-kb-case="upper">M</dt><dd>Sound on / off</dd>
       </dl>
+      <dl class="keys tkeys" id="tkeys"></dl>
       <p class="howtxt touchnote">On a touch screen, use the buttons: arrows to move, the chevron to soft drop, the round arrows to turn, and Drop to slam the piece down.</p>
       <div class="row" style="margin-top:12px"><button class="cta" id="howClose" type="button">Got it</button><button class="ghost" id="keysHow" type="button">Change keys</button></div>
     </div>
@@ -608,6 +616,7 @@ const PIECE_RGB=[null,[62,224,198],[255,200,64],[224,100,216],[150,220,70],[255,
 let WR=null;
 function tileFn(c,s,rgb,t){if(!(WR&&WR.tile(c,s,rgb,t,drawTile)))drawTile(c,s,rgb)}
 let VW=0,VH=0,DPR=1,LY=null,isTouch=false;
+const notch=()=>{const c=getComputedStyle($('touch')),n=v=>Math.max(10,parseFloat(v)||0);return[n(c.paddingLeft),n(c.paddingRight)]};   // the touch buttons' distance from each side
 const tiles=[],ghosts=[],sandTiles=[],sandGhosts=[],dangerLines=[],LANE=[],SLANE=[];let whiteTile=null,boardBg=null,backdrop=null,beam=null,WPAD=3;
 function css(rgb,a){return 'rgba('+rgb[0]+','+rgb[1]+','+rgb[2]+','+(a==null?1:a)+')'}
 function shadeRgb(rgb,f){return [Math.max(0,Math.min(255,Math.round(rgb[0]*f))),Math.max(0,Math.min(255,Math.round(rgb[1]*f))),Math.max(0,Math.min(255,Math.round(rgb[2]*f)))]}
@@ -724,7 +733,7 @@ function computeLayout(){
   let ax=10,ay=50,aw=VW-20,ah=VH-60,ctrl=null;
   if(isTouch){
     if(VH>=VW){const ch=Math.round(Math.min(186,Math.max(128,VH*0.2)));ctrl={kind:'bottom',h:ch};ax=6;aw=VW-12;ay=46;ah=VH-46-ch-14}
-    else{const cw=Math.round(Math.min(220,Math.max(150,VW*0.21)));ctrl={kind:'sides',w:cw};ax=cw;aw=VW-2*cw;ay=6;ah=VH-12}
+    else{const cw=Math.round(Math.min(220,Math.max(150,VW*0.21)));const[nl,nr]=notch();ctrl={kind:'sides',w:cw};ax=cw+nl-10;aw=VW-2*cw-nl-nr+20;ay=6;ah=VH-12}
   }
   const UH=20.6,cw=Math.min(aw/21.4,ah/UH),cn=Math.min(aw/14.8,ah/UH);
   const narrow=cn>cw*1.08,cell=Math.max(6,Math.floor(narrow?cn:cw));
@@ -756,9 +765,9 @@ function placeTouch(){
     Object.assign(tl.style,{left:'8px',right:'',bottom:safeB+'px',top:'',width:w+'px',height:h+'px'});
     Object.assign(tr.style,{left:'',right:'8px',bottom:safeB+'px',top:'',width:w+'px',height:h+'px'});
   }else{
-    const w=LY.ctrl.w-18,h=Math.min(176,VH-60);
-    Object.assign(tl.style,{left:'10px',right:'',bottom:safeB+'px',top:'',width:w+'px',height:h+'px'});
-    Object.assign(tr.style,{left:'',right:'10px',bottom:safeB+'px',top:'',width:w+'px',height:h+'px'});
+    const w=LY.ctrl.w-18,h=Math.min(176,VH-60),[nl,nr]=notch();
+    Object.assign(tl.style,{left:nl+'px',right:'',bottom:safeB+'px',top:'',width:w+'px',height:h+'px'});
+    Object.assign(tr.style,{left:'',right:nr+'px',bottom:safeB+'px',top:'',width:w+'px',height:h+'px'});
   }
 }
 function resize(){
@@ -1139,8 +1148,21 @@ $('modesP').onclick=toModes;$('modesO').onclick=toModes;
 $('pauseBtn').onclick=()=>{if(paused)resume();else pause()};
 $('muteBtn').onclick=()=>{ensureAudio();setMuted(!muted)};
 $('soundMenu').onclick=$('soundPause').onclick=()=>{ensureAudio();setMuted(!muted)};
-$('keysMenu').onclick=$('keysPause').onclick=$('keysHow').onclick=()=>KB.open();
-function openHow(tab){setTab(tab);$('how').hidden=false;$('howClose').focus()}
+// On a phone Controls shows what the buttons on the screen do (the keys are still under Change keys there).
+const COARSE=matchMedia('(pointer:coarse)');
+$('keysMenu').onclick=$('keysPause').onclick=()=>COARSE.matches?openHow(game&&screen==='game'?game.mode:'classic',true):KB.open();
+$('keysHow').onclick=()=>KB.open();
+function openHow(tab,ctl){
+  setTab(tab);$('how').hidden=false;
+  if(!COARSE.matches){$('howClose').focus();return}
+  $('howClose').focus({preventScroll:true});$('how').scrollTop=0; // from the top: focusing the last button would scroll to the end
+  if(ctl)$('tkeys').scrollIntoView({block:'center'});
+}
+for(const [acts,txt] of [['left right','Move (hold to slide)'],['soft','Soft drop'],['hard','Hard drop'],['cw','Rotate clockwise'],['ccw','Rotate counter-clockwise'],['hold','Hold (Classic)']]){
+  const dt=document.createElement('dt'),dd=document.createElement('dd');
+  for(const a of acts.split(' '))dt.append(document.querySelector('#touch [data-a="'+a+'"] svg').cloneNode(true));
+  dd.textContent=txt;$('tkeys').append(dt,dd);
+}
 function closeHow(){$('how').hidden=true}
 function setTab(t){$('tabC').setAttribute('aria-selected',String(t==='classic'));$('tabS').setAttribute('aria-selected',String(t==='sand'));$('howC').hidden=t!=='classic';$('howS').hidden=t!=='sand'}
 $('howMenu').onclick=()=>openHow('classic');$('howPause').onclick=()=>openHow(game?game.mode:'classic');

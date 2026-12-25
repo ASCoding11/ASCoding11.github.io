@@ -56,6 +56,9 @@ first 10 matches move faster; leaving an online match after 45 s counts as last 
 `rooms/sc-ratings/players/<uid>`, which the existing rules allow; each player's own browser writes their rating, so
 it isn't cheat-proof.
 
+**Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
+a game. Online play never pauses. Practice time (`nowMs()`) leaves out every paused moment, so the match clock really stops.
+
 **Ranked wins (December 2026):** every egg sends its own Ranked | Unranked choice in its player node (`rk: 1` when
 Ranked, nothing when Unranked, so a page from before this counts as unranked). Once a real egg that chose Ranked has
 been in your online match, the match is ranked for you too whatever your own switch says, and it stays ranked until
@@ -334,3 +337,8 @@ below). Nothing in the game changes: it follows the `kills` count the game alrea
 **Spanish** (lang.js): the game's own words are in `shell-crackers/es.js` (the Locker's too), text it puts together
 goes through `TX()`, HUD parts that change during play are `data-noi18n`, and weapon, map, bot, streak and reward
 names stay as they are.
+
+**Phones (December 2026):** the Controls list has two versions, `.tOnly` (the touch buttons) and `.kOnly` (the keys), and
+`setTouchUI()` also swaps "Mouse speed" for "Look speed". Held sideways, the feed sits left of Reload and Bomb and the
+result's buttons stick to the bottom of the card. `#board` is above the touch buttons while TAB is held. `setMsg()`
+scrolls its message into view on touch.

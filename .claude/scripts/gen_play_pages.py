@@ -50,7 +50,7 @@ HEAD = '''<!doctype html>
 <style>
 .pg-grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin:22px 0 46px}}
 .pg-card{{display:block;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel);color:var(--ink);text-decoration:none;transition:border-color .16s,transform .16s}}
-.pg-card:hover{{border-color:var(--ink-3);transform:translateY(-2px)}}
+@media (hover:hover) and (pointer:fine){{.pg-card:hover{{border-color:var(--ink-3);transform:translateY(-2px)}}}}
 .pg-card img{{display:block;width:100%;aspect-ratio:8/5;object-fit:cover;background:var(--panel-2)}}
 .pg-card div{{padding:14px 16px 16px}}
 .pg-card h3{{margin:0 0 6px;font:600 19px/1.2 var(--display)}}
@@ -72,7 +72,8 @@ HEAD = '''<!doctype html>
   </div>
 '''
 
-FOOT = '''  <footer>© 2026 ASCoding · <a href="/about/">About</a> · <a href="/outreach/">Outreach</a> · <a href="/contact/">Contact</a> · <a href="/privacy.html">Privacy policy</a> · <a href="/terms/">Terms</a></footer>
+FOOT = '''  </main>
+  <footer>© 2026 ASCoding · <a href="/about/">About</a> · <a href="/outreach/">Outreach</a> · <a href="/contact/">Contact</a> · <a href="/privacy.html">Privacy policy</a> · <a href="/terms/">Terms</a></footer>
 </div>
 <script src="/analytics/tracker.js" data-site="play" defer></script>
 <script src="/account/account.js" defer></script>
@@ -90,13 +91,16 @@ FIND_CSS = '''.pg-find{margin:34px 0 0}
 .pg-box input::placeholder{color:var(--ink-2)}
 .pg-box input::-webkit-search-cancel-button{display:none}
 .pg-x{flex:none;width:38px;height:38px;border:0;border-radius:10px;background:none;color:var(--ink-2);font-size:22px;line-height:1;cursor:pointer}
-.pg-x:hover{color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.pg-x:hover{color:var(--ink)}}
 .pg-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
 .pg-tab{flex:none;min-height:42px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink-2);font:600 15px/1 var(--body,inherit);white-space:nowrap;cursor:pointer}
-.pg-tab:hover{color:var(--ink);border-color:var(--ink-3)}
+@media (hover:hover) and (pointer:fine){.pg-tab:hover{color:var(--ink);border-color:var(--ink-3)}}
 .pg-tab[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--ground)}
 .pg-tab small{margin-left:7px;font:500 12px/1 var(--mono);opacity:.75}
 .pg-msg{margin:18px 0 0;color:var(--ink-2);font-size:16px}
+.pg-more{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:18px 0 0}
+.pg-more p{margin:0;color:var(--ink-2);font-size:16px}
+.pg-more .btn{font-family:inherit;cursor:pointer}
 .pg-find :focus-visible:not(input){outline:2px solid var(--accent);outline-offset:2px}
 .pg-find [hidden],.pg-off{display:none!important}
 @media (max-width:640px){.pg-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(50% - 50vw);padding-inline:calc(50vw - 50%)}.pg-tabs::-webkit-scrollbar{display:none}}
@@ -143,12 +147,13 @@ def main():
         shutil.copyfile(os.path.join(BR, 'm', 'thumbs', g['folder'] + '.jpg'), os.path.join(PLAY, 'img', g['slug'] + '.jpg'))
 
     # The hub
-    desc = (f'{len(games)} free browser games made by ASCoding: shooters, racing, obbies, sports, party, puzzle, word and '
-            'horror games. Play solo or online with friends, on a computer or a phone, with nothing to install.')
+    desc = (f'{len(games)} free browser games by ASCoding: shooters, racing, obbies, sports, puzzles and more. Play solo or '
+            'online with friends, on a phone or computer.')
     out = HEAD.format(title='Free Browser Games by ASCoding', desc=e(desc), url=GH + '/play/',
                       img=f'{GH}/play/img/{games[0]["slug"]}.jpg', cur=' aria-current="page"')
     out = out.replace('</style>', FIND_CSS + '</style>', 1)
-    out += '''  <header>
+    out += '''  <main>
+  <header>
     <p class="kicker">Free to play</p>
     <h1>Games</h1>
     <p class="intro">Every game here is made by the ASCoding team and runs right in the browser, with nothing to install.
@@ -168,7 +173,7 @@ def main():
             continue
         out += f'  <h2 class="pg-cat" id="{c.lower()}">{e(c)} games</h2>\n  <div class="pg-grid">\n'
         out += ''.join(hub_card(g, find) for g in gs) + '  </div>\n'
-    out += FOOT.replace('<script src="/analytics/', '<script src="/gamefind.js?v=20261223b" defer></script>\n<script src="/play/find.js?v=20261223a" defer></script>\n<script src="/analytics/', 1)
+    out += FOOT.replace('<script src="/analytics/', '<script src="/gamefind.js?v=20261223b" defer></script>\n<script src="/play/find.js?v=20261225a" defer></script>\n<script src="/analytics/', 1)
     open(os.path.join(PLAY, 'index.html'), 'w').write(out)
 
     # One page per game
@@ -179,7 +184,8 @@ def main():
         title = f'{g["name"]}: play free online | ASCoding Games'
         d = f'{g["name"]} is a free {g["cat"].lower()} game you can play in your browser. {g["tag"]}'
         out = HEAD.format(title=e(title), desc=e(d), url=f'{GH}/play/{g["slug"]}/', img=f'{GH}/play/img/{g["slug"]}.jpg', cur='')
-        out += f'''  <header>
+        out += f'''  <main>
+  <header>
     <p class="kicker"><a href="/play/#{g["cat"].lower()}" style="color:inherit">{e(g["cat"])} game</a></p>
     <h1>{e(g["name"])}</h1>
     <p class="intro">{e(g["tag"])}</p>

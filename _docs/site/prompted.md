@@ -27,3 +27,10 @@ has two WebP copies beside it, `preview-1280.webp` and `preview-1920.webp`, whic
 **Phones:** the Add schools search (`.lib-top`) sticks to the top of the dialog only on tall, wide screens: on an
 upright phone and on anything up to 560 px high (a phone held sideways) it scrolls away with the list, or it would
 cover it. Every box you type in is 16px on touch screens, so an iPhone does not zoom the page.
+
+**Long names and links (December 2026):** a school's notes and its prompts wrap a link or a long word with no spaces
+(`overflow-wrap:anywhere`), so nothing is cut at the card's edge on a phone.
+
+**Motion (December 2026):** windows and the messages at the bottom come in with a fade and small rise (0.22 s,
+`@starting-style`, styles only) and close at once, so nothing covers the list while it redraws. Off with reduced motion;
+a browser without `@starting-style` just shows them.

@@ -183,6 +183,7 @@ What each part of the site is, in the order it was written.
 - `e63334287a3deaa3/miles.js` [notes](_docs/site/miles.md): status tiers, "miles with us"
 - `e63334287a3deaa3/avismiles.js` [notes](_docs/site/avismiles.md): Avis miles, for players who booked with Avis
 - `e63334287a3deaa3/keybinds.js` [notes](_docs/site/keybinds.md): rebindable controls shared by the keyboard Back Room games
+- `e63334287a3deaa3/controls.js` [notes](_docs/site/controls.md): controllers and keys that never stick, for the games that opt in, and the test of every game's controls
 - `e63334287a3deaa3/school.js` [notes](_docs/site/school.md): Your school: each player picks the school they go to
 - `e63334287a3deaa3/news.js` [notes](_docs/site/news.md): What's new, laid out like a newsstand
 - `e63334287a3deaa3/favorites.js` [notes](_docs/site/favorites.md): Favorites
@@ -262,6 +263,8 @@ Too short to need a file of their own:
 **Smart bots** [notes](_docs/site/smart-bots.md): the plan and order for giving every game with computer opponents bots that decide well
 
 **Site upkeep** [notes](_docs/site/upkeep.md): what the agent teams check and fix each night when nobody has given them work, and their limits
+
+**Tests** [notes](_docs/site/tests.md): `_tests/`: every game opened, played, paused and restarted at computer and phone size plus its own rules, the small checks of single functions, and the [list of faults they found](_docs/site/test-bugs.md)
 
 ## Rules for the whole site
 

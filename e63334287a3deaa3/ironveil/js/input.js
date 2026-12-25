@@ -58,8 +58,12 @@
   let selfExit = false;      // the game itself asked the browser to let the mouse go; the change it reports next is not the player's Esc
   I.unlock = () => { try { if (document.pointerLockElement) { selfExit = true; document.exitPointerLock(); } } catch (e) {} };
   /* called once per frame before the game reads the state */
-  let lit = 0;
+  let lit = 0, off = -1;
   I.poll = (dt) => {
+    /* Aim left on, and then the left thumb pushed as far forward as it takes to run: after a quarter of a second there the sights come down and
+       you run (until 25 December 2026 you went on at the aiming walk, a third of the pace, and nothing said why). off: -1 until the stick
+       has been out of the running part since Aim came on, so an Aim you press while you run stays on. Not while you fire; not in Warzone */
+    if (MO.touch && aimToggle && !MO.mp) { if (!I.sprint) off = 0; else if (I.fire) off = Math.min(off, 0); else if (off >= 0 && (off += dt) > 0.25) { aimToggle = I.aim = false; off = -1; } } else off = -1;
     if (MO.touch) { const l = (aimToggle ? 1 : 0) | (I.crouch ? 2 : 0); if (l !== lit) { lit = l; document.getElementById('t-aim').classList.toggle('held', aimToggle); document.getElementById('t-crouch').classList.toggle('held', I.crouch); } }      // (lit only while it is really on: a retry or a jump turns it off too)
     if (!MO.touch || !stick.on) { I.mx = (K('KeyD') ? 1 : 0) - (K('KeyA') ? 1 : 0); I.my = (K('KeyW') ? 1 : 0) - (K('KeyS') ? 1 : 0); }
     const l = Math.hypot(I.mx, I.my); if (l > 1) { I.mx /= l; I.my /= l; }

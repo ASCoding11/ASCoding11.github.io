@@ -79,8 +79,6 @@ kitesurfing
 speedcubing
 sport stacking
 
-[deep]
-
 [gem]
 slacklining
 unicycling
@@ -833,5 +831,38 @@ Game shooting
 Urban mushing
 Equitation
 Side saddle riding
-
-[drop]
+golfing
+swim
+track and field
+snow boarding
+biking
+jogging
+bow and arrow
+yachting
+ice figure skating
+speedskating
+skeleton sled
+triathalon
+marathon running
+disk golf
+power lifting
+dart
+kayak
+canoe
+kiteboarding
+sailboarding
+mtb
+rollerskating
+inline
+skating on ice
+orienteer
+bungee
+hanggliding
+scuba
+snorkelling
+alpinism
+scooter riding
+javelin throw
+discus throw
+hurdling
+taichi

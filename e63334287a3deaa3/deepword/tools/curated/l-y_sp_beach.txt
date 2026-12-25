@@ -35,6 +35,7 @@ ring toss
 rugby
 hopscotch
 --- 30
+dodgeball
 
 [gem]
 matkot
@@ -50,7 +51,6 @@ Beach rugby
 Beach cricket
 Beach ultimate
 Water polo
-Stand up paddleboarding|sup
 Surf skiing|surf ski
 Outrigger canoeing
 Dragon boat racing
@@ -59,7 +59,7 @@ Jogging
 Walking
 Power walking
 Kite fighting
-Boomerang throwing
+Boomerang throwing|boomerang
 Footbag
 Keepy uppy
 Three and in
@@ -72,7 +72,7 @@ British bulldog
 Freeze tag
 Bingo
 Charades
-Pictionary
+Pictionary|sand pictionary
 Uno
 Poker
 Chess
@@ -83,16 +83,16 @@ Yahtzee
 Bananagrams
 Scrabble
 Bucket ball
-Water pong
+Water pong|beer pong
 Croquet
 Lawn darts|jarts
 Tetherball
 Rollors
 Yardzee
-Giant Connect Four
+Giant Connect Four|connect four|connect 4
 Kadima
 Jokari
-Velcro catch
+Velcro catch|velcro ball|scoop ball
 Lacrosse
 Cartwheels
 Fishing
@@ -113,7 +113,7 @@ Dune bashing
 Sand sledding
 Motocross
 Beach racing
-Horse racing
+Horse racing|beach horse racing
 Altinha
 Peteca
 Beach kabaddi
@@ -132,12 +132,11 @@ Surf boat racing
 Rescue board racing
 Beach relay
 Padel
-Tennis
 Golf
 Sumo wrestling
 Arm wrestling
 Sandcastle contest
-Sand drawing
+Sand drawing|sand art|drawing in the sand|writing in the sand
 Hot and cold
 I spy
 Twenty questions
@@ -168,7 +167,6 @@ Over the line
 Beach bowls
 Lawn bowls
 Boules
-Bean bag toss
 Kite racing
 Beach buggy racing
 Sand surfing
@@ -177,3 +175,48 @@ Swim relay
 Cliff jumping
 Rope swing
 Raft racing
+Canoeing|canoe
+Fetch|playing fetch
+Marbles|beach marbles
+Twister
+Board games
+Crab racing
+Crab walk race|crab soccer|crab football|crab walk
+Beach boot camp|bootcamp|boot camp
+Paddling|wading|splashing
+Sand angels|making sand angels
+Skittles
+paddleboarding|stand up paddleboarding|sup
+beach tennis|tennis
+cornhole|bean bag toss|bags
+building sandcastles|sand castle building|sandcastle building|drip castles|making sandcastles
+catch|football throwing|ball toss|throwing a ball|playing catch|throw and catch
+water gun fight|water fight|water guns
+water balloon toss|water balloon fight|water balloons
+treasure hunt|scavenger hunt
+beach basketball|basketball
+surf lifesaving|lifesaving
+tic-tac-toe in the sand|noughts and crosses
+giant jenga|jenga
+beach wrestling|sand wrestling
+beach handball|sandball|handball
+sand yachting|land yachting
+burying someone in the sand|burying people in sand|burying people
+digging holes|sand digging|digging in the sand
+musical towels|musical chairs
+monkey in the middle|piggy in the middle|pig in the middle
+frisbee|aerobie
+disc golf|frisbee golf
+sand bowling|beach bowling
+sand darts|beach darts
+paddle ball|bat and ball|beach bats
+beach hockey|hockey|sand hockey
+skipping stones|skipping rocks|rock skipping
+triathlon|beach triathlon
+running|beach run
+clamming|clam digging
+pilates|beach pilates
+wave jumping|jumping over waves|jumping in waves
+ladder toss|ladder ball
+sack race|potato sack race
+soccer|kickabout

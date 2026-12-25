@@ -105,8 +105,10 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   Plates that are off still go through the card as squashed triangles, so a piece of a suit on its own (`SR.Build.piece`: the helmet on the shelf, on Kit's back, on
   the bench) is cut out of the rig first (`Rig.cut`: 8,400 triangles instead of 78,500).
 * Quality: `low`, `medium`, `high` (`SR.QUALITY`); `../autores.js` handles slow frames on top.
-* Saves: `localStorage` `stormrig:save` `{ v:1, ch, done:{ chapter: { t } }, best:{ open, paint, patrol }, livery, cpc, cp }` (`cpc`/`cp`: the
-  chapter and save point to carry on from), settings in `stormrig:settings`, the preview flag in `stormrig:preview`.
+* Saves: `localStorage` `stormrig:save` `{ v:1, ch, done:{ chapter: { t } }, best:{ open, paint, patrol }, livery, cpc, cp, at }` (`cpc`/`cp`: the
+  chapter and save point "Continue" goes to; `at:{ chapter: save point }`: how far one has got in each chapter begun and not finished, so opening another one
+  loses nothing: the list then asks whether to carry on or begin anew, and only beginning anew can lower it; a best time counts only if played from the chapter's start), settings in `stormrig:settings`, the preview flag in `stormrig:preview`. `tests/saves.js`
+  checks it, with old saves put in first.
 * `?ch=1..5|patrol&cp=n` opens a chapter at a save point, `?q=low|medium|high` a quality, `?touch` the phone buttons. `?test` stops the
   game's own clock and exposes `window.__sr`, for the checks in `tests/`.
 * The waits use the site's `../loadscreen.js`: the first one is set up at the top of `<body>` in index.html, the ones before chapters in `wait.js` (picture,
@@ -469,6 +471,14 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **What comes right up to the lens thins out** (`R.lens`): the hero's own chimneys and anybody thrown past it, in the same dots, from about a metre on; Kit only by half; nothing of it in scenes.
 * **The heavy suit weighs something** (`gait` and `weigh` in kettle.js): slower steps, longer, hips that sink at each footfall (`a.sink`), a trunk that rolls over the standing leg (`a.sway`) and leans into
   speeding up and braking, chimneys that ring (`suit.jar`), dust and chips at a run. After a slam loose stones hop, steam goes off at the joints and a star of cracks stays in the floor.
+* **No body jumps from one pose to another** (chars.js, bird.js, kettle.js, hermit.js). `a.ease(sec)` carries the pose on the screen over into whatever comes next: call it on every hard switch (the ground
+  gained or lost, one blow out of another). It costs the controls nothing, only the picture follows. One gait gives way to the next over an eighth of a second. A foot that stands keeps its place and
+  heading; how high it is and how it tilts follows the pose. No toe or heel goes under the floor (`a.rise`: how far the suit's soles lift the body; `a.tread`: also while `noFootIK`). `S.tti` in bird.js is the
+  time until a dive hits: the legs swing through in the last fifth of a second.
+  No arm turns faster than 40 degrees in a sixtieth of a second (`_quickest`), and an elbow or a forearm that would change sides swings round (`elbow`, `m.f` in `setHandWorld`). Men hold their guns properly
+  out to 45 m on every quality. A test: load a script with `HOOK=` that compares each bone with the picture before.
+* **A blow has a wind-up you can see, and lands when the arm is out**: `at` in `MOVES` is the moment in the clip when the fist is furthest, for a clip whose own mark is late. The Kettle's shoulders draw back
+  first (`actor.flex`). The Hermit's claws gather speed (`a.go`), and `stepTo()` makes its feet step to where they belong; `stepTo(true)` puts them there at once, only behind a cut.
 * **Nobody wades in out of their depth.** `W.deep(x, z, floor)` from the chapter (mine.js: the pool) stops Kit at knee height, as at any other edge.
 * **A tip stays until it has been done.** `Hud.tip(text, seconds, until, foe)`: with an `until` it goes as soon as that is true, and if its seconds run out first it
   comes back every quarter of a minute (with `foe`, only while there is somebody near to try it on). `SR.In.tried('melee')` is the usual one. Weapons are

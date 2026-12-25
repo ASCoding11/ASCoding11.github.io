@@ -35,6 +35,12 @@ chess
 fencing
 netball
 --- 30
+Field hockey
+weightlifting
+karate
+snowboarding
+handball
+Martial arts
 
 [lure]
 ultimate frisbee
@@ -50,10 +56,10 @@ rodeo
 
 [add]
 Track and field|track & field
-Field hockey
+Field hockey|girls field hockey
 Ice hockey
 Outdoor track
-Distance running
+Distance running|running|long distance running
 Sprinting|sprints
 Discus
 Triple jump
@@ -73,8 +79,6 @@ Figure skating
 Speed skating
 Roller hockey|inline hockey
 Boxing
-Kickboxing
-Muay Thai
 Brazilian jiu-jitsu|jiu-jitsu
 Sumo
 Kendo
@@ -89,13 +93,11 @@ Climbing|sport climbing
 Bouldering
 Trail running
 Duathlon
-Modern pentathlon
 Pentathlon
 Heptathlon
 Artistic swimming
 Springboard diving
 Canoeing
-Canoe slalom
 Outrigger canoeing
 Crew
 Sculling
@@ -124,7 +126,7 @@ Touch rugby
 Tag rugby
 Touch football
 Indoor soccer
-Seven on seven football
+Seven on seven football|7 on 7|7v7
 Nine man football
 Pesapallo
 Korfball
@@ -133,7 +135,6 @@ Floorball
 Bandy
 Ringette
 BMX
-Track cycling
 Road cycling
 Cyclocross
 Show jumping
@@ -159,14 +160,12 @@ Color guard
 Drumline
 Majorettes
 Baton twirling
-JROTC drill|military drill
+JROTC drill|military drill|jrotc
 JROTC raiders|raider challenge
 Marksmanship
 Team handball
-Ping pong
 Sand volleyball
 Jump rope|competitive jump rope
-Obstacle course racing
 Racewalking
 Sabre|saber
 Epee
@@ -183,3 +182,33 @@ Snowboard cross
 Nordic combined
 Rugby fives
 Eton fives
+Bocce|bocce ball|unified bocce
+Martial arts
+table tennis|ping pong
+ultimate frisbee|frisbee
+riflery|rifle|rifle shooting|rifle team
+skiing|ski team
+swimming|swim|swim team
+cross country|xc
+debate|speech|speech and debate
+canoe paddling|paddling
+step team|stepping
+cheerleading|spirit squad
+basketball|girls basketball|boys basketball|varsity basketball|hoops|bball
+soccer|girls soccer|boys soccer|varsity soccer
+volleyball|girls volleyball
+fast pitch softball|fastpitch
+football|varsity football|jv football|high school football
+track|athletics
+tennis|team tennis
+Australian rules football|aussie rules|afl
+esports|gaming|video games|league of legends|valorant|smash bros
+twirling|baton
+trap shooting|trap
+lacrosse|lax
+weightlifting|lifting
+football|tackle football
+cross country|x country
+
+[drop]
+hockey|field hockey

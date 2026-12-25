@@ -854,7 +854,7 @@
   1222 animals | Name an animal from the weasel or skunk family
   1776 words | Name a word that ends in -ic (like MAGIC)
   1658 food | Name a smoky or smoked food
-  2661 sports | Name a singer, band or star who has performed at a Super Bowl halftime show or sung the national anthem there
+  2661 sports | Name a singer, band or star who has performed at the Super Bowl (halftime show or before the game)
   2014 pop | Name an Ariana Grande song
   2419 science | Name something that you scan, or that gets scanned
 
@@ -2105,7 +2105,7 @@
   223 words | Name a word that means FUNNY
   1038 geo | Name a place with a person's title or job in its name (like Bishop, Baker or Hunter)
   2706* sports | Name a car-racing word
-  2287 science | Name an illness or infection you can catch (like the flu)
+  2287 science | Name an illness or infection a person can catch (like the flu)
   2905 life | Name something that is flat
 
 2027-05-31 Mon | Memorial Day
@@ -3454,7 +3454,7 @@
   13 geo | Name a city in Texas
   2612 sports | Name a marathon or road race
   1267 animals | Name a prehistoric creature that swam or flew
-  2390 science | Name a Black scientist, inventor, doctor, engineer or astronaut
+  2390 science | Name a Black scientist, inventor, doctor, engineer, pilot or astronaut
   2968 life | Name a Spanish or Latin American last name (like Garcia)
   1524 food | Name something people make from leftovers, or love to eat cold or reheated the next day
 
@@ -4224,7 +4224,7 @@
   1687 food | Name a kind of wrap or sub
   2682 sports | Name a sport that starts with W
   1387 animals | Name an animal with no legs
-  561 pop | Name a Harry Potter character whose name ends in Y
+  561 pop | Name a Harry Potter character whose first name or surname ends in Y
   326 life | Name a job that starts with P
   178 words | Name a word that starts with K
 

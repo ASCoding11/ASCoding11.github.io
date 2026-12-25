@@ -72,10 +72,6 @@ west virginia
 new hampshire
 south dakota
 
-[deep]
-# Nothing to write: Iowa, Missouri, Connecticut and North Dakota are the other four that hardly anyone offers,
-# and they are deep (90) simply because no said line names them.
-
 [add]
 # The two-letter postal codes, as one more spelling each (the probes typed CA, TX, FL, NC, NY, RI).
 # MA and WA are left out on purpose: a filter is tried on every spelling, so "WA" would pass "ends in A" for
@@ -128,3 +124,8 @@ west virginia|wv
 wisconsin|wi
 wyoming|wy
 massachusetts|mass
+nebraska|nabraska|nebrasca
+minnesota|minisota|minnisota
+connecticut|connetticut|conetticut|conneticutt
+missouri|missoury|mizzouri
+new hampshire|new hampshir|new hamphire

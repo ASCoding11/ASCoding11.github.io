@@ -71,6 +71,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a.btn:focus-visibl
 .btn:hover{background:rgba(255,255,255,.14)}
 .btn.primary{background:var(--gold);color:#1d1a10;border-color:var(--gold)}
 .btn.primary:hover{background:#f2d27f}
+#glost{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:#0b1120;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))} #glost.on{display:flex} #glost .card{max-width:420px;text-align:center} #glost p{margin:0 0 18px;line-height:1.5}
 h2{font:700 32px/1.1 var(--f-title);font-variant-numeric:lining-nums;margin:0 0 14px}
 .shead{display:flex;align-items:center;gap:18px;margin-bottom:16px} .shead h2{margin:0} .tally{font:600 15px/1.25 var(--f-ui);color:var(--gold)} .shead .tally{margin-left:auto;text-align:right} @media (max-width:640px) and (orientation:portrait){ .shead{gap:12px} .shead .tally{font-size:13px} } #titleTally:not([hidden]){display:block;margin:0 0 14px}
 #missions .wrap{width:min(1240px,100%);max-height:100%;display:flex;flex-direction:column}
@@ -253,7 +254,7 @@ body.driving #feed{bottom:calc(var(--b) + 232px)} body.driving #card{opacity:0;t
 #prompt{display:flex;justify-content:center;align-items:center;gap:9px;font:600 17px/1 var(--f-ui);opacity:0;transition:opacity .15s} #prompt.on{opacity:1}
 #prompt kbd{background:rgba(8,12,22,.72);font-size:15px;padding:4px 9px;border-color:rgba(246,241,231,.55)} #prompt kbd.pad{border-radius:50%;min-width:30px;text-align:center;padding:6px 4px} #prompt kbd:not(:first-child){margin-left:16px}
 #subs{width:min(680px,46vw);min-height:62px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;text-align:center;font:500 17px/1.4 var(--f-ui)}
-#subs div{padding:2px 12px;border-radius:4px;background:rgba(8,12,22,.5);text-wrap:balance} #subs b{font-weight:600;color:var(--gold);margin-right:8px}
+#subs div{max-width:100%;padding:2px 12px;border-radius:4px;background:rgba(8,12,22,.5);text-wrap:balance} #subs b{font-weight:600;color:var(--gold);margin-right:8px}
 #fps{position:fixed;left:50%;top:4px;transform:translateX(-50%);z-index:50;font:12px monospace;background:rgba(0,0,0,.5);padding:2px 6px}
 
 /* ---------- weapon wheel: a ring of eight slices on a computer, cards on a phone */
@@ -281,7 +282,7 @@ body{--k:1} #touch{position:fixed;inset:0;z-index:12;touch-action:none}
 #tKnob{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.4)}
 .tb{position:absolute;--s:52px;width:calc(var(--s)*var(--k));height:calc(var(--s)*var(--k));right:calc((var(--x) - var(--s)/2)*var(--k) + env(safe-area-inset-right));bottom:calc((var(--y) - var(--s)/2)*var(--k) + env(safe-area-inset-bottom));
   border-radius:50%;border:1.5px solid rgba(255,255,255,.36);background:rgba(10,15,28,.46);color:#fff;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-shadow:0 1px 2px rgba(6,9,18,.9);-webkit-tap-highlight-color:transparent}
-.tb svg{width:46%;height:46%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none} .tb i{font:600 9.5px/1 var(--f-cond);letter-spacing:.03em;margin-top:1px;pointer-events:none}
+.tb svg{width:46%;height:46%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none} .tb i{font:600 11px/1 var(--f-cond);font-size:clamp(9.5px,calc(11px*var(--k)),11px);letter-spacing:0;margin-top:1px;pointer-events:none}
 .tb.on{background:rgba(232,196,106,.5);border-color:var(--gold)} .tb.lit{border-color:var(--gold);color:var(--gold)} .tb.hide{display:none}
 #tFire{--s:80px;--x:58px;--y:58px} #tAim{--x:146px;--y:52px} #tCover{--x:123px;--y:120px} #tJump{--x:56px;--y:146px}
 #tReload{--x:208px;--y:52px} #tMelee{--x:189px;--y:117px} #tThrow{--x:131px;--y:184px} #tStealth{--x:56px;--y:209px}
@@ -454,6 +455,8 @@ if (!window.BT_LOCKED) LoadScreen.open({
   <div id="mapZoom"><button class="btn" id="mapIn" aria-label="Zoom in">+</button><button class="btn" id="mapLess" aria-label="Zoom out">&minus;</button><button class="btn" id="mapYou" aria-label="Back to you"><svg viewBox="0 0 24 24"><path d="M12 4l7 16-7-4-7 4z"/></svg></button></div>
   <div id="mapKey"><span><i class="you"></i>You</span><span><i class="goal"></i>Goal</span><span id="mapOut"><i class="out"></i>Way out</span><span><i class="now"></i>Guard in sight</span><span><i class="was"></i>Where you last saw one</span></div>
 </div>
+
+<div id="glost" role="alertdialog" aria-labelledby="glostT"><div class="card"><h2 id="glostT">The picture is gone</h2><p>Your device took back the graphics while the game was in the background. Reload to go on: your last checkpoint is kept.</p><button class="btn primary" id="glostGo">Reload</button></div></div>
 
 <div class="screen" id="pause" hidden><div class="card">
   <h2>Paused</h2><div id="pObj" data-noi18n></div><div id="pHint" data-noi18n></div><div id="pGoals" class="gbox" hidden></div>

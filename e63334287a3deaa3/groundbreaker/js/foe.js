@@ -20,26 +20,34 @@
     if (bonesAt[kind]) return bonesAt[kind]; var c = T.SkeletonUtils.clone(GB.Chars.template(kind)), o = { p: {}, inv: {} }; c.position.set(0, 0, 0); c.updateMatrixWorld(true); c.traverse(function (b) { if (b.isBone) { o.p[b.name] = b.getWorldPosition(new V3()); o.inv[b.name] = b.matrixWorld.clone().invert(); } }); return bonesAt[kind] = o;
   }
   var pmat = null; function mat() { return pmat || (pmat = GB.Ink.wrap(new T.MeshLambertMaterial({ vertexColors: true }), { local: true, stroke: 20, key: 'plate' })); }
+  GB.R.early.push(function () { return new T.Mesh(GB.Bits.geo([[new T.BoxGeometry(1, 1, 1), new T.Matrix4(), BLK]]), mat()); }, function () { // their shader, made while the chapter loads: once as a stray wears it, once as plates on bones do
+    var g = GB.Bits.geo([[new T.BoxGeometry(1, 1, 1), new T.Matrix4(), BLK]]), n = g.attributes.position.count, w = new Float32Array(n * 4), b = new T.Bone(); for (var i = 0; i < n; i++) w[i * 4] = 1; g.setAttribute('skinIndex', new T.BufferAttribute(new Uint16Array(n * 4), 4)); g.setAttribute('skinWeight', new T.BufferAttribute(w, 4)); var m = new T.SkinnedMesh(g, mat()); m.add(b); m.bind(new T.Skeleton([b])); m.receiveShadow = true; return m;
+  });
   // list: { b: bone, to: other end (bone) or null, s: [w, h, d], o: offset, r: euler, c: colour, tp: taper at the top, marks: n (tally marks on its front) }
-  GB.wear = function (actor, list, keep) {
-    var R = rest(actor.body), geos = [], idx = [], names = [], bones = []; if (!keep) { actor.model.traverse(function (o) { if (o.isMesh) o.visible = false; }); actor.meshes.forEach(function (m) { m.userData.lods = [0, 0, 0]; }); }
+  // key: what it is. The same plates on the same body are cut once and shared from then on (a new round of foes used to cut its own, and stutter)
+  var cut = {}; GB.wear = function (actor, list, keep, key) {
+    var R = rest(actor.body), geos = [], idx = [], names = [], have = cut[key += '/' + actor.body]; if (!keep) { actor.model.traverse(function (o) { if (o.isMesh) o.visible = false; }); actor.meshes.forEach(function (m) { m.userData.lods = [0, 0, 0]; }); }
+    if (have) return dress(actor, have, R);
     function put(g, m, c, bi) { geos.push([g, m, c]); idx.push(bi); }
-    list.forEach(function (d) {
-      var bi = names.indexOf(d.b); if (bi < 0) { bi = names.length; names.push(d.b); bones.push(actor.bones[d.b]); } var a = R.p[d.b], b = d.to ? R.p[d.to] : null, m = new T.Matrix4(), q = new Q4(), mid = a.clone(), len = d.s[1]; if (b) { var v = b.clone().sub(a); len = v.length() * (d.k || 1); mid.addScaledVector(v, .5); q.setFromUnitVectors(UP, v.normalize().negate()); } if (d.r) q.multiply(new Q4().setFromEuler(new T.Euler(d.r[0], d.r[1], d.r[2]))); if (d.o) mid.add(new V3(d.o[0], d.o[1], d.o[2])); m.compose(mid, q, new V3(1, 1, 1));
+    list().forEach(function (d) {
+      var bi = names.indexOf(d.b); if (bi < 0) { bi = names.length; names.push(d.b); } var a = R.p[d.b], b = d.to ? R.p[d.to] : null, m = new T.Matrix4(), q = new Q4(), mid = a.clone(), len = d.s[1]; if (b) { var v = b.clone().sub(a); len = v.length() * (d.k || 1); mid.addScaledVector(v, .5); q.setFromUnitVectors(UP, v.normalize().negate()); } if (d.r) q.multiply(new Q4().setFromEuler(new T.Euler(d.r[0], d.r[1], d.r[2]))); if (d.o) mid.add(new V3(d.o[0], d.o[1], d.o[2])); m.compose(mid, q, new V3(1, 1, 1));
       var g = d.shape ? d.shape(d.s) : new T.BoxGeometry(d.s[0], len, d.s[2]); if (d.tp) { var p = g.attributes.position; for (var i = 0; i < p.count; i++) if (p.getY(i) > 0) { p.setX(i, p.getX(i) * d.tp); p.setZ(i, p.getZ(i) * d.tp); } g.computeVertexNormals(); } put(g, m, d.c || BLK, bi);
       if (d.marks) for (var n = 0; n < d.marks; n++) { var gr = Math.floor(n / 5), k = n % 5, cols = d.marks > 5 ? 2 : 1, cw = d.s[0] * (cols > 1 ? .24 : .42), x = (cols > 1 ? -d.s[0] * .39 + (gr % 2) * d.s[0] * .46 : -d.s[0] * .32) + k * cw * .42, y = len * (.30 - Math.floor(gr / cols) * .27), z = d.s[2] / 2 + .012; put(new T.BoxGeometry(d.s[0] * (cols > 1 ? .042 : .07), len * (k === 4 ? .27 : .2), .012), k === 4 ? m.clone().multiply(GB.Bits.at(x - cw * 1.05, y, z, 0, 0, 1.1)) : m.clone().multiply(GB.Bits.at(x, y, z, 0, 0, (Math.sin(n * 7.1) * .06))), CHK, bi); }
     });
     var P = [], N = [], K = [], SI = [], SW = []; geos.forEach(function (e, i) { var g = GB.Bits.geo([e]), n = g.attributes.position.count; P.push.apply(P, g.attributes.position.array); N.push.apply(N, g.attributes.normal.array); K.push.apply(K, g.attributes.color.array); for (var j = 0; j < n; j++) { SI.push(idx[i], 0, 0, 0); SW.push(1, 0, 0, 0); } });
     var geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute(P, 3)); geo.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); geo.setAttribute('color', new T.Float32BufferAttribute(K, 3)); geo.setAttribute('skinIndex', new T.Uint16BufferAttribute(SI, 4)); geo.setAttribute('skinWeight', new T.Float32BufferAttribute(SW, 4));
-    var ms = new T.SkinnedMesh(geo, mat()); ms.bind(new T.Skeleton(bones, names.map(function (n) { return R.inv[n]; })), new T.Matrix4()); ms.castShadow = ms.receiveShadow = true; ms.frustumCulled = false; ms.name = 'plates'; actor.root.add(ms); actor.plates = ms; return ms;
+    return dress(actor, cut[key] = { geo: geo, names: names }, R);
   };
+  function dress(actor, c, R) {
+    var ms = new T.SkinnedMesh(c.geo, mat()); ms.bind(new T.Skeleton(c.names.map(function (n) { return actor.bones[n]; }), c.names.map(function (n) { return R.inv[n]; })), new T.Matrix4()); ms.castShadow = ms.receiveShadow = true; ms.frustumCulled = false; ms.name = 'plates'; actor.root.add(ms); actor.plates = ms; return ms;
+  }
   // Marisol's hair: silver, combed back hard, one long plait down the middle of the coat
   var SIL = [.62, .62, .68], SIL2 = [.44, .44, .52];
   GB.plait = function (actor) {
     function cap(s) { var g = new T.IcosahedronGeometry(1, 3), p = g.attributes.position; for (var i = 0; i < p.count; i++) { var x = p.getX(i), y = p.getY(i), z = p.getZ(i), f = z > 0 ? M.sat((.62 - y) * 2.2) : 0, r = 1 + .03 * Math.sin(Math.atan2(x, y + .3) * 22); z = z * (1 - f) - f * .05; if (y < -.35 && z > -.4) { y = -.35; } p.setXYZ(i, x * s[0] * r, y * s[1] * r, z * s[2]); } g.computeVertexNormals(); return g; }
     function knot(s) { var g = new T.IcosahedronGeometry(1, 1), p = g.attributes.position; for (var i = 0; i < p.count; i++) p.setXYZ(i, p.getX(i) * s[0], p.getY(i) * s[1], p.getZ(i) * s[2]); g.computeVertexNormals(); return g; }
     var l = [{ b: 'Head', s: [.094, .118, .112], o: [0, .098, .006], c: SIL, shape: cap }]; for (var i = 0; i < 9; i++) { var on = i < 2, w = .040 - i * .0022; l.push({ b: on ? 'Head' : 'spine_03', s: [w, .036, w * .8], o: on ? [0, .045 - i * .045, -.112 - i * .008] : [i % 2 ? .009 : -.009, .235 - (i - 2) * .052, -.128 - Math.min(3, i - 2) * .008], c: i % 2 ? SIL2 : SIL, shape: knot }); } l.push({ b: 'spine_03', s: [.028, .022, .024], o: [0, -.125, -.155], c: BRS, shape: knot });
-    return GB.wear(actor, l, true);
+    return GB.wear(actor, function () { return l; }, true, 'plait');
   };
   // a long slab for a head, shoulders like a coat hanger, a coat in four panels, hands with too much finger
   function slabs(k) {
@@ -59,8 +67,10 @@
     assessor: { hp: 1100, r: 1.5, half: 2.2, scale: 2.7, speed: 13, mass: 2.6, reach: 4.6, dmg: 30, launch: 64, wind: .85, rest: [1.2, 2.2], acts: ['reckon', 'palm', 'mark', 'levy'], poise: 190 },
   };
   var turns = 0;   // only so many of them attack at once; the others wait their turn, politely
+  // their plates, cut while the chapter loads (for those whose body this chapter has)
+  GB.readyFoes = function () { ['collector', 'clerk', 'assessor'].forEach(function (k) { var b = K[k].body || 'olu'; if (!GB.Chars.template(b) || cut[k + '/' + b]) return; var a = GB.Chars.spawn(b, {}); GB.wear(a, function () { return slabs(k); }, false, k); a.dispose(); }); if (GB.Chars.template('marisol') && !cut['plait/marisol']) { var m = GB.Chars.spawn('marisol', {}); GB.plait(m); m.dispose(); } };
   GB.Foe = function (kind, o) {
-    if (kind === 'stray') return Stray(o); var k = K[kind], sc = k.scale, a = GB.Chars.spawn(k.body || 'olu', {}), PO = GB.Poses.P; GB.wear(a, slabs(kind)); a.noHabits = true; a.root.scale.setScalar(sc); GB.R.scene.add(a.root);
+    if (kind === 'stray') return Stray(o); var k = K[kind], sc = k.scale, a = GB.Chars.spawn(k.body || 'olu', {}), PO = GB.Poses.P; GB.wear(a, function () { return slabs(kind); }, false, kind); a.noHabits = true; a.root.scale.setScalar(sc); GB.R.scene.add(a.root);
     var f = { kind: kind, k: k, actor: a, r: k.r, half: k.half, hp: (o.hp || k.hp) * GB.diff().hp, alive: true, c: new V3(), pos: new V3(o.x, o.y || 0, o.z), pp: new V3(), vel: new V3(), st: 'idle', t: 0, yaw: o.yaw || 0, flungT: 0, stagT: 0, poise: 0, wait: M.rnd(.4, 1.2), hold: !!o.hold, mid: k.half + .15, seed: Math.random() * 9, n: 0, strength: o.strength || 1, spin: 0, name: o.name }; f.hpMax = f.hp; f.pp.copy(f.pos); f.c.copy(f.pos).y += f.mid; f.face = f.yaw;
     var L = {}; ['due', 'reckon', 'lay', 'knock', 'brake', 'calm', 'flat', 'halt'].forEach(function (n) { L[n] = a.layer(n, { pose: PO[n], rate: 8 }); }); L.due.to = L.due.w = 1; a.tiltH = .95; a._fresh = 3;
     function show(n, rate) { for (var i in L) { L[i].to = i === n ? 1 : 0; L[i].rate = i === n ? rate || 9 : 6; } }
@@ -89,7 +99,7 @@
       var tx, d; if (P) { v1.subVectors(P.cpos, v0); d = v1.length(); f.face = Math.atan2(v1.x, v1.z); }
       if (f.ai) f.ai(dt, d, v1); else if (f.st === 'idle') { show('due'); f.vel.multiplyScalar(1 - 3 * dt); if (!f.hold && d < 150) set('come'); }
       else if (f.st === 'come' && P) {
-        f.wait -= dt; var far = d > 60, st = P.mode === 'down' || P.dead, want = st ? 11 : f.wait > 0 || turns >= (GB.settings.difficulty === 'hard' ? 3 : 2) ? 8.5 : k.reach * .8, sp2 = far ? 52 : k.speed; show(far ? 'halt' : 'due'); v1.normalize(); v2.copy(v1).multiplyScalar(M.clamp((d - want) * 2.2, -8, sp2)); v2.x += Math.cos(f.seed + G.time * .5) * 3.5 * (d < 20 ? 1 : 0); v2.z += Math.sin(f.seed + G.time * .5) * 3.5 * (d < 20 ? 1 : 0); g = W.floor(f.pos.x, f.pos.y + .4, f.pos.z); if (f.pos.y - g.y < .5 && v2.y < 0) v2.y = 0; for (var i = 0; i < G.foes.length; i++) { var e = G.foes[i]; if (e === f || !e.alive || e.kind === 'stray') continue; tx = f.c.distanceTo(e.c); if (tx < 5) v2.addScaledVector(v0.subVectors(f.c, e.c).normalize(), (5 - tx) * 2); }
+        f.wait -= dt; var far = d > 60, st = P.mode === 'down' || P.dead, want = st ? 11 : f.wait > 0 || turns >= (GB.settings.difficulty === 'hard' ? 3 : 2) ? 8.5 : k.reach * .8, sp2 = far ? M.clamp(22 + d * .5, 52, 110) : k.speed; show(far ? 'halt' : 'due'); v1.normalize(); v2.copy(v1).multiplyScalar(M.clamp((d - want) * 2.2, -8, sp2)); v2.x += Math.cos(f.seed + G.time * .5) * 3.5 * (d < 20 ? 1 : 0); v2.z += Math.sin(f.seed + G.time * .5) * 3.5 * (d < 20 ? 1 : 0); g = W.floor(f.pos.x, f.pos.y + .4, f.pos.z); if (f.pos.y - g.y < .5 && v2.y < 0) v2.y = 0; for (var i = 0; i < G.foes.length; i++) { var e = G.foes[i]; if (e === f || !e.alive || e.kind === 'stray') continue; tx = f.c.distanceTo(e.c); if (tx < 5) v2.addScaledVector(v0.subVectors(f.c, e.c).normalize(), (5 - tx) * 2); }
         f.vel.lerp(v2, 1 - Math.exp(-dt * 3.2));
         if (f.wait <= 0 && !st && P.safe <= .3 && d < 46 && turns < (GB.settings.difficulty === 'hard' ? 3 : 2)) { var ac = (o.acts || k.acts)[Math.floor(Math.random() * (o.acts || k.acts).length)]; if (d > 15 && ac !== 'mark' && ac !== 'levy') ac = d > 24 ? (k.acts.indexOf('mark') >= 0 ? 'mark' : 'levy') : ac; begin(ac); }
       } else if (f.st === 'wind') wind(dt, d, v1, P); else if (f.st === 'hit') { f.vel.multiplyScalar(1 - 4 * dt); if (f.t > .42) { set('come'); f.wait = M.rnd(k.rest[0], k.rest[1]) * GB.diff().react; } }
@@ -105,7 +115,7 @@
         if (u >= 1) { set('hit'); f.turn && (f.turn = false, turns--); var big = f.act === 'reckon'; f.vel.multiplyScalar(.2); A().at('whoosh', f.c, { k: 3, rate: big ? .6 : .8 }); if (d < k.reach + P.hitR + .5) P.hurt(k.dmg * (big ? 1.5 : 1) * f.strength, { kind: f.act, from: f.c.clone(), dir: v2.copy(f.lock || dir).setY((f.lock || dir).y + (big ? .1 : .22)).normalize().clone(), at: P.cpos.clone(), force: k.launch * (big ? 1.5 : 1) }); if (big) { v2.copy(f.c).addScaledVector(f.lock || dir, k.reach); var g = W.floor(v2.x, v2.y + 1, v2.z); if (v2.y - g.y < 5 * sc) { v2.y = g.y; C.impact(v2, 0, 1, 0, .35 + .2 * sc, { sea: g.water }); C.blast(v2, 5 + 2 * sc, k.dmg * .6, { mine: false, kind: 'reckon', force: 26 }); GB.Bits.shove(v2, 8 + 3 * sc, .5); } GB.City.hit(v2, 1.8 + sc * .7, f.lock || dir, { speed: 14 }); } } return;
       }
       f.vel.multiplyScalar(1 - 3 * dt); if (u < 1) return; set('hit'); if (f.turn) { f.turn = false; turns--; } show('halt', 20); a.root.updateMatrixWorld(true); a.bones.hand_r.getWorldPosition(v0);
-      if (f.act === 'mark') { for (var i = 0; i < (kind === 'assessor' ? 5 : 3); i++) { v2.subVectors(P.cpos, v0).normalize(); v2.x += (i - 1) * .10; v2.y += .05; v2.normalize().multiplyScalar(46); C.shoot({ p: v0, v: v2, dmg: k.dmg * .55 * f.strength, r: .3 * sc, life: 3, home: 1.1, homeK: 1.6, force: 8 }); } A().at('chalk', f.c, { k: 3 }); }
+      if (f.act === 'mark') { for (var i = 0; i < (kind === 'assessor' ? 5 : 3); i++) { v2.subVectors(P.cpos, v0).normalize(); v2.x += (i - 1) * .10; v2.y += .05; v2.normalize().multiplyScalar(46); C.shoot({ p: v0, v: v2, dmg: k.dmg * (kind === 'assessor' ? 1.1 : .9) * f.strength, r: .3 * sc, life: 3, home: 1.1, homeK: 1.6, force: 8 }); } A().at('chalk', f.c, { k: 3 }); }
       else { // the levy: a chalk line drawn to you, and you are owed: it pulls
         f.levy = .7; A().at('levy', f.c, { k: 3 }); }
     }
@@ -115,7 +125,7 @@
       if (f.levy > 0 && G.player) { f.levy -= dt; var P = G.player; a.bones.hand_r.getWorldPosition(v0); F.line(v0, P.cpos, .10, [1.8, 1.75, 1.6], 1, 0); if (P.safe <= 0 && P.mode !== 'down' && P.mode !== 'fly') { v1.subVectors(v0, P.cpos).normalize(); P.vel.addScaledVector(v1, 95 * dt); if (P.grounded()) { P.pos.y += .1; P.setMode(P.can.fly ? 'air' : 'leap'); } } if (f.levy <= 0 && f.st !== 'flung' && P.cpos.distanceTo(f.c) < 6 + k.reach && f.alive) { set('wind'); f.act = 'palm'; f.dur = .5; f.t = .25; f.turn = true; turns++; show('reckon', 14); } }
       F.blob(f.pos.x, W.floor(f.pos.x, f.pos.y + .4, f.pos.z).y, f.pos.z, .7 * sc);
     };
-    f.dispose = function () { if (f.turn) { f.turn = false; turns--; } if (a.plates) a.plates.geometry.dispose(); a.dispose(); }; f.place = function (x, y, z, yaw) { f.pos.set(x, y, z); f.pp.copy(f.pos); f.vel.set(0, 0, 0); f.c.copy(f.pos).y += f.mid; if (yaw != null) f.yaw = f.face = yaw; a._fresh = 3; };
+    f.dispose = function () { if (f.turn) { f.turn = false; turns--; } a.dispose(); }; f.place = function (x, y, z, yaw) { f.pos.set(x, y, z); f.pp.copy(f.pos); f.vel.set(0, 0, 0); f.c.copy(f.pos).y += f.mid; if (yaw != null) f.yaw = f.face = yaw; a._fresh = 3; };
     G.foes.push(f); G.actors.push(f); return f;
   };
   GB.on('begin', function () { turns = 0; });

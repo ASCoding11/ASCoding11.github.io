@@ -27,6 +27,19 @@ Popular
 Defying Gravity
 Boyfriend
 Everyday
+God Is a Woman
+34+35
+Eternal Sunshine
+Break Up with Your Girlfriend, I'm Bored
+POV
+Imagine
+Almost Is Never Enough
+--- 30
+Sweetener
+Hate That I Made You Love Me
+Petal
+What Is This Feeling?
+Supernatural
 
 [gem]
 The Way
@@ -38,13 +51,13 @@ Right There
 
 
 [add]
-God Is a Woman
+God Is a Woman|god is woman
 Raindrops (An Angel Cried)|raindrops|raindrops an angel cried
 Blazed
 Pete Davidson
-Break Up with Your Girlfriend, I'm Bored|break up with your girlfriend|break up with your girlfriend im bored
+Break Up with Your Girlfriend, I'm Bored|break up with your girlfriend|break up with your girlfriend im bored|break up
 Nasty
-34+35|34 35|thirty four thirty five
+34+35|34 35|thirty four thirty five|thirty four plus thirty five
 Someone Like U|someone like u interlude|someone like you
 I Wish I Hated You
 Hands on Me
@@ -60,3 +73,63 @@ Dancing Through Life
 One Short Day
 Every Day More Wicked
 Dear Old Shiz
+Like I Do
+Big Feelings
+Never Get Over Me
+Oh Well
+Freak
+Warning Signs|warning signs interlude
+Bad Thing (Bunny Hop)|bad thing|bunny hop
+Nowhere, Nobody|nowhere nobody
+Stay
+Good as Hell
+Time
+Got Her Own
+How I Look on You
+Nobody
+Too Close
+Zero to Hero
+They Don't Know
+You Don't Own Me
+The Wizard and I
+Wonderful
+Without Love
+Come So Far (Got So Far to Go)|come so far
+E Più Ti Penso|e piu ti penso
+I Don't Know Why (I Just Do)|i dont know why
+Arturo Sandoval
+Better Days
+Haunt You
+Sympathy Is a Knife
+A Hand for Mrs. Claus
+Knew Better Part Two
+Voodoo Love
+Mama, I'm a Big Girl Now|mama im a big girl now
+Pink Champagne
+I Couldn't Be Happier
+It Was a... (Masked Christmas)|it was a masked christmas|masked christmas
+Leave It All to Shine
+Thank U, Next|thank u|next
+7 Rings|rings|7 ring
+Problem|one less problem
+We Can't Be Friends (Wait for Your Love)|cant be friends|wait for your love
+No Tears Left to Cry|no tears|tears left to cry|no more tears left to cry
+Side to Side|side by side
+Dangerous Woman|dangerous|dangerous women
+Positions|position
+Love Me Harder|love me
+Breathin|breathing
+Ghostin|ghosting
+Sweetener|sweetner
+Just a Little Bit of Your Heart|little bit of your heart
+Saturn Returns Interlude|saturn returns
+Six Thirty|630|6 30
+Almost Is Never Enough|almost never enough
+Intro (End of the World)|the end of the world|end of the world
+Stuck with U|stuck with you
+Goodnight n Go|goodnight and go
+Jason's Song (Gave It Away)|jasons song|gave it away
+
+[drop]
+goodnight and go
+jasons song

@@ -45,6 +45,7 @@ input,select{user-select:text;-webkit-user-select:text}
 .pill{background:var(--panel);border:2px solid var(--edge);box-shadow:inset 0 0 0 2px var(--line),3px 3px 0 var(--edge);padding:6px 11px;font:400 12px var(--f-d);color:var(--ink-2);white-space:nowrap;cursor:pointer;text-decoration:none;text-transform:uppercase}
 .pill:hover{color:var(--ink)}
 .pill b{color:var(--ink)}
+:root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px)}   /* layout() reads these */
 .ico{width:34px;height:34px;padding:0;display:inline-flex;align-items:center;justify-content:center;font:600 15px var(--f-u);flex:none}
 #mute.off{color:var(--ink-3);text-decoration:line-through}
 #roomPill{overflow:hidden;text-overflow:ellipsis;min-width:0;cursor:default}
@@ -134,7 +135,9 @@ details.how[open] summary::before{content:'- '}
 .rlist span{color:var(--ink-2)}
 
 /* the duel */
-#game{position:absolute;inset:0;z-index:2}
+#game{position:absolute;inset:0;z-index:2;touch-action:none}
+body.pad #pauseKeys{display:none}
+body.touch .ico{width:40px;height:40px}
 #cv{position:absolute;display:block;background:#000;touch-action:none;image-rendering:pixelated;image-rendering:crisp-edges}
 #wait{position:absolute;left:50%;transform:translateX(-50%);font:400 16px var(--f-d);text-transform:uppercase;color:var(--ink);background:var(--night);border:2px solid var(--edge);box-shadow:inset 0 0 0 2px var(--line);padding:5px 14px;pointer-events:none;z-index:3;white-space:nowrap}
 #toast{position:absolute;left:50%;top:calc(52px + env(safe-area-inset-top,0px));transform:translateX(-50%);font:400 16px var(--f-d);text-transform:uppercase;color:var(--ink);text-shadow:2px 2px 0 var(--edge);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .35s steps(3);z-index:25}
@@ -205,10 +208,28 @@ details.how[open] summary::before{content:'- '}
   .mode b{font-size:15px}
   .card{padding:14px 14px 16px}
   .pill{padding:5px 9px;font-size:11px}
+  body.touch .ico{padding:0}
 }
 @media (max-height:500px){
   .screen{padding-top:calc(46px + env(safe-area-inset-top,0px))}
+  .touch .big{margin-top:0}
+  /* a phone held sideways: the ways to play come right under a small logo, then the rest */
+  .touch #menu .card{display:flex;flex-direction:column;padding-top:12px}
+  .touch #menu .card>*{flex:none}
+  .touch #menu .kicker{display:none}
+  .touch #menu .title{order:-3;margin:0 0 8px}.touch #logo{width:150px}
+  .touch #menu .modes{order:-2;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:4px}
+  .touch #menu .mode{grid-column:span 2;padding:7px 9px}.touch #menu .mode:nth-child(n+4){grid-column:span 3}
+  .touch #menu .mode b{font-size:15px}.touch #menu .mode small{font-size:13px}
 }
+.touch #toast{white-space:normal;width:max-content;max-width:calc(100% - 24px);text-align:center;box-sizing:border-box}
+.touch #menu:not([hidden])~#toast{background:var(--night);border:3px solid var(--edge);box-shadow:inset 0 0 0 2px var(--bloom);padding:9px 14px}
+/* one phone, one player: no keys to list or change, and nobody to share them with */
+.pho{display:none}.phone .pho{display:revert}
+.phone .nopho,.phone #keysBtn,.phone #pKeys{display:none}
+.phone #mLocal{opacity:.55}
+.keys.tap{grid-template-columns:auto 1fr;align-items:center}
+.keys.tap b{display:flex;gap:5px;color:var(--tide)}.keys.tap svg{width:16px!important;height:16px!important;fill:currentColor}
 </style>
 </head>
 <body>
@@ -259,7 +280,7 @@ details.how[open] summary::before{content:'- '}
         <button class="mode hero" id="mBot" type="button"><b>Vs bot</b><small id="mBotSub">Duel a bot on this device</small></button>
         <button class="mode hero" id="mPrac" type="button"><b>Practice</b><small>On your own: try every move</small></button>
         <button class="mode" id="mQuick" type="button"><b>Quick match</b><small>Online 1v1 in a public room</small></button>
-        <button class="mode" id="mLocal" type="button"><b>Local 2 players</b><small>Two on one keyboard (or two gamepads)</small></button>
+        <button class="mode" id="mLocal" type="button"><b>Local 2 players</b><small class="nopho">Two on one keyboard (or two gamepads)</small><small class="pho">Needs a keyboard or two gamepads</small></button>
         <button class="mode span2" id="mTour" type="button"><b>Tournament</b><small>3 to 8 players, knockout bracket</small></button>
       </div>
       <div class="row" style="margin-top:10px"><span class="label" style="margin:0">Bot</span>
@@ -322,7 +343,8 @@ details.how[open] summary::before{content:'- '}
     <div class="card">
       <div class="kicker"><span><b>&#9670;</b> Tournament</span><span>3 to 8 players</span></div>
       <h2 class="big">Knockout</h2>
-      <p class="lede" style="margin-bottom:6px">Everyone plays on this computer, two at a time: the first name in each match is Tide (player 1 keys), the second is Bloom (player 2 keys). Bots can fill places. Lose once and you're out.</p>
+      <p class="lede pho" style="margin-bottom:6px">You fence with the buttons on your screen, and bots take the other places. Lose once and you're out.</p>
+      <p class="lede nopho" style="margin-bottom:6px">Everyone plays on this computer, two at a time: the first name in each match is Tide (player 1 keys), the second is Bloom (player 2 keys). Bots can fill places. Lose once and you're out.</p>
       <div class="entries" id="entries"></div>
       <div class="row"><button id="addEntry" class="ghost small" type="button">+ Add a player</button><label class="chk"><input type="checkbox" id="skipBots" checked> Skip bot-vs-bot matches (decide them instantly)</label></div>
       <div class="row" style="margin-top:14px"><button id="tourGo" class="cta" type="button">Draw the bracket</button><button id="tourBack" class="ghost" type="button">Back</button></div>
@@ -358,6 +380,7 @@ details.how[open] summary::before{content:'- '}
     <div class="card">
       <h2 class="big">Paused</h2>
       <div id="pauseKeys"></div>
+      <div data-pad-list hidden></div>
       <div class="row" style="margin-top:12px"><button id="resume" class="cta" type="button">Resume</button><button id="pKeys" class="ghost" type="button">Change keys</button><button id="pQuit" class="ghost" type="button">Quit match</button></div>
       <p class="msg" id="pauseMsg"></p>
       <div style="margin-top:12px" data-lang-toggle></div>
@@ -375,6 +398,7 @@ details.how[open] summary::before{content:'- '}
   <div id="toast" aria-live="polite" data-noi18n></div>
 </div>
 <script src="../keybinds.js"></script>
+<script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
 <script id="core">
 /* =====================================================================
    Lokop core: the fixed-step duel simulation, the arenas and the bot.
@@ -2763,28 +2787,39 @@ addEventListener('keydown', e => {
   Snd.init();
 });
 addEventListener('keyup', e => { keysDown.delete(e.code); });
-addEventListener('blur', () => { keysDown.clear(); });
+Controls.letGo(() => { keysDown.clear(); keysHit.clear(); });
 const ACT = [['left', K.L], ['right', K.R], ['up', K.U], ['down', K.D], ['jump', K.J], ['atk', K.A]];
 function keyBits(pre) {
   let b = 0;
   for (const [a, bit] of ACT) if (KB.held(pre + a, keysDown) || KB.held(pre + a, keysHit)) b |= bit;
   return b;
 }
+// Controllers (../controls.js): the first is player 1, the second player 2; playing alone either one works. The shared script does the menus.
+const PAD = Controls.pad({
+  playing: () => G.running && G.scene === 'game' && $('pause').hidden && $('help').hidden && !G.resultShown && !KB.busy(),
+  players: () => (G.ctrl[0] === 'p1' && G.ctrl[1] === 'p2' ? 2 : 1),
+  move: () => {},
+  buttons: {a: 'jump', x: 'atk', b: 'atk', rb: 'atk', rt: 'atk'},
+  labels: {move: 'Move, sword up and down', jump: 'Jump', atk: 'Attack'},
+  press: (a, down) => { if (down) Snd.init(); },
+  pause: () => { if (G.scene === 'game' && $('pause').hidden && !G.ended) pauseGame(); },
+  resume: () => { if (!$('pause').hidden) resume(); },
+  back: () => { if (!$('pause').hidden) resume(); else if (!$('tour').hidden) $('tourBack').click(); else return false; },
+  first: '#resume,#helpClose,#again,#ready,#tourGo,#brkPlay,#mBot',
+  change: () => { if (G.prac) renderPrac(); }
+});
 const padBits = [0, 0], padHit = [0, 0], padPrev = [0, 0];
 function pollPads() {
-  let pads = []; try { pads = navigator.getGamepads ? Array.from(navigator.getGamepads()).filter(Boolean) : []; } catch (e) {}
+  PAD.poll();
   for (let i = 0; i < 2; i++) {
-    const p = pads[i]; let b = 0;
-    if (p) {
-      const ax = p.axes[0] || 0, ay = p.axes[1] || 0, bt = k => p.buttons[k] && p.buttons[k].pressed;
-      if (ax < -0.45 || bt(14)) b |= K.L; if (ax > 0.45 || bt(15)) b |= K.R;
-      if (ay < -0.6 || bt(12)) b |= K.U; if (ay > 0.6 || bt(13)) b |= K.D;
-      if (bt(0)) b |= K.J; if (bt(2) || bt(1) || bt(5) || bt(7)) b |= K.A;
-      if (bt(9) && !(padPrev[i] & 64)) onPauseKey();
-      if (bt(9)) b |= 64;
-      if (b & 63) Snd.init();
+    const q = PAD.seat[i]; let b = 0;
+    if (q) {
+      if (q.x < -0.36 || q.is.left) b |= K.L; if (q.x > 0.36 || q.is.right) b |= K.R;
+      if (q.y < -0.56 || q.is.up) b |= K.U; if (q.y > 0.56 || q.is.down) b |= K.D;
+      if (q.is.a) b |= K.J; if (q.is.x || q.is.b || q.is.rb || q.is.rt) b |= K.A;
+      if (!$('pause').hidden || G.resultShown) b = 0;
     }
-    padHit[i] |= b & ~padPrev[i] & 63; padPrev[i] = b; padBits[i] = b & 63;
+    padHit[i] |= b & ~padPrev[i]; padPrev[i] = b; padBits[i] = b;
   }
 }
 const touchHeld = {L: 0, R: 0, U: 0, D: 0, J: 0, A: 0}, touchHit = {L: 0, R: 0, U: 0, D: 0, J: 0, A: 0};
@@ -3375,7 +3410,7 @@ function tourEntriesUI() {
   // a list saved before there were four bot levels (no `tourv`) maps its levels the same way as the menu's
   let list = store.get('tour', null);
   if (list && store.get('tourv', 1) < 2) list = list.map(e => Object.assign({}, e, {k: e.k === 'human' ? 'human' : OLD_LV[e.k] || 'normal'}));
-  list = list || [{n: myName || 'Player 1', k: 'human'}, {n: 'Player 2', k: 'human'}, {n: BOT_NAMES[0], k: 'normal'}, {n: BOT_NAMES[1], k: 'easy'}];
+  list = list || [{n: myName || 'Player 1', k: 'human'}, onePhone() ? {n: BOT_NAMES[2], k: 'normal'} : {n: 'Player 2', k: 'human'}, {n: BOT_NAMES[0], k: 'normal'}, {n: BOT_NAMES[1], k: 'easy'}];
   list.forEach(e => addEntryRow(e));
 }
 function addEntryRow(e) {
@@ -3389,8 +3424,15 @@ function addEntryRow(e) {
   row.append(inp, sel, x); box.appendChild(row);
 }
 function readEntries() { return Array.from($('entries').children).map((r, i) => ({n: cleanName(r.children[0].value) || ('Player ' + (i + 1)), k: r.children[1].value})); }
+// Two people can't share one phone's buttons, so a draw that could pair them is stopped here, before the bracket.
+function tourMsg() {
+  const two = onePhone() && readEntries().filter(e => e.k === 'human').length > 1;
+  $('tourMsg').textContent = two ? 'Only one person can play on a phone: two need a keyboard or two gamepads. Turn the others into bots.' : ''; $('tourMsg').classList.toggle('err', two);
+  return two;
+}
 function startTour() {
   const list = readEntries();
+  if (tourMsg()) { $('tourMsg').scrollIntoView({block: 'nearest'}); return; }
   if (list.length < 3) { $('tourMsg').textContent = 'A tournament needs at least 3 players.'; return; }
   store.set('tour', list); store.set('tourv', 2);
   const pl = list.map((e, i) => ({id: i, n: e.n, k: e.k}));
@@ -3443,7 +3485,7 @@ function showBracket() {
   $('brkMsg').textContent = T.champ ? LT('Champion of the line. Start another from the menu.') : nx ? LT('Next: {a} (Tide, {ka}) vs {b} (Bloom, {kb})', {a: nx.a.n, ka: nx.a.k === 'human' ? LT(keyHint(nx.b.k === 'human' ? 'p1' : 'all')) : LT('bot'), b: nx.b.n, kb: nx.b.k === 'human' ? LT(keyHint(nx.a.k === 'human' ? 'p2' : 'all')) : LT('bot')}) : '';
   show('brk');
 }
-function keyHint(src) { return src === 'p1' ? KB.label(['p1up', 'p1left', 'p1down', 'p1right'], '', '', 1) + ' + ' + KB.short('p1jump') + '/' + KB.short('p1atk') : src === 'p2' ? 'arrows + ' + KB.short('p2jump') + '/' + KB.short('p2atk') : 'any keys'; }
+function keyHint(src) { return src === 'p1' ? KB.label(['p1up', 'p1left', 'p1down', 'p1right'], '', '', 1) + ' + ' + KB.short('p1jump') + '/' + KB.short('p1atk') : src === 'p2' ? 'arrows + ' + KB.short('p2jump') + '/' + KB.short('p2atk') : onePhone() ? 'touch buttons' : 'any keys'; }
 function playTourMatch() {
   const T = G.tour, m = nextTourMatch(); if (!m) return;
   T.cur = m;
@@ -3465,12 +3507,13 @@ function tourResult(w) { const T = G.tour, m = T && T.cur; if (!m || m.w) return
 // ---------------------------------------------------------------------
 // [id, name, keys (from the player's own bindings), touch hint]
 function pracMoves() {
-  const L = id => KB.label(id, ' / ', ' ', id === 'p1jump' ? 2 : 1), both = (a, b) => L(a) + ' or ' + L(b);
+  const on = PAD.on, ST_ = LT('Left stick'), PN = {jump: PAD.name('a'), atk: PAD.name('x'), up: ST_ + ' ↑', down: ST_ + ' ↓'};
+  const L = id => KB.label(id, ' / ', ' ', id === 'p1jump' ? 2 : 1), both = (a, b) => (on ? PN[a.slice(2)] : L(a) + ' or ' + L(b));
   const atk = both('p1atk', 'p2atk'), down = both('p1down', 'p2down'), up = both('p1up', 'p2up');
   return [
-    ['move', 'Move', L('p1left') + ' ' + L('p1right') + ' or ' + L('p2left') + ' ' + L('p2right'), '◀ ▶'],
+    ['move', 'Move', on ? ST_ + ' ← →' : L('p1left') + ' ' + L('p1right') + ' or ' + L('p2left') + ' ' + L('p2right'), '◀ ▶'],
     ['jump', 'Jump', both('p1jump', 'p2jump'), 'jump'],
-    ['sword', 'Sword up / down', L('p1up') + ' ' + L('p1down') + ' or ' + L('p2up') + ' ' + L('p2down'), '▲ ▼'],
+    ['sword', 'Sword up / down', on ? ST_ + ' ↑ ↓' : L('p1up') + ' ' + L('p1down') + ' or ' + L('p2up') + ' ' + L('p2down'), '▲ ▼'],
     ['stab', 'Stab', atk, 'blade'],
     ['lunge', 'Lunge', 'run, then ' + atk, 'run + blade'],
     ['crouch', 'Crouch', 'hold ' + down, 'hold ▼'],
@@ -3529,7 +3572,7 @@ function pracTick(S, h0) {
 }
 function renderPrac(just) {
   const P = G.prac, ul = $('pracList'); if (!P || !ul) return;
-  const touch = document.body.classList.contains('touch');
+  const touch = document.body.classList.contains('touch') && !PAD.on;
   const moves = pracMoves();
   let n = 0;
   ul.innerHTML = moves.map(([id, name, keys, tap]) => { const d = !!P.done[id]; if (d) n++; return `<li class="${d ? 'done' : ''}${id === just ? ' just' : ''}" data-m="${id}"><i aria-hidden="true">${d ? '✓' : ''}</i><b>${name}</b><span>${(touch ? tap : keys).replace(/</g, '&lt;')}</span></li>`; }).join('');
@@ -3561,7 +3604,7 @@ function layout() {
   const pl = $('prac'), pd = $('pracDum');
   pl.hidden = pd.hidden = !prac;
   pl.className = pd.className = '';
-  const topH = 46 + (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sat')) || 0);
+  const cs = getComputedStyle(document.documentElement), safe = k => parseFloat(cs.getPropertyValue(k)) || 0, topH = (document.body.classList.contains('touch') ? 52 : 46) + safe('--sat'), sab = safe('--sab');
   let x, y, w, h;
   const inGameTop = ['keysBtn', 'helpBtn'];
   for (const id of inGameTop) $(id).hidden = touch && G.scene === 'game';
@@ -3590,11 +3633,11 @@ function layout() {
       place(pd, {left: 8, right: 8, top: topH + pl.offsetHeight + 4});
       ph = pl.offsetHeight + pd.offsetHeight + 10;
     }
-    const ctrlH = Math.min(250, Math.max(180, H * 0.3));
+    const ctrlH = Math.min(250, Math.max(180, H * 0.3)) + Math.max(0, sab - 8);
     w = W; h = Math.min(H - topH - ph - ctrlH - 10, W * 0.95); x = 0; y = topH + ph;
     const bs = Math.min(82, (W - 40) / 4 - 6);
     const tL = $('tL'), tR = $('tR');
-    const by = y + h + Math.max(10, (H - y - h - bs * 2 - 10) / 2);
+    const by = y + h + Math.max(10, (H - sab - y - h - bs * 2 - 10) / 2);
     Object.assign(tL.style, {left: '14px', right: '', top: (by + bs * 0.55) + 'px', bottom: '', gridTemplateColumns: `${bs * 1.05}px ${bs * 1.05}px`, gridAutoRows: bs * 1.05 + 'px'});
     Object.assign(tR.style, {right: '14px', left: '', top: by + 'px', bottom: '', gridTemplateColumns: `${bs}px ${bs}px`, gridAutoRows: bs + 'px'});
   } else {
@@ -3602,11 +3645,12 @@ function layout() {
     const gut = clamp(W * 0.17, 118, 200);
     w = W - gut * 2; h = H; x = gut; y = 0;
     const bs = Math.min(70, (gut - 26) / 2);
-    Object.assign($('tL').style, {left: 'max(10px, env(safe-area-inset-left))', right: '', bottom: '18px', top: '', gridTemplateColumns: `${bs}px ${bs}px`, gridAutoRows: bs * 1.3 + 'px'});
-    Object.assign($('tR').style, {right: 'max(10px, env(safe-area-inset-right))', left: '', bottom: '18px', top: '', gridTemplateColumns: `${bs}px ${bs}px`, gridAutoRows: bs + 'px'});
+    Object.assign($('tL').style, {left: 'max(10px, env(safe-area-inset-left))', right: '', bottom: 'max(18px, var(--sab))', top: '', gridTemplateColumns: `${bs}px ${bs}px`, gridAutoRows: bs * 1.3 + 'px'});
+    Object.assign($('tR').style, {right: 'max(10px, env(safe-area-inset-right))', left: '', bottom: 'max(18px, var(--sab))', top: '', gridTemplateColumns: `${bs}px ${bs}px`, gridAutoRows: bs + 'px'});
     if (prac) {
       pl.className = 'strip wide'; pd.className = 'gutter';
-      place(pl, {left: gut + 4, width: W - gut * 2 - 8, top: 4});
+      const pw = gut - 16, x0 = Math.max(gut + 4, Math.max(8, safe('--sal')) + pw + 6);   // clear of the dummy switch, which the notch moves in
+      place(pl, {left: x0, width: W - gut - 14 - x0, top: 4});
       place(pd, {left: 'max(8px, env(safe-area-inset-left))', width: gut - 16, top: topH + 4});
       y = pl.offsetHeight + 8; h = H - y;
     }
@@ -3671,7 +3715,7 @@ function showResults() {
     li.append(a, b); ul.appendChild(li);
   }
   $('again').textContent = G.mode === 'tour' ? 'Next match' : 'Next game';
-  $('oMsg').textContent = (document.body.classList.contains('touch') ? 'Tap' : 'Press any key') + ' for the ' + (G.mode === 'tour' ? 'bracket' : G.mode === 'online' || G.mode === 'spec' ? 'next game (winner stays on)' : 'next game') + '.';
+  $('oMsg').textContent = PAD.on ? '' : (document.body.classList.contains('touch') ? 'Tap' : 'Press any key') + ' for the ' + (G.mode === 'tour' ? 'bracket' : G.mode === 'online' || G.mode === 'spec' ? 'next game (winner stays on)' : 'next game') + '.';
   G.overAt = performance.now();
   show('over'); layout();
 }
@@ -3704,7 +3748,21 @@ function again() {
 }
 function refreshStats() { $('sWins').textContent = +store.get('wins', 0) || 0; $('sKills').textContent = +store.get('kills', 0) || 0; $('sStreak').textContent = +store.get('streak', 0) || 0; }
 
+// A phone or tablet with only its screen to play on: no mouse, no key pressed so far and fewer than two gamepads.
+let keySeen = false;
+function onePhone() {
+  let pads = 0; try { pads = Array.from(navigator.getGamepads()).filter(Boolean).length; } catch (e) {}
+  const one = document.body.classList.contains('touch') && !matchMedia('(any-pointer: fine)').matches && !keySeen && pads < 2;
+  document.body.classList.toggle('phone', one);
+  return one;
+}
+addEventListener('keydown', e => { if (keySeen || /INPUT|SELECT/.test(e.target.tagName || '')) return; keySeen = true; onePhone(); $('howBody').innerHTML = howHTML(); $('helpBody').innerHTML = howHTML(); }, true);
+for (const ev of ['gamepadconnected', 'gamepaddisconnected']) addEventListener(ev, () => onePhone());
 function keysTable() {
+  if (onePhone()) {
+    const ic = b => (document.querySelector('#touch [data-b="' + b + '"] svg') || {}).outerHTML || '', tr = (b, t) => `<b>${b}</b><span>${t}</span>`;
+    return '<div class="keys tap">' + tr(ic('L') + ic('R'), 'Tap for a step, hold to run') + tr('&#9650; &#9660;', 'Sword up and down. Hold &#9660; to crouch, or tap it while running to roll') + tr(ic('J'), 'Jump') + tr(ic('A'), 'Attack. While running, a lunge') + '</div>';
+  }
   const row = (lab, a, b) => `<span>${lab}</span><b>${a}</b><b>${b}</b>`;
   const L = id => KB.label(id).replace(/</g, '&lt;');
   return `<div class="keys"><span class="h"></span><span class="h">Player 1</span><span class="h">Player 2</span>` +
@@ -3753,7 +3811,7 @@ function initMenu() {
   $('mPrac').onclick = startPractice;
   const opt = store.get('opts', null);
   const OPTS = ['oThr', 'oLowg', 'oBounce', 'oTurbo'];
-  if (opt) for (const k of OPTS) if (k in opt) $(k).checked = !!opt[k];
+  if (opt && typeof opt === 'object') for (const k of OPTS) if (k in opt) $(k).checked = !!opt[k];
   for (const k of OPTS) $(k).addEventListener('change', () => { const o = {}; for (const q of OPTS) o[q] = $(q).checked ? 1 : 0; store.set('opts', o); lobbyDirty = true; });
   $('howBody').innerHTML = howHTML(); $('helpBody').innerHTML = howHTML();
   KB.onChange(() => { $('howBody').innerHTML = howHTML(); $('helpBody').innerHTML = howHTML(); });
@@ -3761,9 +3819,10 @@ function initMenu() {
   $('mBot').onclick = () => { saveName(); const lv = botLevel(); const bn = BOT_NAMES[Math.floor(Math.random() * BOT_NAMES.length)];
     G.lastStart = () => begin(optsFromMenu(), {mode: 'bot', names: [myName || 'You', bn + ' (bot)'], ctrl: ['all', null], bots: [null, lv], me: 0, statSeat: 0});
     G.lastStart(); };
-  $('mLocal').onclick = () => { saveName(); if (document.body.classList.contains('touch') && !matchMedia('(any-pointer: fine)').matches) toast('Two players need a keyboard or two gamepads', 2600); G.lastStart = () => begin(optsFromMenu(), {mode: 'local', names: ['Tide', 'Bloom'], ctrl: ['p1', 'p2'], bots: [null, null], statSeat: -1}); G.lastStart(); };
-  $('mTour').onclick = () => { saveName(); tourEntriesUI(); $('tourMsg').textContent = ''; show('tour'); };
-  $('addEntry').onclick = () => addEntryRow({n: 'Player ' + ($('entries').children.length + 1), k: 'human'});
+  $('mLocal').onclick = () => { saveName(); if (onePhone()) { toast('Press a key or connect two gamepads first', 3500); return; } G.lastStart = () => begin(optsFromMenu(), {mode: 'local', names: ['Tide', 'Bloom'], ctrl: ['p1', 'p2'], bots: [null, null], statSeat: -1}); G.lastStart(); };
+  $('mTour').onclick = () => { saveName(); tourEntriesUI(); show('tour'); tourMsg(); };
+  $('entries').addEventListener('change', tourMsg); $('entries').addEventListener('click', tourMsg);
+  $('addEntry').onclick = () => { const n = $('entries').children.length; addEntryRow(onePhone() ? {n: BOT_NAMES[n], k: 'normal'} : {n: 'Player ' + (n + 1), k: 'human'}); };
   $('tourGo').onclick = startTour; $('tourBack').onclick = () => show('menu');
   $('brkPlay').onclick = playTourMatch; $('brkQuit').onclick = () => { G.tour = null; toMenu(); };
   $('mQuick').onclick = () => joinRoom('', true);

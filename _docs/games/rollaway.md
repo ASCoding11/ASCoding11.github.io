@@ -100,7 +100,8 @@ whose filter opens as the speed rises; Volume, Music, Effects and Mute (M).
 
 **Controls:** A/D or the arrow keys (rebindable, `keybinds:rollaway`), optional mouse steering; touch: drag left and
 right anywhere (a floating stick, the default), or hold either side, and optional tilt; a sensitivity slider; R or
-Space restarts at once.
+Space restarts at once. On a phone held sideways the pause card is as wide as its four buttons, and Settings says
+"Mute" without the M key.
 
 **Drawing:** the deck is built in 10 m chunks (one rebuilt per frame at most, so no frame does much work) from a
 pool of meshes rewritten in place; the piers under it, the arches, the masts and lamps and each part of each hazard

@@ -156,6 +156,7 @@ details.help ul{margin:8px 0 0;padding-left:20px;font-weight:700;font-size:14px;
 details.help b{color:var(--txt)}
 @media (max-width:600px){#combo{top:calc(max(10px,env(safe-area-inset-top)) + 96px);font-size:13px}}
 @media (max-width:420px){h2{font-size:24px}.lvgrid{grid-template-columns:repeat(2,1fr)}.stat b{font-size:20px}.mode b{font-size:18px}}
+@media (max-width:380px){#menu .grid2{grid-template-columns:repeat(2,minmax(0,1fr))}#menu .mode{gap:8px;padding:8px 9px}#menu .mode .ic{width:32px;height:32px}#menu .mode b{font-size:17px}}   /* small phones: both columns stay inside the card */
 @media (max-height:440px) and (orientation:landscape){
   #menu .grid2{grid-template-columns:repeat(3,1fr)}
   #logo{width:min(250px,40vw);margin:0 auto}
@@ -176,6 +177,7 @@ details.help b{color:var(--txt)}
   #results .btn{min-height:40px}
 }
 @media (prefers-reduced-motion:reduce){.btn{transition:none}#logo .run{display:none}}
+@media (pointer:coarse){#edCode,#edShare,#edLoad{font-size:16px}}   /* under 16 px an iPhone zooms in when you tap the box, and stays zoomed */
 </style>
 </head>
 <body>

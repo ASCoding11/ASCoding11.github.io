@@ -212,7 +212,11 @@ nearest of them. Once the alarm is raised Hale and Marsh run in from the road to
 the enemy shells his own compound, so the run to the treeline is under fire. The generator is optional: blowing it
 kills the floodlights and the sweeping searchlight. The searchlight spots you if you stand in its beam for about
 half a second. Once the compound is alerted the radio calls the artillery: a 2:30 clock under the objective; if it
-runs out, a barrage lands on you and the mission fails. Since December 2026 it is the winter map (mood `snow`: see
+runs out, a barrage lands on you and the mission fails. The clock stands still while a charge burns on the
+transmitter, and coming back in gives at least 90 s of it (`BACK`; 45 s before 24 December 2026). The barrage is
+never carried over a checkpoint: until that day, blowing the mast as the barrage began saved a checkpoint that ended a
+second after every retry, for good, and `onBegin` also mends a save already caught in it (test: `play.js radiomast`).
+Since December 2026 it is the winter map (mood `snow`: see
 The worn world below), its yard crowded with a burning lorry, a burnt car, sandbags and craters, a knocked-out tank
 on the road in, and trees down in the woods.
 
@@ -406,7 +410,9 @@ a charge on its engine deck from behind. That starts the fall-back: more armour 
 through the square to the farm, under mortar fire and with an attack following (Abbott's and Reyes's posts move to
 the farm's west and east gates). Once you are in the yard (a checkpoint) the farm's west side is attacked, and when
 that is beaten, or after 80 s, the second tank comes in by the east road, turns up the north road and stops in the
-lane mouth (a checkpoint), firing down the lane into the yard. You go out through the farmhouse's back door and
+lane mouth (a checkpoint), firing down the lane into the yard. It is forty seconds on the road, so two riflemen come ahead
+of it over the fields to the west (`st.scouts`; not when you come back in at that checkpoint, where the tank has already
+stopped); until 25 December 2026 there was nothing to do but wait. You go out through the farmhouse's back door and
 round by the fields to the north road, and set a charge on that one too; then the relief column's two lorries are on
 the north road (`L.relief`), and you go and meet them. Each tank's own checkpoint (`cp` on its target) is for after
 it blows.
@@ -597,7 +603,14 @@ searchlight, into a magenta and green checkerboard); `R.warm()` builds every sha
 every shape and texture on the graphics card, behind the loading screen and behind the fade at each deploy, so the
 first shot, blast or soldier, or the first look round, does not stall a frame (it draws one frame with everything
 shown, in view or not: until December 2026 only what was in view went up then, and the rest the first time it turned
-into view); each preset also says how often the shadow map is redrawn, `shadowEvery`, how far from you a figure
+into view). Since 25 December 2026 the loading screen first asks for all of them at once (`R.ask()`) and waits until
+the graphics driver has them (`R.built()`, 12 s at most), so a driver that can builds several side by side while the
+screen goes on moving; and each camera asks only for what it draws. Before, the whole world was also built as the
+gun's camera would see it, 33 shaders of 73 that nothing ever used, and loading took about 2 s longer in the cloud
+workspace. **Anything first made in a fight must be made once behind the loading screen too**, or the picture stops
+while its shader is built: `MO.jobs.show` (the grenade a grenadier holds up, which used to stop it just when you had a
+second to shoot him) and `MO.enemies.prime` (the ammunition pouch) do that in `main.js`. Test: `tests/warm.js`
+(`Q=high` or `medium` for the other presets), which names whatever was built late. Each preset also says how often the shadow map is redrawn, `shadowEvery`, how far from you a figure
 still casts a shadow, `figShadow`, within how many metres of you a soldier is drawn in full detail, `figFine` (14 on
 High, 9 on Medium, further when you aim), beyond how many he is drawn thinned, `figThin` (25 on Low, 36 on Medium,
 50 on High), and how sharp a texture stays when seen at a slant, `aniso` (the colour, then the relief and roughness:
@@ -1307,8 +1320,10 @@ divided by `MO.uiK`.
 
 **Words on a phone:** `.h-msg`, `.h-prompt` and `.h-wave` break over lines there and have places of their own,
 upright, sideways and on the smallest phones; `phone.js words` reads every message, thing to do, hint and red line
-out of the source and checks each in both languages at 390 x 844, 844 x 390 and 568 x 320, so a new one is checked
-by itself (`CAMPAIGN=1` leaves Warzone out, which halves the time).
+out of the source and checks each in both languages at 390 x 844, 844 x 390, 568 x 320 and 667 x 375, so a new one is
+checked by itself (`CAMPAIGN=1` leaves Warzone out, which halves the time). The grenade warning (`#h-nade b`) is two short
+lines to the left of the buttons, Hit among them (until 25 December 2026 one long line that ran over Nade, Load, Aim and Jump,
+the buttons you need just then), and sideways under 760 px wide the gun's name is left out: the radio's words ran over it.
 
 **A long goal on a phone (24 December 2026; test: `phone.js words`).** The goal at the top left takes three or four
 lines there. `hud.js` measures where it ends (`--ob`) and the radar, the health bar, the clock, the bar of whoever you
@@ -1337,11 +1352,41 @@ together afterwards. `I.drop()` (`js/input.js`) lets go of everything held when 
 die, a pause) or you leave: a thumb on the stick or on Fire used to stay there when the phone never said it was lifted.
 A finger that is still down is taken up again at its next move, the stick where it was.
 
+**Ammunition (25 December 2026).** A pouch lies on the floor its man stood on (`EN.drop(x, z, y)`, `enemy.js`); one from a man
+up at a window or in a loft you are not in yourself still lies on the ground, where you can reach it. Eight lie about at most:
+the ninth takes the place of the one furthest from you (there used to be no ninth, so late in a mission nobody dropped any).
+Warzone calls it without a height and keeps the old behaviour. The Clocktower has a box of ammunition in the belfry (`BOX`):
+the rifle has 30 rounds and nobody falls near enough up there to leave you more. At 10 rounds or fewer its marker comes up and
+Dunning says once where it is.
+
+**What the HUD costs (25 December 2026).** `H.update` was the dearest single function in the game's own code, in a fight with fourteen
+men. Two causes, both in `hud.js`: it asked the browser where the compass, the radar and the radio line
+stand every frame, which makes it work the whole layout out on the spot (now `layout()`: five times a second, and at once when
+a new line comes up or the screen changes size), and it drew the compass again every frame (now only when you have turned by
+0.03 degrees or a marker has changed). With the processor slowed four times: 4.0 to 3.4 ms a frame turning, 3.4 to 1.4 standing
+still; with the canvas drawing counted in, about 30% less turning and over 80% less standing still. Tried and dropped: copying
+the ticks from a strip drawn once, faded at the ends with `destination-in`; that costs twice what the blurred ticks do.
+
+**Shots from somebody you cannot see (25 December 2026; test: `play.js --numbers`).** A soldier outside your view used to hit
+as often as one in front of you. Now (`fromUnseen`, `js/enemy.js`; numbers in `T.unseen`) his first shot, or his whole first
+burst, goes past you and a pale arc round the middle of the picture points at him (`MO.emit('warn')`, drawn by `hud.js` with the
+red one of a hit); after that he hits half as often until you have him in view. Five seconds without a shot from him, or a
+look at him, and he warns you again. The edge of the view is the real one, kept between 34 and 63 degrees off the middle, so a
+phone held upright is treated kindly. On Veteran there is no warning and he hits four times in five of what he would. Both
+arcs keep pointing at the place while you turn (not in Warzone, where they are as they were). **The first mission is no longer
+the hardest:** the scripted beginner was hit by 35 bullets in Night Drop, and by 2 to 18 in each mission after it,
+because you are alone there until the first gun. Its soldiers now find you a quarter less often on Recruit and Regular
+(`ease: 0.75` in `js/maps/hamlet.js`; any mission may have one). With both changes: 12 and 19 bullets in two runs, and none
+or one death where there were two.
+
 **Shooting with your thumbs (24 December 2026; test: `phone.js thumbs`).** On a touch screen, and never in Warzone
 (`MO.mp`: people fight people there). A press on Fire is kept for 0.3 s (`TAP`, `js/weapon.js`), so one that comes between
 two rounds of the M1, while the gun is still coming up from a run, or down and up within one slow frame is not lost; and
 wanting to fire stops a run (`W.shooting`, read by `js/player.js`), which goes on by itself when the thumb is still pushed
-forward half a second later. Until then Fire did nothing at all while you ran. **Aim help** (`aimHelp`, `js/player.js`,
+forward half a second later. Until then Fire did nothing at all while you ran. Aim is a button you press once, so it is easily
+left on: since 25 December 2026 the left thumb pushed far forward for a quarter of a second puts it away and you run (`off` in
+`I.poll`, `js/input.js`); an Aim pressed while you already run stays on. Fire on a gun without a round
+left for it brings up the other gun, if that has any (`js/weapon.js`; it used to click and no more). **Aim help** (`aimHelp`, `js/player.js`,
 numbers in `MO.TUNE.help`; Settings > Aim help, on to begin with, shown only on touch screens; saved as `help`): the look
 is half as fast while the middle of the view is on a man, not for a quick swipe; the view goes half the way with him as he
 or you move, only while a thumb is busy; and pressing Aim within about 6 degrees of him brings the sights to his edge. It

@@ -176,7 +176,7 @@ a.btn{display:inline-block;color:inherit;text-decoration:none}
 #logbook nav{flex:none}
 #logbook .how{flex:none;margin:6px 0 0;font:600 13px var(--f-hud);letter-spacing:.02em;opacity:.8;text-align:center}
 #logbook nav{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font:600 13px var(--f-hud);letter-spacing:.1em;text-transform:uppercase}
-#logbook nav button{background:none;border:1px solid rgba(58,47,34,.4);border-radius:4px;padding:2px 12px;color:var(--paper-ink);min-height:30px}
+#logbook nav button{background:none;border:1px solid rgba(58,47,34,.4);border-radius:4px;padding:2px 12px;color:var(--paper-ink);min-height:30px}body.touch #logbook nav button{min-height:40px;min-width:48px}
 
 /* ---------- map ---------- */
 #map{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:8px;backdrop-filter:blur(6px);z-index:7;text-align:center;pointer-events:auto}
@@ -185,7 +185,7 @@ a.btn{display:inline-block;color:inherit;text-decoration:none}
 body.touch #mapShut{display:block;position:absolute;right:6px;top:6px;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(10,14,12,.86);color:var(--ink);font:700 26px/1 var(--f-hud)}
 #map p{margin:8px 0 0;width:0;min-width:100%;font-size:15px;color:var(--ink-dim)}      /* (no wider than the map) */
 /* ---------- backpack ---------- */
-#pack{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-radius:8px;backdrop-filter:blur(6px);z-index:7;width:min(420px,94vw)}
+#pack{max-height:calc(100% - 12px);overflow:auto;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-radius:8px;backdrop-filter:blur(6px);z-index:7;width:min(420px,94vw)}
 #pack h3{margin:0 0 10px;font:800 16px var(--f-big);letter-spacing:.18em;text-transform:uppercase}
 #pack .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
 #pack .grid .slot{width:auto;height:auto;aspect-ratio:1;cursor:pointer}
@@ -268,6 +268,14 @@ body.touch .look .sw{width:32px;height:32px}
   body.touch .look .sw{width:30px;height:30px}
   #lookBox .note{display:none}
 }
+/* fingers: nothing here smaller than a thumb can find (a colour keeps its size, and the space around it counts as part of it) */
+body.touch summary{min-height:40px;line-height:40px}
+body.touch .look .pick{grid-template-columns:48px 1fr 48px}
+body.touch .look .ar{height:40px}
+body.touch #btnLookDone{min-height:40px;top:0}
+body.touch .look .sw{position:relative}body.touch .look .sw::after{content:'';position:absolute;inset:-4px}
+/* and no blurred glass over a moving picture: a phone pays for it every frame */
+body.touch #hud .panel,body.touch #map,body.touch #pack,body.touch #prompt{backdrop-filter:none}
 .set input[type=range]{width:150px}
 .set.diff{margin:-4px 0 14px}
 #rec{margin:0 0 12px;font-size:15px;color:var(--ink-dim);font-variant-numeric:tabular-nums}
@@ -435,6 +443,18 @@ body.touch.tips #msgs div:nth-child(n+3){display:none}
   #big{font-size:44px;top:32%;width:64vw}      /* (up to the button column) */
   #big small{font-size:18px;letter-spacing:.12em}
 }
+/* a short phone held upright (these come last, to win over the rules above) */
+@media (orientation:portrait) and (max-height:625px){ body.touch #ammo{position:absolute;left:calc(100% + 5px);bottom:0;white-space:nowrap} }      /* (the arrows beside the belt: in the column they pushed it up over Menu) */
+@media (orientation:portrait) and (max-height:600px){      /* (the big words between Duck and Jump, over nothing you press) */
+  body.touch:not(.tips) #big{top:326px!important;left:56%;width:158px;font-size:30px}body.touch:not(.tips) #big small{font-size:14px;line-height:1.15;letter-spacing:.02em;margin-top:2px}
+}
+@media (orientation:portrait) and (max-height:545px){      /* (hardly any height at all: the belt two by two, the other buttons three in a row over Jump) */
+  body.touch #belt{flex-flow:row wrap;width:85px;gap:5px}body.touch #belt .slot.sel{transform:none}body.touch #ammo{font-size:12px;padding:0 4px;height:26px}
+  body #tMore{top:calc(150px + env(safe-area-inset-top,0px));grid-template-columns:auto auto auto}
+  body.touch #msgs{left:108px!important;top:calc(244px + env(safe-area-inset-top,0px))!important;width:calc(100vw - 190px)!important}
+  body.touch:not(.tips) #big{top:238px!important;font-size:24px}body.touch:not(.tips) #big small{font-size:12px}
+  #tBlk{margin-right:-6px}
+}
 /* the end screen's account of the match */
 #endSum{text-align:left;margin:-8px 0 16px}
 #endSum:empty{display:none}
@@ -573,6 +593,7 @@ body.touch.tips #msgs div:nth-child(n+3){display:none}
   </div>
 </div>
 
+<div id="glost" class="screen dim" hidden role="alertdialog" aria-labelledby="glostT"><div class="panel"><h2 id="glostT">The picture is gone</h2><p>Your device took back the graphics while the game was in the background. Reload to play again.</p><button class="btn main" id="glostGo">Reload</button></div></div>
 <div id="end" class="screen dim" hidden>
   <div class="card" style="text-align:center">
     <h2 id="endTitle" data-noi18n></h2>

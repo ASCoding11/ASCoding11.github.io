@@ -198,8 +198,9 @@
   // wrist (the two bones of the forearm cross over), so part k of whatever twist that takes about the forearm goes
   // into the forearm and the rest into the wrist; putting it all in the hand bone twisted the skin of the wrist
   // like a sweet wrapper. Rotating the forearm about its own axis leaves the wrist where the IK put it.
+  // m: { f, dt } remembers the forearm's part from picture to picture: past half a turn it would spin over in one
   var _tw1 = new T.Quaternion(), _tw2 = new T.Quaternion(), _tw3 = new T.Quaternion(), _twA = new T.Vector3(), _twB = new T.Vector3();
-  function setHandWorld(lo, h, want, w, k) {
+  function setHandWorld(lo, h, want, w, k, m) {
     if (w <= 0.001) return;
     worldQuat(h, _tw1); _tw2.copy(want).multiply(_tw1.invert());
     if (w < 1) _tw2.slerp(_qI, 1 - w);
@@ -208,7 +209,7 @@
       if (_tw2.w < 0) _tw2.set(-_tw2.x, -_tw2.y, -_tw2.z, -_tw2.w);
       var d = _tw2.x * _twB.x + _tw2.y * _twB.y + _tw2.z * _twB.z;
       _tw3.set(_twB.x * d, _twB.y * d, _twB.z * d, _tw2.w).normalize();
-      _tw3.slerp(_qI, 1 - k);
+      if (m) { var f = 2 * Math.atan2(d, _tw2.w) * k; m.f = m.f == null ? f : M.approach(m.f, f, 13, m.dt); _tw3.setFromAxisAngle(_twB, m.f); } else _tw3.slerp(_qI, 1 - k);
       rotWorld(lo, _tw3);
       worldQuat(h, _tw1); _tw2.copy(want).multiply(_tw1.invert());
       if (w < 1) _tw2.slerp(_qI, 1 - w);
@@ -308,24 +309,24 @@
   // the recovery to finish on time. c0/c1: the part of the clip used. mask: 'full' plays over the whole body, 'upper'
   // over the upper body only (the legs keep walking or running), 'strike' over the whole body when standing and the
   // upper body on the move. hand/foot: the striking limb, pulled onto a victim in reach (actor.strikeAt) around the
-  // contact. hips: how much of the clip's own hip turn to keep while the legs walk. keepWeapon: the hands stay on the
+  // contact. at: when the fist is at its furthest in the clip, where the clip's own mark is late. hips: how much of the clip's own hip turn to keep while the legs walk. keepWeapon: the hands stay on the
   // gun through it. fit: kept above the ground. reach: draw and holster (where the hand goes, see REACH). in/out: fades.
   var MOVES = {
     jab: { dur: 0.42, hit: [0.1, 0.18], clip: 'jab', c0: 0.03, c1: 0.7, mask: 'strike', hand: 'l', fist: true, hips: 0.5, in: 0.05 },
-    cross: { dur: 0.5, hit: [0.14, 0.24], clip: 'cross', c0: 0.12, c1: 0.9, mask: 'strike', hand: 'r', fist: true, hips: 0.5, in: 0.05 },
-    hook: { dur: 0.6, hit: [0.2, 0.3], clip: 'hook', c0: 0.04, c1: 0.8, mask: 'strike', hand: 'l', fist: true, hips: 0.4 },
-    uppercut: { dur: 0.62, hit: [0.22, 0.32], clip: 'uppercut', c0: 0.06, c1: 0.75, mask: 'strike', hand: 'r', fist: true, hips: 0.4 },
+    cross: { dur: 0.5, hit: [0.14, 0.24], clip: 'cross', c0: 0.05, at: 0.27, c1: 0.9, mask: 'strike', hand: 'r', fist: true, hips: 0.5, in: 0.05 },
+    hook: { dur: 0.6, hit: [0.2, 0.3], clip: 'hook', c0: 0, at: 0.225, c1: 0.8, mask: 'strike', hand: 'l', fist: true, hips: 0.4 },
+    uppercut: { dur: 0.62, hit: [0.22, 0.32], clip: 'uppercut', c0: 0.06, at: 0.405, c1: 0.75, mask: 'strike', hand: 'r', fist: true, hips: 0.4 },
     kick: { dur: 0.72, hit: [0.26, 0.38], clip: 'kick', c0: 0.12, c1: 1.05, mask: 'full', foot: 'r', in: 0.06 },
     runPunch: { dur: 0.55, hit: [0.14, 0.26], push: 1.2, clip: 'hookR', c0: 0, c1: 0.85, mask: 'upper', hand: 'r', fist: true },
     stomp: { dur: 0.7, hit: [0.3, 0.4], proc: 'stomp' },
     gunWhip: { dur: 0.6, hit: [0.2, 0.3], clip: 'slash', c0: 0.1, c1: 0.8, mask: 'strike', hand: 'r', hips: 0.3 },
     gunButt: { dur: 0.6, hit: [0.2, 0.3], clip: 'slash', c0: 0.1, c1: 0.8, mask: 'strike', hips: 0.3, butt: true, keepWeapon: true, in: 0.05, out: 0.2 },   // gunWhip with a long gun
     swing: { dur: 0.7, hit: [0.24, 0.36], clip: 'bigSwing', c0: 0.18, c1: 1.0, mask: 'full', hand: 'r', two: true, in: 0.15, out: 0.2 },
-    chop: { dur: 0.75, hit: [0.3, 0.4], clip: 'chop', c1: 0.68, mask: 'strike', hand: 'r', two: true, hips: 0.3, out: 0.2 },
+    chop: { dur: 0.75, hit: [0.3, 0.4], clip: 'chop', c1: 0.68, mask: 'strike', hand: 'r', two: true, hips: 0.3, in: 0.17, out: 0.2 },
     bigSwing: { dur: 0.95, hit: [0.36, 0.5], clip: 'bigSwing', c0: 0.08, c1: 1.1, mask: 'full', hand: 'r', two: true, in: 0.2, out: 0.25 },
     stab: { dur: 0.48, hit: [0.14, 0.22], clip: 'cross', c0: 0.12, c1: 0.9, mask: 'strike', hand: 'r', hips: 0.4, thrust: true, in: 0.05 },
     _throw: { dur: 1, clip: 'throw', mask: 'strike', hips: 0.4, in: 0.1, out: 0.2 },
-    _cast: { dur: 0.6, clip: 'throw', c0: 0.4, c1: 1, mask: 'strike', hips: 0.4, in: 0.06, out: 0.22 },   // the same throw with the arm already back
+    _cast: { dur: 0.6, clip: 'throw', c0: 0.4, c1: 1, mask: 'upper', hips: 0.4, in: 0.1, out: 0.24 },   // the same throw with the arm already back
     dodge: { dur: 0.42, clip: 'dodge', clipL: 'dodgeL', c0: 0.1, c1: 1.1, mask: 'full', keepWeapon: true, fit: true, in: 0.06, out: 0.12 },
     roll: { dur: 0.62, clip: 'roll', c0: 0.05, c1: 1.2, mask: 'full', fit: true, in: 0.05, out: 0.1 },
     jump: { dur: 0.5, hold: true, proc: 'jump', clip: 'leap', keepWeapon: true, in: 0.06 },
@@ -398,7 +399,7 @@
     this.height = tpl.userData.h; this.hs = this.height / 1.8;
     this.sc = tpl.userData.sc || 1;
     this.jb = A.bones.map(function (n) { return bones[n] || null; });
-    this.P = A.pose(); this.T1 = A.pose(); this.T2 = A.pose();
+    this.P = A.pose(); this.T1 = A.pose(); this.T2 = A.pose(); this._was = A.pose(); this._from = A.pose(); this._es = 0; this._esT = 1; A.sample(A.clips.idle, 0, this._was);
     this._seatH = 0.63 * this.hs * 1.04 / this.sc;
     this.st = { speed: 0, dir: 0, strafe: 0, stealth: 0, sprint: 0, turnRate: 0, accel: 0 };
     var sex = this.sex = def.fem ? 'f' : 'm';
@@ -413,7 +414,7 @@
     this._mode = { shoulder: 0, low: 0, port: 0, pAim: 0, pLow: 0, reload: 0, blind: 0, hand: 1 };
     this._we = { shoulder: 0, low: 0, port: 0, pAim: 0, pLow: 0, reload: 0, blind: 0, hand: 1, reach: 0, butt: 0 };
     this._flinch = new T.Vector3(); this._fl = 0; this._kickT = 9; this._kickK = 1; this._kick = 0; this._bolt = -1; this._boltSp = 1;
-    this.layers = {}; this._ll = []; this.tilt = new T.Quaternion(); this.tiltH = 0.95; this.shift = new T.Vector3(); this.handAt = null; this.after = null;
+    this.layers = {}; this._ll = []; this.tilt = new T.Quaternion(); this.tiltH = 0.95; this.shift = new T.Vector3(); this.handAt = null; this._rm = { l: {}, r: {} }; this.after = null;
     this.visibleFlag = true; this.rag = null;
     // which way the face looks in the head bone's own frame, from the rest pose (looking along the body's forward)
     if (this.bones.Head) {
@@ -456,6 +457,10 @@
     var l = this.layers[name]; if (!l) { l = this.layers[name] = { name: name, pose: null, w: 0, to: 0, rate: 6, mask: null, space: null, t: 0 }; this._ll.push(l); }
     if (o) for (var k in o) l[k] = o[k]; return l;
   };
+  // the pose is about to be swapped for another (a landing, the next blow): carry the one seen last over into it, for t seconds
+  AP.ease = function (t) {
+    A.copy(this._from, this._was); this._es = this._esT = t;
+  };
   AP.stopFull = function (fade) { this.fulls.forEach(function (f) { f.target = 0; f.rate = 1 / (fade || 0.25); }); this.fullName = null; };
   // How this person stands while nothing else moves them: a clip by name ('hide' behind low cover, 'cower', or 'chat'
   // for something to say, hear or read), or null for their own idle. Walking off simply walks.
@@ -469,6 +474,7 @@
     if (name === 'gunWhip' && this.held && !this.held.userData.oneHand && !this.held.userData.oneHandMelee) name = 'gunButt';
     var def = MOVES[name]; if (!def) return null;
     o = o || {};
+    if (!o.stack) for (var mi = 0; mi < this.moves.length; mi++) if (!this.moves[mi].hold && this.moves[mi].env > 0.15) { this.ease(0.1); break; }   // one blow out of another
     if (!o.stack) this.moves = this.moves.filter(function (m) { return m.hold && m.name !== name; });
     var m = { name: name, def: def, t: 0, speed: o.speed || 1, side: o.side || 1, w: o.w == null ? 1 : o.w, hold: !!def.hold, fadeOut: 0, fadeT: 0, dur: def.dur, env: 0, laps: 0 };
     if (def.clip) {
@@ -651,7 +657,7 @@
     // ---- LOD by camera distance (somebody thrown or lying there: where the body is, and a little sooner)
     var cam = SR.R && SR.R.camera, rg = this.rag;
     if (cam) {
-      var d = cam.position.distanceTo(rg ? rg.p.pelvis : this.root.position) * (rg ? 1.5 : 1), L = SR.R.q ? SR.R.q.lod : C.lod;
+      var d = cam.position.distanceTo(rg ? rg.p.pelvis : this.root.position) * (rg ? 1.5 : 1), L = SR.R.q ? SR.R.q.lod : C.lod; this._d = d;
       var lvl = d < L[0] || this.isPlayer ? 0 : d < L[1] ? 1 : 2;
       if (lvl !== this.lodLevel) {
         this.lodLevel = lvl;
@@ -659,7 +665,7 @@
         if (this.onLod) this.onLod(lvl);
       }
     }
-    if (rg) { if (!(rg.frozen && rg.posed)) { rg.pose(this); if (this.held) this._handsLimp(); rg.posed = rg.frozen; if (this.face) this.face.step(dt, this.lodLevel); } return; }
+    if (rg) { this._arms = null; if (!(rg.frozen && rg.posed)) { rg.pose(this); if (this.held) this._handsLimp(); rg.posed = rg.frozen; if (this.face) this.face.step(dt, this.lodLevel); } return; }
     if (cam) {
       // a body that has come to rest keeps its last pose
       if (this.dead && this.dead.rest) return;
@@ -670,6 +676,7 @@
     }
     // a new actor's first few frames go straight to their pose (every weight at its target), so nobody fades in from
     // the bind pose at a mission start
+    if (this._es > 0) this._es -= dt;
     var fresh = this._fresh > 0 && !this._snap; if (fresh) { this._fresh--; this._snap = true; }
     this._step(dt);
     this._apply(this._pose());
@@ -696,7 +703,7 @@
   function clipTime(m) {
     var d = m.def, t = Math.min(m.t, m.dur), c0 = d.c0 || 0, c1 = d.c1 != null ? Math.min(d.c1, m.c.dur) : m.c.dur;
     if (d.hit && m.c.hit != null) {
-      var hm = contactT(d), at = m.c.hit;
+      var hm = contactT(d), at = d.at || m.c.hit;
       return t < hm ? c0 + (at - c0) * t / hm : at + (c1 - at) * (t - hm) / Math.max(1e-3, m.dur - hm);
     }
     return c0 + (c1 - c0) * t / Math.max(1e-3, m.dur);
@@ -790,7 +797,8 @@
     var mW = M.smooth(s / (0.45 * sc));
     // the clips, speeds and cycle length of this frame's gait
     var gl = this._gl; gl.length = 0;
-    var Ts = 0, Vs = 0, Ws = 0, Rm = 0;
+    var Ts = 0, Vs = 0, Ws = 0, Rm = 0, gs = this._gs || (this._gs = []);
+    for (i = 0; i < gs.length; i++) gs[i].to = 0;
     for (var g = 0; g < 3; g++) {
       var gw = set[g]; if (gw < 0.001) continue;
       for (i = 0; i < 4; i++) {
@@ -798,9 +806,15 @@
         _gl2.length = 0; speedBlend(this._gait[g][k], s / sc, _gl2);
         for (var j = 0; j < _gl2.length; j += 2) {
           var c = _gl2[j], ww = gw * sw[k] * _gl2[j + 1]; if (ww < 0.001) continue;
-          gl.push(c, ww); Ts += ww * c.dur; Vs += ww * c.speed * sc; Ws += ww; Rm += ww * RATE[k];
+          for (var gi = 0; gi < gs.length && gs[gi].c !== c; gi++); if (gi === gs.length) gs.push({ c: c, w: 0, to: 0, rm: 1 }); gs[gi].to += ww; gs[gi].rm = RATE[k];
         }
       }
+    }
+    // One gait gives way to the next over an eighth of a second, however fast the speed changes: a hard stop goes through sprint, jog and walk
+    // in as many pictures, and the arms used to jump at each of them. (All of them share one phase, so they mix at any moment.)
+    for (i = 0; i < gs.length; i++) {
+      var ge = gs[i]; ge.w = snap || this._mW < 0.02 ? ge.to : M.damp(ge.w, ge.to, 12, dt); if (ge.w < 0.004) { if (!ge.to) gs.splice(i--, 1); continue; }
+      gl.push(ge.c, ge.w); Ts += ge.w * ge.c.dur; Vs += ge.w * ge.c.speed * sc; Ws += ge.w; Rm += ge.w * ge.rm;
     }
     if (Ws > 0) {
       // slower than the clips: shorter steps as well as slower ones (a person strolling does not take marching strides in
@@ -903,6 +917,8 @@
         A.mix(P, T1, w); this._swimW = w; this._swimP = pt;
       }
     }
+    if (this._es > 0) { var eu = this._es / this._esT; A.mix(P, this._from, eu * eu); }
+    A.copy(this._was, P);
     return P;
   };
   AP._apply = function (P) {
@@ -1011,8 +1027,9 @@
     if (we.blind > 0.01 && b.Head) { rotWorld(b.spine_01, _q.setFromAxisAngle(AXL, 0.15 * we.blind)); rotWorld(b.neck_01, _q.setFromAxisAngle(AXL, 0.3 * we.blind)); }
     if (lod === 0 || (lod === 1 && SR.R && SR.R.q && SR.R.q.shadow)) this._legs(dt, free);
     this._strikes(dt);
-    if (lod < 2) this._hands(dt); else this._handsFar();
-    if (this.handAt && lod < 2) this._reachOut();
+    if (lod < 2 || this.held && this._d < 45) this._hands(dt); else this._handsFar();   // (a gun is held as it should be as far as anybody is shot at from)
+    if (this.handAt && lod < 2) this._reachOut(dt);
+    this._quickest(dt);
     if (lod === 0) this._fingers(dt);
     this._fit();
     if (this.after) this.after(dt);
@@ -1023,13 +1040,22 @@
   // while standing (turning on the spot takes steps), feet on stairs and slopes with the hips coming down.
   var _fe = [new T.Vector3(), new T.Vector3()];
   var _ft = { l: new T.Vector3(), r: new T.Vector3() }, _fq = { l: new T.Quaternion(), r: new T.Quaternion() }, _fpl = new T.Vector3(), _fk = new T.Vector3(), _fm = new T.Vector3(), _fg = {};
-  var FS = ['l', 'r'];
+  var FS = ['l', 'r'], _f0 = { l: new T.Vector3(), r: new T.Vector3() }, _f0q = { l: new T.Quaternion(), r: new T.Quaternion() }, _fdq = new T.Quaternion();
   AP._legs = function (dt, free) {
     var b = this.bones, R = this.root, ry = R.position.y, i, s;
-    if (!SR.W || !b.foot_l || this.noFootIK || free < 0.3 || this.airborne || this.moveOf('climb') || this.moveOf('mantle')) { this._fd = null; this._lk = null; return; }
+    // what is done to the legs here comes in and goes out over a tenth of a second (off a quay, down onto one): never from one picture to the next
+    var on = !(!SR.W || !b.foot_l || this.noFootIK || free < 0.3 || this.airborne || this.moveOf('climb') || this.moveOf('mantle')), kd = this._ikd;
+    this._ikw = this._snap || this._ikw == null ? (on ? 1 : 0) : M.approach(this._ikw, on ? 1 : 0, 9, dt); var iw = M.smooth(this._ikw);
+    if (!on) {
+      this._fd = null; this._lk = null; if (iw < 0.01 || !kd) { if (!this.tread || !b.foot_l) return; iw = 0; }
+      for (i = 0; i < 2; i++) { s = FS[i]; b['foot_' + s].getWorldPosition(_ft[s]); b['foot_' + s].getWorldQuaternion(_fq[s]); if (iw) { _ft[s].addScaledVector(kd[s], iw); _fq[s].premultiply(_fdq.identity().slerp(kd['q' + s], iw)); } }
+      if (!iw) { if (this._above()) this._legsTo(); return; }
+      if (this.tread) this._above(); b.pelvis.getWorldPosition(_v).addScaledVector(kd.p, iw); b.pelvis.parent.worldToLocal(_v); b.pelvis.position.copy(_v); b.pelvis.updateMatrixWorld(true);
+      this._legsTo(); return;
+    }
     var mW = this._mW, snap = this._snap;
     b.pelvis.getWorldPosition(_fpl);
-    for (i = 0; i < 2; i++) { s = FS[i]; b['foot_' + s].getWorldPosition(_ft[s]); b['foot_' + s].getWorldQuaternion(_fq[s]); }
+    for (i = 0; i < 2; i++) { s = FS[i]; b['foot_' + s].getWorldPosition(_ft[s]); b['foot_' + s].getWorldQuaternion(_fq[s]); _f0[s].copy(_ft[s]); _f0q[s].copy(_fq[s]); }
     var drop = this.deep ? -this.deep * this._cw * free : 0, changed = false, hx = 0, hz = 0;
     // stride warping: each foot's reach ahead of or behind the hips along the way of travel, times k
     var k = this._k, sk = (k - 1) * mW * free;
@@ -1078,6 +1104,9 @@
           f.s += dt / (f.d || 0.3); var u = M.smooth(Math.min(1, f.s));
           f.p.lerpVectors(f.p0, _ft[s], u); f.p.y = _ft[s].y + Math.sin(Math.PI * Math.min(1, f.s)) * 0.07; f.q.slerpQuaternions(f.q0, _fq[s], u);
           if (f.s >= 1) { f.p.copy(_ft[s]); f.q.copy(_fq[s]); f.s = -1; L.cool = 0.08; }
+        } else {     // only the place and the heading are held. Height and tilt go with the pose, or a foot that was still up when the lock took hold (a landing) would stay up
+          f.p.y += (_ft[s].y - f.p.y) * Math.min(1, dt * 18);
+          _fdq.copy(_fq[s]).invert().premultiply(f.q); _fdq.x = _fdq.z = 0; if (_fdq.lengthSq() > 1e-4) f.q.slerp(_fdq.normalize().multiply(_fq[s]), Math.min(1, dt * 14));
         }
         _ft[s].lerp(f.p, lockW * (1 - up)); _fq[s].slerp(f.q, lockW * (1 - up));
       }
@@ -1099,10 +1128,26 @@
     // a landing dips
     for (i = 0; i < this.moves.length; i++) { var m = this.moves[i]; if (m.def.proc === 'land') { var lt = m.t / m.dur; drop -= 0.2 * m.w * (lt < 0.2 ? M.smooth(lt / 0.2) : 1 - M.smooth((lt - 0.2) / 0.8)) * (m.fadeOut ? 1 - m.fadeT / m.fadeOut : 1); } }
     if (this.sink) drop -= this.sink; if (this.sway) { hx += AXL.x * this.sway * free; hz += AXL.z * this.sway * free; }   // a weight coming down on a leg, and moving over it (kettle.js)
-    drop *= free;
-    if (Math.abs(drop) > 0.002 || Math.abs(hx) + Math.abs(hz) > 0.002) { changed = true; _v.copy(_fpl); _v.x += hx; _v.z += hz; _v.y += Math.max(-0.45, drop); b.pelvis.parent.worldToLocal(_v); b.pelvis.position.copy(_v); b.pelvis.updateMatrixWorld(true); }
-    if (!changed) return;
-    for (i = 0; i < 2; i++) {
+    drop *= free; drop = Math.max(-0.45, drop);
+    if (iw < 0.999) { drop *= iw; hx *= iw; hz *= iw; for (i = 0; i < 2; i++) { s = FS[i]; _ft[s].lerpVectors(_f0[s], _ft[s], iw); _fdq.copy(_f0q[s]).slerp(_fq[s], iw); _fq[s].copy(_fdq); } changed = true; }
+    if (!kd) kd = this._ikd = { l: new T.Vector3(), r: new T.Vector3(), p: new T.Vector3(), ql: new T.Quaternion(), qr: new T.Quaternion() };
+    kd.l.subVectors(_ft.l, _f0.l); kd.r.subVectors(_ft.r, _f0.r); kd.p.set(hx, drop, hz); kd.ql.copy(_f0q.l).invert().premultiply(_fq.l); kd.qr.copy(_f0q.r).invert().premultiply(_fq.r);
+    if (Math.abs(drop) > 0.002 || Math.abs(hx) + Math.abs(hz) > 0.002) { changed = true; _v.copy(_fpl); _v.x += hx; _v.z += hz; _v.y += drop; b.pelvis.parent.worldToLocal(_v); b.pelvis.position.copy(_v); b.pelvis.updateMatrixWorld(true); }
+    if (this._above()) changed = true;
+    if (changed) this._legsTo();
+  };
+  // no toe and no heel under the floor, whatever is being mixed (a.tread: also while the pose has the legs to itself, as in a hard landing); true if a foot had to come up
+  AP._above = function () {
+    for (var b = this.bones, fd = this._fd, i = 0, up = false; i < 2; i++) {
+      var s = FS[i], ft = b['foot_' + s], bl = b['ball_' + s]; if (!bl) return false;
+      ft.getWorldQuaternion(_fdq).invert().premultiply(_fq[s]); var y = bl.getWorldPosition(_v).sub(ft.getWorldPosition(_v2)).applyQuaternion(_fdq).y, n = this.root.position.y - (this.rise || 0) + (fd ? fd[s] : 0) - _ft[s].y - Math.min(y - 0.006, -0.055 * this.hs);
+      if (n > 0.002) { _ft[s].y += n; up = true; }
+    }
+    return up;
+  };
+  // both legs bent so that the feet are at _ft, turned as in _fq
+  AP._legsTo = function () {
+    for (var b = this.bones, i = 0, s; i < 2; i++) {
       s = FS[i]; var th = b['thigh_' + s], cf = b['calf_' + s], ft = b['foot_' + s];
       // the knee keeps the way it was bending (out to the side in a wide crouch), turned a little forward
       th.getWorldPosition(_v); ft.getWorldPosition(_v2); _v.add(_v2).multiplyScalar(0.5);
@@ -1497,15 +1542,29 @@
 
   // the hands reach for points in the world (a.handAt): { l: { p: Vector3, w: 0..1, pole: Vector3 or null (elbow hint, character
   // frame), q: the hand's world rotation or null } , r: ... }
-  var _rp = new T.Vector3(), _rq2 = new T.Quaternion();
-  AP._reachOut = function () {
+  // No arm turns faster than an arm can (40 degrees in a sixtieth of a second). Whatever changes over between two pictures, a gun put away, a rope let go
+  // of, one way of holding on to something for another, is a quick movement that way and not a jump
+  var ARMS = ['upperarm_l', 'lowerarm_l', 'hand_l', 'upperarm_r', 'lowerarm_r', 'hand_r'];
+  AP._quickest = function (dt) {
+    var l = this._arms, b = this.bones, i, o, d, far = false, cap = 42 * dt, snap = this._snap || !(dt > 0); if (!b.hand_r || !b.hand_l) return; if (!l) { l = this._arms = ARMS.map(function (n) { return b[n].quaternion.clone(); }); snap = true; }
+    for (i = 0; i < 6; i++) { o = b[ARMS[i]]; if (!snap) { d = 2 * Math.acos(Math.min(1, Math.abs(l[i].dot(o.quaternion)))); if (d > cap) { o.quaternion.copy(_rq2.copy(l[i]).slerp(o.quaternion, cap / d)); far = true; } } l[i].copy(o.quaternion); }
+    if (far) { b.upperarm_l.updateMatrixWorld(true); b.upperarm_r.updateMatrixWorld(true); if (this.held) this._handsFar(); }
+  };
+  var _rp = new T.Vector3(), _rq2 = new T.Quaternion(), _rd = new T.Vector3(), _ru = new T.Vector3(), _rl = new T.Vector3();
+  // the side an elbow points to swings round, it does not change over from one picture to the next when the arm passes its hint
+  function elbow(m, root, a, target, pole, dt) {
+    _rd.subVectors(target, a).normalize(); _ru.subVectors(pole, a).normalize(); _ru.addScaledVector(_rd, -_ru.dot(_rd)); var n = _ru.length();
+    if (m.u) { _rl.copy(m.u).applyQuaternion(root.quaternion); _rl.addScaledVector(_rd, -_rl.dot(_rd)).normalize(); _ru.addScaledVector(_rl, Math.max(0, 0.35 - n)).normalize().lerp(_rl, Math.exp(-20 * dt)); }
+    if (_ru.lengthSq() < 1e-6) return; _ru.normalize(); m.u = (m.u || new T.Vector3()).copy(_ru).applyQuaternion(_rq2.copy(root.quaternion).invert()); pole.copy(a).add(_ru);
+  }
+  AP._reachOut = function (dt) {
     for (var i = 0; i < 2; i++) {
-      var s = i ? 'r' : 'l', h = this.handAt[s]; if (!h || h.w < 0.003) continue;
+      var s = i ? 'r' : 'l', h = this.handAt[s], m = this._rm[s]; if (!h || h.w < 0.003) { m.f = m.u = null; continue; } m.dt = dt;
       var b = this.bones, up = b['upperarm_' + s], lo = b['lowerarm_' + s], hd = b['hand_' + s], gr = i && this.held && h.tool ? gripOf(this) : null;
       up.getWorldPosition(_rp); if (h.pole) _rp.add(_v.copy(h.pole).applyQuaternion(this.root.quaternion)); else _rp.add(_v.set(i ? -0.35 : 0.35, -0.8, -0.35).applyQuaternion(this.root.quaternion));
       // (h.tool: how the thing in the hand is turned in the world; h.p is then where its grip goes)
-      if (gr) { _hq.copy(h.tool).multiply(gr.qi); _hp.copy(gr.p).applyQuaternion(_hq); _hp.subVectors(h.p, _hp); ikPole(up, lo, hd, _hp, _rp, h.w); setHandWorld(lo, hd, _hq, h.w, 0.5); }
-      else { ikPole(up, lo, hd, h.p, _rp, h.w); if (h.q) setHandWorld(lo, hd, h.q, h.w * (h.qw == null ? 1 : h.qw), 0.5); }
+      if (gr) { _hq.copy(h.tool).multiply(gr.qi); _hp.copy(gr.p).applyQuaternion(_hq); _hp.subVectors(h.p, _hp); elbow(m, this.root, worldPos(up, _v), _hp, _rp, dt); ikPole(up, lo, hd, _hp, _rp, h.w); setHandWorld(lo, hd, _hq, h.w, 0.5, m); }
+      else { elbow(m, this.root, worldPos(up, _v), h.p, _rp, dt); ikPole(up, lo, hd, h.p, _rp, h.w); if (h.q) setHandWorld(lo, hd, h.q, h.w * (h.qw == null ? 1 : h.qw), 0.5, m); }
       if (i && this.held) { gr = gripOf(this); hd.getWorldQuaternion(_gqw); hd.getWorldPosition(_gpw).add(_v.copy(gr.p).applyQuaternion(_gqw)); _gqw.multiply(gr.q); this.held.quaternion.copy(_rq.copy(this.root.quaternion).invert()).multiply(_gqw); this.held.position.copy(this.root.worldToLocal(_v.copy(_gpw))); this.held.updateMatrixWorld(true); }
     }
   };

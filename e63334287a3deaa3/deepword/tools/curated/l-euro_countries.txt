@@ -45,10 +45,6 @@ montenegro
 kosovo
 san marino
 
-[deep]
-# Nothing to list: Andorra (a map-lover's answer) and Bulgaria (it only switched from the lev in 2026, and few
-# players know yet) were hand-written as rare, so they are deep already: the Abyss, with the three gems.
-
 [add]
 # Local, Spanish and formal names people type, and the homophone children write for Greece. (Alemania and
 # Irlanda are left out on purpose: they made the game offer Germany for a typed Albania, and Ireland for
@@ -69,7 +65,14 @@ vatican city|vatican city state|vatican state|vatican|holy see
 andorra|principality of andorra
 # Misspellings of a deep one (the game only guesses at answers people know).
 kosovo|kosova|kosavo|kosvo|cosovo
-
-[drop]
-
-[show]
+germany|jermany
+portugal|portugle
+montenegro|montanegro|montenagro|montengro|montinegro
+san marino|san marina|san merino
+monaco|monoco
+andorra|andorah
+bulgaria|bulgeria|bulgaira
+croatia|hrvatska
+finland|suomi
+estonia|eesti
+lithuania|lietuva

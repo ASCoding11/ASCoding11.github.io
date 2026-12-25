@@ -2,7 +2,7 @@ list: hpchars
 # Curated answers for the list "hpchars" (bank file l-hpchars.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   560 | Name a Harry Potter character
-#   561 | Name a Harry Potter character whose name ends in Y   (filter y$)
+#   561 | Name a Harry Potter character whose first name or surname ends in Y   (filter y$)
 #   562 | Name a Hogwarts teacher or member of staff   (a hand-written list of names)
 # The list covers the seven books and eight films, The Cursed Child, the three Fantastic Beasts films and the two
 # games (Hogwarts Legacy, Hogwarts Mystery). No new story has come out since: the television series is not
@@ -181,9 +181,6 @@ florean fortescue
 fat friar
 dedalus diggle
 madam puddifoot
-
-[deep]
-# Nothing to write: every hand-written answer of weight 3 or more is on the said list.
 
 [add]
 # ---- batch 16: Quidditch World Cup players, minor book characters, the games, Fantastic Beasts, Chocolate Frog cards
@@ -503,7 +500,7 @@ Zouwu|the zouwu
 Qilin|the qilin
 # ---- Hogwarts, Hogsmeade, Diagon Alley and the Ministry
 Bathsheda Babbling|professor babbling|babbling
-Wilkie Twycross|twycross
+Wilkie Twycross|twycross|apparition teacher
 Madam Puddifoot|puddifoot
 Ambrosius Flume|flume
 Ragnok
@@ -947,6 +944,37 @@ Algie Longbottom|Great Uncle Algie|Uncle Algie
 Gnarlack
 Langdock Shaw
 Percival Graves
+minerva mcgonagall|mcgonnagal|professor mcgonagle|mcgonnagall|mcgonnigal|mcgonigle
+albus dumbledore|dumbldore|dumbeldor|the headmaster|headmaster
+severus snape|prof snape|professer snape|snap|potions master|potions teacher
+rubeus hagrid|hagrid the groundskeeper|groundskeeper|gamekeeper|haggrid|hagrid the gamekeeper
+dolores umbridge|umbradge|umbrige|umbridge the toad|professor umbrige
+gilderoy lockhart|lockheart|professor lockheart|gildroy lockhart
+filius flitwick|flitwik|flickwick|professor flickwick
+quirinus quirrell|quirell|quirl|professor quirell
+sybill trelawney|trelawny|professor trelawny|trelauney|trelawnie
+horace slughorn|slug horn|slughorne
+argus filch|the caretaker|caretaker|professor filch|filtch
+madam pomfrey|nurse pomfrey|madam pomfry|the nurse|matron
+madam hooch|professor hooch|madam hootch|flying teacher
+Irma Pince|the librarian|librarian|madame pince
+alastor moody|mad eyed moody|madeye
+firenze|the centaur|professor firenze
+Amycus Carrow|carrow|the carrows|professor carrow
+Apollyon Pringle|pringle
+neville longbottom|longbottom|professor neville longbottom
+kreacher|creature
+harry|hary|harrry
+cedric diggory|diggory|cedric diggery|digory
+colin creevey|creevey|colin creevy|creevy
+Dennis Creevey|dennis creevy
+Justin Finch-Fletchley|finch fletchley|justin finch fletchly
+vernon dursley|dursley|uncle vernon dursley
+petunia dursley|aunt petunia dursley
+marge dursley|aunt marge dursley
+Hector Fawley|fawley
+lily|lilly
+charlie weasley|charley|charley weasley
 
 [drop]
 # The same character twice: the second name is now a spelling of the first (see [add]).
