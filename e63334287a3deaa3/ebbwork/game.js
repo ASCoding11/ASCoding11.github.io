@@ -60,6 +60,7 @@ function vanNeeded(){return owned().length>slots()}
 // ---------------------------------------------------------------- renderer, light and sky
 var touchUI=matchMedia('(pointer: coarse)').matches&&!matchMedia('(any-pointer: fine)').matches;
 function setTouch(on){touchUI=on;document.body.classList.toggle('touch',on)}
+function useTouch(on){setTouch(on);resize();inp.mx=inp.mz=0;inp.sprint=inp.crouch=false}
 setTouch(touchUI);
 var canvas=$('view');
 var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:!touchUI,powerPreference:'high-performance'});
@@ -424,7 +425,7 @@ function buildBar(){var h=$('hot');h.innerHTML='';h.classList.toggle('one',bar.l
     b.innerHTML='<em>'+(k+1)+'</em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+t.icon+'</svg><span>'+T(GEARBY[id].name)+'</span><u></u>';
     b.addEventListener('click',function(e){e.preventDefault();selectTool(k,true);canvas.focus()});h.appendChild(b)});if(bar.length)selectTool(Math.min(cur,bar.length-1))}
 function selectTool(k,say){if(k<0||k>=bar.length)return;cur=k;hosePump=null;var bs=$('hot').children;for(var i=0;i<bs.length;i++)bs[i].setAttribute('aria-pressed',i===k?'true':'false');
-  hands.show(bar[k]);$('tRot').hidden=bar[k]!=='sandbags';$('tAlt').hidden=!TOOLS[bar[k]].alt;sfx('tick',0.4);if(say&&tutK<0)toast(T(GEARBY[bar[k]].name)+': '+T(touchUI?TOOLS[bar[k]].ttip:TOOLS[bar[k]].tip),2.8)}
+  hands.show(bar[k]);$('tRot').hidden=bar[k]!=='sandbags';$('tAlt').hidden=!TOOLS[bar[k]].alt;sfx('tick',0.4);if(say&&tutK<0)toast(T(GEARBY[bar[k]].name)+': '+(PAD.on?padWords(T(TOOLS[bar[k]].ttip))+(bar[k]==='sandbags'?' · '+PAD.name('up')+': '+T('turn'):''):T(touchUI?TOOLS[bar[k]].ttip:TOOLS[bar[k]].tip)),2.8)}
 var hands=EWLook.hands(camera);
 // looks were put on or taken off in the Locker (which opens from the title only): the arms are made again, the rest when a site is drawn
 var LK=window.FloodLooks;LK.changed=function(){var v=hands.root.visible;camera.remove(hands.root);EWLook.dispose(hands.root,[]);hands=EWLook.hands(camera);hands.root.visible=v;if(bar.length)hands.show(bar[cur]);dynDirty=true};
@@ -585,11 +586,11 @@ function openJournal(){$('jTitle').textContent=def.name;$('jBrief').textContent=
 function hollowLeft(){var S=world.S,t=0;for(var z=26;z<31;z++)for(var x=11;x<17;x++){var i=z*world.W+x;if(Math.hypot((x+0.5)*0.5-7,(z+0.5)*0.5-14.2)<1.0)t+=S.d[i]}return t*0.25}
 var GUIDES={
   yard:[
-    {t:'Move with W A S D. Look with the mouse.',tt:'Left thumb walks. Drag to look.',ok:function(){return pl.walked>2.5}},
+    {t:'Move with WASD. Look with the mouse.',tt:'Left thumb walks. Drag to look.',tp:'Left stick walks. Right stick looks.',ok:function(){return pl.walked>2.5}},
     {t:'Rake the leaves off the drain',ok:function(){return world.drains[0].clear>0.85}},
     {t:'Water is still coming in. Shut it off at the tap',ok:function(){return !world.leaks[0].on}},
-    {give:'wrench',t:'Something is still dripping. Wrench: key 2',tt:'Something is still dripping. Use the wrench',ok:function(){return world.leaks[1].fixed}},
-    {give:'bucket',t:function(){return !touchUI?'One puddle has no way out. Bucket: key 3':bucketVol>=BUCKET*0.5?'The bucket is full. Tip it out by the drain':'One puddle has no way out. Use the bucket'},ok:function(){return hollowLeft()<0.025}}
+    {give:'wrench',t:'Something is still dripping. Wrench: key 2',tt:'Something is still dripping. Use the wrench',tp:'Something is still dripping. Wrench: {rb}',ok:function(){return world.leaks[1].fixed}},
+    {give:'bucket',t:function(){return !touchUI&&!PAD.on?'One puddle has no way out. Bucket: key 3':PAD.on&&tool()!=='bucket'?'One puddle has no way out. Bucket: {rb}':bucketVol>=BUCKET*0.5?'The bucket is full. Tip it out by the drain':'One puddle has no way out. Use the bucket'},ok:function(){return hollowLeft()<0.025}}
   ]
 };
 var TUT=null,tutK=-1,depotSay='',stuck={t:0,f:1,said:0};
@@ -616,17 +617,17 @@ function updateHud(dt){
     if(world.t-stuck.t>40&&!world.incoming()&&!world.isDone()){stuck.said=1;toast(T('The water has stopped going down. Find where it stands in your trench and dig the high part deeper'),7)}}
   if(tutK>=0&&TUT[tutK].ok(API)){tutK++;sfx('good',0.8);if(tutK>=TUT.length){tutK=-1;if(def.id==='yard'){save.tut=1;persist()}}else tutStart()}
   if(toastT>0)toastT-=dt;
-  var tl=tutK>=0?TUT[tutK]:null,line=tl?T(typeof tl.t==='function'?tl.t(API):touchUI&&tl.tt?tl.tt:tl.t):toastT>0?toastTx:def.depot?depotSay:'',sy=$('say');
-  if(sy.textContent!==line){if(line){sy.textContent=line;sy.classList.remove('off');sy.classList.toggle('do',tutK>=0)}else sy.classList.add('off')}
+  var tl=tutK>=0?TUT[tutK]:null,line=tl?padWords(T(typeof tl.t==='function'?tl.t(API):PAD.on&&tl.tp?tl.tp:(touchUI||PAD.on)&&tl.tt?tl.tt:tl.t)):toastT>0?toastTx:def.depot?depotSay:'',sy=$('say');
+  if(sy._line!==line){sy._line=line;if(line){sy.textContent=line;sy.classList.remove('off');sy.classList.toggle('do',tutK>=0)}else sy.classList.add('off')}
   // prompt
-  focus=findFocus();var p=$('prompt'),tap=touchUI?T('Do'):'E',act=touchUI?T('Hold Do'):T('Hold E'),txt='';
+  focus=findFocus();var p=$('prompt'),tap=PAD.on?PAD.name('x'):touchUI?T('Do'):'E',act=PAD.on?T('Hold {k}',{k:tap}):touchUI?T('Hold Do'):T('Hold E'),press=PAD.on?T('Hold {k}',{k:PAD.name('rt')}):touchUI?T('Hold Use'):T('Hold click'),txt='';
   if(focus){var o=focus.o;
     if(focus.kind==='valve')txt=act+': '+(o.closed?T('open the tap'):T('shut the tap'));
-    else if(focus.kind==='leak')txt=tool()==='wrench'?(touchUI?T('Hold Use'):T('Hold click'))+': '+T('tighten the joint'):T('A dripping joint. It needs the wrench.');
+    else if(focus.kind==='leak')txt=tool()==='wrench'?press+': '+T('tighten the joint'):T('A dripping joint. It needs the wrench.');
     else if(focus.kind==='pump')txt=pumpWhy(o)+'  '+tap+': '+(o.on?T('switch off'):T('switch on'));
     else if(focus.kind==='station')txt=tap+': '+(o.kind==='board'?T('pick a job'):o.kind==='shop'?T('buy gear'):T('load the van'));
     else if(focus.kind==='fix'){var fl=typeof o.label==='function'?o.label(world,o):o.label;fl=fl?T(fl):'';
-      txt=o.tool&&tool()!==o.tool?(o.need?T(o.need):T('It needs the {t}.',{t:T(GEARBY[o.tool]?GEARBY[o.tool].name:o.tool)})):(o.tool?(touchUI?T('Hold Use'):T('Hold click')):o.hold>0?act:tap)+': '+fl}
+      txt=o.tool&&tool()!==o.tool?(o.need?T(o.need):T('It needs the {t}.',{t:T(GEARBY[o.tool]?GEARBY[o.tool].name:o.tool)})):(o.tool?press:o.hold>0?act:tap)+': '+fl}
     $('promptTx').textContent=txt;p.hidden=!txt&&hold<=0;$('promptBar').hidden=hold<=0;$('promptBar').firstChild.style.width=clamp(hold,0,1)*100+'%'}else{p.hidden=true;hold=0}
   $('cross').classList.toggle('act',!!focus);$('tAct').hidden=!(focus&&focus.kind!=='leak'&&!(focus.kind==='fix'&&focus.o.tool));
   if(focus&&focus.kind==='fix'&&!focus.o.tool&&!(focus.o.hold>0)&&inp.tap){inp.act=false;inp.tap=false;var fo=focus.o;if(fo.act)fo.act(world,fo,API);sfx(fo.sfxDone,0.8)}
@@ -688,8 +689,8 @@ function resume(){if(state!=='pause')return;state='play';show(null);lockPointer(
 function toTitle(){state='menu';$('hud').hidden=true;show('menu')}
 function toDepot(){enter(EWMaps.depot)}
 function play(){if(firstJob()){selJob='yard';enter(jobBy('yard'))}else toDepot()}
-function lockPointer(){if(!touchUI&&canvas.requestPointerLock){try{var p=canvas.requestPointerLock();if(p&&p.catch)p.catch(function(){})}catch(e){}}canvas.focus()}
-document.addEventListener('pointerlockchange',function(){if(!document.pointerLockElement&&state==='play'&&!touchUI)pause()});
+function lockPointer(){if(!touchUI&&!PAD.on&&canvas.requestPointerLock){try{var p=canvas.requestPointerLock();if(p&&p.catch)p.catch(function(){})}catch(e){}}canvas.focus()}
+document.addEventListener('pointerlockchange',function(){if(!document.pointerLockElement&&state==='play'&&!touchUI&&!PAD.on)pause()});
 $('bStart').onclick=play;
 $('bResume').onclick=resume;$('bQuit').onclick=toDepot;$('bTitle').onclick=toTitle;$('bRestart').onclick=function(){enter(def)};
 $('bAgain').onclick=function(){enter(def)};$('bBack').onclick=toDepot;
@@ -752,6 +753,7 @@ if(window.BackRoomCaptains){if(BackRoomCaptains.onChange)BackRoomCaptains.onChan
 // ---------------------------------------------------------------- keyboard and mouse
 addEventListener('keydown',function(e){
   if(e.target&&e.target.tagName==='INPUT')return;keys[e.code]=true;
+  if(touchUI&&/^Key[WASD]$/.test(e.code))useTouch(false); // a laptop with a touch screen: back to the keys after a tap on the screen
   if(state==='play'){
     if(e.code==='Space'){inp.jump=true;e.preventDefault()}
     else if(e.code==='Tab'||e.code==='KeyJ'){e.preventDefault();if(!def.depot&&!firstJob())openSub('journal')}
@@ -765,33 +767,65 @@ addEventListener('keydown',function(e){
   }
 });
 addEventListener('keyup',function(e){keys[e.code]=false;if(e.code==='KeyE')inp.act=false});
-addEventListener('blur',function(){keys={};useHeld=altHeld=false;inp.act=false});
+Controls.letGo(function(){keys={};useHeld=altHeld=false;inp.act=false});
+addEventListener('blur',function(){if(!touchUI)pause()});
 document.addEventListener('mousemove',function(e){if(document.pointerLockElement!==canvas||state!=='play')return;var s=0.0022*save.set.sens;pl.yaw-=e.movementX*s;pl.pitch=clamp(pl.pitch-e.movementY*s*(save.set.inv?-1:1),-1.5,1.5)});
 canvas.addEventListener('mousedown',function(e){if(touchUI||state!=='play')return;if(document.pointerLockElement!==canvas){lockPointer();return}
   if(e.button===0){useHeld=true;useTool(false)}else if(e.button===2){altHeld=true;useTool(true)}});
 addEventListener('mouseup',function(e){if(e.button===0)useHeld=false;else if(e.button===2)altHeld=false});
 canvas.addEventListener('contextmenu',function(e){e.preventDefault()});
 canvas.addEventListener('wheel',function(e){if(state!=='play'||bar.length<2)return;e.preventDefault();selectTool((cur+(e.deltaY>0?1:-1)+bar.length)%bar.length,true)},{passive:false});
-function readKeys(){if(touchUI)return;inp.mz=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0);inp.mx=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0);
+function readKeys(){if(PAD.on){inp.mx=stickX;inp.mz=-stickY;inp.sprint=running;return}if(touchUI)return;inp.mz=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0);inp.mx=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0);
   inp.sprint=!!(keys.ShiftLeft||keys.ShiftRight);inp.crouch=!!(keys.KeyC||keys.ControlLeft)}
+
+// ---------------------------------------------------------------- controllers (../controls.js), read at the top of every frame
+var stickX=0,stickY=0,running=false;
+// the touch hints say Use and Alt, the names of the buttons on the screen: a controller has its own names for them
+function padWords(s){return !PAD.on?s:s.replace(/\b([Hh]old|[Mm]antén|then|y) (Use|Usar)\b/g,function(m,a){return a+' '+PAD.name('rt')}).replace(/\b(Use|Usar):/g,PAD.name('rt')+':').replace(/\bAlt:/g,PAD.name('lt')+':').replace('{rb}',PAD.name('rb'))}
+function useDown(){useHeld=true;if(tool())useTool(false);else{inp.act=true;inp.tap=true;if(def.depot&&!focus)toast(PAD.on?T('Walk up to the job board, then press {k}',{k:PAD.name('x')}):T('Walk up to the job board, then tap Do'),3)}}
+function useUp(){useHeld=false;if(!tool())inp.act=false}
+var PAD=Controls.pad({
+  playing:function(){return state==='play'},
+  move:function(x,y){stickX=x;stickY=y;if(!x&&!y)running=false}, // letting go of the stick ends the run
+  look:function(x,y,dt){pl.yaw-=x*3.2*save.set.sens*dt;pl.pitch=clamp(pl.pitch-y*2.2*save.set.sens*dt*(save.set.inv?-1:1),-1.5,1.5)},
+  buttons:{rt:'use',lt:'alt',a:'jump',x:'act',b:'crouch',y:'scan',ls:'run',lb:'prev',rb:'next',up:'turn',view:'journal'},
+  press:function(k,on){
+    if(k==='use'){if(on)useDown();else useUp()}
+    else if(k==='alt'){altHeld=on;if(on)useTool(true)}
+    else if(k==='act'){inp.act=on;if(on)inp.tap=true}
+    else if(!on)return;
+    else if(k==='jump')inp.jump=true;else if(k==='crouch')inp.crouch=!inp.crouch;else if(k==='run')running=!running;else if(k==='scan')scan();
+    else if(k==='turn'){rot=(rot+1)%4;sfx('tick',0.5)}
+    else if(k==='journal'){if(!def.depot&&!firstJob())openSub('journal')}
+    else if(bar.length>1)selectTool((cur+(k==='next'?1:-1)+bar.length)%bar.length,true);
+  },
+  labels:{move:'Walk',use:'Use your tool',alt:'Pick up, or put soil back',act:'Hold to turn a tap',jump:'Jump',crouch:'Crouch',run:'Run',prev:'Change tool',next:'Change tool',turn:'Turn the sandbags',scan:'Scan (after the first job)',journal:'Journal'},
+  pause:pause,resume:resume,
+  back:function(){if(!$('pause').hidden)resume();else if(!$('storyCard').hidden)show('board');else if(!$('result').hidden)toDepot();else if($('menu').hidden)closeSub();else return false},
+  first:'#bStart, #bResume, #bTake, #bScGo, #bGo, #bBack',
+  change:function(on){stickX=stickY=0;running=false;inp.mx=inp.mz=0;inp.sprint=inp.crouch=false;if(on){audioInit();if(document.pointerLockElement)document.exitPointerLock()}}
+});
 
 // ---------------------------------------------------------------- touch
 (function(){
   var stick=$('stick'),nub=stick.firstElementChild,sid=null,sx=0,sy=0,lid=null,lx=0,ly=0;
-  addEventListener('touchstart',function(){if(!touchUI){setTouch(true);resize();if(state==='play')buildBar()}},{passive:true,once:true});
+  addEventListener('touchstart',function(){if(!touchUI)useTouch(true)},{passive:true});
+  function look(dx,dy){var s=0.0052*save.set.sens;pl.yaw-=dx*s;pl.pitch=clamp(pl.pitch-dy*s*(save.set.inv?-1:1),-1.5,1.5)}
   function setStick(dx,dy){var m=Math.hypot(dx,dy),mx=46;inp.sprint=m>mx*1.3;if(m>mx){dx*=mx/m;dy*=mx/m}nub.style.transform='translate('+dx+'px,'+dy+'px)';inp.mx=dx/mx;inp.mz=-dy/mx}
   canvas.addEventListener('touchstart',function(e){if(state!=='play')return;e.preventDefault();for(var k=0;k<e.changedTouches.length;k++){var t=e.changedTouches[k];
       if(sid===null&&t.clientX<innerWidth*0.42&&t.clientY>innerHeight*0.38){sid=t.identifier;sx=t.clientX;sy=t.clientY;stick.style.left=(sx-59)+'px';stick.style.top=(sy-59)+'px';stick.style.bottom='auto';setStick(0,0)}
       else if(lid===null){lid=t.identifier;lx=t.clientX;ly=t.clientY}}},{passive:false});
   canvas.addEventListener('touchmove',function(e){e.preventDefault();for(var k=0;k<e.changedTouches.length;k++){var t=e.changedTouches[k];
       if(t.identifier===sid)setStick(t.clientX-sx,t.clientY-sy);
-      else if(t.identifier===lid){var s=0.0052*save.set.sens;pl.yaw-=(t.clientX-lx)*s;pl.pitch=clamp(pl.pitch-(t.clientY-ly)*s*(save.set.inv?-1:1),-1.5,1.5);lx=t.clientX;ly=t.clientY}}},{passive:false});
+      else if(t.identifier===lid){look(t.clientX-lx,t.clientY-ly);lx=t.clientX;ly=t.clientY}}},{passive:false});
   function end(e){for(var k=0;k<e.changedTouches.length;k++){var t=e.changedTouches[k];if(t.identifier===sid){sid=null;setStick(0,0);stick.style.left='';stick.style.top='';stick.style.bottom=''}else if(t.identifier===lid)lid=null}}
   canvas.addEventListener('touchend',end);canvas.addEventListener('touchcancel',end);
-  function btn(id,down,up){var b=$(id);b.addEventListener('touchstart',function(e){e.preventDefault();b.classList.add('on');down()},{passive:false});
+  function btn(id,down,up){var b=$(id);b.addEventListener('touchstart',function(e){e.preventDefault();b.classList.add('on');down(e.changedTouches[0])},{passive:false});
     function u(e){e.preventDefault();b.classList.remove('on');if(up)up()}b.addEventListener('touchend',u,{passive:false});b.addEventListener('touchcancel',u,{passive:false})}
   // with no tool in hand (the depot) Use does what Do does, or says where to go
-  btn('tUse',function(){useHeld=true;if(tool())useTool(false);else{inp.act=true;inp.tap=true;if(def.depot&&!focus)toast(T('Walk up to the job board, then tap Do'),3)}},function(){useHeld=false;if(!tool())inp.act=false});
+  var ux=0,uy=0;btn('tUse',function(t){ux=t.clientX;uy=t.clientY;useDown()},useUp);
+  // the thumb that holds Use can slide to look, so you can rake along a row without letting go
+  $('tUse').addEventListener('touchmove',function(e){var t=e.targetTouches[0];if(!t||state!=='play')return;e.preventDefault();look(t.clientX-ux,t.clientY-uy);ux=t.clientX;uy=t.clientY},{passive:false});
   btn('tAlt',function(){altHeld=true;useTool(true)},function(){altHeld=false});
   btn('tJump',function(){inp.jump=true});
   btn('tAct',function(){inp.act=true;inp.tap=true},function(){inp.act=false});
@@ -802,14 +836,14 @@ function readKeys(){if(touchUI)return;inp.mz=(keys.KeyW||keys.ArrowUp?1:0)-(keys
 // Passed to a story's look update, tools, fixtures, tasks, HUD line, sounds and guide. See README.md (Flood Crew, Stories).
 var API={get world(){return world},get def(){return def},get lv(){return lv},pl:pl,get inv(){return inv},get bar(){return bar},aim:aim,inp:inp,WX:WX,U:U,
   scene:scene,camera:camera,renderer:renderer,THREE:THREE,T:T,toast:toast,sfx:sfx,ring:ring,splash:splash,drop:drop,rip:rip,hitFx:hitFx,updateAim:updateAim,
-  tool:tool,get held(){return useHeld},get touch(){return touchUI},quality:quality,setEnv:setEnv,mixEnv:mixEnv,envs:ENVS,note:function(t){if(notes.indexOf(t)<0)notes.push(t)},
+  tool:tool,get held(){return useHeld},get touch(){return touchUI||PAD.on},quality:quality,setEnv:setEnv,mixEnv:mixEnv,envs:ENVS,note:function(t){if(notes.indexOf(t)<0)notes.push(t)},
   give:function(id,n){if(bar.indexOf(id)<0&&GEARBY[id]){bar.push(id);buildBar();hands.root.visible=true;$('hot').hidden=false}if(n!=null)inv[id]=n},
   placed:function(){dynDirty=true},shadows:function(){renderer.shadowMap.needsUpdate=true},swing:function(t,kind){swing=t;swingKind=kind||1},cool:function(t){cool=t},kick:function(v){pl.kick=v},
   get scanning(){return scanT>0},seen:function(k){return !!seen[k]},see:function(k){seen[k]=1},starred:starred};
 // ---------------------------------------------------------------- the loop
 var last=performance.now(),acc=0,STEP=1/30,simMs=0;
 function frame(now){
-  requestAnimationFrame(frame);
+  requestAnimationFrame(frame);PAD.poll();
   var dt=Math.min(0.25,(now-last)/1000);last=now; // a slow frame is caught up (to a quarter of a second) rather than played in slow motion
   if(!world){if(!document.hidden)EWSurf.work();return}
   if(document.hidden)return;

@@ -7,7 +7,7 @@
 (function () {
   'use strict';
   var SQ = window.SQ, Sh = window.SQShow, D = window.SQDraw, Mv = window.SQMove, W = window.SQWords, Snd = window.SQSound, Al = window.SQAlbum, Net = window.SQNet, C = D.C, $ = function (id) { return document.getElementById(id); }, cv = $('view'), c = cv.getContext('2d'), clamp = SQ.clamp;
-  var mode = '', M = null, V = null, me = 0, job = null, tapped = false, asked = false, away = false, view = { x: 0, U: 60, W: 1, H: 1, y: 1, dpr: 1 }, now = 0, last = 0, acc = 0, fx = [], calm = matchMedia('(prefers-reduced-motion: reduce)').matches, shake = 0, page = '', used = {}, over = false;
+  var mode = '', M = null, V = null, me = 0, job = null, tapped = false, asked = false, away = false, view = { x: 0, U: 60, W: 1, H: 1, y: 1, dpr: 1 }, now = 0, pageAt = 0, last = 0, acc = 0, fx = [], calm = matchMedia('(prefers-reduced-motion: reduce)').matches, shake = 0, page = '', used = {}, over = false;
   var BOTS = ['Mop', 'Fig', 'Gus', 'Dot', 'Tuna', 'Wanda', 'Biscuit', 'Kev', 'Olive', 'Bongo', 'Pudding', 'Nell'], GUEST = window.SQ_GUEST, HASH = location.hash.slice(1);
   var store = { get: function (k) { try { return localStorage.getItem('saysquish:' + k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem('saysquish:' + k, v); } catch (e) {} } };
   var look = parseInt(store.get('look'), 10), name = store.get('name') || ''; if (!(look >= 0 && look < 8)) look = Math.floor(Math.random() * 8);
@@ -29,7 +29,10 @@
   });
   function up(e) { if (e.pointerId !== stick.id) return; stick.id = null; stick.mx = stick.my = 0; $('stick').hidden = true; } cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
   $('hop').addEventListener('pointerdown', function (e) { e.preventDefault(); Snd.on(); hopNow(); $('hop').classList.add('down'); }); ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (n) { $('hop').addEventListener(n, function () { $('hop').classList.remove('down'); }); });
-  addEventListener('keydown', function (e) { if (e.target.tagName === 'INPUT') return; if (e.code === 'Escape' && !e.repeat && M) { if (page === 'pause') resume(); else if (page === '') pause(); return; } if (!playing()) return; if (!e.repeat && (e.code === 'Space' || e.code === 'Enter')) hopNow(); if (/^(Arrow|Space)/.test(e.code)) e.preventDefault(); keys[e.code] = true; });
+  addEventListener('keydown', function (e) { if (e.target.tagName === 'INPUT') return; if (e.code === 'Escape' && !e.repeat && M) { if (page === 'pause') resume(); else if (page === '') pause(); return; }
+    // on a computer the big button on a card is Space or Enter too. Not in its first half second: you may still be hopping
+    if ((page === 'intro' || page === 'pause') && (e.code === 'Space' || e.code === 'Enter') && e.target.tagName !== 'BUTTON') { e.preventDefault(); if (!e.repeat && now - pageAt > 0.5) $(page === 'intro' ? 'ready' : 'resume').click(); return; }
+    if (!playing()) return; if (!e.repeat && (e.code === 'Space' || e.code === 'Enter')) hopNow(); if (/^(Arrow|Space)/.test(e.code)) e.preventDefault(); keys[e.code] = true; });
   addEventListener('keyup', function (e) { keys[e.code] = false; }); addEventListener('blur', letGo); document.addEventListener('contextmenu', function (e) { if (M && e.target.tagName !== 'INPUT') e.preventDefault(); }); document.addEventListener('pointerdown', function () { Snd.on(); }, true); document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
 
   // ------------------------------------------------------------------ size: the stage sits above the thumbs on an upright phone, and fills the height on its side
@@ -44,7 +47,7 @@
 
   // ------------------------------------------------------------------ pages
   var PAGES = ['menu', 'lobby', 'solo', 'intro', 'marks', 'end', 'pause', 'bye'];
-  function go(p) { if (page !== p) letGo(); page = p; PAGES.forEach(function (q) { $(q).hidden = q !== p; }); if (p) $(p).scrollTop = 0; $('hud').hidden = !(M && M.ph === 'play'); if (p === 'pause') $('hud').hidden = true; $('menuBtn').hidden = !(M && M.ph !== 'end' && p !== 'pause' || p === 'lobby'); size(); }
+  function go(p) { if (page !== p) { letGo(); pageAt = now; } page = p; PAGES.forEach(function (q) { $(q).hidden = q !== p; }); if (p) $(p).scrollTop = 0; $('hud').hidden = !(M && M.ph === 'play'); if (p === 'pause') $('hud').hidden = true; $('menuBtn').hidden = !(M && M.ph !== 'end' && p !== 'pause' || p === 'lobby'); size(); }
   function msg(t, bad) { $('msg').textContent = t || ''; $('msg').classList.toggle('err', !!bad); size(); }
   function crowd(list) { var n = list.length; V = { kind: 'crowd', n: n, half: Math.max(1.7, 0.75 + n * 0.3), looks: list.map(function (q) { return q.look; }), names: list.map(function (q) { return q.name || ''; }), star: null, props: [], hold: -1, tw: '', set: 'class' }; V.ps = list.map(function (q, i) { var x = n < 2 ? 0 : (i / (n - 1) * 2 - 1) * (V.half - 0.65); return { i: i, x: x, y: 0, z: i % 2 ? 1.5 : 0.5, vx: 0, vz: 0, flat: 0, down: 0, side: 1, off: 0, smile: 0.4, held: 0, ouch: 0, air: false, jig: 0, vj: 0, vy: 0, want: i % 4 ? 1 : 0, t: 0.6 + i * 0.37 }; }); view.x = 0; fx = []; size(); }
   // the people waiting on the menu and in the lobby hop about, smile and now and then get squashed

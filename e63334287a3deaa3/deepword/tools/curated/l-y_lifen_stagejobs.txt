@@ -90,6 +90,8 @@ Record producer
 Stage actor
 Spotlight operator
 Emcee
+manager
+understudy
 
 [lure]
 Usher
@@ -99,7 +101,6 @@ Lead singer
 Beatboxer
 
 [gem]
-Understudy
 Playwright
 Luthier
 Lyricist

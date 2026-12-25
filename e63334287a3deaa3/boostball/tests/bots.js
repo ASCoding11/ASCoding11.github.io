@@ -1,5 +1,6 @@
 /* How well the bots play: node e63334287a3deaa3/boostball/tests/bots.js     (GAME=<folder> tests another copy of the site)
-   Plays whole matches bot against bot, without drawing, and counts what goes wrong (watch.js says how). About six minutes; QUICK=1 leaves the matches out.
+   Plays whole matches bot against bot, without drawing, and counts what goes wrong (watch.js says how). About six minutes on its own; PART=levels, play, rates or quick runs
+   one part of it, so the four can go side by side.
    One match says little, so the limits below leave room for luck; to compare two versions properly use watch.js over a
    couple of hundred matches. */
 'use strict';
@@ -55,7 +56,8 @@ async function fair(p, lv) {
 }
 
 (async () => {
-  if (!process.env.QUICK) {
+  const part = (k) => !process.env.PART || process.env.PART === k;
+  if (part('levels')) {
   console.log('levels');
   const lad = { 'Pro over Rookie': ['normal', 'easy'], 'All-Star over Pro': ['hard', 'normal'] };
   for (const k in lad) {
@@ -65,6 +67,8 @@ async function fair(p, lv) {
     }
     check(k + ': wins at least six matches in ten, and 57% of the goals', pc(w[0], w[0] + w[1]) >= 60 && pc(g[0], g[0] + g[1]) >= 57, txt.join('; '));
   }
+  }
+  if (part('play')) {
   console.log('how they play');
   for (const [lv, size, n] of [['easy', 2, 6], ['normal', 3, 6], ['hard', 3, 6]]) {
     const r = await run(n, size, [lv, lv]), a = r.teams[0], b = r.teams[1], sum = (k) => a[k] + b[k], tag = lv + ' ' + size + 'v' + size + ': ';
@@ -74,12 +78,15 @@ async function fair(p, lv) {
     check(tag + 'somebody stays between the ball and the goal', pc(sum('empty'), sum('half')) < 30, 'nobody there ' + n1(pc(sum('empty'), sum('half'))) + '% of the time');
     check(tag + 'somebody always goes for the ball', pc(r.idle, r.play) < 9 && !r.quiet.length, n1(pc(r.idle, r.play)) + '% nobody');
   }
+  }
+  if (part('rates')) {
   console.log('slow phone, fast screen');
   const f = {}; for (const fps of [30, 144]) { const r = await run(9, 2, ['hard', 'hard'], fps); f[fps] = { goals: (r.teams[0].goals + r.teams[1].goals) / r.n, touches: (r.teams[0].touches + r.teams[1].touches) / r.n, stuck: (r.teams[0].stuck + r.teams[1].stuck) / r.n }; }
   check('the bots touch the ball as often at 30 frames a second as at 144', Math.abs(f[30].touches / f[144].touches - 1) < .15, n1(f[30].touches) + ' and ' + n1(f[144].touches));
   check('and score about as much', Math.abs(f[30].goals - f[144].goals) < 2.6, n1(f[30].goals) + ' and ' + n1(f[144].goals) + ' a match');
 
   }
+  if (!part('quick')) return done();
   const s = await L.start(game), p = await s.open({});
   console.log('open goals');
   const og = await openGoals(p, 'hard');

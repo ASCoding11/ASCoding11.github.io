@@ -115,10 +115,10 @@ mcflurry
 vanilla ice cream
 strawberries and cream
 chai smoothie
+malted
 
 [gem]
 matcha
-malted
 date shake
 mango lassi
 golden milk
