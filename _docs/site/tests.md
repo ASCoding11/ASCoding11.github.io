@@ -22,6 +22,9 @@ node _tests/run.mjs spire --prove       breaks the game on purpose (in memory, n
 node _tests/run.mjs --list          every game and what tests it has
 ```
 
+**Only the computer size runs for now** (owner decision, December 2026: phones get tested later, all together). The phone tests stay in the
+files and are kept in step; `--size=phone` or `--size=all` runs them, and a run says how many it left out.
+
 More options are at the top of `run.mjs` (`--only=shared`, `--rule="…"`, `--size=phone`, `--workers`, `--part`, `SHOTS=folder`).
 
 **What every game is tested for** (`lib/shared.mjs`), on a computer screen (1366 × 768) and an iPhone 13: it opens, starts, is played
