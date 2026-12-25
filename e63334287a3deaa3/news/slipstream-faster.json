@@ -1,0 +1,19 @@
+{
+  "kind": "fix",
+  "title": "Slipstream: the menu is up much sooner on phones",
+  "tags": ["Slipstream"],
+  "items": [
+    "The menu shows in about half the time on a slow phone, and the circuit gets ready behind it while you pick your race.",
+    "Press Start early and the race begins by itself the moment the circuit is ready.",
+    "A slow phone now races at the same speed as everyone else instead of in slow motion.",
+    "A paused race no longer keeps your phone busy."
+  ],
+  "es": {
+    "Slipstream: the menu is up much sooner on phones": "Slipstream: el menú aparece mucho antes en el móvil",
+    "Slipstream": "Slipstream",
+    "The menu shows in about half the time on a slow phone, and the circuit gets ready behind it while you pick your race.": "El menú aparece en cerca de la mitad del tiempo en un móvil lento, y el circuito se prepara detrás mientras eliges tu carrera.",
+    "Press Start early and the race begins by itself the moment the circuit is ready.": "Pulsa Empezar antes de tiempo y la carrera arranca sola en cuanto el circuito está listo.",
+    "A slow phone now races at the same speed as everyone else instead of in slow motion.": "Un móvil lento ahora corre a la misma velocidad que los demás, no a cámara lenta.",
+    "A paused race no longer keeps your phone busy.": "Una carrera en pausa ya no mantiene ocupado el móvil."
+  }
+}
