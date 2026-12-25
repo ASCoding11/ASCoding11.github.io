@@ -22,6 +22,7 @@
 
    Controls.letGo(fn)   fn has to let go of every held key: runs when the page loses the keyboard (another tab or window), and when
                         Cmd is let go, because a Mac never says that a key held together with Cmd came up.
+   The word WASD anywhere on the page is shown with the letters of the player's own keyboard, in browsers that tell them.
 
    Buttons are named by where they are (a: bottom, b: right, x: left, y: top), and shown by what is printed on the player's own
    controller: Xbox, PlayStation or Nintendo. Nothing is saved, and nothing here touches Firebase.
@@ -63,6 +64,16 @@
     addEventListener('keyup', e => { if (e.key === 'Meta' || /^(Meta|OS)/.test(e.code)) go(); }, true);
   }
 
+  // ---------- "WASD" the way the player's own keyboard prints it (ZQSD on a French one); the keys themselves go by place ----------
+  try {
+    if (navigator.keyboard && navigator.keyboard.getLayoutMap) navigator.keyboard.getLayoutMap().then(m => {
+      const own = ['KeyW', 'KeyA', 'KeyS', 'KeyD'].map(k => (m.get(k) || '')[0] || '').join('').toUpperCase(); if (own.length !== 4 || own === 'WASD') return;
+      const fix = n => { if (n.nodeType === 3) { if (/\bWASD\b/.test(n.data)) n.data = n.data.replace(/\bWASD\b/g, own); } else if (n.nodeType === 1 && !/^(SCRIPT|STYLE)$/.test(n.tagName)) n.childNodes.forEach(fix); };
+      const go = () => { fix(document.body); new MutationObserver(l => l.forEach(c => { if (c.type === 'characterData') fix(c.target); else c.addedNodes.forEach(fix); })).observe(document.body, { childList: true, subtree: true, characterData: true }); };
+      if (document.body && document.readyState !== 'loading') go(); else addEventListener('DOMContentLoaded', go);
+    }, () => {});
+  } catch (e) {}
+
   // ---------- menus: every button that can be seen and pressed, one step in a direction ----------
   const CAN = 'button,a[href],input:not([type=hidden]),select,textarea,summary,[role=button],[role=tab],[role=radio],[tabindex]:not([tabindex="-1"])';
   const seen = e => { const b = e.getBoundingClientRect(); return b.width > 5 && b.height > 5 && (!e.checkVisibility || e.checkVisibility({ opacityProperty: true, visibilityProperty: true })); };
@@ -95,8 +106,8 @@
   function style() {
     if (css) return; css = true; const s = document.createElement('style');
     s.textContent = '.pad-at{outline:3px solid #fff!important;outline-offset:2px!important;box-shadow:0 0 0 8px #1f6bff!important}' +
-      '.pad-note{position:fixed;left:50%;transform:translateX(-50%);z-index:2147483500;pointer-events:none;box-sizing:border-box;max-width:calc(100vw - 24px);padding:7px 14px;border-radius:999px;background:rgba(12,14,20,.86);color:#fff;font:700 14px/1.3 system-ui,sans-serif;white-space:nowrap;display:flex;gap:14px}' +
-      '.pad-note[hidden]{display:none}.pad-tip{bottom:calc(10px + env(safe-area-inset-bottom,0px))}.pad-say{top:calc(12px + env(safe-area-inset-top,0px))}' +
+      '.pad-note{position:fixed;z-index:2147483500;pointer-events:none;box-sizing:border-box;max-width:calc(100vw - 24px);padding:7px 14px;border-radius:999px;background:rgba(12,14,20,.86);color:#fff;font:700 14px/1.3 system-ui,sans-serif;white-space:nowrap;display:flex;gap:14px}' +
+      '.pad-note[hidden]{display:none}.pad-tip{left:calc(10px + env(safe-area-inset-left,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px))}.pad-say{left:50%;transform:translateX(-50%);top:calc(12px + env(safe-area-inset-top,0px))}' +
       '.pad-list{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin:8px 0;font:600 13px/1.35 system-ui,sans-serif}.pad-list[hidden]{display:none}.pad-list span{white-space:nowrap}' +
       '.pad-list b,.pad-note b{display:inline-block;min-width:1.5em;margin-right:5px;padding:1px 6px;border-radius:7px;background:#f2f3f7;color:#14161d;text-align:center;font-weight:800}';
     document.head.appendChild(s);

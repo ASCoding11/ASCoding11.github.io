@@ -3,6 +3,7 @@
 //   begin(t)                from the menu into play, with nothing around that can hurt the player; must work at every size
 //   playing()               true while the game listens to the player
 //   pos()                   where the player is, [x, y] on the ground (or anything that changes when they move)
+//   home()                  put the player back in a safe place with room to run (where there is little of it)
 //   moving()                how fast they are going right now (0 when they stand)
 //   view()                  which way they look (a number), when the game has a free camera
 //   keys: { go: 'KeyW' }    the key that moves you
@@ -24,11 +25,14 @@ async function frames(t, seen, doIt, max = 40) {
   return Infinity;
 }
 async function quick(t, name, how, a, down, up) {
-  await t.run(a.rest || 900); const n = await frames(t, a.seen, down); await t.run(FRAME * 2); await up(); t.notes.push(`${name} ${n === Infinity ? 'never' : n}`);
+  await home(t, t.S); await t.run(a.rest || 900); const n = await frames(t, a.seen, down); await t.run(FRAME * 2); await up(); t.notes.push(`${name} ${n === Infinity ? 'never' : n}`);
   const most = a.frames || t.S.frames || 1; t.check(n <= most, n === Infinity ? `${name} does nothing (${how})` : `${name} takes ${n} frames from the press (${how}), ${most} at most`);
 }
+// lift one finger of several (touchEnd names the finger that goes up)
+const lift = (t, id, [x, y]) => t.cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [{ x, y, id }] });
+const home = (t, s) => s.home && t.eval(s.home);   // back to a safe place, with room to run
 const still = async (t, s, words) => { await t.run(1100); const a = await t.eval(s.pos); await t.run(300); const b = await t.eval(s.pos), d = Math.hypot(...a.map((v, i) => v - b[i])); t.check(d < 0.06 * (s.scale || 1), `${words}: still moving (${d.toFixed(2)} in 0.3 s)`); };
-const moves = async (t, s, words, ms = 500) => { const a = await t.eval(s.pos); await t.run(ms); const b = await t.eval(s.pos), d = Math.hypot(...a.map((v, i) => v - b[i])); return t.check(d > 0.25 * (s.scale || 1), `${words}: did not move (${d.toFixed(2)})`); };
+const moves = async (t, s, words, ms = 500) => { await home(t, s); const a = await t.eval(s.pos); await t.run(ms); const b = await t.eval(s.pos), d = Math.hypot(...a.map((v, i) => v - b[i])); return t.check(d > 0.25 * (s.scale || 1), `${words}: did not move (${d.toFixed(2)})`); };
 
 // through the menus with the D-pad, as a player does it, until the button is lit; then A
 export async function padTo(t, sel) {
@@ -58,6 +62,8 @@ export const CHECKS = [
     // a French keyboard: the key where W is says "z"
     const cdp = await t.ctx.newCDPSession(t.page), ev = type => cdp.send('Input.dispatchKeyEvent', { type, code: k, key: 'é', windowsVirtualKeyCode: 90 });
     await ev('keyDown'); await moves(t, s, 'the same key on another keyboard layout'); await ev('keyUp'); await still(t, s, 'after letting go of it');
+    await t.eval(() => { sessionStorage.__fr = 1; }); await t.load(true); await t.run(300); const words = () => (document.body.innerText.match(/\b(WASD|ZQSD)\b/g) || []).join(' ');
+    t.check(!/WASD/.test(await t.eval(words)), 'the menu says WASD on a keyboard that has ZQSD there'); await s.begin(t); t.check(!/WASD/.test(await t.eval(words)), 'the game says WASD on a keyboard that has ZQSD there');
   } },
   { kind: 'keys', name: 'press to action', sizes: ['computer'], run: async (t, s) => {
     await s.begin(t);
@@ -118,8 +124,8 @@ export const CHECKS = [
       const [lx, ly] = T.lookAt ? await t.eval(T.lookAt) : [W[0] * 0.62, W[1] * 0.3], st = [sx + go[0] * R * 0.9, sy + go[1] * R * 0.9], v = await t.eval(s.view);
       await t.finger('touchStart', [st]); await t.run(50); await t.finger('touchStart', [st, [lx, ly]]); for (let i = 1; i <= 6; i++) { await t.finger('touchMove', [st, [lx + i * 9, ly]]); await t.run(34); }
       t.check(Math.abs(await t.eval(s.view) - v) > 0.05, 'turning the view does not work while the other thumb moves'); await moves(t, s, 'moving while the other thumb turns');
-      await t.finger('touchEnd', [st]); await moves(t, s, 'moving after the other thumb is lifted'); await t.finger('touchEnd'); await still(t, s, 'after lifting both');
-      const a = Object.entries(s.acts || {}).find(([, a]) => a.touch); if (a) { if (a[1].reset) await t.eval(a[1].reset); const b = await t.mid(a[1].touch); await t.finger('touchStart', [st]); await t.run(200); const w = JSON.stringify(await t.eval(a[1].seen)); await t.finger('touchStart', [st, b]); await t.run(120); t.check(JSON.stringify(await t.eval(a[1].seen)) !== w, `${a[0]} does nothing while the other thumb moves`); await moves(t, s, `moving while pressing ${a[0]}`); await t.finger('touchEnd'); }
+      await lift(t, 1, [lx + 54, ly]); await t.run(350); await moves(t, s, 'moving after the other thumb is lifted'); await t.finger('touchEnd'); await still(t, s, 'after lifting both');
+      const a = Object.entries(s.acts || {}).find(([, a]) => a.touch); if (a) { if (a[1].reset) await t.eval(a[1].reset); const b = await t.mid(a[1].touch); await t.finger('touchStart', [st]); await t.run(200); const w = JSON.stringify(await t.eval(a[1].seen)); await t.finger('touchStart', [st, b]); await t.run(120); t.check(JSON.stringify(await t.eval(a[1].seen)) !== w, `${a[0]} does nothing while the other thumb moves`); await moves(t, s, `moving while pressing ${a[0]}`); await lift(t, 1, b); await t.run(350); await moves(t, s, `moving after letting go of ${a[0]}`); await t.finger('touchEnd'); }
     }
     // the page itself stays where it is
     await t.run(300); const p0 = [sx, Math.min(W[1] - 40, sy)]; for (let i = 0; i < 2; i++) { await t.finger('touchStart', [p0]); await t.run(30); await t.finger('touchEnd'); await t.run(60); }
