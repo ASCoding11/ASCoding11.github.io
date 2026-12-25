@@ -16,7 +16,10 @@ chooses to watch; `stats.js` counts play time under `gearhead`).
 **Cars**: every car is made by `../carkit.js` (`M.car` in `js/models.js`; `SHAPE` there picks the ready body for
 each kind of car, while length, width, axles and wheel size still come from the `B` table, which parking and driving
 use). Shapes are kept per car, colour and look, customers' cars and phones get the lighter version (`M.lowCars`),
-and the game sets `MK.linear = false` because it writes its colours straight to the screen.
+and the game sets `MK.linear = false` because it writes its colours straight to the screen. Which car a customer
+drives is looks only (`pickModel` in `js/core.js`): half bring one of the best cars the reputation level draws, half any
+ordinary car up to that, never a collector's, barn or founder's car. Before, the top level sent only three wedges. From
+level 4 each kind comes in four of the ten colours (`pickColour`), so a long visit keeps about 60 shapes at most.
 
 - **Files.**
   - `index.html`: markup, styles, HUD, panels and touch controls.
