@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.69', title: 'Hype Cycle Exchange speaks Spanish', kind: 'fix',
+     tags: ['Hype Cycle Exchange'], items: [
+      'Play Hype Cycle Exchange in Spanish: menus, the Daily Challenge and class games.']},
     {date: '2026-12-25', version: '2.233.68', title: 'Boxed speaks Spanish', kind: 'fix',
      tags: ['Boxed'], items: [
       'Set the site to Spanish and Boxed follows: menus, live games and share cards. The math problems stay in English.']},

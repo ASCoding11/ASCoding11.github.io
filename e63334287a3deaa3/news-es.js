@@ -7,6 +7,8 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Hype Cycle Exchange speaks Spanish": "Hype Cycle Exchange habla español",
+    "Play Hype Cycle Exchange in Spanish: menus, the Daily Challenge and class games.": "Juega Hype Cycle Exchange en español: menús, el Reto diario y las partidas de clase.",
     "Boxed speaks Spanish": "Boxed ya habla español",
     "Set the site to Spanish and Boxed follows: menus, live games and share cards. The math problems stay in English.": "Pon el sitio en español y Boxed también cambia: menús, partidas en vivo y tarjetas para compartir. Los problemas de matemática siguen en inglés.",
     "Dark Splash speaks Spanish": "Dark Splash ya habla español",
