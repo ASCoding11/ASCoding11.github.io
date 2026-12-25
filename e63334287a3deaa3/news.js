@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.188.27', title: 'Scribble Live: see the drawing while you type', kind: 'fix',
+     tags: ['Scribble Live'], items: [
+      'The picture, the guess box and Send all stay in view with your phone\'s keyboard open.',
+      'Bigger colour swatches and a one-screen start menu when you play sideways.']},
     {date: '2026-12-24', version: '2.188.26', title: 'Dark Splash: easier to play on a phone', kind: 'fix',
      tags: ['Dark Splash'], items: [
       'The walking stick is always on screen, and you start facing the glowing ring.',
