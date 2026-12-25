@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.230.52', title: 'Leaf Sweep: watch every handful drop into your sack', kind: 'fix',
+     tags: ['Leaf Sweep'], items: [
+      'Your glove now reaches down, closes on the leaves and carries them over to your sack.',
+      'The very leaves you picked tumble in, and the sack dips and fills up as they land.',
+      'On a phone held upright you can now see your sack while you gather.']},
     {date: '2026-12-25', version: '2.230.51', title: 'Leaf Sweep: no more slow motion', kind: 'fix',
      tags: ['Leaf Sweep'], items: [
       'On a slow computer, walking and the leaves keep their normal speed instead of going into slow motion.',
