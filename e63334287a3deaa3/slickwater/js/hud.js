@@ -115,7 +115,7 @@
       if (info && info.from && info.from.pos) { var a = Math.atan2(info.from.pos.x - p.pos.x, info.from.pos.z - p.pos.z) - RP.Cam.yaw; H.dmgArc(a); }
     });
     RP.on('shot', function () { H.lastAction = RP.G.time; });
-    RP.on('street', here); RP.on('district', here); RP.on('cash', cash); RP.on('nocash', function () { cash(0); feed('Not enough money'); });
+    RP.on('street', here); RP.on('district', here); RP.on('room', here); RP.on('cash', cash); RP.on('nocash', function () { cash(0); feed('Not enough money'); });
     RP.on('heat', function (l, was) { H.heatT = 3; if (l > (was || 0)) RP.Audio.ui('objective'); });
     buildPatrol(); buildWheel();
     if (RP.touch) H.buildTouch();
@@ -219,8 +219,8 @@
   };
   // ---- where you are, when it changes; money, when it changes
   var hereWas = '';
-  function here() {
-    var S = RP.Gps, h = H.el.here, d = S.district ? t(S.district) : '', a = S.nice(S.street); if (!a && !d) return; txt(h.children[0], a || d); txt(h.children[1], a ? d : ''); if (a + d !== hereWas) { hereWas = a + d; H.hereT = 4.5; }
+  function here() {   // (not in a room: said when you come out of it, if it is another street by then)
+    if (RP.Rooms && RP.Rooms.here) { H.hereT = 0; return; } var S = RP.Gps, h = H.el.here, d = S.district ? t(S.district) : '', a = S.nice(S.street); if (!a && !d) return; txt(h.children[0], a || d); txt(h.children[1], a ? d : ''); if (a + d !== hereWas) { hereWas = a + d; H.hereT = 4.5; }
   }
   function money(n) { return (n < 0 ? '\u2212$' : '$') + Math.abs(n).toLocaleString('en-US'); }
   function cash(n) { var b = H.el.purse; txt(b.children[0], money(RP.Cash.n)); H.cashT = 5; H.cashN = (H.cashT0 > 0 ? H.cashN || 0 : 0) + n; H.cashT0 = 3.2; txt(b.children[1], H.cashN ? (H.cashN > 0 ? '+' : '') + money(H.cashN) : ''); cls(b.children[1], 'out', H.cashN < 0); }

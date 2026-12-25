@@ -270,9 +270,24 @@
       g.attr[nm] = new T.BufferAttribute(new f[0](d.buffer), f[1], f[2]); }, 'geo ' + k + ' ' + nm); }).concat(job(function () { on(); var ia = lean(p, k) ? p.A[k + 'l'] : p.A[k + 'i'], idx = new Uint32Array(p.buf, ia[0], ia[1] / 4), ib = !lean(p, k) && p.A[k + 'l']; if (ib) { var two = new Uint32Array(idx.length + ib[1] / 4); two.set(idx); two.set(new Uint32Array(p.buf, ib[0], ib[1] / 4), g.lo = idx.length); idx = two; } g.idx = new T.BufferAttribute(n < 65536 ? new Uint16Array(idx) : new Uint32Array(idx), 1); }, 'geo ' + k + ' index'))).then(function () { return g; });
   }
   var FS = { aP: [Int16Array, 4, false], aN: [Int8Array, 4, true], aUV: [Int16Array, 2, false], aLm: [Uint16Array, 2, true], aT: [Uint8Array, 4, true] }, FV = { aP: FS.aP, aN: FS.aN, aUV: FS.aLm, aT: FS.aT, aA: FS.aT, aB: FS.aT };
+  // drawn once wherever it is, as soon as it stands (so that the card has it, and not at the first turn of the head), and from then on only while it's in the picture
+  function seen() { this.frustumCulled = true; }   // (each time: R.warm, js/render.js, puts back what it found)
+  function once(m) { m.frustumCulled = false; m.onAfterRender = seen; }
+  // the big halls (library, cathedral, museum) stand in a ball that reaches out over the street: their box itself, against the edges of the picture. Before each picture (js/city/facade.js, before)
+  // (not within 32 m where rooms cast shadows: those may still fall into the picture)
+  var _fr = new T.Frustum(), _pm = new T.Matrix4();
+  X.view = function (cam) {
+    var set = false, i, j, k, r; for (i = 0; i < X.list.length; i++) {
+      r = X.list[i]; if (r.st !== 'in' || !r.shell || r.sphere.radius < 20) continue; if (!set) { set = true; _fr.setFromProjectionMatrix(_pm.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)); }
+      var out = false, b = r.bbox; if (X.cull && !(r.sh && R.q.shadow)) for (j = 0; j < 6 && !out; j++) {   // (wholly on the far side of one edge)
+        var n = _fr.planes[j].normal, u = n.x * r.c - n.z * r.s, w = n.x * r.s + n.z * r.c, d = n.x * r.x + n.y * r.fl + n.z * r.z + _fr.planes[j].constant; out = d + Math.max(u * b.min.x, u * b.max.x) + Math.max(n.y * b.min.y, n.y * b.max.y) + Math.max(w * b.min.z, w * b.max.z) < -1; }
+      if (out || r.out) for (k = 0; k < r.shell.length; k++) r.shell[k].visible = !out || !r.shell[k].frustumCulled; r.out = out;   // (frustumCulled: it has been drawn once)
+    }
+  };
+  X.cull = true;
   function mesh(r, g, range, mat, name) {
-    var b = new T.BufferGeometry(); for (var k in g.attr) b.setAttribute(k, g.attr[k]); b.setAttribute('position', g.attr.aP); b.setIndex(g.idx); b.setDrawRange(range[0], range[1]); b.boundingSphere = r.sphere; b.boundingBox = r.bbox; r.geos.push(b);
-    var m = new T.Mesh(b, mat); m.name = 'room ' + r.id + ' ' + name; m.frustumCulled = false; m.matrixAutoUpdate = false; return m;
+    var b = new T.BufferGeometry(); for (var k in g.attr) b.setAttribute(k, g.attr[k]); b.setAttribute('position', g.attr.aP); b.setIndex(g.idx); b.setDrawRange(range[0], range[1]); b.boundingSphere = r.ball; b.boundingBox = r.bbox; r.geos.push(b);
+    var m = new T.Mesh(b, mat); m.name = 'room ' + r.id + ' ' + name; once(m); m.matrixAutoUpdate = false; return m;
   }
   function come(r) {
     r.st = 'coming'; var token = r.token = {}, on = function () { if (r.token !== token) throw 'gone'; }, tP, p, H; if (!pools) mk();
@@ -290,6 +305,8 @@
   function build(r, p) {
     var H = r.head, G = r.root = new T.Group(), i, k; r.fronts = H.fronts || [{ x: 0, z: 0, yaw: 0, w: H.hole.w, h: H.hole.h }]; if (r.fronts[1]) { var f1 = r.fronts[1], nx = -Math.sin(f1.yaw), nz = -Math.cos(f1.yaw); r.side = [nx, nz, f1.x * nx + f1.z * nz]; } G.name = 'room ' + r.id; G.matrixAutoUpdate = false; G.matrix.makeRotationY(r.yaw); G.matrix.setPosition(r.x, r.fl + 0.01, r.z);
     var lo = H.box[0], hi = H.box[1]; r.bbox = new T.Box3(new T.Vector3().fromArray(lo), new T.Vector3().fromArray(hi)); r.sphere = r.bbox.getBoundingSphere(new T.Sphere());
+    // (a room is only drawn while it is in the picture: 40,000 to 150,000 triangles each, and five may stand round you, or 600 m up like the subway. The ball holds the whole shell, the baked box is at most half a metre short of it; its corners are in 1/512 m)
+    r.sphere.radius += 0.6; r.ball = new T.Sphere(r.sphere.center.clone().multiplyScalar(512), r.sphere.radius * 512);
     r.vlo = H.vol.lo; r.vhi = H.vol.hi; var n = H.vol.n, src = new Int8Array(p.buf, p.A.vol[0], p.A.vol[1]), N = n[0] * n[1] * n[2]; r.vol = src; r.volN = N; r.env = new Uint8Array(p.buf, p.A.env[0], p.A.env[1]);
     var et = r.envT = new T.DataTexture(new Uint16Array(128 * 64 * 4), 128, 64, T.RGBAFormat, T.HalfFloatType); et.wrapS = T.RepeatWrapping; et.magFilter = T.LinearFilter; et.minFilter = T.LinearMipmapLinearFilter; et.generateMipmaps = true; r.tex.push(et);
     var bx = new Float32Array(12); bx.set([r.vlo[0] - 0.1, r.vlo[1], r.vlo[2] - 0.1, H.lmk[0], r.vhi[0] + 0.1, r.vhi[1] + 0.05, r.vhi[2] + 0.1, H.lmk[1], H.env[0], H.env[1], H.env[2], 1]); r.boxU = { value: bx };
@@ -311,11 +328,11 @@
         var v = g.p, o = P.length / 3, e1 = new T.Vector3(v[3] - v[0], v[4] - v[1], v[5] - v[2]), e2 = new T.Vector3(v[9] - v[0], v[10] - v[1], v[11] - v[2]), w = e1.length(), h = e2.length(), n = e1.clone().cross(e2).normalize(), kd = g.k === 'mirror' ? 2 : g.k === 'dirty' || g.k === 'wired' ? 1 : 0;
         for (var c = 0; c < 4; c++) { P.push(v[c * 3], v[c * 3 + 1], v[c * 3 + 2]); NN.push(n.x, n.y, n.z); var s = c === 1 || c === 2 ? 1 : 0, t = c > 1 ? 1 : 0; A.push(kd, 1, 1, 1); Q.push(s * w + o, t * h); } I.push(o, o + 1, o + 2, o, o + 2, o + 3); });
       var b = new T.BufferGeometry(); b.setAttribute('position', new T.Float32BufferAttribute(P, 3)); b.setAttribute('normal', new T.Float32BufferAttribute(NN, 3)); b.setAttribute('aG', new T.Float32BufferAttribute(A, 4)); b.setAttribute('aQ', new T.Float32BufferAttribute(Q, 2)); b.setIndex(I); r.geos.push(b);
-      var gm = new T.Mesh(b, r.gm); gm.renderOrder = 5; gm.kind = 'G'; gm.frustumCulled = +k > 0; gm.matrixAutoUpdate = false; if (+k) { r.partL[k - 1].g.add(gm); r.partL[k - 1].m.push(gm); } else G.add(gm); r.meshes.push(gm);
+      var gm = new T.Mesh(b, r.gm); gm.renderOrder = 5; gm.kind = 'G'; if (!+k) { b.boundingSphere = r.sphere; once(gm); } gm.matrixAutoUpdate = false; if (+k) { r.partL[k - 1].g.add(gm); r.partL[k - 1].m.push(gm); } else G.add(gm); r.meshes.push(gm);
     }
     if (H.roof && R.q.shadow) H.roof.p.forEach(function (q) {   // it only casts a shadow: no sun through the seam between wall and ceiling
       var sg = new T.ShapeGeometry(new T.Shape(q.map(function (v) { return new T.Vector2(v[0], v[1]); }))), m = new T.Mesh(sg, new T.MeshBasicMaterial({ colorWrite: false, depthWrite: false, side: T.DoubleSide })); sg.rotateX(Math.PI / 2); m.position.y = H.roof.y; m.castShadow = true; m.kind = 'S'; m.renderOrder = -5; r.geos.push(sg); r.mats.push(m.material); r.meshes.push(m); G.add(m); });
-    places(r, H.points);
+    places(r, H.points); r.out = false; r.shell = r.meshes.filter(function (m) { return m.parent === G && m.onAfterRender === seen; });
     G.visible = false; r.g = null; R.scene.add(G); G.updateMatrixWorld(true); r.mix = null;
   }
   function tiles(r) { var L = []; r.walls.forEach(function (w) { if (L.indexOf(w.t) < 0) L.push(w.t); }); return L; }

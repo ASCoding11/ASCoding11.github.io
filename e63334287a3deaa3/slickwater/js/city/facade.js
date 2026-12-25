@@ -489,7 +489,7 @@
   }
   function before(r, s, cam) {
     var hid = cam === R.camera && RP.Hidden; if (hid) { var me = cam.matrixWorld.elements, now = performance.now(); hid.frame(me[12], me[13], me[14], Math.max(0.004, Math.min(0.2, (now - seenT) / 1000))); seenT = now; }
-    if (cam === R.camera && RP.Landmarks && RP.Landmarks.view) RP.Landmarks.view(cam);
+    if (cam === R.camera && RP.Landmarks && RP.Landmarks.view) RP.Landmarks.view(cam); if (RP.Rooms && RP.Rooms.view) RP.Rooms.view(cam);
     if (!F.facing) return; var p = cam.matrixWorld.elements, i, m, g, c, A, ahead = 4, look = hid && (!hid.valid || RP.CityLight.now) ? 999 : 10;
     for (i = 0; i < WALLS.length; i++) {
       m = WALLS[i]; g = m.geometry; if (!m.parent || !m.visible || m.list || !g.instanceCount) continue; A = g.attributes; c = m.runs; if (!c || c.shop !== A.aShop || c.ver !== A.aSeg.data.version) { scrap(m); c = m.runs = runs(g, m.far); } if (!c.n) continue;
