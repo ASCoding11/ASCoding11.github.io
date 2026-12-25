@@ -252,7 +252,6 @@ Louis Armstrong House Museum
 Van Cortlandt House Museum
 Kehila Kedosha Janina
 China Institute Gallery|China Institute
-Pieter Claesen Wyckoff House
 Hendrick I. Lott House
 Old Stone House Brooklyn
 Seguine Mansion
@@ -276,7 +275,6 @@ Merchant's House Museum
 Fraunces Tavern Museum
 Museum of the American Gangster
 Museum of Interesting Things
-Museum of the Chinese in the Americas
 Asia Society Museum
 Japan Society Gallery
 Swiss Institute Contemporary Art
@@ -299,9 +297,8 @@ Museum of Ice Cream New York
 Color Factory
 Candytopia
 Museum of Feelings
-ARTECHOUSE
+ARTECHOUSE|arttech house|art tech house
 Hall des Lumieres
-Saint Paul's Church National Historic Site
 New York Earth Room
 Broken Kilometer
 Judd Foundation|101 Spring Street
@@ -404,7 +401,7 @@ Renee and Chaim Gross Foundation|chaim gross studio museum
 American Numismatic Society
 Houdini Museum of New York|houdini museum
 National Track and Field Hall of Fame
-Museum of Tolerance New York
+Museum of Tolerance New York|museum of tolerance
 Center for Book Arts
 Elizabeth Foundation for the Arts
 Dorsky Gallery
@@ -470,6 +467,23 @@ Lightship Frying Pan|frying pan lightship
 The Friends Experience|friends experience
 New York Public Library|nypl|schwarzman building
 New York Public Library for the Performing Arts
+Arte Museum|arte museum new york
+Wyckoff House|pieter claesen wyckoff house
+Museum of Chinese in America|museum of the chinese in the americas|chinese museum
+Statue of Liberty Museum|statue of liberty
+Hall of Science|science museum|museum of science
+American Museum of Natural History|planetarium
+Museum of Food and Drink|food museum
+New-York Historical Society|ny historical
+Intrepid Museum|sea air and space|space museum|aircraft carrier museum
+Museum of the Dog|museum of dogs
+Tenement Museum|lower east side museum
+Studio Museum in Harlem|harlem museum
+Jacques Marchais Museum of Tibetan Art|tibet museum
+Museum at FIT|fashion museum
+Barnum's American Museum|barnum
+Museum of Comic and Cartoon Art|museum of comic art|comic museum
+American Museum of Natural History|american museum|dinosaur museum
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)

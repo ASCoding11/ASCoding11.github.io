@@ -91,8 +91,6 @@ casablanca
 psycho
 parasite
 
-[deep]
-
 [gem]
 # Real one-word films a few players will know: Fritz Lang's robot city, the Paris cafe dreamer, the Indian wrestling
 # drama, the Tokyo motorbike epic, Miyazaki's goldfish girl, the chameleon western, and the shape-shifting knight.
@@ -103,3 +101,102 @@ akira
 ponyo
 rango
 nimona
+
+[add]
+james camerons avatar
+marvels the avengers
+spider man
+et the extra terrestrial
+barbie the movie
+wicked part one
+how the grinch stole christmas
+la la land
+beetle juice
+transformers movie
+superman the movie
+x men
+fantastic four
+sonic the hedgehog
+a minecraft movie
+five nights at freddys
+dune part one
+wall e
+cast away
+lion the witch and the wardrobe
+a piglet named babe
+hachi a dogs tale
+smurfs 3d
+zathura a space adventure
+bourne identity
+f1 the movie
+gone with the wind
+2001 a space odyssey
+meg imax 3d
+disneys aladdin remake
+avengers endgame
+force awakens
+rise of skywalker
+solo a star wars story
+mummy 3d
+alfred hitchcocks psycho
+captain marvel 2
+new avengers
+fairy godmother
+lo imposible
+flying high
+96 hours
+precious based on the novel push by sapphire
+captain america civil war
+snatch pigs and diamonds
+nosferatu eine symphonie des grauens
+les miserables
+transformers vi
+bean the ultimate disaster movie
+mission impossible dead reckoning part one
+mitchells vs the machines
+rain man
+on her majestys secret service
+m a s h
+a bout le soufle
+rise roar revolt
+star trek into darkness
+star trek nemesis
+fast and the furious 9
+la strada
+ant man and the wasp
+kabhi khushi kabhie gham
+blow up
+le guepard
+ant man
+alita battle angel
+dilwale dulhania le jayenge
+a separation
+sunrise a song of two humans
+kuch kuch hota hai
+alien vs predator
+avengers age of ultron
+il postino the postman
+x men united
+mel brooks spaceballs
+land tax
+warcraft the beginning
+le chocolat
+my name is khan
+sully miracle on the hudson
+men in black 3
+ferdinand 3d
+zorba the greek
+secret world of arrietty
+2010 the year we make contact
+book smart
+space camp
+twilight eclipse
+mufasa the lion king
+spirit stallion of the cimarron
+my neighbor totoro
+first blood
+childs play
+enchanted 2
+cop land
+stunt man
+super fly

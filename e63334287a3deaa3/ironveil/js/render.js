@@ -197,10 +197,21 @@
      for one real frame through the real path, so every shape and texture is on the graphics card before play starts
      (until December 2026 only what was in view was, and the rest went up the first time it turned into view, which
      could stall that frame); the rest is compiled without being drawn. Call it behind a covered screen. */
-  R.warm = () => { const r = R.renderer, hid = [], cul = [], hw = R.hideWeapon;
+  const all = (fn) => { const r = R.renderer, hid = [], cul = [], hw = R.hideWeapon;
     R.scene.traverse((o) => { if (o.visible === false) { hid.push(o); o.visible = true; } if (o.frustumCulled) { cul.push(o); o.frustumCulled = false; } }); R.hideWeapon = false;
-    try { R.render(MO.time, 0); if (r.compile && R.hdr) { r.setRenderTarget(R.hdr); r.compile(R.scene, R.camera); r.compile(R.scene, R.wcam); } } catch (e) { MO.errors.push('warm: ' + (e && e.message || e)); }
+    try { fn(r); } catch (e) { MO.errors.push('warm: ' + (e && e.message || e)); }
     R.hideWeapon = hw; for (const o of hid) o.visible = false; for (const o of cul) o.frustumCulled = true; r.setRenderTarget(null); };
+  /* every shader is asked for at once: the graphics driver builds several side by side, off the page's own thread. Each camera's own things only: until
+     25 December 2026 everything in the world was also built as the gun's camera would see it (other lights reach it), 33 shaders of 73 that nothing
+     ever used; and the frame was drawn first, which builds each shader when it is first needed and waits for it. */
+  const ask = (r) => { if (!R.hdr) { const s = r.getDrawingBufferSize(new THREE.Vector2()); targets(Math.max(2, Math.floor(s.x)), Math.max(2, Math.floor(s.y))); }
+    r.setRenderTarget(R.hdr); for (const cam of [R.camera, R.wcam]) { const list = []; R.scene.traverse((o) => { if (o.material && o.layers.test(cam.layers)) list.push(o); });
+      r.compile({ traverse: (fn) => list.forEach(fn), traverseVisible: () => {} }, cam, R.scene); } };      // (three asks its first argument for nothing else: the lights come from the scene)
+  R.warm = () => all((r) => { ask(r); R.render(MO.time, 0); });
+  /* The first half of that by itself, for the loading screen, which goes on moving while they are built. built(): all of them are there (true too
+     where the browser cannot say) */
+  R.ask = () => all(ask);
+  R.built = () => (R.renderer.info.programs || []).every((p) => p.isReady());
   function blit(mat, target) { R.fs.quad.material = mat; R.renderer.setRenderTarget(target); R.renderer.render(R.fs.scene, R.fs.cam); }
 
   /* The gun and hands cover up to a quarter of the screen, most of it over the ground, the dearest thing there is to draw.

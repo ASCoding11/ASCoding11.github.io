@@ -40,6 +40,9 @@ type, add a `defProp` line (and `{elig: false}` for things players shouldn't tur
 `hunterRoom` for the waiting room outside the map) and add it to `MAPS`; keep every placed object where a player can
 walk up to it.
 
+**Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
+a game. Online play never pauses. While paused in practice `now()` stands still, so the clock on screen does too.
+
 **Maps** (`MAPS`, in the order the Map switches show them): Starlight Galleria (a shopping mall; short name Mall),
 Willow Lane (a house with a garage and a yard; House), Brightside Office (Office) and, since December 2026, Kapok
 Creek (an expedition camp in a rainforest clearing; Jungle) and Comet Clipper (a starship; Ship). The practice
@@ -171,7 +174,10 @@ watch the hunters until the next round; players who are out watch their own team
 practice against prop bots that copy an object standing in a group and park beside its twins, and Hide practice
 against hunter bots that notice movement, things out of place and pings (and now and then shoot a real object).
 Settings, name and keys are saved only in the browser (`oddone-…` and `keybinds:odd-one-out`). Parties can launch it
-(its row in `GAMES` in `party.js`). On touch screens the page adds `touch` to `body`; the `body.touch` rules near
+(its row in `GAMES` in `party.js`). **Controllers** (`PAD`, through [controls.js](../site/controls.md)): sticks walk and look, and each button does its nearest
+job in each role: RT becomes what you aim at or shoots, LT locks your rotation or aims, X lines you up or reloads, LB and RB turn you or change
+who you watch, Y is ready or skips the wait, View shows the scores while held. In the online lobby you can walk about, so View hands the
+stick to the lobby panel (`padLobby`) and B hands it back. The hints under the picture name the buttons (`PAD_FOR`). On touch screens the page adds `touch` to `body`; the `body.touch` rules near
 the end of the stylesheet place the HUD for phones upright or sideways (the touch buttons keep their places in their
 grid by hiding with `visibility`, see `updateTouch`). `#board` sits in the HUD, whose text is white, so it sets its own
 dark text. On a screen under 480 px tall the result's buttons stick to the bottom while the table scrolls. A test hook (`window.__ph`, with `advance(seconds)` to run the

@@ -75,8 +75,6 @@ shuttle hurdle relay
 distance medley relay
 standing triple jump
 
-[deep]
-
 [add]
 # ---- more spellings for answers the list already has
 100 meters|100|100 dash|100 metre dash|100 m|the 100|100 meter|hundred meters|100 meter sprint|100m dash|100m sprint|hundred meter dash|100 metre sprint|100 metres dash|100 meter race
@@ -170,7 +168,7 @@ Universal relay|4x100 universal relay
 Frame running|racerunning|race running
 # More events: road and mountain running, the old two-handed and Greek-style throws, old steeplechase and walk distances, seated para throws, youth events and old relays.
 Middle distance|middle distance running
-Long distance running|distance running|long distance
+Long distance running|distance running|long distance|running
 Road running|road race
 Mountain running|mountain race|uphill running
 Trail running|trail race
@@ -215,13 +213,6 @@ Hurdles relay
 48 hour run|48 hour race
 6 day race|six day race
 50 mile run|50 miles|50 miler
-Backyard ultra
-Fell running|fell race|hill running
-Skyrunning|sky running
-Vertical kilometer|vertical kilometre|vertical km
-Tower running|stair climbing|stair race
-Snowshoe running|snowshoe race
-Beach running|beach race
 Stadion|stade|stadion race
 Diaulos
 Dolichos
@@ -294,3 +285,13 @@ Hippios|hippios race
 24 hour race walk|24 hour walk
 6 hour run
 100 km road race
+hammer throw|hammer toss
+relay|4 by 1|4 by 4|4x1 relay|4x4 relay
+pole vault|pole jumping|pole volt
+javelin|javaline|javalin
+mixed relay|4x400m mixed relay|mixed 4x400m relay
+heptathlon|hepthalon|heptathalon
+100 meters|one hundred meters
+200 meters|two hundred meters
+400 meters|four hundred meters
+800 meters|eight hundred meters

@@ -265,7 +265,7 @@ body.touch .bar .num{font-size:15px;width:30px}
 body.touch .bar .track{height:9px}
 body.touch #slots{pointer-events:auto;z-index:1;right:calc(10px + env(safe-area-inset-right,0px));bottom:auto;top:calc(10px + env(safe-area-inset-top,0px));max-width:none;flex-wrap:nowrap;gap:4px}
 body.touch #pause,body.touch #end{z-index:2}   /* over the gun slots */
-@media (orientation:landscape) and (max-width:900px){body.touch #hud #score{left:calc(184px + env(safe-area-inset-left,0px));transform:scale(.62)}}
+@media (orientation:landscape) and (max-width:900px){body.touch #vitals{width:118px} body.touch #slots .nm{letter-spacing:0} body.touch #hud #score{left:calc(184px + env(safe-area-inset-left,0px));transform:scale(.62)}}
 body.touch .slot{width:44px;height:42px;padding:3px 4px}
 body.touch .slot .k,body.pad .slot [data-kb]{display:none}
 body.touch .slot .nm{font-size:10px}
@@ -466,7 +466,7 @@ body.touch #find{left:calc(60px + env(safe-area-inset-left,0px));transform:none;
   </section>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
 <script src="../autores.js"></script>
 <script src="../keybinds.js"></script>
 <script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
@@ -1790,6 +1790,8 @@ function endMatch(){
 }
 // "3 kills · 1 death · K/D 3.00"
 function kdLine(k,d){return TX('{k} kill'+(k===1?'':'s')+' · {d} death'+(d===1?'':'s')+' · K/D {r}',{k,d,r:kdStr(k,d)})}
+// a phone that leaves the app comes back to the pause menu, so a call never costs a solo game (online never pauses)
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&matchMedia('(pointer:coarse)').matches&&!online)pauseGame()});
 function pauseGame(){if(state!=='playing'||paused||lobbyShown)return;
   // online and not playing this match (watching): Esc brings the lobby panel back instead
   if(online&&!activeOnline()){watchMode=false;showLobby();return}

@@ -35,6 +35,7 @@ foosball
 horseshoes
 can jam
 --- 30
+2-on-2 basketball
 
 [gem]
 madison cycling
@@ -47,33 +48,29 @@ footvolley
 [add]
 Pairs figure skating|pairs skating|pair skating
 Two-man bobsled|two man bobsleigh
-Mixed doubles tennis
+Mixed doubles tennis|mixed doubles
 Mixed doubles badminton
 Mixed doubles table tennis
-Squash doubles
-Racquetball doubles
 Wallyball
 Paddleball
-American handball|handball doubles
-Sepak takraw doubles
+American handball|handball doubles|handball|wall ball|wallball
+Sepak takraw doubles|sepak takraw
 Beach badminton
 Snow volleyball doubles
 Two-man volleyball
-Disc golf doubles
-Croquet doubles
-Snooker
-Pool
+Disc golf doubles|disc golf|frisbee golf
+Croquet doubles|croquet
+Snooker|snooker doubles
+Pool|doubles pool|scotch doubles pool
 Billiards
-Bowling
+Bowling|doubles bowling|bowling doubles
 Mölkky|molkky
 Polish horseshoes
 Table hockey
 Bubble hockey
-Foursomes golf|foursomes
+Foursomes golf|foursomes|scotch foursomes
 Greensomes
-Scotch foursomes
 Two-man scramble
-Best ball golf|best ball
 Nacra 17
 Tornado catamaran
 Hobie Cat sailing|hobie 16
@@ -91,13 +88,13 @@ Outrigger canoe|oc2
 Surfski doubles
 Marathon canoeing
 Canoe slalom
-Single mixed relay biathlon|single mixed relay
+Single mixed relay biathlon|single mixed relay|biathlon
 Cross-country team sprint|team sprint skiing
 Nordic combined team sprint
 Ski jumping super team
 Snowboard cross mixed team
-Mixed team archery
-Mixed team shooting
+Mixed team archery|archery
+Mixed team shooting|shooting
 Synchronized trampoline
 Pair poomsae
 Duilian
@@ -109,12 +106,11 @@ Lindy hop
 Latin dance
 Waltz
 Pairs bodybuilding
-Tandem skydiving
+Tandem skydiving|skydiving
 Tandem paragliding
 Tandem hang gliding
 Offshore powerboat racing
-Rally raid
-Dakar Rally
+Rally raid|dakar rally|dakar
 Endurance racing
 Sidecar motocross
 Six-day racing|six day cycling
@@ -126,24 +122,64 @@ Wild cow milking
 Pairs carriage driving
 Rock climbing
 Ice climbing
-Mountaineering
+Mountaineering|mountain climbing
 Adventure racing
 Rogaining
-Team fishing
+Team fishing|fishing
 Kayak fishing
 Tug of war
 Wheelbarrow race
-Egg and spoon relay
-Sack race relay
-Relay racing
-Beach tennis doubles
+Relay racing|relay|relay race
 Frescobol
-Padel tennis
-Spikeball roundnet|roundnet
-Bean bag toss
-Freestyle frisbee
-Pairs rowing|pair rowing
+Freestyle frisbee|frisbee
 Coastal rowing
-Tandem bicycle racing
-Esports 2v2|2v2 esports
+Esports 2v2|2v2 esports|esports
 Rocket League
+Beer pong
+Hyrox|hyrox doubles
+Soccer tennis|futnet|football tennis
+2-on-2 basketball|2 on 2 basketball|2v2 basketball|two on two basketball|basketball|street basketball|doubles basketball
+beach volleyball|volleyball|2 on 2 volleyball|2v2 volleyball
+beach tennis|beach tennis doubles
+spikeball|spikeball roundnet
+padel|padel tennis|padel ball
+squash|squash doubles
+racquetball|racquetball doubles|racketball|doubles racquetball
+bobsled|bobsleigh|bobsledding|bobsleding|bob sledding|two man bob
+cornhole|bean bag toss|bags|baggo|bean bags
+bridge|bridge doubles
+badminton doubles|doubles badminton
+pickleball|doubles pickleball
+tennis doubles|doubles|lawn tennis
+rowing|pairs rowing|sculling|crew
+four ball golf|best ball golf|best ball
+crossminton|speedminton
+tandem cycling|tandem bicycle racing|tandem bike|tandem bicycle|tandem|cycling
+basque pelota|pelota
+figure skating|ice skating|skating
+synchronized diving|diving
+artistic swimming duet|synchronized swimming|synchronised swimming|synchro swimming|artistic swimming
+tag team wrestling|wrestling|pro wrestling|professional wrestling|wwe
+rallying|rally|rally racing|rally car racing
+petanque|boules
+bowls pairs|bowls|lawn bowling
+eton fives|fives
+axe throwing doubles|axe throwing|ax throwing
+three-legged race|3 legged race|three legged
+acrobatic gymnastics|gymnastics|acrobatics|acro
+pairs trampolining|trampoline|trampolining
+ballroom dancing|dance|dancing
+tandem surfing|surfing
+ladder golf|ladder toss|ladder ball
+curling|curling mixed doubles|mixed curling
+madison cycling|cycling madison
+team roping|roping
+
+[drop]
+bobsleigh
+bridge doubles
+snooker doubles
+doubles bowling
+doubles pool
+scotch doubles pool
+speedminton

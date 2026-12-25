@@ -94,8 +94,6 @@ how green was my valley
 the life of emile zola
 around the world in 80 days
 
-[deep]
-
 [add]
 One Battle After Another|one battle after the other|obaa
 the lord of the rings the return of the king|lotr return of the king|lord of the rings return of the king|lotr 3|lord of the rings 3|return of the king|the return of the king|lord of the rings|lotr
@@ -128,6 +126,29 @@ all quiet on the western front|all quiet on the western front 1930
 mrs. miniver|mrs miniver|misses miniver
 oliver!|oliver|oliver 1968
 the greatest show on earth|greatest show on earth 1952
+Schindler's List|schindlers|shindlers
+The Godfather Part II|godfather part two|the god father 2
+A Beautiful Mind|beautiful mind|beautiful minds
+One Flew Over the Cuckoo's Nest|one flew over the coocoos nest|flew over the cuckoos nest|one flew over the kookoos nest|cuckoo nest|cukoos nest
+Dances with Wolves|dancing with wolves|dances with the wolves|dance with wolves
+Gandhi|ghandi|gahndi
+An American in Paris|american in paris
+The Bridge on the River Kwai|river kwai|bridge over river kwai|bridge on the river quai
+12 Years a Slave|12 years|12 years as a slave
+The Great Ziegfeld|ziegfeld|great ziegfield|the great ziegfield
+Everything Everywhere All at Once|everything all at once|everywhere all at once
+The Lord of the Rings: The Return of the King|lord of the rings 3 return of the king
+Mrs. Miniver|mrs minniver|miss miniver
+Mutiny on the Bounty|mutany on the bounty|the bounty
+Cimarron|cimmaron|cimaron
+Chariots of Fire|chariot of fire
+All Quiet on the Western Front|western front|all quiet on western front
+Slumdog Millionaire|slumdog milionaire
+Midnight Cowboy|midnite cowboy
+The Best Years of Our Lives|best years of our life
+On the Waterfront|waterfront
+Lawrence of Arabia|laurence of arabia|lawrance of arabia
+Shakespeare in Love|shakespear in love
 
 [show]
 the lord of the rings the return of the king|The Lord of the Rings: The Return of the King

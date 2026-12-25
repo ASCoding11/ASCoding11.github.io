@@ -19,3 +19,5 @@ Nothing is saved except the data in sessionStorage `cw-data` (so a reload keeps 
 it) and the school's address in localStorage `cw-school`. The sample student is made up by `sample`. It has its own
 bright look (it doesn't load `site.css`, `pages.css` or `theme.js`). Its `preview.jpg` has WebP copies
 `preview-1280.webp` and `preview-1920.webp`: make them again if the picture is retaken. No ads on this page.
+
+Course names and titles in the slides wrap even with no spaces in them (`overflow-wrap:anywhere` on `.s p` and `.list span`).

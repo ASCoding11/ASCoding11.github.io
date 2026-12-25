@@ -25,3 +25,13 @@ bookmark as copy-the-code only: no drag button or keyboard shortcuts, since ther
 times. `fmtTime` and `fmtDay` share one `Intl.DateTimeFormat` each (`timeF`, `dayF`), which `render()` drops so a change of
 time zone shows. Don't go back to `toLocaleTimeString` there: it builds a new formatter on every call, and was about half
 of the script time of a press.
+
+**Long names (December 2026):** class names and titles come from Canvas and can be very long, or one long string with no
+spaces (`Biology_Honors_Section_004_…`, a link, a file name). Anything that shows one wraps (`overflow-wrap:anywhere`):
+the task rows, today's list, the day list, activities and the figures at the top. A task's title takes up to two lines
+and the line under it (class, due date, sessions) is never cut, so the due date always shows. Try a change with names
+like those on a phone upright and sideways.
+
+**Motion (December 2026):** the session pop-up and the messages at the bottom come in with a fade and small rise (0.2 s,
+`@starting-style`, styles only) and leave at once. Off with reduced motion; a browser without `@starting-style` just
+shows them.

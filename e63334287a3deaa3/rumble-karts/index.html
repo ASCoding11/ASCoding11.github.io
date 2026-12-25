@@ -375,7 +375,7 @@ body.touch #hud:has(~ #results:not([hidden])) #hudBtns{z-index:2;top:auto;bottom
   </div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
 <script src="../autores.js"></script>
 <script src="../modelkit.js"></script>
 <script src="../carkit.js"></script>
@@ -2694,7 +2694,8 @@ let evSeq = 0;
 const MAX_ROOM = 12;
 const Net = {
   online: false, offset: 0, uid: null, db: null, room: null, refs: null, pubT: 0, joinT: 0, roundT: 0,
-  now() { return Date.now() + (this.online ? this.offset : 0); },
+  away: 0, left: 0,   // practice: time spent out of the app, which the round's clock leaves out (it stands still from `left`)
+  now() { return this.online ? Date.now() + this.offset : (this.left || Date.now()) - this.away; },
   send(e) {
     if (!this.online) { e.id = 'L' + (++evSeq); e.t = this.now(); handleEvent(e); return; }
     const ref = this.refs.events.push();
@@ -3250,6 +3251,7 @@ $('#bKeys').addEventListener('click', () => KB.open());
 $('#bKeysMenu').addEventListener('click', () => KB.open());
 addEventListener('keyup', e => keys.delete(e.code));
 addEventListener('blur', () => keys.clear());
+document.addEventListener('visibilitychange', () => { if (document.hidden) Net.left = Net.left || Date.now(); else if (Net.left) { Net.away += Date.now() - Net.left; Net.left = 0; } });
 
 let isTouch = matchMedia('(pointer: coarse)').matches;
 if (isTouch) document.body.classList.add('touch');

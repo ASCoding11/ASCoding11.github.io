@@ -27,6 +27,7 @@ Chasmosaurus
 Allosaurus
 Amargasaurus
 Edmontonia
+Parasaurolophus
 
 [gem]
 Einiosaurus
@@ -98,3 +99,16 @@ Iguanacolossus
 Hypselospinus
 Concavenator
 Rinchenia
+Ceratopsian|ceratopsid
+Pachycephalosaurus|pachy|packycephalosaurus|patchycephalosaurus|pachycephalosaurus spinifer
+Triceratops|trike|tricera|triseratops|three horned dinosaur
+Stegosaurus|stego|steg
+Ankylosaurus|anky|ankylo|ankilosaurus
+Spinosaurus|spino
+Microceratus|microceratops
+Dilophosaurus|frilled dinosaur
+Stygimoloch|stigimoloch
+Styracosaurus|stiracosaurus
+
+[drop]
+pachycephalosaurus spinifer

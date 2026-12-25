@@ -994,7 +994,7 @@ p('pop','Name a Star Wars character','starwarschars');
 p('pop','Name a Star Wars character whose name has a B in it','starwarschars','b');
 p('pop','Name a planet or place in Star Wars','starwarsplaces');
 p('pop','Name a Harry Potter character','hpchars');
-p('pop','Name a Harry Potter character whose name ends in Y','hpchars','y$');
+p('pop','Name a Harry Potter character whose first name or surname ends in Y','hpchars','y$');
 p('pop','Name a Hogwarts teacher or member of staff','hpchars','^(albus dumbledore|severus snape|rubeus hagrid|minerva mcgonagall|remus lupin|dolores umbridge|alastor moody|gilderoy lockhart|quirinus quirrell|horace slughorn|sybill trelawney|filius flitwick|pomona sprout|madam pomfrey|madam hooch|argus filch|professor binns|firenze|godric gryffindor|salazar slytherin|rowena ravenclaw|helga hufflepuff|neville longbottom)$');
 p('pop','Name a spell from Harry Potter','hpspells');
 p('pop','Name something from the wizarding world of Harry Potter','wizardwords');

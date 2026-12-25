@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1B1D21">
 <title>Project Daedalus: a one-stick Bluetooth controller to build</title>
 <meta name="description" content="Build a one-stick Bluetooth game controller in a batch of 30: parts list, wiring, firmware, circuit board, case, real costs and honest trade-offs.">
 <link rel="canonical" href="https://ascoding11.github.io/daedalus/">
@@ -101,7 +102,7 @@
 .wb-bar input[type=range]{width:110px;accent-color:var(--bc)}
 .wb-bar input[type=checkbox]{accent-color:var(--bc)}
 .wb .wbtn{font-family:var(--mono);font-size:12.5px;color:var(--bc);background:none;border:1px solid var(--bl);border-radius:6px;padding:5px 10px;cursor:pointer;min-height:32px}
-.wb .wbtn:hover{border-color:var(--bc)}
+@media (hover:hover) and (pointer:fine){.wb .wbtn:hover{border-color:var(--bc)}}
 .wb .wbtn[disabled]{opacity:.35;cursor:default}
 .wb .wbtn[aria-pressed=true]{background:var(--bc);color:#04202a;border-color:var(--bc)}
 .wb-stage{position:relative;aspect-ratio:16/10.5;background:radial-gradient(120% 90% at 50% 40%,#0e2233 0%,#06101a 70%)}
@@ -134,7 +135,7 @@
 .wb-plan .gh{fill:none;stroke:#2c5674;stroke-width:1.2;stroke-dasharray:5 4}
 .wb-plan .it{cursor:pointer}
 .wb-plan .it>*{fill:rgba(103,217,242,.08);stroke:var(--bc);stroke-width:1.5}
-.wb-plan .it:hover>*,.wb-plan .it:focus>*{fill:rgba(103,217,242,.25)}
+.wb-plan .it:focus>*{fill:rgba(103,217,242,.25)}@media (hover:hover) and (pointer:fine){.wb-plan .it:hover>*{fill:rgba(103,217,242,.25)}}
 .wb-plan .it.sel>*{fill:rgba(240,195,92,.3);stroke:var(--bw);stroke-width:2.2}
 .wb-plan text{font-family:var(--mono);font-size:11px;fill:var(--bd);pointer-events:none}
 .wb-plan .dm{fill:none;stroke:var(--bd);stroke-width:1}
@@ -199,6 +200,7 @@
     <a class="wordmark" href="../">ASCoding</a>
     <nav class="nav" aria-label="Site"><a href="../">Home</a><a href="../play/">Games</a><a href="../projects/">Web Development Projects</a><a href="../productivity/">Productivity</a><a href="../engineering/" aria-current="page">Engineering Projects</a><a href="../marketplace/">Marketplace</a></nav>
   </div>
+  <main>
   <header>
     <p class="crumbs"><a href="../">Home</a> / <a href="../engineering/">Engineering Projects</a> / Project Daedalus</p>
     <p class="kicker">Build plan · hardware, firmware and case</p>
@@ -970,6 +972,8 @@
 <p class="meta">Sources for the figures on this page are the parts' datasheets, the JLCPCB and LCSC sites, the Bluetooth SIG fee schedule, Apple's Accessory Design Guidelines and Microsoft's Bluetooth accessory guidelines, read in November 2026. Prices and rules change: check them again before you order or sell.</p>
 
   </article>
+  </main>
+
   <footer>© 2026 ASCoding · <a href="../about/">About</a> · <a href="../outreach/">Outreach</a> · <a href="../contact/">Contact</a> · <a href="../privacy.html">Privacy policy</a> · <a href="../terms/">Terms</a></footer>
 </div>
 <script>
@@ -1234,7 +1238,7 @@
     function start(){
       if(started)return;started=true;
       if(window.THREE){boot();return}
-      var sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+      var sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';sc.integrity='sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu';sc.crossOrigin='anonymous';
       sc.onload=boot;sc.onerror=function(){note.textContent='The 3D viewer could not be loaded. The steps on the right still work.'};
       document.head.appendChild(sc);
     }

@@ -23,10 +23,12 @@ Spotted pig
 Pig
 Landrace
 Swine
-Miss Piggy
 Chester White
 Razorback
 Tamworth
+Runt
+Large White
+Saddleback
 
 [gem]
 Kunekune
@@ -42,7 +44,7 @@ Meishan
 Boar
 Barrow
 Porker
-Baconer
+Baconer|bacon pig
 Runt
 Weaner
 Feeder pig
@@ -53,8 +55,6 @@ Swallow-bellied Mangalica
 Red Mangalica
 Bisaro
 Alentejano
-Nero Casertano
-Calabrese pig
 Leicoma
 Kele pig
 Min pig
@@ -100,7 +100,6 @@ Torbiscal
 Retinto
 Lampino
 Entrepelado
-Pie Noir du Pays Basque
 German Large White|deutsches edelschwein
 Linderod pig
 Norwegian Landrace
@@ -125,32 +124,66 @@ Malay wild boar
 Hybrid pig
 Iron Age pig
 Berkjala pig
-Kunekune pig|kune kune
-Wild hog
 Lop-eared pig
 Belted pig
 Hairless pig
 Black Hawaiian pig|hawaiian pig
 Pineywoods pig
-Mukota pig
-Sus scrofa
-Pygmy pig
 Red Wattle hog
-Black Berkshire
-Kurobuta
-Iberico pig|iberico
-Pata negra
-Kintoa
-Nero dei Nebrodi
 Suino Nero Lucano
-Cinta pig
-Siena pig
-Duroc Jersey
 Jersey Red
-Ossabaw pig
 Arapawa Island pig
 Guinea Hog|american guinea hog
+Truffle pig|truffle hog
+Show pig
+Gloucestershire Old Spot|gloucester old spot|old spot|old spots
+Mangalica|wooly pig|woolly pig|hairy pig|furry pig|curly haired pig
+Meishan|meishan pig
+Pig|farm pig
+Cumberland|cumberland pig
+Lincolnshire curly-coated pig|lincolnshire curly coat
+Turopolje pig|turopolje
+Deutsche Landrasse|german landrace
+Nero siciliano|black sicilian|nero dei nebrodi
+Gascon pig|gascon
+Cul noir limousin pig|limousin
+Mong Cai pig|mong cai
+Pot-bellied pig|potbelly|pot belly|pot bellied|vietnamese pig|vietnamese potbelly|vietnamese pot bellied|miniature pig|lon i|swine miniature
+Teacup pig|mini|teacup|minipig|micropig|american mini pig
+Wild pig|feral swine|wild swine|wild hog
+Razorback|arkansas razorback
+Wild boar|russian boar|sus scrofa
+Piglet|baby pig
+Sow|mother pig|female pig|mama pig
+Cinta Senese PDO|cinta pig|siena pig
+Yorkshire|yorkshire pig|yorkshire swine
+Kunekune|kunekune pig
+Iberian pig|black iberian pig|iberico pig|iberico|pata negra
+Swabian-Hall|swabian hall swine
+Jinhua|jinhua pigs|jinhua sow|liangtouwu pigs
+Casertana|nero casertano
+Apulo-Calabrese|calabrese pig
+Mukota|mukota pig
+Welsh pig|welsh
+Duroc|duroc jersey|duroc italiana
+Large White|large white italiana
+Ossabaw Island hog|ossabaw pig
+Berkshire|black berkshire|kurobuta
+Pygmy hog|pygmy pig
+Basque pig|kintoa|pie noir du pays basque
+Landrace|landrace pig|landrace pigs
+Cinta Senese PDO|cinta senese|cinta
 
 [drop]
 chinook salmon
 philippine porcupine
+vietnamese pot bellied
+yorkshire pig
+black iberian pig
+swabian hall swine
+jinhua pigs
+welsh
+duroc italiana
+large white italiana
+Danish Landrace|landrace pigs
+Danish Landrace|landrace pig

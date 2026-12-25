@@ -35,6 +35,62 @@ espresso machine
 garbage disposal
 deep fryer
 --- 30
+washing machine
+range hood
+ninja
+panini press
+nespresso
+milk frother
+mini fridge
+gas stove
+barbecue
+food steamer
+coffee grinder
+hot plate
+range
+electric knife
+meat grinder
+pasta maker
+dryer
+rotisserie
+scale
+donut maker
+yogurt maker
+Smoothie maker
+Wine fridge
+nutribullet
+vitamix
+pizza oven
+hob
+cotton candy machine
+slushie machine
+water dispenser
+electric skillet
+smoker
+Salad spinner
+egg cooker
+convection oven
+double oven
+electric stove
+induction cooktop
+Water filter
+crepe maker
+Kitchen timer
+chest freezer
+french press
+slicer
+fan
+knife sharpener
+electric grill
+tea maker
+hot water dispenser
+AGA cooker
+thermomix
+Soup maker
+tortilla maker
+wood-burning stove
+Citrus juicer
+electric water boiler
 
 [gem]
 sous vide
@@ -81,7 +137,6 @@ Big Green Egg
 Weber grill|weber
 Kamado Joe
 Ooni
-Anova
 Joule
 Excalibur dehydrator
 FoodSaver
@@ -143,9 +198,8 @@ Single serve coffee maker
 Bean to cup machine
 Water cooler
 Ice crusher
-Ice shaver
 Beverage fridge|beverage cooler
-Wine fridge|wine cooler
+Wine fridge|wine cooler|wine chiller|wine refrigerator
 Kegerator
 Beer fridge
 Side by side fridge
@@ -164,8 +218,7 @@ Wall oven
 Range cooker
 Cooker|electric cooker|gas cooker
 Ceramic hob
-Gas hob
-Induction hob
+Gas hob|gas hobs
 Downdraft vent
 Extractor fan|cooker hood
 Microwave drawer
@@ -181,7 +234,7 @@ Omelette maker|omelet maker
 Pie maker
 Cupcake maker
 Churro maker
-Electric fondue pot
+Electric fondue pot|fondue pot|fondue set|fondue maker
 Electric hot pot
 Electric wok
 Electric pressure cooker
@@ -189,19 +242,18 @@ Air fryer oven
 Kettle corn popper
 Chocolate tempering machine
 Chocolate melter
-Butter maker
+Butter maker|butter churn
 Frozen yogurt maker
 Soft serve machine
 Gelato maker
 Granita machine
-Smoothie maker
-Citrus juicer|citrus press
-Centrifugal juicer
+Smoothie maker|smoothie machine
+Citrus juicer|citrus press|centrifugal juicer|lemon squeezer|orange squeezer|lemon juicer
 Wheatgrass juicer
 Electric can opener
 Electric pepper mill|electric salt and pepper grinder
 Stick blender|hand blender
-Mini chopper|food chopper
+Mini chopper|food chopper|vegetable chopper|electric chopper|onion chopper
 Dough mixer
 Dough sheeter
 Pasta roller
@@ -214,7 +266,7 @@ Rice washer
 Mochi maker
 Takoyaki maker
 Variable temperature kettle
-Hot water urn
+Hot water urn|tea urn|urn|coffee urn
 Cappuccino machine
 Pour over machine
 Four slice toaster
@@ -226,8 +278,8 @@ Bagel toaster
 Popsicle maker
 Slush machine
 Frozen drink machine
-Hot chocolate maker
-Milkshake maker
+Hot chocolate maker|hot chocolate machine
+Milkshake maker|milkshake machine
 Coffee machine
 Tea kettle
 Gas range
@@ -243,5 +295,182 @@ Waffle iron
 Stroopwafel iron
 Krumkake iron
 Rosette iron
-Hot water dispenser
+Hot water dispenser|instant hot water dispenser|boiling water tap|quooker|hot tap|instant hot water tap|boiling tap
 Ice dispenser
+Cuisinart
+Tassimo
+Dolce Gusto|nescafe dolce gusto
+Water filter|brita|water purifier|brita filter
+Kitchen timer|timer|egg timer
+Steriliser|bottle steriliser|sterilizer|bottle sterilizer|baby bottle steriliser
+Boiler|combi boiler
+Actifry|tefal actifry
+Salad spinner
+kettle|jug kettle|plug in kettle|stove top kettle|electric tea kettle|electric kettles|kettel|water kettle|hot water kettle
+coffee maker|percolating coffee maker|coffee makers|coffe maker|coffee brewer|coffee percolator machine|coffe machine|drip coffee machine
+pasta maker|pasta cooker|noodle maker|pasta press
+induction cooktop|portable induction cooktop|induction hob
+hot plate|portable hob
+grill|disposable grill|george foreman|george foreman grills|george forman grill|george forman
+pizza oven|pizza maker
+slicer|slicing machine|food slicer|bread slicer
+snow cone machine|snow cone maker|shaved ice maker|ice shaver
+nutribullet|magic bullet blender|bullet|bullet blender|nutri bullet|nutra bullet
+sous vide|anova
+coffee grinder|blade grinder|propeller grinder|burr grinder|grinder
+egg cooker|egg boiler|egg maker|electric egg cooker|egg poacher
+range hood|stove hood|exhaust hood|extractor hood|kitchen hood|hood|exhaust fan|vent|oven hood|extracter fan|stove fan|stove vent
+roaster oven|roaster
+tandoor|tandoor oven
+ice cream maker|ice cream machine|ice cream churn
+hand mixer|electric whisk|electric hand mixer|handheld mixer|hand held mixer|electric beater|electric beaters
+mixer|cake mixer|beater|beaters|mixers|food mixer|electric cake mixer|kitchen mixer|kitchen aid mixer|dough maker
+ninja|ninja blender|ninja air fryer|ninja foodie
+popcorn maker|air popper|popcorn air popper|pop corn maker
+dryer|tumble dryer|clothes dryer|tumble drier|drier
+meat grinder|mincer|mincing machine|meat mincing machine
+pancake machine|pancake maker|electric pancake maker
+donut maker|doughnut maker|donut machine|doughnut machine
+oven|gas oven|electric oven|built in oven|cooking oven
+AGA cooker|aga
+rotisserie|rotisserie oven
+tortilla maker|tortilla press
+scale|kitchen scale|food scale|weighing scales|scales|kitchen scales|weighing scale|food scales|digital scales
+cotton candy machine|candy floss machine|candy floss maker|cotton candy maker|candyfloss machine|candyfloss maker
+slushie machine|slushy machine|slushie maker|slushy maker|slurpee machine|slush maker
+electric skillet|electric frying pan|electric fry pan
+instant pot|multicooker|multi cooker|instapot|insta pot|pressure cookers|instant pots
+hot dog roller|hot dog maker|hot dog cooker|hot dog machine|hotdog maker
+refrigerator|ice box|icebox|fridge freezer|frige|refridgerator|refrigirator|refridgerater|frigerator|refridge|american fridge|double door fridge|fridge and freezer
+toaster oven|toaster grill|tabletop oven|toster oven
+spiral slicer|spiralizer|electric spiralizer|spiraliser
+juicer|orange juicer|juice maker|juice machine|juice extractor|juice blender|juicers|juice press
+knife sharpener|electric knife sharpener
+baby bottle warmer|bottle warmer
+electric water boiler|water boiler
+tea maker|teasmade|teas made
+microwave|micro wave|mircowave|mikrowave|microwave ovens|microwve|nuker|micro
+dishwasher|dish washer|dishwacher|dish washing machine
+toaster|toster|bread toaster|toaster machine
+blender|blendor|blender machine|smoothie blender|food blender
+air fryer|air frier|airfrier|air fryer machine|air friar
+stove|gas cooktop|stoves|stove top|cooker top|oven top
+gas stove|gas hob cooker|gas stove top
+espresso machine|expresso machine|expresso maker|espresso|coffee espresso machine
+panini press|toastie machine|sandwich toaster|toasty maker|grilled cheese maker|toasted sandwich maker|sandwich grill|toastie press
+food steamer|steam cooker|electric steamer|veg steamer
+garbage disposal|garburator|garbage disposal unit|food waste disposer|garbage disposer|sink disposal|food disposal|garbage dispenser
+trash compactor|garbage compactor|compactor|trash compacter
+thermomix|bimby
+waffle maker|waffle makers|waffle press|waffle cooker
+bread maker|bread making machine|bread machines|break maker
+crock pot|croc pot|crockpots|slow cookers|crock pots
+rice cooker|rice maker|rice cookers|rice machine
+food processor|food proccessor|food processer|food processors|food prosessor|foodprocessor
+deep fryer|deep frier|fryers|deep fat frier|fat fryer|fry daddy|electric deep fryer
+freezer|freezers|ice cream freezer|frezer
+can opener|electric tin opener|can opener electric
+ice maker|ice cube maker|ice cube machine|ice makers
+soda stream|soda streams|soda stream machine
+milk frother|milk steamer|milk foamer
+washing machine|clothes washer|laundry washing machine
+griddle|electric griddles|hot griddle
+yogurt maker|yoghurt machine|yogurt machine
+water dispenser|water machine|water cooler machine
+vacuum sealer|vacuum packer|food saver
+mini fridge|small fridge|bar fridge
+convection oven|fan oven
+barbecue|outdoor bbq|bbq smoker
+hob|electric hob|hobs
+quesadilla maker|taco maker
+crepe maker|crepe machine|crepe pan electric
+Soup maker|soup machine
+food dehydrator|jerky maker|food dryer
+
+[drop]
+beehive oven|coke oven
+oxford symposium on food and cookery
+makers diet
+cookery
+outdoor cookery
+grilled egg
+mixed grill
+indirect grilling
+grilling
+feast of ovens
+branding iron
+trouser press
+tie press
+baza outdoor oven
+paulino outdoor oven
+won pat outdoor oven
+convicts bread oven
+egyptian egg oven
+orchard heater
+grate heater
+foot stove
+hobo stove
+hexamine stove
+gi pocket stove
+tommy cooker
+masonry heater
+pellet stove
+kang bed stove
+latrobe stove
+swedish log stove
+clean burning stove
+outdoor wood fired boiler
+fire iron
+earth oven
+pit barbecue
+pot boiler
+sewing machine
+vacuum
+paper towel dispenser
+plastic wrap dispenser
+pump dispenser
+sugar dispenser
+syrup dispenser
+soap dispenser
+oil dispenser
+avocado slicer
+pastry blender
+patty press
+picnic cooler
+soft cooler
+vacuum oven
+major appliance
+small appliance
+home appliance
+dishmaker
+mcdonalds ice cream machine
+cast iron
+dutch oven
+barrel barbecue
+bamboo stove
+favorite stove
+domestic electric refrigerator
+cheese slicer
+pizza slicer
+jug kettle
+plug in kettle
+stove top kettle
+percolating coffee maker
+pasta cooker
+portable induction cooktop
+portable hob
+disposable grill
+pizza maker
+slicing machine
+snow cone maker
+shaved ice maker
+magic bullet blender
+milkshake machine
+blade grinder
+burr grinder
+instant hot water dispenser
+egg boiler
+stove hood
+exhaust hood
+roaster
+tandoor oven

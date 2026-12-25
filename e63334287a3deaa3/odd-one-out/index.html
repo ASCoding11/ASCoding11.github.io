@@ -242,6 +242,7 @@ body.touch #room::placeholder{font-size:.84em}
 #touch{position:absolute;inset:0;pointer-events:none;z-index:1}
 #tLook{position:absolute;inset:0;pointer-events:auto;touch-action:none}
 #stick{position:absolute;left:calc(22px + env(safe-area-inset-left,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));width:124px;height:124px;border-radius:50%;background:rgba(23,26,46,.22);border:2.5px solid rgba(255,255,255,.75);box-shadow:0 0 0 1.5px rgba(23,26,46,.35);pointer-events:auto;touch-action:none}
+#stick::before{content:'';position:absolute;inset:-26px;border-radius:50%}   /* a thumb that lands beside it still counts */
 #stick i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(255,255,255,.78);border:2.5px solid var(--ink)}
 #tbtns{position:absolute;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(3,58px);grid-auto-rows:58px;gap:10px;pointer-events:none;direction:rtl}
 #tbtns button{direction:ltr;width:58px;height:58px;border-radius:50%;border:2.5px solid var(--ink);background:rgba(255,248,236,.9);font-weight:900;font-size:11px;line-height:1.05;box-shadow:0 3px 0 var(--ink);touch-action:none;padding:0;pointer-events:auto}
@@ -250,7 +251,7 @@ body.touch #room::placeholder{font-size:.84em}
 #tbtns button.on{background:var(--sun);color:var(--ink)}
 #tbtns button.gone{visibility:hidden;pointer-events:none}
 #tTop{position:absolute;right:calc(12px + env(safe-area-inset-right,0px));top:calc(64px + env(safe-area-inset-top,0px));display:flex;flex-direction:column;align-items:flex-end;gap:7px;pointer-events:auto}
-#tTop button{font-weight:900;font-size:12px;border:2.5px solid var(--ink);border-radius:11px;background:rgba(255,248,236,.92);padding:6px 10px;box-shadow:0 2px 0 var(--ink)}
+#tTop button{font-weight:900;font-size:12px;border:2.5px solid var(--ink);border-radius:11px;background:rgba(255,248,236,.92);padding:6px 11px;min-width:44px;min-height:40px;box-shadow:0 2px 0 var(--ink)}
 #tTop #tReady{background:var(--prop);color:#fff}
 body.touch #readyBtn{display:none!important}
 
@@ -306,6 +307,7 @@ body.touch #banner span{font-size:14px}
   body.touch #status{right:calc(232px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px))}
   body.touch #status .hpbar{width:140px;margin-left:auto}
 }
+@media (max-width:400px){.roomrow{flex-wrap:wrap}.roomrow .field{flex:1 1 100%}.roomrow .btn{flex:1}}   /* small phones: the room code gets a line of its own, so all of it shows */
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="odd-one-out" defer></script>
 <script src="/e63334287a3deaa3/elo.js" data-game="odd-one-out" defer></script>
@@ -346,7 +348,7 @@ body.touch #banner span{font-size:14px}
   <section id="lobby" class="card" hidden>
     <div class="row" style="justify-content:space-between;align-items:flex-start;flex-wrap:nowrap">
       <div style="min-width:0"><h2 id="lobbyTitle">Lobby</h2><p class="code" id="lobbyCode"></p></div>
-      <button class="btn sm alt" id="lobbyMin" type="button">Hide</button>
+      <span style="display:flex;gap:6px;align-items:center"><kbd data-pad-key="view" hidden></kbd><button class="btn sm alt" id="lobbyMin" type="button">Hide</button></span>
     </div>
     <div class="row rdrow" id="rdRow" hidden>
       <button class="btn" id="lobbyReady" type="button" aria-pressed="false" aria-keyshortcuts="Enter" title="Press Enter to ready up">Ready</button>
@@ -471,6 +473,7 @@ body.touch #banner span{font-size:14px}
         <button class="btn red" id="leave" type="button">Leave</button>
       </div>
       <p class="msg" id="inviteMsg"></p>
+      <div data-pad-list hidden></div>
       <label class="setting"><span>Look speed</span><input type="range" id="sens2" min="0.2" max="3" step="0.05"></label>
       <label class="setting"><span>Invert look up/down</span><input type="checkbox" id="invY2"></label>
       <label class="setting"><span>Volume</span><input type="range" id="vol2" min="0" max="1" step="0.05"></label>
@@ -494,9 +497,10 @@ body.touch #banner span{font-size:14px}
   </section>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
 <script src="../autores.js"></script>
 <script src="../keybinds.js"></script>
+<script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
 <script src="../netsmooth.js"></script>
 <script src="../events.js"></script>
 <script src="../chromaflage/shapes.js"></script> <!-- the shape maker shared with Chromaflage -->
@@ -3810,7 +3814,7 @@ const G={
   hostUid:null,he:0,maxHe:0,lastRS:null,rsSeen:'',joinedAt:0,intentUnlock:false,hfSeen:{},boardHeld:false,
 };
 const MAG=25,DMG=12,FIRE_CD=.11,RELOAD=1.7,TF_CD=3,TF_RANGE=7;
-function now(){return G.mode==='online'?Net.now():Date.now()+(G.tOff||0)}
+function now(){return G.mode==='online'?Net.now():G.paused&&pausedAt?pausedAt:Date.now()+(G.tOff||0)}   // paused in practice: the clock on screen stands still too
 function myId(){return G.mode==='online'?Net.uid:'me'}
 function roleOf(id,rs){
   rs=rs||G.rs;if(!rs||rs.ph==='lobby')return 'free';
@@ -3968,7 +3972,7 @@ function onPhase(rs,newId){
   else if(rs.ph==='hide'){
     if(newId){clearFx();resetMine(false);if(me)placeMe(rs,false);if(G.mode==='practice')practiceRoundStart(rs)}
     if(r==='hunter'){if(!touchUI)banner('YOU\'RE A HUNTER','You\'re locked in while the props hide',3,'hunt');sfx('lock')}
-    else if(r==='prop')banner('YOU\'RE A PROP',(touchUI?'Aim at something and tap Become':'Aim at something and click')+' to turn into it. Then hide!',3.2,'prop');
+    else if(r==='prop')banner('YOU\'RE A PROP',PAD.on?LT('Aim at something and press {k} to turn into it. Then hide!',{k:PAD.name('rt')}):(touchUI?'Aim at something and tap Become':'Aim at something and click')+' to turn into it. Then hide!',3.2,'prop');
     else banner('ROUND '+rs.rn,'You\'ll join the next round',2.4);
     sfx('ui');Music.mood='calm';
   }else if(rs.ph==='hunt'){
@@ -4610,20 +4614,21 @@ function updateHud(){
   // crosshair and target
   const showXh=alive&&ph!=='end'&&ph!=='over'&&!G.paused;setHidden('xh',!showXh);
   if(showXh)setClass('xh',role==='hunter'?(G.aim?'':''):('dot'+(G.target?' target':'')));
+  const K=id=>'<kbd>'+esc(PAD.on&&PAD_FOR[id]?PAD.name(PAD_FOR[id]):keyName(id))+'</kbd>';   // the key, or the controller's button
   const tg=alive&&isProp()&&G.target&&!G.paused;setHidden('tgt',!tg);
-  if(tg){const s=(touchUI?'Become: ':'<kbd>'+esc(keyName('transform'))+'</kbd> become: ')+esc(LT(G.target.t.name).toLowerCase())+(G.tfCd>0?' (in '+Math.ceil(G.tfCd)+'s)':'');if(hudCache.tgt!==s){hudCache.tgt=s;$('tgt').innerHTML=s}}
+  if(tg){const s=(touchUI?'Become: ':K('transform')+' become: ')+esc(LT(G.target.t.name).toLowerCase())+(G.tfCd>0?' (in '+Math.ceil(G.tfCd)+'s)':'');if(hudCache.tgt!==s){hudCache.tgt=s;$('tgt').innerHTML=s}}
   // hints
-  let hint='';const K=id=>'<kbd>'+esc(keyName(id))+'</kbd>';
+  let hint='';
   if(ph==='end'||ph==='over')hint='';
   else if(role==='hunter')hint=ph==='hunt'?'<span>'+K('fire')+' shoot</span><span>'+K('aim')+' aim</span><span>'+K('reload')+' reload</span><span>'+K('board')+' scores</span>':'<span>Wait for the doors to open</span><span>'+K('board')+' scores</span>';
-  else if(role==='prop'||role==='free')hint='<span>'+K('transform')+' become</span><span class="'+(G.lock?'on':'')+'">'+K('lock')+' lock rotation</span><span>'+K('rotL')+' '+K('rotR')+' turn</span><span>'+K('align')+' line up</span><span>'+K('jump')+' jump</span>'+(WD?WD.hint():'')+(G.mode==='practice'&&ph==='hide'?'<span><kbd>Enter</kbd> I\'m hidden</span>':'')+(G.mode==='online'&&ph==='lobby'&&rs&&rs.lr?'<span><kbd>Enter</kbd> '+(isReady(Net.uid,rs)?'not ready':'ready')+'</span>':'');
+  else if(role==='prop'||role==='free')hint='<span>'+K('transform')+' become</span><span class="'+(G.lock?'on':'')+'">'+K('lock')+' lock rotation</span><span>'+K('rotL')+' '+K('rotR')+' turn</span><span>'+K('align')+' line up</span><span>'+K('jump')+' jump</span>'+(WD?WD.hint():'')+(G.mode==='practice'&&ph==='hide'?'<span><kbd>'+(PAD.on?PAD.name('y'):'Enter')+'</kbd> I\'m hidden</span>':'')+(G.mode==='online'&&ph==='lobby'&&rs&&rs.lr?'<span><kbd>Enter</kbd> '+(isReady(Net.uid,rs)?'not ready':'ready')+'</span>':'');
   else hint='<span>'+K('specPrev')+' '+K('specNext')+' watch someone else</span><span>'+K('board')+' scores</span>';
-  if(G.mode==='practice'&&ph==='hide'&&role==='hunter')hint+='<span><kbd>Enter</kbd> skip the wait</span>';
+  if(G.mode==='practice'&&ph==='hide'&&role==='hunter')hint+='<span><kbd>'+(PAD.on?PAD.name('y'):'Enter')+'</kbd> skip the wait</span>';
   if(hudCache.hint!==hint){hudCache.hint=hint;$('hint').innerHTML=hint}
   // watching
   const watching=(role==='out'||role==='dead'||role==='spec')&&ph!=='end'&&ph!=='over'&&ph!=='lobby';
-  setHidden('spec',!watching);if(watching){const t=specTarget();setText('spec',LT((role==='spec'?'Round in progress: you\'ll play next round. ':'')+(t?'Watching {n}'+(touchUI?' · tap Next':' · ← → to switch'):'Nobody left to watch'),{n:t?t.name:''}))}
-  const needLock=!touchUI&&!G.paused&&!document.pointerLockElement&&ph!=='end'&&ph!=='over'&&$('board').hidden&&!KB.busy();
+  setHidden('spec',!watching);if(watching){const t=specTarget();setText('spec',LT((role==='spec'?'Round in progress: you\'ll play next round. ':'')+(t?'Watching {n}'+(PAD.on?'':touchUI?' · tap Next':' · ← → to switch'):'Nobody left to watch'),{n:t?t.name:''}))}
+  const needLock=!touchUI&&!PAD.on&&!G.paused&&!document.pointerLockElement&&ph!=='end'&&ph!=='over'&&$('board').hidden&&!KB.busy();
   setHidden('lockHint',!needLock);
   // lobby panel
   setHidden('lobby',!(G.mode==='online'&&rs&&ph==='lobby'));
@@ -4766,9 +4771,11 @@ function toMenu(){
   setupAttract();showAd('adMenu');
 }
 let pausedAt=0,pauseShownAt=0;
+// a phone that leaves the app comes back to the pause menu, so a call never costs a solo game (online never pauses)
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&matchMedia('(pointer:coarse)').matches&&G.mode==='practice')showPause()});
 function showPause(){
   if(G.mode==='menu'||G.paused||!$('end').hidden)return;
-  G.paused=true;pausedAt=now();pauseShownAt=performance.now();
+  pausedAt=now();G.paused=true;pauseShownAt=performance.now();
   $('pause').hidden=false;$('copyInvite').hidden=!(G.mode==='online'&&!Net.isPublic);$('toLobby').hidden=!(G.mode==='online'&&G.host&&G.rs&&G.rs.ph!=='lobby');
   $('pauseSub').textContent=G.mode==='practice'?(G.pmode==='hunt'?'Hunt practice':'Hide practice')+' · '+MAPS[mapIdx].name+' · the clock is stopped':(Net.isPublic?'Public lobby':'Room '+Net.room)+' · '+MAPS[mapIdx].name+' · the round keeps going';
   $('inviteMsg').textContent='';$('sens2').value=sens;$('vol2').value=volume;$('volMu2').value=volMu;$('invY2').checked=invY;
@@ -4779,7 +4786,7 @@ function resume(){
   if(G.mode==='practice'&&G.rs){const d=now()-pausedAt;G.rs.t0+=d;G.pingTimes=G.pingTimes.map(t=>t+d)}
   requestLock();
 }
-function requestLock(){if(touchUI||document.pointerLockElement||KB.busy())return;try{const p=canvas.requestPointerLock();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+function requestLock(){if(touchUI||PAD.on||document.pointerLockElement||KB.busy())return;try{const p=canvas.requestPointerLock();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
 function saveProfile(){myName=cleanName($('name').value);store.set('name',myName)}
 
 // =====================================================================
@@ -4803,7 +4810,7 @@ function showAd(id){
 //  Main loop
 // =====================================================================
 let last=performance.now();
-function frame(t){const raw=Math.max(0,(t-last)/1000),dt=Math.min(.05,raw);last=t;try{if(!G.halt){step(dt);if(raw<.25)probeGfx(raw)}}catch(err){console.error(err)}requestAnimationFrame(frame)}
+function frame(t){const raw=Math.max(0,(t-last)/1000),dt=Math.min(.05,raw);last=t;PAD.poll();try{if(!G.halt){step(dt);if(raw<.25)probeGfx(raw)}}catch(err){console.error(err)}requestAnimationFrame(frame)}
 function roundTimers(dt){
   G.shootCd=Math.max(0,G.shootCd-dt);G.tfCd=Math.max(0,G.tfCd-dt);G.spread=Math.max(0,G.spread-dt*.08);
   if(G.reloadT>0){G.reloadT-=dt;if(G.reloadT<=0){G.reloadT=0;G.ammo=MAG;hudDirty()}}
@@ -4881,7 +4888,7 @@ addEventListener('keydown',ev=>{
   pressAction(c);
 });
 addEventListener('keyup',ev=>{keys[ev.code]=false});
-addEventListener('blur',()=>{for(const k in keys)keys[k]=false;for(const k in tAct)tAct[k]=false});
+Controls.letGo(()=>{for(const k in keys)keys[k]=false;for(const k in tAct)tAct[k]=false});
 document.addEventListener('pointerlockchange',()=>{
   if(document.pointerLockElement)return;
   for(const k in keys)keys[k]=false;
@@ -4900,6 +4907,33 @@ document.addEventListener('mouseup',ev=>{keys['Mouse'+ev.button]=false});
 document.addEventListener('contextmenu',ev=>{if(G.mode!=='menu')ev.preventDefault()});
 canvas.addEventListener('click',()=>{initAudio();if(G.mode!=='menu'&&!document.pointerLockElement&&!touchUI&&!G.paused)requestLock()});
 $('hud').addEventListener('click',()=>{if(G.mode!=='menu'&&!document.pointerLockElement&&!touchUI&&!G.paused&&$('end').hidden)requestLock()});
+// ---------- controllers (../controls.js): the sticks and buttons feed the same places as the touch ones ----------
+// One button does its nearest job in each role: as a prop, as a hunter, or watching. In the online lobby you can walk about, so
+// View hands the stick to the lobby panel, and B hands it back.
+const PAD_FOR={transform:'rt',fire:'rt',lock:'lt',aim:'lt',align:'x',reload:'x',rotL:'lb',rotR:'rb',specPrev:'lb',specNext:'rb',jump:'a',board:'view'};
+let padLobby=false;
+const PAD=Controls.pad({
+  playing:()=>G.mode!=='menu'&&!G.paused&&$('end').hidden&&!KB.busy()&&!(padLobby&&!$('lobby').hidden),
+  move:(x,y)=>{touch.x=x;touch.y=y;touch.on=!!(x||y)},
+  look:(x,y,dt)=>{const z=(G.aim?.55:1)*sens*dt;camYaw-=x*3.4*z;camPitch=clamp(camPitch-(invY?-1:1)*y*2.3*z,-1.3,1)},
+  buttons:{rt:'main',lt:'second',x:'third',a:'jump',lb:'left',rb:'right',y:'ready',view:'board',up:'taunt'},
+  labels:{main:'Become, or shoot',second:'Lock rotation, or aim',third:'Line up, or reload',jump:'Jump',left:'Turn left',right:'Turn right',ready:'Ready, or skip the wait',board:'Scores, or the lobby panel'},
+  press:(a,on)=>{
+    if(on)initAudio();
+    const r=T_ROLE(),hold={main:r==='h'&&'fire',second:r==='h'&&'aim',jump:'jump',left:r==='p'&&'rotL',right:r==='p'&&'rotR',board:'board'}[a];
+    if(!on){if(a==='main')tAct.fire=false;else if(a==='second')tAct.aim=false;else if(a==='left')tAct.rotL=false;else if(a==='right')tAct.rotR=false;else if(hold)tAct[hold]=false;return}
+    if(a==='board'&&!$('lobby').hidden){padLobby=true;return}
+    if(hold)tAct[hold]=true;
+    if(a==='ready'){if(G.mode==='online')toggleReady();else practiceReady()}
+    else if(r==='s'){if(a==='main'||a==='right'||a==='jump')cycleSpec(1);else if(a==='left')cycleSpec(-1)}
+    else if(r==='h'){if(a==='main')fire();else if(a==='third')startReload()}
+    else if(a==='main')doTransform();else if(a==='second')toggleLock();else if(a==='third')alignMe();else if(a==='taunt'&&WD)WD.taunt();
+  },
+  pause:()=>showPause(),
+  resume:()=>{if(padLobby){padLobby=false;return}if(!KB.busy())resume()},
+  first:'#resume,#again,#lobbyReady,#lobbyStart,#quick',
+  change:on=>{padLobby=false;hudDirty();if(on&&document.pointerLockElement){G.intentUnlock=true;document.exitPointerLock();setTimeout(()=>G.intentUnlock=false,300)}}
+});
 // ---------- touch: stick, drag to look, buttons ----------
 function setTouchUI(on){touchUI=on;document.body.classList.toggle('touch',on);$('touchNote').hidden=!on;if(G.mode!=='menu')$('touch').hidden=!on}
 addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&!touchUI)setTouchUI(true)},true);

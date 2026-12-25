@@ -32,10 +32,6 @@ siemens
 angstrom
 torr
 
-[lure]
-
-[deep]
-
 [gem]
 # Real ones a few players will know: the MIT student's body length, the atom-mass unit named
 # after John Dalton, the radiation units named after Marie Curie and Wilhelm Roentgen, Galileo's unit of
@@ -859,3 +855,7 @@ zettaelectronvolt
 yottaelectronvolt
 ronnaelectronvolt
 quettaelectronvolt
+degree celsius
+degree fahrenheit
+kelvin degrees
+cycles per second

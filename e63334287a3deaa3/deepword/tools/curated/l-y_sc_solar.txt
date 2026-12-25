@@ -35,6 +35,36 @@ lamp
 Christmas lights
 robot
 --- 30
+Electric car
+TV
+refrigerator
+air conditioner
+laptop
+clock
+flower
+tree
+grass
+speaker
+train
+bus
+stove
+doorbell
+tablet
+heater
+bicycle
+scooter
+Washing machine
+Garden
+farm
+Truck
+lawn mower
+sunflower
+drone
+camper van
+tent
+office building
+traffic light
+Light bulb
 
 [gem]
 parking meter
@@ -71,7 +101,7 @@ InSight lander
 Phoenix lander
 Sojourner|mars pathfinder
 Zhurong rover
-Yutu rover
+Yutu rover|chinese moon rover
 Lunar Reconnaissance Orbiter
 Psyche spacecraft
 Lucy spacecraft
@@ -112,7 +142,7 @@ Solar Challenger
 Gossamer Penguin
 Sunseeker plane
 solar plane|solar airplane
-solar airship
+solar airship|airship|zeppelin
 solar car|solar race car
 World Solar Challenge cars
 Sunraycer
@@ -127,9 +157,8 @@ Fisker Karma
 PlanetSolar|turanor planetsolar
 solar ferry|aditya ferry
 solar train|byron bay solar train
-solar rickshaw
 solar bike|solar e bike
-solar wheelchair
+solar wheelchair|wheelchair|electric wheelchair
 solar tricycle
 solar sailboat
 robot lawn mower
@@ -141,12 +170,12 @@ Garmin Instinct Solar
 Garmin Fenix Solar
 TI 30 calculator
 Logitech K750 keyboard
-Samsung SolarCell remote|solar remote control
+Samsung SolarCell remote|solar remote control|remote control|tv remote|remote
 Samsung Blue Earth phone
 solar alarm clock
 Luci lantern
 solar spotlight
-solar floodlight
+solar floodlight|flood light|floodlight|flood lights
 solar wall light
 solar step lights
 deck lights
@@ -159,21 +188,21 @@ solar stake lights
 solar mushroom lights
 solar firefly lights
 solar butterfly ornaments
-solar hula dancer|solar bobblehead
+solar hula dancer|solar bobblehead|hula girl|hula dancer
 solar grasshopper toy
 solar car kit
-model solar airplane
-solar balloon
+model solar airplane|toy plane|toy airplane
+solar balloon|solar hot air balloon
 radiometer|crookes radiometer
 solar fountain pump|solar fountain
 solar pond aerator
 Solar Breeze pool skimmer|solar pool skimmer
 solar pool ionizer
 solar ice maker
-solar freezer
+solar freezer|freezer
 solar deer feeder
 solar trail camera
-solar animal repeller
+solar animal repeller|pest repeller|animal repeller|cat repeller|deer repeller
 solar food dehydrator|solar dryer
 solar kiln
 salt evaporation pond|sea salt pans
@@ -200,8 +229,7 @@ solar roof|solar shingles|tesla solar roof
 Powerwall
 solar cell tower|cell tower
 solar repeater
-solar bench|smart bench
-BigBelly bin|solar trash can
+solar bench|smart bench|bench
 solar road studs|cats eyes
 radar speed sign
 variable message sign
@@ -217,16 +245,11 @@ seismometer
 river gauge
 tide gauge
 ocean buoy
-solar irrigation pump
+solar irrigation pump|irrigation pump
 solar milk chiller
 grain mill
 solar sterilizer
-solar tablet
-solar mobile phone
-solar charger
-solar battery bank
 solar boat charger
-solar water purifier
 cyanobacteria
 phytoplankton
 seaweed
@@ -248,10 +271,7 @@ green hydra
 snake
 turtle
 tortoise
-crocodile
-alligator
 iguana
-butterfly
 water cycle
 wind
 weather
@@ -291,7 +311,7 @@ hot tub
 cattle water trough
 livestock waterer
 fish pond
-aquarium pump
+aquarium pump|fish tank pump|fish tank filter
 pond fountain
 waterfall pump
 garden lights
@@ -321,3 +341,162 @@ garage light
 shed light
 landscape lighting
 pathway markers
+Electric car|ev|electric vehicle|electric cars
+Tram|streetcar|trolley car
+Truck|lorry|semi truck
+Motorcycle|motorbike|electric motorcycle
+Electric boat|solar boat
+School bus
+Go-kart|go kart
+Mobility scooter
+Washing machine|washer
+Dishwasher
+Microwave
+Toaster
+Kettle|electric kettle
+Coffee maker|coffee machine
+Vacuum cleaner|vacuum|hoover
+Clothes dryer|dryer|tumble dryer
+Hair dryer|hairdryer
+Printer
+Projector
+Game console|video game console
+Computer mouse|mouse|wireless mouse
+E-reader|kindle|ebook reader
+Music player|mp3 player|ipod
+Walkie-talkie|walkie talkies
+Headlamp|head torch
+Bike light|bicycle light|bike lights
+Smoke detector|smoke alarm|fire alarm
+Siren|tornado siren|warning siren
+Heat pump
+Toilet|public toilet|composting toilet
+Vending machine
+ATM|cash machine
+Stop sign|flashing stop sign
+Ferris wheel|pacific wheel|big wheel
+Hotel
+Restaurant
+Museum
+Mobile home|trailer
+Space probe|probe
+Moon rover|lunar rover|lunokhod
+WALL-E|walle
+Christmas decorations|christmas inflatables|holiday decorations
+Rainbow maker|solar rainbow maker|crystal spinner
+Toy train|solar train set
+RC car|remote control car
+Garden|gardens
+Forest|the forest|woods
+Vegetables|vegetable
+Fruit|fruits
+Earth|the earth|planet earth|our planet
+Laundry|drying laundry
+Electricity
+Pizza box oven|shoebox oven|smores oven|pizza box solar oven
+Pizza oven
+Tesla
+Moped
+Robot vacuum|roomba
+Rainforest
+Fruit tree|fruit trees
+Power grid|electric grid|national grid
+Light bulb|bulb
+Boiler
+Ceiling fan
+Central heating|heating|heating system
+Radiator
+Underfloor heating
+Pool pump|swimming pool pump|pool filter
+Bird bath
+Hat|solar hat
+Skyscraper
+Trash can|bin|rubbish bin|garbage can
+Security light|security lights
+Roof vent|vent|solar vent
+Earbuds|airpods|earphones
+Garage door
+Chicken coop
+Supermarket|grocery store
+Ticket machine|parking ticket machine
+Town
+Leaves|leaf
+Xbox
+PlayStation|ps5|ps4
+Nintendo Switch
+Game Boy
+house|home|homes|your house
+car|cars
+calculator|graphing calculator|scientific calculator|pocket calculator|calculators
+lights|solar light|solar lights|light|led lights|yard lights|lawn lights|led|patio lights|outside lights
+solar panel|solar cells|solar cell|photovoltaic panel|pv panel
+phone charger|solar charger|battery charger
+phone|cell phone|mobile phone|mobile|iphone|solar mobile phone|smartphone|telephone
+tablet|ipad|solar tablet
+laptop|chromebook|macbook
+computer|pc|desktop computer
+flashlight|torch|flash light
+watch|wristwatch|casio watch|casio|digital watch
+smartwatch|smart watch|garmin watch|garmin|fitbit|apple watch
+street light|lamp post|lamppost|street lamp|street lamps
+satellite|space satellite
+space station|iss
+spaceship|space ship
+Hubble Space Telescope|hubble telescope|hubble
+James Webb Space Telescope|james webb telescope|webb telescope|jwst
+Mars rover|mars robot
+Spirit|spirit rover
+Opportunity|opportunity rover|oppy
+oven|solar oven
+stove|solar stove
+refrigerator|solar fridge|mini fridge
+water heater|hot water|hot water tank|solar water heater|solar hot water
+battery|rechargeable batteries|rechargeable battery
+fan|electric fan|desk fan|handheld fan
+air conditioner|air conditioning|ac|air con|ac unit|aircon
+heater|space heater
+toy|kids toys|solar toy|solar toys
+toy car|solar toy car|car toy
+airplane|electric plane|aeroplane
+road sign|sign|street sign|traffic signs
+traffic camera|speed camera
+security camera|camera|cctv|cctv camera|ring camera|surveillance camera
+doorbell|ring doorbell|video doorbell
+pool heater|swimming pool|heated pool
+bird bath fountain|water fountain|water feature|garden fountain
+solar shower|camping shower
+dancing flower toy|dancing toy|solar dancing toy
+TV|television|tele
+bicycle|bike|electric bike|ebike
+scooter|electric scooter|e scooter
+train|electric train
+camper van|camper|motorhome|motor home|campervan
+hat with a fan|solar fan hat
+office building|office|offices
+power plant|power station|solar power station|solar power plant
+generator|solar generator
+Wi-Fi router|router|wifi|wi fi
+trash compactor|bigbelly|bigbelly bin
+bug zapper|mosquito zapper|fly zapper
+motion light|motion sensor|motion sensor light|sensor light
+string lights|fairy lights
+path lights|pathway lights|walkway lights|driveway lights
+attic fan|roof fan
+irrigation|irrigation system
+desalination plant|desalination
+clothesline|washing line|clothes line|clothes drying outside
+GPS tracker|gps|sat nav|satnav
+speaker|bluetooth speaker|portable speaker
+electric fence|cattle fence
+gate opener|electric gate|gate motor|driveway gate
+store|shop
+tuk-tuk|rickshaw|auto rickshaw|solar rickshaw
+lawn mower|lawnmower|electric lawn mower
+grill|bbq|barbecue|barbeque
+water filter|solar water purifier
+power bank|solar battery bank|portable charger|battery pack
+birdhouse|bird box
+Superman|kal el
+cooler|solar cooler
+clock|wall clock
+crops|farm crops

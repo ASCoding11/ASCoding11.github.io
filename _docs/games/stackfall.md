@@ -7,6 +7,9 @@ Firebase). The rules are two pure engines with no DOM in them, `Classic(opts)` a
 `update(ms, softDrop)` and the move, rotate, hardDrop and holdPiece calls; the view only reads their state, and they
 report sounds and effects through `onEvent`.
 
+**The notch:** sideways, `notch()` reads how far it reaches in from `#touch`'s padding, and `computeLayout` and `placeTouch`
+keep the buttons and the board clear of it. Without one it gives the usual 10 px.
+
 **Classic**: a 10 × 20 well plus 2 hidden rows, 7-bag randomizer (`makeBag`), SRS rotation with the published kick
 tables (`KICKS_UP`, one table for J/L/S/T/Z and one for I; `KICKS` is the same data converted to y-down), DAS 170 ms
 and ARR 50 ms, 500 ms lock delay that up to 15 moves or turns can reset (`LOCK_MS`, `MAX_RESETS`), gravity from the

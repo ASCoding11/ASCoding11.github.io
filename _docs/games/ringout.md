@@ -17,7 +17,9 @@ version, where only the edge ends a bout, kept bit for bit for online matches ag
 **Modes**: Vs Bot (four levels, Easy, Normal, Hard and Expert, with your win–loss record against each), Online (1v1,
 see below) and 2 Players (P1 on WASD, Space to shove, Q to brace, E to sidestep; P2 on the arrows (or I, J, K, L), /
 or U to shove, . or O to brace, , or ; to sidestep; or two controllers, the first one P1: stick or d-pad, A shove, X
-/ LB / triggers brace, B or RB sidestep; every key can be changed under Change keys). Tournament (see below) is the
+/ LB / triggers brace, B or RB sidestep; every key can be changed under Change keys). Controllers go through
+[controls.js](../site/controls.md) (`PAD`): `pollPads` reads each player's own from `PAD.seat`, the shared script moves through the menus,
+`padName` gives the print on that player's controller, and in 2 Players pulling out either one pauses. Tournament (see below) is the
 third way to play alone. A match is first to 3 bouts, or first to 2 (Quick); the menu also picks the ring. Against
 the bot either player's keys work. The menu and the pause screen show both players' keys.
 
@@ -191,7 +193,9 @@ and the Top player badge goes by the streak (3 or more).
 **On touch screens** (`body.touch`): a stick on the left and SHOVE, BRACE (hold) and STEP on the right; upright they
 sit in a band under the ring, sideways in the spaces either side of it. They show against the bot and online, and
 are hidden in 2 Players, which needs a keyboard or two controllers (the menu says so on a phone). The phone page's
-row has `land` off: both ways play, and upright the ring is bigger.
+row has `land` off: both ways play, and upright the ring is bigger. The Tournament panel is
+tighter on a screen under 420 px tall and its buttons stick to the bottom, so First bout / Next bout is in view as it
+opens; it always opens scrolled to the top, so the new score shows after a bout.
 
 **Looks** (`ringout/locker.js`, the shared Locker, fetched only for someone who may see it): 51 wrestlers, belts,
 rings, emotes and ring-out effects, drawn with `look2d.js` through the `LOOKS` hooks in `index.html` (all null for

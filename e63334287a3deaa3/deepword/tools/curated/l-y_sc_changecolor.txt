@@ -35,6 +35,37 @@ sunset
 sun
 car
 --- 30
+Christmas lights
+light bulb
+TV
+nail polish
+lipstick
+grass
+fire
+clouds
+T-shirt
+Lizard
+Fruit
+Frog
+Plant
+crab
+lobster
+shrimp
+phone
+fireworks
+peppers
+hair dye
+mood lamp
+glow stick
+keyboard
+urine
+cheeks
+lips
+slime
+steak
+Butterfly
+Metal
+Fish
 
 [gem]
 cuttlefish
@@ -48,7 +79,7 @@ arctic fox
 
 
 [add]
-golden tortoise beetle
+golden tortoise beetle|tortoise beetle
 Hercules beetle
 Pacific tree frog
 gray tree frog
@@ -71,7 +102,7 @@ koi
 arctic hare
 mountain hare
 stoat
-least weasel
+least weasel|weasel
 willow ptarmigan
 collared lemming
 Siberian hamster|winter white hamster
@@ -80,12 +111,12 @@ pygmy seahorse
 chameleon prawn
 moor frog
 Japanese tree frog
-deer coat
-caribou
+deer coat|deer
+caribou|reindeer
 kitten eyes
-Siamese cat
+Siamese cat|siamese kitten
 Himalayan rabbit
-Dalmatian puppy
+Dalmatian puppy|dalmatian
 Lipizzaner horse
 gray horse
 American goldfinch
@@ -101,7 +132,7 @@ aspen
 ginkgo
 sumac
 birch
-oak
+oak|oak tree
 Boston ivy
 Virginia creeper
 burning bush
@@ -116,7 +147,7 @@ forget me not
 Virginia bluebells
 honeysuckle
 coleus
-red cabbage|purple cabbage
+red cabbage|purple cabbage|red cabbage water|red cabbage juice
 purple sweet potato
 artichoke
 eggplant
@@ -154,7 +185,7 @@ crawfish|crayfish
 mood necklace
 mood pencil
 Hypercolor shirt
-color changing crayons
+color changing crayons|crayon|crayons
 bath bomb
 baby bottle
 diaper
@@ -167,9 +198,9 @@ methyl orange
 thermochromic paint
 color shift paint|chameleon paint
 smart bulb
-gaming mouse
-night light
-fiber optic lamp
+gaming mouse|computer mouse
+night light|nightlight
+fiber optic lamp|fiber optic lights|fibre optic lamp
 plasma ball
 flame test
 copper flame
@@ -188,9 +219,9 @@ piano keys
 gray hair
 sunburn
 tan
-blushing
+blushing|blush|blushing cheeks
 cold fingers
-urine
+urine|pee|wee|your pee
 hazel eyes
 birthmark
 scar
@@ -205,12 +236,12 @@ Painted Desert
 Taj Mahal
 blood moon
 harvest moon
-lava
+lava|magma
 wet sand
 soil
 Cano Cristales
 copper sulfate
-cobalt chloride paper
+cobalt chloride paper|cobalt chloride
 silica gel beads
 iodine
 Benedict's solution
@@ -218,15 +249,15 @@ Biuret reagent
 blue bottle experiment
 Briggs-Rauscher reaction
 invisible ink
-thermal paper|receipt paper
-Polaroid photo
+thermal paper|receipt paper|receipt|receipts
+Polaroid photo|polaroid|polaroid picture
 electrochromic glass|smart glass
-pool water
+pool water|swimming pool water
 hot tub water
 battery tester strip
-crosswalk signal
+crosswalk signal|crossing signal|pedestrian signal|walk signal
 railroad signal
-Wi-Fi router light
+Wi-Fi router light|router light
 Eiffel Tower
 Niagara Falls
 CN Tower
@@ -240,13 +271,143 @@ Tinker Bell
 Rapunzel's hair
 Goku's hair|Super Saiyan hair
 Color Changers cars
-Barbie Color Reveal
+Barbie Color Reveal|barbie|barbie doll
 thermochromic ink
 photochromic glass
 sea cucumber
-mahi mahi
-dolphinfish
+mahi mahi|dolphinfish
 cherry tomato
 green tomato
 bell pepper
-chili pepper
+chili pepper|chili|chilli|chillies|chilis
+Frog|frogs
+Lizard|lizards
+Fish
+Snake
+Bird|birds
+Rabbit|bunny
+Toad
+Bald eagle|eagle
+Cygnet|baby swan|ugly duckling
+Poop|poo|feces
+Fur|animal fur
+Mole|moles|beauty spot
+Nose|red nose
+Ears|ear
+Fruit|fruits
+Plant|plants|houseplant
+Opal
+Alexandrite|color changing stone|color changing gemstone
+Charcoal
+Stove burner|stove|burner|hob|stove top|electric stove
+Bunsen burner|gas flame|gas stove flame
+Bubble|soap bubble|soap bubbles
+CD|compact disc
+Hologram|holographic card|holographic sticker|holographic pokemon card
+Concert wristband|light up wristband|light up bracelet
+Wood
+Kirby
+Inkling|inklings|splatoon|squid kid
+Among Us character|among us|crewmate
+Elsa's dress|elsa
+The dress|the blue and black dress|white and gold dress|dress
+Hummingbird|humming bird
+Hare
+Swan
+Dog|dogs|dog fur
+Puppy|puppies
+Coal
+Embers|ember|hot coals
+Oil|oil slick|oil spill|oil puddle
+Iris|irises
+Beetle|beetles
+Spider|spiders
+Butterfly|butterflies
+Metal|hot metal
+Iron
+Wine
+Kitten|kittens
+Fox
+Hamster
+Lunar eclipse|eclipse
+Philips Hue|hue light|hue lights
+Lamp|color changing lamp
+Toenails|toenail
+Status light|indicator light
+Molten metal
+Pond
+Emergency lights|ambulance lights|siren lights|fire truck lights
+Baby|babies|newborn
+Mood bracelet
+Mood earrings
+Mood stone|mood jewelry|mood jewellery
+Green tree python
+Liquid crystal|liquid crystals
+Color changing putty|thinking putty
+Color changing lip balm|lip balm
+chameleon|camelion|camelian|kameleon|chamelian|camealeon
+traffic light|stoplight|stop light|traffic signal|red light
+leaves|tree leaves|leafs|leave
+seasons|fall|autumn
+sky|night sky|the night sky|evening sky
+clouds|storm clouds
+hair|your hair|human hair|natural hair
+eyes|your eyes
+skin|your skin|skin tone|skin color
+face|your face|blushing face
+shrimp|prawn|prawns
+Christmas lights|fairy lights|string lights|holiday lights
+Christmas tree lights|christmas tree
+mug|magic mug|heat mug|heat changing mug|coffee mug
+Hot Wheels color-changing car|hot wheels|hot wheels car|hot wheels cars|toy car|toy cars
+slime|color changing slime
+clothes|clothing|outfit
+T-shirt|shirt|color changing shirt|hypercolor
+shoes|led shoes|light up sneakers
+goldenrod crab spider|crab spider
+transition lenses|transitions|transitions glasses|reaction lenses
+milk|cereal milk
+teeth|tooth
+cat fur|cat|cats
+arctic fox|white fox
+game controller|controller|ps5 controller|ps4 controller|xbox controller|playstation controller
+keyboard|rgb keyboard|led keyboard|keyboard lights
+computer screen|monitor
+disco ball light|disco ball|mirror ball
+aurora|aurora borealis|southern lights|northen lights
+thermometer strip|thermometer|forehead thermometer
+pH strip|ph paper|ph test
+straw|color changing straw|color changing straws
+LED lights|led strip|led strips|led strip lights|strip lights|rgb lights|led|led light strip
+light bulb|led bulb|smart light|smart lights|lightbulb
+mood lamp|mood light
+lipstick|mood lipstick|color changing lipstick
+nail polish|mood nail polish|nail varnish
+contacts|contact lenses|color contacts
+fingernails|nails
+Hulk|bruce banner|incredible hulk
+Uno card|wild card|uno wild card
+Rubik's Cube|rubix cube|rubiks
+jeans|denim
+UV beads|uv bracelet
+photo|photograph|old photo|picture|old picture
+ocean|seawater|sea water
+feathers|bird feathers
+police lights|police car lights
+baby's eyes|newborn eyes
+grass|dead grass
+mood ring|ring|moodring
+cup|color changing tumbler|starbucks cup|color changing starbucks cup
+transition lenses|glasses|sunglasses|color changing glasses|transition sunglasses
+
+[drop]
+rust|metal
+rocks|alexandrite
+mercury
+walls
+house
+fence
+curtains
+wallpaper
+apple watch band
+crayon mix

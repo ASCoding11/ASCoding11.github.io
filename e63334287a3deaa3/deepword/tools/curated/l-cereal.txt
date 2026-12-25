@@ -150,8 +150,6 @@ mr t cereal
 king vitaman
 pink panther flakes
 
-[deep]
-
 [add]
 Honey Bunches of Oats Honey Roasted
 Post Bran Flakes
@@ -223,7 +221,7 @@ Uncle Tobys Weeties
 Chocolate Shreddies
 Grain Berry cereal
 Barbaras Honest Os
-Annies Honey Bunnies
+Annies Honey Bunnies|bunnies|annies bunnies|bunny cereal|bunny|honey bunnies
 Frosties
 Crunchy Nut Clusters
 Krave Chocolate Hazelnut
@@ -326,9 +324,9 @@ Heritage Flakes
 Optimum cereal
 Flax Plus
 Mesa Sunrise
-Leapin Lemurs
+Leapin Lemurs|lemurs|lemur
 Turtle Splash
-Cheetah Chomps
+Cheetah Chomps|cheetah
 Choco Chimps
 Orangutan Os
 Amazon Frosted Flakes
@@ -535,11 +533,11 @@ Chocolate Stars
 Cinnamon Stars
 Honey Rings
 Cinnamon Squares
-Teddy Grahams cereal
+Teddy Grahams cereal|teddy grahams|teddy bear cereal
 Choco Shells
 Choco Stars
 Choco Flakes
-Choco Balls
+Choco Balls|chocolate balls|coco balls|cocoa balls|chocolate ball cereal
 Chocolate Pillows
 Pillows cereal
 Filled Pillows
@@ -725,9 +723,9 @@ Marshmallow Pebbles
 Cinnamon Pebbles
 Dino Pebbles
 Birthday Cake Pebbles|cupcake pebbles
-Unicorn cereal|kelloggs unicorn cereal|unicorn froot loops
+Unicorn cereal|kelloggs unicorn cereal|unicorn froot loops|unicorn|unicorn fruit loops
 Caticorn cereal|caticorn
-Baby Shark cereal|kelloggs baby shark cereal
+Baby Shark cereal|kelloggs baby shark cereal|baby shark|shark|shark cereal
 Minecraft Creeper Crunch|minecraft cereal|creeper crunch
 Super Mario cereal|mario cereal|super mario cereal kelloggs
 Pokemon cereal|pokémon cereal|pikachu cereal
@@ -771,10 +769,10 @@ E.T. cereal|et cereal
 Gremlins cereal
 Strawberry Shortcake cereal
 Cabbage Patch Kids cereal
-Rainbow Brite cereal
+Rainbow Brite cereal|rainbow brite
 Jurassic Park Crunch|jurassic park cereal|jurassic world cereal
 Homer's Cinnamon Donut cereal|simpsons cereal|homers cinnamon donut cereal
-Spider-Man cereal|spiderman cereal
+Spider-Man cereal|spiderman cereal|spider man|spiderman
 Shrek cereal|shreks cereal
 Powerpuff Girls cereal
 Pro Stars|pro stars cereal|gretzky cereal
@@ -798,7 +796,7 @@ Uncle Sam cereal|uncle sam
 Ezekiel cereal|ezekiel 4:9 cereal|food for life cereal|sprouted grain cereal
 Purely Elizabeth|purely elizabeth granola
 KIND granola|kind healthy grains
-Bob's Red Mill|bobs red mill muesli|bobs red mill oats|10 grain hot cereal
+Bob's Red Mill|bobs red mill muesli|bobs red mill oats|10 grain hot cereal|red mill
 Seven Sundays|seven sundays muesli
 OffLimits|off limits cereal
 Lovebird|lovebird cereal
@@ -809,7 +807,7 @@ Barbara's Shredded Wheat|barbaras bakery
 Wheat bran|unprocessed bran|millers bran
 Puffed kamut|puffed millet|puffed corn|arrowhead mills puffed
 Mom's Best|moms best cereal
-Dinosaur Eggs oatmeal|dino eggs oatmeal|quaker dinosaur eggs|dinosaur egg oatmeal
+Dinosaur Eggs oatmeal|dino eggs oatmeal|quaker dinosaur eggs|dinosaur egg oatmeal|dinosaur eggs|dinosaur oatmeal|dino eggs|dino oatmeal
 Baby cereal|gerber cereal|infant cereal|pablum|baby rice cereal|baby oatmeal
 
 # ---- Britain, Ireland and Canada
@@ -822,7 +820,7 @@ Flahavan's|flahavans oats|flahavans porridge
 Kellogg's Wheats|blueberry wheats|apricot wheats
 Coco Pops Croc Prints|croc prints
 Advantage|weetabix advantage
-Red River cereal|red river hot cereal
+Red River cereal|red river hot cereal|red river
 Sunny Boy cereal|sunny boy
 Rogers Porridge Oats|rogers oats
 
@@ -965,10 +963,10 @@ Incredibles 2 cereal
 Cars 3 cereal
 Avengers cereal
 Monopoly cereal
-Hello Kitty cereal
+Hello Kitty cereal|hello kitty
 Bluey cereal
 Paw Patrol cereal
-Peppa Pig cereal
+Peppa Pig cereal|peppa pig
 Nilla Banana Pudding cereal
 Dippin' Dots cereal
 Krispy Kreme cereal|Krispy Kreme Doughnuts cereal
@@ -983,7 +981,7 @@ Oats and More
 Strawberry Milkshake Frosted Flakes
 Frosted Flakes Gold
 Tony's Cinnamon Krunchers
-Tiger Power
+Tiger Power|tiger cereal|tiger
 Glazed Donut Holes cereal
 Cinnamon French Toast Frosted Flakes
 Birthday Cake Froot Loops
@@ -1254,7 +1252,7 @@ Honey'd Corn Flakes
 Fruit Juice Corn Flakes
 Qi'a Superfood
 Hemp Plus Granola
-Penguin Puffs
+Penguin Puffs|penguin
 Jungle Munch
 Rhino Rolls
 Multi Grain Squares
@@ -1418,7 +1416,7 @@ FutureLife
 Cerevita
 Shredded Ralston
 Banana Bread Shreddies
-Care Bears cereal
+Care Bears cereal|care bears|care bear cereal
 Hulk cereal
 Looney Tunes Back in Action cereal
 Kung Fu Panda Crunchers
@@ -1534,7 +1532,7 @@ ICEE cereal
 Friends cereal
 Nightmare Before Christmas cereal
 Mandalorian cereal
-Sonic the Hedgehog cereal
+Sonic the Hedgehog cereal|sonic
 Trolls cereal
 JoJo Siwa cereal
 Encanto cereal
@@ -1645,6 +1643,25 @@ Catalina Crunch Fruity
 Catalina Crunch Maple Waffle
 Seven Sundays Real Cocoa Sunflower Cereal
 Seven Sundays Wild and Free Blueberry Chia Muesli
+alpha bits|alphabet
+lion cereal|lion|lion bar cereal
+gorilla munch|gorilla|gorilla cereal|gorilla crunch
+panda puffs|panda|panda cereal
+koala crisp|koala|koala crisps
+puffins|puffin|puffin cereal
+dyno bites|dino|dinosaur|dino cereal|dinosaur cereal|fruity dino bites
+Teenage Mutant Ninja Turtles cereal|ninja turtles|turtles|turtle
+froot loops|frute loops|fruity loops|froot lops|fruit loupe
+cheerios|cheeros|cheerioes cereal|chereos
+frosted flakes|frosty flakes|frosted cornflakes
+honeycomb|honey come|honeycone
+golden grahams|golden gram|golden grams cereal|goldengrahams
+golden nuggets|gold nuggets
+golden crisp|golden crisps
+reeses puffs|reeses peanut butter puffs|reesus puffs
+honey nut cheerios|honey nut cheerio|honey nut cherios
+multigrain cheerios|multi grain cheerios|mulitgrain cheerios
+special k red berries|special k with red berries|red berry cereal|red berry special k cereal
 
 [drop]
 # Not breakfast cereals: a chicken coating, a chocolate snack, and three entries nobody can place.

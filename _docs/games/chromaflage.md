@@ -77,6 +77,9 @@ Every pattern is drawn on a canvas by the `P` painters (damask and striped wallp
 tatami, shoji and fusuma, rugs, portraits, landscapes and modern paintings, and so on), from a fixed seed so all
 players get the same map. Every room must keep a ceiling.
 
+**Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
+a game. Online play never pauses. While paused in practice `now()` stands still, so the clock on screen does too.
+
 **What you see is not the boxes** (December 2026): `shapes.js` (`window.CFShapes(THREE)`, whose top comment lists
 everything in it) makes the furniture, mouldings and one-off pieces that are drawn, while the plain boxes stay
 exactly as they were for collisions, bot paths, line of sight, the eyedropper and the bots' paint. So a piece of

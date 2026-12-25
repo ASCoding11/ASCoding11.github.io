@@ -24,6 +24,9 @@ Rumble in the Bronx
 Police Story
 The Medallion
 Kung Fu Yoga
+Teenage Mutant Ninja Turtles: Mutant Mayhem
+The Foreigner
+Drunken Master II
 
 [gem]
 Who Am I?
@@ -42,12 +45,41 @@ hapkido|lady kung fu
 master with cracked fingers|snake fist fighter
 miracles|mr canton and lady rose
 big brawl|battle creek brawl
-Teenage Mutant Ninja Turtles: Mutant Mayhem|tmnt mutant mayhem|mutant mayhem
+Teenage Mutant Ninja Turtles: Mutant Mayhem|tmnt mutant mayhem|mutant mayhem|ninja turtles mutant mayhem|teenage mutant ninja turtles|ninja turtles|tmnt
 Big and Little Wong Tin Bar
 Hand of Death|countdown in kung fu
 The Killer Meteors
 The Young Tiger
-Kung Fu Panda 4
 Project S
 Pom Pom
 Eagle Shadow Fist
+The Shadow's Edge|shadows edge|shadow edge
+Kung Fu Panda Holiday
+Supercop 2
+Unexpected Family
+Panda Plan: The Magical Tribe|panda plan 2|panda plan the magical tribe
+Rush Hour|rush hour 1|rush hour one
+Rush Hour 2|rush hour two
+Rush Hour 3|rush hour three
+The Karate Kid|karate kid 2010|the new karate kid
+Karate Kid: Legends|karate kid 6|karate kid legend
+Kung Fu Panda|kung fu panda 1
+Around the World in 80 Days|around the world in eighty days|around the world|80 days
+The Lego Ninjago Movie|the ninjago movie
+Drunken Master|drunk master|drunken fist
+Drunken Master II|drunken master 2|the legend of drunken master|legend of drunken master
+Operation Condor|armour of god ii operation condor|armour of god 2|armor of god 2|armour of god ii
+Chinese Zodiac|cz12
+Rumble in the Bronx|rumble in bronx|rumble in da bronx
+Wheels on Meals|meals on wheels
+The Nut Job 2: Nutty by Nature|nut job 2|the nut job 2
+Cannonball Run II|cannonball run 2
+My Lucky Stars|lucky stars
+Shanghai Knights|shanghai nights
+Police Story|police story 1
+First Strike|police story 4
+
+[drop]
+legend of drunken master
+armour of god ii operation condor
+cz12

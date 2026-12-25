@@ -35,13 +35,27 @@ Koraidon
 Miraidon
 Xerneas
 --- 30
+Yveltal
+Shaymin
+Regigigas
+Solgaleo
+Lunala
+Zygarde
+Necrozma
+Zamazenta
+Eternatus
+Heatran
+Cresselia
+Victini
+Registeel
+Regice
+Regirock
+Manaphy
 
 [gem]
 Phione
-Regigigas
 Meltan
 Uxie
-Shaymin
 Ogerpon
 
 [add]
@@ -96,3 +110,52 @@ Cornerstone Mask Ogerpon
 Original Color Magearna
 Dada Zarude
 Shiny Mew
+Mega Darkrai
+Mega Zeraora
+Mega Heatran
+Mega Zygarde
+Mega Magearna
+Rayquaza|requaza|raquayza
+Suicune|suicoon|sweecoon
+Ho-Oh|ho ho|hoho
+Darkrai|dark rye|dark ray
+Xerneas|zernias|xernius|zerneas
+Yveltal|yvetal|evoltal|yvelto
+Zygarde|zigarde
+Solgaleo|solgalio
+Lunala|lunalla
+Necrozma|necrosma
+Cosmog|cosmic
+Zamazenta|zamazeta|zamacenta
+Eternatus|eternitus
+Regigigas|reggie gigas|regigigus
+Registeel|registeal|reggie steel
+Regirock|reggie rock
+Regice|reggie ice
+Mesprit|mespirit|mesprite
+Azelf|azelph
+Cresselia|cressilia
+Manaphy|manafi
+Victini|victiny
+Cobalion|coballion
+Terrakion|terakion
+Virizion|virizian
+Tornadus|tornados
+Thundurus|thunderous|thunderus
+Landorus|landarus|land rous
+Meloetta|meloeta
+Genesect|gennesect
+Volcanion|volcanian
+Silvally|silvaly
+Marshadow|marshado
+Zeraora|zerora
+Calyrex|caylrex
+Enamorus|enamorous
+Ogerpon|ogrepon
+Pecharunt|pecharant
+Mewtwo|mew 2|mega mewtwo
+Latios|latius
+Latias|lattias
+Entei|entay|ente
+Shaymin|shaman|shamin
+Diancie|diance|dianci

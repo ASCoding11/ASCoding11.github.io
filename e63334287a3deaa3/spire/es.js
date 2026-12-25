@@ -9,7 +9,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Watching': 'Mirando', 'Watching {n}': 'Mirando a {n}', 'Everyone else is done or gone': 'Los demás ya terminaron o se fueron',
   'Next': 'Siguiente', 'Climb again': 'Volver a escalar', 'Click to aim': 'Haz clic para apuntar',
   'to move · the mouse looks around': 'para moverte · el mouse mira', 'Push the': 'Empuja el', 'stick': 'joystick',
-  'to move · drag to look around': 'para moverte · arrastra para mirar', 'Space': 'Espacio', 'to jump': 'para saltar', 'Tap': 'Toca', 'JUMP': 'SALTA',
+  'to move · drag to look around': 'para moverte · arrastra para mirar', 'Left stick to move · right stick to look around': 'Palanca izquierda para moverte · derecha para mirar', 'Space': 'Espacio', 'to jump': 'para saltar', 'Tap': 'Toca', 'JUMP': 'SALTA',
   'Follow the': 'Sigue la', 'gold arrow': 'flecha dorada', 'up · red sends you back': 'hacia arriba · lo rojo te hace volver',
   'Find the way up · red sends you back': 'Busca el camino hacia arriba · lo rojo te hace volver',
   'shift lock on': 'shift lock', 'first person': 'primera persona', 'third person': 'tercera persona', 'restart': 'reiniciar', 'checkpoint': 'punto de control', 'menu': 'menú',

@@ -69,8 +69,6 @@ kabaddi
 underwater hockey
 bossaball
 
-[deep]
-
 [gem]
 korfball
 kho kho
@@ -501,5 +499,29 @@ knee hockey
 four man carry
 expedition racing
 floor curling
-
-[drop]
+basket ball
+base ball
+gridiron
+volley ball
+ruggers
+soft ball
+lacross
+crew
+hockey on grass
+team handball
+net ball
+bobsledding
+dodge ball
+kick ball
+aussie rules
+e sports
+cheer leading
+kabadi
+unihockey
+roundnet
+artistic swimming
+sevens
+rounder
+t ball
+octopush
+murderball

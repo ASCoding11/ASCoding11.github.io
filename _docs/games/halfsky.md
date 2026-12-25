@@ -47,7 +47,8 @@ run from 215 m to 494 m.
 layers a lane with mist between them, a sun with a halo sitting on the seam and a crescent moon, three clouds, few
 stars, shaded ground and blocks with one lit edge (still no tile seams), a pool of light under each runner, a
 shorter runner trail, a softer crash flash and shake, a thinner progress bar, flatter menu panels, and on short
-screens (a phone held sideways) a compact menu that fits without scrolling.
+screens (a phone held sideways) a compact menu that fits without scrolling. How to play opens at its first line there
+(`openHelp` focuses "Got it" without scrolling to it).
 
 **Endless** builds sections as you go (`endlessAt`: it starts at 7.5 units a second with one lane at a time for the
 first 120 m; tier and speed rise with distance, tier 2 from 220 m, 3 from 520 m, 4 from 950 m, up to 11.5 units a

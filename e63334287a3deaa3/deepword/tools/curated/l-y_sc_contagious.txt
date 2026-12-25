@@ -1,5 +1,5 @@
 list: y_sc_contagious
-# Name an illness or infection you can catch (like the flu)
+# Name an illness or infection a person can catch (like the flu)
 
 [said]
 flu
@@ -32,28 +32,54 @@ rubella
 Ebola
 parvo
 RSV
-distemper
+sore throat
+cough
+--- 30
+ear infection
+sinus infection
+swine flu
+bird flu
+norovirus
+plague
+food poisoning
+yellow fever
+cholera
+HIV
+warts
+head lice
+mpox
+Tonsillitis
+athlete's foot
+cold sores
+Lyme disease
+salmonella
+E. coli
+typhoid
+Herpes
+staph infection
+croup
+leprosy
+SARS
+Viral infection
+Worms
 
 [gem]
 ringworm
-kennel cough
 diphtheria
 fifth disease
 scarlet fever
 shingles
 tapeworm
-feline leukemia
 
 [add]
 Common cold|head cold
 Influenza A
 Influenza B
 Stomach flu|gastroenteritis|viral gastroenteritis
-Tonsillitis
+Tonsillitis|tonsilitis|tonsil infection|tonsillitus
 Strep tonsillitis
-Laryngitis
+Laryngitis|laringitis|laryngitus
 Pharyngitis
-Sinusitis
 Otitis media|middle ear infection
 Swimmers ear|otitis externa
 Long COVID
@@ -85,7 +111,7 @@ Hepatitis
 Tinea|tinea corporis
 Jock itch|tinea cruris
 Scalp ringworm|tinea capitis
-Nail fungus|onychomycosis
+Nail fungus|onychomycosis|toenail fungus|toe fungus
 Thrush|oral thrush
 Yeast infection|candidiasis
 MRSA
@@ -168,24 +194,8 @@ Haemophilus influenzae|hib
 Meningococcal disease|meningococcus
 Enteric fever
 Camel flu
-Kennel flu|dog flu|canine influenza
-Cat flu
-Feline calicivirus
-Feline herpesvirus
-Feline infectious peritonitis|fip
-Feline aids|fiv
-Canine parvovirus
-Canine distemper
 Mad cow disease|bse
-Foot and mouth disease
-Scrapie
-Chronic wasting disease
-Swine fever|african swine fever
 Newcastle disease
-Avian pox
-Myxomatosis
-Strangles
-Equine flu
 Glanders
 Scarlatina
 Hemorrhagic fever
@@ -216,13 +226,11 @@ Septicemic plague
 Murine typhus
 Summer cold
 Summer flu
-Bacterial infection
-Fungal infection
+Bacterial infection|bacteria
+Fungal infection|fungus
 Eye infection
 Skin infection
-Sinus infection virus
-Staph
-Nursemaids fever
+Staph|staff infection
 Puerperal fever|childbed fever
 Enterovirus D68
 Hepatitis G
@@ -260,12 +268,8 @@ diphtheria|diptheria
 rabies|hydrophobia
 impetigo|school sores
 Tummy bug|the bug
-Viral infection
-The lurgy|lurgy
-Canine parainfluenza
-Canine coronavirus
-Canine hepatitis
-Feline panleukopenia
+Viral infection|virus|a virus|viruses
+The lurgy|lurgy|dreaded lurgy|the dreaded lurgy|lurgi
 Ear mites
 Coccidiosis
 Ornithosis
@@ -314,7 +318,7 @@ SFTS|severe fever with thrombocytopenia syndrome
 Alkhurma fever
 Australian bat lyssavirus
 Herpes B virus|monkey b virus
-Orf
+Orf|contagious ecthyma
 Milkers nodules
 Tanapox
 Seal finger
@@ -333,26 +337,51 @@ Ague
 Black vomit
 Quinsy
 Canine brucellosis
-Psittacine beak and feather disease
-Marek's disease|mareks disease
-Infectious bronchitis
-Fowl pox
-Fowl cholera
-Pullorum disease
-Duck plague
-Bluetongue
-Rinderpest
 Bovine tuberculosis
-Johnes disease
-Footrot
-Contagious ecthyma
-Equine herpesvirus
-Equine infectious anemia
-Rabbit hemorrhagic disease
 Snuffles
-Ich|white spot disease
-Chytrid fungus|chytridiomycosis
-White nose syndrome
-Devil facial tumor disease
-Sea star wasting disease
-Snake fungal disease
+HIV|aids|hiv aids|human immunodeficiency virus
+HPV|human papillomavirus
+Worms|intestinal worms
+Diarrhea|diarrhoea|the runs
+Stye|sty|eye stye
+Kuru
+Cooties
+Runny nose
+Vomiting|throwing up
+Parasites|parasite|parasitic infection
+Prion disease
+Creutzfeldt-Jakob disease|cjd|vcjd|creutzfeldt jakob
+flu|man flu|the flue|influenca
+cold|a cold|sniffles|the sniffles|a common cold|cold virus
+COVID|the rona|rona|covid flu|corona virus|covid nineteen
+stomach bug|vomiting bug|sickness bug|vomiting sickness|stomach infection
+norovirus|noro|noro virus|gastro|gastric flu|gastroentritis
+hepatitis A|hep a
+hepatitis B|hep b|hep
+Hepatitis C|hep c
+head lice|nits|knits
+plague|black plague
+Lyme disease|lymes disease|lime disease|limes disease|lymes
+salmonella|salmonela|salmanella
+yellow fever|yellow feaver
+whooping cough|whooping coff|hooping coff
+hand foot and mouth disease|hand foot and mouth|hand foot and mouth virus
+sinus infection|sinusitis
+swine flu|swine influenza
+typhoid|typhoid fever
+strep throat|strepp throat|step throat
+chicken pox|chickenpocks
+athlete's foot|foot fungus|athletes feet
+Urinary tract infection|uti|bladder infection|water infection
+stomach bug|sick bug
+hand foot and mouth disease|foot and mouth disease|foot and mouth|hoof and mouth disease|hoof and mouth
+
+[drop]
+COVID|wuhan pneumonia
+hand foot and mouth
+swine influenza
+typhoid fever
+feline distemper
+distemper
+feline leukemia
+kennel cough

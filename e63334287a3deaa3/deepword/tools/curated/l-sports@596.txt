@@ -31,12 +31,23 @@ bronc riding
 steer wrestling
 polo cross
 endurance riding
+Dog racing
+Bull fighting
+Fox hunting
+Deer hunting
+--- 30
+Duck hunting
+Pig Racing
+Snail Racing
+Dog showing
+Chariot racing
+Trail Riding
+Pony racing
+Birdwatching
 
 [lure]
 elephant polo
 pigeon racing
-
-[deep]
 
 [gem]
 buzkashi
@@ -86,7 +97,6 @@ Pole Bending
 Trail Riding
 Cross Country Riding
 Point to Point
-Steeplechase Racing
 Flat Racing
 Thoroughbred Racing
 Quarter Horse Racing
@@ -167,7 +177,6 @@ Bullock cart racing
 Camel wrestling
 Dog racing
 Whippet racing
-Dog surfing
 Heelwork to music
 Dog showing
 Schutzhund
@@ -217,11 +226,9 @@ Cow fighting
 Mondioring
 French Ring
 Tracking trials
-Dog scootering
 Dog carting
 Fast CAT
 Hoopers
-Dog parkour
 Horse agility
 Horse boarding
 Horse surfing
@@ -292,5 +299,38 @@ Urban mushing
 Equitation
 Side saddle riding
 Hunter pace
+Hen racing
+Duck racing
+horse jumping
+three day eventing
+sheep herding
+homing pigeons
+camel riding
+steeplechase
+Bull fighting
+Birdwatching
+Crabbing
+Running of the bulls
+Alligator wrestling
+Alligator hunting
+Bear hunting
+Bird hunting
+Pig wrestling
+Hamster racing
+Corgi racing
+Cockroach racing
+Cat showing
+Octopus wrestling
+Goat yoga
+Ferret legging
+Sleigh racing
+Gymkhana
+Catfish fishing
+Jereed
+horse race
+agility
 
 [drop]
+surfing
+parkour
+scootering
