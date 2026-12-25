@@ -434,6 +434,13 @@ kneels there; with none near, he walks on, hurrying once they know him. His heal
 takes 6.5 of his 100, a submachine-gun round 3.2, before the Difficulty setting, and it comes back after 7 s without
 a hit) is a bar under the objective, and if he dies the mission fails.
 
+The belfry is not out of reach (25 December 2026, test: `tests/stairs.js`): during the watch, whoever is after you comes
+up the stairs (`comeUp`, `WAY`, with `enemy.js`'s `climb`, as at The Battery), one man at a time, called out as he steps
+onto the first flight, about seven to twelve seconds before he fires; then he goes round the bell till he sees you. The next is sent
+nine seconds after he is down. Nobody is sent while Marcel is under fire or under 55 health, so they fill the gaps
+between the waves; leave the belfry, or let the shelling start, and he turns round. Until then they ran round the foot of
+the tower for as long as you stayed up there.
+
 **Getting out:** once he is out of the square, whoever is left comes for you, and five seconds later mortar bombs
 fall round the tower (a falling whistle, `incoming` in `audio.js`, then the burst); the roof is hit after about 8 s
 (the bell swings and rings, `bell`), and after 17 s the belfry takes a direct hit that fails the mission if you are
@@ -902,7 +909,10 @@ parts, bare steel, oiled walnut, webbing and leather, on three texture families 
 `gunwood` and `gunweb`), worn bright on every edge that sticks out and dark with old oil and dirt in every recess,
 both worked out from the built shape by `finish()` (long triangles split to 12 mm, then the curvature along each
 edge and how much of the gun lies within 3 cm round each point, from a grid of 2.5 mm cells; the vertex colour
-carries brightness, wear and depth; about a second a gun at load), with slotted screws, domed pin heads, sling
+carries brightness, wear and depth; about a second a gun at load; corners at the same spot share their wear, up to
+the sharpest edge of their own triangle, or a bevel's bright line comes and goes like stitching, test: `sights.js`;
+a scratch is never drawn thinner than the texture's own dots, or it turns into a row of dashes: `sw` in `gunmetal`
+and `gunwood`, which are 1024 across on High, `px`), with slotted screws, domed pin heads, sling
 swivels and a sling on each gun hanging in a loose curve below the hands (webbing on the Thompson and the M1,
 leather with a brass hook on the M1903), the M1's clip latch, safety and handguard ferrule, and the M1903's grasping
 grooves and cross bolts: about 55,000 triangles a gun with the hands; the rifle is drawn round the Thompson's two
