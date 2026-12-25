@@ -40,24 +40,26 @@ Run in a real browser since (25 December), all pass unless it says otherwise:
 - doors, feel-check and carwash-check failed before because of the tests, not the game (they pressed a button while the player was still falling, or too early). The tests are mended.
 - `cabs-check` stays just under its limits (cabs in packs on Seventh and Eighth). `flinch-check`: only "there are people near" failed, on Low on a busy machine.
   `scars-check`: only its time on a busy machine. Run both again on a quiet one.
+- Later the same day also: cars-bridges, harbor-escape, harbor-police, helis-phone, highline-people, hung-check,
+  idlers-check, inside-check, jobs-check, jump-check, kinds-check, landings-check, landmarks-drive, lots-check,
+  move-check, pad-check, people-check, play-check, rooms-monarch, rooms-rob, schools-check, stuck-check, switch-check,
+  thumb-check, thumb-fights, tight-check, transit, window-check, yards-check.
 - Not compared since: street-check, rooms-doors, rooms-fronts, boards-check, doubles-check, friends-check, corners-check, cover-check, crowd-stays, cars-nudge, cans, blind-check.
 
 Not run yet when this was written (strike out what the pull request says has passed since):
 
-cars-bridges harbor-escape harbor-police helis-phone helis highline-people hung-check idlers-check inside-check jobs-
-check jump-check kinds-check landings-check landmarks-drive landmarks-hudson landmarks-local landmarks-plaza
-landmarks-un landmarks-walks lanes-check ledge-check lots-check marina-check mission-fights move-check outings-check
-packs-check pad-check panes-check parks-check patrol-up-check people-check pier42-check places-check play-check
-plazas-check police-play railcut-check railing-check ramps-check reach-check rhythm-check riders river-check roof-
-check roofdoor-check roofs-check roofs rooftops-check rooms-auction rooms-bank rooms-cellar rooms-chromediner rooms-
-church rooms-clear rooms-clock rooms-clockhotel rooms-concourse rooms-corner rooms-cost rooms-counter rooms-daisys
-rooms-flat rooms-gallery rooms-home rooms-jewel rooms-longshelf rooms-map rooms-monarch rooms-nine rooms-office rooms-
-penthouse rooms-pier rooms-quiet rooms-rob rooms-seaport rooms-shops rooms-shut rooms-sit rooms-stacks rooms-station
-rooms-subway rooms-tower rooms-up rooms-upstairs saddle-check scars-check schools-check shapes-check shore-check
-sights-check slab-check slips-check spots-check spots-play stand stops story-cards stranger-park street-shot stuck-
-check swim-check switch-check switchyard-check tables-check terminal-check terminal-drive through-check thumb-check
-thumb-fights tight-check traffic-play transit trunks-check trunks under-check units view-check villages-escape
-villages-garden villages-greens walk-check wayout-check wedding-check weigh window-check yards-check
+helis landmarks-hudson landmarks-local landmarks-plaza landmarks-un landmarks-walks lanes-check ledge-check
+marina-check mission-fights outings-check packs-check panes-check parks-check patrol-up-check pier42-check
+places-check plazas-check police-play railcut-check railing-check ramps-check reach-check rhythm-check riders
+river-check roof-check roofdoor-check roofs roofs-check rooftops-check rooms-auction rooms-bank rooms-cellar
+rooms-chromediner rooms-church rooms-clear rooms-clock rooms-clockhotel rooms-concourse rooms-corner rooms-cost
+rooms-counter rooms-daisys rooms-flat rooms-gallery rooms-home rooms-jewel rooms-longshelf rooms-map rooms-nine
+rooms-office rooms-penthouse rooms-pier rooms-quiet rooms-seaport rooms-shops rooms-shut rooms-sit rooms-stacks
+rooms-station rooms-subway rooms-tower rooms-up rooms-upstairs saddle-check scars-check shapes-check shore-check
+sights-check slab-check slips-check spots-check spots-play stand stops story-cards stranger-park street-shot
+swim-check switchyard-check tables-check terminal-check terminal-drive through-check traffic-play trunks trunks-check
+under-check units view-check villages-escape villages-garden villages-greens walk-check wayout-check wedding-check
+weigh
 
 Plain-node tests (run with `node`, not through `tests/play.js`): list-check, cars-rows, flat-check, roads-check, bump-check,
 cabs-check, story-check, traffic-check. Also outside the 210 and not run: cars-check, streets-check, shops-check, rooms-check,
