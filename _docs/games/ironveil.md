@@ -1721,6 +1721,13 @@ mouse arrow is hidden on the picture while a controller is in use. `want` in `js
 mouse: one that the browser hands over after the pause menu opened is given back. Warzone's away clock (`I.padAt`) counts a
 button or stick that changes, not one that stays pressed.
 
+**Press once to aim (25 December 2026; test: `tests/tapaim.js`).** A setting, off unless the player turns it on
+(`aimTap`, `s-tap` in Settings, hidden with the Keys row on touch screens). With it on, the aim key or the right mouse
+button turns aiming on and the next press turns it off, for both sets of keys. Pressing the sprint key while moving
+forward also ends the aim, except through a sniper scope, where that key steadies your breath. A pause, a death or
+leaving the page ends it too (`I.drop`, `mode`). The touch Aim button always worked this way and controllers always hold
+the trigger, so neither reads the setting. Warzone shares it. Old saves have no `aimTap` and get the default.
+
 **Where an attack comes from (25 December 2026; test: `tests/attacks.js`).** While you hold The Bridge and The Crossroads a red "Enemy
 attack" marker stands on the side the men come in on, in the view, on the compass and on the round map: only while that attack is on,
 and with no distance, because it is where to look and not where to go. A mission adds one to its `marks` with `M.foeSide(x, z, on)`
