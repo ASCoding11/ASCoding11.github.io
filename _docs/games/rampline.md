@@ -197,6 +197,8 @@ effects setting (menu and pause, `set.fx` in `rampline:set`, on by default) turn
 off. On touch screens the page adds `touch` to `body` (steer bottom left, GO and BRAKE bottom right, BRAKE in the
 air is the air brake, checkpoint/restart/camera/sound/pause top right); the builder works by tapping, with one
 finger to look round, two to pan and pinch, and the select tool's bar (Move, Copy, Delete, Done) above the palette.
+Words that name a key ("Retry (R)", "raise it (E)") go through `noKeys()`, which leaves the key out on a touch screen;
+those shorter lines have their own Spanish in `es.js`. The builder's messages sit under the top buttons on phones.
 
 **Captain's garage (hidden, not public yet):** 42 more cars (normal cars, work vehicles, toy cars and silly cars,
 from a muscle car to a rubber duck, and from the second wave in November 2026 sports cars, a team bus, ice

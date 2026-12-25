@@ -7,6 +7,15 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Small links are easier to tap on phones": "Los enlaces pequeños son más fáciles de tocar en el móvil",
+    "Guide links, Project Daedalus's contents list and Canvas Wrapped's bottom links take a tap a little above or below the words.": "Los enlaces de las guías, el índice de Project Daedalus y los enlaces del pie de Canvas Wrapped responden aunque toques un poco por encima o por debajo.",
+    "The sliders in Harvest Steps are easier to grab with a finger.": "Los controles deslizantes de Harvest Steps se agarran mejor con el dedo.",
+    "Bed Battles: play with a controller": "Bed Battles: juega con un control",
+    "Bed Battles": "Bed Battles",
+    "Plug in an Xbox, PlayStation or Nintendo controller and play, menus included": "Conecta un control de Xbox, PlayStation o Nintendo y juega, también en los menús",
+    "The pause menu lists every button by the name on your own controller": "El menú de pausa muestra cada botón con el nombre que lleva en tu control",
+    "On phones, a thumb that lands just beside the stick still moves you": "En el móvil, un pulgar que cae justo al lado de la palanca también te mueve",
+    "Keys no longer stick after a Cmd shortcut on a Mac": "Las teclas ya no se quedan pulsadas después de un atajo con Cmd en un Mac",
     "Docket and Prompted work with no internet": "Docket y Prompted funcionan sin internet",
     "Open Docket or Prompted once, and they open again on that device with no signal. Tasks and essays you add there are kept.": "Abre Docket o Prompted una vez y se volverán a abrir en ese dispositivo sin señal. Las tareas y los ensayos que añadas se guardan.",
     "Canvas Wrapped's sample, Harvest Steps and Project Daedalus open without internet too.": "La muestra de Canvas Wrapped, Harvest Steps y Project Daedalus también se abren sin internet.",

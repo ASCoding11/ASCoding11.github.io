@@ -117,6 +117,16 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.194.1', title: 'Small links are easier to tap on phones', kind: 'fix',
+     items: [
+      'Guide links, Project Daedalus\'s contents list and Canvas Wrapped\'s bottom links take a tap a little above or below the words.',
+      'The sliders in Harvest Steps are easier to grab with a finger.']},
+    {date: '2026-12-24', version: '2.194', title: 'Bed Battles: play with a controller', kind: 'feature',
+     tags: ['Bed Battles'], items: [
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
     {date: '2026-12-24', version: '2.193', title: 'Docket and Prompted work with no internet', kind: 'feature',
      items: [
       'Open Docket or Prompted once, and they open again on that device with no signal. Tasks and essays you add there are kept.',
