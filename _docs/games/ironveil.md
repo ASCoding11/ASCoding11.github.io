@@ -340,7 +340,9 @@ a head-high trench runs from behind the huts to the bunker's door, out of that g
 The bunker's doorway is 2 m wide so the path grid has a free cell in it: soldiers and the squad go in and out. The
 mission names its three ways through the fence in `via`, so a long path that fails is tried again through the
 nearest of them. Once the alarm is raised Hale and Marsh run in from the road to join you; with both targets down
-the enemy shells his own compound, so the run to the treeline is under fire. The generator is optional: blowing it
+the enemy shells his own compound: the shells fall round you until you are through the fence, then behind you, and a
+patrol of four (`WOODS`) comes in from the trees to cut you off, once (`st.cut`; 25 December 2026, test:
+`tests/woods.js`; until then the last 150 m were 41 s of running with nobody in sight). The generator is optional: blowing it
 kills the floodlights and the sweeping searchlight. The searchlight spots you if you stand in its beam for about
 half a second. Once the compound is alerted the radio calls the artillery: a 2:30 clock under the objective; if it
 runs out, a barrage lands on you and the mission fails. The clock stands still while a charge burns on the
