@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.230.3', title: 'Battle Royale: kinder jumps, and guns fire the same on every phone', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Press Jump a moment early or just after stepping off an edge and you still jump.',
+      'Fast guns no longer fire slower on a slow phone: every gun has the same pace on every device.']},
     {date: '2026-12-24', version: '2.230.2', title: 'Boxed: the menu keeps up with you', kind: 'fix',
      tags: ['Boxed'], items: [
       'Change the topics or difficulty during Practice, and the menu shows your new choice when you go back.']},

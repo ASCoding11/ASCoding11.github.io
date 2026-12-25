@@ -63,7 +63,7 @@ each other missing.
 open and skin, H whistle, right mouse aim, left mouse fire, R reload, Q Steady, 1 2 3 guns, F tonic, M map (click it
 to set a waypoint), Esc pause.
 
-**Phones** (shown only on touch screens): drag the left side to move, drag the right side to look, and buttons for
+**Phones** (shown only on touch screens): drag the left side to move (a small push walks), drag the right side to look, and buttons for
 fire (drag it to keep aiming), aim, reload, Steady (shown while aiming), run, crouch, Use (shown when there is
 something to use), whistle, tonic, map and pause; tapping the gun plate changes guns. The HUD rearranges itself for
 a phone held sideways (bars under the compass, spoken lines at the bottom) and upright; long spoken lines are said
