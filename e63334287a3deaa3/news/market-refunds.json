@@ -1,0 +1,17 @@
+{
+  "kind": "fix",
+  "title": "Marketplace: see where your money is",
+  "tags": ["Marketplace"],
+  "items": [
+    "A refund or a bank dispute now shows on the deal, for the buyer and the seller.",
+    "Report something you paid for and it goes straight to the site's owners.",
+    "Pressing Pay twice can't charge you twice."
+  ],
+  "es": {
+    "Marketplace: see where your money is": "Mercado: mira dónde está tu dinero",
+    "Marketplace": "Mercado",
+    "A refund or a bank dispute now shows on the deal, for the buyer and the seller.": "Un reembolso o una disputa con el banco ahora se ve en el trato, para quien compra y para quien vende.",
+    "Report something you paid for and it goes straight to the site's owners.": "Si denuncias algo que ya pagaste, les llega directo a los dueños del sitio.",
+    "Pressing Pay twice can't charge you twice.": "Pulsar Pagar dos veces no puede cobrarte dos veces."
+  }
+}
