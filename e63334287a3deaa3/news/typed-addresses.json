@@ -1,0 +1,11 @@
+{
+  "kind": "fix",
+  "title": "Guess an address and it opens",
+  "items": [
+    "Type ascoding11.com/games for the games, /puzzles for today's puzzles, /planner for Docket or /college for Prompted. They used to open the wrong page or none at all."
+  ],
+  "es": {
+    "Guess an address and it opens": "Adivina una dirección y se abre",
+    "Type ascoding11.com/games for the games, /puzzles for today's puzzles, /planner for Docket or /college for Prompted. They used to open the wrong page or none at all.": "Escribe ascoding11.com/games para los juegos, /puzzles para los puzles de hoy, /planner para Docket o /college para Prompted. Antes abrían otra página o ninguna."
+  }
+}
