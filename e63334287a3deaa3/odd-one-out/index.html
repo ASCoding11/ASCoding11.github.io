@@ -3814,7 +3814,7 @@ const G={
   hostUid:null,he:0,maxHe:0,lastRS:null,rsSeen:'',joinedAt:0,intentUnlock:false,hfSeen:{},boardHeld:false,
 };
 const MAG=25,DMG=12,FIRE_CD=.11,RELOAD=1.7,TF_CD=3,TF_RANGE=7;
-function now(){return G.mode==='online'?Net.now():Date.now()+(G.tOff||0)}
+function now(){return G.mode==='online'?Net.now():G.paused&&pausedAt?pausedAt:Date.now()+(G.tOff||0)}   // paused in practice: the clock on screen stands still too
 function myId(){return G.mode==='online'?Net.uid:'me'}
 function roleOf(id,rs){
   rs=rs||G.rs;if(!rs||rs.ph==='lobby')return 'free';
@@ -4771,9 +4771,11 @@ function toMenu(){
   setupAttract();showAd('adMenu');
 }
 let pausedAt=0,pauseShownAt=0;
+// a phone that leaves the app comes back to the pause menu, so a call never costs a solo game (online never pauses)
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&matchMedia('(pointer:coarse)').matches&&G.mode==='practice')showPause()});
 function showPause(){
   if(G.mode==='menu'||G.paused||!$('end').hidden)return;
-  G.paused=true;pausedAt=now();pauseShownAt=performance.now();
+  pausedAt=now();G.paused=true;pauseShownAt=performance.now();
   $('pause').hidden=false;$('copyInvite').hidden=!(G.mode==='online'&&!Net.isPublic);$('toLobby').hidden=!(G.mode==='online'&&G.host&&G.rs&&G.rs.ph!=='lobby');
   $('pauseSub').textContent=G.mode==='practice'?(G.pmode==='hunt'?'Hunt practice':'Hide practice')+' · '+MAPS[mapIdx].name+' · the clock is stopped':(Net.isPublic?'Public lobby':'Room '+Net.room)+' · '+MAPS[mapIdx].name+' · the round keeps going';
   $('inviteMsg').textContent='';$('sens2').value=sens;$('vol2').value=volume;$('volMu2').value=volMu;$('invY2').checked=invY;

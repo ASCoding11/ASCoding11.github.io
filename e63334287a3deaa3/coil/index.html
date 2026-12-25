@@ -1388,6 +1388,8 @@ function toMenu(){
   try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
   setupAttract();
 }
+// a phone that leaves the app comes back to the pause menu, so a call never costs a solo game (online never pauses)
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&matchMedia('(pointer:coarse)').matches&&mode==='practice'&&!paused)openPause()});
 function openPause(){
   if(state==='menu'||!$('end').hidden)return;
   paused=mode==='practice';

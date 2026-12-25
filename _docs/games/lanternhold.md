@@ -53,6 +53,9 @@ shadows, or Fast; Fast is the default on touch screens), `sound`, `room` (the la
 `best:<map id>:<difficulty>`, the best wave held. **stats.js:** `max('wave', waves held)` and `add('bosses', n)`;
 the Leaderboards show Most waves held and Gloomwardens beaten.
 
+**Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
+a game. Online play never pauses.
+
 **Touch:** shown only on touch screens (`body.touch`): tap a tower button, tap a tile to see the tower there, tap it
 again to build; drag to move the board, pinch to zoom. The camera fits the board into the space the HUD leaves
 (`fitCam`, `measureHud`), and on an upright phone the wave box becomes a row under the top bar and the dock gets

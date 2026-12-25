@@ -2682,6 +2682,8 @@ function addPing(u, n, k, x, y, z) { for (let i = pingList.length - 1; i >= 0; i
 // ---- Panels ----
 function closePanels() { ['party', 'shop', 'keypad', 'settings', 'pause', 'nhelp'].forEach(id => $(id).hidden = true); if (G.panel === 'chat') closeChat(); G.panel = ''; lockPointer(); }
 function openPanel(id) { closePanels(); G.panel = id; $(id).hidden = false; if (document.pointerLockElement) document.exitPointerLock(); }
+// a phone that leaves the app comes back to the pause menu, so a call never costs a solo game (online never pauses)
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&matchMedia('(pointer:coarse)').matches&&G.mode === 'play' && !G.online && !G.panel)openPause()});
 function openPause() { openPanel('pause'); $('pauseSub').textContent = G.online ? 'The run keeps going for everyone else.' : 'The run is paused.'; }
 $('resume').onclick = () => closePanels();
 $('pauseParty').onclick = () => openParty();

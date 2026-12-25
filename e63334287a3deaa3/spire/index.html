@@ -2877,6 +2877,8 @@ let pauseShownAt=0;
 function pauseSubText(){return G.mode==='online'?(Net.isPublic?'Public tower':'Room '+(Net.room||'').replace(/^tw-/,''))+' · the clock keeps running':G.mode==='obby'?'Obby · stage '+(G.cp+1)+' · the clock is stopped':G.mode==='practice'?'Practice · '+T(G.W.name):T(G.W.name)+' · the clock is stopped'}
 // The pause line holds the tower's name: rebuilt when the language changes (lang.js).
 document.addEventListener('backroom:lang',()=>{if(G.pauseOpen)$('pauseSub').textContent=pauseSubText()});
+// a phone that leaves the app comes back to the pause menu, so a call never costs a solo game (online never pauses)
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&matchMedia('(pointer:coarse)').matches&&G.mode!=='online'&&!G.pauseOpen)showPause()});
 function showPause(){
   if(!playing())return;
   G.paused=G.mode!=='online';G.pauseOpen=true;pauseShownAt=performance.now();

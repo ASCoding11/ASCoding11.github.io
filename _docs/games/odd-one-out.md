@@ -40,6 +40,9 @@ type, add a `defProp` line (and `{elig: false}` for things players shouldn't tur
 `hunterRoom` for the waiting room outside the map) and add it to `MAPS`; keep every placed object where a player can
 walk up to it.
 
+**Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
+a game. Online play never pauses. While paused in practice `now()` stands still, so the clock on screen does too.
+
 **Maps** (`MAPS`, in the order the Map switches show them): Starlight Galleria (a shopping mall; short name Mall),
 Willow Lane (a house with a garage and a yard; House), Brightside Office (Office) and, since December 2026, Kapok
 Creek (an expedition camp in a rainforest clearing; Jungle) and Comet Clipper (a starship; Ship). The practice

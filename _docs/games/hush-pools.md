@@ -24,6 +24,9 @@ Everything uses the `wet` material: painted colour and gloss, the working lamps 
 `FIG.props`, drawn with one shared material (`FMAT`); a room's light trays are hidden when it is more than 20 m
 away. Touch screens get simpler shapes.
 
+**Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
+a game. Online play never pauses.
+
 **Look:** dark on purpose, but the way across must read on a dim laptop: the mist is a dim green-grey (`FOG`), a
 cold fill (hemisphere and ambient light) keeps tiles, edges and the monster visible, and real light comes only from
 the few ceiling panels that still work and the lamps over the doors (`LV.lamps`, built in `buildLevel`: working

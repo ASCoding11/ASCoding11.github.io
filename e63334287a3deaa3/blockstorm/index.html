@@ -2846,6 +2846,8 @@ function lockPointer() {
     if (r && r.catch) r.catch(() => { G.noLock = true; });
   } catch (e) { G.noLock = true; }
 }
+// a phone that leaves the app comes back to the pause menu, so a call never costs a solo game (online never pauses)
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&matchMedia('(pointer:coarse)').matches&&!netActive() && !G.paused)setPaused(true)});
 function setPaused(v) {
   if (G.state !== 'play') return;
   G.paused = v; $('#pause').hidden = !v;
