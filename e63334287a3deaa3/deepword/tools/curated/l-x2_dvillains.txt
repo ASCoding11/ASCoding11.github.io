@@ -47,8 +47,8 @@ Amos Slade
 [add]
 Queen Grimhilde|grimhilde
 Wicked Stepmother
-Anastasia Tremaine
-Drizella Tremaine
+Anastasia Tremaine|Anastasia
+Drizella Tremaine|Drizella
 Lucifer the cat
 Hyenas
 Banzai

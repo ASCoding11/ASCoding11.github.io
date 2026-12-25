@@ -318,7 +318,7 @@ Melissa and Doug stuffed animals
 Aurora plush
 Ganz
 Paddington Bear
-Winnie the Pooh plush
+Winnie the Pooh plush|winnie the pooh
 Stuffed dog
 Stuffed cat
 Stuffed bunny
@@ -545,8 +545,8 @@ Octonauts game
 Puffin Rock
 Bluey toys
 Hey Duggee
-Peppa Pig toys
-Paw Patrol toys
+Peppa Pig toys|peppa pig
+Paw Patrol toys|paw patrol
 Gabby's Dollhouse|gabbys dollhouse
 Blue's Clues|blues clues
 Baby Shark game

@@ -60,7 +60,7 @@ Nintendo GameCube|gamecube
 Nintendo Wii|wii
 Optical mouse
 Laser mouse
-Laser hair removal
+Laser hair removal|hair removal
 Tattoo removal
 LASIK|lasik eye surgery
 PRK eye surgery
@@ -112,7 +112,7 @@ LiDAR scanner on iPad|ipad pro
 Kinect
 Laser speed gun|laser speed trap
 Lidar speed gun
-Laser sight
+Laser sight|gun sight
 Laser rifle sight
 Laser designator
 Laser-guided bomb|laser guided bomb
@@ -188,7 +188,7 @@ Conveyor belt sensor
 Package sorting machine
 Amazon warehouse
 Post office sorting machine
-Grocery checkout scanner
+Grocery checkout scanner|supermarket till|checkout
 Point of sale scanner
 Inventory gun
 Handheld scanner
@@ -196,7 +196,7 @@ Ticket scanner
 Boarding pass scanner
 Passport scanner
 Library self-checkout
-Laser projector
+Laser projector|projector
 Cinema projector|movie theater projector
 Laser TV
 Home theater projector
@@ -722,6 +722,9 @@ Laser collimator
 Telescope collimator
 Laser goggles
 Laser safety glasses
+laser tag|quasar
+steel cutting|cutting
+security system|laser alarm
 
 [drop]
 godzilla

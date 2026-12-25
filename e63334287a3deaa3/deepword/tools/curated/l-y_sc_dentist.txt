@@ -33,6 +33,9 @@ hygienist
 magazine
 sink
 plaque
+dental assistant
+--- 30
+cotton
 
 [gem]
 laughing gas
@@ -144,7 +147,7 @@ Shot
 Syringe
 Injection
 Cotton roll
-Cotton swab
+Cotton swab|swab
 Gauze pad
 Dry angle
 Rubber dam
@@ -738,3 +741,9 @@ Soft music
 Jazz
 Pop music
 Christmas music
+cotton|cotton wool|cotton wool roll
+dentures|false teeth
+dental assistant|dental nurse
+sink|spit bowl
+mouthwash|pink water|pink mouthwash
+probe|hook|dental hook

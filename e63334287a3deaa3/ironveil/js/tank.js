@@ -254,7 +254,7 @@
       if (far < 140) { const tag = HIT.box ? HIT.box.tag : MO.ground.at(HIT.x, HIT.z).kind; F.impact(HIT.x, HIT.y, HIT.z, HIT.nx, HIT.ny, HIT.nz, tag); A.play(tag === 'metal' ? 'hit_metal' : tag === 'wood' ? 'hit_wood' : tag === 'stone' ? 'hit_stone' : 'hit_dirt', { x: HIT.x, y: HIT.y, z: HIT.z, vol: 0.6 }); }
       if (far > l - 1) A.play('whiz', { x: hx, y: hy, z: hz, vol: 0.8 }); }
     A.play('shot_smg_enemy', { x: mx, y: my, z: mz, vol: 1, pitch: 0.78 });
-    F.light(mx, my, mz, [1, 0.62, 0.3], 6, 12, 0.06); F.add.add({ x: mx + dx * 0.2, y: my + dy * 0.2, z: mz + dz * 0.2, life: 0.05, size: 0.4, r: 6, g: 3.4, b: 1.2, a: 1 });
+    F.light(mx, my, mz, [1, 0.62, 0.3], 6, 12, 0.06); F.flash(mx, my, mz, dx, dy, dz, 0.9, 1);
   }
 
   /* driving: along the route, slowing for the bends and halting for a shot; it parks at the last point */

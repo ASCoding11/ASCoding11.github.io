@@ -35,6 +35,7 @@ watch
 ornament
 armor
 --- 30
+Wet floor
 
 [gem]
 beetle
@@ -156,7 +157,7 @@ Candle
 Lamp
 Light bulb
 Lantern
-Flashlight
+Flashlight|torch
 Lighthouse
 Neon sign|neon lights
 Fairy lights|string lights
@@ -691,3 +692,4 @@ Ice|diamonds ice
 Grillz
 Gold chain necklace
 Medallion necklace
+Wet floor

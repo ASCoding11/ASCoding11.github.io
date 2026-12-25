@@ -35,6 +35,8 @@ oil
 pepper
 degrees
 --- 30
+Method
+Gas mark
 
 [gem]
 saute
@@ -48,3 +50,8 @@ blanch
 
 [drop]
 roll a joint
+
+[add]
+Method
+Gas mark
+servings|serves four

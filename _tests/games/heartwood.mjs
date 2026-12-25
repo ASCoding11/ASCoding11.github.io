@@ -72,6 +72,18 @@ export default {
       const a = await forks(); await t.eval(() => { Heartwood.world.resetPeople(); }); await t.run(500); const b = await forks();
       t.same(a.n, 2, 'forklifts in the yard'); t.same(a.ids.split(',').length, 3, 'shapes for ' + a.n + ' forklifts'); t.same(b, a, 'the same forklifts and shapes after the crew is built again');
     } },
+    'a Cmd shortcut does nothing in the game, and no key sticks after it': { sizes: ['computer'], test: async t => {
+      await t.press('#play'); await t.run(300);
+      const send = (type, key, code, metaKey) => t.eval(a => { const e = new KeyboardEvent(a[0], { key: a[1], code: a[2], metaKey: !!a[3], bubbles: true, cancelable: true }); document.body.dispatchEvent(e); return e.defaultPrevented; }, [type, key, code, metaKey]);
+      // a Mac: Cmd goes down, a letter goes down, Cmd comes up, and nothing says that the letter was let go
+      const cmd = async (key, code) => { await send('keydown', 'Meta', 'MetaLeft', true); const took = await send('keydown', key, code, true); await send('keyup', 'Meta', 'MetaLeft'); return took; };
+      const where = () => t.eval(() => { const p = Heartwood.core.S.p; return [p.x, p.z]; }), walked = async () => { await t.run(300); const a = await where(); await t.run(900); const b = await where(); return +Math.hypot(a[0] - b[0], a[1] - b[1]).toFixed(1); };
+      await cmd('c', 'KeyC'); await t.run(300); t.same(await t.eval(() => document.querySelector('#crew').hidden), true, 'Cmd+C opened nothing');
+      t.same(await cmd('s', 'KeyS'), false, 'Cmd+S was taken from the browser'); t.same(await walked(), 0, 'steps walked alone after Cmd+S');
+      await send('keydown', 'w', 'KeyW'); await t.run(200); await send('keydown', 'Meta', 'MetaLeft', true); await send('keyup', 'Meta', 'MetaLeft'); t.same(await walked(), 0, 'steps walked alone after W and Cmd');
+      await send('keydown', 'w', 'KeyW'); t.check(await walked() > 1, 'W no longer walks'); await send('keyup', 'w', 'KeyW');
+      await send('keydown', 'c', 'KeyC'); await send('keyup', 'c', 'KeyC'); await t.run(300); t.same(await t.eval(() => document.querySelector('#crew').hidden), false, 'C on its own still opens it');
+    } },
     'a trackpad pinch or sideways swipe over the page stays in the game': { sizes: ['computer'], test: async t => {
       await t.press('#play'); await t.run(300);
       t.same(await t.eval(() => {
@@ -85,6 +97,8 @@ export default {
   breaks: [
     { name: 'an area stops at a straight line', file: 'js/world.js', find: 'rim.name = \'rim-\' + a.id; scene.add(rim);', put: 'scene.add(rim);', test: 'every area\'s ground fades out over its neighbours instead of stopping at a straight line' },
     { name: 'every forklift makes its own shapes', file: 'js/yard.js', find: 'FORK = FORK || forkShapes();', put: 'FORK = forkShapes();', test: 'every forklift shares the same three shapes, however often the crew is built again' },
+    { name: 'a Cmd shortcut acts in the game', file: 'js/game.js', find: "if (T.combo(e)) return;", put: '', test: 'a Cmd shortcut does nothing in the game, and no key sticks after it' },
+    { name: 'a key sticks after Cmd', file: 'js/game.js', find: "T.cmdKey(function () { keys = {}; });", put: '', test: 'a Cmd shortcut does nothing in the game, and no key sticks after it' },
     { name: 'a trackpad swipe leaves the game', file: 'js/game.js', find: ' T.trackpad();', put: '', test: 'a trackpad pinch or sideways swipe over the page stays in the game' },
     { name: 'nothing is made ready before play', file: 'js/game.js', find: '\n  T.warm(THREE, renderer, W.scene, W.camera);', put: '', test: 'walking round for the first time never stops the picture' },
     { name: 'the shadow of a pile is not made ready', file: '../tycoon.js', find: ', new THREE.InstancedMesh(geo, new THREE.MeshBasicMaterial(), 1)]', put: ']', test: 'walking round for the first time never stops the picture' },

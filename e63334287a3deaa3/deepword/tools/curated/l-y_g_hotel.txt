@@ -39,6 +39,8 @@ Premier Inn
 Butlin's
 Center Parcs
 Disneyland Hotel
+Disneyland
+Walt Disney World
 
 [gem]
 Icehotel
@@ -80,3 +82,7 @@ Carlton Cannes|Carlton
 Hotel Negresco|Negresco
 Shangri-La
 Gleneagles Hotel|Gleneagles
+Disneyland|Disneyland Resort|Disneyland California
+Walt Disney World|Disney World|Disneyworld
+Aspen
+Benidorm

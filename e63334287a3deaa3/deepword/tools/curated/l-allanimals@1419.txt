@@ -38,3 +38,10 @@ Sun spider
 Moon snail
 Clouded salamander
 Starry flounder
+
+[add]
+Rainbowfish
+Sunbittern
+Mooneye
+Stargazer
+Moonrat

@@ -47,3 +47,4 @@ Bullet
 Missile
 Hypersonic jet|hypersonic plane
 motorcycle|motorbike
+International Space Station|space station

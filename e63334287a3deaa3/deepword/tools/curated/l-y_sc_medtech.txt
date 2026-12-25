@@ -199,7 +199,7 @@ Epidural
 Nerve block
 Sedation
 Surgical robot
-Keyhole surgery|minimally invasive surgery
+Keyhole surgery|minimally invasive surgery|keyhole
 Microsurgery
 Laser surgery
 Mohs surgery
@@ -254,7 +254,7 @@ Dermatome
 Bone marrow needle
 Syringe
 Needle
-IV drip
+IV drip|drip
 IV pump
 Bandage
 Gauze
@@ -376,7 +376,7 @@ Orthognathic surgery
 Root planing
 Tooth extraction
 Dental drill
-Dental mirror
+Dental mirror|mirror
 Dental probe|explorer
 Scaler
 Dental crown
@@ -806,3 +806,12 @@ Maze procedure
 Septal myectomy
 Alcohol septal ablation
 Heart bypass machine
+MRI|MRI scanner
+CT scan|scan|scanner
+blood pressure cuff|blood pressure monitor
+EKG|ECG|ECG machine
+reflex hammer|hammer
+cast|plaster cast
+barium swallow|barium meal
+penlight|torch
+surgery|operation

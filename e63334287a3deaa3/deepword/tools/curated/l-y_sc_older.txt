@@ -35,6 +35,12 @@ Coca-Cola
 Big Bang
 castle
 --- 30
+church
+antiques
+photographs
+television
+cathedral
+Tower Bridge
 
 [gem]
 Liberty Bell
@@ -45,3 +51,20 @@ Dead Sea Scrolls
 Oxford University
 Greenland shark
 baseball
+
+[add]
+Westminster Abbey
+church|churches
+cathedral|cathedrals
+Tower Bridge
+the monarchy|monarchy
+tortoise|giant tortoise
+antiques|antique
+photographs|photos|photograph
+television|TV
+cricket
+Marmite
+rocks|stones
+clock|grandfather clock
+trees|oak tree|oak
+ocean|the sea|sea

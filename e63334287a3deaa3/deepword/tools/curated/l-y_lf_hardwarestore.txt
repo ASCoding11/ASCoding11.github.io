@@ -35,6 +35,12 @@ Hose
 Door
 Sandpaper
 --- 30
+Compost
+Paint thinner
+Curtain rod
+Grill
+Spackle
+Electrical wire
 
 [lure]
 Extension cord
@@ -51,3 +57,18 @@ Grout
 Plunger
 Paint swatches
 Washers
+
+[drop]
+Nail polish remover|paint thinner
+
+[add]
+Radiator
+Compost
+Paint thinner|white spirit|mineral spirits
+Curtain rod|curtain rail|curtain pole
+Turpentine|turps
+Trash bags|bin bags
+Wood|timber
+Electrical wire|cable|electric cable|electrical cable
+Spackle|filler|wall filler
+Grill|barbecue|bbq

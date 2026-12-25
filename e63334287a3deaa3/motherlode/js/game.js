@@ -1092,17 +1092,19 @@
     if (window.TycoonShop && TycoonShop.isOpen && TycoonShop.isOpen()) return;   // the shop panel has the keys
     if (adOpen()) return;                                                         // so does a rewarded ad
     if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
-    if (dv.isOpen()) { if (dv.key(e)) { e.preventDefault(); return; } if (e.key !== 'm' && e.key !== 'M') return; }
+    if (T.combo(e)) return;                                                       // Cmd+C is the browser's, not the crew's
+    var k = T.letter(e, 'wscm');
+    if (dv.isOpen()) { if (dv.key(e)) { e.preventDefault(); return; } if (k !== 'm') return; }
     if (e.key === 'Escape') { if (!modalEl.hidden) closeModal(); else if (!panel.hidden) closePanel(); else openMenu(); e.preventDefault(); return; }
     if (!modalEl.hidden) return;
     var step = 60 / SC;
-    if (e.key === 'ArrowDown' || e.key === 's') { camGoal = null; camY += step; clampCam(); e.preventDefault(); }
-    else if (e.key === 'ArrowUp' || e.key === 'w') { camGoal = null; camY -= step; clampCam(); e.preventDefault(); }
+    if (e.key === 'ArrowDown' || k === 's') { camGoal = null; camY += step; clampCam(); e.preventDefault(); }
+    else if (e.key === 'ArrowUp' || k === 'w') { camGoal = null; camY -= step; clampCam(); e.preventDefault(); }
     else if (e.key === 'PageDown') { camGoal = null; camY += VH / SC * 0.8; clampCam(); }
     else if (e.key === 'PageUp') { camGoal = null; camY -= VH / SC * 0.8; clampCam(); }
     else if (e.key === 'Home') { camGoal = homeCam(); }
-    else if ((e.key === 'c' || e.key === 'C') && !e.repeat) { openCrew(); }
-    else if ((e.key === 'm' || e.key === 'M') && !e.repeat) { mute(!set.mute); toast(set.mute ? L('Sound is off') : L('Sound is on'), ''); }
+    else if (k === 'c' && !e.repeat) { openCrew(); }
+    else if (k === 'm' && !e.repeat) { mute(!set.mute); toast(set.mute ? L('Sound is off') : L('Sound is on'), ''); }
     else if (e.key === ' ' && core.crystal && onScreen(core.crystal.i * ROW + 86)) { if (!e.repeat) tapCrystal(); e.preventDefault(); }
     else if (e.key === ' ' && core.vein.now && core.vein.now.m === S().cur && onScreen(core.vein.now.i * ROW + 86)) { if (!e.repeat) tapVein(); e.preventDefault(); }
     else if (e.key === ' ') { var m = S().cur, M = S().mines[m]; for (var i = 0; i < M.shafts.length; i++) if (!core.isAuto(m, i)) { tapShaft(m, i); break; } e.preventDefault(); }
@@ -1743,7 +1745,7 @@
     var gp = goalPay(gl); if (gp !== goalPayK) { goalPayK = gp; q('#grw').innerHTML = pic(esc(gp)); } q('#grw').hidden = !gp;
     if (welcoming) core.youFirst();                        // the Foreman's minute starts when the card closes
     // the second line: whichever matters now, never more than one (secondLine)
-    var had = !!second, what = second = (!digSeen && secondLine() === 'dig' ? '' : starLine()) || secondLine(), b2 = what === 'dig' && core.dig.now(), l2 = b2 ? L('The dig: {b}', { b: dv.of(b2.round, D.DIG.list[b2.c].bones[b2.part]) }) + '|' + b2.got + '/' + b2.of : what === 'star' ? L('Cash in for Stars') + '|x' + multTx(core.starGainMult()) : '';
+    var had = !!second, what = second = (!digSeen && !core.goal().endless && secondLine() === 'dig' ? '' : starLine()) || secondLine(), b2 = what === 'dig' && core.dig.now(), l2 = b2 ? L('The dig: {b}', { b: dv.of(b2.round, D.DIG.list[b2.c].bones[b2.part]) }) + '|' + b2.got + '/' + b2.of : what === 'star' ? L('Cash in for Stars') + '|x' + multTx(core.starGainMult()) : '';
     if (l2 !== gTwoK) { gTwoK = l2; q('#gTwo').hidden = !l2; l2 = l2.split('|'); q('#gTwo').innerHTML = pic(what === 'star' ? '⭐' : '🦴') + ' <span>' + esc(l2[0]) + '</span><b>' + esc(l2[1] || '') + '</b>'; }
     TycoonJobs.line(jobLn, core.jobs, what !== 'job');
     if (had !== !!second) resize();
@@ -1792,20 +1794,21 @@
 
   // 'dig', 'job' or '': what the second line of the box is about. The dig until it has been looked at once; then whichever of the two
   // you are in the middle of (its count moved in the last minute); else a job, and once those are done, a bone that waits.
-  var boxB = 0, second = '', gTwoK = '', goalPayK = null, digSeen = false, seen = { job: '', dig: '' }, movedAt = { job: -1e9, dig: -1e9 };
+  var boxB = 0, second = '', gTwoK = '', goalPayK = null, digSeen = false, seen = { job: '', dig: '' }, movedAt = { job: -1e9, dig: -1e9 }, jobIds = '';
   function moved(k, v) { if (seen[k] !== v) { if (seen[k]) movedAt[k] = performance.now(); seen[k] = v; } return performance.now() - movedAt[k] < 60000; }
   function secondLine() {
-    var b = core.dig.now(), job = !!core.jobs.line(), bm = moved('dig', b ? b.n + ':' + b.got : ''), jm = moved('job', core.jobs.today().map(function (j) { return j.i + j.n; }).join('|'));
+    var today = core.jobs.today(), ids = today.map(function (j) { return j.i; }).join(); if (ids !== jobIds) { jobIds = ids; seen.job = ''; }   // a new day's list is not work you did
+    var b = core.dig.now(), job = !!core.jobs.line(), bm = moved('dig', b ? b.n + ':' + b.got : ''), jm = moved('job', today.map(function (j) { return j.i + j.n; }).join('|'));
     if (b && (!b.n && !b.got && !digSeen || bm && movedAt.dig >= movedAt.job)) return 'dig';
     if (job && jm) return 'job';
     return b && bm ? 'dig' : job ? 'job' : b ? 'dig' : '';
   }
 
-  // 'star' when cashing in is the goal and worth it: for the first two minutes, then only while nothing else has the line, and
+  // 'star' when cashing in is worth it and the goal, or the goals have run out (the endless ones never ask for it): for the first two minutes, then only while nothing else has the line, and
   // never while you are in the middle of a job or the dig
   var starAt = 0;
   function starLine() {
-    if (core.goal().kind !== 'prest' || !core.starReady()) { starAt = 0; return ''; }
+    var gl = core.goal(); if (gl.kind !== 'prest' && !gl.endless || !core.starReady()) { starAt = 0; return ''; }
     var t = performance.now(); if (!starAt) starAt = t;
     var other = secondLine(); return !other || t - starAt < 120000 && t - Math.max(movedAt.job, movedAt.dig) > 60000 ? 'star' : '';
   }

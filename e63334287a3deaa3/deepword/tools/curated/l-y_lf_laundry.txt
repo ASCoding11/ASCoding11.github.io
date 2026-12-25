@@ -53,3 +53,17 @@ Mesh laundry bag
 
 [drop]
 snowmobile helmet
+
+[add]
+Dryer|tumble dryer
+Detergent|washing powder
+Fabric softener|conditioner
+Basket|washing basket
+Lost sock|odd socks
+Clothespins|pegs|clothes pegs
+Drying rack|clothes horse|airer
+Clothesline|washing line
+Tide pods|capsules|pods|washing tablets|tablets
+Cabinets|Cupboard
+Water heater|Boiler
+Stain remover|vanish
