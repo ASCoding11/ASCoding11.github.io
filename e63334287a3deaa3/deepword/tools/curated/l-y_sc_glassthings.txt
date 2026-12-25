@@ -30,6 +30,8 @@ wine glass
 stained glass window
 pitcher
 lens
+Windscreen
+greenhouse
 
 [gem]
 Louvre Pyramid
@@ -426,7 +428,7 @@ Glass staircase
 Glass railing|glass balustrade
 Glass partition
 Glass shelf|glass shelves
-Glass cabinet|china cabinet
+Glass cabinet|china cabinet|cabinet
 Curio cabinet
 Glass desk
 Dining table top|glass table top
@@ -716,7 +718,7 @@ Bottle lamp
 Glass stirring rod
 Glass nail file
 Glass pestle
-Glass jug
+Glass jug|jug
 Glass growler|growler
 Demijohn
 Carboy

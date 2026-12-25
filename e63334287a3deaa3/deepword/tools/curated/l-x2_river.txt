@@ -1950,3 +1950,7 @@ Brine shrimp|sea monkeys
 Opossum shrimp
 California blackworm
 Water springtail
+Water beetle
+Salamander
+Swan|cygnet
+Duck|duckling|ducklings

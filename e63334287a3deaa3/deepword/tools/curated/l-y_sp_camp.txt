@@ -35,6 +35,10 @@ talent show
 frisbee
 water balloon fight
 --- 30
+Singing
+treasure hunt
+Football
+Make friends
 
 [gem]
 gaga ball
@@ -139,7 +143,7 @@ cookout
 campfire cooking
 foil packet dinners|hobo dinners
 dutch oven cooking
-roasting marshmallows
+roasting marshmallows|toasting marshmallows|marshmallows
 hot dog roast
 pie irons
 popcorn over the fire
@@ -171,7 +175,7 @@ closing ceremony
 opening ceremony
 candlelight ceremony
 campfire stories
-storytelling
+storytelling|telling stories
 reading time
 journaling
 letter writing
@@ -436,7 +440,7 @@ ghost walk
 haunted trail
 camp legend
 snipe hunt
-midnight snack
+midnight snack|midnight feast
 cabin raids
 short sheeting
 prank wars
@@ -669,3 +673,15 @@ paper boats
 boat building
 birdwatching walk
 fishing off the dock
+Singing|sing songs|songs
+Football
+Rounders
+Disco
+Make friends|making friends
+rock climbing|climbing
+low ropes course|low ropes
+obstacle course|assault course
+water balloon fight|water fight
+campfire|bonfire
+team building games|team games
+overnight camping|camping

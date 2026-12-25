@@ -35,6 +35,8 @@ mouth
 camel
 pond
 --- 30
+kettle
+Container
 
 [gem]
 water tower
@@ -317,7 +319,7 @@ Cooler box
 Esky
 Lunch cooler
 Can
-Tin can
+Tin can|tin
 Aluminum can
 Paint can
 Paint bucket
@@ -862,3 +864,5 @@ Tube well
 Hand pump well
 Draw well
 Bucket well
+Container
+bathtub|bath

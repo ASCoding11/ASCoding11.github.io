@@ -55,3 +55,19 @@ A fidget spinner
 A menu
 A baby tooth
 A grocery receipt
+
+[add]
+Covid test
+Letter|letter to myself|note|message
+Toilet paper|toilet roll
+Report card|school report
+Tie|school tie
+A lock of hair|lock of hair
+A baby tooth|baby tooth
+Voice recording|recording
+Newspaper clipping|newspaper cutting
+Candy|sweets
+Pacifier|dummy
+A flash drive|flash drive|usb|usb stick|memory stick
+A Covid mask|covid mask
+A handprint|handprint|hand print

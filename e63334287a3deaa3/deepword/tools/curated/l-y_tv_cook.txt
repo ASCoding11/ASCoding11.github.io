@@ -35,6 +35,9 @@ Giada De Laurentiis
 Worst Cooks in America
 Good Eats
 --- 30
+Mary Berry
+Nigella Lawson
+Paul Hollywood
 
 [gem]
 The French Chef
@@ -401,3 +404,4 @@ Epicurious 4 Levels|4 levels
 Bon Appetit Test Kitchen
 Pro Home Cooks
 Emmymade
+Big Zuu

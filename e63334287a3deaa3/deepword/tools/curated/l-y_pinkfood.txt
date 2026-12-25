@@ -35,6 +35,8 @@ peeps
 raw chicken
 steak
 --- 30
+prawns
+pink marshmallows
 
 [gem]
 pink peppercorns
@@ -270,7 +272,7 @@ Taramasalata dip
 Pink tzatziki
 Pink mayonnaise
 Fry sauce
-Marie Rose sauce
+Marie Rose sauce|marie rose|prawn cocktail sauce
 Russian dressing
 Thousand Island dressing
 Prawn cocktail
@@ -437,7 +439,7 @@ Swizzels Drumstick
 Drumstick lolly
 Refreshers candy
 Fruit Salad sweets
-Pink shrimps candy|foam shrimps
+Pink shrimps candy|foam shrimps|shrimps and bananas
 Foam bananas
 Pink mice candy|sugar mice
 Strawberry fudge
@@ -475,3 +477,9 @@ Strawberry Crush
 Pink punch
 Pink Kool-Aid
 Strawberry Kool-Aid
+Percy Pig|percy pigs
+Fondant fancy|french fancy|fondant fancies
+Angel Delight
+Blancmange
+cotton candy|candy floss
+pink donut|doughnut|pink doughnut

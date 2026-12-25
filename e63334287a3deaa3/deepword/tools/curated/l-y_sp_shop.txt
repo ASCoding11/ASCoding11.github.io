@@ -35,6 +35,9 @@ tennis balls
 running shoes
 backpack
 --- 30
+tracksuit
+uniform
+golf ball
 
 [gem]
 mouthguard
@@ -43,3 +46,12 @@ ball pump
 kayak
 resistance bands
 whistle
+
+[add]
+Goalkeeper gloves
+Energy drink
+Flip flops
+jersey|football shirt
+shoes|boots
+hiking boots|walking boots
+swimsuit|trunks|swimming trunks

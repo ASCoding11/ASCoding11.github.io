@@ -35,6 +35,8 @@ Futurama
 Divergent
 Project Hail Mary
 --- 30
+The Matrix
+The War of the Worlds
 
 [gem]
 Firefly
@@ -526,3 +528,4 @@ The Last of Us|last of us
 Looper
 Ex Machina
 2001: A Space Odyssey|2001
+Close Encounters of the Third Kind|close encounters

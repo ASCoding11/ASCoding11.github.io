@@ -684,6 +684,14 @@ cocktail sticks
 cupcake corer
 cookie decorating scribe
 scribe tool
+Cream|double cream
+cocoa powder|cocoa
+mixer|electric whisk|food mixer
+parchment paper|parchment
+bread flour|strong flour|strong white flour
+cling wrap|cling film
+aluminum foil|foil|tin foil
+gelatin|gelatine
 
 [drop]
 pecan pie

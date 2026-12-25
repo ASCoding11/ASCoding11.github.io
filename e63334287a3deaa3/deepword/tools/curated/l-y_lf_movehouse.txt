@@ -349,7 +349,7 @@ Plan where furniture goes
 Get moving quotes
 Compare moving companies
 Book a moving company
-Hire a moving van
+Hire a moving van|hire a van|rent a van|moving van
 Rent a U-Haul|rent a uhaul
 Rent a trailer
 Rent a moving pod|pods
@@ -363,19 +363,19 @@ Take a day off work
 Give notice to the landlord
 End the lease
 Sign a lease
-Sign the lease
+Sign the lease|sign the contract
 Pay the security deposit
 Get the deposit back
 Do a final walkthrough
 Do a move in inspection
 Take photos of damage
-Read the meter|read the meters
+Read the meter|read the meters|meter readings
 Transfer utilities
-Set up utilities
+Set up utilities|set up bills|sort out bills
 Call the gas company
 Turn on the water
 Turn on the gas
-Set up the internet
+Set up the internet|set up internet|get broadband
 Set up cable
 Get a new phone number
 Update their address with the bank
@@ -511,7 +511,7 @@ Shred old papers
 Throw out old food
 Use up the food in the pantry
 Eat everything in the freezer
-Order takeout
+Order takeout|order a takeaway|get a takeaway
 Eat off paper plates
 Use plastic cutlery
 Drink from plastic cups
@@ -741,7 +741,7 @@ Tell their employer
 Tell their kids school
 Tell their doctor
 Tell the dentist
-Tell the bank
+Tell the bank|update bank details
 Tell the credit card company
 Tell the DMV|go to the dmv
 Get a new drivers license
@@ -881,3 +881,20 @@ Call it home
 Start fresh|start over
 Start a new chapter
 Make memories
+Make a cup of tea|put the kettle on
+New carpets|new carpet
+Update driving licence|change driving licence
+Sort out council tax|council tax
+Housewarming party|housewarming|house warming
+Meet the neighbors|say hello to neighbours|say hello to the neighbours
+Find a new doctor|register with a doctor|register with a gp
+Change schools|new school
+Buy furniture|new furniture
+Set up the TV|connect the tv
+Build IKEA furniture|build beds|build the beds
+Hire movers|hire removals|hire removal men
+Change their address|change address|change of address|update address
+Forward their mail|redirect post|redirect mail|forward mail
+Explore|explore the area|explore the neighbourhood
+Tell their friends|tell friends|tell family and friends
+Set up the Wi-Fi|set up wifi

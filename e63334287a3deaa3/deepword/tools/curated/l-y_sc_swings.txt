@@ -35,6 +35,7 @@ pirate ship ride
 trapeze
 vine
 --- 30
+playground swing
 
 [gem]
 Newton's cradle
@@ -249,7 +250,7 @@ pendant light
 pendant lamp
 hanging lamp
 swag lamp
-light bulb on a cord
+light bulb on a cord|light bulb
 crystal chandelier
 paper lantern
 Chinese lantern
@@ -749,3 +750,7 @@ swinging arms
 waving hand
 waving arm
 pendulum arms
+Conker
+Swing boat
+windshield wipers|windscreen wiper
+punching bag|punch bag

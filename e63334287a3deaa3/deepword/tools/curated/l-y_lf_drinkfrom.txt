@@ -35,6 +35,8 @@ Plastic cup
 Shot glass
 Pouch
 --- 30
+Beaker
+Pint glass
 
 [lure]
 Flask
@@ -657,6 +659,13 @@ Stubby
 Thermos cup
 Flask cup
 Dosing cup
+Whisky glass|whiskey glass
+Beer stein|stein
+Juice pouch|pouch drink
+Faucet|tap
+Hands|cupped hands
+Sippy cup|non spill cup|tommee tippee
+Styrofoam cup|polystyrene cup
 
 [drop]
 finger bowl

@@ -110,3 +110,8 @@ soil centipede
 pseudoscorpion
 remipede
 blue tiger
+
+[add]
+Wild boar|boar
+Deer|stag
+Funnel-web spider|funnel web

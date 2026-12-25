@@ -31,6 +31,11 @@ Ouran High School Host Club
 Case Closed
 Black Butler
 Komi Can't Communicate
+Attack on Titan
+Death Note
+Tokyo Ghoul
+--- 30
+Chainsaw Man
 
 [gem]
 Astro Boy
@@ -39,3 +44,10 @@ Doraemon
 Cardcaptor Sakura
 Slam Dunk
 The Way of the Househusband
+
+[add]
+Chainsaw Man
+Berserk
+Akira
+Ranma ½|ranma
+Hellsing
