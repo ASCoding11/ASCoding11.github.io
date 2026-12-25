@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.68', title: 'Boxed speaks Spanish', kind: 'fix',
+     tags: ['Boxed'], items: [
+      'Set the site to Spanish and Boxed follows: menus, live games and share cards. The math problems stay in English.']},
     {date: '2026-12-25', version: '2.233.67', title: 'Dark Splash speaks Spanish', kind: 'fix',
      tags: ['Dark Splash'], items: [
       'Set the site to Spanish and Dark Splash follows: menus, stalls, hints, room names and the painted signs in the pools.']},

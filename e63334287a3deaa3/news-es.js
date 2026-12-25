@@ -7,6 +7,8 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Boxed speaks Spanish": "Boxed ya habla español",
+    "Set the site to Spanish and Boxed follows: menus, live games and share cards. The math problems stay in English.": "Pon el sitio en español y Boxed también cambia: menús, partidas en vivo y tarjetas para compartir. Los problemas de matemática siguen en inglés.",
     "Dark Splash speaks Spanish": "Dark Splash ya habla español",
     "Set the site to Spanish and Dark Splash follows: menus, stalls, hints, room names and the painted signs in the pools.": "Pon el sitio en español y Dark Splash también cambia: menús, puestos, pistas, nombres de las salas y los letreros pintados de las piscinas.",
     "Bed Battles: no more frozen match after a pause": "Bed Battles: la partida ya no se congela tras una pausa",
