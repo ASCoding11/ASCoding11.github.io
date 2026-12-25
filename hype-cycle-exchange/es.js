@@ -191,6 +191,7 @@ if (window.BackRoomLang) (function(){
     "No game has that code. Check it with your host.": "Ninguna partida tiene ese código. Confírmalo con tu anfitrión.",
     "Couldn't join. Check your internet connection and try again.": "No se pudo entrar. Revisa tu conexión e intenta de nuevo.",
     "That code is for another game, not Hype Cycle Exchange. Check it with your host.": "Ese código es de otro juego, no de Hype Cycle Exchange. Confírmalo con tu anfitrión.",
+    "That code is for another game, {game}. Open that one to join.": "Ese código es de otro juego, {game}. Abre ese para entrar.",
     "Trading closed before your trade got there, so it didn't count.": "El mercado cerró antes de que llegara tu operación, así que no contó.",
     "{name}'s account was put back to their last trade.": "La cuenta de {name} volvió a su última operación.",
     "This file couldn't be read. Pick rounds.json or rounds-decades.json.": "No se pudo leer el archivo. Elige rounds.json o rounds-decades.json.",
