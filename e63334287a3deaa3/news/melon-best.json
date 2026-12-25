@@ -1,0 +1,17 @@
+{
+  "kind": "fix",
+  "title": "Melon Merge: your best score never goes down",
+  "tags": [
+    "Melon Merge"
+  ],
+  "items": [
+    "Press Start over in a great run and its score still counts as your best.",
+    "A lower score can no longer replace it."
+  ],
+  "es": {
+    "Melon Merge: your best score never goes down": "Melon Merge: tu mejor puntuación nunca baja",
+    "Melon Merge": "Melon Merge",
+    "Press Start over in a great run and its score still counts as your best.": "Si empiezas de nuevo en plena gran partida, su puntuación sigue contando como la mejor.",
+    "A lower score can no longer replace it.": "Una puntuación más baja ya no puede reemplazarla."
+  }
+}
