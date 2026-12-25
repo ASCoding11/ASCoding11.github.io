@@ -438,6 +438,11 @@ and a knockout topples over as before. Against the sine curves it replaced: the 
 instead of 18, a planted foot stays put (it slipped 1.1 cm a picture), and nothing goes under the ground (3 cm
 before); one character costs about 0.001 ms more.
 
+**Where a shot came from (`hitFrom`, `drawFrom`):** each of the last four players who hit you gets a red curve on a ring
+round the crosshair (up is ahead, down is behind you), wider for a harder hit, gone after 1.5 s. It points at the spot the
+shot was fired from and turns as you turn, but doesn't follow the shooter, so it can't be used to track somebody. The storm
+shows none. It is worked out on your own screen from the hit you already receive; nothing is sent.
+
 **Steps and the camera:** `moveEntity` puts a step up or down into `e.sy` (how far the body is still drawn from where it
 is, at most 0.65 m), which eases away; the camera follows it, so stairs and kerbs don't jolt the view. Touching down
 from the glider, the camera comes in from 7 m to 4 m over about a third of a second (`camAir`) instead of in one

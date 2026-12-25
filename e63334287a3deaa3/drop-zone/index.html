@@ -153,6 +153,9 @@ body:not(.touch) .bar .num{width:66px}   /* (100 is wider than 58 and ran into t
   background:radial-gradient(circle at center,var(--tint) 0 calc(var(--r)*.72),rgba(0,6,12,.34) calc(var(--r) - 7px),var(--rim) calc(var(--r) - 5px) var(--r),rgba(2,5,8,.985) calc(var(--r) + 2px))}
 #scopeR{position:absolute;left:50%;top:50%;width:calc(var(--r)*2);height:calc(var(--r)*2);transform:translate(-50%,-50%);overflow:visible}
 #hurt{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 45%,rgba(200,30,20,.7) 100%);opacity:0}
+/* where a shot came from: a curved mark round the crosshair, on the side it came from (hitFrom) */
+#from{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none}
+#from svg{position:absolute;--s:clamp(210px,38vmin,330px);left:calc(var(--s)/-2);top:calc(var(--s)/-2);width:var(--s);height:var(--s);opacity:0;will-change:transform,opacity}
 /* out in the storm: the edges of the view go a cold violet that breathes (updateWorldFx) */
 #stormv{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 50%,rgba(96,70,190,.55) 100%);opacity:0}
 #tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -502,6 +505,7 @@ body.touch.mbar #topc{top:calc(58px + env(safe-area-inset-top,0px))}
     <div id="tags"></div>
     <div id="scope" hidden><svg id="scopeR" viewBox="-100 -100 200 200" aria-hidden="true"></svg></div>
     <div id="hurt"></div>
+    <div id="from" aria-hidden="true"></div>
     <div id="stormv"></div>
     <svg id="cross" viewBox="-1 -1 2 2" aria-hidden="true"></svg>
     <div id="hitm"></div>
@@ -5278,7 +5282,7 @@ function damageEntity(e,amt,head,shooterId,pt,wkey){
   if(SQ&&shooterId&&teams){const v=e===player?myId():e.id;if(shooterId!==v&&teamOf(shooterId)!=null&&teamOf(shooterId)===teamOf(v))return}   // Duos and Trios: no friendly fire
   amt=Math.max(1,Math.round(amt));
   let sd=0;if(e.sh>0&&wkey!=='storm'){sd=Math.min(e.sh,amt);e.sh-=sd}
-  {const by=shooterId&&wkey!=='storm'?(shooterId===myId()?player:entById(shooterId)):null;if(by&&by!==e&&pt)hurtFx(e,by.pos,amt,head,pt,wkey,shooterId)}
+  {const by=shooterId&&wkey!=='storm'?(shooterId===myId()?player:entById(shooterId)):null;if(by&&by!==e){if(pt)hurtFx(e,by.pos,amt,head,pt,wkey,shooterId);if(e===player)hitFrom(shooterId,by.pos,amt)}}
   e.hp-=amt-sd;e.useT=0;e.lastBy=shooterId;e.hurtT=2;
   if(e===player){hurtA=Math.min(.8,hurtA+.16+amt/250);if(wkey!=='storm')sfxHurt()}
   if(e.ai&&shooterId){e.ai.threat=shooterId;e.ai.hurt=2.5}
@@ -7091,6 +7095,18 @@ const HUD_WORDS=[['slotwall','.nm','Wall'],['slotfloor','.nm','Floor'],['slotram
 function hudStatic(){compassBuild();for(const [id,q,en,k] of HUD_WORDS){const el=q?$(id).querySelector(q):$(id),v=T(k||en);if(el)el.textContent=v===k?en:v}   // (k: its own key, where the same English means something else elsewhere)
   $('tPause').setAttribute('aria-label',T('Pause'));$('mini').setAttribute('aria-label',T('Map'))}
 hudStatic();
+// Where a shot came from (December 2026): one mark for each of the last four who hit you, on a ring round the crosshair (up is ahead,
+// down is behind you). It points at the spot they fired from, not at where they are now, so it can't be used to follow somebody,
+// turns as you turn, and fades over FROM_T; another hit from the same one lights it again, wider for a harder hit.
+const FROM_T=1.5,froms=[];
+function hitFrom(id,pos,amt){
+  if(!froms.length)for(let i=0;i<4;i++){const d=document.createElementNS('http://www.w3.org/2000/svg','svg');d.setAttribute('viewBox','-50 -50 100 100');d.innerHTML='<path fill="none" stroke="rgba(20,4,2,.55)" stroke-width="5.4" stroke-linecap="round"/><path fill="none" stroke="#ff5a45" stroke-width="3.2" stroke-linecap="round"/>';$('from').appendChild(d);froms.push({d,t:0,id:'',x:0,z:0})}
+  const f=froms.find(f=>f.t>0&&f.id===id)||froms.reduce((a,b)=>b.t<a.t?b:a),w=clamp(.2+amt/220,.24,.55),x=(46*Math.sin(w)).toFixed(1),y=(-46*Math.cos(w)).toFixed(1);
+  f.t=FROM_T;f.id=id;f.x=pos.x;f.z=pos.z;for(const q of f.d.children)q.setAttribute('d','M-'+x+' '+y+'A46 46 0 0 1 '+x+' '+y)}
+function drawFrom(dt){
+  for(const f of froms){if(f.t<=0)continue;f.t=player.alive&&inMatch?Math.max(0,f.t-dt):0;
+    const x=f.x-player.pos.x,z=f.z-player.pos.z,sy=Math.sin(player.yaw),cy=Math.cos(player.yaw);
+    f.d.style.opacity=Math.min(1,f.t/.7).toFixed(2);if(f.t>0)f.d.style.transform='rotate('+Math.atan2(x*cy-z*sy,-x*sy-z*cy).toFixed(3)+'rad)'}}
 let hurtA=0,hitT=0,lastHud='',bannerTimer=0,placeT=0,stormSeen='';
 // The hit marker pops in a little large and settles (bigger and gold for a headshot); a knockout of yours gets a big red
 // one that holds a moment, with its own sound. Web Animations, so restarting it costs no layout; reduced motion: no pop.
@@ -7176,7 +7192,7 @@ function updateHud(dt){
   hudSet(hud.cross,'c:transform',`translate(${Math.floor(VW/2)-VW/2}px,${Math.floor(VH/2)-VH/2}px)`);   // on a whole pixel, so the lines are sharp
   hudSet(hud.cross,'c:visibility',scoped?'hidden':'visible');
   hitT-=dt;hudSet(hud.hitm,'h:opacity',hitT>0?'1':'0');
-  hurtA=Math.max(0,hurtA-dt*1.2);hudSet(hud.hurt,'u:opacity',hurtA.toFixed(2));
+  drawFrom(dt);hurtA=Math.max(0,hurtA-dt*1.2);hudSet(hud.hurt,'u:opacity',hurtA.toFixed(2));
   // match info: players left, your knockouts, the storm clock
   const al=inPlay()?(GM==='cr'?crHere():SQ?sqTeamsAlive().size:aliveIds().length):0;hudSet(hud.alive,'#al',String(al));hudSet(hud.kills,'#k',String(myKills));hudSet(hud.aliveL,'#alL',T(GM==='cr'?'here':SQ?(al===1?'team':'teams'):'left'));
   let stx='',closing=false;
