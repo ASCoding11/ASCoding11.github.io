@@ -670,3 +670,7 @@ Combine trailer
 Header trailer
 Header cart
 Low loader trailer
+Plow|plough
+Jackhammer|pneumatic drill
+Hay tedder|hay turner
+Truck|lorry

@@ -127,8 +127,6 @@ bunny chow
 beef on weck
 fool's gold loaf
 
-[deep]
-
 [add]
 # ---- more spellings for answers the list already has
 pb and j|pb j|p b and j|pbnj|pb n j|peanut butter n jelly|peanut butter jelly sandwich|peanutbutter and jelly|peanut butter and jely|peanut butter and jelly sandwhich|pbj sandwich|pb and j sandwich|uncrustable|uncrustables|grilled pbj|grilled peanut butter and jelly|peanut butter and grape jelly|peanut butter and strawberry jam|peanut butter and jelly sandwiches|pb and jelly|peanutbutter jelly
@@ -262,7 +260,7 @@ Taco|tacos|soft taco|hard taco|street taco|street tacos|fish taco|fish tacos
 Buffalo chicken|buffalo chicken sandwich|buffalo chicken sub|buffalo chicken hoagie|buffalo chicken sandwhich|buffalo chicken finger sub|buffalo chicken melt|buffalo chicken panini|buffalo chicken cheesesteak|buffalo chicken cutlet
 Cold cut|cold cut combo|cold cut sub|cold cuts|cold cut sandwich|deli sandwich|deli meat sandwich|lunch meat sandwich|lunchmeat sandwich|deli meat|lunch meat|cold cut trio|meat and cheese|meat and cheese sandwich|ham and turkey|american sub
 Peanut butter and banana|peanut butter banana|peanut butter banana sandwich|peanut butter and banana sandwich|pb and banana|pb banana|banana and peanut butter|peanut butter banana honey|peanut butter banana and honey
-Banana sandwich|banana and mayo|banana and mayonnaise|banana mayo sandwich|banana and mayonnaise sandwich|mashed banana sandwich|banana butty|banana sarnie
+Banana sandwich|banana and mayo|banana and mayonnaise|banana mayo sandwich|banana and mayonnaise sandwich|mashed banana sandwich|banana butty|banana sarnie|banana
 Peanut butter and pickle|peanut butter pickle|peanut butter pickle sandwich|peanut butter and pickle sandwich|pb and pickle|peanut butter and pickles
 Cream cheese and jelly|cream cheese and jelly sandwich|cream cheese and jam|cream cheese and jam sandwich|jelly and cream cheese|cream cheese sandwich|cream cheese and guava
 Cream cheese and olive|cream cheese and olive sandwich|olive and cream cheese|olive sandwich|olive nut sandwich|cream cheese and olives
@@ -329,7 +327,7 @@ Soppressata|soppressata sandwich|sopressata sandwich|sopressata
 Brie and cranberry|brie sandwich|brie and cranberry sandwich|brie and apple|brie and apple sandwich|brie and bacon|brie and bacon sandwich|brie baguette|brie and grape|turkey brie and cranberry
 Labneh sandwich|labneh and zaatar|labneh wrap|labneh and cucumber|labneh and olive|zaatar and labneh
 Mac and cheese sandwich|grilled mac and cheese|mac and cheese grilled cheese|mac n cheese sandwich|grilled mac and cheese sandwich|mac and cheese melt|mac and cheese burger
-Marmite sandwich|marmite and butter sandwich|marmite and cheese sandwich|marmite sarnie|cheese and marmite
+Marmite sandwich|marmite and butter sandwich|marmite and cheese sandwich|marmite sarnie|cheese and marmite|marmite
 Vegemite sandwich|vegemite and cheese sandwich|vegemite and butter sandwich|vegemite sanga|cheese and vegemite
 Prawn mayo|prawn mayonnaise|prawn mayo sandwich|prawn mayonnaise sandwich|prawn cocktail sandwich|prawn sandwich|prawn sarnie|prawn and avocado|prawn marie rose|shrimp mayo sandwich
 Pie barm|wigan kebab|pie butty|pie sandwich|pie in a barm|pie in a roll
@@ -1226,7 +1224,7 @@ tuna mayo sandwich
 tuna and sweetcorn sandwich
 tuna and cucumber sandwich
 tuna and tomato sandwich
-salmon and cucumber sandwich
+salmon and cucumber sandwich|Salmon and cucumber
 salmon and cream cheese sandwich
 crab and avocado sandwich
 rotisserie chicken sandwich
@@ -1406,7 +1404,7 @@ Meat paste sandwich
 Potted shrimp sandwich
 Bovril sandwich
 Salad cream sandwich
-Sandwich spread sandwich
+Sandwich spread sandwich|Sandwich spread
 Branston pickle sandwich
 Ploughman's lunch sandwich
 Coronation egg
@@ -1700,6 +1698,15 @@ lorne sausage sandwich
 square sausage sandwich
 potato scone sandwich
 bubble and squeak sandwich
+sausage sandwich|egg and sausage
+Lemon curd
+grilled cheese|cheese
+bacon butty|bacon
+Jam sandwich|jam
+egg salad|egg
+sausage sandwich|sausage
+chicken sandwich|chicken
+fish finger sandwich|fish finger
 
 [drop]
 # Not sandwiches, or only a word for a snack or a brand of packaged bread.

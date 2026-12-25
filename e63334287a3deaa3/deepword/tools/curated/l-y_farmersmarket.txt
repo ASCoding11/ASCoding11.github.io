@@ -35,6 +35,12 @@ zucchini
 spinach
 cookies
 --- 30
+Juice
+Berries
+jewelry
+Yogurt
+Sauces
+Art
 
 [gem]
 heirloom tomatoes
@@ -127,3 +133,21 @@ rubus verae crucis
 rubus vigil
 rubus violaceifrons
 rubus vulcanicola
+
+[add]
+Berries|berry
+Apple juice
+Juice
+Seeds
+Sauces|sauce
+Yogurt
+Pasta
+Wool
+Art|artwork|paintings
+Street food
+Crepes
+Pork pies|pork pie
+vegetables|veg|veggies
+jewelry|jewellery
+apple cider|cider
+olive oil|oil

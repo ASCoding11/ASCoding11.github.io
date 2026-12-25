@@ -45,3 +45,7 @@ Snail
 Ostrich
 Desert snail
 Bee
+
+[add]
+Hummingbird
+Tarsier

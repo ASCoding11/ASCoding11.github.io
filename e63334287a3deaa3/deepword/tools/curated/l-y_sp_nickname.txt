@@ -35,6 +35,13 @@ Big Ben
 Chicharito
 Stone Cold
 --- 30
+Lionel Messi
+Mike Tyson
+David Beckham
+Freddie Flintoff
+Wayne Rooney
+Larry Bird
+Zlatan Ibrahimovic
 
 [gem]
 Wilt the Stilt
@@ -45,3 +52,24 @@ Muggsy Bogues
 The Bus
 Catfish Hunter
 Golden Bear
+
+[drop]
+Carlos Ruiz|messi
+
+[add]
+Lionel Messi|Messi|Leo Messi|La Pulga
+Mike Tyson|Tyson|Iron Mike
+Larry Bird|Larry Legend
+David Beckham|Beckham|Becks
+Mookie Betts
+Shoeless Joe Jackson|Shoeless Joe
+Zlatan Ibrahimovic|Zlatan|Ibrahimovic|Ibra
+Freddie Flintoff|Fred Flintoff
+Ian Botham|Beefy
+Jonny Wilkinson|Jonny Wilko
+Alex Higgins|Hurricane Higgins|The Hurricane
+Jimmy White|The Whirlwind
+Wayne Rooney|Wazza
+Shohei Ohtani|Shotime
+Greek Freak|Giannis
+Tiger Woods|Tiger

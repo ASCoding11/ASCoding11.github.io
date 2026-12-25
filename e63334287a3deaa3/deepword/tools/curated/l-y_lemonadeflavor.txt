@@ -649,3 +649,8 @@ Cherry pomegranate iced tea
 Cherry pomegranate green tea
 Cherry pomegranate sweet tea
 Cherry pomegranate limeade
+Cloudy lemonade|cloudy
+Summer fruits|summer berries
+Apple and blackcurrant
+Forest fruits|fruits of the forest
+orange mango|Orange and mango

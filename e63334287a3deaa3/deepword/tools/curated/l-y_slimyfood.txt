@@ -43,3 +43,10 @@ sea cucumber
 aspic
 jellyfish
 aloe vera
+
+[add]
+eggplant|aubergine
+aloe vera|aloe
+jelly|gelatin
+peaches|tinned peaches
+tomatoes|tinned tomatoes

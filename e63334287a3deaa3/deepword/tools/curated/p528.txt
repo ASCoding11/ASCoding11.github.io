@@ -113,8 +113,6 @@ zhug
 pepper soup
 spice bag
 
-[deep]
-
 [add]
 # ---- more spellings for answers the list already has
 chili|chili peppers|chilli peppers|chilly|chillis|chilis
@@ -1092,7 +1090,4 @@ Mala wings
 Nashville hot wings
 Hot lemon pepper wings
 Atomic wings Buffalo
-
-[drop]
-
-[show]
+hot tamales|cinnamon sweets

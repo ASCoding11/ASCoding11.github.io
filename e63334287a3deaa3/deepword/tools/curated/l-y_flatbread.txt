@@ -134,7 +134,7 @@ Buss up shut
 Bake and shark
 Piki
 Tostada
-Taco
+Taco|soft taco
 Chimichanga
 Enchilada
 Flauta
@@ -183,7 +183,7 @@ Goat cheese pizza
 Mediterranean pizza
 Shrimp pizza
 Smoked salmon pizza
-Tuna pizza
+Tuna pizza|tuna
 Chicken tikka pizza
 Tandoori chicken pizza
 Paneer pizza
@@ -242,7 +242,7 @@ Sfincione
 Pizzetta|pizzette
 Mini pizza
 Pizza bites
-Garlic bread pizza
+Garlic bread pizza|garlic bread
 Pizzadilla|pizza quesadilla
 Fathead pizza
 Vegan pizza
@@ -255,7 +255,7 @@ Onion pizza
 Olive pizza
 Jalapeno pizza
 Ham pizza
-Ham and mushroom pizza
+Ham and mushroom pizza|ham and mushroom
 Chorizo pizza
 Steak pizza
 Lamb pizza
@@ -266,6 +266,16 @@ Artichoke pizza
 Broccoli pizza
 Pesto chicken pizza
 Caprese pizza
+Poppadom|popadom|poppadum
+hawaiian pizza|hawaiian
+meat lovers pizza|meat feast
+veggie pizza|vegetarian pizza|veggie supreme
+bbq chicken pizza|bbq chicken
+thin crust pizza|thin crust
+deep dish pizza|deep pan
+sicilian pizza|sicilian
+marinara pizza|marinara
+diavola pizza|diavola
 
 [drop]
 happy pizza

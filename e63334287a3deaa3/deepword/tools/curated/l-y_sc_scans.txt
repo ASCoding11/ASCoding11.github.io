@@ -254,7 +254,7 @@ Doctor's note
 School form
 Permission slip
 Field trip form
-Application form
+Application form|form
 Job application
 Resume
 Cover letter
@@ -754,3 +754,8 @@ Lightning
 Wildfire
 Smoke
 Weather satellite image
+groceries|shopping
+brain|head
+card|contactless
+virus|virus scan
+dog's microchip|pet|dog chip

@@ -190,7 +190,7 @@ Chicken litter
 Sewage sludge
 Municipal solid waste
 Refuse derived fuel
-Tire derived fuel
+Tire derived fuel|tyres
 Sawmill waste|wood waste
 Bagasse
 Olive pits
@@ -672,3 +672,6 @@ Split logs
 Rounds of wood
 Billets
 Bundled sticks|stick bundles
+trash|rubbish
+coal|slack
+propane|calor gas|bottled gas

@@ -35,6 +35,15 @@ The Polar Express
 Bee Movie
 Coraline
 --- 30
+Gladiator
+Superbad
+The Hangover
+Step Brothers
+Shaun of the Dead
+Hot Fuzz
+Bridget Jones's Diary
+Borat
+Casino Royale
 
 [gem]
 Holes
@@ -43,3 +52,20 @@ Hoot
 Sky High
 Millions
 Robots
+
+[add]
+Gladiator
+Superbad
+Step Brothers
+The Hangover|Hangover
+Borat
+Slumdog Millionaire
+Donnie Darko
+Casino Royale
+Inglourious Basterds|Inglorious Bastards|Inglorious Basterds
+Million Dollar Baby
+Hot Fuzz
+Shaun of the Dead
+Bridget Jones's Diary|Bridget Jones
+The Twilight Saga New Moon|New Moon|Twilight New Moon
+Wallace & Gromit: The Curse of the Were-Rabbit|Wallace and Gromit

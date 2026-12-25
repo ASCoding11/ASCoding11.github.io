@@ -367,6 +367,7 @@ Monona potato
 Ontario potato
 Rio Grande Russet potato
 golden|yellow
+Sauteed potatoes|sauteed|saute potatoes
 
 [drop]
 caldo de res with potatoes

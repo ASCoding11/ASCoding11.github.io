@@ -30,6 +30,8 @@ African forest elephant
 Triceratops
 Water buffalo
 Gorilla
+Bear
+Dinosaur
 
 [gem]
 Gaur
@@ -943,3 +945,6 @@ Kruger elephant
 Amboseli elephant
 Okavango elephant
 Chobe elephant
+Bear
+Dinosaur
+Giant ground sloth|giant sloth

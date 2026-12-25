@@ -35,6 +35,9 @@ Undertale
 Pokémon Legends: Arceus
 New Super Mario Bros. U Deluxe
 --- 30
+Pokémon
+Monopoly
+Uno
 
 [gem]
 Ring Fit Adventure
@@ -61,7 +64,7 @@ Hyrule Warriors Age of Imprisonment
 Nintendo Switch 2 Welcome Tour
 Rhythm Heaven Groove
 Pikmin 1 and 2
-Brain Training for Nintendo Switch|dr kawashimas brain training
+Brain Training for Nintendo Switch|dr kawashimas brain training|Brain Training
 Sushi Striker
 Bayonetta
 Bayonetta 2
@@ -84,7 +87,7 @@ Yakuza 0 Directors Cut
 Daemon X Machina Titanic Scion
 Bravely Default Flying Fairy HD Remaster
 Fast Fusion
-The Witcher 3 Wild Hunt|witcher 3
+The Witcher 3 Wild Hunt|witcher 3|The Witcher|Witcher
 Doom
 Doom Eternal
 Doom 64
@@ -378,7 +381,7 @@ LEGO Jurassic World
 LEGO Ninjago Movie Video Game
 LEGO Horizon Adventures
 LEGO Party
-Peppa Pig World Adventures
+Peppa Pig World Adventures|Peppa Pig
 My Friend Peppa Pig
 Gabbys Dollhouse
 Spidey and His Amazing Friends
@@ -454,3 +457,23 @@ Pokemon Mystery Dungeon
 Mario Tennis Fever
 Yoshi and the Mysterious Book
 Super Mario Galaxy and Super Mario Galaxy 2
+Pokémon|Pokemon
+Mario & Sonic at the Olympic Games|Mario and Sonic|Mario and Sonic at the Olympics
+Taiko no Tatsujin|Taiko Drum Master
+Monopoly
+Uno
+Crossy Road Castle
+Luigi's Mansion 3|Luigi's Mansion
+FIFA 19|FIFA
+Super Mario Bros. Wonder|Super Mario Wonder
+Super Mario Maker 2|Super Mario Maker|Mario Maker
+Tomodachi Life Living the Dream|Tomodachi Life
+Pokémon Let's Go, Pikachu!|Let's Go Pikachu
+Pac-Man 99|Pac-Man|Pacman
+Sonic Mania|Sonic
+Lego Star Wars: The Skywalker Saga|Lego Star Wars
+Football Manager 2024|Football Manager
+Big Brain Academy: Brain vs. Brain|Big Brain Academy
+EA Sports FC|EA FC
+Crash Bandicoot N. Sane Trilogy|Crash Bandicoot
+Bluey: The Videogame|Bluey

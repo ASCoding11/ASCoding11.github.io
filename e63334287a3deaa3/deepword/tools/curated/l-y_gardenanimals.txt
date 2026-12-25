@@ -35,6 +35,7 @@ Dog
 Chipmunk
 Raccoon
 --- 30
+Opossum
 
 [gem]
 Praying mantis
@@ -167,3 +168,8 @@ mountain starling
 
 [add]
 Honey bee|honeybee
+Stick bug|stick insect
+Slow worm
+Rabbit|bunny|bunny rabbit
+Aphid|greenfly|blackfly
+Opossum|Possum

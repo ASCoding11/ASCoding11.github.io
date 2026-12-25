@@ -43,3 +43,7 @@ Long-tailed widowbird
 Whip-tailed lizard
 Long-tailed weasel
 Jerboa
+
+[add]
+Cougar|puma
+Opossum|Possum

@@ -35,6 +35,8 @@ Soda
 Blender
 Mason jar
 --- 30
+Jam jar with lid
+Tub
 
 [lure]
 Washing machine
@@ -154,7 +156,7 @@ Yeti mug
 Camelbak bottle
 Nalgene bottle
 Ice cream maker bowl
-Popcorn tin with lid
+Popcorn tin with lid|tin
 Christmas cookie tin
 Danish butter cookie tin|blue cookie tin
 Quality Street tin
@@ -190,7 +192,7 @@ Salt box
 Salt pig with lid
 Sugar bowl with lid
 Honey pot with lid
-Jam jar with lid
+Jam jar with lid|Jam jar
 Sugar dispenser
 Creamer jug with lid
 Tea urn
@@ -264,7 +266,7 @@ Trinket dish with lid
 Watch winder box
 Coin box
 Lidded mug
-Thermos flask|vacuum flask
+Thermos flask|vacuum flask|flask
 Hydro Flask
 Yeti tumbler
 Water bottle
@@ -415,7 +417,7 @@ Sewing box
 Sewing basket
 Knitting basket
 Picnic basket
-Laundry basket with lid
+Laundry basket with lid|Laundry basket
 Wicker basket
 Bento
 Tiffin
@@ -641,3 +643,10 @@ Burial vault
 Water meter
 Gas meter box
 Valve box
+Tub
+Trash can|dustbin
+Cooler|cool box
+Chest freezer|Freezer
+Pot|Cooking pot
+Trunk|Car boot|boot
+Gas tank|Petrol tank|fuel tank

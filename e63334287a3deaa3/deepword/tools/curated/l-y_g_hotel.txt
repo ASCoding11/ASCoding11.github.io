@@ -35,6 +35,10 @@ St. Regis
 Raffles
 Grand Hotel
 --- 30
+Premier Inn
+Butlin's
+Center Parcs
+Disneyland Hotel
 
 [gem]
 Icehotel
@@ -59,3 +63,20 @@ warner theatre
 hotel des menus plaisirs
 narodni dum
 sincere department store
+
+[add]
+Premier Inn
+Butlin's|Butlins
+Center Parcs|Centre Parcs
+Haven|Haven Holidays
+Pontins
+Ibis
+The Balmoral|Balmoral
+The Grand Brighton|Grand Hotel Brighton
+Disneyland Hotel
+Wynn Las Vegas|Wynn
+Sandy Lane
+Carlton Cannes|Carlton
+Hotel Negresco|Negresco
+Shangri-La
+Gleneagles Hotel|Gleneagles

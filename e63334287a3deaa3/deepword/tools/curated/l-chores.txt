@@ -118,8 +118,6 @@ cleaning the dryer vent
 unclogging the drain
 blacking the stove
 
-[deep]
-
 [add]
 # plural spellings that belong to the singular answer
 washing out the bin|washing out the bins
@@ -1737,7 +1735,4 @@ Refilling the water bowls
 Filling the dog bowl
 Filling the cat bowl
 Scooping the yard
-
-[drop]
-
-[show]
+hanging clothes|hanging out washing
