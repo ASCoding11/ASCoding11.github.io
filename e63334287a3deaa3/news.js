@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.34', title: 'Long Hunt counts one star properly', kind: 'fix',
+     tags: ['Long Hunt'], items: [
+      'A locked place that needs one more star now says “1 more star”, not “1 more stars”.']},
     {date: '2026-12-25', version: '2.233.33', title: 'Avis miles in Spanish', kind: 'fix',
      items: [
       'Playing in Spanish? The Avis miles window is now all in Spanish too, from the form to the note that says whether your claim was approved.']},

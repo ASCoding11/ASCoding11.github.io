@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Long Hunt counts one star properly": "Long Hunt cuenta bien una estrella",
+    "A locked place that needs one more star now says “1 more star”, not “1 more stars”.": "Un lugar cerrado al que le falta una estrella ahora dice «1 estrella más», no «1 estrellas más».",
+    "Long Hunt": "Long Hunt",
     "Avis miles in Spanish": "Las millas Avis, en español",
     "Playing in Spanish? The Avis miles window is now all in Spanish too, from the form to the note that says whether your claim was approved.": "¿Jugás en español? La ventana de las millas Avis ahora también está toda en español, desde el formulario hasta el aviso que dice si aprobaron tu pedido.",
     "Aisles in Spanish": "Los Aisles, en español",
