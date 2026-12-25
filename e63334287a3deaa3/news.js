@@ -117,6 +117,28 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.201.4', title: 'Stackfall: clear of the notch', kind: 'fix',
+     tags: ['Stackfall'], items: [
+      'Move, turn and drop buttons keep clear of the notch when you hold your phone sideways.']},
+    {date: '2026-12-24', version: '2.201.3', title: 'Trivium: clear of the notch', kind: 'fix',
+     tags: ['Trivium'], items: [
+      'The questions and answers keep clear of the notch when you hold your phone sideways.']},
+    {date: '2026-12-24', version: '2.201.2', title: 'Docket always shows the due date', kind: 'fix',
+     items: [
+      'A long class name no longer hides an assignment\'s due date, or pushes the page wider than your phone.',
+      'Prompted wraps a long link in a school\'s notes, and Canvas Wrapped a long course name, so you can read all of it.']},
+    {date: '2026-12-24', version: '2.201.1', title: 'Bed Battles has a clear aim on phones', kind: 'fix',
+     tags: ['Bed Battles'], items: [
+      'Carry as many items as you like: the item bar and health no longer cover the crosshair.',
+      'News lines, your resources and the big messages no longer cover each other.',
+      'Hold your phone sideways and Play vs bots is right there on the start card.',
+      'How to play starts with the touch controls.',
+      'The stick and buttons can be seen against clouds too.']},
+    {date: '2026-12-24', version: '2.201', title: 'Slipstream: menus by controller, clearer phone buttons', kind: 'feature',
+     tags: ['Slipstream'], items: [
+      'Pick a race, pause and choose your tyres with an Xbox, PlayStation or Nintendo controller',
+      'Every hint and the pause menu name the buttons on your own controller',
+      'On phones, the wheel and the buttons stay clear of the notch and the home bar, and two fingers no longer zoom the page']},
     {date: '2026-12-24', version: '2.200.2', title: 'Sumo Duel: the Tournament fits a sideways phone', kind: 'fix',
      tags: ['Sumo Duel'], items: [
       'Your record, the next wrestler and the bout button now show together, with no scrolling.',
