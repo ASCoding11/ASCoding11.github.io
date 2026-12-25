@@ -1,0 +1,21 @@
+{
+  "kind": "feature",
+  "title": "Online games hang on through bad signal",
+  "tags": [
+    "Online"
+  ],
+  "items": [
+    "Lose your connection in an online game and you now come back as yourself: same name, same color, same place in the room.",
+    "The game tells you when the connection is gone, and when it is back.",
+    "A friend who closes the game leaves the room at once instead of standing there for 15 seconds.",
+    "Play together and Join now take you straight into Tower Defense rooms."
+  ],
+  "es": {
+    "Online games hang on through bad signal": "Los juegos en línea aguantan la mala señal",
+    "Online": "En línea",
+    "Lose your connection in an online game and you now come back as yourself: same name, same color, same place in the room.": "Si pierdes la conexión en un juego en línea, ahora vuelves siendo tú: mismo nombre, mismo color, mismo lugar en la sala.",
+    "The game tells you when the connection is gone, and when it is back.": "El juego te avisa cuando se pierde la conexión y cuando vuelve.",
+    "A friend who closes the game leaves the room at once instead of standing there for 15 seconds.": "Un amigo que cierra el juego sale de la sala al momento, en vez de quedarse ahí parado 15 segundos.",
+    "Play together and Join now take you straight into Tower Defense rooms.": "Jugar juntos y Unirse ahora te llevan directo a las salas de Tower Defense."
+  }
+}
