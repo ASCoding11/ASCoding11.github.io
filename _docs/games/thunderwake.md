@@ -37,6 +37,10 @@ content. Read its `DESIGN.md` (story, cast, powers, look, and why) before changi
 - **Jumping backwards** (`leapBack` in `hero.js`, numbers in `TW.TUNING.hero.back`) is its own move: 0.6 m up and 4 m back with the hammer,
   0.8 m and 5 m without, facing what is in front the whole way. The keys bend it in the air: forwards holds it back. Its two clips
   (`hopB`, `leapB`) are only in this game: `tools/anims/add.py` puts them after Agent 00X's 80. Already running that way, Space is the usual jump.
+- **Nothing jumps between two frames** (December 2026): the hammer poses fade in and out (`throwOut`, `caught`, `slamDown` and the
+  whole-body/upper-body split in `hero.js`), the hand's reach for the hammer ramps, and the shared parts of `chars.js` are the same as
+  Agent 00X's (see `blacktie.md`). The slam starts coming down 2 m above the ground so the hammer lands with his feet: he goes down on
+  one knee and its head is on the ground (`slamDown` in `poses.js`; it used to stop 30 cm above it).
 - **Rules worth keeping:** the hammer coming home bends through whoever is nearest its road, because chapter 1 tells
   players to use it that way; the joke in chapter 3 is Magni's appetite and temper, never the dress; every new start
   clears the fade (`TW.noFade`), or a fall leaves the screen black, so run `tests/falls.js` after touching fades or
