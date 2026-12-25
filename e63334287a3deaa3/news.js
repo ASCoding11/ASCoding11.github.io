@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.230.7', title: 'Stringwatch: the night starts much sooner', kind: 'fix',
+     tags: ['Stringwatch'], items: [
+      'On a slow phone the night starts in about two thirds of the time, with no long freeze while it loads.',
+      'Tap Clock in early and the night starts by itself as soon as the booth is ready.',
+      'A camera that is still being wired up shows NO SIGNAL for a moment.',
+      'Pausing rests your phone instead of drawing the theatre behind the card.']},
     {date: '2026-12-24', version: '2.230.6', title: 'Lanternhold: selling a tower pays the full 70%', kind: 'fix',
      tags: ['Lanternhold'], items: [
       'Lanternhold: selling a tower gives back the full 70% of what it cost. Some towers paid one gold too little, 118 instead of 119 for a 170-gold tower.']},

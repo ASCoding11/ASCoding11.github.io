@@ -7,6 +7,12 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Stringwatch: the night starts much sooner": "Stringwatch: la noche empieza mucho antes",
+    "Stringwatch": "Stringwatch",
+    "On a slow phone the night starts in about two thirds of the time, with no long freeze while it loads.": "En un móvil lento, la noche empieza en unos dos tercios del tiempo de antes, sin quedarse congelada al cargar.",
+    "Tap Clock in early and the night starts by itself as soon as the booth is ready.": "Toca Fichar antes de tiempo y la noche empieza sola en cuanto la cabina esté lista.",
+    "A camera that is still being wired up shows NO SIGNAL for a moment.": "Una cámara que aún se está conectando muestra SIN SEÑAL un momento.",
+    "Pausing rests your phone instead of drawing the theatre behind the card.": "Al poner pausa, tu móvil descansa en vez de seguir dibujando el teatro detrás del menú.",
     "Lanternhold: selling a tower pays the full 70%": "Lanternhold: vender una torre devuelve el 70% completo",
     "Lanternhold": "Lanternhold",
     "Lanternhold: selling a tower gives back the full 70% of what it cost. Some towers paid one gold too little, 118 instead of 119 for a 170-gold tower.": "Lanternhold: vender una torre devuelve el 70% completo de lo que costó. Algunas torres pagaban una moneda de menos, 118 en vez de 119 por una torre de 170.",
