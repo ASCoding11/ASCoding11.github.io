@@ -107,7 +107,7 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * Quality: `low`, `medium`, `high` (`SR.QUALITY`); `../autores.js` handles slow frames on top.
 * Saves: `localStorage` `stormrig:save` `{ v:1, ch, done:{ chapter: { t } }, best:{ open, paint, patrol }, livery, cpc, cp, at }` (`cpc`/`cp`: the
   chapter and save point "Continue" goes to; `at:{ chapter: save point }`: how far one has got in each chapter begun and not finished, so opening another one
-  loses nothing: the list then asks whether to carry on or begin anew), settings in `stormrig:settings`, the preview flag in `stormrig:preview`. `tests/saves.js`
+  loses nothing: the list then asks whether to carry on or begin anew, and only beginning anew can lower it; a best time counts only if played from the chapter's start), settings in `stormrig:settings`, the preview flag in `stormrig:preview`. `tests/saves.js`
   checks it, with old saves put in first.
 * `?ch=1..5|patrol&cp=n` opens a chapter at a save point, `?q=low|medium|high` a quality, `?touch` the phone buttons. `?test` stops the
   game's own clock and exposes `window.__sr`, for the checks in `tests/`.
