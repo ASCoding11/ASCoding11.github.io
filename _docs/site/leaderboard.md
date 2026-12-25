@@ -107,7 +107,8 @@ least 1,000 pts).", or that it is unclaimed (each sentence its own text node, so
 game in `GAMES` gets a badge by these defaults with no other change. `BackRoomBoards` exports `topBoards`, `topName`
 and `gameTops`. `topsOf(nodes, now)` does the same from raw nodes for the admin page. It signs in through party.js
 (`window.Party`). Every node is untrusted and checked before it's shown: at most 3,000 players shown and 8,000
-characters a node; nodes from the future, from before the boards started (`EPOCH`, 21 October 2026) or not updated
+characters a node; a node that can't be read is skipped by itself, so the rest still show (`take`; `aisles.js`,
+`school.js`, `climb.js` and `hot.js` do the same); nodes from the future, from before the boards started (`EPOCH`, 21 October 2026) or not updated
 for 180 days are skipped (the timestamp is checked first, so a stale node costs one comparison and doesn't count
 toward the 3,000; entries are never removed from the database, so every view still downloads them all); play time
 can't exceed 24 hours for every day since `EPOCH` (a node claiming more is skipped); running counts can't exceed a

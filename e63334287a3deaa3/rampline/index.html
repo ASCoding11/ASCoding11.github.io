@@ -2742,7 +2742,7 @@ const Online={
     await this.init();
     const cached=this.boards[key];if(cached&&Date.now()-cached.at<20000){if(onRow)onRow(cached.rows);return cached.rows}
     const snap=await withTimeout(this.ref('b'+RL.PHYS_V+'-'+key).once('value'),15000);const list=[];
-    snap.forEach(c=>{const v=c.val();if(!v||typeof v!=='object')return;const t=Math.round(+v.t);if(!(t>=3000&&t<=600000))return;
+    snap.forEach(c=>{const v=c.val();if(!v||typeof v!=='object'||typeof v.t!=='number')return;const t=Math.round(v.t);if(!(t>=3000&&t<=600000))return;
       list.push({uid:c.key,n:nf(v.n).slice(0,14)||'Racer',t,k:[0,1,2].includes(v.k)?v.k:0,p:clamp(v.p|0,0,7),lk:lkOf(v.lk),me:c.key===this.uid})});
     if(list.some(e=>e.lk))gxLoad(); // someone on it wears something from the hidden garage: fetch what draws it
     list.sort((a,b)=>a.t-b.t||(a.uid<b.uid?-1:1));

@@ -262,6 +262,8 @@ Too short to need a file of their own:
 
 **Site upkeep** [notes](_docs/site/upkeep.md): what the agent teams check and fix each night when nobody has given them work, and their limits
 
+**Tests** [notes](_docs/site/tests.md): the small checks in `_tests/` and how to run them
+
 ## Rules for the whole site
 
 Touch: every game plays on a phone. Each game draws its own touch controls (a move stick, buttons, and drag-to-look
