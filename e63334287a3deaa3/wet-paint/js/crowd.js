@@ -44,7 +44,7 @@
 (function () {
   'use strict';
   var WP = window.WP = window.WP || {}, PI = Math.PI;
-  WP.PACE = 1.3;                                      // metres a second. Everyone walks at it, the player too: a thief who walks looks like a visitor
+  WP.PACE = 1.43;                                     // metres a second. Everyone walks at it, the player too: a thief who walks looks like a visitor
 
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function wrap(a) { while (a > PI) a -= 2 * PI; while (a < -PI) a += 2 * PI; return a; }
@@ -409,7 +409,7 @@
       R = MAP.at(x, z); return !!R && !!world.shown[R.id];
     }
     function act(p, f) {
-      var st = p.trip && time < p.trip.held ? 'caught' : p.ctl && p.ctl.anim ? p.ctl.anim : (p.ctl || p.trip) && p.go > 2.2 ? 'run' : p.sit > 0.45 ? 'sit' : p.go > 0.28 ? 'walk' : p.walk || p.sit > 0 ? 'idle' : null, k = p.leg.place.kind, since = time - p.leg.t1;
+      var st = p.trip && time < p.trip.held ? 'caught' : p.ctl && p.ctl.anim ? p.ctl.anim : (p.ctl || p.trip) && p.go > 2.42 ? 'run' : p.sit > 0.45 ? 'sit' : p.go > 0.28 ? 'walk' : p.walk || p.sit > 0 ? 'idle' : null, k = p.leg.place.kind, since = time - p.leg.t1;
       if (!st) st = (k === 'art' || k === 'look') && since > 0.5 && (time + p.seed * 40) % 17 < 12 ? 'admire' : 'idle';
       p.state = st; f.play(st, st === 'sit' ? 0.45 : st === 'walk' ? 0.22 : 0.4); f.rate = st === 'walk' ? clamp(p.go / f.walkSpeed, 0.2, 2.6) : st === 'run' ? clamp(p.go / f.runSpeed, 0.6, 2) : 1;
     }
