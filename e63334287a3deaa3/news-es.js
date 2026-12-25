@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Clearer text in 2048, Hotspot, Tower Defense and Quizstream": "Texto más claro en 2048, Hotspot, Tower Defense y Quizstream",
+    "2048: the score labels, the mode names and the New game button are easier to read.": "2048: las etiquetas de puntos, los nombres de los modos y el botón de nueva partida se leen mejor.",
+    "Hotspot, Tower Defense and Quizstream: faint words and buttons stand out more, on phones and computers.": "Hotspot, Tower Defense y Quizstream: las palabras tenues y los botones destacan más, en el móvil y en el ordenador.",
     "3D games tell you when a browser can't draw 3D": "Los juegos 3D te avisan cuando un navegador no puede dibujar en 3D",
     "If your browser can't draw 3D, a 3D game now says so and points you to games that work, where it used to show a menu with buttons that did nothing": "Si tu navegador no puede dibujar en 3D, un juego 3D ahora te lo dice y te lleva a juegos que sí funcionan; antes mostraba un menú con botones que no hacían nada",
     "A shorter menu and a fuller About page": "Un menú más corto y una página Acerca de más completa",

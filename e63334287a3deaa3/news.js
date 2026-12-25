@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.232.5', title: 'Clearer text in 2048, Hotspot, Tower Defense and Quizstream', kind: 'fix',
+     tags: ['2048', 'Hotspot', 'Tower Defense', 'Quizstream'], items: [
+      '2048: the score labels, the mode names and the New game button are easier to read.',
+      'Hotspot, Tower Defense and Quizstream: faint words and buttons stand out more, on phones and computers.']},
     {date: '2026-12-25', version: '2.232.4', title: '3D games tell you when a browser can\'t draw 3D', kind: 'fix',
      items: [
       'If your browser can\'t draw 3D, a 3D game now says so and points you to games that work, where it used to show a menu with buttons that did nothing']},
