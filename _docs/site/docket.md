@@ -20,3 +20,8 @@ on this page.
 **On a phone or tablet** (`(hover:none) and (pointer:coarse)`) the Canvas tab puts the calendar feed first and shows the
 bookmark as copy-the-code only: no drag button or keyboard shortcuts, since there is no bookmarks bar. `.on-pc` and
 `.on-touch` hold the words that differ. Under 520 px the add tabs drop their "a" (`.lg`) so all four fit.
+
+**Speed with a full plan (December 2026):** every press draws the whole plan again, and that writes hundreds of dates and
+times. `fmtTime` and `fmtDay` share one `Intl.DateTimeFormat` each (`timeF`, `dayF`), which `render()` drops so a change of
+time zone shows. Don't go back to `toLocaleTimeString` there: it builds a new formatter on every call, and was about half
+of the script time of a press.
