@@ -482,6 +482,31 @@
     };
   };
 
+  /* A laptop's trackpad sends its gestures as wheel events. T.trackpad() keeps two of them in the game: a pinch would zoom the whole
+     page, and a sideways swipe would send the browser back, out of the game. A row that really scrolls sideways still does, and phones
+     are left alone. Call it once everything is loaded. */
+  T.canSide = function (el, dx) {
+    for (; el && el.nodeType === 1; el = el.parentNode) {
+      var room = el.scrollWidth - el.clientWidth;
+      if (room > 1 && /auto|scroll/.test(root.getComputedStyle(el).overflowX) && (dx > 0 ? el.scrollLeft < room - 1 : el.scrollLeft > 0)) return true;
+    }
+    return false;
+  };
+  T.trackpad = function () {
+    var doc = root.document; if (!doc || (root.matchMedia && !root.matchMedia('(any-pointer:fine)').matches)) return;
+    function stop(e) { if (e.cancelable) e.preventDefault(); }
+    root.addEventListener('wheel', function (e) {
+      if (e.ctrlKey || (Math.abs(e.deltaX) > Math.abs(e.deltaY) && !T.canSide(e.target, e.deltaX))) stop(e);
+    }, { passive: false });
+    if (!('ontouchend' in doc)) ['gesturestart', 'gesturechange'].forEach(function (k) { doc.addEventListener(k, stop, { passive: false }); });   // (Safari's own pinch)
+    doc.documentElement.style.overscrollBehaviorX = 'none';
+  };
+  /* How much a wheel event zooms (over 1 = further away). A mouse's notch is about 10%, as ever; a trackpad sends dozens of tiny steps a
+     second, so each one counts for its size, and a pinch (ctrlKey) for more. */
+  T.zoomBy = function (e) {
+    var d = (+e.deltaY || 0) * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 400 : 1) * (e.ctrlKey ? 0.01 : 0.00095);
+    return Math.exp(Math.max(-0.115, Math.min(0.115, d)));
+  };
   /* The names a screen reader says (aria-label) and the hints (title) of buttons inside data-noi18n, which lang.js leaves alone because
      the words on them change all the time. Names a game puts together itself are left as they are. Call it once everything is loaded. */
   T.labels = function () {

@@ -1299,7 +1299,7 @@
     if (window.TycoonAds) TycoonAds.attach({ game: 'heartwood', core: shopCore, toast: function (txt) { toast(esc(txt)); } });
   }
   if (!firstVisit && S().tut > 0) startGame(true);
-  T.labels();
+  T.labels(); T.trackpad();
   T.warm(THREE, renderer, W.scene, W.camera);
   requestAnimationFrame(frame);
 })();

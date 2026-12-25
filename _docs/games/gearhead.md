@@ -279,6 +279,8 @@ level 4 each kind comes in four of the ten colours (`pickColour`), so a long vis
   - **Lucky customer** (`D.LUCKY`): every 70–130 s of play the next customer is a golden car with a LUCKY tag and
     sparkles. It pays 4x plus a tip of 20 s of what the business earns now (`core.liveRate`, at least $50; the tip
     is its own income source, `tip`), and triples the reputation.
+    The LUCKY and VIP signs come from `M.sign`, which draws each once and shares it. Don't use `M.label` for
+    anything that comes and goes: every call makes a new picture on the graphics card that nothing frees.
   - **Gift box** (`D.GIFT`): after your 3rd car, a box drops on the lot every 45–90 s at one of 8 spots (`L.GIFTS`).
     It stays for 40 s and pays 25 s of what the business earns now (`core.liveRate`, at least $25) when you walk
     into it (`core.openGift`). Neither is sized by lifetime earnings any more, so a new company does not open on a
