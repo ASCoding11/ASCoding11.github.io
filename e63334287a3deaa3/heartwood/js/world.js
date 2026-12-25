@@ -268,14 +268,19 @@
     }
     // THE TREEHOUSE (house.js the rules, treehouse.js the pieces): the old maple, the pieces so far in one shape and the newest
     // on its own so it can drop in; what was brought for the next one in a heap, and what to do now: the hammer or the brush at the next spot, or the paints to choose from
-    var HO = D.HOUSE, maple = tall(M.oldMaple()); maple.position.set(HO.at[0], 0, HO.at[1]); scene.add(maple);
-    var hs = { n: -1, key: '', old: null, top: null, pop: 1 }, zLogs = M.zone('down', '#ff9f1c'), zNail = M.padMesh(0.62, '🔨'), zBrush = M.padMesh(0.62, '🖌️'), pots = {}, potsKey = '';
+    var HO = D.HOUSE, maple = tall(M.oldMaple(core.house.over() >= core.house.first)); maple.position.set(HO.at[0], 0, HO.at[1]); scene.add(maple);
+    var hs = { n: -1, key: '', old: null, top: null, pop: 1, lamps: null, bloom: core.house.over() >= core.house.first }, zLogs = M.zone('down', '#ff9f1c'), zNail = M.padMesh(0.62, '🔨'), zBrush = M.padMesh(0.62, '🖌️'), pots = {}, potsKey = '';
     zLogs.position.set(HO.drop[0], 0, HO.drop[1]); scene.add(zLogs); scene.add(zNail); scene.add(zBrush);
     function drawHouse(dt, t) {
       var th = S().th, n = core.house.built(), key = n ? th.w.join() : '', now = core.house.now(), i;
       if (n !== hs.n || key !== hs.key) {
         ['old', 'top'].forEach(function (k) { if (hs[k]) { scene.remove(hs[k].g); M.drop(hs[k].g); hs[k] = null; } });
-        if (n > 1) hs.old = M.house(th.w, 0, n - 1); if (n) hs.top = M.house(th.w, n - 1, n);
+        var made = core.house.look(), last = n ? (n - 1) % core.house.first : -1, rest = made.map(function (w, j) { return j; }).filter(function (j) { return j !== last; });
+        if (rest.length) hs.old = M.house(made, rest); if (n) hs.top = M.house(made, [last]);
+        if (hs.lamps) { scene.remove(hs.lamps); M.drop(hs.lamps); hs.lamps = null; }
+        if (core.house.over()) { hs.lamps = M.lanterns(th.w.slice(core.house.first)); hs.lamps.position.set(HO.at[0], 0, HO.at[1]); scene.add(tall(hs.lamps)); }
+        var bloom = core.house.over() >= core.house.first;   // every piece made over: the tree blooms
+        if (bloom !== hs.bloom) { hs.bloom = bloom; scene.remove(maple); M.drop(maple); maple = tall(M.oldMaple(bloom)); maple.position.set(HO.at[0], 0, HO.at[1]); scene.add(maple); }
         ['old', 'top'].forEach(function (k) { if (hs[k]) { hs[k].g.position.set(HO.at[0], 0, HO.at[1]); scene.add(tall(hs[k].g)); } });
         hs.pop = hs.n >= 0 && n === hs.n + 1 ? 0 : 1; hs.n = n; hs.key = key;
       }
