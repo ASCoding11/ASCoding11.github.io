@@ -50,7 +50,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   "You're the host now": 'Ahora eres el anfitrión',
   // lobby
   'Hide': 'Ocultar', 'Show': 'Mostrar', 'Round settings': 'Ajustes de ronda', 'Mode': 'Modo', 'Classic': 'Clásico', 'Infection': 'Infección',
-  'Map': 'Mapa', 'Seekers': 'Buscadores', 'Auto': 'Auto', 'Squeaks': 'Chillidos', 'Off': 'No', 'Start round': 'Empezar ronda',
+  'Map': 'Mapa', 'Daily rotation': 'Rotación diaria', 'Seekers': 'Buscadores', 'Auto': 'Auto', 'Squeaks': 'Chillidos', 'Off': 'No', 'Start round': 'Empezar ronda',
   'Host starts': 'Empieza el anfitrión', 'Copy invite': 'Copiar invitación', 'While you wait, walk around and press': 'Mientras esperas, camina y pulsa',
   'to try the paint studio.': 'para probar el taller de pintura.', 'Public lobby': 'Sala pública', 'Room {r}': 'Sala {r}',
   'Anyone pressing Quick match can join': 'Cualquiera que pulse Partida rápida puede entrar', 'Invite link: {u}': 'Invitación: {u}',

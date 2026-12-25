@@ -117,6 +117,84 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.60', title: 'Map rotation in Spanish', kind: 'fix',
+     tags: ['Props vs Hunters'], items: [
+      'In Spanish, the "Rotate" map choice in Props vs Hunters\' match settings now says "Rotar", like the maps next to it.']},
+    {date: '2026-12-25', version: '2.233.59', title: 'Key hints in Spanish', kind: 'fix',
+     tags: ['Props vs Hunters', 'Sandspike', 'Gridpop', 'Melon Merge'], items: [
+      'In Spanish, key hints that list more than one key now read all the way through: "CLIC IZQ. · E" in Props vs Hunters, "Espacio · E" in Sandspike, and the same in Gridpop, Melon Merge and Rimshot.']},
+    {date: '2026-12-25', version: '2.233.58', title: 'Hotspot: screen readers name the globe in Spanish', kind: 'fix',
+     tags: ['Hotspot'], items: [
+      'With the site in Spanish, a screen reader now calls the globe "Globo terráqueo" instead of "Globe".']},
+    {date: '2026-12-25', version: '2.233.57', title: 'Dark Splash: quicker to open.', kind: 'fix',
+     tags: ['Dark Splash'], items: [
+      'The menu works sooner, and the pool halls are built behind it.',
+      'Playing alone on a slow computer no longer runs in slow motion.',
+      'Pausing on your own now stops the drawing and the hum of the halls.']},
+    {date: '2026-12-25', version: '2.233.56', title: 'Leaderboards: the title inside each game is in Spanish', kind: 'fix',
+     items: [
+      'With the site in Spanish, the leaderboard you open inside a game now has its title in Spanish too.']},
+    {date: '2026-12-25', version: '2.233.55', title: 'Chromaflage: the map menu is fully in Spanish', kind: 'fix',
+     tags: ['Chromaflage'], items: [
+      'With the game in Spanish, the first choice in the map menu now reads "Rotación diaria" instead of "Daily rotation".']},
+    {date: '2026-12-25', version: '2.233.54', title: 'Ranked games: your new rating is described in Spanish', kind: 'fix',
+     tags: ['Battle Royale', 'Props vs Hunters'], items: [
+      'With the site in Spanish, the note on your rating after a ranked match now reads "Puntaje con ranking" instead of "Ranked rating".']},
+    {date: '2026-12-25', version: '2.233.53', title: 'Tower Defense: the tower buttons are described in Spanish', kind: 'fix',
+     tags: ['Tower Defense'], items: [
+      'With the site in Spanish, screen readers now read each tower\'s name and price in Spanish, and resting the mouse on a tower explains it in Spanish too.']},
+    {date: '2026-12-25', version: '2.233.52', title: 'Geometry Run: the level code box is named in Spanish', kind: 'fix',
+     tags: ['Geometry Run'], items: [
+      'With the game in Spanish, a screen reader now names the level code box in Spanish, and says when it is waiting for you to paste a code.']},
+    {date: '2026-12-25', version: '2.233.51', title: 'Sudoku: the board is named in Spanish', kind: 'fix',
+     tags: ['Sudoku'], items: [
+      'With the game in Spanish, a screen reader now names the board and the puzzle details in Spanish too.']},
+    {date: '2026-12-25', version: '2.233.50', title: 'Poopdle: empty rungs read out in Spanish', kind: 'fix',
+     tags: ['Poopdle'], items: [
+      'With the game in Spanish, a screen reader now says an empty step of the ladder in Spanish too.']},
+    {date: '2026-12-25', version: '2.233.49', title: 'Turbo Trail: your best full run, in Spanish too', kind: 'fix',
+     tags: ['Turbo Trail'], items: [
+      'With the game in Spanish, the best time under Full run on the start screen now reads in Spanish.']},
+    {date: '2026-12-25', version: '2.233.48', title: 'Geometry Run: Spanish label for screen readers', kind: 'fix',
+     tags: ['Geometry Run'], items: [
+      'In Spanish, screen readers now name the Geometry Run stage in Spanish.']},
+    {date: '2026-12-25', version: '2.233.47', title: 'Boostball in Spanish: goals, saves and quick chat', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'In Spanish, the goal card, the match feed and quick chat now speak to you in Spanish, even if you have not picked a name.',
+      'The controls list and the car colour labels are in Spanish too.']},
+    {date: '2026-12-25', version: '2.233.46', title: 'Escapade: faster to load and lighter to run', kind: 'fix',
+     tags: ['Escapade'], items: [
+      'Opens sooner, with less of a wait while the first level gets ready.',
+      'Shadows and sky are drawn with much less work, and look the same.',
+      'Pausing a solo game now rests your computer.']},
+    {date: '2026-12-25', version: '2.233.45', title: 'Fastbreak: a much faster start', kind: 'fix',
+     tags: ['Fastbreak'], items: [
+      'The menu is up in well under a second on a computer, instead of more than one, and the arena is built behind it.',
+      'Once the arena is up, Tip off starts at once if you keep the two teams from the menu, and so does Play again.',
+      'The bench gets ready at the start, so a substitution no longer makes the picture hitch.',
+      'Each picture takes less work to draw, the game needs less memory, and a paused game rests.']},
+    {date: '2026-12-25', version: '2.233.44', title: 'Asteroid Run: your best run today now reads in Spanish', kind: 'fix',
+     tags: ['Asteroid Run'], items: [
+      'In Spanish, the Daily run button now shows how far you got today in Spanish too.']},
+    {date: '2026-12-25', version: '2.233.43', title: 'Sloped: quicker to start and quiet on pause', kind: 'fix',
+     tags: ['Sloped'], items: [
+      'The menu shows up much sooner and answers while the city is still being built.',
+      'While paused, the game stops drawing and turns its sound off, so your computer can rest.']},
+    {date: '2026-12-25', version: '2.233.42', title: 'Updraft: the last English signs now speak Spanish', kind: 'fix',
+     tags: ['Updraft'], items: [
+      'In Spanish, the sign at 3,000 m and the name shown for a climber without one are now in Spanish too.']},
+    {date: '2026-12-25', version: '2.233.41', title: 'Battle Royale: winners celebrate', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Win a match and the camera swings round to your face while you leap, dance and get showered in confetti.',
+      'Lost the last fight? You get to watch the winner\'s dance too.',
+      'When you\'re knocked out, the view turns to whoever got you and tells you their weapon and how far away they were. In Classic, Duos and Trios the end screen also says how much health they had left.']},
+    {date: '2026-12-25', version: '2.233.40', title: 'Backrooms Escape plays the difficulty you pick', kind: 'fix',
+     tags: ['Backrooms Escape'], items: [
+      'Pick Easy or Nightmare on the menu and your first run is on it.',
+      'Before, the first run kept the difficulty from before, and a time could land under the wrong one.']},
+    {date: '2026-12-25', version: '2.233.39', title: 'Sloped: the best-run flag speaks Spanish', kind: 'fix',
+     tags: ['Sloped'], items: [
+      'Playing in Spanish? The flag that marks your best run on the track now reads RÉCORD instead of BEST.']},
     {date: '2026-12-25', version: '2.233.38', title: 'Every sign in Spanish', kind: 'fix',
      tags: ['Flood Crew'], items: [
       'Play Flood Crew in Spanish and the signs on every job are in Spanish too, from the stop tap to the names over the shops.',

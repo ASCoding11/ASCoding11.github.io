@@ -56,8 +56,50 @@ export default {
       for (const [x, z] of [[-20, 6], [12, 0], [0, 12], [0, -12]]) { await at(t, x, z); await t.eval(() => Heartwood.world.snap()); await t.run(300); }
       t.same(await S(t, () => window.__links), 0, 'shaders built after pressing play');
     } },
+    'every area\'s ground fades out over its neighbours instead of stopping at a straight line': { sizes: ['computer'], test: async t => {
+      await t.press('#play'); await t.run(500);
+      const r = await t.eval(() => { const s = Heartwood.world.scene, bad = []; let n = 0; HW.DATA.AREAS.forEach(a => { const m = s.getObjectByName('rim-' + a.id), g = s.getObjectByName('ground-' + a.id); if (!m || !g) { bad.push(a.id + ' has no rim'); return; } n++;
+        const c = m.geometry.attributes.color, q = m.geometry.attributes.position, wide = []; for (let i = 0; i < c.count; i += 4) { if (c.getW(i) !== 1 || c.getW(i + 3) !== 0) bad.push(a.id + ' does not fade'); wide.push(Math.hypot(q.getX(i + 3) - q.getX(i), q.getZ(i + 3) - q.getZ(i))); }
+        if (Math.min(...wide) < 1 || Math.max(...wide) - Math.min(...wide) < 0.5) bad.push(a.id + ' has an even or thin rim'); if (m.position.y !== g.position.y || g.position.y <= -0.02) bad.push(a.id + ' lies at the wrong height'); }); return { n, bad: [...new Set(bad)].join() }; });
+      t.same(r, { n: 6, bad: '' }, 'areas with a soft rim');
+      const seen = await t.eval(() => ['low', 'high'].map(q => { Heartwood.world.setQuality(q); return HW.DATA.AREAS.filter(a => Heartwood.world.scene.getObjectByName('rim-' + a.id).visible).length; }).join());
+      t.same(seen, '0,6', 'soft rims drawn on low and on high quality');
+    } },
+    'every forklift shares the same three shapes, however often the crew is built again': { sizes: ['computer'], test: async t => {
+      await t.press('#play'); await t.run(300);
+      const forks = () => S(t, () => { const seen = new Set(); let n = 0; Heartwood.world.scene.traverse(o => { if (o.userData.seat && o.userData.light) { n++; o.userData.body.children.concat(o.userData.back.children).forEach(m => { if (m.isMesh) seen.add(m.geometry.uuid); }); } }); return { n, ids: [...seen].sort().join() }; });
+      await t.eval(() => { const c = Heartwood.core; ['trees1', 'forest', 'workshop', 'cashier', 'hills'].forEach(k => { c.S.pads[k] = { lv: 1, paid: 0 }; }); c.S.pads.fork = { lv: 2, paid: 0 }; c.S.stats.sold = 1; c.load(c.save()); Heartwood.world.resetPeople(); }); await t.run(500);
+      const a = await forks(); await t.eval(() => { Heartwood.world.resetPeople(); }); await t.run(500); const b = await forks();
+      t.same(a.n, 2, 'forklifts in the yard'); t.same(a.ids.split(',').length, 3, 'shapes for ' + a.n + ' forklifts'); t.same(b, a, 'the same forklifts and shapes after the crew is built again');
+    } },
+    'a Cmd shortcut does nothing in the game, and no key sticks after it': { sizes: ['computer'], test: async t => {
+      await t.press('#play'); await t.run(300);
+      const send = (type, key, code, metaKey) => t.eval(a => { const e = new KeyboardEvent(a[0], { key: a[1], code: a[2], metaKey: !!a[3], bubbles: true, cancelable: true }); document.body.dispatchEvent(e); return e.defaultPrevented; }, [type, key, code, metaKey]);
+      // a Mac: Cmd goes down, a letter goes down, Cmd comes up, and nothing says that the letter was let go
+      const cmd = async (key, code) => { await send('keydown', 'Meta', 'MetaLeft', true); const took = await send('keydown', key, code, true); await send('keyup', 'Meta', 'MetaLeft'); return took; };
+      const where = () => t.eval(() => { const p = Heartwood.core.S.p; return [p.x, p.z]; }), walked = async () => { await t.run(300); const a = await where(); await t.run(900); const b = await where(); return +Math.hypot(a[0] - b[0], a[1] - b[1]).toFixed(1); };
+      await cmd('c', 'KeyC'); await t.run(300); t.same(await t.eval(() => document.querySelector('#crew').hidden), true, 'Cmd+C opened nothing');
+      t.same(await cmd('s', 'KeyS'), false, 'Cmd+S was taken from the browser'); t.same(await walked(), 0, 'steps walked alone after Cmd+S');
+      await send('keydown', 'w', 'KeyW'); await t.run(200); await send('keydown', 'Meta', 'MetaLeft', true); await send('keyup', 'Meta', 'MetaLeft'); t.same(await walked(), 0, 'steps walked alone after W and Cmd');
+      await send('keydown', 'w', 'KeyW'); t.check(await walked() > 1, 'W no longer walks'); await send('keyup', 'w', 'KeyW');
+      await send('keydown', 'c', 'KeyC'); await send('keyup', 'c', 'KeyC'); await t.run(300); t.same(await t.eval(() => document.querySelector('#crew').hidden), false, 'C on its own still opens it');
+    } },
+    'a trackpad pinch or sideways swipe over the page stays in the game': { sizes: ['computer'], test: async t => {
+      await t.press('#play'); await t.run(300);
+      t.same(await t.eval(() => {
+        const send = (el, o) => !el.dispatchEvent(new WheelEvent('wheel', Object.assign({ bubbles: true, cancelable: true }, o)));
+        const row = document.createElement('div'); row.style.cssText = 'position:fixed;left:0;top:0;width:100px;overflow-x:auto;z-index:9'; row.innerHTML = '<div style="width:400px;height:20px"></div>'; document.body.appendChild(row);
+        const r = [send(document.body, { deltaY: -4, ctrlKey: true }), send(document.body, { deltaX: 60, deltaY: 3 }), send(document.body, { deltaY: 60 }), send(row, { deltaX: 60 }), send(row, { deltaX: -60 })];
+        row.remove(); return r.join();
+      }), 'true,true,false,false,true', 'stopped: pinch, sideways, up and down, a row with room, the same row at its end');
+    } },
   },
   breaks: [
+    { name: 'an area stops at a straight line', file: 'js/world.js', find: 'rim.name = \'rim-\' + a.id; scene.add(rim);', put: 'scene.add(rim);', test: 'every area\'s ground fades out over its neighbours instead of stopping at a straight line' },
+    { name: 'every forklift makes its own shapes', file: 'js/yard.js', find: 'FORK = FORK || forkShapes();', put: 'FORK = forkShapes();', test: 'every forklift shares the same three shapes, however often the crew is built again' },
+    { name: 'a Cmd shortcut acts in the game', file: 'js/game.js', find: "if (T.combo(e)) return;", put: '', test: 'a Cmd shortcut does nothing in the game, and no key sticks after it' },
+    { name: 'a key sticks after Cmd', file: 'js/game.js', find: "T.cmdKey(function () { keys = {}; });", put: '', test: 'a Cmd shortcut does nothing in the game, and no key sticks after it' },
+    { name: 'a trackpad swipe leaves the game', file: 'js/game.js', find: ' T.trackpad();', put: '', test: 'a trackpad pinch or sideways swipe over the page stays in the game' },
     { name: 'nothing is made ready before play', file: 'js/game.js', find: '\n  T.warm(THREE, renderer, W.scene, W.camera);', put: '', test: 'walking round for the first time never stops the picture' },
     { name: 'the shadow of a pile is not made ready', file: '../tycoon.js', find: ', new THREE.InstancedMesh(geo, new THREE.MeshBasicMaterial(), 1)]', put: ']', test: 'walking round for the first time never stops the picture' },
     { name: 'planks sell for the price of logs', file: 'js/data.js', find: "name: 'Planks', mult: 3", put: "name: 'Planks', mult: 1", test: 'a tree becomes logs, planks, a sale and cash' },

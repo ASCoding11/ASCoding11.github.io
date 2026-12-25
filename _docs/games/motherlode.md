@@ -130,7 +130,9 @@ three bones are one of each.
 **To dig:** tap or hold the rock (or arrows and WASD) and the little digger goes there, round boulders, slowly
 through stone, and a crackling rock blows a hole; nobody shows where the bone's seven pieces are, but the lamp gets
 warmer the nearer you are (`D.DIG.lamp`), and "Right beside it!" means one of the four squares next to the digger,
-which light up.
+which light up. In the mine and in the dig a letter with Cmd or Ctrl is left to the browser, and Cmd lets go
+of a held key (`T.combo`, `T.cmdKey` in `tycoon.js`). WASD keep their places on other keyboards and work with Caps
+Lock (`T.letter`; W and S scroll the mine).
 
 **To clean:** the bone sits in a block of sand and slower mud; hold and rub, and a brush follows the finger, never
 faster than `D.DIG.clean.speed`; hard lumps want three taps, a glowing one blows its surroundings clean, and each of
@@ -203,8 +205,9 @@ the Foreman, the break room and the Supervisor; then 14 for after the first cash
 100 and beyond, the deep mines, more cash-ins; a save that had finished the old list resumes at `D.GOALS_V2`), then
 an endless "Earn $X in all" goal ("Cash in for Stars" is never the big line: the box names the cheapest thing left
 to build and in which mine, `goalNow` in `game.js`, and once cashing in is worth it that is the second line,
-`starLine`, so somebody who never does it is not stuck), and once every shaft is built the next floor of the Golden
-Headframe; Auto-Run counts as done the goals to hire things it replaces, `core.goalCount`; 100 trophies: the first 32
+`starLine`, so somebody who never does it is not stuck; the "Earn $X in all" goal waits the same way after a cash-in,
+until this run has earned a tenth of it, because its bar stood still for up to half an hour, but it is still counted
+and paid), and once every shaft is built the next floor of the Golden Headframe; Auto-Run counts as done the goals to hire things it replaces, `core.goalCount`; 100 trophies: the first 32
 (including
 Rise and shine, Full crew, Clipboard king and Autopilot) pay 2% each for good; the other 68 (`sec` in `D.TROPHIES`,
 December 2026) are for day 4 and on, when a visit is often only building up again: things you do and collect that a

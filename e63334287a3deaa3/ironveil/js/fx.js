@@ -8,7 +8,9 @@
   const MO = window.MO, F = MO.fx = { shake: 0 }, NDRY = 8;      // NDRY: how many roofed boxes the rain leaves out (MO.props.dry; the first eight)
   const quad = () => { const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-0.5, -0.5, 0, 0.5, -0.5, 0, 0.5, 0.5, 0, -0.5, 0.5, 0]), 3)); g.setIndex([0, 1, 2, 0, 2, 3]); return g; };
   /* kinds: 0 a billboard (a puff, a glow), 1 a streak stretched along its motion (sparks, tracers, drops), 2 flat on the
-     ground (a ring), 3 a solid chip (stone, earth, glass), 4 a splinter (a chip drawn long and thin). A streak's sides are
+     ground (a ring), 3 a solid chip (stone, earth, glass), 4 a splinter (a chip drawn long and thin); and in the glowing pool only,
+     5 and 6, a soldier's muzzle flash (F.flash): tongues round the muzzle, seen as far as you are in front of it, and the flame
+     thrown forward, which lies along the barrel in depth too, so from the front it is only its end. A streak's sides are
      laid out the other way round from its corners, and a ring faces down, so both come out back to front: the pools (and
      the rain) draw both sides. Until December 2026 they drew only the front, so no streak or ring had ever been drawn:
      no tracers, sparks, spray or rain (checked: 0 pixels changed with the rain on or off). */
@@ -16,8 +18,9 @@
     void main(){ vec4 mv = viewMatrix * vec4(iPos, 1.0); float s = iData.x, r = iData.y, k = iData.w; vec2 c = position.xy;
       if (k > 1.5 && k < 2.5) { mv = viewMatrix * vec4(iPos + vec3(c.x, 0.0, c.y) * s, 1.0); }                 // flat on the ground
       else if (k > 0.5 && k < 1.5) { vec3 vv = (viewMatrix * vec4(iVel, 0.0)).xyz; vec2 d = normalize(vv.xy + vec2(1e-5)); mv.xy += d * c.y * s * (1.0 + length(vv)) + vec2(-d.y, d.x) * c.x * max(s * 0.22, -mv.z * 0.0012); }   // stretched along its motion
-      else { if (k > 3.5) c.x *= 0.24; mv.xy += vec2(c.x * cos(r) - c.y * sin(r), c.x * sin(r) + c.y * cos(r)) * s; }
-      gl_Position = projectionMatrix * mv; vUv = position.xy + 0.5; vCol = vec4(iCol.rgb, iData.z); vKind = k; vD = -mv.z; vSeed = iCol.a; }`;
+      else if (k > 5.5) { vec3 e = normalize((viewMatrix * vec4(iVel, 0.0)).xyz); vec2 d = normalize(e.xy + vec2(1e-5)); mv.xyz += e * (c.y + 0.5) * s; mv.xy += vec2(-d.y, d.x) * c.x * s * 0.45; }   // a flame out of the muzzle
+      else { if (k > 3.5 && k < 4.5) c.x *= 0.24; mv.xy += vec2(c.x * cos(r) - c.y * sin(r), c.x * sin(r) + c.y * cos(r)) * s; }
+      gl_Position = projectionMatrix * mv; vUv = position.xy + 0.5; vCol = vec4(iCol.rgb, iData.z); vKind = k; vD = k > 4.5 ? abs(normalize((viewMatrix * vec4(iVel, 0.0)).xyz + vec3(0.0, 0.0, 1e-5)).z) : -mv.z; vSeed = iCol.a; }`;      // (vD of a flash: 1 when its muzzle points at you or away, 0 seen from the side)
   class Pool {
     constructor(n, additive) {
       this.n = n; this.live = 0; const f = (k) => new Float32Array(n * k);
@@ -25,8 +28,18 @@
       const g = this.geo = quad(); const at = (k) => { const a = new THREE.InstancedBufferAttribute(new Float32Array(n * k), k); a.setUsage(THREE.DynamicDrawUsage); return a; };
       g.setAttribute('iPos', this.aP = at(3)); g.setAttribute('iData', this.aD = at(4)); g.setAttribute('iCol', this.aC = at(4)); g.setAttribute('iVel', this.aV = at(3));
       const m = new THREE.ShaderMaterial({ vertexShader: PV, transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: additive ? THREE.AdditiveBlending : THREE.NormalBlending, uniforms: { uFog: { value: MO.sky.fogColor } },
-        fragmentShader: additive ? `precision highp float; varying vec2 vUv; varying vec4 vCol; varying float vKind;
-          void main(){ float d = length(vUv - 0.5) * 2.0; float a = vKind > 1.5 ? smoothstep(0.16, 0.0, abs(d - 0.78)) : (vKind > 0.5 ? pow(max(0.0, 1.0 - abs(vUv.x - 0.5) * 2.0), 2.0) * smoothstep(0.0, 0.12, vUv.y) * smoothstep(1.0, 0.55, vUv.y) : pow(max(0.0, 1.0 - d), 2.2));
+        fragmentShader: additive ? `precision highp float; varying vec2 vUv; varying vec4 vCol; varying float vKind; varying float vD; varying float vSeed;
+          float h(float n){ return fract(sin(n * 91.7 + vSeed * 311.7) * 43758.5); }
+          float n1(float x){ float i = floor(x), f = fract(x); return mix(h(i), h(i + 1.0), f * f * (3.0 - 2.0 * f)); }
+          void main(){ float d = length(vUv - 0.5) * 2.0;
+            if (vKind > 4.5) { float a = 0.0;      // the same burning gas as your own flash (weapon.js, burn), plainer
+              if (vKind > 5.5) { float x = vUv.y / (0.55 + 0.45 * h(61.0)), y = (vUv.x - 0.5) * 2.0 + 0.4 * x * (n1(x * 8.0 + 40.0) - 0.5), w = (0.2 + 1.4 * x) * (1.0 - x) * (0.75 + 0.5 * n1(vUv.y * 12.0 + 71.0)) + 1e-4;
+                a = step(x, 1.0) * smoothstep(w, w * 0.1, abs(y)) * max(0.0, 1.0 - x) * smoothstep(0.0, 0.05, x) * 1.2; }
+              else { vec2 q = (vUv - 0.5) * 2.0; for (int i = 0; i < 5; i++) { float k = float(i), an = (k + 0.85 * h(k + 1.0)) * 1.2566, ln = 0.35 + 0.65 * h(k + 11.0) * h(k + 17.0), wd = 0.11 + 0.13 * h(k + 23.0); vec2 e = vec2(cos(an), sin(an)); float x = dot(q, e) / ln, y = dot(q, vec2(-e.y, e.x)), w = wd * (0.35 + 1.5 * x) * (1.0 - x) + 1e-4;
+                  a += step(0.0, x) * step(x, 1.0) * smoothstep(w, w * 0.15, abs(y)) * (1.0 - x); }
+                a = a * smoothstep(0.15, 0.8, vD) * smoothstep(1.0, 0.8, d) + 1.4 * exp(-d * d * 30.0) + 0.22 * exp(-d * d * 5.0) * smoothstep(1.0, 0.6, d); }
+              a = min(a, 1.4); gl_FragColor = vec4(mix(vec3(2.6, 0.75, 0.12), vec3(6.0, 4.3, 2.1), smoothstep(0.25, 1.0, a)) * a * vCol.rgb * vCol.a, 1.0); return; }
+            float a = vKind > 1.5 ? smoothstep(0.16, 0.0, abs(d - 0.78)) : (vKind > 0.5 ? pow(max(0.0, 1.0 - abs(vUv.x - 0.5) * 2.0), 2.0) * smoothstep(0.0, 0.12, vUv.y) * smoothstep(1.0, 0.55, vUv.y) : pow(max(0.0, 1.0 - d), 2.2));
             gl_FragColor = vec4(vCol.rgb * a * vCol.a, 1.0); }`
           : `precision highp float; varying vec2 vUv; varying vec4 vCol; varying float vD; varying float vKind; varying float vSeed; uniform vec3 uFog;
           float h(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
@@ -138,17 +151,18 @@
     const n = Math.max(1, Math.floor(9000 * MO.R.Q.rain * MO.mood.rain)), g = quad(), seed = new Float32Array(n * 4); for (let i = 0; i < n * 4; i++) seed[i] = Math.random();
     g.setAttribute('aSeed', new THREE.InstancedBufferAttribute(seed, 4)); g.instanceCount = n;
     const dry = []; for (let i = 0; i < NDRY; i++) dry.push(new THREE.Vector4(1e6, 1e6, 1e6, 1e6));
-    rain = F.rain = new THREE.Mesh(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, uniforms: { uTime: MO.shared.uTime, uDry: { value: dry }, uDryY: { value: 6 }, uK: { value: 1 } },
-      vertexShader: `attribute vec4 aSeed; uniform float uTime; uniform vec4 uDry[${NDRY}]; uniform float uDryY; varying float vA; varying vec2 vUv;
+    rain = F.rain = new THREE.Mesh(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, uniforms: { uTime: MO.shared.uTime, uDry: { value: dry }, uDryY: { value: 6 }, uK: { value: 1 }, uPy: { value: 0.0028 } },
+      vertexShader: `attribute vec4 aSeed; uniform float uTime; uniform vec4 uDry[${NDRY}]; uniform float uDryY, uPy; varying float vA; varying vec2 vUv;
         void main(){ vec3 box = vec3(30.0, 20.0, 30.0), vel = vec3(2.6, -(17.0 + 5.0 * aSeed.w), 0.9);
           vec3 p = aSeed.xyz * box + vel * uTime; p = mod(p - cameraPosition + 0.5 * box, box) - 0.5 * box + cameraPosition;
           float a = 1.0; for (int i = 0; i < ${NDRY}; i++) { if (p.x > uDry[i].x && p.x < uDry[i].z && p.z > uDry[i].y && p.z < uDry[i].w && p.y < uDryY) a = 0.0; } if (p.y < 0.0) a = 0.0;
           vec4 mv = viewMatrix * vec4(p, 1.0); vec3 vv = (viewMatrix * vec4(normalize(vel), 0.0)).xyz; vec2 d = normalize(vv.xy + vec2(1e-5));
-          float len = 0.38 + 0.25 * aSeed.w, w = max(0.006, -mv.z * 0.0011);
+          float len = 0.38 + 0.25 * aSeed.w, w = max(0.006, -mv.z * uPy * 1.5 / projectionMatrix[1][1]);      // (never thinner than a pixel and a half, and fainter for it: thinner, a drop was a dotted line)
           mv.xy += d * position.y * len + vec2(-d.y, d.x) * position.x * w; gl_Position = projectionMatrix * mv;
           vA = a * (0.006 / w) * smoothstep(0.3, 1.4, -mv.z) * smoothstep(15.0, 9.0, -mv.z) * (0.5 + 0.5 * aSeed.w); vUv = position.xy + 0.5; }`,
-      fragmentShader: 'precision highp float; uniform float uK; varying float vA; varying vec2 vUv; void main(){ float a = (1.0 - abs(vUv.x - 0.5) * 2.0) * smoothstep(0.0, 0.3, vUv.y) * smoothstep(1.0, 0.6, vUv.y); gl_FragColor = vec4(vec3(0.42, 0.52, 0.7) * a * vA * 0.6 * uK, 1.0); }' }));
-    rain.frustumCulled = false; rain.renderOrder = 18; S.add(rain);      // (0.4 of the brightness it was written with, December 2026, when it first drew at all: the world was to look less wet)
+      fragmentShader: 'precision highp float; uniform float uK; varying float vA; varying vec2 vUv; void main(){ float a = max(0.0, 1.0 - abs(vUv.x - 0.5) * 2.0) * smoothstep(0.0, 0.3, vUv.y) * smoothstep(1.0, 0.6, vUv.y); gl_FragColor = vec4(vec3(0.42, 0.52, 0.7) * a * vA * 0.48 * uK, 1.0); }' }));
+    // (max, above: at the edge of a thin streak the card works vUv out just past the side of it, where this went below nothing and took light away: a row of black dots down every drop until 25 December 2026)
+    rain.frustumCulled = false; rain.renderOrder = 18; S.add(rain);      // (0.4 of the brightness it was written with, December 2026, when it first drew at all: the world was to look less wet; 0.32 since 25 December 2026, when the black dots that had cancelled part of it went)
     MO.on('reflect', (on) => { rain.visible = !on; add.mesh.visible = !on; });
     // --- bullet holes and scorch marks (DN, above)
     const dg = new THREE.BufferGeometry(); dg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(DN * 12), 3)); dg.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(DN * 8), 2)); dg.setAttribute('aD', new THREE.BufferAttribute(new Float32Array(DN * 16), 4));
@@ -156,11 +170,16 @@
     decals = F.decals = new THREE.Mesh(dg, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, vertexShader: DV, fragmentShader: DF,
       uniforms: { uHead: { value: 0 }, uN: { value: DN }, uAmb: { value: 0.5 } }, blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.SrcAlphaFactor }));
     decals.frustumCulled = false; decals.renderOrder = 5; decals.userData.n = DN; S.add(decals);
-    // --- spent brass
-    const sg = MO.lathe([[0, 0], [0.0057, 0], [0.0057, 0.018], [0.0052, 0.023], [0, 0.023]], 6); sg.translate(0, -0.011, 0);
-    shells = F.shells = new THREE.InstancedMesh(sg, MO.mat('brass'), 40); shells.frustumCulled = false; shells.count = 40; shells.userData = { i: 0, s: [] };
-    for (let i = 0; i < 40; i++) { shells.userData.s.push({ p: new THREE.Vector3(0, -50, 0), v: new THREE.Vector3(), q: new THREE.Quaternion(), w: new THREE.Vector3(), life: 0, b: 0 }); }
-    S.add(shells);
+    /* --- spent brass, in the shape of what was fired (F.shell): the Thompson's short .45, the rifles' long bottlenecked .30-06 and the M1's
+       empty clip. A Builder material takes its shade from the model's own colours, and a model with none is drawn black: until 25 December
+       2026 every case was one, a black block. So each has them: white, dark down its open mouth. */
+    const tint = (g, f) => { const q = g.attributes.position, c = new Float32Array(q.count * 3); for (let i = 0; i < q.count; i++) c.fill(f(q.getX(i), q.getY(i), q.getZ(i), i), i * 3, i * 3 + 3); g.setAttribute('color', new THREE.BufferAttribute(c, 3)); return g; };
+    const brass = (pts, len) => { const g = MO.lathe(pts, 10), n = pts.length; tint(g, (x, y, z, i) => (i % n >= n - 2 ? 0.04 : i % n >= n - 3 ? 0.5 : 1)); g.translate(0, -len / 2, 0); return g; };      // (the last two points are the inside)
+    const clip = MO.extrude([[-0.0115, -0.012], [0.0115, -0.012], [0.0115, 0.012], [0.0095, 0.012], [0.0095, -0.01], [-0.0095, -0.01], [-0.0095, 0.012], [-0.0115, 0.012]], 0.034); tint(clip, () => 1);
+    const kinds = [[brass([[0, 0], [0.006, 0], [0.006, 0.0012], [0.0051, 0.0016], [0.0051, 0.0026], [0.006, 0.0034], [0.006, 0.0228], [0.0054, 0.0228], [0.0052, 0.004], [0, 0.004]], 0.0228), 'brass', 40],
+      [brass([[0, 0], [0.006, 0], [0.006, 0.0012], [0.0052, 0.0017], [0.0052, 0.003], [0.006, 0.004], [0.0056, 0.0495], [0.0043, 0.0538], [0.0043, 0.0633], [0.0038, 0.0633], [0.0037, 0.05], [0, 0.05]], 0.0633), 'brass', 24], [clip, 'steel', 4]];
+    shells = F.shells = kinds.map((k) => { const m = new THREE.InstancedMesh(k[0], MO.mat(k[1]), k[2]), s = []; m.frustumCulled = false; m.visible = false;
+      for (let i = 0; i < k[2]; i++) s.push({ p: new THREE.Vector3(0, -50, 0), v: new THREE.Vector3(), q: new THREE.Quaternion(), w: new THREE.Vector3(), life: 0, b: 0 }); m.userData = { i: 0, s: s }; S.add(m); return m; });
     for (let i = 0; i < (MO.R.Q.name === 'low' ? 2 : 3); i++) { const l = new THREE.PointLight(0xffffff, 0, 10, 2); l.layers.enableAll(); l.userData = { t: 0, d: 1, i: 0, gk: 1 }; S.add(l); lights.push(l); }
     dPtr = 0;
   };
@@ -192,7 +211,14 @@
       U[(i * 4 + c) * 2] = (CORNER[c][0] + 1) / 2; U[(i * 4 + c) * 2 + 1] = (CORNER[c][1] + 1) / 2; const a = (i * 4 + c) * 4; A[a] = st; A[a + 1] = sd; A[a + 2] = i; A[a + 3] = k === undefined ? 1 : k; }
     g.attributes.position.needsUpdate = g.attributes.uv.needsUpdate = g.attributes.aD.needsUpdate = true; decals.material.uniforms.uHead.value = dPtr;
   };
-  F.shell = (x, y, z, vx, vy, vz) => { const u = shells.userData, s = u.s[u.i]; u.i = (u.i + 1) % 40; s.p.set(x, y, z); s.v.set(vx, vy, vz); s.w.set(rr(30), rr(30), rr(30)); s.life = 6; s.b = 0; };
+  /* a case thrown out: from where, how fast, and which (0 a pistol round's, 1 a rifle round's, 2 the M1's clip) */
+  F.shell = (x, y, z, vx, vy, vz, kind) => { const u = shells[kind || 0].userData, s = u.s[u.i]; u.i = (u.i + 1) % u.s.length; s.p.set(x, y, z); s.v.set(vx, vy, vz); s.w.set(rr(30), rr(30), rr(30)); s.life = 6; s.b = 0; };
+  /* a soldier's muzzle flash, new every shot: x, y, z his muzzle, dx, dy, dz the way it points, k its size (1 a rifle's: tongues half a
+     metre across, a flame as long), n puffs of smoke (none past 45 m). Past 12 m it swells to 0.9 m, so it is as easy
+     to see as it ever was: it is how you tell where he is. (Until 25 December 2026 a round yellow ball, in front of his chest and not at his gun.) */
+  F.flash = (x, y, z, dx, dy, dz, k, n) => { const c = MO.R.camera.position, far = Math.hypot(x - c.x, y - c.y, z - c.z), a = (MO.flashK || 1) < 1 ? 0.45 : 1, s = Math.max(k * (0.5 + R01() * 0.16), k * Math.min(0.9, far * 0.042), far * 0.014), o = { x: x, y: y, z: z, vx: dx, vy: dy, vz: dz, life: 0.05, size: s, r: 1, g: 1, b: 1, a: a, kind: 5 };
+    add.add(o); o.kind = 6; o.size = k * (0.42 + R01() * 0.3); add.add(o);
+    if (far < 45) for (let i = 0; i < n; i++) { const v = 0.6 + 2.2 * (i + R01()) / n; smoke.add({ x: x + dx * 0.1, y: y + dy * 0.1, z: z + dz * 0.1, vx: dx * v + rr(0.3), vy: dy * v + 0.15 + rr(0.2), vz: dz * v + rr(0.3), life: 0.7 + R01() * 0.7, size: 0.1 + R01() * 0.08, grow: 0.55, r: 0.3, g: 0.3, b: 0.31, a: 0.16, drag: 3.5, grav: -0.12, spin: rr(1.5) }); } };
   /* a tracer from x0.. to x1.. (hot: yours, brighter). Only some rounds are tracers (one in three of yours, one in two of
      theirs), as in a belt or a magazine loaded for it: since streaks first drew (December 2026) every round was one, which
      read as a laser show. lk: the look of your own, from the Locker (looks.js: r, g, b and size); the same rounds in three show */
@@ -265,6 +291,8 @@
     if (tag !== 'grass' && near < 90) F.decal(x, y, z, nx, ny, nz, tag === 'plaster' ? 0.09 + R01() * 0.025 : tag === 'dirt' || tag === 'mud' || tag === 'sand' ? 0.1 + R01() * 0.045 : tag === 'metal' ? 0.05 + R01() * 0.015 : 0.068 + R01() * 0.026, tag, tag === 'dirt' || tag === 'mud' ? 0.7 : 1);
   };
   F.barrelSmoke = (x, y, z, k) => { gsm.add({ x: x + rr(0.006), y: y, z: z + rr(0.006), vx: rr(0.1), vy: 0.08 + R01() * 0.08, vz: rr(0.1), life: 1 + R01() * 0.8, size: 0.016 + R01() * 0.01, grow: 0.042, r: 0.3, g: 0.3, b: 0.32, a: 0.1 + 0.32 * k, drag: 1.5, grav: -0.15, spin: rr(1.2), fade: 1 }); };      // k: how hot (0-1)
+  /* what a shot pushes out of the muzzle, as you see it (the gun's camera): a few grey puffs thrown forward that slow at once, spread and lift away. n: how many */
+  F.shotSmoke = (x, y, z, dx, dy, dz, n) => { for (let i = 0; i < n; i++) { const v = 0.5 + 2.4 * (i + R01()) / n; gsm.add({ x: x + dx * 0.02 * i, y: y + dy * 0.02 * i, z: z + dz * 0.02 * i, vx: dx * v + rr(0.35), vy: dy * v + 0.12 + rr(0.25), vz: dz * v + rr(0.35), life: 0.35 + R01() * 0.45, size: 0.035 + R01() * 0.03, grow: 0.34, r: 0.34, g: 0.34, b: 0.35, a: 0.2, drag: 7, grav: -0.35, spin: rr(2) }); } };
   F.muzzleSmoke = (x, y, z, dx, dy, dz) => { smoke.add({ x: x, y: y, z: z, vx: dx * 2.5 + rr(0.4), vy: dy * 2.5 + 0.4, vz: dz * 2.5 + rr(0.4), life: 0.6 + R01() * 0.5, size: 0.08, grow: 0.7, r: 0.3, g: 0.3, b: 0.32, a: 0.16, drag: 3, grav: -0.3 }); };
   /* camera shake: F.shake is a 0..1 "trauma" that decays; the frame loop (main.js) turns its square into a smooth wobble, so a
      light knock barely moves the view and a heavy one punches. A blast sets it by distance; a hit on you adds to it; so does
@@ -317,12 +345,13 @@
       if (b > 0.001) { c.position.y += b * 0.035 * Math.sin(t * 29); c.position.x += b * 0.025 * Math.sin(t * 31 + 1); }
     }
     // brass
-    const u = shells.userData;
-    for (let i = 0; i < 40; i++) { const s = u.s[i]; if (s.life <= 0) continue; s.life -= dt;
+    for (const m of shells) { const l = m.userData.s; let any = false;
+    for (let i = 0; i < l.length; i++) { const s = l[i]; if (s.life <= 0) continue; any = true; s.life -= dt;
       if (s.b < 4) { s.v.y -= 9.8 * dt; s.p.addScaledVector(s.v, dt); E.set(s.w.x * dt, s.w.y * dt, s.w.z * dt); s.q.multiply(dq.setFromEuler(E));
         const fl = MO.phys.floor(s.p.x, s.p.y + 0.3, s.p.z, 0.02) + 0.006; if (s.p.y < fl) { s.p.y = fl; s.v.y *= -0.38; s.v.x *= 0.55; s.v.z *= 0.55; s.w.multiplyScalar(0.5); s.b++; if (s.b === 1) MO.audio && MO.audio.play('shell', { x: s.p.x, y: s.p.y, z: s.p.z, vol: 0.5 }); if (s.b >= 4) E.set(Math.PI / 2, R01() * 6, 0), s.q.setFromEuler(E); } }
-      if (s.life <= 0) s.p.y = -50; M4.compose(s.p, s.q, SC); shells.setMatrixAt(i, M4); }
-    shells.instanceMatrix.needsUpdate = true;
+      if (s.life <= 0) s.p.y = -50; M4.compose(s.p, s.q, SC); m.setMatrixAt(i, M4); }
+    if (any) m.instanceMatrix.needsUpdate = true; m.visible = any; }
+    rain.material.uniforms.uPy.value = 2 / (MO.R.h || 720);      // (a pixel's height, for the rain's streaks)
     // rain splashes around the player: little crowns where drops land
     splashT += dt; const pp = MO.player.pos;
     const every = 0.012 / MO.mood.rain;

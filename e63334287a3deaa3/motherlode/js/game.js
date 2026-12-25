@@ -1092,17 +1092,19 @@
     if (window.TycoonShop && TycoonShop.isOpen && TycoonShop.isOpen()) return;   // the shop panel has the keys
     if (adOpen()) return;                                                         // so does a rewarded ad
     if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
-    if (dv.isOpen()) { if (dv.key(e)) { e.preventDefault(); return; } if (e.key !== 'm' && e.key !== 'M') return; }
+    if (T.combo(e)) return;                                                       // Cmd+C is the browser's, not the crew's
+    var k = T.letter(e, 'wscm');
+    if (dv.isOpen()) { if (dv.key(e)) { e.preventDefault(); return; } if (k !== 'm') return; }
     if (e.key === 'Escape') { if (!modalEl.hidden) closeModal(); else if (!panel.hidden) closePanel(); else openMenu(); e.preventDefault(); return; }
     if (!modalEl.hidden) return;
     var step = 60 / SC;
-    if (e.key === 'ArrowDown' || e.key === 's') { camGoal = null; camY += step; clampCam(); e.preventDefault(); }
-    else if (e.key === 'ArrowUp' || e.key === 'w') { camGoal = null; camY -= step; clampCam(); e.preventDefault(); }
+    if (e.key === 'ArrowDown' || k === 's') { camGoal = null; camY += step; clampCam(); e.preventDefault(); }
+    else if (e.key === 'ArrowUp' || k === 'w') { camGoal = null; camY -= step; clampCam(); e.preventDefault(); }
     else if (e.key === 'PageDown') { camGoal = null; camY += VH / SC * 0.8; clampCam(); }
     else if (e.key === 'PageUp') { camGoal = null; camY -= VH / SC * 0.8; clampCam(); }
     else if (e.key === 'Home') { camGoal = homeCam(); }
-    else if ((e.key === 'c' || e.key === 'C') && !e.repeat) { openCrew(); }
-    else if ((e.key === 'm' || e.key === 'M') && !e.repeat) { mute(!set.mute); toast(set.mute ? L('Sound is off') : L('Sound is on'), ''); }
+    else if (k === 'c' && !e.repeat) { openCrew(); }
+    else if (k === 'm' && !e.repeat) { mute(!set.mute); toast(set.mute ? L('Sound is off') : L('Sound is on'), ''); }
     else if (e.key === ' ' && core.crystal && onScreen(core.crystal.i * ROW + 86)) { if (!e.repeat) tapCrystal(); e.preventDefault(); }
     else if (e.key === ' ' && core.vein.now && core.vein.now.m === S().cur && onScreen(core.vein.now.i * ROW + 86)) { if (!e.repeat) tapVein(); e.preventDefault(); }
     else if (e.key === ' ') { var m = S().cur, M = S().mines[m]; for (var i = 0; i < M.shafts.length; i++) if (!core.isAuto(m, i)) { tapShaft(m, i); break; } e.preventDefault(); }
@@ -1693,8 +1695,10 @@
   // The goal in the box. "Cash in for Stars" is never the goal itself: the box names the next thing to build, the cheapest of a shaft
   // (also one in an old mine that was never finished), the next mine and the Golden Headframe (next: true, and it pays nothing), and
   // once cashing in is worth it that is its second line (starLine). So somebody who never cashes in is never stuck on it.
+  // The endless "Earn $X in all" goal waits the same way after a cash-in, until this run has earned a tenth of it.
   function goalNow() {
-    var gl = core.goal(); if (gl.kind !== 'prest') return gl;
+    var gl = core.goal(), far = gl.kind === 'earn' && gl.endless && S().runEarn < gl.n * 0.1;
+    if (gl.kind !== 'prest' && !far) return gl;
     var b = core.foreShaft(), k = core.nextMine(), c = core.towerCost(), a = [];
     S().mines.forEach(function (M, m) { var bc = M.open && (m === b || !core.isFull(m)) ? core.buildCost(m) : 0; if (bc) a.push({ kind: 'shafts', text: S().mines[1].open ? 'Shaft {n} in {m}: {c}' : 'Build Shaft {n}: {c}', n: M.shafts.length + 1, c: bc, m: m, mine: D.MINES[m].name }); });
     if (k > 0) a.push({ kind: 'mines', text: 'Open {m}: {c}', n: 1, c: core.mineCost(k), mine: D.MINES[k].name });
@@ -1910,6 +1914,6 @@
   document.dispatchEvent(new CustomEvent('tycoon:ready', { detail: { game: 'motherlode', core: core } }));
   if (window.TycoonShop && TycoonShop.attach) TycoonShop.attach({ game: 'motherlode', core: shopCore, looks: 'js/looks.js', toast: function (txt) { toast(txt, '', 'pink'); } });
   if (window.TycoonAds && TycoonAds.attach) TycoonAds.attach({ game: 'motherlode', core: shopCore, toast: function (txt) { toast(txt, '', 'pink'); } });
-  T.labels();
+  T.labels(); T.trackpad();
   requestAnimationFrame(function (t) { lastT = t; frame(t); });
 })();

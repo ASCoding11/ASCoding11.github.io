@@ -49,7 +49,8 @@ It counts what doesn't depend on how fast the machine is: KB and files before yo
 calls, gradients and picture uploads a frame, new objects a frame, pictures drawn while paused or hidden, and memory kept after
 three minutes and three restarts. Opening work and script work a frame are divided by how long the same machine takes over a
 fixed sum. Then it plays the game on a screen of 12, 30, 60 and 144 pictures a second and compares the game's own clock
-(`clock` in `games.mjs`): they must agree within 4%.
+(`clock` in `games.mjs`): they must agree within 4%. A
+clock that stands still (the player fell before the timing began, say) fails too, because then nothing was compared.
 
 If it fails, find what got heavier (`profile.mjs`) and fix that. Only when the new weight is worth it, write new limits with
 `check.mjs --set <game>` and say so in the pull request.
@@ -68,7 +69,11 @@ Old and new version timed in turns on the same machine, so both met it equally b
 | Leaf Sweep | 1.5 → 1.3 | 2.1 → 2.0 | 749.5 → 545.5 | 690 → 691 | 16.8 → 16.8 | 5.6 → 5 | 300.2 → 280.6 | 0 → 0 | 198.5 → 198.5 | 198.4 → 198.4 |
 | Putt Putt | 1.3 → 0.7 | 1.7 → 1.9 | 522 → 112 | 478 → 485 | 16.8 → 16.8 | 3.7 → 2.8 | 375.5 → 276 | 0 → 0 | 47.5 → 39.4 | 47.3 → 39.8 |
 | Blitzline | 1.4 → 0.6 | 1.8 → 1.6 | 295 → 123 | 418 → 425 | 16.7 → 16.8 | 7 → 8.4 | 307.8 → 255.4 | 53 → 31.5 | 367.7 → 245.9 | 373.6 → 245.8 |
+| Fastbreak | 1.3 → 0.6 | 1.7 → 1.5 | 289 → 156 | 397 → 402 | 16.8 → 16.8 | 5.6 → 5.4 | 332.5 → 276.6 | 0 → 0 | 150.1 → 136.5 | 150.2 → 136.5 |
 | Tower Defense | 1.3 → 0.8 | 2.0 → 1.4 | 477 → 199.5 | 493 → 495 | 16.8 → 16.7 | 5.4 → 4.9 | 258.1 → 247.1 | 0 → 0 | 76.1 → 75.2 | 76.3 → 75.2 |
+| Sloped | 1.1 → 0.5 | 1.5 → 1.1 | 365 → 189 | 345 → 348 | 16.8 → 16.8 | 9.8 → 7.3 | 268.7 → 267.5 | 0 → 0 | 59 → 59.2 | 55.2 → 54.9 |
+| Dark Splash | 1.3 → 0.7 | 1.8 → 1.5 | 505.5 → 125 | 498 → 501 | 33.3 → 33.3 | 7.8 → 8.9 | 190.4 → 182.9 | 0 → 0 | 51.4 → 51.6 | 51.5 → 51.8 |
+| Escapade | 1.2 → 0.8 | 1.5 → 1.2 | 497.5 → 213.5 | 517 → 520 | 16.8 → 16.7 | 5.9 → 5.9 | 296.8 → 102 | 0 → 0 | 48.3 → 39.9 | 48.6 → 36.9 |
 <!-- /fixed -->
 
 ## The first numbers

@@ -199,12 +199,14 @@
   var keys = {}, mouse = { down: false, x: 0, y: 0, moved: 0 }, cam = { yaw: P.yaw + Math.PI, pitch: innerWidth < innerHeight ? 0.5 : 0.42, dist: innerWidth < innerHeight ? 14.5 : 10, idle: 0, up: 0, at: 10, lift: 0 }, ePressed = false, eHeld = false;
   var stick = { x: 0, y: 0, id: null }, look = { id: null, x: 0, y: 0 }, tbtn = {};
   var started = false;
+  var LETTERS = 'wasdefrbchjm';   // every letter the keyboard uses here and in the barn (T.letter)
   function anyOverlay() { return !$('panel').hidden || !$('dlg').hidden || !$('title').hidden || barnV.isOpen(); }
   addEventListener('keydown', function (e) {
     if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
     if (window.TycoonShop && TycoonShop.isOpen && TycoonShop.isOpen()) return;   // the shop panel has the keys
     if (window.TycoonAds && TycoonAds.isOpen && TycoonAds.isOpen()) return;     // so does an ad
-    var k = e.key.toLowerCase();
+    if (T.combo(e)) return;                                                      // Cmd+C is the browser's, not the cars panel
+    var k = T.letter(e, LETTERS);
     if (k === 'escape') { if (founding) return; if (!$('dlg').hidden) leaveDlg(); else if (barnV.isOpen()) barnV.close(); else if (!$('panel').hidden) closePanel(); else openPanel('set'); return; }
     if (barnV.isOpen() && $('dlg').hidden) { if (k.indexOf('arrow') === 0 || k === ' ' || k === 'enter') e.preventDefault(); barnV.key(k, true); return; }
     if (anyOverlay()) { if (!$('title').hidden && (k === 'enter' || k === ' ')) { e.preventDefault(); begin(); } return; }
@@ -214,8 +216,9 @@
     keys[k] = true; if (k === 'e') eHeld = true;
     Au.start();
   });
-  addEventListener('keyup', function (e) { var k = e.key.toLowerCase(); keys[k] = false; barnV.key(k, false); if (k === 'e') eHeld = false; if (k === 'tab' && tabHeld) { tabHeld = false; lockMouse(); } });
+  addEventListener('keyup', function (e) { var k = T.letter(e, LETTERS); keys[k] = false; barnV.key(k, false); if (k === 'e') eHeld = false; if (k === 'tab' && tabHeld) { tabHeld = false; lockMouse(); } });
   addEventListener('blur', function () { keys = {}; eHeld = false; tabHeld = false; letGo(); });
+  T.cmdKey(function () { keys = {}; eHeld = false; });
   // ---------- mouse look (computers): the cursor is captured, so just moving the mouse turns the camera. Hold Tab to
   // get the cursor back and click buttons or helpers; let go and it's captured again. Esc also frees it (the browser's
   // rule); a click on the view captures it again. While Tab is held, dragging still looks around. Touch is unchanged.
@@ -262,7 +265,7 @@
     cam.yaw -= (e.clientX - mouse.x) * 0.006; cam.pitch = Math.max(0.05, Math.min(1.25, cam.pitch + (e.clientY - mouse.y) * 0.004)); cam.idle = 0;
     mouse.x = e.clientX; mouse.y = e.clientY;
   });
-  canvas.addEventListener('wheel', function (e) { e.preventDefault(); cam.dist = Math.max(4, Math.min(22, cam.dist * (e.deltaY > 0 ? 1.1 : 0.9))); }, { passive: false });
+  canvas.addEventListener('wheel', function (e) { e.preventDefault(); cam.dist = Math.max(4, Math.min(22, cam.dist * T.zoomBy(e))); }, { passive: false });
   canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
   // touch
   if (touchDev) document.body.classList.add('touch');   // a phone or tablet starts with its own words and buttons
@@ -1659,7 +1662,7 @@
     renderer.render(scene, camera);
     saveT += dt; if (saveT > 5) { saveT = 0; save(); }
   }
-  T.labels();
+  T.labels(); T.trackpad();
   T.warm(THREE, renderer, scene, camera);
   requestAnimationFrame(frame);
 })();

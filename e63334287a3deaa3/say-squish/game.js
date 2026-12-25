@@ -132,7 +132,7 @@
     var S = M.S; me = mode === 'solo' ? 0 : M.seats.findIndex(function (s) { return s.uid === Net.uid; }); V = { kind: S.kind, set: SQ.place(S), tw: S.tw, air: {}, n: S.n, ps: S.ps, S: S, half: S.half, looks: M.seats.map(function (s) { return s.look; }), names: M.seats.map(function (s) { return s.name; }), star: null, props: [], hold: -1 }; S.ps.forEach(function (p) { p.jig = p.vj = 0; });
     mark(S.kind); fx = []; view.x = 0; asked = false; counted = 0; lineAt = -1; acc = 0; chips(); go(''); say('Photographer', me < 0 ? 'You\'re in the next round.' : W.LINES[S.kind][0]); $('me').hidden = $('hop').hidden = me < 0; hint(me >= 0 && !store.get('moved')); Snd.quiet = mode === 'net' && !Net.host; Snd.music(SQ.place(S));
   }
-  function hint(on) { $('hint').hidden = !on; if (!on) return; var k = !matchMedia('(any-pointer:coarse)').matches; $('hint').classList.toggle('keys', k); $('hintTxt').textContent = k ? 'Arrow keys to move, Space to hop' + (V && V.kind === 'pie' ? ' or throw' : V && V.kind === 'ball' ? ' into the ball' : '') : 'Drag to move'; moved = 0; }
+  function hint(on) { $('hint').hidden = !on; if (!on) return; var k = !matchMedia('(any-pointer:coarse)').matches; $('hint').classList.toggle('keys', k); $('hintTxt').textContent = k ? 'Arrow keys to move, Space to hop' + (V && V.kind === 'pie' ? ' or throw' : V && V.kind === 'ball' ? ' into the ball' : V && V.kind === 'scarf' ? ' over scarves' : '') : 'Drag to move'; moved = 0; }
   var moved = 0;
   function finish(was) {
     if (over) return; over = true; var r = Sh.ranks(M), top = r.filter(function (q) { return q.rank === 1; }), mine = r.filter(function (q) { return q.i === me; })[0], won = mine && mine.rank === 1; V = null; crowd([{ look: M.seats[r[0].i].look }]);
@@ -160,9 +160,11 @@
     if (!V || !M || !M.S || V.S !== M.S) return;
     // whoever only follows the round hears of a fall. Both of them up in the air: that was a dodge. Somebody who is knocked off a stool isn't
     if (e.k === 'bonk' && M.S.kind === 'stools' && mode === 'net' && !Net.host && e.v > 0.85 && M.S.ps[e.by] && M.S.ps[e.by].air && M.S.ps[e.p].air) e = { k: 'dodge', p: e.by, by: e.p };
-    if (e.k === 'phone' && M.S.kind !== 'selfie') return; var S = M.S, p = S.ps[e.p], mine = e.p === me || e.by === me, v = mine ? 1 : 0.32; if (e.k === 'snap') return snapped(e.pic); if (e.k === 'go') { $('card').hidden = true; asked = false; return; } if (!p && e.k !== 'board') return;
+    if (e.k === 'bonk' && M.S.kind === 'scarf' && mode === 'net' && !Net.host && e.v > 0.85) { var pair = SQ.catcher(M.S, e.p); M.S.ps[e.p].by = pair; if (pair >= 0) e = { k: 'trip', p: e.p, by: pair }; }
+    if (e.k === 'phone' && M.S.kind !== 'selfie') return; if (e.k === 'board' && M.S.kind === 'ducks') return; var S = M.S, p = S.ps[e.p], mine = e.p === me || e.by === me, v = mine ? 1 : 0.32; if (e.k === 'snap') return snapped(e.pic); if (e.k === 'go') { $('card').hidden = true; asked = false; return; } if (!p && e.k !== 'board') return;
     if (S.kind === 'pie' && pies(S, e, p, mine)) return;
     if (e.k === 'thud') return; // every screen sees it land for itself, in frame()
+    if (e.k === 'trip') { var ours = me >= 0 && S.kind === 'scarf' && e.p !== me && e.by === Math.min(me, SQ.mate(S, me)); Snd.play('trip', ours || e.p === me ? 1 : 0.35); puff(p, 4, '#f3e3c0'); if (e.p === me) word('TANGLED!', p, '#ffb469'); else if (ours) word('GOT ONE!', p, '#ffe08a'); return; }
     if (e.k === 'boot') { V.air.kick = 1; Snd.play('boot', mine ? 1 : 0.5); puff(p, 5, '#fff2cf'); if (mine) word('BOOT!', p, SQ.team(S, e.p) ? '#ffb469' : '#8fc1ff'); return; }
     if (e.k === 'hop') { if (e.p === me && p.duck) V.dodged = performance.now() + 1400; p.vj -= 5; puff(p, 3); Snd.play('hop', v); } else if (e.k === 'land') { p.vj += 9; puff(p, 5); Snd.play('land', v); }
     else if (e.k === 'flat') { word('SQUISH', p, C.star); puff(p, 8); Snd.play('flat', mine ? 1 : 0.6); if (mine) { shake = 1; Snd.shake(e.p === me ? [30, 30, 60] : 25); } if (e.by === 0) M.stomps = (M.stomps | 0) + 1; }
@@ -172,6 +174,8 @@
     else if (e.k === 'bank') { Snd.play('bank', mine ? 1 : 0.35); if (mine) word('SAFE!', p, C.star); } else if (e.k === 'sat') { p.vj += 9; Snd.play('sat', (mine ? 1 : 0.45) * (e.again ? 0.6 : 1)); if (mine && !e.again) word('MINE!', p, C.star); }
     else if (e.k === 'dodge') { var who = S.ps[e.by]; p.vj -= 4; Snd.play('dodge', mine ? 1 : 0.55); if (who) { puff(who, 7); word('MISSED!', who, e.p === me ? C.star : C.paper); } if (mine) { shake = Math.max(shake, 0.4); Snd.shake(e.p === me ? 20 : 45); } }
     else if (e.k === 'up') { p.vj += 8; if (S.ps[e.by]) S.ps[e.by].vj += 8; var lv = Math.max(1, Math.round(p.y / SQ.HEAD)); Snd.play('up', mine ? 1 : 0.45, 1 + 0.16 * (lv - 1)); if (mine) Snd.shake(15); if (lv > 1 || mine) word(lv > 1 ? lv + ' UP!' : 'HUP!', p, C.star); }
+    else if (e.k === 'duck') { Snd.play('quack', mine ? 1 : 0.4, 1 + 0.07 * Math.min(e.v - 1, 7)); if (mine) { Snd.shake(12); word(e.v > 1 ? e.v + ' DUCKS!' : 'QUACK!', p, C.star); } }
+    else if (e.k === 'spill') { Snd.play('spill', mine ? 1 : 0.6); puff(p, 6); if (mine || e.v > 2) word(e.v > 1 ? e.v + ' LOOSE!' : 'LOOSE!', p, C.star); }
     else if (e.k === 'board') { Snd.play('board', mine ? 1 : 0.5); var b = S.props[e.b]; if (b) { b.fall = 0; puff(b, 7, '#e8d2a4'); } if (e.p === 0) M.boards = (M.boards | 0) + 1; } else if (e.k === 'phone') { Snd.play('phone', mine ? 1 : 0.5); if (mine) word('MINE!', p, C.star); }
   }
   // Pie Fight. True: heard, and nothing else is to be done about it
@@ -222,7 +226,12 @@
   // a phone that only follows a round hears of slices, seats and climbing by what changed in S.hold
   function changed(S) {
     var was = V.bits, i, a, b; V.was = was; V.bits = S.hold; if (was == null || was === S.hold || mode !== 'net' || Net.host || S.ph !== 'go') return;
-    for (i = 0; i < S.n; i++) { a = was > 0 ? was >> 3 * i & 7 : 0; b = SQ.slot(S, i); if (a !== b) { if (S.kind === 'pie') pieBits(S, i, a, b); else if (S.kind === 'ball') { if (b & 2 && !(a & 2)) event({ k: 'boot', p: i }); } else if (S.kind === 'cake') event({ k: b >> 1 > a >> 1 ? 'bank' : b & 1 ? 'slice' : 'splat', p: i }); else if (b > a) event({ k: S.kind === 'stools' ? 'sat' : 'up', p: i, again: i === me && performance.now() < V.dodged }); } }
+    for (i = 0; i < S.n; i++) { a = was > 0 ? was >> 3 * i & 7 : 0; b = SQ.slot(S, i); if (a !== b && S.kind !== 'scarf') { if (S.kind === 'pie') pieBits(S, i, a, b); else if (S.kind === 'ball') { if (b & 2 && !(a & 2)) event({ k: 'boot', p: i }); } else if (S.kind === 'cake') event({ k: b >> 1 > a >> 1 ? 'bank' : b & 1 ? 'slice' : 'splat', p: i }); else if (b > a) event({ k: S.kind === 'stools' ? 'sat' : 'up', p: i, again: i === me && performance.now() < V.dodged }); } }
+  }
+  // the same for ducklings: who has how many behind them
+  function herd(S) {
+    var was = V.flock, now = S.ps.map(function (p, i) { return SQ.line(S, i).length; }); V.flock = now; if (!was || mode !== 'net' || Net.host || S.ph !== 'go') return;
+    now.forEach(function (n, i) { if (n > was[i]) event({ k: 'duck', p: i, v: n }); else if (n < was[i]) event({ k: 'spill', p: i, v: was[i] - n }); });
   }
   // Grandma's snoring, and what comes down from the ceiling
   function extras(S, dt) {
@@ -232,7 +241,7 @@
   }
   var counted = 0, liveT = 0, lineAt = -1;
   function tick(dt) {
-    var S = M.S, ps = S.ps; V.star = S.star; V.props = S.props; V.hold = S.kind === 'selfie' ? S.hold : -1; if (SQ.BITS[S.kind]) { changed(S); extras(S, dt); } V.phone = S.phone; V.order = SQ.told(S) ? S.order : ''; V.photoOn = S.ph === 'show'; ps.forEach(function (p, i) { p.holds = V.hold === i; spring(p, dt); }); V.give = S.ph === 'go' ? clamp(S.t * 5 - 0.6, 0, 1) : S.ph === 'show' ? 0 : 1; D.poses(V); Mv.tick(V, dt); S.props.forEach(function (b) { if (b.fall != null) b.fall = Math.min(1.5, b.fall + dt * 3.6); });
+    var S = M.S, ps = S.ps; V.star = S.star; V.props = S.props; V.hold = S.kind === 'selfie' ? S.hold : -1; if (SQ.BITS[S.kind]) { changed(S); extras(S, dt); } if (S.kind === 'ducks') herd(S); V.phone = S.phone; V.order = SQ.told(S) ? S.order : ''; V.photoOn = S.ph === 'show'; ps.forEach(function (p, i) { p.holds = V.hold === i; spring(p, dt); }); V.give = S.ph === 'go' ? clamp(S.t * 5 - 0.6, 0, 1) : S.ph === 'show' ? 0 : 1; D.poses(V); Mv.tick(V, dt); S.props.forEach(function (b) { if (b.fall != null) b.fall = Math.min(1.5, b.fall + dt * 3.6); });
     var g = SQ.gust(S), q = g > 0 ? 1 : g < 0 ? -1 : 0; if (q !== (V.gq || 0)) { V.gq = q; if (q) Snd.play(q > 0 ? 'whoosh' : 'fan'); }
     if (S.ph === 'go' || S.ph === 'ready') {
       $('say').hidden = false; var cake = S.kind === 'cake', n = S.ph === 'go' && !cake ? Math.ceil(S.t) : 9, told = SQ.told(S); if (n <= 3 && n > 0 && n !== counted) { counted = n; put($('count'), String(n)); again($('count'), 'hit'); Snd.play(n === 1 ? 'one' : 'three'); } if (n > 3) { counted = 0; put($('count'), ''); }
@@ -248,6 +257,8 @@
     else if (k === 'cake') { var v = SQ.slot(S, me), safe = v >> 1; sc = safe / 3; if (V.woke) { t = SQ.froze(p) ? 'Not a muscle…' : 'FREEZE!'; cls = SQ.froze(p) ? 'ok' : 'bad'; } else t = v & 1 ? 'Now to a basket!' : safe > 2 ? 'Basket full. Stand very still' : !SQ.cakeLeft(S) ? 'All gone. Hop into a thief!' : safe ? safe + (safe > 1 ? ' slices' : ' slice') + ' safe. More!' : 'Grab a slice!'; }
     else if (k === 'stools') { var free = S.props.some(function (b, j) { return !SQ.above(S, j) && !S.ps.some(function (q) { return q.sat && Math.hypot(q.x - b.x, q.z - b.z) < 0.5; }); }); sc = p.sat ? 1 : 0; cls = p.sat || p.duck ? 'ok' : 'bad'; t = p.duck ? 'Up you go!' : p.sat ? p.cd > 0.25 ? 'Seated! Get your breath back' : 'Seated! Hop to dodge them' : free ? 'Quick, sit down!' : S.props.every(function (b, j) { return !SQ.above(S, j); }) ? 'All taken. Hop in and steal one!' : 'Watch for the shadows'; }
     else if (k === 'ball') { h = SQ.team(S, me); var there = SQ.home(S, p), dirty = SQ.spoilt(S) === h; sc = there && !dirty ? 1 : there ? 0.3 : 0.1; cls = !there ? 'gone' : dirty ? 'bad' : 'ok'; t = S.ph === 'ready' ? 'You are ' + (h ? 'Stripes. The right towel is yours' : 'Dots. The left towel is yours') : !there ? 'Get back to the ' + (h ? 'right' : 'left') + ' towel!' : dirty ? 'Ball on your towel! Boot it!' : 'Clean towel. Stay on it!'; }
+    else if (k === 'ducks') { var mine = SQ.line(S, me).length, seen = SQ.brings(S, me), best = 0; S.ps.forEach(function (q, i) { best = Math.max(best, SQ.line(S, i).length); }); sc = Math.min(1, 0.1 + seen * 0.22); cls = p.down > 0 || mine > seen + 1 ? 'bad' : mine ? 'ok' : 'gone'; t = S.ph === 'ready' ? 'Ducklings! Get to them first' : p.down > 0 ? 'They ran off! Round them up!' : !mine ? 'Go and meet a duckling' : mine > seen + 1 ? 'Some are out of the picture!' : mine + (mine > 1 ? ' ducklings. ' : ' duckling. ') + (mine === best ? 'Longest line! Stay up' : 'Longest line is ' + best); }
+    else if (k === 'scarf') { var mt = SQ.mate(S, me), pal = mt === me ? 'a coat stand' : (M.seats[mt] || {}).name || 'somebody', cnt = SQ.tripped(S, me), firm = SQ.strung(S, me); sc = p.down > 0 ? 0.05 : Math.min(1, (firm ? 0.5 : 0.35) + cnt * 0.3); cls = p.down > 0 ? 'bad' : firm || cnt ? 'ok' : 'gone'; t = S.ph === 'ready' ? 'You are tied to ' + pal : p.down > 0 ? 'Tangled! Hop, hop, hop!' : cnt ? cnt + (cnt > 1 ? ' people' : ' person') + ' in your scarf. Stay up!' : firm ? 'Nice and tight. Sweep them up!' : 'Too loose. Pull away from ' + pal; }
     else if (k === 'pie') { var h = SQ.slot(S, me), won = inMyCream(S), got = won ? won + (won > 1 ? ' faces' : ' face') + ' in your cream. ' : ''; sc = Math.min(1, (h > 1 ? 0 : 0.4) + 0.3 * won); cls = h > 1 ? 'bad' : 'ok'; t = h > 1 && !(h & 1) ? 'Pie in the face!' : h & 1 ? got + 'Throw it!' : got ? got + 'More pie!' : 'Grab a pie from a trolley'; if (!(h & 1) && !got && h < 2) cls = 'gone'; }
     else if (k === 'pile') { var lv = SQ.slot(S, me), most = 0; S.ps.forEach(function (q, i) { most = Math.max(most, SQ.slot(S, i)); }); sc = lv / 3; cls = lv || p.under ? 'ok' : 'gone'; t = lv ? (lv === most ? 'Top of the pile! ' : 'Level ' + lv + '. ') + (p.under ? 'Hold them up!' : lv === most ? 'Stay up!' : 'Go higher!') : p.under ? 'Carrying. Stand still!' : 'Hop onto somebody!'; }
     else if (k === 'selfie' && S.hold === me) t = p.smile > 0.8 ? 'Your photo! Hold it!' : 'You have the phone!'; else if (k === 'selfie' && S.hold < 0) { t = 'Grab the phone!'; cls = 'gone'; }

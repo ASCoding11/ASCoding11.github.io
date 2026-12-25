@@ -30,7 +30,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Effects volume': 'Volumen de los efectos', 'Mute (M)': 'Silencio (M)', 'Mute': 'Silencio', 'Done': 'Listo',
   // pause and game over
   'Paused': 'En pausa', 'Resume': 'Seguir', 'Restart': 'Reiniciar', 'Quit to title': 'Salir al inicio',
-  'Run over': 'Fin de la carrera', 'Daily drop over': 'Fin de la caída del día', 'Score': 'Puntaje', 'Best': 'Récord', 'Again': 'Otra vez', 'Title': 'Inicio',
+  'Run over': 'Fin de la carrera', 'Daily drop over': 'Fin de la caída del día', 'Score': 'Puntaje', 'Best': 'Récord', 'BEST': 'RÉCORD', 'Again': 'Otra vez', 'Title': 'Inicio',
   'Fell off the skyway': 'Se cayó de la autopista', 'Hit a pylon': 'Chocó con un pilón', 'Flattened by a slider': 'La aplastó un deslizador',
   'Knocked off by a hammer': 'La tiró un martillo', 'Caught by a crusher': 'La atrapó un aplastador', 'Swept by a rotor': 'La barrió un rotor', 'Hit a moving wall': 'Chocó con un muro móvil',
   'New ball: {n}': 'Bola nueva: {n}',

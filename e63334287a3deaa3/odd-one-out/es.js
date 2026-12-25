@@ -69,7 +69,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'No room to turn here': 'No hay lugar para girar aquí', 'Lined up with the {p} nearby': 'Alineado con: {p}', 'Squared up': 'Alineado',
   '−{n} HP · just a {p}': '−{n} HP · era solo: {p}', "You're the host now": 'Ahora eres el anfitrión',
   // lobby
-  'Hide': 'Ocultar', 'Show': 'Mostrar', 'Match settings': 'Ajustes de partida', 'Map': 'Mapa', 'Rounds': 'Rondas', 'Hide time': 'Para esconderse',
+  'Hide': 'Ocultar', 'Show': 'Mostrar', 'Match settings': 'Ajustes de partida', 'Map': 'Mapa', 'Rotate': 'Rotar', 'Rounds': 'Rondas', 'Hide time': 'Para esconderse',
   'Hunt time': 'Para cazar', 'Auto': 'Auto', 'Pings': 'Pings', 'Wrong shot': 'Fallo', 'Free': 'Gratis', 'Prop health': 'Vida del objeto', 'By size': 'Por tamaño',
   'All 100': 'Todos 100', 'Pings come faster (every 10 s) in the last minute.': 'En el último minuto los pings son más seguidos (cada 10 s).',
   'Start match': 'Empezar partida', 'Copy invite': 'Copiar invitación', 'While you wait, walk around and try turning into things.': 'Mientras esperas, camina y prueba convertirte en cosas.',
