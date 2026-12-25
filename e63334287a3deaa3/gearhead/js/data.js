@@ -5,14 +5,15 @@
   'use strict';
   var D = {};
 
+  // show: a car of this kind on show in the collector gallery adds this many points to the collection's bonus (core.showBonus)
   D.RARITY = [
-    { id: 'common', name: 'Common', col: '#9aa3ad' },
-    { id: 'uncommon', name: 'Uncommon', col: '#4fb06a' },
-    { id: 'rare', name: 'Rare', col: '#3d8ee8' },
-    { id: 'epic', name: 'Epic', col: '#9a5ae8' },
-    { id: 'legendary', name: 'Legendary', col: '#f0a020' },
-    { id: 'exotic', name: 'Exotic', col: '#ef4f6e' },
-    { id: 'mythic', name: 'Mythic', col: '#29d3d0' }
+    { id: 'common', name: 'Common', col: '#9aa3ad', show: 1 },
+    { id: 'uncommon', name: 'Uncommon', col: '#4fb06a', show: 1 },
+    { id: 'rare', name: 'Rare', col: '#3d8ee8', show: 2 },
+    { id: 'epic', name: 'Epic', col: '#9a5ae8', show: 2 },
+    { id: 'legendary', name: 'Legendary', col: '#f0a020', show: 3 },
+    { id: 'exotic', name: 'Exotic', col: '#ef4f6e', show: 4 },
+    { id: 'mythic', name: 'Mythic', col: '#29d3d0', show: 5 }
   ];
 
   /* Cars. tier 1..7 (Economy, Professional, Performance, Luxury, Supercar, Hypercar, Experimental); price is the
@@ -124,7 +125,7 @@
     { id: 'lounge', name: 'Customer lounge', stage: 3, cost: 380000, need: ['bay6'], desc: 'Premium customers: opens detailing. 20% more buyers.' },
     // Stage 4: luxury dealership
     { id: 'glass', name: 'Glass luxury showroom', stage: 4, cost: 900000, need: ['lounge'], lvl: 5, desc: 'A two-floor glass showroom: four more spots, luxury buyers.', big: true },
-    { id: 'gallery', name: 'Collector gallery', stage: 4, cost: 1700000, need: ['glass'], desc: 'Show cars from your collection. Visitors pay to see them.' },
+    { id: 'gallery', name: 'Collector gallery', stage: 4, cost: 1700000, need: ['glass'], desc: 'Six of your own cars on show. Each different one raises everything you earn, rare ones most.' },
     { id: 'fountain', name: 'Fountain plaza', stage: 4, cost: 2800000, need: ['gallery'], desc: 'Landscaping and a fountain: 15% more buyers.' },
     { id: 'coast', name: 'Open Harbor Row', stage: 4, cost: 4500000, need: ['gallery'], lvl: 6, desc: 'Unlock the coast district: richer customers and a new lot.', big: true },
     // Stage 5: automotive corporation
@@ -133,7 +134,7 @@
     { id: 'hq', name: 'Corporate headquarters', stage: 5, cost: 60000000, need: ['parts'], desc: 'All staff 25% faster. All sales 10% higher.', big: true },
     // Stage 6: hypercar empire (Harbor Row)
     { id: 'hypershow', name: 'Hypercar pavilion', stage: 6, cost: 220000000, need: ['coast'], lvl: 8, district: 'coast', desc: 'Four display spots for the most expensive cars. Hypercar buyers.', big: true },
-    { id: 'tower', name: 'Car elevator tower', stage: 6, cost: 5e9, old: 1200000000, need: ['hypershow'], lvl: 8, district: 'coast', desc: 'Six more gallery spots in a glass tower.', big: true },
+    { id: 'tower', name: 'Car elevator tower', stage: 6, cost: 5e9, old: 1200000000, need: ['hypershow'], lvl: 8, district: 'coast', desc: 'Six more gallery spots in a glass tower: more cars on show, more on everything you earn.', big: true },
     { id: 'estate', name: 'Cliffside estate', stage: 6, cost: 80e9, last: 40e9, old: 6000000000, need: ['tower'], lvl: 8, district: 'coast', desc: 'Your own house above the sea.', big: true },
     { id: 'marina', name: 'Private marina', stage: 6, cost: 900e9, last: 450e9, mid: 300e9, old: 25000000000, need: ['estate'], lvl: 9, district: 'coast', desc: 'A marina and a yacht. Charter guests pay by the hour.', big: true },
     // Stage 7: Motor Valley (the long climb: every building here is a division that out-earns everything before it)
