@@ -1,0 +1,56 @@
+# Greenroom
+
+`e63334287a3deaa3/surf/` · [All notes](../../README.md)
+
+Greenroom (Back Room; **preview, admin page only**: `window.SURF_PREVIEW` at the top of its `index.html` sends anyone
+without the `surf:preview` flag, which the admin page's "Greenroom (preview)" button sets, back to the Back Room before
+the game loads; localhost always opens it. It has no card, phone row, typed address, Games page, leaderboard, shop or
+What's new entry yet), a single-player surfing game, sister to [Powder Flip](ski.md) (three.js r187, `../autores.js`,
+`../modelkit.js` for the surfer, `../scenery.js`; everything else, waves, sky, shore, sound and music, is made in code).
+Paddle into a wave, stand up when it says so, ride it to its end, then the next one. One wipeout ends the run. One stick
+and one button: up paddles and later goes faster, down slows you, sideways turns (toward the wave climbs, away drops);
+the button stands you up, loads an air while you climb, and grabs the board in the air. In the air the stick spins and
+flips. Keys are rebindable (keybinds.js, id `surf`).
+
+- **The wave** (`js/core.js`, `window.SF`; no drawing, no clock, so it runs in node). `x` is metres along the wave the
+  way it breaks, `s` metres toward the beach, `y` up, and the frame moves with the wave. Its shape is one table
+  (`SF.TAB`): 129 points round the wave × 73 stages from a far-off swell to flat whitewater, once soft and once hollow.
+  `SF.Wave` lays sections along it (wall, bowl, barrel, ramp, slow, race) and works out for every metre when the lip
+  throws (`tb`), how tall and hollow it is, and how long the barrel stays open (`op`).
+- **What you see is what you ride.** The graphics card bends the water from the same table (`WAVE` in `js/ocean.js` is a
+  copy of `stage()`, `prof()` and `point()`). Change one, change both, then run `node e63334287a3deaa3/surf/tests/wave.test.js`
+  (needs the repo served on port 8970, or give it the address): it compares 655,360 points and allows 1 mm.
+- **Fair, and kept fair by tests.** After any change to `core.js` run `node e63334287a3deaa3/surf/tests/core.test.js <part>` for
+  `safe`, `tricks`, `mistakes`, `blind` and `rules` (side by side; `safe 400` and `mistakes 1000` for a longer look). What they hold it to:
+  someone who stands up and touches nothing rides every wave to its end; every change in the wave shows on the strip at
+  the top at least 2 s before you get to it; let go of the keys before the foam has you and you get away; fly off the
+  lip with your hands off the keys and you land; let go of a spin 0.3 s before
+  landing and you land it clean, and a flip a third of the way round finishes by itself; a key still held from the climb is not a spin; a
+  cutback answered 0.4 s late is made, and so is every red warning answered 0.33 s late; harder tricks are worth more, better surfers score more,
+  and no blind pattern of keys pays like looking at the wave does. The rules behind that: the end of a barrel never catches
+  up faster than you can surf out (`seal`), a rider running out of room is given the speed to leave (`out && left < 0.8`),
+  a held climb never points you back at the foam and flattens out as the foam gets close (`top`),
+  the foam throws a cutback round unless you steer into it (`reb`), being saved like that is free but loses the multiplier
+  and makes the next second's moves sketchy (`aid`, or riding blind beside the foam would be the best way to score), and a turn still going at full speed when you touch down counts as further off (`still`).
+- **Runs.** A fixed 1/120 s step and a seeded generator: the same seed and the same presses are the same run. Five places
+  come round in order (First Light Point, Lagoon Reef, Slate Cove, Ember Bay, Moonrise), some breaking left and some right.
+  The same move again scores less, and after four or five almost nothing with no multiplier, until you do other real
+  moves (worth over 150); a new wave halves what it remembers. The multiplier rises only for clean moves that aren't repeats. A run left through
+  Menu, Start again or R still counts (`bank()`), once it is past 60 m. Changing the wave
+  generator changes today's swell for everyone.
+- **Looks** (`js/look.js` light, sky and textures; `js/ocean.js` water, spray and wake; `js/land.js` the shore; `js/surfer.js`;
+  `js/view.js` scene and camera). The style brief is the comment at the top of `index.html`; each place's light is `LIGHT` in
+  `look.js`. Low, Medium and High; High adds bloom, blur at speed and water on the lens. Where the falling lip comes between the camera and
+  the surfer it is cut away (`uCut`), so it doesn't hide the surfer. The camera never turns faster than 2.6 radians a second.
+- **Goals and unlocks** (`js/goals.js`): 39 goals, three open at a time; every three done unlock a surfer, a suit or a
+  board. Add goals only at the end and never change an id. Nothing is sold in it.
+- **Today's swell:** the seed is the date on this computer. The best is kept in this browser only: no online ranking.
+- **Saved in this browser:** `greenroom:v1` (bests, runs, goals done, what you wear, hints seen, settings, daily bests; `slow` is
+  how far a slow machine has stepped itself down). While `SURF_PREVIEW` is on, Settings has **Unlock everything** (`greenroom:test`): every
+  surfer, suit and board, and a start at any place, played on a copy of the save so bests and goals aren't touched. Nothing
+  is sent anywhere: no account, stats, Firebase or ads.
+- Automated browsers get `window.__sf`, and `?gfx=0|1|2`, `seed`, `kit` and `all` work only there. The site's own test is
+  `_tests/games/surf.mjs`.
+- **To open it to everyone:** `SURF_PREVIEW = false`, then the new-game checklist (card, robots line, canonical link, sitemap, typed
+  address, phone row, keepsave, stats, What's new). Not done yet: play on a phone (the touch controls are written but untested), and a
+  listen to the sound by ear.

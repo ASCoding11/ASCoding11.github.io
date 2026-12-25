@@ -658,3 +658,6 @@ Tube of toothpaste
 Tube of glue
 Tube of mascara
 Tube of sunscreen
+
+[drop]
+sponge

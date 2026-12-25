@@ -20,7 +20,7 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
   number is there, and `tests/sim.js` checks it without a picture), `lines.js` (what a line may hold: only real
   walls and beams), `hero.js`, `flow.js` and `holds.js` (how the body follows on and climbs), `fight.js`, `foes.js`, `machines.js` (bosses), `mates.js` (the other two), `geo.js`
   and `city.js` (buildings: one material, a block to a draw), `street.js`, `cam.js`, `kit.js` and `levels/base.js`
-  (what chapters are written with), `script.js` (every spoken line), `es.js` (Spanish), `sound.js`, and
+  (what chapters are written with), `script.js` (every spoken line), `recaps.js` (what a skipped scene comes down to), `es.js` (Spanish), `sound.js`, and
   `levels/ch1.js` to `ch5.js`. The renderer and animation began as another of the site's games; these copies are its
   own.
 - **Saved** in localStorage only: `threeline:save` (chapter reached, save point, best times) and
@@ -54,14 +54,36 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
   in `js/poses.js` the limbs and back give to what the body feels and swing on past it (`js/flow.js`; each hero's own numbers are in
   their `way.flow`). The hand on the line's side takes it, and one that lets go comes away with the body. On a wall each hand and foot
   keeps its hold and they take turns (`js/holds.js`), so the chest has to stay close in. Letting go of the keys in a sprint stops the
-  hero in under 3 m, planted and leaning back (`halt`). Each hero has a chain of four blows of their own (`STY` in `js/fight.js`), and a
+  hero in under 3 m, planted and leaning back (`halt`). A run along a wall ends in a hop off it, ready for the next line; only
+  somebody pushing into the wall goes on creeping up it. The body has to face the way it goes in every direction: for a day the turn sat
+  behind a comment in `H.draw`, and film strips of somebody running straight ahead did not show it, so film `turn` and `bend` too. Each hero has a chain of four blows of their own (`STY` in `js/fight.js`), and a
   flying kick is wound up on the way and lands with the blow. Clips from the site's animation engine are baked in by
   `../groundbreaker/tools/moves/bake.js threeline`; raise `ANIM_VERSION` in `js/chars.js` after baking.
+- **Somebody new to it** (December 2026; `tests/newplayer.js` holds the keys a first-timer holds: forward, Shift, a slow hand on the
+  mouse): before, they swung into walls, crept along them and flew past the hoops, 1 to 3 a minute; now 6 to 20 (it differs by a third from run to run). What did it, and has to
+  stay: a wall is only landed on by somebody who means it (`meant` in `toWall`, `js/body.js`), otherwise the swing slides along it; a
+  flight bends along a wall ahead (`street`) and turns with each new line toward where the stick points (`way.bend`); from a roof as tall
+  as its neighbours a line finds a lower hold instead of a two-second fall (`A.find`, `js/lines.js`); hoops drift to the height the
+  player is flying at, and one flown past is let go (`K.course`; `fixed: 1` for a course that must stay where it is). The camera is close
+  (4.9 m on a line), stands off the wall being run on, and the three heroes have a thin edge of light (`star` in `R.ATMOS`,
+  `uStar` in `js/chars.js`) so that they are found at once against the dark.
+- **Scenes are short and can be skipped** (owner's wish, December 2026: less story, and one key to skip it; `tests/skip.js`). One press
+  of jump (Space) or use in a scene (`K.talk`) ends it and puts up one slide: a title and two lines from `recaps.js`, found by the
+  front half of the scene's first line (`c1_a1` -> `c1_a`). The next press goes on, or time does. A click goes on to the next line
+  only. So a new scene needs a recap and its Spanish; without one it cannot be skipped. Functions in the list of a scene still run
+  when it is skipped, anything else the game needs belongs in `place`. A press in the first half second does not count (a jump under
+  way). Lines that were cut from the scenes are still in `script.js` with their voices.
+- **Blows that land** (December 2026; `tests/moves.js`): whoever is hit is knocked by the blow itself (`HITS` in `js/chars.js`: back,
+  head and hips are weights on springs, each kind of blow its own way, over feet that stay), so a new blow needs a line there, one in
+  `REACH` (`js/fight.js`: how near it wants to be; without it the fists stopped half a metre short) and `strikeAt` puts it on the face or the
+  ribs. Whoever joins a fight comes over the edge of the roof (`come` in `js/kit.js`, `leap` in `js/foes.js`) and can be hit on the way
+  down but not before he is over it. In a fight the camera stands higher and, left alone, a little round to the side, so the hero's
+  back does not hide who is being hit; it comes down when it has no room. Nothing hangs across the middle of a roof for the same reason.
 - **Enemies find the way round** a building between them and the hero by its corners (`wayRound` in `js/foes.js`; `tests/stuck.js`), and
   a place the story sends you to is never inside one: on a roof with another storey on it use `K.onRoof` (`tests/goals.js`). Both could
   leave chapters 4 and 5 without an end.
 - **Words and buttons** (December 2026; `tests/words.js`): on a phone the tip stands under the spoken words, however many lines
-  they take (`--sh`, set in `H.sub`), and in a scene Next sits in the corner where Line is, clear of them.
+  they take (`--sh`, set in `H.sub`), and in a scene Skip sits in the corner where Line is, clear of them.
 - **Camera** (December 2026; `tests/camera.js`): the last thing `C.frame` in `js/cam.js` does is stand off walls, pull in
   when something stays between it and the hero, and leave whatever it is still inside. With a wall at the hero's back they
   are not drawn, and you look out past them. After a scene, or from one hero to another, it glides only if the way is

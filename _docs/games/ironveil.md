@@ -92,6 +92,10 @@ view). Until then the crosshair had a sum of its own, the same number of pixels 
 on a phone, the same standing or crouched, and too small in the air, where on a laptop two rounds in three landed
 outside it. Where rounds go did not change. An objective's marker is fainter near the crosshair (the compass has it).
 
+**The compass reads on any sky (25 December 2026; test: `versus-hold.js`).** Its letters, diamonds and labels have a
+dark edge (`hud.js`): the labels hang below the dark band, and by day A, B and C were pale on a pale sky. Every edge is
+drawn before any word, or one label's edge covers its neighbour.
+
 **Falling in Warzone (December 2026).** Beyond 35 m a computer soldier's aim falls off fast and he comes closer
 instead (`TB.far`, `js/bots.js`); players' guns are as they were. You are back after 2.5 s (`TV.respawn`, it was 5;
 the computer soldiers too), and the view goes down but stays level (`js/player.js`; the campaign's still tips over).
@@ -153,7 +157,7 @@ defaults (`js/core.js`); if a step of the start fails, the loading screen says s
 browser takes the graphics away (`webglcontextlost`), the game pauses and `#glost` offers a reload, since every
 texture was drawn on the card at start-up. The campaign closes with one too, after mission 8 and before its grade
 (`MO.cine.film('end', …)`, played by `ending()` in `main.js`; the Story screen has it again once the mission is
-done; `?nocine` skips it). Each mission opens with a short film, 25 to 35 seconds, played in the mission's own world
+done; `?nocine` skips it). Each mission opens with a short film, 17 to 27 seconds, played in the mission's own world
 by `js/cine.js` (`MO.cine`) from the shot list `story.js` registers for it (`MO.cine.film(id, fn)`): a drawn
 campaign map with the route so far (a 2-D canvas, `SHEETS` and `drawMap`), then letterboxed shots with captions
 (soldiers walking in, Marcel's lorry, the target seen from a distance, someone speaking to you), and a last shot
@@ -164,10 +168,23 @@ that mission's map, so if a map moves its start, road or targets, check its film
 shot finds its own clear ground and camera side from the path grid, the others are fixed points). The film plays by
 itself only the first time a mission is started (`seen: {id: 1}` in the save, a new field older saves simply lack),
 never on Retry or from a checkpoint; `?cine` plays it every time and `?nocine` never (the tests use it). Skip: the
-button in the corner (a 48 px target on touch screens), or Space or Enter twice. While a film runs the mission state
+button in the corner (a 48 px target on touch screens), or one press of Space or Enter; it goes to the film's slide,
+see Less story below. While a film runs the mission state
 is `cine`: nothing can see or hurt you, the gun and HUD are hidden, the squad is hidden until a shot wants it, and
 everything the film added (actors, props, looping sounds) is removed when it ends or is skipped (`Stage.clear`).
 Every line of it has its Spanish in `es.js`.
+
+**Less story, and all of it skippable (25 December 2026, an owner's wish):** one press of Space or Enter, or the Skip
+button, leaves a film for one plain slide (`#c-brief`, `C.skip` in `js/cine.js`): the place and time, a title and three
+short lines that say what happened, why it matters and, in brass, what to do. The words are `MO.story.briefs` in
+`js/story.js`, a slide for each mission and one for the closing film. The slide waits; Space, Enter, a click or the
+button starts the mission. It takes no press in its first 0.3 s, and a key held down counts once, so nobody runs
+through it by accident. The film's actors, props and sounds are already gone while it is up, and the camera stands at
+the start point behind it. The mission state is still `cine`. The films were cut from 27 to 35 seconds to 17 to 27 (the
+closing one from 42 to about 28): a new film gets a map, the place and the way in, and only the words you need. The
+long telling is still on the Story screen. Dunning's first radio line in each mission said the film's words again, so
+it is gone: the radio opens with what to do. A new mission needs its slide and the Spanish;
+`tests/play.js --films` checks both.
 
 **Mission 1, Night Drop** (`js/maps/hamlet.js`; reworked in December 2026 to play as a fight through dug-in
 positions, longer and harder, instead of a quick run across open ground): a Norman hamlet at night in the rain; you
@@ -1339,6 +1356,15 @@ Missions, Story, the pause menu, the results, Warzone's room and last screen) ha
 20 px, or 8 above and below sideways, so on an iPhone held sideways the words in Settings were under the notch and its last
 rows under the bar at the bottom.
 
+**The clock and the scope on a phone (25 December 2026; test: `phone.js words`, nine shapes of phone, both languages).** A
+mission's clock (`MO.hud.clock('Guns called: 2:29')`: words, then ": ", then the time) stands in two lines on a phone, the
+words small above the time: in one line it ran into Under fire. Upright it is under the rounds left; sideways it is beside
+the radar, and the radio's words begin after it while it runs. Steady stands under the radar and your health sideways (it
+lay on the radar), and upright at your left thumb; `--st` is its top, and the breath bar hangs from it. Its words are beside
+it sideways and beside the radar upright (they lay under the radio's). On upright screens lower than 600 px there is no
+place left, so it stands in for Nade while you look through the scope, and Warzone's buttons fade for the four seconds its
+opening line is up. Computers look as they did.
+
 **A long goal on a phone (24 December 2026; test: `phone.js words`).** The goal at the top left takes three or four
 lines there. `hud.js` measures where it ends (`--ob`) and the radar, the health bar, the clock, the bar of whoever you
 look after and, upright, the compass and the radio hang from `--ru` (`index.html`), which is never above that; they used
@@ -1380,6 +1406,20 @@ a new line comes up or the screen changes size), and it drew the compass again e
 0.03 degrees or a marker has changed). With the processor slowed four times: 4.0 to 3.4 ms a frame turning, 3.4 to 1.4 standing
 still; with the canvas drawing counted in, about 30% less turning and over 80% less standing still. Tried and dropped: copying
 the ticks from a strip drawn once, faded at the ends with `destination-in`; that costs twice what the blurred ticks do.
+
+**How the soldiers move (25 December 2026; test: `tests/moves.js`).** Everyone is posed in code, no recorded clips
+(`pose()` and `feet()` in `js/enemy.js`; the numbers are `MO.TUNE.walk`), the same for the campaign, the squad, the films
+and Warzone. A foot that is down belongs to the ground, not to the man: he moves and turns over it until it has to leave.
+The two take turns by a clock that runs with the ground he really covers, each step going to where he will be when it
+lands; the foot comes down on the heel and leaves off the toe. How long a stride is, how long a foot is down, how high it
+swings and when the hips are lowest go by his speed, as measured from people walking and running (a run has a moment with
+both feet off the ground). Standing, a foot steps only when it is out of place: he turned, raised his weapon, knelt, or
+was pushed by a hit (then the foot on that side goes first, to where the push will leave him). Going sideways his hips
+turn part of the way while his weapon stays on you; he leans into starts, stops and turns; crouched he walks bent over,
+his head as high as when he kneels. Until then the feet hung on the body: they slid 47 cm when he turned on the spot, 55
+when he stopped, and a crouched man glided along on one knee without a step. Nothing about where he goes, how fast or when
+he shoots changed. Rounds are matched to the head as drawn, so keep the heights that the test asks for. It costs about
+0.02 ms a man a picture on a computer, as before. `SHOTS=<folder> node .../tests/moves.js` saves film strips: look at them after any change.
 
 **Mortar bombs (25 December 2026; test: `tests/bombs.js`).** One rule in all four missions that drop them near you (Bridge
 at Dawn, The Radio Mast, The Crossroads, The Clocktower): a bomb whistles on its way down (`incoming`), hurts only with a clear

@@ -52,7 +52,8 @@
     if (last.esc === key) return; const was = last.escK; last.esc = key; e.classList.toggle('on', !!name); if (!name) return;
     $('h-escl').textContent = name; $('h-escb').style.width = Math.round(k * 100) + '%'; e.classList.toggle('low', k < 0.35); last.escK = k;
     if (was !== undefined && k < was - 0.005) { e.classList.remove('hit'); void e.offsetWidth; e.classList.add('hit'); clearTimeout(H._escT); H._escT = setTimeout(() => e.classList.remove('hit'), 180); } };
-  H.clock = (t) => { const c = document.getElementById('h-clock'); if (last.ck === t) return; last.ck = t; c.textContent = t; c.classList.toggle('on', !!t); };
+  H.clock = (t) => { const c = document.getElementById('h-clock'); if (last.ck === t) return; last.ck = t; const q = t.lastIndexOf(': '), i = q < 0 ? 0 : q + 2; c.textContent = '';
+    if (i) { const s = document.createElement('small'); s.textContent = t.slice(0, i); c.appendChild(s); } c.appendChild(document.createTextNode(t.slice(i))); c.classList.toggle('on', !!t); c.classList.toggle('w', !/\d/.test(t)); };      // ("Guns called: " by itself: on a phone it stands small above the time, side by side they ran into Under fire)
   let pingEl = null, pingD = '';
   H.ping = (p) => { pingEl = pingEl || document.getElementById('h-ping'); H.pingAt = p; if (!p) pingEl.style.display = 'none'; };
   /* the map (M, or the Map button on touch screens): a paper sketch of the mission, north at the top. Drawn once: the
@@ -288,15 +289,16 @@
       if (!(Math.abs(q.x - x) < 0.1)) { q.x = x; stale = true; } }
     if (cn !== cLast) { cLast = cn; stale = true; }
     if (stale && w > 0) { const g = cctx; cHead = heading; if (cw !== w || ch !== h || cpr !== pr) { cw = w; ch = h; cpr = pr; el.compass.width = w * pr; el.compass.height = h * pr; }
-      g.setTransform(pr, 0, 0, pr, 0, 0); g.clearRect(0, 0, w, h); g.textAlign = 'center'; g.shadowColor = 'rgba(0,0,0,.8)'; g.shadowBlur = 3;
+      g.setTransform(pr, 0, 0, pr, 0, 0); g.clearRect(0, 0, w, h); g.textAlign = 'center'; g.shadowColor = 'rgba(0,0,0,.8)'; g.shadowBlur = 3; g.lineJoin = 'round'; g.lineWidth = 3; g.strokeStyle = 'rgba(8,10,12,.72)';      // (a dark edge round the words: by day they were pale on a pale sky)
       for (let d = Math.ceil((heading - span / 2) / 5) * 5; d < heading + span / 2; d += 5) { const x = w / 2 + (d - heading) * px, dd = (d % 360 + 360) % 360, edge = Math.min(1, (span / 2 - Math.abs(d - heading)) / 14);
         g.globalAlpha = edge * (dd % 45 === 0 ? 0.95 : 0.4); g.fillStyle = '#e4dcc6'; g.fillRect(x - 0.5, 0, 1, dd % 15 === 0 ? 7 : 4);
-        if (dd % 45 === 0) { g.font = (dd % 90 === 0 ? '600 13px ' : '500 10px ') + UI; g.fillText(['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][dd / 45], x, 21); } }
+        if (dd % 45 === 0) { g.font = (dd % 90 === 0 ? '600 13px ' : '500 10px ') + UI; const t = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][dd / 45]; g.strokeText(t, x, 21); g.fillText(t, x, 21); } }
       g.globalAlpha = 1; g.fillStyle = '#d9ad4e'; g.fillRect(w / 2 - 0.75, 0, 1.5, 10);
       g.font = '600 11px ' + SMALL;
       const row = cm.slice(0, cn).sort((a, b) => a.x - b.x), ends = [-1e9, -1e9]; for (const c of row) {      // each label on the first of two rows it fits on, kept inside the strip; one that fits on neither keeps only its diamond
-        const tw = g.measureText(c.t).width, tx = MO.clamp(c.x, tw / 2 + 1, w - tw / 2 - 1), l = tx - tw / 2, r = ends[0] + 5 <= l ? 0 : ends[1] + 5 <= l ? 1 : -1;
-        g.fillStyle = c.col || '#d9ad4e'; g.save(); g.translate(c.x, 31); g.rotate(Math.PI / 4); g.fillRect(-3, -3, 6, 6); g.restore(); if (r >= 0) { ends[r] = tx + tw / 2; g.fillText(c.t, tx, 43 + r * 12); } } }
+        const tw = g.measureText(c.t).width; c.tx = MO.clamp(c.x, tw / 2 + 1, w - tw / 2 - 1); const l = c.tx - tw / 2; c.r = ends[0] + 5 <= l ? 0 : ends[1] + 5 <= l ? 1 : -1; if (c.r >= 0) ends[c.r] = c.tx + tw / 2; }
+      for (const ink of [0, 1]) for (const c of row) {      // (every dark edge first, then every word: one label's edge never covers its neighbour)
+        g.fillStyle = c.col || '#d9ad4e'; g.save(); g.translate(c.x, 31); g.rotate(Math.PI / 4); g[ink ? 'fillRect' : 'strokeRect'](-3, -3, 6, 6); g.restore(); if (c.r >= 0) g[ink ? 'fillText' : 'strokeText'](c.t, c.tx, 43 + c.r * 12); } }
     // the objective markers as diamonds in the world
     /* touch screens: a line on the radio (or a hint) is in the band where far places stand; a marker it would lie over stands just under it while it is up, or just over it where under it is the crosshair.
        Nor does one stand on the compass, whose own labels are at the same height on a phone held sideways: it comes down under it, or, with no room between it and the radio, waits (the compass has it) */

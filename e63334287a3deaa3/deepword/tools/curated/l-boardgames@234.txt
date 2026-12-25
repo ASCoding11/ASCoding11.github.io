@@ -1,0 +1,36 @@
+prompt: 234 | Name a board game
+
+[drop]
+canasta
+crazy eights
+hearts
+spades
+euchre
+pinochle
+bridge
+whist
+gin rummy
+rummy
+piquet
+skat
+schafkopf
+scopa
+briscola
+tressette
+belote
+bezique
+oh hell
+pitch
+sheepshead
+klaberjass
+durak
+chicago poker
+contract bridge
+conquian
+cassino
+cheat
+clock patience
+coinche
+continental rummy
+contract rummy
+chinese poker

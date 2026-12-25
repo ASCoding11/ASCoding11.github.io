@@ -345,3 +345,95 @@ leyland cypress hedge
 yew hedge
 holly hedge
 hawthorn hedge
+
+[drop]
+blue cohosh
+sow thistle
+spanish needles
+tickseed sunflower
+european beggar ticks
+swampy beggar ticks
+bur marigold
+basket flower
+star thistle
+loosestrife
+purple loosestrife
+grass poly
+deer grass
+avens
+yellow avens
+water avens
+bennet
+herb bennet
+prairie smoke
+woodruff
+dyers woodruff
+senega
+seneca snakeroot
+flowering wintergreen
+american germander
+centaury
+american feverfew
+sea lavender
+bloodleaf
+creeping st johns wort
+low st andrews cross
+marsh st johns wort
+common st johns wort
+great st johns wort
+hypericum perforatum
+wild sarsaparilla
+american spikenard
+snow on the mountain
+fire on the mountain
+japanese poinsettia
+medusas head
+mugwort
+common mugwort
+sweet wormwood
+field wormwood
+beefsteak plant
+marihuana
+catha edulis
+erythroxylon truxiuense
+anadenanthera colubrina
+sea holly
+eryngo
+partridge pea
+tick trefoil
+birds foot trefoil
+prairie birds foot trefoil
+french honeysuckle
+wild lupine
+tephrosia purpurea
+catgut
+hoary pea
+princes feather
+blue curls
+trichostema dichotomum
+checkerbloom
+prairie mallow
+glade mallow
+virginia mallow
+wild hollyhock
+mountain hollyhock
+hollyhock
+common mallow
+tall mallow
+musk mallow
+marsh mallow
+malope
+false mallow
+abelmosk
+flower of an hour
+salt marsh mallow
+corchorus
+axseed
+flat pea
+common flat pea
+climbing hydrangea
+stephanotis
+madagascar jasmine
+decumary
+swamp oak
+joshua tree

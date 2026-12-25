@@ -1,0 +1,188 @@
+prompt: 582 | Name a video game console or handheld
+
+[drop]
+1chipmsx
+acorn a3000
+acorn a3010
+acorn a310
+acorn a4000
+acorn a440
+acorn a5000
+acorn a7000
+acorn atom
+acorn bbc master
+acorn riscpc
+agat 7
+agat 9
+agon light
+amiga 2000
+amiga 2500
+amiga 3000
+amiga 4000
+amstrad cpc 472
+amstrad e m iler plus
+amstrad nc100
+amstrad pc1512
+amstrad pcw 8256
+apple ii plus
+apple iigs
+apple iii
+apple iic
+apple iie
+apple lisa 2
+atari 1200xl
+atari 1450xld
+atari 65xe
+atari mega ste
+atari tt030
+atari video music
+bbc master compact
+c one
+cosmac elf
+camputers lynx
+canon v 20
+casio mx 10
+casio pv 7
+commander x16
+commodore 116
+commodore 264
+commodore 64x
+commodore 65
+commodore amiga 1500
+commodore amiga 3000t
+commodore amiga 4000t
+commodore cbm ii
+commodore lcd
+commodore pet 2001
+commodore pet 4032
+commodore pet 8032
+commodore plus 4
+didaktik gama
+didaktik m
+dragon 200
+dragon 64
+elektronika bk 0010
+elektronika bk 0011m
+enterprise 128
+enterprise 64
+exelvision exl 100
+exidy sorcerer
+fm 7
+foenix f256k
+fujitsu fm 11
+fujitsu fm 16 beta
+fujitsu fm 77
+fujitsu fm 77av
+fujitsu fm 8
+google cardboard
+google daydream view
+gradiente expert
+grundy newbrain
+hanimex pencil ii
+hector hrx
+hitachi basic master
+hitachi mb h1
+hobbit computer
+ibm pcjr
+interact home computer
+jupiter ace
+kc compact
+korvet
+lviv pc 01
+msx0
+msx3
+matra alice
+matra alice 32
+matra alice 90
+mega65
+memotech mtx500
+memotech mtx512
+micronique hector 2hr
+mikrosha
+mitsubishi ml 8000
+nec pc 100
+nec pc 6601
+nec pc 8001
+nec pc 8201
+nec pc 9821
+neo6502
+ohio scientific challenger 1p
+omega msx
+oric telestrat
+orion 128
+pc 6001
+panasonic cf 2700
+panasonic fs a1
+panasonic fs a1gt
+pentagon 128
+philips nms 8250
+philips p2000
+philips vg 5000
+philips vg 8020
+poisk
+rca cosmac vip
+radio 86rk
+robotron kc 85
+robotron kc 87
+robotron z 1013
+sanyo mpc 100
+sanyo phc 25
+scorpion zs 256
+sharp hotbit
+sharp mz 2500
+sharp mz 700
+sharp mz 80k
+sharp x1 twin
+sharp x68030
+sinclair ql
+sony hb 10
+sony hb f1
+sony smc 777
+specialist
+spectravideo sv 318
+spectravideo sv 328
+spectravideo svi 728
+subor sb 486
+ti 99 8
+trs 80 mc 10
+trs 80 model 4
+trs 80 model i
+trs 80 model iii
+talent msx
+tandy 1000
+tandy pocket computer
+tandy trs 80 color computer 2
+tandy trs 80 color computer 3
+tatung einstein
+telmac 1800
+texas instruments ti 99 4
+thomson mo5
+thomson mo6
+thomson to7
+thomson to7 70
+thomson to8
+thomson to9
+timex computer 2048
+timex sinclair 1000
+timex sinclair 1500
+timex sinclair 2068
+toshiba hx 10
+toshiba pasopia 7
+vtech iq unlimited
+vtech laser 200
+vtech laser 310
+vtech laser 500
+vtech whiz kid
+vector 06c
+videobrain family computer
+yamaha cx5m
+yamaha yis 503
+zx evolution
+zx uno
+etch a sketch animator 2000
+vtech precomputer 2000
+vtech precomputer 1000
+vtech precomputer power pad
+vtech genius leader
+fisher price fun 2 learn computer cool school
+20q

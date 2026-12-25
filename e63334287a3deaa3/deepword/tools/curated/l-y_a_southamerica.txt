@@ -45,3 +45,6 @@ Hoatzin
 Giant otter
 Bush dog
 Coati
+
+[drop]
+western long beaked echidna

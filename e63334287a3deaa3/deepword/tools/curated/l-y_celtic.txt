@@ -417,7 +417,6 @@ Dean's shortbread
 Paterson's shortbread
 Mrs Tilly's tablet
 Barr's
-Supermalt
 MiWadi
 Club lemon
 Club rock shandy
@@ -436,7 +435,6 @@ Galtee rashers
 Chef brown sauce
 YR sauce
 Goodfellas pizza
-Tayto Park
 Supermacs
 Supermac's taco fries
 Taco fries
@@ -726,3 +724,7 @@ hallongrotta
 black and white cookie
 tchai ovna
 shropshire blue
+el fudge cookies
+fentimans curiosity cola
+smiley fries
+rotisserie chicken

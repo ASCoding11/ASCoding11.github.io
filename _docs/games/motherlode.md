@@ -32,9 +32,23 @@ in teal with a sky-blue hat) with friendly faces (`face`) and gloved arms (`arm`
 foreman, rails and the minecart, ores, rock tiles, buildings, buttons; and the optional sprites, see `IMAGES`),
 `js/audio.js` (music and sound made in code, started by the first input; each mine plays the tune in its own key and
 speed, Cinder and Comet in minor: `tune` in `D.MINES`, `MLAudio.tune`; `Tycoon.sound` stops it during an ad, while the
-tab is hidden and once another tab has taken over, and brings it back), `js/game.js` (layout, camera, drawing, juice, the banner, the
-toast queue, panels, the Crew panel, the Stars card, the menu, input, saving, the loop, dev tools), `es.js`
+tab is hidden and once another tab has taken over, and brings it back; all of it goes through the shared mixer, `T.mix` in
+`_docs/site/tycoon.md`, where the miners' picks and coins get quieter the faster they come; the tune is a phrase that
+returns, A A B A), `js/game.js` (layout, camera, drawing, juice, the banner, the
+toast queue, panels, the Crew panel, the Stars card, the menu, input, saving, the loop, dev tools), `js/deep.js`
+(`MLDeep`, what is buried in the rock beside the mine), `js/click.js` (`MLClick`, "Click" for "Tap" with a mouse), `es.js`
 (Spanish).
+
+**The rock beside the mine** (`js/deep.js`): on a computer the mine is a narrow column, so the rest of the screen has layers
+of rock that get darker with depth, roots under the trees, the depth of each shaft and finds on a loose grid: fossils,
+geodes of the ore of that depth, pools, chests, lava in Cinder Gorge, glowing mushrooms, and moles, worms and eyes that
+duck for 3 seconds when clicked. `KINDS` lists what lies in each mine; the same mine always has the same finds
+(`MLDeep.at`), nothing is saved and nothing pays. A new mine needs a line in `KINDS`. Finds that stand still are drawn once
+and copied, so all of it costs about half a millisecond a frame; on the low graphics setting and with reduced motion
+nothing moves. Keep them paler than the mine (`SINK`), and keep the mine's own column free.
+
+**Texts say "Tap"** in the code and in `es.js`, always. Where the main pointer is a mouse, `js/click.js` turns them into
+"Click" (and "haz clic") as they come out of the dictionary. `test.js` checks that no Spanish text is left saying "toca".
 
 **Economy:** fixed 0.05 s steps (`Tycoon.stepper`), and ore is conserved, counted in dollars (every dollar is in a
 crate, the lift, the pile, the minecart or sold; `test.js` checks it); sale multipliers are applied at the moment of
@@ -274,7 +288,10 @@ a phone, always clear of the box, an open panel, a glowing crystal and a gold ve
 
 **One box, two lines:** the goal, and under it (beside it with the phone sideways, when both fit) whichever matters
 now (`secondLine`): a new dig until it has been looked at, the job or the bone you are in the middle of (its count
-moved in the last minute), then a job, then a bone that waits. Never add a third line: put it in `secondLine`. The
+moved in the last minute), then a job, then a bone that waits. Never add a third line: put it in `secondLine`. When one
+purchase does the goal (a manager, a shaft, the Foreman, a mine: `goalCost`), the bar fills with your cash, a computer also
+shows the price, and the bar turns gold (`.can`) once you can pay. Clicking a goal about a helper opens the Crew card at
+that helper with a ring round it (`openCrew(aim)`). The
 lift's and the minecart's panels start with the dollars a second they move or sell, like a shaft's.
 
 **Feel** (see FEEL at the top of `game.js`) comes in three sizes: small (every buy: the button squashes, a tap ring,
@@ -362,3 +379,8 @@ between the money and the Stars.
 **Thumbs and small letters (24 December 2026):** the mine shrinks to fit a small screen but thumbs do not: a button in the
 mine takes a tap at least 42 px across (`addHit`), and the words on the level buttons grow by up to half (`px`). The Crew
 badge counts the slackers of the mine you are in, as the card and the arrows do. The dig is drawn at 1.25 on Low.
+- **Pictures and text on a computer.** The little pictures are drawn (`../tycoon-icons.js`, notes in
+  `_docs/site/tycoon-icons.md`): the texts hold emoji, `pic()` in `game.js` swaps them in HTML and `A.text` on the canvas.
+  With a mouse and 1000 × 600 or more, nothing in the HUD is under 16 px but the marks on the ad button, and the cards are
+  a fifth larger (`zoom`); the side panel too from 820 px high. "+$" at one place adds up while the last one is still low
+  (`payFloat`), and a coin gets small and pale before it crosses the cash number.

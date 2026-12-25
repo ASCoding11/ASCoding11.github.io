@@ -45,3 +45,6 @@ Spotted lanternfly
 Colorado potato beetle
 Boll weevil
 Nutria
+
+[drop]
+emerald cockroach wasp

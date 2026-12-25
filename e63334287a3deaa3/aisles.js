@@ -466,7 +466,7 @@
   // ---------------- Writing our own node ----------------
   function myName() {
     var n = cleanName(ls('ol:name') || ls('party:name') || '');
-    if (!n) { var u = window.SiteAccount && SiteAccount.user && SiteAccount.user(); if (u && (u.displayName || u.email)) n = cleanName((u.displayName || u.email).split(/[\s@]/)[0]); }
+    if (!n) { var u = window.SiteAccount && SiteAccount.user && SiteAccount.user(); if (u && u.displayName) n = cleanName(u.displayName.split(/[\s@]/)[0]); }   // never the email
     return n || 'Player';
   }
   function clone(o) { return JSON.parse(JSON.stringify(o == null ? null : o)); }

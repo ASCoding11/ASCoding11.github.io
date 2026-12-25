@@ -33,7 +33,8 @@ export default {
     },
     'it hears you run, and not creep': async t => {
       const go = async (creep, k) => { await t.eval(() => { __bre.G.t = 20; __bre.P.sta = 1; }); t.need(await place(t, 3.5, 8, false), 'no cell close by out of sight'); if (creep) await t.key('c', 50); else await t.page.keyboard.down('Shift'); await t.key(k, 700); if (creep) await t.key('c', 50); else await t.page.keyboard.up('Shift'); await t.run(50); return t.eval(() => __bre.EN.state); };
-      await t.press('#play'); await t.run(200); t.same(await go(true, 'w'), 'wander', 'what it does after you crept past'); t.same(await go(true, 's'), 'wander', 'what it does after you crept back'); t.same(await go(false, 'w'), 'investigate', 'what it does after you ran');
+      // (always the same maze: in some, creeping 700 ms from the start brings you into its view)
+      await t.press('#play'); await t.run(200); await t.eval(() => __bre.newRun(1007)); await t.run(50); t.same(await go(true, 'w'), 'wander', 'what it does after you crept past'); t.same(await go(true, 's'), 'wander', 'what it does after you crept back'); t.same(await go(false, 'w'), 'investigate', 'what it does after you ran');
     },
     'almond water calms you, and the flashlight runs down': async t => {
       await t.press('#play'); await t.eval(() => { const P = __bre.P, w = __bre.waters[0].position; P.san = 30; P.x = w.x; P.z = w.z; }); await t.run(100); const s = await t.eval(() => __bre.P.san); t.check(s > 69 && s <= 70, `sanity went from 30 to ${s} with one water`); await t.key('f', 50); await t.run(5000); const b = await t.eval(() => __bre.P.bat); t.check(b > 95 && b < 96.5, `after five seconds of light the battery is at ${b}`);

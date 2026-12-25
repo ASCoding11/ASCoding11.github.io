@@ -254,7 +254,7 @@ real ones in the public domain (`CREDITS.md`).
     level. They are ordinary people of the crowd taken off its timetable, they go through the same steps as a player
     in 4 to 5 minutes if nobody stops them, wait when you are close, and run if you catch them at it.
 
-    **A chase** (December 2026): alone, a guard runs at 3.5 m/s (`AFTER` in `js/museum.js`), a thief at 3.1 to 3.4
+    **A chase** (December 2026): alone, a guard runs at 3.85 m/s (`AFTER` in `js/museum.js`), a thief at 3.41 to 3.74
     (`run` in `LEVELS`) but quicker for a moment round a corner (`BEND`), for 16 to 24 s (`wind`); out of sight for
     1.6 s they walk on like anybody else; with a picture on their back they make for a way out if they can be there
     first. Once two clues are in, a thief you run straight at bolts too.
@@ -363,8 +363,8 @@ real ones in the public domain (`CREDITS.md`).
     chase, the drips, the result; footsteps that change with the floor, yours and those of any guard within 9 m,
     heard from the side they are on; and a quiet tune, `WP.sound.music`, that makes way for the chase and stops with
     the map); the **Sound on** button is remembered in localStorage `wetpaint:mute`.
-  - `js/museum.js` **is the page:** the player (collision radius from the body's width, `WP.PACE` walking (1.3 m/s,
-    the same as the crowd, so a player who walks looks like a visitor), 3.3 running, feet kept in step with the
+  - `js/museum.js` **is the page:** the player (collision radius from the body's width, `WP.PACE` walking (1.43 m/s,
+    the same as the crowd, so a player who walks looks like a visitor), 3.63 running, feet kept in step with the
     ground), the camera (52° from top to bottom, wider on an upright phone; 3.4 m behind, 1.7 to 5.2 with the wheel;
     `boom()` brings it closer when a wall, a ceiling or tall furniture is in the way, and when squeezed it rises to
     look over the player's head; a free-standing screen, `MAP.SCREENS`, doesn't stop it but fades out while it is
@@ -416,7 +416,7 @@ real ones in the public domain (`CREDITS.md`).
     (`look()`). A caught thief loses what they carry (that painting has to be painted again), picks the cell's lock
     in 8 s (`LOCK`), and is then somewhere else in the museum in other clothes, so nobody sits out and nobody can
     wait at the cell door. There are 40 visitors, on every screen, and no computer guards or thieves; guards run at
-    3.7 m/s, thieves at 3.3; at most every 45 s a thief who draws or paints for a while is heard of on the guards'
+    4.07 m/s, thieves at 3.63; at most every 45 s a thief who draws or paints for a while is heard of on the guards'
     radio, and visitors who saw them draw, paint or put their hands on a painting become witnesses. The guard's card
     drops a theft call after 25 s and the room a witness named after 50 s (`FRESH` in `js/heist.js`); the clothes
     stay. A hand over the head and a ring at the feet mark the person who would be arrested. Visitors never stand in

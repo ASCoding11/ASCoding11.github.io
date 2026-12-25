@@ -45,3 +45,6 @@ clark bar
 charleston chew
 sno-caps
 symphony
+
+[drop]
+jolly rancher gummies

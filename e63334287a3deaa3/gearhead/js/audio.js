@@ -5,26 +5,23 @@
 (function () {
   'use strict';
   var GH = window.GH, A = GH.Audio = { ok: false, sfxVol: 0.8, musicVol: 0.45 };
-  var ctx, master, sfxBus, musicBus, eng = null, noiseBuf = null;
+  var ctx, mix, sfxBus, musicBus, eng = null, noiseBuf = null, lv = 1, pb = 1;   // lv, pb: how loud and how high the sound being played now is (mix.again)
   A.ctx = function () { return ctx; };
   A.start = function () {
     if (ctx) return;
     var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
     try { ctx = new AC(); } catch (e) { return; }
-    master = ctx.createGain(); master.gain.value = 0.9; master.connect(ctx.destination);
-    var comp = ctx.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4; comp.connect(master);
-    sfxBus = ctx.createGain(); sfxBus.connect(comp); musicBus = ctx.createGain(); musicBus.connect(comp);
+    mix = window.Tycoon.mix(ctx, { sfx: 1.6, music: 2 }); sfxBus = mix.sfx; musicBus = mix.music;   // the desk all three games share (tycoon.js)
     noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate); var d = noiseBuf.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     A.ok = true; A.setVol(A.sfxVol, A.musicVol); startMusic();
   };
   A.setVol = function (s, m) {
-    A.sfxVol = s; A.musicVol = m; if (!ctx) return;
-    sfxBus.gain.setTargetAtTime(s * s, ctx.currentTime, 0.05); musicBus.gain.setTargetAtTime(m * m * 0.5, ctx.currentTime, 0.1);
+    A.sfxVol = s; A.musicVol = m; if (ctx) mix.set(s, m);
   };
-  function env(g, t, a, peak, dec) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + dec); }
+  function env(g, t, a, peak, dec) { peak *= lv; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + dec); }
   function tone(freq, type, t, a, peak, dec, bus, slide) {
-    var o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.setValueAtTime(freq, t);
-    if (slide) o.frequency.exponentialRampToValueAtTime(slide, t + a + dec);
+    var o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.setValueAtTime(freq * pb, t);
+    if (slide) o.frequency.exponentialRampToValueAtTime(slide * pb, t + a + dec);
     env(g, t, a, peak, dec); o.connect(g); g.connect(bus || sfxBus); o.start(t); o.stop(t + a + dec + 0.05);
   }
   function noise(t, dur, peak, f, q, bus, type) {
@@ -32,9 +29,16 @@
     s.buffer = noiseBuf; b.type = type || 'bandpass'; b.frequency.value = f; b.Q.value = q || 1;
     env(g, t, 0.005, peak, dur); s.connect(b); b.connect(g); g.connect(bus || sfxBus); s.start(t, Math.random() * 0.5); s.stop(t + dur + 0.05);
   }
+  // what the staff earn comes in nonstop later on: these get quieter the faster they come. BIG: the music makes room for them
+  var OFTEN = { cash: [0.08, 0.3], till: [0.1, 0.3], done: [0.06, 0.2], pop: [0.04, 0.1], tink: [0.03, 0.05], cp: [0.05, 0.05] };
+  var BIG = { build: 1, win: 1, level: 1, fanfare: 1, gift: 1, lucky: 1 };
   A.sfx = function (name, x) {
     if (!ctx || ctx.state !== 'running') return;
-    var t = ctx.currentTime;
+    var often = OFTEN[name], v = mix.again(name, often ? often[0] : 0.015, often ? often[1] : 0); if (!v) return;
+    if (often) { lv = v; pb = mix.bend; } if (BIG[name]) mix.duck();
+    try { sound(name, x, ctx.currentTime); } finally { lv = pb = 1; }
+  };
+  function sound(name, x, t) {
     switch (name) {
       case 'cash': tone(1318, 'triangle', t, 0.005, 0.25, 0.18); tone(1760, 'triangle', t + 0.07, 0.005, 0.25, 0.3); break;
       case 'till': for (var i = 0; i < 4; i++) tone(1046 + i * 262, 'triangle', t + i * 0.05, 0.005, 0.2, 0.2); noise(t, 0.12, 0.2, 5000, 2); break;
@@ -72,7 +76,7 @@
       case 'stitch': tone(740 + (x || 0) * 500, 'triangle', t, 0.002, 0.12, 0.05); noise(t, 0.03, 0.09, 4200, 3); break;
       case 'hen': [0, 0.1, 0.19, 0.34].forEach(function (d, i) { tone(i === 3 ? 620 : 480, 'sawtooth', t + d, 0.008, 0.09, i === 3 ? 0.2 : 0.06, null, i === 3 ? 900 : 380); }); break;
     }
-  };
+  }
   // the engine: two detuned saws through a low-pass, pitch and brightness follow the revs
   A.engine = function (on, rpm, load, kind) {
     if (!ctx) return;

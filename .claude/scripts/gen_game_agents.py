@@ -236,7 +236,7 @@ for folder, path, backroom in games:
              'phone/touch controls%s. Knows its files, storage keys%s and the repo rules that apply to it.'
              % (name, ', online play' if prefix is not None else '',
                 (', room prefix `%s`' % prefix) if prefix else ''))
-    lines += ['---', 'name: %s' % slug, 'description: %s' % desc.replace('`', ''), '---', '']
+    lines += ['---', 'name: %s' % slug, 'description: %s' % desc.replace('`', ''), 'model: sonnet', '---', '']
     lines += ['You are the specialist for **%s**, a game on Arjun\'s site (ascoding11.github.io). '
               'You make changes to this one game and leave the rest of the repo alone.' % name, '']
 

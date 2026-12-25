@@ -58,7 +58,7 @@
   var who = null, shape, me, ghost, wears = null;
   try { who = localStorage.getItem('wetpaint:who'); } catch (e) {}
   if (!WP.CAST.some(function (c) { return c.id === who && c.role === 'visitor'; })) who = 'milo';
-  var RADIUS, HEAD, side = 'thief', as_ = null, WALK = WP.PACE, RUN = 3.3, AFTER = 3.5;      // walking, the player moves exactly like the crowd
+  var RADIUS, HEAD, side = 'thief', as_ = null, WALK = WP.PACE, RUN = 3.63, AFTER = 3.85;      // walking, the player moves exactly like the crowd
   var pos = { x: 22.5, z: 31.2 }, vel = { x: 0, z: 0 }, yaw = PI, moving = 0;
   var blobM = new T.MeshBasicMaterial({ transparent: true, depthWrite: false }), blob = new T.Mesh(new T.PlaneGeometry(1, 1), blobM);
   function become(as, look) {                         // look: an online thief is dressed as whichever visitor the round says
@@ -282,11 +282,11 @@
   // footsteps: yours, and those of any guard near enough to hear, from the side they are on
   var tread = { x: 0, z: 0, d: 0 };
   function feet(dt) {
-    if (dt <= 0) return; var d = Math.sqrt((pos.x - tread.x) * (pos.x - tread.x) + (pos.z - tread.z) * (pos.z - tread.z)), R = MAP.at(pos.x, pos.z), run = d / dt > 2.2; tread.x = pos.x; tread.z = pos.z;
+    if (dt <= 0) return; var d = Math.sqrt((pos.x - tread.x) * (pos.x - tread.x) + (pos.z - tread.z) * (pos.z - tread.z)), R = MAP.at(pos.x, pos.z), run = d / dt > 2.42; tread.x = pos.x; tread.z = pos.z;
     if (d < 0.5) { tread.d += d; if (tread.d > (run ? 0.97 : 0.52)) { tread.d = 0; WP.sound.step(R && R.floor, run ? 0.8 : 0.36); } }
     crowd.people.forEach(function (p) {
-      if (!p.guard || p.gone || !(p.go > 0.3)) return; var dx = p.x - pos.x, dz = p.z - pos.z, far = Math.sqrt(dx * dx + dz * dz), q; if (far > 9) return; p.tread = (p.tread || 0) + p.go * dt; if (p.tread < (p.go > 2 ? 0.95 : 0.55)) return;
-      p.tread = 0; q = MAP.at(p.x, p.z); WP.sound.step(q && q.floor, (p.go > 2 ? 1 : 0.6) * (1 - far / 9), far > 0.5 ? -(dx * Math.cos(aimYaw) - dz * Math.sin(aimYaw)) / far * 0.8 : 0);
+      if (!p.guard || p.gone || !(p.go > 0.3)) return; var dx = p.x - pos.x, dz = p.z - pos.z, far = Math.sqrt(dx * dx + dz * dz), q; if (far > 9) return; p.tread = (p.tread || 0) + p.go * dt; if (p.tread < (p.go > 2.2 ? 0.95 : 0.55)) return;
+      p.tread = 0; q = MAP.at(p.x, p.z); WP.sound.step(q && q.floor, (p.go > 2.2 ? 1 : 0.6) * (1 - far / 9), far > 0.5 ? -(dx * Math.cos(aimYaw) - dz * Math.sin(aimYaw)) / far * 0.8 : 0);
     });
   }
   // Walking on into a plinth, a pot or a stand, the player goes round it: past the nearer side that is clear within ROUND metres. Never along a wall, or

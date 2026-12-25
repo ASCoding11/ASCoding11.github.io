@@ -632,10 +632,11 @@
   }
 
   // ---------- toasts, floating money, HUD
+  var pic = TycoonIcons.html; TycoonIcons.page();   // the little pictures: emoji in the texts, drawn by ../tycoon-icons.js
   function toast(msg, cls) {
     var box = $('toasts');
-    for (var i = 0; i < box.children.length; i++) if (box.children[i].textContent === msg) return;   // the same words already showing
-    var t = document.createElement('div'); t.className = 'toast' + (cls ? ' ' + cls : ''); t.textContent = msg;
+    for (var i = 0; i < box.children.length; i++) if (box.children[i]._msg === msg) return;   // the same words already showing
+    var t = document.createElement('div'); t.className = 'toast' + (cls ? ' ' + cls : ''); t._msg = msg; t.innerHTML = pic(esc(msg));
     box.appendChild(t); while (box.children.length > 2) box.removeChild(box.firstChild);
     setTimeout(function () { t.style.transition = 'opacity .4s'; t.style.opacity = 0; setTimeout(function () { t.remove(); }, 420); }, 2600);
   }
@@ -643,9 +644,15 @@
   // cls: true or 'gold' for staff/till money, 'big' for your own pay, 'lucky' for a lucky tip
   function floatText(text, x, y, z, cls) {
     if ((cls === true || cls === 'crew') && (floats.length >= 5 || (P.x - x) * (P.x - x) + (P.z - z) * (P.z - z) > 26 * 26)) return;
-    var el = document.createElement('div'); el.className = 'float' + (cls === true ? ' gold' : cls ? ' ' + cls : ''); el.textContent = text; $('floats').appendChild(el);
+    var el = document.createElement('div'); el.className = 'float' + (cls === true ? ' gold' : cls ? ' ' + cls : ''); el.innerHTML = pic(esc(text)); $('floats').appendChild(el);
     var life = cls === 'big' || cls === 'lucky' ? 1.8 : 1.4;
     floats.push({ el: el, x: x, y: y, z: z, t: 0, life: life }); if (floats.length > 14) { floats[0].el.remove(); floats.shift(); }
+  }
+  // money that comes in at one place: while the last "+$" there is still low the new one is added to it, as two on top of each other can't be read
+  function pay(amt, x, y, z, cls, ico) {
+    var f = floats.filter(function (q) { return q.sum && q.x === x && q.z === z && q.cls === cls && q.t < 0.7; })[0];
+    if (f) { f.sum += amt; f.el.innerHTML = pic((ico || '') + '+' + esc(money(f.sum))); f.w = 0; f.t = Math.min(f.t, 0.12); return; }
+    var n = floats.length, last = floats[n - 1]; floatText((ico || '') + '+' + money(amt), x, y, z, cls); f = floats[floats.length - 1]; if (f && f !== last) { f.sum = amt; f.cls = cls; }
   }
   function updateFloats(dt) {
     floats = floats.filter(function (f) {
@@ -654,6 +661,7 @@
       if (!f.w) { f.w = f.el.offsetWidth / 2 + 3; f.h = f.el.offsetHeight / 2; }
       var x = (fv.x + 1) / 2 * innerWidth, y = (1 - fv.y) / 2 * innerHeight;
       offLimits.forEach(function (o) { if (x + f.w > o.left && x - f.w < o.right && y + f.h > o.top && y - f.h < o.bottom) { y = o.bottom + f.h; f.life = Math.min(f.life, f.t + 0.3); } });   // it stops under the card and fades, so they don't pile up there
+      if (x > -f.w && x < innerWidth + f.w) x = Math.max(f.w + 4, Math.min(innerWidth - f.w - 4, x));   // half over the edge of the screen: it comes in
       f.el.style.left = x + 'px'; f.el.style.top = y + 'px'; f.el.style.opacity = Math.min(1, (f.life - f.t) * 2.5);
       return true;
     });
@@ -717,7 +725,7 @@
     var ho = $('hObj'), mr = $('hTR').getBoundingClientRect(), orr = ho.getBoundingClientRect(), hTLr = $('hTL').getBoundingClientRect();
     if (orr.top < mr.bottom && orr.bottom > mr.top) {
       var wide = 2 * (mr.left - 12 - innerWidth / 2), at = '';
-      if (wide < 300) { var x0 = Math.ceil((hTLr.right + 12) / 20) * 20, gap = mr.left - 12 - x0; if (gap > wide) { wide = gap; at = Math.round(x0 + gap / 2) + 'px'; } }   // no room in the middle of the screen: the middle of the free space
+      if (wide < (innerWidth >= 1100 && innerHeight >= 600 && !touchUI() ? 440 : 300)) { var x0 = Math.ceil((hTLr.right + 12) / 20) * 20, gap = mr.left - 12 - x0; if (gap > wide) { wide = gap; at = Math.round(x0 + gap / 2) + 'px'; } }   // no room in the middle of the screen: the middle of the free space
       var mw = Math.round(Math.max(150, Math.min(460, wide))) + 'px'; if (ho.style.maxWidth !== mw) ho.style.maxWidth = mw; if (ho.style.left !== at) ho.style.left = at;
     } else if (ho.style.maxWidth) { ho.style.maxWidth = ''; ho.style.left = ''; }
     var goal = core.objective(), gk = goal ? goal.id + carsOf(goal) + (goal.ready && foundUp ? fmtX(fi.gain) : '') + core.objCash(goal) : 'done'; if ((gk !== lastObj || touchUI() !== objTouch) && !objBusy) { lastObj = gk; objTouch = touchUI(); drawObjectives(); }   // the wording follows the controls (E, or the USE button)
@@ -962,12 +970,12 @@
           coinsFrom3D(b.x, 1.6, b.z, Math.min(12, 4 + e.combo), e.combo); buzz(15);
           if (e.combo > 0) { var cb = $('combo'); cb.classList.remove('bump'); void cb.offsetWidth; cb.classList.add('bump'); }
           if (e.combo === 5 || e.combo === 10) banner(tr('Combo x{n}!', { n: core.comboMult().toFixed(1) }), tr('Keep fixing cars back to back'), '');
-        } else if (b) floatText('+' + money(e.amt), b.x, 2.8, b.z, true);
+        } else if (b) pay(e.amt, b.x, 2.8, b.z, true);
         if (b && e.lucky) { Au.sfx('lucky'); world.confetti(b.x, 2.5, b.z, 50, 3); banner(tr('Lucky customer!'), tr('Big tip: +{m}', { m: money(e.tip) }), 'gold'); buzz([30, 40, 30, 40, 60]); }
       }
       if (e.t === 'gift' && !e.id) { world.showGift(e.spot); toast(tr('A gift box dropped on the lot!'), 'pink'); Au.sfx('pop'); }
       if (e.t === 'giftgone') world.showGift(null);
-      if (e.t === 'sold') { var sp = life.dispSpot(e.uid) || L.DESK; floatText('+' + money(e.amt), sp.x, 2.8, sp.z, true); if (e.me) toast(tr('Sold a {c} for {m}', { c: CAR[e.id].name, m: money(e.amt) }), 'green'); Au.sfx('cash'); dirtyPanel = true; }
+      if (e.t === 'sold') { var sp = life.dispSpot(e.uid) || L.DESK; pay(e.amt, sp.x, 2.8, sp.z, true); if (e.me) toast(tr('Sold a {c} for {m}', { c: CAR[e.id].name, m: money(e.amt) }), 'green'); Au.sfx('cash'); dirtyPanel = true; }
       if (e.t === 'restored' && e.amt) { toast(tr(e.prize ? 'Restored all by yourself: +{m}' : 'For your work on this car: +{m}', { m: money(e.amt) }), 'gold'); Au.sfx(e.prize ? 'win' : 'level'); coinsFrom3D(L.RESTO.x, 1.6, L.RESTO.z, 12); }
       if (e.t === 'contract') { toast(tr('Contract done: +{m}', { m: money(e.cash) }), 'gold'); Au.sfx('win'); coinsFromEl($('toasts'), 10); dirtyPanel = true; }
       if (e.t === 'obj') objDone(e);
@@ -987,9 +995,9 @@
       }
       if (e.t === 'slackEnd') dirtyPanel = true;
       if (e.t === 'woke') { dirtyPanel = true; wokeFx(e.key, e.by); }
-      if (e.t === 'cashier') { floatText('+' + money(e.amt), L.REG.x, 2.6, L.REG.z, true); if (near(L.REG.x, L.REG.z, 18)) Au.sfx('till'); bumpCash(); }
+      if (e.t === 'cashier') { pay(e.amt, L.REG.x, 2.6, L.REG.z, true); if (near(L.REG.x, L.REG.z, 18)) Au.sfx('till'); bumpCash(); }
       if (e.t === 'valet') life.valetGo(e.bay);
-      if (e.t === 'detail') { life.detailGo(e.i, e.bay); var db = L.BAYS[e.bay]; if (db) { floatText('✨ +' + money(e.amt), db.x + 1.5, 2.2, db.z + 2, true); world.sparkle(db.x, 1.2, db.z, 10); } }
+      if (e.t === 'detail') { life.detailGo(e.i, e.bay); var db = L.BAYS[e.bay]; if (db) { pay(e.amt, db.x + 1.5, 1.3, db.z + 2, true, '✨ '); world.sparkle(db.x, 1.2, db.z, 10); } }
       if (e.t === 'foreman') {
         var fo = life.helperAt('foreman:0'), un = e.kind === 'up' ? tr(D.UPGRADES.filter(function (u) { return u.id === e.id; })[0].name) : tr('Train {r}', { r: tr(STAFF_NAME[e.id]) });
         if (fo) { floatText('📋 ' + un, fo.x, 3, fo.z, 'crew'); world.sparkle(fo.x, 2, fo.z, 8); }
@@ -1011,7 +1019,7 @@
     if (menu.held()) return;
     panelT = 0.5; dirtyPanel = false;
     var tabs = [].some.call(document.querySelectorAll('#tabs [data-tab]'), function (b) { return b.hidden === tabOpen(b.getAttribute('data-tab')); });
-    if (tabs || !menu.patch(TABS[tab]())) renderPanel();
+    if (tabs || !menu.patch(pic(TABS[tab]()))) renderPanel();
   }
   var TABS = { biz: renderBiz, staff: renderStaff, cars: renderCars, deal: renderDeal, resto: renderResto, cust: renderCust, con: renderCon, jobs: function () { return '<h2>' + esc(tr("Today's jobs")) + '</h2>' + core.jobs.card(); }, found: renderFound, ach: renderAch, set: renderSet };
   // switching language redraws the words drawn on canvases and in code
@@ -1047,7 +1055,7 @@
     document.querySelectorAll('#tabs [data-tab]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-tab') === tab); });
     var body = $('pBody'); if (tab !== shownTab) { body.scrollTop = 0; body.innerHTML = ''; }   // a tab you switch to opens at its top; a redraw keeps your place and your button
     shownTab = tab; $('panel').classList.toggle('look', tab === 'cust' && core.has('custom')); if (tab !== 'cust') life.studioCar(null);
-    menu.redraw(function () { body.innerHTML = TABS[tab](); }); moreTabs();
+    menu.redraw(function () { body.innerHTML = pic(TABS[tab]()); }); moreTabs();
     if (tab === 'set') wireSettings();
     if (tab === 'jobs') TycoonJobs.wire(body, core.jobs, function () { Au.sfx('level'); toast(tr('x2 income is on!'), 'gold'); save(); renderPanel(); var b = body.querySelector('[data-tj]'); (b && !b.disabled ? b : $('pClose')).focus(); });
   }
@@ -1071,7 +1079,7 @@
     // where the money comes from: every department, biggest first, with its share (old ones shrink to small change)
     var inc = core.incomeBy().slice().sort(function (a, b) { return b.rate - a.rate; }), top = inc[0] && inc[0].rate > 0 ? inc[0].rate : 1;
     if (inc.length > 1) {
-      h += '<div class="sec"><h3>' + tr('Where the money comes from') + ([core.legacyMult() > 1 ? tr('Founder bonus x{n}', { n: fmtX(core.legacyMult()) }) : '', core.carMult() > 1 ? tr('Car collection x{n}', { n: core.carMult().toFixed(2) }) : ''].filter(Boolean).map(function (x) { return ' <small>' + x + '</small>'; }).join(' ·')) + '</h3><div class="inc">';
+      h += '<div class="sec"><h3>' + tr('Where the money comes from') + ([core.legacyMult() > 1 ? tr('Founder bonus x{n}', { n: fmtX(core.legacyMult()) }) : '', core.carMult() > 1 ? tr('Car collection x{n}', { n: core.carMult().toFixed(2) }) : ''].filter(Boolean).map(function (x) { return x; }).join(' · ').replace(/.+/, ' <small>$&</small>')) + '</h3><div class="inc">';
       // past the top five, departments under 1% are added up into one line (the list would run off the panel)
       var old = inc.filter(function (d, i) { return i >= 5 && d.share < 0.01; });
       if (old.length > 2) { inc = inc.filter(function (d) { return old.indexOf(d) < 0; }); inc.push({ id: 'old', name: tr('{n} older departments', { n: old.length }), rate: old.reduce(function (a, d) { return a + d.rate; }, 0), share: old.reduce(function (a, d) { return a + d.share; }, 0), sum: true }); }
@@ -1409,7 +1417,7 @@
   }
   // ---------- small dialogs
   var dlgAt = 0, dlgShut = null;   // dlgShut: what it means when the dialog is shut without an answer
-  function showDlg(html) { dlgAt = performance.now(); dlgShut = null; $('dlgBody').innerHTML = html; $('dlg').hidden = false; keys = {}; eHeld = false; }
+  function showDlg(html) { dlgAt = performance.now(); dlgShut = null; $('dlgBody').innerHTML = pic(html); $('dlg').hidden = false; keys = {}; eHeld = false; }
   function closeDlg() { $('dlg').hidden = true; dlgShut = null; }
   function leaveDlg() { var f = dlgShut; closeDlg(); if (f) f(); }
   function confirmDlg(title, body, yes, fn, cls) {
@@ -1556,7 +1564,7 @@
       if (!b || b.kind !== s.kind) {
         if (b) b.el.remove();
         var el = document.createElement('div'); el.className = 'slk'; el.setAttribute('data-no-ad-refresh', '');
-        el.innerHTML = '<span class="ar">▲</span><span class="em">' + SLK[s.kind][0] + '</span><b>' + esc(tr(SLK[s.kind][1])) + '</b>';
+        el.innerHTML = '<span class="ar">▲</span><span class="em">' + pic(SLK[s.kind][0]) + '</span><b>' + esc(tr(SLK[s.kind][1])) + '</b>';
         (function (k) { el.addEventListener('click', function (e) { e.stopPropagation(); if (!el.classList.contains('edge')) wakeUp(k); }); el.addEventListener('touchend', function (e) { e.preventDefault(); e.stopPropagation(); if (!el.classList.contains('edge')) wakeUp(k); }); })(s.key);
         $('slk').appendChild(el); b = bubbles[s.key] = { el: el, kind: s.kind };
       }

@@ -852,7 +852,6 @@ Trappe d'Échourgnac
 Timanoix
 Mont des Cats
 Abbaye de Tamié
-Raclette du Valais
 Tomme au marc
 Tomme de chèvre
 Bûche de chèvre
@@ -1119,7 +1118,6 @@ Lewerknepfle
 Spätzle alsaciens
 Presskopf
 Schiffala
-Kassler
 Kougelhopf
 Bredele de Noël
 Mannele de Saint-Nicolas

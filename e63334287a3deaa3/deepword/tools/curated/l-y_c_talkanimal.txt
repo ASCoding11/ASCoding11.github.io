@@ -41,3 +41,80 @@ Zazu
 Sid the Sloth
 Rocky the Flying Squirrel
 Wilbur
+
+[drop]
+figaro
+jones
+goose
+mr bigglesworth
+snowball ii
+azrael
+mrs norris
+crookshanks
+snowball i
+blofelds cat
+jonesy
+nala cat
+stubbs
+hamilton the hipster cat
+shinjuku east exit cat
+bongo cat
+simons cat
+skitty
+espeon
+persian
+delcatty
+sprigatito
+litten
+incineroar
+mew
+dedenne
+pichu
+raichu
+lopunny
+buneary
+scorbunny
+cinderace
+azumarill
+diggersby
+beartic
+ursaring
+teddiursa
+pangoro
+pancham
+bewear
+opalescence
+grudge
+pussyfoot
+lucifer
+rajah
+toothless
+dinah
+kit cat clock
+scp 529
+mr jingles
+rabbit of caerbannog
+tibbers
+atsuko natsume
+neighbors cat
+potters cat
+christas cat
+pammys cat
+lafayette le drones cat
+chessie
+meowthra
+mad cat
+fat freddys cat
+boykisser
+gideon
+kirara
+mochi
+yshtola rhul
+
+[add]
+Garfield
+Arthur Read|arthur
+Brian Griffin
+Kermit the Frog|kermit
+Splinter|master splinter
+Donkey|shrek donkey

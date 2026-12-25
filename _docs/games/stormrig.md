@@ -25,7 +25,8 @@ lines or music. Nobody is killed: people are knocked out cold. No swearing or se
   they hold), `face.js` and `mouths.js` (how they speak; `mouths.js` is made by `tools/audio/mouths.py` whenever a
   voice changes), `rig.js`, `suit.js` and `suitup.js` (suits made of plates), `build.js` (the building jobs),
   `use.js` (things to press E at), `render.js`, `mat.js`, `rooms.js` (the lit rooms behind the ferry's windows),
-  `water.js` and `fx.js`, `flame.js` (small fires that burn in one place), `wake.js`, `pour.js`, `pool.js` and
+  `water.js` and `fx.js`, `clouds.js` (the clouds you
+  fly into, through and out on top of), `flame.js` (small fires that burn in one place), `wake.js`, `pour.js`, `pool.js` and
   `breach.js` (what boats and flyers leave on the sea, water running off a giant, water in a room, the hole the sea
   comes in by), `fresnel.js` (the lighthouse's lens), `cam.js`, `hud.js`, `way.js` (the line of lamps to the goal),
   `menu.js`, `wait.js` (the loading screen before a chapter), `input.js` and `touch.js`, `audio.js`, `story.js` and
@@ -37,11 +38,15 @@ lines or music. Nobody is killed: people are knocked out cold. No swearing or se
   them, set with sliders in `tools/moves/moves.json`, are baked into the library, so stokers, foremen, deckhands and Vane each
   walk their own way (`WAY` in `js/chars.js`). Groundbreaker and Threeline
   began as copies of this engine, so a fix in one doesn't reach the others.
+- **Story, kept short** (an owner's wish, December 2026): every scene can be watched, or skipped with one press of Space,
+  Enter, A or the Skip button. What mattered in it then stands on a plain dark slide, like subtitles (`SR.GIST` in
+  `js/lines.js`, `SR.slide` in `js/story.js`), and the game waits behind it for one more press. A new scene that tells
+  something needs its slide, in both languages. About twenty lines that only made scenes longer were cut then.
 - **Saved** in localStorage only: `stormrig:save` (chapter and save point reached, best times, patrol lamps, paint)
   and `stormrig:settings`, which are not in the account's list yet, and changed keys in `keybinds:stormrig`.
 - **Rules worth keeping:** going down is never the end, you always get back up near the fight; on foot, light is what
   gives you away; every blow of a boss shows itself first; whatever a scene sets must also hold when the player skips
-  it; every new effect has to be looked at on Low too, which draws without the HDR steps; Ctrl is never a control.
+  it, and what somebody has to know from it goes on its slide; every new effect has to be looked at on Low too, which draws without the HDR steps; Ctrl is never a control.
 - **On a phone** a button is only there while its move is allowed (`P.can`, `js/touch.js`): whoever switches every move
   off and then asks for one has to allow that one, or there is nothing to press (`tests/thumbs.js`). What is drawn on
   the glass's left edge steps aside for a notch (`SR.Hud.notch`). On Low a blow and a hull nearly gone show as a red
@@ -52,7 +57,8 @@ lines or music. Nobody is killed: people are knocked out cold. No swearing or se
   again for it, which used to throw away everything since the last save point.
 - **Words:** voices are computer-made and in English only; Spanish has subtitles, menus and tips. After changing a
   line in `lines.js`, change `es.js`, run `python3 tools/es-check.py`, and make its voice again with
-  `tools/audio/voices.py`.
+  `tools/audio/voices.py`. A line can be taken out without that: its clip out of the bank, its entry out of
+  `mouths.js`. Whatever changes in `assets/audio/`, raise `V` in `js/audio.js`, or browsers mix the old list with the new sounds.
 - **Made by script:** the suits, machines, both worlds, people's packing, sounds and music all come out of `tools/`
   (`tools/README.md`; Blender's Python, no hand-made files), so change the script and run it again. Outside assets
   and licences: `CREDITS.md`. People, their motion and the surfaces come from free libraries (Microsoft Rocketbox,

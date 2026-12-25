@@ -1680,5 +1680,15 @@ test('sideways means wider than high; the smallest phones get one line of tabs a
   assert.ok(/pointer:coarse\)\{textarea[^}]*font-size:16px/.test(h), 'an iPhone does not zoom in on the save text');
 });
 
+test('every little picture in the texts is one of the drawn set; money at one place adds up while the last of it is still low', () => {
+  const fs = require('fs'), T = require('../tycoon-icons.js'), g = fs.readFileSync(__dirname + '/js/game.js', 'utf8'), src = ['index.html', 'js/game.js', 'js/data.js', 'js/barnview.js', 'js/jobs.js', 'js/race.js'].map(f => fs.readFileSync(__dirname + '/' + f, 'utf8')).join('\n');
+  const used = [...new Set((src.match(/\p{Extended_Pictographic}/gu) || []).filter(e => !/[\u2190-\u21FF\u2714\u2716\u00A9\u00AE\u2122\u25B6]/.test(e)))];
+  assert.ok(used.length > 10, used.length + ' found'); assert.deepStrictEqual(used.filter(e => !T.has(e)), []);
+  const m = g.match(/\n  function pay\(amt[\s\S]*?\n  \}\n/)[0], floats = [];
+  const pay = new Function('floats', 'money', 'pic', 'esc', 'floatText', m + 'return pay;')(floats, n => '$' + n, x => x, x => x, (tx, x, y, z) => floats.push({ el: { innerHTML: tx }, x, z, t: 0 }));
+  pay(5, 1, 2, 3, true); floats[0].t = 0.5; pay(7, 1, 2, 3, true); pay(1, 9, 2, 3, true); assert.strictEqual(floats.length, 2); assert.strictEqual(floats[0].el.innerHTML, '+$12'); assert.ok(floats[0].t < 0.2);
+  floats[0].t = 0.9; pay(3, 1, 2, 3, true); assert.strictEqual(floats.length, 3); assert.strictEqual(floats[2].el.innerHTML, '+$3', 'the first has risen: a new one');
+});
+
 console.log(pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

@@ -244,15 +244,11 @@ Barbuda
 Nevis
 Tobago
 Carriacou
-Bequia
 Rodrigues
 Agalega
 St Brandon|Cargados Carajos
 Principe
-Annobon
-Bioko
 Pemba
-Mafia Island
 Tuamotu Islands|Tuamotus
 Gambier Islands
 Austral Islands
@@ -270,25 +266,18 @@ Petite-Terre
 Klein Curacao|Klein Curaçao
 Klein Bonaire
 Disko Island
-Bornholm
-Christianso|Christiansø
 Hopen
 Kvitoya|Kvitøya
 Nordaustlandet
 Edgeoya|Edgeøya
 Aland Islands|Åland Islands|Ahvenanmaa
 Heligoland|Helgoland
-Sylt
 Mount Athos
 Crete
 Rhodes
 Dodecanese
 Sicily
 Sardinia
-Lampedusa
-Pantelleria
-Linosa
-Pelagie Islands
 Aosta Valley
 South Tyrol|Alto Adige
 Trentino-Alto Adige
@@ -297,7 +286,6 @@ Balearic Islands
 Mallorca|Majorca
 Menorca|Minorca
 Ibiza
-Formentera
 Tenerife
 Gran Canaria
 Lanzarote
@@ -327,9 +315,6 @@ Corvo
 Sao Jorge|São Jorge
 Graciosa
 Santa Maria Island
-Berlengas
-Gozo
-Comino
 Gagauzia
 Adjara
 Chechnya
@@ -342,7 +327,6 @@ Buryatia
 Kalmykia
 Karelia
 Chukotka
-Kamchatka
 Sakhalin
 Kuril Islands
 Nenets Autonomous Okrug
@@ -372,7 +356,6 @@ Xinjiang
 Inner Mongolia
 Guangxi
 Ningxia
-Hainan
 Kinmen
 Matsu Islands
 Penghu|Pescadores
@@ -384,7 +367,6 @@ Iwo Jima
 Minamitorishima|Marcus Island
 Okinotorishima
 Jeju|Jeju Island
-Ulleungdo
 Aceh
 West Papua
 Papua
@@ -399,11 +381,8 @@ Islamabad Capital Territory
 Dadra and Nagar Haveli
 Minicoy
 Kurdistan Region|Iraqi Kurdistan
-Kuria Muria Islands|Khuriya Muriya Islands
 Abu Musa
 Greater and Lesser Tunbs|Tunb Islands
-Kish Island
-Qeshm
 Karakalpakstan
 Gorno-Badakhshan
 Baikonur
@@ -413,37 +392,20 @@ Shohimardon
 Barak
 Madha
 Nahwa
-Lamu
 Saint Paul and Amsterdam Islands
 Marion Island
 Prince Edward Islands
 Walvis Bay
 Penguin Islands
-Aldabra
-Farquhar Islands
-Desroches
-Banaba
-Kiritimati
-Line Islands
-Phoenix Islands
 Rotuma
 Bougainville
-Torres Islands
 Rapa Iti
 Sala y Gomez
 Desventuradas Islands
-Chiloe|Chiloé
-Tierra del Fuego
-Diego Ramirez Islands
-Isla de los Estados|Staten Island Argentina
 Martin Garcia Island|Martín García
 Malpelo Island
-Gorgona Island
 Providencia
-Corn Islands
-Bay Islands|Roatan
 Swan Islands
-Margarita Island|Isla Margarita
 Los Roques
 La Tortuga
 Aves Island|Isla de Aves
@@ -452,42 +414,17 @@ La Blanquilla
 Trindade and Martim Vaz|Trindade
 Saint Peter and Saint Paul Archipelago
 Rocas Atoll
-Guadalupe Island
-Cozumel
-Isla Mujeres
-Marias Islands|Islas Marías
-Clarion Island
-Socorro Island
 Robinson Crusoe Island
 Alejandro Selkirk Island
 Isla de la Juventud|Isle of Youth
-San Juan Islands
 Aleutian Islands
-Pribilof Islands
-Kodiak Island
-Florida Keys
-Channel Islands of California
-Catalina Island|Santa Catalina Island
 Nunavik
 Nunatsiavut
-Sable Island
-Magdalen Islands
-Anticosti Island
-Vancouver Island
-Haida Gwaii
-Baffin Island
-Ellesmere Island
 Machias Seal Island
-Campobello Island
-Akimiski Island
 Tasmania
-Kangaroo Island
-Tiwi Islands
-Thursday Island
 Willis Island
 Cartier Island
 Ashmore Reef
-Stewart Island
 Raoul Island
 Pitt Island
 Rarotonga
@@ -531,13 +468,6 @@ Vagar|Vágar
 Suduroy|Suðuroy
 Sandoy
 Longyearbyen
-Isle of Wight
-Orkney
-Shetland
-Outer Hebrides|Western Isles
-Isles of Scilly|Scilly Isles
-Anglesey
-Lundy
 Panama Canal Zone|Canal Zone
 Petrel Islands
 Ile Saint-Paul|Île Saint-Paul
@@ -547,8 +477,6 @@ Lifou
 Mare|Maré
 Alofi
 Uvea|Uvéa
-Flemish Region|Flanders
-Wallonia
 German-speaking Community of Belgium|East Belgium
 Baarle-Nassau
 Vennbahn
@@ -565,8 +493,6 @@ Sankovo-Medvezhye
 Saatse Boot
 Neum
 Temburong
-Pulau Batek
-Atauro
 Dahala Khagrabari
 Artsvashen
 Karki
@@ -576,121 +502,28 @@ Likoma Island
 Chizumulu Island
 Migingo Island
 Mbanie Island
-Corisco
-Elobey Islands
-Sao Tome|São Tomé
-Rio Muni|Río Muni
 Mayotte Department
 Anjouan
 Moheli|Mohéli
-Nosy Be
-Ile Sainte-Marie|Nosy Boraha
-Lamu Archipelago
-Dahlak Archipelago
 Hanish Islands
-Perim
-Kamaran
-Farasan Islands
 Tiran Island
 Sanafir Island
-Failaka Island
-Bubiyan
 Hawar Islands
-Das Island
-Sir Bani Yas
-Halul Island
-Masirah
 North Caribbean Coast Autonomous Region|RACCN
 South Caribbean Coast Autonomous Region|RACCS
 Guna Yala|Kuna Yala|San Blas Islands
 Embera-Wounaan|Emberá-Wounaan
 Ngabe-Bugle|Ngäbe-Buglé
-Federal District of Brazil|Distrito Federal
-Capital District of Venezuela
-Tierra del Fuego Province
-Bogota Capital District
-Sejong
-Jakarta Special Capital Region
-Cordillera Administrative Region
 Naga Self-Administered Zone
 Danu Self-Administered Zone
 Pa-O Self-Administered Zone|Pa O Zone
 Palaung Self-Administered Zone
 Chittagong Hill Tracts
 Bodoland
-Aragon
-Asturias
-Cantabria
-Castile and Leon|Castilla y León
-Castilla-La Mancha
-Extremadura
-La Rioja
-Community of Madrid
-Region of Murcia
-Navarre|Navarra
-Valencian Community
-Gotland
-Oland|Öland
-Rugen|Rügen
-Texel
-Frisian Islands
-Hebrides
-Isle of Skye|Skye
-Isle of Arran
-Islay
-Isle of Mull
-Isle of Jura
-Lewis and Harris
-Fair Isle
-St Kilda
-Kastellorizo|Megisti
-Corfu
-Lesbos
-Chios
-Samos
-Kos
-Imbros|Gökçeada|Gokceada
-Tenedos|Bozcaada
-Natuna Islands
-Anambas Islands
-Coco Islands
-Phu Quoc|Phú Quốc
-Con Dao|Côn Đảo
-Batanes
-Yonaguni
-Ishigaki
-Miyako Island|Miyakojima
-Tsushima
-Daito Islands
-Izu Islands
-Big Diomede
-Little Diomede
-St Lawrence Island
-Attu
-Kiska
-Adak
-Unalaska
-Nunivak Island
-Isle Royale
-Pelee Island
-Grand Manan
-Coiba
-Pearl Islands
-Tortuga|Île de la Tortue
-Gonave|Gonâve
-Ile a Vache|Île-à-Vache
-Saona Island|Isla Saona
-Beata Island
 Roncador Bank
 Quita Sueno Bank|Quitasueño
 Serrana Bank
-Isla de Patos
-Monos Island
-Little Tobago
 Petite Martinique
-Mustique
-Canouan
-Mayreau
 Redonda
 Scrub Island
 Prickly Pear Cays
@@ -750,60 +583,6 @@ Burhou
 Les Ecrehous|Écréhous
 Les Minquiers|Minquiers
 Calf of Man
-Great Blasket Island
-Tory Island
-Aran Islands
-Rathlin Island
-Lambay Island
-Bardsey Island
-Skomer
-Caldey Island
-Lindisfarne|Holy Island
-Farne Islands
-Isle of Sheppey
-Hayling Island
-Mersea Island
-Walney Island
-Piel Island
-Tresco
-St Mary's
-St Agnes
-Bryher
-Unst
-Fetlar
-Foula
-Papa Westray
-North Ronaldsay
-Westray
-Stronsay
-Barra
-South Uist
-North Uist
-Benbecula
-Tiree
-Colonsay
-Iona
-Staffa
-Eigg
-Canna
-Raasay
-Gigha
-Great Cumbrae
-Ailsa Craig
-Bass Rock
-Isle of May
-Ile de Re|Île de Ré
-Ile d'Oleron|Île d'Oléron
-Belle Ile|Belle-Île
-Ile d'Yeu|Île d'Yeu
-Ushant|Ouessant
-Ile de Sein|Île de Sein
-Chausey
-Iles d'Hyeres|Porquerolles
-Ile du Levant
-Lerins Islands|Îles de Lérins
-Frioul Archipelago
-Lavezzi Islands
 Ile de la Possession|Possession Island
 Ile aux Cochons
 Ile de l'Est
@@ -822,35 +601,9 @@ Grand Colombier
 Bass Islands|Marotiri
 Futuna and Alofi
 Hoorn Islands
-Elba
-Capri
-Ischia
-Procida
-Giglio
-Montecristo
-Ponza
-Ventotene
-Aeolian Islands|Lipari Islands
-Stromboli
-Vulcano
-Lipari
-Salina
-Ustica
-Egadi Islands|Aegadian Islands
-Favignana
-Tremiti Islands
-La Maddalena
-Asinara
-Sant'Antioco
-San Pietro Island
-Cabrera
-Tabarca
-Columbretes Islands
 Isla de Lobos
 Alegranza
 Montana Clara
-Cies Islands|Cíes Islands
-Ons Island
 Isla Isabel II
 Isla del Congreso
 Isla del Rey
@@ -859,60 +612,9 @@ Formigas Islets
 Bugio
 Deserta Grande
 Ilheu Chao
-Culatra
-Tavira Island
-Berlenga Grande
-Vlieland
-Terschelling
-Ameland
-Schiermonnikoog
-Borkum
-Norderney
-Juist
-Langeoog
-Spiekeroog
-Wangerooge
-Baltrum
-Fohr|Föhr
-Amrum
-Pellworm
-Fehmarn
-Usedom
-Hiddensee
-Aero|Ærø
-Samso|Samsø
-Laeso|Læsø
-Anholt
-Fano|Fanø
-Romo|Rømø
-Ertholmene
-Saaremaa
-Hiiumaa
-Muhu
-Kihnu
-Ruhnu
-Vormsi
-Naissaar
-Gotska Sandon|Gotska Sandön
-Visingso|Visingsö
-Lofoten
-Vesteralen|Vesterålen
-Senja
-Hinnoya|Hinnøya
-Sorøya|Soroya
-Mageroya|Magerøya
-Hitra
-Froya|Frøya
-Smola|Smøla
-Utsira
-Karmoy|Karmøy
 Prins Karls Forland
 Barentsoya|Barentsøya
 Kong Karls Land
-Vestmannaeyjar|Westman Islands
-Grimsey|Grímsey
-Surtsey
-Heimaey
 Mykines
 Kalsoy
 Kunoy

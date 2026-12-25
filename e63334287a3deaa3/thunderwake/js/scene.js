@@ -1,7 +1,8 @@
 /*
  * What a chapter is told with (more of TW.Kit): pictures, poses, people who come along, chains, a wall of sea, save points.
  *
- *   K.scene(true) .. K.scene(false)      the story has the picture: bars, no HUD, foes hold still. Holding {jump} skips through it
+ *   K.scene(true, id) .. K.scene(false)  the story has the picture: bars, no HUD, foes hold still. {jump} skips it: a slide says what matters
+ *                                        (js/recaps.js, by id), the world waits while it is read, and the rest of the scene runs behind it
  *   K.shot([x,y,z], [x,y,z], fov, { to: [x,y,z], at: [x,y,z], t: seconds, ease, cutOut })   a camera, which may travel. Points may be functions
  *   K.pose(man, 'sit', w)  K.poseOff(man)        a held pose for anybody who is not the hero (js/poses.js)
  *   K.along(man, { near, fight })                they keep up with the hero, watch what the hero watches, and hit what comes too close
@@ -16,13 +17,29 @@
   function pt(p) { return typeof p === 'function' ? p() : Array.isArray(p) ? new V3(p[0], p[1], p[2]) : p; }
 
   // ------------------------------------------------------------------ the story has the picture
-  K.scene = function (on) { var P = G.player; if (P && on) { P.stopAll(); P.vel.set(0, 0, 0); } G.cine = !!on; G.skipT = 0; if (!on) { G.skipping = false; TW.Cam.cine = null; } TW.Hud.bars(!!on); };
+  var live = false, tag = null, seen = 0, was = true;   // a scene is on · its recap · how long it has been on · {jump} was already held
+  K.scene = function (on, id) {
+    var P = G.player; if (P && on) { P.stopAll(); P.vel.set(0, 0, 0); } G.cine = !!on; if (on) { if (!live) { seen = 0; was = true; } tag = id || null; } live = !!on;
+    if (!on) { if (G.skipping) { TW.hush(); TW.Cam.trauma = 0; G.slowT = 0; } unslide(); TW.Cam.cine = null; } TW.Hud.bars(!!on);
+  };
+  function unslide() { G.skipping = false; if (G.slide) { G.slide = null; TW.Hud.slide(null); } }
+  // a scene can be skipped once it has been on for a moment (a jump that was under way when it began is not a wish to skip), and not while it asks something
+  K.canSkip = function () { return live && G.cine && !G.noSkip && !G.skipping && !G.slide && !K.choice && seen > .6; };
+  K.skip = function () {
+    var r = (TW.RECAPS || {})[tag]; TW.hush(); if (!r) { G.skipping = true; return; }
+    var n = 0; for (var i = 1; i < r.length; i++) n += TW.T(r[i]).length; G.slide = { t: 0, hold: true, len: 3.5 + n * .06 }; TW.Hud.slide(r, G.slide.len); if (TW.Audio) TW.Audio.play('uiTick');
+  };
   K.shot = function (pos, at, fov, o) {
     o = o || {}; var t0 = G.time, a = pt(pos), b = o.to ? pt(o.to) : null, c = o.at ? pt(o.at) : null, p = new V3(), q = new V3(), D = o.t || 6, k = function () { var u = M.sat((G.time - t0) / D); return o.line ? u : M.smooth(u); };
     return TW.Cam.cine = { cut: o.ease ? 0 : 1, ease: o.ease, cutOut: o.cutOut, fov: fov || 45, roll: o.roll || 0, pos: function () { if (typeof pos === 'function') p.copy(pos()); else p.copy(a); if (b) p.lerp(b, k()); return p; }, at: function () { q.copy(typeof at === 'function' ? at() : pt(at)); if (c) q.lerp(c, k()); return q; } };
   };
-  // holding jump (or the strike button on a phone) runs through a scene
-  TW.on('drawn', function (real) { if (!G.cine || G.paused || !G.running || G.noSkip) { G.skipT = 0; return; } if (TW.In.down('jump') || TW.In.down('use')) { G.skipT = (G.skipT || 0) + real; if (G.skipT > .7 && !G.skipping) { G.skipping = true; TW.hush(); } } else G.skipT = 0; });
+  // one press skips, the next one goes on (or time does: nobody gets stuck on a slide). G.slide.hold is the world standing still (js/main.js)
+  TW.on('drawn', function (real) {
+    if (G.paused || !G.running) { was = true; return; } var d = TW.In.down('jump') || TW.In.down('use'), hit = d && !was, s = G.slide; was = d; if (live) seen += real;
+    if (s) { if (s.hold) { s.t += real; if (hit && s.t > .4 || s.t > s.len) { s.hold = false; G.skipping = true; TW.Hud.slideOff(); } } }
+    else if (hit && K.canSkip()) K.skip();
+    TW.Hud.skipHint(K.canSkip());
+  });
   K.save = function (i) { TW.Menu.checkpoint(i); };
 
   // ------------------------------------------------------------------ poses for everybody else
@@ -91,5 +108,5 @@
   // the hint is up until it has been done, and not longer than a while
   K.learn = function (text, ev, sec) { var got = false, off = TW.on(ev, function () { got = true; }); TW.Hud.tip(text, sec || 14, function () { if (got) off(); return got; }); var end = G.time + (sec || 14); return function () { return got || G.time > end; }; };   /* (a lesson never holds the story up: it is let go when its tip is) */
   K.fallow = function (dist) { return function () { return !G.foes.some(function (f) { return f.alive && f.c.distanceTo(G.player.cpos) < dist; }); }; };
-  var r0 = K.reset; K.reset = function () { r0(); chains.slice().forEach(K.unchain); tides.slice().forEach(function (t) { t.dispose(); }); for (var n in amb) amb[n].stop(); amb = {}; K.safe = K.safe2 = K.kept = null; G.skipping = false; };
+  var r0 = K.reset; K.reset = function () { r0(); chains.slice().forEach(K.unchain); tides.slice().forEach(function (t) { t.dispose(); }); for (var n in amb) amb[n].stop(); amb = {}; K.safe = K.safe2 = K.kept = null; live = false; unslide(); };
 })();

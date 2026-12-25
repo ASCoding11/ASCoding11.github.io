@@ -100,7 +100,6 @@ Glass shade
 Lamp chimney|glass chimney
 Oil lamp chimney
 Lantern globe
-Gas lamp mantle
 Glass cigar ashtray
 Glass hookah
 Glass cookie jar
@@ -296,8 +295,6 @@ Vent window
 Truck window
 Bus window
 Boat windshield
-Motorcycle windscreen
-Helicopter canopy
 Cockpit window
 Space shuttle window
 Submarine porthole
@@ -534,7 +531,6 @@ Hydrometer
 Glass thermometer|mercury thermometer
 Pipette
 Graduated cylinder
-Test tube rack
 Erlenmeyer flask
 Florence flask
 Condenser
@@ -562,7 +558,6 @@ Crystal glassware|crystal
 Cut glass
 Lead crystal
 Swarovski crystal
-Faberge egg
 Glass figurine
 Glass animal
 Glass sculpture
@@ -696,9 +691,6 @@ Backboard|glass backboard
 Basketball backboard
 Goggles lens
 Diving mask
-Ski goggles
-Helmet visor
-Swim goggles
 Watch glass face
 Camera viewfinder
 Rifle scope|scope

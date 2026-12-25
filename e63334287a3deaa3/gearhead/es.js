@@ -270,7 +270,7 @@
     'Hire a third mechanic (Staff panel)': 'Contrata un tercer mecánico (panel de Personal)', 'Train a helper (Staff panel)': 'Entrena a un ayudante (panel de Personal)', 'Build the break room': 'Construye la sala de descanso',
     'Full crew': 'Equipo completo', 'Hire a cashier, a valet, a detailer and a foreman': 'Contrata un cajero, un valet, un detallador y un capataz',
     'Rise and shine': 'Arriba, dormilones', 'Wake 10 slacking helpers': 'Despierta a 10 ayudantes holgazanes',
-    '2x for 3 min': 'x2 por 3 min', 'Watch an ad: 2x income for 3 minutes': 'Mira un anuncio: ingresos x2 por 3 minutos', 'Free cash': 'Dinero gratis', '📺 Free cash': '📺 Dinero gratis', '{n} FP': '{n} PF', 'Now {p}% of normal, for up to {m} away.': 'Ahora {p}% de lo normal, hasta {m} sin conexión.',
+    '2x for 3 min': 'x2 por 3 min', 'Watch an ad: 2x income for 3 minutes': 'Mira un anuncio: ingresos x2 por 3 minutos', 'Free cash': 'Dinero gratis', '{n} FP': '{n} PF', 'Now {p}% of normal, for up to {m} away.': 'Ahora {p}% de lo normal, hasta {m} sin conexión.',
     'Speed': 'Velocidad', 'Accel': 'Aceleración', 'Handling': 'Manejo', 'Grip': 'Agarre', 'Off-road': 'Todoterreno', 'AD': 'PUBLI', 'BREAK ROOM': 'DESCANSO',
     // divisions, Motor Valley and the Founder bonus
     'New company ready': 'Empresa nueva lista', 'It would earn {n} times as much': 'Ganaría {n} veces más', 'New company: x{n} income': 'Empresa nueva: x{n}', 'Start a new company': 'Funda una empresa nueva', 'Your new company is open': 'Tu empresa nueva está abierta',

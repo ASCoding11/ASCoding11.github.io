@@ -117,6 +117,72 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.230.33', title: 'Rimshot: know what your baller is good at', kind: 'fix',
+     tags: ['Rimshot'], items: [
+      'Pick a baller and his two best skills show in words, on phones too.',
+      'On a computer the skill names on the cards are bigger, with a line that says what each one means.',
+      'On the smallest phones every baller fits on the screen.']},
+    {date: '2026-12-25', version: '2.230.32', title: 'Deepword: wrong answers are out', kind: 'fix',
+     tags: ['Deepword'], items: [
+      'We read 50,000 of the answers in 2,000 questions and took out what doesn\'t fit: bays under "an ocean or a sea", birds under "sharp teeth", plays under "a novel" and thousands more.',
+      'Letter questions are stricter: "elephant" no longer counts as an animal with exactly seven letters.',
+      'Everyday answers some questions still refused now count, like The Matrix, Kurt Cobain and a wolf at the zoo.',
+      'About 260 answers that showed up cut off or garbled have their right names back.']},
+    {date: '2026-12-25', version: '2.230.31', title: 'Sudoku: pick Ranked or Unranked', kind: 'fix',
+     tags: ['Sudoku'], items: [
+      'Open Statistics to choose whether your puzzles count on the Leaderboards. The switch was hidden before.',
+      'In Spanish, the Statistics card is fully translated and fits small phones.']},
+    {date: '2026-12-25', version: '2.230.30', title: 'Leaderboards open faster', kind: 'fix',
+     tags: ['Leaderboards'], items: [
+      'The leaderboards now open right away when you\'ve looked at them in the last few minutes, in every game and in the Back Room, with your own scores always up to date.']},
+    {date: '2026-12-25', version: '2.230.29', title: 'Offline mode takes less space', kind: 'fix',
+     tags: ['Offline'], items: [
+      'Games you play are still saved to work without internet, but the site now keeps to 300 MB on your device and clears out the ones you haven\'t opened for the longest.']},
+    {date: '2026-12-25', version: '2.230.28', title: 'Poopdle: pick Ranked or Unranked', kind: 'fix',
+     tags: ['Poopdle'], items: [
+      'Open Statistics to choose whether your games count on the Leaderboards. The switch was hidden before.']},
+    {date: '2026-12-25', version: '2.230.27', title: 'Mainstream is easier to read', kind: 'fix',
+     tags: ['Mainstream'], items: [
+      'On a computer the prompt, the answer box and the board are bigger, and the whole board fits on the screen with the Next button.',
+      'The ×1, ×2 and ×3 labels are larger and no longer sit on top of the river.']},
+    {date: '2026-12-25', version: '2.230.26', title: 'Your Google name stays private', kind: 'fix',
+     tags: ['Privacy'], items: [
+      'The name on your Google account is now locked away with your email the next time you play: other players only get your player name.',
+      'The privacy policy now says exactly what the games save and who can see it.']},
+    {date: '2026-12-25', version: '2.230.25', title: 'Football puzzles start again for everyone', kind: 'fix',
+     tags: ['Daily football puzzles'], items: [
+      'If a daily football puzzle opened to an empty page this morning, open it again: it starts now, with your streak as it was.']},
+    {date: '2026-12-25', version: '2.230.24', title: 'Dark Splash: keep your eyes on the hall', kind: 'fix',
+     tags: ['Dark Splash'], items: [
+      'With your back to a wall or a pillar you now see what\'s coming, not a close-up of your own swimmer.']},
+    {date: '2026-12-25', version: '2.230.23', title: 'Marketplace: see where your money is', kind: 'fix',
+     tags: ['Marketplace'], items: [
+      'A refund or a bank dispute now shows on the deal, for the buyer and the seller.',
+      'Report something you paid for and it goes straight to the site\'s owners.',
+      'Pressing Pay twice can\'t charge you twice.']},
+    {date: '2026-12-25', version: '2.230.22', title: 'Gridpop: see your rank right after a game', kind: 'fix',
+     tags: ['Gridpop'], items: [
+      'The end card has a Leaderboard button, and on a computer there is a trophy in the top bar.',
+      'The Ranked switch is in the pause card, so nothing covers the key tips or your pieces, and the tips are bigger.']},
+    {date: '2026-12-25', version: '2.230.21', title: 'Hotspot: nothing covers your keys any more', kind: 'fix',
+     tags: ['Hotspot'], items: [
+      'The Leaderboard and Ranked buttons no longer sit on the letter keys, the guess box or the far-to-near colour key.',
+      'The Leaderboard is now the trophy at the top, and the Ranked switch is in Statistics.']},
+    {date: '2026-12-25', version: '2.230.20', title: 'Backrooms Escape: into the maze much faster', kind: 'fix',
+     tags: ['Backrooms Escape'], items: [
+      'The menu opens in a few seconds on a slow phone, and its buttons work straight away.',
+      'Press Enter early and the run starts by itself as soon as your maze is ready, without the long freeze.',
+      'The entity and everything else move at the same speed on slow phones as on fast computers.',
+      'Pausing rests your phone instead of drawing the rooms behind the menu.']},
+    {date: '2026-12-25', version: '2.230.19', title: 'Melon Merge: your best score never goes down', kind: 'fix',
+     tags: ['Melon Merge'], items: [
+      'Press Start over in a great run and its score still counts as your best.',
+      'A lower score can no longer replace it.']},
+    {date: '2026-12-25', version: '2.230.18', title: 'Hype Cycle Exchange: play the Daily even when class games are down', kind: 'fix',
+     tags: ['Hype Cycle Exchange'], items: [
+      'The Daily Challenge now opens even when the class games can\'t be reached, such as on a school network that blocks them. Before, all you got was a message.',
+      'If the class games are slow to connect, the start screen shows after 3 seconds, so you can play the Daily while you wait.',
+      'Join and Host now say when they aren\'t connected yet, and a class game you were in still opens by itself once it can.']},
     {date: '2026-12-25', version: '2.230.17', title: 'Shell Crackers: faster on phones', kind: 'fix',
      tags: ['Phones'], items: [
       'The menu opens sooner, and Practice starts on the map you see behind it instead of loading another one.',

@@ -64,6 +64,14 @@
  * page is hidden, T.stale is true or quiet() says so, and it is asked for again when the page is back and at every tap until it
  * really runs. Call snd.check() when what quiet() says has changed. A game never calls resume() or suspend() itself.
  *
+ * ONE MIXER. All three games send their sound through the same desk, so they are equally loud and a slider does the same in each:
+ *   var mix = T.mix(ctx, { sfx: 2, music: 3, amb: 0.7 });   // how loud this game's own sounds have to be made: measured, see _docs/site/tycoon.md
+ * mix.sfx, mix.music and mix.amb are where the game plugs its sounds in; mix.set(sfx, music) takes the two sliders (0..1, squared, as
+ * ears hear it) and mix.mute(on) is over everything. mix.duck() dips the music for a big moment and lets it come back.
+ * mix.again(name, gap, thin) is asked before a sound that comes often: 0 = the last one is under `gap` seconds old, leave it out;
+ * otherwise how loud to play it. The more of them in the last second or so, the quieter each, down to 0.3, so forty workers are a
+ * murmur and not a wall; mix.bend is a slightly different pitch each time. A limiter at the end keeps any pile under full scale.
+ *
  * TURNING THE PHONE. T.onSize(fn) runs fn on every resize, and looks again a few times after it: just after a turn an iPhone still
  * gives the old width and height, and sends nothing when the right ones are there. T.low() is the one test for "the phone is
  * held sideways": wider than high and at most 500 px high (the pages' own is (orientation:landscape) and (max-height:500px)),
@@ -302,6 +310,25 @@
     doc.addEventListener('visibilitychange', back);
     ['pageshow', 'focus'].forEach(function (k) { root.addEventListener(k, back); });
     return { check: function () { check(); }, tap: tap };
+  };
+  T.mix = function (ctx, o) {
+    function bus(to, v) { var g = ctx.createGain(); g.gain.value = v; g.connect(to); return g; }
+    var out = bus(ctx.destination, 1), trim = bus(out, 0.84), lim = ctx.createDynamicsCompressor(), heard = {}, duckT = -9;
+    lim.threshold.value = -6; lim.knee.value = 4; lim.ratio.value = 20; lim.attack.value = 0.002; lim.release.value = 0.12; lim.connect(trim);
+    var dip = bus(lim, 1), m = { sfx: bus(lim, 0), music: bus(dip, 0), amb: bus(lim, 0), bend: 1 };
+    function to(g, v, s) { g.gain.setTargetAtTime(v, ctx.currentTime, s); }
+    m.set = function (sfx, music) { to(m.sfx, sfx * sfx * (o.sfx || 1), 0.03); to(m.amb, sfx * sfx * (o.amb || 0), 0.1); to(m.music, music * music * (o.music || 1), 0.2); };
+    m.mute = function (on) { to(out, on ? 0 : 1, 0.02); };
+    m.duck = function () {
+      var t = ctx.currentTime, g = dip.gain; if (t - duckT < 0.3) return; duckT = t;
+      g.cancelScheduledValues(t); g.setTargetAtTime(0.35, t, 0.04); g.setTargetAtTime(1, t + 0.9, 0.35);
+    };
+    m.again = function (name, gap, thin) {
+      var t = ctx.currentTime, h = heard[name] || (heard[name] = { t: -99, n: 0 }), dt = t - h.t; if (dt < gap) return 0;
+      h.n = h.n * Math.exp(-dt / 1.2) + 1; h.t = t; m.bend = Math.pow(2, (Math.random() - 0.5) / 18);
+      return Math.max(0.3, 1 / (1 + (thin || 0) * (h.n - 1))) * (0.85 + Math.random() * 0.3);
+    };
+    return m;
   };
   T.low = function () { return root.innerHeight <= 500 && root.innerWidth > root.innerHeight; };
   T.skipHidden = function (scene) {

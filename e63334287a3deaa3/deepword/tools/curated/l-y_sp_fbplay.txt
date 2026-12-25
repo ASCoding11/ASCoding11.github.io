@@ -261,7 +261,6 @@ Underhand pass
 Touch pass
 Spot throw
 Throwaway
-Intentional grounding
 Quarterback spike|clock play
 Quarterback sneak push|brotherly shove
 Victory formation|victory|kneel down
@@ -667,7 +666,6 @@ Scramble drill|scramble
 Quarterback scramble|qb scramble
 Quarterback keeper
 Quarterback slide
-Pass interference|pass interference play
 Pick six|pick-six
 Strip sack
 Scoop and score|scoop-and-score

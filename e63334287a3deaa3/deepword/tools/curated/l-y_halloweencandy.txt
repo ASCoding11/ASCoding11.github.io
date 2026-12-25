@@ -43,3 +43,159 @@ mary janes
 necco wafers
 whatchamacallit
 wax lips
+
+[drop]
+cadbury buttons easter egg
+cadbury caramel egg
+cadbury creme egg
+cadbury creme egg minis
+cadbury mini creme eggs
+cadbury mini eggs dark
+cadbury oreo egg
+cadbury egg n spoon
+cadbury caramel bunny
+candy cane
+bobs candy canes
+spangler candy canes
+chocolate santa
+conversation hearts
+chocolate hearts
+creme egg twisted
+easter egg
+ferrero rocher advent calendar
+ferrero rocher heart
+ferrero rocher tree
+ferrero kinder mini eggs
+haribo christmas mix
+haribo easter mix
+hersheys easter eggs
+hersheys candy cane kisses
+kit kat easter egg
+kit kat bunny
+kit kat santa
+lindt advent calendar
+lindt bunny
+lindt carrot
+lindt gold bunny
+lindt lindor egg
+lindt mini eggs
+lindt reindeer
+lindt santa
+lindt snowman
+maltesers bunny
+mallow eggs
+mars easter egg
+milk chocolate eggs
+milkybar eggs
+milkybar mini eggs
+palmer chocolate bunny
+panoramic sugar egg
+reeses eggs
+reeses hearts
+reeses trees
+reeses bunny
+reeses peanut butter eggs
+reeses pieces eggs
+reeses snowman
+rolo caramel egg
+russell stover heart box
+russell stover marshmallow eggs
+russell stover peanut butter eggs
+snickers egg
+speckled eggs
+szaloncukor
+twix easter egg
+brachs jelly bird eggs
+cinnamon hearts
+cloetta juleskum
+abuelita chocolate
+nestle abuelita
+ibarra chocolate
+swiss miss
+milo
+halls
+halls mentho lyptus
+vicks drops
+fishermans friend
+ricola
+ricola swiss herb drops
+wick blau
+grethers pastilles
+juanola
+la vosgienne
+em eukal
+plastic spider ring
+box of chocolates
+chocolate covered strawberries
+goiabada
+quince cheese
+marrons glaces
+churchkhela
+badem sekeri
+afyon lokumu
+akide sekeri
+ate de morelia
+aruheito
+babelutte
+bergamotes de nancy
+berlingot de carpentras
+berlingots de nantes
+bethmannchen
+bocadillo veleno
+bombay halwa
+betises de cambrai
+cajeta de celaya
+calisson
+camote de puebla
+caramels disigny
+cioccolato di modica
+confetti di sulmona
+coquelicot de nemours
+corne port royal
+dharwad peda
+dodol
+dulces de santa clara
+frankfurter brenten
+geroskipou loukoumi
+haci bekir lokum
+haldirams soan papdi
+karachi halwa
+konigsberger marzipan
+lubecker marzipan
+mathura peda
+mazapan de toledo
+mesir macunu
+mysore pak
+negus de nevers
+niniches de quiberon
+ovos moles de aveiro
+peladillas de alcoy
+pismaniye
+pralines de montargis
+safranbolu lokumu
+sfratto di pitigliano
+sugar painting
+tirunelveli halwa
+torrone
+torrone di benevento
+torrone di cremona
+violettes de toulouse
+yema
+yemas de avila
+yemas de santa teresa
+zaotang
+okchun dang
+baci di cherasco
+debauve et gallais
+charbonnel et walker
+pierre marcolini
+patrick roger
+jean paul hevin
+jacques torres
+wittamer
+teuscher
+michel cluizel
+godiva gold ballotin
+
+[add]
+Heath bar|heath

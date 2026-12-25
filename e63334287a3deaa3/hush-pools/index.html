@@ -3400,13 +3400,13 @@ function updateRings(dt) {
   }
 }
 function placeCamera(dt, me) {
-  const V = G.V; let tx, ty, tz;
+  const V = G.V; let tx, ty, tz, mate = false;
   const down = me && me.st === 2;
   if (down) {
     // watching a teammate who's still up (or yourself)
     const ups = Object.keys(V.pl).filter(u => u !== myUid() && V.pl[u].st === 0 && G.others.get(u) && G.others.get(u).view);
     const u = ups.length ? ups[G.specI % ups.length] : null, o = u ? G.others.get(u).view.g.position : null;
-    if (o) { tx = o.x; ty = o.y + 1.4; tz = o.z; } else { tx = me.dx; ty = me.dy + 1.2; tz = me.dz; }
+    if (o) { mate = true; tx = o.x; ty = o.y + 1.4; tz = o.z; } else { tx = me.dx; ty = me.dy + 1.2; tz = me.dz; }
     G.specName = u ? V.pl[u].n : '';
   } else { const p = G.body; tx = p.x; ty = p.y + (G.crouch ? 1.15 : 1.45); tz = p.z; }
   const cp = Math.cos(G.pitch), fx = -Math.sin(G.yaw) * cp, fy = -Math.sin(G.pitch), fz = Math.cos(G.yaw) * cp;
@@ -3454,6 +3454,9 @@ function placeCamera(dt, me) {
   }
   $('fade').style.opacity = V.ph === 'wipe' ? 0.55 : 0;
   camera.position.set(cx, cy, cz);
+  // a wall right behind you squeezes the camera up against you: your own body steps out of the picture until there's room again
+  const off = Math.hypot(cx - tx, cy - ty, cz - tz); G.camIn = !mate && off < (G.camIn ? 1.35 : 1.15);
+  if (G.camIn && ME) ME.g.visible = false;
   camera.lookAt(cx + fx, cy + fy, cz + fz);
 }
 // How far (0..1) along the line from your head to the camera before it hits something solid.
@@ -3586,7 +3589,7 @@ requestAnimationFrame(t => { last = t; frame(t); });
 // Test hook (automated browsers only)
 // for the Locker: put on what is worn now, and what it needs from the page
 LK.game = { again() { if (ME) { const f = ME.face; dropSwimmer(ME); ME = makeSwimmer(colorOf(myUid()), true, LK.wire()); ME.face = f; if (G.mode !== 'play') ME.g.visible = false; } }, FIG, LAMPU, scene, camera, reduced: REDUCED, myColor: () => colorOf(myUid()), get ME() { return ME; }, get mode() { return G.mode; } };
-if (navigator.webdriver) window.__hp = { poseMonster, G, Net, SAVE: () => SAVE, get S() { return G.S; }, get V() { return G.V; }, get W() { return G.W; }, hostStartRun, enterPlay, toMenu, keys, TUNING, stepPlayer, newBody, camera, renderer, scene, setYaw(y, p) { G.yaw = y; if (p != null) G.pitch = p; },
+if (navigator.webdriver) window.__hp = { poseMonster, G, Net, get ME() { return ME; }, SAVE: () => SAVE, get S() { return G.S; }, get V() { return G.V; }, get W() { return G.W; }, hostStartRun, enterPlay, toMenu, keys, TUNING, stepPlayer, newBody, camera, renderer, scene, setYaw(y, p) { G.yaw = y; if (p != null) G.pitch = p; },
   tp(x, y, z) { const li = G.body.li; G.body = newBody(x, y, z); G.body.li = li; const P = G.S.pl[myUid()]; if (P) { P.x = x; P.y = y; P.z = z; P.has = false; P.unsup = 0; } }, jump() { jumpQ = true; }, useItem, pressE, sel(i) { G.sel = i; }, openParty, openShop, buildLevel,
   hold(on) { G.hold = !!on; }, SET, renderNoiseHelp, predictLanding, landNoise };
 </script>

@@ -31,8 +31,11 @@
        the same strongpoint while they hold one. Hard: `pairs`, they go for a place in twos; `back`, for this many seconds they come back for one they lost;
        `cover`, hurt below hp they get behind something within r metres for t seconds, and come out again. `duel`: their aim one against one, times this (nobody else is
        there to make the difference, so the levels lie further apart; two against two half of it); `hold`: the same for Strongpoints. `dark`: the same in
-       Team Deathmatch at the hamlet on every level: the fights there are further apart, where the player hits less than they do. */
-    mate: { hit: 0.225, react: 1.6 }, worth: 0.195, dark: 0.93, close: [5, 12], away: 25, lonely: 30,
+       Team Deathmatch at the hamlet on every level: the fights there are further apart, where the player hits less than they do.
+       `few`: small teams. Two and three a side with bots beside you, where the other side's aim came down too little (one man short is a bigger share of a small team),
+       and one against one: times this, in Team Deathmatch and in Strongpoints. `crowd`: with `n` of his side on a person already, and nearer than he is, a man looks at that person as if
+       `look` times as far off, so he takes somebody else in sight, and rests `rest` times as long between bursts if there is nobody; not from within `near` metres. */
+    mate: { hit: 0.225, react: 1.6 }, worth: 0.195, few: { 1: [1, 0.65], 2: [0.82, 0.8], 3: [0.9, 0.93] }, crowd: { n: 2, near: 9, look: 1.8, rest: 2.5 }, dark: 0.93, close: [5, 12], away: 25, lonely: 30,
     far: [35, 8],                   // from this many metres their aim falls off faster (to about a third every so many metres more), and they come closer instead of shooting it out
     regen: [6, 14]                  // seconds unhurt before health comes back, and how much a second
   };
@@ -47,7 +50,7 @@
   function awake(L) { play = [false, false]; for (const m of L) { if (m.bot) continue; const a = act.get(m.uid), d = a ? Math.hypot(m.x - a.x, m.z - a.z) : 0, h = m.h || 0; if (!a || a.r !== roundId) act.set(m.uid, { r: roundId, x: m.x, z: m.z, h: h, t: MO.time });
     else if (d > 0.7 || Math.abs(wrap(h - a.h)) > 0.05) { if (d < 8) a.t = MO.time; a.x = m.x; a.z = m.z; a.h = h; } if (MO.time - act.get(m.uid).t < TB.away) play[m.tm] = true; } }
   const lvOf = (b) => { const r = X.round(), n = mans[1 - b.tm]; if (!r || !mans[0] === !mans[1]) return EVEN; if (mans[b.tm]) return TB.mate;
-    const L = TB.level[r.lv] || TB.level[1], S = Math.max(1, r.bt); hard.hit = L.hit * (play[1 - b.tm] ? (Math.min(n, S) + Math.max(0, S - n) * TB.worth) / S : 1); const D0 = S > 2 ? 1 : 1 + (L.duel - 1) / S, D = D0 * (MP.hold && MP.hold.on() ? L.hold : S > 2 && X.map === 'hamlet' ? TB.dark : 1); hard.hit *= D; hard.full = L.hit * D; hard.react = L.react; return hard; };
+    const L = TB.level[r.lv] || TB.level[1], S = Math.max(1, r.bt); hard.hit = L.hit * (play[1 - b.tm] ? (Math.min(n, S) + Math.max(0, S - n) * TB.worth) / S : 1); const D0 = S > 2 ? 1 : 1 + (L.duel - 1) / S, D = D0 * (MP.hold && MP.hold.on() ? L.hold : S > 2 && X.map === 'hamlet' ? TB.dark : 1); hard.hit *= D; if (play[1 - b.tm] && TB.few[S]) hard.hit *= 1 - (1 - TB.few[S][MP.hold && MP.hold.on() ? 1 : 0]) * (S > 1 ? Math.max(0, S - n) / (S - 1) : 1); hard.full = L.hit * D; hard.react = L.react; return hard; };
   B.ways = (b) => { const r = X.round(); return r && b.tm >= 0 && !mans[b.tm] && mans[1 - b.tm] ? TB.level[r.lv] || TB.level[1] : TB.level[1]; };      // (the other side's bots only; the people's own do as on Regular)
   let sentAt = 0, mineT = -1e9, roundId = '';
 
@@ -73,10 +76,12 @@
   function comeIn(b, L) { const p = X.spawnAt(b.tm, L.filter((m) => m.up && m.tm !== b.tm)); b.x = p.x; b.z = p.z; b.y = 0; b.yaw = p.yaw; b.pitch = 0; b.hp = 100; b.up = true; b.life++; b.safeT = X.TV.protect; b.path = null; b.pathT = 0; b.foe = ''; b.seenT = -99; b.hurtT = 9; b.goal = -1; b.hideT = 0; b.hid = 0; }
   const eye = (b) => b.y + (b.low ? 1.1 : 1.6);
   const clear = (b, m) => MO.phys.los(b.x, eye(b), b.z, m.x, m.y + (m.low ? 0.7 : 1.25), m.z);
+  /* he would be one too many on a person: TB.crowd.n of his side are on him already and nearer (all the people on one side, and somebody there playing; not from a few steps away) */
+  const crowd = B.crowd = (b, m, d) => { if (m.bot || mans[b.tm] || !play[1 - b.tm] || d < TB.crowd.near) return false; let n = 0; for (const q of B.list) if (q !== b && q.up && q.tm === b.tm && q.foe === m.uid && Math.hypot(q.x - m.x, q.z - m.z) < d) n++; return n >= TB.crowd.n; };
   /* the one it goes for: the nearest it can see in front of it, or right behind it; it keeps the one it has unless another is much nearer */
   function look(b, L) {
     let best = null, bd = 1e9; for (const m of L) { if (!m.up || m.tm === b.tm) continue; const dx = m.x - b.x, dz = m.z - b.z, d = Math.hypot(dx, dz), off = Math.abs(wrap(Math.atan2(-dx, -dz) - b.yaw));
-      if (d > (X.map === 'hamlet' ? TB.night : TB.see) || (off > 1.25 && d > (m.sp > 4 ? TB.near * 1.6 : TB.near) && b.hurtT > 1.5)) continue; const w = m.uid === b.foe ? d * 0.65 : d; if (w >= bd || !clear(b, m)) continue; best = m; bd = w; }
+      if (d > (X.map === 'hamlet' ? TB.night : TB.see) || (off > 1.25 && d > (m.sp > 4 ? TB.near * 1.6 : TB.near) && b.hurtT > 1.5)) continue; const w = (m.uid === b.foe ? d * 0.65 : d) * (crowd(b, m, d) ? TB.crowd.look : 1); if (w >= bd || !clear(b, m)) continue; best = m; bd = w; }
     if (best) { if (b.foe !== best.uid) { b.foe = best.uid; b.wait = range(TB.react) * lvOf(b).react + (B.ways(b).slow || 0); b.shots = 0; b.fireT = 0; } b.seenX = best.x; b.seenZ = best.z; b.seenT = MO.time; } else b.foe = '';
     return best;
   }
@@ -121,7 +126,7 @@
       b.low = d > 24 && d < TB.far[0] && (b.i & 1) === 1 && b.hurtT > 1; if (b.sideT <= 0) { b.side = R() < 0.4 ? 0 : R() < 0.5 ? -1 : 1; b.sideT = 0.7 + R() * 1.1; }      // it fights on the move: to one side, closer with the Thompson when far
       const f = !b.gun && d > 22 || d > TB.far[0] ? 0.7 : d < 6 ? -0.6 : 0; const E = d > 16 && MP.hold && MP.hold.on() ? MP.hold.pull(b) : null; if (E) { b.low = false; if (!step(b, E.x + E.z * b.side * E.side, E.z - E.x * b.side * E.side, TB.walk * 0.85, dt)) b.side = b.side ? -b.side : 1; }      // (bound for a place that stands empty: he goes on towards it as he shoots)
       else if (!b.low && (b.side || f)) { if (!step(b, dx / d * f - dz / d * b.side * 0.8, dz / d * f + dx / d * b.side * 0.8, TB.walk * 0.7, dt)) b.side = -b.side; }
-      if (b.wait <= 0 && off < 0.16) { if (b.shots <= 0) b.shots = Math.round(range(G.burst)); if (b.fireT <= 0) { if (clear(b, m)) shoot(b, m, d); b.fireT = G.gap; if (--b.shots <= 0) b.wait = range(G.rest); } } if (b.fresh) b.safeT = 0; b.path = null; b.pathT = 0; }
+      if (b.wait <= 0 && off < 0.16) { if (b.shots <= 0) b.shots = Math.round(range(G.burst)); if (b.fireT <= 0) { if (clear(b, m)) shoot(b, m, d); b.fireT = G.gap; if (--b.shots <= 0) b.wait = range(G.rest) * (crowd(b, m, d) ? TB.crowd.rest : 1); } } if (b.fresh) b.safeT = 0; b.path = null; b.pathT = 0; }
     else if (b.hideT > 0 && !(b.path && b.path.length)) { b.low = true; turn(b, Math.atan2(-(b.seenX - b.x), -(b.seenZ - b.z)), dt, 0.6); }
     else if (Y.gaze && !(b.goal >= 0 && MP.hold.pts[b.goal].o !== b.tm) && (b.gazeT -= dt) <= 0 && b.hurtT > 2) { if (b.gazeT < -range([Y.gaze[2], Y.gaze[3]])) b.gazeT = range([Y.gaze[0], Y.gaze[1]]); turn(b, b.yaw + (b.i & 1 ? 0.6 : -0.6), dt, 0.25); }
     else { b.low = false; b.pitch *= 1 - Math.min(1, dt * 4); if (!b.path || !b.path.length || b.pathT <= 0) plan(b, L);

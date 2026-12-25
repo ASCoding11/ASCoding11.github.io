@@ -83,8 +83,6 @@ pressburg
 [lure]
 punxsutawney
 
-[deep]
-
 [gem]
 plovdiv
 paramaribo
@@ -94,7 +92,12 @@ port vila
 puno
 pskov
 
-[add]
-
 [drop]
 budapest
+rize
+relizane
+el bayadh
+iquitos
+morton
+vidnoye
+waukesha

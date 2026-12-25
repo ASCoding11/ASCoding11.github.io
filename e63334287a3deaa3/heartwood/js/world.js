@@ -203,7 +203,7 @@
     function tall(g) { g.traverse(function (o) { if (o.isMesh && !o.material.transparent) o.renderOrder = -2; }); return g; }
     function ghost(p) {
       var ms = []; p.traverse(function (o) { if (o.isMesh && !o.material.transparent) ms.push(o); });
-      ms.forEach(function (o) { var c = new THREE.Mesh(o.geometry, GHOST); c.renderOrder = -1; o.add(c); }); return p;
+      ms.forEach(function (o) { var c = o.isSkinnedMesh ? new THREE.SkinnedMesh(o.geometry, GHOST) : new THREE.Mesh(o.geometry, GHOST); if (o.isSkinnedMesh) { c.bind(o.skeleton, o.bindMatrix); c.boundingSphere = o.boundingSphere; } c.renderOrder = -1; o.add(c); }); return p;
     }
     var ST = {}, theme = null;
     function stationG(k) { var sd = D.STATIONS[k], g = k === 'saw' ? M.sawmill(sd, theme) : M.workshop(sd, theme); scene.add(tall(g)); return g; }
@@ -370,7 +370,8 @@
     var TR = D.TREES.map(function (t, i) {
       var m = tall(M.tree(t.sp, i * 131 + 7)); m.position.set(t.x, 0, t.z); scene.add(m);
       var logs = [];
-      for (var j = 0; j < D.SPECIES[t.sp].logs; j++) { var l = M.item('log', t.sp); var a = j * 2.1 + i; l.position.set(t.x + Math.cos(a) * (0.9 + 0.15 * (j % 2)), 0, t.z + Math.sin(a) * (0.9 + 0.15 * (j % 2))); l.rotation.y = a + 1.2; l.visible = false; scene.add(l); logs.push(l); }
+      // where its logs lie once it is down (take() draws them)
+      for (var j = 0; j < D.SPECIES[t.sp].logs; j++) { var a = j * 2.1 + i; logs.push({ position: new THREE.Vector3(t.x + Math.cos(a) * (0.9 + 0.15 * (j % 2)), 0, t.z + Math.sin(a) * (0.9 + 0.15 * (j % 2))), rotation: new THREE.Euler(0, a + 1.2, 0) }); }
       return { m: m, logs: logs, st: -1, fall: 0, fallDir: 0, shake: 0, pop: 1, sap: 0, wa: 0, wv: 0, wdir: 0, squash: 0, dmg: 0 };
     });
 
@@ -427,7 +428,7 @@
       fork: { shirt: '#ffd23f', stripe: '#d9a90a', pants: '#2b2d42', hat: '#3f8cff', hatKind: 'cap', beard: '#5a3a1e', skin: '#d79a6b', axe: false },
       boss: { shirt: '#ffffff', plaid: false, pants: '#3c4b6b', hat: '#e8453c', hatKind: 'hard', beard: '#8a8a8a', skin: '#efb88a', axe: false, clip: true }
     };
-    var player = ghost(M.person(LOOK.player)); scene.add(player); // same size as helpers and customers
+    var player = ghost(M.person(LOOK.player, true)); scene.add(player); // same size as helpers and customers
     var people = [];   // helpers, by index in core.H
     // someone leaves for good: off the scene, and their shape goes to the next one built like them (folk.js)
     function gone(m, driver) { scene.remove(m); M.refold(m); if (driver) M.refold(driver); }
@@ -448,7 +449,7 @@
     var petG = null, petP = { x: 0, z: 0, yaw: 0, far: 0 };
     function setLooks(w) {
       w = w || {};
-      scene.remove(player); M.refold(player); player = ghost(M.person(w.worker || LOOK.player)); scene.add(player); W.player = player; setGold(gold);
+      scene.remove(player); M.refold(player); player = ghost(M.person(w.worker || LOOK.player, true)); scene.add(player); W.player = player; setGold(gold);
       if (petG) { scene.remove(petG); M.drop(petG); petG = null; }
       if (w.pet) { petG = M.pet(w.pet); petP.x = pv.x - 1.1; petP.z = pv.z + 0.7; petP.yaw = 0; scene.add(petG); }
       if (theme !== (w.theme || null)) {
@@ -476,16 +477,32 @@
     }
 
     // ---------------------------------------------------------------- items: stacks and things in the air
-    // one pool per item and wood ('plank|oak'); a wood is read from an item's value
-    var pool = {}, used = {}, spOf = core.spOf;
+    // Asked for afresh every frame: take(kind, wood) gives a place ({ position, rotation, scale }) to put one at, and drawItems()
+    // draws all of a kind and wood together, however many there are, leaving out the ones out of sight. A wood is read from an
+    // item's value
+    var heaps = {}, spOf = core.spOf;
     function take(k, sp) {
-      var key = k + '|' + (sp || 'pine'), arr = pool[key] || (pool[key] = []);
-      if (!used[key]) used[key] = 0;
-      if (used[key] >= arr.length) { var m = M.item(k, sp || 'pine'); scene.add(m); arr.push(m); }
-      var it = arr[used[key]++]; it.visible = true; return it;
+      var key = k + '|' + (sp || 'pine'), h = heaps[key] || (heaps[key] = { of: M.item(k, sp || 'pine'), at: [], used: 0, m: null });
+      if (h.used >= h.at.length) h.at.push({ position: new THREE.Vector3(), rotation: new THREE.Euler(), scale: 1 });
+      var it = h.at[h.used++]; it.scale = 1; return it;
     }
-    function resetPool() { for (var k in pool) used[k] = 0; }
-    function hidePool() { for (var k in pool) for (var i = used[k]; i < pool[k].length; i++) pool[k][i].visible = false; }
+    function resetPool() { for (var k in heaps) heaps[k].used = 0; }
+    var iM = new THREE.Matrix4(), iQ = new THREE.Quaternion(), iS = new THREE.Vector3(), sight = new THREE.Frustum(), ball = new THREE.Sphere();
+    function drawItems() {
+      camera.updateMatrixWorld(); sight.setFromProjectionMatrix(iM.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
+      for (var k in heaps) {
+        var h = heaps[k], n = 0, m = h.m;
+        if (h.used > (m ? m.instanceMatrix.count : 0)) {
+          if (m) { scene.remove(m); m.dispose(); }
+          m = h.m = new THREE.InstancedMesh(h.of.geometry, h.of.material, Math.max(16, h.used * 2)); m.castShadow = h.of.castShadow; m.receiveShadow = h.of.receiveShadow; m.frustumCulled = false; scene.add(m);
+        }
+        for (var i = 0; i < h.used; i++) {
+          var it = h.at[i]; ball.center.copy(it.position); ball.radius = 1 + it.position.y;   // (and its shadow)
+          if (sight.intersectsSphere(ball)) m.setMatrixAt(n++, iM.compose(it.position, iQ.setFromEuler(it.rotation), iS.setScalar(it.scale)));
+        }
+        if (m) { m.count = n; m.visible = n > 0; if (n) m.instanceMatrix.needsUpdate = true; }
+      }
+    }
     var flights = [];  // { k, from: Vector3, to: fn() -> Vector3, t, dur, holder, arc, spin, onEnd }
     var inbound = {};  // items still flying to a holder ('p' or helper index): not drawn on its stack yet
     function holderKey(who) { return who < 0 ? 'p' : String(who); }
@@ -877,9 +894,9 @@
       for (var ti = 0; ti < TR.length; ti++) {
         var tr = TR[ti], ts = s.trees[ti], def = D.TREES[ti], on = core.treeOn(ti), u = tr.m.userData;
         var areaLocked = !core.areaOpen(def.a);
-        if (!on && !areaLocked) { tr.m.visible = false; tr.logs.forEach(function (l) { l.visible = false; }); continue; }
+        if (!on && !areaLocked) { tr.m.visible = false; continue; }
         tr.m.visible = true;
-        if (areaLocked) { u.fell.visible = true; u.fell.rotation.set(0, 0, 0); u.stump.visible = u.stumpTop.visible = false; u.fell.scale.setScalar(1); tr.logs.forEach(function (l) { l.visible = false; }); continue; }
+        if (areaLocked) { u.fell.visible = true; u.fell.rotation.set(0, 0, 0); u.stump.visible = u.stumpTop.visible = false; u.fell.scale.setScalar(1); continue; }
         var local = tr.fallDir - tr.m.rotation.y;
         if (ts.st === 0) {
           u.fell.visible = true; u.stump.visible = u.stumpTop.visible = false; tr.fall = 0;
@@ -926,10 +943,9 @@
         var nLogs = ts.st === 1 && tr.fall >= 1.35 ? ts.left : 0;
         if (ts.st === 1 && tr.fall === 0) nLogs = ts.left;   // fallen before this page drew it
         if (tr.logPop != null && tr.logPop < 1) tr.logPop = Math.min(1, tr.logPop + dt * 2.5);
-        for (var lp = 0; lp < tr.logs.length; lp++) { var lk = tr.logPop == null ? 1 : Math.max(0, Math.min(1, tr.logPop * 2.2 - lp * 0.3)); tr.logs[lp].scale.setScalar(lk < 1 ? Math.max(0.01, back(lk)) : 1); }
-        for (var li = 0; li < tr.logs.length; li++) {
-          tr.logs[li].visible = li < nLogs && !ts.g;
-          if (li < nLogs && ts.g) { var gl0 = take('log', 'golden'); gl0.position.copy(tr.logs[li].position); gl0.rotation.set(0, tr.logs[li].rotation.y, 0); }
+        for (var li = 0; li < Math.min(nLogs, tr.logs.length); li++) {
+          var lg0 = take('log', ts.g ? 'golden' : def.sp), lk = tr.logPop == null ? 1 : Math.max(0, Math.min(1, tr.logPop * 2.2 - li * 0.3));
+          lg0.position.copy(tr.logs[li].position); lg0.rotation.copy(tr.logs[li].rotation); if (lk < 1) lg0.scale = Math.max(0.01, back(lk));
         }
       }
 
@@ -1053,7 +1069,6 @@
       }
       // helpers that left (a Legacy restart) leave no inbound counts behind
       if (!flights.length) inbound = {};
-      hidePool();
 
       // particles
       var n = 0;
@@ -1092,6 +1107,7 @@
         camera.position.x += (Math.sin(t * 41) + Math.sin(t * 67 + 1.3)) * 0.5 * sh; camera.position.y += (Math.sin(t * 53 + 2.1) + Math.sin(t * 79 + 0.4)) * 0.5 * sh;
       }
       camera.lookAt(lookX, 0, lookZ);
+      drawItems();
       // the sun's shadow box follows you
       sun.position.set(lookX + 14, 30, lookZ + 10); sun.target.position.set(lookX, 0, lookZ); sun.target.updateMatrixWorld();
       streamTex.offset.x += dt * 0.015;

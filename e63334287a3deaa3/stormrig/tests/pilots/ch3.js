@@ -1,6 +1,6 @@
 // A test player for chapter 3: flies the lights, the targets and the storm (page script, loaded by ../whole.js after ace.js).
 (function(){var M=SR.M,v=new THREE.Vector3(),t=0,sp=0,hold=0;window.Pil={log:[],mode:'',ev:[]};['stormCatch','sonic','target','wreck','ko','playerDown','beamStart','volley'].forEach(function(n){SR.on(n,function(){Pil.ev.push(n+'@'+SR.G.time.toFixed(1));});});
-window.__bot=function(dt){var P=SR.G.player,G=SR.G,f={};t+=dt;if(Pil.skip&&G.cine&&!SR.Build.cur)f.jump=1;if(!P||P.kind!=='bird'||P.dead||G.cine||P.frozen){SR.In.fake=f;return;}
+window.__bot=function(dt){var P=SR.G.player,G=SR.G,f={};t+=dt;Bot.next(f,Pil.skip);if(!P||P.kind!=='bird'||P.dead||G.cine||P.frozen){SR.In.fake=f;return;}
  var g=SR.Hud.goalText||'',m=SR.Hud.marks.goal,p=m?(typeof m.pos==='function'?m.pos():m.pos):null,foes=G.foes.filter(function(q){return q.alive&&!q.ghost;});
  function look(p,k){v.subVectors(p,P.cpos);var L=v.length();SR.Cam.yaw=M.dampAngle(SR.Cam.yaw,Math.atan2(v.x,v.z),k||6,dt);SR.Cam.pitch=M.damp(SR.Cam.pitch,Math.asin(M.clamp(v.y/L,-1,1)),k||6,dt);return Math.abs(M.wrap(Math.atan2(v.x,v.z)-SR.Cam.yaw))+Math.abs(Math.asin(v.y/L)-SR.Cam.pitch);}
  function clear(p){var q=v.subVectors(p,P.cpos),L=q.length();q.divideScalar(L);return !SR.W.ray(P.cpos.x,P.cpos.y,P.cpos.z,q.x,q.y,q.z,Math.max(1,L-24),{noWater:true});}

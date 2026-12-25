@@ -39,3 +39,7 @@ Marlin
 Pine marten
 Sculpin
 Merlin
+
+[drop]
+porcupine
+wolverine

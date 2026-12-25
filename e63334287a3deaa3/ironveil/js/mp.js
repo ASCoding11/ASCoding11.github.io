@@ -145,13 +145,16 @@
 
   /* where each side comes in: open ground at its end of the map that you can walk to the crossroads from (worked out once) */
   const SP = [[], []], NEAR = [[], []];      // (NEAR: 65 to 110 m apart, for a small match)
+  /* which way you look as you come in: along the way to the middle, at the furthest point of its first 14 m or so that you can see. Until 25 December 2026 it was straight at the
+     middle, whatever stood between: one start in eight by day, and nearly one in five at the hamlet, had a hedge or a wall within 10 m of your face, and in one in eleven leaves or a wall filled over half the picture */
+  function wayOut(x, z, path) { let at = null, len = 0, px = x, pz = z; for (const q of path) { len += Math.hypot(q.x - px, q.z - pz); px = q.x; pz = q.z; if (len > 3 && MO.phys.los(x, 1.6, z, q.x, 1.4, q.z)) at = q; if (len > 14 && at) break; } return at ? Math.atan2(x - at.x, z - at.z) : undefined; }
   function findSpawns() {
     const Ph = MO.phys, mid = MAPS[MAP].mid, zone = MAPS[MAP].zone;
     for (let i = 0; i < 4; i++) { const z = zone[i], to = i < 2 ? SP[i] : NEAR[i - 2];
       for (let x = z[0]; x <= z[1]; x += 4) for (let zz = z[2]; zz <= z[3]; zz += 4) {
         if (!Ph.walkable(x, zz) || Ph.blocked(x, 0, zz, 0.5, 1.8) || Ph.floor(x, 0, zz, 0.2) > 0.3) continue;
         const p = Ph.path(x, zz, mid[0], mid[1]), e = p && p[p.length - 1]; if (!e || Math.hypot(e.x - mid[0], e.z - mid[1]) > 3) continue;
-        to.push({ x: x, z: zz }); } }
+        const yaw = wayOut(x, zz, p); if (yaw !== undefined) to.push({ x: x, z: zz, yaw: yaw }); } }      // (so hemmed in that you can't see 3 m of the way: 9 places in 397 by day)
     // a start place that can see any start place of the other side is no use: at the start nobody knows where the others come in. The pairs
     // that see each other are broken up by dropping the place that sees most, one at a time (never below six a side).
     for (const S of [SP, NEAR]) { const sees = (p, q) => MO.phys.los(p.x, 1.65, p.z, q.x, 1.0, q.z) || MO.phys.los(q.x, 1.65, q.z, p.x, 1.0, p.z);
@@ -177,7 +180,7 @@
     return place(c[Math.floor(Math.random() * Math.min(3, c.length))].p);
   }
   function place(p) {
-    return { x: p.x + (Math.random() - 0.5), z: p.z + (Math.random() - 0.5), yaw: Math.atan2(p.x - MAPS[MAP].mid[0], p.z - MAPS[MAP].mid[1]) };
+    return { x: p.x + (Math.random() - 0.5), z: p.z + (Math.random() - 0.5), yaw: p.yaw !== undefined ? p.yaw : Math.atan2(p.x - MAPS[MAP].mid[0], p.z - MAPS[MAP].mid[1]) };
   }
 
   /* ------------------------------------------------------------------ the room (Firebase's API; the relay behind it) */
@@ -745,7 +748,7 @@ svg.rk{width:18px;height:18px;flex:none;vertical-align:-4px;fill:none;stroke:var
 #mp-dead span{display:block;margin-top:6px;font-family:var(--f-ui);font-weight:500;font-size:16px;letter-spacing:.2em;text-transform:uppercase}
 #mp-dead em{display:block;margin-top:6px;font-style:normal;font-family:var(--f-text);font-weight:600;font-size:16px;color:var(--ink)}#mp-dead em:empty{display:none}#hud:has(#h-map.on) #mp-dead{opacity:0}
 @media (orientation:portrait){body.mp.touch #intro{align-items:flex-start;padding:calc(var(--gt) + 192px) var(--gr) 0 var(--gl)}}
-@media (max-height:460px){body.mp.touch #intro div{max-width:46vw}}
+@media (max-height:460px){body.mp.touch #intro div{max-width:46vw}}@media (max-height:460px) and (max-width:700px) and (orientation:landscape){body.mp.touch #intro div{max-width:calc(96vw - var(--gl) - var(--gr) - 320px)}}
 #hud:has(#mp-dead.on) .h-dmg{display:none}body.mp-day #compass{background:linear-gradient(90deg,transparent,rgba(9,11,13,.5) 25%,rgba(9,11,13,.5) 75%,transparent) top/100% 28px no-repeat}body.mp-day #mp-score i{color:var(--ink);background:var(--plate);text-shadow:none}body.mp:not(.touch) #intro{padding-bottom:calc(var(--gb) + 200px)}
 #mp-safe{position:absolute;left:50%;top:calc(var(--gt) + 64px);transform:translateX(-50%);font-family:var(--f-ui);font-weight:500;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#a9d6ff;opacity:0;transition:opacity .2s;white-space:nowrap}#mp-safe.on{opacity:1}
 #mp-board{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(620px,86vw);background:var(--solid);border:1px solid var(--line);padding:14px 16px 16px;display:none;text-shadow:none}#mp-board.on{display:block}

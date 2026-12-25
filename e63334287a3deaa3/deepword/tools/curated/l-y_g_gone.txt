@@ -39,3 +39,133 @@ Songhai Empire
 Khmer Empire
 Kingdom of Kush
 Phoenicia
+
+[drop]
+korcula
+kalymnos
+folegandros
+symi
+kythnos
+halki
+kimolos
+makronisos
+stari grad
+encampment of al marj
+peoples committee of north korea
+coalition provisional authority
+united states army military government in korea
+achomi people
+paestum
+philippi
+amphipolis
+chalcedon
+apollonia
+xanthos
+aphrodisias
+selinunte
+perge
+plataea
+stageira
+priene
+naucratis
+sybaris
+abydos
+knidos
+phocaea
+aspendos
+himera
+mantineia
+klazomenai
+assos
+thespiae
+colophon
+smyrna
+olynthus
+teos
+tegea
+olbia
+ancient abdera
+tindari
+kamarina
+empuries
+phaselis
+potidaea
+metapontum
+magnesia on the maeander
+heraclea minoa
+helike
+megara hyblaea
+lampsacus
+sestos
+thurii
+histria
+mieza
+phlius
+tyras
+kaunos
+kyparissia
+aegospotami
+erythrae
+kameiros
+cyme
+perinthus
+myus
+abae
+toroni
+apamea
+german east africa
+ruanda urundi
+south west africa
+kamerun
+anglo egyptian sudan
+british somaliland
+spanish sahara
+british togoland
+british cameroons
+british north borneo
+french togoland
+french cameroons
+new hebrides
+italian eritrea
+british malaya
+malayan union
+dutch brazil
+dutch gold coast
+british rule in myanmar
+company rule in india
+north east state of somalia
+democratic kampuchea
+mali federation
+senegambia confederation
+baathist syria
+baathist iraq
+great socialist peoples libyan arab jamahiriya
+estado novo
+west pakistan
+united states of indonesia
+sao eastern slavonia
+hatay state
+maakhir
+north ingria
+makhnovshchina
+ukrainian state
+carpatho ukraine
+syrian federation
+all palestine government
+provisional government of western thrace
+wang jingwei regime
+mengjiang
+beiyang government
+quisling regime
+polish underground state
+centrocaspian dictatorship
+western togoland
+alawite state
+jabal druze
+
+[add]
+Mayan Empire|maya|mayan
+Songhai Empire|songhai
+Indus Valley Civilization|indus valley
+Ottoman Empire|ottoman|the ottomans
+Zulu Kingdom|zulu

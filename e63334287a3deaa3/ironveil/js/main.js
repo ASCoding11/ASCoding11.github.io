@@ -59,7 +59,7 @@
         MO.hud.show(true); MO.input.active = true; MO.input.lock(); };
       // a fresh start opens with the mission's film the first time (cine.js): the world is ready behind it, and it ends at your own eyes
       const f = !fromCp && !noCine && MO.cine ? MO.cine.wanted(MO.missions.current, film) : null;
-      if (f) { M.state = 'cine'; MO.hud.show(false); MO.input.active = false; MO.input.lock();
+      if (f) { M.state = 'cine'; $('intro').classList.remove('on'); MO.hud.show(false); MO.input.active = false; MO.input.lock();
         MO.cine.play(f, () => { if (M.state !== 'cine') return; MO.player.reset(MO.level.spawn); MO.R.hideWeapon = false; start(); last = performance.now();
           if (MO.cine.lostMouse) setTimeout(() => { if ((M.state === 'play' || M.state === 'intro') && !MO.input.locked) pause(true); }, 300); }); }
       else start();

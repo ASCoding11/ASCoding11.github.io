@@ -81,7 +81,6 @@ mite
 cavy
 degu
 zebu
-lama
 oxen
 tegu
 trex
@@ -121,3 +120,4 @@ blue parrotfish
 tiger
 whale
 krill
+llama

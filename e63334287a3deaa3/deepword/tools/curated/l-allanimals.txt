@@ -3144,3 +3144,4 @@ foal|fole
 hare|hair
 king snake|kign snake
 king vulture|king vulcher
+silver dollar|silver dollar fish

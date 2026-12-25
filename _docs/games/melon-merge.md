@@ -13,8 +13,9 @@ has no DOM in it: world units with the jar 520 × 720, a fixed 1/120 s step with
 impulses with friction and rolling, bounce only on a contact's first touch (so piles can't pump themselves up), then
 4 position-correction passes (heavier fruit move less) and wall clamps; change `RADII` and the jar size together,
 since the danger line and drop height are measured against them. Only the best score is saved, in this browser under
-`melon-merge:best` (also `melon-merge:mute` and `melon-merge:faces`); a game in progress isn't saved. Keys are
-rebindable through `keybinds.js` (`keybinds:melon-merge`). Calls `BackRoomStats.max('score', …)` at game over and
+`melon-merge:best` (also `melon-merge:mute` and `melon-merge:faces`); a game in progress isn't saved, but its
+score counts for the best at game over, on Start over and on leaving the page (`saveBest`, which never writes a lower one). Keys are
+rebindable through `keybinds.js` (`keybinds:melon-merge`). Calls `BackRoomStats.max('score', …)` in `saveBest` and
 `BackRoomStats.add('melons', 1)` for each watermelon; `leaderboard.js` needs entries for those if they should show
 on the leaderboards.
 

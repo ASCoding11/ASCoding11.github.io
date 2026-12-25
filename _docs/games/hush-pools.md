@@ -50,7 +50,8 @@ exactly `TUNING.edgeMargin` wide and a worn, cleaner middle. The water (`WATER`)
 glints and, now and then, something pale under the surface (off with Reduced motion); light cones fall from working
 panels (`CONE_MAT`, off on Low graphics, fading when the camera is close so they never wash over the screen). The
 dressing (pipes, ladders, lifebuoys, broken tile, rubbish on the water) is a few instanced meshes seeded from the
-difficulty, the same in every browser. Ambience adds far-off clanks and pipe groans, never anything that sounds like
+difficulty, the same in every browser. The camera stays in front of walls and pillars (`camFree`); closer to you than
+about 1.15 m your own swimmer isn't drawn until it is 1.35 m away again (`G.camIn`), or it would fill the screen. Ambience adds far-off clanks and pipe groans, never anything that sounds like
 a splash. Players hop between floating tiles across nine big, misty halls of knee-deep water while one tall, blind,
 very fast monster hunts them **by sound only**. The water is shallow (you wade, slowly and noisily, and can always
 jump back out; nobody drowns), and the mist (`FOG_NEAR`/`FOG_FAR` in the renderer, about 15 m in the halls, clear in

@@ -136,7 +136,6 @@ Papas fritas
 Potato chips
 Kettle chips
 Crisps
-Pringles
 Potato sticks
 Pommes souffles|souffle potatoes
 Straw potatoes|pommes paille
@@ -160,19 +159,12 @@ Rumbledethumps
 Stovies
 Tattie scones
 Potato farls
-Potato rolls
 Gnocchi
-Pierogi|pierogies
 Knish
-Samosa
-Aloo gobi
-Aloo paratha
 Aloo tikki
-Batata vada
 Masala dosa potatoes|masala potato
 Dum aloo
 Jeera aloo
-Aloo matar
 Aloo chaat
 Saag aloo
 Potato curry
@@ -186,12 +178,6 @@ Tartiflette
 Potato kugel|kugel
 German potato salad
 Potato salad
-Vichyssoise
-Leek and potato soup|potato leek soup
-Shepherd's pie
-Cottage pie
-Hachis parmentier
-Fish and chips
 Stuffed potatoes
 Potato gratin
 Potato galette
@@ -207,11 +193,9 @@ Potato dumplings
 Kartoffelknodel
 Kroppkakor
 Cepelinai
-Kluski
 Halusky
 Draniki
 Placki ziemniaczane
-Potato babka
 Kartoffelpuffer
 Reibekuchen
 Hutspot
@@ -225,9 +209,6 @@ Truffade
 Pommes sautees
 Papas chorreadas
 Salchipapas
-Ajiaco
-Locro de papa
-Nikujaga
 Korokke
 Japanese potato salad
 Gamja jorim
@@ -235,7 +216,6 @@ Batata harra
 Maakouda
 Irio
 Mukimo
-Chips mayai
 Gatto di patate
 Patate al forno
 Patatas revolconas
@@ -245,7 +225,6 @@ Tater tot hotdish|hotdish
 Jojo potatoes|jojos
 Potato boats
 Chili baked potato
-Corned beef hash
 Red flannel hash
 Potato hash
 Tater
@@ -259,7 +238,6 @@ Herb roasted potatoes
 Ranch roasted potatoes
 Cajun potatoes
 Taco potatoes
-Pizza potatoes
 Baked sweet potato
 Mashed sweet potatoes
 Sweet potato casserole
@@ -270,20 +248,8 @@ Sweet potato chips
 Purple sweet potato
 Okinawan potato
 Hasselback sweet potato
-Potato bun
-Potato starch
 Potato flakes
-Potato flour
-Potato candy
-Potato doughnut|spudnut
-Potato pizza
-Potato tacos|tacos de papa
 Papas con chorizo
-Potato burrito
-Potato enchiladas
-Potato quesadilla
-Potato frittata
-Potato omelette
 Breakfast hash
 Hash brown casserole
 Cheesy hash browns
@@ -297,20 +263,10 @@ Ribbon fries
 Curly potato
 Potato spirals
 Potato chips homemade
-Salt and vinegar chips
-Barbecue chips
-Sour cream and onion chips
-Ruffles
-Lay's|lays
 Kettle cooked chips
 Baked chips
 Wavy chips
 Potato crisps
-Prawn cocktail crisps
-Cheese and onion crisps
-Hula hoops
-Walkers crisps
-Tayto
 Hand cut chips
 Chunky chips
 Chip shop chips
@@ -327,8 +283,6 @@ Potato crowns|crispy crowns
 Tater tot casserole
 Potato puffs frozen
 Golden crinkles
-Ore-Ida
-McCain
 Seasoned curly fries
 Steak cut fries
 Thick cut fries
@@ -412,3 +366,31 @@ Norchip potato
 Monona potato
 Ontario potato
 Rio Grande Russet potato
+golden|yellow
+
+[drop]
+caldo de res with potatoes
+carne guisada with potatoes
+chicken and potatoes
+corned beef and potatoes
+dakgalbi with potatoes
+kleftiko with potatoes
+kofta and potatoes
+koikeya pride potato
+lecso with potatoes
+meat and potatoes
+mister potato
+new england clam chowder
+picadillo with potatoes
+pirozhki with potatoes
+pot roast and potatoes
+psito with potatoes
+rocoto relleno with potatoes
+shakshuka with potatoes
+steak and potatoes
+syrniki with potatoes
+tagine with potatoes
+saltibarsciai with potatoes
+hotteok potato
+potato onion
+raclette with potatoes

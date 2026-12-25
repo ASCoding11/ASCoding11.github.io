@@ -57,7 +57,11 @@ board with someone, but a board picked by hand on the page stays even when empty
 if you're further down, your own row after a gap; your row is highlighted with a "You" tag (you are the account
 party.js signs in with, or the one stats.js last published under). The choice of board (and Slipstream track) is
 remembered in the browser (`lb:view`, `{g, b, t}`). It reads nothing until the section is near the screen (or a
-board is picked), then reads `rooms/lb-all/players` once; Refresh reads it again (at most every 8 seconds). One
+board is picked), then reads `rooms/lb-all/players` once; Refresh reads it again (at most every 8 seconds). That read downloads
+everyone's nodes and grows with every player, so `nodes()` keeps the last one on the device (Cache Storage `lb-nodes`, without
+`ge` and `ac`) and every page and game panel uses it for 5 minutes (`FRESH`) instead of downloading again, with only the
+player's own node read fresh so a new best shows at once. Refresh always downloads (`_tests/boards-copy.test.js`). A smaller
+summary for everyone would need new database rules or a server that writes it. One
 exception, for the **"#1 all time" / "#1 this week" tags** that miles.js puts by the tier badge of whoever is first
 on the Miles board (see miles.js): when a tier badge is drawn anywhere on the page and miles.js has no answer newer
 than 15 minutes, it calls `BackRoomBoards.readTops()`, which makes this same read early; the section then uses it as

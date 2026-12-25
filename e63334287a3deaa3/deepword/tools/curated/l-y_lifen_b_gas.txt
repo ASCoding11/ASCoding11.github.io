@@ -35,6 +35,26 @@ Phillips 66
 Casey's
 Conoco
 --- 30
+Coca-Cola
+Pepsi
+Red Bull
+Monster Energy
+Gatorade
+Mountain Dew
+Dr Pepper
+Sprite
+Doritos
+Lay's
+Cheetos
+Pringles
+Takis
+Snickers
+M&M's
+Skittles
+Kit Kat
+Slurpee
+Slim Jim
+Hershey's
 
 [lure]
 Cumberland Farms

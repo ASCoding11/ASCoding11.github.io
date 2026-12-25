@@ -92,7 +92,8 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
     - `race.js`: checkpoint time trials with a countdown, gates and a ghost of your best lap.
     - `audio.js`: engine, sound effects (including a coin that rises in pitch with the combo, a fanfare, gift and
       lucky jingles) and the music, all made in code: three short loops written as note lists (`A.LOOPS`), two that
-      take turns in the garage and a quicker one while you drive (`A.drive`), changing over only on a bar line.
+      take turns in the garage and a quicker one while you drive (`A.drive`), changing over only on a bar line. It all goes through the shared mixer
+      (`T.mix`, `_docs/site/tycoon.md`).
     - `looks.js`: the 14 looks (5 outfits, 5 pets, 4 garage colours), the items of `../shop/catalog/gearhead.js`,
       not on sale yet. Ridge Finisher Garage means "finished the Ridge Circuit", so it is in no drop (`hid`) and
       shows only to a player who had earned it. Fetched only for a player who may see them (Looks under Tycoon
@@ -565,6 +566,11 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
     set.
   - Upright, the opening camera sits further back (14.5 m) so the first pad's price card is in view, and the race
     clock sits below the Register chip.
+  - **Pictures and text on a computer.** The little pictures are drawn (`../tycoon-icons.js`, notes in
+    `_docs/site/tycoon-icons.md`): the texts hold emoji and `pic()` in `game.js` swaps them. With a mouse and 1100 × 600 or
+    more, the HUD text is 16 px (the menu buttons from 1400 px wide; the marks on the ad button are smaller), the cards are
+    a fifth larger (`zoom`), and the goal box leaves the middle for a wider place when the menu buttons leave it under 440 px.
+    "+$" at one place adds up while the last one is still low (`pay`); all pops have a dark edge and stay on the screen.
   - Checked upright from 412 x 785 down to 320 x 460 (what Safari leaves of an iPhone SE) and sideways from 932 x 382
     down to 568 x 268 with nothing overlapping, on foot and driving (the Reset button sits a little higher so it
     clears Gas). "Sideways" is wider than high and at most 500 px high, never the height alone. The panel's tabs wrap

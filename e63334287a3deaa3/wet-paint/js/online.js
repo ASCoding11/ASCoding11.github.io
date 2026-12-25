@@ -31,7 +31,7 @@
   'use strict';
   if (window.WP_LOCKED || !window.WP || !window.WP.museum) return;
   var WP = window.WP, N = WP.net, M = WP.museum, MAP = WP.MAP, L = window.BackRoomLang, job = M.job, crowd = M.crowd, pos = M.pos, PI = Math.PI;
-  var WRONG = 3, LOCK = 8, RUN = 3.7, SHUTS = [0, 480, 420, 360, 360, 330, 300, 300], SOON = 9000, VISITORS = 40, START = 30, QUIET = 45, ANIMS = [null, 'sketch', 'kneel', 'reach', 'caught', 'cheer'];
+  var WRONG = 3, LOCK = 8, RUN = 4.07, SHUTS = [0, 480, 420, 360, 360, 330, 300, 300], SOON = 9000, VISITORS = 40, START = 30, QUIET = 45, ANIMS = [null, 'sketch', 'kneel', 'reach', 'caught', 'cheer'];
   var $ = function (id) { return document.getElementById(id); };
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }

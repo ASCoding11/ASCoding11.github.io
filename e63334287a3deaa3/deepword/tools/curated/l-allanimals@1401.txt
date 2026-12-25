@@ -35,3 +35,4 @@ Annelid
 
 [drop]
 kinglet
+centipede

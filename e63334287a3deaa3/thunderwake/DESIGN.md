@@ -148,6 +148,7 @@ All the numbers live in `TW.TUNING` in `js/core.js`; these are the intentions.
 | **Charge blow, drop blow** | A strike from a run, and one in the air | |
 | **Finish** | A beaten giant goes down on its knees. Use, beside it: one big blow, some health and half as much silver again. A pinned one can be finished too. Never a story giant | |
 | **Last-moment dodge** | Time slows, the hammer drinks a little charge | |
+| **Leap away** | Jump while pulling back: low and long, still facing what is in front, and the keys bend it in the air. Shorter with something heavy in the hand | 4 m, 5 m with empty hands |
 | **A run of blows** | Blows without being hit count up; every ten pay charge | |
 | **Belt** | Double strength for a few seconds. The ground minds | 8 s, x2 damage, no flinching, fills in about 90 s of fighting |
 | **Chariot** | Two animals who each want to go another way. Loose when slow, straight when fast | 24 to 58 m/s |

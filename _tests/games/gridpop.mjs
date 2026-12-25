@@ -35,6 +35,14 @@ export default {
       await t.eval(() => localStorage.setItem('gridpop:best', '90')); await t.load(true); await lose(t); t.same([await t.text('#finScore'), await t.text('#finBest'), await t.seen('#newBest')], ['401', '401', true], 'score, best and “new best” on the end card');
       await t.load(true); t.same([await t.text('#score'), await t.text('#best')], ['0', '401'], 'score and best after opening the game again');
     },
+    'the Leaderboard buttons never lie over the key hint, and the board opens from the end card': async t => {
+      const shut = async () => { await t.needs(() => document.querySelector('.lbd-modal')?.getClientRects().length, 4000, 'the Leaderboard did not open'); await t.press('.lbd-modal .lbd-top > button:last-child'); };
+      if (await t.seen('#helpGo')) await t.press('#helpGo'); await t.run(9000); // they used to come back to the corner after 8 quiet seconds
+      t.same(await t.eval(() => { const box = e => e.getBoundingClientRect(), on = [...document.querySelectorAll('[id^="brlb"]')].map(box).filter(r => r.width); return ['kbhint', 'bar', 'scorebox'].filter(id => { const a = box(document.getElementById(id)); return on.some(b => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom); }); }), [], 'covered by the Leaderboard buttons');
+      if (!t.touch) { await t.press('#lbBtn'); await shut(); }
+      await t.press('#pauseBtn'); await t.press('#pauseOv #brlb-ranked button:nth-child(2)'); t.same(await t.eval(() => localStorage['ranked:v1']), '{"gridpop":0}', 'the choice after pressing Unranked in the pause card'); await t.press('#pauseOv #brlb-ranked button:nth-child(1)'); await t.press('#resumeBtn');
+      await lose(t); await t.press('#overBoard'); await shut(); t.check(await t.seen('#againBtn'), 'the end card is gone after closing the Leaderboard');
+    },
   },
   breaks: [
     { name: 'lines give half', find: 'n>0?5*n*(n+1):0', put: 'n>0?5*n:0', test: 'a full row and column go together, and a second clear soon after counts double' },
@@ -43,6 +51,8 @@ export default {
     { name: 'pieces go on top of others', find: 'if(board[(r+k[i])*N+c+k[i+1]])return false;', put: '', test: 'a piece dropped where it does not fit goes back' },
     { name: 'the game never ends', find: 'const over=!anyFits(st);', put: 'const over=false;', test: 'when nothing left fits it is over, and the best is kept' },
     { name: 'the best is not kept', find: 'function writeBest(){', put: 'function writeBest(){return;', test: 'when nothing left fits it is over, and the best is kept' },
+    { name: 'the Leaderboard buttons float in the corner', find: ' data-board-in="#pauseOv .panel"', put: '', test: 'the Leaderboard buttons never lie over the key hint, and the board opens from the end card' },
+    { name: 'the end card cannot open the board', find: "tap(id,()=>{const b=board();if(b)b.click()});", put: '', test: 'the Leaderboard buttons never lie over the key hint, and the board opens from the end card' },
     { name: 'the game in progress is not kept', find: "function save(){", put: 'function save(){return;' },
     { name: 'a finger picks nothing up', find: 'if(drag||!playing()||anyOverlay())return;', put: "if(e.pointerType==='touch'||drag||!playing()||anyOverlay())return;", size: 'phone' },
   ],

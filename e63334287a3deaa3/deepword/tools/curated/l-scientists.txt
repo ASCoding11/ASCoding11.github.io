@@ -143,8 +143,6 @@ alice ball
 apj abdul kalam
 ibn al-haytham
 
-[deep]
-
 [add]
 # Answers the bank took before the December 2026 rebuild that its new data lost, put back by hand.
 Sebastian Münster|Sebastian Munster
@@ -196,3 +194,195 @@ John Browning
 Charles Lindbergh
 Johannes Gutenberg
 Immanuel Kant
+pope leo xiv
+sergei eisenstein
+elias canetti
+roh moo hyun
+rajnath singh
+eamon de valera
+umaru musa yaradua
+dolph lundgren
+nellie bly
+maximilian i of mexico
+john magufuli
+thom yorke
+elio di rupo
+gennady zyuganov
+zhuge liang
+mykola azarov
+william ruto
+raymond queneau
+raimonds vejonis
+valdis dombrovskis
+friedensreich hundertwasser
+andrius kubilius
+warner baxter
+adolf anderssen
+levi strauss
+ruth handler
+sal khan
+lyudmila ulitskaya
+larry niven
+laimdota straujuma
+madam c j walker
+toghon temur
+charles nodier
+heinrich harrer
+ghulam ishaq khan
+ismail ii
+kazimierz marcinkiewicz
+judah loew ben bezalel
+gaius julius hyginus
+ronald venetiaan
+nolan bushnell
+oskar lafontaine
+zurab zhvania
+matthew c perry
+oleg deripaska
+berenice abbott
+lev kuleshov
+queen seondeok of silla
+king c gillette
+margaret beckett
+natan sharansky
+lydia maria child
+juan de herrera
+p g t beauregard
+momofuku ando
+run run shaw
+wilfrid voynich
+tavo burat
+maneka gandhi
+harry partch
+zac goldsmith
+rube goldberg
+john hickenlooper
+viktor vekselberg
+ziryab
+john clare
+ambrose burnside
+roger fry
+keith rowley
+liu yandong
+philippe de vitry
+sarah kirsch
+zurab nogaideli
+zeppo marx
+jean eugene robert houdin
+andy rubin
+kenan imirzal oglu
+boris grebenshchikov
+niccolo ammaniti
+julius firmicus maternus
+tim russ
+therese coffey
+milton babbitt
+edward cave
+manuel prado ugarteche
+hal clement
+henry j heinz
+paul winchell
+preston sturges
+immanuel velikovsky
+christopher latham sholes
+broncho billy anderson
+ernestine rose
+winona laduke
+marta torrejon
+sheikh abdullah
+murray leinster
+johann kuhnau
+roberto arlt
+lady byron
+li yuanchao
+araniko
+ion ghica
+raimon panikkar
+james turrell
+adam czerniakow
+cyprian ekwensi
+prince bernhard of saxe weimar eisenach
+walter thurnherr
+august ludwig von schlozer
+edison denisov
+einars repse
+denis petau
+mario savio
+gholam ali haddad adel
+david bakradze
+richard bandler
+meir dizengoff
+max factor sr
+ahmad jalayir
+wen jiabao
+jack lalanne
+peter carl faberge
+ramkhamhaeng
+eugene kaspersky
+salih muslim
+ferdinand piech
+yajnavalkya
+georg kerschensteiner
+rowland hill
+theodore ii palaiologos
+abe no seimei
+keto losaberidze
+bhaktisiddhanta sarasvati
+sophistic works of antiphon
+p d ouspensky
+epicharmus of cos
+michael glykas
+al busiri
+cyrus w field
+hezarfen ahmed celebi
+paul allen
+john maynard keynes
+jacques cartier
+thomas hobbes
+thomas carlyle
+edgar de wahl
+edmund husserl
+patanjali
+juana ines de la cruz
+mark shuttleworth
+friedrich schleiermacher
+louis renault
+ivar aasen
+alain badiou
+andreas kaplan
+jony ive
+apollonius of tyana
+nguyen minh triet
+laurie anderson
+nasir khusraw
+murray bookchin
+hasan i sabbah
+philip kotler
+vivek ramaswamy
+ettore bugatti
+josef hofmann
+alfred korzybski
+jean charles leonard de sismondi
+seyyed hossein nasr
+bj rn lomborg
+robert smithson
+wallace stegner
+lucilio vanini
+francesco algarotti
+hermann von keyserling
+ahmed raza khan barelvi
+alexius meinong
+maine de biran
+herve le tellier
+ion of chios
+johannes tinctoris
+cebes
+jozef maria bochenski
+jan sokol
+pyotr lavrov
+john deere
+henry j kaiser
+adam opel
+natacha rambova
+richard garfield
+daniel swarovski

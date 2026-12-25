@@ -269,3 +269,6 @@ Rollerskiing
 Kick scooter
 Unicycling
 Pogo stick
+
+[drop]
+decline reverse crunch
