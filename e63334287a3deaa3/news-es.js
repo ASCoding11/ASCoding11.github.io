@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Blitzline speaks Spanish": "Blitzline habla español",
+    "Blitzline": "Blitzline",
+    "Play the whole match in Spanish: every play, penalty, hint and final score.": "Juega todo el partido en español: cada jugada, castigo, pista y marcador final.",
+    "Pick ES in Game setup, or EN to go back to English.": "Elige ES al preparar el partido, o EN para volver al inglés.",
     "About and the Terms now say who runs the site": "La página Acerca de y los Términos ya dicen quién lleva el sitio",
     "The About page and the Terms of use name the two students behind ASCoding, Arjun and Nico.": "La página Acerca de y los Términos de uso nombran a los dos estudiantes detrás de ASCoding, Arjun y Nico.",
     "Sumo Duel: calmer with reduced motion": "Sumo Duel: más calma con movimiento reducido",
