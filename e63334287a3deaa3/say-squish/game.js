@@ -125,8 +125,11 @@
     if (over) return; over = true; var r = Sh.ranks(M), top = r.filter(function (q) { return q.rank === 1; }), mine = r.filter(function (q) { return q.i === me; })[0], won = mine && mine.rank === 1; V = null; crowd([{ look: M.seats[r[0].i].look }]);
     $('endT').textContent = won ? top.length > 1 ? 'You share first place!' : 'You win!' : Al.headline(M); $('endAims').hidden = job == null;
     if (job != null) { var j = Sh.JOBS[job], got = Sh.ticks(M, j), s = saved(), had = s[job] | 0, v = had | (got[0] ? 1 : 0) | (got[1] ? 2 : 0) | (got[2] ? 4 : 0); while (s.length < Sh.JOBS.length) s.push(0); s[job] = v; store.set('solo', s.join('.')); $('endAims').replaceChildren.apply($('endAims'), ticksList(aims(j), got, had)); if (!won) $('endT').textContent = v & ~had ? 'Job done!' : v ? 'Done before' : 'Try that again'; put($('again'), v && job + 1 < Sh.JOBS.length ? 'Next job' : 'Try again'); }
-    else put($('again'), mode === 'net' ? 'Back to the room' : 'Another show'); M.pics.forEach(words); Al.show(M, me); go('end'); Snd.music(''); Snd.play(won ? 'win' : mine && mine.rank === M.seats.length ? 'bad' : 'cheer');
+    else put($('again'), mode === 'net' ? 'Back to the room' : 'Another show'); M.pics.forEach(words); M.favs = M.favs || {}; Al.show(M, me, liked); Al.hearts(M, voter(), mode === 'solo'); go('end'); Snd.music(''); Snd.play(won ? 'win' : mine && mine.rank === M.seats.length ? 'bad' : 'cheer');
   }
+  // one heart each, and tapping it again takes it back. k: '' only looks again
+  function voter() { return mode === 'net' ? Net.uid : 'me'; }
+  function liked(k) { if (!M || !M.favs) return; var u = voter(); if (k) { if (M.favs[u] === k) { delete M.favs[u]; Snd.play('tap'); } else { M.favs[u] = k; Snd.play('star', 0.7); } Net.sendT = 0; } Al.hearts(M, u, mode === 'solo'); }
   $('again').onclick = function () { Snd.play('card'); Al.stop(); if (mode === 'net') { if (Net.host) { M = null; Net.sendT = 0; } lobby(); return; } if (job != null) { var i = saved()[job] && job + 1 < Sh.JOBS.length ? job + 1 : job; doJob(i); } else $('quick').onclick(); };
   $('endMenu').onclick = function () { Snd.play('card'); quit(); }; $('save').onclick = function () { put($('save'), 'Wait…'); Al.save(M, function (t) { put($('save'), t || 'Save the album'); setTimeout(function () { put($('save'), 'Save the album'); }, 2500); }); };
   function quit() { var n = mode === 'net'; if (n) { Net.leave(); if (!GUEST) try { history.replaceState(null, '', location.pathname); } catch (e) {} } if (!n && job != null) { mode = ''; M = null; job = null; crowd([{ look: look }]); jobs(); go('solo'); Snd.music(''); } else menu(true); }
@@ -205,7 +208,10 @@
   document.addEventListener('visibilitychange', function () { if (document.hidden) { letGo(); if (mode === 'solo' && playing()) pause(); } });
 
   // ------------------------------------------------------------------ what net.js needs to know
-  Net.start({ get M() { return M; }, get me() { return me; }, get name() { return myName(); }, get look() { return look; }, people: people, event: event, words: words, swap: function (still) { swap(); Snd.quiet = !!still; }, freeLook: freeLook,
+  Net.start({ get M() { return M; }, get me() { return me; }, get name() { return myName(); }, get look() { return look; }, people: people, event: event, words: words,
+    // hearts: mine as text for my node, and somebody else's as it comes in
+    get fav() { return M && M.favs && mode === 'net' ? M.id % 1e6 + ':' + (M.favs[Net.uid] || '') : ''; },
+    voted: function (u, t) { var a = String(t || '').split(':'); if (!M || +a[0] !== M.id % 1e6 || a.length !== 2) return; var f = M.favs = M.favs || {}, k = /^\d\.\d$/.test(a[1]) ? a[1] : ''; if ((f[u] || '') === k) return; if (k) f[u] = k; else delete f[u]; if (page === 'end') { Snd.play('join', 0.6); liked(''); } }, swap: function (still) { swap(); Snd.quiet = !!still; }, freeLook: freeLook,
     follow: function (m) { if (!m) { if (page !== 'end' && (M || page !== 'lobby')) lobby(); return; } if (page === 'end' && M && M.id === m.id || over && !M && m.ph === 'end') return; if (!M || M.id !== m.id) { if (m.ph === 'end') return; begin(m); } else { var was = me; M = m; me = M.seats.findIndex(function (s) { return s.uid === Net.uid; }); if (V && V.S) { V.names = M.seats.map(function (s) { return s.name; }); if (M.S) { V.S = M.S; if (me !== was) seated(); } } } } });
   size(); menu(); if (/^sq-[a-z]{3,8}-\d{3}$/.test(HASH)) { if (GUEST) guestMenu(); else { $('goFriends').textContent = 'Join ' + HASH.slice(3).replace('-', ' '); $('goFriends').onclick = function () { enter(HASH.slice(3)); }; } go('menu'); }
   requestAnimationFrame(frame);
