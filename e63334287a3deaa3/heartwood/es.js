@@ -69,6 +69,15 @@
     // Legacy
     'Time for a new camp!': '¡Hora de un campamento nuevo!', 'Purple button under your cash: start fresh, and everything sells for {x}x': 'Botón morado bajo tu dinero: empiezas de cero y todo se vende a x{x}',
     'Treehouse: {p}': 'Casa del árbol: {p}', '{p}: {a}/{b} logs': '{p}: {a}/{b} troncos', 'Treehouse {a}/{b}: more pieces tomorrow': 'Casa del árbol {a}/{b}: mañana, más piezas', 'Treehouse: +{p}% on every sale': 'Casa del árbol: +{p}% en cada venta',
+    // the camp badges (js/badges.js)
+    'Camp badges': 'Insignias del campamento', 'Badges': 'Insignias', 'Camp badges (B)': 'Insignias del campamento (B)',
+    'Every new level pays cash and 1% more on every sale, for good. All your badges: +{p}% now': 'Cada nivel nuevo da dinero y un 1% más en cada venta, para siempre. Todas tus insignias: +{p}% ahora',
+    'Timber!': '¡Árbol va!', 'Trees you felled': 'Árboles que talaste', 'Log hauler': 'Porteador', 'Logs you brought in': 'Troncos que llevaste', 'Good service': 'Buen servicio', 'Customers you served': 'Clientes que atendiste',
+    'Big orders': 'Grandes pedidos', 'Big orders finished': 'Grandes pedidos hechos', 'Rise and shine': 'Arriba, dormilones', 'Helpers you woke up': 'Ayudantes que despertaste', 'Job well done': 'Trabajo bien hecho', "Today's jobs done": 'Tareas de hoy hechas',
+    'House builder': 'Constructor', 'Treehouse pieces built': 'Piezas de la casa del árbol', 'All aboard': 'Todos a bordo', 'Boats you loaded': 'Barcos que cargaste', 'Giant feller': 'Leñador de gigantes', 'Giant trees cut': 'Árboles gigantes talados',
+    'River catcher': 'Pescador de troncos', 'Logs caught in the river': 'Troncos pescados en el río', 'Fresh start': 'Nuevo comienzo', 'New camps started': 'Campamentos nuevos', 'Lodge keeper': 'Posadero', 'Great Lodge parts built': 'Partes del Gran Refugio',
+    '{n} badge levels!': '¡{n} niveles de insignias!', 'Your first camp badge!': '¡Tu primera insignia!', '{b}: every sale pays 1% more. All badges are in the crew panel': '{b}: cada venta paga un 1% más. Todas las insignias están en el panel del equipo',
+    'Badge {b}, level {n}: +{m} and 1% more on every sale': 'Insignia {b}, nivel {n}: +{m} y un 1% más en cada venta',
     // the river boat and its presents (js/boat.js, js/gifts.js)
     'A boat on the river!': '¡Un barco en el río!', 'It waits at the landing in the Autumn Hills. Fill it and it brings your camp a present': 'Espera en el muelle de las Colinas de Otoño. Llénalo y traerá un regalo para tu campamento',
     'Boat for {w}': 'Barco para {w}', 'The boat takes {w}': 'El barco lleva {w}', 'planks': 'tablones', 'chairs': 'sillas',
@@ -79,6 +88,7 @@
     'The boat trades now!': '¡Ahora el barco comercia!', 'Every load brings a chest of cash and a flag. All {n} flags: every sale pays {p}% more, for good': 'Cada carga trae un cofre de dinero y una bandera. Con las {n} banderas, cada venta paga un {p}% más, para siempre',
     'A chest from {w}': 'Un cofre de {w}', 'Take your chest!': '¡Recoge tu cofre!', 'Back with a chest in {n} min': 'Vuelve con un cofre en {n} min', 'All {n} flags are up!': '¡Las {n} banderas están izadas!', 'Flags: {a} of {b}': 'Banderas: {a} de {b}',
     'All aboard! It comes back with a chest from {w}': '¡Todo a bordo! Volverá con un cofre de {w}', 'The boat is back with a chest from {w}!': '¡El barco ha vuelto con un cofre de {w}!', 'Every sale pays {p}% more, for good': 'Cada venta paga un {p}% más, para siempre',
+    'Your camp badges: +{p}% on every sale': 'Tus insignias: +{p}% en cada venta',
     'Your presents from the boat: +{p}% on every sale': 'Tus regalos del barco: +{p}% en cada venta',
     'Hopscotch': 'Rayuela', 'Bread oven': 'Horno de pan', 'Rowing boat': 'Barca de remos', 'Three hens': 'Tres gallinas', 'Fountain': 'Fuente', 'Fire bell': 'Campana de bomberos', 'Book box': 'Buzón de libros', 'Big drum': 'Tambor grande',
     'School flag': 'Bandera de la escuela', 'Cookie stall': 'Puesto de galletas', 'Sailing boat': 'Velero', 'Two sheep': 'Dos ovejas', 'Party lights': 'Luces de fiesta', 'Jumping sheet': 'Lona para saltar', 'Reading corner': 'Rincón de lectura', 'Wind chimes': 'Campanas de viento',
