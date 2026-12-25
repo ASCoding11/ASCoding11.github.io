@@ -835,19 +835,22 @@
   // database object. That opens a connection, and Firebase allows a limited number at once for the whole site, so it is
   // closed again when nobody has asked for anything for REST_MS. The next ref() opens it, before anything is sent. A game
   // that keeps something of its own on Firebase (a queue, ratings) may be listening to it, so from then on it stays open.
+  // The home page, the Back Room and the phone page hand over the connection their party, chat and Online list listen on
+  // (party.js): never that one.
   var REST_MS = 20000;
   function restful(fb) {
-    if (!fb || !fb.ref || !fb.goOffline || !fb.goOnline || fb._stay) return;
+    if (!fb || !fb.ref || !fb.goOffline || !fb.goOnline || fb._stay || window.Party) return;
     var ref = fb.ref, t = 0, uses = 0, resting = false;
     function wake() { uses++; clearTimeout(t); if (resting) { resting = false; fb.goOnline(); } }
     // A save may still be on its way over a bad line, and going offline would leave it waiting. The server answers in order, so
     // one harmless question first: with its answer, everything before it has been answered too. A slow answer: try again later.
+    // (Cancelling takes back what is waiting below that path too, so it asks about a place nobody uses.)
     function rest() {
       var at = Date.now(), n = uses, then = function () {
         if (n !== uses) return;
         if (Date.now() - at > 3000) t = setTimeout(rest, REST_MS); else { resting = true; fb.goOffline(); }
       };
-      ref.call(fb, 'rooms').onDisconnect().cancel().then(then, then);
+      ref.call(fb, 'rooms/none/players/none').onDisconnect().cancel().then(then, then);
     }
     fb._stay = function () { wake(); fb.ref = ref; };
     fb.ref = function () { wake(); t = setTimeout(rest, REST_MS); return ref.apply(fb, arguments); };

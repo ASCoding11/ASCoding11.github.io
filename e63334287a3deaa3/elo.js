@@ -78,6 +78,9 @@
       return { db: app.database(), uid: u.uid, an: u.isAnonymous ? 1 : 0, F: F };
     } catch (e) { return null; }
   }
+  // How long a match waits for the other players' ratings. A game on the relay has often closed its Firebase connection by then
+  // (netrelay.js, restful), so the read may have to open it again, which takes about six trips there and back on a slow line.
+  var READ_MS = 8000;
   function timeout(p, ms) { return new Promise(function (res) { var t = setTimeout(function () { res(null); }, ms); p.then(function (x) { clearTimeout(t); res(x); }, function () { clearTimeout(t); res(null); }); }); }
   function myName() {
     var n = ''; try { var el = document.getElementById('name'); n = el && el.value ? String(el.value) : ''; } catch (e) {}
@@ -279,7 +282,7 @@
       var chose = function (s) { var n = s && s.val(); if (ask && n && n.u === 0) forced = true; return n; };   // their node says Ranked
       var reads = humans.map(function (x) {
         if (!c) { x.r = START; return Promise.resolve(); }
-        return timeout(c.db.ref(PATH + x.u).once('value'), 3000).then(function (s) {
+        return timeout(c.db.ref(PATH + x.u).once('value'), READ_MS).then(function (s) {
           var n = chose(s); x.r = n && isFinite(+n.r) && (+n.g || 0) > 0 ? clamp(+n.r, LO, HI) : START;
         });
       });
@@ -287,7 +290,7 @@
         var seen = {}; humans.forEach(function (x) { seen[x.u] = 1; });
         o.mates.slice(0, 40).forEach(function (u) {
           if (typeof u !== 'string' || !/^[A-Za-z0-9]{20,128}$/.test(u) || u === mine || seen[u]) return;
-          seen[u] = 1; reads.push(timeout(c.db.ref(PATH + u).once('value'), 3000).then(chose));
+          seen[u] = 1; reads.push(timeout(c.db.ref(PATH + u).once('value'), READ_MS).then(chose));
         });
       }
       return Promise.all([sync()].concat(reads)).then(function () {

@@ -9,13 +9,13 @@ function page({ local, account = {}, uid = ME, anon = true, readMs = 0 } = {}) {
   const mem = {}, ses = {}, box = m => ({ getItem: k => k in m ? m[k] : null, setItem: (k, v) => { m[k] = String(v); }, removeItem: k => { delete m[k]; } });
   if (local) mem['elo:g'] = JSON.stringify(local);
   const clock = { t: 1e6 }, wrote = [];
-  const ref = p => ({ once: () => readMs === Infinity ? new Promise(() => {}) : Promise.resolve({ val: () => account[p] || null }), set: v => { account[p] = v; wrote.push(v); return Promise.resolve(); }, update: v => { Object.assign(account[p] = account[p] || {}, v); return Promise.resolve(); } });
+  const ref = p => ({ once: () => readMs === Infinity ? new Promise(() => {}) : new Promise(r => readMs ? setTimeout(r, readMs / 20) : r()).then(() => ({ val: () => account[p] || null })), set: v => { account[p] = v; wrote.push(v); return Promise.resolve(); }, update: v => { Object.assign(account[p] = account[p] || {}, v); return Promise.resolve(); } });
   const user = { uid, isAnonymous: anon }, database = () => ({ ref }); database.ServerValue = { TIMESTAMP: 0 };
   const app = { options: { databaseURL: 'https://x/rumblekarts' }, auth: () => ({ currentUser: user }), database };
   const window = { firebase: { apps: [1], app: () => app, database } };
   const document = { currentScript: { getAttribute: k => k === 'data-game' ? 'g' : null, src: '/elo.js' }, addEventListener() {}, dispatchEvent() {}, getElementById: () => null, querySelector: () => null };
   const D = class extends Date { static now() { return 1.8e12 + clock.t; } };
-  const slow = (f, ms) => setTimeout(f, Math.min(ms || 0, 5));
+  const slow = (f, ms) => setTimeout(f, readMs && readMs !== Infinity ? (ms || 0) / 20 : Math.min(ms || 0, 5));   // a set time to read: everything 20 times as fast
   new Function('window', 'document', 'localStorage', 'sessionStorage', 'performance', 'Date', 'CustomEvent', 'setTimeout', 'location', src('elo.js'))(
     window, document, box(mem), box(ses), { now: () => clock.t }, D, class {}, slow, { pathname: '/e63334287a3deaa3/g/' });
   const E = window.BackRoomElo; E.quiet = true; E.noFlex = true;
@@ -42,4 +42,10 @@ test('ordinary matches are rated as before', async () => {
   const a = await p.E.report({ id: 'r:1', won: true, opp: [{ u: X, s: 1 }] }); assert.equal(a.delta, 12);
   assert.equal(await p.E.report({ id: 'r:1', won: true, opp: [{ u: X, s: 1 }] }), null);
   p.clock.t += 180000; const b = await p.E.report(lose(2)); assert.ok(b.delta < 0 && b.delta >= -13);
+});
+test('a rating that takes five seconds to read still counts, not 1000 instead', async () => {
+  const mine = { r: 1000, g: 20, wn: 5, pk: 1100 }, acc = () => ({ ['rooms/elo-g/players/' + ME]: { ...mine }, ['rooms/elo-g/players/' + X]: { r: 1600, g: 50, wn: 40, pk: 1600 } });
+  const won = { id: 'r:1', won: true, opp: [{ u: X, s: 1 }] };
+  const quick = await page({ local: { ...mine, uid: ME }, account: acc() }).E.report(won), slow = await page({ local: { ...mine, uid: ME }, account: acc(), readMs: 5000 }).E.report(won);
+  assert.ok(quick.delta > 20); assert.equal(slow.delta, quick.delta);
 });

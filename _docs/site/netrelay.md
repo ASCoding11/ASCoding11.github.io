@@ -70,7 +70,9 @@ without it, with an older copy of `netrelay.js`.
 that one when nobody has called `ref()` on it for 20 seconds, after a last question to the server that shows every earlier save has
 been answered, and opens it again on the next `ref()`. So get a new `ref()` for each use, and never leave an `on()` listener on
 `firebase.database()` in a relay game: use the object `NetRelay.database()` returned. Once a game asks that object for a path that
-isn't a relay room (a queue, ratings), the connection stays open for as long as the page does.
+isn't a relay room (a queue, ratings), the connection stays open for as long as the page does. It is never closed on a page with the
+party on it (`window.Party`: the home page, the Back Room, the phone page): the party, chat and the Online list listen on that same one. The last
+question goes to `rooms/none/players/none`, because it is a cancelled `onDisconnect`, and that also cancels the ones waiting below its path.
 
 **4 KB.** The relay closes the connection on a message of more than 4096 bytes. `netrelay.js` cuts a bigger write into pieces, small fields first, and refuses
 a single field that is too big (`maxMessage`; before December 2026 it was sent again for ever, and that player was cut off several times a second). Keep any

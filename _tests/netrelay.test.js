@@ -46,11 +46,15 @@ test('the Firebase connection of a game on the relay is closed again, unless the
   let said = [], slow = 0; const S = start(t), did = () => said.splice(0).join(' '), ask = () => new Promise(r => setTimeout(r, slow));
   const fb = { ref: p => { said.push(p); return { p, onDisconnect: () => ({ cancel: ask }) }; }, goOffline: () => said.push('off'), goOnline: () => said.push('on') }, is = id => id === 'r1';
   const db = S.win.NetRelay.database(fb, is); db.ref('rooms/r1/players'); db.ref('.info/serverTimeOffset'); await S.wait(60000); assert.strictEqual(did(), '', 'the game has not used Firebase');
-  assert.strictEqual(fb.ref('a').p, 'a'); await S.wait(15000); fb.ref('b'); await S.wait(15000); assert.strictEqual(did(), 'a b', 'closed while it was in use'); await S.wait(10000); assert.strictEqual(did(), 'rooms off');
-  S.win.NetRelay.database(fb, is); fb.ref('c'); await S.wait(60000); assert.strictEqual(did(), 'on c rooms off', 'opened before anything is sent, and only once');
-  slow = 12000; fb.ref('d'); await S.wait(25000); slow = 0; assert.strictEqual(did(), 'on d rooms'); await S.wait(10000); assert.strictEqual(did(), '', 'closed with a save maybe still on its way'); await S.wait(25000); assert.strictEqual(did(), 'rooms off');
-  slow = 2000; fb.ref('e'); await S.wait(20500); fb.ref('f'); await S.wait(5000); assert.strictEqual(did(), 'on e rooms f', 'closed just after somebody used it'); await S.wait(30000); assert.strictEqual(did(), 'rooms off');
+  assert.strictEqual(fb.ref('a').p, 'a'); await S.wait(15000); fb.ref('b'); await S.wait(15000); assert.strictEqual(did(), 'a b', 'closed while it was in use'); await S.wait(10000); assert.strictEqual(did(), 'rooms/none/players/none off');
+  S.win.NetRelay.database(fb, is); fb.ref('c'); await S.wait(60000); assert.strictEqual(did(), 'on c rooms/none/players/none off', 'opened before anything is sent, and only once');
+  slow = 12000; fb.ref('d'); await S.wait(25000); slow = 0; assert.strictEqual(did(), 'on d rooms/none/players/none'); await S.wait(10000); assert.strictEqual(did(), '', 'closed with a save maybe still on its way'); await S.wait(25000); assert.strictEqual(did(), 'rooms/none/players/none off');
+  slow = 2000; fb.ref('e'); await S.wait(20500); fb.ref('f'); await S.wait(5000); assert.strictEqual(did(), 'on e rooms/none/players/none f', 'closed just after somebody used it'); await S.wait(30000); assert.strictEqual(did(), 'rooms/none/players/none off');
   db.ref('rooms/queue/players'); fb.ref('g'); await S.wait(60000); assert.strictEqual(did(), 'on rooms/queue/players g', 'the game may be listening');
+});
+test('the Firebase connection of a page with the party on it is never closed', async t => {
+  const S = start(t), said = [], fb = { ref: p => { said.push(p); return { onDisconnect: () => ({ cancel: () => Promise.resolve() }) }; }, goOffline: () => said.push('off'), goOnline: () => said.push('on') };
+  S.win.Party = {}; S.win.NetRelay.database(fb, () => false); fb.ref('rooms/pt-ABCD/players'); await S.wait(90000); assert.deepStrictEqual(said, ['rooms/pt-ABCD/players'], 'the party is listening there');
 });
 
 test('a finish written while there is no way in still arrives', async t => {
