@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Melon Merge: your best score never goes down": "Melon Merge: tu mejor puntuación nunca baja",
+    "Melon Merge": "Melon Merge",
+    "Press Start over in a great run and its score still counts as your best.": "Si empiezas de nuevo en plena gran partida, su puntuación sigue contando como la mejor.",
+    "A lower score can no longer replace it.": "Una puntuación más baja ya no puede reemplazarla.",
     "Hype Cycle Exchange: play the Daily even when class games are down": "Hype Cycle Exchange: juega el reto diario aunque fallen las partidas de clase",
     "Hype Cycle Exchange": "Hype Cycle Exchange",
     "The Daily Challenge now opens even when the class games can't be reached, such as on a school network that blocks them. Before, all you got was a message.": "El reto diario ahora se abre aunque no se pueda llegar a las partidas de clase, por ejemplo en una red escolar que las bloquea. Antes solo salía un mensaje.",
