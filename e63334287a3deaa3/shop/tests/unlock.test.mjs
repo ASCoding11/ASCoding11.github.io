@@ -92,11 +92,16 @@ await run([
     start(); const a = await computer({ in: ALICE });
     await practice(a.page); await says(a.page, /Get Unlimited/); await go(a.page); await atStripe(a.page); const p = pay(); await p.send(); await a.browser.close();
     const b = await computer({ next: ALICE });
-    await practice(b.page); await says(b.page, /Sign in with Google/); await go(b.page); await says(b.page, /got Unlimited/); assert.equal(st.sessions.length, 1); await b.browser.close();
+    await practice(b.page); await says(b.page, /Sign in with Google/); await go(b.page); await says(b.page, /got Unlimited/); assert.equal(st.sessions.length, 1);
     const c = await computer({ in: BOB });
     await practice(c.page); await says(c.page, /Get Unlimited/); await c.browser.close();
     await hook('charge.refunded', { payment_intent: p.done.payment_intent, amount: 399, amount_refunded: 399 }); assert.ok(!has(ALICE));
     const d = await computer({ in: ALICE }); await practice(d.page); await says(d.page, /Get Unlimited/); await d.browser.close();
+    // the computer that already had it asks again after 12 hours
+    const asked = []; b.page.on('request', q => { if (/\/api\/owned/.test(q.url())) asked.push(new URL(q.url()).search); });
+    await b.page.evaluate(() => { const o = JSON.parse(localStorage.getItem('deepword:pass')); o.t -= 13 * 3600e3; localStorage.setItem('deepword:pass', JSON.stringify(o)); });
+    await b.page.goto(GAME); await b.page.waitForFunction(() => !DeepwordPass.can(), null, { timeout: 12000 }); await practice(b.page); await says(b.page, /Get Unlimited/);
+    assert.ok(asked.includes(''), 'asked with the sign-in (gameshop.js asks the public list, for skins): ' + asked); await b.browser.close();
   }],
   ['in Spanish', async () => {
     start(); const { browser, page } = await computer({ in: ALICE, lang: 'es' });

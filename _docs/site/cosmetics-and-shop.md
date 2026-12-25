@@ -494,7 +494,8 @@ the game's Locker (`blockstorm/locker.js`) and nothing is sold.
   `{ v: 1, players: { uid: '*' | [item ids] }, give: [item ids] }`: `'*'` is a captain (owns everything), the list
   is the wallet's `owned` (gifts included) plus item-shop skus from `entitlements`, empty for an unknown uid or a
   wallet below zero, and `give` the free and earned items anyone may wear (a game hands those out in the browser, so
-  the server can't know). No balance, history, notes or email are ever in it. `e63334287a3deaa3/owned.js` wraps it:
+  the server can't know). No balance, history, notes, email, passes (`functions/_passes.js`) or tycoon
+  perks are ever in it. `e63334287a3deaa3/owned.js` wraps it:
   **to wire it into a game**, add `<script src="../owned.js"></script>` after `cosmetics.js`, call
   `BackRoomOwned.want([uids])` as players join, and wherever the game draws ANOTHER player's skin, accessory or item
   id (never the local player's own, which the page already knows), use it only when
