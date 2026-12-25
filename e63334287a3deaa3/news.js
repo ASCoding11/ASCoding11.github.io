@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.188.58', title: 'Boostball: a clearer match screen on phones', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'The goal and save messages no longer cover the score or the clock.',
+      'Sideways, the Boost button no longer covers how much boost you have left.',
+      'The MVP tag in the results and longer room codes fit on upright phones.']},
     {date: '2026-12-24', version: '2.188.57', title: 'Scrolling past a slider no longer changes it on phones', kind: 'fix',
      tags: ['All games'], items: [
       'Swipe a menu from the sensitivity or volume slider and your setting stays the same']},

@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Boostball: a clearer match screen on phones": "Boostball: partido más claro en el móvil",
+    "Boostball": "Boostball",
+    "The goal and save messages no longer cover the score or the clock.": "Los mensajes de goles y atajadas ya no tapan el marcador ni el reloj.",
+    "Sideways, the Boost button no longer covers how much boost you have left.": "En horizontal, el botón de turbo ya no tapa el turbo que te queda.",
+    "The MVP tag in the results and longer room codes fit on upright phones.": "La etiqueta MVP de los resultados y los códigos de sala largos caben en vertical.",
     "Scrolling past a slider no longer changes it on phones": "Al deslizar la página ya no se mueven los controles en móviles",
     "All games": "All games",
     "Swipe a menu from the sensitivity or volume slider and your setting stays the same": "Desliza un menú desde el control de sensibilidad o volumen y tu ajuste no cambia",
