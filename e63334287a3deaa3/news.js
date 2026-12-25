@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.213.1', title: 'Tower Defense and Slither Snake: sound you can hear', kind: 'fix',
+     tags: ['Phones'], items: [
+      'On a phone, Tower Defense was far quieter than the other games. Shots, waves and leaks are now as loud as the rest.',
+      'Slither Snake is louder on a phone too.']},
     {date: '2026-12-24', version: '2.213', title: 'Golf Tour: the menus by controller too', kind: 'feature',
      tags: ['Golf Tour'], items: [
       'The line under the swing meter, How to play and the pause menu name the buttons on your own Xbox, PlayStation or Nintendo controller',

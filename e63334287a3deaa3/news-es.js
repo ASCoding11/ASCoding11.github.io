@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Tower Defense and Slither Snake: sound you can hear": "Tower Defense y Slither Snake: sonido que se oye",
+    "Phones": "Móviles",
+    "On a phone, Tower Defense was far quieter than the other games. Shots, waves and leaks are now as loud as the rest.": "En el móvil, Tower Defense sonaba mucho más bajo que los demás juegos. Disparos, oleadas y fugas ahora suenan igual de fuerte que el resto.",
+    "Slither Snake is louder on a phone too.": "Slither Snake también suena más fuerte en el móvil.",
     "Golf Tour: the menus by controller too": "Golf Tour: también los menús con el control",
     "Golf Tour": "Golf Tour",
     "The line under the swing meter, How to play and the pause menu name the buttons on your own Xbox, PlayStation or Nintendo controller": "La línea bajo el medidor, Cómo se juega y el menú de pausa nombran los botones de tu propio control de Xbox, PlayStation o Nintendo",
