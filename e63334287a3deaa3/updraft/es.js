@@ -88,7 +88,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   "You're in room {c}. Send friends the invite link from the pause menu.": 'Estás en la sala {c}. Manda el enlace de invitación desde el menú de pausa.',
   'Climbing with {n} others.': 'Subiendo con {n} más.', 'Climbing with 1 other.': 'Subiendo con 1 más.',
   'Nobody else here yet; others who press Quick match will join you.': 'Todavía no hay nadie; quienes toquen Partida rápida se unirán a ti.',
-  'Invite link copied. Your friend opens it and enters the code to join.': 'Enlace copiado. Tu amigo lo abre e ingresa el código para unirse.',
+  'Invite link copied. Your friend opens it to join.': 'Enlace copiado. Tu amigo lo abre y entra.',
   'You were invited to room {r}. Press Play in room to join.': 'Te invitaron a la sala {r}. Toca Jugar en la sala para unirte.',
   "Couldn't reach the game database. If you're on a school or work network it may be blocking it; try another network, or climb solo.":
     'No se pudo llegar a la base de datos del juego. Si estás en la red de la escuela o del trabajo, puede estar bloqueada; prueba otra red o sube solo.',

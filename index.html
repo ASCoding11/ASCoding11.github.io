@@ -1448,7 +1448,7 @@ body:not(:has(.hero)) .hm-film{display:none}
 (function(){
   var f=document.querySelector('footer'),c=f&&f.querySelector('span');if(!c)return;
   var t=[],box=null,miss=0,shown=false,ov=null,base='',room='';
-  // An invite link (home page + #room) is held until the code is entered, and the address is tidied right away.
+  // An invite link (home page + #room) opens its game straight away (openInvite below), and the address is tidied right away.
   // Backrooms 1v1 rooms start with br-, Shell Crackers rooms with sc-, Trivium contests with tv-, Hail Mary rooms with hm-, Coil rooms with cl-, Slipstream rooms with ss-, Boostball rooms with bb-, Quarry worlds with qy-, Kartwheel rooms with kw-, Showdown tables with sd-, Chromaflage rooms with cf-, Spire rooms with tw-, Updraft rooms with up-, Odd One Out rooms with ph-, Tumble Trials rooms with ko-, Deepword rooms with dw-, Turbo Trail races with sr-, Escapade rooms with er-, Puffer Party rooms with pf-, Driftfall rooms with dz-, Lokop rooms with gd-, Quizstream class codes with qz-, Rimshot rooms with rs-, Patch Attack rooms with pa-; every other room code is a Rumble Karts room.
   // Party invites start with pt-: they don't open a game, they join the party in the Back Room's Party panel (party.js).
   // A typed game address (ascoding11.com/slipstream, or /backroom) arrives from 404.html as #play=<word>; see below.
@@ -1528,6 +1528,37 @@ body:not(:has(.hero)) .hm-film{display:none}
       return fetch(pdir+play+'/').then(function(r){if(r.ok)hit={path:pdir+play+'/',folder:play,name:'',word:play}},function(){}).then(go);
     }).catch(function(){});
   }
+  // An invite: the friend sees that it is opening, then the game (or the party) itself. If the games can't be reached,
+  // the invite is kept, with a button to try again.
+  function openInvite(){
+    var dir='/e63334287a3deaa3/',party=/^pt-/.test(room),crew=/^xj-/.test(room),code=room;
+    var note=document.createElement('div'),p=document.createElement('p');
+    note.id='inviteNote';note.setAttribute('role','status');
+    note.style.cssText='position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;text-align:center;background:var(--ground,#08090B);color:var(--ink,#F0F1F4)';
+    p.style.cssText='margin:0;font-size:20px;font-weight:600';
+    p.textContent=party?'Opening your friend\u2019s party\u2026':crew?'Opening your Aisle invite\u2026':'Opening your friend\u2019s game\u2026';
+    note.appendChild(p);document.body.appendChild(note);
+    fetch(dir,{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(html){
+      if(!html)throw 0;
+      if(!shown)reveal(html,dir);
+      note.remove();
+    }).catch(function(){
+      if(shown)return note.remove();
+      p.textContent='The invite couldn\u2019t open. Check your internet connection.';
+      var row=document.createElement('div'),again=document.createElement('button'),home=document.createElement('button');
+      row.style.cssText='display:flex;flex-wrap:wrap;gap:12px;justify-content:center';
+      again.type=home.type='button';again.style.fontFamily=home.style.fontFamily='inherit';again.className='btn primary';home.className='btn';
+      again.textContent='Try again';home.textContent='Go to the home page';
+      again.onclick=function(){location.hash=code};   // the listener below loads the page again with the invite
+      home.onclick=function(){note.remove()};
+      row.append(again,home);note.appendChild(row);again.focus();
+    });
+  }
+  if(room)openInvite();
+  // An invite or a game's address pasted while this page is already open only changes the part after the #, so load it again.
+  window.addEventListener('hashchange',function(){
+    if(!ov&&(/^#play=[a-z0-9-]{1,40}$/.test(location.hash)||/^#[a-z0-9-]{1,20}$/.test(location.hash)))location.reload();
+  });
   // The button in the Games band above the footer opens the hidden page without the code (on a phone, the phone
   // version; with #new, the whole page on a phone too).
   var brBtn=document.getElementById('brOpen');

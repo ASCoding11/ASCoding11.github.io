@@ -1,0 +1,11 @@
+{
+  "kind": "fix",
+  "title": "Invite links open the game straight away",
+  "items": [
+    "Send a friend your invite link and they land right in your game or party, with no button to find first."
+  ],
+  "es": {
+    "Invite links open the game straight away": "Los enlaces de invitación abren el juego al instante",
+    "Send a friend your invite link and they land right in your game or party, with no button to find first.": "Manda tu enlace de invitación y tu amigo entra directo en tu partida o grupo, sin buscar ningún botón."
+  }
+}

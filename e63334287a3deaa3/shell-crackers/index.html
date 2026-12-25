@@ -4538,7 +4538,7 @@ $('resume').addEventListener('click',resumeGame);
 $('leave').addEventListener('click',toMenu);
 $('copyInvite').addEventListener('click',()=>{
   const url=location.origin+'/#'+Net.room,m=$('inviteMsg');
-  const done=ok=>{m.textContent=ok?'Invite link copied. Your friend opens it and enters the code to join.':url};
+  const done=ok=>{m.textContent=ok?'Invite link copied. Your friend opens it to join.':url};
   try{navigator.clipboard.writeText(url).then(()=>done(true),()=>done(false))}catch(e){done(false)}
 });
 document.addEventListener('pointerdown',()=>initAudio(),{once:true});

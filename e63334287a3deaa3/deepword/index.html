@@ -2859,7 +2859,7 @@ $('room').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();
 $('leaveLobby').addEventListener('click',toMenu);$('bLeave').addEventListener('click',toMenu);$('oLeave').addEventListener('click',toMenu);
 $('copyInv').addEventListener('click',()=>{
   const url=location.origin+'/#'+Net.room,m=$('invMsg');
-  const done=ok=>{m.textContent=ok?'Invite link copied. Friends open it and enter the code to join.':url};
+  const done=ok=>{m.textContent=ok?'Invite link copied. Friends open it to join.':url};
   if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>done(true)).catch(()=>done(false));else done(false);
 });
 function liveIds(){const a=[Net.uid];for(const k of Net.others.keys())if(Net.live(k))a.push(k);return a}
