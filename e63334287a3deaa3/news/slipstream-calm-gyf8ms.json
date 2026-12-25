@@ -1,0 +1,15 @@
+{
+  "kind": "fix",
+  "title": "Slipstream: calmer with reduced motion",
+  "tags": [
+    "Slipstream"
+  ],
+  "items": [
+    "If your device is set to reduce motion, the chase camera stays steady, with no shaking and no stretching view at speed."
+  ],
+  "es": {
+    "Slipstream: calmer with reduced motion": "Slipstream: más calma con movimiento reducido",
+    "If your device is set to reduce motion, the chase camera stays steady, with no shaking and no stretching view at speed.": "Si tu dispositivo está configurado para reducir el movimiento, la cámara de persecución se mantiene estable, sin temblores y sin que la vista se estire a gran velocidad.",
+    "Slipstream": "Slipstream"
+  }
+}
