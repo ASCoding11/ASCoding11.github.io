@@ -123,3 +123,6 @@ stands in front of the scorer drawn a step aside; after a win your team celebrat
 three seconds before the results card (a tap or key skips it). `window.__lockers.blitzline` puts looks on in tests.
 A test hook (`window.__bl`) exists only when `navigator.webdriver` is set; `?shot=title|pass|run|call` on localhost
 sets up scenes for pictures.
+
+**Phones held sideways (December 2026):** the hint bar sits at the bottom edge between the stick and the buttons (it used
+to lie across the receivers), and the final screen keeps Play again and Menu stuck to the bottom while the stats scroll.

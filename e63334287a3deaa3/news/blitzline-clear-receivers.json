@@ -1,0 +1,17 @@
+{
+  "kind": "fix",
+  "title": "Blitzline: see your receivers on a sideways phone",
+  "tags": [
+    "Blitzline"
+  ],
+  "items": [
+    "The passing tip moved to the bottom edge, so you can see who is open.",
+    "Play again is in view as soon as the game ends."
+  ],
+  "es": {
+    "Blitzline: see your receivers on a sideways phone": "Blitzline: ve a tus receptores con el móvil en horizontal",
+    "Blitzline": "Blitzline",
+    "The passing tip moved to the bottom edge, so you can see who is open.": "El consejo de pase pasó al borde inferior, así ves quién está libre.",
+    "Play again is in view as soon as the game ends.": "Jugar otra vez queda a la vista en cuanto termina el partido."
+  }
+}
