@@ -7,6 +7,8 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Game links show the game": "Los enlaces muestran el juego",
+    "Copy a game's address into a chat and it now shows the game's name and picture.": "Copia la dirección de un juego en un chat y ahora se ve su nombre y su imagen.",
     "Play from the home page": "Juega desde la página de inicio",
     "The home page now has a Play games button and six game pictures: tap one and it starts right there.": "La página de inicio ahora tiene un botón para jugar y seis imágenes de juegos: toca una y empieza ahí mismo.",
     "Invite links open the game straight away": "Los enlaces de invitación abren el juego al instante",
