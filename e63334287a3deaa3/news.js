@@ -117,6 +117,25 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.7', title: 'Sandspike: calmer with reduced motion', kind: 'fix',
+     tags: ['Sandspike'], items: [
+      'If your device is set to reduce motion, the beach no longer shakes or flashes white on big spikes.']},
+    {date: '2026-12-25', version: '2.233.6', title: 'Blitzline speaks Spanish', kind: 'fix',
+     tags: ['Blitzline'], items: [
+      'Play the whole match in Spanish: every play, penalty, hint and final score.',
+      'Pick ES in Game setup, or EN to go back to English.']},
+    {date: '2026-12-25', version: '2.233.5', title: 'About and the Terms now say who runs the site', kind: 'fix',
+     items: [
+      'The About page and the Terms of use name the two students behind ASCoding, Arjun and Nico.']},
+    {date: '2026-12-25', version: '2.233.4', title: 'Sumo Duel: calmer with reduced motion', kind: 'fix',
+     tags: ['Sumo Duel'], items: [
+      'If your device is set to reduce motion, the ring no longer shakes on big hits.']},
+    {date: '2026-12-25', version: '2.233.3', title: 'Home page: move the wind tunnel shapes right up to the words', kind: 'fix',
+     items: [
+      'The satellite, the car and the chart can now go into the open space beside the buttons and under the name. An invisible box used to stop them well short of it.']},
+    {date: '2026-12-25', version: '2.233.2', title: 'Home page: the most played games and the newest ones, up front', kind: 'fix',
+     items: [
+      'The six games on the home page are now the four most played (Slipstream, Shell Crackers, Updraft and Chromaflage) and the two newest (Long Hunt and Blitzline).']},
     {date: '2026-12-25', version: '2.233.1', title: 'Rimshot: calmer with reduced motion', kind: 'fix',
      tags: ['Rimshot'], items: [
       'If your device is set to reduce motion, the arena no longer shakes or flashes on big shots.']},

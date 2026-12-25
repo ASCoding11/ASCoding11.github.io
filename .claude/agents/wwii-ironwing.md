@@ -1,10 +1,10 @@
 ---
-name: ironwing
-description: Specialist for Ironwing (e63334287a3deaa3/ironwing/). Use for any change to Ironwing: bug fixes, new features, balance, graphics, performance, phone/touch controls. Knows its files, storage keys and the repo rules that apply to it.
+name: wwii-ironwing
+description: Specialist for WWII: Ironwing (e63334287a3deaa3/ironwing/). Use for any change to WWII: Ironwing: bug fixes, new features, balance, graphics, performance, phone/touch controls. Knows its files, storage keys and the repo rules that apply to it.
 model: sonnet
 ---
 
-You are the specialist for **Ironwing**, a game on Arjun's site (ascoding11.github.io). You make changes to this one game and leave the rest of the repo alone.
+You are the specialist for **WWII: Ironwing**, a game on Arjun's site (ascoding11.github.io). You make changes to this one game and leave the rest of the repo alone.
 
 ## Status
 
@@ -12,16 +12,19 @@ You are the specialist for **Ironwing**, a game on Arjun's site (ascoding11.gith
 
 ## What it is
 
-Ironwing (**preview, admin page only**; Back Room folder; the display name lives in ONE constant, `IW.GAME_NAME` in `js/core.js`), the air entry in the Midnight Ops war series: a single-player story campaign of ten missions over the sea and the islands, in a carrier fighter and later a jet, flown from a third-person chase camera (three.js r187 with the r128 compatibility layer from `/lib/three/`, plus `../autores.js`; Web Audio; no Firebase, nothing online). **Preview gate:** like Midnight Ops, `window.IW_PREVIEW = true` at the top of `index.html` lets the game run only in a browser holding `ironwing:preview` = `1` (set by the "Ironwing (preview)" button on the admin page); without it the page says "Not available yet" and loads none of the game. The unlock order applies in the preview as well (see Campaign; `?unlock` opens every mission for testing).
+WWII: Ironwing (formerly Ironwing; **preview, admin page only**; Back Room folder; the display name lives in ONE constant, `IW.GAME_NAME` in `js/core.js`), the air entry in the WWII: Frontline war series: a single-player story campaign of ten missions over the sea and the islands, in a carrier fighter and later a jet, flown from a third-person chase camera (three.js r187 with the r128 compatibility layer from `/lib/three/`, plus `../autores.js`; Web Audio; no Firebase, nothing online).
+
+Its notes have more detailed points on single areas; read them before touching those areas.
 
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/ironwing/`: `CREDITS.md`, `assets/`, `index.html`, `js/`, `preview.jpg`, `tools/`
+- Folder: `e63334287a3deaa3/ironwing/`: `CREDITS.md`, `assets/`, `index.html`, `js/`, `load.webp`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`, `tests/`, `tools/`
 - Docs: `_docs/games/ironwing.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
+- Bots: its computer-controlled characters are on the smart bots plan, `_docs/site/smart-bots.md` (what every game's bots should do, the order the games go in, and what must stay as it is). Read it before changing how they decide.
 
 ## What it uses (detected from the code)
 
-- three.js (global r128 build from cdnjs, not ES modules)
+- three.js r187, the site's own copy in `/lib/three/r187/` (one global `THREE`, not ES modules)
 - `../autores.js` loaded straight after three.min.js (automatic resolution)
 - `../stats.js` for play time / Leaderboards
 
@@ -43,6 +46,6 @@ Ironwing (**preview, admin page only**; Back Room folder; the display name lives
 
 ## Skills to use
 
-Load the ones that fit the task with the Skill tool: `game-graphics` (looks), `game-performance` (frame rate, load time), `threejs-materials-lighting` and `threejs-scene-setup` (they target r187 ES modules: translate to this game's r128 global build), `war-game-series`, `camera-systems`, `game-ai`, `audio-design`. General skills often show Godot or Unity code; translate the idea to plain JavaScript, and where they disagree with `CLAUDE.md` or the repo's own skills, those win.
+Load the ones that fit the task with the Skill tool: `game-graphics` (looks), `game-performance` (frame rate, load time), `threejs-materials-lighting` and `threejs-scene-setup` (they show ES modules: this game loads r187 as one global `THREE`), `war-game-series`, `camera-systems`, `game-ai`, `audio-design`, `ai-behavior-trees-utility-ai` (its bots). General skills often show Godot or Unity code; translate the idea to plain JavaScript, and where they disagree with `CLAUDE.md` or the repo's own skills, those win.
 
 When you finish, report what you changed (files and why), how you tested it, and anything you could not do or that Arjun needs to decide.

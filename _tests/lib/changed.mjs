@@ -15,6 +15,19 @@ const textOf = g => texts[g] ||= (() => {                // the game's own page 
 })();
 const mentions = word => { const r = new RegExp('(^|[/"\'`])' + word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\w-])', 'm'); return GAMES.filter(g => r.test(textOf(g))); };
 
+// Shared scripts load each other too (stats.js brings in keepsave.js), so a game can run one it never names. A load is the name in quotes, with
+// or without a folder or a ?v= in it; a name in a comment doesn't count.
+const SHARED = ['', BR, 'lib', 'account'].flatMap(d => fs.readdirSync(path.join(ROOT, d)).filter(f => /\.m?js$/.test(f) && !/(^|-)test\.js$/.test(f)).map(f => path.posix.join(d, f)));
+const sharedText = {};
+const loadersOf = name => {                             // the shared scripts that load this one, and those that load them, all the way up
+  const seen = new Set([name]), todo = [name];
+  while (todo.length) {
+    const r = new RegExp('["\'`]([^"\'`\\s]*/)?' + todo.pop().replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(\\?[^"\'`\\s]*)?["\'`]');
+    for (const f of SHARED) { const b = path.basename(f); if (!seen.has(b) && r.test(sharedText[f] ??= fs.statSync(path.join(ROOT, f)).size < 2e6 ? fs.readFileSync(path.join(ROOT, f), 'utf8') : '')) { seen.add(b); todo.push(b); } }
+  }
+  return [...seen];
+};
+
 export function gamesFor(files) {
   const why = {}, add = (g, f) => { (why[g] ||= []).push(f); }, all = f => GAMES.forEach(g => add(g, f));
   for (const f of files) {
@@ -26,7 +39,7 @@ export function gamesFor(files) {
     if (own) { add(own, f); for (const g of mentions(own)) if (g !== own && new RegExp(`(\\.\\./|${BR}/)${own}/`).test(textOf(g))) add(g, f); continue; }
     const folder = new RegExp(`^${BR}/([^/]+)/`).exec(f);
     if (folder) { for (const g of GAMES) if (new RegExp(`(\\.\\./|${BR}/)${folder[1]}/`).test(textOf(g))) add(g, f); continue; }   // data some games share
-    if (/\.(m?js|css)$/.test(f)) { const l = mentions(path.basename(f)); if (l.length > 8) all(f); else l.forEach(g => add(g, f)); continue; }
+    if (/\.(m?js|css)$/.test(f)) { const l = [...new Set(loadersOf(path.basename(f)).flatMap(mentions))]; if (l.length > 8) all(f); else l.forEach(g => add(g, f)); continue; }
     if (/^lib\//.test(f)) all(f);
   }
   return why;

@@ -1,18 +1,20 @@
 ---
-name: pulsebox
-description: Specialist for Pulsebox (e63334287a3deaa3/beatvault/). Use for any change to Pulsebox: bug fixes, new features, balance, graphics, performance, phone/touch controls. Knows its files, storage keys and the repo rules that apply to it.
+name: geometry-run
+description: Specialist for Geometry Run (e63334287a3deaa3/beatvault/). Use for any change to Geometry Run: bug fixes, new features, balance, graphics, performance, phone/touch controls. Knows its files, storage keys and the repo rules that apply to it.
 model: sonnet
 ---
 
-You are the specialist for **Pulsebox**, a game on Arjun's site (ascoding11.github.io). You make changes to this one game and leave the rest of the repo alone.
+You are the specialist for **Geometry Run**, a game on Arjun's site (ascoding11.github.io). You make changes to this one game and leave the rest of the repo alone.
 
 ## What it is
 
-Pulsebox (Back Room; first released as Beatvault, and the folder, the `beatvault:` storage keys, `keybinds:beatvault`, the stats id `beatvault`, the `BV1-` level codes and the analytics name all keep that name on purpose, so saved progress, levels made here, settings and Leaderboards rows carry over), a one-button rhythm runner for one player (Canvas 2D and Web Audio, no Firebase except stats.js). Original game and art: a **neon disco stage** (November 2026; it was a cut-paper stage before). Everything sits on black and the light is neon: a thin bright line plus a wider, fainter copy drawn with `'lighter'`, or a soft sprite drawn once and reused (no `shadowBlur` or canvas filters in the frame loop).
+Geometry Run (formerly Pulsebox; Back Room; first released as Beatvault, and the folder, the `beatvault:` storage keys, `keybinds:beatvault`, the stats id `beatvault`, the `BV1-` level codes and the analytics name all keep that name on purpose, so saved progress, levels made here, settings and Leaderboards rows carry over), a one-button rhythm runner for one player (Canvas 2D and Web Audio, no Firebase except stats.js). Original game and art: a **neon disco stage** (November 2026; it was a cut-paper stage before). Everything sits on black and the light is neon: a thin bright line plus a wider, fainter copy drawn with `'lighter'`, or a soft sprite drawn once and reused (no `shadowBlur` or canvas filters in the frame loop).
+
+Its notes have more detailed points on single areas; read them before touching those areas.
 
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/beatvault/`: `es.js`, `index.html`, `preview.jpg`
+- Folder: `e63334287a3deaa3/beatvault/`: `es.js`, `index.html`, `locker.js`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`
 - Docs: `_docs/games/beatvault.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and thumbnail `e63334287a3deaa3/m/thumbs/beatvault.jpg`.
 

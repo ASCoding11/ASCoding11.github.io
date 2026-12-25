@@ -8,14 +8,17 @@ You are the specialist for **Sky Duel**, a game on Arjun's site (ascoding11.gith
 
 ## What it is
 
-Sky Duel (Back Room), an original arcade dogfighting game for up to 8 planes (three.js r128 with `../autores.js`; the game in `index.html`, planes in `airframes.js`, land and sky in `landscape.js`, everything drawn and synthesised in code). **Modes:** Duel (1v1), free-for-all and 2v2 (Blue vs Orange), first to the kill target (5 to 20) or most kills when the clock runs out; solo against bots, or online. **The map** is one height function (`terrainRaw`, whole-number hash noise so every browser builds the same land) sampled on a 150 × 150 grid over 6 km: green hills, lakes and sharp peaks in the west, a red-rock plateau cut by canyons in the east (`CANYONS` are the centre lines), a ring of mountains round it, and clouds you can fly through (the screen whites out inside one). `terrainH` reads the same two triangles per grid square that the mesh draws, so what you see is what you hit. Past `ARENA_R` a pilot gets 8 seconds to turn back.
+Sky Duel (Back Room), an original arcade dogfighting game for up to 8 planes (three.js r128 with `../autores.js` and `../modelkit.js`; the game is in `index.html`, the planes, missiles, rings and wreckage are built in `airframes.js` and the land, water, sky, clouds, trees, cabins and boats in `landscape.js`, both looks only; everything is drawn and synthesised in code).
+
+Its notes have more detailed points on single areas; read them before touching those areas.
 
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/sky-duel/`: `airframes.js`, `es.js`, `hangar.js`, `index.html`, `landscape.js`, `preview.jpg`
+- Folder: `e63334287a3deaa3/sky-duel/`: `airframes.js`, `es.js`, `hangar.js`, `index.html`, `landscape.js`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`
 - Docs: `_docs/games/sky-duel.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Card: `e63334287a3deaa3/index.html` (Play button `href="/e63334287a3deaa3/sky-duel/"` with `data-invite="vq"`).
 - Phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and thumbnail `e63334287a3deaa3/m/thumbs/sky-duel.jpg`.
+- Bots: its computer-controlled characters are on the smart bots plan, `_docs/site/smart-bots.md` (what every game's bots should do, the order the games go in, and what must stay as it is). Read it before changing how they decide.
 
 ## What it uses (detected from the code)
 
@@ -50,6 +53,6 @@ Sky Duel (Back Room), an original arcade dogfighting game for up to 8 planes (th
 
 ## Skills to use
 
-Load the ones that fit the task with the Skill tool: `game-graphics` (looks), `game-performance` (frame rate, load time), `threejs-materials-lighting` and `threejs-scene-setup` (they target r187 ES modules: translate to this game's r128 global build), `war-game-series`, `camera-systems`, `game-ai`. General skills often show Godot or Unity code; translate the idea to plain JavaScript, and where they disagree with `CLAUDE.md` or the repo's own skills, those win.
+Load the ones that fit the task with the Skill tool: `game-graphics` (looks), `game-performance` (frame rate, load time), `threejs-materials-lighting` and `threejs-scene-setup` (they target r187 ES modules: translate to this game's r128 global build), `war-game-series`, `camera-systems`, `game-ai`, `ai-behavior-trees-utility-ai` (its bots). General skills often show Godot or Unity code; translate the idea to plain JavaScript, and where they disagree with `CLAUDE.md` or the repo's own skills, those win.
 
 When you finish, report what you changed (files and why), how you tested it, and anything you could not do or that Arjun needs to decide.

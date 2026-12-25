@@ -7,6 +7,22 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Sandspike: calmer with reduced motion": "Sandspike: más calma con movimiento reducido",
+    "If your device is set to reduce motion, the beach no longer shakes or flashes white on big spikes.": "Si tu dispositivo está configurado para reducir el movimiento, la playa ya no tiembla ni destella en blanco con los remates fuertes.",
+    "Sandspike": "Sandspike",
+    "Blitzline speaks Spanish": "Blitzline habla español",
+    "Blitzline": "Blitzline",
+    "Play the whole match in Spanish: every play, penalty, hint and final score.": "Juega todo el partido en español: cada jugada, castigo, pista y marcador final.",
+    "Pick ES in Game setup, or EN to go back to English.": "Elige ES al preparar el partido, o EN para volver al inglés.",
+    "About and the Terms now say who runs the site": "La página Acerca de y los Términos ya dicen quién lleva el sitio",
+    "The About page and the Terms of use name the two students behind ASCoding, Arjun and Nico.": "La página Acerca de y los Términos de uso nombran a los dos estudiantes detrás de ASCoding, Arjun y Nico.",
+    "Sumo Duel: calmer with reduced motion": "Sumo Duel: más calma con movimiento reducido",
+    "If your device is set to reduce motion, the ring no longer shakes on big hits.": "Si tu dispositivo está configurado para reducir el movimiento, el ring ya no tiembla con los golpes fuertes.",
+    "Sumo Duel": "Sumo Duel",
+    "Home page: move the wind tunnel shapes right up to the words": "Página de inicio: lleva las figuras del túnel de viento hasta las palabras",
+    "The satellite, the car and the chart can now go into the open space beside the buttons and under the name. An invisible box used to stop them well short of it.": "El satélite, el coche y la gráfica ya pueden entrar en el espacio libre junto a los botones y bajo el nombre. Antes una caja invisible los frenaba mucho antes.",
+    "Home page: the most played games and the newest ones, up front": "Página de inicio: los juegos más jugados y los más nuevos, en primer plano",
+    "The six games on the home page are now the four most played (Slipstream, Shell Crackers, Updraft and Chromaflage) and the two newest (Long Hunt and Blitzline).": "Los seis juegos de la página de inicio son ahora los cuatro más jugados (Slipstream, Shell Crackers, Updraft y Chromaflage) y los dos más nuevos (Long Hunt y Blitzline).",
     "Rimshot: calmer with reduced motion": "Rimshot: más calma con movimiento reducido",
     "If your device is set to reduce motion, the arena no longer shakes or flashes on big shots.": "Si tu dispositivo está configurado para reducir el movimiento, la cancha ya no tiembla ni destella con los grandes tiros.",
     "Rimshot": "Rimshot",

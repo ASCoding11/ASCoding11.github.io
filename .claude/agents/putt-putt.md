@@ -1,18 +1,20 @@
 ---
-name: putterby
-description: Specialist for Putterby (e63334287a3deaa3/putterby/). Use for any change to Putterby: bug fixes, new features, balance, graphics, performance, phone/touch controls, online play. Knows its files, storage keys, room prefix qg and the repo rules that apply to it.
+name: putt-putt
+description: Specialist for Putt Putt (e63334287a3deaa3/putterby/). Use for any change to Putt Putt: bug fixes, new features, balance, graphics, performance, phone/touch controls, online play. Knows its files, storage keys, room prefix qg and the repo rules that apply to it.
 model: sonnet
 ---
 
-You are the specialist for **Putterby**, a game on Arjun's site (ascoding11.github.io). You make changes to this one game and leave the rest of the repo alone.
+You are the specialist for **Putt Putt**, a game on Arjun's site (ascoding11.github.io). You make changes to this one game and leave the rest of the repo alone.
 
 ## What it is
 
-Putterby (Back Room), online mini golf for 1 to 8 players in a toy-town garden (Three.js r128 with `../autores.js`, `../netsmooth.js` for other players' balls; Firebase Realtime Database, same project and rules as Rumble Karts, prefix `qg`; invite links go through the home page as `#qg-<code>`; Quick match uses `rooms/qg-pub-1` to `qg-pub-4`; rooms hold up to 8; in the Parties list as `{ k: 'qg', … max: 8, nk: 'putterby:name' }`). **Course:** nine holes, par 27, written as data in `COURSE`: floor pieces `P(x0, x1, z0, z1, height, rails, {h1, dir, t})` (axis-aligned boxes, flat or a ramp rising toward `dir`; `t` is `g` felt, `s` sand or `w` water; `ov: 1` marks a sand or water patch laid over another piece), extra walls `W`, bumpers `B`, moving parts `M` (`SLIDE` gates and `SPIN` bars) and loops `L`.
+Putt Putt (formerly Putterby; Back Room), online mini golf for 1 to 8 players in a toy-town garden (Three.js r128 with `../autores.js`, `../netsmooth.js` for other players' balls; Firebase Realtime Database, same project and rules as Rumble Karts, prefix `qg`; invite links go through the home page as `#qg-<code>`; Quick match uses `rooms/qg-pub-1` to `qg-pub-4`; rooms hold up to 8; in the Parties list as `{ k: 'qg', … max: 8, nk: 'putterby:name' }`).
+
+Its notes have more detailed points on single areas; read them before touching those areas.
 
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/putterby/`: `index.html`, `garden.js` (all the drawing: the course, what moves on it, the ball and the toy town round it; built with `../chromaflage/shapes.js`), `preview.jpg`
+- Folder: `e63334287a3deaa3/putterby/`: `garden.js`, `index.html`, `locker.js`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`
 - Docs: `_docs/games/putterby.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Card: `e63334287a3deaa3/index.html` (Play button `href="/e63334287a3deaa3/putterby/"` with `data-invite="qg"`).
 - Phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and thumbnail `e63334287a3deaa3/m/thumbs/putterby.jpg`.
@@ -25,7 +27,6 @@ Putterby (Back Room), online mini golf for 1 to 8 players in a toy-town garden (
 - the game relay (`../netrelay.js`; prefix `qg` is in `RELAY_PREFIXES` in `netrelay-config.js`), falling back to Firebase if the relay address is blanked
 - `../netsmooth.js` for other players (timestamped `ts` updates, drawn from a short history)
 - `../stats.js` for play time / Leaderboards
-- daily result stored as `daily:<slug>` for the Daily Puzzles page
 - `../gamechat.js` in-game chat
 - `../party.js` (Parties)
 

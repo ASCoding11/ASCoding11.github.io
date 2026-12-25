@@ -17,7 +17,7 @@ Unfurl (Back Room; off the puzzle lists since 18 Nov 2026 and archived, folder k
 
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/unfurl/`: `index.html`, `preview.jpg`
+- Folder: `e63334287a3deaa3/unfurl/`: `index.html`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`
 - Docs: `_docs/games/unfurl.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Shared files: `e63334287a3deaa3/geo-data/` (also used by hotspot, outline, overland). A change there affects those games too, so check them as well or keep the change backwards compatible.
 
@@ -25,6 +25,7 @@ Unfurl (Back Room; off the puzzle lists since 18 Nov 2026 and archived, folder k
 
 - plain DOM, no canvas engine
 - `../stats.js` for play time / Leaderboards
+- daily result stored as `daily:<slug>` for the Daily Puzzles page
 
 ## Must stay true
 

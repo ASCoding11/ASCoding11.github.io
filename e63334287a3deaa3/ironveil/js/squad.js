@@ -85,11 +85,12 @@
       if (t) { face = Math.atan2(t.x - f.x, t.z - f.z); pitch = Math.atan2((t.y + 1.2) - (f.y + 1.4), Math.max(1, Math.hypot(t.x - f.x, t.z - f.z))); }
       else if (sp < 0.1 && dg < 3) face = Q ? Q.face : P.yaw + Math.PI + (f.slot ? -0.5 : 0.5);      // at rest he looks the way you look (or out from his post)
       { const g = MO.flank && MO.flank.steer(f, dt, sp, tx, tz, f.way, f.wi, !!t); if (g) { tx = g.x; tz = g.z; if (sp > 0 && !t) face = g.h; sp = g.sp; } }
-      EN.drive(f, dt, tx, tz, t ? sp * 0.6 : sp, face, !!t, (!!t && sp < 0.1 && (Q ? true : dp < 12)) || (hot && sp < 0.1 && f.hp < TS.hp * TS.hurt), pitch);
+      const dry = !!MO.drill && MO.drill.tick(f);      // (his clip is empty: he reloads, on one knee when he stands still. drill.js)
+      EN.drive(f, dt, tx, tz, t ? sp * 0.6 : sp, face, !!t && !dry, dry && sp < 0.1 || (!!t && sp < 0.1 && (Q ? true : dp < 12)) || (hot && sp < 0.1 && f.hp < TS.hp * TS.hurt), pitch);
       { const R = f.rx; let n = Math.min(8, Math.ceil(dt / 0.008)); const h = dt / n; while (n-- > 0) for (let i = 0; i < 11; i++) { R[12 + i] += (-EN.RK[i] * R[i] - EN.RC[i] * R[12 + i]) * h; R[i] += R[12 + i] * h; } }      // a hit's jolt settles (the same springs as the enemy's: enemy.js)
       f.fo.x = f.x; f.fo.y = f.y; f.fo.z = f.z; f.fo.ay = f.y + 1.2 - f.crouch * 0.4;
       // --- an aimed shot every second or two
-      if (t && f.aim > 0.8) { f.shootT -= dt;
+      if (t && !dry && f.aim > 0.8) { f.shootT -= dt;
         if (f.shootT <= 0) { f.shootT = 1.3 + Math.random() * 1.2; const d = Math.hypot(t.x - f.x, t.z - f.z), A = MO.audio;
           const mx = f.x + Math.sin(f.h) * 0.7, my = f.y + 1.42 - f.crouch * 0.45, mz = f.z + Math.cos(f.h) * 0.7, good = Math.random() < MO.clamp(0.62 - d * 0.011, 0.16, 0.55) * (MO.time - yours > TS.lean ? lean() : 1);
           let hx = t.hx === undefined ? t.x : t.cx, hy = t.y + 1.15 - t.crouch * 0.3 - t.duck * 0.3, hz = t.hz === undefined ? t.z : t.cz;
@@ -98,7 +99,7 @@
           if (good) { MO.fx.tracer(mx, my, mz, hx, hy, hz, true); MO.fx.impact(hx, hy, hz, -dx, 0.2, -dz, 'flesh'); t.hit(40, false, dx, dz, false, { x: hx, y: hy, z: hz, dy: dy, f: MO.TUNE.enemy.fall.base + 40 * MO.TUNE.enemy.fall.perDmg }); }
           else { const far = MO.phys.ray(mx, my, mz, dx, dy, dz, 120, hit, true) ? hit.t : 120; MO.fx.tracer(mx, my, mz, mx + dx * far, my + dy * far, mz + dz * far, true);
             if (far < 120) MO.fx.impact(hit.x, hit.y, hit.z, hit.nx, hit.ny, hit.nz, hit.box ? hit.box.tag : MO.ground.at(hit.x, hit.z).kind); }
-          A && A.play('shot', { x: mx, y: my, z: mz, vol: 0.85, pitch: 0.8 }); MO.fx.light(mx, my, mz, [1, 0.62, 0.3], 7, 14, 0.07); f.flinch = 0.35; } }
+          A && A.play('shot', { x: mx, y: my, z: mz, vol: 0.85, pitch: 0.8 }); MO.fx.light(mx, my, mz, [1, 0.62, 0.3], 7, 14, 0.07); f.flinch = 0.35; if (MO.drill) MO.drill.fired(f); } }
       else f.shootT = Math.max(f.shootT, 0.5);
     }
   };
