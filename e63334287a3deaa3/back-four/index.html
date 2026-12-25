@@ -116,7 +116,9 @@ function showResult(){
 }
 function setMode(m){mode=m;Array.prototype.forEach.call($('modes').children,b=>b.classList.toggle('on',b.getAttribute('data-m')===m));load();scrollTo(0,0)}
 $('modes').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(b&&b.getAttribute('data-m')!==mode)setMode(b.getAttribute('data-m'))});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!S.done&&S.sel.length===4&&!document.querySelector('.modal:not([hidden])'))submit()});
+// Enter sends the four, unless it is pressed on a button: then it does what the button says. A button clicked with the mouse lets go of the focus, so Enter still sends after Shuffle.
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!S.done&&S.sel.length===4&&!(e.target.closest&&e.target.closest('button,a'))&&!document.querySelector('.modal:not([hidden])'))submit()});
+$('acts').addEventListener('click',e=>{const b=e.detail&&e.target.closest('button');if(b)b.blur()});
 load();
 if(navigator.webdriver)window.__game={PZ,get S(){return S},submit,setMode,load,shareText,pick:names=>{S.sel=names.slice();render()}};
 })();

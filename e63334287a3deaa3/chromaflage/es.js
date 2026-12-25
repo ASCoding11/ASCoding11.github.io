@@ -102,6 +102,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Settings': 'Ajustes', 'Mouse speed': 'Velocidad del mouse', 'Volume': 'Volumen', 'Graphics': 'Gráficos', 'Graphics quality': 'Calidad gráfica', 'Pretty': 'Lindo', 'Fast': 'Rápido',
   'Advertisement': 'Publicidad', 'Online maps today: {a}, {b} and {c}. The map changes every 15 minutes.': 'Mapas online de hoy: {a}, {b} y {c}. El mapa cambia cada 15 minutos.',
   'You were invited to room cf-{c}. Press Play in room to join.': 'Te invitaron a la sala cf-{c}. Pulsa Jugar en sala para entrar.',
+  'Getting the map ready…': 'Preparando el mapa…',
   'Connecting…': 'Conectando…', 'Finding a lobby…': 'Buscando una sala…', 'Still signing in…': 'Todavía iniciando sesión…',
   "Couldn't reach the game database. If you're on a school or work network it may be blocking it; try another network, or play a practice mode.": 'No se pudo llegar a la base de datos del juego. Si estás en la red de la escuela o del trabajo, puede estar bloqueada; prueba otra red o juega una práctica.',
   'Could not reach the game server. Check your connection, or play a practice mode.': 'No se pudo llegar al servidor del juego. Revisa tu conexión o juega una práctica.',

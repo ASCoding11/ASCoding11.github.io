@@ -1,5 +1,6 @@
 // How to start, pause and restart every public game, for measure.mjs. Folder names; selectors are tapped in order, each as soon as it shows.
 //   play     from the page opening to being in the game        pause    opens the pause menu        restart  from play back to a fresh start (after pause)
+//            (a step that starts with js: is run instead of tapped)
 //   again    tapped whenever it shows, so ten minutes of play carry on after a game is over
 //   thumbs   how to play: { left:false } no stick, { swipe:true }, { tapOnly:true }, { only:'selector' } what may be tapped
 //   stays    the last button is still on the page once you are playing
@@ -25,7 +26,7 @@ export const GAMES = {
   'asteroid-run': { play: ['#contBtn'], pause: '#tP', restart: ['#restartBtn'], wide: true },
   'rollaway': { play: ['#howGo', '#runBtn'], pause: '#tP', restart: ['#restartBtn'], again: ['#again'] },
   'escapade': { play: ['#playBtn'], pause: '#tPause', restart: ['#restartBtn'], again: ['#resAgain'], wide: true },
-  'chromaflage': { play: ['#pracHide'], pause: '#tMenu', restart: ['#leave', '#pracHide'], again: ['#again'], wide: true },
+  'chromaflage': { play: ['#pracHide'], pause: '#tMenu', restart: ['#leave', '#pracHide'], again: ['#again'], wide: true, clock: '__cf.clock' },
   'odd-one-out': { play: ['#pracHunt'], pause: '#tMenu', restart: ['#leave', '#pracHunt'], again: ['#again'], wide: true, clock: '__ph.clock' },
   'showdown': { play: ['#practice'], pause: null, restart: ['#bLeave', '#leaveYes', '#practice'], thumbs: one },
   'puffer-party': { play: ['#solo'], pause: null, restart: ['#quit', '#solo'], thumbs: keys },
@@ -52,7 +53,7 @@ export const GAMES = {
   'halfsky': { play: ['button'], stays: true, pause: '#pauseBtn', restart: ['#pRestart'], again: ['#againBtn'] },
   'lanternhold': { play: ['#soloBtn'], pause: '#bMenu', restart: ['#pRestart'], again: ['#eMain'], wide: true },
   'windrow': { play: ['#playBtn'], pause: '#tPause', restart: ['#pTitle', '#playBtn'], wide: true },
-  'ebbwork': { play: ['#bStart'], pause: '#bPause', restart: ['#bRestart'], again: ['#bAgain'], wide: true },
+  'ebbwork': { play: ['#bStart'], pause: '#bPause', restart: ["js:__ew.start('yard')"], again: ['#bAgain'], wide: true, clock: '__ew.world.t' },   // (the first job has no restart button)
   'hush-pools': { play: ['#solo'], pause: '#menuBtn', restart: ['#leave', '#solo'], again: ['#again'], wide: true },
   'stringwatch': { play: ['#bStart', '#bClockIn'], pause: '#bPause', restart: ['#bRestart'], again: ['#bAgain', '#bClockIn'], wide: true, clock: '__sw.S.t' },
   'backrooms-escape': { play: ['#play'], pause: '#tPause', restart: ['#restart'], again: ['#again'], wide: true, clock: '__bre.G.t' },
