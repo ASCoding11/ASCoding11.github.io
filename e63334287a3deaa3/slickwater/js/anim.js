@@ -36,17 +36,27 @@
       x.send();
     });
   }
-  A.load = function (base, ver, prog) {
-    if (A._p) return A._p;
-    A._p = Promise.all([fetch(base + 'anim.json?v=' + ver).then(function (r) { if (!r.ok) throw new Error('anim.json ' + r.status); return r.json(); }), getBin(base + 'anim.bin?v=' + ver, prog)])
-      .then(function (r) { decode(r[0], r[1]); return A; });
-    return A._p;
+  // A library is <url>.json (which clips, and where each begins) and its numbers: <url>.bin as they are, or <url>.pack, the same ones at two fifths of the size
+  // (tools/people/pack.js; asked for by name: 'assets/people/roles.pack')
+  function get(url, ver, prog) {
+    var z = /\.pack$/.test(url), base = z ? url.slice(0, -5) : url;
+    return Promise.all([fetch(base + '.json?v=' + ver).then(function (r) { if (!r.ok) throw new Error(base + ' ' + r.status); return r.json(); }), getBin(base + (z ? '.pack?v=' : '.bin?v=') + ver, prog)])
+      .then(function (r) { return !z ? r : new Response(new Blob([r[1]]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer().then(function (b) { return [r[0], A.unpack(r[0], b)]; }); });
+  }
+  // Packed: one number of one bone after another, each through all frames of its clip, as how far it is from where the last two would have led (zigzag); first the low bytes
+  // of all, then the high ones; then gzip. Here back into the .bin it was made from, to the last byte.
+  A.unpack = function (j, buf) {
+    var b = new Uint8Array(buf), n = b.length >> 1, at = 0, out = new Uint16Array(n), next = function () { var x = b[at] | b[at + n] << 8; at++; return x & 1 ? ~(x >> 1) : x >> 1; };
+    function track(o, step, N) { for (var f = 0, p = 0, q = 0, v; f < N; f++) { v = next() + (f > 1 ? 2 * p - q : p) & 65535; out[o + f * step] = v; q = p; p = v; } }
+    Object.keys(j.clips).forEach(function (name) { var c = j.clips[name], o = c.off / 2, k, w = c.a.length * 3; for (k = 0; k < c.c.length * 3; k++) track(o++, 1, 1); for (k = 0; k < w; k++) track(o + k, w, c.n); o += w * c.n; for (k = 0; k < 3; k++) track(o + k, 3, c.n); });
+    return out.buffer;
   };
+  A.load = function (url, ver, prog) { return A._p || (A._p = get(url, ver, prog).then(function (r) { decode(r[0], r[1]); return A; })); };
 
   // more clips of the same kind for the same skeleton, beside those already here; one of the same name takes the old one's place, or with `keep` is left out (js/motion.js)
   A.more = function (url, ver, keep) {
-    return Promise.all([A._p, fetch(url + '.json?v=' + ver).then(function (r) { if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); }), getBin(url + '.bin?v=' + ver)])
-      .then(function (r) { if (r[1].bones.join() !== A.bones.join()) throw new Error(url + ': another skeleton'); if (keep) Object.keys(r[1].clips).forEach(function (n) { if (A.clips[n]) delete r[1].clips[n]; }); decode(r[1], r[2]); return A; });
+    return Promise.all([A._p, get(url, ver)])
+      .then(function (r) { var j = r[1][0]; if (j.bones.join() !== A.bones.join()) throw new Error(url + ': another skeleton'); if (keep) Object.keys(j.clips).forEach(function (n) { if (A.clips[n]) delete j.clips[n]; }); decode(j, r[1][1]); return A; });
   };
 
   function decode(j, buf) {

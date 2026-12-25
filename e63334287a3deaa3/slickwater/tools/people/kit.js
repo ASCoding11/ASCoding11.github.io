@@ -1,7 +1,7 @@
 /* Turns recipes for MotionKit (../../../motionkit, the owner's own animation engine: see .claude/skills/character-animation) into clips on our
  * people's skeleton, in the format of js/anim.js, and measures clips of any of the libraries.
  *
- *   node tools/people/kit.js build                    roles.txt -> assets/people/roles.bin + roles.json (then bump ROLES_VERSION in js/chars.js)
+ *   node tools/people/kit.js build                    roles.txt -> assets/people/roles.pack + roles.json (then bump ROLES_VERSION in js/chars.js)
  *   node tools/people/kit.js try /tmp/x "run" "pickUp weight=60"      any recipes, as clips t0, t1 ...: /tmp/x.bin + /tmp/x.json, to film with tests/strip.js
  *   node tools/people/kit.js audit [clip ...]          slide, sink, pop and seam of our clips (all of them without names); --lib /tmp/x adds a library
  *
@@ -77,14 +77,14 @@ function write(clips, out) {
     const off = buf.length; K.forEach(j => rot(c.Q[0][j])); c.Q.forEach(f => A.forEach(j => rot(f[j]))); c.P.forEach(p => p.forEach(x => u16(Math.max(-32767, Math.min(32767, Math.round(x * 4000))) & 65535))); while (buf.length % 4) buf.push(0);
     js[name] = Object.assign({ n: c.n, dur: +c.dur.toFixed(4), loop: c.loop, off, c: K, a: A }, c.meta);
   }
-  fs.writeFileSync(out + '.bin', Buffer.from(buf)); fs.writeFileSync(out + '.json', JSON.stringify({ v: 2, bones: BONES, posScale: 1 / 4000, clips: js })); console.log(out + '.bin', (buf.length / 1024).toFixed(0) + ' KB,', Object.keys(js).length, 'clips');
+  const doc = { v: 2, bones: BONES, posScale: 1 / 4000, clips: js }, pack = require('./pack.js').pack(doc, Buffer.from(buf)); fs.writeFileSync(out + '.pack', pack); fs.writeFileSync(out + '.json', JSON.stringify(doc)); console.log(out + '.pack', (pack.length / 1024).toFixed(0) + ' KB,', Object.keys(js).length, 'clips');
 }
 
 // ------------------------------------------------------------------ the libraries as the game reads them, and their numbers
 async function library(more, raw) {
   const g = globalThis; g.RP = {}; g.fetch = u => Promise.resolve({ ok: true, json: () => JSON.parse(fs.readFileSync(u.split('?')[0])) });
   g.XMLHttpRequest = function () { this.open = (a, u) => { this.u = u.split('?')[0]; }; this.send = () => { const b = fs.readFileSync(this.u); this.status = 200; this.response = b.buffer.slice(b.byteOffset, b.byteOffset + b.length); setImmediate(this.onload); }; };
-  (0, eval)(fs.readFileSync(ME + 'js/anim.js', 'utf8')); const A = g.RP.Anim; await A.load(H + 'blacktie/assets/', '1'); for (const f of [ME + 'assets/people/moves', !raw && ME + 'assets/people/roles'].concat(more || [])) if (f && fs.existsSync(f + '.bin')) await A.more(f, '1'); return A;
+  (0, eval)(fs.readFileSync(ME + 'js/anim.js', 'utf8')); const A = g.RP.Anim; await A.load(H + 'blacktie/assets/anim', '1'); for (const f of [ME + 'assets/people/moves', !raw && ME + 'assets/people/roles'].concat(more || [])) if (f && fs.existsSync(f + '.pack')) await A.more(f + '.pack', '1'); else if (f && fs.existsSync(f + '.bin')) await A.more(f, '1'); return A;
 }
 function joints(A, pose) { const G = {}, X = {}; rig.names.forEach((n, k) => { const i = A.idx[n], q = i !== undefined ? [0, 1, 2, 3].map(c => pose.q[i * 4 + c]) : rig.Q[k], p = rig.parents[k], t = n === 'pelvis' ? Array.from(pose.p) : rig.T[k]; if (p < 0) { G[n] = q; X[n] = t; return; } const P = rig.names[p]; G[n] = m.qn(m.qm([], G[P], q)); X[n] = m.qrot([], G[P], t).map((x, c) => x + X[P][c]); }); return { G, X }; }
 // slide: how far the ball of a foot drifts while that foot is down (cm). Down is told the same way for every clip, from the motion itself: within 2.5 cm of

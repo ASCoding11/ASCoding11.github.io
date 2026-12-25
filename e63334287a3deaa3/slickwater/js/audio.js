@@ -32,7 +32,7 @@
   var held = true;                                       // (the title comes first)
   A.hold = function (on) { held = !!on; if (!A.ok || !ctx.suspend || ctx.startRendering) return; if (held) ctx.suspend(); else { ctx.resume(); unlock(); } };      // (asked for whatever the state says: it changes a moment after it is told to)
   A.init = function () {
-    if (A.ok) { if (ctx.state === 'suspended' && !held) ctx.resume(); return; }
+    if (A.ok) { if (ctx.state !== 'running' && !held) ctx.resume(); return; }   // (an iPhone calls it 'interrupted' after an alarm or a call, and leaves it silent until it is asked for in a tap)
     var c; try { c = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
     A.use(c); A.hold(held); A.load(FIRST, 0);
   };

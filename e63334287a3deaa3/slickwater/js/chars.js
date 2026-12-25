@@ -3,7 +3,7 @@
  *
  * Assets (assets/people; licences in credits/people.md): the cast, the Bastion's guards, City Patrol, robbers and 44 New
  * Yorkers, one GLB each, made by tools/people, all on one 67-joint skeleton; and the motion library from Agent 00X
- * (anim.json + anim.bin). BODIES says who there is, KINDS which bodies a kind of person may have. Only some are there at
+ * (anim.json + anim.pack). BODIES says who there is, KINDS which bodies a kind of person may have. Only some are there at
  * the start; the rest come while the game runs (C.need asks for some at once), and a kind that is not there yet is a New Yorker until it is.
  *
  * Actor (1 unit = 1 m, feet at the origin, facing +Z, +X is the character's left):
@@ -117,9 +117,9 @@
   }
   C.load = function (onProgress) {
     if (C._p) return C._p;
-    var files = Object.keys(BODIES).filter(function (n) { return !BODIES[n].late && !BODIES[n].ask; }), seen = {}, totals = { anim: 8.4e5 }; files.push(C.first()); lateOnes(); files.forEach(function (n) { totals[n] = 2.5e5; });
+    var files = Object.keys(BODIES).filter(function (n) { return !BODIES[n].late && !BODIES[n].ask; }), seen = {}, totals = { anim: 3.4e5 }; files.push(C.first()); lateOnes(); files.forEach(function (n) { totals[n] = 2.5e5; });
     function prog(n, a, b) { seen[n] = a; if (b) totals[n] = b; var x = 0, y = 0; for (var k in totals) { x += Math.min(seen[k] || 0, totals[k]); y += totals[k]; } if (onProgress) onProgress(Math.min(0.99, x / y)); }
-    var got = files.map(function (n) { var f = file(n, prog); f.catch(function () {}); return f; }), moves = A.load(ASSETS, ANIM_VERSION, function (a, b) { prog('anim', a, b); }), roles = A.more(OWN + 'roles', ROLES_VERSION).catch(function (e) { C.info.errors.push(String(e)); }); moves.catch(function () {});   // (what fails is told below)
+    var got = files.map(function (n) { var f = file(n, prog); f.catch(function () {}); return f; }), moves = A.load(OWN + 'anim.pack', ANIM_VERSION, function (a, b) { prog('anim', a, b); }), roles = A.more(OWN + 'roles.pack', ROLES_VERSION).catch(function (e) { C.info.errors.push(String(e)); }); moves.catch(function () {});   // (what fails is told below)
     C._p = (window.MeshoptDecoder ? Promise.resolve() : addScript(ASSETS + 'lib/meshopt_decoder.js')).then(function () { return window.MeshoptDecoder && MeshoptDecoder.ready; })
       .then(function () {
         return Promise.all(files.map(function (n, i) { return loadGLB(n, prog, got[i]).then(function (g) { return template(n, g); }); }).concat([moves, roles]));
@@ -180,7 +180,7 @@
     for (i = ny.length - 1; i > 0; i--) { j = Math.random() * (i + 1) | 0; x = ny[i]; ny[i] = ny[j]; ny[j] = x; }
     ny.length = Math.min(ny.length, Math.max(0, ((RP.Squeeze && RP.Squeeze.can() ? RP.touch ? PHONE : ROOMY : ROOM)[RP.R.qname] || 22) - FIRST.length)); if (C.only) ny = C.only.filter(function (n) { return BODIES[n] && BODIES[n].ny && BODIES[n].late; });
     function put(n, rank) { P.push(RP.sys.later('people:' + n, function () { return C.fetch(n).catch(function (e) { C.info.errors.push(n); console.error('[people] ' + n, e); }); }, rank)); }
-    P.push(RP.sys.later('moves', function () { return A.more(OWN + 'moves', MOVES_VERSION, true).catch(function (e) { C.info.errors.push(String(e)); }); }, 4));
+    P.push(RP.sys.later('moves', function () { return A.more(OWN + 'moves.pack', MOVES_VERSION, true).catch(function (e) { C.info.errors.push(String(e)); }); }, 4));
     ny.forEach(function (n, i) { put(n, i < 6 ? 5 : 20); });
     all.forEach(function (n) { if (!BODIES[n].ny) put(n, n === 'mara' || n === 'jonah' ? 4 : /^patrol/.test(n) ? 40 : /^door/.test(n) ? 42 : /^rob/.test(n) ? 45 : RP.Talk && RP.Talk.NAMES && RP.Talk.NAMES[n] || 'odell nell dov fenn hale marlow'.indexOf(n) >= 0 ? 30 : 60); });
     C._late = Promise.all(P);

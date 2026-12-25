@@ -258,7 +258,8 @@
       showScreen(seen || RP.test ? 'title' : 'note'); var up = L.done(); if (!RP.test) { S.rest(); return up; } if ($('ls')) $('ls').style.display = 'none';
     }).then(function () { window.__ready = true; }).catch(function (e) { console.error(e); L.fail('The game stopped while it was starting.'); });
   };
-  window.addEventListener('pointerdown', function () { RP.Audio.init(); }, { once: false }); window.addEventListener('keydown', function () { RP.Audio.init(); }, { once: true });
+  ['pointerdown', 'touchend'].forEach(function (n) { window.addEventListener(n, function () { RP.Audio.init(); }, true); });   // (Safari counts the finger coming up as the tap)
+  window.addEventListener('keydown', function () { RP.Audio.init(); }, { once: true });
   window.addEventListener('pagehide', function () { if (G.running && !RP.Run.cur) Game.keep(); });
 
   // ------------------------------------------------------------------ the test hook
