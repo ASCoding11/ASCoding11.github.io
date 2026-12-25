@@ -9,7 +9,7 @@ const read = f => fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : nu
 for (const n of only.length ? only : Object.keys(GAMES)) {
   const s = dir && read(path.join(dir, n + '.json')), m = dir && read(path.join(dir, n + '.memory.json')), g = data.games[n] ||= {}, o = g[when] ||= {};
   if (s) { for (const k of KEEP) if (s[k] !== undefined && s[k] !== null) o[k] = s[k]; if (s.loadOnly) o.loadOnly = true; o.paused = s.paused && s.paused.drawnPerSec; }
-  if (m && m.start) { o.memStart = m.start.total; if (m.after10) o.mem10 = m.after10.total; if (m.after5) o.mem5 = m.after5.total; o.restarts = m.restarts; }
+  if (m && m.start) { o.memStart = m.start.total; if (m.after10) o.mem10 = m.after10.total; if (m.restarts) o.mem5 = m.after5.total; else delete o.mem5; o.restarts = m.restarts; }
 }
 // How bad it is for a player: a point is about one thing a player would notice once. Waiting counts most, then a jerky picture, then freezes, then memory a cheap phone may not have.
 export const score = o => {
