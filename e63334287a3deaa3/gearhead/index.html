@@ -568,6 +568,10 @@ body.touch #jobLn{position:relative}body.touch #jobLn::after{content:'';position
   #panel:not(.look) .card,#dlg .card{zoom:1.2}
 }
 @media (pointer:fine) and (min-width:1400px) and (min-height:600px){.mb .l,.mb.adb b{font-size:16px}}   /* (narrower, and the four buttons would not fit on one line in Spanish) */
+/* the four buttons stay on one line in their 44vw: first the count of ads left goes, then, in Spanish, the pictures beside the words */
+@media (min-width:1001px) and (max-width:1180px) and (min-height:501px){.mb.adb .left{display:none}}
+@media (min-width:1001px) and (max-width:1399px) and (min-height:501px){html[lang=es] .mb.adb .left{display:none}}
+@media (min-width:1001px) and (max-width:1199px) and (min-height:501px){html[lang=es] .mb:not(.adb):not(.gem) svg{display:none}}
 @media (pointer:fine) and (min-width:1300px) and (min-height:820px){#panel.look .card{zoom:1.2;width:430px}}
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="gearhead" data-board-in="#title .mini" defer></script>
@@ -687,6 +691,7 @@ body.touch #jobLn{position:relative}body.touch #jobLn::after{content:'';position
 <script src="js/core.js"></script>
 <script src="js/wrecks.js"></script>
 <script src="js/models.js"></script>
+<script src="js/lot.js"></script>
 <script src="js/world.js"></script>
 <script src="js/way.js"></script>
 <script src="js/cars.js"></script>

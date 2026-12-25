@@ -2,10 +2,12 @@
  * What a chapter is told with (GB.Stage): people, scenes, rescues.
  *
  *   p = Stage.person('olu', { x, y, z, yaw, idle, pose })     p.go(x, z, speed) -> { done } · p.face(point | actor) · p.idle(name) · p.pose(name) · p.gone
- *   yield* Stage.talk([ids], { ines: P, olu: p }, { wide })   a conversation: the camera finds whoever is speaking. Jump or fire skips a line, hold it to skip the scene
+ *   Stage.begin('c1a') ... Stage.end()                        a scene: he stands still and the story has the camera. One press of jump skips it and leaves its recap on a slide
+ *                                                             (js/recaps.js). 'c1a' again further on: what comes next is a scene of its own. Stage.play(): he can move again
+ *   yield* Stage.talk([ids], { rafa: P, olu: p }, { wide, id }) a conversation: the camera finds whoever is speaking. Fire goes on to the next line
  *   yield* Stage.shots([{ pos, at, fov, t, ease, roll }])     a list of camera moves
- *   yield* Stage.reach(point, r, { goal, label })             she has to get there
- *   Stage.carry(p) · Stage.drop()                             somebody in her arms                     Stage.faller(p, v)   somebody falling; catch them gently
+ *   yield* Stage.reach(point, r, { goal, label })             he has to get there
+ *   Stage.carry(p) · Stage.drop()                             somebody in his arms                     Stage.faller(p, v)   somebody falling; catch them gently
  *   yield* Stage.hold({ t, label, each, need })               bear a weight: hold E, brace (jump) when it lurches
  *   Stage.fire(x, y, z, r)                                    burns until it is clapped out           Stage.walkers(n)     people on the pavements
  */
@@ -34,7 +36,7 @@
     };
     p.show = function (on) { a.setVisible(on); return p; }; p.dispose = function () { a.dispose(); }; p.leave = function () { p.gone = true; }; p.actor.noHabits = o.still; if (o.idle) p.idle(o.idle, 0); if (o.pose) p.pose(o.pose, 99); G.actors.push(p); return p;
   };
-  // ordinary people on the pavements round her. They run when something breaks
+  // ordinary people on the pavements round him. They run when something breaks
   S.walkers = function (n, kinds) {
     var l = [], fear = 0; kinds = kinds || ['townA', 'townB', 'townC', 'townD']; S.hear('smashed', function () { fear = 6; }); function put(p, first) { var P = G.player.pos, a = Math.random() * 6.28, d = first ? M.rnd(8, 45) : M.rnd(38, 55), x = P.x + Math.sin(a) * d, z = P.z + Math.cos(a) * d; x = GB.Map.street('x', Math.round((x + 408) / 80)) + (Math.random() < .5 ? -6.4 : 6.4); z = M.clamp(z, -345, 300); if (W.touch(v0.set(x, 1, z), .4, {}).n) return; p.place(x, 0, z, 0); p.dirZ = Math.random() < .5 ? 1 : -1; p.go(x, z + p.dirZ * 60, M.rnd(1.2, 1.6)); }
     for (var i = 0; i < n; i++) { var p = S.person(kinds[i % kinds.length], { x: 0, z: 0 }); put(p, true); l.push(p); }
@@ -42,7 +44,6 @@
   };
 
   // ------------------------------------------------------------------ the camera talks too
-  var skipAll = false, held = 0;
   function eye(o) { var c = o.actor ? o.actor.root.position : o.pos || o, b = o.actor && o.actor.bones && o.actor.bones.Head; if (b) { b.getWorldPosition(v1); return new V3(v1.x, v1.y + .06, v1.z); } return new V3(c.x, c.y + 1.6, c.z); }
   function yawOf(o) { return o.actor ? o.actor.root.rotation.y : o.yaw || 0; }
   function free(p, at) { v0.subVectors(p, at); var L = v0.length(); v0.divideScalar(L); var h = W.ray(at.x, at.y, at.z, v0.x, v0.y, v0.z, L + .3); if (h) p.copy(at).addScaledVector(v0, Math.max(.7, h.t - .3)); return p; }
@@ -51,23 +52,39 @@
     var e = eye(o), y = yawOf(o), k = n % 3, sd = other ? Math.sign(M.wrap(Math.atan2(eye(other).x - e.x, eye(other).z - e.z) - y)) || 1 : 1; if (other) y = Math.atan2(eye(other).x - e.x, eye(other).z - e.z); var a = y + (k === 0 ? .50 : k === 1 ? -.38 : .75) * (far ? 1.2 : 1), d = far || (k === 0 ? 1.75 : k === 1 ? 2.5 : 1.45), at = e.clone(); at.y -= d * .07; var p = new V3(e.x + Math.sin(a) * d, e.y + (k === 1 ? .16 : -.10), e.z + Math.cos(a) * d); free(p, at); Cam.cine = { pos: p, at: at, fov: far ? 40 : k === 1 ? 36 : 32, cut: 1, cutOut: 1 }; return Cam.cine;
   };
   S.two = function (a, b, side, d) { var x = eye(a), y = eye(b), m = x.clone().add(y).multiplyScalar(.5), v = y.clone().sub(x), L = v.length(); v.y = 0; v.normalize(); var n = new V3(v.z, 0, -v.x).multiplyScalar(side || 1), dd = d || Math.max(2.8, L * 1.15); m.y -= .25; var p = m.clone().addScaledVector(n, dd); p.y += .25; free(p, m); Cam.cine = { pos: p, at: m, fov: 40, cut: 1, cutOut: 1 }; };
-  S.begin = function () { G.cine = true; G.player.frozen = true; GB.Hud.bars(true); skipAll = false; held = 0; }; S.end = function () { G.cine = false; G.player.frozen = false; Cam.cine = null; GB.Hud.bars(false); GB.hush(); skipAll = false; };
-  function skip(real) { var In = GB.In; if (In.down('jump') || In.down('fire') || In.down('use')) { held += real; if (held > .9) skipAll = true; } else held = 0; return skipAll || In.pressed('jump') || In.pressed('fire') || In.pressed('use'); }
+  // A scene: S.begin(id) to S.end(). One press of jump (or use) skips it: its recap stands on a slide while the world waits, and the next press (or time:
+  // nobody gets stuck on a slide) plays the rest behind it as fast as it will go (js/main.js). Everything the scene does still happens, only nobody waits for it
+  var live = false, tag = null, seen = 0, was = true;   // a scene is on · its recap · how long it has been on · jump was already held
+  function unskip() { if (G.skipping) { GB.hush(); Cam.trauma = 0; G.slowT = G.hit = 0; } G.skipping = false; if (G.slide) { G.slide = null; GB.Hud.slide(null); } }
+  S.begin = function (id) { G.cine = true; G.player.frozen = true; GB.Hud.bars(true); if (!live || id && id !== tag) { unskip(); seen = 0; was = true; } live = true; tag = id || tag; };
+  S.close = function () { unskip(); live = false; tag = null; }; S.play = function () { S.close(); G.cine = false; GB.Hud.bars(false); };
+  S.end = function () { S.play(); G.player.frozen = false; Cam.cine = null; GB.hush(); };
+  // not in the first moment (a jump that was under way when it began is not a wish to skip), and not while he has something to hold up
+  S.canSkip = function () { return live && G.cine && !G.skipping && !G.slide && !GB.Hud.strain() && seen > .6; };
+  S.skip = function () { var r = GB.RECAPS[tag], n = 0; GB.hush(); if (!r) { G.slide = { t: 0, hold: false }; G.skipping = true; GB.Hud.slide(['', '', ''], 1); GB.Hud.slideOff(); return; } for (var i = 1; i < r.length; i++) n += GB.t(r[i]).length; G.slide = { t: 0, hold: true, len: 3.5 + n * .06 }; GB.Hud.slide(r, G.slide.len); A().play('paper'); };
+  GB.on('drawn', function (real) {
+    if (G.paused || !G.running) { was = true; return; } var d = GB.In.down('jump') || GB.In.down('use'), hit = d && !was, s = G.slide; was = d; if (live) seen += real;
+    if (s) { if (s.hold) { s.t += real; if (hit && s.t > .4 || s.t > s.len) { s.hold = false; G.skipping = true; GB.Hud.slideOff(); } } } else if (hit && S.canSkip()) S.skip(); else if (hit) GB.Hud.unpaper();
+    GB.Hud.skipHint(S.canSkip() ? 'Skip' : GB.Hud.reading() ? 'Go on' : null);
+  });
+  function next() { return G.skipping || GB.In.pressed('fire'); }
   S.talk = function* (ids, cast, o) {
-    o = o || {}; var own = !G.cine, n = o.n || 0, prev = null; if (own) S.begin(); for (var i = 0; i < ids.length; i++) { if (skipAll) break; var id = ids[i]; if (typeof id === 'number') { var w = id; yield function (dt) { w -= dt; return w <= 0 || skip(dt); }; continue; } if (typeof id === 'function') { id(); continue; } var who = GB.LINES[id][0], o1 = cast[who], o2 = null; for (var k in cast) if (k !== who && cast[k] !== o1 && (!o2 || k === prev)) o2 = cast[k]; if (o1 && !o.hold) { if (i === 0 && o2 && !o.close) S.two(o1, o2, o.side); else if (who !== prev || n % 2) S.on(o1, o2, n); n++; } prev = who; var h = GB.say(id), t = 0; yield function (dt) { t += dt; if (h.done) return true; if (t > .25 && skip(dt)) { GB.hush(); return true; } return false; }; }
+    o = o || {}; var own = !G.cine, n = o.n || 0, prev = null; if (own) S.begin(o.id); for (var i = 0; i < ids.length; i++) { if (G.skipping) break; var id = ids[i]; if (typeof id === 'number') { var w = id; yield function (dt) { w -= dt; return w <= 0 || next(); }; continue; } if (typeof id === 'function') { id(); continue; } var who = GB.LINES[id][0], o1 = cast[who], o2 = null; for (var k in cast) if (k !== who && cast[k] !== o1 && (!o2 || k === prev)) o2 = cast[k]; if (o1 && !o.hold) { if (i === 0 && o2 && !o.close) S.two(o1, o2, o.side); else if (who !== prev || n % 2) S.on(o1, o2, n); n++; } prev = who; var h = GB.say(id), t = 0; yield function (dt) { t += dt; if (h.done) return true; if (G.skipping || t > .25 && next()) { GB.hush(); return true; } return false; }; }
     if (own) S.end();
   };
-  S.shots = function* (l) { for (var i = 0; i < l.length; i++) { if (skipAll) break; var s = l[i], t = 0; Cam.cine = { pos: s.pos, at: s.at, fov: s.fov || 45, roll: s.roll, ease: s.ease, cut: s.ease ? 0 : 1, cutOut: 1 }; if (s.go) s.go(); if (s.say) GB.say(s.say); yield function (dt) { t += dt; if (s.each) s.each(Math.min(1, t / s.t), dt); if (!s.raw) { var c = Cam.cine, a = typeof s.at === 'function' ? s.at() : s.at, p = (typeof s.pos === 'function' ? s.pos() : s.pos).clone(); c.pos = free(p, a); } return t >= s.t || t > .4 && skip(dt); }; } };
+  S.shots = function* (l) { for (var i = 0; i < l.length; i++) { var s = l[i], t = 0; Cam.cine = { pos: s.pos, at: s.at, fov: s.fov || 45, roll: s.roll, ease: s.ease, cut: s.ease ? 0 : 1, cutOut: 1 }; if (s.go) s.go(); if (s.say) GB.say(s.say); yield function (dt) { t = G.skipping ? s.t : t + dt; if (s.each) s.each(Math.min(1, t / s.t), dt); if (!s.raw) { var c = Cam.cine, a = typeof s.at === 'function' ? s.at() : s.at, p = (typeof s.pos === 'function' ? s.pos() : s.pos).clone(); c.pos = free(p, a); } return t >= s.t || t > .4 && next(); }; } };
   S.free = free; S.V = function (x, y, z) { return new V3(x, y, z); };
 
   // ------------------------------------------------------------------ getting somewhere
-  S.reach = function* (p, r, o) { o = o || {}; if (o.goal) GB.Hud.goal(o.goal); var q = typeof p === 'function' ? p : function () { return p; }; GB.Hud.mark('goal', q, { label: o.label, r: r * .8, kind: o.kind, up: o.up }); yield function () { var c = q(); return Math.hypot(c.x - G.player.cpos.x, (c.y - G.player.cpos.y + .5) * (o.flat ? 0 : .8), c.z - G.player.cpos.z) < r && (!o.land || G.player.grounded()) && (!o.when || o.when()); }; GB.Hud.unmark('goal'); };
+  // where he must be on his feet: hanging in the air just above it with nothing pressed, he comes down by himself (somebody could hover in front of the captain for ever, and nothing said why nothing happened)
+  function settle(c, r, low, dt) { var P = G.player, on = function (a) { return GB.In.down(a) || P.auto && P.auto[a]; }, h = P.pos.y - GB.W.floor(P.pos.x, P.pos.y + .4, P.pos.z).y, near = h < 2.2; if (P.mode !== 'air' || P.S.stun > 0 || P.vel.length() > (near ? 15 : 7) || on('jump') || on('sprint') || Math.hypot(c.x - P.pos.x, c.z - P.pos.z) > r || h > 4) return 0; low += dt; if (low > (near ? .12 : .4)) P.vel.y = -5; return low; }   // (at knee height he is put down even as he drifts past: it was possible to go round and round somebody and never be heard)
+  S.reach = function* (p, r, o) { o = o || {}; if (o.goal) GB.Hud.goal(o.goal); var q = typeof p === 'function' ? p : function () { return p; }; GB.Hud.mark('goal', q, { label: o.label, r: r * .8, kind: o.kind, up: o.up }); var low = 0; yield function (dt) { var c = q(); if (o.land) low = settle(c, r, low, dt); return Math.hypot(c.x - G.player.cpos.x, (c.y - G.player.cpos.y + .5) * (o.flat ? 0 : .8), c.z - G.player.cpos.z) < r && (!o.land || G.player.grounded()) && (!o.when || o.when()); }; GB.Hud.unmark('goal'); };
   S.wait = function* (f) { yield f; };
 
   // ------------------------------------------------------------------ carrying, catching
   S.carry = function (p) { var P = G.player; if (P.carry) return false; p.carried = true; p.fall = false; p.pose('sit', 8); P.carry = p; P.capV = 62; A().play('lift', { vol: .4 }); GB.emit('carry', p); return true; };
   S.drop = function (run) { var P = G.player, p = P.carry; if (!p) return null; P.carry = null; P.capV = null; p.carried = false; p.pose(null); var r = P.actor.root.rotation.y; p.place(P.pos.x + Math.sin(r) * .9, W.floor(P.pos.x, P.pos.y + .5, P.pos.z).y, P.pos.z + Math.cos(r) * .9, r + Math.PI); if (run) p.go(run.x, run.z, 3.4); GB.emit('dropped', p); return p; };
-  // somebody coming down. She has to be going about as fast as they are. o.v0, o.miss(), o.got(relative speed)
+  // somebody coming down. He has to be going about as fast as they are. o.v0, o.miss(), o.got(relative speed)
   S.faller = function (p, o) { o = o || {}; p.float = true; p.fall = true; p.vel.set(o.vx || 0, o.vy || 0, o.vz || 0); p.pose('flailA', 6); var f = { p: p, o: o, on: true }; S.fallers.push(f); return f; };
   function stepFallers(dt) {
     for (var i = S.fallers.length - 1; i >= 0; i--) { var f = S.fallers[i], p = f.p, P = G.player; p.vel.y = Math.max(-(f.o.max || 46), p.vel.y - (f.o.g || 15) * dt); p.pos.addScaledVector(p.vel, dt); p.c.copy(p.pos).y += .95; var g = W.floor(p.pos.x, p.pos.y + 1, p.pos.z);
@@ -75,9 +92,9 @@
       if (p.pos.y <= g.y + .1) { S.fallers.splice(i, 1); p.pos.y = g.y; p.fall = false; if (f.o.miss) f.o.miss(); } }
   }
 
-  // ------------------------------------------------------------------ holding something up. o.t seconds to do, o.need(): done early, o.each(k). She braces with a tap when it lurches
+  // ------------------------------------------------------------------ holding something up. o.t seconds to do, o.need(): done early, o.each(k). He braces with a tap when it lurches
   S.hold = function* (o) {
-    var P = G.player, k = 1, t = 0, lurch = o.first || 3.2, ring = -1, res = null, ok = 0, was = P.frozen; P.frozen = true; P.pose = o.pose || 'bear'; GB.Hud.strain({ k: 1, label: o.label || 'Hold on' }); var H = GB.Hud.strain();
+    unskip(); seen = 0; tag = null; var P = G.player, k = 1, t = 0, lurch = o.first || 3.2, ring = -1, res = null, ok = 0, was = P.frozen; P.frozen = true; P.pose = o.pose || 'bear'; GB.Hud.strain({ k: 1, label: o.label || 'Hold on' }); var H = GB.Hud.strain();
     yield function (dt) {
       var AU = P.auto, dn = AU ? AU.use : GB.In.down('use') || GB.In.down('fire'), tap = AU ? AU._jump : GB.In.pressed('jump'); if (AU) AU._jump = false; t += dt; k = M.clamp(k + (dn ? .05 : -.30) * dt, 0, 1); if (!dn && Math.random() < dt * 14) Cam.shake(.12);
       if (ring < 0) { lurch -= dt; if (lurch <= 0 && !o.easy) { ring = 1; A().play('creak'); } } else { ring -= dt / .95; if (tap) { if (ring < .42) { ring = -1; lurch = M.rnd(2.2, 3.8); ok++; k = Math.min(1, k + .06); A().play('effort'); Cam.punch(-2); } else { ring = -1; lurch = 2.4; k -= .10; } } else if (ring <= 0) { ring = -1; lurch = M.rnd(2.4, 3.6); k -= .27 * GB.diff().hurt; A().play('groan', { vol: .8 }); Cam.shake(.45); GB.R.hurt = .4; } }
@@ -92,7 +109,7 @@
   function drawFires(dt) { for (var i = 0; i < S.fires.length; i++) { var f = S.fires[i]; if (!f.on) continue; f.t += dt; var d = GB.R.camera.position.distanceTo(f.p); if (d > 170) continue; var n = dt * (d < 60 ? 26 : 12) * f.r / 2.4; while (n > 0) { if (Math.random() < n) { var a = Math.random() * 6.28, q = Math.random() * f.r * .8; F.puff(f.p.x + Math.cos(a) * q, f.p.y + .3, f.p.z + Math.sin(a) * q, 1, { s0: f.r * .5, s1: .1, vx: M.rnd(-.4, .4), vy: M.rnd(3, 6), vz: M.rnd(-.4, .4), col: Math.random() < .5 ? [1.7, .62, .10] : [1.9, 1.1, .25], a: 1, life: .55 }); if (Math.random() < .16) F.puff(f.p.x, f.p.y + 3, f.p.z, 1, { s0: 1, s1: 6, vy: 5, col: [.30, .28, .34], a: .7, life: 2.4 }); } n -= 1; } } }
   GB.on('clap', function () { S.fires.forEach(function (f) { if (f.on && f.p.distanceTo(G.player.cpos) < 25) { f.on = false; if (f.snd) f.snd.stop(); GB.emit('fireOut', f); } }); });
 
-  S.step = function (dt) { stepFallers(dt); stepFires(dt); if (S.wl && !G.cine) S.wl.step(dt); }; S.draw = function (dt) { drawFires(dt); }; S.clear = function () { S.fires.length = 0; S.fallers.length = 0; S.wl = null; skipAll = false; offs.forEach(function (o) { o(); }); offs = []; if (GB.Hud.strain) GB.Hud.strain(null); };
+  S.step = function (dt) { stepFallers(dt); stepFires(dt); if (S.wl && !G.cine) S.wl.step(dt); }; S.draw = function (dt) { drawFires(dt); }; S.clear = function () { S.fires.length = 0; S.fallers.length = 0; S.wl = null; S.close(); offs.forEach(function (o) { o(); }); offs = []; if (GB.Hud.strain) GB.Hud.strain(null); };
 
 
   // ------------------------------------------------------------------ odds and ends every chapter needs

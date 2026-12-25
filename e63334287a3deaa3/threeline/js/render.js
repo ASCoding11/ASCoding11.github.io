@@ -154,7 +154,7 @@
       cloud: { cov: 0.3, soft: 0.4, scale: 1.3, k: 1, lit: [0.19, 0.16, 0.22], dark: [0.03, 0.035, 0.06] }, ceil: [300, 0.9], rain: 0.75, wet: 1, env: 1.25,
       look: { exp: 1.5, lift: 1.35, sat: 1.16, cool: [-0.010, 0.004, 0.026], warm: [1.05, 0.99, 0.97], con: 1.1, vig: 0.36, bloom: 0.20, glow: 0.8 } },
     // the glass city: a hard blue winter morning after snow, everything pale and long shadows
-    glass: { beams: 0, sun: [0.60, 0.40, 0.42], sunCol: '#fff0d6', sunI: 3.7, zenith: '#3f82c8', horizon: '#dcecf6', ground: '#8a979c', hemiSky: '#bcd9f5', hemiGround: '#aab09a', hemiI: 1.15, fog: '#d3e6f3', fogD: 0.00085, fogH: 200, haze: 0.8, lit: .12, snow: 1,
+    glass: { beams: 0, sun: [0.60, 0.40, 0.42], sunCol: '#fff0d6', sunI: 2.9, zenith: '#3f82c8', horizon: '#dcecf6', ground: '#8a979c', hemiSky: '#bcd9f5', hemiGround: '#aab09a', hemiI: 1.15, fog: '#d3e6f3', fogD: 0.00085, fogH: 200, haze: 0.8, lit: .12, snow: 1,
       cloud: { cov: 0.62, soft: 0.18, scale: 0.8, k: 0.9, lit: [1.5, 1.5, 1.55], dark: [0.62, 0.70, 0.82] }, ceil: [900, 0.9], rain: 0, wet: 0.15, env: 1.1,
       look: { exp: 0.92, lift: 1.2, sat: 1.12, cool: [-0.010, 0.002, 0.018], warm: [1.02, 1.01, 0.97], con: 1.08, vig: 0.2, bloom: 0.08, glow: 1.3 } },
     // the seam where they meet: no sun at all, a white sky with stitches of light in it, every colour a little wrong

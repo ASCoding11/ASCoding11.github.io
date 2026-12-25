@@ -656,6 +656,10 @@
       }
       var f = C[0], who = server();
       if (!f || !f.ok || who === -2) return;
+      // the people behind look over the counter too: with nothing there for them yet they start to make up their mind while they stand in
+      // line, so they know what they'll take when they get to the front. Until 25 December 2026 each one only began at the front: from the
+      // workshop on the line stood still for 80% of the time beside a full shelf, and a better till or more customers changed nothing.
+      for (var b = 1; b < C.length; b++) if (C[b].ok && C[b].wait < D.SHOP.patience && !haveFor(C[b].k, who, C[b].sp)) C[b].wait += dt;
       var have = haveFor(f.k, who, wantSp(f));
       if (!have) {
         // nothing they want: they wait (a thought bubble shows what); after a moment they settle for another wood,
@@ -663,7 +667,7 @@
         f.wait += dt;
         var other = f.k === 'furn' ? 'plank' : 'furn';
         if (!f.any && f.wait > D.SHOP.woodWait && haveFor(f.k, who, null)) { f.any = true; f.wait = 0; return; }
-        if (f.wait > D.SHOP.patience && haveFor(other, who, null)) { f.any = true; var r = other === 'furn' ? D.SHOP.furn : D.SHOP.plank; f.k = other; f.q = Math.max(1, Math.round((r[0] + (r[1] - r[0]) * crand(f.id, 'q')) * orderMult())); f.wait = 0; }
+        if (f.wait > (who === -1 ? D.SHOP.woodWait : D.SHOP.patience) && haveFor(other, who, null)) { f.any = true; var r = other === 'furn' ? D.SHOP.furn : D.SHOP.plank; f.k = other; f.q = Math.max(1, Math.round((r[0] + (r[1] - r[0]) * crand(f.id, 'q')) * orderMult())); f.wait = 0; }
         return;
       }
       mk.sv += dt / serveTime(who);
@@ -906,6 +910,8 @@
           if ((area && t.a === area && !t.req) || (!area && t.req === p.id)) { S.trees[i] = { st: 2, hp: 0, left: 0, t: 0.3 + 0.15 * n++ }; }
         });
       }
+      // a new workshop opens with a few pieces made, so what it is worth shows on the first walk to the counter
+      if (p.id === 'workshop') for (var j = 0; j < D.SHOP.opening; j++) S.sts.shop.out.push(bestWood());
       if (S.tut === 5) S.tut = 6;
       syncHelpers(false);
     }
@@ -1316,6 +1322,7 @@
     // things: a build, helper or area you can pay for now; else an upgrade that is cheap next to the next of those, or
     // that is all there is within a few minutes' saving (once a new camp would double your sales that is the better thing
     // to do, and dear upgrades only put the next big one off); else the next build, helper or area to save for.
+    var SMALL = 0.07;   // (0.3 until 25 December 2026: the small ones queued up in front of the next build, $5.6K of them between the Oak Forest and the $1.5K workshop. Every new thing came later, and the camp earned less for it too)
     function cheapest() {
       var key = null, up = null;
       D.PADS.forEach(function (p) {
@@ -1334,7 +1341,7 @@
     function pickAim() {
       var c = cheapest(), key = c.key, up = c.up;
       if (key && key.left <= S.cash) return key.p;
-      if (up && (!key || up.left <= key.left * 0.3 || up.left < key.left && core.farOff(key.left) && core.legacyBoost() < 1)) return up.p;
+      if (up && (!key || up.left <= key.left * SMALL || up.left < key.left && core.farOff(key.left) && core.legacyBoost() < 1)) return up.p;
       return key ? key.p : null;
     }
     core.aim = function () {

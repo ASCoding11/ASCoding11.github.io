@@ -44,7 +44,7 @@
     const parts = []; for (const s of r.text.match(/[^.!?]+[.!?]+["\u201d\u00bb]?\s*|[^.!?]+$/g) || [r.text]) { const n = parts.length - 1; if (n >= 0 && (parts[n] + s).trim().length <= lim) parts[n] += s; else parts.push(s); }
     if (parts.length < 2) return; const all = r.dur, L = r.text.length, q = parts.map((s, i) => ({ who: r.who, text: s.trim(), dur: Math.max(2, all * s.length / L), more: i > 0 }));
     r.text = q[0].text; r.dur = q[0].dur; radioQ.unshift(...q.slice(1)); }
-  H.setMarks = (list) => { el.marks.textContent = ''; tags = []; marks = list.map((m) => { const d = document.createElement('div'); d.className = 'h-mark' + (m.exit ? ' exit' : '') + (m.opt ? ' opt' : ''); d.innerHTML = '<b></b><i></i><span></span>'; d.firstChild.textContent = m.label; el.marks.appendChild(d); return { m: m, d: d, s: d.lastChild }; }); };
+  H.setMarks = (list) => { el.marks.textContent = ''; tags = []; marks = list.map((m) => { const d = document.createElement('div'); d.className = 'h-mark' + (m.exit ? ' exit' : '') + (m.opt ? ' opt' : '') + (m.foe ? ' foe' : ''); d.innerHTML = '<b></b><i></i><span></span>'; d.firstChild.textContent = m.label; el.marks.appendChild(d); return { m: m, d: d, s: d.lastChild }; }); };
   H.prompt = (text, k) => { const p = el['h-prompt']; if (!text) { if (last.pr) { last.pr = ''; p.classList.remove('on'); el['t-use'].classList.remove('show'); } return; }
     if (last.pr !== text) { last.pr = text; el['h-pt'].textContent = text; p.classList.add('on'); el['t-use'].classList.add('show'); } el['h-pb'].style.width = (k * 100).toFixed(0) + '%'; };
   /* the health of someone you are keeping alive (mission 5's courier): a name and a bar like your own; '' hides it. k is 0..1. */
@@ -230,7 +230,7 @@
     for (const q of marks) { const m = q.m; if (m.hide) continue; const p = rpt(m.x, m.z, P, k, R, cs, sn), far = p.d > R - 7 * pr, s = (far ? 3.4 : 4.4) * pr;      // targets: on the rim when further off
       if (far) { PT.x = R + (PT.x - R) / p.d * (R - 7 * pr); PT.y = R + (PT.y - R) / p.d * (R - 7 * pr); }
       g.globalAlpha = far ? 0.75 : 1; g.beginPath(); g.moveTo(PT.x, PT.y - s); g.lineTo(PT.x + s, PT.y); g.lineTo(PT.x, PT.y + s); g.lineTo(PT.x - s, PT.y); g.closePath();
-      g.fillStyle = m.col || (m.opt ? 'rgba(217,173,78,.25)' : '#d9ad4e'); g.strokeStyle = 'rgba(0,0,0,.8)'; g.lineWidth = pr; g.fill(); g.stroke(); if (m.col && !far) { g.font = '600 ' + Math.round(9 * pr) + 'px ' + UI; g.textAlign = 'center'; g.fillStyle = '#fff'; g.fillText(m.label, PT.x, PT.y - 8 * pr); } } g.globalAlpha = 1;
+      g.fillStyle = m.col || (m.opt ? 'rgba(217,173,78,.25)' : '#d9ad4e'); g.strokeStyle = 'rgba(0,0,0,.8)'; g.lineWidth = pr; g.fill(); g.stroke(); if (m.col && !m.foe && !far) { g.font = '600 ' + Math.round(9 * pr) + 'px ' + UI; g.textAlign = 'center'; g.fillStyle = '#fff'; g.fillText(m.label, PT.x, PT.y - 8 * pr); } } g.globalAlpha = 1;
     g.fillStyle = '#f0c96a'; g.strokeStyle = 'rgba(0,0,0,.8)'; g.lineWidth = pr; g.beginPath(); g.moveTo(R, R - 6 * pr); g.lineTo(R + 4.4 * pr, R + 5 * pr); g.lineTo(R, R + 2.6 * pr); g.lineTo(R - 4.4 * pr, R + 5 * pr); g.closePath(); g.fill(); g.stroke();
   }
   function radar(dt) {
@@ -285,7 +285,7 @@
     let cn = 0, stale = cw !== w || ch !== h || cpr !== pr || Math.abs(heading - cHead) > 0.03;
     for (const k of marks) { const m = k.m; if (m.hide) continue; const dx = m.x - P.pos.x, dz = m.z - P.pos.z, brg = (Math.atan2(dx, -dz) * 180 / Math.PI + 360) % 360; let rel = brg - heading; if (rel > 180) rel -= 360; if (rel < -180) rel += 360;
       const q = cm[cn] || (cm[cn] = {}), x = w / 2 + MO.clamp(rel, -span / 2 + 4, span / 2 - 4) * px, dist = Math.round(Math.hypot(dx, dz)); cn++;
-      if (q.m !== m || q.dist !== dist || q.col !== m.col || q.lb !== m.label) { q.m = m; q.dist = dist; q.col = m.col; q.lb = m.label; q.t = m.label + ' ' + dist + 'm'; stale = true; }
+      if (q.m !== m || q.dist !== dist || q.col !== m.col || q.lb !== m.label) { q.m = m; q.dist = dist; q.col = m.col; q.lb = m.label; q.t = m.foe ? m.label : m.label + ' ' + dist + 'm'; stale = true; }
       if (!(Math.abs(q.x - x) < 0.1)) { q.x = x; stale = true; } }
     if (cn !== cLast) { cLast = cn; stale = true; }
     if (stale && w > 0) { const g = cctx; cHead = heading; if (cw !== w || ch !== h || cpr !== pr) { cw = w; ch = h; cpr = pr; el.compass.width = w * pr; el.compass.height = h * pr; }
@@ -311,8 +311,8 @@
       const mx = (v.x * 0.5 + 0.5) * vw, hw = 9 + Math.max(m.label.length * 9.5, 30) / 2; let my = (-v.y * 0.5 + 0.5) * vh; if (bb && my + 22 > bb.top && my - 36 < bb.bottom && mx + hw > bb.left && mx - hw < bb.right) my = bb.bottom > vh / 2 - 60 && Math.abs(mx - vw / 2) < 110 && !MO.mp ? bb.top - 28 : bb.bottom + 38;
       if (my - 34 < cb && mx + hw > cl && mx - hw < cr) { my = cb + 34; if (bb && my + 22 > bb.top && my - 36 < bb.bottom && mx + hw > bb.left && mx - hw < bb.right) { k.d.style.display = 'none'; continue; } }
       k.d.style.display = ''; k.d.style.transform = 'translate(' + (mx - 20).toFixed(1) + 'px,' + (my - 34).toFixed(1) + 'px)'; k.d.style.opacity = MO.clamp(dist / 14, 0.25, 0.9) * (1 - 0.7 * P.aimK) * MO.lerp(0.4, 1, MO.sat((Math.hypot(mx - vw / 2, my - vh / 2) - 30) / 50));      // (fainter where the crosshair is: what you look at to go there is what you shoot at)
-      const ds = Math.round(dist) + 'm'; if (k.ls !== ds) { k.ls = ds; k.s.textContent = ds; }
-      if (!m.col) seen.push({ k: k, x: mx, y: my, r: (m.opt ? 1e4 : 0) + dist, w: 9 + Math.max(m.label.length * 9.5, 30) }); }
+      const ds = m.foe ? '' : Math.round(dist) + 'm'; if (k.ls !== ds) { k.ls = ds; k.s.textContent = ds; }
+      if (!m.col || m.foe) seen.push({ k: k, x: mx, y: my, r: (m.opt ? 1e4 : 0) + dist, w: 9 + Math.max(m.label.length * 9.5, 30) }); }
     // two that would be printed over each other: the nearer keeps its name and distance (an optional one gives way first), the other only its diamond (not Warzone's letters, which have a colour)
     seen.sort((a, b) => a.r - b.r); for (let i = 0; i < seen.length; i++) { const a = seen[i]; let bare = false; for (let j = 0; j < i && !bare; j++) { const b = seen[j]; bare = !b.bare && Math.abs(a.x - b.x) < (a.w + b.w) / 2 && Math.abs(a.y - b.y) < 50; } a.bare = bare; if (a.k.bare !== bare) { a.k.bare = bare; a.k.d.classList.toggle('bare', bare); } }
     // the squad: a name over each of ours when he is near and in view, so you know who not to worry about

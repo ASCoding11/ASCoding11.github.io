@@ -8,14 +8,19 @@ Serve the repo (`python3 -m http.server 8000` from its root), then, from the gam
   is being played: leaving the app, a call that stops the sound, the graphics taken away, a notch, a button for every control, a window without a size, a fault.
 - `node tests/speed.js [chapters] [phone|computer] [seconds between]`: a bot plays the chapters while the script time, the picture and the memory are measured every few seconds;
   it names the slowest moments, and fails if a shader is made in play or if leaving a chapter leaves anything behind. `PORT=` points it at another copy of the site, to compare before and after.
-- `node tests/feel.js`: how it handles, in numbers: from each button to the thing happening, how long and how far to stop, how fast she turns, buttons pressed a moment early, and what a fight
-  may do to her (a handful of chalk is one blow, nobody hits her while she is thrown, whoever is left is marked). Each has its limit. Ten seconds.
+- `node tests/lead.js`: the lead, who is built in code: no holes, every point held by the right bones, how many triangles, how long he takes to build, and what his face, his suit and the crack do. A few seconds.
+- `node tests/skip.js [chapter]`: one press ends a scene and leaves what matters on a slide. Its rules by hand, then every scene of every chapter skipped as soon as it can be, to
+  the end card: no recap missing, nothing left standing, nothing stuck. Four minutes.
+- `node tests/feel.js`: how it handles, in numbers: from each button to the thing happening, how long and how far to stop, how fast he turns, buttons pressed a moment early, and what a fight
+  may do to him (a handful of chalk is one blow, nobody hits him while he is thrown, whoever is left is marked). Each has its limit. Ten seconds.
+- `node tests/fight.js`: he gets to whoever he looks at (and not through a wall), blows come from where they look like they come from, fists can meet, somebody
+  beaten is beaten, thrown he goes through walls, and he can be seen through the dust. Ten seconds. `PORT=` compares with another copy.
 - `node tests/moves.js`: how the body moves, in numbers: feet on the ground in a blow, one fist out at a time, the fist there when the blow lands, knees that give on a landing, no limb that jumps
   from one frame to the next, wind-ups of the Tally that can be told apart. Ten seconds. `PORT=` compares with another copy.
 - `node tests/film.js <folder> [moves or all] [side|front|three|back|game]`: a film strip of each move, to be looked at. Numbers miss an ugly pose.
 - `node tests/words.js`: every spoken line, tip and task at five sizes in both languages, with the buttons that go with it: none may cover another. About a minute.
-- `node tests/camera.js [chapters] [walls|bot]`: she is stood against walls, on roofs and in the air and the view is swung all the way round, then a bot plays; every frame the camera must
-  be outside every wall, look into none, have nothing between it and her, and have her in the picture (or not draw her, when it is where her head is). About two minutes.
+- `node tests/camera.js [chapters] [walls|bot]`: he is stood against walls, on roofs and in the air and the view is swung all the way round, then a bot plays; every frame the camera must
+  be outside every wall, look into none, have nothing between it and him, and have him in the picture (or not draw him, when it is where his head is). About two minutes.
 - `tests/cost.js` as the steps: draw calls, triangles and script time a step.
 - `node tests/es.js`: every string has its Spanish. Run it after changing any words.
 - `python3 tests/sheet.py <prefix> <columns> <width> <names>`: puts pictures side by side.

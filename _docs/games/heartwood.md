@@ -19,8 +19,9 @@ north row, meeting along z −12. `world.js` builds the fences from `D.AREAS`, o
 sides of it are open (`test.js` checks the areas tile). Dashed yellow pads on the ground build things: more trees,
 upgrades, helpers, new woods and new areas. Standing on one never takes money by itself. A button appears
 (`#padBtn`, E on a keyboard): "Buy · $60M", or, when you can't pay for it yet, "Put in $16.6M (83%)" with what is
-then still to go; what is in a pad stays in it. Only small change, a level under 5% of your cash, is bought by
-standing still, one after the other for as long as that holds. Pads with more than one level lie off the lines a
+then still to go; what is in a pad stays in it. After buying, when the next level is more than you have, the button
+rests until you step off (`rests` in `game.js`), so a second press can't put all your cash in it. Only small change,
+a level under 5% of your cash, is bought by standing still, one after the other for as long as that holds. Pads with more than one level lie off the lines a
 player walks between the machines, Serve and Cash (`test.js` walks them). Upgrade pads stand in labelled groups
 (`grp` in `data.js`), each on a light plaza with its name painted on the ground below it (YOUR GEAR: Backpack, Axe,
 Boots along the south fence; SHOP: Serving speed, Prices, Bigger sign beside them; CREW: Crew training and Crew
@@ -57,7 +58,9 @@ at the top, so you always see your character.
   log run's rules, the same), `badges.js` (the camp badges' rules, the same) and `bank.js` (how the far bank looks: `M.giant(look)` is one giant tree, `HW.makeBank`
   the rest, borrowing particles and sounds from `world.js`) and `gifts.js` (the boat, its landing and the 24
   presents, `M.gift(id)` → `{g, move(t, hit)}`), `HW.lite` (set as the page opens with Low graphics) gives all of
-  them plainer shapes, `world.js` (the scene, a soft checker on the ground per area, rimmed paths, the group plazas
+  them plainer shapes, `world.js` (the scene, the ground of each area: an 8 m tile painted once by `groundMat`, soft patches with blades of grass, snow or
+  small stones; rimmed paths with round ends, all in two draws; flowers in drifts, `BLOOMS`, never on a path or a pad;
+  the group plazas
   and their painted words (re-drawn on `backroom:lang`), item and coin flights (`take(kind, wood)` gives a place
   for one this frame, and `drawItems` draws all of a kind and wood together), customers, the chop and fall
   animation, particles, rings and the three sizes of celebration (`W.celebrate(tier, x, z)`), the camera with its
@@ -167,7 +170,8 @@ at the top, so you always see your character.
   new camp too.
   - Levels are given out from the day the hills first open, so the first quarter of an hour stays as it was; counting
     begins with the first tree. An old save gets all it has earned in one go, with the pay of five at the most
-    (`most`) and one banner.
+    (`most`) and one banner. When the hills open while you play, three or four are due at once: they pay for one, or the
+    first things to buy there would all be paid for before the first maple log.
   - `at` are the first levels, then one every `step`. With the test player that is about 60 levels by day 11, 100 by
     day 27 and 140 by day 45, one or two a visit. Measure again before changing the steps.
   - The card (`#badges`) opens from the crew panel, the settings, B, or a tap on the badge line in the goal box; the
@@ -239,8 +243,11 @@ at the top, so you always see your character.
   (`core.shopSign`); both stay in new camps (`shops` in the save). The longest stretch with nothing bought or
   finished is about 5 minutes of play on any day (it was 12).
 - **The goal pill and the arrow** name the same pad, `core.aim()`: a build, helper or area you can pay for, else an
-  upgrade that costs under 30% of the next of those (or, until a new camp would double sales, is all there is within
-  about four minutes of income), else that next big one. It keeps its word: it stays with one pad until that is
+  upgrade that costs under 7% of the next of those (`SMALL`; or, until a new camp would double sales, is all there is
+  within about four minutes of income), else that next big one. (It was 30% until 25 December 2026. In a new camp the
+  small ones then queued up in front of every build, $5.6K of them between the Oak Forest and the $1.5K workshop. With 7%
+  the test player has the workshop after 9 minutes instead of 12½, the Autumn Hills after 20 instead of over 25, and
+  has sold almost twice as much after 40.) It keeps its word: it stays with one pad until that is
   bought, until you can pay for the other and not for this one, or for half a minute.
 - **One box, two lines.** The goal box (`#goal`) is the goal with a bar that carries its own words ("$4.7T to go"),
   and under it one more line, whichever matters now (`secondLine` in `game.js`): a floor of the Makers' House
@@ -298,7 +305,14 @@ at the top, so you always see your character.
   bubble over the front customer only (the item and a plank-shaped swatch in the wood's colour, with no number: the
   order size stays hidden and a customer happily buys whatever you have of it, up to their order, so handing over 3
   when they'd take 6 never looks like a failed sale). They take any wood after 4 s without it and switch to the
-  other item after 12 s. Standing on the "Serve" spot serves the front customer one at a time: a ring fills (1 s ×
+  other item after 12 s (`patience`), or after 4 s when you serve them yourself. They start to make up their mind
+  while they stand in line, so they know what they'll take at the front. Until 25 December 2026 each one only began at
+  the front: with a cashier the line stood still for 80% of the time beside a full shelf, so a better till or more
+  customers changed nothing (23 customers in three minutes, now 72 to 81), and the first armful of furniture met a
+  line that had all come for planks. A shorter `patience` sells a little more still, but then following the arrow late
+  in a camp pays hardly more than standing about, so leave it. The workshop opens with 6 pieces made
+  (`D.SHOP.opening`). None of this moves the days the new woods come on.
+  Standing on the "Serve" spot serves the front customer one at a time: a ring fills (1 s ×
   0.9 per Serving speed level), the items fly into their arms from your stack (first) or the stock shelf, coins fly
   from the customer to the register with a till sound and the cash goes on the counter (your own sales float a small
   amount; the cashier's don't), and they walk back down the road carrying their wood. Stepping off pauses it. With
@@ -307,7 +321,7 @@ at the top, so you always see your character.
   Extra Hands pass (`crew1`–`crew3`) brings one more, right away, of every kind already hired that can have several
   (lumberjacks per area, carriers, forklift drivers, foremen; `core.extraOf(id)`); single posts (cashier, sawyer,
   carpenter, operators) stay one. Helpers hired above the max in an old save are kept (`load` only clamps to max +
-  `D.EXTRA` = 3). Lumberjacks (3 per area: meadow from $35, forest from $1.2K, hills from $300K, redwoods from $10B,
+  `D.EXTRA` = 3). Lumberjacks (3 per area: meadow from $35, forest from $800, hills from $300K, redwoods from $10B,
   Frost Ridge from $3T, Ember Canyon from $700T) chop the best wood there is and feed the sawmill. Carriers (up to
   4, from $80) take planks to the workshop or the stock shelf by the counter (60 pieces; they wait when it is full).
   A sawyer ($450) and a carpenter ($8K) make their machine 1.5× faster and its output worth 1.5×. The cashier (Oak

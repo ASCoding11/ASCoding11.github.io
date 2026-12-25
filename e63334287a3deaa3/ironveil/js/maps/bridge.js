@@ -140,7 +140,7 @@
       L.tank = PR.tank(); L.tank.visible = false; S.add(L.tank);
       L.mgw = { g: PR.mgGun(), s: null }; L.mgw.g.position.set(NEST.x + 0.85, 0.77, NEST.z); L.mgw.g.rotation.y = NEST.face; S.add(L.mgw.g); },
     lean: () => (MO.mission.state_().phase === 1 ? 0.25 : 1),      // (squad.js: while you hold the bridge the fight is yours to win: Hale and Marsh used to beat the first attack alone)
-    marks: (M) => [{ x: SUP.x + 0.4, z: SUP.z, y: 1.7, label: MO.T('Ammunition'), opt: true, get hide() { return M.state_().phase !== 1; } }],
+    marks: (M) => [{ x: SUP.x + 0.4, z: SUP.z, y: 1.7, label: MO.T('Ammunition'), opt: true, get hide() { return M.state_().phase !== 1; } }, M.foeSide(-40, roadZ(-40), (st) => st.phase === 1 && st.waveOn)],
     bombs: () => shells,
     objective: (M) => { const st = M.state_();
       if (!st.phase) return { title: 'Cut the wires on both charges', count: 'Charges', done: M.done, total: 2 };

@@ -300,7 +300,7 @@
     const P = MO.player, px = P.pos.x, pz = P.pos.z, e = P.pos.y + P.eye, k = MO.lerp(1, 0.35, P.proneK);
     for (let i = 0; i < list.length; i++) { const ty = e - list[i] * k; if (MO.phys.los(x, y, z, px, ty, pz)) { if (out) { out.x = px; out.y = ty; out.z = pz; } return true; } }
     return false; };
-  const JO = { aim: false, run: false, face: 0, crouch: false };
+  const JO = { aim: false, run: false, face: 0, crouch: false }, FO = { aim: false, face: 0, crouch: false };
   class Soldier {
     constructor(kind, x, z, o) {
       o = o || {}; this.kind = kind; this.x = x; this.z = z; this.h = o.face || 0; this.hp = T.hp[kind] || T.hp.r; this.alive = true;
@@ -455,7 +455,7 @@
           if (Math.hypot(c.x - this.x, c.z - this.z) > 0.7) { if (!this.path) this.goTo(c.x, c.z); wantAim = this.los; }
           else { this.path = null; c.t -= dt; if (c.t <= 0) { c.up = !c.up; c.t = c.up ? 1.8 + Math.random() * 2.2 : 1.2 + Math.random() * 2; }
             this.wantCrouch = this.wantDuck = !c.up; wantAim = c.up; } }
-        else if (this.los) { wantAim = true; face = Math.atan2(dx, dz); this.strafeT -= dt;
+        else if (this.los) { wantAim = true; face = Math.atan2(dx, dz); this.strafeT -= dt; if (this.role) MO.flank.drop(this, true);
           if (d > far) { this.repath -= dt; if (!this.path || this.repath <= 0) this.goTo(px, pz); }
           else if (d < near * 0.5 && this.kind !== 's') { if (!this.path) { const a = Math.atan2(-dx, -dz) + (Math.random() - 0.5); this.goTo(this.x + Math.sin(a) * 6, this.z + Math.cos(a) * 6); } }
           else if (this.strafeT <= 0) { this.strafeT = 2.5 + Math.random() * 3.5;
@@ -466,6 +466,7 @@
           this.wantCrouch = !!this.crouchPick && !this.path && d > 6; }
         else { this.repath -= dt; const ld = Math.hypot(this.seen.x - this.x, this.seen.z - this.z);
           if (MO.time - this.seen.t > 14 && ld < 4) { this.state = 'alert'; this.searchT = 7; this.path = null; this.aware = 0.5; }
+          else if (MO.flank && (FO.face = face, FO.aim = FO.crouch = false, MO.flank.tick(this, dt, ld, FO))) { face = FO.face; wantAim = FO.aim; this.wantCrouch = FO.crouch; }      // (flank.js: one comes in, one goes round, the others watch)
           else if (!this.path || this.repath <= 0) this.goTo(this.seen.x + (Math.random() - 0.5) * 3, this.seen.z + (Math.random() - 0.5) * 3); } }
       else if (this.state === 'idle') { if (Math.hypot(this.post.x - this.x, this.post.z - this.z) < 0.9) { this.path = null; this.dash = false; face = this.post.face + Math.sin(MO.time * 0.25 + this.ph) * 0.5; } else { if (this.dash) run = true; if (!this.path) this.goTo(this.post.x, this.post.z); } }      // (dash: a mission sent him running, there and back to his post)
       // --- on the ground with his legs shot from under him: he stays there, turns to you and, once he is sitting up, fights on
@@ -473,6 +474,8 @@
         if (hunt || this.state === 'combat') { face = hunt ? Math.atan2(Fo.x - this.x, Fo.z - this.z) : Math.atan2(dx, dz); wantAim = (hunt ? this.fLos : this.los) && this.downT > 1.1; } else wantAim = false; }
       // --- his job, if it has something for him to do (jobs.js)
       if (MO.jobs) { JO.aim = wantAim; JO.run = run; JO.face = face; JO.crouch = this.wantCrouch; if (MO.jobs.tick(this, dt, d, JO)) { wantAim = JO.aim; run = JO.run; face = JO.face; this.wantCrouch = JO.crouch; this.wantDuck = false; } }
+      // --- your rounds close by, or a grenade at his feet (nerve.js)
+      if (MO.nerve) { JO.aim = wantAim; JO.run = run; JO.face = face; JO.crouch = this.wantCrouch; if (MO.nerve.tick(this, dt, JO)) { wantAim = JO.aim; run = JO.run; face = JO.face; this.wantCrouch = JO.crouch; this.wantDuck = JO.duck; } }
       // --- one of ours to shoot at instead of you (his mark): he stands, turns to him and aims
       let mk = this.mk, md = 0;
       if (mk && mk.alive && this.state === 'combat' && !(this.onto > MO.time && !this.los) && !this.wantDuck && !(this.downT >= 0 && this.downT <= 1.1)) { md = Math.hypot(mk.x - this.x, mk.z - this.z); if (this.los && P.alive && !this.mkPick && md >= d * T.mate.near) mk = null; } else mk = null;
@@ -481,7 +484,7 @@
       // --- walk the path
       let sp = 0; const ox = this.x, oz = this.z;
       if (stand) { /* stays where he is */ }
-      else if (this.path && this.pi < this.path.length) { const w = this.path[this.pi]; tx = w.x; tz = w.z; const wd = Math.hypot(tx - this.x, tz - this.z); if (wd < 0.45) { this.pi++; } else { sp = (run ? (this.kind === 's' ? 4.3 : 3.7) : 1.35) * (1 - (1 - T.limp.speed) * this.limp); if (!wantAim) face = Math.atan2(tx - this.x, tz - this.z); else sp *= 0.75; } }
+      else if (this.path && this.pi < this.path.length) { const w = this.path[this.pi]; tx = w.x; tz = w.z; const wd = Math.hypot(tx - this.x, tz - this.z); if (wd < 0.45) { this.pi++; } else { sp = (run ? (this.kind === 's' ? 4.3 : 3.7) : 1.35) * (this.quick || 1) * (1 - (1 - T.limp.speed) * this.limp); if (!wantAim) face = Math.atan2(tx - this.x, tz - this.z); else sp *= 0.75; } }
       else if (this.path) this.path = null;
       this.speed = MO.damp(this.speed, sp, 8, dt);
       if (this.speed > 0.05) { const wd = Math.hypot(tx - this.x, tz - this.z) || 1; let nx = this.x + (tx - this.x) / wd * this.speed * dt, nz = this.z + (tz - this.z) / wd * this.speed * dt;
@@ -759,7 +762,7 @@
     s.pitch = MO.damp(s.pitch, pitch || 0, 8, dt); s.flinch = Math.max(0, s.flinch - dt * 4); s.pose(dt, sp, 0);
   };
   EN.gaveUp = 0;      // times a soldier stopped trying to walk somewhere (the tests read it: more than a few means a map has a way the path grid believes in and the world does not allow)
-  EN.clear = () => { if (MO.wounds) MO.wounds.clear(); EN.list.forEach((s) => s.remove()); EN.list.length = 0; EN.extra.forEach((s) => s.remove()); EN.extra.length = 0; EN.tokens = 0; EN.queue.length = 0; EN.kills = 0; EN.alerted = false; EN.nadeAt = 0; EN.glareT = 0; if (MO.jobs) MO.jobs.reset(); drops.forEach((d) => { d.mesh.visible = false; d.on = false; }); };
+  EN.clear = () => { if (MO.wounds) MO.wounds.clear(); EN.list.forEach((s) => s.remove()); EN.list.length = 0; EN.extra.forEach((s) => s.remove()); EN.extra.length = 0; EN.tokens = 0; EN.queue.length = 0; EN.kills = 0; EN.alerted = false; EN.nadeAt = 0; EN.glareT = 0; if (MO.jobs) MO.jobs.reset(); if (MO.flank) MO.flank.reset(); drops.forEach((d) => { d.mesh.visible = false; d.on = false; }); };
   /* in the puddles' mirror the figures near you are drawn in their plainer shape (ground.js) */
   MO.on('reflect', (on) => { for (const l of [EN.list, EN.extra, MO.squad.list]) for (const s of l) if (!s.far && !s.close) for (const m of s.group.children) if (m.userData.fine) m.geometry = on ? m.userData.plain : m.userData.fine; });
   EN.alive = () => { let n = 0; for (const s of EN.list) if (s.alive) n++; return n; };

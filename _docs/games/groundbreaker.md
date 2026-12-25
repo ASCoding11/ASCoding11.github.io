@@ -6,7 +6,7 @@ Groundbreaker (working title; **preview, admin page only**: `window.GB_PREVIEW` 
 "Not available yet" to anyone without the `groundbreaker:preview` flag, which the admin page's "Groundbreaker" card
 sets; localhost always opens; `noindex`, no Back Room card, phone row, typed address, sitemap or What's new entry
 until it opens), a single-player third-person story action game in five chapters (three.js r187 with
-`../autores.js`; no Firebase, no ads). Ines Castellan, 17, gets her grandmother's strength on a bus, learns to fly
+`../autores.js`; no Firebase, no ads). Rafa Castellan, 19, gets his grandmother's strength on a bus, learns to fly
 by crashing, and finds out what the city's best-loved hero has been paying to keep it safe.
 
 **It is an original story:** it was asked for as "like" a well-known superhero show, and only the feel is meant
@@ -15,23 +15,36 @@ style. No gore, swearing or sexual content. Read its `DESIGN.md` (story, powers,
 why) before changing it.
 
 - **Files:** `js/` has one file per system, all on `window.GB`, each with its use written at the top: `core.js` (all
-  the numbers in `GB.TUNING`), `hero.js` (moving, flying, hitting, going down and getting up), `foe.js`, `city.js`
+  the numbers in `GB.TUNING`), `lead.js` (his body), `hero.js` (moving, flying, hitting, going down and getting up), `foe.js`, `city.js`
   (buildings that break cell by cell), `map.js`, `cam.js`, `ink.js` (the drawing style), `stage.js` and `chapter.js`
   (scenes, tasks and save points), `lines.js` (every spoken line), `es.js` (Spanish), `touch.js`, and
   `js/levels/c1.js` to `c5.js`, one a chapter. The engine began as Agent 00X's and Stormrig's; the copies are its
   own, so a fix in one doesn't reach the others.
+- **The lead is built in code** (December 2026; `js/lead.js`, `tests/lead.js`): the owner wanted a comic-book hero in
+  the lead, so Rafa took over from Ines. No model file: a few dozen soft shapes, one for each muscle, are melted
+  together and a net is laid over them while the game loads (about half a second), in three levels of detail (fewer
+  triangles on a phone), on the same skeleton as everybody else, so every move fits. The suit, the crack, his face and the
+  T-shirt and jeans he starts in are drawn by the shader from where a point sits on the body at rest. `face1` in `hero.js`
+  drives his eyes, brows and mouth and lights up the crack. Change a shape there, then look with `tests/film.js`.
+- **Little talk** (December 2026): the owner asked for less story. About 200 short lines in all; when one is added,
+  take one out.
+- **Skipping** (December 2026; `S.begin(id)` in `js/stage.js`, `js/recaps.js`, `rush` in `js/main.js`, `tests/skip.js`): in
+  a scene, one press of Space (Use, Skip on a phone) leaves a slide with a title and two lines while the world waits; the
+  next press plays the rest behind it as fast as it will go, so everything a scene sets up still happens. A new
+  scene needs an id and a recap if anything in it matters later. A scene ends where he must act: `S.hold`, `S.play()` and
+  `S.end()` stop a skip. Fire goes on to the next line. A front page can be put away with the same press.
 - **Saved** in localStorage only: `groundbreaker:save` (chapter reached, save point, best times) and
   `groundbreaker:settings`. Both are this browser's; neither is in the account's list yet.
 - **Rules worth keeping:** down is not out (hold to get up, four times a save point on Normal, each a little
   stronger); Marisol never throws a punch; anything a player must land on or stand under is `tough: 9`, so it can't
   be broken (chapter 1's roofs once could, and there was no way on); Ctrl is never a control.
-- **Camera** (December 2026; `js/cam.js`, `tests/camera.js`): it sits behind her, out at the shoulder, and has the last
-  word on where it is every frame: off every wall, nothing between it and her (a lamp post may pass), under a bridge and not
-  on top of it. With a wall at her back there is no room behind her, so it goes to where her head is and she is not drawn
-  (`P.actor.root.visible`; a scene that hides her must use `actor.setVisible`, which the camera respects).
+- **Camera** (December 2026; `js/cam.js`, `tests/camera.js`): it sits behind him, out at the shoulder, and has the last
+  word on where it is every frame: off every wall, nothing between it and him (a lamp post may pass), under a bridge and not
+  on top of it. With a wall at his back there is no room behind him, so it goes to where his head is and he is not drawn
+  (`P.actor.root.visible`; a scene that hides him must use `actor.setVisible`, which the camera respects).
 - **How it handles** (December 2026; `TUNING.hero` in `js/core.js`, `js/hero.js`; `tests/feel.js` has a limit for each):
   quick to answer, heavy to stop. Full pace in the air in under half a second, cruise in under a second, about 20 m to
-  stop from cruise. Jump, Dodge and Punch pressed while she is still landing or finishing a blow are kept until she can.
+  stop from cruise. Jump, Dodge and Punch pressed while he is still landing or finishing a blow are kept until he can.
 - **How bodies move** (December 2026; `tests/moves.js` has a limit for each, `tests/film.js` makes strips to look at):
   every blow winds up, lands with the hit, carries on past the mark and comes back to a guard. On the ground they are
   captured moves taken from MotionKit by `tools/moves/bake.js` (`right`, `left`, `haymaker`, `lunge`, and the landings
@@ -40,6 +53,17 @@ why) before changing it.
   its own stride (nothing may hold the feet), `soft` that walking off ends it early. A move fades under the next one; do
   not drop it. More than .6 m up the legs are left alone, or they kick at a street far below. Each blow of the Tally
   has a wind-up of its own (`ACTS` in `js/foe.js`), so it can be told what is coming.
+- **Hitting harder** (December 2026; `tests/fight.js` has a limit for each): Punch at somebody up to 40 m off that he is
+  looking at and he is on them in a quarter of a second (`C.far`, `rush` in `js/hero.js`; never through a wall, never at
+  a peaceful stray). The big blow goes where he looks: up, down into the street, or away. A punch in the last part of
+  their wind-up meets their blow and beats it (`meet` in `js/foe.js`). Thrown at a building he goes through it
+  (`knockV`). Somebody already beaten is finished by the next blow, wherever they are: they used to be punched on out
+  of the town. A body hit gives way from the side the blow came from (`HITS`, `AP.flinch`).
+- **He can always be seen**: dust and light between the camera and him, or whoever he is after, is cut away in the
+  shader (`F.clr`, `gapAt` in `js/fx.js`). The biggest blows are drawn in two inks for a frame (`F.ink`): once a second
+  at most, never with flashes off.
+- **A tap of Jump is a jump** even once he can fly: up and down again (`S.hop`). Jump again in the air, a blow or the
+  edge of a roof, and he stays up. It used to leave him hanging 3 m over the street.
 - **Fights are fair** (December 2026): a handful of chalk counts as one blow, somebody who has been thrown is not hit
   again until half a second after they can move, foes far away come back faster the farther they are, and a foe out of
   the picture has an arrow. When nobody is near, the nearest one left is marked with its distance (`foes` in `js/hud.js`).

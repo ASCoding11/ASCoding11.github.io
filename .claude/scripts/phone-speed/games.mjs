@@ -7,7 +7,7 @@
 // Boostball and the previews on the admin page are not here on purpose (other people's work, December 2026).
 const BR = 'e63334287a3deaa3/', one = { left: false, tapOnly: true }, keys = { left: false, tapOnly: true };
 export const GAMES = {
-  'slipstream': { play: ['#practice', '#ready'], pause: '#pauseBtn', restart: ['#leave', '#practice', '#ready'], again: ['#again'], wide: true },
+  'slipstream': { play: ['#practice', '#ready'], pause: '#pauseBtn', restart: ['#leave', '#practice', '#ready'], again: ['#again'], wide: true, clock: '__ss.clock / 1000' },
   'rampline': { play: ['#playBtn'], pause: '#hPause', restart: ['#pRestart'], wide: true },
   'flipline': { play: ['#mEndless'], pause: '#pauseBtn', restart: ['#pRestart'], again: ['#resBtns .btn'], thumbs: one, wide: true },
   'rumble-karts': { play: ['#bBots'], pause: '#bLeave', restart: ['#bBots'], wide: true },
@@ -15,7 +15,7 @@ export const GAMES = {
   'shell-crackers': { play: ['#practice'], pause: '#tPause', restart: ['#leave', '#practice'], again: ['#again'], wide: true, clock: '__sc.clock' },
   'backrooms-1v1': { play: ['#play'], pause: '#tPause', restart: ['#leave', '#play'], again: ['#again'], wide: true },
   'drop-zone': { play: ['#play'], pause: '#tPause', restart: ['#leave', '#play'], again: ['#again'], wide: true },
-  'blockstorm': { play: ['#btnSolo'], pause: '#tPause', restart: ['#btnQuit', '#btnSolo'], again: ['#btnAgain'], wide: true },
+  'blockstorm': { clock: '__bs.G.time', play: ['#btnSolo'], pause: '#tPause', restart: ['#btnQuit', '#btnSolo'], again: ['#btnAgain'], wide: true },
   'sky-duel': { play: ['#solo'], pause: '#tMenu', restart: ['#leave', '#solo'], again: ['#again'], wide: true },
   'longhunt': { play: ['[data-go="hunts"]', '[data-go^="brief:"]', '[data-go^="start:"]'], pause: '#pauseb', restart: ['[data-go="again"]'], again: ['[data-go="again"]', '[data-go^="start:"]'], wide: true, clock: '__lh.H.t' },
   'updraft': { play: ['#play'], pause: '#tMenu', restart: ['#restartBtn', '#confirmYes'], wide: true, clock: '__up.run.t' },

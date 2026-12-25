@@ -20,7 +20,7 @@
   'use strict';
   var T = THREE, M = TL.M, A = TL.Anim, D = Math.PI / 180;
   var C = TL.Chars = { info: { loaded: false, errors: [], bytes: 0 }, lod: [12, 30] };
-  var ASSETS = 'assets/people/', VERSION = TL.ASSET_V, ANIM_VERSION = '3';
+  var ASSETS = 'assets/people/', VERSION = TL.ASSET_V, ANIM_VERSION = '4';
   var TEMPLATES = {};
 
   // ------------------------------------------------------------------ who is who (made by tools/people, one file each)
@@ -324,6 +324,7 @@
     climb: { dur: 0.95, clip: 'climb', mask: 'full', in: 0.08 },
     mantle: { dur: 0.6, clip: 'climb', mask: 'full', in: 0.06 },
     vaultLean: { dur: 1 },
+    vault: { dur: 0.62, clip: 'vault', c0: 0, c1: 0.66, mask: 'full', keepWeapon: true, in: 0.05, out: 0.2 },   // over the edge of a roof: a knee up, the legs under him, and down (captured)
     getUp: { dur: 1.1, proc: 'getUp', in: 0, out: 0.3 },
     drawChest: { dur: 0.45, reach: 'chest', draw: true }, holsterChest: { dur: 0.4, reach: 'chest' },
     drawBack: { dur: 0.55, reach: 'back', draw: true }, holsterBack: { dur: 0.45, reach: 'back' },
