@@ -33,6 +33,8 @@ Hadrian
 Spartacus
 sandals
 legion
+Slave
+--- 30
 
 [gem]
 Cicero
@@ -154,3 +156,5 @@ euphemius
 [add]
 Caligula
 Roman Empire
+Slave
+legionary|soldier|Roman soldier

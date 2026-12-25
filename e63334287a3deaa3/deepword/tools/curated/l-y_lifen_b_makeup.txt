@@ -35,6 +35,7 @@ Pantene
 Aveeno
 Burt's Bees
 --- 30
+Axe
 
 [lure]
 Rhode
@@ -493,3 +494,14 @@ Lanolips
 Lucas Papaw
 MooGoo
 QV
+Elnett
+E45
+Brut
+Joop
+Timotei
+Impulse
+Johnson's|johnsons|johnsons baby|johnson and johnson
+Olay|oil of olay
+Revolution Beauty|revolution
+Armani Beauty|armani
+Axe|lynx

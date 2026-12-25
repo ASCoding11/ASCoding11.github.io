@@ -75,7 +75,7 @@ Chips and queso
 Chips and Queso Blanco
 Spicy Nacho Fries
 Steak White Hot Ranch Fries
-Loaded Nacho Fries
+Loaded Nacho Fries|loaded fries
 Fries Supreme
 Beefy Fritos Burrito
 Fritos Burrito
@@ -178,7 +178,7 @@ Plant-based chorizo
 Chorizo
 Chorizo burrito
 Chorizo tacos
-Ground beef
+Ground beef|beef
 Seasoned beef
 Shredded beef
 Shredded chicken
@@ -651,3 +651,5 @@ Milk
 Chocolate milk
 Apple juice
 Orange juice
+taco salad|salad
+soda|Soft drink

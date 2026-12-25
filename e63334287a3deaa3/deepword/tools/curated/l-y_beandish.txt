@@ -30,6 +30,7 @@ minestrone
 peas and carrots
 dal
 soy milk
+Bean chilli
 
 [gem]
 feijoada
@@ -37,3 +38,12 @@ cassoulet
 pasta e fagioli
 hoppin' john
 koshari
+
+[add]
+Lentil bolognese
+Onion bhaji|bhajis|bhaji
+Bean chilli|three bean chilli|veggie chilli|bean chili|three bean chili|vegetarian chili
+Beans and sausages|sausage and beans
+dal|tarka dal
+pea soup|pea and ham soup
+papadum|poppadoms|poppadom|papadums

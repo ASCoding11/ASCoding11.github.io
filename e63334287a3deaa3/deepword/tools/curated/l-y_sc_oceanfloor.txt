@@ -35,6 +35,8 @@ Bikini Bottom
 whale skeleton
 eel
 --- 30
+Coins
+Airplane
 
 [gem]
 hydrothermal vent
@@ -434,7 +436,7 @@ Nike shoes
 Shipping containers
 Car parts
 Bicycles
-Shopping carts
+Shopping carts|shopping trolley|trolley
 Washing machine
 Fridge
 Toilets
@@ -524,6 +526,17 @@ R'lyeh|rlyeh
 Godzilla
 Gray whale
 Walrus
+Coins
+Airplane|aeroplane|plane
+shipwreck|wreck
+whale skeleton|skeleton
+stingray|ray
+sea anemone|anemone
+giant squid|squid
+trash|rubbish|litter
+tires|tyre|tyres
+shells|seashells|seashell
+internet cables|cables|cable
 
 [drop]
 asian clam

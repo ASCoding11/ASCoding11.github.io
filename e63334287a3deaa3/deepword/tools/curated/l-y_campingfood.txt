@@ -35,6 +35,8 @@ potatoes
 cookies
 ramen
 --- 30
+Tinned food
+candy
 
 [gem]
 hobo packets
@@ -61,7 +63,7 @@ Campfire breakfast
 Campfire quesadillas
 Campfire cinnamon rolls
 Campfire apple crisp
-Campfire banana splits
+Campfire banana splits|campfire bananas
 Baked apples
 Roasted apples
 Roasted corn
@@ -88,7 +90,7 @@ Hot dog on a stick
 Sausage on a stick
 Bacon on a stick
 Bread on a stick|stick bread
-Twist bread
+Twist bread|twists
 Dough boys
 Campfire biscuits
 Pancakes on a griddle
@@ -149,7 +151,7 @@ Duck breast
 Grouse
 Pheasant
 Quail
-Dehydrated meals
+Dehydrated meals|dried food|dehydrated food
 Backpacking meals
 Mountain house
 Instant oatmeal
@@ -480,3 +482,11 @@ Oatmeal cookies
 Chocolate chip cookies
 Peanut butter cookies
 Sugar cookies
+Pot noodle
+Super noodles
+Tinned food|canned food
+Kendal mint cake
+chips|crisps
+granola bars|cereal bars
+potatoes|jacket potatoes
+candy|sweets

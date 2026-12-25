@@ -31,6 +31,8 @@ cucumbers
 popcorn chicken
 steak
 shrimp
+Chicken
+pita
 
 [gem]
 jalapeno poppers
@@ -41,3 +43,18 @@ cheese curds
 
 [drop]
 chicken and dumplings
+
+[add]
+Chicken
+Scampi
+Poppadoms|poppadom
+Roast potatoes
+Strawberries
+Apple|apple slices
+Marshmallows
+Churros
+carrots|carrot sticks
+bell peppers|pepper sticks
+chicken tenders|goujons
+pita|pitta|pitta bread
+shrimp|prawns

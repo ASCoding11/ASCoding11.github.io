@@ -30,6 +30,7 @@ Jolly Green Giant
 Chuck E. Cheese
 Bulldog
 The Burger King
+Fred the Red
 
 [gem]
 Bucky Badger
@@ -51,7 +52,7 @@ Fred Flintstone Fruity Pebbles|fred and barney
 Barney Rubble
 Linus the Lionhearted
 Sugar Pops Pete
-Coco Pops Coco|coco monkey
+Coco Pops Coco|coco monkey|Coco Pops monkey
 Sir Grapefellow
 Baron Von Redberry
 King Vitaman
@@ -117,12 +118,12 @@ Mukku
 Elmer the Bull|elmer
 Hamm's Bear
 Pudsey Bear
-Tetley Tea Folk
+Tetley Tea Folk|Tetley tea men
 PG Tips monkey
 Captain Birdseye
 Bertie Bassett
 Churchill dog|churchill
-Compare the Meerkat|aleksandr orlov
+Compare the Meerkat|aleksandr orlov|meerkat|Aleksandr|Aleksandr the meerkat
 Sergei the meerkat
 Andrex puppy
 Dulux dog
@@ -335,3 +336,11 @@ Llama
 Kiwi
 Platypus
 Koala
+Flat Eric
+Moonchester
+Hammerhead
+Cyril the Swan
+Fred the Red
+Mighty Red
+Pringles man|Mr Pringle
+Cornelius the Rooster|Cornelius

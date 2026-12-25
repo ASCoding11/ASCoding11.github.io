@@ -732,7 +732,7 @@ lures: archaeopteryx, megalodon, dimetrodon, mammoth, sabertooth, dodo, indominu
 1-3: alligator, ant, antelope
 4-10: anteater, ape, armadillo, aardvark, alpaca, anaconda, arctic fox
 11-30: axolotl, albatross, angelfish, african elephant, arctic wolf, Anglerfish, anchovy, arctic hare, african lion, american alligator, Angus cattle, arabian horse, adder, aphid, asp, Akita, Alaskan malamute, african grey, amur leopard, american robin
-at 70: 141
+at 70: 140
 gems: aardwolf, addax, arapaima, anhinga, avocet, argali, antechinus
 lures: 
 
@@ -828,7 +828,7 @@ lures:
 1-3: snake, shark, sheep
 4-10: squirrel, seal, spider, skunk, sloth, swan, starfish
 11-30: snail, squid, seahorse, stingray, sea lion, snow leopard, salmon, scorpion, shrimp, sparrow, seagull, salamander, sea turtle, slug, swordfish, sea otter, stork, starling, stallion, sea urchin
-at 70: 194
+at 70: 195
 gems: Saiga, Satanic leaf-tailed gecko, shingleback, springhare, snow petrel, siamang, solenodon, sifaka
 lures: sea unicorn, siredon, scaly anteater, short tailed wallaby
 
@@ -956,6 +956,7 @@ dropped: rotelline
 at 70: 50
 gems: stinking bishop, Casu martzu, brunost, humboldt fog, mimolette, tete de moine, Pule cheese, epoisses
 lures: camembert, gorgonzola, gruyere, halloumi, burrata, manchego, roquefort, limburger
+added: Mexicana
 
 == 115 | breads | Name a kind of bread
 1-3: white bread, whole wheat, sourdough
@@ -3286,7 +3287,7 @@ dropped: Guangzhou, fremantle, Bissau, Victoria, Vatican City, Sutton in Ashfiel
 1-3: Rome, York, Lima
 4-10: Oslo, Bath, Nice, Kyiv, Riga, Doha, Baku
 11-30: Bern, Pisa, Hull, Lyon, Reno, Kobe, Cork, Agra, Nara, Bonn, Pune, Cebu, Suva, Juba, Waco, Mesa, Erie, Yuma, Faro, Como
-at 70: 69
+at 70: 70
 gems: Nuuk, Apia, Oulu, Yazd, Ipoh, Cobh, Omsk
 lures: 
 dropped: Seoul, Johannesburg, Budapest, Dhaka, Minneapolis, St Louis, Indianapolis, Birmingham, Newcastle upon Tyne, Wollongong, fremantle, Dubbo, Accra, Quito, Hanoi, Wayne, Wright, Lisle, Moers, Fords
@@ -4512,7 +4513,7 @@ lures: gone with the wind, casablanca, citizen kane, 2001 a space odyssey, schin
 1-3: frozen, titanic, avatar
 4-10: shrek, barbie, cars, up, moana, wicked, elf
 11-30: encanto, coco, minions, zootopia, twilight, jaws, oppenheimer, inception, interstellar, dune, rocky, jumanji, ghostbusters, wonka, grease, beetlejuice, transformers, superman, batman, Deadpool
-at 70: 65
+at 70: 66
 gems: Metropolis, Amelie, Dangal, Akira, Ponyo, Rango, Nimona
 lures: gone with the wind, casablanca, 2001 a space odyssey, Psycho, Parasite
 added: avatar (+ james camerons avatar, avatar 1), the avengers (+ marvels the avengers, marvel avengers assemble, avengers assemble), spider-man (+ spider man), e.t. (+ et the extra terrestrial), barbie (+ barbie the movie), wicked (+ wicked part one, wicked part 1), the grinch (+ how the grinch stole christmas, dr seuss how the grinch stole christmas), la la land (+ la la land, lala land), beetlejuice (+ beetle juice), transformers (+ transformers movie), superman (+ superman the movie, superman legacy), x-men (+ x men), fantastic four (+ fantastic four, fantastic four first steps, fantastic 4 first steps, fantastic 4), sonic the hedgehog (+ sonic the hedgehog, sonic the movie), a minecraft movie (+ a minecraft movie, minecraft movie, minecraft the movie), five nights at freddys (+ five nights at freddys), dune (+ dune part one), wall-e (+ wall e), cast away (+ cast away), the lion the witch and the wardrobe (+ lion the witch and the wardrobe, chronicles of narnia), babe (+ a piglet named babe, a pig named babe), hachi (+ hachi a dogs tale, hachiko a dogs story), the smurfs (+ smurfs 3d), zathura (+ zathura a space adventure, a space adventure), the bourne identity (+ bourne identity), f1 (+ f1 the movie, f1 movie), gone with the wind (+ gone with the wind), 2001 a space odyssey (+ 2001 a space odyssey), the meg (+ meg imax 3d, meg imax 2d), aladdin (+ disneys aladdin remake, aladdin remake), avengers endgame (+ avengers endgame, avengers 4), the force awakens (+ force awakens, star wars the force awakens, star wars episode vii the force awakens, star wars tfa, star wars episode vii, star wars episode 7, star wars vii, star wars 7), the rise of skywalker (+ rise of skywalker, star wars the rise of skywalker, star wars episode ix the rise of skywalker, star wars episode ix), solo (+ solo a star wars story), The Mummy (+ mummy 3d), Psycho (+ alfred hitchcocks psycho), The Marvels (+ captain marvel 2), Thunderbolts* (+ new avengers, thunderbolts the new avengers), Maleficent (+ fairy godmother), The Impossible (+ lo imposible), Airplane! (+ flying high), Taken (+ 96 hours), Precious (+ precious based on the novel push by sapphire), Captain America Civil War (+ captain america civil war, captain america 3, civil war), Snatch (+ snatch pigs and diamonds, pigs and diamonds), Nosferatu (+ nosferatu eine symphonie des grauens), Les Misérables (+ les miserables), Bumblebee (+ transformers vi, transformers universe bumblebee, transformers 6, bumblebee movie, bumblebee the movie), Bean (+ bean the ultimate disaster movie, bean the movie), Mission Impossible – Dead Reckoning Part One (+ mission impossible dead reckoning part one, mission impossible 7, mission impossible dead reckoning, dead reckoning), The Mitchells vs. the Machines (+ mitchells vs the machines), Rain Man (+ rain man), On Her Majesty's Secret Service (+ on her majestys secret service), M*A*S*H (+ m a s h), Breathless (+ a bout le soufle, a bout de souffle), RRR (+ rise roar revolt), Star Trek Into Darkness (+ star trek into darkness, star trek xii, star trek 12), Star Trek Nemesis (+ star trek nemesis, star trek x, st n, star trek 10), F9 (+ fast and the furious 9, furious 9, fast and furious 9, fast 9, f9 the fast saga), La Strada (+ la strada), Ant-Man and the Wasp (+ ant man and the wasp, ant man 2), Kabhi Khushi Kabhie Gham (+ kabhi khushi kabhie gham, sometimes happiness sometimes sadness, kabhi khush kabhie gham, happiness and tears), Blowup (+ blow up), The Leopard (+ le guepard), Ant-Man (+ ant man), Alita Battle Angel (+ alita battle angel, battle angel alita), Dilwale Dulhania Le Jayenge (+ dilwale dulhania le jayenge, bravehearted will take the bride), A Separation (+ a separation, separation of nader from simin), Sunrise A Song of Two Humans (+ sunrise a song of two humans), Kuch Kuch Hota Hai (+ kuch kuch hota hai), Alien vs. Predator (+ alien vs predator), Avengers Age of Ultron (+ avengers age of ultron, avengers 2, age of ultron), Il Postino The Postman (+ il postino the postman, postino the postman, il postino), X2 (+ x men united, x men 2), Spaceballs (+ mel brooks spaceballs), Lagaan (+ land tax, lagaan once upon a time in india), Warcraft (+ warcraft the beginning), Chocolat (+ le chocolat), My Name Is Khan (+ my name is khan), Sully (+ sully miracle on the hudson), Men in Black 3 (+ men in black 3, men in black iii), Ferdinand (+ ferdinand 3d), Zorba the Greek (+ zorba the greek), The Secret World of Arrietty (+ secret world of arrietty), 2010 The Year We Make Contact (+ 2010 the year we make contact), Book Smart (+ book smart), Space Camp (+ space camp), Twilight Eclipse (+ twilight eclipse), Mufasa (+ mufasa the lion king), Spirit Stallion of the Cimarron (+ spirit stallion of the cimarron), My Neighbor Totoro (+ my neighbor totoro), Rambo (+ first blood), Child's Play (+ childs play, childs play), Enchanted 2 (+ enchanted 2), Copland (+ cop land), Stuntman (+ stunt man), Superfly (+ super fly)
@@ -8676,16 +8677,16 @@ lures:
 == 1053 | y_g_beach | Name a beach
 1-3: Waikiki, Miami Beach, Venice Beach
 4-10: Myrtle Beach, Malibu, Zuma Beach, Bondi, Copacabana, Huntington Beach, Long Beach
-11-30: Virginia Beach, Santa Monica Beach, Daytona Beach, Omaha Beach, Newport Beach, Laguna Beach, Ipanema, Coney Island, Brighton Beach, Cocoa Beach, Clearwater Beach, Pebble Beach, Palm Beach, Jones Beach, Siesta Key, Hermosa Beach, Sunset Beach, Whitehaven Beach
-at 70: 0
+11-30: Virginia Beach, Santa Monica Beach, Daytona Beach, Omaha Beach, Newport Beach, Laguna Beach, Ipanema, Coney Island, Brighton Beach, Cocoa Beach, Clearwater Beach, Pebble Beach, Palm Beach, Jones Beach, Siesta Key, Hermosa Beach, Sunset Beach, Whitehaven Beach, Bournemouth Beach, Skegness Beach
+at 70: 3
 gems: Reynisfjara, Pfeiffer Beach, Maya Bay, Bowling Ball Beach, Navagio, Chesil Beach
 lures: 
 
 == 1054 | y_g_beachus | Name a beach in the United States
 1-3: Miami Beach, Myrtle Beach, Venice Beach
 4-10: Virginia Beach, Waikiki, Huntington Beach, Malibu, Zuma Beach, Long Beach, Santa Monica
-11-30: Daytona Beach, Laguna Beach, Newport Beach, Cocoa Beach, Clearwater Beach, Hermosa Beach, Manhattan Beach, Panama City Beach, Rehoboth Beach, Siesta Key, Palm Beach, Redondo Beach, Jones Beach, Hampton Beach, Cannon Beach, Coney Island, Folly Beach
-at 70: 0
+11-30: Daytona Beach, Laguna Beach, Newport Beach, Cocoa Beach, Clearwater Beach, Hermosa Beach, Manhattan Beach, Panama City Beach, Rehoboth Beach, Siesta Key, Palm Beach, Redondo Beach, Jones Beach, Hampton Beach, Cannon Beach, Coney Island, Folly Beach, Cape Cod, Destin Beach, The Hamptons
+at 70: 1
 gems: Glass Beach, Hapuna Beach, Ruby Beach, Old Orchard Beach, Punaluu Black Sand Beach, Rockaway Beach
 lures: 
 
@@ -9037,7 +9038,7 @@ lures:
 1-3: Plaza Hotel, Hilton, Marriott
 4-10: Ritz, Waldorf Astoria, Burj Al Arab, Bellagio, Atlantis, Four Seasons, Caesars Palace
 11-30: Marina Bay Sands, Chelsea Hotel, Stanley Hotel, Beverly Hills Hotel, Great Wolf Lodge, Grand Floridian, Contemporary Resort, Polynesian Resort, Trump Tower, Venetian, MGM Grand, Luxor, The Savoy, Taj Mahal Palace, Fontainebleau, Hotel California, Chateau Marmont, St. Regis, Raffles, Grand Hotel
-at 70: 4
+at 70: 6
 gems: Icehotel, Hotel del Coronado, Chateau Frontenac, Mount Washington Hotel, Timberline Lodge, The Greenbrier, Giraffe Manor, Pera Palace
 lures: 
 
@@ -9085,7 +9086,7 @@ lures:
 1-3: Great Wall of China, Taj Mahal, Stonehenge
 4-10: Machu Picchu, Statue of Liberty, Pyramids of Giza, Grand Canyon, Yellowstone, Great Barrier Reef, Colosseum
 11-30: Venice, Petra, Yosemite, Galapagos Islands, Acropolis, Versailles, Vatican City, Pompeii, Angkor Wat, Chichen Itza, Easter Island, Sydney Opera House, Leaning Tower of Pisa, Independence Hall, Mesa Verde, Hawaii Volcanoes, Mount Kilimanjaro, Everglades, Tower of London, Victoria Falls
-at 70: 0
+at 70: 1
 gems: Cahokia, Meteora, Skellig Michael, Plitvice Lakes, Goreme, Cinque Terre, Lalibela, Ha Long Bay
 lures: 
 
@@ -9222,7 +9223,7 @@ lures:
 1-3: London, Paris, New York City
 4-10: New Orleans, Rome, Chicago, St. Louis, Pittsburgh, Cairo, Boston
 11-30: Washington, D.C., Portland, Cincinnati, Memphis, Philadelphia, San Antonio, Minneapolis, Budapest, Detroit, Prague, Baghdad, Nashville, Shanghai, Vienna, Austin, Moscow, Berlin, Florence, Seoul, Bangkok
-at 70: 0
+at 70: 4
 gems: Bordeaux, Ljubljana, Varanasi, Porto, Brisbane, Omaha, Louisville, Winnipeg
 lures: 
 
@@ -9286,7 +9287,7 @@ lures:
 1-3: New York City, Los Angeles, Hollywood
 4-10: London, Paris, Chicago, Las Vegas, Miami, San Francisco, Boston
 11-30: Hawaii, Texas, Alaska, Albuquerque, Scranton, Seattle, Philadelphia, Rome, Tokyo, Washington, D.C., New Orleans, Baltimore, Atlanta, Brooklyn, Beverly Hills, Egypt, New Jersey, Forks, Venice, California
-at 70: 0
+at 70: 4
 gems: Casablanca, Fargo, Monte Carlo, Kazakhstan, Baker Street, Marseille, Martha's Vineyard
 lures: 
 
@@ -9294,7 +9295,7 @@ lures:
 1-3: Hogwarts, Narnia, Neverland
 4-10: Atlantis, Wakanda, Gotham City, Middle-earth, Wonderland, Oz, Bikini Bottom
 11-30: Westeros, Arendelle, Metropolis, Panem, Springfield, Hyrule, Mushroom Kingdom, Mordor, Tatooine, Asgard, The Shire, Camp Half-Blood, Whoville, Agrabah, Hogsmeade, Diagon Alley, Hundred Acre Wood, Hawkins, Riverdale, Jurassic Park
-at 70: 0
+at 70: 1
 gems: Terabithia, Themyscira, Sodor, Lilliput, Rivendell, Stars Hollow, Corneria, Zootopia
 lures: 
 
@@ -10261,7 +10262,7 @@ lures:
 1-3: Hot dog, Computer mouse, Crane
 4-10: Butterfly, Crowbar, Cattail, Corn dog, Bat, Bear hug, Dragonfruit
 11-30: Kiwi, Monkey bars, Goosebumps, Catwalk, Horseradish, Cat's cradle, Bull's-eye, Pigtails, Ponytail, Horseshoe, Horsepower, Sawhorse, Rocking horse, Piggy bank, Teddy bear, Dog tag, Zebra crossing, Dandelion, Chicken pox, Turtleneck
-at 70: 0
+at 70: 3
 gems: Dovetail, Foxglove, Tiger lily, Pommel horse, Bird of paradise, Kangaroo court, Bearskin, Crow's nest
 lures: 
 
@@ -10285,7 +10286,7 @@ lures:
 1-3: Fish, Water, Rocks
 4-10: Plants, Castle, Treasure chest, Gravel, Snail, Sand, Bubbles
 11-30: Coral, Filter, Clownfish, Betta fish, Shark, Seaweed, Shrimp, Light, Crab, Turtle, Algae, Fish food, Starfish, Pirate ship, Angelfish, Guppy, Plecostomus, Shells, Eel, Tetra
-at 70: 0
+at 70: 2
 gems: Bubbler, Driftwood, Scuba diver figurine, Hermit crab, Cherry shrimp, Java moss, Kuhli loach, Sea anemone
 lures: 
 
@@ -10341,7 +10342,7 @@ lures:
 1-3: Cup, Water, Vase
 4-10: Plate, Food, Pencil, Plant, Phone, Remote, Lamp
 11-30: Candle, Bowl, Book, Keys, Mug, Picture frame, Water bottle, Fork, Toys, Paper, Flowers, Coffee, Laptop, Ball, Homework, Napkin, Salt shaker, Yarn, Milk, Mouse
-at 70: 0
+at 70: 3
 gems: Snow globe, Jigsaw puzzle pieces, Chess pieces, Candy dish, Fishbowl, Christmas ornament, Pill bottle, Paper clip
 lures: 
 
@@ -10821,7 +10822,7 @@ lures:
 1-3: Lion, Tiger, Elephant
 4-10: Giraffe, Monkey, Zebra, Bear, Penguin, Gorilla, Panda
 11-30: Snake, Hippo, Rhino, Flamingo, Kangaroo, Leopard, Crocodile, Cheetah, Koala, Seal, Turtle, Parrot, Red panda, Otter, Meerkat, Peacock, Camel, Lemur, Ostrich, Orangutan
-at 70: 0
+at 70: 3
 gems: Okapi, Komodo dragon, Capybara, Tapir, Pygmy hippo, Snow leopard, Bongo, Shoebill
 lures: 
 
@@ -10964,8 +10965,8 @@ lures:
 == 1337 | y_hunters | Name an animal that hunts other animals
 1-3: Lion, Tiger, Wolf
 4-10: Cat, Shark, Bear, Dog, Cheetah, Eagle, Hawk
-11-30: Fox, Leopard, Snake, Owl, Crocodile, Hyena, Coyote, Human, Jaguar, Spider, Orca, Mountain lion, Bobcat, Falcon, Polar bear, Panther, Komodo dragon, Praying mantis, Lynx
-at 70: 0
+11-30: Fox, Leopard, Snake, Owl, Crocodile, Hyena, Coyote, Human, Jaguar, Spider, Orca, Mountain lion, Bobcat, Falcon, Polar bear, Panther, Komodo dragon, Praying mantis, Lynx, Frog
+at 70: 1
 gems: Fossa, Wolverine, Leopard seal, Honey badger, Stoat, Harpy eagle, African wild dog, Caracal
 lures: 
 
@@ -11133,7 +11134,7 @@ lures:
 1-3: Dog, Cat, Rabbit
 4-10: Panda, Koala, Penguin, Hamster, Otter, Red panda, Fox
 11-30: Duck, Bear, Guinea pig, Hedgehog, Squirrel, Dolphin, Seal, Turtle, Pig, Monkey, Elephant, Deer, Lamb, Bird, Horse, Mouse, Chick, Raccoon, Axolotl, Cow
-at 70: 0
+at 70: 1
 gems: Quokka, Fennec fox, Capybara, Pygmy marmoset, Harp seal, Sea otter, Pika, Sugar glider
 lures: 
 
@@ -11349,7 +11350,7 @@ lures:
 1-3: Shark, Lion, Dog
 4-10: Tiger, Wolf, Crocodile, Snake, Bear, Cat, Vampire bat
 11-30: Piranha, T. rex, Spider, Leopard, Fox, Cheetah, Jaguar, Coyote, Cobra, Monkey, Rattlesnake, Panther, Hyena, Bobcat, Rat, Squirrel, Lynx, Walrus, Komodo dragon, Hippo
-at 70: 0
+at 70: 2
 gems: Moray eel, Barracuda, Water deer, Fossa, Viperfish, Tasmanian devil, Musk deer, Saber-toothed tiger
 lures: 
 
@@ -11432,7 +11433,7 @@ dropped: hare, arctic hare, vulture
 1-3: dolphin, lion, penguin
 4-10: chicken, robin, raccoon, pelican, salmon, falcon, baboon
 11-30: scorpion, swan, mountain lion, sea lion, heron, raven, hen, python, puffin, chameleon, pigeon, orangutan, peregrine falcon, wren, emperor penguin, human, great blue heron, pangolin, toucan, marlin
-at 70: 96
+at 70: 95
 gems: marten, sculpin, merlin
 lures: sea unicorn, siredon
 dropped: porcupine, wolverine
@@ -11606,10 +11607,11 @@ lures:
 == 1415 | allanimals | Name an animal with a job or a title in its name (like carpenter ant or secretary bird)
 1-3: clownfish, carpenter ant, kingfisher
 4-10: cardinal, monarch butterfly, king snake, emperor penguin, king penguin, king cobra, nurse shark
-11-30: secretary bird, carpenter bee, hermit crab, German Shepherd, army ant, Australian shepherd, fiddler crab, king crab, weaver, cleaner shrimp, clown loach, emperor scorpion, archerfish, Saint Bernard, king cheetah, surgeonfish, kingsnake, northern cardinal, assassin bug, pilot whale
-at 70: 22
+11-30: secretary bird, carpenter bee, hermit crab, German Shepherd, army ant, Australian shepherd, fiddler crab, king crab, weaver, cleaner shrimp, clown loach, emperor scorpion, archerfish, Police dog, Guide dog, Boxer, Saint Bernard, king cheetah, surgeonfish, kingsnake
+at 70: 26
 gems: Bishop bird, Sergeant major, harlequin duck, Tailorbird, butcherbird, monk seal
 lures: 
+added: Worker bee, Guide dog, Boxer, boxer crab, Miller moth, Friarbird (+ friarbird)
 
 == 1416 | allanimals | Name an animal with a number in its name (like three-toed sloth)
 1-3: three toed sloth, two toed sloth, seven spot ladybird
@@ -11644,6 +11646,7 @@ added: pig
 at 70: 16
 gems: sunbird, comet moth, moonfish, sun spider, moon snail, Clouded Salamander, Starry flounder
 lures: 
+added: Sunbittern, mooneye, Stargazer, rainbowfish (+ rainbowfish, checkerboard wrasse, four spot wrasse, wall wrasse, blue lined wrasse), moonrat (+ moonrat, greater moonrat)
 
 == 1420 | allanimals | Name an animal with a metal, a gem or something shiny in its name (like goldfish or ruby-throated hummingbird)
 1-3: goldfish, Golden Retriever, copperhead
@@ -11715,7 +11718,7 @@ lures:
 == 1428 | y_curlup | Name an animal that curls up, plays dead or hides inside itself when it is scared
 1-3: Turtle, Armadillo, Possum
 4-10: Hedgehog, Snail, Tortoise, Roly-poly, Hermit crab, Spider, Snake
-11-30: Clam, Pangolin, Caterpillar, Oyster, Worm, Goat, Cat, Rabbit, Dog, Millipede, Echidna, Ladybug, Mouse, Frog, Chicken, Mussel, Duck
+11-30: Clam, Pangolin, Caterpillar, Oyster, Worm, Goat, Cat, Rabbit, Dog, Millipede, Echidna, Ladybug, Mouse, Frog, Chicken, Mussel, Duck, Beetle
 at 70: 0
 gems: Three-banded armadillo, Tenrec, Box turtle, Armadillo lizard, Rubber boa, Sea anemone, Pill millipede, Christmas tree worm
 lures: 
@@ -11916,7 +11919,7 @@ lures:
 1-3: Three Little Pigs, Big Bad Wolf, Ugly Duckling
 4-10: Three Bears, Tortoise, Hare, Peter Rabbit, Winnie the Pooh, Lamb, Itsy Bitsy Spider
 11-30: Cat in the Hat, Three Blind Mice, Mother Goose, Very Hungry Caterpillar, Little Red Hen, Cow, Puss in Boots, Frog Prince, Black sheep, Billy Goats Gruff, White Rabbit, Cheshire Cat, Piglet, Tigger, Eeyore, Wilbur, Charlotte, Curious George, Chicken Little, Golden goose
-at 70: 0
+at 70: 2
 gems: Dormouse, Rikki-Tikki-Tavi, Frog and Toad, Dog in the manger, Bremen Town Musicians, Town mouse and country mouse, Templeton, Jemima Puddle-Duck
 lures: 
 
@@ -12468,7 +12471,7 @@ lures:
 1-3: raisins, beef jerky, dried mango
 4-10: apples, banana chips, cranberries, milk, apricots, strawberries, sugar
 11-30: spices, pasta, rice, beans, prunes, ramen, flour, protein powder, dates, cereal, hot chocolate, kool-aid, pineapple, garlic powder, potato flakes, oatmeal, coffee, chili powder, figs, freeze dried candy
-at 70: 0
+at 70: 2
 gems: sun-dried tomatoes, dried mushrooms, biltong, bonito flakes, currants, goji berries, powdered eggs, pemmican
 lures: 
 
@@ -12635,7 +12638,7 @@ lures:
 == 1543 | y_withcheese | Name a food made with cheese
 1-3: pizza, mac and cheese, grilled cheese
 4-10: cheeseburger, quesadilla, lasagna, nachos, mozzarella sticks, cheesecake, tacos
-11-30: cheez its, omelette, cheetos, alfredo, ravioli, philly cheesesteak, burrito, enchiladas, queso, goldfish, fondue, cheese fries, baked ziti, cheese ball, string cheese, chicken parmesan
+11-30: cheez its, omelette, cheetos, alfredo, ravioli, philly cheesesteak, burrito, enchiladas, queso, goldfish, fondue, cheese fries, baked ziti, cheese ball, string cheese, chicken parmesan, Gratin
 at 70: 0
 gems: khachapuri, welsh rarebit, saganaki, aligot, pao de queijo
 lures: 
@@ -12691,7 +12694,7 @@ lures:
 == 1550 | y_withcoconut | Name a food or drink with coconut in it
 1-3: coconut water, pina colada, coconut milk
 4-10: coconut cake, almond joy, coconut shrimp, mounds, coconut macaroons, coconut ice cream, coconut oil
-11-30: samoas, coconut cream pie, thai curry, bounty, coconut cookies, german chocolate cake, coconut rice, coconut chips, coconut yogurt, trail mix, granola, coconut lacroix, smoothie, coconut candy, coconut donut, acai bowl
+11-30: samoas, coconut cream pie, thai curry, bounty, coconut cookies, german chocolate cake, coconut rice, coconut chips, coconut yogurt, trail mix, granola, coconut lacroix, smoothie, coconut candy, coconut donut, acai bowl, Korma, Peshwari naan
 at 70: 0
 gems: haupia, lamingtons, tom kha gai, tembleque, ambrosia
 lures: 
@@ -12731,7 +12734,7 @@ lures:
 == 1555 | y_beandish | Name a dish or food made with beans, peas or lentils
 1-3: chili, baked beans, refried beans
 4-10: bean burrito, rice and beans, hummus, black beans, green beans, tofu, pea soup
-11-30: lentil soup, falafel, bean dip, edamame, bean soup, tacos, black bean burger, pork and beans, three bean salad, bean and cheese burrito, nachos, red beans and rice, minestrone, peas and carrots, dal, soy milk
+11-30: lentil soup, falafel, bean dip, edamame, bean soup, tacos, black bean burger, pork and beans, three bean salad, bean and cheese burrito, nachos, red beans and rice, minestrone, peas and carrots, dal, soy milk, Bean chilli
 at 70: 0
 gems: feijoada, cassoulet, pasta e fagioli, hoppin' john, koshari
 lures: 
@@ -12819,7 +12822,7 @@ lures:
 == 1566 | y_withoats | Name something with oats or granola in it
 1-3: oatmeal, granola bar, oatmeal cookies
 4-10: cereal, cheerios, overnight oats, yogurt parfait, oat milk, trail mix, apple crisp
-11-30: oatmeal chocolate chip cookies, nature valley, granola, honey bunches of oats, energy balls, muesli, oatmeal cream pies, smoothie bowl, acai bowl, bread, no bake cookies, muffins, quaker chewy bars, pancakes, clif bar, meatloaf
+11-30: oatmeal chocolate chip cookies, nature valley, granola, honey bunches of oats, energy balls, muesli, oatmeal cream pies, smoothie bowl, acai bowl, bread, no bake cookies, muffins, quaker chewy bars, pancakes, clif bar, meatloaf, Yogurt with granola
 at 70: 0
 gems: haggis, anzac biscuits, cranachan, parkin, oatcakes
 lures: 
@@ -12891,7 +12894,7 @@ lures:
 == 1575 | y_withcoffee | Name a food or drink that tastes like coffee or has coffee in it
 1-3: tiramisu, coffee ice cream, frappuccino
 4-10: mocha, latte, espresso, coffee cake, iced coffee, cappuccino, mocha ice cream
-11-30: cold brew, chocolate covered espresso beans, caramel macchiato, coffee candy, americano, coffee creamer, affogato, mocha cake, coffee milkshake, pumpkin spice latte, coffee jelly, coffee yogurt, chocolate cake, mocha frappe, coffee boba, cinnamon dolce latte
+11-30: cold brew, chocolate covered espresso beans, caramel macchiato, coffee candy, americano, coffee creamer, affogato, mocha cake, coffee milkshake, pumpkin spice latte, coffee jelly, coffee yogurt, chocolate cake, mocha frappe, coffee boba, cinnamon dolce latte, Coffee cream, Coffee beans
 at 70: 0
 gems: opera cake, kopiko, red eye gravy, yuenyeung
 lures: 
@@ -12947,7 +12950,7 @@ lures:
 == 1582 | y_tacofilling | Name something you would put in a taco or a burrito
 1-3: beef, cheese, lettuce
 4-10: chicken, salsa, beans, sour cream, rice, guacamole, tomatoes
-11-30: steak, onions, hot sauce, avocado, pork, cilantro, jalapenos, corn, fish, shrimp, queso, lime, peppers, pico de gallo, eggs, potatoes
+11-30: steak, onions, hot sauce, avocado, pork, cilantro, jalapenos, corn, fish, shrimp, queso, lime, peppers, pico de gallo, eggs, potatoes, Chili
 at 70: 0
 gems: barbacoa, nopales, lengua, huitlacoche, pickled red onions
 lures: 
@@ -13019,7 +13022,7 @@ lures:
 == 1591 | y_dippable | Name something you dip in ketchup, ranch or another sauce
 1-3: french fries, chicken nuggets, chips
 4-10: chicken tenders, carrots, hot dogs, mozzarella sticks, pizza, onion rings, chicken wings
-11-30: tater tots, celery, corn dogs, burger, fish sticks, pretzels, broccoli, fried pickles, egg rolls, bread, pigs in a blanket, crackers, grilled cheese, cucumbers, popcorn chicken, steak, shrimp
+11-30: tater tots, celery, corn dogs, burger, fish sticks, pretzels, broccoli, fried pickles, egg rolls, bread, pigs in a blanket, crackers, grilled cheese, cucumbers, popcorn chicken, steak, shrimp, Chicken, pita
 at 70: 0
 gems: jalapeno poppers, fried okra, toasted ravioli, crudites, cheese curds
 lures: 
@@ -13083,7 +13086,7 @@ lures:
 == 1599 | y_piefilling | Name a pie filling
 1-3: apple, pumpkin, cherry
 4-10: pecan, blueberry, chocolate, key lime, strawberry, peach, chicken
-11-30: banana cream, lemon, sweet potato, coconut cream, blackberry, raspberry, custard, beef, rhubarb, s'mores, peanut butter, meat, oreo, french silk, mixed berry
+11-30: banana cream, lemon, sweet potato, coconut cream, blackberry, raspberry, custard, beef, rhubarb, s'mores, peanut butter, meat, oreo, french silk, mixed berry, Turkey and ham
 at 70: 0
 gems: mincemeat, chess, shoofly, steak and kidney, buttermilk, sugar cream
 lures: 
@@ -13108,7 +13111,7 @@ lures:
 1-3: pizza, chicken nuggets, milk
 4-10: burger, french fries, hot dog, mac and cheese, tacos, mashed potatoes, chicken sandwich
 11-30: salad, sandwich, spaghetti, corn, apple, corn dog, tater tots, nachos, grilled cheese, pb&j, fruit, pasta, chicken, green beans, sloppy joes, carrots, quesadilla, cookies, orange chicken, chicken tenders
-at 70: 0
+at 70: 13
 gems: bosco sticks, walking taco, salisbury steak, tetrazzini, pears
 lures: 
 
@@ -13148,7 +13151,7 @@ lures:
 1-3: popcorn, pizza, chips
 4-10: ice cream, candy, cookies, doritos, takis, oreos, soda
 11-30: chocolate, brownies, pretzels, gummy bears, pancakes, hot cheetos, s'mores, cookie dough, goldfish, chicken nuggets, nachos, ramen, donuts, m&ms, pizza rolls, sour patch kids, cupcakes, fruit, mozzarella sticks, quesadilla
-at 70: 0
+at 70: 3
 gems: puppy chow, mug cake, pigs in a blanket, monkey bread, bagel bites
 lures: 
 
@@ -13164,7 +13167,7 @@ lures:
 1-3: tacos, burger, hot dogs
 4-10: pizza, ice cream, burrito, french fries, quesadilla, nachos, chicken
 11-30: gyro, sandwich, grilled cheese, soda, barbecue, pretzel, funnel cake, water, chicken tenders, kebab, sushi, popsicles, corn dogs, lemonade, donuts, churros, wings, philly cheesesteak, coffee, ramen
-at 70: 0
+at 70: 3
 gems: arepa, banh mi, birria tacos, elote, lobster roll
 lures: 
 
@@ -13172,7 +13175,7 @@ lures:
 1-3: bread, donuts, cake
 4-10: cookies, cupcakes, muffins, croissant, bagels, pie, brownies
 11-30: cinnamon rolls, pastries, baguette, danish, rolls, scones, eclairs, macarons, cheesecake, sourdough, cannoli, tarts, cake pops, pretzels, coffee, wedding cake, turnovers, banana bread, milk, biscuits
-at 70: 0
+at 70: 3
 gems: kouign amann, conchas, palmier, challah, canele
 lures: 
 
@@ -13220,7 +13223,7 @@ lures:
 1-3: s'mores, hot dogs, marshmallows
 4-10: burgers, chips, beans, sandwiches, fish, trail mix, granola bars
 11-30: bacon, beef jerky, chocolate, graham crackers, eggs, pancakes, steak, sausage, corn, chili, water, fruit, hot chocolate, popcorn, chicken, apples, kebabs, potatoes, cookies, ramen
-at 70: 0
+at 70: 2
 gems: hobo packets, bannock, dutch oven cobbler, banana boats, damper, mountain pies
 lures: 
 
@@ -13260,7 +13263,7 @@ lures:
 1-3: mozzarella sticks, chips and salsa, wings
 4-10: bread, onion rings, salad, nachos, fries, soup, egg rolls
 11-30: shrimp, spinach artichoke dip, garlic bread, calamari, pretzels, quesadilla, sliders, dumplings, queso, fried pickles, chips and guac, jalapeno poppers, bruschetta, deviled eggs, potato skins, spring rolls, crab cakes, pigs in a blanket, edamame, cheese and crackers
-at 70: 0
+at 70: 9
 gems: escargot, stuffed mushrooms, crostini, amuse-bouche, carpaccio, gougeres
 lures: 
 
@@ -13364,7 +13367,7 @@ lures:
 1-3: broccoli, lettuce, apples
 4-10: grapes, green beans, kiwi, spinach, avocado, peas, celery
 11-30: cucumber, pickles, kale, lime, asparagus, cabbage, mountain dew, green peppers, guacamole, mint chocolate chip ice cream, salad, green eggs and ham, brussels sprouts, green tea, honeydew, pears, zucchini, jalapenos, key lime pie, pistachios
-at 70: 0
+at 70: 2
 gems: wasabi, shamrock shake, pesto, colcannon, seaweed, tomatillos, pandan
 lures: 
 
@@ -13596,7 +13599,7 @@ lures:
 1-3: honey, syrup, gum
 4-10: peanut butter, caramel, marshmallows, cinnamon rolls, candy, donuts, jelly
 11-30: rice, taffy, cotton candy, ribs, caramel apple, s'mores, rice krispies treats, popsicle, nutella, honey buns, gummy bears, barbecue sauce, chocolate, pancakes, ice cream, wings, sour patch kids, orange chicken, cheese, frosting
-at 70: 0
+at 70: 1
 gems: baklava, molasses, tanghulu, sticky toffee pudding, dates, natto, gulab jamun
 lures: 
 
@@ -13604,7 +13607,7 @@ lures:
 1-3: banana, oranges, eggs
 4-10: peanuts, potatoes, pistachios, crab, mango, coconut, clementines
 11-30: lobster, carrots, nuts, walnuts, kiwi, shrimp, onions, garlic, string cheese, avocado, pineapple, watermelon, grapefruit, sunflower seeds, corn, apples, cucumber, fortune cookies, clams, pomegranate
-at 70: 0
+at 70: 1
 gems: lychee, rambutan, tamales, chestnuts, pomelo, pull and peel twizzlers, mangosteen
 lures: 
 
@@ -13636,7 +13639,7 @@ lures:
 1-3: turkey, taco, burrito
 4-10: peppers, donuts, ravioli, oreos, stuffed crust pizza, twinkies, dumplings
 11-30: pie, mushrooms, hot pockets, cannoli, egg rolls, shells, pop tarts, calzone, chicken, tortellini, enchiladas, empanadas, sandwich, eclairs, quesadilla, croissants, pizza rolls, potatoes, cupcakes, french toast
-at 70: 0
+at 70: 2
 gems: grape leaves, manicotti, haggis, pierogi, chicken cordon bleu, turducken, chicken kiev
 lures: 
 
@@ -13644,7 +13647,7 @@ lures:
 1-3: onions, carrots, tomatoes
 4-10: potatoes, apples, cucumbers, lettuce, peppers, chicken, celery
 11-30: garlic, steak, strawberries, bananas, watermelon, broccoli, cheese, bread, mushrooms, cabbage, pineapple, meat, zucchini, ham, cilantro, mango, jalapenos, pickles, lemons, avocado
-at 70: 0
+at 70: 3
 gems: shallots, fennel, bok choy, leeks, ginger, mirepoix
 lures: 
 
@@ -13684,7 +13687,7 @@ lures:
 1-3: sushi, noodles, rice
 4-10: ramen, dumplings, lo mein, orange chicken, chicken, egg rolls, fried rice
 11-30: pho, chow mein, pad thai, edamame, sashimi, stir fry, udon, popcorn, shrimp, california roll, teriyaki chicken, broccoli, chips, tofu, fish, kimchi, spring rolls, poke bowl, general tso's chicken, pork
-at 70: 0
+at 70: 1
 gems: soba, japchae, tteokbokki, kung pao chicken, yakisoba, takoyaki, soup dumplings
 lures: 
 
@@ -13780,7 +13783,7 @@ lures:
 1-3: beef, chicken, steak
 4-10: bean, cheese, fish, breakfast, hard shell, soft, shrimp
 11-30: pork, birria, doritos locos, al pastor, street, veggie, barbacoa, walking taco, california burrito, crunchwrap, taco salad, steak quesadilla, chicken quesadilla, taco supreme, wet burrito, choco taco, potato, double decker, mini, cheesy gordita crunch
-at 70: 0
+at 70: 1
 gems: lengua, cochinita pibil, mission, quesabirria, huitlacoche, suadero, navajo taco
 lures: 
 
@@ -14020,7 +14023,7 @@ lures:
 1-3: chicken, steak, eggs
 4-10: fish, protein bar, turkey, beans, protein shake, nuts, peanut butter
 11-30: yogurt, milk, tuna, pork, almonds, cheese, tofu, shrimp, beef jerky, bacon, sausage, ham, cottage cheese, hamburger, lentils, meat, chickpeas, quinoa, black beans, edamame
-at 70: 0
+at 70: 2
 gems: tempeh, seitan, hemp seeds, spirulina, lupini beans, skyr, venison, crickets
 lures: 
 
@@ -14116,7 +14119,7 @@ lures:
 1-3: flour, cup, bake
 4-10: sugar, egg, teaspoon, tablespoon, mix, salt, oven
 11-30: stir, butter, milk, preheat, ingredients, bowl, whisk, minutes, boil, chop, fry, water, pour, add, directions, cook, servings, oil, pepper, degrees
-at 70: 0
+at 70: 2
 gems: saute, fold, pinch, dash, knead, al dente, zest, blanch
 lures: 
 
@@ -15411,15 +15414,15 @@ lures:
 == 1890 | y_h_famwoman | Name a famous woman, past or present
 1-3: Rosa Parks, Taylor Swift, Amelia Earhart
 4-10: Harriet Tubman, Marie Curie, Michelle Obama, Beyoncé, Helen Keller, Queen Elizabeth II, Princess Diana
-11-30: Oprah Winfrey, Serena Williams, Cleopatra, Malala Yousafzai, Joan of Arc, Mother Teresa, Susan B. Anthony, Simone Biles, Zendaya, Frida Kahlo, Marilyn Monroe, Caitlin Clark, Eleanor Roosevelt, Rihanna, Kamala Harris, Florence Nightingale, Sally Ride, Jane Goodall, Ariana Grande
-at 70: 0
+11-30: Oprah Winfrey, Serena Williams, Cleopatra, Malala Yousafzai, Joan of Arc, Mother Teresa, Susan B. Anthony, Simone Biles, Zendaya, Frida Kahlo, Marilyn Monroe, Caitlin Clark, Eleanor Roosevelt, Rihanna, Kamala Harris, Florence Nightingale, Sally Ride, Jane Goodall, Ariana Grande, Lady Gaga
+at 70: 3
 gems: Ada Lovelace, Katherine Johnson, Jane Austen, Billie Jean King, Queen Victoria, Emmeline Pankhurst
 lures: 
 
 == 1891 | y_h_rome | Name someone or something from ancient Rome
 1-3: Julius Caesar, Colosseum, Augustus
 4-10: gladiator, toga, Nero, Mark Antony, Brutus, Jupiter, Roman numerals
-11-30: aqueduct, chariot, Romulus and Remus, Mars, Romulus, Senate, Cleopatra, Latin, Neptune, Venus, Roman roads, Pantheon, Pompeii, Circus Maximus, Remus, Hadrian, Spartacus, sandals, legion
+11-30: aqueduct, chariot, Romulus and Remus, Mars, Romulus, Senate, Cleopatra, Latin, Neptune, Venus, Roman roads, Pantheon, Pompeii, Circus Maximus, Remus, Hadrian, Spartacus, sandals, legion, Slave
 at 70: 0
 gems: Cicero, Hadrian's Wall, Roman Forum, Trajan's Column, laurel wreath, bathhouse
 lures: 
@@ -15612,7 +15615,7 @@ lures:
 1-3: Super Mario 64, Mario Kart 8 Deluxe, NBA 2K
 4-10: Splatoon 3, 2048, Portal 2, Five Nights at Freddy's, FIFA 23, The Sims 4, Madden NFL 25
 11-30: Overwatch 2, Street Fighter 6, Splatoon 2, Final Fantasy VII, Forza Horizon 5, Plants vs. Zombies 2, Mario Kart 64, Bloons TD 6, Super Mario Bros. 3, Street Fighter II, Mario Kart 7, Star Fox 64, Super Mario Bros. 2, Super Mario 3D World, It Takes Two, 8 Ball Pool, Pikmin 4, Luigi's Mansion 3, Marvel's Spider-Man 2, Tekken 8
-at 70: 0
+at 70: 5
 gems: 1942, 1-2-Switch, Donkey Kong 64, Tetris 99, 1080° Snowboarding
 lures: 
 
@@ -15644,7 +15647,7 @@ lures:
 1-3: Tom Nook, Isabelle, Raymond
 4-10: villager, K.K. Slider, bells, fishing rod, Timmy and Tommy, Nook's Cranny, shovel
 11-30: Blathers, Museum, house, net, balloon present, axe, Able Sisters, sea bass, Celeste, fossil, Nook Miles, Resident Services, tarantula, Redd, turnips, cherry blossom, island, Brewster, airplane, peach
-at 70: 0
+at 70: 4
 gems: Pascal, coelacanth, pitfall seed, Zipper T. Bunny, DIY recipe, Gulliver
 lures: 
 
@@ -15765,7 +15768,7 @@ lures:
 1-3: Alice's Adventures in Wonderland, Romeo and Juliet, Frankenstein
 4-10: Dracula, Moby-Dick, Pride and Prejudice, Little Women, The Great Gatsby, Treasure Island, Peter Pan
 11-30: The Wonderful Wizard of Oz, A Christmas Carol, The Adventures of Huckleberry Finn, The Adventures of Tom Sawyer, Oliver Twist, Black Beauty, The Jungle Book, The Odyssey, Winnie-the-Pooh, Anne of Green Gables, The Secret Garden, The Call of the Wild, Robinson Crusoe, The Iliad, Hamlet, Jane Eyre, Great Expectations, Sherlock Holmes, War and Peace, The Time Machine
-at 70: 0
+at 70: 1
 gems: Gulliver's Travels, Heidi, Don Quixote, The Wind in the Willows, Around the World in Eighty Days, White Fang
 lures: 
 
@@ -15885,7 +15888,7 @@ lures:
 1-3: Time, The New York Times, People
 4-10: Sports Illustrated, National Geographic, Vogue, The Washington Post, USA Today, Forbes, The Wall Street Journal
 11-30: Highlights, Rolling Stone, National Geographic Kids, Seventeen, New York Post, The New Yorker, Sports Illustrated Kids, Reader's Digest, Los Angeles Times, The Economist, Life, Good Housekeeping, Entertainment Weekly, Better Homes & Gardens, GQ, Newsweek, Chicago Tribune, Us Weekly, Scholastic News, The Guardian
-at 70: 0
+at 70: 3
 gems: Popular Mechanics, Boys' Life, Ranger Rick, Mad, TV Guide, Saturday Evening Post
 lures: 
 
@@ -16053,7 +16056,7 @@ lures:
 1-3: Friends, The Office, The Big Bang Theory
 4-10: Young Sheldon, Full House, Modern Family, Seinfeld, Parks and Recreation, Brooklyn Nine-Nine, The Fresh Prince of Bel-Air
 11-30: Fuller House, Abbott Elementary, iCarly, Family Matters, Home Improvement, George Lopez, The Middle, Black-ish, Everybody Hates Chris, Boy Meets World, Everybody Loves Raymond, The Goldbergs, New Girl, How I Met Your Mother, Superstore, Good Luck Charlie, That '70s Show, The King of Queens, Malcolm in the Middle, I Love Lucy
-at 70: 0
+at 70: 2
 gems: Gilligan's Island, The Brady Bunch, Mork & Mindy, Fawlty Towers, Perfect Strangers
 lures: 
 
@@ -16140,8 +16143,8 @@ lures:
 == 1981 | y_tv_uk | Name a British TV show
 1-3: Doctor Who, Peppa Pig, Sherlock
 4-10: The Great British Bake Off, Mr. Bean, Downton Abbey, Britain's Got Talent, Thomas & Friends, Teletubbies, The Crown
-11-30: The Office, Top Gear, Heartstopper, Planet Earth, Merlin, The X Factor, Coronation Street, EastEnders, Wallace & Gromit's Cracking Contraptions, Shaun the Sheep, Strictly Come Dancing, Monty Python's Flying Circus, Bob the Builder, Horrible Histories, Blue Peter, Postman Pat, Danger Mouse, Emmerdale, Poirot
-at 70: 0
+11-30: The Office, Top Gear, Heartstopper, Planet Earth, Merlin, The X Factor, Coronation Street, EastEnders, Wallace & Gromit's Cracking Contraptions, Shaun the Sheep, Strictly Come Dancing, Monty Python's Flying Circus, Bob the Builder, Horrible Histories, Blue Peter, Postman Pat, Danger Mouse, Emmerdale, Poirot, Love Island
+at 70: 1
 gems: Fawlty Towers, Bagpuss, The Clangers, Red Dwarf, Dad's Army, Blackadder
 lures: 
 
@@ -16205,7 +16208,7 @@ lures:
 1-3: Netflix, YouTube, Hulu
 4-10: Disney+, Spotify, Amazon Prime Video, Max, Peacock, Paramount+, Apple Music
 11-30: Apple TV+, Tubi, Pandora, Twitch, SoundCloud, Crunchyroll, ESPN+, YouTube Music, YouTube TV, Amazon Music, iHeartRadio, Pluto TV, TikTok, YouTube Kids, Roku, Sling TV, Audible, Fubo, Discovery+, SiriusXM
-at 70: 0
+at 70: 1
 gems: Kanopy, Tidal, BritBox, CuriosityStream, Libby
 lures: 
 
@@ -16245,7 +16248,7 @@ lures:
 1-3: Bohemian Rhapsody, Dancing Queen, Stayin' Alive
 4-10: We Will Rock You, September, Hotel California, Don't Stop Me Now, We Are the Champions, Mamma Mia, Y.M.C.A.
 11-30: I Will Survive, Imagine, Tiny Dancer, Sweet Home Alabama, Stairway to Heaven, Rocket Man, ABC, Dreams, Lean on Me, Jolene, Take Me Home, Country Roads, Superstition, Bridge over Troubled Water, Piano Man, Carry On Wayward Son, Go Your Own Way, Let It Be, American Pie, Free Bird, Your Song
-at 70: 0
+at 70: 1
 gems: Kung Fu Fighting, Crocodile Rock, Joy to the World, Play That Funky Music, Rubber Duckie
 lures: 
 
@@ -16509,7 +16512,7 @@ lures:
 1-3: Taylor Swift, Beyoncé, Ariana Grande
 4-10: Billie Eilish, Sabrina Carpenter, Lady Gaga, Rihanna, Olivia Rodrigo, Adele, Katy Perry
 11-30: Selena Gomez, Miley Cyrus, Dua Lipa, Chappell Roan, Dolly Parton, Whitney Houston, Madonna, Shakira, Celine Dion, Mariah Carey, Britney Spears, Demi Lovato, Cher, Doja Cat, SZA, Camila Cabello, Christina Aguilera, Carrie Underwood, Kelly Clarkson, Gwen Stefani
-at 70: 0
+at 70: 1
 gems: Cyndi Lauper, Enya, Sade, Norah Jones, Kate Bush, Idina Menzel
 lures: 
 
@@ -16653,7 +16656,7 @@ lures:
 1-3: Tom Holland, Zendaya, Leonardo DiCaprio
 4-10: Dwayne Johnson, Tom Cruise, Brad Pitt, Tom Hanks, Robert Downey Jr., Ryan Reynolds, Emma Watson
 11-30: Jennifer Lawrence, Millie Bobby Brown, Jenna Ortega, Will Smith, Timothée Chalamet, Margot Robbie, Adam Sandler, Scarlett Johansson, Chris Hemsworth, Emma Stone, Johnny Depp, Sydney Sweeney, Angelina Jolie, Jack Black, Morgan Freeman, Anne Hathaway, Kevin Hart, Selena Gomez, Jennifer Aniston, Chris Evans
-at 70: 0
+at 70: 9
 gems: Audrey Hepburn, Charlie Chaplin, Sidney Poitier, Katharine Hepburn, Buster Keaton, Rita Moreno
 lures: 
 
@@ -16661,7 +16664,7 @@ lures:
 1-3: Tom Holland, Robert Downey Jr., Chris Evans
 4-10: Chris Hemsworth, Zendaya, Scarlett Johansson, Mark Ruffalo, Chris Pratt, Ryan Reynolds, Hugh Jackman
 11-30: Tobey Maguire, Andrew Garfield, Paul Rudd, Chadwick Boseman, Benedict Cumberbatch, Elizabeth Olsen, Samuel L. Jackson, Brie Larson, Jeremy Renner, Tom Hiddleston, Vin Diesel, Zoe Saldaña, Dave Bautista, Bradley Cooper, Josh Brolin, Florence Pugh, Pedro Pascal, Michael B. Jordan, Letitia Wright, Sebastian Stan
-at 70: 0
+at 70: 4
 gems: Jeff Goldblum, Stan Lee, Glenn Close, Robert Redford, Michelle Yeoh, Michael Douglas
 lures: 
 
@@ -16716,7 +16719,7 @@ lures:
 == 2053 | y_p_young | Name a young star (born in 1998 or later)
 1-3: Olivia Rodrigo, Billie Eilish, Sabrina Carpenter
 4-10: Jenna Ortega, Millie Bobby Brown, Finn Wolfhard, Benson Boone, Shawn Mendes, Addison Rae, Charli D'Amelio
-11-30: Walker Scobell, Rachel Zegler, Sadie Sink, Noah Schnapp, Gaten Matarazzo, Caleb McLaughlin, Maddie Ziegler, JoJo Siwa, Jaden Smith, Willow Smith, Lil Nas X, Xochitl Gomez, Jacob Tremblay, McKenna Grace, Conan Gray, Ice Spice
+11-30: Walker Scobell, Rachel Zegler, Sadie Sink, Noah Schnapp, Gaten Matarazzo, Caleb McLaughlin, Maddie Ziegler, JoJo Siwa, Jaden Smith, Willow Smith, Lil Nas X, Xochitl Gomez, Jacob Tremblay, McKenna Grace, Conan Gray, Ice Spice, Luke Littler, Greta Thunberg
 at 70: 0
 gems: Auliʻi Cravalho, Iain Armitage, Bella Ramsey, Quvenzhané Wallis, Angourie Rice
 lures: 
@@ -16949,7 +16952,7 @@ lures:
 1-3: Romeo, Juliet, Robin Hood
 4-10: Hamlet, King Arthur, Peter Pan, Macbeth, Cinderella, Captain Hook, Little Red Riding Hood
 11-30: Snow White, Dracula, Merlin, Alice, Sherlock Holmes, Hercules, Frankenstein, Rapunzel, Ebenezer Scrooge, Lancelot, Puck, Pinocchio, Aladdin, Lady Macbeth, Tinker Bell, Tiny Tim, Tom Sawyer, Goldilocks, Oliver Twist, Zorro
-at 70: 0
+at 70: 1
 gems: Friar Tuck, Ophelia, Don Quixote, Rip Van Winkle, Scheherazade, Bottom
 lures: 
 
@@ -17028,7 +17031,7 @@ lures:
 == 2092 | y_c_mascot | Name a mascot (for a cereal, a brand, a sports team or a school)
 1-3: Tony the Tiger, Ronald McDonald, Geico Gecko
 4-10: Toucan Sam, Mr. Clean, Michelin Man, Pillsbury Doughboy, Energizer Bunny, Mr. Peanut, Trix Rabbit
-11-30: Lucky the Leprechaun, Cap'n Crunch, Kool-Aid Man, Chester Cheetah, Benny the Bull, Phillie Phanatic, Gritty, Mr. Met, Duo, Smokey Bear, Snap, Crackle and Pop, The M&M's, Jolly Green Giant, Chuck E. Cheese, Bulldog, The Burger King
+11-30: Lucky the Leprechaun, Cap'n Crunch, Kool-Aid Man, Chester Cheetah, Benny the Bull, Phillie Phanatic, Gritty, Mr. Met, Duo, Smokey Bear, Snap, Crackle and Pop, The M&M's, Jolly Green Giant, Chuck E. Cheese, Bulldog, The Burger King, Fred the Red
 at 70: 0
 gems: Bucky Badger, Stanford Tree, Charlie the Tuna, Billiken, Benny Beaver, McGruff the Crime Dog
 lures: 
@@ -17220,7 +17223,7 @@ lures:
 == 2116 | y_s_bandword | Name a band or singer with a color, an animal or a number in the name
 1-3: Maroon 5, Green Day, Blackpink
 4-10: Red Hot Chili Peppers, Imagine Dragons, Pink Floyd, 5 Seconds of Summer, Snoop Dogg, U2, Arctic Monkeys
-11-30: The Eagles, The Black Eyed Peas, Twenty One Pilots, Blink-182, 50 Cent, Doja Cat, The Jackson 5, Pitbull, Black Sabbath, The Byrds, 2Pac, One Direction, The White Stripes
+11-30: The Eagles, The Black Eyed Peas, Twenty One Pilots, Blink-182, 50 Cent, Doja Cat, The Jackson 5, Pitbull, Black Sabbath, The Byrds, 2Pac, One Direction, The White Stripes, The Beatles, Gorillaz, The Monkees
 at 70: 0
 gems: The Turtles, Three Dog Night, White Snake, Buffalo Springfield, Blue Öyster Cult
 lures: 
@@ -17396,8 +17399,8 @@ lures:
 == 2138 | y_film_western | Name a western movie or a movie with cowboys in it
 1-3: Toy Story, The Lone Ranger, The Good, the Bad and the Ugly
 4-10: Rango, Home on the Range, True Grit, Butch Cassidy and the Sundance Kid, Toy Story 2, Cowboys & Aliens, Back to the Future Part III
-11-30: Spirit: Stallion of the Cimarron, An American Tail: Fievel Goes West, Tombstone, The Magnificent Seven, A Fistful of Dollars, City Slickers, Wild Wild West, High Noon, Dances with Wolves, Shanghai Noon, The Searchers, For a Few Dollars More, Stagecoach, Annie Get Your Gun, Once Upon a Time in the West, The Shootist, Calamity Jane, Shane, Rio Bravo
-at 70: 0
+11-30: Spirit: Stallion of the Cimarron, An American Tail: Fievel Goes West, Tombstone, The Magnificent Seven, A Fistful of Dollars, City Slickers, Wild Wild West, High Noon, Dances with Wolves, Shanghai Noon, The Searchers, For a Few Dollars More, Stagecoach, Annie Get Your Gun, Once Upon a Time in the West, The Shootist, Calamity Jane, Shane, Rio Bravo, Django Unchained
+at 70: 1
 gems: Cat Ballou, The Man Who Shot Liberty Valance, Support Your Local Sheriff!, Hidalgo, Westworld
 lures: 
 
@@ -17413,15 +17416,15 @@ lures:
 1-3: Toy Story, Frozen, Finding Nemo
 4-10: Home Alone, Shrek, The Lion King, Moana, Encanto, The Incredibles, Despicable Me
 11-30: Paddington, Elf, Cars, Coco, Night at the Museum, Jumanji, The Parent Trap, Inside Out, Zootopia, Honey, I Shrunk the Kids, Matilda, The Super Mario Bros. Movie, Babe, Sonic the Hedgehog, Kung Fu Panda, Minions, Aladdin, Spy Kids, Cheaper by the Dozen, Wonka
-at 70: 0
+at 70: 3
 gems: The Borrowers, Nanny McPhee, The Iron Giant, Mousehunt, Ernest & Celestine, Swallows and Amazons
 lures: 
 
 == 2141 | y_film_romcom | Name a romantic comedy or a love-story movie
 1-3: To All the Boys I've Loved Before, The Notebook, Titanic
 4-10: 10 Things I Hate About You, La La Land, The Kissing Booth, A Cinderella Story, Crazy Rich Asians, The Fault in Our Stars, High School Musical
-11-30: Twilight, Enchanted, The Proposal, 27 Dresses, Pretty Woman, You've Got Mail, Sleepless in Seattle, She's the Man, Romeo + Juliet, Grease, Notting Hill, 50 First Dates, The Princess Bride, Pride & Prejudice, Clueless, How to Lose a Guy in 10 Days, Mamma Mia!, Dirty Dancing, Hitch
-at 70: 0
+11-30: Twilight, Enchanted, The Proposal, 27 Dresses, Pretty Woman, You've Got Mail, Sleepless in Seattle, She's the Man, Romeo + Juliet, Grease, Notting Hill, 50 First Dates, The Princess Bride, Pride & Prejudice, Clueless, How to Lose a Guy in 10 Days, Mamma Mia!, Dirty Dancing, Hitch, Bridget Jones's Diary
+at 70: 2
 gems: Roman Holiday, While You Were Sleeping, Sabrina, Moonstruck, Bringing Up Baby, It Happened One Night
 lures: 
 
@@ -17588,7 +17591,7 @@ lures:
 == 2162 | y_sc_metalthings | Name something made of metal
 1-3: fork, spoon, knife
 4-10: car, coin, sword, nail, paper clip, soda can, key
-11-30: pan, hammer, screw, ring, chain, bike, door knob, airplane, fence, robot, train, scissors, sink, refrigerator, aluminum foil, watch
+11-30: pan, hammer, screw, ring, chain, bike, door knob, airplane, fence, robot, train, scissors, sink, refrigerator, aluminum foil, watch, Needle
 at 70: 0
 gems: manhole cover, tuning fork, thimble, Eiffel Tower, suit of armor, weather vane, horseshoe
 lures: 
@@ -17773,7 +17776,7 @@ lures:
 1-3: Earth, Sun, dinosaurs
 4-10: Moon, pyramids, Bible, universe, stars, United States, mountains
 11-30: fossils, ocean, trees, Statue of Liberty, Declaration of Independence, Great Wall of China, Mona Lisa, George Washington, White House, mummy, rocks, wheel, Rome, light bulb, car, Eiffel Tower, train, Coca-Cola, Big Bang, castle
-at 70: 0
+at 70: 6
 gems: Liberty Bell, Stonehenge, Rosetta Stone, sharks, Dead Sea Scrolls, Oxford University, Greenland shark, baseball
 lures: 
 
@@ -17852,7 +17855,7 @@ lures:
 == 2195 | y_sc_women | Name a famous woman in science, space, medicine, flying or inventing
 1-3: Marie Curie, Amelia Earhart, Jane Goodall
 4-10: Sally Ride, Rosalind Franklin, Katherine Johnson, Ada Lovelace, Florence Nightingale, Mae Jemison, Clara Barton
-11-30: Valentina Tereshkova, Dorothy Vaughan, Mary Jackson, Grace Hopper, Rachel Carson, Hedy Lamarr, Elizabeth Blackwell, Bessie Coleman, Temple Grandin, Christa McAuliffe, Mary Anning, Jennifer Doudna, Hypatia, Dian Fossey
+11-30: Valentina Tereshkova, Dorothy Vaughan, Mary Jackson, Grace Hopper, Rachel Carson, Hedy Lamarr, Elizabeth Blackwell, Bessie Coleman, Temple Grandin, Christa McAuliffe, Mary Anning, Jennifer Doudna, Hypatia, Dian Fossey, Edith Cavell
 at 70: 0
 gems: Mary Somerville, Sunita Williams, Katalin Kariko, Henrietta Lacks, Barbara McClintock, Chien-Shiung Wu, Stephanie Kwolek, Vera Rubin
 lures: 
@@ -18328,8 +18331,8 @@ lures:
 == 2251 | y_sc_hinges | Name something with a hinge or a door that opens
 1-3: door, car, refrigerator
 4-10: cabinet, oven, laptop, closet, locker, gate, microwave
-11-30: box, washing machine, window, garage, toilet, dishwasher, book, bus, mailbox, flip phone, elevator, school, airplane, treasure chest, dollhouse, piano, suitcase, barn
-at 70: 0
+11-30: box, washing machine, window, garage, toilet, dishwasher, book, bus, mailbox, flip phone, elevator, school, airplane, treasure chest, dollhouse, piano, suitcase, barn, car door, lid
+at 70: 1
 gems: advent calendar, glasses, TARDIS, clam, elbow, doggy door, cuckoo clock, waffle iron
 lures: 
 
@@ -18425,7 +18428,7 @@ lures:
 1-3: Instagram, TikTok, Snapchat
 4-10: Facebook, Twitter, YouTube, WhatsApp, Discord, Reddit, Pinterest
 11-30: Messenger, FaceTime, Roblox, BeReal, Tumblr, LinkedIn, Twitch, Skype, Zoom, Threads, iMessage, Vine, MySpace, Gmail, Musical.ly, Telegram, WeChat, GroupMe, Google Classroom, Marco Polo
-at 70: 0
+at 70: 1
 gems: AOL Instant Messenger, Friendster, Google+, Bluesky, Nextdoor, Strava, ICQ, Letterboxd
 lures: 
 
@@ -18480,8 +18483,8 @@ lures:
 == 2270 | y_sc_dentist | Name something at the dentist
 1-3: chair, toothbrush, drill
 4-10: dentist, floss, teeth, mirror, toothpaste, X-ray, light
-11-30: mask, fluoride, gloves, bib, mouthwash, sticker, suction, cavity, toy, water, sunglasses, TV, braces, waiting room, retainer, hygienist, magazine, sink, plaque
-at 70: 0
+11-30: mask, fluoride, gloves, bib, mouthwash, sticker, suction, cavity, toy, water, sunglasses, TV, braces, waiting room, retainer, hygienist, magazine, sink, plaque, dental assistant
+at 70: 1
 gems: laughing gas, mold of your teeth, lead apron, scraper, wisdom teeth, Water Pik, giant toothbrush, goodie bag
 lures: 
 
@@ -18633,7 +18636,7 @@ lures:
 1-3: apple, paper, oak
 4-10: wood, leaf, maple syrup, pine tree, orange, acorn, palm tree
 11-30: cherry, coconut, bark, pine cone, branch, maple tree, sap, lemon, oxygen, banana, pencil, book, nuts, chocolate, flowers, peach, birch, willow, table, mango
-at 70: 0
+at 70: 1
 gems: rubber, cinnamon, cork, amber, chewing gum, aspirin, frankincense, nutmeg
 lures: 
 
@@ -18793,7 +18796,7 @@ lures:
 1-3: coat, gloves, hat
 4-10: scarf, hot chocolate, boots, blanket, heater, sweater, fire
 11-30: socks, hoodie, ski, snow pants, earmuffs, sled, hot coffee, soup, ice skate, build a snowman, hot tea, stay inside, hand warmers, parka, layers, pajamas, long johns, snowboard, bath, cuddle
-at 70: 0
+at 70: 1
 gems: heated car seats, balaclava, Snuggie, electric blanket, turtleneck, ice fishing, chili, let the faucet drip
 lures: 
 
@@ -18817,7 +18820,7 @@ lures:
 1-3: Katrina, Sandy, Harvey
 4-10: Maria, Irma, Ian, Andrew, Ida, Hugo, Rita
 11-30: Helene, Milton, Michael, Matthew, Florence, Ivan, Dorian, Charley, Laura, Wilma, Ike, Beryl, Camille, Irene, Isabel, Frances, Isaac, Idalia, Nicole, Gloria
-at 70: 0
+at 70: 4
 gems: Haiyan, Fay, Humberto, Mitch, Gilbert, Iniki, Agnes, Hazel
 lures: 
 
@@ -18841,7 +18844,7 @@ lures:
 1-3: sand, Titanic, shipwreck
 4-10: treasure, crab, fish, anglerfish, seaweed, coral, rocks
 11-30: shells, starfish, trash, octopus, SpongeBob, Atlantis, bones, submarine, lobster, gold, jellyfish, stingray, sea cucumber, sponge, Mariana Trench, volcano, anchor, Bikini Bottom, whale skeleton, eel
-at 70: 0
+at 70: 2
 gems: hydrothermal vent, tube worms, internet cables, giant isopod, manganese nodules, Dumbo octopus, Davy Jones's locker, lost shipping container
 lures: 
 
@@ -18889,7 +18892,7 @@ lures:
 1-3: recycle, turn off the lights, plant trees
 4-10: ride a bike, walk, pick up trash, carpool, reuse, use less water, reusable water bottle
 11-30: electric car, take shorter showers, solar panels, compost, turn off the water, reusable bags, don't litter, use less plastic, take the bus, reduce, wind power, paper straws, beach cleanup, use less electricity, donate clothes, eat less meat, plant a garden, unplug chargers, save the bees, LED light bulbs
-at 70: 0
+at 70: 1
 gems: rain barrel, hang clothes to dry, buy used clothes, fix something instead of throwing it away, wash clothes in cold water, meatless Monday, low-flow toilet, Earth Hour
 lures: 
 
@@ -19017,7 +19020,7 @@ lures:
 1-3: diamond, gold, silver
 4-10: mirror, jewelry, sun, star, glitter, metal, coin
 11-30: ring, car, glass, crystal, necklace, water, bald head, foil, crown, disco ball, trophy, knife, shoes, spoon, teeth, phone screen, floor, watch, ornament, armor
-at 70: 0
+at 70: 1
 gems: beetle, Tamatoa, tinsel, lip gloss, chandelier, patent leather shoes, soap bubble, The Bean
 lures: 
 
@@ -19042,7 +19045,7 @@ dropped: wheel
 1-3: milk, banana, bread
 4-10: eggs, meat, apple, cheese, chicken, fruit, strawberries
 11-30: fish, avocado, tomato, vegetables, lettuce, yogurt, orange, hamburger, pumpkin, potato, grapes, steak, leftovers, sour cream, mayonnaise, blueberries, salad, bacon, ham, lunch meat
-at 70: 0
+at 70: 1
 gems: guacamole, hummus, shrimp, salsa, coleslaw, tofu, sushi, cream cheese
 lures: 
 
@@ -19050,7 +19053,7 @@ lures:
 1-3: ring, necklace, jewelry
 4-10: coin, crown, trophy, medal, watch, earrings, bracelet
 11-30: chain, gold bar, tooth, spoon, Oscar, silverware, treasure, fork, statue, cup, gold brick, mask, King Tut's mask, quarter, plate, sword, locket, goblet, belt buckle, tiara
-at 70: 0
+at 70: 2
 gems: leprechaun's pot of gold, golden goose egg, C-3PO, Voyager Golden Record, astronaut visor, Fort Knox bars, World Cup trophy, gold leaf
 lures: 
 
@@ -19806,7 +19809,7 @@ lures:
 1-3: milk, eggs, gas
 4-10: meat, donuts, bananas, apples, chicken, ground beef, paint
 11-30: ice cream, water, cheese, turkey, grapes, potatoes, steak, candy, butter, sugar, flour, rice, roses, orange juice, coffee, tomatoes, fish, ham, cookies, bagels
-at 70: 0
+at 70: 5
 gems: fudge, lunch meat, trail mix, pencils, golf balls, fabric, propane, lobster
 lures: 
 
@@ -19822,7 +19825,7 @@ lures:
 1-3: beaker, potion, chemicals
 4-10: test tube, monster, goggles, lab coat, microscope, flask, brain
 11-30: fire, skeleton, robot, electricity, computer, experiment, acid, rat, evil laugh, gloves, smoke, crazy hair, explosion, notebook, assistant, slime, monkey, body parts, laser, books
-at 70: 0
+at 70: 1
 gems: time machine, Tesla coil, giant switch, portal gun, self-destruct button, cobwebs, Rick, clone
 lures: 
 
@@ -19870,7 +19873,7 @@ lures:
 1-3: noise, loud music, stress
 4-10: phone, no sleep, computer, crying, yelling, TV, hitting your head
 11-30: math, not drinking water, kids, bright lights, hunger, cold, fever, school, heat, brain freeze, video games, siblings, reading, concussion, work, bad smells, allergies, no coffee, traffic, thinking too hard
-at 70: 0
+at 70: 1
 gems: cold ice cream, weather change, hat that's too tight, hanging upside down, 3D glasses, not wearing your glasses, strobe light, daylight saving time
 lures: 
 
@@ -20005,8 +20008,8 @@ lures:
 == 2460 | y_sp_receiver | Name an NFL wide receiver or tight end
 1-3: Travis Kelce, Justin Jefferson, Jerry Rice
 4-10: Odell Beckham Jr, Rob Gronkowski, Ja'Marr Chase, Randy Moss, CeeDee Lamb, Davante Adams, AJ Brown
-11-30: Julian Edelman, Stefon Diggs, George Kittle, Cooper Kupp, DK Metcalf, Julio Jones, Terrell Owens, Calvin Johnson, Mike Evans, DeVonta Smith, Larry Fitzgerald, DeAndre Hopkins, Amon-Ra St. Brown, Puka Nacua, Deebo Samuel, Malik Nabers, Brock Bowers, Mark Andrews, Tony Gonzalez
-at 70: 0
+11-30: Julian Edelman, Stefon Diggs, George Kittle, Cooper Kupp, DK Metcalf, Julio Jones, Terrell Owens, Calvin Johnson, Mike Evans, DeVonta Smith, Larry Fitzgerald, DeAndre Hopkins, Amon-Ra St. Brown, Puka Nacua, Deebo Samuel, Malik Nabers, Brock Bowers, Mark Andrews, Tony Gonzalez, Tyreek Hill
+at 70: 5
 gems: Lynn Swann, Don Hutson, Steve Largent, Antonio Gates, Wes Welker, Raymond Berry
 lures: 
 
@@ -20518,7 +20521,7 @@ lures:
 1-3: Usain Bolt, Sha'Carri Richardson, Noah Lyles
 4-10: Jesse Owens, Allyson Felix, Eliud Kipchoge, Steve Prefontaine, Florence Griffith Joyner, Mo Farah, Sydney McLaughlin-Levrone
 11-30: Michael Johnson, Carl Lewis, Shelly-Ann Fraser-Pryce, Roger Bannister, Jackie Joyner-Kersee, Cole Hocker, Quincy Hall, Jakob Ingebrigtsen, Gabby Thomas, Yohan Blake, Lolo Jones, Wilma Rudolph, Joshua Cheptegei, Haile Gebrselassie, Rai Benjamin, Grant Holloway, Letsile Tebogo, Dina Asher-Smith, Faith Kipyegon, Sebastian Coe
-at 70: 0
+at 70: 2
 gems: Emil Zátopek, Abebe Bikila, Paavo Nurmi, Billy Mills, Kathrine Switzer, Kipchoge Keino, Edwin Moses, Cathy Freeman
 lures: 
 
@@ -20533,7 +20536,7 @@ lures:
 == 2526 | y_sp_swimmer | Name a famous swimmer
 1-3: Michael Phelps, Katie Ledecky, Caeleb Dressel
 4-10: Simone Manuel, Léon Marchand, Missy Franklin, Mark Spitz, Regan Smith, Adam Peaty, Summer McIntosh
-11-30: Lilly King, Torri Huske, Ryan Murphy, Ian Thorpe, Natalie Coughlin, Gretchen Walsh, Kate Douglass, Sarah Sjöström, Bobby Finke, Ariarne Titmus, Kyle Chalmers, Dara Torres, Rebecca Adlington, Nathan Adrian, Emma McKeon, Cullen Jones, Lydia Jacoby, Pan Zhanle, Diana Nyad
+11-30: Lilly King, Torri Huske, Ryan Murphy, Ian Thorpe, Natalie Coughlin, Gretchen Walsh, Kate Douglass, Sarah Sjöström, Bobby Finke, Ariarne Titmus, Kyle Chalmers, Dara Torres, Rebecca Adlington, Nathan Adrian, Emma McKeon, Cullen Jones, Lydia Jacoby, Pan Zhanle, Diana Nyad, Sharron Davies
 at 70: 0
 gems: Johnny Weissmuller, Gertrude Ederle, Duke Kahanamoku, Eric Moussambani, Inge de Bruijn, Janet Evans, Dawn Fraser, Kosuke Kitajima
 lures: 
@@ -20574,7 +20577,7 @@ lures:
 1-3: Tadej Pogačar, Jonas Vingegaard, Chris Froome
 4-10: Bradley Wiggins, Mark Cavendish, Greg LeMond, Eddy Merckx, Peter Sagan, Chris Hoy, Geraint Thomas
 11-30: Remco Evenepoel, Wout van Aert, Mathieu van der Poel, Egan Bernal, Laura Kenny, Jason Kenny, Primož Roglič, Miguel Induráin, Kristen Faulkner, Bernard Hinault, Alberto Contador, Nairo Quintana, Fabian Cancellara, Sepp Kuss, Marianne Vos, Danny MacAskill, Victoria Pendleton, Tom Pidcock, Vincenzo Nibali, Cadel Evans
-at 70: 0
+at 70: 1
 gems: Jacques Anquetil, Fausto Coppi, Marshall Taylor, Gino Bartali, Annemiek van Vleuten, Biniam Girmay, Kristin Armstrong, Beryl Burton
 lures: 
 
@@ -20774,7 +20777,7 @@ lures:
 1-3: Babe Ruth, Muhammad Ali, Jackie Robinson
 4-10: Pelé, Jesse Owens, Hank Aaron, Willie Mays, Mickey Mantle, Bill Russell, Wilt Chamberlain
 11-30: Lou Gehrig, Arthur Ashe, Billie Jean King, Joe DiMaggio, Arnold Palmer, Jack Nicklaus, Yogi Berra, Jim Thorpe, Ted Williams, Joe Namath, Roberto Clemente, Johnny Unitas, Satchel Paige, Jim Brown, Ty Cobb, Wilma Rudolph, Althea Gibson, Joe Frazier, Sandy Koufax, Gordie Howe
-at 70: 0
+at 70: 2
 gems: Babe Didrikson Zaharias, Rocky Marciano, Knute Rockne, Lev Yashin, Rod Laver, Honus Wagner, Bobby Moore, Paavo Nurmi
 lures: 
 
@@ -20957,7 +20960,7 @@ lures:
 == 2579 | y_sp_ath_latin | Name an athlete from Mexico, Brazil, Argentina or another Latin American country who is not a soccer player
 1-3: Canelo Álvarez, Manu Ginobili, Ayrton Senna
 4-10: Checo Pérez, Rebeca Andrade, Franco Colapinto, Juan Martín del Potro, Ronald Acuña Jr, Miguel Cabrera, Jose Altuve
-11-30: Fernando Valenzuela, Julio César Chávez, Mariano Rivera, Gustavo Kuerten, Anderson Silva, Rayssa Leal, Gabriel Medina, Felipe Massa, Leandro Barbosa, Nenê, Juan Manuel Fangio, Juan Pablo Montoya, Luis Scola, Lorena Ochoa, Oscar Schmidt, Egan Bernal, Alex Pereira, Charles Oliveira, Gabriel Bortoleto
+11-30: Fernando Valenzuela, Julio César Chávez, Mariano Rivera, Gustavo Kuerten, Anderson Silva, Rayssa Leal, Gabriel Medina, Felipe Massa, Leandro Barbosa, Nenê, Juan Manuel Fangio, Juan Pablo Montoya, Luis Scola, Lorena Ochoa, Oscar Schmidt, Egan Bernal, Alex Pereira, Charles Oliveira, Gabriel Bortoleto, David Ortiz
 at 70: 0
 gems: Emerson Fittipaldi, Nelson Piquet, María Lorena Ramírez, Guillermo Vilas, Gabriela Sabatini, Yulimar Rojas, Hélio Castroneves, Nairo Quintana
 lures: 
@@ -21511,7 +21514,7 @@ lures:
 1-3: Michael Jordan, Michael Phelps, Mike Trout
 4-10: Michael Schumacher, Michael Johnson, Mike Evans, Mickey Mantle, Michael Strahan, Mike Piazza, Michael Irvin
 11-30: Mike Conley, Michael Owen, Mike Williams, Mike Tomlin, Michael Thomas, Michael Porter Jr, Michael Penix Jr, Mike Alstott, Mike Modano, Mike Singletary, Michael Ballack, Mike Ditka, Michael Bennett, Michael Carrick, Mike Miller, Michael Beasley, Michael Bisping, Michael Pittman Jr, Michael Cooper, Mike Schmidt
-at 70: 0
+at 70: 1
 gems: Michael Chang, Mike Mussina, Mike Eruzione, Michael Laudrup, Mickey Rivers, Mike Weir, Mike Bossy, Michael Essien
 lures: 
 
@@ -21583,7 +21586,7 @@ lures:
 1-3: bowling balls, pins, bowling shoes
 4-10: lanes, arcade games, bumpers, pizza, people, snack bar, french fries
 11-30: score screen, soda, seats, gutters, birthday party, ramp, music, lights, hot dogs, nachos, tables, claw machine, socks, pool table, kids, strike, ball return, disco ball, vending machine, counter
-at 70: 0
+at 70: 1
 gems: shoe spray, hand dryer, lane oil, turkey, black lights, arrows, trophies, giant pin
 lures: 
 
@@ -22011,7 +22014,7 @@ lures:
 1-3: gold medal, torch, medal
 4-10: silver medal, bronze medal, rings, flag, flame, opening ceremony, athlete
 11-30: country, podium, winter olympics, summer olympics, national anthem, swimming, gymnastics, usa, champion, track, race, world record, closing ceremony, paralympics, event, judge, relay, skiing, sports, greece
-at 70: 0
+at 70: 1
 gems: ioc, citius altius fortius, olympiad, mascot, parade of nations, repechage, cauldron, demonstration sport
 lures: 
 
@@ -22067,7 +22070,7 @@ lures:
 1-3: let's go, run, good job
 4-10: defense, hustle, pass the ball, keep going, you got this, focus, shoot
 11-30: practice makes perfect, work harder, keep your eye on the ball, take a lap, teamwork, move, good game, time out, huddle up, get back, don't give up, hands up, win, have fun, faster, hurry up, bench, there's no i in team, nice shot, start warming up
-at 70: 0
+at 70: 1
 gems: walk it off, one more time, leave it all on the field, drop and give me twenty, communicate, one game at a time, no pain no gain
 lures: 
 
@@ -22147,7 +22150,7 @@ lures:
 1-3: running, walking, swimming
 4-10: push-ups, biking, dancing, jumping jacks, soccer, sit-ups, jump rope
 11-30: basketball, hiking, yoga, tennis, squats, playing tag, stretching, planks, football, walking the dog, climbing stairs, burpees, skateboarding, baseball, volleyball, gymnastics, trampoline, lunges, hula hooping, mowing the lawn
-at 70: 0
+at 70: 1
 gems: raking leaves, shoveling snow, tai chi, geocaching, litter picking
 lures: 
 
@@ -22203,7 +22206,7 @@ lures:
 1-3: moonwalk, the floss, dab
 4-10: the worm, the robot, twirl, splits, the griddy, nae nae, twerk
 11-30: the sprinkler, running man, pirouette, the twist, cha cha slide, the macarena, jazz hands, the renegade, shuffle, the wave, the dougie, orange justice, the hustle, electric slide, backflip, the carlton, windmill, head bang, two-step, shimmy
-at 70: 0
+at 70: 1
 gems: cabbage patch, mashed potato, grapevine, kick ball change, vogue, harlem shake, toprock
 lures: 
 
@@ -22380,7 +22383,7 @@ lures: Start a business, Buy a horse, Buy a farm, Buy a jet, Get a tattoo, Build
 1-3: Biting nails, Smoking, Swearing
 4-10: Picking your nose, Lying, Procrastinating, Overeating, Staying up late, Cracking knuckles, Being late
 11-30: Eating junk food, Interrupting, Too much screen time, Chewing with your mouth open, Not brushing teeth, Spending too much money, Stealing, Being lazy, Gossiping, Burping, Spitting, Talking with your mouth full, Biting your lip, Not washing hands, Leaving the toilet seat up, Not cleaning up, Slouching, Snacking, Thumb sucking, Chewing on pencils
-at 70: 2
+at 70: 3
 gems: Double dipping, Hitting the snooze button, Twirling your hair, Skipping breakfast, Drinking from the carton, Texting and driving, Talking during movies, Peeling scabs
 lures: Doomscrolling, Tapping your foot, Littering, Not listening, Oversleeping, Bragging, Skipping school, Complaining
 
@@ -22396,7 +22399,7 @@ lures: My watch stopped, I couldn't decide what to wear, My locker was jammed, I
 1-3: My dog ate it, I forgot, I was sick
 4-10: I lost it, I left it at home, I was busy, Didn't understand it, I was tired, I fell asleep, No time
 11-30: Left it in my locker, Family emergency, Didn't know we had homework, Computer broke, No internet, Power went out, I was absent, Soccer practice, My little brother ripped it, Printer broke, Grandma died, I was at the hospital, It got wet, Left it on the bus, I didn't want to, Babysitting, Lazy, I had a game, Vacation, Forgot my book
-at 70: 0
+at 70: 2
 gems: I thought it was due tomorrow, Aliens took it, It blew away, My mom threw it away, It's opposite day, I was saving paper, It was used as toilet paper, It went through the wash
 lures: My cat peed on it, I was at a birthday party, Didn't have a pencil, House burned down, I did it but forgot to turn it in, My mom forgot to put it in my backpack, I was grounded, The website crashed
 
@@ -22532,7 +22535,7 @@ lures: Ninja, Tie-dye, Fairy, Camping, 90s, Construction, Carnival, Emoji
 1-3: Tie, Watch, Tools
 4-10: Socks, Mug, Card, Golf clubs, Grill, Money, Wallet
 11-30: Shirt, Hat, Car, Book, Hammer, Clothes, Slippers, Cologne, Shoes, TV, Gift card, Belt, Fishing pole, Golf balls, Hug, Food, Phone, Barbecue set, Video game, Picture frame
-at 70: 0
+at 70: 4
 gems: Whoopee cushion, Dad joke book, A day off, Steak, Beef jerky, Noise-canceling headphones, Handmade card, Metal detector
 lures: Razor, Football tickets, Power drill, Pocketknife, Robe, Tackle box, Handkerchief, Candy
 
@@ -22564,7 +22567,7 @@ lures: Gum in hair, Shaving cream, Bleach, Talcum powder, Hot towel, Appointment
 1-3: Clothes, Toys, Books
 4-10: Furniture, Shoes, Dishes, Games, Lamp, Couch, Bike
 11-30: TV, Tools, Chairs, DVDs, Table, CDs, Records, Jewelry, Stuffed animals, Baby clothes, Dolls, Video games, Pictures, Antiques, Lawn mower, Price tags, People, Money, Plates, Dresser
-at 70: 2
+at 70: 4
 gems: VHS tapes, Exercise bike, Haggling, Ugly lamp, Hidden treasure, Beanie Babies, Fondue pot, Box marked free
 lures: Puzzles with missing pieces, Cash box, Mugs, Purses, Christmas decorations, Crib, Golf clubs, Barbies
 
@@ -22835,16 +22838,16 @@ lures: Rubik's cube, Birthday card, Keys, Lego, A friendship bracelet, Report ca
 == 2813 | y_lf_recycle | Name something you can recycle or reuse
 1-3: Plastic bottles, Paper, Cardboard
 4-10: Cans, Plastic, Glass, Cardboard boxes, Newspaper, Bags, Aluminum cans
-11-30: Milk jugs, Batteries, Clothes, Milk cartons, Metal, Magazines, Jars, Tin cans, Cups, Books, Phones, Tires, Electronics, Egg cartons, Water
+11-30: Milk jugs, Batteries, Clothes, Milk cartons, Metal, Magazines, Jars, Tin cans, Cups, Books, Phones, Tires, Electronics, Egg cartons, Water, Yogurt cups, Eyeglasses
 at 70: 0
-gems: Compost, Ink cartridges, Motor oil, Eyeglasses, Crayons, Car batteries
+gems: Compost, Ink cartridges, Motor oil, Crayons, Car batteries
 lures: Cereal boxes, Pizza box, Wrapping paper, Junk mail, Aluminum foil
 
 == 2814 | y_lf_glows | Name something that glows or lights up
 1-3: Light bulb, Glow stick, Sun
 4-10: Fire, Stars, Moon, Lamp, Candle, Phone, Firefly
 11-30: Flashlight, Lightsaber, TV, Christmas lights, Jellyfish, Lava, Lightning, Computer, Neon sign, Glow in the dark stars, Fireworks, Traffic light, Headlights, Anglerfish, Sparkler, Lava lamp, Night light, LED lights, Streetlight, Lantern
-at 70: 0
+at 70: 1
 gems: Aurora, Radium, Foxfire, Glowworm, The Eye of a jack-o'-lantern, Radium watch dial
 lures: Disco ball, Lighthouse, Light-up shoes, Embers, Watch
 
@@ -23020,7 +23023,7 @@ lures: Loveseat, Coasters, TV stand, Fish tank, Loose change
 1-3: Wallet, Money, Phone
 4-10: Makeup, Keys, Lipstick, Gum, Tissues, Chapstick, Credit card
 11-30: Lip gloss, Mirror, Perfume, Candy, Pen, Hair tie, Hand sanitizer, Lotion, Pads, Sunglasses, Coins, Glasses, ID, Brush, Charger, Mascara, Receipts, Headphones, Snacks, Medicine
-at 70: 0
+at 70: 1
 gems: Safety pin, Sewing kit, Tide pen, Pepper spray, Stamps, Tweezers
 lures: Checkbook, Coupons, Band-Aids, Nail file, Umbrella
 
@@ -23068,7 +23071,7 @@ lures: Study rooms, Copy machine, Puzzles, Book cart, Late fees
 1-3: Clothes, Shoes, Hangers
 4-10: Jacket, Shirts, Coat, Pants, Dress, Hats, Boxes
 11-30: Socks, Skeleton, Belt, Toys, Vacuum, Purse, Sweaters, Ties, Shelves, Broom, Towels, Blankets, Jeans, Monster, Light, Umbrella, Suitcase, Boots, Spider, Shoe rack
-at 70: 0
+at 70: 1
 gems: Mothballs, Garment bag, Shoe horn, Secret passage to Narnia, Cedar blocks, Tie rack
 lures: Ironing board, Board games, Jewelry, Safe, Hamper
 
@@ -23172,7 +23175,7 @@ lures: Eye drops, Neosporin, Gift cards, Photo prints, Vicks
 1-3: Hammer, Nails, Wood
 4-10: Screws, Tools, Paint, Drill, Screwdriver, Saw, Wrench
 11-30: Ladder, Tape, Light bulbs, Tape measure, Shovel, Rope, Paintbrush, Pliers, Bolts, Pipes, Glue, Plants, Toilet, Lawn mower, Rake, Bricks, Cement, Hose, Door, Sandpaper
-at 70: 0
+at 70: 6
 gems: Caulk, Door hinges, Grout, Plunger, Paint swatches, Washers
 lures: Extension cord, Key, Batteries, Flooring, Drywall, WD-40
 
@@ -23188,7 +23191,7 @@ lures: Insurance card, Vending machine, Crossword puzzle, Candy, Coffee machine
 1-3: Mail, Stamps, Boxes
 4-10: Mailman, Envelopes, People, Mail truck, Line, Mailbox, Tape
 11-30: Counter, Scale, Pens, Cards, Computer, Trucks, Desk, Bags, American flag, Bubble wrap, Cash register, Labels, Chairs, Paper, Passport photos, Money, Clock, Door, Signs, Trash can
-at 70: 0
+at 70: 4
 gems: Rubber stamp, Pen on a chain, Mail slot, Change-of-address form, Wanted posters, Customs form
 lures: Packing peanuts, Bills, Blue collection box, Priority mail box, Barcode scanner
 
@@ -23204,7 +23207,7 @@ lures: Gift cards, Candles, Lottery machine, ATM, Wet floor sign
 1-3: Swings, Slide, Monkey bars
 4-10: Tag, Seesaw, Basketball, Climbing wall, Hide and seek, Jungle gym, Merry-go-round
 11-30: Sandbox, Soccer, Hopscotch, Run, Jump rope, Four square, Kickball, Climb, Zip line, Tire swing, Football, Bikes, Tunnel, Balance beam, Fire pole, Trampoline, Red light green light, Splash pad, Catch, Dodgeball
-at 70: 0
+at 70: 1
 gems: Sundial, Spring rider, Hot lava, Tic-tac-toe wall, Red Rover, Mother May I
 lures: Spinner, Climbing net, Duck duck goose, Freeze tag, Baseball, Skate
 
@@ -23516,7 +23519,7 @@ lures: Scoreboard, Hopscotch, Uno cards, Protractor, Oven, Safe
 1-3: Phone charger, Lamp, TV
 4-10: Computer, Headphones, Toaster, Hair dryer, Microwave, Vacuum, Phone
 11-30: Keyboard, Mouse, Refrigerator, Blender, Xbox, Iron, Fan, Printer, Guitar, Curling iron, Straightener, Blinds, Toaster oven, Radio, Christmas lights, Microphone, Speaker, Washing machine, Coffee maker, Alarm clock
-at 70: 0
+at 70: 1
 gems: Parachute, Bungee jumper, Extension cord, Power strip, Electric blanket, Umbilical cord, Sewing machine
 lures: Hoodie, Monitor, Air conditioner, Oven, Router, Power tools
 
@@ -23524,7 +23527,7 @@ lures: Hoodie, Monitor, Air conditioner, Oven, Router, Power tools
 1-3: Table, Chair, People
 4-10: Dog, Spider, Cat, Horse, Pants, Couch, Bed
 11-30: Ant, Stool, Chicken, Desk, Insects, Bird, Cow, Centipede, Millipede, Lion, Animals, Elephant, Frog, Baby, Monkey, Crab, Jeans, Piano, Lobster, Giraffe
-at 70: 0
+at 70: 2
 gems: Tripod, Piano bench, Music stand, Easel, Water strider, Compass, Bathtub, Relay race
 lures: Caterpillar, Ostrich, Flamingo, Robot, Daddy longlegs, Pig, Praying mantis
 
@@ -23580,7 +23583,7 @@ lures: Frisbee, Cookie, Football field, Ironing board, Sticker, Vinyl record, Ca
 1-3: Pencil, Snake, Spaghetti
 4-10: Stick, Straw, String, Rope, Pen, Worm, Ruler
 11-30: Hair, Pole, Hot dog, Broom, Needle, Giraffe's neck, Pretzel stick, Paper, Giraffe, Fishing pole, Chopstick, French fry, Finger, Wire, Branch, Toothpick, Licorice, Celery, Carrot, Nail
-at 70: 0
+at 70: 1
 gems: Knitting needle, Asparagus, Baguette, Limousine, Stilts, Javelin, Uncooked spaghetti, Violin bow
 lures: Eel, Tail, Flagpole, Tightrope, Chain, Jump rope, Candle, Bookmark
 
@@ -23636,7 +23639,7 @@ lures: Highlighter, Canary, Egg yolk, Honey, Lion, Giraffe, Homer Simpson, Goldf
 1-3: Flower, Perfume, Candle
 4-10: Cookies, Food, Pizza, Bread, Roses, Coffee, Soap
 11-30: Lavender, Cake, Vanilla, Bacon, Shampoo, Cinnamon, Air freshener, Chocolate, Cologne, Cinnamon rolls, Laundry, Strawberry, Brownies, Lotion, Barbecue, Popcorn, Mint, Pie, Fruit, Steak
-at 70: 0
+at 70: 5
 gems: Rain, New car, Freshly cut grass, Old books, Campfire, Christmas tree, Baby's head, Gasoline
 lures: Popcorn at the movies, Sunscreen, Incense, Essential oils, Donuts, Bubble bath, Clean hair, Orange
 
@@ -23716,7 +23719,7 @@ lures: Would you rather, Never have I ever, Do facials, Roll out sleeping bags, 
 1-3: Sleep, Listen to music, Read
 4-10: Eat, Sing, Play games, Talk, I spy, Watch movies, Look out the window
 11-30: Go on their phone, Play video games, License plate game, Drive, Stop for the bathroom, Get gas, Color, Draw, Ask are we there yet, Play cards, Fight with siblings, Listen to podcasts, Complain, Text, Count cars, Stop for food, Take pictures, Play 20 questions, Watch TV, Stretch
-at 70: 0
+at 70: 1
 gems: Slug bug, Get truckers to honk, Get carsick, Listen to audiobooks, 99 Bottles, The alphabet game, Pretend to sleep, Mad Libs
 lures: Drink coffee, Tell stories, Would you rather, Get lost, Look at the map, Carpool karaoke, Do word searches, Roll down the windows
 
@@ -24060,7 +24063,7 @@ lures: ATV, Boom lift, Earth mover, Conveyor belt, Cotton picker
 1-3: Train, Subway, Roller coaster
 4-10: Bullet train, Freight train, Steam train, Trolley, Monorail, Passenger train, Tram
 11-30: Toy train, Amtrak, Polar Express, Thomas the Tank Engine, Minecart, Electric train, Light rail, Coal train, Cable car, Hogwarts Express, Streetcar, Commuter train, Caboose, Diesel train, Trolley car, Maglev, Hyperloop, Zoo train, Orient Express, Locomotive
-at 70: 0
+at 70: 2
 gems: Funicular, Handcar, Boxcar, Sleeper train, Cog railway, Trans-Siberian Express, Elevated train, Shinkansen
 lures: Eurostar, Circus train, Tank car, Christmas train, Lionel train, The Little Engine That Could
 
@@ -24244,7 +24247,7 @@ lures: AAA, Santander, KeyBank, Venmo, Cash App, Charles Schwab, Fidelity
 1-3: Macy's, Target, Walmart
 4-10: JCPenney, Kohl's, Sears, Old Navy, H&M, Hollister, Forever 21
 11-30: Best Buy, Bath & Body Works, Apple Store, Nordstrom, Claire's, Sephora, Foot Locker, Victoria's Secret, Gap, GameStop, American Eagle, Hot Topic, Marshalls, T.J. Maxx, Ross, Dillard's, Five Below, Barnes & Noble, Dollar Tree, Spencer's
-at 70: 0
+at 70: 25
 gems: Neiman Marcus, Bloomingdale's, Saks Fifth Avenue, Hallmark, Yankee Candle, Build-A-Bear, Things Remembered, Lord & Taylor
 lures: Auntie Anne's, Bass Pro Shops, Bed Bath & Beyond, LEGO Store, Kmart, Dick's Sporting Goods, PetSmart
 
@@ -24252,7 +24255,7 @@ lures: Auntie Anne's, Bass Pro Shops, Bed Bath & Beyond, LEGO Store, Kmart, Dick
 1-3: Sephora, Maybelline, MAC
 4-10: CoverGirl, e.l.f., Ulta, L'Oréal, Neutrogena, Drunk Elephant, CeraVe
 11-30: Fenty Beauty, NYX, Rare Beauty, Glossier, Revlon, Dove, Cetaphil, Sol de Janeiro, Kylie Cosmetics, Glow Recipe, Too Faced, Tarte, Clinique, Bath & Body Works, Chanel, Olay, Estée Lauder, Pantene, Aveeno, Burt's Bees
-at 70: 0
+at 70: 1
 gems: Bobbi Brown, Benefit, Mary Kay, Avon, Charlotte Tilbury, Laneige, Wet n Wild, Anastasia Beverly Hills
 lures: Rhode, Summer Fridays, The Ordinary, Proactiv, Bubble, Milk Makeup, EOS
 
@@ -24657,7 +24660,7 @@ lures: Feathers, Streamers, Mayor, Face painting
 1-3: Grass, Tree, Leaf
 4-10: Frog, Broccoli, Plant, Lettuce, Apple, Grapes, Pickle
 11-30: Cucumber, Lime, Cactus, Shamrock, Shrek, Emerald, Money, Crocodile, Alligator, Lizard, Turtle, Snake, Grasshopper, Peas, Avocado, The Hulk, Grinch, Bush, Kermit the Frog, Leprechaun
-at 70: 0
+at 70: 1
 gems: Verdigris, Jade, The Statue of Liberty, Granny Smith, Pistachio, Slimer
 lures: Yoda, Christmas tree, Moss, Stop light
 
@@ -24665,7 +24668,7 @@ lures: Yoda, Christmas tree, Moss, Stop light
 1-3: Flowers, Plants, Dirt
 4-10: Roses, Tomatoes, Vegetables, Grass, Bees, Worms, Carrots
 11-30: Seeds, Butterfly, Bugs, Gnome, Weeds, Tree, Shovel, Watering can, Fruit, Bush, Tulips, Lettuce, Hose, Strawberries, Rake, Sunflowers, Fence, Birds, Ladybug, Herbs
-at 70: 0
+at 70: 6
 gems: Compost, Dibber, Sundial, Trellis, Earwig, Bird bath
 lures: Scarecrow, Bench, Snail, Pumpkins
 

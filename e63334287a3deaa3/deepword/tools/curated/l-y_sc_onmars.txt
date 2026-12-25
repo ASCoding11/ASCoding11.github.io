@@ -54,3 +54,4 @@ Gypsum
 dirt|red soil
 Hellas Planitia|Hellas
 lander|Mars lander
+dust|red dust

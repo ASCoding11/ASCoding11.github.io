@@ -35,6 +35,8 @@ Zoo train
 Orient Express
 Locomotive
 --- 30
+Carriage
+Wagon
 
 [lure]
 Eurostar
@@ -285,7 +287,7 @@ Sir Nigel Gresley
 Green Arrow
 Royal Scot
 Deltic
-InterCity 125|hst
+InterCity 125|hst|intercity
 Advanced Passenger Train|apt
 Azuma
 Edward the blue engine
@@ -658,3 +660,8 @@ Fireless locomotive
 Crane locomotive
 Steam crane
 Breakdown crane
+Carriage
+Wagon
+Curtain
+Toy train|Model railway
+Handcar|hand cart

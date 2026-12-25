@@ -43,3 +43,9 @@ Wolf spider
 Ringneck snake
 Springtail
 Skink
+
+[add]
+Stag beetle
+Devil's coach horse
+Wireworm
+Woodlouse|slater|cheesy bug

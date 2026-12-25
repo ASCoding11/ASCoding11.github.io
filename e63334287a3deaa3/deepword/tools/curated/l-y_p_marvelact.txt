@@ -35,6 +35,10 @@ Michael B. Jordan
 Letitia Wright
 Sebastian Stan
 --- 30
+Anthony Mackie
+Natalie Portman
+Angelina Jolie
+Ben Affleck
 
 [gem]
 Jeff Goldblum
@@ -43,3 +47,11 @@ Glenn Close
 Robert Redford
 Michelle Yeoh
 Michael Douglas
+
+[add]
+Anthony Mackie
+Pom Klementieff
+Angelina Jolie
+Natalie Portman
+Russell Crowe
+Ben Affleck

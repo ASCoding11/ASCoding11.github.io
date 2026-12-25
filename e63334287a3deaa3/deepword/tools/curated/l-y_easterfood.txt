@@ -85,7 +85,7 @@ Mini Creme Eggs
 Smarties eggs
 Aero eggs
 Malteser bunnies|maltesers bunny bites
-Buttons eggs
+Buttons eggs|buttons
 Dairy Milk egg
 Thorntons egg
 Toblerone egg
@@ -117,9 +117,9 @@ Peeps pops
 Chocolate lollipops
 Chocolate crosses
 Chocolate lambs
-Chocolate chicks
+Chocolate chicks|chick
 Chocolate ducks
-Chocolate nest
+Chocolate nest|nests|cornflake cakes|chocolate nests
 Bird nest cookies|chow mein nests
 Haystack cookies|haystacks
 Rice Krispie nests
@@ -501,3 +501,5 @@ Easter waffles
 Easter french toast bake
 Egg bake
 Breakfast casserole
+Maltesers egg|maltesers
+cadbury eggs|fondant egg
