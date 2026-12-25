@@ -1,0 +1,11 @@
+{
+  "kind": "fix",
+  "title": "Docket keeps up with a full plan",
+  "items": [
+    "Ticking off a study session is quicker on phones when you have a lot of assignments."
+  ],
+  "es": {
+    "Docket keeps up with a full plan": "Docket va más rápido con un plan lleno",
+    "Ticking off a study session is quicker on phones when you have a lot of assignments.": "Marcar una sesión de estudio como hecha es más rápido en el móvil cuando tienes muchas tareas."
+  }
+}
