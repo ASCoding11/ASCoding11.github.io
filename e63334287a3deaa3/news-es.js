@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Every sign in Spanish": "Todos los letreros en español",
+    "Flood Crew": "Flood Crew",
+    "Play Flood Crew in Spanish and the signs on every job are in Spanish too, from the stop tap to the names over the shops.": "Juega Flood Crew en español y los letreros de cada trabajo también están en español, desde la llave de paso hasta los nombres de las tiendas.",
+    "When a pipe bursts, the message now names it in Spanish.": "Cuando se rompe un caño, el mensaje ahora dice cuál en español.",
     "The Halloway speaks Spanish": "El Halloway habla español",
     "The posters, signs, notes and labels in the booth are now in Spanish when you play in Spanish": "Los carteles, letreros, notas y etiquetas de la cabina ahora salen en español cuando juegas en español",
     "Marsh’s first-night note on the desk can be read in Spanish too": "La nota de Marsh sobre el escritorio también se puede leer en español",

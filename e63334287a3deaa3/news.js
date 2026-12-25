@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.38', title: 'Every sign in Spanish', kind: 'fix',
+     tags: ['Flood Crew'], items: [
+      'Play Flood Crew in Spanish and the signs on every job are in Spanish too, from the stop tap to the names over the shops.',
+      'When a pipe bursts, the message now names it in Spanish.']},
     {date: '2026-12-25', version: '2.233.37', title: 'The Halloway speaks Spanish', kind: 'fix',
      tags: ['Stringwatch'], items: [
       'The posters, signs, notes and labels in the booth are now in Spanish when you play in Spanish',
