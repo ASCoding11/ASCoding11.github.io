@@ -7,6 +7,8 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Invite links open the game straight away": "Los enlaces de invitación abren el juego al instante",
+    "Send a friend your invite link and they land right in your game or party, with no button to find first.": "Manda tu enlace de invitación y tu amigo entra directo en tu partida o grupo, sin buscar ningún botón.",
     "Leaf Sweep: your picking glove is back": "Leaf Sweep: vuelve tu guante de recoger",
     "Leaf Sweep": "Leaf Sweep",
     "For a short while the glove that picks up leaves was missing and only its sleeve showed. It's back on your hand.": "Durante un rato faltó el guante que recoge las hojas y solo se veía la manga. Ya vuelve a estar en tu mano.",

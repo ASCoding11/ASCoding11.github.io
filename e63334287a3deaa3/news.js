@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.230.54', title: 'Invite links open the game straight away', kind: 'fix',
+     items: [
+      'Send a friend your invite link and they land right in your game or party, with no button to find first.']},
     {date: '2026-12-25', version: '2.230.53', title: 'Leaf Sweep: your picking glove is back', kind: 'fix',
      tags: ['Leaf Sweep'], items: [
       'For a short while the glove that picks up leaves was missing and only its sleeve showed. It\'s back on your hand.']},
