@@ -1,0 +1,17 @@
+{
+  "kind": "fix",
+  "title": "Battle Royale: reloads you can see",
+  "tags": [
+    "Battle Royale"
+  ],
+  "items": [
+    "Reload and your left hand takes the magazine out, grabs a new one from your belt and clicks it in.",
+    "The Pump Shotgun loads one shell at a time, by hand."
+  ],
+  "es": {
+    "Battle Royale: reloads you can see": "Battle Royale: recargas que se ven",
+    "Battle Royale": "Battle Royale",
+    "Reload and your left hand takes the magazine out, grabs a new one from your belt and clicks it in.": "Al recargar, tu mano izquierda saca el cargador, coge uno nuevo del cinturón y lo encaja.",
+    "The Pump Shotgun loads one shell at a time, by hand.": "La Escopeta de bombeo se carga a mano, cartucho a cartucho."
+  }
+}
