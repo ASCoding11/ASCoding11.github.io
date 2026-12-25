@@ -1,0 +1,11 @@
+{
+  "kind": "fix",
+  "title": "3D games tell you when a browser can't draw 3D",
+  "items": [
+    "If your browser can't draw 3D, a 3D game now says so and points you to games that work, where it used to show a menu with buttons that did nothing"
+  ],
+  "es": {
+    "3D games tell you when a browser can't draw 3D": "Los juegos 3D te avisan cuando un navegador no puede dibujar en 3D",
+    "If your browser can't draw 3D, a 3D game now says so and points you to games that work, where it used to show a menu with buttons that did nothing": "Si tu navegador no puede dibujar en 3D, un juego 3D ahora te lo dice y te lleva a juegos que sí funcionan; antes mostraba un menú con botones que no hacían nada"
+  }
+}
