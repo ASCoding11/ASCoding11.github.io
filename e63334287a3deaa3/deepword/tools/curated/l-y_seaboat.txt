@@ -45,3 +45,6 @@ Narwhal
 Frigatebird
 Mahi-mahi
 Portuguese man o' war
+
+[drop]
+mosaic gulper shark

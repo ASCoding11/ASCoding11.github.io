@@ -550,7 +550,6 @@ Snow plow driver
 Farm manager
 Farmer
 Beekeeper
-Zookeeper
 Lab assistant
 Science lab technician
 Lab manager

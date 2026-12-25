@@ -36,3 +36,78 @@ opera cake
 kopiko
 red eye gravy
 yuenyeung
+
+[drop]
+bakmi java
+beetroot latte
+black tea frappe
+butterfly pea latte
+cafe de paris butter
+chai frappe
+chai frappuccino
+chamomile latte
+charcoal latte
+coffee whitener
+coffee sugar and cocoa exchange
+cold brew green tea
+cold brew tea
+earl grey latte
+fior di latte
+genmaicha latte
+green tea frappe
+guayusa latte
+hibiscus latte
+hibiscus tea latte
+hojicha latte
+honeybush latte
+ice cream cake
+iced chai tea latte
+iced green tea latte
+iced hojicha latte
+jammin java
+jasmine green tea latte
+java rice
+kabusecha latte
+kopi sock
+kukicha latte
+lavender tea latte
+maiale al latte
+matcha coconut latte
+matcha cold brew
+matcha frappe
+matcha mint latte
+matcha oat latte
+matcha tiramisu
+matcha vanilla latte
+matcha white chocolate latte
+mate latte
+mint tea latte
+mushroom tea latte
+oolong latte
+peppermint tea latte
+ragi java
+riso col latte
+riso e latte
+rooibos latte
+rooibos tea latte
+rose tea latte
+royal english breakfast latte
+sencha latte
+stovetop espresso maker
+strawberry frappuccino
+sweet potato latte
+syds coffee stall
+taro frappe
+tea frappe
+tea frappuccino
+tea latte
+thai tea latte
+tiramisu alle fragole
+tiramisu al limone
+unicorn frappuccino
+vanilla bean frappuccino
+vanilla tea latte
+yerba mate latte
+
+[add]
+dalgona coffee|dalgona

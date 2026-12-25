@@ -246,7 +246,6 @@ Renaissance
 Victorian era
 Information age
 Space age
-Golden age
 Tuesday
 Wednesday
 Thursday
@@ -347,19 +346,7 @@ Eighties
 Nineties
 Birthday
 Anniversary
-Half birthday
-Due date
-Deadline
-Expiration date
-Best before date
-Use by date
 Shelf life
-Warranty period
-Grace period
-Probation
-Prison sentence
-Jail time
-Time served
 Countdown to launch
 T-minus
 Liftoff time
@@ -403,8 +390,6 @@ Trading day
 Market hours
 Lap time
 Split time
-Personal best
-World record time
 Finish time
 Race time
 Stopwatch on a phone
@@ -430,33 +415,10 @@ Lauds
 Prime
 Terce
 Sext
-Curfew
-Last call
-Happy hour
-Rush hour
-Golden hour
-Blue hour
-Witching hour
-Zero hour
-Eleventh hour
-Quiet time
-Nap time
-Story time
-Screen time
-Free time
-Spare time
-Uptime
-Lead time
-Turnaround time
-Wait time
-Response time
 Reaction time
 Run time
 Running time
 Play time
-Showtime
-Prime time
-Air time
 Cooking time
 Baking time
 Steeping time
@@ -580,7 +542,6 @@ Engine hour meter
 Time clock card
 Timesheet
 Time card
-Attendance register
 Logbook
 Ship's log
 Captain's log
@@ -595,13 +556,7 @@ Semester hours
 Clock hours
 Contact hours
 Service hours
-Community service hours
-Volunteer hours
 Study hours
-Quiet hours
-Visiting hours
-Opening hours
-Closing time
 Morning bell
 Tardy bell
 Lunch bell
@@ -687,3 +642,16 @@ Platinum jubilee
 Ruby anniversary
 Silver anniversary
 Golden anniversary
+
+[drop]
+newton second
+degree day
+cooling degree day
+growing degree day
+pack year
+bekk second
+redwood second
+zahn cup second
+candle hour
+sell by date
+rain date

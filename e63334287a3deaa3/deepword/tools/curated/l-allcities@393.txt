@@ -75,8 +75,6 @@ leopoldville
 ljubljana
 llanfairpwllgwyngyll
 
-[deep]
-
 [gem]
 luang prabang
 lichfield
@@ -86,7 +84,45 @@ lalibela
 lightning ridge
 leiden
 
-[add]
-
 [drop]
 mecca
+nanning
+iowa city
+daly city
+nanyang
+ciudad victoria
+mandaue city
+nanping
+nia valencia
+pagadian
+nanchong
+cathedral city
+nantou
+neijiang
+redwood city
+national city
+batac city
+temple
+melilla
+shizuoka
+carson
+imus
+san jose del monte
+bacoor
+cabuyao
+malolos
+navotas
+puerto princesa
+buenavista
+tuguegarao
+talisay
+tayabas
+nago
+surigao
+tagaytay
+tanjay
+malapatan
+tochigi
+malaybalay
+kollam
+itanagar

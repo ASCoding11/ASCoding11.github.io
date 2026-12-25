@@ -515,16 +515,6 @@ Costal cartilage
 C1 vertebra
 C2 vertebra
 Intervertebral disc|spinal disc
-Nucleus pulposus
-Annulus fibrosus
-Spinous process
-Transverse process
-Odontoid process|dens
-Mastoid process
-Styloid process
-Zygomatic arch
-Foramen magnum
-Sella turcica
 Occipital condyle
 Nasal septum
 paranasal sinuses
@@ -532,26 +522,9 @@ Maxillary sinus
 Frontal sinus
 Sphenoid sinus
 Ethmoid sinus
-Orbit|eye socket
-Glenoid cavity
-Acetabulum
-Obturator foramen
-Iliac crest
 Pubic symphysis
-Ischial tuberosity
 Sacroiliac joint
-Head of femur|femoral head
-Neck of femur|femoral neck
-Femoral condyle
-Tibial plateau
-Medial epicondyle
-Capitulum
-Trochlea
-Deltoid tuberosity
-Radial head
-Ulnar styloid
 Tarsal bones
-Septum
 Thoracic cage
 Pectoral girdle|shoulder girdle
 Appendicular skeleton
@@ -591,7 +564,6 @@ Endocardium
 Epicardium
 Aortic valve
 Pulmonary valve
-Septum of heart|interventricular septum
 Coronary arteries
 Pulmonary artery
 Pulmonary veins
@@ -611,13 +583,9 @@ Mesenteric artery
 Circle of Willis
 Coronary sinus
 Thoracic duct
-Bone tissue
 Cancellous bone|spongy bone
 Compact bone|cortical bone
 Periosteum
-Growth plate|epiphyseal plate
-Epiphysis
-Diaphysis
 Pons
 Midbrain
 Forebrain
@@ -640,22 +608,16 @@ Dura mater
 Arachnoid mater
 Pia mater
 Gray matter|grey matter
-White matter
 Olfactory bulb
 Pituitary
 Adrenal cortex
 Adrenal medulla
 Gonads
-Gastric mucosa
 Villi
-Microvilli
-Crypts of Lieberkuhn
 Ileocecal valve
 Pyloric sphincter
 Cardiac sphincter
 Fundus
-Antrum
-Rugae
 Liver lobes
 Gallbladder duct|cystic duct
 Pancreatic duct
@@ -666,14 +628,12 @@ Bowmans capsule|bowman's capsule
 Collecting duct
 Detrusor muscle
 Lung lobes
-Pleural cavity
 Nasal cavity
 Sinus|sinuses
 Nostrils
 Adam's apple|adams apple
 Pancreas islets
 Exocrine pancreas
-Pupil
 Sclera
 Conjunctiva
 Choroid
@@ -696,7 +656,6 @@ Hair follicle|hair follicles
 Hypodermis|subcutaneous fat
 Fat|adipose tissue
 Brown fat
-Navel|belly button|umbilicus
 Umbilical cord
 Amniotic sac
 Spinal nerves
@@ -728,45 +687,14 @@ Elbow joint
 TMJ|temporomandibular joint
 Premolars
 Baby teeth
-Enamel
-Dentin
 Tooth pulp
-Tooth root
 Frenulum
 Knuckles
 First rib
 Twelfth rib
-Vertebral arch
-Lamina
-Pedicle
-Vertebral body
-Spinal canal
-Sacral foramina
-Coronoid process
-Condylar process
-Ramus of mandible
-Mental protuberance|chin bone
-Alveolar process
-Infraorbital foramen
-Supraorbital ridge|brow ridge
-External occipital protuberance
 Petrous bone|petrous part of temporal bone
-Cribriform plate
-Crista galli
-Pterygoid process
-Greater wing of sphenoid
 Inferior concha
-Coracoid
-Spine of scapula
-Supraglenoid tubercle
-Greater tubercle
-Lesser tubercle
-Surgical neck of humerus
-Radial tuberosity
-Ulnar notch
-Hook of hamate
 Anatomical snuffbox
-Linea alba
 Inguinal ligament
 Rectus sheath
 Abdominal muscles
@@ -804,19 +732,12 @@ Superior colliculus
 Inferior colliculus
 Tectum
 Tegmentum
-Cerebral aqueduct
 Fourth ventricle
 Third ventricle
 Lateral ventricles
 Septum pellucidum
-Precentral gyrus
-Postcentral gyrus
-Central sulcus
 Lateral sulcus|sylvian fissure
-Longitudinal fissure
 Entorhinal cortex
-Fusiform gyrus
-Angular gyrus
 Cerebellar vermis
 Red nucleus
 Subthalamic nucleus
@@ -840,7 +761,6 @@ Vestibulocochlear nerve|auditory nerve
 Solar plexus|celiac plexus
 Chordae tendineae
 Papillary muscles
-Trabeculae carneae
 Bicuspid valve
 Semilunar valves
 Aortic arch
@@ -869,30 +789,21 @@ Lingual tonsil
 Pharyngeal tonsil
 Hepatic duct
 Liver lobule
-Gastric pits
 Brunner's glands|brunners glands
 Lacteals
-Haustra
 Taeniae coli
 Mesocolon
 Greater omentum
 Lesser omentum
-Retroperitoneum
 Renal capsule
 Renal pyramids
-Calyx
-Trigone
-Carina
 Bronchial tree
 Glottis
 Vestibular folds|false vocal cords
 Laryngopharynx
 Nasopharynx
 Oropharynx
-Tympanic cavity
 Mastoid air cells
-Round window
-Oval window
 Utricle
 Saccule
 Cochlear nerve
@@ -907,15 +818,8 @@ Apocrine glands
 Eccrine glands
 Ceruminous glands
 Mucous membranes
-Epithelium
-Endothelium
-Mesothelium
-Connective tissue
-Hair shaft
 Nail bed
 Nail plate
-Hip socket
-Shoulder socket
 Upper jaw
 Acromioclavicular joint
 Sternoclavicular joint
@@ -939,85 +843,9 @@ Talocrural joint
 Costovertebral joints
 Uncovertebral joints
 Synovial joints
-Medial condyle
-Lateral condyle
-Intercondylar fossa
-Linea aspera
-Gluteal tuberosity
-Adductor tubercle
-Fibular head
-Olecranon fossa
-Coronoid fossa
-Bicipital groove|intertubercular groove
-Anatomical neck of humerus
-Radial notch
-Trochlear notch
-Listers tubercle
-Pubic tubercle
-Anterior superior iliac spine
-Posterior superior iliac spine
-Anterior inferior iliac spine
-Iliac fossa
-Greater sciatic notch
-Lesser sciatic notch
-Ischial spine
-Pubic arch
-Sacral hiatus
-Pars interarticularis
-Articular process
-Uncinate process
-Intervertebral foramen
-Sternal angle|angle of louis
-Jugular notch|suprasternal notch
-Costal margin
-Supraspinous fossa
-Infraspinous fossa
-Subscapular fossa
-Scapular notch
-Inferior angle of scapula
-Medial border of scapula
-Zygomatic process
-External auditory meatus
-Internal acoustic meatus
-Carotid canal
-Jugular foramen
-Foramen ovale
-Foramen rotundum
-Foramen spinosum
-Foramen lacerum
-Optic canal
-Superior orbital fissure
-Inferior orbital fissure
-Hypoglossal canal
-Stylomastoid foramen
-Mandibular foramen
-Mental foramen
-Incisive foramen
-Greater palatine foramen
-Supraorbital foramen
-Infratemporal fossa
-Temporal fossa
-Anterior cranial fossa
-Middle cranial fossa
-Posterior cranial fossa
-Clivus
-Dorsum sellae
-Anterior clinoid process
-Palatine process
-Coronal suture
-Sagittal suture
-Lambdoid suture
-Squamous suture
-Metopic suture
-Cranial sutures
 Middle nasal concha
 Superior nasal concha
-Perpendicular plate
-Mandibular notch
-Angle of mandible
-Mandibular symphysis
 Canine teeth
-Cementum
 Accessory navicular
 Os peroneum
 Os acromiale
@@ -1034,28 +862,18 @@ Iliocostalis thoracis
 Iliocostalis cervicis
 Spinalis thoracis
 Spinalis cervicis
-Muscularis mucosae
-Muscularis externa
 Epicranius
 Anterior pituitary
 Posterior pituitary
 Common hepatic duct
-Cardia
-Greater curvature
-Lesser curvature
-Duodenal bulb
 Upper lobe of lung
 Lower lobe of lung
 Middle lobe of lung
 Lingula
-Mediastinum
-Interatrial septum
 Left anterior descending artery
 Circumflex artery
 Right coronary artery
 Left coronary artery
-Fossa ovalis
-Moderator band
 Atrial appendage
 Ascending aorta
 Descending aorta
@@ -1161,12 +979,6 @@ Pterygopalatine ganglion
 Submandibular ganglion
 Superior cervical ganglion
 Spiral ganglion
-Anterior horn
-Posterior horn
-Dorsal column
-Corticospinal tract
-Spinothalamic tract
-Central canal
 Neocortex
 Premotor cortex
 Supplementary motor area
@@ -1174,23 +986,8 @@ Orbitofrontal cortex
 Dorsolateral prefrontal cortex
 Anterior cingulate cortex
 Posterior cingulate cortex
-Precuneus
-Cuneus
-Lingual gyrus
-Parahippocampal gyrus
-Dentate gyrus
-Superior temporal gyrus
-Middle temporal gyrus
-Inferior temporal gyrus
-Superior frontal gyrus
-Middle frontal gyrus
-Inferior frontal gyrus
-Supramarginal gyrus
-Calcarine sulcus
-Parieto occipital sulcus
 Cerebral peduncle
 Pituitary stalk|infundibulum
-Optic tract
 Lateral geniculate nucleus
 Medial geniculate nucleus
 Suprachiasmatic nucleus
@@ -1209,33 +1006,15 @@ Dentate nucleus
 Cerebellar peduncles
 Flocculus
 Cerebellar hemispheres
-Internal capsule
-External capsule
-Anterior commissure
-Posterior commissure
 Septal nuclei
-Stria terminalis
-Mammillothalamic tract
-Arcuate fasciculus
 Uncus
-Olfactory tract
-Corona radiata
 Basal forebrain
 Nucleus basalis
-Interventricular foramen|foramen of monro
 Arachnoid granulations
-Subarachnoid space
-Epidural space
 Falx cerebri
 Tentorium cerebelli
-Cisterna magna
-Vitreous humor|vitreous body
-Aqueous humor
-Anterior chamber
-Posterior chamber
 Trabecular meshwork
 Canal of schlemm
-Limbus
 Lacrimal puncta
 Tarsal plate
 Lacrimal caruncle
@@ -1244,37 +1023,14 @@ Bruchs membrane
 Retinal pigment epithelium
 Ciliary processes
 Auricle|pinna
-Helix
 Earlobe
 Labyrinth
 Endolymphatic sac
 Basilar membrane
 Tectorial membrane
-Cupula
-Otoliths
 Cochlear duct
-Scala tympani
-Scala vestibuli
-Helicotrema
-Modiolus
 Nasal vestibule
-Ala of nose
-Columella
-Nasal bridge
-Choanae
-Stratum corneum
-Stratum basale
-Stratum spinosum
-Stratum granulosum
-Stratum lucidum
-Papillary dermis
-Reticular dermis
 Nail matrix
-Eponychium
-Hyponychium
-Hair root
-Hair bulb
-Sweat pores
 Cervical lymph nodes
 Axillary lymph nodes
 Inguinal lymph nodes
@@ -1287,9 +1043,6 @@ Corpus luteum
 Thyroid follicles
 Endometrium
 Myometrium
-Hepatic flexure
-Splenic flexure
-Duodenojejunal flexure
 Ligament of treitz
 Caudate lobe
 Quadrate lobe
@@ -1297,23 +1050,11 @@ Right lobe of liver
 Left lobe of liver
 Falciform ligament
 Round ligament of liver|ligamentum teres hepatis
-Porta hepatis
 Glissons capsule
-Head of pancreas
-Tail of pancreas
-Splenic hilum
-Peritoneal cavity
-Abdominal cavity
-Pelvic cavity
-Thoracic cavity
-Cranial cavity
 Renal papilla
 Minor calyx
 Major calyx
-Proximal convoluted tubule
-Distal convoluted tubule
 Juxtaglomerular apparatus
-Macula densa
 Renal corpuscle
 Afferent arteriole
 Efferent arteriole
@@ -1331,7 +1072,6 @@ Alveolar ducts
 Alveolar sacs
 Visceral pleura
 Parietal pleura
-Hilum of lung
 Anterior talofibular ligament
 Calcaneofibular ligament
 Deltoid ligament
@@ -1380,54 +1120,31 @@ Deep fascia
 Superficial fascia
 Flexor retinaculum
 Extensor retinaculum
-Carpal tunnel
-Tarsal tunnel
 Cubital tunnel
-Guyons canal
-Inguinal canal
-Femoral triangle
-Popliteal fossa
-Cubital fossa
 Elbow
 Knee
 Shoulder
 Wrist
 Ankle
-Neck
-Chest
-Abdomen|belly
 Thumb
-Finger
-Toe
 Palm
 Instep
-Arch of foot
-Forehead
-Chin
 Cheek
 Temple
 Armpit|axilla
 Thigh
 Shin
 Upper arm
-Lower back
-Waist
-Torso
 Scalp
-Head
-Face
 Arm
 Leg
 Hand
 Foot
-Fingertips
 Big toe
 Little finger|pinky
 Index finger
 Ring finger
 Middle finger
-Nape
-Sole of foot
 Thyrocervical trunk
 Costocervical trunk
 Anterior communicating artery
@@ -1487,16 +1204,9 @@ Ansa cervicalis
 Nervus intermedius
 Splanchnic nerves
 Hip muscles
-Abdominal wall
-Areolar tissue
-Dense connective tissue
 Elastic cartilage
 Fibrocartilage
-Bone matrix
-Osteon|haversian system
 Endosteum
-Medullary cavity
-Myelin sheath
 Gastrointestinal tract|digestive tract
 Alimentary canal
 Biliary tree
@@ -1522,10 +1232,7 @@ Skeletal system
 Muscular system
 Vestibular system
 Tonsillar pillars
-Cupids bow
-Vermilion border
 Plantar plate
-Heel pad
 Infrapatellar fat pad|hoffas fat pad
 Prepatellar bursa
 Olecranon bursa
@@ -1533,20 +1240,9 @@ Subacromial bursa
 Trochanteric bursa
 Retrocalcaneal bursa
 Pes anserine bursa
-Esophageal hiatus
-Gastroesophageal junction
-Pyloric canal
-Duodenal papilla
-Appendices epiploicae
 Spleen capsule
 Liver capsule
-Bladder neck
-Renal sinus
-Renal hilum
 Kidney cortex
-Lung apex
-Lung base
-Heart apex
 Heart valves
 Atrioventricular valves
 Nasal cartilage
@@ -1555,9 +1251,6 @@ Alar cartilage
 Ear cartilage
 Rib cartilage
 Thyroid lobes
-Thyroid isthmus
-Optic radiation
-Visual pathway
 Cerebral hemispheres
 Left hemisphere
 Right hemisphere
@@ -1700,6 +1393,13 @@ sphincter ani internus muscle
 humerus|bone bone
 sacrum|sakral vertebra huecos
 navicular|scaphoid bone
+lateral epicondyle of the humerus
+lateral parts of occipital bone
+tuberosity of the tibia
+intrajugular process of occipital bone
+sacral promontory
+ala of sacrum
+malleolus
 
 [show]
 carpal bones|Carpals

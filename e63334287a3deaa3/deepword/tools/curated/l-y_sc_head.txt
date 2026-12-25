@@ -45,3 +45,45 @@ double chin
 crow's feet
 bridge of the nose
 uvula
+
+[drop]
+tapetum lucidum
+pecten oculi
+harderian gland
+ommatidium
+facet
+rhabdom
+crystalline cone
+compound eye
+ocellus
+eyestalk
+eyespot
+scleral ring
+brille
+ear tuft
+henrys pocket
+operculum
+rhinarium
+proboscis
+radula
+labrum
+labium
+palps
+chelicerae
+baleen
+venom gland
+dental pad
+cheek pouch
+pharyngeal teeth
+forked tongue
+tongue barbs
+tomium
+cere
+egg tooth
+blowhole
+nasal pit
+barbels
+lateral nasal gland
+carnassial
+tusk
+ear slit

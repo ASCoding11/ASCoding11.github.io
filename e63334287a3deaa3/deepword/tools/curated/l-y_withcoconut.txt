@@ -406,3 +406,6 @@ Trinidad sweet bread|Coconut sweet bread
 Pani popo|Panipopo
 Oka i'a|Oka
 Sambal kelapa|Coconut sambal
+
+[drop]
+coco loko

@@ -41,3 +41,116 @@ Roman Forum
 Trajan's Column
 laurel wreath
 bathhouse
+
+[drop]
+heraclius
+basil ii
+leo iii
+alexios komnenos
+constantine xi
+justinian ii
+leo iv
+irene
+nikephoros
+michael iii
+basil i
+leo vi
+romanos
+john tzimiskes
+manuel komnenos
+isaac angelos
+heraklonas
+constantine iv
+tiberius iii
+philippikos
+anastasios ii
+theodosius iii
+constantine v
+constantine vi
+leo v
+michael i
+michael ii
+theophilos
+constantine vii
+romanos i lekapenos
+romanos ii
+nikephoros ii phokas
+constantine viii
+zoe
+michael iv
+michael v
+constantine ix monomachos
+isaac i komnenos
+romanos iv diogenes
+michael vii doukas
+john ii komnenos
+andronikos i komnenos
+alexios iii angelos
+alexios iv angelos
+alexios v doukas
+theodore i laskaris
+john iii vatatzes
+michael viii palaiologos
+andronikos ii palaiologos
+andronikos iii palaiologos
+john v palaiologos
+john vi kantakouzenos
+manuel ii palaiologos
+john viii palaiologos
+artabasdos
+staurakios
+alexander byzantine emperor
+romanos iii argyros
+michael vi bringas
+constantine x doukas
+nikephoros iii botaneiates
+alexios ii komnenos
+isaac ii angelos
+theodore ii laskaris
+john iv laskaris
+andronikos iv palaiologos
+john vii palaiologos
+michael ix palaiologos
+matthew kantakouzenos
+christopher lekapenos
+nikephoros i
+manuel i komnenos
+leo vi the wise
+basil i the macedonian
+tiberius son of constans ii
+heraclius son of constans ii
+tiberius son of justinian ii
+nikephoros son of artabasdos
+symbatios constantine
+theophylact
+thekla
+stephen lekapenos
+constantine lekapenos
+eudokia makrembolitissa
+constantine laskaris
+andronikos v palaiologos
+konstantios doukas
+andronikos doukas
+leo diogenes
+nikephoros diogenes
+nikephoros bryennios
+nikephoros basilakes
+nikephoros melissenos
+bardas phokas
+bardas skleros
+leo tornikios
+george maniakes
+thomas the slav
+bardanes tourkos
+leo phokas
+isaac komnenos of cyprus
+theodore mangaphas
+mizizios
+saborios
+basil onomagoulos
+tiberius petasius
+euphemius
+
+[add]
+Caligula
+Roman Empire

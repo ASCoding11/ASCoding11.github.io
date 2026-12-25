@@ -18,6 +18,21 @@ export const football = slug => ({
 });
 export const overOnPhone = play => ({ size: 'phone', test: async t => { await play(t); await t.run(4000); await t.press('#fbSt .x'); await t.fits('the end'); } });
 export const KIT = '../football-data/kit.js';
+// ten seconds before midnight, by a player who won yesterday, four in a row; and the record: the days in it, the streak and the last day
+const late = slug => ({ ...fourInARow(slug), date: '2026-12-20T23:59:50-05:00' }), days = (t, slug) => t.eval(k => { const o = JSON.parse(localStorage[k] || '{}'); return [Object.keys(o.days || {}).filter(d => o.days[d].done).sort().join(' '), o.streak, o.last]; }, 'daily:' + slug), date = async t => (await t.text('#meta')).match(/Dec \d+/)?.[0];
+// a puzzle begun before midnight and won after it waits while you look at Unlimited, counts for its own day, the streak goes on, and the new day has its own
+export const NIGHT = 'a puzzle finished after midnight counts for its own day';
+export const midnight = (slug, start, win) => ({ spec: late(slug), test: async t => {
+  await start(t); await t.run(15000); t.same(await date(t), 'Dec 20', 'the date over the puzzle that was begun'); await win(t); await t.needs(() => __game.S.done, 100, 'the puzzle was not finished'); const want = ['20261219 20261220', 5, '20261220'];
+  t.same(await days(t, slug), want, 'the days in the record, the streak and the last day'); await t.run(4000); await t.press('#fbSt .x'); t.same([await date(t), await t.eval(() => __game.S.done)], ['Dec 21', false], 'the puzzle after the stats, and whether it is finished'); t.same(await days(t, slug), want, 'the record with the new puzzle open');
+} });
+export const nightBreak = { name: 'midnight takes the day away', file: KIT, find: 'return puzzleDay || today();', put: 'return today();', test: NIGHT };
+// the same game in a second tab, which knows it is the 21st already. `first`: that tab finishes its own puzzle before this one is done
+export const tabs = (slug, start, win, first) => ({ spec: late(slug), test: async t => {
+  await start(t); await t.run(5000); await t.page.evaluate(() => new Promise(ok => { const f = window.__tab = document.createElement('iframe'); f.onload = ok; f.src = location.pathname + '?day=20261221'; document.body.append(f); }));
+  t.same(await t.eval(() => __tab.contentWindow.FBK.today()), '20261221', 'the day in the other tab'); if (first) await t.eval(() => { __tab.contentWindow.FBK.finish({ win: true, score: 1, tries: 1, dist: 1 }); }); await win(t); await t.needs(() => __game.S.done, 100, 'the puzzle was not finished');
+  t.same(await days(t, slug), first ? ['20261219 20261220 20261221', 3, '20261221'] : ['20261219 20261220', 5, '20261220'], 'the days in the record, the streak and the last day');   // (3: only the 19th is in this record, the days before it are not)
+} });
 
 const FAMOUS = ['Zinedine Zidane', 'Gianluigi Buffon', 'Wayne Rooney', 'Luka Modrić', 'Didier Drogba', 'Andrés Iniesta', 'Kylian Mbappé', 'Thierry Henry', 'Roberto Carlos', 'Manuel Neuer'];
 // The games where one player has to be named: `max` guesses, `answer` his name (in the page), `hint(t, misses)` what a miss gives away, `end` the words over a win and a loss
@@ -40,6 +55,7 @@ export function guessGame(slug, { max, answer, hint, end, rules, breaks, known }
         t.same([await t.text('#res .lbl'), await t.text('#res .answer')], [end[1], a], 'the words at the end'); await counted(t, slug, { ...LOST, score: null, tries: max, dist: { X: 1 } }, () => __game.S.done && !__game.S.win);
       } },
       'everything can be reached on a phone when it is over': overOnPhone(async t => name(t, await who(t))),
+      [NIGHT]: midnight(slug, async t => name(t, (await wrong(t))[0]), async t => name(t, await who(t))),
       ...rules,
     },
     known,
@@ -47,6 +63,7 @@ export function guessGame(slug, { max, answer, hint, end, rules, breaks, known }
       { name: 'the streak starts again every day', file: KIT, find: '(o.last === y || o.last === t ? o.streak : 0) + 1', put: '1', test: win },
       { name: 'a loss keeps the streak', file: KIT, find: 'else o.streak = 0;', put: '', test: lost },
       { name: 'the same name counts twice', file: KIT, find: 'if (opts.used && opts.used(it)) {', put: 'if (false) {', test: lost },
+      nightBreak,
       { name: 'the guesses of the day are not kept', find: "K.store.set(mode==='daily'?dayKeyS():SLUG+':unlcur',S)", put: '' },
       { name: 'unlimited counts for the day', find: "if(mode==='daily'){const n=S.g.length;", put: 'if(true){const n=S.g.length;' },
       ...breaks,

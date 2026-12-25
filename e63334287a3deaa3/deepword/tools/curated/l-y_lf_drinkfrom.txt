@@ -657,3 +657,6 @@ Stubby
 Thermos cup
 Flask cup
 Dosing cup
+
+[drop]
+finger bowl

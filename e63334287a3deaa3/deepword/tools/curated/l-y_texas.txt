@@ -153,7 +153,6 @@ Pecan brittle
 Pecan cookies
 Texas pecan pie
 Chocolate pecan pie
-Derby pie
 Fried pies
 Fried peach pie
 Peach ice cream
@@ -381,7 +380,6 @@ Crawfish boil
 Gulf oysters
 Fried oysters
 Oysters on the half shell
-Oysters Rockefeller
 Blue crab
 Crab legs
 Shrimp cocktail
@@ -401,7 +399,6 @@ Banh mi
 Pho
 Kimchi fries
 Houston hot chicken
-Nashville hot chicken
 Chicken and waffles
 Waffle House waffles
 Pancakes
@@ -484,7 +481,6 @@ Arroz rojo
 Cilantro lime rice
 Charro bean soup
 Frito chili pie in a bag|Walking taco
-Petro's chili and chips
 Corn chips
 Chili pie
 Chicken enchiladas
@@ -613,3 +609,73 @@ Bob Armstrong dip|Bob Armstrong queso
 Mag Mud|Mag Mud queso
 Snow cone|Sno cone
 Hot Cheetos|Flamin Hot Cheetos
+Tortilla|tortillas
+
+[drop]
+bannock
+barbecue cold noodles
+barbecue shapes
+bbq eel
+beef brisket noodles
+bengal barbecue skewers
+bens chili bowl half smoke
+black bean spare ribs
+calabrian chili
+calabrian chili pesto
+chicago style barbecue
+chili butter
+chili hot chocolate
+chili jam
+chili mocha
+chili noodles
+chili pepper water
+chili thread
+cincinnati chili
+cinnamon chili
+claypot beef brisket
+coffee pork ribs
+dark chocolate chili
+delta hot tamale
+don chow tacos
+ebi chili
+enchilada hondurena
+garlic chili chutney
+green chili chutney
+guava chili
+ham barbecue
+hangtown fry
+honey garlic ribs
+jing du pork ribs
+kashmiri chili
+kit kat chili
+langosta enchilada
+lao chili dip
+lime chili
+lindt chili
+mongolian barbecue
+navajo taco bread
+pineapple chili
+pork ribs rice
+pork spare ribs with black beans
+quesadilla salvadorena
+red chili chutney
+salt and pepper ribs
+salt beef brisket
+san francisco burrito
+santa maria style bbq
+skyline chili dip
+spare ribs in honey sauce
+spare ribs in salt and pepper
+st louis style barbecue
+steamed spare ribs
+steamed spare ribs with black beans
+taco maker
+taco raisu
+taco rice
+taco tuesday
+tamarind chili
+taste of texas
+texas pete
+texas tommy
+white bbq sauce
+whole hog barbecue

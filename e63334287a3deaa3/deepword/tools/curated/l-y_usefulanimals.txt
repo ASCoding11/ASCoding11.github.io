@@ -45,3 +45,6 @@ Eider duck
 Chinchilla
 Donkey
 Reindeer
+
+[drop]
+red chested buttonquail

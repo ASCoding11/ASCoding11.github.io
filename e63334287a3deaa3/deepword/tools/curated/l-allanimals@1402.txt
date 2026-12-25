@@ -31,3 +31,40 @@ Smallmouth bass
 [drop]
 king crab
 fish
+subgenus chelostomopsis
+monkey
+rat
+frog
+owl
+wolf
+llama
+meerkat
+hedgehog
+bat
+guinea pig
+bee
+moth
+mongoose
+kingfisher
+human
+rockfish
+sardine
+anchovy
+flatworm
+glass lizard
+mudpuppy
+tadpole
+termite
+firefly
+bumblebee
+botfly
+yellow jacket
+army ant
+stonefly
+driver ant
+powderpost beetle
+maskray
+deer botfly
+mantella
+no see um
+grub

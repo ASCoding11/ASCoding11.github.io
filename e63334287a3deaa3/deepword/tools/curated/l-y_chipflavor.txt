@@ -185,7 +185,6 @@ Loaded potato skins
 Baked potato
 Twice baked potato
 Steakhouse onion
-Steak and chips
 Steak and peppercorn
 Peppercorn
 Peppered steak
@@ -272,7 +271,6 @@ Churro
 Pumpkin spice
 Cinnamon toast
 Chocolate
-Chocolate covered
 Salted caramel
 Caramel
 Blueberry
@@ -635,3 +633,52 @@ Jalapeno lime
 Lime jalapeno
 Jalapeno salt
 Salsa con queso
+
+[drop]
+bluebird chips
+boulder canyon chips
+burts chips
+calbee chips
+cape cod chips
+charles chips
+chip shop chips
+chippy chips
+choco chips
+covered bridge chips
+crushed chips
+curly chips
+dirty potato chips
+estrella chips
+eta chips
+french fries crisps
+half rice half chips
+hawaiian kettle chips
+herrs chips
+kachumbari chips
+king crisps
+lorenz chips
+martins chips
+maui style chips
+oven chips
+pellet chips
+piece and crisps
+pipers crisps
+pommes chips
+potato peel chips
+potato ribbon chips
+proper crisps
+real crisps
+ridged chips
+route 11 chips
+saratoga chips
+sees molasses chips
+simba chips
+slap chips
+storm chips
+world cup of crisps
+torres chips
+triple cooked chips
+uncle chips
+wavy
+whisps cheese crisps
+wise chips

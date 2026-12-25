@@ -41,3 +41,10 @@ Mary Edwards Walker
 Rene Laennec
 Ignaz Semmelweis
 Ken Jeong
+
+[drop]
+category turkish physicians
+podalirius
+eric whitacre
+andrew wakefield
+saint valentine

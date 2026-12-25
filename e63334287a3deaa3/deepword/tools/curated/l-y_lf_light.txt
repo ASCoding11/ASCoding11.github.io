@@ -441,7 +441,6 @@ Victorian street lamp
 Will o the wisp
 Turnip lantern
 Halloween lights
-Shooting stars
 Milky Way
 Venus
 Starry sky
@@ -450,7 +449,6 @@ Dawn
 Sunrise
 Sunbeam
 Glow of a city|city lights
-Skyglow
 iPad|ipad screen
 Glowing clock|alarm clock light
 Digital clock

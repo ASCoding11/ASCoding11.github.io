@@ -319,7 +319,6 @@ Coder
 Software developer
 Bug fixer
 Web developer
-Cybersecurity analyst
 Turnaround consultant
 Fixer
 Troubleshooter
@@ -419,7 +418,6 @@ General practitioner|gp
 Family doctor
 Pediatrician
 Emergency physician
-EMT
 Medic
 Combat medic
 Nurse practitioner

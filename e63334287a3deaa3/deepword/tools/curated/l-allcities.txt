@@ -219,8 +219,6 @@ paramaribo
 thimphu
 truth or consequences
 
-[deep]
-
 [add]
 # Well-known cities this list's data lacks (several are in the component lists' own data).
 Alexandria|al iskandariyah
@@ -1494,6 +1492,7 @@ Tanda
 Teknaf
 Tulsipur
 Tangalle
+Carlsbad
 
 [drop]
 # Cities filed under another city's name, which are not a spelling of it.

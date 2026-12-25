@@ -79,10 +79,6 @@ pressburg
 luxemburg
 leopoldville
 
-[lure]
-
-[deep]
-
 [gem]
 birdsville
 pietermaritzburg
@@ -90,7 +86,45 @@ yekaterinburg
 gatlinburg
 charlottesville
 
-[add]
-
 [drop]
 cluj napoca
+everett
+mount vernon
+bellingham
+redmond
+monroe
+saguenay
+shoreline
+longview
+kirkland
+kennewick
+pasco
+federal way
+richland
+blois
+sunnyside
+pullman
+wenatchee
+spokane valley
+leogane
+port angeles
+kati
+moses lake
+lacey
+anacortes
+burien
+oak harbor
+tumwater
+keystone
+maidstone
+montgomery village
+prairie village
+highland village
+greenwood village
+pointe noire
+clinton township
+ecija
+nogales sonora
+englewood
+frankfurt an der oder
+wilmington island

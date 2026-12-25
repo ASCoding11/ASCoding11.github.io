@@ -334,7 +334,6 @@ Falling dune
 Lunette
 Sand ramp
 Ventifact
-Desert varnish
 Deflation hollow|blowout
 Pan|salt pan
 Clay pan
@@ -369,7 +368,6 @@ Mud pool
 Solfatara
 Lava lake
 Lava delta
-Lava fountain
 Lava pillar
 Lava tree
 Pressure ridge
@@ -421,8 +419,6 @@ Cirque glacier
 Ice dome
 Ice rise
 Ice piedmont
-Polynya
-Fast ice
 Ice island
 Tabular iceberg
 Growler
@@ -432,7 +428,6 @@ Ice wedge
 Palsa
 Thermokarst
 Solifluction lobe
-Frost heave
 Stone circle
 Stone stripes
 Rock stream
@@ -446,7 +441,6 @@ Slump
 Debris flow
 Debris fan
 Talus cone
-Colluvium
 Alluvial terrace
 River terrace
 Point bar
@@ -491,7 +485,6 @@ Hope
 Dingle
 Bottom
 Flats
-Floodway
 Backwater
 Water meadow
 Carr
@@ -574,9 +567,6 @@ Zawn
 Sea loch
 Fjard
 Fiord
-Roadstead
-Haven
-Anchorage
 Embayment
 Bay head
 Headland bay
@@ -635,7 +625,6 @@ Riegel
 Rock bar
 Chute
 Riffle
-Pool
 Rapid|rapids
 Plunge basin
 Knickpoint
@@ -783,7 +772,6 @@ sound
 channel
 harbor|natural harbor
 bayou
-whitewater
 oxbow lake|oxbow|billabong
 tarn
 ribbon lake|finger lake
@@ -967,7 +955,6 @@ Bog island
 Morass
 Everglade|everglades
 Flood meadow
-Riverside
 River valley
 Horseshoe bend
 Meander loop
@@ -1014,7 +1001,6 @@ Desert plateau
 Desert plain
 Salt desert
 Semi desert
-Gully erosion
 Canyon country
 Mesa country
 Rimrock
@@ -1063,9 +1049,6 @@ Glacier snout
 Glacier terminus
 Ice wall
 Ice ridge
-
-[drop]
-# (nothing: every answer here was written by hand)
 
 [show]
 # The entry is filed as "canyonland"; "badlands" is the word people use.

@@ -860,7 +860,6 @@ Master builder
 Shipwright
 Boatbuilder
 Wheelwright
-Cooper
 Joinery worker
 Woodturner
 Wood carver

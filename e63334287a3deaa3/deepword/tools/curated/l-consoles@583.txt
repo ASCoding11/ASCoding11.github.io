@@ -228,3 +228,12 @@ micronique hector 2hr
 sega sf 7000
 atari falcon030
 amiga 2500
+amstrad cpc 472
+atari 1200xl
+atari 65xe
+commodore plus 4
+dragon 64
+subor sb 486
+tandy trs 80 color computer 2
+tandy trs 80 color computer 3
+texas instruments ti 99 4

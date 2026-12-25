@@ -1,5 +1,5 @@
 // Crossbar: nine squares, a player for each who fits its row and its column, three lives
-import { football, name, mode, overOnPhone, KIT } from './_football.mjs';
+import { football, name, mode, overOnPhone, KIT, NIGHT, midnight, nightBreak } from './_football.mjs';
 import { fourInARow, WON, LOST, counted, notCounted } from './_daily.mjs';
 // who fits square k, worked out here and not by the game; `both` false: fits the row and surely not the column
 const fits = (t, k, both = true) => t.eval(([k, both]) => {
@@ -18,6 +18,7 @@ export default {
   fresh: () => __game.S.lives === 3 && __game.S.c.every(x => x === null) && document.querySelector('[data-m=unl]').classList.contains('on'),
 
   rules: {
+    [NIGHT]: midnight('crossbar', t => fill(t, 0), async t => { for (const k of [1, 2, 3, 4, 5]) await fill(t, k); await t.press('#giveUp'); }),
     'six squares filled are a win': { spec: fourInARow('crossbar'), test: async t => {
       const first = await fill(t, 0); await t.press(cell(1)); await name(t, first); t.same([await t.text('#pick .pmsg'), await t.text('#score'), await hearts(t)], [`You already used ${first}.`, '1 / 9 filled', 3], 'the same player in a second square'); await t.page.fill('#pick input', '');
       for (const k of [1, 2, 3, 4, 5]) await fill(t, k); await t.press('#giveUp'); t.same(await t.text('#res .big'), '6 / 9', 'the score at the end');
@@ -30,6 +31,7 @@ export default {
     'everything can be reached on a phone when it is over': overOnPhone(async t => { await fill(t, 0); await t.press('#giveUp'); }),
   },
   breaks: [
+    nightBreak,
     { name: 'six squares are not enough', find: 'PASS=6', put: 'PASS=7', test: 'six squares filled are a win' },
     { name: 'one player fills two squares', file: KIT, find: 'if (opts.used && opts.used(it)) {', put: 'if (false) {', test: 'six squares filled are a win' },
     { name: 'only the row is looked at', find: '&&C.test(p,colsOf()[k%3])', put: '', test: 'a player who fits only the row costs a life, and the third ends it' },

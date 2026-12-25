@@ -526,3 +526,6 @@ Ogden Wernstrom|wernstrom
 Amy Wong
 Professor Calamitous
 hal emmerich|otacon
+
+[drop]
+aethicus ister
