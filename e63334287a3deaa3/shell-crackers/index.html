@@ -2613,6 +2613,7 @@ function botPlan(e){
   }
   if(mapCtf){e.mind='flags';ctfBotPlan(e);return}   // the flags decide, not the nearest enemy
   if(e.tVis){e.mind='fight';e.scanT=0;return}   // the movement in botThink does the fighting
+  if(e.mind==='fight'){e.path=null;e.pathT=0}   // the fight moved it: the way it was going before no longer starts here
   if(e.perch&&perches.length){
     // hold high ground for a while instead of chasing
     e.mind='perch';
@@ -3054,7 +3055,7 @@ function ctfBotPlan(e){
   const d=dist(g);
   e.ctfHold=hold&&d<(g===e.post?1.2:2.4)&&Math.abs(g.y-P.y)<1.6;e.goalRun=run&&!e.ctfHold;
   if(e.ctfHold){e.path=null;return}
-  if(e.pathT<=0||!e.path||e.pathI>=e.path.length){e.path=d>1?findPath(P,e.goalP):null;e.pathI=0;e.pathT=quick?1+Math.random()*.5:1.8+Math.random()}
+  if(e.pathT<=0||!e.path||e.pathI>=e.path.length){e.path=d>1?findPath(P,e.goalP):null;e.pathI=0;e.pathT=quick?1+Math.random()*.5:1.8+Math.random();if(!e.path&&d>3){e.hopP.copy(e.goalP);e.hopT=clock+1}}   // (no way off a ledge: see botRoam)
 }
 // The two flags: a pole and a cloth in the team's colour, one mesh each (so two draw calls in all). A carried flag is
 // drawn above its carrier, except your own view of the one you carry.
