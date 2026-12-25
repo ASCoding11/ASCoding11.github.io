@@ -183,7 +183,8 @@
     remove(it);
     // grab it from the ground; in the middle of a fist fight it only goes into the kit (a gun lying where a man fell used to
     // jump into your hands and end the fight)
-    var fight = RP.AI.squad && RP.AI.squad.brawl;
+    // (nor between two blows of yours, whether they have noticed you or not)
+    var fight = RP.AI.squad && RP.AI.squad.brawl || p.melee || p.comboT > 0;
     if (p.actor && p.state === 'move' && !fight) { p.actor.move('pickup'); p.pickT = 0.55; }
     if (p.cur === 'fists' && d.cat !== 'throw' && !fight) RP.Player.equip(p, it.id);
     if (d.cat === 'throw') p.throwId = it.id;
