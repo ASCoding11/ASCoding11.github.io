@@ -46,9 +46,11 @@
   C.stand = function (k) { if (GEO[k]) return k; var s = LIKE[k] == null ? (GEO.van ? 'van' : 'crossover') : LIKE[k]; return s && GEO[s] ? s : null; };
   C.load = function (all) {
     var v = 'v=' + (C.version || 3);
+    var got = {}; function file(k) { return fetch(DIR + k + '.bin?' + v).then(function (r) { if (!r.ok) throw new Error(k + '.bin ' + r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }); }
+    C.FIRST.forEach(function (k) { got[k] = file(k); got[k].catch(function () {}); });   // (the first ones on their way at once, not when the list is there and the main thread has time to read it)
     return fetch(DIR + 'fleet.json?' + v + '.5').then(function (r) { return r.json(); }).then(function (F) {
       C.kinds = F.kinds; C.mats = F.mats; C.mats.push(['blind', '#262c2f', 0.06, 0, 1, 20]);   // (dark film with a little dust on it: the back windows of a van with a load in it, nothing to see through)
-      function get(k) { return fetch(DIR + k + '.bin?' + v).then(function (r) { if (!r.ok) throw new Error(k + '.bin ' + r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }).then(function (b) { F.kinds[k].raw = b; }); }
+      function get(k) { return (got[k] || file(k)).then(function (b) { got[k] = null; F.kinds[k].raw = b; }); }
       return Promise.all(Object.keys(F.kinds).filter(function (k) {
         if (all === true || C.FIRST.indexOf(k) >= 0) return true; var n = NEXT.indexOf(k); RP.sys.later('car:' + k, function () { return get(k).then(function () { if (C.ready) build(k); }); }, n < 0 ? 60 : n < 5 ? 0.5 + n / 10 : 3 + n); return false;
       }).map(get));

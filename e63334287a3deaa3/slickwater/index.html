@@ -36,7 +36,7 @@ if (!window.SW_LOCKED) LoadScreen.open({
   // New York at 20:28, High; made by Light with tests/fly.html: the river from Brooklyn (x 2000, y 5, z 5650, yaw -83, pitch 11, fov 54); on an upright screen the bridge's walk (x 1803, y 38, z 5445.7, yaw 283, pitch 11, fov 66)
   art: innerHeight > innerWidth ? 'load-up.webp' : 'load.webp', spot: '80% 60%', spotUp: '50% 35%',
   tiny: 'data:image/webp;base64,' + (innerHeight > innerWidth ? 'UklGRn4AAABXRUJQVlA4IHIAAAAQBACdASoUABgAPxF+s1QsKCQjKAqpgCIJZQAAHCTGrfptX5w/eX5wAADXMrl8mYdIiF6QhywkCGnHirLGzBvy319TrvUPt0u/L2s/YcH9W2vGAYcu6ShrQTGT/hEnSgAMNgsx4d8gboSgaSrheCBd8AA=' : 'UklGRnQAAABXRUJQVlA4IGgAAABQBACdASoYAA4APxFysFAsJqSisAgBgCIJYwC7ACErJ9dcPmD7I9zaberAAP5ZiexkZZduTlWJkA/dSkv+xqGV4nsN5Y70CGjtyWpT/TRv+dQJiCKQTcyoCwgeaelC7y9WIDZFbGmAAA=='),
-  kb: 11200,   // what is fetched before the streets are laid, the same for every quality (measured with tools/screens/load.js)
+  kb: 14000,   // what is fetched before the streets are laid, the same for every quality (measured with tools/screens/load.js)
   say: 'Fetching the city', steps: 2,
   keys: (function () {   // the player's own keys (Controls keeps the changed ones in slickwater:settings)
     var own = {}; try { own = (JSON.parse(localStorage.getItem('slickwater:settings')) || {}).keys || {}; } catch (e) {}

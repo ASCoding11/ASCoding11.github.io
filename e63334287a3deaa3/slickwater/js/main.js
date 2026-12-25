@@ -156,7 +156,7 @@
       // V: first person on and off (taken here, once per press: by the time the camera updates, this frame's presses have gone to the simulation)
       if (RP.In.take('camera')) if (p && p.vehicle) RP.Cam.next(); else { RP.Cam.fp = !RP.Cam.fp; RP.settings.firstPerson = RP.Cam.fp; }
       RP.HUD.stepWheel(p); sdt = dt * G.scale; if (G.hitstop > 0) { G.hitstop -= dt; sdt *= 0.05; }
-      acc += sdt; var n = 0; while (acc >= STEP && n < 6) { keepPrev(); simStep(STEP); acc -= STEP; n++; } if (n >= 6) acc = 0; if (n > 0) RP.In.clearEdges(); blend(acc / STEP);
+      acc += sdt; var n = 0; while (acc >= STEP && n < 6) { keepPrev(); simStep(STEP); RP.In.clearEdges(); acc -= STEP; n++; } if (n >= 6) acc = 0; blend(acc / STEP);   // (a press is for one step: on a phone at 30 pictures a second there are two in each, and one press got you into a car and out again)
       p = G.player; if (p && !G.loading) { var at = p.rpos || p.pos, v = p.vehicle; focus.x = at.x; focus.y = at.y; focus.z = at.z; focus.vx = v ? Math.sin(v.yaw) * (v.v || 0) : p.vel.x; focus.vz = v ? Math.cos(v.yaw) * (v.v || 0) : p.vel.z; RP.Cam.update(dt, p); }
       if ((keepT += dt) > 25 && !RP.Run.cur && p && p.alive && p.onGround && !p.vehicle && RP.Alert.level === 0 && !(RP.Police && RP.Police.level)) { keepT = 0; Game.keep(); }
     } else { RP.In.clearEdges(); if (!on) menuCamera(dt); }

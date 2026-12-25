@@ -98,10 +98,15 @@
   function addScript(src) {
     return new Promise(function (res, rej) { var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = function () { rej(new Error(src)); }; document.head.appendChild(s); });
   }
-  function loadGLB(name, prog) {
+  // a body's file as it comes, asked for before anything can read it: those of the first picture are on their way while the decoder and the main thread are still busy
+  function file(name, prog) {
+    var url = (BODIES[name].own ? OWN : ASSETS) + name + '.glb?v=' + VERSION;
+    return fetch(url).then(function (r) { if (!r.ok) throw new Error(url + ' ' + r.status); return r.arrayBuffer(); }).then(function (b) { prog(name, b.byteLength, b.byteLength); return b; });
+  }
+  function loadGLB(name, prog, got) {
     return new Promise(function (res, rej) {
       var l = new T.GLTFLoader(); if (window.MeshoptDecoder) l.setMeshoptDecoder(window.MeshoptDecoder); if (RP.Squeeze) l.register(RP.Squeeze.model({ low: !!RP.R.q && !RP.R.q.shadow, small: BODIES[name].ny || BODIES[name].job || /^patrol/.test(name) ? 256 : 0 }));     // (small: crowd.js draws these from far off)
-      l.load((BODIES[name].own ? OWN : ASSETS) + name + '.glb?v=' + VERSION, res, function (e) { prog(name, e.loaded, e.total); }, rej);
+      (got || file(name, prog)).then(function (b) { l.parse(b, BODIES[name].own ? OWN : ASSETS, res, rej); }).catch(rej);
     });
   }
   // phones take the pictures at half size: a quarter of the memory, and nobody can tell on a screen that small (squeeze.js does it as it reads them; this is for a browser where it can't)
@@ -114,10 +119,10 @@
     if (C._p) return C._p;
     var files = Object.keys(BODIES).filter(function (n) { return !BODIES[n].late && !BODIES[n].ask; }), seen = {}, totals = { anim: 8.4e5 }; files.push(C.first()); lateOnes(); files.forEach(function (n) { totals[n] = 2.5e5; });
     function prog(n, a, b) { seen[n] = a; if (b) totals[n] = b; var x = 0, y = 0; for (var k in totals) { x += Math.min(seen[k] || 0, totals[k]); y += totals[k]; } if (onProgress) onProgress(Math.min(0.99, x / y)); }
+    var got = files.map(function (n) { var f = file(n, prog); f.catch(function () {}); return f; }), moves = A.load(ASSETS, ANIM_VERSION, function (a, b) { prog('anim', a, b); }), roles = A.more(OWN + 'roles', ROLES_VERSION).catch(function (e) { C.info.errors.push(String(e)); }); moves.catch(function () {});   // (what fails is told below)
     C._p = (window.MeshoptDecoder ? Promise.resolve() : addScript(ASSETS + 'lib/meshopt_decoder.js')).then(function () { return window.MeshoptDecoder && MeshoptDecoder.ready; })
       .then(function () {
-        return Promise.all(files.map(function (n) { return loadGLB(n, prog).then(function (g) { return template(n, g); }); })
-          .concat([A.load(ASSETS, ANIM_VERSION, function (a, b) { prog('anim', a, b); }).then(function () { return A.more(OWN + 'roles', ROLES_VERSION).catch(function (e) { C.info.errors.push(String(e)); }); })]));
+        return Promise.all(files.map(function (n, i) { return loadGLB(n, prog, got[i]).then(function (g) { return template(n, g); }); }).concat([moves, roles]));
       }).then(function () {
         setupLib();
         C.info.loaded = true; for (var k in seen) C.info.bytes += seen[k];
