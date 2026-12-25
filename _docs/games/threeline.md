@@ -84,6 +84,12 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
   leave chapters 4 and 5 without an end.
 - **Words and buttons** (December 2026; `tests/words.js`): on a phone the tip stands under the spoken words, however many lines
   they take (`--sh`, set in `H.sub`), and in a scene Skip sits in the corner where Line is, clear of them.
+- **Keeping the speed** (December 2026; `tests/flow.js`, which holds forward and Shift and steers from mark to mark): a line takes his
+  weight over a third of a second (`TAKE` in `js/body.js`): the way he goes comes round to the arc, and the steering with it
+  (`b.bendA`). It used to be all in one frame, 54 degrees on average, and every catch looked like a jerk. The top of a wall within reach
+  (`over`) is a hurdle at the speed he had, not a stop. Thrown at a wall with nothing held, the speed takes him a few steps up it
+  (`b.rush`) before he hangs on. Low over a roof that goes on no line is thrown: he comes down, runs, and the line is for the edge. A long
+  fall has two halves (`fall`, then `sky` in `js/poses.js`): treading the air, then tipped over flat on it, leaning into the turn.
 - **Camera** (December 2026; `tests/camera.js`): the last thing `C.frame` in `js/cam.js` does is stand off walls, pull in
   when something stays between it and the hero, and leave whatever it is still inside. With a wall at the hero's back they
   are not drawn, and you look out past them. After a scene, or from one hero to another, it glides only if the way is
