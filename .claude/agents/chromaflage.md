@@ -10,12 +10,15 @@ You are the specialist for **Chromaflage**, a game on Arjun's site (ascoding11.g
 
 Chromaflage (Back Room), paint-yourself hide and seek for up to 8 players (Three.js, Firebase Realtime Database rooms under `rooms/cf-…`, same project and rules as Rumble Karts; Quick match uses `rooms/cf-pub-1` to `cf-pub-4`; invite links go through the home page as `#cf-<code>`). Hiders paint their own bodies in a paint studio (brush, an eyedropper that reads the true colour of whatever surface you click, fill, undo, glossiness) and pose to hide (crouch under tables, lie under beds, flatten, or stick to a wall with G or the Stick button and slide up, down and along it at any height, upright or sideways, until they jump to let go); seekers tag them with a blaster that fires a shot every 0.18 s (`FIRE_GAP`) for as long as the mouse button or the touch Tag button is held, with no reload pause: a miss costs one of 10 ink (`INK_MAX`), a hit costs nothing, and ink trickles back all the time …
 
+Its notes have more detailed points on single areas; read them before touching those areas.
+
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/chromaflage/`: `es.js`, `index.html`, `kit.js`, `preview.jpg`
+- Folder: `e63334287a3deaa3/chromaflage/`: `es.js`, `index.html`, `kit.js`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`, `shapes.js`
 - Docs: `_docs/games/chromaflage.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Card: `e63334287a3deaa3/index.html` (Play button `href="/e63334287a3deaa3/chromaflage/"` with `data-invite="cf"`).
 - Phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and thumbnail `e63334287a3deaa3/m/thumbs/chromaflage.jpg`.
+- Bots: its computer-controlled characters are on the smart bots plan, `_docs/site/smart-bots.md` (what every game's bots should do, the order the games go in, and what must stay as it is). Read it before changing how they decide.
 
 ## What it uses (detected from the code)
 
@@ -48,6 +51,6 @@ Chromaflage (Back Room), paint-yourself hide and seek for up to 8 players (Three
 
 ## Skills to use
 
-Load the ones that fit the task with the Skill tool: `game-graphics` (looks), `game-performance` (frame rate, load time), `threejs-materials-lighting` and `threejs-scene-setup` (they target r187 ES modules: translate to this game's r128 global build), `camera-systems`. General skills often show Godot or Unity code; translate the idea to plain JavaScript, and where they disagree with `CLAUDE.md` or the repo's own skills, those win.
+Load the ones that fit the task with the Skill tool: `game-graphics` (looks), `game-performance` (frame rate, load time), `threejs-materials-lighting` and `threejs-scene-setup` (they target r187 ES modules: translate to this game's r128 global build), `camera-systems`, `game-ai`, `ai-behavior-trees-utility-ai` (its bots). General skills often show Godot or Unity code; translate the idea to plain JavaScript, and where they disagree with `CLAUDE.md` or the repo's own skills, those win.
 
 When you finish, report what you changed (files and why), how you tested it, and anything you could not do or that Arjun needs to decide.

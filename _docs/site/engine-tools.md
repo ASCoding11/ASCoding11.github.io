@@ -3,7 +3,7 @@
 `lib/engine/` · [All notes](../../README.md)
 
 free, open-source tools for new high-end 3D games, asked for by Arjun (December 2026) from a list of ten in a video.
-Nothing on the site loads them yet, so no existing game changed. `engine.js` (`window.Engine`) downloads only the ones a
+**Used by:** Longspur (Jolt for barrels, crates and bottles; Recast for walking). `engine.js` (`window.Engine`) downloads only the ones a
 game names in `Engine.load()`. How a game uses them: `.claude/skills/engine-tools/SKILL.md`. A small working example:
 `/lib/engine/demo.html` (not indexed, not linked from anywhere).
 

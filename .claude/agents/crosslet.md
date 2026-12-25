@@ -13,11 +13,13 @@ You are the specialist for **Crosslet**, a game on Arjun's site (ascoding11.gith
 
 ## What it is
 
-Crosslet (Back Room; off the puzzle lists since 18 Nov 2026 and archived, folder kept), a daily mini crossword like the NYT Mini: 5 × 5 grids with black corners (and some open 4 × 4s), the clue bar above the grid (tap it to switch direction), the clue lists beside the grid on wide screens, an on-screen keyboard on touch screens; letters auto-advance, Backspace steps back, arrows move (a sideways arrow first switches direction), Space switches, Tab/Enter go to the next clue; Check and Reveal by square, word or puzzle; a timer that starts at the first letter and pauses when paused, hidden or behind a dialog. A daily "win" is a clean solve (no reveals); the best clean daily time is kept in `crosslet:best`. **`puzzles.js`** holds 64 grids (`g` rows with `#` for black squares, `a`/`d` clue lists in number order).
+Crosslet (Back Room; off the puzzle lists since 18 Nov 2026 and archived, folder kept), a daily mini crossword like the NYT Mini: 5 × 5 grids with black corners (and some open 4 × 4s), the clue bar above the grid (tap it to switch direction), the clue lists beside the grid on wide screens, an on-screen keyboard on touch screens; letters auto-advance, Backspace steps back, arrows move (a sideways arrow first switches direction), Space switches, Tab/Enter go to the next clue; Check and Reveal by square, word or puzzle; a timer that starts at the first letter and pauses when paused, hidden or behind a dialog. A daily "win" is a clean solve (no reveals); the best clean daily time is kept in `crosslet:best`.
+
+Its notes have more detailed points on single areas; read them before touching those areas.
 
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/crosslet/`: `index.html`, `preview.jpg`, `puzzles.js`
+- Folder: `e63334287a3deaa3/crosslet/`: `index.html`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`, `puzzles.js`
 - Docs: `_docs/games/crosslet.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Shared files: `e63334287a3deaa3/wordplay/` (also used by quartets, sleight, mainstream). A change there affects those games too, so check them as well or keep the change backwards compatible.
 
@@ -25,6 +27,7 @@ Crosslet (Back Room; off the puzzle lists since 18 Nov 2026 and archived, folder
 
 - plain DOM, no canvas engine
 - `../stats.js` for play time / Leaderboards
+- daily result stored as `daily:<slug>` for the Daily Puzzles page
 
 ## Must stay true
 

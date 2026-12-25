@@ -165,6 +165,14 @@ function text(v, max) { return String(v === undefined || v === null ? '' : v).re
 function leaks(s) {
   return /@|https?:|www\.|\.(com|net|org|io|me|gg)\b/i.test(s) || /(?:\d[\s().+-]*){7,}/.test(s);
 }
+// "Roughly where" is meant to be a town or a school. A house number followed by a street name is someone's address, so
+// it is refused when a listing is posted or changed, and one that is already up shows as "Area hidden" to everyone but
+// its seller (roughArea). Cross streets ("10th Ave and 25th St") and "5 min from Main St" are fine.
+function streetAddress(s) {
+  return /\b\d{1,6}[a-z]?\s+(?!(?:min|mins|minutes?|miles?|mi|km|blocks?)\b)(?:[\w.'’-]+\s+){1,4}(?:street|st|avenue|ave|road|rd|boulevard|blvd|drive|dr|lane|ln|court|ct|place|pl|way|terrace|ter|parkway|pkwy|circle|cir|highway|hwy)\b/i.test(String(s || ''));
+}
+function roughArea(l, mine) { return !mine && streetAddress(l.area) ? 'Area hidden' : l.area; }
+const NO_ADDRESS = 'Leave out your street address. A town, a neighbourhood or a school is enough.';
 const NO_EXPLICIT = 'Nothing explicit can be sold or written here: no sexual or adult items, services, pictures or language.';
 const NO_CONTACT = 'Leave out phone numbers, emails, links and usernames. You and the other person get each other’s details once the item is paid for.';
 function cents(v) { const n = Math.round(Number(v)); if (!Number.isFinite(n) || n < MIN_PRICE || n > MAX_PRICE) throw new Err(400, 'Prices go from $1 to $5,000.'); return n; }
@@ -215,7 +223,7 @@ async function ban(env, d) {
 // What anyone may see of a listing. The seller also gets their own private fields back.
 function listingView(d, uid) {
   const l = d.data, mine = !!uid && l.seller === uid;
-  const v = { id: d.id, title: l.title, desc: l.desc, price: l.price, cat: l.cat, cond: l.cond, area: l.area, photos: l.photos || 0,
+  const v = { id: d.id, title: l.title, desc: l.desc, price: l.price, cat: l.cat, cond: l.cond, area: roughArea(l, mine), photos: l.photos || 0,
     status: l.status, created: l.created, updated: l.updated, offers: l.offers || 0, top: l.top || 0, mine };
   if (mine) { v.contact = l.contact; v.feePct = l.feePct || 0; v.reports = l.reports || 0; }
   return v;
@@ -298,6 +306,7 @@ function listingFields(body, old) {
   if (!f.area) throw new Err(400, 'Say roughly where it is (a town or a school is enough).');
   if (f.contact.length < 3) throw new Err(400, 'Add how the buyer can reach you. Only someone who has paid sees it.');
   if (leaks(f.title) || leaks(f.desc) || leaks(f.area)) throw new Err(400, NO_CONTACT);
+  if (streetAddress(f.area)) throw new Err(400, NO_ADDRESS);
   if (breaksRule(f) || isExplicit(f.contact)) throw new Err(400, NO_EXPLICIT);
   f.chk = RULES;
   return f;
@@ -454,7 +463,7 @@ async function mine(env, user) {
     incoming: incoming.map(o => Object.assign(offerView(o, uid), { label: labels[o.id] })),
     buying: buying.sort((a, b) => b.data.updated - a.data.updated).map(o => {
       const l = theirs[o.data.listing], v = offerView(o, uid, l);
-      v.item = l && l.data.status !== 'removed' && l.data.status !== 'banned' ? { price: l.data.price, photos: l.data.photos || 0, status: l.data.status, area: l.data.area, updated: l.data.updated } : null;
+      v.item = l && l.data.status !== 'removed' && l.data.status !== 'banned' ? { price: l.data.price, photos: l.data.photos || 0, status: l.data.status, area: roughArea(l.data, false), updated: l.data.updated } : null;
       return v;
     }),
     seller: { ready: seller.ready, started: seller.started }, config: config(env, uid), admin, look

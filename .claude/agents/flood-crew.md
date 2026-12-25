@@ -10,15 +10,17 @@ You are the specialist for **Flood Crew**, a game on Arjun's site (ascoding11.gi
 
 Flood Crew (Back Room; first built as Ebbwork, and the folder, the `ebbwork:v1` save key and the names in the code keep that name), a single-player first-person flood-drainage game: each job is a flooded place, and you work out why it flooded and get it dry (three.js r187 from the site's own build with its r128 layer, then `../autores.js`; no Firebase, no rooms, no stats.js, no ads). It is our own design: the name, the six places, the tools, the prices and the text are ours.
 
+Its notes have more detailed points on single areas; read them before touching those areas.
+
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/ebbwork/`: `core.js`, `es.js`, `game.js`, `hands.js`, `index.html`, `kit.js`, `models.js`, `preview.jpg`, `surfaces.js`, `things.js`, `stories/`
+- Folder: `e63334287a3deaa3/ebbwork/`: `STORIES.md`, `core.js`, `es.js`, `game.js`, `hands.js`, `index.html`, `kit.js`, `locker.js`, `models.js`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`, `stories/`, `surfaces.js`, `things.js`
 - Docs: `_docs/games/ebbwork.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and thumbnail `e63334287a3deaa3/m/thumbs/ebbwork.jpg`.
 
 ## What it uses (detected from the code)
 
-- three.js (global r128 build from cdnjs, not ES modules)
+- three.js r187, the site's own copy in `/lib/three/r187/` (one global `THREE`, not ES modules)
 - `../autores.js` loaded straight after three.min.js (automatic resolution)
 
 ## Must stay true
@@ -39,6 +41,6 @@ Flood Crew (Back Room; first built as Ebbwork, and the folder, the `ebbwork:v1` 
 
 ## Skills to use
 
-Load the ones that fit the task with the Skill tool: `game-graphics` (looks), `game-performance` (frame rate, load time), `threejs-materials-lighting` and `threejs-scene-setup` (they target r187 ES modules: translate to this game's r128 global build), `level-design`, `physics-tuning`, `audio-design`. General skills often show Godot or Unity code; translate the idea to plain JavaScript, and where they disagree with `CLAUDE.md` or the repo's own skills, those win.
+Load the ones that fit the task with the Skill tool: `game-graphics` (looks), `game-performance` (frame rate, load time), `threejs-materials-lighting` and `threejs-scene-setup` (they show ES modules: this game loads r187 as one global `THREE`), `level-design`, `physics-tuning`, `audio-design`. General skills often show Godot or Unity code; translate the idea to plain JavaScript, and where they disagree with `CLAUDE.md` or the repo's own skills, those win.
 
 When you finish, report what you changed (files and why), how you tested it, and anything you could not do or that Arjun needs to decide.

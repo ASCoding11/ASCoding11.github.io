@@ -16,7 +16,7 @@ Abyssal: a free daily trivia game where rare answers win. Seven prompts, 25 seco
 
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/abyssal/`: `index.html`, `preview.jpg`
+- Folder: `e63334287a3deaa3/abyssal/`: `index.html`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`
 - Docs: there are no notes of its own; see `_docs/games/archived-games.md`, then the code itself.
 
 ## What it uses (detected from the code)
