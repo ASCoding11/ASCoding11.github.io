@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Lanternhold: selling a tower pays the full 70%": "Lanternhold: vender una torre devuelve el 70% completo",
+    "Lanternhold": "Lanternhold",
+    "Lanternhold: selling a tower gives back the full 70% of what it cost. Some towers paid one gold too little, 118 instead of 119 for a 170-gold tower.": "Lanternhold: vender una torre devuelve el 70% completo de lo que costó. Algunas torres pagaban una moneda de menos, 118 en vez de 119 por una torre de 170.",
+    "Battle Royale: every way to play is on the first screen on a computer": "Battle Royale: todas las formas de jugar, en la primera pantalla de la computadora",
+    "Battle Royale": "Battle Royale",
+    "Quick match, Play in room and Practice all show as soon as the menu opens. No more scrolling to find them on a laptop.": "Partida rápida, Jugar en la sala y Práctica aparecen en cuanto se abre el menú. Ya no hay que bajar para encontrarlas en una laptop.",
+    "Hotbar names fit their slots: Crowbar and Shotgun are no longer cut off.": "Los nombres de las armas caben en sus casillas y ya no salen cortados.",
     "Battle Royale: everyone runs, takes a hit and falls like a real person": "Battle Royale: todos corren, reciben golpes y caen como personas de verdad",
     "Running, jogging and walking follow real footsteps: heels kick up, knees drive through, and planted feet stay put.": "Correr, trotar y caminar siguen pasos reales: los talones suben, las rodillas empujan y el pie apoyado no resbala.",
     "Take a shot and you see it: the body jolts the way the bullet was going, and a head shot throws it back further.": "Si recibes un disparo, se nota: el cuerpo se sacude hacia donde iba la bala, y un tiro en la cabeza lo echa más atrás.",

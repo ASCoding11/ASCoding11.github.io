@@ -117,6 +117,13 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.230.6', title: 'Lanternhold: selling a tower pays the full 70%', kind: 'fix',
+     tags: ['Lanternhold'], items: [
+      'Lanternhold: selling a tower gives back the full 70% of what it cost. Some towers paid one gold too little, 118 instead of 119 for a 170-gold tower.']},
+    {date: '2026-12-24', version: '2.230.5', title: 'Battle Royale: every way to play is on the first screen on a computer', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Quick match, Play in room and Practice all show as soon as the menu opens. No more scrolling to find them on a laptop.',
+      'Hotbar names fit their slots: Crowbar and Shotgun are no longer cut off.']},
     {date: '2026-12-24', version: '2.230.4', title: 'Battle Royale: everyone runs, takes a hit and falls like a real person', kind: 'fix',
      tags: ['Battle Royale'], items: [
       'Running, jogging and walking follow real footsteps: heels kick up, knees drive through, and planted feet stay put.',
