@@ -8,19 +8,20 @@ You are the specialist for **Sudoku**, a game on Arjun's site (ascoding11.github
 
 ## What it is
 
-Sudoku (Back Room; called Ninefold until December 2026, and the folder, every storage key, the stats and leaderboard id `ninefold` and the daily seed keep that name on purpose, so nobody's streak, records or saved games were lost), a daily sudoku: three new puzzles every day (Easy, Medium, Hard) plus Unlimited. **`sudoku.js`** (sets `window.Sudoku`, also runs in Node) makes and grades every puzzle in the browser, no libraries: a seeded random full grid (mulberry32 seeded by an FNV hash of the text seed, the same as the geography games, so every device makes the same grid), then clues taken out in mirror-image pairs (cell i and 80 − i) in a seeded order, each removal kept only if the puzzle still has exactly one solution (a quick brute-force count) and a person-style solver can still finish it with the level's techniques.
+Sudoku (Back Room; called Ninefold until December 2026, and the folder, every storage key, the stats and leaderboard id `ninefold` and the daily seed keep that name on purpose, so nobody's streak, records or saved games were lost), a daily sudoku: three new puzzles every day (Easy, Medium, Hard) plus Unlimited.
 
 Its notes have more detailed points on single areas; read them before touching those areas.
 
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/ninefold/`: `es.js`, `index.html`, `preview.jpg`, `sudoku.js`
+- Folder: `e63334287a3deaa3/ninefold/`: `digits.js`, `es.js`, `index.html`, `locker.js`, `make-digits.py`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`, `sudoku.js`
 - Docs: `_docs/games/ninefold.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and thumbnail `e63334287a3deaa3/m/thumbs/ninefold.jpg`.
+- Team: `.claude/teams/sudoku.md` has who takes which part of this game when a job is big enough for a team (the `agent-team` skill).
 
 ## What it uses (detected from the code)
 
-- plain DOM, no canvas engine
+- Canvas 2D / plain DOM, no 3D library
 - `../stats.js` for play time / Leaderboards
 - daily result stored as `daily:<slug>` for the Daily Puzzles page
 

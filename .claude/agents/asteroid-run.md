@@ -8,13 +8,16 @@ You are the specialist for **Asteroid Run**, a game on Arjun's site (ascoding11.
 
 ## What it is
 
-Asteroid Run (Back Room), a fast single-player runner through tunnels of tiles floating in space (Three.js, no Firebase except stats.js). Each zone has one strong colour, and everything is a solid shape: `tiles.js` (tiles, lit in their own frame so a wall looks the same once it turns into the floor), `runners.js` (the eight runners and their menu pictures) and `space.js` (crystals, finish gate, sky, planets, rocks). The hidden Wardrobe's aliens are still flat pictures. 
+Asteroid Run (Back Room), a fast single-player runner through tunnels of tiles floating in space (Three.js, no Firebase except stats.js). It is still one strong colour per zone, set in `THEMES` (special tiles have their own colours in `TCOL`), but everything in it is a solid shape since December 2026, drawn by three files beside the page. `tiles.js`: bevelled slabs with rock underneath and a face for each zone (panels, rollers, frost, rubble, circuits and so on, in one canvas picture), cracked tiles in five pieces that drop one by one, ice with cracks inside it, belts and speed strips that move, ramps, goo with bubbles, lamps and Spool's woven bridges. `runners.js`: the eight runners as models with moving arms and legs, each carrying the last spark on its back (a lantern, a crack, a firefly's tail, an engine), and their pictures for the menu.
+
+Its notes have more detailed points on single areas; read them before touching those areas.
 
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/asteroid-run/`: `es.js`, `index.html`, `preview.jpg`, `runners.js`, `space.js`, `tiles.js`, `wardrobe.js`
+- Folder: `e63334287a3deaa3/asteroid-run/`: `es.js`, `index.html`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`, `runners.js`, `space.js`, `tiles.js`, `wardrobe.js`
 - Docs: `_docs/games/asteroid-run.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and thumbnail `e63334287a3deaa3/m/thumbs/asteroid-run.jpg`.
+- Team: `.claude/teams/asteroid-run.md` has who takes which part of this game when a job is big enough for a team (the `agent-team` skill).
 
 ## What it uses (detected from the code)
 
@@ -22,7 +25,6 @@ Asteroid Run (Back Room), a fast single-player runner through tunnels of tiles f
 - `../autores.js` loaded straight after three.min.js (automatic resolution)
 - `../stats.js` for play time / Leaderboards
 - `../keybinds.js` rebindable controls (keep its `keybinds:<id>` storage key)
-- daily result stored as `daily:<slug>` for the Daily Puzzles page
 
 ## Must stay true
 

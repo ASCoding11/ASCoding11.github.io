@@ -210,3 +210,5 @@ Players; bots are always plain. Online, what's worn travels as `lk` on the playe
 and the other player sees it if they have the Locker's files. A test hook (`window.__ro`: `start(cfg)`, `G`, `V`,
 `layout()`, `freeze()` and more) exists only when `navigator.webdriver` is set. It has Spanish: its words are in
 `ringout/es.js` (lang.js); the wrestlers' names stay as they are.
+
+**Reduced motion (December 2026):** when the device asks for less movement (`prefers-reduced-motion`), the ring doesn't shake (`CALM` in `index.html`; drawing only, read once when the page opens). Everyone else sees the game exactly as before.

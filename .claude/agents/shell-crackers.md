@@ -10,16 +10,20 @@ You are the specialist for **Shell Crackers**, a game on Arjun's site (ascoding1
 
 Shell Crackers (Back Room), a first-person egg shooter with a free-for-all and a capture-the-flag mode (Three.js, Firebase Realtime Database rooms under `rooms/sc-…`, same project and rules as Rumble Karts). It runs on the site's own three.js r187 (`/lib/three/r187/three.min.js` with its r128 layer, see `lib/three/README.md`; `../autores.js` still loads right after it) instead of r128 from cdnjs, and looks as it did on r128; the one change in the page is that see-through double-sided materials are drawn in one pass, as r128 drew them (r187 draws them twice).
 
+Its notes have more detailed points on single areas; read them before touching those areas.
+
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/shell-crackers/`: `es.js`, `index.html`, `kit.js`, `models.js` (guns, faces), `props.js` (map dressing), `preview.jpg`
+- Folder: `e63334287a3deaa3/shell-crackers/`: `es.js`, `index.html`, `kit.js`, `models.js`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`, `props.js`, `tests/`
 - Docs: `_docs/games/shell-crackers.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Card: `e63334287a3deaa3/index.html` (Play button `href="/e63334287a3deaa3/shell-crackers/"` with `data-invite="sc"`).
 - Phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and thumbnail `e63334287a3deaa3/m/thumbs/shell-crackers.jpg`.
+- Team: `.claude/teams/shell-crackers.md` has who takes which part of this game when a job is big enough for a team (the `agent-team` skill).
+- Bots: its computer-controlled characters are on the smart bots plan, `_docs/site/smart-bots.md` (what every game's bots should do, the order the games go in, and what must stay as it is). Read it before changing how they decide.
 
 ## What it uses (detected from the code)
 
-- three.js (global r128 build from cdnjs, not ES modules)
+- three.js r187, the site's own copy in `/lib/three/r187/` (one global `THREE`, not ES modules)
 - `../autores.js` loaded straight after three.min.js (automatic resolution)
 - Firebase Realtime Database rooms under `rooms/sc-<code>`
 - the game relay (`../netrelay.js`; prefix `sc` is in `RELAY_PREFIXES` in `netrelay-config.js`), falling back to Firebase if the relay address is blanked
@@ -48,6 +52,6 @@ Shell Crackers (Back Room), a first-person egg shooter with a free-for-all and a
 
 ## Skills to use
 
-Load the ones that fit the task with the Skill tool: `game-graphics` (looks), `game-performance` (frame rate, load time), `threejs-materials-lighting` and `threejs-scene-setup` (they target r187 ES modules: translate to this game's r128 global build), `fps-shooter`, `game-ai`. General skills often show Godot or Unity code; translate the idea to plain JavaScript, and where they disagree with `CLAUDE.md` or the repo's own skills, those win.
+Load the ones that fit the task with the Skill tool: `game-graphics` (looks), `game-performance` (frame rate, load time), `threejs-materials-lighting` and `threejs-scene-setup` (they show ES modules: this game loads r187 as one global `THREE`), `fps-shooter`, `game-ai`, `ai-behavior-trees-utility-ai` (its bots). General skills often show Godot or Unity code; translate the idea to plain JavaScript, and where they disagree with `CLAUDE.md` or the repo's own skills, those win.
 
 When you finish, report what you changed (files and why), how you tested it, and anything you could not do or that Arjun needs to decide.

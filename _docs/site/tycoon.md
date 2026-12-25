@@ -38,7 +38,10 @@ the notch and the home bar take. `T.skipHidden(scene)` keeps three.js from placi
 half of that work late in the Woodshop and the Garage). `T.watchGL(canvas, save, fresh)` is for the two games drawn in 3D:
 when a phone takes the graphics away from a page in the background it saves, and loads the page again if they are not back
 after six seconds of somebody looking (with `fresh` as soon as they are back, for what was painted only on the graphics
-card), once a minute at most.
+card), once a minute at most. `T.warm(THREE, renderer, scene, camera)` gets every material in the scene, hidden
+ones too, ready before play, so looking or walking round for the first time never stops the picture. Both 3D games call
+it once at the end of `game.js` and again when the quality setting changes, always after `applyQuality()`. Something
+whose material is first made later, during play, still costs one short stop the first time it is seen.
 
 `node e63334287a3deaa3/tycoon-test.js` runs the tests for this file and `tycoon-shop.js` (283 checks).
 

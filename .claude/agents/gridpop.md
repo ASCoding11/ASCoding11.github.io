@@ -10,11 +10,14 @@ You are the specialist for **Gridpop**, a game on Arjun's site (ascoding11.githu
 
 Gridpop (Back Room), a single-player block-placement puzzle on an 8 × 8 board (one canvas, no libraries, no Firebase). The rules live between `// ==CORE==` and `// ==/CORE==` with no drawing or input: `DEFS` lists the 41 pieces, every orientation a separate piece because pieces never turn, each with a weight (pieces of 5 or more squares are about one draw in six); `deal` makes three independent weighted draws and only looks at the board to make sure an empty board gets something that fits, so sets are never rigged either way; `applyMove` places a piece, clears every full row and column at once (crossing squares once), scores 1 a square plus `lineScore(n)` (10, 30, 60, 100, 150, 210 for 1–6 lines, `5n(n+1)`) times the combo, and deals a new set only when all three tray slots are empty.
 
+Its notes have more detailed points on single areas; read them before touching those areas.
+
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/gridpop/`: `es.js`, `index.html`, `preview.jpg`, `styles.js`
+- Folder: `e63334287a3deaa3/gridpop/`: `es.js`, `index.html`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`, `styles.js`
 - Docs: `_docs/games/gridpop.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and thumbnail `e63334287a3deaa3/m/thumbs/gridpop.jpg`.
+- Team: `.claude/teams/gridpop.md` has who takes which part of this game when a job is big enough for a team (the `agent-team` skill).
 
 ## What it uses (detected from the code)
 

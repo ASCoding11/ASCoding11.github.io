@@ -16,15 +16,15 @@ Starhop: a one-tap space game. Slingshot from planet to planet, chain perfect la
 
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/starhop/`: `index.html`, `preview.jpg`
+- Folder: `e63334287a3deaa3/starhop/`: `index.html`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`
 - Docs: there are no notes of its own; see `_docs/games/archived-games.md`, then the code itself.
+- Team: `.claude/teams/starhop.md` has who takes which part of this game when a job is big enough for a team (the `agent-team` skill).
 
 ## What it uses (detected from the code)
 
 - Canvas 2D / plain DOM, no 3D library
 - `../keybinds.js` rebindable controls (keep its `keybinds:<id>` storage key)
 - ads via the `AD_SLOT` pattern (leave `AD_SLOT` empty) and `/adrefresh.js`
-- daily result stored as `daily:<slug>` for the Daily Puzzles page
 
 ## Must stay true
 

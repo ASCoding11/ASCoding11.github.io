@@ -65,8 +65,8 @@ the frame loop), `missions.js` (the map), `mission.js` (no death screen), `actio
 
 **Testing:** `node e63334287a3deaa3/ironveil/tests/versus.js` with the site served on port 8765 and a local relay
 running (`AUTH_MODE=off ALLOW_INSECURE_AUTH=1 PORT=2567 node src/main.js` in the game-server repo): three browsers
-join a room, start, and check the match sizes (a 1v1 room turns a third player away), a rifle kill, a grenade, a
-rifle butt, that rounds pass your own side, coming back in, the end of the match and a second one.
+join a room, start, and check the match sizes (a 1v1 room turns a third player away), a rifle kill, a grenade, that it
+lands in one place on all three screens, a rifle butt, that rounds pass your own side, coming back in, the end of the match and a second one.
 `tests/versus-net.js` (no relay needed) checks what goes on around a match: a hidden tab, a 22-second line drop, a
 host who quits, the clock, a rematch, practice, a player away, Quick match and forged events. Without the relay,
 `RELAY=none` runs the same checks on a stand-in for the database (`tests/fakedb.js`); point `PLAYWRIGHT` and
@@ -95,6 +95,17 @@ and there is no switch for them. On the night map both sides also catch 14 times
 (`MP.fighting()`), because every soldier here counts as in combat. Below 20 frames a second you, your gun and your
 grenades catch up in further steps (`frame()` in `js/main.js`), since the match does not wait. Other players'
 footsteps are heard within 24 m unless they crouch. A typed code with nobody in the room says so.
+
+**One grenade, one place (25 December 2026):** only the throw is sent (where it left the hand and how fast), and every
+player's page works out the flight for itself and decides its own damage. The flight used to depend on the picture
+rate, so of 300 throws a quarter came to rest more than 2 m apart on two screens at 60 and 120 pictures a second, and
+the worst 6 m apart at 30 and 60, when a grenade kills within about 2 m: you could die of one you saw land elsewhere.
+Now it flies in the campaign's fixed steps (`fly()` in `js/actions.js`) and the thrower's own page flies the same
+rounded throw it sends (`MO.on('nade')` in `js/mp.js`), so it rests in the same place on every screen. What is sent has
+not changed. A page still on the old version beside a new one sees it land where the old flight puts it, until it is
+reloaded. How far a throw goes is the same on average (17 m). The practice soldiers
+aim as the campaign's do now (`lob()` in `js/enemy.js`): with the old aim the new flight cost a man standing still 60 of his
+100 instead of 27. `tests/versus.js` checks it at 60, 144 and 30 pictures a second.
 
 **Leaves by day (December 2026):** the campaign's leaves are painted for the night, nearly black inside a crown. On
 a map with the `day` mood `dayLeaves()` in `js/mp.js` makes them lighter and lets some light through, and takes most

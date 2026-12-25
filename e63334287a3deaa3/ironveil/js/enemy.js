@@ -61,9 +61,9 @@
      are straight, so every limb's rest direction is -y, which is what the two-bone solver in pose() assumes */
   const J = { hips: [0, 0.97, 0], spine: [0, 1.08, 0], chest: [0, 1.26, 0], head: [0, 1.53, 0],
     lUp: [0.2, 1.45, 0], lFo: [0.2, 1.15, 0], lHa: [0.2, 0.89, 0], rUp: [-0.2, 1.45, 0], rFo: [-0.2, 1.15, 0], rHa: [-0.2, 0.89, 0],
-    lTh: [0.105, 0.92, 0], lSh: [0.105, 0.495, 0], lFt: [0.105, 0.085, 0], rTh: [-0.105, 0.92, 0], rSh: [-0.105, 0.495, 0], rFt: [-0.105, 0.085, 0], gun: [-0.25, 1.0, 0.3] };
+    lTh: [0.105, 0.92, 0], lSh: [0.105, 0.495, 0], lFt: [0.105, 0.085, 0], rTh: [-0.105, 0.92, 0], rSh: [-0.105, 0.495, 0], rFt: [-0.105, 0.085, 0], gun: [-0.25, 1.0, 0.3], work: [-0.25, 1.0, 0.3] };      // (work: what moves on his weapon, the magazine or the bolt: arms.js, drill.js)
   const NAMES = Object.keys(J), PARENT = { hips: null, spine: 'hips', chest: 'spine', head: 'chest', lUp: 'chest', lFo: 'lUp', lHa: 'lFo', rUp: 'chest', rFo: 'rUp', rHa: 'rFo',
-    lTh: 'hips', lSh: 'lTh', lFt: 'lSh', rTh: 'hips', rSh: 'rTh', rFt: 'rSh', gun: 'chest' };
+    lTh: 'hips', lSh: 'lTh', lFt: 'lSh', rTh: 'hips', rSh: 'rTh', rFt: 'rSh', gun: 'chest', work: 'gun' };
   const BI = {}; NAMES.forEach((n, i) => { BI[n] = i; });
   const ARM = [0.3, 0.26], LEG = [0.425, 0.41];
   /* how each weapon is held, in the weapon's own frame (origin at the right hand's grip, +z towards the muzzle):
@@ -176,7 +176,7 @@
         on(n + 'Sh'); if (!lo) for (const [y, r] of [[0.2, 0.077], [0.26, 0.087], [0.32, 0.096], [0.38, 0.093], [0.43, 0.093]]) { b.add(new THREE.SphereGeometry(0.0065, 6, 4), HD, MO.xf(x + s * r, y, -0.004), MO.gear.col(HD, 0x3a342c)); raw(HD); BD.cord(b, HD, [[x + s * (r + 0.004), y, -0.004], [x + s * (r - 0.001), y + 0.018, -0.026]], 0.0022, MO.gear.col(HD, 0x2a2622), 4); } } }
     // --- weapon, built around its grip (the gun bone's origin). Its grips are dark bakelite and its sling webbing (the kit's
     //     hard and nylon materials, so the figure needs no leather of its own)
-    on('gun'); const g = J.gun, AC = { b: b, g: g, lo: lo }, SL = { mat: NY, col: MO.gear.col(NY, 0x2c2d29) };      // (what each looks like: arms.js)
+    on('gun'); const g = J.gun, AC = { b: b, g: g, lo: lo, part: (w) => on(w ? 'work' : 'gun') }, SL = { mat: NY, col: MO.gear.col(NY, 0x2c2d29) };      // (what each looks like: arms.js)
     if (kind === 's') MO.arms.smg(AC, { grip: { mat: HD, col: MO.gear.col(HD, 0x2a2420) } });
     else if (!C) { MO.arms.rifle(AC, { semi: kind === 'f', sling: SL });
       if (WK && K.side === 'e') for (const [z, y, l, w, h] of [[0.29, 0.018, 0.05, 0.026, 0.044], [0.5, 0.018, 0.07, 0.026, 0.044], [-0.2, -0.024, 0.08, 0.025, 0.053]])      // winter: white tape wound round the fore-end and the butt
@@ -189,7 +189,7 @@
     //     what gear.js marks raw (the head and its kit, built at their finished size). A bevelled box's plain stand-in for the
     //     shadow (S) is widened with it.
     const AX = { lHa: J.lUp[0], rHa: J.rUp[0] }, KX = { hips: 1.05, spine: 1.0, chest: 0.95, lHa: 1.12, rHa: 1.12 }, KZ = { hips: 1.17, spine: 1.18, chest: 1.2 };
-    for (const mat in b.b) for (const q of b.b[mat]) { const nm = NAMES[q.bone]; if (nm === 'gun' || q.raw) continue; const ax = AX[nm] || 0, trunk = nm === 'chest' || nm === 'spine';
+    for (const mat in b.b) for (const q of b.b[mat]) { const nm = NAMES[q.bone]; if (nm === 'gun' || nm === 'work' || q.raw) continue; const ax = AX[nm] || 0, trunk = nm === 'chest' || nm === 'spine';
       for (let i = 0; i < q.P.length; i += 3) { let fx = KX[nm] || 1, fz = KZ[nm] || fx; if (nm === 'head') { if (q.P[i + 1] > 1.615) continue; fx = fz = 1.17; }
         q.P[i] = ax + (q.P[i] - ax) * fx; q.P[i + 2] *= fz;
         const nx = q.N[i] / fx, nz = q.N[i + 2] / fz, l = Math.hypot(nx, q.N[i + 1], nz) || 1; q.N[i] = nx / l; q.N[i + 1] /= l; q.N[i + 2] = nz / l;
@@ -385,15 +385,16 @@
       if (tot >= T.down.at && this.downT < 0 && !this.hold && this.perch === undefined) { this.downT = 0; this.path = null; this.cover = null; this.nade = 0; this.svx = this.svz = 0; MO.audio && MO.audio.play('cloth', { x: this.x, y: 0.5, z: this.z, vol: 1 }); }
     }
     /* a grenade at a place 9 to 26 m off where you still are, if nothing is in the way of the throw. It is thrown at the floor you stand on
-       (until 24 December 2026 at the ground under it, so on The Battery's roof none could ever reach you; Warzone's practice soldiers still do). True: he let it go */
+       (until 24 December 2026 at the ground under it, so on The Battery's roof none could ever reach you). True: he let it go */
     lob(tx, tz) {
       const P = MO.player; let td = Math.hypot(tx - this.x, tz - this.z); if (!(td > 9 && td < 26 && Math.hypot(P.pos.x - tx, P.pos.z - tz) < 4.5)) return false;
-      if (!MO.mp) { const a = Math.random() * 6.283, r = 1.5 * Math.sqrt(Math.random()), dx = tx - this.x, dz = tz - this.z;      // two metres long and not exact: a grenade rolls about two more, and you should be able to get away from it
-        tx += dx / td * 2 + Math.cos(a) * r; tz += dz / td * 2 + Math.sin(a) * r; td = Math.hypot(tx - this.x, tz - this.z); }
-      const T = MO.clamp(td / 11, 1.0, 1.9), y0 = this.y + 1.6, vx = (tx - this.x) / T, vy = ((MO.mp ? 0 : MO.phys.floor(tx, P.pos.y, tz, 0.2)) + 0.2 - y0) / T + 4.9 * T, vz = (tz - this.z) / T;
+      const a = Math.random() * 6.283, r = 1.5 * Math.sqrt(Math.random()), dx = tx - this.x, dz = tz - this.z;      // two metres long and not exact: a grenade rolls about two more, and you should be able to get away from it
+      tx += dx / td * 2 + Math.cos(a) * r; tz += dz / td * 2 + Math.sin(a) * r; td = Math.hypot(tx - this.x, tz - this.z);
+      const T = MO.clamp(td / 11, 1.0, 1.9), y0 = this.y + 1.6, vx = (tx - this.x) / T, vy = (MO.phys.floor(tx, P.pos.y, tz, 0.2) + 0.2 - y0) / T + 4.9 * T, vz = (tz - this.z) / T;
       let ax = this.x, ay = y0, az = this.z;        // (a house, a high wall): follow the arc in eight steps
       for (let k = 1; k <= 7; k++) { const t = T * k / 8, bx = this.x + vx * t, by = y0 + vy * t - 4.9 * t * t, bz = this.z + vz * t, l = Math.hypot(bx - ax, by - ay, bz - az);
         if (MO.phys.ray(ax, ay, az, (bx - ax) / l, (by - ay) / l, (bz - az) / l, l, hit, true)) { this.noLosT = 0.8; this.windT = 0; return false; } ax = bx; ay = by; az = bz; }        // try again in a moment, from wherever he is by then
+      if (MO.drill && MO.drill.busy(this)) return false;      // (both hands full: drill.js)
       if (MO.jobs && !MO.jobs.wind(this)) return false;        // he is holding it up (jobs.js)
       if (!MO.actions.launch(this.x, y0, this.z, vx, vy, vz, 3.4, true)) return false;
       this.nade--; EN.nadeAt = MO.time + (13 + Math.random() * 9) / (MO.diffK || 1); this.flinch = 0.6; MO.audio && MO.audio.play('cloth', { x: this.x, y: 1.5, z: this.z, vol: 1 }); return true;
@@ -485,6 +486,8 @@
       if (mk && mk.alive && this.state === 'combat' && !(this.onto > MO.time && !this.los) && !this.wantDuck && !(this.downT >= 0 && this.downT <= 1.1)) { md = Math.hypot(mk.x - this.x, mk.z - this.z); if (this.los && P.alive && !this.mkPick && md >= d * T.mate.near) mk = null; } else mk = null;
       const stand = !!mk && !this.los && !this.climb;       // (he was on his way to where he last saw you: he stops to fire, and keeps his route for afterwards; a man sent up a stair to you keeps going)
       if (mk) { wantAim = true; face = Math.atan2(mk.x - this.x, mk.z - this.z); }
+      // --- his magazine is empty: he reloads, on one knee if he is not on his way somewhere (drill.js)
+      if (MO.drill && MO.drill.tick(this)) { wantAim = false; if ((!this.path || stand) && this.perch === undefined && this.downT < 0) { this.wantCrouch = true; if (this.cover) this.wantDuck = true; } }
       // --- walk the path
       let sp = 0; const ox = this.x, oz = this.z;
       if (stand) { /* stays where he is */ }
@@ -568,7 +571,7 @@
         if (far < 120) { const tag = hit.box ? hit.box.tag : MO.ground.at(hit.x, hit.z).kind; MO.fx.impact(hit.x, hit.y, hit.z, hit.nx, hit.ny, hit.nz, tag); A && A.play(tag === 'metal' ? 'hit_metal' : tag === 'wood' ? 'hit_wood' : tag === 'stone' ? 'hit_stone' : 'hit_dirt', { x: hit.x, y: hit.y, z: hit.z, vol: 0.6 }); }
         if (far > l - 1) A && A.play('whiz', { x: hx, y: hy, z: hz, vol: 0.8 }); }
       A && A.play(this.mg || this.kind === 's' ? 'shot_smg_enemy' : 'shot_enemy', { x: mx, y: my, z: mz, vol: 1, pitch: this.mg ? 0.8 : 1 });
-      MO.fx.light(mx, my, mz, [1, 0.62, 0.3], 7, 14, 0.07); MO.fx.add.add({ x: mx + dx * 0.25, y: my + dy * 0.25, z: mz + dz * 0.25, life: 0.05, size: 0.45, r: 6, g: 3.4, b: 1.2, a: 1 }); this.flinch = 0.35;
+      MO.fx.light(mx, my, mz, [1, 0.62, 0.3], 7, 14, 0.07); MO.fx.add.add({ x: mx + dx * 0.25, y: my + dy * 0.25, z: mz + dz * 0.25, life: 0.05, size: 0.45, r: 6, g: 3.4, b: 1.2, a: 1 }); this.flinch = 0.35; if (MO.drill) MO.drill.fired(this);
     }
     /* he fires from outside your view: what that leaves of his chance to hit (T.unseen), and the mark at the edge of the picture that says from where */
     fromUnseen() {
@@ -595,7 +598,7 @@
         if (far < 120) { const tag = hit.box ? hit.box.tag : MO.ground.at(hit.x, hit.z).kind; MO.fx.impact(hit.x, hit.y, hit.z, hit.nx, hit.ny, hit.nz, tag); A && A.play(tag === 'metal' ? 'hit_metal' : tag === 'wood' ? 'hit_wood' : tag === 'stone' ? 'hit_stone' : 'hit_dirt', { x: hit.x, y: hit.y, z: hit.z, vol: 0.6 }); } }
       if (F.shotAt) F.shotAt(this);
       A && A.play(this.mg || this.kind === 's' ? 'shot_smg_enemy' : 'shot_enemy', { x: mx, y: my, z: mz, vol: 1, pitch: this.mg ? 0.8 : 1 });
-      MO.fx.light(mx, my, mz, [1, 0.62, 0.3], 7, 14, 0.07); MO.fx.add.add({ x: mx + dx * 0.25, y: my + dy * 0.25, z: mz + dz * 0.25, life: 0.05, size: 0.45, r: 6, g: 3.4, b: 1.2, a: 1 }); this.flinch = 0.35;
+      MO.fx.light(mx, my, mz, [1, 0.62, 0.3], 7, 14, 0.07); MO.fx.add.add({ x: mx + dx * 0.25, y: my + dy * 0.25, z: mz + dz * 0.25, life: 0.05, size: 0.45, r: 6, g: 3.4, b: 1.2, a: 1 }); this.flinch = 0.35; if (MO.drill) MO.drill.fired(this);
     }
     /* which of his three figures is drawn: the plain one once he is small on the screen (figFine metres from the camera, further
        when it is zoomed in) and the thinned one beyond figThin, where a pixel covers more than its corners were moved, with a little between going and coming back so he never flickers from one to the other. close: always
@@ -645,8 +648,9 @@
       const b = this.b, g = this.group, PP = MO.player.pos; g.position.set(this.x, this.y, this.z);
       this.sh.visible = Math.abs(this.x - PP.x) < MO.R.Q.figShadow && Math.abs(this.z - PP.z) < MO.R.Q.figShadow;      // he casts a shadow only when near you
       this.detail();
-      if (!this.alive) { if (!this.rag) this.rag = MO.rag.make(this, this.kill); MO.rag.update(this.rag, this, dt); return; }
+      if (!this.alive) { if (this.dr) MO.drill.end(this); if (!this.rag) this.rag = MO.rag.make(this, this.kill); MO.rag.update(this.rag, this, dt); return; }
       g.rotation.set(0, this.h, 0); dt = MO.clamp(dt || 0.016, 1e-4, 0.1);
+      const dr = this.dr ? MO.drill.step(this, dt) : null;      // (working his bolt, or reloading)
       const K = GS[this.kind] || GS.r, L = MO.lerp, sat = MO.sat, sm = MO.smooth, TAU = PI * 2, R = this.rx;
       // --- how he really moves (a hit's shove too): his speed and its direction in his own frame, and the stride's clock
       const G = this.gt || (this.gt = newGait()), W0 = WALK, ch = Math.cos(this.h), sh = Math.sin(this.h), fresh = !(Math.abs(this.x - G.px) + Math.abs(this.z - G.pz) < 1.2);      // (fresh: his first picture, or he was put somewhere else)
@@ -683,7 +687,7 @@
         chP = L(chP + 0.25 * bk, 0.18 + 0.1 * aim, sit); chY = L(chY, -0.12 * aim, sit); chR = L(chR, 0, sit);
         hX = L(hX, 0, sit); hY = L(hY - 0.32 * bk, 0.2, sit); hZ = L(hZ, -0.06, sit); }
       const look = Math.sin(MO.time * 0.6 + this.ph0) * 0.35 * idle;
-      const hdP = -(hpP + spP + chP) + 0.06 + 0.27 * aim - 0.08 * runK + 0.05 * f + 0.5 * dk, hdY = -(hpY + spY + chY) + look - 0.04 * aim, hdR = -(hpR + spR + chR) + 0.2 * aim;
+      const hdP = -(hpP + spP + chP) + 0.06 + 0.27 * aim - 0.08 * runK + 0.05 * f + 0.5 * dk + (dr ? 0.3 * dr.K.down * dr.env : 0), hdY = -(hpY + spY + chY) + look - 0.04 * aim, hdR = -(hpR + spR + chR) + 0.2 * aim;
       // --- what a hit does (react()): the trunk knocked about, the head going with it and lagging, the hips dropped as a knee gives
       const rP = MO.clamp(R[0], -0.7, 0.8), rR = MO.clamp(R[1], -0.6, 0.6), rY = MO.clamp(R[2], -0.7, 0.7), drop = MO.clamp(R[10], -0.05, 0.3);
       const low = this.feet(dt, { G: G, spd: spd, Lc: Lc, beta: beta, betaH: betaH, lp: lp, ls: ls, fk: fk, runK: runK, sprK: sprK, hipT: hpY, hX: hX, hZ: hZ, slow: slow, fresh: fresh || sit > 0, ch: ch, sh: sh }), hy = Math.min(hY - drop, L(low, 9, sit));
@@ -703,6 +707,7 @@
         const B = _v[1].fromArray(K.pocket).applyMatrix4(Mc), aq = qE(_q[3], -this.pitch - 0.2 * f + R[8], R[9], 0), ap = _v[2].fromArray(K.butt).applyQuaternion(aq);
         ap.subVectors(B, ap); gp.lerp(ap, aim); gq.slerp(aq, aim);
       }
+      if (dr) MO.drill.gun(dr, gp, gq, hy, this.duck);
       _m[3].compose(gp, gq, ONE); _m[4].multiplyMatrices(iMc, _m[3]).decompose(b.gun.position, b.gun.quaternion, _v[3]);
       // --- legs: to where feet() has put the ankles; the knee points between the foot and the hips. Sitting, the good leg is drawn up and the
       //     hurt one out straight, its toe up.
@@ -729,7 +734,8 @@
       else for (const s of [-1, 1]) {
         const up = s > 0 ? b.lUp : b.rUp, lo = s > 0 ? b.lFo : b.rFo, ha = s > 0 ? b.lHa : b.rHa, hold = s > 0 ? K.lh : K.rh, he = s > 0 ? K.lhE : K.rhE;
         const qh = _q[4].copy(gq).multiply(qE(_q[5], he[0], he[1], he[2], 'XYZ'));
-        const W = _v[4].fromArray(hold).applyQuaternion(gq).add(gp).sub(_v[5].set(-s * HOLE[0], HOLE[1], HOLE[2]).applyQuaternion(qh)).applyMatrix4(iMc);
+        const W = _v[4].fromArray(hold).applyQuaternion(gq).add(gp); if (dr) MO.drill.hand(this, dr, s, W, qh, gp, gq, Mh);
+        W.sub(_v[5].set(-s * HOLE[0], HOLE[1], HOLE[2]).applyQuaternion(qh)).applyMatrix4(iMc);
         const E = K.elb[s > 0 ? 0 : 1], pole = s > 0 ? _v[6].set(L(0.6, E[0], aim), L(-1, E[1], aim), L(-0.35, E[2], aim)) : _v[6].set(L(-0.7, E[0], aim), L(-1, E[1], aim), L(-0.5, E[2], aim));
         const cl = s === ls ? this.clutch * (1 - aim) : 0;
         if (cl > 0.001) { const th = s > 0 ? b.lTh : b.rTh;      // the front of the hurt thigh, a third of the way down: from the hips' frame to his own, then the chest's

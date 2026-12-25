@@ -1,6 +1,6 @@
 {
 const $ = id => document.getElementById(id), LS = { get: k => { try { return JSON.parse(localStorage.getItem('hw:' + k)); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem('hw:' + k, JSON.stringify(v)); return true; } catch { return false; } } };
-const ALL = [...'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,!?\'"-:;()&@'];
+const ALL = [...'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,!?\'"-:;()&@$%+=/*#'];
 const PROMPT = {
   sheet: 'a b c d e f g h i j k l m\nn o p q r s t u v w x y z\nA B C D E F G H I J K L M\nN O P Q R S T U V W X Y Z\n0 1 2 3 4 5 6 7 8 9\n. , ! ? \' " - : ; ( ) & @',
   lines: 'the quick brown fox jumps\nover the lazy dog while\nsix big wizards quietly\nmix hazy plum jam',
@@ -18,8 +18,13 @@ let tt; const toast = m => { $('toast').textContent = m; $('toast').hidden = fal
 // ---------- letters ----------
 const same = { '’': "'", '‘': "'", '“': '"', '”': '"', '–': '-', '—': '-', '…': '.' };
 const flip = c => c === c.toLowerCase() ? c.toUpperCase() : c.toLowerCase();
-function find(c) { // own letter first, then its other case, then the sample
-  c = same[c] || c; const base = c.normalize('NFD')[0];
+let nib = 55; // how thick the drawn symbols are, set by refresh() to match the letters
+function find(c) { // the student's own character, then one made from their letters (marks.js), then the nearest letter
+  c = c.normalize('NFC'); if (hand[c]?.length) return { list: hand[c], own: true, exact: true };
+  return Marks.make(c, plain, nib) || plain(c);
+}
+function plain(c) { // own letter first, then its other case, then the sample
+  c = same[c] || c; const base = [...c.normalize('NFD')][0];
   for (const k of [c, base, flip(base)]) if (hand[k]?.length) return { list: hand[k], own: true, exact: k === c };
   for (const k of [c, base]) if (SAMPLE[k]) return { list: SAMPLE[k], own: false };
   return null;
@@ -27,6 +32,8 @@ function find(c) { // own letter first, then its other case, then the sample
 const paths = new WeakMap(), pathOf = g => { let p = paths.get(g); if (!p) paths.set(g, p = Vision.path(g)); return p; };
 // Tails that swing left under the line (g, j, y) should not push the letter away from its neighbour
 const tails = new WeakMap(), tail = g => { let v = tails.get(g); if (v === undefined) { v = 1e9; for (const c of g.c) for (let i = 0; i < c.length; i += 2) if (c[i + 1] <= -40) v = Math.min(v, c[i]); v = v > 1e8 ? 0 : Math.min(v, 260, g.w * .6); tails.set(g, v); } return v; };
+const cut = window.Intl?.Segmenter && new Intl.Segmenter(undefined, { granularity: 'grapheme' }); // an accent or a joined emoji stays one character
+const split = s => /^[\x20-\x7e]*$/.test(s) || !cut ? [...s] : [...cut.segment(s)].map(p => p.segment), UNSEEN = /^[\p{Cf}\p{Cc}\p{M}]+$/u;
 const hash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); h ^= h >>> 15; h = Math.imul(h, 2246822519); return (h ^ h >>> 13) >>> 0; };
 const svg = (g, cls = '') => `<svg viewBox="${-Math.max(0, 620 - g.w) / 2 - 90} -880 ${Math.max(620, g.w) + 180} 1420" class="${cls}" aria-hidden="true"><path fill="currentColor" d="${Vision.outline(g)}"/></svg>`;
 function lineSvg(rows, em = 1100) { // rows of text as one drawing
@@ -38,7 +45,7 @@ function lineSvg(rows, em = 1100) { // rows of text as one drawing
 let L = { items: [], lines: [], pages: 1 };
 function layout() {
   const [W, H, M] = SIZES[doc.page], s = doc.size / 1000, pitch = Math.max(14, doc.size * doc.line / 100), gap = doc.gap, max = W - M * (doc.paper === 'legal' ? 2.3 : 2), left = doc.paper === 'legal' ? M * 1.3 : M;
-  const per = Math.max(1, Math.floor((H - M * 1.7) / pitch)), items = [], lines = [], seen = {}, miss = new Set(); let used = false, last = {};
+  const per = Math.max(1, Math.floor((H - M * 1.7) / pitch)), items = [], lines = [], seen = {}, miss = new Set(), none = new Set(); let used = false, last = {};
   let ln, x;
   const open = i => { const n = lines.length; ln = { page: Math.floor(n / per), y: M + pitch * (n % per + 1), at: [[i, left]] }; lines.push(ln); x = 0; };
   let i = 0; open(0);
@@ -46,11 +53,12 @@ function layout() {
     if (i) open(i);
     for (const tok of para.match(/\s+|\S+/g) || []) {
       if (/\s/.test(tok[0])) { for (const c of tok) { i += c.length; x += (c === '\t' ? 4 : 1) * (270 + gap * .5) * s; ln.at.push([i, left + Math.min(x, max)]); } continue; }
-      const nth = seen[tok] = (seen[tok] || 0) + 1, chars = [...tok], ps = [];
+      const nth = seen[tok] = (seen[tok] || 0) + 1, chars = split(tok), ps = [];
       for (let k = 0; k < chars.length;) {
         let n = 1, f = null;
         for (let m = Math.min(4, chars.length - k); m > 1; m--) { const j = chars.slice(k, k + m).join(''); if (hand[j]?.length) { n = m; f = { list: hand[j], own: true, exact: true }; break; } }
-        const c = chars.slice(k, k + n).join(''); f ||= find(c); if (n === 1 && !(f?.own && f.exact)) miss.add(same[c] || c);
+        const c = chars.slice(k, k + n).join(''); if (!f && UNSEEN.test(c)) { ps.push({ g: null, h: 0, n: c.length, w: 0 }); k += n; continue; }
+        f ||= find(c); if (!f) none.add(c); else if (n === 1 && !(f.own && f.exact)) miss.add(f.need || same[c] || c);
         if (f?.own) used = true;
         const h = hash(tok + nth + '/' + k); let g = null;
         if (f) { let v = h % f.list.length; if (f.list.length > 1 && last[c] === v) v = (v + 1) % f.list.length; last[c] = v; g = f.list[v]; }
@@ -66,7 +74,8 @@ function layout() {
     }
     i++;
   }
-  L = { items, lines, pages: ln.page + 1, W, H, M, pitch, per, miss: [...miss].filter(c => c.trim()), used };
+  const by = Array.from({ length: ln.page + 1 }, () => []); for (const t of items) by[t.page].push(t);
+  L = { items, by, lines, pages: ln.page + 1, W, H, M, pitch, per, miss: [...miss].filter(c => c.trim()), none: [...none], used };
 }
 function sheet(x, pg, bg = true) { // draws one page in page units
   const { W, H, M, pitch, per } = L, P = doc.paper;
@@ -81,7 +90,7 @@ function sheet(x, pg, bg = true) { // draws one page in page units
     if (P === 'legal') { x.strokeStyle = '#d9696b'; x.beginPath(); x.moveTo(M, 0); x.lineTo(M, H); x.moveTo(M + 4, 0); x.lineTo(M + 4, H); x.stroke(); }
   }
   x.fillStyle = INKS[doc.ink] || INKS.Blue;
-  for (const t of L.items) if (t.page === pg) { x.save(); x.translate(t.x, t.y); x.rotate(t.a); x.scale(t.s, t.s); x.fill(pathOf(t.g)); x.restore(); }
+  for (const t of L.by[pg]) { x.save(); x.translate(t.x, t.y); x.rotate(t.a); x.scale(t.s, t.s); x.fill(pathOf(t.g)); x.restore(); }
 }
 const text = $('text'), pagesEl = $('pages');
 function draw() {
@@ -90,9 +99,26 @@ function draw() {
   while (ps.length < L.pages) { const d = document.createElement('div'); d.className = 'page'; d.innerHTML = '<canvas></canvas><div></div>'; pagesEl.append(d); ps.push(d); }
   while (ps.length > L.pages) ps.pop().remove();
   const k = Math.min(3, Math.max(1, (pagesEl.clientWidth || 800) / L.W * (devicePixelRatio || 1)));
-  ps.forEach((p, i) => { const c = p.firstChild, w = Math.round(L.W * k), h = Math.round(L.H * k); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } const x = c.getContext('2d'); x.setTransform(k, 0, 0, k, 0, 0); sheet(x, i); });
-  caret(); banner();
+  setup = [doc.page, doc.paper, doc.ink, doc.size, doc.line, k].join();
+  paint(); caret(); banner(); clearTimeout(later); later = setTimeout(rest, 300);
 }
+// A page is painted again only when something on it changed: the pages in view at once, the others when typing pauses.
+let setup = '', later = 0; const done = new WeakMap();
+const fresh = (p, i) => { const d = done.get(p), n = L.by[i]; return d && d.setup === setup && d.n.length === n.length && d.n.every((o, j) => { const t = n[j]; return o === t || o.g === t.g && o.x === t.x && o.y === t.y && o.s === t.s && o.a === t.a; }); };
+function paint(max = 0) { // max: paint this many pages wherever they are
+  if (!L || !pagesEl.clientWidth) return 0;
+  const k = +setup.split(',').pop(); let left = 0;
+  [...pagesEl.querySelectorAll('.page')].forEach((p, i) => {
+    if (!L.by[i] || fresh(p, i)) return;
+    const r = p.getBoundingClientRect(); if ((r.bottom < -400 || r.top > innerHeight + 400) && max-- <= 0) { left++; return; }
+    const c = p.firstChild, w = Math.round(L.W * k), h = Math.round(L.H * k); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+    const x = c.getContext('2d'); x.setTransform(k, 0, 0, k, 0, 0); sheet(x, i); done.set(p, { setup, n: L.by[i] });
+  });
+  return left;
+}
+function rest() { if (paint(1)) later = setTimeout(rest, 20); }
+let rolling = 0; addEventListener('scroll', () => { rolling ||= requestAnimationFrame(() => { rolling = 0; paint(); }); }, { passive: true });
+addEventListener('beforeprint', () => paint(1e9));
 const lineOf = i => { let n = 0; L.lines.forEach((l, k) => { if (l.at[0][0] <= i) n = k; }); return n; };
 const xOf = (l, i) => { let x = l.at[0][1]; for (const [j, X] of l.at) if (j <= i) x = X; return x; };
 function caret(show) {
@@ -132,9 +158,10 @@ $('plain').onclick = () => { const on = pagesEl.classList.toggle('plain'); $('pl
 
 function banner() {
   const n = ALL.filter(c => hand[c]?.length).length, m = L.miss.filter(c => ALL.includes(c)), b = $('banner');
-  if (!n) { b.hidden = false; $('bannertext').textContent = 'This is sample handwriting. Add a photo of yours and the page changes to match.'; $('add1').textContent = 'Add my handwriting'; }
-  else if (m.length) { b.hidden = false; $('bannertext').textContent = `Not in your handwriting yet: ${m.slice(0, 14).join(' ')}${m.length > 14 ? ' and more' : ''}`; $('add1').textContent = 'Add them'; }
-  else b.hidden = true;
+  const some = l => l.slice(0, 14).join(' ') + (l.length > 14 ? ' and more' : ''), gap = L.none.length ? `Left blank, because there is no handwriting for: ${some(L.none)}` : '';
+  const say = n ? m.length ? `Not in your handwriting yet: ${some(m)}` : '' : 'This is sample handwriting. Add a photo of yours and the page changes to match.';
+  b.hidden = !say && !gap; $('add1').hidden = !say; $('add1').textContent = n ? 'Add them' : 'Add my handwriting';
+  $('bannertext').textContent = [say, gap].filter(Boolean).join(say && !say.endsWith('.') ? '. ' : ' ');
 }
 $('inks').innerHTML = Object.entries(INKS).map(([n, c]) => `<button data-ink="${n}" aria-label="${n} ink" title="${n}" style="background:${c}"></button>`).join('');
 function controls() { for (const k of ['page', 'paper', 'size', 'gap', 'line', 'wob']) $(k).value = doc[k]; document.querySelectorAll('[data-ink]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ink === doc.ink)); if (text.value !== doc.text) text.value = doc.text; }
@@ -173,7 +200,7 @@ function pdf() {
     if (P === 'dots') { s += col('#b3b8c4') + ' rg\n'; for (let y = oy; y < H; y += g) for (let x = g; x < W; x += g) s += `${n(x - 1)} ${n(y - 1)} 2 2 re f\n`; }
     if (P === 'legal') { s += col('#d9696b') + ' RG\n'; ln(M, 0, M, H); ln(M + 4, 0, M + 4, H); }
     s += col(INKS[doc.ink] || INKS.Blue) + ' rg\n';
-    for (const t of L.items) if (t.page === pg) { const c = Math.cos(t.a) * t.s, q = Math.sin(t.a) * t.s; s += `q ${c.toFixed(5)} ${q.toFixed(5)} ${(-q).toFixed(5)} ${c.toFixed(5)} ${n(t.x)} ${n(t.y)} cm /G${ids.get(t.g)} Do Q\n`; }
+    for (const t of L.by[pg]) { const c = Math.cos(t.a) * t.s, q = Math.sin(t.a) * t.s; s += `q ${c.toFixed(5)} ${q.toFixed(5)} ${(-q).toFixed(5)} ${c.toFixed(5)} ${n(t.x)} ${n(t.y)} cm /G${ids.get(t.g)} Do Q\n`; }
     const body = stream('', s); kids.push(add(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${W * .75} ${H * .75}]/Resources ${res} 0 R/Contents ${body} 0 R>>`));
   }
   objs[1] = `<</Type/Pages/Count ${kids.length}/Kids[${kids.map(k => k + ' 0 R').join(' ')}]>>`;
@@ -186,13 +213,17 @@ const lib = () => window.opentype ? Promise.resolve() : new Promise((ok, no) => 
 function font() {
   const mkp = g => { const p = new opentype.Path(); for (const c of g.c) { const m = c.length / 2, X = i => c[(i % m) * 2] + 35 - tail(g), Y = i => -c[(i % m) * 2 + 1]; p.moveTo((X(0) + X(1)) / 2, (Y(0) + Y(1)) / 2); for (let i = 1; i <= m; i++) p.quadraticCurveTo(X(i), Y(i), (X(i) + X(i + 1)) / 2, (Y(i) + Y(i + 1)) / 2); p.close(); } return p; };
   const gl = [new opentype.Glyph({ name: '.notdef', unicode: 0, advanceWidth: 400, path: new opentype.Path() }), new opentype.Glyph({ name: 'space', unicode: 32, advanceWidth: 300, path: new opentype.Path() })];
-  Object.keys(hand).filter(k => [...k].length === 1 && hand[k].length).sort((a, b) => a.codePointAt(0) - b.codePointAt(0)).forEach(k => { const g = hand[k][0], u = k.codePointAt(0), G = new opentype.Glyph({ name: 'uni' + u.toString(16).toUpperCase().padStart(4, '0'), unicode: u, advanceWidth: g.w - tail(g) + 70, path: mkp(g) }); const curly = { "'": [0x2019, 0x2018], '"': [0x201d, 0x201c], '-': [0x2013] }[k]; if (curly) curly.forEach(c => G.addUnicode(c)); gl.push(G); });
+  const all = {}; for (const k of Marks.FONT) { const f = Marks.make(k, plain, nib); if (f?.own && f.exact) all[k] = f.list[0]; } // accents and joins made from their letters
+  for (const k in hand) if ([...k].length === 1 && hand[k].length) all[k] = hand[k][0];
+  Object.keys(all).sort((a, b) => a.codePointAt(0) - b.codePointAt(0)).forEach(k => { const g = all[k], u = k.codePointAt(0), G = new opentype.Glyph({ name: 'uni' + u.toString(16).toUpperCase().padStart(4, '0'), unicode: u, advanceWidth: g.w - tail(g) + 70, path: mkp(g) }); const curly = { "'": [0x2019, 0x2018], '"': [0x201d, 0x201c] }[k]; if (curly) curly.forEach(c => G.addUnicode(c)); gl.push(G); });
   return new opentype.Font({ familyName: 'My Handwriting', styleName: 'Regular', unitsPerEm: 1000, ascender: 850, descender: -350, glyphs: gl }).toArrayBuffer();
 }
 $('s-font').onclick = async () => { if (!Object.keys(hand).length) { show('letters'); return toast('Add your handwriting first, then save it as a font.'); } try { await lib(); save('My Handwriting.otf', font()); } catch (e) { console.error(e); toast('The font could not be made.'); } };
 
 // ---------- my letters ----------
 function refresh() {
+  const mine = ALL.slice(0, 26).filter(c => hand[c]?.length).slice(0, 12), wide = (mine.length ? mine.map(c => hand[c][0]) : [...'aeinorst'].map(c => SAMPLE[c][0])).map(Marks.pen).sort((a, b) => a - b);
+  nib = wide[wide.length >> 1];
   $('title').innerHTML = lineSvg(['Type in your handwriting'], 1150);
   const own = ALL.filter(c => hand[c]?.length), more = Object.keys(hand).filter(k => hand[k].length && !ALL.includes(k));
   $('have').textContent = own.length ? `You have ${own.length} of ${ALL.length} characters` : 'No letters yet';

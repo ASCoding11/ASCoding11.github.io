@@ -479,6 +479,7 @@
       var g = v.g; g.position.copy(v.pos); g.rotation.set(v.pitch, v.yaw, v.roll, 'YXZ'); V.lay(v);
       v.spinA += v.v * dt / (v.ty.wheelR || 1);
       for (var k = 0; k < g.userData.wheels.length; k++) { var w = g.userData.wheels[k]; w.spin.rotation.x = v.spinA; if (w.front) w.piv.rotation.y = v.steer; }
+      if (v.lod === 0 && dt > 0) RP.Cars.spinBlur(g, v.type, v.v);
       if (g.userData.wheel) g.userData.wheel.rotation.z = -v.steer * 2.2;
       // lamps on while somebody drives it; the brake lamps when it slows (held a moment, so they don't flicker)
       if (v.lod === 0 && dt > 0) { var sp1 = Math.abs(v.v); if (sp1 < (v.sp0 || 0) - 1.6 * dt - 1e-4) v.brT = 0.22; else v.brT = Math.max(0, (v.brT || 0) - dt); v.sp0 = sp1; RP.Cars.lamps(g, !v.dead && (v.driver || v.traffic || v.crew), !v.dead && v.brT > 0); }

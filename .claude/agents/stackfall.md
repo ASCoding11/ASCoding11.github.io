@@ -8,13 +8,16 @@ You are the specialist for **Stackfall**, a game on Arjun's site (ascoding11.git
 
 ## What it is
 
-Stackfall (Back Room), a single-player falling-block puzzle with two modes on one page (Canvas 2D, Web Audio, no Firebase). The rules are two pure engines with no DOM in them, `Classic(opts)` and `Sand(opts)`, driven by `update(ms, softDrop)` and the move, rotate, hardDrop and holdPiece calls; the view only reads their state, and they report sounds and effects through `onEvent`. **Classic**: a 10 × 20 well plus 2 hidden rows, 7-bag randomizer (`makeBag`), SRS rotation with the published kick tables (`KICKS_UP`, one table for J/L/S/T/Z and one for I; `KICKS` is the same data converted to y-down), DAS 170 ms and ARR 50 ms, 500 ms lock delay that up to 15 moves or turns can reset (`LOCK_MS`, `MAX_RESETS`), gravity from the standard `(0.8 − (level − 1) × 0.007)^(level − 1)` s per row curve, a level every 10 lines, hold once per piece and a five-piece preview.
+Stackfall (Back Room), a single-player falling-block puzzle with two modes on one page (Canvas 2D, Web Audio, no Firebase). The rules are two pure engines with no DOM in them, `Classic(opts)` and `Sand(opts)`, driven by `update(ms, softDrop)` and the move, rotate, hardDrop and holdPiece calls; the view only reads their state, and they report sounds and effects through `onEvent`.
+
+Its notes have more detailed points on single areas; read them before touching those areas.
 
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/stackfall/`: `es.js`, `index.html`, `preview.jpg`, `styles.js`
+- Folder: `e63334287a3deaa3/stackfall/`: `es.js`, `index.html`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`, `styles.js`
 - Docs: `_docs/games/stackfall.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and thumbnail `e63334287a3deaa3/m/thumbs/stackfall.jpg`.
+- Team: `.claude/teams/stackfall.md` has who takes which part of this game when a job is big enough for a team (the `agent-team` skill).
 
 ## What it uses (detected from the code)
 

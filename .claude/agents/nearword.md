@@ -8,19 +8,23 @@ You are the specialist for **Nearword**, a game on Arjun's site (ascoding11.gith
 
 ## What it is
 
-Nearword (Back Room), a daily "find the secret word" game like Contexto: every guess shows its rank among all the words by closeness in meaning to the secret (the secret is #1), with a bar that is green in the top 300, yellow to 1,500 and red beyond. Unlimited guesses, hints and give up. Hooks: `add('wins')`, `max('streak')`, `min('guesses')` on a daily win. **Spanish:** the page around the game is in Spanish (`sem-data/es.js` for the shared parts, `nearword/es.js` for its own); the words are English by design, kept out of translation (`data-noi18n`) and tagged "En inglés".
+Nearword (Back Room), a daily "find the secret word" game like Contexto: every guess shows its rank among all the words by closeness in meaning to the secret (the secret is #1), with a bar that is green in the top 300, yellow to 1,500 and red beyond. Unlimited guesses, hints and give up. Hooks: `add('wins')`, `max('streak')`, `min('guesses')` on a daily win.
+
+Its notes have more detailed points on single areas; read them before touching those areas.
 
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/nearword/`: `es.js`, `index.html`, `preview.jpg`
+- Folder: `e63334287a3deaa3/nearword/`: `es.js`, `index.html`, `locker.js`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`
 - Docs: `_docs/games/nearword.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Shared files: `e63334287a3deaa3/sem-data/` (also used by warmer). A change there affects those games too, so check them as well or keep the change backwards compatible.
 - Phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and thumbnail `e63334287a3deaa3/m/thumbs/nearword.jpg`.
+- Team: `.claude/teams/nearword.md` has who takes which part of this game when a job is big enough for a team (the `agent-team` skill).
 
 ## What it uses (detected from the code)
 
 - plain DOM, no canvas engine
 - `../stats.js` for play time / Leaderboards
+- daily result stored as `daily:<slug>` for the Daily Puzzles page
 
 ## Must stay true
 
