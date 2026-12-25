@@ -349,8 +349,13 @@ body.touch #speed{right:auto;left:calc(var(--l) + 6px);bottom:auto;top:calc(var(
 #fSay{position:absolute;left:0;right:0;bottom:calc(var(--bar) + 2.4vh);display:flex;justify-content:center;opacity:0;transition:opacity .25s} #fSay.on{opacity:1}
 #fSay div{max-width:min(760px,82vw);padding:3px 14px 4px;border-radius:4px;background:rgba(8,12,22,.5);text-align:center;text-wrap:balance;font:500 clamp(16px,2.35vh,23px)/1.42 var(--f-ui);text-shadow:0 1px 2px rgba(6,9,18,.9)} #fSay b{font-weight:600;color:var(--gold);margin-right:8px}
 #fSkip{position:absolute;right:var(--r);bottom:calc((var(--bar) - 40px)/2);height:40px;padding:0 4px;border:0;background:none;color:rgba(246,241,231,.62);font:600 14px/40px var(--f-ui);display:flex;align-items:center;gap:9px;opacity:0;visibility:hidden;transition:opacity .4s,color .2s} #film.on #fSkip{opacity:1;visibility:visible;pointer-events:auto}
-#fSkip kbd{font:600 12px/1 var(--f-ui);padding:5px 8px;border-radius:5px;border:1px solid rgba(246,241,231,.34);color:inherit} #fSkip.arm,#fSkip:hover{color:var(--gold)} #fSkip.arm kbd{border-color:var(--gold)}
-@media (max-height:520px){#film{--bar:12vh} #fTitle{bottom:calc(var(--bar) + 5vh)} #fTitle small{font-size:12px} #fTitle b{font-size:44px;margin:6px 0 4px -2px} #fSay div{font-size:14.5px;padding:2px 10px 3px}}
+#fSkip kbd{font:600 12px/1 var(--f-ui);padding:5px 8px;border-radius:5px;border:1px solid rgba(246,241,231,.34);color:inherit} #fSkip:hover{color:var(--gold)}
+/* a skipped opening: the mission's name and two lines, on the dark */
+#fSlide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:var(--bar) var(--r) var(--bar) var(--l);text-align:center;opacity:0;visibility:hidden;transition:opacity .22s,visibility .22s} #fSlide.on{opacity:1;visibility:visible}
+#fSlide small{font:600 15px/1 var(--f-cond);letter-spacing:.26em;text-transform:uppercase;color:var(--gold)} #fSlide b{font:700 clamp(40px,8.5vh,84px)/1 var(--f-title);margin:12px 0 22px;font-variant-numeric:lining-nums}
+#fSlide p{margin:0 0 10px;max-width:min(680px,86vw);text-wrap:balance;font:500 clamp(17px,2.7vh,26px)/1.42 var(--f-ui)} #fSlide p+p{color:rgba(246,241,231,.78)}
+#fSlide i{position:absolute;left:0;bottom:0;width:100%;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:0 50%} #fSlide.on i{animation:fSlide var(--s,8s) linear both} @keyframes fSlide{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@media (max-height:520px){#film{--bar:12vh} #fTitle{bottom:calc(var(--bar) + 5vh)} #fTitle small{font-size:12px} #fTitle b{font-size:44px;margin:6px 0 4px -2px} #fSay div{font-size:14.5px;padding:2px 10px 3px} #fSlide small{font-size:12px} #fSlide b{font-size:38px;margin:6px 0 10px} #fSlide p{font-size:15.5px;margin-bottom:6px}}
 @media (orientation:portrait){#film{--bar:19vh;--l:22px;--r:22px} #fTitle{bottom:calc(var(--bar) + 4vh)} #fTitle b{font-size:clamp(40px,13vw,72px)} #fSay{bottom:auto;top:calc(100% - var(--bar) + 12px)} #fSay div{max-width:92vw;background:none;font-size:clamp(15px,4.1vw,20px)} #fSkip{bottom:auto;top:max(calc((var(--bar) - 46px)/2),env(safe-area-inset-top))}}   /* (held upright: the words have the lower bar to themselves, Skip is in the upper one) */
 body.touch #fSkip{height:46px;line-height:46px;padding:0 14px;font-size:15px;color:rgba(246,241,231,.8)} @media (orientation:landscape){body.touch #fSkip{bottom:max(2px,calc((var(--bar) - 46px)/2))}}
 /* a mission's film once more: a small button in the corner of its card */
@@ -422,7 +427,8 @@ if (!window.BT_LOCKED) LoadScreen.open({
 <!-- films (js/cine.js) -->
 <div id="film" data-noi18n hidden><i class="bar t"></i><i class="bar b"></i>
   <div id="fTitle"><small></small><b></b><span></span></div><div id="fSay"></div>
-  <button id="fSkip" data-no-ad-refresh><span></span><kbd></kbd></button><i id="fDark"></i>
+  <i id="fDark"></i><div id="fSlide"><small></small><b></b><p></p><p></p><i></i></div>
+  <button id="fSkip" data-no-ad-refresh><span></span><kbd></kbd></button>
 </div>
 
 <div id="btLocked" style="display:none;position:fixed;inset:0;z-index:99;place-items:center;background:#0d1220;color:#f6f1e7;font:600 18px system-ui,sans-serif;text-align:center;padding:24px"><div>Not available yet.<br><a href="/" style="color:#e8c46a;font-weight:500;font-size:15px">Back to the site</a></div></div>
