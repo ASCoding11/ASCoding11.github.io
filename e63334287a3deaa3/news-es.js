@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Thereabouts: see why a guess was refused": "Thereabouts: mira por qué se rechazó una estimación",
+    "Thereabouts": "Thereabouts",
+    "On a phone held sideways, the reason now moves into view under your guess": "Con el móvil en horizontal, el motivo ahora aparece a la vista debajo de tu estimación",
     "Asteroid Run: a level map you can read on phones": "Asteroid Run: un mapa de niveles que se lee en el móvil",
     "Asteroid Run": "Asteroid Run",
     "With the phone upright, zone names on the level map no longer cover each other or the levels.": "Con el móvil en vertical, los nombres de las zonas ya no se tapan entre sí ni tapan los niveles del mapa.",

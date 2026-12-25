@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.195.4', title: 'Thereabouts: see why a guess was refused', kind: 'fix',
+     tags: ['Thereabouts'], items: [
+      'On a phone held sideways, the reason now moves into view under your guess']},
     {date: '2026-12-24', version: '2.195.3', title: 'Asteroid Run: a level map you can read on phones', kind: 'fix',
      tags: ['Asteroid Run'], items: [
       'With the phone upright, zone names on the level map no longer cover each other or the levels.']},
