@@ -16,6 +16,8 @@
  * three parts; a reader takes the newest of each part. So two people can fill in their own parts at the same time.
  *   nico, arjun  {p: PERSON, a: {question id: that person's answer}}      qa  the questions, without the answers
  * If a part changed here was also saved by someone else since, the tab asks which to keep, and never overwrites silently.
+ * A backup file has the draft's shape and may hold only some of it ({people: {nico: {…}}}, say): "Load a backup" replaces
+ * the parts it holds and leaves the rest.
  * `firsthand:meta` = {base: {part: the saved time this browser's copy came from}, dirty: {part: 1}}.
  *
  * Nothing here publishes anything. "Download content.js" makes the file that replaces firsthand/content.js.
@@ -76,6 +78,23 @@
     if (x === 'qa') { var by = {}; D.qa.forEach(function (q) { by[q.id] = q; }); c.qa = (Array.isArray(v) ? v : []).map(function (q) { var o = by[q && q.id] || {}; return Object.assign({}, q, { nico: o.nico || '', arjun: o.arjun || '' }); }); }
     else { v = v || {}; c.people[x] = v.p; c.qa.forEach(function (q) { q[x] = (v.a || {})[q.id] || ''; }); }
     D = K.tidy(c);
+  }
+
+  // ================= A backup: only the parts it holds =================
+  function held(o) {
+    var t = K.tidy(o), none = JSON.stringify(K.tidy({}).people.nico);
+    return PARTS.filter(function (x) { return x === 'qa' ? t.qa.some(function (q) { return q.q.trim(); }) : JSON.stringify(t.people[x]) !== none; });
+  }
+  // A person's answers are in the file's question list and come in with their part. A field or answer the file doesn't
+  // have stays as it is here. The questions go first, so answers to the new ones have somewhere to go.
+  function load(o, parts) {
+    var t = K.tidy(o);
+    if (parts.indexOf('qa') >= 0) put('qa', t.qa);
+    parts.forEach(function (x) {
+      M.dirty[x] = 1; if (x === 'qa') return;
+      var a = get(x).a; t.qa.forEach(function (q, i) { if (typeof (o.qa[i] || {})[x] === 'string') a[q.id] = q[x]; });
+      put(x, { p: Object.assign({}, D.people[x], o.people[x]), a: a });
+    });
   }
 
   // ================= Keeping it: this browser as you type, the database when asked =================
@@ -299,14 +318,15 @@
     var a = el('ul', 'ch'); M.ticks = M.ticks || {}; ASK.forEach(function (x) { var li = el('li'), b = el('input'), lb = el('label', '', x[1]); b.type = 'checkbox'; b.id = 'cl-' + x[0]; lb.htmlFor = b.id; b.checked = !!M.ticks[x[0]]; b.addEventListener('change', function () { M.ticks[x[0]] = b.checked ? 1 : 0; keep(); }); li.append(b, lb); a.appendChild(li); }); c.appendChild(a);
     c.append(el('h3', '', 'Then'), (function () { var o = el('ol', 'st'); ['Download content.js below and put it in place of firsthand/content.js.', 'In firsthand/index.html, set FH_PREVIEW to false and the robots tag to index,follow, and add a canonical link.', 'Add its card to the Productivity page and the home page, an entry in sitemap.xml, a line in privacy.html, and a What’s new entry.'].forEach(function (t) { o.appendChild(el('li', '', t)); }); return o; })());
     var r = el('div', 'r'); r.style.marginTop = '14px'; r.appendChild(btn('Download content.js', function () { if (n && !confirm(n + ' things on the list aren’t done. Download it anyway?')) return; file('content.js', content(), 'text/javascript'); })); c.appendChild(r);
-    c.append(el('h3', '', 'Backup'), el('p', 'hint', 'A copy of everything typed here, essays included. Keep it somewhere private.'));
+    c.append(el('h3', '', 'Backup'), el('p', 'hint', 'A copy of everything typed here, essays included. Keep it somewhere private. Loading one replaces only the parts it holds.'));
     var r2 = el('div', 'r'), up = el('label', 'sm up', 'Load a backup'), fi = el('input'); fi.type = 'file'; fi.accept = '.json,application/json'; up.appendChild(fi); r2.append(btn('Download a backup', function () { file('firsthand-backup.json', JSON.stringify(D, null, 2), 'application/json'); }), up); c.appendChild(r2);
     c.append(el('h3', '', 'On a shared computer'), el('p', 'hint', 'What you type stays readable in this browser, even after you lock this page. Save for both of us first, then remove it.'));
     var r3 = el('div', 'r'); r3.appendChild(btn('Remove the copy in this browser', function () {
       if (!confirm(dirty().length ? 'You have changes that aren’t saved for both of you. Remove them for good?' : 'Remove the copy in this browser? What’s saved for both of you stays.')) return;
       clearTimeout(timer); timer = 0; [K.DRAFT, META, 'firsthand:view'].forEach(function (k) { store(k, null); }); box.textContent = ''; box.appendChild(el('p', 'status', 'Removed from this browser. Reload the page to open it again.'));
     }, 'sm danger')); c.appendChild(r3);
-    fi.addEventListener('change', async function () { var x = fi.files[0]; fi.value = ''; if (!x) return; var o = x.size < 3e6 ? json(await x.text()) : null; if (!o || !o.people) { say('That file isn’t a Firsthand backup.', true); return; } if (!confirm('Replace everything in this tab with the backup? It isn’t saved for both of you until you say so.')) return; D = K.tidy(o); PARTS.forEach(function (p) { M.dirty[p] = 1; }); keep(); draw(); });
+    fi.addEventListener('change', async function () { var x = fi.files[0]; fi.value = ''; if (!x) return; var o = x.size < 3e6 ? json(await x.text()) : null; var ps = o ? held(o) : [], what = ps.map(function (p) { return p === 'qa' ? 'the questions' : partName(p); }).join(', ').replace(/, ([^,]*)$/, ' and $1');
+      if (!ps.length) { say('That file isn’t a Firsthand backup.', true); return; } if (!confirm('Replace ' + what + ' with what’s in the backup? Nothing else in this tab changes, and it isn’t saved for both of you until you say so.')) return; load(o, ps); draw(); keep(); });
     return c;
   }
   function content() { return '/*\n * Firsthand’s content: the two applications and the questions. This file is public.\n * Made on the admin page (College tab, "Download content.js"). Change it there, not here. Its shape is in kit.js.\n */\nwindow.FIRSTHAND = ' + JSON.stringify(D, null, 2).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029') + ';\n'; }
