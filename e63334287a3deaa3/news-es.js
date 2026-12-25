@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Canvas Wrapped: a longer story, and results you can share": "Canvas Wrapped: una historia más larga y resultados para compartir",
+    "Canvas Wrapped now runs 16 slides: your homework bedtime, your day of the week, the course awards, the phases of your year, your top word and the genre your year would be.": "Canvas Wrapped ahora tiene 16 pantallas: tu hora de terminar la tarea, tu día de la semana, los premios de tus cursos, las etapas de tu año, tu palabra más repetida y el género que sería tu año.",
+    "You pick what goes on the Canvas Wrapped picture: your name, your courses and your average each have their own tick box.": "Tú eliges qué sale en la imagen de Canvas Wrapped: tu nombre, tus cursos y tu promedio tienen cada uno su casilla.",
+    "Boxed and Hype Cycle Exchange end on a result card with a link back, ready to share or save. The cards show your own numbers and no names.": "Boxed y Hype Cycle Exchange terminan con una tarjeta de resultado con enlace al sitio, lista para compartir o guardar. Las tarjetas muestran tus propios números y ningún nombre.",
+    "Teachers get a one-page guide to running Hype Cycle Exchange in one class period, made to print.": "Los profesores tienen una guía de una página para usar Hype Cycle Exchange en una sola clase, lista para imprimir.",
     "Leaf Sweep: scoop up leaves with one hand": "Leaf Sweep: recoge hojas con una mano",
     "Leaf Sweep": "Leaf Sweep",
     "Your right hand now sweeps the leaves together, scoops them onto its palm and tips them into the sack. Your left hand keeps hold of the sack.": "Ahora tu mano derecha junta las hojas, las recoge en la palma y las vuelca en el saco. La izquierda sigue sujetando el saco.",

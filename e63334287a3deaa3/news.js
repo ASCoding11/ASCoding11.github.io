@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.232', title: 'Canvas Wrapped: a longer story, and results you can share', kind: 'feature',
+     items: [
+      'Canvas Wrapped now runs 16 slides: your homework bedtime, your day of the week, the course awards, the phases of your year, your top word and the genre your year would be.',
+      'You pick what goes on the Canvas Wrapped picture: your name, your courses and your average each have their own tick box.',
+      'Boxed and Hype Cycle Exchange end on a result card with a link back, ready to share or save. The cards show your own numbers and no names.',
+      'Teachers get a one-page guide to running Hype Cycle Exchange in one class period, made to print.']},
     {date: '2026-12-25', version: '2.231.3', title: 'Leaf Sweep: scoop up leaves with one hand', kind: 'fix',
      tags: ['Leaf Sweep'], items: [
       'Your right hand now sweeps the leaves together, scoops them onto its palm and tips them into the sack. Your left hand keeps hold of the sack.',
