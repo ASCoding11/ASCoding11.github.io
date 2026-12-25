@@ -64,7 +64,8 @@
     async init() {
       if (this.db) return;
       if (!window.firebase || !firebase.database) {
-        try { await loadScript(FIREBASE_SDK + 'firebase-app-compat.js'); await loadScript(FIREBASE_SDK + 'firebase-auth-compat.js'); await loadScript(FIREBASE_SDK + 'firebase-database-compat.js'); }
+        // (at most 20 s: a file that never comes would hold up every later Join as well)
+        try { await withTimeout((async () => { for (const f of ['app', 'auth', 'database']) await loadScript(FIREBASE_SDK + 'firebase-' + f + '-compat.js'); })(), 20000, 'slow'); }
         catch (e) { throw new Error('Could not reach the game server. Check your connection, or play solo.'); }
       }
       if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
@@ -170,11 +171,16 @@
   // ------------------------------------------------------------------ joining and the lobby
   let evSeq = 0, evOut = [], evDirty = false, lastSend = 0, lastHeart = 0, npSent = {}, claims = [], lobbyT = 0, myColor = M.COLORS[0], myName = 'Contender';
   const outs = new Set();                 // who has left the match going on here (they can't come back into it)
-  Net.join = async function (name, code) {
+  // One room at a time: a newer Join waits until the one before it has let go of the line, and only the newest goes through. unjoin: whoever starts a match
+  // alone while a room is still being joined does not want the room any more
+  let asks = 0, before = Promise.resolve(); Net.unjoin = () => { asks++; };
+  Net.join = function (name, code) { const mine = ++asks, p = before.then(() => { if (mine === asks) return join(name, code, mine); }); before = p.catch(() => { if (mine !== asks) Net.room = null; }); return p; };
+  async function join(name, code, mine) {
     A = HK.params.get('net') === 'local' ? LOCAL : FB;
-    await A.init();
+    await A.init(); if (mine !== asks) return;
     const room = HK.ROOM_PREFIX + '-' + code;
     if (await A.count(room) >= HK.MAX_PLAYERS) throw new Error('That room is full (' + HK.MAX_PLAYERS + ' players). Try another code.');
+    if (mine !== asks) return;
     Net.uid = A.uid; Net.room = room; Net.code = code; Net.others.clear(); Net.matchId = 0; Net.lastMS = null; Net.isHost = false; Net.hostUid = null;
     sentAt = beatAt = backAt = 0; A.ackAt = 0;      // (or the silence since the last room would count in this one)
     Net.j = Math.round(A.now()); evSeq = Net.j % 1e9; evOut = []; npSent = {}; claims = [];
@@ -191,13 +197,14 @@
       catch (e) { if (!(myGear || myTitle) || !/refused/.test(e.message)) throw e; myGear = myTitle = ''; if (node.lk) node.lk = HK.lookStr(myLook()); await A.join(room, node, onNode); }
     }
     catch (e) { if (!/refused/.test(e.message)) throw e; delete node.lk; noLook = true; await A.join(room, node, onNode); }
+    if (mine !== asks) { A.leave(); Net.room = null; Net.others.clear(); return; }
     sentAt = beatAt = Date.now();
     try { history.replaceState(null, '', '#' + room); } catch (e) {}
     M.phase = 'menu'; M.mode = 'solo';
     UI.show('lobby'); UI.lobbyWarn('');
     refreshLobby();
     if (!Net.timer) Net.timer = setInterval(lobbyTick, 500);
-  };
+  }
   const myLook = () => myGear ? Object.assign({}, HK.settings.look, { gear: myGear }) : HK.settings.look;
   function newNode() {
     const node = { n: myName, c: hex(myColor), x: 0, z: 0, h: 0, ts: Net.j, j: Net.j, v: 1, lk: HK.lookWire(myLook(), myTitle) };
