@@ -550,6 +550,12 @@ keeps `step` ticking in 100 ms slices without drawing, so a hidden host's bots, 
 run that timer about once a second in a hidden tab, so others then get its updates once a second) instead of
 freezing until the room picks a new host.
 
+**Head-on clashes** (`clash`, December 2026): two cars that hit the ball from opposite sides within 0.13 s used to fire it
+at the roof at any speed, because the pushes away cancelled and the lift of each added up. The ball now leaves with
+at most 8 to 17 of upward speed (4 to 13 high), by how hard they met; sideways nothing changed. **Only in matches on
+your own page so far (`!online` in `ballVsCars`)**: online every player's page works out its own touches, so all have to
+change at once.
+
 **Camera** (`updateCamera`; `tests/camera.js` drives four matches and measures every frame). It is kept inside the arena
 at all times (`collideArena`), shake and landing dip included. In ball cam `keepCar` turns the look up or down so your
 car is on the screen at the bottom and the ball at the top, clear of the score, and with the ball nearly overhead the
