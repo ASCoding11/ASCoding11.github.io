@@ -126,7 +126,7 @@
   Park.prototype.cell = function (x, z) { var i = Math.floor((x - this.b[0]) * 2), j = Math.floor((z - this.b[1]) * 2); return i < 0 || j < 0 || i >= this.w || j >= this.h ? -1 : j * this.w + i; };
   Park.prototype.y = function (x, z) { var i = this.Y ? this.cell(x, z) : -1; return 0.15 + (i < 0 ? 0 : this.Y[i] / 100); };
   Park.prototype.mat = function (x, z) { var i = this.I ? this.cell(x, z) : -1, g = i < 0 ? 0 : this.I[i]; return g ? this.J.g[g - 1][0] : null; };
-  K.at = function (x, z) { for (var i = 0; i < list.length; i++) { var p = list[i], b = p.b; if (p.J && x >= b[0] && z >= b[1] && x < b[2] && z < b[3] && p.R[p.cell(x, z)] !== 255) return p; } return null; };
+  K.at = function (x, z) { for (var i = 0; i < list.length; i++) { var p = list[i], b = p.b; if (p.J && p.R && x >= b[0] && z >= b[1] && x < b[2] && z < b[3] && p.R[p.cell(x, z)] !== 255) return p; } return null; };
   // a tile learns what it is made of
   function patch(t, p) {
     var b = p.b, x0 = Math.max(b[0], t.x0), x1 = Math.min(b[2], t.x0 + 256), z0 = Math.max(b[1], t.z0), z1 = Math.min(b[3], t.z0 + 256); if (x0 >= x1 || z0 >= z1) return;
@@ -386,7 +386,9 @@ quad(k, [x0 + nx * a, y - h, z0 + nz * a], [x1 + nx * a, y - h, z1 + nz * a], [x
   function tilesIn(p) { for (var x = Math.floor(p.b[0] / 256); x * 256 < p.b[2]; x++) for (var z = Math.floor(p.b[1] / 256); z * 256 < p.b[3]; z++) if (C.listed(x * 256 + 1, z * 256 + 1) && !C.at(x * 256 + 1, z * 256 + 1) && far(x * 256, z * 256) < C.reach[0]) return false; return true; }
   function far(x, z) { var f = RP.G.focus; return Math.hypot(Math.max(0, x - f.x, f.x - x - 256), Math.max(0, z - f.z, f.z - z - 256)); }   // (a tile out of reach never comes)
   function up(J, h) { J.g.forEach(function (g) { g[1] += h; }); J.l.forEach(function (l) { l[2] += h; }); J.s.forEach(function (s) { s[5] += h; s[6] += h; }); }   // (own.lift: a park on a roof, metres over the sidewalk; own.prep(J): puts right what the map has wrong, once; own.scan = own.h: a ground of its own that is cut fine where it bends)
-  function fetchIt(p) { p.state = 1; p.own = K.own[p.id] || {}; if (p.own.J) { p.J = p.own.J; raster(p); return; } fetch(DIR + p.id + '.json?v=' + VERSION).then(function (r) { return r.json(); }).then(function (J) { p.J = J; p.own = K.own[p.id] || {}; if (p.own.prep) p.own.prep(J); if (p.own.scan && !J.H) p.own.follow = true; if (p.own.lift) up(J, p.own.lift * 100); if (J.H) { p.own.scan = K.scanned(J); p.own.h = p.own.h || p.own.scan; p.own.follow = true; } raster(p); }, function (e) { p.state = 9; console.error('park ' + p.id, e); }); }
+  function fetchIt(p) { p.state = 1; p.own = K.own[p.id] || {}; if (p.J || p.own.J) { p.J = p.J || p.own.J; raster(p); return; } fetch(DIR + p.id + '.json?v=' + VERSION).then(function (r) { return r.json(); }).then(function (J) { p.J = J; p.own = K.own[p.id] || {}; if (p.own.prep) p.own.prep(J); if (p.own.scan && !J.H) p.own.follow = true; if (p.own.lift) up(J, p.own.lift * 100); if (J.H) { p.own.scan = K.scanned(J); p.own.h = p.own.h || p.own.scan; p.own.follow = true; } raster(p); }, function (e) { p.state = 9; console.error('park ' + p.id, e); }); }
+  // Far off, with none of its tiles there, its floor goes too (five bytes for every half metre: the parks of a drive round town were 30 MB). Its map stays, and the floor is made again from that
+  function forget(p) { for (var k in C.tiles) { var t = C.tiles[k]; if (t.x0 < p.b[2] && t.x0 + 256 > p.b[0] && t.z0 < p.b[3] && t.z0 + 256 > p.b[1]) return; } p.R = p.Y = p.I = p.lo = p.hi = null; p.rk = []; p.ready = false; p.state = 0; }
   function away(p) {   // its drawn part; the data stay
     if (p.ground) { C.root.remove(p.ground); p.ground.geometry.dispose(); p.ground = null; } (p.keys || []).forEach(P.drop); p.keys = []; P.farDrop('pk ' + p.id); undo(p); for (var i = 0; i < p.cells.length; i++) if (p.cells[i].on) RP.W.drop(p.cells[i].on); p.cells = []; p.boxes = []; p.seats = []; p.state = 2;
     for (var k in C.tiles) if (C.tiles[k].gbLit) delete C.tiles[k].gbLit[p.id];
@@ -441,7 +443,7 @@ quad(k, [x0 + nx * a, y - h, z0 + nz * a], [x1 + nx * a, y - h, z1 + nz * a], [x
     if (now - last > 200 || all) {
       last = now; K.seats = [];
       for (i = 0; i < list.length; i++) {
-        p = list[i]; d = p.d = dist(p, f); if (d < R + 60 && !p.state) fetchIt(p); if (p.state > 2 && d > R + 160) away(p); if (p.live && d > p.near + 70) undo(p); p.want = d < p.near + (p.live ? 70 : 0); if (p.state > 5) for (k in C.tiles) { var t = C.tiles[k]; if (t.night && t.night.lamps && !(t.gbLit && t.gbLit[p.id]) && t.x0 < p.b[2] && t.x0 + 256 > p.b[0] && t.z0 < p.b[3] && t.z0 + 256 > p.b[1]) { (t.gbLit = t.gbLit || {})[p.id] = 1; light(p, t); } }
+        p = list[i]; d = p.d = dist(p, f); if (d < R + 60 && !p.state) fetchIt(p); if (p.state > 2 && d > R + 160) away(p); if (p.state === 2 && p.ready && !p.prep && d > R + 600) forget(p); if (p.live && d > p.near + 70) undo(p); p.want = d < p.near + (p.live ? 70 : 0); if (p.state > 5) for (k in C.tiles) { var t = C.tiles[k]; if (t.night && t.night.lamps && !(t.gbLit && t.gbLit[p.id]) && t.x0 < p.b[2] && t.x0 + 256 > p.b[0] && t.z0 < p.b[3] && t.z0 + 256 > p.b[1]) { (t.gbLit = t.gbLit || {})[p.id] = 1; light(p, t); } }
         if (d < 60 && p.seats) K.seats = K.seats.concat(p.seats, p.kitSeats || []);
         if (RP.W && RP.W.boxes && p.cells) p.cells.forEach(function (c) { var e = Math.hypot(Math.max(0, Math.abs(c.x - f.x) - 32), Math.max(0, Math.abs(c.z - f.z) - 32)); if (e < 90 && !c.on) c.on = c.b.map(function (b) { return RP.W.addBox(Object.assign({}, b)); }); else if (e > 150 && c.on) { RP.W.drop(c.on); c.on = null; } });
       }
