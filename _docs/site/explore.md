@@ -168,6 +168,12 @@ clock says when the sun is highest). In spring a tree of the tone `cherry` carri
 its resolution by itself when frames come late. `?q=0`, `1` or `2` forces one. `?still` stops the page's own loop
 and sets `window.__ex` (`W`, `A`, `draw()`, `tick()`, `startTour()`), for taking test pictures.
 
+**How the figures load.** A place with sculpted figures has two files: `statues.bin` (every figure at its best) and
+`statues-lo.bin` (the plainer copies, for the Light quality setting; `world.js` picks one). They download on their own,
+so the ground, buildings and trees never wait for them. `.github/scripts/explore/meshpack.py` packs them and
+`EX.readMeshes` in `parts.js` unpacks them. Nothing is rounded off, so the picture is the same as from the plain lists
+they replaced, at about a third of the size. Change the packer and the reader together, or every figure breaks.
+
 **When changing a shared file,** raise the `?v=` numbers in every place's page and `VER` in `world.js` together, so
 nobody runs half of an old copy. **Tests:** `node explore/tests/places.test.mjs` (files, sights, flights, credits,
 the list and the sitemap).

@@ -64,8 +64,16 @@ export default {
       t.same(await t.eval(() => __ps.G.paused), false, 'whether the match still stands still'); await open(t); await t.run(200); const now = await onPitch(); t.check(now.includes(off) && !now.includes(on), 'he came on with the ball in play'); await roll(t, 0, 10, 31, 0, 15); const then = await onPitch(); t.same([then.includes(off), then.includes(on), then.length], [false, true, 11], `whether ${off} and ${on} are on the pitch after a stoppage, and how many we are`);
       await t.key('t'); t.same(await left(), was - 1, 'the changes left'); t.check(!(await names('#qBench')).some(n => n === on || n === off), `${on} or ${off} can come on again`);
     },
+    'in Spanish every word you meet in a match is Spanish, and EN brings the English back': async t => {
+      const words = (...q) => t.eval(q => q.map(s => document.querySelector(s).textContent.trim()), q);
+      await t.eval(() => localStorage.setItem('lang:v1', 'es')); await t.load(true); t.same(await words('#tPlay', '#tHelp'), ['Jugar', 'Cómo jugar'], 'the title');
+      await start(t); t.same(await t.eval(() => document.querySelector('#pauseB').getAttribute('aria-label')), 'Pausa (Esc)', 'the pause button'); t.same(await words('#hint'), ['Saque inicial: J para pasar'], 'the hint at the kick-off');
+      await time(t, 2, 1); await over(t); await t.run(50); t.same(await words('#oT', '#oAgain', '#oMenu'), ['GANASTE', 'Jugar otra vez', 'Menú'], 'the results');
+      await t.eval(() => BackRoomLang.set('en')); await t.run(50); t.same(await words('#oT', '#oAgain', '#oMenu'), ['YOU WIN', 'Play again', 'Menu'], 'the results after choosing EN');
+    },
   },
   breaks: [
+    { name: 'the Spanish is not loaded', find: '<script src="es.js"></script>', put: '', test: 'in Spanish every word you meet in a match is Spanish, and EN brings the English back' },
     { name: 'the goal is as wide as the box', find: 'GW2 = 3.66,', put: 'GW2 = 20,', test: 'between the posts is a goal, beside them is not' },
     { name: 'the side that put it out throws it in', find: "return stopPlay('throw', 1 - b.last,", put: "return stopPlay('throw', b.last,", test: 'over the side is a throw, off a defender behind the goal a corner' },
     { name: 'nobody is ever offside', find: "if (!G.rules.off) return;\n  let m", put: 'return;\n  let m', test: 'a pass to a man behind the last defender is offside' },

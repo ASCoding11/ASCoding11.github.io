@@ -191,6 +191,9 @@ let RD = null; const qs = new T.Scene(), qc = new T.OrthographicCamera(-1, 1, 1,
 const pass = (frag, uni, o) => new T.ShaderMaterial(Object.assign({ vertexShader: QUAD, fragmentShader: 'varying vec2 vUv;\n' + frag, uniforms: uni || {}, depthTest: false, depthWrite: false, toneMapped: false }, o));
 const run = (m, rt) => { if (rt && !rt.ready) { const t = rt.texture, g = t.generateMipmaps; t.generateMipmaps = false; RD.initRenderTarget(rt); t.generateMipmaps = g; rt.ready = true; } /* or its small copies are made twice, once of nothing */ qm.material = m; RD.setRenderTarget(rt); RD.render(qs, qc); };
 const target = (w, h, o) => new T.WebGLRenderTarget(w, h, Object.assign({ depthBuffer: false, wrapS: T.RepeatWrapping, wrapT: T.RepeatWrapping, minFilter: T.LinearMipmapLinearFilter, magFilter: T.LinearFilter, generateMipmaps: true, anisotropy: 8 }, o));
+/* The slow jobs of making a place (painting its surfaces, the sky, the still shadows) wait here in order until S.render, so a menu can be on screen before they start.
+   place: the job belongs to the place being made, so a newer place throws it away. */
+const JOBS = [], later = (f, place) => { JOBS.push({ f, place }); };
 const baked = {}, prep = {}, TWO = {}; let NRM = null, COPY = null, WARM = null; // TWO: the working picture for each size, thrown away once a place is ready
 const MISS = (name) => MATS[name] || MATS.conc, sizeOf = (name) => LOW ? 512 : name === 'bricktower' ? 2048 : 1024;
 // One small program for each surface. High paints two pictures at once: colour and roughness, and height with the rest, which NRM turns into bumps.
@@ -199,18 +202,19 @@ const recipe = (name) => new T.ShaderMaterial({ glslVersion: T.GLSL3, vertexShad
 // Start every program a place needs at once: the graphics driver compiles them side by side instead of one after another.
 CG.warm = (names) => { const G = new T.Scene(), l = []; for (const n of names) { const k = n + (LOW ? 'L' : ''); if (!MATS[n] || baked[k] || prep[k]) continue; const m = new T.Mesh(qg, prep[k] = recipe(n)); m.frustumCulled = false; G.add(m); l.push(m); } if (l.length) { RD.setRenderTarget(WARM || (WARM = target(1, 1, { generateMipmaps: false, minFilter: T.NearestFilter }))); RD.compile(G, qc); RD.setRenderTarget(null); } }; // (a program for the screen is not the same as one for a picture)
 function bake(name) { // the two pictures of a surface, made the first time it is needed
-  const key = name + (LOW ? 'L' : ''), had = baked[key]; if (had && !had.lost) return had; const [S, k] = MISS(name), n = sizeOf(name), a = had ? had.ra : target(n, n), A = prep[key] || recipe(name); delete prep[key]; let b = had ? had.rb : null;
-  if (LOW) run(A, a); else {
-    let two = TWO[n]; if (!two) { two = TWO[n] = target(n, n, { count: 2, minFilter: T.NearestFilter, magFilter: T.NearestFilter, generateMipmaps: false, anisotropy: 1 }); two.textures[1].type = T.HalfFloatType; } run(A, two); b = b || target(n, n);
+  const key = name + (LOW ? 'L' : ''), had = baked[key]; if (had && !had.lost) return had; const [S, k] = MISS(name), n = sizeOf(name), a = had ? had.ra : target(n, n), b = LOW ? null : had && had.rb || target(n, n), A = prep[key] || recipe(name); delete prep[key];
+  later(() => { if (LOW) run(A, a); else {
+    let two = TWO[n]; if (!two) { two = TWO[n] = target(n, n, { count: 2, minFilter: T.NearestFilter, magFilter: T.NearestFilter, generateMipmaps: false, anisotropy: 1 }); two.textures[1].type = T.HalfFloatType; } run(A, two);
     if (!COPY) COPY = pass('uniform sampler2D t; void main() { gl_FragColor = texelFetch(t, ivec2(gl_FragCoord.xy), 0); }', { t: { value: null } }); COPY.uniforms.t.value = two.textures[0]; run(COPY, a);
     if (!NRM) NRM = pass('uniform sampler2D t; uniform vec2 q; void main() { ivec2 p = ivec2(gl_FragCoord.xy), z = textureSize(t, 0); vec4 c = texelFetch(t, p, 0); vec2 g = (c.r - vec2(texelFetch(t, ivec2((p.x + 1) % z.x, p.y), 0).r, texelFetch(t, ivec2(p.x, (p.y + 1) % z.y), 0).r)) * 0.01 * q.x; g /= max(1.0, length(g) / 1.6); vec3 v = normalize(vec3(g, 1.0)); gl_FragColor = vec4(v.xy * 0.5 + 0.5, c.g, c.b); }', { t: { value: null }, q: { value: new T.Vector2() } });
     NRM.uniforms.t.value = two.textures[1]; NRM.uniforms.q.value.set(n / S * k, 0); run(NRM, b);
   }
-  A.dispose(); RD.setRenderTarget(null); return (baked[key] = { a: a.texture, b: b && b.texture, S, ra: a, rb: b });
+  A.dispose(); RD.setRenderTarget(null); });
+  return (baked[key] = { a: a.texture, b: b && b.texture, S, ra: a, rb: b });
 }
 const shared = {}; function bakeShared() { // noise for stains that never repeat, and fine grain for anything close to the lens
-  if (U.uNz.value && !shared.lost) return; const a = shared.a = shared.a || target(256, 256), b = shared.b = shared.b || target(512, 512), A = pass(NOISE + 'void main() { gl_FragColor = vec4(fb(vUv, vec2(4.0)), fb(vUv + 0.37, vec2(6.0)), fb(vUv + 0.71, vec2(16.0)), h1(floor(vUv * 256.0))); }'); run(A, a); A.dispose();
-  const B = pass(NOISE + 'void main() { vec3 v = vo(vUv * 96.0, vec2(96.0)); gl_FragColor = vec4(mix(0.25, 0.9, v.z) * (1.0 - 0.5 * v.x), fb(vUv, vec2(64.0)), scr(vUv, vec2(4.0, 60.0), 0.8), vn(vUv * 256.0, vec2(256.0))); }'); run(B, b); B.dispose(); RD.setRenderTarget(null); U.uNz.value = a.texture; U.uGr.value = b.texture; shared.lost = false;
+  if (U.uNz.value && !shared.lost) return; const a = shared.a = shared.a || target(256, 256), b = shared.b = shared.b || target(512, 512), A = pass(NOISE + 'void main() { gl_FragColor = vec4(fb(vUv, vec2(4.0)), fb(vUv + 0.37, vec2(6.0)), fb(vUv + 0.71, vec2(16.0)), h1(floor(vUv * 256.0))); }'); later(() => { run(A, a); A.dispose(); });
+  const B = pass(NOISE + 'void main() { vec3 v = vo(vUv * 96.0, vec2(96.0)); gl_FragColor = vec4(mix(0.25, 0.9, v.z) * (1.0 - 0.5 * v.x), fb(vUv, vec2(64.0)), scr(vUv, vec2(4.0, 60.0), 0.8), vn(vUv * 256.0, vec2(256.0))); }'); later(() => { run(B, b); B.dispose(); RD.setRenderTarget(null); }); U.uNz.value = a.texture; U.uGr.value = b.texture; shared.lost = false;
 }
 
 const surfs = {};
@@ -279,18 +283,20 @@ CG.stage = function (canvas, q) {
   // the light of a place. B.indoor: the sky is only seen through the roof lights
   let skyRT = null, envRT = null, dome = null;
   S.light = function (id, B) {
-    if (B && B.mesh) CG.warm(Object.keys(B.mesh));
+    for (let i = JOBS.length; i--;) if (JOBS[i].place) JOBS.splice(i, 1); if (B && B.mesh) CG.warm(Object.keys(B.mesh));
     const L = S.L = LIGHT[id] || LIGHT.park; S.dir.set(...L.dir).normalize(); U.uSunD.value.copy(S.dir); const sc = lin(L.sunC); U.uSunC.value.set(sc[0], sc[1], sc[2]).multiplyScalar(L.sunK * 0.5); sun.color.setRGB(sc[0], sc[1], sc[2]); sun.intensity = L.sunK; U.uHaze.value = L.haze; U.uEx.value = L.ex; U.uCon.value = L.con; U.uSat.value = L.sat; U.uWarm.value.set(...lin(L.warm)); U.uCool.value.set(...lin(L.cool)); U.uIn.value = B && B.indoor ? 1 : 0;
     heavens(L, B); S.lamps = []; U.uLn.value = 0; U.uSMon.value = 0; S.last = null; S.B0 = B;
   };
   function heavens(L, B) { // the sky, and what shiny and shaded things see of it
-    if (!skyRT) skyRT = target(low ? 1024 : 2048, low ? 512 : 1024, { type: T.HalfFloatType, wrapT: T.ClampToEdgeWrapping, anisotropy: 1 }); const V = (h) => ({ value: new T.Vector3(...lin(h)) }), m = pass(SKY, { uD: { value: S.dir }, uZen: V(L.zen), uHor: V(L.hor), uHo2: V(L.hor2), uGlow: V(L.glow), uCl: V(L.cloudC), uGnd: V(L.gnd), uCloud: { value: L.cloud }, uK: { value: L.skyK } }); run(m, skyRT); m.dispose(); R.setRenderTarget(null); U.uSkyT.value = skyRT.texture;
+    if (!skyRT) skyRT = target(low ? 1024 : 2048, low ? 512 : 1024, { type: T.HalfFloatType, wrapT: T.ClampToEdgeWrapping, anisotropy: 1 }); const V = (h) => ({ value: new T.Vector3(...lin(h)) }), m = pass(SKY, { uD: { value: S.dir }, uZen: V(L.zen), uHor: V(L.hor), uHo2: V(L.hor2), uGlow: V(L.glow), uCl: V(L.cloudC), uGnd: V(L.gnd), uCloud: { value: L.cloud }, uK: { value: L.skyK } }); later(() => { run(m, skyRT); m.dispose(); R.setRenderTarget(null); }, m, true); U.uSkyT.value = skyRT.texture;
     if (!dome) { dome = new T.Mesh(new T.SphereGeometry(500, 32, 16), new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, fog: false, toneMapped: false, uniforms: U, vertexShader: DOME.v, fragmentShader: DOME.f(low) })); dome.renderOrder = 6; dome.frustumCulled = false; scene.add(dome); } S.sky = dome;
     // what shiny and shaded things see: the sky and the lit ground, or a dim hall with bright roof lights
+    later(() => {
     const es = new T.Scene(), pg = new T.PMREMGenerator(R), add = (g, mt, x, y, z, rx) => { const o = new T.Mesh(g, mt); o.position.set(x, y, z); if (rx) o.rotation.x = rx; es.add(o); }, B1 = (h, k) => { const a = lin(h); return new T.MeshBasicMaterial({ color: new T.Color(a[0] * k, a[1] * k, a[2] * k), side: T.DoubleSide, toneMapped: false }); };
     if (B && B.indoor) { add(new T.BoxGeometry(40, 13, 40), B1('#8d8b84', 0.42), 0, 5, 0); add(new T.PlaneGeometry(39.8, 39.8), B1('#8f8778', 0.62), 0, -1.4, 0, PI / 2); for (const x of [-12, -4, 4, 12]) add(new T.PlaneGeometry(2.2, 34), B1('#e8eef2', 5.5), x, 11.3, 0, PI / 2); add(new T.PlaneGeometry(8, 5), B1('#ffe2bb', 3.4), -19.8, 2, 0); es.children[es.children.length - 1].rotation.y = PI / 2; }
     else { es.add(new T.Mesh(new T.SphereGeometry(50, 32, 16), new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, toneMapped: false, uniforms: { t: { value: skyRT.texture } }, vertexShader: 'varying vec3 v; void main() { v = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }', fragmentShader: `varying vec3 v; uniform sampler2D t; ${SKYUV} void main() { gl_FragColor = vec4(min(textureLod(t, skyUv(normalize(v)), 2.0).rgb, vec3(3.0)), 1.0); }` }))); add(new T.CircleGeometry(48, 24), B1(L.gnd, 0.55 + L.sunK * 0.055), 0, -1.6, 0, -PI / 2); }
-    const rt = pg.fromScene(es, 0.02, 0.1, 100); if (envRT) envRT.dispose(); envRT = rt; pg.dispose(); es.traverse((o) => { if (o.geometry) { o.geometry.dispose(); o.material.dispose(); } }); scene.environment = rt.texture; R.setRenderTarget(null);
+    const rt = pg.fromScene(es, 0, 0.1, 100); if (envRT) envRT.dispose(); envRT = rt; pg.dispose(); es.traverse((o) => { if (o.geometry) { o.geometry.dispose(); o.material.dispose(); } }); scene.environment = rt.texture; R.setRenderTarget(null);
+    }, true);
   }
   // a lamp that lights what is round it: place, colour, strength, how far it reaches; down: only below it
   S.lamp = function (x, y, z, col, k, reach, down) { const i = U.uLn.value; if (i >= (low ? 4 : 8)) return; const a = lin(col); U.uLp.value[i].set(x, y, z, reach); U.uLc.value[i].set(a[0] * k, a[1] * k, a[2] * k, down ? 1 : 0); U.uLn.value = i + 1; S.lamps.push([x, y, z]); };
@@ -302,9 +308,12 @@ CG.stage = function (canvas, q) {
     // fit the sun's view round the ground people see: the skating area and some way past it
     right.set(0, 1, 0).cross(S.dir).normalize(); up.copy(S.dir).cross(right); const p = new T.Vector3(), a = [1e9, -1e9, 1e9, -1e9], M = 13; for (const x of [lim[0] - M, lim[1] + M]) for (const z of [lim[2] - M, lim[3] + M]) for (const y of [-3, 5]) { p.set(x, y, z); const u = p.dot(right), v = p.dot(up); a[0] = Math.min(a[0], u); a[1] = Math.max(a[1], u); a[2] = Math.min(a[2], v); a[3] = Math.max(a[3], v); }
     Object.assign(smCam, { left: a[0], right: a[1], bottom: a[2], top: a[3], near: 1, far: 420 }); smCam.position.copy(S.dir).multiplyScalar(210); smCam.up.copy(up); smCam.lookAt(0, 0, 0); smCam.updateProjectionMatrix(); smCam.updateMatrixWorld();
-    const undo = []; G.updateMatrixWorld(true); G.traverse((o) => { if (!o.isMesh && !o.isLine && !o.isPoints && !o.isSprite) return; if ((o.castShadow || o.userData.sunny) && !o.userData.live && o.visible) { undo.push([o, o.material]); o.material = o.customDepthMaterial || depthM; } else if (o.visible) { undo.push([o, null]); o.visible = false; } });
+    const cast = new Set(); G.traverse((o) => { if ((o.castShadow || o.userData.sunny) && !o.userData.live && o.visible) cast.add(o); }); // what is there now: things put in later throw no still shadow
+    later(() => {
+    const undo = []; G.updateMatrixWorld(true); G.traverse((o) => { if (!o.isMesh && !o.isLine && !o.isPoints && !o.isSprite) return; if (cast.has(o)) { undo.push([o, o.material]); o.material = o.customDepthMaterial || depthM; } else if (o.visible) { undo.push([o, null]); o.visible = false; } });
     const old = R.shadowMap.enabled; R.shadowMap.enabled = false; R.setRenderTarget(smRT); R.clear(); R.render(G, smCam); R.setRenderTarget(null); R.shadowMap.enabled = old; for (const [o, m] of undo) if (m) { o.material = m; o.castShadow = false; o.userData.sunny = true; } else o.visible = true;
-    U.uSM.value = smRT.depthTexture; U.uSMat.value.set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.4996, 0, 0, 0, 1).multiply(smCam.projectionMatrix).multiply(smCam.matrixWorldInverse); U.uSMpx.value.set(1 / W, 1 / H); U.uSMon.value = 1; S.cold = true; for (const n in TWO) { TWO[n].dispose(); delete TWO[n]; }
+    U.uSM.value = smRT.depthTexture; U.uSMat.value.set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.4996, 0, 0, 0, 1).multiply(smCam.projectionMatrix).multiply(smCam.matrixWorldInverse); U.uSMpx.value.set(1 / W, 1 / H); U.uSMon.value = 1;
+    }, true); S.cold = true;
   };
 
   // ---------- the finished picture (High): soft shade in corners, glow, speed, film ----------
@@ -334,12 +343,14 @@ CG.stage = function (canvas, q) {
   // The graphics card can drop everything (a driver restart, a tab long in the background). three.js sends shapes and drawn pictures again by itself;
   // whatever we painted on the card we paint again, into the same pictures, so nothing else has to know.
   canvas.addEventListener('webglcontextrestored', () => {
-    if (!S.L) return; const fresh = (t) => { if (t) t.ready = false; }; for (const k in baked) { const b = baked[k]; b.lost = true; fresh(b.ra); fresh(b.rb); } for (const n in TWO) delete TWO[n]; fresh(shared.a); fresh(shared.b); fresh(skyRT); fresh(WARM); shared.lost = true; envRT = null;
+    if (!S.L) return; JOBS.length = 0; const fresh = (t) => { if (t) t.ready = false; }; for (const k in baked) { const b = baked[k]; b.lost = true; fresh(b.ra); fresh(b.rb); } for (const n in TWO) delete TWO[n]; fresh(shared.a); fresh(shared.b); fresh(skyRT); fresh(WARM); shared.lost = true; envRT = null;
     bakeShared(); for (const k in baked) bake(LOW ? k.slice(0, -1) : k); heavens(S.L, S.B0); if (S.last) S.bake(...S.last);
   });
   S.size = () => { const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight; R.setPixelRatio(Math.min(window.devicePixelRatio || 1, low ? 1 : 2)); R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+  S.fresh = () => !!S.cold; // a new place is waiting: its first S.render does all the slow work at once
   // focus: where the skaters are; their own shadows are drawn finely round it. look: { speed 0..1 }
   S.render = (focus, look) => {
+    if (JOBS.length) { while (JOBS.length) JOBS.shift().f(); for (const n in TWO) { TWO[n].dispose(); delete TWO[n]; } }
     // the shadow map follows the skater in whole texels, so edges never crawl
     c.copy(focus || cam.position); right.set(0, 1, 0).cross(S.dir).normalize(); up.copy(S.dir).cross(right); const tx = 2 * e / ms, a = Math.round(c.dot(right) / tx) * tx, b = Math.round(c.dot(up) / tx) * tx, d = c.dot(S.dir);
     c.copy(right).multiplyScalar(a).addScaledVector(up, b).addScaledVector(S.dir, d); sun.target.position.copy(c); sun.position.copy(c).addScaledVector(S.dir, 45); sun.target.updateMatrixWorld();

@@ -90,6 +90,11 @@ boar, wolf or hound right in front goes down to it (`main.js`; swords and axes u
 against you), and animals' bites do 0.7 as much in a solo match on Easy (`phone-check.js boar`). A boar left alone
 charges twice and goes away; a blow brings it back (`phone-check.js early`).
 
+**Toe to toe the camera steps further out to the side** (`nearFoe`, `closeK` in `js/main.js`): with a foe within about
+3 m in front it moves from 0.52 m to 0.98 m off your shoulder, and stays there for a moment after, because your own back
+used to hide a third of whoever you were fighting, swing and all. Not with a bow. The reticle stays the middle of the
+screen, so the body still turns to what you aim at.
+
 **Food and sleep have a use before you are hungry or tired** (matches usually end first): safe wild food mends 12
 health (`WILD_HEAL`; the logbook says which is safe), sleep mends 1 a second (`SLEEP_HEAL`; less after three
 quarters of a minute unseen) unless your stomach is empty, and an empty stomach wears you down to 15 and never kills

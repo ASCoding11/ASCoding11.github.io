@@ -30,7 +30,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:4px solid #3f6f
 #hint::before{content:'';position:absolute;left:15px;right:15px;top:0;height:58px;border-radius:29px;background:rgba(255,246,227,.28);border:3px solid rgba(43,33,64,.5)}
 #hint i{position:absolute;left:50%;top:3px;width:52px;height:52px;margin-left:-26px;border-radius:50%;background:var(--paper);border:3px solid var(--ink);animation:drag 1.8s ease-in-out infinite}#hint span{position:absolute;left:0;right:0;bottom:0;text-shadow:0 2px 0 var(--ink)}#hint.keys::before,#hint.keys i{display:none}#hint.keys{width:auto;height:auto;font-size:24px}#hint.keys span{position:static}
 @keyframes drag{0%,100%{transform:translateX(-32px)}50%{transform:translateX(32px)}}
-#hop.down{transform:translateY(5px);box-shadow:0 2px 0 var(--ink)}#hop.wait{background:#b9685a}
+#hop.down{transform:translateY(5px);box-shadow:0 2px 0 var(--ink)}#hop.throw{background:var(--star);color:var(--ink);font-size:24px}#hop.wait{background:#b9685a}
 #flash{position:fixed;inset:0;background:#fffdf2;opacity:0;pointer-events:none}
 #card{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;padding:calc(var(--st) + 118px) 16px calc(var(--sb) + 40px)}
 .snap{background:#fffdf7;padding:12px 12px 10px;border-radius:6px;box-shadow:0 14px 34px rgba(43,33,64,.45);width:min(100%,430px);transform:rotate(-1.6deg);animation:drop .42s cubic-bezier(.2,1.35,.4,1)}

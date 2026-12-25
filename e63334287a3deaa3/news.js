@@ -117,6 +117,54 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.26', title: 'Spire: calmer with reduced motion', kind: 'fix',
+     tags: ['Spire'], items: [
+      'If your device is set to reduce motion, the speed lines are gone and the view no longer stretches when you move fast.']},
+    {date: '2026-12-25', version: '2.233.25', title: 'Leaderboards all in Spanish', kind: 'fix',
+     tags: ['Leaderboards'], items: [
+      'Leaderboards now read fully in Spanish: board names, units like races and wins, and the Top Cracker and Slipstream ace lines.',
+      'Game and track names stay as they are.']},
+    {date: '2026-12-25', version: '2.233.24', title: 'The Docket reads your own homework list', kind: 'fix',
+     tags: ['Docket'], items: [
+      'Type or paste your own homework list in the Docket, one per line, like “Math p. 112 due Friday”, and it finds the dates.',
+      'It reads today, tomorrow, weekday names and dates like 1/12 at 11:59pm.',
+      'A line with no date is pointed out instead of going missing.']},
+    {date: '2026-12-25', version: '2.233.23', title: 'Rampline: calmer with reduced motion', kind: 'fix',
+     tags: ['Rampline'], items: [
+      'If your device is set to reduce motion, Speed effects now start switched off and the finish flash is gone.',
+      'You can still turn Speed effects on in settings.']},
+    {date: '2026-12-25', version: '2.233.22', title: 'Pages hold still while they load', kind: 'fix',
+     tags: ['Home', 'Marketplace'], items: [
+      'Text on the home page, Outreach and About no longer shifts when the fonts arrive.',
+      'The Marketplace keeps room for its listings, so nothing jumps under your cursor.']},
+    {date: '2026-12-25', version: '2.233.21', title: 'Blitzline: a much faster start', kind: 'fix',
+     tags: ['Blitzline'], items: [
+      'The menu is up in well under a second on a computer, instead of more than one, and the stadium is built behind it.',
+      'Once the stadium is up, Kick off starts at once if you keep the two teams from the menu, and so does Play again.',
+      'There are fewer short hitches while the rest of the players get ready during the coin toss.',
+      'Each picture takes less work to draw, the game needs less memory, and a paused game rests.']},
+    {date: '2026-12-25', version: '2.233.20', title: 'Slipstream: calmer with reduced motion', kind: 'fix',
+     tags: ['Slipstream'], items: [
+      'If your device is set to reduce motion, the chase camera stays steady, with no shaking and no stretching view at speed.']},
+    {date: '2026-12-25', version: '2.233.19', title: 'Statue places in Explore open sooner', kind: 'fix',
+     tags: ['Explore'], items: [
+      'The National Mall, Eiffel Tower, Statue of Liberty and Giza download 1 to 3 MB less.',
+      'The statues look exactly the same up close.']},
+    {date: '2026-12-25', version: '2.233.18', title: 'Sharper sleepers in Bed Battles', kind: 'fix',
+     tags: ['Bed Battles'], items: [
+      'Normal and Hard bots finish breaking a bed they\'ve nearly got through, so guard yours early.',
+      'They turn on whoever is hitting them, and stop building bridges to chase someone across the clouds.',
+      'Easy bots play just as they did.']},
+    {date: '2026-12-25', version: '2.233.17', title: 'Asteroid Run: calmer with reduced motion', kind: 'fix',
+     tags: ['Asteroid Run'], items: [
+      'If your device is set to reduce motion, the view no longer shakes, flashes or stretches on speed strips.']},
+    {date: '2026-12-25', version: '2.233.16', title: 'Boostball: the free play hint on touch screens is all in Spanish', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'With the site in Spanish, the free play hint about boost and the ball camera was half in English on touch screens. Now it\'s all in Spanish.']},
+    {date: '2026-12-25', version: '2.233.15', title: 'Pitchside speaks Spanish', kind: 'fix',
+     tags: ['Pitchside'], items: [
+      'Play a whole match in Spanish: the title, How to play, the referee\'s calls, your team sheet and the shoot-out.',
+      'It follows the language you chose for the site. To change it in the game, use the EN | ES switch in the setup.']},
     {date: '2026-12-25', version: '2.233.14', title: 'Fastbreak speaks Spanish', kind: 'fix',
      tags: ['Fastbreak'], items: [
       'Play a whole match in Spanish: the title, How to play, the plays you call, the fouls and the final box score.',

@@ -1339,7 +1339,7 @@ function spawn(e) {
   e.fallTop = null; e.sprint = false; e.sneak = false; e.hurtUntil = 0; e.iframeT = 0; e.wtapT = 0; e.drawT = 0; e.eye = EYE;
   if (e.kind === 'me' && sneakToggle) { sneakToggle = false; $('tSneak').classList.remove('on'); }
   e.yaw = Math.atan2(-(56 - e.pos.x), -(56 - e.pos.z)); e.pitch = -0.1; e.eatT = 0; wakeFx(e, e.pos.x, e.pos.y, e.pos.z);
-  if (e.ai) { e.ai.state = 'gather'; e.ai.until = 0; e.ai.path = null; e.ai.mineP = 0; e.ai.trail = []; e.ai.stuck = 0; }
+  if (e.ai) { e.ai.state = 'gather'; e.ai.until = 0; e.ai.path = null; e.ai.mineP = 0; e.ai.trail = []; e.ai.stuck = 0; e.ai.leftT = -9; }
 }
 
 // ------------------------------------------------------------------ forges
@@ -1643,6 +1643,42 @@ function nearestFoe(e, r, around) {
 }
 const bedCentre = t => ({ x: (TEAMS[t].bed[0] + TEAMS[t].bed2[0]) / 2 + 0.5, y: GY, z: (TEAMS[t].bed[1] + TEAMS[t].bed2[1]) / 2 + 0.5 });
 function groundUnder(x, y, z, depth) { for (let j = 1; j <= depth; j++) if (get(x, y - j, z) !== 0) return true; return false; }
+// [BOT CHOICES : pure, so tests/bots-check.js can run it. lv is G.R.diff: 0 Easy always gives the old answer
+const BB = (() => {
+  const T = { CUR: 2, HITME: 4, WEAK: 2, WEAK_HP: 8, SEE_HP: 14, HOME: 3, GAP: 6, OWED_S: 3, GRIT: [0, 0.4, 0.9] };
+  return { T,
+    foe: (lv, d, cur, hp, hit, home) => !lv ? d : d - (cur ? T.CUR : 0) - (hit ? T.HITME : 0) - (hp <= T.WEAK_HP && d < T.SEE_HP ? T.WEAK : 0) - (home ? T.HOME : 0),   // lowest wins; health only as near as its bar shows
+    leave: (lv, d, owed, gap) => !!(lv && gap && !owed && d > T.GAP),                 // over a gap, not hitting us, not at our bed
+    finish: (lv, left, d) => !!lv && left < Math.max(0, d - 3) / 5.5 + T.GRIT[lv] };  // seconds of digging left against how soon they arrive
+})();
+// BOT CHOICES]
+// is there open sky between us? (a finished bridge counts as ground)
+function gapTo(e, o) {
+  const y = Math.floor(e.pos.y + 0.01);
+  for (let k = 1; k < 4; k++) if (!groundUnder(Math.floor(lerp(e.pos.x, o.pos.x, k / 4)), y, Math.floor(lerp(e.pos.z, o.pos.z, k / 4)), 5)) return true;
+  return false;
+}
+// who to fight, if anyone
+function botFoe(e) {
+  const ai = e.ai, lv = G.R.diff, D = BOTD[G.R.diff], bc = bedCentre(e.team), bed = !!G.beds[e.team];
+  if (!lv) {
+    const f = nearestFoe(e, D.chase) || (bed && nearestFoe(e, D.guard, bc));
+    return f && Math.hypot(f.pos.x - e.pos.x, f.pos.z - e.pos.z) > D.chase + 6 ? null : f;
+  }
+  let best = null, bs = 1e9;
+  for (const o of ents.values()) {
+    if (o.team === e.team || !o.alive || o.out || o.shield > gms() || Math.abs(o.pos.y - e.pos.y) >= 5) continue;
+    if (ai.ign === o.id && ai.ignUntil > matchSec()) continue;
+    const d = Math.hypot(o.pos.x - e.pos.x, o.pos.z - e.pos.z);
+    const hit = e.lastHitBy === o.id && gms() - e.lastHitT < BB.T.OWED_S * 1000;
+    const home = bed && Math.hypot(o.pos.x - bc.x, o.pos.z - bc.z) < D.guard;
+    if (d > D.chase + (home || hit ? 6 : 0)) continue;
+    if (ai.state !== 'hunt' && BB.leave(lv, d, hit || home, d > BB.T.GAP && gapTo(e, o))) continue;
+    const s = BB.foe(lv, d, ai.foe === o, o.hp, hit, home);
+    if (s < bs) { bs = s; best = o; }
+  }
+  return best;
+}
 function botBlock(e) { return e.inv.felt > 0 ? 'felt' : e.inv.plank > 0 ? 'plank' : e.inv.brick > 0 ? 'brick' : null; }
 function botBlocks(e) { return e.inv.felt + e.inv.plank + e.inv.brick; }
 function botPlace(e, x, y, z) {
@@ -1773,14 +1809,15 @@ function botThink(e, dt) {
   if (ms < 0) return { mx: 0, mz: 0, jump: false };
   if (ai.decideT <= 0) {
     ai.decideT = D.react * rnd(0.8, 1.2);
-    const bc = bedCentre(e.team);
-    ai.foe = nearestFoe(e, D.chase) || (G.beds[e.team] && nearestFoe(e, D.guard, bc));
-    if (ai.foe && Math.hypot(ai.foe.pos.x - e.pos.x, ai.foe.pos.z - e.pos.z) > D.chase + 6) ai.foe = null;
+    ai.foe = botFoe(e);
   }
-  const foe = ai.foe && ai.foe.alive && !ai.foe.out ? ai.foe : null;
+  let foe = ai.foe && ai.foe.alive && !ai.foe.out ? ai.foe : null;
+  // nearly through to a bed: finish that first (leftT goes stale by itself if we are knocked away)
+  const dig = ms - ai.leftT < 0.3 && BB.finish(G.R.diff, ai.left, foe ? Math.hypot(foe.pos.x - e.pos.x, foe.pos.z - e.pos.z) : 99);
+  if (dig) foe = null;
   // the bow: stop, draw and loose at someone we can't (or won't) reach
   ai.bowCd = (ai.bowCd || 0) - dt;
-  if (e.inv.bow && e.inv.arrow > 0 && ai.state !== 'cover' && e.onGround) {
+  if (e.inv.bow && e.inv.arrow > 0 && !dig && ai.state !== 'cover' && e.onGround) {
     if (!ai.shoot && ai.bowCd <= 0 && (!foe || Math.hypot(foe.pos.x - e.pos.x, foe.pos.z - e.pos.z) > 6)) { const b = bowFoe(e); if (b) { ai.shoot = b; e.drawT = 0; } else ai.bowCd = 0.6; }
     if (ai.shoot) {
       const o = ai.shoot;
@@ -1906,7 +1943,8 @@ function botThink(e, dt) {
       if (t < 0 || !G.beds[t]) {
         // bed gone: hunt anyone left on that island, then go home to restock
         const f = nearestFoe(e, 30);
-        if (f && Math.hypot(f.pos.x - e.pos.x, f.pos.z - e.pos.z) < 22) { ai.foe = f; break; }
+        const fd = f ? Math.hypot(f.pos.x - e.pos.x, f.pos.z - e.pos.z) : 99;
+        if (fd < 22 && !BB.leave(G.R.diff, fd, false, fd > BB.T.GAP && gapTo(e, f))) { ai.foe = f; break; }
         ai.state = botBlocks(e) > 16 ? 'rush' : 'home'; ai.path = null; break;
       }
       const bc = bedCentre(t), d = Math.hypot(bc.x - e.pos.x, bc.z - e.pos.z);
@@ -1915,7 +1953,11 @@ function botThink(e, dt) {
         eyeOf(e, _v1); _v2.set(bc.x - _v1.x, GY + 0.4 - _v1.y, bc.z - _v1.z).normalize();
         const h = rayBlock(_v1, _v2, 4);
         if (h) {
-          if (h.b === B.BED || breakable(h.x, h.y, h.z)) { botMine(e, h.x, h.y, h.z, dt); return { mx: 0, mz: 0, jump: false }; }
+          if (h.b === B.BED || breakable(h.x, h.y, h.z)) {
+            const done = ai.mx === h.x && ai.my === h.y && ai.mz === h.z ? ai.mineP : 0;
+            ai.left = breakTime(e, h.b, bestTool(e, h.b)) - done + (h.b === B.BED ? 0 : 1.4); ai.leftT = ms;   // 1.4 s for the bed itself behind it
+            botMine(e, h.x, h.y, h.z, dt); return { mx: 0, mz: 0, jump: false };
+          }
         }
         return goTo(bc, true);
       }
@@ -1938,7 +1980,7 @@ function coverCells(t) {
 }
 function bedCovered(t) { return coverCells(t).every(c => get(c[0], c[1], c[2]) !== 0); }
 function nextCoverCell(t) { return coverCells(t).find(c => get(c[0], c[1], c[2]) === 0 && cellFree(c[0], c[1], c[2])) || null; }
-function newAI(role) { return { role, state: 'gather', until: 0, placeCd: 0, decideT: 0, foe: null, path: null, wp: 0, mineP: 0, axis: null, axisT: 0, lazy: rnd(0.85, 1.35) }; }
+function newAI(role) { return { role, state: 'gather', until: 0, placeCd: 0, decideT: 0, foe: null, path: null, wp: 0, mineP: 0, axis: null, axisT: 0, lazy: rnd(0.85, 1.35), left: 0, leftT: -9 }; }
 
 // ------------------------------------------------------------------ doing things (shared by player and bots)
 function doBreak(e, x, y, z) {
@@ -3081,7 +3123,7 @@ requestAnimationFrame(t => { last = t; frame(t); });
 LK.game = { G, ents, get me() { return me; }, S, sfx, burst, showScreen, again() { for (const e of ents.values()) if (LK.dress && (e.kind === 'me' || e.kind === 'remote')) LK.dress(e, lookOf(e.id)); dressWorld(); rebuildDirty(true); } };
 
 // test hook (automated browsers only)
-if (navigator.webdriver) window.__bunk = {
+if (navigator.webdriver) window.__bunk = { BB,
   G, ents, S, scene, get me() { return me; }, startSolo, Net, world, get, setBlock, breakBed, buy, SHOP, matchSec, camera, renderer,
   give(k, n) { me.cur[k] += n; updRes(true); }, tp(x, y, z) { me.pos.set(x, y, z); me.vel.set(0, 0, 0); },
   skip(sec) { G.R.st -= sec * 1000; },

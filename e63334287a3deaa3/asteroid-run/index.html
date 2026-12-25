@@ -1515,7 +1515,9 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 // ---------- HUD ----------
 let bannerTimer=0;
 function banner(a,b,secs){const el=$('banner');el.querySelector('b').textContent=a;el.querySelector('span').textContent=b||'';el.style.opacity=1;clearTimeout(bannerTimer);bannerTimer=setTimeout(()=>{el.style.opacity=0},secs*1000)}
-function flash(col,op){const f=$('flash');f.style.background=col||'#fff';f.style.transition='none';f.style.opacity=op||.5;requestAnimationFrame(()=>requestAnimationFrame(()=>{f.style.transition='opacity .3s';f.style.opacity=0}))}
+// the device asks for less movement: no shaking, no full-screen flashes, no lurching view (drawing only)
+const CALM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+function flash(col,op){if(CALM)return;const f=$('flash');f.style.background=col||'#fff';f.style.transition='none';f.style.opacity=op||.5;requestAnimationFrame(()=>requestAnimationFrame(()=>{f.style.transition='opacity .3s';f.style.opacity=0}))}
 // a quick word that pops up under the middle of the screen (streaks, close calls)
 function pop(t,cls){const el=$('pop');el.textContent=t;el.className='';void el.offsetWidth;el.className='go '+(cls||'')}
 let hudLast='';
@@ -1627,9 +1629,9 @@ function draw(dt){
     const tall=camera.aspect<.8;
     const C=AR.camStep(W,s,G.cam,dt,{tall,back:G.mode==='menu'?5:4.3});
     camera.position.set(C.x,C.y,C.z);camera.up.set(C.ux,C.uy,0);camera.lookAt(C.lx,C.ly,C.lz);
-    if(G.shake>0){G.shake=Math.max(0,G.shake-dt*.9);const a=G.shake;camera.position.x+=(Math.random()-.5)*a;camera.position.y+=(Math.random()-.5)*a}
+    if(G.shake>0){G.shake=Math.max(0,G.shake-dt*.9);const a=CALM?0:G.shake;camera.position.x+=(Math.random()-.5)*a;camera.position.y+=(Math.random()-.5)*a}
     // a speed strip widens the view a little while it lasts
-    const fk=s.bst>0?Math.min(1,s.bst/.4):0;if(Math.abs(fk-G.fovK)>.01||G.fovK){G.fovK+=(fk-G.fovK)*Math.min(1,dt*8);if(G.fovK<.01)G.fovK=0;camera.fov=baseFov+7*G.fovK;camera.updateProjectionMatrix()}
+    const fk=s.bst>0&&!CALM?Math.min(1,s.bst/.4):0;if(Math.abs(fk-G.fovK)>.01||G.fovK){G.fovK+=(fk-G.fovK)*Math.min(1,dt*8);if(G.fovK<.01)G.fovK=0;camera.fov=baseFov+7*G.fovK;camera.updateProjectionMatrix()}
     trail(dt,P);
   }
   // the sky follows the zone (Endless) and goes black in the dark
