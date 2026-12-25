@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Pages hold still while they load": "Las páginas no se mueven al cargar",
+    "Home": "Inicio",
+    "Marketplace": "Marketplace",
+    "Text on the home page, Outreach and About no longer shifts when the fonts arrive.": "El texto de la página de inicio, Outreach y About ya no se mueve cuando llegan las fuentes.",
+    "The Marketplace keeps room for its listings, so nothing jumps under your cursor.": "El Marketplace guarda el espacio de sus anuncios, así que nada salta bajo el cursor.",
     "Blitzline: a much faster start": "Blitzline: arranca mucho más rápido",
     "Blitzline": "Blitzline",
     "Once the stadium is up, Kick off starts at once if you keep the two teams from the menu, and so does Play again.": "Con el estadio listo, el partido empieza al instante si mantienes los dos equipos del menú, y también al volver a jugar.",

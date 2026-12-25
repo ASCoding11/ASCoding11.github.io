@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.22', title: 'Pages hold still while they load', kind: 'fix',
+     tags: ['Home', 'Marketplace'], items: [
+      'Text on the home page, Outreach and About no longer shifts when the fonts arrive.',
+      'The Marketplace keeps room for its listings, so nothing jumps under your cursor.']},
     {date: '2026-12-25', version: '2.233.21', title: 'Blitzline: a much faster start', kind: 'fix',
      tags: ['Blitzline'], items: [
       'The menu is up in well under a second on a computer, instead of more than one, and the stadium is built behind it.',
