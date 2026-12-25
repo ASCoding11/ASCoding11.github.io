@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Battle Royale: weapon swaps you can see": "Battle Royale: cambios de arma que se ven",
+    "Battle Royale": "Battle Royale",
+    "Swapping guns now puts the old one away over your shoulder and pulls the new one out. Pistols go to your hip. It takes no longer than before.": "Al cambiar de arma, ahora guardas la anterior sobre el hombro y sacas la nueva. Las pistolas van a la cadera. No tarda más que antes.",
     "Study tools print properly": "Las herramientas de estudio se imprimen bien",
     "Print an essay from Prompted, your Docket list, handwriting pages or Harvest Steps and get dark text on white paper, even in the dark theme.": "Imprime un ensayo de Prompted, tu lista de Docket, tus páginas manuscritas o Harvest Steps y sale texto oscuro sobre papel blanco, incluso con el tema oscuro.",
     "Menus and buttons stay off the paper, and long essays and code print in full instead of being cut off.": "Los menús y botones no salen en el papel, y los ensayos y el código largos se imprimen completos en vez de cortarse.",
