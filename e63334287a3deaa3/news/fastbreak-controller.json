@@ -1,0 +1,19 @@
+{
+  "kind": "feature",
+  "title": "Fastbreak: the menus by controller too",
+  "tags": [
+    "Fastbreak"
+  ],
+  "items": [
+    "The tips, How to play and the buttons over your teammates show what is printed on your own Xbox, PlayStation or Nintendo controller",
+    "The menus work with a controller too, and unplugging it pauses",
+    "On phones, a thumb that lands just beside the stick still moves you"
+  ],
+  "es": {
+    "Fastbreak: the menus by controller too": "Fastbreak: también los menús con el control",
+    "Fastbreak": "Fastbreak",
+    "The tips, How to play and the buttons over your teammates show what is printed on your own Xbox, PlayStation or Nintendo controller": "Las pistas, Cómo se juega y los botones sobre tus compañeros muestran lo que pone en tu propio control de Xbox, PlayStation o Nintendo",
+    "The menus work with a controller too, and unplugging it pauses": "Los menús también se manejan con el control, y si se desconecta, el juego se pausa",
+    "On phones, a thumb that lands just beside the stick still moves you": "En el móvil, un pulgar que cae justo al lado de la palanca también te mueve"
+  }
+}
