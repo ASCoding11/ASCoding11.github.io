@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "The Light and Dark menu speaks Spanish": "El menú Claro y Oscuro ya está en español",
+    "Español": "Español",
+    "With the site in Spanish, the Auto, Light and Dark menu is now fully in Spanish in Boxed, in Hype Cycle Exchange and here in the Back Room.": "Con el sitio en español, el menú Auto, Claro y Oscuro ya sale completo en español en Boxed, en Hype Cycle Exchange y aquí en el Back Room.",
     "Sudoku's number keys fit sideways": "Las teclas de Sudoku caben con el teléfono de lado",
     "Sudoku": "Sudoku",
     "Play Sudoku with your phone sideways and every row of number keys stays on the screen, even with the browser's address bar showing.": "Juega Sudoku con el teléfono de lado y todas las filas de números se quedan en la pantalla, aunque se vea la barra de direcciones del navegador.",
