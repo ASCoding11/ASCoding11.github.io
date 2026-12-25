@@ -1,0 +1,11 @@
+{
+  "kind": "fix",
+  "title": "Avis miles in Spanish",
+  "items": [
+    "Playing in Spanish? The Avis miles window is now all in Spanish too, from the form to the note that says whether your claim was approved."
+  ],
+  "es": {
+    "Avis miles in Spanish": "Las millas Avis, en español",
+    "Playing in Spanish? The Avis miles window is now all in Spanish too, from the form to the note that says whether your claim was approved.": "¿Jugás en español? La ventana de las millas Avis ahora también está toda en español, desde el formulario hasta el aviso que dice si aprobaron tu pedido."
+  }
+}
