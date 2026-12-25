@@ -119,12 +119,21 @@ goes by time, as every page in the room must agree.
 **Who is right about a result online.** The page that drives a car is right about its finish time, best lap and
 penalty: `applySnap` takes them as they come, even over a time this page already had, and `recount` works out the
 winner's time and the fastest lap again. This matters after a lost connection: a page that is cut off drives everyone
-else's cars on by itself and makes up times for them, which the real ones then replace, on the results table too
-(`resultRows` draws only the table; `showResults` around it reports the result, so call that once). While it is cut off
+else's cars on by itself and makes up times for them, which the real ones then replace, in the table, the headline and
+the podium too (`resultsAgain`). Once a driver has said they finished (`c.sure`), nobody takes that back: not the host,
+not the bots' list, not the driver's own page opened again. Their node stops saying so when they reload or leave, so the
+host passes finished results on in `fr` in its own node (`seat,fin,best,pen,uid,name`, joined by `|`, `Net.doneOf`), and
+`alreadyHome` fills them in for whoever missed them. Pages from before `fr` ignore it. The rating and the cosmetics go
+out once, by the final order (`settleResults`): at once when every driver's own time is in, otherwise after 2 s, or when
+the signal is back; leaving the room or the next race sends them first. While a page is cut off
 from people who were still there it doesn't end the race by itself (`Net.away`, two minutes at most). Someone who has
 already finished and then drops out keeps their car, name and time (`adoptOrphans` passes them over). A car taken over
 part way round a lap gets no time for that lap (`c.part`), since nobody on the new page saw it start, and a car that
 has been quiet for over 1.5 s can be driven through, by bots too.
+
+**Joining or reloading during a race** goes straight to the race, to watch until the next one (`afterJoin`; a bot has the
+car of someone who reloads). The round can come in while the page is still joining, so the lobby is only shown when no
+race is on; it used to be put over the running race and stay there.
 
 **Track building (`buildTrack`, `buildWorld`):** every circuit is flat and built from its points: `roundCorners`
 eases any bend tighter than `MIN_R` (14 m) and runs until none is left (Monaco's hairpin needs about 2,000 passes;

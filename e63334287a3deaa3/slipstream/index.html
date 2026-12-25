@@ -2019,6 +2019,15 @@ const Net={
     }
     return m;
   },
+  // The results of drivers who are home but no longer say so themselves: they left, or they reloaded the page. The host
+  // passes these on, for anyone who was cut off at that moment; someone else does only while the host doesn't have them.
+  doneOf(){
+    const h=this.amHost?null:this.others.get(this.host),has='|'+(h&&h.v.rid===race.id&&h.v.fr||'');
+    return race.cars.filter(c=>{
+      if(c.ctrl!=='remote'||c.bot||!c.sure||!c.fin||has.includes('|'+c.seat+','))return false;
+      const o=this.others.get(c.owner);return !(o&&o.v.rid===race.id&&+o.v.f>0);
+    }).map(c=>[c.seat,c.fin.toFixed(3),c.best?c.best.toFixed(3):0,c.pen||0,c.owner,c.name.replace(/[,|]/g,' ')].join(',')).join('|');
+  },
   stateOf(){
     const col=mySeat>=0&&mySeat<SEATS?TEAMS[mySeat>>1].c:'#f3f5f9';
     // n, c, x, z, h and ts are always sent (zeros until there's a car): the shared database rules expect that shape
@@ -2032,6 +2041,7 @@ const Net={
         const bots=race.cars.filter(c=>c.ctrl==='bot');
         o.bt=bots.map(c=>[c.seat,c.x.toFixed(1),c.z.toFixed(1),c.h.toFixed(3),c.v.toFixed(1),c.P.toFixed(1),c.fin?c.fin.toFixed(3):0,c.best?c.best.toFixed(3):0,(c.boost?1:0)+(c.brk>.3?2:0)+(c.drsOpen?4:0),c.steer.toFixed(2),c.pen||0].join(',')).join('|');
       }
+      const fr=this.doneOf();if(fr)o.fr=fr;
     }
     return o;
   },
@@ -2096,7 +2106,7 @@ const Net={
   elect(){
     const t=this.asOf();let best=this.uid,bj=this.j;
     for(const [k,o] of this.others){if(t-o.ts>8000)continue;const j=+o.v.j||o.ts;if(j<bj||(j===bj&&k<best)){best=k;bj=j}}
-    const was=this.amHost;this.amHost=best===this.uid;
+    const was=this.amHost;this.host=best;this.amHost=best===this.uid;
     if(this.amHost&&!was)this.hostSince=performance.now();
     if(was&&!this.amHost&&race&&race.online&&!race.attract){
       // someone who was here first is back: hand the bots over
@@ -2125,13 +2135,14 @@ function onPlayerNode(uid,v){
   const seat=race.uidSeat.get(uid);
   if(seat!=null){
     const c=race.seatCar[seat];
+    if(c&&c.ctrl==='remote'&&!c.bot&&c.owner===uid&&+v.f>0)c.sure=1;   // in the driver's own words
     if(c&&c.ctrl==='remote'&&!c.bot&&c.owner===uid&&typeof v.x==='number')applySnap(c,{t:ts,x:+v.x,z:+v.z,h:+v.h,v:+v.v,P:+v.P,f:+v.f||0,bl:+v.bl||0,b:v.b|0,st:+v.st||0,pn:+v.pn||0});
   }
   if(typeof v.bt==='string'&&v.bt){
     for(const part of v.bt.split('|').slice(0,SEATS)){
       const f=part.split(',');if(f.length<10)continue;
       const s=f[0]|0;if(s<0||s>=SEATS)continue;
-      const c=race.seatCar[s];if(!c)continue;
+      const c=race.seatCar[s];if(!c||!c.bot&&c.sure)continue;   // (a driver who is home keeps their car and their result)
       if(c.ctrl==='me'){ // our seat went to a bot while we were away
         race.me=null;c.ctrl='remote';c.bot=true;c.name=DRIVERS[s].n;c.code=DRIVERS[s].c;refreshCarMesh(c);
         toast('You lost connection, so a bot took over your car.');
@@ -2142,6 +2153,7 @@ function onPlayerNode(uid,v){
       applySnap(c,{t:ts,x:+f[1],z:+f[2],h:+f[3],v:+f[4],P:+f[5],f:+f[6]||0,bl:+f[7]||0,b:f[8]|0,st:+f[9]||0,pn:+f[10]||0});
     }
   }
+  if(typeof v.fr==='string'&&v.fr)for(const part of v.fr.split('|').slice(0,SEATS))alreadyHome(part.split(','));
 }
 function onPlayerGone(uid){
   const o=Net.others.get(uid);Net.others.delete(uid);lobbyDirty=true;
@@ -2164,8 +2176,24 @@ function recount(){
     if(c.best&&(!R.fastest||c.best<R.fastest)){R.fastest=c.best;R.fastSeat=c.seat}
   }
 }
+// Someone passes on the result of a driver who has finished and no longer says so (Net.doneOf): [seat, finish, best lap,
+// penalty, uid, name]. It fills in a car that went to a bot here, or our own car after a reload.
+function alreadyHome(f){
+  const seat=f[0]|0,fin=+f[1],best=+f[2],pen=+f[3];
+  if(!(seat>=0&&seat<SEATS&&fin>0&&fin<1e6&&best>=0&&pen>=0)||race.uidSeat.get(f[4])!==seat)return;
+  let c=race.seatCar[seat];
+  if(!c){c=race.gone&&race.gone[seat];if(!c)return;putBack(c)}   // (a party race: the car had left with its driver)
+  if(c.fin&&!c.bot&&(c.sure||c.ctrl==='me'))return;
+  const mine=f[4]===Net.uid,was=c.bot;
+  if(mine){c.ctrl='me';race.me=c;if(was)c.name=myName||'Driver';$('touch').hidden=true}
+  else{c.ctrl='remote';c.owner=f[4];c.name=cleanName(f[5])||'Driver'}
+  c.bot=false;c.code=codeOf(c.name);if(was)refreshCarMesh(c);
+  c.fin=fin;c.best=best;c.pen=pen;c.finK=race.laps;c.sure=1;
+  recount();resultsAgain();
+}
 function applySnap(c,s){
   if(!isFinite(s.x)||!isFinite(s.z)||!isFinite(s.P))return;
+  if(c.sure&&!s.f){s.f=c.fin;s.bl=c.best;s.pn=c.pen||0}   // home is home: a page that was reloaded starts this race again, but its driver doesn't
   const first=!c.snap;
   c.snap=s;
   // Whoever drives a car is right about it. While this page was cut off it drove on by itself, and may have made up a
@@ -2174,7 +2202,7 @@ function applySnap(c,s){
   if(s.pn>(c.pen||0)&&race&&!race.attract)toast('+'+(+(s.pn-(c.pen||0)).toFixed(1))+' s · '+c.name+' cut the track','pen');
   c.fin=s.f;c.best=s.bl;c.pen=s.pn;
   if(fixed)recount();
-  if(fresh&&state==='results'&&race&&!race.gp)resultRows();
+  if(fresh)resultsAgain();
   c.boost=!!(s.b&1);c.brk=s.b&2?1:0;c.drsOpen=!!(s.b&4);if(QUIZ_ON)c.qe=(s.b>>3)&15;
   // lane and heading relative to the track, so the car can be carried round corners between updates
   const T=track,i=nearest(s.x,s.z,c.snapIdx!=null?c.snapIdx:c.idx);c.snapIdx=i;
@@ -2208,9 +2236,13 @@ function predictRemote(c,dt){
 }
 function dropCar(c){
   const i=race.cars.indexOf(c);if(i<0)return;
-  race.cars.splice(i,1);race.seatCar[c.seat]=undefined;
+  race.cars.splice(i,1);race.seatCar[c.seat]=undefined;(race.gone=race.gone||{})[c.seat]=c;
   if(c.mesh){scene.remove(c.mesh.g);const k=carMeshes.indexOf(c.mesh);if(k>=0)carMeshes.splice(k,1)}
   if(cam.watch===c.seat)cam.watch=-1;
+}
+function putBack(c){
+  race.cars.push(c);race.seatCar[c.seat]=c;delete race.gone[c.seat];
+  if(c.mesh){scene.add(c.mesh.g);carMeshes.push(c.mesh)}
 }
 // The host drives every car nobody live is driving: bots, and anyone who left mid-race (not in a party race: no bots).
 // Someone who had already finished keeps their car, name and result.
@@ -2291,6 +2323,7 @@ function startOnlineRace(r){
     humans.set(seat,{uid,me,name:me?(myName||'Driver'):cleanName(o&&o.v.n)||'Driver'});
     uidSeat.set(uid,seat);
   }
+  settleResults(true);
   Net.elect();
   newRace({track:r.tr|0,laps:clamp(r.laps|0,1,20),go:+r.go,grid,humans,runBots:Net.amHost,online:true,id:r.id,skill:DIFF.hard,party:partyRoom()});
   race.uidSeat=uidSeat;
@@ -3124,6 +3157,7 @@ function attractRace(){
 }
 function toMenu(){
   if(window.BackRoomReplay)BackRoomReplay.stop();
+  settleResults(true);
   if(mode==='online')Net.leave();
   mode='attract';state='menu';keys.clear();
   try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
@@ -3188,11 +3222,13 @@ function showOnlineLobby(){
   if(!race||!race.attract||attractTrack!==(Net.round?Net.round.tr|0:attractTrack))setupAttract();
   lobbySig='';renderLobby();
 }
+// In a room at last: its lobby, unless a race is already on there (the round came in while joining, and this page is in it or watching).
+function afterJoin(){if(!race||race.attract||!race.online||!Net.round||Net.round.ph!=='race'||race.id!==Net.round.id)showOnlineLobby()}
 async function joinPrivate(){
   initAudio();saveName();
   const typed=sanitizeRoom($('room').value),code=typed||randomRoom();$('room').value=code;store.set('room',code);
   busy(true);setMsg('Connecting…');
-  try{Net.leave();await Net.joinRoom('ss-'+code,false);showOnlineLobby();setMsg('');if(window.NetKeep&&NetKeep.alone)NetKeep.alone(typed,()=>Net.refs?Net.others.size:-1)}
+  try{Net.leave();await Net.joinRoom('ss-'+code,false);afterJoin();setMsg('');if(window.NetKeep&&NetKeep.alone)NetKeep.alone(typed,()=>Net.refs?Net.others.size:-1)}
   catch(err){Net.leave();mode='attract';setupAttract(prefs.track);setMsg(err.message||String(err),true)}
   finally{busy(false)}
 }
@@ -3206,7 +3242,7 @@ async function quickMatch(){
     let best=0,bs=-1;
     res.forEach((x,i)=>{if(x instanceof Error||x.n>=MAX_HUMANS)return;const s=x.n===0?500:x.ph==='lobby'?1000+x.n:100+x.n;if(s>bs){bs=s;best=i}});
     if(bs<0)throw new Error('Every public lobby is full. Try a room code instead.');
-    await Net.joinRoom(rooms[best],true);showOnlineLobby();setMsg('');
+    await Net.joinRoom(rooms[best],true);afterJoin();setMsg('');
   }catch(err){Net.leave();mode='attract';setupAttract(prefs.track);setMsg(err.message||String(err),true)}
   finally{busy(false)}
 }
@@ -3360,16 +3396,35 @@ function resultRows(){
   });
   $('resTable').querySelector('tbody').innerHTML=h;$('resTable').classList.toggle('noPen',!QUIZ_ON&&!o.some(c=>c.pen));
 }
+function resultHead(){
+  const me=race.me,myPos=me?order().indexOf(me)+1:0;
+  const solo=aloneRace();
+  $('resTitle').textContent=solo?(me&&me.fin?'Finished':'Race over'):me?(myPos===1?'You won!':'You finished P'+myPos):'Race results';
+}
+// a result was put right after the race: the table and the headline follow it
+function resultsAgain(){if(state==='results'&&race&&!race.gp){resultHead();resultRows()}}
+// The rating and the podium are given once, so online they wait until the order is settled: at once when every driver
+// has told us their own time, otherwise two seconds, and not while our own signal is gone. Leaving settles it too.
+function settleResults(now){
+  const r=race;if(!r||!r.unsettled)return;
+  const again=ms=>setTimeout(()=>{if(race===r)settleResults()},ms);
+  if(!now&&r.online){
+    if(Net.away()){again(1000);return}
+    if(!r.waited&&r.cars.some(c=>c.ctrl==='remote'&&!c.bot&&!c.sure)){r.waited=1;again(2000);return}
+  }
+  r.unsettled=0;
+  const o=order(),me=r.me,myPos=me?o.indexOf(me)+1:0;
+  // ranked rating (../elo.js): online races only, by finishing order (bots count for less)
+  if(mode==='online'&&me&&window.BackRoomElo&&!QUIZ_ON){try{BackRoomElo.report({id:Net.room+':'+r.id,won:myPos===1,opp:o.filter(c=>c!==me).map(c=>({u:c.owner,bot:c.bot||!c.owner?1:0,s:o.indexOf(c)>myPos-1?1:0}))})}catch(e){}}
+  if(COS)COS.results(me,myPos);
+}
 function showResults(){
   state='results';$('touch').hidden=true;
   if(window.BackRoomReplay)BackRoomReplay[race.gp&&race.gp.q?'stop':'end']();   // offer the last ~15 s as a clip (not of qualifying)
   if(race.gp){GP.results();return}
   const o=order(),me=race.me;
   const myPos=me?o.indexOf(me)+1:0;
-  // ranked rating (../elo.js): online races only, by finishing order (bots count for less)
-  if(mode==='online'&&me&&window.BackRoomElo&&!QUIZ_ON){try{BackRoomElo.report({id:Net.room+':'+race.id,won:myPos===1,opp:o.filter(c=>c!==me).map(c=>({u:c.owner,bot:c.bot||!c.owner?1:0,s:o.indexOf(c)>myPos-1?1:0}))})}catch(e){}}
-  const solo=aloneRace();
-  $('resTitle').textContent=solo?(me&&me.fin?'Finished':'Race over'):me?(myPos===1?'You won!':'You finished P'+myPos):'Race results';
+  resultHead();
   $('resSub').textContent=TRACKS[race.track].n+' · '+race.laps+(race.laps>1?' laps':' lap')+(me?' · started P'+me.gridPos:'');
   resultRows();
   const online=mode==='online';
@@ -3379,7 +3434,7 @@ function showResults(){
   $('resNext').textContent=me&&mode==='practice'&&!QUIZ_ON&&gh.best&&gh.tr===race.track?LT('Your ghost on this track: {t}',{t:fmtTime(gh.best.t)})+(gh.lbRec?' · '+LT('Track record {t} · {n}',{t:fmtTime(gh.lbRec.v),n:gh.lbRec.n}):''):'';
   hideScreens();$('results').hidden=false;showHud(false);
   {const w=document.querySelector('.resWrap'),y=$('resTable').querySelector('tr.me');w.scrollTop=!QUIZ_ON&&y?Math.max(0,y.offsetTop-(w.clientHeight-y.offsetHeight)/2):0}   // your own row, wherever you finished
-  if(COS)COS.results(me,myPos);
+  race.unsettled=1;settleResults();
   showAd('adEnd');
 }
 $('again').onclick=()=>startPractice();
