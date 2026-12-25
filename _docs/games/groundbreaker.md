@@ -40,6 +40,9 @@ why) before changing it.
   appears. The ground, the sea and the sky are drawn last (`renderOrder` 4, 5, 6; the stars in chapter 4 are 7), so only
   what shows of them is worked out. A foe's plates are cut once a kind and shared (`GB.wear`), and a person, sign or foe
   that leaves lets go of its textures (`dispose`).
+- **Sharpness on a phone** (December 2026; `dots` in `js/render.js`): Low on a phone draws about 620,000 dots whatever the
+  screen (it was .85 of the page's points, 717 by 331 on its side, and looked it). `../autores.js` takes from that where it
+  is too much. Choosing another Graphics setting opens a fresh page and comes back to the save point (`Menu.keep`).
 - **On a phone** (December 2026; `tests/page.js` checks all of it on the real page): the sound stops while the page is
   out of sight or a menu holds the game, and is asked for again when you come back and at every touch until it runs
   (iPhones stop it by themselves for a call: `A.hold` and `back` in `audio.js`). If the phone takes the graphics back
