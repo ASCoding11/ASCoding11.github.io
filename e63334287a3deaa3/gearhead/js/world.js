@@ -303,7 +303,7 @@
       [[-72, -48, 72, -44], [-72, 34, 18, 38], [34, 34, 72, 38], [-72, -48, -68, 38], [68, -48, 72, 38]].forEach(function (r) { var o = mesh(box(r[2] - r[0], 0.12, r[3] - r[1]), walk, (r[0] + r[2]) / 2, 0.06, (r[1] + r[3]) / 2, false); o.receiveShadow = true; scen.add(o); });
       void lane; void yel;   // lanes, bays and arrows are painted on the lot (lotPaint below)
       // planters
-      [[-66, 30], [-30, 30], [10, 30], [64, 30], [-66, -6], [66, 8], [66, -40], [-66, -42]].forEach(function (p, i) {
+      [[-66, 18], [-30, 30], [10, 30], [64, 30], [-66, -6], [66, 8], [66, -40], [-66, -42]].forEach(function (p, i) {
         var g = new THREE.Group(); g.position.set(p[0], 0, p[1]); scen.add(g);
         g.add(mesh(box(4, 0.6, 4), plant, 0, 0.3, 0)); g.add(mesh(box(3.6, 0.1, 3.6), soil, 0, 0.62, 0, false));
         var tr = potted(0.8, i % 2); tr.position.y = 0.6; g.add(tr);
@@ -323,16 +323,30 @@
       return m;
     }
     // walls round a rectangle, with one side open (or a gap): returns the colliders. glass: the side you see through
+    /* What makes a wall more than a coloured board: a stone foot, a band along the top, posts, and between the posts windows in
+       frames (they go right through, so they are there from inside too). x, z the wall's middle in g, ww by dd its size, h its height;
+       post the colour of posts, band and frames (a paler wall if left out); wins false for no windows. Trim throws no shadow (fine). */
+    function dress(g, x, z, ww, dd, h, m, wins, post) {
+      var along = ww > dd, len = Math.max(ww, dd), t = Math.min(ww, dd), n = Math.max(1, Math.round(len / 4.4)), step = (len - 0.4) / n, i;
+      if (!post) { var c = m.color.clone(), pale = c.r + c.g + c.b > 2.7; post = std((pale ? c.multiply(new THREE.Color(0.86, 0.86, 0.95)) : c.lerp(new THREE.Color(1, 1, 1), 0.5)).getHex(), 0.8); }
+      function put(l, bh, b, mt, at, y) { var o = mesh(along ? box(l, bh, b) : box(b, bh, l), mt, along ? x + at : x, y, along ? z : z + at, false); o.userData.fine = true; g.add(o); }
+      if (len < 1.2) { put(len + 0.12, h, t + 0.12, post, 0, h / 2); return; }
+      put(len + 0.2, 0.42, t + 0.24, stone, 0, 0.21); put(len + 0.16, 0.3, t + 0.2, post, 0, h - 0.15);
+      for (i = 0; i <= n; i++) put(0.42, h, t + 0.14, post, -len / 2 + 0.2 + i * step, h / 2);
+      if (!wins || step < 2.6) return;
+      var wh = h > 7 ? 2.2 : h > 5.5 ? 1.5 : 1.1, y = h > 7 ? 3.6 : h * 0.56, wd = Math.min(2.6, step - 1.5);
+      for (i = 0; i < n; i++) { var at = -len / 2 + 0.2 + (i + 0.5) * step; put(wd + 0.36, wh + 0.36, t + 0.12, post, at, y); put(wd, wh, t + 0.18, glassM, at, y); put(0.1, wh, t + 0.24, post, at, y); put(wd + 0.6, 0.16, t + 0.4, post, at, y - wh / 2 - 0.2); }
+    }
     function walls(g, cx, cz, w, d, h, m, open, gap, glass) {
       var t = 0.3, out = [], hw = w / 2, hd = d / 2, side;
       function wall(x0, z0, x1, z1) {
         var ww = Math.max(t, x1 - x0), dd = Math.max(t, z1 - z0), gls = glass === side || m === glassW;
-        var o = mesh(box(ww, h, dd), gls ? glassW : m, (x0 + x1) / 2 - cx, h / 2, (z0 + z1) / 2 - cz); o.receiveShadow = true; g.add(o);
+        var o = mesh(box(ww, h, dd), gls ? glassW : m, (x0 + x1) / 2 - cx, h / 2, (z0 + z1) / 2 - cz); o.receiveShadow = true; g.add(o); if (!gls) dress(g, (x0 + x1) / 2 - cx, (z0 + z1) / 2 - cz, ww, dd, h, m, true);
         out.push({ x0: x0, z0: z0, x1: x1, z1: z1, h: h, glass: gls });
       }
       var sides = { n: [cx - hw, cz - hd, cx + hw, cz - hd + t], s: [cx - hw, cz + hd - t, cx + hw, cz + hd], w: [cx - hw, cz - hd, cx - hw + t, cz + hd], e: [cx + hw - t, cz - hd, cx + hw, cz + hd] };
       for (var k in sides) {
-        if (k === open) continue;
+        if (open && open.indexOf(k) >= 0) continue;   // (open: the sides without a wall, 's' or 'ew')
         var s = sides[k]; side = k;
         if (gap && gap.side === k) {   // a doorway in the middle
           if (k === 'n' || k === 's') { wall(s[0], s[1], cx + (gap.at || 0) - gap.w / 2, s[3]); wall(cx + (gap.at || 0) + gap.w / 2, s[1], s[2], s[3]); }
@@ -358,7 +372,13 @@
     };
     // the height to draw o at (a person, a car): the floor under it, reached in a tenth of a second so a doorstep is a step and not a jump
     W.stand = function (o, x, z, dt) { var y = W.floorAt(x, z); return (o.floor = o.floor == null || dt == null ? y : o.floor + (y - o.floor) * Math.min(1, dt * 16)); };
-    function roofPlane(g, w, d, y, m, x, z) { var o = mesh(box(w, 0.35, d), m, x || 0, y, z || 0); g.add(o); W.roofs.push(o); return o; }
+    // a flat roof with a raised edge and, on the bigger ones, two vents: one shape, as it goes see-through when you are under it
+    function roofPlane(g, w, d, y, m, x, z) {
+      var o = mesh(box(w, 0.35, d), m, x || 0, y, z || 0), R = 0.3; g.add(o); W.roofs.push(o);
+      [-1, 1].forEach(function (s) { o.add(mesh(box(w, 0.3, R), m, 0, 0.32, s * (d - R) / 2), mesh(box(R, 0.3, d - R * 2), m, s * (w - R) / 2, 0.32, 0)); });
+      if (w > 11 && d > 9) [[0.24, -0.2], [0.24, 0.12]].forEach(function (p) { o.add(mesh(box(1.7, 0.8, 1.2), std(0xd8d2e6, 0.8), p[0] * w, 0.55, p[1] * d), mesh(box(1.3, 0.06, 0.8), dark, p[0] * w, 0.97, p[1] * d, false)); });
+      M.bake(o); return o;
+    }
     var white = std(0xffffff, 0.6), cream = std(0xfff0cc, 0.8), red = std(0xff3d4e, 0.6), navy = std(0x2f5bff, 0.6), goldM = M.pbr(0xffc21f, 0.3, 0.8, { emissive: 0x7a5200 });
     var rust = std(0xf08a3e, 0.95), oldRoof = std(0xd2493a, 0.8), concrete = std(0xeee4d2, 0.9), steel = M.pbr(0xc8d2e0, 0.35, 0.7, { emissive: 0x1a2030 }), glassW = new THREE.MeshStandardMaterial({ color: 0x9fe8ff, emissive: 0x1a5a7a, roughness: 0.05, metalness: 0.3, transparent: true, opacity: 0.4, depthWrite: false });
     var dark = M.dark;
@@ -403,9 +423,7 @@
         return [{ x0: -50.3, z0: -26.7, x1: -49.3, z1: -25.9, h: 1.7 }, { x0: -44.6, z0: -26.7, x1: -43.6, z1: -25.9, h: 1.9 }];
       },
       wash: function (g) {
-        var cl = walls(g, A.wash[0], A.wash[1], 20, 8, 4.4, std(0x7fd8ff, 0.6), null, null);
-        cl = cl.filter(function (c) { return c.z1 - c.z0 < 1; });   // only the long sides: cars drive through the ends
-        g.children.slice().forEach(function (o) { if (o.geometry && o.geometry.parameters && o.geometry.parameters.depth > 1) g.remove(o); });
+        var cl = walls(g, A.wash[0], A.wash[1], 20, 8, 4.4, std(0x7fd8ff, 0.6), 'ew');   // only the long sides: cars drive through the ends
         roofPlane(g, 20.6, 8.6, 4.5, std(0x1f6bff, 0.5));
         W.brushes = [];
         [-4, 0, 4].forEach(function (x) { [-2.2, 2.2].forEach(function (z) { var b = mesh(cyl(0.55, 0.55, 3.4, 10), std(0xff5ad1, 0.9), x, 1.9, z); g.add(b); W.brushes.push(b); }); });
@@ -469,7 +487,7 @@
         var water = mesh(cyl(6.4, 6.4, 0.1, 32), std(0x5fc3e8, 0.1, 0.2), 0, 0.8, 0, false); g.add(water);
         g.add(mesh(cyl(0.8, 1.2, 2.6, 12), std(0xe8e2d4, 0.6), 0, 1.6, 0));
         var jet = mesh(cyl(0.2, 0.6, 3, 10), new THREE.MeshStandardMaterial({ color: 0xbfefff, transparent: true, opacity: 0.6 }), 0, 4.2, 0, false); g.add(jet); W.jet = jet;
-        for (var i = 0; i < 8; i++) { var a = i / 8 * Math.PI * 2, p = mesh(box(1.4, 0.5, 1.4), std(0xe0b8d8, 0.8), Math.cos(a) * 9.5, 0.25, Math.sin(a) * 9.5); g.add(p); }
+        for (var i = 0; i < 8; i++) { var a = i / 8 * Math.PI * 2; if (i !== 1) g.add(mesh(box(1.4, 0.5, 1.4), std(0xe0b8d8, 0.8), Math.cos(a) * 9.5, 0.25, Math.sin(a) * 9.5)); }   // (a planter stands where the second one would)
         return [{ x0: A.fountain[0] - 6.5, z0: A.fountain[1] - 6.5, x1: A.fountain[0] + 6.5, z1: A.fountain[1] + 6.5, h: 0.9 }];
       },
       coast: function (g) {
@@ -721,7 +739,7 @@
       var slots = big ? (annex ? 6 : 4) : 2, x0 = L.BAYS[0].x - 3.4, x1 = L.BAYS[slots - 1].x + 3.4, z0 = -39, z1 = -24.5, h = big ? 6.2 : 4.4;
       var cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
       var wl = [[x0, z0, x1, z0 + 0.35], [x0, z0, x0 + 0.35, z1], [x1 - 0.35, z0, x1, z1]];
-      wl.forEach(function (w) { var o = mesh(box(w[2] - w[0], h, w[3] - w[1]), wallM, (w[0] + w[2]) / 2, h / 2, (w[1] + w[3]) / 2); o.receiveShadow = true; g.add(o); dynBoxes.garage.push({ x0: w[0], z0: w[1], x1: w[2], z1: w[3], h: h }); });
+      wl.forEach(function (w) { var o = mesh(box(w[2] - w[0], h, w[3] - w[1]), wallM, (w[0] + w[2]) / 2, h / 2, (w[1] + w[3]) / 2); o.receiveShadow = true; g.add(o); dress(g, (w[0] + w[2]) / 2, (w[1] + w[3]) / 2, w[2] - w[0], w[3] - w[1], h, wallM, painted || big || w[2] - w[0] < 1, painted || big ? null : std(0xb5652c, 0.9)); dynBoxes.garage.push({ x0: w[0], z0: w[1], x1: w[2], z1: w[3], h: h }); });
       // a front wall above the doors, posts between bays
       var fw = mesh(box(x1 - x0, h - 3.9, 0.35), wallM, cx, 3.9 + (h - 3.9) / 2, z1); g.add(fw);
       for (var i = 0; i <= slots; i++) { var px = L.BAYS[0].x - 3.2 + i * 6.4; g.add(mesh(box(0.5, 3.9, 0.5), trim, px, 1.95, z1)); dynBoxes.garage.push({ x0: px - 0.3, z0: z1 - 0.3, x1: px + 0.3, z1: z1 + 0.3, h: 3.9 }); }
@@ -867,7 +885,7 @@
       if (!STRUCT[id] || W.structs[id]) return W.structs[id];
       var g = new THREE.Group(), a = A[id] || [0, 0]; g.position.set(a[0], 0, a[1]);
       var cl = STRUCT[id](g) || [];
-      g.traverse(function (o) { if (o.isMesh && !o.material.transparent) { o.castShadow = true; } });
+      g.traverse(function (o) { if (o.isMesh && !o.material.transparent && !o.userData.fine) o.castShadow = true; });
       var foot = footOf(cl, a); if (foot.length) g.add(M.skirt(foot));
       // fold the building into a few shapes; roofs that lift off and parts that move stay on their own
       var own = [W.turntable, W.jet, W.truck, W.washCar, W.fan, W.yacht].concat(W.brushes || [], W.flags || [], W.roofs, W.cupG || []).filter(function (o) { return o && o.parent === g; });
