@@ -86,7 +86,7 @@
     // mown grass: two greens in wide stripes, a little speckle
     var grassTex = canvasTex(256, 256, function (x, w, h) { noise(x, w, h, '#4fc94a', 1400, 0.05); x.fillStyle = 'rgba(150,240,90,.22)'; x.fillRect(0, 0, w / 2, h); for (var i = 0; i < 30; i++) { x.fillStyle = 'rgba(30,140,60,.10)'; x.beginPath(); x.arc(Math.random() * w, Math.random() * h, 8 + Math.random() * 20, 0, 7); x.fill(); } }, [120, 120]);
     // the lot: warm peach paving in big tiles with terracotta joints
-    var concTex = canvasTex(256, 256, function (x, w, h) { noise(x, w, h, '#f6c592', 1600, 0.05); x.fillStyle = '#fbd3a6'; x.fillRect(8, 8, w - 16, h - 16); x.strokeStyle = 'rgba(236,150,96,.55)'; x.lineWidth = 5; x.strokeRect(0, 0, w, h); }, [36, 22]);
+    var concTex = canvasTex(512, 512, function (x, w, h) { noise(x, w, h, '#f6c592', 1600, 0.05); x.fillStyle = '#fbd3a6'; x.fillRect(16, 16, w - 32, h - 32); x.strokeStyle = 'rgba(236,150,96,.55)'; x.lineWidth = 10; x.strokeRect(0, 0, w, h); }, [36, 22]);
     function roadTex(len, wide, dashed) {
       return canvasTex(128, 128, function (x, w, h) {
         noise(x, w, h, '#5a5270', 700, 0.06);
@@ -104,50 +104,54 @@
       var m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), M.toon({ map: tx, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 }));
       m.rotation.x = -Math.PI / 2; m.position.set((l[0] + l[2]) / 2, 0.02, (l[1] + l[3]) / 2); m.receiveShadow = true; root.add(m);
     });
-    /* Paint on the garage lot: one see-through sheet over the paving with the asphalt forecourt, the driveway, the
-       parking court and every line, arrow and bay number on it (it was dozens of loose strips, and a bare plane). */
+    /* Paint on the garage lot: one see-through sheet over the paving with the asphalt forecourt, the driveway, the parking court
+       and every line, arrow and bay number on it. It is only as big as the painted part of the lot, and it is drawn as masks,
+       not colours (see M.paint): red for white paint, green for yellow, both for dark stripes, blue for asphalt. */
     (function lotPaint() {
-      var l = LOTS[0], LW = l[2] - l[0], LD = l[3] - l[1], CW = lo ? 1024 : 2048, CH = Math.round(CW * LD / LW), k = CW / LW;
+      var l = [-35.2, -24.8, 33.8, 38.6], LW = l[2] - l[0], LD = l[3] - l[1], CW = lo ? 1024 : 2048, CH = Math.round(CW * LD / LW), k = CW / LW;
+      var WHITE = '#ff0000', YELLOW = '#00ff00', ADD = 'lighter', CUT = 'multiply';
       var tx = canvasTex(CW, CH, function (x) {
         function X(v) { return (v - l[0]) * k; } function Z(v) { return (v - l[1]) * k; }
+        function put(how, col) { x.globalCompositeOperation = how; x.fillStyle = x.strokeStyle = col; }
         function area(x0, z0, x1, z1, r) { M.rr(x, X(x0), Z(z0), (x1 - x0) * k, (z1 - z0) * k, (r || 1.2) * k); }
-        function line(x0, z0, x1, z1, w, col, dash) { x.strokeStyle = col; x.lineWidth = w * k; x.setLineDash(dash ? [dash * k, dash * k] : []); x.beginPath(); x.moveTo(X(x0), Z(z0)); x.lineTo(X(x1), Z(z1)); x.stroke(); x.setLineDash([]); }
-        function arrow(ax, az, dir) { x.save(); x.translate(X(ax), Z(az)); x.rotate(dir); x.fillStyle = 'rgba(255,255,255,.92)'; x.beginPath(); x.moveTo(0, -1.5 * k); x.lineTo(1.0 * k, 0.1 * k); x.lineTo(0.35 * k, 0.1 * k); x.lineTo(0.35 * k, 1.5 * k); x.lineTo(-0.35 * k, 1.5 * k); x.lineTo(-0.35 * k, 0.1 * k); x.lineTo(-1.0 * k, 0.1 * k); x.closePath(); x.fill(); x.restore(); }
-        var asph = '#8f86ac', edge = 'rgba(255,255,255,.9)';
-        // asphalt: the forecourt along the bay doors, the driveway to the road, the parking court
-        [[-34.5, -24.3, 33, -13.4], [16, -14.5, 31.5, 38], [-30.4, -12.2, 17, 12.2]].forEach(function (a) { area(a[0] - 0.25, a[1] - 0.25, a[2] + 0.25, a[3] + 0.25, 1.6); x.fillStyle = edge; x.fill(); });
-        [[-34.5, -24.3, 33, -13.4], [16, -14.5, 31.5, 38], [-30.4, -12.2, 17, 12.2]].forEach(function (a) { area(a[0], a[1], a[2], a[3], 1.4); x.fillStyle = asph; x.fill(); });
-        // a little grain, only where there is asphalt
-        x.globalCompositeOperation = 'source-atop';
-        for (var i = 0; i < 2600; i++) { x.fillStyle = 'rgba(' + (i % 2 ? '255,255,255' : '40,30,80') + ',' + (0.03 + (i % 7) * 0.008) + ')'; x.fillRect((i * 7919) % CW, (i * 104729) % CH, 3, 3); }
-        x.globalCompositeOperation = 'source-over';
+        function line(x0, z0, x1, z1, w, col, dash) { put(ADD, col); x.lineWidth = w * k; x.setLineDash(dash ? [dash * k, dash * k] : []); x.beginPath(); x.moveTo(X(x0), Z(z0)); x.lineTo(X(x1), Z(z1)); x.stroke(); x.setLineDash([]); }
+        function arrow(ax, az, dir) { put(ADD, WHITE); x.save(); x.translate(X(ax), Z(az)); x.rotate(dir); x.beginPath(); x.moveTo(0, -1.5 * k); x.lineTo(1.0 * k, 0.1 * k); x.lineTo(0.35 * k, 0.1 * k); x.lineTo(0.35 * k, 1.5 * k); x.lineTo(-0.35 * k, 1.5 * k); x.lineTo(-0.35 * k, 0.1 * k); x.lineTo(-1.0 * k, 0.1 * k); x.closePath(); x.fill(); x.restore(); }
+        function stain(ax, az, r) { var g = x.createRadialGradient(X(ax), Z(az), 0, X(ax), Z(az), r * k); g.addColorStop(0, 'rgb(255,255,188)'); g.addColorStop(0.55, 'rgb(255,255,206)'); g.addColorStop(1, '#ffffff'); put(CUT, g); x.fillRect(X(ax - r), Z(az - r), 2 * r * k, 2 * r * k); }
+        x.fillStyle = '#000000'; x.fillRect(0, 0, CW, CH);
+        // asphalt: the forecourt along the bay doors, the driveway to the road, the parking court, with a white edge round all three
+        var A = [[-34.5, -24.3, 33, -13.4], [16, -14.5, 31.5, 38], [-30.4, -12.2, 17, 12.2]];
+        A.forEach(function (a) { area(a[0] - 0.25, a[1] - 0.25, a[2] + 0.25, a[3] + 0.25, 1.6); put('source-over', '#ff00ff'); x.fill(); });
+        A.forEach(function (a) { area(a[0], a[1], a[2], a[3], 1.4); put('source-over', '#0000ff'); x.fill(); });
+        // oil where cars stand: a drop or two in most of the parking bays, more in front of the doors
+        L.QUEUE.forEach(function (q, i) { if (i % 5 !== 3) stain(q.x + (i * 37 % 10 - 5) * 0.12, q.z + (i * 53 % 10 - 5) * 0.16, 0.55 + (i * 29 % 7) * 0.09); });
+        L.BAYS.forEach(function (b, i) { stain(b.x + (i % 3 - 1) * 0.7, -17.2 - (i % 2) * 2.1, 0.7 + (i % 3) * 0.2); });
         // the lane past the bay doors and the driveway's two lanes
-        line(-33, -18.6, 15, -18.6, 0.18, 'rgba(255,255,255,.85)', 1.6);
-        line(23.8, -12, 23.8, 37, 0.2, '#ffd21f', 1.8);
-        line(16.4, 37.2, 31.1, 37.2, 0.45, edge);
+        line(-33, -18.6, 15, -18.6, 0.18, WHITE, 1.6);
+        line(23.8, -12, 23.8, 37, 0.2, YELLOW, 1.8);
+        line(16.4, 37.2, 31.1, 37.2, 0.45, WHITE);
         arrow(27.6, 26, 0); arrow(27.6, 6, 0); arrow(20, 14, Math.PI); arrow(20, 30, Math.PI); arrow(6, -16, -Math.PI / 2); arrow(-14, -16, -Math.PI / 2);
         // a hatched box and a number at each bay door
         x.textAlign = 'center'; x.textBaseline = 'middle';
         L.BAYS.forEach(function (b, n) {
-          x.save(); area(b.x - 2.7, -24.2, b.x + 2.7, -21.2, 0.3); x.clip(); x.fillStyle = '#ffd21f'; x.fillRect(X(b.x - 2.7), Z(-24.2), 5.4 * k, 3 * k);
-          x.strokeStyle = '#3a3358'; x.lineWidth = 0.34 * k; for (var q = -6; q < 8; q++) { x.beginPath(); x.moveTo(X(b.x - 2.7 + q * 0.9), Z(-21.2)); x.lineTo(X(b.x - 2.7 + q * 0.9 + 3), Z(-24.2)); x.stroke(); }
+          x.save(); area(b.x - 2.7, -24.2, b.x + 2.7, -21.2, 0.3); x.clip(); put(ADD, YELLOW); x.fillRect(X(b.x - 2.7), Z(-24.2), 5.4 * k, 3 * k);
+          put(ADD, WHITE); x.lineWidth = 0.34 * k; for (var q = -6; q < 8; q++) { x.beginPath(); x.moveTo(X(b.x - 2.7 + q * 0.9), Z(-21.2)); x.lineTo(X(b.x - 2.7 + q * 0.9 + 3), Z(-24.2)); x.stroke(); }
           x.restore();
-          x.fillStyle = '#ffffff'; x.font = '900 ' + Math.round(1.7 * k) + 'px Nunito, system-ui, sans-serif'; x.fillText(String(n + 1), X(b.x), Z(-19.9));
+          put(ADD, WHITE); x.font = '900 ' + Math.round(1.7 * k) + 'px Nunito, system-ui, sans-serif'; x.fillText(String(n + 1), X(b.x), Z(-19.9));
         });
         // parking bays in two rows, nose to the kerb
-        L.QUEUE.forEach(function (q) {
-          var z0 = q.z - 2.5, z1 = q.z + 2.5;
-          line(q.x - 2.8, z0, q.x - 2.8, z1, 0.16, edge); line(q.x + 2.8, z0, q.x + 2.8, z1, 0.16, edge);
-          var kz = q.z < 0 ? z0 : z1; line(q.x - 2.8, kz, q.x + 2.8, kz, 0.16, edge);
+        L.QUEUE.forEach(function (q, i) {
+          var z0 = q.z - 2.5, z1 = q.z + 2.5, kz = q.z < 0 ? z0 : z1;
+          line(q.x - 2.8, z0, q.x - 2.8, z1, 0.16, WHITE); if (i % 9 === 8) line(q.x + 2.8, z0, q.x + 2.8, z1, 0.16, WHITE);
+          line(q.x - 2.8, kz, q.x + 2.8, kz, 0.16, WHITE);
         });
-        line(-29, 0, 16, 0, 0.16, 'rgba(255,255,255,.7)', 1.4);
+        line(-29, 0, 16, 0, 0.16, WHITE, 1.4);
       });
-      var m = new THREE.Mesh(new THREE.PlaneGeometry(LW, LD), M.toon({ map: tx, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -3 }));
+      var m = new THREE.Mesh(new THREE.PlaneGeometry(LW, LD), M.paint(tx));
       m.rotation.x = -Math.PI / 2; m.position.set((l[0] + l[2]) / 2, 0.03, (l[1] + l[3]) / 2); m.receiveShadow = true; m.renderOrder = 1; root.add(m);
     })();
     ROADS.forEach(function (r, i) {
       var w = r[2] - r[0], d = r[3] - r[1], along = w > d, len = Math.max(w, d), wide = Math.min(w, d);
-      var m = new THREE.Mesh(new THREE.PlaneGeometry(wide, len), M.toon({ map: roadTex(len, wide, i < 5), polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 }));
+      var m = new THREE.Mesh(new THREE.PlaneGeometry(wide, len), M.road(wide, i < 5));
       m.rotation.x = -Math.PI / 2; if (along) m.rotation.z = Math.PI / 2;
       m.position.set((r[0] + r[2]) / 2, 0.04 + i * 0.002, (r[1] + r[3]) / 2); m.receiveShadow = true; root.add(m);
     });
