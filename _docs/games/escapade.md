@@ -107,7 +107,9 @@ they see the round (the round starts 4.5 s later, and a late loader's clock star
 doesn't know the level shows the update notice. Pages from before worlds came (no `v`) only know levels 1–8 and
 simply don't follow a later level: the room list says they need to reload and the leader's feed names them. Keys are
 rebindable through `keybinds.js` (`keybinds:escapade`, actions `forward`, `back`, `left`, `right`, `jump`, `use`,
-`shiftLock`, `view`, `zoomIn`, `zoomOut`, `reset`). Touch: stick, JUMP, USE (green when something can be used), drag
+`shiftLock`, `view`, `zoomIn`, `zoomOut`, `reset`). Controllers (`PAD`, through [controls.js](../site/controls.md)): sticks run and look, A or RT
+jumps, X uses, Y first or third person, View back to the checkpoint, a click on the right stick is Shift lock, LB and RB zoom; on a keypad
+the stick moves over the keys, and the use prompt names the button. Touch: stick, JUMP, USE (green when something can be used), drag
 to look, pinch to zoom; shown only on touch screens. Other saved settings: `escapade:` `name`, `color`, `room`,
 `sens`, `invY`, `vol`, `mus`, `gfx`, `view`, `zoom`, `slock`. Leaderboards hooks: `BackRoomStats.add('escapes', 1)`,
 `max('cleared', n)` (levels escaped, up to 48), `max('stars', n)` (up to 144), `min('total', seconds)` (World 1's
