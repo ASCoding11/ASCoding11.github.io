@@ -88,8 +88,6 @@ servine
 # The one everybody knows as "the Pokemon nobody knows".
 shuckle
 
-[deep]
-
 [gem]
 # The dizzy panda, the flat fish that grins, the flying totem from the desert, the 108 spirits in a stone, the
 # walking Stonehenge, the haunted heap of sand, the tower of living bricks and the purple blob that is all stomach.
@@ -102,9 +100,8 @@ sandygast
 stakataka
 swalot
 
-[add]
-
 [drop]
 # Wobbuffet is one of the list's lures, and here it would only come in under its Japanese name (Sonansu): a
 # 30-point lure nobody could reach for. Out of this prompt.
 wobbuffet
+psyduck

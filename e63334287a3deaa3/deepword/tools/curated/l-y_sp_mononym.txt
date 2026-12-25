@@ -49,6 +49,10 @@ Adriano
 Fernandinho
 Willian
 Eusébio
+Robinho
+Chicharito
+Aitana
+Alexia
 
 [gem]
 Tostão

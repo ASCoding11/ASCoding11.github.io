@@ -81,8 +81,14 @@ h1,h2,h3{font-family:var(--f-d);margin:0;font-weight:800}
 /* touch controls: hidden until a finger touches the screen */
 #touch{display:none;position:absolute;inset:0;pointer-events:none}
 body.touch #touch{display:block}
-body.touch .slot kbd,body.touch .kbonly{display:none}
+body.touch .slot kbd,body.pad .slot kbd,body.touch:not(.pad) .kbonly{display:none}
+/* with a controller: its own list of buttons in place of the key and touch hints */
+body.pad #touch,body.pad #howKeys,body.pad #howTouch{display:none!important}
+[data-pad-list]{margin:10px 0}
 #tStick{position:absolute;left:calc(22px + var(--sl));bottom:calc(26px + var(--sb));width:124px;height:124px;border-radius:50%;background:rgba(246,236,212,.2);border:2px solid rgba(255,255,255,.45);pointer-events:auto;touch-action:none}
+/* a thumb that lands just beside the stick still moves you (the tool bar stays on top of that rim) */
+#tStick::before{content:"";position:absolute;inset:-18px -30px -26px -22px;border-radius:40px}
+#hTools{z-index:1}
 #tStick i{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:rgba(246,236,212,.85);box-shadow:0 2px 8px rgba(0,0,0,.3)}
 .tb{position:absolute;pointer-events:auto;touch-action:none;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:rgba(30,24,14,.5);color:#fff;font-size:12px;letter-spacing:.05em;display:flex;align-items:center;justify-content:center;padding:0;text-transform:uppercase}
 .tb.down,.tb.on{background:rgba(224,181,58,.85);color:var(--ink);border-color:#fff}
@@ -264,6 +270,7 @@ body.touch #jPurse{white-space:nowrap}#jPurse svg{width:18px;height:18px}
   <div class="overlay" id="pause" hidden>
     <div class="card">
       <h2>Paused</h2>
+      <div data-pad-list hidden></div>
       <div class="stack">
         <button class="btn go" id="resumeBtn" type="button">Back to the leaves</button>
         <button class="btn" id="pJournal" type="button">Shed and map</button>
@@ -312,6 +319,7 @@ body.touch #jPurse{white-space:nowrap}#jPurse svg{width:18px;height:18px}
         <li>Acorns pay for bigger and better tools in the shed, and open the next garden gate.</li>
         <li>Clear a garden completely for a bonus and a new trick. The leaf finder points at the last few.</li>
       </ol>
+      <div data-pad-list hidden></div>
       <p class="note kbonly" id="howKeys" data-noi18n></p>
       <p class="note" id="howTouch" hidden>Left thumb walks, drag anywhere else to look. Tap Grab once for each handful; hold Rake or Blow to work them. Tap a tool at the bottom to switch.</p>
     </div>
@@ -329,6 +337,7 @@ body.touch #jPurse{white-space:nowrap}#jPurse svg{width:18px;height:18px}
 
 <script src="/lib/three/r187/three.min.js"></script>
 <script src="../autores.js"></script>
+<script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
 <script src="../keybinds.js"></script>
 <script src="js/story-main.js"></script>
 <script src="js/story-kit.js"></script>

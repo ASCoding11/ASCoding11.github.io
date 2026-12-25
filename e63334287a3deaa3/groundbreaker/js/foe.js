@@ -20,9 +20,10 @@
     if (bonesAt[kind]) return bonesAt[kind]; var c = T.SkeletonUtils.clone(GB.Chars.template(kind)), o = { p: {}, inv: {} }; c.position.set(0, 0, 0); c.updateMatrixWorld(true); c.traverse(function (b) { if (b.isBone) { o.p[b.name] = b.getWorldPosition(new V3()); o.inv[b.name] = b.matrixWorld.clone().invert(); } }); return bonesAt[kind] = o;
   }
   var pmat = null; function mat() { return pmat || (pmat = GB.Ink.wrap(new T.MeshLambertMaterial({ vertexColors: true }), { local: true, stroke: 20, key: 'plate' })); }
-  GB.R.early.push(function () { return new T.Mesh(GB.Bits.geo([[new T.BoxGeometry(1, 1, 1), new T.Matrix4(), BLK]]), mat()); }, function () { // their shader, made while the chapter loads: once as a stray wears it, once as plates on bones do
-    var g = GB.Bits.geo([[new T.BoxGeometry(1, 1, 1), new T.Matrix4(), BLK]]), n = g.attributes.position.count, w = new Float32Array(n * 4), b = new T.Bone(); for (var i = 0; i < n; i++) w[i * 4] = 1; g.setAttribute('skinIndex', new T.BufferAttribute(new Uint16Array(n * 4), 4)); g.setAttribute('skinWeight', new T.BufferAttribute(w, 4)); var m = new T.SkinnedMesh(g, mat()); m.add(b); m.bind(new T.Skeleton([b])); m.receiveShadow = true; return m;
-  });
+  // their shader, made while the chapter loads: once as a stray wears it, once as plates on bones do; and people's hair, whose shadow is cut to its shape and is only drawn near by
+  function onBone(g, mt) { var n = g.attributes.position.count, w = new Float32Array(n * 4), b = new T.Bone(); for (var i = 0; i < n; i++) w[i * 4] = 1; g.setAttribute('skinIndex', new T.BufferAttribute(new Uint16Array(n * 4), 4)); g.setAttribute('skinWeight', new T.BufferAttribute(w, 4)); var m = new T.SkinnedMesh(g, mt); m.add(b); m.bind(new T.Skeleton([b])); m.receiveShadow = true; return m; }
+  function box() { return GB.Bits.geo([[new T.BoxGeometry(1, 1, 1), new T.Matrix4(), BLK]]); }
+  GB.R.early.push(function () { return new T.Mesh(box(), mat()); }, function () { return onBone(box(), mat()); }, function () { return onBone(new T.PlaneGeometry(1, 1), GB.Ink.person({ map: new T.CanvasTexture(document.createElement('canvas')) }, true)); });
   // list: { b: bone, to: other end (bone) or null, s: [w, h, d], o: offset, r: euler, c: colour, tp: taper at the top, marks: n (tally marks on its front) }
   // key: what it is. The same plates on the same body are cut once and shared from then on (a new round of foes used to cut its own, and stutter)
   var cut = {}; GB.wear = function (actor, list, keep, key) {
@@ -66,13 +67,19 @@
     clerk: { hp: 85, r: .5, half: .75, scale: 1.05, speed: 21, mass: .8, reach: 2.1, dmg: 9, launch: 12, wind: .5, rest: [1.2, 2.4], acts: ['palm', 'mark', 'mark'], poise: 16, body: 'hush' },
     assessor: { hp: 1100, r: 1.5, half: 2.2, scale: 2.7, speed: 13, mass: 2.6, reach: 4.6, dmg: 30, launch: 64, wind: .85, rest: [1.2, 2.2], acts: ['reckon', 'palm', 'mark', 'levy'], poise: 190 },
   };
+  var TS = null;
+  var ACTS = { palm: ['reckon', 'lay', 0], reckon: ['slamUp', 'heave'], mark: ['flick', 'halt'], levy: ['flick', 'haul'] };   // what each blow looks like: wound up, and landed
   var turns = 0;   // only so many of them attack at once; the others wait their turn, politely
   // their plates, cut while the chapter loads (for those whose body this chapter has)
   GB.readyFoes = function () { ['collector', 'clerk', 'assessor'].forEach(function (k) { var b = K[k].body || 'olu'; if (!GB.Chars.template(b) || cut[k + '/' + b]) return; var a = GB.Chars.spawn(b, {}); GB.wear(a, function () { return slabs(k); }, false, k); a.dispose(); }); if (GB.Chars.template('marisol') && !cut['plait/marisol']) { var m = GB.Chars.spawn('marisol', {}); GB.plait(m); m.dispose(); } };
   GB.Foe = function (kind, o) {
     if (kind === 'stray') return Stray(o); var k = K[kind], sc = k.scale, a = GB.Chars.spawn(k.body || 'olu', {}), PO = GB.Poses.P; GB.wear(a, function () { return slabs(kind); }, false, kind); a.noHabits = true; a.root.scale.setScalar(sc); GB.R.scene.add(a.root);
     var f = { kind: kind, k: k, actor: a, r: k.r, half: k.half, hp: (o.hp || k.hp) * GB.diff().hp, alive: true, c: new V3(), pos: new V3(o.x, o.y || 0, o.z), pp: new V3(), vel: new V3(), st: 'idle', t: 0, yaw: o.yaw || 0, flungT: 0, stagT: 0, poise: 0, wait: M.rnd(.4, 1.2), hold: !!o.hold, mid: k.half + .15, seed: Math.random() * 9, n: 0, strength: o.strength || 1, spin: 0, name: o.name }; f.hpMax = f.hp; f.pp.copy(f.pos); f.c.copy(f.pos).y += f.mid; f.face = f.yaw;
-    var L = {}; ['due', 'reckon', 'lay', 'knock', 'brake', 'calm', 'flat', 'halt'].forEach(function (n) { L[n] = a.layer(n, { pose: PO[n], rate: 8 }); }); L.due.to = L.due.w = 1; a.tiltH = .95; a._fresh = 3;
+    var L = {}; ['due', 'reckon', 'lay', 'knock', 'brake', 'calm', 'flat', 'halt'].forEach(function (n) { L[n] = a.layer(n, { pose: PO[n], rate: 8 }); }); L.due.to = L.due.w = 1; var AN = GB.Anim;
+    // a blow: they go on winding up until the moment it comes, a little further all the time, and the hand gets there when the hit does
+    L.blow = a.layer('blow', { rate: 9, pose: function (T1) { var b = f.bl, u; if (!b) return; if (b.t < b.tw) { u = b.t / b.tw; AN.past(T1, PO.due, PO[b.a], 1.14 * M.outCubic(Math.min(1, u * 1.6)) - .14 * (1 - u)); } else GB.Poses.strike(T1, PO[b.a], PO[b.b], (b.t - b.tw) / b.ts, b.t - b.tw - b.ts, .16, b.arm); } });
+    // staggered: a captured sway under the slump
+    L.brake.pose = function (T1) { AN.copy(T1, PO.brake); if (AN.clips.sway) AN.mix(T1, AN.sample(AN.clips.sway, f.t, TS || (TS = AN.pose())), .5); }; a.tiltH = .95; a._fresh = 3;
     function show(n, rate) { for (var i in L) { L[i].to = i === n ? 1 : 0; L[i].rate = i === n ? rate || 9 : 6; } }
     function set(s, t) { if (f.st === 'wind' || f.st === 'hit') { if (s !== 'hit') { if (f.turn) { f.turn = false; turns--; } } } f.st = s; f.t = t || 0; f.n = 0; }
     f.set = set; f.show = show; var mv = { r: k.r * .8, breakV: 26, br: 1.3 * Math.max(1, k.r), cost: 1.5, float: .8 };
@@ -87,7 +94,7 @@
     f.die = die;
 
     f.step = function (dt) {
-      f.pp.copy(f.pos); f.t += dt; if (f.hitT > 0) f.hitT -= dt; if (f.firm > 0) f.firm -= dt; f.poise = Math.max(0, f.poise - 9 * dt); if (f.taken) { f.pos.copy(f.c); f.pos.y -= f.mid; f.vel.set(0, 0, 0); f.pp.copy(f.pos); return; }
+      f.pp.copy(f.pos); f.t += dt; if (f.bl) f.bl.t += dt; if (f.hitT > 0) f.hitT -= dt; if (f.firm > 0) f.firm -= dt; f.poise = Math.max(0, f.poise - 9 * dt); if (f.taken) { f.pos.copy(f.c); f.pos.y -= f.mid; f.vel.set(0, 0, 0); f.pp.copy(f.pos); return; }
       var P = f.foe || G.player, g; v0.copy(f.pos); v0.y += f.mid;
       if (f.st === 'flung') {
         f.flungT -= dt; f.vel.y -= 13 * dt; f.vel.multiplyScalar(1 - .22 * dt); var sp = f.vel.length(), R = C.move(v0, f.vel, dt, mv); f.pos.copy(v0); f.pos.y -= f.mid; f.c.copy(v0); GB.Bits.sweep(f.c, f.vel, .5); if (R.n) { A().at('wall', f.c, { k: 3 }); GB.Cam.quake(f.c, 8); GB.emit('smashed', R.n, f.c, f); } if (Math.random() < dt * 60 * M.sat(sp / 60)) F.puff(f.c.x, f.c.y, f.c.z, 1, { s0: .5, s1: 2.6, col: [.96, .94, .9], a: .6, life: .7 });
@@ -105,24 +112,26 @@
       } else if (f.st === 'wind') wind(dt, d, v1, P); else if (f.st === 'hit') { f.vel.multiplyScalar(1 - 4 * dt); if (f.t > .42) { set('come'); f.wait = M.rnd(k.rest[0], k.rest[1]) * GB.diff().react; } }
       v0.copy(f.pos); v0.y += f.mid; var R2 = C.move(v0, f.vel, dt, { r: k.r * .8, breakV: f.st === 'wind' ? 30 : 0, br: 1.4 }); f.pos.copy(v0); f.pos.y -= f.mid; g = W.floor(f.pos.x, f.pos.y + .5, f.pos.z); f.grounded = f.pos.y - g.y < .15; f.c.copy(v0);
     };
-    function begin(a2) { set('wind'); f.act = a2; f.turn = true; turns++; f.dur = k.wind * GB.diff().react * (a2 === 'reckon' ? 1.35 : a2 === 'levy' ? 1.2 : 1); show(a2 === 'reckon' ? 'reckon' : a2 === 'palm' ? 'reckon' : 'due', 7); A().at(a2 === 'reckon' ? 'tellBig' : 'tell', f.c, { k: 3 }); GB.emit('tell', f, a2); }
+    function begin(a2) { set('wind'); f.act = a2; f.turn = true; turns++; f.dur = k.wind * GB.diff().react * (a2 === 'reckon' ? 1.35 : a2 === 'levy' ? 1.2 : 1); strike(a2, 0); A().at(a2 === 'reckon' ? 'tellBig' : 'tell', f.c, { k: 3 }); GB.emit('tell', f, a2); }
+    // the hand arrives as the hit does, a tenth of a second or so after it starts
+    function strike(act, at) { var ts = Math.min(.15, f.dur * .24); f.bl = { a: ACTS[act][0], b: ACTS[act][1], arm: ACTS[act][2], t: at, tw: f.dur - ts, ts: ts }; show('blow', 9); }
     f.begin = begin;
     function flash(kk) { v2.copy(f.c); v2.y += f.half * .9; F.glow(v2.x, v2.y, v2.z, 1.6 * sc * kk, [2.4, 2.3, 2.1], .09); }
     function wind(dt, d, dir, P) {
       var u = f.t / f.dur; if (Math.floor(f.t * 9) !== f.n) { f.n = Math.floor(f.t * 9); flash(.4 + u * .8); } dir.normalize();
       if (f.act === 'palm' || f.act === 'reckon') { // waits, then crosses the distance all at once
-        if (u < .72) { v2.copy(dir).multiplyScalar(M.clamp((d - k.reach * 2.2) * 2, -10, k.speed)); f.vel.lerp(v2, 1 - Math.exp(-5 * dt)); f.lock = null; } else { if (!f.lock) f.lock = dir.clone(); f.vel.copy(f.lock).multiplyScalar(Math.min(70, Math.max(0, d - k.reach * .55) * 9 + 6)); if (u > .8) show('lay', 24); }
+        if (u < .72) { v2.copy(dir).multiplyScalar(M.clamp((d - k.reach * 2.2) * 2, -10, k.speed)); f.vel.lerp(v2, 1 - Math.exp(-5 * dt)); f.lock = null; } else { if (!f.lock) f.lock = dir.clone(); f.vel.copy(f.lock).multiplyScalar(Math.min(70, Math.max(0, d - k.reach * .55) * 9 + 6)); }
         if (u >= 1) { set('hit'); f.turn && (f.turn = false, turns--); var big = f.act === 'reckon'; f.vel.multiplyScalar(.2); A().at('whoosh', f.c, { k: 3, rate: big ? .6 : .8 }); if (d < k.reach + P.hitR + .5) P.hurt(k.dmg * (big ? 1.5 : 1) * f.strength, { kind: f.act, from: f.c.clone(), dir: v2.copy(f.lock || dir).setY((f.lock || dir).y + (big ? .1 : .22)).normalize().clone(), at: P.cpos.clone(), force: k.launch * (big ? 1.5 : 1) }); if (big) { v2.copy(f.c).addScaledVector(f.lock || dir, k.reach); var g = W.floor(v2.x, v2.y + 1, v2.z); if (v2.y - g.y < 5 * sc) { v2.y = g.y; C.impact(v2, 0, 1, 0, .35 + .2 * sc, { sea: g.water }); C.blast(v2, 5 + 2 * sc, k.dmg * .6, { mine: false, kind: 'reckon', force: 26 }); GB.Bits.shove(v2, 8 + 3 * sc, .5); } GB.City.hit(v2, 1.8 + sc * .7, f.lock || dir, { speed: 14 }); } } return;
       }
-      f.vel.multiplyScalar(1 - 3 * dt); if (u < 1) return; set('hit'); if (f.turn) { f.turn = false; turns--; } show('halt', 20); a.root.updateMatrixWorld(true); a.bones.hand_r.getWorldPosition(v0);
+      f.vel.multiplyScalar(1 - 3 * dt); if (u < 1) return; set('hit'); if (f.turn) { f.turn = false; turns--; } a.root.updateMatrixWorld(true); a.bones.hand_r.getWorldPosition(v0);
       if (f.act === 'mark') { for (var i = 0; i < (kind === 'assessor' ? 5 : 3); i++) { v2.subVectors(P.cpos, v0).normalize(); v2.x += (i - 1) * .10; v2.y += .05; v2.normalize().multiplyScalar(46); C.shoot({ p: v0, v: v2, dmg: k.dmg * (kind === 'assessor' ? 1.1 : .9) * f.strength, r: .3 * sc, life: 3, home: 1.1, homeK: 1.6, force: 8 }); } A().at('chalk', f.c, { k: 3 }); }
       else { // the levy: a chalk line drawn to you, and you are owed: it pulls
         f.levy = .7; A().at('levy', f.c, { k: 3 }); }
     }
     f.draw = function (al, dt) {
       var r = a.root; r.position.lerpVectors(f.pp, f.pos, f.taken ? 1 : al); f.yaw = M.dampAngle(f.yaw, f.st === 'flung' ? Math.atan2(-f.vel.x, -f.vel.z) : f.face, f.st === 'flung' ? 14 : 7, dt); r.rotation.y = f.yaw; var g = f.grounded && f.st !== 'flung', sy = Math.sin(f.yaw), cy = Math.cos(f.yaw), vz = f.vel.x * sy + f.vel.z * cy, vx = f.vel.x * cy - f.vel.z * sy, sp = f.vel.length(); if (!f.taken) { f.c.copy(r.position); f.c.y += f.mid; }
-      if (f.st === 'flung') { f.spin += dt * Math.min(9, sp * .14); q0.setFromAxisAngle(AX, -.8 - Math.sin(f.spin) * .5); } else { q0.setFromAxisAngle(AX, M.clamp(vz * .018, -.35, .5)); q1.setFromAxisAngle(new V3(0, 0, 1), M.clamp(-vx * .015, -.3, .3)); q0.multiply(q1); } if (f.st === 'floor') q0.set(0, 0, 0, 1); a.tilt.slerp(q0, 1 - Math.exp(-dt * 10)); a.drive({ speed: 0 }); a.update(dt);
-      if (f.levy > 0 && G.player) { f.levy -= dt; var P = G.player; a.bones.hand_r.getWorldPosition(v0); F.line(v0, P.cpos, .10, [1.8, 1.75, 1.6], 1, 0); if (P.safe <= 0 && P.mode !== 'down' && P.mode !== 'fly') { v1.subVectors(v0, P.cpos).normalize(); P.vel.addScaledVector(v1, 95 * dt); if (P.grounded()) { P.pos.y += .1; P.setMode(P.can.fly ? 'air' : 'leap'); } } if (f.levy <= 0 && f.st !== 'flung' && P.cpos.distanceTo(f.c) < 6 + k.reach && f.alive) { set('wind'); f.act = 'palm'; f.dur = .5; f.t = .25; f.turn = true; turns++; show('reckon', 14); } }
+      if (f.st === 'flung') { f.spin += dt * Math.min(9, sp * .14); q0.setFromAxisAngle(AX, -.8 - Math.sin(f.spin) * .5); } else { var bl = f.st === 'wind' && f.bl; q0.setFromAxisAngle(AX, M.clamp(vz * .018, -.35, .5) - (bl && bl.t < bl.tw ? .16 * M.smooth(bl.t / bl.tw) : 0)); q1.setFromAxisAngle(new V3(0, 0, 1), M.clamp(-vx * .015, -.3, .3)); q0.multiply(q1); } if (f.st === 'floor') q0.set(0, 0, 0, 1); a.tilt.slerp(q0, 1 - Math.exp(-dt * 10)); a.drive({ speed: 0 }); a.update(dt);
+      if (f.levy > 0 && G.player) { f.levy -= dt; var P = G.player; a.bones.hand_r.getWorldPosition(v0); F.line(v0, P.cpos, .10, [1.8, 1.75, 1.6], 1, 0); if (P.safe <= 0 && P.mode !== 'down' && P.mode !== 'fly') { v1.subVectors(v0, P.cpos).normalize(); P.vel.addScaledVector(v1, 95 * dt); if (P.grounded()) { P.pos.y += .1; P.setMode(P.can.fly ? 'air' : 'leap'); } } if (f.levy <= 0 && f.st !== 'flung' && P.cpos.distanceTo(f.c) < 6 + k.reach && f.alive) { set('wind'); f.act = 'palm'; f.dur = .5; f.t = .25; f.turn = true; turns++; strike('palm', .25); } }
       F.blob(f.pos.x, W.floor(f.pos.x, f.pos.y + .4, f.pos.z).y, f.pos.z, .7 * sc);
     };
     f.dispose = function () { if (f.turn) { f.turn = false; turns--; } a.dispose(); }; f.place = function (x, y, z, yaw) { f.pos.set(x, y, z); f.pp.copy(f.pos); f.vel.set(0, 0, 0); f.c.copy(f.pos).y += f.mid; if (yaw != null) f.yaw = f.face = yaw; a._fresh = 3; };

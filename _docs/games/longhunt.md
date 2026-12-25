@@ -30,11 +30,26 @@ into one picture over the ground, only animals (and the hide) use the shadow map
 looking at, grass is one mesh fanned out from the view and re-aimed for the scope, animals out of view aren't posed,
 and with the scope up only its circle is drawn (`setScissor`). About 100 to 140 draw calls and 185,000 to 340,000
 triangles from the hide, 30 to 45 and 85,000 to 160,000 through the scope. The ground is the dearest thing to draw,
-so Low reads its texture four times a pixel instead of eight and without sharpening at an angle. Settings has Auto,
+so its rock texture is read only where there is rock (about a twentieth of the land), and Low reads the ground's
+texture fewer times and without sharpening at an angle. Settings has Auto,
 Low, Medium and High (`GFX`); Auto starts on Medium for touch screens and computers with four cores or fewer and on
 High otherwise, and goes a level lower for the next hunt (`set.slow`) if a hunt ends with `autores.js` already near
 half resolution. The loop compares only `requestAnimationFrame` times and never steps backwards: one negative step
-breaks the animals' walk for good.
+breaks the animals' walk for good. A slow frame is stepped in parts of 0.05 s at most (up to 0.15 s in all), so the
+hunt runs at the same speed on every screen.
+
+**Starting quickly (December 2026):** nobody waits for a land they aren't looking at. `make` in `js/world.js` is a
+generator that builds a whole land in some 400 small steps without touching the one on the screen: `W.ahead(hunt,
+quality)` says which land comes next, `W.work(ms)` does a bit of it (true once it's whole), and `W.build` finishes it
+and swaps it in, or keeps the land that's up when it is the same one. So the title's words come at once and its valley
+fades in behind them (`scenery`, `backdropWork`), a hunt's land is made while you read its page (`hunts`, `brief` and
+the results page call `W.ahead`), and Start only does what's left, 50 ms at a time so the loading screen keeps moving
+(`load`). A new step in `make` must not use `Math.random` where a hunt could notice, and must keep anything it makes in
+`dead` or the group so it's freed. The map (`W.topo`) is painted in rows the same way, and the echo in `js/audio.js` is
+made just after the first sound. Behind a page of paper and while paused nothing moves and nothing is drawn (`still`;
+call `redraw()` after changing something that shows there), animal pictures are drawn on the game's own canvas with a
+still copy of the scene over it (`cover`), and `autores.js` is held meanwhile. With `window.__lhStop` set, a hunt still
+starts in one go.
 
 **Saved in this browser** (and with a Google account through account-nudge.js): `longhunt:v1` = `{ v: 1, cash,
 stars: { a1: [1, 0, 1] }, kit: { barrel: 0-3, … }, took: { species: n }, far: { species: metres }, open: { place:
@@ -43,7 +58,11 @@ best }, told: { tip: 1 }, set: { … } }`.
 **Stats** (stats.js): `add('taken')`, `max('far')` for a heart, head or bird shot, `max('open')`, `max('stars')`,
 `add('hunts')`. **Controls:** mouse look with pointer lock, right click or F scope, left click or Space fire, Shift
 breath, wheel or X and Z zoom, E whistle (animals stop and look), R reload, T heat view (night hunts), P or Esc
-pause; touch buttons (`#touch`) on touch screens, laid out for both ways of holding a phone. A test hook
+pause; touch buttons (`#touch`) on touch screens, laid out for both ways of holding a phone. Controllers go through
+[controls.js](../site/controls.md) (`PAD`): right stick looks, LT holds the scope up (whatever the Scope setting says),
+B puts it up or down, the left stick or the d-pad zooms, RT fires, LB or LS holds the breath, X reloads, A whistles, Y
+is the heat view. A reload lowers the scope, and it comes back only if LT is still held or B had put it up
+(`aim.wasOn`). The first hints have their own words for a controller (`PADTIPS`). A test hook
 (`window.__lh`) exists only when `navigator.webdriver` is set; `window.__lhStop` stops its loop so a script can call
 `step()` and `draw()` itself.
 

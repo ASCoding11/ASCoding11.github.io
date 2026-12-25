@@ -32,7 +32,8 @@ so on), or one edit away (a letter wrong, missing, extra, or two swapped) for fi
 letter right, or two edits from nine letters typed, each only when exactly one known answer is that close; a list's
 guard names (`q` in its rank data, written by `curate.js apply` from `tools/guard.js`: well-known names one or two
 letters from an answer, like Iceland next to Ireland, and number words like "eighty nine" next to 81) are never
-guessed. Two names are only treated as the same thing there when one answer has both as spellings, never through a
+guessed (`BY_HAND` in `guard.js` holds the few pairs its rules can't find, like "horse racing" next to the equestrian
+events). Two names are only treated as the same thing there when one answer has both as spellings, never through a
 chain of answers: with this many answers a chain joins nearly everything, and Australia was read as Austria.
 
 **C, "Did you mean …?" buttons** (`suggest`, at most two; the player has to press one): known answers one edit away
@@ -96,6 +97,12 @@ you change.
 `p<position>.txt`), or `curate.js apply` refuses. Then run `node tools/plan.js` and `apply`. Leave alone the words of a
 question that is a Mainstream board (`mainstream/boards.js` finds it by its words), was asked in the last 30 days (Past
 dives) or is planned for the coming week. Check the new words both ways: what they let in and what they shut out.
+
+**Taking a question out** means putting a new one in its place, because saved dives and the calendar name questions by
+position. Change its `p(...)` line (new words, a new list) and its calendar lines, write the list's top 20 in
+`prompts.js` or `prompts-2.js` and the rest in `tools/curated/l-<list>.txt`, and delete the curated files that end in
+its old position. When no other question uses the old list, delete that list's line, curated file and bank files too.
+Then run `node tools/handbank.js`, `plan.js` and `apply`. The same dates and Mainstream rules as for rewording hold.
 
 **Before the end of 2027** plan the next year with `node tools/plan.js fill 20280101 20281231 [dates file]`, which
 asks the questions rested longest first (a `later | 1402 1403` line in the dates file names hard ones to leave for
