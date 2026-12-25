@@ -104,8 +104,8 @@ tr.vrow:hover td{background:rgba(var(--cell),.07)}
     <div class="controls">
       <select id="site"><option value="all">All sites</option></select>
       <select id="range">
-        <option value="7">Last 7 days</option>
-        <option value="30" selected>Last 30 days</option>
+        <option value="7" selected>Last 7 days</option>
+        <option value="30">Last 30 days</option>
         <option value="90">Last 90 days</option>
       </select>
       <button id="refresh">Refresh</button>
@@ -210,6 +210,7 @@ tr.vrow:hover td{background:rgba(var(--cell),.07)}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.js" integrity="sha384-tgbB5AKnszdcfwcZtTfuhR3Ko1XZdlDfsLtkxiiAZiVkkXCkFmp+FQFh+V/UTo54" crossorigin="anonymous"></script>
+<script src="pageviews.js"></script>
 <script>
 // ---- Config: paste the web apiKey from Firebase console → Project settings → General ----
 const firebaseConfig = {
@@ -272,11 +273,19 @@ $('signin').onclick = () => auth.signInWithPopup(provider)
 $('gscConnect').onclick = () => auth.currentUser.reauthenticateWithPopup(provider)
   .then(r => { saveToken(r); gsc = null; render(); loadSearch(); })
   .catch(e => { $('gscBody').innerHTML = `<p class="muted">Couldn't connect: ${esc(e.message)}</p>`; });
-$('signout').onclick = () => { clearToken(); auth.signOut(); };
+$('signout').onclick = async () => {
+  clearToken();
+  try { if (disk) await disk.clear(); } catch (e) {}
+  auth.signOut();
+};
 auth.onAuthStateChanged(u => {
   $('gate').classList.toggle('hidden', !!u);
   $('app').classList.toggle('hidden', !u);
-  if (u) load();
+  views = disk = null; rows = []; extrasAt = 0;
+  if (!u) return;
+  disk = pageviewDisk(u.uid);
+  views = createPageviews({ changed: readChanged, before: readBefore, disk });
+  load();
 });
 fillSites();
 $('range').onchange = load;
@@ -287,32 +296,52 @@ $('vsort').onchange = () => { vLimit = 50; renderVisitors(); };
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeVisitor(); });
 
 // ---- Data ----
+// Page views come through pageviews.js, which keeps them in this browser and reads only what is new. source: 'server'
+// matters: when Firestore can't be reached, a plain get() answers "no visits" instead of failing.
+let views = null, disk = null, loadSeq = 0, extrasAt = 0;
+const SERVER = { source: 'server' }, stamp = d => firebase.firestore.Timestamp.fromDate(d);
+function toRow(doc){
+  const x = doc.data();
+  const ts = x.ts && x.ts.toDate ? x.ts.toDate() : new Date();
+  return {
+    id: doc.id, site: x.site || '(unknown)', path: x.path || '/', title: x.title || '',
+    vid: x.vid || doc.id, sid: x.sid || doc.id, nv: !!x.nv, ref: x.ref || '',
+    dev: x.dev || 'desktop', ts, last: x.last && x.last.toDate ? x.last.toDate() : ts,
+    dur: +x.dur || 0
+  };
+}
+const readChanged = async (since, n) => (await db.collection('pv').where('last', '>=', stamp(since)).orderBy('last').limit(n).get(SERVER)).docs.map(toRow);
+const readBefore = async (until, start, n) => {
+  let q = db.collection('pv').where('ts', '>=', stamp(start));
+  if (until) q = q.where('ts', '<=', stamp(until));
+  return (await q.orderBy('ts', 'desc').limit(n).get(SERVER)).docs.map(toRow);
+};
 async function load(){
+  const seq = ++loadSeq, from = views;
+  if (!from) return;
   const days = +$('range').value;
   const start = dayStart(new Date()); start.setDate(start.getDate() - (days - 1));
   $('status').textContent = 'Loading…';
-  const mp = loadMembers();
-  loadWheel();
+  // Members and the prize wheel are read whole, so not again for every click (unless that failed).
+  let mp = null;
+  if (membersErr || wheelErr || Date.now() - extrasAt > 10 * 60 * 1000) { extrasAt = Date.now(); mp = loadMembers(); loadWheel(); }
   try {
-    const snap = await db.collection('pv')
-      .where('ts', '>=', firebase.firestore.Timestamp.fromDate(start))
-      .orderBy('ts').get();
-    rows = snap.docs.map(doc => {
-      const x = doc.data();
-      const ts = x.ts && x.ts.toDate ? x.ts.toDate() : new Date();
-      return {
-        site: x.site || '(unknown)', path: x.path || '/', title: x.title || '',
-        vid: x.vid || doc.id, sid: x.sid || doc.id, nv: !!x.nv, ref: x.ref || '',
-        dev: x.dev || 'desktop', ts, last: x.last && x.last.toDate ? x.last.toDate() : ts,
-        dur: +x.dur || 0
-      };
-    });
+    const got = await from.load(start);
     await mp;
+    if (seq !== loadSeq || from !== views) return;
+    if (got.error && got.error.code === 'permission-denied') throw got.error;
+    rows = got.rows;
     fillSites();
-    $('status').innerHTML = `<span class="live"><span class="dot"></span>${fmtN(rows.length)} pageviews loaded · ${new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}</span>`;
+    const time = new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+    const back = got.from !== null && got.from > +start ? ` · only back to ${fmtWhen(new Date(got.from))}` : '';
+    const why = got.error
+      ? ' · Couldn’t read the newest from Firebase, so these are the visits saved in this browser. Its free daily limit may be used up: it starts again at midnight Pacific time.'
+      : got.stopped ? ' · Stopped here for today, to leave the rest of Firebase’s free daily reads for the site. Refresh tomorrow for more.' : '';
+    $('status').innerHTML = `<span class="live"><span class="dot"></span>${fmtN(rows.length)} pageviews loaded · ${time}</span>${back}${why}`;
     render();
     loadSearch();
   } catch (e) {
+    if (seq !== loadSeq || from !== views) return;
     $('status').textContent = e.code === 'permission-denied'
       ? 'Permission denied — this Google account doesn’t match the email in your Firestore rules.'
       : 'Error: ' + e.message;
@@ -321,7 +350,7 @@ async function load(){
 
 async function loadMembers(){
   try {
-    const snap = await db.collection('members').orderBy('last', 'desc').limit(500).get();
+    const snap = await db.collection('members').orderBy('last', 'desc').limit(500).get(SERVER);
     members = snap.docs.map(doc => {
       const x = doc.data();
       return {
@@ -541,7 +570,7 @@ let wheel = null, wheelErr = '';
 const wheelWon = ts => { const n = ts && ts.nanoseconds != null ? ts.nanoseconds : 0; return n % 10000 < 1000; };
 async function loadWheel(){
   try {
-    const [sp, pr] = await Promise.all([db.collection('spins').get(), db.collection('prizes').get()]);
+    const [sp, pr] = await Promise.all([db.collection('spins').get(SERVER), db.collection('prizes').get(SERVER)]);
     const spins = sp.docs.map(d => ({ uid: d.id, ts: d.data().ts }));
     wheel = {
       spins: spins.length,

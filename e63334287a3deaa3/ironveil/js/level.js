@@ -5,17 +5,21 @@
   'use strict';
   const MO = window.MO, L = MO.level = {}, PR = MO.props;
 
-  L.build = (def) => {
-    const R = MO.R, S = R.scene, b = new MO.Builder(), P = MO.phys;
+  L.build = (def) => { for (const f of L.steps(def)) f(); };
+  /* the same in pieces, to be run in this order: the campaign's menu is up while its world is built (main.js), and the page can answer between two of them */
+  L.steps = (def) => { const R = MO.R, S = R.scene, b = new MO.Builder(), P = MO.phys; return [() => {
     P.reset(); PR.lights.length = 0; PR.dry.length = 0; PR.fires.length = 0; PR.scorch.length = 0; PR.burning.length = 0; PR.wear.length = 0; PR.craters.length = 0; PR.seed(def.seed || 6644);
     MO.ground.build(def.paint, def.flow, def.sea);
+  }, () => {
     L.def = def; L.posts = []; L.gates = []; L.targets = [];
     MO.lightBoxes = R.Q.name === 'low';      // (see lightBox in geo.js)
     PR.winter = !!MO.mood.snow;      // a winter map: broadleaf trees bare (props.js)
     def.build(b, L, MO.rng((def.seed || 6644) + 33));
     PR.backdrop(b, def.backdrop || 118, def.backdropSkip);      // backdropSkip(x, z): no far hills there (the sea)
     MO.lightBoxes = false;
+  }, () => {
     L.meshes = b.build(S, { chunk: 40 });
+  }, () => {
     P.add(b.colliders);
     // the world's edge: you cannot leave the map
     const E = def.edge || 70;
@@ -42,7 +46,7 @@
     MO.wear.paint(PR.wear);
     if (MO.mood.snow && MO.ground.snowField) MO.ground.snowField(def, L, P.boxes);
     if (MO.weather) MO.weather.init(def);      // snow, ash, the fires of the wrecks (weather.js)
-  };
+  }]; };
 
   /* grass: thin blades in tufts wherever the mask says grass, as one mesh, each a clump leaning outward, dark at the root and paler to the tip. They
      lean in gusts (vertex shader). A mission with water can give reeds(x, z) (0 to 1): beds of tall straw-coloured reeds in

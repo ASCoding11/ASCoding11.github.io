@@ -6,7 +6,7 @@
  * writes from any other tab do nothing, and when the player comes back to that tab it opens again from the newer save.
  * Two saves are never mixed. In a page that is alone nothing is different.
  *
- * stats.js loads it in every game; Flood Crew and Quizstream, which don't have stats.js, load it themselves. It only acts in the games in OWN:
+ * stats.js loads it in every game; Flood Crew, which doesn't have stats.js, loads it itself. It only acts in the games in OWN:
  * the folder, and how the names of that game's storage keys start (Warzone and Ironveil share one save, so they count as one game). See _docs/site/keepsave.md. Tests: _tests/keepsave.test.js.
  *
  * It also says so when progress isn't being saved (the browser's storage is full, or blocked), in every game that loads it: games carry on
@@ -52,7 +52,7 @@
     'hush-pools': 'hushpools:', ironveil: 'ironveil:', ironwing: 'ironwing:', longhunt: 'longhunt:', 'melon-merge': 'melon-merge:', paddock: 'paddock:', pitchside: 'pitchside:',
     rampline: 'rampline:', rimshot: 'rimshot:', ringout: 'ringout:', roadhop: 'roadhop:', rollaway: 'rollaway:', sandspike: 'sandspike:', skate: 'skate:', ski: 'powderflip:',
     spire: 'spire:', 'tread-duel': 'tread-duel:', 'turbo-trail': 'turbotrail:', turf: 'turf:', updraft: 'updraft:', warzone: 'ironveil:', windrow: 'windrow:',
-    ninefold: ['ninefold:', 'daily:ninefold'], quizstream: ['quizstream:sets', 'quizstream:drafts']
+    ninefold: ['ninefold:', 'daily:ninefold']
   };
   var here = (/\/([a-z0-9-]+)\/(?:index\.html)?$/.exec(location.pathname) || [])[1] || '';
   if (!Object.prototype.hasOwnProperty.call(OWN, here)) return;

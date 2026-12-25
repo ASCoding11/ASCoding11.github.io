@@ -117,6 +117,170 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.12', title: 'Tower Defense: calmer with reduced motion', kind: 'fix',
+     tags: ['Tower Defense'], items: [
+      'If your device is set to reduce motion, the map no longer shakes, and the menu view stays still.']},
+    {date: '2026-12-25', version: '2.233.11', title: 'Melon Merge: calmer with reduced motion', kind: 'fix',
+     tags: ['Melon Merge'], items: [
+      'If your device is set to reduce motion, the box no longer shakes or flashes on big merges.']},
+    {date: '2026-12-25', version: '2.233.10', title: 'Tower Defense: quicker to start', kind: 'fix',
+     tags: ['Tower Defense'], items: [
+      'The menu now answers while the island is still being built behind it.',
+      'Play solo on the map shown behind the menu starts without building the island a second time.',
+      'A paused solo game stops redrawing the board, so your computer can rest.']},
+    {date: '2026-12-25', version: '2.233.9', title: 'Handwriting Typewriter keeps your accents and symbols', kind: 'fix',
+     tags: ['Handwriting Typewriter'], items: [
+      'Accents show up now, so café and résumé look right.',
+      'Math and symbols work too: x², ½, ×, ÷, brackets and arrows, drawn to match your handwriting.',
+      'Typing stays quick in long essays.',
+      'If a character can\'t be drawn, the page tells you which one.',
+      'You can add your own $ % + = / * and # under My letters.']},
+    {date: '2026-12-25', version: '2.233.8', title: 'Lokop: calmer with reduced motion', kind: 'fix',
+     tags: ['Lokop'], items: [
+      'If your device is set to reduce motion, the screen no longer shakes or flashes on hits and parries.']},
+    {date: '2026-12-25', version: '2.233.7', title: 'Sandspike: calmer with reduced motion', kind: 'fix',
+     tags: ['Sandspike'], items: [
+      'If your device is set to reduce motion, the beach no longer shakes or flashes white on big spikes.']},
+    {date: '2026-12-25', version: '2.233.6', title: 'Blitzline speaks Spanish', kind: 'fix',
+     tags: ['Blitzline'], items: [
+      'Play the whole match in Spanish: every play, penalty, hint and final score.',
+      'Pick ES in Game setup, or EN to go back to English.']},
+    {date: '2026-12-25', version: '2.233.5', title: 'About and the Terms now say who runs the site', kind: 'fix',
+     items: [
+      'The About page and the Terms of use name the two students behind ASCoding, Arjun and Nico.']},
+    {date: '2026-12-25', version: '2.233.4', title: 'Sumo Duel: calmer with reduced motion', kind: 'fix',
+     tags: ['Sumo Duel'], items: [
+      'If your device is set to reduce motion, the ring no longer shakes on big hits.']},
+    {date: '2026-12-25', version: '2.233.3', title: 'Home page: move the wind tunnel shapes right up to the words', kind: 'fix',
+     items: [
+      'The satellite, the car and the chart can now go into the open space beside the buttons and under the name. An invisible box used to stop them well short of it.']},
+    {date: '2026-12-25', version: '2.233.2', title: 'Home page: the most played games and the newest ones, up front', kind: 'fix',
+     items: [
+      'The six games on the home page are now the four most played (Slipstream, Shell Crackers, Updraft and Chromaflage) and the two newest (Long Hunt and Blitzline).']},
+    {date: '2026-12-25', version: '2.233.1', title: 'Rimshot: calmer with reduced motion', kind: 'fix',
+     tags: ['Rimshot'], items: [
+      'If your device is set to reduce motion, the arena no longer shakes or flashes on big shots.']},
+    {date: '2026-12-25', version: '2.233', title: 'Shell Crackers: bots that hunt, hide and lose track of you', kind: 'feature',
+     cover: 'Smarter bots', tags: ['Shell Crackers'], items: [
+      'Bots no longer see through walls: slip behind cover and they have to come and look for you.',
+      'Your shots give you away, and so does running close by. Bots come to check the noise.',
+      'On Normal and Hard, a badly cracked bot backs off to reload, then comes back for you.',
+      'Hard bots switch to the pistol when they run dry and lob yolk bombs at eggs in hiding.',
+      'Bots save their streak rewards for the right moment.',
+      'Easy bots stay easy.']},
+    {date: '2026-12-25', version: '2.232.7', title: 'Quizstream has left the Back Room', kind: 'fix',
+     tags: ['Quizstream'], items: [
+      'Quizstream, the class quiz version of Slipstream, is gone from the site, and its class codes no longer open.',
+      'Slipstream itself is just as it was.']},
+    {date: '2026-12-25', version: '2.232.6', title: 'Marketplace: listings no longer show street addresses', kind: 'fix',
+     tags: ['Marketplace'], items: [
+      'A listing\'s area can be a town, a neighbourhood or a school, but not a street address.',
+      'A listing that already had an address now shows "Area hidden" to everyone but its seller.']},
+    {date: '2026-12-25', version: '2.232.5', title: 'Clearer text in 2048, Hotspot, Tower Defense and Quizstream', kind: 'fix',
+     tags: ['2048', 'Hotspot', 'Tower Defense', 'Quizstream'], items: [
+      '2048: the score labels, the mode names and the New game button are easier to read.',
+      'Hotspot, Tower Defense and Quizstream: faint words and buttons stand out more, on phones and computers.']},
+    {date: '2026-12-25', version: '2.232.4', title: '3D games tell you when a browser can\'t draw 3D', kind: 'fix',
+     items: [
+      'If your browser can\'t draw 3D, a 3D game now says so and points you to games that work, where it used to show a menu with buttons that did nothing']},
+    {date: '2026-12-25', version: '2.232.3', title: 'A shorter menu and a fuller About page', kind: 'fix',
+     items: [
+      'The top menu is shorter: Web Development Projects is now Web Apps, and the Marketplace moved to the home page\'s footer',
+      'The About page now covers the games, Explore and Canvas Wrapped',
+      'Hype Cycle Exchange: the daily round summary and the ticker now show the same change for each stock',
+      'A note by your name in Online reminds you that everyone can see it']},
+    {date: '2026-12-25', version: '2.232.2', title: 'Putt Putt: on the green sooner', kind: 'fix',
+     tags: ['Putt Putt'], items: [
+      'The menu is ready about twice as fast, and the garden is set out behind it while you pick a course.',
+      'The next hole is made while your score is up, so it appears without a hitch.',
+      'The garden is lighter to draw and looks the same.',
+      'On a slow computer the ball rolls at its normal speed instead of in slow motion.']},
+    {date: '2026-12-25', version: '2.232.1', title: 'The sign-in reminder waits until you\'ve played', kind: 'fix',
+     items: [
+      'The sign-in reminder no longer pops up when you arrive. It waits until you\'ve played something.',
+      'A new Jump to the games button at the top of the games page skips straight down to the games.']},
+    {date: '2026-12-25', version: '2.232', title: 'Canvas Wrapped: a longer story, and results you can share', kind: 'feature',
+     items: [
+      'Canvas Wrapped now runs 16 slides: your homework bedtime, your day of the week, the course awards, the phases of your year, your top word and the genre your year would be.',
+      'You pick what goes on the Canvas Wrapped picture: your name, your courses and your average each have their own tick box.',
+      'Boxed and Hype Cycle Exchange end on a result card with a link back, ready to share or save. The cards show your own numbers and no names.',
+      'Teachers get a one-page guide to running Hype Cycle Exchange in one class period, made to print.']},
+    {date: '2026-12-25', version: '2.231.3', title: 'Leaf Sweep: scoop up leaves with one hand', kind: 'fix',
+     tags: ['Leaf Sweep'], items: [
+      'Your right hand now sweeps the leaves together, scoops them onto its palm and tips them into the sack. Your left hand keeps hold of the sack.',
+      'Click quickly to rake up a bigger heap before you tip it in.']},
+    {date: '2026-12-25', version: '2.231.2', title: 'Pitchside: a much faster start', kind: 'fix',
+     tags: ['Pitchside'], items: [
+      'The menu is up in well under a second on a computer, instead of a second and a half or more, and the stadium is built behind it.',
+      'Once the stadium is up, Kick off starts at once if you keep the two clubs from the menu, and so does Play again.',
+      'Each picture takes less work to draw, so matches run smoother on slower computers.',
+      'The game needs less memory, and a paused match rests.']},
+    {date: '2026-12-25', version: '2.231.1', title: 'Leaf Sweep: scoop up leaves with both hands', kind: 'fix',
+     tags: ['Leaf Sweep'], items: [
+      'Both gloves now sweep the leaves into a heap, lift it and pour it into your sack.',
+      'Click quickly and the heap grows before you tip it in. Watch a few leaves slip off on the way!']},
+    {date: '2026-12-25', version: '2.231', title: 'New tool: type in your own handwriting', kind: 'feature',
+     tags: ['Handwriting Typewriter'], link: {text: 'Open Handwriting Typewriter', href: '/handwriting/'}, items: [
+      'Photograph your handwriting once, then everything you type comes out in it.',
+      'Save a page as a PDF or picture, or turn your letters into a font.']},
+    {date: '2026-12-25', version: '2.230.56', title: 'Game links show the game', kind: 'fix',
+     items: [
+      'Copy a game\'s address into a chat and it now shows the game\'s name and picture.']},
+    {date: '2026-12-25', version: '2.230.55', title: 'Play from the home page', kind: 'fix',
+     items: [
+      'The home page now has a Play games button and six game pictures: tap one and it starts right there.']},
+    {date: '2026-12-25', version: '2.230.54', title: 'Invite links open the game straight away', kind: 'fix',
+     items: [
+      'Send a friend your invite link and they land right in your game or party, with no button to find first.']},
+    {date: '2026-12-25', version: '2.230.53', title: 'Leaf Sweep: your picking glove is back', kind: 'fix',
+     tags: ['Leaf Sweep'], items: [
+      'For a short while the glove that picks up leaves was missing and only its sleeve showed. It\'s back on your hand.']},
+    {date: '2026-12-25', version: '2.230.52', title: 'Leaf Sweep: watch every handful drop into your sack', kind: 'fix',
+     tags: ['Leaf Sweep'], items: [
+      'Your glove now reaches down, closes on the leaves and carries them over to your sack.',
+      'The very leaves you picked tumble in, and the sack dips and fills up as they land.',
+      'On a phone held upright you can now see your sack while you gather.']},
+    {date: '2026-12-25', version: '2.230.51', title: 'Leaf Sweep: no more slow motion', kind: 'fix',
+     tags: ['Leaf Sweep'], items: [
+      'On a slow computer, walking and the leaves keep their normal speed instead of going into slow motion.',
+      'The title menu is ready a little sooner.']},
+    {date: '2026-12-25', version: '2.230.50', title: 'Flood Crew: starts sooner and runs lighter', kind: 'fix',
+     tags: ['Flood Crew'], items: [
+      'Press Play and you\'re in the water sooner: your first job is built while the title is up.',
+      'Each picture takes much less work to draw and looks the same, so laptops should stay cooler.',
+      'Pausing, or opening the job board, lets your computer rest instead of redrawing the flood behind it.']},
+    {date: '2026-12-25', version: '2.230.49', title: 'Chromaflage: quicker to open, lighter to run', kind: 'fix',
+     tags: ['Chromaflage'], items: [
+      'The menu is up right away while the first house is built behind it.',
+      'Less work for your computer every picture, with the rooms and paint looking the same.',
+      'On slow computers the game now keeps its proper speed, and a paused practice game rests.']},
+    {date: '2026-12-25', version: '2.230.48', title: 'Leaf Sweep: the blower clears the leaves at your feet', kind: 'fix',
+     tags: ['Leaf Sweep'], items: [
+      'Look down and blow, and the leaves right in front of you move. A new blower left them lying there.']},
+    {date: '2026-12-25', version: '2.230.47', title: 'Hunch: the Hard mode switch works after a word', kind: 'fix',
+     tags: ['Hunch'], items: [
+      'Turn Hard mode on or off once your word is over, and the switch shows what your next word will use.']},
+    {date: '2026-12-25', version: '2.230.46', title: 'Hunch and Fourcast: Unlimited always has a puzzle ready', kind: 'fix',
+     tags: ['Hunch', 'Fourcast'], items: [
+      'Come back to Unlimited after finishing a puzzle and a new one is waiting. Before, the old board came back and no key did anything.']},
+    {date: '2026-12-25', version: '2.230.45', title: 'Back Four: Enter does what the button says', kind: 'fix',
+     tags: ['Back Four'], items: [
+      'On the keyboard, Enter on Deselect no longer sends your four names, and Enter on Submit sends them once.']},
+    {date: '2026-12-25', version: '2.230.44', title: 'Top Bins: Leicester City counts as Leicester City', kind: 'fix',
+     tags: ['Top Bins'], items: [
+      'Naming Leicester City on the Premier League champions list filled in Manchester City. Now each club gets its own place.']},
+    {date: '2026-12-25', version: '2.230.43', title: 'Football puzzles: the arrow keys pick the right player', kind: 'fix',
+     tags: ['Football puzzles'], items: [
+      'Choose a name with the arrow keys and press Enter, and that player is your guess. Before, typing “Ronaldo” always guessed Cristiano Ronaldo.']},
+    {date: '2026-12-25', version: '2.230.42', title: 'Geometry Run: the results always come', kind: 'fix',
+     tags: ['Geometry Run'], items: [
+      'Pausing right after you finish a level no longer freezes the game. The results come up every time.']},
+    {date: '2026-12-25', version: '2.230.41', title: 'Props vs Hunters: a much faster start', kind: 'fix',
+     tags: ['Props vs Hunters'], items: [
+      'The menu is up in about a second on a computer, instead of three, and the map is built behind it while you choose.',
+      'The long freeze while the game loads is gone, and online the next round\'s map is built while you look at the results.',
+      'Matches take less work to draw, so they run smoother on slower computers.',
+      'On a slow computer the game now keeps its normal speed instead of going into slow motion, and a paused practice game rests.']},
     {date: '2026-12-25', version: '2.230.40', title: 'Blockstorm: a much faster start on phones', kind: 'fix',
      tags: ['Blockstorm'], items: [
       'On a phone the menu is up in a few seconds, and the city is built behind it while you choose.',
@@ -2554,12 +2718,11 @@
       'Every quiz race is on the new Quizstream Speedway: two long straights and two turns.',
       'A ready-made question set, Historical Lens, is the first thing on the Quizstream page (class code LENS12).']},
     {date: '2026-12-01', version: '2.21', title: 'New game: Quizstream', kind: 'game',
-     games: ['Quizstream'], img: 'm/thumbs/quizstream.jpg', tags: ['Quizstream', 'Slipstream', 'Class quiz'], items: [
+     games: ['Quizstream'], tags: ['Quizstream', 'Slipstream', 'Class quiz'], items: [
       'Quizstream is Slipstream with your own questions: every right answer makes your boost stronger.',
       'Type in the questions, share one class code, and everyone races with the same set.',
       'A bot drives your car while a question is on screen, so you have time to read.',
-      'A live class board shows who has answered what.',
-      'Open it by typing ascoding11.com/quizstream.']},
+      'A live class board shows who has answered what.']},
     {date: '2026-11-30', version: '2.20', title: 'New game: Halfsky', kind: 'game',
      games: ['Halfsky:halfsky'], img: 'm/thumbs/halfsky.jpg', tags: ['Halfsky', 'Runner', 'Solo'], items: [
       'Halfsky is a new auto-runner where you steer two runners at once: a sun along the floor of the day and a moon upside down along the roof of the night.',
@@ -3403,7 +3566,7 @@
   // lists. Add a folder here when a game is archived.
   var GONE = ' starhop quarry kartwheel abyssal hail-mary top-bins crosslet outline sleight scout-report teamsheet deadline-day' +
     ' crossbar journeyman stat-duel quartets unfurl overland back-four patchwork-tower fourcast flickerwood warmer tidewick' +
-    ' ';
+    ' quizstream ';
   function gamesOf(e) { return Array.isArray(e.games) ? e.games.map(gameOf).filter(function (g) { return g && GONE.indexOf(' ' + g.d + ' ') < 0; }) : []; }
   // Snapshots: plain relative paths inside the Back Room folder only (no scheme, no //, no ..), at most 3.
   var IMG_RE = /^(?:[a-z0-9][a-z0-9_-]*\/)*[a-z0-9][a-z0-9_.-]*\.(?:jpe?g|png|webp)$/i;

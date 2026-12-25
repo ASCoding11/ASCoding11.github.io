@@ -90,6 +90,8 @@ call), a layer of hair cards, and two far versions (36% and 12% of the triangles
 vertices. The mesh carries what each part is made of in `_mat` (skin, gloss, eyeball, tintable cloth), which `shade`
 turns into skin, cloth and leather; cloth's soft edge light fades out again at the very edge, because at full
 strength there it drew a pale outline round an arm in front of the chest. Phones take the textures at half size.
+The bodies come with the lips a little apart and nothing behind them, so the sky showed through a mouth: `closeLips`
+sews that slit shut when a body is loaded.
 Lettering, flags and badges are painted out: nobody may read as police or wear a real name. People are solid: the
 player stops against anyone standing (`bodyBlock` in `player.js`; bodies on the ground are stepped over), and guards
 and passers-by walk round someone in their way, starting about 2.5 m out and passing on the side they are not on
@@ -245,7 +247,9 @@ F gets in and out (out at sea there is no wall round the map: a current turns th
 back, `W.edge` in `world.js`), arcade handling, a chase camera, one-handed guns and SMGs fire from the driver's
 seat, also at whoever is behind (over the right shoulder); map data can list them in `RP.map.vehicles`. Their
 shapes, and those of the small boats, scooters, van and coach standing about, are made in code in `cars.js` and
-`craft.js`. Boats ride the sea's real swell (`RP.Sea.ride`), and the launch stops at walls, piers, moored boats and
+`craft.js`. At speed a wheel's windows, slots or fins melt into a smooth ring (`BLUR`, `C.spinBlur`: a ring that
+doesn't turn, over each wheel, in the colour they come to on average); without it they stood still or ran backwards.
+Boats ride the sea's real swell (`RP.Sea.ride`), and the launch stops at walls, piers, moored boats and
 the beach; a wake and whatever falls in leave froth and rings on the water (`S.wake`, `S.ring`, `F.splash`).
 
 **Getting in and out** (`aboard.js`; what it does is written at its top): everybody, bystanders and Halcyon's men
@@ -571,7 +575,7 @@ one still standing, and ends with the results screen when they are all down.
 (`Run.start(id, Run.cp)`) takes back the time, kills, shots, hits, takedowns and "unseen" it had there (`Run.cpS`),
 so best times and the Ghost rating stay true. The guards who were down stay down, and no team that has already come
 comes twice (`down` and `groups` in `Run.cpS`; notes without them still work). Every try lost at the same checkpoint
-of a mission takes 12 % off the harm done to you, four times at most, never on Hard and never in a job (`Run.mercy`;
+of a mission takes 20 % off the harm done to you, three times at most, never on Hard and never in a job (`Run.mercy`;
 nothing on screen says so). The last checkpoint also waits in the tab (`sessionStorage` `blacktie:run`), so after a
 reload, or new graphics, the title offers Continue; quitting or finishing clears it.
 

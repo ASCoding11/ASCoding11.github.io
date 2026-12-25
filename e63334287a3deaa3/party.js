@@ -116,7 +116,7 @@
       '{n} hasn’t picked a game yet. This party is private: invite only.': '{n} todavía no eligió un juego. Este grupo es privado: solo con invitación.',
       'Join them in {g}': 'Unirte en {g}', 'Type your name first, so your party knows who you are.': 'Primero escribe tu nombre, así tu grupo sabe quién eres.',
       'Type the party code your friend sent you.': 'Escribe el código de grupo que te mandó tu amigo.',
-      'Invite link copied. Friends open it, enter the Back Room code, and join the party.': 'Enlace copiado. Tus amigos lo abren, ponen el código de The Back Room y se unen al grupo.',
+      'Invite link copied. Friends open it to join the party.': 'Enlace copiado. Tus amigos lo abren y se unen al grupo.',
       'Invite link: {u}': 'Enlace de invitación: {u}',
       'Search games': 'Buscar juegos', 'solo': 'individual', 'host': 'con anfitrión', 'No game matches “{q}”.': 'Ningún juego coincide con “{q}”.',
       'Opening {g} for everyone…': 'Abriendo {g} para todos…', '{n} opened {g} for the party.': '{n} abrió {g} para el grupo.', 'Open {g}': 'Abrir {g}',
@@ -178,7 +178,6 @@
     { k: 'gt', n: 'Golf Tour', d: 'fairwild', max: 8, nk: 'fairwild:name', ids: { name: 'name', room: 'room', join: 'onGo' } },
     // Games whose rooms get their code from the host's screen: everyone opens the game, one of you hosts and shares
     // the code (Party chat). host: 1, so the panel says so.
-    { k: 'qz', n: 'Quizstream', d: 'quizstream', solo: 1, host: 1 },
     { k: 'tv', n: 'Trivium', d: 'trivium', solo: 1, host: 1 },
     // Games with no online rooms: Play together opens the game for everyone, each playing their own (solo: 1). Their
     // keys only name them here (never a room prefix), so they stay clear of the two-letter prefixes above.
@@ -1063,7 +1062,7 @@
     else if (a === 'chat') { if (window.BackRoomChat) window.BackRoomChat.open(); }
     else if (a === 'copy') {
       var url = location.origin + '/#pt-' + code;
-      var done = function (ok) { say(ok ? 'Invite link copied. Friends open it, enter the Back Room code, and join the party.' : 'Invite link: ' + url); };
+      var done = function (ok) { say(ok ? 'Invite link copied. Friends open it to join the party.' : 'Invite link: ' + url); };
       try { navigator.clipboard.writeText(url).then(function () { done(true); }, function () { done(false); }); } catch (err) { done(false); }
     } else if (a === 'play') playTogether();
     else if (a === 'pub') {

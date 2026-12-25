@@ -9,6 +9,8 @@ const reopened = async (t, go) => { await Promise.all([t.page.waitForEvent('load
 const startOver = async t => { await panel(t, 'set'); await t.fits('settings'); await t.press('[data-do=reset]'); await t.run(700); await reopened(t, () => (t.touch ? t.page.tap('#dYes') : t.page.click('#dYes'))); };
 // closes the garage as it stands (or as it was in `from`) and opens it again this many hours later
 const away = async (t, hours, from) => { const was = await t.eval(([h, from]) => { if (!from) Gearhead.save(); const k = 'gearhead:v2', was = from || localStorage[k], s = JSON.parse(was); localStorage[k + ':tab'] = 'another tab'; Tycoon.stale = true; s.lastSeen = Date.now() - performance.now() - h * 3600e3; localStorage[k] = JSON.stringify(s); return was; }, [hours, from]); await t.load(true); return was; };
+// counts what the graphics card has to build from now on: each one stops the picture for a moment
+const links = t => t.eval(() => { const p = WebGL2RenderingContext.prototype, was = p.linkProgram; window.__links = 0; p.linkProgram = function () { window.__links++; return was.apply(this, arguments); }; });
 
 export default {
   flags: { 'tycoons:preview': '1' },
@@ -47,8 +49,14 @@ export default {
       await t.press('#play'); await t.eval(() => { const s = Gearhead.state; s.obj = 60; s.cash = 5000; s.life = 7000; s.built.tools = 1; Gearhead.save(); }); await startOver(t); t.same(await S(t, () => [Gearhead.state.cash, Gearhead.state.built]), [0, {}], 'cash and buildings after starting over');
       await t.press('#play'); await panel(t, 'set'); await reopened(t, () => t.page.click('[data-old]')); t.same(await S(t, () => [Gearhead.state.cash, Gearhead.state.built]), [5000, { tools: 1 }], 'cash and buildings after bringing the old garage back');
     },
+    'looking round for the first time never stops the picture': { sizes: ['computer'], test: async t => {
+      await t.press('#play'); await t.run(500); await links(t);
+      for (let i = 0; i < 2; i++) await t.drag(100, 360, 1180, 360, 1500); // all the way round, twice
+      t.same(await S(t, () => window.__links), 0, 'shaders built after pressing play');
+    } },
   },
   breaks: [
+    { name: 'nothing is made ready before play', file: 'js/game.js', find: '\n  T.warm(THREE, renderer, scene, camera);', put: '', test: 'looking round for the first time never stops the picture' },
     { name: 'your own work goes to the register', file: 'js/core.js', find: "earn(pay, 'service', byMe ? 'hand' : 'till');", put: "earn(pay, 'service', 'till');", test: 'fixing a car by hand pays you, the mechanic’s work waits in the register' },
     { name: 'the Use button is dead', file: 'js/game.js', find: "if (id === 'tAct') { ePressed = true; eHeld = true; }", put: '', test: 'fixing a car by hand pays you, the mechanic’s work waits in the register', size: 'phone' },
     { name: 'pads are free', file: 'js/core.js', find: 'S.cash -= c; return true; }', put: 'return true; }', test: 'a pad takes its price once, and stays built' },

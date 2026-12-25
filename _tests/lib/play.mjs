@@ -18,7 +18,7 @@ export class Play {
 
   async open(browser, site, o = {}) {
     const S = this.spec; this.site = site; this.db = o.db || new FakeDb(); this.url = site.base + '/' + dirOf(this.game) + '/' + (o.query || S.query || '');
-    this.ctx = o.ctx || await openContext(browser, site.base, this.size, { epoch: S.date ? Date.parse(S.date) : EPOCH, seed: SEED + (o.seat || 0) * 7919, draw: S.alwaysDraw, outside: (r, u) => this.db.outside(r, u), context: o.context });
+    this.ctx = o.ctx || await openContext(browser, site.base, this.size, { epoch: S.date ? Date.parse(S.date) : EPOCH, seed: SEED + (S.numbers || 0) * 104729 + (o.seat || 0) * 7919, draw: S.alwaysDraw, outside: (r, u) => this.db.outside(r, u), context: o.context });
     this.page = await this.ctx.newPage(); this.page.setDefaultTimeout(20000); this.watch(); this.uid = await this.db.attach(this.page);
     const flags = { ...(S.flags || {}), ...(o.flags || {}) };
     if (Object.keys(flags).length) await this.page.addInitScript(f => { try { if (sessionStorage.getItem('__set')) return; sessionStorage.setItem('__set', '1'); for (const k in f) { localStorage.setItem(k, f[k]); sessionStorage.setItem(k, f[k]); } } catch (e) {} }, flags);

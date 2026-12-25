@@ -58,8 +58,10 @@ const K=window.FBK,$=K.$,esc=K.esc,norm=K.norm,SLUG='top-bins',SECS=180;
 const L=window.FB_TOPLISTS||[];
 const BYN={};K.PL.forEach(p=>BYN[p.name]=p);
 // Every entry's accepted spellings (its own, plus the player's from players.js when the name matches one there).
+// The last word of a name alone counts too, unless two names end in it (Leicester City, Manchester City).
+const lastWord=n=>norm(n).split(' ').pop(),only=(type,w)=>new Set(L.filter(l=>l.type===type).flatMap(l=>l.e.map(e=>e[1])).filter(n=>lastWord(n)===w)).size===1;
 L.forEach(l=>l.e.forEach(e=>{const p=BYN[e[1]];e.terms=[norm(e[1])].concat(String(e[2]||'').split('|').filter(Boolean).map(norm));if(p)p.terms.forEach(t=>{if(e.terms.indexOf(t)<0)e.terms.push(t)});
-  const w=norm(e[1]).split(' ');if(!p&&w.length>1&&e.terms.indexOf(w[w.length-1])<0)e.terms.push(w[w.length-1]);e.pid=p?p.id:null}));
+  const w=norm(e[1]).split(' ');if(!p&&w.length>1&&e.terms.indexOf(w[w.length-1])<0&&only(l.type,w[w.length-1]))e.terms.push(w[w.length-1]);e.pid=p?p.id:null}));
 // Suggestion lists by type: never just the answers, so the box doesn't give anything away.
 const ITEMS={player:K.playerItems.slice(),club:[],nation:[]};
 const seen={player:{},club:{},nation:{}};K.PL.forEach(p=>seen.player[p.name]=1);

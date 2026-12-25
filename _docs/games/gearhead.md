@@ -565,7 +565,8 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
 - **Graphics:** Low / Medium / High in Settings (phones start on Low, computers on Medium), plus `autores.js`. Low
   also halves the sparkle and confetti pools. Each building is folded into a few shapes when it is built
   (`buildStruct`, `M.bake`; roofs and moving parts stay apart, so mark new ones), and cars more than 34 m away (24 m
-  on phones) swap to one shape each (`M.lod`).
+  on phones) swap to one shape each (`M.lod`). `T.warm` (tycoon.js) gets every material ready before play;
+  only the old barn, which is its own scene, makes its own on first opening.
 - **Touch.**
   - `body.touch` is set at load on a phone or tablet, or on the first touch. It shows a left stick and Use/Jump on
     foot, and Gas/Brake/Drift/Reset/Exit when driving.
@@ -581,6 +582,8 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
     `_docs/site/tycoon-icons.md`): the texts hold emoji and `pic()` in `game.js` swaps them. With a mouse and 1100 × 600 or
     more, the HUD text is 16 px (the menu buttons from 1400 px wide; the marks on the ad button are smaller), the cards are
     a fifth larger (`zoom`), and the goal box leaves the middle for a wider place when the menu buttons leave it under 440 px.
+    The four buttons at the top right stay on one line in their 44vw: up to 1180 px wide (1399 in Spanish) without the
+    count of ads left, and in Spanish up to 1199 px without the pictures beside the words.
     "+$" at one place adds up while the last one is still low (`pay`); all pops have a dark edge and stay on the screen.
   - Checked upright from 412 x 785 down to 320 x 460 (what Safari leaves of an iPhone SE) and sideways from 932 x 382
     down to 568 x 268 with nothing overlapping, on foot and driving (the Reset button sits a little higher so it

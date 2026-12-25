@@ -14,8 +14,7 @@ function mix(a,b,t){var o=0;for(var s=16;s>=0;s-=8){var x=(a>>s)&255,y=(b>>s)&25
 
 // ---------------------------------------------------------------- unit shapes, scaled into place
 var CACHE={};
-function flat(g){var n=g.index?g.toNonIndexed():g;if(!n.attributes.normal)n.computeVertexNormals();return n}
-function unit(name,hi,lo){Object.defineProperty(UNIT,name,{enumerable:true,get:function(){var k=name+(K.hi?1:0);return CACHE[k]||(CACHE[k]=flat((K.hi?hi:lo)()))}})}
+function unit(name,hi,lo){Object.defineProperty(UNIT,name,{enumerable:true,get:function(){var k=name+(K.hi?1:0);return CACHE[k]||(CACHE[k]=(K.hi?hi:lo)())}})}
 var UNIT={};
 unit('box',function(){return new THREE.BoxGeometry(1,1,1)},function(){return new THREE.BoxGeometry(1,1,1)});
 unit('cyl',function(){return new THREE.CylinderGeometry(1,1,1,18)},function(){return new THREE.CylinderGeometry(1,1,1,10)});
@@ -31,27 +30,32 @@ var CUT=(function(){var out=[],s,t,a;
     var P=[[-1,-1],[1,-1],[1,1],[-1,1]].map(function(q){var g=[0,0,0];g[a]=s;g[b]=q[0];g[c]=q[1];return v(g,a)}),w=[0,0,0];w[a]=s;tri(P[0],P[1],P[2],w);tri(P[0],P[2],P[3],w);
     for(t=-1;t<=1;t+=2){var e=[-1,1].map(function(z){var g=[0,0,0];g[a]=s;g[b]=t;g[c]=z;return g}),u=[0,0,0];u[a]=s;u[b]=t;tri(v(e[0],a),v(e[1],a),v(e[1],b),u);tri(v(e[0],a),v(e[1],b),v(e[0],b),u)}}}
   for(a=0;a<8;a++){var g=[a&1?1:-1,a&2?1:-1,a&4?1:-1];tri(v(g,0),v(g,1),v(g,2),g)}
-  return out})();
+  // its 24 different points, and which of them each triangle uses
+  var pts=[],ix=[],at={};for(a=0;a<out.length;a+=9){var o=out.slice(a,a+9),k=o.join();if(at[k]==null){at[k]=pts.length/9;pts.push.apply(pts,o)}ix.push(at[k])}pts.ix=ix;return pts})();
 var M4=new THREE.Matrix4(),V=new THREE.Vector3(),Q=new THREE.Quaternion(),SC=new THREE.Vector3(),N3=new THREE.Matrix3(),E=new THREE.Euler(),UP=new THREE.Vector3(0,1,0),W4=new THREE.Matrix4();
 
 // ---------------------------------------------------------------- the batch
 // layer: which close-up picture its shapes carry (EWSurf.LAY). A call can name another one.
-function Batch(layer){this.p=[];this.n=[];this.c=[];this.u=[];this.l=[];this.layer=layer==null?LAY.paint:layer}
+// p, n, c, u, l: the points (place, normal, colour, picture coordinates, layer). i: three points for each triangle; a
+// corner that several triangles share is one point, so anything that adds points has to add its triangles here as well.
+function Batch(layer){this.p=[];this.n=[];this.c=[];this.u=[];this.l=[];this.i=[];this.layer=layer==null?LAY.paint:layer}
 var B=Batch.prototype;
 // how many times each picture repeats in a metre
 var US=[0.8,0.8,1.5,0.8,0.8,0.6,0.62,0.6,0.55,0.6,0.8,0.6,0.4,1.2,0.75,0.9,4,0.9,1,1.667,1];
 function rep(l){return US[l]||0.8}
 // add a geometry through a matrix. col null: the geometry's own colours. grain 0, 1, 2: the picture runs along x, y or z
 B.geo=function(g,m,col,us,layer,grain){var ix=g.index?g.index.array:null,P=g.attributes.position.array,Nn=g.attributes.normal.array,C=col==null&&g.attributes.color?g.attributes.color.array:null,cs=C?g.attributes.color.itemSize:3,p=this.p,n=this.n,c=this.c,u=this.u,lq=this.l,ly=layer==null?this.layer:layer,
-    r=((col>>16)&255)/255,gg=((col>>8)&255)/255,b=(col&255)/255,e=m.elements;us=us||rep(ly);N3.getNormalMatrix(m);var ne=N3.elements,cnt=ix?ix.length:P.length/3,flip=m.determinant()<0;
-  for(var q=0;q<cnt;q++){var j=flip?q-q%3+(q%3===0?0:3-q%3):q,i=ix?ix[j]:j,k=i*3,x=P[k],y=P[k+1],z=P[k+2],wx=e[0]*x+e[4]*y+e[8]*z+e[12],wy=e[1]*x+e[5]*y+e[9]*z+e[13],wz=e[2]*x+e[6]*y+e[10]*z+e[14];
+    r=((col>>16)&255)/255,gg=((col>>8)&255)/255,b=(col&255)/255,e=m.elements;us=us||rep(ly);N3.getNormalMatrix(m);var ne=N3.elements,cnt=P.length/3,flip=m.determinant()<0,I=this.i,at=lq.length,i;
+  for(i=0;i<cnt;i++){var k=i*3,x=P[k],y=P[k+1],z=P[k+2],wx=e[0]*x+e[4]*y+e[8]*z+e[12],wy=e[1]*x+e[5]*y+e[9]*z+e[13],wz=e[2]*x+e[6]*y+e[10]*z+e[14];
     var nx=Nn[k],ny=Nn[k+1],nz=Nn[k+2],ax=ne[0]*nx+ne[3]*ny+ne[6]*nz,ay=ne[1]*nx+ne[4]*ny+ne[7]*nz,az=ne[2]*nx+ne[5]*ny+ne[8]*nz,l=Math.sqrt(ax*ax+ay*ay+az*az)||1;ax/=l;ay/=l;az/=l;
     p.push(wx,wy,wz);n.push(ax,ay,az);if(C)c.push(C[i*cs],C[i*cs+1],C[i*cs+2]);else c.push(r,gg,b);lq.push(ly);
     var X=Math.abs(ax),Y=Math.abs(ay),Z=Math.abs(az),s,t,sa;if(Y>=X&&Y>=Z){s=wx;t=wz;sa=0}else if(X>=Z){s=wz;t=wy;sa=2}else{s=wx;t=wy;sa=0}
-    if(grain!=null&&grain===sa){var h=s;s=t;t=h}u.push(s*us,t*us)}};
+    if(grain!=null&&grain===sa){var h=s;s=t;t=h}u.push(s*us,t*us)}
+  // the triangles; through a mirroring matrix each is wound the other way round
+  cnt=ix?ix.length:cnt;for(i=0;i<cnt;i+=3){var q0=ix?ix[i]:i,q1=ix?ix[i+1]:i+1,q2=ix?ix[i+2]:i+2;if(flip)I.push(at+q0,at+q2,at+q1);else I.push(at+q0,at+q1,at+q2)}};
 // a flat four-sided piece, corners anticlockwise as seen from its front. st: picture coordinates in metres for each corner
-B.quad=function(a,b,c,d,col,layer,st){var ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=d[0]-a[0],vy=d[1]-a[1],vz=d[2]-a[2],nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx,l=Math.sqrt(nx*nx+ny*ny+nz*nz)||1,ly=layer==null?this.layer:layer,us=rep(ly),X=Math.abs(nx),Y=Math.abs(ny),Z=Math.abs(nz),r=((col>>16)&255)/255,g=((col>>8)&255)/255,bb=(col&255)/255,P=[a,b,c,a,c,d],I=[0,1,2,0,2,3];
-  for(var k=0;k<6;k++){var p=P[k];this.p.push(p[0],p[1],p[2]);this.n.push(nx/l,ny/l,nz/l);this.c.push(r,g,bb);this.l.push(ly);if(st)this.u.push(st[I[k]][0]*us,st[I[k]][1]*us);else if(Y>=X&&Y>=Z)this.u.push(p[0]*us,p[2]*us);else if(X>=Z)this.u.push(p[2]*us,p[1]*us);else this.u.push(p[0]*us,p[1]*us)}};
+B.quad=function(a,b,c,d,col,layer,st){var ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=d[0]-a[0],vy=d[1]-a[1],vz=d[2]-a[2],nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx,l=Math.sqrt(nx*nx+ny*ny+nz*nz)||1,ly=layer==null?this.layer:layer,us=rep(ly),X=Math.abs(nx),Y=Math.abs(ny),Z=Math.abs(nz),r=((col>>16)&255)/255,g=((col>>8)&255)/255,bb=(col&255)/255,P=[a,b,c,d],at=this.l.length;this.i.push(at,at+1,at+2,at,at+2,at+3);
+  for(var k=0;k<4;k++){var p=P[k];this.p.push(p[0],p[1],p[2]);this.n.push(nx/l,ny/l,nz/l);this.c.push(r,g,bb);this.l.push(ly);if(st)this.u.push(st[k][0]*us,st[k][1]*us);else if(Y>=X&&Y>=Z)this.u.push(p[0]*us,p[2]*us);else if(X>=Z)this.u.push(p[2]*us,p[1]*us);else this.u.push(p[0]*us,p[1]*us)}};
 // the same, turned if need be so that it faces (nx, ny, nz)
 B.face=function(a,b,c,d,nx,ny,nz,col,layer,st){var ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=d[0]-a[0],vy=d[1]-a[1],vz=d[2]-a[2];if((uy*vz-uz*vy)*nx+(uz*vx-ux*vz)*ny+(ux*vy-uy*vx)*nz<0)this.quad(a,d,c,b,col,layer,st&&[st[0],st[3],st[2],st[1]]);else this.quad(a,b,c,d,col,layer,st)};
 // A box. Small and middling ones get cut edges on High; `cut` sets how wide (0 for none). A plank's grain runs along it,
@@ -62,8 +66,9 @@ B.box=function(x0,y0,z0,x1,y1,z1,col,layer,cut){
   if(ly===LAY.board&&md<0.34)ly=LAY.timber;if(ly===LAY.timber||ly===LAY.metal)gr=mx===dx?0:mx===dz?2:1;
   if(cut==null)cut=!K.hi||mn<0.028||mx>14||(mn>0.75&&ly!==LAY.paint)?0:Math.min(ly===LAY.brick?0.006:0.013,mn*0.2);
   if(!cut){M4.makeScale(dx,dy,dz).setPosition((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);this.geo(UNIT.box,M4,col,0,ly,gr);return}
-  var hx=dx/2,hy=dy/2,hz=dz/2,cx=x0+hx,cy=y0+hy,cz=z0+hz,p=this.p,n=this.n,c=this.c,u=this.u,l=this.l,us=rep(ly),r=((col>>16)&255)/255,g=((col>>8)&255)/255,b=(col&255)/255;
-  for(var k=0;k<CUT.length;k+=9){var x=cx+CUT[k]*(hx-cut*CUT[k+3]),y=cy+CUT[k+1]*(hy-cut*CUT[k+4]),z=cz+CUT[k+2]*(hz-cut*CUT[k+5]);p.push(x,y,z);n.push(CUT[k+6],CUT[k+7],CUT[k+8]);c.push(r,g,b);l.push(ly);
+  var hx=dx/2,hy=dy/2,hz=dz/2,cx=x0+hx,cy=y0+hy,cz=z0+hz,p=this.p,n=this.n,c=this.c,u=this.u,l=this.l,us=rep(ly),r=((col>>16)&255)/255,g=((col>>8)&255)/255,b=(col&255)/255,I=this.i,at=l.length,k;
+  for(k=0;k<CUT.ix.length;k++)I.push(at+CUT.ix[k]);
+  for(k=0;k<CUT.length;k+=9){var x=cx+CUT[k]*(hx-cut*CUT[k+3]),y=cy+CUT[k+1]*(hy-cut*CUT[k+4]),z=cz+CUT[k+2]*(hz-cut*CUT[k+5]);p.push(x,y,z);n.push(CUT[k+6],CUT[k+7],CUT[k+8]);c.push(r,g,b);l.push(ly);
     var s,q,sa;if(CUT[k+7]){s=x;q=z;sa=0}else if(CUT[k+6]){s=z;q=y;sa=2}else{s=x;q=y;sa=0}if(gr===sa){var h=s;s=q;q=h}u.push(s*us,q*us)}};
 // a tub: a box whose bottom is k times the size of its top, with rounded-off edges
 B.taper=function(x0,y0,z0,x1,y1,z1,k,col,layer,cut){var a=this.p.length;this.box(x0,y0,z0,x1,y1,z1,col,layer,cut);var cx=(x0+x1)/2,cz=(z0+z1)/2,h=y1-y0;for(var i=a;i<this.p.length;i+=3){var t=(this.p[i+1]-y0)/h,f=k+(1-k)*t;this.p[i]=cx+(this.p[i]-cx)*f;this.p[i+2]=cz+(this.p[i+2]-cz)*f}};
@@ -105,12 +110,12 @@ B.pitch=function(x0,z0,x1,z1,y0,h,col,gableTo,gcol,axis,o){o=o||{};var X=axis?ax
     [1,-1].forEach(function(s){var g=s>0?a1:a0,p=s>0?b1:b0,q2=s>0?b0:b1,a=P(g,y0-0.02,p),b=P(g,y0-0.02,q2),c=P(g,top(q2),q2),d=P(g,y0+h-0.01,0),e=P(g,top(p),p);gableTo.quad(a,b,c,e,gcol,o.gl);
       tri(gableTo,e,c,d,gcol,o.gl)});
     gableTo.quad(P(a0,y0-0.02,b1),P(a1,y0-0.02,b1),P(a1,top(b1),b1),P(a0,top(b1),b1),gcol,o.gl);gableTo.quad(P(a1,y0-0.02,b0),P(a0,y0-0.02,b0),P(a0,top(b0),b0),P(a1,top(b0),b0),gcol,o.gl)}};
-function tri(bt,a,b,c,col,ly){bt.quad(a,b,c,c,col,ly);var n=3;bt.p.length-=n*3;bt.n.length-=n*3;bt.c.length-=n*3;bt.u.length-=n*2;bt.l.length-=n}
+function tri(bt,a,b,c,col,ly){bt.quad(a,b,c,c,col,ly);bt.p.length-=3;bt.n.length-=3;bt.c.length-=3;bt.u.length-=2;bt.l.length--;bt.i.length-=3}
 // corners given a, b, c, c: the first of the two triangles is the whole piece
 
 // ---------------------------------------------------------------- windows (their own batch: EWSurf.pane)
 // x, y, z: the lower left corner as seen from outside; (tx, tz) the way along it, so the glass faces (-tz, tx) turned out
-B.glass=function(x,y,z,tx,tz,w,h,seed,lit,kind){var nx=-tz,nz=tx,sz=Math.round(w*100)+1000*Math.round(h*100),a=[[0,0],[w,0],[w,h],[0,0],[w,h],[0,h]];for(var k=0;k<6;k++){var q=a[k];this.p.push(x+tx*q[0],y+q[1],z+tz*q[0]);this.n.push(nx,0,nz);this.c.push(seed,lit||0,kind||0);this.u.push(q[0],q[1]);this.l.push(sz)}};
+B.glass=function(x,y,z,tx,tz,w,h,seed,lit,kind){var nx=-tz,nz=tx,sz=Math.round(w*100)+1000*Math.round(h*100),a=[[0,0],[w,0],[w,h],[0,h]],at=this.l.length;this.i.push(at,at+1,at+2,at,at+2,at+3);for(var k=0;k<4;k++){var q=a[k];this.p.push(x+tx*q[0],y+q[1],z+tz*q[0]);this.n.push(nx,0,nz);this.c.push(seed,lit||0,kind||0);this.u.push(q[0],q[1]);this.l.push(sz)}};
 
 // ---------------------------------------------------------------- leaves (their own batch: EWSurf.leaf)
 // A card centred at (x, y, z), its face turned by a random amount, lit as if it were part of a round crown (nx, ny, nz)
@@ -118,17 +123,18 @@ B.card=function(x,y,z,nx,ny,nz,s,col,tile,r,up){var a=r()*6.283,b=(r()-0.5)*1.5,
   // two directions across the card
   var ux,uy,uz,vx,vy,vz;if(up){ux=ca;uy=0;uz=sa;vx=0;vy=1;vz=0}else{var fx=nx+(r()-0.5)*1.3,fy=ny+(r()-0.5)*1.3,fz=nz+(r()-0.5)*1.3,fl=Math.sqrt(fx*fx+fy*fy+fz*fz)||1;fx/=fl;fy/=fl;fz/=fl;var hx=Math.abs(fy)>0.9?1:0,hy=1-hx;ux=hy*fz;uy=-hx*fz;uz=hx*fy-hy*fx;var ul=Math.sqrt(ux*ux+uy*uy+uz*uz)||1;ux/=ul;uy/=ul;uz/=ul;vx=fy*uz-fz*uy;vy=fz*ux-fx*uz;vz=fx*uy-fy*ux;
     var qx=ux*ca+vx*sa,qy=uy*ca+vy*sa,qz=uz*ca+vz*sa;vx=vx*ca-ux*sa;vy=vy*ca-uy*sa;vz=vz*ca-uz*sa;ux=qx;uy=qy;uz=qz}void b;
-  var R=((col>>16)&255)/255,G=((col>>8)&255)/255,Bb=(col&255)/255,h=s/2,tu=(tile&1)*0.5,tv=tile>>1?0.5:0,C=[[-1,-1],[1,-1],[1,1],[-1,-1],[1,1],[-1,1]];
-  for(var k=0;k<6;k++){var i=C[k][0],j=C[k][1],oy=up?(j+1)*h:0;this.p.push(x+ux*i*h+(up?0:vx*j*h),y+uy*i*h+(up?oy:vy*j*h),z+uz*i*h+(up?0:vz*j*h));
+  var R=((col>>16)&255)/255,G=((col>>8)&255)/255,Bb=(col&255)/255,h=s/2,tu=(tile&1)*0.5,tv=tile>>1?0.5:0,C=[[-1,-1],[1,-1],[1,1],[-1,1]],at=this.l.length;this.i.push(at,at+1,at+2,at,at+2,at+3);
+  for(var k=0;k<4;k++){var i=C[k][0],j=C[k][1],oy=up?(j+1)*h:0;this.p.push(x+ux*i*h+(up?0:vx*j*h),y+uy*i*h+(up?oy:vy*j*h),z+uz*i*h+(up?0:vz*j*h));
     this.n.push(nx+ux*i*0.25,ny+uy*i*0.25+0.12,nz+uz*i*0.25);this.c.push(R,G,Bb);this.u.push(tu+0.004+(i+1)/2*0.492,tv+0.004+(1-(j+1)/2)*0.492);this.l.push(0)}};
 // a round clump of leaves: n cards over an ellipsoid, darker underneath and inside
 B.clump=function(x,y,z,rx,ry,rz,n,s,cols,tile,r){for(var k=0;k<n;k++){var h=1-2*(k+0.5)/n,q=Math.sqrt(1-h*h),a=k*2.39996+r()*0.6,dx=Math.cos(a)*q,dy=h,dz=Math.sin(a)*q,f=0.70+0.34*r(),c=cols[(r()*cols.length)|0],li=(0.60+0.30*(dy*0.5+0.5)+0.22*(f-0.7)/0.34)*(0.9+0.2*r());this.card(x+dx*rx*f,y+dy*ry*f,z+dz*rz*f,dx,dy+0.15,dz,s*(0.8+0.45*r()),shade(c,li*1.35),tile,r)}};
 
-B.mesh=function(mat){if(!this.p.length)return null;var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(this.p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(this.n,3));g.setAttribute('color',new THREE.Float32BufferAttribute(this.c,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(this.u,2));g.setAttribute('aL',new THREE.Float32BufferAttribute(this.l,1));
+B.mesh=function(mat){if(!this.p.length)return null;var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(this.p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(this.n,3));g.setAttribute('color',new THREE.Float32BufferAttribute(this.c,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(this.u,2));g.setAttribute('aL',new THREE.Float32BufferAttribute(this.l,1));g.setIndex(corners(this.i,this.l.length));
   var m=new THREE.Mesh(g,mat);m.castShadow=true;m.receiveShadow=true;return m};
+function corners(i,n){return new THREE.BufferAttribute(n>65535?new Uint32Array(i):new Uint16Array(i),1)}
 // several batches as one mesh
-function merge(list,mat){var out=new Batch(),k,i,q,ks=['p','n','c','u','l'];for(k=0;k<ks.length;k++){q=[];for(i=0;i<list.length;i++)if(list[i])q.push(list[i][ks[k]]);var len=q.reduce(function(a,b){return a+b.length},0),f=new Float32Array(len),o=0;q.forEach(function(a){f.set(a,o);o+=a.length});out[ks[k]]=f}
-  if(!out.p.length)return null;var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(out.p,3));g.setAttribute('normal',new THREE.BufferAttribute(out.n,3));g.setAttribute('color',new THREE.BufferAttribute(out.c,3));g.setAttribute('uv',new THREE.BufferAttribute(out.u,2));g.setAttribute('aL',new THREE.BufferAttribute(out.l,1));var m=new THREE.Mesh(g,mat);m.castShadow=true;m.receiveShadow=true;return m}
+function merge(list,mat){var out=new Batch(),k,i,q,ks=['p','n','c','u','l'],I=[],at=0;for(i=0;i<list.length;i++)if(list[i]){q=list[i].i;for(k=0;k<q.length;k++)I.push(at+q[k]);at+=list[i].l.length}for(k=0;k<ks.length;k++){q=[];for(i=0;i<list.length;i++)if(list[i])q.push(list[i][ks[k]]);var len=q.reduce(function(a,b){return a+b.length},0),f=new Float32Array(len),o=0;q.forEach(function(a){f.set(a,o);o+=a.length});out[ks[k]]=f}
+  if(!out.p.length)return null;var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(out.p,3));g.setAttribute('normal',new THREE.BufferAttribute(out.n,3));g.setAttribute('color',new THREE.BufferAttribute(out.c,3));g.setAttribute('uv',new THREE.BufferAttribute(out.u,2));g.setAttribute('aL',new THREE.BufferAttribute(out.l,1));g.setIndex(corners(I,at));var m=new THREE.Mesh(g,mat);m.castShadow=true;m.receiveShadow=true;return m}
 
 // ---------------------------------------------------------------- trees
 // A trunk that flares at the root and splits into boughs, with a clump of leaves at the end of each. big: how far it
@@ -141,7 +147,8 @@ function tree(W,L,x,y,z,ht,big,col,cols,r,far){var top=y+ht,seg=far||!K.hi?6:9,l
     if(!far)limb([fork,[fork[0]+Math.cos(a)*d*0.45,fork[1]+hy*0.5,fork[2]+Math.sin(a)*d*0.45],[ex,ey,ez]],tr*0.62,tr*0.18);
     if(L)L.clump(ex,ey,ez,cr*(0.95+r()*0.2),cr*(0.72+r()*0.15),cr*(0.95+r()*0.2),cn,cs,cols,0,r);else W.blob(ex,ey,ez,cr,cr*0.8,cr,cols[k%cols.length],r()*3,LAY.grass)}}
 // one length of a limb: a tapering tube between two points, with bark
-function ring(W,a,b,ra,rb,seg,col){var dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2],l=Math.sqrt(dx*dx+dy*dy+dz*dz)||1;Q.setFromUnitVectors(UP,V.set(dx/l,dy/l,dz/l));var X=new THREE.Vector3(1,0,0).applyQuaternion(Q),Z=new THREE.Vector3(0,0,1).applyQuaternion(Q),k,R=((col>>16)&255)/255,G=((col>>8)&255)/255,B2=(col&255)/255,c0=Math.max(2,Math.round(ra*12));
-  for(k=0;k<seg;k++){var P=[[k,0],[k,1],[k+1,1],[k,0],[k+1,1],[k+1,0]];for(var i=0;i<6;i++){var t=P[i][0]/seg*6.2832,v=P[i][1],rr=v?rb:ra,cx=Math.cos(t),sz=Math.sin(t),nx=X.x*cx+Z.x*sz,ny=X.y*cx+Z.y*sz,nz=X.z*cx+Z.z*sz;W.p.push((v?b[0]:a[0])+nx*rr,(v?b[1]:a[1])+ny*rr,(v?b[2]:a[2])+nz*rr);W.n.push(nx,ny,nz);W.c.push(R,G,B2);W.u.push(P[i][0]/seg*c0*0.5,((v?l:0)+a[1])*0.9);W.l.push(LAY.bark)}}}
-return{K:K,LAY:LAY,Batch:Batch,UNIT:UNIT,merge:merge,tree:tree,limb:ring,rnd:rnd,shade:shade,mix:mix,rep:rep,flat:flat,M4:M4,V:V,Q:Q,SC:SC,E:E,UP:UP,tri:tri};
+function ring(W,a,b,ra,rb,seg,col){var dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2],l=Math.sqrt(dx*dx+dy*dy+dz*dz)||1;Q.setFromUnitVectors(UP,V.set(dx/l,dy/l,dz/l));var X=new THREE.Vector3(1,0,0).applyQuaternion(Q),Z=new THREE.Vector3(0,0,1).applyQuaternion(Q),k,i,R=((col>>16)&255)/255,G=((col>>8)&255)/255,B2=(col&255)/255,c0=Math.max(2,Math.round(ra*12));
+  var at=W.l.length;for(k=0;k<seg;k++){i=at+k*2;W.i.push(i,i+1,i+3,i,i+3,i+2)}
+  for(k=0;k<=seg;k++)for(var v=0;v<2;v++){var t=k/seg*6.2832,rr=v?rb:ra,cx=Math.cos(t),sz=Math.sin(t),nx=X.x*cx+Z.x*sz,ny=X.y*cx+Z.y*sz,nz=X.z*cx+Z.z*sz;W.p.push((v?b[0]:a[0])+nx*rr,(v?b[1]:a[1])+ny*rr,(v?b[2]:a[2])+nz*rr);W.n.push(nx,ny,nz);W.c.push(R,G,B2);W.u.push(k/seg*c0*0.5,((v?l:0)+a[1])*0.9);W.l.push(LAY.bark)}}
+return{K:K,LAY:LAY,Batch:Batch,UNIT:UNIT,merge:merge,tree:tree,limb:ring,rnd:rnd,shade:shade,mix:mix,rep:rep,M4:M4,V:V,Q:Q,SC:SC,E:E,UP:UP,tri:tri};
 })();

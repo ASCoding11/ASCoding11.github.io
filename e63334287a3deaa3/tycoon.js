@@ -344,6 +344,27 @@
     // the scene places itself anew every frame, so everything under it is worked out anew too: nothing that comes back is ever in an old place
     scene.matrixAutoUpdate = true; scene.updateMatrixWorld = function (force) { walk(scene, force); };
   };
+  // Every material in the scene made ready at once, so turning round for the first time never stops the picture while the
+  // graphics card builds one. Hidden things count too. Two that the shadows use can't be asked for that way: the one for
+  // things with a picture on them (signs, posters) and the one for many of a thing drawn at once (piles, crowds). So two
+  // specks under the ground cast one shadow each. Their materials are kept: throwing them away would throw away what they
+  // made ready.
+  var specks = null;
+  T.warm = function (THREE, renderer, scene, camera) {
+    try {
+      if (renderer.shadowMap.enabled && !specks) {
+        var tx = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1), geo = new THREE.PlaneGeometry(1e-4, 1e-4); tx.needsUpdate = true;
+        specks = [new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tx })), new THREE.InstancedMesh(geo, new THREE.MeshBasicMaterial(), 1)];
+        specks[0].customDepthMaterial = new THREE.MeshDepthMaterial({ map: tx });
+        specks.forEach(function (s) {
+          s.castShadow = true; s.frustumCulled = false; s.position.y = -50;
+          s.onAfterShadow = function () { setTimeout(function () { scene.remove(s); }, 0); };
+          scene.add(s);
+        });
+      }
+      renderer.compile(scene, camera);
+    } catch (e) {}
+  };
   var notchEl = null;
   T.notch = function () {
     var doc = root.document, k = 'env(safe-area-inset-';

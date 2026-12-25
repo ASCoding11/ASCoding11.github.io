@@ -88,7 +88,7 @@ test('every game in the list loads it, and really keeps its save under that name
   for (const [g, name] of Object.entries(w.BackRoomKeep.games)) {
     if (g === 'warzone') continue;   // runs Ironveil's page
     const page = src(g + '/index.html'), js = [page].concat(['', 'js'].flatMap(d => { const p = path.join(at, g, d); return fs.existsSync(p) ? fs.readdirSync(p).filter(f => f.endsWith('.js')).map(f => fs.readFileSync(path.join(p, f), 'utf8')) : []; })).join('\n');
-    assert.match(page, /(keepsave|stats)\.js/, g); if (g !== 'quizstream' && g !== 'ninefold') assert.ok(js.includes("'" + name) || js.includes('"' + name) || js.includes('`' + name), g + ' has no key that starts ' + name);
+    assert.match(page, /(keepsave|stats)\.js/, g); if (g !== 'ninefold') assert.ok(js.includes("'" + name) || js.includes('"' + name) || js.includes('`' + name), g + ' has no key that starts ' + name);
   }
 });
 test('Dark Splash: items packed for a run that never got to end go back on the shelf, once', () => {
@@ -97,24 +97,6 @@ test('Dark Splash: items packed for a run that never got to end go back on the s
   assert.equal(open(), '{"bottle":2,"flare":3,"toy":0,"rope":0}'); assert.equal(open(), '{"bottle":2,"flare":3,"toy":0,"rope":0}');
   assert.match(page, /const left = packLeft\(\); if \(left\.join\(\) !== G\.packed\.now\) \{ G\.packed\.now = left\.join\(\); notePacked\(left\); \}/); assert.match(page, /if \(G\.packed\.g >= 0\) notePacked\(null\);/);
 });
-// the real editor code of Quizstream on a page made of plain objects; what is typed is [title, seconds, rows]
-function quiz(mem) {
-  const page = src('quizstream/index.html'), cut = (a, z) => { const i = page.indexOf(a), j = page.indexOf(z, i); assert.ok(i > 0 && j > i, a); return page.slice(i, j); }, els = {};
-  const w = { ls: { get: (k, d) => (k in mem ? JSON.parse(mem[k]) : d), set: (k, v) => { mem[k] = JSON.stringify(v); } }, $: id => (els[id] = els[id] || { hidden: false }), tidy: s => String(s).trim(), esc: String, screen_: ['', 20, [], ''], MAX_Q: 99 };
-  vm.runInNewContext([cut("let mine=ls.get('sets',[])", "$('sets').addEventListener").replace('let mine', 'var mine').replace('let shown', 'var shown'), cut('let editing=null', '\n').replace('let editing', 'var editing'), cut('function keepDraft(){', "$('qs').addEventListener"), cut('function holdTyped(){', "addEventListener('pagehide'"),
-    'function typed(){return JSON.stringify(screen_)} function readEditor(){let bad=0;const q=[];for(const [t,...a] of screen_[2]){if(t&&a[0]&&a[1])q.push({q:t,a});else if(t||a[0])bad++}return {title:screen_[0],secs:screen_[1],q,bad}}',
-    cut('function openEditor(s){', '// what is on screen').replace(/\$\('setTitle'\)\.value=String[\s\S]*?opened=d\?'':typed\(\);/, "screen_=[v.title||'',v.secs||20,rows.map(r=>[r.q,...r.a]),(d&&d.paste)||''];opened=d?'':typed();").replace(/\$\('share'\)[\s\S]*?view\('vEdit'\);/, '')].join('\n'), w);
-  w.drawSets(); return { w, edit: i => w.openEditor(w.shown[i]), fresh: () => w.openEditor(null), type: (t, rows, paste) => { w.screen_ = [t, 20, rows, paste || '']; }, back: () => { if (w.keepDraft().bad) w.holdTyped(); else w.endDraft(w.editing.id); w.drawSets(); }, close: () => w.holdTyped() };
-}
-test('Quizstream: what was typed is kept when the page closes, half questions included, and Edit brings it back', () => {
-  const A = ['One?', 'yes', 'no'], Z = ['Two?', 'yes', 'no'], HALF = ['Three?', ''], mem = {}, sets = () => JSON.parse(mem.sets || '[]').map(s => s.title + ':' + s.q.length), drafts = () => JSON.parse(mem.drafts || '[]').map(d => d.title + ':' + d.rows.length);
-  let t = quiz(mem); t.fresh(); t.type('A', [A, HALF]); t.close(); assert.deepEqual([sets(), drafts()], [[], ['A:2']]);
-  t = quiz(mem); t.edit(0); assert.equal(t.w.screen_[2].length, 2); t.back(); assert.deepEqual([sets(), drafts()], [['A:1'], ['A:2']]); t.edit(0); assert.equal(t.w.screen_[2].length, 2); t.type('A', [A, Z]); t.back(); assert.deepEqual([sets(), drafts()], [['A:2'], []]);
-  t.edit(0); t.close(); assert.deepEqual(drafts(), []);   // only looked at
-  t.edit(0); t.type('A', [A, Z], 'Pasted?\nYes\nNo'); t.close(); t = quiz(mem); t.edit(0); assert.equal(t.w.screen_[3], 'Pasted?\nYes\nNo'); t.type('A', [A, Z]); t.back(); assert.deepEqual(drafts(), []);
-  for (const n of [1, 2]) { t.fresh(); t.type('', [HALF]); t.back(); } t = quiz(mem); assert.deepEqual(Array.from(t.w.shown, s => s.title + ':' + s.q.length), [':0', ':0', 'A:2']);   // untitled ones can all be found again
-});
-
 // a page whose storage has room for so many letters (or none at all: blocked), with its timers run by hand
 function small(room, lang, first) {
   const mem = new Map(Object.entries(first || {})), shown = [], jobs = []; let left = room;

@@ -5,6 +5,7 @@
 //   node _tests/run.mjs --changed            only the games this branch touches (against origin/main; --changed=<commit> for another)
 //   --times=10   each test ten times: they must all end the same way        --prove   break each game on purpose: its test has to notice
 //                (--prove="part of its name": only that one)
+//   --seeds=5    each test five times, each time with other random numbers: none may need the usual ones        --seed=3   only the third of those
 //   --only=shared | rules | online           one kind        --size=phone | all (computer when not said)        --workers=3        --part=1/4
 //   --list       every game and what tests it has            --out=file.json    SHOTS=folder saves the pictures it looked at
 // Nothing here reaches the internet beyond the code libraries, so no test can touch the live database or a real player.
@@ -17,7 +18,7 @@ import { onlineTest } from './lib/online.mjs';
 import { changedFiles, gamesFor } from './lib/changed.mjs';
 
 const args = process.argv.slice(2), opt = Object.fromEntries(args.filter(a => a.startsWith('--')).map(a => { const [k, ...v] = a.slice(2).split('='); return [k, v.length ? v.join('=') : true]; })), names = args.filter(a => !a.startsWith('--'));
-const die = m => { console.error(m); process.exit(2); }, KNOWN = ['changed', 'times', 'prove', 'only', 'size', 'workers', 'part', 'list', 'out', 'rule', 'dry'];
+const die = m => { console.error(m); process.exit(2); }, KNOWN = ['changed', 'times', 'prove', 'only', 'size', 'workers', 'part', 'list', 'out', 'rule', 'dry', 'seeds', 'seed'];
 for (const k of Object.keys(opt)) if (!KNOWN.includes(k)) die('No such option: --' + k);
 const unknown = names.filter(n => !GAMES.includes(n)); if (unknown.length) die('No such game folder: ' + unknown.join(', '));
 
@@ -46,7 +47,7 @@ if (!jobs.length) { console.log('Nothing to test.'); if (none.length) console.lo
 
 const testOf = (s, name) => (name === 'shared' ? sharedTest : name === 'online' ? onlineTest : typeof s.rules[name] === 'function' ? s.rules[name] : s.rules[name].test);
 async function once(browser, site, j, name) {
-  const s = specs[j.g], t = new Play(j.g, j.size, s.rules && s.rules[name] ? { ...s, ...(s.rules[name].spec || {}) } : s), limit = (s.limit || 120) * 1000 * Math.min(5, Math.max(1, os.loadavg()[0] / os.cpus().length)); let timer;   // (only against hanging: longer on a busy machine)
+  const s = specs[j.g], t = new Play(j.g, j.size, s.rules && s.rules[name] ? { ...s, ...(s.rules[name].spec || {}), numbers: j.numbers } : { ...s, numbers: j.numbers }), limit = (s.limit || 120) * 1000 * Math.min(5, Math.max(1, os.loadavg()[0] / os.cpus().length)); let timer;   // (only against hanging: longer on a busy machine)
   try {
     await Promise.race([(async () => { await t.open(browser, site); await testOf(s, name)(t, browser, site); })(), new Promise((_, no) => { timer = setTimeout(() => no(new Error(`took more than ${limit / 1000} s`)), limit); })]);
   } catch (e) { if (!(e instanceof Stop)) t.bad('stopped: ' + String(e.message || e).split('\n').slice(0, 3).join(' ').slice(0, 300)); }
@@ -55,8 +56,8 @@ async function once(browser, site, j, name) {
 
 process.on('SIGTERM', () => process.exit(143));   // (stopped from outside: say nothing more. Playwright would only close the browser, and every test left would "fail")
 const sound = {};   // --prove: the unbroken game has to pass the same test first
-const times = +opt.times || 1, queue = [], results = [], plain = await serve(), T0 = Date.now();
-for (let i = 0; i < times; i++) for (const j of jobs) queue.push({ ...j, run: i });
+const times = +opt.seeds || +opt.times || 1, queue = [], results = [], plain = await serve(), T0 = Date.now();
+for (let i = 0; i < times; i++) for (const j of jobs) queue.push({ ...j, run: i, numbers: opt.seeds ? i + 1 : +opt.seed || 0 });
 const total = queue.length; let done = 0;
 async function worker() {
   let b = await launch(), used = 0;
@@ -66,14 +67,14 @@ async function worker() {
     if (j.kind === 'prove') {                       // a copy of the game with one thing broken: the test it names has to fail
       const B = j.brk; let hit = 0; const patch = {}; const file = (specs[j.g].dir ? specs[j.g].dir + '/' : '') + (B.file || 'index.html'), rel = path.posix.normalize((await import('./lib/site.mjs')).dirOf(j.g) + '/' + file);
       patch[rel] = s => { const n = s.split(B.find).length - 1; hit = Math.max(hit, n); return s.split(B.find).join(B.put); };
-      const test = B.test || 'shared', first = await (sound[[j.g, test, j.size]] ||= once(b, plain, j, test)), site = await serve(patch), t = await once(b, site, j, test); site.close();
+      const test = B.test || 'shared', first = await (sound[[j.g, test, j.size, j.numbers]] ||= once(b, plain, j, test)), site = await serve(patch), t = await once(b, site, j, test); site.close();
       why = first.why.length ? ['the test fails without breaking anything: ' + first.why[0]] : !hit ? [`the line to break is no longer in ${file}: update this proof`] : t.why.length ? (/has been closed|Target closed|^took more than/.test(t.why[0].replace('stopped: ', '')) ? ['the run was cut off, so this proves nothing: ' + t.why[0]] : []) : ['the game was broken on purpose and the test did not notice']; note = t.why[0] || '';
     } else { let t = await once(b, plain, j, j.name); why = t.why; note = t.log.join(', '); }
     // faults that are on the bug list already (`known` in the game's file) are named but don't fail the run: only something new does
     let known = []; if (j.kind !== 'prove') { const K = (specs[j.g].known || []).filter(k => (!k.size || k.size === j.size) && (!k.test || k.test === j.name)); known = K.filter(k => why.some(w => w.includes(k.has))); why = why.filter(w => !K.some(k => w.includes(k.has))); }
     known.forEach(k => { k.seen = true; }); if (!why.length) (specs[j.g].known || []).forEach(k => { if ((!k.size || k.size === j.size) && (!k.test || k.test === j.name)) k.tried = true; });
     results.push({ game: j.g, test: j.name, kind: j.kind, size: j.size, run: j.run, ms: Date.now() - t0, why, note }); done++;
-    if (why.length) console.log(`FAIL ${j.g} · ${j.name} (${j.size})${times > 1 ? ' run ' + (j.run + 1) : ''}\n     ${why.slice(0, 8).join('\n     ')}`);
+    if (why.length) console.log(`FAIL ${j.g} · ${j.name} (${j.size})${opt.seeds ? ' --seed=' + j.numbers : times > 1 ? ' run ' + (j.run + 1) : ''}\n     ${why.slice(0, 8).join('\n     ')}`);
     else if (process.env.LOUD || opt.prove) console.log(`ok   ${j.g} · ${j.name} (${j.size}) ${((Date.now() - t0) / 1000).toFixed(1)} s${note ? '  [' + note + ']' : ''}`);
   }
   await b.close().catch(() => {});
@@ -84,7 +85,7 @@ plain.close();
 // ---- what came out
 const key = r => `${r.game} · ${r.test} (${r.size})`, by = {}; results.forEach(r => (by[key(r)] ||= []).push(r));
 const bad = Object.values(by).filter(l => l.some(r => r.why.length)), luck = bad.filter(l => l.some(r => !r.why.length));
-if (luck.length) { console.log('\nNot the same every time:'); luck.forEach(l => console.log(`  ${key(l[0])}: failed ${l.filter(r => r.why.length).length} of ${l.length}`)); }
+if (luck.length) { console.log(opt.seeds ? '\nOnly with some random numbers:' : '\nNot the same every time:'); luck.forEach(l => console.log(`  ${key(l[0])}: failed ${l.filter(r => r.why.length).length} of ${l.length}`)); }
 const old = list.flatMap(g => (specs[g].known || []).map(k => ({ g, k })));
 for (const { g, k } of old) if (k.seen) console.log(`known ${g}: ${k.bug || k.has}`); else if (k.tried && !opt.only && (SIZE === 'all' || k.size === SIZE) && !opt.rule && !opt.prove) console.log(`FIXED? ${g}: “${k.has}” did not happen any more. Take its line out of _tests/games/${g}.mjs and _docs/site/test-bugs.md.`);
 const games = new Set(results.map(r => r.game)), badGames = new Set(bad.map(l => l[0].game));

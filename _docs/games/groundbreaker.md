@@ -53,6 +53,27 @@ why) before changing it.
   its own stride (nothing may hold the feet), `soft` that walking off ends it early. A move fades under the next one; do
   not drop it. More than .6 m up the legs are left alone, or they kick at a street far below. Each blow of the Tally
   has a wind-up of its own (`ACTS` in `js/foe.js`), so it can be told what is coming.
+  The long moves never hold one shape: the dive curls, throws open with both fists cocked behind the head and works
+  the arms and legs all the way down, tipping further over the faster it falls (`act.slamFall`). Anyone knocked away is
+  thrown about by it (`Poses.gust`, `knockB`), then folds up and swings the feet under before opening out (`catch` in
+  `js/hero.js`, `f.catchT` in `js/foe.js`; looks only, control comes back when it always did). In `js/foe.js` `f.flungT`
+  is the game's own countdown to getting up: never use it to time a look, `f.tossT` is for that.
+- **A small jump.** The captured hop barely moves the arms and legs, and the captured running jump holds both arms straight
+  out, so `actor.jumpShape` (`js/hero.js`) is laid over them by how far along the arc he is. From standing: arms thrown up, legs
+  folded at the top, legs reaching for the street. At a run, only the arms: driven like a runner's, then swapped for the next
+  stride. It is mixed in inside the move (`js/chars.js`, `proc: 'jump'`), because a layer can't do it: `actor.layer` poses are
+  drawn first and the moves cover them.
+- **Hitting harder** (December 2026; `tests/fight.js` has a limit for each): Punch at somebody up to 40 m off that he is
+  looking at and he is on them in a quarter of a second (`C.far`, `rush` in `js/hero.js`; never through a wall, never at
+  a peaceful stray). The big blow goes where he looks: up, down into the street, or away. A punch in the last part of
+  their wind-up meets their blow and beats it (`meet` in `js/foe.js`). Thrown at a building he goes through it
+  (`knockV`). Somebody already beaten is finished by the next blow, wherever they are: they used to be punched on out
+  of the town. A body hit gives way from the side the blow came from (`HITS`, `AP.flinch`).
+- **He can always be seen**: dust and light between the camera and him, or whoever he is after, is cut away in the
+  shader (`F.clr`, `gapAt` in `js/fx.js`). The biggest blows are drawn in two inks for a frame (`F.ink`): once a second
+  at most, never with flashes off.
+- **A tap of Jump is a jump** even once he can fly: up and down again (`S.hop`). Jump again in the air, a blow or the
+  edge of a roof, and he stays up. It used to leave him hanging 3 m over the street.
 - **Fights are fair** (December 2026): a handful of chalk counts as one blow, somebody who has been thrown is not hit
   again until half a second after they can move, foes far away come back faster the farther they are, and a foe out of
   the picture has an arrow. When nobody is near, the nearest one left is marked with its distance (`foes` in `js/hud.js`).

@@ -15,7 +15,10 @@ the Leaderboards right after it, and the home page's `reveal()` copies this firs
 everything the games need is inside it). The last thing in the `<header>` is the Turkey Week switch
 (`data-turkey-switch`, filled in by `events.js` and shown only during the event; see `events.js` below): the one
 switch for every game's Thanksgiving look. The page reads, top to bottom: What's new, Playing now, Party, Online,
-then the games (playingnow.js puts its panel right above the Party panel).
+then the games (playingnow.js puts its panel right above the Party panel). Because the games are a few
+screens down, the header has a **Jump to the games ↓** button (December 2026) that scrolls to the game types bar
+(`.gs-nav`); its handler is inline on the button, so the home page's copy of the header has it too, and its Spanish
+is in `es.js`.
 
 **The partner banner:** under the What's new strip is one full-width partner banner (Flux Preformance), drawn by
 news.js (see its paragraph below for how to change it or switch it off). **The look** is the home page's:

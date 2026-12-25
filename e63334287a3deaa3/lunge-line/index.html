@@ -1756,6 +1756,8 @@ const TEAM = [
 // A small seeded random for scenery and effects (drawing only, never the match).
 function srand(seed) { let s = seed >>> 0 || 1; return () => { s = (Math.imul(s ^ (s >>> 15), 2246822507) + 0x9E3779B9) >>> 0; s ^= s >>> 13; return (s >>> 0) / 4294967296; }; }
 const rnd = Math.random;
+// the device asks for less movement: no shaking, no full-screen flashes, no lurching view (drawing only)
+const CALM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 
 // ---------------------------------------------------------------------
 // Pixel font: 5 x 7 glyphs drawn here (one hex number per row, 5 bits wide).
@@ -2512,7 +2514,7 @@ function render(G, now, dt) {
   R.camX = tx;
   R.camT = 1; R.camRoom = S.room;
   let shx = 0, shy = 0;
-  if (R.shake > 0.4) { shx = Math.round((rnd() - 0.5) * R.shake); shy = Math.round((rnd() - 0.5) * R.shake); }
+  if (R.shake > 0.4 && !CALM) { shx = Math.round((rnd() - 0.5) * R.shake); shy = Math.round((rnd() - 0.5) * R.shake); }
   R.shake *= Math.pow(0.002, dt);
   // Rounded relative to the fencer the camera is following (the runner, or your own fencer), so that fencer keeps a
   // steady place on the screen instead of wobbling a pixel against the scrolling ground; everything else is drawn from
@@ -2600,7 +2602,7 @@ function render(G, now, dt) {
       for (let j = 0; j < 4; j++) { rect(x, k > 0.7 ? team.l : team.c, cx + (right ? j : -j), cy - 4 + j, 1, 1); rect(x, k > 0.7 ? team.l : team.c, cx + (right ? j : -j), cy + 4 - j, 1, 1); }
     }
   }
-  if (R.flash > 0) { x.globalAlpha = Math.min(0.6, R.flash); x.fillStyle = R.flashC; x.fillRect(0, 0, iw, PH); x.globalAlpha = 1; R.flash = Math.max(0, R.flash - dt * 5); }
+  if (R.flash > 0) { x.globalAlpha = CALM ? 0 : Math.min(0.6, R.flash); x.fillStyle = R.flashC; x.fillRect(0, 0, iw, PH); x.globalAlpha = 1; R.flash = Math.max(0, R.flash - dt * 5); }
   hud(G, now, dt);
 }
 
@@ -2647,7 +2649,7 @@ function fallScene(G, now, dt) {
     text(x, F.name === 'You' ? 'WIN' : 'WINS', iw / 2, yb + 7 * s1 + 6, '#ffffff', 3, 1, team.m);
     if (Math.floor((now - F.bannerAt) / 450) % 2 === 0) text(x, R.fall.prompt || 'NEXT GAME', aside ? iw * 0.72 : iw / 2, end && !aside ? PH - 11 : yb + 7 * s1 + 7 * 3 + 20, '#ffffff', 1, 1, INK);
   }
-  if (R.flash > 0) { x.globalAlpha = Math.min(0.6, R.flash); x.fillStyle = R.flashC; x.fillRect(0, 0, iw, PH); x.globalAlpha = 1; R.flash = Math.max(0, R.flash - dt * 4); }
+  if (R.flash > 0) { x.globalAlpha = CALM ? 0 : Math.min(0.6, R.flash); x.fillStyle = R.flashC; x.fillRect(0, 0, iw, PH); x.globalAlpha = 1; R.flash = Math.max(0, R.flash - dt * 4); }
 }
 
 function hud(G, now, dt) {

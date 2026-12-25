@@ -84,10 +84,43 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
   leave chapters 4 and 5 without an end.
 - **Words and buttons** (December 2026; `tests/words.js`): on a phone the tip stands under the spoken words, however many lines
   they take (`--sh`, set in `H.sub`), and in a scene Skip sits in the corner where Line is, clear of them.
+- **Keeping the speed** (December 2026; `tests/flow.js`, which holds forward and Shift and steers from mark to mark): a line takes his
+  weight over a third of a second (`TAKE` in `js/body.js`): the way he goes comes round to the arc, and the steering with it
+  (`b.bendA`). It used to be all in one frame, 54 degrees on average, and every catch looked like a jerk. The top of a wall within reach
+  (`over`) is a hurdle at the speed he had, not a stop. Thrown at a wall with nothing held, the speed takes him a few steps up it
+  (`b.rush`) before he hangs on. Low over a roof that goes on no line is thrown: he comes down, runs, and the line is for the edge. A long
+  fall has two halves (`fall`, then `sky` in `js/poses.js`): treading the air, then tipped over flat on it, leaning into the turn.
+- **Jumps keep moving** (December 2026; `tests/moves.js`): off a run a hero goes up in a long stride (`stride` in `js/poses.js`, by how fast the
+  run was: `runUp` in `js/hero.js`) and the legs change places over the top. The falling shape starts as soon as he comes down; it waited for
+  3 m/s, so most of a jump was one held pose. Dez's scarf falls as fast as cloth does once he stands still (`tail` in `js/fight.js`): it
+  stood straight up over the head for a second after a roll or a hard landing.
+- **Arcs clear the street** (December 2026; `swing` in `js/body.js`): an arc that would end in the ground is drawn in, its hub sliding down
+  the line toward him, until it just clears it. He keeps all his speed; he used to lose a quarter of it on the first swing of the game.
+  A hurdle also needs room to stand on top (`W.blocked`): under chapter 5's upside-down street a house's "roof" is what it hangs from.
+- **Bosses who are people** (December 2026; `boss` in `js/machines.js`, `tests/boss.js`): a blow while he is open moves him and bends him
+  by its kind (`h.how`); a round ends with him thrown (`floored`: away from the blow, never over the ring's edge) and up again, not to
+  be hit or aimed at while he is down; beaten, he stays down. The Fitting folds up and bursts into cloth (`crumble`). One against one
+  the fight camera is closer (`H.duel`, `MODE.duel`), and low before the giant (`MODE.tall`).
+- **Rings along the ground** (December 2026; `X.wave` in `js/machines.js`, `F.surge` in `js/fx.js`, `tests/boss.js engine`): the machines of
+  chapters 3 and 5 and the giant send one out. It is a low wall that covers what is behind it, so it is seen on snow. The line trembles for the
+  moment the ring **arrives** (`m.eta`, `X.due`), not for the machine letting it go: dodging on the cue used to be too early and got you hit.
+- **Off the roof in a fight** (`ringStep` in `js/kit.js`, `tests/goals.js`): after a while he is brought back up on the side he fell from. `K.ring`
+  has corners (`x0`..`z1`), a roof has a middle and half sizes; `K.clearOn` takes both. It did not, and a fall in the last fight of chapter 3 or 5
+  put him nowhere at all and the chapter could not be finished.
+- **Up in the air, enemies** (December 2026; `tests/moves.js`): punched up (`launch`), one goes over on to his back with his limbs hanging
+  (`TL.Rag.carry`: the blows hold up the middle of him, not every joint) and lands lying; thrown at all, his limbs loosen (`LIMP`). One who
+  joins the fight comes over the edge in three shapes (`leapPose`), not in one long stride held still.
+- **Seeing the hero**: a treetop between the camera and him, or against the lens, draws itself in (vertex shader in `js/geo.js`, `uHero`; each
+  corner of a `blob` of kind leaf carries its distance from the middle in `sd` and `pp`, so those two mean nothing else there, and the middle is found back from its normal, which must stay within 1). His back to a wall
+  in a fight, the view swings along the wall by itself (`slip` in `js/cam.js`) once the mouse is left alone; he was not in the picture at all.
 - **Camera** (December 2026; `tests/camera.js`): the last thing `C.frame` in `js/cam.js` does is stand off walls, pull in
   when something stays between it and the hero, and leave whatever it is still inside. With a wall at the hero's back they
   are not drawn, and you look out past them. After a scene, or from one hero to another, it glides only if the way is
   short and clear, and stays so while it glides; otherwise it cuts, where it used to fly through the houses.
+- **Shots in scenes** (December 2026; `tests/camera.js 1,2,3,4,5 scenes` plays every scene to its end): no shot stands inside a wall, and
+  whoever speaks is in their own shot, facing it. `K.lead` works in the middle of a scene, where `Team.swap` alone is refused: the
+  last scenes of the story used to sit the wrong hero down with each family. `K.meet` finds level ground for the second person.
+  `K.talk` lets whoever is still talking on the street finish their line and drops the rest before its first shot.
 - **Speed and memory** (December 2026; `tests/speed.js`): nearly all of the cost is the one material on the buildings
   (`js/geo.js`). A face works out only its own kind, and of a wall only the window or only the wall. On Low its light is
   worked out by `LOW` there instead of by three.js (the sky's light a corner at a time; mirroring only on glass, metal

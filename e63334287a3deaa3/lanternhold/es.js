@@ -2,6 +2,7 @@
 // Map names and the Gloom's names stay English (they read as names); towers, descriptions and all the UI are translated.
 if (window.BackRoomLang) BackRoomLang.add({
   // HUD
+  'Building the island…': 'Construyendo la isla…',
   'Game board': 'Tablero', 'Lantern: enemies that reach it cost lives': 'Farol: los enemigos que llegan te quitan vidas', 'Wave': 'Oleada', 'Your gold': 'Tu oro',
   'Game speed': 'Velocidad', 'Game speed (F)': 'Velocidad (F)', 'Pause and menu': 'Pausa y menú', 'Menu (Esc)': 'Menú (Esc)', '· endless': '· sin fin',
   'Get ready': 'Prepárate', 'Start wave ▶': 'Empezar oleada ▶', 'Start wave {n} ▶': 'Empezar oleada {n} ▶', 'Send now ▶': 'Enviar ya ▶', 'Ready': 'Listo',
@@ -70,7 +71,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Waves held': 'Oleadas', 'Gloom': 'Gloom', 'Your best': 'Tu récord', 'Keep going (endless)': 'Seguir (sin fin)', 'Play again': 'Jugar otra vez',
   'Back to the room': 'Volver a la sala', 'Waiting for the host to start again…': 'Esperando a que el anfitrión empiece otra vez…',
   'Endless mode keeps the waves coming, each one tougher.': 'El modo sin fin sigue mandando oleadas, cada una más dura.',
-  'Invite link copied. Your friend opens it and enters the code to join.': 'Invitación copiada. Tu amigo la abre y pone el código para entrar.',
+  'Invite link copied. Your friend opens it to join.': 'Invitación copiada. Tu amigo la abre y entra.',
   'You were invited to room {c}. Press Join room.': 'Te invitaron a la sala {c}. Pulsa Entrar a la sala.', 'Still signing in…': 'Todavía iniciando sesión…',
   "Couldn't reach the game database. If you're on a school or work network it may be blocking it; try another network, or play solo.": 'No se pudo llegar a la base de datos del juego. Si estás en la red de la escuela o del trabajo, puede estar bloqueada; prueba otra red o juega solo.',
   'Could not reach the game server. Check your connection, or play solo.': 'No se pudo llegar al servidor del juego. Revisa tu conexión o juega solo.',

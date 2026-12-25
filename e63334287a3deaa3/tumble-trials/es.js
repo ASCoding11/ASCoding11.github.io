@@ -67,7 +67,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Public lobby · the show keeps going': 'Sala pública · el show sigue', 'Room {r} · the show keeps going': 'Sala {r} · el show sigue',
   // online
   'Connecting…': 'Conectando…', 'Finding a lobby…': 'Buscando una sala…',
-  'Invite link copied. Your friend opens it and enters the code to join.': 'Enlace copiado. Tu amigo lo abre e ingresa el código para unirse.',
+  'Invite link copied. Your friend opens it to join.': 'Enlace copiado. Tu amigo lo abre y entra.',
   'You were invited to room ko-{r}. Press Play in room to join.': 'Te invitaron a la sala ko-{r}. Toca Jugar en la sala para unirte.',
   "Couldn't reach the game database. If you're on a school or work network it may be blocking it; try another network, or play a solo show.":
     'No se pudo llegar a la base de datos del juego. Si estás en la red de la escuela o del trabajo, puede estar bloqueada; prueba otra red o juega un show en solitario.',

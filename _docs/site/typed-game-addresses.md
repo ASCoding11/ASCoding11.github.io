@@ -18,7 +18,18 @@ replays) leave the address alone, and admin-only previews have only their folder
 `404.html`, or reloading or sharing it shows "Page not found".** `node .claude/scripts/address_check.mjs` checks every
 game at once; run it when a game is added, renamed or archived.
 
-**Opening one:** the addresses aren't files, so the host serves `404.html`, whose first script checks the word against
+**Links in chats** (`go/`, `_redirects`; December 2026): chat apps read a link's page without running its scripts, so
+every shared game address showed as "Page not found". On ascoding11.com, `_redirects` (at its top: see the script) answers each address with a
+small page, `go/<word>.html` (status 200, the address stays as it is), that has the game's name, one line and its
+picture, and sends a browser on to `/#play=<folder>` the way `404.html` does, invite codes included. The names come from
+the Back Room's cards, the lines and pictures from `play/games.json` or the phone page's tiles. **After adding,
+renaming or archiving a game, or changing `play/games.json`, run `node .claude/scripts/gen_address_pages.mjs`**, which
+writes `go/` and its part of `_redirects`; `address_check.mjs` fails until that is done. The pages are `noindex` (the
+`play/` pages are the ones for search engines). GitHub Pages has no such rules, so on ascoding11.github.io the addresses
+still go through `404.html` and have no preview. `rumble-karts/`, `starhop/` and `abyssal/` are real folders and get
+none. An invite's code comes after a `#`, which chat apps never see: invites show the home page's preview.
+
+**Opening one:** where `go/` doesn't answer, the addresses aren't files, so the host serves `404.html`, whose first script checks the word against
 `GO` and sends the browser to `/#play=<word>` (an invite code after it, like `/trivium#tv-1234`, is passed on as the
 usual invite instead). The home page reads `#play=`, opens the Back Room (`reveal()`), finds the card whose folder or
 name matches (or, for an archived game, its folder) and opens it in the game layer (`openGame()`) as if it had been

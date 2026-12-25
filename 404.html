@@ -9,16 +9,17 @@
 <script>
 // Every game's own address (see README): ascoding11.com/slipstream, a game's name in lower case with dashes or its
 // folder name, opens that game on the home page, and /backroom (or /backrooms) opens the whole Back Room there. These
-// aren't files, so they land here first and are sent on as /#play=<word>; the home page does the rest. The address bar
+// are answered by the small pages in go/ on ascoding11.com (_redirects), so a link in a chat has a name and a picture;
+// anywhere else, or typed in capitals, they aren't files, so they land here and are sent on as /#play=<word>; the home page does the rest. The address bar
 // shows them while a game is open, so reloading, sharing or bookmarking one lands here. An invite code after one
-// (/trivium#tv-1234) is passed on as it is. Keep GO in step with the Back Room's cards when a game is added or renamed.
+// (/trivium#tv-1234) is passed on as it is. After a change to GO, run .claude/scripts/gen_address_pages.mjs. Keep GO in step with the Back Room's cards when a game is added or renamed.
 (function () {
   // The last two lines are the archived games (ARCHIVED in e63334287a3deaa3/feedback.js), by folder; Starhop and Abyssal
   // also have a page at the site root that does the same. sw.js reads this list too, for reloading a game offline.
   var GO = ('2048 asteroid-run backroom backrooms backrooms-1v1 backrooms-1v1-4v4 backrooms-escape beatvault blackwade blitzline blockstorm boostball bunkfall ' +
     'chromaflage chromeline coil daily deepword driftfall drop-zone ebbwork escapade fairwild fastbreak flipline flood-crew forkful ' +
     'glidepuck gridpop halfsky hotspot hunch hush-pools kerfuffle lanternhold leaf-sweep lokop long-hunt longhunt lunge-line mainstream melon-merge nearword ' +
-    'ninefold sudoku odd-one-out overdrop pitchside poopdle puffer-party pulsebox putterby quizstream rampline rimshot ringout rollaway rumble-karts ' +
+    'ninefold sudoku odd-one-out overdrop pitchside poopdle puffer-party pulsebox putterby rampline rimshot ringout rollaway rumble-karts ' +
     'sandspike shell-crackers showdown sketchy sky-duel slipstream smash-dudes spire stackfall stringwatch thereabouts tread-duel trivium tumble-trials turbo-trail ' +
     'updraft windrow yardstick ' +
     'scribble-live dark-splash slither-snake geometry-run tower-defense bed-battles tank-duel sumo-duel golf-tour props-vs-hunters putt-putt sloped battle-royale flip-rider ' +
@@ -46,6 +47,7 @@
   var PAGES = {
     game: 'play', arcade: 'play', study: 'productivity', 'study-tools': 'productivity', tools: 'productivity', homework: 'productivity',
     planner: 'docket', calendar: 'docket', canvas: 'canvas-wrapped', wrapped: 'canvas-wrapped', canvaswrapped: 'canvas-wrapped',
+    'handwriting-typewriter': 'handwriting', handwritten: 'handwriting', 'my-handwriting': 'handwriting', myhandwriting: 'handwriting',
     college: 'prompted', essays: 'prompted', essay: 'prompted', prompts: 'prompted', market: 'marketplace',
     places: 'explore', help: 'contact', support: 'contact', feedback: 'contact'
   };
@@ -86,7 +88,7 @@
 <div class="wrap">
   <div class="topbar">
     <a class="wordmark" href="/">ASCoding</a>
-    <nav class="nav" aria-label="Site"><a href="/">Home</a><a href="/play/">Games</a><a href="/projects/">Web Development Projects</a><a href="/productivity/">Productivity</a><a href="/engineering/">Engineering Projects</a><a href="/marketplace/">Marketplace</a></nav>
+    <nav class="nav" aria-label="Site"><a href="/">Home</a><a href="/play/">Games</a><a href="/projects/">Web Apps</a><a href="/productivity/">Productivity</a><a href="/engineering/">Engineering Projects</a></nav>
   </div>
   <main>
     <header>

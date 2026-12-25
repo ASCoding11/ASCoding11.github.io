@@ -344,7 +344,7 @@
   D.OBJ_GONE = 4;
   D.OBJ_SECS = 10; D.OBJ_FROM = 'contract';   // (the goals before that one pay their own figure: the first quarter of an hour is tuned to it)
   D.OBJECTIVES = [
-    { id: 'serve1', text: 'Fix your first car (hold E at the bay)', touch: 'Fix your first car (hold USE at the bay)', cash: 10 },
+    { id: 'serve1', text: 'Fix a car: hold E at the bay', touch: 'Fix a car: hold USE at the bay', cash: 10 },
     { id: 'tools', text: 'Buy the tool rack (step on its pad)', cash: 15 },
     { id: 'bay2', text: 'Build a second repair bay', cash: 25 },
     { id: 'mech1', text: 'Hire your first mechanic', cash: 40 },

@@ -44,7 +44,7 @@
     const parts = []; for (const s of r.text.match(/[^.!?]+[.!?]+["\u201d\u00bb]?\s*|[^.!?]+$/g) || [r.text]) { const n = parts.length - 1; if (n >= 0 && (parts[n] + s).trim().length <= lim) parts[n] += s; else parts.push(s); }
     if (parts.length < 2) return; const all = r.dur, L = r.text.length, q = parts.map((s, i) => ({ who: r.who, text: s.trim(), dur: Math.max(2, all * s.length / L), more: i > 0 }));
     r.text = q[0].text; r.dur = q[0].dur; radioQ.unshift(...q.slice(1)); }
-  H.setMarks = (list) => { el.marks.textContent = ''; tags = []; marks = list.map((m) => { const d = document.createElement('div'); d.className = 'h-mark' + (m.exit ? ' exit' : '') + (m.opt ? ' opt' : ''); d.innerHTML = '<b></b><i></i><span></span>'; d.firstChild.textContent = m.label; el.marks.appendChild(d); return { m: m, d: d, s: d.lastChild }; }); };
+  H.setMarks = (list) => { el.marks.textContent = ''; tags = []; marks = list.map((m) => { const d = document.createElement('div'); d.className = 'h-mark' + (m.exit ? ' exit' : '') + (m.opt ? ' opt' : '') + (m.foe ? ' foe' : ''); d.innerHTML = '<b></b><i></i><span></span>'; d.firstChild.textContent = m.label; el.marks.appendChild(d); return { m: m, d: d, s: d.lastChild }; }); };
   H.prompt = (text, k) => { const p = el['h-prompt']; if (!text) { if (last.pr) { last.pr = ''; p.classList.remove('on'); el['t-use'].classList.remove('show'); } return; }
     if (last.pr !== text) { last.pr = text; el['h-pt'].textContent = text; p.classList.add('on'); el['t-use'].classList.add('show'); } el['h-pb'].style.width = (k * 100).toFixed(0) + '%'; };
   /* the health of someone you are keeping alive (mission 5's courier): a name and a bar like your own; '' hides it. k is 0..1. */
@@ -81,14 +81,14 @@
       if (b.thin) { s.strokeStyle = '#4b4b4b'; s.setLineDash([3, 3]); if (b.ob) { obPath(s, b, (v) => ms(v, N)); s.stroke(); } else s.strokeRect(x0, z0, Math.max(1, x1 - x0), Math.max(1, z1 - z0)); s.setLineDash([]); continue; }
       s.fillStyle = col[b.tag] || (b.maxY > 2.2 ? '#5d574d' : b.maxY < 0.5 ? '#a39b8a' : '#857d6f'); s.globalAlpha = b.soft ? 0.5 : 0.92; if (b.ob) { obPath(s, b, (v) => ms(v, N)); s.fill(); } else s.fillRect(x0, z0, Math.max(1.5, x1 - x0), Math.max(1.5, z1 - z0)); s.globalAlpha = 1; }
     // place names, with a paper-coloured halo so they read over walls and hedges
-    s.textAlign = 'center'; s.textBaseline = 'middle'; s.font = '600 ' + Math.round(15 * mapK) + 'px ' + SMALL; s.lineJoin = 'round'; const put = [];
-    for (const n of MO.missions.current.mapNotes || []) { const t = MO.T(n[2]), hw = s.measureText(t).width / 2, x = MO.clamp(ms(n[0], N), hw + 6, N - hw - 6), y = ms(n[1], N); if (mapK > 1.2 && put.some((q) => Math.abs(q.x - x) < q.hw + hw && Math.abs(q.y - y) < 15 * mapK)) continue; put.push({ x: x, y: y, hw: hw }); s.strokeStyle = 'rgba(226,219,202,.9)'; s.lineWidth = 4; s.strokeText(t, x, y); s.fillStyle = INK; s.fillText(t, x, y); }
+    s.textAlign = 'center'; s.textBaseline = 'middle'; s.font = '600 ' + Math.round(15 * mapK) + 'px ' + SMALL; s.lineJoin = 'round'; const put = [], bar = 20 / (2 * MAPR) * N, scaleW = 22 + bar + 40 * mapK, scaleY = N - 16 - 24 * mapK;      // (the corner the scale bar takes)
+    for (const n of MO.missions.current.mapNotes || []) { const t = MO.T(n[2]), hw = s.measureText(t).width / 2, x = MO.clamp(ms(n[0], N), hw + 6, N - hw - 6), y = x - hw < scaleW ? Math.min(ms(n[1], N), scaleY) : ms(n[1], N); if (mapK > 1.2 && put.some((q) => Math.abs(q.x - x) < q.hw + hw && Math.abs(q.y - y) < 15 * mapK)) continue; put.push({ x: x, y: y, hw: hw }); s.strokeStyle = 'rgba(226,219,202,.9)'; s.lineWidth = 4; s.strokeText(t, x, y); s.fillStyle = INK; s.fillText(t, x, y); }
     s.textBaseline = 'alphabetic';
     // frame, north, and a 20 m scale bar
     s.strokeStyle = INK; s.lineWidth = 2; s.strokeRect(1, 1, N - 2, N - 2);
     s.fillStyle = INK; s.font = Math.round(Math.max(22, 15 * mapK)) + 'px "Black Ops One", Impact, sans-serif'; s.fillText('N', N / 2, 26);
     s.beginPath(); s.moveTo(N / 2, 30); s.lineTo(N / 2 - 5, 40); s.lineTo(N / 2 + 5, 40); s.closePath(); s.fill();
-    const bar = 20 / (2 * MAPR) * N, bx = 16, by = N - 16; s.lineWidth = 2; s.beginPath(); s.moveTo(bx, by - 5); s.lineTo(bx, by); s.lineTo(bx + bar, by); s.lineTo(bx + bar, by - 5); s.stroke();
+    const bx = 16, by = N - 16; s.lineWidth = 2; s.beginPath(); s.moveTo(bx, by - 5); s.lineTo(bx, by); s.lineTo(bx + bar, by); s.lineTo(bx + bar, by - 5); s.stroke();
     s.font = '600 ' + Math.round(13 * mapK) + 'px ' + SMALL; s.textAlign = 'left'; s.fillText('20 m', bx + bar + 6, by + 1);
     return cv;
   }
@@ -102,7 +102,10 @@
       g.strokeStyle = done ? '#77726a' : opt ? '#8a5a2a' : '#b3261e'; g.lineWidth = 3; g.beginPath(); g.moveTo(x - 7, y - 7); g.lineTo(x + 7, y + 7); g.moveTo(x + 7, y - 7); g.lineTo(x - 7, y + 7); g.stroke();
       label(MO.T(t.label), x, y - 11, done ? '#77726a' : '#7a1610'); }
     if (MO.mission.exitOpen && MO.mission.exitOpen()) { const x = ms(MO.level.exit.x, N), y = ms(MO.level.exit.z, N); g.strokeStyle = '#1f4f8a'; g.lineWidth = 3; g.beginPath(); g.arc(x, y, 9, 0, 6.283); g.stroke(); label(MO.T(MO.missions.current.exitLabel || 'Exit'), x, y - 13, '#1f4f8a'); }
-    for (const q of marks) if (q.m.col) { const x = ms(q.m.x, N), y = ms(q.m.z, N); g.strokeStyle = '#3a3326'; g.lineWidth = 2; g.fillStyle = q.m.cls === 'f' ? 'rgba(46,120,199,.55)' : q.m.cls === 'e' ? 'rgba(190,60,35,.55)' : 'rgba(90,84,70,.35)'; g.beginPath(); g.arc(x, y, ms(MO.mp.hold.r, N) - ms(0, N), 0, 6.283); g.fill(); g.stroke(); label(q.m.label, x, y + 5, '#2a2619'); }      // (Warzone's strongpoints)
+    /* Where an attack comes from (M.foeSide): a red arrow from that side towards you, like on a staff map, and only while the attack is on. */
+    for (const q of marks) if (q.m.foe && !q.m.hide) { const x = MO.clamp(ms(q.m.x, N), 20, N - 20), y = MO.clamp(ms(q.m.z, N), 20, N - 20), P = MO.player.pos; g.save(); g.translate(x, y); g.rotate(Math.atan2(P.x - q.m.x, q.m.z - P.z));
+      g.fillStyle = 'rgba(190,60,35,.75)'; g.strokeStyle = '#7a1610'; g.lineWidth = 2; g.beginPath(); g.moveTo(0, -18); g.lineTo(13, -2); g.lineTo(6, -2); g.lineTo(6, 16); g.lineTo(-6, 16); g.lineTo(-6, -2); g.lineTo(-13, -2); g.closePath(); g.fill(); g.stroke(); g.restore(); label(q.m.label, x, y - 24, '#7a1610'); }
+    if (MO.mp) for (const q of marks) if (q.m.col) { const x = ms(q.m.x, N), y = ms(q.m.z, N); g.strokeStyle = '#3a3326'; g.lineWidth = 2; g.fillStyle = q.m.cls === 'f' ? 'rgba(46,120,199,.55)' : q.m.cls === 'e' ? 'rgba(190,60,35,.55)' : 'rgba(90,84,70,.35)'; g.beginPath(); g.arc(x, y, ms(MO.mp.hold.r, N) - ms(0, N), 0, 6.283); g.fill(); g.stroke(); label(q.m.label, x, y + 5, '#2a2619'); }      // (Warzone's strongpoints)
     if (H.pingAt) { g.fillStyle = '#2e78c7'; g.beginPath(); g.arc(ms(H.pingAt.x, N), ms(H.pingAt.z, N), 6, 0, 6.283); g.fill(); }
     const P = MO.player, px = ms(P.pos.x, N), pz = ms(P.pos.z, N); g.save(); g.translate(px, pz); g.rotate(-P.yaw); g.fillStyle = '#d9ad4e'; g.strokeStyle = '#2a2619'; g.lineWidth = 2;
     g.beginPath(); g.moveTo(0, -12); g.lineTo(8, 9); g.lineTo(0, 4); g.lineTo(-8, 9); g.closePath(); g.fill(); g.stroke(); g.restore();
@@ -230,7 +233,7 @@
     for (const q of marks) { const m = q.m; if (m.hide) continue; const p = rpt(m.x, m.z, P, k, R, cs, sn), far = p.d > R - 7 * pr, s = (far ? 3.4 : 4.4) * pr;      // targets: on the rim when further off
       if (far) { PT.x = R + (PT.x - R) / p.d * (R - 7 * pr); PT.y = R + (PT.y - R) / p.d * (R - 7 * pr); }
       g.globalAlpha = far ? 0.75 : 1; g.beginPath(); g.moveTo(PT.x, PT.y - s); g.lineTo(PT.x + s, PT.y); g.lineTo(PT.x, PT.y + s); g.lineTo(PT.x - s, PT.y); g.closePath();
-      g.fillStyle = m.col || (m.opt ? 'rgba(217,173,78,.25)' : '#d9ad4e'); g.strokeStyle = 'rgba(0,0,0,.8)'; g.lineWidth = pr; g.fill(); g.stroke(); if (m.col && !far) { g.font = '600 ' + Math.round(9 * pr) + 'px ' + UI; g.textAlign = 'center'; g.fillStyle = '#fff'; g.fillText(m.label, PT.x, PT.y - 8 * pr); } } g.globalAlpha = 1;
+      g.fillStyle = m.col || (m.opt ? 'rgba(217,173,78,.25)' : '#d9ad4e'); g.strokeStyle = 'rgba(0,0,0,.8)'; g.lineWidth = pr; g.fill(); g.stroke(); if (m.col && !m.foe && !far) { g.font = '600 ' + Math.round(9 * pr) + 'px ' + UI; g.textAlign = 'center'; g.fillStyle = '#fff'; g.fillText(m.label, PT.x, PT.y - 8 * pr); } } g.globalAlpha = 1;
     g.fillStyle = '#f0c96a'; g.strokeStyle = 'rgba(0,0,0,.8)'; g.lineWidth = pr; g.beginPath(); g.moveTo(R, R - 6 * pr); g.lineTo(R + 4.4 * pr, R + 5 * pr); g.lineTo(R, R + 2.6 * pr); g.lineTo(R - 4.4 * pr, R + 5 * pr); g.closePath(); g.fill(); g.stroke();
   }
   function radar(dt) {
@@ -285,7 +288,7 @@
     let cn = 0, stale = cw !== w || ch !== h || cpr !== pr || Math.abs(heading - cHead) > 0.03;
     for (const k of marks) { const m = k.m; if (m.hide) continue; const dx = m.x - P.pos.x, dz = m.z - P.pos.z, brg = (Math.atan2(dx, -dz) * 180 / Math.PI + 360) % 360; let rel = brg - heading; if (rel > 180) rel -= 360; if (rel < -180) rel += 360;
       const q = cm[cn] || (cm[cn] = {}), x = w / 2 + MO.clamp(rel, -span / 2 + 4, span / 2 - 4) * px, dist = Math.round(Math.hypot(dx, dz)); cn++;
-      if (q.m !== m || q.dist !== dist || q.col !== m.col || q.lb !== m.label) { q.m = m; q.dist = dist; q.col = m.col; q.lb = m.label; q.t = m.label + ' ' + dist + 'm'; stale = true; }
+      if (q.m !== m || q.dist !== dist || q.col !== m.col || q.lb !== m.label) { q.m = m; q.dist = dist; q.col = m.col; q.lb = m.label; q.t = m.foe ? m.label : m.label + ' ' + dist + 'm'; stale = true; }
       if (!(Math.abs(q.x - x) < 0.1)) { q.x = x; stale = true; } }
     if (cn !== cLast) { cLast = cn; stale = true; }
     if (stale && w > 0) { const g = cctx; cHead = heading; if (cw !== w || ch !== h || cpr !== pr) { cw = w; ch = h; cpr = pr; el.compass.width = w * pr; el.compass.height = h * pr; }
@@ -311,8 +314,8 @@
       const mx = (v.x * 0.5 + 0.5) * vw, hw = 9 + Math.max(m.label.length * 9.5, 30) / 2; let my = (-v.y * 0.5 + 0.5) * vh; if (bb && my + 22 > bb.top && my - 36 < bb.bottom && mx + hw > bb.left && mx - hw < bb.right) my = bb.bottom > vh / 2 - 60 && Math.abs(mx - vw / 2) < 110 && !MO.mp ? bb.top - 28 : bb.bottom + 38;
       if (my - 34 < cb && mx + hw > cl && mx - hw < cr) { my = cb + 34; if (bb && my + 22 > bb.top && my - 36 < bb.bottom && mx + hw > bb.left && mx - hw < bb.right) { k.d.style.display = 'none'; continue; } }
       k.d.style.display = ''; k.d.style.transform = 'translate(' + (mx - 20).toFixed(1) + 'px,' + (my - 34).toFixed(1) + 'px)'; k.d.style.opacity = MO.clamp(dist / 14, 0.25, 0.9) * (1 - 0.7 * P.aimK) * MO.lerp(0.4, 1, MO.sat((Math.hypot(mx - vw / 2, my - vh / 2) - 30) / 50));      // (fainter where the crosshair is: what you look at to go there is what you shoot at)
-      const ds = Math.round(dist) + 'm'; if (k.ls !== ds) { k.ls = ds; k.s.textContent = ds; }
-      if (!m.col) seen.push({ k: k, x: mx, y: my, r: (m.opt ? 1e4 : 0) + dist, w: 9 + Math.max(m.label.length * 9.5, 30) }); }
+      const ds = m.foe ? '' : Math.round(dist) + 'm'; if (k.ls !== ds) { k.ls = ds; k.s.textContent = ds; }
+      if (!m.col || m.foe) seen.push({ k: k, x: mx, y: my, r: (m.opt ? 1e4 : 0) + dist, w: 9 + Math.max(m.label.length * 9.5, 30) }); }
     // two that would be printed over each other: the nearer keeps its name and distance (an optional one gives way first), the other only its diamond (not Warzone's letters, which have a colour)
     seen.sort((a, b) => a.r - b.r); for (let i = 0; i < seen.length; i++) { const a = seen[i]; let bare = false; for (let j = 0; j < i && !bare; j++) { const b = seen[j]; bare = !b.bare && Math.abs(a.x - b.x) < (a.w + b.w) / 2 && Math.abs(a.y - b.y) < 50; } a.bare = bare; if (a.k.bare !== bare) { a.k.bare = bare; a.k.d.classList.toggle('bare', bare); } }
     // the squad: a name over each of ours when he is near and in view, so you know who not to worry about
