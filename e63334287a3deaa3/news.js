@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.93', title: 'Battle Royale: reloads you can see', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Reload and your left hand takes the magazine out, grabs a new one from your belt and clicks it in.',
+      'The Pump Shotgun loads one shell at a time, by hand.']},
     {date: '2026-12-25', version: '2.233.92', title: 'Geometry Run: holes catch you now', kind: 'fix',
      tags: ['Geometry Run'], items: [
       'Narrow holes used to let you roll right over them. Now you have to jump, starting with the eight in First Fold.',

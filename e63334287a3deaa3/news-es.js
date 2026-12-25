@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Battle Royale: reloads you can see": "Battle Royale: recargas que se ven",
+    "Battle Royale": "Battle Royale",
+    "Reload and your left hand takes the magazine out, grabs a new one from your belt and clicks it in.": "Al recargar, tu mano izquierda saca el cargador, coge uno nuevo del cinturón y lo encaja.",
+    "The Pump Shotgun loads one shell at a time, by hand.": "La Escopeta de bombeo se carga a mano, cartucho a cartucho.",
     "Geometry Run: holes catch you now": "Geometry Run: los huecos ya no perdonan",
     "Geometry Run": "Geometry Run",
     "Narrow holes used to let you roll right over them. Now you have to jump, starting with the eight in First Fold.": "Antes podías pasar rodando sobre los huecos estrechos. Ahora hay que saltar, empezando por los ocho de First Fold.",
