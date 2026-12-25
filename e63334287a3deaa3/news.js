@@ -117,6 +117,17 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.200.1', title: 'Sandspike: names and Rematch stay in full view on phones', kind: 'fix',
+     tags: ['Sandspike'], items: [
+      'Hold your phone upright and every name sits right over its score, even at match point',
+      'Turn it sideways and Rematch, Change players and Menu are always there when a match ends',
+      'The beach now fills the whole screen on the widest phones']},
+    {date: '2026-12-24', version: '2.200', title: 'Escapade: play with a controller', kind: 'feature',
+     tags: ['Escapade'], items: [
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
     {date: '2026-12-24', version: '2.199.5', title: 'Turbo Trail: one gold medal is counted properly', kind: 'fix',
      tags: ['Turbo Trail'], items: [
       'The end card now says "1 gold medal" when you have just one.']},
