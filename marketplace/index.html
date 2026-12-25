@@ -406,7 +406,7 @@ textarea.mk-in{min-height:120px;resize:vertical}
       '<form class="mk-form" data-form="sell" data-id="' + (l ? l.id : '') + '">' +
       '<label class="wide">What is it?<input class="mk-in" name="title" maxlength="80" required minlength="3" value="' + esc(v.title) + '" placeholder="e.g. TI-84 Plus graphing calculator"></label>' +
       '<label>Asking price<span class="money" style="flex:none"><input class="mk-in" name="price" inputmode="decimal" autocomplete="off" required value="' + (v.price ? v.price / 100 : '') + '" placeholder="0"></span><small id="netLine">Buyers can offer less; you decide what to accept.</small></label>' +
-      '<label>Roughly where<input class="mk-in" name="area" maxlength="60" required value="' + esc(v.area) + '" placeholder="A town or school, not your address"></label>' +
+      '<label>Roughly where<input class="mk-in" name="area" maxlength="60" required value="' + esc(v.area) + '" placeholder="A town or school, not your address"><small>Everyone can see this, so leave out your street address.</small></label>' +
       '<label>Category<select class="mk-in" name="cat">' + opts(CATS, v.cat) + '</select></label>' +
       '<label>Condition<select class="mk-in" name="cond">' + opts(CONDS, v.cond) + '</select></label>' +
       '<label class="wide">Description<textarea class="mk-in" name="desc" maxlength="1500" placeholder="What’s included, any marks or faults, why you’re selling.">' + esc(v.desc) + '</textarea><small>Leave out phone numbers, emails, links and usernames. Nothing explicit.</small></label>' +

@@ -1,0 +1,15 @@
+{
+  "kind": "fix",
+  "title": "Marketplace: listings no longer show street addresses",
+  "tags": ["Marketplace"],
+  "items": [
+    "A listing's area can be a town, a neighbourhood or a school, but not a street address.",
+    "A listing that already had an address now shows \"Area hidden\" to everyone but its seller."
+  ],
+  "es": {
+    "Marketplace: listings no longer show street addresses": "Marketplace: los anuncios ya no muestran direcciones",
+    "Marketplace": "Marketplace",
+    "A listing's area can be a town, a neighbourhood or a school, but not a street address.": "La zona de un anuncio puede ser una ciudad, un barrio o una escuela, pero no una dirección.",
+    "A listing that already had an address now shows \"Area hidden\" to everyone but its seller.": "Un anuncio que ya tenía una dirección ahora muestra «Zona oculta» a todos menos a quien lo vende."
+  }
+}

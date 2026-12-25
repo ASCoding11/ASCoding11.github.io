@@ -74,6 +74,13 @@ memory by each Cloudflare instance until `marketMeta/board` says a listing chang
 goes through `commit`, which updates it), so opening Browse costs one Firestore read instead of one per listing. After
 changing a listing by hand in the Firebase console, it can take ten minutes to show.
 
+**No street addresses** (25 Dec 2026, after a first-visit review found a listing showing a full address): "Roughly
+where" is meant to be a town, a neighbourhood or a school. `streetAddress` in `functions/_market.js` spots a house
+number followed by a street name ("12 Example St"); a new listing or an edit with one is refused, and a listing that
+is already up shows "Area hidden" to everyone but its seller (`roughArea`), on the list, on its own page and in My
+deals. Cross streets ("10th Ave and 25th St") and "5 min from Main St" pass. It only checks the area box, since a
+description can say things like "1 terabyte hard drive".
+
 Tests: `node e63334287a3deaa3/shop/tests/market.test.mjs` (Stripe, Firestore and Google are faked).
 
 **Text people type** (December 2026): titles, places, offer notes, names and contact details all wrap, even with no
