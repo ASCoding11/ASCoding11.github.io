@@ -266,6 +266,28 @@
     return IK.qb;
   }
 
+  /* THE FEET (25 December 2026). A foot that is down stays where it landed, on the ground and not on him: he moves and turns over it until it
+     has to leave. Moving, the two take turns by a clock that runs with the ground he really covers (u: 0 it lands, b it leaves, 1 it
+     lands again), each step going to where he will be by then; standing, a foot steps only when he has turned, raised his weapon or knelt
+     so far that it is out of place, one after the other. The sole rolls: down on the heel, off the toe, the point it rolls on held still.
+     Until then the feet were hung on the body: they skated 47 cm when he turned on the spot and 55 when he stopped, and a crouched man
+     slid along on one knee without a step. Numbers in metres, seconds and radians; how far, how high and how long a foot is down at each speed
+     are as measured from people walking and running. */
+  const WALK = MO.TUNE.walk = {
+    stride: 1.1,                       // a full stride (two steps) is this times the root of his speed
+    down: [0.6, 0.36, 0.29],           // the share of a stride a foot is on the ground: walking, running (3.6 m/s), sprinting (5.6)
+    lift: [0.05, 0.25, 0.33],          // how high the ankle swings through, over and above its roll: the same three
+    bob: [0.016, -0.03, -0.034],       // the hips highest over the foot when he walks, lowest over it when he runs
+    step: 0.24, off: 0.13, turn: 0.55, // standing: seconds a step takes; how far out of place, and how far turned, before a foot moves
+    creep: 0.6                         // the height of the hips, crouched and moving (kneeling they are at 0.53)
+  };
+  const BL0 = (K, aim, st, c) => K.blade[0] * aim * st + 0.18 * aim * c;      // how far his hips are turned to his right behind his weapon
+  const BALL = [0.075, 0.13], HEEL = [0.082, -0.06], AT = [0, 0];      // the points the sole rolls on, below the ankle and along the foot
+  /* the ankle when the sole is turned p (toe down positive) about the ball or the heel: how far along the foot from where it is flat, and how high */
+  function rolled(p) { const s = Math.sin(p), c = Math.cos(p), y = p > 0 ? BALL[0] : HEEL[0], z = p > 0 ? BALL[1] : HEEL[1]; AT[0] = z + y * s - z * c; AT[1] = 0.085 - y + y * c + z * s; return AT; }
+  const newFoot = () => ({ down: true, x: 0, z: 0, yaw: 0, p: 0, q: 0, x0: 0, y0: 0, z0: 0, yaw0: 0, p0: 0, ax: 0, ay: 0.085, az: 0, dur: 0.24, h: 0.07 });
+  const newGait = () => ({ px: NaN, pz: 0, vx: 0, vz: 0, ox: 0, oz: 0, sx: 0, sz: 0, dx: 0, dz: 1, u: Math.random(), on: false, mv: 0, hip: 0, back: false, c: 0, a: 0, cT: 0, aT: 0, lag: 0, f: [newFoot(), newFoot()] });      // f: left, right
+
   const hit = {}, tmp = { x: 0, z: 0 }, HV = new THREE.Vector3(), HIT0 = {}, AIMPT = { x: 0, y: 0, z: 0 };
   /* the hit reactions' springs (Soldier.rx): stiffness and damping of each (trunk pitch, roll, turn; head pitch, roll, turn; hips
      pitch, roll; weapon pitch, turn; hips dropped). About a third of a second to settle, with a little overshoot. */
@@ -285,7 +307,7 @@
       this.mg = !!o.mg; this.hold = this.mg; this.arc = o.arc || 1.15; if (this.mg) this.hp = T.hp.mg;
       this.cover = null; this.duck = 0; this.wantDuck = false; this.noLosT = 0; this.nade = !this.mg && Math.random() < 0.65 ? 1 : 0;
       this.state = o.state || (o.path ? 'patrol' : 'idle'); this.post = { x: x, z: z, face: o.face || 0, drowsy: o.drowsy || 0 }; this.route = o.path || null; this.ri = 0; this.wait = o.lag || 0;
-      this.aware = 0; this.seen = { x: 0, z: 0, t: -99 }; this.path = null; this.pi = 0; this.repath = 0; this.speed = 0; this.ph = Math.random() * 6; this.aim = 0; this.crouch = 0; this.wantCrouch = false;
+      this.aware = 0; this.seen = { x: 0, z: 0, t: -99 }; this.path = null; this.pi = 0; this.repath = 0; this.speed = 0; this.ph = Math.random() * 6; this.ph0 = Math.random() * 6; this.gt = null; this.aim = 0; this.crouch = 0; this.wantCrouch = false;
       this.fireT = 1 + Math.random() * 1.5; this.burst = 0; this.tok = false; this.think = Math.random() * 0.2; this.strafeT = 2 + Math.random() * 3; this.flinch = 0; this.deadT = 0; this.vx = 0; this.vz = 0; this.kill = null; this.rag = null; this.los = false; this.sawT = -99; this.first = true; this.shoutT = 0; this.searchT = 0; this.pitch = 0; this.noPathT = 0; this.stT = 0; this.stD = 0; this.stN = 0; this.stAt = -99;
       this.y = o.perch !== undefined ? o.perch : MO.phys.floor(x, 0, z, 0.2);        // feet height: the ground, or a low raised floor such as a bridge deck
       /* perch: he stands on a floor the path grid knows nothing about (the belfry of mission 5) at that height, and stays there: he
@@ -573,6 +595,43 @@
       const C = MO.R.camera, d = Math.hypot(this.x - C.position.x, this.y + 1 - C.position.y, this.z - C.position.z) * Math.tan(C.fov * PI / 360) * 1.57, Q = MO.R.Q, was = this.far || 0, far = this.close ? 0 : d > Q.figThin * (was > 1 ? 0.88 : 1) ? 2 : d > (Q.figFine || 0) * (was ? 0.88 : 1) ? 1 : 0;
       if (far === was) return; this.far = far; for (const m of this.group.children) if (m.userData.fine) m.geometry = far > 1 ? m.userData.thin : far ? m.userData.plain : m.userData.fine;
     }
+    /* where each ankle is this frame (see THE FEET above): F.ax, ay, az, ayaw and the sole's turn F.p. Returns the highest his hips may be for
+       both legs to reach. */
+    feet(dt, o) {
+      const G = o.G, W = WALK, L = MO.lerp, sat = MO.sat, c = this.crouch, aim = this.aim, ch = o.ch, sh = o.sh; let low = 9;
+      // what he is on his way to (kneeling, aiming), so a foot goes there at once and not after his body
+      if (c > G.c + 1e-3) G.cT = 1; else if (c < G.c - 1e-3) G.cT = 0; if (aim > G.a + 1e-3) G.aT = 1; else if (aim < G.a - 1e-3) G.aT = 0; G.c = c; G.a = aim;
+      const px = this.svx / 7, pz = this.svz / 7, push = Math.hypot(px, pz) > 0.05; let lag = 0;      // (pushed by a hit: where that will leave him, so a foot goes there at once)
+      for (let k = 0; k < 2; k++) { const F = G.f[k], O = G.f[1 - k], s = k ? -1 : 1, hurt = o.lp > 0 && s === o.ls, u = (G.u + (k ? 0.5 : 0)) % 1, bl = hurt ? o.betaH : o.beta + 0.06 * o.lp;
+        // where it belongs: standing, a spot under him; moving, where he will be when it lands, and as far ahead again as he covers in half the time it is down
+        let tx, tz, tyaw, tp = 0;
+        if (G.on) { const rem = F.down ? 0 : u >= bl ? (1 - u) * o.Lc : (1 - Math.min(1, F.q)) * 0.09 * o.spd, r = (rem + bl * o.Lc * 0.5 - 0.05 * o.runK) * (1 - 0.75 * o.slow), bx = s * L(0.1, 0.055, o.runK) * (1 + 0.35 * c), bz = s * 0.07 * aim * (1 - o.runK);
+          tx = this.x + G.dx * r + bx * ch + bz * sh; tz = this.z + G.dz * r - bx * sh + bz * ch; tyaw = this.h + o.hipT * 0.7 + s * 0.1 * (1 - 0.6 * o.runK); tp = L(0.3, L(-0.3, -0.12, o.runK), o.fk) * (1 - 0.6 * c); }
+        else { const a = G.aT; let bx = a ? (k ? -0.14 : 0.12) : s * 0.115, bz = a ? s * 0.13 : k ? -0.03 : 0.06, by = a ? (k ? -0.55 : 0.05) : s * 0.16;
+          if (G.cT) { if (k) { bx = -0.12; bz = -0.57; by = -0.1; tp = 1.05; } else { bx = 0.14; bz = 0.27; by = 0.12; } }      // (kneeling: the right knee down, its foot up on the toes)
+          tx = this.x + px + bx * ch + bz * sh; tz = this.z + pz - bx * sh + bz * ch; tyaw = this.h + by; }
+        if (o.fresh) { F.down = true; F.x = tx; F.z = tz; F.yaw = tyaw; F.p = tp; F.ay = 0.085; }
+        const off = Math.hypot(tx - F.x, tz - F.z), ty = MO.angDiff(F.yaw, tyaw);
+        if (F.down) { const far = Math.hypot(this.x - F.x, this.z - F.z);
+          const go = G.on ? u >= bl && u < 0.95 || far > 0.62 : (off > W.off || Math.abs(ty) > W.turn || off > 0.05 && Math.abs(F.p - tp) > 0.3) && (O.down || O.q > 0.6) && !(push && O.down && (F.x - O.x) * px + (F.z - O.z) * pz < 0);      // (one at a time; pushed, the foot on that side first)
+          if (go) { F.down = false; F.q = 0; F.x0 = F.ax; F.y0 = F.ay; F.z0 = F.az; F.yaw0 = F.ayaw; F.p0 = F.p; F.dur = MO.clamp(W.step - 0.08 * (Math.abs(ty) - W.turn) - 0.25 * (off - 0.2), 0.14, W.step); F.h = 0.045 + 0.16 * Math.min(0.4, off); } }
+        if (!F.down) {
+          F.q += G.on ? (u >= bl ? (1 - F.q) * Math.min(1, dt * o.spd / (Math.max(0, 0.985 - u) * o.Lc + dt * o.spd)) : dt / 0.09) : dt / F.dur;
+          if (F.q >= 0.985) { F.down = true; F.x = tx; F.z = tz; F.yaw = tyaw; F.p = tp; } }
+        if (F.down) {      // on the ground: flat after the heel, then up on the toe as he goes over it
+          let p = tp; if (G.on) { const w = u < bl ? u / bl : 1; p = w < 0.18 ? tp * (1 - w / 0.18) : w > 0.5 ? L(0, L(0.62, 0.72, o.runK), o.fk) * (1 - 0.35 * c) * Math.pow((w - 0.5) / 0.5, 1.6) * (hurt ? 1 - 0.6 * o.lp : 1) : 0; }
+          F.p += (p - F.p) * (1 - Math.exp(-dt * (G.on ? 45 : 14))); const q = rolled(F.p); F.ax = F.x + Math.sin(F.yaw) * q[0]; F.az = F.z + Math.cos(F.yaw) * q[0]; F.ay = q[1]; F.ayaw = F.yaw; }
+        else { const q = F.q, e = q * q * (3 - 2 * q), r = rolled(tp), ex = tx + Math.sin(tyaw) * r[0], ez = tz + Math.cos(tyaw) * r[0], ey = r[1], n = 1 - q;
+          const h = G.on ? L(W.lift[0] * 7.3 * q * n * n * Math.sqrt(n), L(W.lift[1], W.lift[2], o.sprK) * 6.8 * Math.pow(q, 1.2) * Math.pow(n, 1.6), o.runK) * (0.4 + 0.6 * o.fk) * (1 - 0.35 * c) * (hurt ? 1 - 0.45 * o.lp : 1) + (0.012 + 0.03 * c) * 4 * q * n : F.h * 4 * q * n;
+          F.ax = L(F.x0, ex, e); F.az = L(F.z0, ez, e); F.ay = L(F.y0, ey, e) + h; F.ayaw = F.yaw0 + MO.angDiff(F.yaw0, tyaw) * e;
+          F.p = n * n * F.p0 + 2 * q * n * (G.on ? L(0.1, 1, o.runK) * o.fk : 0.2) + q * q * tp; }
+        lag += MO.angDiff(tyaw, F.ayaw) * 0.5;
+        // how high the hip may be for this leg to reach (a foot in the air only as it comes down)
+        if (F.down || F.q > 0.8) { const wx = (F.ax - this.x) / this.group.scale.x, wz = (F.az - this.z) / this.group.scale.x, jx = o.hX + s * 0.105 * Math.cos(o.hipT), jz = o.hZ - s * 0.105 * Math.sin(o.hipT), ex = wx * ch - wz * sh - jx, ez = wx * sh + wz * ch - jz;
+          low = Math.min(low, F.ay + 0.055 + Math.sqrt(Math.max(0.05, 0.6806 - ex * ex - ez * ez))); } }
+      G.lag = MO.damp(G.lag, G.on ? 0 : MO.clamp(lag * 0.6, -0.55, 0.55), 14, dt);      // (turning on the spot his hips wait for his feet; his shoulders and weapon go first)
+      return low;
+    }
     pose(dt, sp, d) {
       const b = this.b, g = this.group, PP = MO.player.pos; g.position.set(this.x, this.y, this.z);
       this.sh.visible = Math.abs(this.x - PP.x) < MO.R.Q.figShadow && Math.abs(this.z - PP.z) < MO.R.Q.figShadow;      // he casts a shadow only when near you
@@ -580,36 +639,47 @@
       if (!this.alive) { if (!this.rag) this.rag = MO.rag.make(this, this.kill); MO.rag.update(this.rag, this, dt); return; }
       g.rotation.set(0, this.h, 0); dt = MO.clamp(dt || 0.016, 1e-4, 0.1);
       const K = GS[this.kind] || GS.r, L = MO.lerp, sat = MO.sat, sm = MO.smooth, TAU = PI * 2, R = this.rx;
-      // --- gait: own stride phase (advanced from this.ph, so stride length suits the speed), direction from real motion (a hit's shove too)
-      if (this._gx === undefined) { this._gx = this.x; this._gz = this.z; this._gph = this.ph; this._gp = Math.random() * TAU; this._vx = 0; this._vz = 1; }
-      const mx = this.x - this._gx, mz = this.z - this._gz, dph = this.ph - this._gph; this._gx = this.x; this._gz = this.z; this._gph = this.ph;
-      const spd = Math.max(this.speed, this.stagK * 1.6), m = sat(spd / 0.6), runK = sat((spd - 1.8) / 1.8), c = this.crouch, dk = this.duck, aim = this.aim, f = this.flinch, st = (1 - c);
-      const ch = Math.cos(this.h), sh = Math.sin(this.h), lx = mx * ch - mz * sh, lz = mx * sh + mz * ch, ll = Math.hypot(lx, lz);
-      if (ll > 1e-4) { const k = 1 - Math.exp(-dt * 10); this._vx += (lx / ll - this._vx) * k; this._vz += (lz / ll - this._vz) * k; }
-      let dx = this._vx, dz = this._vz; const dl = Math.hypot(dx, dz) || 1; dx /= dl; dz /= dl;
-      const Lc = 0.85 + 0.3 * spd; if (dph > 0 && dph < 3) this._gp += dph / (this.state === 'combat' ? 2.3 : 3.0) * TAU / Lc;
-      const u0 = ((this._gp / TAU) % 1 + 1) % 1, beta = L(0.56, 0.4, runK), stride = beta * Lc * m * st, idle = (1 - m) * (1 - aim) * st;
-      const bob = Math.cos(2 * TAU * (u0 - beta / 2)), twist = Math.cos(TAU * u0) * m * st, sway = Math.sin(TAU * (u0 - beta / 2) + PI / 2) * m * (1 - runK) * st;
+      // --- how he really moves (a hit's shove too): his speed and its direction in his own frame, and the stride's clock
+      const G = this.gt || (this.gt = newGait()), W0 = WALK, ch = Math.cos(this.h), sh = Math.sin(this.h), fresh = !(Math.abs(this.x - G.px) + Math.abs(this.z - G.pz) < 1.2);      // (fresh: his first picture, or he was put somewhere else)
+      if (fresh) { G.vx = G.vz = G.sx = G.sz = G.ox = G.oz = 0; G.dx = sh; G.dz = ch; G.on = false; G.mv = 0; G.c = G.cT = this.crouch; G.a = G.aT = this.aim; }
+      else { const k = 1 - Math.exp(-dt * 14), k2 = 1 - Math.exp(-dt * 5); G.ox += (this.svx - G.ox) * k; G.oz += (this.svz - G.oz) * k; G.vx += ((this.x - G.px) / dt - G.vx) * k; G.vz += ((this.z - G.pz) / dt - G.vz) * k; G.sx += (G.vx - G.sx) * k2; G.sz += (G.vz - G.sz) * k2; }
+      G.px = this.x; G.pz = this.z;
+      const spd = Math.hypot(G.vx, G.vz), m = sat(spd / 0.6), runK = sat((spd - 1.8) / 1.8), sprK = sat((spd - 3.7) / 1.9), c = this.crouch, dk = this.duck, aim = this.aim, f = this.flinch, st = (1 - c);
+      if (spd > 0.15) { G.dx = G.vx / spd; G.dz = G.vz / spd; }
+      const dx = G.dx * ch - G.dz * sh, dz = G.dx * sh + G.dz * ch, fk = 0.5 + 0.5 * dz;      // (which way he goes, as he faces: dx to his left, dz ahead; fk 1 forward, 0 backward)
+      const Lc = Math.max(0.55, W0.stride * Math.sqrt(spd)) * (1 - 0.22 * c) * (0.76 + 0.24 * fk), beta = Math.min(0.68, L(L(W0.down[0], W0.down[1], runK), W0.down[2], sprK) + 0.08 * c);
+      const was = G.on, own = Math.hypot(G.vx - G.ox, G.vz - G.oz); G.on = this.downT < 0 && (was ? own > 0.2 : own > 0.32);      // (own: a shove does not set him walking. He catches himself with a step, below)
+      if (G.on && !was) { const a = G.f[0], b2 = G.f[1], back = (a.x - b2.x) * G.dx + (a.z - b2.z) * G.dz; G.u = a.down && (back < 0 || !b2.down) ? beta : (beta + 0.5) % 1; }      // off he goes: the foot that is behind first
+      G.u = (G.u + (G.on ? spd * dt / Lc : 0)) % 1; G.mv = MO.damp(G.mv, G.on ? 1 : 0, 9, dt);
+      const u0 = G.u, idle = (1 - m) * (1 - aim) * st, cm = c * G.mv;      // (cm: crouched and moving)
+      // his hips turn part of the way toward where he is going, or away from it when he backs off; and lean with what speeds him up or stops him
+      { let a = Math.atan2(dx, dz); G.back = Math.abs(a) > (G.back ? 1.5 : 1.8); if (G.back) a -= Math.sign(a) * PI; G.hip = MO.damp(G.hip, G.on ? MO.clamp(a * 0.6, -0.9, 0.9) : 0, 8, dt); }
+      const lax = G.vx - G.sx, laz = G.vz - G.sz, slow = sat(-(lax * G.dx + laz * G.dz) / Math.max(0.4, Math.hypot(G.sx, G.sz)) * 2.2), leanF = MO.clamp((lax * sh + laz * ch) * 0.055, -0.13, 0.13) * (1 - 0.5 * aim), leanS = MO.clamp((lax * ch - laz * sh) * 0.05, -0.11, 0.11) * (1 - 0.5 * aim);
+      const bob = Math.cos(2 * TAU * (u0 - beta / 2)), twist = Math.cos(TAU * u0) * m, sway = Math.sin(TAU * (u0 - beta / 2) + PI / 2) * m * (1 - runK);
       // --- wounded. The limp: the hurt leg's stance is short (betaH), and while it takes his weight (onH) he sinks and leans over it.
       //     Down: the leg gives (bk, to about a quarter of a second), then he is on the ground, sitting with his legs out (sit).
       const lp = this.limp * st, ls = this.limpS, uH = (u0 + (ls > 0 ? 0 : 0.5)) % 1, betaH = beta - 0.14 * lp, onH = lp > 0.01 && uH < betaH ? Math.sin(PI * uH / betaH) * lp * m : 0;
-      const dT = this.downT, bk = dT >= 0 ? sat(dT / 0.18) * (1 - sm(0.22, 0.55, dT)) : 0, sit = dT >= 0 ? sm(0.18, 0.7, dT) : 0;
+      const dT = this.downT, sit = dT >= 0 ? sm(0.18, 0.7, dT) : 0, bk = dT >= 0 ? sat(dT / 0.18) * (1 - sit) : 0;      // (down in one go: he used to come half up again before he sat)
       // --- pelvis and torso, as he holds them himself
-      const BL = K.blade; let hpP = 0.04 + 0.13 * runK + 0.06 * c - 0.08 * f, hpY = -BL[0] * aim * st - 0.18 * aim * c - 0.12 * twist, hpR = -0.05 * idle + 0.03 * sway - 0.07 * onH * ls;
-      let hX = -0.028 * idle + 0.02 * sway, hY = L(0.97 - 0.03 * m - 0.03 * runK + (0.02 - 0.03 * runK) * m * bob - 0.012 * aim, 0.53, c) - 0.17 * dk - 0.045 * onH, hZ = -0.04 * c - 0.05 * dk;
-      let spP = 0.03 + 0.06 * runK + 0.07 * c + 0.04 * aim - 0.1 * f + 0.5 * dk + 0.06 * lp, spY = -BL[1] * aim + 0.08 * twist, spR = 0.04 * idle - 0.02 * sway - 0.06 * onH * ls;
-      let chP = 0.015 * Math.sin(MO.time * 1.7 + this.ph) * (1 - aim) + 0.05 * aim - 0.18 * f + 0.03 * runK + 0.4 * dk, chY = -BL[2] * aim + 0.04 * twist, chR = 0.02 * idle;
+      //     (his weight goes from one leg to the other now and then while he stands; crouched and moving he is bent over, his head no
+      //     higher than kneeling)
+      const wt = MO.clamp(1.7 * Math.sin(MO.time * 0.31 + this.ph0) + 0.5, -1, 1), tw = twist * (1 - 0.6 * c), hipT = MO.clamp(G.hip - BL0(K, aim, st, c), -0.95, 0.75) + G.lag;
+      const BL = K.blade; let hpP = 0.04 + 0.1 * runK + 0.07 * sprK + 0.06 * c + 0.14 * cm - 0.08 * f + leanF, hpY = hipT - 0.12 * tw, hpR = -0.05 * idle * wt + 0.03 * sway - 0.07 * onH * ls - leanS;
+      let hX = -0.028 * idle * wt + 0.02 * sway, hY = L(0.97 - 0.03 * m - 0.03 * runK + L(L(W0.bob[0], W0.bob[1], runK), W0.bob[2], sprK) * m * bob - 0.012 * aim, L(0.53, W0.creep + 0.01 * bob, G.mv), c) - 0.17 * dk * (1 - 0.5 * G.mv) - 0.045 * onH, hZ = -0.04 * c * (1 + G.mv) - 0.05 * dk;
+      let spP = 0.03 + 0.07 * runK + 0.03 * sprK + 0.07 * c + 0.15 * cm + 0.04 * aim - 0.1 * f + 0.5 * dk + 0.06 * lp + 0.4 * leanF, spY = -BL[1] * aim + 0.12 * tw + (BL0(K, aim, st, c) * -1 - hipT) * 0.6, spR = 0.04 * idle * wt - 0.02 * sway - 0.06 * onH * ls;
+      let chP = 0.015 * Math.sin(MO.time * 1.7 + this.ph0) * (1 - 0.7 * aim) + 0.05 * aim - 0.18 * f + 0.03 * runK + 0.4 * dk, chY = -BL[2] * aim + L(0.04, 0.1, runK) * tw + (BL0(K, aim, st, c) * -1 - hipT) * 0.4, chR = 0.02 * idle * wt;
       if (bk > 0 || sit > 0) {
         hpP = L(hpP + 0.25 * bk, -0.45, sit); hpY = L(hpY, 0, sit); hpR = L(hpR - 0.3 * ls * bk, 0, sit);
         spP = L(spP + 0.2 * bk, 0.22 + 0.08 * aim, sit); spY = L(spY, -0.05 * aim, sit); spR = L(spR, 0, sit);
         chP = L(chP + 0.25 * bk, 0.18 + 0.1 * aim, sit); chY = L(chY, -0.12 * aim, sit); chR = L(chR, 0, sit);
         hX = L(hX, 0, sit); hY = L(hY - 0.32 * bk, 0.2, sit); hZ = L(hZ, -0.06, sit); }
-      const look = Math.sin(MO.time * 0.6 + this.ph) * 0.35 * idle;
+      const look = Math.sin(MO.time * 0.6 + this.ph0) * 0.35 * idle;
       const hdP = -(hpP + spP + chP) + 0.06 + 0.27 * aim - 0.08 * runK + 0.05 * f + 0.5 * dk, hdY = -(hpY + spY + chY) + look - 0.04 * aim, hdR = -(hpR + spR + chR) + 0.2 * aim;
       // --- what a hit does (react()): the trunk knocked about, the head going with it and lagging, the hips dropped as a knee gives
       const rP = MO.clamp(R[0], -0.7, 0.8), rR = MO.clamp(R[1], -0.6, 0.6), rY = MO.clamp(R[2], -0.7, 0.7), drop = MO.clamp(R[10], -0.05, 0.3);
+      const low = this.feet(dt, { G: G, spd: spd, Lc: Lc, beta: beta, betaH: betaH, lp: lp, ls: ls, fk: fk, runK: runK, sprK: sprK, hipT: hpY, hX: hX, hZ: hZ, slow: slow, fresh: fresh || sit > 0, ch: ch, sh: sh }), hy = Math.min(hY - drop, L(low, 9, sit));
       qE(b.hips.quaternion, hpP + R[6], hpY + 0.3 * rY, hpR - R[7]);
-      b.hips.position.set(hX, hY - drop, hZ);
+      b.hips.position.set(hX, hy, hZ);
       qE(b.spine.quaternion, spP + 0.5 * rP, spY + 0.35 * rY, spR - 0.5 * rR); qE(b.chest.quaternion, chP + 0.5 * rP, chY + 0.35 * rY, chR - 0.5 * rR);
       qE(b.head.quaternion, hdP + R[3] - 0.3 * (rP + R[6]), hdY + R[5] - 0.3 * rY, hdR - R[4] + 0.3 * (rR + R[7]));
       b.hips.updateMatrix(); b.spine.updateMatrix(); b.chest.updateMatrix();
@@ -617,29 +687,23 @@
       const qcI = _q[0].setFromRotationMatrix(Mc).invert(), qhI = _q[1].copy(b.hips.quaternion).invert();
       // --- the weapon: low ready (walking) blending to port arms (running), then to the shoulder when aiming; sitting, across his lap
       const lw = K.low, rn = K.run, lr = K.lowR, rr = K.runR, gp = _v[0], gq = _q[2];
-      gp.set(L(lw[0], rn[0], runK) + 0.012 * sway, L(lw[1], rn[1], runK) + 0.015 * m * bob - 0.44 * c - 0.12 * dk + 0.006 * Math.sin(MO.time * 1.7 + this.ph) - 0.25 * bk, L(lw[2], rn[2], runK));
+      gp.set(L(lw[0], rn[0], runK) + 0.012 * sway + 0.03 * tw * runK, L(lw[1], rn[1], runK) + hy - L(0.97, 0.91, runK) + 0.006 * Math.sin(MO.time * 1.7 + this.ph0), L(lw[2], rn[2], runK) + 0.1 * cm + 0.25 * leanF);      // (it rides on his body: up and down with the hips, round with the shoulders)
       if (sit > 0) { gp.y = L(gp.y, 0.52, sit); gp.z = L(gp.z, 0.3, sit); }
-      qE(gq, L(lr[1], rr[1], runK) - 0.25 * f + R[8] + 0.4 * bk, L(lr[0], rr[0], runK) + 0.06 * twist + R[9], L(lr[2], rr[2], runK));
+      qE(gq, L(lr[1], rr[1], runK) - 0.25 * f + R[8] + 0.4 * bk, L(lr[0], rr[0], runK) + L(0.06, 0.13, runK) * tw + R[9], L(lr[2], rr[2], runK) + 0.05 * tw * runK);
       if (aim > 0.001) {
         const B = _v[1].fromArray(K.pocket).applyMatrix4(Mc), aq = qE(_q[3], -this.pitch - 0.2 * f + R[8], R[9], 0), ap = _v[2].fromArray(K.butt).applyQuaternion(aq);
         ap.subVectors(B, ap); gp.lerp(ap, aim); gq.slerp(aq, aim);
       }
       _m[3].compose(gp, gq, ONE); _m[4].multiplyMatrices(iMc, _m[3]).decompose(b.gun.position, b.gun.quaternion, _v[3]);
-      // --- legs: feet planted on the ground while in stance, lifted through the swing; one knee down when crouched. Limping, the
-      //     hurt leg is on the ground for less of the stride and barely lifts (it drags); sitting, the good leg is drawn up and the
+      // --- legs: to where feet() has put the ankles; the knee points between the foot and the hips. Sitting, the good leg is drawn up and the
       //     hurt one out straight, its toe up.
-      for (const s of [-1, 1]) {
-        const th = s > 0 ? b.lTh : b.rTh, sn = s > 0 ? b.lSh : b.rSh, ft = s > 0 ? b.lFt : b.rFt, u = ((u0 + (s > 0 ? 0 : 0.5)) % 1), hurt = s === ls, bl = hurt ? betaH : beta + 0.06 * lp;
-        let off, lift = 0, pitch = 0; const sl = stride * bl / beta;      // (each foot's step as long as the ground goes by while it is down, so neither slides)
-        if (u < bl) { const p = u / bl; off = sl * (0.5 - p); if (p > 0.72) { const k = (p - 0.72) / 0.28; pitch = 0.5 * k * k * m; } }
-        else { const q = (u - bl) / (1 - bl), e = q * q * (3 - 2 * q); off = sl * (e - 0.5); lift = Math.sin(PI * q) * (0.08 + 0.14 * runK) * m * st * (hurt ? 1 - 0.65 * lp : 1); pitch = (0.5 * (1 - q) * (1 - q) - 0.35 * Math.sin(PI * q) * q) * m * (hurt ? 1 - 0.5 * lp : 1); }
-        // stance spots: idle (weight on the right leg), aiming (left foot forward, bladed), kneeling (right knee down)
-        let fx = L(s * 0.115, s > 0 ? 0.12 : -0.14, aim), fz = L(s > 0 ? 0.06 : -0.03, s > 0 ? 0.13 : -0.13, aim), fy = 0.085, fyaw = L(s * 0.16, s > 0 ? 0.05 : -0.55, aim);
-        fx += dx * off * 0.85 + (s > 0 ? 0.01 : -0.01) * m; fz += dz * off; fy += lift + 0.11 * Math.sin(pitch) * (u < bl ? 1 : 0.4);
-        if (s > 0) { fx = L(fx, 0.14, c); fz = L(fz, 0.27, c); fyaw = L(fyaw, 0.12, c); }
-        else { fx = L(fx, -0.12, c); fy = L(fy, 0.15, c); fz = L(fz, -0.44, c); fyaw = L(fyaw, -0.1, c); pitch = L(pitch, 1.05, c); }
+      const SC = g.scale.x;
+      for (let k = 0; k < 2; k++) {
+        const s = k ? -1 : 1, F = G.f[k], th = k ? b.rTh : b.lTh, sn = k ? b.rSh : b.lSh, ft = k ? b.rFt : b.lFt, hurt = s === ls, wx = F.ax - this.x, wz = F.az - this.z;
+        let fx = (wx * ch - wz * sh) / SC, fz = (wx * sh + wz * ch) / SC, fy = F.ay, fyaw = MO.angDiff(this.h, F.ayaw), pitch = F.p;
+        const ky = (fyaw + hpY) * 0.5;
         if (sit > 0) { fx = L(fx, s * (hurt ? 0.13 : 0.17), sit); fy = L(fy, hurt ? 0.075 : 0.085, sit); fz = L(fz, hurt ? 0.72 : 0.36, sit); fyaw = L(fyaw, s * (hurt ? 0.2 : 0.35), sit); pitch = L(pitch, hurt ? -0.75 : -0.1, sit); }
-        const A = _v[7].set(fx, fy, fz).applyMatrix4(iMh), pole = _v[8].set(s * 0.12, 0.9 * sit, L(1, 0.5, sit)).applyQuaternion(qhI);
+        const A = _v[7].set(fx, fy, fz).applyMatrix4(iMh), pole = _v[8].set(L(Math.sin(ky) + s * 0.12, s * 0.12, sit), 0.9 * sit, L(Math.cos(ky), 0.5, sit)).applyQuaternion(qhI);
         const qb = ik(th, sn, A, LEG[0], LEG[1], pole, 1);
         ft.quaternion.copy(qb).invert().multiply(qhI).multiply(qE(_q[6], pitch, fyaw, 0));
       }
