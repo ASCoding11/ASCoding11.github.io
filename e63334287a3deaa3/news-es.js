@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "An old tab can't undo your progress": "Una pestaña vieja ya no puede deshacer tu progreso",
+    "Left a game open in another tab? It can't save over what you've earned since: come back to it and it picks up your newest progress.": "¿Dejaste un juego abierto en otra pestaña? Ya no puede guardar encima de lo que ganaste después: vuelve a ella y sigue con tu progreso más nuevo.",
+    "Quizstream keeps the question set you're writing, half-finished questions too, even if you close the page.": "Quizstream guarda el conjunto de preguntas que estás escribiendo, incluso las preguntas a medias, aunque cierres la página.",
     "Deepword: 15 tough questions swapped for fun ones": "Deepword: 15 preguntas difíciles cambiadas por otras divertidas",
     "Deepword": "Deepword",
     "15 questions hardly anyone could answer, like chess openings and maths theorems, are now about things you know: a superhero's gear, a school gym, a science museum, a desert.": "15 preguntas que casi nadie podía responder, como aperturas de ajedrez y teoremas, ahora tratan de cosas que conoces: el equipo de un superhéroe, un gimnasio escolar, un museo de ciencias, un desierto.",
