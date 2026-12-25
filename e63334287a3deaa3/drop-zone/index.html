@@ -328,7 +328,7 @@ body.touch .fc-hint{display:none}
   .lk-stage b{bottom:8px;font-size:17px}
 }
 @media (max-width:960px){
-  body:not(.touch) .slot{width:54px;height:54px} body:not(.touch) .slot .nm{font-size:11px} body:not(.touch) .slot.scrap{width:78px} body:not(.touch) .slot.scrap b{font-size:26px} body:not(.touch) .slot .ic{width:46px;height:23px;top:16px}
+  body:not(.touch) .slot{width:54px;height:54px} body:not(.touch) .slot .nm{font-size:11px;letter-spacing:0;margin-inline:-3px} body:not(.touch) .slot.scrap{width:78px} body:not(.touch) .slot.scrap b{font-size:26px} body:not(.touch) .slot .ic{width:46px;height:23px;top:16px}
   body:not(.touch) #vitals{width:min(250px,34vw)} body:not(.touch) .bar.hp .num{font-size:28px;width:55px} body:not(.touch) .bar.sh .num{width:55px}
 }
 @media (max-width:820px){
@@ -7129,7 +7129,7 @@ function slotLabel(s){if(!s)return[touchUI?'–':T('Empty'),''];const d=WEAP[s.t
 // a weapon's whole name if it fits its slot, else just its type (so the slot always says what kind of gun it is)
 function fitSlotName(el,it){if(it&&WEAP[it.t]&&el.scrollWidth>el.clientWidth+.5){const sh=WEAP[it.t].short;el.textContent=T(sh);
   if(el.scrollWidth>el.clientWidth+.5){const k=sh+' (tight)',v=T(k);if(v!==k)el.textContent=v}}
-  el.style.fontSize='';const sw=el.scrollWidth,cw=el.clientWidth;if(sw>cw+.5)el.style.fontSize=Math.max(touchUI?6.5:8.5,Math.floor(parseFloat(getComputedStyle(el).fontSize)*cw/sw*10)/10)+'px'}   // (a language whose word for the type is longer has a shorter one for the narrowest slots)
+  el.style.fontSize='';const sw=el.scrollWidth,cw=el.clientWidth;if(sw>cw+.5)el.style.fontSize=Math.max(touchUI?6.5:8.5,Math.floor(parseFloat(getComputedStyle(el).fontSize)*(touchUI?cw:cw-1)/sw*10)/10)+'px'}   // (a language whose word for the type is longer has a shorter one for the narrowest slots)
 addEventListener('resize',()=>{lastHud=''});   // the slots change size with the screen: fit the names again
 let tagClock=0;const _tag=new V3(),_tagD=new V3();
 // The line of help while editing: the shape so far, then what to do next. The first time (until your first edit is
