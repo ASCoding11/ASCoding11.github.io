@@ -106,6 +106,9 @@ export const CHECKS = [
     await t.picture('pad-play');
     // pause, and back
     t.check(await t.eval(s.playing), 'it stopped playing by itself'); await pad(t, { menu: 1 }); await t.run(60); await pad(t); t.need(await t.until(s.pause.shown, 1500), 'the Menu button does not pause'); await t.run(200); await t.picture('pad-pause');
+    // a window that opens on top: A must not press the button hidden under it
+    await t.eval(() => { const d = document.createElement('div'); d.id = '__over'; d.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:#000;display:grid;place-items:center'; d.innerHTML = '<button type="button" id="__top">Top</button>'; (document.querySelector('dialog[open]') || document.body).appendChild(d); });
+    await pad(t, { a: 1 }); await t.run(60); await pad(t); await t.run(200); t.same(await t.eval(at), '#__top', 'with a window on top, the controller is on'); t.check(await t.eval(s.pause.shown), 'A pressed a button that is hidden under another window'); await t.eval(() => document.querySelector('#__over').remove()); await t.run(300);
     await pad(t, { menu: 1 }); await t.run(60); await pad(t); t.check(await t.until(s.playing, 1500), 'the Menu button does not go on again');
     await pad(t, { menu: 1 }); await t.run(60); await pad(t); await t.until(s.pause.shown, 1500); await t.run(150); await pad(t, { a: 1 }); await t.run(60); await pad(t); t.check(await t.until(s.playing, 1500), 'A on the first button of the pause menu does not go on');
     await pad(t, { menu: 1 }); await t.run(60); await pad(t); await t.until(s.pause.shown, 1500); await t.run(150); await pad(t, { b: 1 }); await t.run(60); await pad(t); t.check(await t.until(s.playing, 1500), 'B does not close the pause menu');

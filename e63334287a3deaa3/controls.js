@@ -104,12 +104,14 @@
   const CAN = 'button,a[href],input:not([type=hidden]),select,textarea,summary,[role=button],[role=tab],[role=radio],[tabindex]:not([tabindex="-1"])';
   const seen = e => { const b = e.getBoundingClientRect(); return b.width > 5 && b.height > 5 && (!e.checkVisibility || e.checkVisibility({ opacityProperty: true, visibilityProperty: true })); };
   const scroller = e => { for (let p = e.parentElement; p; p = p.parentElement) if (p.scrollHeight > p.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(p).overflowY)) return p; return null; };
+  const hits = (e, h) => !!h && (e.contains(h) || h.contains(e) && getComputedStyle(h).pointerEvents !== 'none' && !!h.closest('label'));
+  const under = e => { const b = e.getBoundingClientRect(); return !hits(e, document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2)) && !choices().includes(e); };   // something opened on top of it
   function choices() {
     const top = [], off = [];
     for (const e of document.querySelectorAll(CAN)) {
       if (e.disabled || e.closest('[inert],[aria-hidden=true],[data-pad-skip]') || !seen(e) || getComputedStyle(e).pointerEvents === 'none') continue;
       const b = e.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2, h = x >= 0 && y >= 0 && x < innerWidth && y < innerHeight ? document.elementFromPoint(x, y) : null;
-      if (h && (e.contains(h) || h.contains(e) && getComputedStyle(h).pointerEvents !== 'none' && h.closest('label'))) top.push(e); else off.push(e);
+      if (hits(e, h)) top.push(e); else off.push(e);
     }
     const boxes = new Map(top.map(e => [scroller(e), true])), onTop = s => {   // further down in a list that is on top: it can be scrolled to
       const b = s.getBoundingClientRect(), h = document.elementFromPoint((Math.max(0, b.left) + Math.min(innerWidth, b.right)) / 2, (Math.max(0, b.top) + Math.min(innerHeight, b.bottom)) / 2); return !!h && s.contains(h);
@@ -146,7 +148,7 @@
 
   function pad(cfg) {
     const P = { on: false, type: 'xbox', seat: [], me: null, name: b => NAMES[P.type][b] || ARROWS[b] || b };
-    let idx = -1, was = {}, held = {}, moved = false, mode = null, last = 0, polled = false, looping = false, dir = null, dirT = 0, at = null, tip = null, say = null, sayT = 0, seenAt = {}, now = null, place = null, opened = 0;
+    let idx = -1, was = {}, held = {}, moved = false, mode = null, last = 0, polled = false, looping = false, dir = null, dirT = 0, at = null, looked = 0, tip = null, say = null, sayT = 0, seenAt = {}, now = null, place = null, opened = 0;
     const buttons = cfg.buttons || {}, call = (f, ...a) => { if (f) try { return f(...a); } catch (e) { console.error(e); } };
 
     const real = g => g && g.connected !== false && (g.mapping === 'standard' || g.buttons.length >= 12 && g.axes.length >= 4);
@@ -190,6 +192,7 @@
       const s = stick(g.axes[0], g.axes[1]), d = down(g, 12) || s[1] < -0.55 ? 'u' : down(g, 13) || s[1] > 0.55 ? 'd' : down(g, 14) || s[0] < -0.55 ? 'l' : down(g, 15) || s[0] > 0.55 ? 'r' : '';
       let go = false; if (dir === null) { dir = d; dirT = 0.38; } else if (d !== dir) { dir = d; dirT = 0.38; go = !!d; } else if (d && (dirT -= dt) <= 0) { dirT = 0.12; go = true; }
       let lost = null; if (at && (!at.isConnected || !seen(at) || at.disabled)) { if (!at.isConnected) lost = place; at.classList.remove('pad-at', 'pad-in'); at = null; }
+      if (at && !go && (hit.a || performance.now() - looked > 150)) { looked = performance.now(); if (under(at)) { mark(null); hit.a = false; } }
       if (!at || go) {
         const l = choices(); if (at && !l.includes(at)) mark(null);
         if (!at) { const e = lost && l.find(q => { const b = q.getBoundingClientRect(); return Math.abs(b.left + b.width / 2 - lost[0]) + Math.abs(b.top + b.height / 2 - lost[1]) < 24; }) || start(l), s = e && scroller(e); if (e) mark(e, s && !l.some(q => q !== e && s.contains(q))); go = false; }   // (a menu that drew itself again: the same place)
