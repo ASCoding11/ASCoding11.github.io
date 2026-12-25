@@ -83,8 +83,14 @@ so the land moves straight across as it turns; drag it sideways to turn it). Unt
 was a "coming soon" card with a countdown to the new year (in the git history). When a page is added to the site,
 add it to the matching panel here.
 
-**The game pictures in the hero** (`.hero-play`; December 2026, so a first visit shows something to play): six games of
-different types, on the bottom of the first screen on a computer (the wind tunnel stops above them, `--play-h`) and a
+**The game pictures in the hero** (`.hero-play`; December 2026, so a first visit shows something to play): six games,
+picked on 25 December 2026 as the most played and the newest. The first four are the most played game of each of the
+four most played types, in the Back Room's own order (Slipstream for Cars, Shell Crackers for Shooters, Updraft for
+Parkour, Chromaflage for Party games; that order comes from the play-time count of 13 November 2026, see
+`back-room-page.md`, so re-pick after a new count). The last two are the newest games in What's new that have a page
+in `play/` and that one person can play straight away, on a phone too (Long Hunt, 21 December, and Blitzline,
+11 December). Until then the row was Slipstream, Shell Crackers, Bed Battles, Smash Dudes, Blitzline and Long Hunt.
+They sit on the bottom of the first screen on a computer (the wind tunnel stops above them, `--play-h`) and a
 row to swipe under the buttons on a phone or a tall screen. A click plays the game right there (`data-play` is its
 folder; `openPlay()`, the same as a typed game address), and the link is the game's page in `play/`, for search engines,
 new tabs, and when the Back Room can't be fetched. Pictures are `play/img/<slug>.jpg`, about 270 KB for the six, loaded
