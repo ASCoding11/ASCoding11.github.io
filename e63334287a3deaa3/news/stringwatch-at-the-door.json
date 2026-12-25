@@ -1,0 +1,21 @@
+{
+  "kind": "fix",
+  "title": "Stringwatch: see who's at the door on a phone",
+  "tags": [
+    "Stringwatch"
+  ],
+  "items": [
+    "On a phone, hold Light and you turn to the doorway. Before, you had to drag to see it.",
+    "The puppets move now: they step out of the dark, and lean in with their eyes lit when time is nearly up.",
+    "Sound captions say which side the footsteps and the dragging are on, even with the sound off.",
+    "Bigger camera buttons for thumbs, and the result shows the minute you were caught."
+  ],
+  "es": {
+    "Stringwatch: see who's at the door on a phone": "Stringwatch: mira quién está en la puerta desde el teléfono",
+    "On a phone, hold Light and you turn to the doorway. Before, you had to drag to see it.": "En el teléfono, mantén Luz y te giras hacia la puerta. Antes había que arrastrar para verla.",
+    "The puppets move now: they step out of the dark, and lean in with their eyes lit when time is nearly up.": "Ahora las marionetas se mueven: salen de la oscuridad y se asoman con los ojos encendidos cuando casi no queda tiempo.",
+    "Sound captions say which side the footsteps and the dragging are on, even with the sound off.": "Los subtítulos de sonidos dicen de qué lado vienen los pasos y lo que se arrastra, incluso sin sonido.",
+    "Bigger camera buttons for thumbs, and the result shows the minute you were caught.": "Botones de cámara más grandes para los pulgares, y el resultado muestra el minuto en que te atraparon.",
+    "Stringwatch": "Stringwatch"
+  }
+}
