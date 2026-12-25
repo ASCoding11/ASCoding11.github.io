@@ -221,6 +221,8 @@ pre{background:#030d11;border:1px solid var(--line);border-radius:8px;padding:14
   :where(button,summary,[role="button"]){-webkit-user-select:none;user-select:none}
   :where(a,button,summary,[role="button"]):active{opacity:.65}
 }
+/* an iPhone turned sideways keeps the text its size (Safari blows some of it up otherwise) */
+@supports (-webkit-touch-callout:none){html{-webkit-text-size-adjust:100%}}
 </style>
 <link rel="icon" href="/icons/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32">

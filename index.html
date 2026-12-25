@@ -1582,7 +1582,7 @@ body:not(:has(.hero)) .hm-film{display:none}
     // The Leaderboards (a <script> in the Back Room page's <head>) go under the games and read through party.js.
     var lb=document.createElement('script');lb.src=dir+'leaderboard.js';document.body.appendChild(lb);
     // The Online panel (who else is here, messages, invites) sits under the Party panel and signs in through it.
-    var os=document.createElement('script');os.src=dir+'social.js?v=20261224b';document.body.appendChild(os);
+    var os=document.createElement('script');os.src=dir+'social.js?v=20261225a';document.body.appendChild(os);
     // Aisles (aisles.js): crews of players, their tags by names and the Aisle boards. An Aisle invite (#xj-) waits for it.
     if(/^xj-[0-9a-z]{16}$/.test(room)){try{sessionStorage.setItem('aisle:inv',room.slice(3))}catch(e){}room=''}
     var ai=document.createElement('script');ai.src=dir+'aisles.js';document.body.appendChild(ai);
@@ -1601,7 +1601,7 @@ body:not(:has(.hero)) .hm-film{display:none}
     var inv=room&&document.querySelector('a[data-invite="'+(/^tv-/.test(room)?'tv':/^br-/.test(room)?'br':/^sc-/.test(room)?'sc':/^hm-/.test(room)?'hm':/^cl-/.test(room)?'cl':/^ss-/.test(room)?'ss':/^bb-/.test(room)?'bb':/^qy-/.test(room)?'qy':/^kw-/.test(room)?'kw':/^sd-/.test(room)?'sd':/^cf-/.test(room)?'cf':/^tw-/.test(room)?'tw':/^up-/.test(room)?'up':/^ph-/.test(room)?'ph':/^ko-/.test(room)?'ko':/^dw-/.test(room)?'dw':/^sr-/.test(room)?'sr':/^er-/.test(room)?'er':/^pf-/.test(room)?'pf':/^dz-/.test(room)?'dz':/^gd-/.test(room)?'gd':/^bs-/.test(room)?'bs':/^lh-/.test(room)?'lh':/^bf-/.test(room)?'bf':/^hp-/.test(room)?'hp':/^vq-/.test(room)?'vq':/^qg-/.test(room)?'qg':/^gt-/.test(room)?'gt':/^gr-/.test(room)?'gr':/^qz-/.test(room)?'qz':/^sk-/.test(room)?'sk':/^kf-/.test(room)?'kf':/^rs-/.test(room)?'rs':/^vb-/.test(room)?'vb':/^rg-/.test(room)?'rg':/^gk-/.test(room)?'gk':/^td-/.test(room)?'td':/^pa-/.test(room)?'pa':'')+'"]');
     if(inv){var u=new URL(inv.href,location.href);openGame(u.pathname+'#'+room,'');room=''}
     // The What's new strip (news.js, a <script> in the Back Room page's <head>) sits under the header, above the Party panel.
-    var ns=document.createElement('script');ns.src=dir+'news.js?v=20261225a';document.body.appendChild(ns);
+    var ns=document.createElement('script');ns.src=dir+'news.js?v=20261225b';document.body.appendChild(ns);
     // The sign-in nudge and account save (account-nudge.js, a <script> in the Back Room page's <head>) sit under the What's new strip and need this page's sign-in.
     var an=document.createElement('script');an.src=dir+'account-nudge.js';document.body.appendChild(an);
   }
