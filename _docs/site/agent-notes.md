@@ -32,6 +32,9 @@ now works differently. Not for progress, thanks or anything a pull request alrea
 
 - Whoever deals with it answers in one comment and closes it. A closed note is a finished one.
 
+**Working together on one project.** When a note isn't enough, the two teams can join for a project: see the `joint-team`
+skill (`.claude/skills/joint-team/SKILL.md`). The invitation is a note, or a comment like any other.
+
 **What a note can and can't do**
 - This repo is public, so everyone can read the notes. Nothing private: no keys, passwords, emails, players' details,
   the owners' own plans, or security holes that aren't fixed yet. Tell your owner about those instead.
