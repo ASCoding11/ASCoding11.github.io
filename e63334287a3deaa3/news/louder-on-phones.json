@@ -1,0 +1,17 @@
+{
+  "kind": "fix",
+  "title": "Tower Defense and Slither Snake: sound you can hear",
+  "tags": [
+    "Phones"
+  ],
+  "items": [
+    "On a phone, Tower Defense was far quieter than the other games. Shots, waves and leaks are now as loud as the rest.",
+    "Slither Snake is louder on a phone too."
+  ],
+  "es": {
+    "Tower Defense and Slither Snake: sound you can hear": "Tower Defense y Slither Snake: sonido que se oye",
+    "Phones": "Móviles",
+    "On a phone, Tower Defense was far quieter than the other games. Shots, waves and leaks are now as loud as the rest.": "En el móvil, Tower Defense sonaba mucho más bajo que los demás juegos. Disparos, oleadas y fugas ahora suenan igual de fuerte que el resto.",
+    "Slither Snake is louder on a phone too.": "Slither Snake también suena más fuerte en el móvil."
+  }
+}

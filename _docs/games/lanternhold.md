@@ -103,3 +103,6 @@ item names are in `lanternhold/es.js`.
 
 **Phones:** the tower buttons have no room for names, so tapping one puts the tower's name and what it does above the how-to
 line (`startPlacing()`), before you pay for it.
+
+**Loudness on a phone (December 2026):** the master gain is .95 on a touch screen and .32 on a computer. At .32 the game was about 9 dB
+quieter on a phone speaker than the other games, and it has a sound switch but no volume slider.

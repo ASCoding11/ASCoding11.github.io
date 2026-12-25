@@ -55,3 +55,6 @@ into view when it is below the screen. Sideways, the result card is packed so it
 
 **The notch:** `--nl` and `--nr` on `#app` are how much further in things sit beside it (0 without one). Anything placed from
 the left or right edge adds them.
+
+**Loudness on a phone (December 2026):** `LOUD`, the master gain, is 1.5 on a touch screen and .8 on a computer. The game has a sound
+button but no volume slider. Add new sounds at the levels in `sfx()`, or they will be too loud on phones.
