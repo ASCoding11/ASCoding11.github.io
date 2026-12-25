@@ -211,7 +211,7 @@ table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
   .tm{padding:3px 10px 4px}
 }
 @media (max-height:560px){
-  .ov{padding:8px}
+  .ov{padding:8px max(8px,env(safe-area-inset-right,0px)) 8px max(8px,env(safe-area-inset-left,0px))}   /* clear of the notch on a sideways phone */
   .modes{gap:8px}
   .mode .seg button{padding:6px 9px;font-size:13px}
   #lvlSeg{display:flex;width:100%} #lvlSeg button{flex:1 1 auto;padding:6px 2px;font-size:clamp(10.5px,1.72vw,13px);letter-spacing:-.01em}   /* four levels in a narrow card: all of them, Expert too */
@@ -250,7 +250,7 @@ table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
   .txt{padding:6px 9px;font-size:15px}
 }
 @media (max-height:380px){
-  .ov{padding:4px}
+  .ov{padding:4px max(4px,env(safe-area-inset-right,0px)) 4px max(4px,env(safe-area-inset-left,0px))}
   #menu .rec{display:none}
   .mode .play{padding:6px 12px}
   .opts{margin-top:6px}
