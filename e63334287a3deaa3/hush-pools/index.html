@@ -2349,6 +2349,10 @@ const lagged = f => SET.lag > 0 ? setTimeout(f, SET.lag) : f();
 const Net = {
   ready: false, uid: null, db: null, offset: 0, room: null, refs: null, j: 0, hbT: 0,
   now() { return Date.now() + this.offset; },
+  // The stamp on what we send. ago: how many seconds ago it was true (a slow screen plays a few steps in one picture). Stamps
+  // always rise, because the host doesn't judge a report that isn't newer than the last one; only a clock put right can take one back.
+  sent: 0,
+  stamp(ago) { const t = Math.round(this.now() - ago * 1000), up = this.sent + 1; return this.sent = up > t && up - t < 500 ? up : t; },
   async init() {
     if (this.ready) return;
     if (!window.firebase || !firebase.database) {
@@ -2380,7 +2384,7 @@ const Net = {
     this.refs.players.on('child_added', up); this.refs.players.on('child_changed', up);
     this.refs.players.on('child_removed', s => { if (s.key !== this.uid) { const k = s.key; lagged(() => onNodeGone(k)); } });
   },
-  upd(o) { if (!this.refs) return; o.ts = Math.round(this.now()); this.hbT = performance.now(); const r = this.refs.me; lagged(() => r.update(o).catch(() => {})); },
+  upd(o, ago = 0) { if (!this.refs) return; o.ts = this.stamp(ago); this.hbT = performance.now(); const r = this.refs.me; lagged(() => r.update(o).catch(() => {})); },
   live(uid) { const o = G.others.get(uid); return !!o && this.now() - o.ts < LIVE_MS; },
   leave() { if (this.refs) { const r = this.refs; try { r.players.off(); r.me.onDisconnect().cancel(); r.me.remove(); } catch (e) {} } this.refs = null; this.room = null; G.others.clear(); }
 };
@@ -2445,7 +2449,7 @@ function sendAct(a) {
 }
 // The run as one small JSON object.
 function encodeRS(S) {
-  const o = { v: 1, ph: S.ph, g: S.g, df: S.df, sd: S.seed, t: r2(S.t), ts: Math.round(Net.now()), cp: S.cp, ct: r2(S.count || 0) };
+  const o = { v: 1, ph: S.ph, g: S.g, df: S.df, sd: S.seed, t: r2(S.t), ts: Math.round(Net.now() - behind * 1000), cp: S.cp, ct: r2(S.count || 0) };
   if (S.ph === 'lobby' || S.ph === 'count') return o;
   const pl = {};
   for (const u in S.pl) { const P = S.pl[u]; if (P.gone && Date.now() - (P.goneAt || 0) > TUNING.rejoin * 1000) continue;
@@ -3038,9 +3042,11 @@ function doorCheck() {
 
 // ---- The loop ----
 let last = performance.now(), frameN = 0;
-// Alone, one picture moves the game on by up to MOST seconds, in steps of at most TICK, so a slow computer doesn't run it in slow
-// motion. In a room it is one step of at most TICK, as it always was: what the host is sent and judges stays the same.
+// One picture moves the game on by up to MOST seconds, in steps of at most TICK, so a slow computer doesn't run it in slow
+// motion. In a room too: each step's report says when that step was (behind: how many seconds of this picture are still to
+// be played after it), so the host judges it like one from a fast computer. At 20 pictures a second or more it is one step.
 const TICK = 0.05, MOST = 0.15, ticks = dt => Math.max(1, Math.ceil(dt / TICK - 1e-6));
+let behind = 0, pubDue = false;
 const tmpV = new THREE.Vector3(), tmpV2 = new THREE.Vector3();
 function resize() { dirty = true; renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
 addEventListener('resize', resize);
@@ -3048,7 +3054,7 @@ let attract = null;
 function startAttract() { const S = newState(); S.df = 1; S.seed = 1; S.ph = 'run'; S.mons = spawnMons(G.W, S, 0); attract = { S, t: 0 }; }
 function frame(now) {
   requestAnimationFrame(frame); PAD.poll();
-  const dt = Math.min(G.online ? TICK : MOST, (now - last) / 1000); last = now; frameN++;
+  const dt = Math.min(MOST, (now - last) / 1000); last = now; frameN++;
   U.time.value += dt;
   if (warm) { warmFrame(dt); return; }
   if (tail) tailFrame(dt);
@@ -3173,7 +3179,9 @@ function inputVec() {
 function playFrame(dt) {
   if (G.online && Net.refs) { if (frameN % 30 === 0) onlineTick(); }
   let it = null;
-  for (let n = ticks(dt), i = 0, left = dt; i < n; i++) { const h = Math.min(TICK, left); left -= h; it = playStep(h); }
+  try { for (let n = ticks(dt), i = 0, left = dt; i < n; i++) { const h = Math.min(TICK, left); left -= h; behind = i < n - 1 ? left : 0; it = playStep(h); } }
+  finally { behind = 0; }
+  if (pubDue) { pubDue = false; hostPublish(); }
   // draw
   drawWorld(dt, it);
   drawHud(dt, it);
@@ -3209,7 +3217,7 @@ function playStep(dt) {
     renderHotbar(); renderSnaps();
   }
   // run clock for everything that moves
-  if (!G.host && V.ph === 'run') { const est = V.t + Math.max(0, Net.now() - V.ts) / 1000; G.clock = Math.abs(G.clock + dt - est) > 0.3 ? est : G.clock + dt + (est - G.clock - dt) * 0.1; }
+  if (!G.host && V.ph === 'run') { const est = V.t + Math.max(0, Net.now() - V.ts) / 1000 - behind; G.clock = Math.abs(G.clock + dt - est) > 0.3 ? est : G.clock + dt + (est - G.clock - dt) * 0.1; }
   else if (G.host) G.clock = G.S.t;
   // teleports from the host
   // (the landing count carries over: the host compares it with the last one it saw, so restarting it at 0 could hide
@@ -3249,7 +3257,8 @@ function playStep(dt) {
 function sendReport() {
   const rep = { x: G.body.x, y: G.body.y, z: G.body.z, my: G.body.my, li: G.body.li, lv: G.body.lv, tp: G.tpSeen };
   if (G.host) { if (!G.S.pl[myUid()]) G.S.pl[myUid()] = newPlayerRec(myName()); hostSense(G.S, G.W, myUid(), rep, Math.max(G.repT, 1 / 120)); }
-  if (G.online) { if (G.host) hostPublish(); else Net.upd(nodeBase()); }
+  // the host sends the run once a picture, as it stands after its last step
+  if (G.online) { if (!G.host) Net.upd(nodeBase(), behind); else if (behind) pubDue = true; else hostPublish(); }
   G.body.my = G.body.y; G.repT = 0;
 }
 function dynFeet() {

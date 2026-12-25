@@ -97,6 +97,16 @@ export default {
       await both(800); a.same(await b.eval(() => __hp.W.code), await a.eval(() => __hp.W.code), 'the code of the last door in the second window'); const h = await a.eval(() => __hp.G.host) ? a : b, g = h === a ? b : a;
       await h.eval(u => { const P = __hp.S.pl[u], me = __hp.G.body; __hp.S.mons = []; Object.assign(P, { st: 2, dx: me.x + 0.8, dy: 0.6, dz: me.z, downs: 1, rv: 0 }); }, g.uid); a.need(await both(1500, () => g.eval(() => __hp.V.pl[__hp.Net.uid].st === 2)), 'the second player does not know they are down');
       await h.page.keyboard.down('e'); const up = await both(5000, () => g.eval(() => __hp.V.pl[__hp.Net.uid].st === 0)); await h.page.keyboard.up('e'); a.check(up, 'held E next to a teammate who is down for five seconds and they are still down'); a.same(await h.eval(() => __hp.S.pl[__hp.Net.uid].revives), 1, 'rescues counted');
+      // one window at 7.5 pictures a second, the guest's and then the host's: the run's clock keeps time in both, walking covers the usual ground and isn't heard as running, and the host never takes the slow player for a cheat and puts them back
+      for (const [slow, who] of [[g, 'guest'], [h, 'host']]) {
+        await slow.eval(() => { const raf = window.requestAnimationFrame.bind(window); window.__slow = 8; window.requestAnimationFrame = fn => { let k = window.__slow; const f = t => --k > 0 ? raf(f) : fn(t); return raf(f); }; });
+        await h.eval(u => { __hp.S.mons = []; const P = __hp.S.pl[u], d = __hp.W.boxes.filter(b => b.k === 'deck').sort((p, q) => (q.x1 - q.x0) - (p.x1 - p.x0))[0], x = d.x0 + 0.8, y = d.y1 + 0.02, z = (d.z0 + d.z1) / 2; Object.assign(P, { x, y, z, has: false, unsup: 0, tp: [P.tp[0] + 1, x, y, z] }); }, slow.uid);
+        await slow.eval(() => __hp.setYaw(-Math.PI / 2, 0)); await both(800);
+        const at = async () => ({ host: await h.eval(() => __hp.S.t), guest: await g.eval(() => __hp.G.clock), x: await slow.eval(() => __hp.G.body.x), tp: await h.eval(u => __hp.S.pl[u].tp[0], slow.uid), ran: await h.eval(u => __hp.S.pl[u].spr || 0, slow.uid) });
+        const near = (v, w, by, text) => a.check(Math.abs(v - w) <= by, `${text}: expected about ${w}, got ${v.toFixed(2)}`), p = await at(); await slow.page.keyboard.down('w'); await both(1500); await slow.page.keyboard.up('w'); const q = await at(); await both(2500); const r = await at();
+        near(r.host - p.host, 4, 0.4, `seconds the run moved on in four seconds with a slow ${who}`); near(r.guest - p.guest, 4, 0.4, `seconds the guest's clock moved on in four seconds with a slow ${who}`);
+        near(q.x - p.x, 5.8, 0.8, `metres walked in a second and a half by a slow ${who}`); a.same(r.tp, p.tp, `times the host put a slow ${who} back`); near(r.ran - p.ran, 0, 0.01, `seconds of running the host heard while a slow ${who} only walked`); await slow.eval(() => { window.__slow = 1; }); await both(300);
+      }
     },
   },
   breaks: [
@@ -121,5 +131,7 @@ export default {
     { name: 'the menu cannot be left', find: "$('resume').onclick = () => closePanels();", put: "$('resume').onclick = () => {};" },
     { name: 'coins are not saved', find: "const saveSave = () => store.set('hushpools:save', JSON.stringify(SAVE));", put: 'const saveSave = () => {};' },
     { name: 'a teammate cannot be pulled out', find: 'if (T2.rv >= 1) {', put: 'if (T2.rv >= 99) {', test: 'online' },
+    { name: 'a slow screen plays in slow motion in a room', find: 'const dt = Math.min(MOST, (now - last) / 1000);', put: 'const dt = Math.min(G.online ? TICK : MOST, (now - last) / 1000);', test: 'online' },
+    { name: 'the steps of one slow picture are all stamped with the same moment', find: 'behind = i < n - 1 ? left : 0;', put: 'behind = 0;', test: 'online' },
   ],
 };

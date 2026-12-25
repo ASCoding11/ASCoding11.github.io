@@ -38,10 +38,13 @@ pose (`newPose`) for every new world, and the last level's materials are let go 
 (`oldMats`), so their shaders aren't made again.
 `__hp.W` is null until the level stands. `G.simT` counts the seconds played, for the speed check.
 
-**A slow screen (December 2026):** alone, one frame moves the game on by up to 0.15 s (`MOST`), in steps of at most 0.05 s
-(`TICK`, `playStep`), so down to 7 frames a second it keeps real time, and at 20 or more nothing differs. In a room it is
-still one step of at most 0.05 s a frame, so below 20 frames a second an online game runs slow, as before: changing that
-changes what the host is sent and judges, which is an owner's decision.
+**A slow screen (December 2026):** alone and in a room, one frame moves the game on by up to 0.15 s (`MOST`), in steps of at
+most 0.05 s (`TICK`, `playStep`), so down to 7 frames a second it keeps real time, and at 20 or more nothing differs. In a
+room, a report sent by a step that isn't the frame's last is stamped with that step's own moment (`behind`: the seconds of
+this frame still to be played), because the host works out speed from the stamps: three steps stamped at once would look
+like a sprint or a cheat. Stamps always rise (`Net.sent`), since the host skips a report no newer than the last. The host
+judges its own player every step too, but sends the run once a frame, after the last step, so its place, clock and stamp
+agree. A slow computer now sends as often as a fast one; what is sent, and what the host does with it, hasn't changed.
 
 **Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
 a game. Online play never pauses.
