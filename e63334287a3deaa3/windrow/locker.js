@@ -324,7 +324,7 @@
   function newHead() { if (headOn) { vm.rake.remove(headOn); headOn = null; } vm.head.visible = !W.rake; if (W.rake) vm.rake.add(headOn = headOf(W.rake, width)); }
   const setW = vm.setRakeWidth; vm.setRakeWidth = (w, gold) => { setW(w, gold); width = w; if (W.rake) newHead(); }; width = WR.rakeWidth(ctx.state);
   function dressHand(h, no) {
-    const m = h.mesh; if (h.x) { m.remove(h.x); h.x = null; } if (!h.g0) { h.g0 = m.geometry; h.m0 = m.material; } if (!no) { m.geometry = h.g0; m.material = h.m0; return; }
+    WR.fillHands(); const m = h.mesh; if (h.x) { m.remove(h.x); h.x = null; } if (!h.g0) { h.g0 = m.geometry; h.m0 = m.material; } if (!no) { m.geometry = h.g0; m.material = h.m0; return; }
     m.geometry = parts(h, h.pose === 'arm' && no > 9); m.material = painted('o' + no, OUTFIT[no].skin); const x = OUTFIT[no].over && OUTFIT[no].over(h); if (x) { h.x = x; m.add(x); }
   }
   function dressBlower(no) { stand(vm.body, no ? body(no, BLOW[no]) : null); stand(vm.pipe, no ? pipeOf(no, BLOW[no]) : null); stand(vm.tip, no ? tipOf(no, BLOW[no]) : null); const c = lin(no && BLOW[no].air || '#ffffff'); vm.streaks.forEach(s => s.m.material.color.copy(c)); vm.air.material.color.copy(c); }

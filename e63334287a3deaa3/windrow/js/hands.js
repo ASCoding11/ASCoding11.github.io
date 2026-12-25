@@ -82,15 +82,24 @@
     return badge(P, 0.002, 0.026, skin(P, u, function (x, y, z, nx, ny, nz) { return z > 0.060 ? [CC, LAY.cloth] : dipped(Math.max(x < -0.050 ? step(-0.026, -0.034, z) : step(-0.070, -0.078, z), step(-0.10, -0.45, ny))); }));
   }
   var MADE = {}, SKIN = {}, HANDS = WR.HANDS = [];   // (HANDS: every glove and sleeve made, for locker.js, which dresses them)
+  /* The gloves take a while to shape and are only seen in play, so hand() gives out a mesh with an empty geometry and
+     leaves a job here that fills it (empty, but with every attribute a glove has, so the shaders built under the title are
+     the ones used in play). game.js does them one at a time once the title is up, and whatever is left when
+     play starts; anything that reads a glove's shape (locker.js) calls WR.fillHands() first. one: just the next job.
+     Says whether any are left. Once all are done, a new kind of glove is shaped at once (`late`). */
+  var JOBS = [], late = false;
+  WR.fillHands = function (one) { while (JOBS.length) { JOBS.shift()(); if (one) break; } late = !JOBS.length; return !late; };
   function worn(mesh, pose, side) { HANDS.push({ mesh: mesh, pose: pose, side: side }); return mesh; }
-  function hand(pose, side, mat) {
-    var g = MADE[pose + side], k, t; if (!g) {
-      var o = SKIN[pose] || (SKIN[pose] = (pose === 'grip' ? gripGeo : openGeo)(WR.fine ? 0.0042 : 0.0072)), b = new Builder(), w = pose === 'grip' ? [0.086, 0.0112] : [0.060, 0.0004]; b.raw(o.p, o.n, o.c, o.u, o.l);
+  function shape(g, pose, side) {
+      var k, t, o = SKIN[pose] || (SKIN[pose] = (pose === 'grip' ? gripGeo : openGeo)(WR.fine ? 0.0042 : 0.0072)), b = new Builder(), w = pose === 'grip' ? [0.086, 0.0112] : [0.060, 0.0004]; b.raw(o.p, o.n, o.c, o.u, o.l);
       b.as('cloth'); for (var RN = WR.fine ? 26 : 14, RB = WR.fine ? 0.0056 : 0.0078, k = 0; k < RN; k++) { var a = k / RN * 6.2832; b.rod(Math.cos(a) * 0.0355, w[1] + Math.sin(a) * 0.0345, w[0], Math.cos(a) * 0.0345, w[1] + Math.sin(a) * 0.0335, w[0] + 0.046, RB, RB, k % 2 ? CC : CK, 5); }   // the ribs of the cuff, and the rolled edge it starts with
       for (var ring = [], n = WR.fine ? 28 : 12, k = 0; k <= n; k++) { a = k / n * 6.2832; ring.push([Math.cos(a) * 0.0362, w[1] + Math.sin(a) * 0.0352, w[0]]); } b.pipe(ring, 0.0066, CC, WR.fine ? 8 : 5).as();
       if (side < 0) for (k = 0; k < b.p.length; k += 9) { [b.p, b.n].forEach(function (a) { a[k] = -a[k]; a[k + 3] = -a[k + 3]; a[k + 6] = -a[k + 6]; for (var i = 3; i < 6; i++) { t = a[k + i]; a[k + i] = a[k + i + 3]; a[k + i + 3] = t; } }); for (var i = 3; i < 6; i++) { t = b.c[k + i]; b.c[k + i] = b.c[k + i + 3]; b.c[k + i + 3] = t; } var q = k / 9 * 6; for (i = 2; i < 4; i++) { t = b.u[q + i]; b.u[q + i] = b.u[q + i + 2]; b.u[q + i + 2] = t; } }
-      g = MADE[pose + side] = b.geometry();
-    }
+      var made = b.geometry(), name; for (name in made.attributes) g.setAttribute(name, made.attributes[name]);
+      g.boundingBox = g.boundingSphere = null;
+  }
+  function hand(pose, side, mat) {
+    var g = MADE[pose + side]; if (!g) { g = MADE[pose + side] = new Builder().geometry(); JOBS.push(function () { shape(g, pose, side); }); if (late) WR.fillHands(); }
     return worn(new THREE.Mesh(g, mat || HM), pose, side);
   }
   // a tube along +z, from z to z + len

@@ -81,6 +81,8 @@
 
   /* ---------- scene ---------- */
   var canvas = $('view'), renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, powerPreference: 'high-performance' });
+  // asking whether each shader built waits for the graphics driver: only worth it while working on the game
+  renderer.debug.checkShaderErrors = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   renderer.autoClear = false; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   // colours are authored as screen colours and lit in linear light; bright things roll off instead of clipping
   renderer.outputEncoding = THREE.sRGBEncoding; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = PLAN.look.exposure;
@@ -598,7 +600,7 @@
     showOv(); Au.click(); if (!ov.length) resume();
   }
   function pause() { if (!playing()) return; open('pause'); }
-  function resume() { ov.length = 0; inGame = true; showOv(); Au.init(); lock(); last = performance.now(); hudStatic(); acDirty = bagDirty = true; hudT = 0;
+  function resume() { WR.fillHands(); ov.length = 0; inGame = true; showOv(); Au.init(); lock(); last = performance.now(); hudStatic(); acDirty = bagDirty = true; hudT = 0;
     if (holdBack) { toast(T('Steady hands is gone: every handful is one click or tap now.') + '<small>' + T('You get its {n} acorns back.', { n: holdBack }) + '</small>', true, 7); holdBack = 0; } }
   $('playBtn').addEventListener('click', function () { world.refreshSigns(openView()); resume(); });
   $('resumeBtn').addEventListener('click', function () { closeTop(); });
@@ -764,7 +766,7 @@
   }
 
   /* ---------- the frame ---------- */
-  var last = performance.now(), frameN = 0, slowT = 0, avgMs = 16, magT = 0, PULLS = WR.CHUTES.filter(function (ch) { return ch.kind === 'chute'; });
+  var resHeld = false, last = performance.now(), frameN = 0, slowT = 0, avgMs = 16, magT = 0, PULLS = WR.CHUTES.filter(function (ch) { return ch.kind === 'chute'; });
   var autoDrive = false;
   function update(dt) {
     if (autoDrive) { p.yaw += dt * 0.9; keys.add('KeyW'); mouseUse = true; }
@@ -786,14 +788,19 @@
   }
   function frame(now) {
     requestAnimationFrame(frame); PAD.poll();
-    var ms = now - last, dt = Math.min(0.05, ms / 1000); last = now; frameN++;
+    var ms = now - last, full = Math.min(0.15, ms / 1000), parts = Math.ceil(full / 0.05 - 1e-6), dt = Math.min(0.05, full); last = now; frameN++;
+    // a menu draws nothing, which autores.js would read as a fast computer: it is told not to judge those frames
+    var still = inGame && !playing(); if (window.AutoRes && still !== resHeld) { resHeld = still; AutoRes.hold(still); }
     if (document.hidden || dt <= 0) return; WR.surf.tick(now / 1000 % 3600);
     if (WR.onFrame) WR.onFrame(dt);   // looks that move (locker.js)
     if (playing()) {
-      update(dt); if (PLAN.animate) PLAN.animate(dt, ctx); draw();
+      // under 20 pictures a second the game is stepped two or three times a picture (never more than 0.05 s at once),
+      // so it runs at the same speed as on a quick computer; below about 7 a second it does slow down
+      for (var s = 0, sdt = full / parts; s < parts && playing(); s++) { update(sdt); if (PLAN.animate) PLAN.animate(sdt, ctx); }
+      draw();
       avgMs += (ms - avgMs) * 0.03;
       // still slow after the resolution has already dropped, and the player never chose: use fewer leaves
-      if (avgMs > 36 && (!window.AutoRes || AutoRes.scale <= 0.5) && !state.set.picked && state.set.q !== 'low') { slowT += dt; if (slowT > 8) { slowT = 0; avgMs = 16; state.set.q = state.set.q === 'high' ? 'medium' : 'low'; applyQuality(); toast(T('Fewer leaves drawn to keep things smooth. You can change this in Settings')); save(); } } else slowT = 0;
+      if (avgMs > 36 && (!window.AutoRes || AutoRes.scale <= 0.5) && !state.set.picked && state.set.q !== 'low') { slowT += full; if (slowT > 8) { slowT = 0; avgMs = 16; state.set.q = state.set.q === 'high' ? 'medium' : 'low'; applyQuality(); toast(T('Fewer leaves drawn to keep things smooth. You can change this in Settings')); save(); } } else slowT = 0;
     } else if (!inGame) {
       if (frameN % 2 === 0) { var tc = PLAN.titleCam;
         if (typeof tc === 'function') tc(now, camera); else { var a = now * tc.speed; camera.position.set(tc.x + Math.sin(a) * tc.sx, tc.y, tc.z + Math.cos(a) * tc.sz); camera.lookAt(tc.at[0], tc.at[1], tc.at[2]); }
@@ -814,7 +821,9 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { world.refreshSigns(openView()); });
   // the title is up: draw the surfaces' pictures and let the driver build the garden's shaders, then start drawing
   var t0 = performance.now();
-  (function wait() { if (WR.surf.more(scene, camera, inGame || performance.now() - t0 > 6000)) requestAnimationFrame(wait); else { last = performance.now(); requestAnimationFrame(frame); } })();
+  (function wait() { if (WR.surf.more(scene, camera, inGame || performance.now() - t0 > 6000)) requestAnimationFrame(wait); else { last = performance.now(); requestAnimationFrame(frame); setTimeout(gloves, 60); } })();
+  // then the gloves, one shape at a time (hands.js)
+  function gloves() { if (WR.fillHands(true)) setTimeout(gloves, 30); }
 
   // for the test scripts only (nothing in the game calls these)
   WR.test = { state: function () { return state; }, p: p, start: function () { resume(); }, hold: function (on) { mouseUse = !!on; }, key: function (c, on) { if (on) keys.add(c); else keys.delete(c); },
