@@ -5407,19 +5407,23 @@ function startReload(e){const w=heldW(e),s=heldItem(e);if(!w||e.reloadT>0||s.n>=
   e.reloadT=wReload(w,s.r);e.rlS=0}
 let dryAt=0;
 function tickWeapon(e,dt){
-  e.cd-=dt;e.switchT-=dt;
+  e.cd-=dt;e.cdt=dt;e.switchT-=dt;
   if(e.reloadT>0){e.reloadT-=dt;if(e.reloadT<=0){e.reloadT=0;const w=heldW(e),s=heldItem(e);if(w){const k=Math.min(w.mag-s.n,e.ammo[w.am]);s.n+=k;e.ammo[w.am]-=k}}}
   if(e.useT>0){const s=e.inv[e.useSlot],H_=s&&HEALS[s.t];if(!H_||e.sel!==e.useSlot){e.useT=0;return}
     e.useT-=dt;if(e.useT<=0){e.useT=0;if(H_.hp)e.hp=Math.min(100,e.hp+H_.hp);if(H_.sh)e.sh=Math.min(100,e.sh+H_.sh);s.n--;if(s.n<=0){e.inv[e.useSlot]=null;selectSlot(e,-1)}if(e===player)lastHud=''}}
 }
 function canHeal(e,H_){return H_.hp?e.hp<100:e.sh<100}
+// Shots come at the pace they have at 60 pictures a second, however many pictures are drawn: the time between two is a
+// whole number of sixtieths (as it always worked out there), and what is left over when a gun gets ready part-way through
+// a picture counts toward the next shot. Without that, holding fire at 30 a second lost an SMG one shot in six.
+const shotGap=w=>Math.ceil(w.rate*60-.01)/60,CD_EPS=.002;
 // fire held: shoot, swing the crowbar or start using a heal
 function useHeld(e){
   const s=heldItem(e),w=heldW(e);
   if(s&&HEALS[s.t]){if(e.useT<=0&&canHeal(e,HEALS[s.t])){e.useT=HEALS[s.t].use;e.useSlot=e.sel}return}
   if(!w){if(e.cd<=0&&e.switchT<=0){if(e===player)playerShoot();e.cd=CROW.rate}return}
   if(s.n<=0){startReload(e);return}
-  if(e.cd<=0&&e.reloadT<=0&&e.switchT<=0){if(e===player)playerShoot();s.n--;e.cd=w.rate}
+  if(e.cd<=CD_EPS&&e.reloadT<=0&&e.switchT<=0){if(e===player)playerShoot();s.n--;e.cd=(e.cd>-(e.cdt||0)?e.cd:0)+shotGap(w)}
 }
 
 /* ---------- movement in the air ---------- */
@@ -5646,6 +5650,15 @@ function updateEdit(dt){
     if((editAimT-=dt)<=0){editAimT=.12;const t=editTarget();editAim=canEdit(t)?t:null}
   }else editAim=null;
 }
+// Jump: a press up to an eighth of a second before the feet touch down still jumps as they do, and one just after walking
+// off an edge still counts (not while sliding down a cliff). Held, it jumps again on landing, as before.
+const JUMP_EARLY=.13,JUMP_LATE=.1;
+// (jumpClock runs every frame, whatever the player is doing, so nothing is left over from before a flight in Creative, a
+// round's end or being down)
+function jumpClock(p,edge,dt){p.jb=p.st!=='ground'||p.dn?0:edge?JUMP_EARLY:Math.max(0,(p.jb||0)-dt);p.jl=p.onGround&&!p.fly&&!p.dn?JUMP_LATE:Math.max(0,(p.jl||0)-dt)}
+function wantsJump(p,now){
+  if(!now&&!(p.jb>0)||!p.onGround&&(!(p.jl>0)||p.slide||p.vel.y>0))return false;
+  p.jb=p.jl=0;return true}
 function moveInput(e){
   const f=fwdOf(e.yaw,0),r=rightOf(e.yaw);
   let fw=(held('forward')?1:0)-(held('back')?1:0),st=(held('right')?1:0)-(held('left')?1:0),mag=1;
@@ -5655,11 +5668,11 @@ function moveInput(e){
 }
 function updatePlayer(dt){
   const p=player;
-  if(!p.alive||!inMatch){hideGhosts();return}
+  if(!p.alive||!inMatch){p.jb=p.jl=0;hideGhosts();return}
   tickWeapon(p,dt);
   const input=!paused&&!lobbyShown&&!bigMap;
   if(input&&fallback){if(held('lookLeft'))p.yaw+=dt*2.2;if(held('lookRight'))p.yaw-=dt*2.2;if(held('lookUp'))p.pitch=clamp(p.pitch+dt*1.6,-1.45,1.45);if(held('lookDown'))p.pitch=clamp(p.pitch-dt*1.6,-1.45,1.45)}
-  const jumpNow=input&&held('jump'),jumpEdge=jumpNow&&!jumpWas;jumpWas=jumpNow;
+  const jumpNow=input&&held('jump'),jumpEdge=jumpNow&&!jumpWas;jumpWas=jumpNow;jumpClock(p,jumpEdge,dt);
   const t=matchT();
   if(GM!=='br'){modePlayer(dt,input,jumpNow,jumpEdge,t);return}   // Creative, Box Fights and Zone Wars (see modePlayer)
   if(p.st==='bus'){busPos(t,p.pos);hideGhosts();if(t>=busLine.tOut||(jumpEdge&&t>=busLine.tIn&&t>0))dropFromBus(p);return}
@@ -5670,7 +5683,7 @@ function updatePlayer(dt){
   const spd=SPEED*(p.useT>0?.45:isADS()?.7:1)*(wading(p)?.72:1);
   const k=Math.min(1,(p.onGround?14:3.2)*dt);
   p.vel.x+=(ix*spd-p.vel.x)*k;p.vel.z+=(iz*spd-p.vel.z)*k;
-  if(jumpNow&&p.onGround){p.vel.y=JUMP;p.onGround=false}
+  if(wantsJump(p,jumpNow)){p.vel.y=JUMP;p.onGround=false}
   moveEntity(p,dt);
   if(input&&mode==='combat'&&firing()&&!editLatch)useHeld(p);
   const s=heldItem(p),w=heldW(p);if(w&&s.n===0&&p.cd<=0&&p.reloadT<=0)startReload(p);
@@ -6516,7 +6529,7 @@ function modePlayer(dt,input,jumpNow,jumpEdge,t){
   if(p.fly){const up=input?(held('jump')?1:0)-(held('flyDown')?1:0):0,k=Math.min(1,10*dt);p.float=true;
     p.vel.x+=(ix*FLY_H-p.vel.x)*k;p.vel.z+=(iz*FLY_H-p.vel.z)*k;p.vel.y+=(up*FLY_V-p.vel.y)*k;if(p.pos.y>FLY_TOP&&p.vel.y>0)p.vel.y=0}
   else{p.float=false;const spd=SPEED*(p.useT>0?.45:isADS()?.7:1)*(wading(p)?.72:1),k=Math.min(1,(p.onGround?14:3.2)*dt);
-    p.vel.x+=(ix*spd-p.vel.x)*k;p.vel.z+=(iz*spd-p.vel.z)*k;if(jumpNow&&p.onGround&&!frozen){p.vel.y=JUMP;p.onGround=false}}
+    p.vel.x+=(ix*spd-p.vel.x)*k;p.vel.z+=(iz*spd-p.vel.z)*k;if(!frozen&&wantsJump(p,jumpNow)){p.vel.y=JUMP;p.onGround=false}}
   moveEntity(p,dt);arenaClamp(p);
   if(!frozen){
     if(input&&mode==='combat'&&firing()&&!editLatch)useHeld(p);   // (a Fire still held from picking tiles doesn't fire until it is let go, as in Classic)

@@ -425,6 +425,17 @@ is, at most 0.65 m), which eases away; the camera follows it, so stairs and kerb
 from the glider, the camera comes in from 7 m to 4 m over about a third of a second (`camAir`) instead of in one
 picture. Shots still go from the camera through the crosshair, so they land where you see it.
 
+**Jump (`wantsJump`):** a press up to 0.13 s before the feet touch down jumps as they do, and one up to 0.1 s after walking
+off an edge still jumps. Not while sliding down a cliff, and never a second jump in the air.
+`jumpClock` runs both times down every frame, before any early return of `updatePlayer`, so no press is left over from a
+flight in Creative, a round's end or being down.
+
+**Fire rate (`shotGap`):** the time between two shots is `WEAP[id].rate` rounded up to a whole sixtieth of a second, which
+is what it always came to at 60 pictures a second, and a gun that gets ready part-way through a picture carries the rest
+over to its next shot (`useHeld`). So every gun fires at the same pace at 24, 30, 45, 60, 120 and 144 pictures a second;
+before, an SMG held down fired 10 shots a second at 30, 12 at 60 and 13.3 at 144. Bots keep their own timing, and what the
+shot target's browser accepts (`acceptHit`) still goes by `rate`.
+
 **Phone screen (December 2026):** on a touch screen Wall, Floor and Ramp are not in the hotbar: `setTouchUI` moves
 `#slotwall`, `#slotfloor` and `#slotramp` into `#touch`, round Place, where Reload, Open and Aim are the rest of the
 time (`#hud.building`). A computer keeps them in the hotbar; their places are under `body.touch`, because a bare
