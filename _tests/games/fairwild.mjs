@@ -69,6 +69,10 @@ export default {
       await t.eval(n => { localStorage['fairwild:round'] = JSON.stringify({ ...n, i: 2, scores: [1, 1] }); }, next); await t.load(true); await t.press('#tResume'); await tee(t); await done(); const T = await t.eval(() => ({ win: __fw.GS.round.tour.win, prize: __fw.GS.endInfo.prize })); t.check(T.win === -1 && T.prize > 0, `we are far ahead of everyone, and the winner is number ${T.win}, the prize ${T.prize} XP`);
       const { played, wins, best } = await saved('tours'); t.same([played, wins, best], [1, 1, 1], 'tournaments played, won, and the best place'); t.same(await saved('round'), null, 'the round to go on with after the last one');
     },
+    'an invite link shows the Join screen, and it stays when the first hole is ready': async t => {
+      await t.eval(() => { location.hash = 'gt-4321'; }); await t.page.reload({ waitUntil: 'load' }); await t.needs(() => window.__fw && __fw.H, 30000, 'no hole behind the menu'); await t.run(300);
+      t.same(await t.eval(() => [['title', 'online'].filter(id => !document.getElementById(id).hidden), document.querySelector('#room').value]), [['online'], '4321'], 'the screen, and the room filled in');
+    },
   },
   online: {
     join: async (t, room) => { await t.press('#tOnline'); await t.page.fill('#name', t.uid.slice(0, 8)); await t.page.fill('#room', room); await t.press('#onGo'); await t.needs(() => !document.querySelector('#onLobby').hidden, 20000, 'could not get into the room: ' + await t.text('#netMsg')); },

@@ -5280,7 +5280,7 @@ function layAhead() { // called once a frame: some milliseconds of the work that
   if (!ms) return;
   const w = wanted(); if (!w || H && H.key === holeKey(w[0], w[1])) { if (!soonest) return; } else if (lay(w[0], w[1]).H && !busy) return;
   const t0 = performance.now(); while (layStep() && performance.now() - t0 < ms);
-  if (soonest && laid(soonest.c, soonest.num)) { const fn = soonest.fn; soonest = null; $('loading').hidden = true; fn(); } else if (!H && laying && laying.H) titleScene();
+  if (soonest && laid(soonest.c, soonest.num)) { const fn = soonest.fn; soonest = null; $('loading').hidden = true; fn(); } else if (!H && laying && laying.H) titleScene(true);
 }
 // do something that needs a hole: at once if it is there, or else behind the loading screen as soon as it is
 function soon(c, num, fn) { if (laid(c, num)) { fn(); return; } soonest = { c, num, fn }; $('loading').hidden = false; }
@@ -6854,14 +6854,14 @@ document.addEventListener('backroom:lang', () => {
 if (ES()) $('swingBtn').setAttribute('aria-label', LT('Swing'));
 
 // ---------- start ----------
-function titleScene() {
+function titleScene(behind) {   // behind: the first hole is laid while a menu is up already
   GS.round = null; // the title circles the green of whatever hole is there: the one you just left, or the one you will play next
   if (!H) buildHole(...wanted()); else buildHole(H.course, H.num);
   setPin(H.pins[0]);
   GS.ball.x = 0; GS.ball.z = 0; GS.ball.y = H.h(0, 0);
   ball.visible = false; peg.visible = false; ring.visible = ringDot.visible = false; aimDots.count = 0; trailGeo.setDrawRange(0, 0);
   GS.titleT = Math.random() * 6; snapCam = true;
-  openTitle();
+  if (!behind || !$('title').hidden) openTitle();   // (someone who has opened another screen by then, or came by an invite, stays there)
 }
 function boot() {
   $('loading').hidden = true;

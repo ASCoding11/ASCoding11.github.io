@@ -281,7 +281,9 @@ one on the screen. `layAhead` (first thing in every frame) does some millisecond
 next (the one picked in the menus, the saved round's, or the next one in the round), and in a round it works only while
 nothing moves, so never during a swing or a ball in the air. `soon(course, hole, fn)` runs `fn` once that hole is ready,
 behind the loading screen if it has to wait; `buildHole` puts it on the screen, and finishes whatever is missing on the
-spot (online matches start that way, so their timing is as it was). The title circles whatever hole is there. Rules for
+spot (online matches start that way, so their timing is as it was). The title circles whatever hole is there.
+When the first hole is ready it only refreshes the title if the title is still up: someone who has opened another screen by
+then, or came by an invite link, stays where they are. Rules for
 new work in a hole: put a `yield` after every few milliseconds, take what it needs from the `H` it is given and never
 from the global `H`, and add what it makes to `H.group`, or `disposeGroup` can't free it.
 - The five tiling pictures (`paintDetail`, `paintGrass`, `paintGrain`, `paintLeaves`, `paintBark`) are painted in three
