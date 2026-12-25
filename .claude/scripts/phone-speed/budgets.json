@@ -1,3 +1,4 @@
 {
+ "longhunt": {"kb":528,"requests":30,"opening":900,"frame":1.24,"calls":156,"tris":322650,"c2d":15,"gradients":2,"uploads":6743,"garbage":57.58,"paused":2,"hidden":0,"timersHidden":11,"memory":197,"grows":8,"restarts":7},
  "updraft": {"kb":634,"requests":33,"opening":508.29,"frame":0.58,"calls":374,"tris":223782,"c2d":15,"gradients":2,"uploads":5000,"garbage":110.54,"paused":2,"hidden":0,"timersHidden":11,"memory":65,"grows":14,"restarts":7}
 }

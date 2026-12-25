@@ -32,7 +32,7 @@
     this.hold -= dmg * (k == null || h.kind === 'ram' && h.force > 20 ? 9 : k);
     if (this.hold > 0) { if (h.tick) this.glow(h); else this.dent(h); return true; }
     this.lose(v0.copy(h.dir).multiplyScalar(h.tick ? 8 : h.kind === 'sprat' ? 10 : 15).add(v1.set(0, h.kind === 'slam' || h.kind === 'dive' || h.kind === 'boil' ? 9 : 5, 0)), h);
-    if (h.kind === 'sprat' || h.tick) { m.stag = .8; m.a.playFull('hit', { fade: .05, speed: 1.1 }); return true; }      // these take the door and leave the man
+    if (h.kind === 'sprat' || h.tick) { m.stag = .8; m.a.struck(h.dir.x, h.dir.z, .8, true); return true; }      // these take the door and leave the man
     return false;
   };
   // a bolt on it: sparks off to the sides, and it leans on him

@@ -57,10 +57,14 @@ If it fails, find what got heavier (`profile.mjs`) and fix that. Only when the n
 
 ## Before and after
 
+Old and new version timed in turns on the same computer, so both met it equally busy. That is why the times before a fix can
+differ from the first numbers below, which were taken with nothing else running.
+
 <!-- fixed -->
 | Game | Playing after (s) | Download (KB) | Frame, busiest (ms) | Work a frame (ms) | Drawing (ms) | Worst freeze (ms) | Memory after 10 min (MB) | after 5 restarts |
 |---|---|---|---|---|---|---|---|---|
-| Updraft | 31.0 → 11.4 | 552 → 573 | 20.8 → 35.7 | 18.6 → 24.5 | 60.4 → 36.6 | 70 → 80 | 108.5 → 49.4 | 86.9 → 46.9 |
+| Long Hunt | 43.7 → 25.0 | 471 → 475 | 72.4 → 57.6 | 31.8 → 31.4 | 350.8 → 232.3 | 105 → 95 | 163.7 → 164.2 | 163.2 → 163.9 |
+| Updraft | 35.4 → 11.4 | 552 → 573 | 30.3 → 35.7 | 26.6 → 24.5 | 73.4 → 36.6 | 72 → 80 | 108.5 → 49.4 | 86.9 → 46.9 |
 <!-- /fixed -->
 
 ## The first numbers

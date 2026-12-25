@@ -1093,7 +1093,7 @@ function showDailyResults(){
     catch(e){ $("shareMsg").textContent = share; }
   };
   $("toPractice").onclick = startPractice;
-  $("toMenu").onclick = () => show("landing");
+  $("toMenu").onclick = () => { practiceChips(); show("landing"); };
 }
 $("dailyGo").onclick = () => { const rec = dailyRec(todayStr()); if (rec && rec.results && rec.results.length >= 5){ solo = null; showDailyResults(); } else startDaily(); };
 $("practiceGo").onclick = startPractice;
@@ -1104,9 +1104,13 @@ $("soloNext").onclick = () => {
   else { solo.i++; nextPractice(); renderSolo(); }
   toProblem();
 };
-$("soloQuit").onclick = () => { if (soloPad) soloPad.destroy(); show("landing"); };
-tierChips($("practiceTiers"), practiceSel, sel => store.set("boxed.practiceTiers", JSON.stringify(sel)));
-topicChips($("practiceTopics"), practiceTop, sel => store.set("boxed.practiceTopics", JSON.stringify(sel)));
+$("soloQuit").onclick = () => { if (soloPad) soloPad.destroy(); practiceChips(); show("landing"); };
+// the menu's buttons for Practice; drawn again on the way back, because the same lists can be changed during Practice
+function practiceChips(){
+  tierChips($("practiceTiers"), practiceSel, sel => store.set("boxed.practiceTiers", JSON.stringify(sel)));
+  topicChips($("practiceTopics"), practiceTop, sel => store.set("boxed.practiceTopics", JSON.stringify(sel)));
+}
+practiceChips();
 
 /* =====================================================================
    LIVE GAME (Firebase). Uses the same Firestore rules as Hype Cycle

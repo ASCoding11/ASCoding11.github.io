@@ -294,7 +294,7 @@
   // compiled for the screen, every shader was made twice, and the buildings' own not until the first one stood in view
   R.early = []; var early = null;
   R.warm = function () {
-    var hidden = [], r = R.renderer; if (!early) { early = new T.Group(); R.early.forEach(function (f) { var o = f(); o.frustumCulled = false; early.add(o); }); } early.position.copy(R.camera.position); early.scale.setScalar(1e-4); R.scene.add(early);
+    var hidden = [], r = R.renderer; if (!early) { early = new T.Group(); R.early.forEach(function (f) { var o = f(); o.frustumCulled = false; if (R.sun.castShadow) o.castShadow = true; early.add(o); }); } early.position.copy(R.camera.position); early.scale.setScalar(1e-4); R.scene.add(early);
     R.scene.traverse(function (o) { if (!o.visible && !o.userData.noWarm) { hidden.push(o); o.visible = true; } });
     try { r.setRenderTarget(R.post.hdr); r.compile(R.scene, R.camera); R.draw(0); } catch (e) { console.warn(e); } r.setRenderTarget(null); hidden.forEach(function (o) { o.visible = false; }); R.scene.remove(early);
   };
