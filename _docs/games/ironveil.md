@@ -87,7 +87,8 @@ to come at it from another side when there is such a way (`round`, two of them i
 weapons on it (`watch`) and come in one by one, every 3 to 5 s. About 1.7 of five now show themselves in those first 2.5 s, and all have
 come after some 20 s, so missions take no longer. A man who was watching needs 0.45 to 0.8 s to fire when you step out, and that shot is as
 poor as any first one. An officer stays back while there is somebody to send. Men the mission itself has sent (`onto`, `climb`, `runTo`) are
-left alone.
+left alone. A mission file may have `press()`: while it says true they all run in as before. Rail Yard has one at the truck, which waits while
+men are about: hanging back let it drive off, so a straight sprint to it on Regular worked 12 times in 12 (`tests/yard.js`; 1 in 12 without the roles, 12 in 30 now).
 
 **Hearing them come, and walls (25 December 2026; test: `tests/heard.js`).** Campaign only. Until then nobody but you made a footstep. Now each
 foot that comes down (`feet()` in `enemy.js`) calls `MO.tread` (`js/flank.js`, numbers in `MO.flank.S`): theirs are heard to 24 m at a run,

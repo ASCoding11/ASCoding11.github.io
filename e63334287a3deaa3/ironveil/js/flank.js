@@ -52,6 +52,7 @@
   /* he cannot see you and is about to run to s.seen, ld metres off. True: he has something else to do (o.face, o.aim, o.crouch) */
   FL.tick = (s, dt, ld, o) => {
     const t = MO.time, x = s.seen.x, z = s.seen.z;
+    const press = MO.missions.current.press; if (press && press()) { if (s.role) FL.drop(s); return false; }      // (press: a place in the mission where nobody hangs back: Rail Yard's truck, which does not leave under fire)
     if (!ready(s) || s.noLosT < N.lost) return false;
     if (s.role && Math.hypot(s.roleX - x, s.roleZ - z) > 6) FL.drop(s);      // (you have been seen somewhere else since)
     if (!s.role) { if (ld > N.reach) return false; s.roleX = x; s.roleZ = z; let n = 0; for (const q of MO.enemies.list) if (ready(q) && !q.los && Math.hypot(q.x - x, q.z - z) < N.reach + 6) n++;
