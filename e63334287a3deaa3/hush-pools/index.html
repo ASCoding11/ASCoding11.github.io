@@ -1286,15 +1286,16 @@ function monMove(m, R, sp, dt) {
   return m.pi >= m.path.length;
 }
 // Actions from a player's browser (throws, pebbles, keypad, rope). Returns '' if done, else why not.
-function hostAct(S, W, u, a) {
+// late: done while there was no host, so the player has moved on since: then how far they are from it now says nothing.
+function hostAct(S, W, u, a, late) {
   const P = S.pl[u]; if (!P || S.ph !== 'run') return 'not running';
   if (P.st !== 0) return 'downed';
-  const near = (x, y, z, r) => Math.hypot(P.x - x, P.z - z) <= r && Math.abs(P.y - y) < 2.5;
+  const far = late ? 60 : 0, near = (x, y, z, r) => Math.hypot(P.x - x, P.z - z) <= r + far && Math.abs(P.y - y) < 2.5 + far;
   if (a.k === 'th') {
     const it = a.it | 0; if (it < 0 || it > 3) return 'bad item';
     if (!(P.inv[it] > 0)) return 'none left';
     const o = a.o, v = a.v; if (!Array.isArray(o) || !Array.isArray(v) || o.length !== 3 || v.length !== 3 || ![...o, ...v].every(Number.isFinite)) return 'bad throw';
-    if (Math.hypot(o[0] - P.x, o[2] - P.z) > 2 || Math.abs(o[1] - P.y) > 3) return 'too far from you';
+    if (Math.hypot(o[0] - P.x, o[2] - P.z) > 2 + far || Math.abs(o[1] - P.y) > 3 + far) return 'too far from you';
     const up = upOf(P.up), vs = Math.hypot(v[0], v[1] - 2.2, v[2]);
     if (vs > throwSpeedOf(up) * 1.05) return 'too fast';
     P.inv[it]--;
@@ -1316,7 +1317,7 @@ function hostAct(S, W, u, a) {
   if (a.k === 'rope') {
     const T2 = S.pl[a.u]; if (!T2 || T2.st !== 2 || T2.ropeT > 0) return 'nobody to pull';
     if (!(P.inv[4] > 0)) return 'no rope';
-    const up = upOf(P.up); if (Math.hypot(T2.dx - P.x, T2.dz - P.z) > ropeRangeOf(up)) return 'out of reach';
+    const up = upOf(P.up); if (Math.hypot(T2.dx - P.x, T2.dz - P.z) > ropeRangeOf(up) + far) return 'out of reach';
     P.inv[4]--; T2.ropeT = TUNING.ropeTime; T2.ropeBy = u; return '';
   }
   return 'unknown';
@@ -2421,7 +2422,7 @@ function takeActs(uid, s) {
   for (const a of list.slice(-12)) {
     if (!a || typeof a !== 'object' || !num(a.i) || a.i <= (S.ack[uid] || 0)) continue;
     S.ack[uid] = a.i; if (a.g !== S.g) continue;
-    hostAct(S, G.W, uid, a);
+    hostAct(S, G.W, uid, a, S.late && a.i <= (S.late[uid] || 0));
   }
 }
 function sendAct(a) {
@@ -2499,11 +2500,11 @@ function onlineTick() {
     G.S = G.lastRS ? stateFromRS(G.V) : newState();
     // What the last host did for each player it says itself (ak): doing that again would throw their pebbles twice, and what came
     // after it is still to do. A host on an old page doesn't say; then everything so far counts as done.
-    G.S.ack = {}; const did = u => G.lastRS && G.V.pl[u] && G.V.pl[u].ak >= 0 ? G.V.pl[u].ak : -1;
-    for (const [k, o] of G.others) { const l = json(o.ac); G.S.ack[k] = Math.max(0, did(k)); if (did(k) < 0 && Array.isArray(l)) for (const a of l) if (a && num(a.i)) G.S.ack[k] = Math.max(G.S.ack[k], a.i); o.acSeen = ''; }
+    G.S.ack = {}; G.S.late = {}; const did = u => G.lastRS && G.V.pl[u] && G.V.pl[u].ak >= 0 ? G.V.pl[u].ak : -1;
+    for (const [k, o] of G.others) { const l = json(o.ac); G.S.ack[k] = Math.max(0, did(k)); if (Array.isArray(l)) for (const a of l) if (a && num(a.i)) G.S.late[k] = Math.max(G.S.late[k] || 0, a.i); if (did(k) < 0) G.S.ack[k] = G.S.late[k] || 0; o.acSeen = ''; }
     if (!G.S.pl[myUid()]) { G.S.pl[myUid()] = newPlayerRec(myName()); }
     G.S.ack[myUid()] = G.ai;
-    if (did(myUid()) >= 0) for (const a of G.acts) if (a.i > did(myUid()) && a.g === G.S.g) hostAct(G.S, G.W, myUid(), a);
+    if (did(myUid()) >= 0) for (const a of G.acts) if (a.i > did(myUid()) && a.g === G.S.g) hostAct(G.S, G.W, myUid(), a, true);
     G.V = G.S; G.hostUid = myUid();
   } else if (want !== myUid()) {
     if (G.host) { G.host = false; Net.upd({ rs: null, he: 0 }); }

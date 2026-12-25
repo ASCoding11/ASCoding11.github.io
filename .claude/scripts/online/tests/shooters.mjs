@@ -60,7 +60,8 @@ for (const game of ['blockstorm', 'sky-duel', 'drop-zone', 'chromaflage', 'hush-
 });
 test('hush-pools: what somebody threw while the host was gone still counts, and only once', { game: 'hush-pools', players: 3 }, async ({ ps, ok }) => {
   const [a, b, c] = ps; await begin(ps); await sleep(3000); const has = p => p.eval(u => __hp.V.pl[u] && __hp.V.pl[u].inv[0], c.uid), was = await has(c), toss = () => c.eval(() => { __hp.sel(0); __hp.useItem(); });
-  await toss(); ok(await until(async () => await has(b) === was - 1, 4000), 'the first one did not count'); await sleep(500); a.line.cut(); await sleep(1500); await toss();
+  await toss(); ok(await until(async () => await has(b) === was - 1, 4000), 'the first one did not count'); await sleep(500); a.line.cut(); await sleep(1500); await toss(); await sleep(300);
+  await c.eval(() => { const p = __hp.G.body; __hp.tp(p.x + 3.5, p.y, p.z); });   // and moves on
   ok(await until(async () => { for (const p of [b, c]) if ((await look(p)).host) return p; return null; }, 20000), 'nobody took over'); let n; ok(await until(async () => { n = [await has(b), await has(c)]; return n.every(x => x === was - 2); }, 5000), `pebbles left: ${n}, and it was ${was} before two throws`);
 });
 for (const game of ['chromaflage', 'hush-pools']) test(`${game}: somebody else loses the signal for 25 seconds and does not take the round over`, { game, players: 3 }, async ({ ps, ok }) => {
