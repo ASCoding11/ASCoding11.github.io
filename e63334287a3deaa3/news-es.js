@@ -7,6 +7,12 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Showdown: every card can be read at the showdown": "Showdown: todas las cartas se leen al mostrarlas",
+    "Showdown": "Showdown",
+    "Cards at the top of the table no longer hide behind the name plates.": "Las cartas de arriba de la mesa ya no quedan detrás de los nombres.",
+    "On phones the coach is a slim strip that stays off your cards.": "En el móvil, el entrenador es una franja fina que no tapa tus cartas.",
+    "Every game, one tap from the Games page": "Todos los juegos, a un toque de la página Games",
+    "The Games page in the menu has a See every game button now, so the daily puzzles, word games and number games are one tap away. Searching there for a game it doesn't list no longer leaves you stuck.": "La página Games del menú tiene ahora un botón See every game, así que los puzles diarios y los juegos de palabras y números están a un toque. Buscar allí un juego que no aparece ya no te deja sin salida.",
     "Tower Defense: see what a tower does before you buy": "Tower Defense: ve qué hace una torre antes de comprarla",
     "Tower Defense": "Tower Defense",
     "On a phone, tap a tower to see its name and what it hits before you spend any gold.": "En el móvil, toca una torre para ver su nombre y a qué ataca antes de gastar oro.",

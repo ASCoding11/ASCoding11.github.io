@@ -117,6 +117,13 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.188.36', title: 'Showdown: every card can be read at the showdown', kind: 'fix',
+     tags: ['Showdown'], items: [
+      'Cards at the top of the table no longer hide behind the name plates.',
+      'On phones the coach is a slim strip that stays off your cards.']},
+    {date: '2026-12-24', version: '2.188.35', title: 'Every game, one tap from the Games page', kind: 'fix',
+     items: [
+      'The Games page in the menu has a See every game button now, so the daily puzzles, word games and number games are one tap away. Searching there for a game it doesn\'t list no longer leaves you stuck.']},
     {date: '2026-12-24', version: '2.188.34', title: 'Tower Defense: see what a tower does before you buy', kind: 'fix',
      tags: ['Tower Defense'], items: [
       'On a phone, tap a tower to see its name and what it hits before you spend any gold.',
