@@ -11,4 +11,5 @@ await ev(() => { RP.HUD.openWheel(RP.G.player); }); await see('what you carry');
 await ev(() => { RP.Phone.open(); }); await p.waitForTimeout(600); await see('the phone on foot'); await ev(() => RP.Phone.close());
 await ev(() => { if (RP.Police && RP.Police.set) RP.Police.set(2); __RP__.sim(20); }); await see('the patrol after you');
 await ev(async () => { const m = RP.Helis.AT[0]; await __RP__.go(m[0] + 2, m[1], m[2]); __RP__.sim(60); const v = RP.Vehicles.list.find(v => v.ty.air); RP.Vehicles.enter(RP.G.player, v); v.spool = 1; __RP__.sim(20); }); await see('in the helicopter');
+await ev(() => { RP.Vehicles.exit(RP.G.player); __RP__.sim(30); RP.Game.pause(true); document.getElementById('pPhoto').click(); }); await see('taking a picture');
 ok('every button can be reached (' + bad + ' can not)', !bad);

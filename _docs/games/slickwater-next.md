@@ -47,20 +47,19 @@ Run in a real browser since (25 December), all pass unless it says otherwise:
   places-check, play-check, railcut-check, railing-check, ramps-check, reach-check, rhythm-check, riders, river-check,
   roof-check, roofdoor-check, roofs, roofs-check, rooms-auction, rooms-bank, rooms-cellar, rooms-chromediner,
   rooms-church, rooms-clock, rooms-clockhotel, rooms-concourse, rooms-cost, rooms-counter, rooms-daisys, rooms-flat,
-  rooms-gallery, rooms-home, rooms-jewel, rooms-longshelf, rooms-map, rooms-monarch, rooms-nine, rooms-rob,
-  schools-check, stuck-check, switch-check, thumb-check, thumb-fights, tight-check, transit, window-check,
-  yards-check.
+  rooms-gallery, rooms-home, rooms-jewel, rooms-longshelf, rooms-map, rooms-monarch, rooms-nine, rooms-office,
+  rooms-penthouse, rooms-pier, rooms-quiet, rooms-rob, rooms-seaport, rooms-shops, rooms-shut, rooms-sit,
+  rooms-stacks, rooms-station, rooms-subway, rooms-tower, rooms-up, rooms-upstairs, saddle-check, schools-check,
+  shore-check, stuck-check, switch-check, thumb-check, thumb-fights, tight-check, transit, window-check, yards-check.
 - Not compared since: street-check, rooms-doors, rooms-fronts, boards-check, doubles-check, friends-check, corners-check, cover-check, crowd-stays, cars-nudge, cans, blind-check.
 
 Not run yet when this was written (strike out what the pull request says has passed since):
 
 landmarks-local mission-fights outings-check panes-check plazas-check police-play rooftops-check rooms-clear
-rooms-corner rooms-office rooms-penthouse rooms-pier rooms-quiet rooms-seaport rooms-shops rooms-shut rooms-sit
-rooms-stacks rooms-station rooms-subway rooms-tower rooms-up rooms-upstairs saddle-check scars-check shapes-check
-shore-check sights-check slab-check slips-check spots-check spots-play stand stops story-cards stranger-park
-street-shot swim-check switchyard-check tables-check terminal-check terminal-drive through-check traffic-play trunks
-trunks-check under-check units view-check villages-escape villages-garden villages-greens walk-check wayout-check
-wedding-check weigh
+rooms-corner scars-check shapes-check sights-check slab-check slips-check spots-check spots-play stand stops
+story-cards stranger-park street-shot swim-check switchyard-check tables-check terminal-check terminal-drive
+through-check traffic-play trunks trunks-check under-check units view-check villages-escape villages-garden
+villages-greens walk-check wayout-check wedding-check weigh
 
 Plain-node tests (run with `node`, not through `tests/play.js`): list-check, cars-rows, flat-check, roads-check, bump-check,
 cabs-check, story-check, traffic-check. Also outside the 210 and not run: cars-check, streets-check, shops-check, rooms-check,
@@ -109,6 +108,10 @@ buttons nobody needs in a talk step aside for the answers.
 A phone with a notch: `NOTCH=50,50,21,0` (left, right, bottom, top) with W=812 H=325 (the tightest), `NOTCH=59,59,21,0` with W=852 H=343, upright `NOTCH=0,0,34,59` with W=393 H=852. The size rules in
 `game.css` count the whole screen, so `spared()` in `js/main.js` moves every one of them by what the notch and the home bar take, and keeps those four numbers in `RP.notch` (the arrow to the goal keeps
 off them, `js/hud.js`). Write a rule as if there were no notch, and put `env(safe-area-inset-...)` into places and heights as before. `tests/screens/notch.js` checks both.
+
+Fingers: nearly every test presses with `click()`, which goes through whatever lies on top. That hid two dead things on every touch screen until 25 December 2026: the phone in the game (it opened and nothing on it
+answered) and the radio's button, both under `#touch`, the full-screen layer for the thumbs. So anything new that has to be tapped in play must lie above `#touch` (z-index 12) or be looked for in `js/input.js` (as the radio is:
+a drag from it steers, a tap changes the station). `tests/screens/reach.js` and `menus.js` look for any visible button that something lies over (`reach-in.js`); `screens/tel.js` and `screens/radio.js` use real fingers.
 
 Without one, as it was done here: `tools/lead/nobrowser/run.sh` (read its top). `playwright/` there is a stand-in that loads the
 page in Node with jsdom, a canvas package and headless `gl`, so tests run the real game code without drawing; `GL=1` draws the 3D

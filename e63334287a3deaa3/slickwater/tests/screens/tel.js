@@ -3,7 +3,7 @@ await ev(async () => { await __RP__.start('new'); if (RP.Run.cur) RP.Run.quit();
 const mid = (s, n) => ev(([s, n]) => { const e = [...document.querySelectorAll(s)].filter(e => e.offsetWidth)[n || 0]; if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }, [s, n]);
 const st = () => ev(() => { __RP__.step(3); return { up: RP.Phone.up, page: RP.Phone.page, cam: document.body.classList.contains('shooting'), map: document.body.classList.contains('inmenu') }; });
 const tap = async (s, n) => { const a = await mid(s, n); if (!a) return false; await p.touchscreen.tap(a.x, a.y); await p.waitForTimeout(450); return true; };
-await tap('#tTel'); await p.waitForTimeout(500); ok('the phone button opens it', (await st()).up);
+await tap('#tTel'); await p.waitForTimeout(500); ok('the phone button opens it', (await st()).up); await shot('home');
 const N = await ev(() => document.querySelectorAll('#tel button.app').length), seen = [];
 for (let i = 0; i < N; i++) {
   if (!(await st()).up) { await tap('#tTel'); await p.waitForTimeout(500); }
@@ -17,6 +17,6 @@ log(JSON.stringify(seen));
 // a long list goes up with the finger
 if (!(await st()).up) { await tap('#tTel'); await p.waitForTimeout(500); } await ev(() => { RP.Phone.close(); __RP__.step(2); RP.Phone.open('gear'); __RP__.step(4); }); await p.waitForTimeout(500);
 const L = () => ev(() => { const l = document.querySelector('#tel .list'), r = l.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, top: l.scrollTop, more: l.scrollHeight - l.clientHeight }; }), a = await L(), c = await p.context().newCDPSession(p);
-await c.send('Input.synthesizeScrollGesture', { x: a.x, y: a.y, yDistance: -90, gestureSourceType: 'touch', speed: 400 }).catch(e => log(String(e).slice(0, 80))); await p.waitForTimeout(300); const b = await L(); log(JSON.stringify([a, b])); ok('a list goes up with the finger', a.more < 5 || b.top > a.top + 5);
+const T = (type, y) => c.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: a.x, y, id: 1 }] }); await T('touchStart', a.y + 40); for (let i = 1; i <= 8; i++) { await T('touchMove', a.y + 40 - i * 12); await p.waitForTimeout(30); } await T('touchEnd'); await p.waitForTimeout(300); const b = await L(); log(JSON.stringify([a, b])); ok('a list goes up with the finger', a.more < 5 || b.top > a.top + 5);
 await tap('#tel [data-b]'); await tap('#tel [data-b]'); ok('Put it away', !(await st()).up);
 await ev(() => { RP.Phone.text('nell', 'Hello'); __RP__.step(3); }); await p.waitForTimeout(400); await shot('ping'); await tap('#ping'); const g = await st(); log(JSON.stringify(g)); ok('a tap on a message that comes in opens it', g.up && !!g.page);
