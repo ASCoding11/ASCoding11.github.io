@@ -367,11 +367,12 @@
       var lv = state.up.nozzle, range = BLOW_R[lv], half = BLOW_H[lv], windOn = false;
       if (using) {
         blowing = true; var dy = Math.max(-0.5, Math.min(0.12, fwd.y)), hl = Math.hypot(fwd.x, fwd.z) || 1, k = Math.sqrt(1 - dy * dy), dx = fwd.x / hl * k, dz = fwd.z / hl * k;
+        var by = dy * 0.5, bl = Math.hypot(dx, by, dz); dx /= bl; by /= bl; dz /= bl; // one long: leaves.blow measures its cone with it, and a shorter one turned every leaf near your feet away
         var ox = p.x + fx2 * 0.35, oz = p.z + fz2 * 0.35, oy = 0.42;
-        if (leaves.blow(ox, oy, oz, dx, dy * 0.5, dz, range, half, BLOW_P[state.up.power], dt) && !state.seen.intro) { state.seen.intro = 1; hudT = 0; }
+        if (leaves.blow(ox, oy, oz, dx, by, dz, range, half, BLOW_P[state.up.power], dt) && !state.seen.intro) { state.seen.intro = 1; hudT = 0; }
         vm.air.visible = true; vm.air.position.set(ox + rx * 0.2, p.y + p.eye - 0.5, oz + rz * 0.2); tmp.set(ox + dx * range, 0.3, oz + dz * range); vm.air.lookAt(tmp);
         var rad = Math.tan(half) * range; vm.air.scale.set(rad, rad * 0.5, range); vm.air.material.opacity = 0.05 + 0.03 * Math.sin(toolT * 40);
-        vm.wind(dt, true, ox + rx * 0.2, 0.5, oz + rz * 0.2, dx, dy * 0.5, dz, range, half); windOn = true;
+        vm.wind(dt, true, ox + rx * 0.2, 0.5, oz + rz * 0.2, dx, by, dz, range, half); windOn = true;
       }
       if (!windOn) vm.wind(dt, false);
       blowAnim += ((using ? 1 : 0) - blowAnim) * Math.min(1, dt * 10);

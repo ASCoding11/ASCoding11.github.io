@@ -86,8 +86,8 @@ export default {
       await t.key('Escape'); await t.press('#pTitle'); const had = await farm(); t.check(had[1] > 0, 'nothing was picked up in the new story'); await story(t, 'main'); t.same(await main(), was, 'the Walled Gardens after another story'); await story(t, 'farm'); t.same(await farm(), had, 'the other story after the Walled Gardens'); await t.load(); t.same([await t.eval(() => WR.test.story()), await farm()], ['farm', had], 'the story that opens from the plain address, and what is in it');
     },
   },
-  known: [{ test: FEET, has: 'the blower moves none of them', bug: 'looking down more than about 19 degrees, at anything nearer than 4.5 m, a new blower moves no leaf at all' }],
   breaks: [
+    { name: 'the blower does nothing near your feet', file: 'js/game.js', find: 'dx /= bl; by /= bl; dz /= bl;', put: '', test: FEET },
     { name: 'the bin pays nothing', file: 'js/game.js', find: 'var amt = pay(units, full ? 1.2 : 1);', put: 'var amt = 0;', test: 'one handful a click, and the bin pays for it' },
     { name: 'holding the button keeps grabbing', file: 'js/game.js', find: 'if (grabQ && grabT <= 0) {', put: 'if ((grabQ || mouseUse) && grabT <= 0) {', test: 'one handful a click, and the bin pays for it' },
     { name: 'the sack is never full', file: 'js/game.js', find: 'room = Math.floor((cap - state.bagFill) / per + 1e-6);', put: 'room = 99;', test: 'a full sack takes no more, and pays a fifth extra' },
