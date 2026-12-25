@@ -189,7 +189,7 @@
    * They hold the same wheel and pedals as the player, in the same cars. `skill` 0..1 is how close to the limit they
    * drive; nothing is ever changed because of where the player is. */
   const LEVELS = [{ n: 'Relaxed', lo: -0.55, hi: -0.08 }, { n: 'Club', lo: -0.10, hi: 0.30 }, { n: 'Fast', lo: 0.35, hi: 0.70 }, { n: 'Expert', lo: 0.78, hi: 1.0 }];
-  const JAM = { near: 16, slow: 6, still: 1, crawl: 3, nose: 0.9, back: 2.4 }; // getting round a parked car: metres, m/s, seconds, m/s, radians, seconds
+  const JAM = { near: 16, slow: 6, still: 1, crawl: 3, nose: 0.9, back: 4, room: 8.5, rev: 3 }; // getting round a parked car: metres, m/s, seconds, m/s, radians, seconds, metres, m/s
   class Driver {
     constructor(car, t, skill, seed, grip) { this.car = car; this.t = t; this.skill = skill; this.rnd = rand(seed); this.prof = profile(car.s, t, grip || 1); this.pace = lerp(0.80, 0.985, skill); this.bias = (this.rnd() - 0.5) * 0.7; this.off = 0; this.want = 0; this.slip = 0; this.err = 0; this.errT = 4 + this.rnd() * 20; this.brave = 0.4 + this.rnd() * 0.6; this.react = 0.12 + this.rnd() * 0.25; this.wait = 0; this.think = this.rnd() * 0.2; this.back = 0; this.passT = 0; car.help = { steer: 1, abs: 1, tc: 1, esc: 1, auto: 1 }; }
     drive(others, go) {
@@ -200,7 +200,7 @@
       this.errT -= DT; if (this.errT < 0) { this.errT = lerp(9, 34, clamp(this.skill, 0, 1)) * (0.6 + this.rnd()); this.err = 1.6 + this.rnd(); this.errK = lerp(0.075, 0.03, clamp(this.skill, 0, 1)) * (0.5 + this.rnd()); } if (this.err > 0) this.err -= DT;
       // ---- slow for whoever is in the way ---- (not only the nearest: in a pack that is often the one alongside)
       this.look = (this.look || 0) - DT; if (this.look < 0) { this.look = 0.03; this.cap = 1e9;
-        for (const o of others) { if (o === c || o.gone) continue; let d = o.dist - c.dist; d = ((d % t.L) + t.L) % t.L; if (d > 120) continue;
+        for (const o of others) { if (o === c || o.gone || (o === this.jam && (c.lat - o.lat) * this.jamSide >= this.wide(o))) continue; let d = o.dist - c.dist; d = ((d % t.L) + t.L) % t.L; if (d > 120) continue;
           // a car nearly stopped counts from further off, and also when it is only the line ahead that goes through it: before a bend that is often across the road from here
           const j = near(c.idx, Math.round(d / t.ds)), slow = this.slow(o, j); if (d > 60 && !slow) continue; if (Math.abs(o.lat - c.lat) > 2.0 && !(slow && Math.abs(o.lat - clamp(t.ln[j] + this.off, -t.hw[j] + 1, t.hw[j] - 1)) < 2.0)) continue;
           const soon = d - 4.8, cl = Math.max(0, c.u - o.u); if (soon < 1.5 + cl * cl / 9 + cl * 0.35) this.cap = Math.min(this.cap, o.u + clamp((soon - 1.2) * 0.8, -3, 4)); } }
@@ -223,17 +223,22 @@
       const e2 = tb - v; ctl.gas = clamp((tar - v) * 0.55 + (tb > v + 1.5 ? 0.9 : 0.35), 0, 1) * (Math.abs(c.v) > 3 ? 0.6 : 1); ctl.brake = e2 < -0.35 ? clamp(-e2 * 0.42, 0.05, lerp(1, this.cap < 1e8 ? 0.7 : 0.25, smooth(0.5, 1, Math.abs(need)))) : 0; if (ctl.brake > 0) ctl.gas = 0; ctl.hb = 0;
       if (go && c.u < JAM.slow && !(this.back > 0)) this.around(others); else if (c.u > JAM.slow) this.jam = null;
       // ---- stuck against something: back out, then have over two seconds to drive on before backing out again ----
-      if (c.u < 1.5 && go) c.stuck += DT; else if (c.u > 4) c.stuck = 0; if (c.stuck > 2.2) { this.back = 1.5; c.stuck = -1.5; } if (this.back > 0) { this.back -= DT; ctl.gas = 0; ctl.brake = 1; ctl.steer = -Math.sign(ang || 1); }
+      if (c.u < 1.5 && go) c.stuck += DT; else if (c.u > 4) c.stuck = 0; const q = this.jam; if (c.stuck > 2.2) { this.back = q ? JAM.back : 1.5; c.stuck = -1.5; }
+      if (this.back > 0 && (this.tail(others) || (q && this.gap(q) > JAM.room))) this.back = 0; // behind a standing car it backs up for room, not for a time: uphill the time ran out after a metre
+      if (this.back > 0) { this.back -= DT; ctl.gas = 0; ctl.brake = q && c.u < -JAM.rev ? 0 : 1; ctl.steer = -Math.sign(ang || 1); }
     }
     gap(o) { const L = this.t.L; let d = (o.dist - this.car.dist) % L; if (d < 0) d += L; return d > L / 2 ? d - L : d; } // metres ahead (or behind, below 0) along the road
+    wide(o) { return (this.car.s.tk + o.s.tk) / 2 + 0.34; } // metres between the middles of two cars side by side and just not touching
+    // somebody close behind, or coming up fast enough to be there before this car has stopped
+    tail(others) { const c = this.car; return others.some((o) => { if (o === c || o === this.jam || o.gone || Math.abs(o.lat - c.lat) > 2.2) return false; const e = this.gap(o); return e < 0 && e > -5.6 - Math.max(0, o.u - c.u) * 0.7; }); }
     /* A car standing still close ahead. Bending the line is no use from a few metres behind it, and a queue of rivals used to wait there for good.
      * So: pick a side and keep it, turn the nose out and crawl round by the cars' real widths; hold straight while somebody is alongside there;
      * and when it is too close to turn, back up, but only with nobody behind. */
     around(others) {
-      const c = this.car, t = this.t, ctl = c.ctl, half = (o) => (c.s.tk + o.s.tk) / 2; let q = null, d = JAM.near;
+      const c = this.car, t = this.t, ctl = c.ctl, half = (o) => this.wide(o) - 0.34; let q = null, d = JAM.near;
       for (const o of others) { if (o === c || o.gone || !(o.still > JAM.still) || Math.abs(o.lat - c.lat) > half(o) + 1) continue; const e = this.gap(o); if (e > 0 && e < d) { q = o; d = e; } }
       if (!q) { this.jam = null; return; }
-      const clear = half(q) + 0.34; // side by side and just not touching
+      const clear = this.wide(q);
       if (this.jam !== q) { const hw = t.hw[c.idx], g = c.lat - q.lat, sg = Math.sign(g) || 1; this.jam = q; this.jamSide = Math.abs(g) > 0.4 && hw - sg * q.lat > clear + 1 ? sg : q.lat > 0 ? -1 : 1; } // the side it is on already if there is road there, else the wider one
       const sd = this.jamSide, g = (c.lat - q.lat) * sd; this.side = sd; this.passT = 1; this.want = this.off = q.lat + sd * Math.max(clear + 0.5, Math.min(g, 3)) - t.ln[c.idx];
       if (g >= clear) return; // past its corner: the usual steering takes it from here
