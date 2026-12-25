@@ -2005,7 +2005,7 @@ function finishRun(total){
 }
 function showAllDone(){
   sfx('finish');cheerFx(me.x,me.y+2,me.z,100);
-  showResults('All 25 cleared!',golds()+' gold medals so far. Try a full run: every level on one clock.','★ '+totalStars()+' / 75',[], 'levels');
+  showResults('All 25 cleared!',golds()+(golds()===1?' gold medal':' gold medals')+' so far. Try a full run: every level on one clock.','★ '+totalStars()+' / 75',[], 'levels');
 }
 // After a fall or a hazard: back to the start of the level a moment later.
 function onDeath(){
