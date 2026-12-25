@@ -101,6 +101,23 @@ test('odd-one-out: the only prop drops for 6 seconds and the round goes on; pres
   const [a, b] = ps; await begin(ps); await sleep(2000); const s = await look(a); b.line.cut(); await sleep(6000); let x = await look(a); ok(x.id === s.id && x.on && x.ph !== 'end', 'the round ended: ' + JSON.stringify(x)); b.line.restore();
   ok(await until(() => agree(ps), 12000), 'not in the same round again: ' + await both(ps)); x = await look(a); ok(x.id === s.id, 'a new round began'); await leaves(b); ok(await until(async () => { const y = await look(a); return !y.on || y.ph === 'end'; }, 11000), 'Ben pressed Leave and the round goes on without him');
 });
+// The hunters report their shots themselves and the host counts them. Nobody counts those fired while the host is gone, until
+// somebody takes over: that page then adds exactly those, its own as well, and none of the ones the last host had counted.
+test('odd-one-out: shots fired while the host is gone count once somebody takes over, and only once', { game: 'odd-one-out', players: 3 }, async ({ ps, ok }) => {
+  const [a, b, c] = ps; await begin(ps);
+  await a.eval(([h1, h2, p]) => { const H = __ph, rs = H.G.rs; H.setRS({ ...rs, ph: 'hunt', t0: H.Net.now() - 5000, dur: 120000, hu: [h1, h2], pr: [p], set: { ...rs.set, pen: 5 }, hf: {}, el: {}, k: {} }); }, [b.uid, c.uid, a.uid]);
+  const shots = (p, n, w) => p.eval(([u, n, w]) => { const H = __ph, s = [H.G.rs.id, u + ':' + n, w, H.Net.j].join('|'); H.G.hdStr = s; H.Net.upd({ hd: s }); }, [a.uid, n, w]);
+  // damage taken: the prop's by hits, each hunter's by wrong shots (5 of their 100 each)
+  const lost = p => p.eval(us => { const rs = __ph.G.rs; return rs && rs.ph === 'hunt' ? us.map(u => Math.round((rs.hf[u] || 0) * 1000)).join(' ') : rs && rs.ph; }, [a.uid, b.uid, c.uid]);
+  if (!await until(async () => (await Promise.all([b, c].map(p => p.eval(() => __ph.G.rs.ph)))).every(x => x === 'hunt'), 6000)) throw new Error('the hunt never began');
+  const one = await a.eval(u => 12 / __ph.maxHpOf(u, __ph.G.rs), a.uid), want = (hits, wb, wc) => [hits * one, wb * .05, wc * .05].map(x => Math.round(x * 1000)).join(' ');
+  await shots(b, 1, 1); await shots(c, 0, 2); if (!await until(async () => (await lost(b)) === want(1, 1, 2) && (await lost(c)) === want(1, 1, 2), 6000)) throw new Error('the host did not count: ' + await lost(b) + ', not ' + want(1, 1, 2));
+  await sleep(1000); a.line.stall(); await sleep(1500); await shots(b, 2, 2); await shots(c, 1, 3); let was = '';
+  if (await b.eval(() => __ph.G.host) || await c.eval(() => __ph.G.host)) throw new Error('somebody had already taken over');
+  if (!await until(async () => (await b.eval(() => __ph.G.host)) || (await c.eval(() => __ph.G.host)), 25000)) throw new Error('nobody took over');
+  ok(await until(async () => (was = [await lost(b), await lost(c)].join(' / ')) === [want(3, 2, 3), want(3, 2, 3)].join(' / '), 5000), 'after the change of host: ' + was + ', not ' + want(3, 2, 3));
+  a.line.restore(); ok(await until(async () => (await lost(a)) === want(3, 2, 3) && (await lost(b)) === want(3, 2, 3), 12000), 'not the same once the first host is back: ' + await lost(a) + ' / ' + await lost(b));
+});
 const seatOf = (p, uid) => p.eval(u => { const s = __sd.G.S && __sd.G.S.seats.find(s => s && s.u === u); return s ? { st: s.s + s.t, g: s.g, i: s.i, o: s.o } : null; }, uid);
 test('showdown: the dealer closes the tab, and their empty chair does not hold up the table', { game: 'showdown', players: 3 }, async ({ ps: [a, b, c], ok }) => {
   await begin([a, b, c]); await sleep(1500); const id = (await look(b)).id; await a.leave(); ok(await until(async () => (await look(b)).host, 15000), 'nobody took over dealing');

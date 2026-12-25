@@ -4715,7 +4715,7 @@ function onNode(uid,v){
   // round state from the host
   if(o.rs&&!G.host&&(uid===G.hostUid||!G.hostUid)&&o.rs!==G.rsSeen){
     G.rsSeen=o.rs;let p=null;try{p=JSON.parse(o.rs)}catch(err){}
-    p=sanitizeRS(p);if(p){G.lastRS=p;G.rs=p;applyRS(p);renderLobby()}
+    p=sanitizeRS(p);if(p){G.lastRS=p;G.rs=p;noteHits();applyRS(p);renderLobby()}
   }
   // every position update carries the whole node, so only re-read the hit totals when they actually changed
   if(G.host&&o.hd&&(!prev||prev.hd!==o.hd))hostHits(uid,o.hd);
@@ -4773,19 +4773,32 @@ function onlineTick(){
   if(h!==G.hostUid){G.hostUid=h;if(h===Net.uid)becomeHost();else if(G.host)stopHost();renderLobby()}
   if(G.host)hostTick();
 }
+// what every hunter has reported so far, by player
+function hitsSaid(){
+  const m=new Map();for(const [k,o] of Net.others)if(o.hd)m.set(k,o.hd);
+  if(G.hdStr)m.set(Net.uid,G.hdStr);
+  return m;
+}
+// Remembers what had been reported when a round state came from the host. Once more right after: on arriving, or back
+// after a lost connection, the round state can be read just before the reports it already counts.
+function noteHits(){
+  G.hdAt=hitsSaid();
+  setTimeout(()=>{if(G.mode==='online'&&!G.host&&G.hdAt)G.hdAt=hitsSaid()},0);
+}
 function becomeHost(){
   G.host=true;G.he=G.maxHe+1;G.maxHe=G.he;G.away.clear();
-  // treat every hit already reported as counted, so taking over doesn't count them twice
-  G.hitSeen=new Map();
-  for(const [k,o] of Net.others){if(!o.hd)continue;const f=o.hd.split('|'),t={};for(const p of (f[1]||'').split(',').filter(Boolean)){const q=p.split(':');t[q[0]]=+q[1]||0}G.hitSeen.set(k,{rid:+f[0],t,w:+f[2]||0,s:f[3]})}
-  if(G.hdStr){const f=G.hdStr.split('|'),t={};for(const p of (f[1]||'').split(',').filter(Boolean)){const q=p.split(':');t[q[0]]=+q[1]||0}G.hitSeen.set(Net.uid,{rid:+f[0],t,w:+f[2]||0,s:f[3]})}
+  // Hits the last host can have counted (all that were reported when its last round state came) don't count twice. Those
+  // reported since, while it was already gone, nobody has counted: they do now.
+  G.hitSeen=new Map();const said=hitsSaid();
+  for(const [k,hd] of G.hdAt||said){const f=hd.split('|'),t={};for(const p of (f[1]||'').split(',').filter(Boolean)){const q=p.split(':');t[q[0]]=+q[1]||0}G.hitSeen.set(k,{rid:+f[0],t,w:+f[2]||0,s:f[3]})}
   const base=validRS(G.lastRS)?Object.assign({},G.lastRS):lobbyRS(null,defaultSet());
   if(!G.lastRS)base.map=mapIdx<0?0:mapIdx;
   if(base.ph==='lobby'&&!base.lr){base.lr=1;base.al=base.as||0}   // taking over from a host page from before ready up: its public timer carries on
   if(G.lastRS&&G.rs&&G.rs.id===base.id)feed(LT('You\'re the host now'));
   setRS(base);G.rsDirty=true;
+  for(const [k,hd] of said)hostHits(k,hd);
 }
-function stopHost(){G.host=false;G.he=0;Net.rsStr='';Net.rsKey='';Net.upd({rs:'',he:0})}
+function stopHost(){G.host=false;G.he=0;G.hdAt=hitsSaid();Net.rsStr='';Net.rsKey='';Net.upd({rs:'',he:0})}
 
 // =====================================================================
 //  HUD
@@ -4962,7 +4975,7 @@ function startPractice(kind){
   let hu,pr;
   if(kind==='hunt'){hu=['me'];pr=[];for(let i=0;i<D.props;i++){const id='b'+i;makeEnt({id,name:BOTNAMES[i],color:COLORS[(i+1)%COLORS.length],bot:{kind:'prop'}});pr.push(id)}}
   else{pr=['me'];hu=[];for(let i=0;i<D.hunters;i++){const id='h'+i;makeEnt({id,name:'Hunter '+BOTNAMES[i+4],color:COLORS[(i+3)%COLORS.length],bot:{kind:'hunter'}});hu.push(id)}}
-  G.rid=-1;G.ph='';G.role='free';G.seenEl={};G.hfSeen={};G.hitSeen=new Map();G.rs=null;G.lastPingPos=null;G.lastPingClock=-99;G.tOff=0;
+  G.rid=-1;G.ph='';G.role='free';G.seenEl={};G.hfSeen={};G.hitSeen=new Map();G.hdAt=null;G.rs=null;G.lastPingPos=null;G.lastPingClock=-99;G.tOff=0;
   setRS({id:1,mid:1,rn:1,ph:'hide',t0:now(),dur:set.hide*1000,map:G.pracMap,set,hu,pr,hf:{},el:{},k:{},sc:{},hn:{}});
   enterGame();
 }
@@ -4979,7 +4992,7 @@ async function goOnline(room,isPublic){
   clearEnts();clearFx();loadMap(0);makeMe(Net.uid);
   const sp=MAP.propSpawns[Math.floor(Math.random()*MAP.propSpawns.length)];me.pos.set(sp[0]+rand(-1,1),0,sp[1]+rand(-1,1));
   Object.assign(G,{mode:'online',pmode:null,rs:null,host:false,hostUid:null,he:0,maxHe:0,lastRS:null,rsSeen:'',rid:-1,ph:'',role:'free',seenEl:{},hfSeen:{},paused:false,joinedAt:performance.now(),rsDirty:false,myRd:0});
-  G.hitSeen=new Map();
+  G.hitSeen=new Map();G.hdAt=null;
   try{await Net.join(room,isPublic)}catch(err){G.mode='menu';throw err}
   enterGame();renderLobby();
 }

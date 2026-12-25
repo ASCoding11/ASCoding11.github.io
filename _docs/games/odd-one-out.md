@@ -157,7 +157,9 @@ JSON in `rs` with host number `he`. The host (newest host number, else whoever h
 only once the room's players have loaded) runs the phases (`lobby`, `hide`, `hunt`, `end`, `over`) and works out
 health from the hit totals, checking them loosely (the shooter must be a living hunter, the target a living prop
 within 90 m, and no more hits than the rifle could fire); if it leaves, the next player carries on from the last
-round state it saw and counts the totals it can already see as done. A page picks a host and runs the round only while
+round state it saw. Every page notes which hit totals had been reported when that state came (`noteHits`, `G.hdAt`): the
+new host takes those as counted and counts everything reported since, so shots fired while nobody was host still land,
+once. A page picks a host and runs the round only while
 it is in touch with the database (`Net.inTouch`: something it sent was answered in the last 8 s). Somebody whose phone
 locks, drops or reloads still counts as in the round for 15 s (`gone`, `AWAY_MS`); **Leave** writes `bye: 1` just
 before the entry goes, and that counts at once. A page the browser puts aside and shows again (Back, Forward) reloads,
