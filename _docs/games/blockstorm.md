@@ -53,7 +53,7 @@ place.
 shoves, View shows the scores. The controller never catches the mouse (`G.noLock` is true while it is in use), and the look speed follows the
 game's own sensitivity setting.
 
-**Touch:** on touch screens a move stick (a thumb that lands up to 26 px beside it counts), drag to look, Fire, Jump, Aim, Reload, Swap, Shove, pause and scoreboard
+**Touch:** on touch screens a move stick (a thumb that lands up to 26 px beside it counts; one still on it when a match ends does nothing until it moves on a stick that is showing), drag to look, Fire, Jump, Aim, Reload, Swap, Shove, pause and scoreboard
 buttons, and the gun slots at the top are tap targets; the health, gun and clock readouts move to the top so nothing
 sits under a thumb upright or sideways. The keyboard and mouse controls are the original's. A webdriver-only test
 hook is `window.__bs`.
@@ -102,5 +102,39 @@ set, bot and loadout names stay as they are.
 start screen drops its headline so Quick match is on the first screen, and the result hides the podium and keeps its
 buttons stuck to the bottom of the panel. `setNetMsg()` scrolls its message into view on touch. Ligatures are off for the
 whole page, because Pixelify Sans joins fl and fi into something like an A.
+
+**Speed (December 2026):** made for a slow phone (`.claude/scripts/phone-speed/`). What holds it up, and what must not break:
+
+- *Loading.* The arena is built a few milliseconds at a time: `building()`, `buildWorld()`, `buildCity()`, `buildNav()`
+  and `SKY.finish()` are generators, every `yield` lets the page draw and answer a tap, and `raise()` runs them. On a
+  touch screen the menu comes first (`#menu.wait`, with `load.webp` behind it) and the arena is built behind it; Play,
+  Quick match and joining a room wait for it with `arenaUp()`, which brings the loading screen back. Anything new that
+  needs the arena has to do the same (`ARENA.up`). On a computer the loading screen stays until everything is ready. The
+  random numbers in `buildWorld()` must still be drawn in the same order, or everyone's map changes. Scripts added while
+  the page runs get marked `defer` (the observer above `loadScript()`), so a blocked Firebase or Google sign-in script
+  doesn't make the loading screen say the game didn't arrive. While a match waits (`ARENA.first`), nothing is drawn
+  behind the loading screen and only the pictures of the starting guns are made.
+- *Shade and light.* The shade picture is worked out dot by dot (`shade()` in `skyline.js`). It was hundreds of blurred
+  canvas shadows, four to five seconds on a slow phone.
+- *Shaders* are made ready while the arena is built, and everything is drawn once before it counts as standing
+  (`drawOnce()`: a few things at a time on a picture of 4 dots, asking `fenceSync` whether the graphics chip is done
+  instead of waiting for it). The unseen stand-ins from `FIG.warm()` stay in both scenes, because three.js drops a shader when the last thing using it
+  goes. A fighter's legs have a material of their own (`matL`): sharing one between things that bend and things that
+  don't makes three.js work out the shader again for every mesh of every frame.
+- *Fighters and gun pictures.* `buildNext()` spends a quarter of each frame's time on the other fighters' bodies, nearest
+  first, a part at a time (`model.step()`), then on the guns not in the player's hand. Until its body is whole a fighter
+  is in the match and only its picture is missing, so one who shoots, or whose spawn protection is over, is finished at
+  once: nobody may be hurt by a fighter they can't see. `thumbSrc(def)` gives an `<img data-gun>` an empty picture that fills in
+  when its turn comes; during a match only the guns in `#slots` get theirs, and `soonRun()` makes the first tiers'
+  pictures and shapes while the menu is up.
+- *Every frame.* `frame()` counts up to 0.12 s and plays it in parts of 0.05 s at most, so a slow phone runs at the same
+  speed as any other. Rain falls in the vertex shader (`RAIN`, `buildRain()`). Gun shots and steps are mixed once into a
+  few takes and replayed (`play()`, `TAKES`). The HUD writes to the page only when something changed (`setText`,
+  `setStyle`, `setHTML`). The arena never moves, so `scene.matrixAutoUpdate` is off and `skyline.js` stops working out
+  where its parts are; something new that moves there needs its own group in the scene.
+- *Paused and hidden.* A paused solo match draws once and then nothing: set `LOOP.still = false` when something changes
+  that picture. A hidden page runs a 33 ms timer only while it is in an online match, because everyone in the room plays
+  the match the host's browser runs. Call `hiddenClock()` after every change of `NET.mode`, or a hidden host stops the
+  match for everyone.
 
 **The scoreboard button on a touch screen (December 2026)** is a small bar chart drawn as SVG. It said TAB, a key a phone doesn't have.

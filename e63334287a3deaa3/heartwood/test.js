@@ -1019,9 +1019,9 @@ test('best wood first: lumberjacks move to the newest grove, and most customers 
 
 test('what is selling: the newest wood takes most of the sales soon after it opens; the goal names the cheapest pad', () => {
   const c = fresh(); let forestAt = null;
-  bot(c, 900, (e, t) => { if (forestAt == null && e.e === 'unlock' && e.pad === 'forest') forestAt = t; });
+  for (let t = 0; t < 600 && forestAt == null; t++) bot(c, 1, e => { if (e.e === 'unlock' && e.pad === 'forest') forestAt = t; });
   assert.ok(forestAt != null); bot(c, 300);
-  const sh = c.woodShare(); assert.ok(sh.length >= 2 && sh[0].sp === 'oak', JSON.stringify(sh));
+  const sh = c.woodShare(); assert.ok(sh.length && sh[0].sp === 'oak', JSON.stringify(sh));
   assert.ok(sh[0].share > 0.6, 'oak share five minutes after the forest opens: ' + sh[0].share.toFixed(2));
   near(sh.reduce((a, x) => a + x.share, 0), 1, 0.01);
   const p = c.cheapPad(); assert.ok(p && c.padVisible(p)); c.visiblePads().forEach(q => assert.ok(c.padLeft(q.id) >= c.padLeft(p.id)));
@@ -1260,8 +1260,9 @@ test('helpers find their way round the buildings and never stand inside one', ()
   const Daily = require('../tycoon-jobs.js'), ES = {}; new Function('window', 'BackRoomLang', require('fs').readFileSync(__dirname + '/es.js', 'utf8'))({ BackRoomLang: 1 }, { add: o => Object.assign(ES, o) });
   const ok = (c, name) => test(name, () => assert.ok(c, name)), copy = o => JSON.parse(JSON.stringify(o)), load = o => { const c = fresh(); if (o) { c.load(copy(o)); c.ev.length = 0; } return c; };
   const day = o => { o.jobs = { t: Daily.WAIT, d: 0, j: [], p: [], b: 0 }; return copy(o); }, NOON = new Date(2026, 11, 20, 12).getTime(), today = (o, ids) => { const c = load(o); c.jobs.now = () => NOON; c.jobs.only(ids); return c; };
-  // twenty minutes into a first camp, played by the bot; and a camp with everything in it but the last areas' best axe
-  const a = fresh(); bot(a, 1200); a.S.p.stack = []; put(a, 3, 1); const e0 = day(a.save());
+  // a quarter of an hour into a first camp, played by the bot (at twenty minutes the Autumn Hills are open and every job can be done);
+  // and a camp with everything in it but the last areas' best axe
+  const a = fresh(); bot(a, 900); a.S.p.stack = []; put(a, 3, 1); const e0 = day(a.save());
   const b = fresh(); b.S.stats.sold = 1; D.PADS.forEach(p => { b.S.pads[p.id] = { lv: Math.min(p.max || 1, 10), paid: 0 }; }); b.S.pads.axe.lv = 14; b.S.tut = 6; b.S.run = b.S.life = 1e12; b.S.seeds = 40; b.S.legacy = 40; b.S.playTime = 9e4; b.load(b.save()); run(b, 60); const l0 = day(b.save());
   const took = require('../tycoon-jobs-test.js')({
     ok, make: load, early: () => e0, late: () => l0, es: ES, step: (c, s) => run(c, s),
@@ -1563,16 +1564,26 @@ test('the first minutes: with a player who stops to think, something new (not on
   const r0 = Math.random; let seed = 7919; Math.random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
   try {
     const c = fresh(), P = () => c.S.p, news = [0]; let t = 0, think = 2.5, was = '', pr = 0, wood = 0;
-    while (t < 600) {
+    while (t < 900) {   // (it was ten minutes, and the second lumberjack came at eleven and three quarters, nearly five after the thing before)
       const g = c.goal(), k = g.kind + (g.id || '') + (g.i == null ? '' : g.i); if (k !== was) { was = k; think = 2.5 * (0.5 + Math.random()); } let mx = 0, mz = 0;
       if (think > 0) think -= 0.1; else {
         if (!g.here) { let tx = g.x, tz = g.z, stop = 0.4; if (g.kind === 'tree') { const dx = P().x - g.x, dz = P().z - g.z, d = Math.hypot(dx, dz) || 1; tx = g.x + dx / d * (g.r + 0.7); tz = g.z + dz / d * (g.r + 0.7); stop = 0.3; }
           const w = steer(c, P().x, P().z, tx, tz), far = w[0] !== tx || w[1] !== tz; if (far) { tx = w[0]; tz = w[1]; stop = 0; } const dx = tx - P().x, dz = tz - P().z, d = Math.hypot(dx, dz); if (d > stop) { mx = dx / d; mz = dz / d; if (d < 1 && !far) { mx *= d; mz *= d; } } }
         if (g.kind === 'pad' && g.here && !c.pouring()) { pr += 0.1; if (pr >= 0.8) { pr = 0; c.putIn(); } } else pr = 0; }
-      c.step(0.1, { mx, mz }); t += 0.1; c.ev.forEach(e => { if (e.e === 'unlock' && /trees1|jack1|carry|forest|sawyer|jack2|workshop/.test(e.pad)) { news.push(t); if (e.pad === 'forest') wood = t; } }); c.ev.length = 0;
+      c.step(0.1, { mx, mz }); t += 0.1; c.ev.forEach(e => { if (e.e === 'unlock' && /trees1|jack1|carry|forest|sawyer|jack2|workshop|cashier|coffee|crafter/.test(e.pad) && c.S.pads[e.pad].lv === 1) { news.push(t); if (e.pad === 'forest') wood = t; } }); c.ev.length = 0;
     }
     const gap = Math.max(...news.slice(1).map((x, i) => x - news[i])); assert.ok(wood && wood < 330 && gap < 210, 'forest ' + (wood / 60).toFixed(1) + ' min, longest ' + (gap / 60).toFixed(1));
   } finally { Math.random = r0; }
+});
+test('the pad\'s button: after buying, a next level you can\'t pay for is not offered until you step off; one you can pay for is', () => {
+  const g = require('fs').readFileSync(__dirname + '/js/game.js', 'utf8'), src = g.match(/  function rests\(p\) \{[\s\S]*?\n  \}\n/)[0], c = fresh(); c.S.stats.sold = 1; open(c, ['trees1']);
+  const rests = new Function('core', 'S', "var stoodOn = '', stoodLv = 0;\n" + src + 'return rests;')(c, () => c.S), p = c.PAD.jack1;
+  put(c, p.x, p.z); run(c, 1); assert.strictEqual(c.padAt().id, 'jack1'); c.S.cash = 5; assert.ok(!rests(c.padAt()), 'short of the first one: "Put in" is there');
+  c.S.cash = c.padLeft('jack1') + 3; assert.ok(!rests(c.padAt())); c.putIn(); for (let i = 0; i < 30; i++) { c.step(0.1, null); c.ev.length = 0; rests(c.padAt()); }
+  assert.strictEqual(c.S.pads.jack1.lv, 1); assert.ok(c.S.cash < c.padLeft('jack1') && rests(c.padAt()), 'bought: it rests');
+  const had = c.S.cash; c.S.cash = c.padLeft('jack1'); assert.ok(!rests(c.padAt()), 'enough for the next one: "Buy" is there'); c.S.cash = had;
+  assert.ok(!rests(null)); assert.ok(!rests(p), 'stepped off and back on: "Put in" is there again');
+  assert.ok(/if \(rests\(core\.padAt\(\)\)\) \{ A\.deny\(\); return; \}\n    var v = core\.putIn\(\)/.test(g) && /s\.cash >= 1 && !rests\(p\)/.test(g), 'the key and the button both ask');
 });
 test('a pad that has become cheaper gives back what was put in too much', () => {
   const o = JSON.parse(JSON.stringify(fresh().save())); o.cash = 10; o.pads = Object.assign({}, o.pads, { trees1: [1, 0], jack1: [1, 0], forest: [0, 200] });

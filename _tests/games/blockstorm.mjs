@@ -24,8 +24,11 @@ export default {
   },
   pause: t => (t.touch ? t.press('#tPause') : t.eval(() => document.exitPointerLock())), paused: () => __bs.G.paused && !document.querySelector('#pause').hidden, resume: t => t.press('#btnResume'),
   more: t => t.run(700),
-  restart: async t => { await t.eval(() => { __bs.G.left = 0.2; }); await over(t); await t.fits('the end screen'); await t.press('#btnAgain'); },
-  fresh: () => __bs.G.left > 295 && __bs.G.player.kills === 0 && __bs.G.player.deaths === 0,
+  restart: async t => {   // on a phone a thumb is still on the stick when the match ends, and when the next one starts
+    const thumb = what => t.touch && t.eval(what => { document.querySelector('#tStick').dispatchEvent(new PointerEvent(what, { pointerId: 77, clientX: 90, clientY: 600, bubbles: true })); }, what);
+    await thumb('pointerdown'); await t.eval(() => { __bs.G.left = 0.2; }); await over(t); await thumb('pointermove'); await t.fits('the end screen'); await t.press('#btnAgain'); await t.run(100); await thumb('pointerup');
+  },
+  fresh: () => __bs.G.left > 295 && __bs.G.player.kills === 0 && __bs.G.player.deaths === 0 && Number.isFinite(__bs.G.player.pos.x),
   toSave: async t => { await t.eval(() => { __bs.G.left = 0; }); await over(t); await t.press('#btnMenu'); await t.press('[data-scr=loadouts]'); await t.press('[data-lo="1"]'); await t.press('#loActive'); },
   saves: ['blockstorm_profile'], saved: () => { const p = JSON.parse(localStorage.blockstorm_profile || 'null'); return p && [p.active, p.loadouts.map(l => l.guns), Object.keys(p.owned)]; },
 
@@ -69,6 +72,7 @@ export default {
     { name: 'falling off the map does nothing', find: 'if (c.pos.y < -14)', put: 'if (c.pos.y < -1e9)', test: 'a shove off the edge is a kill' },
     { name: 'a captured flag scores nothing', find: 'CTF.score[c.team]++;', put: '', test: 'three captured flags win for the team' },
     { name: 'the profile is never saved', find: "const saveProfile = () => store.set('profile', profile);", put: 'const saveProfile = () => {};' },
-    { name: 'the pause screen does not stop the game', find: "if (G.state === 'play' && (!G.paused || netActive()))", put: "if (G.state === 'play')", size: 'phone' },
+    { name: 'a thumb left on the stick when a match ends breaks the next one', find: 'if (!R) return;', put: '', size: 'phone' },
+    { name: 'the pause screen does not stop the game', find: "stopped = G.state === 'play' && G.paused && !netActive();", put: 'stopped = false;', size: 'phone' },
   ],
 };

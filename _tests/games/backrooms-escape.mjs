@@ -21,6 +21,12 @@ export default {
   saves: ['bre:best'], saved: () => localStorage['bre:best'],
 
   rules: {
+    'in Spanish every word you meet in a run is Spanish, and EN brings the English back': async t => {
+      await t.eval(() => localStorage.setItem('lang:v1', 'es')); await t.load(true); t.same([await t.text('#playT'), await t.text('#bestL')], ['Entrar', 'Todavía no escapaste en Normal.'], 'the start card');
+      await t.press('#play'); await t.run(200); for (let i = 0; i < 5; i++) { await tape(t, i); const w = [await t.text('#objT'), await t.text('#noteK'), await t.text('#noteP')]; t.check(w[0] === (i < 4 ? `Cintas ${i + 1} / 5` : 'Busca la salida') && w[1] === `Cinta ${i + 1} de 5` && /[áéíóú]/.test(w[2]) && !/ the /.test(w[2]), `tape ${i + 1}: ${w.join(' | ')}`); }
+      await escape(t, 200); t.same([await t.text('#overH'), await t.text('#overBest')], ['Saliste', 'Tu primer escape en Normal.'], 'the results');
+      await t.eval(() => BackRoomLang.set('en')); await t.run(50); t.same([await t.text('#overH'), await t.text('#overBest')], ['You got out', 'Your first escape on Normal.'], 'the results after choosing EN');
+    },
     'the exit opens with the fifth tape, and only a faster escape is a new best': async t => {
       await t.press('#play'); await t.run(200); await door(t); t.same(await t.eval(() => __bre.G.state), 'play', 'at the exit without the tapes'); for (let i = 0; i < 4; i++) await tape(t, i); t.same(await t.text('#objT'), 'Tapes 4 / 5', 'the words after four tapes'); await door(t); t.same(await t.eval(() => __bre.G.state), 'play', 'at the exit with four tapes');
       await escape(t, 200); t.same(await t.eval(() => __bre.G.state), 'won', 'at the exit with all five'); t.same([await t.text('#overH'), await t.text('#sTapes'), await t.text('#sTime')], ['You got out', '5/5', '3:20'], 'the results');
@@ -42,6 +48,7 @@ export default {
     },
   },
   breaks: [
+    { name: 'the Spanish is not loaded', find: '<script src="es.js"></script>', put: '', test: 'in Spanish every word you meet in a run is Spanish, and EN brings the English back' },
     { name: 'the exit opens with four tapes', find: 'if (G.tapes === TAPES) {', put: 'if (G.tapes === TAPES - 1) {', test: 'the exit opens with the fifth tape, and only a faster escape is a new best' },
     { name: 'any escape is a new best', find: 'if (!prev || G.t < prev) {', put: 'if (true) {', test: 'the exit opens with the fifth tape, and only a faster escape is a new best' },
     { name: 'it cannot see', find: 'function entSees() {', put: 'function entSees() { return false;', test: 'it chases you when it sees you, and catches you' },

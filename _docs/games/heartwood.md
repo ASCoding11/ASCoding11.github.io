@@ -19,8 +19,9 @@ north row, meeting along z −12. `world.js` builds the fences from `D.AREAS`, o
 sides of it are open (`test.js` checks the areas tile). Dashed yellow pads on the ground build things: more trees,
 upgrades, helpers, new woods and new areas. Standing on one never takes money by itself. A button appears
 (`#padBtn`, E on a keyboard): "Buy · $60M", or, when you can't pay for it yet, "Put in $16.6M (83%)" with what is
-then still to go; what is in a pad stays in it. Only small change, a level under 5% of your cash, is bought by
-standing still, one after the other for as long as that holds. Pads with more than one level lie off the lines a
+then still to go; what is in a pad stays in it. After buying, when the next level is more than you have, the button
+rests until you step off (`rests` in `game.js`), so a second press can't put all your cash in it. Only small change,
+a level under 5% of your cash, is bought by standing still, one after the other for as long as that holds. Pads with more than one level lie off the lines a
 player walks between the machines, Serve and Cash (`test.js` walks them). Upgrade pads stand in labelled groups
 (`grp` in `data.js`), each on a light plaza with its name painted on the ground below it (YOUR GEAR: Backpack, Axe,
 Boots along the south fence; SHOP: Serving speed, Prices, Bigger sign beside them; CREW: Crew training and Crew
@@ -239,8 +240,11 @@ at the top, so you always see your character.
   (`core.shopSign`); both stay in new camps (`shops` in the save). The longest stretch with nothing bought or
   finished is about 5 minutes of play on any day (it was 12).
 - **The goal pill and the arrow** name the same pad, `core.aim()`: a build, helper or area you can pay for, else an
-  upgrade that costs under 30% of the next of those (or, until a new camp would double sales, is all there is within
-  about four minutes of income), else that next big one. It keeps its word: it stays with one pad until that is
+  upgrade that costs under 7% of the next of those (`SMALL`; or, until a new camp would double sales, is all there is
+  within about four minutes of income), else that next big one. (It was 30% until 25 December 2026. In a new camp the
+  small ones then queued up in front of every build, $5.6K of them between the Oak Forest and the $1.5K workshop. With 7%
+  the test player has the workshop after 9 minutes instead of 12½, the Autumn Hills after 20 instead of over 25, and
+  has sold almost twice as much after 40.) It keeps its word: it stays with one pad until that is
   bought, until you can pay for the other and not for this one, or for half a minute.
 - **One box, two lines.** The goal box (`#goal`) is the goal with a bar that carries its own words ("$4.7T to go"),
   and under it one more line, whichever matters now (`secondLine` in `game.js`): a floor of the Makers' House
@@ -307,7 +311,7 @@ at the top, so you always see your character.
   Extra Hands pass (`crew1`–`crew3`) brings one more, right away, of every kind already hired that can have several
   (lumberjacks per area, carriers, forklift drivers, foremen; `core.extraOf(id)`); single posts (cashier, sawyer,
   carpenter, operators) stay one. Helpers hired above the max in an old save are kept (`load` only clamps to max +
-  `D.EXTRA` = 3). Lumberjacks (3 per area: meadow from $35, forest from $1.2K, hills from $300K, redwoods from $10B,
+  `D.EXTRA` = 3). Lumberjacks (3 per area: meadow from $35, forest from $800, hills from $300K, redwoods from $10B,
   Frost Ridge from $3T, Ember Canyon from $700T) chop the best wood there is and feed the sawmill. Carriers (up to
   4, from $80) take planks to the workshop or the stock shelf by the counter (60 pieces; they wait when it is full).
   A sawyer ($450) and a carpenter ($8K) make their machine 1.5× faster and its output worth 1.5×. The cashier (Oak
