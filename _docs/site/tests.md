@@ -84,6 +84,7 @@ fixed the run says so, and the line comes out.
 - `_tests/boards.test.js`: the shared lists (leaderboards, Aisles, schools, Hot right now, Fastest climbing, and the boards in Shell
   Crackers, Quizstream and Rampline) skip a record they can't read and still show everyone else, and the leaderboards
   keep everyone when thousands play.
+- `_tests/saved-numbers.test.js`: Putterby, Starhop and the football puzzles show a saved number as a number, or 0 if it isn't one.
 - `_tests/visit-counter.test.js`: the visit counter (`analytics/tracker.js`) saves every 30 seconds for the first 2 minutes and every 2
   minutes after, and leaving the page still saves the time up to that moment.
 - `_tests/study-tools.test.js`: Docket and Prompted draw everything in a restored backup as plain text.
