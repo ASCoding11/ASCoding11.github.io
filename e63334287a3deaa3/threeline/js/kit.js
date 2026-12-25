@@ -19,6 +19,7 @@
   K.roof = function (x, z, lo, hi, min) { var l = TL.City.roofs(x, z, 260, lo || 8, hi || 60); for (var i = 0; i < l.length; i++) if (l[i].hx > (min || 4) && l[i].hz > (min || 4)) return l[i]; return l[0]; };
   // a clear bit of that roof (no tank or stair head on it), towards a point
   K.clearOn = function (r, tx, tz, pad) { var best = { x: r.x, z: r.z }, bs = 1e9; pad = pad || .8; for (var i = 0; i < 90; i++) { var x = r.x + M.rnd(-1, 1) * Math.max(.1, r.hx - pad - .4), z = r.z + M.rnd(-1, 1) * Math.max(.1, r.hz - pad - .4), g = W.ground(x, z, r.y + .2, .2).y; if (Math.abs(g - r.y) > .15 || W.blocked(x, r.y + .1, z, pad, 1.7)) continue; var s = tx == null ? Math.hypot(x - r.x, z - r.z) : Math.hypot(x - tx, z - tz); if (s < bs) { bs = s; best = { x: x, z: z }; } } best.y = r.y; return best; };
+  K.onRoof = function (r) { var p = K.clearOn(r); return { x: p.x, y: r.y + 1, z: p.z }; };   // a goal on it: where there is room to stand (the middle of a stepped roof is inside the next storey)
   K.area = function (r, pad) { pad = pad || .8; return { x0: r.x - r.hx + pad, x1: r.x + r.hx - pad, z0: r.z - r.hz + pad, z1: r.z + r.hz - pad, y: r.y, x: r.x, z: r.z }; };
   K.V = function (p, up) { return new V3(p.x, p.y + (up || 0), p.z); };
 
