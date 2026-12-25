@@ -7,6 +7,15 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Small buttons that are easier to hit": "Botones pequeños más fáciles de acertar",
+    "Phones": "Móviles",
+    "Dark Splash: the Menu button takes a tap from just beside it, so pausing works first time.": "Dark Splash: el botón Menu acepta un toque justo al lado, así que pausar funciona a la primera.",
+    "Chromaflage and Stackfall: the bot, round and sand colour buttons are bigger.": "Chromaflage y Stackfall: los botones de bots, rondas y colores de arena son más grandes.",
+    "Putt Putt: the menus by controller too": "Putt Putt: también los menús con el control",
+    "Putt Putt": "Putt Putt",
+    "The hint, How to play and the scorecard name the buttons on your own Xbox, PlayStation or Nintendo controller": "La pista, Cómo se juega y la tarjeta nombran los botones de tu propio control de Xbox, PlayStation o Nintendo",
+    "The menus work with a controller too, and unplugging it pauses": "Los menús también se manejan con el control, y si se desconecta, el juego se pausa",
+    "Keys no longer stick after a Cmd shortcut on a Mac": "Las teclas ya no se quedan pulsadas después de un atajo con Cmd en un Mac",
     "Props vs Hunters: Skip wait is back in reach": "Props vs Hunters: Saltar espera vuelve a verse",
     "Phones": "Móviles",
     "On an upright phone, the hunter's message covered the Skip wait button. Now you can tap it.": "Con el móvil en vertical, el mensaje del cazador tapaba el botón de saltar la espera. Ahora puedes tocarlo.",

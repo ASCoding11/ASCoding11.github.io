@@ -117,6 +117,15 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.212.1', title: 'Small buttons that are easier to hit', kind: 'fix',
+     tags: ['Phones'], items: [
+      'Dark Splash: the Menu button takes a tap from just beside it, so pausing works first time.',
+      'Chromaflage and Stackfall: the bot, round and sand colour buttons are bigger.']},
+    {date: '2026-12-24', version: '2.212', title: 'Putt Putt: the menus by controller too', kind: 'feature',
+     tags: ['Putt Putt'], items: [
+      'The hint, How to play and the scorecard name the buttons on your own Xbox, PlayStation or Nintendo controller',
+      'The menus work with a controller too, and unplugging it pauses',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
     {date: '2026-12-24', version: '2.211.3', title: 'Props vs Hunters: Skip wait is back in reach', kind: 'fix',
      tags: ['Phones'], items: [
       'On an upright phone, the hunter\'s message covered the Skip wait button. Now you can tap it.',
