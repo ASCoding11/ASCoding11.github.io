@@ -2659,12 +2659,11 @@
       'Every quiz race is on the new Quizstream Speedway: two long straights and two turns.',
       'A ready-made question set, Historical Lens, is the first thing on the Quizstream page (class code LENS12).']},
     {date: '2026-12-01', version: '2.21', title: 'New game: Quizstream', kind: 'game',
-     games: ['Quizstream'], img: 'm/thumbs/quizstream.jpg', tags: ['Quizstream', 'Slipstream', 'Class quiz'], items: [
+     games: ['Quizstream'], tags: ['Quizstream', 'Slipstream', 'Class quiz'], items: [
       'Quizstream is Slipstream with your own questions: every right answer makes your boost stronger.',
       'Type in the questions, share one class code, and everyone races with the same set.',
       'A bot drives your car while a question is on screen, so you have time to read.',
-      'A live class board shows who has answered what.',
-      'Open it by typing ascoding11.com/quizstream.']},
+      'A live class board shows who has answered what.']},
     {date: '2026-11-30', version: '2.20', title: 'New game: Halfsky', kind: 'game',
      games: ['Halfsky:halfsky'], img: 'm/thumbs/halfsky.jpg', tags: ['Halfsky', 'Runner', 'Solo'], items: [
       'Halfsky is a new auto-runner where you steer two runners at once: a sun along the floor of the day and a moon upside down along the roof of the night.',
@@ -3508,7 +3507,7 @@
   // lists. Add a folder here when a game is archived.
   var GONE = ' starhop quarry kartwheel abyssal hail-mary top-bins crosslet outline sleight scout-report teamsheet deadline-day' +
     ' crossbar journeyman stat-duel quartets unfurl overland back-four patchwork-tower fourcast flickerwood warmer tidewick' +
-    ' ';
+    ' quizstream ';
   function gamesOf(e) { return Array.isArray(e.games) ? e.games.map(gameOf).filter(function (g) { return g && GONE.indexOf(' ' + g.d + ' ') < 0; }) : []; }
   // Snapshots: plain relative paths inside the Back Room folder only (no scheme, no //, no ..), at most 3.
   var IMG_RE = /^(?:[a-z0-9][a-z0-9_-]*\/)*[a-z0-9][a-z0-9_.-]*\.(?:jpe?g|png|webp)$/i;
