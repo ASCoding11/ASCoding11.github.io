@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Rimshot: know what your baller is good at": "Rimshot: mira en qué destaca tu jugador",
+    "Rimshot": "Rimshot",
+    "Pick a baller and his two best skills show in words, on phones too.": "Elige a un jugador y verás en palabras sus dos mejores habilidades, también en el teléfono.",
+    "On a computer the skill names on the cards are bigger, with a line that says what each one means.": "En una computadora los nombres de las habilidades en las cartas son más grandes, con una línea que explica cada uno.",
+    "On the smallest phones every baller fits on the screen.": "En los teléfonos más pequeños todos los jugadores caben en la pantalla.",
     "Deepword: wrong answers are out": "Deepword: fuera las respuestas equivocadas",
     "Deepword": "Deepword",
     "We read 50,000 of the answers in 2,000 questions and took out what doesn't fit: bays under \"an ocean or a sea\", birds under \"sharp teeth\", plays under \"a novel\" and thousands more.": "Leímos 50 000 respuestas de 2000 preguntas y quitamos lo que no encaja: bahías en «un océano o un mar», aves en «dientes afilados», obras de teatro en «una novela» y miles más.",

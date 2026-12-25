@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.230.33', title: 'Rimshot: know what your baller is good at', kind: 'fix',
+     tags: ['Rimshot'], items: [
+      'Pick a baller and his two best skills show in words, on phones too.',
+      'On a computer the skill names on the cards are bigger, with a line that says what each one means.',
+      'On the smallest phones every baller fits on the screen.']},
     {date: '2026-12-25', version: '2.230.32', title: 'Deepword: wrong answers are out', kind: 'fix',
      tags: ['Deepword'], items: [
       'We read 50,000 of the answers in 2,000 questions and took out what doesn\'t fit: bays under "an ocean or a sea", birds under "sharp teeth", plays under "a novel" and thousands more.',
