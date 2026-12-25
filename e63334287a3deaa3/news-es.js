@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Nearword: every key fits on a sideways phone": "Nearword: todas las teclas caben con el móvil en horizontal",
+    "Nearword": "Nearword",
+    "Played sideways, all three rows of letters are on the screen again.": "En horizontal, las tres filas de letras vuelven a verse en la pantalla.",
+    "Using your phone's own keyboard (the abc key) now keeps the guess box and your last guess in view.": "Si usas el teclado de tu móvil (la tecla abc), la casilla y tu último intento ahora siguen a la vista.",
     "Scribble Live: see the drawing while you type": "Scribble Live: ve el dibujo mientras escribes",
     "Scribble Live": "Scribble Live",
     "The picture, the guess box and Send all stay in view with your phone's keyboard open.": "El dibujo, tu respuesta y Enviar quedan a la vista con el teclado del móvil abierto.",

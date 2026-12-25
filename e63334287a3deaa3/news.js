@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.188.28', title: 'Nearword: every key fits on a sideways phone', kind: 'fix',
+     tags: ['Nearword'], items: [
+      'Played sideways, all three rows of letters are on the screen again.',
+      'Using your phone\'s own keyboard (the abc key) now keeps the guess box and your last guess in view.']},
     {date: '2026-12-24', version: '2.188.27', title: 'Scribble Live: see the drawing while you type', kind: 'fix',
      tags: ['Scribble Live'], items: [
       'The picture, the guess box and Send all stay in view with your phone\'s keyboard open.',
