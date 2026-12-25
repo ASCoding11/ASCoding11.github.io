@@ -1,13 +1,13 @@
 {
  "format": "ascoding-code-map/1",
  "made": "2026-12-25",
- "commit": "ada1d86b0",
+ "commit": "e9cd7eaf2",
  "files": 113,
  "links": 313,
  "places": 202,
  "key": "f36190e966",
- "box": "49b6785a68",
- "rest": "3088c42f78",
+ "box": "45e7785e19",
+ "rest": "dca67c5052",
  "sums": {
   "index.html": "78ef636005",
   "e63334287a3deaa3/index.html": "5cec10a80e",
