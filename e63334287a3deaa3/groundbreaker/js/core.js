@@ -35,14 +35,10 @@
   GB.touch = !!(window.matchMedia && matchMedia('(pointer:coarse)').matches) || /[?&]touch\b/.test(location.search);
   GB.test = /[?&]test\b/.test(location.search);
 
-  // ------------------------------------------------------------------ the save: { v:1, ch: furthest chapter, done: { ch: {t, ...} }, cpc + cp: the story's chapter and save point, where Continue goes, ct: the seconds that took;
-  // at: { ch: save point }: how far one has got in every chapter that is begun and not finished, tm: { ch: the seconds that took } } (0 seconds: not known)
+  // ------------------------------------------------------------------ the save: { v:1, ch: furthest chapter, done: { ch: {t, saved, lost, rises} }, cpc + cp: the chapter in hand and its last save point }
   var GKEY = 'groundbreaker:save';
-  GB.save = { v: 1, ch: 1, done: {}, cpc: 0, cp: 0, ct: 0, at: {}, tm: {} };
+  GB.save = { v: 1, ch: 1, done: {}, cpc: 0, cp: 0 };
   try { var g = JSON.parse(localStorage.getItem(GKEY) || 'null'); if (g && g.v === 1) { for (k in GB.save) if (g[k] != null && typeof g[k] === typeof GB.save[k]) GB.save[k] = g[k]; } } catch (e) {}
-  if (GB.save.cpc && GB.save.cp > (GB.save.at[GB.save.cpc] || 0)) GB.save.at[GB.save.cpc] = GB.save.cp;   // (a save from before `at`)
-  // (in those, Continue went to the furthest chapter whatever was played last, and to the last one when all were done)
-  if (g && g.v === 1 && !g.at) { var s0 = GB.save; if (s0.cpc && s0.cpc < s0.ch && s0.done[s0.ch - 1] && s0.done[s0.ch - 1].t) { s0.cpc = s0.ch; s0.cp = 0; } if (s0.cpc === 5 && !s0.cp && s0.done[5]) s0.cpc = 0; }
   GB.writeSave = function () { try { localStorage.setItem(GKEY, JSON.stringify(GB.save)); } catch (e) {} };
 
   GB.DIFF = { easy: { hurt: 0.55, hp: 0.8, acc: 0.65, react: 1.45 }, normal: { hurt: 1, hp: 1, acc: 1, react: 1 }, hard: { hurt: 1.5, hp: 1.25, acc: 1.3, react: 0.72 } };

@@ -14,7 +14,6 @@ Serve the repo (`python3 -m http.server 8000` from its root), then, from the gam
   from one frame to the next, wind-ups of the Tally that can be told apart. Ten seconds. `PORT=` compares with another copy.
 - `node tests/film.js <folder> [moves or all] [side|front|three|back|game]`: a film strip of each move, to be looked at. Numbers miss an ugly pose.
 - `node tests/words.js`: every spoken line, tip and task at five sizes in both languages, with the buttons that go with it: none may cover another. About a minute.
-- `node tests/saves.js`: the saved place and the best times, by the real menus, in seconds: an older chapter never takes the story's place, a slip loses nothing, and saves from before open as they did.
 - `node tests/camera.js [chapters] [walls|bot]`: she is stood against walls, on roofs and in the air and the view is swung all the way round, then a bot plays; every frame the camera must
   be outside every wall, look into none, have nothing between it and her, and have her in the picture (or not draw her, when it is where her head is). About two minutes.
 - `tests/cost.js` as the steps: draw calls, triangles and script time a step.
