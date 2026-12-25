@@ -1,0 +1,17 @@
+{
+  "kind": "fix",
+  "title": "Stringwatch: the puppets hang from their strings",
+  "tags": ["Stringwatch"],
+  "items": [
+    "Arms and legs swing late and settle when a puppet steps, turns or lunges.",
+    "Vell walks up with his knees pulled by strings, and the Prompter drags himself along arm by arm.",
+    "On the cameras, somebody sometimes plucks a string."
+  ],
+  "es": {
+    "Stringwatch: the puppets hang from their strings": "Stringwatch: las marionetas cuelgan de sus hilos",
+    "Stringwatch": "Stringwatch",
+    "Arms and legs swing late and settle when a puppet steps, turns or lunges.": "Los brazos y las piernas se balancean con retraso y se calman cuando una marioneta da un paso, gira o se abalanza.",
+    "Vell walks up with his knees pulled by strings, and the Prompter drags himself along arm by arm.": "Vell se acerca con las rodillas tiradas por hilos, y el Apuntador se arrastra brazo a brazo.",
+    "On the cameras, somebody sometimes plucks a string.": "En las cámaras, a veces alguien tira de un hilo."
+  }
+}
