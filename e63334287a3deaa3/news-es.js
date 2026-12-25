@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Deepword: 1,300 more everyday answers count": "Deepword: ya cuentan 1300 respuestas normales más",
+    "Deepword": "Deepword",
+    "Another 340 of the biggest questions got the same check: we typed 25,000 normal guesses, then added the fair ones they refused.": "Otras 340 de las preguntas más grandes pasaron la misma revisión: escribimos 25 000 respuestas normales y añadimos las justas que rechazaban.",
+    "New ones include David Beckham for the sports Hall of Fame, Goodfellas for a movie set in New York and Twilight for a book series.": "Entre las nuevas están David Beckham para un Salón de la Fama del deporte, Goodfellas como película ambientada en Nueva York y Twilight como serie de libros.",
+    "A few wrong answers are out, like ketchup as something you sprinkle on food.": "Quitamos algunas respuestas erróneas, como el kétchup como algo que se espolvorea sobre la comida.",
     "Productivity and Web Apps: every project is now listed at the top": "Productividad y Apps web: ahora todos los proyectos aparecen arriba",
     "Click Docket, Prompted, Canvas Wrapped or any other name and the page jumps straight to it, so you no longer have to scroll to find out what is there.": "Haz clic en Docket, Prompted, Canvas Wrapped o cualquier otro nombre y la página salta directo a él, así que ya no tienes que bajar para ver lo que hay.",
     "Tap Play early and it still counts": "Toca Jugar antes de tiempo y cuenta",
