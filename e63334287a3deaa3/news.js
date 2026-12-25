@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.230.46', title: 'Hunch and Fourcast: Unlimited always has a puzzle ready', kind: 'fix',
+     tags: ['Hunch', 'Fourcast'], items: [
+      'Come back to Unlimited after finishing a puzzle and a new one is waiting. Before, the old board came back and no key did anything.']},
     {date: '2026-12-25', version: '2.230.45', title: 'Back Four: Enter does what the button says', kind: 'fix',
      tags: ['Back Four'], items: [
       'On the keyboard, Enter on Deselect no longer sends your four names, and Enter on Submit sends them once.']},

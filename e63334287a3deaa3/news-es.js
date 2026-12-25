@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Hunch and Fourcast: Unlimited always has a puzzle ready": "Hunch y Fourcast: Unlimited siempre tiene un puzle listo",
+    "Come back to Unlimited after finishing a puzzle and a new one is waiting. Before, the old board came back and no key did anything.": "Vuelve a Unlimited después de terminar un puzle y te espera uno nuevo. Antes volvía el tablero viejo y ninguna tecla hacía nada.",
+    "Hunch": "Hunch",
+    "Fourcast": "Fourcast",
     "Back Four: Enter does what the button says": "Back Four: Enter hace lo que dice el botón",
     "On the keyboard, Enter on Deselect no longer sends your four names, and Enter on Submit sends them once.": "Con el teclado, Enter en Deselect ya no envía tus cuatro nombres, y Enter en Submit los envía una sola vez.",
     "Back Four": "Back Four",
