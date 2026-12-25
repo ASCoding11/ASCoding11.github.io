@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Blockstorm: phone controls stay on screen through the scope": "Blockstorm: los controles del móvil siguen a la vista con la mira",
+    "Blockstorm": "Blockstorm",
+    "Aim the sniper on a phone and Fire, Aim, the stick and Pause stay on top of the black scope.": "Apunta con el francotirador en el móvil y Disparar, Apuntar, la palanca y Pausa siguen encima de la mira negra.",
+    "Held sideways, Quick match is on the first screen and Play again is in view after a match.": "En horizontal, Partida rápida está en la primera pantalla y Jugar otra vez queda a la vista tras la partida.",
+    "Capture the flag no longer reads Capture the Aag.": "Capture the flag ya no se lee Capture the Aag.",
+    "Small text is easier to read": "El texto pequeño se lee mejor",
+    "Small grey text is clearer on the games pages, Daily Puzzles and the home page, most of all on winter's light blue background.": "El texto gris pequeño se ve más claro en las páginas de juegos, en los puzles diarios y en la página de inicio, sobre todo con el fondo celeste del invierno.",
     "Stringwatch: light and shutter with two thumbs": "Stringwatch: luz y persiana con dos pulgares",
     "Stringwatch": "Stringwatch",
     "Hold Light with one thumb and slam the shutter with the other. The second tap used to be ignored.": "Mantén Luz con un pulgar y cierra la persiana con el otro. Antes el segundo toque no contaba.",

@@ -117,6 +117,14 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.188.22', title: 'Blockstorm: phone controls stay on screen through the scope', kind: 'fix',
+     tags: ['Blockstorm'], items: [
+      'Aim the sniper on a phone and Fire, Aim, the stick and Pause stay on top of the black scope.',
+      'Held sideways, Quick match is on the first screen and Play again is in view after a match.',
+      'Capture the flag no longer reads Capture the Aag.']},
+    {date: '2026-12-24', version: '2.188.21', title: 'Small text is easier to read', kind: 'fix',
+     items: [
+      'Small grey text is clearer on the games pages, Daily Puzzles and the home page, most of all on winter\'s light blue background.']},
     {date: '2026-12-24', version: '2.188.20', title: 'Stringwatch: light and shutter with two thumbs', kind: 'fix',
      tags: ['Stringwatch'], items: [
       'Hold Light with one thumb and slam the shutter with the other. The second tap used to be ignored.',
