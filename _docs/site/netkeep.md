@@ -19,6 +19,14 @@ Keeps a player in their online room through a bad connection, and tells them whe
   ghosts), puts the entry back whole when it was removed or only bits of it are there, keeps one newest state while there is no connection instead
   of a queue of old positions, and opens a new connection when Firebase has answered nothing for 12 seconds. While there is no connection it starts
   Firebase's tries afresh every 8 seconds at first (they get up to half a minute apart by themselves), so players are back within seconds of the signal.
+- **`hold()` also sends less.** The duels write their whole entry 20 times a second, and most of it is the same as the last time. Of a `me.set()` or
+  `me.update()` only what differs from the entry in Firebase goes out, as one update by path (`{ ts, 's/ball/x': … }`), a part whole where that is shorter.
+  A list item by item too: Firebase hands a list in an update to the others with a number in front of every item, twice as long as it was sent. The entry
+  everybody reads is the same as before. It goes whole after joining, after a lost connection, when it was removed, and when the rules refuse the short form
+  (three refusals with the entry there, and that page stops trying). A match in KB a minute, up from the host and down to the guest, before and after:
+  Glidepuck 725/730 and 227/226, Tank Duel 874/1243 and 219/422, Sumo Duel 1130/1137 and 248/246, Sandspike 1065/1543 and 237/461 (a page also
+  gets its own writes back, which is the rest of what the guest gets). `_tests/netkeep.test.js` writes ten thousand random entries and compares;
+  `tests/duels.mjs` measures a real match and fails above 400 up or 600 down. So a game can go on writing its whole entry; leave out what nobody reads.
 
-What it writes is the entry the game writes itself, so a page still open from before plays on with a new one. A page without this file (it failed to load)
+What it writes comes to the entry the game writes itself, so a page still open from before plays on with a new one. A page without this file (it failed to load)
 falls back to the old line. A new game on Firebase rooms should use it the same way; `tests/shared.mjs` in the [online tests](online-tests.md) covers it.

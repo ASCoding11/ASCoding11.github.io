@@ -19,6 +19,9 @@
  * removal again and puts the whole entry back; it does the same if the old connection is only noticed as dead later on.
  * While there is no connection it keeps just the newest state instead of queueing hundreds of old positions.
  *
+ * hold() also sends less: of an entry the game writes with me.set() or me.update(), only what differs from the one that is
+ * there goes out (diff below). The entry everybody reads is the same as if it had been written whole.
+ *
  * What is written is the same entry the game writes itself, so pages that are still open from before work with it.
  */
 (function (G) {
@@ -86,6 +89,29 @@
   // What every entry has from the moment its player joins. One that lacks something it had is not the player's own any more.
   var CORE = ['n', 'c', 'x', 'z', 'h', 'ts', 'j'];
   var isObj = function (v) { return v !== null && typeof v === 'object'; };
+  // Firebase keeps no empty lists or objects: they are the same as nothing.
+  function none(v) { return v === null || v === undefined || isObj(v) && Object.keys(v).every(function (k) { return none(v[k]); }); }
+  function same(a, b) {
+    if (a === b) return true;
+    if (none(a) || none(b)) return none(a) && none(b);
+    if (!isObj(a) || !isObj(b) || '.sv' in b) return false;      // '.sv': "the time now", which is never the same
+    return Object.keys(a).every(function (k) { return same(a[k], b[k]); }) && Object.keys(b).every(function (k) { return k in a || none(b[k]); });
+  }
+  // What has to be written to turn was into v, by path ({ ts: 5, 'g/p/2': 7 }). all: what v lacks goes too. A list is the same
+  // to Firebase as an object with the keys 0, 1, 2. A part goes whole where that is shorter than its changes one by one.
+  function diff(was, v, all, at, out) {
+    Object.keys(v).forEach(function (k) {
+      var a = was[k], b = v[k], d;
+      if (same(a, b)) return;
+      if (isObj(a) && isObj(b) && !none(b) && !('.sv' in b)) {
+        d = diff(a, b, true, at + k + '/', {});
+        if (JSON.stringify(d).length < JSON.stringify(b).length + at.length + k.length) { for (k in d) out[k] = d[k]; return; }
+      }
+      out[at + k] = none(b) ? null : b;
+    });
+    if (all) Object.keys(was).forEach(function (k) { if (!(k in v) && !none(was[k])) out[at + k] = null; });
+    return out;
+  }
   function mix(a, b) { var o = {}, k; for (k in a) o[k] = a[k]; for (k in b) { if (b[k] === null || b[k] === undefined) delete o[k]; else o[k] = b[k]; } return o; }
 
   function hold(me) {
@@ -95,6 +121,8 @@
     var wait = null;                 // writes made while there was no connection, as one
     var backAt = 0, backT = 0, sent = 0, kicks = 0, kickAt = 0, offAt = 0, offs = 0, watchT = 0, tickAt = Date.now();
     var set = me.set, update = me.update;
+    var was = null;                  // the entry as Firebase has it now; null when it isn't whole, and then a write has to be
+    var newest = null, refused = 0;  // the last entry given to me.set(); how many writes of only the changes the rules refused
     function whole(v) { return isObj(v) && !!last && CORE.every(function (k) { return !(k in last) || (k in v); }); }
     function stamp(v) { if ('ts' in v) v.ts = G.firebase.database.ServerValue.TIMESTAMP; return v; }
 
@@ -107,8 +135,28 @@
       return wait.p;
     }
     function answer(p, cb) { if (typeof cb === 'function') p.then(function () { cb(null); }, function (e) { cb(e); }); return p; }
-    me.set = function (v, cb) { if (on && online && isObj(v)) last = mix(v, {}); return !on || online || !isObj(v) ? track(set.call(me, v, cb)) : answer(later(v, true), cb); };
-    me.update = function (v, cb) { return !on || online || !isObj(v) ? track(update.call(me, v, cb)) : answer(later(v, false), cb); };
+    // Writes only the changes. Null when it has to go as the game gave it. Refused, as it is when the entry has just been
+    // taken away: as the game gave it after all. Refused with the entry there, three times: these rules don't take it, so no more.
+    // was comes from Firebase, never from the game: the game may go on changing the very objects it gave us.
+    function less(v, all, asGiven) {
+      if (!was || refused > 2) return null;
+      var d = diff(was, v, all, '', {});
+      if (!Object.keys(d).length) return null;
+      return update.call(me, d).catch(function (e) { if (was) refused++; was = null; if (!on || !online) throw e; return asGiven(); });
+    }
+    me.set = function (v, cb) {
+      if (!on || !isObj(v)) return track(set.call(me, v, cb));
+      if (!online) return answer(later(v, true), cb);
+      newest = last = mix(v, {});
+      var p = less(v, true, function () { return set.call(me, newest); });
+      return p ? answer(track(p), cb) : track(set.call(me, v, cb));
+    };
+    me.update = function (v, cb) {
+      if (!on || !isObj(v)) return track(update.call(me, v, cb));
+      if (!online) return answer(later(v, false), cb);
+      var p = less(v, false, function () { return update.call(me, v); });
+      return p ? answer(track(p), cb) : track(update.call(me, v, cb));
+    };
 
     function back() {
       if (!on || !last) return;
@@ -121,7 +169,8 @@
     var seen = me.on('value', function (s) {
       var v = s.val();
       if (!on || !online) return;
-      if (!last ? isObj(v) : whole(v)) { last = v; return; }
+      if (!last ? isObj(v) : whole(v)) { last = was = v; return; }
+      was = null;
       // Our entry was taken away, or only bits of it came back: usually our own old connection, noticed late.
       if (!last) return;
       if (isObj(v)) last = mix(last, v);

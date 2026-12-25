@@ -37,6 +37,17 @@ for (const game of NAMES) {
     const t = (await look(b)).t; ok(await until(async () => (await look(b)).t !== t, 5000), 'the match stands still after they are back: ' + await both(a, b));
   });
 }
+// What a match costs: a page tells the room about 20 times a second how things stand, and only what changed since the last time
+// (netkeep.js). In KB a minute; it was 725 to 1130 up and 730 to 1543 down when everything went out each time.
+for (const game of ['glidepuck', 'tread-duel', 'ringout', 'sandspike']) {
+  test(`${game}: a match sends only what changes`, { game, players: 2 }, async ({ ps: [a, b], ok }) => {
+    await begin(a, b); const m = { ...a.line.bytes }, n = { ...b.line.bytes }; await sleep(12000);
+    const kb = (now, was) => Math.round((now - was) / 1024 * 5), up = kb(a.line.bytes.up, m.up), down = kb(b.line.bytes.down, n.down);
+    console.log(`        KB a minute: the host sends ${up}, the guest gets ${down} and sends ${kb(b.line.bytes.up, n.up)}`);
+    ok(up < 400 && down < 600, `the host sends ${up} KB a minute and the guest gets ${down}`);
+    ok(await until(async () => same(await look(a), await look(b)), 5000), 'the two screens differ: ' + await both(a, b));
+  });
+}
 // The guest plays: a few keys, then what the host's page has of it (how far their player went, how many presses it counted).
 const PLAYS = { glidepuck: 'Math.abs(S.P[1].x) + Math.abs(S.P[1].y)', 'tread-duel': 'H.ON.fq', ringout: 'H.NET.gSeen[0]', sandspike: 'S.P[1].x + 10 * S.ball.hid', rimshot: 'H.NET.inSeq' };
 const seen = p => p.eval(([h, e]) => { const H = window[h], S = H.G.S; return S ? new Function('H', 'S', 'return ' + e)(H, S) : null; }, [DUEL[p.game].hook, PLAYS[p.game]]);
