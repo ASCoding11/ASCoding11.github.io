@@ -11,6 +11,7 @@ function go(k){i=k;for(const f of frames){const b=f.contentDocument.getElementBy
 const Q=new URLSearchParams(location.search);
 (async()=>{await wait(2500);for(const f of frames)f.contentDocument.getElementById('demo').click();await wait(900);
  if(Q.get('t'))document.getElementById('tick').click();
+ if(Q.get('auto')){const n=frames[0].contentDocument.getElementById('segs').children.length;let k=+(Q.get('from')||1)-1;go(k);document.getElementById('out').textContent='auto';setInterval(()=>{k=(k+1)%n;go(k)},+Q.get('auto')*1000);return}
  if(Q.get('s')){go(+Q.get('s')-1);document.getElementById('out').textContent='showing slide '+Q.get('s');return}
  const n=frames[0].contentDocument.getElementById('segs').children.length;let out='';
  for(let k=0;k<n;k++){go(k);await wait(1100);
