@@ -553,6 +553,18 @@ at the roof at any speed, because the pushes away cancelled and the lift of each
 at most 8 to 17 of upward speed (4 to 13 high), by how hard they met; sideways nothing changed. Online every
 player's page works out its own touches, so against someone on an older page the ball can still go up from their side.
 
+**Screen and sound** (`tests/screen.js`, on computer sizes). Name tags are placed nearest car first, and each keeps clear
+of the ball and of the tags already placed: near ones move up a line, far ones are left out. A ball only a few pixels wide
+gets a small marker over it (`#ballMark`). Tag sizes are measured only when their words change, never every frame. The last
+ten seconds are red and tick. The Volume slider in the pause menu (computers only) is the same `boostball-vol` setting.
+All sound goes through `mix`, a limiter and `master` (your Volume); goal effects are handed `mix` as their `master`. `sfx`
+puts anything with a place on its side of the screen (`sideOf`) and shifts repeated sounds a little (`VARIED`), so pass a
+position whenever there is one. `nearCar` plays the nearest other car's engine and boost. The crowd (`cheer`) answers goals,
+saves and shots and rises as the ball flies at a goal. A 3v3 measures about -24 LUFS at the starting volume, peaks under
+-5 dB. Going to another tab silences the game and pauses it against bots (online never pauses). Boost trails, supersonic
+sparks and drift smoke are so many a second along the car's path (`BOOST_PUFFS`, `SPARKS`), not so many a frame, so they
+look the same on a slow and a fast screen.
+
 **Camera** (`updateCamera`; `tests/camera.js` drives four matches and measures every frame). It is kept inside the arena
 at all times (`collideArena`), shake and landing dip included. In ball cam `keepCar` turns the look up or down so your
 car is on the screen at the bottom and the ball at the top, clear of the score, and with the ball nearly overhead the
