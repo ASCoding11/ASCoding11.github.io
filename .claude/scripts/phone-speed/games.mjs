@@ -39,7 +39,7 @@ export const GAMES = {
   'glidepuck': { play: ['#botGo'], pause: '#pauseBtn', restart: ['#pRestart'], again: ['#againBtn'] },
   'sandspike': { play: ['#botGo', '#selGo'], pause: '#pauseBtn', restart: ['#pRestart'], again: ['#againBtn'], wide: true },
   'blitzline': { play: ['#tPlay', '#sGo'], pause: '#pauseB', restart: ['#pQuit', '#tPlay', '#sGo'], again: ['#oAgain', '#sGo'], wide: true },
-  'pitchside': { play: ['#tPlay', '#sGo'], pause: '#pauseB', restart: ['#pQuit', '#tPlay', '#sGo'], again: ['#oAgain', '#sGo'], wide: true },
+  'pitchside': { play: ['#tPlay', '#sGo'], pause: '#pauseB', restart: ['#pQuit', '#tPlay', '#sGo'], again: ['#oAgain', '#sGo'], wide: true, clock: '__ps.G.simT' },
   'fastbreak': { play: ['#tPlay', '#sGo'], pause: '#pauseB', restart: ['#pQuit', '#tPlay', '#sGo'], again: ['#oAgain', '#sGo'], wide: true },
   'putterby': { play: ['#solo'], pause: '#bMenu', restart: null },
   'fairwild': { play: ['#tNew', '#sGo'], pause: '#bMenu', restart: ['#pQuit', '#tNew', '#sGo'], wide: true, clock: 'skyU.uTime.value' },

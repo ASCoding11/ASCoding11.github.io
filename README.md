@@ -223,9 +223,11 @@ What each part of the site is, in the order it was written.
 - `e63334287a3deaa3/door.js` [notes](_docs/site/door.md): the way into the admin page
 - `e63334287a3deaa3/adminkey.js` [notes](_docs/site/adminkey.md): the admin key
 - `e63334287a3deaa3/d06440218d1813a3/` [notes](_docs/site/admin-page.md): the admin page
+- `e63334287a3deaa3/d06440218d1813a3/codemap/` [notes](_docs/site/code-map.md): the admin page's Code map tab, how the shared files fit together
 - `harvest-steps/` [notes](_docs/site/harvest-steps.md): the Harvest Steps workbench
 - `daedalus/` [notes](_docs/site/daedalus.md): Project Daedalus, a build plan for a compact one-stick Bluetooth LE game controller made in a batch of about 30
 - `about/` [notes](_docs/site/about.md): the About page and the guides
+- `hype-cycle-exchange/teachers/` [notes](_docs/games/hype-cycle-exchange.md): the one-page teacher guide to Hype Cycle Exchange, made to print on one sheet
 - `outreach/` [notes](_docs/site/outreach.md): ASCoding Outreach, the page with the owners' promise to donate 10% of the site's profits to causes like climate change and cancer research
 - `terms/` [notes](_docs/site/terms.md): the Terms of use, a plain reading page like About, linked from the footer of every public page next to the privacy policy and from the top of `privacy.html`
 - `contact/` [notes](_docs/site/contact.md): the contact page, linked from the footer of every public page, from About and from the privacy policy
