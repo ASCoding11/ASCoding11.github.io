@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.5', title: 'About and the Terms now say who runs the site', kind: 'fix',
+     items: [
+      'The About page and the Terms of use name the two students behind ASCoding, Arjun and Nico.']},
     {date: '2026-12-25', version: '2.233.4', title: 'Sumo Duel: calmer with reduced motion', kind: 'fix',
      tags: ['Sumo Duel'], items: [
       'If your device is set to reduce motion, the ring no longer shakes on big hits.']},
