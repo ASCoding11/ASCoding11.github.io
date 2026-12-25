@@ -186,7 +186,8 @@ level 4 each kind comes in four of the ten colours (`pickColour`), so a long vis
     Roads are plum with yellow dashes. Both use `polygonOffset`, so they never flicker into the grass beneath on a
     coarse depth buffer. Buildings, houses, trees (some pink blossom), signs and cars use a saturated candy palette.
 - **Play.**
-  - You walk a blocky character (WASD, Shift run, Space jump, E use, drag to look).
+  - You walk a blocky character (WASD, Shift run, Space jump, E use, drag to look). A letter with Cmd or Ctrl is
+    left to the browser, and Cmd lets go of every held key (`T.combo`, `T.cmdKey`), here and in the barn.
   - Hold E at a bay with a customer car to do the job; the money goes straight to cash. Staff takings go to the cash
     register, which you walk onto to collect.
   - Pads glow on the lot with a price card and a beam: green with a bouncing arrow when you can afford them, orange

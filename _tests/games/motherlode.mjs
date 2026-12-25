@@ -62,6 +62,18 @@ export default {
       await crew(t); const at = () => S(t, () => { const c = Motherlode.core.S; return [c.mines[0].shafts[0].slk > 0, +c.stats.mined.toFixed(3), c.stats.wakes]; }); await t.run(5000); const work = (await at())[1]; t.check(work > 0, 'he dug nothing in five seconds before he sat down'); await t.eval(() => { Motherlode.core.forceSlack(0, 'shaft', 0); }); await t.run(300); const sat = await at(); t.same([sat[0], sat[2]], [true, 0], 'whether he sits, and how often you woke somebody'); await t.run(7000); t.same(await at(), sat, 'the same and the ore dug, seven seconds later');
       await tap(t, 'miner'); await t.run(100); const up = await at(); t.same([up[0], up[2]], [false, 1], 'whether he sits, and how often you woke somebody, after tapping him'); await t.run(5000); t.check((await at())[1] > sat[1], 'awake, and he still digs nothing');
     },
+    'a Cmd shortcut does nothing in the game, and no key sticks after it': { sizes: ['computer'], test: async t => {
+      const send = (type, key, code, metaKey) => t.eval(a => { const e = new KeyboardEvent(a[0], { key: a[1], code: a[2], metaKey: !!a[3], bubbles: true, cancelable: true }); document.body.dispatchEvent(e); return e.defaultPrevented; }, [type, key, code, metaKey]);
+      // a Mac: Cmd goes down, a letter goes down, Cmd comes up, and nothing says that the letter was let go
+      const cmd = async (key, code) => { await send('keydown', 'Meta', 'MetaLeft', true); const took = await send('keydown', key, code, true); await send('keyup', 'Meta', 'MetaLeft'); return took; };
+      const box = () => t.eval(() => document.querySelector('#modal').hidden), quiet = () => t.eval(() => Motherlode.core.S.mute || document.querySelector('#toasts').textContent.includes('Sound is off'));
+      await cmd('c', 'KeyC'); await t.run(300); t.same(await box(), true, 'Cmd+C opened nothing'); await cmd('m', 'KeyM'); await t.run(300); t.same(!!(await quiet()), false, 'Cmd+M turned the sound off');
+      t.same(await cmd('s', 'KeyS'), false, 'Cmd+S was taken from the browser'); await send('keydown', 'c', 'KeyC'); await send('keyup', 'c', 'KeyC'); await t.run(300); t.same(await box(), false, 'C on its own still opens the crew');
+      // the dig walks on for as long as a key is held
+      await send('keydown', 'Escape', 'Escape'); await t.eval(() => { const c = Motherlode.core; c.S.troph.m3 = 1; c.dig.tick(2); Motherlode.openDig(); }); await t.run(400); const where = () => t.eval(() => { const m = Motherlode.core.dig.digger(); return [m.x, m.y].join(); });
+      await send('keydown', 's', 'KeyS'); await t.run(200); await send('keydown', 'Meta', 'MetaLeft', true); await send('keyup', 'Meta', 'MetaLeft'); await t.run(4000); const was = await where(); await t.run(6000); t.same(await where(), was, 'the digger digs on alone after S and Cmd');
+      await send('keydown', 's', 'KeyS'); await t.run(6000); t.check(await where() !== was, 'S no longer digs'); await send('keyup', 's', 'KeyS');
+    } },
     'a trackpad pinch or sideways swipe over the page stays in the game': { sizes: ['computer'], test: async t => {
       await t.press('#menuBtn'); await t.run(300);
       t.same(await t.eval(() => {
@@ -73,6 +85,8 @@ export default {
     } },
   },
   breaks: [
+    { name: 'a Cmd shortcut acts in the game', file: 'js/game.js', find: "if (T.combo(e)) return;", put: '', test: 'a Cmd shortcut does nothing in the game, and no key sticks after it' },
+    { name: 'a key sticks in the dig after Cmd', file: 'js/digview.js', find: 'window.Tycoon.cmdKey(function () { keys = []; jv.key(null); });', put: '', test: 'a Cmd shortcut does nothing in the game, and no key sticks after it' },
     { name: 'a trackpad swipe leaves the game', file: 'js/game.js', find: ' T.trackpad();', put: '', test: 'a trackpad pinch or sideways swipe over the page stays in the game' },
     { name: 'the minecart sells nothing', file: 'js/core.js', find: 'core.tapYard = function (m) { return tapMover(m, \'yard\'); };', put: 'core.tapYard = function (m) { return false; };', test: 'ore pays only once it has been dug, lifted and sold' },
     { name: 'levels are free', file: 'js/core.js', find: 'S.cash -= inf.cost; if (S.cash < 0) S.cash = 0;', put: '', test: 'a level costs its price and digs more' },

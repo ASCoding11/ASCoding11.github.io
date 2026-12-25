@@ -501,6 +501,13 @@
     if (!('ontouchend' in doc)) ['gesturestart', 'gesturechange'].forEach(function (k) { doc.addEventListener(k, stop, { passive: false }); });   // (Safari's own pinch)
     doc.documentElement.style.overscrollBehaviorX = 'none';
   };
+  /* A letter pressed with Cmd (or Ctrl) is the browser's: Cmd+C copies. T.combo(e) says so, and a game leaves that key alone. A Mac also
+     never says that a letter was let go while Cmd is down, so a walking key would stay down for ever: T.cmdKey(fn) runs fn, the game's
+     own "let go of every key", when Cmd goes down and when it comes up. */
+  T.combo = function (e) { return !!(e.metaKey || e.ctrlKey); };
+  T.cmdKey = function (fn) {
+    ['keydown', 'keyup'].forEach(function (k) { root.addEventListener(k, function (e) { if (e.key === 'Meta' || e.key === 'OS') fn(); }, true); });
+  };
   /* How much a wheel event zooms (over 1 = further away). A mouse's notch is about 10%, as ever; a trackpad sends dozens of tiny steps a
      second, so each one counts for its size, and a pinch (ctrlKey) for more. */
   T.zoomBy = function (e) {
