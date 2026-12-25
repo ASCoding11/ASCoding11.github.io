@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "New tool: type in your own handwriting": "Nueva herramienta: escribe con tu propia letra",
+    "Handwriting Typewriter": "Handwriting Typewriter",
+    "Open Handwriting Typewriter": "Abrir Handwriting Typewriter",
+    "Photograph your handwriting once, then everything you type comes out in it.": "Haz una foto de tu letra una vez y todo lo que teclees saldrá con ella.",
+    "Save a page as a PDF or picture, or turn your letters into a font.": "Guarda la página como PDF o imagen, o convierte tu letra en una fuente.",
     "Game links show the game": "Los enlaces muestran el juego",
     "Copy a game's address into a chat and it now shows the game's name and picture.": "Copia la dirección de un juego en un chat y ahora se ve su nombre y su imagen.",
     "Play from the home page": "Juega desde la página de inicio",
