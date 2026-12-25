@@ -113,7 +113,7 @@
     { id: 'fork',     kind: 'fork',   name: 'Hire a forklift driver', x: -17.75, z: 8.6, a: 'hills', req: ['hills'],    c: 200000, g: 14,    max: 2 },
     { id: 'forest',   kind: 'area',   name: 'Open the Oak Forest', x: 10.4, z: -6.6,   a: 'meadow',   req: ['jack1'],    c: 140,   area: 'forest' },
     { id: 'workshop', kind: 'build',  name: 'Build the workshop',  x: 19,   z: 6.8,  a: 'forest',   req: ['forest'],   c: 1500,  st: 'shop' },
-    { id: 'jack2',    kind: 'jack',   name: 'Hire a lumberjack',   x: 15,   z: -1.8, a: 'forest',   req: ['forest'],   c: 1200,  g: 8,    max: 3, grove: 'forest' },
+    { id: 'jack2',    kind: 'jack',   name: 'Hire a lumberjack',   x: 15,   z: -1.8, a: 'forest',   req: ['forest'],   c: 800,   g: 9.79, max: 3, grove: 'forest' },
     { id: 'crafter',  kind: 'op',     name: 'Hire a carpenter',   x: 14.6, z: 8.8,  a: 'forest',   req: ['workshop'], c: 8000,  st: 'shop' },
     { id: 'foreman',  kind: 'boss',   name: 'Hire a foreman',     x: 26.5, z: 6.5,  a: 'forest',   req: ['workshop'], c: 20000,  g: 25,   max: 1 },
     { id: 'ads',      kind: 'ads',    name: 'Advertising',        x: 17.6, z: 10.8, a: 'forest',   req: ['forest'],   c: 3000,  g: 2.4,  max: 10 },

@@ -898,6 +898,14 @@ test('goal box: the name and price of the next building stay put while you save 
   aim = null; assert.strictEqual(w().pct, 1);
 });
 
+test('goal box: the tick goes on the goal you finished, not on the race that was only suggested', () => {
+  const g = src('js/game.js'), i = g.indexOf('  function drawObjectives(won) {'), code = g.slice(i, g.indexOf('\n  }\n', i) + 4), el = { objList: {}, obj: {} };
+  const draw = new Function('core', 'D', 'S', '$', 'money', 'carsOf', 'esc', 'goalText', 'tr', code + 'return drawObjectives;');
+  const c = mk(); buildAll(c, 'expand'); c.S.obj = D.OBJECTIVES.findIndex(o => o.id === 'sprint'); c.ev = []; for (let k = 0; k < 15; k++) c.step(0.1); const e = c.ev.filter(q => q.t === 'obj')[0]; assert.strictEqual(e && e.id, 'expand');
+  draw(c, D, c.S, id => el[id], n => '$' + n, () => '', x => x, o => o.text, x => x)(e); assert.ok(el.objList.innerHTML.includes('Build the garage expansion') && el.objList.innerHTML.includes('+$' + e.cash), el.objList.innerHTML);
+  assert.ok(/function objDone\(e\) \{\s*drawObjectives\(e\);/.test(g));
+});
+
 test('a new company is worth it at x2, or at x1.5 once the next building is hours away; it does not come and go with every sale', () => {
   const c = mk(); buildAll(c, 'museum'); c.S.fpAll = 100; c.S.cash = 0; c.S.till = 0; const life = x => { c.S.life = 1e6 * Math.pow((x * 3 - 1) / D.LEGACY / 10, 5) * 1.0001; near(c.foundInfo().gain, x, 0.02); };
   let left = 0; c.timeTo = () => left; const at = m => { left = m * 60; return c.foundInfo().worth; }, M = D.STALL.mins;
