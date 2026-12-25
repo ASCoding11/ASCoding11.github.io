@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.188.23', title: 'Clear boards on phones', kind: 'fix',
+     tags: ['Puzzles'], items: [
+      'The Leaderboard and Ranked buttons moved into the menu in 2048, Gridpop, Melon Merge and Stackfall. They used to cover tiles and the Play button.']},
     {date: '2026-12-24', version: '2.188.22', title: 'Blockstorm: phone controls stay on screen through the scope', kind: 'fix',
      tags: ['Blockstorm'], items: [
       'Aim the sniper on a phone and Fire, Aim, the stick and Pause stay on top of the black scope.',

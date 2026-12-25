@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Clear boards on phones": "Tableros despejados en el móvil",
+    "Puzzles": "Puzzles",
+    "The Leaderboard and Ranked buttons moved into the menu in 2048, Gridpop, Melon Merge and Stackfall. They used to cover tiles and the Play button.": "Los botones Tabla de posiciones y Con ranking pasaron al menú en 2048, Gridpop, Melon Merge y Stackfall. Antes tapaban fichas y el botón Jugar.",
     "Blockstorm: phone controls stay on screen through the scope": "Blockstorm: los controles del móvil siguen a la vista con la mira",
     "Blockstorm": "Blockstorm",
     "Aim the sniper on a phone and Fire, Aim, the stick and Pause stay on top of the black scope.": "Apunta con el francotirador en el móvil y Disparar, Apuntar, la palanca y Pausa siguen encima de la mira negra.",
