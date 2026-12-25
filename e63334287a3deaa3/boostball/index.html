@@ -1221,11 +1221,27 @@ function ballVsCars(now,touch){
   for(const c of list){
     _pre.pos.copy(ball.pos);_pre.vel.copy(ball.vel);
     const pw=carBall(c,ball,now);
-    if(pw){hits++;if(touch&&!c.remote)onLocalTouch(c,pw,now)}
+    if(pw){hits++;clashMark(c,now);if(touch&&!c.remote)onLocalTouch(c,pw,now)}
   }
   if(hits)unpinch(list);
+  if(hits&&!online)clash(list,now);
   for(const c of list){_qi.copy(c.q).invert();c.bl0.copy(ball.pos).sub(c.pos).applyQuaternion(_qi);c.blOk=true}
   return hits;
+}
+// Two cars meeting head on with the ball between them (within CLASH_MS of each other). Both noses are under its middle, so each
+// push sent it up as well as away: the pushes cancelled, the lift added up, and any clash at any speed fired the ball at
+// the roof. Now it pops up by how hard they met, 5 to 13 high, and goes whichever way the better hit sends it.
+const CLASH_MS=130;
+function clashMark(c,now){   // when this car last hit the ball, which way (level), and how fast it was going that way
+  const m=c.cl||(c.cl={t:0,x:0,z:0,v:0}),x=_pre.pos.x-c.pos.x,z=_pre.pos.z-c.pos.z,l=Math.hypot(x,z)||1;
+  m.t=now;m.x=x/l;m.z=z/l;m.v=Math.max(0,c.vel.x*m.x+c.vel.z*m.z);
+}
+function clash(list,now){
+  for(let i=0;i<list.length;i++)for(let j=i+1;j<list.length;j++){
+    const a=list[i].cl,b=list[j].cl;if(!a||!b||now-a.t>CLASH_MS||now-b.t>CLASH_MS)continue;
+    const against=clamp(-(a.x*b.x+a.z*b.z)*1.6-.3,0,1);
+    if(against)ball.vel.y=Math.min(ball.vel.y,lerp(BALL_MAX,clamp(6+(a.v+b.v)*.15,8,17),Math.sqrt(against)));
+  }
 }
 function unpinch(list){
   let worst=0;

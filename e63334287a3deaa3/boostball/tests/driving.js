@@ -64,6 +64,19 @@ const RATES = [20, 30, 60, 144], span = (l) => Math.max(...l) - Math.min(...l), 
     return o;
   });
   check(!ball.nan && !ball.out, 'it never goes through a wall', ball); check(!ball.gain, 'it never comes off a wall or a corner faster than it went in'); check(!ball.stuck, 'and never hangs on a wall or a ramp');
+  const clash = await p.evaluate(() => {
+    const B = __bb, out = [];
+    for (const sp of [14, 28, 44]) for (const off of [0, 1]) for (const late of [0, 6]) {   // two cars head on, the ball between them; late: ticks one comes behind the other
+      B.startLocal('practice', { size: 1, len: 300000, mates: [], foes: [{ d: 'easy' }] }); const me = B.me, foe = B.cars.find((c) => c !== me); foe.isBot = false;
+      while (B.phaseOf(B.nowMs()) !== 'play') B.advance(.1); B.testInput = (i) => { i.thr = 1; };
+      B.ball.pos.set(0, 1.825, 0); B.ball.vel.set(0, 0, 0); B.ball.ang.set(0, 0, 0); B.placeCar(me, off, -8, 0); B.placeCar(foe, -off, 8 + late * sp / 120, Math.PI); me.vel.z = sp; foe.vel.z = -sp; me.lastHit = foe.lastHit = 0;
+      let top = 0; for (let i = 0; i < 150; i++) { foe.inp.thr = 1; B.advance(1 / 60); top = Math.max(top, B.ball.pos.y); } out.push([sp, +top.toFixed(1)]);
+    }
+    B.testInput = null; return out;
+  });
+  const tops = (v) => clash.filter((c) => c[0] === v).map((c) => c[1]);
+  check(clash.every((c) => c[1] > 3 && c[1] < 16), 'two cars meeting head on pop it up, not into the roof (39 high)', [14, 28, 44].map((v) => 'at ' + v + ': ' + tops(v).join('/')).join(', '));
+  check(Math.max(...tops(14)) < Math.min(...tops(44)), 'and higher the harder they meet');
   check(!p.errs.length, 'no errors on the page', p.errs.slice(0, 2));
   await s.stop(); done();
 })();
