@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.74', title: 'Lokop: How to play no longer freezes the duel', kind: 'fix',
+     tags: ['Lokop'], items: [
+      'Open How to play in the middle of a duel, close it with Escape or P, and the fight carries on. If you had paused first, you go back to the pause screen.']},
     {date: '2026-12-25', version: '2.233.73', title: 'Rampline: undo brings back the old look', kind: 'fix',
      tags: ['Rampline'], items: [
       'Track builder: try Summer, Snow or Desert, then tap Undo once to get the old look back, with every piece still in place']},

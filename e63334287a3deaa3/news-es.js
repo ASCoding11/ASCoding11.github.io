@@ -7,6 +7,8 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Lokop: How to play no longer freezes the duel": "Lokop: Cómo jugar ya no congela el duelo",
+    "Open How to play in the middle of a duel, close it with Escape or P, and the fight carries on. If you had paused first, you go back to the pause screen.": "Abre Cómo jugar en medio de un duelo, ciérralo con Escape o P y la pelea sigue. Si habías pausado antes, vuelves a la pantalla de pausa.",
     "Rampline: undo brings back the old look": "Rampline: deshacer recupera el aspecto anterior",
     "Track builder: try Summer, Snow or Desert, then tap Undo once to get the old look back, with every piece still in place": "Constructor de pistas: prueba Verano, Nieve o Desierto y toca Deshacer una vez para recuperar el aspecto anterior, con todas las piezas en su lugar",
     "Putt Putt: no more stuck turns": "Putt Putt: adiós a los turnos trabados",
