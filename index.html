@@ -1022,10 +1022,13 @@ body:not(:has(.hero)) .hm-film{display:none}
     if(x1>40&&y1>40&&x0<W-40&&y0<H-40){
       keep={x0:x0,y0:y0,x1:x1,y1:y1};
       [].forEach.call(copy.children,function(el){
-        var b=inked(el),low=0;
+        var b=inked(el),bot;
         if(!b||b.width<2||b.height<2)return;
-        if(el.classList.contains('hero-title'))low=(parseFloat(getComputedStyle(el).fontSize)||0)*0.1;   // the g hangs below the name's own box
-        keeps.push({x0:Math.max(x0,b.left-r.left-22),y0:Math.max(y0,b.top-r.top-22),x1:Math.min(x1,b.right-r.left+26),y1:Math.min(y1,b.bottom-r.top+low+(low?10:24))});
+        bot=b.bottom+24;
+        // the name: its letters are taller than its tight line, and the g hangs below it. What inked() measures is the
+        // font's full height, with room to spare under the g, so the shapes may come right up to that.
+        if(el.classList.contains('hero-title'))bot=Math.max(b.bottom,el.getBoundingClientRect().bottom+(parseFloat(getComputedStyle(el).fontSize)||0)*0.1)+4;
+        keeps.push({x0:Math.max(x0,b.left-r.left-22),y0:Math.max(y0,b.top-r.top-22),x1:Math.min(x1,b.right-r.left+26),y1:Math.min(y1,bot-r.top)});
       });
       if(!keeps.length)keeps.push(keep);
     }
