@@ -356,3 +356,74 @@ test('leaving because of something else, such as a full room: gone at once, with
 test('leaving when the goodbye is refused: the entry goes all the same', async () => {
   const r = room((kind, v) => !(v && v.bye)); await r.me.set(base()); r.leave(true); await answers(); await answers(); assert.equal(r.v, null);
 });
+
+// A room several pages join at once. Whatever a page sends or asks waits in its own line until the test lets it through, so
+// the test decides who is first. The server stamps '.sv' with its own time, one later for every write.
+function seats(all = {}) {
+  const T = 1e6, w = { all, time: T, timers: [], pages: [] }, copy = v => JSON.parse(JSON.stringify(v));
+  const G = { setTimeout: f => { w.timers.push(f); return f; }, clearTimeout() {}, setInterval: () => 0, clearInterval() {}, addEventListener() {}, removeEventListener() {},
+    Promise, JSON, Object, Array, Math, String, Date: { now: () => T } };
+  G.window = G; vm.runInNewContext(CODE, G);
+  w.page = (uid, max, refuse) => {
+    const p = { uid, line: [], full: undefined, bye: false }, turn = f => new Promise((ok, no) => p.line.push(() => { try { ok(f()); } catch (e) { no(e); } }));
+    const put = (v, was) => {
+      if (refuse) throw new Error('PERMISSION_DENIED');
+      w.time++; const o = { ...was };
+      for (const k in v) o[k] = v[k] && v[k]['.sv'] ? w.time : v[k];
+      if (o.bye) p.bye = true;
+      all[uid] = o;
+    };
+    p.me = { set: v => { v = copy(v); return turn(() => put(v, {})); }, update: v => { v = copy(v); return turn(() => put(v, all[uid])); },
+      remove: () => turn(() => { delete all[uid]; }), on() {}, off() {}, onDisconnect: () => ({ cancel() {}, remove() {} }) };
+    p.join = () => { p.done = G.NetKeep.enter({ me: p.me, players: { once: () => turn(() => { const v = copy(all); return { val: () => v }; }) } }, uid, { ...base(), n: uid, ts: T }, max, T)
+      .then(() => { p.full = false; }, e => { p.full = e.full || e; }); return p; };
+    p.go = async () => { const f = p.line.shift(); if (f) f(); await answers(); };
+    w.pages.push(p); return p;
+  };
+  w.settle = async () => { while (w.pages.some(p => p.line.length)) for (const p of w.pages) await p.go(); };
+  return w;
+}
+const here = (n, more) => Object.fromEntries(Array.from({ length: n }, (_, i) => ['s' + i, { ...base(), ts: 1e6, ...more }]));
+
+test('joining: two people take the last seat at the same moment, and the one who came last steps out', async () => {
+  const w = seats(here(3)), a = w.page('a', 4), b = w.page('b', 4);
+  a.join(); b.join(); await b.go(); await a.go(); await w.settle();
+  assert.equal(a.full, true); assert.equal(b.full, false); assert.ok(a.bye, 'left without a goodbye');
+});
+
+test('joining: however the messages cross, the seats are all taken and never one too many', async () => {
+  let n = 7; const rnd = k => (n = (n * 48271) % 2147483647) % k;
+  for (let i = 0; i < 400; i++) {
+    const max = 2 + rnd(4), was = rnd(max), k = 2 + rnd(4), w = seats(here(was)), ps = Array.from({ length: k }, (_, j) => w.page('p' + j, max));
+    const late = ps.slice();
+    while (late.length || ps.some(p => p.line.length)) {
+      const p = ps[rnd(k)];
+      if (late.includes(p)) { late.splice(late.indexOf(p), 1); p.join(); p.me.set({ ...base(), n: p.uid, ts: 1e6 }); }     // the game writes over its entry as soon as it may
+      else await p.go();
+    }
+    const got = ps.filter(p => p.full === false).length;
+    assert.equal(got, Math.min(k, max - was), `round ${i}: ${was} of ${max} there, ${k} came, ${got} got in`);
+  }
+});
+
+test('joining: whoever is gone doesn\'t take a seat, and an entry without the time was here before', async () => {
+  // The same moment to the millisecond (1000001 is what the first write gets): the ids decide, so never both.
+  for (const [id, full] of [['z', true], ['a', false]]) { const w = seats(here(4, { sa: 1000001 })), a = w.page(id, 4).join(); await w.settle(); assert.equal(a.full, full); }
+  for (const [more, full] of [[{ bye: 1 }, false], [{ ts: 1e6 - 60000 }, false], [{}, true], [{ sa: 5 }, true], [{ sa: 2e6 }, false]]) {
+    const w = seats(here(4, more)), a = w.page('a', 4).join(); await w.settle(); assert.equal(a.full, full, JSON.stringify(more));
+  }
+});
+
+test('joining: what the game writes in the meantime goes out afterwards, in order', async () => {
+  const w = seats(), a = w.page('a', 4).join(); let heard = 0;
+  a.me.set({ ...base(), x: 1 }).then(() => heard++); a.me.update({ x: 2 }).then(() => heard++);
+  await a.go(); assert.equal(w.all.a.x, 0); assert.ok(w.all.a.sa); assert.equal(a.line.length, 1, 'something went out before the page had looked');
+  await w.settle(); assert.equal(a.full, false); assert.equal(w.all.a.x, 2); assert.equal(heard, 2);
+});
+
+test('joining: a refused entry is an error, as before, and no answer about the room means in', async () => {
+  const w = seats(), a = w.page('a', 4, true), set = a.me.set; a.join(); await w.settle();
+  assert.match(String(a.full), /PERMISSION_DENIED/); assert.equal(a.me.set, set);
+  const v = seats(here(4)), b = v.page('b', 4).join(); await b.go(); assert.equal(b.full, undefined);
+  v.timers.forEach(f => f()); await answers(); assert.equal(b.full, false);
+});

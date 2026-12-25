@@ -2060,8 +2060,8 @@ const Net={
     this.refs={room:roomRef,players:roomRef.child('players'),round:roomRef.child('round'),me:roomRef.child('players/'+this.uid)};
     this.j=this.now();if(NetRelay.keepUp)NetRelay.keepUp(this);myReady=false;mySeatT=this.now();
     mode='online';
-    try{await withTimeout(this.refs.me.set(this.stateOf()),10000,NET_BLOCKED)}
-    catch(e){this.refs=null;mode='attract';console.error('Slipstream join write rejected',e);throw new Error(e.message===NET_BLOCKED?NET_BLOCKED:'The database rules blocked the game ('+(e.code||e.message||'permission denied')+'). They need to allow rooms/ss-… the same way they allow Rumble Karts rooms.')}
+    try{await withTimeout(window.NetKeep&&NetKeep.enter?NetKeep.enter(this.refs,this.uid,this.stateOf(),MAX_HUMANS,this.now()):this.refs.me.set(this.stateOf()),10000,NET_BLOCKED)}
+    catch(e){this.refs=null;mode='attract';console.error('Slipstream join write rejected',e);throw new Error(e.full?'That room is full ('+MAX_HUMANS+' drivers). Try another code.':e.message===NET_BLOCKED?NET_BLOCKED:'The database rules blocked the game ('+(e.code||e.message||'permission denied')+'). They need to allow rooms/ss-… the same way they allow Rumble Karts rooms.')}
     this.refs.me.onDisconnect().remove();
     // an empty room starts fresh; otherwise make sure there is a round to join
     const now=this.now(),pub=this.isPublic;

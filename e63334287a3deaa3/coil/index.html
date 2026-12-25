@@ -1185,8 +1185,8 @@ const Net={
     this.room=room;this.isPublic=!!isPublic;this.seen.clear();this.others.clear();this.amHost=false;this.hostT=1.5;
     this.refs={room:roomRef,players:roomRef.child('players'),events:roomRef.child('events'),me:roomRef.child('players/'+this.uid)};
     this.j=this.now();if(NetRelay.keepUp)NetRelay.keepUp(this);online=true;mode='online';
-    try{await withTimeout(this.refs.me.set(this.stateOf()),10000,NET_BLOCKED)}
-    catch(e){online=false;this.refs=null;throw new Error(e.message===NET_BLOCKED?NET_BLOCKED:'The database rules blocked the game. They need to allow rooms/cl-… the same way they allow Rumble Karts rooms.')}
+    try{await withTimeout(window.NetKeep&&NetKeep.enter?NetKeep.enter(this.refs,this.uid,this.stateOf(),MAX_HUMANS,this.now()):this.refs.me.set(this.stateOf()),10000,NET_BLOCKED)}
+    catch(e){online=false;this.refs=null;throw new Error(e.full?'That room is full ('+MAX_HUMANS+' players). Try another code.':e.message===NET_BLOCKED?NET_BLOCKED:'The database rules blocked the game. They need to allow rooms/cl-… the same way they allow Rumble Karts rooms.')}
     this.refs.me.onDisconnect().remove();
     this.joinT=this.now();this.fullT=-1e9;
     const r=this.refs;

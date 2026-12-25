@@ -34,6 +34,8 @@ at a time runs on a machine, whoever starts it; `SLOTS=3` allows three (about wh
   `p.line.docs` counts the Firestore documents a player has read; `tests/other.mjs` covers the games without rooms (Hype Cycle Exchange, Boxed, Trivium).
 - `run.mjs`: the steps. It says FAULTS and what they were, or FINE, and notes how long things took and how much was sent.
 - `test.mjs` and `tests/`: the tests. Test through the page and the room, never through a function on its own: these faults live in between.
+  `tests/seat.mjs` fills a room up to one seat and has two players press Join at once, in every game with more than two seats.
+  It also has a player reload in a full room (they get their seat back) and does the last seat beside a page from before (`OLD=`).
 - `rules.json` and `firestore.rules`: **our own guess at the security rules**, written from the notes and the games. The live rules are only in the Firebase
   console, so a test here can't prove what the live database allows.
 

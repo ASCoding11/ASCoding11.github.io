@@ -4076,8 +4076,8 @@ const Net={
     this.room=room;this.isPublic=!!isPublic;this.ctfRoom=/^sc-ctf-/.test(room);this.matchId=null;this.cur=null;this.seen.clear();this.peek=this.peekRoom[room]||[];
     this.refs={room:roomRef,players:roomRef.child('players'),events:roomRef.child('events'),round:roomRef.child('round'),me:roomRef.child('players/'+this.uid)};
     online=true;player.id=this.uid;
-    try{await withTimeout(this.refs.me.set(this.stateOf()),10000,NET_BLOCKED)}
-    catch(e){online=false;this.refs=null;player.id='me';throw new Error(e.message===NET_BLOCKED?NET_BLOCKED:'The database rules blocked the game ('+(e.code||e.message||'denied')+').')}
+    try{await withTimeout(window.NetKeep&&NetKeep.enter?NetKeep.enter(this.refs,this.uid,this.stateOf(),MAX_ROOM,this.now()):this.refs.me.set(this.stateOf()),10000,NET_BLOCKED)}
+    catch(e){online=false;this.refs=null;player.id='me';throw new Error(e.full?'That room is full (8 eggs). Try another code.':e.message===NET_BLOCKED?NET_BLOCKED:'The database rules blocked the game ('+(e.code||e.message||'denied')+').')}
     this.refs.me.onDisconnect().remove();
     this.joinT=this.now();
     // The shared database rules only accept a round "ends" up to 200 s ahead, so a round stores

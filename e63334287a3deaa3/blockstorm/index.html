@@ -1612,8 +1612,8 @@ async function netJoin(room, isPublic) {
   NET.rs = null; NET.host = null; NET.hostUid = null; NET.loaded = false; NET.mode = 'client'; hiddenClock();
   NET.j = Math.round(netNow()); NET.evSeq = NET.j; NET.joinedAt = NET.heard = performance.now(); NET.lastTick = NET.away = 0; NET.left.clear();
   const s0 = netState();
-  try { await withTimeout(NET.refs.me.set(s0), 10000, NET_BLOCKED); }
-  catch (e) { NET.refs = null; NET.mode = 'off'; hiddenClock(); throw new Error(e.message === NET_BLOCKED ? NET_BLOCKED : 'The database rules blocked the game (' + (e.code || e.message || 'denied') + ').'); }
+  try { await withTimeout(window.NetKeep && NetKeep.enter ? NetKeep.enter(NET.refs, NET.uid, s0, MAX_PLAYERS, netNow()) : NET.refs.me.set(s0), 10000, NET_BLOCKED); }
+  catch (e) { NET.refs = null; NET.mode = 'off'; hiddenClock(); throw new Error(e.full ? 'That room is full (' + MAX_PLAYERS + ' players). Try another code.' : e.message === NET_BLOCKED ? NET_BLOCKED : 'The database rules blocked the game (' + (e.code || e.message || 'denied') + ').'); }
   for (const k in s0) if (k !== 'ts') NET.lastSent[k] = JSON.stringify(s0[k]);
   NET.refs.me.onDisconnect().remove();
   const r = NET.refs;

@@ -25,6 +25,13 @@ Keeps a player in their online room through a bad connection, and tells them whe
   back. The goodbye and the removal must not be sent straight after each other: Firebase may hand both to the other pages as one change, and then they only see
   somebody gone, as with a lost connection. So `leave()` waits for the goodbye to arrive and a quarter of a second more (`BYE_MS`), takes the entry
   away at once if the page closes, and leaves it alone if the player is back in the room by then. `bye` is `true`, or the fields to write (Glidepuck: `{ bye: 1, rd: -1 }`).
+- **`NetKeep.enter(refs, uid, node, max, now)`**, for every game with more than two seats, on the game relay too: writes the player's first entry in
+  place of `refs.me.set(node)`. Counting the room before joining isn't enough: two people who press Join for the last seat at the same moment each count
+  the room without the other. So the entry gets the server's own time (`sa`), the page then reads the room once more, and only the one who came last steps
+  out. It fails with an error that has `full: true`, which the game turns into its own "That room is full" text. `sa` is gone after the game's next whole
+  write; an entry without it was there before (or is from an older page). What the game writes in the meantime waits. No answer in 4 seconds counts as in,
+  so a slow line keeps nobody out. **A new game calls it as `window.NetKeep && NetKeep.enter ? NetKeep.enter(...) : refs.me.set(node)`** and sets its
+  `refs` to `null` when it fails, or it would go on writing to a room it isn't in.
 - **`NetKeep.carry(room, uid, match)`** and **`NetKeep.carried(room, uid, found, now)`**: a match that only the host's page knows,
   taken along over a reload. The five duels (Tank Duel, Glidepuck, Sumo Duel, Sandspike, Rimshot) call `carry()` on `pagehide`
   in the middle of a match and `carried()` when they join. It is kept in `sessionStorage`, so only the same tab gets it

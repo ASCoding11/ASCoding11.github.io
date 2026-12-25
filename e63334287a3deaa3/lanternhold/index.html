@@ -1171,8 +1171,8 @@ const Net={
     this.refs={players:roomRef.child('players'),me:roomRef.child('players/'+this.uid)};
     this.j=Math.round(this.now());
     if(NetRelay.keepUp)NetRelay.keepUp(this);
-    try{await withTimeout(this.refs.me.set(this.base()),10000,NET_BLOCKED)}
-    catch(e){this.refs=null;throw new Error(e.message===NET_BLOCKED?NET_BLOCKED:'The database refused the room ('+(e.code||e.message||'permission denied')+').')}
+    try{await withTimeout(window.NetKeep&&NetKeep.enter?NetKeep.enter(this.refs,this.uid,this.base(),MAX_ROOM,this.now()):this.refs.me.set(this.base()),10000,NET_BLOCKED)}
+    catch(e){this.refs=null;throw new Error(e.full?'That room is full ('+MAX_ROOM+' players). Try another code.':e.message===NET_BLOCKED?NET_BLOCKED:'The database refused the room ('+(e.code||e.message||'permission denied')+').')}
     this.refs.me.onDisconnect().remove();
     const up=s=>{if(s.key!==this.uid)onNode(s.key,s.val())};
     this.refs.players.on('child_added',up);this.refs.players.on('child_changed',up);
@@ -1835,7 +1835,7 @@ async function joinRoom(){
     G.mode='online';G.host=false;G.he=0;G.hostUid=null;G.maxHe=0;G.lastRS=null;G.rsSeen='';G.S=null;G.myActs=[];G.statW=0;G.statBk=null;G.ended='';clearViews();
     await Net.join(PREFIX+'-'+code);Net.czSent='';wdPush();
     setMsg('');showOnly('lobby');$('hud').hidden=true;renderLobby();
-  }catch(err){if(Net.refs)Net.leave();G.mode='menu';setMsg(err.message||String(err),true);startAttract()}
+  }catch(err){if(Net.refs)Net.leave();G.mode='menu';showOnly('menu');setMsg(err.message||String(err),true);startAttract()}
   finally{for(const id of ['soloBtn','friendsBtn','joinBtn'])$(id).disabled=false}
 }
 function hostNewGame(m,df){

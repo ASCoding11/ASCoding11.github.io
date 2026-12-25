@@ -2735,8 +2735,8 @@ const Net={
     this.room=room;this.isPublic=!!isPublic;this.seen.clear();this.others.clear();this.amHost=false;this.host=null;this.myHs=null;this.lastHs=null;this.sentO=null;this.loaded=false;this.lost=false;this.heard=null;this.heardAt.clear();
     this.refs={room:roomRef,players:roomRef.child('players'),events:roomRef.child('events'),me:roomRef.child('players/'+this.uid)};
     this.j=this.now();online=true;matchId=0;
-    try{await withTimeout(this.refs.me.set(this.stateOf()),10000,NET_BLOCKED)}
-    catch(e){online=false;this.refs=null;throw new Error(e.message===NET_BLOCKED?NET_BLOCKED:'The database rules blocked the game. They need to allow rooms/kf-… the same way they allow Rumble Karts rooms.')}
+    try{await withTimeout(window.NetKeep&&NetKeep.enter?NetKeep.enter(this.refs,this.uid,this.stateOf(),MAX_HUMANS,this.now()):this.refs.me.set(this.stateOf()),10000,NET_BLOCKED)}
+    catch(e){online=false;this.refs=null;throw new Error(e.full?'That room is full ('+MAX_HUMANS+' players). Try another code.':e.message===NET_BLOCKED?NET_BLOCKED:'The database rules blocked the game. They need to allow rooms/kf-… the same way they allow Rumble Karts rooms.')}
     this.ackT=performance.now();
     if (window.NetKeep) this.refs.keep = NetKeep.hold(this.refs.me); else this.refs.me.onDisconnect().remove();
     const joinT=this.now(),r=this.refs;

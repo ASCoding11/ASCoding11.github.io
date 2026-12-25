@@ -1,13 +1,18 @@
 /*
  * netkeep.js: keeps a player in their online room through a bad connection, and tells them when it is gone.
  *
- * Four parts:
+ * The parts:
  *
  *   NetKeep.line(up)          The "Connection lost. Reconnecting…" notice. netrelay.js calls it for every game on the
  *                             game relay (netrelay-config.js loads this file); hold() calls it for the others.
  *   NetKeep.hold(me)          For games whose rooms are straight on Firebase (rooms/<prefix>-<code>/players/<uid>).
  *                             Call it right after joining, instead of me.onDisconnect().remove(). It returns a function:
  *                             give that to leave() when leaving the room.
+ *   NetKeep.enter(refs, uid, node, max, now)
+ *                             Joins a room with a limit: writes the entry and then counts who was there before it. The
+ *                             count before joining can't see somebody who presses Join at the same moment. When max others
+ *                             were first it takes the entry away again and fails with an error e that has e.full. refs has
+ *                             me and players; now is the room's time in ms, the one the entries' ts is in.
  *   NetKeep.leave(me, stop, bye)
  *                             Leaves the room: stops hold() and takes the entry away. bye: the player left on purpose, so
  *                             the entry says bye: 1 first, and the others needn't wait to see if they come back.
@@ -262,6 +267,38 @@
     G.addEventListener('pagehide', go);
   }
 
+  // Two people can press Join for the last seat at the same moment: each counts the room before the other's entry is in it,
+  // and both get in. So the entry goes in with the server's own time on it (sa), and the page then reads the room once more.
+  // Of two entries the later one always finds the earlier one there, and only the page that came last steps out again. An
+  // entry without that time was here before: the game has written over it since, or an older page wrote it. Whatever the game
+  // writes while the page is still looking waits its turn, or the time would be gone before the others have seen it.
+  // When the room turned out to be full it fails with an error that has full: true, and the entry is on its way out again.
+  var LOOK_MS = 4000, JOIN_MS = 9000;      // no answer in this time: in. The games give up on a join after 10 s
+  function enter(refs, uid, node, max, now) {
+    var me = refs.me, set = me.set, update = me.update, line = [], t0 = Date.now(), v = { sa: { '.sv': 'timestamp' } };
+    function wait(f) { return function () { var a = arguments; return new Promise(function (res) { line.push(function () { res(f.apply(me, a)); }); }); }; }
+    function free(full) {
+      me.set = set; me.update = update;
+      if (!full) { line.forEach(function (f) { f(); }); return; }
+      leave(me, null, true);
+      var e = new Error('full'); e.full = true; throw e;
+    }
+    function isFull(s) {
+      var all = (s && s.val()) || {}, at = (isObj(all[uid]) && all[uid].sa) || Infinity, t = now + Date.now() - t0;
+      return Object.keys(all).filter(function (k) {
+        var o = all[k];
+        return k !== uid && isObj(o) && !o.bye && t - (+o.ts || 0) < SEEN_MS && (!o.sa || o.sa < at || (o.sa === at && k < uid));
+      }).length >= max;
+    }
+    Object.keys(node).forEach(function (k) { v[k] = node[k]; });
+    var sent = me.set(v);
+    me.set = wait(set); me.update = wait(update);
+    return sent.then(function () {
+      // no answer to the second look: in, as the first count said
+      return new Promise(function (res) { setTimeout(res, Math.max(0, Math.min(LOOK_MS, JOIN_MS - (Date.now() - t0)))); refs.players.once('value').then(res, function () { res(); }); });
+    }).then(function (s) { return free(isFull(s)); }, function (e) { free(false); throw e; });
+  }
+
   var CARRY = 'netkeep-match', CARRY_MS = 60000;      // longer than anybody waits for a player who is gone
   function carry(room, uid, match) {
     try { if (match) sessionStorage.setItem(CARRY, JSON.stringify({ room: room, uid: uid, at: Date.now(), match: match })); else sessionStorage.removeItem(CARRY); } catch (e) {}
@@ -281,5 +318,5 @@
     return isObj(m.v) ? m : null;
   }
 
-  G.NetKeep = { line: line, quiet: quiet, hold: hold, leave: leave, alone: alone, carry: carry, carried: carried };
+  G.NetKeep = { line: line, quiet: quiet, hold: hold, leave: leave, enter: enter, alone: alone, carry: carry, carried: carried };
 })(typeof window !== 'undefined' ? window : globalThis);

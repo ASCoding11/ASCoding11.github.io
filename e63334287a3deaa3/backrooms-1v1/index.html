@@ -2723,8 +2723,8 @@ const Net={
     this.refs={room:roomRef,players:roomRef.child('players'),events:roomRef.child('events'),round:roomRef.child('round'),me:roomRef.child('players/'+this.uid)};
     this.j=Math.round(this.now());this.joinT=this.now();this.joinedAt=this.heard=performance.now();this.gone.clear();
     online=true;
-    try{await this.refs.me.set(this.stateOf())}
-    catch(e){online=false;this.refs=null;throw new Error('The database rules blocked the game. They need to allow rooms/br-… the same way they allow Rumble Karts rooms.')}
+    try{await (window.NetKeep&&NetKeep.enter?NetKeep.enter(this.refs,this.uid,this.stateOf(),MAX_ROOM,this.now()):this.refs.me.set(this.stateOf()))}
+    catch(e){online=false;this.refs=null;throw new Error(e.full?'That room is full ('+MAX_ROOM+' players). Pick another code.':'The database rules blocked the game. They need to allow rooms/br-… the same way they allow Rumble Karts rooms.')}
     this.refs.me.onDisconnect().remove();
     // an empty room (or one left over from an older version of the game) starts fresh in the lobby
     const now=Math.round(this.now());
