@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Explore's list opens faster on sharp screens": "La lista de Explore abre más rápido en pantallas nítidas",
+    "Explore": "Explore",
+    "On a MacBook or other Retina screen, the pictures on the Explore page are now about a quarter of the download, and look the same.": "En un MacBook u otra pantalla Retina, las imágenes de la página Explore ahora ocupan cerca de una cuarta parte de la descarga y se ven igual.",
+    "Chromaflage: the practice seeker stops walking past you": "Chromaflage: el buscador de práctica ya no te pasa de largo",
+    "Practice": "Práctica",
+    "In practice, the seeker bot now comes to check when it catches one clear look at a hider with little or no paint. Before, it could glance at you and wander off.": "En práctica, el bot buscador ahora viene a revisar cuando ve claramente, aunque sea una vez, a alguien con poca o ninguna pintura. Antes podía echarte un vistazo y seguir de largo.",
+    "Good paint still hides you just as well.": "Una buena pintura te sigue escondiendo igual de bien.",
     "3D games get their sharp picture back": "Los juegos 3D recuperan su imagen nítida",
     "3D games": "Juegos 3D",
     "A 3D game that turned blurry after one slow moment now sharpens again while you play. Before, it stayed blurry, on later visits too.": "Un juego 3D que se veía borroso tras un momento lento ahora recupera la nitidez mientras juegas. Antes se quedaba borroso, también en visitas posteriores.",

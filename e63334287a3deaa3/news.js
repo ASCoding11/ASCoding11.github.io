@@ -117,6 +117,13 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.100', title: 'Explore\'s list opens faster on sharp screens', kind: 'fix',
+     tags: ['Explore'], items: [
+      'On a MacBook or other Retina screen, the pictures on the Explore page are now about a quarter of the download, and look the same.']},
+    {date: '2026-12-25', version: '2.233.99', title: 'Chromaflage: the practice seeker stops walking past you', kind: 'fix',
+     tags: ['Chromaflage', 'Practice'], items: [
+      'In practice, the seeker bot now comes to check when it catches one clear look at a hider with little or no paint. Before, it could glance at you and wander off.',
+      'Good paint still hides you just as well.']},
     {date: '2026-12-25', version: '2.233.98', title: '3D games get their sharp picture back', kind: 'fix',
      tags: ['3D games'], items: [
       'A 3D game that turned blurry after one slow moment now sharpens again while you play. Before, it stayed blurry, on later visits too.',
