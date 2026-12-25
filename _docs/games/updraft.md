@@ -294,7 +294,8 @@ draws under 20 pictures a second.
 
 **Spanish:** it loads `../lang.js` and its own words (and Gear's) in `updraft/es.js`; zone names, signs and Gear are
 translated. Text drawn on canvases or built in code uses `TX()` (`T` is the textures here); signs in the world are
-drawn when the course is built, so they change language on the next load. The EN | ES switch is in Settings.
+drawn when the course is built, so they change language on the next load. The EN | ES switch is in Settings. A climber
+with no name is sent as `Climber`; `shownName()` puts that in the viewer's language only where it is shown.
 
 **Two controls lists (December 2026):** How to play has one list for a touch screen (`dl.keys.tOnly`, the names on the buttons) and one for
 keys (`dl.keys.kbOnly`). When a control changes, change both.
