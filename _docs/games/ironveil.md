@@ -20,7 +20,8 @@ are this game's own.
 
 **Campaign:** the title's Missions list shows every mission (done with its grade, ready, locked until the one before
 is done, or coming soon); `?unlock` unlocks all for testing. The world for one mission is built at start-up, so
-choosing another reloads the page with `?m=<id>` (the last one chosen is remembered). In every mission you put
+choosing another reloads the page with `?m=<id>` (the last one chosen is remembered; the menu is back at once, see
+"The menu comes first"). In every mission you put
 charges on targets (stand at one, look at it, hold E for 2.4 s; the fuse burns 6 s; there must be nothing solid
 between you and it and you must be standing level with it, so a charge can't be set through a wall or from the river
 under the bridge), each blast brings reinforcements and is a checkpoint (dying restarts from the last one; the HUD
@@ -151,6 +152,16 @@ mission from its opening", and **Reset the story** (`resetStory` in `js/main.js`
 (the first press turns it red and says what it will erase), it puts the campaign back as on a first visit, clearing
 every mission's record and grade (`missions`) and which films have played (`seen`), and reopens the page on mission
 1; settings, key bindings and the control hints already learnt are kept.
+
+**The menu comes first (25 December 2026; test: `play.js --menus`).** The title used to come up only when the whole
+mission was built. Now `boot()` in `js/main.js` shows it as soon as the page is there and builds the world behind it in
+small steps (`MO.level.steps`, the two guns one by one with `MO.weapon.ahead`, the three men one by one), so the menu
+answers in between; a bar along the foot of the title (`.t-load`) says how far it is. Missions, Story, Settings and
+Controls work meanwhile. What needs the world (Deploy, Continue, a film) goes through `whenBuilt`: pressed early, it takes
+the mouse on that press, brings the loading screen back (`#boot` loses `away`) and goes in by itself when `booted`. Measured
+in the cloud workspace: the menu after 0.5 s in place of 7 to 10, the whole mission built in the same time as before. A
+new step of the start must be short, or be split. `window.__ready` still means that everything is there. Asking for the
+shaders and the pictures earlier was tried and took longer. Warzone still loads first and then shows its lobby.
 
 **When something goes wrong (22 December 2026):** settings of the wrong kind or out of range go back to their
 defaults (`js/core.js`); if a step of the start fails, the loading screen says so and has a Reload button; if the
@@ -595,8 +606,8 @@ shoulder straps and a radio aerial, lit by a warm key that pools on his head and
 dark, a cold back light that rims the far edge and glows in the haze beside it, in the rain, graded nearly black and
 white with grain. It is a square picture made by a signed-distance fragment shader of its own, without three.js (so
 AutoRes never sees it), once: it starts only after the loading screen's first frame, its program builds off the main
-thread where the browser allows (`KHR_parallel_shader_compile`), it draws in bands of about 20 ms, is copied into
-both screens, and its graphics context is let go. On the title it pushes in slowly with a haze drifting over it (no
+thread where the browser allows (`KHR_parallel_shader_compile`), it draws in bands of about 20 ms and asks once a frame whether
+the card is done with one (a WebGL 2 fence; waiting on the spot kept the menu away), is copied into both screens, and its graphics context is let go. On the title it pushes in slowly with a haze drifting over it (no
 motion for players who ask for less); once the loading screen has faded it leaves the page with its copy of the
 picture. A first visit's content note ("Before you play") has the title's look: the same picture behind it (copied
 in while it shows, let go when it closes), a stencil heading and the two choices as bars. Since 22 December 2026 it

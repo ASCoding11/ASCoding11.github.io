@@ -34,13 +34,26 @@
     var amb = new THREE.AmbientLight(lin('#ffffff'), 0.12); scene.add(amb);
 
     // ---------------------------------------------------------------- ground
-    // each area has its own ground: two close shades in a soft 2 m check (mown, not flat), with a few specks
+    // each area has its own ground: an 8 m tile painted once, soft light and dark patches with short blades of grass on them, and
+    // clover here and there ('snow' and 'earth': dimples and small stones instead). Until 25 December 2026 it was a 2 m check, and a
+    // new camp, with nothing built on it yet, was mostly that check
     var AREA_COL = { meadow: ['#86e05c', '#93e66a'], forest: ['#5fd36e', '#6cda7b'], hills: ['#f2c45a', '#f7cf6e'], redwoods: ['#49c98a', '#57d197'], frost: ['#bfe2f4', '#c9e8f8'], ember: ['#de9463', '#e39b69'] };
-    function groundMat(cols, w, d, seed) {
-      var cv = document.createElement('canvas'); cv.width = cv.height = 128; var x = cv.getContext('2d'), r = rng(seed);
-      x.fillStyle = cols[0]; x.fillRect(0, 0, 128, 128); x.fillStyle = cols[1]; x.fillRect(0, 0, 64, 64); x.fillRect(64, 64, 64, 64);
-      for (var i = 0; i < 26; i++) { x.fillStyle = i % 2 ? 'rgba(255,255,255,.16)' : 'rgba(0,60,30,.07)'; x.beginPath(); x.arc(r() * 128, r() * 128, 1.5 + r() * 2.5, 0, 7); x.fill(); }
-      var t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(w / 4, d / 4); t.anisotropy = 4;
+    var LAND = { frost: 'snow', ember: 'earth' };
+    function groundMat(cols, w, d, seed, land) {
+      var N = HW.lite ? 256 : 512, k = N / 512, cv = document.createElement('canvas'); cv.width = cv.height = N; var x = cv.getContext('2d'), r = rng(seed), i;
+      x.scale(k, k); x.fillStyle = cols[0]; x.fillRect(0, 0, 512, 512);
+      function wrap(px, py, R, draw) { for (var a = -512; a <= 512; a += 512) for (var b = -512; b <= 512; b += 512) if (px + a > -R && px + a < 512 + R && py + b > -R && py + b < 512 + R) { x.save(); x.translate(px + a, py + b); draw(); x.restore(); } }
+      function patch(c, a) { var R = 60 + r() * 90; wrap(r() * 512, r() * 512, R, function () { var g = x.createRadialGradient(0, 0, 0, 0, 0, R); g.addColorStop(0, c); g.addColorStop(0.55, c); g.addColorStop(1, c.replace(/[\d.]+\)$/, '0)')); x.globalAlpha = a; x.fillStyle = g; x.beginPath(); x.arc(0, 0, R, 0, 7); x.fill(); }); }
+      var lt = 'rgba(' + [1, 3, 5].map(function (j) { return parseInt(cols[1].substr(j, 2), 16); }).join() + ',1)';
+      for (i = 0; i < 15; i++) patch(lt, 0.75);
+      for (i = 0; i < 7; i++) patch('rgba(0,70,40,1)', land ? 0.035 : 0.055);
+      x.lineCap = 'round';
+      for (i = 0; i < (land ? 26 : 120); i++) (function (px, py, up) {
+        if (land) { var q = 3 + r() * 5; wrap(px, py, 12, function () { x.fillStyle = up ? 'rgba(255,255,255,.3)' : land === 'snow' ? 'rgba(80,140,190,.13)' : 'rgba(110,50,20,.16)'; x.beginPath(); x.ellipse(0, 0, q, q * 0.6, 0, 0, 7); x.fill(); }); return; }
+        var h = 7 + r() * 7, l = (r() - 0.5) * 5; wrap(px, py, 20, function () { x.strokeStyle = up ? 'rgba(255,255,210,.34)' : 'rgba(0,90,40,.17)'; x.lineWidth = 2.6; [-5, 0, 5].forEach(function (o) { x.beginPath(); x.moveTo(o * 0.6, 0); x.quadraticCurveTo(o * 0.8, -h * 0.6, o * 1.5 + l, -h * (o ? 0.8 : 1.1)); x.stroke(); }); });
+      })(r() * 512, r() * 512, r() < 0.45);
+      if (!land) for (i = 0; i < 9; i++) (function (px, py) { for (var j = 0; j < 5; j++) { var a = r() * 6.28, m = r() * 16; wrap(px + Math.cos(a) * m, py + Math.sin(a) * m, 6, function () { x.fillStyle = 'rgba(255,255,255,.55)'; x.beginPath(); x.arc(0, 0, 2.1, 0, 7); x.fill(); }); } })(r() * 512, r() * 512);
+      var t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(w / 8, d / 8); t.anisotropy = 8;
       if ('colorSpace' in t) t.colorSpace = THREE.SRGBColorSpace; else t.encoding = THREE.sRGBEncoding;
       return new THREE.MeshToonMaterial({ map: t, gradientMap: M.grad });
     }
@@ -48,7 +61,7 @@
     var areaFx = {};
     D.AREAS.forEach(function (a, ai) {
       var r = a.rect, w = r[1] - r[0], d = r[3] - r[2];
-      var g = new THREE.Mesh(new THREE.PlaneGeometry(w, d), groundMat(AREA_COL[a.id], w, d, 21 + ai)); g.rotation.x = -Math.PI / 2; g.position.set((r[0] + r[1]) / 2, 0, (r[2] + r[3]) / 2); g.receiveShadow = true; scene.add(g);
+      var g = new THREE.Mesh(new THREE.PlaneGeometry(w, d), groundMat(AREA_COL[a.id], w, d, 21 + ai, LAND[a.id])); g.rotation.x = -Math.PI / 2; g.position.set((r[0] + r[1]) / 2, 0, (r[2] + r[3]) / 2); g.receiveShadow = true; scene.add(g);
       // a shade over areas still to open
       var shade = new THREE.Mesh(new THREE.PlaneGeometry(w, d), M.basic('#ffffff', { transparent: true, opacity: 0.3, depthWrite: false })); shade.rotation.x = -Math.PI / 2; shade.position.set((r[0] + r[1]) / 2, 0.015, (r[2] + r[3]) / 2); scene.add(shade);
       areaFx[a.id] = { ground: g, shade: shade };
@@ -99,18 +112,29 @@
     var ripple = new THREE.Mesh(new THREE.PlaneGeometry(120, 3.4), new THREE.MeshBasicMaterial({ map: streamTex, transparent: true, depthWrite: false })); ripple.rotation.x = -Math.PI / 2; ripple.position.set(0, 0.02, 14.6); scene.add(ripple);
     // sandy paths between the places you walk most
     // (each has a darker rim under it, so its edge reads against the grass)
-    var pathM = M.mat('#f6dc96'), rimM = M.mat('#dfbf6c');
+    // (round ends, and all of them in two shapes: rims and sand. They were a plane each, with square corners that stuck out of the round
+    // zones, and twenty draw calls)
+    var RIM = [], SAND = [], WAYS = [];
     function path(x1, z1, x2, z2, w) {
-      var len = Math.hypot(x2 - x1, z2 - z1), a = Math.atan2(z2 - z1, x2 - x1) * -1;
-      [[rimM, 0.3, 0.005], [pathM, 0, 0.008]].forEach(function (q) {
-        var p = new THREE.Mesh(new THREE.PlaneGeometry(len + w + q[1], w + q[1]), q[0]);
-        p.rotation.x = -Math.PI / 2; p.rotation.z = a; p.position.set((x1 + x2) / 2, q[2], (z1 + z2) / 2); p.receiveShadow = true; scene.add(p);
+      WAYS.push([x1, z1, x2, z2, w / 2 + 0.25]);
+      var a = Math.atan2(z2 - z1, x2 - x1);
+      [[RIM, w / 2 + 0.15, 0.005], [SAND, w / 2, 0.008]].forEach(function (q) {
+        var pts = []; [[x2, z2, a - Math.PI / 2], [x1, z1, a + Math.PI / 2]].forEach(function (e) { for (var i = 0; i <= 10; i++) pts.push([e[0] + Math.cos(e[2] + i * Math.PI / 10) * q[1], e[1] + Math.sin(e[2] + i * Math.PI / 10) * q[1]]); });
+        for (var i = 1; i + 1 < pts.length; i++) [pts[0], pts[i + 1], pts[i]].forEach(function (v) { q[0].push(v[0], q[2], v[1]); });
       });
+    }
+    function onPath(x, z) { return WAYS.some(function (q) { var dx = q[2] - q[0], dz = q[3] - q[1], t = Math.max(0, Math.min(1, ((x - q[0]) * dx + (z - q[1]) * dz) / (dx * dx + dz * dz))); return Math.hypot(x - q[0] - dx * t, z - q[1] - dz * t) < q[4]; }); }
+    function laid(P, mat) {
+      var g = new THREE.BufferGeometry(), n = [], u = []; for (var i = 0; i < P.length; i += 3) { n.push(0, 1, 0); u.push(P[i] / 6, P[i + 2] / 6); }
+      g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(u, 2));
+      var m = new THREE.Mesh(g, mat); m.receiveShadow = true; scene.add(m); return m;
     }
     // the loop: trees -> sawmill (in, then out) -> the counter -> the cash, and the customers' road up from the bridge
     path(-1.5, -3, 5.5, -3, 2.4); path(5.5, -3, 7.5, 2.6, 2.2); path(7.5, 2.6, 7.5, 7.2, 2.2); path(-4.6, 0.6, -1.5, -3, 1.6);
-    path(D.SHOP.spawn[0], 12.6, D.SHOP.road[0], D.SHOP.road[1], 1.5); path(-1.1, 2.6, 5.4, 2.6, 1.2);
-    path(7, -3, 24, 2, 1.8); path(-12, 2, -24, 2, 1.6); path(-1.5, -6, -1.5, -20, 1.8); path(-27, -20, 27, -20, 1.6);
+    path(D.SHOP.spawn[0], 12.6, D.SHOP.road[0], 2.6, 1.5); path(-1.1, 2.6, 5.4, 2.6, 1.2);
+    path(7, -3, 24, 2, 1.8); path(-12, 2, -24, 2, 1.6); path(-1.5, -3, -1.5, -20, 1.8); path(-27, -20, 27, -20, 1.6);
+
+    laid(RIM, M.mat('#dfbf6c')); laid(SAND, groundMat(['#f4d98f', '#f9e3a4'], 8, 8, 9, 'sand'));
 
     // scattered flowers, bushes, rocks (instanced; kept off the places you walk to)
     var keep = [];
@@ -118,6 +142,7 @@
     D.PADS.forEach(function (p) { keep.push([p.x, p.z, 1.8]); });
     for (var sk in D.STATIONS) { var sd = D.STATIONS[sk]; keep.push([sd.in[0], sd.in[1], 2], [sd.out[0], sd.out[1], 2]); var bb = sd.body; keep.push([(bb[0] + bb[1]) / 2, (bb[2] + bb[3]) / 2, 3.4]); }
     keep.push([D.MARKET.sell[0], D.MARKET.sell[1], 2], [D.MARKET.cash[0], D.MARKET.cash[1], 2], [10.6, 4.9, 3.8], [D.LEGACY.stone[0], D.LEGACY.stone[1], 2], [D.LEGACY.zone[0], D.LEGACY.zone[1], 2], [D.PLAYER.start[0], D.PLAYER.start[1], 2], [D.SPOTS.stand[0], D.SPOTS.stand[1], 2], [D.SHOP.counter[0], D.SHOP.counter[1], 2], [D.SHOP.stockAt[0], D.SHOP.stockAt[1], 1.4], [D.SPOTS.bench[0] + 0.9, D.SPOTS.bench[1] + 0.6, 2.4]);
+    [[-2.2, 11.5], [8, 11.5], [-9.25, -8.4]].forEach(function (q) { keep.push([q[0], q[1], 1.9]); });   // the names of the pad groups
     for (var shk in D.SHEDS) { var sb = D.SHEDS[shk]; keep.push([(sb[0] + sb[1]) / 2, (sb[2] + sb[3]) / 2, Math.max(sb[1] - sb[0], sb[3] - sb[2]) * 0.72]); }
     keep.push([D.HOUSE.at[0], D.HOUSE.at[1], 4], [D.HOUSE.at[0] - 4, D.HOUSE.at[1] + 2.5, 2.2], [D.HOUSE.at[0] + 5, D.HOUSE.at[1] - 0.6, 1.5], [D.HOUSE.drop[0], D.HOUSE.drop[1], 2], [D.HOUSE.land[0], D.HOUSE.land[2], 1.6], [D.HALL.door[0], D.HALL.door[1], 2], [35.2, 3.3, 1.8], [D.BOAT.drop[0], D.BOAT.drop[1], 2]);
     var WIDE = { band: 2.3, cake: 1.9, sheet: 1.6, seesaw: 1.8, sheep: 1.8, hens: 1.7, hop: 1.7, engine: 1.6 }; D.BOAT.gifts.forEach(function (q) { keep.push([q[2][0], q[2][1], WIDE[q[0]] || 1.4]); });
@@ -131,24 +156,40 @@
     // (tint: other colours for a spot, so bushes are frosted on the ridge and scorched in the canyon)
     function inA(id, x, z) { var q = core.AREA[id].rect; return x > q[0] && x < q[1] && z > q[2] && z < q[3]; }
     function bushTint(x, z) { return inA('frost', x, z) ? ['#eaf7ff', '#d3ecfa', '#9fd6ef'] : inA('ember', x, z) ? ['#a8502c', '#c96a35', '#ffb13b'] : inA('hills', x, z) ? ['#ff9a4a', '#ffc24d', '#e8743c', '#7ee36a'] : null; }
-    function scatter(geo, mat, n, seed, colors, sMin, sMax, y, area, tint) {
-      var r = rng(seed), m = new THREE.InstancedMesh(geo, mat, n), o = new THREE.Object3D(), c = new THREE.Color(), k = 0, tries = 0;
+    // (more: spots of their own, [x, z, colour], on top of the n thrown anywhere)
+    function scatter(geo, mat, n, seed, colors, sMin, sMax, y, area, tint, more) {
+      more = more || []; var r = rng(seed), m = new THREE.InstancedMesh(geo, mat, n + more.length), o = new THREE.Object3D(), c = new THREE.Color(), k = 0, tries = 0;
       while (k < n && tries < n * 30) {
         tries++;
         var x = area[0] + r() * (area[1] - area[0]), z = area[2] + r() * (area[3] - area[2]);
-        if (!free(x, z)) continue;
+        if (!free(x, z) || onPath(x, z)) continue;
         var s = sMin + r() * (sMax - sMin);
         o.position.set(x, y * s, z); o.scale.setScalar(s); o.rotation.set(0, r() * 6.28, 0); o.updateMatrix(); m.setMatrixAt(k, o.matrix);
         var cl = tint ? tint(x, z) || colors : colors;
         c.copy(lin(cl[Math.floor(r() * cl.length)])); m.setColorAt(k, c); k++;
       }
+      more.forEach(function (q) { var s = sMin + r() * (sMax - sMin); o.position.set(q[0], y * s, q[1]); o.scale.setScalar(s); o.rotation.set(0, r() * 6.28, 0); o.updateMatrix(); m.setMatrixAt(k, o.matrix); m.setColorAt(k++, c.copy(lin(q[2]))); });
       m.count = k; m.castShadow = false; m.receiveShadow = true; scene.add(m); return m;
     }
     var deco = [];
     var W0 = M.wild, vcol = HW.Craft.material('toon'), all = [-60, 60, -60, 40];
+    // drifts: flowers grow in patches of two colours with longer grass among them, most of them where a new camp starts
+    var BLOOMS = [], BLADES = [];
+    (function () {
+      var r = rng(51), PAIR = [['#ffffff', '#ffd23f'], ['#ff5d8f', '#ffd0de'], ['#b28dff', '#ffffff'], ['#ff9f1c', '#ffd23f'], ['#4fc3ff', '#ffffff']], mids = [], nth = 0;
+      [['meadow', 15, ['#5fc94a', '#7edb58', '#4fb84a']], ['forest', 12, ['#43b85a', '#5fd070', '#37a552']], ['hills', 8, ['#e0a93a', '#c98f2c', '#f0c052']], ['redwoods', 7, ['#2f9e6c', '#3cb87e']], [[-26, 26, 17.2, 21], 9, ['#5fc94a', '#7edb58']]].forEach(function (q) {
+        var A = q[0].join ? q[0] : core.AREA[q[0]].rect, left = q[1];
+        for (var t = 0; t < 400 && left; t++) {
+          var x = A[0] + 1 + r() * (A[1] - A[0] - 2), z = A[2] + 1 + r() * (A[3] - A[2] - 2);
+          if (!free(x, z) || mids.some(function (m) { return Math.hypot(m[0] - x, m[1] - z) < 2.7; })) continue;
+          mids.push([x, z]); left--; var two = PAIR[nth++ % PAIR.length], R = 0.7 + r() * 0.7;
+          for (var i = 0; i < 17; i++) { var a = r() * 6.28, d = Math.sqrt(r()) * R, fx = x + Math.cos(a) * d * 1.25, fz = z + Math.sin(a) * d; if (free(fx, fz) && !onPath(fx, fz)) (i < 9 ? BLOOMS : BLADES).push([fx, fz, i < 9 ? two[i % 3 ? 0 : 1] : q[2][i % q[2].length]]); }
+        }
+      });
+    })();
     // flowers: the petals take the colour of the spot, the stems (a second mesh on the same spots) stay green
-    var fl = W0.flower(); deco.push(scatter(fl[1], vcol, 360, 11, ['#ff5d8f', '#ffd23f', '#ffffff', '#b28dff', '#ff9f1c', '#4fc3ff'], 1.1, 1.9, 0, all));
-    var stems = new THREE.InstancedMesh(fl[0], vcol, 360); stems.instanceMatrix = deco[0].instanceMatrix; stems.count = deco[0].count; stems.receiveShadow = true; deco[0].add(stems);
+    var fl = W0.flower(); deco.push(scatter(fl[1], vcol, 200, 11, ['#ff5d8f', '#ffd23f', '#ffffff', '#b28dff', '#ff9f1c', '#4fc3ff'], 1.1, 1.9, 0, all, null, BLOOMS));
+    var stems = new THREE.InstancedMesh(fl[0], vcol, deco[0].count); stems.instanceMatrix = deco[0].instanceMatrix; stems.count = deco[0].count; stems.receiveShadow = true; deco[0].add(stems);
     deco.push(scatter(W0.bush(), vcol, 90, 12, ['#3fcf5a', '#5be36f', '#2fb64c', '#7ee36a'], 0.6, 1.3, 0.45, all, bushTint));
     deco.push(scatter(W0.rock(5, 0.45), vcol, 50, 13, ['#c9d1e0', '#aab4c8', '#e0e6f0'], 0.5, 1.2, 0.3, all));
     // the far lands get their own scenery: ice shards on the ridge, dark rock and glowing crystals in the canyon
@@ -156,7 +197,7 @@
     deco.push(scatter(W0.rock(9, 0.55), vcol, 36, 15, ['#5a3a30', '#6b443a', '#472e27'], 0.6, 1.6, 0.3, core.AREA.ember.rect));
     deco.push(scatter(W0.shards(5, 0.72, 0.1, 7), HW.Craft.material('toon', '#7a2400'), 30, 16, ['#ffb13b', '#ff7a3d', '#ffd23f'], 0.6, 1.3, 0.24, core.AREA.ember.rect));
     // tufts of longer grass
-    deco.push(scatter(W0.tuft(), vcol, 420, 17, ['#5fc94a', '#7edb58', '#4fb84a'], 0.8, 1.5, 0, all, function (x, z) { return inA('frost', x, z) ? ['#eaf7ff', '#b9dff2'] : inA('ember', x, z) ? ['#b5653a', '#8a4a2c'] : inA('hills', x, z) ? ['#e0a93a', '#c98f2c', '#f0c052'] : inA('redwoods', x, z) ? ['#2f9e6c', '#3cb87e'] : null; }));
+    deco.push(scatter(W0.tuft(), vcol, 420, 17, ['#5fc94a', '#7edb58', '#4fb84a'], 0.8, 1.5, 0, all, function (x, z) { return inA('frost', x, z) ? ['#eaf7ff', '#b9dff2'] : inA('ember', x, z) ? ['#b5653a', '#8a4a2c'] : inA('hills', x, z) ? ['#e0a93a', '#c98f2c', '#f0c052'] : inA('redwoods', x, z) ? ['#2f9e6c', '#3cb87e'] : null; }, BLADES));
     // along the stream: reeds and stones on the banks, lily pads on the water, and the bridge customers come over
     (function () {
       var bx = D.SHOP.spawn[0], b = M.bridge(2.3, 4.5), r = rng(31); b.position.set(bx, 0, 14.6); scene.add(b);
@@ -382,10 +423,10 @@
     function tr(en) { try { return window.BackRoomLang ? BackRoomLang.t(en) : en; } catch (e) { return en; } }
     function wordTex(txt) {
       var cv = document.createElement('canvas'); cv.width = 512; cv.height = 96; var x = cv.getContext('2d');
-      x.font = '700 64px Fredoka, Nunito, sans-serif';
-      var fit = Math.min(1, 490 / Math.max(1, x.measureText(txt).width)); if (fit < 1) x.font = '700 ' + Math.floor(64 * fit) + 'px Fredoka, Nunito, sans-serif';   // a long translation shrinks to fit
+      x.font = '800 72px Fredoka, Nunito, sans-serif';
+      var fit = Math.min(1, 490 / Math.max(1, x.measureText(txt).width)); if (fit < 1) x.font = '800 ' + Math.floor(72 * fit) + 'px Fredoka, Nunito, sans-serif';   // a long translation shrinks to fit
       x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round';
-      x.lineWidth = 10; x.strokeStyle = 'rgba(255,255,255,.85)'; x.strokeText(txt, 256, 50); x.fillStyle = 'rgba(31,42,68,.78)'; x.fillText(txt, 256, 50);   // ink on a white edge: reads on the plaza and on the grass
+      x.lineWidth = 16; x.strokeStyle = '#ffffff'; x.strokeText(txt, 256, 50); x.fillStyle = '#1f2a44'; x.fillText(txt, 256, 50);   // solid ink on a white edge, like every label (see-through ink read as grey on the grass)
       var t = new THREE.CanvasTexture(cv); if ('colorSpace' in t) t.colorSpace = THREE.SRGBColorSpace; else t.encoding = THREE.sRGBEncoding; return t;
     }
     // a plaza: a pale rounded slab with a white rim
@@ -403,8 +444,8 @@
       var d = bot - top, cz = (top + bot) / 2;
       var g = new THREE.Group();
       var plaza = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ map: plazaTex(w, d), transparent: true, depthWrite: false }));
-      plaza.rotation.x = -Math.PI / 2; plaza.position.set(cx, 0.012, cz); g.add(plaza);
-      var word = new THREE.Mesh(new THREE.PlaneGeometry(3.7, 0.7), new THREE.MeshBasicMaterial({ map: wordTex(tr(GRP_NAME[k])), transparent: true, depthWrite: false }));
+      plaza.rotation.x = -Math.PI / 2; plaza.position.set(cx, 0.012, cz); plaza.renderOrder = -1; g.add(plaza);   // first: drawn after its pads and its name it lay over them like a haze
+      var word = new THREE.Mesh(new THREE.PlaneGeometry(4.5, 0.84), new THREE.MeshBasicMaterial({ map: wordTex(tr(GRP_NAME[k])), transparent: true, depthWrite: false }));
       word.rotation.x = -Math.PI / 2; word.position.set(cx, 0.03, wz); g.add(word);
       g.visible = false; scene.add(g); b.g = g; b.word = word; b.pop = 0;
     });
