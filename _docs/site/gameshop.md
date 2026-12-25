@@ -18,6 +18,9 @@ same in every game.
   `data-locker` is the button "Wear it" presses. The comment at the top of the file lists the rest.
 - **It also fetches `soundback.js`** (see [soundback.md](soundback.md)), because it is the one file every game loads. That has
   nothing to do with the shop and runs for everyone.
+- **And it keeps sliders still while scrolling**, for the same reason: a thumb that lands on a slider and scrolls the page
+  used to change the setting (Chrome moves the slider before it knows it's a scroll). On `pointercancel` the slider gets
+  its value back and an `input` event, so the game hears about it.
 - **Nobody picks the look they get (owners' rule, December 2026).** Everything worn, in every game, comes out of a
   drop, by chance. Buying is still easy (a drop is two taps, from $0.29), getting everything is not. Bought
   directly, because they are not looks: the tycoons' game passes, cash and boosts, and Golf Tour's XP packs (not on
