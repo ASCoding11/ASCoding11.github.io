@@ -7,6 +7,12 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Slither Snake: play with a controller": "Slither Snake: juega con un control",
+    "Slither Snake": "Slither Snake",
+    "Turn with A and D and the snake keeps the direction you gave it, instead of swinging back to the mouse": "Gira con A y D y la serpiente mantiene tu dirección en vez de volver hacia el ratón",
+    "Switching windows pauses practice": "Cambiar de ventana pausa la práctica",
+    "Plug in an Xbox, PlayStation or Nintendo controller and play, menus included": "Conecta un control de Xbox, PlayStation o Nintendo y juega, también en los menús",
+    "The pause menu lists every button by the name on your own controller": "El menú de pausa muestra cada botón con el nombre que lleva en tu control",
     "Updraft: climbers move like real people": "Updraft: los escaladores se mueven como personas reales",
     "Updraft": "Updraft",
     "Running, sprinting, long leaps and hard landings now use real people's moves, recorded with motion capture.": "Correr, esprintar, los saltos largos y los aterrizajes duros ahora usan movimientos de personas reales, grabados con captura de movimiento.",
