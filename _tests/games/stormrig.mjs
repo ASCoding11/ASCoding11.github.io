@@ -195,6 +195,23 @@ export default {
           return { at: m.x.toFixed(0) + ', ' + m.z.toFixed(0), ground: hit ? hit.point.y - feet : 99, push: Math.hypot(p.x - m.x, p.z - m.z) }; }); });
       t.same(off.length, 6, 'the men on the masts');
       for (const m of off) t.check(Math.abs(m.ground) <= .15 && m.push < .1, 'the man posted at ' + m.at + ' starts ' + Math.abs(m.ground * 100).toFixed(0) + ' cm ' + (m.ground > 0 ? 'under' : 'over') + ' the ground that is drawn, and is shoved ' + m.push.toFixed(2) + ' m');
+    // the lift belongs to the post: a man walked off it stands on the ground where he gets to
+    const walked = await t.eval(() => {
+      const W = SR.W, p = __men[0], g0 = W.ground(p.x, p.z, p.y, .5).y, v = new THREE.Vector3(), spot = [];
+      for (let a = 0; a < 32 && !spot.length; a++) { const x = p.x + Math.sin(a * Math.PI / 16) * 3, z = p.z + Math.cos(a * Math.PI / 16) * 3, y = W.ground(x, z, g0 + .3, .5).y; v.set(x, y, z); W.move(v, 0, 0, .32, 1.7); if (Math.abs(y - g0) < .1 && Math.hypot(v.x - x, v.z - z) < .01) spot.push(x, z); }
+      window.__walk = { m: SR.Foes.man('lampman', p.x, p.y, p.z, { lift: .26, brain: SR.Foes.IDLE }), spot }; return spot.length;
+    });
+    t.same(walked, 2, 'somewhere on the deck to walk him to');
+    const above = () => t.eval(() => { const m = __walk.m; return m.pos.y - SR.W.ground(m.pos.x, m.pos.z, m.pos.y, .5).y; });
+    await t.run(800); const posted = await above();
+    t.check(Math.abs(posted - .26) <= .03, 'at his post a lifted man stands ' + (posted * 100).toFixed(0) + ' cm up, not 26');
+    await t.eval(() => { const m = __walk.m; m.pos.x = __walk.spot[0]; m.pos.z = __walk.spot[1]; });
+    await t.run(800); const off2 = await above();
+    t.check(Math.abs(off2) <= .03, 'moved 3 m off his post a lifted man stands ' + (off2 * 100).toFixed(0) + ' cm off the ground');
+    // and once he has fallen it is gone, even back at the post
+    await t.eval(() => { const m = __walk.m; m.pos.x = m.post[0]; m.pos.z = m.post[1]; m.pos.y += 1.5; });
+    await t.run(1500); const fallen = await above();
+    t.check(Math.abs(fallen) <= .03, 'after a fall a lifted man stands ' + (fallen * 100).toFixed(0) + ' cm off the ground');
     },
 
     'the Breakwater moves with its whole weight: its hips over the foot it stands on, no elbow that flips over, and it fights on with one arm': async t => {
@@ -246,7 +263,9 @@ export default {
     { name: 'the flying suit stands like a dummy', file: 'js/bird.js', find: 'actor.atRest = true;', put: '', test: 'left standing, the flying suit is alive: its weight goes from boot to boot, the boots stay put, and it holds still on the pause screen' },
     { name: 'a man who has fired stays in his crouch', file: 'js/foes.js', find: ' ready *= 1 - a.easy;', put: '', test: 'a man who has fired his gun stands up out of his crouch, and is back in it with the gun up as quickly as before' },
     { name: 'a man standing easy looks about him', file: 'js/chars.js', find: '0.9 * (this._easyW || 0)', put: '0', test: 'a man who has fired his gun stands up out of his crouch, and is back in it with the gun up as quickly as before' },
-    { name: 'a man on a mast stands in the rock', file: 'js/levels/eye.js', find: 'if (i === 1) posts[1] = [-4.3, -1.5];', put: '', test: 'the men posted on a storm mast stand on the deck that is drawn, not in a heap of rock on it' },
+    { name: 'a lifted man floats away from his post', file: 'js/foes.js', find: '* M.sat(2.5 - Math.hypot(this.pos.x - this.post[0], this.pos.z - this.post[1]))', put: '', test: 'the men posted on a storm mast stand on the deck that is drawn, not in a heap of rock on it' },
+  { name: 'a man keeps his lift after a fall', file: 'js/foes.js', find: 'this.lift = 0; gy = g.y;', put: '', test: 'the men posted on a storm mast stand on the deck that is drawn, not in a heap of rock on it' },
+  { name: 'a man on a mast stands in the rock', file: 'js/levels/eye.js', find: 'if (i === 1) posts[1] = [-4.3, -1.5];', put: '', test: 'the men posted on a storm mast stand on the deck that is drawn, not in a heap of rock on it' },
     { name: 'a blow only rocks the heavy suit', file: 'js/kettle.js', find: 'var on = S.reT < .9 && ', put: 'var on = false && ', test: 'a blow shows on the heavy suit, from the side it came from and on Easy too, and makes it step without skating' },
     { name: 'the heavy suit skates when it is pushed', file: 'js/kettle.js', find: 'S.brace = P.spd < .8;', put: 'S.brace = false;', test: 'a blow shows on the heavy suit, from the side it came from and on Easy too, and makes it step without skating' },
     { name: 'on Easy a wrench does not show', file: 'js/kettle.js', find: 'if (!hard || G.cine', put: 'if (dmg < 6 || G.cine', test: 'a blow shows on the heavy suit, from the side it came from and on Easy too, and makes it step without skating' },

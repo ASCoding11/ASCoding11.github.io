@@ -20,6 +20,7 @@
 
   function Man(kind, x, y, z, o) {
     o = o || {}; var D = this.D = KINDS[kind]; this.kind = kind; this.o = o; this.hpMax = this.hp = (o.hp || D.hp) * SR.diff().hp; this.r = .42; this.half = .45; this.bound = .95; this.alive = true; this.team = 'wreckers';
+    this.lift = o.lift || 0; this.post = this.lift ? [x, z] : null;
     this.pos = new V3(x, y, z); this.pp = this.pos.clone(); this.c = new V3(x, y + .95, z); this.aim = new V3(x, y + 1.25, z); this.vel = new V3(); this.yaw = this.face0 = o.yaw || 0; this.want = this.yaw; this.spd = 0; this.mood = 'idle'; this.t = Math.random() * 9; this.id = Math.random();
     var a = this.a = SR.Chars.spawn(kind); a.man = this; SR.R.scene.add(a.root); a.root.position.copy(this.pos); a.root.rotation.y = this.yaw; a.quick = D.stout ? .85 : 1; this.wn = o.weapon === undefined ? D.w : o.weapon; if (this.wn) { this.gun = SR.Props.make(this.wn); a.hold(this.gun); } this.ranged = this.wn && this.wn !== 'wrench'; var me = this; a.onLod = function (l) { if (me.gun) SR.Props.far(me.gun, l > 0); if (me.hatch) SR.Props.far(me.hatch.o, l > 0); }; if (o.hatch) SR.Hatch.give(this);
     this.path = null; this.pi = 0; this.moveS = 0; this.down = 0; this.stag = 0; this.wait = Math.random(); this.fireT = M.rnd(.6, 2.2); this.aimT = 0; this.burst = 0; this.brain = o.brain || E.FIGHT; this.aimYaw = 0; this.aimP = 0; this.armed = 0; this.crouch = 0; this.floorT = 0;
@@ -58,8 +59,9 @@
     var was = this.spd; this.spd = M.approach(this.spd, sp, sp > this.spd ? 9 : 13, dt); this.gain = M.damp(this.gain || 0, (this.spd - was) / dt, 12, dt); if (sp > 0) { this.mx = M.damp(this.mx || 0, v0.x, 9, dt); this.mz = M.damp(this.mz || 0, v0.z, 9, dt); } var L = Math.hypot(this.mx || 0, this.mz || 0) || 1, x = (this.mx || 0) / L * this.spd + ox, z = (this.mz || 0) / L * this.spd + oz, bx = this.pos.x, bz = this.pos.z;
     if (Math.abs(x) + Math.abs(z) > .01) { W.move(this.pos, x * dt, z * dt, .3, 1.7); if (this.path && Math.hypot(this.pos.x - bx, this.pos.z - bz) < this.spd * dt * .25) { this.stuck += dt; if (this.stuck > .8) { this.path = null; this.dest = null; } } else this.stuck = 0; }
     // the floor under the feet: step up and down, or fall
-    // (o.lift: how far the ground that is drawn stands above the ground that stops you, where he is posted)
-    var g = W.ground(this.pos.x, this.pos.z, this.pos.y, .5), gy = g.y + (this.o.lift || 0); if (this.pos.y > gy + .55 || this.fall) { this.fall = (this.fall || 0) - 22 * dt; this.pos.y += this.fall * dt; if (this.pos.y <= gy) { this.pos.y = gy; if (this.fall < -9) this.throwBy(v1.set(0, 0, 0)); this.fall = 0; } } else this.pos.y = this.pos.y < gy ? M.damp(this.pos.y, gy, 18, dt) : Math.max(gy, this.pos.y - 5 * dt);
+    // (o.lift: how far the ground that is drawn stands above the ground that stops you, where he is posted. It is his only there:
+    // gone by 2.5 m from the post, and for good once he has fallen or been thrown)
+    var g = W.ground(this.pos.x, this.pos.z, this.pos.y, .5), lf = this.lift && this.lift * M.sat(2.5 - Math.hypot(this.pos.x - this.post[0], this.pos.z - this.post[1])), gy = g.y + lf; if (this.pos.y > gy + .55 || this.fall) { this.lift = 0; gy = g.y; this.fall = (this.fall || 0) - 22 * dt; this.pos.y += this.fall * dt; if (this.pos.y <= gy) { this.pos.y = gy; if (this.fall < -9) this.throwBy(v1.set(0, 0, 0)); this.fall = 0; } } else this.pos.y = this.pos.y < gy ? M.damp(this.pos.y, gy, 18, dt) : Math.max(gy, this.pos.y - 5 * dt);
     this.vel.set((this.pos.x - this.pp.x) / dt, 0, (this.pos.z - this.pp.z) / dt); this.speed = Math.hypot(this.vel.x, this.vel.z);
     if (this.speed > .5 && !this.strafe) this.want = Math.atan2(this.vel.x, this.vel.z); this.yaw = M.approachAngle(this.yaw, M.dampAngle(this.yaw, this.want, 9, dt), this.hatch ? 2.5 : 9, dt);     // (behind a door nobody turns fast: go round him)
   };
@@ -119,7 +121,7 @@
   });
   // thrown: v (m/s) added to how it was moving
   MP.throwBy = function (v, at) {
-    if (this.line) { this.fell = this.pos.y - this.line.y0; this.offRope(); this.letGo = 0; this.a.handAt = null; } if (this.hatch) this.hatch.lose(v2.copy(v).multiplyScalar(.6).setY(3)); this.hitW = false; this.a._vel = this.vel.clone(); if (this.a.rag) { SR.Rag.push(this.a, v, at); return; } this.a.root.position.copy(this.pos); this.a.root.rotation.y = this.yaw; this.a.weaponPitch = null; this.a.lhWant = null; SR.Rag.start(this.a, v, at, { dead: !this.alive }); this.rag = true; this.down = 0; this.hitG = false; this.aimT = 0; this.burst = 0; drop(tokens, this); if (this.a.rag) this.a.rag.alive = this.alive;
+    this.lift = 0; if (this.line) { this.fell = this.pos.y - this.line.y0; this.offRope(); this.letGo = 0; this.a.handAt = null; } if (this.hatch) this.hatch.lose(v2.copy(v).multiplyScalar(.6).setY(3)); this.hitW = false; this.a._vel = this.vel.clone(); if (this.a.rag) { SR.Rag.push(this.a, v, at); return; } this.a.root.position.copy(this.pos); this.a.root.rotation.y = this.yaw; this.a.weaponPitch = null; this.a.lhWant = null; SR.Rag.start(this.a, v, at, { dead: !this.alive }); this.rag = true; this.down = 0; this.hitG = false; this.aimT = 0; this.burst = 0; drop(tokens, this); if (this.a.rag) this.a.rag.alive = this.alive;
   };
   function drop(l, x) { var i = l.indexOf(x); if (i >= 0) l.splice(i, 1); }
   // how hard each kind of blow throws people (m/s), and how much of it goes up
