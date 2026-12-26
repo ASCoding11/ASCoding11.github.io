@@ -104,48 +104,72 @@
 <!-- AdSense site verification only: this tag proves ownership but loads no ads. Ads run only on the game pages. -->
 <meta name="google-site-verification" content="4qEsPr1dvvXcuAFGUawFU5YLBi94Nlymvn6gua0l2RY" />
 <meta name="google-adsense-account" content="ca-pub-1712937102765568">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap">
 <style>
-/* ---------- Home page look (wind tunnel redesign) ----------
-   Everything here is scoped to the home page's own elements. While the home page is showing (its .hero is in the
-   page) the colours below replace site.css's; once the Back Room opens here (reveal() swaps out the header and the
-   section), .hero is gone, so :has() stops matching and the Back Room looks exactly as before.
-   The home page is dark unless Light is picked in the theme switch (Auto is dark here, whatever the device says).
-   Accents: UChicago maroon and Princeton orange, used in equal measure; everything else is black, grey and white.
-   Motion vocabulary: 160 ms for hovers, 500 to 700 ms ease-out for entrances; one signature piece (the wind tunnel
-   behind the hero, script at the bottom). */
+/* ---------- Home page look: "Games first" ----------
+   The first screen works like a console's home screen: the name small at the top, then a shelf of six games that
+   start with one tap, then the buttons. The wind tunnel sits under that in its own frame ("the lab").
+   Everything here is scoped to the home page's own elements (inside header.hero, section#work or the home-only
+   bands), or starts with :root:has(.hero) / body:has(.hero). Once the Back Room opens here (reveal() swaps out the
+   header and the section), .hero is gone, every rule below stops matching and the Back Room looks exactly as before.
+   The page is midnight navy unless Light is picked in the theme switch (Auto is dark here, whatever the device says).
+   One loud colour: Play orange, on the Play buttons, the chosen tab and the Games band. Everything else is navy,
+   blue-grey and white.
+   Corners: 28px for big frames (20px on a phone), 14px for buttons, 999px only for the tab bar and chips.
+   Motion: 160 ms for hovers; one entrance, the shelf's cards arriving from the right as the page loads. */
+
+/* Stand-ins for the heading font (Bricolage Grotesque) until it arrives: Arial resized to take the same room, so
+   text doesn't move when the real font swaps in (site.css does the same for IBM Plex Sans). Worked out from the
+   font's own file: 1000 units an em, 930 up, 270 down; average letter width .475 em at weight 500, .483 at 700 and
+   .459 at 800 (the 800 is only used very large, where the letters are drawn narrower), against Arial's .441 and
+   Arial Bold's .477. Nothing uses this family unless it names it, so it changes nothing for the Back Room. */
+@font-face{font-family:"Bricolage Fallback";font-weight:500;src:local("Arial"),local("ArialMT"),local("Liberation Sans");size-adjust:107.6%;ascent-override:86.4%;descent-override:25.1%;line-gap-override:0%;unicode-range:U+0-FF,U+131,U+152-153,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Bricolage Fallback";font-weight:700;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:101.3%;ascent-override:91.8%;descent-override:26.6%;line-gap-override:0%;unicode-range:U+0-FF,U+131,U+152-153,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Bricolage Fallback";font-weight:800;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:96.3%;ascent-override:96.6%;descent-override:28.0%;line-gap-override:0%;unicode-range:U+0-FF,U+131,U+152-153,U+2000-206F,U+20AC,U+2122,U+2212}
+
 :root:has(.hero){
   color-scheme:dark;
-  --ground:#08090B; --panel:#0F1114; --panel-2:#16191D; --ink:#F1F2F4; --ink-2:#A2A8B0; --ink-3:#787E86; --line:#22262C;
+  --ground:#0C1226; --panel:#151D3A; --panel-2:#1C2649; --ink:#F3F5FA; --ink-2:#AEB7CF; --ink-3:#8691AD; --line:#2A3560;
+  --well:#080D1D;                       /* the wind tunnel's own surface, a shade darker than the page, so the smoke reads */
+  --play:#F58025; --play-ink:#0C1226;   /* Play orange and the navy that sits on it; the same in Light */
+  --play-text:#F58025;                  /* orange used for very large numerals (darker in Light) */
+  --mark:#F58025;                       /* thin orange marks: the current page's underline, the "wind is on" dot */
   --maroon:#800000; --orange:#E77500; --red:#E0353D; --orange-hi:#F58025;
-  --accent:#F58025; --accent-ink:#0B0C0E; --head:"Inter Tight","Inter Tight Fallback",var(--body);
-  --wind:#C4CAD3; --wind-slow:#D2242D; --wind-fast:#F58025; --wind-a:.66; --wind-w:1.15;   /* the smoke lines (read by the script) */
-  --shape:#E9EBEE;                      /* the three shapes: one solid colour */
+  --accent:#F58025; --accent-ink:#0C1226;   /* keyboard focus rings, and the theme menu's chosen row (theme.js) */
+  --head:"Bricolage Grotesque","Bricolage Fallback",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --wind:#B9C4E0; --wind-slow:#E0353D; --wind-fast:#F58025; --wind-a:.66; --wind-w:1.15;   /* the smoke lines (read by the script; hex colours only) */
+  --shape:#EEF1F8;                      /* the three shapes: one solid colour */
   --ease:cubic-bezier(.2,.7,.2,1);
   --top-h:70px;                         /* the top bar's height; the script keeps it exact */
   --theme-auto:dark;                    /* Auto is dark here: the theme switch's menu (theme.js) says so */
-  overflow-x:clip;                      /* the wind tunnel is 100vw wide; never let a scrollbar's width add a sideways scroll */
+  overflow-x:clip;                      /* the shelf is 100vw wide on a phone; never let a scrollbar's width add a sideways scroll */
 }
+/* Light, when it's picked: the same page on a pale blue-grey ground. Contrast on #F2F4FA: ink 16.9, --ink-2 6.8,
+   --ink-3 5.0, --accent 5.2 (all text sizes); --play-text 3.1 (only the very large "10%"). */
 :root[data-theme="light"]:has(.hero){
   color-scheme:light;
-  --ground:#F4F4F1; --panel:#FFFFFF; --panel-2:#ECECE8; --ink:#101214; --ink-2:#565B62; --ink-3:#6A6F76; --line:#DEDED9;
+  --ground:#F2F4FA; --panel:#FFFFFF; --panel-2:#E6EAF5; --ink:#0C1226; --ink-2:#4A5475; --ink-3:#5E6889; --line:#D3D9EA;
+  --well:#E9EDF7;
+  --play-text:#D96C00; --mark:#D96C00;
   --red:#A3121B; --orange-hi:#D96C00;
-  --accent:#B45309; --accent-ink:#FFFFFF;
-  --wind:#60666F; --wind-slow:#8E0B12; --wind-fast:#E77500; --wind-a:.62; --wind-w:1.1;
-  --shape:#15171A;
+  --accent:#A84B00; --accent-ink:#FFFFFF;
+  --wind:#5B6788; --wind-slow:#A3121B; --wind-fast:#D96C00; --wind-a:.62; --wind-w:1.1;
+  --shape:#1A2347;
 }
 @media (max-width:1100px){:root:has(.hero){--top-h:117px}}
 @media (max-width:1100px) and (max-height:500px){:root:has(.hero){--top-h:95px}}
 body:has(.hero){background:var(--ground);-webkit-font-smoothing:antialiased}
 body:has(.hero) .wrap{max-width:1180px}
-body:has(.hero) .topbar{border-bottom:1px solid transparent;padding:16px 0}
-body:has(.hero) .wordmark{font:600 20px/1 var(--head);letter-spacing:-.02em;text-transform:none;display:inline-flex;align-items:center;gap:10px}
+
+/* ---------- the top bar: as on every page, with the name in the heading font and an orange line under "Home" ---------- */
+body:has(.hero) .topbar{border-bottom:1px solid var(--line);padding:16px 0}
+body:has(.hero) .wordmark{font:700 20px/1 var(--head);letter-spacing:-.01em;text-transform:none;display:inline-flex;align-items:center;gap:10px}
 body:has(.hero) .wordmark::before{content:"";flex:none;width:36px;height:28px;margin:-4px 0;background:url(logo/as-logo-dark-mode.svg) center/contain no-repeat}   /* the logo, hanging over the line so the bar keeps its height (pages.css does the same on the other pages) */
 :root[data-theme="light"] body:has(.hero) .wordmark::before{background-image:url(logo/as-logo-light-mode.svg)}
 body:has(.hero) .nav{gap:2px}
 body:has(.hero) .nav a{font:500 14px/1 var(--body);text-transform:none;letter-spacing:0;color:var(--ink-2);border:0;border-radius:8px;padding:10px 12px;transition:color .16s,background-color .16s}
 @media (hover:hover) and (pointer:fine){body:has(.hero) .nav a:hover{color:var(--ink);background:var(--panel-2)}}
-body:has(.hero) .nav a[aria-current="page"]{color:var(--ink);background:transparent;box-shadow:inset 0 -2px 0 var(--ink);border-radius:0}
+body:has(.hero) .nav a[aria-current="page"]{color:var(--ink);background:transparent;box-shadow:inset 0 -2px 0 var(--mark);border-radius:0}
 /* too narrow for one row: the name, Sign in and the theme button on top, the links under them (as in pages.css) */
 @media (max-width:1100px){
   body:has(.hero) .topbar .nav{order:2;flex-basis:100%;margin-left:-12px}
@@ -155,339 +179,422 @@ body:has(.hero) .nav a[aria-current="page"]{color:var(--ink);background:transpar
 @media (max-width:1100px) and (max-height:500px){body:has(.hero) .topbar{padding:8px 0;row-gap:2px}}
 @media (max-width:740px){body:has(.hero) .nav{gap:0}body:has(.hero) .topbar .nav{margin-left:-6px}body:has(.hero) .nav a{padding:10px 6px;font-size:13.5px}}
 body:has(.hero) #acct button{font:500 14px/1.2 var(--body);text-transform:none;letter-spacing:0;border-radius:8px;color:var(--ink)}
-body:has(.hero) footer{border-top:1px solid var(--line);margin-top:64px;padding-top:22px}
+body:has(.hero) footer{border-top:1px solid var(--line);margin-top:56px;padding-top:20px;font-size:14px;line-height:1.7;color:var(--ink-2)}
 @media (pointer:coarse){body:has(.hero) footer a{display:inline-block;padding:13px 2px}}   /* tall enough to tap (as in pages.css) */
 
-.hm-btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:12px 20px;border-radius:12px;font:600 15px/1 var(--body);text-decoration:none;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink);transition:background-color .16s,border-color .16s,transform .16s}
-@media (hover:hover) and (pointer:fine){.hm-btn:hover{border-color:var(--ink-3)}}
-.hm-btn:active{transform:translateY(1px)}
-.hm-btn.go{background:var(--ink);border-color:var(--ink);color:var(--ground)}
-@media (hover:hover) and (pointer:fine){.hm-btn.go:hover{background:color-mix(in srgb,var(--ink) 86%,var(--ground))}}
-.hm-btn .arr{transition:transform .16s var(--ease)}@media (hover:hover) and (pointer:fine){.hm-btn:hover .arr{transform:translateX(3px)}}
-.hm-btn svg{width:17px;height:17px;flex:none}
-.hm-link{font:600 14px/1 var(--body);color:var(--ink);text-decoration:none;display:inline-flex;gap:6px;align-items:center;white-space:nowrap;border-bottom:1px solid var(--ink-3);padding-bottom:4px;transition:border-color .16s}
-@media (hover:hover) and (pointer:fine){.hm-link:hover{border-color:var(--ink)}}
+/* ---------- buttons and text links (in the hero, the panels and the bands) ---------- */
+:is(.hero,.br-door) .hm-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 20px;border-radius:14px;font:500 16px/1 var(--head);text-decoration:none;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink);transition:background-color .16s,border-color .16s,transform .16s}
+@media (hover:hover) and (pointer:fine){:is(.hero,.br-door) .hm-btn:hover{border-color:var(--ink-3)}}
+:is(.hero,.br-door) .hm-btn:active{transform:translateY(1px)}
+:is(.hero,.br-door) .hm-btn.go{background:var(--play);border-color:var(--play);color:var(--play-ink);font-weight:700}
+@media (hover:hover) and (pointer:fine){:is(.hero,.br-door) .hm-btn.go:hover{background:color-mix(in srgb,var(--play) 88%,#FFFFFF);border-color:transparent}}
+:is(.hero,.br-door) .hm-btn .arr{transition:transform .16s var(--ease)}
+@media (hover:hover) and (pointer:fine){:is(.hero,.br-door) .hm-btn:hover .arr{transform:translateX(3px)}}
+:is(.hero,.br-door) .hm-btn svg{width:17px;height:17px;flex:none}
+:is(#work,.hm-give) .hm-link{font:600 15px/1 var(--body);color:var(--ink);text-decoration:none;display:inline-flex;gap:6px;align-items:center;white-space:nowrap;border-bottom:1px solid var(--ink-3);padding-bottom:4px;transition:border-color .16s}
+@media (hover:hover) and (pointer:fine){:is(#work,.hm-give) .hm-link:hover{border-color:var(--ink)}}
 /* touch: the logo and these links are one line tall, so their tap area reaches past them (nothing moves) */
-@media (pointer:coarse){.hm-link,.wordmark{position:relative}.hm-link::after,.wordmark::after{content:"";position:absolute;inset:-12px -6px}}
-:is(.hm-btn,.hm-link,.tabs button,.apps a,.bento a,.aero-ctl button):focus-visible{outline:2px solid var(--orange-hi);outline-offset:3px}
+@media (pointer:coarse){
+  :is(#work,.hm-give) .hm-link,body:has(.hero) .wordmark{position:relative}
+  :is(#work,.hm-give) .hm-link::after,body:has(.hero) .wordmark::after{content:"";position:absolute;inset:-12px -6px}
+}
+.hero :is(.hm-btn,.aero-ctl button,.hp-row a):focus-visible,#work :is(.hm-link,.tabs button,.apps a,.sites-list a,.bento a):focus-visible,.hm-give .hm-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
-/* ---------- hero: the whole first screen ----------
-   The name, the line under it and the install row sit on top of the wind tunnel (.aero), which fills the hero from
-   edge to edge behind them. On narrow or tall screens the wind tunnel becomes a band under the text instead. */
-header.hero{position:relative;isolation:isolate;border-bottom:0;padding:0;display:flex;flex-direction:column;
-  min-height:max(540px,calc(100vh - var(--top-h)));min-height:max(540px,calc(100svh - var(--top-h)))}
-.hero-copy{position:relative;z-index:2;width:fit-content;max-width:100%;margin-top:clamp(28px,7vh,72px);pointer-events:none}
-.hero-title{font:700 clamp(84px,min(15.4vw,31vh),218px)/.86 var(--head);letter-spacing:-.058em;margin:0 0 0 -.05em;text-transform:none;color:var(--ink);
-  display:flex;align-items:center;gap:.16em}
-/* The logo, beside the name (above it on narrow or tall screens): the white version on the dark page, the black one
-   when Light is picked; both are in logo/ (see logo/ in README.md). It's in the <h1>, sized in em, so it grows and
-   shrinks with the name, and aria-hidden, since the name beside it says the same. The name tops out at 218px so the
-   two together always fit the 1180px column. */
-.hero-logo{flex:none;display:block;height:.8em;aspect-ratio:1314/1009;background:url(logo/as-logo-dark-mode.svg) center/contain no-repeat;
-  animation:hm-logo .9s cubic-bezier(.3,1.25,.45,1) .1s both}
-:root[data-theme="light"] .hero-logo{background-image:url(logo/as-logo-light-mode.svg)}
-@keyframes hm-logo{from{opacity:0;transform:scale(.86) rotate(-5deg)}to{opacity:1;transform:none}}
-.hero-sub{font:500 clamp(21px,2.5vw,36px)/1.2 var(--head);letter-spacing:-.022em;color:var(--ink-3);margin:clamp(14px,2.2vh,26px) 0 0}
-.hero-sub b{font-weight:500;color:var(--ink)}
-.hero-app{position:relative;display:flex;align-items:center;gap:16px;margin-top:clamp(18px,3vh,32px);pointer-events:auto;width:fit-content;max-width:100%}
-#getapp{min-height:48px;flex:none}
-.hero-app p{margin:0;font-size:14.5px;line-height:1.4;color:var(--ink-2);max-width:19.8em}
-.hero-app p b{color:var(--ink);font-weight:600}
-.hero-app .in-app{display:none}
+/* ---------- the hero: name, shelf, buttons, then the lab ----------
+   One column on a phone, in this order: the name and its line (.hero-brand), the shelf of games (.hero-play), the
+   buttons (.hero-copy > .hero-app), the wind tunnel's heading (.aero-bar) and the wind tunnel (.aero). On a wide
+   screen the buttons move up beside the name. .hero-copy never overlaps the wind tunnel, so the script lays the
+   three shapes out as a band (see layout() and place() in the script at the bottom). */
+header.hero{position:relative;isolation:isolate;border-bottom:0;padding:18px 0 0;display:grid;grid-template-columns:minmax(0,1fr)}
+.hero .hero-brand{min-width:0}
+/* The name, with the logo before it, on one line. Widths, from the font's own file: "ASCoding" at weight 700 is
+   4.67 em wide at 34px and 4.64 em at 40px; the logo is 44px tall, so 57px wide; the gap is .26 em.
+   320px screen (288px to fill): 34px type -> 57 + 9 + 159 = 225px. 390px screen (358px): 37px type -> 57 + 10 + 174 = 241px.
+   Arial Bold, shown until the font arrives, is 4.90 em: 34px -> 167px, still inside. */
+.hero .hero-title{margin:0;display:flex;align-items:center;gap:.26em;font:700 clamp(34px,9.6vw,40px)/1.1 var(--head);letter-spacing:-.02em;text-transform:none;color:var(--ink)}
+/* The logo: the white version on the navy page, the black one when Light is picked; both are in logo/ (see logo/
+   in README.md). It's in the <h1> and aria-hidden, since the name beside it says the same. */
+.hero .hero-logo{flex:none;display:block;height:44px;aspect-ratio:1314/1009;background:url(logo/as-logo-dark-mode.svg) center/contain no-repeat}
+:root[data-theme="light"] .hero .hero-logo{background-image:url(logo/as-logo-light-mode.svg)}
+.hero .hero-sub{margin:8px 0 0;max-width:30em;font:400 17px/1.35 var(--body);color:var(--ink-2);text-wrap:balance}
+.hero .hero-sub b{font-weight:inherit;color:inherit}
+
+/* ---------- the shelf: six games, one tap each ----------
+   A card is the game's picture (8:5, a 560px-wide file) with a footer under it: the name, the type, and a round
+   orange Play disc. The last script plays the game on a click and marks the card aria-busy while it opens. */
+.hero .hero-play{position:relative;z-index:1;min-width:0;margin:20px calc(50% - 50vw) 0}
+/* The row, on a phone or any screen taller than it is wide (and by default): it runs to the screen's edges, is
+   swiped sideways and snaps card by card; the next card peeks in, so it's plain there is more.
+   A card is 78vw wide, at most 300px (its picture is never drawn wider than 300px). On a short screen it gets
+   narrower, so the Play games button stays on the first screen: everything from the top of the header to the bottom
+   of that button, except the pictures, is about 290px (18 + 44 name + 8 + 46 line + 20 + 6 + 2 + 66 footer + 6 + 14
+   + 54 button, and a little air), so the picture may be (screen - top bar - 290px) tall, and 1.6 times that wide.
+   iPhone 14 in Safari (390 x 664 showing): min(304, 411) -> 300px. iPhone SE (375 x 548 showing): 226px. */
+.hero .hp-row{--card:clamp(212px,min(78vw,calc((100vh - var(--top-h) - 290px)*1.6)),300px);
+  display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--line) transparent;-webkit-overflow-scrolling:touch;
+  padding:6px max(16px,calc(50vw - 50%));scroll-padding:0 16px}
+@supports (height:1svh){.hero .hp-row{--card:clamp(212px,min(78vw,calc((100svh - var(--top-h) - 290px)*1.6)),300px)}}
+/* a finger swipes the row, so no scrollbar there; a mouse in a narrow window keeps a thin one to drag */
+@media (pointer:coarse){.hero .hp-row{scrollbar-width:none}.hero .hp-row::-webkit-scrollbar{display:none}}
+.hero .hp-row a{position:relative;flex:0 0 var(--card);scroll-snap-align:start;display:flex;flex-direction:column;min-width:0;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none;transition:border-color .16s,transform .16s var(--ease);
+  animation:hp-in .5s var(--ease) backwards}
+.hero .hp-row picture{display:block;position:relative;background:var(--panel-2)}
+.hero .hp-row img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;transition:opacity .2s}
+.hero .hp-row a > span{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name go" "type go";align-items:center;column-gap:12px;padding:12px 12px 13px 16px}
+.hero .hp-row b{grid-area:name;font:700 19px/1.2 var(--head);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero .hp-row i{grid-area:type;font:400 14px/1.3 var(--body);color:var(--ink-2)}
+.hero .hp-go{grid-area:go;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--play);color:var(--play-ink);transition:transform .16s var(--ease)}
+.hero .hp-go svg{display:block;width:15px;height:15px;margin-left:2px}
+@media (hover:hover) and (pointer:fine){
+  .hero .hp-row a:hover{border-color:var(--ink-3);transform:translateY(-3px)}
+  .hero .hp-row a:hover .hp-go{transform:scale(1.08)}
+}
+/* a game is opening: the picture dims and the Play disc pulses until the game covers the page */
+.hero .hp-row a[aria-busy] img{opacity:.4}
+.hero .hp-row a[aria-busy] .hp-go{animation:hp-busy .9s ease-in-out infinite}
+@keyframes hp-busy{50%{transform:scale(.8);opacity:.6}}
+/* the one entrance on the page: the cards arrive once from the right, 60 ms apart */
+@keyframes hp-in{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.hero .hp-row a:nth-child(2){animation-delay:.06s}.hero .hp-row a:nth-child(3){animation-delay:.12s}.hero .hp-row a:nth-child(4){animation-delay:.18s}
+.hero .hp-row a:nth-child(5){animation-delay:.24s}.hero .hp-row a:nth-child(6){animation-delay:.3s}.hero .hp-row a:nth-child(7){animation-delay:.36s}
+/* "All games": a plain link to play/, the sixth small tile on a wide screen only (the Play games button does this job on a phone) */
+.hero .hp-row .hp-all{display:none;justify-content:space-between;gap:12px;padding:14px 16px 15px;background:transparent;color:var(--ink-2)}
+.hero .hp-all svg{display:block;width:22px;height:22px;fill:currentColor}
+.hero .hp-all b{font:700 17px/1.2 var(--head);letter-spacing:-.01em;color:var(--ink);overflow:visible}
+
+/* ---------- the buttons under the shelf (install.js wires #getapp and adds .is-app, .got and the .app-tip pop-up) ---------- */
+.hero .hero-copy{position:relative;z-index:3;min-width:0;margin-top:14px}
+.hero .hero-app{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.hero #playGames{flex:1 0 100%;min-height:54px;font-size:17px}
+.hero #playGames[aria-busy]{opacity:.7}
+.hero #getapp{flex:none;min-height:48px}
+.hero .hero-app p{flex:1 1 180px;min-width:0;margin:0;font-size:13.5px;line-height:1.4;color:var(--ink-2)}
+.hero .hero-app p b{color:var(--ink);font-weight:600}
+.hero .hero-app .in-app{display:none}
 /* inside the installed app there is nothing to install */
-@media (display-mode:standalone){#getapp,.hero-app .in-browser{display:none}.hero-app .in-app{display:inline}}
-.hero-app.is-app #getapp,.hero-app.is-app .in-browser{display:none}.hero-app.is-app .in-app{display:inline}
-.hero-app.got #getapp{display:none}   /* installed from this page (install.js) */
+@media (display-mode:standalone){.hero #getapp,.hero .hero-app .in-browser{display:none}.hero .hero-app .in-app{display:inline}}
+.hero .hero-app.is-app #getapp,.hero .hero-app.is-app .in-browser{display:none}.hero .hero-app.is-app .in-app{display:inline}
+.hero .hero-app.got #getapp{display:none}   /* installed from this page (install.js) */
 /* how to install, for browsers that have no install prompt (install.js fills it in) */
-.app-tip{position:absolute;z-index:6;left:0;top:calc(100% + 12px);width:min(360px,calc(100vw - 32px));padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--panel-2);box-shadow:0 18px 44px rgba(0,0,0,.45);font-size:14.5px;line-height:1.45;color:var(--ink-2)}
-.app-tip b{display:block;color:var(--ink);font-weight:600;margin-bottom:4px}
-.app-tip button{margin-top:12px;min-height:36px;padding:7px 14px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 13.5px/1 var(--body);cursor:pointer}
-@media (hover:hover) and (pointer:fine){.app-tip button:hover{border-color:var(--ink-3)}}
+.hero .app-tip{position:absolute;z-index:6;left:0;top:calc(100% + 12px);width:min(360px,calc(100vw - 32px));padding:16px 18px;border-radius:20px;border:1px solid var(--line);background:var(--panel-2);box-shadow:0 18px 44px rgba(4,7,18,.45);font-size:14.5px;line-height:1.45;color:var(--ink-2)}
+.hero .app-tip b{display:block;color:var(--ink);font:700 17px/1.25 var(--head);margin-bottom:4px}
+.hero .app-tip button{margin-top:12px;min-height:44px;padding:8px 16px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 15px/1 var(--head);cursor:pointer}
+@media (hover:hover) and (pointer:fine){.hero .app-tip button:hover{border-color:var(--ink-3)}}
 
-.aero{position:absolute;z-index:0;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;overflow:hidden;
-  background:
-    radial-gradient(52% 60% at 100% 0%,color-mix(in srgb,var(--orange) 11%,transparent),transparent 70%),
-    radial-gradient(46% 62% at 0% 100%,color-mix(in srgb,var(--maroon) 27%,transparent),transparent 72%)}
-.aero canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .9s ease-out}
-.aero.on canvas{opacity:1}
+/* ---------- the lab: the wind tunnel in its own frame ----------
+   .aero-bar is the heading row above the frame: "The wind tunnel", one sentence, a dot that is orange while the wind
+   runs (the script adds .off when it's paused), and the two small buttons. .aero is the frame; the script reads its
+   box, so it has a real height. The hairline is drawn by ::after, not a border, so the canvas, the shapes and the
+   script's measurements all share one box. */
+.hero .aero-bar{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:2px 12px;margin-top:clamp(36px,6vh,56px);font:400 15px/1.4 var(--body);color:var(--ink-2)}
+.hero .aero-h{grid-column:1;grid-row:1;margin:0;font:700 22px/1.2 var(--head);letter-spacing:-.01em;text-transform:none;color:var(--ink)}   /* "The wind tunnel" is 7.71 em: 170px */
+.hero .aero-bar > span{grid-column:1 / -1;grid-row:2}
+.hero .aero-bar > i{grid-column:2;grid-row:1;width:8px;height:8px;border-radius:50%;background:var(--mark)}
+.hero .aero-bar.off > i{background:var(--ink-3)}
+.hero .aero-bar .s{display:none}
+.hero .aero-ctl{grid-column:3;grid-row:1;display:flex;gap:8px}
+.hero .aero-ctl button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:14px;background:transparent;color:var(--ink-2);cursor:pointer;transition:color .16s,border-color .16s}
+@media (hover:hover) and (pointer:fine){.hero .aero-ctl button:hover{color:var(--ink);border-color:var(--ink-3)}}
+.hero .aero-ctl svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hero .aero-ctl [data-act="pause"] .i-play{display:none}
+.hero .aero-ctl [data-act="pause"][aria-pressed="true"] .i-play{display:block}
+.hero .aero-ctl [data-act="pause"][aria-pressed="true"] .i-pause{display:none}
+/* a very narrow phone (under 360px): the heading and the two buttons need the whole row (154 + 12 + 96 = 262 of 288px) */
+@media (max-width:359px){
+  .hero .aero-h{font-size:20px}
+  .hero .aero-bar > i{display:none}
+  .hero .aero-bar .l{display:none}
+  .hero .aero-bar .s{display:inline}
+}
+
+.hero .aero{position:relative;z-index:0;margin-top:14px;height:clamp(280px,44vh,460px);border-radius:20px;background:var(--well);overflow:hidden}
+.hero .aero::after{content:"";position:absolute;z-index:2;inset:0;border:1px solid var(--line);border-radius:inherit;pointer-events:none}
+.hero .aero canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .9s ease-out}
+.hero .aero.on canvas{opacity:1}
 /* the three shapes: buttons, so they can be dragged, focused and moved with the arrow keys */
-.aero-shape{position:absolute;left:0;top:0;padding:0;border:0;background:none;color:inherit;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;will-change:transform;opacity:0;transition:opacity .6s ease-out}
-.aero.on .aero-shape{opacity:1}
-.aero-shape svg{display:block;width:100%;height:100%;overflow:visible;pointer-events:none;transition:transform .2s var(--ease),filter .2s}
-@media (hover:hover) and (pointer:fine){.aero-shape:hover svg{filter:drop-shadow(0 0 14px color-mix(in srgb,var(--ink) 26%,transparent))}}
-.aero-shape.drag{cursor:grabbing}
-.aero-shape.drag svg{transform:scale(1.04);filter:drop-shadow(0 10px 22px rgba(0,0,0,.55))}
-.aero-shape:focus-visible{outline:2px solid var(--orange-hi);outline-offset:6px;border-radius:8px}
-.aero-shape.ptr:focus-visible{outline:0}   /* picked up with the mouse or a finger: no keyboard ring */
-.aero-shape .s-body{fill:var(--shape)}
+.hero .aero-shape{position:absolute;left:0;top:0;padding:0;border:0;background:none;color:inherit;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;will-change:transform;opacity:0;transition:opacity .6s ease-out}
+.hero .aero.on .aero-shape{opacity:1}
+.hero .aero-shape svg{display:block;width:100%;height:100%;overflow:visible;pointer-events:none;transition:transform .2s var(--ease),filter .2s}
+@media (hover:hover) and (pointer:fine){.hero .aero-shape:hover svg{filter:drop-shadow(0 0 14px color-mix(in srgb,var(--ink) 26%,transparent))}}
+.hero .aero-shape.drag{cursor:grabbing}
+.hero .aero-shape.drag svg{transform:scale(1.04);filter:drop-shadow(0 10px 22px rgba(4,7,18,.5))}
+.hero .aero-shape:focus-visible{outline:2px solid var(--accent);outline-offset:6px;border-radius:8px}
+.hero .aero-shape.ptr:focus-visible{outline:0}   /* picked up with the mouse or a finger: no keyboard ring */
+.hero .aero-shape .s-body{fill:var(--shape)}
 
-.aero-bar{position:relative;z-index:1;margin-top:auto;padding:0 0 16px;display:flex;align-items:center;gap:12px;min-height:46px;font:500 12px/1.3 var(--mono);letter-spacing:.04em;color:var(--ink-3);text-transform:uppercase;pointer-events:none}
-.aero-bar > i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--orange-hi);box-shadow:0 0 0 4px color-mix(in srgb,var(--orange-hi) 18%,transparent)}
-.aero-bar.off > i{background:var(--ink-3);box-shadow:none}
-.aero-bar .s{display:none}
-.aero-ctl{margin-left:auto;display:flex;gap:6px;pointer-events:auto}
-.aero-ctl button{display:grid;place-items:center;width:32px;height:32px;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--panel);background:color-mix(in srgb,var(--ground) 70%,transparent);color:var(--ink-2);cursor:pointer;transition:color .16s,border-color .16s}
-@media (hover:hover) and (pointer:fine){.aero-ctl button:hover{color:var(--ink);border-color:var(--ink-3)}}
-.aero-ctl svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.aero-ctl [data-act="pause"] .i-play{display:none}
-.aero-ctl [data-act="pause"][aria-pressed="true"] .i-play{display:block}
-.aero-ctl [data-act="pause"][aria-pressed="true"] .i-pause{display:none}
+/* a very short screen (a phone on its side): the cards are at their narrowest, so the names step down to fit
+   ("Shell Crackers" is 7.03 em: 120px at 17px, in the 130px a 212px card leaves beside the disc) */
+@media (max-height:560px){.hero .hp-row b{font-size:17px}}
 
-/* narrow or tall screens: the text first, then the wind tunnel as a band under it */
-@media (max-width:860px),(max-aspect-ratio:1/1){
-  .hero-copy{margin-top:clamp(18px,3.4vh,40px)}
-  .hero-title{font-size:clamp(56px,min(22.6vw,38vh),200px);display:block}
-  .hero-logo{height:.95em;margin:0 0 .12em .04em}
-  .hero-sub{font-size:clamp(19px,5.4vw,34px)}
-  .hero-app{flex-wrap:wrap;gap:10px}
-  .hero-app p{flex:1 0 100%}
-  .hero-app p{max-width:22.8em}
-  .aero{position:relative;top:auto;bottom:auto;left:auto;width:auto;flex:1 1 auto;min-height:clamp(300px,46vh,480px);margin:22px calc(50% - 50vw) 0}
-  .aero-bar{position:absolute;left:0;right:0;bottom:0;padding-bottom:10px}
-  .aero-bar .l{display:none}
-  .aero-bar .s{display:inline}
+/* ---------- a wide screen: the buttons beside the name, and the shelf as a grid ---------- */
+@media (min-width:861px) and (min-aspect-ratio:1001/1000){
+  header.hero{grid-template-columns:minmax(0,1fr) auto;column-gap:32px;align-items:center;padding-top:clamp(20px,3.5vh,36px)}
+  .hero .hero-brand{grid-column:1;grid-row:1}
+  .hero .hero-copy{grid-column:2;grid-row:1;margin-top:0}
+  .hero .hero-play,.hero .aero-bar,.hero .aero{grid-column:1 / -1}
+  /* The name: 56px at 861px wide, 64px at 1280px, 72px from 1440px. At 72px it is 4.45 em = 320px, with the logo
+     (68px tall, 89px wide) and the gap 428px; the buttons' block is 344px and the gap 32px: 804px of 1180px.
+     At 861px wide (829px to fill): 253 + 69 + 15 = 337px, + 32 + 344 = 713px. */
+  .hero .hero-title{font-size:clamp(56px,5vw,72px);line-height:1.05;letter-spacing:-.03em}
+  .hero .hero-logo{height:.95em}
+  .hero .hero-sub{font-size:19px;margin-top:6px}
+  .hero .hero-app{width:344px;max-width:100%}
+  .hero #playGames,.hero #getapp{flex:1 1 auto}
+  .hero .hero-app p{flex:1 0 100%}
+  .hero .app-tip{left:auto;right:0}
+  /* The shelf, 861 to 1099px wide: three across, two rows. A card is at most (1067 - 2 x 16) / 3 = 345px wide. */
+  .hero .hero-play{margin:24px 0 0}
+  .hero .hp-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;overflow:visible;padding:0;scroll-snap-type:none}
+  .hero .hp-row a{border-radius:28px;scroll-snap-align:none}
+  /* the lab: the buttons sit beside both lines of the heading, and the frame is taller */
+  .hero .aero-bar > span{grid-column:1}
+  .hero .aero-bar > i,.hero .aero-ctl{grid-row:1 / span 2}
+  .hero .aero{height:clamp(320px,42vh,480px);border-radius:28px}
+}
+/* From 1100px wide: five columns. The first game is the feature, two columns wide and two rows tall; the other
+   five games and the "All games" tile fill the three columns beside it, two rows of three.
+   The column is 1180px at most (.wrap), at 1280px and at 1440px wide alike: (1180 - 4 x 16) / 5 = 223.2px a column.
+   A small card is 223px wide, its picture 221 x 138px, the card about 200px tall; two rows and the gap: about 417px.
+   The feature card is 2 x 223.2 + 16 = 462.4px wide and those 417px tall; under its picture is an 84px footer, so
+   the picture's window is 460 x 331px and the picture, filling it, is drawn 331 x 1.6 = 530px wide: under its 560px.
+   Nothing is wider than the 1180px column. Names at 17px: "Shell Crackers" is 120px in the 124px a card leaves at 1100px wide. */
+@media (min-width:1100px) and (min-aspect-ratio:1001/1000){
+  .hero .hp-row{grid-template-columns:repeat(5,minmax(0,1fr));max-width:1180px}
+  .hero .hp-row a > span{column-gap:10px;padding:11px 12px 12px 14px}
+  .hero .hp-row b{font-size:17px}
+  .hero .hp-row i{font-size:13px}
+  .hero .hp-go{width:36px;height:36px}
+  .hero .hp-go svg{width:14px;height:14px}
+  .hero .hp-row a:first-child{grid-column:span 2;grid-row:span 2}
+  .hero .hp-row a:first-child picture{flex:1 1 auto;min-height:0}
+  .hero .hp-row a:first-child img{position:absolute;inset:0;height:100%;aspect-ratio:auto}
+  .hero .hp-row a:first-child > span{column-gap:16px;padding:16px 18px 18px 22px}
+  .hero .hp-row a:first-child b{font-size:26px;line-height:1.15;letter-spacing:-.02em}
+  .hero .hp-row a:first-child i{font-size:15px}
+  .hero .hp-row a:first-child .hp-go{width:48px;height:48px}
+  .hero .hp-row a:first-child .hp-go svg{width:18px;height:18px}
+  .hero .hp-row .hp-all{display:flex}
+  @media (hover:hover) and (pointer:fine){.hero .hp-row .hp-all:hover{color:var(--ink)}}
 }
 
-/* the row of games along the bottom of the first screen; the wind tunnel stops above it (--play-h) */
-@media (min-width:861px) and (min-aspect-ratio:1/1){header.hero{--play-h:calc(min(1180px,100vw - 48px)/6*.625 + 18px)}.aero{bottom:var(--play-h)}}
-.hero-play{position:relative;z-index:1;order:1;padding-bottom:18px;box-sizing:border-box}
-.hp-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
-.hp-row a{position:relative;display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--panel);aspect-ratio:8/5;transition:border-color .16s,transform .16s}
-@media (hover:hover) and (pointer:fine){.hp-row a:hover{border-color:var(--ink-2);transform:translateY(-2px)}}
-.hp-row a:focus-visible{outline:2px solid var(--orange-hi);outline-offset:3px}
-.hp-row a[aria-busy]{opacity:.6}
-.hp-row img{display:block;width:100%;height:100%;object-fit:cover}
-.hp-row span{position:absolute;inset:auto 0 0;display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:26px 11px 9px;font:600 14px/1.2 var(--body);color:#fff;background:linear-gradient(transparent,rgba(4,5,7,.86))}
-.hp-row b{font-weight:600}.hp-row i{font:500 12px/1.2 var(--body);color:rgba(255,255,255,.8)}
-@media (max-width:1100px){.hp-row i{display:none}}
-@media (min-width:861px) and (max-height:720px){.aero-bar > i,.aero-bar > span{display:none}}   /* no room for the caption beside the shapes */
-@media (max-width:860px),(max-aspect-ratio:1/1){
-  .hero-play{order:0;margin:22px calc(50% - 50vw) 0;padding:0}
-  .hp-row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:3px max(16px,calc(50vw - 50%));scroll-padding:0 16px}
-  .hp-row::-webkit-scrollbar{display:none}
-  .hp-row a{flex:0 0 min(42vw,220px);scroll-snap-align:start}
-}
-
-/* hero entrance: the copy settles in once, in reading order */
-@keyframes hm-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.hero-copy > *{animation:hm-in .7s var(--ease) both}
-.hero-copy > :nth-child(2){animation-delay:.07s}.hero-copy > :nth-child(3){animation-delay:.14s}.hero-copy > :nth-child(4){animation-delay:.21s}
-
-/* ---------- the three tabs: one long bar, a small | between the words, and a bubble that slides to the open one ---------- */
-section#work{padding-top:clamp(36px,6vh,72px)}
-.tabs{position:relative;isolation:isolate;display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;height:64px;padding:6px;border:1px solid var(--line);border-radius:999px;background:var(--panel);
-  --bub:var(--maroon);--bub-ink:#FFFFFF}
-.tabs[data-on="eng"]{--bub:var(--orange);--bub-ink:#0B0C0E}
-.tabs[data-on="fun"]{--bub:var(--ink);--bub-ink:var(--ground)}
-.tabs button{position:relative;z-index:1;height:100%;min-width:0;padding:0 8px;border:0;border-radius:999px;background:none;font:600 17px/1 var(--head);letter-spacing:-.012em;color:var(--ink-2);white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .25s}
-@media (hover:hover) and (pointer:fine){.tabs button:hover{color:var(--ink)}}
-.tabs button[aria-selected="true"]{color:var(--bub-ink)}
-.tabs button .s{display:none}
-.tabs > i{width:1px;height:18px;background:var(--ink-3);opacity:.55;transition:opacity .2s}
-.tabs[data-on="web"] > i:nth-of-type(1),.tabs[data-on="eng"] > i,.tabs[data-on="fun"] > i:nth-of-type(2){opacity:0}
-.tabs-bubble{position:absolute;z-index:0;top:6px;bottom:6px;left:0;width:var(--bw,calc((100% - 14px)/3));transform:translateX(var(--bx,6px));border-radius:999px;background:var(--bub)}
-.tabs.ready .tabs-bubble{transition:transform .5s cubic-bezier(.3,1.22,.42,1),width .5s cubic-bezier(.3,1.22,.42,1),background-color .35s}
+/* ---------- the three tabs: one long bar on the raised surface, and an orange bubble that slides to the open one ---------- */
+section#work{padding-top:clamp(40px,7vh,80px)}
+#work .tabs{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:center;height:60px;padding:6px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+#work .tabs button{position:relative;z-index:1;height:100%;min-width:0;padding:0 8px;border:0;border-radius:999px;background:none;font:700 17px/1 var(--head);letter-spacing:-.005em;color:var(--ink-2);white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .25s}
+@media (hover:hover) and (pointer:fine){#work .tabs button:hover{color:var(--ink)}}
+#work .tabs button[aria-selected="true"]{color:var(--play-ink)}
+#work .tabs button .s{display:none}
+#work .tabs > i{width:1px;height:18px;background:var(--ink-3);opacity:.5;transition:opacity .2s}
+#work .tabs[data-on="web"] > i:nth-of-type(1),#work .tabs[data-on="eng"] > i,#work .tabs[data-on="fun"] > i:nth-of-type(2){opacity:0}
+#work .tabs-bubble{position:absolute;z-index:0;top:6px;bottom:6px;left:0;width:var(--bw,calc((100% - 14px)/3));transform:translateX(var(--bx,6px));border-radius:999px;background:var(--play)}
+#work .tabs.ready .tabs-bubble{transition:transform .5s cubic-bezier(.3,1.22,.42,1),width .5s cubic-bezier(.3,1.22,.42,1)}
+/* A phone: the short names. Each tab is a third of the bar: 115px on a 390px screen, 92px on a 320px one. The
+   longest, "Experiments", is 6.22 em: 93px at 15px (fits from 360px wide, where a tab is 105px), 81px at 13px. */
 @media (max-width:620px){
-  .tabs{height:54px;padding:5px}
-  .tabs button{font-size:14.5px;padding:0 4px}
-  .tabs button .l{display:none}.tabs button .s{display:inline}
-  .tabs-bubble{top:5px;bottom:5px}
+  #work .tabs{height:54px;padding:5px}
+  #work .tabs button{font-size:15px;padding:0 4px}
+  #work .tabs button .l{display:none}#work .tabs button .s{display:inline}
+  #work .tabs-bubble{top:5px;bottom:5px}
 }
-.panels{position:relative;margin-top:clamp(28px,4vw,52px)}
-.panel[hidden]{display:none}
-.panel h2{font:600 clamp(26px,3vw,38px)/1.08 var(--head);letter-spacing:-.03em;text-transform:none;margin:0;text-wrap:balance}
+@media (max-width:359px){#work .tabs button{font-size:13px}}
+#work .panels{position:relative;margin-top:clamp(28px,4vw,48px)}
+#work .panel[hidden]{display:none}
+#work .panel h2{font:700 clamp(26px,3vw,36px)/1.12 var(--head);letter-spacing:-.02em;text-transform:none;margin:0;text-wrap:balance}
 
-/* web applications: every app in a list; the framed preview shows the one that's picked */
-.web{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
-.apps{list-style:none;margin:clamp(20px,2.4vw,30px) 0 0;padding:0;border-bottom:1px solid var(--line)}
-.apps a{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:4px 16px;padding:17px 2px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink-2);transition:padding .25s var(--ease)}
-.apps .n{font:500 12px/1 var(--mono);color:var(--ink-3)}
-.apps b{display:block;font:600 21px/1.15 var(--head);letter-spacing:-.02em;color:var(--ink-2);transition:color .2s}
-.apps .t > span{display:block;margin-top:4px;font-size:14.5px;line-height:1.35}
-.apps .k{font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);border:1px solid var(--line);border-radius:999px;padding:6px 9px}
-.apps .arr{color:var(--ink-3);transition:transform .25s var(--ease),color .2s}
-.apps a.on b{color:var(--ink)}@media (hover:hover) and (pointer:fine){.apps a:hover b{color:var(--ink)}}
-.apps a.on{padding-left:8px}
-.apps a.on .arr{color:var(--ink);transform:translateX(3px)}@media (hover:hover) and (pointer:fine){.apps a:hover .arr{color:var(--ink);transform:translateX(3px)}}
-.apps a::before{content:"";position:absolute;left:0;top:-1px;width:0;height:2px;background:linear-gradient(90deg,var(--red),var(--orange-hi))}
-.apps a.on::before{width:100%}
-.apps a.on.tick::before{animation:app-tick 5s linear both}
-@keyframes app-tick{from{width:0}to{width:100%}}
-.web-more{display:flex;flex-wrap:wrap;gap:14px 28px;margin:26px 0 0}
-.web-stage{position:relative;perspective:1700px;cursor:pointer}
-.web-stage::before{content:"";position:absolute;z-index:-1;inset:6% 2% 0 4%;filter:blur(46px);
-  background:radial-gradient(58% 70% at 24% 62%,rgba(128,0,0,.62),transparent 70%),radial-gradient(58% 70% at 80% 36%,rgba(231,117,0,.36),transparent 70%)}
-.browser{border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.13);background:#16191D;box-shadow:0 44px 90px -34px rgba(0,0,0,.85);transform:rotateY(-11deg) rotateX(4deg);transform-origin:64% 50%;transition:transform .8s var(--ease)}
-@media (hover:hover) and (pointer:fine){.web-stage:hover .browser{transform:none}}
-.browser .bar{display:flex;align-items:center;gap:7px;height:38px;padding:0 14px;background:#1B1E23;border-bottom:1px solid rgba(255,255,255,.08)}
-.browser .bar i{flex:none;width:10px;height:10px;border-radius:50%;background:#3A3F47}
-.browser .url{flex:0 1 auto;min-width:0;margin:0 auto;padding:0 14px;height:22px;border-radius:999px;background:#0F1114;color:#A2A8B0;font:500 11.5px/22px var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform:translateX(-22px)}
-.browser .view{position:relative;aspect-ratio:16/10;background:#F4F4F1}
-.browser .view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top;opacity:0;transition:opacity .45s ease}
-.browser .view img.on{opacity:1}
-.browser .view picture,.bento picture{display:contents}   /* the <picture> around each image takes no room of its own */
+/* web applications: every app in a numbered list; the framed preview shows the one that's picked */
+#work .web{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,64px);align-items:center}
+#work .apps{list-style:none;margin:clamp(16px,2vw,24px) -12px 0;padding:0;display:grid;gap:2px}
+#work .apps a{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:4px 14px;padding:13px 12px;border-radius:14px;text-decoration:none;color:var(--ink-2);transition:background-color .2s}
+#work .apps .n{min-width:1.5em;font:500 14px/1 var(--body);font-variant-numeric:tabular-nums;color:var(--ink-2)}
+#work .apps b{display:block;font:700 20px/1.2 var(--head);letter-spacing:-.01em;color:var(--ink)}
+#work .apps .t > span{display:block;margin-top:3px;font-size:14.5px;line-height:1.35}
+#work .apps .k{font:500 12.5px/1 var(--body);color:var(--ink-2);background:var(--panel-2);border-radius:999px;padding:6px 10px}
+#work .apps .arr{color:var(--ink-3);transition:transform .25s var(--ease),color .2s}
+#work .apps a.on{background:var(--panel)}
+@media (hover:hover) and (pointer:fine){#work .apps a:hover{background:var(--panel)}}
+#work .apps a.on .arr{color:var(--ink);transform:translateX(3px)}
+@media (hover:hover) and (pointer:fine){#work .apps a:hover .arr{color:var(--ink);transform:translateX(3px)}}
+#work .web-more{display:flex;flex-wrap:wrap;gap:14px 28px;margin:22px 0 0}
+/* the preview: a flat browser window in the page's own colours */
+#work .web-stage{position:relative;cursor:pointer}
+#work .browser{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
+#work .browser .bar{display:flex;align-items:center;gap:7px;height:40px;padding:0 16px;background:var(--panel-2);border-bottom:1px solid var(--line)}
+#work .browser .bar i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--ink-3);opacity:.45}
+#work .browser .url{flex:0 1 auto;min-width:0;margin:0 auto;padding:0 14px;height:24px;border-radius:999px;background:var(--ground);color:var(--ink-2);font:500 12px/24px var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform:translateX(-22px)}
+#work .browser .view{position:relative;aspect-ratio:16/10;background:var(--panel-2)}
+#work .browser .view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top;opacity:0;transition:opacity .45s ease}
+#work .browser .view img.on{opacity:1}
+#work .browser .view picture,#work .bento picture{display:contents}   /* the <picture> around each image takes no room of its own */
 @media (max-width:900px){
-  .web{grid-template-columns:minmax(0,1fr);gap:30px}
-  .web-stage{order:-1;perspective:none}
-  .browser{transform:none}
-  .apps a.on{padding-left:2px}
+  #work .web{grid-template-columns:minmax(0,1fr);gap:26px}
+  #work .web-stage{order:-1}
 }
 @media (max-width:480px){
-  .apps a{grid-template-columns:auto minmax(0,1fr) auto;padding:15px 0}
-  .apps a.on{padding-left:0}
-  .apps .k{display:none}
-  .apps b{font-size:19px}
-  .browser .bar{height:32px}.browser .bar i{width:8px;height:8px}
+  #work .apps a{grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px}
+  #work .apps .k{display:none}
+  #work .apps b{font-size:19px}
+  #work .browser .bar{height:34px}#work .browser .bar i{width:8px;height:8px}
 }
 
 /* engineering: the renders as a mosaic; Applied Robotics is listed without its picture */
-.eng-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 32px;margin-bottom:clamp(20px,2.4vw,30px)}
-.eng-head h2{max-width:12.6em}
-.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:clamp(260px,29vw,350px) clamp(176px,18vw,216px);gap:14px}
-.bento a{position:relative;isolation:isolate;display:block;overflow:hidden;border-radius:18px;border:1px solid var(--line);background:#070B10;color:#FFFFFF;text-decoration:none}
-.bento .b-jd{grid-column:span 4}.bento .b-td,.bento .b-hs,.bento .b-dd,.bento .b-ar{grid-column:span 2}
-.bento img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1));transition:transform .9s var(--ease)}
-@media (hover:hover) and (pointer:fine){.bento a:hover img{transform:scale(calc(var(--z,1) + .045))}}
+#work .eng-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 32px;margin-bottom:clamp(20px,2.4vw,28px)}
+#work .eng-head h2{max-width:12.6em}
+#work .bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:clamp(260px,29vw,350px) clamp(176px,18vw,216px);gap:16px}
+#work .bento a{position:relative;isolation:isolate;display:block;overflow:hidden;border-radius:28px;border:1px solid var(--line);background:#070B10;color:#FFFFFF;text-decoration:none}
+#work .bento .b-jd{grid-column:span 4}#work .bento .b-td,#work .bento .b-hs,#work .bento .b-dd,#work .bento .b-ar{grid-column:span 2}
+#work .bento img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1));transition:transform .9s var(--ease)}
+@media (hover:hover) and (pointer:fine){#work .bento a:hover img{transform:scale(calc(var(--z,1) + .045))}}
 /* Each picture is a screenshot of its project's page (1920 x 1200), menus and all. --w --h say how much of it to show
    and --cx --cy where that part's middle is, all as shares of the picture; the picture is then sized so that part
    always covers the tile, whatever the tile's shape, and nothing outside it can show. */
-.bento .b-jd{--w:.70;--h:.51;--cx:.56;--cy:.545}
-.bento .b-td{--w:.50;--h:.74;--cx:.75;--cy:.495}
-.bento .b-hs{--w:.70;--h:.63;--cx:.605;--cy:.555}
-.bento .b-dd{--w:.72;--h:.65;--cx:.56;--cy:.475}
+#work .bento .b-jd{--w:.70;--h:.51;--cx:.56;--cy:.545}
+#work .bento .b-td{--w:.50;--h:.74;--cx:.75;--cy:.495}
+#work .bento .b-hs{--w:.70;--h:.63;--cx:.605;--cy:.555}
+#work .bento .b-dd{--w:.72;--h:.65;--cx:.56;--cy:.475}
 @supports (width:1cqw){
-  .bento a{container-type:size}
-  .bento img{inset:auto;left:50%;top:50%;width:max(100cqw / var(--w),100cqh / var(--h) * 1.6);height:auto;aspect-ratio:1.6;max-width:none;object-fit:fill;
+  #work .bento a{container-type:size}
+  #work .bento img{inset:auto;left:50%;top:50%;width:max(100cqw / var(--w),100cqh / var(--h) * 1.6);height:auto;aspect-ratio:1.6;max-width:none;object-fit:fill;
     transform-origin:calc(var(--cx) * 100%) calc(var(--cy) * 100%);transform:translate(calc(var(--cx) * -100%),calc(var(--cy) * -100%)) scale(var(--zh,1))}
-  @media (hover:hover) and (pointer:fine){.bento a:hover img{--zh:1.045;transform:translate(calc(var(--cx) * -100%),calc(var(--cy) * -100%)) scale(var(--zh,1))}}
+  @media (hover:hover) and (pointer:fine){#work .bento a:hover img{--zh:1.045;transform:translate(calc(var(--cx) * -100%),calc(var(--cy) * -100%)) scale(var(--zh,1))}}
 }
 @supports not (width:1cqw){      /* older browsers: a plain centred crop, zoomed past the menus */
-  .bento .b-jd img{object-position:50% 44%;transform-origin:70% 50%;--z:1.3}
-  .bento .b-td img{object-position:57% 50%;transform-origin:50% 100%;--z:1.11}
-  .bento .b-hs img{object-position:50% 46%;transform-origin:100% 60%;--z:1.3}
-  .bento .b-dd img{object-position:50% 60%;transform-origin:48% 78%;--z:1.25}
+  #work .bento .b-jd img{object-position:50% 44%;transform-origin:70% 50%;--z:1.3}
+  #work .bento .b-td img{object-position:57% 50%;transform-origin:50% 100%;--z:1.11}
+  #work .bento .b-hs img{object-position:50% 46%;transform-origin:100% 60%;--z:1.3}
+  #work .bento .b-dd img{object-position:50% 60%;transform-origin:48% 78%;--z:1.25}
 }
-.bento a::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(4,6,9,0) 38%,rgba(4,6,9,.9) 100%)}
-.bento .cap{position:absolute;z-index:1;left:18px;right:18px;bottom:16px;display:flex;flex-direction:column;gap:4px}
-.bento .tag{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;margin-bottom:6px;padding:6px 10px 6px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(8,9,11,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#FFFFFF}
-.bento .tag::before{content:"";width:6px;height:6px;border-radius:50%;background:#F58025}
-.bento .b-td .tag::before,.bento .b-dd .tag::before{background:#E0353D}
-.bento b{font:600 21px/1.15 var(--head);letter-spacing:-.02em}
-.bento .b-jd b{font-size:clamp(24px,2.6vw,32px)}
-.bento .cap > span:last-child{font-size:14.5px;line-height:1.35;color:rgba(255,255,255,.76)}
-.bento .go{position:absolute;z-index:1;right:16px;top:16px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(8,9,11,.5);color:#FFFFFF;opacity:0;transform:translate(-4px,4px);transition:opacity .25s,transform .35s var(--ease)}
-.bento a:focus-visible .go{opacity:1;transform:none}@media (hover:hover) and (pointer:fine){.bento a:hover .go{opacity:1;transform:none}}
-.bento .b-ar{background:var(--panel);color:var(--ink)}
-.bento .b-ar::after{display:none}
-.bento .b-ar .tag{color:var(--ink);border-color:var(--line);background:var(--panel-2)}
-.bento .b-ar .cap > span:last-child{color:var(--ink-2)}
-.bento .b-ar .go{color:var(--ink);border-color:var(--line);background:var(--panel-2)}
-.bento .b-ar svg.sch{position:absolute;right:-6px;top:-4px;width:74%;height:auto;color:var(--ink-3);opacity:.5}
+#work .bento a::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(5,8,20,0) 38%,rgba(5,8,20,.9) 100%)}   /* so the white caption reads on any picture */
+#work .bento .cap{position:absolute;z-index:1;left:20px;right:20px;bottom:18px;display:flex;flex-direction:column;gap:4px}
+#work .bento .tag{align-self:flex-start;margin-bottom:6px;padding:6px 10px;border-radius:999px;background:rgba(8,13,29,.72);font:500 12.5px/1 var(--body);color:#FFFFFF}
+#work .bento b{font:700 21px/1.15 var(--head);letter-spacing:-.01em}
+#work .bento .b-jd b{font-size:clamp(24px,2.6vw,32px)}
+#work .bento .cap > span:last-child{font-size:14.5px;line-height:1.35;color:rgba(255,255,255,.8)}
+#work .bento .go{position:absolute;z-index:1;right:18px;top:18px;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:rgba(8,13,29,.72);color:#FFFFFF;opacity:0;transform:translate(-4px,4px);transition:opacity .25s,transform .35s var(--ease)}
+#work .bento a:focus-visible .go{opacity:1;transform:none}
+@media (hover:hover) and (pointer:fine){#work .bento a:hover .go{opacity:1;transform:none}}
+#work .bento .b-ar{background:var(--panel);color:var(--ink)}
+#work .bento .b-ar::after{display:none}
+#work .bento .b-ar .tag{color:var(--ink-2);background:var(--panel-2)}
+#work .bento .b-ar .cap > span:last-child{color:var(--ink-2)}
+#work .bento .b-ar .go{color:var(--ink);background:var(--panel-2)}
+#work .bento .b-ar svg.sch{position:absolute;right:-6px;top:-4px;width:74%;height:auto;color:var(--ink-3);opacity:.5}
 @media (max-width:900px){
-  .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none}
-  .bento a{aspect-ratio:16/11}
-  .bento .b-jd{grid-column:span 2;aspect-ratio:16/9}
-  .bento .b-td,.bento .b-hs,.bento .b-dd,.bento .b-ar{grid-column:span 1}
-  .bento .b-ar svg.sch{right:14px;top:16px;width:min(62%,250px);opacity:.42}
-  .bento .b-jd{--h:.58;--cy:.55}
-  .bento .b-td{--w:.78;--h:.75;--cx:.61}
+  #work .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;gap:12px}
+  #work .bento a{aspect-ratio:16/11;border-radius:20px}
+  #work .bento .cap{left:16px;right:16px;bottom:14px}
+  #work .bento .b-jd{grid-column:span 2;aspect-ratio:16/9}
+  #work .bento .b-td,#work .bento .b-hs,#work .bento .b-dd,#work .bento .b-ar{grid-column:span 1}
+  #work .bento .b-ar svg.sch{right:14px;top:16px;width:min(62%,250px);opacity:.42}
+  #work .bento .b-jd{--h:.58;--cy:.55}
+  #work .bento .b-td{--w:.78;--h:.75;--cx:.61}
 }
 @media (max-width:560px){
-  .bento{grid-template-columns:minmax(0,1fr)}
-  .bento .b-jd,.bento .b-td,.bento .b-hs,.bento .b-dd,.bento .b-ar{grid-column:auto}
-  .bento a,.bento .b-jd{aspect-ratio:16/10}
-  .bento .b-ar{aspect-ratio:auto;min-height:150px}
-  .bento .b-ar svg.sch{right:12px;top:14px;width:min(42%,250px)}
+  #work .bento{grid-template-columns:minmax(0,1fr)}
+  #work .bento .b-jd,#work .bento .b-td,#work .bento .b-hs,#work .bento .b-dd,#work .bento .b-ar{grid-column:auto}
+  #work .bento a,#work .bento .b-jd{aspect-ratio:16/10}
+  #work .bento .b-ar{aspect-ratio:auto;min-height:150px}
+  #work .bento .b-ar svg.sch{right:12px;top:14px;width:min(42%,250px)}
 }
 
-/* experiments: our other sites, each a link to its own address, beside a silhouette globe. A dark stage in both themes. */
-.sites{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:center;gap:24px;min-height:clamp(430px,42vw,540px);padding:clamp(24px,4.4vw,60px);border-radius:24px;border:1px solid #1D2025;background:#050607;color:#F1F2F4;overflow:hidden}
-.sites-kicker{display:flex;align-items:center;gap:10px;margin:0 0 18px;font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#A2A8B0}
-.sites-kicker i{width:8px;height:8px;border-radius:50%;background:#FF3324;box-shadow:0 0 10px rgba(255,51,36,.85);animation:sites-blink 1.8s steps(1,end) infinite}
-@keyframes sites-blink{0%,55%{opacity:1}56%,100%{opacity:.25}}
-.sites h2{font-size:clamp(30px,3.4vw,44px);color:#F1F2F4}
-.sites-text{max-width:24em;margin:16px 0 0;color:#A2A8B0;text-wrap:balance}
-.sites-list{list-style:none;margin:clamp(20px,2.4vw,30px) 0 0;padding:0;border-bottom:1px solid #1D2025}
-.sites-list a{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:4px 16px;padding:14px 2px;border-top:1px solid #1D2025;text-decoration:none;color:#A2A8B0;transition:padding .25s var(--ease)}
-.sites-list b{display:block;font:600 20px/1.15 var(--head);letter-spacing:-.02em;color:#F1F2F4}
-.sites-list .t > span{display:block;margin-top:4px;font-size:14.5px;line-height:1.35}
-.sites-list .k{font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#A2A8B0;border:1px solid #2A2E35;border-radius:999px;padding:6px 9px}
-.sites-list .arr{color:#A2A8B0;transition:transform .25s var(--ease),color .2s}
-.sites-list a:focus-visible{padding-left:8px}@media (hover:hover) and (pointer:fine){.sites-list a:hover{padding-left:8px}}
-.sites-list a:focus-visible .arr{color:#F1F2F4;transform:translate(2px,-2px)}@media (hover:hover) and (pointer:fine){.sites-list a:hover .arr{color:#F1F2F4;transform:translate(2px,-2px)}}
-.sites-globe{position:relative;justify-self:end;width:min(100%,460px);aspect-ratio:1}
-.sites-globe::before{content:"";position:absolute;inset:-9%;border-radius:50%;background:radial-gradient(closest-side,rgba(162,168,176,.13) 78%,transparent 100%)}
-.sites-globe canvas{position:relative;display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}
-.sites-globe canvas.drag{cursor:grabbing}
+/* experiments: our other sites, each a link to its own address, beside a silhouette globe. A raised frame in the
+   page's own colours, light when Light is picked: the globe is a dark ball with grey land (drawn by the script), so
+   it reads on either. */
+#work .sites{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:center;gap:24px;min-height:clamp(430px,42vw,540px);padding:clamp(22px,4.4vw,56px);border-radius:28px;border:1px solid var(--line);background:var(--panel);color:var(--ink);overflow:hidden}
+#work .sites h2{font-size:clamp(28px,3.2vw,40px)}
+#work .sites-text{max-width:24em;margin:12px 0 0;color:var(--ink-2);text-wrap:balance}
+#work .sites-list{list-style:none;margin:clamp(14px,2vw,22px) -12px 0;padding:0;display:grid;gap:2px}
+#work .sites-list a{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:4px 14px;padding:12px;border-radius:14px;text-decoration:none;color:var(--ink-2);transition:background-color .2s}
+#work .sites-list b{display:block;font:700 20px/1.2 var(--head);letter-spacing:-.01em;color:var(--ink)}
+#work .sites-list .t > span{display:block;margin-top:3px;font-size:14.5px;line-height:1.35}
+#work .sites-list .k{font:500 12.5px/1 var(--body);color:var(--ink-2);background:var(--panel-2);border-radius:999px;padding:6px 10px}
+#work .sites-list .arr{color:var(--ink-3);transition:transform .25s var(--ease),color .2s}
+#work .sites-list a:focus-visible{background:var(--panel-2)}
+#work .sites-list a:focus-visible .k{background:var(--ground)}
+#work .sites-list a:focus-visible .arr{color:var(--ink);transform:translate(2px,-2px)}
+@media (hover:hover) and (pointer:fine){
+  #work .sites-list a:hover{background:var(--panel-2)}
+  #work .sites-list a:hover .k{background:var(--ground)}
+  #work .sites-list a:hover .arr{color:var(--ink);transform:translate(2px,-2px)}
+}
+#work .sites-globe{position:relative;justify-self:end;width:min(100%,440px);aspect-ratio:1}
+#work .sites-globe::before{content:"";position:absolute;inset:-6%;border-radius:50%;border:1px solid var(--line)}
+#work .sites-globe canvas{position:relative;display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+#work .sites-globe canvas.drag{cursor:grabbing}
 @media (max-width:820px){
-  .sites{grid-template-columns:minmax(0,1fr);gap:0;padding-bottom:0}
-  .sites-globe{justify-self:center;width:min(76%,320px);margin:34px 0 30px}
+  #work .sites{grid-template-columns:minmax(0,1fr);gap:0;padding-bottom:0;border-radius:20px}
+  #work .sites-globe{justify-self:center;width:min(72%,300px);margin:38px 0 34px}
 }
-@media (max-width:480px){.sites-list a{grid-template-columns:minmax(0,1fr) auto}.sites-list .k{display:none}}
+@media (max-width:480px){#work .sites-list a{grid-template-columns:minmax(0,1fr) auto}#work .sites-list .k{display:none}}
 
-/* ---------- the games, at the bottom ---------- */
-.br-door{position:relative;isolation:isolate;overflow:hidden;margin-top:clamp(64px,9vw,112px);padding:clamp(26px,4.4vw,56px);border-radius:24px;border:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:22px 32px;
-  background:
-    radial-gradient(70% 150% at 0% 100%,color-mix(in srgb,var(--maroon) 46%,transparent),transparent 62%),
-    radial-gradient(70% 150% at 100% 0%,color-mix(in srgb,var(--orange) 28%,transparent),transparent 62%),
-    var(--panel)}
-.br-door h2{font:700 clamp(54px,9vw,112px)/.86 var(--head);letter-spacing:-.055em;text-transform:none;margin:0 0 0 -.04em}
-.br-door p{margin:14px 0 0;max-width:31.2em;color:var(--ink-2);font-size:17px}
-.br-door .hm-btn{min-height:54px;padding:14px 24px;font-size:16px;border-radius:14px}
+/* ---------- the Games band: the page's one block of solid colour ----------
+   Play orange with navy on it (7.1 to 1), in Light and Dark alike. The word "Games" at weight 800 is 3.25 em wide
+   at 56px and 3.11 em from 96px up: 320px screen (240px inside the band) -> 56px type, 182px; 390px screen (310px
+   inside) -> 62px type, 202px; from 750px wide it stays at 120px, 373px. The button is navy with light ink. */
+.br-door{position:relative;isolation:isolate;overflow:hidden;margin-top:clamp(56px,9vw,104px);padding:clamp(24px,4.4vw,56px);border-radius:28px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:22px 32px;background:var(--play);color:var(--play-ink)}
+.br-door h2{font:800 clamp(56px,16vw,120px)/.9 var(--head);letter-spacing:-.03em;text-transform:none;margin:0 0 0 -.03em;color:var(--play-ink)}
+.br-door p{margin:14px 0 0;max-width:31em;color:var(--play-ink);font-size:17px}
+.br-door p a{color:var(--play-ink);font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.br-door .hm-btn,.br-door .hm-btn.go{min-height:56px;padding:14px 24px;font-size:17px;background:#0C1226;border-color:#0C1226;color:#F3F5FA}
+@media (hover:hover) and (pointer:fine){.br-door .hm-btn.go:hover{background:#1C2649;border-color:#1C2649}}
+.br-door :is(a,button):focus-visible{outline:2px solid #0C1226;outline-offset:3px}
 /* #new (the old showcase page's link) adds three game pictures to the band (script at the bottom) */
 .br-door .br-art{flex:1 1 100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
-.br-door .br-art img{display:block;width:100%;aspect-ratio:8/5;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
-@media (max-width:560px){.br-door .hm-btn{width:100%;justify-content:center}}
+.br-door .br-art img{display:block;width:100%;aspect-ratio:8/5;object-fit:cover;border-radius:14px}
+@media (max-width:560px){.br-door{border-radius:20px}.br-door .hm-btn{width:100%}}
 
-/* ---------- outreach: one slim band under the games, linking to outreach/. Gone once the Back Room opens here. ---------- */
-.hm-give{display:flex;flex-wrap:wrap;align-items:center;gap:14px clamp(20px,3vw,40px);margin-top:18px;padding:clamp(20px,2.6vw,30px) clamp(26px,4.4vw,56px);border-radius:24px;border:1px solid var(--line);background:var(--panel)}
-.hm-give .n{font:700 clamp(46px,5.4vw,68px)/.9 var(--head);letter-spacing:-.055em;color:var(--orange-hi)}
+/* ---------- the trailer: a small quiet row with a still from it; it plays only when pressed. Gone once the Back Room opens here. ---------- */
+.hm-film{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin-top:16px;padding:14px clamp(14px,4.4vw,56px) 14px 14px;border-radius:28px;border:1px solid var(--line);background:var(--panel)}
+.hm-film a{display:flex;align-items:center;gap:clamp(14px,2vw,22px);min-width:0;color:var(--ink);text-decoration:none;border-radius:14px}
+.hm-film a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.hm-film .pic{position:relative;flex:none;width:clamp(128px,17vw,184px);aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--panel-2)}
+.hm-film .pic img{display:block;width:100%;height:100%;object-fit:cover}
+.hm-film .pic i{position:absolute;left:8px;bottom:8px;width:32px;height:32px;border-radius:50%;background:var(--play);color:var(--play-ink);display:grid;place-items:center}
+.hm-film .pic svg{width:13px;height:13px;margin-left:1px}
+.hm-film b{display:block;font:700 19px/1.25 var(--head);letter-spacing:-.01em}
+.hm-film .sub{display:block;margin-top:2px;font-size:14.5px;line-height:1.4;color:var(--ink-2)}
+.hm-film #intro-note{font-size:14px;line-height:1.4;color:var(--ink-2)}
+.hm-film #intro-note:empty{display:none}
+body:not(:has(.hero)) .hm-film{display:none}
+
+/* ---------- outreach: one quiet row under the trailer, linking to outreach/. Gone once the Back Room opens here.
+   "10%" at weight 800 is 1.9 em wide: 87px at 46px, 129px at 68px. ---------- */
+.hm-give{display:flex;flex-wrap:wrap;align-items:center;gap:14px clamp(20px,3vw,40px);margin-top:16px;padding:clamp(20px,2.6vw,30px) clamp(22px,4.4vw,56px);border-radius:28px;border:1px solid var(--line);background:var(--panel)}
+.hm-give .n{font:800 clamp(46px,5.4vw,68px)/.9 var(--head);letter-spacing:-.03em;color:var(--play-text)}
 .hm-give p{flex:1 1 320px;margin:0;max-width:36em;color:var(--ink-2);font-size:17px}
 .hm-give p b{color:var(--ink);font-weight:600}
 @media (min-width:861px){.hm-give .hm-link{margin-left:auto}}
+@media (max-width:560px){.hm-film,.hm-give{border-radius:20px}}
 body:not(:has(.hero)) .hm-give{display:none}
 
-/* ---------- the trailer: a small band with a still from it; it plays only when pressed. Gone once the Back Room opens here. ---------- */
-.hm-film{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin-top:18px;padding:14px clamp(14px,4.4vw,56px) 14px 14px;border-radius:24px;border:1px solid var(--line);background:var(--panel)}
-.hm-film a{display:flex;align-items:center;gap:clamp(14px,2vw,22px);min-width:0;color:var(--ink);text-decoration:none;border-radius:14px}
-.hm-film a:focus-visible{outline:2px solid var(--orange-hi);outline-offset:4px}
-.hm-film .pic{position:relative;flex:none;width:clamp(128px,17vw,184px);aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#16191D}
-.hm-film .pic img{display:block;width:100%;height:100%;object-fit:cover}
-.hm-film .pic i{position:absolute;left:8px;bottom:8px;width:32px;height:32px;border-radius:50%;background:rgba(8,9,11,.72);color:#F1F2F4;display:grid;place-items:center;transition:background-color .16s}
-@media (hover:hover) and (pointer:fine){.hm-film a:hover .pic i{background:rgba(8,9,11,.92)}}
-.hm-film .pic svg{width:14px;height:14px}
-.hm-film b{display:block;font-weight:600;font-size:17px;line-height:1.3}
-.hm-film .sub{display:block;margin-top:3px;font-size:14.5px;line-height:1.4;color:var(--ink-2)}
-#intro-note{font-size:14px;line-height:1.4;color:var(--ink-2)}
-#intro-note:empty{display:none}
-body:not(:has(.hero)) .hm-film{display:none}
-
 /* scroll-in (only when scripts run and motion is allowed) */
-.js-in .rise{opacity:0;transform:translateY(16px);transition:opacity .7s ease-out,transform .7s var(--ease)}
-.js-in .rise.on{opacity:1;transform:none}
+.js-in:has(.hero) .rise{opacity:0;transform:translateY(16px);transition:opacity .7s ease-out,transform .7s var(--ease)}
+.js-in:has(.hero) .rise.on{opacity:1;transform:none}
 @media (prefers-reduced-motion: reduce){
-  .hero-copy > *,.hero-logo,.sites-kicker i,.apps a.on.tick::before{animation:none}
-  .aero canvas,.aero-shape,.aero-shape svg,.tabs.ready .tabs-bubble,.tabs button,.apps a,.apps .arr,.sites-list a,.sites-list .arr,.browser,.browser .view img,.bento img,.bento .go,.hm-btn,.hm-btn .arr{transition:none}
-  .js-in .rise{opacity:1;transform:none;transition:none}
+  .hero .hp-row a,.hero .hp-row a[aria-busy] .hp-go{animation:none}
+  .hero .hp-row a[aria-busy] .hp-go{box-shadow:0 0 0 4px color-mix(in srgb,var(--play) 35%,transparent)}   /* still shows that the game is opening */
+  .hero .hp-row a,.hero .hp-row img,.hero .hp-go,.hero .aero canvas,.hero .aero-shape,.hero .aero-shape svg,#work .tabs.ready .tabs-bubble,#work .tabs button,#work .apps a,#work .apps .arr,#work .sites-list a,#work .sites-list .arr,#work .browser .view img,#work .bento img,#work .bento .go,:is(.hero,.br-door) .hm-btn,:is(.hero,.br-door) .hm-btn .arr{transition:none}
+  .js-in:has(.hero) .rise{opacity:1;transform:none;transition:none}
 }
 /* touch: a press dims what's under the finger, in place of the browser's grey box; hover looks are only for a mouse (as in pages.css) */
 @media (pointer:coarse){
-  :where(a,button,summary,label,[role="button"]){-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-  :where(button,summary,[role="button"]){-webkit-user-select:none;user-select:none}
-  :where(a,button,summary,[role="button"]):active{opacity:.65}
+  body:has(.hero) :where(a,button,summary,label,[role="button"]){-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  body:has(.hero) :where(button,summary,[role="button"]){-webkit-user-select:none;user-select:none}
+  body:has(.hero) :where(a,button,summary,[role="button"]):active{opacity:.65}
 }
 /* On paper: the Light look on white whatever the theme, without the bar or the moving wind */
 @media print{
   :root:root:root:root:has(.hero){
     color-scheme:light;
-    --ground:#FFFFFF; --panel:#FFFFFF; --panel-2:#F2F2EF; --ink:#101214; --ink-2:#43484E; --ink-3:#585E65; --line:#CFCFCA;
-    --red:#A3121B; --orange-hi:#A34A00; --accent:#A34A00; --accent-ink:#101214; --shape:#15171A;
+    --ground:#FFFFFF; --panel:#FFFFFF; --panel-2:#F0F2F7; --ink:#0C1226; --ink-2:#3D4666; --ink-3:#555E7C; --line:#C9CFDF;
+    --well:#FFFFFF; --play-text:#A34A00; --mark:#A34A00;
+    --red:#A3121B; --orange-hi:#A34A00; --accent:#A34A00; --accent-ink:#0C1226; --shape:#1A2347;
   }
-  html:root body{background:#FFFFFF !important; color:var(--ink)}
-  .topbar,.aero canvas,.toast,.skip{display:none !important}
-  .tabs button,.hm-btn.go,.hp-row b,.hp-row i,.browser .url{color:var(--ink) !important}
-  h1,h2,h3,h4{break-after:avoid}
-  img,svg,figure{break-inside:avoid}
+  html:root body:has(.hero){background:#FFFFFF !important; color:var(--ink)}
+  body:has(.hero) :is(.topbar,.aero canvas,.toast,.skip){display:none !important}
+  :is(#work,.hero,.br-door) :is(.tabs button,.hm-btn,.hp-row b,.hp-row i,.browser .url){color:var(--ink) !important}   /* light text that sat on a dark or coloured fill: paper drops the fill */
+  .hero .hp-row a{animation:none}
+  body:has(.hero) :is(h1,h2,h3,h4){break-after:avoid}
+  body:has(.hero) :is(img,svg,figure){break-inside:avoid}
 }
 </style>
 </head>
@@ -497,14 +604,38 @@ body:not(:has(.hero)) .hm-film{display:none}
     <a class="wordmark" href="./">ASCoding</a>
     <nav class="nav" aria-label="Site"><a href="./" aria-current="page">Home</a><a href="play/">Games</a><a href="projects/">Web Apps</a><a href="productivity/">Productivity</a><a href="engineering/">Engineering Projects</a></nav>
   </div>
-  <!-- The hero: the whole first screen. Opening the Back Room here swaps this <header> for the Back Room's own
-       (reveal() in the last script below), so it must stay the page's first <header>. install.js wires up #getapp. -->
+  <!-- The hero: the name, a shelf of games to start with one tap, the buttons, and under them the wind tunnel in its
+       own frame. Opening the Back Room here swaps this <header> for the Back Room's own (reveal() in the last script
+       below), so it must stay the page's first <header>. install.js wires up #getapp.
+       The wind tunnel's script (the first one at the bottom) looks for .hero-copy and .aero-bar in here, and reads
+       where .hero-copy is: keep it clear of #aero (never over it), or the shapes are laid out for text that isn't there. -->
   <main>
   <header class="hero">
-    <div class="hero-copy">
+    <div class="hero-brand">
       <h1 class="hero-title"><span class="hero-logo" aria-hidden="true"></span>ASCoding</h1>
       <!-- "experiments" is the name for the other sites that are on the way; change the word here and in the third tab. -->
       <p class="hero-sub"><b>Engineering</b>, <b>games</b>, <b>productivity</b> &amp; <b>experiments</b>.</p>
+    </div>
+    <!-- The shelf. Six games to start with: the most played game of each of the four most played types (the Back Room's
+         order), then the two newest games that one person can play straight away. A click plays the game right here (the
+         last script, which finds them by data-play), and the link itself is its page in play/, for search engines, new
+         tabs and browsers without scripts. Each card: the picture, then a footer with the name, the type and a Play disc
+         (.hp-go, decoration only). The last tile, "All games", is a plain link to play/ (no data-play) and only shows on
+         a wide screen, where it fills the sixth small place beside the first, large card. The first two pictures are
+         what a phone shows first, so they load at the usual priority; the other four wait their turn (fetchpriority). -->
+    <nav class="hero-play" aria-label="Games to try">
+      <div class="hp-row">
+        <a href="/play/slipstream/" data-play="slipstream"><picture><source type="image/webp" srcset="/play/img/slipstream.webp"><img src="/play/img/slipstream.jpg" width="560" height="350" alt=""></picture><span><b>Slipstream</b><i>Racing</i><span class="hp-go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.6v10.8c0 .5.6.8 1 .5l8.3-5.4c.4-.2.4-.8 0-1L5 2.1c-.4-.3-1 0-1 .5Z"/></svg></span></span></a>
+        <a href="/play/shell-crackers/" data-play="shell-crackers"><picture><source type="image/webp" srcset="/play/img/shell-crackers.webp"><img src="/play/img/shell-crackers.jpg" width="560" height="350" alt=""></picture><span><b>Shell Crackers</b><i>Shooter</i><span class="hp-go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.6v10.8c0 .5.6.8 1 .5l8.3-5.4c.4-.2.4-.8 0-1L5 2.1c-.4-.3-1 0-1 .5Z"/></svg></span></span></a>
+        <a href="/play/updraft/" data-play="updraft"><picture><source type="image/webp" srcset="/play/img/updraft.webp"><img src="/play/img/updraft.jpg" width="560" height="350" alt="" fetchpriority="low"></picture><span><b>Updraft</b><i>Obby</i><span class="hp-go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.6v10.8c0 .5.6.8 1 .5l8.3-5.4c.4-.2.4-.8 0-1L5 2.1c-.4-.3-1 0-1 .5Z"/></svg></span></span></a>
+        <a href="/play/chromaflage/" data-play="chromaflage"><picture><source type="image/webp" srcset="/play/img/chromaflage.webp"><img src="/play/img/chromaflage.jpg" width="560" height="350" alt="" fetchpriority="low"></picture><span><b>Chromaflage</b><i>Party</i><span class="hp-go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.6v10.8c0 .5.6.8 1 .5l8.3-5.4c.4-.2.4-.8 0-1L5 2.1c-.4-.3-1 0-1 .5Z"/></svg></span></span></a>
+        <a href="/play/long-hunt/" data-play="longhunt"><picture><source type="image/webp" srcset="/play/img/long-hunt.webp"><img src="/play/img/long-hunt.jpg" width="560" height="350" alt="" fetchpriority="low"></picture><span><b>Long Hunt</b><i>Shooter</i><span class="hp-go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.6v10.8c0 .5.6.8 1 .5l8.3-5.4c.4-.2.4-.8 0-1L5 2.1c-.4-.3-1 0-1 .5Z"/></svg></span></span></a>
+        <a href="/play/blitzline/" data-play="blitzline"><picture><source type="image/webp" srcset="/play/img/blitzline.webp"><img src="/play/img/blitzline.jpg" width="560" height="350" alt="" fetchpriority="low"></picture><span><b>Blitzline</b><i>Sports</i><span class="hp-go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.6v10.8c0 .5.6.8 1 .5l8.3-5.4c.4-.2.4-.8 0-1L5 2.1c-.4-.3-1 0-1 .5Z"/></svg></span></span></a>
+        <a class="hp-all" href="/play/"><svg viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="1" width="8.5" height="8.5" rx="2.5"/><rect x="12.5" y="1" width="8.5" height="8.5" rx="2.5"/><rect x="1" y="12.5" width="8.5" height="8.5" rx="2.5"/><rect x="12.5" y="12.5" width="8.5" height="8.5" rx="2.5"/></svg><b>All games</b></a>
+      </div>
+    </nav>
+    <!-- The buttons. .hero-copy must stay (the wind tunnel's script measures it), holding only .hero-app. -->
+    <div class="hero-copy">
       <div class="hero-app">
         <!-- A click opens the Back Room here, down at its games (the last script); the link itself goes to the public Games
              pages, for search engines, new tabs and when the Back Room can't be fetched. -->
@@ -513,19 +644,17 @@ body:not(:has(.hero)) .hm-film{display:none}
         <p><span class="in-browser"><b>For offline access, install the app.</b> Everything you've opened keeps working without internet.</span><span class="in-app"><b>You're in the app.</b> Everything you've opened keeps working without internet.</span></p>
       </div>
     </div>
-    <!-- Six games to start with: the most played game of each of the four most played types (the Back Room's order),
-         then the two newest games that one person can play straight away. A click plays the game right here (the last
-         script), and the link itself is its page in play/, for search engines, new tabs and browsers without scripts. -->
-    <nav class="hero-play" aria-label="Games to try">
-      <div class="hp-row">
-        <a href="/play/slipstream/" data-play="slipstream"><picture><source type="image/webp" srcset="/play/img/slipstream.webp"><img src="/play/img/slipstream.jpg" width="560" height="350" alt="" fetchpriority="low"></picture><span><b>Slipstream</b><i>Racing</i></span></a>
-        <a href="/play/shell-crackers/" data-play="shell-crackers"><picture><source type="image/webp" srcset="/play/img/shell-crackers.webp"><img src="/play/img/shell-crackers.jpg" width="560" height="350" alt="" fetchpriority="low"></picture><span><b>Shell Crackers</b><i>Shooter</i></span></a>
-        <a href="/play/updraft/" data-play="updraft"><picture><source type="image/webp" srcset="/play/img/updraft.webp"><img src="/play/img/updraft.jpg" width="560" height="350" alt="" fetchpriority="low"></picture><span><b>Updraft</b><i>Obby</i></span></a>
-        <a href="/play/chromaflage/" data-play="chromaflage"><picture><source type="image/webp" srcset="/play/img/chromaflage.webp"><img src="/play/img/chromaflage.jpg" width="560" height="350" alt="" fetchpriority="low"></picture><span><b>Chromaflage</b><i>Party</i></span></a>
-        <a href="/play/long-hunt/" data-play="longhunt"><picture><source type="image/webp" srcset="/play/img/long-hunt.webp"><img src="/play/img/long-hunt.jpg" width="560" height="350" alt="" fetchpriority="low"></picture><span><b>Long Hunt</b><i>Shooter</i></span></a>
-        <a href="/play/blitzline/" data-play="blitzline"><picture><source type="image/webp" srcset="/play/img/blitzline.webp"><img src="/play/img/blitzline.jpg" width="560" height="350" alt="" fetchpriority="low"></picture><span><b>Blitzline</b><i>Sports</i></span></a>
+    <!-- The lab's heading row, above the frame: the heading, one sentence (.l the full one, .s a shorter one for very
+         narrow phones), a dot that shows the wind is on, and the two buttons (put the shapes back, pause). -->
+    <div class="aero-bar">
+      <h2 class="aero-h">The wind tunnel</h2>
+      <span><span class="l">Real airflow, worked out live.</span><span class="s">Real airflow, live.</span> Drag a shape.</span>
+      <i></i>
+      <div class="aero-ctl">
+        <button type="button" data-act="reset" aria-label="Put the shapes back" title="Put the shapes back"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.6 8a5.4 5.4 0 1 0 1.7-3.9M2.4 2.4v2.9h2.9"/></svg></button>
+        <button type="button" data-act="pause" aria-pressed="false" aria-label="Pause the wind" title="Pause the wind"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5v9M10.5 3.5v9"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.5 8z"/></svg></button>
       </div>
-    </nav>
+    </div>
     <!-- The wind tunnel: real airflow worked out by the script at the bottom, shown as smoke lines on the canvas. The
          three shapes are buttons, so they can be dragged (or moved with the arrow keys): an F1 car for the games, the
          Tideline satellite for engineering, and a stock chart for the web apps. Each is a plain silhouette in one
@@ -559,13 +688,6 @@ body:not(:has(.hero)) .hm-film{display:none}
           <path d="M61 30L72 58L80 50L90 76" fill="none" stroke="#D2242D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </button>
-    </div>
-    <div class="aero-bar">
-      <i></i><span><span class="l">Live airflow simulation</span><span class="s">Live airflow</span> · drag the shapes</span>
-      <div class="aero-ctl">
-        <button type="button" data-act="reset" aria-label="Put the shapes back" title="Put the shapes back"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.6 8a5.4 5.4 0 1 0 1.7-3.9M2.4 2.4v2.9h2.9"/></svg></button>
-        <button type="button" data-act="pause" aria-pressed="false" aria-label="Pause the wind" title="Pause the wind"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5v9M10.5 3.5v9"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.5 8z"/></svg></button>
-      </div>
     </div>
   </header>
 
@@ -641,7 +763,6 @@ body:not(:has(.hero)) .hm-film{display:none}
       <div class="panel" id="panel-fun" role="tabpanel" aria-labelledby="tab-fun">
         <div class="sites">
           <div class="sites-copy">
-            <p class="sites-kicker"><i></i>Experiments</p>
             <h2>Our other sites.</h2>
             <p class="sites-text">Each one opens at its own address.</p>
             <ul class="sites-list">

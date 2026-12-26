@@ -1,0 +1,18 @@
+{
+  "kind": "feature",
+  "theme": true,
+  "title": "Home page: games first",
+  "cover": "New home page",
+  "items": [
+    "A shelf of games sits at the top of the home page: tap a picture and you're playing.",
+    "The wind tunnel has its own frame further down, with shapes to drag through the smoke.",
+    "It works in light and dark: pick either with the theme switch."
+  ],
+  "es": {
+    "Home page: games first": "Página de inicio: los juegos primero",
+    "New home page": "Nueva página de inicio",
+    "A shelf of games sits at the top of the home page: tap a picture and you're playing.": "Hay un estante de juegos en lo alto de la página de inicio: toca una imagen y ya estás jugando.",
+    "The wind tunnel has its own frame further down, with shapes to drag through the smoke.": "El túnel de viento tiene su propio marco más abajo, con formas para arrastrar por el humo.",
+    "It works in light and dark: pick either with the theme switch.": "Funciona en claro y en oscuro: elige cualquiera con el selector de tema."
+  }
+}
