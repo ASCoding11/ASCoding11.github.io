@@ -54,6 +54,7 @@
     fall: { push: 12, base: 6, perDmg: 0.19, melee: 15, blast: [2.5, 5.5] },      // how hard the killing hit shoves the body (js/ragdoll.js, which reads 6 as a light round and 22 as a rifle round): a hit that says nothing more; a bullet: base + its damage * perDmg; a rifle butt; a blast: at its edge, plus up to this much more at its middle (metres a second)
     flinch: { k: 1, aim: 0.4, wild: 0.45, acc: 0.35, step: 0.6 },      // a hit that does not kill: how hard it moves him (1 as tuned), his aim knocked down to this (0 to 1, 0.8 to fire), for this many seconds his rounds go wild, at this much of his chance to hit; how fast it shoves him a step (metres a second, for a Thompson round)
     limp: { at: 20, speed: 0.6, clutch: 0.45 },             // leg wounds (health they took) that set him limping; how much of his speed he keeps; the share of the time he walks with a hand on the wound
+    back: { hp: 0.5, stay: 12 },                           // campaign: below this share of his health a rifleman falls back to cover, once, and keeps to it for up to this many seconds
     down: { at: 45, acc: 0.7, again: 1.4, turn: 1.6 }       // leg wounds that put him on the ground (he sits up and fights on): his chance to hit and the time between his shots against standing, how fast he turns (radians a second)
   };
   const wk = (s) => (s.mg ? 'mg' : s.kind === 's' ? 's' : 'r');
@@ -295,6 +296,7 @@
   const newFoot = () => ({ down: true, x: 0, z: 0, yaw: 0, p: 0, q: 0, x0: 0, y0: 0, z0: 0, yaw0: 0, p0: 0, ax: 0, ay: 0.085, az: 0, dur: 0.24, h: 0.07 });
   const newGait = () => ({ px: NaN, pz: 0, vx: 0, vz: 0, ox: 0, oz: 0, sx: 0, sz: 0, dx: 0, dz: 1, u: Math.random(), on: false, mv: 0, hip: 0, back: false, c: 0, a: 0, cT: 0, aT: 0, lag: 0, f: [newFoot(), newFoot()] });      // f: left, right
 
+  const smart = () => !!MO.flank && !MO.mp;      // the campaign's men act on what they know and look after themselves (flank.js is only loaded there; Warzone's practice men stay as they were)
   const hit = {}, tmp = { x: 0, z: 0 }, HV = new THREE.Vector3(), HIT0 = {}, AIMPT = { x: 0, y: 0, z: 0 };
   /* the hit reactions' springs (Soldier.rx): stiffness and damping of each (trunk pitch, roll, turn; head pitch, roll, turn; hips
      pitch, roll; weapon pitch, turn; hips dropped). About a third of a second to settle, with a little overshoot. */
@@ -342,14 +344,34 @@
       if (this.mg) this.b.gun.scale.setScalar(0.001);        // his hands are on the nest's gun, not a rifle of his own
       const tall = 0.965 + Math.random() * 0.07, wide = tall * (0.97 + Math.random() * 0.075); this.group.scale.set(wide, tall, wide);      // no two quite the same height and girth
     }
-    /* low cover near him: hidden from the player kneeling, a clear view standing; the nearest of a dozen tries, or null */
-    findCover(px, pz, ey) {
-      let best = null, bc = 1e9;
-      for (let k = 0; k < 12; k++) { const a = Math.random() * 6.283, r = 1.5 + Math.random() * 6.5, x = this.x + Math.sin(a) * r, z = this.z + Math.cos(a) * r;
-        if (!MO.phys.walkable(x, z)) continue; const dd = Math.hypot(x - px, z - pz); if (dd < 7 || dd > 34) continue;
-        if (MO.phys.los(x, this.y + 0.62, z, px, ey, pz) || !MO.phys.los(x, this.y + 1.5, z, px, ey, pz)) continue;
-        const c = r + Math.abs(dd - 16) * 0.3; if (c < bc) { bc = c; best = { x: x, z: z }; } }
+    /* low cover near him: hidden from the player kneeling, a clear view standing; the best of a dozen tries, or null: the near
+       one at a fair range that (campaign) no mate has. Without a line to you he goes by where he last saw or heard you,
+       whatever he was given. back: a way out for a badly hurt man: further from you than he is, hidden, seeing or not. */
+    findCover(px, pz, ey, back) {
+      const camp = smart();
+      if (camp && !this.los) { px = this.seen.x; pz = this.seen.z; ey = MO.phys.floor(px, this.y, pz, 0.2) + 1.45; }
+      const now = Math.hypot(this.x - px, this.z - pz); let best = null, bc = 1e9;
+      for (let k = 0; k < (back ? 120 : 12); k++) { const a = Math.random() * 6.283, r = 1.5 + Math.random() * (back ? 8.5 : 6.5), x = this.x + Math.sin(a) * r, z = this.z + Math.cos(a) * r;
+        if (!MO.phys.walkable(x, z)) continue; const dd = Math.hypot(x - px, z - pz); if (dd < 7 || dd > (back ? 45 : 34)) continue;
+        if (back && dd < now + 1.5) continue;
+        let c = r + (back ? 0 : Math.abs(dd - 16) * 0.3);
+        if (camp) for (const o of EN.list) if (o !== this && o.alive && Math.hypot(x - (o.cover ? o.cover.x : o.x), z - (o.cover ? o.cover.z : o.z)) < 1.6) c += 5;
+        if (c >= bc) continue;      // (the lines of sight cost the most, so only a spot that would win is tried)
+        if (MO.phys.los(x, this.y + 0.62, z, px, ey, pz) || !back && !MO.phys.los(x, this.y + 1.5, z, px, ey, pz)) continue;
+        if (back) { const ux = -(z - pz) / dd * 0.4, uz = (x - px) / dd * 0.4; if (MO.phys.los(x + ux, this.y + 0.62, z + uz, px, ey, pz) || MO.phys.los(x - ux, this.y + 0.62, z - uz, px, ey, pz)) continue; }      // (well behind it, not at its edge: he stops a little short or wide)
+        if (back) { const way = MO.phys.path(this.x, this.z, x, z); if (!way) continue; let len = 0, ax = this.x, az = this.z; for (const w of way) { len += Math.hypot(w.x - ax, w.z - az); ax = w.x; az = w.z; } if (len > r * 1.5 + 3) continue; }      // (not a spot that looks near but is a long way round)
+        bc = c; best = { x: x, z: z }; }
       return best;
+    }
+    /* campaign: where a hit (or a mate's fall) tells him you are. His own eyes first; else what he heard (your gun, a few
+       metres out, as for any shot: below) or felt: the way the round came. Never your true place through a wall. */
+    heard(dx, dz, w) {
+      const P = MO.player;
+      if (!smart() || this.los || w.kind === 'melee') return { x: P.pos.x, z: P.pos.z };
+      if (w.gun && w.kind !== 'blast') return { x: P.pos.x + (Math.random() - 0.5) * 6, z: P.pos.z + (Math.random() - 0.5) * 6 };
+      if (MO.time - this.seen.t < 6) return { x: this.seen.x, z: this.seen.z };
+      if (w.kind === 'blast') return { x: w.x === undefined ? this.x - dx : w.x, z: w.z === undefined ? this.z - dz : w.z };
+      const l = Math.hypot(dx, dz) || 1; return { x: this.x - dx / l * 14, z: this.z - dz / l * 14 };
     }
     goTo(x, z) {
       if (MO.time < this.noPathT || this.perch !== undefined || this.downT >= 0) return;        // nowhere to go a moment ago: don't search again every frame (and a man on a perch, or on the ground with his legs shot, never walks)
@@ -367,10 +389,10 @@
       if (this.hp <= 0) { this.alive = false; this.state = 'dead'; this.deadT = 0; if (this.tok) { this.tok = false; EN.tokens--; }
         this.kill = { x: w.x === undefined ? this.x : w.x, y: w.y === undefined ? this.y + 1.2 : w.y, z: w.z === undefined ? this.z : w.z, dx: dx, dy: w.dy || 0, dz: dz, f: w.f || T.fall.push, kind: w.kind || 'shot', head: head, vx: this.vx, vz: this.vz, zone: zone, gun: w.gun || '', burst: this.hitN };
         EN.kills++; if (MO.jobs) MO.jobs.fell(this); MO.audio && MO.audio.play('enemy_down', { x: this.x, y: 1, z: this.z, vol: 0.9 }); MO.emit('kill', this, head);
-        if (Math.random() < 0.55) EN.drop(this.x, this.z, this.perch !== undefined && Math.abs(this.y - P.pos.y) > 1.6 ? 0 : this.y); if (!silent) EN.shout(this.x, this.z, 22, P.pos.x, P.pos.z); return true; }
+        if (Math.random() < 0.55) EN.drop(this.x, this.z, this.perch !== undefined && Math.abs(this.y - P.pos.y) > 1.6 ? 0 : this.y); if (!silent) { const at = this.heard(dx, dz, w); EN.shout(this.x, this.z, 22, at.x, at.z); } return true; }
       this.react(zone, dx, dz, dmg, w);
       if (zone === 'legL' || zone === 'legR') this.legHit(zone === 'legL' ? 0 : 1, dmg);
-      this.alert(P.pos.x, P.pos.z, true); this.fireT = Math.max(this.fireT, T.stagger); EN.shout(this.x, this.z, 26, P.pos.x, P.pos.z); return false;
+      const at = this.heard(dx, dz, w); this.alert(at.x, at.z, true); this.fireT = Math.max(this.fireT, T.stagger); EN.shout(this.x, this.z, 26, at.x, at.z); return false;
     }
     /* a hit that does not kill moves him: the way it was going and by where it struck (kicks to the springs in rx, which pose()
        adds to whatever he is doing), a step the way it pushed him (sv), and his aim knocked off for a moment (wildT) */
@@ -402,7 +424,7 @@
     /* a grenade at a place 9 to 26 m off where you still are, if nothing is in the way of the throw. It is thrown at the floor you stand on
        (until 24 December 2026 at the ground under it, so on The Battery's roof none could ever reach you). True: he let it go */
     lob(tx, tz) {
-      const P = MO.player; let td = Math.hypot(tx - this.x, tz - this.z); if (!(td > 9 && td < 26 && Math.hypot(P.pos.x - tx, P.pos.z - tz) < 4.5)) return false;
+      const P = MO.player; let td = Math.hypot(tx - this.x, tz - this.z); if (!(td > 9 && td < 26 && (smart() || Math.hypot(P.pos.x - tx, P.pos.z - tz) < 4.5))) return false;      // (campaign: he throws at where he saw you, and you may well have left)
       const a = Math.random() * 6.283, r = 1.5 * Math.sqrt(Math.random()), dx = tx - this.x, dz = tz - this.z;      // two metres long and not exact: a grenade rolls about two more, and you should be able to get away from it
       tx += dx / td * 2 + Math.cos(a) * r; tz += dz / td * 2 + Math.sin(a) * r; td = Math.hypot(tx - this.x, tz - this.z);
       const T = MO.clamp(td / 11, 1.0, 1.9), y0 = this.y + 1.6, vx = (tx - this.x) / T, vy = (MO.phys.floor(tx, P.pos.y, tz, 0.2) + 0.2 - y0) / T + 4.9 * T, vz = (tz - this.z) / T;
@@ -447,6 +469,8 @@
           if (MO.time > this.mkT) { this.mkT = MO.time + T.mate.again[0] + Math.random() * T.mate.again[1]; this.mkPick = Math.random() < T.mate.share; } }
       }
       this.noLosT = this.los ? 0 : this.noLosT + dt;
+      // --- where he takes you to be: in the campaign, without a line to you, the last place he saw or heard you
+      const know = this.los || !smart(), kx = know ? px : this.seen.x, kz = know ? pz : this.seen.z, toYou = know ? Math.atan2(dx, dz) : Math.atan2(kx - this.x, kz - this.z);
       // --- decide where to go
       let tx = this.x, tz = this.z, run = false, face = this.h, wantAim = false; this.wantCrouch = false; this.wantDuck = false;
       const Fo = this.focus, hunt = this.hunting = !!(Fo && Fo.live) && this.state !== 'combat', fd = hunt ? Math.hypot(Fo.x - this.x, Fo.z - this.z) : 0;
@@ -458,7 +482,7 @@
         this.path = null; this.wantCrouch = true; face = this.post.face;
         if (this.state === 'combat') {
           if (this.los) { wantAim = true; face = Math.atan2(dx, dz); }
-          else if (d < 6.5 || MO.time - this.hitT < 0.3) { this.hold = this.mg = false; this.b.gun.scale.setScalar(1); }       // you are on top of him, or hitting him, from outside his arc: he leaves the gun
+          else if (d < 6.5 && (know || P.noise > 0.3 || Math.hypot(kx - this.x, kz - this.z) < 6.5) || MO.time - this.hitT < 0.3) { this.hold = this.mg = false; this.b.gun.scale.setScalar(1); }       // you are on top of him, or hitting him, from outside his arc: he leaves the gun
           else if (MO.time - this.seen.t > 20) { this.state = 'idle'; this.aware = 0; } }
         else if (this.state === 'alert') { this.searchT -= dt; if (this.searchT <= 0) { this.state = 'idle'; this.aware = 0; } }
       }
@@ -470,9 +494,14 @@
         // --- you dropped out of sight a moment ago and he knows where: a grenade to flush you out
         if (this.nade > 0 && MO.time > EN.nadeAt && this.noLosT > 2.2 && MO.time - this.seen.t < 6 && !(cv && cv.up) && MO.mission.state === 'play' && P.alive) {
           this.lob(this.seen.x, this.seen.z); }
-        if (cv && (MO.time > cv.until || d < 5.5 || Math.hypot(cv.px - px, cv.pz - pz) > 6)) this.cover = null;       // time is up, you are close, or you have moved round him
-        if (this.cover) { const c = this.cover; face = Math.atan2(dx, dz);
-          if (Math.hypot(c.x - this.x, c.z - this.z) > 0.7) { if (!this.path) this.goTo(c.x, c.z); wantAim = this.los; }
+        if (cv && (MO.time > cv.until || know && (d < 5.5 || Math.hypot(cv.px - px, cv.pz - pz) > 6))) this.cover = null;       // time is up, you are close, or you have moved round him (as far as he can tell)
+        /* a badly hurt rifleman falls back, once, to something solid further from you (campaign; not an officer, a man on
+           his charge or anyone the mission has sent) */
+        if (smart() && !this.fell && this.kind === 'r' && this.hp < T.hp.r * T.back.hp && this.job !== 'officer' && !(this.rushT > MO.time) && !(know && d < 5.5) && !this.runTo && !this.climb && !(this.onto > MO.time) && this.perch === undefined && this.downT < 0 && MO.time > (this.backT || 0) && MO.time - this.seen.t < 8) {
+          this.backT = MO.time + 0.7; const c = this.findCover(px, pz, P.pos.y + P.eye - 0.15, true);
+          if (c) { this.fell = true; if (this.role) MO.flank.drop(this, true); this.cover = { x: c.x, z: c.z, px: kx, pz: kz, until: MO.time + T.back.stay, t: 2, up: false, back: true }; this.path = null; this.noPathT = 0; this.goTo(c.x, c.z); } }
+        if (this.cover) { const c = this.cover; face = toYou;
+          if (Math.hypot(c.x - this.x, c.z - this.z) > (c.back ? 0.47 : 0.7)) { if (!this.path) this.goTo(c.x, c.z); wantAim = this.los && !c.back; if (c.back) this.mk = null; }
           else { this.path = null; c.t -= dt; if (c.t <= 0) { c.up = !c.up; c.t = c.up ? 1.8 + Math.random() * 2.2 : 1.2 + Math.random() * 2; }
             this.wantCrouch = this.wantDuck = !c.up; wantAim = c.up; } }
         else if (this.los) { wantAim = true; face = Math.atan2(dx, dz); this.strafeT -= dt; if (this.role) MO.flank.drop(this, true);
@@ -491,7 +520,7 @@
       else if (this.state === 'idle') { if (Math.hypot(this.post.x - this.x, this.post.z - this.z) < 0.9) { this.path = null; this.dash = false; face = this.post.face + Math.sin(MO.time * 0.25 + this.ph) * 0.5; } else { if (this.dash) run = true; if (!this.path) this.goTo(this.post.x, this.post.z); } }      // (dash: a mission sent him running, there and back to his post)
       // --- on the ground with his legs shot from under him: he stays there, turns to you and, once he is sitting up, fights on
       if (this.downT >= 0) { this.downT += dt; this.path = null; this.cover = null; run = false; this.wantCrouch = this.wantDuck = false;
-        if (hunt || this.state === 'combat') { face = hunt ? Math.atan2(Fo.x - this.x, Fo.z - this.z) : Math.atan2(dx, dz); wantAim = (hunt ? this.fLos : this.los) && this.downT > 1.1; } else wantAim = false; }
+        if (hunt || this.state === 'combat') { face = hunt ? Math.atan2(Fo.x - this.x, Fo.z - this.z) : toYou; wantAim = (hunt ? this.fLos : this.los) && this.downT > 1.1; } else wantAim = false; }
       // --- his job, if it has something for him to do (jobs.js)
       if (MO.jobs) { JO.aim = wantAim; JO.run = run; JO.face = face; JO.crouch = this.wantCrouch; if (MO.jobs.tick(this, dt, d, JO)) { wantAim = JO.aim; run = JO.run; face = JO.face; this.wantCrouch = JO.crouch; this.wantDuck = false; } }
       // --- your rounds close by, or a grenade at his feet (nerve.js)

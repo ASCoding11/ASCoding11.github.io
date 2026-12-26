@@ -160,6 +160,26 @@ magazine or the bolt on it), at rest in Warzone and for everyone who is not relo
 fight stays as hard, he waits less between shots while he has rounds (`pace`): without that a man who only sprints got to Rail Yard's truck in 14 tries of 20
 on Regular; with it in 20 of 60, against 15 of 50 before there were reloads.
 
+**Smarter soldiers (26 December 2026; test: `tests/squad.js`).** Campaign only: `squad.js` is not run in Warzone, and
+everything new in `enemy.js` is behind `smart()` (`js/flank.js` is loaded and it is not Warzone), so Warzone's
+practice men behave as before. Looks, sounds, damage, aim, rate of fire, health, numbers and saves are unchanged.
+The squad's numbers are in `MO.TUNE.squad`, in order of what he does first:
+- **A live enemy grenade** lying within `scare` 6.5 m that he saw or heard land: after 0.25 to 0.6 s he runs from it
+  and stays down till it has gone off (as `nerve.js` does for the enemy).
+- **Under half health (`hurt`), or just hit:** he goes to a spot near his place that hides him, kneeling, from the men
+  he has seen (where he saw them), and kneels there. He comes back when better, or when you have moved `reach` 6 m.
+  Never if he is more than `far` 12 m from you, running in, or holding a post. A hidden man does not shoot.
+- **Whom he shoots:** not simply the nearest (`rank`): a man about to throw first, then a machine gunner, then one
+  aiming at you or near you, and one your other man has not taken. He stays with a target for about a second
+  (`keep`, `stick`, `jump`), so he does not flick. Only men he can see.
+The enemy (`enemy.js`):
+- **A rifleman under half health falls back once** (`MO.TUNE.enemy.back`) to a spot further from you with something
+  solid in the way. Not an officer, a man in the middle of a charge, one sent after you by the mission, or with you
+  within 5.5 m.
+- **Cover is chosen, not first found:** near, at a fair range, and not where a mate is.
+- **Without sight of you** he picks cover, faces and moves by where he last saw or heard you, and a hit or a mate's
+  death tells him only what he could have heard or felt (`heard`), never your true place through a wall.
+  Two older things still do give your true place: a man sent forward by an officer's whistle, and any grenade going off.
 **No way there (25 December 2026; test: `tests/routes.js`).** `P.path` (`js/phys.js`, shared with Warzone's bots) used to find out that a place cannot be
 walked to by filling the map, 9000 cells at a time and again through a list of crossings each mission named: 5 to 28 ms. A squad man without a route asked again in every picture, so with
 you up a stair, on a stage or behind a fence a step of the game took 33 ms on the crossroads, chateau and clocktower maps, against half a millisecond elsewhere. Now
@@ -1188,8 +1208,8 @@ from him: `M.say` leaves them out). A man who went down is back at the next rest
 next mission, because each mission adds its squad again: the story's named men (Hale, Marsh, Dunning, Abbott, Reyes)
 are hurt in a mission and never written out of the campaign, so the films and the later missions still have them.
 Soldiers who have not noticed you take no notice of the squad, so they still never give you away; they hold their
-fire until the shooting has started, then each fires an aimed shot every second or two at the nearest enemy he can
-see; a name shows over each when he is near. They are the soldiers' rig in its friendly look, kind `f` (`gear.js`):
+fire until the shooting has started, then each fires an aimed shot every second or two at the most dangerous enemy
+he can see (see Smarter soldiers); a name shows over each when he is near. They are the soldiers' rig in its friendly look, kind `f` (`gear.js`):
 a tan camouflage kept muted and green (a warmer tan turns mustard in the dawn sun and glows under the moon), tan and
 olive kit, a round full-cut helmet or a boonie, a scarf over the face with glasses or goggles, and a big pack or a
 radio set, so they read apart from the enemy by outline as well as colour. A mission adds them with
