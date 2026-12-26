@@ -13,7 +13,7 @@ game's first guess, or once it is over: then it is about the next one) makes eve
 for orange/blue. Unlimited mode picks random answers and never touches daily stats; a half-done one is kept, and one
 that is over is not brought back (a new one starts). Storage: the shared daily record
 `daily:hunch` (`{ v:1, days:{YYYYMMDD:{done,win,score,tries,time,hard?}}, played, wins, streak, maxStreak, last,
-dist }`, 60 days kept; the Daily Puzzles page reads it), the day in progress `hunch:day`
+dist, was? }`, 60 days kept; the Daily Puzzles page reads it), the day in progress `hunch:day`
 (`{ d, g:[guesses], hard, t0 }`), Unlimited `hunch:free`, settings `hunch:settings`, `hunch:seen` (how-to shown) and
 `hunch:mode`. stats.js (`data-game="hunch"`): `add('wins')`, `max('streak')`, `min('fewest')`. The page is generated
 from the same engine as Fourcast (`CFG` at the top of the script: boards, rows, offset); keep the two in step when

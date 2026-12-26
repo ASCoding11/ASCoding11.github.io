@@ -81,7 +81,12 @@ is already up shows "Area hidden" to everyone but its seller (`roughArea`), on t
 deals. Cross streets ("10th Ave and 25th St") and "5 min from Main St" pass. It only checks the area box, since a
 description can say things like "1 terabyte hard drive".
 
-Tests: `node e63334287a3deaa3/shop/tests/market.test.mjs` (Stripe, Firestore and Google are faked).
+Tests: `node e63334287a3deaa3/shop/tests/market.test.mjs` (Stripe, Firestore and Google are faked). The page itself, in a
+browser, with `python3 -m http.server 8962` running from the repo root: `node e63334287a3deaa3/shop/tests/marketpage.test.mjs`
+(buying from the list to the seller's details, cancelled, declined card, tab closed after paying, signed out).
+
+**Back from Stripe's page:** browsers can bring the page back from memory just as it was left, so `goStripe` turns its
+button on again when that happens (`pageshow`). Without it Pay stayed off until the page was loaded again.
 
 **Text people type** (December 2026): titles, places, offer notes, names and contact details all wrap, even with no
 spaces in them (`overflow-wrap:anywhere`), because one long unbroken offer note made the whole page wider than the
