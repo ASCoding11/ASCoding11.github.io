@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.109', title: 'Boostball: rivals can demolish you too', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'Against bots, a rival that hits you at top speed now takes your car out for three seconds, just like you can do to them.',
+      'Meet head-on with both cars at top speed and both of you are out.']},
     {date: '2026-12-25', version: '2.233.108', title: 'The Terms and Contact pages are in Spanish too', kind: 'fix',
      tags: ['Site'], items: [
       'Pick EN or ES at the top of either page. They start in the language you already use on the site.']},
