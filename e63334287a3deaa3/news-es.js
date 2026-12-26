@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Marketplace: details you paid for stay on screen": "Marketplace: los datos que pagaste se quedan en pantalla",
+    "Marketplace": "Marketplace",
+    "On a slow connection, the seller's details could vanish for a few seconds after you opened something you had paid for. They stay put now.": "Con una conexión lenta, los datos del vendedor podían desaparecer unos segundos al abrir algo que ya habías pagado. Ahora se quedan en su lugar.",
     "Boostball: rivals can demolish you too": "Boostball: los rivales también pueden destrozarte",
     "Boostball": "Boostball",
     "Against bots, a rival that hits you at top speed now takes your car out for three seconds, just like you can do to them.": "Contra bots, un rival que te choca a máxima velocidad ahora deja tu auto fuera tres segundos, igual que tú puedes hacerle a él.",
