@@ -43,6 +43,11 @@ shows "Try again on Recruit" (`#b-easy`), which changes the setting and comes ba
 after your last checkpoint and stand up again when you fall are not counted twice in "Enemies down" (`sure`); one
 whose post stays empty when you come back (`downs`) still counts.
 
+**From which side (26 December 2026; same test).** A bullet's line used to give only the distance, so you came back in
+without knowing where to look. It now ends with "in front of you", "behind you", "on your left" or "on your right", as
+you were facing when it hit. `P.sideOf(x, z)` in `js/player.js` picks the words, and Warzone's death line uses it too.
+Blasts keep their own line: they come from the ground beside you, not from whoever fired.
+
 **The Château's quiet way in (23 December 2026):** an old clipped hedge walk (`clip` in `js/maps/chateau.js`, 1.2 m,
 tagged `leaf`, so it blocks sight) from the breach to behind the man at the kitchen door, x -21.5 to -18.3, z -57.5
 to -36.5. The two patrols' beats end short of it and the first man in the kitchen faces away from the door; keep it
@@ -989,11 +994,15 @@ own (`F.gunSmoke`) on layer 1, so the gun's camera draws it and it rises from th
 aimed, none from a short burst. The muzzle flash (25 December 2026, `burn` in `weapon.js`) is new every shot: tongues
 of uneven length round a small white-hot core, and a ragged flame thrown forward, orange at the edges; aimed it is
 0.7 of the size (not in Warzone), and a few grey puffs follow it (`F.shotSmoke`, five for a rifle, two for the
-Thompson). Until then it was a round yellow glow that covered what you shot at. Test: `tests/shot.js`. A soldier's
+Thompson). Until then it was a round yellow glow that covered what you shot at. The smoke of a shot, of a hot barrel
+and of a hit is as bright as the place it hangs in (26 December 2026, `F.dusk` in `fx.js`: 1 in a day mission, about
+0.4 in the Railyard, from the same light sum as `F.lit`), and in the campaign a third thinner when you aim. It was one
+light grey everywhere, so in the dark a burst put a white ball over the front sight. Test: `tests/shot.js`. A soldier's
 flash (25 December 2026, `F.flash` in `fx.js`, `EN.flash` and `showShot` in `enemy.js`; the campaign's enemies, your
 squad, the tank's machine guns and Warzone's practice soldiers; Warzone's players and bots have none, only the light) is the same kind of fire at the end
 of his barrel, drawn once he is posed, with a little smoke; past 12 m it swells to 0.9 m so it is as easy to see as the
-round yellow ball it replaced, which hung in front of his chest; your own men had no flash at all. Only what you see
+round yellow ball it replaced, which hung in front of his chest (a submachine gunner's is 0.8 of a rifleman's; at 0.75 it
+sat just under that at 20 m and `tests/flash.js` failed every other run); your own men had no flash at all. Only what you see
 moved to the muzzle (flash, light, smoke, the tracer's start): the round is still traced from where `shoot()` always
 traced it. Test: `tests/flash.js`. From 7 to 8 December 2026 a comment had swallowed the climb and the sideways path,
 so the view only kicked and came back. The M1 plays the M1903's report (the same .30-06 round) with its action
@@ -1405,11 +1414,16 @@ different for each round. Times, rounds, sounds and stopping with a shot are wha
 `index.html`), the quieter ones are a solid grey (`--dim` on `#hud`), and the bars, pips and diamonds have a thin dark
 edge. Before, white over lit snow or a dusk sky was as good as gone, because a see-through white shows its own shadow.
 Check a change here on a nearly white picture. On a computer, a goal's marker that would lie on a radio line stands just
-over it (`layout` and `H.update`, `hud.js`; test: `tests/lines.js`). Warzone has the same rim, but its markers stay put.
+over it (`layout` and `H.update`, `hud.js`; test: `tests/lines.js`). Warzone has the same rim, but its letters don't make way for radio lines.
 
 **Words at the foot of the picture on a computer (25 December 2026; test: `tests/lines.js`).** A radio line is up to three lines long and grows upward; the notice
 (`#h-msg`, "Stop the runner...") and the prompt (`#h-prompt`) stand at 70% and 62% of the height, or, in a low window, just above where a third line would be, because at 960x540
 the notice was printed through it. The test reads every radio line, notice and prompt from the source and tries the longest together in eight windows and both languages.
+
+**Nothing on the picture is printed through anything else, on a computer (26 December 2026; test: `tests/labels.js`).** A goal's marker, a Warzone letter or a man's name
+used to run straight through a notice, the red words, a hint, a prompt or another name. Now `H.update` (`hud.js`) hides, with a short fade, whichever matters less while
+the two share a place: words first, then goal markers (the compass still has them), then names, the nearer man's first. The one that moves instead is a Warzone letter over
+the name of a man of yours: both stay, because the name is all that says he is a friend. `layout` finds the words five times a second. It is drawing only, and touch screens are as they were.
 
 **Where the sounds are made (25 December 2026; test: `tests/sounds.js`).** The 188 sounds take about two seconds of sums once Deploy has been pressed (only then is
 the sample rate known). They used to be done between the frames, in bites of up to 50 ms, so the first seconds of every mission stuttered. Now `js/audio.js` starts

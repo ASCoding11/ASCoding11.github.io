@@ -228,6 +228,7 @@ def build(kind, root, outdir, over=None):
             if za: wa = ndimage.gaussian_filter((za(pl) & used).astype(np.float32), 1.2); a = bleach(a, wa, spec.get('pale', 206.0), spec.get('keep', 0.0))
             if zb: wb = ndimage.gaussian_filter((zb(pl) & used).astype(np.float32), 1.2) * (1 - wa); a = bleach(a, wb, spec.get('paleB', spec.get('pale', 206.0)), spec.get('keepB', spec.get('keep', 0.0)))
             for op in spec.get('after', {}).get(which, []): a = op(a, pl)
+            if spec.get('aw'): wa = wa * spec['aw'](pl)                  # parts of the first mask marked less strongly (peoplekit: a vest's trim)
             if spec.get('bw'): wb = wb * spec['bw'](pl)                  # how strongly each part of the second mask is marked (peoplekit tells socks from boots by it)
             if spec.get('debug', True):
                 d = np.clip(a, 0, 255).copy(); d[~used] *= 0.25; d[..., 0] = d[..., 0] * (1 - 0.55 * wb); d[..., 1] = d[..., 1] * (1 - 0.5 * wa) * (1 - 0.3 * wb); d[..., 2] = d[..., 2] * (1 - 0.6 * wa)
