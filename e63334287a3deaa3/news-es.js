@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Geometry Run: walls are walls": "Geometry Run: los muros son muros",
+    "Geometry Run": "Geometry Run",
+    "Hopping into the side of a tall block now ends the run. Before, you could hit it high up and pop out on top.": "Saltar contra el lado de un bloque alto ahora termina la partida. Antes podías darle por arriba y aparecer encima.",
+    "Clockwork Curtain's finale has a clear way in, so you can fly straight into it from the floor.": "El final de Clockwork Curtain tiene la entrada despejada, así que puedes entrar volando desde el suelo.",
     "Long essays print in full": "Los ensayos largos se imprimen completos",
     "Printing a draft from Prompted in Firefox or an older Safari now prints every line and all your notes, instead of stopping after the first few.": "Al imprimir un borrador de Prompted en Firefox o en un Safari antiguo, ahora salen todas las líneas y todas tus notas, en vez de cortarse tras las primeras.",
     "Open Prompted": "Abrir Prompted",
