@@ -1371,6 +1371,13 @@ changed the magazine. Now the old magazine tugs it down as it comes out, it spri
 run dry it rolls its right side up and jerks as the bolt is drawn. Two lists of keys in `weapon.js` (`TOMMY_K`, and `DRAW_K` for
 the bolt), added to where the gun is held. Times and rounds are what they were, and Warzone's Thompson moves the same way.
 
+**The M1903's rounds come up in a hand (26 December 2026; same test).** Its reload hung still for up to 3.4 seconds while a closed fist
+waited beside the rifle and each round floated in by itself. Now there is a third right hand, holding a round by its base
+(`buildRoundHand` in `gunmodel.js`, shown as `M.ahand`): it fetches each round from the belt, presses it in and goes back for
+the next, then takes the knob as a fist (`bhand`). Only ever one of `rhand`, `bhand` and `ahand` shows. In `weapon.js`,
+`ROUND_K` is the round's way in, and `OPEN_K`, `LOAD_K` and `SHUT_K` are what the bolt and the thumb do to the rifle, a little
+different for each round. Times, rounds, sounds and stopping with a shot are what they were. Warzone's M1903 looks the same.
+
 **The words on the picture read on anything (25 December 2026).** Every word of the HUD has a dark rim (`--shadow`,
 `index.html`), the quieter ones are a solid grey (`--dim` on `#hud`), and the bars, pips and diamonds have a thin dark
 edge. Before, white over lit snow or a dusk sky was as good as gone, because a see-through white shows its own shadow.
@@ -1684,11 +1691,13 @@ because you are alone there until the first gun. Its soldiers now find you a qua
 or one death where there were two.
 
 **A press on Fire is a round (24 December 2026 by thumb, 25 December 2026 with a mouse or Enter; tests: `phone.js thumbs`,
-`tests/clicks.js`).** Never in Warzone (`MO.mp`: people fight people there). A press is kept for 0.3 s (`I.fireP`, `js/input.js`;
+`tests/clicks.js`).** In Warzone too since 26 December 2026, but only on a computer (`kept`, `js/weapon.js`; see `warzone.md`). A press is kept for 0.3 s (`I.fireP`, `js/input.js`;
 `TAP`, `js/weapon.js`), so one that comes between two rounds of the M1, while the gun is still coming up from a run, just
 before the M1903's bolt is closed, or down and up within one slow frame is not lost; and wanting to fire stops a run
 (`W.shooting`, read by `js/player.js`), which goes on by itself when you still hold forward and Shift 0.2 s after the last round
-(half a second by thumb). No gun fires any faster for it. Until then Fire did nothing at all while you ran, and the M1,
+(half a second by thumb). A button still down stops no run while no round can come from it (`able`: in a reload, empty, a grenade
+in hand, or the M1's one round gone; 26 December 2026), so you can get to cover while you reload; a new click on an empty gun
+does, and reloads it. No gun fires any faster for it. Until then Fire did nothing at all while you ran, and the M1,
 clicked six times a second, fired three rounds a second, not its five.
 
 **F, G and R while your hands are busy (25 December 2026; test: `tests/hands.js`).** Never in Warzone, where such a press does nothing,
