@@ -7,6 +7,12 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Battle Royale: bots think before they shoot": "Battle Royale: los bots piensan antes de disparar",
+    "In Solo and Zone Wars, bots now go by what they see and hear, so you can creep up behind one while aiming.": "En Solo y Zone Wars, los bots ahora se guían por lo que ven y oyen, así que puedes acercarte por detrás en silencio mientras apuntas.",
+    "Break away from a fight and a bot will come looking where it last saw you.": "Si te escapas de un combate, el bot irá a buscarte donde te vio por última vez.",
+    "A badly hurt bot puts up a wall or takes cover to heal.": "Un bot muy herido levanta un muro o se cubre para curarse.",
+    "They aim and react exactly as before.": "Apuntan y reaccionan igual que antes.",
+    "Battle Royale": "Battle Royale",
     "Dark Splash: lifelike swimmers": "Dark Splash: nadadores realistas",
     "Real-looking swimmers": "Nadadores realistas",
     "Dark Splash": "Dark Splash",
