@@ -130,7 +130,7 @@ export default {
     { name: 'the first show opens with anything', file: 'show.js', find: 'if (!had.length && rounds > 1) { l =', put: 'if (false) { l =', test: SHOWS },
     { name: 'what was played is forgotten', file: 'game.js', find: "function mark(k) { store.set('had',", put: "function mark(k) { (function () {})('had',", test: SHOWS },
     { name: 'picking a round plays a whole show', file: 'game.js', find: "Snd.play('card'); solo1(k); };", put: "$('quick').onclick(); };", test: SHOWS },
-    { name: 'the star counts for nothing', file: 'core.js', find: 'pts = Math.round(100 * q) * (st ? 2 : 1);', put: 'pts = Math.round(100 * q);', test: 'you score for how much of your face is in the photo, double under the star and double in the last round' },
+    { name: 'the star counts for nothing', file: 'core.js', find: 'Math.round(100 * q) * (st ? 2 : 1);', put: 'Math.round(100 * q);', test: 'you score for how much of your face is in the photo, double under the star and double in the last round' },
     { name: 'the last round is not double', file: 'core.js', find: 'pts *= S.dbl;', put: '', test: 'you score for how much of your face is in the photo, double under the star and double in the last round' },
     { name: 'Not Me! pays everybody', file: 'core.js', find: 'pts = p.off || v > 0.8 ? 0 :', put: 'pts = p.off ? 0 : v > 0.8 ? 50 :', test: 'in Not Me! hiding pays, and being seen does not' },
     { name: 'landing on somebody does nothing', file: 'core.js', find: 'if (up.vy < 0 && up.y < 1 && !again', put: 'if (false && !again', test: 'landing on somebody squashes them, hopping into them knocks them over' },

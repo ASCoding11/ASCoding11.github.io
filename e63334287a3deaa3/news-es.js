@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Handwriting Typewriter: far better at reading photos of your writing": "Handwriting Typewriter: lee mucho mejor las fotos de tu letra",
+    "A new letter reader finds and names your letters, even with shadows, ruled lines, a dim room or the desk in the picture.": "Un nuevo lector encuentra y reconoce tus letras, aunque haya sombras, renglones, poca luz o se vea la mesa en la foto.",
+    "Photograph a page of notes written in separate letters and it types out what it says, ready for you to correct.": "Haz una foto de una página de apuntes en letra suelta y escribe lo que dice, listo para que lo corrijas.",
+    "Letters it isn't sure about show in red and stay out of your set until you fix them.": "Las letras dudosas salen en rojo y no se guardan hasta que las corrijas.",
+    "It all happens on your device, so your photo is never sent anywhere.": "Todo pasa en tu dispositivo: tu foto nunca se envía a ningún sitio.",
     "Blitzline: lifelike players": "Blitzline: jugadores realistas",
     "Lifelike players": "Jugadores realistas",
     "Blitzline": "Blitzline",
