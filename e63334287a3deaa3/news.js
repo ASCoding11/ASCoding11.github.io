@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.102', title: 'Daily streaks: long ones hold too', kind: 'fix',
+     tags: ['Daily puzzles'], items: [
+      'A daily puzzle streak of more than 58 days no longer shrinks to 60 when you finish yesterday\'s puzzle in one tab after winning today\'s in another.']},
     {date: '2026-12-25', version: '2.233.101', title: 'Web Apps loads faster on sharp screens', kind: 'fix',
      tags: ['Web Apps'], items: [
       'On a MacBook or other Retina screen, the Web Apps page is now about a third smaller to download, and looks the same.']},

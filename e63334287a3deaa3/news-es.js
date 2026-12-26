@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Daily streaks: long ones hold too": "Rachas diarias: las largas también aguantan",
+    "Daily puzzles": "Puzles diarios",
+    "A daily puzzle streak of more than 58 days no longer shrinks to 60 when you finish yesterday's puzzle in one tab after winning today's in another.": "Una racha de más de 58 días en un puzle diario ya no se queda en 60 si terminas el puzle de ayer en una pestaña después de ganar el de hoy en otra.",
     "Web Apps loads faster on sharp screens": "Web Apps carga más rápido en pantallas nítidas",
     "Web Apps": "Web Apps",
     "On a MacBook or other Retina screen, the Web Apps page is now about a third smaller to download, and looks the same.": "En un MacBook u otra pantalla Retina, la página Web Apps ahora ocupa cerca de un tercio menos de descarga y se ve igual.",
