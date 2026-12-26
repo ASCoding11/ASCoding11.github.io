@@ -320,6 +320,16 @@ test('fairwild: a player who reloads during a match carries on with the same car
   await press(b, 'onStart'); await sleep(1500); const y = await golf(b);
   ok(y.id === id && y.i === 1 && y.scores[0] === 6, 'the card is gone after a reload: ' + JSON.stringify(y));
 });
+// A newcomer has the Join screen open, as a player does: join() alone presses its button behind the title.
+test('fairwild: a newcomer is asked before going into a match that is on, and is not put into one that is over', { game: 'fairwild', players: 2 }, async ({ lab, ps: [a, b], code, ok }) => {
+  await golfMatch(a, b); const id = (await golf(a)).id;
+  const comes = async name => { const c = await newPlayer(lab, 'fairwild', { name }); await openGame(c, 'fairwild'); await press(c, 'tOnline'); ok(await join(c, code), name + ' could not come in'); await sleep(3000); return c; };
+  const line = c => c.eval(() => (document.getElementById('online').hidden ? 'not in the lobby: ' : '') + document.getElementById('mInfo').textContent + ' [' + (document.getElementById('onStart').hidden ? '' : document.getElementById('onStart').textContent) + ']');
+  const c = await comes('Cy'), on = await line(c); ok((await golf(c)).id === 0 && /^A match is under way: .*\[Join the match\]$/.test(on), 'while the match is on: ' + on);
+  await press(c, 'onStart'); ok(await until(async () => (await golf(c)).id === id, 8000), 'Join the match does nothing'); await c.leave(); await sleep(2000);
+  for (const p of [a, b]) { for (let i = 0; i < 3; i++) await holeOut(p, 4); await press(p, 'endMenu'); }
+  await sleep(6000); const d = await comes('Di'), off = await line(d); ok((await golf(d)).id === 0 && /^Waiting for the host to start/.test(off), 'after the match is over: ' + off);
+});
 test('fairwild: a host who comes back after losing signal takes on the match the others started meanwhile', { game: 'fairwild', players: 2 }, async ({ ps: [a, b], ok }) => {
   await until(async () => (await golf(a)).host, 15000); await sleep(5000); a.line.cut();
   if (!ok(await until(async () => (await golf(b)).host, 30000), 'nobody took the room over')) return;

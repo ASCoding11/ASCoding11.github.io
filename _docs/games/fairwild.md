@@ -249,7 +249,9 @@ played, 0 in the lobby), `hi` (holes finished), `st`, `sc` (the card, "4,5,3"), 
 the mini-map) and from the host `m`, the match as JSON (`{ id, course, mode, diff, even, seed, t }`, checked by
 `cleanCfg`). The host is whoever has been in the room longest and picks the course, holes, difficulty and Stats: Own
 stats (everyone's upgrades count) or Even field (`round.even`: every level reads 0). Everyone plays the same holes
-with the same winds and pins (from `seed`) at their own pace, so late joiners start from hole 1. Nothing moves in
+with the same winds and pins (from `seed`) at their own pace, so late joiners start from hole 1. A match
+starts by itself only for players who were in the room when the host started it (its `t` is later than their `j`);
+anyone who comes in later, or back after a reload, gets Join the match or Carry on in the room. Nothing moves in
 real time (other balls only show where they stopped), so there is no `netsmooth.js`. A live leaderboard (`#lb`,
 under the hole card) shows the top four, and the end screen shows the standings; once everyone still in the match has
 finished, the winner gets `XP_WIN` (split evenly by a tie for first, which is nobody's win) and everyone gets

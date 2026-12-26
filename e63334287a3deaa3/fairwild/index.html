@@ -6599,7 +6599,7 @@ function loadScript(src) { return new Promise((res, rej) => { const s = document
 function cleanName(s) { s = String(s == null ? '' : s).replace(/[<>&"'\u0000-\u001f]/g, '').replace(/\s+/g, ' ').trim().slice(0, 14); try { if (s && window.NameFilter) s = NameFilter.clean(s); } catch (e) {} return s; }
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 function setMsg(t, err) { $('netMsg').textContent = t || ''; $('netMsg').classList.toggle('err', !!err); }
-const MP = { name: cleanName(store.get('name', '')) || '', color: COLORS.indexOf(store.get('color', '')) >= 0 ? store.get('color', '') : COLORS[Math.floor(Math.random() * COLORS.length)], hostUid: '', cfg: null, baseId: 0, started: 0, hb: 0, mStr: '', paid: 0, seen: new Map() };
+const MP = { name: cleanName(store.get('name', '')) || '', color: COLORS.indexOf(store.get('color', '')) >= 0 ? store.get('color', '') : COLORS[Math.floor(Math.random() * COLORS.length)], hostUid: '', cfg: null, started: 0, hb: 0, mStr: '', paid: 0, seen: new Map() };
 const Net = {
   ready: false, uid: null, db: null, offset: 0, room: null, refs: null, j: 0, others: new Map(),
   now() { return Date.now() + this.offset; },
@@ -6689,9 +6689,10 @@ function netChanged() {
     if (o && o.m && o.m !== MP.mStr) {
       const c = cleanCfg(o.m);
       if (c) {
-        MP.mStr = o.m; MP.cfg = c;
-        // a match the host started after we came in starts for us too, if we are waiting in the lobby
-        if (c.id && c.id !== MP.baseId && c.id !== MP.started && !$('online').hidden && !GS.round) startMatch(c);
+        const was = MP.cfg && MP.cfg.id; MP.mStr = o.m; MP.cfg = c;
+        // a match the host started after we came in starts for us too, if we are waiting in the lobby; for an older one,
+        // which may be over by now, the lobby has a button
+        if (c.id && c.id !== was && c.t > Net.j && c.id !== MP.started && !$('online').hidden && !GS.round) startMatch(c);
       }
     }
   }
@@ -6789,7 +6790,6 @@ async function joinRoom() {
     // wait briefly for the room's players, so a match already running is seen as running, not as new
     await new Promise((r) => setTimeout(r, 900));
     netChanged();
-    MP.baseId = MP.cfg ? MP.cfg.id : 0;
     MP.hb = setInterval(() => { netPub(); netChanged(); }, 4000);
     setMsg(''); renderLobby();
   } catch (e) { Net.leave(); setMsg(e.message || String(e), true); }
