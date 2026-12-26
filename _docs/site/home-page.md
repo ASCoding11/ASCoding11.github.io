@@ -34,15 +34,19 @@ per second make up the rest). The shapes can be dragged with a mouse or a finger
 (Shift for bigger steps), and the air bends round them; a moving shape pushes the air. On wide screens the tunnel
 fills the hero behind the text, its lines dim behind the text, and a shape can't be dropped on the text; on
 screens up to 860 px wide, or taller than they are wide, it is a band under the text. **Where a shape may go**
-(`clamp()`; changed 25 December 2026): the text has one rectangle for each of its lines (`keeps`: the name, the line
-under it and the row of buttons, each as wide as what it shows, measured with a Range by `inked()`, because the
-paragraph's own box is as wide as the name), and a shape is held by its drawing (`ins`), not by its box. Until then
-there was a single box round the whole text block, as wide as the name, so the space to the right of the buttons and
-of the line under the name was closed to the shapes for no reason anyone could see, and the satellite stopped a
-fifth of its height short of everything. `keep`, that single box, is still what the starting layout goes by, so the
-shapes start where they did. A shape that lands on the text moves to the nearest free spot (`_tests` has no test
-for it; a quick check is to move the satellite with Shift and the arrow keys up the right-hand side: it should stop
-just under the name). The two small buttons put the
+(`clamp()`; changed 26 December 2026): anywhere in the tunnel, up to 6 px from its edges, measured by the shape's
+drawing (`ins`), not by its box. On wide screens that includes behind the name and the line under it, right up to
+the top: Arjun asked for the shapes to reach the top of the box, and chose this knowing that a shape slides behind
+the words and that a light shape blends into the light name. The text is above the shapes and lets the mouse
+through, so a shape behind the words can still be picked up. The one thing a shape stays out of is the row of
+buttons (`stops`: that row's box plus 8 px), because the row takes the mouse and a shape behind it could not be
+picked up again; a shape that lands there moves to the nearest free spot. With the arrow keys it hops to the far side
+of the row in the direction it was going, so the keys can cross the buttons as a drag can. The text still has one rectangle for each
+of its lines (`keeps`, measured with a Range by `inked()`, because the paragraph's own box is as wide as the name),
+but since this change they only dim the smoke lines behind the words, and `keep`, the single box round the whole
+text block, only sets the starting layout, so the shapes start where they always did. History: until 25 December
+one box round the whole text block kept the shapes out, then each line of text did. (`_tests` has no test for this;
+a quick check is to drag the satellite straight up over the name: it should reach the top edge.) The two small buttons put the
 shapes back and pause the wind. It starts once the hero text's fonts are in (or after 1.5 seconds with whatever font
 is showing; if a font arrives later and moves the text, the tunnel is laid out again), not when the whole page has
 loaded, so the pictures further down never hold it up on a slow connection. To stay smooth on slow computers the
