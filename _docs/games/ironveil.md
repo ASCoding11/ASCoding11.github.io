@@ -405,9 +405,10 @@ wagons in rakes, a steam engine and tender, the engine shed, a water tower, a si
 piles, coal heaps and the satchel charge), and it added two textures to `tex.js`: `boards`, painted planks that take
 a tint (the wagons, `wagon_red`), and `soot`, grimy black paint with no rust chips (the engines and tank wagons,
 `loco_black` and `tank_grey`). A material's colour (`c`) only shows
-where its texture sets `s.tint`, which starts at 0: the `planks` texture sets none, so `planks_dark`'s colour has
-never done anything, and the coal, which borrowed the `stone` texture with a near-black colour, was heaps of pale
-stone. Since 26 December 2026 coal has a texture of its own (`coal`: lumps with small broken faces, some that glint),
+where its texture sets `s.tint`, which starts at 0. The `planks` texture set none until 26 December 2026, so
+`planks_dark` (doors, frames, beams, wheels, stair rails) was the same grey as plain planks; now it is about two
+thirds as bright and browner, and plain planks are unchanged. The coal, which borrowed the `stone` texture with a near-black colour, was heaps of pale
+stone for the same reason. Since 26 December 2026 coal has a texture of its own (`coal`: lumps with small broken faces, some that glint),
 with the black in it.
 Two more presets: `charred` (`soot`, nearly black and barely wet) takes the place of the scorched tank wagons' paint
 once they blow, and `concrete_in` is concrete the rain doesn't wet, for the floor under the shed's roof. `PR.truck`
