@@ -2,6 +2,8 @@
 
 Serve the repo (`python3 -m http.server 8000` from its root), then, from the game's folder:
 
+`node _tests/run.mjs groundbreaker` does **not** run these files, only the short list in `_tests/games/groundbreaker.mjs`. Before merging a change to how anyone moves or fights, run these as well.
+
 - `node tests/play.js "<query>" <picture prefix> <width> <height> <steps.js>`: opens the real page without a clock of its own and moves it a step at a time. The query takes `ch=1..5`, `cp=` (save point), `q=low|medium|high`, `touch`, `ch=yard` (a test ground), `nofoe`.
 - `tests/whole.js` as the steps: a bot plays a chapter from its first second to its end card. It has the same moves as a player but not the same hands, so it shows that a chapter *can* be finished, not that it is fair or fun.
 - `node tests/page.js [picture folder or -] [parts]`: the real page with its own clock, by real touches, about half a minute. What a phone does to a game that

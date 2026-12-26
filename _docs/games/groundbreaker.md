@@ -126,6 +126,7 @@ why) before changing it.
   and then the foe rocks past the guard and catches himself (`way.rock`, a spring: quick for the clerk, slow for the assessor;
   on the street the feet stay put). This is only how it looks: the warning time, the damage and the length of the recovery
   are the same as before, and `tests/foes.js` fails if a shape is held for more than a quarter of a second.
+  The levy lands with the chest leaning in, so both hands are nearly at full stretch when the line reaches you, and only then rocks back into the pull (`haul` in `js/poses.js`; leaning back as it lands leaves the hands short, and `tests/moves.js` checks it).
 - **The Tally never freeze between blows** (December 2026; `own` and `pair` in `js/foe.js`, `collectorFly2` and the like in
   `js/poses.js`): each kind has two poses for flying at you, hanging in the air and standing in the street, and drifts between
   them. Back, left arm, right arm and legs each drift on a clock of their own, so there is no moment when all of him is still.
