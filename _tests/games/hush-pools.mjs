@@ -121,10 +121,18 @@ export default {
         // (at every sixth picture these hops come down in the middle of a step; at every eighth they happen to end with the picture)
         await put(dry); await slow.eval(() => { window.__slow = 6; }); const u = await at(), kb = slow.page.keyboard; await kb.down('w'); for (const ms of [250, 300, 350]) { await kb.down(' '); await both(100); await kb.up(' '); await both(ms + 350); } await kb.up('w'); await both(500); const v = await at();
         a.check(v.li - u.li >= 3, `a slow ${who} hopped three times and landed ${v.li - u.li} times`); near(v.ran - u.ran, 0, 0.01, `seconds of running the host heard while a slow ${who} only hopped along`); a.same(v.tp, u.tp, `times the host put a slow ${who} back while hopping`);
-        await slow.eval(() => { window.__slow = 8; }); await put(await h.eval(() => { const W = __hp.W, free = (x, z) => !W.boxes.some(b => x > b.x0 - 0.7 && x < b.x1 + 0.7 && z > b.z0 - 0.7 && z < b.z1 + 0.7); let best = [0]; for (const R of W.rooms.slice(0, 3)) for (let z = R.z0 + 1; z < R.z1 - 1; z += 0.5) for (let x = -12; x < 12; x += 0.5) { let n = 0; while (n < 16 && x + n * 0.5 < 12 && free(x + n * 0.5, z)) n++; if (n > best[0]) best = [n, x + 0.3, z]; } return [best[1], -0.4, best[2]]; }));
-        const from = await h.eval(() => __hp.S.nid); await kb.down('w'); for (const ms of [250, 200, 300, 250, 350, 200, 300]) { await kb.press('q'); await both(ms); } await kb.up('w'); await both(400);
-        const heard = await h.eval(([u, id]) => __hp.S.noise.filter(e => e.u === u && e.id > id).map(e => e.src), [slow.uid, from]); a.check(heard.length >= 2 && heard.every(k => k === 'wade'), `a slow ${who} waded along at the usual pace while marking spots, and the host heard: ${heard.join(', ') || 'nothing'}`);
+        await slow.eval(() => { window.__slow = 8; }); const wet = await h.eval(() => { const W = __hp.W, free = (x, z) => !W.boxes.some(b => x > b.x0 - 0.7 && x < b.x1 + 0.7 && z > b.z0 - 0.7 && z < b.z1 + 0.7); let best = [0]; for (const R of W.rooms.slice(0, 3)) for (let z = R.z0 + 1; z < R.z1 - 1; z += 0.5) for (let x = -12; x < 12; x += 0.5) { let n = 0; while (n < 16 && x + n * 0.5 < 12 && free(x + n * 0.5, z)) n++; if (n > best[0]) best = [n, x + 0.3, z]; } return [best[1], -0.4, best[2]]; }); await put(wet);
+        const listen = async () => { const id = await h.eval(() => __hp.S.nid); return () => h.eval(([u, id]) => __hp.S.noise.filter(e => e.u === u && e.id > id).map(e => e.src), [slow.uid, id]); };
+        const from = await listen(); await kb.down('w'); for (const ms of [250, 200, 300, 250, 350, 200, 300]) { await kb.press('q'); await both(ms); } await kb.up('w'); await both(400);
+        const heard = await from(); a.check(heard.length >= 2 && heard.every(k => k === 'wade'), `a slow ${who} waded along at the usual pace while marking spots, and the host heard: ${heard.join(', ') || 'nothing'}`);
         await slow.eval(() => { window.__slow = 1; }); await both(300);
+        if (who === 'host') continue;
+        // at the usual speed: a guest who runs through the water is heard running, also when a message goes out right after every report; and one who wades isn't, also when the room's clock is put back
+        await put(wet); await g.eval(() => { const N = __hp.Net, u = N.upd; let id = 1000; N.upd = function (o, ago) { u.call(this, o, ago); if ('x' in o) setTimeout(() => u.call(this, { pg: [++id, 0, 0, 0, 0] }), 4); }; window.__quiet = () => { N.upd = u; }; });
+        const ran = await listen(); await kb.down('Shift'); await kb.down('w'); await both(2000); await kb.up('w'); await kb.up('Shift'); await g.eval(() => __quiet()); await both(300); const run = await ran();
+        a.check(run.filter(k => k === 'wadeRun').length >= 3, `a guest ran through the water for two seconds, sending a message after every report, and the host heard: ${run.join(', ') || 'nothing'}`);
+        await put(wet); const waded = await listen(); await kb.down('w'); await both(1000); await g.eval(() => { __hp.Net.offset -= 300; }); await both(1500); await kb.up('w'); await both(300); const wade = await waded(); await g.eval(() => { __hp.Net.offset += 300; });
+        a.check(wade.length >= 4 && wade.every(k => k === 'wade'), `a guest waded along at the usual pace while the room's clock was put back by 0.3 s, and the host heard: ${wade.join(', ') || 'nothing'}`);
       }
     },
   },
@@ -155,6 +163,8 @@ export default {
     { name: 'a slow screen plays in slow motion in a room', find: 'const dt = Math.min(MOST, (now - last) / 1000);', put: 'const dt = Math.min(G.online ? TICK : MOST, (now - last) / 1000);', test: 'online' },
     { name: 'the steps of one slow picture are all stamped with the same moment', find: 'Net.played = at - left * 1000;', put: 'Net.played = at;', test: 'online' },
     { name: 'a landing is stamped with the end of its step', find: 'sendReport((n - 1 - i) * h);', put: 'sendReport();', test: 'online' },
-    { name: 'a message between two pictures is stamped with when it was sent', find: 'it = playStep(h); }', put: 'it = playStep(h); Net.played = 0; }', test: 'online' },
+    { name: 'a message between two pictures is stamped with when it was sent', find: "'x' in o ? this.stamp(ago) : this.same()", put: "'x' in o ? this.stamp(ago) : Math.round(this.now())", test: 'online' },
+    { name: 'a message is taken for a report that you stood still', find: "'x' in o ? this.stamp(ago) : this.same()", put: 'this.stamp(ago)', test: 'online' },
+    { name: 'reports are squeezed together when the clock is put back', find: 'Math.max(1, Math.floor((made - this.made) * 0.9))', put: '1', test: 'online' },
   ],
 };

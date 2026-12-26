@@ -2359,10 +2359,17 @@ const Net = {
   // you are still where the last one left you. With no pictures coming (a hidden tab) that is now.
   played: 0,
   at() { const t = this.now(); return document.hidden || Math.abs(t - this.played) > 1000 ? t : this.played; },
-  // What we send is stamped with that moment, not with when it went out. ago: how many seconds before it. Stamps always rise,
-  // because the host doesn't judge a report that isn't newer than the last one; only a clock put right can take one back.
-  sent: 0,
-  stamp(ago) { const t = Math.round(this.at() - ago * 1000), up = this.sent + 1; return this.sent = up > t && up - t < 500 ? up : t; },
+  // A report is stamped with that moment, not with when it went out. ago: how many seconds before it. Stamps always rise,
+  // because the host doesn't judge a report that isn't newer than the last one. When the room's clock is put back a little they
+  // go on nearly as far apart as they were made (the host works out your speed from that) until the clock has caught up.
+  sent: 0, made: 0,
+  stamp(ago) {
+    const t = Math.round(this.at() - ago * 1000), made = t - this.offset, up = this.sent + Math.max(1, Math.floor((made - this.made) * 0.9));
+    this.made = made; return this.sent = up > t && up - t < 500 ? up : t;
+  },
+  // A message that doesn't say where you are (a chat line, a marked spot, an item) keeps the last report's stamp, so the host
+  // doesn't take it for a report that you stood still.
+  same() { return Math.abs(this.at() - this.sent) < 1000 ? this.sent : this.stamp(0); },
   async init() {
     if (this.ready) return;
     if (!window.firebase || !firebase.database) {
@@ -2394,7 +2401,7 @@ const Net = {
     this.refs.players.on('child_added', up); this.refs.players.on('child_changed', up);
     this.refs.players.on('child_removed', s => { if (s.key !== this.uid) { const k = s.key; lagged(() => onNodeGone(k)); } });
   },
-  upd(o, ago = 0) { if (!this.refs) return; o.ts = this.stamp(ago); this.hbT = performance.now(); const r = this.refs.me; lagged(() => r.update(o).catch(() => {})); },
+  upd(o, ago = 0) { if (!this.refs) return; o.ts = 'x' in o ? this.stamp(ago) : this.same(); this.hbT = performance.now(); const r = this.refs.me; lagged(() => r.update(o).catch(() => {})); },
   live(uid) { const o = G.others.get(uid); return !!o && this.now() - o.ts < LIVE_MS; },
   leave() { if (this.refs) { const r = this.refs; try { r.players.off(); r.me.onDisconnect().cancel(); r.me.remove(); } catch (e) {} } this.refs = null; this.room = null; G.others.clear(); }
 };

@@ -43,10 +43,12 @@ most 0.05 s (`TICK`, `playStep`), so down to 7 frames a second it keeps real tim
 room the host works out speed from the stamps on the reports, and three steps stamped at once would look like a sprint or a
 cheat, so a report carries the moment its own step ends. `Net.played` is that moment: `playFrame` sets it before every step,
 counting back from when the picture began (not from when it ran, which varies on a slow computer). `Net.at()` gives it to
-whatever stamps something, also a message sent between two pictures, so nothing is stamped later than a step still to come;
-it falls back to the real time in a hidden tab or when the two are more than a second apart. A landing partway through a
+whatever stamps something, so nothing is stamped later than a step still to come; it falls back to the real time in a hidden tab or when the two are more than a second apart. A landing partway through a
 step passes how much of the step was left (`late`). Stamps always rise (`Net.sent`), since the host skips a report no newer
-than the last. The host judges its own player every step too, but sends the run once a frame, after the last step
+than the last; when the room's clock is put back a little they go on at nine tenths of their real spacing until it has caught
+up, because the host would hear reports squeezed together as running. A message without a place (chat, a marked spot, an item)
+keeps the last report's stamp (`Net.same`), or the host would take it for a report that you stood still and hear you as
+quieter than you are. The host judges its own player every step too, but sends the run once a frame, after the last step
 (`pubDue`), so its place, clock and stamp agree. A guest works out the run's clock from the host's stamp, so moving tiles are
 where the host has them. A slow computer now sends as often as a fast one; the fields sent, and what the host does with
 them, haven't changed.
