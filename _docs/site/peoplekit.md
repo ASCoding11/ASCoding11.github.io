@@ -2,13 +2,13 @@
 
 `e63334287a3deaa3/peoplekit/people.js` · [All notes](../../README.md)
 
-The shared people for the site's realistic 3D games (`window.RealPeople`), used by Pitchside and Fastbreak so far. Owner decision
+The shared people for the site's realistic 3D games (`window.RealPeople`), used by Pitchside, Fastbreak, WWII: Frontline and Warzone so far. Owner decision
 (Arjun, 26 December 2026): every person in a realistic 3D game is one of these, moved over one game at a time. Blocky and
 cartoon games keep their own people. They are Longspur's people: bodies and heads cut from Microsoft Rocketbox avatars
 (MIT, `peoplekit/CREDITS.md`, which has to stay with the files). They are the one exception to "everything is built in
 code", so a new avatar for a realistic game's people is fine, and nothing else is.
 
-**Using it.** Needs three r152 or newer (it does nothing on r128) and `modelkit.js`. `await RealPeople.load({ bodies, heads,
+**Using it.** Needs three r152 or newer (it does nothing on r128), and `modelkit.js` for `human()`. `await RealPeople.load({ bodies, heads,
 small })` fetches the files, and the loader if the page lacks it; `small: true` for phones (half-size pictures), `'heads'`
 to halve only the heads. Then `RealPeople.human(o)` takes `MK.human`'s options and gives back the same rig, so `MK.pose`,
 `MK.stride`, `MK.reach`, kits painted with `MK.kit` and `extra(add, J)` all work. Extra options: `body`, `head` (names; else
@@ -22,7 +22,9 @@ socks, trainers). Each has its own measurements in `OWN` in `people.js` (where a
 edges its arm holes and neck in `top.trim` (the arm holes are a band marked at three fifths of the kit mask, `aw` in the
 cast); paints `socks.h` up the shin and, with `shoes.high` over 0.7, a collar round the ankle (left out with `ownShoes`);
 draws the shorts down and lets them out (`hem`); takes `o.build`'s arm, leg and shoulder as well as chest (`builds`); and
-shows `o.sleeve` from the middle of the upper arm, one arm or both. On every body `face.band` is a headband painted on
+shows `o.sleeve` from the middle of the upper arm, one arm or both. `soldier`, a man in a combat
+uniform and boots with bare hands, takes no kit picture: WWII: Frontline cuts it to its own skeleton and colours it itself (`ironveil/js/real.js`), so that
+game uses only `load()` and the loaded parts (`RealPeople.body`, `RealPeople.head`), not `human()`. On every body `face.band` is a headband painted on
 the head, so it costs no draw call. A dark player needs a dark head: the tint only goes so far, so Fastbreak picks its
 heads by skin tone itself instead of with `pick()`.
 
@@ -45,4 +47,4 @@ measurements in `uBox`, `uBox2` and `uTop`.
 
 **Weight.** A body is about 160 KB and a head 60 to 200 KB (half that with `small`). Close up a person is about 5,000 to 9,000
 triangles, far off under 1,500. Pitchside loads one body and 15 heads: 1.5 MB on computers, about half on phones.
-Fastbreak loads one body and 13 heads: 1.1 MB on computers, 0.8 MB on phones.
+Fastbreak loads one body and 13 heads: 1.1 MB on computers, 0.8 MB on phones. WWII: Frontline loads one body and 4 heads.

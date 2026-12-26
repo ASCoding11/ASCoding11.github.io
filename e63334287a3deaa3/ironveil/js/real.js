@@ -16,12 +16,12 @@
   const MO = window.MO, T = window.THREE, sm = MO.smooth, sat = MO.sat, lerp = MO.lerp, PI = Math.PI, R = MO.real = { on: false };
   const HEADS = ['stubble', 'crop', 'fair', 'goatee'], COAT = 'duster', HIM = 'h_dark';
   /* ---- the files: asked for as soon as the page opens, small pictures on Low */
-  let asked = null;
+  let asked = null, late = false;
   R.load = () => { if (asked) return asked; const RP = window.RealPeople; if (!RP || /[?&]coded\b/.test(location.search)) return (asked = Promise.resolve(false));
     const small = MO.R.Q ? MO.R.Q.name === 'low' : !!MO.touch;
     const civ = !MO.mp && ((MO.missions && MO.missions.current || {}).figures || []).includes('c');
-    const got = RP.load({ bodies: ['soldier'].concat(civ ? [COAT] : []), heads: HEADS.concat(civ ? [HIM] : []), small: small ? true : 'heads' }).then(() => { R.on = !!(RP.body.soldier && RP.body.soldier.geo.LOD2); return R.on; }).catch((e) => { console.warn('the photo-real soldiers did not load, so the built ones are used', e); return false; });
-    return (asked = Promise.race([got, new Promise((ok) => setTimeout(() => ok(false), 25000))])); };
+    const got = RP.load({ bodies: ['soldier'].concat(civ ? [COAT] : []), heads: HEADS.concat(civ ? [HIM] : []), small: small ? true : 'heads' }).then(() => { R.on = !late && !!(RP.body.soldier && RP.body.soldier.geo.LOD2); return R.on; }).catch((e) => { console.warn('the photo-real soldiers did not load, so the built ones are used', e); return false; });
+    return (asked = Promise.race([got, new Promise((ok) => setTimeout(() => { late = true; ok(false); }, 25000))])); };
 
   const geo = (at, col, ix, snow) => { const g = new T.BufferGeometry(); for (const k in at) g.setAttribute(k, at[k]); if (col) g.setAttribute('color', col); if (snow) g.setAttribute('aSnow', snow); g.setIndex(ix); g.boundingSphere = new T.Sphere(new T.Vector3(0, 0.9, 0), 2.2); return g; };
 
@@ -120,7 +120,7 @@
   R.coat = (EN) => { if (!R.on || !window.RealPeople.body[COAT]) return null; const t = window.RealPeople.body[COAT], b = cut(EN, COAT, 0.35), C = new Float32Array(b.n * 3);
     if (!R.coated) { R.coated = true; const m = new T.MeshStandardMaterial({ map: t.map, normalMap: t.nrm, roughness: 1, metalness: 0, vertexColors: true }), v = (h) => ({ value: new T.Vector3(...MO.lin(h).toArray()).multiplyScalar(1 / 0.617) });
       MO.patchStd(m, { wet: 0.4, macro: 0.2, key: 'realcoat', uniforms: { uDa: v(0x6f6a5c), uDb: v(0x4a3c2c) }, fpars: 'vec4 rlN; uniform vec3 uDa, uDb;',
-        fmap: '\n  rlN = texture2D(normalMap, vNormalMapUv); diffuseColor.rgb = tx.rgb * 0.8 * mix(vec3(1.0), uDa, tx.a) * mix(vec3(1.0), uDb, rlN.a * (1.0 - tx.a)) * (1.0 + uMacro * (mac - 0.5));\n  { float hi = max(tx.r, max(tx.g, tx.b)), st = (hi - min(tx.r, min(tx.g, tx.b))) / (hi + 0.01); diffuseColor.rgb *= 1.0 - 0.8 * (1.0 - tx.a) * (1.0 - rlN.a) * smoothstep(0.12, 0.3, hi) * (1.0 - smoothstep(0.12, 0.3, st)); }' }); finish(m, 'mix(0.9, 0.5, rlN.b)'); MO.addMat('real_coat', m, {}); }
+        fmap: '\n  rlN = texture2D(normalMap, vNormalMapUv); float hi = max(tx.r, max(tx.g, tx.b)), st = (hi - min(tx.r, min(tx.g, tx.b))) / (hi + 0.01), cw = max(rlN.a, smoothstep(0.2, 0.4, hi) * (1.0 - smoothstep(0.12, 0.25, st)));      // (cw: the coat, its seams and pen too)\n  diffuseColor.rgb = tx.rgb * 0.8 * mix(vec3(1.0), uDa, tx.a) * mix(vec3(1.0), uDb, cw * (1.0 - tx.a)) * (1.0 + uMacro * (mac - 0.5));' }); finish(m, 'mix(0.9, 0.5, rlN.b)'); MO.addMat('real_coat', m, {}); }
     for (let i = 0; i < b.n; i++) { const x = Math.abs(b.P[i * 3]), y = b.P[i * 3 + 1], k = 1 - 0.3 * b.arm[i] * sat((0.19 - x) / 0.05) * sm(0.95, 1.1, y) - 0.3 * (1 - b.arm[i]) * sat((x - 0.12) / 0.06) * sm(1.47, 1.4, y) * sm(1.0, 1.1, y) - 0.3 * b.leg[i] * sat((0.09 - x) / 0.07) * sm(0.42, 0.74, y) - 0.15 * sat((0.5 - y) / 0.3); C[i * 3] = k; C[i * 3 + 1] = k * 0.99; C[i * 3 + 2] = k * 0.97; }
     const col = new T.BufferAttribute(C, 3); return { mat: 'real_coat', lod: b.ix.map((q) => geo(b.at, col, q)) }; };
 })();
