@@ -69,6 +69,10 @@ export default {
     'a rival at top speed takes you out just as well': async t => {
       await one(t); await t.eval(() => { const b = __bb, foe = b.cars.find(c => c !== b.me); b.ball.pos.set(30, 1.8, 0); b.placeCar(b.me, 0, 30, 0); b.placeCar(foe, 0, 25, 0); foe.vel.set(0, 0, 46); foe.boost = 100; }); await t.run(150); t.check(await t.eval(() => __bb.me.demo > 0), 'a car that rams you at top speed does not take you out');
     },
+    'head-on at top speed both cars are out': async t => {
+      await one(t); await t.eval(() => { const b = __bb, foe = b.cars.find(c => c !== b.me); b.ball.pos.set(30, 1.8, 0); b.placeCar(b.me, 0, 20, 0); b.placeCar(foe, 0, 28, Math.PI); b.me.vel.set(0, 0, 46); foe.vel.set(0, 0, -46); }); await t.run(150);
+      t.same(await t.eval(() => [__bb.me.demo > 0, __bb.cars.find(c => c !== __bb.me).demo > 0]), [true, true], 'whether you and the rival are out');
+    },
     'boost: the big pads fill you up, the small ones give a little, and each takes its time to come back': async t => {
       await one(t); t.check(await t.eval(() => Math.abs(__bb.me.boost - 100 / 3) < 1), 'you do not start with a third of a tank'); await t.eval(() => { const b = __bb, foe = b.cars.find(c => c !== b.me); window.__pin = setInterval(() => { b.placeCar(foe, 40, 60, 0); foe.boost = 100; b.ball.pos.set(30, 1.8, 0); b.ball.vel.set(0, 0, 0); }, 16); });
       const on = (big, boost) => t.eval(([big, boost]) => { const b = __bb, p = b.PADS.find(p => p.big === big && p.z < -30 && p.x < -5); b.placeCar(b.me, p.x, p.z, 0); b.me.boost = boost; }, [big, boost]), tank = () => t.eval(() => Math.round(__bb.me.boost)), empty = () => t.eval(() => { __bb.me.boost = 0; });
@@ -117,7 +121,7 @@ export default {
     { name: 'goals are not sent', find: 'if(online)Net.goal(nr);else applyRound(nr);', put: 'applyRound(nr);', test: 'online' },
     { name: 'the clock runs on behind the pause', find: 'paused&&pauseAt?pauseAt:', put: '', test: 'a pause costs no time' },
     { name: 'the pause does not stop the match', find: "paused=true;$('pause').hidden=false;", put: "$('pause').hidden=false;" },
-    { name: 'any bump takes a car out', find: 'if(a.vel.length()>=SUPER-1&&', put: 'if(', test: 'a car hit at top speed is out for three seconds and worth 25 points, a slower one is only shoved' },
+    { name: 'any bump takes a car out', find: 'return xv.length()>=SUPER-1&&', put: 'return ', test: 'a car hit at top speed is out for three seconds and worth 25 points, a slower one is only shoved' },
     { name: 'a demolition is worth nothing', find: 'if(a&&!a.remote)a.stats.dm++;', put: '', test: 'a car hit at top speed is out for three seconds and worth 25 points, a slower one is only shoved' },
     { name: 'every pad fills you up', find: 'c.boost=p.big?100:Math.min(100,c.boost+12);', put: 'c.boost=100;', test: 'boost: the big pads fill you up, the small ones give a little, and each takes its time to come back' },
     { name: 'a used big pad is back as soon as a small one', find: 'p.t=now+(p.big?10000:4000);', put: 'p.t=now+4000;', test: 'boost: the big pads fill you up, the small ones give a little, and each takes its time to come back' },
@@ -127,6 +131,7 @@ export default {
     { name: 'every touch is a save', find: 'if(before===-d&&after!==-d){', put: 'if(after!==-d){', test: 'a ball you knock out of the way of your own goal is a save, worth 50, and one that was not going in is not' },
     { name: 'the cup is not counted', file: 'solo.js', find: "if(n.stage==='over'&&n.champ===0)S.won[S.league]++;", put: '', test: 'the four best go on, and winning the final wins the cup, once' },
     { name: 'the four worst go on', file: 'solo.js', find: 'b.w-a.w||', put: 'a.w-b.w||', test: 'the four best go on, and winning the final wins the cup, once' },
+    { name: 'a rival is judged after the bump', find: 'const oOut=wrecks(a,av,o,ov,1,now),aOut=wrecks(o,ov,a,av,-1,now);', put: 'const oOut=wrecks(a,a.vel,o,o.vel,1,now),aOut=false;', test: 'a rival at top speed takes you out just as well' },
+    { name: 'head-on only the rival goes', find: 'if(aOut){a.demoGuard', put: 'if(aOut&&!oOut){a.demoGuard', test: 'head-on at top speed both cars are out' },
   ],
-  known: [{ test: 'a rival at top speed takes you out just as well', has: 'does not take you out', bug: 'the rival bots can never demolish you: your car is handled first, is shoved away by the hit, and then they no longer count as fast enough' }],
 };
