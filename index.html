@@ -110,8 +110,11 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Inter+Tight:wght@500;600;700&display=swap">
 <style>
 /* ---------- Home page look: "Editorial" ----------
-   The home page as the cover and opening spread of a printed magazine: warm paper, navy ink, an oxblood accent,
-   large serif type (Fraunces), hairlines and white space in place of boxes. Everything arrives by rolling: the
+   The home page as the cover and opening spread of a printed magazine: warm paper, navy ink, large serif type
+   (Fraunces). Two ideas carry it: the cover is alive (on phones the wind tunnel's smoke runs behind the name, and a
+   round orange seal turns in its corner), and the page changes colour as you go down: full-bleed fields of navy
+   (the rolling lines, the footer), oxblood (the Games band) and orange (the preview's block, Outreach) between the
+   paper parts, with the six games as leaning prints. Everything arrives by rolling: the
    letters of the name roll up, two lines of names roll across, sections roll up through a mask, the "10%" rolls like
    a counter (CSS here; the small "rolling motion" script at the bottom of the page only adds classes and writes a few
    custom properties).
@@ -132,15 +135,20 @@
   color-scheme:light;
   --ground:#F6F1E7; --panel:#FFFDF8; --panel-2:#EDE6D7; --line:#D8CEBB;       /* paper, surface, second surface, hairline */
   --ink:#14213D; --ink-2:#4A5470; --ink-3:#6B7389;                             /* navy; secondary (6.7:1 on paper); quiet, for marks only (4.2:1) */
-  --ox:#6E0F1A;                         /* oxblood: the selected tab, link underlines, the small rules, the progress line */
+  --ox:#6E0F1A;                         /* oxblood: the selected tab, link underlines, the small rules, focus rings */
   --band:#6E0F1A; --band-ink:#F3EEE4;   /* the Games band: the same in both themes */
-  --spark:#E77500;                      /* orange, only as a spark: the Play disc, the tunnel's dot, fast air */
+  --spark:#E77500;                      /* orange: the seal, the Play disc, the progress line, fast air, and the orange fields (the preview's block, Outreach). Words on it are always navy #14213D (5.3:1), in both themes */
+  --field:#14213D; --field-ink:#F6F1E7; /* the navy fields: the rolling lines, the open row of the index, the footer, the trailer's disc (paper on it: 14.2:1) */
+  --tab-b:#14213D; --tab-b-ink:#F6F1E7; /* the second of the three colours a print's tab takes (the others are --band and --spark) */
   --go:#14213D; --go-ink:#F6F1E7;       /* the main button */
   --disc:#14213D;                       /* behind the globe */
   --accent:#6E0F1A; --accent-ink:#FFFDF8; --up:#0B7A43; --down:#B42318; --tape:#14213D; --tape-ink:#F6F1E7;   /* site.css's names, so nothing of its dark set shows through on a dark device */
   --head:"Fraunces","Fraunces Fallback",Georgia,"Times New Roman",serif;
   --head-d:"Fraunces","Fraunces Display Fallback",Georgia,"Times New Roman",serif;   /* the display cut (optical size pinned at 144) */
-  --wind:#7A8499; --wind-slow:#8E0B12; --wind-fast:#E77500; --wind-a:.7; --wind-w:1.1;   /* the smoke lines (read by the script; hex only) */
+  /* The smoke lines (read by the script; hex only). They are the cover's picture now: a mid navy-grey where the air
+     moves at the wind's own speed, oxblood where it is slowed, orange where it is squeezed. --wind-w is the lines'
+     width in px; --wind-a the strength of the grey ones (the coloured ones are drawn .3 stronger, up to 1). */
+  --wind:#66718D; --wind-slow:#6E0F1A; --wind-fast:#E77500; --wind-a:.85; --wind-w:1.4;
   --shape:#14213D;                      /* the three shapes: one solid colour */
   --ease:cubic-bezier(.2,.8,.2,1);
   --top-h:70px;                         /* the top bar's height; the script keeps it exact */
@@ -154,9 +162,11 @@
   --ink:#F3EEE4; --ink-2:#B9C0D1; --ink-3:#8A93AB;
   --ox:#D0505C;                         /* oxblood, brightened for marks on the dark ground (4.3:1) */
   --go:#F3EEE4; --go-ink:#14213D;
+  --field:#1E2C52; --field-ink:#F3EEE4; /* the "navy" fields are a lighter ink blue than the page, so they still read as blocks (1.33:1 against the ground; paper on it: 11.8:1) */
+  --tab-b:#F3EEE4; --tab-b-ink:#14213D;
   --disc:#1E2946;
   --accent:#E28A93; --accent-ink:#0E1528; --up:#4CC98A; --down:#F2796C; --tape:#07100C; --tape-ink:#F3EEE4;
-  --wind:#C4CCE0; --wind-slow:#FF6B6B; --wind-fast:#FF9A3D; --wind-a:.7; --wind-w:1.15;
+  --wind:#C4CCE0; --wind-slow:#FF6B6B; --wind-fast:#FF9A3D; --wind-a:.8; --wind-w:1.4;
   --shape:#F3EEE4;
 }
 @media (max-width:1100px){:root:has(.hero){--top-h:117px}}
@@ -181,7 +191,13 @@ body:has(.hero) .nav a[aria-current="page"]{color:var(--ink);font-weight:500;bac
 @media (max-width:740px){body:has(.hero) .nav{gap:0}body:has(.hero) .topbar .nav{margin-left:-6px}body:has(.hero) .nav a{padding:10px 6px;font-size:13.5px}}
 body:has(.hero) #acct button{font:500 14px/1.2 var(--body);text-transform:none;letter-spacing:0;border-radius:6px;color:var(--ink)}
 body:has(.hero) .theme-sw .tsw-b{border-radius:6px}
-body:has(.hero) footer{border-top:1px solid var(--line);margin-top:0;padding-top:22px;font-size:14px;color:var(--ink-2)}
+/* The footer is the last colour field: navy from edge to edge, down to the very bottom of the page (the body's own
+   64px of space under it is taken away while the home page shows), paper-coloured text and links (14.2:1; night
+   11.8:1). It is shared with the Back Room after the swap, so all of this hangs on body:has(.hero). */
+body:has(.hero){padding-bottom:0}
+body:has(.hero) footer{border-top:0;margin:0 calc(50% - 50vw);padding:26px max(16px,calc(50vw - 590px)) calc(40px + env(safe-area-inset-bottom,0px));background:var(--field);font-size:14px;color:var(--field-ink)}
+body:has(.hero) footer a{color:var(--field-ink)}
+body:has(.hero) footer a:focus-visible{outline:2px solid var(--field-ink);outline-offset:3px}
 @media (pointer:coarse){body:has(.hero) footer a{display:inline-block;padding:13px 2px}}   /* tall enough to tap (as in pages.css) */
 
 /* buttons: the main one is solid ink with paper text (night: paper with navy text), the other a 1px ink outline */
@@ -189,6 +205,7 @@ body:has(.hero) footer{border-top:1px solid var(--line);margin-top:0;padding-top
 .hero .hm-btn.go{background:var(--go);border-color:var(--go);color:var(--go-ink)}
 @media (hover:hover) and (pointer:fine){
   .hero .hm-btn:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}
+  .hero-app #getapp:hover{background:color-mix(in srgb,var(--ink) 9%,var(--ground))}
   .hero .hm-btn.go:hover{background:color-mix(in srgb,var(--go) 86%,#000);border-color:color-mix(in srgb,var(--go) 86%,#000)}
 }
 .hero .hm-btn:active,.br-door .hm-btn:active{transform:translateY(1px)}
@@ -203,15 +220,33 @@ body:has(.hero) footer{border-top:1px solid var(--line);margin-top:0;padding-top
   .panels .hm-link::after,.hm-give .hm-link::after,body:has(.hero) .wordmark::after{content:"";position:absolute;inset:-13px -6px}
 }
 :is(.hero .hm-btn,.panels .hm-link,.hm-give .hm-link,.tabs button,.apps a,.sites-list a,.bento a,.aero-ctl button,.hp-row a,.hm-film a):focus-visible{outline:2px solid var(--ox);outline-offset:3px}
+.hm-give .hm-link:focus-visible{outline-color:#14213D}   /* on the orange field */
 
 /* ---------- hero: the cover ----------
-   Phones and tall screens (these base rules): one column. The logo, the name, a short oxblood rule, the line, the two
-   buttons; then the row of games to swipe; then the wind tunnel as a full-bleed plate with its caption strip; then
-   the two rolling lines of names. Computers (the media block further down): two columns, the text on the left and
-   the wind tunnel plate on the right, then the games and the rolling lines across the page.
-   The text never lies over the wind tunnel, on any screen, so the tunnel's script always uses its band layout. */
-header.hero{position:relative;z-index:1;display:flex;flex-direction:column;border-bottom:0;padding:0}   /* z-index: its reading-progress line (fixed) stays above the sections that scroll under it */
-.hero-copy{position:relative;padding-top:clamp(20px,3.6vh,40px)}
+   Phones and tall screens (these base rules; anything under 861px wide or taller than it is wide): one column, a
+   grid of five rows. Rows 1 and 2 are the cover: the wind tunnel (#aero) fills both, from under the top bar, from
+   edge to edge, and the text (.hero-copy: the logo, the name, a short oxblood rule, the line, the two buttons and the
+   offline line) lies over row 1 of it. Row 2 is open air, 216 to 260px of it, where the three shapes start. So the
+   text is wholly inside the tunnel's box at every width, which is what the tunnel's script needs to run "behind the
+   text": it dims the smoke under each child of .hero-copy, starts the shapes under the text's foot and keeps them off
+   the buttons (layout() and place() in the first script). Then row 3, the tunnel's caption strip; row 4, the six
+   games as prints; row 5, the two rolling lines on navy. A round seal turns in the cover's top right corner.
+   Computers (the media block further down): two columns, the text on the left and the wind tunnel as a plate on the
+   right (there the text is wholly outside the tunnel's box and the script uses its band layout), then the prints and
+   the rolling lines across the page.
+   Heights on phones, from the header's top (the sums follow the rules below; the offline line is three lines at
+   320px and two from about 360px):
+     320 x 568 (short: logo 44px): 16 + 52 + 67.2 + 16 + 59 + 145.1 = 355px of text, + 216 of open air = a 571px cover
+     390 x 844: 30.4 + 68 + 81.9 + 22.3 + 74.9 + 131.4 = 409px, + 236 = 645px
+     430 x 932: 33.6 + 68 + 90.3 + 24 + 82.2 + 134.1 = 432px, + 260 = 692px
+   The script puts the shapes at shares of the open air less 24px (bh): the satellite's middle 26% down, the car's
+   60%, the chart's 70%. At 390 x 844 (bh 212): satellite 470 to 506px, car 546 to 574, chart 558 to 604, all under
+   the text (which ends at 409) and above the cover's foot (645). */
+header.hero{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto clamp(216px,28vh,260px) auto auto auto;grid-template-rows:auto clamp(216px,28svh,260px) auto auto auto;border-bottom:0;padding:0}   /* z-index: its reading-progress line (fixed) stays above the sections that scroll under it */
+header.hero > *{min-width:0}
+/* Over the tunnel: above the shapes (z-index 2 against their 1), and it lets the pointer through, so a shape that has
+   slid behind the words can still be picked up; only the row of buttons takes the pointer. */
+.hero-copy{position:relative;z-index:2;grid-column:1;grid-row:1;padding-top:clamp(20px,3.6vh,40px);pointer-events:none}
 /* The name. "ASCoding" in Fraunces 600 at optical size 144 is 4.085em wide (the font file's own advance widths, no
    kerning), less 8 x .03em tracking = 3.845em. At 21vw: 320px screen: 67.2px type, 258px of 288px. 390px screen:
    81.9px type, 315px of 358px. 768px (a tablet held upright): 161px type, 620px of 736px. It tops out at 168px (646px).
@@ -222,7 +257,7 @@ header.hero{position:relative;z-index:1;display:flex;flex-direction:column;borde
    in README.md). It's in the <h1> and aria-hidden, since the name under it says the same. */
 .hero-logo{display:block;width:73px;height:56px;margin:0 0 12px;background:url(logo/as-logo-light-mode.svg) left center/contain no-repeat}
 :root[data-theme="dark"] .hero-logo{background-image:url(logo/as-logo-dark-mode.svg)}
-@media (max-height:700px){.hero-copy{padding-top:16px}.hero-logo{width:57px;height:44px;margin-bottom:8px}}   /* short phones: a smaller logo, so the games sit higher */
+@media (max-height:700px){.hero-copy{padding-top:16px}.hero-logo{width:57px;height:44px;margin-bottom:8px}}   /* short phones: a smaller logo, so the cover's picture sits higher */
 .hero-title::after{content:"";display:block;width:56px;height:2px;margin-top:clamp(14px,2.4vh,22px);background:var(--ox);transform-origin:0 50%}   /* the short rule under the name */
 /* The name's letters (one .ch each, in .roll-w; the <h1> carries the name as its aria-label), and the letters of
    "Games" in the band further down once the rolling script has split them the same way. The letters are
@@ -231,13 +266,17 @@ header.hero{position:relative;z-index:1;display:flex;flex-direction:column;borde
    reaches .15em under the line for the g. */
 .hero-title .roll-w,.br-door h2 .roll-w{display:inline-block;white-space:nowrap;clip-path:inset(-.08em -.14em -.15em -.14em)}
 .hero-title .ch,.br-door h2 .ch{display:inline-block;white-space:pre}
-/* The line under the name. "Engineering, games, productivity" in Fraunces 400 is 15.4em at 18px and 15.3em at 26px,
-   less .32em tracking: 320px screen: 18px type, 272px of 288px. 390px: 21.8px type, 328px of 358px. Tops out at 26px
-   (389px, on screens from 464px). So it sets in two lines; text-wrap evens them where the browser can. */
-.hero-sub{margin:clamp(14px,2.4vh,22px) 0 0;max-width:21em;font:400 clamp(18px,5.6vw,26px)/1.25 var(--head);letter-spacing:-.01em;color:var(--ink-2);text-wrap:balance}
+/* The line under the name. Weight 500 on phones, where the smoke runs behind it (the script draws the smoke at about
+   a fifth of its strength under each line of text, which leaves navy on paper far above 4.5:1; the heavier weight is
+   for the thin strokes). "Engineering, games, productivity" in Fraunces 500 is 15.69em at 18px and 15.56em at 26px,
+   less .32em tracking: 320px screen: 18px type, 277px of 288px. 390px: 21.8px type, 334px of 358px. 430px: 24.1px
+   type, 368px of 398px. Tops out at 26px (396px, on screens from 464px). So it sets in two lines; text-wrap evens
+   them where the browser can. */
+.hero-sub{margin:clamp(14px,2.4vh,22px) 0 0;max-width:21em;font:500 clamp(18px,5.6vw,26px)/1.25 var(--head);letter-spacing:-.01em;color:var(--ink-2);text-wrap:balance}
 .hero-sub b{font-weight:inherit;color:var(--ink)}
-.hero-app{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:10px 8px;max-width:440px;margin-top:clamp(18px,3vh,28px)}
+.hero-app{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:10px 8px;max-width:440px;margin-top:clamp(18px,3vh,28px);pointer-events:auto}
 .hero-app .hm-btn{flex:1 1 auto;min-width:0;min-height:52px;padding:0 14px}   /* 52px tall on phones. At 320px: 138 + 8 + 131 = 277px of 288px */
+.hero-app #getapp{background:var(--ground)}   /* the outlined button keeps the paper under its words, so no smoke runs through them */
 .hero-app p{flex:0 0 100%;margin:2px 0 0;font-size:14.5px;line-height:1.45;color:var(--ink-2);max-width:34em}
 .hero-app p b{color:var(--ink);font-weight:600}
 .hero-app .in-app{display:none}
@@ -251,36 +290,15 @@ header.hero{position:relative;z-index:1;display:flex;flex-direction:column;borde
 .app-tip button{margin-top:12px;min-height:44px;padding:7px 16px;border-radius:6px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:600 13.5px/1 var(--body);cursor:pointer}
 @media (hover:hover) and (pointer:fine){.app-tip button:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}}
 
-/* Games to try: six pictures with their captions under them, no card. A row to swipe on phones (it bleeds to the
-   screen's edges, snaps, shows no scrollbar, and the next picture peeks: 16 + 164 + 14 + 164 + 14 = 372 of 390px).
-   A picture is never drawn wider than 240px here and 180px in the computer's row (the files are 560px wide). */
-.hero-play{position:relative;margin:clamp(22px,3.6vh,36px) calc(50% - 50vw) 0;padding:14px 0 0;border-top:1px solid var(--line)}
-.hp-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0 0 6px;padding:0 max(16px,calc(50vw - 590px));font:600 21px/1.15 var(--head);letter-spacing:-.015em;color:var(--ink)}
-.hp-hint{display:none;font:400 13.5px/1 var(--body);letter-spacing:0;color:var(--ink-2)}
-@media (pointer:coarse){.hp-hint{display:inline}}   /* "Swipe" only where there is a finger to swipe with */
-.hp-row{display:flex;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;padding:6px max(16px,calc(50vw - 590px));scroll-padding:0 max(16px,calc(50vw - 590px))}
-.hp-row::-webkit-scrollbar{display:none}
-.hp-row a{flex:0 0 clamp(150px,42vw,240px);scroll-snap-align:start;display:block;border-radius:6px;color:var(--ink);text-decoration:none}
-.hp-row picture{display:block;aspect-ratio:8/5;overflow:hidden;border-radius:6px;background:var(--panel-2);transition:opacity .2s}
-.hp-row img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
-@media (hover:hover) and (pointer:fine){.hp-row a:hover img{transform:scale(1.02)}.hp-row a:hover b{text-decoration:underline;text-decoration-color:var(--ox);text-decoration-thickness:1px;text-underline-offset:4px}}
-.hp-row span{display:block;padding:10px 0 0}
-/* "Shell Crackers" (the longest) in Fraunces 600 at 20px is 140px: one line in a 150px picture's caption */
-.hp-row b{display:block;font:600 20px/1.15 var(--head);letter-spacing:-.015em;overflow-wrap:anywhere}
-.hp-row i{display:block;margin-top:3px;font:400 13.5px/1.3 var(--body);color:var(--ink-2)}
-/* a game is opening: its picture dims and three dots roll in after its name */
-.hp-row a[aria-busy] picture{opacity:.55}
-.hp-row a[aria-busy] b::after{content:"\2022\2022\2022";display:inline-block;margin-left:8px;font:400 14px/1 var(--body);letter-spacing:2px;color:var(--ink-2);vertical-align:.12em;animation:hp-dots 1.1s steps(1,end) infinite}
-@keyframes hp-dots{0%{clip-path:inset(0 67% 0 0)}33%{clip-path:inset(0 33% 0 0)}66%,100%{clip-path:inset(0)}}
-
-/* The wind tunnel: a plate on the second-surface colour with a hairline along its top and bottom, full-bleed on
-   phones. The hairlines are on ::before, not borders, so the box the script measures is the box it draws in. */
-.aero{position:relative;height:clamp(300px,44vh,440px);height:clamp(300px,44svh,440px);margin:clamp(24px,4vh,40px) calc(50% - 50vw) 0;overflow:hidden;background:var(--panel-2)}
-.aero::before{content:"";position:absolute;inset:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);pointer-events:none}
+/* The wind tunnel. On phones it is the cover's picture: it has no ground, border or box of its own (the paper shows
+   through and the smoke is the picture), it spans rows 1 and 2 of the header's grid and bleeds to the screen's
+   edges. Nothing here may change the box the script measures: no border, no padding. */
+.aero{position:relative;grid-column:1;grid-row:1 / span 2;margin:0 calc(50% - 50vw);overflow:hidden}
 .aero canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .9s ease-out}
 .aero.on canvas{opacity:1}
-/* the three shapes: buttons, so they can be dragged, focused and moved with the arrow keys */
-.aero-shape{position:absolute;left:0;top:0;padding:0;border:0;background:none;color:inherit;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;will-change:transform;opacity:0;transition:opacity .6s ease-out}
+/* the three shapes: buttons, so they can be dragged, focused and moved with the arrow keys. z-index 1: above the
+   seal (so a shape can never be lost behind it), under the text. They cannot leave the tunnel: its overflow cuts them. */
+.aero-shape{position:absolute;z-index:1;left:0;top:0;padding:0;border:0;background:none;color:inherit;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;will-change:transform;opacity:0;transition:opacity .6s ease-out}
 .aero.on .aero-shape{opacity:1}
 .aero-shape svg{display:block;width:100%;height:100%;overflow:visible;pointer-events:none;transition:transform .2s var(--ease)}
 .aero-shape.drag{cursor:grabbing}
@@ -288,8 +306,8 @@ header.hero{position:relative;z-index:1;display:flex;flex-direction:column;borde
 .aero-shape:focus-visible{outline:2px solid var(--ox);outline-offset:6px;border-radius:6px}
 .aero-shape.ptr:focus-visible{outline:0}   /* picked up with the mouse or a finger: no keyboard ring */
 .aero-shape .s-body{fill:var(--shape)}
-/* its caption: a quiet strip under the plate */
-.aero-bar{display:flex;align-items:center;gap:10px;min-height:60px;padding:8px 0;font:400 13.5px/1.35 var(--body);color:var(--ink-2)}
+/* its caption: a quiet strip at the cover's foot */
+.aero-bar{grid-column:1;grid-row:3;display:flex;align-items:center;gap:10px;min-height:60px;padding:8px 0;font:400 13.5px/1.35 var(--body);color:var(--ink-2)}
 .aero-bar > i{flex:none;width:6px;height:6px;border-radius:50%;background:var(--spark)}
 .aero-bar.off > i{background:var(--ink-3)}
 .aero-bar > span{flex:1 1 auto;min-width:0}
@@ -303,27 +321,98 @@ header.hero{position:relative;z-index:1;display:flex;flex-direction:column;borde
 .aero-ctl [data-act="pause"][aria-pressed="true"] .i-play{display:block}
 .aero-ctl [data-act="pause"][aria-pressed="true"] .i-pause{display:none}
 
-/* The reading-progress line: 2px of oxblood along the very top of the window, as long as the share of the page read
-   (the rolling script writes --p on it). In the header, so it leaves with it when the Back Room opens. */
-.roll-prog{position:fixed;z-index:5;left:0;top:0;width:100%;height:2px;background:var(--ox);transform:scaleX(var(--p,0));transform-origin:0 50%;pointer-events:none}
+/* The seal: a round orange stamp in the cover's top right corner, beside the logo. Navy lettering on a circle
+   ("Free games · Play in your browser"), the Play triangle in its middle. The lettering turns all the time (one turn
+   in 24s: the CSS animation on .seal-spin, further down with the other motion) and turns further with the scroll
+   (--r, in degrees, written on .hero-seal by the rolling script; .seal-ring carries it, so the two add up). The
+   triangle stays upright. Decoration (aria-hidden, not focusable); a tap on it is passed to the real Play games
+   button by the rolling script.
+   .hero-seal itself is only a window for it: its right edge is the screen's right edge and it cuts the disc, which
+   hangs 12px past that edge, so the seal can never add a sideways scroll. It takes no pointer; the disc does.
+   Size: 26vw between 84 and 104px (84px on a 320px screen, 101px at 390px, 104px from 400px); 80px on short screens.
+   It must clear the name's last letter. The g's top is .3365em under the name's line top (the font's own numbers:
+   ascent .978em, descent .255em, the g's ear .525em above the baseline) and its right edge at most 16px + 3.875em.
+   Distance from the disc's middle to that corner, less the disc's radius:
+     320 x 568 (short): middle (292,46), radius 40, corner (276,91): 47 - 40 = 7px clear
+     320 x 720: middle (290,50), radius 42, corner (276,117): 68 - 42 = 26px
+     375 x 667 (short): middle (347,46), radius 40, corner (321,95): 55 - 40 = 15px
+     390 x 844: middle (351,59), radius 51, corner (333,126): 70 - 51 = 19px
+     430 x 932: middle (390,60), radius 52, corner (366,132): 76 - 52 = 24px
+   The logo ends at 89px from the left; the disc starts at 248px on a 320px screen. */
+.hero-seal{--seal:clamp(84px,26vw,104px);position:absolute;top:0;right:calc(50% - 50vw);width:var(--seal);height:calc(var(--seal) + 16px);overflow:hidden;pointer-events:none}
+.seal-disc{position:absolute;top:8px;right:-12px;width:var(--seal);height:var(--seal);border-radius:50%;overflow:hidden;background:var(--spark);color:#14213D;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;transition:transform .16s}
+.seal-disc:active{transform:scale(.94)}
+.seal-ring{position:absolute;inset:0;transform:rotate(calc(var(--r,0) * 1deg))}
+.seal-spin{display:block;width:100%;height:100%;overflow:visible}
+/* The lettering: Fraunces 600, 11px in the drawing's own 104 units, on a circle of radius 38 (238.8 units round).
+   The words are 16.77em at optical size 12 (184.5 units) plus 35 gaps of .115em (44.3): 229 units, 96% of the
+   circle, so a stand-in font 4% wider still fits; textLength then spreads them to 233 where the browser supports
+   it, which leaves a word's gap (5.8 units) between the last dot and the first letter. The letters reach radius
+   46.2 at most (ascenders .742em), inside the rim at 49.5. */
+.seal-spin text{font:600 11px/1 var(--head);font-variation-settings:"opsz" 12;letter-spacing:.115em;fill:currentColor}
+.seal-spin circle{fill:none;stroke:currentColor;stroke-width:1}
+.seal-play{position:absolute;left:50%;top:50%;width:30%;height:30%;margin:-15% 0 0 -13.5%;fill:currentColor}
+@media (max-height:700px){.hero-seal{--seal:80px}.seal-disc{top:6px}}
 
-/* Two rolling lines of names: the six games, then the web apps and engineering projects, running opposite ways.
+/* Games to try: six prints. Each link is a print: a paper-white mat (the surface colour, a little lighter than the
+   page; a dark card in the night edition) with a hairline edge, 8px of mat round the picture, the name under it and
+   the type as a small filled tab hanging on the mat's lower edge (oxblood, navy, orange in turn), one soft shadow,
+   4px corners. Odd prints lean 1.4 degrees to the left and even ones 1.1 to the right; a print sits straight while
+   it is pressed, pointed at or focused. On phones they are a row to swipe that bleeds to the screen's edges and
+   snaps; a print is 64vw wide, at most 300px, so one and a half show (16 + 250 + 16 + 108 = 390px), and its picture
+   is 18px narrower (at most 282px; the files are 560px wide).
+   Heights at 390px: print = 1 + 8 + 144.75 (the picture, 231.6 x 5/8) + 50.2 (10 + the name's line, 21px x 1.15, + 16)
+   + 1 = 205px; the row = 14 + 205 + 30 (room for the lean, the tab's 10px and the shadow) = 249px; with the heading
+   (18 + 27.6 + 4) the block is 299px. At 320px: print 177px (picture 116.75), block 271px. At 430px: 221px and 315px.
+   "Shell Crackers" (the longest name) in Fraunces 600 at 21px is 6.97em less 14 x .015em = 142px; the mat's inside is
+   182px on a 320px screen. */
+.hero-play{position:relative;grid-column:1;grid-row:4;margin:0 calc(50% - 50vw);padding:18px 0 0;border-top:1px solid var(--line)}
+.hp-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0 0 4px;padding:0 max(16px,calc(50vw - 590px));font:600 24px/1.15 var(--head);letter-spacing:-.018em;color:var(--ink)}
+.hp-hint{display:none;font:400 13.5px/1 var(--body);letter-spacing:0;color:var(--ink-2)}
+@media (pointer:coarse){.hp-hint{display:inline}}   /* "Swipe" only where there is a finger to swipe with */
+.hp-row{display:flex;gap:16px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:14px max(16px,calc(50vw - 590px)) 30px;scroll-padding:0 max(16px,calc(50vw - 590px))}
+.hp-row::-webkit-scrollbar{display:none}
+.hp-row a{position:relative;flex:0 0 min(64vw,300px);scroll-snap-align:start;display:block;padding:8px 8px 0;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--ink);text-decoration:none;box-shadow:0 14px 26px -16px rgba(20,33,61,.5);transform:rotate(-1.4deg);transition:transform .25s var(--ease)}
+.hp-row a:nth-child(even){transform:rotate(1.1deg)}
+.hp-row a:active,.hp-row a:focus-visible{transform:none}
+.hp-row picture{display:block;aspect-ratio:8/5;overflow:hidden;border-radius:2px;background:var(--panel-2);transition:opacity .2s}
+.hp-row img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+@media (hover:hover) and (pointer:fine){.hp-row a:hover{transform:none}.hp-row a:hover img{transform:scale(1.02)}}
+.hp-row span{display:block;padding:10px 2px 16px}
+.hp-row b{display:block;font:600 21px/1.15 var(--head);letter-spacing:-.015em;overflow-wrap:anywhere}
+/* the type, as a tab: paper on oxblood 10.4:1, paper on navy 14.2:1 (night: navy on paper 13.8:1), navy on orange 5.3:1 */
+.hp-row i{position:absolute;right:10px;bottom:-10px;padding:5px 9px 6px;border-radius:3px;background:var(--band);color:var(--band-ink);font:600 12px/1 var(--body);font-style:normal;letter-spacing:.01em;white-space:nowrap}
+.hp-row a:nth-child(3n+2) i{background:var(--tab-b);color:var(--tab-b-ink)}
+.hp-row a:nth-child(3n) i{background:var(--spark);color:#14213D}
+/* a game is opening: its picture dims and three dots roll in after its name */
+.hp-row a[aria-busy] picture{opacity:.55}
+.hp-row a[aria-busy] b::after{content:"\2022\2022\2022";display:inline-block;margin-left:8px;font:400 14px/1 var(--body);letter-spacing:2px;color:var(--ink-2);vertical-align:.12em;animation:hp-dots 1.1s steps(1,end) infinite}
+@keyframes hp-dots{0%{clip-path:inset(0 67% 0 0)}33%{clip-path:inset(0 33% 0 0)}66%,100%{clip-path:inset(0)}}
+
+/* The reading-progress line: 3px of orange along the very top of the window, as long as the share of the page read
+   (the rolling script writes --p on it). In the header, so it leaves with it when the Back Room opens. */
+.roll-prog{position:fixed;z-index:5;left:0;top:0;width:100%;height:3px;background:var(--spark);transform:scaleX(var(--p,0));transform-origin:0 50%;pointer-events:none}
+
+/* Two rolling lines of names on a navy field (the first colour field down the page; a lighter ink blue in the night
+   edition): the six games in solid paper-coloured letters, then the web apps and engineering projects in outline,
+   running opposite ways. 40px of navy above and below them on a phone, so the band reads as a block.
    Each line's names are in the markup twice (.roll-set), so sliding .roll-loop by half its width loops without a
    seam. .roll-track carries the scroll's nudge (--x, up to 480px, from the rolling script) as its own translate, so
    it adds to the loop instead of fighting it; a set is never narrower than the window plus that nudge, so no gap can
    show. Without scripts, or with reduced motion, the lines sit still. Sizes are free here: the lines are cut off at
    the screen's edges by design. */
-.hero-roll{margin:clamp(28px,5vw,60px) calc(50% - 50vw) 0;padding:clamp(8px,1.4vw,18px) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;font:600 clamp(44px,12vw,104px)/1.1 var(--head-d);font-variation-settings:"opsz" 144;letter-spacing:-.03em;color:var(--ink);-webkit-user-select:none;user-select:none}
+.hero-roll{grid-column:1;grid-row:5;margin:clamp(14px,3vw,36px) calc(50% - 50vw) 0;padding:clamp(40px,5.6vw,72px) 0;overflow:hidden;background:var(--field);font:600 clamp(44px,12vw,104px)/1.1 var(--head-d);font-variation-settings:"opsz" 144;letter-spacing:-.03em;color:var(--field-ink);-webkit-user-select:none;user-select:none}
 .roll-line{overflow:hidden;padding:.03em 0 .15em}   /* room under the line for g, p and y */
 .roll-track,.roll-loop{display:flex;width:max-content}
 .roll-set{flex:none;display:flex;align-items:center;justify-content:space-around;min-width:calc(100vw + 520px)}
 .roll-set b{flex:none;font-weight:inherit;white-space:nowrap}
-.roll-set i{flex:none;width:.13em;height:.13em;margin:.08em .36em 0;background:var(--ox);transform:rotate(45deg)}   /* the oxblood diamond between names */
-/* The second line is outlined. The letters are filled with the paper colour over a 2px stroke (paint-order), which
-   leaves 1px of outline outside each letter and hides the lines a variable font shows inside its letters where its
-   shapes overlap, as a see-through fill with a stroke would show them. */
-.roll-line.rev{color:var(--ink-2);letter-spacing:-.02em}
-@supports (-webkit-text-stroke:1px #000) and (paint-order:stroke fill){.roll-line.rev{color:var(--ground);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill}}
+.roll-set i{flex:none;width:.13em;height:.13em;margin:.08em .36em 0;background:var(--spark);transform:rotate(45deg)}   /* the orange diamond between names */
+/* The second line is outlined in orange. The letters are filled with the field's own colour over a 2px stroke
+   (paint-order), which leaves 1px of outline outside each letter and hides the lines a variable font shows inside
+   its letters where its shapes overlap, as a see-through fill with a stroke would show them. Browsers without it
+   get solid orange letters. */
+.roll-line.rev{color:var(--spark);letter-spacing:-.02em}
+@supports (-webkit-text-stroke:1px #000) and (paint-order:stroke fill){.roll-line.rev{color:var(--field);-webkit-text-stroke:2px var(--spark);paint-order:stroke fill}}
 .roll-track{transform:translate3d(calc(var(--x,0) * -1px),0,0)}
 .rev .roll-track{transform:translate3d(calc(var(--x,0) * 1px - 480px),0,0)}   /* starts 480px to the left, so the nudge can push it right */
 .rev .roll-loop{transform:translateX(-50%)}                                   /* where its loop starts, so nothing jumps when the loop begins */
@@ -334,30 +423,41 @@ header.hero{position:relative;z-index:1;display:flex;flex-direction:column;borde
 @keyframes roll-right{from{transform:translateX(-50%)}}
 
 /* Computers: at least 861px wide and wider than tall. Two columns: the text (as wide as the name: 3.845em of its
-   size, so 3.95) and the wind tunnel plate, which runs off the right edge of the window. The name: 96px at 861px
-   wide (369px in a 379px column, leaving a 412px plate), 158px at 1440px (609px in 626px; plate 621px), 168px from
-   1528px (646px in 664px). The plate fills the row down to its caption strip and is never under 380px tall. */
+   size, so 3.95) and the wind tunnel as a plate on the second-surface colour, which runs off the right edge of the
+   window. The text is beside the plate, never over it, so the tunnel's script uses its band layout here. The name:
+   96px at 861px wide (369px in a 379px column, leaving a 412px plate), 158px at 1440px (609px in 626px; plate
+   621px), 168px from 1528px (646px in 664px). The plate fills the row down to its caption strip and is never under
+   380px tall; its hairlines are on ::before, not borders, so the box the script measures is the box it draws in.
+   The seal (104 to 132px) sits on the plate's top right corner: 24px in from the window's right edge (the plate
+   runs to that edge, which is past the page's column on wide windows) and 8px under the top bar, so it hangs over
+   the plate's top edge and covers its top 112px at most. The shapes start clear of it: at 861px wide the seal
+   starts 306px into the 434px plate and the car ends at 239px; at 1920px it starts at 666px of 822 and the
+   satellite ends at 660px, 170px further down. Dragged there, a shape passes in front of it. */
 @media (min-width:861px) and (min-aspect-ratio:1/1){
-  header.hero{--name:clamp(96px,11vw,168px);display:grid;grid-template-columns:calc(var(--name) * 3.95) minmax(0,1fr);grid-template-rows:minmax(380px,1fr) auto auto auto;column-gap:clamp(32px,4.4vw,64px);padding-top:clamp(28px,5vh,56px)}
-  .hero-copy{grid-column:1;grid-row:1 / span 2;align-self:center;padding:0 0 8px}
+  header.hero{--name:clamp(96px,11vw,168px);grid-template-columns:calc(var(--name) * 3.95) minmax(0,1fr);grid-template-rows:minmax(380px,1fr) auto auto auto;column-gap:clamp(32px,4.4vw,64px);padding-top:clamp(28px,5vh,56px)}
+  .hero-copy{z-index:auto;grid-column:1;grid-row:1 / span 2;align-self:center;padding:0 0 8px;pointer-events:auto}
   .hero-title{font-size:var(--name)}
   .hero-logo{width:83px;height:64px;margin-bottom:14px}
-  .hero-sub{font-size:clamp(22px,2.1vw,30px);line-height:1.2}   /* 22px at 861px wide: 337px of 379px; 30px at 1440px: 456px of 626px */
+  .hero-sub{font-weight:400;font-size:clamp(22px,2.1vw,30px);line-height:1.2}   /* 22px at 861px wide: 337px of 379px; 30px at 1440px: 456px of 626px */
   .hero-app .hm-btn{flex:0 1 auto;min-height:48px;padding:0 20px}
-  .aero{grid-column:2;grid-row:1;height:auto;min-height:380px;margin:0 calc(-1 * max(16px,env(safe-area-inset-right,0px),50vw - 590px)) 0 0}
-  .aero::before{border-left:1px solid var(--line)}
+  .aero{grid-column:2;grid-row:1;min-height:380px;margin:0 calc(-1 * max(16px,env(safe-area-inset-right,0px),50vw - 590px)) 0 0;background:var(--panel-2)}
+  .aero::before{content:"";position:absolute;inset:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-left:1px solid var(--line);pointer-events:none}
   .aero-bar{grid-column:2;grid-row:2}
   .aero-bar .l{display:inline}.aero-bar .s{display:none}
+  .hero-seal{--seal:clamp(104px,9.6vw,132px);right:calc(24px - max(16px,50vw - 590px));height:calc(var(--seal) + 8px)}
+  .seal-disc{right:0}
   .hero-play{grid-column:1 / -1;grid-row:3;margin:clamp(24px,4vh,40px) 0 0;padding-top:16px}
-  .hp-head{padding:0;margin-bottom:8px;font-size:22px}
+  .hp-head{padding:0;margin-bottom:6px}
   .hp-hint{display:none}
-  /* six across: a picture is (1180 - 5 x 20) / 6 = 180px at most, 125px at 861px wide; the names step down to 16px
-     under 1100px so "Shell Crackers" (112px) still sets in one line */
-  .hp-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,1.7vw,20px);overflow:visible;padding:6px 0 0}
+  /* six prints across: each is (1180 - 5 x 18) / 6 = 181px at most (its picture 163px), 126px at 861px wide; nothing
+     scrolls sideways (the row is a grid of six equal shares). Under 1100px the mat is 6px and the names 15px, so
+     "Shell Crackers" (102px) still sets in one line inside a 126px print (108px inside the mat). */
+  .hp-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,1.7vw,18px);overflow:visible;padding:14px 0 22px}
   .hp-row a{flex:none}
+  .hp-row b{font-size:19px}
   .hero-roll{grid-column:1 / -1;grid-row:4}
 }
-@media (min-width:861px) and (max-width:1099px) and (min-aspect-ratio:1/1){.hp-row b{font-size:16px}}
+@media (min-width:861px) and (max-width:1099px) and (min-aspect-ratio:1/1){.hp-row a{padding:6px 6px 0}.hp-row b{font-size:15px}.hp-row i{right:6px;padding:4px 7px 5px;font-size:11.5px}}
 
 /* ---------- the three tabs: a hairline-underlined row of serif names; the "bubble" is a 2px oxblood underline that
    slides to the open one (the script sets --bx and --bw from the open tab's box) ----------
@@ -388,23 +488,32 @@ section#work{padding-top:clamp(48px,8vw,96px)}
 /* web applications: the heading across the top, then every app as an index beside a framed preview of the picked one */
 .web{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,3.6vw,48px) clamp(28px,5vw,72px);align-items:start}
 .web > h2{grid-column:1 / -1}
-.apps{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
-.apps a{position:relative;display:grid;grid-template-columns:2.2em minmax(0,1fr) auto auto;align-items:baseline;gap:2px 14px;padding:16px 0 17px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink-2)}
-.apps .n{font:500 13px/1 var(--mono);color:var(--ink-2)}
-.apps b{display:block;font:600 24px/1.15 var(--head);letter-spacing:-.018em;color:var(--ink);transition:color .2s}
+/* The index. Each row's number sits in a small oxblood disc with paper-coloured figures (10.4:1; the same in both
+   themes). The rows reach 14px past the column on each side (the wrap's own margin is 16px or more), so that the
+   open row (.on) can be a filled navy bar with its words where the other rows' words are: paper-coloured text on
+   the field (14.2:1; night 11.8:1), its number on an orange disc (navy figures, 5.3:1), and the 5 second line along
+   its top in orange. A row is 16 + 27.6 + 4 + 21 + 17 = 86px tall or more. */
+.apps{list-style:none;margin:0 -14px;padding:0;border-bottom:1px solid var(--line)}
+.apps a{position:relative;display:grid;grid-template-columns:2.2em minmax(0,1fr) auto auto;align-items:baseline;gap:2px 14px;padding:16px 14px 17px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink-2);transition:background-color .25s,color .25s}
+.apps .n{align-self:start;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--band);color:var(--band-ink);font:500 12px/1 var(--mono);transition:background-color .25s,color .25s}
+.apps b{display:block;font:600 24px/1.15 var(--head);letter-spacing:-.018em;color:var(--ink);transition:color .25s}
 .apps .t > span{display:block;margin-top:4px;font-size:15px;line-height:1.4}
-.apps .k{font:400 14px/1 var(--body);color:var(--ink-2)}
-.apps .arr{color:var(--ink-2);transition:transform .25s var(--ease),color .2s}
-.apps a.on b{color:var(--ox)}
-.apps a.on .arr{color:var(--ox);transform:translateX(3px)}
-/* the picked row: a 2px oxblood line along its top, filling over the 5 seconds until the next one (.tick) */
-.apps a::before{content:"";position:absolute;left:0;top:-1px;width:100%;height:2px;background:var(--ox);transform:scaleX(0);transform-origin:0 50%}
+.apps .k{font:400 14px/1 var(--body);color:var(--ink-2);transition:color .25s}
+.apps .arr{color:var(--ink-2);transition:transform .25s var(--ease),color .25s}
+.apps a.on{background:var(--field);border-top-color:var(--field);color:var(--field-ink)}
+.apps a.on :is(b,.k,.arr){color:var(--field-ink)}
+.apps a.on .n{background:var(--spark);color:#14213D}
+.apps a.on .arr{transform:translateX(3px)}
+/* the picked row: a 3px orange line along its top, filling over the 5 seconds until the next one (.tick) */
+.apps a::before{content:"";position:absolute;left:0;top:-1px;width:100%;height:3px;background:var(--spark);transform:scaleX(0);transform-origin:0 50%}
 .apps a.on::before{transform:none}
 .apps a.on.tick::before{animation:app-tick 5s linear both}
 @keyframes app-tick{from{transform:scaleX(0)}to{transform:none}}
 .web-more{display:flex;flex-wrap:wrap;gap:14px 28px;margin:26px 0 0}
-.web-stage{position:relative;perspective:1400px;cursor:pointer}
-.browser{border-radius:8px;overflow:hidden;border:1px solid var(--line);background:var(--panel);box-shadow:0 30px 60px -30px rgba(20,33,61,.25)}   /* the page's one shadow */
+/* The preview stands on an orange block, so the browser frame reads as an object: the block is the stage's own
+   ground, with the frame inset in it (full-bleed on phones, see the 900px block below). */
+.web-stage{position:relative;perspective:1400px;cursor:pointer;padding:clamp(20px,2.6vw,34px);background:var(--spark)}
+.browser{border-radius:8px;overflow:hidden;border:1px solid var(--line);background:var(--panel);box-shadow:0 30px 60px -30px rgba(20,33,61,.5)}   /* one of the page's two shadows (the other is under the prints) */
 /* it starts tipped back and rolls upright as it comes up the window (--p, 0 to 1, from the rolling script) */
 .roll-js .browser{transform-origin:50% 100%;transform:rotateX(calc((1 - var(--p,1)) * 10deg)) scale(calc(.96 + .04 * var(--p,1)));opacity:calc(.6 + .4 * var(--p,1))}
 .browser .bar{display:flex;align-items:center;gap:7px;height:36px;padding:0 14px;background:var(--panel-2);border-bottom:1px solid var(--line)}
@@ -417,13 +526,14 @@ section#work{padding-top:clamp(48px,8vw,96px)}
 @media (max-width:900px){
   .web{grid-template-columns:minmax(0,1fr)}
   .web > h2{order:-2}
-  .web-stage{order:-1}
+  .web-stage{order:-1;margin:0 calc(50% - 50vw);padding:clamp(22px,6vw,40px) max(16px,calc(50vw - 590px))}   /* the orange block from edge to edge; the frame keeps the column's width */
 }
 @media (max-width:480px){
   /* "Handwriting Typewriter" at 21px is 248px and the column about 219px on a 320px screen: it sets in two lines */
   .apps a{grid-template-columns:2em minmax(0,1fr) auto;gap:2px 12px}
   .apps .k{display:none}
   .apps b{font-size:21px}
+  .apps .n{width:26px;height:26px;font-size:11.5px}
   .browser .bar{height:30px}.browser .bar i{width:8px;height:8px}
 }
 
@@ -492,8 +602,9 @@ section#work{padding-top:clamp(48px,8vw,96px)}
   .bento .b-ar svg.sch{right:12px;top:14px;width:min(42%,250px)}
 }
 
-/* experiments: our other sites as the same hairline index, on paper, beside a silhouette globe. The globe is a dark
-   ball with grey land in both themes (the script paints it), so it sits on a navy disc where its grey reads. */
+/* experiments: our other sites as a hairline index, on paper, beside a silhouette globe. The globe is a dark ball
+   with grey land in both themes (the script paints it), so it sits on a navy disc where its grey reads; the disc has
+   a thick orange ring. */
 .sites{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:center;gap:clamp(28px,5vw,72px)}
 .sites-text{max-width:34em;margin:16px 0 0;color:var(--ink-2)}
 .sites-list{list-style:none;margin:clamp(22px,3vw,36px) 0 0;padding:0;border-bottom:1px solid var(--line)}
@@ -504,7 +615,7 @@ section#work{padding-top:clamp(48px,8vw,96px)}
 .sites-list .arr{color:var(--ink-2)}
 @media (hover:hover) and (pointer:fine){.sites-list a:hover b{text-decoration:underline;text-decoration-color:var(--ox);text-decoration-thickness:1px;text-underline-offset:5px}}
 .sites-globe{position:relative;justify-self:center;width:min(80%,400px);aspect-ratio:1}
-.sites-globe::before{content:"";position:absolute;inset:-8%;border-radius:50%;background:var(--disc)}
+.sites-globe::before{content:"";position:absolute;inset:-8%;border-radius:50%;border:8px solid var(--spark);background:var(--disc)}   /* the navy disc with a thick orange ring; the ring is inside the disc's edge, 7px or more outside the globe */
 .sites-globe canvas{position:relative;display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}
 .sites-globe canvas.drag{cursor:grabbing}
 @media (max-width:820px){
@@ -528,32 +639,39 @@ section#work{padding-top:clamp(48px,8vw,96px)}
 .br-door .br-art img{display:block;width:100%;aspect-ratio:8/5;object-fit:cover;border-radius:6px}
 @media (max-width:560px){.br-door .hm-btn{width:100%}}
 
-/* ---------- the trailer: a quiet hairline row with a still from it; it plays only when pressed. Gone once the Back Room opens here. ---------- */
-.hm-film{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin-top:clamp(40px,6vw,72px);padding:18px 0;border-top:1px solid var(--line)}
-.hm-film a{display:flex;align-items:center;gap:clamp(14px,2vw,22px);min-width:0;color:var(--ink);text-decoration:none;border-radius:6px}
-.hm-film .pic{position:relative;flex:none;width:clamp(128px,17vw,184px);aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:var(--panel-2)}
-.hm-film .pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
-@media (hover:hover) and (pointer:fine){.hm-film a:hover .pic img{transform:scale(1.02)}.hm-film a:hover b{text-decoration:underline;text-decoration-color:var(--ox);text-decoration-thickness:1px;text-underline-offset:5px}}
-.hm-film .pic i{position:absolute;left:8px;bottom:8px;width:30px;height:30px;border-radius:50%;background:#F6F1E7;color:#14213D;display:grid;place-items:center}
-.hm-film .pic svg{width:12px;height:12px;margin-left:1px}
-.hm-film b{display:block;font:600 22px/1.15 var(--head);letter-spacing:-.018em}
-.hm-film .sub{display:block;margin-top:4px;font-size:14.5px;line-height:1.4;color:var(--ink-2)}
+/* ---------- the trailer: a row on paper between the oxblood band and the orange one: a still from the film, a 64px
+   navy disc with an orange triangle (4.5:1 or more on the field in both themes) sitting half on the still's right
+   edge, and "Watch the trailer" in Fraunces 600, 24 to 34px. It plays only when pressed. Gone once the Back Room
+   opens here. At 320px: the still 118px + half the disc 32 + a 14px gap leave 124px for the words ("Watch the" is
+   118px at 24px, then "trailer"); at 390px: 140 + 32 + 14 leave 172px. ---------- */
+.hm-film{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;padding:clamp(28px,4.6vw,52px) 0}
+.hm-film a{display:flex;align-items:center;gap:clamp(14px,2vw,24px);min-width:0;color:var(--ink);text-decoration:none;border-radius:6px}
+.hm-film .pic{position:relative;flex:none;width:clamp(118px,36vw,260px);aspect-ratio:16/9;margin-right:32px;border-radius:6px;background:var(--panel-2)}
+.hm-film .pic img{display:block;width:100%;height:100%;object-fit:cover;border-radius:6px}
+.hm-film .pic i{position:absolute;right:-32px;top:50%;width:64px;height:64px;margin-top:-32px;border-radius:50%;background:var(--field);color:var(--spark);display:grid;place-items:center;transition:transform .2s var(--ease)}
+.hm-film .pic svg{width:24px;height:24px;margin-left:3px}
+@media (hover:hover) and (pointer:fine){.hm-film a:hover .pic i{transform:scale(1.06)}.hm-film a:hover b{text-decoration:underline;text-decoration-color:var(--ox);text-decoration-thickness:1px;text-underline-offset:5px}}
+.hm-film b{display:block;font:600 clamp(24px,4.4vw,34px)/1.12 var(--head);letter-spacing:-.022em}
+.hm-film .sub{display:block;margin-top:6px;font-size:15px;line-height:1.4;color:var(--ink-2)}
 #intro-note{font-size:14px;line-height:1.4;color:var(--ink-2)}
 #intro-note:empty{display:none}
 body:not(:has(.hero)) .hm-film{display:none}
 
-/* ---------- outreach: one hairline row under the trailer, linking to outreach/. Gone once the Back Room opens here. ----------
+/* ---------- outreach: an orange field from edge to edge under the trailer, linking to outreach/. Everything on it is
+   navy #14213D whatever the theme: 5.3:1 on #E77500, so the paragraph passes at body size and neither colour had
+   to move. Gone once the Back Room opens here. ----------
    The "10%" rolls like a counter when the row comes into view: the rolling script swaps its text for one column a
    digit (.od-col: the digit itself, unseen, to hold the width, and .od-strip, the digits it rolls through, which
    rests on the last one). A step is the line's own height, 1.3em, so nothing is cut. It always ends on 10%. */
-.hm-give{display:flex;flex-wrap:wrap;align-items:center;gap:10px clamp(20px,3vw,40px);padding:clamp(16px,2.2vw,24px) 0;border-top:1px solid var(--line)}
-.hm-give .n{flex:none;display:flex;font:600 clamp(46px,5.4vw,68px)/1.3 var(--head);letter-spacing:-.03em;color:var(--ox)}
+.hm-give{display:flex;flex-wrap:wrap;align-items:center;gap:10px clamp(20px,3vw,40px);margin:0 calc(50% - 50vw);padding:clamp(32px,5vw,60px) max(16px,calc(50vw - 590px));background:var(--spark);color:#14213D}
+.hm-give .n{flex:none;display:flex;font:600 clamp(64px,8vw,104px)/1.3 var(--head);letter-spacing:-.03em;color:#14213D}
 .hm-give .od-col{position:relative;display:block;height:1.3em;clip-path:inset(0 -.2em)}
 .hm-give .od-end{visibility:hidden}
 .hm-give .od-strip{position:absolute;left:0;top:0;width:100%;text-align:center;transform:translateY(calc(var(--k,0) * -1.3em))}
 .hm-give .od-strip span{display:block;height:1.3em}
-.hm-give p{flex:1 1 320px;margin:0;max-width:34em;color:var(--ink-2);font-size:17px}
-.hm-give p b{color:var(--ink);font-weight:600}
+.hm-give p{flex:1 1 320px;margin:0;max-width:34em;color:#14213D;font-size:17px}
+.hm-give p b{color:#14213D;font-weight:600}
+.hm-give .hm-link{color:#14213D;text-decoration-color:#14213D}
 @media (min-width:861px){.hm-give .hm-link{margin-left:auto}}
 body:not(:has(.hero)) .hm-give{display:none}
 
@@ -568,7 +686,11 @@ body:not(:has(.hero)) .hm-give{display:none}
 @keyframes roll-fade{from{opacity:0}}
 @keyframes roll-in{from{clip-path:inset(0 0 100% 0);transform:translateY(28px)}to{clip-path:inset(0)}}
 @keyframes od-roll{from{transform:translateY(0)}}
+@keyframes seal-turn{to{transform:rotate(360deg)}}
+@keyframes seal-in{from{opacity:0;transform:scale(.6) rotate(-80deg)}}
 @media (prefers-reduced-motion: no-preference){
+  .seal-spin{animation:seal-turn 24s linear infinite}                 /* the seal's lettering: one turn in 24s, always (the scroll's share is on .seal-ring, outside it) */
+  .seal-disc{animation:seal-in .9s var(--ease) .5s backwards}         /* and the seal itself rolls into its corner once the name is half up */
   .hero-logo{animation:roll-rise .7s var(--ease) backwards}
   .hero-title .ch{animation:roll-ch .9s var(--ease) calc(var(--i,0) * 55ms + 60ms) backwards}   /* the last letter lands at 1.35s */
   .hero-title::after{animation:roll-rule .52s var(--ease) .58s backwards}
@@ -613,14 +735,15 @@ body:not(:has(.hero)) .hm-give{display:none}
 @media (prefers-reduced-motion: reduce){
   /* the two scripts add neither class with this on; the first lines are for when it is switched on while the page is open */
   .roll-js .roll-loop,.js-in:has(.hero) .rise > *,.js-in:has(.hero) .rise :is(h2,li,p,.ch,.hm-btn,.br-art,.web-more,.eng-head,.bento > a,.web-stage,.sites-globe,.od-strip),
-  .apps a.on.tick::before,.hp-row a[aria-busy] b::after{animation:none !important}
+  .apps a.on.tick::before,.hp-row a[aria-busy] b::after,.seal-spin,.seal-disc{animation:none !important}
+  .seal-ring{transform:none}
   .js-in:has(.hero) .rise:not(.on) > :not(.tabs-bubble),.js-in:has(.hero) .rise:not(.on) :is(h2,li,p,.ch,.hm-btn,.br-art,.web-more,.eng-head,.bento > a,.web-stage,.sites-globe){clip-path:none !important;transform:none !important;opacity:1 !important}
   .js-in:has(.hero) .tabs.rise:not(.on) > .tabs-bubble{opacity:1 !important}
   .js-in:has(.hero) .hm-give.rise:not(.on) .od-strip{transform:translateY(calc(var(--k,0) * -1.3em)) !important}
   .roll-js .browser{transform:none;opacity:1}
   .roll-js .bento img{translate:none}
   .hp-row a[aria-busy] b::after{clip-path:none}
-  .aero canvas,.aero-shape,.aero-shape svg,.tabs.ready .tabs-bubble,.tabs button,.apps b,.apps .arr,.browser .view img,.bento img,.bento .go,.hero .hm-btn,.br-door .hm-btn,.hp-row img,.hp-row picture,.hm-film .pic img{transition:none}
+  .aero canvas,.aero-shape,.aero-shape svg,.tabs.ready .tabs-bubble,.tabs button,.apps b,.apps .arr,.browser .view img,.bento img,.bento .go,.hero .hm-btn,.br-door .hm-btn,.hp-row a,.hp-row img,.hp-row picture,.hm-film .pic i,.seal-disc,.apps a,.apps .n,.apps .k{transition:none}
 }
 /* touch: a press dims what's under the finger, in place of the browser's grey box; hover looks are only for a mouse (as in pages.css) */
 @media (pointer:coarse){
@@ -629,16 +752,18 @@ body:not(:has(.hero)) .hm-give{display:none}
   body:has(.hero) :where(a,button,summary,[role="button"]):active{opacity:.65}
 }
 /* On paper: navy ink on white whatever the theme (the night edition never prints), without the bar, the moving wind,
-   the rolling lines or the progress line, and with everything that was waiting to roll in shown */
+   the seal, the rolling lines or the progress line, and with everything that was waiting to roll in shown. The
+   colour fields print as white with dark ink: paper drops backgrounds, so every word that is light or navy because
+   of the field under it is named here. */
 @media print{
   :root:root:root:root:has(.hero){
     color-scheme:light;
     --ground:#FFFFFF; --panel:#FFFFFF; --panel-2:#F3F0E8; --line:#CFC8B8; --ink:#14213D; --ink-2:#3F4862; --ink-3:#555E77;
     --ox:#6E0F1A; --go:#14213D; --go-ink:#FFFFFF; --disc:#14213D; --accent:#6E0F1A; --accent-ink:#FFFFFF; --shape:#14213D;
-    --band:#FFFFFF; --band-ink:#14213D;
+    --band:#FFFFFF; --band-ink:#14213D; --field:#FFFFFF; --field-ink:#14213D; --tab-b:#FFFFFF; --tab-b-ink:#14213D;
   }
   html:root body{background:#FFFFFF !important; color:var(--ink)}
-  .topbar,.aero canvas,.hero-roll,.roll-prog,.toast,.skip{display:none !important}
+  .topbar,.aero canvas,.hero-seal,.hero-roll,.roll-prog,.toast,.skip{display:none !important}
   :root:has(.hero) :is(.hero-logo,.hero-title .ch,.hero-sub,.hero-app > *,.hero-play,.rise > :not(.tabs-bubble),.panel :is(h2,li,.web-more,.eng-head,.bento > a,.sites-text,.web-stage,.sites-globe),.br-door :is(p,.hm-btn,.br-art,.ch),.browser){animation:none !important;clip-path:none !important;transform:none !important;opacity:1 !important}
   :root:has(.hero) .hero-title::after,:root:has(.hero) :is(.tabs-bubble,.od-strip){animation:none !important;opacity:1 !important}
   :root:has(.hero) .bento img{translate:none !important}
@@ -647,6 +772,13 @@ body:not(:has(.hero)) .hm-give{display:none}
   .hero .hm-btn.go,.br-door .hm-btn,.br-door h2,.br-door p,.br-door p a{color:var(--ink) !important}
   .br-door{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .br-door .hm-btn{background:#FFFFFF;border-color:var(--ink)}
+  /* the fields and filled marks: white, with a hairline where the field's edge was */
+  :root:has(.hero) :is(.web-stage,.hm-give,footer,.apps a.on,.apps .n,.hp-row i,.hm-film .pic i,.hp-row a){background:#FFFFFF !important;box-shadow:none !important}
+  :root:has(.hero) :is(.hm-give,.hm-give .n,.hm-give p,.hm-give p b,.hm-give .hm-link,footer,footer a,.apps a.on,.apps a.on :is(b,.k,.arr),.apps .n,.hp-row i,.hm-film .pic i){color:var(--ink) !important}
+  :root:has(.hero) :is(.apps .n,.hp-row i,.hm-film .pic i){border:1px solid var(--ink)}
+  :root:has(.hero) :is(.hm-give,footer){border-top:1px solid var(--line)}
+  :root:has(.hero) .hp-row a{transform:none !important}
+  :root:has(.hero) .sites-globe::before{border-color:var(--ink)}
   h1,h2,h3,h4{break-after:avoid}
   img,svg,figure{break-inside:avoid}
 }
@@ -661,6 +793,8 @@ body:not(:has(.hero)) .hm-give{display:none}
   <!-- The hero: the cover. Opening the Back Room here swaps this <header> for the Back Room's own
        (reveal() in the last script below), so it must stay the page's first <header>. install.js wires up #getapp.
        .hero-copy keeps the <h1>, the line and .hero-app as its direct children (the wind tunnel's script walks them).
+       On phones .hero-copy lies over the wind tunnel (the header is a grid and the two share its first row); on
+       computers it is the column beside it. Never let it lie half over the tunnel.
        The name is written one letter a <span class="ch"> (--i is its turn), so that the letters can roll up one after
        another from the very first paint, with CSS alone; screen readers get the name from the <h1>'s aria-label and
        skip the letters. To change the name, change the label and the letters (or write it as plain text: the rolling
@@ -679,21 +813,6 @@ body:not(:has(.hero)) .hm-give{display:none}
         <p><span class="in-browser"><b>For offline access, install the app.</b> Everything you've opened keeps working without internet.</span><span class="in-app"><b>You're in the app.</b> Everything you've opened keeps working without internet.</span></p>
       </div>
     </div>
-    <!-- Six games to start with: the most played game of each of the four most played types (the Back Room's order),
-         then the two newest games that one person can play straight away. A click plays the game right here (the last
-         script), and the link itself is its page in play/, for search engines, new tabs and browsers without scripts. -->
-    <nav class="hero-play" aria-label="Games to try">
-      <!-- the row's heading, for the eye (the nav's own label says the same); "Swipe" shows only on touch screens -->
-      <p class="hp-head" aria-hidden="true">Games to try<span class="hp-hint">Swipe →</span></p>
-      <div class="hp-row">
-        <a href="/play/slipstream/" data-play="slipstream"><picture><source type="image/webp" srcset="/play/img/slipstream.webp"><img src="/play/img/slipstream.jpg" width="560" height="350" alt="" fetchpriority="low"></picture><span><b>Slipstream</b><i>Racing</i></span></a>
-        <a href="/play/shell-crackers/" data-play="shell-crackers"><picture><source type="image/webp" srcset="/play/img/shell-crackers.webp"><img src="/play/img/shell-crackers.jpg" width="560" height="350" alt="" fetchpriority="low"></picture><span><b>Shell Crackers</b><i>Shooter</i></span></a>
-        <a href="/play/updraft/" data-play="updraft"><picture><source type="image/webp" srcset="/play/img/updraft.webp"><img src="/play/img/updraft.jpg" width="560" height="350" alt="" fetchpriority="low"></picture><span><b>Updraft</b><i>Obby</i></span></a>
-        <a href="/play/chromaflage/" data-play="chromaflage"><picture><source type="image/webp" srcset="/play/img/chromaflage.webp"><img src="/play/img/chromaflage.jpg" width="560" height="350" alt="" fetchpriority="low"></picture><span><b>Chromaflage</b><i>Party</i></span></a>
-        <a href="/play/long-hunt/" data-play="longhunt"><picture><source type="image/webp" srcset="/play/img/long-hunt.webp"><img src="/play/img/long-hunt.jpg" width="560" height="350" alt="" fetchpriority="low"></picture><span><b>Long Hunt</b><i>Shooter</i></span></a>
-        <a href="/play/blitzline/" data-play="blitzline"><picture><source type="image/webp" srcset="/play/img/blitzline.webp"><img src="/play/img/blitzline.jpg" width="560" height="350" alt="" fetchpriority="low"></picture><span><b>Blitzline</b><i>Sports</i></span></a>
-      </div>
-    </nav>
     <!-- The wind tunnel: real airflow worked out by the script at the bottom, shown as smoke lines on the canvas. The
          three shapes are buttons, so they can be dragged (or moved with the arrow keys): an F1 car for the games, the
          Tideline satellite for engineering, and a stock chart for the web apps. Each is a plain silhouette in one
@@ -735,6 +854,29 @@ body:not(:has(.hero)) .hm-give{display:none}
         <button type="button" data-act="pause" aria-pressed="false" aria-label="Pause the wind" title="Pause the wind"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5v9M10.5 3.5v9"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.5 8z"/></svg></button>
       </div>
     </div>
+    <!-- Six games to start with: the most played game of each of the four most played types (the Back Room's order),
+         then the two newest games that one person can play straight away. A click plays the game right here (the last
+         script), and the link itself is its page in play/, for search engines, new tabs and browsers without scripts.
+         They come after the wind tunnel and its caption strip in the markup because that is where they are on the
+         page, on phones and on computers, so the Tab key goes down the page in order. -->
+    <nav class="hero-play" aria-label="Games to try">
+      <!-- the row's heading, for the eye (the nav's own label says the same); "Swipe" shows only on touch screens -->
+      <p class="hp-head" aria-hidden="true">Games to try<span class="hp-hint">Swipe →</span></p>
+      <div class="hp-row">
+        <a href="/play/slipstream/" data-play="slipstream"><picture><source type="image/webp" srcset="/play/img/slipstream.webp"><img src="/play/img/slipstream.jpg" width="560" height="350" alt="" fetchpriority="low"></picture><span><b>Slipstream</b><i>Racing</i></span></a>
+        <a href="/play/shell-crackers/" data-play="shell-crackers"><picture><source type="image/webp" srcset="/play/img/shell-crackers.webp"><img src="/play/img/shell-crackers.jpg" width="560" height="350" alt="" fetchpriority="low"></picture><span><b>Shell Crackers</b><i>Shooter</i></span></a>
+        <a href="/play/updraft/" data-play="updraft"><picture><source type="image/webp" srcset="/play/img/updraft.webp"><img src="/play/img/updraft.jpg" width="560" height="350" alt="" fetchpriority="low"></picture><span><b>Updraft</b><i>Obby</i></span></a>
+        <a href="/play/chromaflage/" data-play="chromaflage"><picture><source type="image/webp" srcset="/play/img/chromaflage.webp"><img src="/play/img/chromaflage.jpg" width="560" height="350" alt="" fetchpriority="low"></picture><span><b>Chromaflage</b><i>Party</i></span></a>
+        <a href="/play/long-hunt/" data-play="longhunt"><picture><source type="image/webp" srcset="/play/img/long-hunt.webp"><img src="/play/img/long-hunt.jpg" width="560" height="350" alt="" fetchpriority="low"></picture><span><b>Long Hunt</b><i>Shooter</i></span></a>
+        <a href="/play/blitzline/" data-play="blitzline"><picture><source type="image/webp" srcset="/play/img/blitzline.webp"><img src="/play/img/blitzline.jpg" width="560" height="350" alt="" fetchpriority="low"></picture><span><b>Blitzline</b><i>Sports</i></span></a>
+      </div>
+    </nav>
+    <!-- The seal: a round orange stamp in the cover's corner whose lettering turns (CSS) and turns further with the
+         scroll (the rolling script). Decoration only: aria-hidden, not a link and not focusable, and it is not a second
+         Play games button. People will tap it all the same, so the rolling script passes a tap on .seal-disc on to
+         #playGames. It is outside .hero-copy on purpose (the wind tunnel's script dims the smoke under each child of
+         .hero-copy) and inside the header, so it leaves with it when the Back Room opens. -->
+    <div class="hero-seal" aria-hidden="true"><span class="seal-disc"><span class="seal-ring"><svg class="seal-spin" viewBox="0 0 104 104" focusable="false"><path id="seal-arc" fill="none" d="M52 14a38 38 0 1 1 0 76a38 38 0 1 1 0-76"/><circle cx="52" cy="52" r="49.5"/><circle cx="52" cy="52" r="27"/><text><textPath href="#seal-arc" textLength="233" lengthAdjust="spacing">Free games · Play in your browser ·</textPath></text></svg></span><svg class="seal-play" viewBox="0 0 16 16" focusable="false"><path d="M4 2.6v10.8c0 .5.6.8 1 .5l8.3-5.4c.4-.2.4-.8 0-1L5 2.1c-.4-.3-1 0-1 .5Z"/></svg></span></div>
     <!-- The reading-progress line along the top of the window (the rolling script sets how long it is). It is in
          the header so it leaves with it when the Back Room opens. -->
     <div class="roll-prog" aria-hidden="true"></div>
@@ -1727,13 +1869,21 @@ body:not(:has(.hero)) .hm-give{display:none}
 // the Games band's "Games" into letters (the name's are already in the markup, so that its roll starts with the
 // first paint); turns the "10%" into digit columns; and, in one listener that
 // runs at most once a frame, writes a few custom properties as the page scrolls: --p on .roll-prog (share of the
-// page read), --x on .hero-roll (the rolling lines' nudge, in px), --p on .web-stage (the preview rolling upright)
-// and --py on each Engineering tile (its picture's drift). It only ever moves things with transform, opacity and
-// clip-path. With "reduce motion" on it does nothing at all, and the page shows finished. It stops for good on
-// `home:gone` (the Back Room has replaced the header and the section).
+// page read), --x on .hero-roll (the rolling lines' nudge, in px), --r on .hero-seal (the scroll's share of the
+// seal's turn, in degrees), --p on .web-stage (the preview rolling upright) and --py on each Engineering tile (its
+// picture's drift). It only ever moves things with transform, opacity and clip-path. With "reduce motion" on it
+// does nothing but pass a tap on the seal to the Play games button, and the page shows finished. It stops for good
+// on `home:gone` (the Back Room has replaced the header and the section).
 (function(){
   'use strict';
   var d=document,w=window,root=d.documentElement,hero=d.querySelector('header.hero');
+  // The seal in the cover's corner is decoration (aria-hidden, not focusable), but people tap it: a tap is passed on
+  // to the real Play games button, whose own listener (the last script) or link then does the work. Wired before the
+  // line below, so it works with "reduce motion" on as well.
+  var seal=hero&&hero.querySelector('.hero-seal'),disc=seal&&seal.querySelector('.seal-disc');
+  function sealTap(e){var b=d.getElementById('playGames');if(!b||e.defaultPrevented)return;e.preventDefault();b.click()}
+  function sealOff(){disc.removeEventListener('click',sealTap)}
+  if(disc){disc.addEventListener('click',sealTap);w.addEventListener('home:gone',sealOff)}
   if(!hero||!w.requestAnimationFrame||!w.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   root.classList.add('roll-js');
 
@@ -1800,6 +1950,10 @@ body:not(:has(.hero)) .hm-give{display:none}
       if(off!==was.off){was.off=off;roll.classList.toggle('off',off)}
       v=Math.round(Math.min(480,y*0.25));
       if(!off&&v!==was.x){was.x=v;roll.style.setProperty('--x',v)}
+    }
+    if(seal&&!off){                                           // the seal turns a fifth of a degree for each px scrolled, on top of its own slow turn (CSS)
+      v=(y*0.2).toFixed(1);
+      if(v!==was.r){was.r=v;seal.style.setProperty('--r',v)}
     }
     if(stageBox){                                             // 0 as its top meets the bottom of the window, 1 once its middle is at the window's middle
       v=clamp((y+vh-stageBox.t)/(vh/2+stageBox.h/2),0,1).toFixed(3);

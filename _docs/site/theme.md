@@ -44,7 +44,9 @@ Hype Cycle Exchange's); the phone page is dark by itself, so it does the opposit
 (since its Editorial look, December 2026) is the other way round: light unless Dark is picked, so Auto gives its
 paper look whatever the device says. Its light colours are its defaults, in `:root:has(.hero)`, which names every
 colour `site.css`'s dark block sets and comes after it, and its dark colours (the "night edition") are written once,
-as `:root[data-theme="dark"]:has(.hero)`; see `home-page.md`. A new page
+as `:root[data-theme="dark"]:has(.hero)`; see `home-page.md`. That block also sets `--field`, the colour of the home
+page's navy bands (the rolling lines, the open row of the web apps' index, the footer), to a lighter ink blue than
+the night page, so they still read as blocks; its oxblood and orange bands are the same in both. A new page
 that uses `site.css` only needs the script line; a page with its own dark colours needs both blocks too. The shared
 Back Room scripts that add their own styles (party.js, avatar.js, miles.js, leaderboard.js, news.js, social.js,
 account-nudge.js, events.js, feedback.js and the rest) take their colours from the page's variables, so they follow

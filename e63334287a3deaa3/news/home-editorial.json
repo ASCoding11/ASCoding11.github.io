@@ -4,17 +4,15 @@
   "title": "Home page: a new look that rolls",
   "cover": "New home page",
   "items": [
-    "The home page has a clean paper-and-ink look, with big serif lettering.",
-    "Names, sections and numbers roll into place as you scroll.",
-    "The games are still one tap away at the top.",
-    "Pick Dark in the theme switch for the night edition."
+    "A paper-and-ink home page with big serif lettering and bold blocks of navy, oxblood and orange.",
+    "A live wind tunnel on the cover: drag the car, the satellite and the chart through the air.",
+    "Six games to try sit right under it as picture cards, and everything rolls into place as you scroll."
   ],
   "es": {
     "Home page: a new look that rolls": "Página de inicio: un nuevo estilo que rueda",
     "New home page": "Nueva página de inicio",
-    "The home page has a clean paper-and-ink look, with big serif lettering.": "La página de inicio tiene un estilo limpio de papel y tinta, con grandes letras con serifa.",
-    "Names, sections and numbers roll into place as you scroll.": "Los nombres, las secciones y los números ruedan hasta su sitio al desplazarte.",
-    "The games are still one tap away at the top.": "Los juegos siguen a un solo toque, arriba del todo.",
-    "Pick Dark in the theme switch for the night edition.": "Elige Oscuro en el selector de tema para la edición nocturna."
+    "A paper-and-ink home page with big serif lettering and bold blocks of navy, oxblood and orange.": "Una página de inicio de papel y tinta, con grandes letras con serifa y bloques de azul marino, granate y naranja.",
+    "A live wind tunnel on the cover: drag the car, the satellite and the chart through the air.": "Un túnel de viento en vivo en la portada: arrastra el coche, el satélite y el gráfico por el aire.",
+    "Six games to try sit right under it as picture cards, and everything rolls into place as you scroll.": "Justo debajo hay seis juegos para probar, en tarjetas con imagen, y todo rueda hasta su sitio al desplazarte."
   }
 }
