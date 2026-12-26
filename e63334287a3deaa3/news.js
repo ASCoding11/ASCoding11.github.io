@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.117', title: 'Deepword: every big question is checked', kind: 'fix',
+     tags: ['Deepword'], items: [
+      'The last 332 of the 2,032 biggest questions are done: we typed 21,000 normal guesses, then added the fair ones they refused.',
+      'About 1,000 answers are new, like QR code for something invented in the last 100 years, dough balls at a pizza place and Gone Girl for a movie that was a book first.',
+      'Another 1,180 spellings and other names count too.']},
     {date: '2026-12-25', version: '2.233.116', title: 'Asteroid Run, Spire and Flip Rider: only looks you can get now', kind: 'fix',
      tags: ['Asteroid Run', 'Spire', 'Flip Rider'], items: [
       'The runners, trails, hats and vehicles on show are the ones you own or can win by playing today.',
