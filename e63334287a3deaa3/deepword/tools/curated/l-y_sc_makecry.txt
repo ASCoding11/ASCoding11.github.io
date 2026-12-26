@@ -87,7 +87,7 @@ Lost cat
 Found dog
 Rescue animal
 Animal shelter
-Sad commercial
+Sad commercial|adverts|john lewis advert|sad advert
 Sad ending
 Sad book
 Sad TV show
@@ -1066,3 +1066,13 @@ Summer camp ending
 Camp friends
 Camp songs
 Campfire songs
+Stepping on Lego|lego brick
+Grit in your eye|grit
+Chilli|chillies|chili
+onion|cutting onions
+pain|hurting yourself
+falling|falling over
+sad movie|sad film|film
+getting in trouble|being told off
+laughing|laughter
+breakup|breaking up|break up

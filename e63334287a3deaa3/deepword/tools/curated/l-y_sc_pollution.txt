@@ -87,7 +87,7 @@ Gas leaks|gas leak
 Propane
 Kerosene
 Fossil fuels|fossil fuel
-Burning fossil fuels
+Burning fossil fuels|burning
 Petroleum
 Tar sands|oil sands
 Gas flaring|flaring
@@ -144,21 +144,21 @@ Spray paint
 Air fresheners|air freshener
 Scented candles|candles
 Incense
-Cigarettes|cigarette
+Cigarettes|cigarette|cigarette butts
 Cigars|cigar
 Vapes|vape|vaping|e cigarettes
 Hookah
 Smoking
 Secondhand smoke
 Pipes for smoking|tobacco pipe
-Wood smoke
+Wood smoke|wood burner
 Charcoal grills|charcoal
 Lighter fluid
 Gas grills
 Gas leaf blower
 Gas heaters
 Oil furnaces
-Boilers|boiler
+Boilers|boiler|gas boilers
 Space heaters
 Kerosene heaters
 Coal stoves
@@ -180,7 +180,7 @@ Microbeads
 Glitter makeup
 Makeup wipes
 Cotton swabs|q tips
-Diapers|disposable diapers
+Diapers|disposable diapers|disposable nappies|nappies
 Tampons|pads
 Toilet paper
 Paper towels
@@ -838,3 +838,9 @@ Fake grass|artificial turf
 Turf fields
 Rubber mulch
 Crumb rubber
+Fly tipping|fly-tipping
+trash|rubbish|waste
+trucks|lorries
+power plants|power stations
+heating|central heating
+carbon dioxide|co2

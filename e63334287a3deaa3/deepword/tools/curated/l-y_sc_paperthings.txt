@@ -67,7 +67,7 @@ Thank you card
 Christmas card
 Get well card
 Sympathy card
-Gift tag
+Gift tag|tag
 Luggage tag
 Label
 Address label
@@ -85,7 +85,7 @@ Notecard
 Notebook paper|lined paper
 Composition notebook
 Spiral notebook
-Legal pad
+Legal pad|pad
 Steno pad
 Memo pad
 Scratch paper
@@ -359,7 +359,7 @@ Paper hand towel
 Paper toilet seat liner
 Paper gown
 Exam table paper
-Paper face mask
+Paper face mask|mask
 Paper slippers
 Paper underwear
 Paper suit
@@ -886,3 +886,12 @@ Coin wrapper
 Coin roll
 Money band|currency strap
 Paper money band
+Cardboard den|den
+Parcel|package
+comic book|comic
+file folder|file
+jigsaw puzzle|jigsaw
+toilet paper|toilet roll
+gift box|present box
+papier-mache mask|papier mache
+paper crown|crown

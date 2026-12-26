@@ -99,7 +99,7 @@ menorah
 Hanukkah candles
 Advent candles
 Yule log
-Guy Fawkes
+Guy Fawkes|guy
 Bonfire Night
 Fourth of July
 New Year's Eve
@@ -656,3 +656,11 @@ cap gun caps|caps
 pop gun
 paper banger
 origami popper
+Grenade
+Gun
+Prosecco
+Squib|damp squib
+Barbecue|bbq
+Cigarette
+Champagne
+Gasoline|petrol

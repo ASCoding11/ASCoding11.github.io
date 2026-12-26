@@ -89,6 +89,7 @@ great white pelican
 great egret
 emerald tree boa
 coral snake
+Black cat
 
 [gem]
 # The blue sea slug that floats upside down and steals stings, the pocket-sized pink armadillo, the purple frog
@@ -159,6 +160,8 @@ vermilion flycatcher
 amethyst python
 lemon shark
 coral snake
+great white shark
+african grey
 
 [drop]
 # A person's or a place's name, not a colour.

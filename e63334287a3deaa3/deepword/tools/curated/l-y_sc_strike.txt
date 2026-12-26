@@ -35,6 +35,8 @@ fence
 lake
 mountain
 --- 30
+Pylon
+Animal
 
 [gem]
 Doc Brown's clock tower
@@ -45,3 +47,18 @@ transformer
 rocket
 metal bleachers
 Eiffel Tower
+
+[add]
+Pylon|electricity pylon
+Animal
+Football pitch
+Frankenstein
+DeLorean
+Mast
+steeple|church spire|spire|church steeple
+telephone pole|telegraph pole
+lightning rod|lightning conductor
+antenna|aerial|tv aerial
+football player|footballer
+tree|tall tree
+water|sea

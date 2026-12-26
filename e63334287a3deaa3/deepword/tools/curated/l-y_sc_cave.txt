@@ -91,7 +91,7 @@ Lava tube
 Ice cave formations
 Ice stalagmites
 Frozen waterfall
-Mineral deposits
+Mineral deposits|minerals
 Sediment
 Gravel
 Pebbles
@@ -640,7 +640,7 @@ Bones of prey
 Eagle nest
 Pigeon nests
 Bird droppings
-Bat poop
+Bat poop|bat poo|bat droppings
 Raccoon droppings
 Ancient footprints
 Children's footprints
@@ -712,3 +712,10 @@ Fire-breathing dragon
 Sleeping dragon
 Batcomputer
 Bat suit
+Fire
+Fungi
+Insects
+cave drawings|drawings
+rocks|stones
+cave fish|fish
+explorer|caver|potholer

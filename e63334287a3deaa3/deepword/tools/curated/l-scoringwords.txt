@@ -206,9 +206,6 @@ panenka
 bagel
 behind
 
-[deep]
-# None: every hand-written answer of weight 3 to 5 is on the said list.
-
 [add]
 # plural spellings that belong to the singular answer
 # Real answers the list is missing:   Shown Name|other spelling|other spelling
@@ -1719,10 +1716,11 @@ Interception
 Fumble recovery
 Sack
 Hat trick of sacks
-
-[drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
-# (none: the list has no data answers)
+Fewest strokes
+First past the post
+Furthest distance|longest distance
+Highest jump
+Rounder
 
 [show]
 # A better name to show for an answer: answer|Shown Name

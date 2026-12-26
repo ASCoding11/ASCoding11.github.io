@@ -509,3 +509,4 @@ Atlantic herring
 Atlantic mackerel
 European anchovy
 Pacific sardine
+Hoatzin|stink bird|stinkbird

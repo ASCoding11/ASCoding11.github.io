@@ -138,7 +138,7 @@ Inflatable swan
 Inflatable island
 Lilo
 Blow-up mattress
-Inflatable sleeping pad|sleeping pad
+Inflatable sleeping pad|sleeping pad|sleeping mat
 Self-inflating mattress
 Inflatable pillow
 Travel pillow
@@ -173,7 +173,7 @@ Inflatable shark
 Arm floaties|floaties
 Arm bands
 Swim vest
-Swimming ring
+Swimming ring|rubber ring
 Life preserver
 Life ring
 Inflatable life vest
@@ -285,7 +285,7 @@ Air Jordan
 Nike Air Force 1|air force ones
 Nike Air VaporMax|vapormax
 Reebok Pump
-Air cushion shoe
+Air cushion shoe|air soles|air trainers|air max
 Air insole
 Bladder|human bladder
 Swim bladder
@@ -611,7 +611,7 @@ Rubber chicken
 Squeeze toy
 Bath toy
 Turkey baster
-Bulb syringe|nasal aspirator
+Bulb syringe|nasal aspirator|syringe
 Perfume atomizer
 Atomizer
 Football helmet bladder
@@ -979,3 +979,5 @@ Ceiling balloon
 Ozone sonde
 Super pressure balloon
 Zero pressure balloon
+Air cushion
+air mattress|airbed mattress

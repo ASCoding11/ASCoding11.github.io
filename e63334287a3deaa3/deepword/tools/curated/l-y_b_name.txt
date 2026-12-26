@@ -284,7 +284,7 @@ Mrs Harris Goes to Paris|mrs arris goes to paris
 Miss Pettigrew Lives for a Day
 Olive Kitteridge
 Olive Again
-Eleanor Oliphant Is Completely Fine
+Eleanor Oliphant Is Completely Fine|eleanor oliphant
 Daisy Jones and the Six
 Carrie
 Christine
@@ -510,3 +510,5 @@ The Mighty Miss Malone
 Clayton Byrd Goes Underground
 Wheres Waldo|wheres wally
 Pete the Cat I Love My White Shoes|pete the cat
+Billy Bunter
+Dr. Jekyll and Mr. Hyde|doctor jekyll and mr hyde

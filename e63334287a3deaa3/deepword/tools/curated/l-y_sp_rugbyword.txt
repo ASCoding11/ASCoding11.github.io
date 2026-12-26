@@ -673,3 +673,6 @@ Bowl
 Shield
 Cup final
 Bill|the Bill
+touch|in touch
+egg-shaped ball|egg|odd shaped ball
+chip kick|chip
