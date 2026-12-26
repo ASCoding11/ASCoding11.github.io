@@ -12,10 +12,11 @@ const Reader = (() => {
     });
   })();
   // The heavy sums, four at a time in WebAssembly (about 5 times as quick). A browser without it uses the plain version below.
+  // For each output q and place i: b[q] + the sum over t of w[q][t] * x[t][i], and nothing below 0
+  const kernel = () => new WebAssembly.Instance(new WebAssembly.Module(bytes("AGFzbQEAAAABCwFgB39/f39/f38AAwIBAAUDAQAoBwkCAW0CAAFmAAAKxAIBwQICBH8FeyAGQQJ0IQYDQEEAIQcDQCAC/QkCACEMIAwhDSAMIQ4gDCEPIAAgB2ohCSABIQogBCEIA0AgCv0JAgAhCyAMIAsgCf0ABAD95gH95AEhDCANIAsgCf0ABBD95gH95AEhDSAOIAsgCf0ABCD95gH95AEhDiAPIAsgCf0ABDD95gH95AEhDyAJIAZqIQkgCkEEaiEKIAhBAWsiCA0ACyAD/QwAAAAAAAAAAAAAAAAAAAAAIAz96wH9CwQAIAP9DAAAAAAAAAAAAAAAAAAAAAAgDf3rAf0LBBAgA/0MAAAAAAAAAAAAAAAAAAAAACAO/esB/QsEICAD/QwAAAAAAAAAAAAAAAAAAAAAIA/96wH9CwQwIANBwABqIQMgB0HAAGoiByAGSQ0ACyAKIQEgAkEEaiECIAVBAWsiBQ0ACws="))).exports;
   const fast = (() => {
     try {
-      // for each output q and place i: b[q] + the sum over t of w[q][t] * x[t][i], and nothing below 0
-      const m = new WebAssembly.Instance(new WebAssembly.Module(bytes("AGFzbQEAAAABCwFgB39/f39/f38AAwIBAAUDAQAoBwkCAW0CAAFmAAAKxAIBwQICBH8FeyAGQQJ0IQYDQEEAIQcDQCAC/QkCACEMIAwhDSAMIQ4gDCEPIAAgB2ohCSABIQogBCEIA0AgCv0JAgAhCyAMIAsgCf0ABAD95gH95AEhDCANIAsgCf0ABBD95gH95AEhDSAOIAsgCf0ABCD95gH95AEhDiAPIAsgCf0ABDD95gH95AEhDyAJIAZqIQkgCkEEaiEKIAhBAWsiCA0ACyAD/QwAAAAAAAAAAAAAAAAAAAAAIAz96wH9CwQAIAP9DAAAAAAAAAAAAAAAAAAAAAAgDf3rAf0LBBAgA/0MAAAAAAAAAAAAAAAAAAAAACAO/esB/QsEICAD/QwAAAAAAAAAAAAAAAAAAAAAIA/96wH9CwQwIANBwABqIQMgB0HAAGoiByAGSQ0ACyAKIQEgAkEEaiECIAVBAWsiBQ0ACws="))).exports, F = new Float32Array(m.m.buffer); let at = 65536; // the first quarter megabyte is for the picture going through
+      const m = kernel(), F = new Float32Array(m.m.buffer); let at = 65536; // the first quarter megabyte is for the picture going through
       const conv = net.filter(l => l.t !== 'f').map(l => { F.set(l.w, at); const w = at; at += l.w.length; F.set(l.b, at); const b = at; at += l.b.length; return { w: w * 4, b: b * 4 }; });
       return { X: F.subarray(0, 32768), run: (n, T, O, mm) => { m.f(0, conv[n].w, conv[n].b, 32768 * 4, T, O, mm); return F.slice(32768, 32768 + O * mm); } };
     } catch { return null; }
@@ -61,6 +62,6 @@ const Reader = (() => {
   // How likely c is after a and b in English (0 is certain). Anything that is not a letter counts as one of a few signs.
   const low = c => { c = c.toLowerCase(); const i = LET.indexOf(c); return i >= 0 ? i : /\d/.test(c) ? 27 : /[!?]/.test(c) ? 28 : /[;:]/.test(c) ? 29 : 32; };
   const next = (a, b, c) => tri[(a * LN + b) * LN + c] / 20;
-  return { run, patch, ALL, IX, JUNK, low, next, tall: READER.tall };
+  return { run, patch, kernel, ALL, IX, JUNK, low, next, tall: READER.tall };
 })();
 Reader.tune = { k: .5, lm: .5, skip: 4, open: 4.5, on: 1.5, beam: 24, thin: 3, near: .2 };
