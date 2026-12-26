@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-26', version: '2.242', title: 'Real-looking fans fill the stands', kind: 'feature',
+     items: [
+      'The crowds in Pitchside, Fastbreak and Blitzline are photo-real people now, not little dolls: they sit, clap and jump up with both arms in the air when you score.',
+      'Blitzline\'s sidelines have real-looking staff too.']},
     {date: '2026-12-26', version: '2.241', title: 'Faces that blink, look around and breathe hard', kind: 'feature',
      items: [
       'Players, golfers and soldiers in the realistic 3D games are no longer frozen: they blink, their eyes move, and they breathe hard on a run.',

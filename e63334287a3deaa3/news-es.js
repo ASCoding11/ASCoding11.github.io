@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Real-looking fans fill the stands": "Aficionados realistas llenan las gradas",
+    "The crowds in Pitchside, Fastbreak and Blitzline are photo-real people now, not little dolls: they sit, clap and jump up with both arms in the air when you score.": "El público de Pitchside, Fastbreak y Blitzline ahora es de personas fotorrealistas, no de muñequitos: se sientan, aplauden y saltan con los brazos en alto cuando marcas.",
+    "Blitzline's sidelines have real-looking staff too.": "Las bandas de Blitzline también tienen personal de aspecto realista.",
     "Faces that blink, look around and breathe hard": "Caras que parpadean, miran alrededor y jadean",
     "Players, golfers and soldiers in the realistic 3D games are no longer frozen: they blink, their eyes move, and they breathe hard on a run.": "Los jugadores, golfistas y soldados de los juegos 3D realistas ya no están congelados: parpadean, mueven los ojos y respiran fuerte al correr.",
     "New skin, eyes and hair up close, and no more line around the neck.": "Piel, ojos y pelo nuevos de cerca, y sin la línea alrededor del cuello.",
