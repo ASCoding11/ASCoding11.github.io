@@ -7,6 +7,12 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Handwriting: tables line up": "Handwriting: las tablas quedan alineadas",
+    "Website": "Sitio web",
+    "Open Handwriting": "Abrir Handwriting",
+    "Paste a table and its columns line up in your handwriting.": "Pega una tabla y sus columnas quedan alineadas con tu letra.",
+    "Square and arrow bullets from Word show up instead of leaving a gap.": "Las viñetas cuadradas y de flecha de Word aparecen en vez de dejar un hueco.",
+    "Drop a .txt file on the page and its words are written out for you.": "Suelta un archivo .txt en la página y sus palabras se escriben por ti.",
     "Geometry Run: walls are walls": "Geometry Run: los muros son muros",
     "Geometry Run": "Geometry Run",
     "Hopping into the side of a tall block now ends the run. Before, you could hit it high up and pop out on top.": "Saltar contra el lado de un bloque alto ahora termina la partida. Antes podías darle por arriba y aparecer encima.",

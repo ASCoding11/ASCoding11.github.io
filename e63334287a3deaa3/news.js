@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.105', title: 'Handwriting: tables line up', kind: 'fix',
+     tags: ['Website'], link: {text: 'Open Handwriting', href: '/handwriting/'}, items: [
+      'Paste a table and its columns line up in your handwriting.',
+      'Square and arrow bullets from Word show up instead of leaving a gap.',
+      'Drop a .txt file on the page and its words are written out for you.']},
     {date: '2026-12-25', version: '2.233.104', title: 'Geometry Run: walls are walls', kind: 'fix',
      tags: ['Geometry Run'], items: [
       'Hopping into the side of a tall block now ends the run. Before, you could hit it high up and pop out on top.',
