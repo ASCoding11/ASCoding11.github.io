@@ -101,7 +101,7 @@ there were other rounds.
   wrong end gets nothing at first. Each strip is an ordinary photo in `S.pics`, so nothing new is sent; `by` is how many strips you are in so far.
   `SQShow.photos(M)` joins the strips for the album, the poster and the end page (`wide` is the four, `sum` everybody's points): use it, not `M.pics`,
   wherever people look at photos. `film()` in `game.js` fills the strip along the bottom while the camera is still going.
-- **on Ice**, **on the Moon**, **in a Gale** and **in the Dark** are twists (`TWISTS`), in the last round of a show and in solo jobs. Ice and the Moon only
+- **on Ice**, **on the Moon**, **in a Gale**, **in the Dark** and **at Sea** are twists (`TWISTS`), in the last round of a show and in solo jobs. Ice and the Moon only
   go with the photo rounds (Class Photo, Hide, Selfie). The fan (`'wind'`) goes with every kind in `WINDY` in `show.js`: not Pile Up, where nobody
   could stay up, nor Do as You're Told, where too many went over the edge. From the second show on, one round in the middle has it too.
 - **in a Gale**: a big fan stands at one side and swaps sides every photo (`SQ.fan`, by the photo's number). It blows right through every photo,
@@ -114,6 +114,13 @@ there were other rounds.
   are in `DARK` in `show.js`; Do As I Say is left out because you have to see who is doing what, and Selfie, Pie, Beach Ball, Scarf, Fans, Ah-Choo!
   and See-Saw because you have to see one thing coming. From the second show on, one round in the middle has it, next to the windy one. Names over
   friends' heads are off while it is dark, or they would give everybody away.
+- **at Sea** (`'sea'`, always the sixth in `TWISTS`): the room rolls from side to side every 3.2 seconds and everybody on
+  their feet slides to the low side, about 0.75 m each way. A hop halves it; sitting down or being on somebody keeps you
+  where you are. The roll comes from the round's clock (`SQ.heel`), so every phone has the same one and nothing extra is
+  sent, and the room is level again for the photo. It goes with the rounds in `ROLL` in `show.js`; Pie Fight is left out
+  because it turned into a lottery. From the third show on, between a third and half of the shows have one round at sea. The picture tilts
+  a couple of degrees, only during play and never with reduced motion. More people fall off the edge than on land, about
+  as many as in a gale, most of all in the cake round.
 
 You reach a stool or a head with your thumb still pushing, so pushing only counts as leaving once you have let go, or after
 0.7 s (`GRIP`). Without that people walked straight off again.
@@ -140,7 +147,7 @@ In a Beach Ball the ball's speed isn't sent, so it stops dead at that moment. In
   Beach Ball's `down` is only sent as falling or landed on purpose; `bounce` in `draw.js` runs the fall on its own clock.
 `KINDS`, `ORDERS` and `TWISTS` are sent as their place in the list: **only ever add at the end**.
 
-Alone, there are 26 jobs with three ticks each (`JOBS` in `show.js`), a quick show, or any one round. Three jobs
+Alone, there are 27 jobs with three ticks each (`JOBS` in `show.js`), a quick show, or any one round. Three jobs
 are open at a time: a job opens when fewer than three before it have no tick.
 
 ## Files
@@ -191,6 +198,13 @@ database rules allow it). When it opens to everyone, add `sq` to that list and t
 - If the relay can't be reached it says so and stays on the menu. It does not switch to Firebase by itself: half the
   room would end up somewhere else.
 
+**Which rounds** (December 2026): the host can press Pick in the lobby and choose up to five rounds, played in the order they
+were pressed. Nobody has to: with none picked it is the usual surprise mix. The list opens inside the lobby sheet
+(`#pick`), not as its own page, because any change to the room sends other pages back to the lobby, so it would shut each
+time somebody joined. `picks` in `game.js` goes to `Sh.make` as `only` and is emptied after every start. Picked rounds run
+at full length, the last one still counts double and gets a twist, and the Rounds row hides because the picks decide how
+many there are. Nothing new is sent: friends get the finished list of rounds as they always did, and only read that the host picks.
+
 ## Saved on this phone
 
 `saysquish:name`, `saysquish:look`, `saysquish:solo` (one number a job, joined with dots; bits 1, 2 and 4 are the three
@@ -205,6 +219,6 @@ code), `saysquish:had` (the kinds of round played, the latest last). Nothing is 
   each pie rule by itself, 30 pie fights that another phone takes over, and the ball's, the scarf's, the ducklings', the fans', the sneeze's and the see-saw's rules one by one.
   `fair` plays 14 games of most kinds and more where luck counts for more (60 of Biggest Fan, where 14 were mostly luck).
 - With the repo served on port 8962 and `NODE_PATH=$(npm root -g)`: `tests/page.js gate|solo|jobs|sizes|computer` (the gate,
-  real touches, saving, every screen at nine sizes, a round with only the keyboard) and `tests/online.js play|kinds|hand|pie|ball|scarf|ducks|fans|sneeze|seesaw|dodge|late|away|again|full|direct|down` (real
+  real touches, saving, every screen at nine sizes, a round with only the keyboard) and `tests/online.js play|kinds|hand|pie|ball|scarf|ducks|fans|sneeze|seesaw|dodge|late|away|again|full|direct|pick|down` (real
   browsers in a real room, up to eight). `DESK=1` gives both of them computer windows (not `sizes`). Most parts take under a minute,
   `hand` about two and a half and `kinds` about three and a half; run two at a time.

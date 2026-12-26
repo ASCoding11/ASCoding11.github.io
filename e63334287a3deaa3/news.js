@@ -117,6 +117,16 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.112', title: 'Marketplace: sellers see that payouts need a US bank', kind: 'fix',
+     tags: ['Marketplace'], items: [
+      'Setting up payouts now says up front that sellers have to be in the United States.']},
+    {date: '2026-12-25', version: '2.233.111', title: 'The Marketplace is in Spanish too', kind: 'fix',
+     tags: ['Marketplace'], items: [
+      'Listings, offers, paying, My deals and every message now follow your language. So does Stripe\'s payment page.',
+      'What people type themselves stays as they wrote it.']},
+    {date: '2026-12-25', version: '2.233.110', title: 'Marketplace: details you paid for stay on screen', kind: 'fix',
+     tags: ['Marketplace'], items: [
+      'On a slow connection, the seller\'s details could vanish for a few seconds after you opened something you had paid for. They stay put now.']},
     {date: '2026-12-25', version: '2.233.109', title: 'Boostball: rivals can demolish you too', kind: 'fix',
      tags: ['Boostball'], items: [
       'Against bots, a rival that hits you at top speed now takes your car out for three seconds, just like you can do to them.',

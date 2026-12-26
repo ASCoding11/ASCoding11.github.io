@@ -572,5 +572,10 @@ the game's Locker (`blockstorm/locker.js`) and nothing is sold.
   anything a non-captain got from a test payment before this check existed (their `orders` ids start `cs_test_`),
   and delete it. 5. To go live: swap both Stripe values in Cloudflare together for the live key and the live
   webhook's secret (with the same lookup keys on the live prices; while only one is swapped every payment is
-  recorded `unclaimed` with reason `mode` and credits nobody), set `PAYMENTS.enabled: true` in `wallet.js`, run
-  `node e63334287a3deaa3/shop/tools/server-data.js`, and commit `wallet.js` and `functions/_catalog.js` together.
+  recorded `unclaimed` with reason `mode` and credits nobody). Cloudflare gives new values to the site only on its
+  next deployment, so after swapping them retry the latest deployment (Workers & Pages → the site → Deployments) or
+  let the commit below deploy. The Marketplace has no switch of its own: from that deployment on it takes real money.
+  Then set `PAYMENTS.enabled: true` in `wallet.js`, run `node e63334287a3deaa3/shop/tools/server-data.js`, and commit
+  `wallet.js`, `functions/_catalog.js` and `gameshop.js` together (without `gameshop.js` the shop button stays hidden
+  inside games). Browsers may keep the old `wallet.js` and `gameshop.js` for up to 4 hours, so some players see the
+  shop open later than others.

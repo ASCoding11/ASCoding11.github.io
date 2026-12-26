@@ -180,7 +180,7 @@
     // ------------------------------------------------------------------ starting, ending
     function calm() { guards.forEach(function (g) { g.sus = 0; g.stops = []; g.path = null; g.why = ''; g.sees = false; if (g.mode !== 'round') { if (g.who) { crowd.back(g.who); g.who = null; } g.mode = 'round'; if (!g.p.gone) crowd.back(g.p); } }); heat = 0; crowd.gawp(null); WP.sound.chase(false); }
     function clear() {
-      calm(); wary = false; doors.free(); arm = null; torn = false; broke = {}; first = null; if (book) { book.free(); book = null; } if (rogues && !net) { rogues.free(); rogues = null; } if (nabbed) { crowd.back(nabbed.p); nabbed = null; } grip = null; WP.easel.shut(); painting = false; unlock(); job.fakes.forEach(function (f) { f.free(); }); halos.forEach(function (m) { o.scene.remove(m); m.geometry.dispose(); m.material.dispose(); }); halos = []; ring.forEach(function (m) { m.visible = false; });
+      glides = []; calm(); wary = false; doors.free(); arm = null; torn = false; broke = {}; first = null; if (book) { book.free(); book = null; } if (rogues && !net) { rogues.free(); rogues = null; } if (nabbed) { crowd.back(nabbed.p); nabbed = null; } grip = null; WP.easel.shut(); painting = false; unlock(); job.fakes.forEach(function (f) { f.free(); }); halos.forEach(function (m) { o.scene.remove(m); m.geometry.dispose(); m.material.dispose(); }); halos = []; ring.forEach(function (m) { m.visible = false; });
       job.fakes = []; job.arrests = ARRESTS; loud = dashed = hush = 0; job.pose = task = null; act = ''; out = 0; over = slip = closeFor = 0; closeTo = null; picking = 0; next = null; hold = null; letGo = null; job.clues = []; spots = []; taught = {}; if (prints) prints.clear(); job.known = []; job.heard = null; job.asked = false; job.tip = null; job.gave = ''; busy = 0; job.time = 0; job.by = null; job.gear.tube = job.gear.pad = job.gear.easel = false;
     }
     function work(p) { return { p: p, id: p.id, step: 0, copy: null, fake: null, prog: 0, drawn: 0 }; }
@@ -250,7 +250,7 @@
     function away() { job.wanted.forEach(function (w) { if (w.step === 3) w.step = 4; }); job.gear.tube = false; end('away', 1.5, { anim: 'cheer', yaw: null }); toast('You got away!'); WP.sound.play('away'); if (WP.locker) WP.locker.away(o.scene, pos); }
     function caught(g) {
       var pose = { anim: 'caught', yaw: Math.atan2(g.p.x - pos.x, g.p.z - pos.z) }; job.arrests--; job.by = g; end(job.arrests > 0 ? 'nabbed' : 'caught', 2.2, pose); if (job.arrests > 0) next = lockUp; hud();
-      g.p.yaw = Math.atan2(pos.x - g.p.x, pos.z - g.p.z); g.p.go = 0; g.p.ctl.anim = 'reach'; WP.sound.play('caught'); toast('Caught!', true);
+      g.p.ctl.face = Math.atan2(pos.x - g.p.x, pos.z - g.p.z); g.p.go = 0; g.p.ctl.anim = 'reach'; WP.sound.play('caught'); toast('Caught!', true);
     }
 
     // ------------------------------------------------------------------ the Security Office: bars across both doors while somebody is locked in
@@ -292,7 +292,7 @@
       guards.forEach(function (h) { if (h === g || h.p.gone) return; var dx = p.x - h.p.x, dz = p.z - h.p.z, d = Math.sqrt(dx * dx + dz * dz) || 0.01; if (d < 0.76) MAP.move(p, dx / d * (0.76 - d) * 0.5, dz / d * (0.76 - d) * 0.5, 0.3); });
       p.go += (Math.sqrt((p.x - x) * (p.x - x) + (p.z - z) * (p.z - z)) / Math.max(dt, 1e-4) - p.go) * k; if (p.go > 0.3) face(g, Math.atan2(g.vx, g.vz), dt);
     }
-    function face(g, a, dt) { g.p.yaw = wrap(g.p.yaw + clamp(wrap(a - g.p.yaw) * (1 - Math.exp(-dt * 10)), -8 * dt, 8 * dt)); }
+    function face(g, a, dt) { if (g.p.ctl) g.p.ctl.face = null; g.p.yaw = wrap(g.p.yaw + clamp(wrap(a - g.p.yaw) * (1 - Math.exp(-dt * 10)), -8 * dt, 8 * dt)); }
     // (their speed is kept, but never more than a run: somebody just put in another place, js/crowd.js, seems to have flown there, and slid on for ten metres)
     function set(g, mode) { if (g.mode === mode) return; if (g.mode === 'round') { crowd.take(g.p); g.vx = clamp(g.p.vx || 0, -3.3, 3.3); g.vz = clamp(g.p.vz || 0, -3.3, 3.3); } g.mode = mode; g.path = null; g.ask = 0; g.wait = 0; g.p.ctl.anim = null; if (mode === 'round') { g.stops = []; g.sus = Math.min(g.sus, 0.2); crowd.back(g.p); } }
     function spot(g) {                                  // that is the one!
@@ -314,7 +314,7 @@
     }
     // a double by the collar. Never with their last arrest: that one they keep for somebody they are sure of
     function nab(g, p) {
-      job.arrests--; heat = 0; crowd.take(p); p.flee = null; p.go = 0; p.yaw = Math.atan2(g.p.x - p.x, g.p.z - p.z); p.ctl.anim = 'caught'; set(g, 'nab'); g.who = p; g.sus = 0; g.p.ctl.anim = 'reach';
+      job.arrests--; heat = 0; crowd.take(p); p.flee = null; p.go = 0; p.ctl.face = Math.atan2(g.p.x - p.x, g.p.z - p.z); p.ctl.anim = 'caught'; set(g, 'nab'); g.who = p; g.sus = 0; g.p.ctl.anim = 'reach';
       guards.forEach(function (h) { h.sus = 0; if (h !== g && h.mode !== 'round') set(h, 'round'); }); crowd.panic(p.x, p.z, 15, p); toast('They arrested the wrong person!'); WP.sound.play('oops'); hud();
     }
 
@@ -487,18 +487,20 @@
       }); return best;
     }
     function dealt() { if (!nabbed) return; var h = nabbed; nabbed = null; if (h.thief) rogues.lock(h.thief); else crowd.back(h.p); }          // whoever is being held: a thief to the cell, a visitor back to the visit
-    // an arm's length between the two, so that nobody stands in anybody: whoever has room behind them steps back
+    // an arm's length between the two, so that nobody stands in anybody and the hand gets to the collar: whoever has room behind them steps
+    // back, or you step in. A quick step (glides, in job.step), not from one frame to the next
+    var glides = [];
     function apart(p) {
-      var dx = p.x - pos.x, dz = p.z - pos.z, d = Math.sqrt(dx * dx + dz * dz), m = 0.95 - d, k; if (m <= 0) return; if (d < 0.05) { dx = Math.sin(o.facing()); dz = Math.cos(o.facing()); } else { dx /= d; dz /= d; }
+      var dx = p.x - pos.x, dz = p.z - pos.z, d = Math.sqrt(dx * dx + dz * dz), m = 0.95 - d, k; if (d < 0.05) { dx = Math.sin(o.facing()); dz = Math.cos(o.facing()); } else { dx /= d; dz /= d; }
       function free(x, z) { for (k = 0; k < 8; k++) if (MAP.blocked(x + Math.sin(k * PI / 4) * 0.3, z + Math.cos(k * PI / 4) * 0.3)) return false; return true; }
-      if (free(p.x + dx * m, p.z + dz * m)) { p.x += dx * m; p.z += dz * m; } else if (free(pos.x - dx * m, pos.z - dz * m)) { pos.x -= dx * m; pos.z -= dz * m; }
+      if (m > 0 && free(p.x + dx * m, p.z + dz * m)) glides.push({ q: p, x: dx * m, z: dz * m }); else if (free(pos.x - dx * m, pos.z - dz * m)) glides.push({ q: pos, x: -dx * m, z: -dz * m });
     }
     function collar(dt) {
       job.pose = null; task = null; if (nabbed) { nabbed.t -= dt; if (nabbed.t <= 0) dealt(); }
       if (busy > 0) { busy -= dt; job.pose = { anim: 'reach', two: !net, yaw: grip ? Math.atan2(grip.x - pos.x, grip.z - pos.z) : nabbed ? Math.atan2(nabbed.p.x - pos.x, nabbed.p.z - pos.z) : null }; return; }
       var p = suspect(); if (!o.keys.act) letGo = null; else if (hold && hold.k > 0 && hold.p !== p) letGo = hold.p; if (!p) { hold = null; return; } if (!hold || hold.p !== p) hold = { p: p, k: 0 }; hold.k = o.keys.act && (!letGo || letGo === p || marked(p)) ? hold.k + dt / GRAB : 0; task = { icon: 'hand', label: LOOKS[p.id] ? 'Hold to arrest: {n}' : 'Hold to arrest', n: LOOKS[p.id] && L.t(LOOKS[p.id]), k: hold.k }; if (hold.k < 1) return;
       if (net) { hold = null; task = null; o.keys.act = false; busy = 1.1; grip = p; net.arrest(p); return; }
-      var r = rogues.of(p), left; hold = null; task = null; o.keys.act = false; busy = 1.1; job.arrests--; crowd.take(p); p.flee = null; p.go = 0; p.pad = p.easel = false; p.yaw = Math.atan2(pos.x - p.x, pos.z - p.z); p.ctl.anim = 'caught'; dealt(); apart(p); nabbed = { p: p, t: 2.4, thief: r };
+      var r = rogues.of(p), left; hold = null; task = null; o.keys.act = false; busy = 1.1; job.arrests--; crowd.take(p); p.flee = null; p.go = 0; p.pad = p.easel = false; p.ctl.face = Math.atan2(pos.x - p.x, pos.z - p.z); p.ctl.anim = 'caught'; dealt(); apart(p); nabbed = { p: p, t: 2.4, thief: r };
       if (r) { left = rogues.catch(r); WP.sound.play('got'); if (job.tip && job.tip.who === p) job.tip = null; if (!left) { end('won', 2, { anim: 'reach', two: true, yaw: Math.atan2(p.x - pos.x, p.z - pos.z) }); hud(); return; } forget(); toast('Got one. The other is still in here.'); }
       else { toast(job.known.indexOf(p.id) >= 0 ? 'That was a visitor! Many wear the same. See them do it first.' : p.tube ? 'That was a visitor! Plenty of them carry a tube.' : 'That was a visitor!', true); WP.sound.play('oops'); crowd.panic(p.x, p.z, 15, p); rogues.scare(p.x, p.z, 15); }
       hud(); if (job.arrests < 1) end('lost', 2.2);
@@ -589,7 +591,7 @@
 
     // ------------------------------------------------------------------ one step
     job.step = function (dt) {
-      if (dt <= 0) return; flight(dt); if (WP.locker) WP.locker.step(dt); if (net) { job.time = net.time(); net.step(dt); if (!net) return; } kennels(dt); drying(job.state === 'on' ? dt : 0);
+      if (dt <= 0) return; glides = glides.filter(function (g) { var k = Math.min(1 - Math.exp(-dt * 13), 1.9 * dt / (Math.sqrt(g.x * g.x + g.z * g.z) + 1e-6)), x = g.x * k, z = g.z * k; g.q.x += x; g.q.z += z; g.x -= x; g.z -= z; return Math.abs(g.x) + Math.abs(g.z) > 0.004; }); flight(dt); if (WP.locker) WP.locker.step(dt); if (net) { job.time = net.time(); net.step(dt); if (!net) return; } kennels(dt); drying(job.state === 'on' ? dt : 0);
       if (net && job.state === 'on') {
         if (side === 'guard') { collar(dt); listen(); settle(null, dt); } else { hands(dt); halos.forEach(function (m, i) { m.material.opacity = 0.62 + 0.3 * Math.sin(job.time * 3); m.visible = job.wanted[i].step < 3 && world.seen(job.wanted[i].p); }); }
       } else if (job.state === 'on' && side === 'guard') { job.time += dt; if (first) early(); collar(dt); listen(); spotting(); if (job.state === 'on') { rogues.step(dt); guards.forEach(function (g) { if (g.mode === 'search') search(g, dt); else if (g.mode === 'help') helping(g, dt); }); if (book && job.state === 'on') book.step(dt); if (job.state === 'on' && rules.shuts && job.time >= rules.shuts) { WP.sound.play('lost'); end('shut', 1.4); } } crowd.gawp(null); }

@@ -1057,6 +1057,13 @@
     p.footL[0] += 0.62; p.footR[0] += 0.62; p.spine[0] = -0.06; p.neck[0] = -0.2; p.head[0] = -0.3; p.head[1] = -0.08;
     p.post = 0.2; p.browY = 0.4; p.smile = 0.05;
   };
+  ANIM.arrest = function (p, t, g, f) {               // a guard has somebody: a step in, one hand out to their collar with a tug, the other fist on the hip
+    stand(p, t, g, f, 0.15);
+    var a = f.life - f.since, k = smooth(a / 0.2), u = clamp((a - 0.18) / 0.34, 0, 1), tug = Math.sin(u * PI) * (1 - 0.3 * u);
+    p.spine[0] = 0.17 * k - 0.12 * tug; p.chest[1] = 0.3 * k - 0.16 * tug; p.head[1] = -0.24 * k; p.head[0] = -0.08 + 0.1 * tug; p.browA = 0.3; p.browY = -0.2; p.eye = 0.9; p.smile = -0.3; p.post = 0.3;
+    if (f.m.belly) { at(p, f, 'R', 0.07, 0.9 + 0.03 * tug, lerp(0.3, 0.6, k) - 0.1 * tug, 1, [1, -0.7, 0]); at(p, f, 'L', 0.385, 0.6, 0.1, 1, [1, 0.25, -0.5]); return; }
+    arm(p, 'R', -1.5 * k, 0, 0.02, 0.2 + 0.5 * tug); arm(p, 'L', 0.2, -1.55, 0.72, 1.7);
+  };
   ANIM.kneel = function (p, t, g, f) {                // down on one knee, working on the floor
     var m = f.m, w = Math.sin(t * 5), c = Math.cos(t * 5);
     if (m.belly) {                                    // one knee down, the other foot flat in front
@@ -1273,7 +1280,7 @@
     for (var i = 0; i < POSED.length; i++) this.qFrom[i].copy(this.q[i]);
     var self = this; SCAL.forEach(function (k) { self.sFrom[k] = self.s[k]; }); this.hipsFrom = this.hipsAt;
     for (i = 0; i < 2; i++) for (var n in this.ft[i]) this.ftFrom[i][n] = this.ft[i][n];
-    this.anim = name; this.fade = fade === undefined ? 0.3 : fade; this.fadeT = 0;
+    this.anim = name; this.since = this.life; this.fade = fade === undefined ? 0.3 : fade; this.fadeT = 0;
     return this;
   };
   // two bones to a point: turns the shoulder and the elbow so the wrist lands where hand() asked (or as near as the arm is long)
@@ -1308,10 +1315,11 @@
       t = d.a - w[i][2]; t -= TAU * Math.round(t / TAU); e = Math.sqrt((d.x - w[i][0]) * (d.x - w[i][0]) + (d.z - w[i][1]) * (d.z - w[i][1])); if (e > 0.75) { d.x = w[i][0]; d.z = w[i][1]; d.a = w[i][2]; d.k = 1; e = t = 0; }
       d.turn = t; if (d.k < 1) busy = true; e = e / 0.11 + Math.abs(t) / 0.42; if (e > most) { most = e; far = i; }
     }
-    if (!busy && most > (this.down[far].new ? 0.3 : 1)) { d = this.down[far]; d.new = 0; d.k = 0; d.x0 = d.x; d.z0 = d.z; d.t0 = d.turn; d.hurry = clamp(most * 0.7, 1, 1.9); }
+    if (!busy && most > (this.down[far].new ? 0.3 : 1)) { d = this.down[far]; d.new = 0; d.k = 0; d.x0 = d.x; d.z0 = d.z; d.t0 = d.turn; d.hurry = 1; }
     for (i = 0; i < 2; i++) {
       q = p[i ? 'ftR' : 'ftL']; d = this.down[i]; e = 0;
-      if (d.k < 1) { d.k = Math.min(1, d.k + dt / 0.3 * d.hurry); t = smooth(d.k); d.x = lerp(d.x0, w[i][0], t); d.z = lerp(d.z0, w[i][1], t); d.a = w[i][2] + d.t0 * (1 - t); e = Math.sin(PI * d.k); }
+      // (the further behind the feet are, the quicker the step, while it is under way too: somebody stepping in quickly went down into the splits)
+      if (d.k < 1) { d.hurry = Math.max(d.hurry, clamp(most * 0.8, 1, 4)); d.k = Math.min(1, d.k + dt / 0.3 * d.hurry); t = smooth(d.k); d.x = lerp(d.x0, w[i][0], t); d.z = lerp(d.z0, w[i][1], t); d.a = w[i][2] + d.t0 * (1 - t); e = Math.sin(PI * d.k); }
       t = d.a - A; t -= TAU * Math.round(t / TAU); q.x = (d.x - X) * c - (d.z - Z) * sn; q.z = (d.x - X) * sn + (d.z - Z) * c; q.yaw = clamp(t, -1.3, 1.3); q.y += 0.05 * e; q.pitch -= 0.3 * e * (1 - d.k); p.high -= 0.008 * e;
     }
   };
