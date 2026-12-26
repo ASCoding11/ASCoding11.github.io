@@ -152,6 +152,9 @@ from which side (`fromWhere` in mp.js, from the shooter's last known place). Aft
 (the room's own Start, straight from the scores). Tests: `versus-record.js`, `versus-scope.js` and `versus-ease.js`
 (the small things round a match), beside the other `versus-*.js` in `ironveil/tests/`. Your own side wears pale blue
 bands (`mark()` here; Frontline's squad has its own).
+On a computer (1000 px wide or more) a name in the room, in the Tab table and on the last screen is never cut for the
+rank beside it: the boxes are wider there, and a rank that still doesn't fit is left out whole, never as "Private
+First C..." (its badge stays). Test: `versus-names.js`.
 
 **Strongpoints (December 2026; `ironveil/js/hold.js`, numbers in `MO.TUNE.hold`):** the second kind of match, on the
 same two maps; the host picks it in the room (`#mp-mode`, remembered in `localStorage` `ironveil:mpmode`), and Team
