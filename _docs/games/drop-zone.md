@@ -239,7 +239,7 @@ lobby together and left few to meet); Zone Wars bots fight the nearest one they 
 the nearest enemy in sight whichever way they face, and then the team, loot or the way over. That was measured over 1,000
 Trios matches and 96 Box Fights series each way: with the new choices 15% more bots died in the storm in Trios, and Box
 Fights rounds ran a quarter longer with 11% fewer knock-outs for the person. In Zone Wars the person wins more often than
-before (about 23% of series, from 11%); in Solo the results barely move. Measure whole matches again before changing any of it.
+before (about 28% of series, from 11%); in Solo a little more (19%, from 16%). Measure whole matches again before changing any of it.
 
 **Hits:** the shooter's browser decides what its shots hit (`resolveShot`) and lists hits in the shot event; the
 victim's browser applies them only after a sanity check (`acceptHit`: a real weapon, no more than one shot of it can
