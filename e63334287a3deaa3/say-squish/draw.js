@@ -58,12 +58,30 @@
     c.strokeStyle = L.d; c.globalAlpha = 0.55; c.beginPath(); c.moveTo(-w, top); c.lineTo(w, top); c.stroke(); c.globalAlpha = 1;
     if (L.p === 'bowtie' || L.p === 'vest') { c.fillStyle = L.p === 'vest' ? '#e2557c' : L.q; c.strokeStyle = L.d; c.beginPath(); c.moveTo(0, top + u * 0.03); c.lineTo(-u * 0.13, top - u * 0.045); c.lineTo(-u * 0.13, top + u * 0.105); c.closePath(); c.moveTo(0, top + u * 0.03); c.lineTo(u * 0.13, top - u * 0.045); c.lineTo(u * 0.13, top + u * 0.105); c.closePath(); c.fill(); c.stroke(); }
   }
+  function facet(c, col, p) { c.fillStyle = col; c.beginPath(); for (var i = 0; i < p.length; i += 2) c.lineTo(p[i], p[i + 1]); c.closePath(); c.fill(); }
+  // The two wedding families' hats, sitting on (0, 0). Drawn on heads and in the badge that says who is winning.
+  function lid(c, k, w, u) {
+    var i, j, x, y;
+    if (k === 'topper') {
+      facet(c, '#2a3152', [-w * 0.4, 0, -w * 0.46, -u * 0.25, w * 0.46, -u * 0.25, w * 0.4, 0]);
+      facet(c, '#7fa2ea', [-w * 0.41, -u * 0.03, -w * 0.425, -u * 0.1, w * 0.425, -u * 0.1, w * 0.41, -u * 0.03]);
+      c.fillStyle = '#2a3152'; ell(c, 0, 0, w * 0.72, u * 0.05); c.fill(); return;
+    }
+    c.fillStyle = '#fff3d9'; ell(c, 0, -u * 0.03, w * 0.46, u * 0.15); c.fill();
+    c.fillStyle = '#f49ab8'; ell(c, 0, u * 0.01, w * 0.86, u * 0.055); c.fill();
+    for (i = -1; i < 2; i++) {
+      x = i * w * 0.36; y = -u * (i ? 0.055 : 0.1);
+      c.fillStyle = i ? '#fff' : '#ff5f8a'; for (j = 0; j < 5; j++) { ell(c, x + Math.cos(j * TAU / 5) * u * 0.045, y + Math.sin(j * TAU / 5) * u * 0.045, u * 0.036, u * 0.036); c.fill(); }
+      c.fillStyle = '#ffcf3f'; ell(c, x, y, u * 0.03, u * 0.03); c.fill();
+    }
+  }
   function hat(c, L, w, h, u, t, m) {
     c.save(); if (G.SQMove.HATS[L.h]) { c.translate(0, -h - m.lift * u); c.rotate(m.lean * 0.45 + m.lift * 0.35); } else { c.translate(0, -h + u * 0.06); c.rotate(m.lean); c.scale(1, m.tall); c.translate(0, -u * 0.06); } c.lineWidth = Math.max(1.4, u * 0.035); c.strokeStyle = L.d; c.lineJoin = c.lineCap = 'round'; var i, k = Math.sin(t * 5) * 0.06;
     if (L.h === 'tuft') { c.fillStyle = L.d; for (i = -1; i <= 1; i++) { c.save(); c.rotate(i * 0.42 + k); ell(c, i * u * 0.05, -u * 0.09, u * 0.055, u * 0.15); c.fill(); c.restore(); } }
     else if (L.h === 'bow') { c.fillStyle = '#e2557c'; c.rotate(0.16); c.translate(u * 0.12, 0); c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(-u * 0.24, -u * 0.22, -u * 0.22, u * 0.06); c.closePath(); c.moveTo(0, 0); c.quadraticCurveTo(u * 0.24, -u * 0.22, u * 0.22, u * 0.06); c.closePath(); c.fill(); c.stroke(); ell(c, 0, 0, u * 0.055, u * 0.055); c.fill(); c.stroke(); }
     else if (L.h === 'sprout') { c.strokeStyle = L.d; c.beginPath(); c.moveTo(0, u * 0.02); c.lineTo(0, -u * 0.13); c.stroke(); c.fillStyle = L.l; c.save(); c.translate(0, -u * 0.13); for (i = -1; i < 2; i += 2) { c.save(); c.rotate(i * (0.95 + k)); ell(c, 0, -u * 0.11, u * 0.06, u * 0.12); c.fill(); c.stroke(); c.restore(); } c.restore(); }
     else if (L.h === 'buns') { c.fillStyle = L.d; for (i = -1; i < 2; i += 2) { ell(c, i * w * 0.52, u * 0.0, u * 0.13, u * 0.12); c.fill(); } }
+    else if (L.h === 'topper' || L.h === 'bonnet') lid(c, L.h, w, u);
     else if (L.h === 'beanie') { c.fillStyle = '#2f9e8f'; c.beginPath(); c.moveTo(-w * 0.66, u * 0.1); c.quadraticCurveTo(-w * 0.6, -u * 0.2, 0, -u * 0.2); c.quadraticCurveTo(w * 0.6, -u * 0.2, w * 0.66, u * 0.1); c.closePath(); c.fill(); c.stroke(); c.fillStyle = C.paper; rr(c, -w * 0.72, u * 0.04, w * 1.44, u * 0.11, u * 0.05); c.fill(); c.stroke(); ell(c, 0, -u * 0.22, u * 0.075, u * 0.075); c.fill(); c.stroke(); }
     else if (L.h === 'quiff') { c.fillStyle = L.d; c.beginPath(); c.moveTo(-w * 0.42, u * 0.05); c.quadraticCurveTo(-w * 0.4, -u * 0.26, u * 0.12, -u * 0.24); c.quadraticCurveTo(w * 0.62, -u * 0.18, w * 0.3, u * 0.04); c.quadraticCurveTo(w * 0.1, -u * 0.06, -w * 0.42, u * 0.05); c.fill(); }
     else if (L.h === 'crown') { c.fillStyle = C.star; c.beginPath(); c.moveTo(-u * 0.2, u * 0.05); c.lineTo(-u * 0.24, -u * 0.17); c.lineTo(-u * 0.1, -u * 0.06); c.lineTo(0, -u * 0.22); c.lineTo(u * 0.1, -u * 0.06); c.lineTo(u * 0.24, -u * 0.17); c.lineTo(u * 0.2, u * 0.05); c.closePath(); c.fill(); c.stroke(); }
@@ -324,7 +342,8 @@
   // what everybody is up to in the rounds that keep three bits for each of them, for the drawing only. Works on a live round and on a photo
   function poses(V) {
     var k = V.kind, ps = V.ps; function bit(i) { return V.bits > 0 ? V.bits >> 3 * i & 7 : 0; } ps.forEach(function (p) { p.tray = p.sat = p.under = p.tops = p.pie = p.last = false; p.team = p.mate = -1; p.cream = 0; }); if (!SQ.BITS[k]) return;
-    ps.forEach(function (p, i) { var v = bit(i); if (k === 'ball') { p.team = V.bits > 0 ? v & 1 : -1; p.last = !!(v & 2); return; } if (k === 'scarf') { p.mate = v; return; } if (k === 'pie' && !p.off) { p.cream = v >> 1; p.pie = !!(v & 1) && !(p.down > 0); return; } if (p.off || p.down > 0) return; if (k === 'cake') p.tray = !!(v & 1); else if (k === 'stools') p.sat = !!v && !p.air; else if (v && !p.air) { p.tops = true; ps.forEach(function (q, j) { if (j !== i && bit(j) === v - 1 && !q.air && !q.off && Math.hypot(q.x - p.x, q.z - p.z) < 0.7 && Math.abs(p.y - q.y - SQ.HEAD) < 0.5) q.under = true; }); } });
+    ps.forEach(function (p, i) { var v = bit(i); if (k === 'wedding') { p.team = V.bits > 0 ? v & 1 : -1; return; }
+      if (k === 'ball') { p.team = V.bits > 0 ? v & 1 : -1; p.last = !!(v & 2); return; } if (k === 'scarf') { p.mate = v; return; } if (k === 'pie' && !p.off) { p.cream = v >> 1; p.pie = !!(v & 1) && !(p.down > 0); return; } if (p.off || p.down > 0) return; if (k === 'cake') p.tray = !!(v & 1); else if (k === 'stools') p.sat = !!v && !p.air; else if (v && !p.air) { p.tops = true; ps.forEach(function (q, j) { if (j !== i && bit(j) === v - 1 && !q.air && !q.off && Math.hypot(q.x - p.x, q.z - p.z) < 0.7 && Math.abs(p.y - q.y - SQ.HEAD) < 0.5) q.under = true; }); } });
   }
 
   // the phone on its stick
@@ -339,6 +358,7 @@
     ducks: { a: '#cfeaf0', b: '#9fd0c4', c: '#5f9a58', paint: 'pond', f: ['#6fae5c', '#8cc46d', '#a9d784'], l: 'rgba(40,90,40,.13)' },
     seesaw: { a: '#e3f5fc', b: '#c3e6f7', c: '#8fc6e8', tall: 4.4, paint: 'park', f: ['#8fc47a', '#a3d08a', '#8abf70'], l: 'rgba(40,80,20,.14)' },
     sneeze: { a: '#f7e7bd', b: '#dfeab2', c: '#7a8f4e', paint: 'flowershow', f: ['#a9c97a', '#b7d489', '#9dbf6e'], l: 'rgba(50,75,20,.16)' },
+    wedding: { a: '#a9dcf0', b: '#e6f5ec', c: '#6f9c78', paint: 'church', f: ['#9fd08a', '#abd996', '#94c67e'], l: 'rgba(30,80,30,.14)' },
     fans: { a: '#8a83b8', b: '#b79cc0', c: '#5a5480', paint: 'stagedoor', f: ['#a7a2bd', '#b5b0c9', '#9a95b2'], l: 'rgba(40,25,80,.16)' },
     class: { a: C.slateL, b: C.slate, c: C.slateD }, hide: { a: '#8fc3a4', b: '#4c8a72', c: '#2b5a50' }, orders: { a: '#b79fd6', b: '#7a62a8', c: '#4a3a74' },
     selfie: { a: '#ffe2ab', b: '#ffb98a', c: '#e98a86', paint: 'sea' }, ice: { a: '#dff3fb', b: '#a9d3ea', c: '#7aa9cf', paint: 'snow', f: ['#8fbcd8', '#c4e3f1', '#eaf8fd'], l: 'rgba(80,130,170,.22)' }, moon: { a: '#3a3f78', b: '#262a5a', c: '#181a3d', paint: 'space', f: ['#8d8aa0', '#b9b6c8', '#d8d5e2'], l: 'rgba(60,55,90,.12)' }
@@ -378,6 +398,17 @@
       g.fillStyle = '#4d4470'; rr(g, x - U * 0.3, y + h - U * 2.86, U * 0.6, U * 0.17, U * 0.08); g.fill(); g.fillStyle = '#ffeeb0'; ell(g, x, y + h - U * 2.66, U * 0.17, U * 0.1); g.fill();
       [[-1.75, '#e8b04a', '#7a4b8f'], [1.75, '#6fb0b8', '#d8607a'], [-3.1, '#d98aa2', '#f3e3b0'], [3.1, '#b8c46e', '#5b5a92']].forEach(function (q, n) { a = x + q[0] * U; b = y + h - U * 1.25; g.save(); g.translate(a, b); g.rotate((rnd() - 0.5) * 0.09); g.fillStyle = '#f4ecdc'; g.fillRect(-U * 0.5, -U * 0.72, U, U * 1.36); g.fillStyle = q[1]; g.fillRect(-U * 0.44, -U * 0.66, U * 0.88, U * 0.94); g.fillStyle = q[2]; if (n % 2) { star(g, 0, -U * 0.2, U * 0.33, 0.2); g.fill(); } else { ell(g, 0, -U * 0.1, U * 0.27, U * 0.34); g.fill(); ell(g, 0, -U * 0.46, U * 0.16, U * 0.1); g.fill(); } g.fillStyle = 'rgba(60,40,90,.55)'; g.fillRect(-U * 0.36, U * 0.36, U * 0.72, U * 0.08); g.fillRect(-U * 0.26, U * 0.49, U * 0.52, U * 0.06); g.restore(); });
       g.strokeStyle = 'rgba(50,35,80,.6)'; g.lineWidth = U * 0.03; b = y + h - U * 3.25; for (i = -4; i < 4; i++) { a = x + i * U * 1.3; g.beginPath(); g.moveTo(a, b); g.quadraticCurveTo(a + U * 0.65, b + U * 0.42, a + U * 1.3, b); g.stroke(); for (j = 1; j < 5; j++) { var u = j / 5; g.fillStyle = ['#ffe9a0', '#ffc4a8', '#fff6d8'][(i + 8 + j) % 3]; ell(g, a + u * U * 1.3, b + 2 * u * (1 - u) * U * 0.42 + U * 0.07, U * 0.055, U * 0.075); g.fill(); } }
+    }
+    else if (k === 'church') {
+      g.fillStyle = '#bfe2bf'; ell(g, x - w * 0.34, y + h * 1.04, w * 0.42, h * 0.34); g.fill(); g.fillStyle = '#add6ae'; ell(g, x + w * 0.36, y + h * 1.06, w * 0.46, h * 0.42); g.fill();
+      a = x - w * 0.31; b = y + h;
+      g.fillStyle = '#fbf6e8'; g.fillRect(a - U * 0.2, b - U * 1.1, U * 1.5, U * 1.1); g.fillStyle = '#f1e9d6'; g.fillRect(a - U * 0.75, b - U * 1.7, U * 0.62, U * 1.7);
+      facet(g, '#d98a72', [a - U * 0.14, b - U * 1.08, a + U * 0.06, b - U * 1.6, a + U * 1.2, b - U * 1.6, a + U * 1.42, b - U * 1.08]); facet(g, '#c9775f', [a - U * 0.84, b - U * 1.68, a - U * 0.44, b - U * 2.5, a - U * 0.04, b - U * 1.68]);
+      g.fillStyle = '#9cc3d6'; for (i = 0; i < 3; i++) { rr(g, a + U * (0.05 + i * 0.42), b - U * 0.82, U * 0.22, U * 0.46, U * 0.11); g.fill(); } g.fillStyle = '#a9714a'; rr(g, a - U * 0.6, b - U * 0.66, U * 0.32, U * 0.8, U * 0.16); g.fill();
+      g.strokeStyle = '#fff'; g.lineWidth = U * 0.03; for (j = 0; j < 2; j++) { g.beginPath(); g.moveTo(x + (j - 1) * w * 0.5, y + h * 0.12); g.quadraticCurveTo(x + (j - 0.5) * w * 0.5, y + h * 0.34, x + j * w * 0.5, y + h * 0.12); g.stroke(); }
+      for (i = 0; i < 28; i++) { a = (i % 14 + 0.5) / 14; j = x + (i < 14 ? a - 1 : a) * w * 0.5; b = y + h * (0.12 + 0.44 * a * (1 - a)); facet(g, ['#ff8fae', '#fff', '#8fb4f2', '#ffd76a'][i % 4], [j - U * 0.09, b, j + U * 0.09, b, j, b + U * 0.2]); }
+      b = y + h; g.strokeStyle = '#fff'; g.lineWidth = U * 0.1; g.beginPath(); g.moveTo(x - U * 1.2, b); g.lineTo(x - U * 1.2, b - U * 1.35); g.arc(x, b - U * 1.35, U * 1.2, Math.PI, TAU); g.lineTo(x + U * 1.2, b); g.stroke();
+      for (i = 0; i <= 44; i++) { a = i / 44; j = a < 0.2 ? [-1.2, -a / 0.2 * 1.35] : a > 0.8 ? [1.2, -(1 - a) / 0.2 * 1.35] : [-Math.cos((a - 0.2) / 0.6 * Math.PI) * 1.2, -1.35 - Math.sin((a - 0.2) / 0.6 * Math.PI) * 1.2]; g.fillStyle = i % 3 ? ['#6fae6c', '#82bd78'][i % 2] : ['#ff8fae', '#fff', '#ffd76a'][(i / 3) % 3]; ell(g, x + (j[0] + (rnd() - 0.5) * 0.14) * U, b + (j[1] + (rnd() - 0.5) * 0.1) * U, U * (0.09 + rnd() * 0.05), U * (0.09 + rnd() * 0.05)); g.fill(); }
     }
     else if (k === 'pond') {
       // the park pond: far trees, a strip of water with lily pads, reeds along the near bank
@@ -482,8 +513,19 @@
 
   // the part of the floor an order talks about
   // the beach ball round: the left team is in dots on a dotted towel, the right team in stripes on a striped one, so nobody has to go by colour
+  var SUIT = [{ s: '#4a63a8', p: 'tie', q: '#fff1d6', h: 'topper' }, { s: '#f49ab8', p: 'dots', q: '#fff6e8', h: 'bonnet' }];
+  // Who is winning the wedding photo: that family's hat on a round badge, or a heart when nobody is.
+  function crest(c, x, y, r, fam, won) {
+    c.save(); c.translate(x, y);
+    c.fillStyle = C.ink; ell(c, 0, 0, r * 1.13, r * 1.13); c.fill();
+    c.fillStyle = fam < 0 ? C.paper : fam ? '#ffe3ec' : '#dbe5ff'; ell(c, 0, 0, r, r); c.fill();
+    if (fam < 0) heart(c, 0, 0, r * 0.5, true); else { c.translate(0, r * 0.32); lid(c, SUIT[fam].h, r * 0.95, r * 2.5); c.translate(0, -r * 0.32); }
+    if (won && fam >= 0) { c.fillStyle = C.ink; star(c, r * 0.8, r * 0.75, r * 0.6, 0); c.fill(); c.fillStyle = C.star; star(c, r * 0.8, r * 0.75, r * 0.42, 0); c.fill(); }
+    c.restore();
+  }
+  function wins(pic) { return pic.kind !== 'wedding' ? -1 : (pic.rows || []).reduce(function (w, r) { return r && r.pts >= 100 ? r.by : w; }, -1); }
   var KIT = [{ s: '#3f7fd0', p: 'dots', q: '#fff1d6' }, { s: '#f08a2c', p: 'stripe', q: '#fff1d6' }], kits = {}, TOWEL = ['#6fa3dd', '#f5a75c'];
-  function look(V, i) { var l = V.looks[i] % LOOKS.length, t = V.ps[i].team, k = l * 2 + t; return t >= 0 ? kits[k] || (kits[k] = Object.assign({}, LOOKS[l], KIT[t])) : LOOKS[l]; }
+  function look(V, i) { var l = V.looks[i] % LOOKS.length, t = V.ps[i].team, wed = V.kind === 'wedding', k = l * 2 + t + (wed ? 100 : 0); return t >= 0 ? kits[k] || (kits[k] = Object.assign({}, LOOKS[l], (wed ? SUIT : KIT)[t])) : LOOKS[l]; }
   function patch(c, X, Y, a, b, n, f) { [[a, n], [b, n], [b, f], [a, f]].forEach(function (q, i) { var p = SQ.project(q[0], 0, q[1]); if (i) c.lineTo(X(p.x), Y(p.y)); else c.moveTo(X(p.x), Y(p.y)); }); c.closePath(); }
   function towels(c, V, X, Y, U, t) {
     var m = SQ.middle({ n: V.ps.length, hold: V.bits }), D = SQ.DEEP, b = V.props && V.props[0], bad = b && b.k === 7 ? (b.x > m ? 1 : 0) : -1, i, j, k, p, n = 0.1, f = D - 0.12;
@@ -596,6 +638,7 @@
     });
     if (wind) gusts(c, V, X, Y, U, o.t, wind, 1);
     if (V.photo && V.kind === 'ball') verdict(c, V, X, Y, U, o.W, o.H);
+    if (V.photo && V.kind === 'wedding') crest(c, Math.min(o.W, o.H) * 0.11, o.H - Math.min(o.W, o.H) * 0.11, Math.min(o.W, o.H) * 0.08, V.win, true);
     if (V.photo && V.kind === 'sneeze') V.ps.forEach(function (p) { if (p.tick === 2 && !p.off) { var n = SQ.outline(p); spray(c, X(n.x), Y(n.y) - U * 0.1, U * 1.55, 0.3); } });
     // evidence: whoever Grandma caught is ringed on the photo
     V.ps.forEach(function (p) { if (!V.photo || !p.shock || p.off) return; q = SQ.outline(p); c.lineCap = 'round'; for (var i = 0; i < 2; i++) { c.strokeStyle = i ? C.star : C.ink; c.lineWidth = U * (i ? 0.075 : 0.15); c.beginPath(); c.ellipse(X(q.x), Y(q.y), (q.w + 0.3 * q.s) * U, (q.h + 0.24 * q.s) * U, -0.08, -1.2, TAU - 0.95); c.stroke(); } });
@@ -607,7 +650,7 @@
   // a photo: just what was inside the frame, on its own canvas
   function photo(pic, looks, w) {
     var c = document.createElement('canvas'), f = pic.frame, U = w / f.w, h = Math.round(f.h * U); c.width = w; c.height = h; var ps = pic.at.map(function (p, i) { var q = {}; for (var k in p) q[k] = p[k]; q.i = i; q.still = true; q.red = pic.tw === 'dark'; var hs = pic.kind === 'sneeze' && pic.hold > 0 ? pic.hold >> 3 * i & 7 : 0; q.tick = !(hs & 1) || p.down > 0 || p.flat > 0 ? 0 : hs & 4 ? 3 : hs & 2 ? 2 : 0.95; q.got = pic.kind === 'fans' && !!pic.rows && !!pic.rows[i] && pic.rows[i].pts >= SQ.FANS.got; q.shock = pic.kind === 'cake' && !!pic.rows && !!pic.rows[i] && pic.rows[i].by === 99; return q; });
-    scene(c.getContext('2d'), { ps: ps, looks: looks, star: pic.star, half: pic.half, kind: pic.kind, tw: pic.tw, order: pic.order, props: pic.props, hold: pic.kind === 'selfie' ? pic.hold : -1, bits: SQ.BITS[pic.kind] ? pic.hold : 0, eye: 1, photo: true, shot: pic.s | 0 }, { x: f.x, y: h + (f.y - f.h / 2) * U, U: U, W: w, H: h, t: 0.3 + pic.frame.x }); var g = c.getContext('2d'), v = g.createRadialGradient(w / 2, h / 2, h * 0.3, w / 2, h / 2, w * 0.75); v.addColorStop(0, 'rgba(255,250,230,.12)'); v.addColorStop(1, 'rgba(43,33,64,.22)'); g.fillStyle = v; g.fillRect(0, 0, w, h); return c;
+    scene(c.getContext('2d'), { ps: ps, looks: looks, star: pic.star, half: pic.half, kind: pic.kind, tw: pic.tw, order: pic.order, props: pic.props, hold: pic.kind === 'selfie' ? pic.hold : -1, win: wins(pic), bits: SQ.BITS[pic.kind] ? pic.hold : 0, eye: 1, photo: true, shot: pic.s | 0 }, { x: f.x, y: h + (f.y - f.h / 2) * U, U: U, W: w, H: h, t: 0.3 + pic.frame.x }); var g = c.getContext('2d'), v = g.createRadialGradient(w / 2, h / 2, h * 0.3, w / 2, h / 2, w * 0.75); v.addColorStop(0, 'rgba(255,250,230,.12)'); v.addColorStop(1, 'rgba(43,33,64,.22)'); g.fillStyle = v; g.fillRect(0, 0, w, h); return c;
   }
   function portrait(c, L, x, y, U, mood, t) { var p = { x: 0, y: 0, z: 0, flat: 0, down: 0, smile: 1, i: 0, vx: 0, held: 0 }; for (var k in mood || {}) p[k] = mood[k]; var o = SQ.outline(p); person(c, typeof L === 'number' ? LOOKS[L % LOOKS.length] : L, p, o, x, y - o.y * U, U, t || 0); }
 
@@ -629,6 +672,7 @@
   EX.sneeze = [{ frame: { x: 0, y: 1.3, w: 4.6, h: 3.3 }, hold: 3 << 3 | 2 << 6, at: [at(-1.55, 0.9), at(0.75, 1), at(1.75, 1.9, { down: 0.75, side: 1, smile: 0 })] }, { frame: { x: 0, y: 1.3, w: 4.6, h: 3.3 }, hold: 2 | 3 << 3, at: [at(0.55, 0.8, { down: 0.75, side: 1, smile: 0 }), at(-0.75, 1), at(1.6, 1.7, { smile: 0.5 })] }];
   EX.seesaw = [{ frame: { x: 0, y: 4.6, w: 4.8, h: 2.9 }, props: [{ x: 0.9, z: 0, k: 10, down: 0 }, { x: -1.75, z: 1.42, k: 11, down: 0 }], at: [at(1.65, 1.9, { y: 2.85 }), at(0.75, 2.3, { y: 2.22 }), at(-0.8, 2, { y: 1.14, smile: 0 })] },
     { frame: { x: 0, y: 4.6, w: 4.8, h: 2.9 }, props: [{ x: -0.9, z: 0, k: 10, down: 0 }, { x: 1.75, z: 1.42, k: 11, down: 0 }], at: [at(1.0, 1.9, { y: 1.00, smile: 0 }), at(-0.75, 2.3, { y: 2.22 }), at(-1.65, 2, { y: 2.85 })] }];
+  EX.wedding = [{ frame: { x: 0, y: 1.3, w: 2.7, h: 2.7 }, hold: 64, rows: [{ pts: 100, by: 0 }], at: [at(-0.6, 1), at(0.55, 1.5, { smile: 0.6 }), at(1.8, 1.2, { smile: 0 })] }, { frame: { x: 0, y: 1.3, w: 2.7, h: 2.7 }, hold: 72, rows: [{ pts: 0, by: 0 }, { pts: 100, by: 1 }], at: [at(-1.8, 1, { smile: 0 }), at(-0.55, 1.4), at(0.6, 1)] }];
   EX.fans = [{ frame: { x: 0, y: 1.3, w: 4.9, h: 3.5 }, hold: 1 | 2 << 3, rows: [{ pts: 100 }], at: [at(-0.45, 1), at(0.6, 1.1, { smile: 0.5 }), at(-1.75, 2.2, { smile: 0 })] }, { frame: { x: 0, y: 1.3, w: 4.9, h: 3.5 }, hold: 1 | 2 << 3, at: [at(-1.35, 0.9), at(1.5, 1.6), at(0.35, 2.4, { smile: 0.4 })] }];
   function example(kind, tw, good, look, w) { var e = EX[kind][good ? 0 : 1], l = [look], i; for (i = 0; l.length < 3; i++) if (i !== look) l.push(i); return photo({ kind: kind, tw: tw, frame: e.frame, at: e.at, rows: e.rows, props: e.props || [], hold: e.hold == null ? -1 : e.hold, star: null, half: 2.2 }, l, w); }
 
@@ -650,5 +694,5 @@
     return sc;
   }
 
-  G.SQDraw = { poses: poses, C: C, LOOKS: LOOKS, scene: scene, photo: photo, portrait: portrait, person: person, example: example, podium: podium, handset: handset, star: star, spray: spray, heart: heart, rr: rr, ell: ell, clear: function () { rooms = []; } };
+  G.SQDraw = { poses: poses, C: C, LOOKS: LOOKS, scene: scene, photo: photo, portrait: portrait, person: person, example: example, podium: podium, handset: handset, star: star, spray: spray, crest: crest, heart: heart, rr: rr, ell: ell, clear: function () { rooms = []; } };
 })(window);

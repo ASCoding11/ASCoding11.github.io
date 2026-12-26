@@ -109,7 +109,7 @@ await test('loads every price from the shop\'s own code, touching nothing but it
   assert.equal(c.drops, Object.keys(CATALOG.DROPS).length);
   // The sandbox looked up nothing of the real page but these (each file checks for the others before they exist).
   const miss = await P(page, () => window.__pricing.miss);
-  assert.deepEqual(miss.filter(k => ['BACKROOM_CATALOG', 'BackRoomCaptains', 'BackRoomCosmetics', 'BackRoomWallet', 'TycoonShop'].indexOf(k) < 0), [], miss.join(', '));
+  assert.deepEqual(miss.filter(k => ['BACKROOM_CATALOG', 'BackRoomCaptains', 'BackRoomCosmetics', 'BackRoomLang', 'BackRoomWallet', 'TycoonShop'].indexOf(k) < 0), [], miss.join(', '));
   // Nothing was written to this browser's storage by the shop's code (the admin page keeps only its own keys).
   const ls = await P(page, () => Object.keys(localStorage));
   assert.deepEqual(ls.filter(k => !/^bra:/.test(k)), [], ls.join(', '));
