@@ -1,0 +1,15 @@
+{
+  "kind": "feature",
+  "title": "Check your ping, and see it while you play",
+  "tags": ["Ping"],
+  "items": [
+    "Press Check ping at the top of the Back Room to see how fast you reach our game server, and what the number means.",
+    "Switch on Show ping in games and it stays in a corner of the real-time online games while you play."
+  ],
+  "es": {
+    "Check your ping, and see it while you play": "Mide tu ping y míralo mientras juegas",
+    "Ping": "Ping",
+    "Press Check ping at the top of the Back Room to see how fast you reach our game server, and what the number means.": "Toca Medir ping arriba en el Back Room para ver qué tan rápido llegas a nuestro servidor de juegos y qué significa el número.",
+    "Switch on Show ping in games and it stays in a corner of the real-time online games while you play.": "Activa Mostrar ping en los juegos y queda en una esquina de los juegos en línea en tiempo real mientras juegas."
+  }
+}

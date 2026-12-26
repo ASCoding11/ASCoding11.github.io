@@ -26,6 +26,8 @@ worlds) must stay on Firebase. `colyseus.js` is the Colyseus browser library (MI
 **Off switch:** blank the `url` in `netrelay-config.js` and every game goes back to Firebase at once. **One game
 back to Firebase:** take its prefix out of `RELAY_PREFIXES` (for Rumble Karts, set `RELAY_RUMBLE_KARTS` to false).
 
+**Ping:** `netrelay-config.js` also loads `ping.js` on a game's page for players who switched on Show ping in games ([ping.md](ping.md)).
+
 **Moving another game over:** load the three files before its script, change its database line, add its prefix to
 `RELAY_PREFIXES` (`playingnow.js` reads `RELAY_ROOMS` too, so it counts players in relay rooms), and test with two
 browser windows in the same room. Games on the relay can send positions more often than on Firebase, since relay
