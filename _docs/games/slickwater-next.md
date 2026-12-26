@@ -22,6 +22,9 @@ city, versions to raise, traps) and `slickwater.md` (the game, its owners' rules
 - **Try again and Continue** give both thieves back what they had at the checkpoint (`cp.two`), and nobody is left standing there. `tests/pockets-check.js`.
 - **Nobody talks behind a black screen** while a room is still loading (`K.black` in `js/story/kit.js`).
 - **The far crowd** broke and was switched off for good when somebody pressed New game while it was still being prepared (`H.seen` in `js/through.js`).
+- **Streets are full when you arrive.** When a game began, after Try again or a job from the list, people and cars were put round the place you came *from*: Times Square at night had 4 people in front of you, now 48 to 66. The new
+  place is the centre before anything starts (`begin` in `js/main.js`), and `Peds.arrive` and `Traffic.arrive` fill it while the picture is dark. `tests/arrive-check.js`.
+- **The title of a job** goes under the goal's plate and not over the map in low windows (`under` in `js/hud.js`, `tests/title-check.js`). **Guards** have a heavier walk of their own.
 - **Slow Tail:** parked right on the mark, the van could stop just out of earshot and the meter never began.
 - **The site's own play test** (`_tests/games/slickwater.mjs`, `node _tests/run.mjs slickwater`) is written for this version. The one on `main` is for the first version and breaks once this goes in, so both go in together.
 
