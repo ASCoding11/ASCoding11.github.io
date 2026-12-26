@@ -498,7 +498,11 @@ man is still in its casemate. If they see you before the guns go, the alarm soun
 the west end of the bank or in at the gallery's doors; the first gun to go wakes the whole battery anyway
 (`M.alarm`), and after each gun more men come down the gallery from both doors. The last gun, whichever you
 left for last, is guarded: three men come in at its end of the gallery when you are within 24 m of it (`st.guard`, 25 December 2026;
-test: `tests/pauses.js`), where there used to be nobody at all. With the fourth, men come up the
+test: `tests/pauses.js`), where there used to be nobody at all. The men a gun brings do not wait for the bang:
+from the second gun on they set off while its charge burns (14 s), once nobody has been on you for 2 s (`burn` and `st.sent`, `next` in
+`js/maps/battery.js`, 26 December 2026), and are not sent again when it goes up; two men come during the last gun's fuse. That took the
+longest stretch with nobody to fight from about 35 s a gun to about 16 (same test). The first gun still brings them with its bang: until then
+they may not know you are there. With the fourth, men come up the
 road and out of the trench line's east end, and there is a man on the post's roof (`perch`). Up the stair, and fire
 the red flare from its box on the roof (`flareBox`: an `instant` target 4.5 m up, `y0`, whose `foot` is the walkable
 spot at the foot of the stair, which `__mo.reach()` checks instead of a spot round the target). The flare climbs

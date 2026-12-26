@@ -310,7 +310,7 @@
     const i = L.posts.findIndex((p) => p.k === s.kind && Math.abs(p.x - s.post.x) < 0.01 && Math.abs(p.z - s.post.z) < 0.01); if (i >= 0 && !isDead(st, i)) st.dead = (st.dead ? st.dead + ',' : '') + i; });
 
   /* ---- the script ---- */
-  let shells = [], fireT = 0, gunI = 0, dipT = 0, dustT = 0, salvoT = 0, flare = null, hemi = null, hemiC = null, hemiG = null, RED = null, godByMe = false;      // not part of the saved state
+  let shells = [], fireT = 0, gunI = 0, dipT = 0, dustT = 0, salvoT = 0, flare = null, hemi = null, hemiC = null, hemiG = null, RED = null, godByMe = false, burn = 0;      // not part of the saved state
   /* the flare's red light over everything: the sky's fill light is tinted towards red (k from 0 to 1) */
   function tint(k) { const H = MO.sky.hemi; if (!H) return; if (!RED) RED = [new THREE.Color(0.85, 0.22, 0.17), new THREE.Color(0.45, 0.1, 0.08)];
     if (H !== hemi) { hemi = H; hemiC = H.color.clone(); hemiG = H.groundColor.clone(); } H.color.copy(hemiC).lerp(RED[0], k); H.groundColor.copy(hemiG).lerp(RED[1], k); }
@@ -359,6 +359,7 @@
     if (!q) return; const way = MO.phys.path(q.x, q.z, STAIR[0][0], STAIR[0][1]); if (!way) { st.upT = 1; return; }
     q.climb = true; q.perch = OP.top; q.nade = 0; q.cover = null; q.path = way.concat(STAIR.map((a) => ({ x: a[0], z: a[1] }))); q.pi = 0; }
   /* the flare is up: hold the roof while the ships find the range */
+  const next = (n) => MO.enemies.wave(n + 1, n > 1 ? 2 : 1, [G_GW, G_GE]);      // the men who come down the gallery for the nth gun
   function hold(M, st) {
     st.phase = 'hold'; st.holdT = 0; st.ca = 0; salvoT = 8;
     M.say(WHO, 'Flare is up! Now hold that roof. The ships need a minute to find the range.', 4.5);
@@ -522,7 +523,7 @@
       for (const q of MO.props.lights) if (q.i0) q.i = q.i0;
       for (const t of L.targets) if (t.kick) { t.kick = 0; if (!t.destroyed) t.k.barrel.position.z = PIV; }
       if (godByMe) { P.god = false; godByMe = false; }
-      st.phase = PH[i]; st.go = 0; st.guard = 0;
+      st.phase = PH[i]; st.go = 0; st.guard = 0; st.sent = 0; burn = 0;
       for (const n of L.mg) n.s = null; gunners();
       // Hale and Marsh are with you the whole way (on the post's roof, they wait at the foot of its stair)
       const spot = (k) => { if (P.pos.y > 2) return [72.4 - k * 1.4, 18.9];
@@ -537,7 +538,7 @@
       if (t.id === 'F') { flare = { x: t.x, y: OP.top + 1.2, z: t.z, vy: 34, t: 0, sm: 0 }; MO.audio.play('shot', { x: t.x, y: OP.top + 1.2, z: t.z, vol: 0.7, pitch: 0.55 }); hold(M, st); return; }
       EN.shout(t.x, t.z, 60, P.pos.x, P.pos.z);
       if (!st.alarm) { st.alarm = true; M.alarm(t); } else MO.audio.play('objective', { vol: 0.7, delay: 1.2 });
-      if (M.done < 4) { st.phase = 'guns'; EN.wave(M.done + 1, M.done > 1 ? 2 : 1, [G_GW, G_GE]);
+      if (M.done < 4) { st.phase = 'guns'; if (st.sent !== M.done) next(M.done);
         M.say(WHO, ['One. They will come down the gallery at us from both ends now.', 'Two. Keep going east.', 'Three down, one to go.'][M.done - 1], 3.5); }
       else { st.phase = 'point'; EN.queue.length = 0; standDown(['out', 'tw', 'cp', 'gal', 'cas'], 45, false); spawnPart(st, 'te'); spawnPart(st, 'pt'); EN.shout(t.x, t.z, 200, P.pos.x, P.pos.z); EN.wave(2, 1, [G_ROAD, G_ROAD2]); MO.hud.wave(MO.T('Reinforcements'));
         M.say(WHO, 'That is all four! Out of the east end, up onto the post on the point, and fire the flare from its roof.', 5.5); }
@@ -554,6 +555,12 @@
       //     nobody was left by then: 27 s from the last man of the wave before to the bang, on the way to the gun that matters most)
       if (ph === 3 && M.done === 3 && !st.guard && inside(p.x, p.z)) { const t = L.targets.find((q) => q.kind === 'coastGun' && !q.destroyed);
         if (t && !t.planted && Math.abs(p.x - t.x) < 24) { st.guard = 1; EN.wave(2, 1, [t.x < 0 ? G_GW : G_GE]); M.say(WHO, 'They have men on the last gun. Straight through them!', 3.5); } }
+      // --- once they are awake they do not wait for the bang: with nobody on you, the men a gun would bring set off while its charge burns, and two more come for
+      //     the last one. (Until 26 December 2026 every charge was fourteen seconds of nothing, and their way down the gallery came after it: 28 to 36 s a gun)
+      const lit = ph === 3 && M.done && st.sent !== M.done + 1 && L.targets.find((q) => q.kind === 'coastGun' && q.planted && !q.destroyed);
+      burn = !lit ? 0 : EN.onYou || EN.queue.length ? burn : burn + dt;
+      if (burn > 2) { burn = 0; st.sent = M.done + 1; if (M.done < 3) next(st.sent); else EN.wave(1, 1, [lit.x < 0 ? G_GW : G_GE]);
+        if (!st.eager) { st.eager = 1; M.say(WHO, 'They are not waiting for the bang this time. Here they come!', 3.5); } }
       // --- seen before the guns go: the alarm, and everyone near comes
       if (!st.alarm && ph <= 2 && EN.onYou > 0) { st.alarm = true; A.play('alarm', { x: -20, y: 6, z: 12, vol: 0.8 }); EN.shout(p.x, p.z, 70, p.x, p.z);
         { const g = ph <= 1 ? [G_ROAD, G_ROAD2, G_WEST] : [G_GW, G_GE]; EN.fetch(g, () => EN.wave(2, 1, g)); } M.say(WHO, 'They have seen us. The whole battery is awake now: keep moving.', 4); }
