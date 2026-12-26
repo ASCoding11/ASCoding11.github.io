@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-26', version: '2.238.1', title: 'Handwriting Typewriter: see exactly which letter it\'s asking about', kind: 'fix',
+     items: [
+      'When you check your letters, a yellow box marks the one in question, in the close-up and on your photo.']},
     {date: '2026-12-26', version: '2.238', title: 'Keyed Up: race your friends by typing', kind: 'game',
      games: ['Keyed Up'], img: 'm/thumbs/keyed-up.jpg', items: [
       'Everyone types the same passage, and every letter drives your little keycap car across the desk.',

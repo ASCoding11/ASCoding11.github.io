@@ -7,6 +7,8 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Handwriting Typewriter: see exactly which letter it's asking about": "Handwriting Typewriter: mira justo por qué letra te pregunta",
+    "When you check your letters, a yellow box marks the one in question, in the close-up and on your photo.": "Al revisar tus letras, un recuadro amarillo marca la letra en cuestión, en el primer plano y en tu foto.",
     "Keyed Up: race your friends by typing": "Keyed Up: compite con tus amigos escribiendo",
     "Everyone types the same passage, and every letter drives your little keycap car across the desk.": "Todos escriben el mismo texto, y cada letra hace avanzar tu autito hecho de una tecla por el escritorio.",
     "Race up to 7 friends with an invite link, jump into a Quick race, or practice against computer racers.": "Compite con hasta 7 amigos con un enlace de invitación, entra a una Carrera rápida o practica contra la computadora.",

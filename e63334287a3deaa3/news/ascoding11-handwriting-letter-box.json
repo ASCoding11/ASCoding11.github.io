@@ -1,9 +1,0 @@
-{
-  "kind": "fix",
-  "title": "Handwriting Typewriter: see exactly which letter it's asking about",
-  "items": ["When you check your letters, a yellow box marks the one in question, in the close-up and on your photo."],
-  "es": {
-    "Handwriting Typewriter: see exactly which letter it's asking about": "Handwriting Typewriter: mira justo por qué letra te pregunta",
-    "When you check your letters, a yellow box marks the one in question, in the close-up and on your photo.": "Al revisar tus letras, un recuadro amarillo marca la letra en cuestión, en el primer plano y en tu foto."
-  }
-}
