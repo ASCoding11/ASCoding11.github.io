@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Backrooms practice: the Entity has to find you now": "Práctica de Backrooms: ahora la Entidad tiene que encontrarte",
+    "Backrooms 1v1–4v4": "Backrooms 1v1–4v4",
+    "In practice, the Entity goes by what it sees and hears. Break its line of sight and it has to search for you.": "En práctica, la Entidad se guía por lo que ve y oye. Si te pierde de vista, tiene que buscarte.",
+    "Shots, building and running give you away. Walking while you aim is quiet.": "Los disparos, construir y correr te delatan. Caminar mientras apuntas no hace ruido.",
+    "On Normal and Hard it backs off when it's losing and steps round a corner to reload.": "En Normal y Difícil se retira cuando va perdiendo y dobla una esquina para recargar.",
     "Home page: Play games goes straight to the games": "Página de inicio: Play games lleva directo a los juegos",
     "Home page": "Página de inicio",
     "The Play games button at the top of the home page now opens every game right there, with the game search and the game types on screen.": "El botón Play games de arriba en la página de inicio ahora abre todos los juegos ahí mismo, con el buscador y los tipos de juego en pantalla.",

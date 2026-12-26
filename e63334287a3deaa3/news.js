@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-26', version: '2.240.3', title: 'Backrooms practice: the Entity has to find you now', kind: 'fix',
+     tags: ['Backrooms 1v1–4v4'], items: [
+      'In practice, the Entity goes by what it sees and hears. Break its line of sight and it has to search for you.',
+      'Shots, building and running give you away. Walking while you aim is quiet.',
+      'On Normal and Hard it backs off when it\'s losing and steps round a corner to reload.']},
     {date: '2026-12-26', version: '2.240.2', title: 'Home page: Play games goes straight to the games', kind: 'fix',
      tags: ['Home page'], items: [
       'The Play games button at the top of the home page now opens every game right there, with the game search and the game types on screen.']},
