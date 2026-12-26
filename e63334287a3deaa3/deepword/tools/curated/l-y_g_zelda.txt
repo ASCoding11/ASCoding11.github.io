@@ -1152,3 +1152,7 @@ Golden Apple
 Sundelion
 Fleet-Lotus Seeds
 Korok Frond
+Deku|deku scrubs
+King Dorephan|dorephan
+Demon Dragon
+Cucco|cuccoo

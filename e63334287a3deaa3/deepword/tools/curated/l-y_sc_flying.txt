@@ -45,3 +45,10 @@ flying squirrel
 Snoopy's doghouse
 Goodyear Blimp
 magic carpet
+
+[add]
+Microlight
+Red Arrows|the red arrows
+Air ambulance
+Supermarine Spitfire|spitfire
+Boeing 747|747

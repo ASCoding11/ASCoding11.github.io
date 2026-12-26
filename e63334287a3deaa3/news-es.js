@@ -7,6 +7,19 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Home page: the wind tunnel shapes go all the way to the top": "Página de inicio: las figuras del túnel de viento llegan hasta arriba",
+    "On a computer you can now drag the satellite, the car and the chart past the name, right up to the top of the wind tunnel. They slide behind the words. Only the row of buttons still stops them.": "En un ordenador ya puedes arrastrar el satélite, el coche y la gráfica más allá del nombre, hasta la parte de arriba del túnel de viento. Pasan por detrás de las palabras. Solo la fila de botones los sigue frenando.",
+    "Deepword: every big question is checked": "Deepword: ya están revisadas todas las preguntas grandes",
+    "Deepword": "Deepword",
+    "The last 332 of the 2,032 biggest questions are done: we typed 21,000 normal guesses, then added the fair ones they refused.": "Ya están las últimas 332 de las 2032 preguntas más grandes: escribimos 21 000 respuestas normales y añadimos las justas que rechazaban.",
+    "About 1,000 answers are new, like QR code for something invented in the last 100 years, dough balls at a pizza place and Gone Girl for a movie that was a book first.": "Hay unas 1000 respuestas nuevas, como el código QR (QR code) entre los inventos de los últimos 100 años, los dough balls en una pizzería y Gone Girl como película que antes fue libro.",
+    "Another 1,180 spellings and other names count too.": "También cuentan otras 1180 formas de escribir y otros nombres.",
+    "Asteroid Run, Spire and Flip Rider: only looks you can get now": "Asteroid Run, Spire y Flip Rider: solo estilos que puedes conseguir ya",
+    "Asteroid Run": "Asteroid Run",
+    "Spire": "Spire",
+    "Flip Rider": "Flip Rider",
+    "The runners, trails, hats and vehicles on show are the ones you own or can win by playing today.": "Los corredores, estelas, gorros y vehículos que se ven son los que tienes o puedes ganar jugando hoy.",
+    "Everything you own is still yours to wear or ride.": "Todo lo que tienes sigue siendo tuyo para usarlo.",
     "Golf Tour: a cleaner upgrade shop": "Golf Tour: una tienda de mejoras más clara",
     "Golf Tour": "Golf Tour",
     "The upgrade shop shows only what you can get right now, with the XP you earn by playing.": "La tienda de mejoras muestra solo lo que puedes conseguir ahora, con la XP que ganas jugando.",

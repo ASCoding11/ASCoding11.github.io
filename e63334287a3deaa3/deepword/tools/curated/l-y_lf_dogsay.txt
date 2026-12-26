@@ -636,3 +636,7 @@ Down boy
 Fetch boy
 Speak boy
 Heel boy
+Shake|give paw
+Go lie down in your bed|basket
+Walk|do you want a walk
+Off|off the sofa

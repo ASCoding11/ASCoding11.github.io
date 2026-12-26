@@ -283,8 +283,8 @@ Oscar Wilde
 Walter de la Mare
 John Masefield
 Rupert Brooke
-Wilfred Owen
-Siegfried Sassoon
+Wilfred Owen|owen
+Siegfried Sassoon|sassoon
 Isaac Rosenberg
 Edward Thomas
 Laurence Binyon
@@ -295,7 +295,7 @@ Patrick Kavanagh
 Louis MacNeice
 Stephen Spender
 Cecil Day Lewis
-John Betjeman
+John Betjeman|betjeman
 Stevie Smith
 Edith Sitwell
 Hugh MacDiarmid
@@ -764,3 +764,19 @@ To the Virgins to Make Much of Time|gather ye rosebuds
 Composed upon Westminster Bridge|upon westminster bridge
 a visit from st nicholas|the night before christmas|twas the night before christmas
 lines written a few miles above tintern abbey|tintern abbey
+Night Mail
+William Wordsworth|wordsworth
+John Keats|keats
+Percy Bysshe Shelley|shelley
+Lord Byron|byron
+Robert Burns|burns
+Alfred, Lord Tennyson|tennyson
+Emily Dickinson|dickinson
+Edgar Allan Poe|poe
+Rudyard Kipling|kipling
+W. B. Yeats|yeats
+Walt Whitman|whitman
+Geoffrey Chaucer|chaucer
+W. H. Auden|auden
+Do not go gentle into that good night|do not go gentle
+Twinkle, Twinkle, Little Star|twinkle twinkle

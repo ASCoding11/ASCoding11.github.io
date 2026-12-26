@@ -41,7 +41,7 @@ clam sauce
 [add]
 bolognese
 pomodoro
-napoletana sauce
+napoletana sauce|napolitana
 sugo
 ragu bolognese
 ragu napoletano
@@ -120,7 +120,7 @@ chili garlic sauce
 sambal
 calabrian chili
 calabrian chili paste
-chili flakes
+chili flakes|Chilli flakes
 aleppo pepper
 smoked paprika
 paprika
@@ -239,7 +239,7 @@ snow peas
 sugar snap peas
 frozen peas
 frozen vegetables
-mixed vegetables
+mixed vegetables|Vegetables|veg
 roasted vegetables
 grilled vegetables
 ratatouille
@@ -377,7 +377,7 @@ everything bagel seasoning
 old bay
 mrs dash
 italian herbs
-fresh herbs
+fresh herbs|Herbs
 truffle salt
 truffle butter
 truffle cream
@@ -605,11 +605,14 @@ broccoli alfredo
 shrimp scampi sauce
 garlic butter shrimp
 spicy rigatoni sauce
-creamy tomato sauce
+creamy tomato sauce|Creamy tomato
 creamy pesto
 creamy garlic sauce
 creamy cajun sauce
 creamy mushroom sauce
+Dolmio
+Loyd Grossman|lloyd grossman|loyd grossman sauce
+pesto|green pesto
 
 [drop]
 arancini al ragu

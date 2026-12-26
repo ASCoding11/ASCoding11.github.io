@@ -43,3 +43,8 @@ Koh Phi Phi
 Flores
 Penang
 Sakhalin
+
+[add]
+Malé|male
+Iwo Jima
+Ko Tao|koh tao

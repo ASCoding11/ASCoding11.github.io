@@ -45,3 +45,8 @@ Quail
 African wild dog
 Clownfish
 Toad
+
+[add]
+Insects|insect
+Mussel|mussels
+Wild boar|boar

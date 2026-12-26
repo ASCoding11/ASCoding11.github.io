@@ -39,3 +39,10 @@ Captain Flint
 Captain Harlock
 Ching Shih
 Captain Feathersword
+
+[add]
+Edward Kenway
+Black Caesar
+Jake|captain jake
+Captain Barbossa|barbossa
+Jean Lafitte|lafitte

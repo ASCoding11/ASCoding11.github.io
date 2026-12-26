@@ -612,3 +612,19 @@ Lobster roll
 Shrimp roll
 Clam roll
 Crab roll
+Sweet chilli chicken
+Doner kebab|doner
+Southern fried chicken
+Salad|salad wrap
+Feta|feta wrap
+Mexican chicken
+Meat feast
+Ham salad
+Coronation chicken
+Prawn mayo
+tuna|tuna mayo|tuna mayo sub
+egg|egg mayo
+bacon|bacon wrap
+tikka|Chicken tikka
+hoisin duck wrap|Hoisin duck
+burrito wrap|Burrito

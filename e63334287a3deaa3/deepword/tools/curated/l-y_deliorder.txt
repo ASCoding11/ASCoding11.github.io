@@ -42,3 +42,22 @@ capicola
 knish
 chopped liver
 mortadella
+
+[add]
+Quiche
+Scotch egg
+Pork pie
+Sun-dried tomatoes
+Stuffed vine leaves|dolmades
+Cheesecake
+Baguette
+Ciabatta
+Jacket potato
+Samosa
+Onion bhaji
+pickles|gherkin|gherkins
+chorizo sausage|chorizo
+chicken liver pate|pate
+feta cheese|feta
+brie cheese|brie
+roll|Bread roll

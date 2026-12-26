@@ -311,7 +311,7 @@ Collie poodle
 Shepherd poodle
 Shih tzu poodle
 Maltese poodle
-Bichon poodle
+Bichon poodle|Bichpoo|bich poo
 Yorkie poodle
 Havanese poodle
 Cavalier poodle
@@ -371,3 +371,4 @@ Griffon mix|griffon cross
 Coydog
 Wolf hybrid
 Dogote
+Bullmatian|bullmation

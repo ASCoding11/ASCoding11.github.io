@@ -156,6 +156,18 @@ Rossington Main
 Armthorpe Welfare
 Hemsworth Miners Welfare
 Nostell Miners Welfare
+Aston Villa|villa
+Nottingham Forest|forest
+Middlesbrough|boro
+Portsmouth|pompey
+Hibernian|hibs
+The New Saints|tns
+Queens Park Rangers|qpr
+Birmingham City|birmingham
+West Bromwich Albion|wba
+Plymouth Argyle|plymouth
+Exeter City|exeter
+Oxford United|oxford
 
 [drop]
 laxey
