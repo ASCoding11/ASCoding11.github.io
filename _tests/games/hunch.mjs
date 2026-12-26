@@ -1,5 +1,5 @@
 // Hunch: a five-letter word in six guesses. (Fourcast runs on the same engine and takes its Unlimited and midnight rules from here)
-import { TODAY, EVE, fourInARow, untouched, night, BEGUN, FRESH, TAB, MISSED, WEST } from './_daily.mjs';
+import { TODAY, EVE, fourInARow, untouched, night, BEGUN, FRESH, TAB, LONG, MISSED, WEST } from './_daily.mjs';
 const wrong = ['crane', 'moist', 'bulky', 'fudge', 'vapid', 'whelp', 'jumbo'];
 const type = async (t, w) => { for (const c of [...w, 'Enter']) { if (t.touch) await t.press(c === 'Enter' ? '#kb [data-k=enter]' : `#kb [data-k=${c}]`); else await t.key(c); } await t.run(2500); };
 const others = t => t.eval(w => w.filter(x => x !== __wg.G.ans[0] && __wg.VALID.has(x)), wrong);
@@ -41,6 +41,8 @@ export const engineBreaks = [
   { name: 'yesterday\'s puzzle stays when it was not begun', find: 'G.day&&G.day!==todayKey()&&!G.busy', put: 'false', test: FRESH },
   { name: 'an ended streak still shows', find: '(o.last===t||o.last===keyAdd(t,-1))&&r&&r.win?o.streak:0', put: 'o.streak', test: MISSED },
   { name: 'a win in an old tab takes the newer day off the streak', find: 'late=o.last>d&&o.last<=keyAdd(todayKey(),1);', put: 'late=false;', test: TAB },
+  { name: 'a streak that ended is not written down', find: 'o.was={n:o.streak,last:o.last};', put: '', test: MISSED },
+  { name: 'only the days that are kept count', find: 'if(d===was.last)all', put: 'if(false)all', test: LONG },
   { name: 'an old tab saves over the new day\'s puzzle', find: 'if(p&&p.d>G.day&&p.d<=todayKey())return;', put: '', test: TAB },
   { name: 'today\'s puzzle is not kept after one from a day still to come', find: 'if(p&&p.d>G.day&&p.d<=todayKey())return;', put: 'if(p&&p.d>G.day)return;', test: WEST },
   { name: 'Unlimited brings the finished puzzle back', find: 'if(p&&!over&&', put: 'if(p&&', test: AGAIN },

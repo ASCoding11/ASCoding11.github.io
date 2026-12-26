@@ -953,7 +953,8 @@ while the bolt is worked, are in `MO.TUNE.scope`. Springs, recoil, aiming, a rel
 instant-hit shots. In a reload the hands turn to hold what they carry (the hand models are shaped round the gun, so
 moved without turning they showed the palm the wrong way round): the Thompson's left hand takes the magazine by its
 side, pulls it down and away and pushes a full one home; the M1's right hand leaves the grip for a clip at the belt,
-brings it over the opening and presses it in. A shot kicks the gun in the hands (`rc` in `weapon.js`: snapped back
+brings it over the opening and presses it in (since 26 December 2026 with a hand of its own for it, see "The M1's
+reload"). A shot kicks the gun in the hands (`rc` in `weapon.js`: snapped back
 and up at once, then sprung home; about 3.5 cm and 3.3 degrees for the Thompson, 6.5 cm and 6.5 degrees for the
 rifles, `vk` per gun, 0.6 of it when aimed; the Thompson's own `hk` is used instead in the campaign since 25 December
 2026, since at 2.1 cm, 1.1 aimed, it hardly stirred while it fired, and in Warzone it is as it was; each round a little different; until December 2026 a shot moved the gun
@@ -1353,6 +1354,17 @@ did not change.
 **The Radio Mast's searchlight is dimmer (26 December 2026).** It holds on you for as long as the fight lasts, and at 70 the
 snow round you was flat white with nothing in it. At 22 (`compound.js`) it is still the brightest thing on the map, and the
 snow, the grass and the men in it keep their shape. When and how it finds you did not change.
+
+**The M1's reload (26 December 2026; test: `tests/reload.js`).** The hand that brought the clip was the one off the grip, trigger
+finger and all: it held nothing you could see and its fingers went through the side of the rifle. Now the rifle has a second
+right hand with a clip in it (`buildClipHand` in `gunmodel.js`, shown as `M.chand`; the M1903's `bhand` is the same idea), which takes over
+while both are out of sight at the belt: palm to the clip's right side, thumb on the cartridges, and the thumb pushes it in. The
+clip itself (`buildClip`) has its eight rounds and its steel. Where the clip, the hand and the rifle go is three lists of keys
+in `weapon.js` (`CLIP_K`, `HAND_K`, `RIFLE_K`), with one smooth curve through each (`way()`), so nothing halts half-way: the rifle sags
+while the hand is away, gives under the thumb and jumps as the bolt slams, and the hand snatches itself clear just before that.
+The bolt stays back until then. With rounds left in it, the old clip springs out first. The time (2.45 s) and when the rounds
+count (1.26 s) are what they were. Broken off, the clip hand goes to the grip in 0.14 s, as the other hands do. Warzone's M1
+reloads the same way.
 
 **The words on the picture read on anything (25 December 2026).** Every word of the HUD has a dark rim (`--shadow`,
 `index.html`), the quieter ones are a solid grey (`--dim` on `#hud`), and the bars, pips and diamonds have a thin dark

@@ -105,7 +105,10 @@ Nothing is for sale.
 - **Bodies** (December 2026: realistic; the plain white figures of before are gone, and the Outfit row is back). `body.js`
   sculpts each person and their clothes as smooth surfaces (distance fields, meshed once per look and kept):
   `CC_BODY.sculpt`, put on the `MK.human` bones by `rig`; `freeze` makes a still one. Trousers, tops, hems and shoes are
-  their own volumes, so nothing shows through when a back bends. `crew.js` has everyone's looks (`CREW`, height, build, hair, clothes),
+  their own volumes, so nothing shows through when a back bends. A sleeve and the body of a top meet on one shared
+  armhole line, where each edge dives under the other; `q.lit` keeps where the cloth would be without the dive, and the light
+  and shade are worked out from there, so the join doesn't show as a dark torn edge. Cloth is drawn from the inside too, darker
+  (`INSIDE` in `crew.js`), so an open armhole shows shirt and not sky; linings turned in at a hem are left out. `crew.js` has everyone's looks (`CREW`, height, build, hair, clothes),
   outfits, the cloth, skin and hair shader, the board, and people to stand around: `CG.bystander(seed, pose, low)`
   with `CG.personMat(low)`. Ids, order and stats of crew, decks and outfits are saved and sent online: never change them.
 - **How skaters move** (`rider.js`, December 2026). Hips, lean, chest and arms sit on springs driven only by where the

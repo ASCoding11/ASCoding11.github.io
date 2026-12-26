@@ -43,16 +43,29 @@ function lineSvg(rows, em = 1100) { // rows of text as one drawing
 
 // ---------- layout ----------
 let L = { items: [], lines: [], pages: 1 };
+// A table row or a numbered point: a tab after some text, or after nothing when only figures follow (a row of totals).
+const isRow = p => p.includes('\t') && (p.trimStart().includes('\t') || /^\t[^\p{L}]*$/u.test(p));
+// Where each column starts, for rows that follow one another: just past the widest cell before it. A row's last cell isn't
+// counted, since it can run on underneath itself where there's room to. Null when the columns don't fit across the page.
+function columns(rows, sp, max) {
+  const grid = rows.map(toks => {
+    const w = [0]; let last = 0, long = 0;
+    for (const t of toks) if (t.ps) { w[w.length - 1] += t.w; long = Math.max(last === w.length - 1 ? long : 0, t.w); last = w.length - 1; } else for (const c of t.tok) c === '\t' ? w.push(0) : w[w.length - 1] += sp;
+    return { w, last, long };
+  });
+  for (const tab of [4, 2]) {
+    const at = [0];
+    for (let k = 0, n = Math.max(...grid.map(r => r.last)); k < n; k++) at.push(at[k] + Math.max(...grid.map(r => r.last > k ? r.w[k] : 0)) + tab * sp);
+    if (grid.every(r => at[r.last] + r.w[r.last] <= max || max - at[r.last] > Math.max(max * .22, r.long))) return at;
+  }
+  return null;
+}
 function layout() {
   const [W, H, M] = SIZES[doc.page], s = doc.size / 1000, pitch = Math.max(14, doc.size * doc.line / 100), gap = doc.gap, max = W - M * (doc.paper === 'legal' ? 2.3 : 2), left = doc.paper === 'legal' ? M * 1.3 : M;
   const per = Math.max(1, Math.floor((H - M * 1.7) / pitch)), items = [], lines = [], seen = {}, miss = new Set(), none = new Set(); let used = false, last = {};
-  let ln, x;
-  const open = i => { const n = lines.length; ln = { page: Math.floor(n / per), y: M + pitch * (n % per + 1), at: [[i, left]] }; lines.push(ln); x = 0; };
-  let i = 0; open(0);
-  for (const para of doc.text.split('\n')) {
-    if (i) open(i);
-    for (const tok of para.match(/\s+|\S+/g) || []) {
-      if (/\s/.test(tok[0])) { for (const c of tok) { i += c.length; x += (c === '\t' ? 4 : 1) * (270 + gap * .5) * s; ln.at.push([i, left + Math.min(x, max)]); } continue; }
+  // First each word's letters and width, then where they go: a table needs its widest cells before its first row is placed.
+  const sp = (270 + gap * .5) * s, paras = doc.text.split('\n'), words = paras.map(para => (para.match(/\s+|\S+/g) || []).map(tok => {
+      if (/\s/.test(tok[0])) return { tok };
       const nth = seen[tok] = (seen[tok] || 0) + 1, chars = split(tok), ps = [];
       for (let k = 0; k < chars.length;) {
         let n = 1, f = null;
@@ -64,16 +77,30 @@ function layout() {
         if (f) { let v = h % f.list.length; if (f.list.length > 1 && last[c] === v) v = (v + 1) % f.list.length; last[c] = v; g = f.list[v]; }
         ps.push({ g, h, n: c.length, w: ((g ? g.w - tail(g) : 200) + gap) * s }); k += n;
       }
-      const w = ps.reduce((a, p) => a + p.w, 0);
-      if (x > 0 && x + w - gap * s > max) open(i);
+      return { tok, ps, w: ps.reduce((a, p) => a + p.w, 0) };
+  }));
+  const cols = [];
+  for (let a = 0, b; a < paras.length; a = b) {
+    for (b = a; b < paras.length && isRow(paras[b]); b++);
+    if (b - a > 1) { const at = columns(words.slice(a, b), sp, max); while (a < b) cols[a++] = at; } else b = a + 1;
+  }
+  // `from` is where a run-on line starts: the margin, or the column its cell is in
+  let ln, x, i = 0, from = 0;
+  const open = i => { const n = lines.length; ln = { page: Math.floor(n / per), y: M + pitch * (n % per + 1), at: [[i, left + from]] }; lines.push(ln); x = from; };
+  open(0);
+  words.forEach((toks, k) => {
+    let col = 0; from = 0; if (i) open(i);
+    for (const { tok, ps, w } of toks) {
+      if (!ps) { for (const c of tok) { i += c.length; if (c === '\t' && cols[k]?.[++col] >= x) x = from = cols[k][col]; else x += (c === '\t' ? 4 : 1) * sp; ln.at.push([i, left + Math.min(x, max)]); } continue; }
+      if (x > from && x + w - gap * s > max) open(i);
       for (const p of ps) {
-        if (x > 0 && x + p.w - gap * s > max) open(i);
+        if (x > from && x + p.w - gap * s > max) open(i);
         if (p.g) { const q = doc.wob / 100, r = k => ((p.h >>> k) % 256) / 128 - 1; items.push({ g: p.g, page: ln.page, x: left + x - tail(p.g) * s, y: ln.y + r(0) * q * doc.size * .05, s: s * (1 + r(8) * q * .07), a: r(16) * q * .07 }); }
         i += p.n; x += p.w; ln.at.push([i, left + x]);
       }
     }
     i++;
-  }
+  });
   const by = Array.from({ length: ln.page + 1 }, () => []); for (const t of items) by[t.page].push(t);
   L = { items, by, lines, pages: ln.page + 1, W, H, M, pitch, per, miss: [...miss].filter(c => c.trim()), none: [...none], used };
 }
@@ -277,7 +304,19 @@ $('kinds').onchange = e => { kind = e.target.value; eg(); };
 $('file').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) load(f); };
 const over = e => { if ([...(e.dataTransfer?.types || [])].includes('Files')) { e.preventDefault(); $('eg').classList.add('drop'); } };
 addEventListener('dragover', over); addEventListener('dragleave', () => $('eg').classList.remove('drop'));
-addEventListener('drop', e => { $('eg').classList.remove('drop'); const f = e.dataTransfer?.files[0]; if (f) { e.preventDefault(); show('letters'); load(f); } });
+addEventListener('drop', e => {
+  $('eg').classList.remove('drop'); const f = e.dataTransfer?.files[0]; if (!f) return; e.preventDefault();
+  if (/^text\/(plain|markdown)$/.test(f.type) || /\.(txt|md)$/i.test(f.name)) return addFile(f);
+  if (/\.(docx?|pdf|rtf|odt|pages)$/i.test(f.name)) return toast('That file can’t be opened here. Copy the words in it and paste them in.');
+  show('letters'); load(f);
+});
+// A dropped text file goes in where the cursor is, as if it had been pasted, so undo takes it out again.
+async function addFile(f) {
+  if (f.size > 3e5) return toast('That file is too long. Paste in the part you want.');
+  const b = new Uint8Array(await f.arrayBuffer()), read = (k, o) => new TextDecoder(k, o).decode(b); let t;
+  try { t = b[0] === 255 && b[1] === 254 ? read('utf-16le') : read('utf-8', { fatal: true }); } catch { t = read('windows-1252'); }
+  show('write'); text.focus(); document.execCommand('insertText', false, t.replace(/\r\n?/g, '\n'));
+}
 addEventListener('paste', e => { const f = [...(e.clipboardData?.files || [])].find(q => q.type.startsWith('image/')); if (f && !$('v-letters').hidden) { e.preventDefault(); load(f); } });
 async function load(f) {
   $('err').textContent = ''; const u = URL.createObjectURL(f), im = new Image();

@@ -53,4 +53,6 @@ name, and it isn't shown when editing.
 school's Edit button, or the overview heading. New buttons inside the lists need `data-act` and `data-id` for this.
 
 **Printing** leaves out the controls and prints the list in dark ink on white. With an essay open, only that essay prints, at
-its full length. The dark theme's colours sit inside `@media screen`, so they never reach the paper.
+its full length. The dark theme's colours sit inside `@media screen`, so they never reach the paper. The full length
+comes from `field-sizing: content`. Firefox and older Safari don't have it, so there each box is printed from a plain copy of
+its text (`.onpaper`), made on `beforeprint` and removed on `afterprint`. The copy is never saved.
