@@ -740,7 +740,7 @@
       if (m.t >= m.dur && !m.hold) { m.done = true; continue; }
       if ((d.soft ? m.t > d.soft : d.proc === 'getUp' && m.t > m.dur * 0.6) && (st.speed || 0) > 0.6 && !m.fadeOut) m.fadeOut = 0.25;
       m.env = envOf(m);
-      if (d.mask === 'full' || d.proc === 'getUp' || d.proc === 'swim' || (d.proc === 'jump')) { MF = Math.max(MF, m.env); if (!d.keepWeapon) MW = Math.max(MW, m.env); }
+      if (d.mask === 'full' || d.proc === 'getUp' || d.proc === 'swim' || (d.proc === 'jump')) { if (m.step) m.legs = Math.max(0, (m.legs === undefined ? 1 : m.legs) - dt / m.step); MF = Math.max(MF, m.legs < 1 ? m.env * M.smooth(m.legs) : m.env); if (!d.keepWeapon) MW = Math.max(MW, m.env); }
       if (d.mask === 'pickup' || (d.hand === 'r' && (d.mask === 'upper' || d.mask === 'strike')) || m.name === '_throw') MW = Math.max(MW, m.env);
       if (d.reach) {
         var u = Math.min(1, m.t / m.dur), rw = d.draw ? 1 - M.smooth(u / 0.85) : d.bell ? M.smooth(u / 0.35) * (1 - M.smooth((u - 0.7) / 0.3)) : M.smooth(u / 0.7);
@@ -904,7 +904,8 @@
       var m = this.moves[i], d = m.def, w = m.env; if (w < 0.001) continue;
       if (m.c && d.clip && !d.proc) {
         var ct = clipTime(m); A.sample(m.c, ct, T1);
-        if (d.mask === 'full') A.mix(P, T1, w);
+        if (d.mask === 'full' && m.legs < 1) { A.mix(P, T1, w * M.smooth(m.legs), MASK.lower); A.mix(P, T1, w, MASK.upper); }
+        else if (d.mask === 'full') A.mix(P, T1, w);
         else if (d.mask === 'strike') { mixUpper(P, T1, w * nb, T2); A.mix(P, T1, w * nb * still); }
         else if (d.mask === 'pickup') { var lw = w * nb * (1 - M.smooth(sp / 0.8)); A.mix(P, T1, lw, MASK.lower); mixUpper(P, T1, w * nb, null, (d.yaw || 0) * D); }
         else mixUpper(P, T1, w * nb, null, (d.yaw || 0) * D);
