@@ -560,7 +560,8 @@ is left there. You come in with Hale and Marsh, the Thompson in your hands and t
 to hold it until a relief column comes up the north road. It is the first mission where you defend instead of
 raiding, and the first with armour. The village: two roads 7 m wide cross at a square (a well, a tree, a signpost),
 and terraces of houses (the town's `row()`, as in The Clocktower) front them 6 m out from each road's centre line,
-with gaps between the rows for lanes; in the village the setts run from house front to house front, and out of it
+with gaps between the rows for lanes; in the village the setts (`cobble` in `js/tex.js`: squared stones laid in 22 rows to 3 m, each row with its own height and
+  stone widths, earth packed into some joints; until December 2026 cracked-glass shapes that read as crazy paving) run from house front to house front, and out of it
 the roads are earth and gravel. A barricade of sandbags with a cart behind it closes the south road at z 11.5, with
 five steel hedgehogs 14 m further out; the bakery (a two-room `PR.farmhouse` with its door on the barricade side)
 stands just behind it on the east side of the street. Gardens (low walls, two sheds, apple trees) lie behind the
