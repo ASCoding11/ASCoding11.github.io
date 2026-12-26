@@ -1028,12 +1028,12 @@ const WMAT=new THREE.MeshLambertMaterial({vertexColors:true});WMAT.onBeforeCompi
 // its pattern (legB), every colour packed into one number. The standard legs don't use any of this.
 const FLMAT=new THREE.MeshLambertMaterial({vertexColors:true});FLMAT.defines={};
 // Characters' bodies have one more copy, BMAT: the same shader with skinning on, so the arms and the upper body can move
-// inside the one merged mesh (six bones a body: hips, chest, each upper arm and each forearm; see bodyRig and posePut).
+// inside the one merged mesh (seven bones move a body: hips, chest, each upper arm, each forearm and the head; see bodyRig and posePut).
 const BMAT=new THREE.MeshLambertMaterial({vertexColors:true,skinning:true});BMAT.defines={};
 // Flutter (November 2026): in the air the back of the clothes, the hair and anything worn on the back ripple in the wind.
 // How hard is the seventh bone's distance from the hips (set by animModel, 0 on the ground, so nothing else moves); which
 // parts is decided here from where a corner sits on the body as drawn (behind the shoulders' line, more on the head's back),
-// so every outfit flutters without being changed. flutT is the clock. The glider has seven bones too, the seventh never
+// so every outfit flutters without being changed. flutT is the clock. The glider has seven bones, the seventh never
 // moved, so it never flutters.
 const flutT={value:0};
 BMAT.onBeforeCompile=sh=>{MAT.onBeforeCompile(sh);sh.uniforms.flutT=flutT;
@@ -3116,7 +3116,7 @@ function bodyGeo(hex,skin,fit,face,pk){
    line at shoulder height, ARM_SEG) follow that arm; the rest blends from the hips (below 0.96) to the chest (above 1.12),
    so the chest can turn over the hips without a seam. The model's units are the unscaled ones (BS scales the group). */
 const BODY_W=[[.7,.93],[.84,.93],[.93,.9],[1.0,.84],[1.08,.79],[1.2,.83],[1.32,.9],[1.44,.92],[1.56,.86],[1.75,.8]];
-const BACK_Z=.21,BACK_K=.72,SQ_Y=1.42,sqK=x=>.45+.35*clamp((Math.abs(x)-.12)/.25,0,1),SPINE_Y=1.04,ARM_P=[[-.36,1.38,0],[.35,1.38,0]];
+const BACK_Z=.21,BACK_K=.72,SQ_Y=1.42,sqK=x=>.45+.35*clamp((Math.abs(x)-.12)/.25,0,1),SPINE_Y=1.04,HEAD_MID=1.874,ARM_P=[[-.36,1.38,0],[.35,1.38,0]];
 const ARM_SEG=[[-.398,.064,-.142,-.544],[.3,.08,.3,-.57]];   // each arm's line seen from above (x, z to x, z), at y 1.36 (the left hand, at -0.1, -0.5, is just off its line)
 const tabAt=(T,y)=>{if(y<=T[0][0])return T[0][1];for(let i=1;i<T.length;i++)if(y<=T[i][0]){const a=T[i-1],b=T[i];return a[1]+(b[1]-a[1])*(y-a[0])/(b[0]-a[0])}return T[T.length-1][1]};
 function armOf(x,y,z){if(Math.abs(y-1.36)>.025)return 0;if(Math.abs(x+.1)<.02&&Math.abs(z+.5)<.02)return 2;
@@ -3193,6 +3193,7 @@ function bodyRig(B,nb){
     if(bone[v]>1){const y=P[o+1],k=bone[v]-2,S=ARM_P[k],H=ARM_H[k],hx=H[0]-S[0],hy=H[1]-S[1],hz=H[2]-S[2],t=((P[o]-S[0])*hx+(y-S[1])*hy+(P[o+2]-S[2])*hz)/(hx*hx+hy*hy+hz*hz),q=clamp((t-.38)/.24,0,1),f=q*q*(3-2*q);
       if(!hand[v]){const r=tabAt(ARM_TAPER,t)*(1+(bl.a-1)*clamp(1.2-t,0,1)),ox=S[0]+hx*t,oy=S[1]+hy*t,oz=S[2]+hz*t;P[o]=ox+(P[o]-ox)*r;P[o+1]=oy+(P[o+1]-oy)*r;P[o+2]=oz+(P[o+2]-oz)*r}
       si[v*4]=bone[v];sw[v*4]=1-f;si[v*4+1]=bone[v]+2;sw[v*4+1]=f;continue}
+    if(hd[v]===1&&P[o+1]>1.5){si[v*4]=7;sw[v*4]=1;continue}   // head and hat
     const t=clamp((y-.96)/.16,0,1),k=t*t*(3-2*t);si[v*4]=1;sw[v*4]=k;si[v*4+1]=0;sw[v*4+1]=1-k;   // chest, hips
     if(!warp[v])continue;
     if(warp[v]===2){P[o+2]=BACK_Z*bl.d+(P[o+2]-BACK_Z)*BACK_K;const nz=N[o+2]/BACK_K,l=Math.hypot(N[o],N[o+1],nz)||1;N[o]/=l;N[o+1]/=l;N[o+2]=nz/l;continue}   // packs and anything else on the back, pulled in
@@ -4444,11 +4445,12 @@ function makeModel(hex,skinIx,fit,face){
   fit=fitOf(fit);face=faceOf(face);
   const g=new THREE.Group();g.scale.setScalar(BS);
   const body=new THREE.SkinnedMesh(bodyGeo(hex,SKINS[(skinIx|0)%SKINS.length],fit,face),BMAT);
-  // six bones, all at rest in the pose the body is drawn in (both arms forward, holding a weapon): hips, chest (turns and
+  // the bones, all at rest in the pose the body is drawn in (both arms forward, holding a weapon): hips, chest (turns and
   // leans over the hips), left and right upper arm (about the shoulder), left and right forearm (about the elbow).
   // posePut sets them from the pose numbers.
   // (a seventh bone, never weighted, carries how hard the clothes flutter: its distance from the hips; see flutVS)
-  const bones=[0,1,2,3,4,5,6].map(()=>new THREE.Bone());bones[1].position.set(0,SPINE_Y,0);bones[0].add(bones[1],bones[6]);
+  // (an eighth, on the chest at the middle of the head, carries the head and hat: a hit tips it there, so its middle stays put)
+  const bones=[0,1,2,3,4,5,6,7].map(()=>new THREE.Bone());bones[7].position.set(0,HEAD_MID-SPINE_Y,0);bones[1].add(bones[7]);bones[1].position.set(0,SPINE_Y,0);bones[0].add(bones[1],bones[6]);
   for(let k=0;k<2;k++){bones[k+2].position.set(ARM_P[k][0],ARM_P[k][1]-SPINE_Y,ARM_P[k][2]);bones[1].add(bones[k+2]);
     bones[k+4].position.set(ARM_E[k][0]-ARM_P[k][0],ARM_E[k][1]-ARM_P[k][1],ARM_E[k][2]-ARM_P[k][2]);bones[k+2].add(bones[k+4])}
   bones[1].rotation.order='YXZ';body.add(bones[0]);
@@ -5325,8 +5327,9 @@ function reachable(e){if(!e.alive||e.st!=='ground')return null;const c=nearestCh
 // Being hit shows (December 2026, drawing only): the chest is pushed the way the shot was going and comes back (FLINCH),
 // more for a harder hit, turning with the shoulder that was struck. A head shot throws it back further and straight; a shot
 // in the legs takes them from under it, so the chest tips the other way. u.hit is also what a knockout falls away from (fallPose).
-// Whoever fired looks along the push, where a tip forward or back can't be seen, so the chest is also thrown over to the side
-// that was struck (a hit dead centre: left and right in turn) and the knees give.
+// Whoever fired looks along the push, where a tip forward or back can't be seen, so it shows in ways that leave the head
+// where it is (a shot at it must still count): the chest twists the struck shoulder back and that arm is flung, the head
+// snaps to a tilt in place and the knees give (a hit dead centre: left and right in turn).
 function hurtFx(e,from,amt,head,pt,w,by){
   const u=e.model&&e.model.userData;if(!u||!e.alive||e.st==='bus')return;
   if(teams&&by&&teamOf(by)!=null&&teamOf(by)===teamOf(e===player?myId():e.id))return;
@@ -5335,8 +5338,9 @@ function hurtFx(e,from,amt,head,pt,w,by){
   H.sum=now-H.at<250?H.sum+amt:amt;H.at=now;H.x=x;H.z=z;H.head=head;H.cb=cb;   // (a shotgun's or an SMG's hits close together count as one shove)
   if(RM)return;
   const sy=Math.sin(e.yaw),cy=Math.cos(e.yaw),f=-x*sy-z*cy,s=x*cy-z*sy,low=!head&&pt.y-e.pos.y<.7,k=clamp(.3+H.sum/75,.35,1)*(head?1.35:1),o=head||low?0:clamp(((pt.x-e.pos.x)*cy-(pt.z-e.pos.z)*sy)*4,-1,1);
-  const lat=(pt.z-e.pos.z)*x-(pt.x-e.pos.x)*z,sg=Math.abs(lat)>.05?Math.sign(lat):(u.fn=-(u.fn||1)),f2=(z*sy-x*cy)*-sg,s2=(-z*cy-x*sy)*sg,lw=e.dn?0:.3;   // (f2, s2: that side, as the body sees it; somebody down is on hands and knees and isn't thrown)
-  u.fv=u.fv||[0,0,0,0];u.fp=[-(f*(low?-.17:.28)+f2*lw)*k,-(s*(low?-.12:.24)+s2*lw)*k,o*f*.2*k,e.dn?0:(head?.8:2)*k];u.f0=u.fv.slice();u.ft=cb?-SWING_HIT/1000:0}
+  const lat=(pt.z-e.pos.z)*x-(pt.x-e.pos.x)*z,sg=Math.abs(lat)>.05?Math.sign(lat):(u.fn=-(u.fn||1)),f2=(z*sy-x*cy)*-sg,s2=(-z*cy-x*sy)*sg;
+  const side=Math.abs(o)>.3?Math.sign(o):Math.abs(s2)>.3?Math.sign(s2):sg,up=e.dn?0:1;
+  u.fv=u.fv||[0,0,0,0,0,0,0];u.fp=[-f*(low?-.14:.13)*k,-(s*(low?-.08:.1)+s2*.09*up)*k,-side*.4*k*up,(head?.8:2)*k*up,-(s*.14+s2*.26*up)*k,-(f*.3)*k*(head?1.2:.6),side*Math.min(1,k)*up*(low?0:1)];u.f0=u.fv.slice();u.ft=cb?-SWING_HIT/1000:0}
 // Each browser is the authority on its own health: the shooter reports hits, the victim checks they're possible and applies them.
 function damageEntity(e,amt,head,shooterId,pt,wkey){
   if(!e.alive||e.st==='bus')return;
@@ -7979,8 +7983,10 @@ function poseModel(e,dt){
   else if(lo&&!RM){const k=u.lo.b*u.lo.am*Math.sin(e.walk);pf[1]+=k*.2;pf[0]+=u.lo.b*.02*Math.sin(now*.0036)}   // (crawling: the shoulders turn against the hips; and out of breath)
   if(u.fp){   // just been hit (hurtFx)
     u.ft+=dt;const t=u.ft,q=t<.04?0:(t-.04)/.047,k=t<0?0:t<.04?t/.04:q<7?FLINCH[q|0]+(FLINCH[(q|0)+1]-FLINCH[q|0])*(q%1):0;
-    for(let i=0;i<4;i++)u.fv[i]=t<.04?u.f0[i]+(u.fp[i]-u.f0[i])*k:u.fp[i]*k;
-    if(t>=.04&&q>=7)u.fp=null;else{pf[0]+=u.fv[0];pf[14]+=u.fv[1];pf[1]+=u.fv[2]}}
+    for(let i=0;i<7;i++)u.fv[i]=t<.04?u.f0[i]+(u.fp[i]-u.f0[i])*k:u.fp[i]*k;
+    u.keep=clamp((7-q)/2,0,1);
+    if(t>=.04&&q>=7)u.fp=null;else{pf[0]+=u.fv[0];pf[14]+=u.fv[1];pf[1]+=u.fv[2];
+      const a=Math.abs(u.fv[6]),s=u.fv[6]>0?1:0;pf[2+3*s]-=.7*a;pf[4+3*s]+=(s?.6:-.6)*a;if(s){pf[17]+=.08*a;pf[18]+=.16*a}}}   // (the struck side's arm, flung back)
   if(lt){pf[0]-=lt*.25;if(u.cbw>.01){pf[2]+=lt*.4*u.cbw;pf[12]+=lt*.5*u.cbw}}
   // the swing: from whatever was showing when it started (u.sf), through the keys on a smooth curve, held at contact for
   // HIT_STOP on a hit (e.swHit), and after it ends (or is cut short) blended back over SWING_REL from where it stopped (u.sr)
@@ -8005,6 +8011,7 @@ function poseModel(e,dt){
   if(LX&&(e.lxo||e.lxForce))LX.emote(e,u,pf,m,now);   // an emote or a victory pose from the Locker's extras (locker-extra.js)
   if(hh){const q=healAt(e,u,k8);if(u.hd)pf[0]+=(.2+.03*HL.b)*q;else{pf[0]-=.17*q;pf[1]+=.09*HL.s*q}}else u.hk=0;   // a heal: the head back to drink, or bent over a wound (healAt)
   posePut(u,pf);if(lh)lowArms(e,u,0);
+  if(u.fp){u.bones[7].rotation.set(u.fv[5],0,u.fv[4]);if(!lo&&!air&&!e.glide)headKeep(e,u,m)}
   if(u.glk>.01&&!u.gun.visible){u.glider.updateMatrix();const w=ge*(e.glide?1:clamp(u.glk*2-.6,0,1));for(let k=0;k<2;k++){const h=GS?GS.hands[k]:null;if(GS&&!h)continue;if(h)_ht.set(h[0],h[1],h[2]);else _ht.set(k?.48:-.48,0,0);_ht.applyMatrix4(u.glider.matrix);armIK(u,k,_ht,GS&&GS.pole?GS.pole[k]:GLIDE_POLE[k],w)}}
   // ---- the held item. A weapon sits with its grip in the right hand (HOLD), turned a little toward where the
   // crosshair is, and tips up and down with the aim; everything else here is added on top and turns about the hand.
@@ -8070,6 +8077,7 @@ function poseModel(e,dt){
       const a=GSTOW[WEAP[u.gq]&&famOf(u.gq)!=='pi'?0:1],b=GSTOW[H.one?1:0],k=sm01((p-SW_IN+.12)/.24),q=swq;
       x+=(a[0]+(b[0]-a[0])*k-x)*q;y+=(a[1]+(b[1]-a[1])*k-y)*q;z+=(a[2]+(b[2]-a[2])*k-z)*q;rx+=(a[3]+(b[3]-a[3])*k)*q}
     else{const q=u.sw*u.sw;y-=q*.3;rx-=q*.9}}}
+  const ha=u.fp?u.fv[6]:0;if(ha>0){z+=.2*ha;x+=.08*ha;rx+=.45*ha}   // (hit on the right: the gun arm flung back)
   g.rotation.set(rx,ry,rz,'YXZ');_gh.set(0,0,.12).applyQuaternion(g.quaternion);g.position.set(x-_gh.x,y-_gh.y,z+.12-_gh.z);   // turned about the hand, which stays put
   if(hh){const q=u.hk,b1=u.bones[1],up=u.sw>0&&!RM?u.sw*u.sw*.3:0;
     // a heal: before the chest in both hands, and in use a bottle's neck to the mouth, tipped further the emptier it gets, or the box
@@ -8091,7 +8099,7 @@ function poseModel(e,dt){
   if(rlp>=0)rlHands(u,g,gk,rlp,H);
   else if(H.one){if(ak>.01)armIK(u,0,_ht.set(-.045,-.07,.16).applyMatrix4(g.matrix),GH_POLE[0],ak)}
   else{const rl=e.reloadT>0?Math.min(1,(1-e.reloadT/Math.max(.1,wReload(WEAP[gk],0)))*6,e.reloadT*4):0;
-    const hf=H.ff&&H.ff[WEAP[gk].fam]!=null?H.ff[WEAP[gk].fam]:H.f;_ht.set(0,-.04-.06*rl,.12-hf*(1-rl*.6)).applyMatrix4(g.matrix);armIK(u,0,_ht,GH_POLE[0],1-swq)}
+    const hf=H.ff&&H.ff[WEAP[gk].fam]!=null?H.ff[WEAP[gk].fam]:H.f;_ht.set(0,-.04-.06*rl,.12-hf*(1-rl*.6)).applyMatrix4(g.matrix);armIK(u,0,_ht,GH_POLE[0],(1-swq)*clamp(1+ha*1.4,0,1))}
 }
 // Holding a weapon (November 2026): P is the pose for the rest of the body, h where the right hand grips (the body's
 // units, before the hips turn), f how far in front of the grip the left hand holds (ff: per family, the SMGs' by the magazine). GH_POLE: where the elbows point.
@@ -8112,7 +8120,16 @@ function healAt(e,u,k){const it=e.useT>0?e.inv[e.useSlot]:null,H=it&&HEALS[it.t]
     else{const n=Math.round(T/1.22),c=HL.p*n,i=Math.min(n-1,Math.floor(c)),q=c-i;HL.s=i%2?-1:1;HL.g=sm01((q-.24)/.24)*(1-sm01((q-.84)/.16));HL.b=RM?0:q<.24?Math.sin(Math.PI*q/.24):q<.48||q>.84?0:Math.sin(Math.PI*(q-.48)/.18)**2}u.hp=HL.p;u.hs=HL.s;u.hg=HL.g}
   else{HL.p=u.hp||0;HL.s=u.hs||1;HL.g=u.hg||0}
   return u.hk=(u.hk||0)+(to-(u.hk||0))*k}
-function posePut(u,P){const b=u.bones;b[0].rotation.y=u.hipT||0;b[1].rotation.set(P[0],P[1],P[14]);
+// While a hit shows, the middle of the drawn head is kept within HEAD_OFF of where you stand, since that is where a shot at
+// the head counts (hitboxes): the chest is turned back under it by as much as running and the hit would carry it further.
+const HEAD_OFF=.1,_hkc=new V3(),_hkh=new V3(),_hkt=new V3(),_hkq=new THREE.Quaternion(),_hkp=new THREE.Quaternion(),_hki=new THREE.Quaternion();
+function headKeep(e,u,m){const b0=u.bones[0],b1=u.bones[1];m.updateMatrix();b0.updateMatrix();b1.updateMatrix();
+  _hkc.set(0,0,0).applyMatrix4(b1.matrix).applyMatrix4(b0.matrix).applyMatrix4(m.matrix);_hkh.set(0,HEAD_MID-SPINE_Y,0).applyMatrix4(b1.matrix).applyMatrix4(b0.matrix).applyMatrix4(m.matrix);
+  const x=_hkh.x-e.pos.x,z=_hkh.z-e.pos.z,d=Math.hypot(x,z);if(d<=HEAD_OFF)return;
+  const w=1-(1-HEAD_OFF/d)*u.keep,tx=e.pos.x+x*w-_hkc.x,tz=e.pos.z+z*w-_hkc.z;_hkh.sub(_hkc);const r=_hkh.length();
+  _hkt.set(tx,Math.sqrt(Math.max(0,r*r-tx*tx-tz*tz)),tz).normalize();_hkq.setFromUnitVectors(_hkh.normalize(),_hkt);
+  _hkp.multiplyQuaternions(m.quaternion,b0.quaternion);_hki.copy(_hkp).invert();b1.quaternion.premultiply(_hki.multiply(_hkq).multiply(_hkp))}
+function posePut(u,P){const b=u.bones;b[0].rotation.y=u.hipT||0;if(b[7])b[7].rotation.set(0,0,0);b[1].rotation.set(P[0],P[1],P[14]);
   for(let k=0;k<2;k++){_pe.set(P[2+3*k],P[3+3*k],P[4+3*k],'ZXY');b[2+k].quaternion.setFromEuler(_pe);b[2+k].position.x=ARM_P[k][0]+P[9+k];b[4+k].quaternion.setFromAxisAngle(ARM_AX[k],P[12+k])}}
 // carries the held item along with the right hand (hips x chest x upper arm x forearm, the elbow's rest place undone); at
 // rest that is nothing, so a weapon is where it always was
