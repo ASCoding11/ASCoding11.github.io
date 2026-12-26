@@ -72,6 +72,9 @@ Credits are only ever earned by driving; nothing is for real money.
   (`data-board-in="#netRank"`), so they can never cover the steering. Whoever has been there longest is the host and
   carries `rd` (round id, place, start time); if they leave, the next one keeps the same round. Other cars are
   projected forward along their curve (`Net.move`), and cars only nudge each other.
+- **Sheets on a short window:** the last buttons of Settings and How to drift sit in `.acts`, which sticks to the bottom
+  of the sheet, so Done is always in view (its offsets are the padding of `.box`). While a sheet is open a message shows
+  at the top, off those buttons.
 - **Saved** in this browser: `drift:save` (credits, cars, parts, tuning, looks, bests, daily, settings,
   and `race`: last strength picked, and best time, lap and finish for each circuit, repaired by `DR.raceClean`; a save without it is fine),
   `drift:name`, `keybinds:drift`. `clean()` repairs whatever it reads. While `DRIFT_PREVIEW` is on, Settings has

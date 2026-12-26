@@ -10,7 +10,7 @@
  */
 (function (G) {
   'use strict';
-  var SQ = G.SQ, clamp = SQ.clamp, FOOT = 0.21, HATS = { bow: 1, beanie: 1, crown: 1 };
+  var SQ = G.SQ, clamp = SQ.clamp, FOOT = 0.21, HATS = { topper: 1, bonnet: 1, bow: 1, beanie: 1, crown: 1 };
   function mix(a, b, k) { return a + (b - a) * k; }
   function ease(k) { k = clamp(k, 0, 1); return k * k * (3 - 2 * k); }
   // from the body to the picture and back

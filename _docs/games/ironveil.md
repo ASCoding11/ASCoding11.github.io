@@ -1341,6 +1341,19 @@ and so is each of a bush's masses (each has a stream of its own): Low builds coa
 leaf cards, and three of a bush's ring of masses, a little bigger. They cost about 4 to 8% more triangles a frame on
 Low and 6 to 15% on High, with the same number of draw calls.
 
+**A man in plain sight can be seen (25 December 2026; test: `tests/seen.js`, all four with `all`).** In Night Drop, the
+Rail Yard, the Chateau and The Clock Tower nearly half of all views of a man in the open at 10 to 30 m had him as dark as
+what stood behind him, on Medium and High (Low already had `far`). `fig`, the light on figures, is now three to five times
+what it was in the moods `storm`, `fire`, `moon` and `dusk` (`sky.js`), with `far` cut by as much so Low is as it was at a
+distance, and the Rail Yard has a little more light from the sky, the fire and the haze (its sky is still black). One
+view of 122 is left. The first go at Night Drop (0.7) left it too dim in some places: judge a change by all
+four missions and more than one run. Warzone's night is made from `night`, which
+did not change.
+
+**The Radio Mast's searchlight is dimmer (26 December 2026).** It holds on you for as long as the fight lasts, and at 70 the
+snow round you was flat white with nothing in it. At 22 (`compound.js`) it is still the brightest thing on the map, and the
+snow, the grass and the men in it keep their shape. When and how it finds you did not change.
+
 **The words on the picture read on anything (25 December 2026).** Every word of the HUD has a dark rim (`--shadow`,
 `index.html`), the quieter ones are a solid grey (`--dim` on `#hud`), and the bars, pips and diamonds have a thin dark
 edge. Before, white over lit snow or a dusk sky was as good as gone, because a see-through white shows its own shadow.
@@ -1720,6 +1733,13 @@ Leaving the window pauses the campaign (a controller has no mouse whose release 
 mouse arrow is hidden on the picture while a controller is in use. `want` in `js/input.js` is whether the game still wants the
 mouse: one that the browser hands over after the pause menu opened is given back. Warzone's away clock (`I.padAt`) counts a
 button or stick that changes, not one that stays pressed.
+
+**Press once to aim (25 December 2026; test: `tests/tapaim.js`).** A setting, off unless the player turns it on
+(`aimTap`, `s-tap` in Settings, hidden with the Keys row on touch screens). With it on, the aim key or the right mouse
+button turns aiming on and the next press turns it off, for both sets of keys. Pressing the sprint key while moving
+forward also ends the aim, except through a sniper scope, where that key steadies your breath. A pause, a death or
+leaving the page ends it too (`I.drop`, `mode`). The touch Aim button always worked this way and controllers always hold
+the trigger, so neither reads the setting. Warzone shares it. Old saves have no `aimTap` and get the default.
 
 **Where an attack comes from (25 December 2026; test: `tests/attacks.js`).** While you hold The Bridge and The Crossroads a red "Enemy
 attack" marker stands on the side the men come in on, in the view, on the compass and on the round map: only while that attack is on,

@@ -74,12 +74,15 @@ why) before changing it.
 - **Flying.** Nothing in the air holds one shape. Straight flight and the boost each have two ends of a gust to drift
   between (`cruiseB`, `boostB`), mixed by `Poses.gust` on `S.wind`, arms and legs on their own times. Hanging still has three:
   `hang()` in `hero.js` carries him from `hoverB` through `hover` to `hoverC` on one gust for the arms and another for the legs,
-  so he really reaches both ends. A story scene that hangs him in the air sets `P.pose = 'hanging'` for the same drift, never
+  so he really reaches both ends (the .6 given to `gust` there leaves out its small swings, which used to leave him nearly still
+  for a few seconds now and then). A story scene that hangs him in the air sets `P.pose = 'hanging'` for the same drift, never
   one of those poses by itself, which holds him like a statue (`tests/moves.js` measures both over 10 s). Never
   change the rate given to `gust` while it runs, or it jumps: speed up `S.wind` instead. Steering leans the arms first and
   the legs about a sixth of a second later (`flying` in `js/hero.js`). Plain flight has one arm ahead; the boost has both arms
   swept back, so the two can be told apart. Straight up has its own shape (`climbA`, `climbB`). Pulling up from speed leans
-  back against it, then folds his chest over his knees (`brake`, `brakeB`, `overK`) and has him upright by 3/4 s. In a pose,
+  back against it, then folds his chest over his knees (`brake`, `brakeB`, `overK`) and has him upright by 3/4 s. The last
+  of the speed takes another second to go, and `brakeC` then `brakeD` carry him through it, picked by how fast he still is and
+  not by the clock (`haltK`): one arm drops while the other is still held out, one leg trails, then he rocks back. In a pose,
   `back` above 0 folds the chest forward. A staggered enemy folds over, then lurches once to catch himself (`slumpA`, `slumpB`).
   The boost and the climb once went missing for a while because the line that turned them on sat at the end of a `//` comment;
   `tests/moves.js` now checks that each looks different from plain flight and the hover.

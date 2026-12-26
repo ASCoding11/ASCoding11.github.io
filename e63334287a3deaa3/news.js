@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.101', title: 'Web Apps loads faster on sharp screens', kind: 'fix',
+     tags: ['Web Apps'], items: [
+      'On a MacBook or other Retina screen, the Web Apps page is now about a third smaller to download, and looks the same.']},
     {date: '2026-12-25', version: '2.233.100', title: 'Explore\'s list opens faster on sharp screens', kind: 'fix',
      tags: ['Explore'], items: [
       'On a MacBook or other Retina screen, the pictures on the Explore page are now about a quarter of the download, and look the same.']},

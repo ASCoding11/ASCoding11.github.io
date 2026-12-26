@@ -64,6 +64,16 @@ const tests = [
     assert.equal((await ask(ALICE, LIVE, { sku: 'emeralds_7' })).status, 403); assert.equal((await ask(ALICE, LIVE, { sku: 'boostball_flame' })).status, 403);
     assert.equal((await ask(ALICE, LIVE, { back: 'https://example.com/' })).status, 400);
   }],
+  ['checkout in Spanish: Stripe\'s page is too, and changing language closes the page left open', async () => {
+    fresh(true);
+    const en = (await ask(ALICE, LIVE)).data.url, es = (await ask(ALICE, LIVE, { lang: 'es' })).data.url;
+    assert.notEqual(es, en); assert.equal(st.sessions[0].status, 'expired', 'never two pages to pay on'); assert.equal(st.sessions.length, 2);
+    const p = st.sessions[1].params;
+    assert.equal(p.locale, 'es-419'); assert.match(p['custom_text[submit][message]'], /^Un solo pago, no es una suscripción\. Todas las ventas son definitivas\. No hay reembolsos\./);
+    assert.equal(p['line_items[0][price_data][product_data][description]'], PASS.aboutEs); assert.equal(p['line_items[0][price_data][unit_amount]'], '399');
+    assert.equal((await ask(ALICE, LIVE, { lang: 'es' })).data.url, es, 'the same page while it is open');
+    assert.ok(!('locale' in st.sessions[0].params));
+  }],
   ['webhook: gives the pass once, to the payer only; a full refund and a chargeback take it back', async () => {
     fresh(true);
     await ask(ALICE, LIVE); const s = paid();
