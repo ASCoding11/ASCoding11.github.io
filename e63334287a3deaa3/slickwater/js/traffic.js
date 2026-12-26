@@ -607,8 +607,8 @@
   };
   // after a jump, while the picture is still dark (Game.go, once the ground is there): the cars of the place before go, those here come, and drive for a moment so that they stand at the lights
   X.arrive = function () {
-    var F = G.focus, i, n = 0, w = X.want(), t0 = performance.now(); for (i = cars.length - 1; i >= 0; i--) { var c = cars[i]; if (c.v.keep || c.v.mission || c.v.driver) continue; if (Math.hypot(c.x - F.x, c.z - F.z) > A.gone) leave(c); else n++; }
-    if (n >= w * 0.7) return; look(); gather(); lanes(F.x, F.z); ringUp(1e9); for (i = 0; i < 600 && cars.length < w && performance.now() - t0 < 200; i++) come(true); t0 = performance.now(); for (i = 0; i < 120 && performance.now() - t0 < 120; i++) X.run(1 / 30, true);
+    var F = G.focus, i, n = 0, w = X.want(), t0; for (i = cars.length - 1; i >= 0; i--) { var c = cars[i]; if (c.v.keep || c.v.mission || c.v.driver) continue; if (Math.hypot(c.x - F.x, c.z - F.z) > A.gone) leave(c); else n++; }
+    if (n >= w * 0.7) return; look(); gather(); lanes(F.x, F.z); ringUp(1e9); t0 = performance.now(); for (i = 0; i < 600 && cars.length < w && (i < 150 || performance.now() - t0 < 200); i++) come(true); t0 = performance.now(); for (i = 0; i < 120 && performance.now() - t0 < 120; i++) X.run(1 / 30, true);
   };
   X.clear = function () { while (cars.length) { var c = cars[0]; drop(c); c.v.traffic = null; c.v.owner = null; } inside.clear(); calms = {}; pieces.forEach(function (p) { p.cars.length = 0; }); links.forEach(function (p) { p.cars.length = 0; }); X.density = 1; pack = null; ring = []; todo = null; ringX = 1e9; };
   X.run = function (dt, quiet) {

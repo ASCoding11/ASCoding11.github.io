@@ -203,7 +203,7 @@
     // (put sorts them into cells: find each again by where it stands)
     if (this.passing) this.H = this.H.filter(function (h) { return h.b && h.b.brk; });   // (only what can break is ever looked for again)
     var at = {}, s = this.set, key = 'yard ' + this.key, want = {}; this.H.forEach(function (h) { want[P.id[h.m]] = true; }); if (s.n) { P.put(key, s); if (this.H.length) for (i = 0; i < s.n; i++) { var w = i * N; if (!want[s.a[w + 7]]) continue; var id = s.a[w] + ' ' + s.a[w + 2] + ' ' + s.a[w + 7] + ' ' + s.a[w + 1]; (at[id] = at[id] || []).push(w); } this.H.forEach(function (h) { var q = at[Math.fround(h.x) + ' ' + Math.fround(h.z) + ' ' + P.id[h.m] + ' ' + Math.fround(h.y)]; h.a = s.a; h.w = q && q.length ? q.shift() : -1; }); }
-    slabs.put(key, this.K, this.mx, this.mz, this.r); nets.put(key, this.N, this.mx, this.mz, this.r); paints.put(key, this.G, this.mx, this.mz, this.r); Y.lots[this.key] = this; this.keep(); return this;
+    slabs.put(key, this.K, this.mx, this.mz, this.r); nets.put(key, this.N, this.mx, this.mz, this.r); paints.put(key, this.G, this.mx, this.mz, this.r); if (this.cars) RP.Parked.stand(key, this.cars); Y.lots[this.key] = this; this.keep(); return this;
   };
   Lot.prototype.near = function (on) {
     if (!!this.on === !!on) return; this.on = !!on; var W = RP.W, i; if (on) for (i = 0; i < this.B.length; i++) { if (!this.B[i].gone) W.addBox(this.B[i]); } else for (i = 0; i < this.B.length; i++) W.drop(this.B[i]); if (W.nav && Math.abs(this.mx - W.nav.x0 - 84) < 84 + this.r && Math.abs(this.mz - W.nav.z0 - 84) < 84 + this.r) W.navStale = true;
@@ -217,8 +217,14 @@
   // a thing and what hangs on it slide along (metres, in the lot's frame), its box with them
   Lot.prototype.slide = function (h, dx, dz) { if (!h || h.w < 0 || h.b && h.b.gone) return; var wx = dx * this.c + dz * this.s, wz = dz * this.c - dx * this.s, b = h.b; shift(h, wx, 0, wz); if (b) { if (b.x0 == null) { b.x0 = b.x; b.z0 = b.z; } if (this.on) RP.W.shift(b, b.x + wx, b.z + wz); else { b.x += wx; b.z += wz; } } Y.dirty(); };
   // a car of the same make every time: body in its colour, the rest as it is
-  Lot.prototype.car = function (m, x, z, yaw, tint, o) { o = o || {}; var h = this.add(m, x, z, yaw, Object.assign({ tint: tint }, o)); this.add(m + '+', x, z, yaw, { s: o.s, y: o.y, solid: false }); return h; };
-  Lot.prototype.drop = function () { this.near(false); var key = 'yard ' + this.key; P.drop(key); nets.drop(key); paints.drop(key); slabs.drop(key); delete Y.lots[this.key]; for (var i = moving.length - 1; i >= 0; i--) if (moving[i].h.lot === this) moving.splice(i, 1); };
+  // The city's own kinds stand there as they do at the kerb (js/parked.js): the same shapes, solid, and to be taken, pushed or shot. Ours are for what it has no
+  // shapes for (the tow lorry)
+  var REAL = { saloon: ['saloon', 'hatch', 'saloon', 'muscle', 'blackcar'], wagon: ['crossover', 'suv', 'minivan'], coupe: ['muscle'], van: ['van'], pickup: ['pickup'], cab: ['cab'], cabsuv: ['cabsuv'], icecream: ['icecream'] };
+  Lot.prototype.car = function (m, x, z, yaw, tint, o) {
+    o = o || {}; var k = REAL[m] || !Y.SOLID[m] && RP.Cars.kinds[m] && [m]; if (k) { var w = this.at(x, z, yaw || 0), r = Math.sin(w.x * 7.13 + w.z * 3.71) * 9137.7; r -= Math.floor(r); (this.cars = this.cars || []).push({ x: w.x, y: this.floor(w) + (o.y || 0), z: w.z, yaw: w.yaw, k: k[Math.floor(r * k.length)], hex: tint }); return null; }
+    var h = this.add(m, x, z, yaw, Object.assign({ tint: tint }, o)); this.add(m + '+', x, z, yaw, { s: o.s, y: o.y, solid: false }); return h;
+  };
+  Lot.prototype.drop = function () { this.near(false); var key = 'yard ' + this.key; if (this.cars) RP.Parked.stand(key, null); P.drop(key); nets.drop(key); paints.drop(key); slabs.drop(key); delete Y.lots[this.key]; for (var i = moving.length - 1; i >= 0; i--) if (moving[i].h.lot === this) moving.splice(i, 1); };
   Y.dirty = function () { P.dirty(); nets.stale = paints.stale = true; };
 
 

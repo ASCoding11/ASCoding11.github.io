@@ -67,9 +67,15 @@
     if (RP.test && !RP.live && !RP.waits || !RP.City.count || RP.Switch && RP.Switch.busy) return false; if (focus.y < -4 || !short()) { gapT = 0; return false; }
     if ((gapT += dt) < 0.3) return true; gapT = 0; if (RP.lost) RP.lost.waits = (RP.lost.waits || 0) + 1; var h = halted = {}; gone = false; G.loading = true; sound(); dark(true); wait(focus.x, focus.z).then(function () { if (halted !== h) return;   /* (sent somewhere else meanwhile) */ [0, 0.7].forEach(function (s) { var x = focus.x + focus.vx * s, z = focus.z + focus.vz * s; if (lacks(x, z)) never[RP.City.key(x, z)] = 1; }); halted = G.loading = false; acc = 0; sound(); dark(false); if (gone) pause(true); gone = false; }); return true;
   }
+  // the street is full when the picture comes back: people and cars are put there in the dark, as the camera will see it (when a game starts its ground isn't there yet)
+  function arrive(p) {
+    [p, p.vehicle].forEach(function (e) { if (e && e.rpos) e.rpos.copy(e.pos); }); RP.Cam.update(1 / 60, p);
+    ['Traffic', 'Peds'].forEach(function (k) { if (RP[k] && RP[k].arrive) try { RP[k].arrive(); } catch (e) { console.error(e); } });   // (an empty street is better than a dark picture for good)
+  }
+  var trips = 0;
   Game.go = function (at, o) {
     o = o || {}; if (typeof at === 'string') at = RP.PLACES[at]; var d = at.door, x = d ? d[0] : at.x, z = d ? d[1] : at.z, yaw = d ? d[2] : at.yaw || 0, y = at.y || 0, p = G.player, v = p && p.vehicle;
-    if (halted) { halted = false; sound(); } G.loading = true; dark(true, o.first); RP.HUD && RP.In.reset();
+    var mine = ++trips; if (halted) { halted = false; sound(); } G.loading = true; dark(true, o.first); RP.HUD && RP.In.reset();
     return sleep(RP.test ? 0 : 380).then(function () {
       if (S.here() === 1) return; look(x, y, z); (function on() { if (S.here() === 1) return; if (S.stuck() || navigator.onLine === false) $('fadeSay').textContent = said = RP.t('No connection. The game goes on when it is back'); else tellHow(5, S.here()); setTimeout(on, 200); })(); return S.all();   // (people and cars: they come behind the title, and somebody was quick)
     }).then(function () {
@@ -78,11 +84,13 @@
       p = G.player; y = W.ground(x, z, (at.y == null ? 0 : at.y) + 1.6).y; if (o.car && v && !o.fresh) { v.pos.set(x, y, z); v.yaw = yaw; v.v = 0; if (v.vel && v.vel.set) v.vel.set(0, 0, 0); v.ppos = null; } else if (p && p.vehicle) RP.Vehicles.exit(p);
       if (p) { RP.Player.loose(p); p.pos.set(x, y, z); p.vel.set(0, 0, 0); p.yaw = yaw; p.ppos = null; p.onGround = true; p.fallStart = y; p.graceT = G.time + 3; RP.Cam.reset(p); }
       W.navStale = false; W.buildNav(x, z, y);   // (all at once, while it is dark: a bit a frame it stays that of the place before for a second or two, and nobody here finds their way)
-      // the street is full when the picture comes back: people and cars are put there now, as the camera will see it (when a game starts its ground isn't there yet)
-      if (p) { [p, p.vehicle].forEach(function (e) { if (e && e.rpos) e.rpos.copy(e.pos); }); RP.Cam.update(1 / 60, p); ['Traffic', 'Peds'].forEach(function (k) { if (RP[k] && RP[k].arrive) try { RP[k].arrive(); } catch (e) { console.error(e); } });   /* (an empty street is better than a dark picture for good) */ }
+      if (p) arrive(p);
       if (!o.warm) return; warmed = true; return R.warm(function (n, all) { tellHow(4, n / all, n, all); });
     }).then(function () {
-      p = G.player; G.over = false; if (o.then) o.then(p); G.loading = false; acc = 0; if (RP.test && !RP.live) tick(1 / 60); dark(false); return p;
+      p = G.player; G.over = false;
+      if (o.then) o.then(p); if (mine !== trips) return p;   // (a job that goes on somewhere else at once: that journey ends the wait. This one used to, and then the city never fetched the second place: hung after Try again)
+      if (p && o.then) { var q = p.pos, moved = Math.hypot(q.x - x, q.z - z) > 8; look(q.x, q.y, q.z); if (moved || o.warm) arrive(p); }   // (the job has put you somewhere else: the first one begins in a car 40 m from here, and round here there are no sidewalks)
+      G.loading = false; acc = 0; if (RP.test && !RP.live) tick(1 / 60); dark(false); return p;
     });
   };
 

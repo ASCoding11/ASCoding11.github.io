@@ -23,7 +23,12 @@ city, versions to raise, traps) and `slickwater.md` (the game, its owners' rules
 - **Nobody talks behind a black screen** while a room is still loading (`K.black` in `js/story/kit.js`).
 - **The far crowd** broke and was switched off for good when somebody pressed New game while it was still being prepared (`H.seen` in `js/through.js`).
 - **Streets are full when you arrive.** When a game began, after Try again or a job from the list, people and cars were put round the place you came *from*: Times Square at night had 4 people in front of you, now 48 to 66. The new
-  place is the centre before anything starts (`begin` in `js/main.js`), and `Peds.arrive` and `Traffic.arrive` fill it while the picture is dark. `tests/arrive-check.js`.
+  place is the centre before anything starts (`begin` in `js/main.js`), and `Peds.arrive` and `Traffic.arrive` fill it while the picture is dark. `tests/arrive-check.js`. They fill it once more after the job has put you
+  in your place (`arrive` in `js/main.js`): a new game ends its journey 40 m from the car you then sit in.
+- **Try again hung** when the job sent you on at once (Lost Property, the apartment): the first journey said it was done while the second had only begun, so nobody fetched the second place. Only the last journey ends the wait
+  now (`trips` in `Game.go`). `tests/pockets-check.js`.
+- **The cars in the pound, Bastion's yard and back yards are the city's own** (`Lot.car` in `js/sets/kit.js` hands them to `RP.Parked.stand`): the same shapes as at the kerb, and you can take, push and shoot them. The crude
+  ones built in `js/sets/models.js` are gone but for the tow lorry, the boat and the cart. The first thing a new player sees is that pound. The city's trees are kept out of it (`clear` in `js/sets/pound.js`).
 - **The title of a job** goes under the goal's plate and not over the map in low windows (`under` in `js/hud.js`, `tests/title-check.js`). **Guards** have a heavier walk of their own.
 - **Slow Tail:** parked right on the mark, the van could stop just out of earshot and the meter never began.
 - **The site's own play test** (`_tests/games/slickwater.mjs`, `node _tests/run.mjs slickwater`) is written for this version. The one on `main` is for the first version and breaks once this goes in, so both go in together.

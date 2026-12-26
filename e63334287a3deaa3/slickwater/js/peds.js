@@ -480,8 +480,8 @@
   }
   // the same while the picture is still dark (Game.go, once the ground is there): 0.4 s at most, the rest comes as above
   X.arrive = function () {
-    var F = G.focus, t0 = performance.now(), i, n; if (Math.hypot(F.x - lx, F.z - lz) > 60 && L.length) { behind(); if (lx < 1e8 || L.length < room() * 0.92) for (i = L.length - 1; i >= 0; i--) if (!L[i].keep) drop(i); }
-    lx = F.x; lz = F.z; behind(); n = room(); if (L.length >= n * 0.92) return; sides.clear(); walks = []; round(); more(1e9); behind(); n = room(); for (i = 0; i < 4000 && L.length < n && performance.now() - t0 < 400; i++) come(true);
+    var F = G.focus, t0, i, n; if (Math.hypot(F.x - lx, F.z - lz) > 60 && L.length) { behind(); if (lx < 1e8 || L.length < room() * 0.92) for (i = L.length - 1; i >= 0; i--) if (!L[i].keep) drop(i); }
+    lx = F.x; lz = F.z; behind(); n = room(); if (L.length >= n * 0.92) return; sides.clear(); walks = []; round(); more(1e9); behind(); n = room(); t0 = performance.now(); for (i = 0; i < 4000 && L.length < n && (i < 200 || performance.now() - t0 < 400); i++) come(true);   // (the clock starts here: in a new game finding the sidewalks took all of it, and nobody came)
     for (i = 0; i < L.length; i++) going(L[i]); fresh = L.length < n * 0.92 ? 6 : 0; if (RP.Chars && RP.R && RP.R.scene) for (i = 0; i < 20; i++) { madeT = 0; dressing(); }
   };
   X.start = function () { var C = RP.Crowd, k; bodyT = G.time + 6; if (C && C.update && RP.R && RP.R.camera) for (k = 0; k < 40 && C.ready() < 6; k++) C.update(0.13);   // (behind the loading picture: the first six bodies)
