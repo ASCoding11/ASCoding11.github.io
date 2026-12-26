@@ -297,6 +297,9 @@
         M.say(WHO, 'Another tank, coming in by the east road. Stay out of sight of the lane until it stops.', 5); }
       // (it is half a minute on the road, forty seconds before `road` above, and until 25 December 2026 there was nothing to do but wait for it: two riflemen come ahead of it, over the fields west of the yard)
       if (ph === 6 && !st.scouts && st.t > 3) { st.scouts = 1; if (tank(2).tank.state === 'drive') EN.wave(2, 0, [G_W, G_NW]); }
+      // (and those two were beaten ten seconds in, with 24 s of nothing left before it stopped: two more set off once they are, never on top of them, and not so late that they arrive with the tank)
+      if (ph === 6 && st.scouts === 1 && st.t > 11 && st.t < 24 && !EN.queue.length && EN.alive() <= 1 && tank(2).tank.state === 'drive') { st.scouts = 2; EN.wave(2, 0, [G_W, G_NW]);
+        M.say(WHO, 'Two more in the west field. Deal with them before the tank gets here.', 4); }
       // --- mortars: the second attack and the fall-back
       if ((ph === 2 && st.sent) || ph === 4) { mortT -= dt; if (mortT <= 0) { mortT = 2.6 + Math.random() * 2.8; mortar(); } }
       for (let i = bombs.length - 1; i >= 0; i--) { const q = bombs[i]; q.t -= dt; if (q.t <= 0) { bombs.splice(i, 1); burst(q); } }

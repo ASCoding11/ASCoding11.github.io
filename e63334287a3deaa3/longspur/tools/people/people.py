@@ -221,6 +221,7 @@ def build(kind, root, outdir, over=None):
         used = cover(a.shape, uv)
         pl = place(uv, vt, V, dom, A); pl['rgb'] = a.copy(); pl['u'], pl['v'] = np.meshgrid((np.arange(A) + .5) / A, (np.arange(A) + .5) / A)
         lab, ik = isles(used, pl); pl['isle'] = lambda *k: np.isin(ik[lab], k); pl['lab'] = lab; pl['bone'] = lambda n_: P[IDX[n_]]
+        pl['normal'] = lambda m=m: np.asarray(Image.open(find(m, 'normal')).convert('RGB').resize((A, A))).astype(np.float32) / 127.5 - 1      # the surface's tilt, for a rule that wants its folds
         for op in spec.get('ops', {}).get(which, []): a = op(a, pl)
         wa = wb = np.zeros((A, A), np.float32)
         if which == 'body':

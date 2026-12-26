@@ -108,6 +108,8 @@
       mk('kit_nylon_w', 'cordura', { wet: 0.45, macro: 0.15, fr: 0.6 }); mk('kit_hard_w', 'hide', { r: 1.12, wet: 0.5, macro: 0.1, fr: 0.25 }); }
     else { mk('kit_camo_e', 'camo_e', { wet: 0.4, macro: 0.2 }); mk('kit_camo_f', 'camo_f', { wet: 0.4, macro: 0.2 });
       mk('kit_nylon', 'cordura', { wet: 0.45, macro: 0.15 }); mk('kit_hard', 'hide', { r: 1.12, wet: 0.5, macro: 0.1 }); }
+    // the photo-real bodies' cloth in the same camouflage (real.js)
+    if (MO.real) MO.real.mats(W ? [{ name: 'real_kit_snow_e', fam: 'snow_e', frost: FROST(1.2) }, { name: 'real_kit_olive_w', fam: 'olive_w', frost: FROST(1.2) }] : [{ name: 'real_kit_camo_e', fam: 'camo_e' }, { name: 'real_kit_camo_f', fam: 'camo_f' }]);
     if (made.lens) return; made.lens = true;
     const L = new THREE.MeshStandardMaterial({ color: new THREE.Color(1, 1, 1), roughness: 0.08, metalness: 0.75, vertexColors: true, envMapIntensity: 2.0 });
     MO.patchStd(L, { wet: 0, macro: 0, key: 'lens' }); MO.addMat('kit_lens', L, {});
@@ -368,7 +370,7 @@
         knob(x, E[1] + 0.004, -0.058, 0.05, 0.066, 0.03, -1, K.pad ? col(HD, K.pad) : hc);
         if (hi) for (const [y, bn, r] of [[E[1] + 0.056, 'Up', 0.068], [E[1] - 0.052, 'Fo', 0.064]]) { on(n + bn); pad(NY, { a0: -PI, a1: PI, y0: y, y1: y + 0.018, cx: x, cz: -0.002, rx: r, rz: r * 1.1, t: 0.004, e: 0.003, n: 14, m: 3 }, gd, NS); } }      // (the strap above the elbow rides on the upper arm)
       on(n + 'Th'); const tx = J[n + 'Th'][0], L = B.legAt(0.65);
-      soft(U, 0.15, 0.17, 0.026, tx + s * (L[0] + 0.008), 0.64, 0.01, [0.92, 0.92, 0.92], { r: 0.01, puff: 0.012, sag: 0.6, ry: sy, rx: 0.05 }); soft(U, 0.156, 0.05, 0.014, tx + s * (L[0] + 0.024), 0.708, 0.01, [0.78, 0.78, 0.78], { r: 0.005, puff: 0.006, sag: 0.5, ry: sy, rx: 0.06, fl: NS }); if (hi) for (const z of [-0.045, 0.065]) ball(HD, 0.005, tx + s * (L[0] + 0.034), 0.695, z, 0.6, 1, 1, hd, 6, 4, NS);
+      if (!c.real) soft(U, 0.15, 0.17, 0.026, tx + s * (L[0] + 0.008), 0.64, 0.01, [0.92, 0.92, 0.92], { r: 0.01, puff: 0.012, sag: 0.6, ry: sy, rx: 0.05 }), soft(U, 0.156, 0.05, 0.014, tx + s * (L[0] + 0.024), 0.708, 0.01, [0.78, 0.78, 0.78], { r: 0.005, puff: 0.006, sag: 0.5, ry: sy, rx: 0.06, fl: NS }); if (hi && !c.real) for (const z of [-0.045, 0.065]) ball(HD, 0.005, tx + s * (L[0] + 0.034), 0.695, z, 0.6, 1, 1, hd, 6, 4, NS);
       if (K.knee) { on(n + 'Sh'); const Kn = J[n + 'Sh'];      // knee pad: a hard cap on a soft pad on the knee, straps above and below it
         knob(tx, Kn[1] + 0.006, 0.098, 0.058, 0.08, 0.034, 1, K.pad ? col(HD, K.pad) : hc);
         for (const [y, bn] of K.legging ? [[Kn[1] + 0.052, 'Th']] : [[Kn[1] + 0.052, 'Th'], [Kn[1] - 0.078, 'Sh']]) {      // (the strap under the knee is under a legging)
@@ -388,7 +390,8 @@
 
     // ===== the head. The head is at 1.53 (its bone); the skull's top at 1.78, eyes at 1.672. What is worn on the face lies on B.skull.
     on('head');
-    const face = K.face, masked = face !== 'scarf', EY = 1.672, HY = 1.672;
+    // (ours, with a photo-real face: the scarf is pulled down round the neck and the goggles are up on the helmet, so you can see who he is)
+    const face = K.face, masked = face !== 'scarf', bare = c.face && F, eyes = bare && K.eyes === 'goggles' ? null : K.eyes, EY = 1.672, HY = 1.672;
     const onHead = (a, y, off) => { const p = B.skull(a, y, 1), l = Math.hypot(p[0], p[2]) || 1; return [p[0] + p[0] / l * off, y, p[2] + p[2] / l * off]; };
     const overH = (a0, a1, y0, y1, o) => Object.assign({ a0: a0, a1: a1, y0: y0, y1: y1, rx: 1, rz: 1, r: 0.095, on: (a, y, off) => onHead(a, y, (o.off || 0) + off) }, o);
     const disc = (mat, pts, x, y, z, tx, ty, cl, n, fl) => put(MO.lathe(pts, N(n || 14)), mat, new THREE.Matrix4().makeRotationY(ty).multiply(new THREE.Matrix4().makeRotationX(PI / 2 + tx)).setPosition(x, y, z), cl, fl);      // a turned part whose axis points out of the face (tx: tipped down, ty: turned to his left)
@@ -402,7 +405,7 @@
     else {      // a scarf over the nose and mouth, wound round the neck, its knot behind; the face above is the figure's own (rig())
       const sc = bc, sd = col(NY, K.bala, 0.75), fold = (q, k) => { for (let i = 0; i < q.C.length; i += 3) { const a = Math.atan2(q.P[i], q.P[i + 2]), v = Math.abs(Math.sin(q.P[i + 1] * 150 + Math.sin(a * 2 + 0.7) * 2.2 + 0.6)); for (let h = 0; h < 3; h++) q.C[i + h] *= 0.72 + 0.28 * Math.pow(v, 0.6); } return q; };
       const wave = (a, y) => 0.0042 * (Math.pow(Math.abs(Math.sin(y * 150 + Math.sin(a * 2 + 0.7) * 2.2 + 0.6)), 0.7) - 0.6);      // (the scarf's folds run round the head, dipping and rising)
-      fold(put(B.pad({ a0: -PI, a1: PI, y0: (a) => 1.556, y1: (a) => 1.6565 - 0.03 * sm(0.5, 1.7, Math.abs(a)) + 0.006 * Math.exp(-a * a * 14), rx: 1, rz: 1, r: 0.09, n: N(28), m: hi ? 11 : 4, t: 0.011, e: 0.008, on: (a, y, off) => onHead(a, y, off + (hi ? wave(a, y) * sm(0, 0.006, off) : 0)) }), NY, null, sc, { bl: ['chest', 1.53, 1.58] }));
+      if (!bare) fold(put(B.pad({ a0: -PI, a1: PI, y0: (a) => 1.556, y1: (a) => 1.6565 - 0.03 * sm(0.5, 1.7, Math.abs(a)) + 0.006 * Math.exp(-a * a * 14), rx: 1, rz: 1, r: 0.09, n: N(28), m: hi ? 11 : 4, t: 0.011, e: 0.008, on: (a, y, off) => onHead(a, y, off + (hi ? wave(a, y) * sm(0, 0.006, off) : 0)) }), NY, null, sc, { bl: ['chest', 1.53, 1.58] }));
       crumple(turn(NY, [[0.07, 1.5], [0.09, 1.508], [0.1, 1.524], [0.0985, 1.538], [0.092, 1.546], [0.098, 1.556], [0.096, 1.572], [0.086, 1.585], [0.076, 1.588]], 0, 0, 0.01, sc, { n: 24, sz: 1.06, fl: { bl: ['chest', 1.52, 1.58] } }), 0.012, 30, 0.7);
       crumple(soft(NY, 0.05, 0.042, 0.034, 0, 1.592, -0.108, sd, { r: 0.014, puff: 0.006, fl: NS }), 0.006, 60, 0.5); for (const [x, z, rz] of [[0.016, 0.05, 0.16], [-0.014, 0.075, -0.2]]) crumple(soft(NY, 0.036, 0.088, 0.008, x, 1.545, -0.118 - z * 0.06, sd, { r: 0.003, puff: 0.003, rx: 0.2, rz: rz, fl: NS }), 0.008, 40, 0.5);
       if (K.winter) {      // winter: a thick wool scarf, wound a second time round the neck, its two ends hanging down the chest
@@ -431,12 +434,12 @@
       for (const s of [-1, 1]) { const L = []; for (let i = 0; i <= 3; i++) L.push(onHead(s * lerp(1.3, 2.4, i / 3), lerp(1.69, 1.715, i / 3), 0.006)); ribbon(NY, L, 0.018, 0.004, hd, { m: 5 }, NS); } }
     // eyes: goggles (a frame, a lens, a strap round the head), or wrap-round glasses
     const ER = masked ? [0.102, 0.112] : [0.097, 0.107];
-    if (K.eyes === 'goggles' && face !== 'gas' && face !== 'mask') {
+    if (eyes === 'goggles' && face !== 'gas' && face !== 'mask') {
       const nose = (k) => (a) => EY - k + 0.62 * k * (1 - sm(0.0, 0.3, Math.abs(a))), brow = (k, e) => (a) => EY + k - 0.35 * k * sm(e - 0.25, e, Math.abs(a));
       pad(HD, { a0: -1.02, a1: 1.02, y0: nose(0.029), y1: brow(0.028, 1.02), cz: -0.006, rx: ER[0] - 0.004, rz: ER[1] - 0.004, t: 0.016, e: 0.007, n: 20, m: 7 }, hd);
       pad(LN, { a0: -0.86, a1: 0.86, y0: nose(0.0205), y1: brow(0.0205, 0.86), cz: -0.006, rx: ER[0] + 0.0095, rz: ER[1] + 0.0105, t: 0.0045, e: 0.006, n: 16, m: 5 }, lc);
       pad(NY, { a0: 0.98, a1: PI * 2 - 0.98, y0: (a) => EY - 0.013, y1: (a) => EY + 0.013, cz: -0.006, rx: ER[0] - 0.002, rz: ER[1] - 0.003, t: 0.005, e: 0.003, n: 18, m: 3 }, col(NY, 0x18181a), NS); if (hi) for (const s of [-1, 1]) box(HD, 0.02, 0.032, 0.007, s * (ER[0] * Math.sin(1.06) + 0.004), EY, -0.006 + Math.cos(1.06) * (ER[1] + 0.004), hc, { ry: s * 1.06, ch: 0.003, fl: NS }); }
-    else if (K.eyes === 'glasses') {
+    else if (eyes === 'glasses') {
       const under = (a) => EY - 0.0175 + 0.013 * (1 - sm(0.02, 0.24, Math.abs(a))) + 0.005 * sm(0.55, 0.9, Math.abs(a));
       pad(LN, { a0: -0.92, a1: 0.92, y0: under, y1: (a) => EY + 0.0135 - 0.003 * sm(0.5, 0.92, Math.abs(a)), cz: -0.006, rx: ER[0] + 0.002, rz: ER[1] + 0.005, t: 0.0035, e: 0.004, n: 18, m: 5 }, lc);
       pad(HD, { a0: -0.95, a1: 0.95, y0: (a) => EY + 0.011 - 0.003 * sm(0.5, 0.92, Math.abs(a)), y1: (a) => EY + 0.0185 - 0.003 * sm(0.5, 0.92, Math.abs(a)), cz: -0.006, rx: ER[0] + 0.002, rz: ER[1] + 0.005, t: 0.0055, e: 0.003, n: 18, m: 3 }, hd, NS);      // the frame's top bar
@@ -482,7 +485,7 @@
         const xs = K.nvg === 4 ? [-0.038, -0.013, 0.013, 0.038] : [-0.015, 0.015], tb = [[0.0, -0.022], [0.0115, -0.022], [0.0125, -0.014], [0.0125, 0.004], [0.0145, 0.006], [0.0145, 0.02], [0.0125, 0.023], [0.0112, 0.0225], [0.0105, 0.018]];      // the tubes side by side, pointing up and forward, the lenses at their ends
         for (const x of xs) { const out = Math.abs(x) > 0.03 ? Math.sign(x) * 0.16 : 0, m = xf(x, 1.795, fz + 0.046, 0.85, 0, -out); put(MO.lathe(tb, N(12)), HD, m, hc); put(new THREE.SphereGeometry(0.0106, N(10), 3, 0, 2 * PI, 0, PI / 2), LN, m.clone().multiply(new THREE.Matrix4().makeScale(1, 0.3, 1).setPosition(0, 0.0185, 0)), col(LN, 0x2a5a3a), NS); } }
       if (helm === 'fc' && K.mount && !K.nvg) box(HD, 0.026, 0.034, 0.014, 0, 1.768, fz + 0.012, hd, { rx: -0.75, ch: 0.003, fl: NS });
-      if (face === 'bala' || face === 'scarf' || face === 'resp') chin(hc1 ? 1.72 : 1.655, masked ? 0.003 : 0.013); }
+      if (face === 'bala' || face === 'scarf' || face === 'resp') chin(hc1 ? 1.72 : 1.655, masked || bare ? 0.003 : 0.013); }
     else if (helm === 'flare') {      // the old flared helmet, in a fabric cover with a band round it: the crown, the ridge where the skirt begins, the skirt swept out over the ears and the neck, a peak in front
       const prof = [[0.05, 0.133], [0.031, 0.1335], [0.052, 0.1285], [0.075, 0.1195], [0.096, 0.105], [0.112, 0.0855], [0.122, 0.062], [0.1275, 0.036], [0.129, 0.016], [0.1245, 0.0], [0.1245, -0.014], [0.128, -0.034], [0.1335, -0.052], [0.142, -0.069], [0.152, -0.081], [0.1575, -0.0855]].slice(1), P = (r, y, a, off, sh) => { const cc = Math.cos(a), tt = MO.sat((0.012 - y) / 0.1), fr = Math.pow(MO.sat((cc - 0.2) / 0.8), 1.2), bk = MO.sat((-cc - 0.3) / 0.7); return [Math.sin(a) * (r + off), HY + y + (0.125 * fr - 0.012 * bk) * tt - 0.02 * 0.1 * cc, -0.012 + cc * (r + off) * 1.09]; };
       const ring = (q, off, sh, m, flat) => { const p = [], s = []; for (let i = 0; i < m; i++) { const a = PI + i / m * 2 * PI, n = flat ? 0 : (MO.vnoise(Math.sin(a) * 4 * q[0] * 8 + 3, Math.cos(a) * 32 * q[0] + q[1] * 40 + 9) - 0.5); p.push(P(q[0], q[1], a, off + n * 0.002)); s.push(sh * (1 + n * 0.2)); } return { p: p, sh: s, b: [c.BI.head, c.BI.head], w: 1 }; }, m = lo ? 14 : 28, L = lo ? prof.filter((q, i) => i % 2 === 0 || i === prof.length - 1) : prof, last = prof[prof.length - 1];

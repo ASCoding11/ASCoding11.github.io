@@ -18,8 +18,8 @@ Everybody can put a heart on one photo; the one with the most is the Photo of th
 
 A show is 1, 3 or 5 rounds (5 unless you change it), each about 40 seconds (`LONG` in `show.js`; Bad Photographer is 46 to 56). `plan()` never repeats a
 kind until all have been on, and puts the kinds this phone hasn't played for longest first (`saysquish:had`), so two
-shows never repeat a kind: they bring ten of the seventeen, at least eight of the thirteen in `FAR` among them (there is only room for eight), the third brings five more, and the fourth the last two. A phone's very first show opens with a three-photo Class Photo, because that
-teaches the controls, then one of the thirteen kinds that play least like it (`FAR`), then two more of those and one other in any order; later shows can start with anything. The last round is double points and is sometimes on ice or on
+shows never repeat a kind: they bring ten of the eighteen, at least eight of the fourteen in `FAR` among them (there is only room for eight), the third brings five more, and the fourth the last three. A phone's very first show opens with a three-photo Class Photo, because that
+teaches the controls, then one of the fourteen kinds that play least like it (`FAR`), then two more of those and one other in any order; later shows can start with anything. The last round is double points and is sometimes on ice or on
 the moon. Every card shows the whole show as a strip of small pictures, and "On your own" has every kind to pick from.
 The first version opened every show with a full minute of Class Photo, so people didn't find out that
 there were other rounds.
@@ -112,6 +112,14 @@ there were other rounds.
   everybody else 28, 31, 25, 26, 24, 22, 22, and 25 to 44% of people are cut out. Playing it well pays in both jobs with any number: behind the camera about two to
   five times as much as playing it badly, in front of it 1.4 to 4 times. Things that were tried and didn't work: a wide or slow picture (only 12 to 32% were cut out), and
   counting only people who can't be seen at all (somebody's hat in the corner cost the photographer their point).
+- **Too Many Hats** (`hats`): hats lie about a hat shop and more drop from above. Walk over one and it goes on top of your pile, up to seven. Run into
+  somebody at speed (`HATS.bump`) and their top hat flies off, but only the one who came in slower loses it; a hop onto a head takes two, and falling off the
+  stage takes them all. After losing one you can't pick up for 1.3 s (`lock`), so a theft can't be undone on the spot. Every hat slows you 5.5% and the
+  pile sways. At the flash each hat is 40 and the most of all gets 60 more. A hat's design goes by whose head it is on and how high (`SQ.hatOn`), so a
+  stolen hat changes look when it is put on; that is what keeps heads in step on every screen with three bits a seat. Nobody plays it on Ice or the
+  Moon or at sea or in the gale or the Dark. Measured with 500 matches a size, half the bots good and half poor: somebody has a hat within half a second,
+  4.5 to 23 hats are knocked off a photo (2 to 8 players), the lead changes late in 42 to 74% of photos, 16 to 28% of people end a photo with none, and the
+  good half wins 60 to 76% of games. Eight players knock about three a second, which may be more than anybody can follow.
 - **on Ice**, **on the Moon**, **in a Gale**, **in the Dark** and **at Sea** are twists (`TWISTS`), in the last round of a show and in solo jobs. Ice and the Moon only
   go with the photo rounds (Class Photo, Hide, Selfie). The fan (`'wind'`) goes with every kind in `WINDY` in `show.js`: not Pile Up, where nobody
   could stay up, nor Do as You're Told, where too many went over the edge. From the second show on, one round in the middle has it too.
@@ -138,7 +146,7 @@ there were other rounds.
 You reach a stool or a head with your thumb still pushing, so pushing only counts as leaving once you have let go, or after
 0.7 s (`GRIP`). Without that people walked straight off again.
 
-**What the newer rounds remember** goes in `S.hold`, a number the other phones already get: three bits a seat (`slot`, `BITS`). Bad Photographer: just the seat of whoever has the camera, and the picture itself is `frame` and `to` as ever. Wedding: 1 for the Flower Hats. Cake: 1 for
+**What the newer rounds remember** goes in `S.hold`, a number the other phones already get: three bits a seat (`slot`, `BITS`). Bad Photographer: just the seat of whoever has the camera, and the picture itself is `frame` and `to` as ever. Wedding: 1 for the Flower Hats. Hats: how many are on your head; loose hats are props (`k` 12 lying, 13 in the air, `down` the design). Cake: 1 for
 a slice in hand, 2 for each one in a basket. Stools: 1 if you are sitting (which stool goes by where you are). Pile: the level. Pie: 1 for a pie in hand, 2 to 6 for how
 much cream is left (6 is fresh). Trolleys (`k` 4, `down` 1 when empty) and pies in the air (`k` 6, `down` is the way they fly) are props, like the
 cardboard cutouts. So they needed nothing new sent
@@ -146,6 +154,8 @@ between phones, and `net.js` doesn't know about them. The others work out the so
 and a dodge from who falls over next to somebody up in the air (`event`). Your own dodge shows on your phone at once (`home` in `solo`).
 Measured over 120 stool photos online: a friend gets a seat as often as whoever runs the room (52 and 49). That needs `solo` to put them
 down on a stool they stole as soon as the runner says so: while it let the hop finish first, they couldn't dodge and got 26 to 45.
+A friend's copy of the props only takes `k` and `down` when a prop has moved, so `hats` in `game.js` reads a hat's from the newest update and times its flight
+there; photos keep them as sent. A caption's name (`offer` in `words.js`) must be eight letters or fewer or a friend's phone writes its own line; `rules.js words` checks.
 A Pie Fight round that arrives without its trolleys, or a Beach Ball round without its ball, is refused by `unpack`, as a cake round without its table is, and a One Scarf round where somebody is tied to nobody. So is a star order without its star, and a fans round where somebody's idol isn't in the show. A phone on the stage only counts in Selfie; a clock below nothing counts as nothing, and a number missing from a thing on the stage counts as 0. `tests/rules.js text` breaks every part of a round and plays on from it: a new kind of round is in that check as soon as it is in `NAMES`. When another phone takes a Pie Fight over, `heal` in `core.js` makes a fair guess at what isn't sent: how far each pie has flown, how long a trolley has been
 empty and how much cream is left. Who threw the cream isn't sent either, so a thrower can lose the 30 points for a face hit just before that.
 In a Beach Ball the ball's speed isn't sent, so it stops dead at that moment. In One Scarf, who wound somebody up and which ends were awake isn't sent either: a friend's phone works out
@@ -162,7 +172,7 @@ In a Beach Ball the ball's speed isn't sent, so it stops dead at that moment. In
   Beach Ball's `down` is only sent as falling or landed on purpose; `bounce` in `draw.js` runs the fall on its own clock.
 `KINDS`, `ORDERS` and `TWISTS` are sent as their place in the list: **only ever add at the end**.
 
-Alone, there are 28 jobs with three ticks each (`JOBS` in `show.js`), a quick show, or any one round. Three jobs
+Alone, there are 29 jobs with three ticks each (`JOBS` in `show.js`), a quick show, or any one round. Three jobs
 are open at a time: a job opens when fewer than three before it have no tick.
 
 ## Secret dares
@@ -178,9 +188,9 @@ Plain scripts and one canvas: no three.js, no downloads, about 90 KB as sent, so
 - `core.js` (`SQ`): the rules of one round, 60 steps a second, nothing drawn, no `Math.random`. The same seed and the
   same thumbs always give the same round. `look()` works out who is visible from the same outlines `draw.js` draws,
   so what you see is what is scored: **change an outline in both or neither**. Bots are here too (`think`).
-- `show.js` (`SQShow`): a whole show: cards, rounds, scores, prizes, jobs, and packing a show or a photo into text. Pie Fight, Beach Ball, One Scarf, Ducks in a Row, Biggest Fan, Ah-Choo!, See-Saw, Wedding Crush, Panorama and Bad Photographer each have a prize of their own (`AW`), counted in `awards`; a new kind needs one there too.
+- `show.js` (`SQShow`): a whole show: cards, rounds, scores, prizes, jobs, and packing a show or a photo into text. Pie Fight, Beach Ball, One Scarf, Ducks in a Row, Biggest Fan, Ah-Choo!, See-Saw, Wedding Crush, Panorama, Bad Photographer and Too Many Hats each have a prize of their own (`AW`), counted in `awards`; a new kind needs one there too.
 - `words.js` (`SQWords`): captions, tags, what the photographer says. A caption is picked by what is in the photo.
-- `draw.js` (`SQDraw`): everything drawn. A photo is only numbers, and each phone develops it itself with `photo()`.
+- `draw.js` (`SQDraw`): everything drawn. A photo is only numbers, and each phone develops it itself with `photo()`. Every round has its own place, in `SETS`: a painting carried on across the whole wall by `spread()` (`sky` its colours, `how` it repeats, `hi` the band along the top), or one of the four plain walls in `walls()` (`wall`, `top`, and `bare` for no lamps). `roomFor()` paints a room once, as wide as the screen needs, and keeps the last four; `around()` gives the colours above and below it.
 - `move.js` (`SQMove`): the loose parts: hands, feet and hats. Looks only, never read by the rules. Hands are weights on
   springs, feet stand still until the body has moved on and then step (on ice they slide), a hat hangs in the air when the
   head drops away. `tick()` is for a live picture. `still()` works the same out for a photo from the photo's numbers
@@ -237,7 +247,7 @@ code), `saysquish:had` (the kinds of round played, the latest last). Nothing is 
 - `node e63334287a3deaa3/say-squish/tests/rules.js shows|text|fair|words|moves|kinds`: no browser. Run it after any change to the
   rules, the bots or the jobs. `fair` checks that standing still and hopping about both lose, in every kind. `moves` checks that feet don't slide and that a photo is the same on every phone. `kinds` checks the
   rules of the newer rounds: slices add up, one bean to a stool, a dodge in time, too early and with the thumb held, nobody stands on nothing,
-  each pie rule by itself, 30 pie fights that another phone takes over, and the ball's, the scarf's, the ducklings', the fans', the sneeze's and the see-saw's rules one by one. `fair` has
+  each pie rule by itself, 30 pie fights that another phone takes over, and the ball's, the scarf's, the ducklings', the fans', the sneeze's, the see-saw's and the hats' rules one by one. `fair` has
   Bad Photographer's: turns, pay, who can steer and snap, the length of a round, both jobs at 2 to 8 players, and that skill pays in each.
   `fair` plays 14 games of most kinds and more where luck counts for more (60 of Biggest Fan, where 14 were mostly luck).
   `shows` also checks the secret dares: `SAY=1` prints how often each one is done by accident and by somebody who tries.

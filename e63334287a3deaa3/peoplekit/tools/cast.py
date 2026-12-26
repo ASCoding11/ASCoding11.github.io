@@ -29,6 +29,15 @@ def flatten(where, level=206.0, cuts=(70, 150), wide=36, fine=0.75, dark=0.45):
         a[..., :3] = a[..., :3] * (1 - ww) + np.repeat(q[..., None], 3, -1) * ww; p['rgb'] = a.copy(); return a
     return f
 
+def uniform(where, level=206.0, wide=26):
+    """takes a camouflage print off: the cloth is painted afresh from its own folds (its normal map), with the broad light and shade of the picture"""
+    def f(a, p):
+        w = where(p).astype(np.float32); l = L(a); g = ndimage.gaussian_filter; ws = g(w, wide) + 1e-3; broad = g(l * w, wide) / ws; broad = broad / (g(l * w, 160) / (g(w, 160) + 1e-3)); n = p['normal'](); k = 0
+        for s, q in ((1.2, 0.8), (4, 1.5), (11, 2.2)): k = k - q * (g(n[..., 0], s, order=(0, 1)) + g(-n[..., 1], s, order=(1, 0))) * s ** 0.5      # (hollow dark, ridge light)
+        lit = np.clip(broad, 0.6, 1.2) ** 0.8 * np.clip(1 + np.clip(k, -0.55, 0.3), 0.4, 1.25) * (1 - 0.16 * np.clip(-n[..., 1], 0, 1)); q = np.clip(lit, 0.35, 1.25) * level
+        a[..., :3] = a[..., :3] * (1 - w[..., None]) + np.repeat(q[..., None], 3, -1) * w[..., None]; p['rgb'] = a.copy(); return a
+    return f
+
 KNEES = either(box(0, .2055, .30, .3115), box(.70, .2055, 1, .3115)); ARMS = either(box(0, .604, .262, 1), box(.738, .604, 1, 1))
 SOCKS = either(box(0, .3115, .262, .604), box(.738, .3115, 1, .604)); BOOTS = isle('foot')
 SHOE = either(BOOTS, box(.262, .70, .33, 1), box(.67, .70, .738, 1), box(.222, .85, .40, 1), box(.60, .85, .778, 1))
@@ -37,6 +46,8 @@ def ZONE(u, v):      # 1 shorts, a half the sleeves, nought the rest of the shir
     sh = ((u < .275) | (u > .725)) & (v < .206) | ((np.abs(u - .304) < .012) | (np.abs(u - .696) < .012)) & (v < .3); sl = ((u > .262) & (u < .396) | (u > .604) & (u < .74)) & (v > .303) & (v < .605) & ~((u > .358) & (u < .642) & (v < .2)) | (np.abs(u - .335) < .012) & (v < .3) | (np.abs(u - .6675) < .012) & (v < .303)
     return np.where(sh, 1.0, np.where(sl, 0.5, 0.0))
 
+BARE = either(isle('hand'), box(0, .858, .245, 1), box(.755, .858, 1, 1)); LEATHER = either(isle('foot'), box(.05, .385, .225, .432), box(.775, .385, .95, .432))
+UNIFORM = no(either(BARE, LEATHER, isle('none')))
 # a basketball player (Sports_Male_04): a vest, shorts, ankle socks and trainers. The vest's own piece holds the skin showing
 # in its arm holes; a band of it along that skin is marked as trim (`aw`: less of the first mask), which ../people.js colours.
 skinned = _c.skin
@@ -47,12 +58,25 @@ def hoops_trim(p):
     holes = skinned(p) & box(.33, .03, .67, .87)(p); near = ndimage.distance_transform_edt(~holes) < p['u'].shape[0] * 0.011
     return np.where(VEST(p) & near, 0.6, 1.0).astype(np.float32)
 
+# a swimmer (Sports_Male_01): bare chest, arms, legs and feet, and printed trunks, which are all the game has to cover
+TRUNKS = both(either(box(0, 0, .29, .16), box(.71, 0, 1, .16)), no(skinned))
+
+# a golfer (Male_Adult_11): a short-sleeved buttoned shirt, long trousers and leather shoes. The jeans are painted afresh
+# from their own folds as smooth golf trousers, and the shoes white. The game colours the shirt (`a`) and trousers (`b`).
+GOLF_SHIRT = both(either(isle('arm'), isle('trunk')), no(skinned)); GOLF_LEGS = both(isle('leg'), no(skinned))
+
 CAST = {
+    'golf': {'src': 'Adults/Male_Adult_11', 'only': 'body', 'ops': {'body': [flatten(GOLF_LEGS, cuts=(255,), wide=9, fine=0.45), flatten(GOLF_SHIRT), _c.recolour(isle('foot'), (226, 223, 216), 1.0, 0.45)]}, 'a': GOLF_SHIRT, 'b': GOLF_LEGS},
+    # a swimmer: the game paints the wetsuit on him itself (hush-pools/figures.js); only the print comes off his trunks
+    'swim': {'src': 'Professions/Sports_Male_01', 'only': 'body', 'bare': 1, 'neck': 0.032,      # (cut where the other men's necks are, or some heads leave a gap behind)
+             'ops': {'body': [flatten(TRUNKS)]}, 'a': TRUNKS},
     # the basketball player: the game colours all four
     'hoops': {'src': 'Professions/Sports_Male_04', 'only': 'body', 'bare': 1, 'ops': {'body': [flatten(HOOPS_CLOTH), flatten(HOOPS_SOCKS, wide=24)]}, 'a': HOOPS_CLOTH, 'aw': hoops_trim,
               'b': either(HOOPS_SOCKS, HOOPS_SHOES), 'bw': lambda p: np.where(HOOPS_SHOES(p), 1.0, 0.5), 'zone': lambda u, v: np.where((v < .195) & ((u < .28) | (u > .72)) | (np.abs(u - .337) < .012) & (v < .57) | (np.abs(u - .663) < .012) & (v < .57), 1.0, 0.0)},
     # a footballer: shirt, shorts, long socks and boots, all of which the game colours
     'kit': {'src': 'Professions/Sports_Male_02', 'only': 'body', 'bare': 1, 'ops': {'body': [flatten(CLOTH), flatten(SOCKS, wide=24)]}, 'a': CLOTH, 'b': either(SOCKS, SHOE), 'bw': lambda p: np.where(SHOE(p), 1.0, 0.5), 'zone': ZONE},
+    # a soldier: a plain combat jacket and cargo trousers bloused over laced boots, all of which the game colours; bare hands
+    'soldier': {'src': 'Professions/Military_Male_06', 'only': 'body', 'ops': {'body': [uniform(UNIFORM)]}, 'a': UNIFORM, 'b': LEATHER},
     # athletes' heads (Longspur's list has more)
     'fair': {'src': 'Professions/Sports_Male_02', 'only': 'head'}, 'stubble': {'src': 'Professions/Sports_Male_01', 'only': 'head'}, 'locs': {'src': 'Professions/Sports_Male_03', 'only': 'head'},
     'crop': {'src': 'Professions/Sports_Male_04', 'only': 'head'}, 'afro': {'src': 'Adults/Male_Adult_04', 'only': 'head'}, 'blond': {'src': 'Adults/Male_Adult_16', 'only': 'head'},

@@ -19,8 +19,9 @@
  */
 (function () {
 'use strict';
-const T = window.THREE, MK = window.MK || { clamp: (v, a, b) => Math.min(b, Math.max(a, v)) }; if (!T || window.RealPeople || parseInt(T.REVISION, 10) < 152) return;
-const RP = window.RealPeople = { ready: false, body: {}, head: {} }, VERSION = '3', TAU = Math.PI * 2, { clamp } = MK;
+const T = window.THREE, MK = window.MK || { clamp: (v, a, b) => Math.min(b, Math.max(a, v)), rgb: (c) => (T ? new T.Color(c).convertSRGBToLinear().toArray() : null), linear: true };      // (rgb: for a game that does not load modelkit.js)
+if (!T || window.RealPeople || parseInt(T.REVISION, 10) < 152) return;
+const RP = window.RealPeople = { ready: false, body: {}, head: {} }, VERSION = '5', TAU = Math.PI * 2, { clamp } = MK;
 const HERE = document.currentScript ? document.currentScript.src.replace(/[^/]*$/, '') : '../peoplekit/', SHARED = HERE + '../longspur/assets/people/';
 
 // ---------- the cast ----------
@@ -30,7 +31,10 @@ const HERE = document.currentScript ? document.currentScript.src.replace(/[^/]*$
 // o.build's arm, leg and shoulder change it too. `hem`: the shorts are drawn down that far and let out that much. The rest are Longspur's (its people.js says what each one's two dyes colour).
 const OWN = {
   kit: { box: [1.35, 0.005, 0.965, 1.565], box2: [0.092, 0.0, 0.59, 1.0], top: [0.4998, 0.4775, 0.046, 0.178] },      // a footballer
-  hoops: { box: [1.35, 0.005, 0.9, 1.55], box2: [0.092, 0.0, 0.66, 0.975], top: [0.4998, 0.4736, 0.0545, 0.178], vest: true, builds: true, hem: [0.075, 0.014] }      // a basketball player
+  hoops: { box: [1.35, 0.005, 0.9, 1.55], box2: [0.092, 0.0, 0.66, 0.975], top: [0.4998, 0.4736, 0.0545, 0.178], vest: true, builds: true, hem: [0.075, 0.014] },      // a basketball player
+  soldier: {},      // a combat uniform, with no kit picture (WWII: Frontline cuts it to its own figure: ironveil/js/real.js)
+  golf: {},     // a golfer: a buttoned short-sleeved shirt, long trousers, white shoes. No kit picture: two dyes (Golf Tour paints the rest)
+  swim: {}      // a bare swimmer in trunks, with no kit picture (Dark Splash paints its own suits on him: hush-pools/real.js)
 };
 // The heads: whose hair looks like which of MK.human's styles, and `b` how much beard (0-1). own: in this folder, else in Longspur's
 const HEADS = RP.heads = {
@@ -212,7 +216,7 @@ const SHAPE = `
   transformed.z += uPads * 0.011 * smoothstep(0.02, 0.06, position.z) * (smoothstep(0.6, 0.68, y) * (1.0 - smoothstep(0.76, 0.86, y)) + 0.7 * smoothstep(0.46, 0.5, y) * (1.0 - smoothstep(0.53, 0.58, y)));
  }`;
 function material(o, body, head, u) {
-  const low = !!o.low, kit = !!OWN[u.bodyKey], p = { map: o.map || (kit ? plain(o.top, o.bottom) : blank()), side: T.DoubleSide, shadowSide: T.BackSide }; if (!low) { p.normalMap = body.nrm; p.metalness = 0; p.roughness = 1; }
+  const low = !!o.low, kit = !!(OWN[u.bodyKey] || {}).box, p = { map: o.map || (kit ? plain(o.top, o.bottom) : blank()), side: T.DoubleSide, shadowSide: T.BackSide }; if (!low) { p.normalMap = body.nrm; p.metalness = 0; p.roughness = 1; }
   const m = low ? new T.MeshLambertMaterial(p) : new T.MeshStandardMaterial(p), rim = low ? 0 : o.rim || 0, rc = MK.rgb(o.rimColor || '#cfe2ff').map((v) => v.toFixed(4)).join(','); if (kit) m.defines = Object.assign(m.defines || {}, { RP_KIT: '' }); m.userData.u = u.uni;
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, u.uni);

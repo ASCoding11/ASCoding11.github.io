@@ -88,6 +88,33 @@
     else if (L.h === 'glasses') { c.fillStyle = '#5b3b28'; c.beginPath(); c.moveTo(-w * 0.6, u * 0.12); c.quadraticCurveTo(-w * 0.5, -u * 0.1, 0, -u * 0.06); c.quadraticCurveTo(w * 0.5, -u * 0.1, w * 0.6, u * 0.12); c.quadraticCurveTo(0, -u * 0.02, -w * 0.6, u * 0.12); c.fill(); }
     c.restore();
   }
+  // ---- Too Many Hats: twelve of our own. Each is drawn sitting on y = 0, w = u * 0.5 or so across, and TALL_OF says how much of the next one's place it takes (in u)
+  var TALL_OF = [0.3, 0.29, 0.22, 0.2, 0.3, 0.29, 0.25, 0.22, 0.25, 0.2, 0.25, 0.27];
+  function topper(c, k, u) {
+    var i; c.lineWidth = Math.max(1.2, u * 0.032); c.strokeStyle = C.ink; c.lineJoin = c.lineCap = 'round';
+    function fill(f) { c.fillStyle = f; c.fill(); c.stroke(); }
+    function oval(x, y, rx, ry, f, a) { ell(c, x * u, y * u, rx * u, ry * u, a); fill(f); }
+    function box(x, y, w, h, r, f) { rr(c, x * u, y * u, w * u, h * u, r * u); fill(f); }
+    function poly(l, f) { c.beginPath(); for (var i = 0; i < l.length; i += 2) c.lineTo(l[i] * u, l[i + 1] * u); c.closePath(); fill(f); }
+    function dome(w, h, f, y) { y = y || 0; c.beginPath(); c.moveTo(-w * u, y * u); c.bezierCurveTo(-w * u, (y - h * 1.3) * u, w * u, (y - h * 1.3) * u, w * u, y * u); c.closePath(); fill(f); }
+    if (k === 0) { box(-0.18, -0.34, 0.36, 0.32, 0.04, '#6c4bb0'); box(-0.18, -0.13, 0.36, 0.07, 0, '#ffc22e'); oval(0, -0.02, 0.31, 0.055, '#6c4bb0'); }            // a tall one
+    else if (k === 1) { poly([-0.19, 0, 0, -0.36, 0.19, 0], '#ff6f91'); poly([-0.11, -0.15, 0.11, -0.15, 0.075, -0.22, -0.075, -0.22], '#fff6e3'); oval(0, -0.37, 0.055, 0.055, '#ffc22e'); }   // party cone
+    else if (k === 2) { dome(0.26, 0.22, '#2f9e8f'); box(-0.28, -0.07, 0.56, 0.08, 0.04, '#fff6e3'); oval(0, -0.25, 0.07, 0.07, '#fff6e3'); }                                // bobble
+    else if (k === 3) { oval(0, -0.02, 0.38, 0.07, '#efc86a'); box(-0.2, -0.2, 0.4, 0.17, 0.05, '#efc86a'); box(-0.2, -0.11, 0.4, 0.065, 0, '#d9486e'); }                    // straw boater
+    else if (k === 4) { box(-0.17, -0.14, 0.34, 0.15, 0.02, C.white); oval(-0.13, -0.22, 0.12, 0.11, C.white); oval(0.13, -0.22, 0.12, 0.11, C.white); oval(0, -0.27, 0.13, 0.12, C.white); }   // baker's puff
+    else if (k === 5) { poly([-0.2, -0.03, -0.055, -0.36, 0.055, -0.36, 0.2, -0.03], '#ff7a2f'); poly([-0.135, -0.18, 0.135, -0.18, 0.1, -0.26, -0.1, -0.26], C.white); box(-0.28, -0.06, 0.56, 0.08, 0.02, '#ff7a2f'); }   // road cone
+    else if (k === 6) { poly([-0.21, 0, -0.14, -0.2, 0.14, -0.2, 0.21, 0], '#d07a4a'); box(-0.24, -0.04, 0.48, 0.06, 0.02, '#e08e5c'); c.beginPath(); c.moveTo(0, -0.2 * u); c.lineTo(0, -0.3 * u); c.stroke(); for (i = 0; i < 5; i++) oval(Math.cos(i * TAU / 5) * 0.055, -0.33 + Math.sin(i * TAU / 5) * 0.055, 0.045, 0.045, C.white); oval(0, -0.33, 0.035, 0.035, '#ffc22e'); }   // flowerpot
+    else if (k === 7) { dome(0.24, 0.17, '#e4574b'); c.beginPath(); c.moveTo(0, -0.17 * u); c.lineTo(0, -0.25 * u); c.stroke(); oval(-0.11, -0.26, 0.11, 0.035, '#3f7fd0'); oval(0.11, -0.26, 0.11, 0.035, '#ffc22e'); oval(0, -0.26, 0.03, 0.03, C.ink); }   // propeller
+    else if (k === 8) { c.beginPath(); c.arc(0.2 * u, -0.13 * u, 0.065 * u, -1.4, 1.6); c.stroke(); poly([-0.16, -0.22, 0.19, -0.22, 0.14, -0.03, -0.11, -0.03], '#8fd0e8'); oval(0.015, -0.22, 0.175, 0.04, '#c4e8f4'); oval(0.015, -0.02, 0.29, 0.045, '#8fd0e8'); }   // teacup
+    else if (k === 9) { c.beginPath(); c.moveTo(-0.34 * u, -0.01 * u); c.bezierCurveTo(-0.36 * u, -0.1 * u, -0.1 * u, -0.1 * u, 0, -0.09 * u); c.bezierCurveTo(0.25 * u, -0.13 * u, 0.38 * u, -0.05 * u, 0.3 * u, 0.02 * u); c.bezierCurveTo(0.15 * u, 0.08 * u, -0.3 * u, 0.07 * u, -0.34 * u, -0.01 * u); fill(C.white); dome(0.13, 0.13, '#ffb52e', -0.05); }   // fried egg
+    else if (k === 10) { oval(-0.02, -0.08, 0.2, 0.11, '#ffd23f'); oval(0.1, -0.2, 0.11, 0.1, '#ffd23f'); poly([0.18, -0.22, 0.31, -0.19, 0.19, -0.15], '#ff7a2f'); oval(0.12, -0.23, 0.018, 0.022, C.ink); }                                  // rubber duck
+    else { poly([-0.23, 0, -0.19, -0.19, 0.19, -0.19, 0.23, 0], '#ff93b8'); poly([-0.19, -0.19, -0.13, -0.13, -0.07, -0.18, 0, -0.11, 0.07, -0.18, 0.13, -0.13, 0.19, -0.19], C.white); oval(0, -0.235, 0.06, 0.06, '#d13f3f'); }   // iced bun
+  }
+  // the pile on a head. It leans back from the way its owner is going, more the higher up, and sways a little
+  function tower(c, p, h, u, t) {
+    var i, y = -h + u * 0.1, x = 0, k, lean = clamp(-(p.vx || 0) * 0.028, -0.11, 0.11) + Math.sin((t || 0) * 3.1 + (p.i || 0) * 1.7) * 0.022, a = 0;
+    for (i = 0; i < p.hats; i++) { k = SQ.hatOn(p.i, i); a += lean * 0.55; c.save(); c.translate(x, y); c.rotate(a + (i & 1 ? 0.05 : -0.05)); topper(c, k, u); c.restore(); x += Math.sin(a) * TALL_OF[k] * u * 0.82; y -= Math.cos(a) * TALL_OF[k] * u * 0.82; }
+  }
   // Ah-Choo!: the three faces of a sneeze. p.tick = 0 to 1 while it builds, 2 once it has gone off, 3 if it was held in
   function sneezy(c, u, p, t, ex, ey, line, eye) {
     var k = Math.min(1, p.tick), i, wob = p.still ? 0 : Math.sin(t * 38) * u * 0.012 * k; c.save(); c.strokeStyle = C.ink; c.lineWidth = line * 1.5;
@@ -152,6 +179,7 @@
     var top = G.SQMove.HATS[L.h]; arm(-1); arm(1); if (!top) hat(c, L, w, h, u, p.still ? 0 : t, m.hat);
     pillow(c, w, h, SQ.PEAR + j * 0.1); var g = c.createRadialGradient(-w * 0.35, -h * 0.55, u * 0.05, 0, 0, Math.max(w, h) * 1.5); g.addColorStop(0, L.l); g.addColorStop(0.5, L.c); g.addColorStop(1, L.c); c.fillStyle = g; c.fill();
     c.save(); c.clip(); shirt(c, L, w, h, u); c.fillStyle = 'rgba(43,33,64,.12)'; c.beginPath(); c.rect(-w * 1.3, -h, w * 2.6, h * 2.2); c.ellipse(-w * 0.22, -h * 0.1, w * 1.06, h * 1.05, 0.1, 0, TAU, true); c.fill(); c.restore(); pillow(c, w, h, SQ.PEAR + j * 0.1); c.stroke(); if (top) hat(c, L, w, h, u, p.still ? 0 : t, m.hat);
+    if (p.hats) tower(c, p, h, u, p.still ? 0.4 : t);
     var up = (0.8 / SQ.TALL - 0.5) * 2 * h; c.translate(0, -up); if (seen) seen.push([c.getTransform(), u, p, 1 + 0.42 * o.f, 1 - 0.45 * o.f]); face(c, L, u, p, t, 1 + 0.42 * o.f, 1 - 0.45 * o.f); if (p.cream) cream(c, u, p.cream, 1 + 0.42 * o.f, 1 - 0.45 * o.f); if (p.pie) pie(c, w + u * 0.26, up - h * 0.66, u * 0.72, 0.16); if (p.tray) { c.translate(0, up - h - u * 0.3); c.fillStyle = C.white; c.strokeStyle = C.ink; c.lineWidth = line * 0.8; ell(c, 0, 0, u * 0.36, u * 0.075); c.fill(); c.stroke(); wedge(c, -u * 0.02, -u * 0.02, u * 0.52); } c.restore();
   }
 
@@ -341,8 +369,8 @@
   }
   // what everybody is up to in the rounds that keep three bits for each of them, for the drawing only. Works on a live round and on a photo
   function poses(V) {
-    var k = V.kind, ps = V.ps; function bit(i) { return V.bits > 0 ? V.bits >> 3 * i & 7 : 0; } ps.forEach(function (p) { p.tray = p.sat = p.under = p.tops = p.pie = p.last = false; p.team = p.mate = -1; p.cream = 0; }); if (!SQ.BITS[k]) return;
-    ps.forEach(function (p, i) { var v = bit(i); if (k === 'wedding') { p.team = V.bits > 0 ? v & 1 : -1; return; }
+    var k = V.kind, ps = V.ps; function bit(i) { return V.bits > 0 ? V.bits >> 3 * i & 7 : 0; } ps.forEach(function (p) { p.tray = p.sat = p.under = p.tops = p.pie = p.last = false; p.team = p.mate = -1; p.cream = p.hats = 0; }); if (!SQ.BITS[k]) return;
+    ps.forEach(function (p, i) { var v = bit(i); if (k === 'hats') { p.hats = p.off ? 0 : v; return; } if (k === 'wedding') { p.team = V.bits > 0 ? v & 1 : -1; return; }
       if (k === 'ball') { p.team = V.bits > 0 ? v & 1 : -1; p.last = !!(v & 2); return; } if (k === 'scarf') { p.mate = v; return; } if (k === 'pie' && !p.off) { p.cream = v >> 1; p.pie = !!(v & 1) && !(p.down > 0); return; } if (p.off || p.down > 0) return; if (k === 'cake') p.tray = !!(v & 1); else if (k === 'stools') p.sat = !!v && !p.air; else if (v && !p.air) { p.tops = true; ps.forEach(function (q, j) { if (j !== i && bit(j) === v - 1 && !q.air && !q.off && Math.hypot(q.x - p.x, q.z - p.z) < 0.7 && Math.abs(p.y - q.y - SQ.HEAD) < 0.5) q.under = true; }); } });
   }
 
@@ -370,17 +398,18 @@
 
   // ------------------------------------------------------------------ the room: painted once per size, wider than the screen. Every kind of round has its own cloth
   var SETS = {
-    ball: { a: '#bfe3ee', b: '#e6eedd', c: '#f1dcae', paint: 'huts', f: ['#cda267', '#e2bd82', '#f1d5a2'], l: 'rgba(150,105,50,.1)' },
-    cake: { a: '#ffe0c9', b: '#eeb29c', c: '#c07f78', paint: 'parlour' }, stools: { a: '#d79fc4', b: '#9a5688', c: '#5c2c58', paint: 'drapes' }, pile: { a: '#d8f1fb', b: '#8ccbea', c: '#5b9fce', paint: 'sky', tall: 5.7 }, pie: { a: '#f0938c', b: '#c2505a', c: '#7a2a3a', paint: 'bakery' },
-    scarf: { a: '#e9d6ae', b: '#c99f6a', c: '#7c4f38', paint: 'cloak', f: ['#7f5a44', '#a37a5a', '#c39b75'], l: 'rgba(60,30,20,.16)' },
-    ducks: { a: '#cfeaf0', b: '#9fd0c4', c: '#5f9a58', paint: 'pond', f: ['#6fae5c', '#8cc46d', '#a9d784'], l: 'rgba(40,90,40,.13)' },
-    seesaw: { a: '#e3f5fc', b: '#c3e6f7', c: '#8fc6e8', tall: 4.4, paint: 'park', f: ['#8fc47a', '#a3d08a', '#8abf70'], l: 'rgba(40,80,20,.14)' },
-    sneeze: { a: '#f7e7bd', b: '#dfeab2', c: '#7a8f4e', paint: 'flowershow', f: ['#a9c97a', '#b7d489', '#9dbf6e'], l: 'rgba(50,75,20,.16)' },
-    pano: { a: '#ffd9b8', b: '#fff0d6', c: '#7b8fb0', paint: 'view', f: ['#e3c79a', '#ecd4ac', '#d9ba8a'], l: 'rgba(110,70,20,.14)' },
-    wedding: { a: '#a9dcf0', b: '#e6f5ec', c: '#6f9c78', paint: 'church', f: ['#9fd08a', '#abd996', '#94c67e'], l: 'rgba(30,80,30,.14)' },
-    fans: { a: '#8a83b8', b: '#b79cc0', c: '#5a5480', paint: 'stagedoor', f: ['#a7a2bd', '#b5b0c9', '#9a95b2'], l: 'rgba(40,25,80,.16)' },
-    class: { a: C.slateL, b: C.slate, c: C.slateD }, hide: { a: '#8fc3a4', b: '#4c8a72', c: '#2b5a50' }, orders: { a: '#b79fd6', b: '#7a62a8', c: '#4a3a74' }, camera: { a: '#f2b3bb', b: '#cc6f88', c: '#7b3a58' },
-    selfie: { a: '#ffe2ab', b: '#ffb98a', c: '#e98a86', paint: 'sea' }, ice: { a: '#dff3fb', b: '#a9d3ea', c: '#7aa9cf', paint: 'snow', f: ['#8fbcd8', '#c4e3f1', '#eaf8fd'], l: 'rgba(80,130,170,.22)' }, moon: { a: '#3a3f78', b: '#262a5a', c: '#181a3d', paint: 'space', f: ['#8d8aa0', '#b9b6c8', '#d8d5e2'], l: 'rgba(60,55,90,.12)' },
+    ball: { a: '#bfe3ee', b: '#e6eedd', c: '#f1dcae', paint: 'huts', sky: ['#9fd3ea', '#f3ecd2'], how: 'once', f: ['#cda267', '#e2bd82', '#f1d5a2'], l: 'rgba(150,105,50,.1)' },
+    cake: { a: '#ffe0c9', b: '#eeb29c', c: '#c07f78', paint: 'parlour', sky: ['#eda98f', '#ffdcc4'], how: 'mirror', hi: '#b8705f' }, stools: { a: '#d79fc4', b: '#9a5688', c: '#5c2c58', paint: 'drapes', sky: ['#5c2c58', '#b06a9c'], how: 'mirror', hi: '#3f1d3d' }, pile: { a: '#d8f1fb', b: '#8ccbea', c: '#5b9fce', paint: 'sky', tall: 5.7, wall: 'gym', top: '#f3e6c6' }, pie: { a: '#f0938c', b: '#c2505a', c: '#7a2a3a', paint: 'bakery', sky: ['#a83e4c', '#e07a78'], how: 'mirror', hi: '#6e2431' },
+    scarf: { a: '#e9d6ae', b: '#c99f6a', c: '#7c4f38', paint: 'cloak', sky: ['#b98a5c', '#dcbd8a'], how: 'mirror', hi: '#6b4230', f: ['#7f5a44', '#a37a5a', '#c39b75'], l: 'rgba(60,30,20,.16)' },
+    ducks: { a: '#cfeaf0', b: '#9fd0c4', c: '#5f9a58', paint: 'pond', sky: ['#9ed4e8', '#e4f4ea'], how: 'once', f: ['#6fae5c', '#8cc46d', '#a9d784'], l: 'rgba(40,90,40,.13)' },
+    seesaw: { a: '#e3f5fc', b: '#c3e6f7', c: '#8fc6e8', tall: 4.4, paint: 'park', sky: ['#86c2e6', '#e3f5fc'], how: 'mirror', f: ['#8fc47a', '#a3d08a', '#8abf70'], l: 'rgba(40,80,20,.14)' },
+    sneeze: { a: '#f7e7bd', b: '#dfeab2', c: '#7a8f4e', paint: 'flowershow', sky: ['#f2dfae', '#eef0c4'], how: 'mirror', f: ['#a9c97a', '#b7d489', '#9dbf6e'], l: 'rgba(50,75,20,.16)' },
+    pano: { a: '#ffd9b8', b: '#fff0d6', c: '#7b8fb0', paint: 'view', sky: ['#8fb0d8', '#ffe6c8'], how: 'tile', f: ['#e3c79a', '#ecd4ac', '#d9ba8a'], l: 'rgba(110,70,20,.14)' },
+    wedding: { a: '#a9dcf0', b: '#e6f5ec', c: '#6f9c78', paint: 'church', sky: ['#8fcfec', '#eef8ee'], how: 'wide', f: ['#9fd08a', '#abd996', '#94c67e'], l: 'rgba(30,80,30,.14)' },
+    fans: { a: '#8a83b8', b: '#b79cc0', c: '#5a5480', paint: 'stagedoor', sky: ['#5a5488', '#a78fb8'], how: 'once', hi: '#34304f', f: ['#a7a2bd', '#b5b0c9', '#9a95b2'], l: 'rgba(40,25,80,.16)' },
+    class: { wall: 'hall', top: '#efe1c4', a: C.slateL, b: C.slate, c: C.slateD }, hide: { wall: 'maze', top: '#8fcbe4', bare: true, f: ['#6fa85a', '#86bd6b', '#9ccf7e'], l: 'rgba(30,80,30,.14)', a: '#8fc3a4', b: '#4c8a72', c: '#2b5a50' }, orders: { a: '#b79fd6', b: '#7a62a8', c: '#4a3a74' }, camera: { wall: 'prints', top: '#6d2a42', bare: true, f: ['#7d4a4a', '#a0665c', '#bb8172'], l: 'rgba(60,15,30,.2)', a: '#f2b3bb', b: '#cc6f88', c: '#7b3a58' },
+    selfie: { a: '#ffe2ab', b: '#ffb98a', c: '#e98a86', paint: 'sea', sky: ['#ee8f8c', '#ffe2ab'], how: 'mirror' }, ice: { a: '#dff3fb', b: '#a9d3ea', c: '#7aa9cf', paint: 'snow', sky: ['#7fb2d8', '#e6f6fc'], how: 'mirror', f: ['#8fbcd8', '#c4e3f1', '#eaf8fd'], l: 'rgba(80,130,170,.22)' }, moon: { a: '#3a3f78', b: '#262a5a', c: '#181a3d', paint: 'space', sky: ['#14163a', '#3a3f78'], how: 'once', hi: '#14163a', f: ['#8d8aa0', '#b9b6c8', '#d8d5e2'], l: 'rgba(60,55,90,.12)' },
+    hats: { a: '#cfe8dc', b: '#93c7b4', c: '#4f8a7c', paint: 'milliner', sky: ['#7fb8a8', '#dcefe2'], how: 'mirror', tall: 4.4, hi: '#3f6f64', f: ['#a86f4a', '#c08a60', '#d6a474'], l: 'rgba(80,40,20,.2)' },
     sea: { a: '#d9a066', b: '#c08349', c: '#9c6436', paint: 'cabin', f: ['#8a5a33', '#b98350', '#d3a06b'], l: 'rgba(80,44,20,.28)' }
   };
   function paint(g, k, x, y, w, h, U, rnd) {
@@ -471,6 +500,18 @@
         if (i % 3 === 0) { rr(g, a - U * 0.3, b - U * 0.36, U * 0.6, U * 0.36, U * 0.05); g.fill(); g.strokeRect(a - U * 0.08, b - U * 0.44, U * 0.16, U * 0.08); } else if (i % 3 === 1 || i % 3 === -2) { ell(g, a, b - U * 0.05, U * 0.3, U * 0.07); g.fill(); rr(g, a - U * 0.17, b - U * 0.3, U * 0.34, U * 0.26, U * 0.09); g.fill(); }
       }
     }
+    else if (k === 'milliner') {
+      // a hat shop: striped paper, and shelves of hat boxes and hats on stands, well above the tallest pile's face
+      g.fillStyle = 'rgba(255,250,235,.16)'; for (i = -9; i < 10; i += 2) g.fillRect(x + i * U * 0.42, y, U * 0.42, h);
+      [1.75, 3.05].forEach(function (up, n) {
+        b = y + h - U * up; g.fillStyle = '#7a4a30'; g.fillRect(x - w, b, w * 2, U * 0.11); g.fillStyle = 'rgba(30,50,40,.2)'; g.fillRect(x - w, b + U * 0.11, w * 2, U * 0.09);
+        for (i = -4; i <= 4; i++) {
+          a = x + (i + (n ? 0.5 : 0)) * U * 0.92; var sort = (i + 8 + n) % 3;
+          if (sort) { g.fillStyle = ['#e79aa8', '#f1d28a', '#a9c4e0'][(i + 9 + n * 2) % 3]; rr(g, a - U * 0.27, b - U * 0.3, U * 0.54, U * 0.3, U * 0.04); g.fill(); g.fillStyle = 'rgba(255,255,255,.55)'; g.fillRect(a - U * 0.29, b - U * 0.3, U * 0.58, U * 0.07); if (sort === 2) { g.fillStyle = 'rgba(122,74,48,.55)'; rr(g, a - U * 0.2, b - U * 0.52, U * 0.4, U * 0.21, U * 0.04); g.fill(); } }
+          else { g.strokeStyle = '#7a4a30'; g.lineWidth = U * 0.05; g.beginPath(); g.moveTo(a, b); g.lineTo(a, b - U * 0.24); g.stroke(); g.save(); g.translate(a, b - U * 0.24); g.globalAlpha = 0.7; topper(g, (i + 9 + n * 5) % 12, U * 0.8); g.restore(); }
+        }
+      });
+    }
     else if (k === 'bakery') {
       g.fillStyle = 'rgba(255,246,227,.13)'; for (i = -9; i < 10; i++) for (j = 0; j < 14; j++) if ((i + j) % 2) g.fillRect(x + i * U * 0.5, y + j * U * 0.5, U * 0.5, U * 0.5);
       [0.3, 0.52].forEach(function (q, n) {
@@ -487,28 +528,105 @@
       g.fillStyle = '#6d3f20'; g.fillRect(x - w, y + h * 0.78, w * 2, h * 0.035); g.fillStyle = '#d9a84c'; g.fillRect(x - w, y + h * 0.78, w * 2, h * 0.012); }
     else if (k === 'space') { g.fillStyle = C.paper; for (i = 0; i < 90; i++) { a = U * (0.012 + rnd() * 0.03); ell(g, x + (rnd() * 2 - 1) * w, y + rnd() * h, a, a); g.fill(); } a = x - w * 0.45; b = y + h * 0.3; g.fillStyle = '#4a9fd0'; ell(g, a, b, U * 0.72, U * 0.72); g.fill(); g.save(); ell(g, a, b, U * 0.72, U * 0.72); g.clip(); g.fillStyle = '#6cc07a'; ell(g, a - U * 0.3, b - U * 0.2, U * 0.36, U * 0.28, 0.5); g.fill(); ell(g, a + U * 0.36, b + U * 0.24, U * 0.3, U * 0.36, 0.3); g.fill(); g.fillStyle = 'rgba(20,20,60,.35)'; g.beginPath(); g.rect(a - U, b - U, U * 2, U * 2); g.ellipse(a - U * 0.2, b - U * 0.14, U * 0.74, U * 0.74, 0, 0, TAU, true); g.fill(); g.restore(); }
   }
-  function room(U, half, kind) {
-    var T = SETS[kind] || SETS.class, fc = T.f || [C.floorD, C.floor, C.floorL], W = Math.ceil((half * 2 + 6) * U), H = Math.ceil(9 * U), base = H - Math.ceil(2.4 * U), c = document.createElement('canvas'), g = c.getContext('2d'), i, rnd = SQ.rng(7), mid = W / 2, back = SQ.project(0, 0, SQ.DEEP + 0.35), by = base - back.y * U, x, y, r; c.width = W; c.height = H;
-    var ship = kind === 'sea'; g.fillStyle = ship ? '#b57a42' : C.wall; g.fillRect(0, 0, W, by); g.fillStyle = ship ? '#6d4322' : C.wallD; g.fillRect(0, by - U * 0.16, W, U * 0.16);
-    g.fillStyle = ship ? 'rgba(80,44,20,.16)' : 'rgba(43,33,64,.07)'; for (i = 0; i < W; i += U * 0.5) g.fillRect(i, 0, U * 0.25, by - U * 0.16);
+  // A round that happens somewhere (T.sky) has no studio in it: its painting is the whole place, right across.
+  // how it fills the width: once, or in copies (mirrored at the joins, or side by side)
+  function spread(g, T, mid, bw, by, U, W) {
+    var y = T.hi ? U * 0.3 : by - (T.tall || 3.5) * U, h = by - y, i, n, sg = g.createLinearGradient(0, 0, 0, by); sg.addColorStop(0, T.sky[0]); sg.addColorStop(1, T.sky[1]);
+    g.save(); g.beginPath(); g.rect(0, 0, W, by + 1); g.clip(); g.fillStyle = sg; g.fillRect(0, 0, W, by + 1);
+    if (T.how === 'mirror') for (n = Math.ceil(W / 4 / bw - 0.5), i = -n; i <= n; i++) {
+      g.save(); g.beginPath(); g.rect(mid + (i * 2 - 1) * bw - 0.5, 0, bw * 2 + 1, by + 1); g.clip(); g.translate(mid + i * 2 * bw, 0); if (i & 1) g.scale(-1, 1);
+      paint(g, T.paint, 0, y, bw, h, U, SQ.rng(7)); g.restore();
+    } else if (T.how === 'tile') for (n = Math.ceil(W / 2 / bw / 1.3), i = n; i >= 0; i--) { paint(g, T.paint, mid - i * bw * 1.3, y, bw * 1.3, h, U, SQ.rng(7)); if (i) paint(g, T.paint, mid + i * bw * 1.3, y, bw * 1.3, h, U, SQ.rng(7)); }
+    else paint(g, T.paint, mid, y, T.how === 'wide' ? bw * 2 : W / 2, h, U, SQ.rng(7));
+    if (T.hi && T.paint !== 'space') { g.fillStyle = T.hi; g.fillRect(0, 0, W, U * 0.3); g.fillStyle = 'rgba(255,255,255,.22)'; g.fillRect(0, U * 0.2, W, U * 0.05); g.fillStyle = 'rgba(30,10,30,.16)'; g.fillRect(0, U * 0.3, W, U * 0.09); }
+    g.restore();
+  }
+  // the walls of the rounds that are played in a room of their own; sides: where the cloth ends
+  function walls(g, k, mid, bw, by, U, W) {
+    var i, j, x, y, e = bw + U * 0.35, rnd = SQ.rng(11), n = Math.ceil(W / U);
+    function box(x, y, w, h, r, f, s) { g.fillStyle = f; rr(g, x, y, w, h, r); g.fill(); if (s) { g.strokeStyle = s; g.stroke(); } }
+    function print(x, y, w, a, bad) {   // a photo that went wrong, on a peg
+      g.save(); g.translate(x, y); g.rotate(a); g.lineWidth = U * 0.035; box(-w / 2, 0, w, w * 1.12, w * 0.04, C.white, 'rgba(43,33,64,.55)'); g.beginPath(); g.rect(-w * 0.41, w * 0.08, w * 0.82, w * 0.8); g.clip();
+      g.fillStyle = ['#bfe0ea', '#ffd9a0', '#cfe3b4', '#d9c8ea'][bad]; g.fillRect(-w / 2, 0, w, w); g.fillStyle = [ '#ef6f5e', '#3f8f86', '#7a62a8', '#e0a02c' ][bad];
+      if (bad === 0) { rr(g, -w * 0.3, -w * 0.2, w * 0.26, w * 0.8, w * 0.1); g.fill(); rr(g, w * 0.06, -w * 0.14, w * 0.26, w * 0.74, w * 0.1); g.fill(); }   // heads off
+      else if (bad === 1) { ell(g, w * 0.16, w * 0.6, w * 0.42, w * 0.46); g.fill(); g.fillStyle = C.ink; ell(g, w * 0.02, w * 0.42, w * 0.05, w * 0.07); g.fill(); ell(g, w * 0.26, w * 0.42, w * 0.05, w * 0.07); g.fill(); }   // much too near
+      else if (bad === 2) { g.fillStyle = '#e8ab84'; g.save(); g.rotate(-0.5); rr(g, -w * 0.5, w * 0.36, w * 0.62, w * 0.3, w * 0.15); g.fill(); g.restore(); }   // a thumb
+      else { rr(g, w * 0.32, w * 0.3, w * 0.3, w * 0.7, w * 0.1); g.fill(); g.fillStyle = 'rgba(43,33,64,.25)'; g.fillRect(-w / 2, w * 0.74, w, w * 0.3); }   // nobody in it
+      g.restore(); g.fillStyle = C.star; g.fillRect(x - U * 0.05, y - U * 0.08, U * 0.1, U * 0.24);
+    }
+    g.save(); g.beginPath(); g.rect(0, 0, W, by); g.clip();
+    if (k === 'hall') {
+      g.fillStyle = '#efe1c4'; g.fillRect(0, 0, W, by); g.fillStyle = '#7fa79a'; g.fillRect(0, by - U * 1.5, W, U * 1.5); g.fillStyle = '#5e8579'; g.fillRect(0, by - U * 1.58, W, U * 0.12); g.fillRect(0, by - U * 0.2, W, U * 0.2);
+      g.fillStyle = 'rgba(30,60,50,.14)'; for (i = -n; i < n; i++) g.fillRect(mid + i * U * 0.8, by - U * 1.46, U * 0.05, U * 1.26);
+      for (j = -1; j < 2; j += 2) for (i = 0; i < 3; i++) {
+        x = mid + j * (e + U * (0.95 + i * 2.2)); y = by - U * 3.5; g.lineWidth = U * 0.05;
+        if ((i + (j > 0)) % 2) {   // a window with the playing field in it
+          box(x - U * 0.72, y, U * 1.44, U * 1.7, U * 0.06, '#bfe3f2', '#fffdf7'); g.fillStyle = '#a4cf86'; g.fillRect(x - U * 0.69, y + U * 1.18, U * 1.38, U * 0.49); g.fillStyle = '#7fb56b'; ell(g, x + U * 0.3, y + U * 1.12, U * 0.34, U * 0.3); g.fill();
+          g.fillStyle = C.white; g.fillRect(x - U * 0.04, y, U * 0.08, U * 1.7); g.fillRect(x - U * 0.72, y + U * 0.8, U * 1.44, U * 0.08); g.fillRect(x - U * 0.82, y + U * 1.68, U * 1.64, U * 0.12);
+        } else {   // the drawings from the little ones
+          box(x - U * 0.8, y + U * 0.1, U * 1.6, U * 1.4, U * 0.05, '#c98f58', '#8a5a33');
+          for (var q = 0; q < 4; q++) { g.save(); g.translate(x + (q % 2 ? 0.38 : -0.38) * U, y + (q < 2 ? 0.46 : 1.12) * U); g.rotate((rnd() - 0.5) * 0.3); box(-U * 0.28, -U * 0.24, U * 0.56, U * 0.48, U * 0.02, C.white); g.fillStyle = ['#ef6f5e', '#ffc22e', '#5fb0d8', '#7fb56b'][(q + i) % 4]; if (q % 2) star(g, 0, 0, U * 0.15, 0); else ell(g, 0, 0, U * 0.15, U * 0.12); g.fill(); g.restore(); }
+        }
+      }
+    } else if (k === 'gym') {
+      g.fillStyle = '#f3e6c6'; g.fillRect(0, 0, W, by); g.fillStyle = '#e2824e'; g.fillRect(0, by - U * 1.3, W, U * 1.3); g.fillStyle = '#b85c30'; g.fillRect(0, by - U * 1.38, W, U * 0.1); g.fillRect(0, by - U * 0.18, W, U * 0.18);
+      for (j = -1; j < 2; j += 2) for (i = 0; i < 4; i++) {   // wall bars
+        x = mid + j * (e + U * (0.8 + i * 1.75)); g.fillStyle = '#a86a36'; g.fillRect(x - U * 0.72, 0, U * 0.13, by); g.fillRect(x + U * 0.59, 0, U * 0.13, by);
+        for (y = by - U * 0.4; y > 0; y -= U * 0.38) { g.fillStyle = '#d99a58'; g.fillRect(x - U * 0.7, y, U * 1.4, U * 0.11); g.fillStyle = 'rgba(80,40,10,.25)'; g.fillRect(x - U * 0.59, y + U * 0.11, U * 1.18, U * 0.05); }
+      }
+    } else if (k === 'maze') {
+      var sk = g.createLinearGradient(0, 0, 0, by); sk.addColorStop(0, '#8fcbe4'); sk.addColorStop(1, '#eaf6ec'); g.fillStyle = sk; g.fillRect(0, 0, W, by);
+      g.fillStyle = 'rgba(255,255,255,.8)'; for (i = -2; i < 3; i++) { x = mid + i * U * 4.1 + U; y = U * (0.75 + (i & 1) * 0.4); ell(g, x, y, U * 0.8, U * 0.2); g.fill(); ell(g, x - U * 0.2, y - U * 0.14, U * 0.36, U * 0.24); g.fill(); }
+      [[3.55, '#7db98d', 1.9, 0.9], [2.75, '#4f9272', 2.6, 0]].forEach(function (h, r) {   // two rows of clipped hedge, the far one with shapes cut on top
+        var t = by - h[0] * U; g.fillStyle = h[1]; g.fillRect(0, t, W, by - t);
+        for (i = -7; i < 8; i++) { x = mid + (i + h[3] / 2) * h[2] * U; if (!r) { y = Math.abs(i) % 3; if (y === 0) { ell(g, x, t - U * 0.3, U * 0.42, U * 0.42); g.fill(); } else if (y === 1) { g.beginPath(); g.moveTo(x - U * 0.4, t); g.lineTo(x, t - U * 0.95); g.lineTo(x + U * 0.4, t); g.fill(); } else { ell(g, x, t - U * 0.16, U * 0.5, U * 0.26); g.fill(); ell(g, x + U * 0.34, t - U * 0.46, U * 0.2, U * 0.18); g.fill(); rr(g, x + U * 0.5, t - U * 0.5, U * 0.2, U * 0.09, U * 0.04); g.fill(); } } }   // ball, cone, bird
+        g.fillStyle = 'rgba(255,255,255,.16)'; g.fillRect(0, t, W, U * 0.1);
+        for (i = 0; i < W / U * 26; i++) { x = rnd() * W; y = t + rnd() * (by - t); g.fillStyle = rnd() < 0.5 ? 'rgba(255,255,210,.1)' : 'rgba(10,50,40,.12)'; ell(g, x, y, U * (0.05 + rnd() * 0.07), U * 0.05, rnd() * 3); g.fill(); }
+      });
+      for (j = -1; j < 2; j += 2) { x = mid + j * (bw * 0.99 + U * 0.55); g.fillStyle = '#2f6a56'; g.beginPath(); g.moveTo(x - U * 0.62, by); g.lineTo(x - U * 0.62, by - U * 1.55); g.arc(x, by - U * 1.55, U * 0.62, Math.PI, 0); g.lineTo(x + U * 0.62, by); g.fill(); g.fillStyle = '#9ccf7e'; g.beginPath(); g.moveTo(x - U * 0.3, by); g.lineTo(x - U * 0.12, by - U * 0.8); g.lineTo(x + U * 0.12, by - U * 0.8); g.lineTo(x + U * 0.3, by); g.fill(); }   // ways in
+      g.fillStyle = 'rgba(20,60,40,.25)'; g.fillRect(0, by - U * 0.14, W, U * 0.14);
+    } else if (k === 'prints') {
+      var dk = g.createLinearGradient(0, 0, 0, by); dk.addColorStop(0, '#6d2a42'); dk.addColorStop(1, '#c4687a'); g.fillStyle = dk; g.fillRect(0, 0, W, by);
+      g.fillStyle = 'rgba(255,190,170,.09)'; for (i = -n; i < n; i++) if (i & 1) g.fillRect(mid + i * U * 0.7, 0, U * 0.7, by); g.fillStyle = '#5a2036'; g.fillRect(0, by - U * 0.24, W, U * 0.24);
+      for (j = 0; j < 2; j++) {   // two lines of prints hung up to dry
+        g.strokeStyle = '#f3d9b0'; g.lineWidth = U * 0.04; g.beginPath(); for (i = -4; i < 4; i++) { x = mid + (i + j / 2) * U * 5; y = U * (0.42 + j * 1.5); g.moveTo(x, y); g.quadraticCurveTo(x + U * 2.5, y + U * 0.5, x + U * 5, y); } g.stroke();
+        for (i = -16; i < 16; i++) { var p = (i + 0.5) / 4, f = p - Math.floor(p); if (rnd() < (j ? 0.34 : 0.1)) { rnd(); continue; } print(mid + (p + j / 2) * U * 5, U * (0.42 + j * 1.5) + f * (1 - f) * U + U * 0.02, U * 0.92, (rnd() - 0.5) * 0.26, (i + 16 + j * 3) * 3 % 4); }
+      }
+    }
+    g.restore();
+  }
+  function room(U, half, kind, wide) {
+    var T = SETS[kind] || SETS.class, fc = T.f || [C.floorD, C.floor, C.floorL], W = Math.ceil(Math.max(half * 2 + 6, wide || 0) * U), H = Math.ceil(9 * U), base = H - Math.ceil(2.4 * U), c = document.createElement('canvas'), g = c.getContext('2d'), i, rnd = SQ.rng(7), mid = W / 2, back = SQ.project(0, 0, SQ.DEEP + 0.35), by = base - back.y * U, x, y, r; c.width = W; c.height = H;
+    var ship = kind === 'sea', bw = (half + 0.75) * back.s * U; if (T.wall) walls(g, T.wall, mid, bw, by, U, W); else if (!T.sky) { g.fillStyle = ship ? '#b57a42' : C.wall; g.fillRect(0, 0, W, by); g.fillStyle = ship ? '#6d4322' : C.wallD; g.fillRect(0, by - U * 0.16, W, U * 0.16);
+    g.fillStyle = ship ? 'rgba(80,44,20,.16)' : 'rgba(43,33,64,.07)'; for (i = 0; i < W; i += U * 0.5) g.fillRect(i, 0, U * 0.25, by - U * 0.16); }
     // floor: boards running away from the camera
     var fl = g.createLinearGradient(0, by, 0, H); fl.addColorStop(0, fc[0]); fl.addColorStop(0.35, fc[1]); fl.addColorStop(1, fc[2]); g.fillStyle = fl; g.fillRect(0, by, W, H - by); g.strokeStyle = T.l || 'rgba(110,62,24,.28)'; g.lineWidth = Math.max(1, U * 0.015);
     if (T.paint !== 'space') for (i = -14; i <= 14; i++) { var a = SQ.project(i * 0.55, 0, SQ.DEEP + 0.35), b = SQ.project(i * 0.55, 0, -2.6); g.beginPath(); g.moveTo(mid + a.x * U, base - a.y * U); g.lineTo(mid + b.x * U, base - b.y * U); g.stroke(); }
     else for (i = 0; i < 22; i++) { a = SQ.project((rnd() * 2 - 1) * (half + 1.5), 0, rnd() * 5.4 - 1.4); r = U * (0.12 + rnd() * 0.3) * a.s; x = mid + a.x * U; y = base - a.y * U; g.fillStyle = 'rgba(70,64,100,.22)'; ell(g, x, y, r, r * 0.38); g.fill(); g.fillStyle = 'rgba(255,255,255,.28)'; ell(g, x, y + r * 0.1, r * 0.86, r * 0.26); g.fill(); }
     if (T.paint === 'snow') { g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = U * 0.03; for (i = 0; i < 26; i++) { a = SQ.project((rnd() * 2 - 1) * (half + 1), 0, rnd() * 5 - 1); x = mid + a.x * U; y = base - a.y * U; r = U * (0.2 + rnd() * 0.5); g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + r * 0.6, y - r * 0.2, x + r, y + r * 0.04); g.stroke(); } }
     // the backdrop: a hand-painted cloth on a pole
-    var bw = (half + 0.75) * back.s * U, top = by - (T.tall || 3.5) * U; g.save(); rr(g, mid - bw, top, bw * 2, by - top + U * 0.1, U * 0.08); g.clip(); var bd = g.createRadialGradient(mid, by - 1.7 * U, U * 0.3, mid, by - 1.7 * U, U * 4.2); bd.addColorStop(0, T.a); bd.addColorStop(0.55, T.b); bd.addColorStop(1, T.c); g.fillStyle = bd; g.fillRect(mid - bw, top, bw * 2, by - top + U);
+    var top = by - (T.tall || 3.5) * U; if (T.sky) spread(g, T, mid, bw, by, U, W); else if (!T.bare) { g.save(); rr(g, mid - bw, top, bw * 2, by - top + U * 0.1, U * 0.08); g.clip(); var bd = g.createRadialGradient(mid, by - 1.7 * U, U * 0.3, mid, by - 1.7 * U, U * 4.2); bd.addColorStop(0, T.a); bd.addColorStop(0.55, T.b); bd.addColorStop(1, T.c); g.fillStyle = bd; g.fillRect(mid - bw, top, bw * 2, by - top + U);
     if (T.paint) paint(g, T.paint, mid, top, bw, by - top, U, rnd); else for (i = 0; i < 190; i++) { x = mid + (rnd() * 2 - 1) * bw; y = top + rnd() * (by - top); r = U * (0.12 + rnd() * 0.42); g.fillStyle = rnd() < 0.5 ? 'rgba(235,240,250,.06)' : 'rgba(30,34,66,.08)'; ell(g, x, y, r, r * (0.5 + rnd() * 0.6), rnd() * 3); g.fill(); } g.restore();
     g.strokeStyle = C.ink; g.lineWidth = U * 0.09; g.lineCap = 'round'; g.beginPath(); g.moveTo(mid - bw - U * 0.2, top); g.lineTo(mid + bw + U * 0.2, top); g.stroke(); g.lineWidth = U * 0.05; for (i = -1; i < 2; i += 2) { g.beginPath(); g.moveTo(mid + i * (bw + U * 0.12), top); g.lineTo(mid + i * (bw + U * 0.12), by + U * 0.12); g.stroke(); }
-    // two studio lamps, one on each side
-    for (i = -1; i < 2; i += 2) { x = mid + i * (bw + U * 0.95); y = by - 2.3 * U; g.strokeStyle = C.ink; g.lineWidth = U * 0.06; g.beginPath(); g.moveTo(x, y); g.lineTo(x, by + U * 0.35); g.moveTo(x, by); g.lineTo(x - U * 0.3, by + U * 0.42); g.moveTo(x, by); g.lineTo(x + U * 0.3, by + U * 0.42); g.stroke(); g.save(); g.translate(x, y); g.rotate(i * 0.42); g.fillStyle = C.white; g.lineWidth = U * 0.045; g.beginPath(); g.moveTo(-U * 0.62, U * 0.18); g.quadraticCurveTo(0, -U * 0.75, U * 0.62, U * 0.18); g.quadraticCurveTo(0, U * 0.02, -U * 0.62, U * 0.18); g.fill(); g.stroke(); g.restore(); }
+    // two studio lamps, one on each side, where there is no wall of its own
+    if (!T.wall) for (i = -1; i < 2; i += 2) { x = mid + i * (bw + U * 0.95); y = by - 2.3 * U; g.strokeStyle = C.ink; g.lineWidth = U * 0.06; g.beginPath(); g.moveTo(x, y); g.lineTo(x, by + U * 0.35); g.moveTo(x, by); g.lineTo(x - U * 0.3, by + U * 0.42); g.moveTo(x, by); g.lineTo(x + U * 0.3, by + U * 0.42); g.stroke(); g.save(); g.translate(x, y); g.rotate(i * 0.42); g.fillStyle = C.white; g.lineWidth = U * 0.045; g.beginPath(); g.moveTo(-U * 0.62, U * 0.18); g.quadraticCurveTo(0, -U * 0.75, U * 0.62, U * 0.18); g.quadraticCurveTo(0, U * 0.02, -U * 0.62, U * 0.18); g.fill(); g.stroke(); g.restore(); } }
     // tape along the front edge
     g.strokeStyle = C.white; g.globalAlpha = 0.75; g.lineWidth = U * 0.07; g.setLineDash([U * 0.3, U * 0.16]); g.beginPath(); g.moveTo(mid - (half + 0.2) * U, base + U * 0.17); g.lineTo(mid + (half + 0.2) * U, base + U * 0.17); g.stroke(); g.setLineDash([]); g.globalAlpha = 1;
-    return { c: c, U: U, half: half, kind: kind, mid: mid, base: base };
+    return { c: c, U: U, half: half, kind: kind, mid: mid, base: base, wide: W / U };
   }
   var rooms = [];
   // soft: for a photo any size will do, so a photo never has to paint a new room (at a photo's scale one would be 4000 pixels wide)
-  function roomFor(U, half, kind, soft) { if (soft) { for (var j = 0; j < rooms.length; j++) if (rooms[j].half === half && rooms[j].kind === kind && rooms[j].U > 44) return rooms[j]; U = clamp(U, 45, 100); } for (var i = 0; i < rooms.length; i++) if (Math.abs(rooms[i].U - U) < 0.01 && rooms[i].half === half && rooms[i].kind === kind) return rooms[i]; var r = room(U, half, kind); rooms.push(r); if (rooms.length > 4) rooms.shift(); return r; }
+  // wide: how much stage has to fit across; pr: how fine the screen is
+  function roomFor(U, half, kind, soft, wide, pr) {
+    var i, r, best = null, need = wide > half * 2 + 6 ? Math.ceil(wide / 3) * 3 : 0;
+    for (i = 0; i < rooms.length; i++) { r = rooms[i]; if (r.half === half && r.kind === kind && r.U > 44 && (!best || r.wide > best.wide)) best = r; }
+    if (soft && best) return best;
+    U = soft ? clamp(U, 45, 100) : U * clamp(170 / U, 1, pr || 1);
+    for (i = 0; i < rooms.length; i++) { r = rooms[i]; if (Math.abs(r.U - U) < 0.01 && r.half === half && r.kind === kind && r.wide > need - 0.01) return r; }
+    r = room(U, half, kind, need); rooms.push(r); if (rooms.length > 4) rooms.shift(); return r;
+  }
+  // what is above the painting and below it, for a screen that shows more
+  function around(kind) { var T = SETS[kind] || SETS.class; return [T.hi || (T.sky ? T.sky[0] : T.top || (kind === 'sea' ? '#b57a42' : C.wall)), T.f ? T.f[2] : C.floorL]; }
 
   // The wind twist. gale() is how hard it blows across the picture right now, below 0 to the left; a photo is always taken in the middle of a gust.
   // V.air is the fan itself (a = where the blades are, s = how fast they turn, g = the wind, t = when it was last drawn): the game makes it once, because V is copied for every frame.
@@ -668,7 +786,7 @@
   function wave(c, r, y, a) { c.beginPath(); c.moveTo(-r * 1.6, r * 2); for (var i = 0; i <= 12; i++) c.lineTo(r * (i / 12 * 3.2 - 1.6), r * (y + 0.07 * Math.sin(i * 1.3 + a))); c.lineTo(r * 1.6, r * 2); c.fill(); }
   function scene(c, V, o) {
     seen = V.tw === 'dark' && !V.photo && V.S ? [] : null;
-    var U = o.U, r = roomFor(U, V.half, SQ.place(V), V.photo || o.soft), rs = U / r.U, cx = o.W / 2, X = function (v) { return cx + (v - o.x) * U; }, Y = function (v) { return o.y - v * U; }, p, q, k; if (Math.abs(rs - 1) < 0.001) c.drawImage(r.c, Math.round(X(0) - r.mid), Math.round(o.y - r.base)); else c.drawImage(r.c, X(0) - r.mid * rs, o.y - r.base * rs, r.c.width * rs, r.c.height * rs);
+    var U = o.U, cx = o.W / 2, pr = o.pr || 1, r = roomFor(U, V.half, SQ.place(V), V.photo || o.soft, V.photo ? 0 : 2 * Math.max(cx - o.x * U, (o.all || o.W) - cx + o.x * U) / U + 0.4, pr), rs = U / r.U, X = function (v) { return cx + (v - o.x) * U; }, Y = function (v) { return o.y - v * U; }, p, q, k; if (Math.abs(rs - 1) < 0.001) c.drawImage(r.c, Math.round(X(0) - r.mid), Math.round(o.y - r.base)); else c.drawImage(r.c, Math.round((X(0) - r.mid * rs) * pr) / pr, Math.round((o.y - r.base * rs) * pr) / pr, r.c.width * rs, r.c.height * rs);
     // a wide screen shows more than the painting: its outermost bit goes on to the edge
     k = X(0) - r.mid * rs; q = k + r.c.width * rs; if (k > 0) c.drawImage(r.c, 0, 0, 2, r.c.height, 0, o.y - r.base * rs, k + 1, r.c.height * rs); if (q < (o.all || o.W)) c.drawImage(r.c, r.c.width - 2, 0, 2, r.c.height, q - 1, o.y - r.base * rs, (o.all || o.W) - q + 2, r.c.height * rs);
     if (V.photo && V.tw === 'dark') { c.fillStyle = 'rgba(20,18,60,.5)'; c.fillRect(-20, -20, (o.all || o.W) + 40, o.H + 40); }
@@ -678,12 +796,13 @@
     // where the next stool lands
     if (V.kind === 'stools') (V.props || []).forEach(function (b) { if (!(b.due > 0 && b.due < 0.95)) return; q = SQ.project(b.x, 0, b.z); k = U * q.s * (0.5 + 0.45 * b.due); ell(c, X(q.x), Y(q.y), k, k * 0.42); c.fillStyle = 'rgba(255,194,46,.55)'; c.fill(); c.strokeStyle = C.ink; c.lineWidth = U * 0.09; c.stroke(); c.strokeStyle = C.star; c.lineWidth = U * 0.055; c.stroke(); });
     if (V.star) { q = SQ.project(V.star.x, 0, V.star.z); k = V.order === 'star' ? 1.45 : 1; c.save(); c.translate(X(q.x), Y(q.y)); c.scale(1, 0.46); c.rotate(o.t * 0.5); star(c, 0, 0, U * 0.62 * k * q.s, 0); c.fillStyle = C.star; c.fill(); c.lineWidth = U * 0.05; c.strokeStyle = C.starD; c.stroke(); c.restore(); }
-    var order = V.ps.map(function (p, i) { return [p.z - (pile ? p.y * 0.5 : 0), i, p.off || V.S && SQ.behind(V.S, i)]; }).filter(function (q) { return !q[2]; }).concat((V.props || []).map(function (b, i) { return [b.k === 6 ? SQ.pieAt(b).z - 0.02 : b.k === 10 ? 98 : b.k === 11 ? b.z : b.down && b.k !== 7 && b.k !== 9 && !(b.k === 4 && V.kind === 'pie') ? 99 : b.z + (b.k === 5 ? 0.08 : -0.001), 100 + i]; })).concat(V.kind === 'scarf' ? ropes(V) : []).sort(function (a, b) { return b[0] - a[0]; });
-    order.forEach(function (e) { if (e[1] >= 200) return rope(c, V, e[1] - 200, X, Y, U, o.t, 1); if (e[1] >= 100) { p = V.props[e[1] - 100]; if (p.k > 9) return; if (p.k === 6) { if (p.x >= SQ.GONE) return; p = SQ.pieAt(p); q = SQ.project(p.x, 0, p.z); c.fillStyle = C.shade; ell(c, X(q.x), Y(q.y), U * 0.26 * q.s, U * 0.09 * q.s); c.fill(); return; } if (p.k === 7) { q = SQ.project(p.x, 0, p.z); k = 1 - bounce(V, p, o.t)[0] * 0.15; c.fillStyle = C.shade; ell(c, X(q.x) + U * 0.05, Y(q.y), U * 0.64 * q.s * k, U * 0.24 * q.s * k); c.fill(); return; } if (p.k === 9) { q = SQ.project(p.x, 0, p.z); c.fillStyle = C.shade; ell(c, X(q.x), Y(q.y), U * 0.25 * q.s, U * 0.085 * q.s); c.fill(); return; } k = p.due > 0 ? clamp(1 - p.due / 0.8, 0, 1) : 1; if (p.down && !(p.k === 4 && V.kind === 'pie') || !k) return; if (p.k === 5) k *= 0.8; q = SQ.project(p.x, 0, p.z); c.fillStyle = C.shade; ell(c, X(q.x) + U * 0.05, Y(q.y), U * 0.62 * q.s * k, U * (p.k > 2 ? 0.22 : 0.16) * q.s * k); c.fill(); return; } p = V.ps[e[1]]; if (p.tops && pile || V.kind === 'seesaw' && !p.off) return; q = SQ.project(p.x, 0, p.z); k = 1 - clamp(p.y * 0.35, 0, 0.5); c.fillStyle = C.shade; ell(c, X(q.x) + U * 0.05, Y(q.y) + U * 0.02, U * 0.56 * q.s * k, U * 0.2 * q.s * k); c.fill(); });
+    var order = V.ps.map(function (p, i) { return [p.z - (pile ? p.y * 0.5 : 0), i, p.off || V.S && SQ.behind(V.S, i)]; }).filter(function (q) { return !q[2]; }).concat((V.props || []).map(function (b, i) { return [b.k === 6 ? SQ.pieAt(b).z - 0.02 : b.k === 10 ? 98 : b.k === 11 ? b.z : b.down && b.k !== 7 && b.k !== 9 && b.k < 12 && !(b.k === 4 && V.kind === 'pie') ? 99 : b.z + (b.k === 5 ? 0.08 : -0.001), 100 + i]; })).concat(V.kind === 'scarf' ? ropes(V) : []).sort(function (a, b) { return b[0] - a[0]; });
+    order.forEach(function (e) { if (e[1] >= 200) return rope(c, V, e[1] - 200, X, Y, U, o.t, 1); if (e[1] >= 100) { p = V.props[e[1] - 100]; if (p.k === 10 || p.k === 11) return; if (p.k >= 12) { q = SQ.project(p.x, 0, p.z); c.fillStyle = C.shade; ell(c, X(q.x), Y(q.y), U * 0.3 * q.s, U * 0.09 * q.s); c.fill(); return; } if (p.k === 6) { if (p.x >= SQ.GONE) return; p = SQ.pieAt(p); q = SQ.project(p.x, 0, p.z); c.fillStyle = C.shade; ell(c, X(q.x), Y(q.y), U * 0.26 * q.s, U * 0.09 * q.s); c.fill(); return; } if (p.k === 7) { q = SQ.project(p.x, 0, p.z); k = 1 - bounce(V, p, o.t)[0] * 0.15; c.fillStyle = C.shade; ell(c, X(q.x) + U * 0.05, Y(q.y), U * 0.64 * q.s * k, U * 0.24 * q.s * k); c.fill(); return; } if (p.k === 9) { q = SQ.project(p.x, 0, p.z); c.fillStyle = C.shade; ell(c, X(q.x), Y(q.y), U * 0.25 * q.s, U * 0.085 * q.s); c.fill(); return; } k = p.due > 0 ? clamp(1 - p.due / 0.8, 0, 1) : 1; if (p.down && !(p.k === 4 && V.kind === 'pie') || !k) return; if (p.k === 5) k *= 0.8; q = SQ.project(p.x, 0, p.z); c.fillStyle = C.shade; ell(c, X(q.x) + U * 0.05, Y(q.y), U * 0.62 * q.s * k, U * (p.k > 2 ? 0.22 : 0.16) * q.s * k); c.fill(); return; } p = V.ps[e[1]]; if (p.tops && pile || V.kind === 'seesaw' && !p.off) return; q = SQ.project(p.x, 0, p.z); k = 1 - clamp(p.y * 0.35, 0, 0.5); c.fillStyle = C.shade; ell(c, X(q.x) + U * 0.05, Y(q.y) + U * 0.02, U * 0.56 * q.s * k, U * 0.2 * q.s * k); c.fill(); });
     if (V.phone) { q = SQ.project(V.phone.x, 0.35, V.phone.z); c.strokeStyle = C.star; c.lineWidth = U * 0.06; k = 0.5 + 0.12 * Math.sin(o.t * 6); ell(c, X(q.x), Y(q.y - 0.35 * q.s), U * k, U * k * 0.4); c.stroke(); handset(c, X(q.x), Y(q.y) - Math.sin(o.t * 4) * U * 0.06, U * 1.2, Math.sin(o.t * 3) * 0.3); }
     order.forEach(function (e) {
       if (e[1] >= 200) return rope(c, V, e[1] - 200, X, Y, U, o.t);
-      if (e[1] >= 100) { p = V.props[e[1] - 100]; if (p.k === 10) { seesaw(c, V, X, Y, U); return; } if (p.k === 11) { cat(c, V, p, X, Y, U, o.t); return; } if (p.k === 6) { if (p.x < SQ.GONE) flying(c, p, X, Y, U); return; } q = SQ.project(p.x, p.up || 0, p.z); if (p.k === 4 && V.kind === 'pie') trolley(c, X(q.x), Y(q.y), U * q.s, !p.down, o.t); else if (p.k === 7) { k = bounce(V, p, o.t); q = SQ.project(p.x, k[0], p.z); beachball(c, X(q.x), Y(q.y), U * q.s * SQ.BALL.r, (p.x + p.z * 0.4) / SQ.BALL.r, k[1]); } else if (p.k === 9) duckling(c, V, p, e[1] - 100, X(q.x), Y(q.y), U * q.s, o.t); else if (p.k < 3) board(c, p, X(q.x), Y(q.y), U); else if (p.k === 3) table(c, X(q.x), Y(q.y), U * q.s, left); else if (p.k === 4) basket(c, X(q.x), Y(q.y), U * q.s); else if (p.k === 8) { left = V.ps.findIndex(function (a, i) { return other(V, i) === p; }); k = left < 0 ? null : V.ps[left]; stand(c, X(q.x), Y(q.y), U * q.s, WOOL[Math.max(0, left)], k && !k.off ? clamp((k.x - p.x) * 0.06, -0.12, 0.12) : 0); } else if (!(p.up > 20)) stool(c, X(q.x), Y(q.y), U * q.s); return; }
+      if (e[1] >= 100) { p = V.props[e[1] - 100]; if (p.k === 10) { seesaw(c, V, X, Y, U); return; } if (p.k === 11) { cat(c, V, p, X, Y, U, o.t); return; }
+        if (p.k >= 12) { k = p.k === 13 ? clamp((p.age || 0) / SQ.HATS.fly, 0, 1) : -1; q = SQ.project(p.x, k < 0 ? 0 : (1 - k) * 1.1 + Math.sin(k * Math.PI) * 0.6, p.z); c.save(); c.translate(X(q.x), Y(q.y)); if (k >= 0) { c.translate(0, -U * q.s * 0.12); c.rotate(o.t * 14 + e[1]); c.translate(0, U * q.s * 0.12); } topper(c, p.down | 0, U * q.s * 1.15); c.restore(); return; } if (p.k === 6) { if (p.x < SQ.GONE) flying(c, p, X, Y, U); return; } q = SQ.project(p.x, p.up || 0, p.z); if (p.k === 4 && V.kind === 'pie') trolley(c, X(q.x), Y(q.y), U * q.s, !p.down, o.t); else if (p.k === 7) { k = bounce(V, p, o.t); q = SQ.project(p.x, k[0], p.z); beachball(c, X(q.x), Y(q.y), U * q.s * SQ.BALL.r, (p.x + p.z * 0.4) / SQ.BALL.r, k[1]); } else if (p.k === 9) duckling(c, V, p, e[1] - 100, X(q.x), Y(q.y), U * q.s, o.t); else if (p.k < 3) board(c, p, X(q.x), Y(q.y), U); else if (p.k === 3) table(c, X(q.x), Y(q.y), U * q.s, left); else if (p.k === 4) basket(c, X(q.x), Y(q.y), U * q.s); else if (p.k === 8) { left = V.ps.findIndex(function (a, i) { return other(V, i) === p; }); k = left < 0 ? null : V.ps[left]; stand(c, X(q.x), Y(q.y), U * q.s, WOOL[Math.max(0, left)], k && !k.off ? clamp((k.x - p.x) * 0.06, -0.12, 0.12) : 0); } else if (!(p.up > 20)) stool(c, X(q.x), Y(q.y), U * q.s); return; }
       var i = e[1], held = V.hold === i; p = V.ps[i]; q = SQ.outline(p); if (V.photo) p.m = G.SQMove.still(p, V.ps, V.shot); else if (V.give && !q.a) { k = clamp(-(p.jig || 0) * 0.15, -0.12, 0.12) * V.give; q.y += q.h * k; q.h *= 1 + k; q.w /= 1 + k; } p.gale = wind; p.heel = tip; person(c, look(V, i), p, q, X(q.x), Y(q.y), U, o.t); if (p.mate >= 0) { k = wound(V, i); if (k >= 0) { wrap(c, q, X(q.x), Y(q.y), U, WOOL[k % 8], -0.05); wrap(c, q, X(q.x), Y(q.y), U, WOOL[k % 8], 0.55); } wrap(c, q, X(q.x), Y(q.y), U, WOOL[pair(V, i) % 8], 0.3, k < 0); }
       if (held && !V.photo) stick(c, X(q.x) + (q.w + 0.14 * q.s) * U, Y(q.y) - 0.02 * U, U * q.s);
     });
@@ -734,6 +853,7 @@
   EX.pano = [{ wide: sweep([1, 1, 1, 1]) }, { wide: sweep([1]) }];
   EX.wedding = [{ frame: { x: 0, y: 1.3, w: 2.7, h: 2.7 }, hold: 64, rows: [{ pts: 100, by: 0 }], at: [at(-0.6, 1), at(0.55, 1.5, { smile: 0.6 }), at(1.8, 1.2, { smile: 0 })] }, { frame: { x: 0, y: 1.3, w: 2.7, h: 2.7 }, hold: 72, rows: [{ pts: 0, by: 0 }, { pts: 100, by: 1 }], at: [at(-1.8, 1, { smile: 0 }), at(-0.55, 1.4), at(0.6, 1)] }];
   EX.fans = [{ frame: { x: 0, y: 1.3, w: 4.9, h: 3.5 }, hold: 1 | 2 << 3, rows: [{ pts: 100 }], at: [at(-0.45, 1), at(0.6, 1.1, { smile: 0.5 }), at(-1.75, 2.2, { smile: 0 })] }, { frame: { x: 0, y: 1.3, w: 4.9, h: 3.5 }, hold: 1 | 2 << 3, at: [at(-1.35, 0.9), at(1.5, 1.6), at(0.35, 2.4, { smile: 0.4 })] }];
+  EX.hats = [{ frame: { x: 0, y: 1.5, w: 4.9, h: 3.7 }, hold: 5 | 1 << 3, props: [{ x: 1.9, z: 1.7, k: 12, down: 8 }], at: [at(-0.45, 0.9), at(1.05, 1.4, { smile: 0.6 }), at(-1.75, 2, { smile: 0 })] }, { frame: { x: 0, y: 1.5, w: 4.9, h: 3.7 }, hold: 4 << 3 | 2 << 6, props: [{ x: -0.5, z: 0.5, k: 12, down: 0 }, { x: 0.3, z: 0.7, k: 12, down: 10 }], at: [at(-1.55, 1.1, { smile: 0 }), at(0.3, 1.5), at(1.7, 1.2, { smile: 0.6 })] }];
   EX.camera = [{ frame: { x: 0.35, y: 1.3, w: 2.7, h: 2.7 }, rows: [{ pts: 100 }], at: [at(0.3, 0.9), at(1.62, 1.2, { smile: 0.3 }), at(-2.3, 2, { smile: 0 })] }, { frame: { x: 1.1, y: 1.3, w: 2.7, h: 2.7 }, at: [at(-0.42, 1, { smile: 0 }), at(2.32, 1.3, { smile: 0.2 }), at(-2.2, 2, { smile: 0 })] }];
   function example(kind, tw, good, look, w) { var e = EX[kind][good ? 0 : 1], l = [look], i; for (i = 0; l.length < 3; i++) if (i !== look) l.push(i); if (e.wide) return photo({ kind: kind, tw: tw, wide: e.wide.map(function (q) { return Object.assign({ tw: tw }, q); }) }, l, w); return photo({ kind: kind, tw: tw, frame: e.frame, at: e.at, rows: e.rows, props: e.props || [], hold: e.hold == null ? -1 : e.hold, star: null, half: 2.2 }, l, w); }
 
@@ -755,5 +875,5 @@
     return sc;
   }
 
-  G.SQDraw = { poses: poses, C: C, LOOKS: LOOKS, scene: scene, photo: photo, portrait: portrait, person: person, example: example, podium: podium, handset: handset, star: star, snapper: snapper, spray: spray, crest: crest, heart: heart, rr: rr, ell: ell, clear: function () { rooms = []; } };
+  G.SQDraw = { poses: poses, around: around, C: C, LOOKS: LOOKS, scene: scene, photo: photo, portrait: portrait, person: person, example: example, podium: podium, handset: handset, star: star, snapper: snapper, spray: spray, crest: crest, heart: heart, rr: rr, ell: ell, clear: function () { rooms = []; } };
 })(window);

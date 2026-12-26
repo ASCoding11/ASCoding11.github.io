@@ -2,13 +2,13 @@
 
 `e63334287a3deaa3/peoplekit/people.js` · [All notes](../../README.md)
 
-The shared people for the site's realistic 3D games (`window.RealPeople`), used by Pitchside, Fastbreak, Blitzline and Hunger Trials so far. Owner decision
+The shared people for the site's realistic 3D games (`window.RealPeople`), used by Pitchside, Fastbreak, Blitzline, WWII: Frontline, Warzone, Golf Tour, Dark Splash and Hunger Trials so far. Owner decision
 (Arjun, 26 December 2026): every person in a realistic 3D game is one of these, moved over one game at a time. Blocky and
 cartoon games keep their own people. They are Longspur's people: bodies and heads cut from Microsoft Rocketbox avatars
 (MIT, `peoplekit/CREDITS.md`, which has to stay with the files). They are the one exception to "everything is built in
 code", so a new avatar for a realistic game's people is fine, and nothing else is.
 
-**Using it.** Needs three r152 or newer (it does nothing on r128) and `modelkit.js`. `await RealPeople.load({ bodies, heads,
+**Using it.** Needs three r152 or newer (it does nothing on r128), and `modelkit.js` for `human()`. `await RealPeople.load({ bodies, heads,
 small })` fetches the files, and the loader if the page lacks it; `small: true` for phones (half-size pictures), `'heads'`
 to halve only the heads. Then `RealPeople.human(o)` takes `MK.human`'s options and gives back the same rig, so `MK.pose`,
 `MK.stride`, `MK.reach`, kits painted with `MK.kit` and `extra(add, J)` all work. Extra options: `body`, `head` (names; else
@@ -27,14 +27,22 @@ cut from its body's triangles doesn't use `human()`. It loads the files with `Re
 onto its bind pose and keeps its own colours, using the pictures for shading only. `people.js` works without
 `modelkit.js` for this.
 
-**The bodies.** `kit`, a footballer (shirt, shorts, long socks, boots), and `hoops`, a basketball player (vest, shorts, ankle
+**The bodies.** `swim`, a bare swimmer in trunks with no kit picture: Dark Splash paints its own suits on him and lights
+him with its own material (`hush-pools/real.js`), using `human()` with `extra` and `oneMesh` for its gear. `kit`, a footballer (shirt, shorts, long socks, boots), and `hoops`, a basketball player (vest, shorts, ankle
 socks, trainers). Each has its own measurements in `OWN` in `people.js` (where a kit picture goes on it). `hoops` also:
 edges its arm holes and neck in `top.trim` (the arm holes are a band marked at three fifths of the kit mask, `aw` in the
 cast); paints `socks.h` up the shin and, with `shoes.high` over 0.7, a collar round the ankle (left out with `ownShoes`);
 draws the shorts down and lets them out (`hem`); takes `o.build`'s arm, leg and shoulder as well as chest (`builds`); and
-shows `o.sleeve` from the middle of the upper arm, one arm or both. On every body `face.band` is a headband painted on
+shows `o.sleeve` from the middle of the upper arm, one arm or both. `soldier`, a man in a combat
+uniform and boots with bare hands, takes no kit picture: WWII: Frontline cuts it to its own skeleton and colours it itself (`ironveil/js/real.js`), so that
+game uses only `load()` and the loaded parts (`RealPeople.body`, `RealPeople.head`), not `human()`. On every body `face.band` is a headband painted on
 the head, so it costs no draw call. A dark player needs a dark head: the tint only goes so far, so Fastbreak picks its
 heads by skin tone itself instead of with `pick()`.
+
+`golf`, a man in a short-sleeved buttoned shirt, long trousers and leather shoes (painted white), takes no kit picture either:
+two dyes, `a` for the shirt and `b` for the trousers. Golf Tour draws its own shader over it for tops, a glove and painted
+outfits (`fairwild/person.js`), and loads it with `fingers: true` to close the hands round a club. It works without
+`modelkit.js`: `people.js` has its own `rgb` for a page that doesn't load it.
 
 **The rig** adds `size(px)` (call it with how tall the person is on screen, every frame: it picks one of three levels of
 detail), `shadow(cast, receive)`, and `real: true`. `dispose()` frees the person's own things only: the mesh is shared by everyone
@@ -56,4 +64,4 @@ measurements in `uBox`, `uBox2` and `uTop`.
 **Weight.** A body is about 160 KB and a head 60 to 200 KB (half that with `small`). Close up a person is about 5,000 to 9,000
 triangles, far off under 1,500. Pitchside loads one body and 15 heads: 1.5 MB on computers, about half on phones.
 Fastbreak loads one body and 13 heads: 1.1 MB on computers, 0.8 MB on phones. Blitzline loads one body and
-10 heads: 1.1 MB. Hunger Trials loads three bodies and eight heads: about 2.6 MB on computers, 1.5 MB on phones.
+10 heads: 1.1 MB. WWII: Frontline loads one body and 4 heads. Golf Tour loads one body and one head: about 0.3 MB, half on phones. Dark Splash loads one body and 8 heads. Hunger Trials loads three bodies and eight heads: about 2.6 MB on computers, 1.5 MB on phones.
