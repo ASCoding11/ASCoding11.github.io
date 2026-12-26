@@ -134,7 +134,7 @@ ones party.js fills in. Rooms are `rooms/vb-<code>` in the shared Firebase Realt
 and SDK loading, the same rules): each browser writes only its own node `players/<uid>`, which must carry `n`, `c`
 (a colour string), `x`, `z`, `h` and `ts` for the shared rules (`c`, `x`, `z` and `h` mean nothing here; the game's
 own fields are `ch`, the player picked, `j`, the join time, and `hs`, `s` or `g` below), and one-off messages go in
-`events/<push>`, which must carry a `type` string (removed after 5 s): `'h'` a touch and `'s'` a serve from the
+`events/<push>`, which must carry a `type` string (removed after 5 s, or by the server if the page goes first, `NetKeep.brief`): `'h'` a touch and `'s'` a serve from the
 guest, `'rm'` a rematch request. Two players at most. Invites are `#vb-<code>` (the root `index.html` invite chain,
 `data-invite="vb"` on the Back Room card, `PREFIX` on the phone page; party.js, social.js, hot.js and playingnow.js
 list it too); opened with one, the page fills in the code and points at Join, and while in a room the address shows

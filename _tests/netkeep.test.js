@@ -23,11 +23,11 @@ function read(v) {
 // One entry of a Firebase room, as the browser's library shows it: a write is seen by the page at once, and stays on top of
 // what the server has until the server answers. The server answers at once too, unless r.slow is set: then r.answer() does.
 function room(rules) {
-  const r = { v: null, writes: [], up: true, slow: false, sending: [], seen: [], conn: [], clock: 1e6, timers: [], hide: [] };       // v: what the server has
+  const r = { v: null, writes: [], up: true, slow: false, sending: [], seen: [], conn: [], clock: 1e6, timers: [], hide: [], order: [], end: false };       // v: what the server has; end: takes it away itself when this page goes
   const copy = v => JSON.parse(JSON.stringify(v === undefined ? null : v));
   const tell = () => { const v = r.sending.reduce((v, w) => kept(w.turn(v)), r.v); r.seen.slice().forEach(f => f({ val: () => read(copy(v)) })); };
   const write = (kind, v, turn) => new Promise((ok, no) => {
-    r.writes.push({ kind, v });
+    r.writes.push({ kind, v }); r.order.push(kind);
     r.sending.push({ kind, v, turn, ok, no }); tell();
     if (!r.slow) r.answer();
   });
@@ -53,7 +53,7 @@ function room(rules) {
     }
     on(kind, f) { r.seen.push(f); if (r.v) tell(); return f; }
     off(kind, f) { r.seen = r.seen.filter(g => g !== f); }
-    onDisconnect() { return { remove() {}, cancel() {} }; }
+    onDisconnect() { const say = (kind, on) => () => { r.end = on; r.order.push(kind); return Promise.resolve(); }; return { remove: say('ask', true), cancel: say('cancel', false) }; }
     get root() { return { child: () => ({ on: (k, f) => { r.conn.push(f); f({ val: () => r.up }); return f; }, off() {} }) }; }
   }
   r.me = new Ref();
@@ -67,7 +67,7 @@ function room(rules) {
   G.addEventListener = (k, f) => { if (k === 'pagehide') r.hide.push(f); }; G.removeEventListener = (k, f) => { r.hide = r.hide.filter(g => g !== f); };
   G.window = G; vm.runInNewContext(CODE, G);
   r.leave = bye => G.NetKeep.leave(r.me, null, bye);
-  r.keep = () => G.NetKeep.hold(r.me);
+  r.keep = () => G.NetKeep.hold(r.me); r.brief = v => G.NetKeep.brief(r.me, v);
   r.size = () => JSON.stringify(r.writes[r.writes.length - 1].v).length;
   return r;
 }
@@ -348,6 +348,16 @@ test('leaving, and back in the same room straight away: the new entry stays', as
 test('leaving, and the page closes at once: the entry goes with it', async () => {
   const r = room(); await r.me.set(base()); r.leave(true); r.hide.slice().forEach(f => f()); await answers(); assert.equal(r.v, null);
   const n = r.writes.length; r.wait(1000); await answers(); assert.equal(r.writes.length, n, 'taken away twice');
+});
+
+test('leaving: the entry goes before the server is told to stop watching over it', async () => {
+  for (const bye of [true, false]) { const r = room(); await r.me.set(base()); r.leave(bye); r.hide.slice().forEach(f => f()); await answers(); assert.ok(r.order.indexOf('remove') >= 0 && r.order.indexOf('remove') < r.order.indexOf('cancel'), r.order.join(' ')); }
+});
+
+test('an event for a few seconds: the server is asked to clean it up before it is there, and let off once it is gone', async () => {
+  const r = room(); r.brief({ type: 'h' }); await answers(); assert.equal(r.order.join(' '), 'ask set'); assert.equal(r.v.type, 'h'); assert.equal(r.end, true);
+  r.wait(4000); await answers(); assert.equal(r.v.type, 'h', 'gone before everybody could read it');
+  r.wait(2000); await answers(); assert.equal(r.v, null); assert.equal(r.end, false); assert.equal(r.order.join(' '), 'ask set remove cancel');
 });
 
 test('leaving because of something else, such as a full room: gone at once, without a goodbye', async () => {

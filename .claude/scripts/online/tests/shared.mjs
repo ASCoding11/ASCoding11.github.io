@@ -91,6 +91,12 @@ test('spire: saving play time during a match does not leave a database connectio
   ok(await saveTime(p, 'spire', 70), 'the second save did not go through'); ok(await saved(lab, 'spire') !== one, 'the second save is not in the database'); ok((await view(p)).who[b.uid] === 'Ben' && (await view(b)).who[p.uid] === 'Ann', 'they no longer see each other');
   p.line.stall(); const late = saveTime(p, 'spire', 80); await sleep(24000); p.line.restore(); ok(await late, 'a save made in a dead spot never went through'); ok(await until(() => !open.size, 60000), 'the connection stayed open after the dead spot');
 });
+// A hit or a serve is in the room for five seconds. The page that sent it can be gone before it takes it away again.
+for (const [game, send] of [['kerfuffle', 'KERFUFFLE.Net.send'], ['sandspike', '__ss.send']]) test(`${game}: a page that goes right after an event leaves nothing in the room`, { game, players: 2 }, async ({ lab, ps: [a, b], room, ok, nodes }) => {
+  const events = async () => Object.keys((await lab.db('GET', `rooms/${room}/events`)).v || {}).length, say = p => p.eval(f => new Function(`${f}({ type: 'zz' })`)(), send);
+  await say(a); ok(await until(async () => await events() === 1, 3000), 'the event never arrived'); ok(await until(async () => !await events(), 9000), 'still there after nine seconds, with the page open');
+  await say(b); ok(await until(async () => await events() === 1, 3000), 'the second event never arrived'); b.line.cut(); await b.page.goto('about:blank'); ok(await until(async () => !await events(), 20000), 'left behind for good'); ok(await until(async () => !(await nodes())[b.uid], 20000), 'Ben is still in the room');
+});
 // The games straight on Firebase: back in the menu after a match, the page needs no connection. The free plan has a hundred for the whole site.
 for (const game of ['sandspike', 'showdown', 'tread-duel', 'fairwild']) test(`${game}: the connection closes after leaving the room, and opens again for a save and for the next room`, { game, players: 0 }, async ({ lab, code, ok }) => {
   const a = await newPlayer(lab, game, { name: 'Ann' }), b = await newPlayer(lab, game, { name: 'Ben' }), open = fbLines(b), others = fbLines(a);

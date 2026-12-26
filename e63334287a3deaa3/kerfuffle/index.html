@@ -2689,7 +2689,7 @@ const Net={
   // In touch: the database has answered something this page sent in the last 4 s (it sends at least one a second). Without
   // that it can't tell who is really still there, so it doesn't run the room: it would finish the match on its own and
   // bring that back with it. lost: it was out of touch; heard: the newest room state another player's node carried.
-  ackT:0,lost:false,heard:null,heardAt:new Map(),myEv:new Set(),
+  ackT:0,lost:false,heard:null,heardAt:new Map(),
   sentAt(p){const t=performance.now(),a=()=>{this.ackT=Math.max(this.ackT,t)};p.then(a,a)},
   inTouch(){return !this.others.size||performance.now()-this.ackT<4000},
   now(){return Date.now()+this.offset},
@@ -2781,14 +2781,14 @@ const Net={
     if(!online||!this.refs)return;
     const ref=this.refs.events.push();this.seen.add(ref.key);
     const data=JSON.parse(JSON.stringify(e));data.by=this.uid;data.m=matchId;data.t=firebase.database.ServerValue.TIMESTAMP;
-    ref.set(data).catch(()=>{});this.myEv.add(ref);
-    setTimeout(()=>{if(this.myEv.delete(ref))ref.remove().catch(()=>{})},5000);
+    if(window.NetKeep){NetKeep.brief(ref,data);return}
+    ref.set(data).catch(()=>{});
+    setTimeout(()=>ref.remove().catch(()=>{}),5000);
   },
   leave(bye){
     clearInterval(this.pubTimer);clearInterval(this.tickTimer);
     // bye: gone for good, so the others needn't wait to see if we come back
     if(this.refs){const r=this.refs;try{r.players.off();r.events.off();
-      const ev={};for(const q of this.myEv)ev[q.key]=null;if(this.myEv.size)r.events.update(ev).catch(()=>{});this.myEv.clear();   // in one message: a page that closes may not get to send more
       if(window.NetKeep)NetKeep.leave(r.me,r.keep,bye);else{r.me.remove();r.me.onDisconnect().cancel()}}catch(e){}}
     this.refs=null;this.room=null;online=false;this.amHost=false;this.host=null;this.myHs=null;this.lastHs=null;this.others.clear();
     try{if(/^#kf-/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)}catch(e){}

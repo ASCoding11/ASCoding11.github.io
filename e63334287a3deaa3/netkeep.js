@@ -27,6 +27,8 @@
  *                             page. carry() when the page goes (pagehide); carried() when it joins again, which gives the
  *                             match back if it is the same room and player and not too long ago, or null; carry() with
  *                             nothing once it has been used. It is kept with the tab, so a closed tab takes it along.
+ *   NetKeep.brief(ref, data)  Writes an event the others act on once, and takes it away again a few seconds later, also when
+ *                             this page is closed or loses its signal in the meantime.
  *
  * Why hold() is needed: when a connection drops, Firebase removes the player's entry (that is what onDisconnect does),
  * and it does so only once per connection. A game that isn't told comes back without its name, colour and join time, or
@@ -274,10 +276,12 @@
   // The goodbye and the removal must not go out together: whoever reads the room may then only see that the entry is gone,
   // which is what a lost connection looks like too, and wait for a player who isn't coming back. So the entry goes a moment
   // after the goodbye has arrived. Until then Firebase still takes it away if this page closes.
-  var BYE_MS = 250;
+  var BYE_MS = 250, BRIEF_MS = 5000;
   function leave(me, stop, bye) {
     var on = true, last = null;
-    function out() { try { me.onDisconnect().cancel(); me.remove().catch(function () {}); } catch (e) {} }
+    // The entry goes first. A page that is closing may get only one of the two out, and with the cancel alone the server would
+    // keep the entry for ever.
+    function out() { try { me.remove().catch(function () {}); me.onDisconnect().cancel().catch(function () {}); } catch (e) {} }
     function look(s) { last = s.val(); }
     function go(no) {
       if (!on) return;
@@ -290,6 +294,15 @@
     me.update(bye === true ? { bye: 1 } : bye).then(function () { setTimeout(go, BYE_MS); }, function () { go(true); });
     me.on('value', look);
     G.addEventListener('pagehide', go);
+  }
+
+  // An event the others act on once (a hit, a serve) and that is taken away again after BRIEF_MS. The server is told first to
+  // take it away when this page's connection ends, or a page closed within those seconds leaves it in the room for good.
+  function brief(ref, data) {
+    var end = ref.onDisconnect();
+    end.remove().catch(function () {});
+    ref.set(data).catch(function () {});
+    setTimeout(function () { ref.remove().catch(function () {}); end.cancel().catch(function () {}); }, BRIEF_MS);
   }
 
   // Two people can press Join for the last seat at the same moment: each counts the room before the other's entry is in it,
@@ -345,5 +358,5 @@
     return isObj(m.v) ? m : null;
   }
 
-  G.NetKeep = { line: line, quiet: quiet, hold: hold, leave: leave, enter: enter, alone: alone, carry: carry, carried: carried };
+  G.NetKeep = { line: line, quiet: quiet, hold: hold, leave: leave, enter: enter, alone: alone, carry: carry, carried: carried, brief: brief };
 })(typeof window !== 'undefined' ? window : globalThis);

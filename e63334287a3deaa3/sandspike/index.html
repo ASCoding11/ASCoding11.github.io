@@ -3315,6 +3315,7 @@ function netSend(e) {
   if (!N.on || !N.refs) return;
   var ref = N.refs.events.push(), d = JSON.parse(JSON.stringify(e));
   N.seen[ref.key] = 1; d.by = N.uid; d.m = N.mid; d.t = firebase.database.ServerValue.TIMESTAMP;
+  if (window.NetKeep) { NetKeep.brief(ref, d); return; }
   ref.set(d).catch(function () {});
   setTimeout(function () { ref.remove().catch(function () {}); }, 5000);
 }
@@ -3766,7 +3767,7 @@ window.SandLooks = { LOOK: LKS, G: G, V: V, N: N, BG: BG, CH: CH, BEACHES: BEACH
   drawPlayer: drawPlayer, drawBall: drawBall, mkAnim: mkAnim, publish: function () { if (N.on) netPublish(true); }, redo: function () { BG.beach = -1; } };
 
 // a test hook for automated checks and screenshots (only under webdriver)
-if (TEST) window.__ss = { N: N, G: G, R: R, D: D, V: V, tick: tick, SEL: SEL, save: save, start: startMatch, menu: showMenu, sel: openSel, over: showOver, layout: layout, keys: keys, EDGE: EDGE, TCH: TCH, FX: FX, POPS: POPS,
+if (TEST) window.__ss = { N: N, G: G, R: R, D: D, V: V, tick: tick, SEL: SEL, save: save, start: startMatch, menu: showMenu, send: netSend, sel: openSel, over: showOver, layout: layout, keys: keys, EDGE: EDGE, TCH: TCH, FX: FX, POPS: POPS,
   ev: function (evs) { onEvents(evs); }, anim: function () { return AN; }, draw: render, freeze: function (on) { G.frozen = on !== false; } };
 
 layout();

@@ -37,6 +37,10 @@ Keeps a player in their online room through a bad connection, and tells them whe
   so a slow line keeps nobody out. `live` is how old (in ms) an entry may be in the game's own count before it joins, 10 s when left out: both
   counts have to see the same players, or somebody is refused a free seat. **A new game calls it as `window.NetKeep && NetKeep.enter ? NetKeep.enter(...) : refs.me.set(node)`** and sets its
   `refs` to `null` when it fails, or it would go on writing to a room it isn't in.
+- **`NetKeep.brief(ref, data)`**: writes an event the others act on once (a hit in Smash Dudes, a serve in Sandspike) and takes it away
+  after 5 seconds (`BRIEF_MS`). The server is asked first to take it away when the connection ends: a page that closes gets only some of
+  its last messages out, and an event whose removal was lost stayed in the room for good. For the same reason leaving removes the player's
+  entry first and only then calls off the server's own clean-up. A new game on Firebase that pushes events should use this too.
 - **`NetKeep.carry(room, uid, match)`** and **`NetKeep.carried(room, uid, found, now)`**: a match that only the host's page knows,
   taken along over a reload. The five duels (Tank Duel, Glidepuck, Sumo Duel, Sandspike, Rimshot) call `carry()` on `pagehide`
   in the middle of a match and `carried()` when they join. It is kept in `sessionStorage`, so only the same tab gets it

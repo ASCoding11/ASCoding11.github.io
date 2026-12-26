@@ -101,7 +101,7 @@ fighters are shown with `../netsmooth.js` from a short history of those updates,
 forward from the update's time so attacks animate smoothly.
 
 **Hits:** the attacker's browser spots a hit against where it sees the other fighter and sends an event (`events`,
-removed after 5 s: `h` a hit with its damage, angle and launch numbers and `fz`, `pm` for a pummel, `pr` if it came
+removed after 5 s, or by the server if the page goes first, `NetKeep.brief`: `h` a hit with its damage, angle and launch numbers and `fz`, `pm` for a pummel, `pr` if it came
 from a thrown thing; `g` a grab; `pr` a parry, which freezes the attacker; `p` a thrown thing, by its number in
 `PROJ_LIST` with its speed; `x` a thrown thing gone; `ko` a knockout with who gets the credit in `k`, since `by` on
 every event is the sender); the victim's own browser applies it (`applyHit`, `applyGrab`), so a shield, parry or
