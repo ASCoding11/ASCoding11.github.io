@@ -117,6 +117,26 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.235', title: 'Pitchside: real-looking players', kind: 'feature',
+     cover: 'Real-looking players', tags: ['Pitchside'], items: [
+      'Every player, keeper and referee now has a lifelike face, hair, hands and build.',
+      'Fifteen different faces, so your eleven no longer look like brothers.',
+      'Shirts and shorts crease like cloth, and every club kit, name and number is still there.',
+      'Every Locker kit, pair of boots and goal celebration works on the new players.']},
+    {date: '2026-12-25', version: '2.234.2', title: 'Leaf Sweep: bend down and grab the leaves', kind: 'fix',
+     tags: ['Leaf Sweep'], items: [
+      'You now bend down for the leaves: your hand comes down with its fingers spread, rakes up a clump, lifts it and pushes it into the sack.',
+      'Keep clicking and you stay down, raking up a bigger handful before it goes in.',
+      'The gloves have proper separate fingers.']},
+    {date: '2026-12-25', version: '2.234.1', title: 'Sky Duel pilots know the mountains', kind: 'fix',
+     tags: ['Sky Duel'], items: [
+      'Hurt bots break off for a repair ring, and bots that run out of missiles or flares go and fetch more. Beat them to it!',
+      'Hide behind a mountain or a cloud: bots can\'t shoot or lock on through a hill, and they aim worse through cloud.',
+      'They climb over the peaks sooner and stop circling forever, so more dogfights end in the air.']},
+    {date: '2026-12-25', version: '2.234', title: 'Check your ping, and see it while you play', kind: 'feature',
+     tags: ['Ping'], items: [
+      'Press Check ping at the top of the Back Room to see how fast you reach our game server, and what the number means.',
+      'Switch on Show ping in games and it stays in a corner of the real-time online games while you play.']},
     {date: '2026-12-25', version: '2.233.118', title: 'Home page: the wind tunnel shapes go all the way to the top', kind: 'fix',
      items: [
       'On a computer you can now drag the satellite, the car and the chart past the name, right up to the top of the wind tunnel. They slide behind the words. Only the row of buttons still stops them.']},

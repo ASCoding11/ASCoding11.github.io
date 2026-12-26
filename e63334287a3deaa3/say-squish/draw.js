@@ -349,6 +349,24 @@
   // the phone on its stick
   function handset(c, x, y, u, a) { c.save(); c.translate(x, y); c.rotate(a); rr(c, -u * 0.13, -u * 0.22, u * 0.26, u * 0.44, u * 0.05); c.fillStyle = C.ink; c.fill(); rr(c, -u * 0.1, -u * 0.18, u * 0.2, u * 0.34, u * 0.02); c.fillStyle = '#9aecf2'; c.fill(); c.fillStyle = C.white; ell(c, u * 0.05, -u * 0.12, u * 0.03, u * 0.03); c.fill(); c.restore(); }
   function stick(c, x, y, u) { c.lineCap = 'round'; c.strokeStyle = C.ink; c.lineWidth = u * 0.1; c.beginPath(); c.moveTo(x, y); c.lineTo(x + u * 0.2, y - u * 0.82); c.stroke(); c.strokeStyle = C.paper; c.lineWidth = u * 0.045; c.stroke(); handset(c, x + u * 0.22, y - u * 0.98, u * 1.15, 0.16); }
+  /* Bad Photographer: whoever has the camera, seen from behind in front of the stage. x, y is the ground between their feet, lean how far the camera is
+     being swung. The little screen on the back shows what is in the picture right now. */
+  function snapper(c, V, i, x, y, U, lean, t) {
+    var L = look(V, i), q = SQ.outline({ x: 0, y: 0, z: 0, vx: 0, flat: 0, down: 0, side: 1 }), w = q.w * U, h = q.h * U, u = U, line = Math.max(1.6, u * 0.045), f = V.S.frame, s, n, bw = u * 0.44, bh = u * 0.3, by = -h - u * 0.5, bx = lean * u * 0.5, dark = V.tw === 'dark' && V.S.ph === 'go';
+    c.save(); c.lineJoin = c.lineCap = 'round'; c.fillStyle = C.shade; ell(c, x, y, w * 1.25, u * 0.13); c.fill(); c.translate(x, y - h - u * 0.12); c.fillStyle = L.d;
+    for (s = -1; s < 2; s += 2) { ell(c, s * w * 0.48, h + u * 0.05, u * 0.15, u * 0.09); c.fill(); }
+    c.rotate(lean * 0.16); c.strokeStyle = L.d; c.lineWidth = line;
+    pillow(c, w, h, SQ.PEAR); c.fillStyle = L.c; c.fill(); c.save(); c.clip(); shirt(c, L, w, h, u); c.fillStyle = 'rgba(43,33,64,.14)'; c.beginPath(); c.rect(-w * 1.3, -h, w * 2.6, h * 2.2); c.ellipse(-w * 0.2, -h * 0.08, w * 1.06, h * 1.05, 0.1, 0, TAU, true); c.fill(); c.restore(); pillow(c, w, h, SQ.PEAR); c.stroke(); hat(c, L, w, h, u, t, { lift: 0, lean: -lean * 0.3, tall: 1 });
+    c.save(); c.translate(bx, by); c.rotate(lean * 0.22);
+    rr(c, -bw * 0.34, -bh - u * 0.15, bw * 0.68, u * 0.2, u * 0.04); c.fillStyle = C.paper; c.fill(); c.strokeStyle = C.ink; c.lineWidth = line * 0.8; c.stroke();
+    rr(c, -bw, -bh, bw * 2, bh * 2, u * 0.09); c.fillStyle = '#4a3f66'; c.fill(); c.lineWidth = line; c.stroke(); c.fillStyle = '#ff6b57'; ell(c, bw * 0.84, -bh * 0.62, u * 0.04, u * 0.04); c.fill();
+    var sh = bh * 1.62, sw = Math.min(bw * 1.45, sh * f.w / f.h); rr(c, -sw / 2 - bw * 0.06, -sh / 2, sw, sh, u * 0.03); c.fillStyle = dark ? '#123a2a' : '#c9f1f4'; c.fill(); c.save(); c.clip(); c.translate(-bw * 0.06, 0);
+    V.S.ps.forEach(function (p, k) { if (p.off || SQ.behind(V.S, k)) return; var o = SQ.outline(p); ell(c, (o.x - f.x) / f.w * sw, (f.y - o.y) / f.h * sh, o.w / f.w * sw, o.h / f.h * sh); c.fillStyle = dark ? '#5fe08a' : look(V, k).c; c.fill(); }); c.restore();
+    c.restore();
+    // both arms up, holding it over their head
+    for (s = -1; s < 2; s += 2) { var hx = bx + s * bw * 1.02, hy = by + bh * 0.55; for (n = 0; n < 2; n++) { c.beginPath(); c.moveTo(s * w * 0.82, -h * 0.1); c.quadraticCurveTo(s * (w + u * 0.24), -h * 0.62, hx, hy); c.strokeStyle = n ? L.c : L.d; c.lineWidth = n ? u * 0.165 - line * 0.9 : u * 0.165 + line; c.stroke(); } }
+    c.restore();
+  }
 
   // ------------------------------------------------------------------ the room: painted once per size, wider than the screen. Every kind of round has its own cloth
   var SETS = {
@@ -361,7 +379,7 @@
     pano: { a: '#ffd9b8', b: '#fff0d6', c: '#7b8fb0', paint: 'view', f: ['#e3c79a', '#ecd4ac', '#d9ba8a'], l: 'rgba(110,70,20,.14)' },
     wedding: { a: '#a9dcf0', b: '#e6f5ec', c: '#6f9c78', paint: 'church', f: ['#9fd08a', '#abd996', '#94c67e'], l: 'rgba(30,80,30,.14)' },
     fans: { a: '#8a83b8', b: '#b79cc0', c: '#5a5480', paint: 'stagedoor', f: ['#a7a2bd', '#b5b0c9', '#9a95b2'], l: 'rgba(40,25,80,.16)' },
-    class: { a: C.slateL, b: C.slate, c: C.slateD }, hide: { a: '#8fc3a4', b: '#4c8a72', c: '#2b5a50' }, orders: { a: '#b79fd6', b: '#7a62a8', c: '#4a3a74' },
+    class: { a: C.slateL, b: C.slate, c: C.slateD }, hide: { a: '#8fc3a4', b: '#4c8a72', c: '#2b5a50' }, orders: { a: '#b79fd6', b: '#7a62a8', c: '#4a3a74' }, camera: { a: '#f2b3bb', b: '#cc6f88', c: '#7b3a58' },
     selfie: { a: '#ffe2ab', b: '#ffb98a', c: '#e98a86', paint: 'sea' }, ice: { a: '#dff3fb', b: '#a9d3ea', c: '#7aa9cf', paint: 'snow', f: ['#8fbcd8', '#c4e3f1', '#eaf8fd'], l: 'rgba(80,130,170,.22)' }, moon: { a: '#3a3f78', b: '#262a5a', c: '#181a3d', paint: 'space', f: ['#8d8aa0', '#b9b6c8', '#d8d5e2'], l: 'rgba(60,55,90,.12)' },
     sea: { a: '#d9a066', b: '#c08349', c: '#9c6436', paint: 'cabin', f: ['#8a5a33', '#b98350', '#d3a06b'], l: 'rgba(80,44,20,.28)' }
   };
@@ -604,7 +622,7 @@
     var S = V.S, k = S.ph === 'go' ? 1 : S.ph === 'ready' ? clamp(1 - S.t / 0.6, 0, 1) : 0; if (k <= 0) return;
     var all = (o.all || o.W) + 60, h = o.H + 60, R = 0.25, w = Math.ceil(all * R), g, q, i, L, m = c.getTransform();
     if (!shade) shade = document.createElement('canvas'); if (shade.width !== w || shade.height !== Math.ceil(h * R)) { shade.width = w; shade.height = Math.ceil(h * R); }
-    g = shade.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'copy'; g.fillStyle = 'rgba(16,14,44,' + (o.me < 0 ? 0.84 : 0.95) * k + ')'; g.fillRect(0, 0, shade.width, shade.height);
+    g = shade.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'copy'; g.fillStyle = 'rgba(16,14,44,' + (o.me < 0 || SQ.behind(S, o.me) ? 0.84 : 0.95) * k + ')'; g.fillRect(0, 0, shade.width, shade.height);
     g.globalCompositeOperation = 'destination-out'; g.setTransform(R, 0, 0, R, 20 * R, 20 * R);
     function hole(x, y, z, r, a, hard) {
       var p = SQ.project(x, y, z), px = X(p.x), py = Y(p.y), f; r *= U * p.s; f = g.createRadialGradient(px, py, r * (hard || 0), px, py, r); f.addColorStop(0, 'rgba(0,0,0,' + a + ')'); f.addColorStop(1, 'rgba(0,0,0,0)');
@@ -660,7 +678,7 @@
     // where the next stool lands
     if (V.kind === 'stools') (V.props || []).forEach(function (b) { if (!(b.due > 0 && b.due < 0.95)) return; q = SQ.project(b.x, 0, b.z); k = U * q.s * (0.5 + 0.45 * b.due); ell(c, X(q.x), Y(q.y), k, k * 0.42); c.fillStyle = 'rgba(255,194,46,.55)'; c.fill(); c.strokeStyle = C.ink; c.lineWidth = U * 0.09; c.stroke(); c.strokeStyle = C.star; c.lineWidth = U * 0.055; c.stroke(); });
     if (V.star) { q = SQ.project(V.star.x, 0, V.star.z); k = V.order === 'star' ? 1.45 : 1; c.save(); c.translate(X(q.x), Y(q.y)); c.scale(1, 0.46); c.rotate(o.t * 0.5); star(c, 0, 0, U * 0.62 * k * q.s, 0); c.fillStyle = C.star; c.fill(); c.lineWidth = U * 0.05; c.strokeStyle = C.starD; c.stroke(); c.restore(); }
-    var order = V.ps.map(function (p, i) { return [p.z - (pile ? p.y * 0.5 : 0), i, p.off]; }).filter(function (q) { return !q[2]; }).concat((V.props || []).map(function (b, i) { return [b.k === 6 ? SQ.pieAt(b).z - 0.02 : b.k === 10 ? 98 : b.k === 11 ? b.z : b.down && b.k !== 7 && b.k !== 9 && !(b.k === 4 && V.kind === 'pie') ? 99 : b.z + (b.k === 5 ? 0.08 : -0.001), 100 + i]; })).concat(V.kind === 'scarf' ? ropes(V) : []).sort(function (a, b) { return b[0] - a[0]; });
+    var order = V.ps.map(function (p, i) { return [p.z - (pile ? p.y * 0.5 : 0), i, p.off || V.S && SQ.behind(V.S, i)]; }).filter(function (q) { return !q[2]; }).concat((V.props || []).map(function (b, i) { return [b.k === 6 ? SQ.pieAt(b).z - 0.02 : b.k === 10 ? 98 : b.k === 11 ? b.z : b.down && b.k !== 7 && b.k !== 9 && !(b.k === 4 && V.kind === 'pie') ? 99 : b.z + (b.k === 5 ? 0.08 : -0.001), 100 + i]; })).concat(V.kind === 'scarf' ? ropes(V) : []).sort(function (a, b) { return b[0] - a[0]; });
     order.forEach(function (e) { if (e[1] >= 200) return rope(c, V, e[1] - 200, X, Y, U, o.t, 1); if (e[1] >= 100) { p = V.props[e[1] - 100]; if (p.k > 9) return; if (p.k === 6) { if (p.x >= SQ.GONE) return; p = SQ.pieAt(p); q = SQ.project(p.x, 0, p.z); c.fillStyle = C.shade; ell(c, X(q.x), Y(q.y), U * 0.26 * q.s, U * 0.09 * q.s); c.fill(); return; } if (p.k === 7) { q = SQ.project(p.x, 0, p.z); k = 1 - bounce(V, p, o.t)[0] * 0.15; c.fillStyle = C.shade; ell(c, X(q.x) + U * 0.05, Y(q.y), U * 0.64 * q.s * k, U * 0.24 * q.s * k); c.fill(); return; } if (p.k === 9) { q = SQ.project(p.x, 0, p.z); c.fillStyle = C.shade; ell(c, X(q.x), Y(q.y), U * 0.25 * q.s, U * 0.085 * q.s); c.fill(); return; } k = p.due > 0 ? clamp(1 - p.due / 0.8, 0, 1) : 1; if (p.down && !(p.k === 4 && V.kind === 'pie') || !k) return; if (p.k === 5) k *= 0.8; q = SQ.project(p.x, 0, p.z); c.fillStyle = C.shade; ell(c, X(q.x) + U * 0.05, Y(q.y), U * 0.62 * q.s * k, U * (p.k > 2 ? 0.22 : 0.16) * q.s * k); c.fill(); return; } p = V.ps[e[1]]; if (p.tops && pile || V.kind === 'seesaw' && !p.off) return; q = SQ.project(p.x, 0, p.z); k = 1 - clamp(p.y * 0.35, 0, 0.5); c.fillStyle = C.shade; ell(c, X(q.x) + U * 0.05, Y(q.y) + U * 0.02, U * 0.56 * q.s * k, U * 0.2 * q.s * k); c.fill(); });
     if (V.phone) { q = SQ.project(V.phone.x, 0.35, V.phone.z); c.strokeStyle = C.star; c.lineWidth = U * 0.06; k = 0.5 + 0.12 * Math.sin(o.t * 6); ell(c, X(q.x), Y(q.y - 0.35 * q.s), U * k, U * k * 0.4); c.stroke(); handset(c, X(q.x), Y(q.y) - Math.sin(o.t * 4) * U * 0.06, U * 1.2, Math.sin(o.t * 3) * 0.3); }
     order.forEach(function (e) {
@@ -716,6 +734,7 @@
   EX.pano = [{ wide: sweep([1, 1, 1, 1]) }, { wide: sweep([1]) }];
   EX.wedding = [{ frame: { x: 0, y: 1.3, w: 2.7, h: 2.7 }, hold: 64, rows: [{ pts: 100, by: 0 }], at: [at(-0.6, 1), at(0.55, 1.5, { smile: 0.6 }), at(1.8, 1.2, { smile: 0 })] }, { frame: { x: 0, y: 1.3, w: 2.7, h: 2.7 }, hold: 72, rows: [{ pts: 0, by: 0 }, { pts: 100, by: 1 }], at: [at(-1.8, 1, { smile: 0 }), at(-0.55, 1.4), at(0.6, 1)] }];
   EX.fans = [{ frame: { x: 0, y: 1.3, w: 4.9, h: 3.5 }, hold: 1 | 2 << 3, rows: [{ pts: 100 }], at: [at(-0.45, 1), at(0.6, 1.1, { smile: 0.5 }), at(-1.75, 2.2, { smile: 0 })] }, { frame: { x: 0, y: 1.3, w: 4.9, h: 3.5 }, hold: 1 | 2 << 3, at: [at(-1.35, 0.9), at(1.5, 1.6), at(0.35, 2.4, { smile: 0.4 })] }];
+  EX.camera = [{ frame: { x: 0.35, y: 1.3, w: 2.7, h: 2.7 }, rows: [{ pts: 100 }], at: [at(0.3, 0.9), at(1.62, 1.2, { smile: 0.3 }), at(-2.3, 2, { smile: 0 })] }, { frame: { x: 1.1, y: 1.3, w: 2.7, h: 2.7 }, at: [at(-0.42, 1, { smile: 0 }), at(2.32, 1.3, { smile: 0.2 }), at(-2.2, 2, { smile: 0 })] }];
   function example(kind, tw, good, look, w) { var e = EX[kind][good ? 0 : 1], l = [look], i; for (i = 0; l.length < 3; i++) if (i !== look) l.push(i); if (e.wide) return photo({ kind: kind, tw: tw, wide: e.wide.map(function (q) { return Object.assign({ tw: tw }, q); }) }, l, w); return photo({ kind: kind, tw: tw, frame: e.frame, at: e.at, rows: e.rows, props: e.props || [], hold: e.hold == null ? -1 : e.hold, star: null, half: 2.2 }, l, w); }
 
   // the last picture of a show: everybody on the podium, the winner on top, last place under everything
@@ -736,5 +755,5 @@
     return sc;
   }
 
-  G.SQDraw = { poses: poses, C: C, LOOKS: LOOKS, scene: scene, photo: photo, portrait: portrait, person: person, example: example, podium: podium, handset: handset, star: star, spray: spray, crest: crest, heart: heart, rr: rr, ell: ell, clear: function () { rooms = []; } };
+  G.SQDraw = { poses: poses, C: C, LOOKS: LOOKS, scene: scene, photo: photo, portrait: portrait, person: person, example: example, podium: podium, handset: handset, star: star, snapper: snapper, spray: spray, crest: crest, heart: heart, rr: rr, ell: ell, clear: function () { rooms = []; } };
 })(window);

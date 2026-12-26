@@ -317,6 +317,7 @@
     bagPos.set(p.x - rx * 0.3 + fx2 * 0.3, p.y + p.eye - 0.5, p.z - rz * 0.3 + fz2 * 0.3);
     vm.hands.visible = tool === 0; vm.blower.visible = tool === 2; vm.ring.visible = false; vm.air.visible = false;
     for (var xk = 0; xk < XT.length; xk++) if (XT[xk].view) XT[xk].view.visible = tool === 3 + xk;
+    if (tool !== 0) vm.grab.lean(dt, camera, vm.ring.position, 0.5);   // (put away in the middle of a grab: you still straighten up)
     if (tool !== 1) vm.poseRake(tmp, tmp2, camera.position, rx, rz, false);
     var raise = Math.min(1, toolT * 5);
     if (tool >= 3) {
@@ -352,7 +353,7 @@
         }
       }
       handAnim = Math.max(0, handAnim - dt * 3);
-      vm.hands.position.y = Math.sin(p.bob) * 0.008; vm.grab.step(dt, vm.ring.position, reach, camera, raise);
+      vm.hands.position.y = Math.sin(p.bob) * 0.008; vm.grab.lean(dt, camera, vm.ring.position, Math.max(0, leaves.freeDist(p.x, p.z, fx2, fz2, 1) - 0.35)); vm.grab.step(dt, vm.ring.position, reach, camera, raise);
       vm.ring.material.opacity = 0.45 + handAnim * 0.45;
     } else if (tool === 1) {
       // a stroke: reach out with the head lifted, drop it, drag it back along the ground
