@@ -7,6 +7,23 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Handwriting now reads whole words from your photos": "Handwriting ahora lee palabras enteras de tus fotos",
+    "Website": "Sitio web",
+    "Open Handwriting": "Abrir Handwriting",
+    "Photograph a note you already wrote, and a new reader we trained ourselves looks at whole words instead of one letter at a time.": "Fotografía una nota que ya escribiste y un nuevo lector, entrenado por nosotros, mira palabras enteras en vez de una letra a la vez.",
+    "In our tests on real photos it found close to twice as many words as before.": "En nuestras pruebas con fotos reales encontró casi el doble de palabras que antes.",
+    "It runs on your own device, so your photo stays with you.": "Funciona en tu propio dispositivo, así que tu foto se queda contigo.",
+    "Real-looking fans fill the stands": "Aficionados realistas llenan las gradas",
+    "The crowds in Pitchside, Fastbreak and Blitzline are photo-real people now, not little dolls: they sit, clap and jump up with both arms in the air when you score.": "El público de Pitchside, Fastbreak y Blitzline ahora es de personas fotorrealistas, no de muñequitos: se sientan, aplauden y saltan con los brazos en alto cuando marcas.",
+    "Blitzline's sidelines have real-looking staff too.": "Las bandas de Blitzline también tienen personal de aspecto realista.",
+    "Faces that blink, look around and breathe hard": "Caras que parpadean, miran alrededor y jadean",
+    "Players, golfers and soldiers in the realistic 3D games are no longer frozen: they blink, their eyes move, and they breathe hard on a run.": "Los jugadores, golfistas y soldados de los juegos 3D realistas ya no están congelados: parpadean, mueven los ojos y respiran fuerte al correr.",
+    "New skin, eyes and hair up close, and no more line around the neck.": "Piel, ojos y pelo nuevos de cerca, y sin la línea alrededor del cuello.",
+    "In Pitchside, Fastbreak, Blitzline, Golf Tour, Dark Splash, WWII: Frontline and Warzone.": "En Pitchside, Fastbreak, Blitzline, Golf Tour, Dark Splash, WWII: Frontline y Warzone.",
+    "Leaf Sweep: a proper arm": "Leaf Sweep: un brazo de verdad",
+    "Leaf Sweep": "Leaf Sweep",
+    "Your arm now bends at the elbow and the wrist when you grab leaves, instead of sticking out like a pipe.": "Ahora tu brazo se dobla por el codo y la muñeca al coger hojas, en vez de salir recto como un tubo.",
+    "Every Locker outfit bends with it.": "Todos los trajes del Vestuario se doblan con él.",
     "Lokop: computer players that hit back": "Lokop: bots que devuelven el golpe",
     "Lokop": "Lokop",
     "Normal and Hard bots now make you pay for a missed strike, guard more often and choose when to run and when to fight.": "Los bots de Normal y Difícil ahora castigan tus golpes fallados, se cubren más y eligen cuándo correr y cuándo pelear.",

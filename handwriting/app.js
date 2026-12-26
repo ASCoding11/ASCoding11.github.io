@@ -300,7 +300,7 @@ let R = null, refs = null, kind = 'sheet', undo = [], said = ''; // said: what t
 function eg() {
   $('eg').innerHTML = kind === 'own' ? lineSvg(['milk, bread, eggs', 'call Priya at 6', 'library books!']) + '<p>The words are read for you, and you can fix any mistakes. A few lines at a time works better than a full page.</p>' : lineSvg(PROMPT[kind].split('\n')) + `<p>Copy these rows onto paper with a dark pen, in your normal writing${kind === 'sheet' ? ', with a clear gap between letters' : ''}. Then photograph it, with the whole sheet or just the writing in the picture.</p>`;
 }
-$('kinds').onchange = e => { kind = e.target.value; eg(); };
+$('kinds').onchange = e => { kind = e.target.value; eg(); if (kind === 'own') words(); };
 $('file').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) load(f); };
 const over = e => { if ([...(e.dataTransfer?.types || [])].includes('Files')) { e.preventDefault(); $('eg').classList.add('drop'); } };
 addEventListener('dragover', over); addEventListener('dragleave', () => $('eg').classList.remove('drop'));
@@ -320,30 +320,38 @@ async function addFile(f) {
 addEventListener('paste', e => { const f = [...(e.clipboardData?.files || [])].find(q => q.type.startsWith('image/')); if (f && !$('v-letters').hidden) { e.preventDefault(); load(f); } });
 // The letter reader is only fetched when it is needed. Going to the Letters tab starts it, so it is there by the time a photo is.
 let coming = null;
-const reader = () => coming ||= ['reader-data.js', 'reader.js'].reduce((p, f) => p.then(() => new Promise((ok, no) => { const s = document.createElement('script'); s.src = f; s.onload = ok; s.onerror = () => { s.remove(); coming = null; no('reader'); }; document.head.append(s); })), Promise.resolve());
+const script = f => new Promise((ok, no) => { const s = document.createElement('script'); s.src = f; s.onload = ok; s.onerror = () => { s.remove(); no('reader'); }; document.head.append(s); });
+const reader = () => coming ||= script('reader-data.js').then(() => script('reader.js')).catch(e => { coming = null; throw e; });
+// The word reader is bigger, and only for writing whose words we don't know. Without it the letter reader still has a go.
+let more = null;
+const words = () => more ||= reader().then(() => script('words-data.js')).then(() => script('words.js')).catch(() => { more = null; });
 async function load(f) {
   $('err').textContent = ''; const u = URL.createObjectURL(f), im = new Image();
   try {
     await new Promise((ok, no) => { im.onload = ok; im.onerror = no; im.src = u; });
     const k = Math.min(1, 3600 / Math.max(im.naturalWidth, im.naturalHeight)), c = Vision.mk(Math.round(im.naturalWidth * k), Math.round(im.naturalHeight * k));
     c.getContext('2d', { willReadFrequently: true }).drawImage(im, 0, 0, c.width, c.height);
-    $('says').value = PROMPT[kind]; said = ''; $('pick').value = 100; await reader(); begin(c, { fresh: true });
+    $('says').value = PROMPT[kind]; said = ''; $('pick').value = 100; await reader(); if (kind === 'own') await words(); begin(c, { fresh: true });
   } catch (e) { console.warn(e); $('err').textContent = e === 'reader' ? 'The letter reader did not load. Check your internet connection and try again.' : 'That picture could not be opened. Try a JPEG or PNG, or take a screenshot of it.'; }
   URL.revokeObjectURL(u);
 }
+// Read it as words. If it is nearly all letters on their own, it is a letter sheet after all, so read each mark by itself.
+function guess() {
+  const g = Vision.guess(R.I, R.P, false), w = g.text.split(/\s+/); return w.length > 5 && w.join('').length < w.length * 1.7 ? Vision.guess(R.I, R.P, true) : g;
+}
 function begin(cv, opt = {}) {
-  toast('Finding your letters'); setTimeout(() => {
+  toast('Finding your letters'); setTimeout(async () => {
     refs ||= Vision.refs(SAMPLE);
     R = Vision.read(cv, { pick: $('pick').value / 100, ...opt }); $('ruled').checked = R.lines; R.sel = 0; undo = [];
-    $('start').hidden = $('mine').hidden = true; $('review').hidden = false; $('toast').hidden = true;
     const t = $('says').value.trim(), own = !t || t === said; if (!own) R.P.boxes = Vision.align(R.I, R.P, t);
     // Nothing to go by, or the photo says something other than the page asked for: read it
-    R.own = own || (opt.fresh && !fits()); if (R.own) { const g = Vision.guess(R.I, R.P, kind === 'sheet'); R.P.boxes = g.boxes; $('says').value = said = g.text; }
+    R.own = own || (opt.fresh && !fits()); if (R.own) { const r = R; toast('Reading your words'); await words(); await new Promise(k => setTimeout(k, 30)); if (R !== r) return; const g = guess(); R.P.boxes = g.boxes; $('says').value = said = g.text; }
+    $('start').hidden = $('mine').hidden = true; $('review').hidden = false; $('toast').hidden = true;
     R.sel = Math.max(0, R.P.boxes.findIndex(doubt)); view(); offer(); if (!opt.stay) scrollTo(0, 0);
     if (!R.P.boxes.length) toast('No writing found. Try a clearer photo, or change Ink pickup.');
   }, 30);
 }
-const doubt = b => !b.ch || b.e > (R.own ? .25 : SURE) || [...b.ch].length > 1, SURE = 1.6; // e is 0 when certain; over SURE (stricter while nobody has checked the words) a letter is shown in red and not saved
+const doubt = b => !b.ch || b.e > (R.own ? .5 : SURE) || [...b.ch].length > 1, SURE = 1.6; // e is 0 when certain; over SURE (stricter while nobody has checked the words) a letter is shown in red and not saved
 const fits = () => { const B = R.P.boxes.filter(b => b.n > R.P.U * R.P.U * .03), n = B.filter(b => !doubt(b)).length; return !B.length || n > B.length * .6; };
 function view() {
   const c = $('photo'), { cv, P, sel } = R; c.width = cv.width; c.height = cv.height; const x = c.getContext('2d'); x.drawImage(cv, 0, 0);

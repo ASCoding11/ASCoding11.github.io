@@ -98,10 +98,23 @@
     let kx = 0.0885 / w, ky = 0.11 / (top - ey), kz = 0.1955 / (fr - bk); const m = (kx + ky + kz) / 3, c = (k) => MO.clamp(k, m * 0.95, m * 1.05); kx = c(kx); ky = c(ky); kz = c(kz); const z0 = 0.0945 - fr * kz;
     for (let i = 0; i < n; i++) { const y = 1.672 + (a.position.getY(i) - ey) * ky; P[i * 3] = a.position.getX(i) * kx; P[i * 3 + 1] = y; P[i * 3 + 2] = Math.min(a.position.getZ(i) * kz + z0, scarf ? lerp(0.088, 0.2, sm(1.65, 1.675, y)) : 1); N[i * 3] = a.normal.getX(i); N[i * 3 + 1] = a.normal.getY(i); N[i * 3 + 2] = a.normal.getZ(i); U[i * 2] = a.uv.getX(i); U[i * 2 + 1] = a.uv.getY(i);
       const h = sm(1.5, 1.57, y), d = (1 - 0.35 * sm(1.6, 1.55, y)) * (0.86 + 0.14 * MO.vnoise(P[i * 3] * 40 + 3, y * 40 + P[i * 3 + 2] * 30)); C[i * 3] = d; C[i * 3 + 1] = d * 0.97; C[i * 3 + 2] = d * 0.93; SI[i * 4] = BI.head; SI[i * 4 + 1] = BI.chest; SW[i * 4] = h; SW[i * 4 + 1] = 1 - h; }
-    const at = { position: new T.BufferAttribute(P, 3), normal: new T.BufferAttribute(N, 3), uv: new T.BufferAttribute(U, 2), color: new T.BufferAttribute(C, 3), skinIndex: new T.BufferAttribute(SI, 4), skinWeight: new T.BufferAttribute(SW, 4) };
+    const at = { position: new T.BufferAttribute(P, 3), normal: new T.BufferAttribute(N, 3), uv: new T.BufferAttribute(U, 2), color: new T.BufferAttribute(C, 3), skinIndex: new T.BufferAttribute(SI, 4), skinWeight: new T.BufferAttribute(SW, 4), aMat: new T.BufferAttribute(Uint8Array.from({ length: n * 4 }, (_, i) => a._mat.getComponent(i >> 2, i & 3) * 255 + 0.5), 4, true) }, F = window.RealPeople.face;
+    Object.assign(at, F.moves(G));
+    // the parts of the face that move, and its eyes, skin and brows as the kit draws them (../peoplekit/people.js: RP.face), at this head's size
+    const u = F.uniforms(t), q3 = (v) => v.set(v.x * kx, 1.672 + (v.y - ey) * ky, v.z * kz + z0); q3(u.uBallL.value); q3(u.uBallR.value); u.uMvK.value.multiplyScalar(m); u.uMvE.value *= m; const neck = 1.672 + ((t.info.neckY || 1.54) - ey) * ky, tn = (t.info.throat || t.info.tone).map((v) => Math.pow(v / 255, 2.2)), life = F.life(u, 3 + name.length * 1.7), was = { t: 0 };
+    Object.assign(u, { uNeck: { value: neck }, uAcross: { value: t.info.uS || 1 }, uFlat: { value: new T.Vector3(...tn) } });
     const mat = new T.MeshStandardMaterial({ map: t.map, normalMap: t.nrm, roughness: 1, metalness: 0, vertexColors: true }), k = 'real_head_' + id;
-    MO.patchStd(mat, { wet: 0.3, macro: 0, key: 'realhead', fpars: 'vec4 rlN;', fmap: '\n  rlN = texture2D(normalMap, vNormalMapUv); diffuseColor.rgb = tx.rgb * vec3(0.6, 0.57, 0.55);' });
-    finish(mat, 'mix(0.66, 0.44, rlN.b)'); MO.addMat(k, mat, {});
+    MO.patchStd(mat, { wet: 0.3, macro: 0, key: 'realhead', uniforms: u, vpars: F.vpars + 'attribute vec4 aMat; varying vec4 vMat; varying vec3 vRest;\n', vbegin: 'vMat = aMat; vRest = position;\n' + F.vmain, vmain: '#ifdef USE_SKINNING\n' + F.vend + '\n#endif\n',
+      fpars: 'vec4 rlN; float rpSkin = 1.0, rpEye = 0.0, rpHair = 0.0, rpCav = 0.0; uniform vec3 uFlat; uniform float uNeck, uAcross; varying vec4 vMat; varying vec3 vRest;\n' + F.fpars, fmap: `
+  rlN = texture2D(normalMap, vNormalMapUv); { vec3 c = tx.rgb; float up = vRest.y - uNeck; rpSkin = vMat.x; rpEye = vMat.z;
+    if (vMat.z > 0.5) { c = rpEyeball(); rlN = vec4(0.5, 0.5, 1.0, 0.0); rpSkin = 0.0; }
+    else if (rpMouth(vMapUv, up, uAcross) > 0.5) { c *= 0.3; rpSkin = 0.0; }
+    else { float dark = 1.0 - smoothstep(0.30, 0.62, dot(c, vec3(0.333)) / dot(uFlat, vec3(0.333))); c = mix(c, uFlat * 0.85, smoothstep(0.22, 0.6, vLidOn) * 0.85); vec3 po = rpPores(vMapUv * 30.0); rpCav = max(po.z, 0.0) * vMat.x; rlN.xy += po.xy * 0.17 * vMat.x; c *= 1.0 - 0.13 * po.z * vMat.x; rpSkin *= 1.0 - 0.7 * dark; }
+    diffuseColor.rgb = mix(vec3(dot(c, vec3(0.3, 0.55, 0.15))), c, rpEye > 0.5 ? 1.0 : 0.74) * vec3(0.62, 0.6, 0.6); }`,
+      // (the light every figure gives off so he can be seen at night (tex.js) is meant for dark cloth: on a pale face it glowed like a lamp)
+      fend: '{ vec3 own = mix(vec3(dot(diffuseColor.rgb, vec3(0.333))), diffuseColor.rgb, 0.8) * 3.2 * 0.12; reflectedLight.directDiffuse -= uFig * own * (rpEye > 0.5 ? 0.5 : 0.62); }\n' + F.wet });
+    finish(mat, 'mix(mix(0.66, 0.44, rlN.b), 0.08, rpEye)'); { const b4 = mat.onBeforeCompile; mat.onBeforeCompile = (sh) => { b4(sh); sh.fragmentShader = sh.fragmentShader.replace('#include <lights_physical_pars_fragment>', '#include <lights_physical_pars_fragment>\n' + F.direct); }; }
+    mat.userData.live = () => { const t = performance.now() / 1000; if (t - was.t > 0.004) { was.t = t; life.tick(t, 0); } }; MO.addMat(k, mat, {});
     const lod = ['Head', 'LOD1', 'LOD2'].map((q) => geo(at, null, new T.BufferAttribute(Uint16Array.from({ length: t.geo[q].index.count }, (_, i) => t.geo[q].index.getX(i)), 1)));
     return (faces[id] = { mat: k, lod }); };
   R.who = (kind, ki) => kind === 'c' ? HIM : HEADS[(kind === 's' ? 3 : ki) % HEADS.length];

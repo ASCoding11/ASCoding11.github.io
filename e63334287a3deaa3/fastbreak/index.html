@@ -1777,7 +1777,7 @@ buildHoop(1); buildHoop(-1);
   scene.add(new THREE.Mesh(MK.join(boards), new THREE.MeshBasicMaterial({ map: boardTex, transparent: true, side: THREE.DoubleSide, depthWrite: false, forceSinglePass: true })), nets);
 }
 { const m = new THREE.Mesh(MK.join(still), solid); m.castShadow = false; m.receiveShadow = false; m.renderOrder = 1; scene.add(m); LKF.still = m; }
-const CROWD = { shirts: ['#e2672a', '#e2672a', '#14213d', '#d8d2dc', '#a8352c', '#35589c', '#c99b3a', '#2a7f7c', '#5b4a72', '#38303f', '#38303f'], more: { color: 0x6e6a76 } };
+const CROWD = { people: true, shirts: ['#e2672a', '#e2672a', '#14213d', '#d8d2dc', '#a8352c', '#35589c', '#c99b3a', '#2a7f7c', '#5b4a72', '#38303f', '#38303f'], more: { color: 0x6e6a76 } };
 const fans = MK.crowd(seats, CROWD), farFans = MK.crowd(upper, Object.assign({}, CROWD, { far: true }));
 scene.add(fans.mesh, farFans.mesh);
 

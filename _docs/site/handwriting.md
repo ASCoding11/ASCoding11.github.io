@@ -10,6 +10,7 @@ orange and ballpoint blue look (it doesn't load `site.css`, `pages.css` or `them
   marks (`pieces`). `align` matches the marks to text we know, `guess` reads them when we don't, and `glyph` traces each letter. A letter shape
   is `{w, c}`: 1000 units to an em, x-height about 450, y down, baseline at 0, `c` a list of outlines as flat `x, y` numbers.
 - `reader.js` and `reader-data.js`: the letter reader (see below), loaded when the photo tab is first opened.
+- `words.js` and `words-data.js` (1.5 MB): the word reader (see below), loaded only when we don't know what the photo says.
 - `sample.js`: the sample hand, traced from the Kalam typeface (SIL Open Font License). It is what new visitors type in, and stands in for missing
   letters. It plays no part in reading photos.
 - `marks.js`: characters nobody has written yet, worked out from the letters there are. `Marks.make` adds accents to a letter, raises,
@@ -48,7 +49,29 @@ The two must agree.
 - To check a change, use photos with shadows, ruled lines, a desk around the paper and a dim room, not only clean scans: that is where the
   version before this one went wrong.
 
-Separate letters work; joined-up cursive mostly doesn't, and the page says so. Its `preview.jpg` has WebP copies `preview-1280.webp` and
+**The word reader** (December 2026) is a second, larger network of our own, for writing whose words we don't know. The letter reader cuts a word
+into letters first, so writing that touches or leans together beat it. This one looks along a whole row at once. It also runs in the browser.
+
+- `strip` in `vision.js` makes one long picture of a row: small letters 16 px high, standing on px 38 of 56. `Words.run` gives, for every 4 px
+  along it, a score for each of the 83 characters and for "nothing new here" (the way it is trained is called CTC). It borrows the WebAssembly
+  in `reader.js` (`kernel`).
+- `Words.text` picks the likeliest text, weighing what the network saw against how English is spelt: the letter table in `reader-data.js`, a list
+  of 24,000 words, commonest first, and 40,000 pairs of words that often go together. `Words.tune` says how much each counts, set on real photos.
+- `guess` then matches each letter of that text to its marks (`walk`, near where the network saw it), so the letters can be boxed, checked and
+  saved. A row where nothing looks surely like a letter is dropped: it is usually a printed line or the edge of a table.
+- If nearly everything comes out as single letters it is a letter sheet, and `guess` in `app.js` reads it again one mark at a time.
+- If these two files fail to load, the letter reader does the job alone, less well.
+- Learned from NIST Special Database 19 (public domain; its writers' own rows, and new rows put together from their letters), UJI Pen Characters
+  v2 and openly licensed handwriting typefaces, with text from the sources listed above for the letter table.
+- Tested on 27 real photos it never learned from, mostly the GNHK set by GoodNotes (CC BY 4.0). Share of the words on the page it finds, against
+  the letter reader alone: 26% to 65% on the pages used to set `Words.tune`, 34% to 61% on the pages kept aside. Photos whose words we know
+  (the alphabet, practice sentences) don't use it and score the same as before.
+- Until somebody checks the words, a letter is saved only when both readers are quite sure (`doubt` in `app.js`, limit 0.5): about 4 letters in
+  10, of which about 9% are wrong on real pages. The letter reader alone, at its own limit of 0.25, saved 3 in 10 and got about 25% wrong.
+- To train it again, everything is in the project files, `handwriting/training/words/` (`corpus.py` text, `lines.py` practice rows, `mkl.py` makes
+  them, `wtrain.py` trains, `wexport.py` writes `words-data.js`, `rd.js` and `bag.js` score real photos). Two and a half hours on 4 cores.
+
+Separate and half-joined letters work; fully joined cursive is still hard, and the page says so. Its `preview.jpg` has WebP copies `preview-1280.webp` and
 `preview-1920.webp`: make them again if the picture is retaken.
 
 **Pop-up names:** both pop-ups (`#dlg` for a letter, `#sure` for deleting them all) take their spoken name from their own

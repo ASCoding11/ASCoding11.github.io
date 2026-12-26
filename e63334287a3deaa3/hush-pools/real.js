@@ -82,14 +82,15 @@ window.DarkReal = function (THREE, MK) {
     return new THREE.Vector4(r, g, b, 0); };
   // where the swim cap ends, round the head (h: from the head joint, as modelled): low at the nape, high on the forehead, up and over the ears
   const CAP = 'float capLine(vec3 h) { float ear = smoothstep(0.062, 0.074, abs(h.x)) * (1.0 - smoothstep(0.024, 0.048, abs(h.z - 0.002))); return mix(mix(0.048, 0.150, smoothstep(-0.07, 0.085, h.z)), 0.136, ear); }\n';
-  const VERT_PRE = 'attribute vec4 aPart, aMat; attribute vec3 aTint, aSurf; attribute float aGlow; uniform vec3 uHeadP, uPuff; uniform float uCapOn, uCapPuff; varying vec4 vMat; varying float vPart; varying vec3 vRest, vTint, vGear;\n' +
+  const FACE = RP ? RP.face : { vpars: '', vmain: '', vend: '', fpars: '' };      // (what makes a face live: ../peoplekit/people.js)
+  const VERT_PRE = FACE.vpars + 'attribute vec4 aPart, aMat; attribute vec3 aTint, aSurf; attribute float aGlow; uniform vec3 uHeadP, uPuff; uniform float uCapOn, uCapPuff; varying vec4 vMat; varying float vPart; varying vec3 vRest, vTint, vGear;\n' +
     CAP;
   const VERT = `#include <begin_vertex>
     vMat = aMat; vPart = aPart.x; vRest = position; vTint = aTint; vGear = vec3(aSurf.x, aSurf.y, aGlow);
     if (aPart.x > 50.0 && aPart.x < 150.0 && uCapOn > 0.5) { vec3 h = position - uHeadP; transformed += normal * uCapPuff * smoothstep(-0.008, 0.006, h.y - capLine(h)); }
     if (aPart.x < 50.0) { float leg = (1.0 - smoothstep(0.88, 0.98, position.y)) * step(0.09, position.y) * step(abs(position.x), 0.25) * (2.1 - 1.1 * smoothstep(0.36, 0.56, position.y)), body = smoothstep(0.9, 1.0, position.y) * (1.0 - smoothstep(1.27, 1.34, position.y) * (1.0 - smoothstep(0.17, 0.22, abs(position.x)))) * (1.0 - smoothstep(0.5, 0.56, abs(position.x)));      // (not by the neck: the throat is a piece of its own and a gap would open round it)
-      transformed += normal * (uPuff.x * body + uPuff.y * leg); }`;
-  const FRAG_PRE = `uniform sampler2D uBodyC, uBodyN, uHeadC, uHeadN; uniform vec3 uSkinB, uSkinH, uFlat, uSh, uEl, uHa, uHeadP; uniform float uRefB;
+      transformed += normal * (uPuff.x * body + uPuff.y * leg); }` + FACE.vmain;
+  const FRAG_PRE = FACE.fpars + `uniform float uNeck, uAcross; uniform sampler2D uBodyC, uBodyN, uHeadC, uHeadN; uniform vec3 uSkinB, uSkinH, uFlat, uSh, uEl, uHa, uHeadP; uniform float uRefB;
     uniform vec4 uTop, uSide, uSleeve, uCuff, uHem, uArm, uPants, uLegL, uLegR, uSock, uGlove, uCapC; uniform vec4 uCut, uCut2; uniform float uCapOn, uPlain;
     varying vec4 vMat; varying float vPart; varying vec3 vRest, vTint, vGear;
     vec3 rpN = vec3(0.5, 0.5, 0.0), dsS = vec3(0.6, 0.0, 0.0);
@@ -104,7 +105,12 @@ window.DarkReal = function (THREE, MK) {
       vec3 p = vRest;
       if (vPart < 50.0 && (p.y < uCut2.x || (p.y > 1.535 && p.z > 0.02))) discard;      // (feet inside shoes; and in front the head's own neck covers the top of the body's)
       rpN = mix(rn.xyz, vec3(0.5, 0.5, 0.0), vMat.y);
-      vec3 skin = mix(rc.rgb, uFlat, vMat.y) * mix(vec3(1.0), vPart < 50.0 ? uSkinB : uSkinH, vMat.x) * (1.0 - 0.3 * vMat.z);
+      vec3 skin = mix(rc.rgb, uFlat, vMat.y) * mix(vec3(1.0), vPart < 50.0 ? uSkinB : uSkinH, vMat.x);
+      if (vPart > 50.0 && vPart < 150.0) {      // the eyes, the mouth, the lids, and the neck run into one colour with the body's
+        if (vMat.z > 0.5) { skin = pow(rpEyeball(), vec3(0.4545)); rpN = vec3(0.5, 0.5, 0.0); }
+        else if (rpMouth(vMapUv, vRest.y - uNeck, uAcross) > 0.5) skin *= 0.45;
+        else { skin = mix(skin, uFlat * uSkinH * 0.92, smoothstep(0.22, 0.6, vLidOn) * 0.85); float foot = 1.0 - smoothstep(0.004, 0.055, vRest.y - uNeck); skin = mix(skin, uFlat * uSkinH, foot); rpN.xy = mix(rpN.xy, vec2(0.5), foot); }
+      }
       vec3 col = skin; dsS = vec3(mix(0.56, 0.2, vMat.z), 0.0, 0.0);
       vec4 cloth = vec4(0.0); float on = 0.0, rough = 0.6, glow = 0.0;
       if (vPart < 150.0) {
@@ -189,8 +195,9 @@ window.DarkReal = function (THREE, MK) {
     if (!white) { white = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); white.needsUpdate = true; }
     m.map = white; m.normalMap = body.nrm; m.vertexColors = false;
     m.onBeforeCompile = (sh) => {
-      wet(sh); Object.assign(sh.uniforms, uni);
+      wet(sh); Object.assign(sh.uniforms, rig.u, uni);
       sh.vertexShader = VERT_PRE + sh.vertexShader.replace('#include <begin_vertex>', VERT)
+        .replace('#include <skinning_vertex>', '#include <skinning_vertex>\n' + FACE.vend)
         .replace('#include <fog_vertex>', '#include <fog_vertex>\n if (aPart.x > 150.0 && aPart.x < 230.0) gl_Position = vec4(0.0, 0.0, 2.0, 1.0);');      // no hair: it would come through the cap
       sh.fragmentShader = FRAG_PRE + sh.fragmentShader.replace(/vSurf\./g, 'dsS.')
         .replace('#include <map_fragment>', MAP).replace('#include <normal_fragment_maps>', NMAP)

@@ -144,6 +144,37 @@
   function sleeve(b, len, color) {
     return shell(b, function (t, a) { if (!WR.fine) t = Math.pow(t, 1.8); var w = 0.0034 * Math.sin(t * 26 + Math.sin(a * 2) * 1.6 + a) + 0.0024 * Math.sin(t * 47 - a * 2 + 1), r = 0.0395 + 0.010 * Math.min(1, t * 5) + 0.006 * t + w * Math.min(1, t * 6) + (t < 0.05 ? 0.004 : 0); if (t === 0) r = 0.031; return [Math.cos(a) * r, Math.sin(a) * r * 0.95, t * len, t < 0.08 && t > 0.05 ? 0.6 : 0.80 + w * 42]; }, WR.fine ? 22 : 7, WR.fine ? 18 : 9, color || SLEEVE, [3, 6]);
   }
+  /* A whole arm in its sleeve that bends: a chain of BONES along one smooth line from the wrist (at, leaving the cuff the
+     way `out` points) round the elbow to the shoulder. The forearm is always `fore` long; the upper arm takes up the rest
+     and is mostly out of the picture. arm.pose(at, out, side, elbow, shoulder), all in the space of its parent; side: which
+     way is across the wrist. Its own place is the wrist, turned along the forearm, for what locker.js hangs there. */
+  var BONES = 19, BR = 0.76;
+  function reachArm() {
+    var b = new Builder(), F = WR.fine; shell(b, function (t, a) {
+      // narrow at the wrist, full below the elbow; the cloth creases across at the inside of the elbow and hangs in loose folds
+      var el = Math.exp(-Math.pow((t - 0.47) / 0.10, 2)), w = 0.0022 * Math.sin(t * 31 + Math.sin(a * 2) * 1.5 + a) * (1 - el) + 0.0050 * el * Math.sin(t * 92 + Math.sin(a) * 1.4), r = 0.0400 + 0.0095 * step(0, 0.36, t) - 0.0025 * el + w * Math.min(1, t * 9) + (t < 0.03 ? 0.0034 : 0); if (t === 0) r = 0.031;
+      return [Math.cos(a) * r, Math.sin(a) * r * 0.94, t, t < 0.055 && t > 0.03 ? 0.62 : 0.80 + w * 40];
+    }, F ? 48 : 34, F ? 18 : 11, SLEEVE, [3, 6]);
+    var g = b.geometry(), p = g.attributes.position, n = p.count, I = new Uint16Array(n * 4), W = new Float32Array(n * 4), bones = [], inv = [], k; for (k = 0; k < n; k++) { var z = Math.max(0, Math.min(0.99999, p.getZ(k))) * (BONES - 1), i = Math.floor(z); I[k * 4] = i; I[k * 4 + 1] = i + 1; W[k * 4] = 1 - z + i; W[k * 4 + 1] = z - i; }
+    g.setAttribute('skinIndex', new THREE.BufferAttribute(I, 4)); g.setAttribute('skinWeight', new THREE.BufferAttribute(W, 4));
+    for (k = 0; k < BONES; k++) { var o = new THREE.Bone(); o.matrixAutoUpdate = false; bones.push(o); inv.push(new THREE.Matrix4().makeTranslation(0, 0, -k / (BONES - 1))); }
+    var m = new THREE.SkinnedMesh(g, HM), all = new THREE.Group(); m.frustumCulled = false; all.add(m); bones.forEach(function (o) { all.add(o); }); m.bind(new THREE.Skeleton(bones, inv), new THREE.Matrix4());
+    var P = [], q = new THREE.Vector3(), t0 = new THREE.Vector3(), t1 = new THREE.Vector3(), x = new THREE.Vector3(), y = new THREE.Vector3(), d = new THREE.Vector3(), B = new THREE.Matrix4(), turn = new THREE.Quaternion(), C = []; for (k = 0; k < 7; k++) P.push(new THREE.Vector3()); for (k = 0; k < BONES; k++) C.push(new THREE.Vector3());
+    function on(a, u, out) { var v = 1 - u; return out.set(0, 0, 0).addScaledVector(P[a], v * v * v).addScaledVector(P[a + 1], 3 * v * v * u).addScaledVector(P[a + 2], 3 * v * u * u).addScaledVector(P[a + 3], u * u * u); }
+    all.pose = function (at, out, side, elbow, shoulder) {
+      var fore = at.distanceTo(elbow), up = elbow.distanceTo(shoulder), h = (BONES - 1) / 2, k; d.copy(elbow).sub(at).multiplyScalar(1 / fore).add(q.copy(shoulder).sub(elbow).multiplyScalar(1 / up)).normalize();
+      P[0].copy(at); P[1].copy(at).addScaledVector(out, fore * 0.14); P[3].copy(elbow); P[2].copy(elbow).addScaledVector(d, -fore * 0.09); P[4].copy(elbow).addScaledVector(d, fore * 0.09); P[6].copy(shoulder); P[5].copy(shoulder).lerp(elbow, 0.35);
+      for (k = 0; k < BONES; k++) { if (k <= h) on(0, k / h, C[k]); else on(3, (k - h) / h, C[k]); }
+      t0.copy(out); x.copy(side).addScaledVector(t0, -side.dot(t0)).normalize();
+      for (k = 0; k < BONES; k++) {
+        if (k) { t1.copy(C[Math.min(BONES - 1, k + 1)]).sub(C[k - 1]).normalize(); turn.setFromUnitVectors(t0, t1); x.applyQuaternion(turn); t0.copy(t1); }
+        y.crossVectors(t0, x); var len = (k < BONES - 1 ? C[k + 1].distanceTo(C[k]) : C[k].distanceTo(C[k - 1])) * (BONES - 1); d.copy(x).multiplyScalar(BR); y.multiplyScalar(BR); q.copy(t0).multiplyScalar(len); bones[k].matrix.makeBasis(d, y, q).setPosition(C[k]); bones[k].matrixWorldNeedsUpdate = true;
+      }
+      // what hangs at the wrist (a wide cuff) lies along the forearm, not along the hand
+      t1.copy(C[5]).sub(at).normalize(); x.copy(side).addScaledVector(t1, -side.dot(t1)).normalize(); m.position.copy(at); m.quaternion.setFromRotationMatrix(B.makeBasis(x, q.crossVectors(t1, x), t1)); m.scale.set(BR, BR, (fore + up) * 0.95);
+    };
+    worn(m, 'arm', 0); return all;
+  }
   function arm(len, mat) { var b = new Builder(); return worn(sleeve(b, len).mesh(mat || HM), 'arm', 0); }
 
   /* Close hand f (from grip) round a handle and lead its forearm to the elbow. at: the middle of the hand; dir: the way
@@ -177,5 +208,5 @@
   /* what a story's own tool can be built from: gloves, sleeves, tubes and a Builder whose meshes are lit like the hands.
      Things in vm.scene are drawn on top of the garden like the hands; things in `scene` are out in the garden like the
      rake, and take `out` as their material. */
-  WR.vmKit = { Builder: VB, lin: lin, tube: tube, openGlove: function (side, mat) { return hand('open', side, mat); }, grabber: grabber, fist: function (side, mat) { return hand('grip', side, mat); }, arm: arm, sleeve: sleeve, shell: shell, smooth: smooth, hold: hold, motor: motor, mat: HM, out: GM, GLOVE: GLOVE, DIP: DIP, CUFF: CUFF, SLEEVE: SLEEVE };
+  WR.vmKit = { Builder: VB, lin: lin, tube: tube, openGlove: function (side, mat) { return hand('open', side, mat); }, grabber: grabber, reachArm: reachArm, fist: function (side, mat) { return hand('grip', side, mat); }, arm: arm, sleeve: sleeve, shell: shell, smooth: smooth, hold: hold, motor: motor, mat: HM, out: GM, GLOVE: GLOVE, DIP: DIP, CUFF: CUFF, SLEEVE: SLEEVE };
 })();

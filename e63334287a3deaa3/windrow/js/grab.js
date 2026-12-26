@@ -85,7 +85,7 @@
     };
     var dirn = V3();
     // a leaf in the hand follows it a little late, each by its own amount, so the clump gives as it moves
-    function ride(l, dt) { var k = 1 - Math.exp(-l.k * dt); v.copy(l.o).applyQuaternion(quat).add(pos); l.p.lerp(v, k); l.q.slerp(qa.multiplyQuaternions(quat, l.r), k); }
+    function ride(l, dt) { var k = 1 - Math.exp(-l.k * dt); v.copy(l.o).applyQuaternion(hq).add(hp); l.p.lerp(v, k); l.q.slerp(qa.multiplyQuaternions(hq, l.r), k); }
     // let leaf l fall: so that it comes down inside the mouth of the sack
     function toss(l) {
       o.mouth(mouth); var a = Math.random() * 6.283, r = Math.sqrt(Math.random()) * 0.066 * mouth.r / 0.118, T = 0.12 + Math.random() * 0.12 + mouth.distanceTo(l.p) * 0.5;
@@ -108,6 +108,11 @@
       }
     }
 
+    // where the elbow is, for a hand at pos: the forearm is FORE long, and it bends towards pole
+    var shoulder = V3(), pole = V3(0, 0, 0), toElbow = V3(), hq = new THREE.Quaternion(), hp = V3(), GRIP = V3(0, -0.040, -0.055), limit = 0.58, FORE = 0.38, UPPER = 0.64;
+    function bendArm() {
+      v.copy(shoulder).sub(pos); var d = v.length(), up = Math.max(UPPER, d - FORE + 0.025), a = (FORE * FORE - up * up + d * d) / (2 * d); v.multiplyScalar(1 / d); elbow.copy(pole).addScaledVector(v, -pole.dot(v)).normalize().multiplyScalar(Math.sqrt(Math.max(0, FORE * FORE - a * a))).addScaledVector(v, a).add(pos);
+    }
     function go(part) {
       if (part === REACH) { long = ph === RAKE ? 0.13 : ph === REST ? LONG[REACH] : 0.24; next = false; side = [0, 1, -0.9, 0.5][rakes++ % 4]; } else long = LONG[part];
       ph = part; pt = 0; from.copy(pos); fromQ.copy(quat); fromShut = shut;
@@ -140,7 +145,7 @@
       // on a tall, narrow screen the hands and the sack stand farther off and closer together, or they would be out of the picture
       rest.set(0.17 - 0.005 * n, -0.19 - 0.20 * n + low, -0.50 - 0.34 * n); bag.set(-0.28 + 0.155 * n, -0.40 - 0.12 * n + low, -0.56 - 0.36 * n);
       // the circle, as a spot in front of the hands' own camera; up and ahead in the garden, as that camera sees them; scale: how long a metre there is here
-      camera.updateMatrixWorld(); v.copy(ring).project(camera); var seen = v.z < 1, far = camera.position.distanceTo(ring); deep = clamp(far * 0.60, 0.70, 0.86) + 0.14 * n; var scale = deep * th / (far * Math.tan(camera.fov * Math.PI / 360));
+      camera.updateMatrixWorld(); v.copy(ring).project(camera); var seen = v.z < 1, far = camera.position.distanceTo(ring); deep = clamp(far * 0.60, 0.64, 0.76) + 0.24 * n; var scale = deep * th / (far * Math.tan(camera.fov * Math.PI / 360));
       at.set((seen ? clamp(v.x, -0.7, 0.7) : 0) * th * asp * deep, (seen ? clamp(v.y, -0.80, 0.35) : -0.8) * th * deep, -deep);
       tilt.setFromAxisAngle(XX, -camera.rotation.x); UP.set(0, 1, 0).applyQuaternion(tilt); AHEAD.set(0, 0, -1).applyQuaternion(tilt); tilt.setFromAxisAngle(XX, clamp(-camera.rotation.x, 0.25, 1.05));
       // on to the next part
@@ -178,11 +183,15 @@
         // straight up out of the sack, over its edge and home
         m = ease(u); mid.copy(from); mid.y += 0.16; mid.x += 0.10; pos.copy(from).multiplyScalar((1 - m) * (1 - m)).addScaledVector(mid, 2 * m * (1 - m)).addScaledVector(rest, m * m); quat.slerpQuaternions(fromQ, restQ, ease(clamp((u - 0.2) / 0.8, 0, 1))); shut = fromShut + (0.24 - fromShut) * m;
       } else { pos.copy(rest); quat.copy(restQ); shut = 0.24; }
-      vm.rh.position.copy(pos); vm.rh.quaternion.copy(quat); vm.rh.close(shut);
-      // the forearm, from the glove's cuff to the elbow
-      v.set(0.44 - 0.09 * n, -0.76 - 0.10 * n + low, -0.34 - 0.28 * n); if (ph === REACH || ph === RAKE) v.set(0.46 - 0.12 * n, -0.30 - 0.22 * n, -0.12 - 0.20 * n); else if (ph === CARRY || ph === SACK) v.set(0.46 - 0.12 * n, -0.48 - 0.20 * n, -0.22 - 0.24 * n); elbow.lerp(v, elbow.z ? 1 - Math.exp(-dt * 11) : 1); wrist.set(0, -0.001, 0.080).applyQuaternion(quat).add(pos); v.copy(elbow).sub(wrist); m = v.length(); vm.ra.position.copy(wrist); vm.ra.quaternion.setFromUnitVectors(FWD, v.multiplyScalar(1 / m)); vm.ra.scale.set(0.80, 0.80, m);
+      // the arm: the shoulder is off the picture, down on the right, and the elbow hangs out from it; over the sack it is lifted, so that the forearm comes down to the mouth
+      shoulder.set(0.41 - 0.15 * n, -0.60 - 0.06 * n + low, 0.02 - 0.10 * n); limit += ((ph === SACK ? 0.85 : 0.58) - limit) * (1 - Math.exp(-dt * 12)); v.set(0.85, -0.45, 0.1); if (ph === CARRY || ph === SACK) v.set(0.78, 0.40 + 0.40 * n, -0.05); pole.lerp(v, pole.x ? 1 - Math.exp(-dt * 10) : 1);
+      bendArm();
+      // a wrist only turns so far: past that the hand comes round towards the line of the forearm, about what it holds
+      v.set(0, 0, 1).applyQuaternion(quat); toElbow.copy(elbow).sub(pos).normalize(); m = v.angleTo(toElbow); if (m > limit) { mid.copy(GRIP).applyQuaternion(quat); qa.setFromUnitVectors(v, toElbow); hq.identity().slerp(qa, (m - limit) / m).multiply(quat); hp.copy(pos).add(mid).sub(mid.copy(GRIP).applyQuaternion(hq)); } else { hq.copy(quat); hp.copy(pos); }
+      vm.rh.position.copy(hp); vm.rh.quaternion.copy(hq); vm.rh.close(shut);
+      wrist.set(0, 0, 0.074).applyQuaternion(hq).add(hp); vm.ra.pose(wrist, v.set(0, 0, 1).applyQuaternion(hq), mid.set(1, 0, 0).applyQuaternion(hq), elbow, shoulder);
       // where the fingers are in the garden, for the leaves they draw in: over the ground by what they are off the middle of the circle here
-      target.on = true; target.rake = ph === RAKE ? u : -1; target.pt = pt; target.done = ph !== REST && since < 0.6 ? since : -1; v.set(-0.004, -0.050, -0.060).applyQuaternion(quat).add(pos).sub(at); m = Math.max(0, v.dot(UP)); var ax = v.x / scale, az = v.dot(AHEAD) / scale, sy = Math.sin(camera.rotation.y), cy = Math.cos(camera.rotation.y);
+      target.on = true; target.rake = ph === RAKE ? u : -1; target.pt = pt; target.done = ph !== REST && since < 0.6 ? since : -1; v.set(-0.004, -0.050, -0.060).applyQuaternion(hq).add(hp).sub(at); m = Math.max(0, v.dot(UP)); var ax = v.x / scale, az = v.dot(AHEAD) / scale, sy = Math.sin(camera.rotation.y), cy = Math.cos(camera.rotation.y);
       target.x = ring.x + cy * ax - sy * az; target.z = ring.z - sy * ax - cy * az; target.y = clamp(m / scale, 0.03, 1.2);
       // its shadow: under it, darker and smaller the nearer it is
       u = (ph === REACH || ph === RAKE ? 1 : ph === CARRY ? clamp(1 - pt / long * 3, 0, 1) : 0) * clamp(1 - m / 0.16, 0, 1); shade.visible = u > 0.01; if (shade.visible) { shade.material.opacity = 0.80 * u; shade.position.copy(at).addScaledVector(AHEAD, v.dot(AHEAD)).addScaledVector(UP, 0.004); shade.position.x += v.x; shade.quaternion.setFromUnitVectors(FWD, UP); m = 0.34 - 0.08 * u; shade.scale.set(m, m, 1); }

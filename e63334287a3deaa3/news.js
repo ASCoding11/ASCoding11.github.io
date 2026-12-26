@@ -117,6 +117,24 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-26', version: '2.242.1', title: 'Handwriting now reads whole words from your photos', kind: 'fix',
+     tags: ['Website'], link: {text: 'Open Handwriting', href: '/handwriting/'}, items: [
+      'Photograph a note you already wrote, and a new reader we trained ourselves looks at whole words instead of one letter at a time.',
+      'In our tests on real photos it found close to twice as many words as before.',
+      'It runs on your own device, so your photo stays with you.']},
+    {date: '2026-12-26', version: '2.242', title: 'Real-looking fans fill the stands', kind: 'feature',
+     items: [
+      'The crowds in Pitchside, Fastbreak and Blitzline are photo-real people now, not little dolls: they sit, clap and jump up with both arms in the air when you score.',
+      'Blitzline\'s sidelines have real-looking staff too.']},
+    {date: '2026-12-26', version: '2.241', title: 'Faces that blink, look around and breathe hard', kind: 'feature',
+     items: [
+      'Players, golfers and soldiers in the realistic 3D games are no longer frozen: they blink, their eyes move, and they breathe hard on a run.',
+      'New skin, eyes and hair up close, and no more line around the neck.',
+      'In Pitchside, Fastbreak, Blitzline, Golf Tour, Dark Splash, WWII: Frontline and Warzone.']},
+    {date: '2026-12-26', version: '2.240.6', title: 'Leaf Sweep: a proper arm', kind: 'fix',
+     tags: ['Leaf Sweep'], items: [
+      'Your arm now bends at the elbow and the wrist when you grab leaves, instead of sticking out like a pipe.',
+      'Every Locker outfit bends with it.']},
     {date: '2026-12-26', version: '2.240.5', title: 'Lokop: computer players that hit back', kind: 'fix',
      tags: ['Lokop'], items: [
       'Normal and Hard bots now make you pay for a missed strike, guard more often and choose when to run and when to fight.',
