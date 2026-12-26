@@ -513,7 +513,7 @@
       { x: SAP.x, z: SAP.z0, y: 1.6, label: MO.T('Sap'), get hide() { return phase(M.state_()) > 0; } },
       { x: -66, z: 9.4, y: 2.4, label: MO.T('Command post'), get hide() { return phase(M.state_()) !== 1; } },
       { x: 75.5, z: 21.5, y: 1.8, label: MO.T('Fire-control post'), get hide() { return phase(M.state_()) !== 4 || MO.player.pos.y > 3; } }
-    ].concat(SUP.map((s) => ({ x: s.x, z: s.z, y: s.y + 1.1, label: MO.T('Ammunition'), opt: true, get hide() { const i = phase(M.state_()); return i < s.ph[0] || i > s.ph[1]; } }))),
+    ].concat(SUP.map((s) => ({ x: s.x, z: s.z, y: s.y + 1.1, label: MO.T('Ammunition'), opt: true, ammo: true, get hide() { const i = phase(M.state_()); return i < s.ph[0] || i > s.ph[1]; } }))),
     skipPost: (p, st) => { const i = phase(st), r = PART[p.part]; return i < r[0] || i > r[1] || isDead(st, MO.level.posts.indexOf(p)); },
     intro: (M) => { M.say(WHO, 'There is a sap through the wire west of the gate. Down it into the trench line, along to the command post at the west end, and into the gallery under the guns.', 7); },
     onBegin: (M, st) => {

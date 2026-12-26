@@ -388,7 +388,7 @@
            Q in the middle of a fight, for a gun you did not know was empty, is what gets you shot). Nothing in either: say where more is.
            Not in Warzone */
         else if (solo && LO.length > 1) { const o = 1 - LO.indexOf(cur), q = ST[LO[o]]; if (q.ammo + q.reserve > 0) W.swap(o);
-          else if (noneT <= 0) { noneT = 3; MO.hud.msg(MO.T('Out of ammunition. The fallen leave some.')); } } } }
+          else if (noneT <= 0) { noneT = 3; const n = MO.hud.box ? MO.hud.box() : 0; if (n) MO.hud.msg(MO.T('Out of ammunition. There is a box {n} m away.', { n: n })); else MO.hud.msg(MO.T('Out of ammunition. The fallen leave some.')); } } } }
       trig = MO.damp(trig, I.fire && can ? 1 : 0, 30, dt);
     }
     wasFire = I.fire;
