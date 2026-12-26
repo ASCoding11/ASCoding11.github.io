@@ -46,7 +46,7 @@
       if (RP.settings.scenes === 'short' && (seen !== r || part !== (r.part || 0)) && T.now) { seen = r; part = r.part || 0; if (worth(T.ahead(r))) return T.short(); } return false;
     }
     if (st.read) return true; if (!K.locked || T.choice || G.over || K.now !== st.mm) { done(); return false; }
-    if (RP.HUD && RP.HUD.fading && RP.HUD.fading()) { st.idle = 0; return true; }   // (a cut is on its way: what comes after it waits for it)
+    if (K.black && K.black() || RP.HUD && RP.HUD.fading && RP.HUD.fading()) { st.idle = 0; return true; }   // (a cut is on its way: what comes after it waits for it)
     if (!r) { st.idle += 1 / 60; if (st.idle > 0.7) done(); return false; } st.idle = 0;
     if (r !== st.r) { st.r = r; a = T.ahead(r); if (worth(a)) { T.mute(); show(a); return true; } }   // (the next scene of the same cut: its own slide, not back into the picture for a moment)
     if (T.rush(r)) done(); return true;

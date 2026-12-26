@@ -202,6 +202,7 @@
     T.t += dt; if (T.leaving && T.leaving(dt)) return; var r = T.run, n = T.now, c = T.choice;
     if ((n ? n.of === r && n.t > 0.35 : T.hold > 0) && T.scene() && RP.In && RP.In.take && RP.In.take('interact')) T.skip();   // (in a silence it goes on to the next line. Taken, last of all: after the last line you are free, and the same press would open a car in the next step of the same picture)
     if (n) { n.t += dt; if (n.t < n.len) return; T.now = null; RP.emit('line', null); RP.emit('speech', false); }
+    if (RP.Story && RP.Story.black && RP.Story.black()) return;   // (the room is still coming in: on a slow connection the first lines were said to a black screen)
     if (T.hold > 0) { T.hold -= dt; return; }
     if (c) { if (c.time) { c.left -= dt; if (c.left <= 0) T.pick(c.def); } return; }
     if (r) next(r);

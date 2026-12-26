@@ -341,6 +341,7 @@ for (i = n - 2; i >= 0; i -= 2) { q = Math.hypot(crumbs[i] - x, crumbs[i + 1] - 
   };
   // put into a room that is still coming (a checkpoint, a cut): dark, and held there until its floor is
   var into = null; function await_(at) { into = at.room && RP.Rooms && RP.Rooms.all[at.room] && !RP.Rooms.ready(at.room) ? { at: at, mm: K.now, t: 0 } : null; if (into) cover(true); }
+  K.black = function () { return !!into || !!(K.going && K.going.room); };   // behind the black, until the room is in: nobody begins to speak there (js/talk.js)
   function hold(dt) {
     var w = into, p = G.player, k, m; if (!w) return false; if (w.mm !== K.now || !p) { into = null; cover(false); return false; } if (K.going || RP.Switch && RP.Switch.busy) return true; w.t += dt; var ok = RP.Rooms.ready(w.at.room);
     if (!car() && p.pos.set) { p.pos.set(w.at.x, w.at.y, w.at.z); if (p.vel && p.vel.set) p.vel.set(0, 0, 0); if (w.at.yaw != null) p.yaw = w.at.yaw; } for (k in w.mm.men) { m = w.mm.men[k]; if (m.inAt && m.pos && m.pos.set) m.pos.set(m.inAt.x, m.inAt.y, m.inAt.z); }

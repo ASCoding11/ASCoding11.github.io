@@ -37,7 +37,7 @@
       { id: 'tail', text: 'Lead the van past Fenn’s three ears', sub: 'A quarter of a minute near each. Do not lose him. He is not good at this.', at: near, checkpoint: true,
         enter: function (mm) {
           if (mm.retry) { K.sit(K.car(mm, 'mine', 'hatch', K.curb('diner'), '#3d6b8f')); } pete(mm); follow(mm); mm.stall = mm.t + 32; mm.lost = false; K.patrol(false); K.say(mm, 'fenn');   // (you have to stop and wait for Pete: a dent may not end that in handcuffs)
-          SPOTS.forEach(function (s, i) { if (mm.heard[i] < NEED) K.mark(mm, 'ear' + i, K.curb(s), s.n, 'ear'); });
+          SPOTS.forEach(function (s, i) { s.curb = K.curb(s); if (mm.heard[i] < NEED) K.mark(mm, 'ear' + i, s.curb, s.n, 'ear'); });
         },
         check: function (mm, dt) {
           var v = mm.cars.tail, far = K.off(v), d; if (!mm.lost) mm.tail.speed = 9.5 + Math.max(0, Math.min(6, (far - 28) * 0.14));   // (he does try)
@@ -49,7 +49,7 @@
           if (!mm.lost) { if (mm.t > mm.stall && far < 45) { mm.stall = mm.t + 46 + (mm.losses % 3) * 5; mm.tail.pause = 5.5; if (!T.busy(1)) K.say(mm, 'stall'); } else if (!T.busy(0)) K.say(mm, 'pete'); }
           turned(mm, dt, v, far);
           var on = -1; SPOTS.forEach(function (s, i) {
-            if (mm.heard[i] >= NEED) return; d = Math.hypot(v.pos.x - s.x, v.pos.z - s.z); if (d > EAR || mm.lost) return; on = i; mm.heard[i] += dt;
+            if (mm.heard[i] >= NEED) return; d = Math.min(Math.hypot(v.pos.x - s.x, v.pos.z - s.z), Math.hypot(v.pos.x - s.curb.x, v.pos.z - s.curb.z)); if (d > EAR || mm.lost) return;   /* (from the mark as well: parked right on it, he stopped behind you half a metre too far off, and nothing ever began) */ on = i; mm.heard[i] += dt;
             if (mm.heard[i] >= NEED) { K.unmark(mm, 'ear' + i); mm.done = (mm.done || 0) + 1; K.say(mm, mm.done > 2 ? 'spot3' : 'near' + i, { prio: 2, then: function () { if (mm.done >= 3) mm.found = true; } }); }
           });
           K.meter(on >= 0 ? 'Listening' : null, on >= 0 ? mm.heard[on] / NEED : 0); return !!mm.found;
