@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.115', title: 'Golf Tour: a cleaner upgrade shop', kind: 'fix',
+     tags: ['Golf Tour'], items: [
+      'The upgrade shop shows only what you can get right now, with the XP you earn by playing.']},
     {date: '2026-12-25', version: '2.233.114', title: 'Marketplace: see it before you buy it', kind: 'fix',
      tags: ['Marketplace'], items: [
       'Every new Marketplace listing now needs at least one photo.',

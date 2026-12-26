@@ -1,4 +1,5 @@
 // Golf Tour (fairwild)
+import { OWNERS } from '../../functions/_captains.js';
 const choose = async (t, seg, label) => t.press(`${seg} button:nth-child(${1 + await t.eval(([s, l]) => [...document.querySelector(s).children].findIndex(b => b.textContent.includes(l)), [seg, label])})`);
 const aim = t => t.needs(() => __fw.GS.mode === 'aim', 15000, 'it is not our shot');
 // past the look round the hole, to the first shot
@@ -62,6 +63,11 @@ export default {
       const at = () => t.eval(() => ({ xp: __fw.CAR.xp, pow: __fw.CAR.lv.pow, far: __fw.effCarry(__fw.CLUBS[0], 1) })), b = '[data-up="pow"]'; await t.press('#tShop'); const was = await at(), price = +(await t.text(b)).match(/\d+/)[0]; await t.press(b); const now = await at(); t.same([now.xp, now.pow], [was.xp - price, was.pow + 1], `XP and level after buying Power for ${price}`); t.check(now.far > was.far * 1.005, `the driver carries ${now.far.toFixed(1)}, before it ${was.far.toFixed(1)}`);
       t.check(+(await t.text(b)).match(/\d+/)[0] > now.xp && await t.eval(b => document.querySelector(b).disabled, b), `with ${now.xp} XP left the next one can be bought: ${await t.text(b)}`); await t.load(true); t.same(await at(), now, 'XP, level and carry once the game is opened again');
     } },
+    'until buying XP is switched on, only an owner sees the packs': async t => {
+      const as = id => t.eval(id => __captains.as(id), id), packs = () => t.eval(() => document.querySelectorAll('#upPacks [data-pack]').length), shows = async (yes, who) => { t.same([await t.seen('#packBox'), await packs()], [yes, yes ? 3 : 0], `the XP packs, and how many, ${who}`); };
+      await as(null); await t.press('#tShop'); await shows(false, 'signed out'); t.check(await t.seen('#upStats [data-up]'), 'the upgrades paid with earned XP are gone too');
+      await as('somebody'); await shows(false, 'to a signed-in player'); t.need(await as(OWNERS[0]), 'the owner is not taken for one'); await shows(true, 'to an owner'); await as(null); await shows(false, 'after the owner signs out');
+    },
     'a tournament goes on with its second round, and the lowest total wins it': async t => {
       // (two holes in one behind us, and the hole we stand on is the last one)
       const done = async () => { const { par } = await G(t); await tap(t, par); await t.needs(() => !document.querySelector('#end').hidden, 6000, 'no results after the last hole'); return par; }, saved = k => t.eval(k => JSON.parse(localStorage['fairwild:' + k] || 'null'), k);
