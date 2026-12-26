@@ -270,22 +270,19 @@
     /* ---------- one step ---------- */
     var time = 0; this.onGone = null; this.moved = 0;
     var fullNow = [];
-    // (glove: where the glove is, grab.js, which leaves picked up by hand go to; every other leaf on its way into the sack goes to `bag`)
+    // (glove: what the hand is doing, `target` in grab.js, for the leaves it picks up; every other leaf on its way into the sack goes to `bag`)
     this.step = function (dt, bag, glove) {
       time += dt; var moved = 0, F = HOOKS.force, flowOn = WR.flowOn, SH = HOOKS.step, fl, stuck;
       for (var sh = 0; sh < SH.length; sh++) SH[sh](dt, X);
       for (var n = awakeN - 1; n >= 0; n--) {
         var i = awake[n], s = st[i];
-        if (s === TOBAG && aux[i] === 1 && glove && glove.on) {   // swept along by the glove, or up after it once it has left the ground
-          tmr[i] += dt; var own = (i * 37 % 101) / 101, gx = px[i] - glove.x, gz = pz[i] - glove.z, kg;
-          if (glove.lift) { kg = 1 - Math.exp(-dt * (4 + tmr[i] * 60)); px[i] -= gx * kg; pz[i] -= gz * kg; py[i] += (glove.y - py[i]) * kg; pit[i] += dt * (3 + own * 9); rol[i] += dt * (own - 0.5) * 12; }
-          else {
-            // side: how far it lies to one side of the middle. The glove pushes along what it reaches, towards where the heap is to be; the front and back close in
-            var side = gx * glove.rx + gz * glove.rz, along = gx * -glove.rz + gz * glove.rx, was = side; if (side > glove.s) side = glove.s + (side - glove.s) * Math.exp(-dt * 30);
-            if (tmr[i] > 0.10) { kg = 1 - Math.exp(-dt * (4 + own * 5)); along -= along * kg; side += (glove.e - side) * kg * (side < glove.e ? 0.9 : 0.25); if (side > glove.s - 0.12) py[i] += (glove.y + 0.03 + own * 0.20 - py[i]) * (1 - Math.exp(-dt * 10)); }
-            kg = Math.min(1, Math.abs(was - side) * 14); px[i] = glove.x + side * glove.rx - along * glove.rz; pz[i] = glove.z + side * glove.rz + along * glove.rx; pit[i] += kg * (0.4 + own); yaw[i] += kg * (own - 0.5) * 2; rol[i] += kg * (0.5 - own) * 1.6;
+        if (s === TOBAG && aux[i] === 1 && glove && glove.on) {   // picked up by hand: it lies there until the hand comes for it, and is drawn in as the fingers close
+          tmr[i] += dt; var own = (i * 37 % 101) / 101, mine = glove.rake >= 0 && tmr[i] >= glove.pt - 1e-6, late = tmr[i] > 1, kg;
+          if (mine || late) {
+            kg = 1 - Math.exp(-dt * (late ? 16 : (5 + own * 9) * (0.4 + glove.rake * 2))); px[i] += (glove.x + (own - 0.5) * 0.12 - px[i]) * kg; pz[i] += (glove.z + ((i * 53 % 97) / 97 - 0.5) * 0.12 - pz[i]) * kg;
+            py[i] += ((late ? glove.y : rest(i) + 0.03 + glove.rake * own * 0.14) - py[i]) * Math.min(1, dt * 14); pit[i] += dt * (own - 0.35) * 9; yaw[i] += dt * (own - 0.5) * 7; rol[i] += dt * (0.5 - own) * 8;
           }
-          if (tmr[i] > 0.27 + own * 0.06) { var arg = area[i]; kill(i); if (self.onGone) self.onGone(arg, self.w[arg], 'bag', i, true); } else write(i, 1);
+          if ((mine && glove.rake > 0.55 + own * 0.35) || (glove.done >= 0 && tmr[i] >= glove.done + 0.18) || tmr[i] > 1.12) { var arg = area[i]; kill(i); if (self.onGone) self.onGone(arg, self.w[arg], 'bag', i, true); } else write(i, 1);
           continue;
         }
         if (s === TOBAG) {

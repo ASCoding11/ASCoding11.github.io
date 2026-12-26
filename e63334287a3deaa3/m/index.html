@@ -17,7 +17,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Games">
-<script>/* Room held for what scripts add at the top (.hold in the styles below): a picked school folds to one line, and a holder whose script never came goes */try{if(localStorage.getItem('school:v1'))document.documentElement.classList.add('has-sch')}catch(e){}addEventListener('load',function(){setTimeout(function(){document.querySelectorAll('.hold').forEach(function(h){h.remove()});document.querySelectorAll('[data-school]:empty').forEach(function(e){e.style.display='none'})},2500)})</script>
+<script>/* Room held for what scripts add at the top (.hold in the styles below): a picked school folds to one line, and a holder whose script never came goes */try{if(localStorage.getItem('school:v1'))document.documentElement.classList.add('has-sch')}catch(e){}addEventListener('load',function(){setTimeout(function(){document.querySelectorAll('.hold').forEach(function(h){h.remove()});document.querySelectorAll('[data-school]:empty,[data-ping]:empty').forEach(function(e){e.style.display='none'})},2500)})</script>
 <script src="/theme.js"></script> <!-- Auto / Light / Dark, before the page is drawn (see README) -->
 <link rel="manifest" href="/e63334287a3deaa3/m/manifest.webmanifest">
 <link rel="icon" href="/e63334287a3deaa3/m/icon-192.png">
@@ -64,6 +64,7 @@ header>div:first-child{flex:1 1 0;min-width:min(100%,264px)}
 header>.hbtns{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
 header>.tkrow{flex:0 0 100%;order:1}
 header>[data-school]{flex:0 0 100%;order:2;max-width:none}
+header>[data-ping]{flex:0 0 100%;order:3}
 /* Room held for what scripts add above the games (the suggestion box, the buttons, Your school and What's new), at the
    size each one ends up, so nothing on screen jumps as they arrive. A holder goes the moment the real one is in
    (:has), and the script in the <head> takes out any whose script never came. See _docs/site/faster-opens.md */
@@ -78,6 +79,9 @@ header>[data-school]{flex:0 0 100%;order:2;max-width:none}
 @media (max-width:340px){.hold-fbk{height:85px}[data-school]:empty{height:286px}}
 @media (min-width:600px){.hold-news{height:606px}[data-school]:empty{height:197px}}
 .has-sch [data-school]:empty{height:50px}
+[data-ping]:empty{height:111px;margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-sizing:border-box}
+@media (max-width:340px){[data-ping]:empty{height:161px}}
+@media (min-width:700px){[data-ping]:empty{height:62px}}
 [data-theme-switch]:empty{width:34px;height:34px}
 h1{font:700 40px/.95 var(--head);letter-spacing:-.045em;margin:0}
 h1 span{color:var(--br-b-t)}
@@ -213,6 +217,7 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
     <div class="tkrow"><button type="button" data-turkey-switch hidden></button></div>
     <!-- Your school (school.js fills it in; see README). Inside the header too, so the panels added under the header come after it. -->
     <div data-school></div>
+    <div data-ping></div> <!-- Check your ping (ping.js fills it in) -->
   </header>
   <div class="hold hold-news" aria-hidden="true"></div>
   <div class="tip" id="tip" hidden><span id="tipText"></span><button type="button" id="tipX" aria-label="Hide tip">×</button></div>
@@ -641,6 +646,7 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
   var ht=document.createElement('script');ht.src=B+'hot.js';document.body.appendChild(ht); // Hot right now (hot.js)
   // Your school (school.js): fills in the [data-school] box under the header.
   var sk=document.createElement('script');sk.src=B+'school.js';document.body.appendChild(sk);
+  var pg=document.createElement('script');pg.src=B+'ping.js';document.body.appendChild(pg); // Check your ping (ping.js): fills in the [data-ping] box
 
   // Links that leave the game (back to the main site, other pages) close the game instead of loading inside it.
   // The Daily Puzzles page (scope: the Back Room folder) may open its games in the frame; the Back Room page itself still closes it.

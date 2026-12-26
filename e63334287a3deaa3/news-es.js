@@ -7,6 +7,20 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Leaf Sweep: bend down and grab the leaves": "Leaf Sweep: agáchate y agarra las hojas",
+    "Leaf Sweep": "Leaf Sweep",
+    "You now bend down for the leaves: your hand comes down with its fingers spread, rakes up a clump, lifts it and pushes it into the sack.": "Ahora te agachas a por las hojas: la mano baja con los dedos abiertos, junta un puñado, lo levanta y lo mete en el saco.",
+    "Keep clicking and you stay down, raking up a bigger handful before it goes in.": "Sigue haciendo clic y te quedas agachado, juntando un puñado más grande antes de guardarlo.",
+    "The gloves have proper separate fingers.": "Los guantes tienen dedos separados de verdad.",
+    "Sky Duel pilots know the mountains": "Los pilotos de Sky Duel conocen las montañas",
+    "Hurt bots break off for a repair ring, and bots that run out of missiles or flares go and fetch more. Beat them to it!": "Los bots dañados se retiran a por un anillo de reparación, y los que se quedan sin misiles o bengalas van a por más. ¡Llega antes que ellos!",
+    "Hide behind a mountain or a cloud: bots can't shoot or lock on through a hill, and they aim worse through cloud.": "Escóndete tras una montaña o una nube: los bots no pueden disparar ni fijarte a través de una colina, y apuntan peor entre las nubes.",
+    "They climb over the peaks sooner and stop circling forever, so more dogfights end in the air.": "Suben antes para pasar las cumbres y dejan de dar vueltas sin fin, así que más combates terminan en el aire.",
+    "Sky Duel": "Sky Duel",
+    "Check your ping, and see it while you play": "Mide tu ping y míralo mientras juegas",
+    "Ping": "Ping",
+    "Press Check ping at the top of the Back Room to see how fast you reach our game server, and what the number means.": "Toca Medir ping arriba en el Back Room para ver qué tan rápido llegas a nuestro servidor de juegos y qué significa el número.",
+    "Switch on Show ping in games and it stays in a corner of the real-time online games while you play.": "Activa Mostrar ping en los juegos y queda en una esquina de los juegos en línea en tiempo real mientras juegas.",
     "Home page: the wind tunnel shapes go all the way to the top": "Página de inicio: las figuras del túnel de viento llegan hasta arriba",
     "On a computer you can now drag the satellite, the car and the chart past the name, right up to the top of the wind tunnel. They slide behind the words. Only the row of buttons still stops them.": "En un ordenador ya puedes arrastrar el satélite, el coche y la gráfica más allá del nombre, hasta la parte de arriba del túnel de viento. Pasan por detrás de las palabras. Solo la fila de botones los sigue frenando.",
     "Deepword: every big question is checked": "Deepword: ya están revisadas todas las preguntas grandes",

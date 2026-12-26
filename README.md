@@ -201,6 +201,7 @@ What each part of the site is, in the order it was written.
 - `e63334287a3deaa3/replay.js` [notes](_docs/site/replay.md): replay clips
 - `e63334287a3deaa3/flex.js` [notes](_docs/site/flex.md): the rank-up share card
 - `e63334287a3deaa3/netrelay.js` [notes](_docs/site/netrelay.md): the game relay for online games (with `colyseus.js` and `netrelay-config.js`)
+- `e63334287a3deaa3/ping.js` [notes](_docs/site/ping.md): Check your ping, and the ping label in online games
 - `e63334287a3deaa3/netsmooth.js` [notes](_docs/site/netsmooth.md): smooth movement for other players in the online games
 - `e63334287a3deaa3/soundback.js` [notes](_docs/site/soundback.md): game sound that comes back after a player leaves the app and returns
 - `e63334287a3deaa3/earlytap.js` [notes](_docs/site/earlytap.md): taps on a game's menu count while the game is still loading
