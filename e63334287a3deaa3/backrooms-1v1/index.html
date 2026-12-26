@@ -1286,6 +1286,7 @@ function tryBuild(s,owner,team,quiet,by){
   const pc=makePiece(s,owner===player?myBuildTeam():owner===opp?'bot':team);
   if(LK)LK.piece(pc,owner||remotes.get(by));   // the builder's build skin (locker.js); by: another player's uid
   clearBodies(pc);
+  if(!online&&owner===player)opp.heardBuild=true;
   if(!quiet)sfxBuild(owner===player?1:1/(1+camera.position.distanceTo(pc.obj.position)*.08));
   if(online&&owner===player)Net.send({type:'b',k:s.kind,x:s.x,z:s.z,L:s.L,o:s.o||'',dir:s.dir||0,r:roundNo()});
   return true;
@@ -1772,7 +1773,7 @@ function newRound(){
   practiceMap();if(roundNo()>1)shiftFx();roundT=0;
   spawn(player,soloCell(0));spawn(opp,soloCell(1));
   player.wi=0;setGun(player.model,0);opp.wi=0;setGun(opp.model,0);
-  Object.assign(opp,{seen:0,lastSeen:99,path:null,repath:0,buildCd:0,hurt:false,rampT:0,breakT:0,switchCd:0});
+  Object.assign(opp,{seen:0,lastSeen:99,path:null,repath:0,buildCd:0,hurt:false,rampT:0,breakT:0,switchCd:0,ai:null,heardShot:false,heardBuild:false});
   mode='combat';phase='countdown';phaseT=1.5;
   setScores();
   banner(TX('ROUND {n}',{n:roundNo()}),score.you+' – '+score.opp,1.4);
@@ -1890,6 +1891,7 @@ function playerShoot(){
     rays.push({o:mz.clone(),d:d2,max:L+.3});
   }
   const res=resolveShot(player,w,rays,0xfff6c8);
+  if(!online)opp.heardShot=true;
   sfxShot(w.id,1);
   if(online){
     const ev={type:'shot',w:player.wi,o:arr(mz).map(r2),e:res.ends.map(v=>arr(v).map(r2)),r:roundNo()};
@@ -2142,65 +2144,172 @@ function updatePlayer(dt){
 }
 
 /* ---------- practice bot ---------- */
+// The Entity knows only what a player in its place could: what is in front of it with a clear line (after its reaction
+// time), shots, building and running it can hear (a rough spot), and the direction a hit came from. The rules that
+// need nothing from the game are in this block, so tests/bots-check.js can run them on their own.
+// [BOT CHOICES
+const BB={
+  MEM:12,SHOT:45,BUILD:20,RUN:12,RUNV:5,LULL:20,WALLSHOT:4,HIT:2,LOW:60,FLEE:4,
+  TURN:{easy:4.5,normal:8,hard:12},   // how fast it turns, radians a second
+  // in front (120 degrees) or within 4 m, and a clear line
+  sees(o){return o.alive&&o.clear&&(o.d<4||o.cos>.5)},
+  // running means faster than walking while aiming (4.6 m/s), so an aiming approach is quiet
+  hears(o){if(o.shot&&o.d<BB.SHOT)return true;if(o.built&&o.d<BB.BUILD)return true;return o.speed>BB.RUNV&&o.d<BB.RUN},
+  // a sound places someone roughly: rougher the further off it was
+  rough(x,z,d,rnd){const e=Math.min(8,d*.15);return{x:x+(rnd()*2-1)*e,z:z+(rnd()*2-1)*e}},
+  // keep a new clue? A sighting always; a sound or hit does not overwrite a sighting from the last 1.5 s, and a sound
+  // close to the one already being followed is not a new one
+  take(m,n){if(!m||n.kind==='seen')return true;if(m.kind==='seen'&&n.t-m.t<1.5)return false;return m.done||n.kind==='felt'||n.t-m.t>1.5||Math.hypot(n.x-m.x,n.z-m.z)>8},
+  fresh(m,now){return!!m&&!m.done&&now-m.t<BB.MEM},
+  turn(yaw,want,rate,dt){let d=(want-yaw+Math.PI)%(Math.PI*2);if(d<0)d+=Math.PI*2;d-=Math.PI;const s=rate*dt;return yaw+Math.max(-s,Math.min(s,d))},
+  // what to do, most urgent first. hp: its own health and shield; theirs: what it believes the other has left, from the
+  // hits it has landed
+  choose(v){
+    if(v.fleeing)return'retreat';
+    if(!v.easy&&v.hp<BB.LOW&&v.hitAgo<BB.HIT&&v.hp<v.theirs&&v.fled<v.maxFlee&&v.cover)return'retreat';
+    if(!v.easy&&v.dry&&v.corner)return'cover';
+    if(v.noticed)return'fight';
+    if(v.mem)return v.mem.kind==='seen'?'search':'heard';
+    return'sweep';
+  },
+  lull(now,metAt){return now-metAt>BB.LULL}
+};
+// BOT CHOICES]
 function cellOf(p){return[clamp(Math.floor(p.x/4),0,N-1),clamp(Math.floor(p.z/4),0,N-1)]}
-function bfs(a,b){
+function bfs(a,b,avoid){
   if(a[0]===b[0]&&a[1]===b[1])return[];
   const prev=new Map(),q=[a],k=c=>c[0]*64+c[1];prev.set(k(a),null);
   while(q.length){const c=q.shift();const [x,z]=c;
     const nb=[];for(let i=0;i<4;i++)if(passV2(x,z,i))nb.push([x+DV[i][0],z+DV[i][1]]);
-    for(const n of nb){if(prev.has(k(n)))continue;prev.set(k(n),c);if(n[0]===b[0]&&n[1]===b[1]){const path=[n];let cur=c;while(cur&&!(cur[0]===a[0]&&cur[1]===a[1])){path.unshift(cur);cur=prev.get(k(cur))}return path}q.push(n)}
+    for(const n of nb){if(prev.has(k(n))||(avoid&&avoid.has(k(n))&&!(n[0]===b[0]&&n[1]===b[1])))continue;prev.set(k(n),c);if(n[0]===b[0]&&n[1]===b[1]){const path=[n];let cur=c;while(cur&&!(cur[0]===a[0]&&cur[1]===a[1])){path.unshift(cur);cur=prev.get(k(cur))}return path}q.push(n)}
   }
-  return null;
+  return avoid?bfs(a,b):null;   // no way round: the usual way
 }
 function dirFrom(ux,uz){return Math.abs(ux)>Math.abs(uz)?(ux>0?0:2):(uz>0?1:3)}
-function botShoot(target){
+// Cells within `steps` of the bot, nearest first
+function botCells(c,steps){
+  const seen=new Set([c[0]*64+c[1]]),out=[];let edge=[c];
+  for(let s=0;s<steps&&edge.length;s++){const next=[];for(const [x,z] of edge)for(let i=0;i<4;i++){if(!passV2(x,z,i))continue;const n=[x+DV[i][0],z+DV[i][1]],k=n[0]*64+n[1];if(seen.has(k))continue;seen.add(k);next.push(n);out.push(n)}edge=next}
+  return out;
+}
+// a cell close by that cannot be seen from the spot (where it last knew the other to be)
+function botCover(b,from,steps,far){
+  const eye=[from.x,from.y+1.7,from.z];let best=null,bd=1e9;
+  for(const [x,z] of botCells(cellOf(b.pos),steps)){
+    const cx=x*4+2,cz=z*4+2,dx=cx-eye[0],dy=b.pos.y+1.25-eye[1],dz=cz-eye[2],L=Math.hypot(dx,dy,dz)||1,near=Math.hypot(cx-b.pos.x,cz-b.pos.z);
+    if(near>far||near>=bd)continue;
+    const r=raycast(eye,[dx/L,dy/L,dz/L],L,b,false);if(r.hit&&r.t<L-.5){best={x:cx,y:b.pos.y,z:cz};bd=near}}
+  return best;
+}
+// the straight run between two points, as cells: the way it was just seen coming, to keep off when going back
+function botLane(a,z){const s=new Set(),n=Math.ceil(Math.hypot(z.x-a.x,z.z-a.z)/2);for(let i=1;i<n;i++){const c=cellOf({x:a.x+(z.x-a.x)*i/n,z:a.z+(z.z-a.z)*i/n});s.add(c[0]*64+c[1])}return s}
+// the next cell nobody has looked in this round, nearest first; all seen: start again
+function botSweep(ai,b){
+  for(const c of botCells(cellOf(b.pos),N*N))if(!ai.vis.has(c[0]*64+c[1]))return{x:c[0]*4+2,z:c[1]*4+2};
+  ai.vis.clear();return null;
+}
+// a new round: it knows where the other side starts, as any player does
+function botMind(){
+  const [cx,cz]=soloCell(0);
+  return{t:0,mem:{x:cx*4+2,y:0,z:cz*4+2,t:0,kind:'heard',done:false},hitAt:-99,metAt:0,dealt:0,fled:0,fleeTo:null,fleeUntil:-99,lane:null,goal:null,goalT:0,scanT:0,vis:new Set(),act:'',
+    n:{search:0,heard:0,cover:0,retreat:0,wallShot:0,sweep:0,lull:0}};
+}
+function botShoot(target,moving){
   const D=DIFF[diffKey],b=opp,w=WEAPONS[b.wi],mz=muzzleOf(b);
   const base=target.clone().sub(mz).normalize();
-  const ps=Math.hypot(player.vel.x,player.vel.z)/SPEED+(player.onGround?0:.5);
+  const ps=moving?Math.hypot(player.vel.x,player.vel.z)/SPEED+(player.onGround?0:.5):0;
   const aim=jitter(base,D.aim*(1+ps*.7));
   const rays=[];for(let i=0;i<w.pellets;i++)rays.push({o:mz.clone(),d:w.pellets>1?jitter(aim,w.hip*.9):aim,max:w.range});
+  const had=player.hp+player.shield;
   resolveShot(b,w,rays,0xff8a70);
+  if(b.ai){const hurtBy=had-player.hp-player.shield;if(hurtBy>0){b.ai.dealt+=hurtBy;b.ai.metAt=b.ai.t}}   // only what its own shot took off
   sfxShot(w.id,1/(1+camera.position.distanceTo(mz)*.06));
   b.ammo[b.wi]--;b.cd=w.rate*D.rate;
   if(b.ammo[b.wi]<=0)startReload(b);
 }
 function updateBot(dt){
-  const b=opp,p=player,D=DIFF[diffKey];
+  const b=opp,p=player,D=DIFF[diffKey],easy=diffKey==='easy';
   tickWeapon(b,dt);
   if(!b.alive)return;
   b.buildCd-=dt;b.repath-=dt;b.strafeT-=dt;b.switchCd-=dt;b.jumpCd-=dt;
-  const frozen=phase==='countdown';
-  const eye=b.pos.clone().add(new V3(0,1.7,0));
+  const ai=b.ai||(b.ai=botMind()),frozen=phase==='countdown';
+  const shot=b.heardShot,built=b.heardBuild,hurt=b.hurt;b.heardShot=b.heardBuild=b.hurt=false;
+  if(!frozen)ai.t+=dt;
+  const t=ai.t,eye=b.pos.clone().add(new V3(0,1.7,0));
   const chest=p.pos.clone().add(new V3(0,1.25,0));
   const toP=chest.clone().sub(eye),dist=toP.length(),dirP=toP.clone().divideScalar(dist||1);
+  // what it sees, hears and feels now. The other's position is used only through these
+  const hdT=Math.hypot(p.pos.x-b.pos.x,p.pos.z-b.pos.z)||1,cosT=(-Math.sin(b.yaw)*(p.pos.x-b.pos.x)-Math.cos(b.yaw)*(p.pos.z-b.pos.z))/hdT;
   let los=false;
-  if(p.alive){const r=raycast(arr(eye),arr(dirP),dist+1,b,true);los=!!(r.hit&&r.hit.kind==='ent')}
-  if(los){b.seen+=dt;b.lastSeen=0}else{b.seen=0;b.lastSeen+=dt}
-  if(b.switchCd<=0&&b.reloadT<=0){const want=dist<8.5?1:(dist>26&&diffKey!=='easy')?2:0;if(want!==b.wi){switchWeapon(b,want);b.switchCd=1.2}}
-  const hd=Math.hypot(p.pos.x-b.pos.x,p.pos.z-b.pos.z)||1,ux=(p.pos.x-b.pos.x)/hd,uz=(p.pos.z-b.pos.z)/hd;
-  let mx=0,mz=0;
+  if(p.alive&&!frozen&&BB.sees({alive:true,clear:true,d:dist,cos:cosT})){const r=raycast(arr(eye),arr(dirP),dist+1,b,true);los=BB.sees({alive:true,clear:!!(r.hit&&r.hit.kind==='ent'),d:dist,cos:cosT})}
+  // the moment someone comes into view it turns to that spot (not following them) while it takes them in
+  if(los){if(!b.seen)ai.glimpse={x:p.pos.x,y:p.pos.y,z:p.pos.z};b.seen+=dt;b.lastSeen=0}else{b.seen=0;b.lastSeen+=dt}
+  const noticed=los&&b.seen>D.react;
   if(!frozen&&p.alive){
-    if(los&&dist<22){
+    const clue=(kind,x,y,z)=>{const n={x,y,z,t,kind,done:false};if(BB.take(ai.mem,n)){ai.mem=n;ai.scanT=0}};
+    if(noticed){clue('seen',p.pos.x,p.pos.y,p.pos.z);ai.metAt=t}
+    else if(hurt){const a=yawTo(p.pos.x-b.pos.x,p.pos.z-b.pos.z)+(Math.random()-.5)*.3;   // the direction, not how far
+      clue('felt',clamp(b.pos.x-Math.sin(a)*12,2,W-2),b.pos.y,clamp(b.pos.z-Math.cos(a)*12,2,W-2))}
+    else if((shot||built||Math.hypot(p.vel.x,p.vel.z)>BB.RUNV)&&BB.hears({shot,built,speed:Math.hypot(p.vel.x,p.vel.z),d:hdT})){const s=BB.rough(p.pos.x,p.pos.z,hdT,Math.random);clue('heard',clamp(s.x,2,W-2),p.pos.y,clamp(s.z,2,W-2))}
+    if(hurt){ai.hitAt=t;ai.metAt=t}
+    if(BB.lull(t,ai.metAt)){const s=BB.rough(p.pos.x,p.pos.z,40,Math.random);ai.mem={x:clamp(s.x,2,W-2),y:p.pos.y,z:clamp(s.z,2,W-2),t,kind:'heard',done:false};ai.metAt=t;ai.scanT=0;ai.n.lull++}   // nobody has met in a while: it "hears" them
+  }
+  const mem=BB.fresh(ai.mem,t)?ai.mem:null;
+  // where it believes the other is: where it sees them, else the last clue
+  const spot=noticed?p.pos:los?ai.glimpse:mem;
+  const hd=spot?Math.hypot(spot.x-b.pos.x,spot.z-b.pos.z)||1:1,ux=spot?(spot.x-b.pos.x)/hd:0,uz=spot?(spot.z-b.pos.z)/hd:0;
+  const cell=cellOf(b.pos);ai.vis.add(cell[0]*64+cell[1]);
+  {const d=dirFrom(-Math.sin(b.yaw),-Math.cos(b.yaw));let [x,z]=cell;for(let i=0;i<3&&passV2(x,z,d);i++){x+=DV[d][0];z+=DV[d][1];ai.vis.add(x*64+z)}}
+  let mx=0,mz=0,act='',look=null;
+  if(!frozen&&p.alive){
+    const dry=b.ammo[b.wi]<=0||b.reloadT>0,hp=b.hp+b.shield,fleeing=t<ai.fleeUntil;
+    const low=!easy&&hp<BB.LOW&&spot&&!fleeing&&t-ai.hitAt<BB.HIT;
+    const cover=low?botCover(b,spot,3,13):null,corner=!easy&&dry&&spot&&!fleeing?botCover(b,spot,1,5):null;
+    act=BB.choose({easy,hp,theirs:150-ai.dealt,hitAgo:t-ai.hitAt,fleeing,fled:ai.fled,maxFlee:diffKey==='hard'?2:1,cover,corner,dry,noticed:los,mem});
+    // empty with no corner to step behind: Hard pulls out another loaded gun
+    if(diffKey==='hard'&&dry&&act==='fight'&&b.switchCd<=0){const g=[0,1,2].find(i=>i!==b.wi&&b.ammo[i]>0);if(g!==undefined){switchWeapon(b,g);b.switchCd=1.2}}
+    else if(b.switchCd<=0&&b.reloadT<=0){const want=!spot?0:hd<8.5?1:(hd>26&&!easy)?2:0;if(want!==b.wi){switchWeapon(b,want);b.switchCd=1.2}}
+    const walk=(to,avoid)=>{   // towards a place; false once there (or if there is no way)
+      if(!ai.goal||Math.hypot(ai.goal.x-to.x,ai.goal.z-to.z)>2){ai.goal={x:to.x,z:to.z};ai.goalT=t;b.repath=0}
+      if(t-ai.goalT>15)return false;
+      const g=cellOf(to);if(b.repath<=0){b.path=bfs(cellOf(b.pos),g,avoid);b.repath=.5}
+      if(!b.path)return false;
+      if(b.path.length){const [cx,cz]=b.path[0];const dx=cx*4+2-b.pos.x,dz=cz*4+2-b.pos.z,dd=Math.hypot(dx,dz);if(dd<.8)b.path.shift();if(dd>.05){mx=dx/dd;mz=dz/dd}return true}
+      const dx=to.x-b.pos.x,dz=to.z-b.pos.z,dd=Math.hypot(dx,dz);if(dd<1.2)return false;mx=dx/dd;mz=dz/dd;return true};
+    if(act==='retreat'){
+      if(!fleeing){ai.fled++;ai.n.retreat++;ai.fleeTo=cover;ai.fleeUntil=t+BB.FLEE;ai.lane=botLane(b.pos,spot);b.repath=0;
+        const [cx,cz]=cell,L=Math.max(0,Math.floor((b.pos.y+.4)/4));
+        if(b.buildCd<=0&&Math.random()<D.build&&tryBuild(wallSpec(cx,cz,dirFrom(ux,uz),L),b))b.buildCd=.45}
+      if(!walk(ai.fleeTo)){if(b.reloadT<=0)startReload(b);if(noticed||b.reloadT<=0)ai.fleeUntil=t}   // there: reload and go back
+      else if(noticed&&hd<6)ai.fleeUntil=t;                                                          // cornered: fight
+    }else if(act==='cover'){if(ai.act!=='cover')ai.n.cover++;startReload(b);walk(corner)}
+    else if(act==='fight'&&hd<22){
       const want=b.wi===1?3.5:b.wi===2?18:10;
-      const radial=dist>want+2?1:dist<want-2?-.6:0;
+      const radial=hd>want+2?1:hd<want-2?-.6:0;
       if(b.strafeT<=0||b.blocked){b.strafeDir=Math.random()<.5?-1:1;b.strafeT=.5+Math.random()*1.2}
-      mx=ux*radial-uz*b.strafeDir*.85;mz=uz*radial+ux*b.strafeDir*.85;
+      mx=ux*radial-uz*b.strafeDir*.85;mz=uz*radial+ux*b.strafeDir*.85;ai.goal=null;ai.lane=null;
       if(b.onGround&&b.jumpCd<=0&&Math.random()<dt*1.1){b.vel.y=JUMP;b.jumpCd=.6}
+    }else if(act==='fight'){walk(spot)}
+    else if(mem){
+      if(ai.act!==act)ai.n[act]++;
+      if(ai.scanT>0||!walk(mem,ai.lane)){   // there, and nobody: look both ways before moving on
+        ai.scanT+=dt;ai.lane=null;look=yawTo(ux,uz)+Math.sin(ai.scanT*4)*1.8;mx=mz=0;if(ai.scanT>1.4){mem.done=true;ai.scanT=0}}
     }else{
-      if(b.repath<=0){b.path=bfs(cellOf(b.pos),cellOf(p.pos));b.repath=.5}
-      if(b.path&&b.path.length){const [cx,cz]=b.path[0];const dx=cx*4+2-b.pos.x,dz=cz*4+2-b.pos.z,dd=Math.hypot(dx,dz);if(dd<.8)b.path.shift();else{mx=dx/dd;mz=dz/dd}}
-      else{mx=ux;mz=uz}
+      if(ai.act!=='sweep')ai.n.sweep++;
+      let g=ai.sweep;if(!g||ai.vis.has(cellOf(g)[0]*64+cellOf(g)[1]))g=ai.sweep=botSweep(ai,b);
+      if(g&&!walk(g)){ai.vis.add(cellOf(g)[0]*64+cellOf(g)[1]);ai.sweep=null}
     }
-    if(p.pos.y>b.pos.y+2.4&&hd<14&&b.buildCd<=0&&Math.random()<D.build*dt*4){
+    if(spot&&spot.y>b.pos.y+2.4&&hd<14&&b.buildCd<=0&&Math.random()<D.build*dt*4){
       const dir=dirFrom(ux,uz);
       const s={kind:'ramp',x:Math.floor((b.pos.x+DV[dir][0]*2.4)/4),z:Math.floor((b.pos.z+DV[dir][1]*2.4)/4),L:Math.round(b.pos.y/4),dir};
       if(tryBuild(s,b)){b.buildCd=.55;b.rampT=.9;b.rampDir=dir}
     }
-    if(b.hurt){b.hurt=false;
+    if(hurt&&spot&&act!=='retreat'){
       if(b.buildCd<=0&&Math.random()<D.build){const [cx,cz]=cellOf(b.pos);const L=Math.max(0,Math.floor((b.pos.y+.4)/4));const dir=dirFrom(ux,uz);
         if(tryBuild(wallSpec(cx,cz,dir,L),b)){b.buildCd=.45;if(diffKey==='hard'&&Math.random()<.5)tryBuild({kind:'ramp',x:cx,z:cz,L,dir},b)}}}
     if(b.rampT>0){b.rampT-=dt;mx=DV[b.rampDir][0];mz=DV[b.rampDir][1]}
   }
+  ai.act=act;
   const ml=Math.hypot(mx,mz);if(ml>1){mx/=ml;mz/=ml}
   const spd=SPEED*D.speed,k=Math.min(1,(b.onGround?12:3)*dt);
   b.vel.x+=(mx*spd-b.vel.x)*k;b.vel.z+=(mz*spd-b.vel.z)*k;
@@ -2208,10 +2317,13 @@ function updateBot(dt){
   b.stuckClock+=dt;
   if(b.stuckClock>.7){if(ml>.3&&b.pos.distanceTo(b.stuckPos)<.5){b.breakT=1.2;if(b.onGround)b.vel.y=JUMP;b.repath=0}b.stuckClock=0;b.stuckPos.copy(b.pos)}
   b.breakT-=dt;
-  let aimT=null;
+  let aimT=null,atThem=false;
   if(!frozen&&p.alive){
-    if(los&&b.seen>D.react)aimT=Math.random()<D.head?p.pos.clone().add(new V3(0,1.78,0)):chest;
-    else if(!los&&b.lastSeen<4&&dist<30&&diffKey!=='easy'){const r=raycast(arr(eye),arr(dirP),dist,b,true);if(r.hit&&r.hit.kind==='piece'&&r.t<28)aimT=eye.clone().addScaledVector(dirP,r.t)}
+    if(noticed&&(act!=='retreat'||hd<6||t>=ai.fleeUntil)){aimT=Math.random()<D.head?p.pos.clone().add(new V3(0,1.78,0)):chest;atThem=true}
+    // a build it saw them go behind: shoot at where it last saw them, not where they are now
+    else if(!los&&mem&&mem.kind==='seen'&&t-mem.t<BB.WALLSHOT&&!easy&&hd<30){const v=new V3(mem.x,mem.y+1.25,mem.z).sub(eye),L=v.length();v.divideScalar(L||1);
+      const r=raycast(arr(eye),arr(v),L,b,false);if(r.hit&&r.hit.kind==='piece'&&r.t<28){aimT=eye.clone().addScaledVector(v,r.t);if(!ai.wall)ai.n.wallShot++}}
+    ai.wall=!!aimT&&!atThem;
     if(!aimT&&b.breakT>0&&ml>.3){const fd=new V3(mx,0,mz).normalize();const o=eye.clone().add(new V3(0,-.4,0));const r=raycast(arr(o),arr(fd),3,b,false);if(r.hit&&r.hit.kind==='piece')aimT=o.addScaledVector(fd,r.t)
       // nothing straight ahead at chest height, but a build stopped it (the sill of a window, the side of a doorway, a
       // low hole): aim at the nearest part of the piece it walked into
@@ -2219,9 +2331,18 @@ function updateBot(dt){
         for(const k of b.bump.boxes){q.set(clamp(c.x,k.min[0],k.max[0]),clamp(c.y,k.min[1],k.max[1]),clamp(c.z,k.min[2],k.max[2]));const dq=q.distanceTo(c);if(dq<bd){bd=dq;aimT=q.clone()}}
         for(const k of b.bump.rps){q.set(clamp(c.x,k.ax0,k.ax1),0,clamp(c.z,k.az0,k.az1));q.y=rampH(k,q.x,q.z)-.1;const dq=q.distanceTo(c);if(dq<bd){bd=dq;aimT=q.clone()}}}}
   }
-  if(aimT){const dx=aimT.x-b.pos.x,dz=aimT.z-b.pos.z;b.yaw=yawTo(dx,dz);b.pitch=Math.atan2(aimT.y-(b.pos.y+1.38),Math.hypot(dx,dz))}
-  else if(ml>.2){b.yaw=yawTo(mx,mz);b.pitch*=.9}
-  if(aimT&&b.cd<=0&&b.reloadT<=0&&b.switchT<=0){if(b.ammo[b.wi]>0)botShoot(aimT);else startReload(b)}
+  // turning takes time; it fires only once it is facing what it shoots at
+  let want=null,pitch=null;
+  if(aimT){const dx=aimT.x-b.pos.x,dz=aimT.z-b.pos.z;want=yawTo(dx,dz);pitch=Math.atan2(aimT.y-(b.pos.y+1.38),Math.hypot(dx,dz))}
+  else if(los)want=yawTo(ux,uz);
+  else if(look!==null)want=look;
+  else if(spot&&t-ai.hitAt<1.2)want=yawTo(ux,uz);
+  else if(ml>.2){want=yawTo(mx,mz);
+    // at a corner or a junction, a look down each side
+    if(act!=='fight'){const d=dirFrom(mx,mz),c=cellOf(b.pos);if(passV2(c[0],c[1],(d+1)%4)||passV2(c[0],c[1],(d+3)%4))want+=Math.sin(t*5)*1.2}}
+  if(want!==null)b.yaw=BB.turn(b.yaw,want,BB.TURN[diffKey],dt);
+  if(pitch!==null)b.pitch=pitch;else if(ml>.2)b.pitch*=.9;
+  if(aimT&&Math.abs(wrapAng(want-b.yaw))<.2&&b.cd<=0&&b.reloadT<=0&&b.switchT<=0){if(b.ammo[b.wi]>0)botShoot(aimT,atThem);else startReload(b)}
 }
 
 /* ---------- online team play ---------- */
