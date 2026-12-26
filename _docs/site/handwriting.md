@@ -38,6 +38,7 @@ The two must agree.
   and fills that box in. It is a first draft for them to correct, then "Match again" uses `align`.
 - `b.e` on a letter is how unsure the reader is. Above `SURE` (`doubt` in `app.js`) it shows in red and is **not saved** unless the visitor fixes
   it: a letter that is missing is better than a wrong one. The bar is stricter while nobody has checked the words.
+- The letter being asked about has a yellow box around it, in the close-up beside "This letter is" and on the photo (`view`).
 - It was trained on UJI Pen Characters v2 (UCI Machine Learning Repository, CC BY 4.0), EMNIST letters (from NIST Special Database 19, public
   domain) and handwriting typefaces with open licences, drawn in many pens, sizes, tilts and blurs. The credit is in `reader-data.js` too. Don't
   add data that is for research only (IAM is).
