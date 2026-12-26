@@ -107,6 +107,13 @@ const tests = [
   ['signed out: the page asks for the Google sign-in and has no Buy or Pay button', async () => {
     const { id } = await lamp(), page = await computer('', '#item/' + id);
     await sees(page, 'Sign in to buy this or make an offer'); assert.equal(await page.locator('[data-act="buy"],[data-act="pay"]').count(), 0);
+  }],
+  ['a slow answer from before the sign-in never hides what was paid for', async () => {
+    const { id, offer } = await agreed(); await call('pay', BUYER, { offer, back: PAGE }); await pay(last()).send();
+    const page = await computer(BUYER, '#deals'); await page.waitForSelector('a.deal'); let slow = 0;
+    await page.route(u => u.pathname.endsWith('/market/listing'), async r => { if (!r.request().headers().authorization) { slow++; await new Promise(d => setTimeout(d, 700)); } await r.fallback(); });
+    await page.goto(PAGE + '#item/' + id); await page.reload(); await sees(page, 'text 555'); await page.waitForTimeout(1200);
+    assert.equal(slow, 1, 'the page asked once before the sign-in'); assert.match(await words(page), /text 555/);
   }]
 ];
 const want = process.argv.slice(2).join(' '); let bad = 0;
