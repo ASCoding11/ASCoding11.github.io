@@ -120,6 +120,12 @@ why) before changing it.
 - **Fights are fair** (December 2026): a handful of chalk counts as one blow, somebody who has been thrown is not hit
   again until half a second after they can move, foes far away come back faster the farther they are, and a foe out of
   the picture has an arrow. When nobody is near, the nearest one left is marked with its distance (`foes` in `js/hud.js`).
+- **Walls count for the Tally too** (December 2026; `look`, `route`, `follow` in `js/foe.js`): five times a second a foe who is
+  coming at you checks whether he can see you. If not, he finds the shortest way to somewhere he can (round a corner, level
+  with you, or up over the roofs) and goes there. He starts no blow until he sees you, and a palm, a stamp or the pulling line
+  never reaches you through a wall. The one exception: close by, with no way round for 2.5 seconds, he may stamp his way
+  through the wall, which breaks it. They used to lean on the far side of a building and hit you through it. Chapter 3's
+  and 5's scripted people (`ai`, `quiet`) are left out.
 - **Speed** (December 2026; `tests/speed.js`): every shader is made while a chapter loads. Whatever a chapter makes
   later (a foe, a sign, a ring) puts a tiny one of its own in `R.early`, or the game freezes for a moment when it first
   appears (on a computer its shadow has a shader too: that is made with it). The ground, the sea and the sky are drawn last (`renderOrder` 4, 5, 6; the stars in chapter 4 are 7), so only
