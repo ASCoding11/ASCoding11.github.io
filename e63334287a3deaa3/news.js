@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.234.2', title: 'Leaf Sweep: bend down and grab the leaves', kind: 'fix',
+     tags: ['Leaf Sweep'], items: [
+      'You now bend down for the leaves: your hand comes down with its fingers spread, rakes up a clump, lifts it and pushes it into the sack.',
+      'Keep clicking and you stay down, raking up a bigger handful before it goes in.',
+      'The gloves have proper separate fingers.']},
     {date: '2026-12-25', version: '2.234.1', title: 'Sky Duel pilots know the mountains', kind: 'fix',
      tags: ['Sky Duel'], items: [
       'Hurt bots break off for a repair ring, and bots that run out of missiles or flares go and fetch more. Beat them to it!',

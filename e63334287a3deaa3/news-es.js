@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Leaf Sweep: bend down and grab the leaves": "Leaf Sweep: agáchate y agarra las hojas",
+    "Leaf Sweep": "Leaf Sweep",
+    "You now bend down for the leaves: your hand comes down with its fingers spread, rakes up a clump, lifts it and pushes it into the sack.": "Ahora te agachas a por las hojas: la mano baja con los dedos abiertos, junta un puñado, lo levanta y lo mete en el saco.",
+    "Keep clicking and you stay down, raking up a bigger handful before it goes in.": "Sigue haciendo clic y te quedas agachado, juntando un puñado más grande antes de guardarlo.",
+    "The gloves have proper separate fingers.": "Los guantes tienen dedos separados de verdad.",
     "Sky Duel pilots know the mountains": "Los pilotos de Sky Duel conocen las montañas",
     "Hurt bots break off for a repair ring, and bots that run out of missiles or flares go and fetch more. Beat them to it!": "Los bots dañados se retiran a por un anillo de reparación, y los que se quedan sin misiles o bengalas van a por más. ¡Llega antes que ellos!",
     "Hide behind a mountain or a cloud: bots can't shoot or lock on through a hill, and they aim worse through cloud.": "Escóndete tras una montaña o una nube: los bots no pueden disparar ni fijarte a través de una colina, y apuntan peor entre las nubes.",
