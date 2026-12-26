@@ -139,6 +139,15 @@
     if (d.w > 0) { d.p[0] /= d.w; d.p[1] /= d.w; d.p[2] /= d.w; }
     d.w = 1; return d;
   };
+  // q turned toward f by u, round the same side every time: `was` keeps last frame's q and f. three's own slerp takes the
+  // shortest way afresh each call, so when one of them moves and they come half a turn apart, it swaps side and the limb jumps
+  A.toward = function (q, f, u, was) {
+    if (was.q ? q.dot(was.q) < 0 : q.dot(f) < 0) q.set(-q.x, -q.y, -q.z, -q.w);
+    if (was.q) { if (f.dot(was.f) < 0) f.set(-f.x, -f.y, -f.z, -f.w); was.q.copy(q); was.f.copy(f); } else { was.q = q.clone(); was.f = f.clone(); }
+    var d = q.dot(f); if (Math.abs(d) > 0.9995) return q.slerp(f, u);
+    var th = Math.acos(d), s = Math.sin(th), a = Math.sin((1 - u) * th) / s, b = Math.sin(u * th) / s;
+    return q.set(q.x * a + f.x * b, q.y * a + f.y * b, q.z * a + f.z * b, q.w * a + f.w * b);
+  };
   // dst moves toward src by w (per joint times mask[j] when given; the hips by w times mask of the pelvis)
   A.mix = function (d, s, w, mask) {
     if (w <= 0) return d;

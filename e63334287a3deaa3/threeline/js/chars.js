@@ -555,7 +555,7 @@
     var clip = _gf.y > 0 ? 'getUpB' : 'getUpF', lie = A.clips[clip].lie;
     var yaw = Math.atan2(_gc.x, _gc.z) - lie[0], c = Math.cos(yaw), s = Math.sin(yaw), x = lie[1] * this.sc, z = lie[2] * this.sc;
     this._getUp = clip;
-    this._blendFrom = snap; this._blendT = this._blendMax = 0.5;
+    this._blendFrom = snap; this._blendWas = {}; this._blendT = this._blendMax = 0.5;
     this.fulls = []; this.moves = []; this._lk = null;
     return { yaw: yaw, x: _gp.x - (x * c + z * s), z: _gp.z - (-x * s + z * c) };
   };
@@ -968,13 +968,13 @@
   // out of a ragdoll: from the pose it was left in, into the get-up
   var _rbq = new T.Quaternion(), _rbp = new T.Vector3();
   AP._ragBlend = function (dt) {
-    this._blendT -= dt; var bu = M.smooth(Math.max(0, this._blendT / this._blendMax)), b = this.bones;
-    for (var k in this._blendFrom) { var bb = b[k]; if (bb && k !== 'pelvis') bb.quaternion.slerp(this._blendFrom[k], bu); }
+    this._blendT -= dt; var bu = M.smooth(Math.max(0, this._blendT / this._blendMax)), b = this.bones, was = this._blendWas;
+    for (var k in this._blendFrom) { var bb = b[k]; if (bb && k !== 'pelvis') A.toward(bb.quaternion, this._blendFrom[k], bu, was[k] || (was[k] = {})); }
     var pb = b.pelvis;
     if (this._blendPelW) {
       pb.parent.updateWorldMatrix(true, false);
       _rbp.copy(this._blendPelW); pb.parent.worldToLocal(_rbp); pb.position.lerp(_rbp, bu);
-      pb.parent.getWorldQuaternion(_rbq).invert().multiply(this._blendPelQ); pb.quaternion.slerp(_rbq, bu);
+      pb.parent.getWorldQuaternion(_rbq).invert().multiply(this._blendPelQ); A.toward(pb.quaternion, _rbq, bu, was.pelvis || (was.pelvis = {}));
     }
     if (this._blendT <= 0) { this._blendFrom = null; this._blendPelW = null; }
   };
