@@ -180,7 +180,7 @@ Plain scripts and one canvas: no three.js, no downloads, about 90 KB as sent, so
   so what you see is what is scored: **change an outline in both or neither**. Bots are here too (`think`).
 - `show.js` (`SQShow`): a whole show: cards, rounds, scores, prizes, jobs, and packing a show or a photo into text. Pie Fight, Beach Ball, One Scarf, Ducks in a Row, Biggest Fan, Ah-Choo!, See-Saw, Wedding Crush, Panorama and Bad Photographer each have a prize of their own (`AW`), counted in `awards`; a new kind needs one there too.
 - `words.js` (`SQWords`): captions, tags, what the photographer says. A caption is picked by what is in the photo.
-- `draw.js` (`SQDraw`): everything drawn. A photo is only numbers, and each phone develops it itself with `photo()`.
+- `draw.js` (`SQDraw`): everything drawn. A photo is only numbers, and each phone develops it itself with `photo()`. Every round has its own place, in `SETS`: a painting carried on across the whole wall by `spread()` (`sky` its colours, `how` it repeats, `hi` the band along the top), or one of the four plain walls in `walls()` (`wall`, `top`, and `bare` for no lamps). `roomFor()` paints a room once, as wide as the screen needs, and keeps the last four; `around()` gives the colours above and below it.
 - `move.js` (`SQMove`): the loose parts: hands, feet and hats. Looks only, never read by the rules. Hands are weights on
   springs, feet stand still until the body has moved on and then step (on ice they slide), a hat hangs in the air when the
   head drops away. `tick()` is for a live picture. `still()` works the same out for a photo from the photo's numbers
