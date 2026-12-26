@@ -291,7 +291,7 @@ Playing cards
 Pool table
 Beer
 Whiskey
-Tea
+Tea|Cup of tea|cups of tea
 Water bottles
 Dum Dums
 Stickers
@@ -632,3 +632,13 @@ Tool organizer
 Brush cleaner
 Comb cleaner
 Disinfecting jar
+Shaving foam
+Till
+Hair products|products
+Sofa
+Brush|hairbrush
+Sink|basin
+Cape|gown
+Curling iron|curling tongs|tongs
+Red, white and blue pole|barbers pole
+Reception desk|Reception

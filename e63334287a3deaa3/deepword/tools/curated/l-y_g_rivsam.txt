@@ -35,3 +35,7 @@ Bio Bio
 Madre de Dios
 Casiquiare
 Rio Beni
+
+[add]
+Rio de la Plata|plata
+Amazon|amazonas

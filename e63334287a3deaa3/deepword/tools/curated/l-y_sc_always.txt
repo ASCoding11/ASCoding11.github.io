@@ -45,3 +45,11 @@ New York City
 electrons
 Milky Way
 tide
+
+[add]
+Children|kids
+ocean|sea
+atoms|particles
+International Space Station|space station
+blood cells|cells
+windmill|wind turbine

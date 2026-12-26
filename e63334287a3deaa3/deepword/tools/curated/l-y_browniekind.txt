@@ -700,7 +700,7 @@ maple cream fudge
 burnt sugar fudge
 coconut ice
 coconut ice fudge
-rum raisin fudge
+rum raisin fudge|Rum and raisin fudge
 whiskey fudge
 Jack Daniel's fudge
 champagne fudge
@@ -760,3 +760,16 @@ Devon fudge
 Isle of Man fudge
 See's fudge
 Murdick's fudge
+Shortbread
+Bakewell slice
+White chocolate brownie
+Triple chocolate brownie
+Date slice|date slices
+Fig roll|fig rolls
+Crumble bar
+Mint slice
+Chocolate concrete
+Chocolate chip bar
+millionaire's shortbread|caramel shortcake
+rice krispies treat|rice crispy cake|rice krispie cake
+granola bar|cereal bar

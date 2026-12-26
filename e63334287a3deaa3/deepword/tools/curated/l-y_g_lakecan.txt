@@ -33,3 +33,10 @@ Spotted Lake
 Lake Minnewanka
 Garibaldi Lake
 Lake Melville
+
+[add]
+Bow Lake
+Peyto Lake|peyto
+Lake Nipigon|nipigon
+Lake Memphremagog|memphremagog
+Lake Minnewanka|minnewanka

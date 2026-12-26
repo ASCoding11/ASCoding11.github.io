@@ -35,6 +35,10 @@ caramels
 cinnamon rolls
 peppermint
 --- 30
+mince pies
+christmas pudding
+chocolate coins
+Quality Street
 
 [gem]
 linzer cookies
@@ -107,7 +111,7 @@ Mandelmusslor
 Polkagris
 Quality Street
 Celebrations
-Cadbury Roses
+Cadbury Roses|roses
 Heroes
 Matchmakers
 After Eight
@@ -242,6 +246,16 @@ Christmas popcorn
 Chex mix
 Candied popcorn
 Sugar cookie fudge
+Sugar mice|sugar mouse
+Dates
+Figs
+Nuts
+Satsuma|satsumas
+Rocky road
+Mint chocolates|mint chocolate
+Humbugs|humbug
+snowman cookies|snowman biscuit
+advent calendar chocolate|advent chocolate
 
 [drop]
 christmas food

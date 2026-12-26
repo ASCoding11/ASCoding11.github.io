@@ -50,3 +50,14 @@ Setlist
 Roadie
 Opening act
 Encore
+
+[add]
+Barriers|barrier
+Bar
+Toilets
+Queue|queues
+Foam fingers|foam finger
+People|audience
+Backup singers|backing singers
+Opening act|support act
+Soundboard|sound desk|mixing desk

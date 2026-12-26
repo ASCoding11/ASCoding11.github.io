@@ -644,3 +644,6 @@ Rose hip jam
 Rose hip soup|nyponsoppa
 Elderflower water
 Flower milk
+elderflower|elder
+chive blossoms|Chive flowers|chive flower|chive blossom
+izote|yucca

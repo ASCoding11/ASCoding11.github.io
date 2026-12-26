@@ -119,7 +119,7 @@ Corkscrew rush
 Soft rush
 Horsetail rush|scouring rush
 Equisetum
-Water mint
+Water mint|mint
 Marsh cinquefoil
 Bog bean|buckbean
 Marsh St. John's wort
@@ -463,3 +463,8 @@ Liverwort
 Water moss|fontinalis
 Willow moss
 Brook moss
+water forget-me-not|forget me not
+lily pad|lily
+cattail|reed mace|reedmace
+iris|yellow flag
+sphagnum moss|sphagnum

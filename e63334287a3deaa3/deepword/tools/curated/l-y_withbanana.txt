@@ -319,7 +319,7 @@ Frozen banana bites
 Banana sushi rolls
 Banana splits on a stick
 Banana kebabs
-Grilled bananas
+Grilled bananas|barbecued banana|bbq banana
 Baked bananas
 Roasted plantains
 Grilled plantains
@@ -655,3 +655,10 @@ Coconut banana bars
 Oat banana bars
 Date banana bars
 Pecan banana bars
+Banana on toast
+Banana crumble
+Banana Angel Delight
+Banana Nesquik
+banana bread|nana bread
+banana custard|Banana and custard
+banana milkshake|milkshake

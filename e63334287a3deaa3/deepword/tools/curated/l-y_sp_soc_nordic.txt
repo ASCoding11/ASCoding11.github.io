@@ -58,3 +58,10 @@ imre markos
 abiola dauda
 romario
 godsway donyoh
+
+[add]
+Nicklas Bendtner|bendtner
+Daniel Agger|agger
+Thomas Gravesen|gravesen
+Gylfi Sigurðsson|sigurdsson
+Tore André Flo|flo

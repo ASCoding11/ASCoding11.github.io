@@ -35,6 +35,10 @@ HSBC
 Regions
 Blue Cross Blue Shield
 --- 30
+Barclays
+Lloyds
+NatWest
+Halifax
 
 [lure]
 AAA
@@ -54,3 +58,24 @@ Mutual of Omaha
 Citizens Bank
 Huntington
 SunTrust
+
+[add]
+TSB
+First Direct
+Direct Line
+Admiral
+Legal and General|legal & general
+Churchill
+More Than
+Hastings|hastings direct
+LV|liverpool victoria
+Saga
+Esure
+Sheilas' Wheels|sheilas wheels
+Bupa
+Vitality
+Post Office
+Maestro
+Coutts
+M&S Bank|m and s bank|marks and spencer bank
+The Co-operative Bank|co op bank|coop bank|co-op

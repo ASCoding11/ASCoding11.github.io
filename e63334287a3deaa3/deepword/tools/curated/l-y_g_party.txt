@@ -35,6 +35,8 @@ Stardew Valley
 Brawl Stars
 Terraria
 --- 30
+Call of Duty
+Grand Theft Auto
 
 [gem]
 Heads Up!
@@ -43,3 +45,30 @@ Moving Out
 Snipperclips
 Castle Crashers
 Bomberman
+
+[add]
+Call of Duty|cod
+Overwatch
+Valorant
+Grand Theft Auto|gta
+GTA Online
+Pokémon
+Left 4 Dead
+Halo
+Destiny
+Rust
+Ark|ark survival
+Human Fall Flat
+Pico Park
+Rainbow Six
+PUBG
+Counter-Strike|csgo|counter strike
+Diablo
+Borderlands
+Monster Hunter
+Helldivers|helldivers 2
+Kahoot!
+FIFA|ea fc|fc 25
+Team Sonic Racing|sonic racing
+Dota 2|dota
+Monopoly Plus|monopoly

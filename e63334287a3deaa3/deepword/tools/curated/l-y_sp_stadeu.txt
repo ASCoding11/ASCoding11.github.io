@@ -39,3 +39,19 @@ Friends Arena
 Ullevi
 Ernst-Happel-Stadion
 Stadion Galgenwaard
+
+[add]
+Stade Louis II|stade louis ii
+Diego Maradona Stadium|san paolo
+Estádio do Dragão|dragao
+Luzhniki Stadium|luzhniki
+Atatürk Olympic Stadium|ataturk
+Ullevaal Stadion|ullevaal
+Ernst-Happel-Stadion|ernst happel
+Olympiastadion|berlin olympic stadium
+Ramón Sánchez Pizjuán Stadium|sanchez pizjuan
+Estadio Benito Villamarín|benito villamarin
+Anoeta Stadium|anoeta
+Stadio Artemio Franchi|franchi|artemio franchi
+Stadio Luigi Ferraris|marassi
+Stadio Marcantonio Bentegodi|bentegodi

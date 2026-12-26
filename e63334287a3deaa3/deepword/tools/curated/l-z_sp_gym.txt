@@ -259,7 +259,7 @@ Aerial silks|silks|aerial silk
 Climbing rope|rope|ropes
 Spotting belt|harness|spotting harness|spotter belt
 Spotting block|spotting blocks|coach's block
-Grips|grip|hand grips|gymnastics grips|dowel grips|leather grips
+Grips|grip|hand grips|gymnastics grips|dowel grips|leather grips|hand guards
 Wrist guards|wrist guard|wrist supports|wrist wraps|wrist support
 Rosin|rosin box|resin
 Tape|athletic tape|kt tape|kinesiology tape
@@ -326,3 +326,4 @@ Suit|tuxedo|tailcoat
 Swing dance shoes|salsa shoes|latin shoes
 Shoe polish|shoe glue|jet glue
 Dance dance revolution mat|dance pad|dance game
+Uneven bars|asymmetric bars

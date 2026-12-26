@@ -169,7 +169,7 @@ Tang
 Crystal Light
 Nuun
 Gatorade powder
-UHT milk|boxed milk
+UHT milk|boxed milk|Long-life milk|long life milk
 Soy milk
 Gallon jugs of water
 Distilled water
@@ -285,3 +285,17 @@ Yogurt
 Cottage cheese
 Hummus
 Guacamole
+Burgers
+Squash
+Sweets
+Energy bars|energy bar
+Flapjacks|flapjack
+Spaghetti hoops
+Sweetcorn|corn
+Biscuits|biscuit
+canned food|tinned food|tins
+oatmeal|porridge
+ramen|pot noodle|pot noodles
+chips|crisps
+granola bars|cereal bars
+fruit|tinned fruit

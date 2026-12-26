@@ -433,7 +433,7 @@ Pipelayer
 Patternmaker
 Paver
 Paving contractor
-Pest controller|pest control technician
+Pest controller|pest control technician|pest control
 Pool technician
 Postmaster
 Postal worker|postal clerk
@@ -641,7 +641,7 @@ Diesel mechanic
 Digital marketer
 Diver|commercial diver
 Dockmaster
-Draftsman
+Draftsman|draughtsman
 Drama teacher
 Dresser
 Drill instructor|drill sergeant
@@ -2964,6 +2964,9 @@ Rocket scientist
 police officer|copper
 electrician|sparky
 carpenter|chippy
+Docker
+personal assistant|pa
+Beauty therapist
 
 [drop]
 # Not jobs: what someone is, does or believes, rather than what they are paid to do.

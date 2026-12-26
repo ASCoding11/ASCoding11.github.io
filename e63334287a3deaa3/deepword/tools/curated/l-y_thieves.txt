@@ -190,3 +190,6 @@ reunion ibis
 jamaican ibis
 hook billed kite
 slender billed kite
+
+[add]
+Coati|koati

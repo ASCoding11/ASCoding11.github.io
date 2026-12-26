@@ -43,3 +43,32 @@ Robbie Fowler
 Cris Carter
 Jackie Stewart
 Willie Shoemaker
+
+[add]
+Lawrence Taylor
+James Taylor
+Mark Butcher
+Kyle Walker|walker
+Jimmy Butler|butler
+Jofra Archer|archer
+Aaron Judge|judge
+Billie Jean King|king
+Terry Butcher|butcher
+Brett Gardner|gardner
+Michael Porter Jr|porter
+Dusty Baker|baker
+Travis Hunter|hunter
+Vince Carter|carter
+Ben Thatcher|thatcher
+Matt Carpenter|carpenter
+Roscoe Tanner|tanner
+Ben Bishop|bishop
+Jeff Weaver|weaver
+Kyle Farmer|farmer
+Helen Glover|glover
+Robbie Fowler|fowler
+Jeff Skinner|skinner
+Trea Turner|turner
+Ian Wright|wright
+Michael Hooper|hooper
+Alastair Cook|alistair cook
