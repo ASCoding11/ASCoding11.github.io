@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.234', title: 'Check your ping, and see it while you play', kind: 'feature',
+     tags: ['Ping'], items: [
+      'Press Check ping at the top of the Back Room to see how fast you reach our game server, and what the number means.',
+      'Switch on Show ping in games and it stays in a corner of the real-time online games while you play.']},
     {date: '2026-12-25', version: '2.233.118', title: 'Home page: the wind tunnel shapes go all the way to the top', kind: 'fix',
      items: [
       'On a computer you can now drag the satellite, the car and the chart past the name, right up to the top of the wind tunnel. They slide behind the words. Only the row of buttons still stops them.']},

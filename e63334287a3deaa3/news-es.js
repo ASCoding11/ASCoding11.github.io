@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Check your ping, and see it while you play": "Mide tu ping y míralo mientras juegas",
+    "Ping": "Ping",
+    "Press Check ping at the top of the Back Room to see how fast you reach our game server, and what the number means.": "Toca Medir ping arriba en el Back Room para ver qué tan rápido llegas a nuestro servidor de juegos y qué significa el número.",
+    "Switch on Show ping in games and it stays in a corner of the real-time online games while you play.": "Activa Mostrar ping en los juegos y queda en una esquina de los juegos en línea en tiempo real mientras juegas.",
     "Home page: the wind tunnel shapes go all the way to the top": "Página de inicio: las figuras del túnel de viento llegan hasta arriba",
     "On a computer you can now drag the satellite, the car and the chart past the name, right up to the top of the wind tunnel. They slide behind the words. Only the row of buttons still stops them.": "En un ordenador ya puedes arrastrar el satélite, el coche y la gráfica más allá del nombre, hasta la parte de arriba del túnel de viento. Pasan por detrás de las palabras. Solo la fila de botones los sigue frenando.",
     "Deepword: every big question is checked": "Deepword: ya están revisadas todas las preguntas grandes",
