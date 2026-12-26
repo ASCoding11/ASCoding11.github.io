@@ -7,6 +7,12 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Lokop: computer players that hit back": "Lokop: bots que devuelven el golpe",
+    "Lokop": "Lokop",
+    "Normal and Hard bots now make you pay for a missed strike, guard more often and choose when to run and when to fight.": "Los bots de Normal y Difícil ahora castigan tus golpes fallados, se cubren más y eligen cuándo correr y cuándo pelear.",
+    "Hard bots also throw in fake strikes and learn the moves you use most. Mix it up!": "Los de Difícil también hacen amagos y aprenden los movimientos que más usas. ¡Varía!",
+    "A cornered bot with no sword now rushes in to punch instead of standing still, and bots fall into pits less often.": "Un bot acorralado y sin espada ahora se lanza a pegar en vez de quedarse quieto, y los bots caen menos en los fosos.",
+    "Easy and Expert play just as they did.": "Fácil y Experto juegan igual que antes.",
     "Smash Dudes: computer players that pick their moments": "Smash Dudes: rivales de la máquina que eligen su momento",
     "Smash Dudes": "Smash Dudes",
     "Normal and Hard computers now punish a missed grab or a big swing, follow up their hits and go for the knockout when you're nearly out.": "En Normal y Difícil, la máquina ahora castiga un agarre fallado o un golpe lento, encadena sus golpes y busca el KO cuando estás a punto de caer.",

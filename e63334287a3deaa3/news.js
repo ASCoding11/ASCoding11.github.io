@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-26', version: '2.240.5', title: 'Lokop: computer players that hit back', kind: 'fix',
+     tags: ['Lokop'], items: [
+      'Normal and Hard bots now make you pay for a missed strike, guard more often and choose when to run and when to fight.',
+      'Hard bots also throw in fake strikes and learn the moves you use most. Mix it up!',
+      'A cornered bot with no sword now rushes in to punch instead of standing still, and bots fall into pits less often.',
+      'Easy and Expert play just as they did.']},
     {date: '2026-12-26', version: '2.240.4', title: 'Smash Dudes: computer players that pick their moments', kind: 'fix',
      tags: ['Smash Dudes'], items: [
       'Normal and Hard computers now punish a missed grab or a big swing, follow up their hits and go for the knockout when you\'re nearly out.',
