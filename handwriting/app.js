@@ -339,7 +339,7 @@ function begin(cv, opt = {}) {
     const t = $('says').value.trim(), own = !t || t === said; if (!own) R.P.boxes = Vision.align(R.I, R.P, t);
     // Nothing to go by, or the photo says something other than the page asked for: read it
     R.own = own || (opt.fresh && !fits()); if (R.own) { const g = Vision.guess(R.I, R.P, kind === 'sheet'); R.P.boxes = g.boxes; $('says').value = said = g.text; }
-    R.sel = Math.max(0, R.P.boxes.findIndex(doubt)); view(); if (!opt.stay) scrollTo(0, 0);
+    R.sel = Math.max(0, R.P.boxes.findIndex(doubt)); view(); offer(); if (!opt.stay) scrollTo(0, 0);
     if (!R.P.boxes.length) toast('No writing found. Try a clearer photo, or change Ink pickup.');
   }, 30);
 }
@@ -368,8 +368,8 @@ function view() {
   for (const i of ['prev', 'next', 'drop', 'join', 'cut']) $(i).disabled = !b; $('undo').disabled = !undo.length;
   $('keep').disabled = !n; $('keep').textContent = n ? `Save ${n} letters` : 'Save letters';
 }
-const keepUndo = lab => { undo.push({ own: R.own, said, b: R.P.boxes.map(q => ({ ...q })), sel: R.sel, lab: lab ? R.P.lab.slice() : null }); if (undo.length > 12) undo.shift(); };
-$('undo').onclick = () => { const u = undo.pop(); if (u) { R.P.boxes = u.b; R.sel = u.sel; R.own = u.own; said = u.said; if (u.lab) { R.P.lab = u.lab; R.P.ready = null; } view(); } };
+const keepUndo = lab => { undo.push({ own: R.own, said, says: $('says').value, b: R.P.boxes.map(q => ({ ...q })), sel: R.sel, lab: lab ? R.P.lab.slice() : null }); if (undo.length > 12) undo.shift(); };
+$('undo').onclick = () => { const u = undo.pop(); if (u) { R.P.boxes = u.b; R.sel = u.sel; R.own = u.own; said = u.said; if (u.claude) $('says').value = u.says; if (u.lab) { R.P.lab = u.lab; R.P.ready = null; } view(); } };
 const go = n => { const m = R.P.boxes.length; if (m) { R.sel = (R.sel + n + m) % m; view(); $('ch').select(); } };
 $('prev').onclick = () => go(-1); $('next').onclick = () => go(1);
 $('ch').onfocus = () => $('ch').select();
@@ -379,6 +379,20 @@ $('drop').onclick = () => { keepUndo(); R.P.boxes.splice(R.sel, 1); R.sel = Math
 $('join').onclick = () => { const B = R.P.boxes, b = B[R.sel], n = B[R.sel + 1]; if (!n || n.line !== b.line) return toast('There is nothing next to it to join.'); keepUndo(); B.splice(R.sel, 2, { ...Vision.join(b, n), e: 0 }); view(); };
 $('cut').onclick = () => { const b = R.P.boxes[R.sel]; keepUndo(true); const s = Vision.split(R.I, R.P, b, .5); if (!s) { undo.pop(); return toast('This one is too small to split.'); } const c = [...b.ch]; s[0].ch = c[0] || ''; s[1].ch = c.slice(1).join(''); R.P.boxes.splice(R.sel, 1, ...s); view(); };
 $('match').onclick = () => { if (!$('says').value.trim()) return toast('Type what the photo says first.'); keepUndo(true); R.P.boxes = Vision.align(R.I, R.P, $('says').value); R.own = false; said = ''; R.sel = Math.max(0, R.P.boxes.findIndex(doubt)); view(); };
+// Read with Claude: the one thing here that sends a photo anywhere, and only when it is pressed. Not offered until the site's key is set, or for the letter sheets, whose words are known.
+const API = (/^(www\.)?ascoding11\.com$|^localhost$/.test(location.hostname) ? '' : 'https://ascoding11.com') + '/api/handwriting';
+let offered = null;
+const offer = () => { const yes = on => { $('claude').hidden = $('cnote').hidden = !(on && R && (kind === 'own' || R.own)); }; yes(false); (offered ||= fetch(API).then(r => r.json()).then(d => d.on === true).catch(() => { offered = null; return false; })).then(yes); };
+$('claude').onclick = async () => {
+  const mine = R, b = $('claude'); if (b.disabled) return; b.disabled = true; b.textContent = 'Reading…';
+  try {
+    const k = Math.min(1, 1900 / Math.max(mine.cv.width, mine.cv.height)), c = Vision.mk(Math.round(mine.cv.width * k), Math.round(mine.cv.height * k)), x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(mine.cv, 0, 0, c.width, c.height);
+    const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ image: c.toDataURL('image/jpeg', .85).split(',')[1] }) }), d = await r.json();
+    if (R !== mine) return; if (!d.text) return toast(d.error || 'Claude could not read this photo.');
+    keepUndo(true); undo[undo.length - 1].claude = true; $('says').value = [...d.text].map(q => same[q] || q).join(''); R.P.boxes = Vision.align(R.I, R.P, $('says').value); R.own = false; said = ''; R.sel = Math.max(0, R.P.boxes.findIndex(doubt)); view(); toast('Claude has read it. Check the words, then save your letters.');
+  } catch { if (R === mine) toast('Claude could not be reached. Check your internet connection.'); }
+  finally { b.disabled = false; b.textContent = 'Read with Claude'; }
+};
 const ph = $('photo'), at = e => { const r = ph.getBoundingClientRect(); return [(e.clientX - r.left) * ph.width / r.width, (e.clientY - r.top) * ph.height / r.height]; };
 let cropping = false; const setCrop = v => { cropping = v; ph.classList.toggle('crop', v); $('crop').setAttribute('aria-pressed', v); if (v) toast('Drag a box around the part to keep.'); };
 $('crop').onclick = () => setCrop(!cropping);
