@@ -172,7 +172,7 @@ window.DarkReal = function (THREE, MK) {
     const tone = (t) => t.map((v) => v / 255), sk = MK.rgb(skinHex), ht = tone(info.tone), bt = tone(body.info.tone);
     const tint = sk.map((c, i) => 1 + (clamp(c / ht[i], 0.35, 1.5) - 1) * 0.8), V3 = (a) => ({ value: new THREE.Vector3(...a) }), val = (v) => ({ value: v });
     const long = top.kind === 'long', sleeves = long ? 0.95 : tank ? -1 : 0.34;
-    const pantsEnd = bot.kind === 'shorts' ? A.hips.y - (bot.len || 0.175) * H * 0.95 : 0;
+    const pantsEnd = bot.kind === 'shorts' ? A.hips.y - (bot.len || 0.175) * H * 0.95 : wide ? 0 : 0.13;
     const legs = o.legs || [], sock = o.socks, ankle = A.ftL.y, ink = typeof top.paint === 'function';
     const bald = !!o.hair && o.hair.style === 'bald', capped = bald || (!!o.hair && o.hair.style === 'cap');
     const uni = {
