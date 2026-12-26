@@ -20,7 +20,7 @@ Mark each line when it is merged.
    Smash Dudes (done, #2018), Lokop (done, #2020), WWII: Frontline (done, #2025), WWII: Ironwing, WWII Frontline: Warzone (done, #2026).
 3. **Sports and duels:** Boostball, Rimshot, Glidepuck and Tank Duel (studied, left as they are: see below), Sandspike (done, #2028), Sumo Duel, Blitzline (studied, left as it is: see below), Fastbreak (done, #2027),
    Pitchside and Golf Tour (studied, left as they are: see below).
-4. **Racing:** Slipstream, Rumble Karts, Slide Squad (studied, left as it is: see below), Full Paddock.
+4. **Racing:** Slipstream, Rumble Karts, Slide Squad and Full Paddock (studied, left as they are: see below).
 5. **Party, arena, cards and words:** Props vs Hunters, Tumble Trials, Chromaflage, Slither Snake, Patch Attack, Road
    Rascals, Curb Club, Showdown, Puffer Party, Deepword.
 6. **Enemies, guards and monsters:** Agent 00X, Longspur, Wet Paint, Dark Splash, Backrooms Escape, Stringwatch, Long
@@ -100,6 +100,12 @@ Slide Squad (26 December 2026; races only): racers pass, get unstuck and hold th
 tail in front: within 4.9 m a racer stops following and brakes late, so the player is knocked from behind just under once
 a race on Pro and Ace. Two tries at braking sooner cut knocks by 18% at best (35% was asked for) and slowed Rookie laps.
 Not built. Racers never defend, which would make them harder: an owner's choice. Battle bots weren't studied.
+
+Full Paddock (26 December 2026): rivals really drive, with the player's physics and no help when behind. The one gap is
+turning in on a car beside them, about 5.5 times in a 3-lap race on Relaxed and Club (half of them hard), 1.6 on Fast and
+0.1 on Expert. Leaving the other car its width cut that by over 90%, but the field then took 87 s to pass a parked car on
+Porto Selvo (34 s now; the race check fails) and hard hits rose in the V8 and single-seater fields. Not built. Ramming
+without ever lifting won a scripted player 14 of 16 on Club, as contact has no penalty: a rules choice for an owner.
 
 **Not on the list:** the puzzles, daily games, runners and obbies, the tycoon games and the study tools have nobody to play against (in many
 of them "bot" is a test that checks the levels can be finished), Tower Defense's enemies follow a road on purpose, and
