@@ -363,7 +363,8 @@ the game's Locker (`blockstorm/locker.js`) and nothing is sold.
   address of the Terms, which say what the law may add; Stripe's `consent_collection` is not
   used, it needs dashboard setup). A refund the owners make by hand in the Stripe dashboard, or a chargeback a bank
   forces, takes the emeralds' mangos back automatically (see "Buying emeralds"; the webhook events are in the setup
-  checklist). Someone with a problem uses the **Payment help** link under the emerald packs (also shown with "Your
+  checklist). Under the packs, before anyone pays, a line tells under 18s to ask a parent and links the Terms (in a new
+  tab, `[data-terms]`). Someone with a problem uses the **Payment help** link under the emerald packs (also shown with "Your
   emeralds haven’t arrived yet." when a purchase didn't show up within 45 seconds): their email (required), what
   happened (required, at most 500 characters), and automatically their account id, the Checkout session they came
   back from (if any) and the wallet's last 5 ledger lines (time, change, what, and the Stripe session id for emerald
