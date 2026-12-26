@@ -1045,12 +1045,14 @@ BMAT.onBeforeCompile=sh=>{MAT.onBeforeCompile(sh);sh.uniforms.flutT=flutT;
 // the part below the knee (KNEE_Y in the leg's own units) back about the knee by that angle, easing in over a few
 // centimetres so the knee bends rather than breaks. Same draw calls: the legs stay one instanced mesh each, and the shadow
 // pass uses a depth material that bends them the same way (LDEPTH).
-const KNEE_Y=-.42,KNEE_Z=-.035;
+// Ankles: one more number per leg, legF, tips the shoe (toe up is plus) so it lies along a slope; 0 on flat ground.
+const KNEE_Y=-.42,KNEE_Z=-.035,ANK_Y=-.775;
 const kneeVS=(sh,nor)=>{
+  const a=`float aw=legF*(1.-smoothstep(${(ANK_Y+.045).toFixed(3)},${(ANK_Y+.105).toFixed(3)},position.y)),ac=cos(aw),as=sin(aw);`;
   const k=`float kw=-legK*smoothstep(${(KNEE_Y+.07).toFixed(3)},${(KNEE_Y-.07).toFixed(3)},position.y),kc=cos(kw),ks=sin(kw);`;
-  shEd('knee',sh).v('void main() {','attribute float legK;\nvoid main() {')
-    .v('#include <begin_vertex>',`#include <begin_vertex>\n{${k}vec3 q=transformed-vec3(0.,${KNEE_Y},${KNEE_Z});transformed=vec3(q.x,kc*q.y-ks*q.z,ks*q.y+kc*q.z)+vec3(0.,${KNEE_Y},${KNEE_Z});}`);
-  if(nor)shEd('knee',sh).v('#include <beginnormal_vertex>',`#include <beginnormal_vertex>\n{${k}objectNormal=vec3(objectNormal.x,kc*objectNormal.y-ks*objectNormal.z,ks*objectNormal.y+kc*objectNormal.z);}`)};
+  shEd('knee',sh).v('void main() {','attribute float legK;\nattribute float legF;\nvoid main() {')
+    .v('#include <begin_vertex>',`#include <begin_vertex>\n{${a}vec3 q=transformed-vec3(0.,${ANK_Y},${KNEE_Z});transformed=vec3(q.x,ac*q.y-as*q.z,as*q.y+ac*q.z)+vec3(0.,${ANK_Y},${KNEE_Z});}\n{${k}vec3 q=transformed-vec3(0.,${KNEE_Y},${KNEE_Z});transformed=vec3(q.x,kc*q.y-ks*q.z,ks*q.y+kc*q.z)+vec3(0.,${KNEE_Y},${KNEE_Z});}`);
+  if(nor)shEd('knee',sh).v('#include <beginnormal_vertex>',`#include <beginnormal_vertex>\n{${a}objectNormal=vec3(objectNormal.x,ac*objectNormal.y-as*objectNormal.z,as*objectNormal.y+ac*objectNormal.z);}\n{${k}objectNormal=vec3(objectNormal.x,kc*objectNormal.y-ks*objectNormal.z,ks*objectNormal.y+kc*objectNormal.z);}`)};
 // the standard legs' own copy of the shared material (the same shader, plus the knee)
 const LMAT=new THREE.MeshLambertMaterial({vertexColors:true});LMAT.defines={};LMAT.onBeforeCompile=sh=>{MAT.onBeforeCompile(sh);kneeVS(sh,true)};
 const LDEPTH=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking});LDEPTH.onBeforeCompile=sh=>kneeVS(sh,false);
@@ -1180,6 +1182,13 @@ function terrainSlope(x,z){
   if(h<WADE){_tg[0]=_tg[1]=0;return 0}
   _tg[0]=gx/TS;_tg[1]=gz/TS;return Math.sqrt(gx*gx+gz*gz)/TS;
 }
+// Which way is uphill under a figure at x,y,z and how steep (rise over run), the height there, and how low and high that
+// slope goes, left in _sl; no steepness on flat ground. For drawing only (fitFeet). It is asked for every quarter of a metre a figure goes, not every frame.
+const _sl=[0,0,0,0,0],NBS=[];
+function slopeUnder(x,y,z){_sl[0]=_sl[1]=0;_sl[3]=-1e9;_sl[4]=1e9;near(rhash,x-R,z-R,x+R,z+R,NBS);
+  for(const r of NBS){const h=rampH(r,x,z);if(h<0||Math.abs(h-y)>.35)continue;const t=rampT(r,x,z);if(t<r.t0||t>r.t1)return;   // (its flat ends)
+    _sl[r.dir&1]=r.dir<2?1:-1;_sl[2]=h;_sl[3]=r.base+.15+4*r.t0;_sl[4]=r.base+.15+4*r.t1;return}
+  if(Math.abs(walkH(x,z)-y)<.3&&terrainSlope(x,z)>0){_sl[0]=_tg[0];_sl[1]=_tg[1];_sl[2]=walkH(x,z)}}
 // Where a ray meets the land (or -1): walked a metre at a time, only along the stretch that is below the highest
 // ground, then narrowed down to a few centimetres.
 function rayTerrain(o,d,maxT){
@@ -3526,8 +3535,8 @@ function fitLegGeo(n){
   const S=FIT_LEG_SHAPE,g=new THREE.BufferGeometry();g.setAttribute('position',S.pos);g.setAttribute('normal',S.nor);g.setAttribute('color',S.col);g.setAttribute('lzmap',S.zm);
   for(const k of ['legA','legB']){const a=new THREE.InstancedBufferAttribute(new Float32Array(n*4),4);a.setUsage(THREE.DynamicDrawUsage);g.setAttribute(k,a)}
   kneeAttr(g,n);g.computeBoundingSphere();return g}
-// each leg's knee bend (legK, one number per leg: see kneeVS)
-function kneeAttr(g,n){const a=new THREE.InstancedBufferAttribute(new Float32Array(n),1);a.setUsage(THREE.DynamicDrawUsage);g.setAttribute('legK',a);return g}
+// each leg's knee bend and ankle tip (legK and legF, one number per leg each: see kneeVS)
+function kneeAttr(g,n){for(const k of ['legK','legF']){const a=new THREE.InstancedBufferAttribute(new Float32Array(n),1);a.setUsage(THREE.DynamicDrawUsage);g.setAttribute(k,a)}return g}
 // The standard leg: the same shape (ten bands, so the knee bends smoothly), slate trousers and a dark shoe in its vertex colours.
 const LEG_GEO=(()=>{fitLegGeo(0);const S=FIT_LEG_SHAPE,z=S.zm.array,c=new Float32Array(S.pos.count*3),a=new THREE.Color(0x2f3a4a),b=new THREE.Color(0x1b1d22);
   for(let i=0;i<S.pos.count;i++){const k=z[i*4]===4?b:a,s=S.col.array[i*3];c[i*3]=k.r*s;c[i*3+1]=k.g*s;c[i*3+2]=k.b*s}
@@ -4359,12 +4368,12 @@ legIM.customDepthMaterial=fitLegIM.customDepthMaterial=LDEPTH;   // the shadow p
 const _lm=new THREE.Matrix4(),_tm=new THREE.Matrix4(),_iq=new THREE.Quaternion();
 const _vm=new THREE.Matrix4(),_vq=new THREE.Quaternion(),_ve=new THREE.Euler(),VIEWM={x:.17,y:-.2,z:-.48,s:.62,p:.06,yaw:.09,r:-.05},VMW=new THREE.Matrix4(),_vd=new V3();let vmAt=0,vmW=0;   // VMW: where it was last drawn (gunPoint: the flash, tracer and case come from it)
 function syncLimbs(){
-  let nl=0,nr=0,nf=0;const lk=legIM.geometry.attributes.legK.array,fk=fitLegIM.geometry.attributes.legK.array;for(const k in gunIM)gunIM[k].count=0;for(const k in looseIM)looseIM[k].count=0;for(const im of emptyIM.values())im.count=0;if(LX)LX.gunReset();
+  let nl=0,nr=0,nf=0;const lk=legIM.geometry.attributes.legK.array,fk=fitLegIM.geometry.attributes.legK.array,la=legIM.geometry.attributes.legF.array,fa=fitLegIM.geometry.attributes.legF.array;for(const k in gunIM)gunIM[k].count=0;for(const k in looseIM)looseIM[k].count=0;for(const im of emptyIM.values())im.count=0;if(LX)LX.gunReset();
   for(const g of limbModels){
     if(!g.visible||g.parent!==scene)continue;
     const u=g.userData;g.updateMatrix();
-    if(u.leg){if(u.legs[0].visible&&nf+2<=LIMB_N*2)for(const l of u.legs){l.updateMatrix();fitLegIM.setMatrixAt(nf,_lm.multiplyMatrices(g.matrix,l.matrix));fk[nf]=l.k;legPut(fitLegIM.geometry,nf++,u.leg)}}
-    else if(u.legs[0].visible&&nl+2<=LIMB_N*2)for(const l of u.legs){l.updateMatrix();lk[nl]=l.k;legIM.setMatrixAt(nl++,_lm.multiplyMatrices(g.matrix,l.matrix))}
+    if(u.leg){if(u.legs[0].visible&&nf+2<=LIMB_N*2)for(const l of u.legs){l.updateMatrix();fitLegIM.setMatrixAt(nf,_lm.multiplyMatrices(g.matrix,l.matrix));fk[nf]=l.k;fa[nf]=l.ank||0;legPut(fitLegIM.geometry,nf++,u.leg)}}
+    else if(u.legs[0].visible&&nl+2<=LIMB_N*2)for(const l of u.legs){l.updateMatrix();lk[nl]=l.k;la[nl]=l.ank||0;legIM.setMatrixAt(nl++,_lm.multiplyMatrices(g.matrix,l.matrix))}
     const old=u.swp>0&&u.swp<SW_IN&&!!WEAP[u.gk]&&!!gunIM[u.gq],dk=u.gd=old?u.gq:u.gk;   // (the first part of a swap still shows the gun being put away)
     let im=(u.gs||u.lxO)&&LX?LX.gunIM(dk,u.gs,u.lxO):gunIM[dk];
     if(u.rlE&&im&&GUN_MAG[u.gk]&&u.gun.visible){const o=emptyOf(im,u.gk);if(o.count<RL_N){const a=o.geometry.attributes.gsk;if(a){a.array[o.count]=u.gs;a.needsUpdate=true}im=o}}   // its magazine is in the hand
@@ -4384,8 +4393,8 @@ function syncLimbs(){
     _p.set(Math.min(V.x,.03+.16*camera.aspect)*t,(V.y-.12*q-.06*c)*t,V.z+.06*kk+.16*c);   // (nearer the middle on a tall screen, where the side is out of view)
     _vq.setFromEuler(_ve.set(V.p+.08*kk-.55*c,V.yaw+.05*q+.25*c,V.r,'YXZ'));_vm.compose(_p,_vq,_s.setScalar(V.s*BS*t));
     vim.setMatrixAt(vim.count++,_lm.multiplyMatrices(camera.matrixWorld,_vm));VMW.copy(_lm);vmAt=performance.now()}
-  legIM.count=nl;legIM.visible=nl>0;if(nl){legIM.instanceMatrix.needsUpdate=true;legIM.geometry.attributes.legK.needsUpdate=true}
-  fitLegIM.count=nf;fitLegIM.visible=nf>0;if(nf){fitLegIM.instanceMatrix.needsUpdate=true;fitLegIM.geometry.attributes.legK.needsUpdate=true}
+  legIM.count=nl;legIM.visible=nl>0;if(nl){legIM.instanceMatrix.needsUpdate=true;legIM.geometry.attributes.legK.needsUpdate=legIM.geometry.attributes.legF.needsUpdate=true}
+  fitLegIM.count=nf;fitLegIM.visible=nf>0;if(nf){fitLegIM.instanceMatrix.needsUpdate=true;fitLegIM.geometry.attributes.legK.needsUpdate=fitLegIM.geometry.attributes.legF.needsUpdate=true}
   rarIM.count=nr;rarIM.visible=nr>0;if(nr){rarIM.instanceMatrix.needsUpdate=true;rarIM.instanceColor.needsUpdate=true}
   for(const M of [Object.values(gunIM),Object.values(looseIM),emptyIM.values()])for(const im of M){im.visible=im.count>0;if(im.count)im.instanceMatrix.needsUpdate=true}
   if(LX)LX.gunDone();   // weapons with a gun skin (locker-extra.js)
@@ -7628,6 +7637,28 @@ function gaitMix(v){const i=v<GAIT[1].v?0:1,g=GAIT[i],n=GAIT[i+1],k=clamp((v-g.v
 function tabCR(T,q,loop){const n=loop?T.length:T.length-1,f=q*n,i=Math.min(f|0,n-1);return loop?crom(T[(i+n-1)%n],T[i],T[(i+1)%n],T[(i+2)%n],f-i):crom(T[i?i-1:0],T[i],T[i+1],T[Math.min(i+2,n)],f-i)}
 function gaitTab(id,q,loop){const a=tabCR(GX.g[id],q,loop);return GX.k?a+(tabCR(GX.n[id],q,loop)-a)*GX.k:a}
 function gaitLeg(p){if(p<GX.d){const q=p/GX.d;_ft[0]=GX.a+(GX.b-GX.a)*q;_ft[1]=gaitTab('up',q)}else{const q=(p-GX.d)/(1-GX.d);_ft[0]=gaitTab('x',q);_ft[1]=gaitTab('y',q)}return _ft}
+// A running or standing figure on a slope: the gait is made for flat ground, so each leg is solved again with its foot raised
+// or lowered until the sole is as far over the slope as it was over the flat. SOLE: the corners of a shoe's underside in the
+// leg's own space (below the knee, which bends by L.k). Where a leg cannot reach down that far, its top comes down a little
+// into the body and then the leg is drawn a little longer; the body, the head and what can be shot stay where they were.
+const SOLE=[[-.12,-.87,-.27],[.12,-.87,-.27],[-.12,-.87,.16],[.12,-.87,.16]],_sv=new V3(),ANKLE=[0,ANK_Y,KNEE_Z],TOE=[0,ANK_Y,KNEE_Z-.3];
+// the height of the slope the figure is on at x,z, against e.pos: it goes through u.slH at u.slAX, u.slAZ, rising u.slx,
+// u.slz for each metre, and stops at u.slLo and u.slHi (a ramp's two ends)
+const slopeY=(e,u,x,z)=>clamp(u.slH+u.slx*(x-u.slAX)+u.slz*(z-u.slAZ),u.slLo,u.slHi)-e.pos.y;
+// a point of the shoe (in the leg's own units) as the leg is drawn: tipped at the ankle, bent at the knee, then placed
+function shoeAt(m,L,q,ank){let y=q[1]-ANK_Y,z=q[2]-KNEE_Z,c=Math.cos(ank),s=Math.sin(ank);const ay=c*y-s*z+ANK_Y-KNEE_Y,az=s*y+c*z;c=Math.cos(-L.k);s=Math.sin(-L.k);
+  return _sv.set(q[0],c*ay-s*az+KNEE_Y,s*ay+c*az+KNEE_Z).applyMatrix4(L.matrix).applyMatrix4(m.matrix)}
+// the lowest of one shoe's corners over flat ground at e.pos, or (on) over the slope the figure is on
+function soleLow(e,u,m,L,on){L.updateMatrix();let low=1e9;
+  for(const q of SOLE){const v=shoeAt(m,L,q,on?L.ank:0);low=Math.min(low,v.y-(on?slopeY(e,u,v.x,v.z):0))}return low}
+// how far to tip a shoe so its sole lies along the slope under it (the rise over .4 m of the way the shoe points)
+function ankleFor(e,u,m,L){L.updateMatrix();const a=shoeAt(m,L,ANKLE,0),x=a.x,y=a.y,z=a.z,t=shoeAt(m,L,TOE,0),d=Math.hypot(t.x-x,t.z-z)||1,fx=(t.x-x)/d*.2,fz=(t.z-z)/d*.2,now=Math.atan2(t.y-y,d);
+  return clamp(Math.atan((slopeY(e,u,x+fx,z+fz)-slopeY(e,u,x-fx,z-fz))/.4)-now,-1.3,1.3)}
+function fitFeet(e,u,m,pit,more){m.updateMatrix();
+  for(let j=0;j<2;j++){const L=u.legs[j],x=FEET[3*j],f=FEET[3*j+1],was=Math.max(e.pos.y-.02,soleLow(e,u,m,L,false)),reach=Math.sqrt(Math.max(.09,LEG_U*LEG_U-x*x-f*f));let h=FEET[3*j+2]-more;
+    L.ank=ankleFor(e,u,m,L);
+    for(let i=0;i<4;i++){h=clamp(h-(was-soleLow(e,u,m,L,true))/BS,.3,1.15);
+      const down=clamp(h-reach,0,.12),long=clamp((h-down)/reach,1,1.14);L.position.y=LEG_U-down;L.scale.y=long;legTo(L,x,f,(h-down)/long,pit,u.lt_);L.ank=ankleFor(e,u,m,L)}}}
 // x to the right, f forward, h down from the hip (the figure's own units), in the leg's own frame, which is turned by `turn` (to the right) from the body's
 function legTo(L,x,f,h,pit,turn){
   let D=Math.sqrt(x*x+f*f+h*h);if(D>LEG_U){const q=LEG_U/D;x*=q;f*=q;h*=q;D=LEG_U}
@@ -7845,7 +7876,7 @@ function poseModel(e,dt){
   if(!e.present||e.st==='bus'||e.st==='out'){m.visible=false;u.lst=e.st;u.dk=u.rk=0;return}
   // knocked out: they fall (fallPose), then after a second they shrink away into a puff (reduced motion: they just topple and
   // stay until they go)
-  u.legs[0].position.y=u.legs[1].position.y=.86;   // (raised at the end on a downhill run)
+  for(const l of u.legs){l.position.y=.86;l.scale.y=1;l.ank=0}   // (fitFeet changes them on a slope)
   if(!e.alive){e.dieT+=dt;const t=e.dieT,sc=RM||t<1.15?1:Math.max(0,1-(t-1.15)/.2);
     if(RM){m.rotation.set(0,e.yaw,Math.min(1.5,t*5));m.position.set(e.pos.x,e.pos.y+Math.min(.25,t),e.pos.z)}else fallPose(e,u,t,Math.max(.001,sc));
     if(sc<.4&&!u.poof){u.poof=1;if(m.visible&&e.pos.distanceToSquared(camera.position)<1600)for(let i=0;i<9;i++)bit(_p.set(e.pos.x,e.pos.y+.5,e.pos.z).add(rv(.7)),rv(1.4,1.5),i%3?0xf2f2ee:e.hex||0xffffff,.14+Math.random()*.08,.6,-1.2)}
@@ -7889,7 +7920,17 @@ function poseModel(e,dt){
   const ptg=air?-1.38-.62*u.dv+1.1*jumpK:e.glide?(GS?GS.pit:-.3):-.09*rk*Math.sign(fwd+.01)*Math.min(1,Math.abs(fwd)/(sp+.01)+.2)-(RM?0:clamp(u.acc*.006,-.07,.09));
   u.pit+=(ptg-u.pit)*(air?1-Math.exp(-dt*5):k8);
   u.roll+=((RM?0:e.glide?clamp(yr*.2-lat*.035,-.42,.42):air?clamp(yr*.22-lat*.02,-.35,.35):e.onGround?clamp(yr*rk*.05,-.1,.1):0)-u.roll)*k8;
-  m.rotation.set(u.pit,ey,u.roll,'YXZ');if(GS&&u.glk>.01)GS.body(m,u,dt,fl);
+  // on a slope: which way is uphill and how steep (u.slx, u.slz), eased, and the body leaning a little into the hill
+  const feet=e.onGround&&e.st==='ground'&&!lo&&!far;
+  if(feet&&!(Math.hypot(e.pos.x-u.slPX,e.pos.z-u.slPZ)<.25&&Math.abs(e.pos.y-u.slPY)<.25)){slopeUnder(e.pos.x,e.pos.y,e.pos.z);
+    // (at the foot of a ramp or a rise the front foot is on it before the player is: looked for a step ahead, and only uphill)
+    let qx=e.pos.x,qz=e.pos.z;
+    if(!_sl[0]&&!_sl[1]&&sp>2){const ax=e.vel.x/sp,az=e.vel.z/sp;qx+=ax*.4;qz+=az*.4;slopeUnder(qx,e.pos.y+.15,qz);if(!(_sl[0]*ax+_sl[1]*az>.2))_sl[0]=_sl[1]=0}
+    u.slPX=e.pos.x;u.slPY=e.pos.y;u.slPZ=e.pos.z;u.slTX=_sl[0];u.slTZ=_sl[1];
+    if(_sl[0]||_sl[1]){u.slAX=qx;u.slAZ=qz;u.slH=_sl[2];u.slLo=_sl[3];u.slHi=_sl[4]}}
+  {const q=1-Math.exp(-dt*25);u.slx=(u.slx||0)+((feet?u.slTX:0)-(u.slx||0))*q;u.slz=(u.slz||0)+((feet?u.slTZ:0)-(u.slz||0))*q}
+  const steep=Math.hypot(u.slx,u.slz),slope=feet&&steep>.03,pit=u.pit-(slope?.1*clamp(-u.slx*sy-u.slz*cy,-1,1)*rk:0);
+  m.rotation.set(pit,ey,u.roll,'YXZ');if(GS&&u.glk>.01)GS.body(m,u,dt,fl);
   // the glider unfolds over about a fifth of a second when it opens and folds away as you land
   // (a spring, a little under-damped on the way out so it snaps open past its size and settles; folding is quicker and
   // doesn't bounce). The side panels fold down against the struts while it is closed, flex in the air and load up: the
@@ -7921,6 +7962,7 @@ function poseModel(e,dt){
   const ph=e.walk,L0=u.legs[0],L1=u.legs[1];
   const lt=u.landT>0?(u.landT-=dt,Math.sin(Math.PI*clamp(u.landT/(u.landD||.32),0,1))*(u.landA||1)):0;
   u.lk=u.dk>0?6:lo?8:e.onGround?1:air?2:hop?3:GS&&u.glk>.01?4:5;   // (which kind of legs: animModel eases from one to the next)
+  let stood=-1;   // (how far the hips came down, when the legs are the standing or running ones)
   if(lo)lowBody(e,u,dt,ey,yr,fwd,lat,0);
   else if(e.onGround){
     const p0=((ph/(2*Math.PI))%1+1)%1,tp=u.tip_>.05&&sp<.6,fF=tp?0:gF,fX=tp?cl:gX,dr=(am>.01?gaitTab('h',p0*2%1,1)*am*LEG_U:0)+lt*.13;
@@ -7934,11 +7976,13 @@ function poseModel(e,dt){
     const o=Math.max(0,LANE/2-.17*Math.abs(xl))*Math.min(1,u.gv/1.4)*Math.min(1,Math.abs(sl)*2),eo=1-Math.exp(-dt*14);
     u.lx=(u.lx||0)+(o*Math.abs(xl)-(u.lx||0))*eo;u.lf=(u.lf||0)+(o*Math.abs(sl)*(u.stag||-1)-(u.lf||0))*eo;
     const ox=u.lx*lc-u.lf*ls,of=u.lf*lc+u.lx*ls,side=Math.min(1,Math.hypot(u.lx,u.lf)/(LANE/2));let more=0;
-    for(let j=0;j<2;j++){const q=(p0+j*.5)%1,f=gaitLeg(q),x=f[0]*am*LEG_U,n=j?1:-1,X=x*fX+n*ox,F=x*fF+n*of,up=f[1]*am*(1-.45*u.bw)*(1-.6*Math.min(1,Math.abs(sl)*1.4))*LEG_U,h=LEG_U-dr-up;
+    // on a slope the steps are shorter and further forward, under where the player is: the figure is drawn back from there
+    const st=slope?Math.min(1,steep):0,fy=ey-u.lt_,along=-Math.sin(fy),acr=-Math.cos(fy),up_=u.slx*along+u.slz*acr,cu=clamp(up_,0,1),shift=st*Math.max(0,(u.sx||0)*along+(u.sz||0)*acr)/BS*(.6*(1-cu)-.45*cu);
+    for(let j=0;j<2;j++){const q=(p0+j*.5)%1,f=gaitLeg(q),x=f[0]*am*LEG_U,n=j?1:-1,X=x*fX+n*ox,F=x*fF+n*of+shift,up=f[1]*am*(1-.3*st)*(1-.45*u.bw)*(1-.6*Math.min(1,Math.abs(sl)*1.4))*LEG_U,h=LEG_U-dr-up;
       FEET[3*j]=X;FEET[3*j+1]=F;FEET[3*j+2]=h;more=Math.max(more,h-Math.sqrt(Math.max(0,LEG_U*LEG_U-X*X-F*F)))}
     more*=side;   // (the hips come down as far as the legs need to reach their lanes, so a planted foot isn't pulled off its spot)
-    for(let j=0;j<2;j++)legTo(j?L1:L0,FEET[3*j],FEET[3*j+1],FEET[3*j+2]-more,u.pit,u.lt_);
-    m.position.y-=(dr+more)*BS}
+    for(let j=0;j<2;j++)legTo(j?L1:L0,FEET[3*j],FEET[3*j+1],FEET[3*j+2]-more,pit,u.lt_);
+    m.position.y-=(dr+more)*BS;stood=more}
   else if(air){const f=Math.sin(now*.017)*.07*fl,g=Math.sin(now*.021+1)*.07*fl;
     const dv=u.dv*(1-jumpK),sf=1-dv;
     L0.rotation.set(((1-jumpK)*-.18+jumpK*.32)*sf+f*(1+dv),0,(-.32*(1-jumpK)-.08*jumpK)*sf-.05*dv,'XYZ');L1.rotation.set(((1-jumpK)*-.18-jumpK*.12)*sf+g*(1+dv),0,(.32*(1-jumpK)+.08*jumpK)*sf+.05*dv,'XYZ');
@@ -8021,12 +8065,7 @@ function poseModel(e,dt){
   if(lo||air||e.glide){u.hr=HEAD_FREE;   // (so it comes in over a moment on landing or getting up)
     u.sx=(u.sx||0)*(1-k8);u.sz=(u.sz||0)*(1-k8);m.position.x-=u.sx;m.position.z-=u.sz}   // (and going down, the figure eases back)
   else{u.hr=(u.hr||HEAD_RUN)+((u.swOn||u.relT<SWING_REL||u.lxEw>0?HEAD_FREE:HEAD_RUN)-(u.hr||HEAD_RUN))*k8;headKeep(e,u,m,u.hr)}
-  // drawn back like that while running downhill, the ground under the figure is higher than under the body, so the legs come
-  // up into it by the difference (only ever up, so an edge never pulls it down). The slope is from its own steps: no world query.
-  {const x=e.pos.x-u.rsX,z=e.pos.z-u.rsZ,d=Math.hypot(x,z),dy=e.pos.y-u.rsY;u.rsX=e.pos.x;u.rsY=e.pos.y;u.rsZ=e.pos.z;
-    if(d>.005){u.rsWX=x/d;u.rsWZ=z/d}
-    u.rsK=(u.rsK||0)+((e.onGround&&d>.005&&d<1&&dy<0&&-dy<d*1.3?-dy/d:0)-(u.rsK||0))*(1-Math.exp(-dt*20));
-    L0.position.y=L1.position.y=.86+u.rsK*Math.max(0,(u.sx||0)*(u.rsWX||0)+(u.sz||0)*(u.rsWZ||0))/BS}
+  if(slope&&stood>=0&&!(u.lxEw>0))fitFeet(e,u,m,pit,stood);   // (last: the draw-back above moves the figure over the slope)
   if(u.glk>.01&&!u.gun.visible){u.glider.updateMatrix();const w=ge*(e.glide?1:clamp(u.glk*2-.6,0,1));for(let k=0;k<2;k++){const h=GS?GS.hands[k]:null;if(GS&&!h)continue;if(h)_ht.set(h[0],h[1],h[2]);else _ht.set(k?.48:-.48,0,0);_ht.applyMatrix4(u.glider.matrix);armIK(u,k,_ht,GS&&GS.pole?GS.pole[k]:GLIDE_POLE[k],w)}}
   // ---- the held item. A weapon sits with its grip in the right hand (HOLD), turned a little toward where the
   // crosshair is, and tips up and down with the aim; everything else here is added on top and turns about the hand.

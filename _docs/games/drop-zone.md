@@ -453,11 +453,15 @@ so its middle has to be nearly on the spot. On their feet `headKeep` turns the c
 (.2 m) whatever leans them (running, speeding up, a jump on foot, building; within `HEAD_OFF`, .1 m, while a hit shows), and
 in a run it also draws the whole figure back by what is over `HEAD_STAND` (.03 m, at most .17 m; scaled by the run, `u.rn`, which is full from half speed and follows in about .05 s,
 and eased out when going down). The lean stays as it was and a shot anywhere on a runner's head from the side counts, as it
-does standing. Only the drawing moves: boxes, speeds and what is sent are as before. Running downhill, the ground under
-the drawn-back figure is higher than under the body, so the legs alone come up into it by the difference (at most .17 m;
-the slope is read from the figure's own steps, so it works for others' figures and costs no world query, and it only
-ever raises them, so an edge never pulls them down). Going uphill nothing is added: the draw-back lifts the feet off a
-slope the run had them sunk into. Head and body stay where they were, so the head counts the same on a ramp. A crowbar swing and an emote
+does standing. Only the drawing moves: boxes, speeds and what is sent are as before. **Slopes (December 2026):** on a ramp, map
+stairs or a hillside the feet are fitted to the ground (`slopeUnder`, `fitFeet`). The slope under the figure is looked up
+again only when it has moved a quarter metre, so it works for others' figures too and isn't a world query every frame.
+Running uphill the body leans in a little and the feet are set further back, so the front knee lifts and the back leg
+stretches out; downhill and across, the stride is the flat one. Each shoe is then placed so it is as far above the slope as
+it would be above flat ground, and tipped at the ankle (`legF`, beside the knee's `legK` in `kneeVS`) so the sole lies
+along it. A leg that can't reach stretches a little (hip down up to .12 units, 14% longer at most). At a ramp's foot and
+top a shoe can still dip into the lip for a few frames. On flat ground nothing changes. Head and body stay where they
+were, so the head counts the same on a ramp. A crowbar swing and an emote
 are left free (`HEAD_FREE`), so a swing still carries the head up to about .4 m out; skydiving, gliding and lying down
 are not touched. `fallPose` is a knockout: thrown over by 40 damage or more or a
 head shot (`FALLS.back`), otherwise the knees give way (`FALLS.limp`), backward or forward by where the shot came from,
