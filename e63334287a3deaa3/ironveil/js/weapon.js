@@ -494,7 +494,7 @@
         if (rStage === 2 && t > 1.4) { rStage = 3; A && A.play('bolt', { vol: 0.9 }); sp.kz.v += 0.6; sp.kp.v += 0.4; }
       } else {            // the Thompson: the gun tips up and in, its left side toward you; the left hand takes the magazine, pulls it
                           // down and away, brings a full one up into the well, pushes it home and goes back to the fore-end
-        tiltR = -0.55 * down; tiltP = 0.42 * down; tiltY = 0.22 * down; drop = -0.045 * down; rx = -0.07 * down;
+        tiltR = -0.5 * down; tiltP = 0.4 * down; tiltY = 0.05 * down; rx = 0.05 * down; rz = -0.09 * down;       // (held out and to the right, so the middle of the screen stays clear)
         for (const K of rEmpty ? [TOMMY_K, DRAW_K] : [TOMMY_K]) { way(K, t, W6); rx += W6[0]; drop -= W6[1]; rz += W6[2]; tiltP += W6[3]; tiltY += W6[4]; tiltR += W6[5]; }
         const out = E((t - 0.42) / 0.24), back = E((t - 0.98) / 0.36), away = out * (1 - back), seat = Math.sin(Math.PI * MO.sat((t - 1.3) / 0.16));
         my = -0.21 * away + 0.006 * seat; mrx = 0.32 * away; MP.set(magBase.x, magBase.y + my, magBase.z + 0.045 * away * away);

@@ -1387,6 +1387,13 @@ changed the magazine. Now the old magazine tugs it down as it comes out, it spri
 run dry it rolls its right side up and jerks as the bolt is drawn. Two lists of keys in `weapon.js` (`TOMMY_K`, and `DRAW_K` for
 the bolt), added to where the gun is held. Times and rounds are what they were, and Warzone's Thompson moves the same way.
 
+**The Thompson is held out to the right while you reload it (26 December 2026; same test).** It was held up across the middle of the
+screen, so for 1.9 seconds the gun and the hands covered 82 to 99% of the part round the crosshair, and the street, the men in it and the
+objective marker with it. Now it is held lower, further out and to the right (one line in `weapon.js`, the start values that `TOMMY_K` and
+`DRAW_K` are added to), and covers 28% of that part at the most while the magazine is changed, and 47% for a moment as the gun swings back.
+You still see the magazine change. The M1's reload covers about 50%. Looks only: times, rounds and the moment they count are as they were.
+`tests/reload.js` measures it with rays from the gun's own camera. Warzone's Thompson is held the same way.
+
 **The M1903's rounds come up in a hand (26 December 2026; same test).** Its reload hung still for up to 3.4 seconds while a closed fist
 waited beside the rifle and each round floated in by itself. Now there is a third right hand, holding a round by its base
 (`buildRoundHand` in `gunmodel.js`, shown as `M.ahand`): it fetches each round from the belt, presses it in and goes back for
