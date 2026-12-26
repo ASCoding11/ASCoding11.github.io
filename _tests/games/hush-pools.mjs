@@ -55,6 +55,17 @@ export default {
       const b = await t.eval(() => [__hp.G.body.x, __hp.G.body.z]); await to(t, b[0], -0.4, b[1] + 4); await t.needs(() => __hp.S.pl.me.st === 1 || __hp.S.pl.me.st === 2, 9000, 'nine seconds of standing in the water next to the monster and it never came'); await t.needs(() => __hp.S.ph === 'wipe', 3000, 'taken, but the run went on'); await t.needs(() => __hp.S.ph === 'run', 5000, 'no second try');
       await t.run(200); t.same(await t.eval(() => { const R = __hp.W.rooms[2]; return [__hp.S.pl.me.st, __hp.S.pl.me.downs, __hp.G.body.z > R.z0 && __hp.G.body.z < R.z0 + 4]; }), [0, 1, true], 'up again, times down, and back in the third hall');
     },
+    // stand still on one for four seconds, at 60 pictures a second and at 20, and measure from the tile itself
+    'a moving tile and a turning plank carry you along': async t => {
+      await begin(t); await t.eval(() => { const raf = window.requestAnimationFrame.bind(window); window.__slow = 1; window.requestAnimationFrame = fn => { let k = window.__slow; const f = t => --k > 0 ? raf(f) : fn(t); return raf(f); }; });
+      const where = k => t.eval(k => { const W = __hp.W, b = __hp.G.body; if (k === 'tile') { const m = W.movers[0].b; return [b.x - m.x0, b.z - m.z0, b.y - m.y1, m.x0 + m.z0]; } const p = W.planks[0], x = b.x - p.cx, z = b.z - p.cz, c = Math.cos(p.ang), s = Math.sin(p.ang); return [x * c + z * s, z * c - x * s, b.y - p.top, p.ang]; }, k);
+      for (const slow of [1, 3]) for (const k of ['tile', 'plank']) {
+        await t.eval(([slow, k]) => { window.__slow = slow; __hp.S.mons = []; const W = __hp.W, m = W.movers[0].b, p = W.planks[0]; if (k === 'tile') __hp.tp((m.x0 + m.x1) / 2, m.y1 + 0.02, (m.z0 + m.z1) / 2); else __hp.tp(p.cx - Math.sin(p.ang), p.top + 0.02, p.cz + Math.cos(p.ang)); }, [slow, k]);
+        await t.run(200); const a = await where(k); let moved = 0;
+        for (let i = 0; i < 8; i++) { await t.run(500); const b = await where(k), off = Math.hypot(b[0] - a[0], b[1] - a[1]); moved = Math.max(moved, Math.abs(b[3] - a[3])); t.check(off < 0.05 && Math.abs(b[2]) < 0.05, `${60 / slow} pictures a second, ${(i + 1) / 2} s of standing still: ${off.toFixed(2)} m from where you stood on the ${k}, ${b[2].toFixed(2)} m above it`); }
+        t.check(moved > 0.3, `the ${k} hardly moved (${moved.toFixed(2)})`);
+      }
+    },
     'creeping past the monster is safe': async t => {
       await begin(t); await t.eval(() => { const b = __hp.G.body; __hp.S.mons.forEach(m => Object.assign(m, { room: 0, st: 0, x: b.x + 5, z: b.z + 6, cd: 0, path: null })); }); for (const k of ['a', 'd', 'a', 'd']) { await t.page.keyboard.down('Control'); await t.key(k, 900); await t.page.keyboard.up('Control'); }
       t.same(await t.eval(() => [__hp.S.pl.me.st, __hp.S.mons[0].st === 0, __hp.S.noise.filter(n => n.u === 'me').length]), [0, true, 0], 'how you are, whether it still drifts, and the noises you made');
@@ -77,10 +88,11 @@ export default {
       await t.press('#shop .tabs [data-tab="equip"]'); await t.press('#shop [data-buy="toy"]'); await t.press('#shop .tabs [data-tab="upgrade"]'); const left = await coins(); t.same((await button('battery'))[0], left < (await button('battery'))[1], 'the toy battery shut once you have a toy, and the coins for it');
       await t.load(true); t.same([await coins(), (await save(t)).up.range], [left, 3], 'coins and level after opening the game again'); await begin(t); const b = await far(); t.check(a > 1 && b > a * 1.2, `a pebble is ${a.toFixed(1)} m away a moment after the throw, and ${b.toFixed(1)} m with three levels`);
     } },
+    // (st 0 is the monster on its rounds, which can pass the pebble by themselves: it has to come because it heard it)
     'a pebble leads the monster away from you, and a flare stops it': { spec: saved({ own: { flare: 1 } }), test: async t => {
       const mon = () => t.eval(() => { const m = __hp.S.mons[0]; return [m.x, m.z, m.st]; }), me = () => t.eval(() => __hp.S.pl.me.st);
       await begin(t); await beast(t, 0, 9); await toss(t, 0.9); await t.needs(() => { const n = __hp.S.noise.filter(n => n.src === 'pebble').pop(); if (n) window.__at = [n.x, n.z]; return !!n; }, 3000, 'the pebble came down without a sound'); const n = await t.eval(() => __at);
-      t.need(await t.until(() => { const m = __hp.S.mons[0]; return Math.hypot(m.x - __at[0], m.z - __at[1]) < 3; }, 4000), `the pebble fell at ${n.map(v => v.toFixed())}, and four seconds later the monster is at ${(await mon()).slice(0, 2).map(v => v.toFixed())}`); t.same(await me(), 0, 'how you are, standing still where you threw it');
+      t.need(await t.until(() => { const m = __hp.S.mons[0]; return m.st !== 0 && Math.hypot(m.x - __at[0], m.z - __at[1]) < 3; }, 4000), `the pebble fell at ${n.map(v => v.toFixed())}, and four seconds later the monster is at ${(await mon()).slice(0, 2).map(v => v.toFixed())}`); t.same(await me(), 0, 'how you are, standing still where you threw it');
       await t.run(300); await beast(t, 0, 7); await t.key('4', 50); await toss(t, 0); await t.needs(() => __hp.S.flares.length, 3000, 'the flare never went off'); const a = await mon(); await t.eval(() => { const b = __hp.G.body; __hp.tp(b.x, -0.4, b.z + 4); }); await t.run(4000); t.same([await mon(), await me()], [[a[0], a[1], 4], 0], 'where the monster stands, and how you are, after four seconds of splashing in front of it'); await t.needs(() => __hp.S.mons[0].st !== 4, 2000, 'it never got over the flare');
     } },
     'closing the page in a run gives back what you packed, less what you threw, and the coins stay': { spec: saved({ own: { bottle: 2, toy: 1 } }), test: async t => {
@@ -97,15 +109,22 @@ export default {
       await both(800); a.same(await b.eval(() => __hp.W.code), await a.eval(() => __hp.W.code), 'the code of the last door in the second window'); const h = await a.eval(() => __hp.G.host) ? a : b, g = h === a ? b : a;
       await h.eval(u => { const P = __hp.S.pl[u], me = __hp.G.body; __hp.S.mons = []; Object.assign(P, { st: 2, dx: me.x + 0.8, dy: 0.6, dz: me.z, downs: 1, rv: 0 }); }, g.uid); a.need(await both(1500, () => g.eval(() => __hp.V.pl[__hp.Net.uid].st === 2)), 'the second player does not know they are down');
       await h.page.keyboard.down('e'); const up = await both(5000, () => g.eval(() => __hp.V.pl[__hp.Net.uid].st === 0)); await h.page.keyboard.up('e'); a.check(up, 'held E next to a teammate who is down for five seconds and they are still down'); a.same(await h.eval(() => __hp.S.pl[__hp.Net.uid].revives), 1, 'rescues counted');
-      // one window at 7.5 pictures a second, the guest's and then the host's: the run's clock keeps time in both, walking covers the usual ground and isn't heard as running, and the host never takes the slow player for a cheat and puts them back
+      // one window at 7.5 pictures a second, the guest's and then the host's: the run's clock keeps time in both, walking covers the usual ground and isn't heard as running, and the host never takes the slow player for a cheat and puts them back; then the same for hopping along (landings are reported in the middle of a step) and for wading while marking spots (sent between two pictures)
       for (const [slow, who] of [[g, 'guest'], [h, 'host']]) {
         await slow.eval(() => { const raf = window.requestAnimationFrame.bind(window); window.__slow = 8; window.requestAnimationFrame = fn => { let k = window.__slow; const f = t => --k > 0 ? raf(f) : fn(t); return raf(f); }; });
-        await h.eval(u => { __hp.S.mons = []; const P = __hp.S.pl[u], d = __hp.W.boxes.filter(b => b.k === 'deck').sort((p, q) => (q.x1 - q.x0) - (p.x1 - p.x0))[0], x = d.x0 + 0.8, y = d.y1 + 0.02, z = (d.z0 + d.z1) / 2; Object.assign(P, { x, y, z, has: false, unsup: 0, tp: [P.tp[0] + 1, x, y, z] }); }, slow.uid);
-        await slow.eval(() => __hp.setYaw(-Math.PI / 2, 0)); await both(800);
-        const at = async () => ({ host: await h.eval(() => __hp.S.t), guest: await g.eval(() => __hp.G.clock), x: await slow.eval(() => __hp.G.body.x), tp: await h.eval(u => __hp.S.pl[u].tp[0], slow.uid), ran: await h.eval(u => __hp.S.pl[u].spr || 0, slow.uid) });
+        const put = async s => { await h.eval(([u, s]) => { __hp.S.mons = []; Object.assign(__hp.S.pl[u], { x: s[0], y: s[1], z: s[2], has: false, unsup: 0, spr: 0, tp: [__hp.S.pl[u].tp[0] + 1, ...s] }); }, [slow.uid, s]); await slow.eval(() => __hp.setYaw(-Math.PI / 2, 0)); await both(800); };
+        const dry = await h.eval(() => { const d = __hp.W.boxes.filter(b => b.k === 'deck').sort((p, q) => (q.x1 - q.x0) - (p.x1 - p.x0))[0]; return [d.x0 + 0.8, d.y1 + 0.02, (d.z0 + d.z1) / 2]; }); await put(dry);
+        const at = async () => ({ host: await h.eval(() => __hp.S.t), guest: await g.eval(() => __hp.G.clock), x: await slow.eval(() => __hp.G.body.x), tp: await h.eval(u => __hp.S.pl[u].tp[0], slow.uid), ran: await h.eval(u => __hp.S.pl[u].spr || 0, slow.uid), li: await slow.eval(() => __hp.G.body.li) });
         const near = (v, w, by, text) => a.check(Math.abs(v - w) <= by, `${text}: expected about ${w}, got ${v.toFixed(2)}`), p = await at(); await slow.page.keyboard.down('w'); await both(1500); await slow.page.keyboard.up('w'); const q = await at(); await both(2500); const r = await at();
         near(r.host - p.host, 4, 0.4, `seconds the run moved on in four seconds with a slow ${who}`); near(r.guest - p.guest, 4, 0.4, `seconds the guest's clock moved on in four seconds with a slow ${who}`);
-        near(q.x - p.x, 5.8, 0.8, `metres walked in a second and a half by a slow ${who}`); a.same(r.tp, p.tp, `times the host put a slow ${who} back`); near(r.ran - p.ran, 0, 0.01, `seconds of running the host heard while a slow ${who} only walked`); await slow.eval(() => { window.__slow = 1; }); await both(300);
+        near(q.x - p.x, 5.8, 0.8, `metres walked in a second and a half by a slow ${who}`); a.same(r.tp, p.tp, `times the host put a slow ${who} back`); near(r.ran - p.ran, 0, 0.01, `seconds of running the host heard while a slow ${who} only walked`);
+        // (at every sixth picture these hops come down in the middle of a step; at every eighth they happen to end with the picture)
+        await put(dry); await slow.eval(() => { window.__slow = 6; }); const u = await at(), kb = slow.page.keyboard; await kb.down('w'); for (const ms of [250, 300, 350]) { await kb.down(' '); await both(100); await kb.up(' '); await both(ms + 350); } await kb.up('w'); await both(500); const v = await at();
+        a.check(v.li - u.li >= 3, `a slow ${who} hopped three times and landed ${v.li - u.li} times`); near(v.ran - u.ran, 0, 0.01, `seconds of running the host heard while a slow ${who} only hopped along`); a.same(v.tp, u.tp, `times the host put a slow ${who} back while hopping`);
+        await slow.eval(() => { window.__slow = 8; }); await put(await h.eval(() => { const W = __hp.W, free = (x, z) => !W.boxes.some(b => x > b.x0 - 0.7 && x < b.x1 + 0.7 && z > b.z0 - 0.7 && z < b.z1 + 0.7); let best = [0]; for (const R of W.rooms.slice(0, 3)) for (let z = R.z0 + 1; z < R.z1 - 1; z += 0.5) for (let x = -12; x < 12; x += 0.5) { let n = 0; while (n < 16 && x + n * 0.5 < 12 && free(x + n * 0.5, z)) n++; if (n > best[0]) best = [n, x + 0.3, z]; } return [best[1], -0.4, best[2]]; }));
+        const from = await h.eval(() => __hp.S.nid); await kb.down('w'); for (const ms of [250, 200, 300, 250, 350, 200, 300]) { await kb.press('q'); await both(ms); } await kb.up('w'); await both(400);
+        const heard = await h.eval(([u, id]) => __hp.S.noise.filter(e => e.u === u && e.id > id).map(e => e.src), [slow.uid, from]); a.check(heard.length >= 2 && heard.every(k => k === 'wade'), `a slow ${who} waded along at the usual pace while marking spots, and the host heard: ${heard.join(', ') || 'nothing'}`);
+        await slow.eval(() => { window.__slow = 1; }); await both(300);
       }
     },
   },
@@ -131,7 +150,11 @@ export default {
     { name: 'the menu cannot be left', find: "$('resume').onclick = () => closePanels();", put: "$('resume').onclick = () => {};" },
     { name: 'coins are not saved', find: "const saveSave = () => store.set('hushpools:save', JSON.stringify(SAVE));", put: 'const saveSave = () => {};' },
     { name: 'a teammate cannot be pulled out', find: 'if (T2.rv >= 1) {', put: 'if (T2.rv >= 99) {', test: 'online' },
+    { name: 'a moving tile carries you twice as far as it goes', find: 'const dx = g.x0 - p.gx,', put: 'const dx = g.dx,', test: 'a moving tile and a turning plank carry you along' },
+    { name: 'a turning plank leaves you behind', find: 'const da = g.ang - p.gx;', put: 'const da = 0;', test: 'a moving tile and a turning plank carry you along' },
     { name: 'a slow screen plays in slow motion in a room', find: 'const dt = Math.min(MOST, (now - last) / 1000);', put: 'const dt = Math.min(G.online ? TICK : MOST, (now - last) / 1000);', test: 'online' },
-    { name: 'the steps of one slow picture are all stamped with the same moment', find: 'behind = i < n - 1 ? left : 0;', put: 'behind = 0;', test: 'online' },
+    { name: 'the steps of one slow picture are all stamped with the same moment', find: 'Net.played = at - left * 1000;', put: 'Net.played = at;', test: 'online' },
+    { name: 'a landing is stamped with the end of its step', find: 'sendReport((n - 1 - i) * h);', put: 'sendReport();', test: 'online' },
+    { name: 'a message between two pictures is stamped with when it was sent', find: 'it = playStep(h); }', put: 'it = playStep(h); Net.played = 0; }', test: 'online' },
   ],
 };

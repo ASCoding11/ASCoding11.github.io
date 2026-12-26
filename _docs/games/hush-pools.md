@@ -40,11 +40,16 @@ pose (`newPose`) for every new world, and the last level's materials are let go 
 
 **A slow screen (December 2026):** alone and in a room, one frame moves the game on by up to 0.15 s (`MOST`), in steps of at
 most 0.05 s (`TICK`, `playStep`), so down to 7 frames a second it keeps real time, and at 20 or more nothing differs. In a
-room, a report sent by a step that isn't the frame's last is stamped with that step's own moment (`behind`: the seconds of
-this frame still to be played), because the host works out speed from the stamps: three steps stamped at once would look
-like a sprint or a cheat. Stamps always rise (`Net.sent`), since the host skips a report no newer than the last. The host
-judges its own player every step too, but sends the run once a frame, after the last step, so its place, clock and stamp
-agree. A slow computer now sends as often as a fast one; what is sent, and what the host does with it, hasn't changed.
+room the host works out speed from the stamps on the reports, and three steps stamped at once would look like a sprint or a
+cheat, so a report carries the moment its own step ends. `Net.played` is that moment: `playFrame` sets it before every step,
+counting back from when the picture began (not from when it ran, which varies on a slow computer). `Net.at()` gives it to
+whatever stamps something, also a message sent between two pictures, so nothing is stamped later than a step still to come;
+it falls back to the real time in a hidden tab or when the two are more than a second apart. A landing partway through a
+step passes how much of the step was left (`late`). Stamps always rise (`Net.sent`), since the host skips a report no newer
+than the last. The host judges its own player every step too, but sends the run once a frame, after the last step
+(`pubDue`), so its place, clock and stamp agree. A guest works out the run's clock from the host's stamp, so moving tiles are
+where the host has them. A slow computer now sends as often as a fast one; the fields sent, and what the host does with
+them, haven't changed.
 
 **Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
 a game. Online play never pauses.
@@ -158,7 +163,10 @@ sideways), Memory Bridge (six rows of three tiles: the safe one in each row ligh
 you), Crushing Walls (one lane in three is safe, shown by a green light) and the Maintenance Lock: two red valves
 (hold E, loud) raise the water and a stair, four number pillars give the keypad code, and the door out opens.
 Everything that moves is worked out from the run's clock and seed (`updateDyn`, `plankAngle`, `moverPos`,
-`crushOut`, `memLit`), so every browser agrees without sending it.
+`crushOut`, `memLit`), so every browser agrees without sending it. A moving tile or a turning plank carries you by how far
+it has gone since your own last step (`p.gx`, `gy`, `gz` in `stepPlayer`), never by its own last move (`b.dx`): tiles and
+players don't take the same number of steps in a picture, and adding the tile's move on each of yours slid you off in one to
+two seconds. A jump of more than a metre (or a radian) is a jump in time, and carries nobody.
 
 **Items** (1–5): pebbles (6 to start, 3 more from each grey stone pile every 20 s; they skip on the water), bottles
 (loud, with an echo), wind-up toys (rattle for 8 s), flares (stun the monster for 5 s if it's within 6 m, and free

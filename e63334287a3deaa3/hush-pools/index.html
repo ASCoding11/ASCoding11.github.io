@@ -689,7 +689,7 @@ function newRoom(W, i, def, z0, D, inX, rnd) {
     stone(x, zz) { const b = R.boxes.slice().reverse().find(b => X(x) > b.x0 && X(x) < b.x1 && z(zz) > b.z0 && z(zz) < b.z1); W.stones.push({ id: W.stones.length, x: X(x) + 0.5, y: b ? b.y1 : TOP, z: z(zz) - 0.4, room: i }); },
     sign(x, y, zz, text, ry) { W.signs.push({ x: X(x), y, z: z(zz), text, ry: ry || 0, room: i }); },
     route(x, zz, o) { R.stops.push(Object.assign({ x: X(x), z: z(zz) }, o || {})); },
-    plank(x, zz, len, dir, ph) { const p = { type: 'rot', cx: X(x), cz: z(zz), top: TOP, hl: len / 2, hw: 0.65, dir, ph, ang: 0, dAng: 0, room: i }; R.planks.push(p); W.planks.push(p); return p; },
+    plank(x, zz, len, dir, ph) { const p = { type: 'rot', cx: X(x), cz: z(zz), top: TOP, hl: len / 2, hw: 0.65, dir, ph, ang: 0, room: i }; R.planks.push(p); W.planks.push(p); return p; },
     mover(x, zz, w, d, ax, az, per, ph) { w *= D.scale; d *= D.scale; const b = addBox(W, R, X(x) - w / 2, X(x) + w / 2, TOP - 0.5, TOP, z(zz) - d / 2, z(zz) + d / 2, 'mover');
       W.dyn.push({ type: 'move', b, cx: X(x), cz: z(zz), hw: w / 2, hd: d / 2, ax, az, per, ph }); b.mi = W.movers.length; W.movers.push(W.dyn[W.dyn.length - 1]); return b; },
     crusher(x, zz, ph) { const b = addBox(W, R, X(x) - 3.8, X(x) - 1.2, TOP + 0.02, TOP + 2.2, z(zz) - 1.2, z(zz) + 1.2, 'crusher', { walk: false });
@@ -937,7 +937,7 @@ function updateDyn(W, t, dt, feet, st) {
     b.dx = b.x0 - ox; b.dy = b.y1 - oy; b.dz = b.z0 - oz;
     if (Math.abs(b.dx) > 1 || Math.abs(b.dz) > 1 || Math.abs(b.dy) > 1) b.dx = b.dy = b.dz = 0;   // a jump in time: no carrying
   }
-  for (const p of W.planks) { const a = plankAngle(p, t), da = a - p.ang; p.dAng = Math.abs(da) > 1 ? 0 : da; p.ang = a; }
+  for (const p of W.planks) p.ang = plankAngle(p, t);
   const R9 = W.rooms[W.rooms.length - 1];
   R9.wy = st.vOpen < 0 ? 0 : Math.min(0.35, Math.max(0, t - st.vOpen) * 0.08);
 }
@@ -945,7 +945,7 @@ function updateDyn(W, t, dt, feet, st) {
 // ---- The player's body ----
 // p: { x, y, z, vx, vy, vz, gr (box, plank or pool floor underfoot), inW (feet in the water), my (lowest feet height since
 // the last report), li (landings so far), lv (speed of the last landing; -1 a climb), ev (what happened this step, for sounds) }
-function newBody(x, y, z) { return { x, y, z, vx: 0, vy: 0, vz: 0, gr: null, inW: false, my: y, li: 0, lv: 0, ev: [] }; }
+function newBody(x, y, z) { return { x, y, z, vx: 0, vy: 0, vz: 0, gr: null, gx: 0, gy: 0, gz: 0, inW: false, my: y, li: 0, lv: 0, ev: [] }; }
 function overlapXZ(p, b, r) { return p.x + r > b.x0 && p.x - r < b.x1 && p.z + r > b.z0 && p.z - r < b.z1; }
 function plankLocal(pl, x, z) { const dx = x - pl.cx, dz = z - pl.cz, c = Math.cos(-pl.ang), s = Math.sin(-pl.ang); return [dx * c - dz * s, dx * s + dz * c]; }
 function onPlank(pl, x, z, m) { const l = plankLocal(pl, x, z); return Math.abs(l[0]) <= pl.hw + m && Math.abs(l[1]) <= pl.hl + m; }
@@ -975,11 +975,17 @@ function moveAxis(p, boxes, ax, d, r, H) {
 function stepPlayer(W, p, inp, dt) {
   const T = TUNING, r = T.radius, H = T.height, R = roomAt(W, p.z), boxes = R.near, planks = R.nearPlanks;
   p.ev.length = 0;
-  // carried by what we stand on
+  // carried by what we stand on: as far as it has moved since our own last step (p.gx, gy, gz), however many steps the
+  // tiles and we took in between. Adding the tile's last move on every step slid you off it at most screen speeds.
   const g = p.gr;
-  if (g) {
-    if (g.type === 'rot') { if (g.dAng) { const dx = p.x - g.cx, dz = p.z - g.cz, c = Math.cos(g.dAng), s = Math.sin(g.dAng); p.x = g.cx + dx * c - dz * s; p.z = g.cz + dx * s + dz * c; p.h = (p.h || 0) - g.dAng; } p.y = g.top; }
-    else { p.x += g.dx; p.z += g.dz; if (g.dy) p.y = Math.max(p.y + g.dy, g.y1 - 0.02); if (g.cur) p.x += g.cur * dt; }
+  if (g && g.type === 'rot') {
+    const da = g.ang - p.gx;
+    if (da && Math.abs(da) <= 1) { const dx = p.x - g.cx, dz = p.z - g.cz, c = Math.cos(da), s = Math.sin(da); p.x = g.cx + dx * c - dz * s; p.z = g.cz + dx * s + dz * c; p.h = (p.h || 0) - da; }
+    p.y = g.top;
+  } else if (g) {
+    const dx = g.x0 - p.gx, dy = g.y1 - p.gy, dz = g.z0 - p.gz;
+    if (Math.abs(dx) <= 1 && Math.abs(dy) <= 1 && Math.abs(dz) <= 1) { p.x += dx; p.z += dz; if (dy) p.y = Math.max(p.y + dy, g.y1 - 0.02); }   // further than that is a jump in time: no carrying
+    if (g.cur) p.x += g.cur * dt;
   }
   for (let i = 0; i < boxes.length; i++) { const b = boxes[i]; if ((b.k === 'crusher' || b.k === 'mover') && (b.dx || b.dz) && p.y < b.y1 - 1e-3 && p.y + H > b.y0 && overlapXZ(p, b, r)) pushOut(p, b, r); }
   const wy = R.wy, wet = p.y < wy - 0.08;
@@ -1008,7 +1014,7 @@ function stepPlayer(W, p, inp, dt) {
   if (land) {
     p.y = top;
     if (!wasGr) { p.li++; if (p.mant) { p.lv = -1; p.ev.push('climb'); } else { p.lv = p.vy; p.ev.push(top < wy - 0.08 ? 'splash' : 'land'); } }
-    p.vy = 0; p.gr = land;
+    p.vy = 0; p.gr = land; p.gx = land.type === 'rot' ? land.ang : land.x0; p.gy = land.y1; p.gz = land.z0;
   } else p.gr = null;
   p.inW = p.y < wy - 0.08;
   if (p.inW && !wet && !p.ev.includes('splash')) p.ev.push('splash');   // stepped down into it (off a sinking tile, say)
@@ -1037,7 +1043,7 @@ function landNoise(sup, x, z, lv) {
 const predBody = newBody(0, 0, 0);
 function predictLanding(W, p, inp, maxT) {
   const q = predBody, h = 1 / 60, n = Math.ceil((maxT || 2) / h);
-  Object.assign(q, { x: p.x, y: p.y, z: p.z, vx: p.vx, vy: p.vy, vz: p.vz, gr: p.gr, inW: p.inW, mant: 0, my: p.y, li: 0, lv: 0, h: p.h || 0 });
+  Object.assign(q, { x: p.x, y: p.y, z: p.z, vx: p.vx, vy: p.vy, vz: p.vz, gr: p.gr, gx: p.gx, gy: p.gy, gz: p.gz, inW: p.inW, mant: 0, my: p.y, li: 0, lv: 0, h: p.h || 0 });
   const qi = { mx: inp.mx, mz: inp.mz, jump: false, sprint: inp.sprint, crouch: inp.crouch };
   for (let i = 1; i <= n; i++) {
     stepPlayer(W, q, qi, h);
@@ -2349,10 +2355,14 @@ const lagged = f => SET.lag > 0 ? setTimeout(f, SET.lag) : f();
 const Net = {
   ready: false, uid: null, db: null, offset: 0, room: null, refs: null, j: 0, hbT: 0,
   now() { return Date.now() + this.offset; },
-  // The stamp on what we send. ago: how many seconds ago it was true (a slow screen plays a few steps in one picture). Stamps
-  // always rise, because the host doesn't judge a report that isn't newer than the last one; only a clock put right can take one back.
+  // How far the game has been played, on the room's clock: a slow screen plays a few steps in one picture, and between two pictures
+  // you are still where the last one left you. With no pictures coming (a hidden tab) that is now.
+  played: 0,
+  at() { const t = this.now(); return document.hidden || Math.abs(t - this.played) > 1000 ? t : this.played; },
+  // What we send is stamped with that moment, not with when it went out. ago: how many seconds before it. Stamps always rise,
+  // because the host doesn't judge a report that isn't newer than the last one; only a clock put right can take one back.
   sent: 0,
-  stamp(ago) { const t = Math.round(this.now() - ago * 1000), up = this.sent + 1; return this.sent = up > t && up - t < 500 ? up : t; },
+  stamp(ago) { const t = Math.round(this.at() - ago * 1000), up = this.sent + 1; return this.sent = up > t && up - t < 500 ? up : t; },
   async init() {
     if (this.ready) return;
     if (!window.firebase || !firebase.database) {
@@ -2449,7 +2459,7 @@ function sendAct(a) {
 }
 // The run as one small JSON object.
 function encodeRS(S) {
-  const o = { v: 1, ph: S.ph, g: S.g, df: S.df, sd: S.seed, t: r2(S.t), ts: Math.round(Net.now() - behind * 1000), cp: S.cp, ct: r2(S.count || 0) };
+  const o = { v: 1, ph: S.ph, g: S.g, df: S.df, sd: S.seed, t: r2(S.t), ts: Math.round(Net.at()), cp: S.cp, ct: r2(S.count || 0) };
   if (S.ph === 'lobby' || S.ph === 'count') return o;
   const pl = {};
   for (const u in S.pl) { const P = S.pl[u]; if (P.gone && Date.now() - (P.goneAt || 0) > TUNING.rejoin * 1000) continue;
@@ -3043,10 +3053,10 @@ function doorCheck() {
 // ---- The loop ----
 let last = performance.now(), frameN = 0;
 // One picture moves the game on by up to MOST seconds, in steps of at most TICK, so a slow computer doesn't run it in slow
-// motion. In a room too: each step's report says when that step was (behind: how many seconds of this picture are still to
-// be played after it), so the host judges it like one from a fast computer. At 20 pictures a second or more it is one step.
+// motion. In a room too: each step's report says when that step was (Net.played), so the host judges it like one from a
+// fast computer. At 20 pictures a second or more it is one step.
 const TICK = 0.05, MOST = 0.15, ticks = dt => Math.max(1, Math.ceil(dt / TICK - 1e-6));
-let behind = 0, pubDue = false;
+let pubDue = false;
 const tmpV = new THREE.Vector3(), tmpV2 = new THREE.Vector3();
 function resize() { dirty = true; renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
 addEventListener('resize', resize);
@@ -3179,8 +3189,8 @@ function inputVec() {
 function playFrame(dt) {
   if (G.online && Net.refs) { if (frameN % 30 === 0) onlineTick(); }
   let it = null;
-  try { for (let n = ticks(dt), i = 0, left = dt; i < n; i++) { const h = Math.min(TICK, left); left -= h; behind = i < n - 1 ? left : 0; it = playStep(h); } }
-  finally { behind = 0; }
+  const at = Net.now() - (performance.now() - last);   // when this picture is, on the room's clock
+  for (let n = ticks(dt), i = 0, left = dt; i < n; i++) { const h = Math.min(TICK, left); left -= h; Net.played = at - left * 1000; it = playStep(h); }
   if (pubDue) { pubDue = false; hostPublish(); }
   // draw
   drawWorld(dt, it);
@@ -3217,7 +3227,7 @@ function playStep(dt) {
     renderHotbar(); renderSnaps();
   }
   // run clock for everything that moves
-  if (!G.host && V.ph === 'run') { const est = V.t + Math.max(0, Net.now() - V.ts) / 1000 - behind; G.clock = Math.abs(G.clock + dt - est) > 0.3 ? est : G.clock + dt + (est - G.clock - dt) * 0.1; }
+  if (!G.host && V.ph === 'run') { const est = V.t + Math.max(0, Net.now() - V.ts) / 1000; G.clock = Math.abs(G.clock + dt - est) > 0.3 ? est : G.clock + dt + (est - G.clock - dt) * 0.1; }
   else if (G.host) G.clock = G.S.t;
   // teleports from the host
   // (the landing count carries over: the host compares it with the last one it saw, so restarting it at 0 could hide
@@ -3240,7 +3250,7 @@ function playStep(dt) {
       stepPlayer(W, G.body, inp, h); if (i === 0) inp.jump = false; bodyEvents(); G.repT += h;
       // a landing, a splash or a pull-up is reported on the step it happens, so the host judges the rim where you really
       // came down (with 20 Hz reports alone it judged about 6% of landings from a spot 50 ms later)
-      if (G.body.ev.includes('land') || G.body.ev.includes('splash') || G.body.ev.includes('climb')) sendReport();
+      if (G.body.ev.includes('land') || G.body.ev.includes('splash') || G.body.ev.includes('climb')) sendReport((n - 1 - i) * h);
     }
     if (V.ph === 'run' && Math.hypot(G.body.vx, G.body.vz) > 1 && roomAt(W, G.body.z).i === 0) { G.moveT += dt; if (G.moveT > 1) tip('quiet'); }
   } else { G.repT += dt; if (!G.host) updateDyn(W, G.clock, dt, dynFeet(), V); }
@@ -3254,11 +3264,12 @@ function playStep(dt) {
   runEvents(dt);
   return it;
 }
-function sendReport() {
+// late: how many seconds of this step are still to be played after it
+function sendReport(late = 0) {
   const rep = { x: G.body.x, y: G.body.y, z: G.body.z, my: G.body.my, li: G.body.li, lv: G.body.lv, tp: G.tpSeen };
   if (G.host) { if (!G.S.pl[myUid()]) G.S.pl[myUid()] = newPlayerRec(myName()); hostSense(G.S, G.W, myUid(), rep, Math.max(G.repT, 1 / 120)); }
   // the host sends the run once a picture, as it stands after its last step
-  if (G.online) { if (!G.host) Net.upd(nodeBase(), behind); else if (behind) pubDue = true; else hostPublish(); }
+  if (G.online) { if (G.host) pubDue = true; else Net.upd(nodeBase(), late); }
   G.body.my = G.body.y; G.repT = 0;
 }
 function dynFeet() {
