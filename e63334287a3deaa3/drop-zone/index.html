@@ -7845,6 +7845,7 @@ function poseModel(e,dt){
   if(!e.present||e.st==='bus'||e.st==='out'){m.visible=false;u.lst=e.st;u.dk=u.rk=0;return}
   // knocked out: they fall (fallPose), then after a second they shrink away into a puff (reduced motion: they just topple and
   // stay until they go)
+  u.legs[0].position.y=u.legs[1].position.y=.86;   // (raised at the end on a downhill run)
   if(!e.alive){e.dieT+=dt;const t=e.dieT,sc=RM||t<1.15?1:Math.max(0,1-(t-1.15)/.2);
     if(RM){m.rotation.set(0,e.yaw,Math.min(1.5,t*5));m.position.set(e.pos.x,e.pos.y+Math.min(.25,t),e.pos.z)}else fallPose(e,u,t,Math.max(.001,sc));
     if(sc<.4&&!u.poof){u.poof=1;if(m.visible&&e.pos.distanceToSquared(camera.position)<1600)for(let i=0;i<9;i++)bit(_p.set(e.pos.x,e.pos.y+.5,e.pos.z).add(rv(.7)),rv(1.4,1.5),i%3?0xf2f2ee:e.hex||0xffffff,.14+Math.random()*.08,.6,-1.2)}
@@ -8020,6 +8021,12 @@ function poseModel(e,dt){
   if(lo||air||e.glide){u.hr=HEAD_FREE;   // (so it comes in over a moment on landing or getting up)
     u.sx=(u.sx||0)*(1-k8);u.sz=(u.sz||0)*(1-k8);m.position.x-=u.sx;m.position.z-=u.sz}   // (and going down, the figure eases back)
   else{u.hr=(u.hr||HEAD_RUN)+((u.swOn||u.relT<SWING_REL||u.lxEw>0?HEAD_FREE:HEAD_RUN)-(u.hr||HEAD_RUN))*k8;headKeep(e,u,m,u.hr)}
+  // drawn back like that while running downhill, the ground under the figure is higher than under the body, so the legs come
+  // up into it by the difference (only ever up, so an edge never pulls it down). The slope is from its own steps: no world query.
+  {const x=e.pos.x-u.rsX,z=e.pos.z-u.rsZ,d=Math.hypot(x,z),dy=e.pos.y-u.rsY;u.rsX=e.pos.x;u.rsY=e.pos.y;u.rsZ=e.pos.z;
+    if(d>.005){u.rsWX=x/d;u.rsWZ=z/d}
+    u.rsK=(u.rsK||0)+((e.onGround&&d>.005&&d<1&&dy<0&&-dy<d*1.3?-dy/d:0)-(u.rsK||0))*(1-Math.exp(-dt*20));
+    L0.position.y=L1.position.y=.86+u.rsK*Math.max(0,(u.sx||0)*(u.rsWX||0)+(u.sz||0)*(u.rsWZ||0))/BS}
   if(u.glk>.01&&!u.gun.visible){u.glider.updateMatrix();const w=ge*(e.glide?1:clamp(u.glk*2-.6,0,1));for(let k=0;k<2;k++){const h=GS?GS.hands[k]:null;if(GS&&!h)continue;if(h)_ht.set(h[0],h[1],h[2]);else _ht.set(k?.48:-.48,0,0);_ht.applyMatrix4(u.glider.matrix);armIK(u,k,_ht,GS&&GS.pole?GS.pole[k]:GLIDE_POLE[k],w)}}
   // ---- the held item. A weapon sits with its grip in the right hand (HOLD), turned a little toward where the
   // crosshair is, and tips up and down with the aim; everything else here is added on top and turns about the hand.

@@ -255,6 +255,23 @@ export default {
         t.check(all > 2000 && head / all >= 0.95 && lean > 0.15, `running ${way} with ${item} out, ${(head / all * 100).toFixed(0)}% of the drawn head counted from the side (${all} shots; head ${(lean * 100).toFixed(1)} cm ahead of the drawn feet)`);
       }
     },
+    'running down stairs, the feet stay on them': async t => {
+      await field(t); await t.run(600);
+      // down the first of the map's stairs (a smooth ramp under the steps): how far the lower foot is drawn under the surface
+      await t.eval(() => { const D = __dz, r = D.ramps.find(r => r.piece == null), at = [[r.ax0 + 2, r.az0 + .3], [r.ax1 - .3, r.az0 + 2], [r.ax0 + 2, r.az1 - .3], [r.ax0 + .3, r.az0 + 2]],
+        h = at.map(c => D.rampH(r, c[0], c[1])), i = h.indexOf(Math.max(...h)), [dx, dz] = [[0, -1], [1, 0], [0, 1], [-1, 0]][i];   // (dx, dz: uphill)
+        D.keys.clear(); D.teleport(r.ax0 + 2 + dx * 1.8, r.az0 + 2 + dz * 1.8, r.base + 4.15); D.player.yaw = Math.atan2(dx, dz); window.__stair = r; });
+      await t.run(600); await t.eval(() => { __dz.keys.add('KeyW'); });
+      const low = [];
+      for (let i = 0; i < 30; i++) { await t.run(34); const f = await t.eval(() => { const D = __dz, p = D.player, m = p.model, V = p.pos.constructor, r = window.__stair, h = D.rampH(r, p.pos.x, p.pos.z);
+          if (!(p.onGround && h >= 0 && Math.abs(h - p.pos.y) < .06 && Math.hypot(p.vel.x, p.vel.z) > 5)) return null; m.updateMatrixWorld(true);
+          return Math.min(...m.userData.legs.map(L => { const a = .0831 - .1625 - L.k; L.updateMatrix(); const v = new V(0, -.4215 * Math.cos(.0831) - .4414 * Math.cos(a), -.4215 * Math.sin(.0831) - .4414 * Math.sin(a)).applyMatrix4(L.matrix).applyMatrix4(m.matrixWorld);
+            const g = D.rampH(r, v.x, v.z); return g < 0 ? 9 : v.y - g; })); });
+        if (f != null && f < 9) low.push(f); }
+      await t.eval(() => { __dz.keys.clear(); });
+      low.sort((a, b) => a - b); const mid = low[low.length >> 1];
+      t.check(low.length > 8 && mid > -0.1, `running down the stairs the lower foot was typically ${(mid * 100).toFixed(0)} cm from the surface (${low.length} frames)`);
+    },
     'a jump gathers the knees over the top and reaches down to land': async t => {
       await field(t); await t.run(600);
       // every other frame of a jump on the spot: how fast it is rising, and how far the lower foot is off the spot you are on
@@ -326,6 +343,7 @@ export default {
     { name: 'a hit carries the head out of its box', find: 'headKeep(e,u,m,u.hr)}', put: '}', test: 'whoever fired sees the hit, and the head stays where a shot at it counts' },
     { name: 'a hit does not twist the shoulders', find: '-side*.4*k*up', put: '0', test: 'whoever fired sees the hit, and the head stays where a shot at it counts' },
     { name: 'a runner leans out past the head box', find: 'HEAD_STAND=.03,', put: 'HEAD_STAND=9,', test: 'running, a shot anywhere on the drawn head from the side counts' },
+    { name: 'a runner sinks into the stairs going down', find: '.86+u.rsK*', put: '.86+0*u.rsK*', test: 'running down stairs, the feet stay on them' },
     { name: 'the legs hang stiff through a jump', find: 'T=Math.sin(Math.PI*clamp(p/.85,0,1))', put: 'T=0', test: 'a jump gathers the knees over the top and reaches down to land' },
     { name: 'the thighs have open ends', find: 'for(let k=0;k<UP.length-1;k++)', put: 'for(let k=0;k<0;k++)', test: 'running any way, no open trouser leg shows under the belt' },
     { name: 'walls are free', find: 'if(tryBuild(sp,p)){p.mats-=COST;', put: 'if(tryBuild(sp,p)){', test: 'a wall costs ten scrap, and there is none without' },
