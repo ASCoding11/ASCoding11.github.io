@@ -45,7 +45,7 @@ export default guessGame('teamsheet', {
         const bad = [], text = s => document.querySelector(s).textContent, paint = c => { const e = document.createElement('i'); e.style.background = c; return e.style.backgroundColor; };
         __game.LU.forEach((l, i) => {
           const k = __game.POOL.findIndex(x => x[0] === i), who = `${l.team} ${l.year}: `; if (k < 0) return bad.push(who + 'nobody can be missing'); localStorage['teamsheet:unlcur'] = JSON.stringify({ k, g: [], done: false, win: false }); __game.load();
-          const over = text('.match'), left = [l.team, l.vs, String(l.year), l.score].filter(w => !over.includes(w)); if (left.length) bad.push(`${who}“${over}” leaves out ${left}`);
+          const over = text('.match'), left = [l.team, l.vs, String(l.year), l.score].filter(w => !over.includes(w)); if (left.length) bad.push(`${who}“${over}” leaves out ${left}`); if (over.split(l.year).length > 2) bad.push(`${who}“${over}” says the year twice`);
           const lines = [...document.querySelectorAll('.pitch .line')].reverse().map(e => e.querySelectorAll('.pl').length), f = text('#form'); if (lines.join('-') !== '1-' + f || lines.reduce((a, b) => a + b) !== 11) bad.push(`${who}${lines.join('-')} on the pitch, and it says ${f}`);
           const shirt = paint(l.club ? FOOTBALL.CLUBS[l.club][2] : l.c[0]), odd = [...document.querySelectorAll('.pl:not(.q) .sh')].filter(e => e.style.backgroundColor !== shirt).length; if (odd) bad.push(`${who}${odd} shirts of another colour`);
         }); return [__game.LU.length, bad];
@@ -69,6 +69,7 @@ export default guessGame('teamsheet', {
     } },
   },
   breaks: [
+    { name: 'a final with the year in its name says it twice', find: "l.comp+(l.comp.includes(l.year)?'':' '+l.year)+' v '", put: "l.comp+' '+l.year+' v '", test: MATCH },
     { name: 'the arrow keys choose, and a whole name typed goes first', file: '../football-data/kit.js', find: 'if (moved && !ul.hidden', put: 'if (false', test: EXACT },
     { name: 'a miss gives no hint', find: "if(S.done||miss>=1)", put: 'if(S.done)', test: 'a wrong name helps, the right one wins' },
     { name: 'a sixth guess', find: 'S.g.length>=MAX', put: 'S.g.length>MAX', test: '5 wrong names lose, the same one twice does not count' },
@@ -82,7 +83,7 @@ export default guessGame('teamsheet', {
     { name: 'the squares shared have no gaps', find: "+'⬜'.repeat(Math.max(0,MAX-st.g.length))", put: '', test: STATS },
     { name: 'Enter takes the first name', file: KIT, find: 'if (moved && !ul.hidden && list[hi]) return choose(list[hi]);', put: 'if (list[0]) return choose(list[0]);', test: ARROWS },
     { name: 'a click on a name does nothing', file: KIT, find: "if (li) choose(list[+li.getAttribute('data-i')]);", put: '', test: ARROWS },
-    { name: 'the team is said to have played itself', find: "l.comp+' '+l.year+' v '+l.vs", put: "l.comp+' '+l.year+' v '+l.team", test: MATCH },
+    { name: 'the team is said to have played itself', find: "' v '+l.vs+", put: "' v '+l.team+", test: MATCH },
     { name: 'a formation that is not how they stand', file: 'lineups.js', find: "score: 'won 1–0', f: '3-4-2-1'", put: "score: 'won 1–0', f: '3-4-3'", test: MATCH },
     { name: 'clubs play in their second colour', find: '[K.club(l.club)[2],K.club(l.club)[3]]', put: '[K.club(l.club)[3],K.club(l.club)[2]]', test: MATCH },
     { name: 'gaps are drawn, not dealt out', file: KIT, find: 'return permCache[ck][((d % n) + n) % n];', put: 'return Math.floor(mulberry32(d)() * n);', test: DAILY },
