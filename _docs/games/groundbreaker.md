@@ -79,7 +79,9 @@ why) before changing it.
   stride. It is mixed in inside the move (`js/chars.js`, `proc: 'jump'`), because a layer can't do it: `actor.layer` poses are
   drawn first and the moves cover them.
 - **Flying.** Nothing in the air holds one shape. Straight flight and the boost each have two ends of a gust to drift
-  between (`cruiseB`, `boostB`), mixed by `Poses.gust` on `S.wind`, arms and legs on their own times. Hanging still has three:
+  between (`cruiseB`, `boostB`), mixed by `blown()` in `hero.js`: the back, each arm and the legs have a gust of their own, about one a second.
+  The legs scissor from the hip between the two ends (a thigh going forward while its shin goes back leaves the foot where it was).
+  `tests/moves.js` flies ten seconds of each and checks how long one shape is held and how far each hand and foot goes. Hanging still has three:
   `hang()` in `hero.js` carries him from `hoverB` through `hover` to `hoverC` on one gust for the arms and another for the legs,
   so he really reaches both ends (the .6 given to `gust` there leaves out its small swings, which used to leave him nearly still
   for a few seconds now and then). A story scene that hangs him in the air sets `P.pose = 'hanging'` for the same drift, never

@@ -45,10 +45,12 @@
     // hanging still: one gust carries him from one end (hoverB) through the middle (hover) to the other (hoverC), so he really gets to both
     function hang(T1, g, mask) { var w = M.clamp((g - .5) * 2.6, -1, 1); if (w < 0) AN.mix(T1, PO.hoverB, M.smooth(-w), mask); else AN.mix(T1, PO.hoverC, M.smooth(w), mask); }
     function hanging(T1) { AN.copy(T1, PO.hover); hang(T1, gust(S.bob, .55, .6), TOP); hang(T1, gust(S.bob + 3, .5, .6), LEGS); }
+    // the wind has the back, each arm and the legs on clocks of their own, and every gust goes nearly all the way: half a gust in all of them at once looks like none
+    function blown(T1, to, k, n) { AN.mix(T1, to, k * gust(S.wind, n, .6), GB.Chars.MASK.trunk); AN.mix(T1, to, k * gust(S.wind + 23, n * 1.25, .6), GB.Chars.MASK.armL); AN.mix(T1, to, k * gust(S.wind + 47, n * .9, .6), GB.Chars.MASK.armR); AN.mix(T1, to, k * gust(S.wind + 11, n * 1.1, .6), LEGS); }
     function flying(T1) {
       var k = flyK * (1 - boostK), b = flyK * boostK, t = M.clamp(sb.x / .8, -1, 1), l = M.clamp(sl.x / .8, -1, 1), n = M.clamp(sn.x, -1, 1), s = flyK * (1 - .3 * boostK);
-      AN.mix(T1, PO.cruiseB, k * M.smooth(gust(S.wind, 1.15)), TOP); AN.mix(T1, PO.cruiseB, k * M.smooth(gust(S.wind + 11, 1.6)), LEGS);
-      if (b > .01) { AN.mix(T1, PO.boostB, b * M.smooth(gust(S.wind, 1.9)), TOP); AN.mix(T1, PO.boostB, b * M.smooth(gust(S.wind + 7, 2.3)), LEGS); }
+      blown(T1, PO.cruiseB, k, 1.15);
+      if (b > .01) blown(T1, PO.boostB, b, 1.35);
       if (Math.abs(n) > .01) AN.mix(T1, n > 0 ? PO.flyUp : PO.flyDn, Math.abs(n) * s);
       if (Math.abs(t) > .01) AN.mix(T1, t < 0 ? PO.flyL : PO.flyR, Math.abs(t) * s, TOP); if (Math.abs(l) > .01) AN.mix(T1, l < 0 ? PO.flyL : PO.flyR, Math.abs(l) * s, LEGS);
     }
