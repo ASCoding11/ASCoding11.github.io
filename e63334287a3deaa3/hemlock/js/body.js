@@ -167,6 +167,8 @@
     for (const v of o.bi) this.bi.push(v);
     for (const v of o.bw) this.bw.push(v);
     for (const i of o.idx) this.idx.push(i + base);
+    // (a photo-real corner's place in its picture, which picture, its own normal and colour: real.js)
+    for (const k of ['uv', 'ap', 'nr', 'co']) if (o[k]) o[k].forEach((v, i) => { (this[k] || (this[k] = []))[base + i] = v; });
     if (o.mph) {
       const all = this.mph || (this.mph = Array.from({ length: NM }, () => []));
       o.mph.forEach((om, t) => { const m = all[t]; while (m.length < base * 3) m.push(0); for (const v of om) m.push(v * s); });
@@ -212,6 +214,50 @@
     if (y > TOP) return 9;
     const t = torsoAt(y, g), dz = z > t[2] ? Math.max(0, z - t[2] - bustZ(x, y)) : t[2] - z;
     return Math.pow(Math.abs(x) / t[0], TE) + Math.pow(dz / t[1], TE);
+  }
+  // The strap and the scarf's hanging end are cut to the built chest; a photo-real one has lapels and folds that stand
+  // out further, so their corners are moved out to lie on what is really there (mid: the torso's middle at a height).
+  function layOnChest(b, over, tail, mid) {
+    const pts = [], on = i => b.ap && b.ap[i] && b.gar[i] === G_TORSO, P = b.pos;
+    for (let i = 0; i < b.idx.length; i += 3) {
+      const t = [b.idx[i], b.idx[i + 1], b.idx[i + 2]];
+      if (!t.every(on)) continue;
+      // (points all over the triangle, not only its corners)
+      for (let u = 0; u <= 3; u++) for (let v = 0; v <= 3 - u; v++) pts.push([0, 1, 2].map(k => (P[t[0] * 3 + k] * u + P[t[1] * 3 + k] * v + P[t[2] * 3 + k] * (3 - u - v)) / 3));
+    }
+    // how far forward (s 1) or back (s -1) the chest comes within (rx, ry) of (x, y)
+    const far = (x, y, s, rx, ry) => { let z = -9; for (const p of pts) if (Math.abs(p[0] - x) < rx && Math.abs(p[1] - y) < ry && s * p[2] > z && s * (p[2] - mid(y)) > 0) z = s * p[2]; return z; };
+    // (a strap goes round the sides too: its corners move out from the middle of the chest, whichever way they face)
+    const round = pts.map(p => { const z = p[2] - mid(p[1]); return [Math.atan2(p[0], z), p[1], Math.hypot(p[0], z)]; });
+    let under = null;
+    for (const [first, count, off, onTop] of over) {
+      const need = [];
+      for (let i = first; i < first + count; i++) {
+        const x = P[i * 3], y = P[i * 3 + 1], z = P[i * 3 + 2] - mid(y), a = Math.atan2(x, z), r = Math.hypot(x, z);
+        let f = 0;
+        for (const p of round) if (Math.abs(p[1] - y) < 0.028 && p[2] > f && Math.abs(Math.atan2(Math.sin(p[0] - a), Math.cos(p[0] - a))) * r < 0.024) f = p[2];
+        need.push(f ? Math.max(0, f + off - r) : 0);
+      }
+      // (evened out along each edge, never below what a corner needs, so the edges stay smooth lines)
+      const near = (l, i, fn) => fn(l[(i + count - 2) % count], l[i], l[(i + 2) % count]);
+      const wide = need.map((v, i) => near(need, i, Math.max)), soft = wide.map((v, i) => near(wide, i, (a, b, c) => (a + b + c) / 3));
+      // (a band laid on a wider one moves at least as far as it, or that one would show through)
+      if (onTop && under) for (let i = 0; i < count; i++) soft[i] = Math.max(soft[i], under[i]);
+      under = soft;
+      for (let i = 0; i < count; i++) {
+        if (!soft[i]) continue;
+        const j = first + i, m = mid(P[j * 3 + 1]), z = P[j * 3 + 2] - m, r = Math.hypot(P[j * 3], z), k = (r + soft[i]) / r;
+        P[j * 3] *= k; P[j * 3 + 2] = m + z * k;
+      }
+    }
+    if (!tail) return;
+    let last = 0;
+    tail.at.forEach((first, j) => {
+      const [x, y, z, w, depth] = tail.secs[j];
+      last = Math.max(0, far(x, y, 1, w + 0.006, 0.022) + 0.004 - (z - depth));
+      for (let i = first; i < first + tail.n; i++) P[i * 3 + 2] += last;
+    });
+    P[tail.cap * 3 + 2] += last;
   }
   // the height of the torso's top at (x, z) (below lo when (x, z) is beyond its sides)
   function torsoTop(x, z, g, lo) { let a = lo, b = TOP; if (torsoF(x, a, z, g) >= 1) return a; for (let i = 0; i < 22; i++) { const m = (a + b) / 2; if (torsoF(x, m, z, g) < 1) a = m; else b = m; } return (a + b) / 2; }
@@ -315,6 +361,8 @@
     const shY = s => SL ? 1 - 0.14 * (1 - smooth(0.04, 0.12, s)) : 1;
     const top = L.outfit === 1 ? VEST : TUNIC, bare = L.outfit === 2, long = !bare && L.sleeve === 1;
     // ---- torso
+    const real = HK.Real.on;
+    if (!real) {
     b.gm = G_TORSO;
     const NR = BUST && q ? 28 : N, secs = [];          // (more corners round a bust)
     for (const t of TS) secs.push([[0, t[0], t[3]], [t[1] * g, 0, 0], [0, 0, t[2] * g], t[0] < 0.99 ? PANTS : top, wTorso(t[0])]);
@@ -350,6 +398,9 @@
       b.idx.push(s0, s2, s1);
       for (let k = 0; k < 3; k++) { const y = yb + 0.034 + k * 0.03, w2 = hw * (y - yb) / (yt - yb) + 0.007, t = k % 2 ? 0.004 : -0.004; b.ribbon([P(-w2, y + 0.0035 + t, 0.006), P(w2, y + 0.0035 - t, 0.006)], [P(-w2, y - 0.0035 + t, 0.006), P(w2, y - 0.0035 - t, 0.006)], SHIRT, W, 0.95); }
     }
+    }
+    // (behind the photo-real neck, whose foot is ragged, a plain one a little inside it)
+    else b.tube(NECK.map((s, i) => [[0, s[0] - 0.015, s[3] - 0.022], [s[1] * L.neck * 0.8, 0, 0], [0, 0, s[2] * L.neck * 0.91], SKIN, [[[CHEST, 1]], [[CHEST, 0.7], [HEAD, 0.3]], [[CHEST, 0.25], [HEAD, 0.75]], [[HEAD, 1]]][i], false, 0.85]), q ? 10 : 6, 2);
     // ---- the tunic's skirt, flaring over the hips, with a darker border
     const hem = [];
     // (wide enough for the thighs as well as the hips: on a slim build with strong legs they would show through its sides)
@@ -384,9 +435,12 @@
       b.gm = 0;
     }
     if (L.sign === 'lurker') leaves(b, L, q);
+    // (what lies over the chest, to be lifted clear of a photo-real one once that is built: [first corner, how many, how far off it])
+    const over = [];
+    let tail = null;
     // ---- a strap from the right shoulder to the left hip (a crate keeper's: broad pale webbing with a dark edge, off a crate)
     if (L.sign === 'keeper') {
-      const n = q ? 28 : 16;
+      const n = q ? (real ? 48 : 28) : 16;
       for (const [half, o, tint] of [[0.047, 0.011, 0.2], [0.034, 0.0145, 1]]) {
         const first = b.pos.length / 3;
         for (let k = 0; k < n; k++) for (const s of [half, -half]) {
@@ -394,9 +448,10 @@
           b.vert(x, y, t[2] + cz * (t[1] + o) + (cz > 0 ? bustZ(x, y) : cz < 0 ? -Math.max(0, hoodAt(L, x, y) - 0.004) : 0), SIGN, wTorso(y), tint);
         }
         for (let k = 0; k < n; k++) { const a = first + k * 2, c = first + ((k + 1) % n) * 2; b.idx.push(a, a + 1, c, c, a + 1, c + 1); }
+        over.push([first, n * 2, o - 0.004, tint === 1]);
       }
     } else if (L.strap) {
-      const n = q ? 28 : 14, half = 0.021, first = b.pos.length / 3;
+      const n = q ? (real ? 48 : 28) : 14, half = 0.021, first = b.pos.length / 3;
       b.gm = G_STRAP;
       const at = (ph, off) => {
         const x0 = Math.sin(ph), y = clamp(1.238 - 0.222 * x0 + off, 0.99, 1.462), t = torsoAt(y, g), x = sq(x0, TE) * (t[0] + 0.008), cz = sq(Math.cos(ph), TE);
@@ -404,6 +459,7 @@
       };
       for (let k = 0; k < n; k++) { const ph = k / n * Math.PI * 2, p0 = at(ph, half), p1 = at(ph, -half); b.vert(p0[0], p0[1], p0[2], BELT, wTorso(p0[1]), 0.92); b.vert(p1[0], p1[1], p1[2], BELT, wTorso(p1[1]), 0.8); }
       for (let k = 0; k < n; k++) { const a = first + k * 2, c = first + ((k + 1) % n) * 2; b.idx.push(a, a + 1, c, c, a + 1, c + 1); }
+      over.push([first, n * 2, 0.007]);
       b.gm = 0;
     }
     // ---- a scarf round the neck with one end hanging, or a hood lying on the back
@@ -417,8 +473,14 @@
       for (let k = 0; k < n; k++) for (let j = 0; j < m; j++) { const a = first + k * m + j, c = first + k * m + (j + 1) % m, a2 = first + ((k + 1) % n) * m + j, c2 = first + ((k + 1) % n) * m + (j + 1) % m; b.idx.push(a, a2, c, c, a2, c2); }
       const [z0, z1] = scarfEndZ(g), SW = k => [[CHEST, 1 - k], [SCARFB, k]];   // (its end swings: swingHair)
       b.gm = G_TAIL;
-      const tl = b.tube([[[0.045, 1.46, z0 + 0.012], [0.026, 0, 0], [0, 0, 0.012], SCARF, W], [[0.052, 1.38, z0 + 0.014], [0.029, 0, 0], [0, 0, 0.01], SCARF, SW(0.35), false, 0.9], [[0.06, 1.3, z1 + 0.012], [0.031, 0, 0], [0, 0, 0.008], SCARF, SW(0.8), false, 1.05], [[0.062, 1.285, z1 + 0.012], [0.03, 0, 0], [0, 0, 0.006], SCARF, SW(1), false, 0.8]], q ? 8 : 6, 2.6);
+      // [x, y, z, half width, half depth, share of the swinging bone, how light]
+      let secs = [[0.045, 1.46, z0 + 0.012, 0.026, 0.012, 0, 1], [0.052, 1.38, z0 + 0.014, 0.029, 0.01, 0.35, 0.9], [0.06, 1.3, z1 + 0.012, 0.031, 0.008, 0.8, 1.05], [0.062, 1.285, z1 + 0.012, 0.03, 0.006, 1, 0.8]];
+      // (over a photo-real chest, with its lapels, it needs corners in between to lie on it)
+      if (real) secs = secs.flatMap((s, i) => i < 2 ? [s, s.map((v, k) => lerp(v, secs[i + 1][k], 1 / 3)), s.map((v, k) => lerp(v, secs[i + 1][k], 2 / 3))] : [s]);
+      const tl = b.tube(secs.map(s => [[s[0], s[1], s[2]], [s[3], 0, 0], [0, 0, s[4]], SCARF, s[5] ? SW(s[5]) : W, false, s[6]]), q ? 8 : 6, 2.6);
+      tail = { at: tl, n: q ? 8 : 6, secs };
       b.cap(tl[tl.length - 1], q ? 8 : 6, SCARF, SW(1), [0.06, 1.35, z1], 0, 0.8);
+      tail.cap = b.pos.length / 3 - 1;
       b.gm = 0;
     } else if (L.hood) {
       // A hood lying down: its pouch flattened on the back from the neckline to a rounded point between the shoulder
@@ -490,7 +552,7 @@
       b.tube([at(0.125, 0.001), at(0.13, 0.006), at(0.222, 0.006), at(0.227, 0.001)], n, 2);
     }
     // ---- arms (built straight out to each side): a round shoulder, sleeve, forearm with a bracer or wraps, fist
-    for (let sg = -1; sg <= 1; sg += 2) {
+    for (let sg = -1; !real && sg <= 1; sg += 2) {
       const UP = sg < 0 ? UPR : UPL, FO = sg < 0 ? FOR : FOL, HA = sg < 0 ? HAR : HAL;
       const w = s => s < DLS ? dlW(sg, s) : s <= 0.235 ? [[UP, 1]] : s < 0.335 ? [[UP, 1 - (s - 0.235) / 0.1], [FO, (s - 0.235) / 0.1]] : [[FO, 1]];
       const arm = [];
@@ -530,6 +592,8 @@
       const leg = [];
       const tk = t => 1 + (TK - 1) * (1 - smooth(0.04, 0.42, t));
       const P = (t, rx, rz, reg, zo, cut, tint) => leg.push([[sg * 0.095, 0.89 - t, zo || 0], [rx * G * tk(t), 0, 0], [0, 0, rz * G * (1 + 0.5 * (tk(t) - 1))], reg, w(Math.min(t, 0.93)), cut, tint]);
+      const fw = [[FT, 1]], x = sg * 0.095;
+      if (!real) {
       // (the thigh fuller in front, the knee narrower with its cap forward, the calf full behind it and down into the boot)
       P(-0.07, 0.07, 0.085, PANTS); P(0, 0.088, 0.1, PANTS); P(0.1, 0.088, 0.097, PANTS, 0.004); P(0.25, 0.079, 0.087, PANTS, 0.008); P(0.38, 0.063, 0.067, PANTS, 0.004); P(0.445, 0.058, 0.063, PANTS, 0.008, false, 1.1);
       P(0.5, 0.059, 0.066, PANTS, -0.006); P(0.545, 0.062, 0.071, PANTS, -0.013);
@@ -539,13 +603,17 @@
       const lr = b.tube(leg, NL, 2.2);
       b.cap(lr[0], NL, PANTS, [[HIPS, 1]], [sg * 0.095, 0.7, 0]);
       b.gm = G_FOOT;
-      const fw = [[FT, 1]], x = sg * 0.095, n = q ? 10 : 6;
+      const n = q ? 10 : 6;
       const fs = (z, hw2, tp, bot) => [[x, (tp + bot) / 2, z], [hw2, 0, 0], [0, (tp - bot) / 2, 0], BOOTS, fw];
       const foot = [fs(-0.082, 0.032, -0.006, -0.052), fs(-0.06, 0.05, 0.03, -0.067), fs(-0.01, 0.056, 0.046, -0.067), fs(0.045, 0.059, 0.018, -0.067), fs(0.105, 0.061, -0.004, -0.067), fs(0.152, 0.056, -0.014, -0.066), fs(0.182, 0.04, -0.03, -0.062)];
       const fr = b.tube(foot, n, 2.7);
       b.cap(fr[0], n, BOOTS, fw, [x, -0.02, 0], 0.01); b.cap(fr[fr.length - 1], n, BOOTS, fw, [x, -0.03, 0.05], 0.012);
       b.gm = 0;
+      } else {
+        b.gm = G_LEG; P(0.545, 0.064, 0.073, CUFF, -0.013, false, 0.6); P(0.547, 0.074, 0.083, CUFF, -0.013); P(0.59, 0.073, 0.082, CUFF, -0.014); P(0.6, 0.062, 0.071, CUFF, -0.013, false, 0.6); b.tube(leg, NL, 2.2); b.gm = 0;
+      }
     }
+    if (real) { HK.Real.body(b, L, q, PARTS); layOnChest(b, over, tail, t => torsoAt(t, g)[2]); }
     // ---- painted shade: lighter chest, darker under the arms, inside the legs and at the soles
     for (let i = 0; i < b.reg.length; i++) {
       const x = b.pos[i * 3], y = b.pos[i * 3 + 1], z = b.pos[i * 3 + 2], r = b.reg[i], ax = Math.abs(x);
@@ -745,6 +813,17 @@
     const y086 = fy(-0.086, F), y118 = fy(-0.118, F);
     // ---- the head itself, with painted shade: darker eye sockets and under the jaw, flushed cheeks. (Close up it is made
     // of pieces small enough to keep it close to shapeHead's own shape, which the nose is laid on, so the nose blends in.)
+    const real = HK.Real.on;
+    // a hunter's paint: one broad red stripe from cheek to cheek under the eyes
+    const stripe = () => {
+      if (L.sign !== 'hunter') return;
+      const s0 = h.pos.length / 3, n = q ? 24 : 8, o = q ? 0.0014 : 0.009;
+      for (let k = 0; k <= n; k++) { const x = (k / n * 2 - 1) * 0.068, e = Math.abs(k / n * 2 - 1); for (const y of [EY - (q ? 0.0135 : 0.008) + 0.002 * e, EY - 0.026, EY - (q ? 0.041 : 0.048) + 0.006 * e]) h.vert(x, y, faceZ(x, y, F) + o, SIGN, W, 1); }
+      for (let k = 0; k < n; k++) for (let j = 0; j < 2; j++) { const a = s0 + k * 3 + j, d = a + 3; h.idx.push(a, a + 1, d, d, a + 1, d + 1); }
+    };
+    // (on a photo-real face it is painted by the shader close up, and laid over it like this far off)
+    if (real) { HK.Real.head(h, L, q, PARTS); if (!q) stripe(); }
+    else {
     h.blob([0, 0, 0], HR, q ? 28 : 10, q ? 44 : 14, SKIN, W, p => {
       shapeHead(p, F);
       const ax = Math.abs(p[0]);
@@ -752,12 +831,7 @@
       if (p[2] > 0) { t -= 0.1 * gs(ax - EX * F.gap, p[1] - EY - 0.004, 0.021); h.cw = 0.7 * gs(ax - 0.052, p[1] + 0.03, 0.024); }
       h.ct = t;
     });
-    // a hunter's paint: one broad red stripe from cheek to cheek under the eyes
-    if (L.sign === 'hunter') {
-      const s0 = h.pos.length / 3, n = q ? 24 : 8, o = q ? 0.0014 : 0.009;
-      for (let k = 0; k <= n; k++) { const x = (k / n * 2 - 1) * 0.068, e = Math.abs(k / n * 2 - 1); for (const y of [EY - (q ? 0.0135 : 0.008) + 0.002 * e, EY - 0.026, EY - (q ? 0.041 : 0.048) + 0.006 * e]) h.vert(x, y, faceZ(x, y, F) + o, SIGN, W, 1); }
-      for (let k = 0; k < n; k++) for (let j = 0; j < 2; j++) { const a = s0 + k * 3 + j, d = a + 3; h.idx.push(a, a + 1, d, d, a + 1, d + 1); }
-    }
+    stripe();
     if (q) {
       // ears: a shell standing out from the side of the head, its back edge further out than its front and leaning back a
       // little, following the head's side down to the lobe; a rim round the top and back, the bowl inside it in shade
@@ -964,6 +1038,7 @@
     } else {
       // far away: two dark marks for eyes are all that shows
       for (let sg = -1; sg <= 1; sg += 2) { const ex = sg * EX * F.gap, z = faceZ(ex, EY, F) + 0.004; h.fan([ex, EY, z + 0.002], [[ex - 0.017, EY, z], [ex, EY - 0.009, z], [ex + 0.017, EY, z], [ex, EY + 0.011, z]], BROW, W, 0.9); }
+    }
     }
     // ---- hair: a cap over the head whose last row runs exactly along the hairline, so its edge is a clean curve rather
     // than the zigzag two crossing surfaces make. Thick on top, thinning to a whisker at the edge, then tucked under.
@@ -1181,7 +1256,7 @@
       }
     }
     // ---- beard: 1 stubble, 2 full, 3 goatee
-    if (L.beard) {
+    if (L.beard && !real) {
       const stub = L.beard === 1, goat = L.beard === 3, th0 = stub ? 0.0028 : 0.0105, y090 = fy(-0.09, F);
       h.blob([0, 0, 0], HR, q ? 20 : 10, q ? 30 : 14, stub ? STUB : HAIR, W, (p, dx, dy, dz) => {
         shapeHead(p, F);
@@ -1199,7 +1274,7 @@
     }
     // the jaw, for the mouth opening: the face below the mouth (and a beard on it) goes down with it, fading out toward
     // the ears and the back (the lips and teeth have theirs already)
-    if (q) for (let i = 0, nv = h.pos.length / 3; i < nv; i++) {
+    if (q && !real) for (let i = 0, nv = h.pos.length / 3; i < nv; i++) {
       if (i >= m0 && i < m1) continue;
       const x = h.pos[i * 3], y = h.pos[i * 3 + 1], z = h.pos[i * 3 + 2], ax = Math.abs(x);
       const w = smooth(MY - 0.004, MY - 0.024, y) * smooth(-0.04, 0.01, z) * smooth(0.09, 0.07, ax);
@@ -1288,6 +1363,7 @@
       const c = pal[b.reg[i]], t = b.tint[i], w = b.warm[i] * 0.26;
       colr[i * 3] = Math.min(1, (c[0] + (fl.r - c[0]) * w) * t); colr[i * 3 + 1] = Math.min(1, (c[1] + (fl.g - c[1]) * w) * t); colr[i * 3 + 2] = Math.min(1, (c[2] + (fl.b - c[2]) * w) * t);
     }
+    if (b.co) b.co.forEach((c, i) => { if (c) { colr[i * 3] = c[0] * b.tint[i]; colr[i * 3 + 1] = c[1] * b.tint[i]; colr[i * 3 + 2] = c[2] * b.tint[i]; } });
     // (a wader: pale mud off the bottom of a pond, dried on the boots and up the legs, its edge uneven)
     if (L.sign === 'wader' && part !== 'pack') { const mud = col(0x9c9a6e); for (let i = 0; i < n; i++) { const x = b.pos[i * 3], y = b.pos[i * 3 + 1], z = b.pos[i * 3 + 2]; if (y > 0.86 || Math.abs(x) > 0.3) continue; const k = 0.94 * smooth(0.8, 0.66, y + 0.05 * Math.sin(x * 60 + L.seed) * Math.cos(z * 50)), t = (0.72 + 0.2 * b.tint[i]) * (1 + 0.22 * Math.sin(y * 31 + x * 40 + L.seed) * Math.cos(z * 37 + y * 13)); colr[i * 3] = lerp(colr[i * 3], mud.r * t, k); colr[i * 3 + 1] = lerp(colr[i * 3 + 1], mud.g * t, k); colr[i * 3 + 2] = lerp(colr[i * 3 + 2], mud.b * t, k); } }
     const g = new THREE.BufferGeometry();
@@ -1331,6 +1407,17 @@
     g.setAttribute('skinWeight', new THREE.BufferAttribute(new Float32Array(b.bw), 4));
     g.setIndex(b.idx);
     g.computeVertexNormals();
+    if (HK.Real.on) {
+      // the photo-real corners keep the avatar's own normals, and say which picture they are in and where (the hair too)
+      const nr = g.attributes.normal, uv = new Float32Array(n * 2), ar = new Float32Array(n * 2);
+      for (let i = 0; i < n; i++) {
+        const k = b.ap && b.ap[i];
+        if (k) { ar[i * 2] = k[0]; ar[i * 2 + 1] = k[1]; uv[i * 2] = b.uv[i][0]; uv[i * 2 + 1] = b.uv[i][1]; nr.setXYZ(i, b.nr[i][0], b.nr[i][1], b.nr[i][2]); }
+        else if (b.reg[i] === HAIR) ar[i * 2] = 3;
+      }
+      g.setAttribute('uv2r', new THREE.BufferAttribute(uv, 2));
+      g.setAttribute('aR', new THREE.BufferAttribute(ar, 2));
+    }
     if (b.mph) {
       // the face's morph targets (only the detailed head has them): the blink, the mouth open, the wince
       g.morphAttributes.position = b.mph.map(mp => { const m = new Float32Array(b.pos.length); m.set(mp.length > m.length ? mp.slice(0, m.length) : mp); return new THREE.BufferAttribute(m, 3); });
@@ -1811,6 +1898,7 @@
       scene.add(m);
       return m;
     };
+    if (HK.Real.on) { if (look.marks) look.mark = markColour(look, (c, d, t) => c.clone().lerp(d, t)); HK.Real.dress(mat, look); }
     const body = { hi: null, lo: mk(0), bones, mat, sphere, skel, mk, scene, hj, tail: sw.tail, long: sw.long, scarf: sw.scarf, wear: sw.wear };
     B.list.push(body);
     return body;
@@ -1849,7 +1937,11 @@
   };
   // shared with the animals (fauna.js)
   B.Builder = Builder; B.material = material;
-  B.fit = { headPt, thAt, HEAD_UP };          // (for locker.js: what goes on a head)
+  // (for locker.js: what goes on a head; for real.js: what an avatar is fitted to)
+  B.fit = { headPt, thAt, HEAD_UP, HR, EX, EY, HEADS, shapeHead, faceZ, jawK, torsoAt, bustZ, wTorso, dlW, DLS, setBuild: k => setBuild(k ? { body: 1 } : null),
+    hair: L => !!HAIRS[L.hairStyle % HAIRS.length], hands: S => handJoints({ hand: S }, -1).concat(handJoints({ hand: S }, 1)),
+    bones: { CHEST, HEAD, UPR, FOR, HAR, UPL, FOL, HAL, THR, SHR, FTR, THL, SHL, FTL, NB0 } };
+  const PARTS = { SKIN, TUNIC, TRIM, PANTS, BOOTS, BELT, SHIRT, VEST, G_TORSO, G_ARM, G_LEG, G_FOOT, CHEST, HEAD };
   // ---- the wounds (rig.js's c.wounds) into this body's shader (WOUND_GLSL): for each, where it is round in the bind pose
   // (its part's joint there, BIND, plus its own point: each part's frame in rig.js is the bind pose's left, up and
   // forward turned with that part), which way the blow went in, along the cut, and how fresh and strong it is
@@ -2301,6 +2393,7 @@
     const J = c.J, f = c.fr, bn = body.bones;
     const mi = body.hi && body.hi.morphTargetInfluences;
     if (mi) { mi[0] = Math.max(c.blinkK || 0, 0.3 * (c.winceK || 0)); if (mi.length >= NM) { mi[1] = c.mouthK || 0; mi[2] = c.winceK || 0; } }
+    if (body.mat.userData.real) body.mat.userData.real.uBlink.value = Math.max(c.blinkK || 0, 0.3 * (c.winceK || 0));
     o.copy(off);
     L0.copy(f.pR).negate(); L1.copy(f.cr).negate(); L2.copy(f.hr).negate();      // (the pelvis turns on its own: f.pR, f.pF)
     set(bn[HIPS], L0, f.Ub, f.pF, J.hips);
@@ -2421,6 +2514,7 @@
       L.idx = { y: L.body, f: fi, h: L.hairStyle, c: c >= 0 ? c : ci, k: k >= 0 ? k : ki, e: e >= 0 ? e : ei, b: L.beard, m: L.marks, o: L.outfit, w: L.wear, n: neckOf() };
     }
     headShape(L.face, fi, wj);
+    if (HK.Real.on) L.head *= 0.945;          // (a real head is smaller against its body than the built one)
     // the slight build's face, whichever head shape: a narrower, softer jaw and a smaller chin, less brow ridge and
     // shallower eye sockets, a smaller nose, fuller cheekbones and lips, finer brows with a gentle arch and less of a scowl, longer lashes
     if (L.body === 1) {
