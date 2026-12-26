@@ -364,10 +364,14 @@ the game's Locker (`blockstorm/locker.js`) and nothing is sold.
   `BackRoomFeedback.send` (loaded on demand; the shop has no suggestion box) as one sealed note starting
   `Payment help:`, so the owners find it on the admin page's Feedback tab and email back one to one; the form says
   "Sent. We'll email you, usually within a few days." One request a day per account in this browser
-  (`localStorage['payhelp:v1']`), on top of feedback.js's own limits (one a minute, five a day). The shop now loads
-  `lang.js`: only these new words have Spanish so far (and lang.js's shared words, such as Cancel and Close, follow
-  the language too). `privacy.html` ("Buying items") says the Payment help form collects an email address, used only
+  (`localStorage['payhelp:v1']`), on top of feedback.js's own limits (one a minute, five a day). `privacy.html` ("Buying items") says the Payment help form collects an email address, used only
   to answer that request.
+- **Spanish.** The whole shop follows the Back Room language (`lang.js`, `_docs/site/lang.md`). Its table is the
+  `BackRoomLang.add` call in `shop/index.html`; it also holds the server's answers a buyer can see and the ledger
+  lines `functions/_wallet.js` writes ("Bought …", "Gift to …", "Taken back (refund): …"), so a new line in either
+  place needs its Spanish there too. Those lines are stored in English and put into Spanish when shown (`why()`).
+  Amounts in words ("1 emerald 11 mangos") come from `BackRoomWallet.format`, which has its own Spanish in
+  `wallet.js`. Item, drop and game names stay in English. The page redraws on `backroom:lang`.
 - **Captains' preview.** While `PAYMENTS.enabled` is false, a captain who opens `shop/` on the live site gets the
   real shop with the server wallet in that browser tab: once `captains.js` confirms the signed-in account is a
   captain, the page sets `sessionStorage['cosmetics:preview']` and opens, with a bar saying it is the captains'
