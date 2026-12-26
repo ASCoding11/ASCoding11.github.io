@@ -77,6 +77,12 @@ the figure at rest (`vRest`): round the body like a label on a bottle for the sh
 is shirt, sleeve, shorts, sock or boot is written into the pictures and `aMat` by the build. `#define vMapUv rpKit` is what keeps
 the shader effects of `sportlooks.js` (shimmer, rolling colour) landing where they did on `MK.human`; don't take it out.
 
+**The fans in the stands** are photographs of these people (`assets/crowd.webp`, 257 KB: ten people, each sitting, leaning,
+clapping, cheering and standing about; `tools/crowd.mjs` takes them, how is at its top). `MK.crowd(seats, { people: true })`
+in `modelkit.js` draws them, two triangles a fan, for Pitchside, Fastbreak and Blitzline (its sideline staff too: `stand`,
+and `cast` picks which of the ten). The bottom half of the picture says where the shirt is, so each fan gets a colour. If the
+picture can't be had the old drawn fans are there. They are blurry nearer than about 6 m.
+
 **Adding a body or a head:** put it in `peoplekit/tools/cast.py`, run `tools/all.sh` (how is at its top; about 25 seconds
 each), look at the `zones.jpg` it leaves, add the name to `OWN` or `HEADS` in `people.js`, bump `VERSION`, and add the file to
 `CREDITS.md` and `.githooks/allowed-models.txt`. A body that takes a kit needs its garments told apart (`zone`), and its own
