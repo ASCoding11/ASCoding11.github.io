@@ -268,7 +268,7 @@
     A && A.play(G.sound || 'shot', { vol: 1, pitch: G.pitch });
     flashT = 0.05; flashMat.uniforms.uSeed.value = Math.random(); flash.rotation.z = Math.random() * 6.28; flash.scale.setScalar((0.75 + Math.random() * 0.6) * (G.clip || G.bolt ? 1.25 : 1) * (MO.mp ? 1 : 1 - 0.3 * P.aimK));      // (aimed, a little smaller: it is in front of what you aim at)
     MO.fx.light(v2.x, v2.y, v2.z, [1, 0.62, 0.28], 9, 16, 0.07, W.flashOnGun); MO.R.mFinal.uniforms.uFlash.value = 0.012;      // (the gun and hands get only W.flashOnGun of it)
-    MO.fx.muzzleSmoke(v2.x, v2.y, v2.z, v1.x, v1.y, v1.z); MO.fx.shotSmoke(v2.x, v2.y, v2.z, v1.x, v1.y, v1.z, G.auto ? 2 : 5);
+    const thin = MO.mp ? 1 : 1 - 0.35 * P.aimK; MO.fx.muzzleSmoke(v2.x, v2.y, v2.z, v1.x, v1.y, v1.z, thin); MO.fx.shotSmoke(v2.x, v2.y, v2.z, v1.x, v1.y, v1.z, G.auto ? 2 : 5, thin);
     v3.copy(M.eject).applyMatrix4(root.matrixWorld); const rx = Math.cos(P.yaw), rz = -Math.sin(P.yaw);
     if (!G.bolt) MO.fx.shell(v3.x, v3.y, v3.z, rx * (1.6 + Math.random()) + P.vel.x, 1.4 + Math.random() * 0.8, rz * (1.6 + Math.random()) + P.vel.z, G.clip ? 1 : 0);      // (a bolt gun's case comes out when the bolt is drawn)
     if (G.clip && S.ammo === 0) { A && A.play('ping', { vol: 0.9 }); MO.fx.shell(v3.x, v3.y, v3.z, rx * 0.6 + P.vel.x, 2.6, rz * 0.6 + P.vel.z, 2); }      // the empty clip goes with the last case
@@ -494,7 +494,7 @@
         if (rStage === 2 && t > 1.4) { rStage = 3; A && A.play('bolt', { vol: 0.9 }); sp.kz.v += 0.6; sp.kp.v += 0.4; }
       } else {            // the Thompson: the gun tips up and in, its left side toward you; the left hand takes the magazine, pulls it
                           // down and away, brings a full one up into the well, pushes it home and goes back to the fore-end
-        tiltR = -0.55 * down; tiltP = 0.42 * down; tiltY = 0.22 * down; drop = -0.045 * down; rx = -0.07 * down;
+        tiltR = -0.5 * down; tiltP = 0.4 * down; tiltY = 0.05 * down; rx = 0.05 * down; rz = -0.09 * down;       // (held out and to the right, so the middle of the screen stays clear)
         for (const K of rEmpty ? [TOMMY_K, DRAW_K] : [TOMMY_K]) { way(K, t, W6); rx += W6[0]; drop -= W6[1]; rz += W6[2]; tiltP += W6[3]; tiltY += W6[4]; tiltR += W6[5]; }
         const out = E((t - 0.42) / 0.24), back = E((t - 0.98) / 0.36), away = out * (1 - back), seat = Math.sin(Math.PI * MO.sat((t - 1.3) / 0.16));
         my = -0.21 * away + 0.006 * seat; mrx = 0.32 * away; MP.set(magBase.x, magBase.y + my, magBase.z + 0.045 * away * away);

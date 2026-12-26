@@ -48,8 +48,20 @@ def ZONE(u, v):      # 1 shorts, a half the sleeves, nought the rest of the shir
 
 BARE = either(isle('hand'), box(0, .858, .245, 1), box(.755, .858, 1, 1)); LEATHER = either(isle('foot'), box(.05, .385, .225, .432), box(.775, .385, .95, .432))
 UNIFORM = no(either(BARE, LEATHER, isle('none')))
+# a basketball player (Sports_Male_04): a vest, shorts, ankle socks and trainers. The vest's own piece holds the skin showing
+# in its arm holes; a band of it along that skin is marked as trim (`aw`: less of the first mask), which ../people.js colours.
+skinned = _c.skin
+VEST = both(box(.33, .03, .67, .87), no(skinned))
+HOOPS_SHORTS = both(either(box(0, 0, .28, .195), box(.72, 0, 1, .195), box(.325, .33, .35, .57), box(.65, .33, .675, .57)), no(skinned))
+HOOPS_CLOTH = either(VEST, HOOPS_SHORTS); HOOPS_SOCKS = both(BOOTS, lambda p: p['v'] < .6); HOOPS_SHOES = both(BOOTS, lambda p: p['v'] >= .6)
+def hoops_trim(p):
+    holes = skinned(p) & box(.33, .03, .67, .87)(p); near = ndimage.distance_transform_edt(~holes) < p['u'].shape[0] * 0.011
+    return np.where(VEST(p) & near, 0.6, 1.0).astype(np.float32)
 
 CAST = {
+    # the basketball player: the game colours all four
+    'hoops': {'src': 'Professions/Sports_Male_04', 'only': 'body', 'bare': 1, 'ops': {'body': [flatten(HOOPS_CLOTH), flatten(HOOPS_SOCKS, wide=24)]}, 'a': HOOPS_CLOTH, 'aw': hoops_trim,
+              'b': either(HOOPS_SOCKS, HOOPS_SHOES), 'bw': lambda p: np.where(HOOPS_SHOES(p), 1.0, 0.5), 'zone': lambda u, v: np.where((v < .195) & ((u < .28) | (u > .72)) | (np.abs(u - .337) < .012) & (v < .57) | (np.abs(u - .663) < .012) & (v < .57), 1.0, 0.0)},
     # a footballer: shirt, shorts, long socks and boots, all of which the game colours
     'kit': {'src': 'Professions/Sports_Male_02', 'only': 'body', 'bare': 1, 'ops': {'body': [flatten(CLOTH), flatten(SOCKS, wide=24)]}, 'a': CLOTH, 'b': either(SOCKS, SHOE), 'bw': lambda p: np.where(SHOE(p), 1.0, 0.5), 'zone': ZONE},
     # a soldier: a plain combat jacket and cargo trousers bloused over laced boots, all of which the game colours; bare hands

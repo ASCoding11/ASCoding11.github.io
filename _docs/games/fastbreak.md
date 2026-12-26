@@ -81,8 +81,12 @@ keeps below the scoreboard.
 **Controllers** go through [controls.js](../site/controls.md) (`PAD`): the buttons change with the moment, so `padPoll()` asks `PAD.me` what was
 pressed, the shared script does the menus, `HINTS` has `{a}` where the player's own controller names the button, and `table` puts those names in
 How to play. **The look** (December 2026):
-colours are converted for the lights (`lin()`). Players are `MK.human` rigs from `../modelkit.js` (one skinned mesh
-each), with a kit texture per team (`kitTex()`: number, name and one of six patterns) and a fixed look per squad
+colours are converted for the lights (`lin()`). Players are the photo-real people of
+[peoplekit](../site/peoplekit.md) (`../peoplekit/people.js`, body `hoops`), one skinned mesh each; if their files are
+blocked or take more than 12 seconds, everyone is an `MK.human` from `../modelkit.js` instead (`real()` decides once, with
+the first man). `human(o, mem)` makes either from the same look, `faceOf()` gives each squad spot the same head every game
+(picked by skin tone from `FACE_POOL`, hardly any twins in a team) and `sizePeople()` tells each how big he is on screen.
+Each has a kit texture per team (`kitTex()`: number, name and one of six patterns) and a fixed look per squad
 spot, so a player is the same person every game; `dress()` changes a rig over when someone subs in (see **The start**).
 `animatePlayers()` poses them from the state the simulation already keeps, and the ball is drawn at `ballAt`, eased
 off the simulated ball so it meets the hand; neither changes where anyone is or whether a shot drops. The arena
@@ -93,8 +97,8 @@ so are the backboards; the nets, the lamps' glow and the soft spots under the pl
 **The shadows** come from `shade`, one instanced mesh with a plain round shape inside each limb of every player
 (`shapes()`, `castShadows()`), so the ten figures are drawn once a frame, not twice; a new bone or prop needs its own
 shape there to cast a shadow. `shade` itself is sent to the graphics chip for the shadows only. Phones and Low get
-simpler people, fewer rows and no reflections or real shadows. About 22 draw calls and 158,000 triangles on High in
-play, and about 14 to 21 calls and 42,000 to 65,000 triangles on a phone; three on three is lighter.
+half-size pictures for the people, simpler lighting, fewer rows and no reflections or real shadows. About 21 draw calls and
+117,000 triangles on High in play, and about 20 calls and 37,000 triangles on a phone; three on three is lighter.
 
 **The start** (December 2026). The menu is plain HTML and is there before the scripts are: a small script right under
 it fills in your record and remembers a button pressed too early (`soon`). Behind it `building()` makes the court and

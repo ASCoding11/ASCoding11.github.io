@@ -11,8 +11,11 @@
    hidden features: anyone who reads the source can set the flag. It is not security. */
 window.IV_PREVIEW = true;
 /* The same switch for WWII Frontline: Warzone, which is this page too (window.IV_WZ, set by ../warzone/index.html): each game opens on
-   its own. The browser's flag is one for both ('ironveil:preview'). */
+   its own. The browser's flag is one for both ('ironveil:preview'). While it is true nothing is counted (stats.js, the tracker). */
 window.WZ_PREVIEW = true;
+/* Warzone is listed on the admin page only, but whoever has its address (ascoding11.com/warzone) gets the lobby without
+   the flag, to type a room's code or open a room. false: only the flag or an invite link opens it, as before 26 December 2026. */
+window.WZ_BY_ADDRESS = true;
 /* THE LOCKER (looks and the shop: js/looks.js, js/locker.js). false: only the site's captains (../captains.js) can see it,
    and everything in it is free for them to try. True opens it to everyone, together with `live: true` in
    ../shop/catalog/ironveil.js or warzone.js (README, WWII: Frontline, Locker: the one step). [Frontline, Warzone] */
@@ -26,6 +29,7 @@ window.IV_MP = window.IV_WZ === true;
   var ok = false;
   try { ok = sessionStorage.getItem('ironveil:preview') === '1' || localStorage.getItem('ironveil:preview') === '1'; } catch (e) {}
   if (ok) { try { sessionStorage.setItem('ironveil:preview', '1'); } catch (e) {} return; }
+  if (window.IV_MP && window.WZ_BY_ADDRESS) return;      // whoever has WWII Frontline: Warzone's address: the same, the lobby and nothing else of the game
   if (window.IV_MP && /^#mo-[a-z0-9]{3,8}$/i.test(location.hash)) return;      // an invite link to a WWII Frontline: Warzone room: the friend it was sent to gets the lobby, and nothing else of the game
   window.IV_LOCKED = true;
 })();

@@ -10,7 +10,9 @@ phone page. Closing it (← Back, ‹ Games or the browser's Back) puts the page
 computer Forward opens it again. (Until 24 December 2026 the addresses were only for typing in and clicking around
 never showed them; Arjun asked for every game to have its own.) `/daily` is Daily Puzzles, and a puzzle opened from
 it shows its own address. `/backroom` or `/backrooms` opens the whole Back Room. Pages that aren't games (the shop, My
-replays) leave the address alone, and admin-only previews have only their folder's.
+replays) leave the address alone, and admin-only previews have only their folder's
+(but Warzone, which people are sent to by address: `/warzone/index.html` leads to it, and it is not in `GO`; see
+`_docs/games/warzone.md`).
 
 **Which address a game gets:** the name on its card (its `GROUPS` name on the phone page, its `GAMES` name in
 `party.js`; all three are the same) in lower case with dashes. Daily Puzzles and the archived games (`ARCHIVED` in

@@ -301,6 +301,7 @@ document.querySelectorAll('#title .btn').forEach((b) => { b.onclick = () => { so
 <script src="/lib/three/r187/three.min.js"></script>
 <script src="../autores.js"></script>
 <script src="../modelkit.js"></script>
+<script src="../peoplekit/people.js"></script> <!-- the photo-real people (_docs/site/peoplekit.md); without their files the players are modelkit.js ones -->
 <script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
 <script>
 // Text built from pieces goes through WORDS so all of it comes out in the player's language (es.js). Whole phrases are translated by lang.js on its own.
@@ -1781,8 +1782,9 @@ const fans = MK.crowd(seats, CROWD), farFans = MK.crowd(upper, Object.assign({},
 scene.add(fans.mesh, farFans.mesh);
 
 // ---------- players ----------
-// Each player is one MK.human (../modelkit.js): a single skinned mesh whose clothes come from a kit picture drawn per
-// team and number. Looks are fixed per team and spot, so every team always has the same eight people.
+// Each player is one photo-real person (RealPeople.human, ../peoplekit/people.js): a single skinned mesh whose vest and shorts
+// come from a kit picture drawn per team and number. If those files can't be had he is an MK.human (../modelkit.js) with the
+// same look. Looks are fixed per team and spot, so every team always has the same eight people.
 const SKIN = ['#8d5a3b', '#c68a62', '#5e3a26', '#e0b08c', '#a86f4a', '#6e452c'];
 const HAIRS = ['fade', 'short', 'afro', 'buzz', 'locs', 'flat', 'bun', 'side', 'bald', 'fade'], HAIRC = ['#17100c', '#17100c', '#2a1a12', '#17100c', '#5a3418', '#b98a45'];
 const BUILDS = [{ arm: 0.98, leg: 0.98, chest: 0.97, waist: 0.96 }, { arm: 1.02, leg: 1, chest: 1.02 }, { arm: 1.16, leg: 1.1, chest: 1.1, waist: 1.08, shoulder: 1.07, neck: 1.12 }];
@@ -1817,6 +1819,19 @@ function kitTex(t, num, own, later) { // own: a copy that keeps its canvas, for 
   }, ANISO);
   return done();
 }
+// The heads the players are given, by how dark the man is to be (a head that was that dark to begin with looks far better
+// than a pale one tinted), and the files: asked for as the page opens. small: phones get half-size pictures
+const FACE_POOL = { dark: ['h_curly', 'afro', 'suit'], brown: ['locs', 'vest', 'suit', 'afro'], light: ['fair', 'stubble', 'crop', 'blond', 'short', 'goatee', 'quiff'] };
+const toneOf = (skin) => skin === '#5e3a26' || skin === '#6e452c' ? 'dark' : skin === '#8d5a3b' || skin === '#a86f4a' ? 'brown' : 'light';
+const people = window.RealPeople ? RealPeople.load({ bodies: ['hoops'], heads: [...new Set(Object.values(FACE_POOL).flat())], small: !HIGH }).catch((e) => console.warn(e)) : null;
+let photo = null; const real = () => photo == null ? (photo = !!people && RealPeople.ready) : photo; // decided with the first man, so nobody is half and half
+// a team's eight faces, shared out so that hardly anyone has a twin (the skin drawn as figure() draws it)
+const faces = {}; function faceOf(mem) {
+  const ti = mem.ti; if (!faces[ti]) { const used = {}; faces[ti] = [0, 1, 2, 3, 4, 5, 6, 7].map((k) => { const pool = FACE_POOL[toneOf(SKIN[(ti * 2 + k * 5) % 6])]; let best = null; for (let i = 0; i < pool.length; i++) { const f = pool[(i + ti + k) % pool.length]; if (!best || (used[f] || 0) < (used[best] || 0)) best = f; } used[best] = (used[best] || 0) + 1; return best; }); }
+  return faces[ti][mem.lk];
+}
+// one man from figure()'s look. A look that brings its own shoes (extra) has them in place of the painted ones
+function human(o, mem) { if (!real()) return MK.human(o); o.body = 'hoops'; o.head = faceOf(mem); o.ownShoes = !!o.extra; return RealPeople.human(o); }
 function figure(mem, ours) { // ours: for the game itself. The Locker asks without it
   const t = TEAMS[mem.ti], ti = mem.ti, k = mem.lk, bt = mem.pos < 2 ? 0 : mem.pos === 2 ? 1 : 2, R = MK.rand(ti * 97 + k * 13 + 5), pickR = (a) => a[Math.floor(R() * a.length)];
   const style = HAIRS[(ti * 3 + k) % HAIRS.length], pale = t.s === '#f4f1e8', light = ti === 1 ? '#bfe7f5' : '#f4f1e8';
@@ -1829,8 +1844,8 @@ function figure(mem, ours) { // ours: for the game itself. The Locker asks witho
   };
 }
 function buildMesh(mem) {
-  const o = figure(mem, true), rig = MK.human(LKF.human ? LKF.human(o, mem) : o); if (LKF.rig) LKF.rig(rig, mem);
-  rig.mesh.receiveShadow = HIGH; rig.P = {}; if (HIGH) rig.sh = shapes(rig); rig.first = rig.mesh.skeleton.bones.map((b) => [b, b.position.clone(), b.quaternion.clone()]);
+  const o = figure(mem, true), rig = human(LKF.human ? LKF.human(o, mem) : o, mem); if (LKF.rig) LKF.rig(rig, mem);
+  if (rig.real) rig.shadow(false, HIGH); rig.mesh.receiveShadow = HIGH; rig.P = {}; if (HIGH) rig.sh = shapes(rig); rig.first = rig.mesh.skeleton.bones.map((b) => [b, b.position.clone(), b.quaternion.clone()]);
   scene.add(rig.g);
   return rig;
 }
@@ -2347,6 +2362,9 @@ function updateCam(dt) {
   key.target.position.set(camLook.x, 0, 0); key.position.set(camLook.x + 4, 24, 10);
 }
 function domAt(el, x, y, z, ox, oy) { pv.set(x, y, z).project(camera); el.style.transform = 'translate(' + Math.round((pv.x + 1) / 2 * innerWidth + ox) + 'px,' + Math.round((1 - pv.y) / 2 * innerHeight + oy) + 'px)'; }
+// a photo-real person has three sizes of mesh: told each picture how tall he stands on the screen. On computers each is taken
+// for half as tall again, so the players in the usual view get the middle size, not the roughest
+function sizePeople() { const k = camera.projectionMatrix.elements[5] * canvas.height / 2 * (HIGH ? 1.5 : 1); for (const p of G.pl) if (p.m && p.m.real) p.m.size(p.m.H * k / camera.position.distanceTo(p.m.g.position)); }
 function tick(dt) { if (!G.title) G.simT = (G.simT || 0) + dt; sim(dt); } // simT, for the speed check: seconds played, whatever the game clock does
 let last = performance.now(), acc = 0, frameMs = 16;
 function frame(now) {
@@ -2367,6 +2385,7 @@ function frame(now) {
   if (HIGH) castShadows();
   for (const r of rims) { if (r.t > 0) { r.t -= dt; const s = 1 + Math.sin(r.t * 30) * 0.12 * r.t * 2; if (r.t > 0) swing(r, 1 / s, 1 + (s - 1) * 2); else swing(r, 1, 1); } }
   updateCam(G.paused ? 0 : dt); if (LKF.step) LKF.step(G.paused ? 0 : dt); camera.updateMatrixWorld();
+  sizePeople();
   if (!G.title && G.mode !== 'over') overlay(now, dt);
   else { ring.visible = false; $('meter').className = ''; }
   renderer.render(scene, camera);
@@ -2389,6 +2408,7 @@ async function run(it) { // works through a list of small steps
 }
 function* building() {
   yield wait(0); // the page first
+  if (people && !STAGE.rush) yield Promise.race([people, wait(12000)]); // the people's files; on a line too slow for them, the drawn ones play
   if (!STAGE.rush) yield* askShaders((o) => o !== floor); // (the floor has no picture yet)
   while (performance.now() < waiting && !STAGE.rush) yield wait(16);
   yield* getReady();
