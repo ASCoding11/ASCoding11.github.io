@@ -63,27 +63,38 @@ struct S { vec3 alb; float tint; float ao; float r; float m; float h; };
       s.alb = mix(vec3(0.045, 0.032, 0.022), vec3(0.12, 0.088, 0.058), n * 0.7 + f * 0.3);
       s.alb = mix(s.alb, vec3(0.17, 0.16, 0.145) * (0.6 + 0.6 * v.z), peb);
       s.r = mix(0.5, 0.92, smoothstep(0.3, 0.6, n)) - rut * 0.25; s.ao = 0.75 + 0.25 * n;` },
-    /* rubble masonry (December 2026, second pass: it was big rounded stones of one size in even pale joints, like a cartoon
-       of a wall): stones of mixed sizes in rough courses with broken edges, small stones packed into the wider joints,
-       joints of uneven width set back and dirty, each stone mottled, and patches of the old lime render still on it */
+    /* rubble masonry (December 2026, third pass: the stones were jigsaw pieces in dark joints, like crazy paving stood on
+       end). A country wall is roughly squared stones laid in courses: each course has its own height and its own number of
+       stones (7 to 10 in 3 m), some are two thin ones in place of a thick one, no line is quite straight, corners are
+       broken, and the lime mortar between them is a little darker than the stone. A few patches of the old render are still on it */
     stone: { tile: 3, bump: 2.0, src: `
-      vec2 w = uv + 0.016 * vec2(fbm(uv, vec2(11.0), 3) - 0.5, fbm(uv + 0.4, vec2(11.0), 3) - 0.5);
-      vec2 per = vec2(8.0, 13.0); vec2 p = w * per, i = floor(p), f = fract(p); float d1 = 9.0, d2 = 9.0, id = 0.0;
-      for (int y = -1; y <= 1; y++) for (int x = -2; x <= 2; x++) { vec2 g = vec2(x, y), c = mod(i + g, per);
-        vec2 o = hash2(c) * vec2(0.8, 0.45) + vec2(0.1, 0.28); vec2 r = (g + o - f) * vec2(0.6, 1.0); float d = length(r);
-        if (d < d1) { d2 = d1; d1 = d; id = hash(c + 3.7); } else if (d < d2) d2 = d; }
-      float n = fbm(uv, vec2(40.0), 4), nf = fbm(uv, vec2(120.0), 3), big = fbm(uv + 0.2, vec2(3.0), 4), jw = 0.04 + 0.09 * fbm(uv + 0.9, vec2(10.0), 3);
-      float e = (d2 - d1) + (n - 0.5) * 0.26, st = smoothstep(jw, jw + 0.05, e), face = smoothstep(jw, jw + 0.3, e);
-      vec3 v2 = voro(w + 0.31, vec2(28.0, 42.0)); float st2 = smoothstep(0.05, 0.14, v2.y - v2.x) * step(0.3, v2.z) * (1.0 - st) * smoothstep(0.04, 0.09, e);      // small stones in the wide joints
-      s.h = st * (0.52 + 0.1 * face + 0.14 * id) + st2 * (0.38 + 0.1 * v2.z) + nf * 0.16 + (1.0 - max(st, st2)) * n * 0.06;
-      vec3 c = mix(vec3(0.25, 0.225, 0.19), vec3(0.15, 0.145, 0.14), id);
-      c = mix(c, vec3(0.27, 0.21, 0.15), step(0.84, id) * 0.6); c = mix(c, vec3(0.09, 0.09, 0.095), step(id, 0.12) * 0.7);
-      c *= (0.72 + 0.45 * n + 0.25 * (nf - 0.5)) * (0.85 + 0.3 * fbm(w * 1.0 + id, vec2(60.0), 2));      // (each stone mottled)
-      vec3 c2 = mix(vec3(0.2, 0.185, 0.16), vec3(0.12, 0.115, 0.11), v2.z) * (0.75 + 0.5 * nf);
-      vec3 mortar = vec3(0.11, 0.102, 0.09) * (0.7 + 0.6 * nf);
-      float rend = smoothstep(0.6, 0.66, big + 0.08 * n);
-      s.alb = mix(mix(mix(mortar, c2, st2), c, st), vec3(0.25, 0.235, 0.205) * (0.8 + 0.35 * n), rend * (0.55 + 0.45 * st)); s.h = mix(s.h, 0.6 + 0.05 * n, rend);
-      s.r = mix(0.97, 0.75 + 0.2 * n, max(st, st2)); s.ao = mix(0.4, 1.0, max(st, st2 * 0.85)) * (0.88 + 0.12 * face);` },
+      vec2 w = uv + 0.016 * vec2(fbm(uv, vec2(6.0), 3) - 0.5, fbm(uv + 0.4, vec2(5.0), 3) - 0.5) + 0.0045 * vec2(fbm(uv + 0.7, vec2(38.0), 2) - 0.5, fbm(uv + 0.2, vec2(38.0), 2) - 0.5);
+      const float R = 13.0; float yy = w.y * R, r = floor(yy);
+      #define RB(k) ((k) + 0.55 * (hash(vec2(mod(k, R), 1.7)) - 0.5))
+      if (yy < RB(r)) r -= 1.0; else if (yy >= RB(r + 1.0)) r += 1.0;
+      float y0 = RB(r), y1 = RB(r + 1.0), rr = mod(r, R), fy = (yy - y0) / (y1 - y0), N = 7.0 + floor(hash(vec2(rr, 5.3)) * 3.99), xx = w.x * N + hash(vec2(rr, 9.1)), c0 = floor(xx);
+      #define XB(k) ((k) + 0.62 * (hash(vec2(mod(k, N), rr + 20.0)) - 0.5) + 0.3 * (hash(vec2(mod(k, N), rr + 50.0)) - 0.5) * (fy - 0.5))
+      if (xx < XB(c0)) c0 -= 1.0; else if (xx >= XB(c0 + 1.0)) c0 += 1.0;
+      float x0 = XB(c0), x1 = XB(c0 + 1.0); vec2 id2 = vec2(mod(c0, N), rr + 80.0), q = vec2(min(xx - x0, x1 - xx) * 3.0 / N, min(yy - y0, y1 - yy) * 3.0 / R);      // (q: metres to the nearest side, and to the nearest top or bottom)
+      if (hash(id2 + 3.1) > 0.7 && y1 - y0 > 0.9) { float ym = mix(y0, y1, 0.38 + 0.24 * hash(id2 + 6.2) + 0.1 * (hash(id2 + 8.8) - 0.5) * (xx - x0)); q.y = min(q.y, abs(yy - ym) * 3.0 / R); if (yy > ym) id2 += 17.3; }
+      float id = hash(id2), idb = hash(id2 + 41.7), n = fbm(uv, vec2(40.0), 4), nf = fbm(uv, vec2(120.0), 3), big = fbm(uv + 0.2, vec2(3.0), 4), rad = 0.02 + 0.045 * idb;
+      float d = (q.x < rad && q.y < rad ? rad - length(rad - q) : min(q.x, q.y)) + (n - 0.5) * 0.02, jw = 0.007 + 0.016 * fbm(uv + 0.9, vec2(9.0), 3);
+      float st = smoothstep(jw, jw + 0.008, d), face = smoothstep(jw, jw + 0.045, d);
+      s.h = st * (0.44 + 0.12 * face + 0.16 * id + 0.12 * (fbm(uv + idb, vec2(16.0), 3) - 0.5)) + nf * 0.14 + (1.0 - st) * (0.12 + 0.08 * n);
+      vec3 c = mix(vec3(0.27, 0.24, 0.195), vec3(0.13, 0.127, 0.12), id);
+      c = mix(c, vec3(0.27, 0.205, 0.145), step(0.86, idb) * 0.55); c = mix(c, vec3(0.115, 0.115, 0.115), step(idb, 0.1) * 0.6);
+      c *= (0.68 + 0.42 * n + 0.25 * (nf - 0.5)) * (0.85 + 0.3 * fbm(w + id, vec2(60.0), 2));      // (each stone mottled)
+      vec3 mortar = vec3(0.17, 0.157, 0.133) * (0.55 + 0.45 * nf + 0.3 * n);
+      float rend = smoothstep(0.62, 0.68, big + 0.08 * n);
+      s.alb = mix(mix(mortar, c, st), vec3(0.25, 0.235, 0.205) * (0.8 + 0.35 * n), rend * (0.55 + 0.45 * st)); s.h = mix(s.h, 0.6 + 0.05 * n, rend);
+      s.r = mix(0.97, 0.75 + 0.2 * n, st); s.ao = mix(0.52, 1.0, max(st, rend)) * (0.86 + 0.14 * max(face, rend));` },
+    /* a heap of coal: broken lumps of two sizes, black between them, with a dull shine on some faces (it was the wall above, painted black) */
+    coal: { tile: 2, bump: 3.0, src: `
+      vec2 w = uv + 0.03 * vec2(fbm(uv, vec2(11.0), 4) - 0.5, fbm(uv + 0.4, vec2(11.0), 4) - 0.5);
+      vec3 a = voro(w, vec2(13.0)), b = voro(w + 0.31, vec2(29.0)), f = voro(uv + 0.17, vec2(37.0)); float n = fbm(uv, vec2(60.0), 3);      // f: the broken faces on each lump
+      float ea = smoothstep(0.0, 0.3, a.y - a.x), eb = smoothstep(0.0, 0.3, b.y - b.x), top = step(0.4, a.z) * step(0.04, a.y - a.x);
+      s.h = mix(eb * (0.1 + 0.4 * b.z), 0.35 + 0.35 * ea + 0.3 * a.z, top) + 0.22 * f.z + 0.06 * n;
+      s.alb = vec3(0.052, 0.052, 0.056) * (0.55 + 0.6 * f.z) * (0.7 + 0.6 * n); s.r = mix(0.42, 0.95, fract(f.z * 7.3)); s.ao = 0.35 + 0.65 * mix(eb * 0.7, 0.5 + 0.5 * ea, top);` },
     /* plaster over brick (December 2026: more of it has fallen away, and what shows is courses of brick and mortar, not a
        flat dark patch; the face is stained by damp and soot) */
     plaster: { tile: 3, bump: 1.6, src: `
@@ -569,7 +580,7 @@ vec3 wBump(vec3 n, float h){ vec3 px = dFdx(-vViewPosition), py = dFdy(-vViewPos
     /* the enemy tank's armour: the same field grey a shade darker, and matte, so its big flat plates don't mirror a bright dawn
        sky and read as pale cream (December 2026) */
     paint_armour: { f: 'paint', c: 0x3c3f36, wet: 1, r: 1.35, env: 0.5 },
-    wagon_red: { f: 'boards', c: 0x7a3d2c, wet: 0.8 }, loco_black: { f: 'soot', c: 0x2a2c2c, wet: 0.7 }, tank_grey: { f: 'soot', c: 0x45483f, wet: 0.7 }, charred: { f: 'soot', c: 0x1c1b1a, wet: 0.3, r: 1.5 }, coal: { f: 'stone', c: 0x303032, wet: 0.7 },      // the rail yard's goods wagons, engine and coal
+    wagon_red: { f: 'boards', c: 0x7a3d2c, wet: 0.8 }, loco_black: { f: 'soot', c: 0x2a2c2c, wet: 0.7 }, tank_grey: { f: 'soot', c: 0x45483f, wet: 0.7 }, charred: { f: 'soot', c: 0x1c1b1a, wet: 0.3, r: 1.5 }, coal: { f: 'coal', wet: 0.7, dust: 0.12 },      // the rail yard's goods wagons, engine and coal
     paint_red: { f: 'paint', c: 0x6a2a20, wet: 1 }, paint_tan: { f: 'paint', c: 0x8a7a55, wet: 1 }, paint_blue: { f: 'paint', c: 0x3c4a58, wet: 1 },
     steel: { f: 'steel', c: 0x55585c, wet: 0.6 }, steel_dark: { f: 'steel', c: 0x1c1d1f, wet: 0.5 }, steel_blue: { f: 'steel', c: 0x14171c, wet: 0.5, r: 0.8 },
     brass: { f: 'steel', c: 0xc09a45, wet: 0.2, r: 0.7, grime: 0.3 }, rubber: { f: 'leather', c: 0x101010, wet: 0.6, r: 1.4 },
