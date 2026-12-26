@@ -240,7 +240,10 @@ real ones in the public domain (`CREDITS.md`).
     beside a doorway stays under the wall over it (`low()` in `js/museum.js`).
     At closing time with nothing stolen the guard's card says that the three are safe (and that the thief got away,
     or that one of the two is in the cell). An older call to a room ends as soon as a clue names another
-    (`heard()`); at an arrest the two stand apart and the camera goes round to the side (`apart()`). Held sideways,
+    (`heard()`); at an arrest the two stand apart and the camera goes round to the side (`apart()`): one of them takes
+    a quick step (`glides`), whoever is caught turns round to the guard (`ctl.face` in `js/crowd.js`), and the guard
+    puts a hand out to their collar (`ANIM.arrest` in `js/figure.js`). For the game, and online, a guard's arrest is
+    still called `reach`; only what is drawn is `arrest`. Held sideways,
     a phone shows the whole plan on the map page (`drawMap()`). `tests/taps.js` opens and shuts
     everything on a phone (friends, locker, map, paintings page, Change character) with real taps only. It also taps
     through every button of those pages (the Locker's own buttons excepted) and insists that each can be reached.

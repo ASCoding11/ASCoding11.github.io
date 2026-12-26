@@ -13,7 +13,7 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const keys = await makeKeys(), WH = 'wh' + 'sec_' + 'not-a-real-secret', PAGE = 'http://localhost:8962/marketplace/', PC = { width: 1440, height: 900 };
 const env = { STRIPE_SECRET_KEY: 'sk_' + 'live_' + 'not-a-real-key', STRIPE_WEBHOOK_SECRET: WH, FIREBASE_SERVICE_ACCOUNT: keys.serviceAccount, ALLOWED_ORIGINS: 'http://localhost:8962' };
 const SELLER = 'sellerAAAAAAAAAAAAAAAAAAAAA1', BUYER = 'buyerBBBBBBBBBBBBBBBBBBBBBB2', OTHER = 'otherCCCCCCCCCCCCCCCCCCCCCC3';
-const real = globalThis.fetch, errors = [];
+const real = globalThis.fetch, errors = [], said = [];
 let fs, st, browsers = [];
 globalThis.fetch = (u, o) => /^http:\/\/localhost/.test(String(u)) ? real(u, o) : fakeFetch(keys, fs, st)(u, o);
 function world() {
@@ -44,7 +44,7 @@ function pay(cs) {
   return { back: p.success_url, send: () => hook('checkout.session.completed', s) };
 }
 // One computer, signed in as uid ('' is signed out). It keeps a page in memory for the Back button, as a buyer's browser does.
-async function computer(uid, hash) {
+async function computer(uid, hash, lang) {
   const browser = await chromium.launch({ channel: 'chromium', ignoreDefaultArgs: ['--disable-back-forward-cache'] }); browsers.push(browser);
   const ctx = await browser.newContext({ viewport: PC }), token = uid ? await keys.token(uid) : '';
   await ctx.route(/firebaseio\.com|gstatic\.com|googleapis\.com|googlesyndication|analytics\/tracker|fonts\.g/, r => r.abort());
@@ -55,17 +55,40 @@ async function computer(uid, hash) {
     const res = await handle(new Request(url, { method: q.method(), headers: Object.assign({}, await q.allHeaders(), { origin: url.origin }), body: post ? q.postData() : undefined }), env, url.pathname.split('/').pop());
     await r.fulfill({ status: res.status, contentType: 'application/json', body: await res.text() }).catch(() => {});
   });
-  await ctx.addInitScript(([uid, token]) => {
+  await ctx.addInitScript(([uid, token, lang]) => {
+    if (!sessionStorage.getItem('t')) { sessionStorage.setItem('t', '1'); localStorage.setItem('lang:v1', lang); }
     const u = uid ? { uid, isAnonymous: false, providerData: [{ providerId: 'google.com' }], getIdToken: () => Promise.resolve(token) } : null;
     window.SiteAccount = { boot: () => Promise.resolve(u), user: () => u, signIn: () => Promise.resolve(u), onChange: () => {} };
-  }, [uid, token]);
-  const page = await ctx.newPage(); page.setDefaultTimeout(12000); page.on('pageerror', e => errors.push(String(e))); page.on('dialog', d => d.accept());
+  }, [uid, token, lang || 'en']);
+  const page = await ctx.newPage(); page.setDefaultTimeout(12000); page.on('pageerror', e => errors.push(String(e))); page.on('dialog', d => { said.push(d.message()); d.accept(d.type() === 'prompt' ? 'fake photos' : undefined); });
   await page.goto(PAGE + (hash || '')); return page;
 }
 const sees = (page, text) => page.waitForFunction(t => document.body.innerText.replace(/\s+/g, ' ').toLowerCase().includes(t.toLowerCase()), text);
 const words = (page) => page.evaluate(() => document.body.innerText);
 const press = (page, act) => page.click('[data-act="' + act + '"]');
 const atStripe = (page) => page.waitForURL(/stripe\.com/);
+// Every line on the page in Spanish, next to the same line in English (it switches there and back): what stayed the same was
+// never translated. What people typed (data-noi18n), prices and names are right to stay.
+const lines = (page) => page.evaluate(async () => {
+  const all = () => {
+    const out = [], w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let n; (n = w.nextNode());) if (!n.parentElement.closest('script,style,noscript,[data-lang-toggle],[data-noi18n],svg')) { const t = n.data.replace(/\s+/g, ' ').trim(); if (t) out.push(t); }
+    document.querySelectorAll('[placeholder],[aria-label],[alt]').forEach(e => { if (!e.closest('[data-lang-toggle],[data-noi18n]')) for (const a of ['placeholder', 'aria-label', 'alt']) if (e.getAttribute(a)) out.push(e.getAttribute(a)); });
+    return out;
+  };
+  const wait = () => new Promise(r => setTimeout(r, 120));
+  const es = all(); BackRoomLang.set('en'); await wait(); const en = all(); BackRoomLang.set('es'); await wait(); const again = all();
+  return { es, en, again };
+});
+const SAME = /^(ASCoding|Marketplace|EN|ES|English|Español|No|Stripe|©.*|[^A-Za-z]*)$/;
+async function spanish(page, where) {
+  await page.waitForTimeout(250);
+  const { es, en, again } = await lines(page);
+  assert.equal(es.length, en.length, where + ': the same number of lines'); assert.deepEqual(again, es, where + ': back in Spanish');
+  assert.deepEqual(es.filter((t, i) => t === en[i] && !SAME.test(t)), [], where + ': nothing left in English');
+  assert.deepEqual(es.filter(t => /\b(the|you|your|buyers?|sellers?|offers?|deals?|paid|pay|sold|listing|price|and|of|for|ago|with|this|just|now)\b/i.test(t)), [], where + ': no English inside a Spanish line');
+  if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT + where.replace(/\W+/g, '-') + '.png', fullPage: true });
+}
 async function agreed() { const { id } = await lamp(); const o = await call('offer', BUYER, { listing: id, amount: 2000 }); assert.equal(o.status, 'accepted'); return { id, offer: o.id }; }
 
 const tests = [
@@ -107,11 +130,51 @@ const tests = [
   ['signed out: the page asks for the Google sign-in and has no Buy or Pay button', async () => {
     const { id } = await lamp(), page = await computer('', '#item/' + id);
     await sees(page, 'Sign in to buy this or make an offer'); assert.equal(await page.locator('[data-act="buy"],[data-act="pay"]').count(), 0);
+  }],
+  ['a slow answer from before the sign-in never hides what was paid for', async () => {
+    const { id, offer } = await agreed(); await call('pay', BUYER, { offer, back: PAGE }); await pay(last()).send();
+    const page = await computer(BUYER, '#deals'); await page.waitForSelector('a.deal'); let slow = 0;
+    await page.route(u => u.pathname.endsWith('/market/listing'), async r => { if (!r.request().headers().authorization) { slow++; await new Promise(d => setTimeout(d, 700)); } await r.fallback(); });
+    await page.goto(PAGE + '#item/' + id); await page.reload(); await sees(page, 'text 555'); await page.waitForTimeout(1200);
+    assert.equal(slow, 1, 'the page asked once before the sign-in'); assert.match(await words(page), /text 555/);
+  }],
+  ['in Spanish, buying: the list, haggling, Stripe’s page, the seller’s details and My deals', async () => {
+    const { id } = await lamp(), out = await computer('', '', 'es'); await sees(out, 'Princeton'); await spanish(out, 'list signed out');
+    await out.click('.mk-card'); await sees(out, 'Works fine'); await spanish(out, 'item signed out'); await out.context().browser().close();
+    const page = await computer(BUYER, '#item/' + id, 'es'); await page.waitForSelector('[data-act="buy"]'); await spanish(page, 'item');
+    const offer = async (kind, amount, note) => { const f = page.locator('form[data-form="' + kind + '"]'); await f.locator('[name=amount]').fill(amount); await f.locator('[name=note]').fill(note); await f.locator('button').click(); };
+    await offer('offer', '12', 'Cash today?'); await page.waitForSelector('[data-act="withdraw"]'); await spanish(page, 'my offer');
+    const o = (await call('mine', BUYER)).buying[0].id; await call('respond', SELLER, { offer: o, action: 'counter', amount: 1600, note: 'Meet me halfway' });
+    await page.reload(); await page.waitForSelector('[data-act="accept"]'); await spanish(page, 'the counter');
+    await press(page, 'accept'); await page.waitForSelector('[data-act="pay"]'); await spanish(page, 'agreed');
+    await press(page, 'pay'); await atStripe(page); assert.equal(last().params.locale, 'es-419'); assert.equal(last().params['line_items[0][price_data][unit_amount]'], '1600');
+    await page.goto(last().params.cancel_url); await page.waitForSelector('a.deal'); await spanish(page, 'cancelled');
+    await page.click('a.deal'); await press(page, 'pay'); await atStripe(page); const p = pay(last()); await p.send(); await page.goto(p.back); await sees(page, 'text 555'); await spanish(page, 'paid');
+    await hook('charge.refunded', { id: 'ch_1', payment_intent: 'pi_1', amount: 1600, amount_refunded: 600 }); await page.reload(); await sees(page, '$6'); await spanish(page, 'part refunded');
+    await page.goto(PAGE + '#deals'); await page.waitForSelector('a.deal'); await spanish(page, 'my deals, buying');
+  }],
+  ['in Spanish, selling: the form, its answers, an offer, calling it off, the sale, and the owners’ box', async () => {
+    const page = await computer(SELLER, '#sell', 'es'); await page.waitForSelector('[name=title]'); await spanish(page, 'sell form');
+    const put = (n, v) => page.fill('[name=' + n + ']', v);
+    await put('title', 'Desk lamp'); await put('area', 'Princeton'); await put('desc', 'Works fine'); await put('contact', 'text 555'); await put('price', '9999'); await page.click('[type=submit]'); await page.waitForTimeout(300); await spanish(page, 'price too high');
+    await put('price', '20'); await spanish(page, 'what you get'); await page.click('[type=submit]'); await page.waitForURL(/#item/); await sees(page, 'Works fine'); await spanish(page, 'just posted');
+    const id = page.url().split('/').pop(), o = await call('offer', BUYER, { listing: id, amount: 1500, note: 'Is it bright?' });
+    await page.reload(); await page.waitForSelector('[data-act="accept"]'); await spanish(page, 'an offer');
+    await press(page, 'accept'); await page.waitForSelector('[data-act="cancel"]'); await spanish(page, 'accepted');
+    await press(page, 'cancel'); await page.waitForSelector('[data-act="remove"]'); await spanish(page, 'called off'); assert.equal(said.length, 1); assert.match(said[0], /^¿/);
+    await call('offer', BUYER, { listing: id, amount: 2000 }); const t = await call('pay', BUYER, { offer: o.id, back: PAGE }); assert.ok(t.url); assert.equal(last().params.locale, undefined, 'an English page gets Stripe’s own choice');
+    await pay(last()).send(); await page.reload(); await sees(page, '$20'); await page.waitForSelector('.who'); await spanish(page, 'sold');
+    await page.goto(PAGE + '#deals'); await page.waitForSelector('a.deal'); await spanish(page, 'my deals, selling');
+    await call('report', BUYER, { id, reason: 'never answered' });
+    await hook('charge.dispute.created', { id: 'dp_1', object: 'dispute', charge: 'ch_1', payment_intent: 'pi_1', amount: 2000, status: 'needs_response' });
+    await page.goto(PAGE + '#item/' + id); await page.reload(); await page.waitForSelector('.who'); await spanish(page, 'disputed'); await page.context().browser().close();
+    env.MARKET_ADMINS = OTHER + '@example.invalid';
+    try { const own = await computer(OTHER, '#deals', 'es'); await own.waitForSelector('.deal.look'); await spanish(own, 'the owners’ box'); assert.match(await words(own), /never answered/); } finally { delete env.MARKET_ADMINS; }
   }]
 ];
 const want = process.argv.slice(2).join(' '); let bad = 0;
 for (const [name, fn] of tests.filter(t => t[0].includes(want))) {
-  world(); errors.length = 0; const t = Date.now();
+  world(); errors.length = said.length = 0; const t = Date.now();
   try { await fn(); assert.deepEqual(errors, []); console.log('ok   ' + name + ' (' + (Date.now() - t) + ' ms)'); } catch (e) { bad++; console.log('FAIL ' + name + '\n     ' + (e.stack || e).toString().split('\n').slice(0, 6).join('\n     ')); }
   await Promise.all(browsers.map(b => b.close().catch(() => {}))); browsers = [];
 }

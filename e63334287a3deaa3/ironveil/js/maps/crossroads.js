@@ -243,7 +243,7 @@
       { x: 0, z: BAR - 1, y: 1.6, label: MO.T('Barricade'), get hide() { return phase(M.state_()) !== 0; } },
       { x: FY.x1, z: -25, y: 1.8, label: MO.T('Farm'), get hide() { return phase(M.state_()) !== 4; } },
       M.foeSide(0, 48, (st) => phase(st) === 1), M.foeSide(50, 0, (st) => phase(st) === 2 && st.sent), M.foeSide(-54, -42, (st) => phase(st) === 5)      // each attack's own gates (below): the street, the east road, the fields west of the farm
-    ].concat(SUP.map((s) => ({ x: s.x, z: s.z, y: 1.1, label: MO.T('Ammunition'), opt: true, get hide() { const i = phase(M.state_()); return i < s.ph[0] || i > s.ph[1]; } }))),
+    ].concat(SUP.map((s) => ({ x: s.x, z: s.z, y: 1.1, label: MO.T('Ammunition'), opt: true, ammo: true, get hide() { const i = phase(M.state_()); return i < s.ph[0] || i > s.ph[1]; } }))),
     lean: () => (['w1', 'hold'].includes(MO.mission.state_().phase) ? 0.25 : 1),      // (squad.js: in the first attack and in the yard's last hold your men hold on without you, but the fight is yours to win. In between you leave them for the tanks)
     skipPost: () => true,      // (the posts are only the tanks' men, put out by spawnPart)
     intro: (M) => { M.say(WHO, 'They will come up the south road first. Get down to the barricade with Abbott and Reyes.', 5.5); },

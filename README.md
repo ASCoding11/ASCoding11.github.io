@@ -152,6 +152,7 @@ What each part of the site is, in the order it was written.
 - `explore/` [notes](_docs/site/explore.md): Explore, real places in 3D to walk or fly around in the browser
 - `index.html` [notes](_docs/site/home-page.md): the home page
 - `pages.css` [notes](_docs/site/pages.md): the look of the public pages beyond the home page
+- `pages-es.js` [notes](_docs/site/lang.md): the Spanish for the top menu and footer of the public pages
 - `theme.js` [notes](_docs/site/theme.md): the site's light/dark switch, with three choices
 - `offline.js` [notes](_docs/site/offline.md): offline mode (with `sw.js` and `offline.html`)
 - `manifest.webmanifest` [notes](_docs/site/manifest.md): the site as an installable app (with `install.js` and `icons/`)

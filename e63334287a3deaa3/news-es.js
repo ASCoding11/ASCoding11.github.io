@@ -7,6 +7,20 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "The Marketplace is in Spanish too": "El Marketplace también está en español",
+    "Marketplace": "Marketplace",
+    "Listings, offers, paying, My deals and every message now follow your language. So does Stripe's payment page.": "Las publicaciones, las ofertas, el pago, Mis tratos y todos los mensajes ahora siguen tu idioma. La página de pago de Stripe también.",
+    "What people type themselves stays as they wrote it.": "Lo que escribe la gente se queda como lo escribió.",
+    "Marketplace: details you paid for stay on screen": "Marketplace: los datos que pagaste se quedan en pantalla",
+    "Marketplace": "Marketplace",
+    "On a slow connection, the seller's details could vanish for a few seconds after you opened something you had paid for. They stay put now.": "Con una conexión lenta, los datos del vendedor podían desaparecer unos segundos al abrir algo que ya habías pagado. Ahora se quedan en su lugar.",
+    "Boostball: rivals can demolish you too": "Boostball: los rivales también pueden destrozarte",
+    "Boostball": "Boostball",
+    "Against bots, a rival that hits you at top speed now takes your car out for three seconds, just like you can do to them.": "Contra bots, un rival que te choca a máxima velocidad ahora deja tu auto fuera tres segundos, igual que tú puedes hacerle a él.",
+    "Meet head-on with both cars at top speed and both of you are out.": "Si chocan de frente con los dos autos a máxima velocidad, los dos quedan fuera.",
+    "The Terms and Contact pages are in Spanish too": "Las páginas de Términos y Contacto también están en español",
+    "Site": "Sitio",
+    "Pick EN or ES at the top of either page. They start in the language you already use on the site.": "Elige EN o ES arriba en cualquiera de las dos. Empiezan en el idioma que ya usas en el sitio.",
     "Every gold disc in Geometry Run is in reach": "Todos los discos de oro de Geometry Run están a tu alcance",
     "The second gold disc in Kite Weather used to lead straight into a wall. The disc and the wall are both a block lower now, so you can grab it and still finish the level.": "El segundo disco de oro de Kite Weather te llevaba directo contra una pared. Ahora el disco y la pared están un bloque más abajo, así que puedes tomarlo y aun así terminar el nivel.",
     "Deepword: 1,100 more everyday answers count": "Deepword: ya cuentan 1100 respuestas normales más",

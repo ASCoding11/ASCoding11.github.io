@@ -117,6 +117,20 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.111', title: 'The Marketplace is in Spanish too', kind: 'fix',
+     tags: ['Marketplace'], items: [
+      'Listings, offers, paying, My deals and every message now follow your language. So does Stripe\'s payment page.',
+      'What people type themselves stays as they wrote it.']},
+    {date: '2026-12-25', version: '2.233.110', title: 'Marketplace: details you paid for stay on screen', kind: 'fix',
+     tags: ['Marketplace'], items: [
+      'On a slow connection, the seller\'s details could vanish for a few seconds after you opened something you had paid for. They stay put now.']},
+    {date: '2026-12-25', version: '2.233.109', title: 'Boostball: rivals can demolish you too', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'Against bots, a rival that hits you at top speed now takes your car out for three seconds, just like you can do to them.',
+      'Meet head-on with both cars at top speed and both of you are out.']},
+    {date: '2026-12-25', version: '2.233.108', title: 'The Terms and Contact pages are in Spanish too', kind: 'fix',
+     tags: ['Site'], items: [
+      'Pick EN or ES at the top of either page. They start in the language you already use on the site.']},
     {date: '2026-12-25', version: '2.233.107', title: 'Every gold disc in Geometry Run is in reach', kind: 'fix',
      tags: ['Geometry Run'], items: [
       'The second gold disc in Kite Weather used to lead straight into a wall. The disc and the wall are both a block lower now, so you can grab it and still finish the level.']},

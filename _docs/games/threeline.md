@@ -111,6 +111,12 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
   tied, and comes back after. The tremble before a blow is still the cue to dodge. The hips of each guard are lowered to match its bent knees:
   change the legs and the feet leave the street. `stand.mine` turns each man's shoulders and arms a little differently, so two of a kind never
   stand alike. A thrower faces you from as far as he throws (26 m), not only from close by.
+- **Specials and the hammer end moving** (December 2026). Each hero's special is a list of poses in time (`path` in `js/fight.js`): Marlow and
+  Pip sink into it and come up again, Dez skids low out of the last kick. From the moment it has landed (`closing`) the rest is only for show: a
+  jump, a line, a blow or a step cuts it short, so the player never waits for it. The big man walks out of his hammer blow (`step` on the move,
+  `js/foes.js` and `js/chars.js`) instead of standing spread out where it landed; his warning time and the hit are unchanged.
+- **A waiting thrower who bumps into something** gives up that step after .3 s (running enemies keep 1 s) and looks at up to four places before
+  he waits again, so he no longer stands there for over a second. `tests/moves.js` holds all of this; try other luck with `SEED=2 node tests/moves.js`.
   While he waits to throw he takes a few steps round you at walking pace and stops for a moment (`P.sidle`, December 2026): before, he stood
   dead still for up to three seconds between throws. He only goes where he can still see you, on the same floor and inside his area (`P.spot`),
   and he plants his feet to throw. `tests/moves.js` has him wait ten seconds at 6 and 11 m.

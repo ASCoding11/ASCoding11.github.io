@@ -211,7 +211,7 @@
     },
     exitLabel: 'Rally',
     lean: () => (MO.mission.state_().holding ? 0.25 : 1),      // (squad.js: the last hold is not won by standing still)
-    marks: (M) => [{ x: SUP.x + 0.4, z: SUP.z, y: 1.7, label: MO.T('Ammunition'), opt: true, get hide() { return !M.state_().holding; } }],
+    marks: (M) => [{ x: SUP.x + 0.4, z: SUP.z, y: 1.7, label: MO.T('Ammunition'), opt: true, ammo: true, get hide() { return !M.state_().holding; } }],
     objective: (M) => (M.done < 3 ? { title: ['Spike the gun in the farmyard', 'Spike the gun in the orchard', 'Spike the gun by the church'][M.done], count: 'Guns', done: M.done, total: 3 }
       : { title: M.state_().holding ? 'Hold the rally point' : 'Reach the rally point' }),
     intro: (M) => { M.say(WHO, 'Three guns, all dug in. The farmyard first, then the orchard, then the one by the church.', 5.5); M.say(WHO, 'A machine gun covers the lane. Take the trench across the field: it runs into the farm.', 5.5); },
