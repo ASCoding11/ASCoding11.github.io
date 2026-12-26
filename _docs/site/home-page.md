@@ -2,20 +2,43 @@
 
 `index.html` · [All notes](../../README.md)
 
-the home page. **Layout:** the shared top bar; a hero that fills the first screen (the logo and the name in very
-large type, side by side, or the logo above the name on screens up to 860 px wide or taller than they are wide, see
-`logo/`; the line "Engineering, games, productivity & experiments", a "Play games" button that opens the games, the "Install app" button with a line about
-offline use, see `install.js`, and a row of six game pictures) with a live wind tunnel behind it; one sliding tab bar with three panels (Web
-applications, Engineering, Experiments); a Games band, and a slim Outreach band (`.hm-give`, see `outreach/`) above
-the footer.
+the home page. **Layout:** the shared top bar; a hero that is the first screen: the logo as a crest (a round
+patch, see `logo/`), the name in poster-size letters as wide as its column, the line "Engineering, games,
+productivity & experiments" on strips of orange tape, a "Play games" button that opens the games, the "Install app"
+button with a line about offline use, see `install.js`, a row of six game pictures as stickers, and a live wind
+tunnel on its own black board. On phones (under 900 px wide) that is one column in that order, with the crest above
+the name and the stickers in a row to swipe; from 900 px it is two columns, the text on the left (the crest beside
+the name) and the board on the right, with the six stickers across the bottom. Then one sliding tab bar with three
+panels (Web applications, Engineering, Experiments) in one block whose colour follows the open tab; a Games band,
+the trailer row and a slim Outreach row (`.hm-give`, see `outreach/`) above the footer.
 
-**Look:** an inline `<style>` in the `<head>`. The page is dark: Auto and Dark in the theme switch both give the
-dark version here, and only an explicit Light choice gives the light one (`:root[data-theme="light"]:has(.hero)`).
-The accents are UChicago maroon (`--maroon`, `--red`) and Princeton orange (`--orange`, `--orange-hi`), used about
-equally; the rest is black, grey and white. Every rule is scoped with `:root:has(.hero)` or `body:has(.hero)`, so
-the styles switch off by themselves once the Back Room opens on the page (`reveal()` replaces the page's first
-`<header>` and `section[aria-label="Sections"]`: keep those two as direct children of `.wrap`, and keep `<script>`
-tags out of `.wrap`).
+**Look ("Varsity", December 2026):** an inline `<style>` in the `<head>`: a school-team poster. Auto and Dark in the
+theme switch both give a maroon field (`--ground` `#7A0A12`) with chalk type (`#FFF6E5`); only an explicit Light
+choice gives the chalk field with maroon and black type (`:root[data-theme="light"]:has(.hero)`, a second set of
+tokens, not a second design). Orange (`--orange` `#F58025`) is the second team colour: the main button, the tape,
+the Games band, the Experiments block and the open row in the app list, always with black ink (it is only about
+4:1 on maroon, so it is never a text colour there). Black (`--black` `#150E0E`) is for 2 px outlines, hard offset
+shadows (`--sh`: 4 px on phones, 6 px from 900 px; never blurred), the tunnel's board and the Engineering block.
+Corners are 10 px on stickers and buttons and square on colour blocks. Headings, buttons, tabs and game names are
+Big Shoulders Display 700/800 in capitals (`--head`; the capitals come from CSS, the words in the markup are in
+sentence case); everything else is IBM Plex Sans. No other font is loaded. Two stand-in faces ("Varsity Fallback",
+Arial or Roboto Bold resized to Big Shoulders' width) show until the web font arrives, so nothing moves or
+overflows when it does. **The name's size** is worked out from the font's own letter widths (the sums are in the
+comment at the top of the `<style>`): it is sized from its column with container units (`.hero-copy` is the
+container), so it always fills about 96% of the column and cannot run past it; if the name, its letter-spacing or
+the crest's size changes, redo that sum. The logo's tiger is orange and its phoenix maroon, so it is never put
+straight on maroon or orange: the crest and the small logo in the top bar are the black-lettered logo
+(`as-logo-light-mode.svg`) on a chalk patch, in both themes. The top bar and the footer are deep maroon strips
+(`#5C050B`) from edge to edge in both themes; the bar sets its own `--ink`, `--ink-2`, `--line`, `--panel` and
+`--accent`, which the Sign in button (`account.js`) and the theme switch (`theme.js`) read. On phones the bar's
+links stay on one line that slides sideways. Blocks that run from edge to edge (the bar, the sticker row on
+phones, the Games band, the footer) use `margin-inline:calc(50% - 50vw)` with matching padding; the page's root has
+`overflow-x:clip` so a scrollbar's width can never add a sideways scroll. The game stickers are tilted a degree or
+so each way and straighten under the pointer; when the page loads they are slapped on one after another, the only
+thing besides the tunnel that moves by itself. Every rule is scoped to the home page's own elements or starts with
+`:root:has(.hero)` or `body:has(.hero)`, so the styles switch off by themselves once the Back Room opens on the
+page (`reveal()` replaces the page's first `<header>` and `section[aria-label="Sections"]`: keep those two inside
+`.wrap`, with the hero as the page's first `<header>`, and keep `<script>` tags out of `.wrap`).
 
 **The wind tunnel** (`#aero`; the first inline script at the bottom of the page, which holds all of the home page's
 own code): a real two-dimensional airflow simulation (lattice-Boltzmann, D2Q9, with a Smagorinsky term to keep it
@@ -31,11 +54,16 @@ its width on a big screen, its turn (keep the satellite's `rot` in step with its
 drawing sits inside its own box on each side (re-measure it when a drawing changes). The wind crosses
 the screen at 0.34 of its width a second (270 to 540 px a second; `U0`, the speed per step, is 0.12, and the steps
 per second make up the rest). The shapes can be dragged with a mouse or a finger, or moved with the arrow keys
-(Shift for bigger steps), and the air bends round them; a moving shape pushes the air. On wide screens the tunnel
-fills the hero behind the text, its lines dim behind the text, and a shape can't be dropped on the text; on
-screens up to 860 px wide, or taller than they are wide, it is a band under the text. **Where a shape may go**
+(Shift for bigger steps), and the air bends round them; a moving shape pushes the air. Since the Varsity look the tunnel
+is a separate black board on every screen size (under the stickers on phones, beside the text from 900 px), so the
+script always takes its band layout: `layout()` chooses by whether `.hero-copy`'s box overlaps `#aero`'s, and it
+never does now. The code for wind running behind the text (the dimmed lines, `keeps`, `stops`, described below) is
+still there and still works if a later design lays the text over the tunnel again; anything in between (text half
+over the tunnel) is not supported. The board's outline is a box-shadow, not a border, so the box the script
+measures is the box the canvas fills. The caption and the two buttons (`.aero-bar`) share the board's grid cell
+and lie along its bottom edge. **Where a shape may go**
 (`clamp()`; changed 26 December 2026): anywhere in the tunnel, up to 6 px from its edges, measured by the shape's
-drawing (`ins`), not by its box. On wide screens that includes behind the name and the line under it, right up to
+drawing (`ins`), not by its box. When the wind runs behind the text, that includes behind the name and the line under it, right up to
 the top: Arjun asked for the shapes to reach the top of the box, and chose this knowing that a shape slides behind
 the words and that a light shape blends into the light name. The text is above the shapes and lets the mouse
 through, so a shape behind the words can still be picked up. The one thing a shape stays out of is the row of
@@ -60,15 +88,19 @@ With reduced motion it works the flow out without showing it, then shows one sti
 moment. `document.getElementById('aero')._aero` holds its numbers (grid size, quality level, cost per frame) for a
 look in the console.
 
-**The tabs** (`.tabs`: one pill-shaped bar with the three names, thin dividers between them and a bubble that slides
-to the chosen one; a `role="tablist"` with the arrow, Home and End keys): the chosen tab is not written to the
+**The tabs** (`.tabs`: one chunky outlined bar with the three names and a block that slides
+to the chosen one, `.tabs-bubble`, placed by the script from the chosen button's box; the `<i>` dividers are still in
+the markup but hidden; the panels' block, `.panels`, takes its colour from `.tabs[data-on]`: chalk for Web
+applications, black for Engineering, orange for Experiments; a `role="tablist"` with the arrow, Home and End keys): the chosen tab is not written to the
 address, because any short `#word` after this page's address is read as a game invite code. *Web applications* lists
 Hype Cycle Exchange, Boxed, Docket and Prompted beside a browser-window preview, which follows the row under the
 pointer or with keyboard focus and otherwise steps through them every 5 seconds. *Engineering* is a grid of four
 project pictures (Joukowsky Dynamics, Tideline, Harvest Steps, Project Daedalus) and Applied Robotics as a drawn
 tile with no photo. Each picture is a screenshot of its project's page, menus and all, so `--w --h --cx --cy` on its
 tile say which part to show, and the picture is sized so that part always covers the tile and the menus never
-appear.
+appear. Each tile's caption is a solid black strip along its bottom edge (never under 56 px tall), so the shown
+part's middle sits 28 px above the tile's own middle (`top:calc(50% - 28px)`): what that uncovers at the bottom is
+behind the strip. If the strip gets shorter than 56 px, lower that 28 to half its height.
 
 **The pictures and loading:** the eight pictures in these two panels are each project's `preview.jpg` (Hype Cycle
 Exchange: `preview.png`; all 1920 × 1200), each with two WebP copies in the same folder, `preview-1280.webp` (1280 × 800)
@@ -90,7 +122,7 @@ downloads about 670 KB of project pictures (they all loaded in idle moments unti
 GeoHistory, Where Have You Been?, The Pantry and Avenue & Me) as plain links to their own addresses
 (`ngcoding10.github.io/…` and `avenue-and-me.pages.dev`). They live in their own repos and nothing of them is hosted
 here, so updating one needs no change on this site; to add one, copy a row in `.sites-list`. Avenue & Me only opens
-for students who were emailed a code. Beside the list is a grey silhouette globe (drawn pixel by pixel on a canvas
+for students who were emailed a code. Beside the list, on a black disc so its grey reads against the orange block, is a grey silhouette globe (drawn pixel by pixel on a canvas
 from a 720 × 360 land map packed as run lengths in `LAND`, made from the outlines in
 `e63334287a3deaa3/geo-data/shapes.js`; it is seen straight on and upright, north at the top and the equator level,
 so the land moves straight across as it turns; drag it sideways to turn it). Until these sites were added the panel
@@ -110,8 +142,9 @@ Parkour, Chromaflage for Party games; that order comes from the play-time count 
 `back-room-page.md`, so re-pick after a new count). The last two are the newest games in What's new that have a page
 in `play/` and that one person can play straight away, on a phone too (Long Hunt, 21 December, and Blitzline,
 11 December). Until then the row was Slipstream, Shell Crackers, Bed Battles, Smash Dudes, Blitzline and Long Hunt.
-They sit on the bottom of the first screen on a computer (the wind tunnel stops above them, `--play-h`) and a
-row to swipe under the buttons on a phone or a tall screen. A click plays the game right there (`data-play` is its
+They are stickers (a chalk card with the picture, the name and the type under it): six across the bottom of the first
+screen from 900 px wide, and a row to swipe under the buttons on a phone. While a game opens (`aria-busy`) its sticker
+straightens, lifts and its picture dims. A click plays the game right there (`data-play` is its
 folder; `openPlay()`, the same as a typed game address), and the link is the game's page in `play/`, for search engines,
 new tabs, and when the Back Room can't be fetched. Pictures are `play/img/<slug>.webp`, about 160 KB for the six (the JPG is the fallback), loaded
 at low priority. To change one, swap its `<a>`: slug, folder, name and type as in `play/games.json`.
@@ -138,4 +171,5 @@ also loads the Back Room's "Tell us" feedback bar (`feedback.js`) at the top of 
 game?" list starts with "The website, not a game" (`game: "site"`) for notes about the rest of the site.
 
 **Printing.** The last block in the page's inline `<style>` prints the home page in dark ink on white, whatever the theme. Text
-that is light because it sits on a dark button or picture has to be named there, because paper drops the background.
+that is light because it sits on a dark or coloured block (the tunnel's board, the Engineering block, the footer) has
+to be named there, because paper drops the background.

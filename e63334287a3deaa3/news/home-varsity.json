@@ -1,0 +1,18 @@
+{
+  "kind": "feature",
+  "theme": true,
+  "title": "Home page: team colours",
+  "cover": "New home page",
+  "items": [
+    "The home page now wears maroon and orange, with the name in poster-size letters.",
+    "Game pictures are stuck on like stickers: tap one to play.",
+    "The wind tunnel has its own black board, with room to drag the shapes around."
+  ],
+  "es": {
+    "Home page: team colours": "Página de inicio: los colores del equipo",
+    "New home page": "Nueva página de inicio",
+    "The home page now wears maroon and orange, with the name in poster-size letters.": "La página de inicio ahora viste granate y naranja, con el nombre en letras de tamaño póster.",
+    "Game pictures are stuck on like stickers: tap one to play.": "Las imágenes de los juegos están pegadas como pegatinas: toca una para jugar.",
+    "The wind tunnel has its own black board, with room to drag the shapes around.": "El túnel de viento tiene su propia pizarra negra, con sitio para arrastrar las figuras."
+  }
+}
