@@ -1472,6 +1472,10 @@ missions no longer exist). The language is the Back Room's `lang:v1`.
 What Auto graphics came down to on this computer is kept apart, in `ironveil:auto` (see "Speed"); losing it costs
 nothing.
 
+**Settings on a computer:** from 1000 px wide the Settings card is up to 1060 px across and its menus are as wide as
+their longest choice, so none is cut off, in Spanish either (`tests/settings-words.js`, the campaign and Warzone, which
+share this screen). A longer choice, or a longer name beside a menu, has to pass it too. Narrower screens are unchanged.
+
 **Controls:** two key layouts, chosen in Settings (`settings.keys`): **Mac** (the default on Macs, for trackpads):
 hold Left Shift to aim (right click works too), hold Left Control to sprint (Control+click on a Mac arrives as a
 right click and is treated as a left click); **Classic** (the default elsewhere): hold Shift to sprint, right click
