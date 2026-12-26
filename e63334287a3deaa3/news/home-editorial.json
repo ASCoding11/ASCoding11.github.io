@@ -1,0 +1,20 @@
+{
+  "kind": "feature",
+  "theme": true,
+  "title": "Home page: a new look that rolls",
+  "cover": "New home page",
+  "items": [
+    "The home page has a clean paper-and-ink look, with big serif lettering.",
+    "Names, sections and numbers roll into place as you scroll.",
+    "The games are still one tap away at the top.",
+    "Pick Dark in the theme switch for the night edition."
+  ],
+  "es": {
+    "Home page: a new look that rolls": "Página de inicio: un nuevo estilo que rueda",
+    "New home page": "Nueva página de inicio",
+    "The home page has a clean paper-and-ink look, with big serif lettering.": "La página de inicio tiene un estilo limpio de papel y tinta, con grandes letras con serifa.",
+    "Names, sections and numbers roll into place as you scroll.": "Los nombres, las secciones y los números ruedan hasta su sitio al desplazarte.",
+    "The games are still one tap away at the top.": "Los juegos siguen a un solo toque, arriba del todo.",
+    "Pick Dark in the theme switch for the night edition.": "Elige Oscuro en el selector de tema para la edición nocturna."
+  }
+}

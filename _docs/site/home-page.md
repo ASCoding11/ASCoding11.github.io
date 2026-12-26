@@ -2,20 +2,87 @@
 
 `index.html` · [All notes](../../README.md)
 
-the home page. **Layout:** the shared top bar; a hero that fills the first screen (the logo and the name in very
-large type, side by side, or the logo above the name on screens up to 860 px wide or taller than they are wide, see
-`logo/`; the line "Engineering, games, productivity & experiments", a "Play games" button that opens the games, the "Install app" button with a line about
-offline use, see `install.js`, and a row of six game pictures) with a live wind tunnel behind it; one sliding tab bar with three panels (Web
-applications, Engineering, Experiments); a Games band, and a slim Outreach band (`.hm-give`, see `outreach/`) above
-the footer.
+the home page. **Layout** (the "Editorial" look, December 2026): the shared top bar; a hero laid out like a magazine
+cover (`header.hero`): the logo above the name in very large serif type (see `logo/`), a short oxblood rule, the line
+"Engineering, games, productivity & experiments", a "Play games" button that opens the games and the "Install app"
+button with a line about offline use (see `install.js`), all in `.hero-copy`; a row of six game pictures headed
+"Games to try" (`.hero-play`); the live wind tunnel as a plate with a caption strip under it (`#aero`, `.aero-bar`);
+and two lines of names rolling sideways (`.hero-roll`). On a phone, or any screen up to 860 px wide or taller than it
+is wide, these stack in that order: the games are a row to swipe and the wind tunnel runs from edge to edge. On a
+computer the text is the left column and the wind tunnel the right one, running off the right edge of the window,
+with the games (six across) and the rolling lines under both; the header can be taller than the screen. Under the
+hero: a row of three tabs with three panels (Web applications, Engineering, Experiments); a Games band from edge to
+edge; the trailer row; and a slim Outreach row (`.hm-give`, see `outreach/`) above the footer. The text never lies
+over the wind tunnel on any screen (see **The wind tunnel**).
 
-**Look:** an inline `<style>` in the `<head>`. The page is dark: Auto and Dark in the theme switch both give the
-dark version here, and only an explicit Light choice gives the light one (`:root[data-theme="light"]:has(.hero)`).
-The accents are UChicago maroon (`--maroon`, `--red`) and Princeton orange (`--orange`, `--orange-hi`), used about
-equally; the rest is black, grey and white. Every rule is scoped with `:root:has(.hero)` or `body:has(.hero)`, so
-the styles switch off by themselves once the Back Room opens on the page (`reveal()` replaces the page's first
-`<header>` and `section[aria-label="Sections"]`: keep those two as direct children of `.wrap`, and keep `<script>`
-tags out of `.wrap`).
+**Look:** an inline `<style>` in the `<head>`. Paper and ink: warm paper (`--ground` `#F6F1E7`), navy ink (`--ink`
+`#14213D`, `--ink-2` for secondary text, `--ink-3` only for small marks: it is 4.2:1 on the paper), and oxblood
+(`--ox` `#6E0F1A`) for the open tab, link underlines, the short rules that open sections, the reading-progress line
+and the solid Games band (`--band`, `--band-ink`). Orange (`--spark`) is only a spark: the Play button's disc, the
+tunnel's dot and its fast air. Structure comes from hairlines (`--line`), white space and type size: no cards, no
+gradients (the one exception is the navy scrim under the Engineering captions), 6 px corners on pictures and buttons,
+and one soft shadow, under the browser preview. The page is light on Auto and on Light whatever the device says
+(`--theme-auto:light`; there is no `prefers-color-scheme` rule in the page's own CSS, and its default tokens, in
+`:root:has(.hero)`, name every colour `site.css`'s dark block sets, so that block changes nothing here). Dark gives
+the "night edition" (`:root[data-theme="dark"]:has(.hero)`: a navy ground, paper-coloured ink, oxblood brightened to
+`#D0505C` for marks, the white logo; the Games band stays the same). **Type:** Fraunces, a variable serif from Google
+Fonts (optical size 9 to 144, weights 400 to 700, one file), as `--head` for every heading, name and numeral; body
+text stays IBM Plex Sans and the app list's numbers IBM Plex Mono. The three largest pieces (the name, "Games" and the
+rolling lines) use `--head-d` and pin the optical size at 144 (`font-variation-settings`), because on auto the letters
+get wider below about 90 px and the sums that prove the name fits a phone (in a comment beside `.hero-title`) would
+not hold; everything else is on auto. Three `@font-face` stand-ins at the top of the `<style>` (Times New Roman,
+resized) keep the layout still while Fraunces loads; their numbers were worked out from the font file's own letter
+widths. The same `<link>` still asks for Inter Tight, which the home page no longer uses: the Back Room's headings
+are set in it and, when the Back Room opens on this page, that link is the only place it comes from. Every rule is
+scoped: its selector either only matches elements inside `header.hero`, `section#work` or the home-only bands, or
+starts with `:root:has(.hero)` / `body:has(.hero)` (or `.js-in:has(.hero)`), so the styles switch off by themselves
+once the Back Room opens on the page (`reveal()` replaces the page's first `<header>` and
+`section[aria-label="Sections"]`: keep those two as direct children of `.wrap`, and keep `<script>` tags out of
+`.wrap`).
+
+**The rolling motion:** everything on the page arrives by rolling, and almost all of it is CSS. **On load**, with
+CSS alone (the block "rolling in" near the end of the `<style>`, inside `prefers-reduced-motion: no-preference`): the
+logo rises, the name's letters roll up one after another, 55 ms apart (`roll-ch`), the short rule under the name
+draws (`.hero-title::after`, `roll-rule`), then the line, the buttons, the offline line and the games row rise
+(`roll-rise`); all done in about 1.5 seconds. For that the name is written in the markup one letter a
+`<span class="ch">` (`--i` is its turn), inside `<span class="roll-w" aria-hidden="true">`, and the `<h1>` carries
+`aria-label="ASCoding"`. It is in the markup, not split by a script, on purpose: a class added by a script at the
+bottom of the page arrives after the first paint on a phone, and the name would show, vanish and then roll in. The
+letters are inline-blocks with nothing between them, so the name takes the room plain text would (less its kerning);
+the mask is a `clip-path` on `.roll-w`, not `overflow`, so the baseline doesn't move. These animations fill
+backwards: each thing is held back only until its turn and always ends as it is drawn without them, so nothing can
+stay hidden, with or without scripts. **The script** (the second inline script at the bottom of the page, right
+after the first; about 115 lines) does four things. (1) It puts `.roll-js` on `<html>`, first thing; the CSS starts
+the two rolling lines and the scroll-linked pieces only under that class. With "reduce motion" on it does nothing at
+all, and with no scripts the page simply shows finished and still. (2) It splits the Games band's "Games" into
+letters the same way as the name (and would split the name too if it were ever written as plain text again). (3) It
+turns the Outreach row's "10%" into digit columns (`.od-col` holding `.od-end`, the digit itself, unseen, for the
+width, and `.od-strip`, the digits it rolls through, `--k` steps of 1.3em); it rolls when the row comes into view
+and always ends on 10%. (4) One listener for `scroll` and `resize`, run at most once a frame, writes custom
+properties: `--p` on `.roll-prog` (the 2 px oxblood reading-progress line fixed to the top of the window; it is in
+the header so it leaves with it), `--x` on `.hero-roll` (the rolling lines' extra slide, a quarter of the scroll, up
+to 480 px, which makes them visibly speed up as you scroll; `.roll-track` carries it, the endless loop is a CSS
+animation on `.roll-loop`, 38 seconds for the six games and 100 for the longer second line, and `.hero-roll.off`
+rests the loop once the lines are out of sight; each line's names are in the markup twice and a set is never
+narrower than the window plus 520 px, so no gap can show), `--p` on `.web-stage` (the browser preview starts tipped
+back 10 degrees and rolls upright as it comes from the bottom of the window to its middle) and `--py` on each
+Engineering tile (its picture drifts up to 18 px against the scroll, see **The pictures and loading**). Where things
+are on the page is measured only when the layout may have changed (resize, fonts, a change of tab, the page's height
+changing); the scroll itself reads only the scroll position. **Sections rolling in:** the first script's
+IntersectionObserver still adds `.on` to each `.rise` block (and `.js-in` to `<html>`); the CSS makes the block's
+direct content rise 28 px while a mask opens from the top (`roll-in`, 800 ms). The block itself is never hidden,
+only what is in it, so its box is always there to be observed. In the panels it is each heading, row and tile that
+rolls, a list's rows 60 ms apart, and because showing a panel (`display:none` to block) starts CSS animations again,
+the rows roll in at every change of tab (the first script's tab code now only fades the new panel; it used to slide
+it in sideways). In the Games band the band stays and "Games" rolls up letter by letter, then the sentence and the
+button rise. As a safety the rolling script adds `.on` itself to any `.rise` that is well inside the window, or once
+the page is at its end, and checks once more 2.5 seconds after loading, so content can never stay hidden. It stops
+for good on `home:gone` (listeners off, the frame cancelled, `.roll-js` removed). When changing any of this, check:
+the page with scripts off and with "reduce motion" on (everything shown, nothing moving); that the name still fits a
+320 px screen (the sums are in a comment beside `.hero-title`) and that its letters and its `aria-label` say the
+same; that no rule hides a `.rise` block itself; that nothing but `transform`, `translate`, `opacity` and
+`clip-path` is animated; and that the Back Room still opens cleanly from the Games band (no line left at the top of
+the window, no rolling lines).
 
 **The wind tunnel** (`#aero`; the first inline script at the bottom of the page, which holds all of the home page's
 own code): a real two-dimensional airflow simulation (lattice-Boltzmann, D2Q9, with a Smagorinsky term to keep it
@@ -31,12 +98,16 @@ its width on a big screen, its turn (keep the satellite's `rot` in step with its
 drawing sits inside its own box on each side (re-measure it when a drawing changes). The wind crosses
 the screen at 0.34 of its width a second (270 to 540 px a second; `U0`, the speed per step, is 0.12, and the steps
 per second make up the rest). The shapes can be dragged with a mouse or a finger, or moved with the arrow keys
-(Shift for bigger steps), and the air bends round them; a moving shape pushes the air. On wide screens the tunnel
-fills the hero behind the text, its lines dim behind the text, and a shape can't be dropped on the text; on
-screens up to 860 px wide, or taller than they are wide, it is a band under the text. **Where a shape may go**
+(Shift for bigger steps), and the air bends round them; a moving shape pushes the air. Since the Editorial look the
+tunnel is a plate of its own on every screen (a band under the games on a phone, the right-hand column on a
+computer), never behind the text: `layout()` sees that `.hero-copy` doesn't overlap `#aero` and uses the band
+layout (`keep` stays empty, `place()` takes its second branch). The script still holds the older layout, the wind
+running behind the text, and would use it again if a design put `.hero-copy` over `#aero`; the next sentences
+describe that case. The plate's hairlines are drawn on `.aero::before`, not as borders, so the box the script
+measures is the box it draws in. **Where a shape may go**
 (`clamp()`; changed 26 December 2026): anywhere in the tunnel, up to 6 px from its edges, measured by the shape's
-drawing (`ins`), not by its box. On wide screens that includes behind the name and the line under it, right up to
-the top: Arjun asked for the shapes to reach the top of the box, and chose this knowing that a shape slides behind
+drawing (`ins`), not by its box. With the wind behind the text that includes behind the name and the line under it,
+right up to the top: Arjun asked for the shapes to reach the top of the box, and chose this knowing that a shape slides behind
 the words and that a light shape blends into the light name. The text is above the shapes and lets the mouse
 through, so a shape behind the words can still be picked up. The one thing a shape stays out of is the row of
 buttons (`stops`: that row's box plus 8 px), because the row takes the mouse and a shape behind it could not be
@@ -60,8 +131,9 @@ With reduced motion it works the flow out without showing it, then shows one sti
 moment. `document.getElementById('aero')._aero` holds its numbers (grid size, quality level, cost per frame) for a
 look in the console.
 
-**The tabs** (`.tabs`: one pill-shaped bar with the three names, thin dividers between them and a bubble that slides
-to the chosen one; a `role="tablist"` with the arrow, Home and End keys): the chosen tab is not written to the
+**The tabs** (`.tabs`: a row of the three names in serif type over a hairline, with a 2 px oxblood underline that
+slides to the chosen one; the underline is still the element `.tabs-bubble`, placed by the script through `--bx` and
+`--bw`, and the old dividers, the `<i>`s, are hidden; a `role="tablist"` with the arrow, Home and End keys): the chosen tab is not written to the
 address, because any short `#word` after this page's address is read as a game invite code. *Web applications* lists
 Hype Cycle Exchange, Boxed, Docket and Prompted beside a browser-window preview, which follows the row under the
 pointer or with keyboard focus and otherwise steps through them every 5 seconds. *Engineering* is a grid of four
@@ -76,7 +148,11 @@ and `preview-1920.webp`, both at quality 85 (the full-size copy is about half th
 about a quarter). They sit in a `<picture>`, so the browser picks the smaller copy wherever it is sharp enough for
 the screen; each `sizes` says how wide the picture is drawn at each screen width (the Engineering ones are drawn
 wider than their tiles, since they're zoomed in, so if that grid's layout changes, change its `sizes` too), and the
-JPEG or PNG is only for browsers without WebP. When a preview is retaken, make its two copies again (for example
+JPEG or PNG is only for browsers without WebP. While the rolling script runs, each Engineering picture is drawn 12%
+larger still (`--zh:1.12`) and slides up to 18 px (5.6% of its tile's height at most) against the scroll, through
+the separate `translate` property, so the crop's own `transform` is untouched; the extra size keeps that slide inside
+the part chosen to show, so the menus still never appear. The `sizes` were left as they were: the larger drawing
+still picks the same copies. When a preview is retaken, make its two copies again (for example
 with Python's Pillow: `im = Image.open(f).convert('RGB')`, then
 `im.resize((1280, 800), Image.LANCZOS).save('preview-1280.webp', quality=85, method=6)` and
 `im.save('preview-1920.webp', quality=85, method=6)`). The Engineering
@@ -94,7 +170,8 @@ for students who were emailed a code. Beside the list is a grey silhouette globe
 from a 720 × 360 land map packed as run lengths in `LAND`, made from the outlines in
 `e63334287a3deaa3/geo-data/shapes.js`; it is seen straight on and upright, north at the top and the equator level,
 so the land moves straight across as it turns; drag it sideways to turn it). Until these sites were added the panel
-was a "coming soon" card with a countdown to the new year (in the git history). When a page is added to the site,
+was a "coming soon" card with a countdown to the new year (in the git history). The globe is a dark ball with grey
+land whatever the theme, so it sits on a navy disc (`.sites-globe::before`, `--disc`). When a page is added to the site,
 add it to the matching panel here.
 
 **The Play games button** (`#playGames`; changed 26 December 2026): a click opens the Back Room on the page (the phone
@@ -110,8 +187,9 @@ Parkour, Chromaflage for Party games; that order comes from the play-time count 
 `back-room-page.md`, so re-pick after a new count). The last two are the newest games in What's new that have a page
 in `play/` and that one person can play straight away, on a phone too (Long Hunt, 21 December, and Blitzline,
 11 December). Until then the row was Slipstream, Shell Crackers, Bed Battles, Smash Dudes, Blitzline and Long Hunt.
-They sit on the bottom of the first screen on a computer (the wind tunnel stops above them, `--play-h`) and a
-row to swipe under the buttons on a phone or a tall screen. A click plays the game right there (`data-play` is its
+Each is a picture with its name and type under it, no card. They are a row to swipe under the buttons on a phone or
+a tall screen (never drawn wider than 240 px; the files are 560 px wide) and six across under the text and the wind
+tunnel on a computer. While a game is opening (`aria-busy`) its picture dims and three dots roll in after its name. A click plays the game right there (`data-play` is its
 folder; `openPlay()`, the same as a typed game address), and the link is the game's page in `play/`, for search engines,
 new tabs, and when the Back Room can't be fetched. Pictures are `play/img/<slug>.webp`, about 160 KB for the six (the JPG is the fallback), loaded
 at low priority. To change one, swap its `<a>`: slug, folder, name and type as in `play/games.json`.
@@ -139,3 +217,5 @@ game?" list starts with "The website, not a game" (`game: "site"`) for notes abo
 
 **Printing.** The last block in the page's inline `<style>` prints the home page in dark ink on white, whatever the theme. Text
 that is light because it sits on a dark button or picture has to be named there, because paper drops the background.
+It also shows everything that was waiting to roll in (the hidden states are undone there by name), prints the Games
+band as navy on white, and leaves out the rolling lines and the reading-progress line.

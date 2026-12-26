@@ -3,7 +3,7 @@
 `theme.js` · [All notes](../../README.md)
 
 the site's light/dark switch, with three choices: Auto (the default: follow the device's light or dark mode, except
-on the pages that are dark unless Light is picked, see below), Light and Dark. Loaded with a plain
+on the pages that are dark unless Light is picked, and the home page, which is light unless Dark is picked, see below), Light and Dark. Loaded with a plain
 `<script src="/theme.js"></script>` in the `<head>`, just before the stylesheet (not deferred, so it runs before the
 page is drawn and there's no flash), by every page that uses `site.css` and nothing else of its own for colours
 (home, Web Development Projects, Productivity, Engineering Projects, Marketplace, About, Outreach, Project Daedalus,
@@ -19,9 +19,10 @@ top bar; Boxed has one at the right of its own top bar, so the switch goes there
 Cycle Exchange, which has no top bar, has one at the end of its header).
 
 **The note beside Auto** in the menu (and the button's label) says what Auto gives on the page: "follows this
-device", or "dark on this page" where the page's CSS sets `--theme-auto: dark` on `:root`, as the home page (in its
-`:root:has(.hero)` block, with its colours), `pages.css`, Boxed and Hype Cycle Exchange do. A new page that is dark
-unless Light is picked sets it too (`light` works the same way). theme.js reads it when the menu opens and once the
+device", or "dark on this page" where the page's CSS sets `--theme-auto: dark` on `:root`, as `pages.css`, Boxed and
+Hype Cycle Exchange do, or "light on this page" where it sets `--theme-auto: light`, as the home page does (in its
+`:root:has(.hero)` block, with its colours). A new page that is dark unless Light is picked, or light unless Dark is
+picked, sets it too. theme.js reads it when the menu opens and once the
 page has loaded, since the stylesheets may not have arrived when the switch is built.
 
 **On phones (December 2026):** where the page's CSS sets `--theme-bar` on `:root` (`pages.css` sets it to `--ground`),
@@ -36,10 +37,14 @@ away through the `storage` event. Nothing is stored online.
 **How the CSS follows it:** an explicit choice puts `data-theme="light"` or `data-theme="dark"` on `<html>`, and
 Auto leaves it off. Each dark-mode block is written twice: inside `@media (prefers-color-scheme: dark)` as
 `:root:not([data-theme="light"])` (Auto, or Dark on a dark device), and again as `:root[data-theme="dark"]` (Dark on
-a light device). That's how `site.css` and `games.css` do it. The home page and the pages that load `pages.css` are
+a light device). That's how `site.css` and `games.css` do it. The pages that load `pages.css` are
 dark unless Light is picked, so there Auto gives the dark look whatever the device says, and the dark colours are
 written once, as `:root:not([data-theme="light"])` (Docket's and Prompted's own colours too, and all of Boxed's and
-Hype Cycle Exchange's); the phone page is dark by itself, so it does the opposite with its light look. A new page
+Hype Cycle Exchange's); the phone page is dark by itself, so it does the opposite with its light look. The home page
+(since its Editorial look, December 2026) is the other way round: light unless Dark is picked, so Auto gives its
+paper look whatever the device says. Its light colours are its defaults, in `:root:has(.hero)`, which names every
+colour `site.css`'s dark block sets and comes after it, and its dark colours (the "night edition") are written once,
+as `:root[data-theme="dark"]:has(.hero)`; see `home-page.md`. A new page
 that uses `site.css` only needs the script line; a page with its own dark colours needs both blocks too. The shared
 Back Room scripts that add their own styles (party.js, avatar.js, miles.js, leaderboard.js, news.js, social.js,
 account-nudge.js, events.js, feedback.js and the rest) take their colours from the page's variables, so they follow
