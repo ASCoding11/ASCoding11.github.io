@@ -132,6 +132,20 @@ run([
     await c.page.goto(p.back); await said(c.page, /Payment received/); await c.page.waitForTimeout(2500); assert.equal(has(BOB), 0);
     await c.browser.close();
   }],
+  ['below zero after a refund: the shop says so and by how much before anyone buys more, and after, in English and Spanish', async () => {
+    for (const lang of ['en', 'es']) {
+      start(); seed(ALICE, { balance: -10 * 17 }); const es = lang === 'es', text = (page, id) => page.textContent(id);
+      const { browser, page } = await computer(ALICE, { lang });
+      const gap = (n) => es ? 'Tu saldo está ' + n + ' esmeraldas por debajo de cero' : 'Your wallet is ' + n + ' emeralds below zero after a refund';
+      const now = (n) => page.waitForFunction(t => [...document.querySelectorAll('.owed')].some(e => e.offsetParent && e.textContent.includes(t)), gap(n), { timeout: 8000 });
+      await now(10); await emeralds(page); await now(10); await shot(page, 'packs-below-zero-' + lang);
+      await buy(page, 'emeralds-7'); await atStripe(page); let p = pay(last()); await p.send(); await page.goto(p.back);
+      await said(page, es ? /Se añadieron 7 esmeraldas\. Tu saldo está 3 esmeraldas por debajo/ : /Added 7 emeralds\. Your wallet is 3 emeralds below zero/); assert.equal(has(ALICE), -3 * 17); await now(3);
+      await emeralds(page); await buy(page, 'emeralds-7'); await atStripe(page); p = pay(last()); await p.send(); await page.goto(p.back);
+      await said(page, es ? /Tienes 4 esmeraldas/ : /You have 4 emeralds/); assert.equal(await page.locator('.owed').count(), 0); assert.ok(await text(page, '#wEm').then(t => t.includes('4')));
+      await browser.close();
+    }
+  }],
   ['Spanish: the shop page asks Stripe for its page in Spanish', async () => {
     start(); seed(ALICE, { balance: 0 });
     const { browser, page } = await computer(ALICE, { lang: 'es' }); await emeralds(page); await buy(page, 'emeralds-7'); await atStripe(page);

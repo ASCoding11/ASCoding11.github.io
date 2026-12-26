@@ -205,6 +205,7 @@ body.embed .tabs{margin-top:8px}
 #giftdlg .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 /* All sales are final, and the Payment help form (sent through feedback.js to the owners, who email back). */
 .pack .final{font-size:12px;color:var(--ink-3);margin:0;text-align:center}
+.note.owed{color:var(--ink);font-weight:600}
 .payhelp{margin:10px 0 0;font-size:13.5px;color:var(--ink-2)}
 .payhelp .late{display:block;margin-bottom:4px;color:var(--ink)}
 .linkbtn{font:inherit;color:var(--em-2);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
@@ -352,6 +353,9 @@ body.embed .tabs{margin-top:8px}
     'Packs of emeralds for real money. Not available yet.': 'Paquetes de esmeraldas con dinero de verdad. Todavía no disponibles.',
     'Finish paying in the new tab, then come back here.': 'Termina de pagar en la otra pestaña y vuelve aquí.', 'Checkout cancelled: nothing was charged.': 'Cancelaste el pago: no se te cobró nada.',
     'Payment received. Adding your emeralds…': 'Pago recibido. Añadiendo tus esmeraldas…', 'Added {n} emeralds. You have {b}.': 'Se añadieron {n} esmeraldas. Tienes {b}.', 'Added your emeralds. You have {b}.': 'Se añadieron tus esmeraldas. Tienes {b}.',
+    'Your wallet is {b} below zero after a refund.': 'Tu saldo está {b} por debajo de cero después de un reembolso.',
+    'Added {n} emeralds. Your wallet is {b} below zero after a refund.': 'Se añadieron {n} esmeraldas. Tu saldo está {b} por debajo de cero después de un reembolso.',
+    'Emeralds you buy fill that gap first. You can open drops and send gifts again once you’re above zero.': 'Las esmeraldas que compres cubren primero ese hueco. Podrás abrir cofres y enviar regalos otra vez cuando estés por encima de cero.',
     'Your emeralds are on their way: it can take a minute. Reload the page to check, or use Payment help under the emerald packs.': 'Tus esmeraldas están en camino: puede tardar un minuto. Recarga la página para ver si llegaron, o usa Ayuda con un pago, debajo de los paquetes.',
     'Welcome! Here are 20 emeralds to start you off.': '¡Hola! Aquí tienes 20 esmeraldas para empezar.',
     // the balance bar
@@ -579,8 +583,16 @@ body.embed .tabs{margin-top:8px}
         }).join('') + '</ul>' : '');
       return b;
     }
+    // Below zero (a refund took back emeralds already spent): the bar can only say 0, so say how far, before anyone buys more.
+    function below() { return S && W.signedIn() === true && !W.unlimited() && W.balance() < 0 ? W.format(-W.balance()) : ''; }
+    function owed(t) {
+      var b = below(); if (!b) return;
+      t.appendChild(el('p', 'note owed', 'Your wallet is ' + b + ' below zero after a refund.'));
+      t.appendChild(el('p', 'note', 'Emeralds you buy fill that gap first. You can open drops and send gifts again once you’re above zero.'));
+    }
     function emptyBalance(t) {                            // no emeralds: the way to them, on every tab that sells drops
       if (W.unlimited() || (S && W.signedIn() !== true) || W.balance() > 0) return;
+      owed(t);
       var p = el('p', 'note', 'Drops cost emeralds. '), b = el('button', 'linkbtn', 'Get emeralds'); b.type = 'button'; b.setAttribute('data-go', 'emeralds'); p.appendChild(b); t.appendChild(p);
     }
     var RULE = 'Every drop is a surprise: you get one thing at random, at the odds shown. Nothing here can be picked and bought on its own.';
@@ -630,7 +642,7 @@ body.embed .tabs{margin-top:8px}
     }
     function drawEmeralds() {
       var t = document.getElementById('t-emeralds'); t.innerHTML = '';
-      t.appendChild(el('p', 'note', 'The same emeralds and mangos work in every Back Room game.'));
+      t.appendChild(el('p', 'note', 'The same emeralds and mangos work in every Back Room game.')); owed(t);
       t.appendChild(el('p', 'note', S ? 'Packs of emeralds for real money. You pay on Stripe’s own page' + (IN ? ' in a new tab' : ' and come back here') + '; the emeralds arrive a few seconds later. Buying needs a Google sign-in.' : 'Packs of emeralds for real money. Not available yet.'));
       gridOf(t, (W.EMERALD_PACKS || []).map(packCard));
       if (S) {
@@ -939,7 +951,7 @@ body.embed .tabs{margin-top:8px}
       toast('Payment received. Adding your emeralds…');
       (function poll() {
         var hit = W.state().recent.some(function (l) { return l[4] === ses; });
-        if (hit) { toast('Added ' + (pk ? pk.emeralds.toLocaleString('en-US') + ' emeralds' : 'your emeralds') + '. You have ' + W.format() + '.'); draw(); return; }
+        if (hit) { toast('Added ' + (pk ? pk.emeralds.toLocaleString('en-US') + ' emeralds' : 'your emeralds') + '. ' + (below() ? 'Your wallet is ' + below() + ' below zero after a refund.' : 'You have ' + W.format() + '.')); draw(); return; }
         if (Date.now() > end) { late = ses; draw(); toast('Your emeralds are on their way: it can take a minute. Reload the page to check, or use Payment help under the emerald packs.'); return; }
         setTimeout(function () { W.refresh().then(poll); }, 2000);
       })();
