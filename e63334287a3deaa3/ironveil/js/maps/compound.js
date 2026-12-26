@@ -166,7 +166,7 @@
     },
     after: (L, S) => {
       L.mg = NESTS.map((n) => { const g = PR.mgGun(); g.position.set(n.x + Math.sin(n.face) * 0.85, 0.77, n.z + Math.cos(n.face) * 0.85); g.rotation.y = n.face; S.add(g); return { g: g, s: null, x: n.x, z: n.z }; });
-      L.search = PR.searchTower(S, TOWER.x, TOWER.z);
+      L.search = PR.searchTower(S, TOWER.x, TOWER.z); L.search.light.intensity = 22;      // (70 until 26 December 2026: on snow it burnt out to flat white, and it holds on you for the whole fight)
       const g = new MO.Builder(); for (const q of L.floods) g.sph('glow_warm', 0.13, q.gx, q.gy, q.gz, { seg: 8, seg2: 6 });
       L.floodGlow = new THREE.Group(); g.build(L.floodGlow, { ao: false, cast: false }); S.add(L.floodGlow);
     },

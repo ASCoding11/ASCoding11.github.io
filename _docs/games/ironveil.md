@@ -1350,6 +1350,10 @@ view of 122 is left. The first go at Night Drop (0.7) left it too dim in some pl
 four missions and more than one run. Warzone's night is made from `night`, which
 did not change.
 
+**The Radio Mast's searchlight is dimmer (26 December 2026).** It holds on you for as long as the fight lasts, and at 70 the
+snow round you was flat white with nothing in it. At 22 (`compound.js`) it is still the brightest thing on the map, and the
+snow, the grass and the men in it keep their shape. When and how it finds you did not change.
+
 **The words on the picture read on anything (25 December 2026).** Every word of the HUD has a dark rim (`--shadow`,
 `index.html`), the quieter ones are a solid grey (`--dim` on `#hud`), and the bars, pips and diamonds have a thin dark
 edge. Before, white over lit snow or a dusk sky was as good as gone, because a see-through white shows its own shadow.
