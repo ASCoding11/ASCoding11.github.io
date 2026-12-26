@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Home page options, side by side (test tool, not part of the site)</title>
+<style>body{margin:0;background:#888;font:12px system-ui}#r{display:flex;gap:8px;padding:4px;align-items:flex-start}figure{margin:0}figcaption{color:#fff;padding:2px}iframe{border:0;background:#fff;display:block}</style>
+<div id="r"></div>
+<script>
+var q=new URLSearchParams(location.search),w=+q.get('w')||390,h=+q.get('h')||780,p=q.get('p')||'/',o=(q.get('o')||'arcade,blueprint,varsity').split(',');
+o.forEach(function(n){var f=document.createElement('figure'),c=document.createElement('figcaption'),i=document.createElement('iframe');
+c.textContent=n+' '+w+'x'+h;i.width=w;i.height=h;i.src='https://claude-home-redesign-'+n.replace(/[^a-z]/g,'')+'.ascoding11-github-io.pages.dev'+(p.charAt(0)==='/'?p:'/');f.appendChild(c);f.appendChild(i);document.getElementById('r').appendChild(f)});
+</script>
