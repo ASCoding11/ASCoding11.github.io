@@ -765,7 +765,8 @@ body:not(:has(.hero)) .hm-film{display:none}
   var E=new Float32Array(9),T9=new Float32Array(9);     // the undisturbed wind, and a scratch cell
   var mcv=document.createElement('canvas'),mctx=null;
   var keep=null;                                         // the whole text block's rectangle, in px inside the tunnel (the starting layout goes by it)
-  var keeps=[],KR=new Float32Array(0);                   // one rectangle for each line of it (the name, the line under it, the buttons): lines dim behind them and shapes stay out
+  var keeps=[],KR=new Float32Array(0);                   // one rectangle for each line of it (the name, the line under it, the buttons): the smoke lines dim behind them
+  var stops=[];                                          // the only part of it a shape stays out of: the row of buttons, which takes the mouse, so a shape behind it couldn't be picked up again
 
   function eq(out,rho,u,v){
     var u2=1.5*(u*u+v*v),a=rho/9,b=rho/36,p=u+v,m=u-v;
@@ -1028,10 +1029,10 @@ body:not(:has(.hero)) .hm-film{display:none}
     nx=Math.ceil(W/s)+2;ny=Math.ceil(H/s)+2;
     alloc();
     tune();
-    // the text, when the wind runs behind it (wide screens): lines dim behind it and the shapes stay out of it. Each
-    // line of the text has its own rectangle, as wide as its words: the name is far wider than the two lines under
-    // it, so one box round all three kept the shapes out of the empty space beside the buttons.
-    keep=null;keeps=[];
+    // the text, when the wind runs behind it (wide screens): the smoke lines dim behind it. Each line of the text has
+    // its own rectangle, as wide as its words (the name is far wider than the two lines under it). The shapes go
+    // behind the name and the line under it, all the way to the top of the tunnel; only the row of buttons stops them.
+    keep=null;keeps=[];stops=[];
     var c=copy.getBoundingClientRect(),x0=c.left-r.left-22,y0=c.top-r.top-22,x1=c.right-r.left+26,y1=c.bottom-r.top+24;
     if(x1>40&&y1>40&&x0<W-40&&y0<H-40){
       keep={x0:x0,y0:y0,x1:x1,y1:y1};
@@ -1043,6 +1044,7 @@ body:not(:has(.hero)) .hm-film{display:none}
         // font's full height, with room to spare under the g, so the shapes may come right up to that.
         if(el.classList.contains('hero-title'))bot=Math.max(b.bottom,el.getBoundingClientRect().bottom+(parseFloat(getComputedStyle(el).fontSize)||0)*0.1)+4;
         keeps.push({x0:Math.max(x0,b.left-r.left-22),y0:Math.max(y0,b.top-r.top-22),x1:Math.min(x1,b.right-r.left+26),y1:Math.min(y1,bot-r.top)});
+        if(el.classList.contains('hero-app')){b=el.getBoundingClientRect();stops.push({x0:b.left-r.left-8,y0:b.top-r.top-8,x1:b.right-r.left+8,y1:b.bottom-r.top+8})}
       });
       if(!keeps.length)keeps.push(keep);
     }
@@ -1093,19 +1095,25 @@ body:not(:has(.hero)) .hm-film{display:none}
       clamp(sh);sh.px=sh.x;sh.py=sh.y;sh.vx=sh.vy=0;sh.moved=true;show(sh);
     });
   }
-  // Keeps a shape in the tunnel and off the text. It goes by the drawing (DEFS ins), and by each line of the text
-  // (keeps): a shape on the text moves to the nearest free spot, which may be beside one line and under another.
-  function clamp(sh){
+  // Keeps a shape in the tunnel, right up to its edges, and off the row of buttons (stops). It goes by the drawing
+  // (DEFS ins). A shape may sit behind the name and the line under it; one that lands on the buttons moves to the
+  // nearest free spot beside, above or under them. An arrow key says which way it was going (kx, ky), and then the
+  // shape hops to the far side of the buttons, so the keys can cross them as a drag can.
+  function clamp(sh,kx,ky){
     var hw=sh.w/2,hh=sh.h/2,m=6,g=sh.def.ins,L=hw-g[0]*sh.w,T=hh-g[1]*sh.h,R=hw-g[2]*sh.w,B=hh-g[3]*sh.h;
     var xa=L+m,xb=W-R-m,ya=T+m,yb=H-B-m,i,j,k,e=0.01;
     sh.x=Math.max(xa,Math.min(xb,sh.x));sh.y=Math.max(ya,Math.min(yb,sh.y));
     function hit(x,y){
-      for(var q=0;q<keeps.length;q++){var t=keeps[q];if(x+R>t.x0+e&&x-L<t.x1-e&&y+B>t.y0+e&&y-T<t.y1-e)return true}
+      for(var q=0;q<stops.length;q++){var t=stops[q];if(x+R>t.x0+e&&x-L<t.x1-e&&y+B>t.y0+e&&y-T<t.y1-e)return true}
       return false;
     }
-    if(!keeps.length||!hit(sh.x,sh.y))return;
+    if(!stops.length||!hit(sh.x,sh.y))return;
     var xs=[sh.x],ys=[sh.y],best=Infinity,bx=sh.x,by=sh.y,dx,dy,dd;
-    for(i=0;i<keeps.length;i++){k=keeps[i];xs.push(k.x1+L,k.x0-R);ys.push(k.y1+T,k.y0-B)}
+    if(kx||ky)for(i=0;i<stops.length;i++){
+      k=stops[i];dx=kx>0?k.x1+L:kx<0?k.x0-R:sh.x;dy=ky>0?k.y1+T:ky<0?k.y0-B:sh.y;
+      if(dx>=xa-e&&dx<=xb+e&&dy>=ya-e&&dy<=yb+e&&!hit(dx,dy)){sh.x=dx;sh.y=dy;return}
+    }
+    for(i=0;i<stops.length;i++){k=stops[i];xs.push(k.x1+L,k.x0-R);ys.push(k.y1+T,k.y0-B)}
     for(i=0;i<xs.length;i++){
       if(xs[i]<xa-e||xs[i]>xb+e)continue;
       for(j=0;j<ys.length;j++){
@@ -1228,7 +1236,7 @@ body:not(:has(.hero)) .hm-film{display:none}
   function nudge(){lastInput=performance.now();burst=lastInput+2600;play()}
   shapes.forEach(function(sh){
     var el=sh.el,grab=null;
-    function moved(){clamp(sh);sh.user=true;sh.fx=sh.x/W;sh.fy=sh.y/H;sh.moved=true;show(sh);nudge()}
+    function moved(kx,ky){clamp(sh,kx,ky);sh.user=true;sh.fx=sh.x/W;sh.fy=sh.y/H;sh.moved=true;show(sh);nudge()}
     el.addEventListener('pointerdown',function(e){
       if(e.button||!ready)return;
       grab={id:e.pointerId,dx:e.clientX-sh.x,dy:e.clientY-sh.y};
@@ -1247,7 +1255,7 @@ body:not(:has(.hero)) .hm-film{display:none}
       if(e.key==='Tab')el.classList.remove('ptr');
       if((!dx&&!dy)||!ready)return;
       el.classList.remove('ptr');
-      sh.x+=dx;sh.y+=dy;moved();e.preventDefault();
+      sh.x+=dx;sh.y+=dy;moved(dx,dy);e.preventDefault();
     });
   });
 
@@ -1727,6 +1735,7 @@ body:not(:has(.hero)) .hm-film{display:none}
     var ev=document.createElement('script');ev.src=dir+'events.js';document.body.appendChild(ev);
     // Your school (school.js) fills in the [data-school] box in the Back Room's header, which was copied in above.
     var sk=document.createElement('script');sk.src=dir+'school.js';document.body.appendChild(sk);
+    var pg=document.createElement('script');pg.src=dir+'ping.js';document.body.appendChild(pg); // Check your ping (ping.js): fills in the header's [data-ping] box
     var inv=room&&document.querySelector('a[data-invite="'+(/^tv-/.test(room)?'tv':/^br-/.test(room)?'br':/^sc-/.test(room)?'sc':/^hm-/.test(room)?'hm':/^cl-/.test(room)?'cl':/^ss-/.test(room)?'ss':/^bb-/.test(room)?'bb':/^qy-/.test(room)?'qy':/^kw-/.test(room)?'kw':/^sd-/.test(room)?'sd':/^cf-/.test(room)?'cf':/^tw-/.test(room)?'tw':/^up-/.test(room)?'up':/^ph-/.test(room)?'ph':/^ko-/.test(room)?'ko':/^dw-/.test(room)?'dw':/^sr-/.test(room)?'sr':/^er-/.test(room)?'er':/^pf-/.test(room)?'pf':/^dz-/.test(room)?'dz':/^gd-/.test(room)?'gd':/^bs-/.test(room)?'bs':/^lh-/.test(room)?'lh':/^bf-/.test(room)?'bf':/^hp-/.test(room)?'hp':/^vq-/.test(room)?'vq':/^qg-/.test(room)?'qg':/^gt-/.test(room)?'gt':/^gr-/.test(room)?'gr':/^qz-/.test(room)?'qz':/^sk-/.test(room)?'sk':/^kf-/.test(room)?'kf':/^rs-/.test(room)?'rs':/^vb-/.test(room)?'vb':/^rg-/.test(room)?'rg':/^gk-/.test(room)?'gk':/^td-/.test(room)?'td':/^pa-/.test(room)?'pa':'')+'"]');
     if(inv){var u=new URL(inv.href,location.href);openGame(u.pathname+'#'+room,'');room=''}
     // The What's new strip (news.js, a <script> in the Back Room page's <head>) sits under the header, above the Party panel.

@@ -71,15 +71,16 @@
     P.push(limb([-0.036, 0.016, 0.050], [-0.0555, 0.0250, 0.018], 0.0170, 0.0155, 0.014), limb([-0.0555, 0.0250, 0.018], [-0.0520, 0.0245, -0.018], 0.0155, 0.0146, 0.008));
     return badge(P, 0.002, 0.066, skin(P, u, function (x, y, z, nx, ny, nz) { return z > 0.086 ? [CC, LAY.cloth] : dipped(Math.max(x < -0.041 && z < 0.026 ? step(0.004, -0.004, z) : step(-0.006, -0.014, z), step(-0.10, -0.45, ny))); }));
   }
-  // open and a little cupped, palm down, ready to gather
+  // open, palm down, the fingers apart, ready to gather. FX: where each finger starts across the hand, FAN: how far it leans out
+  var FAN = [-0.17, -0.04, 0.09, 0.24]; function FX(k) { return -0.0355 + k * 0.0238; }
   function openGeo(u) {
     var P = [], k; P.push(lump([0, 0.003, 0.004], [0.047, 0.0215, 0.050], 0.012, [0.06, 0, 0]), lump([0.002, -0.002, 0.026], [0.041, 0.0195, 0.034], 0.014), limb([0, 0.001, 0.046], [0, 0, 0.078], 0.033, 0.033, 0.018), lump([-0.029, -0.002, 0.018], [0.0195, 0.018, 0.032], 0.014, [0, 0.4, 0]));
-    for (k = 0; k < 4; k++) {
-      var x = -0.0345 + k * 0.0230, sp = (k - 1.4) * 0.0050, l = [0.94, 1.02, 0.98, 0.86][k], r = k === 3 ? 0.0126 : 0.0136, a = [x, 0.005, -0.036], b = [x + sp * 0.6, 0.0060, -0.036 - 0.033 * l], c = [x + sp * 1.1, -0.0030, -0.036 - 0.064 * l];
-      P.push(limb([x * 0.85, 0.004, -0.010], a, r, r * 1.02, 0.014), limb(a, b, r * 1.02, r, 0.008), limb(b, c, r, r * 0.97, 0.008));
+    for (k = 0; k < 4; k++) {   // (each finger is its own: they only melt together at the knuckles)
+      var x = FX(k), f = FAN[k], l = [0.95, 1.05, 0.99, 0.82][k], r = k === 3 ? 0.0108 : 0.0118, a = [x, 0.005, -0.034], b = [x + f * 0.040 * l, 0.0085, -0.034 - 0.040 * l], c = [x + f * 0.076 * l, 0.0005, -0.034 - 0.074 * l];
+      P.push(limb([x * 0.85, 0.004, -0.008], a, r * 1.12, r * 1.05, 0.012), limb(a, b, r * 1.05, r, 0.0035), limb(b, c, r, r * 0.94, 0.0035));
     }
-    P.push(limb([-0.034, 0, 0.018], [-0.0585, -0.002, -0.012], 0.0170, 0.0155, 0.014), limb([-0.0585, -0.002, -0.012], [-0.0680, -0.007, -0.038], 0.0155, 0.0145, 0.008));
-    return badge(P, 0.002, 0.026, skin(P, u, function (x, y, z, nx, ny, nz) { return z > 0.060 ? [CC, LAY.cloth] : dipped(Math.max(x < -0.050 ? step(-0.026, -0.034, z) : step(-0.070, -0.078, z), step(-0.10, -0.45, ny))); }));
+    P.push(limb([-0.032, 0, 0.018], [-0.0600, -0.004, -0.010], 0.0165, 0.0142, 0.014), limb([-0.0600, -0.004, -0.010], [-0.0775, -0.012, -0.039], 0.0142, 0.0130, 0.006));
+    return badge(P, 0.002, 0.026, skin(P, u, function (x, y, z, nx, ny, nz) { return z > 0.060 ? [CC, LAY.cloth] : dipped(Math.max(x < -0.050 ? step(-0.022, -0.030, z) : step(-0.076, -0.084, z), step(-0.10, -0.45, ny))); }));
   }
   var MADE = {}, SKIN = {}, HANDS = WR.HANDS = [];   // (HANDS: every glove and sleeve made, for locker.js, which dresses them)
   /* The gloves take a while to shape and are only seen in play, so hand() gives out a mesh with an empty geometry and
@@ -102,13 +103,14 @@
     var g = MADE[pose + side]; if (!g) { g = MADE[pose + side] = new Builder().geometry(); JOBS.push(function () { shape(g, pose, side); }); if (late) WR.fillHands(); }
     return worn(new THREE.Mesh(g, mat || HM), pose, side);
   }
-  /* An open right glove that can close: glove.close(0..1) curls the fingers down and the thumb in. The bend is worked out
-     once, half way and all the way, as two morph targets, so closing costs the processor nothing. */
+  /* An open right glove that can close: glove.close(0..1) curls the fingers down and together and the thumb in. The bend
+     is worked out once, half way and all the way, as two morph targets, so closing costs the processor nothing. */
   function bend(g, much) {
     var p = g.attributes.position.array, n = g.attributes.normal.array, P = new Float32Array(p.length), N = new Float32Array(p.length), Y0 = 0.002, Z0 = -0.024, E = new THREE.Euler(), M = new THREE.Matrix4(), v = new THREE.Vector3();
     for (var i = 0; i < p.length; i += 3) {
-      var x = p[i], y = p[i + 1], z = p[i + 2], a = n[i], b = n[i + 1], c = n[i + 2], eg = -0.051 - Math.max(0, -0.038 - z) * 0.25, hf = 0.0003 + 0.0052 * step(-0.036, -0.020, z), th = step(eg + hf, eg - hf, x) * step(0.022, -0.016, z), mf = much * (1 - th);   // th: how far this spot is thumb (a clean cut between it and the first finger, a soft one in the web)
+      var x = p[i], y = p[i + 1], z = p[i + 2], a = n[i], b = n[i + 1], c = n[i + 2], fk, eg = -0.051 - Math.max(0, -0.038 - z) * 0.25, hf = 0.0003 + 0.0052 * step(-0.036, -0.020, z), th = step(eg + hf, eg - hf, x) * step(0.022, -0.016, z), mf = much * (1 - th);   // th: how far this spot is thumb (a clean cut between it and the first finger, a soft one in the web)
       if (th > 0) { E.set(-0.25 * much * th, -0.42 * much * th, 0.40 * much * th); M.makeRotationFromEuler(E); v.set(x + 0.040, y + 0.004, z - 0.008).applyMatrix4(M); x = v.x - 0.040; y = v.y - 0.004; z = v.z + 0.008; v.set(a, b, c).applyMatrix4(M); a = v.x; b = v.y; c = v.z; }
+      if (th < 1 && z < -0.034) { fk = Math.max(0, Math.min(3, Math.round((x - 0.05 * (z + 0.034) + 0.0355) / (0.0238 - 0.13 * (z + 0.034))))); x -= (1 - th) * FAN[fk] * (-0.034 - z) * 0.38 * much; }   // (they come together as they close)
       if (z < Z0 && mf > 1e-3) { var K = mf / 0.085, f = Math.min(mf * 1.05, (Z0 - z) * K), past = (Z0 - z) - f / K, s = Math.sin(f), q = Math.cos(f), h = y - Y0; z = Z0 - s / K - q * past - s * h; y = Y0 - (1 - q) / K - s * past + q * h; var b2 = b * q + c * s; c = -b * s + c * q; b = b2; }
       P[i] = x; P[i + 1] = y; P[i + 2] = z; N[i] = a; N[i + 1] = b; N[i + 2] = c;
     }

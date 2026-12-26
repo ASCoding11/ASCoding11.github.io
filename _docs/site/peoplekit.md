@@ -1,0 +1,38 @@
+# peoplekit: the photo-real people
+
+`e63334287a3deaa3/peoplekit/people.js` · [All notes](../../README.md)
+
+The shared people for the site's realistic 3D games (`window.RealPeople`), used by Pitchside so far. Owner decision
+(Arjun, 26 December 2026): every person in a realistic 3D game is one of these, moved over one game at a time. Blocky and
+cartoon games keep their own people. They are Longspur's people: bodies and heads cut from Microsoft Rocketbox avatars
+(MIT, `peoplekit/CREDITS.md`, which has to stay with the files). They are the one exception to "everything is built in
+code", so a new avatar for a realistic game's people is fine, and nothing else is.
+
+**Using it.** Needs three r152 or newer (it does nothing on r128) and `modelkit.js`. `await RealPeople.load({ bodies, heads,
+small })` fetches the files, and the loader if the page lacks it; `small: true` for phones (half-size pictures), `'heads'`
+to halve only the heads. Then `RealPeople.human(o)` takes `MK.human`'s options and gives back the same rig, so `MK.pose`,
+`MK.stride`, `MK.reach`, kits painted with `MK.kit` and `extra(add, J)` all work. Extra options: `body`, `head` (names; else
+picked by skin, hair and beard), `a` and `b` (dyes, for Longspur's bodies), `seed`, `fingers` (jointed fingers), `ownShoes`
+(the game brings its own in `extra`). `RealPeople.pick(skin, style, beard, seed, used)` chooses a face; pass one `used`
+object for a whole team so that few look alike. **Always keep the game's old people as the fallback**: ask
+`RealPeople.ready` first, and don't wait for the files for ever (Pitchside gives them 12 seconds).
+
+**The rig** adds `size(px)` (call it with how tall the person is on screen, every frame: it picks one of three levels of
+detail), `shadow(cast, receive)`, and `real: true`. `dispose()` frees the person's own things only: the mesh is shared by everyone
+with that body and head and is never freed. Anything `extra` adds is a second mesh, `rig.extra`: switch its shadow with
+the person's.
+
+**How a person is one draw call.** Body, throat, head and hair are joined into one mesh (`join()`), and one material looks in
+the body's picture or the head's (`aPart`). The three sizes are ranges of one index list, chosen just before drawing;
+shadows use the smallest and leave out the hair. A kit picture isn't looked up by the mesh's own uv but by where a point is on
+the figure at rest (`vRest`): round the body like a label on a bottle for the shirt, round each leg for the shorts. What
+is shirt, sleeve, shorts, sock or boot is written into the pictures and `aMat` by the build. `#define vMapUv rpKit` is what keeps
+the shader effects of `sportlooks.js` (shimmer, rolling colour) landing where they did on `MK.human`; don't take it out.
+
+**Adding a body or a head:** put it in `peoplekit/tools/cast.py`, run `tools/all.sh` (how is at its top; about 25 seconds
+each), look at the `zones.jpg` it leaves, add the name to `OWN` or `HEADS` in `people.js`, bump `VERSION`, and add the file to
+`CREDITS.md` and `.githooks/allowed-models.txt`. A body that takes a kit needs its garments told apart (`zone`), and its own
+measurements in `uBox`, `uBox2` and `uTop`.
+
+**Weight.** A body is about 170 KB and a head 60 to 200 KB (half that with `small`). Close up a person is about 5,000 to 9,000
+triangles, far off under 1,500. Pitchside loads one body and 15 heads: 1.5 MB on computers, about half on phones.
