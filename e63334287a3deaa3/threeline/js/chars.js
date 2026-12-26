@@ -254,6 +254,36 @@
     s[j] = mw * rx + mx * rw + my * rz - mz * ry; s[j + 1] = mw * ry - mx * rz + my * rw + mz * rx; s[j + 2] = mw * rz + mx * ry - my * rx + mz * rw; s[j + 3] = mw * rw - mx * rx - my * ry - mz * rz;
     return S;
   }
+  // A move that spins the whole body (d.turns): its turn is kept apart from its pose, as one running angle, and put back
+  // when everything is mixed. A blend goes the short way round, and past half a turn the short way is the other one: mixed
+  // as part of the pose, the hips went right round in one frame. The turn starts and ends the way the spin is going.
+  function yawPel(P, a) {
+    var q = P.q, i = PEL, z = Math.sin(a / 2), c = Math.cos(a / 2), x = q[i], y = q[i + 1], u = q[i + 2], w = q[i + 3];
+    q[i] = c * x - z * y; q[i + 1] = c * y + z * x; q[i + 2] = c * u + z * w; q[i + 3] = c * w - z * u;
+  }
+  function spinOf(m, ct, w, P) {
+    var h = A.turned(m.c, ct), s = m.spin, full = 2 * Math.PI;
+    if (!s) {
+      s = m.spin = { h: h, w: 0, base: M.clamp(poseHeading(P), -1, 1), dir: A.turned(m.c, m.c.dur) < h ? -1 : 1, on: 0, cut: false };
+      s.on = h - s.base; s.on -= full * Math.round(s.on / full); if (s.on * s.dir < -2) s.on += full * s.dir;
+    }
+    s.on += h - s.h; s.h = h;
+    if (w < s.w - 1e-4 && !s.cut) {   // going out: home by the near way, or on round once it is past a third of a turn
+      var by = s.on * s.w, to = by - full * Math.round(by / full); if (to * s.dir > 2.1) to -= full * s.dir;
+      s.cut = true; s.on += (to - by) / s.w;
+    }
+    s.w = w; return s;
+  }
+  // While a whole-body move fades in, the hips under it keep the angle they started at from the move's own. Left to turn on
+  // (a roll cut into by a kick, upside down), they passed half a turn from it and the blend swapped to the other way round.
+  function holdPel(m, w, P, S) {
+    if (m.held === 0) return;
+    if (w > 0.999) { m.held = 0; return; }
+    var i = PEL, q = P.q, r = S.q, x = r[i], y = r[i + 1], z = r[i + 2], u = r[i + 3], a, b, c, d;
+    if (!m.held) { a = q[i]; b = q[i + 1]; c = q[i + 2]; d = q[i + 3]; m.held = [d * -x + a * u + b * -z + c * y, d * -y + b * u + c * -x + a * z, d * -z + c * u + a * -y + b * x, d * u + a * x + b * y + c * z]; return; }
+    a = m.held[0]; b = m.held[1]; c = m.held[2]; d = m.held[3];
+    q[i] = d * x + a * u + b * z - c * y; q[i + 1] = d * y + b * u + c * x - a * z; q[i + 2] = d * z + c * u + a * y - b * x; q[i + 3] = d * u - a * x - b * y - c * z;
+  }
   function mixUpper(P, S, w, tmp, yaw) { if (w > 0.001) A.mix(P, meshSpace(P, tmp ? A.copy(tmp, S) : S, yaw), w, MASK.upper); }
 
   // ------------------------------------------------------------------ locomotion sets
@@ -352,7 +382,7 @@
     reel: { dur: 0.62, clip: 'stagger', mask: 'upper', keepWeapon: true, in: 0.04, out: 0.24 },
     // pulling up from a run: the feet out in front, the weight back over the heels
     halt: { dur: 0.6, clip: 'brake', c0: 0.16, c1: 0.8, mask: 'strike', in: 0.07, out: 0.28, soft: 0.12 },
-    absorb: { dur: 0.72, clip: 'absorb', c1: 0.86, mask: 'strike', in: 0.03, out: 0.36, soft: 0.1 },
+    absorb: { dur: 0.72, clip: 'absorb', c1: 0.86, mask: 'strike', in: 0.08, out: 0.36, soft: 0.1 },
     absorbRun: { dur: 0.4, clip: 'absorbRun', c1: 0.5, mask: 'upper', in: 0.05, out: 0.24 }
   };
   C.MOVES = MOVES;
@@ -900,13 +930,16 @@
     // upper body does)
     var nb = 1 - this._Fb, sp = this.st.speed || 0, still = this.airborne ? 0 : (1 - mW) * (1 - this._cw);   // (in the air there is no stance to take: the legs are as the layers have them)
     if (REF.guard && rw.gU > 0.001) { mixUpper(P, REF.guard, rw.gU, T2); A.mix(P, REF.guard, rw.gU * still); }
-    this._hipYaw = 0; this._swimW = 0; this._stand = still;
+    this._hipYaw = 0; this._swimW = 0; this._stand = still; var turn = 0;
     for (i = 0; i < this.moves.length; i++) {
       var m = this.moves[i], d = m.def, w = m.env; if (w < 0.001) continue;
       if (m.c && d.clip && !d.proc) {
-        var ct = clipTime(m); A.sample(m.c, ct, T1);
+        var ct = clipTime(m), sp1 = null; A.sample(m.c, ct, T1);
+        if (d.turns) { sp1 = spinOf(m, ct, w, P); yawPel(T1, sp1.base - sp1.h); }
+        if (turn) turn *= 1 - Math.min(1, d.mask === 'full' ? w : d.mask === 'strike' ? w * nb * still : 0);
+        if (sp1) turn += sp1.on * w * (m.legs < 1 ? M.smooth(m.legs) : 1);
         if (d.mask === 'full' && m.legs < 1) { A.mix(P, T1, w * M.smooth(m.legs), MASK.lower); A.mix(P, T1, w, MASK.upper); }
-        else if (d.mask === 'full') A.mix(P, T1, w);
+        else if (d.mask === 'full') { holdPel(m, w, P, T1); A.mix(P, T1, w); }
         else if (d.mask === 'strike') { mixUpper(P, T1, w * nb, T2); A.mix(P, T1, w * nb * still); }
         else if (d.mask === 'pickup') { var lw = w * nb * (1 - M.smooth(sp / 0.8)); A.mix(P, T1, lw, MASK.lower); mixUpper(P, T1, w * nb, null, (d.yaw || 0) * D); }
         else mixUpper(P, T1, w * nb, null, (d.yaw || 0) * D);
@@ -923,6 +956,7 @@
         A.mix(P, T1, w); this._swimW = w; this._swimP = pt;
       }
     }
+    if (turn) yawPel(P, turn);
     return P;
   };
   AP._apply = function (P) {
@@ -1068,10 +1102,16 @@
     var lockW = (1 - M.smooth(mW / 0.3)) * free * (1 - this._stepW);
     if (lockW > 0.01 && !this.dead) {
       var L = this._lk, turn = 0.27 * (1 - 0.8 * this._strikeW);   // (in a punch the feet may turn on the spot)
-      // put somewhere else (a mission start, a car door) or left far behind: take new ground at once
-      if (L && (snap || Math.max(_ft.l.distanceToSquared(L.l.p), _ft.r.distanceToSquared(L.r.p)) > 0.4)) L = null;
+      // put somewhere else (a mission start, a car door): take new ground at once
+      if (L && (snap || Math.max(_ft.l.distanceToSquared(L.l.p), _ft.r.distanceToSquared(L.r.p)) > 1.5)) L = null;
       if (!L) L = this._lk = { l: { p: _ft.l.clone(), q: _fq.l.clone(), s: -1, p0: new T.Vector3(), q0: new T.Quaternion() }, r: { p: _ft.r.clone(), q: _fq.r.clone(), s: -1, p0: new T.Vector3(), q0: new T.Quaternion() }, cool: 0 };
       L.cool -= dt;
+      for (i = 0; i < 2; i++) {
+        s = FS[i]; var fk = L[s]; if (fk.s >= 0) continue;
+        // left far behind (taken as he touched down, still coming out of the fall): a quick step from where it is, never a jump
+        if (_ft[s].distanceToSquared(fk.p) > 0.16) { fk.s = 0; fk.d = 0.16; fk.p0.copy(fk.p); fk.q0.copy(fk.q); }
+        else fk.p.y += (_ft[s].y - fk.p.y) * Math.min(1, dt * 14);   // and a foot taken in the air comes down with him
+      }
       var stepping = L.l.s >= 0 || L.r.s >= 0;
       var both = stepping && Math.max(L.l.s, L.r.s) > 0.6;
       if ((!stepping || both) && (L.cool <= 0 || both)) {
@@ -1152,19 +1192,28 @@
         ikPole(b.thigh_r, b.calf_r, b.foot_r, _sp, _se, k1);
         continue;
       }
-      // the striking limb onto a victim in reach around the contact
-      if (this.strikeAt && d.hit && (d.hand || d.foot)) {
-        var hm = contactT(d), rw = M.smooth((m.t - (hm - 0.12)) / 0.12) * (1 - M.smooth((m.t - d.hit[1]) / 0.14)) * w;
-        if (rw > 0.01) {
-          var side = (d.hand || d.foot) === 'l' ? (m.side < 0 ? 'r' : 'l') : (m.side < 0 ? 'l' : 'r'), leg = !!d.foot;
-          _sh.copy(this.strikeAt); if (leg) _sh.y -= 0.35 * hs; if (m.name === 'stab') _sh.y -= 0.25 * hs;
+      // The striking limb onto a victim in reach around the contact. How far it goes over to them is eased, never switched: a
+      // blow that finishes somebody takes the target away on that very frame, and the foot used to spring half a metre back.
+      // So the spot is kept from where it was struck (in the hero's own space) and let go of over the end of the blow.
+      if (d.hit && (d.hand || d.foot)) {
+        var hm = contactT(d), rw = M.smooth((m.t - (hm - 0.12)) / 0.12) * (1 - M.smooth((m.t - d.hit[1]) / 0.14)) * w, K = m.reach;
+        if (rw > 0.01 && (this.strikeAt || K)) {
+          var side = (d.hand || d.foot) === 'l' ? (m.side < 0 ? 'r' : 'l') : (m.side < 0 ? 'l' : 'r'), leg = !!d.foot, want = 0;
           var end = b[(leg ? 'foot_' : 'hand_') + side]; end.getWorldPosition(_sp);
-          var dd = _sp.distanceTo(_sh);
-          if (dd < 0.55) {
+          if (!K) K = m.reach = { p: new T.Vector3(), w: 0 };
+          if (this.strikeAt && m.t < d.hit[1]) {
+            _sh.copy(this.strikeAt); if (leg) _sh.y -= 0.35 * hs; if (m.name === 'stab') _sh.y -= 0.25 * hs;
+            want = M.clamp(1.4 - _sp.distanceTo(_sh) * 1.6, 0, 1);
+            _v.subVectors(_sh, this.root.position).applyQuaternion(_sq.copy(rq).invert());
+            if (K.w < 0.02) K.p.copy(_v); else K.p.lerp(_v, 1 - Math.exp(-dt * 30));
+          }
+          K.w += M.clamp(want - K.w, -dt * 7, dt * 14);
+          if (K.w > 0.001) {
+            _sh.copy(K.p).applyQuaternion(rq).add(this.root.position);
             var a0 = b[(leg ? 'thigh_' : 'upperarm_') + side], a1 = b[(leg ? 'calf_' : 'lowerarm_') + side];
-            b[(leg ? 'calf_' : 'lowerarm_') + side].getWorldPosition(_se);   // keep the elbow / knee's own bend
+            a1.getWorldPosition(_se);   // keep the elbow / knee's own bend
             _v.subVectors(_se, a0.getWorldPosition(_v2)).normalize(); _se.addScaledVector(_v, 0.3);
-            ikPole(a0, a1, end, _sh, _se, rw * M.clamp(1.4 - dd * 1.6, 0, 1));
+            ikPole(a0, a1, end, _sh, _se, rw * K.w);
           }
         }
       }

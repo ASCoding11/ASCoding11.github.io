@@ -4,7 +4,8 @@
    frame, that one and only one of them is there, that they change over where you can't see it, that the hand never goes through the rifle, that the
    clip is in the hand until it is home and then stays in the rifle, that nothing jumps, that the rifle moves in the hands meanwhile, that the time
    it takes and the rounds it gives are what they were, and that a reload left off half-way ends with the hand on the grip. And the Thompson:
-   it moves in the hands all through (it hung still in the air for 1.8 seconds until 26 December 2026), it never jumps, and its times and rounds are as they were. And the
+   it moves in the hands all through (it hung still in the air for 1.8 seconds until 26 December 2026), it never jumps, it leaves the middle of the screen
+   clear (it was held up across it until then, over the crosshair and the markers), and its times and rounds are as they were. And the
    M1903: every round comes up in a hand made to hold it (buildRoundHand; it used to float in by itself while a closed fist waited), there is only
    ever one right hand, the rifle gives as it is worked, and its times and rounds are as they were, from empty, with three left, and left off. */
 const { chromium } = require('playwright'), BASE = process.env.BASE || 'http://localhost:8765';
@@ -34,8 +35,11 @@ let bad = 0; const ok = (c, m) => { console.log((c ? '  ok   ' : '  FAIL ') + m)
       o.home = +M.rhand.position.distanceTo(M.rhand0 || (M.rhand0 = M.rhand.position.clone())).toFixed(4); o.grip = M.rhand.visible; o.ammo = W.ammo; o.reserve = W.reserve; __mo.step(5); return o; };
     M.rhand0 = M.rhand.position.clone(); const A = run(0, 0), B = run(3, 0), C = run(0, 28); W.leave(); __mo.step(20);
     /* the Thompson: run dry, and with ten left */
-    W.swap(1); __mo.step(40); const T = [0, 10].map((left) => { const m = W.model; W.leave(); __mo.step(20); W.ammo = left; W.reserve = 60; if (!W.reloading) W.startReload(); const o = { name: W.name, left: left, still: 0, jump: 0, given: -1, t: 0 }; let was = null, sat = 0;
-      for (let i = 1; i < 120 && W.reloading; i++) { __mo.step(1); const t = i / 30, e = m.root.rotation, q = m.root.position, now = [e.x, e.y, e.z, q.x, q.y, q.z]; if (W.reloading) o.t = t; if (o.given < 0 && W.ammo === 30) o.given = +t.toFixed(2);
+    /* how much of the middle of the picture, round the crosshair and the markers, the gun and the hands cover: rays from the gun's own camera */
+    const ray = new THREE.Raycaster(), at = new THREE.Vector2(), there = (o) => { for (; o; o = o.parent) if (!o.visible) return false; return true; }; ray.layers.set(1);
+    const middle = (root) => { const w = MO.R.wcam, half = 0.2 * (16 / 9) / w.aspect; let n = 0; w.updateMatrixWorld(true); root.updateMatrixWorld(true); for (let i = 0; i < 10; i++) for (let j = 0; j < 10; j++) { at.set(half * (i - 4.5) / 5, 0.075 + 0.275 * (j - 4.5) / 5); ray.setFromCamera(at, w); if (ray.intersectObject(root, true).some((h) => there(h.object))) n++; } return n / 100; };
+    W.swap(1); __mo.step(40); const T = [0, 10].map((left) => { const m = W.model; W.leave(); __mo.step(20); W.ammo = left; W.reserve = 60; if (!W.reloading) W.startReload(); const o = { name: W.name, left: left, still: 0, jump: 0, given: -1, t: 0, mid: 0, back: 0 }; let was = null, sat = 0;
+      for (let i = 1; i < 120 && W.reloading; i++) { __mo.step(1); const t = i / 30, e = m.root.rotation, q = m.root.position, now = [e.x, e.y, e.z, q.x, q.y, q.z]; if (W.reloading) o.t = t; if (i % 3 === 0 && W.reloading) { const c = middle(m.root); if (t < (left ? 2.1 : 2.72) - 0.45) o.mid = Math.max(o.mid, c); else o.back = Math.max(o.back, c); } if (o.given < 0 && W.ammo === 30) o.given = +t.toFixed(2);
         if (was) { const d = Math.abs(now[0] - was[0]) + Math.abs(now[1] - was[1]) + Math.abs(now[2] - was[2]); o.jump = Math.max(o.jump, d); if (d < 0.0012) sat++; else sat = 0; o.still = Math.max(o.still, sat / 30); } was = now; }
       o.ammo = W.ammo; o.reserve = W.reserve; __mo.step(10); return o; });
     return { T: T, A: A, B: B, C: C, errs: MO.errors.slice(0, 3) };
@@ -70,6 +74,7 @@ let bad = 0; const ok = (c, m) => { console.log((c ? '  ok   ' : '  FAIL ') + m)
   }
   for (const o of r.T) { const k = o.name + (o.left ? ', ten left' : ', run dry'), want = o.left ? 2.1 : 2.72;
     ok(/THOMPSON/.test(o.name) && o.still < 0.17 && o.jump < 0.45, k + ': it moves in the hands and never jumps (still for ' + o.still.toFixed(2) + ' s at the longest, ' + o.jump.toFixed(2) + ' rad in a thirtieth of a second at the most)');
+    ok(o.mid > 0 && o.mid < 0.3 && o.back < 0.6, k + ': the middle of the screen stays clear, so you see the street and the markers (the gun and the hands cover ' + Math.round(o.mid * 100) + '% of it at the most while the magazine is changed, ' + Math.round(o.back * 100) + '% as the gun swings back)');
     ok(Math.abs(o.t - want) < 0.08 && Math.abs(o.given - 1.34) < 0.07 && o.ammo === 30 && o.reserve === 30 + o.left, k + ': ' + want + ' s and its rounds as before ' + JSON.stringify([+o.t.toFixed(2), o.given, o.ammo, o.reserve])); }
   ok(r.C && r.C.one && r.C.grip && r.C.home < 0.002, 'left off half-way: the hand is back on the grip ' + JSON.stringify(r.C && [r.C.one, r.C.grip, r.C.home]));
   ok(!errs.length && !r.errs.length && !s.errs.length, 'no errors ' + [...errs, ...r.errs, ...s.errs].join(' | '));

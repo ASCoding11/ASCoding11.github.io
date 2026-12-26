@@ -383,6 +383,7 @@ document.querySelectorAll('#title .btn').forEach((b) => { b.onclick = () => { so
 <script src="/lib/three/r187/three.min.js"></script>
 <script src="../autores.js"></script>
 <script src="../modelkit.js"></script>
+<script src="../peoplekit/people.js"></script> <!-- the photo-real people (_docs/site/peoplekit.md); without their files the players are modelkit.js ones -->
 <script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
 <script>
 /*
@@ -873,8 +874,9 @@ function boundaryGlow(now) {
 }
 
 // ---------- players ----------
-// Each player is one MK.human (../modelkit.js) with football kit on: shoulder pads under the shirt, a painted helmet with
-// a face mask, a belt, thigh pads and striped trousers. The whole player is one skinned mesh and one draw call.
+// Each player is one photo-real person (RealPeople.human, ../peoplekit/people.js) with football kit on: shoulder pads under the shirt, a
+// painted helmet with a face mask, a belt, thigh pads and striped trousers. The whole player is one skinned mesh and one draw call. If the
+// people's files can't be had he is an MK.human (../modelkit.js) with the same look.
 const SKIN = ['#8d5a3b', '#c68a62', '#5e3a26', '#e0b08c', '#a86f4a', '#6e452c'];
 const HX = 0.0635, HYT = 0.0655, HYB = 0.0735, HZF = 0.0745, HZB = 0.0735; // the helmet's size, as a share of the player's height
 function helmetShell(k, det, inside) {
@@ -899,12 +901,20 @@ const LOGO = [
   (g) => { for (const s of [-1, 1]) { g.moveTo(0, 30); g.lineTo(s * 14, 14); g.lineTo(s * 52, 4); g.lineTo(s * 62, -34); g.lineTo(s * 46, -8); g.lineTo(s * 38, -38); g.lineTo(s * 30, -4); g.lineTo(s * 18, -30); g.lineTo(s * 14, 0); g.lineTo(0, 10); g.closePath(); } },
   (g) => { g.moveTo(58, 0); g.lineTo(30, -22); g.lineTo(26, -8); g.lineTo(-60, -26); g.lineTo(-20, -4); g.lineTo(-62, 6); g.lineTo(-18, 10); g.lineTo(-44, 26); g.lineTo(26, 12); g.lineTo(30, 24); g.closePath(); }
 ];
+const FACES = ['fair', 'stubble', 'crop', 'blond', 'buzz', 'goatee', 'short', 'quiff', 'h_curly', 'suit']; // the heads fetched: no loose hair on any, as a helmet covers it
+const people = window.RealPeople ? RealPeople.load({ bodies: ['kit'], heads: FACES, small: HIGH ? 'heads' : true }).catch((e) => console.warn(e)) : null;
+let realMen = null; const real = () => realMen != null ? realMen : (realMen = !!(window.RealPeople && RealPeople.ready)); // settled with the first man, so both teams are one sort
+// a team's faces, shared out over its numbers so that hardly anyone has a twin (the skin is the one buildMesh draws for that man)
+const faces = {}; function faceOf(ti, num) {
+  if (!faces[ti]) { const used = {}, L = faces[ti] = {}; for (const r in NUMS) { const n = NUMS[r], R = MK.rand(ti * 131 + n * 7 + 3); R(); R(); L[n] = RealPeople.pick(SKIN[Math.floor(R() * SKIN.length)], ['short', 'fade', 'buzz'][n % 3], n % 3 ? 0 : 0.5, ti * 11 + n, used); } }
+  return faces[ti][num];
+}
 const kits = {}, farMan = (role) => isOL(role) || isDL(role) || isLB(role) || role === 'K';
 // far: men who are never close to the camera get a smaller picture. D: what he wears instead (locker.js). fine: for the Locker, which has a
 // renderer of its own, so that one keeps its canvas
 function kitTex(t, num, far, D, fine) {
   const k = t.ab + num + (D ? D.key : '') + (fine ? '+' : ''); if (kits[k]) return kits[k];
-  const ti = TEAMS.indexOf(t);
+  const big = real() ? 1.16 : 1, ti = TEAMS.indexOf(t);
   return (kits[k] = MK.kit((HIGH ? 1024 : 512) / (far ? 2 : 1), (g, W, H, A) => {
     const S = A.shirt, u = W / 1024, font = (px) => '800 ' + px * u + 'px "Saira Condensed", "Arial Narrow", sans-serif';
     if (D && D.shirt) D.shirt(g, W, S.h, u, num); else {
@@ -920,7 +930,7 @@ function kitTex(t, num, far, D, fine) {
     // numbers front and back with an outline, the short team name over the front one
     g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
     const txt = (s, x, y, px) => { g.font = font(px); g.lineWidth = px * 0.12 * u; g.strokeStyle = 'rgba(0,0,0,.55)'; g.strokeText(s, x, y); g.fillStyle = t.c2; g.fillText(s, x, y); };
-    txt(num, W * 0.75, S.h * 0.59, 196); txt(num, W * 0.25, S.h * 0.58, 226); txt(t.ab, W * 0.75, S.h * 0.33, 44);
+    txt(num, W * 0.75, S.h * (big > 1 ? 0.615 : 0.59), 196 * big); txt(num, W * 0.25, S.h * 0.58, 226 * big); txt(t.ab, W * 0.75, S.h * 0.33, 44 * big); // (a photo-real chest is deeper, so the numbers are painted bigger)
     // folds
     const f = g.createLinearGradient(0, 0, 0, S.h); f.addColorStop(0, 'rgba(255,255,255,.10)'); f.addColorStop(0.5, 'rgba(0,0,0,0)'); f.addColorStop(1, 'rgba(0,0,0,.30)'); g.fillStyle = f; g.fillRect(0, 0, W, S.h);
     g.strokeStyle = 'rgba(0,0,0,.12)'; g.lineWidth = 10 * u; for (let q = 0; q < 22; q++) { const x = (q * 397 % 1024) * u, y = S.h * (0.66 + (q * 71 % 26) / 100); g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 34 * u, y + 16 * u, x + 78 * u, y + 4 * u); g.stroke(); }
@@ -970,7 +980,7 @@ function buildMesh(t, num, role, fine) { // fine: one man close up, for the Lock
   const ti = TEAMS.indexOf(t0), R = MK.rand(ti * 131 + num * 7 + 3), pickR = (a) => a[Math.floor(R() * a.length)], line = isOL(role) || isDL(role), big = isLB(role) || role === 'TE' || role === 'FB', back = /^(CB|NB|FS|SS|WR|SL|K$)/.test(role), far = farMan(role), det = fine ? 2 : HIGH && !far ? 1 : 0;
   const h = line ? 2.10 + R() * 0.06 : back ? 1.97 + R() * 0.06 : 2.02 + R() * 0.05, dark = pickR(['#16181d', t.c2, '#f1f3ee']);
   const jx = 0.112, b = line ? { shoulder: 1.17, chest: 1.17, waist: 1.24, hip: 1.12, arm: 1.22, leg: 1.16, neck: 1.2 } : big ? { shoulder: 1.13, chest: 1.08, waist: 1.06, hip: 1.04, arm: 1.14, leg: 1.1, neck: 1.12 } : { shoulder: 1.1, chest: 1.02, waist: 1, hip: 1, arm: 1.04, leg: 1.04 };
-  const skin = pickR(SKIN), pad = t.p, stripe = t.c2 === t.p ? t.c : t.c2;
+  const skin = pickR(SKIN), pad = t.p, stripe = t.c2 === t.p ? t.c : t.c2, photo = real();
   const map = fine ? kitTex(t0, num, false, D, true) : kitOf(t0, role), o = {
     h, detail: det, build: b, skin, hair: { style: 'bald' }, face: { beard: R() < 0.5 ? 0.6 : 0 },
     // shoulder pads: the chest rings pushed out, up and square
@@ -980,7 +990,7 @@ function buildMesh(t, num, role, fine) { // fine: one man close up, for the Lock
     gloves: role === 'QB' ? null : dark, bands: [R() < 0.55 ? '#f1f3ee' : null, R() < 0.55 ? '#f1f3ee' : null], sleeve: R() < 0.4 ? [R() < 0.6 ? dark : null, R() < 0.8 ? dark : null] : null,
     low: !HIGH && !fine, rim: 0.55, rimColor: '#dfe8ff',
     extra: (add, J) => {
-      const H = h, y0 = J.head + 0.006 * H, P = (g, c, o) => MK.paint(MK.at(g, 0, y0, 0.002 * H), c, o), pt = (az, el, r) => [Math.sin(az) * Math.cos(el) * HX * r * H, Math.sin(el) * HYB * r * H, Math.cos(az) * Math.cos(el) * HZF * r * H];
+      const H = h, y0 = J.head + 0.006 * H, P = (g, c, o) => MK.paint(MK.at(g, 0, y0, (photo ? 0.008 : 0.002) * H), c, o), pt = (az, el, r) => [Math.sin(az) * Math.cos(el) * HX * r * H, Math.sin(el) * HYB * r * H, Math.cos(az) * Math.cos(el) * HZF * r * H];
       add(P(helmetShell(H, det), '#ffffff', W && W.s || { r: 0.17, m: 0.12 }), 'head'); add(P(helmetShell(H * 0.955, 0, true), '#22242b', { r: 0.9 }), 'head');
       // face mask: bars bowed out in front of the face, held at the sides
       const bar = (e0, e1, out) => MK.tube([pt(-1.02, e0, 1.0), pt(-0.55, e1, out * 0.98), pt(0, e1, out), pt(0.55, e1, out * 0.98), pt(1.02, e0, 1.0)], 0.0036 * H, det ? 6 : 4, { sub: det ? 2 : 1 }), mk = W ? W.mask : ti === 1 || ti === 5 ? '#16181d' : t0.c2 === '#f4f6ee' || t0.c2 === '#f1ead8' ? t0.c : '#c9ced6';
@@ -988,23 +998,29 @@ function buildMesh(t, num, role, fine) { // fine: one man close up, for the Lock
       for (const x of line ? [-0.34, 0.34] : [0]) add(P(MK.tube([pt(x, line ? 0.38 : -0.12, line ? 1.02 : 1.30), pt(x, -0.36, 1.40), pt(x, -0.66, 1.45)], 0.0034 * H, det ? 6 : 4, { sub: 1 }), mk, { r: 0.3, m: 0.4 }), 'head');
       if (back && R() < 0.4) { const vis = MK.blob(det ? 14 : 8, 6, (d) => { const a = d[0] * 0.98, e = 0.12 + d[1] * 0.26; const q = pt(a, e, 1.02 + 0.05 * Math.max(0, d[2])); return q; }); add(P(vis, '#10131c', { r: 0.08, m: 0.6 }), 'head'); }
       add(P(MK.tube([pt(-1.0, -0.55, 0.98), pt(-0.45, -0.98, 0.99), pt(0, -1.02, 1.04), pt(0.45, -0.98, 0.99), pt(1.0, -0.55, 0.98)], 0.0045 * H, 4, { sub: 1 }), '#f1f3ee', { r: 0.6 }), 'head');
-      // thigh pads and a stripe down the outside of each leg
-      for (const s of [1, -1]) {
+      // thigh pads and a stripe down the outside of each leg (a photo-real man has them in his own shape and cloth: pads and trousers)
+      for (const s of photo ? [] : [1, -1]) {
         const th = s > 0 ? 'thL' : 'thR', lx = s * J.hipX, lg = b.leg * H;
         add(MK.paint(MK.at(MK.ball(0.025 * lg, 0.048 * H, 0.0085 * lg, det ? 9 : 6), lx + s * 0.002 * H, J.hip - 0.125 * H, 0.0455 * lg), pad, { r: 0.85 }), th);
         add(MK.paint(MK.loft([[0.035, 0.0525], [0.07, 0.0520], [0.12, 0.0475], [0.18, 0.0415], [0.225, 0.036]].map(([d, w]) => ({ y: J.hip - d * H, x: lx + s * (w * lg + 0.0005 * H), z: 0, w: 0.0022 * H, f: 0.0105 * lg })), { seg: 5, sub: 1 }), stripe, D && D.leg || { r: 0.8 }), th);
       }
-      if (role === 'QB' || role === 'C') add(MK.paint(MK.at(MK.box(0.036 * H, 0.10 * H, 0.012 * H, 0.004 * H), role === 'QB' ? 0.05 * H : 0, J.hip - 0.02 * H, role === 'QB' ? 0.074 * H : -0.094 * H, role === 'QB' ? -0.1 : 0.16, 0, 0.04), '#f1f3ee', { r: 0.95 }), 'hips');
+      if (role === 'QB' || role === 'C') add(MK.paint(MK.at(MK.box(0.036 * H, 0.10 * H, 0.012 * H, 0.004 * H), role === 'QB' ? 0.05 * H : 0, J.hip - 0.02 * H, role === 'QB' ? (photo ? 0.083 : 0.074) * H : (photo ? -0.072 : -0.094) * H, role === 'QB' ? -0.1 : 0.16, 0, 0.04), '#f1f3ee', { r: 0.95 }), 'hips');
       if (W && W.more) W.more(add, P, pt, H, det);
     }
   };
-  if (D) D.wear(o, t);
-  const rig = MK.human(o); rig.kit = t0.ab + num + (D ? D.key : ''); if (D) D.done(rig); if (fine) return rig;
-  rig.mesh.castShadow = HIGH; rig.mesh.receiveShadow = HIGH; rig.P = {}; rig.line = line;
+  const own = o.extra; if (D) D.wear(o, t);
+  if (photo) { // the photo-real man under the same kit: pads and his build in his shape, trousers in his cloth, the sleeves arm by arm
+    o.head = faceOf(ti, num); o.oneMesh = true; o.ownShoes = o.extra !== own; // (a look brings its own cleats)
+    o.helmet = [0.006, 0.008, HX * 0.92, HYT * 0.92, HZF * 0.92]; o.pads = line ? 1.15 : big ? 1 : role === 'QB' || role === 'K' ? 0.8 : 0.85; o.girth = line ? [0.012, 0.038, 0.013] : big ? [0.007, 0.012, 0.007] : back ? [-0.004, -0.004, -0.002] : [0, 0, 0];
+    o.trousers = { stripe: D && D.stripe || stripe, belt: o.bottom.belt, glow: D && D.leg ? D.leg.e : 0 }; o.armSleeves = o.sleeve; o.sleeve = null;
+  }
+  const rig = photo ? RealPeople.human(o) : MK.human(o); rig.kit = t0.ab + num + (D ? D.key : ''); if (D) D.done(rig); if (fine) return rig;
+  if (photo) rig.shadow(HIGH); else { rig.mesh.castShadow = HIGH; rig.mesh.receiveShadow = HIGH; } rig.P = {}; rig.line = line;
   // where the ball sits when it is tucked away: along the right forearm, against the ribs
-  const sock = new THREE.Object3D(); sock.position.set(0.012 * h, -0.115 * h, 0.040 * h); sock.rotation.x = Math.PI / 2 - 0.12; rig.B.elR.add(sock); rig.sock = sock;
+  const sock = new THREE.Object3D(), turned = new THREE.Quaternion(); sock.position.set(0.012 * h, -0.115 * h, 0.040 * h); sock.rotation.x = Math.PI / 2 - 0.12; rig.B.elR.add(sock); rig.sock = sock;
+  if (photo) { rig.g.updateMatrixWorld(true); rig.B.elR.getWorldQuaternion(turned).invert(); sock.position.applyQuaternion(turned); sock.quaternion.premultiply(turned); } // (his bones don't stand square)
   scene.add(rig.g);
-  if (HIGH) toSlim.push(rig); return rig;
+  if (HIGH && !photo) toSlim.push(rig); return rig; // (the photo-real ones have their own smaller sizes)
 }
 // Every player's model is made once a team and kept, and the ones for teams that are not playing are thrown away. The 22 who stand behind
 // the menu (the same 22 as at the coin toss) are made before anything is drawn; the other 28 after that, in small steps between pictures (nextRig).
@@ -3135,7 +3151,7 @@ function lighten() {
   camera.updateMatrixWorld(); view.setFromProjectionMatrix(vm.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
   const k = camera.projectionMatrix.elements[5] * canvas.height / 2, c = ballS.center, sun = c.subVectors(key.position, key.target.position), far = 1.3 / Math.max(1, sun.y), sx = sun.x * far, sz = sun.z * far; // half way along a shadow
   ballS.radius = 3 + Math.hypot(sx, sz);
-  for (const p of G.pl) { const m = p.m, px = m.H * k / camera.position.distanceTo(c.set(p.x, 1, p.z)); m.small = px < (m.small ? SMALL * 1.06 : SMALL); c.x -= sx; c.z -= sz; m.mesh.castShadow = view.intersectsSphere(ballS); }
+  for (const p of G.pl) { const m = p.m, px = m.H * k / camera.position.distanceTo(c.set(p.x, 1, p.z)); m.small = px < (m.small ? SMALL * 1.06 : SMALL); if (m.real) m.size(px); c.x -= sx; c.z -= sz; if (HIGH) m.mesh.castShadow = view.intersectsSphere(ballS); }
 }
 const ndc = new THREE.Vector3();
 let last = performance.now(), acc = 0, frameMs = 16;
@@ -3173,7 +3189,7 @@ function frame(now) {
   $('stamI').style.transform = 'scaleX(' + G.stam.toFixed(3) + ')';
   if (G.mode !== 'title' && G.mode !== 'over') updateHUDLight();
   boundaryGlow(now);
-  updateCam(G.paused ? 0 : dt); if (LKF.step) LKF.step(G.paused ? 0 : dt); if (HIGH) lighten();
+  updateCam(G.paused ? 0 : dt); if (LKF.step) LKF.step(G.paused ? 0 : dt); lighten();
   renderer.render(scene, camera);
   if (curtain) cover(false);
 }
@@ -3194,6 +3210,7 @@ async function run(it) { // works through a list of small steps
 }
 function* building() {
   yield wait(0); // the page first
+  if (people && !STAGE.rush) yield Promise.race([people, wait(12000)]); // the people's files; on a line too slow for them, the drawn ones play
   if (!STAGE.rush) yield* askShaders((o) => o !== field); // (the field has no picture yet)
   while (performance.now() < waiting && !STAGE.rush) yield wait(16);
   yield* getReady(G.teams);

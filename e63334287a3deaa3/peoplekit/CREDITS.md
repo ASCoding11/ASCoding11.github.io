@@ -10,6 +10,8 @@ characters, not real ones, and so is everyone in the games that use them.
 | File | Rocketbox avatar |
 |---|---|
 | `b_kit` | Professions/Sports_Male_02 |
+| `b_hoops` | Professions/Sports_Male_04 |
+| `b_soldier` | Professions/Military_Male_06 |
 | `h_fair` | Professions/Sports_Male_02 |
 | `h_stubble` | Professions/Sports_Male_01 |
 | `h_locs` | Professions/Sports_Male_03 |
@@ -25,7 +27,7 @@ characters, not real ones, and so is everyone in the games that use them.
 | `h_waves` | Adults/Male_Adult_06 |
 
 Each `..._s` file is the same with half-size pictures. Heads and bodies a game takes from `../longspur/assets/people/` are
-listed in `../longspur/CREDITS.md`. Kits, numbers, crests, special boots, helmets and flags are made in code for each game.
+listed in `../longspur/CREDITS.md`. Kits, numbers, crests, special boots and shoes, headbands, helmets and flags are made in code for each game.
 
 The files are unpacked by the **meshoptimizer** decoder by Arseny Kapoulkine (`../motionkit/meshopt_decoder.js`), MIT,
 notice in the file.

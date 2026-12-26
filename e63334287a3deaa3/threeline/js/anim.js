@@ -106,6 +106,20 @@
     if (d > Math.PI) d -= 2 * Math.PI; else if (d < -Math.PI) d += 2 * Math.PI;
     return a + d * u;
   };
+  // the same for a clip that spins right round: counted on from its first frame, past a whole turn, and still true when the
+  // body leans over in a kick (the way the hips' front points is not)
+  A.turned = function (c, t) {
+    var i, j, x;
+    if (!c.tw) {
+      var pi = A.idx.pelvis, a = quatAt(c, 0, pi), last = 0; c.tw = new Float32Array(c.n);
+      for (i = 0; i < c.n; i++) {
+        var b = quatAt(c, i, pi), d = 2 * Math.atan2(b[2] * a[3] - b[3] * a[2] - b[0] * a[1] + b[1] * a[0], b[0] * a[0] + b[1] * a[1] + b[2] * a[2] + b[3] * a[3]) - last;
+        last += d - 2 * Math.PI * Math.round(d / (2 * Math.PI)); c.tw[i] = c.hd[0] + last;
+      }
+    }
+    x = frameAt(c, t); i = Math.min(c.n - 1, Math.floor(x)); j = Math.min(c.n - 1, i + 1);
+    return c.tw[i] + (c.tw[j] - c.tw[i]) * (x - i);
+  };
   A.copy = function (dst, src) { dst.q.set(src.q); dst.p.set(src.p); return dst; };
   // weighted sum: zero(), add(pose, w)..., then norm()
   A.zero = function (d) { d.q.fill(0); d.p.fill(0); d.w = 0; return d; };
