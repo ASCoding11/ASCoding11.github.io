@@ -254,8 +254,9 @@
         let x = px * K, y = EY + (py - eyeY) * K, z = z0 + (pz - hj.z - ey[2]) * K;
         x *= headW(Math.max(-0.12, y), F) / headW(Math.max(-0.12, y), oval);
         // its crown, back and forehead laid on the figure's head, which the hair and headwear are cut to
-        const cy = 0.0, on = Math.max(smooth(EY + 0.04, EY + 0.075, y), smooth(0.02, -0.035, z) * smooth(-0.095, -0.045, y)) * (1 - smooth(0.07, 0.085, Math.abs(x)) * smooth(0.075, 0.035, y));
-        if (on > 0) { const l = Math.hypot(x, y - cy, z) || 1, r = radius(x, y - cy, z) - 0.0015, k = lerp(1, r / l, on); x *= k; y = cy + (y - cy) * k; z *= k; }
+        // (under headwear all of it, down to the ears, and tucked in further: none of the scalp comes through)
+        const cy = 0.0, under = L.wear ? Math.max(smooth(0.024, 0.036, y), smooth(-0.048, -0.06, z) * smooth(-0.06, -0.03, y)) : 0, on = Math.max(under, Math.max(smooth(EY + 0.04, EY + 0.075, y), smooth(0.02, -0.035, z) * smooth(-0.095, -0.045, y)) * (1 - smooth(0.07, 0.085, Math.abs(x)) * smooth(0.075, 0.035, y)));
+        if (on > 0) { const l = Math.hypot(x, y - cy, z) || 1, r = radius(x, y - cy, z) - 0.0015 - 0.0085 * under, k = lerp(1, under > 0.5 ? Math.min(1, r / l) : r / l, on); x *= k; y = cy + (y - cy) * k; z *= k; }
         // down the neck: as the body it goes into is fitted
         const bx = px, by = lerp(1.515, 1.635, clamp((py - bAt.neck.y) / (hj.y - bAt.neck.y), -1, 1.5)), bz = pz - lerp(bAt.neck.z, hj.z, clamp((py - bAt.neck.y) / (hj.y - bAt.neck.y), 0, 1)) + 0.004;
         x = lerp((bx - 0) / s, x, hw); y = lerp((by - oy) / s, y, hw); z = lerp((bz - oz) / s, z, hw);
@@ -286,7 +287,7 @@
   // (aR: x which picture a corner is in: 0 none, 1 the body's, 2 the head's, 3 the hair body.js makes, 4 the boots';
   // y on a body 0 cloth, 1 its own skin, 2 skin painted over cloth; on a head 0 skin, 1 the eyes, 2 the throat)
   const PRE = `
-uniform sampler2D uBC, uBN, uHC, uHN, uFC, uFN; uniform vec4 uHead, uBeardOn; uniform vec3 uHairC, uIrisC, uMarkC, uSkinC; uniform float uTone, uBlink, uMarks, uPaint, uBald;
+uniform sampler2D uBC, uBN, uHC, uHN, uFC, uFN; uniform vec4 uHead, uBeardOn; uniform vec3 uHairC, uIrisC, uMarkC, uSkinC; uniform float uTone, uThroat, uBlink, uMarks, uPaint, uBald;
 varying vec2 vRU, vAR; vec3 rlN = vec3(0.0); float rlSkin = 0.0;
 float rlL(vec3 c) { return dot(c, vec3(0.3333)); }
 float rlG(vec2 d, float s) { return exp(-dot(d, d) / (s * s)); }`;
@@ -318,7 +319,7 @@ if (vAR.x > 0.5 && vAR.x < 2.5 || vAR.x > 3.5) {
       vec3 hc = uHairC * clamp(0.6 + 1.6 * rlL(tx.rgb) / max(uTone, 0.01), 0.55, 1.5) * (0.75 + 0.5 * grain);
       col = mix(col, uBald > 0.5 ? uSkinC * (0.9 + 0.15 * grain) : hc, hairy * (uBald > 0.5 ? 0.92 : 1.0));
       // (no collar or shirt left over from the avatar round the foot of the neck)
-      col = mix(col, uSkinC * (0.62 + 0.12 * grain), max(smoothstep(-0.092, -0.105, q.y) * smoothstep(0.055, 0.035, q.z), smoothstep(-0.128, -0.14, q.y)));
+      col = mix(col, uSkinC * (0.8 + 0.14 * grain), max(smoothstep(-0.092, -0.105, q.y) * smoothstep(0.055, 0.035, q.z), smoothstep(-0.128, -0.14, q.y)));
       // the brows
       float brow = smoothstep(0.02, 0.027, q.y) * smoothstep(0.047, 0.04, q.y) * step(0.05, q.z) * smoothstep(0.062, 0.05, abs(q.x)) * (1.0 - smoothstep(0.4, 0.75, lum));
       col = mix(col, uHairC * (0.6 + 0.5 * grain), brow * 0.7);
@@ -352,6 +353,10 @@ if (vAR.x > 0.5 && vAR.x < 2.5 || vAR.x > 3.5) {
       col = mix(col, uIrisC * (0.35 + 3.0 * rlL(tx.rgb)), ir * 0.85);
       if (uBlink > 0.02 && q.y > 0.022 - 0.017 * uBlink) col = uSkinC * 0.72;
     }
+    // (the foot of the head's neck and the throat below it are two pieces of the picture, not quite the same tone: both
+    // are brought to the skin picked, keeping only their light and shade, so no edge shows where they meet)
+    float foot = vAR.y > 1.5 ? 1.0 : vAR.y < 0.5 ? (1.0 - smoothstep(-0.112, -0.088, q.y)) * smoothstep(0.0, 0.02, q.z) : 0.0;
+    col = mix(col, uSkinC * mix(1.0, clamp(rlL(tx.rgb) / (vAR.y > 1.5 ? uThroat : uTone), 0.6, 1.2), 0.6) * 0.92, foot);
     diffuseColor.rgb = col;
   }
 } else if (vAR.x > 2.5) {
@@ -371,14 +376,14 @@ if (dot(rlN, rlN) > 0.0) {
 }`;
   // a contender's material (body.js's material()), given the pictures and the face of this look
   R.dress = function (mat, L) {
-    const RP = window.RealPeople, key = bodyKey(L), body = RP.body[key], boots = RP.body[LONG], t = RP.head[R.face(L)], fit = HK.Body.fit, s = L.head, F = L.face, tone = lin(t.info.tone);
+    const RP = window.RealPeople, key = bodyKey(L), body = RP.body[key], boots = RP.body[LONG], t = RP.head[R.face(L)], fit = HK.Body.fit, s = L.head, F = L.face, tone = lin(t.info.tone), low = lin(t.info.throat || t.info.tone);
     const marks = L.marks || 0, hairless = !fit.hair(L);
     const u = {
       uBC: { value: body.map }, uBN: { value: body.nrm }, uHC: { value: t.map }, uHN: { value: t.nrm }, uFC: { value: boots.map }, uFN: { value: boots.nrm },
       uHead: { value: new T.Vector4(0, 1.635 + fit.HEAD_UP + (s - 1) * 0.118, 0.004, s) },
       uBeardOn: { value: new T.Vector4(L.beard === 1 ? 1 : 0, L.beard === 2 ? 1 : 0, L.beard === 3 ? 1 : 0, fit.EY - 0.066) },
       uHairC: { value: L.hair.clone() }, uIrisC: { value: L.iris.clone() }, uMarkC: { value: L.mark || new T.Color() }, uSkinC: { value: L.skin.clone() },
-      uTone: { value: (tone[0] + tone[1] + tone[2]) / 3 }, uBlink: { value: 0 }, uMarks: { value: marks }, uPaint: { value: L.sign === 'hunter' ? 1 : 0 }, uBald: { value: hairless ? 1 : 0 }
+      uTone: { value: (tone[0] + tone[1] + tone[2]) / 3 }, uThroat: { value: (low[0] + low[1] + low[2]) / 3 }, uBlink: { value: 0 }, uMarks: { value: marks }, uPaint: { value: L.sign === 'hunter' ? 1 : 0 }, uBald: { value: hairless ? 1 : 0 }
     };
     mat.userData.real = u;
     const was = mat.onBeforeCompile;
