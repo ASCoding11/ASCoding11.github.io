@@ -258,6 +258,25 @@ export default {
       t.check(w.behind !== null && w.behind >= 41, 'the back leg is in the wall: ' + JSON.stringify(w));
     },
 
+    'a man on the raised paving round the harbour is drawn standing on it, and is where he was': async t => {
+      await from(t, 4, 1);
+      const r = await t.eval(() => { const G = SR.G, P = G.player, V = THREE.Vector3; P.god = true; P.place(428, 3.2, 734, -1.57);
+        const f = G.foes.find(f => f.a && f.alive && f.wn !== undefined && !f.friend && f.pos.y < 4); window.__man = f; f.hush = false;
+        f.tick = f.think = f.step = f.update = function () { this.pp.copy(this.pos); };
+        f.speed = 0; f.yaw = 0; f.a.root.rotation.y = 0;
+        const at = x => { f.pos.set(x, 3.2, 735); f.pp.copy(f.pos); f.vel.set(0, 0, 0); };
+        window.__at = at; at(415.75); return 1; });
+      const read = () => t.eval(() => { const f = window.__man, a = f.a; a.root.updateMatrixWorld(true); const v = new THREE.Vector3();
+        return { pos: f.pos.y, root: a.root.position.y, feet: ['foot_l', 'foot_r'].map(n => a.bones[n].getWorldPosition(v).y - a.root.position.y) }; });
+      await t.run(800); const on = await read();
+      await t.eval(() => window.__at(420)); await t.run(800); const off = await read();
+      const how = 'on ' + JSON.stringify(on) + ', off ' + JSON.stringify(off);
+      t.check(Math.abs(on.pos - 3.2) < .001, 'he has been moved: ' + how);
+      t.check(Math.abs(on.root - 3.33) < .02, 'he is sunk in the paving: ' + how);
+      t.check(Math.abs(off.root - 3.2) < .02, 'he floats over the square: ' + how);
+      for (let i = 0; i < 2; i++) t.check(Math.abs(on.feet[i] - off.feet[i]) < .05, 'his feet are not on it: ' + how);
+    },
+
     'the men on a storm mast keep to boards that are drawn under them for as long as the watch lasts': async t => {
       await keep(t, { v: 1, ch: 5, done: {}, cpc: 5, cp: 1 }); await t.load(true);
       await t.eval(() => { const man = SR.Foes.man; window.__men = []; SR.Foes.man = function () { const m = man.apply(this, arguments); __men.push(m); return m; }; });
@@ -346,6 +365,7 @@ export default {
     { name: 'the hard landing holds one arm out like a signpost', file: 'js/poses.js', find: 'arm([.56, -.64, -.53], [.38, -.66, -.65], [.30, -.62, -.72]', put: 'arm([.74, .30, -.60], [.60, .52, -.61], [.5, .4, -.76]', test: 'a hard landing reads from behind: down low, the fist at the ground, no arm stuck out' },
     { name: 'a hard landing stands level in a hillside', file: 'js/bird.js', find: 'var gx = side(LIE, 0), gz = side(0, LIE),', put: 'var gx = 0, gz = 0,', test: 'a hard landing lies with what it landed on: along a slope, and clear of a wall behind him' },
     { name: 'a hard landing puts a leg through the wall', file: 'js/bird.js', find: 'actor.nudgeZ = push(-s, -c) * lieK;', put: 'actor.nudgeZ = 0;', test: 'a hard landing lies with what it landed on: along a slope, and clear of a wall behind him' },
+    { name: 'the men sink into the harbour paving', file: 'js/foes.js', find: 'a.root.position.y += a.up;', put: '', test: 'a man on the raised paving round the harbour is drawn standing on it, and is where he was' },
     { name: 'the lamps of a night are not added', file: 'js/levels/patrol.js', find: 'B.lamps += won;', put: '', test: 'Patrol: a lamp is kept if you are in time, and the lamps of all nights earn paint' },
     { name: 'every chapter is open', file: 'js/menu.js', find: "e.disabled = !open; e.insertBefore(h('i', '', String(c))", put: "e.insertBefore(h('i', '', String(c))", test: 'the chapter list opens what you have reached, keeps your place in each, and a slower time is not the best' },
     { name: 'the last time is the best', file: 'js/menu.js', find: 'd.t = d.t ? Math.min(d.t, t) : t;', put: 'd.t = t;', test: 'the chapter list opens what you have reached, keeps your place in each, and a slower time is not the best' },

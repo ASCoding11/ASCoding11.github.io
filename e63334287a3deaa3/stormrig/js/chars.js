@@ -1200,7 +1200,8 @@
     var fd = this._fd || (this._fd = { l: 0, r: 0 }), kg = snap ? 1 : Math.min(1, dt * 16);
     for (i = 0; i < 2; i++) {
       s = FS[i];
-      var g = SR.W.ground(_ft[s].x, _ft[s].z, ry + 0.55, 0.05, _fg).y + (this.sole || 0), dd = M.clamp(g - ry, -0.5, 0.5);
+      var g = SR.W.ground(_ft[s].x, _ft[s].z, ry + 0.55, 0.05, _fg).y; if (this.up != null) g += SR.W.paved(_ft[s].x, _ft[s].z, g);
+      g += this.sole || 0; var dd = M.clamp(g - ry, -0.5, 0.5);
       if (_ft[s].y - ry > 0.25) dd *= 0.4;                 // a foot swinging high through the air mostly keeps its arc
       fd[s] += (dd - fd[s]) * kg;
     }

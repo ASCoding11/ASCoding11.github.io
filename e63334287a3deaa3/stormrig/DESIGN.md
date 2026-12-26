@@ -374,6 +374,9 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   back's), it read as a man standing up with one arm out. Drawing only: how long he is held is still `S.hardT`.
 * **It lies with the ground.** On a slope the landing tilts with the hill, so fist, knee and both feet meet it
   together; by a wall it moves a little off the stone instead of putting a leg into it. The player does not move.
+* **Men stand on the paving.** The strip of paving raised round the harbour square is drawn but is not in
+  what stops you, so a man on it used to stand ankle-deep. He is now drawn up on it. Where he is, what he
+  runs into and how he shoots are as before.
 * **A burst of the jets is the jets' own flame** (`S.flare`), never a flash left behind in the air. After a dive the view comes up by itself (`SR.Cam.level(pitch, seconds)`), so the landing is
   seen; what the player turns is added, and more than a little of it ends the help.
 * **A menu page fits every screen**: what stands between its heading and its last buttons goes into `div.mid` (`middle` in menu.js), and only that scrolls. While a page is open the display is hidden.
