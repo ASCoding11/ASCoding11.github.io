@@ -69,6 +69,9 @@
     act.knock.pose = function (T1) { AN.copy(T1, PO.knock); AN.mix(T1, PO.knockB, M.smooth(gust(S.knockT, 4.2)) * M.sat(S.knockT * 5)); };
     var catchL = actor.layer('catch', { rate: 12, pose: function (T1) { var k = 1 - S.catchT / CATCH; AN.copy(T1, PO.knock); AN.mix(T1, PO.tuck, M.smooth(k / .7)); AN.mix(T1, PO.brake, M.smooth((k - .55) / .45)); } });
     // a small jump: the shape goes with how far along its arc he is, laid over the capture inside the move (moves are drawn after the layers): all of him from standing, only the arms at a run
+    // the big one on the ground does not stop where it lands: the fist goes on through and across him and the chest turns after it, then the legs push him
+    // back up with the arms coming home last. x: seconds since it landed
+    actor.thru = function (T1, kind, x) { AN.mix(T1, PO.hayThru, M.smooth((x - .015) / .12), ARMS); AN.mix(T1, PO.hayThru, M.smooth((x - .03) / .15), REST); AN.mix(T1, PO.hayUp, M.smooth((x - .19) / .24), REST); AN.mix(T1, PO.hayUp, M.smooth((x - .24) / .26), ARMS); };
     actor.jumpShape = function (T1, clip, u) { var n = clip === 'hop' ? 'hop' : 'run'; AN.copy(T1, PO[n + 'Rise']); AN.mix(T1, PO[n + 'Top'], M.smooth((u - .12) / .34)); AN.mix(T1, PO[n + 'Down'], M.smooth((u - .56) / .32)); return n === 'hop' ? undefined : ARMS; };
     // down, and the way up: one layer that goes through its four poses as he holds on
     var upL = actor.layer('up', { rate: 9, pose: function (T1) { var k = P.riseK * 3; AN.copy(T1, PO.flat); AN.mix(T1, PO.fours, M.smooth(k)); AN.mix(T1, PO.knee, M.smooth(k - 1)); AN.mix(T1, PO.crouchUp, M.smooth(k - 2)); } });
