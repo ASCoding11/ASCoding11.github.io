@@ -457,6 +457,8 @@ textarea.mk-in{min-height:120px;resize:vertical}
   }
   function goStripe(p, el) {
     busy(el, true);
+    // The browser's Back from Stripe's page can bring this page back just as it was left, this button still off.
+    window.addEventListener('pageshow', function (e) { if (e.persisted) busy(el, false); }, { once: true });
     p.then(function (d) { if (d.url) location.href = d.url; else { busy(el, false); toast('You’re all set: payouts are ready.'); route(); } }, function (e) { busy(el, false); toast(e.message); });
   }
   var acts = {

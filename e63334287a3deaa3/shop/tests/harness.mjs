@@ -53,7 +53,8 @@ const errors = [];
 async function open(viewport, o) {
   // Open to everyone means real payments (a made-up live key); the captains' preview is the Stripe sandbox, as on the site.
   env.STRIPE_SECRET_KEY = o.paymentsOn ? FAKE_SK.replace('_test_', '_live_') : FAKE_SK;
-  const browser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] });
+  // o.memory: the full browser, which keeps a page in memory for its Back button as a player's does (the test default never does).
+  const browser = await chromium.launch(Object.assign({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] }, o.memory && { channel: 'chromium', ignoreDefaultArgs: ['--disable-back-forward-cache'] }));
   const ctx = await browser.newContext({ viewport, deviceScaleFactor: 1, hasTouch: viewport.width < 600, isMobile: viewport.width < 600 });
   // Nothing real: no database, no Google, no analytics, no fonts.
   await ctx.route(/firebaseio\.com|gstatic\.com|googleapis\.com|googlesyndication|analytics\/tracker|fonts\.g/, r => r.abort());

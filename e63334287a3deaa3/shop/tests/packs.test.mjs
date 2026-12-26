@@ -85,6 +85,16 @@ run([
     assert.equal(has(ALICE), 39 * 17);
     await browser.close();
   }],
+  ['the browser’s Back button from Stripe’s page brings the shop back as it was left: Buy works again straight away', async () => {
+    start(); seed(ALICE, { balance: 0 });
+    const { browser, page } = await computer(ALICE, { memory: true });
+    await emeralds(page); await page.evaluate(() => { window.__kept = 1; }); await buy(page, 'emeralds-39'); await atStripe(page);
+    await page.goBack({ waitUntil: 'commit' }); await page.waitForSelector('[data-emerald="emeralds-39"]');
+    assert.equal(await page.evaluate(() => window.__kept), 1, 'the page came from memory, not loaded again');
+    await page.waitForFunction(() => { const b = document.querySelector('[data-emerald="emeralds-39"]'); return !b.disabled && /Buy for \$4\.99/.test(b.textContent); }, null, { timeout: 4000 });
+    await buy(page, 'emeralds-39'); await atStripe(page); assert.equal(has(ALICE), 0);
+    await browser.close();
+  }],
   ['the tab closed right after paying: the emeralds are there next time, and Stripe repeating itself adds nothing', async () => {
     start(); seed(ALICE, { balance: 0 });
     const a = await computer(ALICE); await emeralds(a.page); await buy(a.page, 'emeralds-80'); await atStripe(a.page);
