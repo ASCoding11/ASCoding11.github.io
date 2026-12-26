@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Long essays print in full": "Los ensayos largos se imprimen completos",
+    "Printing a draft from Prompted in Firefox or an older Safari now prints every line and all your notes, instead of stopping after the first few.": "Al imprimir un borrador de Prompted en Firefox o en un Safari antiguo, ahora salen todas las líneas y todas tus notas, en vez de cortarse tras las primeras.",
+    "Open Prompted": "Abrir Prompted",
     "Daily streaks: long ones hold too": "Rachas diarias: las largas también aguantan",
     "Daily puzzles": "Puzles diarios",
     "A daily puzzle streak of more than 58 days no longer shrinks to 60 when you finish yesterday's puzzle in one tab after winning today's in another.": "Una racha de más de 58 días en un puzle diario ya no se queda en 60 si terminas el puzle de ayer en una pestaña después de ganar el de hoy en otra.",
