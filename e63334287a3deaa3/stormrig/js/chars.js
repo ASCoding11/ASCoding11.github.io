@@ -1076,7 +1076,7 @@
     if (this._kick > 0.01) { _wv.copy(AXL).applyAxisAngle(UP, this.aimY); rotWorld(b.spine_03, _q.setFromAxisAngle(_wv, -0.035 * this._kick * (we.shoulder + we.pAim))); }
     // cover, firing blind over the top: the head down behind it
     if (we.blind > 0.01 && b.Head) { rotWorld(b.spine_01, _q.setFromAxisAngle(AXL, 0.15 * we.blind)); rotWorld(b.neck_01, _q.setFromAxisAngle(AXL, 0.3 * we.blind)); }
-    if (lod === 0 || (lod === 1 && SR.R && SR.R.q && SR.R.q.shadow)) this._legs(dt, free);
+    if (lod === 0 || (lod === 1 && (SR.R && SR.R.q && SR.R.q.shadow || this.easy || this._eased))) this._legs(dt, free);   // (a man standing easy has his feet placed further off too)
     this._strikes(dt);
     if (lod < 2 || this.held && this._d < 45) this._hands(dt); else this._handsFar();   // (a gun is held as it should be as far as anybody is shot at from)
     if (this.handAt && lod < 2) this._reachOut(dt);
@@ -1110,6 +1110,23 @@
     b.pelvis.getWorldPosition(_fpl);
     for (i = 0; i < 2; i++) { s = FS[i]; b['foot_' + s].getWorldPosition(_ft[s]); b['foot_' + s].getWorldQuaternion(_fq[s]); _f0[s].copy(_ft[s]); _f0q[s].copy(_fq[s]); }
     var drop = this.deep ? -this.deep * this._cw * free : 0, changed = false, hx = 0, hz = 0;
+    // standing easy (a.easy, a man who is waiting): left foot a little forward, both turned out, a shoulder's width apart
+    var ez = this._easyW = snap || !this.easy && !this._easyW ? this.easy || 0 : M.approach(this._easyW || 0, this.easy || 0, 5, dt), eas = this.dead ? 0 : ez * free * (1 - M.smooth(mW / 0.3));
+    if (eas > 0.001) {
+      this._eased = true;
+      // (the places are his own, not the idle clip's: its boots wander and go up on a toe, and a locked foot would keep
+      // stepping after them or stay on tiptoe. How his boots sat when he began to stand up is how they stay)
+      var F0 = this._flat || (this._flat = {});
+      for (i = 0; i < 2; i++) {
+        s = FS[i]; var side = i ? -1 : 1; b['ball_' + s].getWorldPosition(_v2).sub(_f0[s]);
+        var tip = Math.atan2(_v2.y, Math.hypot(_v2.x, _v2.z)), f = F0[s] || (F0[s] = { tip: tip, y: _f0[s].y - ry });
+        _v.copy(R.position).addScaledVector(AXL, side * 0.15).addScaledVector(AXF, i ? -0.07 : 0.09);
+        _ft[s].x += (_v.x - _ft[s].x) * eas; _ft[s].z += (_v.z - _ft[s].z) * eas; _ft[s].y += (ry + f.y - _ft[s].y) * eas;
+        _fdq.setFromAxisAngle(UP, side * 0.1 * eas); _fq[s].premultiply(_fdq); _v2.applyQuaternion(_fdq);
+        _v2.y = 0; _v.crossVectors(_v2.normalize(), UP); _fq[s].premultiply(_fdq.setFromAxisAngle(_v, (f.tip - tip) * eas));
+      }
+      changed = true;
+    } else if (!ez) this._flat = null;
     // stride warping: each foot's reach ahead of or behind the hips along the way of travel, times k
     var k = this._k, sk = (k - 1) * mW * free;
     if (Math.abs(sk) > 0.01) {
@@ -1136,7 +1153,7 @@
     // standing: the feet stay where they are on the ground; one steps when it has been left 12 cm or 26 degrees out
     var lockW = (1 - M.smooth(mW / 0.3)) * free;
     if (lockW > 0.01 && !this.dead) {
-      var L = this._lk, turn = 0.27 * (1 - 0.8 * this._strikeW);   // (in a punch the feet may turn on the spot)
+      var L = this._lk, turn = 0.27 * (1 - 0.8 * this._strikeW) * (1 - 0.6 * ez);   // (in a punch the feet may turn on the spot)
       // put somewhere else (a mission start, a car door) or left far behind: take new ground at once
       if (L && (snap || Math.max(_ft.l.distanceToSquared(L.l.p), _ft.r.distanceToSquared(L.r.p)) > 0.4)) L = null;
       if (!L) L = this._lk = { l: { p: _ft.l.clone(), q: _fq.l.clone(), s: -1, p0: new T.Vector3(), q0: new T.Quaternion() }, r: { p: _ft.r.clone(), q: _fq.r.clone(), s: -1, p0: new T.Vector3(), q0: new T.Quaternion() }, cool: 0 };
@@ -1146,7 +1163,7 @@
       if ((!stepping || both) && (L.cool <= 0 || both)) {
         var dl = Math.hypot(L.l.p.x - _ft.l.x, L.l.p.z - _ft.l.z) + L.l.q.angleTo(_fq.l) * turn, dr = Math.hypot(L.r.p.x - _ft.r.x, L.r.p.z - _ft.r.z) + L.r.q.angleTo(_fq.r) * turn;
         if (L.l.s >= 0) dl = 0; if (L.r.s >= 0) dr = 0;
-        var far = Math.max(dl, dr), go = far > (both ? 0.22 : 0.12) ? (dl > dr ? 'l' : 'r') : null;   // (left well behind: the second foot follows before the first is down)
+        var far = Math.max(dl, dr), go = far > (both ? 0.22 : ez > 0.9 ? 0.06 : 0.12) ? (dl > dr ? 'l' : 'r') : null;   // (left well behind: the second foot follows before the first is down)
         if (go) { L[go].s = 0; L[go].d = M.lerp(0.3, 0.17, M.clamp((far - 0.15) / 0.25, 0, 1)); L[go].p0.copy(L[go].p); L[go].q0.copy(L[go].q); }
       }
       for (i = 0; i < 2; i++) {
@@ -1184,6 +1201,7 @@
     if (this.sink) drop -= this.sink; if (this.sway) { hx += AXL.x * this.sway * free; hz += AXL.z * this.sway * free; }   // a weight coming down on a leg, and moving over it (kettle.js)
     if (this._fl > 0) { var px = this._jx.x * 0.16 * free, pz = this._jz.x * 0.16 * free; hx += AXL.x * px + AXF.x * pz; hz += AXL.z * px + AXF.z * pz; }   // (knocked: the hips go with the chest, over feet that stay)
     if (this._hipX || this._hipRoll) { hx += AXL.x * this._hipX; hz += AXL.z * this._hipX; drop -= this._hipDrop; }   // (standing at ease, above)
+    if (eas > 0.001) { hx -= AXL.x * 0.035 * eas; hz -= AXL.z * 0.035 * eas; drop -= 0.008 * eas; }   // (soft knees, the weight mostly on the back leg)
     drop *= free; drop = Math.max(-0.45, drop);
     if (iw < 0.999) { drop *= iw; hx *= iw; hz *= iw; for (i = 0; i < 2; i++) { s = FS[i]; _ft[s].lerpVectors(_f0[s], _ft[s], iw); _fdq.copy(_f0q[s]).slerp(_fq[s], iw); _fq[s].copy(_fdq); } changed = true; }
     if (!kd) kd = this._ikd = { l: new T.Vector3(), r: new T.Vector3(), p: new T.Vector3(), ql: new T.Quaternion(), qr: new T.Quaternion() };

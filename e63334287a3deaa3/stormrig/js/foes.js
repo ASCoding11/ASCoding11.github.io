@@ -144,9 +144,11 @@
       var y0 = a.root.rotation.y; a.root.position.lerpVectors(this.pp, this.pos, al); a.root.rotation.y = M.dampAngle(a.root.rotation.y, this.yaw, 24, dt); if (this.upT > 0) a.root.rotation.y = this.yaw; var mv = this.speed > .25 ? Math.atan2(this.vel.x, this.vel.z) : this.yaw; this.crouch = M.damp(this.crouch, this.low ? 1 : this.hatch && this.armed > .3 ? .3 : 0, 7, dt);
       // (he leans into a turn, forward as he sets off and back on his heels as he pulls up)
       var way = M.wrap(mv - a.root.rotation.y); if (dt > 0) this.turn = M.damp(this.turn || 0, M.clamp(M.wrap(a.root.rotation.y - y0) / dt, -5, 5), 12, dt);
-      // (a lampman who has fired and stays where he is comes up out of the ready crouch; the next time he aims he is back in it at once)
+      // (a man who has fired his gun and stays where he is comes up out of the ready crouch and stands easy; the next time he aims he is
+      // back in it at once. Not where the crouch is meant: low cover, a hatch, a rope)
       var ready = this.armed > .3 ? 1 : 0, aiming = this.aimT > 0 || this.burst > 0;
-      if (this.kind === 'lampman') { if (this.aimT > 0) this.fired = false; this.ease = aiming ? 0 : M.approach(this.ease || 0, this.fired && !this.level && !(this.speed > .25) ? 1 : 0, 1.4, dt); ready *= 1 - M.smooth(this.ease); }
+      if (this.aimT > 0) this.fired = false; var waits = this.fired && !this.low && !(this.spot && this.spot.low) && !this.hatch && !this.line && !(this.speed > .25);
+      this.ease = aiming ? 0 : M.approach(this.ease || 0, waits ? 1 : 0, 1.4, dt); a.easy = M.smooth(this.ease); ready *= 1 - a.easy;
       a.drive({ speed: this.speed || 0, dir: way, strafe: this.strafe ? 1 : 0, ready: ready, stealth: this.crouch, sprint: this.speed > 4 ? 1 : 0, turnRate: this.turn, accel: (this.gain || 0) * Math.cos(way) });
       if (this.ranged) { a.setUpper(this.aimT > 0 || this.burst > 0 || this.level ? 'aimRifle' : this.speed > 3.4 ? 'sprintRifle' : this.armed > .3 || this.wn === 'lance' ? 'holdRifle' : 'holdRifle', .22); } a.setAim(M.clamp(this.aimP, -.95, 1.0), M.clamp(this.aimYaw + M.wrap(this.yaw - a.root.rotation.y), -1.1, 1.1));   // (against the turn that is drawn, not the step's)
       if (this.hatch) this.hatch.draw(al, dt);
