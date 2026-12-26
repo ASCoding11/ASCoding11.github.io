@@ -22,6 +22,27 @@ his height, from the middle of the skull: head and hair outside that ellipsoid a
 and `oneMesh` (`extra` is welded into his own mesh, so there is no second draw call and no `rig.extra`). **Always keep the game's old people as the fallback**: ask
 `RealPeople.ready` first, and don't wait for the files for ever (Pitchside gives them 12 seconds).
 
+**The faces are alive** (`RP.face` in `people.js`; Arjun, 26 December 2026: they "look more like uncanny valley"). What made
+them look like waxworks was, in this order: a face that never moved, a photographed eye staring wide, skin with one dull
+shine, and a jagged cut at the neck. So now:
+- *It moves.* Each head file carries five moves from the avatar's own face shapes (`_MOVE0` to `_MOVE3`: blink, jaw, smile,
+  brow, and effort in the spare numbers). `face.life()` drives them: blinks, eyes that dart about, lids that follow the eyes,
+  and breathing through the mouth when running hard. It needs no call: it runs just before each draw, off beyond level 1.
+  `rig.look(point or null)` makes him look at something, `rig.mood({ smile, brow, jaw, effort } or null)` sets a feeling.
+  It has its own random numbers, so a game's own (and its tests) are not shifted.
+- *The eye is drawn*, not photographed: iris in the avatar's colour, wet front, a glint, the shade of the lid. It is worked
+  out from the front of the ball, so the few flat pieces of a far head still show an eye.
+- *Skin* lets light past the edge of a shadow, has pores and two layers of shine; *hair* shines in bands across its strands, and
+  short hair gets six thin shells over the scalp (`shells()`, level 0 only) so its outline is hair and not a helmet.
+- *The neck*: a head is moved until its joint is where the body has it (`rise()`: use the joint, not `neckY`, which depends on
+  where a body was cut), both sides run into one skin colour, and the cut edge goes on down inside the collar (`skirt()`),
+  or one could look in from behind.
+**A game with its own material** takes the pieces it needs from `RP.face`: `vpars`, `vmain`, `vend` (vertex; needs `aMat`, and
+`moves(geometry)` for the attributes), `fpars` (`rpEyeball()`, `rpMouth()`, `rpPores()`), `direct` and `wet` (light, for a standard
+material), `uniforms(head)` and `life(uniforms, seed)`. Frontline uses all of them, Dark Splash the moves, eyes and neck (it
+writes colours straight to the screen, so the eye is converted), Hunger Trials the eyes. The heads now have the inside of a
+mouth in them: a material that leaves out `rpMouth` shows it as skin.
+
 **Parts on a game's own bones** (Hunger Trials, `hemlock/js/real.js`): a game with its own skeleton, hit shapes and gear
 cut from its body's triangles doesn't use `human()`. It loads the files with `RealPeople.load()`, retargets the vertices
 onto its bind pose and keeps its own colours, using the pictures for shading only. `people.js` works without
@@ -61,7 +82,7 @@ each), look at the `zones.jpg` it leaves, add the name to `OWN` or `HEADS` in `p
 `CREDITS.md` and `.githooks/allowed-models.txt`. A body that takes a kit needs its garments told apart (`zone`), and its own
 measurements in `uBox`, `uBox2` and `uTop`.
 
-**Weight.** A body is about 160 KB and a head 60 to 200 KB (half that with `small`). Close up a person is about 5,000 to 9,000
-triangles, far off under 1,500. Pitchside loads one body and 15 heads: 1.5 MB on computers, about half on phones.
-Fastbreak loads one body and 13 heads: 1.1 MB on computers, 0.8 MB on phones. Blitzline loads one body and
-10 heads: 1.1 MB. WWII: Frontline loads one body and 4 heads. Golf Tour loads one body and one head: about 0.3 MB, half on phones. Dark Splash loads one body and 8 heads. Hunger Trials loads three bodies and eight heads: about 2.6 MB on computers, 1.5 MB on phones.
+**Weight.** A body is about 160 KB and a head 100 to 280 KB (60 to 125 with `small`). Close up a person is about 9,000 to 10,500
+triangles (some 3,500 of them the shells of short hair), at a middle distance about 4,000, far off under 1,500. Pitchside loads one body and 15 heads: 2.5 MB on computers, about half on phones.
+Fastbreak loads one body and 13 heads: 2.0 MB on computers, 1.0 MB on phones. Blitzline loads one body and
+10 heads: 0.9 MB. WWII: Frontline loads one body and 4 heads. Golf Tour loads one body and one head: about 0.3 MB, half on phones. Dark Splash loads one body and 8 heads. Hunger Trials loads three bodies and eight heads: about 2.9 MB on computers, 1.8 MB on phones.

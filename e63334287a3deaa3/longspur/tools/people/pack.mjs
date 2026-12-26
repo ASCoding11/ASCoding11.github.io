@@ -24,7 +24,7 @@ for (const which of ['body', 'head']) for (const small of ['', '_s']) {     // _
   };
   const meshes = [], nodes = [], info = []; let used = {};
   for (const m of man.meshes) {
-    const n = m.n, pos = at(m.at.pos, n * 3, Float32Array), nrm = at(m.at.nrm, n * 3, Float32Array), uv = at(m.at.uv, n * 2, Float32Array), mat = at(m.at.mat, n * 4, Float32Array), jnt = at(m.at.jnt, n * 4, Uint32Array), wgt = at(m.at.wgt, n * 4, Float32Array), idx = at(m.at.idx, m.tris * 3, Uint32Array);
+    const n = m.n, pos = at(m.at.pos, n * 3, Float32Array), nrm = at(m.at.nrm, n * 3, Float32Array), uv = at(m.at.uv, n * 2, Float32Array), mat = at(m.at.mat, n * 4, Float32Array), jnt = at(m.at.jnt, n * 4, Uint32Array), wgt = at(m.at.wgt, n * 4, Float32Array), idx = at(m.at.idx, m.tris * 3, Uint32Array), mv = m.at.mv == null ? null : at(m.at.mv, n * 16, Float32Array);
     const lists = [idx];
     if (MAIN[m.name]) {
       // simplify on position, normal and texture position together, so seams and lapels hold
@@ -33,11 +33,12 @@ for (const which of ['body', 'head']) for (const small of ['', '_s']) {     // _
     }
     const [remap, uniq] = E.reorderMesh(lists[0], true, true); let next = uniq;
     for (let k = 1; k < lists.length; k++) { const l = lists[k]; for (let i = 0; i < l.length; i++) { if (remap[l[i]] === 0xffffffff) remap[l[i]] = next++; l[i] = remap[l[i]]; } }
-    const N = next, P = new Float32Array(N * 3), Q = new Float32Array(N * 4), U = new Uint16Array(N * 2), M = new Uint8Array(N * 4), J = new Uint8Array(N * 4), W = new Uint8Array(N * 4); let lo = [9, 9, 9], hi = [-9, -9, -9];
+    const N = next, P = new Float32Array(N * 3), Q = new Float32Array(N * 4), U = new Uint16Array(N * 2), M = new Uint8Array(N * 4), J = new Uint8Array(N * 4), W = new Uint8Array(N * 4), MV = mv ? [0, 1, 2, 3].map(() => new Int8Array(N * 4)) : []; let lo = [9, 9, 9], hi = [-9, -9, -9];
     for (let i = 0; i < n; i++) {
       const r = remap[i]; if (r === 0xffffffff) continue;
       for (let c = 0; c < 3; c++) { P[r * 3 + c] = pos[i * 3 + c]; Q[r * 4 + c] = nrm[i * 3 + c]; lo[c] = Math.min(lo[c], pos[i * 3 + c]); hi[c] = Math.max(hi[c], pos[i * 3 + c]); }
       for (let c = 0; c < 2; c++) U[r * 2 + c] = Math.round(Math.min(1, Math.max(0, uv[i * 2 + c])) * 65535);
+      MV.forEach((a, k) => { for (let c = 0; c < 4; c++) a[r * 4 + c] = Math.round(mv[(i * 4 + k) * 4 + c] * 127); });
       let s = 0, big = 0; for (let c = 0; c < 4; c++) { M[r * 4 + c] = Math.round(mat[i * 4 + c] * 255); J[r * 4 + c] = jnt[i * 4 + c]; W[r * 4 + c] = Math.round(wgt[i * 4 + c] * 255); s += W[r * 4 + c]; if (W[r * 4 + c] > W[r * 4 + big]) big = c; } W[r * 4 + big] += 255 - s;
     }
     const A = (bv, ct, type, count, extra) => { acc.push(Object.assign({ bufferView: bv, componentType: ct, count, type }, extra)); return acc.length - 1; };
@@ -48,6 +49,7 @@ for (const which of ['body', 'head']) for (const small of ['', '_s']) {     // _
       JOINTS_0: A(view(J, N, 4, 'ATTRIBUTES', null, 34962), 5121, 'VEC4', N), WEIGHTS_0: A(view(W, N, 4, 'ATTRIBUTES', null, 34962), 5121, 'VEC4', N, { normalized: true }),
       _MAT: A(view(M, N, 4, 'ATTRIBUTES', null, 34962), 5121, 'VEC4', N, { normalized: true })
     };
+    MV.forEach((a, k) => { at2['_MOVE' + k] = A(view(u8(a), N, 4, 'ATTRIBUTES', null, 34962), 5120, 'VEC4', N, { normalized: true }); });      // the face's moves: blink, jaw, smile, brow; the fourth numbers of the first three are `effort`
     lists.forEach((l, k) => { const I = new Uint16Array(l), mi = MATS[m.name] || 0; used[mi] = 1; meshes.push({ name: k ? 'LOD' + k : m.name, primitives: [{ attributes: at2, indices: A(view(u8(I), I.length, 2, 'TRIANGLES', null, 34963), 5123, 'SCALAR', I.length), material: mi }] }); info.push(meshes.at(-1).name + ' ' + l.length / 3); });
   }
   const ibm = new Float32Array(NJ * 16); man.joints.forEach((j, i) => ibm.set(j.ibm, i * 16)); const bv0 = push(ibm); views.push({ buffer: 0, byteOffset: bv0, byteLength: ibm.byteLength }); acc.push({ bufferView: views.length - 1, componentType: 5126, count: NJ, type: 'MAT4' }); const ibmA = acc.length - 1;

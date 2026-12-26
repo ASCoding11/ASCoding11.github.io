@@ -82,4 +82,8 @@ CAST = {
     'crop': {'src': 'Professions/Sports_Male_04', 'only': 'head'}, 'afro': {'src': 'Adults/Male_Adult_04', 'only': 'head'}, 'blond': {'src': 'Adults/Male_Adult_16', 'only': 'head'},
     'buzz': {'src': 'Adults/Male_Adult_11', 'only': 'head'}, 'fringe': {'src': 'Adults/Male_Adult_10', 'only': 'head'}, 'sleek': {'src': 'Professions/Business_Male_02', 'only': 'head'},
     'short': {'src': 'Professions/Police_Male_06', 'only': 'head'}, 'goatee': {'src': 'Professions/Police_Male_07', 'only': 'head'}, 'quiff': {'src': 'Adults/Male_Adult_20', 'only': 'head'}, 'waves': {'src': 'Adults/Male_Adult_06', 'only': 'head'},
+    # the heads of Longspur's people that the other games borrow, built again with a face that moves (Longspur keeps its own files)
+    'vest': {'src': 'Professions/Business_Male_04', 'only': 'head'}, 'suit': {'src': 'Professions/Business_Male_05', 'only': 'head'}, 'shirt': {'src': 'Professions/Business_Male_06', 'only': 'head'},
+    'wool': {'src': 'Adults/Male_Adult_07', 'only': 'head'}, 'rolled': {'src': 'Adults/Male_Adult_08', 'only': 'head'}, 'h_curly': {'src': 'Adults/Male_Adult_12', 'only': 'head'}, 'h_dark': {'src': 'Professions/Medical_Male_01', 'only': 'head'},
+    'coatf': {'src': 'Adults/Female_Adult_09', 'only': 'head'}, 'knit': {'src': 'Adults/Female_Adult_02', 'only': 'head'}, 'sheriff': {'src': 'Adults/Female_Adult_04', 'only': 'head'}, 'leatherf': {'src': 'Adults/Female_Adult_07', 'only': 'head'},
 }

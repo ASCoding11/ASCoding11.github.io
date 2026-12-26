@@ -775,6 +775,9 @@ fit and the fallback**. The cloth is the kit's own camouflage laid on by where a
 before, give or take one for a face. The far copy uses the avatar's middle size and the shadow its smallest, drawn in by 1.6 cm so
 the kit keeps its own shadow. The files come before the figures are built (`main.js` waits up to 25 s); if they don't,
 `MO.real.on` stays false and everybody is made in code as before. `?coded` shows that. Small pictures on Low.
+A face that shows is alive (`RP.face` in the kit: blinks, moving eyes, skin and eyes drawn as in the other games), brought to
+this skull's size in `R.face`; two men with the same head share one material, so they blink together. The glow every figure
+gives off at night (`uFig`, `tex.js`) is mostly taken off a face again (`fend`), or pale skin shone orange beside dark cloth.
 
 **Files** (plain scripts on one `window.MO` namespace, loaded in this order by `index.html`): `js/title.js` (the
 loading screen and the title menu, first of all: see Hurt, the HUD and the menus), `js/core.js` (maths, seeded

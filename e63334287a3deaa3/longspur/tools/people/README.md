@@ -38,7 +38,14 @@ in a cast are only for it: `bw` (how strongly the second dye takes, point by poi
   bandanas are fitted to (`eyes`, `skull`) and the skin colours the game matches hands and collars to (`tone`, `throat`).
 - `pack.mjs`: writes the `.glb` files: the main mesh, two lower-detail copies that share its vertices (`LOD1`, `LOD2`:
   42% and 15% of the triangles), the `Collar` or the `Hair`, in small vertex formats with meshopt compression.
-- `fbx.py`: reads the avatars' binary FBX files (unchanged from Agent 00X's).
+- `fbx.py`: reads the avatars' binary FBX files (Agent 00X's, and `shapes()`, which reads the face shapes in `<name>_facial.fbx`).
+
+A head built since 26 December 2026 also has a face that moves: `people.py` (`SHAPES`, `moves()`) adds up some of the avatar's
+face shapes into a blink, an open jaw, a smile, a raised brow and effort, and `pack.mjs` writes them as `_MOVE0` to `_MOVE3`.
+The manifest gains `moves` (metres for a full one of each), `ball` (the middle of each eye) and `iris` (its colour). The
+head's picture is 1024 across (512 in `_s`), some of the light baked into the photograph is evened out, and the inside of the
+mouth is kept (`'shut': 1` in a cast leaves it out). Longspur's own heads in `../../assets/people/` were built before that and
+have none of it: its game would need `../../../peoplekit/people.js`'s `RP.face` first, so don't rebuild them on their own.
 
 ## Adding a person
 
