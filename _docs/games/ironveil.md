@@ -1333,7 +1333,11 @@ takes its numbers from a stream of its own, or takes the same count on every qua
 made by `mound` in `props.js`: a tube along the hedge, pushed in and out by noise along it and round it, with a top
 that rises and falls and ends that round off. The leafy body is shaded like the trees' leaf masses, its leaf cards
 sit on its surface (the lowest hang over the top of the bank), and brambles and weeds grow over the bank's upper
-side. Until then a hedgerow was a flat-sided box of leaves on a box of grass, with leaf cards scattered over it, so
+side. The bank spreads at its foot and runs into the field, and its lower sides are overgrown with tufts of long
+grass that hang away from the hedge. They are planted by `grass()` in `level.js` (from `b.banks`, which `PR.hedge`
+fills), in the same mesh as the field's grass and on numbers of their own, on each side somebody can stand on;
+under snow there are fewer and they are straw. (For a while the bank curved back under itself and had nothing on
+its lower side, so it lay along every hedge like a smooth dark roll.) Before the hedgerows were made this way, a hedgerow was a flat-sided box of leaves on a box of grass, with leaf cards scattered over it, so
 it read as a wall. The bushes in The Radio Mast's woods (`PR.bush`) are a cluster of leaf masses with leaf cards
 over them instead of one smooth dark ball. Leaves (`leaves` and `hedge` in `tex.js`) are matte and reflect half as
 much sky (the `env` setting on a material preset), since a crown or a bush is thousands of leaves at every angle
