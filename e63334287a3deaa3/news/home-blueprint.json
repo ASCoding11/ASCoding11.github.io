@@ -1,0 +1,18 @@
+{
+  "kind": "feature",
+  "theme": true,
+  "title": "Home page: the blueprint look",
+  "cover": "New home page",
+  "items": [
+    "The home page now looks like an engineer's drawing sheet, with the live wind tunnel as its main figure.",
+    "Pick Dark in the theme switch for a real blueprint: white lines on deep blue.",
+    "Games are still one tap away at the top."
+  ],
+  "es": {
+    "Home page: the blueprint look": "Página de inicio: el estilo de plano",
+    "New home page": "Nueva página de inicio",
+    "The home page now looks like an engineer's drawing sheet, with the live wind tunnel as its main figure.": "La página de inicio ahora parece la hoja de dibujo de un ingeniero, con el túnel de viento en vivo como figura principal.",
+    "Pick Dark in the theme switch for a real blueprint: white lines on deep blue.": "Elige Oscuro en el selector de tema para ver un plano de verdad: líneas blancas sobre azul profundo.",
+    "Games are still one tap away at the top.": "Los juegos siguen a un toque, arriba del todo."
+  }
+}

@@ -104,48 +104,74 @@
 <!-- AdSense site verification only: this tag proves ownership but loads no ads. Ads run only on the game pages. -->
 <meta name="google-site-verification" content="4qEsPr1dvvXcuAFGUawFU5YLBi94Nlymvn6gua0l2RY" />
 <meta name="google-adsense-account" content="ca-pub-1712937102765568">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&display=swap">
 <style>
-/* ---------- Home page look (wind tunnel redesign) ----------
-   Everything here is scoped to the home page's own elements. While the home page is showing (its .hero is in the
-   page) the colours below replace site.css's; once the Back Room opens here (reveal() swaps out the header and the
-   section), .hero is gone, so :has() stops matching and the Back Room looks exactly as before.
-   The home page is dark unless Light is picked in the theme switch (Auto is dark here, whatever the device says).
-   Accents: UChicago maroon and Princeton orange, used in equal measure; everything else is black, grey and white.
-   Motion vocabulary: 160 ms for hovers, 500 to 700 ms ease-out for entrances; one signature piece (the wind tunnel
-   behind the hero, script at the bottom). */
+/* ---------- Home page look: "Blueprint" ----------
+   The page is an engineer's drawing sheet and the live wind tunnel is the figure drawn on it. Auto and Light give
+   the light sheet (Prussian-blue ink on cool drafting white, over a faint grid); Dark gives a true blueprint (pale
+   lines on Prussian blue). Auto does not follow the device here.
+   Everything is scoped to the home page's own elements, or prefixed with :root:has(.hero) / body:has(.hero): once the
+   Back Room opens here (reveal() swaps out the header and the section), .hero is gone, :has() stops matching and the
+   Back Room looks exactly as before.
+   The system: one type family for lettering (Barlow Condensed: the name, headings, labels, buttons), IBM Plex Sans
+   for reading; corners square (3px on free-standing buttons); 1px ink lines for the frames that matter and grid-line
+   colour for the rest; no shadows; no gradients except the grid, the tick rulers and the hatch on a loading game.
+   Orange is used the way a red pencil is: a few small marks (the smoke also runs to a dark red where the air slows).
+   Motion: nothing fades or slides in. The wind tunnel is the only thing that moves (script at the bottom). */
+
+/* Stand-ins for the moment before Barlow Condensed arrives: Arial, shrunk to take about the same room (measured:
+   Barlow Condensed is 72 to 77% as wide as Arial for this page's words), with the line's height kept. */
+@font-face{font-family:"Barlow Condensed Fallback";font-weight:500;src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("Roboto"),local("Roboto-Regular");size-adjust:77%;ascent-override:130%;descent-override:26%;line-gap-override:0%;unicode-range:U+0-FF,U+131,U+152-153,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Barlow Condensed Fallback";font-weight:600 700;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Roboto Bold"),local("Roboto-Bold");size-adjust:72.5%;ascent-override:138%;descent-override:27.6%;line-gap-override:0%;unicode-range:U+0-FF,U+131,U+152-153,U+2000-206F,U+20AC,U+2122,U+2212}
+
 :root:has(.hero){
-  color-scheme:dark;
-  --ground:#08090B; --panel:#0F1114; --panel-2:#16191D; --ink:#F1F2F4; --ink-2:#A2A8B0; --ink-3:#787E86; --line:#22262C;
-  --maroon:#800000; --orange:#E77500; --red:#E0353D; --orange-hi:#F58025;
-  --accent:#F58025; --accent-ink:#0B0C0E; --head:"Inter Tight","Inter Tight Fallback",var(--body);
-  --wind:#C4CAD3; --wind-slow:#D2242D; --wind-fast:#F58025; --wind-a:.66; --wind-w:1.15;   /* the smoke lines (read by the script) */
-  --shape:#E9EBEE;                      /* the three shapes: one solid colour */
-  --ease:cubic-bezier(.2,.7,.2,1);
+  color-scheme:light;
+  --ground:#F3F6F9; --panel:#FFFFFF; --panel-2:#E8EDF3;          /* the sheet, a surface on it, a second surface */
+  --ink:#10294A; --ink-2:#44597A; --ink-3:#64779A;               /* Prussian blue; secondary (body-size text); quiet (marks only: 4.2:1 on the sheet) */
+  --line:#D6DEE8; --line-2:#BCC8D8;                              /* grid lines: fine, and every fifth */
+  --orange:#E06A00;                                              /* the red pencil: fast air and the few marks */
+  --go:#10294A; --go-ink:#FFFFFF;                                /* the primary button (white on the orange is only 3.4:1, so the button is ink) */
+  --inv:#10294A; --inv-ink:#EAF1FA; --inv-2:#B4C6DE; --inv-line:#3A64A3;   /* the one inverted block (Experiments) */
+  --focus:#C75B00;                                               /* keyboard ring: 3.4:1 or better on the sheet, both surfaces and the ink */
+  --accent:#B45309; --accent-ink:#FFFFFF;                        /* site.css and theme.js use these (focus ring, the ticked menu row) */
+  --head:"Barlow Condensed","Barlow Condensed Fallback","Arial Narrow","Roboto Condensed",sans-serif-condensed,var(--body);
+  --wind:#5A6F90; --wind-slow:#A3121B; --wind-fast:#E06A00; --wind-a:.7; --wind-w:1.1;   /* the smoke lines (read by the script) */
+  --shape:#10294A;                      /* the three shapes: one solid colour */
+  /* the drafting grid: a fine line every 16px and a heavier one every 80px, as four tiled one-line gradients */
+  --grid:linear-gradient(90deg,var(--line-2) 1px,transparent 1px),linear-gradient(180deg,var(--line-2) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px),linear-gradient(180deg,var(--line) 1px,transparent 1px);
+  --grid-size:80px 80px,80px 80px,16px 16px,16px 16px;
   --top-h:70px;                         /* the top bar's height; the script keeps it exact */
-  --theme-auto:dark;                    /* Auto is dark here: the theme switch's menu (theme.js) says so */
+  --theme-auto:light;                   /* Auto is light here: the theme switch's menu (theme.js) says so */
   overflow-x:clip;                      /* the wind tunnel is 100vw wide; never let a scrollbar's width add a sideways scroll */
 }
-:root[data-theme="light"]:has(.hero){
-  color-scheme:light;
-  --ground:#F4F4F1; --panel:#FFFFFF; --panel-2:#ECECE8; --ink:#101214; --ink-2:#565B62; --ink-3:#6A6F76; --line:#DEDED9;
-  --red:#A3121B; --orange-hi:#D96C00;
-  --accent:#B45309; --accent-ink:#FFFFFF;
-  --wind:#60666F; --wind-slow:#8E0B12; --wind-fast:#E77500; --wind-a:.62; --wind-w:1.1;
-  --shape:#15171A;
+/* Dark: the blueprint. A second set of tokens, not a second design. */
+:root[data-theme="dark"]:has(.hero){
+  color-scheme:dark;
+  --ground:#10294A; --panel:#173560; --panel-2:#1D3F70;
+  --ink:#EAF1FA; --ink-2:#B4C6DE; --ink-3:#8FA6C6;
+  --line:#24457A; --line-2:#315A99;
+  --orange:#FF9A3D;
+  --go:#FFFFFF; --go-ink:#10294A;
+  --inv:#1D3F70; --inv-ink:#EAF1FA; --inv-2:#B4C6DE; --inv-line:#4A78BC;
+  --focus:#FF9A3D;
+  --accent:#FF9A3D; --accent-ink:#10294A;
+  --wind:#C9D8EE; --wind-slow:#FF6B6B; --wind-fast:#FF9A3D; --wind-a:.7; --wind-w:1.15;
+  --shape:#EAF1FA;
 }
 @media (max-width:1100px){:root:has(.hero){--top-h:117px}}
 @media (max-width:1100px) and (max-height:500px){:root:has(.hero){--top-h:95px}}
-body:has(.hero){background:var(--ground);-webkit-font-smoothing:antialiased}
+body:has(.hero){background-color:var(--ground);background-image:var(--grid);background-size:var(--grid-size);-webkit-font-smoothing:antialiased}
 body:has(.hero) .wrap{max-width:1180px}
-body:has(.hero) .topbar{border-bottom:1px solid transparent;padding:16px 0}
-body:has(.hero) .wordmark{font:600 20px/1 var(--head);letter-spacing:-.02em;text-transform:none;display:inline-flex;align-items:center;gap:10px}
-body:has(.hero) .wordmark::before{content:"";flex:none;width:36px;height:28px;margin:-4px 0;background:url(logo/as-logo-dark-mode.svg) center/contain no-repeat}   /* the logo, hanging over the line so the bar keeps its height (pages.css does the same on the other pages) */
-:root[data-theme="light"] body:has(.hero) .wordmark::before{background-image:url(logo/as-logo-light-mode.svg)}
+
+/* ---------- top bar: the name, plain links, and a 1px ink rule under it ---------- */
+body:has(.hero) .topbar{border-bottom:1px solid var(--ink);padding:16px 0}
+body:has(.hero) .wordmark{font:700 24px/1 var(--head);letter-spacing:.01em;text-transform:none;display:inline-flex;align-items:center;gap:10px}
+body:has(.hero) .wordmark::before{content:"";flex:none;width:36px;height:28px;margin:-4px 0;background:url(logo/as-logo-light-mode.svg) center/contain no-repeat}   /* the logo, hanging over the line so the bar keeps its height (pages.css does the same on the other pages) */
+:root[data-theme="dark"] body:has(.hero) .wordmark::before{background-image:url(logo/as-logo-dark-mode.svg)}
 body:has(.hero) .nav{gap:2px}
-body:has(.hero) .nav a{font:500 14px/1 var(--body);text-transform:none;letter-spacing:0;color:var(--ink-2);border:0;border-radius:8px;padding:10px 12px;transition:color .16s,background-color .16s}
-@media (hover:hover) and (pointer:fine){body:has(.hero) .nav a:hover{color:var(--ink);background:var(--panel-2)}}
-body:has(.hero) .nav a[aria-current="page"]{color:var(--ink);background:transparent;box-shadow:inset 0 -2px 0 var(--ink);border-radius:0}
+body:has(.hero) .nav a{font:500 14px/1 var(--body);text-transform:none;letter-spacing:0;color:var(--ink-2);border:0;border-bottom:2px solid transparent;border-radius:0;padding:10px 12px 8px;transition:color .16s}
+@media (hover:hover) and (pointer:fine){body:has(.hero) .nav a:hover{color:var(--ink)}}
+body:has(.hero) .nav a[aria-current="page"]{color:var(--ink);background:transparent;border-bottom-color:var(--ink)}   /* the current page: a 2px ink underline (every link keeps room for one, so nothing moves) */
 /* too narrow for one row: the name, Sign in and the theme button on top, the links under them (as in pages.css) */
 @media (max-width:1100px){
   body:has(.hero) .topbar .nav{order:2;flex-basis:100%;margin-left:-12px}
@@ -153,213 +179,246 @@ body:has(.hero) .nav a[aria-current="page"]{color:var(--ink);background:transpar
   body:has(.hero) .topbar .nav + :is(#acct,[data-theme-switch]){margin-left:auto}
 }
 @media (max-width:1100px) and (max-height:500px){body:has(.hero) .topbar{padding:8px 0;row-gap:2px}}
-@media (max-width:740px){body:has(.hero) .nav{gap:0}body:has(.hero) .topbar .nav{margin-left:-6px}body:has(.hero) .nav a{padding:10px 6px;font-size:13.5px}}
-body:has(.hero) #acct button{font:500 14px/1.2 var(--body);text-transform:none;letter-spacing:0;border-radius:8px;color:var(--ink)}
-body:has(.hero) footer{border-top:1px solid var(--line);margin-top:64px;padding-top:22px}
+@media (max-width:740px){body:has(.hero) .nav{gap:0}body:has(.hero) .topbar .nav{margin-left:-6px}body:has(.hero) .nav a{padding:10px 6px 8px;font-size:13.5px}}
+/* Sign in (account.js) and the theme switch (theme.js): the same square, ink-lined look; their menus lose the shadow */
+body:has(.hero) #acct button{font:500 14px/1.2 var(--body);text-transform:none;letter-spacing:0;border-radius:3px;border-color:var(--ink-3);color:var(--ink)}
+body:has(.hero) .theme-sw .tsw-b{border-radius:3px;border-color:var(--ink-3);color:var(--ink)}
+body:has(.hero) #acct :is(.menu,.msg),body:has(.hero) .theme-sw .tsw-m{border-radius:3px;border-color:var(--ink);box-shadow:none}
+body:has(.hero) .theme-sw .tsw-m button{border-radius:0}
+/* footer: a strip like a title block's last row */
+body:has(.hero) footer{margin-top:56px;padding:12px 14px;border:1px solid var(--ink);background:var(--panel);font-size:13.5px;line-height:1.7;color:var(--ink-2)}
 @media (pointer:coarse){body:has(.hero) footer a{display:inline-block;padding:13px 2px}}   /* tall enough to tap (as in pages.css) */
 
-.hm-btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:12px 20px;border-radius:12px;font:600 15px/1 var(--body);text-decoration:none;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink);transition:background-color .16s,border-color .16s,transform .16s}
-@media (hover:hover) and (pointer:fine){.hm-btn:hover{border-color:var(--ink-3)}}
+/* ---------- buttons and text links ---------- */
+.hm-btn{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:12px 20px;border-radius:3px;font:600 19px/1 var(--head);letter-spacing:.02em;text-decoration:none;cursor:pointer;border:1px solid var(--ink);background:var(--panel);color:var(--ink);transition:background-color .16s}
+@media (hover:hover) and (pointer:fine){.hm-btn:hover{background:var(--panel-2)}}
 .hm-btn:active{transform:translateY(1px)}
-.hm-btn.go{background:var(--ink);border-color:var(--ink);color:var(--ground)}
-@media (hover:hover) and (pointer:fine){.hm-btn.go:hover{background:color-mix(in srgb,var(--ink) 86%,var(--ground))}}
-.hm-btn .arr{transition:transform .16s var(--ease)}@media (hover:hover) and (pointer:fine){.hm-btn:hover .arr{transform:translateX(3px)}}
-.hm-btn svg{width:17px;height:17px;flex:none}
-.hm-link{font:600 14px/1 var(--body);color:var(--ink);text-decoration:none;display:inline-flex;gap:6px;align-items:center;white-space:nowrap;border-bottom:1px solid var(--ink-3);padding-bottom:4px;transition:border-color .16s}
-@media (hover:hover) and (pointer:fine){.hm-link:hover{border-color:var(--ink)}}
+.hm-btn.go{background:var(--go);border-color:var(--go);color:var(--go-ink)}
+@media (hover:hover) and (pointer:fine){.hm-btn.go:hover{background:var(--go);background:color-mix(in srgb,var(--go) 84%,var(--panel))}}
+.hm-btn svg{width:16px;height:16px;flex:none}
+.hm-link{font:600 17px/1 var(--head);letter-spacing:.02em;color:var(--ink);text-decoration:none;display:inline-flex;gap:6px;align-items:center;white-space:nowrap;border-bottom:1px solid var(--ink);padding-bottom:4px;transition:color .16s}
+@media (hover:hover) and (pointer:fine){.hm-link:hover{color:var(--ink-2)}}
 /* touch: the logo and these links are one line tall, so their tap area reaches past them (nothing moves) */
-@media (pointer:coarse){.hm-link,.wordmark{position:relative}.hm-link::after,.wordmark::after{content:"";position:absolute;inset:-12px -6px}}
-:is(.hm-btn,.hm-link,.tabs button,.apps a,.bento a,.aero-ctl button):focus-visible{outline:2px solid var(--orange-hi);outline-offset:3px}
+@media (pointer:coarse){.hm-link,body:has(.hero) .wordmark{position:relative}.hm-link::after,body:has(.hero) .wordmark::after{content:"";position:absolute;inset:-14px -6px}}
+:is(.hm-btn,.hm-link,.apps a,.bento a,.sites-list a,.aero-ctl button):focus-visible{outline:2px solid var(--focus);outline-offset:3px}
 
-/* ---------- hero: the whole first screen ----------
-   The name, the line under it and the install row sit on top of the wind tunnel (.aero), which fills the hero from
-   edge to edge behind them. On narrow or tall screens the wind tunnel becomes a band under the text instead. */
+/* ---------- hero: the first screen ----------
+   Phones, narrow or tall screens (this block): the title block, then the row of games, then the wind tunnel as a
+   framed figure with its caption strip under it. Nothing overlaps the tunnel, so its script uses the band layout.
+   Computers (the media query further down): the tunnel fills the first screen behind the title block. */
 header.hero{position:relative;isolation:isolate;border-bottom:0;padding:0;display:flex;flex-direction:column;
   min-height:max(540px,calc(100vh - var(--top-h)));min-height:max(540px,calc(100svh - var(--top-h)))}
-.hero-copy{position:relative;z-index:2;width:fit-content;max-width:100%;margin-top:clamp(28px,7vh,72px);pointer-events:none}
-.hero-title{font:700 clamp(84px,min(15.4vw,31vh),218px)/.86 var(--head);letter-spacing:-.058em;margin:0 0 0 -.05em;text-transform:none;color:var(--ink);
-  display:flex;align-items:center;gap:.16em}
-/* The logo, beside the name (above it on narrow or tall screens): the white version on the dark page, the black one
-   when Light is picked; both are in logo/ (see logo/ in README.md). It's in the <h1>, sized in em, so it grows and
-   shrinks with the name, and aria-hidden, since the name beside it says the same. The name tops out at 218px so the
-   two together always fit the 1180px column. */
-.hero-logo{flex:none;display:block;height:.8em;aspect-ratio:1314/1009;background:url(logo/as-logo-dark-mode.svg) center/contain no-repeat;
-  animation:hm-logo .9s cubic-bezier(.3,1.25,.45,1) .1s both}
-:root[data-theme="light"] .hero-logo{background-image:url(logo/as-logo-light-mode.svg)}
-@keyframes hm-logo{from{opacity:0;transform:scale(.86) rotate(-5deg)}to{opacity:1;transform:none}}
-.hero-sub{font:500 clamp(21px,2.5vw,36px)/1.2 var(--head);letter-spacing:-.022em;color:var(--ink-3);margin:clamp(14px,2.2vh,26px) 0 0}
-.hero-sub b{font-weight:500;color:var(--ink)}
-.hero-app{position:relative;display:flex;align-items:center;gap:16px;margin-top:clamp(18px,3vh,32px);pointer-events:auto;width:fit-content;max-width:100%}
-#getapp{min-height:48px;flex:none}
-.hero-app p{margin:0;font-size:14.5px;line-height:1.4;color:var(--ink-2);max-width:19.8em}
+/* The title block: a bordered box whose cells are divided by 1px ink lines. Its three children (the name, the line
+   under it, the row of buttons with its note) must stay its direct children: the tunnel's script walks them. */
+.hero-copy{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr);margin-top:16px;border:1px solid var(--ink);background:var(--panel);pointer-events:none}
+@media (min-width:700px){.hero-copy{max-width:640px}}
+/* The name with the logo beside it. Barlow Condensed 700; "ASCoding" measures 3.384em (from the font's own advance
+   widths, no kerning), the logo is .72em tall and 1314/1009 as wide = .938em, the gap .14em: 4.462em in all.
+   Room inside the cell on a phone: 100vw - 32px (page margins) - 2px (borders) - 28px (padding) = 100vw - 62px.
+   With 15% to spare: font-size <= (100vw - 62px) / (4.462 x 1.15) = 19.49vw - 12.1px. The size below is 19.4vw - 13px:
+     320px wide: 49.1px -> 219px + 15% = 252px of 258px.   390px: 62.7px -> 280px + 15% = 322px of 328px.
+     430px: 70.4px -> 314px + 15% = 361px of 368px.        capped at 112px (from 645px wide): 500px + 15% = 575px of 583px or more.
+   The stand-in font is 3% wider, inside the margin. If the two ever don't fit (a font far wider than either), the
+   name drops under the logo instead of leaving the box (flex-wrap). 22vh keeps it sensible on a phone held sideways. */
+.hero-title{display:flex;flex-wrap:wrap;align-items:center;gap:.04em .14em;margin:0;padding:.1em 14px .22em;border-bottom:1px solid var(--ink);
+  font:700 clamp(40px,min(19.4vw - 13px,22vh),112px)/1 var(--head);letter-spacing:0;text-transform:none;color:var(--ink)}   /* in a 1em line the capitals sit .2em down and the baseline .1em up, so this padding leaves .3em above them and .32em under (the g hangs .2em and stays clear of the line) */
+/* The logo: the black "AS" on the light sheet, the white one on the blueprint; both are in logo/ (see README.md).
+   It's in the <h1>, sized in em, so it grows and shrinks with the name, and aria-hidden, since the name says the same. */
+.hero-logo{flex:none;display:block;height:.72em;margin-top:.1em;aspect-ratio:1314/1009;background:url(logo/as-logo-light-mode.svg) center/contain no-repeat}   /* the margin centres it on the capitals, not on the line */
+:root[data-theme="dark"] .hero-logo{background-image:url(logo/as-logo-dark-mode.svg)}
+.hero-sub{margin:0;padding:10px 14px;border-bottom:1px solid var(--ink);font:500 clamp(19px,5.2vw,24px)/1.2 var(--head);letter-spacing:.01em;color:var(--ink-2)}
+.hero-sub b{font-weight:600;color:var(--ink)}
+/* the two buttons fill their cells (side by side, a 1px ink line between); the note is the row under them */
+.hero-app{position:relative;display:flex;flex-wrap:wrap;pointer-events:auto}
+.hero-app > .hm-btn{flex:1 1 0;min-width:0;min-height:52px;justify-content:center;padding:12px 8px;border:0;border-radius:0}
+.hero-app > .hm-btn:focus-visible{outline:2px solid currentColor;outline-offset:-6px}   /* inside the cell, in the button's own ink */
+#getapp{border-left:1px solid var(--ink)}
+.hero-app p{flex:1 0 100%;margin:0;padding:10px 14px;border-top:1px solid var(--ink);font-size:14px;line-height:1.4;color:var(--ink-2)}
 .hero-app p b{color:var(--ink);font-weight:600}
 .hero-app .in-app{display:none}
-/* inside the installed app there is nothing to install */
+/* inside the installed app there is nothing to install (the Play button then fills the row) */
 @media (display-mode:standalone){#getapp,.hero-app .in-browser{display:none}.hero-app .in-app{display:inline}}
 .hero-app.is-app #getapp,.hero-app.is-app .in-browser{display:none}.hero-app.is-app .in-app{display:inline}
 .hero-app.got #getapp{display:none}   /* installed from this page (install.js) */
 /* how to install, for browsers that have no install prompt (install.js fills it in) */
-.app-tip{position:absolute;z-index:6;left:0;top:calc(100% + 12px);width:min(360px,calc(100vw - 32px));padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--panel-2);box-shadow:0 18px 44px rgba(0,0,0,.45);font-size:14.5px;line-height:1.45;color:var(--ink-2)}
-.app-tip b{display:block;color:var(--ink);font-weight:600;margin-bottom:4px}
-.app-tip button{margin-top:12px;min-height:36px;padding:7px 14px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 13.5px/1 var(--body);cursor:pointer}
-@media (hover:hover) and (pointer:fine){.app-tip button:hover{border-color:var(--ink-3)}}
+.app-tip{position:absolute;z-index:6;left:-1px;top:calc(100% + 10px);width:min(360px,calc(100vw - 32px));padding:14px 16px;border:1px solid var(--ink);background:var(--panel);font-size:14.5px;line-height:1.45;color:var(--ink-2)}
+.app-tip b{display:block;color:var(--ink);font:600 19px/1.2 var(--head);letter-spacing:.02em;margin-bottom:4px}
+.app-tip button{margin-top:12px;min-height:44px;padding:8px 16px;border-radius:3px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:600 17px/1 var(--head);letter-spacing:.02em;cursor:pointer}
+@media (hover:hover) and (pointer:fine){.app-tip button:hover{background:var(--panel-2)}}
 
-.aero{position:absolute;z-index:0;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;overflow:hidden;
+/* The row of games: a plain heading, then six plates. Each plate is a picture (8/5; the files are 560px wide, and a
+   plate is never wider than 220px on a phone or 187px on a computer) over a caption strip with the name and the type.
+   On a phone the row swipes sideways, bleeding to the screen's edges, with the next plate peeking in. */
+.hero-play{position:relative;z-index:1;margin-top:14px;box-sizing:border-box}
+.hp-head{margin:0;height:34px;font:600 20px/34px var(--head);letter-spacing:.02em;color:var(--ink);white-space:nowrap}
+.hp-row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin:-5px calc(50% - 50vw);padding:5px calc(50vw - 50%);scroll-padding:0 16px}   /* 5px above and below (taken back by the margin): a row that scrolls clips what sticks out of it, and a plate's keyboard ring does */
+.hp-row::-webkit-scrollbar{display:none}
+.hp-row a{position:relative;flex:0 0 min(42vw,220px);min-width:0;scroll-snap-align:start;display:block;border:1px solid var(--ink);background:var(--panel);color:var(--ink);text-decoration:none;transition:background-color .16s}
+@media (hover:hover) and (pointer:fine){.hp-row a:hover{background:var(--panel-2)}}
+.hp-row a:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.hp-row picture{position:relative;display:block;overflow:hidden;border-bottom:1px solid var(--ink);background:var(--panel-2)}
+.hp-row img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}
+.hp-row span{display:flex;flex-direction:column;justify-content:center;gap:1px;height:54px;padding:0 10px;overflow:hidden}
+.hp-row b{font:600 19px/22px var(--head);letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hp-row i{font:500 12.5px/16px var(--body);color:var(--ink-2);white-space:nowrap}
+/* a game that is opening: its picture dims under a diagonal hatch */
+.hp-row a[aria-busy] img{opacity:.4}
+.hp-row a[aria-busy] picture::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,var(--ink) 0 1px,transparent 1px 7px)}
+
+/* The wind tunnel as Fig. 1: its own patch of the sheet with the grid starting at its corner, tick marks along its
+   top and left edges (every 16px, longer every 80px, under the smoke and the shapes and never in the pointer's way),
+   and a 1px ink frame. The frame is an outline, not a border, so the box the script measures is the box it draws in. */
+.aero{position:relative;z-index:0;flex:1 1 auto;min-height:clamp(280px,46vh,480px);margin-top:14px;overflow:hidden;outline:1px solid var(--ink);outline-offset:-1px;
+  background-color:var(--ground);background-image:var(--grid);background-size:var(--grid-size)}
+.aero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
   background:
-    radial-gradient(52% 60% at 100% 0%,color-mix(in srgb,var(--orange) 11%,transparent),transparent 70%),
-    radial-gradient(46% 62% at 0% 100%,color-mix(in srgb,var(--maroon) 27%,transparent),transparent 72%)}
-.aero canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .9s ease-out}
+    linear-gradient(90deg,var(--ink) 1px,transparent 1px) 0 0/80px 11px repeat-x,
+    linear-gradient(90deg,var(--ink) 1px,transparent 1px) 0 0/16px 6px repeat-x,
+    linear-gradient(180deg,var(--ink) 1px,transparent 1px) 0 0/11px 80px repeat-y,
+    linear-gradient(180deg,var(--ink) 1px,transparent 1px) 0 0/6px 16px repeat-y}
+.aero canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .3s ease-out}
 .aero.on canvas{opacity:1}
 /* the three shapes: buttons, so they can be dragged, focused and moved with the arrow keys */
-.aero-shape{position:absolute;left:0;top:0;padding:0;border:0;background:none;color:inherit;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;will-change:transform;opacity:0;transition:opacity .6s ease-out}
+.aero-shape{position:absolute;left:0;top:0;padding:0;border:0;background:none;color:inherit;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;will-change:transform;opacity:0;transition:opacity .3s ease-out}
 .aero.on .aero-shape{opacity:1}
-.aero-shape svg{display:block;width:100%;height:100%;overflow:visible;pointer-events:none;transition:transform .2s var(--ease),filter .2s}
-@media (hover:hover) and (pointer:fine){.aero-shape:hover svg{filter:drop-shadow(0 0 14px color-mix(in srgb,var(--ink) 26%,transparent))}}
+.aero-shape svg{display:block;width:100%;height:100%;overflow:visible;pointer-events:none;transition:transform .16s ease-out}
 .aero-shape.drag{cursor:grabbing}
-.aero-shape.drag svg{transform:scale(1.04);filter:drop-shadow(0 10px 22px rgba(0,0,0,.55))}
-.aero-shape:focus-visible{outline:2px solid var(--orange-hi);outline-offset:6px;border-radius:8px}
+.aero-shape.drag svg{transform:scale(1.04)}
+.aero-shape:focus-visible{outline:2px solid var(--focus);outline-offset:6px}
 .aero-shape.ptr:focus-visible{outline:0}   /* picked up with the mouse or a finger: no keyboard ring */
 .aero-shape .s-body{fill:var(--shape)}
 
-.aero-bar{position:relative;z-index:1;margin-top:auto;padding:0 0 16px;display:flex;align-items:center;gap:12px;min-height:46px;font:500 12px/1.3 var(--mono);letter-spacing:.04em;color:var(--ink-3);text-transform:uppercase;pointer-events:none}
-.aero-bar > i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--orange-hi);box-shadow:0 0 0 4px color-mix(in srgb,var(--orange-hi) 18%,transparent)}
-.aero-bar.off > i{background:var(--ink-3);box-shadow:none}
-.aero-bar .s{display:none}
-.aero-ctl{margin-left:auto;display:flex;gap:6px;pointer-events:auto}
-.aero-ctl button{display:grid;place-items:center;width:32px;height:32px;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--panel);background:color-mix(in srgb,var(--ground) 70%,transparent);color:var(--ink-2);cursor:pointer;transition:color .16s,border-color .16s}
-@media (hover:hover) and (pointer:fine){.aero-ctl button:hover{color:var(--ink);border-color:var(--ink-3)}}
+/* The figure's caption strip, under the tunnel: "Fig. 1", a small lamp (orange while the wind runs), the caption,
+   and the two square buttons (put the shapes back, pause). */
+.aero-bar{position:relative;z-index:1;display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 5px 4px 12px;border:1px solid var(--ink);border-top:0;background:var(--panel);font:500 16px/1.15 var(--head);letter-spacing:.02em;color:var(--ink-2);pointer-events:none}
+.aero-bar .fig{flex:none;font-weight:600;color:var(--ink)}
+.aero-bar > i{flex:none;width:6px;height:6px;border-radius:50%;background:var(--orange)}
+.aero-bar.off > i{background:var(--ink-3)}
+.aero-bar > span{min-width:0}
+.aero-bar .l{display:none}
+.aero-ctl{margin-left:auto;flex:none;display:flex;gap:8px;pointer-events:auto}
+.aero-ctl button{position:relative;display:grid;place-items:center;width:34px;height:34px;padding:0;border:1px solid var(--ink);border-radius:0;background:var(--panel);color:var(--ink);cursor:pointer;transition:background-color .16s}
+@media (hover:hover) and (pointer:fine){.aero-ctl button:hover{background:var(--panel-2)}}
+@media (pointer:coarse){.aero-ctl button::after{content:"";position:absolute;inset:-6px -4px -6px -8px}.aero-ctl button:last-child::after{inset:-6px -8px -6px -4px}}   /* a 46 x 46px tap area round each 34px button; the two meet in the middle of the 8px gap and never overlap */
 .aero-ctl svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .aero-ctl [data-act="pause"] .i-play{display:none}
 .aero-ctl [data-act="pause"][aria-pressed="true"] .i-play{display:block}
 .aero-ctl [data-act="pause"][aria-pressed="true"] .i-pause{display:none}
 
-/* narrow or tall screens: the text first, then the wind tunnel as a band under it */
-@media (max-width:860px),(max-aspect-ratio:1/1){
-  .hero-copy{margin-top:clamp(18px,3.4vh,40px)}
-  .hero-title{font-size:clamp(56px,min(22.6vw,38vh),200px);display:block}
-  .hero-logo{height:.95em;margin:0 0 .12em .04em}
-  .hero-sub{font-size:clamp(19px,5.4vw,34px)}
-  .hero-app{flex-wrap:wrap;gap:10px}
-  .hero-app p{flex:1 0 100%}
-  .hero-app p{max-width:22.8em}
-  .aero{position:relative;top:auto;bottom:auto;left:auto;width:auto;flex:1 1 auto;min-height:clamp(300px,46vh,480px);margin:22px calc(50% - 50vw) 0}
-  .aero-bar{position:absolute;left:0;right:0;bottom:0;padding-bottom:10px}
-  .aero-bar .l{display:none}
-  .aero-bar .s{display:inline}
+/* Computers (wider than 860px and wider than tall): the tunnel fills the first screen behind the title block, from
+   the rule under the top bar down to its caption strip, edge to edge. The six plates sit in one row along the bottom.
+   The tunnel is out of the flow, so it is told where to stop: --play-h is the height of the games row
+   (heading + picture + 54px caption + 2px frame + 1px line + 18px under it), and the caption strip is 44px.
+   --name is the name's size; the title block is sized from it: 5.2 x the size + 42px, so the cell has 5.2em inside
+   for the 4.462em of logo and name (16% to spare), which makes it 500px (at 88px) to 624px (at 112px) wide. */
+@media (min-width:861px) and (min-aspect-ratio:1/1){
+  header.hero{--name:clamp(88px,min(8.4vw,15vh),112px);--hp-head:34px;
+    --play-h:calc((min(1180px,100vw - 32px) - 60px)/6*.625 + var(--hp-head) + 75px)}
+  .hero-copy{width:min(100%,calc(var(--name)*5.2 + 42px));max-width:none;margin:clamp(20px,4vh,40px) 0 20px;
+    background:var(--panel);background:color-mix(in srgb,var(--panel) 88%,transparent)}   /* nearly solid: a shape dragged behind it still shows faintly, so it can be found and picked up again */
+  .hero-title{font-size:var(--name);padding-left:20px;padding-right:20px}
+  .hero-sub{padding:12px 20px;font-size:24px}
+  .hero-app p{padding:12px 20px;font-size:14.5px}
+  .hero-play{order:1;margin-top:0;padding-bottom:18px}
+  .hp-head{height:var(--hp-head);line-height:var(--hp-head)}
+  .hp-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;overflow:visible;margin:0;padding:0}
+  .aero{position:absolute;top:0;bottom:calc(var(--play-h) + 44px);left:calc(50% - 50vw);width:100vw;min-height:0;margin:0;outline:0}
+  .aero::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--ink);pointer-events:none}   /* the rule under the top bar, drawn here so it runs edge to edge like the tunnel */
+  body:has(.hero) .topbar{border-bottom-color:transparent}
+  /* the caption strip keeps the page's margins; its ground and its two ink lines run edge to edge behind it */
+  .aero-bar{margin-top:auto;height:44px;min-height:0;padding:0;border:0;background:none}
+  .aero-bar::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);border:1px solid var(--ink);border-width:1px 0;background:var(--panel)}
+  .aero-bar .l{display:inline}.aero-bar .s{display:none}
 }
+@media (min-width:861px) and (min-aspect-ratio:1/1) and (max-height:640px){header.hero{--hp-head:0px}.hp-head{display:none}}   /* a short window: the row's heading makes way */
 
-/* the row of games along the bottom of the first screen; the wind tunnel stops above it (--play-h) */
-@media (min-width:861px) and (min-aspect-ratio:1/1){header.hero{--play-h:calc(min(1180px,100vw - 48px)/6*.625 + 18px)}.aero{bottom:var(--play-h)}}
-.hero-play{position:relative;z-index:1;order:1;padding-bottom:18px;box-sizing:border-box}
-.hp-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
-.hp-row a{position:relative;display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--panel);aspect-ratio:8/5;transition:border-color .16s,transform .16s}
-@media (hover:hover) and (pointer:fine){.hp-row a:hover{border-color:var(--ink-2);transform:translateY(-2px)}}
-.hp-row a:focus-visible{outline:2px solid var(--orange-hi);outline-offset:3px}
-.hp-row a[aria-busy]{opacity:.6}
-.hp-row img{display:block;width:100%;height:100%;object-fit:cover}
-.hp-row span{position:absolute;inset:auto 0 0;display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:26px 11px 9px;font:600 14px/1.2 var(--body);color:#fff;background:linear-gradient(transparent,rgba(4,5,7,.86))}
-.hp-row b{font-weight:600}.hp-row i{font:500 12px/1.2 var(--body);color:rgba(255,255,255,.8)}
-@media (max-width:1100px){.hp-row i{display:none}}
-@media (min-width:861px) and (max-height:720px){.aero-bar > i,.aero-bar > span{display:none}}   /* no room for the caption beside the shapes */
-@media (max-width:860px),(max-aspect-ratio:1/1){
-  .hero-play{order:0;margin:22px calc(50% - 50vw) 0;padding:0}
-  .hp-row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:3px max(16px,calc(50vw - 50%));scroll-padding:0 16px}
-  .hp-row::-webkit-scrollbar{display:none}
-  .hp-row a{flex:0 0 min(42vw,220px);scroll-snap-align:start}
-}
-
-/* hero entrance: the copy settles in once, in reading order */
-@keyframes hm-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.hero-copy > *{animation:hm-in .7s var(--ease) both}
-.hero-copy > :nth-child(2){animation-delay:.07s}.hero-copy > :nth-child(3){animation-delay:.14s}.hero-copy > :nth-child(4){animation-delay:.21s}
-
-/* ---------- the three tabs: one long bar, a small | between the words, and a bubble that slides to the open one ---------- */
+/* ---------- the three tabs: drawing-set tabs. Three flat cells joined by 1px ink lines; the open one is filled
+   solid ink (the fill slides across; the script places it from the open tab's own box). ---------- */
 section#work{padding-top:clamp(36px,6vh,72px)}
-.tabs{position:relative;isolation:isolate;display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;height:64px;padding:6px;border:1px solid var(--line);border-radius:999px;background:var(--panel);
-  --bub:var(--maroon);--bub-ink:#FFFFFF}
-.tabs[data-on="eng"]{--bub:var(--orange);--bub-ink:#0B0C0E}
-.tabs[data-on="fun"]{--bub:var(--ink);--bub-ink:var(--ground)}
-.tabs button{position:relative;z-index:1;height:100%;min-width:0;padding:0 8px;border:0;border-radius:999px;background:none;font:600 17px/1 var(--head);letter-spacing:-.012em;color:var(--ink-2);white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .25s}
-@media (hover:hover) and (pointer:fine){.tabs button:hover{color:var(--ink)}}
-.tabs button[aria-selected="true"]{color:var(--bub-ink)}
+.tabs{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr) 1px minmax(0,1fr);align-items:stretch;height:56px;border:1px solid var(--ink);background:var(--panel)}
+.tabs button{position:relative;z-index:1;min-width:0;padding:0 8px;border:0;border-radius:0;background:none;font:600 20px/1 var(--head);letter-spacing:.02em;color:var(--ink);white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .2s}
+.tabs button[aria-selected="true"]{color:var(--panel)}
+.tabs button:focus-visible{outline:2px solid currentColor;outline-offset:-6px}   /* inside the cell, in the tab's own ink (it flips with the fill) */
 .tabs button .s{display:none}
-.tabs > i{width:1px;height:18px;background:var(--ink-3);opacity:.55;transition:opacity .2s}
-.tabs[data-on="web"] > i:nth-of-type(1),.tabs[data-on="eng"] > i,.tabs[data-on="fun"] > i:nth-of-type(2){opacity:0}
-.tabs-bubble{position:absolute;z-index:0;top:6px;bottom:6px;left:0;width:var(--bw,calc((100% - 14px)/3));transform:translateX(var(--bx,6px));border-radius:999px;background:var(--bub)}
-.tabs.ready .tabs-bubble{transition:transform .5s cubic-bezier(.3,1.22,.42,1),width .5s cubic-bezier(.3,1.22,.42,1),background-color .35s}
+.tabs > i{background:var(--ink)}
+.tabs-bubble{position:absolute;z-index:0;top:0;bottom:0;left:0;width:var(--bw,calc((100% - 2px)/3));transform:translateX(var(--bx,0px));background:var(--ink)}
+.tabs.ready .tabs-bubble{transition:transform .26s ease,width .26s ease}
+/* phones: the short names at 17px. The longest, "Experiments", is 4.457em + .22em of spacing = 79.5px; a cell at
+   320px wide is (288 - 2 - 2) / 3 = 94.7px, less 8px of padding = 86.7px. */
 @media (max-width:620px){
-  .tabs{height:54px;padding:5px}
-  .tabs button{font-size:14.5px;padding:0 4px}
+  .tabs{height:52px}
+  .tabs button{font-size:17px;padding:0 4px}
   .tabs button .l{display:none}.tabs button .s{display:inline}
-  .tabs-bubble{top:5px;bottom:5px}
 }
-.panels{position:relative;margin-top:clamp(28px,4vw,52px)}
+.panels{position:relative;margin-top:clamp(26px,4vw,48px)}
 .panel[hidden]{display:none}
-.panel h2{font:600 clamp(26px,3vw,38px)/1.08 var(--head);letter-spacing:-.03em;text-transform:none;margin:0;text-wrap:balance}
+.panel h2{font:600 clamp(27px,3.4vw,40px)/1.05 var(--head);letter-spacing:.005em;text-transform:none;margin:0;text-wrap:balance}
 
-/* web applications: every app in a list; the framed preview shows the one that's picked */
-.web{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
-.apps{list-style:none;margin:clamp(20px,2.4vw,30px) 0 0;padding:0;border-bottom:1px solid var(--line)}
-.apps a{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:4px 16px;padding:17px 2px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink-2);transition:padding .25s var(--ease)}
-.apps .n{font:500 12px/1 var(--mono);color:var(--ink-3)}
-.apps b{display:block;font:600 21px/1.15 var(--head);letter-spacing:-.02em;color:var(--ink-2);transition:color .2s}
-.apps .t > span{display:block;margin-top:4px;font-size:14.5px;line-height:1.35}
-.apps .k{font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);border:1px solid var(--line);border-radius:999px;padding:6px 9px}
-.apps .arr{color:var(--ink-3);transition:transform .25s var(--ease),color .2s}
-.apps a.on b{color:var(--ink)}@media (hover:hover) and (pointer:fine){.apps a:hover b{color:var(--ink)}}
-.apps a.on{padding-left:8px}
-.apps a.on .arr{color:var(--ink);transform:translateX(3px)}@media (hover:hover) and (pointer:fine){.apps a:hover .arr{color:var(--ink);transform:translateX(3px)}}
-.apps a::before{content:"";position:absolute;left:0;top:-1px;width:0;height:2px;background:linear-gradient(90deg,var(--red),var(--orange-hi))}
-.apps a.on::before{width:100%}
-.apps a.on.tick::before{animation:app-tick 5s linear both}
+/* web applications: the apps as a parts list (No. / Part / Type) beside Fig. 2, the framed preview of the picked one */
+.web{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,64px);align-items:start}
+.apps{list-style:none;margin:clamp(18px,2.4vw,28px) 0 0;padding:0;border:1px solid var(--ink);background:var(--ground)}
+.apps-head,.apps a{display:grid;grid-template-columns:30px minmax(0,1fr) 78px 16px;align-items:center;column-gap:12px;padding-left:14px;padding-right:12px}
+.apps-head{height:32px;border-bottom:1px solid var(--ink);font:600 15px/1 var(--head);letter-spacing:.02em;color:var(--ink-2)}
+.apps a{position:relative;min-height:64px;padding-top:11px;padding-bottom:11px;border-top:1px solid var(--line-2);text-decoration:none;color:var(--ink-2);transition:background-color .16s}
+.apps-head + li a{border-top:0}
+.apps .n{font:600 17px/1 var(--head);letter-spacing:.02em;color:var(--ink-2)}
+.apps b{display:block;font:600 21px/1.12 var(--head);letter-spacing:.01em;color:var(--ink)}
+.apps .t > span{display:block;margin-top:3px;font-size:14.5px;line-height:1.35}
+.apps .k{font:600 15px/1.1 var(--head);letter-spacing:.02em;color:var(--ink-2)}
+.apps .arr{justify-self:end;color:var(--ink-3)}
+/* the picked row: the surface colour and a 3px orange bar at its left edge; while the list steps along by itself,
+   a thin orange line fills along the row's bottom edge in 5 seconds */
+.apps a.on{background:var(--panel)}
+@media (hover:hover) and (pointer:fine){.apps a:hover{background:var(--panel)}}
+.apps a.on .arr{color:var(--ink)}
+.apps a::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--orange);opacity:0}
+.apps a.on::before{opacity:1}
+.apps a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--orange)}
+.apps a.on.tick::after{animation:app-tick 5s linear both}
 @keyframes app-tick{from{width:0}to{width:100%}}
-.web-more{display:flex;flex-wrap:wrap;gap:14px 28px;margin:26px 0 0}
-.web-stage{position:relative;perspective:1700px;cursor:pointer}
-.web-stage::before{content:"";position:absolute;z-index:-1;inset:6% 2% 0 4%;filter:blur(46px);
-  background:radial-gradient(58% 70% at 24% 62%,rgba(128,0,0,.62),transparent 70%),radial-gradient(58% 70% at 80% 36%,rgba(231,117,0,.36),transparent 70%)}
-.browser{border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.13);background:#16191D;box-shadow:0 44px 90px -34px rgba(0,0,0,.85);transform:rotateY(-11deg) rotateX(4deg);transform-origin:64% 50%;transition:transform .8s var(--ease)}
-@media (hover:hover) and (pointer:fine){.web-stage:hover .browser{transform:none}}
-.browser .bar{display:flex;align-items:center;gap:7px;height:38px;padding:0 14px;background:#1B1E23;border-bottom:1px solid rgba(255,255,255,.08)}
-.browser .bar i{flex:none;width:10px;height:10px;border-radius:50%;background:#3A3F47}
-.browser .url{flex:0 1 auto;min-width:0;margin:0 auto;padding:0 14px;height:22px;border-radius:999px;background:#0F1114;color:#A2A8B0;font:500 11.5px/22px var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform:translateX(-22px)}
-.browser .view{position:relative;aspect-ratio:16/10;background:#F4F4F1}
-.browser .view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top;opacity:0;transition:opacity .45s ease}
+.apps a:focus-visible{outline-offset:-4px}
+.web-more{display:flex;flex-wrap:wrap;gap:14px 28px;margin:24px 0 0}
+.web-stage{position:relative;cursor:pointer}
+.browser{overflow:hidden;border:1px solid var(--ink);background:var(--panel)}
+.browser .bar{display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-bottom:1px solid var(--ink)}
+.browser .bar i{flex:none;width:8px;height:8px;border:1px solid var(--ink)}
+.browser .url{flex:0 1 auto;min-width:0;margin:0 auto;padding:0 10px;color:var(--ink-2);font:500 12.5px/20px var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform:translateX(-18px)}
+.browser .view{position:relative;aspect-ratio:16/10;background:var(--panel-2)}
+.browser .view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top;opacity:0;transition:opacity .3s ease}
 .browser .view img.on{opacity:1}
-.browser .view picture,.bento picture{display:contents}   /* the <picture> around each image takes no room of its own */
+.browser .view picture{display:contents}   /* the <picture> around each image takes no room of its own */
+.fig-cap{margin:0;padding:9px 12px 10px;border:1px solid var(--ink);border-top:0;background:var(--panel);font:500 16px/1.2 var(--head);letter-spacing:.02em;color:var(--ink-2)}
+.fig-cap b{font-weight:600;color:var(--ink);margin-right:.3em}
 @media (max-width:900px){
-  .web{grid-template-columns:minmax(0,1fr);gap:30px}
-  .web-stage{order:-1;perspective:none}
-  .browser{transform:none}
-  .apps a.on{padding-left:2px}
+  .web{grid-template-columns:minmax(0,1fr);gap:28px}
+  .web-stage{order:-1}
 }
 @media (max-width:480px){
-  .apps a{grid-template-columns:auto minmax(0,1fr) auto;padding:15px 0}
-  .apps a.on{padding-left:0}
-  .apps .k{display:none}
-  .apps b{font-size:19px}
-  .browser .bar{height:32px}.browser .bar i{width:8px;height:8px}
+  .apps-head,.apps a{grid-template-columns:26px minmax(0,1fr) 16px;column-gap:10px;padding-left:12px;padding-right:10px}
+  .apps .k,.apps-head span:nth-child(3){display:none}
+  .apps b{font-size:20px}
 }
 
-/* engineering: the renders as a mosaic; Applied Robotics is listed without its picture */
-.eng-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 32px;margin-bottom:clamp(20px,2.4vw,30px)}
-.eng-head h2{max-width:12.6em}
-.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:clamp(260px,29vw,350px) clamp(176px,18vw,216px);gap:14px}
-.bento a{position:relative;isolation:isolate;display:block;overflow:hidden;border-radius:18px;border:1px solid var(--line);background:#070B10;color:#FFFFFF;text-decoration:none}
+/* engineering: the renders as detail views. Each tile is a frame with the picture on top and a caption strip under
+   it (the name, a plain bordered label, one line about it); Applied Robotics has a drawn circuit in place of a photo. */
+.eng-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 32px;margin-bottom:clamp(18px,2.4vw,28px)}
+.eng-head h2{max-width:13em}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:clamp(280px,30vw,360px) clamp(220px,21vw,260px);gap:14px}
+.bento a{position:relative;display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--ink);background:var(--panel);color:var(--ink);text-decoration:none}
 .bento .b-jd{grid-column:span 4}.bento .b-td,.bento .b-hs,.bento .b-dd,.bento .b-ar{grid-column:span 2}
-.bento img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1));transition:transform .9s var(--ease)}
-@media (hover:hover) and (pointer:fine){.bento a:hover img{transform:scale(calc(var(--z,1) + .045))}}
+.bento picture{position:relative;display:block;flex:1 1 0;min-height:96px;overflow:hidden;background:#070B10}   /* the picture's own box: whatever the caption leaves of the tile */
+.bento img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1))}
 /* Each picture is a screenshot of its project's page (1920 x 1200), menus and all. --w --h say how much of it to show
    and --cx --cy where that part's middle is, all as shares of the picture; the picture is then sized so that part
-   always covers the tile, whatever the tile's shape, and nothing outside it can show. */
+   always covers its box (the <picture>), whatever the box's shape, and nothing outside it can show. */
 .bento .b-jd{--w:.70;--h:.51;--cx:.56;--cy:.545}
 .bento .b-td{--w:.50;--h:.74;--cx:.75;--cy:.495}
 .bento .b-hs{--w:.70;--h:.63;--cx:.605;--cy:.555}
 .bento .b-dd{--w:.72;--h:.65;--cx:.56;--cy:.475}
 @supports (width:1cqw){
-  .bento a{container-type:size}
+  .bento picture{container-type:size}
   .bento img{inset:auto;left:50%;top:50%;width:max(100cqw / var(--w),100cqh / var(--h) * 1.6);height:auto;aspect-ratio:1.6;max-width:none;object-fit:fill;
-    transform-origin:calc(var(--cx) * 100%) calc(var(--cy) * 100%);transform:translate(calc(var(--cx) * -100%),calc(var(--cy) * -100%)) scale(var(--zh,1))}
-  @media (hover:hover) and (pointer:fine){.bento a:hover img{--zh:1.045;transform:translate(calc(var(--cx) * -100%),calc(var(--cy) * -100%)) scale(var(--zh,1))}}
+    transform-origin:calc(var(--cx) * 100%) calc(var(--cy) * 100%);transform:translate(calc(var(--cx) * -100%),calc(var(--cy) * -100%))}
 }
 @supports not (width:1cqw){      /* older browsers: a plain centred crop, zoomed past the menus */
   .bento .b-jd img{object-position:50% 44%;transform-origin:70% 50%;--z:1.3}
@@ -367,108 +426,100 @@ section#work{padding-top:clamp(36px,6vh,72px)}
   .bento .b-hs img{object-position:50% 46%;transform-origin:100% 60%;--z:1.3}
   .bento .b-dd img{object-position:50% 60%;transform-origin:48% 78%;--z:1.25}
 }
-.bento a::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(4,6,9,0) 38%,rgba(4,6,9,.9) 100%)}
-.bento .cap{position:absolute;z-index:1;left:18px;right:18px;bottom:16px;display:flex;flex-direction:column;gap:4px}
-.bento .tag{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;margin-bottom:6px;padding:6px 10px 6px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(8,9,11,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#FFFFFF}
-.bento .tag::before{content:"";width:6px;height:6px;border-radius:50%;background:#F58025}
-.bento .b-td .tag::before,.bento .b-dd .tag::before{background:#E0353D}
-.bento b{font:600 21px/1.15 var(--head);letter-spacing:-.02em}
-.bento .b-jd b{font-size:clamp(24px,2.6vw,32px)}
-.bento .cap > span:last-child{font-size:14.5px;line-height:1.35;color:rgba(255,255,255,.76)}
-.bento .go{position:absolute;z-index:1;right:16px;top:16px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(8,9,11,.5);color:#FFFFFF;opacity:0;transform:translate(-4px,4px);transition:opacity .25s,transform .35s var(--ease)}
-.bento a:focus-visible .go{opacity:1;transform:none}@media (hover:hover) and (pointer:fine){.bento a:hover .go{opacity:1;transform:none}}
-.bento .b-ar{background:var(--panel);color:var(--ink)}
-.bento .b-ar::after{display:none}
-.bento .b-ar .tag{color:var(--ink);border-color:var(--line);background:var(--panel-2)}
-.bento .b-ar .cap > span:last-child{color:var(--ink-2)}
-.bento .b-ar .go{color:var(--ink);border-color:var(--line);background:var(--panel-2)}
-.bento .b-ar svg.sch{position:absolute;right:-6px;top:-4px;width:74%;height:auto;color:var(--ink-3);opacity:.5}
+.bento .cap{flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:3px 10px;padding:10px 12px 11px;border-top:1px solid var(--ink);background:var(--panel);transition:background-color .16s}
+@media (hover:hover) and (pointer:fine){.bento a:hover .cap{background:var(--panel-2)}}
+.bento b{grid-column:1;grid-row:1;min-width:0;font:600 21px/1.15 var(--head);letter-spacing:.01em}
+.bento .b-jd b{font-size:clamp(22px,2.4vw,28px)}
+.bento .tag{grid-column:2;grid-row:1;padding:4px 7px 5px;border:1px solid var(--ink-2);font:600 14px/1 var(--head);letter-spacing:.02em;color:var(--ink-2);white-space:nowrap}
+.bento .cap > span:last-child{grid-column:1 / -1;grid-row:2;font-size:14.5px;line-height:1.35;color:var(--ink-2)}
+.bento .go{position:absolute;z-index:1;right:8px;top:8px;display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--ink);background:var(--panel);color:var(--ink);opacity:0;transition:opacity .16s}
+.bento a:focus-visible .go{opacity:1}@media (hover:hover) and (pointer:fine){.bento a:hover .go{opacity:1}}
+.bento .b-ar svg.sch{display:block;flex:1 1 0;min-height:96px;width:100%;padding:18px;color:var(--ink-2)}
 @media (max-width:900px){
   .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none}
-  .bento a{aspect-ratio:16/11}
+  .bento a{aspect-ratio:4/3}
   .bento .b-jd{grid-column:span 2;aspect-ratio:16/9}
   .bento .b-td,.bento .b-hs,.bento .b-dd,.bento .b-ar{grid-column:span 1}
-  .bento .b-ar svg.sch{right:14px;top:16px;width:min(62%,250px);opacity:.42}
   .bento .b-jd{--h:.58;--cy:.55}
   .bento .b-td{--w:.78;--h:.75;--cx:.61}
 }
 @media (max-width:560px){
   .bento{grid-template-columns:minmax(0,1fr)}
   .bento .b-jd,.bento .b-td,.bento .b-hs,.bento .b-dd,.bento .b-ar{grid-column:auto}
-  .bento a,.bento .b-jd{aspect-ratio:16/10}
-  .bento .b-ar{aspect-ratio:auto;min-height:150px}
-  .bento .b-ar svg.sch{right:12px;top:14px;width:min(42%,250px)}
+  .bento a,.bento .b-jd{aspect-ratio:4/3}
+  .bento .b-ar{aspect-ratio:auto}
+  .bento .b-ar svg.sch{flex:none;height:130px}
 }
 
-/* experiments: our other sites, each a link to its own address, beside a silhouette globe. A dark stage in both themes. */
-.sites{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:center;gap:24px;min-height:clamp(430px,42vw,540px);padding:clamp(24px,4.4vw,60px);border-radius:24px;border:1px solid #1D2025;background:#050607;color:#F1F2F4;overflow:hidden}
-.sites-kicker{display:flex;align-items:center;gap:10px;margin:0 0 18px;font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#A2A8B0}
-.sites-kicker i{width:8px;height:8px;border-radius:50%;background:#FF3324;box-shadow:0 0 10px rgba(255,51,36,.85);animation:sites-blink 1.8s steps(1,end) infinite}
-@keyframes sites-blink{0%,55%{opacity:1}56%,100%{opacity:.25}}
-.sites h2{font-size:clamp(30px,3.4vw,44px);color:#F1F2F4}
-.sites-text{max-width:24em;margin:16px 0 0;color:#A2A8B0;text-wrap:balance}
-.sites-list{list-style:none;margin:clamp(20px,2.4vw,30px) 0 0;padding:0;border-bottom:1px solid #1D2025}
-.sites-list a{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:4px 16px;padding:14px 2px;border-top:1px solid #1D2025;text-decoration:none;color:#A2A8B0;transition:padding .25s var(--ease)}
-.sites-list b{display:block;font:600 20px/1.15 var(--head);letter-spacing:-.02em;color:#F1F2F4}
-.sites-list .t > span{display:block;margin-top:4px;font-size:14.5px;line-height:1.35}
-.sites-list .k{font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#A2A8B0;border:1px solid #2A2E35;border-radius:999px;padding:6px 9px}
-.sites-list .arr{color:#A2A8B0;transition:transform .25s var(--ease),color .2s}
-.sites-list a:focus-visible{padding-left:8px}@media (hover:hover) and (pointer:fine){.sites-list a:hover{padding-left:8px}}
-.sites-list a:focus-visible .arr{color:#F1F2F4;transform:translate(2px,-2px)}@media (hover:hover) and (pointer:fine){.sites-list a:hover .arr{color:#F1F2F4;transform:translate(2px,-2px)}}
+/* experiments: our other sites, each a link to its own address, beside a silhouette globe. The one inverted block
+   on the light sheet: Prussian-blue ground with pale lines, so the grey globe reads (the second surface on the blueprint). */
+.sites{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:center;gap:24px;min-height:clamp(430px,42vw,540px);padding:clamp(20px,4.4vw,56px);border:1px solid var(--ink);background:var(--inv);color:var(--inv-ink);overflow:hidden}
+.sites-kicker{margin:0 0 14px;font:600 16px/1 var(--head);letter-spacing:.02em;color:var(--inv-2)}
+.sites h2{font-size:clamp(30px,3.6vw,46px);color:var(--inv-ink)}
+.sites-text{max-width:24em;margin:12px 0 0;color:var(--inv-2);text-wrap:balance}
+.sites-list{list-style:none;margin:clamp(18px,2.4vw,28px) 0 0;padding:0;border-bottom:1px solid var(--inv-line)}
+.sites-list a{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:4px 16px;min-height:60px;padding:12px 2px;border-top:1px solid var(--inv-line);text-decoration:none;color:var(--inv-2)}
+.sites-list b{display:block;font:600 21px/1.15 var(--head);letter-spacing:.01em;color:var(--inv-ink)}
+.sites-list .t > span{display:block;margin-top:3px;font-size:14.5px;line-height:1.35}
+.sites-list .k{padding:4px 7px 5px;border:1px solid var(--inv-line);font:600 14px/1 var(--head);letter-spacing:.02em;color:var(--inv-2);white-space:nowrap}
+.sites-list .arr{color:var(--inv-2);transition:color .16s}
+.sites-list a:focus-visible .arr{color:var(--inv-ink)}@media (hover:hover) and (pointer:fine){.sites-list a:hover .arr{color:var(--inv-ink)}.sites-list a:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}}
 .sites-globe{position:relative;justify-self:end;width:min(100%,460px);aspect-ratio:1}
-.sites-globe::before{content:"";position:absolute;inset:-9%;border-radius:50%;background:radial-gradient(closest-side,rgba(162,168,176,.13) 78%,transparent 100%)}
+.sites-globe::before{content:"";position:absolute;inset:-6%;border-radius:50%;border:1px solid var(--inv-line)}   /* a drawn circle round the globe (a circle, not a rounded card) */
 .sites-globe canvas{position:relative;display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}
 .sites-globe canvas.drag{cursor:grabbing}
 @media (max-width:820px){
   .sites{grid-template-columns:minmax(0,1fr);gap:0;padding-bottom:0}
-  .sites-globe{justify-self:center;width:min(76%,320px);margin:34px 0 30px}
+  .sites-globe{justify-self:center;width:min(76%,320px);margin:40px 0 36px}
 }
 @media (max-width:480px){.sites-list a{grid-template-columns:minmax(0,1fr) auto}.sites-list .k{display:none}}
 
-/* ---------- the games, at the bottom ---------- */
-.br-door{position:relative;isolation:isolate;overflow:hidden;margin-top:clamp(64px,9vw,112px);padding:clamp(26px,4.4vw,56px);border-radius:24px;border:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:22px 32px;
+/* ---------- the games, at the bottom: a bordered block with a row of drafting ticks along its top edge, like the figure's ----------
+   "Games" in Barlow Condensed 700 measures 2.436em. At 320px wide the size is 64px (the clamp's floor): 156px, in a
+   block with 288 - 2 - 36 = 250px inside. At 390px: 70.2px -> 171px of 320px. At its 128px ceiling: 312px. */
+.br-door{position:relative;isolation:isolate;margin-top:clamp(56px,9vw,104px);padding:clamp(26px,4.4vw,52px) clamp(18px,4.4vw,52px) clamp(18px,4.4vw,48px);border:1px solid var(--ink);background:var(--panel);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 32px}
+.br-door::before{content:"";position:absolute;left:0;right:0;top:0;height:11px;pointer-events:none;opacity:.55;
   background:
-    radial-gradient(70% 150% at 0% 100%,color-mix(in srgb,var(--maroon) 46%,transparent),transparent 62%),
-    radial-gradient(70% 150% at 100% 0%,color-mix(in srgb,var(--orange) 28%,transparent),transparent 62%),
-    var(--panel)}
-.br-door h2{font:700 clamp(54px,9vw,112px)/.86 var(--head);letter-spacing:-.055em;text-transform:none;margin:0 0 0 -.04em}
-.br-door p{margin:14px 0 0;max-width:31.2em;color:var(--ink-2);font-size:17px}
-.br-door .hm-btn{min-height:54px;padding:14px 24px;font-size:16px;border-radius:14px}
+    linear-gradient(90deg,var(--ink) 1px,transparent 1px) 0 0/80px 11px repeat-x,
+    linear-gradient(90deg,var(--ink) 1px,transparent 1px) 0 0/16px 6px repeat-x}
+.br-door h2{font:700 clamp(64px,18vw,128px)/.86 var(--head);letter-spacing:0;text-transform:none;margin:0}
+.br-door p{margin:12px 0 0;max-width:31.2em;color:var(--ink-2);font-size:17px}
+.br-door .hm-btn{min-height:54px;padding:14px 24px;font-size:21px}
 /* #new (the old showcase page's link) adds three game pictures to the band (script at the bottom) */
 .br-door .br-art{flex:1 1 100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
-.br-door .br-art img{display:block;width:100%;aspect-ratio:8/5;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.br-door .br-art img{display:block;width:100%;aspect-ratio:8/5;object-fit:cover;border:1px solid var(--ink)}
 @media (max-width:560px){.br-door .hm-btn{width:100%;justify-content:center}}
 
-/* ---------- outreach: one slim band under the games, linking to outreach/. Gone once the Back Room opens here. ---------- */
-.hm-give{display:flex;flex-wrap:wrap;align-items:center;gap:14px clamp(20px,3vw,40px);margin-top:18px;padding:clamp(20px,2.6vw,30px) clamp(26px,4.4vw,56px);border-radius:24px;border:1px solid var(--line);background:var(--panel)}
-.hm-give .n{font:700 clamp(46px,5.4vw,68px)/.9 var(--head);letter-spacing:-.055em;color:var(--orange-hi)}
-.hm-give p{flex:1 1 320px;margin:0;max-width:36em;color:var(--ink-2);font-size:17px}
-.hm-give p b{color:var(--ink);font-weight:600}
-@media (min-width:861px){.hm-give .hm-link{margin-left:auto}}
-body:not(:has(.hero)) .hm-give{display:none}
-
-/* ---------- the trailer: a small band with a still from it; it plays only when pressed. Gone once the Back Room opens here. ---------- */
-.hm-film{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin-top:18px;padding:14px clamp(14px,4.4vw,56px) 14px 14px;border-radius:24px;border:1px solid var(--line);background:var(--panel)}
-.hm-film a{display:flex;align-items:center;gap:clamp(14px,2vw,22px);min-width:0;color:var(--ink);text-decoration:none;border-radius:14px}
-.hm-film a:focus-visible{outline:2px solid var(--orange-hi);outline-offset:4px}
-.hm-film .pic{position:relative;flex:none;width:clamp(128px,17vw,184px);aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#16191D}
+/* ---------- the trailer: a bordered row with a still from it; it plays only when pressed. Gone once the Back Room opens here. ---------- */
+.hm-film{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin-top:14px;padding:12px clamp(14px,4.4vw,52px) 12px 12px;border:1px solid var(--ink);background:var(--panel)}
+.hm-film a{display:flex;align-items:center;gap:clamp(14px,2vw,22px);min-width:0;color:var(--ink);text-decoration:none}
+.hm-film a:focus-visible{outline:2px solid var(--focus);outline-offset:4px}
+.hm-film .pic{position:relative;flex:none;width:clamp(128px,17vw,184px);aspect-ratio:16/9;overflow:hidden;border:1px solid var(--ink);background:var(--panel-2)}
 .hm-film .pic img{display:block;width:100%;height:100%;object-fit:cover}
-.hm-film .pic i{position:absolute;left:8px;bottom:8px;width:32px;height:32px;border-radius:50%;background:rgba(8,9,11,.72);color:#F1F2F4;display:grid;place-items:center;transition:background-color .16s}
-@media (hover:hover) and (pointer:fine){.hm-film a:hover .pic i{background:rgba(8,9,11,.92)}}
-.hm-film .pic svg{width:14px;height:14px}
-.hm-film b{display:block;font-weight:600;font-size:17px;line-height:1.3}
+.hm-film .pic i{position:absolute;left:0;bottom:0;width:32px;height:32px;background:var(--go);color:var(--go-ink);display:grid;place-items:center}
+.hm-film .pic svg{width:13px;height:13px}
+.hm-film b{display:block;font:600 21px/1.15 var(--head);letter-spacing:.01em}
 .hm-film .sub{display:block;margin-top:3px;font-size:14.5px;line-height:1.4;color:var(--ink-2)}
 #intro-note{font-size:14px;line-height:1.4;color:var(--ink-2)}
 #intro-note:empty{display:none}
 body:not(:has(.hero)) .hm-film{display:none}
 
-/* scroll-in (only when scripts run and motion is allowed) */
-.js-in .rise{opacity:0;transform:translateY(16px);transition:opacity .7s ease-out,transform .7s var(--ease)}
-.js-in .rise.on{opacity:1;transform:none}
+/* ---------- outreach: a bordered row under the trailer, linking to outreach/. Gone once the Back Room opens here.
+   The numeral is the page's one big orange mark: 3.4:1 on the surface, which is enough at this size (46px and up). ---------- */
+.hm-give{display:flex;flex-wrap:wrap;align-items:center;gap:14px clamp(20px,3vw,40px);margin-top:14px;padding:clamp(18px,2.6vw,28px) clamp(18px,4.4vw,52px);border:1px solid var(--ink);background:var(--panel)}
+.hm-give .n{font:700 clamp(46px,5.4vw,68px)/.9 var(--head);letter-spacing:0;color:var(--orange)}
+.hm-give p{flex:1 1 320px;margin:0;max-width:36em;color:var(--ink-2);font-size:17px}
+.hm-give p b{color:var(--ink);font-weight:600}
+@media (min-width:861px){.hm-give .hm-link{margin-left:auto}}
+body:not(:has(.hero)) .hm-give{display:none}
+
+/* scroll-in (only when scripts run and motion is allowed): a plain fade, nothing moves */
+.js-in .rise{opacity:0;transition:opacity .3s ease}
+.js-in .rise.on{opacity:1}
 @media (prefers-reduced-motion: reduce){
-  .hero-copy > *,.hero-logo,.sites-kicker i,.apps a.on.tick::before{animation:none}
-  .aero canvas,.aero-shape,.aero-shape svg,.tabs.ready .tabs-bubble,.tabs button,.apps a,.apps .arr,.sites-list a,.sites-list .arr,.browser,.browser .view img,.bento img,.bento .go,.hm-btn,.hm-btn .arr{transition:none}
-  .js-in .rise{opacity:1;transform:none;transition:none}
+  .apps a.on.tick::after{animation:none}
+  .aero canvas,.aero-shape,.aero-shape svg,.tabs.ready .tabs-bubble,.tabs button,.apps a,.browser .view img,.bento .cap,.bento .go,.sites-list .arr,.hp-row a,.hm-btn,.hm-link,.aero-ctl button{transition:none}
+  .js-in .rise{opacity:1;transition:none}
 }
 /* touch: a press dims what's under the finger, in place of the browser's grey box; hover looks are only for a mouse (as in pages.css) */
 @media (pointer:coarse){
@@ -476,16 +527,24 @@ body:not(:has(.hero)) .hm-film{display:none}
   :where(button,summary,[role="button"]){-webkit-user-select:none;user-select:none}
   :where(a,button,summary,[role="button"]):active{opacity:.65}
 }
-/* On paper: the Light look on white whatever the theme, without the bar or the moving wind */
+/* On paper: Prussian ink on white whatever the theme (the blueprint's colours never print), without the grid, the
+   bar or the moving wind. Text that is light because it sits on an ink ground (the open tab, the primary button,
+   the Experiments block, the trailer's play mark) is named here, because paper drops the background. */
 @media print{
   :root:root:root:root:has(.hero){
     color-scheme:light;
-    --ground:#FFFFFF; --panel:#FFFFFF; --panel-2:#F2F2EF; --ink:#101214; --ink-2:#43484E; --ink-3:#585E65; --line:#CFCFCA;
-    --red:#A3121B; --orange-hi:#A34A00; --accent:#A34A00; --accent-ink:#101214; --shape:#15171A;
+    --ground:#FFFFFF; --panel:#FFFFFF; --panel-2:#F2F4F7; --ink:#10294A; --ink-2:#44597A; --ink-3:#64779A; --line:#D6DEE8; --line-2:#BCC8D8;
+    --orange:#B45309; --go:#FFFFFF; --go-ink:#10294A;
+    --inv:#FFFFFF; --inv-ink:#10294A; --inv-2:#44597A; --inv-line:#BCC8D8;
+    --focus:#C75B00; --accent:#B45309; --accent-ink:#FFFFFF; --shape:#10294A;
   }
   html:root body{background:#FFFFFF !important; color:var(--ink)}
   .topbar,.aero canvas,.toast,.skip{display:none !important}
-  .tabs button,.hm-btn.go,.hp-row b,.hp-row i,.browser .url{color:var(--ink) !important}
+  .aero{background-image:none !important}
+  .hero-logo{background-image:url(logo/as-logo-light-mode.svg) !important}
+  .tabs-bubble{background:none !important;border-bottom:3px solid var(--ink)}
+  .tabs button,.hm-btn.go,.hm-film .pic i{color:var(--ink) !important}
+  .hm-btn.go{border-color:var(--ink) !important}
   h1,h2,h3,h4{break-after:avoid}
   img,svg,figure{break-inside:avoid}
 }
@@ -498,7 +557,9 @@ body:not(:has(.hero)) .hm-film{display:none}
     <nav class="nav" aria-label="Site"><a href="./" aria-current="page">Home</a><a href="play/">Games</a><a href="projects/">Web Apps</a><a href="productivity/">Productivity</a><a href="engineering/">Engineering Projects</a></nav>
   </div>
   <!-- The hero: the whole first screen. Opening the Back Room here swaps this <header> for the Back Room's own
-       (reveal() in the last script below), so it must stay the page's first <header>. install.js wires up #getapp. -->
+       (reveal() in the last script below), so it must stay the page's first <header>. install.js wires up #getapp.
+       .hero-copy is the drawing's title block: the name, the line under it and the row of buttons are its cells, and
+       they must stay its direct children (the wind tunnel's script walks them). -->
   <main>
   <header class="hero">
     <div class="hero-copy">
@@ -517,6 +578,7 @@ body:not(:has(.hero)) .hm-film{display:none}
          then the two newest games that one person can play straight away. A click plays the game right here (the last
          script), and the link itself is its page in play/, for search engines, new tabs and browsers without scripts. -->
     <nav class="hero-play" aria-label="Games to try">
+      <p class="hp-head" aria-hidden="true">Games to try</p> <!-- the row's visible heading; the nav's own label already says it to a screen reader -->
       <div class="hp-row">
         <a href="/play/slipstream/" data-play="slipstream"><picture><source type="image/webp" srcset="/play/img/slipstream.webp"><img src="/play/img/slipstream.jpg" width="560" height="350" alt="" fetchpriority="low"></picture><span><b>Slipstream</b><i>Racing</i></span></a>
         <a href="/play/shell-crackers/" data-play="shell-crackers"><picture><source type="image/webp" srcset="/play/img/shell-crackers.webp"><img src="/play/img/shell-crackers.jpg" width="560" height="350" alt="" fetchpriority="low"></picture><span><b>Shell Crackers</b><i>Shooter</i></span></a>
@@ -530,7 +592,9 @@ body:not(:has(.hero)) .hm-film{display:none}
          three shapes are buttons, so they can be dragged (or moved with the arrow keys): an F1 car for the games, the
          Tideline satellite for engineering, and a stock chart for the web apps. Each is a plain silhouette in one
          colour (the chart's two lines are the only colour). The air sees the paths marked data-air, so the drawing is
-         the outline; DEFS in the script holds each one's size and turn (keep its rot in step with a <g> rotate). -->
+         the outline; DEFS in the script holds each one's size and turn (keep its rot in step with a <g> rotate).
+         On the page it is the drawing's Fig. 1: a framed figure with tick marks along its top and left edges (CSS),
+         and .aero-bar under it is its caption strip. -->
     <div class="aero" id="aero">
       <canvas aria-hidden="true"></canvas>
       <button type="button" class="aero-shape" data-shape="car" aria-label="F1 car. Drag it through the wind, or move it with the arrow keys.">
@@ -561,7 +625,7 @@ body:not(:has(.hero)) .hm-film{display:none}
       </button>
     </div>
     <div class="aero-bar">
-      <i></i><span><span class="l">Live airflow simulation</span><span class="s">Live airflow</span> · drag the shapes</span>
+      <b class="fig">Fig. 1</b><i></i><span><span class="l">Live airflow simulation</span><span class="s">Live airflow</span> · drag the shapes</span>
       <div class="aero-ctl">
         <button type="button" data-act="reset" aria-label="Put the shapes back" title="Put the shapes back"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.6 8a5.4 5.4 0 1 0 1.7-3.9M2.4 2.4v2.9h2.9"/></svg></button>
         <button type="button" data-act="pause" aria-pressed="false" aria-label="Pause the wind" title="Pause the wind"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5v9M10.5 3.5v9"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.5 8z"/></svg></button>
@@ -582,12 +646,14 @@ body:not(:has(.hero)) .hm-film{display:none}
       <button type="button" role="tab" id="tab-fun" aria-controls="panel-fun" aria-selected="false">Experiments</button>
     </div>
     <div class="panels rise">
-      <!-- Web applications: every app is a row; the framed preview shows the picked one (hover, focus, or by itself every few seconds). -->
+      <!-- Web applications: a parts list, every app a row (the first <li> is only the column labels); the framed preview,
+           Fig. 2, shows the picked one (hover, focus, or by itself every few seconds). -->
       <div class="panel" id="panel-web" role="tabpanel" aria-labelledby="tab-web">
         <div class="web">
           <div>
             <h2>Built for classrooms, and for getting schoolwork done.</h2>
             <ol class="apps">
+              <li class="apps-head" aria-hidden="true"><span>No.</span><span>Part</span><span>Type</span></li>
               <li><a href="hype-cycle-exchange/" class="on" data-url="ascoding11.com/hype-cycle-exchange"><span class="n">01</span><span class="t"><b>Hype Cycle Exchange</b><span>A live market simulation a whole class plays at once</span></span><span class="k">Classroom</span><span class="arr" aria-hidden="true">→</span></a></li>
               <li><a href="boxed/" data-url="ascoding11.com/boxed"><span class="n">02</span><span class="t"><b>Boxed</b><span>AMC and AIME practice, alone or as a live round</span></span><span class="k">Math</span><span class="arr" aria-hidden="true">→</span></a></li>
               <li><a href="docket/" data-url="ascoding11.com/docket"><span class="n">03</span><span class="t"><b>Docket</b><span>Turns Canvas assignments into a study plan</span></span><span class="k">Planner</span><span class="arr" aria-hidden="true">→</span></a></li>
@@ -614,10 +680,11 @@ body:not(:has(.hero)) .hm-film{display:none}
                 <picture><source type="image/webp" data-srcset="explore/princeton/preview-1280.webp 1280w" sizes="(max-width:900px) calc(100vw - 34px), (max-width:1185px) 54vw, 640px"><img data-src="explore/princeton/preview.jpg" alt=""></picture>
               </div>
             </div>
+            <p class="fig-cap"><b>Fig. 2</b> Preview of the selected app</p>
           </div>
         </div>
       </div>
-      <!-- Engineering: the renders as a mosaic. Applied Robotics is listed without its picture (a small drawn circuit instead).
+      <!-- Engineering: the renders as framed detail views, each with a caption strip under its picture. Applied Robotics is listed without its picture (a drawn circuit instead).
            Each picture has WebP copies too (see the web apps' preview above). Each one's sizes says how wide the mosaic
            draws it at each screen width (wider than its tile: it's zoomed in, see the CSS); if the mosaic's layout
            changes, change these too, or the browser may pick a copy that's too small. -->
@@ -641,7 +708,7 @@ body:not(:has(.hero)) .hm-film{display:none}
       <div class="panel" id="panel-fun" role="tabpanel" aria-labelledby="tab-fun">
         <div class="sites">
           <div class="sites-copy">
-            <p class="sites-kicker"><i></i>Experiments</p>
+            <p class="sites-kicker">Experiments</p>
             <h2>Our other sites.</h2>
             <p class="sites-text">Each one opens at its own address.</p>
             <ul class="sites-list">

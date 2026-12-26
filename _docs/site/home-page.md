@@ -2,17 +2,40 @@
 
 `index.html` · [All notes](../../README.md)
 
-the home page. **Layout:** the shared top bar; a hero that fills the first screen (the logo and the name in very
-large type, side by side, or the logo above the name on screens up to 860 px wide or taller than they are wide, see
-`logo/`; the line "Engineering, games, productivity & experiments", a "Play games" button that opens the games, the "Install app" button with a line about
-offline use, see `install.js`, and a row of six game pictures) with a live wind tunnel behind it; one sliding tab bar with three panels (Web
-applications, Engineering, Experiments); a Games band, and a slim Outreach band (`.hm-give`, see `outreach/`) above
-the footer.
+the home page. **Layout** ("Blueprint", December 2026: the page is an engineer's drawing sheet and the wind tunnel is
+the figure drawn on it): the shared top bar with a 1 px ink rule under it; a hero that fills the first screen; one
+tab bar with three panels (Web applications, Engineering, Experiments); a Games band; a trailer row (`.hm-film`) and
+an Outreach row (`.hm-give`, see `outreach/`); the footer as a bordered strip. The hero has three parts. The *title
+block* (`.hero-copy`) is a bordered box whose cells are divided by 1 px lines: the logo and the name side by side (see
+`logo/`), the line "Engineering, games, productivity & experiments", the "Play games" and "Install app" buttons
+filling two cells side by side (see `install.js`), and the line about offline use. The name, the line and the button
+row must stay direct children of `.hero-copy`, because the wind tunnel's script walks them. The *row of six games*
+(`.hero-play`) has the heading "Games to try" and six plates, each a picture over a caption strip with the game's name
+and type. The *wind tunnel* is "Fig. 1": tick marks along its top and left edges, and `.aero-bar` as its caption strip
+under it ("Fig. 1", a small lamp that is orange while the wind runs, the caption and the two buttons). On a phone, or
+any screen up to 860 px wide or taller than it is wide, the order is title block, games row (it swipes sideways),
+then the figure in a 1 px frame (at least 280 px tall, 46% of the screen's height where there's room), so the games
+are in the first screen and the top of the figure shows under them. On a computer the tunnel fills the first screen
+from edge to edge behind the title block, which sits at the top left (500 to 624 px wide), the caption strip runs
+across the bottom of the tunnel and the six plates sit in one row under it. The tunnel is out of the flow there, so
+the CSS tells it where to stop: `--play-h` (the games row's height, worked out from the page's width: change it when
+the plates' heading, caption or gaps change) plus the 44 px caption strip.
 
-**Look:** an inline `<style>` in the `<head>`. The page is dark: Auto and Dark in the theme switch both give the
-dark version here, and only an explicit Light choice gives the light one (`:root[data-theme="light"]:has(.hero)`).
-The accents are UChicago maroon (`--maroon`, `--red`) and Princeton orange (`--orange`, `--orange-hi`), used about
-equally; the rest is black, grey and white. Every rule is scoped with `:root:has(.hero)` or `body:has(.hero)`, so
+**Look:** an inline `<style>` in the `<head>`. Auto and Light in the theme switch give the light sheet (Prussian-blue
+ink `#10294A` on cool white `#F3F6F9`); Dark gives a true blueprint (pale lines on Prussian blue,
+`:root[data-theme="dark"]:has(.hero)`: a second set of tokens, not a second design). Auto does not follow the device
+here (`--theme-auto:light`). The page ground carries a faint drafting grid (`--grid`: a line every 16 px and a heavier
+one every 80 px, four tiled gradients on `body:has(.hero)`); anything that holds a paragraph has a solid surface.
+Lettering (the name, headings, labels, buttons) is Barlow Condensed 500/600/700 from Google Fonts (`--head`, with a
+resized Arial stand-in, "Barlow Condensed Fallback", so the page doesn't move when the font arrives); reading text is
+IBM Plex Sans (`--body`). Corners are square (3 px on free-standing buttons), frames are 1 px ink lines, and there are
+no shadows and no gradients other than the grid, the tick rulers and the hatch over a game that is opening. Orange
+(`--orange`) is used like a red pencil: the fast air, the lamp, the picked row in the parts list, the "10%" (the
+smoke also runs to a dark red, `--wind-slow`, where the air slows). The primary button is solid ink (`--go`), because white on the orange is only 3.4:1. Nothing fades or
+slides in when the page loads; the wind tunnel is the only thing that moves, and `.rise` is a 300 ms fade with no
+movement. Every large type size is worked out in a comment beside it from the font's real letter widths ("ASCoding"
+is 3.384 em in Barlow Condensed 700); redo that sum before changing a size or the font. Every rule only matches the
+home page's own elements or is prefixed with `:root:has(.hero)` or `body:has(.hero)`, so
 the styles switch off by themselves once the Back Room opens on the page (`reveal()` replaces the page's first
 `<header>` and `section[aria-label="Sections"]`: keep those two as direct children of `.wrap`, and keep `<script>`
 tags out of `.wrap`).
@@ -38,7 +61,8 @@ screens up to 860 px wide, or taller than they are wide, it is a band under the 
 drawing (`ins`), not by its box. On wide screens that includes behind the name and the line under it, right up to
 the top: Arjun asked for the shapes to reach the top of the box, and chose this knowing that a shape slides behind
 the words and that a light shape blends into the light name. The text is above the shapes and lets the mouse
-through, so a shape behind the words can still be picked up. The one thing a shape stays out of is the row of
+through, so a shape behind the words can still be picked up (since the Blueprint look the words sit in the title
+block, which is 88% solid on a computer so that a shape behind it still shows faintly). The one thing a shape stays out of is the row of
 buttons (`stops`: that row's box plus 8 px), because the row takes the mouse and a shape behind it could not be
 picked up again; a shape that lands there moves to the nearest free spot. With the arrow keys it hops to the far side
 of the row in the direction it was going, so the keys can cross the buttons as a drag can. The text still has one rectangle for each
@@ -60,15 +84,22 @@ With reduced motion it works the flow out without showing it, then shows one sti
 moment. `document.getElementById('aero')._aero` holds its numbers (grid size, quality level, cost per frame) for a
 look in the console.
 
-**The tabs** (`.tabs`: one pill-shaped bar with the three names, thin dividers between them and a bubble that slides
-to the chosen one; a `role="tablist"` with the arrow, Home and End keys): the chosen tab is not written to the
-address, because any short `#word` after this page's address is read as a game invite code. *Web applications* lists
-Hype Cycle Exchange, Boxed, Docket and Prompted beside a browser-window preview, which follows the row under the
-pointer or with keyboard focus and otherwise steps through them every 5 seconds. *Engineering* is a grid of four
+**The tabs** (`.tabs`: drawing-set tabs, three flat cells joined by 1 px ink lines; the chosen one is filled solid
+ink by `.tabs-bubble`, which the script slides to the chosen tab's own box; a `role="tablist"` with the arrow, Home
+and End keys): the chosen tab is not written to the
+address, because any short `#word` after this page's address is read as a game invite code. *Web applications* is a
+parts list (`ol.apps`; its first `<li>`, `.apps-head`, only holds the column labels "No.", "Part" and "Type" and is
+hidden from screen readers) of the seven apps beside "Fig. 2", a flat framed browser-window preview, which follows the row under the
+pointer or with keyboard focus and otherwise steps through them every 5 seconds; the picked row has the surface
+colour and a 3 px orange bar, and a thin orange line fills along its bottom edge while the list steps by itself.
+*Engineering* is a grid of four
 project pictures (Joukowsky Dynamics, Tideline, Harvest Steps, Project Daedalus) and Applied Robotics as a drawn
-tile with no photo. Each picture is a screenshot of its project's page, menus and all, so `--w --h --cx --cy` on its
-tile say which part to show, and the picture is sized so that part always covers the tile and the menus never
-appear.
+tile with no photo, each a framed "detail view" with a caption strip under the picture (name, a bordered label, one
+line). Each picture is a screenshot of its project's page, menus and all, so `--w --h --cx --cy` on its
+tile say which part to show, and the picture is sized so that part always covers its box (the `<picture>`, which is
+the tile less the caption strip) and the menus never
+appear. *Experiments* is the page's one inverted block (Prussian blue with pale lines on the light sheet, the second
+surface on the blueprint).
 
 **The pictures and loading:** the eight pictures in these two panels are each project's `preview.jpg` (Hype Cycle
 Exchange: `preview.png`; all 1920 × 1200), each with two WebP copies in the same folder, `preview-1280.webp` (1280 × 800)
@@ -111,7 +142,7 @@ Parkour, Chromaflage for Party games; that order comes from the play-time count 
 in `play/` and that one person can play straight away, on a phone too (Long Hunt, 21 December, and Blitzline,
 11 December). Until then the row was Slipstream, Shell Crackers, Bed Battles, Smash Dudes, Blitzline and Long Hunt.
 They sit on the bottom of the first screen on a computer (the wind tunnel stops above them, `--play-h`) and a
-row to swipe under the buttons on a phone or a tall screen. A click plays the game right there (`data-play` is its
+row to swipe under the title block on a phone or a tall screen. A game that is opening (`aria-busy`) has its picture dimmed under a diagonal hatch. A click plays the game right there (`data-play` is its
 folder; `openPlay()`, the same as a typed game address), and the link is the game's page in `play/`, for search engines,
 new tabs, and when the Back Room can't be fetched. Pictures are `play/img/<slug>.webp`, about 160 KB for the six (the JPG is the fallback), loaded
 at low priority. To change one, swap its `<a>`: slug, folder, name and type as in `play/games.json`.
@@ -137,5 +168,6 @@ panels; this happens on phones too (`reveal(html, dir, true)`), because the phon
 also loads the Back Room's "Tell us" feedback bar (`feedback.js`) at the top of the page straight away; its "Which
 game?" list starts with "The website, not a game" (`game: "site"`) for notes about the rest of the site.
 
-**Printing.** The last block in the page's inline `<style>` prints the home page in dark ink on white, whatever the theme. Text
-that is light because it sits on a dark button or picture has to be named there, because paper drops the background.
+**Printing.** The last block in the page's inline `<style>` prints the home page in dark ink on white, whatever the theme
+(it sets every colour token again, so the blueprint's colours never print). Text
+that is light because it sits on an ink ground (the open tab, the primary button, the Experiments block) has to be named there, because paper drops the background.
