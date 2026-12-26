@@ -103,7 +103,7 @@ in `play/` and that one person can play straight away, on a phone too (Long Hunt
 They sit on the bottom of the first screen on a computer (the wind tunnel stops above them, `--play-h`) and a
 row to swipe under the buttons on a phone or a tall screen. A click plays the game right there (`data-play` is its
 folder; `openPlay()`, the same as a typed game address), and the link is the game's page in `play/`, for search engines,
-new tabs, and when the Back Room can't be fetched. Pictures are `play/img/<slug>.jpg`, about 270 KB for the six, loaded
+new tabs, and when the Back Room can't be fetched. Pictures are `play/img/<slug>.webp`, about 160 KB for the six (the JPG is the fallback), loaded
 at low priority. To change one, swap its `<a>`: slug, folder, name and type as in `play/games.json`.
 
 **Invites** (`openInvite()` in the last script; December 2026): an invite link, the home page address and `#<room>`,
