@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-26', version: '2.242.3', title: 'Sandspike: everyone goes for the ball in doubles', kind: 'fix',
+     tags: ['Sandspike'], items: [
+      'Your partner now runs for balls it used to watch land, and jumps to spike the sets you give it.',
+      'The other pair wakes up too: expect a lot more spikes on Normal and up.']},
     {date: '2026-12-26', version: '2.242.2', title: 'Fastbreak: the computer shoots at the buzzer', kind: 'fix',
      tags: ['Fastbreak'], items: [
       'When a quarter is about to end, computer players now let the ball fly from anywhere instead of dribbling out the clock.',

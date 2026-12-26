@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Sandspike: everyone goes for the ball in doubles": "Sandspike: en dobles todos van por el balón",
+    "Your partner now runs for balls it used to watch land, and jumps to spike the sets you give it.": "Tu pareja ahora corre por balones que antes veía caer, y salta a rematar los pases que le colocas.",
+    "The other pair wakes up too: expect a lot more spikes on Normal and up.": "La otra pareja también despierta: espera muchos más remates en Normal y niveles más altos.",
+    "Sandspike": "Sandspike",
     "Fastbreak: the computer shoots at the buzzer": "Fastbreak: la computadora tira sobre la bocina",
     "When a quarter is about to end, computer players now let the ball fly from anywhere instead of dribbling out the clock.": "Cuando un cuarto está por terminar, los jugadores de la computadora ahora lanzan desde cualquier lugar en vez de botar hasta que se acabe el tiempo.",
     "If they're ahead in the last quarter, they still hold on to it.": "Si van ganando en el último cuarto, siguen guardando el balón.",
