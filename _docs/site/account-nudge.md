@@ -86,8 +86,11 @@ one saved sign-in and the frame follows a Google sign-in or sign-out made on the
 **The leaderboard link:** while the page is signed in anonymously it keeps that anonymous user (party.js's), and
 when a Google sign-in arrives on the page it loads `stats.js` with `data-lib` and calls `BackRoomStatsLib.link()`,
 which marks the anonymous Leaderboards entry as merged into the Google one and has the Google entry take its hours
-and bests (README: stats.js). Nothing happens for an account already signed in when the page opened, or when the
-anonymous account has no entry. A small "Saved to your account · just now" line sits in the card's place while
+and bests (README: stats.js). Nothing happens when the anonymous account has no entry. A sign-in made on a page
+without this script (Projects, Productivity, the Marketplace, the shop, `play/`) is covered by `account.js`: it marks the anonymous entry itself and
+leaves a note in this browser (`lk` in `lbs:v2`, see stats.md). When this page opens signed in to that account and
+finds such a note, it loads `stats.js` the same way and calls `BackRoomStatsLib.mergeLinks()`, so the hours are there
+without a game having to be played first. A small "Saved to your account · just now" line sits in the card's place while
 signed in, and a "Restored your skins and records from your account" toast shows once after a restore that changed
 something; a restore that changed something also fires `backroom:avatar`, so a restored name tile colour shows and
 is published straight away rather than after a reload.
