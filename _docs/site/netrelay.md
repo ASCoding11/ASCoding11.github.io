@@ -13,7 +13,7 @@ like it, so a game only changes the line that makes its database:
 **On the relay (20 Nov 2026):** the real-time games: Slither Snake, Slipstream, Boostball, Kartwheel, Rumble Karts,
 Shell Crackers, Backrooms 1v1, Battle Royale, Blockstorm, Sky Duel, Hail Mary, Updraft, Spire, Tumble Trials, Turbo
 Trail, Escapade, Chromaflage, Hush Pools, Putt Putt, Lokop and Tower Defense (Slither Snake first, the rest the same
-evening); Rimshot joined in December 2026.
+evening); Rimshot and Keyed Up joined in December 2026.
 
 **Still on Firebase:** the turn-based and word games (Showdown, Deepword, Props vs Hunters, Puffer Party), Quarry
 (its worlds stay in the room for days), Rampline (boards and community tracks), and the shared nodes `sc-ratings`,
