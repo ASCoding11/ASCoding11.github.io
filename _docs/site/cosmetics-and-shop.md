@@ -350,7 +350,8 @@ the game's Locker (`blockstorm/locker.js`) and nothing is sold.
   transaction with the order, worked out as a target so a repeated or out-of-order event changes nothing twice and a
   won dispute gives them back. The balance may go below zero: such a wallet can't buy, open chests or send gifts
   (`reason: 'negative'`) and counts as owning nothing in `/api/owned?uids=` until emeralds top it up; items already
-  bought stay in the wallet. The shop waits for that ledger line and then shows the new balance. Whether money is
+  bought stay in the wallet. The balance bar shows such a wallet as 0, so the shop also says how far below zero it is
+  (`below()`, `owed()`), before a pack is bought and in the message after. The shop waits for that ledger line and then shows the new balance. Whether money is
   real is decided only by the Stripe key in Cloudflare: with a test key (`sk_test_…`) the shop shows a "Test mode"
   tag (`GET /api/wallet` says `test: true`; the key itself is never sent).
 - **All sales are final; Payment help.** The site never offers a refund: "All sales are final. No refunds." is shown
