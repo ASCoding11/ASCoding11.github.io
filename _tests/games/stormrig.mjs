@@ -214,6 +214,26 @@ export default {
     t.check(Math.abs(fallen) <= .03, 'after a fall a lifted man stands ' + (fallen * 100).toFixed(0) + ' cm off the ground');
     },
 
+    'a hard landing reads from behind: down low, the fist at the ground, no arm stuck out': async t => {
+      await from(t, 4, 1);
+      const land = async () => {
+        await t.eval(() => { const P = SR.G.player; P.god = true; SR.G.foes.forEach(f => { f.ghost = true; }); P.place(410, 24, 708, 0); P.mode = 'air'; });
+        for (let i = 0; i < 6; i++) { await t.eval(() => { SR.In.mouseDY += 130; }); await t.run(50); }
+        await t.eval(() => window.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyV' }))); await t.run(50); await t.eval(() => window.dispatchEvent(new KeyboardEvent('keyup', { code: 'KeyV' })));
+        await t.until(() => SR.G.player.mode === 'ground', 4000, 'the dive does not land'); await t.run(450);
+      };
+      // centimetres above the ground he stands on, and each hand under its own shoulder
+      const shape = () => t.eval(() => { const P = SR.G.player, b = P.actor.bones, V = THREE.Vector3; P.actor.root.updateMatrixWorld(true); const y = n => Math.round((b[n].getWorldPosition(new V()).y - P.pos.y) * 100);
+        return { left: y('upperarm_l') - y('hand_l'), right: y('upperarm_r') - y('hand_r'), fist: y('hand_r'), hips: y('pelvis'), low: Math.min(y('foot_l'), y('foot_r'), y('calf_l'), y('calf_r'), y('hand_l'), y('hand_r')) }; });
+      for (const calm of [false, true]) {
+        await t.eval(c => { SR.settings.shake = !c; SR.settings.flashes = !c; }, calm); await land(); const a = await shape(), how = (calm ? 'with shaking and flashes off, ' : '') + JSON.stringify(a);
+        t.check(a.left >= 20 && a.right >= 20, 'an arm is stuck out level with the shoulder in the landing: ' + how);
+        t.check(a.fist <= 30 && a.hips <= 50, 'he is not down on the ground with a fist to it: ' + how);
+        t.check(a.low >= 0, 'part of him is under the ground: ' + how);
+        await t.run(1500); t.check((await shape()).hips > 75, 'he does not get up again');
+      }
+    },
+
     'the men on a storm mast keep to boards that are drawn under them for as long as the watch lasts': async t => {
       await keep(t, { v: 1, ch: 5, done: {}, cpc: 5, cp: 1 }); await t.load(true);
       await t.eval(() => { const man = SR.Foes.man; window.__men = []; SR.Foes.man = function () { const m = man.apply(this, arguments); __men.push(m); return m; }; });
@@ -299,6 +319,7 @@ export default {
     { name: 'every paint is open', file: 'js/suit.js', find: 'return !!l && (!l.ch ||', put: 'return !!l || (!l.ch ||', test: 'a paint is shut until it is earned, and the one you choose is on the rig and stays' },
     { name: 'the rig flies in its first colours', file: 'js/bird.js', find: "'kittiwake', { livery: SR.save.livery }", put: "'kittiwake', {}", test: 'a paint is shut until it is earned, and the one you choose is on the rig and stays' },
     { name: 'a lamp never goes out', file: 'js/levels/patrol.js', find: 'lamp.k = lamp.n / lamp.par;', put: 'lamp.k = 1;', test: 'Patrol: a lamp is kept if you are in time, and the lamps of all nights earn paint' },
+    { name: 'the hard landing holds one arm out like a signpost', file: 'js/poses.js', find: 'arm([.56, -.64, -.53], [.38, -.66, -.65], [.30, -.62, -.72]', put: 'arm([.74, .30, -.60], [.60, .52, -.61], [.5, .4, -.76]', test: 'a hard landing reads from behind: down low, the fist at the ground, no arm stuck out' },
     { name: 'the lamps of a night are not added', file: 'js/levels/patrol.js', find: 'B.lamps += won;', put: '', test: 'Patrol: a lamp is kept if you are in time, and the lamps of all nights earn paint' },
     { name: 'every chapter is open', file: 'js/menu.js', find: "e.disabled = !open; e.insertBefore(h('i', '', String(c))", put: "e.insertBefore(h('i', '', String(c))", test: 'the chapter list opens what you have reached, keeps your place in each, and a slower time is not the best' },
     { name: 'the last time is the best', file: 'js/menu.js', find: 'd.t = d.t ? Math.min(d.t, t) : t;', put: 'd.t = t;', test: 'the chapter list opens what you have reached, keeps your place in each, and a slower time is not the best' },

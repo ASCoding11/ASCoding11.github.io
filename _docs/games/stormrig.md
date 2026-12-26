@@ -47,6 +47,7 @@ lines or music. Nobody is killed: people are knocked out cold. No swearing or se
 - **Rules worth keeping:** going down is never the end, you always get back up near the fight; on foot, light is what
   gives you away; every blow of a boss shows itself first; whatever a scene sets must also hold when the player skips
   it, and what somebody has to know from it goes on its slide; every new effect has to be looked at on Low too, which draws without the HDR steps; Ctrl is never a control.
+- **The hard landing:** `land3Hit` and `land3` in `js/poses.js`, mixed in `js/bird.js` (`LIVE.land3`). It is wide and low because the game camera is behind him: the fist at the ground and both hands below the shoulders (the test holds it to that). It changes nothing in the simulation.
 - **Men and the ground:** a man stands on the collision ground, not on what is drawn. Where the two differ (the
   heightfield under the Crown is about 25 cm below its turf) his `lift` option makes up the difference. The lift holds only
   at his post: it fades out by 2.5 m from where he started, and is gone once he has fallen or been thrown. A new post needs

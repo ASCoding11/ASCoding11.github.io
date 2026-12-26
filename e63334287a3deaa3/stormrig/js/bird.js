@@ -44,7 +44,9 @@
       // a blow, by the time left until it lands (S.blow, less than nothing before that): drawn back, landed, swung on through
       blow: function (T1) { var h = S.punchS > 0 ? 'R' : 'L', n = S.mv, k = M.smooth(M.inv(-.085, -.004, S.blow)), c = M.smooth(M.inv(.03, n === 'blow' ? .20 : .17, S.blow)); AN.copy(T1, PO[n + 'A' + h]); if (k > .001) AN.mix(T1, PO[n + 'B' + h], k); if (c > .001) AN.mix(T1, PO[n + 'C' + h], c); },
       // feet first against a wall: reaching for it, folded up on it, and off it again (S.wl.t: seconds since the boots met it)
-      wall: function (T1) { var t = S.wl ? S.wl.t : WALL + .2, k = M.smooth(M.inv(-.01, .075, t)), c = M.smooth(M.inv(WALL - .05, WALL + .05, t)); AN.copy(T1, PO.wallO); if (k > .001) AN.mix(T1, PO.wallL, k); if (c > .001) AN.mix(T1, PO.wallP, c); } }, WALL = .24;
+      wall: function (T1) { var t = S.wl ? S.wl.t : WALL + .2, k = M.smooth(M.inv(-.01, .075, t)), c = M.smooth(M.inv(WALL - .05, WALL + .05, t)); AN.copy(T1, PO.wallO); if (k > .001) AN.mix(T1, PO.wallL, k); if (c > .001) AN.mix(T1, PO.wallP, c); },
+      // coming down hard: pressed right into it, then up to the held shape (S.softT: seconds since the boots met the ground)
+      land3: function (T1) { var k = gndW ? 1 - M.smooth(M.inv(.05, .30, S.softT)) : 0; AN.copy(T1, PO.land3); if (k > .001) AN.mix(T1, PO.land3Hit, k); } }, WALL = .24;
     var act = {}; ['land3', 'load', 'crouchUp', 'leap', 'wind', 'beam', 'storm', 'drink', 'paint', 'volley', 'dive', 'brace', 'stand', 'ease', 'push', 'drag', 'slump', 'hitF', 'hitB', 'hitL', 'hitR', 'flail', 'struggle', 'jolt', 'fall', 'skid', 'blow', 'wall'].forEach(function (n) { act[n] = actor.layer(n, { pose: LIVE[n] || PO[n], rate: 7 }); });
     function show(n, w, rate, up) { var l = act[n]; l.to = w; if (rate) l.rate = rate; l.mask = up ? SR.Chars.MASK.upper : null; l.space = null; }
 

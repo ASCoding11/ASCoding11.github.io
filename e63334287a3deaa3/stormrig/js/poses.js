@@ -54,8 +54,11 @@
     // stopping: feet swung ahead, palms thrown out at whatever is coming
     brake: { back: [14, 0, 0], head: [-14, 0, 0], arm: arm([.62, -.34, .71], [.36, .02, .93], [.18, .80, .57], [-.05, -.45, .89], 12), l: leg([.16, -.66, .73], [.04, -.99, .10], [.06, -.35, .93]), r: leg([-.18, -.50, .85], [-.05, -.99, -.05], [-.06, -.35, .93]) },
     // the landing everyone does in front of a mirror: a fist, a knee and a boot on the ground, the other arm flung up behind. The
-    // hips are low; the fist and boots are put on the real ground by the player's code
-    land3: { back: [62, 16, 20], head: [-52, -10, -8], p: [.02, -.43, -.05], armR: arm([-.20, -.95, .24], [.12, -.985, .10], [.05, -.99, .05], [.9, 0, -.4], -8), armL: arm([.74, .30, -.60], [.60, .52, -.61], [.5, .4, -.76], [.2, -.9, -.4], 12), l: leg([.30, .02, .95], [.02, -.995, -.06], [.13, -.58, .80]), r: leg([-.16, -.965, .20], [-.05, -.16, -.985], [-.04, -.88, .30], [-.1, -.2, .97]) },
+    // hips are low; the fist and boots are put on the real ground by the player's code. It is seen from behind, so it is wide: the
+    // front boot out to the left, the knee and the fist out to the right. Narrow, it read as a man standing with one arm out
+    land3: { back: [70, 16, 26], head: [-58, -10, -8], p: [.02, -.60, -.05], armR: arm([-.34, -.93, .14], [-.10, -.99, .08], [-.08, -.99, .08], [.9, 0, -.4], -20), armL: arm([.56, -.64, -.53], [.38, -.66, -.65], [.30, -.62, -.72], [.7, -.5, -.5], 8), l: leg([.66, .02, .75], [.12, -.99, -.06], [.46, -.58, .67]), r: leg([-.62, -.77, .14], [-.62, -.16, -.77], [-.50, -.85, .18], [-.55, -.2, .81]) },
+    // the instant of it: lower still, the back bowed over it, the head down, the arm not yet up
+    land3Hit: { back: [82, 14, 20], head: [-44, -6, -4], p: [.02, -.64, -.05], armR: arm([-.52, -.82, .24], [-.18, -.97, .15], [-.10, -.99, .12], [.9, 0, -.4], -10), armL: arm([.80, -.38, -.46], [.66, -.45, -.60], [.58, -.45, -.68], [.6, -.8, -.1], 6), l: leg([.68, .08, .73], [.14, -.99, -.05], [.46, -.58, .67]), r: leg([-.66, -.74, .12], [-.62, -.14, -.77], [-.50, -.85, .18], [-.55, -.2, .81]) },
     // and the way up out of it
     crouchUp: { back: [22, 6, 4], head: [-18, 0, 0], p: [.01, -.24, -.02], arm: arm([.50, -.80, .30], [.22, -.86, .46], [.1, -.90, .42], [-.9, -.1, .1], 2), l: leg([.24, -.60, .76], [.04, -.93, -.36], [.11, -.58, .81]), r: leg([-.24, -.72, .65], [-.06, -.84, -.54], [-.10, -.58, .81]) },
     // the Big Light winding up: chest offered to the sky's worth of light about to come out of it, elbows back, fists shut

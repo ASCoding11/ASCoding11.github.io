@@ -369,6 +369,9 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **The steam suit's hook ends in the fist** (`stepHook` in kettle.js): whoever hangs on it is pulled by the chest, so arms and legs trail, to a place an arm's length ahead of the hero.
   `S.blow` counts down to the moment they get there, and the fist lands on that step; the body is stopped first (`SR.Rag.drag(..., 0, .97, true)`), or the blow would only slow it down. The
   camera moves out to the side for that half second (`haul`), because straight from behind the hero hides it all.
+* **A hard landing is seen from behind** (poses `land3Hit` then `land3`, mixed by `LIVE.land3` in `js/bird.js` on `S.softT`): pressed into it for the first third of a second, then held down with the front
+  boot out to one side, knee and fist to the other, and the free arm swept low behind. Narrow, or with that arm flung out at shoulder height (arm directions are in the body's frame, not the bowed
+  back's), it read as a man standing up with one arm out. Drawing only: how long he is held is still `S.hardT`.
 * **A burst of the jets is the jets' own flame** (`S.flare`), never a flash left behind in the air. After a dive the view comes up by itself (`SR.Cam.level(pitch, seconds)`), so the landing is
   seen; what the player turns is added, and more than a little of it ends the help.
 * **A menu page fits every screen**: what stands between its heading and its last buttons goes into `div.mid` (`middle` in menu.js), and only that scrolls. While a page is open the display is hidden.
