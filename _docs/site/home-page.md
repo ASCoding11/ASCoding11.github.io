@@ -40,6 +40,8 @@ the styles switch off by themselves once the Back Room opens on the page (`revea
 `<header>` and `section[aria-label="Sections"]`: keep those two as direct children of `.wrap`, and keep `<script>`
 tags out of `.wrap`).
 
+**One font for the Back Room.** The page's fonts `<link>` still asks for Inter Tight, which the home page itself no longer uses: the Back Room's headings are set in it, and when the Back Room opens on this page it brings no font link of its own. The files are only fetched once something is set in the family, so the home page pays nothing for it. Don't remove it.
+
 **The wind tunnel** (`#aero`; the first inline script at the bottom of the page, which holds all of the home page's
 own code): a real two-dimensional airflow simulation (lattice-Boltzmann, D2Q9, with a Smagorinsky term to keep it
 stable) on a coarse grid of about 17,000 cells on a computer and 9,000 on a phone, drawn on a 2-D canvas as smoke
