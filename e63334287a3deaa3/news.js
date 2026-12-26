@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.237', title: 'Blitzline: lifelike players', kind: 'feature',
+     cover: 'Lifelike players', tags: ['Blitzline'], items: [
+      'All twenty-two on the field are now real-looking athletes, with faces behind the masks and proper hands.',
+      'Linemen are built broad and heavy, receivers long and lean.',
+      'Jerseys fold like real cloth, over shoulder pads and tight game trousers.',
+      'Your Locker uniforms, helmets, cleats and touchdown celebrations all carry over.']},
     {date: '2026-12-25', version: '2.236', title: 'Fastbreak: players who look like people', kind: 'feature',
      cover: 'Lifelike players', tags: ['Fastbreak'], items: [
       'All the players on both teams and benches now have true-to-life faces, hair, hands and bodies.',
