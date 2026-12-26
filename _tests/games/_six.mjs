@@ -46,7 +46,7 @@ export function six(slug, more = {}) {
     known: more.known,
     breaks: [
       { name: 'distances are measured wrongly', file: '../geo-data/geo.js', find: 'Math.cos(lat1 * D2R) * Math.cos(lat2 * D2R) * b * b', put: 'b * b', test: 'a wrong country shows how far off it is, the right one wins' },
-      { name: 'the streak starts again every day', file: '../geo-data/geo.js', find: 'o.streak > 0) ? o.streak + 1 : 1', put: 'o.streak > 0) ? 1 : 1', test: 'a wrong country shows how far off it is, the right one wins' },
+      { name: 'the streak starts again every day', file: '../geo-data/geo.js', find: 'o.streak > 0) o.streak++;', put: 'o.streak > 0) o.streak = 1;', test: 'a wrong country shows how far off it is, the right one wins' },
       { name: 'the same country counts twice', file: '../geo-data/geo.js', find: 'if (o.used && o.used(c.id)) {', put: 'if (false) {', test: 'six wrong countries lose, the same one twice does not count' },
       { name: 'the guesses never run out', file: '../geo-data/six.js', find: 'else if (st.guesses.length >= MAX) finish(false);', put: '', test: 'six wrong countries lose, the same one twice does not count' },
       { name: 'the guesses of the day are not kept', file: '../geo-data/six.js', find: 'G.Daily.put(SLUG, {', put: '(function () {})({' },
