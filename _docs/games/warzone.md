@@ -245,7 +245,7 @@ ran. Now a click is kept 0.3 s (`TAP`, `js/weapon.js`) and wanting to fire stops
 fires faster than its own rate, which is what the other pages' hit check allows (`GUN` and `often()`, `js/mp.js`: the M1's
 5 a second against 5.5). A click kept as the menu opens or the match ends is dropped. A button
 still down stops no run while no round can come from it (`able`: in a reload, empty, a grenade in hand, or the M1's one
-round gone), but a new click on an empty gun does, and reloads it; the campaign is not that kind yet. By touch (`MO.touch`) Warzone is as it was, not tried
+round gone), but a new click on an empty gun does, and reloads it. The campaign does the same. By touch (`MO.touch`) Warzone is as it was, not tried
 yet: there a held Fire goes on firing the M1 by itself. F, G and R pressed while your hands are busy are still lost here.
 
 **You come in looking along the way out (25 December 2026; test: `versus-map.js`).** `wayOut()` in `js/mp.js` turns

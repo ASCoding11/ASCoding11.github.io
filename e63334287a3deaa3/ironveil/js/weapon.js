@@ -355,8 +355,8 @@
     const P = MO.player, I = MO.input, A = MO.audio;
     cool -= dt; heat = Math.max(0, heat - dt * 1.6); dryT -= dt; noneT -= dt; meleeT = Math.max(0, meleeT - dt); meleeCool -= dt; W.inspT = Math.max(0, W.inspT - dt); sinceShot += dt;
     const solo = !MO.mp, kept = solo || !MO.touch; tap = !kept || !P.alive || !solo && (MO.mp.menu || MO.mp.state !== 'match') ? 0 : I.fireP ? TAP : Math.max(0, tap - dt);
-    const able = solo || !W.reloading && !(W.stowK > 0.02);      // (Warzone: a button still down stops no run while no round can come from it: in a reload, empty, a grenade in hand, or the M1's one round gone. A new click on an empty gun does: it reloads)
-    W.shooting = kept && P.alive && (able && (I.fire && (solo || G.auto && S.ammo > 0) || tap > 0) || sinceShot < (MO.touch ? 0.45 : 0.2));
+    const able = !W.reloading && !(W.stowK > 0.02);      // (a button still down stops no run while no round can come from it: in a reload, empty, a grenade in hand, or the M1's one round gone. A new click on an empty gun does: it reloads)
+    W.shooting = kept && P.alive && (able && (I.fire && S.ammo > 0 && (G.auto || MO.touch) || tap > 0) || sinceShot < (MO.touch ? 0.45 : 0.2));
     const thr = solo && MO.actions.throwT >= 0;
     if (solo) {
       const k = I.meleeP ? 'f' : I.nadeP ? 'g' : I.reloadP ? 'r' : '';
