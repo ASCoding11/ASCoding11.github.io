@@ -2865,6 +2865,7 @@ function tryBuild(s,owner,quiet,oid){
   if(owner&&owner.local){const sh=pieceShape(s,0);if(wouldTrap(sh.boxes,sh.rps))return false}
   const pc=makePiece(s,oid||(owner?(owner===player?myId():owner.id):null));if(!pc)return false;
   clearBodies(pc);
+  if(!quiet&&owner)owner.builtAt=performance.now();   // (drawing only: poseModel's building arms)
   if(!quiet&&!RM){pc.pop=0;pops.add(pc);redraw(pc);buildDust(s,false)}
   if(!quiet){const c=pieceCentre(s),own=owner===player;sndAt(own?null:c);sfxBuild(own?1:1/(1+camera.position.distanceTo(c)*.08));sndAt()}
   return true;
@@ -4398,7 +4399,12 @@ const POSES={rest:pose({}),
   fall:pose({L:[0,2.1,-.05,.95],R:[0,-1.7,.05,.95]}),      // skydiving: upper arms out to the sides, forearms bent up toward the head
   glide:pose({L:[1.25,.3,-.3,1],R:[1.25,0,.3,1]}),                    // reaching up (armIK then puts the hands on the handles)
   jump:pose({lean:.1,L:[2.05,.3,-.35,.5],R:[2.05,0,.35,.5]}),        // leaving the Drifter: arms up
-  dive:pose({L:[-2.2,.25,-.22,.2],R:[-2.2,-.25,.22,.2]})};            // diving head first: the arms swept back along the body
+  dive:pose({L:[-2.2,.25,-.22,.2],R:[-2.2,-.25,.22,.2]}),             // diving head first: the arms swept back along the body
+  build:pose({lean:-.04,L:[-.55,.55,-.12,.35],R:[-.75,-.55,.3,.7]})};   // building: the gun away, both hands out in front (a placed piece: BUILD_JAB)
+// Building (drawing only; nothing new is sent): you in build mode, or anyone for BUILD_HOLD ms after placing a piece
+// (tryBuild's owner.builtAt: yours, a bot's, or another player's build event) until they shoot or swing. BUILD_JAB is added
+// as a piece goes up: the right hand thrown up and out, the chest turning into it, a dip at the knees when standing still.
+const BUILD_HOLD=450,BUILD_JAB=[[0,-.14],[1,.3],[14,.07],[5,1.4],[6,-.6],[7,.3],[13,-.3],[2,-.2],[3,.25],[12,.3]];
 // The crowbar's swing (November 2026, remade for weight), keyed in seconds from the press, with how each stretch eases (0 in
 // and out, 1 speeding up, 2 slowing down); null is the pose it starts from (whatever was showing, so swings chain without a
 // jump) and goes back to. The keys are joined by a smooth curve (Catmull-Rom through them), so the bar's head travels in
@@ -7808,7 +7814,7 @@ function animModel(e,dt){
   let z=u.z;const b=u.bones,fresh=!z;if(fresh)z=u.z={l:[0,1].map(()=>new THREE.Quaternion()),l0:[0,1].map(()=>new THREE.Quaternion()),a:[2,3,4,5].map(()=>new THREE.Quaternion()),a0:[2,3,4,5].map(()=>new THREE.Quaternion()),k:[0,0],k0:[0,0],d:0,d0:0,tl:0,ta:0};
   const drop=m.position.y-e.pos.y-(e.sy||0);
   if(!fresh){
-    const lk=u.lk!==z.lk,gk=u.gk!==z.gk;
+    const lk=u.lk!==z.lk,gk=u.gk!==z.gk||u.bld!==z.bld;
     if(lk){z.tl=EASE_LEG;for(let i=0;i<2;i++){z.l0[i].copy(z.l[i]);z.k0[i]=z.k[i]}z.d0=z.d}
     if(gk||lk&&!u.swOn){z.ta=EASE_ARM;for(let i=0;i<4;i++)z.a0[i].copy(z.a[i])}   // (not in the middle of a swing of the crowbar)
     if(z.tl>0){z.tl-=dt;const t=clamp(z.tl/EASE_LEG,0,1),k=t*t*(3-2*t);for(let i=0;i<2;i++){const L=u.legs[i];L.quaternion.slerp(z.l0[i],k);L.k+=(z.k0[i]-L.k)*k}m.position.y+=(z.d0-drop)*k}
@@ -7816,7 +7822,7 @@ function animModel(e,dt){
       if(g)handAt(u,_zA).invert();for(let i=0;i<4;i++)b[i+2].quaternion.slerp(z.a0[i],k);
       if(g){const g_=u.gun;g_.updateMatrix();handAt(u,_zB).multiply(_zA).multiply(g_.matrix).decompose(g_.position,g_.quaternion,g_.scale)}}
   }
-  z.lk=u.lk;z.gk=u.gk;z.d=m.position.y-e.pos.y-(e.sy||0);
+  z.lk=u.lk;z.gk=u.gk;z.bld=u.bld;z.d=m.position.y-e.pos.y-(e.sy||0);
   for(let i=0;i<2;i++){z.l[i].copy(u.legs[i].quaternion);z.k[i]=u.legs[i].k}for(let i=0;i<4;i++)z.a[i].copy(b[i+2].quaternion);
 }
 function poseModel(e,dt){
@@ -7920,13 +7926,16 @@ function poseModel(e,dt){
     u.lsV=(u.lsV||0)+((-u.roll*1.3-(u.ls||0))*26-(u.lsV||0)*3.6)*h;u.ls=(u.ls||0)+u.lsV*h;const sw=e.glide?u.ls*fl:0,kc=e.glide?Math.sin(now*.0037)*.09*fl:0;
     L0.rotation.set(-.28+gw+kc,0,-u.roll*.25+sw*.55,'XYZ');L1.rotation.set(-.36-gw-kc,0,-u.roll*.25+sw*.55,'XYZ');L0.k=.35+gw+Math.max(0,kc);L1.k=.45-gw+Math.max(0,-kc)}
   if(e.local)setHeldModel(m,heldKey(e),heldItem(e)?heldItem(e).r:-1);
+  const since=now-(e.builtAt||-1e9),bld=!air&&!lh&&!e.glide&&!e.dn&&e.st==='ground'&&(e===player?mode==='build':since<BUILD_HOLD&&!(e.shotAt>e.builtAt)&&!(e.swAt>e.builtAt));
+  u.bld=bld;if(bld)u.gun.visible=false;
+  u.bj=bld&&!RM?(u.bj||0)+((since<160?1:0)-(u.bj||0))*(1-Math.exp(-dt*(since<160?20:9))):0;   // (eased both ways, so turbo building holds the hand up rather than twitching it)
   // ---- arms and chest (see POSES): the pose for what you're doing, blended over about a fifth of a second (the skydive
   // over half a second, from the jump), then running, the crowbar's swing on the real clock from when it started (yours,
   // a bot's, or another player's shot event, so it agrees with the hit), and the hands put on the glider's handles or the
   // crowbar's handle (armIK)
   if(far&&!u.gun.visible&&u.pfar)return;u.pfar=far;   // past 70 m the arms keep their last pose
-  const cb=u.gk==='cb'&&!air&&!lh&&!e.glide,gh=!air&&!lh&&!e.glide&&WEAP[u.gk]?GHOLD[famOf(u.gk)==='pi'?'one':'two']:null,hh=!air&&!lh&&!e.glide&&HHOLD.w[u.gk]?HHOLD:null,
-    tg=air?POSES.fall:e.glide?(GS?GS.pose:POSES.glide):cb?POSES.cb:gh?(gh.one&&e.aimK>.5?gh.PA:gh.P):hh?hh.P:POSES.rest,pb=u.pb,k12=1-Math.exp(-dt*(air?7:12));
+  const cb=u.gk==='cb'&&!air&&!lh&&!e.glide&&!bld,gh=!air&&!lh&&!e.glide&&!bld&&WEAP[u.gk]?GHOLD[famOf(u.gk)==='pi'?'one':'two']:null,hh=!air&&!lh&&!e.glide&&!bld&&HHOLD.w[u.gk]?HHOLD:null,
+    tg=air?POSES.fall:e.glide?(GS?GS.pose:POSES.glide):bld?POSES.build:cb?POSES.cb:gh?(gh.one&&e.aimK>.5?gh.PA:gh.P):hh?hh.P:POSES.rest,pb=u.pb,k12=1-Math.exp(-dt*(air?7:12));
   for(let i=0;i<POSE_N;i++)pb[i]+=(tg[i]-pb[i])*k12;
   u.cbw=(u.cbw||0)+((cb||gh&&gh.one?1:0)-(u.cbw||0))*k12;   // (the arms free to swing when running: the crowbar's left arm, and the pistol's)
   const pf=u.pf;pf.set(pb);
@@ -7966,6 +7975,8 @@ function poseModel(e,dt){
   if(u.relT<SWING_REL&&!RM){u.relT+=dt;const r=clamp(u.relT/SWING_REL,0,1),k=r*r*(3-2*r);for(let j=0;j<POSE_N;j++)pf[j]=u.sr[j]+(pf[j]-u.sr[j])*k}
   if(dip&&e.onGround){m.position.y-=dip*.045*BS;L0.k+=dip*.22;L1.k+=dip*.3;L0.rotation.x+=dip*.1;L1.rotation.x+=dip*.12}
   u.po.set(pf);
+  if(u.bj>.001){for(const [i,v] of BUILD_JAB)pf[i]+=v*u.bj;
+    if(e.onGround&&sp<.5){m.position.y-=u.bj*.04*BS;L0.k+=u.bj*.2;L1.k+=u.bj*.28;L0.rotation.x+=u.bj*.09;L1.rotation.x+=u.bj*.11}}
   if(LX&&(e.lxo||e.lxForce))LX.emote(e,u,pf,m,now);   // an emote or a victory pose from the Locker's extras (locker-extra.js)
   if(hh){const q=healAt(e,u,k8);if(u.hd)pf[0]+=(.2+.03*HL.b)*q;else{pf[0]-=.17*q;pf[1]+=.09*HL.s*q}}else u.hk=0;   // a heal: the head back to drink, or bent over a wound (healAt)
   posePut(u,pf);if(lh)lowArms(e,u,0);

@@ -170,6 +170,18 @@ export default {
       await t.key('w', 300); t.same(await have(), [[null, null, null, null], 5, 30], 'what you have before you get there'); for (let i = 0; i < 4; i++) { await t.eval(() => { const i = __dz.itemList[0]; if (i) __dz.teleport(i.x, i.z, i.y); }); await t.run(250); } const got = await have(); t.same([got[0].filter(Boolean).sort(), got[1], got[2], await things()], [[['bd', 0, 4], ['hr', 3, 7]], 50, 50, []], 'what you have after walking over it all, and what still lies there');
       await t.eval(() => { const D = __dz, p = D.player; p.inv = ['ar', 'sm', 'sg', 'pi'].map(t => ({ t, r: 0, n: 1 })); D.selectSlot(p, -1); D.addItem({ id: 'test1', t: 'sr', r: 4, n: 3, x: p.pos.x + 0.5, y: p.pos.y, z: p.pos.z }); }); await t.key('2'); await t.run(500); t.same(await things(), [['sr', 4, 3]], 'the sniper on the ground with your four slots full'); await t.key('g'); await t.run(200); t.same([(await have())[0], await things()], [[['ar', 0, 1], ['sr', 4, 3], ['sg', 0, 1], ['pi', 0, 1]], [['sm', 0, 1]]], 'your slots after G, and what you put down');
     },
+    'building puts the gun away and throws a hand up for each piece, yours and a bot\'s': async t => {
+      await field(t);
+      // whether the gun shows, and how far the right upper arm points up (-1 hanging, 0 straight ahead)
+      const look = who => t.eval(who => { const D = __dz, e = who ? __b : D.player, u = e.model.userData; return [u.gun.visible, +D.player.pos.clone().set(0, 0, -1).applyQuaternion(u.bones[3].quaternion).y.toFixed(2)]; }, who);
+      const put = (type, who) => t.eval(([type, who]) => __dz.tryBuild(__dz.playerBuildSpec(type), who ? __b : __dz.player), [type, who]);
+      await t.eval(() => { const D = __dz; D.give('ar', 0); D.selectSlot(D.player, 0); }); await t.run(900); t.same((await look())[0], true, 'the gun shows before you build');
+      await t.eval(() => { __dz.mode = 'build'; }); await t.run(600); const ready = await look(); t.same(ready[0], false, 'the gun shows in build mode');
+      t.need(await put('wall'), 'no wall went up'); await t.run(150); const up = await look(); t.check(up[1] > ready[1] + 0.5, `the right arm went from ${ready[1]} to ${up[1]} as the wall went up`);
+      await t.run(900); const down = await look(); t.check(Math.abs(down[1] - ready[1]) < 0.15, `the arm stayed at ${down[1]} afterwards, not ${ready[1]}`);
+      await t.eval(() => { __dz.mode = 'combat'; }); await t.run(50); t.same((await look())[0], true, 'the gun shows straight after build mode');
+      const was = await look(1); await t.eval(() => { __dz.player.yaw += Math.PI; }); t.need(await put('wall', 1), 'no second wall went up'); await t.run(150); const bot = await look(1); t.check(bot[1] > was[1] + 0.5, `a bot's right arm went from ${was[1]} to ${bot[1]} as its piece went up`);
+    },
   },
   online: {
     join: async (t, room) => { await t.page.fill('#name', t.uid.slice(0, 8)); await t.page.fill('#room', room); await t.press('#joinRoom'); await t.needs(() => __dz.lobbyShown, 12000, 'could not get into the room'); },
@@ -211,6 +223,7 @@ export default {
     { name: 'the view stays where it was after a knockout', find: 'kc=self?killCam():0;', put: 'kc=0;', test: 'knocked out, the view turns to whoever did it, and you read how far off they were and what they had left' },
     { name: 'the match goes on with one left', find: 'if(t>6&&curMatch===MS.id){const al=aliveIds();if(al.length<=1){', put: 'if(t>6&&curMatch===MS.id){const al=aliveIds();if(al.length<=0){', test: 'the last one standing wins' },
     { name: 'the storm does nothing', find: 'if(!outsideStorm(e,S)){e.stormAcc=0;return}', put: 'return;', test: 'the storm hurts outside the circle, not inside, and can put you out' },
+    { name: 'building has no movement', find: 'if(!quiet&&owner)owner.builtAt=performance.now();', put: '', test: 'building puts the gun away and throws a hand up for each piece, yours and a bot\'s' },
     { name: 'walls are free', find: 'if(tryBuild(sp,p)){p.mats-=COST;', put: 'if(tryBuild(sp,p)){', test: 'a wall costs ten scrap, and there is none without' },
     { name: 'the name is not kept', find: "||'Glider';store.set('name',myName)", put: "||'Glider'" },
   ],

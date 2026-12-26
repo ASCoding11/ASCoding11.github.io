@@ -444,6 +444,13 @@ and a knockout topples over as before. Against the sine curves it replaced: the 
 instead of 18, a planted foot stays put (it slipped 1.1 cm a picture), and nothing goes under the ground (3 cm
 before); one character costs about 0.001 ms more.
 
+**Building (December 2026):** building used to have no movement at all (the rifle stayed up as walls appeared).
+Now, in build mode, the gun is put away and both hands come out in front (`POSES.build`); each piece placed throws the right
+hand up and out with a turn of the chest and, standing, a dip at the knees (`BUILD_JAB`), eased so turbo building holds it up.
+Everyone gets it from `tryBuild` noting `owner.builtAt`: you, bots, and other players from their build events, who show it for
+`BUILD_HOLD` (450 ms) after a piece and drop it at once when they shoot or swing (their build mode itself is not sent). It is
+drawing only. Reduced motion keeps the pose without the throw.
+
 **Down, picking up and healing (December 2026):** knocked down in Duos or Trios, the knees give, then the body comes down on its hands
 (`u.dk`, .55 s), and getting up is the same backward; the camera goes down and up with it (`camLow`). They crawl on hands and
 knees, left hand with right knee (`lowBody`, `lowArms`, `crawlAt`): each stays where it came down while the body goes over it, also
