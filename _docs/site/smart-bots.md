@@ -17,7 +17,7 @@ Mark each line when it is merged.
 
 1. **First:** Hunger Trials (done, #1605).
 2. **Shooters and fighters:** Shell Crackers (done, #1676), Blockstorm (done, #1965), Battle Royale (done, #2013; Solo and Zone Wars), Bed Battles (done, #1707), Sky Duel (done, #1977), Backrooms 1v1–4v4 (done, #2017; practice),
-   Smash Dudes (done, #2018), Lokop (done, #2020), WWII: Frontline, WWII: Ironwing, WWII Frontline: Warzone.
+   Smash Dudes (done, #2018), Lokop (done, #2020), WWII: Frontline (done, #2025), WWII: Ironwing, WWII Frontline: Warzone.
 3. **Sports and duels:** Boostball, Rimshot, Sandspike, Glidepuck, Sumo Duel, Tank Duel, Blitzline, Fastbreak,
    Pitchside, Golf Tour.
 4. **Racing:** Slipstream, Rumble Karts, Slide Squad, Full Paddock.
