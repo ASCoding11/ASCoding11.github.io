@@ -50,9 +50,10 @@ and sinks when let go, the **Pinwheel** flips between floor and ceiling on each 
 while held and dives when let go, and the **Frog** jumps higher the longer you hold (1.3 to 3.6 units). Gates across
 the whole height change the form, gravity, speed or size (small forms are about two thirds the size); bounce pads fire
 on touch, rings take a press while you're inside them. Hitting the side of a block or touching a burr ends the run at
-once (the hurt box is 72% of the drawing; a block corner clipped by under about 0.2 units is stepped onto; the floor
-behind a hole lets you step up 0.25, any deeper and it is a wall, or a narrow hole could be rolled over), and the next
-attempt starts 0.32 s later with the music back at the top.
+once (the hurt box is 72% of the drawing; a block corner clipped by under about 0.2 units is stepped onto, and a block
+met from the side any deeper than half the square is a wall, never a lift to its top: a way in that a level leaves too
+high to reach is a fault in the level; the floor behind a hole lets you step up 0.25, any deeper and it is a wall, or
+a narrow hole could be rolled over), and the next attempt starts 0.32 s later with the music back at the top.
 
 **Levels** (`BV.LEVELS`, built by `BV.Builder` from small text grids, one character a unit; the legend is above
 `Builder`): 1 First Fold (119 BPM, 1:04, jumping), 2 Kite Weather (132 BPM, 1:09, Float and pads), 3 Turnstile (140
