@@ -409,8 +409,7 @@
   /* what brought you down: with what, from how far and from which side, as you were facing (read as you fall, before the view tips over) */
   function fromWhere(by) {
     const P = MO.player, gun = T(HOW[by.how] || 'rifle'); if (by.how === 'grenade' || by.how === 'melee' || !isFinite(by.x) || !isFinite(by.z)) return gun;
-    const dx = by.x - P.pos.x, dz = by.z - P.pos.z, rel = MO.angDiff(P.yaw + Math.PI, Math.atan2(dx, dz)), a = Math.abs(rel);
-    return T('{g}, {d} m, {w}', { g: gun[0].toUpperCase() + gun.slice(1), d: Math.max(1, Math.round(Math.hypot(dx, dz))), w: T(a < 0.6 ? 'in front of you' : a > 2.4 ? 'behind you' : rel > 0 ? 'on your left' : 'on your right') });
+    return T('{g}, {d} m, {w}', { g: gun[0].toUpperCase() + gun.slice(1), d: Math.max(1, Math.round(Math.hypot(by.x - P.pos.x, by.z - P.pos.z))), w: T(P.sideOf(by.x, by.z)) });
   }
   /* what bots.js may use, and how it tells the room (its page is the judge's) */
   MP.forBots = { map: MAP, SP: SP, points: (d) => { if (!d[0] && !d[1]) return; for (const t of [0, 1]) sc[t] = Math.min(round.lim, sc[t] + d[t]); Net.refs.rounds.hold.child('sc').set(sc.slice()).catch(() => {}); }, TV: TV, round: () => round, inMatch: inMatch, bots: bots, safe: () => protectT > 0, spawnAt: spawnAt, teamOf: teamOf, take: take,
