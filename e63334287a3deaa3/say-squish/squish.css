@@ -98,3 +98,8 @@ svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:3;stroke-l
   .page.low{justify-items:end}.logo{right:55%;top:calc(var(--st) + 14px)}.sheet{padding:12px 14px;gap:8px}.go{min-height:52px;font-size:22px}
 }
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+/* secret dares: on the card, in the round, and afterwards */
+#inDare{display:grid;gap:1px;margin:0;padding:6px 14px 8px;font-size:19px;line-height:1.15;background:var(--star);border:3px solid var(--ink);border-radius:14px}#inDare[hidden],#dare[hidden],.dares[hidden]{display:none}
+#dare{max-width:88%;padding:2px 12px 3px;font-size:16px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--star);border:3px solid var(--ink);border-radius:99px}#dare.on{background:#3f9d63;color:#fff}#dare.hit{animation:dare .4s ease-out}
+@keyframes dare{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
+.dares{font-size:18px}.dares::before{content:'Secret dares';font-size:19px;font-weight:700}

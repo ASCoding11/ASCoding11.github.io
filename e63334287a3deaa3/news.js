@@ -117,6 +117,15 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.114', title: 'Marketplace: see it before you buy it', kind: 'fix',
+     tags: ['Marketplace'], items: [
+      'Every new Marketplace listing now needs at least one photo.',
+      'Changing a listing no longer drops its photos if you open the photo picker and close it again.']},
+    {date: '2026-12-25', version: '2.233.113', title: 'Sharper storm chasers in Blockstorm', kind: 'fix',
+     tags: ['Blockstorm'], items: [
+      'Bots go for the flag in capture the flag and run it home, so keep someone back to guard yours.',
+      'They turn on whoever is shooting them, look where they last saw you, and duck behind cover when they\'re hurt.',
+      'They race you to a ready storm core, and shove when you\'re standing near an edge.']},
     {date: '2026-12-25', version: '2.233.112', title: 'Marketplace: sellers see that payouts need a US bank', kind: 'fix',
      tags: ['Marketplace'], items: [
       'Setting up payouts now says up front that sellers have to be in the United States.']},

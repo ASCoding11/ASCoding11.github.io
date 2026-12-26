@@ -136,14 +136,26 @@
   var seen = '';
   function turnTo() {
     var key = M.id + ':' + M.at + ':' + M.ph; if (key === seen || M.ph === 'play' && !M.S) return; var was = seen; seen = key; $('card').hidden = true; put($('count'), '');
-    if (M.ph === 'intro') card(); else if (M.ph === 'play') round(); else if (M.ph === 'marks') { shelf(); $('mkT').textContent = M.at + 2 === M.plan.length ? 'One round to go' : 'So far'; $('mkL').replaceChildren.apply($('mkL'), Al.board(M, me, true)); $('mkN').textContent = M.plan[M.at + 1] ? 'Next: ' + Sh.title(M.plan[M.at + 1]) : ''; go('marks'); Snd.play('cheer'); Snd.music(''); } else finish(was);
+    if (M.ph === 'intro') card(); else if (M.ph === 'play') round(); else if (M.ph === 'marks') { shelf(); $('mkT').textContent = M.at + 2 === M.plan.length ? 'One round to go' : 'So far'; $('mkL').replaceChildren.apply($('mkL'), Al.board(M, me, true)); dareList('mkDares'); $('mkN').textContent = M.plan[M.at + 1] ? 'Next: ' + Sh.title(M.plan[M.at + 1]) : ''; go('marks'); Snd.play('cheer'); Snd.music(''); } else finish(was);
   }
   function shelf() { crowd(Sh.ranks(M).slice(0, 5).map(function (r) { return { look: M.seats[r.i].look }; })); V.set = SQ.place(M.plan[M.at]); }
   function card() {
     var p = M.plan[M.at], a = Sh.ABOUT[p.kind], l = M.plan.length, own = job != null ? Sh.JOBS[job] : null, mine = me >= 0 ? M.seats[me].look : look; $('inK').textContent = own ? 'Job ' + (job + 1) + ': ' + own.n + '. ' + own.by + '.' : l > 1 ? 'Round ' + (M.at + 1) + ' of ' + l + (p.dbl ? '. Double points!' : '') : 'One round';
     $('inRow').hidden = l < 2; if (l > 1) $('inRow').replaceChildren.apply($('inRow'), M.plan.map(function (q, i) { var li = el('li', i < M.at ? 'was' : i === M.at ? 'now' : ''); li.append(thumb(q.kind, q.tw)); li.title = Sh.title(q); return li; }));
-    $('inT').textContent = Sh.title(p); $('inGo').textContent = a.go; $('inTip').textContent = p.tw ? Sh.TW[p.tw].tip : a.tip; $('inTip').hidden = !!own && !p.tw; [['exY', 1], ['exN', 0]].forEach(function (q) { $(q[0]).replaceChildren(D.example(p.kind, p.tw, q[1], mine, 320)); }); $('inAims').hidden = !own; if (own) $('inAims').replaceChildren.apply($('inAims'), ticksList(aims(own), [], saved()[job] | 0));
+    $('inT').textContent = Sh.title(p); $('inGo').textContent = a.go; $('inTip').textContent = p.tw ? Sh.TW[p.tw].tip : a.tip; $('inTip').hidden = !!own && !p.tw; [['exY', 1], ['exN', 0]].forEach(function (q) { $(q[0]).replaceChildren(D.example(p.kind, p.tw, q[1], mine, 320)); }); $('inAims').hidden = !own; if (own) $('inAims').replaceChildren.apply($('inAims'), ticksList(aims(own), [], saved()[job] | 0)); dareCard();
     crowd(M.seats.slice(0, 5).map(function (s) { return { look: s.look }; })); V.set = SQ.place(p); tapped = false; $('ready').disabled = false; put($('ready'), 'Ready'); go('intro'); Snd.play('card'); Snd.music('');
+  }
+  // Secret dares (Sh.dare): on the card, a little sign in the round, and who did theirs afterwards. Only ever your own until the round is over
+  function seat() { return mode === 'solo' ? 0 : M.seats.findIndex(function (s) { return s.uid === Net.uid; }); }
+  function dareCard() { var i = seat(), d = Sh.dare(M, M.at, i), t = d && Sh.dareText(M, d, i); $('inDare').hidden = !d; if (d) $('inDare').replaceChildren(el('b', '', 'Secret dare, +' + d.pts), el('span', '', t.charAt(0).toUpperCase() + t.slice(1) + '.' + (M.seats.some(function (q, j) { return j !== i && (q.uid || !q.bot); }) ? ' Don\'t tell!' : ''))); }
+  function dareSign() {
+    var d = me >= 0 ? Sh.dare(M, M.at, me) : null, got = d ? Sh.dared(M, M.at, me) : 0, done = !!d && got >= d.n, e = $('dare'); e.hidden = !d; if (!d) return;
+    put(e, done ? 'Dare done! +' + d.pts : Sh.dareText(M, d, me, true) + ' ' + got + '/' + d.n); e.classList.toggle('on', done); if (done && !V.dared) { V.dared = true; again(e, 'hit'); Snd.play('good'); }
+  }
+  function dareList(id) {
+    var own = seat(), l = M.seats.map(function (s, i) { var d = Sh.dare(M, M.at, i), got = d ? Sh.dared(M, M.at, i) : 0, on = !!d && got >= d.n; return d && { i: i, on: on, t: (i === own ? 'You' : s.name) + ': ' + Sh.dareText(M, d, own) + (on ? '. +' + d.pts : got ? '. Only ' + got : '. Not once') }; });
+    l = l.filter(function (q) { return q && (q.on || q.i === own); }).sort(function (a, b) { return (b.i === own) - (a.i === own); }).slice(0, 4);
+    $(id).hidden = !l.length; $(id).replaceChildren.apply($(id), ticksList(l.map(function (q) { return q.t; }), l.map(function (q) { return q.on; }), 0));
   }
   function ticksList(l, got, had) { return l.map(function (t, i) { var li = el('li', got[i] || had >> i & 1 ? 'on' : ''); li.append(el('i'), el('span', '', t)); return li; }); }
   $('ready').onclick = function () { tapped = true; Snd.play('tap'); if (mode === 'net') { Net.ready = Net.token(M); Net.sendT = 0; $('ready').disabled = true; } };
@@ -158,7 +170,7 @@
   var moved = 0;
   function finish(was) {
     if (over) return; over = true; var r = Sh.ranks(M), top = r.filter(function (q) { return q.rank === 1; }), mine = r.filter(function (q) { return q.i === me; })[0], won = mine && mine.rank === 1; V = null; crowd([{ look: M.seats[r[0].i].look }]);
-    $('endT').textContent = won ? top.length > 1 ? 'You share first place!' : 'You win!' : Al.headline(M); $('endAims').hidden = job == null;
+    $('endT').textContent = won ? top.length > 1 ? 'You share first place!' : 'You win!' : Al.headline(M); $('endAims').hidden = job == null; dareList('endDares');
     if (job != null) { var j = Sh.JOBS[job], got = Sh.ticks(M, j), s = saved(), had = s[job] | 0, v = had | (got[0] ? 1 : 0) | (got[1] ? 2 : 0) | (got[2] ? 4 : 0); while (s.length < Sh.JOBS.length) s.push(0); s[job] = v; store.set('solo', s.join('.')); $('endAims').replaceChildren.apply($('endAims'), ticksList(aims(j), got, had)); if (!won) $('endT').textContent = v & ~had ? 'Job done!' : v ? 'Done before' : 'Try that again'; put($('again'), v && job + 1 < Sh.JOBS.length ? 'Next job' : 'Try again'); }
     else put($('again'), mode === 'net' ? 'Back to the room' : one ? 'Again' : 'Another show'); Sh.photos(M).forEach(words); M.favs = M.favs || {}; Al.show(M, me, liked); Al.hearts(M, voter(), mode === 'solo'); go('end'); Snd.music(''); Snd.play(won ? 'win' : mine && mine.rank === M.seats.length ? 'bad' : 'cheer');
   }
@@ -175,7 +187,7 @@
   // ------------------------------------------------------------------ during a round
   function say(who, t, small) { put($('sayWho'), who); var k = t + (small || ''); if ($('sayWhat').__k !== k) { $('sayWhat').__k = k; $('sayWhat').textContent = t; if (small) $('sayWhat').append(el('small', '', small)); $('say').classList.toggle('big', !!small); if (!small) $('say').classList.remove('big'); again($('say'), 'pop'); } }
   function chips() { var S = M.S; $('chips').replaceChildren(); V.chips = V.looks.map(function (l, i) { var e = el('div', 'chip' + (i === me ? ' me' : '')), k = document.createElement('canvas'), b = el('span', '', '0'); k.width = 92; k.height = 74; D.portrait(k.getContext('2d'), l, 46, 104, 70, { smile: 0.7 }); e.append(k, b); e.title = V.names[i]; $('chips').append(e); return { e: e, b: b }; }); scores(S); }
-  function scores(S) { if (!V || !V.chips || !S) return; var top = Math.max.apply(null, S.ps.map(function (p) { return p.sum; })); V.chips.forEach(function (q, i) { put(q.b, String(S.ps[i].sum)); q.e.classList.toggle('top', top > 0 && S.ps[i].sum === top); }); }
+  function scores(S) { if (!V || !V.chips || !S) return; var top = Math.max.apply(null, S.ps.map(function (p) { return p.sum; })); V.chips.forEach(function (q, i) { put(q.b, String(S.ps[i].sum)); q.e.classList.toggle('top', top > 0 && S.ps[i].sum === top); }); dareSign(); }
   function word(t, p, col, dx) { if (fx.filter(function (q) { return q.k === 'w'; }).length > 1) return; fx.push({ k: 'w', t: t, x: p.x + (dx || 0), y: p.y + 1.5, z: p.z, a: 0, life: 0.7, r: (Math.random() - 0.5) * 0.4, c: col || C.paper }); }
   function puff(p, n, col) { for (var i = 0; i < n; i++) { var a = Math.random() * 6.28; fx.push({ k: 'p', x: p.x, y: p.y + 0.06, z: p.z, vx: Math.cos(a) * 1.6, vy: 0.6 + Math.random(), vz: Math.sin(a) * 0.8, a: 0, life: 0.35 + Math.random() * 0.25, c: col || C.paper, r: 0.06 + Math.random() * 0.08 }); } }
   function event(e) {

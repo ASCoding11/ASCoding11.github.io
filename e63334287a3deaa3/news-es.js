@@ -7,6 +7,15 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Marketplace: see it before you buy it": "Marketplace: míralo antes de comprarlo",
+    "Marketplace": "Marketplace",
+    "Every new Marketplace listing now needs at least one photo.": "Cada anuncio nuevo del Marketplace ahora necesita al menos una foto.",
+    "Changing a listing no longer drops its photos if you open the photo picker and close it again.": "Al cambiar un anuncio, sus fotos ya no se pierden si abres el selector de fotos y lo cierras.",
+    "Sharper storm chasers in Blockstorm": "Cazatormentas más listos en Blockstorm",
+    "Blockstorm": "Blockstorm",
+    "Bots go for the flag in capture the flag and run it home, so keep someone back to guard yours.": "En capturar la bandera, los bots van a por la bandera y la llevan a casa, así que deja a alguien vigilando la tuya.",
+    "They turn on whoever is shooting them, look where they last saw you, and duck behind cover when they're hurt.": "Se vuelven contra quien les dispara, miran donde te vieron por última vez y se cubren cuando están heridos.",
+    "They race you to a ready storm core, and shove when you're standing near an edge.": "Compiten contigo por un núcleo de tormenta listo y te empujan si estás cerca de un borde.",
     "Marketplace: sellers see that payouts need a US bank": "Marketplace: quien vende ve que hace falta un banco de EE. UU.",
     "Marketplace": "Marketplace",
     "Setting up payouts now says up front that sellers have to be in the United States.": "Al configurar los cobros ahora se avisa desde el principio que quien vende tiene que estar en Estados Unidos.",

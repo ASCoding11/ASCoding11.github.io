@@ -7,8 +7,9 @@
  * (e63334287a3deaa3/shop/tests/pass.test.mjs fails while they disagree), and only once a real payment has worked, or
  * players lose Practice with no way to get it back. Raise the ?v= on this file's tag in index.html at the same time.
  *
- *   ?unlimited=preview   shows the limit in this tab while OPEN is false, to try it out. The server sells only to captains
- *                        until its switch is on, so for anyone else the preview only locks their own Practice.
+ *   ?unlimited=preview   shows a captain (the owners, captains.js) the limit in this tab while OPEN is false, to try it out.
+ *                        For anyone else, signed out included, it does nothing: no price, no screen, Practice stays open.
+ *                        on() below is that rule. ?unlimited=off ends it. The server sells only to captains until its switch is on.
  *
  * WHO HAS IT: the server says (entitlements/{uid}, written only by the Stripe webhook): GET /api/owned with the player's own
  * sign-in, at the start of a visit (a yes is asked about again after 12 hours) and right after a payment. The last yes is
@@ -33,7 +34,7 @@
     else if (/[?&]unlimited=off(&|$)/.test(location.search)) sessionStorage.removeItem(PREVIEW);
     preview = sessionStorage.getItem(PREVIEW) === '1';
   } catch (e) {}
-  var ACTIVE = OPEN || preview;
+  var ACTIVE = OPEN || preview;   // somebody to ask about: start() finds out who is playing. on() says whether the limit is there for them
 
   function read() { try { var o = JSON.parse(localStorage.getItem(KEY) || 'null'); return o && typeof o.u === 'string' && o.u && Date.now() - o.t < KEEP ? o : null; } catch (e) { return null; } }
   function keep(uid) { try { if (uid) { localStorage.setItem(KEY, JSON.stringify({ u: uid, t: Date.now() })); localStorage.removeItem(PAID); } else localStorage.removeItem(KEY); } catch (e) {} }
@@ -41,14 +42,16 @@
   function paid() { try { var t = +localStorage.getItem(PAID) || 0; return t > 0 && Date.now() - t < 30 * 60000; } catch (e) { return false; } }
 
   var fns = [], uid = null, captain = false, C = null, was;   // uid: null until the account is known, '' signed out
-  function can() { if (!ACTIVE || (captain && !preview)) return true; var o = read(); return !!o && (uid === null || o.u === uid); }
-  function tell() { var now = can() + '|' + uid; if (now === was) return; was = now; fns.forEach(function (f) { try { f(); } catch (e) { console.error(e); } }); }
+  function on() { return OPEN || (preview && captain); }   // while the switch is off, only a captain who asked for the preview sees any of it
+  function can() { if (!on() || (captain && !preview)) return true; var o = read(); return !!o && (uid === null || o.u === uid); }
+  function key() { return can() + '|' + uid + '|' + on(); }
+  function tell() { var now = key(); if (now === was) return; was = now; fns.forEach(function (f) { try { f(); } catch (e) { console.error(e); } }); }
   function has(items) { return !!items && Object.prototype.hasOwnProperty.call(items, SKU); }
 
   // ---------- The server's answer ----------
   function look() {   // with the player's own sign-in: what somebody has bought is theirs to ask about, nobody else's
     var u = uid, o = read();
-    if (!u || (captain && !preview) || (o && o.u === u && Date.now() - o.t < FRESH)) return Promise.resolve(can());
+    if (!on() || !u || (captain && !preview) || (o && o.u === u && Date.now() - o.t < FRESH)) return Promise.resolve(can());
     return boot().then(function () { var g = user(); return g && g.uid === u && u === uid ? mine(g) : can(); }).catch(function () { return can(); });   // offline or busy: the last yes stands
   }
   function call(path, u, body) {
@@ -129,11 +132,11 @@
   }
 
   window.DeepwordPass = {
-    active: ACTIVE, price: PRICE, back: back, paid: paid, can: can, look: look, boot: boot, user: user, signIn: signIn, mine: mine, buy: buy, arrive: arrive,
+    active: ACTIVE, on: on, price: PRICE, back: back, paid: paid, can: can, look: look, boot: boot, user: user, signIn: signIn, mine: mine, buy: buy, arrive: arrive,
     onChange: function (f) { fns.push(f); },
     start: function (o) {   // index.html, once: { firebase, sdk, onSignIn }
       cfg = o; if (!ACTIVE) return;
-      was = can() + '|' + uid;
+      was = key();
       var go = function () {
         C = window.BackRoomCaptains; if (!C) return;
         var now = function () { uid = C.account(); captain = C.captain(); tell(); look(); };
