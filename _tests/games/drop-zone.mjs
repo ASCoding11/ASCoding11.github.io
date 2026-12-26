@@ -182,6 +182,15 @@ export default {
       await t.eval(() => { __dz.mode = 'combat'; }); await t.run(50); t.same((await look())[0], true, 'the gun shows straight after build mode');
       const was = await look(1); await t.eval(() => { __dz.player.yaw += Math.PI; }); t.need(await put('wall', 1), 'no second wall went up'); await t.run(150); const bot = await look(1); t.check(bot[1] > was[1] + 0.5, `a bot's right arm went from ${was[1]} to ${bot[1]} as its piece went up`);
     },
+    'stepping sideways, the two feet keep their own lanes': async t => {
+      await field(t); await t.run(600);
+      // where the two soles are (the knee is bent by the shader, so it is worked out here), over a second of strafing each way: the least they come to each other
+      const gap = async key => { await t.eval(key => { __dz.keys.clear(); __dz.keys.add(key); }, key); await t.run(500); let least = 9;
+        for (let i = 0; i < 24; i++) { await t.run(34); least = Math.min(least, await t.eval(() => { const m = __dz.player.model, V = __dz.player.pos.constructor; m.updateMatrixWorld(true);
+          const f = m.userData.legs.map(L => { const a = .0831 - .1625 - L.k; L.updateMatrix(); return new V(0, -.4215 * Math.cos(.0831) - .4414 * Math.cos(a), -.4215 * Math.sin(.0831) - .4414 * Math.sin(a)).applyMatrix4(L.matrix).applyMatrix4(m.matrixWorld); }); return f[0].distanceTo(f[1]); })); }
+        await t.eval(() => { __dz.keys.clear(); }); return +least.toFixed(2); };
+      for (const key of ['KeyA', 'KeyD']) { const d = await gap(key); t.check(d > 0.25, `the feet came within ${d} of each other stepping sideways (${key})`); }
+    },
   },
   online: {
     join: async (t, room) => { await t.page.fill('#name', t.uid.slice(0, 8)); await t.page.fill('#room', room); await t.press('#joinRoom'); await t.needs(() => __dz.lobbyShown, 12000, 'could not get into the room'); },
@@ -224,6 +233,7 @@ export default {
     { name: 'the match goes on with one left', find: 'if(t>6&&curMatch===MS.id){const al=aliveIds();if(al.length<=1){', put: 'if(t>6&&curMatch===MS.id){const al=aliveIds();if(al.length<=0){', test: 'the last one standing wins' },
     { name: 'the storm does nothing', find: 'if(!outsideStorm(e,S)){e.stormAcc=0;return}', put: 'return;', test: 'the storm hurts outside the circle, not inside, and can put you out' },
     { name: 'building has no movement', find: 'if(!quiet&&owner)owner.builtAt=performance.now();', put: '', test: 'building puts the gun away and throws a hand up for each piece, yours and a bot\'s' },
+    { name: 'feet share one lane', find: 'const o=Math.max(0,LANE/2', put: 'const o=0*Math.max(0,LANE/2', test: 'stepping sideways, the two feet keep their own lanes' },
     { name: 'walls are free', find: 'if(tryBuild(sp,p)){p.mats-=COST;', put: 'if(tryBuild(sp,p)){', test: 'a wall costs ten scrap, and there is none without' },
     { name: 'the name is not kept', find: "||'Glider';store.set('name',myName)", put: "||'Glider'" },
   ],

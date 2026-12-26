@@ -1,0 +1,13 @@
+{
+  "kind": "fix",
+  "title": "Battle Royale: cleaner sidesteps",
+  "tags": ["Battle Royale"],
+  "items": [
+    "Stepping sideways, your feet now step past each other instead of going through each other."
+  ],
+  "es": {
+    "Battle Royale: cleaner sidesteps": "Battle Royale: pasos de lado más limpios",
+    "Battle Royale": "Battle Royale",
+    "Stepping sideways, your feet now step past each other instead of going through each other.": "Al moverte de lado, los pies ahora se cruzan sin atravesarse."
+  }
+}
