@@ -5899,11 +5899,10 @@ const SB={
   share(mem,mate,now){for(const[id,o]of mate){const m=mem.get(id);if(now-o.t<SB.MEM&&(!m||o.t>m.t+.3))mem.set(id,{id,x:o.x,y:o.y,z:o.z,t:o.t,kind:o.kind,seen:o.seen,done:m?m.done&&Math.hypot(m.x-o.x,m.z-o.z)<4:false,hitAt:o.hitAt,hurtUs:m&&m.hurtUs})}},
   forget(mem,now){for(const[id,m]of mem)if(now-m.t>SB.MEM)mem.delete(id)},
   // which of the enemies in sight to fight: near, hit us lately, already hurt by us, one a mate is on; the present one wins
-  // near-ties; a third bot looks elsewhere (crowd); the downed only when nobody is standing
+  // near-ties; a third bot looks elsewhere (crowd); a downed one counts only by how near it is
   pick(list,cur){
-    let l=list.filter(c=>!c.dn);if(!l.length)l=list;
     let best=null,bs=1e9;
-    for(const c of l){const s=c.d-(c.hitUs?15:0)-(c.weak?10:0)-(c.mateOn?8:0)+(c.through?15:0)+(c.crowd&&c.id!==cur?30:0)-(c.id===cur?6:0);if(s<bs){bs=s;best=c}}
+    for(const c of list){const s=c.d-(c.dn?0:(c.hitUs?15:0)+(c.weak?10:0))-(c.mateOn?8:0)+(c.through?15:0)+(c.crowd&&c.id!==cur?30:0)-(c.id===cur?6:0);if(s<bs){bs=s;best=c}}
     return best;
   },
   // which remembered enemy to go and look for: one it saw before one it only heard, then the nearest; sticks with its choice.
@@ -7244,10 +7243,7 @@ function sqDownMove(p,dt,ix,iz,t){
 function botDown(b,dt,t){
   const tm=teamOf(b.id);let best=null,bd=1e9;
   for(const id of roster){if(id===b.id||teamOf(id)!==tm)continue;const m=entById(id);if(!m||!m.alive||m.dn||(m!==player&&!m.present))continue;const d=m.pos.distanceTo(b.pos);if(d<bd){bd=d;best=m}}
-  // (with the storm over it, or about to be, into the circle before anything, while there is still a circle worth reaching:
-  // crawling to the last tiny ones only dragged matches out)
-  const S=stormAt(t),out=Math.hypot(b.pos.x-S.x,b.pos.z-S.z)>S.r-2,to=out&&S.r>30?{x:S.showNext?S.nx:S.x,z:S.showNext?S.nz:S.z}:best&&bd>1.6?best.pos:null;
-  let mx=0,mz=0;if(to){const dx=to.x-b.pos.x,dz=to.z-b.pos.z,L=Math.hypot(dx,dz)||1;mx=dx/L;mz=dz/L;b.yaw=yawTo(dx,dz)}
+  let mx=0,mz=0;if(best&&bd>1.6){const dx=best.pos.x-b.pos.x,dz=best.pos.z-b.pos.z,L=Math.hypot(dx,dz)||1;mx=dx/L;mz=dz/L;b.yaw=yawTo(dx,dz)}
   const k=Math.min(1,12*dt),spd=SPEED*DN_SPEED;b.vel.x+=(mx*spd-b.vel.x)*k;b.vel.z+=(mz*spd-b.vel.z)*k;moveEntity(b,dt);stormDamage(b,dt,t);
 }
 // where a bot goes in Duos and Trios before its own looting: to a downed team-mate, or back to its person when far behind
