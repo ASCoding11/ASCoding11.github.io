@@ -164,6 +164,7 @@
     'stackfall': { classic: { div: 200, cap: 1000 }, sand: { div: 200, cap: 1000 }, lines: [5, 1000] },
     'melon-merge': { score: { div: 10, cap: 1500 }, melons: [50, 1500] },
     'puffer-party': { wins: [20, 2000], answers: [1, 1000] },
+    'keyed-up': { wins: [20, 2000], races: [5, 1000] },
     'longhunt': { stars: [25, 1500], open: { div: 10, cap: 1500 } },
     'daily': { done: [5, 2000], streak: [10, 1000] }   // every daily puzzle at once, through the Daily Puzzles page's counts
   };
@@ -282,6 +283,7 @@
     'tumble-trials': { c: '#C93C86', e: '<path d="M4 11.2h8l.6-6.1-2.6 2L8 3.9 6 7.1 3.4 5.1z" fill="#FFE066"/>' },
     'deepword': { c: '#0F466D', e: '<path d="M3.9 7.9c1.6-2.3 4.7-2.3 6.3 0-1.6 2.3-4.7 2.3-6.3 0z" fill="#fff"/><path d="M10.1 7.9l2.3-1.7v3.4z" fill="#fff"/><circle cx="5.8" cy="7.5" r=".6" fill="#0F466D"/>' },
     'puffer-party': { c: '#BE6416', e: '<circle cx="8" cy="8" r="3.1" fill="#FFE7A8"/><path d="M8 3.3v1.6M8 11.1v1.6M3.3 8h1.6M11.1 8h1.6" stroke="#FFE7A8" stroke-width="1.5" stroke-linecap="round"/><circle cx="9" cy="7.4" r=".75" fill="#3A2208"/>' },
+    'keyed-up': { c: '#1F4A3D', e: '<rect x="3.8" y="4.1" width="8.4" height="6.6" rx="1.5" fill="#EFE7D6"/><rect x="5.1" y="4.9" width="5.8" height="4.2" rx="1" fill="#E8552D"/><circle cx="5.7" cy="11.4" r="1.2" fill="#fff"/><circle cx="10.3" cy="11.4" r="1.2" fill="#fff"/>' },
     'gridpop': { c: '#C93556', e: '<rect x="4.3" y="4.2" width="3.3" height="3.3" rx=".5" fill="#fff"/><rect x="8.4" y="4.2" width="3.3" height="3.3" rx=".5" fill="#fff"/><rect x="4.3" y="8.3" width="3.3" height="3.3" rx=".5" fill="#fff"/><rect x="8.4" y="8.3" width="3.3" height="3.3" rx=".5" fill="#FFB8C8"/>' },
     '2048': { c: '#B5761F', e: '<rect x="4" y="4" width="8" height="7.8" rx="1.2" fill="#FFF3D6"/><path d="M6.5 6.6a1.5 1.4 0 1 1 2.6 1L6.5 10.2h3" fill="none" stroke="#6B4410" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>' },
     'stackfall': { c: '#3149D6', e: '<path d="M4.2 5h7.6v2.6H9.3v2.6H6.7V7.6H4.2z" fill="#fff"/><path d="M4.2 11.8h7.6" stroke="#9FB2FF" stroke-width="1.2"/>' },
