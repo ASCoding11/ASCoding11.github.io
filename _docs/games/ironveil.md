@@ -1695,7 +1695,9 @@ or one death where there were two.
 `TAP`, `js/weapon.js`), so one that comes between two rounds of the M1, while the gun is still coming up from a run, just
 before the M1903's bolt is closed, or down and up within one slow frame is not lost; and wanting to fire stops a run
 (`W.shooting`, read by `js/player.js`), which goes on by itself when you still hold forward and Shift 0.2 s after the last round
-(half a second by thumb). No gun fires any faster for it. Until then Fire did nothing at all while you ran, and the M1,
+(half a second by thumb). A button still down stops no run while no round can come from it (`able`: in a reload, empty, a grenade
+in hand, or the M1's one round gone; 26 December 2026), so you can get to cover while you reload; a new click on an empty gun
+does, and reloads it. No gun fires any faster for it. Until then Fire did nothing at all while you ran, and the M1,
 clicked six times a second, fired three rounds a second, not its five.
 
 **F, G and R while your hands are busy (25 December 2026; test: `tests/hands.js`).** Never in Warzone, where such a press does nothing,
