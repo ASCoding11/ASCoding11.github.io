@@ -117,6 +117,33 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.104', title: 'Geometry Run: walls are walls', kind: 'fix',
+     tags: ['Geometry Run'], items: [
+      'Hopping into the side of a tall block now ends the run. Before, you could hit it high up and pop out on top.',
+      'Clockwork Curtain\'s finale has a clear way in, so you can fly straight into it from the floor.']},
+    {date: '2026-12-25', version: '2.233.103', title: 'Long essays print in full', kind: 'fix',
+     link: {text: 'Open Prompted', href: '/prompted/'}, items: [
+      'Printing a draft from Prompted in Firefox or an older Safari now prints every line and all your notes, instead of stopping after the first few.']},
+    {date: '2026-12-25', version: '2.233.102', title: 'Daily streaks: long ones hold too', kind: 'fix',
+     tags: ['Daily puzzles'], items: [
+      'A daily puzzle streak of more than 58 days no longer shrinks to 60 when you finish yesterday\'s puzzle in one tab after winning today\'s in another.']},
+    {date: '2026-12-25', version: '2.233.101', title: 'Web Apps loads faster on sharp screens', kind: 'fix',
+     tags: ['Web Apps'], items: [
+      'On a MacBook or other Retina screen, the Web Apps page is now about a third smaller to download, and looks the same.']},
+    {date: '2026-12-25', version: '2.233.100', title: 'Explore\'s list opens faster on sharp screens', kind: 'fix',
+     tags: ['Explore'], items: [
+      'On a MacBook or other Retina screen, the pictures on the Explore page are now about a quarter of the download, and look the same.']},
+    {date: '2026-12-25', version: '2.233.99', title: 'Chromaflage: the practice seeker stops walking past you', kind: 'fix',
+     tags: ['Chromaflage', 'Practice'], items: [
+      'In practice, the seeker bot now comes to check when it catches one clear look at a hider with little or no paint. Before, it could glance at you and wander off.',
+      'Good paint still hides you just as well.']},
+    {date: '2026-12-25', version: '2.233.98', title: '3D games get their sharp picture back', kind: 'fix',
+     tags: ['3D games'], items: [
+      'A 3D game that turned blurry after one slow moment now sharpens again while you play. Before, it stayed blurry, on later visits too.',
+      'Golf Tour runs smoother on slow computers: it now draws a lighter picture when it has to, like the other 3D games.']},
+    {date: '2026-12-25', version: '2.233.97', title: 'Battle Royale: weapon swaps you can see', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Swapping guns now puts the old one away over your shoulder and pulls the new one out. Pistols go to your hip. It takes no longer than before.']},
     {date: '2026-12-25', version: '2.233.96', title: 'Study tools print properly', kind: 'fix',
      items: [
       'Print an essay from Prompted, your Docket list, handwriting pages or Harvest Steps and get dark text on white paper, even in the dark theme.',

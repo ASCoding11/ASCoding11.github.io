@@ -60,22 +60,33 @@ why) before changing it.
   its own stride (nothing may hold the feet), `soft` that walking off ends it early. A move fades under the next one; do
   not drop it. More than .6 m up the legs are left alone, or they kick at a street far below. Each blow of the Tally
   has a wind-up of its own (`ACTS` in `js/foe.js`), so it can be told what is coming.
+  The two charges, the crouch before the big leap (`act.coil`) and the held haymaker (`act.hayWind`), must never freeze:
+  each has a first, a loaded and a strained pose (`coilA`, `coil`, `coilD`, `coilE`; `hayWind`, `hayLoad`, and `hayAir`
+  with nothing under him), driven by how full the charge is, with `gust(..., .5)` for the strain so it can't go quiet.
+  On the ground the wind-up's strain leaves the legs alone, or the planted feet slide.
   The long moves never hold one shape: the dive curls, throws open with both fists cocked behind the head and works
   the arms and legs all the way down, tipping further over the faster it falls (`act.slamFall`). Anyone knocked away is
   thrown about by it (`Poses.gust`, `knockB`), then folds up and swings the feet under before opening out (`catch` in
   `js/hero.js`, `f.catchT` in `js/foe.js`; looks only, control comes back when it always did). In `js/foe.js` `f.flungT`
   is the game's own countdown to getting up: never use it to time a look, `f.tossT` is for that.
 - **A small jump.** The captured hop barely moves the arms and legs, and the captured running jump holds both arms straight
-  out, so `actor.jumpShape` (`js/hero.js`) is laid over them by how far along the arc he is. From standing: arms thrown up, legs
-  folded at the top, legs reaching for the street. At a run, only the arms: driven like a runner's, then swapped for the next
+  out, so `actor.jumpShape` (`js/hero.js`) is laid over them by how far along the arc he is. From standing: one knee driven
+  up while the other leg trails, one arm forward and the other out, legs reaching for the street. Keep the two sides different:
+  with both sides the same he looked like a puppet (`tests/moves.js` checks the feet). At a run, only the arms: driven like a runner's, then swapped for the next
   stride. It is mixed in inside the move (`js/chars.js`, `proc: 'jump'`), because a layer can't do it: `actor.layer` poses are
   drawn first and the moves cover them.
-- **Flying.** Nothing in the air holds one shape. Hovering, straight flight and the boost each have two ends of a gust to drift
-  between (`hoverB`/`hoverC`, `cruiseB`, `boostB`), mixed by `Poses.gust` on `S.wind`, arms and legs on their own times. Never
+- **Flying.** Nothing in the air holds one shape. Straight flight and the boost each have two ends of a gust to drift
+  between (`cruiseB`, `boostB`), mixed by `Poses.gust` on `S.wind`, arms and legs on their own times. Hanging still has three:
+  `hang()` in `hero.js` carries him from `hoverB` through `hover` to `hoverC` on one gust for the arms and another for the legs,
+  so he really reaches both ends (the .6 given to `gust` there leaves out its small swings, which used to leave him nearly still
+  for a few seconds now and then). A story scene that hangs him in the air sets `P.pose = 'hanging'` for the same drift, never
+  one of those poses by itself, which holds him like a statue (`tests/moves.js` measures both over 10 s). Never
   change the rate given to `gust` while it runs, or it jumps: speed up `S.wind` instead. Steering leans the arms first and
   the legs about a sixth of a second later (`flying` in `js/hero.js`). Plain flight has one arm ahead; the boost has both arms
   swept back, so the two can be told apart. Straight up has its own shape (`climbA`, `climbB`). Pulling up from speed leans
-  back against it, then folds his chest over his knees (`brake`, `brakeB`, `overK`) and has him upright by 3/4 s. In a pose,
+  back against it, then folds his chest over his knees (`brake`, `brakeB`, `overK`) and has him upright by 3/4 s. The last
+  of the speed takes another second to go, and `brakeC` then `brakeD` carry him through it, picked by how fast he still is and
+  not by the clock (`haltK`): one arm drops while the other is still held out, one leg trails, then he rocks back. In a pose,
   `back` above 0 folds the chest forward. A staggered enemy folds over, then lurches once to catch himself (`slumpA`, `slumpB`).
   The boost and the climb once went missing for a while because the line that turned them on sat at the end of a `//` comment;
   `tests/moves.js` now checks that each looks different from plain flight and the hover.

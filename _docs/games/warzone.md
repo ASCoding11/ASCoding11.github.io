@@ -247,6 +247,11 @@ out (9 of 397 by day, 1 of 273 at The Hamlet).
 says why, and shows such a name from an older page as a plain one; `/namefilter.js`, which 63 pages share, is as it
 was.
 
+**Controllers (25 December 2026; test: `node _tests/controls.mjs warzone`).** The same buttons as the campaign
+([ironveil.md](ironveil.md), "Controllers"), less lying down and planting, which this game doesn't have, and never any aim
+help: here you fight people. Pushing a stick or a button counts as being there for the away timer (`idle` in `js/mp.js`), as
+a key or the mouse does. Nothing is sent that a keyboard player doesn't send.
+
 **Smaller things from the review (23 December 2026; test: `versus-small.js`):** somebody no bot of the other side
 has seen for `TB.lonely` (30) seconds is looked for by the two nearest who are not in a fight (one in Strongpoints;
 `lone` in `js/bots.js`); the record and the last screen show the badge the next rank gives (`gives`,
