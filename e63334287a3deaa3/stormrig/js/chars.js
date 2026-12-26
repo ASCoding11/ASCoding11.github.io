@@ -859,7 +859,7 @@
     // pulling up: the weight goes on after the feet have stopped, down into the knees and forward through the chest, and comes back
     // (only real braking, 8 m/s² and more; not the heavy suit, which has springs of its own in kettle.js)
     var lost = (this._pace || 0) - s, gv = this._give; this._pace = s;
-    if (dt > 0 && lost > 8 * dt && lost < 6 && !snap && !this.airborne && !this.noFootIK && this.sink == null && !this.dead) { gv.v = Math.min(3.4, gv.v + lost * 0.48); this._jz.v = Math.min(12, this._jz.v + lost * 0.9); this._fl = 1; }
+    if (dt > 0 && lost > 8 * dt && lost < 6 && !snap && !this.airborne && !this.noGive && !this.noFootIK && this.sink == null && !this.dead) { gv.v = Math.min(3.4, gv.v + lost * 0.48); this._jz.v = Math.min(12, this._jz.v + lost * 0.9); this._fl = 1; }
     for (var gn = Math.ceil(dt * 60), gk = 0; gk < gn; gk++) M.spring(gv, 0, 9, 0.7, dt / gn);
   };
 
