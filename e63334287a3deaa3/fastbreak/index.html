@@ -1372,6 +1372,7 @@ function driveAt(h, side, wp) { h.dr = { t: 1.9, side: side || 0, wp: wp || null
 function handler(h, dt) {
   const team = h.team, s = sgn(team), hx = hoopOf(team), u = lvu(h, team), dh = distHoop(h), q = guardOf(h), dd = q ? hyp(q.x - h.x, q.z - h.z) : 9, tc = clockLeft(); h.held += dt; h.turboOn = false;
   if (h.fake > 0) { h.want = 0; return; }
+  if (G.clock < 0.65 && G.clock < G.shot && (G.q < 4 || G.score[team] <= G.score[1 - team])) { startShot(h); return; } // the buzzer is coming: let it go from anywhere, unless we are winning
   if (h.dr) return driving(h, dt, q, dd, dh, tc);
   if (h.post) return posting(h, dt, q, dh, tc);
   h.th -= dt; if (q && q.frz > 0 && dd < 1.8 && dh < 9 && G.front && !G.scr && h.pun !== h.got && (h.pun = h.got, Math.random() < DF(team).pun)) { driveAt(h, nearSide(h)); return; } // he reached and missed: go by him

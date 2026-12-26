@@ -53,6 +53,8 @@ button guards close, Jump contests, and players box out by themselves.
 picks shots by what they're worth against the clock; defense plays man to man, a 2-3 zone or a full-court press
 (`defense()`), with help at the rim and switches on screens. Each team leans to its own sets and schemes (`TEAMS`),
 and the computer changes them during the game; you can choose yours with R or in the pause screen.
+With under 0.65 s left in a quarter whoever has the ball lets it go from anywhere, unless that team is ahead in the last
+quarter or overtime (near the top of `handler()`; 0.65 because a jump shot leaves the hand at about 0.43).
 
 **Difficulty** (`DIFFS`) is only how the computer plays: how fast it reacts, how close it stays to its men and to a
 shooter, how often it helps, goes up for the ball, reaches, drives and plays zone, and how picky it is about shots.
