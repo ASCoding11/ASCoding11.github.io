@@ -58,7 +58,12 @@ def hoops_trim(p):
     holes = skinned(p) & box(.33, .03, .67, .87)(p); near = ndimage.distance_transform_edt(~holes) < p['u'].shape[0] * 0.011
     return np.where(VEST(p) & near, 0.6, 1.0).astype(np.float32)
 
+# a golfer (Male_Adult_11): a short-sleeved buttoned shirt, long trousers and leather shoes. The jeans are painted afresh
+# from their own folds as smooth golf trousers, and the shoes white. The game colours the shirt (`a`) and trousers (`b`).
+GOLF_SHIRT = both(either(isle('arm'), isle('trunk')), no(skinned)); GOLF_LEGS = both(isle('leg'), no(skinned))
+
 CAST = {
+    'golf': {'src': 'Adults/Male_Adult_11', 'only': 'body', 'ops': {'body': [flatten(GOLF_LEGS, cuts=(255,), wide=9, fine=0.45), flatten(GOLF_SHIRT), _c.recolour(isle('foot'), (226, 223, 216), 1.0, 0.45)]}, 'a': GOLF_SHIRT, 'b': GOLF_LEGS},
     # the basketball player: the game colours all four
     'hoops': {'src': 'Professions/Sports_Male_04', 'only': 'body', 'bare': 1, 'ops': {'body': [flatten(HOOPS_CLOTH), flatten(HOOPS_SOCKS, wide=24)]}, 'a': HOOPS_CLOTH, 'aw': hoops_trim,
               'b': either(HOOPS_SOCKS, HOOPS_SHOES), 'bw': lambda p: np.where(HOOPS_SHOES(p), 1.0, 0.5), 'zone': lambda u, v: np.where((v < .195) & ((u < .28) | (u > .72)) | (np.abs(u - .337) < .012) & (v < .57) | (np.abs(u - .663) < .012) & (v < .57), 1.0, 0.0)},

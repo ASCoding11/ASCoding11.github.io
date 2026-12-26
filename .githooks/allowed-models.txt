@@ -32,3 +32,5 @@ e63334287a3deaa3/peoplekit/assets/h_stubble.glb
 e63334287a3deaa3/peoplekit/assets/h_stubble_s.glb
 e63334287a3deaa3/peoplekit/assets/h_waves.glb
 e63334287a3deaa3/peoplekit/assets/h_waves_s.glb
+e63334287a3deaa3/peoplekit/assets/b_golf.glb
+e63334287a3deaa3/peoplekit/assets/b_golf_s.glb
