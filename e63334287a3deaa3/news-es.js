@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Boostball: rivals can demolish you too": "Boostball: los rivales también pueden destrozarte",
+    "Boostball": "Boostball",
+    "Against bots, a rival that hits you at top speed now takes your car out for three seconds, just like you can do to them.": "Contra bots, un rival que te choca a máxima velocidad ahora deja tu auto fuera tres segundos, igual que tú puedes hacerle a él.",
+    "Meet head-on with both cars at top speed and both of you are out.": "Si chocan de frente con los dos autos a máxima velocidad, los dos quedan fuera.",
+    "The Terms and Contact pages are in Spanish too": "Las páginas de Términos y Contacto también están en español",
+    "Site": "Sitio",
+    "Pick EN or ES at the top of either page. They start in the language you already use on the site.": "Elige EN o ES arriba en cualquiera de las dos. Empiezan en el idioma que ya usas en el sitio.",
     "Every gold disc in Geometry Run is in reach": "Todos los discos de oro de Geometry Run están a tu alcance",
     "The second gold disc in Kite Weather used to lead straight into a wall. The disc and the wall are both a block lower now, so you can grab it and still finish the level.": "El segundo disco de oro de Kite Weather te llevaba directo contra una pared. Ahora el disco y la pared están un bloque más abajo, así que puedes tomarlo y aun así terminar el nivel.",
     "Deepword: 1,100 more everyday answers count": "Deepword: ya cuentan 1100 respuestas normales más",

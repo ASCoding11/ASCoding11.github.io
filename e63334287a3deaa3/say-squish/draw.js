@@ -358,6 +358,7 @@
     ducks: { a: '#cfeaf0', b: '#9fd0c4', c: '#5f9a58', paint: 'pond', f: ['#6fae5c', '#8cc46d', '#a9d784'], l: 'rgba(40,90,40,.13)' },
     seesaw: { a: '#e3f5fc', b: '#c3e6f7', c: '#8fc6e8', tall: 4.4, paint: 'park', f: ['#8fc47a', '#a3d08a', '#8abf70'], l: 'rgba(40,80,20,.14)' },
     sneeze: { a: '#f7e7bd', b: '#dfeab2', c: '#7a8f4e', paint: 'flowershow', f: ['#a9c97a', '#b7d489', '#9dbf6e'], l: 'rgba(50,75,20,.16)' },
+    pano: { a: '#ffd9b8', b: '#fff0d6', c: '#7b8fb0', paint: 'view', f: ['#e3c79a', '#ecd4ac', '#d9ba8a'], l: 'rgba(110,70,20,.14)' },
     wedding: { a: '#a9dcf0', b: '#e6f5ec', c: '#6f9c78', paint: 'church', f: ['#9fd08a', '#abd996', '#94c67e'], l: 'rgba(30,80,30,.14)' },
     fans: { a: '#8a83b8', b: '#b79cc0', c: '#5a5480', paint: 'stagedoor', f: ['#a7a2bd', '#b5b0c9', '#9a95b2'], l: 'rgba(40,25,80,.16)' },
     class: { a: C.slateL, b: C.slate, c: C.slateD }, hide: { a: '#8fc3a4', b: '#4c8a72', c: '#2b5a50' }, orders: { a: '#b79fd6', b: '#7a62a8', c: '#4a3a74' },
@@ -398,6 +399,19 @@
       g.fillStyle = '#4d4470'; rr(g, x - U * 0.3, y + h - U * 2.86, U * 0.6, U * 0.17, U * 0.08); g.fill(); g.fillStyle = '#ffeeb0'; ell(g, x, y + h - U * 2.66, U * 0.17, U * 0.1); g.fill();
       [[-1.75, '#e8b04a', '#7a4b8f'], [1.75, '#6fb0b8', '#d8607a'], [-3.1, '#d98aa2', '#f3e3b0'], [3.1, '#b8c46e', '#5b5a92']].forEach(function (q, n) { a = x + q[0] * U; b = y + h - U * 1.25; g.save(); g.translate(a, b); g.rotate((rnd() - 0.5) * 0.09); g.fillStyle = '#f4ecdc'; g.fillRect(-U * 0.5, -U * 0.72, U, U * 1.36); g.fillStyle = q[1]; g.fillRect(-U * 0.44, -U * 0.66, U * 0.88, U * 0.94); g.fillStyle = q[2]; if (n % 2) { star(g, 0, -U * 0.2, U * 0.33, 0.2); g.fill(); } else { ell(g, 0, -U * 0.1, U * 0.27, U * 0.34); g.fill(); ell(g, 0, -U * 0.46, U * 0.16, U * 0.1); g.fill(); } g.fillStyle = 'rgba(60,40,90,.55)'; g.fillRect(-U * 0.36, U * 0.36, U * 0.72, U * 0.08); g.fillRect(-U * 0.26, U * 0.49, U * 0.52, U * 0.06); g.restore(); });
       g.strokeStyle = 'rgba(50,35,80,.6)'; g.lineWidth = U * 0.03; b = y + h - U * 3.25; for (i = -4; i < 4; i++) { a = x + i * U * 1.3; g.beginPath(); g.moveTo(a, b); g.quadraticCurveTo(a + U * 0.65, b + U * 0.42, a + U * 1.3, b); g.stroke(); for (j = 1; j < 5; j++) { var u = j / 5; g.fillStyle = ['#ffe9a0', '#ffc4a8', '#fff6d8'][(i + 8 + j) % 3]; ell(g, a + u * U * 1.3, b + 2 * u * (1 - u) * U * 0.42 + U * 0.07, U * 0.055, U * 0.075); g.fill(); } }
+    }
+    else if (k === 'view') {
+      // a lookout: two rows of peaks with snow on, a lake, and pines along the near shore
+      b = y + h;
+      [[-0.4, 0.46, 0.34], [0.17, 0.42, 0.32], [-0.14, 0.62, 0.4], [0.4, 0.56, 0.36]].forEach(function (m) {
+        var mx = x + m[0] * w, t = b - m[1] * h, mw = m[2] * w, d = b - t;
+        facet(g, '#b9c3de', [mx - mw, b, mx, t, mx + mw, b]); facet(g, '#a4b0d2', [mx + mw * 0.12, b, mx, t, mx + mw, b]);
+        facet(g, '#fffaf0', [mx - mw * 0.26, t + d * 0.26, mx, t, mx + mw * 0.26, t + d * 0.26, mx + mw * 0.12, t + d * 0.2, mx + mw * 0.02, t + d * 0.3, mx - mw * 0.1, t + d * 0.2]);
+      });
+      g.fillStyle = '#8fb0b4'; ell(g, x - w * 0.36, b - h * 0.08, w * 0.3, h * 0.17); g.fill(); g.fillStyle = '#7fa3a4'; ell(g, x + w * 0.3, b - h * 0.08, w * 0.36, h * 0.2); g.fill();
+      g.fillStyle = '#9adbe0'; g.fillRect(x - w / 2, b - h * 0.14, w, h * 0.14); g.fillStyle = 'rgba(255,255,255,.55)';
+      for (i = 0; i < 9; i++) g.fillRect(x - w * 0.48 + i * w * 0.11, b - h * (0.115 - (i * 5 % 4) * 0.022), w * 0.05, Math.max(1, U * 0.02));
+      for (i = -4; i <= 4; i++) { if (!i) continue; a = x + i * w * 0.118; j = U * (0.5 + (i * i * 7 % 5) * 0.08); facet(g, '#5d8a72', [a - j * 0.3, b, a, b - j, a + j * 0.3, b]); facet(g, '#4d7863', [a, b, a, b - j, a + j * 0.3, b]); }
     }
     else if (k === 'church') {
       g.fillStyle = '#bfe2bf'; ell(g, x - w * 0.34, y + h * 1.04, w * 0.42, h * 0.34); g.fill(); g.fillStyle = '#add6ae'; ell(g, x + w * 0.36, y + h * 1.06, w * 0.46, h * 0.42); g.fill();
@@ -648,9 +662,16 @@
     return { X: X, Y: Y };
   }
   // a photo: just what was inside the frame, on its own canvas
-  function photo(pic, looks, w) {
+  function photo(pic, looks, w, bare) {
+    if (pic.wide && !bare) return joined(pic.wide, looks, w);
     var c = document.createElement('canvas'), f = pic.frame, U = w / f.w, h = Math.round(f.h * U); c.width = w; c.height = h; var ps = pic.at.map(function (p, i) { var q = {}; for (var k in p) q[k] = p[k]; q.i = i; q.still = true; q.red = pic.tw === 'dark'; var hs = pic.kind === 'sneeze' && pic.hold > 0 ? pic.hold >> 3 * i & 7 : 0; q.tick = !(hs & 1) || p.down > 0 || p.flat > 0 ? 0 : hs & 4 ? 3 : hs & 2 ? 2 : 0.95; q.got = pic.kind === 'fans' && !!pic.rows && !!pic.rows[i] && pic.rows[i].pts >= SQ.FANS.got; q.shock = pic.kind === 'cake' && !!pic.rows && !!pic.rows[i] && pic.rows[i].by === 99; return q; });
-    scene(c.getContext('2d'), { ps: ps, looks: looks, star: pic.star, half: pic.half, kind: pic.kind, tw: pic.tw, order: pic.order, props: pic.props, hold: pic.kind === 'selfie' ? pic.hold : -1, win: wins(pic), bits: SQ.BITS[pic.kind] ? pic.hold : 0, eye: 1, photo: true, shot: pic.s | 0 }, { x: f.x, y: h + (f.y - f.h / 2) * U, U: U, W: w, H: h, t: 0.3 + pic.frame.x }); var g = c.getContext('2d'), v = g.createRadialGradient(w / 2, h / 2, h * 0.3, w / 2, h / 2, w * 0.75); v.addColorStop(0, 'rgba(255,250,230,.12)'); v.addColorStop(1, 'rgba(43,33,64,.22)'); g.fillStyle = v; g.fillRect(0, 0, w, h); return c;
+    scene(c.getContext('2d'), { ps: ps, looks: looks, star: pic.star, half: pic.half, kind: pic.kind, tw: pic.tw, order: pic.order, props: pic.props, hold: pic.kind === 'selfie' ? pic.hold : -1, win: wins(pic), bits: SQ.BITS[pic.kind] ? pic.hold : 0, eye: 1, photo: true, shot: pic.s | 0 }, { x: f.x, y: h + (f.y - f.h / 2) * U, U: U, W: w, H: h, t: 0.3 + pic.frame.x }); if (!bare) corners(c); return c;
+  }
+  function corners(c) { var w = c.width, h = c.height, g = c.getContext('2d'), v = g.createRadialGradient(w / 2, h / 2, h * 0.3, w / 2, h / 2, w * 0.75); v.addColorStop(0, 'rgba(255,250,230,.12)'); v.addColorStop(1, 'rgba(43,33,64,.22)'); g.fillStyle = v; g.fillRect(0, 0, w, h); }
+  // A Panorama: its strips side by side, each a hair higher or lower than the last, as when a phone stitches one together.
+  function joined(l, looks, w) {
+    var c = document.createElement('canvas'), n = l.length, s = Math.round(w / n), b = l.map(function (p) { return photo(p, looks, s, true); }), j = Math.round(b[0].height * 0.012), g = c.getContext('2d'); c.width = s * n; c.height = b[0].height - 2 * j;
+    b.forEach(function (q, i) { g.drawImage(q, i * s, -j + [0, 1, -0.6, 0.5][i % 4] * j); }); corners(c); return c;
   }
   function portrait(c, L, x, y, U, mood, t) { var p = { x: 0, y: 0, z: 0, flat: 0, down: 0, smile: 1, i: 0, vx: 0, held: 0 }; for (var k in mood || {}) p[k] = mood[k]; var o = SQ.outline(p); person(c, typeof L === 'number' ? LOOKS[L % LOOKS.length] : L, p, o, x, y - o.y * U, U, t || 0); }
 
@@ -672,9 +693,11 @@
   EX.sneeze = [{ frame: { x: 0, y: 1.3, w: 4.6, h: 3.3 }, hold: 3 << 3 | 2 << 6, at: [at(-1.55, 0.9), at(0.75, 1), at(1.75, 1.9, { down: 0.75, side: 1, smile: 0 })] }, { frame: { x: 0, y: 1.3, w: 4.6, h: 3.3 }, hold: 2 | 3 << 3, at: [at(0.55, 0.8, { down: 0.75, side: 1, smile: 0 }), at(-0.75, 1), at(1.6, 1.7, { smile: 0.5 })] }];
   EX.seesaw = [{ frame: { x: 0, y: 4.6, w: 4.8, h: 2.9 }, props: [{ x: 0.9, z: 0, k: 10, down: 0 }, { x: -1.75, z: 1.42, k: 11, down: 0 }], at: [at(1.65, 1.9, { y: 2.85 }), at(0.75, 2.3, { y: 2.22 }), at(-0.8, 2, { y: 1.14, smile: 0 })] },
     { frame: { x: 0, y: 4.6, w: 4.8, h: 2.9 }, props: [{ x: -0.9, z: 0, k: 10, down: 0 }, { x: 1.75, z: 1.42, k: 11, down: 0 }], at: [at(1.0, 1.9, { y: 1.00, smile: 0 }), at(-0.75, 2.3, { y: 2.22 }), at(-1.65, 2, { y: 2.85 })] }];
+  function sweep(mine) { var xs = [-1.65, -0.55, 0.55, 1.65], sm = [1, 0.7, 1, 0.8]; return xs.map(function (x, i) { var l = [at(mine[i] == null ? x + 9 : x, 1.2, { smile: sm[i] }), at(1.2, 2.1, { smile: 0.4 }), at(-1.95, 2.2, { smile: 0 })]; return { kind: 'pano', frame: { x: x, y: 1.3, w: 1.1, h: 2.6 }, at: l, rows: [{ pts: 0, by: 0 }], props: [], hold: -1, star: null, half: 2.2 }; }); }
+  EX.pano = [{ wide: sweep([1, 1, 1, 1]) }, { wide: sweep([1]) }];
   EX.wedding = [{ frame: { x: 0, y: 1.3, w: 2.7, h: 2.7 }, hold: 64, rows: [{ pts: 100, by: 0 }], at: [at(-0.6, 1), at(0.55, 1.5, { smile: 0.6 }), at(1.8, 1.2, { smile: 0 })] }, { frame: { x: 0, y: 1.3, w: 2.7, h: 2.7 }, hold: 72, rows: [{ pts: 0, by: 0 }, { pts: 100, by: 1 }], at: [at(-1.8, 1, { smile: 0 }), at(-0.55, 1.4), at(0.6, 1)] }];
   EX.fans = [{ frame: { x: 0, y: 1.3, w: 4.9, h: 3.5 }, hold: 1 | 2 << 3, rows: [{ pts: 100 }], at: [at(-0.45, 1), at(0.6, 1.1, { smile: 0.5 }), at(-1.75, 2.2, { smile: 0 })] }, { frame: { x: 0, y: 1.3, w: 4.9, h: 3.5 }, hold: 1 | 2 << 3, at: [at(-1.35, 0.9), at(1.5, 1.6), at(0.35, 2.4, { smile: 0.4 })] }];
-  function example(kind, tw, good, look, w) { var e = EX[kind][good ? 0 : 1], l = [look], i; for (i = 0; l.length < 3; i++) if (i !== look) l.push(i); return photo({ kind: kind, tw: tw, frame: e.frame, at: e.at, rows: e.rows, props: e.props || [], hold: e.hold == null ? -1 : e.hold, star: null, half: 2.2 }, l, w); }
+  function example(kind, tw, good, look, w) { var e = EX[kind][good ? 0 : 1], l = [look], i; for (i = 0; l.length < 3; i++) if (i !== look) l.push(i); if (e.wide) return photo({ kind: kind, tw: tw, wide: e.wide.map(function (q) { return Object.assign({ tw: tw }, q); }) }, l, w); return photo({ kind: kind, tw: tw, frame: e.frame, at: e.at, rows: e.rows, props: e.props || [], hold: e.hold == null ? -1 : e.hold, star: null, half: 2.2 }, l, w); }
 
   // the last picture of a show: everybody on the podium, the winner on top, last place under everything
   function podium(c, W, H, list, t, still) {

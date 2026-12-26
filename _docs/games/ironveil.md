@@ -1634,6 +1634,12 @@ the ninth takes the place of the one furthest from you (there used to be no nint
 Warzone calls it without a height and keeps the old behaviour. The Clocktower has a box of ammunition in the belfry (`BOX`):
 the rifle has 30 rounds and nobody falls near enough up there to leave you more. At 10 rounds or fewer its marker comes up and
 Dunning says once where it is.
+Since 26 December 2026 the other missions' boxes do as much (test: `tests/ammo.js`). A box is a mark with `ammo: true` in its mission's
+`marks`. When the gun in your hands is down to its last magazine (12 rounds for the rifles), that mark lights up in the world, on the
+compass and on the radar, and one notice says how far the nearest box is (`runningOut()` in `hud.js`; it can say so again once you have
+filled up). With nothing in either gun, the click that says so names the box too, if there is one (`MO.hud.box()`), and the fallen only if
+there is none. Before that, the box stayed as faint as it is for a man with full pouches: in Bridge at Dawn the scripted player ran his
+Thompson dry 6 m from one. `said: true` marks a box its mission has a line of its own for (the belfry's).
 
 **What the HUD costs (25 December 2026).** `H.update` was the dearest single function in the game's own code, in a fight with fourteen
 men. Two causes, both in `hud.js`: it asked the browser where the compass, the radar and the radio line
