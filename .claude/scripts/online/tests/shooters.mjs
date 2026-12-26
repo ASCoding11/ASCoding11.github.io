@@ -220,6 +220,10 @@ for (const [game, [seen, high, v]] of Object.entries(DRAWN)) test(`${game}: on a
 
 // ---- a page from before all this, still open, in the same room
 for (const game of Object.keys(GAME)) for (const roots of [['old', 'new'], ['new', 'old']]) test(`${game}: ${roots[0] === 'old' ? 'an old page starts the match for a new one' : 'a new page starts the match for an old one'}`, { game, players: 2, roots }, async ({ ps, ok }) => {
+  // Battle Royale: two versions of the island can't share a match. Then the older page has to say so.
+  if (game === 'drop-zone') { const v = await Promise.all(ps.map(async p => [...(await p.eval(() => fetch(location.pathname).then(r => r.text()))).matchAll(/\bMAPV=(\d+)/g)][0]?.[1])); if (v[0] !== v[1]) {
+    const older = ps[+v[0] < +v[1] ? 0 : 1], newer = ps[+v[0] < +v[1] ? 1 : 0], reads = (p, re) => until(() => p.eval(r => new RegExp(r).test(document.body.innerText), re), 20000);
+    ok(await reads(older, 'newer version of the game, reload'), 'the older page is not told to reload'); ok(await reads(newer, 'older copy of the game'), 'the newer page is not told why nobody comes'); return; } }
   await begin(ps, 3500); await sleep(5000); const [x, y] = await looks(ps); ok(x.id === y.id && x.host !== y.host, 'two matches: ' + J([x, y]));
   const [u, w] = [await view(ps[0]), await view(ps[1])]; ok(u.who[ps[1].uid] && w.who[ps[0].uid], 'they do not see each other: ' + J([u, w]));
 });

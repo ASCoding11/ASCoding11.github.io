@@ -58,7 +58,9 @@ function authReply(url, body) {
 }
 
 // ---- the stand-in servers
-export async function startLab({ firestore = false, quiet = true } = {}) {
+// Two tests that start in the same moment can be given the same port, and then one of them talks to the other's server. So once more.
+export const startLab = o => bootLab(o).catch(() => bootLab(o));
+async function bootLab({ firestore = false, quiet = true } = {}) {
   fs.mkdirSync(CACHE, { recursive: true });
   const kids = [], lab = { players: [], blocked: new Set(), kids };
   const java = (jar, args) => { const k = spawn('java', ['-Xmx512m', '-jar', jar, ...args], { stdio: quiet ? 'ignore' : 'inherit', cwd: CACHE }); kids.push(k); };
