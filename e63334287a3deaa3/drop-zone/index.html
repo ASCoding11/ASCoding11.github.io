@@ -2859,7 +2859,6 @@ function applyBuilds(str){
 // entity isn't known here
 function tryBuild(s,owner,quiet,oid){
   if(!specValid(s))return false;
-  if(owner&&owner.pos)owner.builtAt=performance.now();   // (bots can hear building)
   // A piece built by this browser (you, a Practice bot) isn't placed if it would land on someone here who can't simply be nudged
   // clear of it (a floor through the head of someone standing on a ramp used to pop them up through it). Builds that arrive from
   // other players are always placed, so everyone has the same pieces.
@@ -2868,6 +2867,7 @@ function tryBuild(s,owner,quiet,oid){
   clearBodies(pc);
   if(!quiet&&!RM){pc.pop=0;pops.add(pc);redraw(pc);buildDust(s,false)}
   if(!quiet){const c=pieceCentre(s),own=owner===player;sndAt(own?null:c);sfxBuild(own?1:1/(1+camera.position.distanceTo(c)*.08));sndAt()}
+  if(owner&&owner.pos)owner.builtAt=performance.now();   // (bots can hear building)
   return true;
 }
 // Change a piece's shape to ed (0: whole again). Refused if no tile would be left. Tiles that come back can land on a
@@ -5329,7 +5329,7 @@ function damageEntity(e,amt,head,shooterId,pt,wkey){
   amt=Math.max(1,Math.round(amt));
   let sd=0;if(e.sh>0&&wkey!=='storm'){sd=Math.min(e.sh,amt);e.sh-=sd}
   {const by=shooterId&&wkey!=='storm'?(shooterId===myId()?player:entById(shooterId)):null;if(by&&by!==e){if(pt)hurtFx(e,by.pos,amt,head,pt,wkey,shooterId);if(e===player)hitFrom(shooterId,by.pos,amt)}}
-  e.hp-=amt-sd;e.useT=0;e.lastBy=shooterId;e.hurtT=2;
+  e.hp-=amt-sd;e.useT=0;e.lastBy=shooterId;e.hurtAt=performance.now();
   if(e===player){hurtA=Math.min(.8,hurtA+.16+amt/250);if(wkey!=='storm')sfxHurt()}
   if(e.ai&&shooterId){e.ai.threat=shooterId;e.ai.hurt=2.5}
   if(e.hp<=0){e.hp=0;
@@ -5896,7 +5896,7 @@ const SB={
     m.t=now;m.kind=kind;return m;
   },
   forget(mem,now){for(const[id,m]of mem)if(now-m.t>SB.MEM)mem.delete(id)},
-  // which of the enemies in sight to fight: near, hit us lately, already hurt by us; the present one wins near-ties;
+  // which of the enemies in sight to fight: near, hit us lately, hit by us lately; the present one wins near-ties;
   // a third bot looks elsewhere (crowd)
   pick(list,cur){
     let best=null,bs=1e9;
@@ -5915,7 +5915,7 @@ const SB={
     if(v.storm)return{act:'storm'};
     const press=v.foe&&(v.foe.weak||v.foe.d<8);
     if(v.canHeal&&!press&&(v.retreating?v.hp<v.nerve+30:v.retreats<2&&v.hp<v.nerve&&(v.hit||!!v.foe)))return{act:'retreat'};
-    if(v.hit&&!v.foe&&v.unseen)return{act:'threat',spot:v.unseen};
+    if(v.hit&&!v.foe&&v.unseen&&v.armed)return{act:'threat',spot:v.unseen};
     if(v.foe)return{act:'fight',target:v.foe.id};
     if(v.spot&&v.armed&&v.spot.seen)return{act:'search',spot:v.spot};
     if(v.spot&&v.armed&&v.hp>=v.nerve+25)return{act:'heard',spot:v.spot};
@@ -5925,21 +5925,22 @@ const SB={
 // BOT CHOICES]
 // what this bot sees, hears and feels now (into ai.mem); hands back the enemies it can fight at this moment
 function botLook(b,t,armed){
-  const ai=b.ai,mem=ai.mem||(ai.mem=new Map()),now=performance.now(),seen=new Map(),eye=b.pos.clone().add(new V3(0,1.6,0)),fx=-Math.sin(b.yaw),fz=-Math.cos(b.yaw);
+  const ai=b.ai,mem=ai.mem||(ai.mem=new Map()),now=performance.now(),seen=new Map(),up=new Set(),eye=b.pos.clone().add(new V3(0,1.6,0)),fx=-Math.sin(b.yaw),fz=-Math.cos(b.yaw);
   SB.forget(mem,t);
   for(const e of ents){if(e===b||!e.alive||!e.present||e.st==='bus'||e.st==='out'||e.st==='dead')continue;if(e===player&&!inMatch)continue;
-    const id=sqId(e);if(e.dummy)continue;
+    const id=sqId(e);if(e.dummy)continue;up.add(id);
     const d=e.pos.distanceTo(b.pos),hit=ai.threat===id&&ai.hurt>1.8;if(d>70&&!hit)continue;
     const dx=e.pos.x-b.pos.x,dz=e.pos.z-b.pos.z,cos=(fx*dx+fz*dz)/(Math.hypot(dx,dz)||1),look=d<(armed?70:12)&&(d<6||cos>.5);
     const c=look||(armed&&d<35&&mem.has(id))?e.pos.clone().add(new V3(0,1.2,0)):null,clear=look&&lineClear(eye,c);
-    const kind=SB.sense({d,cos,clear,armed,hit,shot:now-(e.shotAt||-1e9)<700,noise:d<SB.NOISE&&((e.vel&&Math.hypot(e.vel.x,e.vel.z)>2.5)||now-(e.swAt||-1e9)<700||now-(e.builtAt||-1e9)<700)});
+    const kind=SB.sense({d,cos,clear,armed,hit,shot:now-(e.shotAt||-1e9)<700,noise:d<SB.NOISE&&((e.vel&&Math.hypot(e.vel.x,e.vel.z)>4.6)||now-(e.swAt||-1e9)<700||now-(e.builtAt||-1e9)<700)});
     const known=mem.has(id),m=SB.note(mem,id,kind,e.pos,d,t,Math.random);
-    if(m){if(e.lastBy===b.id&&e.hurtT>0)m.hitAt=t;if(ai.threat===id&&ai.hurt>0)m.hurtUs=t}
+    if(m){if(e.lastBy===b.id&&now-(e.hurtAt||-1e9)<700)m.hitAt=t;if(ai.threat===id&&ai.hurt>0)m.hurtUs=t}
     if(kind==='seen')seen.set(id,{e,d,through:false});
-    // close, behind something that breaks (a build, a wall, a tree), and it knows they're there: shoot through it
-    else if(known&&armed&&d<35){const v=c.clone().sub(eye),L=v.length();v.divideScalar(L);const hr=raycast(arr(eye),arr(v),L,null,false),h=hr.hit;
+    // close, behind something that breaks (a build, a wall, a tree), and seen a moment ago or heard moving there now: shoot through it
+    else if(known&&armed&&d<35&&m&&t-m.t<1.5&&(m.kind==='seen'||d<SB.NOISE)){const v=c.clone().sub(eye),L=v.length();v.divideScalar(L);const hr=raycast(arr(eye),arr(v),L,null,false),h=hr.hit;
       if(h&&(h.kind==='piece'||(GM==='br'&&mpAt(h.s,arr(eye.clone().addScaledVector(v,hr.t))))))seen.set(id,{e,d,through:true})}
   }
+  for(const id of mem.keys())if(!up.has(id))mem.delete(id);   // (out of the match: nobody to look for)
   return seen;
 }
 // look, then settle what to do; sets ai.act and ai.target (only ever somebody it can fight this moment) and seenT
@@ -5957,7 +5958,7 @@ function botDecide(b,t,armed,storm,safe){
   const s=foe&&c.act!=='retreat'?seen.get(foe.id):null;
   if(s){if(ai.tid!==foe.id)ai.seenT=0;ai.tid=foe.id;ai.target=s.e;ai.tDist=s.d;ai.seenT+=s.through?.25:.4}
   else{ai.target=null;ai.seenT=0;ai.tid=null}
-  if(c.act==='retreat'&&was!=='retreat'){ai.retreats=(ai.retreats|0)+1;ai.retUntil=t+6;botRetreat(b,foe?seen.get(foe.id).e.pos:hit?mem.get(ai.threat):spot,safe)}
+  if(c.act==='retreat'&&(was!=='retreat'||t>=ai.retUntil)){ai.retreats=(ai.retreats|0)+1;ai.retUntil=t+6;botRetreat(b,foe?seen.get(foe.id).e.pos:hit?mem.get(ai.threat):spot,safe)}
   return c;
 }
 // Duos, Trios, Box Fights and Creative's sparring bots: simply the nearest enemy in sight, wherever it is (measured: with the

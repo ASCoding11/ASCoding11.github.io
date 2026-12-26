@@ -226,11 +226,13 @@ quarter of the damage it used to.
 **How bots choose** (December 2026; the `SB` block between `// [BOT CHOICES` and `// BOT CHOICES]`, plain functions
 with no game state, checked by `tests/bots-check.js`). **Solo and Zone Wars only.** About every 0.4 s a bot looks (`botLook`) and then settles on
 one thing to do (`botDecide`), most urgent first: get out of the storm; when hurt with something to heal with, put a
-wall or cover between it and the enemy and heal (at most twice a fight, once in solo, and never with the enemy within
-8 m or nearly down); turn on whoever is hitting it from out of sight; fight; go to where it last saw somebody; go to where
+wall or cover between it and the enemy and heal (6 s at a time, at most twice a fight, once in solo, and never with the
+enemy within 8 m or, in solo, one it has hit in the last 8 s); turn on whoever is hitting it from out of sight; fight; go to where it last saw somebody; go to where
 it heard shots or steps; then loot and wandering as before. A bot knows only what a player could: it sees what is in front of it with nothing between (within 6 m all
-round), hears shots within 60 m and running, chopping or building within 15 m, and feels which way a hit came from. A sound or a hit
-gives a rough spot, not a live position; it forgets after 8 s. Its aim,
+round), hears shots within 60 m and moving at a normal run (over 4.6 m/s: walking while aiming or healing is silent), chopping or
+building within 15 m, and feels which way a hit came from. A sound or a hit
+gives a rough spot, not a live position; it forgets after 8 s, or at once when that player is out. It shoots through a
+wall or build only at someone it saw or heard there in the last 1.5 s. Its aim,
 reaction time and fire rate are as they were. Solo bots only go looking within 30 m (further, and every shot pulled the
 lobby together and left few to meet); Zone Wars bots fight the nearest one they can see and look at any distance.
 **Duos, Trios, Box Fights and Creative's sparring bots** keep the older bots, move for move (`botNearest`, `botThinkP`):

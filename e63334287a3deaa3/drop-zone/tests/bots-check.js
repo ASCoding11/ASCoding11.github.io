@@ -69,4 +69,29 @@ ok('leaves a sound alone when hurt',act({spot:heard,hp:50})==='go');
 ok('or with no gun',act({spot:heard,armed:false})==='go'&&act({spot:seenSpot,armed:false})==='go');
 ok('otherwise goes about its business',act({})==='go');
 
+// ---- looking and deciding with a pretend world (botLook and botDecide, taken out of the page too)
+const w=src.match(/\/\/ BOT CHOICES\]\n([\s\S]*?)\/\/ Duos, Trios, Box Fights and Creative/);
+if(!w)throw new Error('botLook/botDecide not found');
+class V3{constructor(x=0,y=0,z=0){this.x=x;this.y=y;this.z=z}clone(){return new V3(this.x,this.y,this.z)}add(o){this.x+=o.x;this.y+=o.y;this.z+=o.z;return this}
+  sub(o){this.x-=o.x;this.y-=o.y;this.z-=o.z;return this}length(){return Math.hypot(this.x,this.y,this.z)}divideScalar(k){this.x/=k;this.y/=k;this.z/=k;return this}
+  addScaledVector(o,k){this.x+=o.x*k;this.y+=o.y*k;this.z+=o.z*k;return this}distanceTo(o){return Math.hypot(this.x-o.x,this.y-o.y,this.z-o.z)}}
+function world(GM,clear,wall){
+  const ents=[],bots=new Map(),W={ents,bots,covers:0,clock:1e6};
+  const f=new Function('V3','ents','bots','GM','lineClear','raycast','botRetreat','performance','SB',`let player=null,inMatch=true;const sqId=e=>e.id,arr=v=>[v.x,v.y,v.z],clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),mpAt=()=>null,
+    HEALS={mk:{hp:1}},canHeal=e=>e.hp<100;${w[1]};return botDecide`);
+  const decide=f(V3,ents,bots,GM,()=>W.clear,()=>({t:1,hit:wall?{kind:'piece'}:null}),()=>{W.covers++},{now:()=>W.clock},SB);
+  W.clear=clear;W.decide=(b,t)=>{W.clock=1e6+t*1000;return decide(b,t,true,false,()=>true)};
+  W.add=(id,x,z,o)=>{const e=Object.assign({id,alive:true,present:true,st:'ground',pos:new V3(x,0,z),vel:new V3(),yaw:0,hp:100,sh:0,inv:[{t:'mk'}],ai:null},o);ents.push(e);if(e.ai)bots.set(id,e);return e};
+  W.bot=o=>W.add('b1',0,0,Object.assign({ai:{hurt:0,threat:null,seenT:0,aimErr:.1}},o));return W}
+{const W=world('zw',false,true),b=W.bot(),p=W.add('p',0,12,{vel:new V3(6,0,0)});W.decide(b,0);W.decide(b,.4);
+  ok('fires through a wall at someone it hears running there',b.ai.target===p);
+  p.vel=new V3();p.pos=new V3(9,0,25);W.decide(b,5);ok('but never follows someone it can no longer see or hear',!b.ai.target&&b.ai.mem.get('p').z<20)}
+{const W=world('zw',false,true),b=W.bot(),p=W.add('p',0,10,{vel:new V3(4.2,0,0)});W.decide(b,0);ok('someone walking up while aiming is quiet',!b.ai.mem.has('p'));
+  p.vel=new V3(6,0,0);W.decide(b,.4);ok('someone at a normal run is heard',b.ai.mem.has('p'))}
+{const W=world('br',true),b=W.bot({hp:30}),p=W.add('p',0,-20,{lastBy:'b1',hurtAt:1e6});b.ai.hurt=2;b.ai.threat='p';
+  ok('presses someone it has just hit',W.decide(b,.2).act==='fight');ok('but not a minute later',W.decide(b,60).act==='retreat')}
+{const W=world('zw',true),b=W.bot(),p=W.add('p',0,-20);W.decide(b,0);p.alive=false;p.st='dead';ok('doesn\'t look for someone who is out',W.decide(b,.4).act==='go'&&!b.ai.mem.size)}
+{const W=world('zw',true),b=W.bot({hp:30});W.add('p',0,-20);const a=[];for(let t=0;t<30;t+=.5){b.ai.hurt=2;b.ai.threat='p';a.push(W.decide(b,t).act)}
+  ok('shot at the whole time, it backs off twice, 6 s each, then fights',a.filter(x=>x==='retreat').length===24&&a[24]==='fight'&&a[59]==='fight'&&W.covers===2)}
+
 console.log(fails?fails+' of '+n+' failed':'all '+n+' checks passed');process.exit(fails?1:0);
