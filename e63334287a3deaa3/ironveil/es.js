@@ -211,6 +211,7 @@
     'Into the yard and keep your head down. They will try the west side now.': 'Al corral, y con la cabeza agachada. Ahora probarán por el oeste.',
     'Into the yard and keep your heads down. They will try the west side now. Reyes, Abbott: a gate each.': 'Al corral, y con la cabeza agachada. Ahora probarán por el oeste. Reyes, Abbott: una puerta cada uno.',
     'Another tank, coming in by the east road. Stay out of sight of the lane until it stops.': 'Otro tanque, entrando por la carretera del este. No te dejes ver desde el camino hasta que se pare.',
+    'Two more in the west field. Deal with them before the tank gets here.': 'Dos más en el campo del oeste. Acaba con ellos antes de que llegue el tanque.',
     'That is both of them! And there is the relief column, on the north road. Go and meet them.': '¡Ya son los dos! Y ahí está la columna de relevo, en la carretera del norte. Ve a su encuentro.',
     'You go back to the square.': 'Vuelves a la plaza.',
     'The relief column came up the north road at eight. The crossroads held, and their armour never got through.': 'La columna de relevo llegó por la carretera del norte a las ocho. El cruce resistió, y sus blindados nunca pasaron.',

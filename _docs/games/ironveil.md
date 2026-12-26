@@ -587,7 +587,9 @@ the farm's west and east gates). Once you are in the yard (a checkpoint) the far
 that is beaten, or after 80 s, the second tank comes in by the east road, turns up the north road and stops in the
 lane mouth (a checkpoint), firing down the lane into the yard. It is 35 s on the road (43 before `road: 5.4` on its target, the speed of its first stretch, 25 December 2026), so two riflemen come ahead
 of it over the fields to the west (`st.scouts`; not when you come back in at that checkpoint, where the tank has already
-stopped); until 25 December 2026 there was nothing to do but wait. You go out through the farmhouse's back door and
+stopped); until 25 December 2026 there was nothing to do but wait. Those two were beaten in about ten seconds, which
+left 24 s with nobody there, so since 26 December 2026 two more set off as soon as they are, between 11 and 24 s in,
+and you are told; a player still busy with the first two never gets the others on top (test: `tests/lull.js`). You go out through the farmhouse's back door and
 round by the fields to the north road, and set a charge on that one too; then the relief column's two lorries are on
 the north road (`L.relief`), and you go and meet them. Each tank's own checkpoint (`cp` on its target) is for after
 it blows.
