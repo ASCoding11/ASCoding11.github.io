@@ -18,7 +18,7 @@ Mark each line when it is merged.
 1. **First:** Hunger Trials (done, #1605).
 2. **Shooters and fighters:** Shell Crackers (done, #1676), Blockstorm (done, #1965), Battle Royale (done, #2013; Solo and Zone Wars), Bed Battles (done, #1707), Sky Duel (done, #1977), Backrooms 1v1–4v4 (done, #2017; practice),
    Smash Dudes (done, #2018), Lokop (done, #2020), WWII: Frontline (done, #2025), WWII: Ironwing, WWII Frontline: Warzone (done, #2026).
-3. **Sports and duels:** Boostball, Rimshot (studied, left as it is: see below), Sandspike, Glidepuck, Sumo Duel, Tank Duel, Blitzline, Fastbreak,
+3. **Sports and duels:** Boostball and Rimshot (studied, left as they are: see below), Sandspike, Glidepuck, Sumo Duel, Tank Duel, Blitzline, Fastbreak,
    Pitchside, Golf Tour.
 4. **Racing:** Slipstream, Rumble Karts, Slide Squad, Full Paddock.
 5. **Party, arena, cards and words:** Props vs Hunters, Tumble Trials, Chromaflage, Slither Snake, Patch Attack, Road
@@ -63,6 +63,12 @@ earned its place on a scratch copy. A bot who gets the ball under the rim often 
 match); stopping that made Normal bots slightly weaker (48.1% against the old ones). A bot level or behind holds the ball
 at the buzzer in about 1 match in 8 on Normal; a fix was neutral, but would spare a player one such ending in about 18
 matches. Both were counted against scripted opponents, not people.
+
+Boostball (26 December 2026): the bots already defend, take turns, save high shots and recover well. About 3 crosses a
+match have nobody to meet them, but moving a mate up (one was there 60 to 66% of the time) brought no more goals: bots
+can't finish a cross, and teaching them is a new skill, not a better choice. A bot mate also charges the same kickoff as
+the player in 12 to 17% of 2v2 kickoffs and up to 35% in 3v3 Pro. It looks clumsy but costs nothing (the player's team
+still touched first in 57 of 58), and the general fix may make a sensible player lose more. Scripted players again.
 
 **Not on the list:** the puzzles, daily games, runners and obbies, the tycoon games and the study tools have nobody to play against (in many
 of them "bot" is a test that checks the levels can be finished), Tower Defense's enemies follow a road on purpose, and
