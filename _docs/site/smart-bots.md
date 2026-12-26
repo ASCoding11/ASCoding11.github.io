@@ -18,7 +18,7 @@ Mark each line when it is merged.
 1. **First:** Hunger Trials (done, #1605).
 2. **Shooters and fighters:** Shell Crackers (done, #1676), Blockstorm (done, #1965), Battle Royale (done, #2013; Solo and Zone Wars), Bed Battles (done, #1707), Sky Duel (done, #1977), Backrooms 1v1–4v4 (done, #2017; practice),
    Smash Dudes (done, #2018), Lokop (done, #2020), WWII: Frontline (done, #2025), WWII: Ironwing, WWII Frontline: Warzone (done, #2026).
-3. **Sports and duels:** Boostball, Rimshot, Sandspike, Glidepuck, Sumo Duel, Tank Duel, Blitzline, Fastbreak,
+3. **Sports and duels:** Boostball, Rimshot, Glidepuck and Tank Duel (studied, left as they are: see below), Sandspike, Sumo Duel, Blitzline, Fastbreak (done, #2027),
    Pitchside, Golf Tour.
 4. **Racing:** Slipstream, Rumble Karts, Slide Squad, Full Paddock.
 5. **Party, arena, cards and words:** Props vs Hunters, Tumble Trials, Chromaflage, Slither Snake, Patch Attack, Road
@@ -57,6 +57,31 @@ Warzone and Deepword had some on 24 December 2026).
 
 **Merging:** a change only to how bots decide merges once tested. One that touches what is sent between players, rooms,
 hosts, sign-in or saved data waits for an owner, as `CLAUDE.md` says.
+
+**Studied and left alone.** Rimshot (26 December 2026): the bots already play well. Two habits are real, and neither fix
+earned its place on a scratch copy. A bot who gets the ball under the rim often dribbles back to the line (about once a
+match); stopping that made Normal bots slightly weaker (48.1% against the old ones). A bot level or behind holds the ball
+at the buzzer in about 1 match in 8 on Normal; a fix was neutral, but would spare a player one such ending in about 18
+matches. Both were counted against scripted opponents, not people.
+
+Boostball (26 December 2026): the bots already defend, take turns, save high shots and recover well. About 3 crosses a
+match have nobody to meet them, but moving a mate up (one was there 60 to 66% of the time) brought no more goals: bots
+can't finish a cross, and teaching them is a new skill, not a better choice. A bot mate also charges the same kickoff as
+the player in 12 to 17% of 2v2 kickoffs and up to 35% in 3v3 Pro. It looks clumsy but costs nothing (the player's team
+still touched first in 57 of 58), and the general fix may make a sensible player lose more. Scripted players again.
+
+Glidepuck (26 December 2026): one real fault. While it waits, the bot never checks whether the puck is behind it, so a
+rebound off the end rail can hit the back of its mallet and go in: 1.1 goals a match on Easy, 1.6 Normal, 2.2 Hard, 1.9
+Expert. Stepping aside every time made it much harder (the scripted player lost 18 points of win rate to Hard and 17 to
+Expert, limit 6; Expert went from 75% to 92% wins), and stepping aside 35% of the time barely helped (13% and 8% fewer
+such goals, needed 40%). Fixing it properly means an owner choosing harder bots, or slower ones to make up for it.
+
+Tank Duel (26 December 2026): own rebounds, mines, pick-ups and getting unstuck are fine. Two habits are real. A bot
+parks and keeps firing for over 4 s, 1 to 2 times a match on Easy; making it drive on after three shots made Easy harder
+(15.5% to 19.8% wins against a clumsy scripted player, limit 4 points) and Normal far weaker (26.7% against the old one).
+It also flicks between aiming and driving at corners (0.7 times a match on Normal, 1.3 Hard, 3.3 Expert); making it
+commit for 0.4 s weakened Normal and Hard past their limits. Expert alone stayed inside them, on 300 matches of the
+1,000 planned, so that one is unproven.
 
 **Not on the list:** the puzzles, daily games, runners and obbies, the tycoon games and the study tools have nobody to play against (in many
 of them "bot" is a test that checks the levels can be finished), Tower Defense's enemies follow a road on purpose, and
