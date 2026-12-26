@@ -1,13 +1,15 @@
 // Deepword Unlimited, bought start to finish in a real browser: the game's own page and pass.js, the real Pages Functions
-// (harness.mjs), and a stand-in for Google sign-in and for Stripe's page. Both switches are turned on for the test only.
+// (harness.mjs), and a stand-in for Google sign-in and for Stripe's page. Both switches are turned on for the test only; the two
+// preview tests leave them off (?unlimited=preview: for a captain only).
 // Run: python3 -m http.server 8962 (from the repo folder), then node e63334287a3deaa3/shop/tests/unlock.test.mjs [words of a test's name]
 import assert from 'node:assert/strict';
 import { webhook, stripeSig, BASE, FAKE_WH, env, fs, st, world, ALICE, BOB, open as openBrowser, shot, run, keys } from './harness.mjs';
 import { readFileSync } from 'node:fs';
 import { PASSES } from '../../../functions/_passes.js';
+import { OWNERS } from '../../../functions/_captains.js';
 import { resetLimits } from '../../../functions/_lib.js';
 
-const SKU = 'deepword_unlimited', GAME = BASE + '/e63334287a3deaa3/deepword/';
+const SKU = 'deepword_unlimited', GAME = BASE + '/e63334287a3deaa3/deepword/', CAP = OWNERS[0], PREVIEW = GAME + '?unlimited=preview';
 if (process.argv[2]) process.env.ONLY = process.argv.slice(2).join(' ');
 const CAPTAINS = readFileSync(new URL('../../captains.js', import.meta.url), 'utf8');
 PASSES[SKU].open = true;
@@ -25,12 +27,12 @@ const FIREBASE = {
     a.signInWithPopup = function () { var id = localStorage.getItem('test:next'); if (!id) return Promise.reject({ code: 'auth/popup-closed-by-user' }); localStorage.setItem('${SAVED}', JSON.stringify({ uid: id, isAnonymous: false })); a.currentUser = mk(id); return Promise.resolve({ user: a.currentUser }); };
     firebase.auth = function () { return a; }; firebase.auth.GoogleAuthProvider = function () { this.setCustomParameters = function () {}; };
   })();` };
-// One computer: its own browser, with somebody signed in (o.in) or ready to sign in (o.next).
+// One computer: its own browser, with somebody signed in (o.in) or ready to sign in (o.next). o.off: the page's switch stays off.
 async function computer(o) {
   const { browser, page } = await openBrowser({ width: 1440, height: 900 }, { paymentsOn: true, lang: o.lang });
-  const ctx = page.context(), tokens = { [ALICE]: await keys.token(ALICE), [BOB]: await keys.token(BOB) };
+  const ctx = page.context(), tokens = { [ALICE]: await keys.token(ALICE), [BOB]: await keys.token(BOB), [CAP]: await keys.token(CAP) };
   await ctx.route(/gstatic\.com.*firebase-(app|auth)-compat\.js/, r => r.fulfill({ contentType: 'text/javascript', body: FIREBASE[/-(app|auth)-/.exec(r.request().url())[1]] }));
-  await ctx.route('**/deepword/pass.js*', async r => { const res = await r.fetch(); r.fulfill({ response: res, body: (await res.text()).replace('var OPEN = false;', 'var OPEN = true;') }); });
+  if (!o.off) await ctx.route('**/deepword/pass.js*', async r => { const res = await r.fetch(); r.fulfill({ response: res, body: (await res.text()).replace('var OPEN = false;', 'var OPEN = true;') }); });
   await ctx.addInitScript(([t, i, n, k]) => { window.__tokens = t; if (location.hostname !== 'localhost') return; if (i && !localStorage.getItem(k)) localStorage.setItem(k, JSON.stringify({ uid: i, isAnonymous: false })); if (n) localStorage.setItem('test:next', n); }, [tokens, o.in || '', o.next || o.in || '', SAVED]);
   return { browser, page, ctx };
 }
@@ -111,6 +113,41 @@ await run([
     assert.match(t, /Todas las ventas/);
     await go(page); await atStripe(page); assert.equal(st.sessions[0].params.locale, 'es-419', 'Stripe asked for in Spanish'); pay(); await page.goto(GAME); await page.locator('#practice').click(); await page.waitForFunction(() => /3[.,]99/.test(document.querySelector('#uGo').innerText)); await go(page);
     await page.waitForFunction(() => document.querySelector('#uGo').hidden); assert.doesNotMatch(await text(page), /\b(Almost|Adding|account|your)\b/);
+    await browser.close();
+  }],
+  ['switched off, ?unlimited=preview: nothing at all for anyone who is not a captain, whatever the address says', async () => {
+    start(); PASSES[SKU].open = false;
+    for (const who of [{}, { in: BOB }]) {
+      const { browser, page, ctx } = await computer({ ...who, off: true }), asked = [];
+      page.on('request', q => { if (/\/api\/(owned|checkout)/.test(q.url())) asked.push(q.url()); });
+      await ctx.addInitScript(() => { window.__seen = []; new MutationObserver(() => {   // not even for a moment while the page finds out who this is
+        const u = document.getElementById('unlock'), a = document.getElementById('app');
+        if (u && !u.hidden && a.dataset.scene === 'unlock') __seen.push('unlock'); if (a && a.classList.contains('locked')) __seen.push('locked');
+      }).observe(document, { subtree: true, childList: true, attributes: true }); });
+      for (const more of ['', '&purchase=success&sku=' + SKU, '&purchase=cancel&sku=' + SKU]) {
+        await page.goto(PREVIEW + more); await page.waitForFunction(() => window.BackRoomCaptains && BackRoomCaptains.known());
+        await page.waitForTimeout(400);
+        const t = await page.locator('#app').innerText(); assert.ok(!/\$3\.99|Unlimited|Almost there/.test(t), t);
+        await page.locator('#practice').click(); await page.waitForFunction(() => document.getElementById('app').dataset.scene === 'dive');
+        assert.deepEqual(await page.evaluate(() => __seen), [], JSON.stringify(who) + more);
+      }
+      assert.ok(!asked.some(u => /checkout|owned$/.test(u)), 'nothing asked: ' + asked); await browser.close();
+    }
+  }],
+  ['switched off, ?unlimited=preview: a captain sees the limit, buys, comes back to it, signs out of it and ends it', async () => {
+    start(); PASSES[SKU].open = false; const { browser, page } = await computer({ in: CAP, off: true });
+    const scene = (name) => page.waitForFunction(n => document.getElementById('app').dataset.scene === n, name, { timeout: 12000 });
+    await page.goto(GAME); await page.waitForFunction(() => BackRoomCaptains.known()); await page.locator('#practice').click(); await scene('dive');   // no preview asked for: nothing
+    const ask = async () => { await page.goto(PREVIEW); await page.waitForFunction(() => document.getElementById('app').classList.contains('locked')); await page.locator('#practice').click(); await says(page, /Get Unlimited · \$3\.99/); };
+    await ask(); await go(page); await atStripe(page);
+    await page.goto(st.sessions[0].params.cancel_url); await says(page, /Nothing was charged/);
+    await page.evaluate(() => __captains.as(null)); await scene('menu');   // signed out with the screen open: the menu, not "You've got Unlimited"
+    assert.ok(!(await page.locator('#app').getAttribute('class') || '').includes('locked'));
+    await ask(); await go(page); await atStripe(page); const p = pay(); await page.goto(p.url);
+    await says(page, /Almost there/); await p.send(); await says(page, /got Unlimited/); assert.ok(has(CAP));
+    await page.goto(PREVIEW); await page.waitForFunction(() => BackRoomCaptains.known()); await page.locator('#practice').click(); await scene('dive');   // bought: open
+    await hook('charge.refunded', { payment_intent: p.done.payment_intent, amount: 399, amount_refunded: 399 }); await page.evaluate(() => localStorage.removeItem('deepword:pass'));
+    await ask(); await page.goto(GAME + '?unlimited=off'); await page.waitForFunction(() => BackRoomCaptains.known()); await page.locator('#practice').click(); await scene('dive');
     await browser.close();
   }],
 ]);
