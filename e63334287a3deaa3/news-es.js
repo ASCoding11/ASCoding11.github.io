@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Marketplace: sellers see that payouts need a US bank": "Marketplace: quien vende ve que hace falta un banco de EE. UU.",
+    "Marketplace": "Marketplace",
+    "Setting up payouts now says up front that sellers have to be in the United States.": "Al configurar los cobros ahora se avisa desde el principio que quien vende tiene que estar en Estados Unidos.",
+    "The Marketplace is in Spanish too": "El Marketplace también está en español",
+    "Marketplace": "Marketplace",
+    "Listings, offers, paying, My deals and every message now follow your language. So does Stripe's payment page.": "Las publicaciones, las ofertas, el pago, Mis tratos y todos los mensajes ahora siguen tu idioma. La página de pago de Stripe también.",
+    "What people type themselves stays as they wrote it.": "Lo que escribe la gente se queda como lo escribió.",
     "Marketplace: details you paid for stay on screen": "Marketplace: los datos que pagaste se quedan en pantalla",
     "Marketplace": "Marketplace",
     "On a slow connection, the seller's details could vanish for a few seconds after you opened something you had paid for. They stay put now.": "Con una conexión lenta, los datos del vendedor podían desaparecer unos segundos al abrir algo que ya habías pagado. Ahora se quedan en su lugar.",

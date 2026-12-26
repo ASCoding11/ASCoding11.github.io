@@ -26,7 +26,8 @@ Stripe account), `marketReports/{listing}_{uid}` and `marketMeta/board` (see Lim
 creating.
 
 **Money:** sellers are paid through Stripe Connect (Express accounts, set up from the page's "Set up payouts"
-button; a seller must finish it before they can accept or counter). The payment is a destination charge, so Stripe
+button; a seller must finish it before they can accept or counter). The accounts are made for the United States only
+(`country: 'US'` in `payouts`), and the payout box says so. The payment is a destination charge, so Stripe
 passes it straight to the seller and the site never holds it. Out of the seller's payout come the site's cut and
 Stripe's card fee (2.9% + 30¢, which Stripe otherwise bills to the site).
 
@@ -84,6 +85,11 @@ description can say things like "1 terabyte hard drive".
 Tests: `node e63334287a3deaa3/shop/tests/market.test.mjs` (Stripe, Firestore and Google are faked). The page itself, in a
 browser, with `python3 -m http.server 8962` running from the repo root: `node e63334287a3deaa3/shop/tests/marketpage.test.mjs`
 (buying from the list to the seller's details, cancelled, declined card, tab closed after paying, signed out).
+
+**Spanish:** `marketplace/es.js` has every line of the page and every refusal `functions/_market.js` sends, and `pay` asks for
+Stripe's page in Spanish when the site is. What people typed (titles, descriptions, notes, contact details) is marked
+`data-noi18n` and never translated. A line joined up in code is listed there as it ends up on the page, with `{n}` or `{p}` for
+the parts that change; reword one and its row in `es.js` has to change too (`pageses.test.mjs` and `marketpage.test.mjs` say so).
 
 **Two answers for one listing:** the page asks for a listing once before the sign-in is known and again after it, and the two
 can come back in either order. `showItem` draws only the newest one (`asked`); a late signed-out answer used to hide the

@@ -20,7 +20,7 @@ const lines = () => {
   return out;
 };
 const browser = await chromium.launch();
-for (const dir of ['terms', 'contact']) {
+for (const dir of ['terms', 'contact', 'marketplace']) {
   const open = async (lang) => {
     const cx = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: 'en-US' });
     await cx.addInitScript(l => { if (!sessionStorage.getItem('t')) { sessionStorage.setItem('t', '1'); localStorage.setItem('lang:v1', l); } }, lang);
@@ -40,9 +40,13 @@ for (const dir of ['terms', 'contact']) {
   const back = await b.page.evaluate(lines);
   check(dir + ': switching to English gives the English back', JSON.stringify(back) === JSON.stringify(en), back.filter((s, i) => s !== en[i]).join('\n     '));
   // Every key in es.js is on the page or in its script, word for word
-  const html = readFileSync(new URL(dir + '/index.html', ROOT), 'utf8').replace(/&amp;/g, '&').replace(/\\'/g, "'").replace(/\s+/g, ' ');
+  // (the Marketplace's are partly the server's, and many are joined up in code, so there most of a line's
+  // neighbouring words have to be found together, and every word of a very short one)
+  const market = dir === 'marketplace', files = [dir + '/index.html'].concat(market ? ['functions/_market.js'] : []);
+  const html = files.map(f => readFileSync(new URL(f, ROOT), 'utf8')).join('\n').replace(/&amp;/g, '&').replace(/\\'/g, "'").replace(/\s+/g, ' ');
   const keys = [...readFileSync(new URL(dir + '/es.js', ROOT), 'utf8').matchAll(/^ {2}"((?:[^"\\]|\\.)*)":/gm)].map(m => JSON.parse('"' + m[1] + '"'));
-  const gone = keys.filter(k => !k.split(/\{\w+\}/).every(p => html.includes(p.trim())));
+  const joined = k => { const w = k.split(' ').filter(x => /^[^{}·]*[a-z][^{}·]*$/i.test(x)), two = w.slice(1).map((x, i) => w[i] + ' ' + x); return w.length < 5 ? w.every(x => html.includes(x.replace(/\W/g, ''))) : two.filter(x => html.includes(x)).length >= two.length / 2; };
+  const gone = keys.filter(k => !k.split(/\{\w+\}/).every(p => html.includes(p.trim())) && !(market && joined(k)));
   check(dir + ': all ' + keys.length + ' lines of es.js are still the page\'s own', keys.length > 20 && !gone.length, gone.join('\n     '));
   if (process.env.SHOT) { await b.page.click('[data-lang-toggle] >> text=ES'); await b.page.waitForTimeout(200); await b.page.screenshot({ path: process.env.SHOT + dir + '-es.png', fullPage: true }); await a.page.screenshot({ path: process.env.SHOT + dir + '-en.png' }); }
   check(dir + ': no errors', !a.errs.length && !b.errs.length, a.errs.concat(b.errs).join('\n     '));

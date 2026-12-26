@@ -580,7 +580,7 @@ async function pay(env, user, body) {
   const ret = k => { const u = new URL(back); u.searchParams.set(k, oid); return u.toString(); };
   const meta = { kind: 'market', offer: oid, listing: o.listing, uid: user.uid };
   const session = await stripe(env, 'POST', 'checkout/sessions', {
-    mode: 'payment',
+    mode: 'payment', locale: body.lang === 'es' ? 'es-419' : undefined,   // Latin American Spanish, as in functions/api/checkout.js
     line_items: [{ quantity: 1, price_data: { currency: 'usd', unit_amount: o.amount, product_data: { name: l.data.title } } }],
     client_reference_id: user.uid, customer_email: user.email || undefined, metadata: meta,
     payment_intent_data: { metadata: meta, transfer_data: { destination: s.acct }, application_fee_amount: fee > 0 && fee < o.amount ? fee : undefined },

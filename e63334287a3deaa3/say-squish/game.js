@@ -76,13 +76,35 @@
   }
   function guestMenu() { ['goSolo', 'goCode', 'codeRow'].forEach(function (i) { $(i).hidden = true; }); $('goFriends').textContent = 'Join the room'; $('goFriends').onclick = function () { enter(HASH.replace(/^sq-/, '')); }; }
   function link() { return location.origin + location.pathname.replace(/index\.html$/, '') + '#sq-' + Net.room; }
-  function lobby() { over = false; if (V && V.kind !== 'crowd') V = null; Al.stop(); M = null; me = -1; seen = ''; $('lobCode').textContent = Net.room.replace('-', ' '); window.SQQr.draw($('qr'), link(), C.ink, '#fffdf7'); go('lobby'); people(); Snd.music(''); }
+  function lobby() { over = false; if (V && V.kind !== 'crowd') V = null; Al.stop(); M = null; me = -1; seen = ''; pickOpen(false); $('lobCode').textContent = Net.room.replace('-', ' '); window.SQQr.draw($('qr'), link(), C.ink, '#fffdf7'); go('lobby'); people(); Snd.music(''); }
   $('qr').onclick = function () { $('qr').parentNode.classList.toggle('big'); size(); };
   var RS = [[1, '1'], [3, '3'], [5, '5']], FS = [[0, 'Off'], [4, '4'], [6, '6'], [8, '8']];
   function seg(id, l, k) { var now = Net.set[k] + ',' + Net.host; if ($(id).__now === now) return; $(id).__now = now; $(id).replaceChildren.apply($(id), l.map(function (q) { var b = el('button', '', q[1]); b.type = 'button'; b.setAttribute('aria-pressed', Net.set[k] === q[0]); b.disabled = !Net.host; b.onclick = function () { Net.set[k] = q[0]; Snd.play('tap'); people(); }; return b; })); }
+  // the host can choose the rounds. The list lives in the lobby's own sheet, because a room update sends any other page back to the lobby
+  var picks = [], MOST = 5;
+  function pickRow() {
+    var h = had(), all = SQ.NAMES.length, left = SQ.NAMES.filter(function (k) { return h.indexOf(k) < 0; }).length, n = picks.length, open = !$('pick').hidden;
+    if (!Net.host && (n || open)) { picks = []; n = 0; if (open) pickOpen(false); }
+    $('optR').parentNode.hidden = !!n; $('pickB').hidden = !Net.host; $('pickB').textContent = n ? 'Change' : 'Pick';
+    $('pickN').textContent = n ? picks.map(function (k) { return Sh.ABOUT[k].n; }).join(', ') : (Net.host ? 'A surprise mix. ' : 'There are ' + all + ' kinds. ') + (left === all ? (Net.host ? 'All ' + all + ' are new to you.' : 'All new to you.') : left ? left + (Net.host ? ' of ' + all : '') + ' you haven\u2019t played.' : 'You\u2019ve played them all.');
+  }
+  function pickOpen(on) { $('pick').hidden = !on; $('lobby').classList.toggle('picking', on); if (on) pickList(); size(); }
+  function pickList() {
+    var h = had(); $('pickL').replaceChildren.apply($('pickL'), SQ.NAMES.map(function (k) {
+      var b = el('button', h.indexOf(k) < 0 ? 'new' : ''); b.type = 'button'; b.append(thumb(k, ''), el('span', '', Sh.ABOUT[k].n)); b.dataset.k = k;
+      b.onclick = function () { var at = picks.indexOf(k); if (at < 0 && picks.length >= MOST) return; if (at < 0) picks.push(k); else picks.splice(at, 1); Snd.play('tap'); pickMark(); }; return b;
+    })); $('pickL').scrollTop = 0; pickMark();
+  }
+  function pickMark() {
+    var n = picks.length; $('pickL').classList.toggle('full', n >= MOST); $('pickP').textContent = n >= MOST ? 'That\u2019s five. Tap one again to drop it.' : n > 1 ? 'The last one you pick counts double.' : 'Tap them in the order you want to play.';
+    [].forEach.call($('pickL').children, function (b) { var at = picks.indexOf(b.dataset.k); b.setAttribute('aria-pressed', at >= 0); if (at < 0) delete b.dataset.n; else b.dataset.n = at + 1; });
+  }
+  $('pickB').onclick = function () { Snd.play('card'); pickOpen(true); };
+  $('pickOk').onclick = function () { Snd.play('card'); pickOpen(false); people(); };
+  $('pickX').onclick = function () { picks = []; Snd.play('card'); pickOpen(false); people(); };
   var count = 0;
   function people() {
-    if (mode !== 'net') return; var l = Net.people(); if (l.length > count && count) Snd.play('join'); count = l.length; if (page !== 'lobby') return; seg('optR', RS, 'r'); seg('optF', FS, 'f');
+    if (mode !== 'net') return; var l = Net.people(); if (l.length > count && count) Snd.play('join'); count = l.length; if (page !== 'lobby') return; seg('optR', RS, 'r'); seg('optF', FS, 'f'); pickRow();
     var sig = l.map(function (o) { return o.uid + o.look + o.name; }).join(); if (!V || V.kind !== 'crowd' || V.sig !== sig) { crowd(l); V.sig = sig; }
     var boss = l.filter(function (o) { return o.uid === Net.hostId; })[0], ok = l.length > 1 || Net.set.f > 1; $('start').hidden = !Net.host; $('start').disabled = !ok; $('lobMsg').textContent = Net.host ? (l.length > 1 ? l.length + ' of you are here.' : ok ? 'Just you so far. Bots will fill in.' : 'You need a friend or some bots.') : boss ? 'Waiting for ' + boss.name + ' to press Start.' : 'Coming in…'; size();
   }
@@ -91,7 +113,7 @@
   function freeLook(m, want) { var t = {}; m.seats.forEach(function (s) { t[s.look] = 1; }); if (!t[want]) return want; for (var i = 1; i < 8; i++) if (!t[(want + i) % 8]) return (want + i) % 8; return want; }
   function cast(humans, n) { var m = { seats: [] }, names = BOTS.slice().sort(function () { return Math.random() - 0.5; }); humans.forEach(function (h) { m.seats.push({ uid: h.uid || '', name: h.name, look: freeLook(m, h.look), bot: false }); }); while (m.seats.length < n) { var nm = names.pop(); if (m.seats.some(function (s) { return s.name === nm; })) continue; m.seats.push({ uid: '', name: nm, look: freeLook(m, Math.floor(Math.random() * 8)), bot: true }); } return m.seats; }
   function seed() { return (Math.random() * 4e9) >>> 0; }
-  $('start').onclick = function () { if (!Net.host) return; Snd.play('card'); var l = Net.people().filter(function (o) { return !o.a; }).slice(0, 8), m = Sh.make({ id: seed() % 1e9, seed: seed(), seats: cast(l, Math.max(2, l.length, Net.set.f)), rounds: Net.set.r, had: had(), skill: 0.45 }); begin(m); Net.show(m); };
+  $('start').onclick = function () { if (!Net.host) return; Snd.play('card'); var l = Net.people().filter(function (o) { return !o.a; }).slice(0, 8), m = Sh.make({ id: seed() % 1e9, seed: seed(), seats: cast(l, Math.max(2, l.length, Net.set.f)), rounds: Net.set.r, had: had(), skill: 0.45, only: picks }); picks = []; begin(m); Net.show(m); };
 
   // ------------------------------------------------------------------ on your own
   // the kinds of round played on this phone, so a show can start with what you haven't seen
@@ -283,7 +305,7 @@
   var counted = 0, liveT = 0, lineAt = -1;
   function tick(dt) {
     var S = M.S, ps = S.ps; V.star = S.star; V.props = S.props; V.hold = S.kind === 'selfie' ? S.hold : -1; if (SQ.BITS[S.kind]) { changed(S); extras(S, dt); } if (S.kind === 'ducks') herd(S); if (S.kind === 'fans') mob(S); if (S.kind === 'sneeze') itch(S); if (S.kind === 'seesaw') tip(S); V.phone = S.phone; V.order = SQ.told(S) ? S.order : ''; V.photoOn = S.ph === 'show'; ps.forEach(function (p, i) { p.holds = V.hold === i; spring(p, dt); }); V.give = S.ph === 'go' ? clamp(S.t * 5 - 0.6, 0, 1) : S.ph === 'show' ? 0 : 1; D.poses(V); Mv.tick(V, dt); S.props.forEach(function (b) { if (b.fall != null) b.fall = Math.min(1.5, b.fall + dt * 3.6); });
-    var g = SQ.gust(S), q = g > 0 ? 1 : g < 0 ? -1 : 0; if (q !== (V.gq || 0)) { V.gq = q; if (q) Snd.play(q > 0 ? 'whoosh' : 'fan'); }
+    var g = SQ.gust(S), q = g > 0 ? 1 : g < 0 ? -1 : 0; if (q !== (V.gq || 0)) { V.gq = q; if (q) Snd.play(q > 0 ? 'whoosh' : 'fan'); } g = SQ.heel(S); q = g > 0.1 ? 1 : g < -0.1 ? -1 : g ? V.hq || 0 : 0; if (q !== (V.hq || 0)) { V.hq = q; if (q) Snd.play('creak'); }
     if (S.ph === 'go' || S.ph === 'ready') {
       $('say').hidden = false; var cake = S.kind === 'cake', strips = S.kind === 'pano' ? SQ.PANO.n : 1, mid = S.shot % strips > 0, n = S.ph === 'go' && !cake && !mid ? Math.ceil(S.t) : 9, told = SQ.told(S); if (n <= 3 && n > 0 && n !== counted) { counted = n; put($('count'), String(n)); again($('count'), 'hit'); Snd.play(n === 1 ? 'one' : 'three'); } if (n > 3) { counted = 0; put($('count'), ''); }
       if (told) { if (!asked) { asked = true; Snd.play('order'); Snd.shake(20); } say('Photographer', W.SAY[S.order][0], W.SAY[S.order][1]); } else if (cake && (V.woke || V.stir)) say('Grandma', V.woke ? 'WHO\'S THERE?' : 'Mmmf… who…', V.woke ? 'Don\'t move a muscle' : ''); else if (S.t < 1.15 && !cake && !mid && S.ph === 'go' && S.kind !== 'orders') say('Photographer', 'Say SQUISH!'); else say('Photographer', me < 0 ? 'You\'re in the next round.' : S.shot >= S.shots - strips && S.shot ? 'Last one. Make it count!' : W.LINES[S.kind][Math.floor(S.shot / strips) % 5]);
@@ -338,7 +360,9 @@
   function leader(S) { var k = S.ph + S.shot + '|' + Math.floor(S.t * 7); if (k !== ahead.k || S !== ahead.S) ahead = { k: k, S: S, v: SQ.won(SQ.turnout(S, SQ.judge(S.ps, S.frame, S.props))) }; return ahead.v; }
   function draw(dt) {
     var U = view.U, i, play = V.kind !== 'crowd', S = play ? M && M.S : null, f = S ? S.frame : null, want = f && (V.kind === 'class' || V.kind === 'selfie') ? f.x : 0; view.x += (want - view.x) * Math.min(1, dt * 7); shake = Math.max(0, shake - dt * 4); if (S && S.kind === 'pile') { view.zoom += (Math.min(1, 3.9 / (f.h + 0.4)) - view.zoom) * Math.min(1, dt * 5); U = view.U = view.U0 * view.zoom; } else if (view.zoom !== 1) { view.zoom = 1; if (play) U = view.U = view.U0; } var sx = calm ? 0 : Math.sin(now * 61) * shake * shake * 5;
-    c.setTransform(view.dpr, 0, 0, view.dpr, 0, 0); c.fillStyle = C.wall; c.fillRect(0, 0, view.W, view.y - U * 1.4); c.fillStyle = V.set === 'ice' ? '#eaf8fd' : V.set === 'moon' ? '#d8d5e2' : C.floorL; c.fillRect(0, view.y - U * 1.4, view.W, view.H);
+    c.setTransform(view.dpr, 0, 0, view.dpr, 0, 0); c.fillStyle = V.set === 'sea' ? '#b57a42' : C.wall; c.fillRect(0, 0, view.W, view.y - U * 1.4); c.fillStyle = V.set === 'ice' ? '#eaf8fd' : V.set === 'moon' ? '#d8d5e2' : V.set === 'sea' ? '#d3a06b' : C.floorL; c.fillRect(0, view.y - U * 1.4, view.W, view.H);
+    // at sea the whole picture rolls with the ship (never for anybody who asked for less motion); a photo is always level
+    if (S && S.tw === 'sea' && !calm) { c.translate(view.cx, view.y - U * 1.6); c.rotate(SQ.heel(S) * 0.04); c.scale(1.09, 1.09); c.translate(-view.cx, U * 1.6 - view.y); }
     var o = { x: view.x + sx / U, y: view.y, U: U, W: view.cx * 2, all: view.W, H: view.H, t: now, soft: view.zoom < 0.999, me: me }, vv = Object.assign({}, V, play ? {} : { kind: V.set, tw: '' }), m = D.scene(c, vv, o);
     fx = fx.filter(function (q) { q.a += dt; if (q.a > q.life) return false; if (q.k === 'p') { q.x += q.vx * dt; q.z += q.vz * dt; q.y = Math.max(0.03, q.y + q.vy * dt); q.vy -= 5 * dt; } else q.y += dt * 1.1; var s = SQ.project(q.x, q.y + (V.kind === 'seesaw' && V.props && V.props[0] ? SQ.height(V, q.x) : 0), q.z), k = 1 - q.a / q.life; c.save(); c.translate(m.X(s.x), m.Y(s.y)); if (q.k === 'p') { c.globalAlpha = k * 0.8; c.fillStyle = q.c; D.ell(c, 0, 0, q.r * U * (1.4 - k * 0.4), q.r * U * (1.4 - k * 0.4)); c.fill(); } else { c.rotate(q.r); var g = Math.min(1, q.a * 9) * (0.9 + 0.1 * k); c.scale(g, g); c.globalAlpha = Math.min(1, k * 3); c.font = '400 ' + Math.round(U * 0.36) + 'px "Titan One",sans-serif'; c.textAlign = 'center'; c.lineJoin = 'round'; c.lineWidth = U * 0.12; c.strokeStyle = C.ink; c.strokeText(q.t, 0, 0); c.fillStyle = q.c; c.fillText(q.t, 0, 0); } c.restore(); return true; });
     if (!play) { if (page === 'lobby') V.ps.forEach(function (p, i) { var q = SQ.project(p.x, p.y + (p.flat > 0 ? 0.75 : 1.62), p.z); tag(m.X(q.x), m.Y(q.y), V.names[i], i === V.names.length ? C.star : C.paper); }); return; }

@@ -152,6 +152,9 @@ from which side (`fromWhere` in mp.js, from the shooter's last known place). Aft
 (the room's own Start, straight from the scores). Tests: `versus-record.js`, `versus-scope.js` and `versus-ease.js`
 (the small things round a match), beside the other `versus-*.js` in `ironveil/tests/`. Your own side wears pale blue
 bands (`mark()` here; Frontline's squad has its own).
+On a computer (1000 px wide or more) a name in the room, in the Tab table and on the last screen is never cut for the
+rank beside it: the boxes are wider there, and a rank that still doesn't fit is left out whole, never as "Private
+First C..." (its badge stays). Test: `versus-names.js`.
 
 **Strongpoints (December 2026; `ironveil/js/hold.js`, numbers in `MO.TUNE.hold`):** the second kind of match, on the
 same two maps; the host picks it in the room (`#mp-mode`, remembered in `localStorage` `ironveil:mpmode`), and Team
@@ -159,6 +162,10 @@ Deathmatch stays the first choice. Three places, A, B and C (`SPOTS`): stand in 
 in it and it becomes yours, and every place held is worth a point every few seconds. First to 180, or the most after
 nine minutes; kills count in the table only. The judge's page keeps the places and writes them on its own entry
 (`players/<uid>.pl` = `[[owner, how far], ...]`, `plc` its time), and the next judge goes on from there.
+
+Their letters over the map are the game's own marks (`js/hud.js`, `H.update`). On a computer, when two places line up
+the farther letter moves up over the nearer one (down, if the compass is in the way) instead of being printed on it;
+the nearest never moves. Phones and Frontline's own marks are as they were. Test: `versus-marks.js`.
 
 **Older pages:** such a round stands at `rooms/mo-<code>/round/hold/<map>` with `md: 'hold'`, and the host's entry
 says `mp: '<map>+hold'`, a map an older page doesn't know, so it tells its player to reload; new pages say `hv: 1`,
@@ -236,6 +243,17 @@ Hard, before (12 to 24 matches a kind) and after (30 to 60):
 
 (The last three were measured at 0.95, 0.77 and 0.7; the numbers in the game are 0.93, 0.8 and 0.65.) A player who
 does nothing still wins none. With people on both sides nothing changed: those bots are at full strength.
+
+**A click is a round here too, on a computer (26 December 2026; test: `versus-clicks.js`).** The campaign has kept early
+clicks since 24 December; Warzone had been left out because people fight people there, and that made its guns the worse
+ones. Measured before: the M1 clicked six times a second fired three rounds a second, a click 0.2 s before the M1903's
+bolt was home was lost, so was one that went down and up inside one slow frame, and Fire did nothing at all while you
+ran. Now a click is kept 0.3 s (`TAP`, `js/weapon.js`) and wanting to fire stops the run, which goes on by itself. No gun
+fires faster than its own rate, which is what the other pages' hit check allows (`GUN` and `often()`, `js/mp.js`: the M1's
+5 a second against 5.5). A click kept as the menu opens or the match ends is dropped. A button
+still down stops no run while no round can come from it (`able`: in a reload, empty, a grenade in hand, or the M1's one
+round gone), but a new click on an empty gun does, and reloads it. The campaign does the same. By touch (`MO.touch`) Warzone is as it was, not tried
+yet: there a held Fire goes on firing the M1 by itself. F, G and R pressed while your hands are busy are still lost here.
 
 **You come in looking along the way out (25 December 2026; test: `versus-map.js`).** `wayOut()` in `js/mp.js` turns
 you to the furthest point you can see of the first 14 m of the walk to the middle. Until then it was straight at the

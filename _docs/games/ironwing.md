@@ -166,6 +166,13 @@ however the thumb is held; pushed right up (past `touch.deep`) she does it later
 does it. The setting **Full stick control** (`settings.fullStick`, optional, off, shown on touch screens only) gives
 the plain stick back, for loops and rolls: there the sea is yours to miss.
 
+**Nothing jerks** (December 2026, `play.js smooth`): when something else starts to point the view (the mouse, the nose
+in auto-land and rearming, the wreck), the view swings there in 0.7 s (`SWING`, `C.frame` in `js/flight.js`);
+`C.reset()` is a cut, `C.reset(true)` is not. Auto-land follows its path by the directions at its points (`tan`), eases
+from how you were flying into it (`q0`) and banks by a smoothed turn. After a touchdown the nose comes down at `NOSE`.
+The other aircraft keep the way up they had over the top of a loop and roll upright from there (`orient(dt)` in
+`js/units.js`, `ROLLOUT`); `orient()` without dt sets one level, for a new place.
+
 **Decks and runways** come from `IW.units.decks()` (a carrier's deck moves with the ship): touching down with the
 gear down, sinking slower than `crashVy`, wings within `crashRoll` and slower than `maxRel` over the deck is a
 landing, anything else a crash; a carrier's wires stop you anywhere in its landing zone (the hook reaches `hook`

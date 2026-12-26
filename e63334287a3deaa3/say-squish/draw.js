@@ -141,7 +141,7 @@
     var u = o.s * U, w = o.w * U, h = o.h * U, i, line = Math.max(1.6, u * 0.045), j = p.jig || 0;
     c.save(); c.translate(x, y); c.rotate(-o.a); c.lineJoin = c.lineCap = 'round'; c.strokeStyle = L.d; c.lineWidth = line;
     // jelly: jig is a little spring the page keeps for each person; it bulges the bottom and never changes the outline the rules use by more than a hair
-    var m = p.m || G.SQMove.still(p, [p], 0), f; if (p.gale) { m = blown(m, p.gale, t + (p.i || 0) * 0.7, p.tray || p.pie); c.transform(1, 0, p.gale * 0.07, 1, -p.gale * 0.07 * h, 0); } c.fillStyle = L.d;
+    var m = p.m || G.SQMove.still(p, [p], 0), f; if (p.gale) { m = blown(m, p.gale, t + (p.i || 0) * 0.7, p.tray || p.pie); c.transform(1, 0, p.gale * 0.07, 1, -p.gale * 0.07 * h, 0); } if (p.heel) c.transform(1, 0, p.heel * 0.13, 1, -p.heel * 0.13 * h, 0); c.fillStyle = L.d;
     for (i = 0; i < 2; i++) { f = m.feet[i]; c.lineWidth = u * 0.12; c.beginPath(); c.moveTo((i ? 1 : -1) * w * 0.42, h * 0.72); c.lineTo(f.x * u, f.y * u - u * 0.03); c.stroke(); ell(c, f.x * u, f.y * u, u * 0.14, u * 0.085, f.r); c.fill(); } c.lineWidth = line;
     // far arm behind the body, near arm in front
     function arm(s) {
@@ -362,7 +362,8 @@
     wedding: { a: '#a9dcf0', b: '#e6f5ec', c: '#6f9c78', paint: 'church', f: ['#9fd08a', '#abd996', '#94c67e'], l: 'rgba(30,80,30,.14)' },
     fans: { a: '#8a83b8', b: '#b79cc0', c: '#5a5480', paint: 'stagedoor', f: ['#a7a2bd', '#b5b0c9', '#9a95b2'], l: 'rgba(40,25,80,.16)' },
     class: { a: C.slateL, b: C.slate, c: C.slateD }, hide: { a: '#8fc3a4', b: '#4c8a72', c: '#2b5a50' }, orders: { a: '#b79fd6', b: '#7a62a8', c: '#4a3a74' },
-    selfie: { a: '#ffe2ab', b: '#ffb98a', c: '#e98a86', paint: 'sea' }, ice: { a: '#dff3fb', b: '#a9d3ea', c: '#7aa9cf', paint: 'snow', f: ['#8fbcd8', '#c4e3f1', '#eaf8fd'], l: 'rgba(80,130,170,.22)' }, moon: { a: '#3a3f78', b: '#262a5a', c: '#181a3d', paint: 'space', f: ['#8d8aa0', '#b9b6c8', '#d8d5e2'], l: 'rgba(60,55,90,.12)' }
+    selfie: { a: '#ffe2ab', b: '#ffb98a', c: '#e98a86', paint: 'sea' }, ice: { a: '#dff3fb', b: '#a9d3ea', c: '#7aa9cf', paint: 'snow', f: ['#8fbcd8', '#c4e3f1', '#eaf8fd'], l: 'rgba(80,130,170,.22)' }, moon: { a: '#3a3f78', b: '#262a5a', c: '#181a3d', paint: 'space', f: ['#8d8aa0', '#b9b6c8', '#d8d5e2'], l: 'rgba(60,55,90,.12)' },
+    sea: { a: '#d9a066', b: '#c08349', c: '#9c6436', paint: 'cabin', f: ['#8a5a33', '#b98350', '#d3a06b'], l: 'rgba(80,44,20,.28)' }
   };
   function paint(g, k, x, y, w, h, U, rnd) {
     var i, j, a, b; if (k === 'sea') { g.fillStyle = '#fff3c9'; ell(g, x + w * 0.24, y + h * 0.36, U * 0.62, U * 0.62); g.fill(); g.fillStyle = '#4aa6b5'; g.fillRect(x - w, y + h * 0.66, w * 2, h); g.fillStyle = 'rgba(255,255,255,.35)'; for (i = 0; i < 26; i++) { a = x + (rnd() * 2 - 1) * w; g.fillRect(a, y + h * (0.69 + rnd() * 0.3), U * (0.2 + rnd() * 0.4), U * 0.035); } g.strokeStyle = g.fillStyle = '#5a4467'; g.lineWidth = U * 0.14; g.lineCap = 'round'; for (i = -1; i < 2; i += 2) { a = x + i * w * 0.84; b = y + h * 0.3; g.beginPath(); g.moveTo(a, y + h); g.quadraticCurveTo(a + i * U * 0.1, y + h * 0.6, a - i * U * 0.3, b); g.stroke(); for (j = 0; j < 6; j++) { g.save(); g.translate(a - i * U * 0.3, b); g.rotate(j * 1.05 + 0.2); ell(g, U * 0.42, 0, U * 0.44, U * 0.1, 0.25); g.fill(); g.restore(); } } }
@@ -463,12 +464,15 @@
       // a height chart, one step for every head
       for (j = -1; j < 2; j += 2) { a = x + j * w * 0.93; g.fillStyle = C.paper; g.strokeStyle = C.ink; g.lineWidth = U * 0.04; rr(g, a - U * 0.24, y + U * 0.2, U * 0.48, h, U * 0.1); g.fill(); g.stroke(); g.fillStyle = C.ink; g.textAlign = 'center'; g.font = '400 ' + Math.round(U * 0.3) + 'px "Titan One",sans-serif'; for (i = 0; i < 21; i++) { b = y + h - i * SQ.HEAD * 0.84 * U / 4; if (b < y + U * 0.45) break; g.fillRect(a - U * 0.24, b, U * (i % 4 ? 0.1 : 0.48), U * 0.035); if (i % 4 === 0 && i) g.fillText(String(i / 4), a, b - U * 0.06); } } }
     else if (k === 'snow') { for (i = 0; i < 7; i++) { a = x + (i / 3 - 1) * w; b = h * (0.35 + rnd() * 0.3); g.fillStyle = i % 2 ? '#6f97c2' : '#5b82b1'; g.beginPath(); g.moveTo(a - w * 0.42, y + h); g.lineTo(a, y + h - b); g.lineTo(a + w * 0.42, y + h); g.fill(); g.fillStyle = C.white; g.beginPath(); g.moveTo(a - w * 0.1, y + h - b * 0.76); g.lineTo(a, y + h - b); g.lineTo(a + w * 0.1, y + h - b * 0.76); g.lineTo(a + w * 0.03, y + h - b * 0.82); g.lineTo(a - w * 0.03, y + h - b * 0.72); g.closePath(); g.fill(); } g.fillStyle = 'rgba(255,255,255,.85)'; for (i = 0; i < 60; i++) { ell(g, x + (rnd() * 2 - 1) * w, y + rnd() * h, U * 0.035, U * 0.035); g.fill(); } }
+    else if (k === 'cabin') { b = h / 9; for (i = 0; i < 9; i++) { g.fillStyle = i % 2 ? 'rgba(255,226,178,.13)' : 'rgba(84,42,16,.1)'; g.fillRect(x - w, y + i * b, w * 2, b); g.fillStyle = 'rgba(70,34,14,.32)'; g.fillRect(x - w, y + i * b, w * 2, U * 0.02); }
+      for (i = -3; i <= 3; i++) { a = x + i * w / 3.2; g.fillStyle = '#7d4c28'; g.fillRect(a - U * 0.07, y, U * 0.14, h); g.fillStyle = 'rgba(255,220,170,.25)'; g.fillRect(a - U * 0.07, y, U * 0.03, h); }
+      g.fillStyle = '#6d3f20'; g.fillRect(x - w, y + h * 0.78, w * 2, h * 0.035); g.fillStyle = '#d9a84c'; g.fillRect(x - w, y + h * 0.78, w * 2, h * 0.012); }
     else if (k === 'space') { g.fillStyle = C.paper; for (i = 0; i < 90; i++) { a = U * (0.012 + rnd() * 0.03); ell(g, x + (rnd() * 2 - 1) * w, y + rnd() * h, a, a); g.fill(); } a = x - w * 0.45; b = y + h * 0.3; g.fillStyle = '#4a9fd0'; ell(g, a, b, U * 0.72, U * 0.72); g.fill(); g.save(); ell(g, a, b, U * 0.72, U * 0.72); g.clip(); g.fillStyle = '#6cc07a'; ell(g, a - U * 0.3, b - U * 0.2, U * 0.36, U * 0.28, 0.5); g.fill(); ell(g, a + U * 0.36, b + U * 0.24, U * 0.3, U * 0.36, 0.3); g.fill(); g.fillStyle = 'rgba(20,20,60,.35)'; g.beginPath(); g.rect(a - U, b - U, U * 2, U * 2); g.ellipse(a - U * 0.2, b - U * 0.14, U * 0.74, U * 0.74, 0, 0, TAU, true); g.fill(); g.restore(); }
   }
   function room(U, half, kind) {
     var T = SETS[kind] || SETS.class, fc = T.f || [C.floorD, C.floor, C.floorL], W = Math.ceil((half * 2 + 6) * U), H = Math.ceil(9 * U), base = H - Math.ceil(2.4 * U), c = document.createElement('canvas'), g = c.getContext('2d'), i, rnd = SQ.rng(7), mid = W / 2, back = SQ.project(0, 0, SQ.DEEP + 0.35), by = base - back.y * U, x, y, r; c.width = W; c.height = H;
-    g.fillStyle = C.wall; g.fillRect(0, 0, W, by); g.fillStyle = C.wallD; g.fillRect(0, by - U * 0.16, W, U * 0.16);
-    g.fillStyle = 'rgba(43,33,64,.07)'; for (i = 0; i < W; i += U * 0.5) g.fillRect(i, 0, U * 0.25, by - U * 0.16);
+    var ship = kind === 'sea'; g.fillStyle = ship ? '#b57a42' : C.wall; g.fillRect(0, 0, W, by); g.fillStyle = ship ? '#6d4322' : C.wallD; g.fillRect(0, by - U * 0.16, W, U * 0.16);
+    g.fillStyle = ship ? 'rgba(80,44,20,.16)' : 'rgba(43,33,64,.07)'; for (i = 0; i < W; i += U * 0.5) g.fillRect(i, 0, U * 0.25, by - U * 0.16);
     // floor: boards running away from the camera
     var fl = g.createLinearGradient(0, by, 0, H); fl.addColorStop(0, fc[0]); fl.addColorStop(0.35, fc[1]); fl.addColorStop(1, fc[2]); g.fillStyle = fl; g.fillRect(0, by, W, H - by); g.strokeStyle = T.l || 'rgba(110,62,24,.28)'; g.lineWidth = Math.max(1, U * 0.015);
     if (T.paint !== 'space') for (i = -14; i <= 14; i++) { var a = SQ.project(i * 0.55, 0, SQ.DEEP + 0.35), b = SQ.project(i * 0.55, 0, -2.6); g.beginPath(); g.moveTo(mid + a.x * U, base - a.y * U); g.lineTo(mid + b.x * U, base - b.y * U); g.stroke(); }
@@ -630,12 +634,27 @@
     });
     c.setTransform(m); c.globalAlpha = 1;
   }
+  // At Sea: the portholes, with a sea that stays level while the cabin doesn't, and the lamp that swings
+  function cabin(c, V, X, Y, U, tip, t) {
+    var i, j, q, r, z = SQ.DEEP + 0.35, n = V.half > 3.4 ? 2 : 1;
+    for (i = -n; i <= n; i++) {
+      q = SQ.project(i * Math.min(1.9, V.half * 0.72 / n), 2.75, z); r = U * q.s * 0.5; c.save(); c.translate(X(q.x), Y(q.y)); c.save(); ell(c, 0, 0, r, r); c.clip(); c.fillStyle = '#cdeefb'; c.fillRect(-r, -r, r * 2, r * 2);
+      c.save(); c.rotate(-tip * 0.34); c.translate(0, r * (0.12 + 0.16 * Math.sin(t * 1.9 + i * 0.5))); c.fillStyle = '#58b4d9'; wave(c, r, -0.12, t * 1.4 + i * 2); c.fillStyle = '#2b86b8'; wave(c, r, 0.12, -t * 1.1 + i); c.restore();
+      c.fillStyle = 'rgba(255,255,255,.35)'; c.beginPath(); c.moveTo(-r * 0.75, -r * 0.1); c.lineTo(-r * 0.05, -r); c.lineTo(r * 0.25, -r); c.lineTo(-r * 0.75, r * 0.3); c.fill(); c.restore();
+      c.lineWidth = r * 0.26; c.strokeStyle = '#8f5f1e'; ell(c, 0, r * 0.05, r * 1.06, r * 1.06); c.stroke(); c.strokeStyle = '#d9a84c'; ell(c, 0, 0, r * 1.06, r * 1.06); c.stroke(); c.lineWidth = r * 0.05; c.strokeStyle = '#ffe3a1'; c.beginPath(); c.arc(0, 0, r * 1.13, 3.5, 5.2); c.stroke();
+      c.fillStyle = '#8f5f1e'; for (j = 0; j < 8; j++) { ell(c, Math.cos(j * Math.PI / 4 + 0.4) * r * 1.06, Math.sin(j * Math.PI / 4 + 0.4) * r * 1.06, r * 0.05, r * 0.05); c.fill(); } c.restore();
+    }
+    for (i = -1; i <= 1; i += 2) { q = SQ.project(i * Math.min(3, V.half * 1.02), 5.4, z * 0.7); c.save(); c.translate(X(q.x), Y(q.y)); c.rotate(-tip * 0.3 + Math.sin(t * 2.3 + i) * 0.02); r = U * q.s; c.strokeStyle = '#5b3a1e'; c.lineWidth = r * 0.05; c.beginPath(); c.moveTo(0, -r * 2); c.lineTo(0, r * 1.75); c.stroke(); c.translate(0, r * 0.7);
+    c.fillStyle = 'rgba(255,232,150,.22)'; ell(c, 0, r * 1.34, r * 0.62, r * 0.62); c.fill(); c.fillStyle = '#ffe9a8'; ell(c, 0, r * 1.32, r * 0.17, r * 0.2); c.fill(); c.fillStyle = '#c98f35'; c.beginPath(); c.moveTo(-r * 0.12, r * 1.02); c.lineTo(r * 0.12, r * 1.02); c.lineTo(r * 0.36, r * 1.26); c.lineTo(-r * 0.36, r * 1.26); c.fill(); c.restore(); }
+  }
+  function wave(c, r, y, a) { c.beginPath(); c.moveTo(-r * 1.6, r * 2); for (var i = 0; i <= 12; i++) c.lineTo(r * (i / 12 * 3.2 - 1.6), r * (y + 0.07 * Math.sin(i * 1.3 + a))); c.lineTo(r * 1.6, r * 2); c.fill(); }
   function scene(c, V, o) {
     seen = V.tw === 'dark' && !V.photo && V.S ? [] : null;
     var U = o.U, r = roomFor(U, V.half, SQ.place(V), V.photo || o.soft), rs = U / r.U, cx = o.W / 2, X = function (v) { return cx + (v - o.x) * U; }, Y = function (v) { return o.y - v * U; }, p, q, k; if (Math.abs(rs - 1) < 0.001) c.drawImage(r.c, Math.round(X(0) - r.mid), Math.round(o.y - r.base)); else c.drawImage(r.c, X(0) - r.mid * rs, o.y - r.base * rs, r.c.width * rs, r.c.height * rs);
     // a wide screen shows more than the painting: its outermost bit goes on to the edge
     k = X(0) - r.mid * rs; q = k + r.c.width * rs; if (k > 0) c.drawImage(r.c, 0, 0, 2, r.c.height, 0, o.y - r.base * rs, k + 1, r.c.height * rs); if (q < (o.all || o.W)) c.drawImage(r.c, r.c.width - 2, 0, 2, r.c.height, q - 1, o.y - r.base * rs, (o.all || o.W) - q + 2, r.c.height * rs);
     if (V.photo && V.tw === 'dark') { c.fillStyle = 'rgba(20,18,60,.5)'; c.fillRect(-20, -20, (o.all || o.W) + 40, o.H + 40); }
+    var tip = V.tw !== 'sea' ? 0 : V.photo ? SQ.fan(V) : V.S ? SQ.heel(V.S) : 0; if (V.tw === 'sea') cabin(c, V, X, Y, U, tip, o.t);
     var wind = 0; if (V.tw === 'wind') { wind = gale(V, o.t); k = SQ.fan(V.photo ? V : V.S || V); q = SQ.project(-k * (V.half + 0.15), 0, SQ.DEEP + 0.35); blower(c, X(q.x), Y(q.y), U * q.s * 1.15, k, V.air.a, V.air.s, Math.abs(wind), o.t); gusts(c, V, X, Y, U, o.t, wind, 0); }
     if (V.order) zone(c, V, X, Y, U, o.t); poses(V); var pile = V.kind === 'pile', left = 0; if (V.kind === 'ball') towels(c, V, X, Y, U, o.t); if (V.kind === 'cake' && V.props && V.props[0] && V.props[0].k === 3) { q = SQ.project(0, 0, SQ.DEEP + 0.3); granny(c, X(q.x), Y(q.y), U * q.s, V.eye || 0, o.t, V.photo); left = SQ.cakeLeft({ n: V.ps.length, hold: V.bits }) / SQ.cakeLeft({ n: V.ps.length, hold: 0 }); }
     // where the next stool lands
@@ -647,7 +666,7 @@
     order.forEach(function (e) {
       if (e[1] >= 200) return rope(c, V, e[1] - 200, X, Y, U, o.t);
       if (e[1] >= 100) { p = V.props[e[1] - 100]; if (p.k === 10) { seesaw(c, V, X, Y, U); return; } if (p.k === 11) { cat(c, V, p, X, Y, U, o.t); return; } if (p.k === 6) { if (p.x < SQ.GONE) flying(c, p, X, Y, U); return; } q = SQ.project(p.x, p.up || 0, p.z); if (p.k === 4 && V.kind === 'pie') trolley(c, X(q.x), Y(q.y), U * q.s, !p.down, o.t); else if (p.k === 7) { k = bounce(V, p, o.t); q = SQ.project(p.x, k[0], p.z); beachball(c, X(q.x), Y(q.y), U * q.s * SQ.BALL.r, (p.x + p.z * 0.4) / SQ.BALL.r, k[1]); } else if (p.k === 9) duckling(c, V, p, e[1] - 100, X(q.x), Y(q.y), U * q.s, o.t); else if (p.k < 3) board(c, p, X(q.x), Y(q.y), U); else if (p.k === 3) table(c, X(q.x), Y(q.y), U * q.s, left); else if (p.k === 4) basket(c, X(q.x), Y(q.y), U * q.s); else if (p.k === 8) { left = V.ps.findIndex(function (a, i) { return other(V, i) === p; }); k = left < 0 ? null : V.ps[left]; stand(c, X(q.x), Y(q.y), U * q.s, WOOL[Math.max(0, left)], k && !k.off ? clamp((k.x - p.x) * 0.06, -0.12, 0.12) : 0); } else if (!(p.up > 20)) stool(c, X(q.x), Y(q.y), U * q.s); return; }
-      var i = e[1], held = V.hold === i; p = V.ps[i]; q = SQ.outline(p); if (V.photo) p.m = G.SQMove.still(p, V.ps, V.shot); else if (V.give && !q.a) { k = clamp(-(p.jig || 0) * 0.15, -0.12, 0.12) * V.give; q.y += q.h * k; q.h *= 1 + k; q.w /= 1 + k; } p.gale = wind; person(c, look(V, i), p, q, X(q.x), Y(q.y), U, o.t); if (p.mate >= 0) { k = wound(V, i); if (k >= 0) { wrap(c, q, X(q.x), Y(q.y), U, WOOL[k % 8], -0.05); wrap(c, q, X(q.x), Y(q.y), U, WOOL[k % 8], 0.55); } wrap(c, q, X(q.x), Y(q.y), U, WOOL[pair(V, i) % 8], 0.3, k < 0); }
+      var i = e[1], held = V.hold === i; p = V.ps[i]; q = SQ.outline(p); if (V.photo) p.m = G.SQMove.still(p, V.ps, V.shot); else if (V.give && !q.a) { k = clamp(-(p.jig || 0) * 0.15, -0.12, 0.12) * V.give; q.y += q.h * k; q.h *= 1 + k; q.w /= 1 + k; } p.gale = wind; p.heel = tip; person(c, look(V, i), p, q, X(q.x), Y(q.y), U, o.t); if (p.mate >= 0) { k = wound(V, i); if (k >= 0) { wrap(c, q, X(q.x), Y(q.y), U, WOOL[k % 8], -0.05); wrap(c, q, X(q.x), Y(q.y), U, WOOL[k % 8], 0.55); } wrap(c, q, X(q.x), Y(q.y), U, WOOL[pair(V, i) % 8], 0.3, k < 0); }
       if (held && !V.photo) stick(c, X(q.x) + (q.w + 0.14 * q.s) * U, Y(q.y) - 0.02 * U, U * q.s);
     });
     if (wind) gusts(c, V, X, Y, U, o.t, wind, 1);

@@ -498,7 +498,11 @@ man is still in its casemate. If they see you before the guns go, the alarm soun
 the west end of the bank or in at the gallery's doors; the first gun to go wakes the whole battery anyway
 (`M.alarm`), and after each gun more men come down the gallery from both doors. The last gun, whichever you
 left for last, is guarded: three men come in at its end of the gallery when you are within 24 m of it (`st.guard`, 25 December 2026;
-test: `tests/pauses.js`), where there used to be nobody at all. With the fourth, men come up the
+test: `tests/pauses.js`), where there used to be nobody at all. The men a gun brings do not wait for the bang:
+from the second gun on they set off while its charge burns (14 s), once nobody has been on you for 2 s (`burn` and `st.sent`, `next` in
+`js/maps/battery.js`, 26 December 2026), and are not sent again when it goes up; two men come during the last gun's fuse. That took the
+longest stretch with nobody to fight from about 35 s a gun to about 16 (same test). The first gun still brings them with its bang: until then
+they may not know you are there. With the fourth, men come up the
 road and out of the trench line's east end, and there is a man on the post's roof (`perch`). Up the stair, and fire
 the red flare from its box on the roof (`flareBox`: an `instant` target 4.5 m up, `y0`, whose `foot` is the walkable
 spot at the foot of the stair, which `__mo.reach()` checks instead of a spot round the target). The flare climbs
@@ -1371,6 +1375,13 @@ changed the magazine. Now the old magazine tugs it down as it comes out, it spri
 run dry it rolls its right side up and jerks as the bolt is drawn. Two lists of keys in `weapon.js` (`TOMMY_K`, and `DRAW_K` for
 the bolt), added to where the gun is held. Times and rounds are what they were, and Warzone's Thompson moves the same way.
 
+**The M1903's rounds come up in a hand (26 December 2026; same test).** Its reload hung still for up to 3.4 seconds while a closed fist
+waited beside the rifle and each round floated in by itself. Now there is a third right hand, holding a round by its base
+(`buildRoundHand` in `gunmodel.js`, shown as `M.ahand`): it fetches each round from the belt, presses it in and goes back for
+the next, then takes the knob as a fist (`bhand`). Only ever one of `rhand`, `bhand` and `ahand` shows. In `weapon.js`,
+`ROUND_K` is the round's way in, and `OPEN_K`, `LOAD_K` and `SHUT_K` are what the bolt and the thumb do to the rifle, a little
+different for each round. Times, rounds, sounds and stopping with a shot are what they were. Warzone's M1903 looks the same.
+
 **The words on the picture read on anything (25 December 2026).** Every word of the HUD has a dark rim (`--shadow`,
 `index.html`), the quieter ones are a solid grey (`--dim` on `#hud`), and the bars, pips and diamonds have a thin dark
 edge. Before, white over lit snow or a dusk sky was as good as gone, because a see-through white shows its own shadow.
@@ -1464,6 +1475,10 @@ old game keeps only its look speed and blood setting (old mission progress does 
 missions no longer exist). The language is the Back Room's `lang:v1`.
 What Auto graphics came down to on this computer is kept apart, in `ironveil:auto` (see "Speed"); losing it costs
 nothing.
+
+**Settings on a computer:** from 1000 px wide the Settings card is up to 1060 px across and its menus are as wide as
+their longest choice, so none is cut off, in Spanish either (`tests/settings-words.js`, the campaign and Warzone, which
+share this screen). A longer choice, or a longer name beside a menu, has to pass it too. Narrower screens are unchanged.
 
 **Controls:** two key layouts, chosen in Settings (`settings.keys`): **Mac** (the default on Macs, for trackpads):
 hold Left Shift to aim (right click works too), hold Left Control to sprint (Control+click on a Mac arrives as a
@@ -1684,11 +1699,13 @@ because you are alone there until the first gun. Its soldiers now find you a qua
 or one death where there were two.
 
 **A press on Fire is a round (24 December 2026 by thumb, 25 December 2026 with a mouse or Enter; tests: `phone.js thumbs`,
-`tests/clicks.js`).** Never in Warzone (`MO.mp`: people fight people there). A press is kept for 0.3 s (`I.fireP`, `js/input.js`;
+`tests/clicks.js`).** In Warzone too since 26 December 2026, but only on a computer (`kept`, `js/weapon.js`; see `warzone.md`). A press is kept for 0.3 s (`I.fireP`, `js/input.js`;
 `TAP`, `js/weapon.js`), so one that comes between two rounds of the M1, while the gun is still coming up from a run, just
 before the M1903's bolt is closed, or down and up within one slow frame is not lost; and wanting to fire stops a run
 (`W.shooting`, read by `js/player.js`), which goes on by itself when you still hold forward and Shift 0.2 s after the last round
-(half a second by thumb). No gun fires any faster for it. Until then Fire did nothing at all while you ran, and the M1,
+(half a second by thumb). A button still down stops no run while no round can come from it (`able`: in a reload, empty, a grenade
+in hand, or the M1's one round gone; 26 December 2026), so you can get to cover while you reload; a new click on an empty gun
+does, and reloads it. No gun fires any faster for it. Until then Fire did nothing at all while you ran, and the M1,
 clicked six times a second, fired three rounds a second, not its five.
 
 **F, G and R while your hands are busy (25 December 2026; test: `tests/hands.js`).** Never in Warzone, where such a press does nothing,

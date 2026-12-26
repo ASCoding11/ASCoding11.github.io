@@ -39,10 +39,17 @@ const check = (ok, what, got) => { if (!ok) bad++; console.log((ok ? '  ok   ' :
   check(st.now > 0.3 && st.now < 2.8 && st.was > 3.9, 'sent in for you, he stops for one of yours for ' + st.now + ' s at most (before: ' + st.was + ' s)', st);
   await a.close(); const g = await open('battery');
   const last = await g.evaluate(() => { const L = MO.level, P = MO.player, E = MO.enemies, M = MO.mission, guns = L.targets.filter((t) => t.kind === 'coastGun'), out = []; P.god = true;
-    for (const [left, from, planted] of [[3, 0, false], [0, 0, false], [3, 0, true]]) { const st = M.state_(), t = guns[left]; E.clear(); E.queue.length = 0; guns.forEach((q, i) => { q.destroyed = i !== left; q.planted = false; }); t.planted = planted; M.done = 3; st.phase = 'guns'; st.guard = 0; const r = { gun: t.id, planted };
+    for (const [left, from, planted] of [[3, 0, false], [0, 0, false], [3, 0, true]]) { const st = M.state_(), t = guns[left]; E.clear(); E.queue.length = 0; guns.forEach((q, i) => { q.destroyed = i !== left; q.planted = false; }); t.planted = planted; M.done = 3; st.phase = 'guns'; st.guard = planted ? 1 : 0; st.sent = 0; const r = { gun: t.id, planted };
       P.pos.set(from, 0, 18.5); __mo.step(30); r.early = E.queue.length + E.alive(); const x = t.x + (t.x > 0 ? -22 : 22); let seen = 0; P.pos.set(x, 0, 18.5); P.yaw = t.x > 0 ? -Math.PI / 2 : Math.PI / 2; let most = 0;
       for (let i = 0; i < 30 * 20; i++) { t.planted = planted; P.pos.set(x, 0, 18.5); __mo.step(1); most = Math.max(most, E.queue.length + E.alive()); if (!seen && E.list.some((s) => s.alive && s.los)) seen = +(i / 30).toFixed(1); } r.men = most; r.seen = seen; r.end = E.list.filter((s) => s.alive).every((s) => (s.x > x) === (t.x > 0) || Math.abs(s.x - x) < 6); out.push(r); }
     return out; });
   for (const r of last.slice(0, 2)) check(r.early === 0 && r.men === 3 && r.seen > 2 && r.seen < 14 && r.end, 'the battery: ' + r.gun + ' left for last: nobody from the middle, and three men as you near it, in sight after ' + r.seen + ' s', r);
-  check(last[2].men === 0, 'and none once its charge is set', last[2]);
+  // a charge that burns: the men the gun would bring set off for you while it does, once, and not again when it goes up (26 December 2026)
+  const burns = await g.evaluate(() => { const L = MO.level, P = MO.player, E = MO.enemies, M = MO.mission, guns = L.targets.filter((t) => t.kind === 'coastGun'), out = []; P.god = true;
+    for (const [n, busy] of [[1, 0], [2, 0], [3, 0], [1, 1]]) { const st = M.state_(), t = guns[n], sent = [], wave = E.wave; E.clear(); E.queue.length = 0; guns.forEach((q, i) => { q.destroyed = i < n; q.planted = i <= n; }); M.done = n; st.phase = 'guns'; st.guard = 1; st.sent = 0;
+      let at = 0; E.wave = (a, b, g) => sent.push([+(at / 30).toFixed(1), a, b]); P.pos.set(t.x, 0, 18.5);
+      for (at = 0; at < 30 * 12; at++) { t.planted = true; P.pos.set(t.x, 0, 18.5); if (busy) E.queue.push({ k: 'r', g: [{ x: 1e4, z: 1e4 }] }); __mo.step(1); if (busy) E.queue.length = 0; } E.wave = wave; out.push({ n: n + 1, busy, sent }); }
+    return out; });
+  for (const r of burns.slice(0, 3)) { const w = r.sent[0] || []; check(r.sent.length === 1 && w[0] > 1.5 && w[0] < 3.5 && w[1] + w[2] === [5, 6, 2][r.n - 2], 'the battery: the charge on gun ' + r.n + ' brings ' + (w[1] + w[2]) + ' men ' + w[0] + ' s into its fuse, once', r); }
+  check(burns[3].sent.length === 0, 'and nobody more while men are still on their way', burns[3]);
   check(!errs.length, 'no errors', errs); await browser.close(); console.log(bad ? bad + ' failed' : 'all passed'); process.exit(bad ? 1 : 0); })().catch((e) => { console.log('FAIL', e); process.exit(1); });
