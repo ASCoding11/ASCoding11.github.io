@@ -2,7 +2,7 @@
 
 `e63334287a3deaa3/peoplekit/people.js` · [All notes](../../README.md)
 
-The shared people for the site's realistic 3D games (`window.RealPeople`), used by Pitchside, Fastbreak, Blitzline, WWII: Frontline and Warzone so far. Owner decision
+The shared people for the site's realistic 3D games (`window.RealPeople`), used by Pitchside, Fastbreak, Blitzline, WWII: Frontline, Warzone and Golf Tour so far. Owner decision
 (Arjun, 26 December 2026): every person in a realistic 3D game is one of these, moved over one game at a time. Blocky and
 cartoon games keep their own people. They are Longspur's people: bodies and heads cut from Microsoft Rocketbox avatars
 (MIT, `peoplekit/CREDITS.md`, which has to stay with the files). They are the one exception to "everything is built in
@@ -33,6 +33,11 @@ game uses only `load()` and the loaded parts (`RealPeople.body`, `RealPeople.hea
 the head, so it costs no draw call. A dark player needs a dark head: the tint only goes so far, so Fastbreak picks its
 heads by skin tone itself instead of with `pick()`.
 
+`golf`, a man in a short-sleeved buttoned shirt, long trousers and leather shoes (painted white), takes no kit picture either:
+two dyes, `a` for the shirt and `b` for the trousers. Golf Tour draws its own shader over it for tops, a glove and painted
+outfits (`fairwild/person.js`), and loads it with `fingers: true` to close the hands round a club. It works without
+`modelkit.js`: `people.js` has its own `rgb` for a page that doesn't load it.
+
 **The rig** adds `size(px)` (call it with how tall the person is on screen, every frame: it picks one of three levels of
 detail), `shadow(cast, receive)`, and `real: true`. `dispose()` frees the person's own things only: the mesh is shared by everyone
 with that body and head and is never freed. Anything `extra` adds is a second mesh, `rig.extra`: switch its shadow with
@@ -53,4 +58,4 @@ measurements in `uBox`, `uBox2` and `uTop`.
 **Weight.** A body is about 160 KB and a head 60 to 200 KB (half that with `small`). Close up a person is about 5,000 to 9,000
 triangles, far off under 1,500. Pitchside loads one body and 15 heads: 1.5 MB on computers, about half on phones.
 Fastbreak loads one body and 13 heads: 1.1 MB on computers, 0.8 MB on phones. Blitzline loads one body and
-10 heads: 1.1 MB. WWII: Frontline loads one body and 4 heads.
+10 heads: 1.1 MB. WWII: Frontline loads one body and 4 heads. Golf Tour loads one body and one head: about 0.3 MB, half on phones.
