@@ -286,8 +286,8 @@
   // ------------------------------------------------------------------ the shading
   // (aR: x which picture a corner is in: 0 none, 1 the body's, 2 the head's, 3 the hair body.js makes, 4 the boots';
   // y on a body 0 cloth, 1 its own skin, 2 skin painted over cloth; on a head 0 skin, 1 the eyes, 2 the throat)
-  const PRE = `
-uniform sampler2D uBC, uBN, uHC, uHN, uFC, uFN; uniform vec4 uHead, uBeardOn; uniform vec3 uHairC, uIrisC, uMarkC, uSkinC; uniform float uTone, uThroat, uBlink, uMarks, uPaint, uBald;
+  const PRE = (window.RealPeople ? window.RealPeople.face.fpars.replace(/varying (vec3|float)/g, '$1') : '') + `
+uniform vec3 uBallL, uBallR; uniform float uBallR0, uAcross; uniform sampler2D uBC, uBN, uHC, uHN, uFC, uFN; uniform vec4 uHead, uBeardOn; uniform vec3 uHairC, uIrisC, uMarkC, uSkinC; uniform float uTone, uThroat, uBlink, uMarks, uPaint, uBald;
 varying vec2 vRU, vAR; vec3 rlN = vec3(0.0); float rlSkin = 0.0;
 float rlL(vec3 c) { return dot(c, vec3(0.3333)); }
 float rlG(vec2 d, float s) { return exp(-dot(d, d) / (s * s)); }`;
@@ -345,12 +345,11 @@ if (vAR.x > 0.5 && vAR.x < 2.5 || vAR.x > 3.5) {
         else if (uMarks > 2.5) col = mix(col, uMarkC, 0.85 * smoothstep(0.0048, 0.0036, abs(q.y + 0.018 + 0.06 * ax * ax / 0.06 - ax * 0.2)) * step(0.018, ax) * step(ax, 0.068) + 0.85 * smoothstep(0.0036, 0.0026, abs(q.y + 0.031 - ax * 0.2)) * step(0.024, ax) * step(ax, 0.062));
         if (uPaint > 0.5) col = mix(col, vec3(0.62, 0.016, 0.01), smoothstep(0.0105, 0.0088, abs(q.y - 0.014 + 0.026 - 0.002 * ax / 0.068)) * smoothstep(0.072, 0.066, ax) * 0.95);
       }
+      if (q.y > -0.1 && rpMouth(ru, 1.0, uAcross) > 0.5) col = tx.rgb * tint * 0.3;
       rlSkin = 1.0 - hairy;
     } else if (vAR.y < 1.5) {
       // the eyes: the iris in the colour picked, and the lids shutting over them
-      col = tx.rgb * 0.85;
-      float ir = (1.0 - smoothstep(0.1, 0.22, rlL(tx.rgb))) * smoothstep(0.012, 0.03, rlL(tx.rgb));
-      col = mix(col, uIrisC * (0.35 + 3.0 * rlL(tx.rgb)), ir * 0.85);
+      vBall = (q - (q.x > 0.0 ? uBallL : uBallR)) / uBallR0; col = rpEyeball(); rlN = vec3(0.0);
       if (uBlink > 0.02 && q.y > 0.022 - 0.017 * uBlink) col = uSkinC * 0.72;
     }
     // (the foot of the head's neck and the throat below it are two pieces of the picture, not quite the same tone: both
@@ -385,6 +384,10 @@ if (dot(rlN, rlN) > 0.0) {
       uHairC: { value: L.hair.clone() }, uIrisC: { value: L.iris.clone() }, uMarkC: { value: L.mark || new T.Color() }, uSkinC: { value: L.skin.clone() },
       uTone: { value: (tone[0] + tone[1] + tone[2]) / 3 }, uThroat: { value: (low[0] + low[1] + low[2]) / 3 }, uBlink: { value: 0 }, uMarks: { value: marks }, uPaint: { value: L.sign === 'hunter' ? 1 : 0 }, uBald: { value: hairless ? 1 : 0 }
     };
+    // the eyes, drawn as the kit draws them: where each ball is, in the head's own units (as R.head() lays the head out)
+    const K = 1.06, hj = t.made.head, ey = t.info.eyes, z0 = fit.faceZ(fit.EX, fit.EY, F) - 0.006, ball = i => { const b = t.info.ball[i], y = fit.EY + (b[1] - hj.y - ey[1]) * K; return new T.Vector3(b[0] * K * fit.jawK(y, F) / fit.jawK(y, fit.HEADS[0]), y, z0 + (b[2] - hj.z - ey[2]) * K); };
+    Object.assign(u, RP.face.uniforms(t)); Object.assign(u, { uBallL: { value: ball(0) }, uBallR: { value: ball(1) }, uBallR0: { value: 0.02 * K }, uAcross: { value: t.info.uS || 1 } }); u.uIris.value.set(L.iris.r, L.iris.g, L.iris.b).multiplyScalar(1.6);
+    mat.userData.life = RP.face.life(u, (L.sign || '').length * 1.3 + s * 7 + tone[0] * 40);
     mat.userData.real = u;
     const was = mat.onBeforeCompile;
     mat.onBeforeCompile = sh => {

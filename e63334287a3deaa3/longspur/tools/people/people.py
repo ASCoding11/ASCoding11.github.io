@@ -83,7 +83,40 @@ def load(folder):
     N = (NM @ me['N'].T).T; N /= np.linalg.norm(N, axis=1, keepdims=True)
     pos = lambda b: link[b][:3, 3] - np.array([0, lo, 0])
     rot = lambda b: link[b][:3, :3] / np.linalg.norm(link[b][:3, :3], axis=0)
+    me['L'] = (U @ M)[:3, :3]                                    # what turns a move in the file's own space into metres here
     return name, me, V, N, pos, rot
+
+# ---------------------------------------------------------------- the face's moves
+# Four shapes a head can make, mixed from the avatars' own blend shapes (their ..._facial.fbx), and a fifth, `effort` (a man running flat
+# out or lifting: eyes narrowed, cheeks up, mouth drawn wide). A game adds each to the face at rest, as far as it likes. The left and the right are together: nobody winks.
+SHAPES = {'blink': {'AK_09_EyeBlinkLeft': 1, 'AK_10_EyeBlinkRight': 1}, 'jaw': {'AK_25_JawOpen': 1}, 'smile': {'AK_44_MouthSmileLeft': 1, 'AK_45_MouthSmileRight': 1, 'AK_07_CheekSquintLeft': 0.35, 'AK_08_CheekSquintRight': 0.35},
+          'brow': {'AK_03_BrowInnerUp': 0.7, 'AK_04_BrowOuterUpLeft': 0.8, 'AK_05_BrowOuterUpRight': 0.8},
+          'effort': {'AK_07_CheekSquintLeft': 0.7, 'AK_08_CheekSquintRight': 0.7, 'AK_50_NoseSneerLeft': 0.6, 'AK_51_NoseSneerRight': 0.6, 'AK_01_BrowDownLeft': 0.9, 'AK_02_BrowDownRight': 0.9, 'AK_46_MouthStretchLeft': 0.4, 'AK_47_MouthStretchRight': 0.4, 'AK_19_EyeSquintLeft': 0.9, 'AK_20_EyeSquintRight': 0.9}}
+def moves(folder, name, me):
+    """how far each vertex moves for each of SHAPES, in metres (nothing for an avatar with no such file, or whose file is another mesh)"""
+    f = os.path.join(folder, 'Export', name + '_facial.fbx')
+    if not os.path.exists(f): return None
+    sc = fbx.Scene(f); hi = [i for i in sc.models() if sc.obj[i].props[2] == 'Mesh' and 'hipoly' in sc.name(i)][0]; V2 = np.asarray(sc.obj[sc.kids(hi, 'Geometry')[0]].get('Vertices').props[0]).reshape(-1, 3)
+    if V2.shape != me['V'].shape or np.abs(V2 - me['V']).max() > 0.01: print('  (the facial file is another mesh: no moving face)'); return None
+    sh = sc.shapes({n for q in SHAPES.values() for n in q}); out = {}
+    for k, q in SHAPES.items():
+        d = np.zeros((len(V2), 3))
+        for n, w in q.items():
+            if n in sh: np.add.at(d, sh[n][0], sh[n][1] * w)
+        out[k] = d @ me['L'].T
+    return out
+
+def iris(f):
+    """the colour of his eyes, from the ring round the pupil (every avatar's head picture has the eye in the same place)"""
+    c = np.asarray(Image.open(f).convert('RGB')).astype(np.float32); n = len(c); y, x = np.mgrid[int(n * .90):int(n * .965), int(n * .23):int(n * .295)]; q = c[y, x]; L = lum(q); cy, cx = [float(np.median(k[L < 45])) for k in (y, x)]
+    r = np.hypot(y - cy, x - cx) / n; ring = q[(r > .0085) & (r < .013)]; return [round(float(v)) for v in np.median(ring, 0)]
+
+def even(a, p):
+    """takes some of the photographer's lamps off the skin (the dark under the chin, the bright forehead): the game brings its own light, and lit twice a face looks waxy"""
+    rgb = a[..., :3]; L = lum(rgb) + 1e-3; face = np.median(rgb[int(len(a) * .33):int(len(a) * .37), int(len(a) * .42):int(len(a) * .58)].reshape(-1, 3), 0); Lf = float(lum(face[None])[0]); k = len(a) / 2048
+    w = (np.clip(1.6 - np.abs(rgb / rgb.sum(-1, keepdims=True).clip(1) - face / face.sum()).sum(-1) / 0.07, 0, 1) * np.clip((L / Lf - 0.22) / 0.2, 0, 1)).astype(np.float32); w[p['v'] > 0.8] = 0; w = ndimage.gaussian_filter(w, 6 * k)
+    B = ndimage.gaussian_filter(L * w, 70 * k) / (ndimage.gaussian_filter(w, 70 * k) + 1e-3); g = np.clip(Lf / np.maximum(B, 8), 0.7, 1.9) ** 0.5
+    a[..., :3] = rgb * (1 + (g - 1) * w)[..., None]; return a
 
 def bind(pos, rot, V, dom):
     """where every joint is in the modelled pose (P) and how it is turned there (W, axes as columns)"""
@@ -195,7 +228,7 @@ def build(kind, root, outdir, over=None):
     part = lambda m: m.split('_')[-1].lower()
     mats = [(i, m, part(m)) for i, m in enumerate(me['mats'])]; tri = me['tris']; tm = me['tmat']
     by = {p: (i, m) for i, m, p in mats}
-    size = {'body': 1024, 'head': 512, 'opacity': 512}; size.update(spec.get('size', {}))
+    size = {'body': 1024, 'head': 1024, 'opacity': 512}; size.update(spec.get('size', {}))
     neck_y = P[IDX['neck']][1] + spec.get('neck', 0.012)                         # the cut between the two parts
     # ---- the head's material is several separate pieces: the skin (face, ears, neck, down to the collar bones) and things
     # that sit on it (eyes, lashes, a cap of hair, hair lying on the shoulders). Only the SKIN is cut at the neck.
@@ -213,6 +246,7 @@ def build(kind, root, outdir, over=None):
     sk1 = (np.clip(1 - (np.abs(smp / Ls[..., None] - fc).sum(-1) - 0.05) / 0.06, 0, 1) * np.clip((Ls / face.sum() - 0.3) / 0.15, 0, 1)).mean(1) > 0.45
     sk1 |= V[me['vert'][hcor]][:, :, 2].mean(1) > P[IDX['neck']][2] - 0.02          # (only behind the neck: in front, dark skin is skin in shadow)
     flesh_at = np.zeros(int(tri.max()) + 1, bool); flesh_at[hcor[:, 0]] = sk1; flesh = lambda cor: flesh_at[cor[:, 0]]
+    mv = moves(folder, name, me) if spec.get('only') != 'body' else None; EC = [pos('LEye'), pos('REye')]
     made = []
     for which in ('body', 'head'):
         if spec.get('only', which) != which: continue
@@ -222,7 +256,7 @@ def build(kind, root, outdir, over=None):
         pl = place(uv, vt, V, dom, A); pl['rgb'] = a.copy(); pl['u'], pl['v'] = np.meshgrid((np.arange(A) + .5) / A, (np.arange(A) + .5) / A)
         lab, ik = isles(used, pl); pl['isle'] = lambda *k: np.isin(ik[lab], k); pl['lab'] = lab; pl['bone'] = lambda n_: P[IDX[n_]]
         pl['normal'] = lambda m=m: np.asarray(Image.open(find(m, 'normal')).convert('RGB').resize((A, A))).astype(np.float32) / 127.5 - 1      # the surface's tilt, for a rule that wants its folds
-        for op in spec.get('ops', {}).get(which, []): a = op(a, pl)
+        for op in spec.get('ops', {}).get(which, []) + ([even] if which == 'head' else []): a = op(a, pl)
         wa = wb = np.zeros((A, A), np.float32)
         if which == 'body':
             pl['rgb'] = a.copy(); za = spec.get('a'); zb = spec.get('b')
@@ -235,7 +269,7 @@ def build(kind, root, outdir, over=None):
                 d = np.clip(a, 0, 255).copy(); d[~used] *= 0.25; d[..., 0] = d[..., 0] * (1 - 0.55 * wb); d[..., 1] = d[..., 1] * (1 - 0.5 * wa) * (1 - 0.3 * wb); d[..., 2] = d[..., 2] * (1 - 0.6 * wa)
                 Image.fromarray(d.astype(np.uint8)).resize((768, 768), Image.BILINEAR).save(os.path.join(out, 'zones.jpg'), quality=85)
         col = pad(np.clip(a, 0, 255), used)
-        im = Image.fromarray(col.astype(np.uint8)).resize((S, S), Image.LANCZOS).filter(ImageFilter.UnsharpMask(0.8, 40, 0))
+        im = Image.fromarray(col.astype(np.uint8)).resize((S, S), Image.LANCZOS).filter(ImageFilter.UnsharpMask(0.8, 40 if which == 'body' else 20, 0))
         mk = Image.fromarray((pad(wa, used) * 255).astype(np.uint8)).resize((S, S), Image.LANCZOS)
         mk2 = Image.fromarray((pad(wb, used) * 255).astype(np.uint8)).resize((S // 2, S // 2), Image.LANCZOS)
         f = find(m, 'normal'); nm = np.asarray(Image.open(f).convert('RGB')).astype(np.float32) if f else np.full((A, A, 3), (128, 128, 255), np.float32)
@@ -256,7 +290,7 @@ def build(kind, root, outdir, over=None):
         groups = {}
         cy = V[vt][:, :, 1]
         if which == 'head':
-            if not spec.get('mouth'):                            # teeth, gums and tongue: the mouth never opens
+            if spec.get('shut') or not mv:                      # teeth, gums and tongue, for a mouth that never opens
                 c = uv.mean(1); keep = ~((c[:, 0] < 0.26) & (c[:, 1] < 0.42) & (c[:, 1] > 0.0) & (eye[vt].max(1) < 0.5)); t = t[keep]; uv = uv[keep]; vt = vt[keep]; cy = cy[keep]
             cut = (spec.get('cut') or {}).get('head')
             if cut: k2 = ~cut(where(V[vt][:, :, 0].mean(1), cy.mean(1), V[vt][:, :, 2].mean(1), dom[vt[:, 0]]), uv.mean(1)); t = t[k2]; uv = uv[k2]; vt = vt[k2]; cy = cy[k2]
@@ -304,7 +338,7 @@ def build(kind, root, outdir, over=None):
                 nn = unit_rows(o + 0.4 * nn * np.where((nn * o).sum(1, keepdims=True) < 0, -1, 1))
             key = np.c_[vv, np.round(u3 * 32768).astype(np.int64), np.round(nn * 128).astype(np.int64)]
             _, first, inv = np.unique(key, axis=0, return_index=True, return_inverse=True)
-            meshes.append({'name': gname, 'pos': V[vv[first]], 'nrm': nn[first], 'uv': u3[first], 'mat': mt[first], 'jnt': jid[vv[first]], 'wgt': wgt[vv[first]], 'idx': inv.reshape(-1)})
+            meshes.append({'name': gname, 'pos': V[vv[first]], 'nrm': nn[first], 'uv': u3[first], 'mat': mt[first], 'jnt': jid[vv[first]], 'wgt': wgt[vv[first]], 'idx': inv.reshape(-1), 'mv': {k_: d_[vv[first]] for k_, d_ in mv.items()} if mv and gname == 'Head' else None})
         # ---- joints
         J = []
         for j, n in enumerate(NAMES):
@@ -315,15 +349,18 @@ def build(kind, root, outdir, over=None):
                'hipY': round(ankle + shin + thigh + float(P[IDX['hips']][1] - P[IDX['thL']][1]), 4), 'thigh': round(thigh, 4), 'shin': round(shin, 4), 'ankle': round(ankle, 4), 'neckY': round(float(neck_y), 4), 'meshes': []}
         if which == 'head':
             e0 = V[eye > 0.5]; hd = P[IDX['head']]; el, er = e0[e0[:, 0] > 0].mean(0) - hd, e0[e0[:, 0] < 0].mean(0) - hd
-            man['eyes'] = [round(float((el[0] - er[0]) / 2), 4), round(float((el[1] + er[1]) / 2), 4), round(float((el[2] + er[2]) / 2), 4)]; man['uS'] = round(S / AW, 4); man['throat'] = [round(float(c)) for c in throat]
+            man['eyes'] = [round(float((el[0] - er[0]) / 2), 4), round(float((el[1] + er[1]) / 2), 4), round(float((el[2] + er[2]) / 2), 4)]; man['uS'] = round(S / AW, 4); man['iris'] = iris(find(m, 'color')); man['ball'] = [[round(float(c), 4) for c in e_] for e_ in EC]; man['throat'] = [round(float(c)) for c in throat]
             hv = np.unique(me['vert'][groups['Head'][0][0].reshape(-1)]); HV = V[hv] - hd; br = man['eyes'][1] + 0.035      # the skull, from the brow up: what a hat has to fit
             ring = HV[(HV[:, 1] > br) & (HV[:, 1] < br + 0.03)]
             man['skull'] = {'top': round(float(HV[:, 1].max()), 4), 'brow': round(float(br), 4), 'x': round(float(np.abs(ring[:, 0]).max()), 4), 'zf': round(float(ring[:, 2].max()), 4), 'zb': round(float(ring[:, 2].min()), 4),
                             'ear': round(float(np.abs(HV[(HV[:, 1] > man['eyes'][1] - 0.03) & (HV[:, 1] < br)][:, 0]).max()), 4), 'chin': round(float(HV[HV[:, 2] > 0.03][:, 1].min()), 4)}
+            for m_ in meshes:                                     # the moves as numbers from -1 to 1, and how many metres 1 is
+                if m_['mv']: man['moves'] = {k_: round(float(np.abs(d_).max()) + 1e-6, 5) for k_, d_ in m_['mv'].items()}; m_['mv'] = np.stack([np.c_[m_['mv'][k_] / man['moves'][k_], (m_['mv']['effort'][:, c_] / man['moves']['effort'] if c_ < 3 else np.zeros(len(m_['pos'])))] for c_, k_ in enumerate(('blink', 'jaw', 'smile', 'brow'))], 1)
         with open(os.path.join(out, which + '.bin'), 'wb') as f:
             for m_ in meshes:
                 e = {'name': m_['name'], 'n': len(m_['pos']), 'tris': len(m_['idx']) // 3, 'at': {}}
                 for k2, ty in (('pos', 'f4'), ('nrm', 'f4'), ('uv', 'f4'), ('mat', 'f4'), ('jnt', 'u4'), ('wgt', 'f4'), ('idx', 'u4')): e['at'][k2] = f.tell(); f.write(np.ascontiguousarray(m_[k2]).astype(ty).tobytes())
+                if m_['mv'] is not None: e['at']['mv'] = f.tell(); f.write(np.ascontiguousarray(m_['mv']).astype('f4').tobytes())       # n x 4 shapes x 4
                 man['meshes'].append(e)
         Image.fromarray(atlas).save(os.path.join(out, which + '_color.webp'), quality=spec.get('q', 80), method=6, alpha_quality=80, exact=True)
         Image.fromarray(na).save(os.path.join(out, which + '_normal.webp'), quality=82, method=6, alpha_quality=70, exact=True); json.dump(man, open(os.path.join(out, which + '.json'), 'w'))
