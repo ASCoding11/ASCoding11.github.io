@@ -43,6 +43,11 @@ shows "Try again on Recruit" (`#b-easy`), which changes the setting and comes ba
 after your last checkpoint and stand up again when you fall are not counted twice in "Enemies down" (`sure`); one
 whose post stays empty when you come back (`downs`) still counts.
 
+**From which side (26 December 2026; same test).** A bullet's line used to give only the distance, so you came back in
+without knowing where to look. It now ends with "in front of you", "behind you", "on your left" or "on your right", as
+you were facing when it hit. `P.sideOf(x, z)` in `js/player.js` picks the words, and Warzone's death line uses it too.
+Blasts keep their own line: they come from the ground beside you, not from whoever fired.
+
 **The Château's quiet way in (23 December 2026):** an old clipped hedge walk (`clip` in `js/maps/chateau.js`, 1.2 m,
 tagged `leaf`, so it blocks sight) from the breach to behind the man at the kitchen door, x -21.5 to -18.3, z -57.5
 to -36.5. The two patrols' beats end short of it and the first man in the kitchen faces away from the door; keep it
@@ -989,11 +994,15 @@ own (`F.gunSmoke`) on layer 1, so the gun's camera draws it and it rises from th
 aimed, none from a short burst. The muzzle flash (25 December 2026, `burn` in `weapon.js`) is new every shot: tongues
 of uneven length round a small white-hot core, and a ragged flame thrown forward, orange at the edges; aimed it is
 0.7 of the size (not in Warzone), and a few grey puffs follow it (`F.shotSmoke`, five for a rifle, two for the
-Thompson). Until then it was a round yellow glow that covered what you shot at. Test: `tests/shot.js`. A soldier's
+Thompson). Until then it was a round yellow glow that covered what you shot at. The smoke of a shot, of a hot barrel
+and of a hit is as bright as the place it hangs in (26 December 2026, `F.dusk` in `fx.js`: 1 in a day mission, about
+0.4 in the Railyard, from the same light sum as `F.lit`), and in the campaign a third thinner when you aim. It was one
+light grey everywhere, so in the dark a burst put a white ball over the front sight. Test: `tests/shot.js`. A soldier's
 flash (25 December 2026, `F.flash` in `fx.js`, `EN.flash` and `showShot` in `enemy.js`; the campaign's enemies, your
 squad, the tank's machine guns and Warzone's practice soldiers; Warzone's players and bots have none, only the light) is the same kind of fire at the end
 of his barrel, drawn once he is posed, with a little smoke; past 12 m it swells to 0.9 m so it is as easy to see as the
-round yellow ball it replaced, which hung in front of his chest; your own men had no flash at all. Only what you see
+round yellow ball it replaced, which hung in front of his chest (a submachine gunner's is 0.8 of a rifleman's; at 0.75 it
+sat just under that at 20 m and `tests/flash.js` failed every other run); your own men had no flash at all. Only what you see
 moved to the muzzle (flash, light, smoke, the tracer's start): the round is still traced from where `shoot()` always
 traced it. Test: `tests/flash.js`. From 7 to 8 December 2026 a comment had swallowed the climb and the sideways path,
 so the view only kicked and came back. The M1 plays the M1903's report (the same .30-06 round) with its action
@@ -1386,6 +1395,13 @@ reloads the same way.
 changed the magazine. Now the old magazine tugs it down as it comes out, it springs back, the new one knocks it up, and if it was
 run dry it rolls its right side up and jerks as the bolt is drawn. Two lists of keys in `weapon.js` (`TOMMY_K`, and `DRAW_K` for
 the bolt), added to where the gun is held. Times and rounds are what they were, and Warzone's Thompson moves the same way.
+
+**The Thompson is held out to the right while you reload it (26 December 2026; same test).** It was held up across the middle of the
+screen, so for 1.9 seconds the gun and the hands covered 82 to 99% of the part round the crosshair, and the street, the men in it and the
+objective marker with it. Now it is held lower, further out and to the right (one line in `weapon.js`, the start values that `TOMMY_K` and
+`DRAW_K` are added to), and covers 28% of that part at the most while the magazine is changed, and 47% for a moment as the gun swings back.
+You still see the magazine change. The M1's reload covers about 50%. Looks only: times, rounds and the moment they count are as they were.
+`tests/reload.js` measures it with rays from the gun's own camera. Warzone's Thompson is held the same way.
 
 **The M1903's rounds come up in a hand (26 December 2026; same test).** Its reload hung still for up to 3.4 seconds while a closed fist
 waited beside the rifle and each round floated in by itself. Now there is a third right hand, holding a round by its base

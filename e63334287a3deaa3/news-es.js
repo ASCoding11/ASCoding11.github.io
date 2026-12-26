@@ -7,6 +7,20 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Fastbreak: players who look like people": "Fastbreak: jugadores que parecen personas",
+    "Lifelike players": "Jugadores de carne y hueso",
+    "Fastbreak": "Fastbreak",
+    "All the players on both teams and benches now have true-to-life faces, hair, hands and bodies.": "Todos los jugadores de ambos equipos y banquillos tienen ahora caras, pelo, manos y cuerpos realistas.",
+    "Sleeveless jerseys, shorts, socks and high-tops in every team's colours, with headbands, arm sleeves and wristbands.": "Camisetas sin mangas, pantalones cortos, calcetines y zapatillas altas con los colores de cada equipo, además de cintas, mangas y muñequeras.",
+    "Guards are slim and centers are broad, and the tallest still tower over everyone.": "Los bases son delgados y los pívots corpulentos, y los más altos siguen sacando una cabeza a todos.",
+    "Locker jerseys, shoes and celebrations all carry over to the new players.": "Las camisetas, las zapatillas y los festejos del Vestuario funcionan con los nuevos jugadores.",
+    "Pitchside: real-looking players": "Pitchside: jugadores de aspecto real",
+    "Real-looking players": "Jugadores de aspecto real",
+    "Pitchside": "Pitchside",
+    "Every player, keeper and referee now has a lifelike face, hair, hands and build.": "Cada jugador, portero y árbitro tiene ahora cara, pelo, manos y cuerpo realistas.",
+    "Fifteen different faces, so your eleven no longer look like brothers.": "Quince caras distintas, para que tus once ya no parezcan hermanos.",
+    "Shirts and shorts crease like cloth, and every club kit, name and number is still there.": "Las camisetas y los pantalones se arrugan como tela de verdad, y siguen ahí el uniforme, el nombre y el número de cada club.",
+    "Every Locker kit, pair of boots and goal celebration works on the new players.": "Todos los uniformes, botines y festejos del Vestuario funcionan con los nuevos jugadores.",
     "Leaf Sweep: bend down and grab the leaves": "Leaf Sweep: agáchate y agarra las hojas",
     "Leaf Sweep": "Leaf Sweep",
     "You now bend down for the leaves: your hand comes down with its fingers spread, rakes up a clump, lifts it and pushes it into the sack.": "Ahora te agachas a por las hojas: la mano baja con los dedos abiertos, junta un puñado, lo levanta y lo mete en el saco.",

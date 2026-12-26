@@ -20,12 +20,18 @@
 (function () {
 'use strict';
 const T = window.THREE, MK = window.MK; if (!T || !MK || window.RealPeople || parseInt(T.REVISION, 10) < 152) return;
-const RP = window.RealPeople = { ready: false, body: {}, head: {} }, VERSION = '2', TAU = Math.PI * 2, { clamp } = MK;
+const RP = window.RealPeople = { ready: false, body: {}, head: {} }, VERSION = '3', TAU = Math.PI * 2, { clamp } = MK;
 const HERE = document.currentScript ? document.currentScript.src.replace(/[^/]*$/, '') : '../peoplekit/', SHARED = HERE + '../longspur/assets/people/';
 
 // ---------- the cast ----------
-// The bodies here: `kit` a footballer. The rest are Longspur's (its people.js says what each one's two dyes colour).
-const OWN = { kit: 1 };
+// The bodies here, each with where a kit picture goes on it (metres and picture places, as modelled): `box` the shirt [how much it is squashed
+// front to back, its middle front to back, bottom, top], `box2` the shorts [each leg's middle across and front to back, bottom, top], `top`
+// the collar's ring [u, v, radius] and how far down the arm a sleeve ends. `vest`: sleeveless, its arm holes marked for the trim. `builds`:
+// o.build's arm, leg and shoulder change it too. `hem`: the shorts are drawn down that far and let out that much. The rest are Longspur's (its people.js says what each one's two dyes colour).
+const OWN = {
+  kit: { box: [1.35, 0.005, 0.965, 1.565], box2: [0.092, 0.0, 0.59, 1.0], top: [0.4998, 0.4775, 0.046, 0.178] },      // a footballer
+  hoops: { box: [1.35, 0.005, 0.9, 1.55], box2: [0.092, 0.0, 0.66, 0.975], top: [0.4998, 0.4736, 0.0545, 0.178], vest: true, builds: true, hem: [0.075, 0.014] }      // a basketball player
+};
 // The heads: whose hair looks like which of MK.human's styles, and `b` how much beard (0-1). own: in this folder, else in Longspur's
 const HEADS = RP.heads = {
   fair: { own: 1, s: ['buzz', 'fade', 'short'], b: 0 }, stubble: { own: 1, s: ['short', 'buzz'], b: 0.5 }, crop: { own: 1, s: ['short', 'fade'], b: 0.1 }, blond: { own: 1, s: ['short', 'side', 'flat'], b: 0 },
@@ -66,8 +72,23 @@ RP.load = function (o) {
 // Its triangles, for each size: [everything but the hair][the hair]. `aPart`: 0 the body, 1 the head's skin, 2 hair. Fingers are not
 // jointed unless asked for (o.fingers): they keep the relaxed curl they were modelled with and follow the hand.
 const joined = {};
-function join(bk, hk, fingers) {
-  const key = bk + '+' + hk + (fingers ? '+f' : ''); if (joined[key]) return joined[key];
+// long trousers (o.trousers) are the shorts drawn in. A loose leg of the shorts goes down past where the thigh begins, turns in at the hem and
+// comes back up to join the thigh in a ring. All of that fold is put on the ring, and the cloth above it goes to the thigh's thickness, so
+// it runs into the leg (which is painted the same) with no edge
+function tighten(P, N, M, S, W, g) {
+  const n = g.attributes.position.count, cloth = (i) => M[i * 4 + 3] > 190, ease = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+  const leg = (i) => { const x = P[i * 3], y = P[i * 3 + 1], z = P[i * 3 + 2], d = 0.912 - y, cx = Math.sign(x) * (0.088 + d * 0.053), cz = d * 0.04; return { i, x, y, z, cx, cz, r: Math.hypot(x - cx, z - cz) || 0.001, a: Math.atan2(x - cx, z - cz) }; };
+  const near = [], ring = []; for (let i = 0; i < n; i++) if (P[i * 3 + 1] > 0.55 && P[i * 3 + 1] < 0.9 && Math.abs(P[i * 3]) < 0.3) near.push(leg(i));
+  for (const q of near) if (!cloth(q.i) && q.y > 0.6 && near.some((c) => cloth(c.i) && Math.abs(c.x - q.x) + Math.abs(c.y - q.y) + Math.abs(c.z - q.z) < 0.002)) ring.push(q);
+  for (const q of ring) { N[q.i * 4] = (q.x - q.cx) / q.r * 125; N[q.i * 4 + 1] = -18; N[q.i * 4 + 2] = (q.z - q.cz) / q.r * 125; }      // (its light was the fold's: facing down)
+  if (!ring.length) return; const turn = (p, q) => Math.abs(Math.atan2(Math.sin(p - q), Math.cos(p - q)));
+  for (const q of near) { if (!cloth(q.i)) continue; const L = ring.filter((k) => k.x * q.x > 0).sort((u, v) => turn(u.a, q.a) - turn(v.a, q.a)), k = L[0]; if (!k) continue; const m = L.find((v) => turn(v.a, k.a) > 0.05) || k, i = q.i;
+    if (q.y < k.y + 0.012) { for (let c = 0; c < 3; c++) { P[i * 3 + c] = P[k.i * 3 + c]; N[i * 4 + c] = N[k.i * 4 + c]; } for (let c = 0; c < 4; c++) { S[i * 4 + c] = S[k.i * 4 + c]; W[i * 4 + c] = W[k.i * 4 + c]; } continue; }
+    const u = turn(k.a, q.a), v = turn(m.a, q.a), want = (k.r * v + m.r * u) / (u + v || 1) + 0.001 + (q.y - k.y) * 0.17, R = q.r + (want - q.r) * ease(0.9, 0.76, q.y); P[i * 3] = q.cx + (q.x - q.cx) / q.r * R; P[i * 3 + 2] = q.cz + (q.z - q.cz) / q.r * R; }
+}
+
+function join(bk, hk, fingers, tight) {
+  const key = bk + '+' + hk + (fingers ? '+f' : '') + (tight ? '+t' : ''); if (joined[key]) return joined[key];
   const b = RP.body[bk], h = RP.head[hk], keep = [], to = b.joints.map((j) => { const f = /^[timrp][123]([LR])$/.exec(j.name); return f && !fingers ? 'ha' + f[1] : j.name; });
   b.joints.forEach((j, i) => { if (to[i] === j.name) keep.push(i); }); const slot = to.map((n) => keep.findIndex((i) => b.joints[i].name === n));
   const parts = [[b.geo.Body, 0, 1], [b.geo.Collar, 1, h.info.uS || 1], [h.geo.Head, 1, 1], [h.geo.Hair, 2, 1]].filter((p) => p[0]), n = parts.reduce((s, p) => s + p[0].attributes.position.count, 0);
@@ -80,6 +101,7 @@ function join(bk, hk, fingers) {
       for (let q = 0; q < 4; q++) { M[v * 4 + q] = A._mat.getComponent(i, q) * 255 + 0.5; S[v * 4 + q] = slot[A.skinIndex.getComponent(i, q)]; W[v * 4 + q] = A.skinWeight.getComponent(i, q) * 255 + 0.5; }
     }
   }
+  if (tight) tighten(P, N, M, S, W, b.geo.Body);
   const I = [], ranges = [], put = (g, own) => { if (!g) return; const o = base.get(own || g), ix = g.index; for (let i = 0; i < ix.count; i++) I.push(ix.getX(i) + o); };
   for (let l = 0; l < 3; l++) { const s = I.length; put(l ? b.geo['LOD' + l] : b.geo.Body, b.geo.Body); put(b.geo.Collar); put(l ? h.geo['LOD' + l] : h.geo.Head, h.geo.Head); const e = I.length; put(h.geo.Hair); ranges.push([s, I.length - s, e - s]); }
   const g = new T.BufferGeometry(), at = (nm, a, k, z) => g.setAttribute(nm, new T.BufferAttribute(a, k, z));
@@ -110,7 +132,7 @@ function weld(J, e) {
 // The material's own `map` is the game's kit picture; it is looked up by where a point is on the figure (vRest), not by the mesh's uv.
 const PRE = `
 uniform sampler2D uBodyC, uBodyN, uHeadC, uHeadN; uniform vec3 uSkinB, uSkinH, uFlat, uA, uB2, uSleeve, uCuff, uTrim, uSock, uSockT, uShoe, uSole, uGlove, uBandL, uBandR, uLegL, uLegR;
-uniform vec4 uOn, uOn2, uSh, uEl, uHand, uBox, uBox2, uTop; varying vec4 vMat; varying float vPart; varying vec3 vRest;
+uniform vec4 uOn, uOn2, uSh, uEl, uHand, uBox, uBox2, uTop, uHB, uHBy, uCrew; uniform vec3 uArm, uShoeT; uniform float uVest; varying vec4 vMat; varying float vPart; varying vec3 vRest;
 uniform vec4 uTrou, uBelt, uArmL, uArmR; uniform vec3 uStripe; varying vec3 vTint, vSurf; float rpGlow = 0.0, rpMetal = 0.0;
 vec3 rpN = vec3(0.5, 0.5, 0.1); float rpSkin = 0.0, rpRough = 0.8, rpEye = 0.0, rpHair = 0.0; vec2 rpKit = vec2(0.5, 0.02);
 float rpLit(vec3 c) { return clamp(dot(c, vec3(0.3333)) / 0.617, 0.0, 1.6); }`;
@@ -135,7 +157,7 @@ const MAP = `
     vec2 da = vec2(w.y * gx.x - w.x * gx.z * r.y, w.y * gy.x - w.x * gy.z * r.y) / len / 6.2831853; vec4 y = shorts > 0.5 ? vec4(uBox2.zw, 0.08, 0.40) : vec4(uBox.zw, 0.5, 1.0);
     float u = fract(0.75 + a), k = (y.w - y.z) / (y.y - y.x); if (shorts > 0.5) { u = sd > 0.0 ? u * 0.5 : 0.5 + 0.5 * fract(u + 0.5); da *= 0.5; } rpKit = vec2(u, clamp(y.z + (p.y - y.x) * k, y.z + 0.003, y.w - 0.003));
     vec4 tx = textureGrad(map, rpKit, vec2(da.x, gx.y * k), vec2(da.y, gy.y * k)); vec3 cl = tx.rgb; float al = tx.a;
-    float ring = shorts > 0.5 ? 0.0 : 1.0 - smoothstep(0.96, 1.04, length((rpUv - uTop.xy) / vec2(uTop.z, uTop.z * 0.94))); cl = mix(cl, uTrim, ring * uOn2.z);
+    float ring = shorts > 0.5 ? 0.0 : 1.0 - smoothstep(0.96, 1.04, length((rpUv - uTop.xy) / vec2(uTop.z, uTop.z * 0.94))); if (uVest > 0.5 && shorts < 0.5) ring = max(ring, 1.0 - smoothstep(0.72, 0.88, rc.a)); cl = mix(cl, uTrim, ring * uOn2.z);
     float cuff = smoothstep(uTop.w - 0.0015, uTop.w + 0.0015, ut); if (sleeve > 0.5) { cl = mix(uSleeve, uCuff, cuff * uOn2.w); al = 1.0; rpKit = vec2(0.5, 0.02); }
     col = mix(col, cl * shade, kit); diffuseColor.a = mix(1.0, al, kit * (1.0 - ring)); rpRough = 0.82; if (al < 1.0 && ring < 0.5) rpKit.y = max(rpKit.y, 0.06);
    }
@@ -150,11 +172,14 @@ const MAP = `
    // skin that is covered: long sleeves, gloves, wristbands, tights. The cloth takes the shape of the arm, so all it needs is the light and shade of the skin's picture
    float sl = clamp(dot(rc.rgb, vec3(0.333)) / dot(uFlat, vec3(0.333)), 0.6, 1.25), bare = vMat.x > 0.02 || kit + sock + boot < 0.5 ? 1.0 - clamp(kit + sock + boot, 0.0, 1.0) : 0.0; sl = mix(1.0, sl, 0.35);
    float wr = smoothstep(0.93, 0.945, ft) * arm * bare, fr = arm * bare * (1.0 - wr); vec3 cv = col; float cvd = 0.0;
-   if (uOn.x > 0.5 && fr > 0.5) { cv = mix(uSleeve, uCuff, smoothstep(0.86, 0.865, ft) * uOn2.w) * sl; cvd = 1.0; }
+   if (uOn.x > 0.5 && fr > 0.5 && (p.x > 0.0 ? uArm.x : uArm.y) > 0.5 && ut > uArm.z) { cv = mix(uSleeve, uCuff, smoothstep(0.86, 0.865, ft) * uOn2.w) * sl; cvd = 1.0; }
    vec4 bd = p.x > 0.0 ? vec4(uBandL, uOn2.x) : vec4(uBandR, uOn2.y); if (bd.w > 0.5 && fr > 0.5) { float t = smoothstep(0.70, 0.71, ft) * (1.0 - smoothstep(0.90, 0.91, ft)); cv = mix(cv, bd.rgb * sl, t); cvd = max(cvd, t); }
    vec4 am = p.x > 0.0 ? uArmL : uArmR; if (am.w > 0.5 && fr > 0.5) { cv = am.rgb * sl; cvd = 1.0; }      // a sleeve on one arm or both, in its own colour
    if (uOn.y > 0.5 && wr > 0.5) { cv = uGlove * sl; cvd = 1.0; }
-   float leg = bare * step(p.y, 0.85) * step(0.2, p.y); vec4 lg = p.x > 0.0 ? vec4(uLegL, uSh.w) : vec4(uLegR, uEl.w); if (lg.w > 0.5 && leg > 0.5) { cv = lg.rgb * sl; cvd = 1.0; }
+   float leg = bare * step(p.y, 0.85) * step(0.2, p.y); vec4 lg = p.x > 0.0 ? vec4(uLegL, uSh.w) : vec4(uLegR, uEl.w); if (lg.w > 0.5 && leg > 0.5 && uTrou.x < 0.5) { cv = lg.rgb * sl; cvd = 1.0; }
+   // a body with ankle socks only (the basketball player): the rest of a taller sock is painted up the shin, and a high-top up round the ankle
+   if (uCrew.x > 0.0 && bare > 0.5 && p.y < uCrew.x) { cv = mix(uSock, uSockT, step(uCrew.x - 0.034, p.y) * step(p.y, uCrew.x - 0.014) * uOn.w) * sl; cvd = 1.0; }
+   if (uCrew.y > 0.0) { if (uOn.z < 0.5 && boot < 0.5 && kit < 0.5 && p.y < uCrew.y) { cv = (p.y > uCrew.y - 0.012 ? uShoeT : uShoe) * sl; cvd = 1.0; } if (boot > 0.5 && rc.r > rc.g * 1.7 + 0.03) cv = uShoeT * shade; }
    col = cv; rpSkin *= 1.0 - max(cvd, clamp(kit + sock + boot, 0.0, 1.0)); rpN.xy = mix(rpN.xy, vec2(0.5), cvd * 0.5);
 #else
    col *= mix(vec3(1.0), uA, rc.a) * mix(vec3(1.0), uB2, rn.a * (1.0 - rc.a));
@@ -162,6 +187,8 @@ const MAP = `
   }
   diffuseColor.rgb = col; rpRough = mix(mix(rpRough, 0.5, rpN.b * 0.5), mix(0.62, 0.42, rpN.b), rpSkin); rpRough = mix(rpRough, 0.08, rpEye);
  }
+ // a headband is painted on the head itself (skin and hair), a little higher at the front than the back
+ if (uHB.w > 0.5 && vPart > 50.0) { float hy = vRest.y - (vRest.z - uHBy.z) * 0.12; if (hy > uHBy.x && hy < uHBy.y) { diffuseColor.rgb = uHB.rgb * (0.82 + 0.18 * smoothstep(uHBy.x, uHBy.x + 0.008, hy)); rpSkin = 0.0; rpRough = 0.85; rpN.xy = vec2(0.5); } }
 #define vMapUv rpKit
 `;
 const NMAP = T.ShaderChunk.normal_fragment_maps.replace('vec3 mapN = texture2D( normalMap, vNormalMapUv ).xyz * 2.0 - 1.0;', 'vec3 mapN = vec3( rpN.xy * 2.0 - 1.0, 0.0 ); mapN.z = sqrt( max( 0.0, 1.0 - dot( mapN.xy, mapN.xy ) ) );');
@@ -172,10 +199,6 @@ const SHAPE = `
  if (uCapR.x > 0.0 && aPart.x > 50.0 && aPart.x < 230.0) {      // under a helmet: whatever of his head or hair would come through it is drawn in (the face is left alone)
   vec3 q = position - vec3(0.0, uCap.xy);
   if (q.y > -0.05 && (q.y > 0.025 || q.z < -0.02)) transformed -= q * (1.0 - 1.0 / max(1.0, length(q / uCapR)));
- }
- if (uTrou.x > 0.5 && aPart.x < 50.0 && aMat.w > 0.75) {      // long trousers are tight: the loose legs of the shorts are drawn in round each thigh
-  float down = 0.912 - position.y, k = 0.21 * smoothstep(0.86, 0.6, position.y); vec2 c = vec2(sign(position.x) * (0.088 + down * 0.053), down * 0.04);
-  transformed.xz -= (position.xz - c) * k;
  }
  if (aPart.x < 50.0 && (uPads > 0.0 || any(notEqual(uGirth, vec3(0.0))))) {
   float x = abs(position.x), y = position.y, sx = sign(position.x);
@@ -193,7 +216,7 @@ function material(o, body, head, u) {
   const m = low ? new T.MeshLambertMaterial(p) : new T.MeshStandardMaterial(p), rim = low ? 0 : o.rim || 0, rc = MK.rgb(o.rimColor || '#cfe2ff').map((v) => v.toFixed(4)).join(','); if (kit) m.defines = Object.assign(m.defines || {}, { RP_KIT: '' }); m.userData.u = u.uni;
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, u.uni);
-    s.vertexShader = 'attribute vec3 aTint, aSurf; uniform vec2 uCap; uniform vec3 uCapR; uniform vec4 uTrou; varying vec3 vTint, vSurf; attribute vec4 aMat; attribute vec4 aPart; uniform float uFat, uPads; uniform vec3 uGirth; varying vec4 vMat; varying float vPart; varying vec3 vRest;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vTint = aTint; vSurf = aSurf; vMat = aMat; vPart = aPart.x; vRest = position; if (aPart.x < 50.0) transformed += normal * uFat * (1.0 - aMat.x * 0.4) * smoothstep(0.1, 0.4, position.y);' + SHAPE);
+    s.vertexShader = 'attribute vec3 aTint, aSurf; uniform vec2 uCap; uniform vec3 uCapR, uGirth; uniform vec4 uTrou; uniform float uPads; varying vec3 vTint, vSurf; attribute vec4 aMat; attribute vec4 aPart; uniform float uFat; uniform vec4 uLimb, uHem; varying vec4 vMat; varying float vPart; varying vec3 vRest;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vTint = aTint; vSurf = aSurf; vMat = aMat; vPart = aPart.x; vRest = position; if (aPart.x < 50.0) { float ax = abs(position.x), am = smoothstep(uLimb.z, uLimb.z + 0.07, ax) * step(0.9, position.y) * (1.0 - smoothstep(uLimb.w - 0.05, uLimb.w, ax)), lg = 1.0 - smoothstep(0.75, 0.95, position.y); transformed += normal * mix(mix(uFat, uLimb.y, lg), uLimb.x, am) * (1.0 - aMat.x * 0.4) * smoothstep(0.1, 0.4, position.y); if (uHem.x > 0.0 && ax < 0.3 && position.y > uHem.w && position.y < 0.98) { float y = position.y, d = y > uHem.z ? (0.98 - y) / (0.98 - uHem.z) : (y - uHem.w) / (uHem.z - uHem.w); transformed.y -= uHem.x * d; if (y > uHem.z - 0.004) transformed.xz += normal.xz * uHem.y * d; } }' + SHAPE);
     s.fragmentShader = PRE + '\n' + s.fragmentShader
       .replace('#include <map_fragment>', MAP)
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = rpRough;')
@@ -228,19 +251,25 @@ const v3 = (c) => { const q = MK.rgb(c || '#ffffff'); return new T.Vector3(q[0],
 // and on `kit`: trousers { stripe, belt, glow } (long trousers in the legs' colour), armSleeves [left, right] (a colour or nothing), oneMesh (extra() is joined into his own mesh: one draw call), pads (0-1.5), girth [arms, belly, thighs] in metres, helmet [up, forward, half width, half height, half depth] (the inside of a hard hat, as shares of his height, from the middle of his skull)
 RP.human = function (o) {
   o = Object.assign({ h: 1.8, skin: '#c68a62' }, o); const bk = o.body || 'kit', hk = o.head || RP.pick(o.skin, (o.hair || {}).style || 'short', (o.face || {}).beard, o.seed), body = RP.body[bk], head = RP.head[hk], bi = body.info, hi = head.info, H = o.h, s = H / (bi.woman ? 1.72 : 1.8);
-  const J = join(bk, hk, o.fingers), top = o.top || {}, bot = o.bottom || {}, so = o.socks || {}, sh = o.shoes || {}, bands = o.bands || [], legs = o.legs || (bot.kind === 'tights' || bot.kind === 'pants' ? [bot.c, bot.c] : []), sk = MK.rgb(o.skin), bt = lin(bi.tone), ht = lin(hi.tone);
+  const own = OWN[bk] || {}, build = o.build || {}, sleeves = o.sleeve && (o.sleeve[0] || o.sleeve[1]), J = join(bk, hk, o.fingers, !!o.trousers), top = o.top || {}, bot = o.bottom || {}, so = o.socks || {}, sh = o.shoes || {}, bands = o.bands || [], legs = o.legs || (bot.kind === 'tights' || bot.kind === 'pants' ? [bot.c, bot.c] : []), sk = MK.rgb(o.skin), bt = lin(bi.tone), ht = lin(hi.tone);
   // the skin: the head's own, taken most of the way to the colour asked for, and the hands and legs to match
   const tr = o.trousers, arms = o.armSleeves || [], four = (c, w) => { const v = v3(c); return new T.Vector4(v.x, v.y, v.z, w == null ? on(c) : w); };
   const tint = sk.map((c, i) => { const r = clamp(c / ht[i], 0.35, 1.5); return 1 + (r - 1) * 0.8; }), th = lin(hi.throat || hi.tone), at = body.made, val = (x) => ({ value: x }), on = (x) => (x ? 1 : 0);
-  const uni = { uBodyC: val(body.map), uBodyN: val(body.nrm), uHeadC: val(head.map), uHeadN: val(head.nrm), uSkinH: val(new T.Vector3(...tint)), uSkinB: val(new T.Vector3(...tint.map((t, i) => t * ht[i] / bt[i]))), uFlat: val(new T.Vector3(...th)), uFat: val(((o.build && o.build.chest || 1) - 1) * 0.12),
-    uA: val(dye(o.a)), uB2: val(dye(o.b)), uSleeve: val(v3(o.sleeve && o.sleeve[0] || top.sleeve || top.c)), uCuff: val(v3(top.cuff || top.c)), uTrim: val(v3(top.trim || top.c)), uSock: val(v3(so.c)), uSockT: val(v3(so.trim || so.c)), uShoe: val(v3(sh.c)), uSole: val(v3(sh.sole)), uGlove: val(v3(o.gloves)), uBandL: val(v3(bands[0])), uBandR: val(v3(bands[1])), uLegL: val(v3(legs[0])), uLegR: val(v3(legs[1])),
-    uOn: val(new T.Vector4(on(top.kind === 'long' || o.sleeve), on(o.gloves), on(o.ownShoes), on(so.trim))), uOn2: val(new T.Vector4(on(bands[0]), on(bands[1]), on(top.trim), on(top.cuff))),
+  const uni = { uBodyC: val(body.map), uBodyN: val(body.nrm), uHeadC: val(head.map), uHeadN: val(head.nrm), uSkinH: val(new T.Vector3(...tint)), uSkinB: val(new T.Vector3(...tint.map((t, i) => t * ht[i] / bt[i]))), uFlat: val(new T.Vector3(...th)), uFat: val(((build.chest || 1) - 1) * 0.12),
+    uA: val(dye(o.a)), uB2: val(dye(o.b)), uSleeve: val(v3(sleeves || top.sleeve || top.c)), uCuff: val(v3(top.cuff || top.c)), uTrim: val(v3(top.trim || top.c)), uSock: val(v3(so.c)), uSockT: val(v3(so.trim || so.c)), uShoe: val(v3(sh.c)), uSole: val(v3(sh.sole)), uGlove: val(v3(o.gloves)), uBandL: val(v3(bands[0])), uBandR: val(v3(bands[1])), uLegL: val(v3(legs[0])), uLegR: val(v3(legs[1])),
+    uOn: val(new T.Vector4(on(top.kind === 'long' || sleeves), on(o.gloves), on(o.ownShoes), on(so.trim))), uOn2: val(new T.Vector4(on(bands[0]), on(bands[1]), on(top.trim), on(top.cuff))),
     uSh: val(new T.Vector4(at.shL.x, at.shL.y, at.shL.z, on(legs[0]))), uEl: val(new T.Vector4(at.elL.x, at.elL.y, at.elL.z, on(legs[1]))), uHand: val(new T.Vector4(at.haL.x, at.haL.y, at.haL.z, 0)),
-    uBox: val(new T.Vector4(1.35, 0.005, 0.965, 1.565)), uBox2: val(new T.Vector4(0.092, 0.0, 0.59, 1.0)), uTop: val(new T.Vector4(0.4998, 0.4775, 0.046, 0.178)),
+    uArm: val(top.kind === 'long' ? new T.Vector3(1, 1, 0) : new T.Vector3(on(o.sleeve && o.sleeve[0]), on(o.sleeve && o.sleeve[1]), own.vest ? 0.1 : 0)),
+    uLimb: val(new T.Vector4(...(own.builds ? [((build.arm || 1) - 1) * 0.06, ((build.leg || 1) - 1) * 0.08] : [((build.chest || 1) - 1) * 0.12, ((build.chest || 1) - 1) * 0.12]), at.shL.x + 0.02, at.haL.x)),
+    uVest: val(on(own.vest)), uHem: val(new T.Vector4(own.hem ? own.hem[0] : 0, own.hem ? own.hem[1] : 0, own.box2 ? own.box2[2] : 0, at.knL.y + 0.02)), uShoeT: val(v3(sh.trim || sh.c)),
+    uCrew: val(new T.Vector4(own.vest && so.c ? at.ftL.y + (at.knL.y - at.ftL.y) * (so.h == null ? 0.35 : so.h) : 0, own.vest && sh.high > 0.7 ? at.ftL.y + 0.075 : 0, 0, 0)),
+    uHB: val(new T.Vector4(...MK.rgb((o.face || {}).band || '#000000'), on((o.face || {}).band))), uHBy: val(new T.Vector4(at.head.y + hi.skull.brow + 0.004, at.head.y + hi.skull.brow + 0.032, at.head.z, 0)),
+    uBox: val(new T.Vector4(...(own.box || OWN.kit.box))), uBox2: val(new T.Vector4(...(own.box2 || OWN.kit.box2))), uTop: val(new T.Vector4(...(own.top || OWN.kit.top))),
     uTrou: val(new T.Vector4(on(tr), on(tr && tr.stripe), tr && tr.glow || 0, 0)), uStripe: val(v3(tr && tr.stripe)), uBelt: val(four(tr && tr.belt)), uArmL: val(four(arms[0])), uArmR: val(four(arms[1])), uPads: val(o.pads || 0), uCap: val(new T.Vector2(...(o.helmet ? [body.at.head.y + hi.eyes[1] - 0.008 + o.helmet[0] * 1.8, o.helmet[1] * 1.8] : [0, 0]))), uCapR: val(new T.Vector3(...(o.helmet ? o.helmet.slice(2).map((v) => v * 1.8) : [0, 0, 0]))), uGirth: val(new T.Vector3(...(o.girth || [0, 0, 0]))) };
   const g = new T.Group(), root = new T.Group(), B = {}; g.add(root);
   const bones = J.keep.map((i) => { const j = body.joints[i], b = new T.Bone(); b.name = j.name; b.position.copy(j.p).multiplyScalar(s); b.quaternion.copy(j.q); B[j.name] = b; return b; });
   J.keep.forEach((i, k) => { const up = body.joints[i].up; (up < 0 ? root : B[body.joints[up].name]).add(bones[k]); });
+  if (own.builds && build.shoulder) { B.shL.position.x *= build.shoulder; B.shR.position.x *= build.shoulder; }      // wider shoulders: the joints move out and take the body with them
   // a person's size is in the joints and the bind matrices, not in a scale on the figure, so strides and reaches see a body of that height
   const S = new T.Matrix4().makeScale(s, s, s), skel = new T.Skeleton(bones, J.keep.map((i) => S.clone().multiply(body.ibm[i]))), sphere = new T.Sphere(new T.Vector3(0, H * 0.5, 0), H * 0.95);
   let geo = J.g, ranges = J.ranges;
