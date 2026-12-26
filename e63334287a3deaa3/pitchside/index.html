@@ -392,6 +392,17 @@ const TEAMS = [
   { n: 'Copper Hill Town', ab: 'CHT', c: '#e8792b', c2: '#1b1d24', sh: '#1b1d24', so: '#e8792b', form: '442', st: { phy: 5, sho: 2, dri: -4, pas: -2 }, sq: 'Pickerel Slagmore Hewitson Ironside Kilnsey Forgeman Oredale Smeltzer Galvani Hammerby Boltonne Rivetta Anvilar Tinsdale Copperson Shaftoe Drumlin Cinderby' },
   { n: 'Riverside Wanderers', ab: 'RVW', c: '#5b2a86', c2: '#f4c430', sh: '#5b2a86', so: '#f4c430', form: '352', ment: 1, st: { sho: 3, pac: 1, def: -4 }, sq: 'Eddington Bankfield Currant Wadeley Rapidou Marshgate Delacour Fordham Osprey Heronsby Torrente Brookes Lockhart Weirwood Kingfish Rushmere Sluicer Ferryman' }
 ];
+// A part of the save that can't be read goes back to how a new player has it, and the rest stays: one bad part used to stop the whole game
+{
+  const team = (v) => Number.isInteger(v) && v >= 0 && v < TEAMS.length, won = (r) => Array.isArray(r) && r.length > 2 && r.every((n) => n >= 0 && Number.isFinite(n));
+  if (!team(SAVE.mine)) SAVE.mine = 0;
+  if (!team(SAVE.opp) || SAVE.opp === SAVE.mine) SAVE.opp = (SAVE.mine + 1) % TEAMS.length;
+  if (!['amateur', 'pro', 'world'].includes(SAVE.diff)) SAVE.diff = 'pro';
+  if (!(SAVE.len > 0 && Number.isFinite(SAVE.len))) SAVE.len = 240;
+  if (![-1, 0, 1].includes(SAVE.ment)) SAVE.ment = 0;
+  if (!SAVE.rec || typeof SAVE.rec !== 'object' || Array.isArray(SAVE.rec)) SAVE.rec = {};
+  for (const d of ['amateur', 'pro', 'world']) if (!won(SAVE.rec[d])) SAVE.rec[d] = [0, 0, 0];
+}
 const GK_KIT = ['#25c2a0', '#f2e33a'];
 // Ratings out of 99 for each position (pace, shooting, passing, dribbling, defending, physical, goalkeeping). Every man
 // lands within a few points of his position's line, plus his club's strengths; the bench is a shade weaker.

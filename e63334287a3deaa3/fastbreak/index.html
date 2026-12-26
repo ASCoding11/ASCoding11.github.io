@@ -351,6 +351,15 @@ const TEAMS = [
   { n: 'Prairie Bison', ab: 'BIS', c: '#6b4226', c2: '#f1e3c6', s: '#6b4226', style: 'Owns the paint', play: { motion: 2, pnr: 3, iso: 1, post: 5 }, press: 0.02, zone: 0.14 },
   { n: 'Neon Vipers', ab: 'VIP', c: '#5a2d91', c2: '#b8f23a', s: '#5a2d91', style: 'Press and shoot', play: { motion: 4, pnr: 4, iso: 2, post: 0.5 }, press: 0.2, zone: 0.05 }
 ];
+// A part of the save that can't be read goes back to how a new player has it, and the rest stays: one bad part used to stop the whole game
+{
+  const team = (v) => Number.isInteger(v) && v >= 0 && v < TEAMS.length, won = (r) => Array.isArray(r) && r.length > 1 && r.every((n) => n >= 0 && Number.isFinite(n));
+  if (!team(SAVE.mine)) SAVE.mine = 0;
+  if (!team(SAVE.opp) || SAVE.opp === SAVE.mine) SAVE.opp = (SAVE.mine + 1) % TEAMS.length;
+  if (!['rookie', 'pro', 'allstar'].includes(SAVE.diff)) SAVE.diff = 'pro';
+  if (!SAVE.rec || typeof SAVE.rec !== 'object' || Array.isArray(SAVE.rec)) SAVE.rec = {};
+  for (const d of ['rookie', 'pro', 'allstar']) if (!won(SAVE.rec[d])) SAVE.rec[d] = [0, 0];
+}
 // What each kind of player is good at, out of 100: threes, mid-range, finishing, free throws, handling, passing,
 // defense, rebounding, shot blocking, steals, speed, dunking.
 const RK = ['three', 'mid', 'rim', 'ft', 'hnd', 'pas', 'def', 'reb', 'blk', 'stl', 'spd', 'dnk'];

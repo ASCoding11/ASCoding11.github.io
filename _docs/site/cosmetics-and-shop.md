@@ -353,7 +353,8 @@ the game's Locker (`blockstorm/locker.js`) and nothing is sold.
   tag (`GET /api/wallet` says `test: true`; the key itself is never sent).
 - **All sales are final; Payment help.** The site never offers a refund: "All sales are final. No refunds." is shown
   under each emerald pack's Buy button in the shop and on Stripe's own page above the Pay button
-  (`custom_text.submit.message`, `FINAL_TEXT` in `functions/api/checkout.js`; Stripe's `consent_collection` is not
+  (`custom_text.submit.message`, `FINAL_TEXT` and, in Spanish, `FINAL_TEXT_ES` in `functions/api/checkout.js`, with the
+  address of the Terms, which say what the law may add; Stripe's `consent_collection` is not
   used, it needs dashboard setup). A refund the owners make by hand in the Stripe dashboard, or a chargeback a bank
   forces, takes the emeralds' mangos back automatically (see "Buying emeralds"; the webhook events are in the setup
   checklist). Someone with a problem uses the **Payment help** link under the emerald packs (also shown with "Your
@@ -364,10 +365,14 @@ the game's Locker (`blockstorm/locker.js`) and nothing is sold.
   `BackRoomFeedback.send` (loaded on demand; the shop has no suggestion box) as one sealed note starting
   `Payment help:`, so the owners find it on the admin page's Feedback tab and email back one to one; the form says
   "Sent. We'll email you, usually within a few days." One request a day per account in this browser
-  (`localStorage['payhelp:v1']`), on top of feedback.js's own limits (one a minute, five a day). The shop now loads
-  `lang.js`: only these new words have Spanish so far (and lang.js's shared words, such as Cancel and Close, follow
-  the language too). `privacy.html` ("Buying items") says the Payment help form collects an email address, used only
+  (`localStorage['payhelp:v1']`), on top of feedback.js's own limits (one a minute, five a day). `privacy.html` ("Buying items") says the Payment help form collects an email address, used only
   to answer that request.
+- **Spanish.** The whole shop follows the Back Room language (`lang.js`, `_docs/site/lang.md`). Its table is the
+  `BackRoomLang.add` call in `shop/index.html`; it also holds the server's answers a buyer can see and the ledger
+  lines `functions/_wallet.js` writes ("Bought …", "Gift to …", "Taken back (refund): …"), so a new line in either
+  place needs its Spanish there too. Those lines are stored in English and put into Spanish when shown (`why()`).
+  Amounts in words ("1 emerald 11 mangos") come from `BackRoomWallet.format`, which has its own Spanish in
+  `wallet.js`. Item, drop and game names stay in English. The page redraws on `backroom:lang`.
 - **Captains' preview.** While `PAYMENTS.enabled` is false, a captain who opens `shop/` on the live site gets the
   real shop with the server wallet in that browser tab: once `captains.js` confirms the signed-in account is a
   captain, the page sets `sessionStorage['cosmetics:preview']` and opens, with a bar saying it is the captains'
@@ -494,7 +499,8 @@ the game's Locker (`blockstorm/locker.js`) and nothing is sold.
   `{ v: 1, players: { uid: '*' | [item ids] }, give: [item ids] }`: `'*'` is a captain (owns everything), the list
   is the wallet's `owned` (gifts included) plus item-shop skus from `entitlements`, empty for an unknown uid or a
   wallet below zero, and `give` the free and earned items anyone may wear (a game hands those out in the browser, so
-  the server can't know). No balance, history, notes or email are ever in it. `e63334287a3deaa3/owned.js` wraps it:
+  the server can't know). No balance, history, notes, email, passes (`functions/_passes.js`) or tycoon
+  perks are ever in it. `e63334287a3deaa3/owned.js` wraps it:
   **to wire it into a game**, add `<script src="../owned.js"></script>` after `cosmetics.js`, call
   `BackRoomOwned.want([uids])` as players join, and wherever the game draws ANOTHER player's skin, accessory or item
   id (never the local player's own, which the page already knows), use it only when

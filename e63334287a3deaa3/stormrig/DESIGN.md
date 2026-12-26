@@ -150,6 +150,9 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   (`LIMB`: how far, how stiff) that are pushed by turning, speeding up, braking, a shot's kick and a blow. So the legs trail in a turn and swing on past the
   middle, the back gives when a shoulder fires, and somebody who only hovers still moves a little. It costs .04 ms a frame. Anything that should
   move the body pushes those springs (`FX`); it does not get another animation.
+- **Going straight up has a windup that costs nothing** (`climb()` in bird.js): a tenth of a second drawn in, then the push. The climb itself starts with the press;
+  never make it wait for the pose. Not again within half a second, so tapping is quiet. In every pose of the hover, the climb and the sink the toes stay
+  well short of straight down: the boot jets leave through the soles, so hanging toes make them blow backwards and he no longer looks carried by them.
 * **A blow comes from somewhere** (`react` in bird.js): eight points of damage and more bend the body away from it, by one of four poses, for about .4 s.
   Thrown at more than 15 m/s it goes head over heels once (twice above 38 m/s) until the jets catch it. In the claw it struggles (`P.grip`), and a dead suit drags its feet.
   On the ground a blow shoves it a step or two and it keeps facing its way (`S.shoveT`); the Kettle rocks on its feet (`shaken` in kettle.js).
@@ -482,6 +485,12 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **How big the Breakwater is, is one number**: `scale` in its constructor (2.3 in the fights, 2.1 in chapter 4's scenes; its lamp is 45 m above the sea). `this.z` is that size against the one
   its distances were tuned for (1.7): every distance in metres is multiplied by it, and it takes its time by the square root of it (`quick`), turns and swings its beam slower by it. Bigger
   without that is not bigger, only harder: its beam outran whoever kept a third further off.
+* **The Breakwater moves from its hips.** Before a foot comes up the hips go over the other one, rise over it and fall forward onto the next step (the weight block in `BW.step`). A move
+  adds to that and never sets the ship itself: `hip` (where the hips go), `pitTo`, `rolTo`, `twTo` (how the ship leans and turns), `thrown` (0 to 1: thrown into it, not leaning), `out` (an arm
+  held out for balance) and `jolt` (a blow runs through it). When a claw hits is separate from this and as it was, only the slam stops walking a little sooner; it hits only where the claw you see gets to (`armOn`). Whatever cuts a move short (a stagger, a new try after you fall, the last stage, skipping its entrance) goes through `BW.drop`, so no foot stays in the air and no blow counts as landed already: a new field that a move sets is cleared there too.
+* **Its elbows are hinges.** `MP.reach(upper, lower, hand, pole, true)` in machine.js keeps the joint square to the bend, and `a.pl` in breakwater.js remembers which side the elbow points to.
+  Without either the plates of an arm spin right round when it goes straight out sideways. The rule "the Breakwater moves with its whole weight" measures that.
+* **`BW.snap` breaks an arm or a mast off.** Never give the giant a value of that name, or the game stops when a player breaks one.
 * **People are knocked out, never killed**: they slump, and the ones thrown into a wall slam into it, take more and slide down it
   (`rag.js`, `splat` in foes.js). Men out cold are cleared away once nobody is looking. They change to simpler or finer bodies with distance like
   everybody else.

@@ -108,8 +108,11 @@ test('pressing Pay again goes back to the same Stripe page, or to a new one once
 test('Pay pressed twice at once leaves one page open', async () => {
   const { offer } = await deal();
   const r = await Promise.all([1, 2].map(() => call('pay', BUYER, { offer, back: BACK })));
-  assert.deepEqual(r.map(x => x.status).sort(), [200, 409]);
-  assert.deepEqual(st.sessions.map(s => s.status).sort(), ['expired', 'open']);
+  // Whichever way the two land (the second is told to refresh, or gets the first one's page), only one page can be paid.
+  const open = st.sessions.filter(s => s.status === 'open'), got = r.filter(x => x.status === 200);
+  assert.equal(open.length, 1);
+  assert.ok(got.length >= 1 && r.every(x => x.status === 200 || x.status === 409), JSON.stringify(r));
+  for (const x of got) assert.equal(x.data.url, open[0].url);
 });
 
 test('a second payment for the same deal is recorded and flagged for the owners, not lost', async () => {

@@ -101,7 +101,7 @@ body.sideways .kb button{height:29px}
     </div>
   </div>
 </main>
-<script src="/e63334287a3deaa3/wordplay/kit.js"></script>
+<script src="/e63334287a3deaa3/wordplay/kit.js?v=20261225"></script>
 <script src="/e63334287a3deaa3/crosslet/puzzles.js"></script>
 <script>
 'use strict';
@@ -156,7 +156,7 @@ function model(p) {
 }
 function save() {
   if (st.mode !== 'daily') return;
-  K.store.set(SLUG + ':day', { day: st.day, idx: st.idx, L: st.L, rev: st.rev, chk: st.chk, t: Math.round(st.t * 10) / 10, started: st.started, done: st.done, win: st.win, revealed: st.revealed, checks: st.checks });
+  K.Daily.put(SLUG, { day: st.day, idx: st.idx, L: st.L, rev: st.rev, chk: st.chk, t: Math.round(st.t * 10) / 10, started: st.started, done: st.done, win: st.win, revealed: st.revealed, checks: st.checks });
 }
 function start(m) {
   closeMenu(); paused = false;
@@ -388,7 +388,7 @@ setInterval(() => {
   }
   lastTick = now;
   const e = $('nextIn'); if (e) e.textContent = 'Next in ' + K.countdown();
-  if (st && st.mode === 'daily' && st.day !== K.today() && (st.done || !st.started)) start('daily');
+  if (st && st.mode === 'daily' && K.Daily.due(st.day, st.done, st.started)) start('daily');
 }, 250);
 document.addEventListener('visibilitychange', () => { lastTick = performance.now(); if (st) save(); });
 // ---------------------------------------------------------------- input

@@ -116,6 +116,8 @@ loudness range of `play.js --sound` fell from about 5.6 to 5.0 LU, and with the 
 `audio.js` `play()` also looks whether something solid stands between you and a placed sound, once, as it starts: a step then loses most of its
 top and 40% of its level, a gun 30%, a blast 15%. Warzone has neither (`MO.mp`), since what you hear of other players there is part of the match.
 
+**Who a blast can reach (25 December 2026; test: `tests/cover.js`).** `blast()` in `js/actions.js` measures from where the grenade went off to the man's own chest (`s.y + 1`), and `gap()` adds how far above or below him it was, so a man in a tower, a loft or an upstairs window dies from the one at his feet and not from the one in the street under him (until now it was the other way round: the check always looked 1 m above the ground). For you the height is `P.chest()` in `js/player.js`: 1 m standing or crouched, down to 0.42 m (your eyes) lying down, so whatever hides you while you lie there also keeps the blast off you, a grenade's and a tank shell's (`js/tank.js`). Versus: `gap()` is 0 and nobody can lie down, so its reach is unchanged.
+
 **What an explosion looks like (25 December 2026; test: `tests/blast.js`).** `js/blast.js`, campaign only: `F.explosion` (`fx.js`) hands the
 look to `MO.fx.burst` when that file is there and keeps the shake, the buzz and the white burst on snow. Warzone does not load it and shows the
 older one, since how much smoke hides you is part of a match. The old one was a soft yellow ball for half a second, a glowing ring and one even grey
@@ -154,10 +156,17 @@ fight stays as hard, he waits less between shots while he has rounds (`pace`): w
 on Regular; with it in 20 of 60, against 15 of 50 before there were reloads.
 
 **No way there (25 December 2026; test: `tests/routes.js`).** `P.path` (`js/phys.js`, shared with Warzone's bots) used to find out that a place cannot be
-walked to by filling the map, 9000 cells at a time and again through every `P.via`: 5 to 28 ms. A squad man without a route asked again in every picture, so with
+walked to by filling the map, 9000 cells at a time and again through a list of crossings each mission named: 5 to 28 ms. A squad man without a route asked again in every picture, so with
 you up a stair, on a stage or behind a fence a step of the game took 33 ms on the crossroads, chateau and clocktower maps, against half a millisecond elsewhere. Now
 each grid is divided once into areas that hang together (`areas()`), and two places in different ones have no way between them, said at once. The
 routes are the same ones as before (40,000 pairs over all eight maps, none different), and a squad man asks again after 0.7 s (`noWay`).
+
+**A way there is always found (25 December 2026; test: `tests/routes.js`).** The search also gave up after those 9000 cells when there *was* a way, only a
+long one, and the crossings a mission named (`via`) did not always help: on the battery, with its trenches, 7 in 100 pairs of places up to 100 m apart
+came back as "no way" after 8 to 20 ms, and the soldier or squad man who asked stood still for a second or two and asked again. On the nightdrop map, and Warzone's
+night map, it was under 1 in 100. Now a search goes on until it is there, and `via` is gone from the maps. The heap never held more than 905 cells of the 73,728 it
+has room for. How far a cell still is comes out of a table (`far`), so it is quicker too: the slowest 1 in 100 on the battery went from 15.8 to 3.4 ms. A
+route the old search found at the first try is the same one now (25,000 pairs over all ten maps, none different).
 
 **Walking round corners and each other (December 2026).** `PHYS.gridClear` (`js/phys.js`, shared with Warzone's
 bots) checks a straight line for the man's middle and both shoulders (0.32 m) and never cuts the corner of a cell,
@@ -338,12 +347,13 @@ quality, since trunks are cover (until December 2026 a cap on the number of tree
 north, so the woods you start in were bare on every quality, and on Low bare up to the fence). Inside the fence it
 is a dug-in position since December 2026: a second machine gun by the north fence covers the yard and the mast, and
 a head-high trench runs from behind the huts to the bunker's door, out of that gun's sight and onto its blind side.
-The bunker's doorway is 2 m wide so the path grid has a free cell in it: soldiers and the squad go in and out. The
-mission names its three ways through the fence in `via`, so a long path that fails is tried again through the
-nearest of them. Once the alarm is raised Hale and Marsh run in from the road to join you; with both targets down
+The bunker's doorway is 2 m wide so the path grid has a free cell in it: soldiers and the squad go in and out.
+Once the alarm is raised Hale and Marsh run in from the road to join you; with both targets down
 the enemy shells his own compound: the shells fall round you until you are through the fence, then behind you, and a
 patrol of four (`WOODS`) comes in from the trees to cut you off, once (`st.cut`; 25 December 2026, test:
-`tests/woods.js`; until then the last 150 m were 41 s of running with nobody in sight). The generator is optional: blowing it
+`tests/woods.js`; until then the last 150 m were 41 s of running with nobody in sight). Every spot they start at must be
+open ground with a way to you, 1.5 m to each side as well: the two in the west wood stood inside the map's edge hedge (x below -61
+is hedge, below -65 nobody can get out), so two of the four men never moved. `tests/routes.js` now checks this on every map, with `L.woods` and `L.gates`. The generator is optional: blowing it
 kills the floodlights and the sweeping searchlight. The searchlight spots you if you stand in its beam for about
 half a second. Once the compound is alerted the radio calls the artillery: a 2:30 clock under the objective; if it
 runs out, a barrage lands on you and the mission fails. The clock stands still while a charge burns on the
@@ -576,9 +586,11 @@ that rises, recoils and fires high-explosive shells, and two machine guns, one i
 It drives down its route (`route` on the target, a list of points) without steering round anything, so routes keep
 to the roads; it stops now and then on the way for a shot, and at the last point it turns on the spot to its parked
 heading (`face`), one track forward and one back, parks and fights from there. It sees you up to 85 m (less crouched
-or prone), remembers where it saw you for 11 s and hears your shots up to 60 m. Its first shell comes 3.2 s after it
+or prone), over its own hull too (its own colliders don't count in `look()`; until 25 December 2026 they hid whoever
+stood within about 35 m in front of its gun), remembers where it saw you for 11 s and hears your shots up to 60 m. Its first shell comes 3.2 s after it
 sees you, then one every 7.5 to 9.5 s, and shells at the same place land closer each time (5.5 m off, then 3, 1.6
-and 1: the first is a warning to run), starting again from the first when you move 3 m; a shell hurts you within 7.5
+and 1: the first is a warning to run, and never bursts within `warn`, 2.6 m, of you unless walls all round leave no
+other spot), starting again from the first when you move 3 m (test: `tests/tank.js`); a shell hurts you within 7.5
 m (150 right at it, falling off with the square of the distance) and soldiers within 8 m. Its machine guns fire
 bursts that walk onto you, each round hitting by the same odds as an enemy machine gunner's, and standing in front
 of it while it drives costs 45 health a second. All its numbers are `MO.TUNE.tank`. Bullets spark off it and
@@ -1182,9 +1194,10 @@ was not measured):
   it came to is kept for a week (`localStorage` `ironveil:auto` = `{q, n, t}`), and if every step was not enough the
   next visit starts on Low. A quality chosen in Settings is never touched, and picking Auto again forgets it.
 - **How sharp it starts** (25 December 2026, both games). `autores.js` remembers its resolution step for the next visit
-  (`localStorage` `autores:<page>`), but on a 60 Hz screen it never gives one back (it steps up under 15 ms a frame; a frame
-  there takes 16.7), so the picture ended at half size after a few visits. Now `index.html` starts each visit two steps
-  sharper than the last one ended; a computer that really is slow loses them again in seconds. Test: `tests/sharp.js`.
+  (`localStorage` `autores:<page>`). Until later that day it never gave one back on a 60 Hz screen, so the picture ended at
+  half size after a few visits, and `index.html` was made to start each visit two steps sharper than the last one ended.
+  autores.js now sharpens again by itself while you play (see its notes); the head start stays, because it gets there
+  sooner. A computer that really is slow loses it again in seconds. Test: `tests/sharp.js`.
 - **No graphics card:** if the browser draws in software (graphics acceleration switched off, or no driver), the title
   says so and where to turn it on (`R.noCard`).
 
@@ -1327,6 +1340,19 @@ drawn exactly as before. A hedge is the same shape on every quality (both its sh
 and so is each of a bush's masses (each has a stream of its own): Low builds coarser hedge bodies and banks, fewer
 leaf cards, and three of a bush's ring of masses, a little bigger. They cost about 4 to 8% more triangles a frame on
 Low and 6 to 15% on High, with the same number of draw calls.
+
+**A man in plain sight can be seen (25 December 2026; test: `tests/seen.js`, all four with `all`).** In Night Drop, the
+Rail Yard, the Chateau and The Clock Tower nearly half of all views of a man in the open at 10 to 30 m had him as dark as
+what stood behind him, on Medium and High (Low already had `far`). `fig`, the light on figures, is now three to five times
+what it was in the moods `storm`, `fire`, `moon` and `dusk` (`sky.js`), with `far` cut by as much so Low is as it was at a
+distance, and the Rail Yard has a little more light from the sky, the fire and the haze (its sky is still black). One
+view of 122 is left. The first go at Night Drop (0.7) left it too dim in some places: judge a change by all
+four missions and more than one run. Warzone's night is made from `night`, which
+did not change.
+
+**The Radio Mast's searchlight is dimmer (26 December 2026).** It holds on you for as long as the fight lasts, and at 70 the
+snow round you was flat white with nothing in it. At 22 (`compound.js`) it is still the brightest thing on the map, and the
+snow, the grass and the men in it keep their shape. When and how it finds you did not change.
 
 **The words on the picture read on anything (25 December 2026).** Every word of the HUD has a dark rim (`--shadow`,
 `index.html`), the quieter ones are a solid grey (`--dim` on `#hud`), and the bars, pips and diamonds have a thin dark
@@ -1485,7 +1511,7 @@ list in `index.html` (after `missions.js`), remove it from `COMING`, and add its
 gives `paint(x, z)` (ground: how low, how muddy, how grassy), `build(b, L, rnd)` (adds the static world to a Builder
 and sets `L.targets`, `L.spawn`, `L.posts`, `L.gates`, `L.exit`), optional `after(L, S)` (moving things),
 `objective(M)`, `intro`, `onBegin`, `onBlow`, `update`, the debrief and death lines and `par` times. Optional
-extras: `mood`, `flow` and a fourth `paint` value (running water), `reeds`, `via`, `mapNotes` ([x, z, name] labels
+extras: `mood`, `flow` and a fourth `paint` value (running water), `reeds`, `mapNotes` ([x, z, name] labels
 on the map), `marks`, `exitHold`; a target may be `instant` (done when the hold completes, with its own `verb` and
 `doneMsg`), `locked(M)` and `hidden(M)`; `MO.enemies.wave(rifles, smgs, gates)` sends an attack from gates of your
 choosing. Keep the centre line of any corridor soldiers must walk (a trench, a doorway) on a half metre and at least
@@ -1687,6 +1713,33 @@ let Control+R load the page again and Control+F open the search bar. Control+W, 
 Chromebooks, can't be stopped by a page, so with Control down in play the browser asks before it closes (`beforeunload`);
 if the player stays, every key is let go, because none of them will be heard coming up. With Control up nothing is asked,
 and in the menus every key is the browser's own again.
+The mouse is kept the same way: its thumb buttons went back a page and out of the mission, Control (crouch) with the wheel (the next
+gun) zoomed the whole page, and on a Mac's trackpad two fingers sideways can go back a page and a pinch zooms it. The wheel
+still changes guns.
+
+**Controllers (25 December 2026; test: `node _tests/controls.mjs ironveil`).** The game uses the site's shared controller
+script ([controls.md](../site/controls.md)); `I.padStart()` in `js/input.js` holds the buttons and `I.padPoll()` reads them once a
+frame. Left stick moves and its click sprints (one click, until the stick is let go or you aim; while aiming it holds your
+breath), right stick looks and its click is melee, LT aims, RT fires, A jumps, B crouches or slides, X reloads, Y changes gun,
+LB uses and plants, RB throws a grenade; on the arrows up is the map, down lies prone, left inspects and right pings; View is
+the status, Menu the pause menu, and B goes back in the menus. In a film the first press of A shows the skip button is picked, the second presses it.
+Three things to keep: the mouse is never asked for while a controller is in use (`I.lock`, and `C.lostMouse` in `js/cine.js`,
+or the browser's "press Esc" bar and the pause menu come up); picking up the mouse or keyboard gives everything back at once
+(`change`); and Settings > Aim help works for a stick too, as for a thumb (`aimHelp` in `js/player.js`), so it shows in
+Settings then. The hints, the Controls page and the map's "to close" line name the buttons of the controller in hand
+(`I.padName`); the game writes its own list, so the shared one is off. The extra help a thumb gets in `js/weapon.js` stays the
+thumb's.
+Leaving the window pauses the campaign (a controller has no mouse whose release would do it); a Warzone match goes on. The
+mouse arrow is hidden on the picture while a controller is in use. `want` in `js/input.js` is whether the game still wants the
+mouse: one that the browser hands over after the pause menu opened is given back. Warzone's away clock (`I.padAt`) counts a
+button or stick that changes, not one that stays pressed.
+
+**Press once to aim (25 December 2026; test: `tests/tapaim.js`).** A setting, off unless the player turns it on
+(`aimTap`, `s-tap` in Settings, hidden with the Keys row on touch screens). With it on, the aim key or the right mouse
+button turns aiming on and the next press turns it off, for both sets of keys. Pressing the sprint key while moving
+forward also ends the aim, except through a sniper scope, where that key steadies your breath. A pause, a death or
+leaving the page ends it too (`I.drop`, `mode`). The touch Aim button always worked this way and controllers always hold
+the trigger, so neither reads the setting. Warzone shares it. Old saves have no `aimTap` and get the default.
 
 **Where an attack comes from (25 December 2026; test: `tests/attacks.js`).** While you hold The Bridge and The Crossroads a red "Enemy
 attack" marker stands on the side the men come in on, in the view, on the compass and on the round map: only while that attack is on,

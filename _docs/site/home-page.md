@@ -103,7 +103,7 @@ in `play/` and that one person can play straight away, on a phone too (Long Hunt
 They sit on the bottom of the first screen on a computer (the wind tunnel stops above them, `--play-h`) and a
 row to swipe under the buttons on a phone or a tall screen. A click plays the game right there (`data-play` is its
 folder; `openPlay()`, the same as a typed game address), and the link is the game's page in `play/`, for search engines,
-new tabs, and when the Back Room can't be fetched. Pictures are `play/img/<slug>.jpg`, about 270 KB for the six, loaded
+new tabs, and when the Back Room can't be fetched. Pictures are `play/img/<slug>.webp`, about 160 KB for the six (the JPG is the fallback), loaded
 at low priority. To change one, swap its `<a>`: slug, folder, name and type as in `play/games.json`.
 
 **Invites** (`openInvite()` in the last script; December 2026): an invite link, the home page address and `#<room>`,
@@ -126,3 +126,6 @@ the button), and the button then opens the whole Back Room there, with its Party
 panels; this happens on phones too (`reveal(html, dir, true)`), because the phone version has no Online panel. It
 also loads the Back Room's "Tell us" feedback bar (`feedback.js`) at the top of the page straight away; its "Which
 game?" list starts with "The website, not a game" (`game: "site"`) for notes about the rest of the site.
+
+**Printing.** The last block in the page's inline `<style>` prints the home page in dark ink on white, whatever the theme. Text
+that is light because it sits on a dark button or picture has to be named there, because paper drops the background.

@@ -43,3 +43,6 @@ device has a share sheet) hands over the picture, one line with the student type
 is made in the browser. The last slide has to fit like the others, so its tick boxes sit in one row (`.cks`) and the
 picture is shorter on a small phone. A tick box
 or period change drops the old picture at once (`draw`), so Share and Save can't send what was just unticked.
+
+**Printing** keeps the cards' colours (`print-color-adjust: exact`), because their text is light and would vanish on white
+paper. The page around them prints white.

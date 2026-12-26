@@ -254,7 +254,7 @@
         P.god = true; put(150, 27, -1064, PI); P.frozen = true; drift(vec(154.6, 29.4, -1055.5), vec(153.8, 28.9, -1056.5), vec(147, 18, -1150), vec(147, 17, -1150), 7, 50); yield .5; say('c5_09'); yield 1.6; snd('bwGroan', { rate: .6, vol: .8 }); for (k = 0; k < 5; k++) { F.foam(150 + M.rnd(-14, 14), 0, -1150 + M.rnd(-14, 14), 13, 5); F.surge(150 + M.rnd(-10, 10), 0, -1150 + M.rnd(-10, 10), 3 + k * .5, 2 + k); Cam.shake(.16); yield .34; } if (SR.talking) yield function () { return !SR.talking; };
         music('fight', 2); b.rise(7); say('c5_10'); yield 1.7; drift(vec(122, 4.4, -1106), vec(120, 3.2, -1103), vec(150, 6, -1150), vec(149, 25, -1150), 4.4, 62); yield 3.5; drift(vec(196, 7, -1092), vec(188, 4, -1088), vec(149, 24, -1147), vec(149, 27, -1147), 4, 56); yield 2.5; P.place(151.2, 7.6, -1092, PI); P.frozen = true; shot(vec(149.7, 8.9, -1088.2), function () { return P1.set(149.4, 21.5, -1140); }, 62); if (b.mode !== 'stalk') yield function () { return b.mode === 'stalk' || b.mode === 'wait'; }; yield .2;
       }, 'last');
-      if (b.mode === 'rise' || b.mode === 'roar' || b.mode === 'sleep' || b.mode === 'wait') { b.lift = b.liftTo = 0; b.jit = 0; b.pitTo = 0; b.wet = 1; b.fight(); }
+      if (b.mode === 'rise' || b.mode === 'roar' || b.mode === 'sleep' || b.mode === 'wait') { b.lift = b.liftTo = 0; b.jit = 0; b.pitTo = 0; b.wet = 1; b.drop(); b.fight(); }
       put(150, 13, -1090, PI); Cam.snap(PI, .12); P.god = false; P.charge = P.chargeMax; L.calm = false; SR.Menu.checkpoint(2);
     }
     function* fight(cp) {

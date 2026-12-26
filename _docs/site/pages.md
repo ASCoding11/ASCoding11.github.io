@@ -27,6 +27,12 @@ Big Shoulders. A new public page that uses `site.css` should load `pages.css` an
 Cycle Exchange have the same grey look written into their own styles (see their entries); the Back Room and every
 game keep their own looks.
 
+**Heading levels (December 2026):** headings never skip a level, because screen readers list them as an outline. On
+Web Development Projects, Productivity, Engineering and Explore the title is `h1`, each card's name `h2` and the
+steps inside a card `h3`; Prompted's three steps are `h3` under their `h2` too. `site.css` and `pages.css` style
+`.body h2` like `.body h3` and `.step h3` like `.step h4`, since the Back Room's cards and the Marketplace still
+use the older tags. A new card or step takes the level its page already uses, never one picked for its size.
+
 **No jump when the web fonts arrive (December 2026):** `site.css` starts with stand-in fonts ("Plex Sans Fallback",
 "Inter Tight Fallback"): the device's own Arial, resized to take the same room as the web fonts, so text keeps its lines
 when the real ones load. They cover only letters and punctuation (`unicode-range`), so arrows and symbols still come from
@@ -64,3 +70,12 @@ The Marketplace doesn't have `<main>` yet.
 
 **Very narrow phones** (340 px and under, such as a folding phone's outer screen): a long web or email address inside
 `.guide` text wraps, so the page never slides sideways.
+
+**Printing.** The `@media print` block at the end of `pages.css` prints every page that loads it in dark ink on white, in both
+themes, and leaves out the top bar, buttons and pop-up messages. It is print only. Boxed, Hype Cycle Exchange and the
+`play/` pages load this file too, so they print the same way. A page with its own colours needs its own print block.
+
+**Project pictures on Web Development Projects (December 2026):** each card crops its wide picture to a tall box
+(about 630 x 700), so the picture has to be about 1,200 px wide to fill it. That is why `sizes` says 1200px even though
+the card looks half that wide. A Retina screen therefore takes the 1920 px file: Princeton's is
+`explore/princeton/preview-1920.webp` (238 KB), and `preview.jpg` (526 KB) is only the fallback and the link picture.

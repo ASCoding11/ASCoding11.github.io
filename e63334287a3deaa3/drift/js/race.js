@@ -33,7 +33,7 @@
     ace: { pace: [0.62, 0.70], brake: 8, gas: 1, vary: 0.012, err: 4500, wild: 9, spin: 0.08, slide: 0.55, late: [0.08, 0.22], nerve: 1 }
   };
   // Some circuits suit people better and some suit the rivals. Their pace is multiplied by this, settled on the grid like the rest.
-  const EVEN = { lot: { rookie: 0.93 }, dock: { rookie: 1.02 }, ring: { rookie: 1.12, ace: 0.88 }, pass: { rookie: 0.9 }, city: { rookie: 0.97 }, lake: { rookie: 0.87 } };
+  const EVEN = { lot: { rookie: 0.93, ace: 0.87 }, dock: { rookie: 1.02 }, ring: { rookie: 1.12, ace: 0.8 }, pass: { rookie: 0.9, pro: 0.9, ace: 0.86 }, city: { rookie: 0.97, pro: 0.95, ace: 0.84 }, lake: { rookie: 0.87, pro: 0.85, ace: 0.84 } };
   const PAINT = ['#2f6fd0', '#f2c230', '#2f9e62', '#e9ecef', '#8a4fc4', '#d8432f', '#26c1c9', '#ef7fb0'];
 
   /* ---------- the quick way round ----------
@@ -84,8 +84,8 @@
   }
 
   /* ---------- a driver ---------- fills in e.in from what is ahead. The same brain drives your car home after the flag. */
-  function brain(E, sp, lv, u, seed) {
-    const B = BRAIN[lv], pace = lerp(B.pace[0], B.pace[1], u) * (EVEN[E.def.id][lv] || 1);
+  function brain(E, sp, lv, u, seed, me) {
+    const B = BRAIN[lv], pace = lerp(B.pace[0], B.pace[1], u) * (!me && EVEN[E.def.id][lv] || 1);
     return { B, pace, V: speeds(E, sp, pace, B.brake), rnd: rand(seed), shift: 0, side: 0, k: 1, next: 0, miss: false, loose: false, oops: 0, out: 0, tries: 0, late: lerp(B.late[0], B.late[1], rand(seed + 9)()), mode: 0, hold: 0, dir: 0, was: -1, stuck: 0, wall: null, easy: 1 };
   }
   // the car standing still right in front of this one, if there is one
@@ -156,7 +156,7 @@
     // the player last on the grid; rivals in cars of about the same class, on no more parts than yours. The quicker
     // ones tend to start further up but not in order, or they would drive off in a line and nobody would have anyone to pass
     const own = Math.max(0, DR.CARS.findIndex((c) => c.id === o.car)), up = o.up || {}, me = r.me = add(0, true, o.name || 'You', DR.CARS[own].id, up, o.tune, DR.CARS[own].paint, 5, null);
-    me.ai = brain(E, me.c.sp, o.auto || 'rookie', 1, seed + 77); const names = DR.NAMES.slice(), paints = PAINT.slice(), pick = (a) => a.splice(Math.floor(rnd() * a.length), 1)[0];
+    me.ai = brain(E, me.c.sp, o.auto || 'rookie', 1, seed + 77, true); const names = DR.NAMES.slice(), paints = PAINT.slice(), pick = (a) => a.splice(Math.floor(rnd() * a.length), 1)[0];
     const lo = clamp(own - 2, 0, DR.CARS.length - 5), ids = [0, 1, 2, 3, 4].map((k) => DR.CARS[lo + k].id), part = { rookie: 0, pro: 0.5, ace: 1 }[lv.id];
     const rank = [0, 1, 2, 3, 4].map((k) => [k + 6 * rnd(), k]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);   // rank[k]: 0 is the quickest of the five
     for (let k = 0; k < 5; k++) { const u = {}; for (const p of DR.PARTS) u[p.id] = Math.floor((up[p.id] | 0) * part); const id = pick(ids), e = add(k + 1, false, pick(names), id, u, null, pick(paints), k, null); e.ai = brain(E, e.c.sp, lv.id, clamp(1 - rank[k] / 4 + (rnd() - 0.5) * 0.3, 0, 1), seed + 131 * (k + 1)); }

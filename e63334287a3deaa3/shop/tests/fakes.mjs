@@ -161,7 +161,7 @@ export function fakeStripe(prices) {
       if (api.down) return res(500, { error: { message: 'Stripe is down' } });
       const intent = /^\/v1\/payment_intents\/(\w+)$/.exec(u.pathname);
       if (intent && api.intents[intent[1]]) return res(200, api.intents[intent[1]]);
-      if (sess) { if (one[2]) sess.status = 'expired'; return res(200, sess.status === 'open' ? sess : Object.assign({}, sess, { url: null })); }
+      if (sess) { if (one[2]) { if (sess.status !== 'open') return res(400, { error: { message: 'Only open sessions can be expired' } }); sess.status = 'expired'; } return res(200, sess.status === 'open' ? sess : Object.assign({}, sess, { url: null })); }
       const acct = /^\/v1\/accounts\/(\w+)$/.exec(u.pathname), ch = /^\/v1\/charges\/(\w+)$/.exec(u.pathname), rev = /^\/v1\/transfers\/(\w+)\/reversals$/.exec(u.pathname);
       if (method === 'GET' && acct && api.accounts[acct[1]]) return res(200, api.accounts[acct[1]]);
       if (method === 'GET' && ch && api.charges[ch[1]]) return res(200, api.charges[ch[1]]);

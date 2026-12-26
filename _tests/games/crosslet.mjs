@@ -1,5 +1,5 @@
 // Crosslet: a mini crossword against the clock
-import { seen, fourInARow, WON, LOST, counted, notCounted, letters, mode } from './_daily.mjs';
+import { seen, fourInARow, WON, LOST, counted, notCounted, letters, mode, night, nightBreaks, ownBreaks } from './_daily.mjs';
 const across = t => t.eval(() => __cl.Z.slots.filter(s => s.dir === 'a').map(s => s.cells.map(k => __cl.Z.cells[k].ans).join('')));
 const solve = async t => { for (const w of await across(t)) await letters(t, w); };
 
@@ -16,6 +16,7 @@ export default {
   saves: ['crosslet:day'], saved: () => [...document.querySelectorAll('#grid .l')].map(e => e.textContent || '.').join(''),
 
   rules: {
+    ...night('crosslet', { at: () => [__cl.st.day, !!__cl.st.done], did: () => __cl.st.L.join(), part: async t => letters(t, (await across(t))[0]), win: async t => { for (const w of (await across(t)).slice(1)) await letters(t, w); } }),
     'a full, right grid wins, and its time counts': { spec: fourInARow('crosslet'), test: async t => {
       const w = (await across(t)).join(''), at = await t.eval(() => __clk.now); await letters(t, w[0]); await t.run(9000); await letters(t, w.slice(1, -1)); t.need(await t.eval(() => !__cl.st.done), 'it ended one letter early'); await letters(t, w.slice(-1));
       const secs = await t.eval(() => __cl.st.t), real = await t.eval(at => (__clk.now - at) / 1000, at); t.check(Math.abs(secs - real) < 1.5, `the clock says ${secs} s after ${real.toFixed(1)} s of play`);
@@ -45,6 +46,8 @@ export default {
     'everything can be reached on a phone when it is over': { size: 'phone', test: async t => { await solve(t); await t.run(4000); await t.press('.modal .x'); await t.fits('the end'); } },
   },
   breaks: [
+    ...nightBreaks('../wordplay/kit.js'),
+    ...ownBreaks('K.Daily.due(st.day, st.done, ', 'st.started', 'K.Daily.put(SLUG, '),
     { name: 'sideways the switch slips under the bar', find: 'justify-content:safe center;gap:5px', put: 'justify-content:center', size: 'sideways', test: 'on a phone on its side nothing is under the bar at the top or the Leaderboard row' },
     { name: 'the grid is not measured again', find: "new ResizeObserver(layout).observe($('gridBox'))", put: '0', size: 'phone', test: 'on a phone the grid leaves the clue and the keys free' },
     { name: 'a full grid is never looked at', find: 'if (correct()) win();', put: '', test: 'a full, right grid wins, and its time counts' },
@@ -53,7 +56,7 @@ export default {
     { name: 'Check marks nothing', find: 'else { st.chk[k] = 2; wrong++; }', put: '', test: 'one wrong letter does not win, and Check finds it' },
     { name: 'a revealed grid is a win', find: 'if (n) st.revealed = true;', put: '', test: 'Reveal finishes the grid but it is no win' },
     { name: 'the clock runs on while paused', find: '!st.done && !paused && !modalOpen', put: '!st.done && !modalOpen' },
-    { name: 'the grid in progress is not kept', find: "K.store.set(SLUG + ':day', {", put: '(() => {})({' },
+    { name: 'the grid in progress is not kept', find: 'K.Daily.put(SLUG, {', put: '(() => {})({' },
     { name: 'unlimited counts for the day', find: "if (st.mode === 'daily') {\n    const secs", put: "{ st.day = K.today(); const secs" },
   ],
 };

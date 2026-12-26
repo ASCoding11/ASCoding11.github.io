@@ -182,6 +182,8 @@ input[type=range]{width:100%;accent-color:var(--cone);height:30px;margin:0;touch
 .row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
 /* dialogs */
 .dlg{align-items:center;justify-content:center;background:rgba(14,15,19,.55);padding:calc(10px + var(--st)) 12px calc(10px + var(--sb))}
+/* the last buttons of a long sheet stay in view: the offsets are the padding of the box */
+.box>.acts{position:sticky;bottom:-22px;z-index:1;margin:6px 0 -22px;padding:12px 0 22px;background:#15171c}
 .box{width:min(560px,100%);max-height:100%;padding:24px 28px 22px;border-left:8px solid var(--cone)}
 .box h2{margin-bottom:12px}.box p{line-height:1.45}.stack{display:grid;gap:8px}.stack .gh,.stack .cta{text-align:left}
 .fld{display:block;margin-bottom:12px}.fld span{display:block;font:700 16px/1 var(--fd);margin-bottom:5px}.fld .in{display:flex;background:var(--ink3);align-items:center}.fld .in b{padding-left:12px;color:var(--dim)}.fld input{flex:1;min-width:0;border:0;background:var(--ink3);padding:11px 12px;font-size:17px;user-select:text;-webkit-user-select:text}
@@ -193,7 +195,9 @@ input[type=range]{width:100%;accent-color:var(--cone);height:30px;margin:0;touch
 .how{margin:0 0 14px;padding-left:20px;line-height:1.5}.how li{margin-bottom:5px}.keys{display:grid;grid-template-columns:auto 1fr;gap:7px 16px;margin:0 0 16px;align-items:center}.keys dt,.keys dd{margin:0}
 .chk{display:flex;gap:10px;align-items:center;min-height:40px;font-size:16px}.chk input{width:20px;height:20px;accent-color:var(--cone)}
 #load{align-items:center;justify-content:center;background:var(--ink);z-index:9}#load b{font:italic 800 40px/1 var(--fd)}
-#toast{position:absolute;left:50%;bottom:calc(24px + var(--sb));transform:translateX(-50%);z-index:12;background:var(--chalk);color:var(--ink);font-weight:700;padding:10px 18px;max-width:92vw}
+#toast{position:absolute;left:50%;bottom:calc(24px + var(--sb));transform:translateX(-50%);z-index:12;background:var(--chalk);color:var(--ink);font-weight:700;padding:10px 18px;max-width:92vw;pointer-events:none}
+/* over a sheet the message goes to the top, off the buttons */
+.dlg:not([hidden])~#toast{bottom:auto;top:calc(14px + var(--st))}
 #fade{position:absolute;inset:0;background:var(--ink);opacity:0;pointer-events:none;transition:opacity .22s;z-index:4}#fade.on{opacity:1}
 
 @media (max-width:820px),(max-height:520px){
@@ -202,7 +206,7 @@ input[type=range]{width:100%;accent-color:var(--cone);height:30px;margin:0;touch
   #med{margin-top:4px;font-size:14px}#med .bar{width:64px}#goal2{font-size:13px}
   #board{top:calc(92px + var(--st));width:150px;font-size:13px}#board li{padding:1px 6px}
   #map{width:104px;height:88px}#dash{width:150px;height:104px}#spd{font-size:38px}#gear,#angN{font-size:22px}
-  h2{font-size:29px}#resN{font-size:60px}.box{padding:16px 18px 16px}
+  h2{font-size:29px}#resN{font-size:60px}.box{padding:16px 18px 16px}.box>.acts{bottom:-16px;margin-bottom:-16px;padding-bottom:16px}
 }
 body.touch #dash{width:128px;height:88px;right:auto;left:50%;transform:translateX(-50%);bottom:calc(10px + var(--sb))}
 body.touch #tip{bottom:calc(126px + var(--sb));max-width:92vw;font-size:14px}
@@ -400,9 +404,9 @@ body.touch #rNitro{width:200px;bottom:calc(150px + var(--sb))}
     <p class="sec">Speed</p><div class="seg" id="sKmh"><button type="button" data-v="1" data-noi18n>km/h</button><button type="button" data-v="0" data-noi18n>mph</button></div>
     <p class="sec">Graphics</p><div class="seg" id="sQ"><button type="button" data-v="0">Low</button><button type="button" data-v="1">Normal</button><button type="button" data-v="2">High</button></div>
     <label class="chk tc" style="margin-top:10px"><input type="checkbox" id="sGas"> <span>Accelerate by itself on a touch screen</span></label>
-    <label class="chk" id="sUnlR" hidden><input type="checkbox" id="sUnl"> <span>Unlock everything, for testing. Your own credits and garage are kept safe.</span></label>
+    <label class="chk" id="sUnlR" style="margin-top:10px" hidden><input type="checkbox" id="sUnl"> <span>Unlock everything, for testing. Your own credits and garage are kept safe.</span></label>
     <p class="sec">Language</p><div data-lang-toggle></div>
-    <div class="row" style="margin-top:18px"><button class="cta" id="setX" type="button">Done</button><button class="gh kb" id="setK" type="button">Change keys</button><button class="gh" id="setH" type="button">How to drift</button></div>
+    <div class="row acts"><button class="cta" id="setX" type="button">Done</button><button class="gh kb" id="setK" type="button">Change keys</button><button class="gh" id="setH" type="button">How to drift</button></div>
   </div></section>
 
   <section class="scr dlg" id="how" hidden><div class="box sheet" role="dialog" aria-modal="true" aria-labelledby="howT">
@@ -417,7 +421,7 @@ body.touch #rNitro{width:200px;bottom:calc(150px + var(--sb))}
       <li><b>Show off.</b> The orange posts, a wall right behind you, or another car sliding beside you are all worth extra.</li>
     </ul>
     <dl class="keys kb"><dt><span data-kb="left right" data-kb-sep=" "></span></dt><dd>Steer</dd><dt><span data-kb="gas" data-kb-sep=" "></span></dt><dd>Gas</dd><dt><span data-kb="brake" data-kb-sep=" "></span></dt><dd>Brake and reverse</dd><dt><span data-kb="hb" data-kb-sep=" "></span></dt><dd>Handbrake</dd><dt><span data-kb="nitro" data-kb-sep=" "></span></dt><dd>Boost</dd><dt><span data-kb="reset" data-kb-short></span></dt><dd>Back on the road</dd><dt><span data-kb="cam" data-kb-short></span></dt><dd>Camera</dd><dt data-noi18n>Gamepad</dt><dd>Stick, triggers, A for the handbrake, B or X for boost</dd></dl>
-    <button class="cta" id="howX" type="button">Got it</button>
+    <div class="row acts"><button class="cta" id="howX" type="button">Got it</button></div>
   </div></section>
 
   <section class="scr" id="load" data-noi18n><b id="loadT">Slide Squad</b></section>

@@ -227,7 +227,7 @@
     'Serve a lucky customer (the golden car)': 'Atiende a un cliente de la suerte (el auto dorado)',
     'Objectives': 'Objetivos', 'Get cash': 'Conseguir dinero', 'Double your income': 'Duplica tus ingresos', 'Combo': 'Combo', 'LUCKY': 'SUERTE',
     'Costs {m}': 'Cuesta {m}', 'step on its pad': 'pisa su placa', 'empty the register': 'vacía la caja', 'First: {p}, {m}': 'Primero: {p}, {m}',
-    'Next: {p}, {m}': 'Siguiente: {p}, {m}', 'Next: {p}, {m}, at reputation level {n}': 'Siguiente: {p}, {m}, con nivel de reputación {n}',
+    'Next: {p}, {m}': 'Siguiente: {p}, {m}', 'Ready to buy: {p}, {m}': 'Ya puedes comprar: {p}, {m}', 'Next: {p}, {m}, at reputation level {n}': 'Siguiente: {p}, {m}, con nivel de reputación {n}',
     'You can pay for the {c} now. Win it first: you keep it in every company.': 'Ya puedes pagar la {c}. Gánala primero: la conservas en todas tus empresas.', 'The {c} is only minutes away. Win it first: you keep it in every company.': 'Te faltan pocos minutos para la {c}. Gánala primero: la conservas en todas tus empresas.',
     'You can pay for this now: {p}. Do that first: in the next company it costs half.': 'Ya puedes pagar esto: {p}. Hazlo primero: en la próxima empresa cuesta la mitad.', 'Only minutes away: {p}. Do that first: in the next company it costs half.': 'Te faltan pocos minutos: {p}. Hazlo primero: en la próxima empresa cuesta la mitad.',
     'Win the {c}?': '¿Ganar la {c}?', 'Win it': 'Ganarla', 'Copper Cup': 'Copa de Cobre', 'Silver Cup': 'Copa de Plata', 'Gold Cup': 'Copa de Oro', 'Emerald Cup': 'Copa Esmeralda', 'Ruby Cup': 'Copa Rubí', 'Sapphire Cup': 'Copa Zafiro',

@@ -85,8 +85,18 @@ LS.COARSE = matchMedia('(pointer: coarse)').matches; LS.CALM = matchMedia('(pref
 const KEY = 'longspur:v1';
 LS.fresh = () => ({ v: 1, cash: 12, hp: 100, at: null, horse: null, hour: LS.TUNING.day.start, days: 0, story: 0, done: {}, guns: { revolver: 1 }, ammo: { revolver: 36, rifle: 0, shot: 0 }, bag: { tonic: 1, feed: 2, meat: 0, pelt: 0 }, best: {}, took: {}, told: {},
   set: { sens: 1, inv: 0, gfx: 'auto', vol: 0.8, music: 0.6, shake: 1, hud: 1, hold: 1 } });
+// A part of a damaged save that isn't what it should be goes back to a new player's; the rest is kept
+const num = Number.isFinite, obj = (o) => !!o && typeof o === 'object' && !Array.isArray(o);
+function mend(o) {
+  const f = LS.fresh(), S = Object.assign(LS.fresh(), o);
+  for (const k of ['cash', 'hp', 'hour', 'days', 'story']) if (!num(S[k])) S[k] = f[k];
+  for (const k of ['guns', 'ammo', 'bag', 'best', 'took', 'told', 'done', 'set']) { S[k] = f[k]; if (obj(o[k])) for (const j in o[k]) if (k === 'set' && j === 'gfx' ? typeof o[k][j] === 'string' : num(o[k][j])) S[k][j] = o[k][j]; }
+  if (!obj(S.at) || ![S.at.x, S.at.z, S.at.a].every(num)) S.at = null;
+  if (!obj(S.horse)) S.horse = null; else { if (typeof S.horse.coat !== 'string') S.horse.coat = 'bay'; if (!num(S.horse.x) || !num(S.horse.z)) { delete S.horse.x; delete S.horse.z; } }
+  return S;
+}
 LS.load = function () {
-  let S = LS.fresh(); try { const o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && o.v === 1) { const f = LS.fresh(); S = Object.assign(f, o); for (const k of ['guns', 'ammo', 'bag', 'best', 'took', 'told', 'done', 'set']) S[k] = Object.assign(LS.fresh()[k], o[k]); } } catch (e) {}
+  let S = LS.fresh(); try { const o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && o.v === 1) S = mend(o); } catch (e) {}
   LS.save = S; return S;
 };
 LS.store = function () { try { localStorage.setItem(KEY, JSON.stringify(LS.save)); } catch (e) {} };

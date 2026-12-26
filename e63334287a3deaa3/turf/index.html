@@ -1450,7 +1450,8 @@ function setMuted(m){muted=m;store.set('muted',m);if(master)master.gain.value=m?
 // =====================================================================
 //  What you've done, and what it earns
 // =====================================================================
-const ST=Object.assign({cells:0,kos:0,rounds:0,wins:0,tw:0,best:0,big:0,cover:0,secs:0},store.get('stats',{}));
+const ST0={cells:0,kos:0,rounds:0,wins:0,tw:0,best:0,big:0,cover:0,secs:0},ST=Object.assign({},ST0,store.get('stats',{}));
+for(const k in ST0)if(typeof ST[k]!=='number'||!(ST[k]>=0))ST[k]=0;     // a number that can't be read starts again, the rest stays
 const saveST=()=>store.set('stats',ST);
 // Total land is counted in "hoops": 1 is the whole Hoop arena claimed once, spread over as many rounds as it takes.
 const HOOP=P.maskOf('round').total,hoops=()=>ST.cells/HOOP;
@@ -1481,7 +1482,7 @@ function decLook(s){const m=/^(\d{1,2})\.(\d)\.(\d{1,2})$/.exec(String(s||''));r
    arrives through onEvent(), offline and online alike, so effects, sounds and scores have one path. */
 let V=null,S=null,mode='menu',state='menu',paused=false,online=false;
 let me=null,run=null,cam={x:0,y:0,z:1,zv:0,ox:0,oy:0,vx:0,vy:0,k:0,kv:0,who:null},clock=0,setup={mode:store.get('mode','endless'),shape:store.get('shape','round'),level:store.get('level',1)};
-if(!P.SHAPES[setup.shape])setup.shape='round';if(!['endless','match','team'].includes(setup.mode))setup.mode='endless';
+if(!P.SHAPES[setup.shape])setup.shape='round';if(!['endless','match','team'].includes(setup.mode))setup.mode='endless';if(![0,1,2].includes(setup.level))setup.level=1;
 const LEVELS=[.08,.36,.72],BOTS=11,PACE=1;     // PACE: the fastest pace (PACES in the core) this page knows
 const BOT_NAMES=['Button','Bobbin','Tilly','Mr Thimble','Velcro','Patches','Fuzz','Needles','Corduroy','Denim','Pom Pom','Tweed','Zipper','Yarnold','Scraps','Flannel','Muffin','Tassel','Quilty','Lint','Sir Snips','Doily','Gingham','Hemma','Loopy','Tangle','Muslin','Biscuit','Pocket','Wooly'];
 let landCol=new Uint8Array(64);

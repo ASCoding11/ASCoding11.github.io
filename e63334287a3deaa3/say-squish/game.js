@@ -291,6 +291,10 @@
     else if (k === 'orders') { if (!SQ.told(S)) { t = 'Wait for the order'; sc = 0; } else { var ok = SQ.obeyed(S, p); sc = ok ? 1 : 0.15; cls = ok ? 'ok' : 'bad'; t = S.order === 'jump' ? (S.t < 0.55 ? 'NOW!' : 'Jump just before the flash') : ok ? 'Yes! Like that' : 'Not yet!'; if (S.order === 'jump' && !ok) sc = 0; } }
     else if (k === 'cake') { var v = SQ.slot(S, me), safe = v >> 1; sc = safe / 3; if (V.woke) { t = SQ.froze(p) ? 'Not a muscle…' : 'FREEZE!'; cls = SQ.froze(p) ? 'ok' : 'bad'; } else t = v & 1 ? 'Now to a basket!' : safe > 2 ? 'Basket full. Stand very still' : !SQ.cakeLeft(S) ? 'All gone. Hop into a thief!' : safe ? safe + (safe > 1 ? ' slices' : ' slice') + ' safe. More!' : 'Grab a slice!'; }
     else if (k === 'stools') { var free = S.props.some(function (b, j) { return !SQ.above(S, j) && !S.ps.some(function (q) { return q.sat && Math.hypot(q.x - b.x, q.z - b.z) < 0.5; }); }); sc = p.sat ? 1 : 0; cls = p.sat || p.duck ? 'ok' : 'bad'; t = p.duck ? 'Up you go!' : p.sat ? p.cd > 0.25 ? 'Seated! Get your breath back' : 'Seated! Hop to dodge them' : free ? 'Quick, sit down!' : S.props.every(function (b, j) { return !SQ.above(S, j); }) ? 'All taken. Hop in and steal one!' : 'Watch for the shadows'; }
+    else if (k === 'wedding') {
+      h = SQ.team(S, me); var ld = leader(S), inn = r.see >= SQ.WED.face; sc = !inn ? 0.1 : ld === h ? 1 : 0.5; cls = !inn ? 'gone' : ld === h ? 'ok' : 'bad';
+      t = S.ph === 'ready' ? 'You are a ' + (h ? 'Flower Hat' : 'Top Hat') + '. Get your lot in!' : !inn ? (r.out > 0.5 ? 'Get in the photo!' : 'You\'re hidden! Move!') : (h ? 'Flower Hats' : 'Top Hats') + (ld === h ? ' are winning. Stay in!' : ' are losing. Shove one out!');
+    }
     else if (k === 'ball') { h = SQ.team(S, me); var there = SQ.home(S, p), dirty = SQ.spoilt(S) === h; sc = there && !dirty ? 1 : there ? 0.3 : 0.1; cls = !there ? 'gone' : dirty ? 'bad' : 'ok'; t = S.ph === 'ready' ? 'You are ' + (h ? 'Stripes. The right towel is yours' : 'Dots. The left towel is yours') : !there ? 'Get back to the ' + (h ? 'right' : 'left') + ' towel!' : dirty ? 'Ball on your towel! Boot it!' : 'Clean towel. Stay on it!'; }
     else if (k === 'seesaw') {
       sc = r.see; if (r.out > 0.6) { t = p.x * S.props[0].x < 0 ? 'You\'re down low! Run to the high end' : 'Not high enough yet'; cls = 'gone'; }
@@ -318,6 +322,9 @@
     put($('meTxt'), t); $('me').className = cls; $('meBar').style.width = Math.round(sc * 100) + '%'; var arm = k === 'pie' && SQ.slot(S, me) & 1 ? 'THROW' : k === 'ball' && !(S.props[0].down > 0) && Math.hypot(S.props[0].x - p.x, S.props[0].z - p.z) < 1.5 ? 'BOOT' : 'HOP'; if ($('hop').textContent !== arm) { $('hop').textContent = arm; $('hop').classList.toggle('throw', arm === 'THROW'); } $('hop').classList.toggle('wait', p.cd > 0 && !p.air || p.down > 0 || p.off > 0);
   }
   function tag(x, y, t, col) { c.font = '400 ' + Math.round(clamp(view.U * 0.2, 13, 19)) + 'px "Titan One",sans-serif'; c.textAlign = 'center'; c.lineJoin = 'round'; c.lineWidth = 5; c.strokeStyle = C.ink; c.strokeText(t, x, y); c.fillStyle = col || C.paper; c.fillText(t, x, y); }
+  // Which wedding family is ahead right now (-1: neither). Worked out a few times a second, so the badge doesn't flicker.
+  var ahead = {};
+  function leader(S) { var k = S.ph + S.shot + '|' + Math.floor(S.t * 7); if (k !== ahead.k || S !== ahead.S) ahead = { k: k, S: S, v: SQ.won(SQ.turnout(S, SQ.judge(S.ps, S.frame, S.props))) }; return ahead.v; }
   function draw(dt) {
     var U = view.U, i, play = V.kind !== 'crowd', S = play ? M && M.S : null, f = S ? S.frame : null, want = f && (V.kind === 'class' || V.kind === 'selfie') ? f.x : 0; view.x += (want - view.x) * Math.min(1, dt * 7); shake = Math.max(0, shake - dt * 4); if (S && S.kind === 'pile') { view.zoom += (Math.min(1, 3.9 / (f.h + 0.4)) - view.zoom) * Math.min(1, dt * 5); U = view.U = view.U0 * view.zoom; } else if (view.zoom !== 1) { view.zoom = 1; if (play) U = view.U = view.U0; } var sx = calm ? 0 : Math.sin(now * 61) * shake * shake * 5;
     c.setTransform(view.dpr, 0, 0, view.dpr, 0, 0); c.fillStyle = C.wall; c.fillRect(0, 0, view.W, view.y - U * 1.4); c.fillStyle = V.set === 'ice' ? '#eaf8fd' : V.set === 'moon' ? '#d8d5e2' : C.floorL; c.fillRect(0, view.y - U * 1.4, view.W, view.H);
@@ -350,7 +357,7 @@
     if (f && S.ph !== 'over') {
       var x0 = m.X(f.x - f.w / 2), x1 = m.X(f.x + f.w / 2), y0 = m.Y(f.y + f.h / 2), y1 = m.Y(f.y - f.h / 2), late = S.ph !== 'go' ? 0 : S.kind === 'cake' ? (V.woke ? 1 : 0) : clamp((3.2 - S.t) / 2, 0, 1), b = Math.min(26, (x1 - x0) * 0.2); c.fillStyle = 'rgba(43,33,64,' + (0.26 + 0.3 * late) + ')'; c.beginPath(); c.rect(0, 0, view.W, view.H); c.rect(x0, y1, x1 - x0, y0 - y1); c.fill('evenodd');
       c.lineCap = c.lineJoin = 'round'; for (i = 0; i < 2; i++) { c.lineWidth = i ? 5 : 10; c.strokeStyle = i ? '#fff' : C.ink; c.beginPath(); [[x0, y0, 1, 1], [x1, y0, -1, 1], [x1, y1, -1, -1], [x0, y1, 1, -1]].forEach(function (k) { c.moveTo(k[0] + k[2] * b, k[1]); c.lineTo(k[0], k[1]); c.lineTo(k[0], k[1] + k[3] * b); }); c.stroke(); }
-    }
+    if (S.kind === 'wedding') { var cr = Math.max(13, (m.X(1) - m.X(0)) * 0.27); SQDraw.crest(c, (x0 + x1) / 2, y0 - cr * 0.95, cr, leader(S)); } }
   }
   /* On the see-saw a person's own y counts from the plank. For drawing, everybody is lifted onto it; what comes back puts them down again. */
   function lift(S) {
