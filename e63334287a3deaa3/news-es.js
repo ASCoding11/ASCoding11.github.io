@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Golf Tour: a cleaner upgrade shop": "Golf Tour: una tienda de mejoras más clara",
+    "Golf Tour": "Golf Tour",
+    "The upgrade shop shows only what you can get right now, with the XP you earn by playing.": "La tienda de mejoras muestra solo lo que puedes conseguir ahora, con la XP que ganas jugando.",
     "Marketplace: see it before you buy it": "Marketplace: míralo antes de comprarlo",
     "Marketplace": "Marketplace",
     "Every new Marketplace listing now needs at least one photo.": "Cada anuncio nuevo del Marketplace ahora necesita al menos una foto.",
