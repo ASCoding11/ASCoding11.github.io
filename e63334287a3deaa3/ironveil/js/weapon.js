@@ -50,10 +50,11 @@
   let askT = 0, owe = false, fade = 0;      // fade: 1 to 0 while the hands and the gun ease back from a reload (or the bolt) left off, from where they were (LP)
   const FADE = 0.14, LP = { r: 0, p: 0, y: 0, d: 0, x: 0, z: 0, g: 0, rg: 0, mrx: 0, lift: 0, back: 0, out: false, hv: new THREE.Vector3() };
   W.asked = '';
-  /* Fire, by thumb or by mouse (not in Warzone). Nobody can feel when the gun is ready, so a press is kept for TAP seconds: it still fires if it
+  /* Fire, by thumb or by mouse. Nobody can feel when the gun is ready, so a press is kept for TAP seconds: it still fires if it
      came between two rounds of the rifle, while the gun comes up from a run, or went down and up again within one slow frame (all three were
      simply lost). W.shooting: Fire is wanted or was used a moment ago, so the player stops running for it (player.js) and goes on afterwards
-     (sooner with a mouse: whoever holds Shift means it). */
+     (sooner with a mouse: whoever holds Shift means it). In Warzone too since 26 December 2026, on a computer: no gun fires any faster
+     for it, and a press kept as its menu opens or the match ends is dropped. By thumb Warzone is still as it was. */
   const TAP = 0.3; let tap = 0;
   // recentring: the pitch the burst began at and how much of its climb is still to come back (radians); and the barrel's
   // heat for its smoke (0-1) with the time to the next wisp
@@ -336,7 +337,9 @@
   W.update = (dt) => {
     const P = MO.player, I = MO.input, A = MO.audio;
     cool -= dt; heat = Math.max(0, heat - dt * 1.6); dryT -= dt; noneT -= dt; meleeT = Math.max(0, meleeT - dt); meleeCool -= dt; W.inspT = Math.max(0, W.inspT - dt); sinceShot += dt;
-    const solo = !MO.mp, thumb = MO.touch && solo; tap = !solo || !P.alive ? 0 : I.fireP ? TAP : Math.max(0, tap - dt); W.shooting = solo && P.alive && (I.fire || tap > 0 || sinceShot < (thumb ? 0.45 : 0.2));
+    const solo = !MO.mp, kept = solo || !MO.touch; tap = !kept || !P.alive || !solo && (MO.mp.menu || MO.mp.state !== 'match') ? 0 : I.fireP ? TAP : Math.max(0, tap - dt);
+    const able = solo || !W.reloading && !(W.stowK > 0.02);      // (Warzone: a button still down stops no run while no round can come from it: in a reload, empty, a grenade in hand, or the M1's one round gone. A new click on an empty gun does: it reloads)
+    W.shooting = kept && P.alive && (able && (I.fire && (solo || G.auto && S.ammo > 0) || tap > 0) || sinceShot < (MO.touch ? 0.45 : 0.2));
     const thr = solo && MO.actions.throwT >= 0;
     if (solo) {
       const k = I.meleeP ? 'f' : I.nadeP ? 'g' : I.reloadP ? 'r' : '';
@@ -349,7 +352,7 @@
       if (owe && meleeT <= 0) { owe = false; cyc = 0; cycOpen = S.ammo === 0; cycS1 = cycS2 = cycShell = false; }
       if (!solo) { if (I.reloadP) W.startReload(); }
       else if (W.asked === 'r' && (W.reloading || swT <= 0 && meleeT <= 0 && cyc < 0 && !thr)) { W.asked = ''; W.startReload(); }
-      if (G.bolt && rl && (I.fire && !wasFire || solo && I.fireP) && S.ammo > 0) rl.stop = true;       // firing ends a round-by-round reload with what is in
+      if (G.bolt && rl && (I.fire && !wasFire || kept && I.fireP) && S.ammo > 0) rl.stop = true;       // firing ends a round-by-round reload with what is in
       if (!solo) { if (I.meleeP && meleeCool <= 0 && !W.reloading && swT <= 0 && cyc < 0) melee(); }
       else if (W.asked === 'f' && meleeCool <= 0 && swT <= 0 && !thr && (bolted() || !cycShell)) { W.asked = '';
         if (!bolted()) { owe = true; cyc = -1; fade = 1; } else W.leave();
