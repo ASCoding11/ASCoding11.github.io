@@ -26,7 +26,8 @@ Stripe account), `marketReports/{listing}_{uid}` and `marketMeta/board` (see Lim
 creating.
 
 **Money:** sellers are paid through Stripe Connect (Express accounts, set up from the page's "Set up payouts"
-button; a seller must finish it before they can accept or counter). The payment is a destination charge, so Stripe
+button; a seller must finish it before they can accept or counter). The accounts are made for the United States only
+(`country: 'US'` in `payouts`), and the payout box says so. The payment is a destination charge, so Stripe
 passes it straight to the seller and the site never holds it. Out of the seller's payout come the site's cut and
 Stripe's card fee (2.9% + 30¢, which Stripe otherwise bills to the site).
 

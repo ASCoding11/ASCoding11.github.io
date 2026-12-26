@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.112', title: 'Marketplace: sellers see that payouts need a US bank', kind: 'fix',
+     tags: ['Marketplace'], items: [
+      'Setting up payouts now says up front that sellers have to be in the United States.']},
     {date: '2026-12-25', version: '2.233.111', title: 'The Marketplace is in Spanish too', kind: 'fix',
      tags: ['Marketplace'], items: [
       'Listings, offers, paying, My deals and every message now follow your language. So does Stripe\'s payment page.',

@@ -152,6 +152,9 @@ from which side (`fromWhere` in mp.js, from the shooter's last known place). Aft
 (the room's own Start, straight from the scores). Tests: `versus-record.js`, `versus-scope.js` and `versus-ease.js`
 (the small things round a match), beside the other `versus-*.js` in `ironveil/tests/`. Your own side wears pale blue
 bands (`mark()` here; Frontline's squad has its own).
+On a computer (1000 px wide or more) a name in the room, in the Tab table and on the last screen is never cut for the
+rank beside it: the boxes are wider there, and a rank that still doesn't fit is left out whole, never as "Private
+First C..." (its badge stays). Test: `versus-names.js`.
 
 **Strongpoints (December 2026; `ironveil/js/hold.js`, numbers in `MO.TUNE.hold`):** the second kind of match, on the
 same two maps; the host picks it in the room (`#mp-mode`, remembered in `localStorage` `ironveil:mpmode`), and Team
@@ -159,6 +162,10 @@ Deathmatch stays the first choice. Three places, A, B and C (`SPOTS`): stand in 
 in it and it becomes yours, and every place held is worth a point every few seconds. First to 180, or the most after
 nine minutes; kills count in the table only. The judge's page keeps the places and writes them on its own entry
 (`players/<uid>.pl` = `[[owner, how far], ...]`, `plc` its time), and the next judge goes on from there.
+
+Their letters over the map are the game's own marks (`js/hud.js`, `H.update`). On a computer, when two places line up
+the farther letter moves up over the nearer one (down, if the compass is in the way) instead of being printed on it;
+the nearest never moves. Phones and Frontline's own marks are as they were. Test: `versus-marks.js`.
 
 **Older pages:** such a round stands at `rooms/mo-<code>/round/hold/<map>` with `md: 'hold'`, and the host's entry
 says `mp: '<map>+hold'`, a map an older page doesn't know, so it tells its player to reload; new pages say `hv: 1`,

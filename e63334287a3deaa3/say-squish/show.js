@@ -47,7 +47,7 @@
     ROLL = ['class', 'hide', 'selfie', 'cake', 'stools', 'pile', 'ball', 'scarf'];
   function twist(k, rand) { var l = (SLIDE.indexOf(k) >= 0 ? ['ice', 'moon'] : []).concat(WINDY.indexOf(k) >= 0 ? ['wind'] : [], DARK.indexOf(k) >= 0 ? ['dark'] : [], ROLL.indexOf(k) >= 0 ? ['sea', 'sea'] : [], ['']); return l[Math.floor(rand() * l.length)]; }
   function shuffle(l, rand) { for (var i = l.length - 1, k, a; i > 0; i--) { k = Math.floor(rand() * (i + 1)); a = l[i]; l[i] = l[k]; l[k] = a; } return l; }
-  function plan(seed, rounds, had) {
+  function plan(seed, rounds, had, only) {
     var rand = SQ.rng((seed >>> 0) + 11), l = shuffle(SQ.NAMES.slice(), rand), out, last; had = had || [];
     // what you haven't had yet comes first, and the ones that play differently before the rest: with 16 kinds and 5 rounds a show, two shows leave six over
     l = l.map(function (k, i) { var at = had.lastIndexOf(k); return [at < 0 && FAR.indexOf(k) >= 0 ? -2 : at, i, k]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (q) { return q[2]; });
@@ -55,10 +55,12 @@
     else if (had.length && rounds > 1 && had.indexOf(l[rounds - 1]) < 0) l = shuffle(l.slice(0, rounds), rand).concat(l.slice(rounds));
     // a later show always gets its gale, so it needs a round that suits the wind
     var calm = function (k) { return WINDY.indexOf(k) < 0; }; if (had.length && rounds > 2 && rounds < l.length && l.slice(0, rounds).every(calm)) { var j = rounds; while (calm(l[j])) j++; l.splice(rounds - 1, 0, l.splice(j, 1)[0]); }
-    out = l.slice(0, rounds).map(function (k, i) { return { kind: k, tw: '', dbl: false, shots: !had.length && !i && rounds > 1 ? 3 : LONG[k] }; }); if (rounds <= 1) return out;
+    // rounds the host picked are played in the host's order, at full length
+    only = only && only.length ? only : null; if (only) { l = only.slice(); rounds = l.length; }
+    out = l.slice(0, rounds).map(function (k, i) { return { kind: k, tw: '', dbl: false, shots: !only && !had.length && !i && rounds > 1 ? 3 : LONG[k] }; }); if (rounds <= 1) return out;
     while (out.length < rounds) out.push({ kind: SLIDE[Math.floor(rand() * 3)], tw: ['ice', 'moon', 'wind', 'sea'][Math.floor(rand() * 4)], dbl: false, shots: 4 });
     // and it needs it in the middle: if it's first or last, it changes places with the one next to it
-    var n = out.length, windy = function (p) { return !p.tw && WINDY.indexOf(p.kind) >= 0; }; if (had.length && n > 2 && !out.slice(1, -1).some(windy)) { if (windy(out[n - 1])) out.splice(n - 2, 2, out[n - 1], out[n - 2]); else if (windy(out[0])) out.splice(0, 2, out[1], out[0]); }
+    var n = out.length, windy = function (p) { return !p.tw && WINDY.indexOf(p.kind) >= 0; }; if (!only && had.length && n > 2 && !out.slice(1, -1).some(windy)) { if (windy(out[n - 1])) out.splice(n - 2, 2, out[n - 1], out[n - 2]); else if (windy(out[0])) out.splice(0, 2, out[1], out[0]); }
     last = out[out.length - 1]; last.dbl = true; if (!last.tw) last.tw = twist(last.kind, rand);
     var mid = had.length ? out.slice(1, -1).filter(windy) : []; if (mid.length) mid[Math.floor(rand() * mid.length)].tw = 'wind';
     // and the lights go out in one of the others, unless that's the ending
@@ -69,7 +71,7 @@
   }
   function tally() { return { hops: 0, flats: 0, got: 0, falls: 0, best: 0, none: 0, star: 0, off: 0 }; }
   function make(o) {
-    var M = { id: o.id || (o.seed >>> 0), seed: o.seed >>> 0, plan: o.plan || plan(o.seed, o.rounds || 3, o.had), at: 0, ph: 'intro', t: INTRO, seats: o.seats.map(function (q) { return { uid: q.uid || '', name: q.name, look: q.look, bot: !!q.bot }; }), skill: o.skill == null ? 0.5 : o.skill, S: null, pics: [], aw: null, ev: [] };
+    var M = { id: o.id || (o.seed >>> 0), seed: o.seed >>> 0, plan: o.plan || plan(o.seed, o.rounds || 3, o.had, o.only), at: 0, ph: 'intro', t: INTRO, seats: o.seats.map(function (q) { return { uid: q.uid || '', name: q.name, look: q.look, bot: !!q.bot }; }), skill: o.skill == null ? 0.5 : o.skill, S: null, pics: [], aw: null, ev: [] };
     M.sums = M.seats.map(function () { return 0; }); M.st = M.seats.map(tally); return M;
   }
   function skills(M) { return M.seats.map(function (q, i) { return q.bot ? Math.max(0, Math.min(1, M.skill + (i % 3 - 1) * 0.12)) : null; }); }
