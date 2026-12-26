@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-26', version: '2.240.2', title: 'Home page: Play games goes straight to the games', kind: 'fix',
+     tags: ['Home page'], items: [
+      'The Play games button at the top of the home page now opens every game right there, with the game search and the game types on screen.']},
     {date: '2026-12-26', version: '2.240.1', title: 'Battle Royale: bots think before they shoot', kind: 'fix',
      tags: ['Battle Royale'], items: [
       'In Solo and Zone Wars, bots now go by what they see and hear, so you can creep up behind one while aiming.',

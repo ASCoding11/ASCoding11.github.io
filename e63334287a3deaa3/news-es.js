@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Home page: Play games goes straight to the games": "Página de inicio: Play games lleva directo a los juegos",
+    "Home page": "Página de inicio",
+    "The Play games button at the top of the home page now opens every game right there, with the game search and the game types on screen.": "El botón Play games de arriba en la página de inicio ahora abre todos los juegos ahí mismo, con el buscador y los tipos de juego en pantalla.",
     "Battle Royale: bots think before they shoot": "Battle Royale: los bots piensan antes de disparar",
     "In Solo and Zone Wars, bots now go by what they see and hear, so you can creep up behind one while aiming.": "En Solo y Zone Wars, los bots ahora se guían por lo que ven y oyen, así que puedes acercarte por detrás en silencio mientras apuntas.",
     "Break away from a fight and a bot will come looking where it last saw you.": "Si te escapas de un combate, el bot irá a buscarte donde te vio por última vez.",
