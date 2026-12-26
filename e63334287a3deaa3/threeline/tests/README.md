@@ -2,6 +2,8 @@
 
 Serve the repo's root (`python3 -m http.server 8000`), then from this folder's parent:
 
+`node _tests/run.mjs threeline` does **not** run these files, only the short list in `_tests/games/threeline.mjs`. Before merging a change to how anyone moves or fights, run these as well.
+
 - `node tests/sim.js dez 6`: six minutes of swinging with no picture; prints speed, height, how long an arc lasts, how often a line finds nothing.
 - `node tests/play.js "q=low&ch=2" /tmp/a 960 540 tests/story.js`: plays chapter `CH` from save point `CP` to the end. `FLY=1` really swings between places (it is lifted there after 40 s without getting there, and prints how often); without it, it jumps to each place. `SHOTS=1` saves pictures, `ES=1` plays in Spanish. It ends with the lines that have no Spanish and the sounds that were asked for and don't exist.
 - `node tests/page.js [picture folder or -] [parts]`: the real page with its own clock, by real touches, about a minute. What a phone does to a game that is being played: leaving the app, a call, losing the graphics, the notch, missing buttons, a fault. Prints BAD for each thing that is wrong.
