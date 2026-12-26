@@ -20,7 +20,7 @@ Mark each line when it is merged.
    Smash Dudes (done, #2018), Lokop (done, #2020), WWII: Frontline (done, #2025), WWII: Ironwing, WWII Frontline: Warzone (done, #2026).
 3. **Sports and duels:** Boostball, Rimshot, Glidepuck and Tank Duel (studied, left as they are: see below), Sandspike (done, #2028), Sumo Duel, Blitzline (studied, left as it is: see below), Fastbreak (done, #2027),
    Pitchside and Golf Tour (studied, left as they are: see below).
-4. **Racing:** Slipstream, Rumble Karts, Slide Squad and Full Paddock (studied, left as they are: see below).
+4. **Racing:** Rumble Karts, Slipstream, Slide Squad and Full Paddock (studied, left as they are: see below).
 5. **Party, arena, cards and words:** Props vs Hunters, Tumble Trials, Chromaflage, Slither Snake, Patch Attack, Road
    Rascals, Curb Club, Showdown, Puffer Party, Deepword.
 6. **Enemies, guards and monsters:** Agent 00X, Longspur, Wet Paint, Dark Splash, Backrooms Escape, Stringwatch, Long
@@ -106,6 +106,12 @@ turning in on a car beside them, about 5.5 times in a 3-lap race on Relaxed and 
 0.1 on Expert. Leaving the other car its width cut that by over 90%, but the field then took 87 s to pass a parked car on
 Porto Selvo (34 s now; the race check fails) and hard hits rose in the V8 and single-seater fields. Not built. Ramming
 without ever lifting won a scripted player 14 of 16 on Club, as contact has no penalty: a rules choice for an owner.
+
+Slipstream (26 December 2026): bots see a slow or stopped car too late (they brake for it inside 18 m; stopping from top
+speed takes about 92 m), so on Normal the player is hit from behind about once a race. Two tries at braking sooner cut
+staged crashes but slowed Normal laps by 3.9 s, then 1.2 s (0.3 s was allowed). Not built. Bots never defend, so always
+diving inside gains about five places on Normal: a fair move, and defending would make Easy harder. How well they overtake
+wasn't settled. PR #1343 edits the same bot loop.
 
 **Not on the list:** the puzzles, daily games, runners and obbies, the tycoon games and the study tools have nobody to play against (in many
 of them "bot" is a test that checks the levels can be finished), Tower Defense's enemies follow a road on purpose, and
