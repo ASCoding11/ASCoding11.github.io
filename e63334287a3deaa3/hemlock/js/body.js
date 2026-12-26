@@ -400,7 +400,7 @@
     }
     }
     // (behind the photo-real neck, whose foot is ragged, a plain one a little inside it)
-    else b.tube(NECK.map((s, i) => [[0, s[0] - 0.015, s[3] - 0.026], [s[1] * L.neck * 0.76, 0, 0], [0, 0, s[2] * L.neck * 0.8], SKIN, [[[CHEST, 1]], [[CHEST, 0.7], [HEAD, 0.3]], [[CHEST, 0.25], [HEAD, 0.75]], [[HEAD, 1]]][i], false, 0.85]), q ? 10 : 6, 2);
+    else b.tube(NECK.map((s, i) => [[0, s[0] - 0.015, s[3] - 0.022], [s[1] * L.neck * 0.8, 0, 0], [0, 0, s[2] * L.neck * 0.91], SKIN, [[[CHEST, 1]], [[CHEST, 0.7], [HEAD, 0.3]], [[CHEST, 0.25], [HEAD, 0.75]], [[HEAD, 1]]][i], false, 0.85]), q ? 10 : 6, 2);
     // ---- the tunic's skirt, flaring over the hips, with a darker border
     const hem = [];
     // (wide enough for the thighs as well as the hips: on a slim build with strong legs they would show through its sides)
