@@ -311,7 +311,7 @@ textarea.mk-in{min-height:120px;resize:vertical}
   }
   function payoutBox(s) {
     if (!s || s.ready) return '';
-    return '<div class="box hi"><h3>' + (s.started ? 'Finish setting up payouts' : 'Set up payouts') + '</h3><p>Before you can agree a price, tell Stripe where to send your money (a bank account or debit card). It takes a few minutes, and this site never sees those details.</p>' +
+    return '<div class="box hi"><h3>' + (s.started ? 'Finish setting up payouts' : 'Set up payouts') + '</h3><p>Before you can agree a price, tell Stripe where to send your money (a US bank account or debit card, since sellers have to be in the United States). It takes a few minutes, and this site never sees those details.</p>' +
       '<div class="row"><button class="btn primary" type="button" data-act="payouts">' + (s.started ? 'Continue with Stripe' : 'Set up payouts') + '</button></div></div>';
   }
   function drawItem() {
