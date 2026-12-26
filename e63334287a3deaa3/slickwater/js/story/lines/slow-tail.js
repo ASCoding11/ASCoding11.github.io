@@ -359,6 +359,8 @@ stroud radio: Please be advised, Unit nine, that I am taking a moment.
   > Se le informa, unidad nueve, que voy a tomarme un momento.
 
 == end story
+! Fenn is with them now. She has Bastion's big radio, so they can listen in.
+  > Fenn ya está con ellos. Tiene la radio grande de Bastion, así que pueden escuchar todo.
 jonah: Three breakfasts?
   > ¿Tres desayunos?
 fenn: I don't go out much.

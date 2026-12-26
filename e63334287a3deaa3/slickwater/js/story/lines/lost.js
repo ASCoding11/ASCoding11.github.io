@@ -164,6 +164,8 @@ fenn phone: Then hurry. One building, Third Avenue at 24th. Ask for Marisol. She
 fenn phone: One of them is asking her for a box. She said, "Which box?" He said, "The box." This is wonderful.
   > Uno le está pidiendo una caja. Ella dijo «¿cuál caja?». Él dijo «la caja». Esto es una maravilla.
 == end story
+! The letters are home. The families have until six tonight to say no, in person, and they all go.
+  > Las cartas llegaron. Las familias tienen hasta las seis para decir que no, en persona, y van todas.
 marisol: Whatever you're selling, we've got one, and it's broken.
   > Lo que vendas, ya tenemos uno, y está descompuesto.
 {?her} mara: These are yours. All sixty-two. You have until six to say no.

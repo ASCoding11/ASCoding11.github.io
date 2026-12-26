@@ -5,6 +5,10 @@
  */
 RP.Talk.write('three-stories', `
 == open story
+! Somebody told Bastion about the bank. Only six people knew.
+  > Alguien le contó a Bastion lo del banco. Solo lo sabían seis personas.
+! Mara gives each of them a different address. Where Bastion turns up shows who it was.
+  > Mara le da a cada uno una dirección distinta. Donde aparezca Bastion, se sabrá quién fue.
 mara: Six people knew. Two of them are us. One's Fenn.
   > Lo sabían seis personas. Dos somos nosotros. Una es Fenn.
 fenn radio: I don't talk to people. This is already a lot.
@@ -369,6 +373,10 @@ mara: Jonah.
 
 # --- the garage. Slow. Nobody is funny on purpose
 == garage story
+! It was Odell. Hale bought the debt on his garage, and he had to tell them things for four months.
+  > Fue Odell. Hale compró la deuda del taller, y él tuvo que contarles cosas durante cuatro meses.
+! He told them about the bank too.
+  > También les contó lo del banco.
 odell: You've come about the phone.
   > Vienes por lo del teléfono.
 [wait 2]

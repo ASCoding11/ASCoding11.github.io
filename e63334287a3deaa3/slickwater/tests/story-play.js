@@ -5,7 +5,7 @@
  *   node tests/story-play.js borrowed-time all        each checkpoint, `MAX` s of the game each (default 60), four pages at once
  *   WRECK=20 the car you are in is finished after 20 s: does the mission still go on?
  *   W=844 H=390 TOUCH=1 a phone, EVERY=20 a picture every 20 s of the game,
- *   the step can be given by its name; FAIL=8 loses it once after 8 s (the hints after a first loss),
+ *   SKIP=1 every scene that holds you is skipped with Space, and its slide read (js/story/skip.js); the step can be given by its name; FAIL=8 loses it once after 8 s (the hints after a first loss),
  *   FRESH=1 the very first minutes of a new game, as it starts by itself; FREE=60 goes on for a minute after the end,
  *   STREAM=/tmp/now.txt what it finds, line by line while it still plays, Q=medium (it plays on Low otherwise), GREED=all everything there is to take, ES=1 in Spanish, LOOK=1 watches for words cut off, over each other or still in English,
  *   OUT=/tmp/shots/ (pictures, one a step), MAX=600 s of the game, V=1 prints what is said, TRIES=0 stops at the first loss (3: it tries again from the checkpoint, like a player), PICK=1,0 the answers to give, FLAGS=bestcards,decoyvan what earlier missions left behind, PLAN=quiet the way chosen before, TRACE=tail how that car is driving, every 5 s
@@ -53,13 +53,14 @@ async function run(b, at, max) {
       for (let i = 0; i < n; i++) {
         const mm = RP.Run.cur; if (!mm || G.over) return false; if (G.loading) return true; if (G.player && RP.Rooms && RP.Rooms.list.some(r => r.st === 'coming' && r.d < 12)) { RP.sys.get('rooms').frame(.016, .016, false); return 'room'; } const s = mm.def.steps[mm.step], p = G.player;
         if (T.choice && T.choice.time - T.choice.left > 1.5 || T.choice && !T.choice.time) T.pick(picks.length ? picks.shift() : T.choice.def); if (p.vehicle && !p.vehicle.driven) p.vehicle.ctl = null; if (!K.locked && !K.going && B.BOT[id][s.id]) { key('interact', false); B.BOT[id][s.id](mm); } else { R.move(p.vehicle ? 0 : 0, 0); key('interact', false); }
-        if (RP.In.keys && RP.In.keys.interact) { key('interact', true); RP.In.keys.interact = false; } if (p.vehicle) { const v = p.vehicle, u = v.ctl || { brake: 1 }; R.move(-(u.steer || 0), u.brake > 0 ? v.v > 0.3 ? -Math.max(0.3, u.brake) : 0 : u.throttle || 0); } p.hp = Math.max(p.hp, 60); RP._noDraw = true; R.tick(); RP._noDraw = false;
+        if (RP.In.keys && RP.In.keys.interact) { key('interact', true); RP.In.keys.interact = false; } if (p.vehicle) { const v = p.vehicle, u = v.ctl || { brake: 1 }; R.move(-(u.steer || 0), u.brake > 0 ? v.v > 0.3 ? -Math.max(0.3, u.brake) : 0 : u.throttle || 0); } p.hp = Math.max(p.hp, 60); if (window.SKIPPING) key('jump', (T.slide() || T.scene() && !T.choice) && (W.sk = (W.sk || 0) + 1) % 24 === 0); RP._noDraw = true; R.tick(); RP._noDraw = false;
         if (p.pos.x > 1450 && RP.Roads.over(p.pos.x, p.pos.z) > 0 && W.over !== s.id) { W.over = s.id; L.push('OVER THE RIVER in ' + s.id + ' at ' + Math.round(p.pos.x) + ',' + Math.round(p.pos.z)); }
         if (RP.Run.cur && RP.Run.cur.step !== mm.shownStep) { mm.shownStep = RP.Run.cur.step; return 'step'; }
       } return true;
     };
     let a = RP.missions.list[id].at; a = typeof a === 'function' ? a() : RP.PLACES[a] || a; const s0 = RP.Roads.snap(a.x, a.z); if (!fresh) { await R.go(s0 ? s0.x : a.x, s0 ? s0.z : a.z, 0); R.sim(5); } const pl = plan || (RP.missions.list[id].steps[at] || {}).plan, mem = { 'golden-gull': 'gull', 'forty-seven': 'stones' }[id]; if (pl && mem) { const q = RP.part('story'); q[mem] = Object.assign({ pics: { lift: true, sky: true, list: true, gull: true } }, q[mem], { plan: pl }); } W.t0 = G.time; W.t = G.time; const fl = RP.part('story', { flags: {} }); fl.flags = fl.flags || {}; flags.split(',').filter(Boolean).forEach(n => { fl.flags[n] = true; }); if (!fresh) RP.Run.start(id, at);
   }, [id, at, E.PICK || '', E.PLAN || '', E.FLAGS || '', !!E.FRESH, E.GREED || '']);
+  if (E.SKIP) await p.evaluate(() => { window.SKIPPING = true; });
   p.on('framenavigated', f => { if (f === p.mainFrame()) { console.log('PAGE WENT TO ' + f.url()); } }); p.on('crash', () => { console.log('PAGE CRASHED'); process.exit(3); });
   // LOOK=1: watches the words on the screen all the time: cut off, off the screen, one block over another, and in Spanish whatever has no Spanish
   if (E.LOOK) await p.evaluate(() => {

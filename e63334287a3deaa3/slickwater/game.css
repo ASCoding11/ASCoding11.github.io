@@ -518,3 +518,12 @@ body.touch #touch :is(#tFire,#tAim,#tJump,#tCover,#tReload,#tMelee,#tThrow,#tSte
 @media (orientation:portrait) and (max-width:400px){ body.touch #clues{gap:3px} body.touch #clues span{width:22px;height:26px;padding:3px} body.touch #clues svg{width:16px;height:16px} body.touch #patrol.on~#alert>:first-child{display:none} }   /* (six things known and the guards' bars in one row) */
 /* a cut to a room that is still being built is black: no buttons on it but the pause */
 body.touch.blind #touch :is(button,.tb):not(#tPause){opacity:0!important;visibility:hidden} body.blind :is(#br,#prompt,#minimap,#speed){opacity:0!important}
+
+/* a scene left early (js/story/skip.js): the picture stands still behind it, and what mattered in a few lines. go: it is dark until the scene's work is done */
+#slide{position:fixed;inset:0;z-index:22;display:flex;align-items:center;background:rgba(16,21,27,.9);opacity:0;visibility:hidden;transition:opacity .22s,visibility .22s,background .15s;font-family:var(--f);color:var(--chalk)} #slide.on{opacity:1;visibility:visible} #slide.go{background:var(--night)}
+#slide>div{width:min(780px,100% - 2*max(var(--r),9vw));margin-left:max(var(--l),12vw);transition:opacity .12s} #slide.go>div{opacity:0}
+#slide h2{margin:0 0 26px;font:500 19px/1.2 var(--f);color:var(--lamp-2)} #slide section p{margin:0 0 16px;font:500 30px/1.35 var(--f);text-wrap:pretty} #slide section b{font-weight:700;color:var(--lamp-2)} #slide section .mara{color:var(--mara)} #slide section .jonah{color:var(--jonah)}
+#slide>div>p{display:flex;align-items:center;gap:10px;margin:34px 0 0;font:600 18px/1 var(--f);color:var(--dim)} [data-sub=l] #slide section p{font-size:35px} [data-sub=xl] #slide section p{font-size:41px}
+@media (max-width:760px),(max-height:480px){ #slide h2{margin-bottom:12px;font-size:15px} #slide section p{margin-bottom:9px;font-size:19px} [data-sub=l] #slide section p{font-size:22px} [data-sub=xl] #slide section p{font-size:25px} #slide>div>p{margin-top:18px;font-size:15px} #slide>div{margin-left:max(var(--l),7vw)} }
+body.slid :is(#hud,#radioTag),body.slid #touch>:not(#tPause){visibility:hidden} #slide kbd{color:var(--chalk)}
+body.touch.held.inscene #touch #tJump{opacity:1!important;visibility:visible!important}

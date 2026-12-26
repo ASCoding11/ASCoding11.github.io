@@ -217,7 +217,7 @@
       function level(label, k, then) { return { t: t(label), bar: s[k], adj: function (d) { s[k] = M.clamp(Math.round((s[k] + d * 0.1) * 10) / 10, 0, 1); RP.saveSettings(); RP.emit('setting', k); then(); dirty = true; }, fn: function () { s[k] = s[k] > 0.05 ? 0 : 0.6; RP.saveSettings(); then(); dirty = true; } }; }
       return { title: 'Settings', rows: [level('Volume', 'volume', function () { RP.Audio.setVolume(s.volume); }), level('Music', 'music', function () { if (RP.Music && RP.Music.setVolume) RP.Music.setVolume(); }),
         pick('On the screen', 'hud', ['full', 'quiet', 'off'], ['Everything', 'Only what matters', 'Nothing']), pick('Small map', 'mapTurn', [true, false], ['Turns with you', 'North up']), pick('Distances', 'units', ['auto', 'mi', 'km'], ['Automatic', 'Miles', 'Kilometres']), pick('Arrows on the road', 'wayMarks', ['turns', 'all', 'off'], ['At turns', 'All the way', 'Off']),
-        pick('Subtitles', 'subtitles', [true, false], ['On', 'Off']), pick('Subtitle size', 'subSize', ['m', 'l', 'xl'], ['Normal', 'Large', 'Largest'])] };
+        pick('Subtitles', 'subtitles', [true, false], ['On', 'Off']), pick('Subtitle size', 'subSize', ['m', 'l', 'xl'], ['Normal', 'Large', 'Largest']), pick('Story scenes', 'scenes', ['full', 'short'], ['Watch them', 'Short version'])] };
     }
   };
   function acts(id) {

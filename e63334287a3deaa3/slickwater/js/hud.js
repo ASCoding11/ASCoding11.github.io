@@ -211,8 +211,9 @@
     css(m.el.lastChild.firstChild, 'width', (Math.round(M.clamp(v, 0, 1) * 24) / 24 * 100).toFixed(2) + '%'); cls(m.el, 'warn', warn);
   };
   H.fade = function (fn) {
-    var d = H.el.dip; if (RP.test && !RP.live) { if (fn) fn(); return; } cls(d, 'on', true); clearTimeout(H._dip); H._dip = setTimeout(function () { try { if (fn) fn(); } finally { H._dip = setTimeout(function () { cls(d, 'on', false); }, 160); } }, 420);
+    var d = H.el.dip; if (RP.test && !RP.live) { if (fn) fn(); return; } cls(d, 'on', true); clearTimeout(H._dip); H._dark = true; H._dip = setTimeout(function () { H._dark = false; try { if (fn) fn(); } finally { H._dip = setTimeout(function () { cls(d, 'on', false); }, 160); } }, 420);
   };
+  H.fading = function () { return !!H._dark; };   // it is going dark, and what comes behind the dark hasn't happened yet
   // ---- the start of a race, big and in the middle: RP.HUD.count(3), (2), (1), then (0) for Go!
   H.count = function (n) {
     var e = H.el.count; if (!e) return; n = Math.max(0, Math.round(n)); e.textContent = n ? String(n) : RP.t('Go!'); e.classList.toggle('go', !n); e.classList.remove('on'); void e.offsetWidth; e.classList.add('on'); H.countT = n ? 1.05 : 0.9; RP.Audio.ui(n ? 'tick' : 'objective');
@@ -240,6 +241,7 @@
   var KEYS = { fire: 'Click', interact: 'E', enter: 'F', cover: 'Q', jump: 'Space', reload: 'R', phone: 'T' }, PADS = { fire: 'RT', interact: 'Y', enter: 'Y', cover: 'RB', jump: 'A', reload: 'X', phone: '↑' };
   function keyCap(a) { var pad = RP.In.lastDevice === 'pad', n = RP.In.label ? RP.In.label(a, pad) : pad ? PADS[a] : KEYS[a]; return '<kbd' + (pad ? ' class="pad"' : '') + '>' + esc(t(n || '')) + '</kbd>'; }
   H.keyCap = keyCap;
+  function touched() { var n = RP.In.now, k; for (k in n) if (n[k]) return true; return false; }
 
   // ------------------------------------------------------------------ the weapon wheel
   function owned(p, cat) { return WP.byCat(cat).filter(function (id) { return p.inv[id]; }); }
@@ -408,7 +410,7 @@
     if (H.ask && H.ask.time) css(e.choice.firstChild.firstChild, 'width', (M.clamp(H.ask.left / H.ask.time, 0, 1) * 100).toFixed(1) + '%');
     // ---- prompts
     if (RP.touch) {
-      cls(document.body, 'held', p.locked);   // (a scene holds you: the buttons that would do nothing go; js/talk.js moves it along)
+      cls(document.body, 'held', p.locked); var hs = p.locked && !!RP.Talk && RP.Talk.scene(); if (H._skip !== hs) { H._skip = hs; cls(document.body, 'inscene', hs); if (hs) { H._jump = H.tb.tJump.innerHTML; H.tb.tJump.innerHTML = '<i>' + t('Skip') + '</i>'; } else if (H._jump) H.tb.tJump.innerHTML = H._jump; }   // (a scene holds you: the buttons that would do nothing go; js/talk.js moves it along)
       if (p.locked) useButton('interact', RP.Talk && RP.Talk.scene() ? t('Next') : RP.Rob && RP.Rob.on ? t('Leave') : ''); else if (p.tdTarget) useButton('fire', t('Takedown')); else if (H.interact) useButton('interact', H.interact, RP.Use.best && RP.Use.best.hold); else if (p.vehicle) useButton('enter', t('Get out')); else useButton('', '');   // (while a scene holds you it would do nothing)
       // with bare hands or a bat the big button hits, and shows it; the small one beside it would be the same (keeping low it is a whistle). At the wheel neither does anything
       if (H._fist !== !!d.melee) { H._fist = !!d.melee; H.tb.tFire.innerHTML = H.icon(d.melee ? 'melee' : 'fire') + (d.melee ? '<i>' + t('Hit') + '</i>' : ''); H.tb.tFire.setAttribute('aria-label', t(d.melee ? 'Hit' : 'Fire')); }
@@ -416,8 +418,8 @@
       cls(H.tb.tReload, 'hide', d.melee || !p.reload && (inv.mag >= d.mag || inv.reserve <= 0));   // (with nothing to reload it would only do what Hit beside it does)
       cls(H.tb.tThrow, 'hide', !tn); cls(H.tb.tStealth, 'lit', p.stealth); cls(H.tb.tCover, 'lit', p.state === 'cover'); cls(H.tb.tSwitch, 'hide', !H.maySwap()); cls(H.tb.tHorn, 'hide', !p.vehicle || !!(p.vehicle.ty.water || p.vehicle.ty.air));
     } else {
-      var pr = '', sc = p.locked && RP.Talk && RP.Talk.scene(); H.heldT = sc ? (H.heldT || 0) + dt : 0;
-      if (p.locked) pr = sc && H.heldT < 6 ? keyCap('interact') + t('Next') : '';   // (said for a moment at the start of a scene; the key goes on working)
+      var pr = '', sc = p.locked && RP.Talk && RP.Talk.scene(); H.heldT = sc ? touched() ? Math.min(H.heldT || 0, 3) : (H.heldT || 0) + dt : 0; cls(e.prompt, 'scene', sc);
+      if (p.locked) pr = sc && H.heldT < 6 ? keyCap('interact') + t('Next') + keyCap('jump') + t('Skip') : '';   // (said for a moment at the start of a scene, and again when you touch a key; both go on working)
       else if (p.tdTarget) pr = keyCap('fire') + t('Takedown');
       else if (H.interact) { var hold = RP.Use.best && RP.Use.best.hold; pr = (hold ? '<i class="hold">' + keyCap('interact') + '</i>' : keyCap('interact')) + esc(H.interact); if (hold) css(e.prompt, '--h', (RP.Use.held || 0).toFixed(3));   /* (held is a share already, 0 to 1) */ }
       else if (p.state === 'cover' && p.st < 3.5) pr = keyCap('cover') + t('Leave cover') + (p.cover && p.cover.low ? keyCap('jump') + t('Vault') : '');

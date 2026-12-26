@@ -398,6 +398,10 @@ odell phone: He's gone to look it up.
   > Fue a buscarlo en el diccionario.
 
 == end story
+! They have the taxi, the armored truck and the garbage truck from Walter's list.
+  > Ya tienen el taxi, el blindado y el camión de basura de la lista de Walter.
+! It was a list for a robbery. He was going to do it alone, so he never did it.
+  > Era la lista para un robo. Lo iba a hacer solo, y por eso nunca lo hizo.
 odell: Taxi. Armored. Garbage. That's three things I'll have to deny knowing about.
   > Taxi. Blindado. Basura. Tres cosas que voy a tener que negar.
 {?milk} jonah: And milk.

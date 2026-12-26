@@ -18,6 +18,8 @@
  *     > Dile la verdad
  *   * Say nothing
  *     > No digas nada
+ *   ! The vault gets power at ten past four.   never said: what the slide shows when the player skips the scene (js/story/skip.js).
+ *     > La bóveda recibe luz a las cuatro y diez.   It belongs to its part: from the start or the last question to the next one or the end
  *   == open~2                             a second version, for when open has been heard already (a retry). ~3 and so on
  *   `);
  *
@@ -29,6 +31,8 @@
  *         RP.Talk.flag(name), .set(name, v)   what the scenes know · .forget(mission) when a mission is over
  *         RP.Talk.busy(min)  somebody is talking (at least that important: 0 bark, 1 chat, 2 story) · .hush() stops everything
  *         RP.Talk.ready(mission) loads its voices · .skip() goes to the next line (the Use key does, in a scene that holds you: .scene()) · .pick(i) answers · .check() lists mistakes
+ *         RP.Talk.short()  leaves the scene that holds you: the slide, then all it does ([do], [set], [save]) at once, up to its next question (js/story/skip.js)
+ *         .ahead(run) what is still to be said up to there · .rush(run) does it without saying it · .asks(run) a question is up · .mute() cuts the voice off
  * EVENTS  'line' { who, name, text, via, mood, dur } or null (HUD) · 'choice' { opts: [text], left, time } or null · 'talk' name, args
  *         'speech' true/false (the mix makes room). Without RP.HUD.line it uses 'sub'; without RP.HUD.choice it shows its own box.
  * VOICES  assets/story/voice/<en|es>.json says, for each mission, which file and where in it each line is; no file, no voice: then
@@ -58,6 +62,7 @@
       if (!sc) return bad(at, 'a line before any scene');
       if (s[0] === '>') { if (!prev || prev.es) return bad(at, 'Spanish with nothing above it'); prev.es = s.slice(1).trim(); es[prev.en] = prev.es; return; }
       c = cond(s); s = c[0];
+      if (s[0] === '!') { ask = null; prev = { sum: true, en: s.slice(1).trim(), when: c[1], at: at }; sc.L.push(prev); return; }   // (never said: the slide shows it when the scene is skipped)
       if (s[0] === '[') {
         m = /^\[(\w+)\s*([^\]]*)\]$/.exec(s); if (!m || !/^(wait|do|set|save|go|stop)$/.test(m[1])) return bad(at, 'unknown action ' + s);
         sc.L.push({ act: m[1], arg: m[2].trim(), when: c[1], at: at }); prev = ask = null; return;
@@ -160,13 +165,32 @@
     var f = r.o.do && r.o.do[a[0]]; RP.emit('talk', a[0], a.slice(1)); if (f) f.apply(null, a.slice(1));
   }
   function call(r, key) { var s = choose(key); if (!s) return; r.up.push([r.sc, r.L, r.i]); r.sc = s; r.L = s.L; r.i = 0; }
+  // what comes next in a scene, read without playing it: one line, answer or slide line after another, null at the end
+  function reader(r) {
+    var L = r.L, of = r.sc.of, i = r.i, up = r.up.map(function (u) { return [u[0].of, u[1], u[2]]; }), n = 0; return function () {
+      for (;;) {
+        if (++n > 600) return null; if (i >= L.length) { var u = up.pop(); if (!u) return null; of = u[0]; L = u[1]; i = u[2]; continue; } var l = L[i++]; if (!ok(l.when)) continue; if (l.act === 'stop') return null;
+        if (l.act === 'go') { var k = (l.arg.indexOf('/') < 0 ? of + '/' : '') + l.arg, V = versions(k), s = V[Math.min(T.heard[k] || 0, V.length - 1)]; if (s) { up.push([of, L, i]); of = s.of; L = s.L; i = 0; } continue; }
+        if (!l.act) return l;
+      }
+    };
+  }
+  function asks(r) { var q = reader(r), l; while ((l = q())) { if (l.ask) return true; if (l.who) return false; } return false; }
+  // ---- leaving a scene early (js/story/skip.js): T.ahead(r): what a skip from here would leave out: { L: the lines, sums: the slide's, those already passed too }, up to the next question or the end.
+  // T.rush(r): on to there without a word. What the scene does is done, one thing a step; the line that asks you something is said. -> true when you are asked
+  T.ahead = function (r) { var o = { L: [], sums: (r.sums || []).slice() }, q = reader(r), l; if (T.now && T.now.of === r) o.L.push(T.now.l); while ((l = q())) { if (l.ask) { o.L.pop(); break; } (l.sum ? o.sums : o.L).push(l); } return o; };
+  T.rush = function (r) { T.mute(); r.heard = 0; T.hold = 0; T.fast = true; try { next(r); } finally { T.fast = false; } if (!T.now) T.hold = 0; return !!(T.now || T.choice); };
+  T.mute = function () { var n = T.now; if (!n) return; if (n.src) try { n.src.stop(); } catch (e) {} T.now = null; RP.emit('line', null); RP.emit('speech', false); };
+  T.asks = asks;
   function next(r) {
     for (var n = 0; n < 40; n++) {
       if (r.done || T.run !== r) return;
       if (r.i >= r.L.length) { var u = r.up.pop(); if (!u) { end(r); return; } r.sc = u[0]; r.L = u[1]; r.i = u[2]; continue; }
       var l = r.L[r.i++]; if (!ok(l.when)) continue;
-      if (l.ask) { ask(r, l); return; }
-      if (l.act) { act(r, l); if (T.hold > 0) return; continue; }
+      if (l.sum) { (r.sums = r.sums || []).push(l); continue; }
+      if (l.ask) { r.sums = null; r.part = (r.part || 0) + 1; ask(r, l); return; }
+      if (l.act) { act(r, l); if (T.fast) { T.hold = 0; if (l.act === 'do') return; continue; } if (T.hold > 0) return; continue; }
+      if (T.fast) { if (asks(r)) { say(r, l); return; } continue; }
       if (!near(l) && !rings(l) && (r.lone = (r.lone || 0) + 0.25) < (r.tired ? 1 : 12)) { r.i--; T.hold = 0.25; return; }          // they are too far away: wait for you, but not for ever, and only once in a conversation
       if (r.lone > 3) RP.emit('waited', l.who, r.sc.key, r.lone); if (r.lone >= 12) r.tired = true; r.lone = 0; say(r, l); return;
     }
@@ -175,7 +199,7 @@
   // A line stands for a moment first, so that the press which began the scene, or a double tap, jumps over nothing
   T.scene = function () { var K = RP.Story; return !!(K && K.locked && T.run && !T.choice); };
   T.step = function (dt) {
-    T.t += dt; var r = T.run, n = T.now, c = T.choice;
+    T.t += dt; if (T.leaving && T.leaving(dt)) return; var r = T.run, n = T.now, c = T.choice;
     if ((n ? n.of === r && n.t > 0.35 : T.hold > 0) && T.scene() && RP.In && RP.In.take && RP.In.take('interact')) T.skip();   // (in a silence it goes on to the next line. Taken, last of all: after the last line you are free, and the same press would open a car in the next step of the same picture)
     if (n) { n.t += dt; if (n.t < n.len) return; T.now = null; RP.emit('line', null); RP.emit('speech', false); }
     if (T.hold > 0) { T.hold -= dt; return; }

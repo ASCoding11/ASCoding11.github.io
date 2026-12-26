@@ -578,6 +578,7 @@
       story/lines/strangers
       story/lines/papers
       story/kit
+      story/skip
       story/points
       story/tower
       story/tram

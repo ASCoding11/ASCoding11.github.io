@@ -65,6 +65,14 @@ is in `js/es/<part>.js`, one entry for every string.
 what you carried, the time taken. A phone's browser may load the page anew in the middle of a job; Continue goes on from there, as Try again
 does. `tests/resume-check.js` loads the page anew in all 16.
 
+**Story scenes can be skipped** (an owner, December 2026: "press space to skip and get the important parts"). In a scene that holds
+you E goes to the next line and Space skips all of it: the world stands still, a plain slide says the important part in one to four
+lines, and Space or E goes on. Everything the scene does still happens, and a question in it is still asked. Settings, Sound,
+"Story scenes: Short version" shows the slide by itself (`slickwater:settings` `scenes`: `full` or `short`). It is
+`js/story/skip.js`; the slide's lines stand in the scenes themselves, with a `!` in front (`js/talk.js`, top). A new scene that holds
+the player needs them, in English and Spanish. `tests/skip-check.js` skips each such scene and compares the game with one that watched it;
+`SKIP=1 node tests/story-play.js <mission> 0` plays a whole mission that way.
+
 **The first version** (an invented port city, eight jobs) is still playable from the title (`old/`, with its own
 `DESIGN.md` and tests) until the new one replaces it; its Locker (`locker.js`, `../shop/catalog/slickwater.js`,
 `slickwater:locker`) is for captains only and not yet used by the new game.
