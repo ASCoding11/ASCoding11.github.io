@@ -112,7 +112,9 @@
     function cageBox() { W.addBox({ x: sheers.p.x, z: sheers.p.z, y0: 3.2, y1: 5.5, hx: 1.4, hz: 1.1, yaw: sheers.yaw, mat: 'metal', cover: 1 }); }
     function all(on) { ['beam', 'sprat', 'storm', 'dash', 'fly', 'melee', 'fire', 'jump'].forEach(function (k) { P.can[k] = !!on; }); }
     function goal(s, p, o) { SR.Hud.goal(s, o && o.n); if (p) SR.Hud.mark('goal', p, o); else SR.Hud.unmark('goal'); }
-    function man(kind, s, o) { var y = s[1]; if (y == null || y < 4) y = W.ground(s[0], s[2], y == null ? 1e3 : 4.4, .5).y; var m = SR.Foes.man(kind, s[0], y, s[2], Object.assign({ yaw: s[3] || 0 }, o)); men.push(m); return m; }
+    function man(kind, s, o) { var y = s[1]; if (y == null || y < 4) y = W.ground(s[0], s[2], y == null ? 1e3 : 4.4, .5).y;
+      // (three of the flat roofs are drawn a hand above the box you stand on)
+      if (['roof0', 'roof2', 'roof3'].some(function (n) { var r = L.spots[n]; return r && r[0] === s[0] && r[2] === s[2]; })) (o = o || {}).lift = .14; var m = SR.Foes.man(kind, s[0], y, s[2], Object.assign({ yaw: s[3] || 0 }, o)); men.push(m); return m; }
     function near(p, d) { return Math.hypot(P.pos.x - p.x, P.pos.z - p.z) < d; }
     // everybody in a list, down to so many left, with the count on the goal
     function until(list, left, text, of) { var last = -1; return function () { var l = list(), n = K.marks(l), all = of || l.length; if (n !== last) { last = n; if (text) SR.Hud.goal(text, { n: all - n, of: all }); } return n <= left; }; }   // of: how many there are in all (none: as many as are on the list)
@@ -210,7 +212,7 @@
       var every = first.concat(second, wisps); yield until(reserve(every), 0, 'Clear the square'); more = null; K.unmark(); SR.slow(.25, .7); goal(null); heat(0); yield 1.6; SR.Menu.checkpoint(2);   // (one count for both of them: nobody is counted anew)
     }
     // while Kit is down three more come running up from the quay (as many as are out of it, at most)
-    function reserve(l) { more = function () { var n = Math.min(3, l.filter(function (m) { return !m.alive; }).length); for (var i = 0; i < n; i++) l.push(man(['hand', 'lampman', 'hand'][i], [404 + i * 3, null, 700.5, .6])); }; return function () { return l; }; }
+    function reserve(l) { more = function () { var n = Math.min(3, l.filter(function (m) { return !m.alive; }).length); for (var i = 0; i < n; i++) l.push(man(['hand', 'lampman', 'hand'][i], [404 + i * 3, null, 703, .6])); }; return function () { return l; }; }
     // wisps, down out of the cloud
     function swarm(n, r) { var a = Math.random() * 6; for (var i = 0; i < n; i++) { a += 6.28 / n; wisps.push(SR.Foes.wisp(P.pos.x + Math.sin(a) * r * 1.6, Math.max(24, P.pos.y) + M.rnd(75, 100), P.pos.z + Math.cos(a) * r * 1.6, {})); } }
 

@@ -185,6 +185,18 @@ export default {
     },
 
     // How far each plate of its arms turns from one picture to the next, and where the hips are while a foot is in the air
+    'the men posted on a storm mast stand on the deck that is drawn, not in a heap of rock on it': async t => {
+      await keep(t, { v: 1, ch: 5, done: {}, cpc: 5, cp: 1 }); await t.load(true);
+      await t.eval(() => { const man = SR.Foes.man; window.__men = []; SR.Foes.man = function (kind, x, y, z) { const m = man.apply(this, arguments); __men.push({ x, y, z, lift: m.o.lift || 0 }); return m; }; });
+      await t.press('.list .go'); await opens(t, 'Continue');
+      const off = await t.eval(() => { const meshes = [], rc = new THREE.Raycaster(), W = SR.W; SR.G.level.root.updateMatrixWorld(true); SR.G.level.root.traverse(o => { if (o.isMesh && !o.material.transparent) meshes.push(o); });
+        return __men.map(m => { const feet = W.ground(m.x, m.z, m.y, .5).y + m.lift, p = new THREE.Vector3(m.x, feet, m.z); rc.set(new THREE.Vector3(m.x, feet + 1.2, m.z), new THREE.Vector3(0, -1, 0)); const hit = rc.intersectObjects(meshes, false)[0];
+          for (let i = 0; i < 8; i++) W.move(p, 0, 0, .32, 1.7);
+          return { at: m.x.toFixed(0) + ', ' + m.z.toFixed(0), ground: hit ? hit.point.y - feet : 99, push: Math.hypot(p.x - m.x, p.z - m.z) }; }); });
+      t.same(off.length, 6, 'the men on the masts');
+      for (const m of off) t.check(Math.abs(m.ground) <= .15 && m.push < .1, 'the man posted at ' + m.at + ' starts ' + Math.abs(m.ground * 100).toFixed(0) + ' cm ' + (m.ground > 0 ? 'under' : 'over') + ' the ground that is drawn, and is shoved ' + m.push.toFixed(2) + ' m');
+    },
+
     'the Breakwater moves with its whole weight: its hips over the foot it stands on, no elbow that flips over, and it fights on with one arm': async t => {
       await from(t, 5, 2); await skip(t, free, 20000, 'the scene cannot be skipped');
       await t.eval(() => { const b = SR.G.level.peek().b, P = SR.G.player, q = new THREE.Quaternion(), v = new THREE.Vector3(), s = new THREE.Vector3(), m = new THREE.Matrix4(), last = {}; let sd = 7, a = 0;
@@ -234,6 +246,7 @@ export default {
     { name: 'the flying suit stands like a dummy', file: 'js/bird.js', find: 'actor.atRest = true;', put: '', test: 'left standing, the flying suit is alive: its weight goes from boot to boot, the boots stay put, and it holds still on the pause screen' },
     { name: 'a man who has fired stays in his crouch', file: 'js/foes.js', find: ' ready *= 1 - a.easy;', put: '', test: 'a man who has fired his gun stands up out of his crouch, and is back in it with the gun up as quickly as before' },
     { name: 'a man standing easy looks about him', file: 'js/chars.js', find: '0.9 * (this._easyW || 0)', put: '0', test: 'a man who has fired his gun stands up out of his crouch, and is back in it with the gun up as quickly as before' },
+    { name: 'a man on a mast stands in the rock', file: 'js/levels/eye.js', find: 'if (i === 1) posts[1] = [-4.3, -1.5];', put: '', test: 'the men posted on a storm mast stand on the deck that is drawn, not in a heap of rock on it' },
     { name: 'a blow only rocks the heavy suit', file: 'js/kettle.js', find: 'var on = S.reT < .9 && ', put: 'var on = false && ', test: 'a blow shows on the heavy suit, from the side it came from and on Easy too, and makes it step without skating' },
     { name: 'the heavy suit skates when it is pushed', file: 'js/kettle.js', find: 'S.brace = P.spd < .8;', put: 'S.brace = false;', test: 'a blow shows on the heavy suit, from the side it came from and on Easy too, and makes it step without skating' },
     { name: 'on Easy a wrench does not show', file: 'js/kettle.js', find: 'if (!hard || G.cine', put: 'if (dmg < 6 || G.cine', test: 'a blow shows on the heavy suit, from the side it came from and on Easy too, and makes it step without skating' },

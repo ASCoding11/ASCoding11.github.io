@@ -105,7 +105,10 @@
   }
   // one of the three. Three coils hang on it at three heights and on three sides; when the last of them goes, so does everything they held up
   function Tower(L, i) {
-    var g = L.dyn['mast' + i], t = { i: i, g: g, alive: true, state: 0, coils: [], men: [], tm: 0, th: 0, om: 0, zap: M.rnd(2, 4), sky: M.rnd(.2, .8), base: g.position.clone(), q: g.quaternion.clone() }, O = t.out = vec(g.position.x - WC.x, 0, g.position.z - WC.z).normalize(), ax = vec(0, 0, 0).crossVectors(UP, O), hum;
+    // where its two men stand on the deck (x, z from the mast's middle): two of the six posts have a heap of rock on them on one mast,
+    // so that man stands clear of it
+    var posts = [[3.9, 3.2], [-3.4, -4.2]]; if (i === 1) posts[1] = [-4.3, -1.5]; if (i === 2) posts[0] = [4.6, .6];
+    var g = L.dyn['mast' + i], t = { posts: posts, i: i, g: g, alive: true, state: 0, coils: [], men: [], tm: 0, th: 0, om: 0, zap: M.rnd(2, 4), sky: M.rnd(.2, .8), base: g.position.clone(), q: g.quaternion.clone() }, O = t.out = vec(g.position.x - WC.x, 0, g.position.z - WC.z).normalize(), ax = vec(0, 0, 0).crossVectors(UP, O), hum;
     L.lv.boxes.forEach(function (b) { if (b.name === 'mast' + i) b.lattice = true; }); g.updateMatrixWorld(true); t.crown = g.localToWorld(vec(0, 64.6, 0)); t.foot = t.base.clone().addScaledVector(O, 5.2); t.mid = g.localToWorld(vec(0, 30, 0)); hum = SR.Audio && SR.Audio.loopAt('mastHum', t.mid, 1);
     [[13, 4.46, 0], [26, 3.05, -HPI], [37, 2.3, PI]].forEach(function (q, j) {
       var m = coil(), c = g.localToWorld(vec(Math.sin(q[2]) * (q[1] + 1.9), q[0], Math.cos(q[2]) * (q[1] + 1.9))), k = { t: t, j: j, m: m, c: c, alive: true, h: F.halo({ pos: c, s: 3.2, far: .010, max: 9, col: [1.5, 2.9, 6], k: 1, flick: .22 }) }, f = k.f = { kind: 'coil', c: c, aim: c, pos: c, vel: vec(0, 0, 0), r: 1.75, half: 1.5, hp: 125 * SR.diff().hp, alive: true, lockMax: 4, team: 'wreckers' }; f.hpMax = f.hp; m.position.copy(c); m.rotation.y = g.rotation.y + q[2]; L.root.add(m); G.foes.push(f); t.coils.push(k);
@@ -235,7 +238,7 @@
     function wisps(n, x, y, z, r) { for (var i = 0; i < n; i++) { var a = i / n * 6.283 + M.rnd(-.3, .3); guards.push(SR.Foes.wisp(x + Math.cos(a) * r, y + M.rnd(-6, 8), z + Math.sin(a) * r, {})); } }
     function boats(n) { for (var i = 0; i < n; i++) { var a = i * PI + 1.2, ring = [0, 1, 2, 3, 4, 5].map(function (j) { var q = a - j * PI / 3; return [WC.x + Math.sin(q) * 196, WC.z + Math.cos(q) * 196]; }); guards.push(SR.Foes.boat(WC.x + Math.sin(a + .7) * 292, WC.z + Math.cos(a + .7) * 292, { route: ring, yaw: a + PI, speed: 13 })); } }
     // two men on every deck, who would all rather be somewhere else
-    function watch() { towers.forEach(function (t) { [[3.9, 3.2], [-3.4, -4.2]].forEach(function (q, j) { t.g.localToWorld(P0.set(q[0], .02, q[1])); var m = SR.Foes.man('lampman', P0.x, 8.8, P0.z, { yaw: t.g.rotation.y + (j ? PI : 0), lampLen: 10 }); m.o.off = false; t.men.push(m); guards.push(m); }); }); }
+    function watch() { towers.forEach(function (t) { t.posts.forEach(function (q, j) { t.g.localToWorld(P0.set(q[0], .02, q[1])); var m = SR.Foes.man('lampman', P0.x, 8.8, P0.z, { yaw: t.g.rotation.y + (j ? PI : 0), lampLen: 10 }); m.o.off = false; t.men.push(m); guards.push(m); }); }); }
     function* masts() {
       var first = true; W.nav = null; watch(); wisps(4, 150, 60, -1190, 40); music('eye', 1.5); heat(0); names(); SR.Hud.goal('Break the storm masts', { n: 0, of: 3 }); SR.Hud.tip('Three coils on every mast. Blast them, or sweep the Big Light across them', 9); call = 9;
       while (up().length) {

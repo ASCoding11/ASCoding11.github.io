@@ -47,6 +47,9 @@ lines or music. Nobody is killed: people are knocked out cold. No swearing or se
 - **Rules worth keeping:** going down is never the end, you always get back up near the fight; on foot, light is what
   gives you away; every blow of a boss shows itself first; whatever a scene sets must also hold when the player skips
   it, and what somebody has to know from it goes on its slide; every new effect has to be looked at on Low too, which draws without the HDR steps; Ctrl is never a control.
+- **Men and the ground:** a man stands on the collision ground, not on what is drawn. Where the two differ (the
+  heightfield under the Crown is about 25 cm below its turf, three harbour roofs 14 cm) his `lift` option makes up the
+  difference. A new post needs a look at both; `_tests/games/stormrig.mjs` checks the men on the storm masts.
 - **On a phone** a button is only there while its move is allowed (`P.can`, `js/touch.js`): whoever switches every move
   off and then asks for one has to allow that one, or there is nothing to press (`tests/thumbs.js`). What is drawn on
   the glass's left edge steps aside for a notch (`SR.Hud.notch`). On Low a blow and a hull nearly gone show as a red
