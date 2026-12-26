@@ -640,7 +640,10 @@ salon (now the officers' mess: the long table, a piano, the fireplace), the hall
 up its west side barricaded at its foot, sandbags inside the front door), the operations room (the old dining room:
 the map table, clerks at their desks, filing cabinets, a wall map) and the general's study at the east end (his
 desk, bookcases, a fireplace and the safe); a line of doors (an enfilade) also runs through every room along the
-south side. Doorways are 2 m wide and centred on whole metres and the inner walls stand on half metres, so the path
+south side. The inside walls and ceilings are `plaster_in` (`js/tex.js`), painted plaster that has been looked after:
+smoke-yellowed, a few hairline cracks and chips, and no `wall` number, so none of the outdoor weathering (fallen
+plaster, brick, water runs, bullet pocks) reaches it; outdoor `plaster` made the general's rooms look like a ruin.
+Doorways are 2 m wide and centred on whole metres and the inner walls stand on half metres, so the path
 grid gets through every door. The upper floor is a hollow shell on a floor slab: most of its windows are glazed,
 some lit, and the four with men posted at them (`perch`) are open, so those men see out and can be shot. Round the
 house, inside a 2.6 m park wall: the lawn to the north with cedars and oaks, the walled kitchen garden with its
