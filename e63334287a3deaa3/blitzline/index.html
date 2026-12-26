@@ -727,7 +727,7 @@ const seats = [];
   const steps = LKF.steps = new THREE.Mesh(MK.join(parts), MK.mat({ low: true, side: THREE.DoubleSide })); scene.add(steps);
   bowl.ribbon = [a[0] - 1.62, a[1] + 1.8, a[1] + 4.2]; bowl.roof = [b[0] - 13.02, b[1] + 7.5, b[1] + 8.3];
 }
-const CROWD = { far: true, shirts: ['#e8ebf3', '#c8384a', '#3a68d0', '#e2b84a', '#2bb0a2', '#e07a2a', '#8a5fd0', '#5a5e6a', '#f2f2f2', '#b02a3a', '#2c3350', '#2c3350'], more: { color: 0x8c93b4 } }, fans = MK.crowd(seats, CROWD);
+const CROWD = { far: true, people: true, shirts: ['#e8ebf3', '#c8384a', '#3a68d0', '#e2b84a', '#2bb0a2', '#e07a2a', '#8a5fd0', '#5a5e6a', '#f2f2f2', '#b02a3a', '#2c3350', '#2c3350'], more: { color: 0x8c93b4 } }, fans = MK.crowd(seats, CROWD);
 scene.add(fans.mesh);
 const ribbonTex = ctex(1024, 64, (g, W, H) => {
   const r = g.createLinearGradient(0, 0, W, 0); r.addColorStop(0, '#160c3c'); r.addColorStop(0.5, '#2c1c78'); r.addColorStop(1, '#160c3c');
@@ -818,7 +818,7 @@ function sideline(home, away) {
     for (const z of [39, 59]) { put(MK.at(MK.box(1, 0.1, 2, 0.03), X, 1.0, z), '#e9ecf2'); for (const e of [-0.8, 0.8]) put(MK.at(MK.box(0.8, 0.98, 0.08, 0.02), X, 0.49, z + e), '#3a4152'); for (const e of [-0.55, 0.1]) put(MK.at(MK.turn([[0, 0], [0.25, 0], [0.27, 0.5], [0.24, 0.62], [0, 0.62]], 10), X, 1.05, z + e), '#ff7a1a'); }
     for (let i = 0; i < (HIGH ? 17 : 9); i++) stand.push({ x: X - s * (1.5 + R() * 1.5), y: 1.0, z: 28 + (i + R() * 0.8) * (44 / (HIGH ? 17 : 9)), ry: -s * Math.PI / 2 + (R() - 0.5) * 0.9, s: 1.2 });
     for (let i = 0; i < (HIGH ? 14 : 6); i++) sit.push({ x: X, y: 0.7, z: [34, 44, 54, 64][i % 4] - 3 + R() * 6, ry: -s * Math.PI / 2 + (R() - 0.5) * 0.5, s: 1.2 });
-    const o = { shirts: [t.c, t.c, t.c, t.c2], near: HIGH, rand: R }; bench.add(MK.crowd(stand, Object.assign({ stand: true }, o)).mesh, MK.crowd(sit, o).mesh);
+    const o = { shirts: [t.c, t.c, t.c, t.c2], near: HIGH, rand: R, people: true, cast: [0, 2, 3, 6, 7, 8], more: { color: 0xb4b8c8 } }; bench.add(MK.crowd(stand, Object.assign({ stand: true }, o)).mesh, MK.crowd(sit, o).mesh);
   });
   const m = new THREE.Mesh(MK.join(L), MK.mat({ low: true })); m.castShadow = HIGH; bench.add(m); scene.add(bench);
 }
