@@ -1,0 +1,17 @@
+{
+  "kind": "fix",
+  "title": "Sandspike: everyone goes for the ball in doubles",
+  "tags": [
+    "Sandspike"
+  ],
+  "items": [
+    "Your partner now runs for balls it used to watch land, and jumps to spike the sets you give it.",
+    "The other pair wakes up too: expect a lot more spikes on Normal and up."
+  ],
+  "es": {
+    "Sandspike: everyone goes for the ball in doubles": "Sandspike: en dobles todos van por el balón",
+    "Your partner now runs for balls it used to watch land, and jumps to spike the sets you give it.": "Tu pareja ahora corre por balones que antes veía caer, y salta a rematar los pases que le colocas.",
+    "The other pair wakes up too: expect a lot more spikes on Normal and up.": "La otra pareja también despierta: espera muchos más remates en Normal y niveles más altos.",
+    "Sandspike": "Sandspike"
+  }
+}
