@@ -81,7 +81,7 @@
       low: [-0.12, 1.1, 0.15], lowR: [0.62, 0.42, 0.3], run: [-0.1, 1.17, 0.17], runR: [0.85, -0.45, 0.35], pocket: [-0.1, 0.165, 0.11], blade: [0.45, 0.18, 0.3], elb: [[0.1, -1, 0.15], [-1, -0.3, -0.35]] },
     s: { rh: [0, -0.055, -0.012], rhE: [-1.2, 0, 0.1], lh: [0, -0.03, 0.115], lhE: [0, 0, -1.75], butt: [0, -0.02, -0.34],
       low: [-0.11, 1.07, 0.19], lowR: [0.45, 0.5, 0.25], run: [-0.1, 1.15, 0.2], runR: [0.7, -0.35, 0.3], pocket: [-0.1, 0.17, 0.11], blade: [0.4, 0.15, 0.25], elb: [[0.1, -1, 0.15], [-1, -0.35, -0.3]] } };
-  EN.GS = GS;      // (read by the tests and for tuning)
+  EN.J = J; EN.BI = BI; EN.GS = GS;      // (read by the tests and for tuning)
   const HOLE = [0.026, -0.072, 0];          // where a fist's grip is, from the wrist (x mirrored per side)
   let matsMade = false;
   function makeMats() {                     // a darker, greyer skin than the presets, so faces don't glow under warm lamps; and the soldiers' kit (gear.js)
@@ -112,7 +112,7 @@
     // shirt and trousers in camouflage, gloves and boots, and gear.js dresses him in his loadout (vest, belt, pouches, pads, helmet,
     // mask), in the enemy's greys or our tan and olive. On a winter mission (gear.js) the loadout is its winter version: snow
     // overwhites or an olive smock, mittens or leather gloves with knit cuffs, canvas leggings for ours, snow caked on the legs.
-    const C = kind === 'c', K = C ? null : MO.gear.kit(kind, ki), b = new MO.Builder(), on = (n) => { b.bone = BI[n]; }, WK = !C && !!K.winter;
+    const C = kind === 'c', K = C ? null : MO.gear.kit(kind, ki), b = new MO.Builder(), on = (n) => { b.bone = BI[n]; }, WK = !C && !!K.winter, coat = C ? MO.real.coat(EN) : null, RL = C ? !!coat : MO.real.on, face = RL && (C || K.face === 'scarf') ? MO.real.face(EN, MO.real.who(kind, ki), !C && K.side !== 'f') : null;      // (RL: he has a photo-real body, real.js; face: and a face)
     const U = C ? 'wool_khaki' : MO.gear.uniform(K), SK = 'mo_skin_night', LD = 'leather_dark', NY = WK ? 'kit_nylon_w' : 'kit_nylon', HD = WK ? 'kit_hard_w' : 'kit_hard', ST = 'steel_dark';
     const BT = C ? LD : HD, BC = C ? 1.15 : MO.gear.col(HD, K.boot);
     const TR = C ? [0.72, 0.8, 0.92] : [0.93, 0.93, 0.91];      // trousers: the civilian's dark grey under his coat; a soldier's a shade darker than his shirt
@@ -124,32 +124,33 @@
 
     if (C) {
       // --- the civilian: the coat to above the knee, belted, over his trousers
-      Object.assign(cx, { col: 1, loose: 1.1 }); BD.shirt(cx);
-      BD.skirt(cx, { hem: 0.6, top: 1.03, rx: [0.262, 0.178], rz: [0.2, 0.141], keep: 0.7, folds: 0.011, col: 1 });
-      on('hips'); for (const y of [0.86, 0.96]) b.cyl('paint_grey', 0.0085, 0.0085, 0.006, 0.02, y, lerp(0.152, 0.2, (1.03 - y) / 0.43) + 0.008, { rx: PI / 2, seg: 8, col: 0.6 });
-      for (const s of [-1, 1]) b.add(BD.pad({ a0: s > 0 ? 0.42 : -0.98, a1: s > 0 ? 0.98 : -0.42, y0: 0.87, y1: 0.925, rx: [0.206, 0.196], rz: [0.163, 0.158], t: 0.012, n: 6, m: 4 }), U, null, 0.85);      // lower pocket flaps
+      Object.assign(cx, { col: 1, loose: 1.1 }); if (!RL) BD.shirt(cx);
+      if (!RL) BD.skirt(cx, { hem: 0.6, top: 1.03, rx: [0.262, 0.178], rz: [0.2, 0.141], keep: 0.7, folds: 0.011, col: 1 });
+      on('hips'); if (!RL) for (const y of [0.86, 0.96]) b.cyl('paint_grey', 0.0085, 0.0085, 0.006, 0.02, y, lerp(0.152, 0.2, (1.03 - y) / 0.43) + 0.008, { rx: PI / 2, seg: 8, col: 0.6 });
+      if (!RL) for (const s of [-1, 1]) b.add(BD.pad({ a0: s > 0 ? 0.42 : -0.98, a1: s > 0 ? 0.98 : -0.42, y0: 0.87, y1: 0.925, rx: [0.206, 0.196], rz: [0.163, 0.158], t: 0.012, n: 6, m: 4 }), U, null, 0.85);      // lower pocket flaps
       // --- the belt, the satchel at the back of his left hip on its strap over the right shoulder
       on('spine'); b.add(BD.pad({ a0: -PI, a1: PI, y0: 1.006, y1: 1.052, rx: 0.172, rz: 0.134, t: 0.01, n: 20, m: 4, e: 0.006 }), LD, null, 1); raw(LD); box('paint_grey', 0.052, 0.04, 0.008, 0, 1.029, 0.124, { ch: 0.003, col: 0.8 });
       on('hips'); b.add(BD.soft(0.29, 0.23, 0.07, { r: 0.018, puff: 0.02, sag: 0.4, lo: lo }), LD, MO.xf(0.19, 0.9, -0.115, 0, PI - 0.75, 0), [2.6, 1.8, 1.1]); b.add(BD.soft(0.3, 0.13, 0.03, { r: 0.012, puff: 0.012, lo: lo }), LD, MO.xf(0.215, 0.95, -0.142, 0.06, PI - 0.75, 0), [2.1, 1.45, 0.9]);
       on('chest'); for (const g of [[0.0, 1], [PI, -1]]) { const L = []; for (let i = 0; i <= 6; i++) { const t = i / 6; L.push(BD.onTrunk(g[0] + g[1] * lerp(-0.62, 1.05, t), lerp(1.47, 1.05, t), 0.008)); } L.unshift([-0.105, 1.532, g[1] * 0.012]); BD.ribbon(b, LD, L, 0.032, 0.004, [2.3, 1.6, 1.0], { m: lo ? 7 : 16 }).bl = ['spine', 1.08, 1.26]; }
       // --- the collar turned down, the lapels, the buttons
-      b.add(MO.lathe([[0.071, 1.515], [0.079, 1.54], [0.076, 1.572], [0.072, 1.585], [0.082, 1.58], [0.1, 1.545], [0.112, 1.522], [0.106, 1.519]], lo ? 10 : 18), U, MO.xf(0, 0, -0.004, 0, 0, 0, 1, 1, 0.96), 0.8); raw(U);
+      if (!RL) { b.add(MO.lathe([[0.071, 1.515], [0.079, 1.54], [0.076, 1.572], [0.072, 1.585], [0.082, 1.58], [0.1, 1.545], [0.112, 1.522], [0.106, 1.519]], lo ? 10 : 18), U, MO.xf(0, 0, -0.004, 0, 0, 0, 1, 1, 0.96), 0.8); raw(U);
       for (const s of [-1, 1]) { b.add(MO.extrude([[0, 0], [0.052, 0.1], [0.062, 0.135], [0.03, 0.15], [0.004, 0.138]], 0.004, null, 0.0015), U, MO.xf(s * 0.006, 1.375, 0.1515, -0.27, s * 0.12, 0, s, 1, 1), 0.92); raw(U); }
-      for (let i = 0; i < 4; i++) { const y = 1.1 + i * 0.082, q = BD.onTrunk(0.06, y, 0.006); b.cyl('paint_grey', 0.009, 0.009, 0.006, q[0], y, q[2], { rx: PI / 2, seg: 8, col: 0.9 }); raw('paint_grey'); }
+      for (let i = 0; i < 4; i++) { const y = 1.1 + i * 0.082, q = BD.onTrunk(0.06, y, 0.006); b.cyl('paint_grey', 0.009, 0.009, 0.006, q[0], y, q[2], { rx: PI / 2, seg: 8, col: 0.9 }); raw('paint_grey'); } }
       // --- his head, bare-faced and unshaven, and a beret: a band round it and a soft crown pulled down to one side
-      BD.head({ b: b, BI: BI, lo: lo, mat: SK, col: 1, hair: HAIR, beard: 1 }); on('head');
+      if (!face) BD.head({ b: b, BI: BI, lo: lo, mat: SK, col: 1, hair: HAIR, beard: 1 }); on('head');
       b.add(new THREE.CylinderGeometry(0.0935, 0.0955, 0.026, 18, 1, true), U, MO.xf(0, 1.722, 0.001, 0.05, 0, 0, 0.99, 1, 1.17), 0.3);
       { const g = new THREE.SphereGeometry(0.13, lo ? 12 : 20, lo ? 7 : 11), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), n = MO.vnoise(x * 24 + 3, z * 24 + 9) - 0.5; p.setXYZ(i, x * (1 + n * 0.05), y * (y > 0 ? 0.3 : 0.24) + n * 0.02 - 0.2 * Math.max(0, x) * 0.6, z); } g.computeVertexNormals(); b.add(g, U, MO.xf(0.014, 1.747, -0.01, -0.02, 0, 0.1), 0.24); }
       b.cyl(U, 0.005, 0.004, 0.018, 0.02, 1.789, -0.016, { seg: 5, col: 0.2 });
     } else {
       // --- a soldier: the shirt tucked in under the belt, a standing collar; gear.js puts the vest over it
-      Object.assign(cx, { col: 1, loose: WK ? 1.25 : 1 }); BD.shirt(cx); on('chest');
-      b.add(BD.pad({ a0: -PI, a1: PI, y0: 1.512, y1: (a) => 1.585 - 0.012 * Math.max(0, Math.cos(a)), rx: [0.079, 0.068], rz: [0.074, 0.068], cz: -0.003, t: 0.009, n: lo ? 10 : 18, m: 4, e: 0.01 }), U, null, 0.86); raw(U);
-      if (K.face === 'scarf') BD.head({ b: b, BI: BI, lo: lo, mat: SK, col: 1, hair: HAIR, paint: K.paint ? PAINT([0.6, 0.66, 0.5]) : null });
+      Object.assign(cx, { col: 1, loose: WK ? 1.25 : 1 }); if (!RL) BD.shirt(cx); on('chest');
+      if (!RL) b.add(BD.pad({ a0: -PI, a1: PI, y0: 1.512, y1: (a) => 1.585 - 0.012 * Math.max(0, Math.cos(a)), rx: [0.079, 0.068], rz: [0.074, 0.068], cz: -0.003, t: 0.009, n: lo ? 10 : 18, m: 4, e: 0.01 }), U, null, 0.86), raw(U);
+      if (K.face === 'scarf' && !face) BD.head({ b: b, BI: BI, lo: lo, mat: SK, col: 1, hair: HAIR, paint: K.paint ? PAINT([0.6, 0.66, 0.5]) : null });
     }
     // --- arms and hands: bare for the civilian; gloved for a soldier, with a hard plate over the knuckles
     cx.col = 1; if (C) cx.loose = 0.75; for (const s of [1, -1]) { const n = s > 0 ? 'l' : 'r', W = J[n + 'Ha'];
-      BD.sleeve(cx, s); on(n + 'Ha');
+      if (!RL) BD.sleeve(cx, s); on(n + 'Ha');
+      if (C && RL) continue;
       if (C) { b.add(new THREE.CylinderGeometry(0.03, 0.034, 0.05, 8, 1, true), SK, MO.xf(W[0], W[1] + 0.018, W[2]), 0.8); raw(SK); BD.hand({ b: b, lo: lo, mat: SK, col: 0.8, k: 0.94 }, s); }      // (hands a shade darker than the face: weathered, and never the brightest thing on him)
       else if (WK) {      // winter: a long knit gauntlet over the cuff of the sleeve (on the forearm, its wrist end on the hand, so it bends
         //                 there), its top rolled; and wool mittens (the fingers in one bag, the thumb apart) or leather gloves
@@ -162,13 +163,13 @@
         else BD.hand({ b: b, lo: lo, mat: GM, col: g(0.95), k: 1.14 }, s); }
       else { const gl = MO.gear.col(NY, K.side === 'f' ? 0x4f4636 : 0x222321), g = (v) => [gl[0] * v, gl[1] * v, gl[2] * v];
         on(n + 'Fo'); b.add(MO.lathe([[0.034, -0.024], [0.0385, -0.012], [0.0415, 0.004], [0.047, 0.02], [0.0525, 0.034], [0.055, 0.05], [0.055, 0.056], [0.052, 0.059], [0.046, 0.058]], lo ? 8 : 14), NY, MO.xf(W[0], W[1], W[2], 0, 0, 0, 1, 1, 1.07), g(0.8)); Object.assign(b.b[NY][b.b[NY].length - 1], { bl: [n + 'Ha', W[1] - 0.006, W[1] + 0.04], raw: true, ns: true });      // the glove's cuff, over the sleeve
-        on(n + 'Ha'); BD.hand({ b: b, lo: lo, mat: NY, col: g(0.98), k: 1.1 }, s); b.bone = BI[n + 'Ha'];
+        on(n + 'Ha'); if (!RL) BD.hand({ b: b, lo: lo, mat: NY, col: g(0.98), k: 1.1 }, s); b.bone = BI[n + 'Ha'];
         b.add(BD.soft(0.012, 0.03, 0.078, { r: 0.005, puff: 0.002, lo: lo }), HD, MO.xf(W[0] + s * 0.0225, W[1] - 0.072, W[2], 0, 0, s * -0.12), MO.gear.col(HD, K.hard, 0.85)); raw(HD); } }
     // --- legs: trousers bloused over laced boots, mud and dust climbing them from the ground (in winter the cloth there is wet and
     //     grey instead: the snow caked on it is gear.js's frost)
     Object.assign(cx, { col: TR, loose: C ? 0.8 : 1, plain: C, mud: !C, wet: WK, tuck: !C && K.legging, pad: !C && K.knee });
-    for (const s of [1, -1]) { const n = s > 0 ? 'l' : 'r', x = J[n + 'Th'][0]; BD.trousers(cx, s);
-      BD.boot({ b: b, BI: BI, lo: lo, mat: BT, col: BC, sole: C ? 0.5 : MO.gear.col(HD, 0x17150f), lace: C || K.legging ? null : MO.gear.col(HD, K.boot, 0.45), mud: !C, wet: WK }, s);
+    for (const s of [1, -1]) { const n = s > 0 ? 'l' : 'r', x = J[n + 'Th'][0]; if (!RL) BD.trousers(cx, s);
+      if (!RL) BD.boot({ b: b, BI: BI, lo: lo, mat: BT, col: BC, sole: C ? 0.5 : MO.gear.col(HD, 0x17150f), lace: C || K.legging ? null : MO.gear.col(HD, K.boot, 0.45), mud: !C, wet: WK }, s);
       if (!C && K.legging) {      // winter, ours: canvas leggings from under the knee over the boot top (the snow cakes on them), hooks up the outside
         const cr = BD.creases([{ m: 1, k: 80, p: 1.4, d: 0.004, w: 5 }, { m: -2, k: 40, p: 3, d: 0.003, w: 4 }], 7 + s), m = lo ? 9 : 16, R = [[0.455, 0.08, 0.087, 0.004, 0.55], [0.449, 0.0925, 0.1, 0.004, 0.9], [0.42, 0.092, 0.1, 0.002, 1], [0.385, 0.092, 0.1, 0, 1], [0.35, 0.095, 0.103, -0.003, 1.02], [0.315, 0.0955, 0.1035, -0.004, 1], [0.28, 0.091, 0.099, -0.004, 0.97], [0.245, 0.083, 0.091, -0.004, 1], [0.21, 0.078, 0.087, -0.003, 1], [0.175, 0.0745, 0.085, -0.001, 0.97], [0.148, 0.074, 0.087, 0.003, 0.9], [0.13, 0.072, 0.09, 0.008, 0.85], [0.122, 0.064, 0.08, 0.008, 0.5]];
         const P = (r, q, flat) => { const p = [], sh = []; for (let k = 0; k < q; k++) { const a = -PI / 2 + k / q * 2 * PI, g = flat || r[0] > 0.44 || r[0] < 0.14 ? [0, 1] : cr(a, r[0]); p.push([s * (x * s + Math.sin(a) * (r[1] + g[0])), r[0], r[3] + Math.cos(a) * (r[2] + g[0])]); sh.push(r[4] * g[1] * (1 - 0.22 * sat(-Math.sin(a)))); } return { p: p, sh: sh, b: [BI[n + 'Sh'], BI[n + 'Ft']], w: r[0] > 0.15 ? 1 : 0.85 }; };
@@ -182,7 +183,7 @@
       if (WK && K.side === 'e') for (const [z, y, l, w, h] of [[0.29, 0.018, 0.05, 0.026, 0.044], [0.5, 0.018, 0.07, 0.026, 0.044], [-0.2, -0.024, 0.08, 0.025, 0.053]])      // winter: white tape wound round the fore-end and the butt
         b.add(new THREE.CylinderGeometry(1, 1, l, 8, 1, true), NY, MO.xf(g[0], g[1] + y, g[2] + z, PI / 2, 0, 0, w, 1, h), MO.gear.col(NY, 0xa9aaa3));
     }
-    if (!C) MO.gear.dress({ b: b, J: J, lo: lo, on: on, kind: kind, BI: BI }, K);
+    if (!C) MO.gear.dress({ b: b, J: J, lo: lo, on: on, kind: kind, BI: BI, real: RL, face: !!face }, K);
     // --- build. The rigid parts are widened about the line of their own bone: the trunk about the spine (deeper front to back,
     //     a little narrower at the ribs so the arms stand off it), the hands about the arm, the neck thicker. Done here, on the
     //     finished parts, so pockets, straps and kit stay on the surface they were placed on. Skins are already full size, and so is
@@ -195,13 +196,17 @@
         const nx = q.N[i] / fx, nz = q.N[i + 2] / fz, l = Math.hypot(nx, q.N[i + 1], nz) || 1; q.N[i] = nx / l; q.N[i + 1] /= l; q.N[i + 2] = nz / l;
         if (trunk) { const k = 1 - 0.3 * sat((Math.abs(q.P[i]) - 0.12) / 0.06) * sat((1.47 - q.P[i + 1]) / 0.07) * sat((q.P[i + 1] - 1.0) / 0.1); q.C[i] *= k; q.C[i + 1] *= k; q.C[i + 2] *= k; } }      // the flanks, under the arms, sit in shade
       if (q.S) for (let i = 0; i < q.S.length; i += 3) { let fx = KX[nm] || 1, fz = KZ[nm] || fx; if (nm === 'head') { if (q.S[i + 1] > 1.615) continue; fx = fz = 1.17; } q.S[i] = ax + (q.S[i] - ax) * fx; q.S[i + 2] *= fz; } }
-    if (C) for (const q of b.b[U]) for (let i = 0; i < q.C.length; i += 3) { q.C[i] *= 0.6; q.C[i + 1] *= 0.5; q.C[i + 2] *= 0.42; }
+    if (C) for (const q of b.b[U] || []) for (let i = 0; i < q.C.length; i += 3) { q.C[i] *= 0.6; q.C[i + 1] *= 0.5; q.C[i + 2] *= 0.42; }
     if (WK) for (const q of b.b[U]) for (let i = 0; i < q.C.length; i += 3) { const x = q.P[i], y = q.P[i + 1], z = q.P[i + 2];      // winter: the cloth stained in big blotches over its own pattern, and
       const k = (K.tone || 1) * (1 - 0.26 * MO.smooth(0.5, 0.74, MO.vnoise(x * 5.3 + z * 3.1 + 2.2, y * 4.7 - z * 2.9 + 7.7)));      // worn darker if the loadout says (the greatcoat is grey: gear.js)
       q.C[i] *= k; q.C[i + 1] *= k; q.C[i + 2] *= k; }      // tint: the khaki wool darkened to a brown overcoat
     // a part marked bl: [bone, y0, y1] is shared with that bone below y1 (all of it below y0): a vest bends with the body
     for (const mat in b.b) for (const q of b.b[mat]) if (q.bl) { const c = q.P.length / 3, W = new Float32Array(c); for (let i = 0; i < c; i++) W[i] = MO.smooth(q.bl[1], q.bl[2], q.P[i * 3 + 1]); q.W = W; q.bone2 = BI[q.bl[0]]; }
-    const geos = {};
+    // a point with no normal (the tip of a cord) takes its triangle's: with none it was drawn as a black speck in a white glow
+    for (const mat in b.b) for (const q of b.b[mat]) for (let i = 0; i < q.N.length; i += 3) if (Math.abs(q.N[i]) + Math.abs(q.N[i + 1]) + Math.abs(q.N[i + 2]) < 0.5) { const t = i - i % 9, P = q.P, u = [0, 1, 2].map((h) => P[t + 3 + h] - P[t + h]), v = [0, 1, 2].map((h) => P[t + 6 + h] - P[t + h]), x = u[1] * v[2] - u[2] * v[1], y = u[2] * v[0] - u[0] * v[2], z = u[0] * v[1] - u[1] * v[0], l = Math.hypot(x, y, z); q.N[i] = l ? x / l : 0; q.N[i + 1] = l ? y / l : 1; q.N[i + 2] = l ? z / l : 0; }
+    const geos = {}, col0 = MO.gear.col, real = C ? coat && coat.lod : RL ? MO.real.body(EN, { cut: WK, tone: 0.92 * (WK ? K.tone || 1 : 1), wet: WK, boot: col0(null, K.boot, 1.5), glove: col0(null, K.side === 'f' ? 0x4f4636 : 0x222321, 1.3), frost: WK ? (q) => MO.gear.frost(q, K.frost) : null }) : null;      // (the photo-real body in its three sizes: real.js)
+    if (real) { const g = geos[C ? coat.mat : 'real_' + U] = real[lo ? 1 : 0]; g.userData.thin = real[2]; }
+    if (face) { const g = geos[face.mat] = face.lod[lo ? 1 : 0]; g.userData.thin = face.lod[2]; }
     /* The figure's shadow is cast by one stand-in, not by its meshes: the bigger parts merged (positions and bone weights only),
        drawn once in the shadow pass (layer 2, which only the sun's shadow camera sees) and hidden beyond the tier's figShadow
        distance. Small things (straps, buttons, pouches, what is under 12 cm, what gear.js marks ns) are left out of it, and a
@@ -210,7 +215,9 @@
       for (const mat in b.b) for (const q of b.b[mat]) { if (q.ns || q.P.length <= 108) continue; let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, z0 = 1e9, z1 = -1e9;
         for (let i = 0; i < q.P.length; i += 3) { const x = q.P[i], y = q.P[i + 1], z = q.P[i + 2]; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; if (z < z0) z0 = z; if (z > z1) z1 = z; }
         if (Math.max(x1 - x0, y1 - y0, z1 - z0) < 0.12) continue; const S = q.SH ? q.SH.P : q.S && !q.W ? q.S : q.P; big.push([q, S]); n += S.length / 3; }
+      const RG = [real && real[2], face && face.lod[2]].filter(Boolean); for (const g of RG) n += g.index.count;      // (a little inside the body it is the shadow of, or it shades it)
       const P = new Float32Array(n * 3), si = new Uint16Array(n * 4), sw = new Float32Array(n * 4); let o = 0;
+      for (const g of RG) { const A = g.attributes; for (let i = 0; i < g.index.count; i++, o++) { const j = g.index.getX(i); for (let h = 0; h < 3; h++) P[o * 3 + h] = A.position.array[j * 3 + h] - A.normal.array[j * 3 + h] * 0.016; for (let h = 0; h < 4; h++) { si[o * 4 + h] = A.skinIndex.array[j * 4 + h]; sw[o * 4 + h] = A.skinWeight.array[j * 4 + h]; } } }
       for (const [q0, S] of big) { const c = S.length / 3, q = q0.SH || q0; P.set(S, o * 3); for (let i = 0; i < c; i++) { const w = q.W && S === q.P ? q.W[i] : 1; si[(o + i) * 4] = q.VB ? q.VB[i] : q.bone; sw[(o + i) * 4] = w; if (w < 1) { si[(o + i) * 4 + 1] = q.VB ? q.V2[i] : q.bone2; sw[(o + i) * 4 + 1] = 1 - w; } } o += c; }
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('skinIndex', new THREE.BufferAttribute(si, 4)); g.setAttribute('skinWeight', new THREE.BufferAttribute(sw, 4));
       g.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 0.9, 0), 2.2); shadowGeo[key] = BD.weld(g); }
@@ -224,7 +231,7 @@
   }
   /* the figure once more for a man further off than figThin metres (MO.body.thin), made with the rig, before play */
   const thins = {}, CELL = 0.035;
-  const thinOf = (key) => { if (!thins[key]) { const o = thins[key] = {}; for (const mat in rigs[key]) o[mat] = MO.body.thin(rigs[key][mat], CELL, BI.gun); } return thins[key]; };
+  const thinOf = (key) => { if (!thins[key]) { const o = thins[key] = {}; for (const mat in rigs[key]) o[mat] = rigs[key][mat].userData.thin || MO.body.thin(rigs[key][mat], CELL, BI.gun); } return thins[key]; };
   const dressed = {};
   function makeBody(kind) {
     const group = new THREE.Group(), bones = {}, list = [];

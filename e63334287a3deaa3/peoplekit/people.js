@@ -19,13 +19,13 @@
  */
 (function () {
 'use strict';
-const T = window.THREE, MK = window.MK; if (!T || !MK || window.RealPeople || parseInt(T.REVISION, 10) < 152) return;
+const T = window.THREE, MK = window.MK || { clamp: (v, a, b) => Math.min(b, Math.max(a, v)) }; if (!T || window.RealPeople || parseInt(T.REVISION, 10) < 152) return;
 const RP = window.RealPeople = { ready: false, body: {}, head: {} }, VERSION = '1', TAU = Math.PI * 2, { clamp } = MK;
 const HERE = document.currentScript ? document.currentScript.src.replace(/[^/]*$/, '') : '../peoplekit/', SHARED = HERE + '../longspur/assets/people/';
 
 // ---------- the cast ----------
-// The bodies here: `kit` a footballer. The rest are Longspur's (its people.js says what each one's two dyes colour).
-const OWN = { kit: 1 };
+// The bodies here: `kit` a footballer, `soldier` in a combat uniform (WWII: Frontline cuts it to its own figure: ironveil/js/real.js). The rest are Longspur's (its people.js says what each one's two dyes colour).
+const OWN = { kit: 1, soldier: 2 };      // (1: takes a kit picture)
 // The heads: whose hair looks like which of MK.human's styles, and `b` how much beard (0-1). own: in this folder, else in Longspur's
 const HEADS = RP.heads = {
   fair: { own: 1, s: ['buzz', 'fade', 'short'], b: 0 }, stubble: { own: 1, s: ['short', 'buzz'], b: 0.5 }, crop: { own: 1, s: ['short', 'fade'], b: 0.1 }, blond: { own: 1, s: ['short', 'side', 'flat'], b: 0 },
@@ -140,7 +140,7 @@ const MAP = `
 const NMAP = T.ShaderChunk.normal_fragment_maps.replace('vec3 mapN = texture2D( normalMap, vNormalMapUv ).xyz * 2.0 - 1.0;', 'vec3 mapN = vec3( rpN.xy * 2.0 - 1.0, 0.0 ); mapN.z = sqrt( max( 0.0, 1.0 - dot( mapN.xy, mapN.xy ) ) );');
 if (NMAP === T.ShaderChunk.normal_fragment_maps) console.warn('peoplekit: the normal map patch found nothing to edit');
 function material(o, body, head, u) {
-  const low = !!o.low, kit = !!OWN[u.bodyKey], p = { map: o.map || (kit ? plain(o.top, o.bottom) : blank()), side: T.DoubleSide, shadowSide: T.BackSide }; if (!low) { p.normalMap = body.nrm; p.metalness = 0; p.roughness = 1; }
+  const low = !!o.low, kit = OWN[u.bodyKey] === 1, p = { map: o.map || (kit ? plain(o.top, o.bottom) : blank()), side: T.DoubleSide, shadowSide: T.BackSide }; if (!low) { p.normalMap = body.nrm; p.metalness = 0; p.roughness = 1; }
   const m = low ? new T.MeshLambertMaterial(p) : new T.MeshStandardMaterial(p), rim = low ? 0 : o.rim || 0, rc = MK.rgb(o.rimColor || '#cfe2ff').map((v) => v.toFixed(4)).join(','); if (kit) m.defines = Object.assign(m.defines || {}, { RP_KIT: '' }); m.userData.u = u.uni;
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, u.uni);

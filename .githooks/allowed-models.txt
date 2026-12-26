@@ -2,6 +2,8 @@
 # The photo-real people for the realistic games (Arjun, 26 December 2026: "Photo-real people from Longspur"): peoplekit/
 e63334287a3deaa3/peoplekit/assets/b_kit.glb
 e63334287a3deaa3/peoplekit/assets/b_kit_s.glb
+e63334287a3deaa3/peoplekit/assets/b_soldier.glb
+e63334287a3deaa3/peoplekit/assets/b_soldier_s.glb
 e63334287a3deaa3/peoplekit/assets/h_afro.glb
 e63334287a3deaa3/peoplekit/assets/h_afro_s.glb
 e63334287a3deaa3/peoplekit/assets/h_blond.glb
