@@ -673,6 +673,13 @@ the way it points (`plantFeet`, `u.pl`). The head, chest and gun follow the view
 moves legs: hit boxes, the head, speeds and what is sent are as before. Off with reduced motion, past 70 m, down, crawling,
 kneeling and in the air. `u.tn` is each leg's own twist, which `fitFeet` uses on a slope.
 
+**Bot team-mates and a knocked-down team-mate (December 2026):** in Duos and Trios a bot goes to the nearest team-mate who is
+down, however far off and on whatever floor or height (`sqBotGoal`), and picks them up. A fight it can see and the storm still
+come first. Before, it only noticed one within 45 m and less than 2 m higher or lower, and otherwise went looting while you bled out.
+Measured with the other teams standing still (30 knock-downs, 30 to 120 m and from upstairs): picked up 11 before, 25 now; the rest
+are mostly 90 m and more, where the 29 s of bleeding runs out. Bot behaviour only: nothing new is sent. Online the host runs the
+bots, so the host's page is the one that has to be up to date.
+
 **Down, picking up and healing (December 2026):** knocked down in Duos or Trios, the knees give, then the body comes down on its hands
 (`u.dk`, .55 s), and getting up is the same backward; the camera goes down and up with it (`camLow`). They crawl on hands and
 knees, left hand with right knee (`lowBody`, `lowArms`, `crawlAt`): each stays where it came down while the body goes over it, also

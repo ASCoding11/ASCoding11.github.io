@@ -392,6 +392,19 @@ export default {
       await t.page.keyboard.down('g'); await t.run(3700); t.same((await at(mate))[1], true, 'your team-mate, still down after 3.7 seconds of picking up'); await t.run(500); await t.page.keyboard.up('g'); t.same(await at(mate), [true, false, 30], 'your team-mate after 4.2 seconds: picked up with a little health'); await hit(t, 'me', 500, other); t.same((await at('me')).slice(0, 2), [true, true], 'you, shot with your team-mate up: down, not out'); await t.run(2000); const hp = (await at('me'))[2]; t.check(hp < 97 && hp > 85, `health after two seconds down is ${hp}`);
       await hit(t, mate, 500, other); await t.run(100); t.same([(await at(mate))[0], (await at('me'))[0], await left()], [false, false, 10], 'the two of you with both down, and how many are left'); await t.needs(() => !document.querySelector('#end').hidden, 6000, 'the end screen never came'); t.same(await t.text('#endTitle'), '#6', 'your team’s place, first out of six');
     } },
+    'your bot team-mate comes to pick you up from far off, up or down a slope': { spec: mode('du'), test: async t => {
+      await field(t);
+      const set = await t.eval(() => { const D = __dz, p = D.player, tm = D.teamOf(D.roster[0]), mate = [...D.bots.values()].find(b => D.teamOf(b.id) === tm); clearInterval(__pin); window.__mate = mate;
+        for (const b of D.bots.values()) if (b !== mate) { b.ai = null; b.pos.set(232, D.groundAt(232, 232, 80), 232); }
+        // open ground 55 to 70 m off, and at least 2.2 m higher or lower than where you are
+        for (let r = 55; r <= 70; r += 3) for (let a = 0; a < 6.3; a += 0.2) { const x = p.pos.x + Math.cos(a) * r, z = p.pos.z + Math.sin(a) * r; if (x < 20 || z < 20 || x > 220 || z > 220 || D.bldAt(x, z)) continue; const y = D.groundAt(x, z, 80); if (y < 0.5 || Math.abs(y - p.pos.y) < 2.2 || Math.abs(y - D.walkH(x, z)) > 0.3) continue;
+          mate.st = 'ground'; mate.local = mate.alive = mate.present = true; mate.pos.set(x, y, z); mate.vel.set(0, 0, 0); mate.hp = 100; mate.ai.goal = null; mate.ai.path = []; mate.ai.target = null; return [Math.round(r), +(y - p.pos.y).toFixed(1)]; }
+        return null; });
+      t.need(set, 'no open ground at another height 55 to 70 m off');
+      await hit(t, 'me', 500, 'b1'); t.same(await t.eval(() => [__dz.player.alive, !!__dz.player.dn]), [true, true], 'you, shot with your team-mate up');
+      await t.run(29000); const got = await t.eval(() => [__dz.player.alive, !!__dz.player.dn, Math.round(__mate.pos.distanceTo(__dz.player.pos))]);
+      t.check(got[0] && !got[1], `your team-mate started ${set[0]} m off (${set[1]} m up or down) and did not pick you up: it is ${got[2]} m away and you are ${got[0] ? 'still down' : 'out'}`);
+    } },
     'down, you crawl on hands and knees that stay where you put them; picking up is done on one knee, and a drink goes to the mouth': { spec: mode('du'), test: async t => {
       await field(t); const [mate, other] = await t.eval(() => { const D = __dz, tm = D.teamOf(D.roster[0]); return [[...D.bots.keys()].find(id => D.teamOf(id) === tm), [...D.bots.keys()].find(id => D.teamOf(id) !== tm)]; });
       // where your hands, knees, head and mouth are, in metres above the ground and along the way you face
@@ -1338,6 +1351,8 @@ export default {
     { name: 'a knee raised for a slope comes forward over the belt', find: 'THIGH_BACK=.18,', put: 'THIGH_BACK=0,', test: 'running onto and off a ramp, the shoes stay on top of it and the thighs behind the belt' },
     { name: 'uphill the stride is cut to a shuffle', find: 'THIGH_MOST=1.6,', put: 'THIGH_MOST=.55,', test: 'running up a ramp, the stride stays a stride: a high front knee, a long back leg' },
     { name: 'the thighs have open ends', find: 'for(let k=0;k<UP.length-1;k++)', put: 'for(let k=0;k<0;k++)', test: 'running any way, no open trouser leg shows under the belt' },
+    { name: 'a bot only notices a team-mate down close by', find: 'sqDownMate(b,1e4,true)', put: 'sqDownMate(b,45,true)', test: 'your bot team-mate comes to pick you up from far off, up or down a slope' },
+    { name: 'a bot only notices a team-mate down on its own level', find: 'sqDownMate(b,1e4,true)', put: 'sqDownMate(b,1e4)', test: 'your bot team-mate comes to pick you up from far off, up or down a slope' },
     { name: 'walls are free', find: 'if(tryBuild(sp,p)){p.mats-=COST;', put: 'if(tryBuild(sp,p)){', test: 'a wall costs ten scrap, and there is none without' },
     { name: 'healing with the eyes ahead', find: 'u.bones[7].rotation.x-=.7*u.hk', put: 'u.bones[7].rotation.x-=0*u.hk', test: 'healing is seen from behind: the kit up at the chest and out past the body, the eyes on it, and putting it away part-way does not snap' },
     { name: 'the eyes snap up when a heal is put away', find: 'u.hk<.01?0:u.hk*(1-k8)', put: '0', test: 'healing is seen from behind: the kit up at the chest and out past the body, the eyes on it, and putting it away part-way does not snap' },

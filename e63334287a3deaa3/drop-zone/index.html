@@ -7441,10 +7441,10 @@ function sqSetup(){sqEnd=sqGone=0;player.dn=false;player.revT=0;
 // is anyone else on e's team still up (not down, not out)?
 function mateUp(e){const me=sqId(e),t=teamOf(me);if(t==null)return false;
   for(const id of roster){if(id===me||teamOf(id)!==t)continue;const m=entById(id);if(m&&m.alive&&!m.dn&&(m===player?inMatch:m.bot||remoteFresh(id)))return true}return false}
-// the nearest downed team-mate within r of e (on about the same level)
-function sqDownMate(e,r){const me=sqId(e),tm=teamOf(me);if(tm==null)return null;let best=null,bd=r||REV_R;
+// the nearest downed team-mate within r of e (on about the same level; anyY: on any level)
+function sqDownMate(e,r,anyY){const me=sqId(e),tm=teamOf(me);if(tm==null)return null;let best=null,bd=r||REV_R;
   for(const id of roster){if(id===me||teamOf(id)!==tm)continue;const m=entById(id);if(!m||!m.alive||!m.dn||(m!==player&&!m.present))continue;
-    const d=Math.hypot(m.pos.x-e.pos.x,m.pos.z-e.pos.z);if(d<bd&&Math.abs(m.pos.y-e.pos.y)<2){bd=d;best=m}}return best}
+    const d=Math.hypot(m.pos.x-e.pos.x,m.pos.z-e.pos.z);if(d<bd&&(anyY||Math.abs(m.pos.y-e.pos.y)<2)){bd=d;best=m}}return best}
 function downFeed(by,v){const nm=u=>u===myId()?T('You'):esc(nameOf(u))+(isBotId(u)?'<span class="bt">BOT</span>':'');feed((by?nm(by)+' <b>⟶</b> ':'')+nm(v)+T(' · down'),by===myId()?'you':v===myId()?'them':'info')}
 // "You picked up Ana", "Ana picked up you", "Ana picked up Leo" (one sentence each, so it reads right in Spanish too)
 function pickedUp(meA,meB,a,b){return meA?T('You picked up {b}',{b}):meB?T('{a} picked up you',{a}):T('{a} picked up {b}',{a,b})}
@@ -7478,7 +7478,7 @@ function botDown(b,dt,t){
 }
 // where a bot goes in Duos and Trios before its own looting: to a downed team-mate, or back to its person when far behind
 function sqBotGoal(b){
-  const ai=b.ai,m=sqDownMate(b,45);if(m)return{x:m.pos.x,y:m.pos.y,z:m.pos.z,rev:sqId(m)};
+  const ai=b.ai,m=sqDownMate(b,1e4,true);if(m)return{x:m.pos.x,y:m.pos.y,z:m.pos.z,rev:sqId(m)};   // (however far off and on whatever floor: nobody else is coming)
   if(ai.follow){const h=entById(ai.follow);if(h&&h.alive&&(h===player||h.present)&&h.st==='ground'&&!h.dn&&Math.hypot(h.pos.x-b.pos.x,h.pos.z-b.pos.z)>24){if(!ai.fo)ai.fo=[(Math.random()-.5)*10,(Math.random()-.5)*10];return{x:clamp(h.pos.x+ai.fo[0],8,MAP-8),z:clamp(h.pos.z+ai.fo[1],8,MAP-8)}}}
   return null;
 }
