@@ -42,6 +42,9 @@ The two must agree.
 - It was trained on UJI Pen Characters v2 (UCI Machine Learning Repository, CC BY 4.0), EMNIST letters (from NIST Special Database 19, public
   domain) and handwriting typefaces with open licences, drawn in many pens, sizes, tilts and blurs. The credit is in `reader-data.js` too. Don't
   add data that is for research only (IAM is).
+- How often letters follow each other (`tri`) is counted from text anyone may use: Project Gutenberg books, US presidential speeches, the CC0
+  sites plainlanguage.gov, 18f.gsa.gov and digitalgov.gov, and this site's own trivia and news. Read a text collection's licence before using it:
+  the Brown Corpus is non-commercial, and NLTK's web text gives no licence. The first version of the table used both and was replaced.
 - To check a change, use photos with shadows, ruled lines, a desk around the paper and a dim room, not only clean scans: that is where the
   version before this one went wrong.
 
