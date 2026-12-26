@@ -240,11 +240,14 @@ export default {
       const land = async (x, z, yaw) => {
         await t.eval(([x, z, yaw]) => { const P = SR.G.player, W = SR.W; P.god = true; SR.G.foes.forEach(f => { f.ghost = true; });
           const f = (a, b) => W.floor(a, 80, b).y, gy = f(x, z); if (yaw === null) yaw = Math.atan2(f(x + 1, z) - f(x - 1, z), f(x, z + 1) - f(x, z - 1));
+          if (!SR.FX.__mark) { SR.FX.__mark = SR.FX.mark; SR.FX.mark = function (...q) { window.__mk = q; return SR.FX.__mark.apply(this, q); }; } window.__mk = null;
           P.place(x, gy + 1.6, z, yaw); P.mode = 'air'; SR.Cam.snap(yaw, -.25); P.vel.set(0, -26, 0); }, [x, z, yaw]);
         await t.until(() => SR.G.player.mode === 'ground', 4000, 'the drop does not land'); await t.run(250);
         return t.eval(() => { const P = SR.G.player, W = SR.W, A = P.actor, V = THREE.Vector3; A.root.updateMatrixWorld(true); const o = { lie: A.plane ? A.plane.length() : 0 };
           for (const n of ['foot_l', 'foot_r', 'hand_r', 'calf_r']) { const q = A.bones[n].getWorldPosition(new V()); o[n] = Math.round((q.y - W.floor(q.x, q.y + .8, q.z).y) * 100);
             const s = Math.sin(A.root.rotation.y), c = Math.cos(A.root.rotation.y), h = W.ray(q.x, q.y, q.z, -s, 0, -c, 2); if (n === 'foot_r') o.behind = h && h.box ? Math.round(h.t * 100) : null; }
+          // how far the broken stone under him is off the ground a metre to each side of it, along the way it was laid
+          const m = window.__mk; if (m) o.stone = Math.round(Math.max(...[[1, 0], [-1, 0], [0, 1], [0, -1]].map(([dx, dz]) => Math.abs(m[1] - (m[3] * dx + m[5] * dz) / m[4] - W.floor(m[0] + dx, m[1] + 1.2, m[2] + dz).y))) * 100);
           return o; });
       };
       const flat = await land(410, 708, 0);
@@ -252,6 +255,7 @@ export default {
       for (const [x, z] of [[268, 744], [308, 784]]) {
         await t.run(1500); const a = await land(x, z, null), how = x + ',' + z + ' ' + JSON.stringify(a) + ', flat ' + JSON.stringify(flat);
         for (const n of ['foot_l', 'foot_r', 'hand_r', 'calf_r']) t.check(Math.abs(a[n] - flat[n]) <= 12, n + ' is not where the slope is: ' + how);
+        t.check(a.stone <= 15, 'the broken stone does not lie along the slope: ' + how);
       }
       await t.run(1500); t.check(await t.eval(() => !SR.G.player.actor.lie), 'still leaning after he has got up');
       const w = await land(407.14, 740, -Math.PI / 2);
@@ -379,6 +383,7 @@ export default {
     { name: 'a lamp never goes out', file: 'js/levels/patrol.js', find: 'lamp.k = lamp.n / lamp.par;', put: 'lamp.k = 1;', test: 'Patrol: a lamp is kept if you are in time, and the lamps of all nights earn paint' },
     { name: 'the hard landing holds one arm out like a signpost', file: 'js/poses.js', find: 'arm([.56, -.64, -.53], [.38, -.66, -.65], [.30, -.62, -.72]', put: 'arm([.74, .30, -.60], [.60, .52, -.61], [.5, .4, -.76]', test: 'a hard landing reads from behind: down low, the fist at the ground, no arm stuck out' },
     { name: 'a hard landing stands level in a hillside', file: 'js/bird.js', find: 'var gx = side(LIE, 0), gz = side(0, LIE),', put: 'var gx = 0, gz = 0,', test: 'a hard landing lies with what it landed on: along a slope, and clear of a wall behind him' },
+    { name: 'the broken stone of a landing stays level in a hillside', file: 'js/bird.js', find: 'lieX(p, 1, 0), 1, lieX(p, 0, 1),', put: '0, 1, 0,', test: 'a hard landing lies with what it landed on: along a slope, and clear of a wall behind him' },
     { name: 'a hard landing puts a leg through the wall', file: 'js/bird.js', find: 'actor.nudgeZ = push(-s, -c) * lieK;', put: 'actor.nudgeZ = 0;', test: 'a hard landing lies with what it landed on: along a slope, and clear of a wall behind him' },
     { name: 'the men sink into the harbour paving', file: 'js/foes.js', find: 'a.root.position.y += a.up;', put: '', test: 'a man on the raised paving round the harbour is drawn standing on it, and is where he was' },
     { name: 'the take-off has no push', file: 'js/bird.js', find: "show('leap', S.leap > 0 && !gnd ? 1 : 0", put: "show('leap', 0", test: 'taking off, the suit pushes itself long off the ground before it gathers its knees, and leaves on the same frame' },

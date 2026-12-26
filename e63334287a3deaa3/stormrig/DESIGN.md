@@ -374,6 +374,7 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   back's), it read as a man standing up with one arm out. Drawing only: how long he is held is still `S.hardT`.
 * **It lies with the ground.** On a slope the landing tilts with the hill, so fist, knee and both feet meet it
   together; by a wall it moves a little off the stone instead of putting a leg into it. The player does not move.
+  The broken stone it leaves lies along the slope too, or half of it is in the hill and half in the air.
 * **The take-off pushes.** Off the ground the suit is drawn as one long line, legs straight and toes down, arms
   driven down behind the hips, and only then gathers a knee. From a run it takes a moment longer to lie flat.
   It leaves the ground on the same frame as before.
