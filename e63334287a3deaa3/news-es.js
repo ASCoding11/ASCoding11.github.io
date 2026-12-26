@@ -7,6 +7,12 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Handwriting now reads whole words from your photos": "Handwriting ahora lee palabras enteras de tus fotos",
+    "Website": "Sitio web",
+    "Open Handwriting": "Abrir Handwriting",
+    "Photograph a note you already wrote, and a new reader we trained ourselves looks at whole words instead of one letter at a time.": "Fotografía una nota que ya escribiste y un nuevo lector, entrenado por nosotros, mira palabras enteras en vez de una letra a la vez.",
+    "In our tests on real photos it found close to twice as many words as before.": "En nuestras pruebas con fotos reales encontró casi el doble de palabras que antes.",
+    "It runs on your own device, so your photo stays with you.": "Funciona en tu propio dispositivo, así que tu foto se queda contigo.",
     "Real-looking fans fill the stands": "Aficionados realistas llenan las gradas",
     "The crowds in Pitchside, Fastbreak and Blitzline are photo-real people now, not little dolls: they sit, clap and jump up with both arms in the air when you score.": "El público de Pitchside, Fastbreak y Blitzline ahora es de personas fotorrealistas, no de muñequitos: se sientan, aplauden y saltan con los brazos en alto cuando marcas.",
     "Blitzline's sidelines have real-looking staff too.": "Las bandas de Blitzline también tienen personal de aspecto realista.",

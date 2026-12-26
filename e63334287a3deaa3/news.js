@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-26', version: '2.242.1', title: 'Handwriting now reads whole words from your photos', kind: 'fix',
+     tags: ['Website'], link: {text: 'Open Handwriting', href: '/handwriting/'}, items: [
+      'Photograph a note you already wrote, and a new reader we trained ourselves looks at whole words instead of one letter at a time.',
+      'In our tests on real photos it found close to twice as many words as before.',
+      'It runs on your own device, so your photo stays with you.']},
     {date: '2026-12-26', version: '2.242', title: 'Real-looking fans fill the stands', kind: 'feature',
      items: [
       'The crowds in Pitchside, Fastbreak and Blitzline are photo-real people now, not little dolls: they sit, clap and jump up with both arms in the air when you score.',
