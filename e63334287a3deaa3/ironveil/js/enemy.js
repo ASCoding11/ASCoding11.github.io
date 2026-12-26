@@ -497,7 +497,7 @@
         if (cv && (MO.time > cv.until || know && (d < 5.5 || Math.hypot(cv.px - px, cv.pz - pz) > 6))) this.cover = null;       // time is up, you are close, or you have moved round him (as far as he can tell)
         /* a badly hurt rifleman falls back, once, to something solid further from you (campaign; not an officer, a man on
            his charge or anyone the mission has sent) */
-        if (smart() && !this.fell && this.kind === 'r' && this.hp < T.hp.r * T.back.hp && this.job !== 'officer' && !(this.rushT > MO.time) && !(know && d < 5.5) && !this.runTo && !this.climb && !(this.onto > MO.time) && this.perch === undefined && this.downT < 0 && MO.time > (this.backT || 0) && MO.time - this.seen.t < 8) {
+        if (smart() && !this.fell && this.kind === 'r' && this.hp < T.hp.r * T.back.hp && this.job !== 'officer' && !(this.rushT > MO.time) && Math.hypot(kx - this.x, kz - this.z) >= 5.5 && !this.runTo && !this.climb && !(this.onto > MO.time) && this.perch === undefined && this.downT < 0 && MO.time > (this.backT || 0) && MO.time - this.seen.t < 8) {
           this.backT = MO.time + 0.7; const c = this.findCover(px, pz, P.pos.y + P.eye - 0.15, true);
           if (c) { this.fell = true; if (this.role) MO.flank.drop(this, true); this.cover = { x: c.x, z: c.z, px: kx, pz: kz, until: MO.time + T.back.stay, t: 2, up: false, back: true }; this.path = null; this.noPathT = 0; this.goTo(c.x, c.z); } }
         if (this.cover) { const c = this.cover; face = toYou;

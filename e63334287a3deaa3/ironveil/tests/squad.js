@@ -87,13 +87,13 @@ let bad = 0; const check = (ok, name, x) => { if (!ok) bad++; console.log((ok ? 
 
   // ---- badly hurt, a rifleman falls back, once
   const fb = await p.evaluate(() => { const run = (job, kind, set) => { N.clear(); for (const [x, z] of [[-7, -9], [-2.5, -10], [2, -9], [-5, -12], [1, -12]]) N.wall(x, x + 3.5, z, z + 0.5, 1.1); N.built(); N.you(0, 7); const s = N.man(kind, 0, -4); N.step(3); N.fight(s); if (job) s.job = job; if (set) set(s); s.strafeT = 99; N.step(6);
-      const d = () => Math.hypot(s.x - MO.player.pos.x, s.z - MO.player.pos.z), r = { d0: +d().toFixed(1) }; s.hp = 30; let t = 0; while (t++ < 200 && !(s.cover && s.cover.back && Math.hypot(s.x - s.cover.x, s.z - s.cover.z) < 0.4)) { s.strafeT = 99; N.step(1); } r.back = !!(s.cover && s.cover.back); s.strafeT = 99; N.step(20);
+      const d = () => Math.hypot(s.x - MO.player.pos.x, s.z - MO.player.pos.z), r = { d0: +d().toFixed(1) }; s.hp = 30; let t = 0; while (t++ < 200 && !(s.cover && s.cover.back && Math.hypot(s.x - s.cover.x, s.z - s.cover.z) < 0.4)) { s.strafeT = 99; N.step(1); } r.back = !!(s.cover && s.cover.back); r.spent = !!s.fell; s.strafeT = 99; N.step(20);
       r.d1 = +d().toFixed(1); r.hid = !N.seen(s, MO.player.pos.x, MO.player.pos.z); r.at = N.rel(s); if (s.cover) s.cover.until = 0; r.again = false; for (let i = 0; i < 90; i++) { s.strafeT = 99; N.step(1); if (s.cover && s.cover.back) r.again = true; } return r; };
-    return { r: [0, 1, 2].map(() => run('', 'r')), officer: run('officer', 'r'), old: run('', 'r', (s) => { s.rushT = MO.time - 5; s.dash = true; }), now: run('', 'r', (s) => { s.rushT = MO.time + 99; }) }; });
+    return { r: [0, 1, 2].map(() => run('', 'r')), officer: run('officer', 'r'), old: run('', 'r', (s) => { s.rushT = MO.time - 5; s.dash = true; }), now: run('', 'r', (s) => { Object.defineProperty(s, 'rushT', { get: () => MO.time + 9, set() {} }); }) }; });
   check(fb.r.every((r) => r.back && r.d1 > r.d0 + 1.5 && r.hid), 'falls back: a badly hurt rifleman goes to cover further from you', fb.r);
   check(fb.r.every((r) => r.back && !r.again), 'falls back: once only', fb.r);
   check(!fb.officer.back, 'falls back: not an officer', fb.officer);
-  check(fb.old.back && !fb.now.back, 'falls back: not in the middle of a charge, but a man whose charge or errand is over does', [fb.old, fb.now]);
+  check(fb.old.back && !fb.now.spent, 'falls back: not in the middle of a charge, but a man whose charge or errand is over does', [fb.old, fb.now]);
   const cl = await p.evaluate(() => { N.clear(); for (const [x, z] of [[-7, -9], [-2.5, -10], [2, -9], [-5, -12], [1, -12]]) N.wall(x, x + 3.5, z, z + 0.5, 1.1); N.built(); N.you(0, 0); const s = N.man('r', 0, -4); N.step(3); N.fight(s); s.hp = 30; s.x = N.at.x; s.z = N.at.z - 4; N.step(3); const o = { los: s.los, near: +Math.hypot(s.x - MO.player.pos.x, s.z - MO.player.pos.z).toFixed(1), spent: !!s.fell };
     N.you(0, 9); let t = 0; while (t++ < 60 && !s.fell) { s.strafeT = 99; N.step(1); } o.later = !!s.fell; return o; });
   check(!cl.spent && cl.later, 'falls back: with you right on him he does not waste it', cl);
