@@ -806,7 +806,8 @@
     var mW = M.smooth(s / (0.45 * sc));
     // the clips, speeds and cycle length of this frame's gait
     // (somebody who stops dead or leaves the ground keeps the stride they were in while it fades: picking the walk for a speed of nothing changed every limb in one frame)
-    var gs = this._gs == null || snap ? s : s < 0.05 && this._mW > 0.02 ? this._gs : M.approach(this._gs, s, 70, dt); this._gs = gs;
+    // (stepping sideways, the walk and the run hold the hips a good way apart: somebody who stops in three frames went from one to the other in one of them, and the whole trunk with it)
+    var gs = this._gs == null || snap ? s : s < 0.05 && this._mW > 0.02 ? this._gs : M.approach(this._gs, s, this._sw > 0.5 ? M.lerp(3.5, 70, M.sat(Math.max(s, this._gs) - 1.3)) : 70, dt); this._gs = gs;
     var gl = this._gl; gl.length = 0;
     var Ts = 0, Vs = 0, Ws = 0, Rm = 0;
     for (var g = 0; g < 3; g++) {
@@ -970,7 +971,7 @@
     var cs = Math.min(1, Math.max(aimNow, gd, 0.5 * (we.low + we.pLow), this._sw * mW, we.butt)) * free * (1 - this._strikeW);
     if (cs > 0.01 && lod < 2) {
       b.upperarm_l.getWorldPosition(_hv); b.upperarm_r.getWorldPosition(_wv); _hv.sub(_wv);
-      var cy = Math.atan2(-_hv.z, _hv.x), blade = (-24 * we.shoulder - 7 * we.pAim - 10 * we.low) * D + this._buttTurn() * we.butt;
+      var cy = Math.atan2(-_hv.z, _hv.x), blade = (-24 * we.shoulder - 7 * we.pAim - 10 * we.low) * D + this._buttTurn() * we.butt + (this.stand && this.stand.blade || 0);
       var dy = M.clamp(M.wrap(this.root.rotation.y + blade - cy), -1.4, 1.4) * cs;
       if (Math.abs(dy) > 1e-3) { rotWorld(b.spine_01, _q.setFromAxisAngle(UP, dy * 0.3)); rotWorld(b.spine_02, _q.setFromAxisAngle(UP, dy * 0.35)); rotWorld(b.spine_03, _q.setFromAxisAngle(UP, dy * 0.35)); }
     }
