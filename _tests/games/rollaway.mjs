@@ -4,6 +4,18 @@ const over = () => __ra.G.over && !document.querySelector('#over').hidden;
 const offTheEdge = async t => { if (t.touch) { const [x, y] = await t.mid('#view'); await t.finger('touchStart', [[x, y]]); await t.finger('touchMove', [[x + 90, y]]); await t.needs(over, 20000, 'steering hard to one side never ended the run'); await t.finger('touchEnd'); } else { await t.page.keyboard.down('ArrowRight'); await t.needs(over, 20000, 'steering hard to one side never ended the run'); await t.page.keyboard.up('ArrowRight'); } };
 const save = (t, v) => t.page.addInitScript(v => { if (!sessionStorage.__put) { sessionStorage.__put = 1; localStorage['rollaway:save'] = v; } }, JSON.stringify(v)).then(() => t.load(true));
 
+const digits = async (t, sel) => +(await t.text(sel)).replace(/\D/g, '');
+const OLD = 'bests from the old track keep the balls they opened, and a new run leaves them alone', SETTINGS = 'mouse steering and the steering strength from Settings work, and are still set after opening the game again', HAZARDS = 'sliders, hammers, crushers, rotors and moving walls each end the run, and it says which it was', GATES = 'every 500 m and passing your best are called out on the way, and it gets faster further down';
+// puts the ball just before the first hazard of a kind that will be right in its way when it gets there (by where that is, not by the game's own hit test), with nothing else around
+const aim = (t, type) => t.eval(type => {
+  const { G, RA } = __ra, tr = G.tr; tr.ensure(30000);
+  for (const h of tr.haz) if (h.type === type && h.s > 150 && Math.abs(tr.bAt(h.s)) + Math.abs(tr.kAt(h.s)) < 1e-3) {
+    const o = RA.hazPos(h, tr.tAt(h.s), {}); if (type === 'pend' && o.y > 1 || type === 'stamp' && o.f < 0.9) continue;      // (swung up, or not up yet)
+    for (const u of type === 'sweep' ? [o.u - h.gw / 2 - 0.5, o.u + h.gw / 2 + 0.5] : [o.u]) { const p = tr.support(h.s - 5, u, tr.tAt(h.s - 5), 1e9, 0, {}); if (!p.ok || u < p.ua + 0.5 || u > p.ub - 0.5) continue; tr.haz = [h]; tr.gems = []; G.st = Object.assign(RA.newState(tr, h.s - 5), { u }); G.prev = RA.copy(G.st); G.forceSteer = 0; return true; }
+  }
+  return false;
+}, type);
+
 export default {
   ready: () => window.__ra && __ra.G.st,
   opened: async t => { if (await t.seen('#howGo')) { await t.fits('How to play'); await t.press('#howGo'); } },      // a new player gets the rules first
@@ -53,8 +65,44 @@ export default {
       await t.press('#runBtn'); await t.run(1200); const a = await st(t); t.check(a.d > 15, 'the ball is not rolling'); await t.key('r'); const b = await st(t); t.check(b.d < 5 && b.score < 5 && !b.over && b.seed !== a.seed, `after R the ball is at ${b.d.toFixed(1)} m, on ${b.seed === a.seed ? 'the same' : 'a new'} course`); await offTheEdge(t); await t.key(' '); const c = await st(t); t.check(c.d < 5 && !c.over && !await t.seen('#over'), 'Space after the end did not start a new run');
       await offTheEdge(t); await t.key('Escape'); t.same([(await st(t)).mode, await t.seen('#menu'), await t.text('#bRuns')], ['menu', true, '3'], 'the title after Escape, and the runs counted there');
     },
+    [OLD]: async t => {
+      const day = '20261220', old = { v: 1, best: 4321, bestD: 1600, runs: 7, gems: 12, ball: 'glacier', how: 1, daily: { day, best: 900, bestD: 800 } }; await save(t, old);
+      const menu = async runs => { t.same([(await t.text('#cBest')).match(/[\d,]+/g).map(x => +x.replace(',', '')), await digits(t, '#bRuns'), await digits(t, '#bGems')], [[1600, 4321], runs, 12], 'the old bests, the runs and the shards on the menu'); const [all, shut, used] = await t.eval(() => [document.querySelectorAll('#balls button').length, [...document.querySelectorAll('#balls .lock .need')].map(e => +e.textContent.replace(/\D/g, '')), [...document.querySelectorAll('#balls button')].findIndex(e => e.getAttribute('aria-pressed') === 'true')]); t.check(shut.length < all - 1 && shut.every(m => m > 1600), `of ${all} balls these are still shut after a best of 1,600 m: ${shut}`); t.same(used, 2, 'the ball in use, counted from 0'); };
+      await menu(7); t.same([/\d/.test(await t.text('#runSub')), /\d/.test(await t.text('#daySub'))], [false, false], 'whether there is a best on the new track, and one for today, before a run on it'); await t.press('#runBtn'); await offTheEdge(t); const m = await digits(t, '#oDist'); t.check(m < 1600 && await t.seen('#oNew'), `the first run on the new track, ${m} m, is not a best there`); await t.press('#oMenu'); await menu(8); t.same(await digits(t, '#runSub'), m, 'the best on the new track');
+      await t.load(true); await menu(8); t.same(await digits(t, '#runSub'), m, 'the same after opening the game again');
+    },
+    [SETTINGS]: async t => {
+      const W = await t.eval(() => innerWidth), u = async () => (await st(t)).u, moved = async act => { await t.key('r'); await t.run(150); const a = await u(); await act(); return await u() - a; }, right = () => t.key('ArrowRight', 350), mouse = async k => { await t.page.mouse.move(W * k, 300); await t.run(350); }, strength = async (from, key) => { await t.press(from); await t.page.focus('#sens'); await t.key(key); };
+      await strength('#setBtn', 'Home'); await t.press('#setDone'); await t.press('#runBtn'); const weak = await moved(right); t.check(weak > 0.05, `the arrow at the lowest strength moved the ball ${weak.toFixed(2)}`); t.check(Math.abs(await moved(() => mouse(0.9))) < 0.02, 'the mouse steers before that is turned on'); await mouse(0.5);
+      await t.key('Escape'); await strength('#pSet', 'End'); await t.press('#mouse'); await t.press('#setDone'); t.check(await t.seen('#pause'), 'Done does not go back to the pause'); await t.press('#resume'); await mouse(0.5); const strong = await moved(right); t.check(strong > weak * 1.6, `the arrow moved the ball ${strong.toFixed(2)} at the highest strength, ${weak.toFixed(2)} at the lowest`);
+      const sides = async when => { await mouse(0.5); const r = await moved(() => mouse(0.9)); await mouse(0.5); const l = await moved(() => mouse(0.1)); t.check(r > 0.15 && l < -0.15, `the mouse on the right and on the left moved the ball ${r.toFixed(2)} and ${l.toFixed(2)} ${when}`); }; await sides('once turned on');
+      await t.load(true); await t.press('#setBtn'); t.same(await t.eval(() => [document.querySelector('#mouse').checked, document.querySelector('#sens').value === document.querySelector('#sens').max]), [true, true], 'whether mouse steering and the highest strength are set after opening the game again'); await t.press('#setDone'); await t.press('#runBtn'); await sides('after opening the game again');
+    },
+    [HAZARDS]: async t => {
+      const said = []; await t.press('#runBtn'); for (const type of ['drum', 'pend', 'stamp', 'rotor', 'sweep']) { t.need(await aim(t, type), 'none of these in the way on 30 km of track: ' + type); await t.needs(over, 1500, `the ball rolled right through a hazard (${type})`); t.same((await st(t)).cause, type, 'what ended the run'); said.push(await t.text('#oCause')); await t.press('#again'); }
+      await t.eval(() => { __ra.G.tr.haz = []; __ra.G.forceSteer = null; }); await offTheEdge(t); t.same((await st(t)).cause, 'fall', 'what ended the run over the edge'); said.push(await t.text('#oCause')); t.same([new Set(said).size, said.every(Boolean)], [6, true], 'how many different endings five hazards and a fall have: ' + said.join(', '));
+    },
+    [GATES]: async t => {
+      await save(t, { v: 1, od: { best: 0, bestD: 530 }, how: 1 }); await t.press('#runBtn'); await t.run(200); const slow = await digits(t, '#sNum'), clear = () => t.eval(() => { __ra.G.tr.haz = []; __ra.G.tr.gems = []; }); await clear(); await t.eval(() => { __ra.bot(true); __ra.G.startS -= 440; });
+      const sign = () => t.eval(() => (document.querySelector('#banner.on b') || {}).textContent || ''); t.same(await sign(), '', 'the sign at 440 m'); await t.needs(() => __ra.state().d > 498, 9000, 'the ball never got to 498 m'); t.same(await sign(), '', 'the sign just before 500 m'); await t.run(200); t.same(+(await sign()).replace(/\D/g, ''), 500, 'the sign just after it');
+      t.same(await t.text('#pops'), '', 'what is called out before your best'); await t.needs(() => __ra.state().d > 530, 9000, 'the ball never got to 530 m'); await t.run(50); t.check((await t.text('#pops')) !== '' && !await t.eval(() => __ra.G.over), 'nothing is said as you pass your best of 530 m'); await t.eval(() => { __ra.G.startS -= 460; }); await t.needs(() => __ra.state().d > 1001, 9000, 'the ball never got to 1,001 m'); t.same(+(await sign()).replace(/\D/g, ''), 1000, 'the sign just after 1,000 m');
+      await t.eval(() => { const { G, RA } = __ra; G.tr.ensure(4400); G.st = RA.newState(G.tr, 3600); G.prev = RA.copy(G.st); }); await clear(); await t.run(150); const fast = await digits(t, '#sNum'); t.check(slow > 40 && fast > slow * 1.5, `it goes ${slow} km/h at the start and ${fast} three and a half kilometres on`);
+    },
   },
   breaks: [
+    { name: 'the old bests open no balls', find: 'const topD = () => Math.max(save.bestD, save.od.bestD);', put: 'const topD = () => save.od.bestD;', test: OLD },
+    { name: 'the old best of today counts on the new track', find: 'o.daily = d; } else o.dailyC = d; }', put: 'o.daily = d; } else o.daily = d; }', test: OLD },
+    { name: 'a new run writes over the old best', find: 'if (d > save.od.bestD) { save.od.bestD = d; newBest = true; }', put: 'if (d > save.od.bestD) { save.od.bestD = save.bestD = d; newBest = true; }', test: OLD },
+    { name: 'mouse steering is not kept', find: 'set.mouse = e.target.checked; saveSet();', put: 'set.mouse = e.target.checked;', test: SETTINGS },
+    { name: 'the steering strength does nothing', find: 'if (kl && kr) x = IN.lastKey; return x * Math.min(1, set.sens); }', put: 'if (kl && kr) x = IN.lastKey; return x; }', test: SETTINGS },
+    { name: 'the mouse steers when it should not', find: 'if (set.mouse && IN.mouseX != null', put: 'if (IN.mouseX != null', test: SETTINGS },
+    { name: 'Settings from the pause go to the title', find: "showOverlay(settingsFrom || 'menu');", put: "showOverlay('menu');", test: SETTINGS },
+    { name: 'moving walls are air', find: "if (h.type === 'sweep') { if (yd - R > h.hgt) return 9;", put: "if (h.type === 'sweep') { return 9;", test: HAZARDS },
+    { name: 'hammers are air', find: "if (h.type === 'pend') { const du", put: "if (h.type === 'pend') { return 9; const du", test: HAZARDS },
+    { name: 'a crusher is called a slider', find: "stamp: 'Caught by a crusher'", put: "stamp: 'Flattened by a slider'", test: HAZARDS },
+    { name: 'only the first 500 m are called out', find: "AU.play('mile'); G.nextMile += 500;", put: "AU.play('mile'); G.nextMile += 5e5;", test: GATES },
+    { name: 'passing your best says nothing', find: "G.passedBest = true; popText(TX('New best!'), 'n');", put: 'G.passedBest = true;', test: GATES },
+    { name: 'it never gets faster', find: 'P.VT0 + (P.VT1 - P.VT0) * (1 - Math.exp(', put: 'P.VT0 + 0 * (1 - Math.exp(', test: GATES },
     { name: 'the best is not kept', find: 'if (d > save.od.bestD) { save.od.bestD = d; newBest = true; }', put: '', test: 'over the edge ends the run, and the best is kept' },
     { name: 'pylons do nothing', find: "post: 'Hit a pylon'", put: "post: 'Fell off the skyway'", test: 'a pylon ends the run' },
     { name: 'shards are worth nothing', find: 'bumpMult(0.1);', put: '', test: 'shards and close calls raise what every metre is worth' },
