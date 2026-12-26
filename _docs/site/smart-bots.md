@@ -18,8 +18,8 @@ Mark each line when it is merged.
 1. **First:** Hunger Trials (done, #1605).
 2. **Shooters and fighters:** Shell Crackers (done, #1676), Blockstorm (done, #1965), Battle Royale (done, #2013; Solo and Zone Wars), Bed Battles (done, #1707), Sky Duel (done, #1977), Backrooms 1v1–4v4 (done, #2017; practice),
    Smash Dudes (done, #2018), Lokop (done, #2020), WWII: Frontline (done, #2025), WWII: Ironwing, WWII Frontline: Warzone (done, #2026).
-3. **Sports and duels:** Boostball, Rimshot, Glidepuck and Tank Duel (studied, left as they are: see below), Sandspike, Sumo Duel, Blitzline, Fastbreak (done, #2027),
-   Pitchside, Golf Tour.
+3. **Sports and duels:** Boostball, Rimshot, Glidepuck and Tank Duel (studied, left as they are: see below), Sandspike (done, #NNNN), Sumo Duel, Blitzline, Fastbreak (done, #2027),
+   Pitchside, Golf Tour (studied, left as it is: see below).
 4. **Racing:** Slipstream, Rumble Karts, Slide Squad, Full Paddock.
 5. **Party, arena, cards and words:** Props vs Hunters, Tumble Trials, Chromaflage, Slither Snake, Patch Attack, Road
    Rascals, Curb Club, Showdown, Puffer Party, Deepword.
@@ -82,6 +82,9 @@ parks and keeps firing for over 4 s, 1 to 2 times a match on Easy; making it dri
 It also flicks between aiming and driving at corners (0.7 times a match on Normal, 1.3 Hard, 3.3 Expert); making it
 commit for 0.4 s weakened Normal and Hard past their limits. Expert alone stayed inside them, on 300 matches of the
 1,000 planned, so that one is unproven.
+
+Golf Tour (26 December 2026): its computer golfers don't play shots. Their scores are drawn to suit their level, so
+there are no choices to improve.
 
 **Not on the list:** the puzzles, daily games, runners and obbies, the tycoon games and the study tools have nobody to play against (in many
 of them "bot" is a test that checks the levels can be finished), Tower Defense's enemies follow a road on purpose, and
