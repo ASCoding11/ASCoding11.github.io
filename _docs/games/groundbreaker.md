@@ -82,10 +82,14 @@ why) before changing it.
   between (`cruiseB`, `boostB`), mixed by `blown()` in `hero.js`: the back, each arm and the legs have a gust of their own, about one a second.
   The legs scissor from the hip between the two ends (a thigh going forward while its shin goes back leaves the foot where it was).
   `tests/moves.js` flies ten seconds of each and checks how long one shape is held and how far each hand and foot goes. Hanging still has three:
-  `hang()` in `hero.js` carries him from `hoverB` through `hover` to `hoverC` on one gust for the arms and another for the legs,
+  `hang()` in `hero.js` carries him from `hoverB` through `hover` to `hoverC` on a gust each for his trunk, his left arm, his right arm
+  and his legs, so they are never all at rest together,
   so he really reaches both ends (the .6 given to `gust` there leaves out its small swings, which used to leave him nearly still
   for a few seconds now and then). A story scene that hangs him in the air sets `P.pose = 'hanging'` for the same drift, never
-  one of those poses by itself, which holds him like a statue (`tests/moves.js` measures both over 10 s). Never
+  one of those poses by itself, which holds him like a statue (`tests/moves.js` measures both over 10 s). The climb from a
+  hover (`swept()`) and the wind on a turn (`blown()`) work the same way: one shape laid over another on four separate gusts. Never put
+  `M.smooth` round a gust, it flattens both ends and he stops there. After a hard landing with nobody about he dusts himself off: `DUST` in
+  `hero.js` is handed to `actor.next` once, at `touchdown`, and is dropped if a foe comes or he moves. Never
   change the rate given to `gust` while it runs, or it jumps: speed up `S.wind` instead. Steering leans the arms first and
   the legs about a sixth of a second later (`flying` in `js/hero.js`). Plain flight has one arm ahead; the boost has both arms
   swept back, so the two can be told apart. Straight up has its own shape (`climbA`, `climbB`). Pulling up from speed leans
